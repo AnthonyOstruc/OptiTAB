@@ -51,3 +51,9 @@ Progression 3 Découverte / 3 Entraînement / 2 Problème / 2 Synthèse. Tous r�
 ## Historique : révision du 30 octobre 2026
 
 (Ancien rapport, conservé dans `sauvegardes/avant_refonte_20261104/RAPPORT_ancien.md`.) 21 blocs conservés, 105 questions corrigées, exercices en repère à coordonnées, 21 figures de repère, 248 assertions d'audit, 65 vues Chrome. Remplacé par la refonte ci-dessus.
+
+## Reprise des schémas — 17/11 12 h 36
+Vérifié question par question : 9 figures au cours (chaque partie), figures d'énoncé et de corrigé pour chaque construction ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 08 h 25
+401 contrôles refaits (chaque point image recompté sur les quadrillages, aires recalculées), aucun faux ; « B'C' = 7,2 cm » (3005) réécrit en mots ; 4 méthodes ajoutées (3015 Q2, 3012 Q5-Q6, 3019 Q6) ; 3 erreurs fréquentes ajoutées (2999, 3003, 3019), 7 rangées ; schémas vérifiés, aucun à refaire ; verif mis à jour

@@ -1,0 +1,68 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 4953,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:35.562Z",
+  "date_modification": "2026-11-02T11:29:35.562Z",
+  "titre": "Entraînement - Valeur approchée du nombre e",
+  "contenu": "<!-- optitab:1 -->\nPour tout entier $n \\ge 1$, on pose $u_n = \\left(1 + \\dfrac{1}{n}\\right)^n$. On admet que la suite $(u_n)$ est croissante et que ses termes se rapprochent du nombre $e = \\exp(1)$ en lui restant inférieurs.\n\n1. Calculer $u_1$, $u_2$ et $u_3$ (valeur exacte, puis arrondi au millième).\n2. Écrire un programme qui affiche $u_1$ à $u_5$ arrondis à $10^{-4}$.\n3. Écrire un programme qui détermine le plus petit entier $n$ tel que $e - u_n \\lt 0{,}01$. On utilisera `exp(1)` du module `math`.\n4. Un élève écrit `1 + 1/n**n` à la place de `(1 + 1/n)**n` dans la condition du `while`. Expliquer pourquoi son programme ne s'arrête jamais.",
+  "difficulty": "medium",
+  "notion": 163,
+  "question": "<!-- optitab:1 -->\nPour tout entier $n \\ge 1$, on pose $u_n = \\left(1 + \\dfrac{1}{n}\\right)^n$. On admet que la suite $(u_n)$ est croissante et que ses termes se rapprochent du nombre $e = \\exp(1)$ en lui restant inférieurs.\n\n1. Calculer $u_1$, $u_2$ et $u_3$ (valeur exacte, puis arrondi au millième).\n2. Écrire un programme qui affiche $u_1$ à $u_5$ arrondis à $10^{-4}$.\n3. Écrire un programme qui détermine le plus petit entier $n$ tel que $e - u_n \\lt 0{,}01$. On utilisera `exp(1)` du module `math`.\n4. Un élève écrit `1 + 1/n**n` à la place de `(1 + 1/n)**n` dans la condition du `while`. Expliquer pourquoi son programme ne s'arrête jamais.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $u_1 = 2$ ; $u_2 = 2{,}25$ ; $u_3 = \\dfrac{64}{27} \\approx 2{,}370$.\n2. Boucle `for n in range(1, 6)` : $2$ ; $2{,}25$ ; $2{,}3704$ ; $2{,}4414$ ; $2{,}4883$.\n3. Boucle `while` tant que $e - u_n \\ge 0{,}01$ : $n = 135$.\n4. `1 + 1/n**n` $\\le 2$, donc l'écart reste supérieur à $0{,}7$ : la boucle ne s'arrête jamais.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Premiers termes\n\n::: methode\nOn remplace $n$ par $1$, $2$ puis $3$ dans $\\left(1 + \\dfrac{1}{n}\\right)^n$.\n:::\n\n::: etape Calculs\n$$\n\\begin{aligned}\nu_1 &= (1 + 1)^1 = 2 \\\\\nu_2 &= \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4} = 2{,}25 \\\\\nu_3 &= \\left(\\frac{4}{3}\\right)^3 = \\frac{64}{27} \\approx 2{,}370\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$u_1 = 2$, $u_2 = 2{,}25$ et $u_3 = \\dfrac{64}{27} \\approx 2{,}370$.\n:::\n\n## Question 2 : Afficher les premiers termes\n\n::: methode\nUne boucle `for` sur $n$ de $1$ à $5$, donc `range(1, 6)`.\n:::\n\n::: etape Programme et affichage\n```python\nfor n in range(1, 6):\n    u = (1 + 1/n)**n\n    print(n, round(u, 4))\n```\n\n```console\n1 2.0\n2 2.25\n3 2.3704\n4 2.4414\n5 2.4883\n```\n:::\n\n::: resultat\n$u_4 \\approx 2{,}4414$ et $u_5 \\approx 2{,}4883$ : les termes augmentent lentement.\n:::\n\n## Question 3 : Algorithme de seuil\n\n::: methode\nOn ne connaît pas le nombre de tours : boucle `while`. On veut $e - u_n \\lt 0{,}01$, donc on continue **tant que** $e - u_n \\ge 0{,}01$.\n:::\n\n::: etape Programme et affichage\n```python\nfrom math import exp\n\ne = exp(1)\nn = 1\nwhile e - (1 + 1/n)**n >= 0.01:\n    n = n + 1\nprint(n)\n```\n\n```console\n135\n```\n:::\n\n::: etape Vérification\n```python\nprint(e - (1 + 1/134)**134)\nprint(e - (1 + 1/135)**135)\n```\n\n```console\n0.010073948233316532\n0.009999829387658643\n```\n\nPour $n = 134$, l'écart vaut environ $0{,}01007 \\ge 0{,}01$ ; pour $n = 135$, il vaut environ $0{,}0099998 \\lt 0{,}01$.\n:::\n\n::: resultat\nLe plus petit entier cherché est $n = 135$ : $u_{135}$ est une valeur approchée de $e$ par défaut à $0{,}01$ près.\n:::\n\n::: attention Erreur fréquente\nMettre dans le `while` la condition cherchée : la boucle continue **tant que** l’écart est supérieur ou égal à $0{,}01$, c’est-à-dire avec la condition contraire.\n:::\n\n## Question 4 : Une erreur de parenthèses\n\n::: methode\nOn regarde ce que calcule vraiment l'expression `1 + 1/n**n` : la puissance est prioritaire sur la division et l'addition.\n:::\n\n::: etape Ce que calcule l'élève\n`1 + 1/n**n` vaut $1 + \\dfrac{1}{n^n}$, et non $\\left(1 + \\dfrac{1}{n}\\right)^n$. Pour $n \\ge 1$, $1 + \\dfrac{1}{n^n} \\le 2$, donc\n\n$$\n\\begin{aligned}\ne - \\left(1 + \\frac{1}{n^n}\\right) &\\ge e - 2 \\\\\n&\\approx 0{,}718\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa condition reste toujours vraie : la boucle est infinie. Il faut écrire `(1 + 1/n)**n`.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1062,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-11-17T13:14:28.524Z",
+  "date_modification": "2025-11-17T13:14:28.524Z",
+  "titre": "Entraînement - Simuler la succession de deux épreuves",
+  "contenu": "<!-- optitab:1 -->\nOn lance un dé équilibré. Si l'on obtient $6$, on tire une boule dans l'urne $A$, qui contient $3$ boules rouges et $1$ verte ; sinon, on tire une boule dans l'urne $B$, qui contient $1$ boule rouge et $3$ vertes. On note $S$ l'événement « obtenir $6$ » et $R$ l'événement « la boule est rouge ».\n\n[IMAGE_1]\n\n1. Compléter l'arbre et calculer $P(R)$.\n2. On considère la fonction suivante. Expliquer pourquoi elle simule l'expérience.\n\n```python\nfrom random import randint\nfrom random import random\n\ndef experience():\n    d = randint(1, 6)\n    if d == 6:\n        p = 3 / 4\n    else:\n        p = 1 / 4\n    if random() < p:\n        return d, \"R\"\n    return d, \"V\"\n```\n\n3. Écrire un programme qui calcule la fréquence des boules rouges sur $10\\,000$ expériences. Comparer avec $P(R)$.\n4. Calculer $P_R(S)$, puis l'estimer par simulation.",
+  "difficulty": "medium",
+  "notion": 163,
+  "question": "<!-- optitab:1 -->\nOn lance un dé équilibré. Si l'on obtient $6$, on tire une boule dans l'urne $A$, qui contient $3$ boules rouges et $1$ verte ; sinon, on tire une boule dans l'urne $B$, qui contient $1$ boule rouge et $3$ vertes. On note $S$ l'événement « obtenir $6$ » et $R$ l'événement « la boule est rouge ».\n\n[IMAGE_1]\n\n1. Compléter l'arbre et calculer $P(R)$.\n2. On considère la fonction suivante. Expliquer pourquoi elle simule l'expérience.\n\n```python\nfrom random import randint\nfrom random import random\n\ndef experience():\n    d = randint(1, 6)\n    if d == 6:\n        p = 3 / 4\n    else:\n        p = 1 / 4\n    if random() < p:\n        return d, \"R\"\n    return d, \"V\"\n```\n\n3. Écrire un programme qui calcule la fréquence des boules rouges sur $10\\,000$ expériences. Comparer avec $P(R)$.\n4. Calculer $P_R(S)$, puis l'estimer par simulation.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $P(R) = \\dfrac{1}{6} \\times \\dfrac{3}{4} + \\dfrac{5}{6} \\times \\dfrac{1}{4} = \\dfrac{1}{3}$.\n2. `randint(1, 6)` simule le dé ; `random() < p` réalise « rouge » avec la probabilité $p$ de l'urne choisie.\n3. Compteur des boules rouges divisé par $10\\,000$ : une fréquence proche de $\\dfrac{1}{3}$.\n4. $P_R(S) = \\dfrac{3}{8} = 0{,}375$ ; on divise le nombre de « $6$ et rouge » par le nombre de « rouge ».",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Arbre et probabilité de $R$\n\n::: methode\nLa première épreuve (le dé) donne les branches $S$ et $\\overline{S}$ ; la seconde (le tirage) dépend de l'urne choisie. On applique la formule des probabilités totales.\n:::\n\n::: etape Arbre complété\n[IMAGE_2]\n:::\n\n::: etape Probabilités totales\n$$\n\\begin{aligned}\nP(R) &= P(S \\cap R) + P(\\overline{S} \\cap R) \\\\\n&= \\frac{1}{6} \\times \\frac{3}{4} + \\frac{5}{6} \\times \\frac{1}{4} \\\\\n&= \\frac{3}{24} + \\frac{5}{24} \\\\\n&= \\frac{1}{3}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$P(R) = \\frac{1}{3} \\approx 0{,}333$$\n:::\n\n## Question 2 : Lire la fonction `experience`\n\n::: methode\nOn suit les deux épreuves dans l'ordre : le dé, puis le tirage dans l'urne choisie.\n:::\n\n::: etape Première épreuve\n`randint(1, 6)` renvoie un entier de $1$ à $6$, chacun avec la probabilité $\\dfrac{1}{6}$ : c'est le lancer du dé.\n:::\n\n::: etape Seconde épreuve\nSelon le dé, `p` vaut la probabilité de tirer une boule rouge dans l'urne choisie : $\\dfrac{3}{4}$ pour l'urne $A$, $\\dfrac{1}{4}$ pour l'urne $B$. Le test `random() < p` est vrai avec la probabilité $p$ : il simule le tirage.\n:::\n\n::: resultat\nLa fonction renvoie le résultat du dé et la couleur de la boule, avec les probabilités de l'arbre.\n:::\n\n## Question 3 : Fréquence des boules rouges\n\n::: methode\nOn répète l'expérience avec une boucle `for` et on compte les boules rouges.\n:::\n\n::: etape Programme et affichage\n```python\nfrom random import randint\nfrom random import random\n\ndef experience():\n    d = randint(1, 6)\n    if d == 6:\n        p = 3 / 4\n    else:\n        p = 1 / 4\n    if random() < p:\n        return d, \"R\"\n    return d, \"V\"\n\ndef frequence_rouge(N):\n    c = 0\n    for i in range(N):\n        d, b = experience()\n        if b == \"R\":\n            c = c + 1\n    return c / N\n\nprint(frequence_rouge(10000))\n```\n\n```console\n0.3385\n```\n\nL'instruction `d, b = experience()` récupère les deux valeurs renvoyées par la fonction. Le résultat change à chaque exécution.\n:::\n\n::: resultat\nLa fréquence observée, $0{,}3385$ ici, est proche de $P(R) = \\dfrac{1}{3}$.\n:::\n\n## Question 4 : Probabilité conditionnelle $P_R(S)$\n\n::: methode\n$P_R(S) = \\dfrac{P(S \\cap R)}{P(R)}$ ; pour l'estimer, on ne garde que les expériences où la boule est rouge, et on y compte celles où le dé a donné $6$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP_R(S) &= \\frac{P(S \\cap R)}{P(R)} \\\\\n&= \\frac{1}{8} \\times 3 = \\frac{3}{8} = 0{,}375\n\\end{aligned}\n$$\n:::\n\n::: etape Simulation\n```python\nnR = 0\nnSR = 0\nfor i in range(10000):\n    d, b = experience()\n    if b == \"R\":\n        nR = nR + 1\n        if d == 6:\n            nSR = nSR + 1\nprint(round(nSR / nR, 4))\n```\n\n```console\n0.3748\n```\n:::\n\n::: attention\nIl ne faut pas diviser par $10\\,000$ : on obtiendrait une estimation de $P(S \\cap R) = \\dfrac{1}{8}$, et non de $P_R(S)$.\n:::\n\n::: resultat\n$P_R(S) = \\dfrac{3}{8} = 0{,}375$ ; la simulation donne une fréquence proche ($0{,}3748$ ici).\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3451,
+ "fields": {
+  "exercice": 1062,
+  "image": "exercice_images/v1_n163_ex1062_1_arbre_de_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Arbre à compléter : lancer du dé (S ou non S), puis couleur de la boule tirée (R ou V)",
+  "title_text": "",
+  "width": 236,
+  "height": 188,
+  "date_creation": "2026-11-02T11:29:37.381Z",
+  "date_modification": "2026-11-19T08:54:41.211Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3452,
+ "fields": {
+  "exercice": 1062,
+  "image": "exercice_images/v1_n163_ex1062_2_arbre_de_corrige.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Arbre complété : P(S) = 1/6, puis 3/4 et 1/4 dans l'urne A, 1/4 et 3/4 dans l'urne B, avec les probabilités des quatre intersections",
+  "title_text": "",
+  "width": 336,
+  "height": 212,
+  "date_creation": "2026-11-02T11:29:37.541Z",
+  "date_modification": "2026-11-19T08:54:41.378Z"
+ }
+}
+]

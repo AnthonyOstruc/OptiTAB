@@ -1,183 +1,211 @@
 # -*- coding: utf-8 -*-
-"""Vérification de tous les résultats de la notion 172 (cours, fiche, exercices)."""
-import sympy as sp
-from sympy import Interval as I, Union as U, oo, S, Rational as R, sqrt, FiniteSet as F
+"""Début commun des scripts verif_<id>.py (assemblés par creer_verif.py).
 
-x = sp.symbols("x", real=True)
-ok = 0
+Charge le cours, la fiche et les exercices du dossier de la notion, et fournit :
+  ok(condition, message)          contrôle (arrêt au premier échec, avec le message)
+  r(x, d)                         arrondi « demi vers le haut » à d décimales
+  egal(x, attendu, d, message)    x arrondi à d décimales doit valoir attendu
+  sci(x, mantisse, ch, message)   x en écriture scientifique : mantisse à ch chiffres significatifs
+  bilan("2 H2 + O2 -> 2 H2O")     équation chimique équilibrée (éléments et charges)
+Le milieu (propre à la notion) recalcule TOUTES les valeurs du texte ; la fin (verif_pied.py)
+contrôle la structure et la largeur des formules, puis affiche « TOUT EST JUSTE : n contrôles. »
+"""
+import contextlib
+import io
+import re
+from collections import Counter
+from pathlib import Path
 
-
-def eq(a, b, msg):
-    global ok
-    a, b = sp.simplify(a), sp.simplify(b)
-    assert a == b, f"{msg} : {a} != {b}"
-    ok += 1
-
-
-def sol(expr, dom=S.Reals):
-    return sp.solveset(expr, x, dom)
-
-
-# ---------------- cours / fiche
-f = x**2 - 2*x - 3
-g = x + 1
-eq(f.subs(x, 4), 5, "f(4)")
-eq(sol(sp.Eq(f, -3)), F(0, 2), "antécédents de -3")
-eq(f.subs(x, -2), 5, "A(-2;5)")
-eq(f.subs(x, 1), -4, "f(1)")
-eq(sol(sp.Eq(f, g)), F(-1, 4), "f=g")
-eq(sp.factor(f - g), (x + 1)*(x - 4), "facto f-g")
-eq(sol(f - g <= 0), I(-1, 4), "f<=g")
-eq(sol(f < 0), I.open(-1, 3), "f<0")
-eq(sol(f <= 0), I(-1, 3), "f<=0")
-eq(sp.factor(f), (x + 1)*(x - 3), "facto f")
-eq((3*x**2 - 5).subs(x, -x), 3*x**2 - 5, "g paire")
-eq((x**3 - 3*x).subs(x, -x), -(x**3 - 3*x), "h impaire")
-eq(f.subs(x, -1), 0, "f(-1)")
-# figure parité : h(2)=2, h(-2)=-2 ; g(1)=-2
-eq((x**3 - 3*x).subs(x, 2), 2, "h(2)")
-eq((3*x**2 - 5).subs(x, 1), -2, "g(1)")
-
-# ---------------- 2035
-f = x**2 - 3*x + 1
-eq(f.subs(x, 2), -1, "2035 A")
-eq(f.subs(x, -1), 5, "2035 B")
-eq(f.subs(x, 0), 1, "2035 C")
-eq(f.subs(x, 3), 1, "2035 Q4")
-eq(sol(sp.Eq(f, 1)), F(0, 3), "2035 Q5")
-
-# ---------------- 2037 (table) : rien à calculer, cohérence f(x)<=0 sur la table
-tab = {-3: 5, -2: 2, -1: 0, 0: -1, 1: 0, 2: 2, 3: 5}
-assert {k for k, v in tab.items() if v <= 0} == {-1, 0, 1}
-assert {k for k, v in tab.items() if v == 2} == {-2, 2}
-ok += 2
-
-# ---------------- 2036
-f = x**2 - 4
-assert [f.subs(x, k) for k in range(-3, 4)] == [5, 0, -3, -4, -3, 0, 5]
-eq(sol(f), F(-2, 2), "2036 f=0")
-eq(f.subs(x, -x), f, "2036 paire")
-
-# ---------------- 2040
-eq((x**2 - 5).subs(x, -x), x**2 - 5, "2040 f paire")
-eq((x**3 - x).subs(x, -x), -(x**3 - x), "2040 g impaire")
-h = x**3 + x**2
-eq(h.subs(x, 1), 2, "h(1)")
-eq(h.subs(x, -1), 0, "h(-1)")
-
-# ---------------- 2039
-f, g = x**2 - 2, x
-eq(sol(sp.Eq(f, g)), F(-1, 2), "2039 f=g")
-eq(sp.expand((x + 1)*(x - 2)), sp.expand(f - g), "2039 facto")
-eq(sol(f - g >= 0), U(I(-oo, -1), I(2, oo)), "2039 f>=g")
-eq(f.subs(x, -1), -1, "2039 y(-1)")
-eq(f.subs(x, 2), 2, "2039 y(2)")
-
-# ---------------- 2038 (ligne brisée)
-P = [(-3, 1), (-1, 4), (2, -2), (5, 1)]
+ICI = Path(__file__).resolve().parent
+COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
+FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
+EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TOUT = COURS + FICHE + EXOS
+TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
+OK = [0]
 
 
-def fpoly(t):
-    for (x0, y0), (x1, y1) in zip(P, P[1:]):
-        if x0 <= t <= x1:
-            return y0 + (y1 - y0) * (t - x0) / (x1 - x0)
+def ok(c, m):
+    if not c:
+        raise AssertionError(m)
+    OK[0] += 1
 
 
-def zeros(k):
-    res = set()
-    for (x0, y0), (x1, y1) in zip(P, P[1:]):
-        if (y0 - k) * (y1 - k) <= 0 and y0 != y1:
-            res.add(R(x0) + (R(k) - y0) * R(x1 - x0, y1 - y0))
-    return res
+def r(x, d):
+    return float(f"{x + 1e-12:.{d}f}")
 
 
-assert zeros(0) == {1, 4}
-assert zeros(1) == {-3, R(1, 2), 5}
-ts = [R(i, 100) for i in range(-300, 501)]
-assert [t for t in ts if fpoly(t) >= 1] == [t for t in ts if -3 <= t <= R(1, 2) or t == 5]
-assert [t for t in ts if fpoly(t) <= 0] == [t for t in ts if 1 <= t <= 4]
-eq(sp.Rational(-2 - 4, 2 + 1), -2, "pente BC")
-eq(sp.Rational(1 + 2, 5 - 2), 1, "pente CD")
-ok += 4
+def egal(x, attendu, d, m=""):
+    ok(r(x, d) == attendu, f"{m} : {x} -> {r(x, d)} ≠ {attendu}")
 
-# ---------------- 2041
-fv = {0: 1, 1: 4, 2: 7, 3: 10}
-gv = {0: 0, 1: 2, 2: 5, 3: 9}
-assert [fv[abs(k)] for k in (-3, -2, -1)] == [10, 7, 4]
-assert [-gv[abs(k)] for k in (-3, -2, -1)] == [-9, -5, -2]
-ok += 2
 
-# ---------------- 2042
-P2 = (x - 2)*(x + 3)
-eq(sol(P2), F(-3, 2), "2042 P=0")
-eq(sol(P2 <= 0), I(-3, 2), "2042 P<=0")
-eq(sol(P2 > 0), U(I.open(-oo, -3), I.open(2, oo)), "2042 P>0")
+def sci(x, mant, ch=2, m=""):
+    ex = int(f"{x:e}".split("e")[1])
+    ok(r(x / 10 ** ex, ch - 1) == mant, f"{m} : {x:.4e} ≠ {mant}e{ex}")
 
-# ---------------- 2043
-Q = (2*x - 3)/(x + 1)
-dom = S.Reals - F(-1)
-eq(sol(Q, dom), F(R(3, 2)), "2043 Q=0")
-eq(sol(Q >= 0, dom), U(I.open(-oo, -1), I(R(3, 2), oo)), "2043 Q>=0")
-eq(sol(Q < 0, dom), I.open(-1, R(3, 2)), "2043 Q<0")
 
-# ---------------- 2044
-f, g = 2*x + 3, x + 8
-eq(f.subs(x, 4), 11, "f(4)")
-eq(g.subs(x, 4), 12, "g(4)")
-eq(sol(sp.Eq(f, g)), F(5), "f=g")
-eq(f.subs(x, 5), 13, "f(5)")
-eq(sol(f <= g, I(0, oo)), I(0, 5), "f<=g")
-eq(f.subs(x, 20), 43, "f(20)")
-eq(g.subs(x, 20), 28, "g(20)")
+# ---------------------------------------------------------------- équations chimiques (mhchem)
+def espece(t):
+    """'Cr2O7^2-' -> (Counter des atomes, charge)."""
+    if t == "e-":
+        return Counter(), -1
+    if "^" in t:
+        corps, c = t.split("^")
+        q = int(c[:-1] or 1) * (1 if c[-1] == "+" else -1)
+    elif t[-1] in "+-":
+        corps, q = t[:-1], (1 if t[-1] == "+" else -1)
+    else:
+        corps, q = t, 0
+    at = re.findall(r"([A-Z][a-z]?)(\d*)", corps)
+    ok("".join(a + n for a, n in at) == corps, f"formule illisible : {t}")
+    cpt = Counter()
+    for a, n in at:
+        cpt[a] += int(n or 1)
+    return cpt, q
 
-# ---------------- nouveau-1
-f = (x**3 - 3*x)/2
-D = I(-2, 2)
-eq(f.subs(x, -2), -1, "n1 f(-2)")
-eq(f.subs(x, 0), 0, "n1 f(0)")
-eq(f.subs(x, 1), -1, "n1 f(1)")
-eq(sol(sp.Eq(f, 1), D), F(-1, 2), "n1 f=1")
-eq(sol(sp.Eq(f, -1), D), F(-2, 1), "n1 f=-1")
-eq(sol(sp.Eq(f, 2), D), S.EmptySet, "n1 f=2")
-eq(sol(f < 1, D), U(I.Ropen(-2, -1), I.open(-1, 2)), "n1 f<1")
-eq(sol(f, D), F(-sqrt(3), 0, sqrt(3)), "n1 f=0")
-eq(sol(f > 0, D), U(I.open(-sqrt(3), 0), I.Lopen(sqrt(3), 2)), "n1 f>0")
-eq(sp.maximum(f, x, D), 1, "n1 max")
-eq(sp.minimum(f, x, D), -1, "n1 min")
 
-# ---------------- nouveau-2
-A = x*(10 - x)
-D = I.open(0, 10)
-eq(A.subs(x, 2), 16, "A(2)")
-eq(A.subs(x, 4), 24, "A(4)")
-eq(sp.expand((x - 3)*(7 - x)), sp.expand(A - 21), "facto A-21")
-eq(sol(sp.Eq(A, 21), D), F(3, 7), "A=21")
-eq(sol(A >= 21, D), I(3, 7), "A>=21")
+def membre(s):
+    cpt, q = Counter(), 0
+    for terme in s.split(" + "):
+        terme = terme.strip()
+        m = re.fullmatch(r"(\d+)\s+(\S+)", terme)
+        k, sp = (int(m.group(1)), m.group(2)) if m else (1, terme)
+        c, qq = espece(sp)
+        for a in c:
+            cpt[a] += k * c[a]
+        q += k * qq
+    return cpt, q
 
-# ---------------- figures (revérification et ajouts du 2026-11-02)
-# chaque point dessiné est-il bien sur sa courbe ?
-eq((x**2 - 3*x + 1).subs(x, 2), -1, "fig 2035 A")
-eq((x**2 - 3*x + 1).subs(x, -1), 5, "fig 2035 B")
-eq(sol(sp.Eq(x**2 - 3*x + 1, 1)), F(0, 3), "fig 2035 y=1")
-eq((x**2 - 5).subs(x, R(5, 2)), R(5, 4), "fig 2040 f(2,5)=1,25")
-eq((x**3 - x).subs(x, R(3, 2)), R(15, 8), "fig 2040 g(1,5)=1,875")
-eq(((x**3 + x**2).subs(x, 1), (x**3 + x**2).subs(x, -1)), (2, 0), "fig 2040 h")
-eq(((3*x**2 - 5).subs(x, 1), (x**3 - 3*x).subs(x, 2)), (-2, 2), "fig cours parité M et N")
-eq(sol(sp.Eq(x**2 - 2, x)), F(-1, 2), "fig 2039 intersections")
-eq(sol((x**2 - 2*x - 3) < 0), I.open(-1, 3), "fig cours f<0")
-eq(sol(sp.Eq((2*x - 3)/(x + 1), 0), S.Reals - F(-1)), F(R(3, 2)), "fig 2043 zéro")
-eq(((2*x - 3)/(x + 1)).subs(x, -6), 3, "fig 2043 Q(-6)=3")
-eq(sol(sp.Eq((x**3 - 3*x)/2, 1), I(-2, 2)), F(-1, 2), "fig 3748 y=1")
-eq(sol(sp.Eq((x**3 - 3*x)/2, -1), I(-2, 2)), F(-2, 1), "fig 3748 y=-1")
-eq(sol((x**3 - 3*x)/2 < 1, I(-2, 2)), U(I.Ropen(-2, -1), I.open(-1, 2)), "fig 3748 f<1")
-eq(sol((x**3 - 3*x)/2 > 0, I(-2, 2)), U(I.open(-sqrt(3), 0), I.Lopen(sqrt(3), 2)), "fig 3748 f>0")
-# 2037 : points de la table
-T37 = {-3: 5, -2: 2, -1: 0, 0: -1, 1: 0, 2: 2, 3: 5}
-eq(sp.Tuple(*sorted(k for k, v in T37.items() if v == 2)), sp.Tuple(-2, 2), "fig 2037 f=2")
-eq(sp.Tuple(*sorted(k for k, v in T37.items() if v <= 0)), sp.Tuple(-1, 0, 1), "fig 2037 f<=0")
-# 2041 : symétriques (f paire, g impaire)
-Tf, Tg = {0: 1, 1: 4, 2: 7, 3: 10}, {0: 0, 1: 2, 2: 5, 3: 9}
-eq(sp.Tuple(*[Tf[k] for k in (3, 2, 1)]), sp.Tuple(10, 7, 4), "fig 2041 f(-k)=f(k)")
-eq(sp.Tuple(*[-Tg[k] for k in (3, 2, 1)]), sp.Tuple(-9, -5, -2), "fig 2041 g(-k)=-g(k)")
 
-print(f"verif_172 : {ok} contrôles OK")
+def bilan(eq):
+    g, d = re.split(r" -> | = ", eq)
+    return membre(g) == membre(d)
+
+
+def lance(code):
+    """Exécute un programme Python du texte et renvoie ce qu'il affiche."""
+    with contextlib.redirect_stdout(io.StringIO()) as s_:
+        exec(code, {})
+    return s_.getvalue().strip()
+
+
+BLOCS_PYTHON = re.findall(r"```python\n(.*?)```", TOUT, re.S)
+
+
+# ================================================================ contrôles propres à la notion 172
+# Notion 172 « Représenter algébriquement et graphiquement les fonctions » (Seconde) — reprise du 26/11 (programme 2026).
+# 16 exercices : 3 Découverte, 9 Entraînement (dont 2 approfondissements sur la parité), 3 Problème, 1 DS.
+TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 9 + ["Problème"] * 3 + ["DS"] * 1
+# énoncés sans figure : calculs, tables, tableaux de signes
+SANS_FIGURE_ENONCE = {"2037", "7188", "2042", "2043", "2040", "2041", "2044"}
+SANS_FIGURE_CORRIGE = set()
+
+import json
+import subprocess
+import sys
+
+for script, marque in (("verif_graphes.py", "contrôles OK"), ("verif_ajouts_20261126.py", "TOUT EST JUSTE")):
+    res = subprocess.run([sys.executable, str(ICI / script)], capture_output=True, text=True, encoding="utf-8")
+    ok(res.returncode == 0 and marque in res.stdout, f"{script} : " + res.stdout[-600:] + res.stderr[-600:])
+
+corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
+for b_ in EXOS.split("\n===\n"):
+    if "Id: " not in b_:
+        continue
+    cle = re.search(r"^Id: (\S+)$", b_, re.M).group(1)
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", b_)})
+    ok(sorted(int(p) for p in corr["exercices"].get(cle, {})) == nums, f"{cle} : images du texte {nums} ≠ correspondance")
+    for p, v in corr["exercices"].get(cle, {}).items():
+        ok((ICI / "figures" / "images" / v["fichier"]).exists(), f"{cle} : image absente {v['fichier']}")
+for genre, txt in (("cours", COURS), ("fiches", FICHE)):
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", txt)})
+    ok(sorted(int(p) for v in corr[genre].values() for p in v) == nums, f"{genre} : images {nums}")
+ok(TITRE == "Représenter algébriquement et graphiquement les fonctions", f"titre {TITRE}")
+ok(len(COURS) >= 14000, f"cours : {len(COURS)} caractères")
+
+
+# ================================================================ fin commune (outils/chaine/verif_pied.py)
+# Nombre et types d'exercices attendus : à adapter en tête du milieu si besoin, par exemple
+#   TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2   (5e → CP, 10 exercices)
+try:
+    TYPES_ATTENDUS
+except NameError:
+    TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 4 + ["Problème"] * 3 + ["Type bac"] * 2
+
+# ---------------------------------------------------------------- structure
+titres = [t_ for t_ in re.findall(r"^=== (.+)$", EXOS, re.M) if t_.strip()]
+n_exos = len(TYPES_ATTENDUS)
+ok(len(titres) == n_exos and len(set(titres)) == n_exos, f"{n_exos} titres uniques attendus, {len(titres)} trouvés")
+types = [t_.split(" - ")[0] for t_ in titres]
+ok(types == TYPES_ATTENDUS, f"types : {types}")
+ok(len(re.findall(r"^Id: ", EXOS, re.M)) == n_exos, "un Id par exercice")
+ok(f"Titre: Résumé : {TITRE}" in FICHE, "titre de la fiche = « Résumé : » + titre du cours")
+ok("Fiche de synthèse dans l’onglet Fiches !" in COURS, "renvoi à la fiche à la fin du cours")
+ok("SWEELCO" not in TOUT.upper(), "jamais le nom SWEELCO")
+ok("Erreur fréquente\nErreur fréquente" not in EXOS and "::: attention\nErreur fréquente :" not in EXOS,
+   "format des erreurs fréquentes : « ::: attention Erreur fréquente »")
+for bloc in EXOS.split("\n===\n"):
+    nums = sorted({int(n) for n in re.findall(r"\[IMAGE_(\d+)\]", bloc)})
+    ok(nums == list(range(1, len(nums) + 1)), f"images non continues : {nums}")
+    if "Id: " not in bloc:
+        continue
+    ident = re.search(r"Id: (\S+)", bloc).group(1)
+    enonce = bloc.split("Énoncé:")[1].split("Étapes:")[0]
+    etapes = bloc.split("Étapes:")[1].split("Solution:")[0]
+    sol = bloc.split("Solution:")[1]
+    ok(("[IMAGE_" in enonce) != (ident in SANS_FIGURE_ENONCE), f"{ident} : figure de l'énoncé (liste SANS_FIGURE_ENONCE)")
+    ok("[IMAGE_" in etapes or ident in globals().get("SANS_FIGURE_CORRIGE", set()), f"{ident} : corrigé sans schéma")
+    nq = len(re.findall(r"^\d+\. ", enonce, re.M))
+    sections = re.split(r"^## Question \d+ : ", etapes, flags=re.M)[1:]
+    ok(nq == len(sections) == len(re.findall(r"^\d+\. ", sol, re.M)), f"{ident} : {nq} questions, corrigé et solution alignés")
+    for k, sec in enumerate(sections, 1):
+        ok(sec.count("::: methode") >= 1 and sec.count("::: etape") >= 1 and sec.count("::: resultat") == 1,
+           f"{ident} Q{k} incomplète (méthode, étape, résultat)")
+        ok(sec.index("::: methode") < sec.index("::: etape") < sec.index("::: resultat"), f"{ident} Q{k} ordre")
+        ok("::: attention Erreur fréquente" in sec, f"{ident} Q{k} sans erreur fréquente")
+    ok("::: retenir" in etapes, f"{ident} : pas de « retenir » à la fin des étapes")
+for t_ in (COURS, FICHE, EXOS):
+    for ligne in t_.splitlines():
+        if ligne.startswith("|"):
+            ok(ligne.count("|") <= 4, f"tableau trop large pour le téléphone : {ligne}")
+
+
+# ---------------------------------------------------------------- largeur des formules et du code (téléphone)
+def visible(s):
+    # Une matrice s’affiche ligne sous ligne : sa largeur est celle de sa ligne la plus large, entre parenthèses
+    # (correctif du 26/11 : avant, toutes les lignes étaient comptées bout à bout, plus le mot « pmatrix »).
+    s = re.sub(r"\\begin\{([pbvBV]?matrix)\}(.*?)\\end\{\1\}",
+               lambda m: "(" + max(m.group(2).split("\\\\"), key=lambda l: len(re.sub(r"\s|&", "", l))).replace("&", " ") + ")", s, flags=re.S)
+    s = re.sub(r"\\(begin|end)\{[a-zA-Z*]+\}", "", s)
+    s = re.sub(r"\\(mathrm|text|ce|operatorname)\{([^{}]*)\}", r"\2", s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                   lambda m: m.group(1) if len(m.group(1)) > len(m.group(2)) else m.group(2), s)
+    s = re.sub(r"\\(times|cdot|approx|leq|geq|le|ge|lt|gt|quad|qquad|longrightarrow|rightarrow|to|iff)\b", " x ", s)
+    s = re.sub(r"\\(eta|Delta|rho|tau|lambda|sigma|mu|pi|theta|omega|alpha|beta|gamma|varphi|phi|Pi|varepsilon|ell)\b", "x", s)
+    s = re.sub(r"\\(sin|cos|tan|log|ln|exp|sum)\b", "fff", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{,}", ",").replace("->", ">")
+    s = re.sub(r"[{}&^_\\]", "", s)
+    return len(s.replace(" ", ""))
+
+
+larges = []
+for nom, t_ in (("cours", COURS), ("fiche", FICHE), ("exercices", EXOS)):
+    for m in re.finditer(r"\$\$(.*?)\$\$", t_, re.S):
+        for ligne in m.group(1).split("\\\\"):
+            ligne = ligne.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "")
+            if visible(ligne) > 30:
+                larges.append(f"{nom} ({visible(ligne)}) : {ligne.strip()[:110]}")
+            OK[0] += 1
+    sans = re.sub(r"```.*?```", "", re.sub(r"\$\$.*?\$\$", "", t_, flags=re.S), flags=re.S)
+    for m in re.finditer(r"\$([^$\n]+)\$", sans):
+        if visible(m.group(1)) > 28:
+            larges.append(f"{nom} en ligne ({visible(m.group(1))}) : {m.group(1)[:110]}")
+        OK[0] += 1
+ok(not larges, "formules trop larges pour le téléphone :\n" + "\n".join(larges))
+for code in BLOCS_PYTHON:
+    for ligne in code.splitlines():
+        ok(len(ligne) <= 36, f"ligne de code trop longue (> 36) : {ligne!r}")
+
+print(f"TOUT EST JUSTE : {OK[0]} contrôles.")

@@ -1,0 +1,314 @@
+Titre: PGCD, théorèmes de Bézout et de Gauss
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer un PGCD avec l’algorithme d’Euclide (y compris en Python) ; démontrer et utiliser le théorème de Bézout et le théorème de Gauss ; reconnaître des entiers premiers entre eux ; résoudre une congruence $ax \equiv b \pmod{n}$ et une équation $ax + by = c$ en nombres entiers. Programme de Terminale, option Mathématiques expertes (arithmétique).
+:::
+
+::: prerequis
+Divisibilité, division euclidienne et congruences (chapitre précédent), raisonnement par récurrence, boucle `while` en Python.
+:::
+
+## I. PGCD et algorithme d’Euclide
+
+::: definition PGCD
+Soient $a$ et $b$ deux entiers relatifs non tous deux nuls. Leurs diviseurs communs sont en nombre fini ; le plus grand d’entre eux est le **plus grand commun diviseur** de $a$ et $b$, noté $\mathrm{PGCD}(a, b)$. C’est un entier naturel non nul.
+:::
+
+::: propriete
+- $\mathrm{PGCD}(a, b) = \mathrm{PGCD}(b, a)$, soit $\mathrm{PGCD}(|a|, |b|)$.
+- Si $a \neq 0$, $\mathrm{PGCD}(a, 0) = |a|$ ; si $b \neq 0$ et $b \mid a$, $\mathrm{PGCD}(a, b) = |b|$.
+:::
+
+::: propriete Propriété clé
+Soient $a$, $b$, $q$, $r$ des entiers avec $b \neq 0$ et $a = bq + r$. Les diviseurs communs de $a$ et $b$ sont exactement les diviseurs communs de $b$ et $r$. En particulier, $\mathrm{PGCD}(a, b) = \mathrm{PGCD}(b, r)$.
+:::
+
+::: demonstration
+Si $d \mid a$ et $d \mid b$, alors $d$ divise la combinaison $r = a - bq$. Réciproquement, si $d \mid b$ et $d \mid r$, alors $d \mid bq + r = a$. Les deux couples ont les mêmes diviseurs communs, donc le même plus grand.
+:::
+
+::: theoreme Algorithme d’Euclide
+Soient $a$ et $b$ deux entiers naturels avec $b \neq 0$. On effectue les divisions euclidiennes successives
+
+$$
+\begin{aligned}
+a &= b q_1 + r_1, & 0 &\le r_1 \lt b \\
+b &= r_1 q_2 + r_2, & 0 &\le r_2 \lt r_1 \\
+r_1 &= r_2 q_3 + r_3, & 0 &\le r_3 \lt r_2
+\end{aligned}
+$$
+
+et ainsi de suite. Les restes forment une suite strictement décroissante d’entiers naturels : un reste nul apparaît après un nombre fini d’étapes. Le **dernier reste non nul** est $\mathrm{PGCD}(a, b)$ (si $r_1 = 0$, le PGCD est $b$).
+:::
+
+::: remarque Pourquoi ça marche
+D’après la propriété clé, où $r_k$ est le dernier reste non nul :
+$$
+\begin{aligned}
+\mathrm{PGCD}(a, b) &= \mathrm{PGCD}(b, r_1) \\
+&= \mathrm{PGCD}(r_1, r_2) \\
+&= \cdots \\
+&= \mathrm{PGCD}(r_k, 0) = r_k
+\end{aligned}
+$$
+:::
+
+::: exemple Calcul de $\mathrm{PGCD}(252, 198)$
+| Division euclidienne | Reste |
+|---|---|
+| $252 = 198 \times 1 + 54$ | $54$ |
+| $198 = 54 \times 3 + 36$ | $36$ |
+| $54 = 36 \times 1 + 18$ | $18$ |
+| $36 = 18 \times 2 + 0$ | $0$ |
+
+Le dernier reste non nul est $18$ : $\mathrm{PGCD}(252, 198) = 18$.
+:::
+
+[IMAGE_1]
+
+Lecture géométrique : on découpe le rectangle de côtés $252$ et $198$ en carrés aussi grands que possible, à chaque étape. Le côté des derniers carrés, $18$, est le PGCD : c’est le plus grand côté de carré qui pave exactement le rectangle.
+
+::: propriete Diviseurs communs
+Les diviseurs communs de $a$ et $b$ sont exactement les diviseurs de $\mathrm{PGCD}(a, b)$ : on l’obtient en suivant l’algorithme d’Euclide jusqu’au couple $(r_k, 0)$.
+:::
+
+::: exemple
+Les diviseurs communs positifs de $252$ et $198$ sont les diviseurs de $18$ : $1, 2, 3, 6, 9, 18$.
+:::
+
+### L’algorithme d’Euclide en Python
+
+Pour $a$ et $b$ entiers naturels, $b \neq 0$ :
+
+```python
+def pgcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+```
+
+L’affectation simultanée `a, b = b, a % b` remplace le couple $(a, b)$ par $(b, r)$, où $r$ est le reste de la division de $a$ par $b$ : d’après la propriété clé, le PGCD ne change pas. La boucle s’arrête, car les valeurs successives de `b` forment une suite d’entiers naturels strictement décroissante ; la fonction renvoie alors le dernier reste non nul.
+
+::: exemple Tableau d’exécution de `pgcd(252, 198)`
+| Tour | `a` | `b` |
+|---|---|---|
+| départ | $252$ | $198$ |
+| 1 | $198$ | $54$ |
+| 2 | $54$ | $36$ |
+| 3 | $36$ | $18$ |
+| 4 | $18$ | $0$ |
+
+La fonction renvoie $18$, le PGCD trouvé plus haut.
+:::
+
+::: attention
+Écrire `a = b` puis `b = a % b` sur deux lignes est faux : le second calcul utiliserait le nouveau `a`. L’affectation simultanée évite ce piège.
+:::
+
+## II. Théorèmes de Bézout et de Gauss
+
+::: definition Entiers premiers entre eux
+Deux entiers $a$ et $b$, non tous deux nuls, sont **premiers entre eux** lorsque $\mathrm{PGCD}(a, b) = 1$ : leurs seuls diviseurs communs sont $1$ et $-1$.
+:::
+
+::: exemple
+- $15$ et $28$ sont premiers entre eux, sans être des nombres premiers ; $12$ et $18$ ne le sont pas ($\mathrm{PGCD}(12, 18) = 6$).
+- Deux entiers consécutifs $n$ et $n + 1$ sont toujours premiers entre eux : un diviseur commun divise $(n + 1) - n = 1$.
+:::
+
+::: theoreme Identité de Bézout
+Soient $a$ et $b$ deux entiers non tous deux nuls et $d = \mathrm{PGCD}(a, b)$. Il existe des entiers relatifs $u$ et $v$ tels que
+
+$$au + bv = d.$$
+:::
+
+::: demonstration Écriture du PGCD sous la forme $au + bv$ (au programme)
+Soit $E$ l’ensemble des entiers **strictement positifs** de la forme $au + bv$, avec $u, v \in \mathbb{Z}$. $E$ n’est pas vide : il contient $a \times a + b \times b = a^2 + b^2 \gt 0$. Toute partie non vide de $\mathbb{N}$ admet un plus petit élément : notons $m = au_0 + bv_0$ le plus petit élément de $E$.
+
+1. **$m$ divise $a$.** Écrivons la division euclidienne $a = mq + r$, avec $0 \le r \lt m$. Alors $r = a - (au_0 + bv_0)q$, soit $a(1 - qu_0) + b(-qv_0)$ est de la forme $au + bv$. Si $r$ était strictement positif, il appartiendrait à $E$ tout en étant strictement inférieur à $m$ : impossible. Donc $r = 0$ et $m \mid a$. De même, $m \mid b$.
+2. **$m = d$.** $m$ est un diviseur commun positif de $a$ et $b$, donc $m \le d$. Inversement, $d$ divise $a$ et $b$, donc la combinaison $au_0 + bv_0 = m$ ; comme $m \gt 0$, on a $d \le m$.
+
+Ainsi $d = m = au_0 + bv_0$.
+:::
+
+::: theoreme Théorème de Bézout
+Deux entiers $a$ et $b$ sont premiers entre eux si et seulement s’il existe des entiers $u$ et $v$ tels que $au + bv = 1$.
+:::
+
+::: demonstration
+Si $\mathrm{PGCD}(a, b) = 1$, l’identité de Bézout fournit $u$ et $v$. Réciproquement, si $au + bv = 1$, tout diviseur commun positif de $a$ et $b$ divise $au + bv = 1$ : il vaut $1$.
+:::
+
+::: methode Trouver un couple de Bézout (algorithme d’Euclide étendu)
+1. Écrire l’algorithme d’Euclide.
+2. Partir de l’avant-dernière division et isoler le dernier reste non nul.
+3. Remonter les divisions en remplaçant chaque reste par son expression, jusqu’à n’avoir plus que $a$ et $b$.
+:::
+
+::: exemple Un couple de Bézout pour $252$ et $198$
+D’après les divisions du I : $18 = 54 - 36$, $36 = 198 - 54 \times 3$ et $54 = 252 - 198$. Donc
+
+$$
+\begin{aligned}
+18 &= 54 - (198 - 54 \times 3) \\
+&= 54 \times 4 - 198 \\
+&= (252 - 198) \times 4 - 198 \\
+&= 252 \times 4 + 198 \times (-5)
+\end{aligned}
+$$
+
+Le couple $(4, -5)$ convient : $1\,008 - 990 = 18$.
+:::
+
+Version itérative de l’algorithme (pour $a$ et $b$ entiers naturels, $b \neq 0$) : à chaque étape, $r_0 = au_0 + bv_0$ et $r_1 = au_1 + bv_1$ ; `bezout(252, 198)` renvoie `(18, 4, -5)`.
+
+```python
+def bezout(a, b):
+    r0, u0, v0 = a, 1, 0
+    r1, u1, v1 = b, 0, 1
+    while r1 != 0:
+        q = r0 // r1
+        r0, r1 = r1, r0 - q*r1
+        u0, u1 = u1, u0 - q*u1
+        v0, v1 = v1, v0 - q*v1
+    return r0, u0, v0
+```
+
+::: theoreme Théorème de Gauss
+Soient $a$, $b$, $c$ des entiers. Si $a$ divise $bc$ et si $a$ et $b$ sont premiers entre eux, alors $a$ divise $c$.
+:::
+
+::: demonstration (au programme)
+Comme $\mathrm{PGCD}(a, b) = 1$, le théorème de Bézout donne des entiers $u$ et $v$ tels que $au + bv = 1$. En multipliant par $c$ :
+
+$$c = acu + bcv.$$
+
+$a$ divise $acu$ ; $a$ divise $bc$, donc $bcv$. Ainsi $a$ divise la somme $acu + bcv = c$.
+:::
+
+::: propriete Corollaire
+Si $a$ et $b$ sont premiers entre eux et divisent tous les deux $n$, alors $ab$ divise $n$.
+:::
+
+::: demonstration
+$n = ak$ avec $k \in \mathbb{Z}$. Comme $b \mid ak$ et $\mathrm{PGCD}(b, a) = 1$, le théorème de Gauss donne $b \mid k$ : $k = bk'$, d’où $n = abk'$.
+:::
+
+::: exemple Produit de trois entiers consécutifs
+Pour tout entier $n$, $N = n(n + 1)(n + 2)$ est divisible par $6$. En effet, parmi deux entiers consécutifs l’un est pair, donc $2 \mid N$ ; les restes de $n$, $n + 1$ et $n + 2$ modulo $3$ sont $0$, $1$ et $2$ dans un certain ordre, donc l’un des trois est multiple de $3$ et $3 \mid N$. Comme $2$ et $3$ sont premiers entre eux, $6 \mid N$.
+:::
+
+::: attention L’hypothèse « premiers entre eux » est indispensable
+$6$ divise $4 \times 3 = 12$, mais $6$ ne divise ni $4$ ni $3$ : ici $\mathrm{PGCD}(6, 4) = 2 \neq 1$.
+:::
+
+## III. Congruences linéaires et équations diophantiennes
+
+::: propriete Inverse modulo $n$
+Soient $n \ge 2$ et $a$ un entier. Il existe un entier $u$ tel que $au \equiv 1 \pmod{n}$ si et seulement si $a$ et $n$ sont premiers entre eux. Un tel $u$ est un **inverse de $a$ modulo $n$**.
+:::
+
+::: demonstration
+$au \equiv 1 \pmod{n}$ équivaut à l’existence d’un entier $v$ tel que $au + nv = 1$ : c’est exactement le théorème de Bézout appliqué à $a$ et $n$.
+:::
+
+::: exemple Inverse de $3$ modulo $7$
+$7 = 3 \times 2 + 1$ donne $1 = 7 - 3 \times 2$, soit $3 \times (-2) \equiv 1 \pmod{7}$. Comme $-2 \equiv 5 \pmod{7}$, $5$ est un inverse de $3$ modulo $7$ : vérification, $3 \times 5 = 15 = 2 \times 7 + 1$.
+:::
+
+::: methode Résoudre $ax \equiv b \pmod{n}$
+1. Calculer $d = \mathrm{PGCD}(a, n)$.
+2. Si $d$ ne divise pas $b$ : **aucune solution** (car $ax - b = nk$ serait divisible par $d$).
+3. Si $d = 1$ : multiplier les deux membres par un inverse $u$ de $a$ modulo $n$ ; $ax \equiv b \pmod{n} \iff x \equiv ub \pmod{n}$.
+4. Si $d \gt 1$ et $d \mid b$ : diviser $a$, $b$ **et** $n$ par $d$ (car $n \mid ax - b \iff \frac{n}{d} \mid \frac{a}{d}x - \frac{b}{d}$), puis appliquer le point 3. On obtient $d$ solutions modulo $n$.
+:::
+
+::: exemple Trois cas
+- $3x \equiv 2 \pmod{7}$ : $\mathrm{PGCD}(3, 7) = 1$ ; en multipliant par $5$, $x \equiv 10 \equiv 3 \pmod{7}$. Les solutions sont les entiers $x = 3 + 7k$, $k \in \mathbb{Z}$.
+- $6x \equiv 4 \pmod{10}$ : $\mathrm{PGCD}(6, 10) = 2$ divise $4$ ; on se ramène à $3x \equiv 2 \pmod{5}$, puis, $2$ étant un inverse de $3$ modulo $5$, à $x \equiv 4 \pmod{5}$. Modulo $10$ : $x \equiv 4$ ou $x \equiv 9 \pmod{10}$.
+- $6x \equiv 5 \pmod{9}$ : $\mathrm{PGCD}(6, 9) = 3$ ne divise pas $5$ : aucune solution.
+:::
+
+::: propriete Équation $ax + by = c$
+Soient $a$ et $b$ deux entiers non nuls et $d = \mathrm{PGCD}(a, b)$. L’équation $ax + by = c$ admet des solutions entières si et seulement si $d$ divise $c$.
+:::
+
+::: demonstration
+Si $ax + by = c$, $d$ divise $a$ et $b$, donc $c$. Réciproquement, si $c = dk$, l’identité de Bézout $au + bv = d$ multipliée par $k$ donne la solution $(uk, vk)$.
+:::
+
+::: methode Résoudre $ax + by = c$ dans $\mathbb{Z}^2$
+1. Vérifier que $d = \mathrm{PGCD}(a, b)$ divise $c$, puis diviser l’équation par $d$ : on se ramène au cas $\mathrm{PGCD}(a, b) = 1$.
+2. Trouver une solution particulière $(x_0, y_0)$ (couple de Bézout, ou essai).
+3. Soustraire : $a(x - x_0) = -b(y - y_0)$. Le théorème de Gauss donne $b \mid x - x_0$, d’où $x = x_0 + bk$ puis $y = y_0 - ak$, avec $k \in \mathbb{Z}$.
+4. Vérifier (réciproque) que ces couples sont bien solutions.
+:::
+
+::: exemple Résoudre $3x + 5y = 7$
+- $\mathrm{PGCD}(3, 5) = 1$ et $3 \times (-1) + 5 \times 2 = 7$ : $(-1, 2)$ est une solution particulière.
+- Si $3x + 5y = 7$, alors $3(x + 1) = -5(y - 2)$. $5$ divise $3(x + 1)$ et est premier avec $3$, donc $5 \mid x + 1$ (Gauss) : $x = -1 + 5k$. En reportant, $15k = -5(y - 2)$, soit $y = 2 - 3k$.
+- Réciproquement :
+$$
+\begin{aligned}
+&3(-1 + 5k) + 5(2 - 3k) \\
+&= -3 + 15k + 10 - 15k \\
+&= 7
+\end{aligned}
+$$
+
+Les solutions sont les couples $(-1 + 5k,\ 2 - 3k)$ avec $k \in \mathbb{Z}$.
+:::
+
+[IMAGE_2]
+
+::: attention
+Ne pas oublier la **réciproque**, ni de diviser $a$, $b$ et $c$ par le PGCD avant d’appliquer Gauss : dans $12x + 18y = 30$, on travaille sur $2x + 3y = 5$.
+:::
+
+## IV. Méthodes pour les devoirs
+
+::: methode Démontrer que deux expressions sont premières entre elles
+Chercher une combinaison à coefficients entiers égale à $1$ : par exemple $5(7n + 3) - 7(5n + 2) = 1$ prouve que $\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ pour tout $n$. Si la combinaison vaut $2$ (ou un autre entier), le PGCD divise ce nombre : on conclut par une étude de cas (parité…).
+:::
+
+::: exemple Un problème concret : payer $23$ euros
+On dispose de pièces de $2$ euros et de billets de $5$ euros. De combien de façons peut-on payer exactement $23$ euros ? On cherche les entiers naturels $x$ (pièces) et $y$ (billets) tels que $2x + 5y = 23$.
+
+- $\mathrm{PGCD}(2, 5) = 1$ et $2 \times 4 + 5 \times 3 = 23$ : $(4\,;3)$ est une solution particulière.
+- Si $2x + 5y = 23$, alors $2(x - 4) = -5(y - 3)$ ; $5$ divise $2(x - 4)$ et $\mathrm{PGCD}(5, 2) = 1$, donc $5 \mid x - 4$ (Gauss) : $x = 4 + 5k$, puis $y = 3 - 2k$. Réciproquement, $2(4 + 5k) + 5(3 - 2k) = 23$.
+- Contrainte $x \geqslant 0$ et $y \geqslant 0$ : $k \geqslant -\frac{4}{5}$ et $k \leqslant \frac{3}{2}$, donc $k = 0$ ou $k = 1$.
+
+Il y a deux façons : $4$ pièces et $3$ billets, ou $9$ pièces et $1$ billet.
+:::
+
+[IMAGE_3]
+
+::: exemple Vrai ou faux
+1. « Si $4 \mid n$ et $6 \mid n$, alors $24 \mid n$. » **Faux** : $n = 12$ ; il faudrait $\mathrm{PGCD}(4, 6) = 1$.
+2. « $6x + 15y = 4$ n’a pas de solution entière. » **Vrai** : $6x + 15y$ est multiple de $\mathrm{PGCD}(6, 15) = 3$, et $3 \nmid 4$.
+3. « Deux entiers consécutifs sont toujours premiers entre eux. » **Vrai** : $(n + 1) - n = 1$.
+4. « Si $a \mid bc$, alors $a \mid b$ ou $a \mid c$. » **Faux** : $6 \mid 2 \times 3$ mais $6 \nmid 2$ et $6 \nmid 3$.
+:::
+
+## V. Erreurs fréquentes
+
+::: attention
+1. Prendre le dernier reste (nul) pour le PGCD : c’est le **dernier reste non nul**.
+2. Appliquer le théorème de Gauss sans vérifier que les nombres sont premiers entre eux.
+3. Croire que « divisible par $a$ et par $b$ » entraîne « divisible par $ab$ » sans l’hypothèse $\mathrm{PGCD}(a, b) = 1$.
+4. Oublier de diviser une équation $ax + by = c$ par le PGCD avant d’appliquer Gauss.
+5. Inverser les pas des solutions : pour $ax + by = c$ (avec $a$, $b$ premiers entre eux), $x$ avance de $b$ et $y$ de $a$, au signe près.
+6. Diviser une congruence par un nombre non premier avec le module : on multiplie plutôt par un inverse.
+:::
+
+::: retenir
+- $\mathrm{PGCD}(a, b) = \mathrm{PGCD}(b, r)$ : le PGCD est le dernier reste non nul de l’algorithme d’Euclide.
+- Bézout : $\mathrm{PGCD}(a, b) = 1 \iff$ il existe $u$, $v$ entiers avec $au + bv = 1$.
+- $ax + by = c$ a des solutions entières $\iff \mathrm{PGCD}(a, b) \mid c$.
+- Gauss : $a \mid bc$ et $\mathrm{PGCD}(a, b) = 1 \Rightarrow a \mid c$.
+- Corollaire : $a \mid n$, $b \mid n$ et $\mathrm{PGCD}(a, b) = 1 \Rightarrow ab \mid n$.
+- $a$ a un inverse modulo $n \iff \mathrm{PGCD}(a, n) = 1$.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

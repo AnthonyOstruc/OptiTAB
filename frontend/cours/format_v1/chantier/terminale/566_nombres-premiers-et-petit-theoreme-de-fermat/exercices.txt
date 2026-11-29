@@ -1,0 +1,1910 @@
+=== Découverte - Reconnaître un nombre premier
+Id: 7159
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On rappelle qu’un nombre premier est un entier naturel qui a exactement deux diviseurs positifs : $1$ et lui-même.
+
+1. Donner la liste des nombres premiers inférieurs à $30$.
+2. Expliquer pourquoi, pour savoir si $223$ est premier, il suffit de tester sa divisibilité par $2$, $3$, $5$, $7$, $11$ et $13$. Conclure.
+3. Les entiers $221$ et $1\,001$ sont-ils premiers ?
+4. Démontrer que $257$ est premier.
+5. Démontrer que, pour tout entier $n \geqslant 3$, $n^2 - 1$ n’est pas premier. Que se passe-t-il pour $n = 2$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Nombres premiers inférieurs à $30$
+
+::: methode
+Crible d’Ératosthène : on barre les multiples de $2$, de $3$ et de $5$ à partir de leur carré. Comme $7^2 = 49 \gt 30$, cela suffit.
+:::
+
+::: etape Barrer les multiples
+- Multiples de $2$ à partir de $4$ : $4, 6, 8, \ldots, 30$.
+- Multiples de $3$ à partir de $9$ : $9, 15, 21, 27$ (les multiples pairs sont déjà barrés).
+- Multiples de $5$ à partir de $25$ : $25$ ($30$ est déjà barré).
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les nombres premiers inférieurs à $30$ sont $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$ : il y en a $10$.
+:::
+
+::: attention Erreur fréquente
+Compter $1$ parmi les nombres premiers : $1$ n’a qu’un seul diviseur positif, il n’est pas premier.
+:::
+
+## Question 2 : Le cas de $223$
+
+::: methode
+Si $n$ est composé, il a un diviseur premier $p \leqslant \sqrt{n}$ (cours) : il suffit de tester les nombres premiers jusqu’à $\sqrt{n}$.
+:::
+
+::: etape Racine carrée
+$14^2 = 196 \lt 223 \lt 225 = 15^2$, donc $\sqrt{223} \lt 15$ : les nombres premiers à tester sont $2$, $3$, $5$, $7$, $11$ et $13$.
+:::
+
+::: etape Divisions
+| Diviseur | Division euclidienne | Reste |
+|---|---|---|
+| $2$ | $223 = 2 \times 111 + 1$ | $1$ |
+| $3$ | $223 = 3 \times 74 + 1$ | $1$ |
+| $5$ | $223 = 5 \times 44 + 3$ | $3$ |
+| $7$ | $223 = 7 \times 31 + 6$ | $6$ |
+| $11$ | $223 = 11 \times 20 + 3$ | $3$ |
+| $13$ | $223 = 13 \times 17 + 2$ | $2$ |
+:::
+
+::: resultat
+Aucun nombre premier inférieur ou égal à $\sqrt{223}$ ne divise $223$ : $223$ est premier.
+:::
+
+::: attention Erreur fréquente
+Tester tous les entiers jusqu’à $222$ : c’est inutile, on s’arrête à $\sqrt{223}$. À l’inverse, s’arrêter à $11$ en oubliant $13$ rend la preuve incomplète.
+:::
+
+## Question 3 : $221$ et $1\,001$
+
+::: methode
+Chercher un petit diviseur premier, en testant dans l’ordre $2$, $3$, $5$, $7$, $11$, $13$…
+:::
+
+::: etape L’entier $221$
+$221$ n’est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$ ($221 = 7 \times 31 + 4$), ni par $11$ ($221 = 11 \times 20 + 1$), mais $221 = 13 \times 17$.
+:::
+
+::: etape L’entier $1\,001$
+$1\,001 = 7 \times 143 = 7 \times 11 \times 13$.
+:::
+
+::: resultat
+$221 = 13 \times 17$ et $1\,001 = 7 \times 11 \times 13$ ne sont pas premiers.
+:::
+
+::: attention Erreur fréquente
+Conclure que $221$ est premier parce qu’il n’est divisible ni par $2$, ni par $3$, ni par $5$ : il faut aller jusqu’à $\sqrt{221} \approx 14{,}9$, et $13$ divise $221$.
+:::
+
+## Question 4 : $257$ est premier
+
+::: methode
+Même méthode : $16^2 = 256 \lt 257 \lt 289 = 17^2$, donc on teste les nombres premiers jusqu’à $16$, c’est-à-dire $2$, $3$, $5$, $7$, $11$ et $13$.
+:::
+
+::: etape Divisions
+- $257$ est impair ;
+- $257 = 3 \times 85 + 2$ et $257 = 5 \times 51 + 2$ ;
+- $257 = 7 \times 36 + 5$ et $257 = 11 \times 23 + 4$ ;
+- $257 = 13 \times 19 + 10$.
+:::
+
+::: resultat
+$257$ n’a aucun diviseur premier inférieur ou égal à $\sqrt{257} \approx 16{,}03$ : $257$ est premier.
+:::
+
+::: attention Erreur fréquente
+Croire qu’un nombre impair est forcément premier : $221$ est impair, mais $221 = 13 \times 17$ ; seule la série complète de tests prouve que $257$ est premier.
+:::
+
+## Question 5 : $n^2 - 1$ pour $n \geqslant 3$
+
+::: methode
+Factoriser avec l’identité remarquable $n^2 - 1 = (n - 1)(n + 1)$, puis montrer que les deux facteurs sont au moins égaux à $2$.
+:::
+
+::: etape Factoriser
+$n^2 - 1 = (n - 1)(n + 1)$.
+:::
+
+::: etape Les deux facteurs
+Si $n \geqslant 3$ : $n - 1 \geqslant 2$ et $n + 1 \geqslant 4$. Ainsi $n^2 - 1$ a un diviseur $n - 1$ tel que $2 \leqslant n - 1 \lt n^2 - 1$ : il n’est pas premier.
+:::
+
+::: etape Le cas $n = 2$
+$2^2 - 1 = 3$, qui est premier : ici le facteur $n - 1$ vaut $1$.
+:::
+
+::: resultat
+Pour tout $n \geqslant 3$, $n^2 - 1 = (n - 1)(n + 1)$ est composé ; pour $n = 2$, on obtient $3$, qui est premier.
+:::
+
+::: attention Erreur fréquente
+Oublier de vérifier que les facteurs sont différents de $1$ : pour $n = 2$, l’écriture $1 \times 3$ ne prouve rien, et $3$ est premier.
+:::
+
+::: retenir
+- Pour tester si $n$ est premier, on essaie les nombres premiers $p \leqslant \sqrt{n}$.
+- Pour montrer qu’un entier est composé, on exhibe un diviseur, ou une factorisation en deux facteurs au moins égaux à $2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$.
+2. $\sqrt{223} \lt 15$ et aucun des nombres $2$, $3$, $5$, $7$, $11$, $13$ ne divise $223$ : il est premier.
+3. $221 = 13 \times 17$ et $1\,001 = 7 \times 11 \times 13$ : ni l’un ni l’autre n’est premier.
+4. Aucun nombre premier jusqu’à $13$ ne divise $257$ : il est premier.
+5. $n^2 - 1 = (n - 1)(n + 1)$ avec $n - 1 \geqslant 2$ ; pour $n = 2$, on obtient $3$, premier.
+
+===
+
+=== Découverte - Décomposition en facteurs premiers et diviseurs
+Id: 7160
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On considère l’entier $540$.
+
+1. Décomposer $540$ en produit de facteurs premiers.
+2. Déterminer le nombre de diviseurs positifs de $540$.
+3. Donner la liste des diviseurs positifs de $540$ inférieurs à $20$.
+4. Déterminer le plus petit entier $k \geqslant 1$ tel que $540k$ soit le carré d’un entier.
+5. Sachant que $252 = 2^2 \times 3^2 \times 7$, calculer $\mathrm{PGCD}(540, 252)$ et $\mathrm{PPCM}(540, 252)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Décomposer $540$
+
+::: methode
+Diviser par les plus petits nombres premiers possibles, tant que c’est possible.
+:::
+
+::: etape Divisions successives
+$$
+\begin{aligned}
+540 &= 2 \times 270 = 2^2 \times 135 \\
+&= 2^2 \times 3 \times 45 \\
+&= 2^2 \times 3^3 \times 5
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$540 = 2^2 \times 3^3 \times 5$$
+:::
+
+::: attention Erreur fréquente
+Laisser un facteur composé dans l’écriture, comme $540 = 4 \times 135$ : il faut continuer jusqu’à n’avoir que des nombres premiers.
+:::
+
+## Question 2 : Nombre de diviseurs positifs
+
+::: methode
+Un diviseur positif s’écrit $2^a \times 3^b \times 5^c$ avec $0 \leqslant a \leqslant 2$, $0 \leqslant b \leqslant 3$ et $0 \leqslant c \leqslant 1$.
+:::
+
+::: etape Compter les choix
+$3$ choix pour $a$, $4$ choix pour $b$ et $2$ choix pour $c$ :
+$$(2 + 1)(3 + 1)(1 + 1) = 24$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$540$ a $24$ diviseurs positifs.
+:::
+
+::: attention Erreur fréquente
+Oublier l’exposant $0$ : $a$ peut valoir $0$, $1$ ou $2$, soit $3$ choix et non $2$.
+:::
+
+## Question 3 : Diviseurs inférieurs à $20$
+
+::: methode
+Parcourir les diviseurs $2^a \times 3^b \times 5^c$ par ordre croissant, en s’arrêtant à $20$.
+:::
+
+::: etape Liste
+$1, 2, 3, 4, 5, 6, 9, 10, 12, 15, 18$.
+:::
+
+::: etape Contrôle
+Les entiers $7, 8, 11, 13, 14, 16, 17, 19$ ne conviennent pas : ils contiennent un facteur premier absent de $540$ ($7$, $11$, $13$, $17$, $19$) ou une trop grande puissance de $2$ ($8 = 2^3$, $16 = 2^4$).
+:::
+
+::: resultat
+Les diviseurs positifs de $540$ inférieurs à $20$ sont $1, 2, 3, 4, 5, 6, 9, 10, 12, 15, 18$ : il y en a $11$.
+:::
+
+::: attention Erreur fréquente
+Compter $8$ parmi les diviseurs : $8 = 2^3$, alors que l’exposant de $2$ dans $540$ n’est que $2$.
+:::
+
+## Question 4 : Rendre $540k$ carré
+
+::: methode
+Un entier est un carré si et seulement si tous les exposants de sa décomposition sont pairs.
+:::
+
+::: etape Exposants à compléter
+$540 = 2^2 \times 3^3 \times 5^1$ : les exposants de $3$ et de $5$ sont impairs. Pour qu’ils deviennent pairs, $k$ doit contenir au moins un facteur $3$ et un facteur $5$ : $15$ divise $k$, donc $k \geqslant 15$.
+:::
+
+::: etape Vérification
+$$
+\begin{aligned}
+540 \times 15 &= 2^2 \times 3^4 \times 5^2 \\
+&= (2 \times 3^2 \times 5)^2 \\
+&= 90^2 = 8\,100
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le plus petit entier convenable est $k = 15$ : $540 \times 15 = 8\,100 = 90^2$.
+:::
+
+::: attention Erreur fréquente
+Multiplier par $540$ lui-même : on obtient bien un carré, mais ce n’est pas le plus petit $k$ ; il suffit de compléter les exposants impairs.
+:::
+
+## Question 5 : PGCD et PPCM
+
+::: methode
+PGCD : facteurs communs avec le plus petit exposant ; PPCM : tous les facteurs avec le plus grand exposant.
+:::
+
+::: etape PGCD
+Les facteurs communs sont $2$ et $3$ : $\mathrm{PGCD}(540, 252) = 2^2 \times 3^2 = 36$.
+:::
+
+::: etape PPCM
+$$\mathrm{PPCM} = 2^2 \times 3^3 \times 5 \times 7 = 3\,780$$
+:::
+
+::: etape Contrôle
+$36 \times 3\,780 = 136\,080$ et $540 \times 252 = 136\,080$ : le produit du PGCD et du PPCM est bien égal au produit des deux nombres.
+:::
+
+::: resultat
+$\mathrm{PGCD}(540, 252) = 36$ et $\mathrm{PPCM}(540, 252) = 3\,780$.
+:::
+
+::: attention Erreur fréquente
+Prendre le plus grand exposant pour le PGCD : $2^2 \times 3^3 = 108$ ne divise pas $252$.
+:::
+
+::: retenir
+- $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$ a $(\alpha_1 + 1) \cdots (\alpha_k + 1)$ diviseurs positifs.
+- Carré parfait : tous les exposants sont pairs.
+- PGCD : plus petits exposants communs ; PPCM : plus grands exposants.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $540 = 2^2 \times 3^3 \times 5$.
+2. $(2 + 1)(3 + 1)(1 + 1) = 24$ diviseurs positifs.
+3. $1, 2, 3, 4, 5, 6, 9, 10, 12, 15, 18$.
+4. $k = 15$ : $540 \times 15 = 90^2$.
+5. $\mathrm{PGCD}(540, 252) = 36$ et $\mathrm{PPCM}(540, 252) = 3\,780$.
+
+===
+
+=== Entraînement - Primalité et décomposition en facteurs premiers
+Id: 1149
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère les entiers $2\,023$ et $97$.
+
+1. Vérifier que $97$ est un nombre premier.
+2. Décomposer $2\,023$ en produit de facteurs premiers.
+3. Déterminer le nombre de diviseurs positifs de $2\,023$.
+4. Montrer que si un entier $n \ge 2$ est composé, alors $n$ admet un diviseur premier $p \le \sqrt{n}$.
+5. $2\,023$ est-il le carré d’un entier ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $97$ est premier
+
+::: methode
+Chercher un diviseur premier $p \le \sqrt{97}$ (question 4).
+:::
+
+::: etape Nombres premiers à tester
+$\sqrt{97} \approx 9{,}8$ : il suffit de tester $2$, $3$, $5$ et $7$.
+:::
+
+::: etape Tests
+- $97$ est impair : $2$ ne divise pas $97$.
+- $9 + 7 = 16$ n’est pas multiple de $3$ : $3$ ne divise pas $97$.
+- $97$ ne se termine ni par $0$ ni par $5$ : $5$ ne divise pas $97$.
+- $97 = 7 \times 13 + 6$ : $7$ ne divise pas $97$.
+:::
+
+::: resultat
+$97$ n’a aucun diviseur premier inférieur ou égal à $\sqrt{97}$ : $97$ est premier.
+:::
+
+::: attention Erreur fréquente
+S’arrêter trop tôt dans les tests : il faut essayer **tous** les nombres premiers inférieurs ou égaux à $\sqrt{97} \approx 9{,}8$, donc $2$, $3$, $5$ et $7$ ; oublier $7$ rendrait la preuve incomplète.
+:::
+
+## Question 2 : Décomposer $2\,023$
+
+::: methode
+Diviser par les nombres premiers successifs.
+:::
+
+::: etape Petits nombres premiers
+$2\,023$ est impair ; $2 + 0 + 2 + 3 = 7$ n’est pas multiple de $3$ ; il ne se termine ni par $0$ ni par $5$. En revanche $2\,023 = 7 \times 289$.
+:::
+
+::: etape Décomposer $289$
+$289 = 17^2$, et $17$ est premier.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$2\,023 = 7 \times 17^2$$
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $2\,023 = 7 \times 289$ : $289$ n’est pas premier, c’est $17^2$.
+:::
+
+## Question 3 : Nombre de diviseurs positifs de $2\,023$
+
+::: methode
+Les diviseurs positifs de $7^1 \times 17^2$ sont les $7^{\beta_1} \times 17^{\beta_2}$ avec $0 \le \beta_1 \le 1$ et $0 \le \beta_2 \le 2$.
+:::
+
+::: etape Calcul
+$(1 + 1)(2 + 1) = 6$.
+:::
+
+::: etape Liste
+$1$, $7$, $17$, $7 \times 17 = 119$, $17^2 = 289$, $7 \times 17^2 = 2\,023$.
+:::
+
+::: resultat
+$2\,023$ a $6$ diviseurs positifs.
+:::
+
+::: attention Erreur fréquente
+Additionner les exposants au lieu de multiplier : le nombre de diviseurs est le produit $(1 + 1)(2 + 1) = 6$.
+:::
+
+## Question 4 : Diviseur premier inférieur à $\sqrt{n}$
+
+::: methode
+Écrire $n = ab$ avec $a \le b$ et comparer $a$ à $\sqrt{n}$.
+:::
+
+::: etape Écriture de $n$
+$n$ est composé : $n = ab$ avec $2 \le a \le b \lt n$.
+:::
+
+::: etape Majorer $a$
+$a \le b$ donne $a^2 \le ab = n$, donc $a \le \sqrt{n}$.
+:::
+
+::: etape Diviseur premier
+$a \ge 2$ admet un diviseur premier $p$ (son plus petit diviseur supérieur ou égal à $2$). Alors $p \le a \le \sqrt{n}$ et $p$ divise $n$ (transitivité).
+:::
+
+::: resultat
+Tout entier composé $n$ admet un diviseur premier $p \le \sqrt{n}$.
+:::
+
+::: attention Erreur fréquente
+Raisonner sur le plus grand facteur $b$ : c’est le **plus petit** des deux facteurs qui est inférieur ou égal à $\sqrt{n}$.
+:::
+
+## Question 5 : $2\,023$ est-il un carré ?
+
+::: methode
+Dans la décomposition d’un carré $m^2$, tous les exposants sont pairs (on double ceux de $m$, et la décomposition est unique).
+:::
+
+::: etape Exposants
+$2\,023 = 7^1 \times 17^2$ : l’exposant de $7$ est impair.
+:::
+
+::: etape Contrôle
+$44^2 = 1\,936 \lt 2\,023 \lt 2\,025 = 45^2$.
+:::
+
+::: resultat
+$2\,023$ n’est pas le carré d’un entier.
+:::
+
+::: attention Erreur fréquente
+Conclure avec la seule valeur approchée $\sqrt{2\,023} \approx 44{,}98$ : une valeur approchée ne prouve rien ; l’argument des exposants, ou l’encadrement $44^2 \lt 2\,023 \lt 45^2$, est la preuve.
+:::
+
+::: retenir
+- Pour prouver qu’un entier est premier, il suffit de tester les nombres premiers $p \leqslant \sqrt{n}$.
+- Le nombre de diviseurs se lit sur la décomposition : $(\alpha_1 + 1) \cdots (\alpha_k + 1)$.
+- Un carré parfait a tous ses exposants pairs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Aucun des nombres premiers $2$, $3$, $5$, $7$ (inférieurs à $\sqrt{97}$) ne divise $97$ : $97$ est premier.
+2. $2\,023 = 7 \times 17^2$.
+3. $(1 + 1)(2 + 1) = 6$ diviseurs positifs : $1, 7, 17, 119, 289, 2\,023$.
+4. Si $n = ab$ avec $2 \le a \le b$, alors $a \le \sqrt{n}$, et un diviseur premier de $a$ convient.
+5. Non : l’exposant de $7$ dans $2\,023 = 7 \times 17^2$ est impair.
+
+===
+
+=== Entraînement - Petit théorème de Fermat : restes de puissances
+Id: 7161
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Les questions 3 à 5 sont indépendantes des deux premières.
+
+1. Justifier que $2^{10} \equiv 1 \pmod{11}$.
+2. En déduire le reste de la division euclidienne de $2^{2026}$ par $11$.
+3. Déterminer le reste de la division euclidienne de $3^{2026}$ par $13$. On pourra calculer $3^3$.
+4. Démontrer que, pour tout entier $n$, $n^{13} - n$ est divisible par $13$.
+5. Démontrer que $2^{70} + 3^{70}$ est divisible par $13$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $2^{10} \equiv 1 \pmod{11}$
+
+::: methode
+Petit théorème de Fermat : si $p$ est premier et ne divise pas $a$, alors $a^{p-1} \equiv 1 \pmod{p}$.
+:::
+
+::: etape Hypothèses
+$11$ est premier et ne divise pas $2$.
+:::
+
+::: etape Conclusion
+Fermat avec $p = 11$ et $a = 2$ donne $2^{10} \equiv 1 \pmod{11}$. Vérification : $2^{10} = 1\,024 = 11 \times 93 + 1$.
+:::
+
+::: resultat
+$$2^{10} \equiv 1 \pmod{11}$$
+:::
+
+::: attention Erreur fréquente
+Écrire $2^{11} \equiv 1 \pmod{11}$ : l’exposant est $p - 1 = 10$ ; la seconde forme du théorème donne $2^{11} \equiv 2 \pmod{11}$.
+:::
+
+## Question 2 : Reste de $2^{2026}$ modulo $11$
+
+::: methode
+Diviser l’exposant par $10$ : $2^{10q + r} = \left(2^{10}\right)^q \times 2^r$.
+:::
+
+::: etape Division de l’exposant
+$2026 = 10 \times 202 + 6$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+2^{2026} &= \left(2^{10}\right)^{202} \times 2^6 \\
+&\equiv 1 \times 64 \pmod{11} \\
+&\equiv 9 \pmod{11}
+\end{aligned}
+$$
+car $64 = 11 \times 5 + 9$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le reste de la division euclidienne de $2^{2026}$ par $11$ est $9$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant modulo $11$ au lieu de $10$ : c’est modulo $p - 1 = 10$ que l’on réduit l’exposant.
+:::
+
+## Question 3 : Reste de $3^{2026}$ modulo $13$
+
+::: methode
+Fermat donne $3^{12} \equiv 1 \pmod{13}$, mais une période plus courte simplifie : on calcule $3^3$.
+:::
+
+::: etape Une période plus courte
+$3^3 = 27 = 2 \times 13 + 1$, donc $3^3 \equiv 1 \pmod{13}$.
+:::
+
+::: etape Calcul
+$2026 = 3 \times 675 + 1$, donc
+$$
+\begin{aligned}
+3^{2026} &= \left(3^3\right)^{675} \times 3 \\
+&\equiv 3 \pmod{13}
+\end{aligned}
+$$
+:::
+
+::: etape Contrôle avec Fermat
+$2026 = 12 \times 168 + 10$, et $3^{10} = \left(3^3\right)^3 \times 3 \equiv 3 \pmod{13}$ : on trouve le même reste.
+:::
+
+::: resultat
+Le reste de la division euclidienne de $3^{2026}$ par $13$ est $3$.
+:::
+
+::: attention Erreur fréquente
+Croire que la période est toujours $p - 1$ : Fermat donne seulement $3^{12} \equiv 1$ ; ici la période vaut $3$, un diviseur de $12$.
+:::
+
+## Question 4 : $13$ divise $n^{13} - n$
+
+::: methode
+Seconde forme du petit théorème de Fermat : pour tout nombre premier $p$ et tout entier $a$, $a^p \equiv a \pmod{p}$.
+:::
+
+::: etape Application
+$13$ est premier : pour tout entier $n$, $n^{13} \equiv n \pmod{13}$, c’est-à-dire $13 \mid n^{13} - n$.
+:::
+
+::: etape Pourquoi cette forme vaut pour tout $n$
+Si $13$ ne divise pas $n$, on multiplie $n^{12} \equiv 1$ par $n$. Si $13$ divise $n$, les nombres $n^{13}$ et $n$ sont tous deux divisibles par $13$.
+:::
+
+::: resultat
+Pour tout entier $n$, $13$ divise $n^{13} - n$.
+:::
+
+::: attention Erreur fréquente
+Utiliser $n^{12} \equiv 1 \pmod{13}$ pour tout $n$ : c’est faux si $13$ divise $n$ ; la forme $n^{13} \equiv n$ évite d’exclure ce cas.
+:::
+
+## Question 5 : $13$ divise $2^{70} + 3^{70}$
+
+::: methode
+Calculer chaque reste modulo $13$ séparément, puis additionner les restes.
+:::
+
+::: etape Le terme $2^{70}$
+Fermat : $2^{12} \equiv 1 \pmod{13}$ et $70 = 12 \times 5 + 10$, donc $2^{70} \equiv 2^{10} = 1\,024 \pmod{13}$. Or $1\,024 = 13 \times 78 + 10$ : $2^{70} \equiv 10 \pmod{13}$.
+:::
+
+::: etape Le terme $3^{70}$
+$3^3 \equiv 1 \pmod{13}$ et $70 = 3 \times 23 + 1$, donc $3^{70} \equiv 3 \pmod{13}$.
+:::
+
+::: etape Somme
+$$2^{70} + 3^{70} \equiv 10 + 3 = 13 \equiv 0 \pmod{13}$$
+:::
+
+::: resultat
+$2^{70} + 3^{70}$ est divisible par $13$.
+:::
+
+::: attention Erreur fréquente
+Additionner les bases ou les exposants (écrire $5^{70}$) : les puissances ne se combinent pas ainsi ; on calcule chaque reste, puis on additionne les restes.
+:::
+
+::: retenir
+- Fermat : $a^{p-1} \equiv 1 \pmod{p}$ si $p$ premier ne divise pas $a$ ; on réduit alors l’exposant modulo $p - 1$.
+- La vraie période peut être un diviseur strict de $p - 1$.
+- $a^p \equiv a \pmod{p}$ vaut pour **tout** entier $a$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Fermat ($11$ premier ne divise pas $2$) ; $1\,024 = 11 \times 93 + 1$.
+2. $2026 = 10 \times 202 + 6$ : le reste est $2^6 = 64 \equiv 9$.
+3. $3^3 \equiv 1 \pmod{13}$ et $2026 = 3 \times 675 + 1$ : le reste est $3$.
+4. $n^{13} \equiv n \pmod{13}$ (petit théorème de Fermat).
+5. $2^{70} + 3^{70} \equiv 10 + 3 \equiv 0 \pmod{13}$.
+
+===
+
+=== Entraînement - Une infinité de nombres premiers de la forme 4k + 3
+Id: 7162
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On adapte la démonstration d’Euclide pour prouver qu’il existe une infinité de nombres premiers congrus à $3$ modulo $4$.
+
+1. Montrer qu’un nombre premier impair est congru à $1$ ou à $3$ modulo $4$.
+2. Montrer que le produit de deux entiers congrus à $1$ modulo $4$ est congru à $1$ modulo $4$.
+3. En déduire qu’un entier naturel congru à $3$ modulo $4$ a au moins un diviseur premier congru à $3$ modulo $4$.
+4. On suppose qu’il n’existe qu’un nombre fini de nombres premiers congrus à $3$ modulo $4$, notés $p_1, p_2, \ldots, p_r$, et on pose $N = 4p_1p_2 \cdots p_r - 1$. Montrer que $N \equiv 3 \pmod{4}$, puis qu’aucun des $p_i$ ne divise $N$. Conclure.
+5. Calculer $N$ dans le cas où la liste serait formée de $3$, $7$ et $11$, puis décomposer ce nombre.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les restes modulo $4$
+
+::: methode
+Disjonction des cas selon le reste de la division par $4$ (restes possibles : $0$, $1$, $2$, $3$).
+:::
+
+::: etape Restes pairs exclus
+Si $p \equiv 0$ ou $p \equiv 2 \pmod{4}$, alors $p$ est pair. Un nombre premier impair n’est donc congru ni à $0$, ni à $2$ modulo $4$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Tout nombre premier impair est congru à $1$ ou à $3$ modulo $4$.
+:::
+
+::: attention Erreur fréquente
+Oublier le cas $p = 2$ : il est premier et congru à $2$ modulo $4$ ; c’est pourquoi l’énoncé parle des nombres premiers **impairs**.
+:::
+
+## Question 2 : Produit de deux entiers congrus à $1$
+
+::: methode
+Les congruences sont compatibles avec la multiplication.
+:::
+
+::: etape Calcul
+Si $a \equiv 1 \pmod{4}$ et $b \equiv 1 \pmod{4}$, alors $ab \equiv 1 \times 1 = 1 \pmod{4}$.
+:::
+
+::: resultat
+Le produit de deux entiers congrus à $1$ modulo $4$ est congru à $1$ modulo $4$ (et de même pour un produit de plusieurs tels entiers).
+:::
+
+::: attention Erreur fréquente
+Croire que le produit de deux entiers congrus à $3$ est congru à $3$ : $3 \times 3 = 9 \equiv 1 \pmod{4}$.
+:::
+
+## Question 3 : Un diviseur premier congru à $3$
+
+::: methode
+Raisonner par l’absurde sur la décomposition en facteurs premiers.
+:::
+
+::: etape Facteurs impairs
+Soit $m \equiv 3 \pmod{4}$. $m$ est impair, donc tous ses facteurs premiers sont impairs : chacun est congru à $1$ ou à $3$ modulo $4$ (question 1).
+:::
+
+::: etape Par l’absurde
+Si tous ces facteurs étaient congrus à $1$, leur produit $m$ serait congru à $1$ modulo $4$ (question 2) : c’est impossible, puisque $m \equiv 3$.
+:::
+
+::: resultat
+Un entier congru à $3$ modulo $4$ a au moins un diviseur premier congru à $3$ modulo $4$.
+:::
+
+::: attention Erreur fréquente
+Conclure que $m$ lui-même est premier : $15 \equiv 3 \pmod{4}$ n’est pas premier, mais son diviseur $3$ est bien congru à $3$ modulo $4$.
+:::
+
+## Question 4 : L’entier $N$
+
+::: methode
+Construire, comme Euclide, un entier qu’aucun nombre premier de la liste ne divise.
+:::
+
+::: etape $N$ est congru à $3$
+$N = 4p_1 \cdots p_r - 1 \equiv -1 \equiv 3 \pmod{4}$, et $N \geqslant 4 \times 3 - 1 = 11$.
+:::
+
+::: etape Aucun $p_i$ ne divise $N$
+Si $p_i$ divisait $N$, comme il divise aussi $4p_1 \cdots p_r$, il diviserait la différence $4p_1 \cdots p_r - N = 1$ : c’est impossible.
+:::
+
+::: etape Conclusion
+D’après la question 3, $N$ a un diviseur premier congru à $3$ modulo $4$, qui n’est aucun des $p_i$ : la liste n’était pas complète. C’est une contradiction.
+:::
+
+::: resultat
+Il existe une infinité de nombres premiers congrus à $3$ modulo $4$.
+:::
+
+::: attention Erreur fréquente
+Affirmer que $N$ est premier : rien ne le garantit ; on sait seulement qu’il a un diviseur premier de la bonne forme, absent de la liste.
+:::
+
+## Question 5 : Un exemple
+
+::: methode
+Appliquer la construction, puis décomposer le nombre obtenu.
+:::
+
+::: etape Calcul de $N$
+$$N = 4 \times 3 \times 7 \times 11 - 1 = 923$$
+:::
+
+::: etape Décomposition
+$923$ n’est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$ ($923 = 7 \times 131 + 6$), ni par $11$ ($923 = 11 \times 83 + 10$), mais $923 = 13 \times 71$, et $71$ est premier.
+:::
+
+::: etape Lecture
+$13 = 4 \times 3 + 1$ et $71 = 4 \times 17 + 3$ : le facteur $71$ est un nombre premier congru à $3$ modulo $4$ qui n’était pas dans la liste.
+:::
+
+::: resultat
+$N = 923 = 13 \times 71$ ; son facteur $71$, congru à $3$ modulo $4$, est un nouveau nombre premier de la forme $4k + 3$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter au facteur $13$ : il est congru à $1$ modulo $4$ ; c’est l’autre facteur, $71$, qui a la forme cherchée.
+:::
+
+::: retenir
+- Méthode d’Euclide : fabriquer un entier qu’aucun nombre premier de la liste ne divise.
+- Raisonner modulo $4$ sur les facteurs premiers : un produit d’entiers congrus à $1$ reste congru à $1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les restes $0$ et $2$ donnent un nombre pair.
+2. $ab \equiv 1 \times 1 = 1 \pmod{4}$.
+3. Sinon le produit des facteurs premiers serait congru à $1$ modulo $4$.
+4. $N \equiv 3 \pmod{4}$ et aucun $p_i$ ne divise $N$ : contradiction, il y a une infinité de tels nombres premiers.
+5. $N = 923 = 13 \times 71$, et $71 \equiv 3 \pmod{4}$.
+
+===
+
+=== Entraînement - Factoriser pour conclure : équations et primalité
+Id: 7163
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Les questions sont indépendantes, sauf la question 5 qui utilise la question 4.
+
+1. Résoudre dans $\mathbb{N}^2$ l’équation $x^2 - y^2 = 15$.
+2. Vérifier que, pour tout entier $n$, $n^4 + 4 = (n^2 + 2n + 2)(n^2 - 2n + 2)$. En déduire que, pour $n \in \mathbb{N}$, $n^4 + 4$ n’est premier que pour $n = 1$.
+3. On pose $P(n) = n^2 + n + 41$. Vérifier que $P(0)$, $P(1)$ et $P(2)$ sont premiers, puis montrer que $P(40)$ ne l’est pas.
+4. Soit $p$ un nombre premier et $a$ un entier tel que $p$ divise $a^2$. Montrer que $p$ divise $a$.
+5. En déduire que $\sqrt{2}$ n’est pas un nombre rationnel.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $x^2 - y^2 = 15$
+
+::: methode
+Factoriser $x^2 - y^2 = (x - y)(x + y)$ : on cherche les écritures de $15$ comme produit de deux entiers naturels.
+:::
+
+::: etape Les facteurs possibles
+Avec $x$, $y$ entiers naturels, $x + y \geqslant 0$ ; le produit vaut $15 \gt 0$, donc $x - y \gt 0$, et $x - y \leqslant x + y$. Les possibilités sont $x - y = 1$ et $x + y = 15$, ou $x - y = 3$ et $x + y = 5$.
+:::
+
+::: etape Résoudre les systèmes
+- $x - y = 1$ et $x + y = 15$ donnent $x = 8$ et $y = 7$.
+- $x - y = 3$ et $x + y = 5$ donnent $x = 4$ et $y = 1$.
+
+Vérification : $64 - 49 = 15$ et $16 - 1 = 15$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les solutions sont $(8\,;7)$ et $(4\,;1)$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’écriture $15 = 1 \times 15$ et ne garder que $3 \times 5$ : on perd la solution $(8\,;7)$.
+:::
+
+## Question 2 : $n^4 + 4$
+
+::: methode
+Développer le produit, puis étudier les cas où un facteur vaut $1$.
+:::
+
+::: etape Développer
+$$
+\begin{aligned}
+&(n^2 + 2 + 2n)(n^2 + 2 - 2n) \\
+&= (n^2 + 2)^2 - (2n)^2 \\
+&= n^4 + 4n^2 + 4 - 4n^2 \\
+&= n^4 + 4
+\end{aligned}
+$$
+:::
+
+::: etape Les facteurs
+$n^2 - 2n + 2 = (n - 1)^2 + 1$ et, pour $n \in \mathbb{N}$, $n^2 + 2n + 2 \geqslant n^2 - 2n + 2$. Si $n \neq 1$, $(n - 1)^2 \geqslant 1$ : les deux facteurs valent au moins $2$, et $n^4 + 4$ est composé.
+:::
+
+::: etape Le cas $n = 1$
+$1^4 + 4 = 5$, qui est premier : le facteur $(n - 1)^2 + 1$ vaut alors $1$.
+:::
+
+::: resultat
+Pour $n \in \mathbb{N}$, $n^4 + 4$ est premier seulement pour $n = 1$ (il vaut alors $5$).
+:::
+
+::: attention Erreur fréquente
+Conclure dès qu’on a une factorisation : pour $n = 1$, l’un des facteurs vaut $1$, et $5$ est premier.
+:::
+
+## Question 3 : Le polynôme d’Euler
+
+::: methode
+Tester la primalité de $P(0)$, $P(1)$, $P(2)$ ; pour $P(40)$, factoriser en faisant apparaître $41$.
+:::
+
+::: etape Premières valeurs
+$P(0) = 41$, $P(1) = 43$ et $P(2) = 47$ ne sont divisibles ni par $2$, ni par $3$, ni par $5$, et $7^2 = 49$ dépasse ces trois nombres : ils sont premiers.
+:::
+
+::: etape La valeur $P(40)$
+$$
+\begin{aligned}
+P(40) &= 40 \times 40 + 40 + 41 \\
+&= 40 \times 41 + 41 \\
+&= 41^2 = 1\,681
+\end{aligned}
+$$
+:::
+
+::: point Remarque
+$P(n)$ est premier pour $n = 0, 1, \ldots, 39$ : des dizaines d’essais réussis ne prouvent jamais une propriété pour tout $n$.
+:::
+
+::: resultat
+$P(0) = 41$, $P(1) = 43$ et $P(2) = 47$ sont premiers, mais $P(40) = 41^2$ ne l’est pas.
+:::
+
+::: attention Erreur fréquente
+Généraliser à partir de quelques valeurs : un seul contre-exemple, ici $n = 40$, suffit à réfuter « $P(n)$ est toujours premier ».
+:::
+
+## Question 4 : Si $p$ divise $a^2$, alors $p$ divise $a$
+
+::: methode
+Utiliser la propriété « si un nombre premier divise un produit, il divise l’un des facteurs », conséquence du théorème de Gauss.
+:::
+
+::: etape Application
+$a^2 = a \times a$. Le nombre premier $p$ divise ce produit, donc il divise l’un des deux facteurs, c’est-à-dire $a$.
+:::
+
+::: etape L’hypothèse « premier » est indispensable
+$4$ divise $6^2 = 36$, mais $4$ ne divise pas $6$.
+:::
+
+::: resultat
+Si $p$ est premier et divise $a^2$, alors $p$ divise $a$.
+:::
+
+::: attention Erreur fréquente
+Appliquer ce résultat à un diviseur non premier : $4 \mid 36 = 6^2$, alors que $4 \nmid 6$.
+:::
+
+## Question 5 : $\sqrt{2}$ est irrationnel
+
+::: methode
+Raisonner par l’absurde avec une fraction irréductible.
+:::
+
+::: etape Hypothèse
+Supposons $\sqrt{2} = \frac{a}{b}$ avec $a$, $b$ entiers naturels non nuls et $\mathrm{PGCD}(a, b) = 1$. En élevant au carré : $a^2 = 2b^2$.
+:::
+
+::: etape Parité de $a$ puis de $b$
+$2$ divise $a^2$, donc $2$ divise $a$ (question 4) : $a = 2c$. Alors $4c^2 = 2b^2$, soit $b^2 = 2c^2$ : $2$ divise $b^2$, donc $2$ divise $b$.
+:::
+
+::: etape Contradiction
+$2$ divise à la fois $a$ et $b$, alors que $\mathrm{PGCD}(a, b) = 1$.
+:::
+
+::: resultat
+$\sqrt{2}$ n’est pas un nombre rationnel.
+:::
+
+::: attention Erreur fréquente
+Oublier de supposer la fraction irréductible : sans $\mathrm{PGCD}(a, b) = 1$, trouver $a$ et $b$ pairs ne contredit rien.
+:::
+
+::: retenir
+- Factoriser ($a^2 - b^2$, identités remarquables) permet de montrer qu’un entier est composé ou de résoudre une équation en nombres entiers.
+- Si un nombre premier $p$ divise $a^2$, alors $p$ divise $a$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(8\,;7)$ et $(4\,;1)$.
+2. Les deux facteurs valent au moins $2$ dès que $n \neq 1$ ; pour $n = 1$, $n^4 + 4 = 5$ est premier.
+3. $41$, $43$ et $47$ sont premiers ; $P(40) = 41^2$.
+4. $p$ premier divise $a \times a$, donc il divise $a$.
+5. $a^2 = 2b^2$ rend $a$ et $b$ pairs, ce qui contredit $\mathrm{PGCD}(a, b) = 1$.
+
+===
+
+=== Problème - Principe du chiffrement RSA
+Id: 1154
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On étudie un système de codage fondé sur l’arithmétique modulaire (principe du chiffrement RSA). On choisit deux nombres premiers $p = 17$ et $q = 23$.
+
+1. Vérifier que $p$ et $q$ sont premiers et calculer $n = pq$.
+2. Calculer $(p - 1)(q - 1)$ et $\mathrm{PGCD}(p - 1, q - 1)$.
+3. Trouver un entier $e$ tel que $1 \lt e \lt (p - 1)(q - 1)$ et $\mathrm{PGCD}\big(e, (p - 1)(q - 1)\big) = 1$.
+4. Pour la valeur de $e$ trouvée, déterminer un inverse de $e$ modulo $(p - 1)(q - 1)$ à l’aide de l’identité de Bézout.
+5. Un message $m$ est codé par le reste $c$ de $m^e$ modulo $n$. Pour $m = 100$ et $e = 3$, calculer $c$.
+6. Montrer que si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
+7. En appliquant le petit théorème de Fermat modulo $17$ et modulo $23$, démontrer que $c^{235} \equiv 100 \pmod{391}$ : le destinataire, qui connaît $d = 235$, retrouve le message.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $p$ et $q$ sont premiers ; calcul de $n$
+
+::: methode
+Tester les nombres premiers inférieurs ou égaux à la racine carrée.
+:::
+
+::: etape $17$ est premier
+$\sqrt{17} \approx 4{,}1$ : on teste $2$ et $3$. $17$ est impair et $17 = 3 \times 5 + 2$ : aucun ne divise $17$.
+:::
+
+::: etape $23$ est premier
+$\sqrt{23} \approx 4{,}8$ : $23$ est impair et $23 = 3 \times 7 + 2$.
+:::
+
+::: etape Calcul de $n$
+$$n = 17 \times 23 = 391$$
+:::
+
+::: resultat
+$17$ et $23$ sont premiers et $n = 391$.
+:::
+
+::: attention Erreur fréquente
+Tester $5$ pour $17$ ou $23$ : c’est inutile, car $5^2 = 25$ dépasse ces nombres ; seuls $2$ et $3$ sont à tester.
+:::
+
+## Question 2 : $(p - 1)(q - 1)$ et $\mathrm{PGCD}(16, 22)$
+
+::: methode
+Calcul direct, puis algorithme d’Euclide.
+:::
+
+::: etape Produit
+$(p - 1)(q - 1) = 16 \times 22 = 352$.
+:::
+
+::: etape PGCD
+$22 = 16 \times 1 + 6$, $16 = 6 \times 2 + 4$, $6 = 4 \times 1 + 2$, $4 = 2 \times 2 + 0$.
+:::
+
+::: resultat
+$(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
+:::
+
+::: attention Erreur fréquente
+Confondre $(p - 1)(q - 1) = 352$ avec $n - 1 = 390$ : c’est le produit $16 \times 22$ qui sert à fabriquer les clés.
+:::
+
+## Question 3 : Choix de $e$
+
+::: methode
+$352$ est pair : tester de petits entiers impairs.
+:::
+
+::: etape Tester $e = 3$
+$352 = 3 \times 117 + 1$ puis $3 = 1 \times 3 + 0$ : $\mathrm{PGCD}(3, 352) = 1$, et $1 \lt 3 \lt 352$.
+:::
+
+::: resultat
+$e = 3$ convient.
+:::
+
+::: attention Erreur fréquente
+Choisir $e = 2$ ou un autre nombre pair : $352$ est pair, donc $\mathrm{PGCD}(e, 352)$ vaudrait au moins $2$.
+:::
+
+## Question 4 : Inverse de $3$ modulo $352$
+
+::: methode
+Écrire une relation de Bézout $3u + 352v = 1$.
+:::
+
+::: etape Relation de Bézout
+$352 = 3 \times 117 + 1$ donne $1 = 352 - 3 \times 117$, soit $3 \times (-117) \equiv 1 \pmod{352}$.
+:::
+
+::: etape Inverse positif
+$-117 + 352 = 235$, donc $3 \times 235 \equiv 1 \pmod{352}$. Vérification : $3 \times 235 = 705 = 2 \times 352 + 1$.
+:::
+
+::: resultat
+$d = 235$ est un inverse de $3$ modulo $352$.
+:::
+
+::: attention Erreur fréquente
+Garder l’inverse négatif $-117$ : on veut une clé secrète positive, $-117 + 352 = 235$.
+:::
+
+## Question 5 : Coder $m = 100$
+
+::: methode
+Calculer $100^3$ modulo $391$ en réduisant après chaque multiplication.
+:::
+
+::: etape Carré
+$100^2 = 10\,000 = 391 \times 25 + 225$, donc $100^2 \equiv 225 \pmod{391}$.
+:::
+
+::: etape Cube
+$100^3 \equiv 225 \times 100 = 22\,500 \pmod{391}$, et $22\,500 = 391 \times 57 + 213$.
+:::
+
+::: resultat
+$$c = 213$$
+:::
+
+::: attention Erreur fréquente
+Réduire modulo $352$ au lieu de $391$ : le chiffrement se fait modulo $n = 391$ ; $352$ ne sert qu’à calculer la clé secrète.
+:::
+
+## Question 6 : $m^{p-1} \equiv 1 \pmod{p}$
+
+::: methode
+Appliquer le petit théorème de Fermat.
+:::
+
+::: etape Hypothèses
+$p = 17$ est premier et $\mathrm{PGCD}(m, 17) = 1$, donc $17$ ne divise pas $m$.
+:::
+
+::: etape Petit théorème de Fermat
+Pour $p$ premier ne divisant pas $m$ : $m^{p-1} \equiv 1 \pmod{p}$, ici $m^{16} \equiv 1 \pmod{17}$.
+:::
+
+::: resultat
+Si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
+:::
+
+::: attention Erreur fréquente
+Appliquer le petit théorème de Fermat sans vérifier que $p$ ne divise pas $m$ : pour $m = 17$, $m^{16}$ est un multiple de $17$, donc congru à $0$ modulo $17$.
+:::
+
+## Question 7 : Le déchiffrement
+
+::: methode
+Écrire $3 \times 235 = 705 = 1 + 704$, appliquer le petit théorème de Fermat modulo $17$ puis modulo $23$, et conclure avec le corollaire du théorème de Gauss.
+:::
+
+::: etape L’exposant
+$c \equiv 100^3 \pmod{391}$, donc $c^{235} \equiv 100^{705} \pmod{391}$, avec $705 = 1 + 704$ et $704 = 16 \times 44 = 22 \times 32$.
+:::
+
+::: etape Modulo $17$
+$17$ est premier et ne divise pas $100$ : $100^{16} \equiv 1 \pmod{17}$, donc
+$$
+\begin{aligned}
+100^{705} &= 100 \times \left(100^{16}\right)^{44} \\
+&\equiv 100 \pmod{17}
+\end{aligned}
+$$
+:::
+
+::: etape Modulo $23$
+$23$ est premier et ne divise pas $100$ : $100^{22} \equiv 1 \pmod{23}$, donc
+$$
+\begin{aligned}
+100^{705} &= 100 \times \left(100^{22}\right)^{32} \\
+&\equiv 100 \pmod{23}
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+$17$ et $23$ divisent $100^{705} - 100$ et sont premiers entre eux : leur produit $391$ divise $100^{705} - 100$ (corollaire du théorème de Gauss). Donc $c^{235} \equiv 100 \pmod{391}$.
+:::
+
+::: point Vérification en Python
+`pow(213, 235, 391)` renvoie `100`.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$c^{235} \equiv 100 \pmod{391}$ : le destinataire retrouve le message $m = 100$.
+:::
+
+::: attention Erreur fréquente
+Appliquer le petit théorème de Fermat modulo $391$ : $391 = 17 \times 23$ n’est pas premier ; on travaille modulo $17$ et modulo $23$ séparément, puis on conclut avec le corollaire de Gauss.
+:::
+
+::: retenir
+- RSA : $n = pq$, $e$ premier avec $(p - 1)(q - 1)$, $d$ inverse de $e$ ; on chiffre par $c \equiv m^e$ et on déchiffre par $m \equiv c^d \pmod{n}$.
+- Preuve du déchiffrement : Fermat modulo $p$ et modulo $q$, puis corollaire du théorème de Gauss.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $17$ et $23$ sont premiers (aucun diviseur premier inférieur à leur racine carrée) ; $n = 391$.
+2. $(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
+3. $e = 3$ convient : $\mathrm{PGCD}(3, 352) = 1$.
+4. $3 \times 235 = 705 = 2 \times 352 + 1$ : $235$ est un inverse de $3$ modulo $352$.
+5. $c = 213$.
+6. Petit théorème de Fermat : $p$ premier et $p \nmid m$ donnent $m^{p-1} \equiv 1 \pmod{p}$.
+7. $100^{705} \equiv 100$ modulo $17$ et modulo $23$, donc modulo $391$ : $c^{235} \equiv 100 \pmod{391}$.
+
+===
+
+=== Problème - Pour tout entier n, 42 divise n⁷ − n
+Id: 7164
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le but est de démontrer que, pour tout entier $n$, $n^7 - n$ est divisible par $42$, puis que $42$ est le meilleur entier possible.
+
+1. Décomposer $42$ en produit de facteurs premiers.
+2. Démontrer que, pour tout entier $n$, $n^7 \equiv n \pmod{7}$.
+3. Démontrer que, pour tout entier $n$, $n^7 \equiv n \pmod{2}$ et $n^7 \equiv n \pmod{3}$.
+4. En déduire que $42$ divise $n^7 - n$ pour tout entier $n$.
+5. Calculer $2^7 - 2$ et $3^7 - 3$, puis leur PGCD. En déduire que $42$ est le plus grand entier qui divise $n^7 - n$ pour tout entier $n$.
+6. L’entier $n^7 - n$ est-il toujours divisible par $5$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Décomposer $42$
+
+::: methode
+Diviser par les plus petits nombres premiers possibles.
+:::
+
+::: etape Divisions
+$42 = 2 \times 21 = 2 \times 3 \times 7$.
+:::
+
+::: resultat
+$$42 = 2 \times 3 \times 7$$
+:::
+
+::: attention Erreur fréquente
+Écrire $42 = 6 \times 7$ et s’arrêter : $6$ n’est pas premier.
+:::
+
+## Question 2 : Modulo $7$
+
+::: methode
+Seconde forme du petit théorème de Fermat : pour tout nombre premier $p$ et tout entier $a$, $a^p \equiv a \pmod{p}$.
+:::
+
+::: etape Application
+$7$ est premier : pour tout entier $n$, $n^7 \equiv n \pmod{7}$, même lorsque $7$ divise $n$.
+:::
+
+::: resultat
+Pour tout entier $n$, $n^7 \equiv n \pmod{7}$.
+:::
+
+::: attention Erreur fréquente
+Utiliser $n^6 \equiv 1 \pmod{7}$ pour tout $n$ : c’est faux pour $n = 7$ ; la forme $n^7 \equiv n$ vaut pour tous les entiers.
+:::
+
+## Question 3 : Modulo $2$ et modulo $3$
+
+::: methode
+Appliquer Fermat avec $p = 2$ et $p = 3$, puis remonter jusqu’à l’exposant $7$.
+:::
+
+::: etape Modulo $2$
+Fermat avec $p = 2$ : $n^2 \equiv n \pmod{2}$. Alors $n^3 = n^2 \times n \equiv n^2 \equiv n$, et de proche en proche $n^7 \equiv n \pmod{2}$ : $n$ et $n^7$ ont la même parité.
+:::
+
+::: etape Modulo $3$
+Fermat avec $p = 3$ : $n^3 \equiv n \pmod{3}$. Alors
+$$
+\begin{aligned}
+n^7 &= n^3 \times n^3 \times n \\
+&\equiv n \times n \times n \pmod{3} \\
+&\equiv n^3 \equiv n \pmod{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier $n$, $n^7 \equiv n \pmod{2}$ et $n^7 \equiv n \pmod{3}$.
+:::
+
+::: attention Erreur fréquente
+Appliquer Fermat « avec l’exposant $7$ » modulo $3$ : Fermat donne $n^3 \equiv n \pmod{3}$, et on écrit $7 = 3 + 3 + 1$ pour se ramener à l’exposant $3$.
+:::
+
+## Question 4 : $42$ divise $n^7 - n$
+
+::: methode
+Corollaire du théorème de Gauss, appliqué deux fois.
+:::
+
+::: etape De $2$ et $3$ à $6$
+$2$ et $3$ sont premiers entre eux et divisent $n^7 - n$ : leur produit $6$ divise $n^7 - n$.
+:::
+
+::: etape De $6$ et $7$ à $42$
+$6$ et $7$ sont premiers entre eux et divisent $n^7 - n$ : leur produit $42$ divise $n^7 - n$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout entier $n$, $42$ divise $n^7 - n$.
+:::
+
+::: attention Erreur fréquente
+Multiplier des diviseurs qui ne sont pas premiers entre eux : $2$ et $6$ divisent $6$, mais $12$ ne divise pas $6$ ; ici $2$, $3$ et $7$ sont bien premiers entre eux deux à deux.
+:::
+
+## Question 5 : $42$ est le meilleur entier
+
+::: methode
+Un entier qui divise $n^7 - n$ pour tout $n$ divise en particulier les valeurs obtenues pour $n = 2$ et $n = 3$, donc leur PGCD.
+:::
+
+::: etape Deux valeurs
+$2^7 - 2 = 126 = 2 \times 3^2 \times 7$ et $3^7 - 3 = 2\,184 = 2^3 \times 3 \times 7 \times 13$.
+:::
+
+::: etape PGCD
+Facteurs communs avec les plus petits exposants : $\mathrm{PGCD}(126, 2\,184) = 2 \times 3 \times 7 = 42$.
+:::
+
+::: etape Conclusion
+Si $D$ divise $n^7 - n$ pour tout $n$, alors $D$ divise $126$ et $2\,184$, donc $D$ divise $42$ : $D \leqslant 42$. Et $42$ convient d’après la question 4.
+:::
+
+::: resultat
+$42$ est le plus grand entier qui divise $n^7 - n$ pour tout entier $n$.
+:::
+
+::: attention Erreur fréquente
+Se fier à une seule valeur : $126$ est divisible par $63$, mais $63$ ne divise pas $2\,184$ ; il faut le PGCD de plusieurs valeurs.
+:::
+
+## Question 6 : Divisibilité par $5$
+
+::: methode
+Pour montrer qu’une propriété est fausse en général, un contre-exemple suffit.
+:::
+
+::: etape Contre-exemple
+Pour $n = 2$ : $2^7 - 2 = 126 = 5 \times 25 + 1$, donc $5$ ne divise pas $126$.
+:::
+
+::: etape Explication
+Fermat donne $n^5 \equiv n \pmod{5}$, d’où $n^7 = n^5 \times n^2 \equiv n^3 \pmod{5}$, qui n’est pas toujours congru à $n$ : $2^3 = 8 \equiv 3$, alors que $2 \not\equiv 3 \pmod{5}$.
+:::
+
+::: resultat
+Non : pour $n = 2$, l’entier $n^7 - n = 126$ n’est pas divisible par $5$.
+:::
+
+::: attention Erreur fréquente
+Croire que $n^7 \equiv n$ modulo tout nombre premier : c’est vrai pour $p = 7$, et pour $p = 2$ et $p = 3$ car $p - 1$ divise $6$, mais pas pour $p = 5$.
+:::
+
+::: retenir
+- Pour tout nombre premier $p$ et tout entier $n$, $n^p \equiv n \pmod{p}$.
+- Pour montrer qu’un produit de nombres premiers distincts divise une expression, on montre que chacun la divise, puis on applique le corollaire du théorème de Gauss.
+- Le PGCD de quelques valeurs majore le meilleur diviseur commun.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $42 = 2 \times 3 \times 7$.
+2. Fermat avec $p = 7$ : $n^7 \equiv n \pmod{7}$.
+3. Fermat avec $p = 2$ et $p = 3$, puis $n^7 = n^3 \times n^3 \times n$.
+4. $2$, $3$ et $7$ divisent $n^7 - n$ et sont premiers entre eux deux à deux : $42$ divise $n^7 - n$.
+5. $126$ et $2\,184$ ont pour PGCD $42$ : aucun entier plus grand ne convient.
+6. Non : $126$ n’est pas divisible par $5$.
+
+===
+
+=== DS - Nombres de Mersenne
+Id: 7165
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour tout entier $n \geqslant 2$, on note $M_n = 2^n - 1$ (nombres de Mersenne).
+
+1. Calculer $M_2$, $M_3$, $M_4$, $M_5$, $M_6$ et $M_7$. Lesquels sont premiers ?
+2. Soit $a$ et $b$ des entiers au moins égaux à $2$. Démontrer que $2^a - 1$ divise $2^{ab} - 1$. En déduire que, si $M_n$ est premier, alors $n$ est premier.
+3. Démontrer que la réciproque est fausse en vérifiant que $M_{11} = 23 \times 89$.
+4. Soit $p$ un diviseur premier de $M_{11}$, et $k$ le plus petit entier naturel non nul tel que $2^k \equiv 1 \pmod{p}$.
+   - a) Justifier que $k$ existe, puis démontrer que $k$ divise $11$ (on pourra écrire la division euclidienne de $11$ par $k$). En déduire que $k = 11$.
+   - b) À l’aide du petit théorème de Fermat, démontrer que $11$ divise $p - 1$.
+   - c) En déduire que $p$ est de la forme $22j + 1$, et retrouver les diviseurs $23$ et $89$.
+5. On considère la fonction Python suivante, qui renvoie `True` si l’entier $m \geqslant 2$ est premier.
+
+```python
+def premier(m):
+    d = 2
+    while d * d <= m:
+        if m % d == 0:
+            return False
+        d = d + 1
+    return True
+```
+
+Quelle liste ce programme affiche-t-il ? Commenter le cas de $n = 11$.
+
+```python
+L = [n for n in range(2, 21)
+     if premier(2**n - 1)]
+print(L)
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les premiers nombres de Mersenne
+
+::: methode
+Calculer, puis tester la primalité en cherchant un diviseur premier inférieur ou égal à la racine carrée.
+:::
+
+::: etape Valeurs
+| $n$ | $M_n$ | Premier ? |
+|---|---|---|
+| $2$ | $3$ | oui |
+| $3$ | $7$ | oui |
+| $4$ | $15 = 3 \times 5$ | non |
+| $5$ | $31$ | oui |
+| $6$ | $63 = 7 \times 9$ | non |
+| $7$ | $127$ | oui |
+:::
+
+::: etape Justifier pour $31$ et $127$
+$\sqrt{31} \lt 6$ et $31$ n’est divisible ni par $2$, ni par $3$, ni par $5$. $\sqrt{127} \lt 12$ et $127$ n’est divisible ni par $2$, $3$, $5$, ni par $7$ ($127 = 7 \times 18 + 1$), ni par $11$ ($127 = 11 \times 11 + 6$).
+:::
+
+[IMAGE_1]
+
+::: resultat
+$M_2 = 3$, $M_3 = 7$, $M_5 = 31$ et $M_7 = 127$ sont premiers ; $M_4 = 15$ et $M_6 = 63$ ne le sont pas.
+:::
+
+::: attention Erreur fréquente
+Croire que $M_n$ est premier pour tout $n$ : dès $n = 4$, $M_4 = 15 = 3 \times 5$.
+:::
+
+## Question 2 : Si $M_n$ est premier, $n$ est premier
+
+::: methode
+Travailler modulo $2^a - 1$ : dans cette congruence, $2^a \equiv 1$.
+:::
+
+::: etape Divisibilité
+$2^a \equiv 1 \pmod{2^a - 1}$, donc
+$$
+\begin{aligned}
+2^{ab} &= \left(2^a\right)^b \\
+&\equiv 1^b = 1 \pmod{2^a - 1}
+\end{aligned}
+$$
+Ainsi $2^a - 1$ divise $2^{ab} - 1$.
+:::
+
+::: etape Contraposée
+Si $n$ n’est pas premier, $n = ab$ avec $2 \leqslant a \lt n$ et $b \geqslant 2$. Alors $2^a - 1$ divise $M_n$, avec $3 \leqslant 2^a - 1 \lt M_n$ : $M_n$ n’est pas premier. Par contraposée, si $M_n$ est premier, alors $n$ est premier.
+:::
+
+::: resultat
+$2^a - 1$ divise $2^{ab} - 1$ ; si $M_n$ est premier, alors $n$ est premier.
+:::
+
+::: attention Erreur fréquente
+Confondre une implication et sa réciproque : on a montré « $M_n$ premier $\Rightarrow$ $n$ premier », pas l’inverse (voir la question 3).
+:::
+
+## Question 3 : Le contre-exemple $M_{11}$
+
+::: methode
+Calculer le produit et le comparer à $2^{11} - 1$.
+:::
+
+::: etape Calcul
+$2^{11} = 2\,048$, donc $M_{11} = 2\,047$, et $23 \times 89 = 2\,047$.
+:::
+
+::: etape Conclusion
+$11$ est premier, mais $M_{11} = 23 \times 89$ ne l’est pas.
+:::
+
+::: resultat
+La réciproque est fausse : $11$ est premier et $M_{11} = 23 \times 89$ est composé.
+:::
+
+::: attention Erreur fréquente
+Chercher à confirmer la réciproque par des exemples ($n = 2$, $3$, $5$, $7$) : un seul contre-exemple, $n = 11$, suffit à la réfuter.
+:::
+
+## Question 4 : Les diviseurs premiers de $M_{11}$
+
+::: methode
+Écrire une division euclidienne de l’exposant par $k$, puis utiliser la minimalité de $k$.
+:::
+
+::: etape a) Existence de $k$
+$p$ divise $2^{11} - 1$, donc $2^{11} \equiv 1 \pmod{p}$ : l’ensemble des entiers $m \geqslant 1$ tels que $2^m \equiv 1 \pmod{p}$ n’est pas vide. Il a donc un plus petit élément $k$.
+:::
+
+::: etape a) $k$ divise $11$
+On écrit $11 = kq + r$ avec $0 \leqslant r \lt k$. Alors
+$$
+\begin{aligned}
+1 \equiv 2^{11} &= \left(2^k\right)^q \times 2^r \\
+&\equiv 2^r \pmod{p}
+\end{aligned}
+$$
+Si $r \geqslant 1$, cela contredit la minimalité de $k$ ; donc $r = 0$ et $k$ divise $11$. Comme $11$ est premier, $k = 1$ ou $k = 11$. Or $2^1 - 1 = 1$ n’est pas divisible par $p$ : $k \neq 1$, donc $k = 11$.
+:::
+
+::: etape b) Fermat
+$M_{11}$ est impair, donc $p \neq 2$ et $p$ ne divise pas $2$ : $2^{p-1} \equiv 1 \pmod{p}$. Le même raisonnement (division euclidienne de $p - 1$ par $k$) montre que $k = 11$ divise $p - 1$.
+:::
+
+::: etape c) Forme de $p$
+$p$ est impair, donc $p - 1$ est pair. $2$ et $11$ sont premiers entre eux et divisent $p - 1$, donc $22$ divise $p - 1$ : $p = 22j + 1$. On retrouve $23 = 22 \times 1 + 1$ et $89 = 22 \times 4 + 1$.
+:::
+
+::: point Intérêt
+Pour factoriser $2\,047$, il suffit de tester les diviseurs de la forme $22j + 1$ compris entre $2$ et $\sqrt{2\,047} \approx 45{,}2$ : ce sont $23$ et $45$, et $45$ n’est pas premier. Un seul essai donne $2\,047 = 23 \times 89$.
+:::
+
+::: resultat
+$k = 11$, $11$ divise $p - 1$, et les diviseurs premiers de $M_{11}$ sont de la forme $22j + 1$ : ce sont $23$ et $89$.
+:::
+
+::: attention Erreur fréquente
+Affirmer directement « $k = 11$ car $2^{11} \equiv 1$ » : cela montre seulement que $k \leqslant 11$ ; c’est la division euclidienne qui prouve que $k$ divise $11$.
+:::
+
+## Question 5 : Le programme Python
+
+::: methode
+Comprendre la fonction : elle cherche un diviseur $d$ de $m$ entre $2$ et $\sqrt{m}$.
+:::
+
+::: etape Ce que fait la fonction
+`premier(m)` renvoie `False` dès qu’elle trouve un diviseur $d$ tel que $d^2 \leqslant m$, et `True` sinon : c’est le test de primalité du cours.
+:::
+
+::: etape Liste affichée
+D’après la question 2, $M_n$ est composé dès que $n$ est composé. Parmi les nombres premiers $n \leqslant 20$, seul $M_{11}$ est composé. Le programme affiche :
+```console
+[2, 3, 5, 7, 13, 17, 19]
+```
+:::
+
+::: etape Le cas $n = 11$
+$11$ est premier mais n’apparaît pas : $M_{11} = 23 \times 89$ (question 3).
+:::
+
+::: resultat
+Le programme affiche `[2, 3, 5, 7, 13, 17, 19]` : $11$ en est absent, bien qu’il soit premier.
+:::
+
+::: attention Erreur fréquente
+Croire que la liste contient tous les nombres premiers jusqu’à $20$ : $11$ manque, car $M_{11}$ est composé.
+:::
+
+::: retenir
+- $2^a - 1$ divise $2^{ab} - 1$ : si $M_n$ est premier, $n$ est premier ; la réciproque est fausse ($M_{11}$).
+- Le plus petit $k \geqslant 1$ tel que $a^k \equiv 1 \pmod{p}$ divise tout exposant $m$ tel que $a^m \equiv 1$, en particulier $p - 1$ (Fermat).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $M_2 = 3$, $M_3 = 7$, $M_4 = 15$, $M_5 = 31$, $M_6 = 63$, $M_7 = 127$ : premiers pour $n = 2$, $3$, $5$, $7$.
+2. $2^a \equiv 1 \pmod{2^a - 1}$ donne $2^{ab} \equiv 1$ ; contraposée.
+3. $23 \times 89 = 2\,047 = M_{11}$, avec $11$ premier.
+4. $k = 11$, puis $11 \mid p - 1$ (Fermat) et $p = 22j + 1$ : $23$ et $89$.
+5. `[2, 3, 5, 7, 13, 17, 19]` : $11$ est absent.
+
+===
+
+=== DS - Synthèse d’arithmétique : divisibilité, congruences, nombres premiers
+Id: 1155
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Ce devoir de synthèse reprend tout le programme d’arithmétique. Les parties sont indépendantes.
+
+**Partie A — Divisibilité et PGCD**
+
+1. Montrer que, pour tout entier naturel $n$, $n(n+1)(n+2)$ est divisible par $6$.
+
+2. Calculer $\mathrm{PGCD}(252, 180)$ par l’algorithme d’Euclide.
+
+3. Déterminer une relation de Bézout pour $252$ et $180$.
+
+**Partie B — Congruences**
+
+4. Déterminer le reste de la division euclidienne de $3^{2024}$ par $7$.
+
+5. Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 7 \pmod{13}$.
+
+6. Résoudre dans $\mathbb{Z}$ la congruence $12x \equiv 18 \pmod{30}$.
+
+**Partie C — Nombres premiers**
+
+7. Décomposer $2\,024$ en produit de facteurs premiers.
+
+8. Déterminer le nombre de diviseurs positifs de $2\,024$.
+
+9. Montrer que si $p$ est un nombre premier avec $p \ge 5$, alors $p^2 \equiv 1 \pmod{24}$.
+
+**Partie D — Synthèse**
+
+10. Montrer que, pour tout entier naturel $n$, $7^{2n} + 2 \times 7^n - 3$ est divisible par $6$.
+
+11. Résoudre dans $\mathbb{Z}^2$ l’équation $8x + 15y = 1$.
+
+12. Résoudre dans $\mathbb{Z}$ le système
+$$\begin{cases} x \equiv 1 \pmod{3} \\ x \equiv 2 \pmod{5} \\ x \equiv 4 \pmod{7} \end{cases}$$
+
+Étapes:
+<!-- optitab:1 -->
+**Partie A : Divisibilité et PGCD**
+
+## Question 1 : Montrer que $6$ divise $n(n+1)(n+2)$
+
+::: methode
+Montrer la divisibilité par $2$ et par $3$, puis utiliser que $2$ et $3$ sont premiers entre eux.
+:::
+
+::: etape Divisibilité par $2$
+Parmi les deux entiers consécutifs $n$ et $n + 1$, l’un est pair : $2$ divise $N = n(n+1)(n+2)$.
+:::
+
+::: etape Divisibilité par $3$
+Disjonction des cas selon le reste de $n$ modulo $3$ :
+- si $n \equiv 0 \pmod{3}$, $3 \mid n$ ;
+- si $n \equiv 1 \pmod{3}$, $n + 2 \equiv 0 \pmod{3}$ ;
+- si $n \equiv 2 \pmod{3}$, $n + 1 \equiv 0 \pmod{3}$.
+
+Dans tous les cas, l’un des trois facteurs est multiple de $3$ : $3 \mid N$.
+:::
+
+::: etape Conclusion
+$2$ et $3$ sont premiers entre eux et divisent $N$, donc leur produit $6$ divise $N$ (corollaire du théorème de Gauss).
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $6 \mid n(n+1)(n+2)$.
+:::
+
+::: attention Erreur fréquente
+Montrer la divisibilité par $2$ et par $3$ sans conclure correctement : c’est parce que $2$ et $3$ sont premiers entre eux que $6$ divise le produit (corollaire de Gauss).
+:::
+
+## Question 2 : $\mathrm{PGCD}(252, 180)$
+
+::: methode
+Divisions euclidiennes successives : le dernier reste non nul est le PGCD.
+:::
+
+::: etape Algorithme d’Euclide
+| Division euclidienne | Reste |
+|---|---|
+| $252 = 180 \times 1 + 72$ | $72$ |
+| $180 = 72 \times 2 + 36$ | $36$ |
+| $72 = 36 \times 2 + 0$ | $0$ |
+:::
+
+::: resultat
+$$\mathrm{PGCD}(252, 180) = 36$$
+:::
+
+::: attention Erreur fréquente
+Répondre le dernier reste, $0$, ou le dernier quotient, $2$ : le PGCD est le dernier reste non nul, $36$.
+:::
+
+## Question 3 : Relation de Bézout pour $252$ et $180$
+
+::: methode
+Remonter l’algorithme d’Euclide en isolant les restes.
+:::
+
+::: etape Isoler les restes
+$72 = 252 - 180$ et $36 = 180 - 72 \times 2$.
+:::
+
+::: etape Remontée
+$$
+\begin{aligned}
+36 &= 180 - 2 \times (252 - 180) \\
+&= 180 \times 3 - 252 \times 2 \\
+&= 252 \times (-2) + 180 \times 3
+\end{aligned}
+$$
+Vérification : $-504 + 540 = 36$.
+:::
+
+::: resultat
+$$252 \times (-2) + 180 \times 3 = 36$$
+:::
+
+::: attention Erreur fréquente
+Oublier les parenthèses en remplaçant $72$ : on écrit $180 - 2 \times (252 - 180)$, et non $180 - 2 \times 252 - 180$.
+:::
+
+**Partie B : Congruences**
+
+## Question 4 : Reste de $3^{2024}$ modulo $7$
+
+::: methode
+Chercher la période des restes de $3^k$ modulo $7$, puis diviser l’exposant par cette période.
+:::
+
+::: etape Premières puissances
+$3^1 \equiv 3$, $3^2 = 9 \equiv 2$, $3^3 \equiv 2 \times 3 = 6$, $3^4 \equiv 6 \times 3 = 18 \equiv 4$, $3^5 \equiv 4 \times 3 = 12 \equiv 5$, $3^6 \equiv 5 \times 3 = 15 \equiv 1 \pmod{7}$.
+:::
+
+[IMAGE_1]
+
+::: etape Utiliser la période $6$
+$2024 = 6 \times 337 + 2$, donc
+$$
+\begin{aligned}
+3^{2024} &= \left(3^6\right)^{337} \times 3^2 \\
+&\equiv 1^{337} \times 9 \pmod{7} \\
+&\equiv 2 \pmod{7}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le reste de la division de $3^{2024}$ par $7$ est $2$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant modulo $7$ au lieu de la période $6$ : on écrit $2024 = 6 \times 337 + 2$.
+:::
+
+## Question 5 : Résoudre $5x \equiv 7 \pmod{13}$
+
+::: methode
+$\mathrm{PGCD}(5, 13) = 1$ : multiplier par un inverse de $5$ modulo $13$.
+:::
+
+::: etape Inverse de $5$ modulo $13$
+Euclide : $13 = 5 \times 2 + 3$, $5 = 3 \times 1 + 2$, $3 = 2 \times 1 + 1$. En remontant :
+$$
+\begin{aligned}
+1 &= 3 - 2 = 3 - (5 - 3) = 3 \times 2 - 5 \\
+&= (13 - 5 \times 2) \times 2 - 5 \\
+&= 13 \times 2 - 5 \times 5
+\end{aligned}
+$$
+Donc $5 \times (-5) \equiv 1 \pmod{13}$, et $-5 \equiv 8$ : $8$ est un inverse de $5$ modulo $13$ ($5 \times 8 = 40 = 3 \times 13 + 1$).
+:::
+
+::: etape Résolution
+$$5x \equiv 7 \pmod{13} \iff x \equiv 8 \times 7 = 56 \equiv 4 \pmod{13}$$
+Vérification : $5 \times 4 = 20 = 13 + 7$.
+:::
+
+::: resultat
+Les solutions sont les entiers $x = 4 + 13k$, $k \in \mathbb{Z}$.
+:::
+
+::: attention Erreur fréquente
+Diviser par $5$ : $\frac{7}{5}$ n’a pas de sens modulo $13$ ; on multiplie par l’inverse $8$ de $5$.
+:::
+
+## Question 6 : Résoudre $12x \equiv 18 \pmod{30}$
+
+::: methode
+$d = \mathrm{PGCD}(12, 30)$ ; s’il divise $18$, diviser $12$, $18$ et $30$ par $d$.
+:::
+
+::: etape Simplifier
+$d = \mathrm{PGCD}(12, 30) = 6$ divise $18$. Comme $30 \mid 12x - 18 \iff 5 \mid 2x - 3$ :
+$$12x \equiv 18 \pmod{30} \iff 2x \equiv 3 \pmod{5}$$
+:::
+
+::: etape Résoudre modulo $5$
+$2 \times 3 = 6 \equiv 1 \pmod{5}$ : $3$ est un inverse de $2$. Donc $x \equiv 3 \times 3 = 9 \equiv 4 \pmod{5}$.
+:::
+
+::: etape Revenir modulo $30$
+$x = 4 + 5k$ : modulo $30$, cela donne $4, 9, 14, 19, 24, 29$ (six solutions, autant que $d = 6$).
+:::
+
+::: resultat
+$x \equiv 4 \pmod{5}$, c’est-à-dire $x \equiv 4, 9, 14, 19, 24$ ou $29 \pmod{30}$.
+:::
+
+::: attention Erreur fréquente
+Diviser $12$ et $18$ par $6$ sans diviser le module : on obtiendrait une congruence modulo $30$ qui n’a pas les mêmes solutions ; il faut aussi diviser $30$ par $6$.
+:::
+
+**Partie C : Nombres premiers**
+
+## Question 7 : Décomposer $2\,024$
+
+::: methode
+Diviser par les plus petits nombres premiers possibles.
+:::
+
+::: etape Divisions successives
+$2\,024 = 2 \times 1\,012 = 2^2 \times 506 = 2^3 \times 253$, puis $253 = 11 \times 23$ ($253$ n’est divisible ni par $3$, ni par $5$, ni par $7$). $11$ et $23$ sont premiers.
+:::
+
+::: resultat
+$$2\,024 = 2^3 \times 11 \times 23$$
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $2^3 \times 253$ : $253 = 11 \times 23$ n’est pas premier.
+:::
+
+## Question 8 : Nombre de diviseurs positifs de $2\,024$
+
+::: methode
+Si $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$, le nombre de diviseurs positifs est $(\alpha_1 + 1) \cdots (\alpha_k + 1)$.
+:::
+
+::: etape Calcul
+Un diviseur positif s’écrit $2^{\beta_1} \times 11^{\beta_2} \times 23^{\beta_3}$ avec $0 \le \beta_1 \le 3$, $0 \le \beta_2 \le 1$, $0 \le \beta_3 \le 1$ :
+$$(3 + 1)(1 + 1)(1 + 1) = 16$$
+:::
+
+::: resultat
+$2\,024$ a $16$ diviseurs positifs.
+:::
+
+::: attention Erreur fréquente
+Oublier l’exposant $0$ et compter $3 \times 1 \times 1 = 3$ : chaque exposant $\alpha_i$ donne $\alpha_i + 1$ choix.
+:::
+
+## Question 9 : $p^2 \equiv 1 \pmod{24}$ pour $p$ premier, $p \ge 5$
+
+::: methode
+$24 = 3 \times 8$ avec $3$ et $8$ premiers entre eux : montrer que $3$ et $8$ divisent $p^2 - 1$.
+:::
+
+::: etape Modulo $3$
+$p \ge 5$ est premier, donc non divisible par $3$ : $p \equiv 1$ ou $p \equiv 2 \pmod{3}$, et dans les deux cas $p^2 \equiv 1 \pmod{3}$ ($1^2 = 1$, $2^2 = 4 \equiv 1$).
+:::
+
+::: etape Modulo $8$
+$p$ est impair : $p \equiv 1, 3, 5$ ou $7 \pmod{8}$, et $1^2 = 1$, $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ sont tous congrus à $1$ modulo $8$.
+:::
+
+::: etape Conclusion
+$3$ et $8$ divisent $p^2 - 1$ et sont premiers entre eux, donc $24 \mid p^2 - 1$.
+:::
+
+::: resultat
+$$p^2 \equiv 1 \pmod{24}$$
+:::
+
+::: attention Erreur fréquente
+Oublier l’hypothèse $p \ge 5$ : pour $p = 2$ ou $p = 3$, $p^2 - 1$ vaut $3$ ou $8$, qui ne sont pas divisibles par $24$.
+:::
+
+**Partie D : Synthèse**
+
+## Question 10 : $6$ divise $7^{2n} + 2 \times 7^n - 3$
+
+::: methode
+Travailler modulo $6$ : $7 \equiv 1 \pmod{6}$.
+:::
+
+::: etape Réduire modulo $6$
+$7 \equiv 1 \pmod{6}$, donc $7^n \equiv 1$ et $7^{2n} \equiv 1 \pmod{6}$ (compatibilité avec les puissances). Ainsi
+$$7^{2n} + 2 \times 7^n - 3 \equiv 1 + 2 - 3 = 0 \pmod{6}$$
+:::
+
+::: remarque Autre méthode : récurrence
+Avec $E_n = 7^{2n} + 2 \times 7^n - 3$ : $E_0 = 0$ et $E_{n+1} = 49 \times 7^{2n} + 14 \times 7^n - 3$, soit $6\left(8 \times 7^{2n} + 2 \times 7^n\right) + E_n$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $6 \mid 7^{2n} + 2 \times 7^n - 3$.
+:::
+
+::: attention Erreur fréquente
+Écrire $7^{2n} \equiv 7^2 \pmod{6}$ : on réduit d’abord la base, $7 \equiv 1$, puis $7^{2n} \equiv 1^{2n} = 1$.
+:::
+
+## Question 11 : Résoudre $8x + 15y = 1$
+
+::: methode
+Solution particulière par l’algorithme d’Euclide étendu, puis théorème de Gauss, puis réciproque.
+:::
+
+::: etape Solution particulière
+$15 = 8 \times 1 + 7$ et $8 = 7 \times 1 + 1$, donc $1 = 8 - 7 = 8 - (15 - 8) = 8 \times 2 - 15$ : le couple $(2, -1)$ est solution.
+:::
+
+::: etape Solutions générales
+Si $8x + 15y = 1$, en soustrayant $8 \times 2 + 15 \times (-1) = 1$ : $8(x - 2) = -15(y + 1)$. $15$ divise $8(x - 2)$ et est premier avec $8$, donc $15 \mid x - 2$ (Gauss) : $x = 2 + 15k$ avec $k \in \mathbb{Z}$. Alors $8 \times 15k = -15(y + 1)$, d’où $y = -1 - 8k$.
+:::
+
+::: etape Réciproque
+$$
+\begin{aligned}
+&8(2 + 15k) + 15(-1 - 8k) \\
+&= 16 + 120k - 15 - 120k \\
+&= 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions sont les couples $(2 + 15k,\ -1 - 8k)$ avec $k \in \mathbb{Z}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la réciproque, ou inverser les pas : $x$ avance de $15$ et $y$ recule de $8$.
+:::
+
+## Question 12 : Résoudre le système de congruences
+
+::: methode
+Exprimer $x$ à l’aide de la première congruence, puis reporter dans les suivantes.
+:::
+
+::: etape Les deux premières congruences
+$x \equiv 1 \pmod{3}$ s’écrit $x = 3k + 1$. Alors $3k + 1 \equiv 2 \pmod{5}$, soit $3k \equiv 1 \pmod{5}$. Comme $3 \times 2 = 6 \equiv 1 \pmod{5}$, $k \equiv 2 \pmod{5}$ : $k = 5m + 2$ et $x = 15m + 7$.
+:::
+
+::: etape La troisième congruence
+$15m + 7 \equiv 4 \pmod{7}$ ; or $15 \equiv 1$ et $7 \equiv 0 \pmod{7}$, donc $m \equiv 4 \pmod{7}$ : $m = 7j + 4$ et $x = 15(7j + 4) + 7 = 105j + 67$.
+:::
+
+::: etape Vérification
+$67 = 3 \times 22 + 1 = 5 \times 13 + 2 = 7 \times 9 + 4$. Réciproquement, ajouter $105 = 3 \times 5 \times 7$ ne change aucun des trois restes.
+:::
+
+::: resultat
+Les solutions sont les entiers $x = 67 + 105j$, $j \in \mathbb{Z}$ : $x \equiv 67 \pmod{105}$.
+:::
+
+::: attention Erreur fréquente
+Trouver $67$ par essais et s’arrêter : il faut aussi montrer que les solutions sont exactement les entiers $67 + 105j$.
+:::
+
+::: retenir
+- Divisibilité par un produit d’entiers premiers entre eux : chaque facteur, puis corollaire de Gauss.
+- Congruences : période des puissances, inverse modulo $n$, division par le PGCD.
+- Nombres premiers : décomposition, nombre de diviseurs, raisonnement modulo $3$ et modulo $8$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2$ et $3$ divisent $n(n+1)(n+2)$ et sont premiers entre eux, donc $6$ aussi.
+2. $\mathrm{PGCD}(252, 180) = 36$.
+3. $252 \times (-2) + 180 \times 3 = 36$.
+4. $3^{2024} \equiv 2 \pmod{7}$.
+5. $x \equiv 4 \pmod{13}$.
+6. $x \equiv 4 \pmod{5}$, soit $x \equiv 4, 9, 14, 19, 24, 29 \pmod{30}$.
+7. $2\,024 = 2^3 \times 11 \times 23$.
+8. $16$ diviseurs positifs.
+9. $3$ et $8$ divisent $p^2 - 1$, donc $24$ aussi.
+10. $7 \equiv 1 \pmod{6}$ donne $7^{2n} + 2 \times 7^n - 3 \equiv 0 \pmod{6}$.
+11. $(2 + 15k,\ -1 - 8k)$, $k \in \mathbb{Z}$.
+12. $x \equiv 67 \pmod{105}$.

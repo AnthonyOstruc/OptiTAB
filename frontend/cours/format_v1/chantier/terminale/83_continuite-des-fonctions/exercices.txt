@@ -8,9 +8,19 @@ Image: continuite_question1.png,continuite_question2.png,continuite_question3.pn
 Étudier la continuité de chacune des fonctions suivantes au point indiqué. Lorsque la fonction n’est pas définie en ce point, dire si elle y admet une limite finie.
 
 1. Vérifier la continuité de $\displaystyle f(x) = \frac{x^2 - 4}{x - 2}$ en $x = 2$.
-2. Vérifier la continuité de $\displaystyle g(x) = \begin{cases} x^2 & \text{si } x \lt 1 \\ 2x - 1 & \text{si } x \ge 1 \end{cases}$ en $x = 1$.
+2. Vérifier la continuité de la fonction $g$ ci-dessous en $x = 1$.
+
+   $$
+   g(x) = \begin{cases} x^2 & \text{si } x \lt 1 \\ 2x - 1 & \text{si } x \ge 1 \end{cases}
+   $$
+
 3. Vérifier la continuité de $\displaystyle h(x) = \frac{\sin x}{x}$ en $x = 0$.
-4. Vérifier la continuité de $\displaystyle k(x) = \begin{cases} \dfrac{x^2 - 1}{x - 1} & \text{si } x \ne 1 \\ 2 & \text{si } x = 1 \end{cases}$ en $x = 1$.
+4. Vérifier la continuité de la fonction $k$ ci-dessous en $x = 1$.
+
+   $$
+   k(x) = \begin{cases} \dfrac{x^2 - 1}{x - 1} & \text{si } x \ne 1 \\ 2 & \text{si } x = 1 \end{cases}
+   $$
+
 5. Vérifier la continuité de $m(x) = |x - 3|$ en $x = 3$.
 
 Étapes:
@@ -38,7 +48,7 @@ $$
 donc $\lim\limits_{x \to 2} f(x) = \lim\limits_{x \to 2} (x + 2) = 4$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 N’écrivez pas « $f(2) = \frac{0}{0}$ » : ce quotient n’existe pas. On dit que $f$ n’est pas définie en $2$ ; « $\frac{0}{0}$ » désigne seulement une forme indéterminée dans un calcul de limite.
 :::
 
@@ -74,6 +84,10 @@ $\lim\limits_{x \to 1^-} g(x) = \lim\limits_{x \to 1^+} g(x) = g(1) = 1$, donc $
 $g$ est continue en $1$ : les deux morceaux de la courbe se raccordent au point $(1\,;1)$.
 :::
 
+::: attention Erreur fréquente
+Comparer seulement les deux formules entre elles : pour la continuité en $1$, il faut que la limite à gauche, la limite à droite **et** la valeur $g(1)$ soient égales.
+:::
+
 [IMAGE_2]
 
 ## Question 3 : Vérifier la continuité de $\displaystyle h(x) = \frac{\sin x}{x}$ en $x = 0$
@@ -94,6 +108,10 @@ $$\lim_{x \to 0} \frac{\sin x}{x} = \sin'(0) = \cos 0 = 1$$
 
 ::: resultat
 $h$ n’est pas continue en $0$, car elle n’y est pas définie. Comme $\lim\limits_{x \to 0} h(x) = 1$, elle est **prolongeable par continuité** en $0$ en posant $h(0) = 1$.
+:::
+
+::: attention Erreur fréquente
+Écrire « $h(0) = 1$ » : $h$ n’est pas définie en $0$ ; on peut seulement dire que sa limite en $0$ vaut $1$, donc qu’elle est prolongeable par continuité.
 :::
 
 [IMAGE_3]
@@ -129,6 +147,10 @@ $\lim\limits_{x \to 1} k(x) = 2 = k(1)$.
 $k$ est continue en $1$ (en fait, $k(x) = x + 1$ pour tout réel $x$).
 :::
 
+::: attention Erreur fréquente
+Conclure que $k$ n’est pas définie en $1$ à cause de la fraction : ici $k(1)$ est donné par une formule à part ; on compare cette valeur à la limite de la fraction en $1$.
+:::
+
 ## Question 5 : Vérifier la continuité de $m(x) = |x - 3|$ en $x = 3$
 
 ::: methode
@@ -161,7 +183,15 @@ La courbe de $m$ présente une pointe en $3$ : $m$ est continue en $3$ mais **pa
 $\lim\limits_{x \to 3} m(x) = 0 = m(3)$ : $m$ est continue en $3$.
 :::
 
-[IMAGE_5]
+::: attention Erreur fréquente
+Croire qu’une courbe avec une « pointe » n’est pas continue : $|x - 3|$ a une pointe en $3$ mais aucun saut ; elle est continue en $3$ (elle n’y est simplement pas dérivable).
+:::
+
+[IMAGE_4]
+
+::: retenir
+Continuité en $a$ : la fonction doit être **définie** en $a$, et $\lim\limits_{x \to a} f(x) = f(a)$. Si elle n’est pas définie en $a$ mais a une limite finie, on parle de prolongement par continuité.
+:::
 
 Solution:
 <!-- optitab:1 -->
@@ -170,6 +200,345 @@ Solution:
 3. $h$ n’est pas définie en $0$ ; $\lim\limits_{x \to 0} h(x) = 1$ : elle est prolongeable par continuité en posant $h(0) = 1$.
 4. $k$ est continue en $1$ : $\lim\limits_{x \to 1} k(x) = 2 = k(1)$.
 5. $m$ est continue en $3$ : $\lim\limits_{x \to 3} m(x) = 0 = m(3)$.
+
+===
+
+=== Découverte - Continuité par lecture graphique
+Id: 5550
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+La courbe ci-dessous représente une fonction $f$ définie sur $[-4\,;5]$. Un point plein appartient à la courbe ; un rond vide n’en fait pas partie.
+
+[IMAGE_1]
+
+1. Lire $f(-1)$, $f(1)$ et $f(2)$.
+2. Lire les limites de $f$ à gauche et à droite en $-1$, en $1$ et en $2$.
+3. En quels réels de $[-4\,;5]$ la fonction $f$ n’est-elle pas continue ? Justifier.
+4. La fonction $f$ est-elle continue en $1$ ? Est-elle dérivable en $1$ ?
+5. On lit $f(2) = 3$ et $f(5) = -2$. L’équation $f(x) = 2$ admet-elle une solution dans $[2\,;5]$ ? Cela contredit-il le théorème des valeurs intermédiaires ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Lire $f(-1)$, $f(1)$ et $f(2)$
+
+::: methode
+L’image d’un réel se lit sur le point **plein** d’abscisse ce réel : un rond vide n’est pas un point de la courbe.
+:::
+
+::: etape Lecture
+- En $-1$ : le point plein est $(-1\,;2)$ ; le rond vide $(-1\,;0)$ ne compte pas. Donc $f(-1) = 2$.
+- En $1$ : la courbe passe par le point $(1\,;3)$. Donc $f(1) = 3$.
+- En $2$ : le point plein isolé est $(2\,;3)$ ; le rond vide $(2\,;1)$ ne compte pas. Donc $f(2) = 3$.
+:::
+
+::: resultat
+$f(-1) = 2$, $f(1) = 3$ et $f(2) = 3$.
+:::
+
+::: attention Erreur fréquente
+Lire l’image sur un rond vide : un rond vide n’appartient pas à la courbe ; l’image se lit sur le point **plein** de même abscisse.
+:::
+
+## Question 2 : Limites à gauche et à droite
+
+::: methode
+La limite à gauche en $a$ est l’ordonnée vers laquelle se dirige la courbe quand $x$ s’approche de $a$ par la gauche ; elle ne dépend pas de la valeur $f(a)$.
+:::
+
+::: etape En $-1$
+$$
+\begin{aligned}
+\lim_{x \to -1^-} f(x) &= 2 \\
+\lim_{x \to -1^+} f(x) &= 0
+\end{aligned}
+$$
+:::
+
+::: etape En $1$
+$$
+\begin{aligned}
+\lim_{x \to 1^-} f(x) &= 3 \\
+\lim_{x \to 1^+} f(x) &= 3
+\end{aligned}
+$$
+:::
+
+::: etape En $2$
+Des deux côtés, la courbe se dirige vers le rond vide $(2\,;1)$ :
+$$
+\begin{aligned}
+\lim_{x \to 2^-} f(x) &= 1 \\
+\lim_{x \to 2^+} f(x) &= 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+En $-1$ : $2$ à gauche, $0$ à droite. En $1$ : $3$ des deux côtés. En $2$ : $1$ des deux côtés.
+:::
+
+::: attention Erreur fréquente
+Confondre limite et image : la limite à gauche ou à droite se lit là où va la courbe, même si le point d’abscisse $a$ est ailleurs (point plein isolé, rond vide).
+:::
+
+## Question 3 : Points de discontinuité
+
+::: methode
+$f$ est continue en $a$ si et seulement si $\lim\limits_{x \to a} f(x) = f(a)$ : les deux limites latérales existent, sont égales, et valent $f(a)$.
+:::
+
+::: etape En $-1$ : un saut
+Les limites à gauche ($2$) et à droite ($0$) sont différentes : $f$ n’a pas de limite en $-1$, elle n’est donc pas continue en $-1$. La courbe « saute » de la hauteur $2$ à la hauteur $0$.
+:::
+
+::: etape En $2$ : un point déplacé
+Les limites à gauche et à droite sont égales à $1$, donc $\lim\limits_{x \to 2} f(x) = 1$. Mais $f(2) = 3 \neq 1$ : $f$ n’est pas continue en $2$.
+:::
+
+::: etape Ailleurs
+Sur $[-4\,;-1]$, sur $]-1\,;2[$ et sur $]2\,;5]$, la courbe se trace sans lever le crayon : $f$ est continue en tout autre point.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f$ n’est pas continue en $-1$ (saut) ni en $2$ (limite $1$ différente de $f(2) = 3$). Elle est continue sur $[-4\,;-1]$, sur $]-1\,;2[$ et sur $]2\,;5]$.
+:::
+
+::: attention Erreur fréquente
+En $2$, les limites à gauche et à droite sont égales : cela ne suffit pas. Il faut encore que la limite soit égale à la valeur $f(2)$.
+:::
+
+## Question 4 : Continuité et dérivabilité en $1$
+
+::: methode
+On compare les limites avec $f(1)$, puis on regarde les pentes de part et d’autre de $1$ : une « pointe » empêche la dérivabilité.
+:::
+
+::: etape Continuité
+$\lim\limits_{x \to 1^-} f(x) = \lim\limits_{x \to 1^+} f(x) = 3 = f(1)$ : $f$ est continue en $1$.
+:::
+
+::: etape Dérivabilité
+- À gauche de $1$, la courbe est le segment de $(-1\,;0)$ à $(1\,;3)$, de pente $\dfrac{3 - 0}{1 - (-1)} = \dfrac{3}{2}$.
+- À droite de $1$, c’est le segment de $(1\,;3)$ à $(2\,;1)$, de pente $\dfrac{1 - 3}{2 - 1} = -2$.
+
+Les pentes à gauche et à droite sont différentes : la courbe présente une pointe en $(1\,;3)$, sans tangente.
+:::
+
+::: resultat
+$f$ est continue en $1$, mais elle n’est pas dérivable en $1$.
+:::
+
+::: attention Erreur fréquente
+Croire que « continue » entraîne « dérivable » : une courbe sans saut mais avec une pointe est continue sans être dérivable, car les pentes à gauche et à droite diffèrent.
+:::
+
+::: retenir
+Une fonction dérivable est continue, mais la réciproque est fausse : une courbe peut se tracer sans lever le crayon et présenter une pointe.
+:::
+
+## Question 5 : L’équation $f(x) = 2$ sur $[2\,;5]$
+
+::: methode
+On cherche graphiquement les points de la courbe d’ordonnée $2$, puis on vérifie les hypothèses du TVI.
+:::
+
+::: etape Lecture graphique
+- En $2$ : $f(2) = 3 \neq 2$.
+- Sur $]2\,;5]$ : la courbe descend du rond vide $(2\,;1)$ jusqu’au point $(5\,;-2)$, donc $f(x) \lt 1 \lt 2$.
+
+La droite d’équation $y = 2$ ne coupe pas la courbe sur $[2\,;5]$ (figure de la question 3).
+:::
+
+::: etape Le TVI ne s’applique pas
+Le TVI exige que $f$ soit **continue sur tout l’intervalle** $[2\,;5]$. Or $f$ n’est pas continue en $2$ : le théorème ne dit rien ici, même si $2$ est compris entre $f(5) = -2$ et $f(2) = 3$.
+:::
+
+::: resultat
+L’équation $f(x) = 2$ n’a aucune solution dans $[2\,;5]$. Ce n’est pas une contradiction : $f$ n’est pas continue sur $[2\,;5]$.
+:::
+
+::: attention Erreur fréquente
+Conclure que le TVI est faux : il ne s’applique qu’à une fonction **continue** sur l’intervalle ; ici $f$ n’est pas continue sur $[2\,;5]$, le théorème ne dit rien.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(-1) = 2$, $f(1) = 3$, $f(2) = 3$.
+2. En $-1$ : $2$ à gauche, $0$ à droite ; en $1$ : $3$ et $3$ ; en $2$ : $1$ et $1$.
+3. $f$ n’est pas continue en $-1$ (saut) ni en $2$ ($\lim\limits_{x \to 2} f(x) = 1 \neq f(2) = 3$).
+4. $f$ est continue en $1$ mais pas dérivable en $1$ (pentes $\frac{3}{2}$ à gauche et $-2$ à droite).
+5. Aucune solution dans $[2\,;5]$ ; pas de contradiction, car $f$ n’est pas continue sur $[2\,;5]$.
+
+===
+
+=== Découverte - Fonctions de référence et partie entière
+Id: 5551
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Justifier que chaque fonction est continue sur l’intervalle indiqué.
+   - a) $f(x) = 3x^4 - x + 7$ sur $\mathbb{R}$ ;
+   - b) $g(x) = (x^2 + 1)e^{-x}$ sur $\mathbb{R}$ ;
+   - c) $h(x) = \ln(x^2 + 1)$ sur $\mathbb{R}$ ;
+   - d) $k(x) = \sqrt{4 - x}$ sur $]-\infty\,;4]$.
+2. Soit $m(x) = \dfrac{2x + 1}{x - 3}$.
+   - a) Déterminer l’ensemble de définition de $m$ et les intervalles sur lesquels $m$ est continue.
+   - b) Calculer $m(0)$ et $m(4)$. Peut-on en déduire, avec le TVI, que $m$ s’annule sur $[0\,;4]$ ?
+3. On note $E$ la fonction partie entière : $E(x)$ est le plus grand entier inférieur ou égal à $x$. Sa courbe est donnée ci-dessous.
+   - a) Donner $E(2{,}5)$, $E(2)$ et $E(-0{,}5)$.
+   - b) Montrer que $E$ n’est pas continue en $2$.
+   - c) On pose $d(x) = x - E(x)$. Calculer $d(2)$, puis les limites de $d$ à gauche et à droite en $2$. La fonction $d$ est-elle continue en $2$ ?
+
+[IMAGE_1]
+4. **Vrai ou faux** (justifier chaque réponse).
+   - a) Toute fonction continue sur $\mathbb{R}$ est dérivable sur $\mathbb{R}$.
+   - b) Si $f$ est continue sur $[0\,;1]$, avec $f(0) = -1$ et $f(1) = 2$, alors l’équation $f(x) = 0$ admet au moins une solution dans $[0\,;1]$.
+
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Continuité de $f$, $g$, $h$ et $k$
+
+::: methode
+On reconnaît des fonctions de référence continues, puis on utilise : sommes, produits, quotients et composées de fonctions continues sont continues, là où elles sont définies.
+:::
+
+::: etape a) $f(x) = 3x^4 - x + 7$
+$f$ est une fonction polynôme : elle est continue sur $\mathbb{R}$.
+:::
+
+::: etape b) $g(x) = (x^2 + 1)e^{-x}$
+- $x \mapsto x^2 + 1$ est un polynôme, continu sur $\mathbb{R}$.
+- $x \mapsto e^{-x}$ est la composée de $x \mapsto -x$ (continue) suivie de la fonction exponentielle (continue sur $\mathbb{R}$) : elle est continue sur $\mathbb{R}$.
+
+$g$ est le produit de deux fonctions continues sur $\mathbb{R}$ : elle est continue sur $\mathbb{R}$.
+:::
+
+::: etape c) $h(x) = \ln(x^2 + 1)$
+Pour tout réel $x$, $x^2 + 1 \geq 1 \gt 0$ : $h$ est définie sur $\mathbb{R}$. C’est la composée de $x \mapsto x^2 + 1$, continue sur $\mathbb{R}$ et à valeurs dans $]0\,;+\infty[$, suivie de $\ln$, continue sur $]0\,;+\infty[$ : $h$ est continue sur $\mathbb{R}$.
+:::
+
+::: etape d) $k(x) = \sqrt{4 - x}$
+$4 - x \geq 0 \iff x \leq 4$. Sur $]-\infty\,;4]$, $x \mapsto 4 - x$ est continue et positive, et la racine carrée est continue sur $[0\,;+\infty[$ : par composée, $k$ est continue sur $]-\infty\,;4]$.
+:::
+
+::: resultat
+$f$, $g$, $h$ sont continues sur $\mathbb{R}$ et $k$ est continue sur $]-\infty\,;4]$.
+:::
+
+::: attention Erreur fréquente
+Oublier le domaine de la racine : $\sqrt{4 - x}$ n’est définie, et continue, que si $4 - x \ge 0$, c’est-à-dire sur $]-\infty\,;4]$.
+:::
+
+## Question 4 : Vrai ou faux
+
+::: methode
+Pour « faux », un contre-exemple suffit ; pour « vrai », on cite un théorème du cours en vérifiant toutes ses hypothèses.
+:::
+
+::: etape Affirmation a)
+La fonction valeur absolue est continue sur $\mathbb{R}$, mais elle n’est pas dérivable en $0$ : à gauche de $0$ sa pente vaut $-1$, à droite elle vaut $1$. C’est un contre-exemple.
+:::
+
+::: etape Affirmation b)
+$f$ est continue sur l’intervalle $[0\,;1]$, et $0$ est compris entre $f(0) = -1$ et $f(1) = 2$. Le théorème des valeurs intermédiaires s’applique.
+:::
+
+::: resultat
+a) **Faux** (contre-exemple : $x \mapsto |x|$ en $0$). b) **Vrai**, d’après le théorème des valeurs intermédiaires.
+:::
+
+::: attention Erreur fréquente
+Confondre un théorème et sa réciproque : « dérivable $\Rightarrow$ continue » est vrai, mais « continue $\Rightarrow$ dérivable » est faux.
+:::
+
+::: retenir
+On peut aussi dire : $f$, $g$ et $h$ sont **dérivables** sur $\mathbb{R}$, donc continues sur $\mathbb{R}$.
+:::
+
+## Question 2 : La fonction rationnelle $m$
+
+::: methode
+Une fonction rationnelle est continue sur chaque **intervalle** de son ensemble de définition. Le TVI ne s’applique que sur un intervalle où la fonction est continue.
+:::
+
+::: etape a) Ensemble de définition et continuité
+Le dénominateur s’annule pour $x = 3$ : $m$ est définie sur $]-\infty\,;3[ \cup ]3\,;+\infty[$. Elle est continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$.
+:::
+
+::: etape b) Valeurs en $0$ et $4$
+$$
+\begin{aligned}
+m(0) &= \frac{1}{-3} = -\frac{1}{3} \\
+m(4) &= \frac{9}{1} = 9
+\end{aligned}
+$$
+
+Les deux valeurs sont de signes contraires.
+:::
+
+::: etape b) Le TVI ne s’applique pas
+$m$ n’est pas définie en $3$, qui appartient à $[0\,;4]$ : $m$ n’est pas continue sur $[0\,;4]$, et le TVI ne permet pas de conclure. D’ailleurs,
+$$
+m(x) = 0 \iff 2x + 1 = 0 \iff x = -\frac{1}{2}
+$$
+et $-\frac{1}{2} \notin [0\,;4]$ : $m$ ne s’annule pas sur $[0\,;4]$.
+:::
+
+::: resultat
+$m$ est continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$. Malgré $m(0) \lt 0 \lt m(4)$, $m$ ne s’annule pas sur $[0\,;4]$ : le TVI ne s’applique pas, car $m$ n’est pas continue sur $[0\,;4]$.
+:::
+
+::: attention Erreur fréquente
+Avant d’appliquer le TVI, on vérifie toujours que la fonction est continue sur **tout** l’intervalle : une valeur interdite à l’intérieur suffit à tout faire tomber.
+:::
+
+## Question 3 : La fonction partie entière
+
+::: methode
+Sur chaque intervalle $[n\,;n + 1[$, avec $n$ entier, la partie entière est constante, égale à $n$.
+:::
+
+::: etape a) Valeurs
+- $2 \leq 2{,}5 \lt 3$, donc $E(2{,}5) = 2$.
+- $2$ est un entier, donc $E(2) = 2$.
+- $-1 \leq -0{,}5 \lt 0$, donc $E(-0{,}5) = -1$.
+:::
+
+::: attention Erreur fréquente
+$E(-0{,}5) = -1$ et non $0$ : la partie entière arrondit **vers le bas**, aussi pour les nombres négatifs.
+:::
+
+::: etape b) $E$ n’est pas continue en $2$
+- Pour $1 \leq x \lt 2$, $E(x) = 1$, donc $\lim\limits_{x \to 2^-} E(x) = 1$.
+- Pour $2 \leq x \lt 3$, $E(x) = 2$, donc $\lim\limits_{x \to 2^+} E(x) = 2$.
+
+Les limites à gauche et à droite sont différentes : $E$ n’est pas continue en $2$ (la courbe saute d’une marche à la suivante).
+:::
+
+::: etape c) La fonction $d(x) = x - E(x)$
+$d(2) = 2 - E(2) = 2 - 2 = 0$.
+- Pour $1 \leq x \lt 2$ : $d(x) = x - 1$, donc $\lim\limits_{x \to 2^-} d(x) = 2 - 1 = 1$.
+- Pour $2 \leq x \lt 3$ : $d(x) = x - 2$, donc $\lim\limits_{x \to 2^+} d(x) = 2 - 2 = 0$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$E(2{,}5) = 2$, $E(2) = 2$, $E(-0{,}5) = -1$. $E$ n’est pas continue en $2$ (limites $1$ et $2$). Pour $d$ : $d(2) = 0$, limite $1$ à gauche et $0$ à droite : $d$ n’est pas continue en $2$ (elle est seulement « continue à droite »).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) Polynôme. b) Produit d’un polynôme et de la composée $x \mapsto e^{-x}$. c) Composée de $x \mapsto x^2 + 1 \gt 0$ et de $\ln$. d) Composée de $x \mapsto 4 - x \geq 0$ et de la racine carrée : toutes sont continues sur l’intervalle indiqué.
+2. a) $m$ est définie sur $\mathbb{R} \setminus \{3\}$, continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$. b) $m(0) = -\frac{1}{3}$ et $m(4) = 9$, mais le TVI ne s’applique pas ($m$ n’est pas définie en $3$) ; $m$ ne s’annule qu’en $-\frac{1}{2}$.
+3. a) $E(2{,}5) = 2$, $E(2) = 2$, $E(-0{,}5) = -1$. b) Limite $1$ à gauche et $2$ à droite en $2$. c) $d(2) = 0$, limites $1$ à gauche et $0$ à droite : $d$ n’est pas continue en $2$.
+4. a) Faux (contre-exemple $|x|$ en $0$) ; b) Vrai (théorème des valeurs intermédiaires).
 
 ===
 
@@ -186,10 +555,25 @@ Pour chacune des fonctions suivantes, étudier les limites à gauche et à droit
 - **absence de limite** : la fonction n’a pas de limite en ce point.
 
 1. Classifier la discontinuité de $\displaystyle a(x) = \frac{1}{x - 1}$ en $x = 1$.
-2. Classifier la discontinuité de $\displaystyle g(x) = \begin{cases} x + 1 & \text{si } x \lt 0 \\ x - 1 & \text{si } x \ge 0 \end{cases}$ en $x = 0$.
+2. Classifier la discontinuité de la fonction $g$ ci-dessous en $x = 0$.
+
+   $$
+   g(x) = \begin{cases} x + 1 & \text{si } x \lt 0 \\ x - 1 & \text{si } x \ge 0 \end{cases}
+   $$
+
 3. Classifier la discontinuité de $\displaystyle h(x) = \frac{1}{x^2}$ en $x = 0$.
-4. Classifier la discontinuité de $\displaystyle k(x) = \begin{cases} \sin\left(\frac{1}{x}\right) & \text{si } x \ne 0 \\ 0 & \text{si } x = 0 \end{cases}$ en $x = 0$. On pourra étudier $k(x_n)$ et $k(y_n)$, avec $x_n = \dfrac{1}{\frac{\pi}{2} + 2n\pi}$ et $y_n = \dfrac{1}{-\frac{\pi}{2} + 2n\pi}$ pour $n \ge 1$.
-5. Classifier la discontinuité de $\displaystyle m(x) = \begin{cases} x^2 & \text{si } x \lt 1 \\ x + 1 & \text{si } x \ge 1 \end{cases}$ en $x = 1$.
+4. Classifier la discontinuité de la fonction $k$ ci-dessous en $x = 0$. On pourra étudier $k(x_n)$ et $k(y_n)$, avec $x_n = \dfrac{1}{\frac{\pi}{2} + 2n\pi}$ et $y_n = \dfrac{1}{-\frac{\pi}{2} + 2n\pi}$ pour $n \ge 1$.
+
+   $$
+   k(x) = \begin{cases} \sin\left(\frac{1}{x}\right) & \text{si } x \ne 0 \\ 0 & \text{si } x = 0 \end{cases}
+   $$
+
+5. Classifier la discontinuité de la fonction $m$ ci-dessous en $x = 1$.
+
+   $$
+   m(x) = \begin{cases} x^2 & \text{si } x \lt 1 \\ x + 1 & \text{si } x \ge 1 \end{cases}
+   $$
+
 
 Étapes:
 <!-- optitab:1 -->
@@ -217,6 +601,10 @@ $$\lim_{x \to 1^+} \frac{1}{x - 1} = +\infty$$
 
 ::: resultat
 **Limite infinie** en $1$ ($-\infty$ à gauche, $+\infty$ à droite) : la droite d’équation $x = 1$ est asymptote verticale à la courbe. La fonction $a$ n’est pas prolongeable par continuité en $1$.
+:::
+
+::: attention Erreur fréquente
+Parler de saut : les limites à gauche et à droite sont **infinies**, pas finies ; c’est le cas « limite infinie », avec une asymptote verticale.
 :::
 
 [IMAGE_1]
@@ -248,6 +636,10 @@ Les deux limites sont finies mais différentes ($1 \ne -1$) : la courbe « saute
 **Saut** d’amplitude $2$ en $0$ : $g$ n’est pas continue en $0$.
 :::
 
+::: attention Erreur fréquente
+Croire que $g$ est continue en $0$ parce que $g(0)$ existe : il faut comparer $g(0)$ aux limites à gauche et à droite, qui sont ici différentes.
+:::
+
 [IMAGE_2]
 
 ## Question 3 : Classifier la discontinuité de $\displaystyle h(x) = \frac{1}{x^2}$ en $x = 0$
@@ -268,6 +660,10 @@ $$\lim_{x \to 0^-} \frac{1}{x^2} = \lim_{x \to 0^+} \frac{1}{x^2} = +\infty$$
 
 ::: resultat
 **Limite infinie** en $0$ : $\lim\limits_{x \to 0} h(x) = +\infty$, et l’axe des ordonnées (droite d’équation $x = 0$) est asymptote verticale. La fonction $h$ n’est pas prolongeable par continuité en $0$.
+:::
+
+::: attention Erreur fréquente
+Donner des limites de signes contraires comme pour $\frac{1}{x}$ : ici $x^2 \gt 0$ des deux côtés de $0$, donc $\frac{1}{x^2}$ tend vers $+\infty$ à gauche **et** à droite.
 :::
 
 [IMAGE_3]
@@ -302,6 +698,10 @@ Si $k$ avait une limite $L$ en $0$, les suites $\big(k(x_n)\big)$ et $\big(k(y_n
 **Absence de limite** en $0$ (oscillations) : $k$ n’est pas continue en $0$, et aucune valeur de $k(0)$ ne pourrait la rendre continue.
 :::
 
+::: attention Erreur fréquente
+Conclure que la limite vaut $0$ parce que $k$ reste entre $-1$ et $1$ : une fonction bornée peut n’avoir aucune limite ; deux suites qui tendent vers $0$ et dont les images ont des limites différentes le prouvent.
+:::
+
 [IMAGE_4]
 
 ## Question 5 : Classifier la discontinuité de $m$ en $x = 1$
@@ -331,7 +731,15 @@ Les deux limites sont finies mais différentes ($1 \ne 2$) : l’amplitude du sa
 **Saut** d’amplitude $1$ en $1$ : $m$ n’est pas continue en $1$.
 :::
 
+::: attention Erreur fréquente
+Calculer seulement $m(1)$ : une discontinuité se repère en comparant $m(1)$ avec les **deux** limites latérales.
+:::
+
 [IMAGE_5]
+
+::: retenir
+Trois façons de ne pas être continue en $a$ : un **saut** (limites latérales finies et différentes), une **limite infinie** (asymptote verticale), ou **aucune limite** (oscillations).
+:::
 
 Solution:
 <!-- optitab:1 -->
@@ -375,7 +783,7 @@ $2$ est racine du numérateur ($2^3 - 8 = 0$) : on peut le factoriser par $x - 2
 
 $$x^3 - 8 = (x - 2)(x^2 + 2x + 4)$$
 
-En effet, $(x - 2)(x^2 + 2x + 4) = x^3 + 2x^2 + 4x - 2x^2 - 4x - 8 = x^3 - 8$.
+En effet, en développant $(x - 2)(x^2 + 2x + 4)$, les termes en $x^2$ et en $x$ s’éliminent : il reste $x^3 - 8$.
 :::
 
 ::: etape Limite en $2$
@@ -395,6 +803,10 @@ donc $\lim\limits_{x \to 2} f(x) = 2^2 + 2 \times 2 + 4 = 12$.
 $f$ admet la limite finie $12$ en $2$ : elle est prolongeable par continuité en $2$, par
 
 $$\tilde{f}(x) = \begin{cases} \dfrac{x^3 - 8}{x - 2} & \text{si } x \ne 2 \\ 12 & \text{si } x = 2 \end{cases}$$
+:::
+
+::: attention Erreur fréquente
+Mal factoriser $x^3 - 8$ : on a $x^3 - 8 = (x - 2)(x^2 + 2x + 4)$, d’où la limite $4 + 4 + 4 = 12$ ; ce n’est pas $(x - 2)^3$.
 :::
 
 [IMAGE_1]
@@ -432,6 +844,10 @@ $g$ est prolongeable par continuité en $0$, par
 $$\tilde{g}(x) = \begin{cases} \dfrac{\sin(2x)}{x} & \text{si } x \ne 0 \\ 2 & \text{si } x = 0 \end{cases}$$
 :::
 
+::: attention Erreur fréquente
+Simplifier par $x$ comme si $\sin(2x)$ était un produit, pour obtenir $\sin 2$ : le sinus n’est pas une multiplication ; on fait apparaître $\frac{\sin(2x)}{2x}$, qui tend vers $1$.
+:::
+
 [IMAGE_2]
 
 ## Question 3 : Étudier la continuité de $\displaystyle h(x) = \frac{\ln(1 + x)}{x}$ en $x = 0$
@@ -464,6 +880,10 @@ $h$ est prolongeable par continuité en $0$, par
 $$\tilde{h}(x) = \begin{cases} \dfrac{\ln(1 + x)}{x} & \text{si } x \ne 0 \\ 1 & \text{si } x = 0 \end{cases}$$
 :::
 
+::: attention Erreur fréquente
+Écrire que $h$ est continue en $0$ : elle n’y est pas définie ; elle a une limite finie, $1$, donc elle est seulement **prolongeable** par continuité, en posant $\tilde{h}(0) = 1$.
+:::
+
 [IMAGE_3]
 
 ## Question 4 : Étudier la continuité de $\displaystyle k(x) = \frac{e^x - 1}{x}$ en $x = 0$
@@ -492,6 +912,10 @@ $$\lim_{x \to 0} \frac{e^x - 1}{x} = 1$$
 $k$ est prolongeable par continuité en $0$, par
 
 $$\tilde{k}(x) = \begin{cases} \dfrac{e^x - 1}{x} & \text{si } x \ne 0 \\ 1 & \text{si } x = 0 \end{cases}$$
+:::
+
+::: attention Erreur fréquente
+Donner au prolongement la valeur $0$, parce que $e^0 - 1 = 0$ : la valeur du prolongement est la **limite** de $k$ en $0$, c’est-à-dire $1$.
 :::
 
 [IMAGE_4]
@@ -530,7 +954,15 @@ $m$ est prolongeable par continuité en $0$, par
 $$\tilde{m}(x) = \begin{cases} \dfrac{\sqrt{x + 1} - 1}{x} & \text{si } x \ne 0 \\ \dfrac{1}{2} & \text{si } x = 0 \end{cases}$$
 :::
 
+::: attention Erreur fréquente
+S’arrêter à la forme $\frac{0}{0}$ : après multiplication par la quantité conjuguée $\sqrt{x + 1} + 1$, on obtient $\frac{1}{\sqrt{x + 1} + 1}$, qui tend vers $\frac{1}{2}$.
+:::
+
 [IMAGE_5]
+
+::: retenir
+Prolonger par continuité en $a$ : calculer la limite finie $\ell$ de $f$ en $a$, puis poser $\tilde{f}(a) = \ell$.
+:::
 
 Solution:
 <!-- optitab:1 -->
@@ -588,7 +1020,7 @@ $f(1) = 1 - 3 + 1 = -1$. Sur $[0\,;1]$, $f$ est continue et $f(1) = -1 \lt 0 \lt
 D’après le théorème des valeurs intermédiaires, il existe $c_1 \in\, ]0\,;1[$ tel que $f(c_1) = 0$. De même, sur $[1\,;2]$, $f(1) = -1 \lt 0 \lt 3 = f(2)$ : il existe $c_2 \in\, ]1\,;2[$ tel que $f(c_2) = 0$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Quand $f(a)$ et $f(b)$ ont le même signe, on ne peut rien conclure : il faut chercher un point intermédiaire où $f$ change de signe.
 :::
 
@@ -636,7 +1068,7 @@ f(x) : +/1, -/2-2\ln 2, +/e-2
 :::
 :::
 
-::: attention
+::: attention Erreur fréquente
 Constater que $f(0) = 1$ et $f(1) = e - 2$ sont positifs ne prouve pas l’absence de solution (voir la question 5) : seule l’étude du minimum permet de conclure.
 :::
 
@@ -682,6 +1114,10 @@ $f$ est continue et strictement croissante sur $[1\,;2]$, et $0$ est compris ent
 L’équation $\ln x = 2 - x$ admet une unique solution $\alpha$ dans $[1\,;2]$, et $1{,}5 \lt \alpha \lt 1{,}6$ (en fait $\alpha \approx 1{,}557$).
 :::
 
+::: attention Erreur fréquente
+Oublier la stricte monotonie : le TVI seul donne **au moins** une solution ; c’est la stricte croissance de $x \mapsto \ln x + x - 2$ qui donne l’unicité.
+:::
+
 [IMAGE_3]
 
 ## Question 4 : Montrer que l’équation $\cos x = x$ admet au moins une solution dans $\left[0\,;\frac{\pi}{2}\right]$
@@ -715,6 +1151,10 @@ Sur $\left[0\,;\frac{\pi}{2}\right]$, $\sin x \ge 0$, donc $f'(x) = -\sin x - 1 
 
 ::: resultat
 L’équation $\cos x = x$ admet au moins une solution dans $\left[0\,;\frac{\pi}{2}\right]$ (en fait une seule, $c \approx 0{,}739$).
+:::
+
+::: attention Erreur fréquente
+Appliquer le TVI à $\cos x$ et à $x$ séparément : on étudie la fonction différence $f(x) = \cos x - x$, continue, avec $f(0) = 1 \gt 0$ et $f\left(\frac{\pi}{2}\right) = -\frac{\pi}{2} \lt 0$.
 :::
 
 [IMAGE_4]
@@ -757,7 +1197,7 @@ $$
 Les deux valeurs appartiennent à $[-2\,;2]$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Une solution en laquelle $f$ s’annule sans changer de signe (ici $-1$ et $1$) est invisible pour le TVI.
 :::
 
@@ -767,6 +1207,10 @@ L’équation admet exactement deux solutions dans $[-2\,;2]$ : $x = -1$ et $x =
 
 [IMAGE_5]
 
+::: retenir
+TVI : continuité sur un intervalle et changement de signe donnent **au moins** une solution ; la stricte monotonie donne l’**unicité**. Le TVI ne prouve jamais l’absence de solution.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. L’équation $x^3 - 3x + 1 = 0$ admet au moins une solution dans $[0\,;2]$ (TVI sur $[0\,;1]$, car $f(0) = 1 \gt 0$ et $f(1) = -1 \lt 0$) ; en fait au moins deux : $c_1 \approx 0{,}347$ et $c_2 \approx 1{,}532$.
@@ -774,6 +1218,410 @@ Solution:
 3. $f(x) = \ln x + x - 2$ est continue, strictement croissante sur $[1\,;2]$, avec $f(1) = -1 \lt 0 \lt \ln 2 = f(2)$ : unique solution $\alpha$, et $1{,}5 \lt \alpha \lt 1{,}6$.
 4. TVI sur $\left[0\,;\frac{\pi}{2}\right]$ : $f(0) = 1 \gt 0$ et $f\left(\frac{\pi}{2}\right) = -\frac{\pi}{2} \lt 0$ ; la solution est unique, $c \approx 0{,}739$.
 5. $x^4 - 2x^2 + 1 = (x^2 - 1)^2$ : exactement deux solutions, $x = -1$ et $x = 1$ (le TVI ne s’applique pas, car la fonction ne change pas de signe).
+
+===
+
+=== Entraînement - Fonction définie par morceaux et paramètre
+Id: 5552
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}$ par
+
+   $$
+   f(x) = \begin{cases} x^2 - 2x + a & \text{si } x \lt 2 \\ 3x - 1 & \text{si } x \geq 2 \end{cases}
+   $$
+
+   Déterminer $a$ pour que $f$ soit continue sur $\mathbb{R}$.
+
+2. Soit $m$ un réel et $g$ la fonction définie sur $\mathbb{R}$ par
+
+   $$
+   g(x) = \begin{cases} m\,e^{x - 1} & \text{si } x \leq 1 \\ \dfrac{x^2 + 3}{x + 1} & \text{si } x \gt 1 \end{cases}
+   $$
+
+   Déterminer $m$ pour que $g$ soit continue sur $\mathbb{R}$.
+
+3. Une compagnie de taxis facture une course de $x$ kilomètres ($x$ en km, prix en euros) :
+
+   $$
+   C(x) = \begin{cases} 2{,}5 + 1{,}6x & \text{si } 0 \leq x \leq 10 \\ 1{,}2x + b & \text{si } x \gt 10 \end{cases}
+   $$
+
+   - a) Déterminer $b$ pour que $C$ soit continue sur $[0\,;+\infty[$. Interpréter cette condition pour le client.
+   - b) Avec cette valeur de $b$, calculer le prix d’une course de $25$ km.
+   - c) Un client a payé $30{,}50$ euros. Quelle distance a-t-il parcourue ?
+
+4. Soit $a$ et $b$ deux réels et $h$ la fonction définie sur $\mathbb{R}$ par $h(x) = ax + b$ si $x \lt 0$ et $h(x) = e^{2x}$ si $x \ge 0$.
+   - a) Déterminer $b$ pour que $h$ soit continue en $0$.
+   - b) Avec cette valeur de $b$, déterminer $a$ pour que $h$ soit aussi dérivable en $0$.
+
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Valeur de $a$
+
+::: methode
+Chaque morceau est continu sur son intervalle ; $f$ est continue sur $\mathbb{R}$ si et seulement si elle est continue au point de raccord $2$, c’est-à-dire si $\lim\limits_{x \to 2^-} f(x) = f(2)$.
+:::
+
+::: etape Continuité en dehors de $2$
+Sur $]-\infty\,;2[$, $f(x) = x^2 - 2x + a$ est un polynôme ; sur $]2\,;+\infty[$, $f(x) = 3x - 1$ aussi : $f$ est continue en tout réel différent de $2$.
+:::
+
+::: etape Valeur et limites en $2$
+- $f(2) = 3 \times 2 - 1 = 5$, et $\lim\limits_{x \to 2^+} f(x) = 5$ ;
+- $\lim\limits_{x \to 2^-} f(x) = 2^2 - 2 \times 2 + a = a$.
+:::
+
+::: etape Condition de raccord
+$$
+\lim_{x \to 2^-} f(x) = f(2) \iff a = 5
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f$ est continue sur $\mathbb{R}$ si et seulement si $a = 5$.
+:::
+
+::: attention Erreur fréquente
+Pour une autre valeur de $a$ (par exemple $a = 3$, en gris sur la figure), les deux morceaux ne se rejoignent pas : la courbe fait un saut en $2$.
+:::
+
+## Question 2 : Valeur de $m$
+
+::: methode
+Même démarche au point de raccord $1$ : on compare $g(1)$ et la limite à droite.
+:::
+
+::: etape Continuité en dehors de $1$
+Sur $]-\infty\,;1[$, $x \mapsto m\,e^{x - 1}$ est continue (composée et produit par une constante). Sur $]1\,;+\infty[$, $x + 1 \gt 0$ et $g$ est une fonction rationnelle définie, donc continue.
+:::
+
+::: etape Valeur et limite à droite en $1$
+- $g(1) = m\,e^{0} = m$ ;
+- $\lim\limits_{x \to 1^+} g(x) = \dfrac{1^2 + 3}{1 + 1} = \dfrac{4}{2} = 2$.
+:::
+
+::: etape Condition de raccord
+$$
+\lim_{x \to 1^+} g(x) = g(1) \iff m = 2
+$$
+:::
+
+::: resultat
+$g$ est continue sur $\mathbb{R}$ si et seulement si $m = 2$.
+:::
+
+::: attention Erreur fréquente
+Comparer avec la mauvaise valeur : comme $1 \le 1$, $g(1)$ se calcule avec le premier morceau, $g(1) = m\,e^{0} = m$, à égaler à la limite à droite $\frac{1 + 3}{1 + 1} = 2$.
+:::
+
+## Question 3 : Tarif d’un taxi
+
+::: methode
+La continuité de $C$ en $10$ signifie que le prix ne fait pas de saut quand la course dépasse $10$ km.
+:::
+
+::: etape a) Condition de continuité en $10$
+$C(10) = 2{,}5 + 1{,}6 \times 10 = 18{,}5$ et
+$$
+\begin{aligned}
+\lim_{x \to 10^+} C(x) &= 1{,}2 \times 10 + b \\
+&= 12 + b
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+12 + b = 18{,}5 &\iff b = 6{,}5
+\end{aligned}
+$$
+:::
+
+::: etape a) Interprétation
+Avec $b = 6{,}5$, une course de $10{,}1$ km ne coûte pas brusquement plus (ou moins) cher qu’une course de $10$ km : le tarif passe seulement de $1{,}60$ euro à $1{,}20$ euro par kilomètre supplémentaire.
+:::
+
+::: etape b) Course de $25$ km
+$25 \gt 10$, donc
+$$
+\begin{aligned}
+C(25) &= 1{,}2 \times 25 + 6{,}5 \\
+&= 30 + 6{,}5 = 36{,}5
+\end{aligned}
+$$
+:::
+
+::: etape c) Prix de $30{,}50$ euros
+Pour $0 \leq x \leq 10$, $C(x) \leq C(10) = 18{,}5 \lt 30{,}5$ : la course dépasse $10$ km. Alors
+$$
+\begin{aligned}
+1{,}2x + 6{,}5 = 30{,}5 &\iff 1{,}2x = 24 \\
+&\iff x = 20
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$b = 6{,}5$ (pas de saut de prix à $10$ km) ; une course de $25$ km coûte $36{,}50$ euros ; le client a parcouru $20$ km.
+:::
+
+::: attention Erreur fréquente
+Résoudre la question c) avec la première formule : $30{,}50$ euros dépasse le prix de $10$ km ($18{,}50$ euros), donc la course fait plus de $10$ km et l’on utilise $1{,}2x + 6{,}5$.
+:::
+
+## Question 4 : Continuité puis dérivabilité en $0$
+
+::: methode
+Continuité au raccord : la limite à gauche doit être égale à $h(0)$. Dérivabilité : les nombres dérivés à gauche et à droite (les pentes des deux morceaux en $0$) doivent être égaux.
+:::
+
+::: etape Continuité en $0$
+$h(0) = e^{0} = 1$ et $\lim\limits_{x \to 0^-} (ax + b) = b$. Donc $h$ est continue en $0$ si et seulement si $b = 1$.
+:::
+
+::: etape Dérivabilité en $0$
+À gauche, la pente de $x \mapsto ax + 1$ vaut $a$. À droite, la dérivée de $x \mapsto e^{2x}$ est $x \mapsto 2e^{2x}$, qui vaut $2$ en $0$. Les deux pentes sont égales si et seulement si $a = 2$.
+:::
+
+::: resultat
+$h$ est continue en $0$ pour $b = 1$ ; elle est en plus dérivable en $0$ pour $a = 2$ : la droite $y = 2x + 1$ prolonge alors la courbe de $e^{2x}$ sans « pointe ».
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $2$ en dérivant $e^{2x}$ : la dérivée de $e^{u(x)}$ est $u'(x)\,e^{u(x)}$, ici $2e^{2x}$, et non $e^{2x}$.
+:::
+
+::: retenir
+Fonction définie par morceaux : chaque morceau est continu sur son intervalle ; la continuité sur $\mathbb{R}$ se joue au point de raccord, où l’on égale la valeur et les deux limites.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(2) = 5$ et $\lim\limits_{x \to 2^-} f(x) = a$ : $f$ est continue sur $\mathbb{R}$ si et seulement si $a = 5$.
+2. $g(1) = m$ et $\lim\limits_{x \to 1^+} g(x) = 2$ : $m = 2$.
+3. a) $12 + b = 18{,}5$, donc $b = 6{,}5$ : le prix ne fait pas de saut à $10$ km. b) $C(25) = 36{,}5$ euros. c) $1{,}2x + 6{,}5 = 30{,}5$ : $x = 20$ km.
+4. a) $b = 1$ ; b) $a = 2$.
+
+===
+
+=== Entraînement - Nombre de solutions et encadrement par balayage
+Id: 5553
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 2x^3 - 3x^2 - 1$.
+
+1. Déterminer les limites de $f$ en $-\infty$ et en $+\infty$.
+2. Étudier les variations de $f$ et dresser son tableau de variations.
+3. Montrer que l’équation $f(x) = 0$ n’a aucune solution dans $]-\infty\,;1]$.
+4. Montrer que l’équation $f(x) = 0$ admet une unique solution $\alpha$ dans $[1\,;+\infty[$, puis que $1 \lt \alpha \lt 2$.
+5. À l’aide d’un tableau de valeurs de la calculatrice (balayage), donner un encadrement de $\alpha$ d’amplitude $0{,}1$, puis d’amplitude $0{,}01$.
+6. Combien de solutions l’équation $f(x) = -1{,}5$ admet-elle dans $\mathbb{R}$ ? Vérifier que $0{,}5$ en est une.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Limites en $-\infty$ et en $+\infty$
+
+::: methode
+En $\pm\infty$, un polynôme a la même limite que son terme de plus haut degré.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+\lim_{x \to -\infty} f(x) &= \lim_{x \to -\infty} 2x^3 = -\infty \\
+\lim_{x \to +\infty} f(x) &= \lim_{x \to +\infty} 2x^3 = +\infty
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+:::
+
+::: attention Erreur fréquente
+Additionner les limites des termes : en $+\infty$, $2x^3 - 3x^2$ est de la forme $\infty - \infty$ ; on factorise par $2x^3$, le terme de plus haut degré.
+:::
+
+## Question 2 : Variations de $f$
+
+::: methode
+On calcule $f'(x)$, on le factorise, puis on étudie son signe.
+:::
+
+::: etape Dérivée
+$$
+\begin{aligned}
+f'(x) &= 6x^2 - 6x \\
+&= 6x(x - 1)
+\end{aligned}
+$$
+$f'(x)$ s’annule en $0$ et en $1$ ; c’est un trinôme de coefficient dominant $6 \gt 0$ : il est positif à l’extérieur des racines et négatif entre elles.
+:::
+
+::: etape Extremums
+$$
+\begin{aligned}
+f(0) &= -1 \\
+f(1) &= 2 - 3 - 1 = -2
+\end{aligned}
+$$
+:::
+
+::: tableau Tableau de variations de $f$
+x : -\infty, 0, 1, +\infty
+f'(x) : , +, z, -, z, +,
+f(x) : -/-\infty, +/-1, -/-2, +/+\infty
+:::
+
+::: resultat
+$f$ est strictement croissante sur $]-\infty\,;0]$, strictement décroissante sur $[0\,;1]$ et strictement croissante sur $[1\,;+\infty[$.
+:::
+
+::: attention Erreur fréquente
+Ne pas factoriser la dérivée : $f'(x) = 6x^2 - 6x = 6x(x - 1)$ ; son signe se lit dans un tableau avec les racines $0$ et $1$.
+:::
+
+## Question 3 : Aucune solution dans $]-\infty\,;1]$
+
+::: methode
+On lit le maximum de $f$ sur $]-\infty\,;1]$ dans le tableau de variations.
+:::
+
+::: etape Maximum sur $]-\infty\,;1]$
+D’après le tableau, sur $]-\infty\,;1]$, $f$ atteint son maximum en $0$ : pour tout $x \leq 1$,
+$$
+f(x) \leq f(0) = -1 \lt 0
+$$
+:::
+
+::: resultat
+Pour tout $x \leq 1$, $f(x) \leq -1$ : l’équation $f(x) = 0$ n’a aucune solution dans $]-\infty\,;1]$.
+:::
+
+::: attention Erreur fréquente
+Utiliser le TVI pour prouver qu’il n’y a pas de solution : le TVI prouve l’**existence** ; l’absence se prouve avec le maximum $f(0) = -1 \lt 0$ sur $]-\infty\,;1]$.
+:::
+
+## Question 4 : Une unique solution $\alpha$ dans $[1\,;+\infty[$
+
+::: methode
+Corollaire du TVI sur un intervalle non borné : continuité, stricte monotonie, puis $0$ compris entre $f(1)$ et la limite en $+\infty$.
+:::
+
+::: etape Hypothèses
+Sur $[1\,;+\infty[$, $f$ est continue (polynôme) et strictement croissante, avec $f(1) = -2$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$. Or $0 \in\, ]-2\,;+\infty[$.
+:::
+
+::: etape Corollaire du TVI
+D’après le corollaire du théorème des valeurs intermédiaires, l’équation $f(x) = 0$ admet une unique solution $\alpha$ dans $[1\,;+\infty[$.
+:::
+
+::: etape Localisation
+$f(1) = -2 \lt 0$ et $f(2) = 16 - 12 - 1 = 3 \gt 0$ : comme $f$ est strictement croissante sur $[1\,;+\infty[$, $1 \lt \alpha \lt 2$.
+:::
+
+::: resultat
+L’équation $f(x) = 0$ a une unique solution $\alpha$ dans $[1\,;+\infty[$, et $1 \lt \alpha \lt 2$. Avec la question 3, c’est la **seule** solution réelle.
+:::
+
+::: attention Erreur fréquente
+Oublier la limite en $+\infty$ : sur $[1\,;+\infty[$, c’est parce que $0$ est compris entre $f(1) = -2$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$ qu’on peut appliquer le corollaire du TVI.
+:::
+
+## Question 5 : Encadrements de $\alpha$ par balayage
+
+::: methode
+On tabule $f$ avec un pas de $0{,}1$, puis de $0{,}01$ : $\alpha$ est entre deux valeurs consécutives où $f$ change de signe ($f$ est strictement croissante).
+:::
+
+::: etape Pas de $0{,}1$
+| $x$ | $f(x)$ |
+|---|---|
+| $1{,}5$ | $-1$ |
+| $1{,}6$ | $-0{,}488$ |
+| $1{,}7$ | $0{,}156$ |
+
+$f(1{,}6) \lt 0 \lt f(1{,}7)$, donc $1{,}6 \lt \alpha \lt 1{,}7$.
+:::
+
+::: etape Pas de $0{,}01$
+| $x$ | $f(x)$ |
+|---|---|
+| $1{,}66$ | $\approx -0{,}118$ |
+| $1{,}67$ | $\approx -0{,}052$ |
+| $1{,}68$ | $\approx 0{,}016$ |
+
+$f(1{,}67) \lt 0 \lt f(1{,}68)$, donc $1{,}67 \lt \alpha \lt 1{,}68$.
+:::
+
+::: resultat
+$1{,}6 \lt \alpha \lt 1{,}7$, puis $1{,}67 \lt \alpha \lt 1{,}68$ (en fait $\alpha \approx 1{,}678$).
+:::
+
+::: attention Erreur fréquente
+Encadrer $\alpha$ entre deux valeurs où $f$ a le même signe : $\alpha$ est entre deux valeurs consécutives du tableau où $f$ **change** de signe.
+:::
+
+## Question 6 : Nombre de solutions de $f(x) = -1{,}5$
+
+::: methode
+On applique le corollaire du TVI sur **chaque** intervalle où $f$ est strictement monotone, en regardant si $-1{,}5$ est compris entre les valeurs extrêmes.
+:::
+
+::: etape Sur $]-\infty\,;0]$
+$f$ est continue et strictement croissante, de $-\infty$ à $-1$ ; $-1{,}5 \in\, ]-\infty\,;-1[$ : une unique solution $x_1$, avec $x_1 \lt 0$.
+:::
+
+::: etape Sur $[0\,;1]$
+$f$ est continue et strictement décroissante, de $-1$ à $-2$ ; $-1{,}5 \in\, ]-2\,;-1[$ : une unique solution $x_2$, avec $0 \lt x_2 \lt 1$.
+:::
+
+::: etape Sur $[1\,;+\infty[$
+$f$ est continue et strictement croissante, de $-2$ à $+\infty$ ; $-1{,}5 \in\, ]-2\,;+\infty[$ : une unique solution $x_3$, avec $x_3 \gt 1$.
+:::
+
+::: etape Vérification pour $0{,}5$
+$$
+\begin{aligned}
+f(0{,}5) &= 2 \times 0{,}125 - 3 \times 0{,}25 - 1 \\
+&= 0{,}25 - 0{,}75 - 1 \\
+&= -1{,}5
+\end{aligned}
+$$
+Comme $0{,}5 \in\, ]0\,;1[$, c’est la solution $x_2$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+L’équation $f(x) = -1{,}5$ admet exactement trois solutions réelles, dont $x_2 = 0{,}5$ (les deux autres valent environ $-0{,}366$ et $1{,}366$).
+:::
+
+::: attention Erreur fréquente
+Le nombre de solutions dépend du niveau $k$ : la droite $y = -1{,}5$ coupe la courbe trois fois, mais la droite $y = 0$ ne la coupe qu’une fois (questions 3 et 4). Il faut traiter chaque intervalle de monotonie.
+:::
+
+::: retenir
+Pour compter les solutions : tableau de variations complet, puis corollaire du TVI sur chaque intervalle de stricte monotonie ; le balayage à la calculatrice donne ensuite un encadrement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$.
+2. $f'(x) = 6x(x - 1)$ : $f$ croît sur $]-\infty\,;0]$, décroît sur $[0\,;1]$, croît sur $[1\,;+\infty[$ ; $f(0) = -1$, $f(1) = -2$.
+3. Sur $]-\infty\,;1]$, $f(x) \leq f(0) = -1 \lt 0$ : pas de solution.
+4. Corollaire du TVI sur $[1\,;+\infty[$ (de $-2$ à $+\infty$) : unique solution $\alpha$ ; $f(1) = -2 \lt 0 \lt 3 = f(2)$, donc $1 \lt \alpha \lt 2$.
+5. $1{,}6 \lt \alpha \lt 1{,}7$, puis $1{,}67 \lt \alpha \lt 1{,}68$.
+6. Trois solutions (une sur chaque intervalle de monotonie) ; $f(0{,}5) = -1{,}5$.
 
 ===
 
@@ -788,7 +1636,12 @@ Ce problème mêle continuité, suites, variations et algorithmique. Les questio
 
 1. **Méthode de Héron.** On considère la fonction $h$ définie sur $]0\,;+\infty[$ par $h(x) = \dfrac{1}{2}\left(x + \dfrac{2}{x}\right)$ et la suite $(u_n)$ définie par $u_0 = 1$ et, pour tout entier naturel $n$, $u_{n+1} = h(u_n)$. On admet que $u_n \ge 1$ pour tout $n$ et que la suite $(u_n)$ converge vers un réel $\ell$. Déterminer $\ell$.
 2. Montrer que l’équation $x^5 - 5x + 1 = 0$ admet exactement trois solutions réelles.
-3. Déterminer à quelle condition sur les réels $a$ et $b$ la fonction $\displaystyle g(x) = \begin{cases} ax + b & \text{si } x \lt 1 \\ x^2 & \text{si } x \ge 1 \end{cases}$ est continue sur $\mathbb{R}$.
+3. Déterminer à quelle condition sur les réels $a$ et $b$ la fonction la fonction $g$ ci-dessous est continue sur $\mathbb{R}$.
+
+   $$
+   g(x) = \begin{cases} ax + b & \text{si } x \lt 1 \\ x^2 & \text{si } x \ge 1 \end{cases}
+   $$
+
 4. Montrer que l’équation $e^x = x + 2$ admet exactement deux solutions réelles.
 5. **Dichotomie.** On note $\beta$ la solution positive de l’équation de la question 4 ; on sait que $\beta \in\, ]1\,;2[$. Compléter la fonction Python ci-dessous (les deux `...`), puis donner le résultat de `dichotomie(1, 2, 0.01)` et en déduire un encadrement de $\beta$.
 
@@ -840,6 +1693,10 @@ Les solutions sont $-\sqrt{2}$ et $\sqrt{2}$ ; comme $\ell \ge 1$, on garde $\el
 
 ::: resultat
 $$\lim_{n \to +\infty} u_n = \sqrt{2}$$
+:::
+
+::: attention Erreur fréquente
+Passer à la limite sans justifier : il faut que $(u_n)$ converge **et** que $h$ soit continue en $\ell$ ; on obtient $\ell^2 = 2$ et on garde $\ell = \sqrt{2}$, car $u_n \ge 1$.
 :::
 
 [IMAGE_1]
@@ -906,6 +1763,10 @@ Comme $f(-1) \ne 0$ et $f(1) \ne 0$, ces trois solutions sont distinctes.
 L’équation $x^5 - 5x + 1 = 0$ admet exactement trois solutions réelles : $\alpha_1 \approx -1{,}542$, $\alpha_2 \approx 0{,}200$ et $\alpha_3 \approx 1{,}441$.
 :::
 
+::: attention Erreur fréquente
+Appliquer le corollaire du TVI une seule fois sur $\mathbb{R}$ : la fonction n’y est pas monotone ; on l’applique sur **chaque** intervalle de stricte monotonie du tableau de variations.
+:::
+
 [IMAGE_2]
 
 ## Question 3 : Condition sur $a$ et $b$ pour que $g$ soit continue sur $\mathbb{R}$
@@ -932,6 +1793,10 @@ $g$ est continue en $1$ si et seulement si $\lim\limits_{x \to 1^-} g(x) = g(1)$
 $g$ est continue sur $\mathbb{R}$ si et seulement si $a + b = 1$, soit $b = 1 - a$. Il y a une infinité de couples solutions, par exemple $(a\,;b) = (2\,;-1)$ ou $(a\,;b) = (0\,;1)$ : graphiquement, la droite d’équation $y = ax + b$ doit passer par le point $(1\,;1)$ de la parabole.
 :::
 
+::: attention Erreur fréquente
+Chercher une valeur unique de $a$ et une de $b$ : la condition $a + b = 1$ a une infinité de solutions ; la question demande une relation entre $a$ et $b$.
+:::
+
 [IMAGE_3]
 
 ## Question 4 : Montrer que l’équation $e^x = x + 2$ admet exactement deux solutions réelles
@@ -956,7 +1821,7 @@ $$f(x) = x\left(\frac{e^x}{x} - 1 - \frac{2}{x}\right)$$
 Par croissances comparées, $\lim\limits_{x \to +\infty} \dfrac{e^x}{x} = +\infty$ : la parenthèse tend vers $+\infty$, donc $\lim\limits_{x \to +\infty} f(x) = +\infty$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Écrire « $+\infty - (+\infty) = +\infty$ » est faux : c’est une forme indéterminée, qu’il faut lever (ici par factorisation et croissances comparées).
 :::
 
@@ -1012,23 +1877,27 @@ def dichotomie(a, b, e):
 :::
 
 ::: etape Déroulement de dichotomie(1, 2, 0.01)
-$f(1) = e - 3 \lt 0$ : à chaque étape, on garde la moitié dont l’extrémité droite a une image positive.
+$f(1) = e - 3 \lt 0$ : à chaque étape, on garde la moitié dont l’extrémité droite a une image positive. Les lignes du tableau correspondent aux étapes $1$ à $7$.
 
-| Étape | $[a\,;b]$ | $m$ | $f(m)$ |
-|---|---|---|---|
-| $1$ | $[1\,;2]$ | $1{,}5$ | $\approx 0{,}98 \gt 0$ |
-| $2$ | $[1\,;1{,}5]$ | $1{,}25$ | $\approx 0{,}24 \gt 0$ |
-| $3$ | $[1\,;1{,}25]$ | $1{,}125$ | $\approx -0{,}045 \lt 0$ |
-| $4$ | $[1{,}125\,;1{,}25]$ | $1{,}187\,5$ | $\approx 0{,}092 \gt 0$ |
-| $5$ | $[1{,}125\,;1{,}187\,5]$ | $1{,}156\,25$ | $\approx 0{,}022 \gt 0$ |
-| $6$ | $[1{,}125\,;1{,}156\,25]$ | $1{,}140\,625$ | $\approx -0{,}012 \lt 0$ |
-| $7$ | $[1{,}140\,625\,;1{,}156\,25]$ | $1{,}148\,437\,5$ | $\approx 0{,}004\,9 \gt 0$ |
+| $[a\,;b]$ | $m$ | $f(m)$ |
+|---|---|---|
+| $[1\,;2]$ | $1{,}5$ | $\approx 0{,}98 \gt 0$ |
+| $[1\,;1{,}5]$ | $1{,}25$ | $\approx 0{,}24 \gt 0$ |
+| $[1\,;1{,}25]$ | $1{,}125$ | $\approx -0{,}045 \lt 0$ |
+| $[1{,}125\,;1{,}25]$ | $1{,}187\,5$ | $\approx 0{,}091 \gt 0$ |
+| $[1{,}125\,;1{,}187\,5]$ | $1{,}156\,25$ | $\approx 0{,}022 \gt 0$ |
+| $[1{,}125\,;1{,}156\,25]$ | $1{,}140\,625$ | $\approx -0{,}012 \lt 0$ |
+| $[1{,}140\,625\,;1{,}156\,25]$ | $1{,}148\,437\,5$ | $\approx 0{,}004\,8 \gt 0$ |
 
 Après l’étape $7$, $b - a = 0{,}007\,812\,5 \le 0{,}01$ : la boucle s’arrête.
 :::
 
 ::: resultat
 `dichotomie(1, 2, 0.01)` renvoie `(1.140625, 1.1484375)`, donc $1{,}140\,625 \le \beta \le 1{,}148\,437\,5$, et en particulier $1{,}14 \lt \beta \lt 1{,}15$.
+:::
+
+::: attention Erreur fréquente
+Garder la mauvaise moitié : on garde $[a\,;m]$ quand $f(a)$ et $f(m)$ sont de signes contraires ($f(a) \times f(m) \le 0$), sinon $[m\,;b]$.
 :::
 
 [IMAGE_5]
@@ -1044,638 +1913,6 @@ Solution:
 3. $g$ est continue sur $\mathbb{R}$ si et seulement si $a + b = 1$ (par exemple $a = 2$ et $b = -1$).
 4. Exactement deux solutions réelles : $\alpha \approx -1{,}841$ et $\beta \approx 1{,}146$.
 5. Compléter par `b = m` puis `a = m` ; `dichotomie(1, 2, 0.01)` renvoie `(1.140625, 1.1484375)`, donc $1{,}14 \lt \beta \lt 1{,}15$.
-
-===
-
-=== Découverte - Continuité par lecture graphique
-Id: 5550
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-La courbe ci-dessous représente une fonction $f$ définie sur $[-4\,;5]$. Un point plein appartient à la courbe ; un rond vide n’en fait pas partie.
-
-[IMAGE_1]
-
-1. Lire $f(-1)$, $f(1)$ et $f(2)$.
-2. Lire les limites de $f$ à gauche et à droite en $-1$, en $1$ et en $2$.
-3. En quels réels de $[-4\,;5]$ la fonction $f$ n’est-elle pas continue ? Justifier.
-4. La fonction $f$ est-elle continue en $1$ ? Est-elle dérivable en $1$ ?
-5. On lit $f(2) = 3$ et $f(5) = -2$. L’équation $f(x) = 2$ admet-elle une solution dans $[2\,;5]$ ? Cela contredit-il le théorème des valeurs intermédiaires ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Lire $f(-1)$, $f(1)$ et $f(2)$
-
-::: methode
-L’image d’un réel se lit sur le point **plein** d’abscisse ce réel : un rond vide n’est pas un point de la courbe.
-:::
-
-::: etape Lecture
-- En $-1$ : le point plein est $(-1\,;2)$ ; le rond vide $(-1\,;0)$ ne compte pas. Donc $f(-1) = 2$.
-- En $1$ : la courbe passe par le point $(1\,;3)$. Donc $f(1) = 3$.
-- En $2$ : le point plein isolé est $(2\,;3)$ ; le rond vide $(2\,;1)$ ne compte pas. Donc $f(2) = 3$.
-:::
-
-::: resultat
-$f(-1) = 2$, $f(1) = 3$ et $f(2) = 3$.
-:::
-
-## Question 2 : Limites à gauche et à droite
-
-::: methode
-La limite à gauche en $a$ est l’ordonnée vers laquelle se dirige la courbe quand $x$ s’approche de $a$ par la gauche ; elle ne dépend pas de la valeur $f(a)$.
-:::
-
-::: etape En $-1$
-$$
-\begin{aligned}
-\lim_{x \to -1^-} f(x) &= 2 \\
-\lim_{x \to -1^+} f(x) &= 0
-\end{aligned}
-$$
-:::
-
-::: etape En $1$
-$$
-\begin{aligned}
-\lim_{x \to 1^-} f(x) &= 3 \\
-\lim_{x \to 1^+} f(x) &= 3
-\end{aligned}
-$$
-:::
-
-::: etape En $2$
-Des deux côtés, la courbe se dirige vers le rond vide $(2\,;1)$ :
-$$
-\begin{aligned}
-\lim_{x \to 2^-} f(x) &= 1 \\
-\lim_{x \to 2^+} f(x) &= 1
-\end{aligned}
-$$
-:::
-
-::: resultat
-En $-1$ : $2$ à gauche, $0$ à droite. En $1$ : $3$ des deux côtés. En $2$ : $1$ des deux côtés.
-:::
-
-## Question 3 : Points de discontinuité
-
-::: methode
-$f$ est continue en $a$ si et seulement si $\lim\limits_{x \to a} f(x) = f(a)$ : les deux limites latérales existent, sont égales, et valent $f(a)$.
-:::
-
-::: etape En $-1$ : un saut
-Les limites à gauche ($2$) et à droite ($0$) sont différentes : $f$ n’a pas de limite en $-1$, elle n’est donc pas continue en $-1$. La courbe « saute » de la hauteur $2$ à la hauteur $0$.
-:::
-
-::: etape En $2$ : un point déplacé
-Les limites à gauche et à droite sont égales à $1$, donc $\lim\limits_{x \to 2} f(x) = 1$. Mais $f(2) = 3 \neq 1$ : $f$ n’est pas continue en $2$.
-:::
-
-::: etape Ailleurs
-Sur $[-4\,;-1]$, sur $]-1\,;2[$ et sur $]2\,;5]$, la courbe se trace sans lever le crayon : $f$ est continue en tout autre point.
-:::
-
-[IMAGE_2]
-
-::: resultat
-$f$ n’est pas continue en $-1$ (saut) ni en $2$ (limite $1$ différente de $f(2) = 3$). Elle est continue sur $[-4\,;-1]$, sur $]-1\,;2[$ et sur $]2\,;5]$.
-:::
-
-::: attention
-En $2$, les limites à gauche et à droite sont égales : cela ne suffit pas. Il faut encore que la limite soit égale à la valeur $f(2)$.
-:::
-
-## Question 4 : Continuité et dérivabilité en $1$
-
-::: methode
-On compare les limites avec $f(1)$, puis on regarde les pentes de part et d’autre de $1$ : une « pointe » empêche la dérivabilité.
-:::
-
-::: etape Continuité
-$\lim\limits_{x \to 1^-} f(x) = \lim\limits_{x \to 1^+} f(x) = 3 = f(1)$ : $f$ est continue en $1$.
-:::
-
-::: etape Dérivabilité
-- À gauche de $1$, la courbe est le segment de $(-1\,;0)$ à $(1\,;3)$, de pente $\dfrac{3 - 0}{1 - (-1)} = \dfrac{3}{2}$.
-- À droite de $1$, c’est le segment de $(1\,;3)$ à $(2\,;1)$, de pente $\dfrac{1 - 3}{2 - 1} = -2$.
-
-Les pentes à gauche et à droite sont différentes : la courbe présente une pointe en $(1\,;3)$, sans tangente.
-:::
-
-::: resultat
-$f$ est continue en $1$, mais elle n’est pas dérivable en $1$.
-:::
-
-::: retenir
-Une fonction dérivable est continue, mais la réciproque est fausse : une courbe peut se tracer sans lever le crayon et présenter une pointe.
-:::
-
-## Question 5 : L’équation $f(x) = 2$ sur $[2\,;5]$
-
-::: methode
-On cherche graphiquement les points de la courbe d’ordonnée $2$, puis on vérifie les hypothèses du TVI.
-:::
-
-::: etape Lecture graphique
-- En $2$ : $f(2) = 3 \neq 2$.
-- Sur $]2\,;5]$ : la courbe descend du rond vide $(2\,;1)$ jusqu’au point $(5\,;-2)$, donc $f(x) \lt 1 \lt 2$.
-
-La droite d’équation $y = 2$ ne coupe pas la courbe sur $[2\,;5]$ (figure de la question 3).
-:::
-
-::: etape Le TVI ne s’applique pas
-Le TVI exige que $f$ soit **continue sur tout l’intervalle** $[2\,;5]$. Or $f$ n’est pas continue en $2$ : le théorème ne dit rien ici, même si $2$ est compris entre $f(5) = -2$ et $f(2) = 3$.
-:::
-
-::: resultat
-L’équation $f(x) = 2$ n’a aucune solution dans $[2\,;5]$. Ce n’est pas une contradiction : $f$ n’est pas continue sur $[2\,;5]$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $f(-1) = 2$, $f(1) = 3$, $f(2) = 3$.
-2. En $-1$ : $2$ à gauche, $0$ à droite ; en $1$ : $3$ et $3$ ; en $2$ : $1$ et $1$.
-3. $f$ n’est pas continue en $-1$ (saut) ni en $2$ ($\lim\limits_{x \to 2} f(x) = 1 \neq f(2) = 3$).
-4. $f$ est continue en $1$ mais pas dérivable en $1$ (pentes $\frac{3}{2}$ à gauche et $-2$ à droite).
-5. Aucune solution dans $[2\,;5]$ ; pas de contradiction, car $f$ n’est pas continue sur $[2\,;5]$.
-
-===
-
-=== Découverte - Fonctions de référence et partie entière
-Id: 5551
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-1. Justifier que chaque fonction est continue sur l’intervalle indiqué.
-   - a) $f(x) = 3x^4 - x + 7$ sur $\mathbb{R}$ ;
-   - b) $g(x) = (x^2 + 1)e^{-x}$ sur $\mathbb{R}$ ;
-   - c) $h(x) = \ln(x^2 + 1)$ sur $\mathbb{R}$ ;
-   - d) $k(x) = \sqrt{4 - x}$ sur $]-\infty\,;4]$.
-2. Soit $m(x) = \dfrac{2x + 1}{x - 3}$.
-   - a) Déterminer l’ensemble de définition de $m$ et les intervalles sur lesquels $m$ est continue.
-   - b) Calculer $m(0)$ et $m(4)$. Peut-on en déduire, avec le TVI, que $m$ s’annule sur $[0\,;4]$ ?
-3. On note $E$ la fonction partie entière : $E(x)$ est le plus grand entier inférieur ou égal à $x$. Sa courbe est donnée ci-dessous.
-   - a) Donner $E(2{,}5)$, $E(2)$ et $E(-0{,}5)$.
-   - b) Montrer que $E$ n’est pas continue en $2$.
-   - c) On pose $d(x) = x - E(x)$. Calculer $d(2)$, puis les limites de $d$ à gauche et à droite en $2$. La fonction $d$ est-elle continue en $2$ ?
-
-[IMAGE_1]
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Continuité de $f$, $g$, $h$ et $k$
-
-::: methode
-On reconnaît des fonctions de référence continues, puis on utilise : sommes, produits, quotients et composées de fonctions continues sont continues, là où elles sont définies.
-:::
-
-::: etape a) $f(x) = 3x^4 - x + 7$
-$f$ est une fonction polynôme : elle est continue sur $\mathbb{R}$.
-:::
-
-::: etape b) $g(x) = (x^2 + 1)e^{-x}$
-- $x \mapsto x^2 + 1$ est un polynôme, continu sur $\mathbb{R}$.
-- $x \mapsto e^{-x}$ est la composée de $x \mapsto -x$ (continue) suivie de la fonction exponentielle (continue sur $\mathbb{R}$) : elle est continue sur $\mathbb{R}$.
-
-$g$ est le produit de deux fonctions continues sur $\mathbb{R}$ : elle est continue sur $\mathbb{R}$.
-:::
-
-::: etape c) $h(x) = \ln(x^2 + 1)$
-Pour tout réel $x$, $x^2 + 1 \geq 1 \gt 0$ : $h$ est définie sur $\mathbb{R}$. C’est la composée de $x \mapsto x^2 + 1$, continue sur $\mathbb{R}$ et à valeurs dans $]0\,;+\infty[$, suivie de $\ln$, continue sur $]0\,;+\infty[$ : $h$ est continue sur $\mathbb{R}$.
-:::
-
-::: etape d) $k(x) = \sqrt{4 - x}$
-$4 - x \geq 0 \iff x \leq 4$. Sur $]-\infty\,;4]$, $x \mapsto 4 - x$ est continue et positive, et la racine carrée est continue sur $[0\,;+\infty[$ : par composée, $k$ est continue sur $]-\infty\,;4]$.
-:::
-
-::: resultat
-$f$, $g$, $h$ sont continues sur $\mathbb{R}$ et $k$ est continue sur $]-\infty\,;4]$.
-:::
-
-::: retenir
-On peut aussi dire : $f$, $g$ et $h$ sont **dérivables** sur $\mathbb{R}$, donc continues sur $\mathbb{R}$.
-:::
-
-## Question 2 : La fonction rationnelle $m$
-
-::: methode
-Une fonction rationnelle est continue sur chaque **intervalle** de son ensemble de définition. Le TVI ne s’applique que sur un intervalle où la fonction est continue.
-:::
-
-::: etape a) Ensemble de définition et continuité
-Le dénominateur s’annule pour $x = 3$ : $m$ est définie sur $]-\infty\,;3[ \cup ]3\,;+\infty[$. Elle est continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$.
-:::
-
-::: etape b) Valeurs en $0$ et $4$
-$$
-\begin{aligned}
-m(0) &= \frac{1}{-3} = -\frac{1}{3} \\
-m(4) &= \frac{9}{1} = 9
-\end{aligned}
-$$
-
-Les deux valeurs sont de signes contraires.
-:::
-
-::: etape b) Le TVI ne s’applique pas
-$m$ n’est pas définie en $3$, qui appartient à $[0\,;4]$ : $m$ n’est pas continue sur $[0\,;4]$, et le TVI ne permet pas de conclure. D’ailleurs,
-$$
-m(x) = 0 \iff 2x + 1 = 0 \iff x = -\frac{1}{2}
-$$
-et $-\frac{1}{2} \notin [0\,;4]$ : $m$ ne s’annule pas sur $[0\,;4]$.
-:::
-
-::: resultat
-$m$ est continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$. Malgré $m(0) \lt 0 \lt m(4)$, $m$ ne s’annule pas sur $[0\,;4]$ : le TVI ne s’applique pas, car $m$ n’est pas continue sur $[0\,;4]$.
-:::
-
-::: attention
-Avant d’appliquer le TVI, on vérifie toujours que la fonction est continue sur **tout** l’intervalle : une valeur interdite à l’intérieur suffit à tout faire tomber.
-:::
-
-## Question 3 : La fonction partie entière
-
-::: methode
-Sur chaque intervalle $[n\,;n + 1[$, avec $n$ entier, la partie entière est constante, égale à $n$.
-:::
-
-::: etape a) Valeurs
-- $2 \leq 2{,}5 \lt 3$, donc $E(2{,}5) = 2$.
-- $2$ est un entier, donc $E(2) = 2$.
-- $-1 \leq -0{,}5 \lt 0$, donc $E(-0{,}5) = -1$.
-:::
-
-::: attention
-$E(-0{,}5) = -1$ et non $0$ : la partie entière arrondit **vers le bas**, aussi pour les nombres négatifs.
-:::
-
-::: etape b) $E$ n’est pas continue en $2$
-- Pour $1 \leq x \lt 2$, $E(x) = 1$, donc $\lim\limits_{x \to 2^-} E(x) = 1$.
-- Pour $2 \leq x \lt 3$, $E(x) = 2$, donc $\lim\limits_{x \to 2^+} E(x) = 2$.
-
-Les limites à gauche et à droite sont différentes : $E$ n’est pas continue en $2$ (la courbe saute d’une marche à la suivante).
-:::
-
-::: etape c) La fonction $d(x) = x - E(x)$
-$d(2) = 2 - E(2) = 2 - 2 = 0$.
-- Pour $1 \leq x \lt 2$ : $d(x) = x - 1$, donc $\lim\limits_{x \to 2^-} d(x) = 2 - 1 = 1$.
-- Pour $2 \leq x \lt 3$ : $d(x) = x - 2$, donc $\lim\limits_{x \to 2^+} d(x) = 2 - 2 = 0$.
-:::
-
-[IMAGE_2]
-
-::: resultat
-$E(2{,}5) = 2$, $E(2) = 2$, $E(-0{,}5) = -1$. $E$ n’est pas continue en $2$ (limites $1$ et $2$). Pour $d$ : $d(2) = 0$, limite $1$ à gauche et $0$ à droite : $d$ n’est pas continue en $2$ (elle est seulement « continue à droite »).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. a) Polynôme. b) Produit d’un polynôme et de la composée $x \mapsto e^{-x}$. c) Composée de $x \mapsto x^2 + 1 \gt 0$ et de $\ln$. d) Composée de $x \mapsto 4 - x \geq 0$ et de la racine carrée : toutes sont continues sur l’intervalle indiqué.
-2. a) $m$ est définie sur $\mathbb{R} \setminus \{3\}$, continue sur $]-\infty\,;3[$ et sur $]3\,;+\infty[$. b) $m(0) = -\frac{1}{3}$ et $m(4) = 9$, mais le TVI ne s’applique pas ($m$ n’est pas définie en $3$) ; $m$ ne s’annule qu’en $-\frac{1}{2}$.
-3. a) $E(2{,}5) = 2$, $E(2) = 2$, $E(-0{,}5) = -1$. b) Limite $1$ à gauche et $2$ à droite en $2$. c) $d(2) = 0$, limites $1$ à gauche et $0$ à droite : $d$ n’est pas continue en $2$.
-
-===
-
-=== Entraînement - Fonction définie par morceaux et paramètre
-Id: 5552
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-1. Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}$ par
-
-   $$
-   f(x) = \begin{cases} x^2 - 2x + a & \text{si } x \lt 2 \\ 3x - 1 & \text{si } x \geq 2 \end{cases}
-   $$
-
-   Déterminer $a$ pour que $f$ soit continue sur $\mathbb{R}$.
-
-2. Soit $m$ un réel et $g$ la fonction définie sur $\mathbb{R}$ par
-
-   $$
-   g(x) = \begin{cases} m\,e^{x - 1} & \text{si } x \leq 1 \\ \dfrac{x^2 + 3}{x + 1} & \text{si } x \gt 1 \end{cases}
-   $$
-
-   Déterminer $m$ pour que $g$ soit continue sur $\mathbb{R}$.
-
-3. Une compagnie de taxis facture une course de $x$ kilomètres ($x$ en km, prix en euros) :
-
-   $$
-   C(x) = \begin{cases} 2{,}5 + 1{,}6x & \text{si } 0 \leq x \leq 10 \\ 1{,}2x + b & \text{si } x \gt 10 \end{cases}
-   $$
-
-   - a) Déterminer $b$ pour que $C$ soit continue sur $[0\,;+\infty[$. Interpréter cette condition pour le client.
-   - b) Avec cette valeur de $b$, calculer le prix d’une course de $25$ km.
-   - c) Un client a payé $30{,}50$ euros. Quelle distance a-t-il parcourue ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Valeur de $a$
-
-::: methode
-Chaque morceau est continu sur son intervalle ; $f$ est continue sur $\mathbb{R}$ si et seulement si elle est continue au point de raccord $2$, c’est-à-dire si $\lim\limits_{x \to 2^-} f(x) = f(2)$.
-:::
-
-::: etape Continuité en dehors de $2$
-Sur $]-\infty\,;2[$, $f(x) = x^2 - 2x + a$ est un polynôme ; sur $]2\,;+\infty[$, $f(x) = 3x - 1$ aussi : $f$ est continue en tout réel différent de $2$.
-:::
-
-::: etape Valeur et limites en $2$
-- $f(2) = 3 \times 2 - 1 = 5$, et $\lim\limits_{x \to 2^+} f(x) = 5$ ;
-- $\lim\limits_{x \to 2^-} f(x) = 2^2 - 2 \times 2 + a = a$.
-:::
-
-::: etape Condition de raccord
-$$
-\lim_{x \to 2^-} f(x) = f(2) \iff a = 5
-$$
-:::
-
-[IMAGE_1]
-
-::: resultat
-$f$ est continue sur $\mathbb{R}$ si et seulement si $a = 5$.
-:::
-
-::: attention
-Pour une autre valeur de $a$ (par exemple $a = 3$, en gris sur la figure), les deux morceaux ne se rejoignent pas : la courbe fait un saut en $2$.
-:::
-
-## Question 2 : Valeur de $m$
-
-::: methode
-Même démarche au point de raccord $1$ : on compare $g(1)$ et la limite à droite.
-:::
-
-::: etape Continuité en dehors de $1$
-Sur $]-\infty\,;1[$, $x \mapsto m\,e^{x - 1}$ est continue (composée et produit par une constante). Sur $]1\,;+\infty[$, $x + 1 \gt 0$ et $g$ est une fonction rationnelle définie, donc continue.
-:::
-
-::: etape Valeur et limite à droite en $1$
-- $g(1) = m\,e^{0} = m$ ;
-- $\lim\limits_{x \to 1^+} g(x) = \dfrac{1^2 + 3}{1 + 1} = \dfrac{4}{2} = 2$.
-:::
-
-::: etape Condition de raccord
-$$
-\lim_{x \to 1^+} g(x) = g(1) \iff m = 2
-$$
-:::
-
-::: resultat
-$g$ est continue sur $\mathbb{R}$ si et seulement si $m = 2$.
-:::
-
-## Question 3 : Tarif d’un taxi
-
-::: methode
-La continuité de $C$ en $10$ signifie que le prix ne fait pas de saut quand la course dépasse $10$ km.
-:::
-
-::: etape a) Condition de continuité en $10$
-$C(10) = 2{,}5 + 1{,}6 \times 10 = 18{,}5$ et
-$$
-\begin{aligned}
-\lim_{x \to 10^+} C(x) &= 1{,}2 \times 10 + b \\
-&= 12 + b
-\end{aligned}
-$$
-Donc
-$$
-\begin{aligned}
-12 + b = 18{,}5 &\iff b = 6{,}5
-\end{aligned}
-$$
-:::
-
-::: etape a) Interprétation
-Avec $b = 6{,}5$, une course de $10{,}1$ km ne coûte pas brusquement plus (ou moins) cher qu’une course de $10$ km : le tarif passe seulement de $1{,}60$ euro à $1{,}20$ euro par kilomètre supplémentaire.
-:::
-
-::: etape b) Course de $25$ km
-$25 \gt 10$, donc
-$$
-\begin{aligned}
-C(25) &= 1{,}2 \times 25 + 6{,}5 \\
-&= 30 + 6{,}5 = 36{,}5
-\end{aligned}
-$$
-:::
-
-::: etape c) Prix de $30{,}50$ euros
-Pour $0 \leq x \leq 10$, $C(x) \leq C(10) = 18{,}5 \lt 30{,}5$ : la course dépasse $10$ km. Alors
-$$
-\begin{aligned}
-1{,}2x + 6{,}5 = 30{,}5 &\iff 1{,}2x = 24 \\
-&\iff x = 20
-\end{aligned}
-$$
-:::
-
-[IMAGE_2]
-
-::: resultat
-$b = 6{,}5$ (pas de saut de prix à $10$ km) ; une course de $25$ km coûte $36{,}50$ euros ; le client a parcouru $20$ km.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $f(2) = 5$ et $\lim\limits_{x \to 2^-} f(x) = a$ : $f$ est continue sur $\mathbb{R}$ si et seulement si $a = 5$.
-2. $g(1) = m$ et $\lim\limits_{x \to 1^+} g(x) = 2$ : $m = 2$.
-3. a) $12 + b = 18{,}5$, donc $b = 6{,}5$ : le prix ne fait pas de saut à $10$ km. b) $C(25) = 36{,}5$ euros. c) $1{,}2x + 6{,}5 = 30{,}5$ : $x = 20$ km.
-
-===
-
-=== Entraînement - Nombre de solutions et encadrement par balayage
-Id: 5553
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 2x^3 - 3x^2 - 1$.
-
-1. Déterminer les limites de $f$ en $-\infty$ et en $+\infty$.
-2. Étudier les variations de $f$ et dresser son tableau de variations.
-3. Montrer que l’équation $f(x) = 0$ n’a aucune solution dans $]-\infty\,;1]$.
-4. Montrer que l’équation $f(x) = 0$ admet une unique solution $\alpha$ dans $[1\,;+\infty[$, puis que $1 \lt \alpha \lt 2$.
-5. À l’aide d’un tableau de valeurs de la calculatrice (balayage), donner un encadrement de $\alpha$ d’amplitude $0{,}1$, puis d’amplitude $0{,}01$.
-6. Combien de solutions l’équation $f(x) = -1{,}5$ admet-elle dans $\mathbb{R}$ ? Vérifier que $0{,}5$ en est une.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Limites en $-\infty$ et en $+\infty$
-
-::: methode
-En $\pm\infty$, un polynôme a la même limite que son terme de plus haut degré.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-\lim_{x \to -\infty} f(x) &= \lim_{x \to -\infty} 2x^3 = -\infty \\
-\lim_{x \to +\infty} f(x) &= \lim_{x \to +\infty} 2x^3 = +\infty
-\end{aligned}
-$$
-:::
-
-::: resultat
-$\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
-:::
-
-## Question 2 : Variations de $f$
-
-::: methode
-On calcule $f'(x)$, on le factorise, puis on étudie son signe.
-:::
-
-::: etape Dérivée
-$$
-\begin{aligned}
-f'(x) &= 6x^2 - 6x \\
-&= 6x(x - 1)
-\end{aligned}
-$$
-$f'(x)$ s’annule en $0$ et en $1$ ; c’est un trinôme de coefficient dominant $6 \gt 0$ : il est positif à l’extérieur des racines et négatif entre elles.
-:::
-
-::: etape Extremums
-$$
-\begin{aligned}
-f(0) &= -1 \\
-f(1) &= 2 - 3 - 1 = -2
-\end{aligned}
-$$
-:::
-
-::: tableau Tableau de variations de $f$
-x : -\infty, 0, 1, +\infty
-f'(x) : , +, z, -, z, +,
-f(x) : -/-\infty, +/-1, -/-2, +/+\infty
-:::
-
-::: resultat
-$f$ est strictement croissante sur $]-\infty\,;0]$, strictement décroissante sur $[0\,;1]$ et strictement croissante sur $[1\,;+\infty[$.
-:::
-
-## Question 3 : Aucune solution dans $]-\infty\,;1]$
-
-::: methode
-On lit le maximum de $f$ sur $]-\infty\,;1]$ dans le tableau de variations.
-:::
-
-::: etape Maximum sur $]-\infty\,;1]$
-D’après le tableau, sur $]-\infty\,;1]$, $f$ atteint son maximum en $0$ : pour tout $x \leq 1$,
-$$
-f(x) \leq f(0) = -1 \lt 0
-$$
-:::
-
-::: resultat
-Pour tout $x \leq 1$, $f(x) \leq -1$ : l’équation $f(x) = 0$ n’a aucune solution dans $]-\infty\,;1]$.
-:::
-
-## Question 4 : Une unique solution $\alpha$ dans $[1\,;+\infty[$
-
-::: methode
-Corollaire du TVI sur un intervalle non borné : continuité, stricte monotonie, puis $0$ compris entre $f(1)$ et la limite en $+\infty$.
-:::
-
-::: etape Hypothèses
-Sur $[1\,;+\infty[$, $f$ est continue (polynôme) et strictement croissante, avec $f(1) = -2$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$. Or $0 \in\, ]-2\,;+\infty[$.
-:::
-
-::: etape Corollaire du TVI
-D’après le corollaire du théorème des valeurs intermédiaires, l’équation $f(x) = 0$ admet une unique solution $\alpha$ dans $[1\,;+\infty[$.
-:::
-
-::: etape Localisation
-$f(1) = -2 \lt 0$ et $f(2) = 16 - 12 - 1 = 3 \gt 0$ : comme $f$ est strictement croissante sur $[1\,;+\infty[$, $1 \lt \alpha \lt 2$.
-:::
-
-::: resultat
-L’équation $f(x) = 0$ a une unique solution $\alpha$ dans $[1\,;+\infty[$, et $1 \lt \alpha \lt 2$. Avec la question 3, c’est la **seule** solution réelle.
-:::
-
-## Question 5 : Encadrements de $\alpha$ par balayage
-
-::: methode
-On tabule $f$ avec un pas de $0{,}1$, puis de $0{,}01$ : $\alpha$ est entre deux valeurs consécutives où $f$ change de signe ($f$ est strictement croissante).
-:::
-
-::: etape Pas de $0{,}1$
-| $x$ | $f(x)$ |
-|---|---|
-| $1{,}5$ | $-1$ |
-| $1{,}6$ | $-0{,}488$ |
-| $1{,}7$ | $0{,}156$ |
-
-$f(1{,}6) \lt 0 \lt f(1{,}7)$, donc $1{,}6 \lt \alpha \lt 1{,}7$.
-:::
-
-::: etape Pas de $0{,}01$
-| $x$ | $f(x)$ |
-|---|---|
-| $1{,}66$ | $\approx -0{,}118$ |
-| $1{,}67$ | $\approx -0{,}052$ |
-| $1{,}68$ | $\approx 0{,}016$ |
-
-$f(1{,}67) \lt 0 \lt f(1{,}68)$, donc $1{,}67 \lt \alpha \lt 1{,}68$.
-:::
-
-::: resultat
-$1{,}6 \lt \alpha \lt 1{,}7$, puis $1{,}67 \lt \alpha \lt 1{,}68$ (en fait $\alpha \approx 1{,}678$).
-:::
-
-## Question 6 : Nombre de solutions de $f(x) = -1{,}5$
-
-::: methode
-On applique le corollaire du TVI sur **chaque** intervalle où $f$ est strictement monotone, en regardant si $-1{,}5$ est compris entre les valeurs extrêmes.
-:::
-
-::: etape Sur $]-\infty\,;0]$
-$f$ est continue et strictement croissante, de $-\infty$ à $-1$ ; $-1{,}5 \in\, ]-\infty\,;-1[$ : une unique solution $x_1$, avec $x_1 \lt 0$.
-:::
-
-::: etape Sur $[0\,;1]$
-$f$ est continue et strictement décroissante, de $-1$ à $-2$ ; $-1{,}5 \in\, ]-2\,;-1[$ : une unique solution $x_2$, avec $0 \lt x_2 \lt 1$.
-:::
-
-::: etape Sur $[1\,;+\infty[$
-$f$ est continue et strictement croissante, de $-2$ à $+\infty$ ; $-1{,}5 \in\, ]-2\,;+\infty[$ : une unique solution $x_3$, avec $x_3 \gt 1$.
-:::
-
-::: etape Vérification pour $0{,}5$
-$$
-\begin{aligned}
-f(0{,}5) &= 2 \times 0{,}125 - 3 \times 0{,}25 - 1 \\
-&= 0{,}25 - 0{,}75 - 1 \\
-&= -1{,}5
-\end{aligned}
-$$
-Comme $0{,}5 \in\, ]0\,;1[$, c’est la solution $x_2$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-L’équation $f(x) = -1{,}5$ admet exactement trois solutions réelles, dont $x_2 = 0{,}5$ (les deux autres valent environ $-0{,}366$ et $1{,}366$).
-:::
-
-::: attention
-Le nombre de solutions dépend du niveau $k$ : la droite $y = -1{,}5$ coupe la courbe trois fois, mais la droite $y = 0$ ne la coupe qu’une fois (questions 3 et 4). Il faut traiter chaque intervalle de monotonie.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$.
-2. $f'(x) = 6x(x - 1)$ : $f$ croît sur $]-\infty\,;0]$, décroît sur $[0\,;1]$, croît sur $[1\,;+\infty[$ ; $f(0) = -1$, $f(1) = -2$.
-3. Sur $]-\infty\,;1]$, $f(x) \leq f(0) = -1 \lt 0$ : pas de solution.
-4. Corollaire du TVI sur $[1\,;+\infty[$ (de $-2$ à $+\infty$) : unique solution $\alpha$ ; $f(1) = -2 \lt 0 \lt 3 = f(2)$, donc $1 \lt \alpha \lt 2$.
-5. $1{,}6 \lt \alpha \lt 1{,}7$, puis $1{,}67 \lt \alpha \lt 1{,}68$.
-6. Trois solutions (une sur chaque intervalle de monotonie) ; $f(0{,}5) = -1{,}5$.
 
 ===
 
@@ -1740,6 +1977,10 @@ $$
 $f$ est strictement croissante sur $[0\,;+\infty[$ et $f(4) = 4$ : $4$ est un point fixe de $f$.
 :::
 
+::: attention Erreur fréquente
+Mal dériver le quotient : avec $u = 5x + 4$ et $v = x + 2$, on a $u'v - uv' = 5(x + 2) - (5x + 4) = 6$, d’où $f'(x) = \frac{6}{(x + 2)^2} \gt 0$.
+:::
+
 ## Question 2 : Construction graphique des termes
 
 ::: methode
@@ -1754,6 +1995,10 @@ On obtient l’escalier vert de la figure : $u_1 = 2$, $u_2 = 3{,}5$, puis $u_3 
 
 ::: resultat
 Conjectures : la suite $(u_n)$ est croissante, et elle converge vers $4$.
+:::
+
+::: attention Erreur fréquente
+Lire $u_1$ sur l’axe des ordonnées sans le reporter : c’est la droite $y = x$ qui ramène $u_{n+1}$ sur l’axe des abscisses pour construire le terme suivant.
 :::
 
 ## Question 3 : Démonstration par récurrence
@@ -1782,6 +2027,10 @@ $P(0)$ est vraie et $P$ est héréditaire : par récurrence, $P(n)$ est vraie po
 Pour tout entier naturel $n$, $0 \leq u_n \leq u_{n+1} \leq 4$.
 :::
 
+::: attention Erreur fréquente
+Appliquer $f$ à l’encadrement sans citer sa croissance : c’est la croissance de $f$ qui conserve l’ordre $f(0) \le f(u_n) \le f(u_{n+1}) \le f(4)$.
+:::
+
 ## Question 4 : Convergence
 
 ::: methode
@@ -1798,6 +2047,10 @@ Pour tout $n$, $0 \leq u_n \leq 4$ ; par passage à la limite dans les inégalit
 
 ::: resultat
 $(u_n)$ converge vers un réel $\ell$ tel que $0 \leq \ell \leq 4$.
+:::
+
+::: attention Erreur fréquente
+Annoncer déjà que la limite vaut $4$ : la convergence monotone donne seulement l’existence d’une limite $\ell \le 4$ ; sa valeur vient ensuite de l’équation $f(\ell) = \ell$.
 :::
 
 ## Question 5 : Valeur de la limite
@@ -1830,7 +2083,7 @@ Donc $\ell = 4$ ou $\ell = -1$. Comme $\ell \geq 0$, $\ell = 4$.
 $$\lim_{n \to +\infty} u_n = 4$$
 :::
 
-::: attention
+::: attention Erreur fréquente
 L’équation $f(\ell) = \ell$ ne donne que les limites **possibles** : il faut d’abord prouver que la suite converge (question 4), puis éliminer les points fixes impossibles (ici $-1$).
 :::
 
@@ -1860,6 +2113,14 @@ $4 - u_5 \approx 0{,}002\,6 \geq 0{,}001$ : la boucle continue. $4 - u_6 \approx
 `seuil(0.001)` renvoie `6` : $u_6$ est le premier terme qui approche la limite $4$ à moins de $0{,}001$ près. Comme la suite est croissante, tous les termes suivants aussi.
 :::
 
+::: attention Erreur fréquente
+Confondre le rang et la valeur : `seuil(0.001)` renvoie un **rang** $n$, ici $6$, et non une valeur approchée de $u_n$.
+:::
+
+::: retenir
+Suite $u_{n+1} = f(u_n)$ : récurrence (avec $f$ croissante), convergence monotone, puis point fixe $f(\ell) = \ell$ grâce à la continuité de $f$.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $f'(x) = \dfrac{6}{(x + 2)^2} \gt 0$ : $f$ est strictement croissante ; $f(4) = 4$.
@@ -1871,7 +2132,7 @@ Solution:
 
 ===
 
-=== Type examen - Fonction auxiliaire, TVI et minimum
+=== Type bac - Fonction auxiliaire, TVI et minimum
 Id: 5555
 Difficulté: hard
 
@@ -1881,13 +2142,13 @@ Difficulté: hard
 
 On considère la fonction $g$ définie sur $]0\,;+\infty[$ par $g(x) = x^2 - 4 + 2\ln x$.
 
-**A1.** Déterminer les limites de $g$ en $0$ et en $+\infty$.
+1. Déterminer les limites de $g$ en $0$ et en $+\infty$.
 
-**A2.** Étudier les variations de $g$ sur $]0\,;+\infty[$.
+2. Étudier les variations de $g$ sur $]0\,;+\infty[$.
 
-**A3.** Montrer que l’équation $g(x) = 0$ admet une unique solution $\alpha$ dans $]0\,;+\infty[$, puis que $1{,}71 \lt \alpha \lt 1{,}72$.
+3. Montrer que l’équation $g(x) = 0$ admet une unique solution $\alpha$ dans $]0\,;+\infty[$, puis que $1{,}71 \lt \alpha \lt 1{,}72$.
 
-**A4.** En déduire le signe de $g(x)$ sur $]0\,;+\infty[$.
+4. En déduire le signe de $g(x)$ sur $]0\,;+\infty[$.
 
 **Partie B : étude de la fonction $f$**
 
@@ -1896,23 +2157,21 @@ $$
 f(x) = \frac{x}{2} + \frac{1 - \ln x}{x}
 $$
 
-**B1.** Déterminer les limites de $f$ en $0$ et en $+\infty$.
+5. Déterminer les limites de $f$ en $0$ et en $+\infty$.
 
-**B2.** Montrer que, pour tout $x \gt 0$, $f'(x) = \dfrac{g(x)}{2x^2}$.
+6. Montrer que, pour tout $x \gt 0$, $f'(x) = \dfrac{g(x)}{2x^2}$.
 
-**B3.** En déduire les variations de $f$ et dresser son tableau de variations.
+7. En déduire les variations de $f$ et dresser son tableau de variations.
 
-**B4.** Montrer que $f(\alpha) = \alpha - \dfrac{1}{\alpha}$, puis que $1{,}12 \lt f(\alpha) \lt 1{,}14$.
+8. Montrer que $f(\alpha) = \alpha - \dfrac{1}{\alpha}$, puis que $1{,}12 \lt f(\alpha) \lt 1{,}14$.
 
 **Partie C : une équation**
 
-**C.** Déterminer le nombre de solutions de l’équation $f(x) = 2$ dans $]0\,;+\infty[$.
+9. Déterminer le nombre de solutions de l’équation $f(x) = 2$ dans $]0\,;+\infty[$.
 
 Étapes:
 <!-- optitab:1 -->
-## Partie A : étude de la fonction auxiliaire $g$
-
-## Question A1 : Limites de $g$
+## Question 1 : Limites de $g$
 
 ::: methode
 On utilise les limites de référence de $\ln$ en $0$ et en $+\infty$ ; aucune forme indéterminée ici.
@@ -1930,7 +2189,11 @@ $\lim\limits_{x \to +\infty} x^2 = +\infty$ et $\lim\limits_{x \to +\infty} 2\ln
 $\lim\limits_{x \to 0} g(x) = -\infty$ et $\lim\limits_{x \to +\infty} g(x) = +\infty$.
 :::
 
-## Question A2 : Variations de $g$
+::: attention Erreur fréquente
+Écrire $\lim\limits_{x \to 0} \ln x = 0$ : quand $x$ tend vers $0$ par valeurs positives, $\ln x$ tend vers $-\infty$ ; c’est $\ln 1$ qui vaut $0$.
+:::
+
+## Question 2 : Variations de $g$
 
 ::: methode
 On dérive, puis on étudie le signe de $g'(x)$ sur $]0\,;+\infty[$.
@@ -1947,7 +2210,11 @@ Pour $x \gt 0$, $2x \gt 0$ et $\dfrac{2}{x} \gt 0$, donc $g'(x) \gt 0$.
 $g$ est strictement croissante sur $]0\,;+\infty[$.
 :::
 
-## Question A3 : Une unique solution $\alpha$
+::: attention Erreur fréquente
+Chercher les racines de $g'(x)$ : $g'(x) = 2x + \frac{2}{x}$ est une somme de deux termes strictement positifs sur $]0\,;+\infty[$, elle ne s’annule pas.
+:::
+
+## Question 3 : Une unique solution $\alpha$
 
 ::: methode
 Corollaire du TVI sur l’intervalle ouvert $]0\,;+\infty[$, avec les limites aux bornes ; puis encadrement par deux valeurs calculées.
@@ -1974,13 +2241,17 @@ $g$ étant strictement croissante, $1{,}71 \lt \alpha \lt 1{,}72$.
 $g(x) = 0$ a une unique solution $\alpha$ dans $]0\,;+\infty[$, et $1{,}71 \lt \alpha \lt 1{,}72$.
 :::
 
-## Question A4 : Signe de $g$
+::: attention Erreur fréquente
+Annoncer l’encadrement sans calcul : il faut vérifier à la calculatrice que $g(1{,}71) \lt 0$ et $g(1{,}72) \gt 0$.
+:::
+
+## Question 4 : Signe de $g$
 
 ::: methode
 $g$ est strictement croissante et s’annule en $\alpha$. Elle est donc négative avant $\alpha$ et positive après.
 :::
 
-::: point Signe de $g$
+::: etape Signe de $g$
 ::: tableau
 x : 0, \alpha, +\infty
 g(x) : d, -, z, +,
@@ -1991,9 +2262,11 @@ g(x) : d, -, z, +,
 $g(x) \lt 0$ sur $]0\,;\alpha[$, $g(\alpha) = 0$ et $g(x) \gt 0$ sur $]\alpha\,;+\infty[$.
 :::
 
-## Partie B : étude de la fonction $f$
+::: attention Erreur fréquente
+Donner le signe de $g$ sans argument : c’est la stricte croissance de $g$ et $g(\alpha) = 0$ qui donnent $g \lt 0$ avant $\alpha$ et $g \gt 0$ après.
+:::
 
-## Question B1 : Limites de $f$
+## Question 5 : Limites de $f$
 
 ::: methode
 En $0$, on écrit le quotient comme un produit $(1 - \ln x) \times \dfrac{1}{x}$. En $+\infty$, on sépare la fraction et on utilise les croissances comparées.
@@ -2026,7 +2299,11 @@ $$
 $\lim\limits_{x \to 0} f(x) = +\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
 :::
 
-## Question B2 : Expression de $f'(x)$
+::: attention Erreur fréquente
+Voir une forme indéterminée en $0$ : $1 - \ln x$ tend vers $+\infty$ et $\frac{1}{x}$ aussi, donc leur produit tend vers $+\infty$ ; il n’y a pas d’indétermination.
+:::
+
+## Question 6 : Expression de $f'(x)$
 
 ::: methode
 On dérive $\dfrac{1 - \ln x}{x}$ comme un quotient $\dfrac{u}{v}$, avec $u(x) = 1 - \ln x$ et $v(x) = x$.
@@ -2057,13 +2334,17 @@ $$
 Pour tout $x \gt 0$, $f'(x) = \dfrac{g(x)}{2x^2}$.
 :::
 
-## Question B3 : Variations de $f$
-
-::: methode
-$2x^2 \gt 0$ : $f'(x)$ a le signe de $g(x)$, connu par la question A4.
+::: attention Erreur fréquente
+Oublier le signe de la dérivée de $-\ln x$ : avec $u(x) = 1 - \ln x$, on a $u'(x) = -\frac{1}{x}$ ; une erreur de signe ici fausse toute la suite.
 :::
 
-::: point Tableau de variations
+## Question 7 : Variations de $f$
+
+::: methode
+$2x^2 \gt 0$ : $f'(x)$ a le signe de $g(x)$, connu par la question 4.
+:::
+
+::: etape Tableau de variations
 ::: tableau
 x : 0, \alpha, +\infty
 f'(x) : d, -, z, +,
@@ -2075,7 +2356,11 @@ f(x) : D+/+\infty, -/f(\alpha), +/+\infty
 $f$ est strictement décroissante sur $]0\,;\alpha]$ et strictement croissante sur $[\alpha\,;+\infty[$ : elle admet un minimum en $\alpha$.
 :::
 
-## Question B4 : Valeur du minimum
+::: attention Erreur fréquente
+Refaire l’étude du signe de $f'(x)$ depuis le début : comme $2x^2 \gt 0$, $f'(x)$ a le signe de $g(x)$, déjà connu par la question 4.
+:::
+
+## Question 8 : Valeur du minimum
 
 ::: methode
 On ne connaît pas $\alpha$ exactement : on utilise la relation $g(\alpha) = 0$ pour remplacer $\ln \alpha$.
@@ -2115,13 +2400,11 @@ $$
 $f(\alpha) = \alpha - \dfrac{1}{\alpha}$ et $1{,}12 \lt f(\alpha) \lt 1{,}14$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 On n’encadre pas $\alpha - \dfrac{1}{\alpha}$ en soustrayant des encadrements : on utilise le **sens de variation** de $h$ (ou on encadre $-\dfrac{1}{\alpha}$ avec soin, en renversant les inégalités).
 :::
 
-## Partie C : l’équation $f(x) = 2$
-
-## Question C : Nombre de solutions
+## Question 9 : Nombre de solutions
 
 ::: methode
 On applique le corollaire du TVI sur chacun des deux intervalles de monotonie de $f$.
@@ -2145,12 +2428,32 @@ $f(\alpha) \neq 2$, donc $\beta \neq \alpha$ et $\gamma \neq \alpha$ : les solut
 L’équation $f(x) = 2$ admet exactement deux solutions dans $]0\,;+\infty[$ : $\beta \approx 0{,}777$ et $\gamma \approx 4{,}208$.
 :::
 
+::: attention Erreur fréquente
+Appliquer le corollaire du TVI sur tout $]0\,;+\infty[$ : $f$ n’y est pas monotone ; on l’applique sur $]0\,;\alpha]$, puis sur $[\alpha\,;+\infty[$, en vérifiant que $2$ est compris entre $f(\alpha)$ et les limites.
+:::
+
+::: retenir
+Fonction auxiliaire : le corollaire du TVI donne $\alpha$ et le signe de $g$, donc les variations de $f$ ; la relation $g(\alpha) = 0$ sert ensuite à simplifier $f(\alpha)$.
+:::
+
 Solution:
 <!-- optitab:1 -->
-**Partie A.** A1 : limites $-\infty$ en $0$ et $+\infty$ en $+\infty$. A2 : $g'(x) = 2x + \frac{2}{x} \gt 0$, $g$ est strictement croissante. A3 : corollaire du TVI, unique solution $\alpha$ ; $g(1{,}71) \lt 0 \lt g(1{,}72)$, donc $1{,}71 \lt \alpha \lt 1{,}72$. A4 : $g \lt 0$ sur $]0\,;\alpha[$ et $g \gt 0$ sur $]\alpha\,;+\infty[$.
+**Partie A**
 
-**Partie B.** B1 : limites $+\infty$ en $0$ et en $+\infty$. B2 : $f'(x) = \frac{1}{2} + \frac{\ln x - 2}{x^2} = \frac{g(x)}{2x^2}$. B3 : $f$ décroît sur $]0\,;\alpha]$ et croît sur $[\alpha\,;+\infty[$. B4 : $\ln \alpha = 2 - \frac{\alpha^2}{2}$ donne $f(\alpha) = \alpha - \frac{1}{\alpha}$, et $1{,}12 \lt f(\alpha) \lt 1{,}14$.
+1. $\lim\limits_{x \to 0} g(x) = -\infty$ et $\lim\limits_{x \to +\infty} g(x) = +\infty$.
+2. $g'(x) = 2x + \frac{2}{x} \gt 0$ : $g$ est strictement croissante.
+3. Corollaire du TVI : unique solution $\alpha$ ; $g(1{,}71) \lt 0 \lt g(1{,}72)$.
+4. $g \lt 0$ sur $]0\,;\alpha[$ et $g \gt 0$ sur $]\alpha\,;+\infty[$.
 
-**Partie C.** Deux solutions : $\beta \approx 0{,}777$ dans $]0\,;\alpha[$ et $\gamma \approx 4{,}208$ dans $]\alpha\,;+\infty[$.
+**Partie B**
+
+5. Limites de $f$ : $+\infty$ en $0$ et en $+\infty$.
+6. $f'(x) = \frac{1}{2} + \frac{\ln x - 2}{x^2} = \frac{g(x)}{2x^2}$.
+7. $f$ décroît sur $]0\,;\alpha]$ et croît sur $[\alpha\,;+\infty[$.
+8. $\ln \alpha = 2 - \frac{\alpha^2}{2}$ donne $f(\alpha) = \alpha - \frac{1}{\alpha}$ ; $1{,}12 \lt f(\alpha) \lt 1{,}14$.
+
+**Partie C**
+
+9. Deux solutions : $\beta \approx 0{,}777$ dans $]0\,;\alpha[$ et $\gamma \approx 4{,}208$ dans $]\alpha\,;+\infty[$.
 
 ===

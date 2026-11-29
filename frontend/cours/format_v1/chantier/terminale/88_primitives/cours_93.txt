@@ -21,6 +21,8 @@ $$F'(x) = f(x)$$
 $F(x) = x^3 + 2x$ définit une primitive de $f(x) = 3x^2 + 2$ sur $\mathbb{R}$, car $F'(x) = 3x^2 + 2 = f(x)$. La fonction $G(x) = x^3 + 2x - 5$ en est une autre : $G'(x) = 3x^2 + 2$ aussi.
 :::
 
+[IMAGE_3]
+
 ::: theoreme Existence (admis)
 Toute fonction **continue** sur un intervalle $I$ admet des primitives sur $I$.
 :::
@@ -42,7 +44,7 @@ Pour tout $x_0 \in I$ et tout réel $y_0$, il existe une **unique** primitive $G
 ::: demonstration
 - Pour tout réel $C$, $(F + C)' = F' = f$ : la fonction $F + C$ est une primitive de $f$ sur $I$.
 - Réciproquement, si $G$ est une primitive de $f$ sur $I$, alors $(G - F)' = f - f = 0$. Une fonction de dérivée nulle sur un **intervalle** est constante : il existe un réel $C$ tel que $G = F + C$.
-- Enfin, $G(x_0) = y_0 \iff F(x_0) + C = y_0 \iff C = y_0 - F(x_0)$ : une seule valeur de $C$ convient.
+- Enfin, $G(x_0) = y_0 \iff F(x_0) + C = y_0$, c’est-à-dire $C = y_0 - F(x_0)$ : une seule valeur de $C$ convient.
 :::
 
 ::: methode Déterminer la primitive qui vérifie une condition
@@ -175,7 +177,16 @@ On retrouve le résultat obtenu par identification.
 :::
 
 ::: remarque
-C’est la version « primitives » de la formule d’intégration par parties du chapitre Calcul intégral : $\displaystyle\int_a^b u(t)v'(t)\,\mathrm{d}t = \Big[u(t)v(t)\Big]_a^b - \int_a^b u'(t)v(t)\,\mathrm{d}t$.
+C’est la version « primitives » de la formule d’intégration par parties du chapitre Calcul intégral : 
+
+$$
+\begin{aligned}
+\int_a^b u(t)v'(t)\,\mathrm{d}t &= \Big[u(t)v(t)\Big]_a^b \\
+&\quad - \int_a^b u'(t)v(t)\,\mathrm{d}t
+\end{aligned}
+$$
+
+.
 :::
 
 ## VI. Lecture graphique
@@ -197,6 +208,85 @@ F(x) : -/-\infty, +/\frac{2}{3}, -/-\frac{2}{3}, +/+\infty
 :::
 
 [IMAGE_2]
+
+## VII. Vérifier qu’une fonction est une primitive
+
+::: methode La question la plus fréquente au bac
+Pour montrer que $F$ est une primitive de $f$ sur $I$, on **dérive** $F$ et on vérifie que $F'(x) = f(x)$ pour tout $x$ de $I$. On ne cherche pas la primitive : elle est donnée.
+:::
+
+::: exemple
+- $F(x) = (x - 1)e^{x}$ : $F'(x) = e^{x} + (x - 1)e^{x} = x\,e^{x}$. Donc $F$ est une primitive de $x \mapsto x\,e^{x}$ sur $\mathbb{R}$.
+- $F(x) = \ln\left(1 + e^{x}\right)$ : avec $(\ln u)' = \dfrac{u'}{u}$, $F'(x) = \dfrac{e^{x}}{1 + e^{x}}$. Donc $F$ est une primitive de $x \mapsto \dfrac{e^{x}}{1 + e^{x}}$ sur $\mathbb{R}$.
+- $F(x) = x\ln x - x$ sur $]0\,;+\infty[$ : $F'(x) = \ln x + 1 - 1 = \ln x$. C’est la primitive de $\ln$ à connaître.
+:::
+
+::: attention
+Une primitive se vérifie toujours par dérivation : c’est rapide et sans risque. Une erreur de signe ou un facteur oublié se voit immédiatement. Rédaction attendue : « $F$ est dérivable sur $I$ et, pour tout $x$ de $I$, $F'(x) = \ldots = f(x)$ ; donc $F$ est une primitive de $f$ sur $I$. »
+:::
+
+## VIII. Primitive et sens de variation
+
+::: propriete
+Si $F$ est une primitive de $f$ sur un intervalle $I$, alors $F' = f$ : le **signe de $f$** donne le **sens de variation de $F$**. $F$ admet un extremum là où $f$ s’annule en changeant de signe.
+:::
+
+::: exemple
+Soit $f(x) = x^2 - 1$ et $F$ une primitive de $f$ sur $\mathbb{R}$. $f(x) \le 0$ sur $[-1\,;1]$ et $f(x) \ge 0$ ailleurs : $F$ est croissante sur $]-\infty\,;-1]$, décroissante sur $[-1\,;1]$, puis croissante sur $[1\,;+\infty[$ ; elle admet un maximum local en $-1$ et un minimum local en $1$. On le vérifie avec $F(x) = \dfrac{x^3}{3} - x$.
+:::
+
+::: remarque Lecture graphique
+Sur un graphique qui contient les courbes de $f$ et d’une primitive $F$, on reconnaît $F$ : là où l’une des courbes est au-dessus de l’axe des abscisses, l’autre doit être croissante.
+:::
+
+## IX. Primitives et mouvements
+
+::: exemple Chute d’une bille
+En physique, la vitesse est une primitive de l’accélération, et la position est une primitive de la vitesse. Une bille lâchée sans vitesse initiale a pour accélération verticale $a(t) = -9{,}8$ (en m/s², axe vers le haut).
+- Vitesse : $v(t) = -9{,}8\,t + v_0$, avec $v(0) = 0$, donc $v(t) = -9{,}8\,t$.
+- Position : $z(t) = -4{,}9\,t^2 + z_0$, avec $z_0$ l’altitude de départ.
+
+Lâchée de $z_0 = 20$ m, la bille touche le sol quand $-4{,}9\,t^2 + 20 = 0$, soit $t = \sqrt{\dfrac{20}{4{,}9}} \approx 2{,}0$ s.
+:::
+
+::: remarque
+Chaque condition initiale (vitesse de départ, position de départ) fixe une constante : c’est exactement la recherche de la primitive vérifiant une condition. De même, en économie, le coût total est une primitive du coût marginal : le coût fixe, c’est-à-dire le coût pour une production nulle, fixe la constante.
+:::
+
+## X. Au bac : vrai ou faux
+
+::: methode Affirmations classiques
+- « Toute fonction continue sur un intervalle admet une infinité de primitives » : **vrai**, elles diffèrent d’une constante.
+- « Deux primitives d’une même fonction sur un intervalle sont égales » : **faux**, elles diffèrent d’une constante ; elles sont égales si elles coïncident en un point.
+- « Une primitive de $x \mapsto \dfrac{1}{x^2 + 1}$ est $x \mapsto \ln\left(x^2 + 1\right)$ » : **faux**, la dérivée de $\ln\left(x^2 + 1\right)$ est $\dfrac{2x}{x^2 + 1}$.
+- « Si $f$ est positive sur $I$, toute primitive de $f$ est croissante sur $I$ » : **vrai**, car $F' = f \ge 0$.
+:::
+
+## XI. Lien avec les équations différentielles
+
+::: propriete
+Les solutions de l’équation différentielle $y' = f$ sur un intervalle $I$ sont exactement les primitives de $f$ sur $I$. Une condition initiale $y(x_0) = y_0$ désigne une seule de ces primitives.
+:::
+
+::: exemple
+Résoudre $y' = 2x + 1$ avec $y(0) = 3$. Les solutions sont $y(x) = x^2 + x + c$ ; la condition $y(0) = c = 3$ donne $y(x) = x^2 + x + 3$. Cette méthode sera prolongée dans le chapitre sur les équations différentielles, avec $y' = ay$ et $y' = ay + b$, dont les solutions ne sont plus de simples primitives.
+:::
+
+## XII. Récapitulatif des formes composées
+
+Dans ce tableau, $u$ est une fonction dérivable sur l’intervalle $I$ :
+
+| fonction | une primitive | condition |
+|---|---|---|
+| $u'u^n$ | $\dfrac{u^{n+1}}{n + 1}$ | $n \neq -1$ |
+| $\dfrac{u'}{u}$ | $\ln u$ | $u \gt 0$ |
+| $\dfrac{u'}{u^2}$ | $-\dfrac{1}{u}$ | $u \neq 0$ |
+| $\dfrac{u'}{\sqrt{u}}$ | $2\sqrt{u}$ | $u \gt 0$ |
+| $u'e^u$ | $e^u$ | aucune |
+
+::: methode Ajuster un coefficient
+Si la dérivée $u'$ n’apparaît qu’à un facteur constant près, on l’introduit : $x\,e^{x^2} = \dfrac{1}{2} \times 2x\,e^{x^2}$, de la forme $\dfrac{1}{2}u'e^u$, donc une primitive est $\dfrac{1}{2}e^{x^2}$. On ne peut ajuster qu’un facteur **constant**, jamais un facteur qui dépend de $x$.
+:::
 
 ::: retenir
 - $F$ primitive de $f$ sur $I$ $\iff F' = f$ sur $I$ ; les primitives de $f$ sont les fonctions $F + C$.

@@ -1,0 +1,98 @@
+Titre: Fonctions de deux variables
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : boules et ouverts, surface et lignes de niveau, dérivées partielles, classe $\mathcal{C}^1$, développement limité à l’ordre 1, plan tangent, gradient, dérivée selon un vecteur, règle de la chaîne, coordonnées polaires, points critiques et extremums. Programme de MPSI / MP2I, point de vue pratique.
+:::
+
+## I. Ouverts, surfaces, continuité
+
+1. $\|(x, y)\| = \sqrt{x^2 + y^2}$ ; $|x| \le \|(x, y)\|$, $|y| \le \|(x, y)\|$. Boule ouverte $B(a, r) = \{\|m - a\| \lt r\}$ : disque sans son bord.
+2. $U$ est **ouvert** si autour de chaque point de $U$ tient une boule incluse dans $U$. Exemples : boules ouvertes, demi-plans ouverts, $\mathbb{R}^2$ privé d’un point, $\{g \gt 0\}$ avec $g$ continue. Non ouverts : disque fermé, droite.
+3. Dans un ouvert, on peut partir de $a$ dans toutes les directions : $a + tv \in U$ pour $|t|$ petit.
+4. Surface $z = f(x, y)$ ; **ligne de niveau** $L_c = \{f = c\}$ : la carte. Lignes serrées = forte pente.
+5. Continuité : $f(m) \to f(a)$ quand $\|m - a\| \to 0$, **par tous les chemins**. Pour la nier : deux chemins, deux limites. Pour la prouver : majorer $|f(m) - f(a)|$ par une fonction de $\|m - a\|$ qui tend vers $0$.
+
+## II. Dérivées partielles, $\mathcal{C}^1$, plan tangent, gradient
+
+1. $\dfrac{\partial f}{\partial x}(a)$ : dérivée de $x \mapsto f(x, y_0)$ en $x_0$ ($y$ gelé) ; pente de la coupe par le plan $y = y_0$.
+2. **Contre-exemple** : $\dfrac{xy}{x^2 + y^2}$, prolongée par $0$, a des dérivées partielles nulles en $(0, 0)$, mais vaut $\frac{1}{2}$ sur la diagonale : elle n’est pas continue.
+3. **Classe $\mathcal{C}^1$** : dérivées partielles existantes et continues sur $U$. Stable par somme, produit, quotient, composition avec $\varphi$ de classe $\mathcal{C}^1$. Une fonction $\mathcal{C}^1$ est continue.
+
+::: formule Développement limité à l’ordre 1 ($f$ de classe $\mathcal{C}^1$)
+$$
+\begin{aligned}
+&f(x_0 + h, y_0 + k) \\
+&= f(a) + \frac{\partial f}{\partial x}(a)\,h + \frac{\partial f}{\partial y}(a)\,k \\
+&\quad + o\big(\|(h, k)\|\big)
+\end{aligned}
+$$
+:::
+
+::: formule Gradient et plan tangent
+$$\nabla f(a) = \left(\frac{\partial f}{\partial x}(a), \frac{\partial f}{\partial y}(a)\right)$$
+$$
+\begin{aligned}
+f(a + v) &= f(a) + \langle \nabla f(a), v \rangle \\
+&\quad + o\big(\|v\|\big)
+\end{aligned}
+$$
+$$z - z_0 = \big\langle \nabla f(a), (x - x_0, y - y_0) \big\rangle$$
+:::
+
+[IMAGE_1]
+
+## III. Dérivée selon un vecteur, règle de la chaîne
+
+::: formule Dérivée selon un vecteur et règle de la chaîne
+$$
+\begin{aligned}
+D_v f(a) &= \lim_{t \to 0} \frac{f(a + tv) - f(a)}{t} \\
+&= \langle \nabla f(a), v \rangle
+\end{aligned}
+$$
+$$(f \circ \gamma)'(t) = \big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle$$
+:::
+
+- Pour $u$ unitaire : $-\|\nabla f(a)\| \le D_u f(a) \le \|\nabla f(a)\|$ (Cauchy-Schwarz). Le **gradient** donne la direction de plus forte croissance ; sa norme est la plus forte pente.
+- Le gradient est **orthogonal aux lignes de niveau** (dériver $f \circ \gamma = c$). Tangente à $L_c$ en $a$ si $\nabla f(a) \ne 0$ : $\big\langle \nabla f(a), (x - x_0, y - y_0) \big\rangle = 0$.
+
+Sur la carte de $W(x, y) = (x^2 - 1)^2 + y^2$, l’exemple du cours :
+
+[IMAGE_2]
+
+::: formule Composée $g(u, v) = f\big(\varphi(u, v), \psi(u, v)\big)$
+$$\frac{\partial g}{\partial u} = \frac{\partial f}{\partial x}\,\frac{\partial \varphi}{\partial u} + \frac{\partial f}{\partial y}\,\frac{\partial \psi}{\partial u}$$
+Dérivées de $f$ en $\big(\varphi(u, v), \psi(u, v)\big)$ ; de même pour $v$.
+:::
+
+::: formule Coordonnées polaires $g(r, \theta) = f(r\cos\theta, r\sin\theta)$
+$$\frac{\partial g}{\partial r} = \cos\theta\,\frac{\partial f}{\partial x} + \sin\theta\,\frac{\partial f}{\partial y}$$
+$$\frac{\partial g}{\partial \theta} = -r\sin\theta\,\frac{\partial f}{\partial x} + r\cos\theta\,\frac{\partial f}{\partial y}$$
+:::
+
+**Équations aux dérivées partielles** : sur $\mathbb{R}^2$, $\dfrac{\partial f}{\partial x} = 0 \iff f(x, y) = \varphi(y)$ ; sinon, changer de variables pour s’y ramener.
+
+## IV. Extremums
+
+1. **Point critique** : $\nabla f(a) = 0$ (plan tangent horizontal).
+2. $f$ de classe $\mathcal{C}^1$ sur un **ouvert**, extremum local en $a$ $\Rightarrow$ $a$ point critique. Réciproque fausse : **col** de $x^2 - y^2$ en $(0, 0)$.
+3. **Méthode** : candidats ($\nabla f = 0$) ; signe de $f\big(a + (h, k)\big) - f(a)$ (carrés, factorisation) ; deux directions de signes contraires $\Rightarrow$ col ; inégalité globale.
+4. **Partie fermée bornée** (disque, rectangle, triangle, bord compris) : une fonction continue y atteint ses bornes (admis). On compare les points critiques intérieurs et l’étude du bord, paramétré.
+
+[IMAGE_3]
+
+## V. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Croire que l’existence des dérivées partielles entraîne la continuité.
+2. Dériver par rapport à la mauvaise variable : $\frac{\partial}{\partial x}\big(x^y\big) = y\,x^{y - 1}$, pas $x^y\ln x$.
+3. Dans la règle de la chaîne, évaluer les dérivées partielles en $(x, y)$ ou en $t$ au lieu du point $\big(x(t), y(t)\big)$.
+4. Conclure qu’un point critique est un extremum sans étudier le signe de $f\big(a + (h, k)\big) - f(a)$.
+5. Chercher les extremums sur un domaine fermé par les seuls points critiques, en oubliant le bord.
+6. Confondre $f(x, y)$ et $g(r, \theta) = f(r\cos\theta, r\sin\theta)$.
+:::
+
+::: remarque Réflexe
+Une pente dans une direction ? $\langle \nabla f, u \rangle$. La plus forte pente ? Le gradient. Une tangente à une ligne de niveau ? Orthogonale au gradient. Une dérivée le long d’un chemin ou d’un changement de variables ? La règle de la chaîne. Un extremum ? Points critiques, puis signe de la différence.
+:::

@@ -130,7 +130,7 @@ Sur la figure, $M(2\,;3\,;2)$ : $\overrightarrow{OM} = 2\vec{\imath} + 3\vec{\jm
 
 ::: propriete Calculs en coordonnées
 Dans un repère, avec $A(x_A\,;y_A\,;z_A)$ et $B(x_B\,;y_B\,;z_B)$ :
-- $\overrightarrow{AB}\begin{pmatrix} x_B - x_A \\ y_B - y_A \\ z_B - z_A \end{pmatrix}$ ;
+- $\overrightarrow{AB}(x_B - x_A\,;y_B - y_A\,;z_B - z_A)$ ;
 - le milieu de $[AB]$ a pour coordonnées $\left(\dfrac{x_A + x_B}{2}\,;\dfrac{y_A + y_B}{2}\,;\dfrac{z_A + z_B}{2}\right)$ ;
 - les coordonnées de $\vec{u} + \vec{v}$ et de $k\vec{u}$ se calculent coordonnée par coordonnée ;
 - deux vecteurs sont colinéaires si et seulement si leurs coordonnées sont proportionnelles.
@@ -218,6 +218,54 @@ $I$ et $J$ sont les milieux de $[AB]$ et $[BC]$. Le plan $(IJG)$ coupe la face $
 :::
 
 [IMAGE_9]
+
+## VI. Méthodes du bac
+
+::: methode Démontrer que quatre points sont coplanaires (ou non)
+1. Vérifier que $A$, $B$, $C$ ne sont pas alignés : $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ne sont pas colinéaires.
+2. Chercher deux réels $a$ et $b$ tels que $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$ : on obtient un système de **trois** équations à deux inconnues.
+3. Résoudre avec deux équations, puis **tester la troisième** : si elle est vérifiée, les quatre points sont coplanaires ; sinon, $D \notin (ABC)$ et $ABCD$ est un tétraèdre.
+:::
+
+::: exemple
+Soit $A(0\,;0\,;0)$, $B(1\,;1\,;0)$, $C(0\,;1\,;1)$ et $D(2\,;3\,;1)$. On cherche $a$ et $b$ tels que $\overrightarrow{AD} = a\overrightarrow{AB} + b\overrightarrow{AC}$, soit :
+$$
+\begin{cases}
+a = 2 \\
+a + b = 3 \\
+b = 1
+\end{cases}
+$$
+La première et la troisième équation donnent $a = 2$ et $b = 1$ ; la deuxième est vérifiée, car $2 + 1 = 3$. Donc $\overrightarrow{AD} = 2\overrightarrow{AB} + \overrightarrow{AC}$ : les points $A$, $B$, $C$ et $D$ sont coplanaires.
+:::
+
+::: methode Démontrer qu’une droite est parallèle à un plan
+1. Écrire un vecteur directeur $\vec{u}$ de la droite comme combinaison linéaire de deux vecteurs non colinéaires $\vec{v_1}$ et $\vec{v_2}$ qui dirigent le plan : la droite est alors parallèle au plan.
+2. Tester un point de la droite : s’il appartient au plan, la droite est **contenue** dans le plan ; sinon, elle est **strictement parallèle** au plan.
+3. Si $\vec{u}$ n’est pas une combinaison linéaire de $\vec{v_1}$ et $\vec{v_2}$, la droite **coupe** le plan en un seul point.
+:::
+
+::: methode Étudier la position de deux droites
+Soit deux droites de vecteurs directeurs $\vec{u}$ et $\vec{u'}$.
+- Si $\vec{u}$ et $\vec{u'}$ sont colinéaires, les droites sont parallèles : strictement parallèles ou confondues, ce que l’on décide en testant un point.
+- Sinon, elles sont **sécantes** ou **non coplanaires** : on cherche un point commun ; s’il n’en existe pas, elles sont non coplanaires.
+:::
+
+::: methode Déterminer l’intersection de deux plans sécants
+- Trouver **deux points communs** distincts : l’intersection est la droite qui passe par ces deux points.
+- Ou bien trouver **un point commun** et une direction : si les deux plans contiennent deux droites parallèles, le théorème du toit donne cette direction.
+:::
+
+::: exemple Vrai ou faux
+1. « Deux droites de l’espace qui ne sont pas parallèles sont sécantes. » **Faux** : dans le cube $ABCDEFGH$, les droites $(AB)$ et $(CG)$ ne sont pas parallèles et n’ont aucun point commun ; elles sont non coplanaires.
+2. « Si $\vec{w} = 2\vec{u} - \vec{v}$, alors $\vec{u}$, $\vec{v}$ et $\vec{w}$ sont coplanaires. » **Vrai** : $\vec{w}$ est une combinaison linéaire de $\vec{u}$ et de $\vec{v}$.
+3. « Deux plans distincts qui ont un point commun sont sécants suivant une droite. » **Vrai** : deux plans parallèles distincts n’ont aucun point commun ; ces deux plans sont donc sécants, suivant une droite qui passe par le point commun.
+4. « Une droite parallèle à deux plans sécants est parallèle à leur droite d’intersection. » **Vrai** : on trace, dans chacun des deux plans, la parallèle à cette droite passant par un point du plan, puis on applique le théorème du toit.
+:::
+
+::: attention
+Dans l’espace, « non parallèles » ne veut pas dire « sécantes » : il faut toujours envisager le cas de deux droites non coplanaires.
+:::
 
 ::: retenir
 - Droite : $\overrightarrow{AM} = t\vec{u}$ ; plan : $\overrightarrow{AM} = x\vec{u} + y\vec{v}$ avec $\vec{u}$, $\vec{v}$ non colinéaires.

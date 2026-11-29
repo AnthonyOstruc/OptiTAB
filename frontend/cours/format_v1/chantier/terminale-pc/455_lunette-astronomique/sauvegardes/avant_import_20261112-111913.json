@@ -1,0 +1,240 @@
+{
+ "notion": 455,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\455_lunette-astronomique",
+ "date": "2026-11-12T11:19:12",
+ "cours": [
+  {
+   "id": 456,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nReprésenter le schéma d’une lunette afocale modélisée par deux lentilles minces convergentes ; identifier l’objectif et l’oculaire ; représenter un faisceau lumineux à la traversée d’une lunette afocale ; établir l’expression du grossissement d’une lunette afocale ; exploiter les données caractéristiques d’une lunette commerciale.\n:::\n\n::: prerequis\n- Lentille mince convergente : centre optique, foyers, distance focale, vergence (classe de première).\n- Construction de l’image d’un objet par une lentille ; relation de conjugaison (classe de première).\n:::\n\nLes étoiles et les planètes sont si lointaines qu’elles nous apparaissent sous un angle minuscule. Une **lunette astronomique** ne rapproche pas les astres : elle **agrandit l’angle** sous lequel on les voit. Galilée l’a pointée vers le ciel en 1609 et a découvert les satellites de Jupiter et les cratères de la Lune.\n\n## I. Rappels sur la lentille convergente\n\n::: propriete Trois rayons particuliers\nPour une lentille mince convergente de centre optique $O$, de foyers $F$ (objet) et $F'$ (image), de distance focale $f' = \\overline{OF'}$ :\n- un rayon qui passe par $O$ n’est pas dévié ;\n- un rayon parallèle à l’axe optique émerge en passant par $F'$ ;\n- un rayon qui passe par $F$ émerge parallèlement à l’axe optique.\n\nLa vergence vaut $C = \\dfrac{1}{f'}$, en dioptries ($\\delta$) avec $f'$ en mètres.\n:::\n\n::: propriete Objet à l’infini\nUn objet très éloigné (étoile, planète) est « à l’infini » : les rayons issus d’un même point arrivent parallèles entre eux. Leur image se forme dans le **plan focal image** de la lentille. Si les rayons font l’angle $\\alpha$ avec l’axe, l’image est à la distance $f'\\tan\\alpha \\approx f'\\,\\alpha$ de l’axe.\n:::\n\n## II. La lunette afocale\n\n::: definition Objectif et oculaire\nUne lunette astronomique est modélisée par deux lentilles convergentes de même axe :\n- l’**objectif** $L_1$, tourné vers l’objet, de grande distance focale $f'_1$ ;\n- l’**oculaire** $L_2$, contre lequel on place l’œil, de petite distance focale $f'_2$.\n:::\n\n::: propriete Lunette afocale\nUne lunette est **afocale** quand le foyer image de l’objectif est confondu avec le foyer objet de l’oculaire : $F'_1 = F_2$. Un objet à l’infini donne alors une image à l’infini : l’œil l’observe sans fatigue, sans accommoder. La longueur de la lunette est $O_1O_2 = f'_1 + f'_2$.\n:::\n\n[IMAGE_1]\n\n::: methode Tracer le faisceau à travers la lunette\n1. Les rayons issus du bord $B$ d’un astre arrivent parallèles, sous l’angle $\\alpha$ ; le rayon passant par $O_1$ n’est pas dévié.\n2. Ils convergent en $B_1$, dans le plan focal image de l’objectif : l’**image intermédiaire** $A_1B_1$ est renversée.\n3. $B_1$ est dans le plan focal objet de l’oculaire : les rayons émergent parallèles au rayon $B_1O_2$, qui passe par $O_2$ sans déviation, sous l’angle $\\alpha'$.\n:::\n\n## III. Le grossissement\n\n::: definition Grossissement\nLe **grossissement** d’une lunette est\n$$G = \\frac{\\alpha'}{\\alpha}$$\noù $\\alpha$ est l’angle sous lequel on voit l’objet à l’œil nu et $\\alpha'$ l’angle sous lequel on voit son image à travers la lunette.\n:::\n\n::: theoreme Grossissement d’une lunette afocale\nDans les triangles $O_1A_1B_1$ et $O_2A_1B_1$, pour de petits angles :\n$$\\alpha \\approx \\tan\\alpha = \\frac{A_1B_1}{f'_1}$$\n$$\\alpha' \\approx \\tan\\alpha' = \\frac{A_1B_1}{f'_2}$$\nD’où\n$$G = \\frac{f'_1}{f'_2}$$\nL’image observée est **renversée**.\n:::\n\n::: exemple Observer la Lune\nUne lunette a un objectif de $900\\ \\mathrm{mm}$ de focale et un oculaire de $10\\ \\mathrm{mm}$ :\n$$G = \\frac{900}{10} = 90$$\nLa Lune, vue à l’œil nu sous $\\alpha = 9{,}1 \\times 10^{-3}\\ \\mathrm{rad}$ (environ $0{,}5^\\circ$), est vue sous $\\alpha' = 90 \\times 9{,}1 \\times 10^{-3} \\approx 0{,}82\\ \\mathrm{rad}$, soit environ $47^\\circ$.\n:::\n\n::: remarque\nLe diamètre de l’objectif ne change pas le grossissement, mais il fixe la quantité de lumière collectée et la finesse des détails : un grand objectif montre des astres plus faibles et plus de détails.\n:::\n\n### Comparer des oculaires avec Python\n\nLe programme calcule le grossissement obtenu avec plusieurs oculaires et l’angle sous lequel on voit alors Jupiter ($\\alpha = 2{,}2 \\times 10^{-4}\\ \\mathrm{rad}$).\n\n```python\nf1 = 900          # objectif (mm)\nalpha = 2.2e-4    # Jupiter (rad)\nfor f2 in [25, 10, 6]:\n    G = f1 / f2\n    a = round(G * alpha, 4)\n    print(f2, G, a)\n```\n\n```console\n25 36.0 0.0079\n10 90.0 0.0198\n6 150.0 0.033\n```\n\nL’œil distingue des détails séparés d’environ $3 \\times 10^{-4}\\ \\mathrm{rad}$ : avec l’oculaire de $6\\ \\mathrm{mm}$, Jupiter paraît $110$ fois plus grande que ce seuil, on voit ses bandes nuageuses.\n\n::: retenir\n- Lunette : objectif $L_1$ (grande focale) et oculaire $L_2$ (petite focale) ; afocale si $F'_1 = F_2$.\n- Image intermédiaire $A_1B_1$ dans le plan focal image de l’objectif ; image finale à l’infini, renversée.\n- Grossissement $G = \\dfrac{\\alpha'}{\\alpha} = \\dfrac{f'_1}{f'_2}$ ; longueur $f'_1 + f'_2$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 394,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : lentille convergente et objet à l’infini, lunette afocale, objectif et oculaire, tracé du faisceau, grossissement. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Lentille convergente\n\n1. Rayon par $O$ : non dévié ; parallèle à l’axe : passe par $F'$ ; par $F$ : émerge parallèle à l’axe.\n2. Vergence $C = \\dfrac{1}{f'}$ (dioptries, $f'$ en m).\n3. Objet à l’infini : image dans le plan focal image.\n\n## II. Lunette afocale\n\n[IMAGE_1]\n\n- Objectif $L_1$ (grande focale $f'_1$), oculaire $L_2$ (petite focale $f'_2$).\n- Afocale : $F'_1 = F_2$ ; longueur $f'_1 + f'_2$.\n- Image intermédiaire $A_1B_1$ dans le plan focal de l’objectif ; image finale à l’infini, renversée.\n\n## III. Grossissement\n\n::: formule\n$$G = \\frac{\\alpha'}{\\alpha} = \\frac{f'_1}{f'_2}$$\n:::\n\n- Établi avec $\\tan\\alpha \\approx \\alpha = \\dfrac{A_1B_1}{f'_1}$ et $\\alpha' \\approx \\dfrac{A_1B_1}{f'_2}$.\n- Le diamètre de l’objectif fixe la luminosité et la finesse des détails, pas $G$.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Inverser objectif et oculaire : l’objectif a la plus grande focale.\n2. Oublier que l’image est renversée.\n3. Calculer $G$ avec des angles en degrés dans $\\tan\\alpha \\approx \\alpha$ : utiliser les radians.\n4. Croire qu’une lunette « rapproche » : elle agrandit l’angle apparent.\n5. Mélanger vergence et focale : $f' = \\dfrac{1}{C}$.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6091,
+   "question": "<!-- optitab:1 -->\nOn considère une lunette afocale d’objectif $L_1$ (focale $f'_1$) et d’oculaire $L_2$ (focale $f'_2$). Un astre est vu à l’œil nu sous l’angle $\\alpha$ ; l’image intermédiaire $A_1B_1$ se forme dans le plan focal image de $L_1$.\n\n[IMAGE_1]\n\n1. Dans le triangle $O_1A_1B_1$, exprimer $\\tan\\alpha$ en fonction de $A_1B_1$ et $f'_1$.\n2. Dans le triangle $O_2A_1B_1$, exprimer $\\tan\\alpha'$ en fonction de $A_1B_1$ et $f'_2$.\n3. Les angles étant petits, établir l’expression du grossissement $G = \\dfrac{\\alpha'}{\\alpha}$.\n4. Pour avoir un fort grossissement, comment choisir les deux lentilles ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Objectif\n\n::: resultat\n$\\tan\\alpha = \\dfrac{A_1B_1}{O_1A_1} = \\dfrac{A_1B_1}{f'_1}$.\n:::\n\n## Question 2 : Oculaire\n\n::: resultat\n$A_1 = F_2$ : $\\tan\\alpha' = \\dfrac{A_1B_1}{O_2A_1} = \\dfrac{A_1B_1}{f'_2}$.\n:::\n\n## Question 3 : Grossissement\n\n::: resultat\nPour de petits angles, $\\tan\\alpha \\approx \\alpha$ et $\\tan\\alpha' \\approx \\alpha'$ :\n$$G = \\frac{\\alpha'}{\\alpha} = \\frac{A_1B_1 / f'_2}{A_1B_1 / f'_1} = \\frac{f'_1}{f'_2}$$\n:::\n\n## Question 4 : Fort grossissement\n\n::: resultat\nUn objectif de grande distance focale et un oculaire de petite distance focale.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\tan\\alpha = \\dfrac{A_1B_1}{f'_1}$.\n2. $\\tan\\alpha' = \\dfrac{A_1B_1}{f'_2}$.\n3. $G = \\dfrac{f'_1}{f'_2}$.\n4. Grande $f'_1$, petite $f'_2$.",
+   "titre": "Découverte - Établir le grossissement",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn considère une lunette afocale d’objectif $L_1$ (focale $f'_1$) et d’oculaire $L_2$ (focale $f'_2$). Un astre est vu à l’œil nu sous l’angle $\\alpha$ ; l’image intermédiaire $A_1B_1$ se forme dans le plan focal image de $L_1$.\n\n[IMAGE_1]\n\n1. Dans le triangle $O_1A_1B_1$, exprimer $\\tan\\alpha$ en fonction de $A_1B_1$ et $f'_1$.\n2. Dans le triangle $O_2A_1B_1$, exprimer $\\tan\\alpha'$ en fonction de $A_1B_1$ et $f'_2$.\n3. Les angles étant petits, établir l’expression du grossissement $G = \\dfrac{\\alpha'}{\\alpha}$.\n4. Pour avoir un fort grossissement, comment choisir les deux lentilles ?"
+  },
+  {
+   "id": 6090,
+   "question": "<!-- optitab:1 -->\nUne lentille convergente de distance focale $f' = 50\\ \\mathrm{cm}$ est pointée vers deux étoiles : la lumière de l’étoile $A$ arrive parallèlement à l’axe optique, celle de l’étoile $B$ sous l’angle $\\alpha = 0{,}50^\\circ$.\n\n1. Pourquoi les rayons issus d’une même étoile arrivent-ils parallèles entre eux ?\n2. Où se forme l’image $A_1$ de l’étoile $A$ ?\n3. Où se forme l’image $B_1$ de l’étoile $B$ ? Utiliser le rayon qui passe par le centre optique.\n4. Calculer la distance $A_1B_1$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rayons parallèles\n\n::: resultat\nL’étoile est extrêmement éloignée : on la considère « à l’infini », et les rayons qui atteignent la lentille sont parallèles.\n:::\n\n## Question 2 : Image de A\n\n::: resultat\nLes rayons parallèles à l’axe convergent au foyer image : $A_1 = F'$.\n:::\n\n## Question 3 : Image de B\n\n[IMAGE_1]\n\n::: resultat\nLe rayon passant par $O$ n’est pas dévié ; les autres rayons parallèles convergent au même point du plan focal image. $B_1$ est à l’intersection de ce rayon et du plan focal image.\n:::\n\n## Question 4 : Distance\n\n::: resultat\n$A_1B_1 = f'\\tan\\alpha = 50 \\times \\tan 0{,}50^\\circ \\approx 0{,}44\\ \\mathrm{cm}$, soit $4{,}4\\ \\mathrm{mm}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Étoile à l’infini.\n2. Au foyer image $F'$.\n3. Dans le plan focal image, sur le rayon passant par $O$.\n4. $A_1B_1 \\approx 4{,}4\\ \\mathrm{mm}$.",
+   "titre": "Découverte - L’image d’une étoile",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne lentille convergente de distance focale $f' = 50\\ \\mathrm{cm}$ est pointée vers deux étoiles : la lumière de l’étoile $A$ arrive parallèlement à l’axe optique, celle de l’étoile $B$ sous l’angle $\\alpha = 0{,}50^\\circ$.\n\n1. Pourquoi les rayons issus d’une même étoile arrivent-ils parallèles entre eux ?\n2. Où se forme l’image $A_1$ de l’étoile $A$ ?\n3. Où se forme l’image $B_1$ de l’étoile $B$ ? Utiliser le rayon qui passe par le centre optique.\n4. Calculer la distance $A_1B_1$."
+  },
+  {
+   "id": 6089,
+   "question": "<!-- optitab:1 -->\nOn dispose de deux lentilles convergentes : $L_{\\mathrm{A}}$ de vergence $1{,}0\\ \\delta$ et $L_{\\mathrm{B}}$ de vergence $40\\ \\delta$. On veut construire une lunette afocale.\n\n1. Calculer les distances focales des deux lentilles.\n2. Laquelle sert d’objectif ? D’oculaire ? Justifier.\n3. Quelle condition doit-on respecter pour que la lunette soit afocale ? En déduire la distance entre les deux lentilles.\n4. Calculer le grossissement de la lunette.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Distances focales\n\n::: resultat\n$f'_{\\mathrm{A}} = \\dfrac{1}{1{,}0} = 1{,}0\\ \\mathrm{m}$ et $f'_{\\mathrm{B}} = \\dfrac{1}{40} = 0{,}025\\ \\mathrm{m} = 2{,}5\\ \\mathrm{cm}$.\n:::\n\n## Question 2 : Rôles\n\n::: resultat\nL’objectif a la plus grande distance focale : c’est $L_{\\mathrm{A}}$. L’oculaire, de petite distance focale, est $L_{\\mathrm{B}}$.\n:::\n\n## Question 3 : Condition afocale\n\n::: resultat\nLe foyer image de l’objectif doit coïncider avec le foyer objet de l’oculaire : $F'_1 = F_2$. La distance entre les lentilles vaut $f'_1 + f'_2 = 1{,}0 + 0{,}025 = 1{,}025\\ \\mathrm{m}$.\n:::\n\n## Question 4 : Grossissement\n\n::: resultat\n$G = \\dfrac{f'_1}{f'_2} = \\dfrac{1{,}0}{0{,}025} = 40$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1{,}0\\ \\mathrm{m}$ et $2{,}5\\ \\mathrm{cm}$.\n2. Objectif $L_{\\mathrm{A}}$, oculaire $L_{\\mathrm{B}}$.\n3. $F'_1 = F_2$ ; distance $1{,}025\\ \\mathrm{m}$.\n4. $G = 40$.",
+   "titre": "Découverte - Objectif ou oculaire ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn dispose de deux lentilles convergentes : $L_{\\mathrm{A}}$ de vergence $1{,}0\\ \\delta$ et $L_{\\mathrm{B}}$ de vergence $40\\ \\delta$. On veut construire une lunette afocale.\n\n1. Calculer les distances focales des deux lentilles.\n2. Laquelle sert d’objectif ? D’oculaire ? Justifier.\n3. Quelle condition doit-on respecter pour que la lunette soit afocale ? En déduire la distance entre les deux lentilles.\n4. Calculer le grossissement de la lunette."
+  },
+  {
+   "id": 6092,
+   "question": "<!-- optitab:1 -->\n**Document.** Lunette « 70/700 » : objectif de diamètre $70\\ \\mathrm{mm}$ et de distance focale $700\\ \\mathrm{mm}$. Oculaires fournis : $20\\ \\mathrm{mm}$ et $4\\ \\mathrm{mm}$. On admet que le grossissement maximal utile vaut environ deux fois le diamètre de l’objectif exprimé en millimètres ; au-delà, l’image est plus grande mais floue.\n\n1. Que signifient les deux nombres « 70/700 » ?\n2. Calculer le grossissement obtenu avec chaque oculaire.\n3. Calculer le grossissement maximal utile. Commenter l’usage de l’oculaire de $4\\ \\mathrm{mm}$.\n4. Quelle distance focale d’oculaire donnerait exactement le grossissement maximal utile ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : 70/700\n\n::: resultat\nDiamètre de l’objectif : $70\\ \\mathrm{mm}$ ; distance focale de l’objectif : $700\\ \\mathrm{mm}$.\n:::\n\n## Question 2 : Grossissements\n\n::: resultat\n$G = \\dfrac{700}{20} = 35$ et $G = \\dfrac{700}{4} = 175$.\n:::\n\n## Question 3 : Grossissement utile\n\n::: resultat\n$G_{\\max} \\approx 2 \\times 70 = 140$. L’oculaire de $4\\ \\mathrm{mm}$ donne $175 \\gt 140$ : l’image est agrandie sans montrer plus de détails, elle est sombre et floue. Cet oculaire est peu utile.\n:::\n\n## Question 4 : Oculaire idéal\n\n::: resultat\n$f'_2 = \\dfrac{f'_1}{G_{\\max}} = \\dfrac{700}{140} = 5\\ \\mathrm{mm}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Diamètre $70\\ \\mathrm{mm}$, focale $700\\ \\mathrm{mm}$.\n2. $35$ et $175$.\n3. $140$ : l’oculaire de $4\\ \\mathrm{mm}$ grossit trop.\n4. $5\\ \\mathrm{mm}$.",
+   "titre": "Entraînement - Choisir ses oculaires",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Lunette « 70/700 » : objectif de diamètre $70\\ \\mathrm{mm}$ et de distance focale $700\\ \\mathrm{mm}$. Oculaires fournis : $20\\ \\mathrm{mm}$ et $4\\ \\mathrm{mm}$. On admet que le grossissement maximal utile vaut environ deux fois le diamètre de l’objectif exprimé en millimètres ; au-delà, l’image est plus grande mais floue.\n\n1. Que signifient les deux nombres « 70/700 » ?\n2. Calculer le grossissement obtenu avec chaque oculaire.\n3. Calculer le grossissement maximal utile. Commenter l’usage de l’oculaire de $4\\ \\mathrm{mm}$.\n4. Quelle distance focale d’oculaire donnerait exactement le grossissement maximal utile ?"
+  },
+  {
+   "id": 6093,
+   "question": "<!-- optitab:1 -->\nLa Lune est vue à l’œil nu sous un angle $\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$. On l’observe avec la lunette 70/700 de l’exercice précédent. Le champ apparent de l’oculaire (angle maximal observable) vaut $50^\\circ$, soit $0{,}87\\ \\mathrm{rad}$.\n\n1. Convertir $\\alpha$ en degrés.\n2. Avec l’oculaire de $20\\ \\mathrm{mm}$ ($G = 35$), sous quel angle voit-on la Lune ? La voit-on en entier ?\n3. Quel est le grossissement maximal permettant de voir la Lune en entier ?\n4. Avec l’oculaire de $4\\ \\mathrm{mm}$, que voit-on ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Conversion\n\n::: resultat\n$\\alpha = 9{,}0 \\times 10^{-3} \\times \\dfrac{180}{\\pi} \\approx 0{,}52^\\circ$.\n:::\n\n## Question 2 : Oculaire de 20 mm\n\n::: resultat\n$\\alpha' = G\\,\\alpha = 35 \\times 9{,}0 \\times 10^{-3} \\approx 0{,}32\\ \\mathrm{rad}$, soit environ $18^\\circ$ : moins que le champ ($50^\\circ$), on voit la Lune en entier.\n:::\n\n## Question 3 : Grossissement maximal\n\n::: resultat\n$G\\,\\alpha \\le 0{,}87$, soit $G \\le \\dfrac{0{,}87}{9{,}0 \\times 10^{-3}} \\approx 97$.\n:::\n\n## Question 4 : Oculaire de 4 mm\n\n::: resultat\n$G = 175 \\gt 97$ : on ne voit qu’une partie de la Lune, quelques cratères en détail.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\alpha \\approx 0{,}52^\\circ$.\n2. $\\alpha' \\approx 0{,}32\\ \\mathrm{rad}$ : Lune entière.\n3. $G \\le 97$.\n4. Une partie seulement de la Lune.",
+   "titre": "Entraînement - La Lune dans l’oculaire",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLa Lune est vue à l’œil nu sous un angle $\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$. On l’observe avec la lunette 70/700 de l’exercice précédent. Le champ apparent de l’oculaire (angle maximal observable) vaut $50^\\circ$, soit $0{,}87\\ \\mathrm{rad}$.\n\n1. Convertir $\\alpha$ en degrés.\n2. Avec l’oculaire de $20\\ \\mathrm{mm}$ ($G = 35$), sous quel angle voit-on la Lune ? La voit-on en entier ?\n3. Quel est le grossissement maximal permettant de voir la Lune en entier ?\n4. Avec l’oculaire de $4\\ \\mathrm{mm}$, que voit-on ?"
+  },
+  {
+   "id": 6095,
+   "question": "<!-- optitab:1 -->\nEn TP, on dispose de lentilles de vergences $+5\\ \\delta$, $+10\\ \\delta$ et $+20\\ \\delta$, d’un objet lumineux et d’une lentille « collimatrice » qui place l’image de l’objet à l’infini.\n\n1. Calculer les distances focales des trois lentilles.\n2. Choisir l’objectif et l’oculaire pour obtenir le plus grand grossissement. Calculer ce grossissement.\n3. À quelle distance faut-il placer les deux lentilles ?\n4. Comment vérifier, avec un écran, que la lunette est bien afocale ?\n5. Pourquoi l’image observée est-elle renversée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Distances focales\n\n::: resultat\n$20\\ \\mathrm{cm}$, $10\\ \\mathrm{cm}$ et $5{,}0\\ \\mathrm{cm}$.\n:::\n\n## Question 2 : Choix\n\n::: resultat\nObjectif : la plus grande focale, $f'_1 = 20\\ \\mathrm{cm}$ ; oculaire : la plus petite, $f'_2 = 5{,}0\\ \\mathrm{cm}$. $G = \\dfrac{20}{5{,}0} = 4{,}0$.\n:::\n\n## Question 3 : Distance\n\n::: resultat\n$f'_1 + f'_2 = 25\\ \\mathrm{cm}$.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Vérification\n\n::: resultat\nOn place un écran juste après l’objectif, dans son plan focal : on y voit l’image intermédiaire nette. Ce plan doit être aussi le plan focal objet de l’oculaire. On peut aussi vérifier qu’après l’oculaire l’image n’est nette sur aucun écran proche (elle est à l’infini).\n:::\n\n## Question 5 : Image renversée\n\n::: resultat\nL’objectif donne une image intermédiaire renversée ; l’oculaire, utilisé comme une loupe, ne la redresse pas.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $20$ ; $10$ ; $5{,}0\\ \\mathrm{cm}$.\n2. Objectif $20\\ \\mathrm{cm}$, oculaire $5{,}0\\ \\mathrm{cm}$ : $G = 4{,}0$.\n3. $25\\ \\mathrm{cm}$.\n4. Image intermédiaire nette dans le plan focal commun.\n5. L’objectif renverse l’image.",
+   "titre": "Entraînement - Une maquette au banc optique",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nEn TP, on dispose de lentilles de vergences $+5\\ \\delta$, $+10\\ \\delta$ et $+20\\ \\delta$, d’un objet lumineux et d’une lentille « collimatrice » qui place l’image de l’objet à l’infini.\n\n1. Calculer les distances focales des trois lentilles.\n2. Choisir l’objectif et l’oculaire pour obtenir le plus grand grossissement. Calculer ce grossissement.\n3. À quelle distance faut-il placer les deux lentilles ?\n4. Comment vérifier, avec un écran, que la lunette est bien afocale ?\n5. Pourquoi l’image observée est-elle renversée ?"
+  },
+  {
+   "id": 6094,
+   "question": "<!-- optitab:1 -->\nL’œil humain distingue deux points s’ils sont vus sous un angle d’au moins $3 \\times 10^{-4}\\ \\mathrm{rad}$. Un cratère lunaire a un diamètre de $10\\ \\mathrm{km}$ ; la Lune est à $3{,}84 \\times 10^{5}\\ \\mathrm{km}$ de la Terre.\n\n1. Calculer l’angle sous lequel on voit ce cratère à l’œil nu. Est-il visible ?\n2. Quel grossissement minimal faut-il pour le distinguer ?\n3. Avec un objectif de $900\\ \\mathrm{mm}$, quelle focale d’oculaire maximale peut-on utiliser ?\n4. Pourquoi faut-il aussi un objectif de diamètre suffisant ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : À l’œil nu\n\n::: resultat\n$\\alpha \\approx \\dfrac{10}{3{,}84 \\times 10^{5}} \\approx 2{,}6 \\times 10^{-5}\\ \\mathrm{rad}$, plus petit que $3 \\times 10^{-4}\\ \\mathrm{rad}$ : invisible à l’œil nu.\n:::\n\n## Question 2 : Grossissement minimal\n\n::: resultat\nIl faut $G\\,\\alpha \\ge 3 \\times 10^{-4}$, soit $G \\ge \\dfrac{3 \\times 10^{-4}}{2{,}6 \\times 10^{-5}} \\approx 12$.\n:::\n\n## Question 3 : Oculaire\n\n::: resultat\n$f'_2 \\le \\dfrac{900}{12} = 75\\ \\mathrm{mm}$ : un oculaire courant de $25\\ \\mathrm{mm}$ convient largement.\n:::\n\n## Question 4 : Diamètre\n\n::: resultat\nUn objectif trop petit diffracte la lumière : la diffraction limite les détails visibles, quel que soit le grossissement. Un grand objectif collecte aussi plus de lumière.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\alpha \\approx 2{,}6 \\times 10^{-5}\\ \\mathrm{rad}$ : invisible.\n2. $G \\ge 12$.\n3. $f'_2 \\le 75\\ \\mathrm{mm}$.\n4. Diffraction et luminosité.",
+   "titre": "Entraînement - Voir un cratère lunaire",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nL’œil humain distingue deux points s’ils sont vus sous un angle d’au moins $3 \\times 10^{-4}\\ \\mathrm{rad}$. Un cratère lunaire a un diamètre de $10\\ \\mathrm{km}$ ; la Lune est à $3{,}84 \\times 10^{5}\\ \\mathrm{km}$ de la Terre.\n\n1. Calculer l’angle sous lequel on voit ce cratère à l’œil nu. Est-il visible ?\n2. Quel grossissement minimal faut-il pour le distinguer ?\n3. Avec un objectif de $900\\ \\mathrm{mm}$, quelle focale d’oculaire maximale peut-on utiliser ?\n4. Pourquoi faut-il aussi un objectif de diamètre suffisant ?"
+  },
+  {
+   "id": 6097,
+   "question": "<!-- optitab:1 -->\nSur une maquette de lunette afocale, $f'_1 = 6{,}0\\ \\mathrm{cm}$ et $f'_2 = 2{,}0\\ \\mathrm{cm}$. Un objet à l’infini est vu sous l’angle $\\alpha = 10^\\circ$.\n\n1. Calculer le grossissement prévu par la formule $G = \\dfrac{f'_1}{f'_2}$.\n2. Calculer la taille de l’image intermédiaire $A_1B_1 = f'_1\\tan\\alpha$.\n3. En déduire l’angle $\\alpha'$ sous lequel on voit l’image, avec $\\tan\\alpha' = \\dfrac{A_1B_1}{f'_2}$.\n4. Calculer le rapport $\\dfrac{\\alpha'}{\\alpha}$ et le comparer à $G$. Expliquer l’écart.\n5. Pourquoi la formule $G = \\dfrac{f'_1}{f'_2}$ est-elle excellente pour les astres ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Formule\n\n::: resultat\n$G = \\dfrac{6{,}0}{2{,}0} = 3{,}0$.\n:::\n\n## Question 2 : Image intermédiaire\n\n::: resultat\n$A_1B_1 = 6{,}0 \\times \\tan 10^\\circ \\approx 1{,}06\\ \\mathrm{cm}$.\n:::\n\n## Question 3 : Angle de sortie\n\n[IMAGE_1]\n\n::: resultat\n$\\tan\\alpha' = \\dfrac{1{,}06}{2{,}0} \\approx 0{,}53$, d’où $\\alpha' \\approx 27{,}9^\\circ$.\n:::\n\n## Question 4 : Comparaison\n\n::: resultat\n$\\dfrac{\\alpha'}{\\alpha} = \\dfrac{27{,}9}{10} \\approx 2{,}8$, un peu moins que $3{,}0$. La formule suppose $\\tan\\alpha \\approx \\alpha$, valable seulement pour de petits angles ; à $28^\\circ$, $\\tan\\alpha'$ est nettement plus grand que $\\alpha'$ en radians.\n:::\n\n## Question 5 : Les astres\n\n::: resultat\nLes astres sont vus sous des angles très petits (moins de $1^\\circ$) : l’approximation des petits angles est alors excellente.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $G = 3{,}0$.\n2. $A_1B_1 \\approx 1{,}06\\ \\mathrm{cm}$.\n3. $\\alpha' \\approx 27{,}9^\\circ$.\n4. Environ $2{,}8$ : l’approximation des petits angles n’est plus valable.\n5. Les angles sont très petits.",
+   "titre": "Problème - Grands angles : la limite de la formule",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nSur une maquette de lunette afocale, $f'_1 = 6{,}0\\ \\mathrm{cm}$ et $f'_2 = 2{,}0\\ \\mathrm{cm}$. Un objet à l’infini est vu sous l’angle $\\alpha = 10^\\circ$.\n\n1. Calculer le grossissement prévu par la formule $G = \\dfrac{f'_1}{f'_2}$.\n2. Calculer la taille de l’image intermédiaire $A_1B_1 = f'_1\\tan\\alpha$.\n3. En déduire l’angle $\\alpha'$ sous lequel on voit l’image, avec $\\tan\\alpha' = \\dfrac{A_1B_1}{f'_2}$.\n4. Calculer le rapport $\\dfrac{\\alpha'}{\\alpha}$ et le comparer à $G$. Expliquer l’écart.\n5. Pourquoi la formule $G = \\dfrac{f'_1}{f'_2}$ est-elle excellente pour les astres ?"
+  },
+  {
+   "id": 6096,
+   "question": "<!-- optitab:1 -->\nAvec un objectif de $900\\ \\mathrm{mm}$, on veut savoir quels oculaires permettent de voir la Lune ($\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$) en entier, le champ de l’oculaire étant de $0{,}87\\ \\mathrm{rad}$.\n\n```python\nf1, lune = 900, 9.0e-3\nchamp = 0.87\nfor f2 in [32, 25, 12, 9, 6]:\n    a = ...\n    if a <= champ:\n        print(f2, \"Lune entière\")\n    else:\n        print(f2, \"trop grossi\")\n```\n\n1. Que représente la variable `a` ?\n2. Compléter la ligne 4.\n3. Prévoir l’affichage du programme.\n4. Retrouver par le calcul la focale minimale d’oculaire qui permet de voir la Lune en entier.\n5. Pourquoi les astronomes amateurs possèdent-ils plusieurs oculaires ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La variable a\n\n::: resultat\nL’angle $\\alpha' = G\\,\\alpha$ sous lequel on voit la Lune dans la lunette, en radians.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    a = f1 / f2 * lune\n```\n:::\n\n## Question 3 : Affichage\n\n::: resultat\n```console\n32 Lune entière\n25 Lune entière\n12 Lune entière\n9 trop grossi\n6 trop grossi\n```\nAvec $9\\ \\mathrm{mm}$ : $G = 100$ et $\\alpha' = 0{,}90\\ \\mathrm{rad} \\gt 0{,}87\\ \\mathrm{rad}$.\n:::\n\n## Question 4 : Focale minimale\n\n::: resultat\n$\\dfrac{900}{f'_2} \\times 9{,}0 \\times 10^{-3} \\le 0{,}87$ donne $f'_2 \\ge \\dfrac{900 \\times 9{,}0 \\times 10^{-3}}{0{,}87} \\approx 9{,}3\\ \\mathrm{mm}$.\n:::\n\n## Question 5 : Plusieurs oculaires\n\n::: resultat\nPour adapter le grossissement à l’objet : faible pour la Lune entière ou une nébuleuse étendue, fort pour les détails d’une planète.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. L’angle apparent de la Lune dans la lunette.\n2. `a = f1 / f2 * lune`.\n3. Entière pour $32$, $25$, $12$ ; trop grossi pour $9$ et $6$.\n4. $f'_2 \\ge 9{,}3\\ \\mathrm{mm}$.\n5. Adapter le grossissement à l’objet observé.",
+   "titre": "Problème - La Lune en entier ? Un tri en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nAvec un objectif de $900\\ \\mathrm{mm}$, on veut savoir quels oculaires permettent de voir la Lune ($\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$) en entier, le champ de l’oculaire étant de $0{,}87\\ \\mathrm{rad}$.\n\n```python\nf1, lune = 900, 9.0e-3\nchamp = 0.87\nfor f2 in [32, 25, 12, 9, 6]:\n    a = ...\n    if a <= champ:\n        print(f2, \"Lune entière\")\n    else:\n        print(f2, \"trop grossi\")\n```\n\n1. Que représente la variable `a` ?\n2. Compléter la ligne 4.\n3. Prévoir l’affichage du programme.\n4. Retrouver par le calcul la focale minimale d’oculaire qui permet de voir la Lune en entier.\n5. Pourquoi les astronomes amateurs possèdent-ils plusieurs oculaires ?"
+  },
+  {
+   "id": 6098,
+   "question": "<!-- optitab:1 -->\nUne lunette afocale a un objectif de focale $f'_1 = 900\\ \\mathrm{mm}$ et de diamètre $D = 70\\ \\mathrm{mm}$, et un oculaire de focale $f'_2 = 10\\ \\mathrm{mm}$. Toute la lumière qui traverse la lunette passe par l’image de l’objectif donnée par l’oculaire : c’est le **cercle oculaire**, où l’on place l’œil.\n\nRelation de conjugaison : $\\dfrac{1}{\\overline{O_2A'}} - \\dfrac{1}{\\overline{O_2A}} = \\dfrac{1}{f'_2}$.\n\n1. Quelle est la distance entre l’objectif et l’oculaire ? En déduire $\\overline{O_2A}$, $A$ étant le centre de l’objectif.\n2. Calculer la position $\\overline{O_2A'}$ du cercle oculaire.\n3. Le grandissement vaut $\\gamma = \\dfrac{\\overline{O_2A'}}{\\overline{O_2A}}$. Calculer le diamètre du cercle oculaire.\n4. La pupille de l’œil, la nuit, mesure environ $6\\ \\mathrm{mm}$. Toute la lumière entre-t-elle dans l’œil ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Position de l’objectif\n\n::: resultat\n$O_1O_2 = f'_1 + f'_2 = 910\\ \\mathrm{mm}$ ; l’objectif est avant l’oculaire : $\\overline{O_2A} = -910\\ \\mathrm{mm}$.\n:::\n\n## Question 2 : Cercle oculaire\n\n::: resultat\n$\\dfrac{1}{\\overline{O_2A'}} = \\dfrac{1}{10} - \\dfrac{1}{910} = \\dfrac{90}{910}$, d’où\n$$\\overline{O_2A'} = \\frac{910}{90} \\approx 10{,}1\\ \\mathrm{mm}$$\nL’œil se place à environ $1\\ \\mathrm{cm}$ derrière l’oculaire.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Diamètre\n\n::: resultat\n- $|\\gamma| = \\dfrac{10{,}1}{910} \\approx 0{,}011$ ;\n- $d = 70 \\times \\dfrac{10{,}1}{910} \\approx 0{,}78\\ \\mathrm{mm}$.\n\nOn retrouve $d = \\dfrac{D}{G} = \\dfrac{70}{90}$.\n:::\n\n## Question 4 : Pupille\n\n::: resultat\n$0{,}78\\ \\mathrm{mm} \\lt 6\\ \\mathrm{mm}$ : tout le faisceau entre dans l’œil, aucune lumière n’est perdue.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $910\\ \\mathrm{mm}$ ; $\\overline{O_2A} = -910\\ \\mathrm{mm}$.\n2. $\\overline{O_2A'} \\approx 10{,}1\\ \\mathrm{mm}$.\n3. $d \\approx 0{,}78\\ \\mathrm{mm}$.\n4. Oui : $0{,}78 \\lt 6\\ \\mathrm{mm}$.",
+   "titre": "Problème - Où placer l’œil ? Le cercle oculaire",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne lunette afocale a un objectif de focale $f'_1 = 900\\ \\mathrm{mm}$ et de diamètre $D = 70\\ \\mathrm{mm}$, et un oculaire de focale $f'_2 = 10\\ \\mathrm{mm}$. Toute la lumière qui traverse la lunette passe par l’image de l’objectif donnée par l’oculaire : c’est le **cercle oculaire**, où l’on place l’œil.\n\nRelation de conjugaison : $\\dfrac{1}{\\overline{O_2A'}} - \\dfrac{1}{\\overline{O_2A}} = \\dfrac{1}{f'_2}$.\n\n1. Quelle est la distance entre l’objectif et l’oculaire ? En déduire $\\overline{O_2A}$, $A$ étant le centre de l’objectif.\n2. Calculer la position $\\overline{O_2A'}$ du cercle oculaire.\n3. Le grandissement vaut $\\gamma = \\dfrac{\\overline{O_2A'}}{\\overline{O_2A}}$. Calculer le diamètre du cercle oculaire.\n4. La pupille de l’œil, la nuit, mesure environ $6\\ \\mathrm{mm}$. Toute la lumière entre-t-elle dans l’œil ?"
+  },
+  {
+   "id": 6100,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Des jumelles sont deux lunettes afocales côte à côte. Des prismes, placés entre l’objectif et l’oculaire, redressent l’image et « replient » le trajet de la lumière. L’indication « $10 \\times 50$ » signifie : grossissement $10$, diamètre des objectifs $50\\ \\mathrm{mm}$.\n\n**Document 2.** Le diamètre du faisceau qui sort de l’oculaire (pupille de sortie) vaut $\\dfrac{D}{G}$. La pupille de l’œil mesure environ $2\\ \\mathrm{mm}$ le jour et $6\\ \\mathrm{mm}$ la nuit.\n\nLa distance focale des objectifs vaut $f'_1 = 200\\ \\mathrm{mm}$.\n\n1. Calculer la distance focale des oculaires.\n2. Quelle serait la longueur d’une lunette sans prismes ? Quel est l’intérêt des prismes ?\n3. Calculer la pupille de sortie. Ces jumelles conviennent-elles pour observer le ciel la nuit ?\n4. Un oiseau situé à $100\\ \\mathrm{m}$ semble, à travers les jumelles, à quelle distance ?\n5. Pourquoi est-il difficile d’utiliser des jumelles de grossissement $20$ sans trépied ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Oculaires\n\n::: resultat\n$f'_2 = \\dfrac{f'_1}{G} = \\dfrac{200}{10} = 20\\ \\mathrm{mm}$.\n:::\n\n## Question 2 : Longueur\n\n::: resultat\n$f'_1 + f'_2 = 220\\ \\mathrm{mm}$. Les prismes replient le trajet de la lumière : les jumelles sont plus courtes, et ils redressent l’image (une lunette donne une image renversée).\n:::\n\n[IMAGE_1]\n\n## Question 3 : Pupille de sortie\n\n::: resultat\n$\\dfrac{50}{10} = 5\\ \\mathrm{mm}$ : proche du diamètre de la pupille la nuit ($6\\ \\mathrm{mm}$), presque toute la lumière collectée entre dans l’œil. Elles conviennent bien à l’observation du ciel.\n:::\n\n## Question 4 : L’oiseau\n\n::: resultat\nL’oiseau est vu sous un angle $10$ fois plus grand : il semble $10$ fois plus proche, à environ $10\\ \\mathrm{m}$.\n:::\n\n## Question 5 : Grossissement 20\n\n::: resultat\nLes tremblements de la main sont eux aussi grossis $20$ fois : l’image bouge sans cesse. Un trépied stabilise l’instrument.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $f'_2 = 20\\ \\mathrm{mm}$.\n2. $220\\ \\mathrm{mm}$ ; prismes : plus court et image redressée.\n3. $5\\ \\mathrm{mm}$ : adaptées à la nuit.\n4. À environ $10\\ \\mathrm{m}$.\n5. Les tremblements sont grossis.",
+   "titre": "Type bac - Des jumelles 10 × 50",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Des jumelles sont deux lunettes afocales côte à côte. Des prismes, placés entre l’objectif et l’oculaire, redressent l’image et « replient » le trajet de la lumière. L’indication « $10 \\times 50$ » signifie : grossissement $10$, diamètre des objectifs $50\\ \\mathrm{mm}$.\n\n**Document 2.** Le diamètre du faisceau qui sort de l’oculaire (pupille de sortie) vaut $\\dfrac{D}{G}$. La pupille de l’œil mesure environ $2\\ \\mathrm{mm}$ le jour et $6\\ \\mathrm{mm}$ la nuit.\n\nLa distance focale des objectifs vaut $f'_1 = 200\\ \\mathrm{mm}$.\n\n1. Calculer la distance focale des oculaires.\n2. Quelle serait la longueur d’une lunette sans prismes ? Quel est l’intérêt des prismes ?\n3. Calculer la pupille de sortie. Ces jumelles conviennent-elles pour observer le ciel la nuit ?\n4. Un oiseau situé à $100\\ \\mathrm{m}$ semble, à travers les jumelles, à quelle distance ?\n5. Pourquoi est-il difficile d’utiliser des jumelles de grossissement $20$ sans trépied ?"
+  },
+  {
+   "id": 6099,
+   "question": "<!-- optitab:1 -->\n**Document.** La grande lunette de l’observatoire de Meudon, mise en service en 1891, possède un objectif de $83\\ \\mathrm{cm}$ de diamètre et de $16{,}2\\ \\mathrm{m}$ de distance focale. Elle a servi à observer la planète Mars, dont le diamètre apparent atteint $1{,}2 \\times 10^{-4}\\ \\mathrm{rad}$ lorsqu’elle est au plus près de la Terre.\n\nOn l’utilise avec un oculaire de focale $f'_2 = 2{,}0\\ \\mathrm{cm}$.\n\n1. Calculer le grossissement et la longueur de la lunette (supposée afocale).\n2. Sous quel angle voit-on Mars dans la lunette ? Convertir en degrés.\n3. La Lune ($\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$) peut-elle être observée en entier avec cet oculaire ? Justifier.\n4. Pourquoi les lunettes de cette époque étaient-elles si longues ?\n5. Pourquoi a-t-on ensuite préféré les télescopes, à miroir, pour les très grands instruments ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Grossissement et longueur\n\n::: resultat\n$G = \\dfrac{16{,}2}{0{,}020} = 810$ ; longueur $16{,}2 + 0{,}020 \\approx 16{,}2\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Mars\n\n::: resultat\n$\\alpha' = 810 \\times 1{,}2 \\times 10^{-4} \\approx 0{,}097\\ \\mathrm{rad}$, soit environ $5{,}6^\\circ$ : Mars paraît dix fois plus grande que la Lune à l’œil nu.\n:::\n\n## Question 3 : La Lune\n\n::: resultat\n$810 \\times 9{,}0 \\times 10^{-3} \\approx 7{,}3\\ \\mathrm{rad}$ : bien plus que le champ d’un oculaire (moins de $1\\ \\mathrm{rad}$). On ne voit qu’une petite région de la Lune.\n:::\n\n## Question 4 : Lunettes longues\n\n::: resultat\nPour obtenir un grand grossissement avec des oculaires de focale raisonnable, il faut un objectif de très grande focale ; et un grand diamètre d’objectif (pour la luminosité) impose une grande focale pour limiter les défauts des lentilles.\n:::\n\n## Question 5 : Télescopes\n\n::: resultat\nUn très grand objectif en verre est lourd, se déforme sous son poids et décompose la lumière (irisations colorées). Un miroir, soutenu par l’arrière, peut être beaucoup plus grand et ne disperse pas la lumière.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $G = 810$ ; environ $16{,}2\\ \\mathrm{m}$.\n2. $\\alpha' \\approx 0{,}097\\ \\mathrm{rad} \\approx 5{,}6^\\circ$.\n3. Non : $7{,}3\\ \\mathrm{rad}$, bien plus que le champ.\n4. Grande focale nécessaire pour un grand grossissement.\n5. Miroirs plus grands, sans irisations.",
+   "titre": "Type bac - La grande lunette de Meudon",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document.** La grande lunette de l’observatoire de Meudon, mise en service en 1891, possède un objectif de $83\\ \\mathrm{cm}$ de diamètre et de $16{,}2\\ \\mathrm{m}$ de distance focale. Elle a servi à observer la planète Mars, dont le diamètre apparent atteint $1{,}2 \\times 10^{-4}\\ \\mathrm{rad}$ lorsqu’elle est au plus près de la Terre.\n\nOn l’utilise avec un oculaire de focale $f'_2 = 2{,}0\\ \\mathrm{cm}$.\n\n1. Calculer le grossissement et la longueur de la lunette (supposée afocale).\n2. Sous quel angle voit-on Mars dans la lunette ? Convertir en degrés.\n3. La Lune ($\\alpha = 9{,}0 \\times 10^{-3}\\ \\mathrm{rad}$) peut-elle être observée en entier avec cet oculaire ? Justifier.\n4. Pourquoi les lunettes de cette époque étaient-elles si longues ?\n5. Pourquoi a-t-on ensuite préféré les télescopes, à miroir, pour les très grands instruments ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1867,
+   "proprietaire": 456,
+   "position": 1,
+   "image": "cours_images/v1_n455_co456_1_c_lunette.png",
+   "legende": null,
+   "alt_text": "Lunette afocale : des rayons parallèles venant d'un astre sous l'angle alpha traversent l'objectif L1 et convergent en B1, dans le plan focal image de l'objectif, qui est aussi le plan focal objet de l'oculaire (F'1 égale F2) ; l'image intermédiaire A1B1 ",
+   "title_text": "",
+   "width": 418,
+   "height": 176
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 651,
+   "proprietaire": 394,
+   "position": 1,
+   "image": "synthesis_images/v1_n455_fi394_1_c_lunette.png",
+   "legende": null,
+   "alt_text": "Lunette afocale : faisceau incliné de alpha, image intermédiaire A1B1 dans le plan focal commun, faisceau émergent incliné de alpha prime",
+   "title_text": "",
+   "width": 418,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6707,
+   "proprietaire": 6091,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6091_1_c_lunette.png",
+   "legende": null,
+   "alt_text": "Lunette afocale avec les angles alpha à l'entrée et alpha prime à la sortie, l'image intermédiaire A1B1 au foyer commun, et les distances f'1 et f'2",
+   "title_text": "",
+   "width": 418,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6706,
+   "proprietaire": 6090,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6090_1_ex2_cor.png",
+   "legende": null,
+   "alt_text": "Lentille convergente : les rayons de l'étoile A, parallèles à l'axe, convergent au foyer image F' ; ceux de l'étoile B, inclinés, convergent en B1 dans le plan focal image, sur le rayon qui passe par le centre optique sans être dévié",
+   "title_text": "",
+   "width": 419,
+   "height": 150
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6708,
+   "proprietaire": 6095,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6095_1_c_lunette.png",
+   "legende": null,
+   "alt_text": "Schéma d'une lunette afocale : objectif et oculaire séparés de f'1 plus f'2, foyers confondus",
+   "title_text": "",
+   "width": 418,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6709,
+   "proprietaire": 6097,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6097_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Maquette de lunette afocale : faisceau entrant sous 10 degrés, faisceau sortant sous 27,9 degrés",
+   "title_text": "",
+   "width": 371,
+   "height": 168
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6710,
+   "proprietaire": 6098,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6098_1_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Les rayons issus des bords de l'objectif, passant par le centre de l'oculaire, se croisent derrière l'oculaire à environ f'2 de lui : c'est le cercle oculaire, petite image de l'objectif où l'on place l'œil",
+   "title_text": "",
+   "width": 400,
+   "height": 142
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6711,
+   "proprietaire": 6100,
+   "position": 1,
+   "image": "exercice_images/v1_n455_ex6100_1_ex12_jumelles.png",
+   "legende": null,
+   "alt_text": "Schéma de jumelles : la lumière traverse l'objectif, est réfléchie dans deux prismes qui replient son trajet et redressent l'image, puis sort par l'oculaire décalé",
+   "title_text": "",
+   "width": 360,
+   "height": 206
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1899
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1900
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1901
+  }
+ ],
+ "exercices_crees": []
+}

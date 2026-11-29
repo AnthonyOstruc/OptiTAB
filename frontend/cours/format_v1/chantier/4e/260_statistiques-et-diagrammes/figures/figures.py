@@ -547,3 +547,61 @@ def trompeur(corrige=False):
 
 FIGURES["ex2701_enonce"] = figure(trompeur())
 FIGURES["ex2701_corrige"] = figure(trompeur(corrige=True))
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def _g(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def moyenne_ecarts():
+    notes = [11, 15, 8, 14, 12]
+    u, dx, larg = .17, .95, .27
+    s = []
+    for k in range(0, 21, 5):
+        s.append(r"\draw[axeS] (-.08,%s) -- (0,%s);" % (_g(k * u), _g(k * u)))
+        s.append(r"\node[petit,anchor=east] at (-.12,%s) {%d};" % (_g(k * u), k))
+    for i, v in enumerate(notes):
+        x = (i + .7) * dx
+        s.append(r"\draw[barre] (%s,0) rectangle (%s,%s);" % (_g(x - larg), _g(x + larg), _g(v * u)))
+        e = v - 12
+        if e:
+            coul = "otGreenDark" if e > 0 else "otOrange!85!black"
+            s.append(r"\node[txt,text=%s,anchor=south] at (%s,%s) {$%+d$};" % (coul, _g(x), _g(max(v, 12) * u + .06), e))
+        else:
+            s.append(r"\node[txt,text=otMuted,anchor=south] at (%s,%s) {$0$};" % (_g(x), _g(12 * u + .06)))
+        s.append(r"\node[petit,anchor=north] at (%s,-.08) {%d};" % (_g(x), v))
+    W = 5.3 * dx
+    s.append(r"\draw[axeS] (0,0) -- (%s,0);" % _g(W))
+    s.append(r"\draw[axeS] (0,0) -- (0,%s);" % _g(20.4 * u))
+    s.append(r"\draw[otGreenDark,line width=1pt,dash pattern=on 4pt off 2.5pt] (0,%s) -- (%s,%s);" % (_g(12 * u), _g(W), _g(12 * u)))
+    s.append(r"\node[txt,text=otGreenDark,anchor=west] at (%s,%s) {moyenne $12$};" % (_g(W + .1), _g(12 * u)))
+    s.append(r"\node[txt,anchor=north west,align=left] at (-.4,-.5) {écarts à la moyenne : $-1 + 3 - 4 + 2 + 0 = 0$\\les notes au-dessus compensent exactement celles du dessous};")
+    return figure(s)
+
+
+def deux_classes():
+    U = 6.0
+    X = lambda v: (v - 11.4) * U
+    s = [r"\draw[axeS,-{Stealth[length=2mm]}] (0,0) -- (%s,0);" % _g(X(12.7))]
+    for v in (11.5, 12, 12.5):
+        s.append(r"\draw[axeS] (%s,-.08) -- (%s,.08);" % (_g(X(v)), _g(X(v))))
+    for v, txt in ((11.5, "$11{,}5$"), (12.5, "$12{,}5$")):
+        s.append(r"\node[petit,anchor=north] at (%s,-.12) {%s};" % (_g(X(v)), txt))
+    s.append(r"\fill[otNavy] (%s,0) circle (2.6pt);" % _g(X(12.5)))
+    s.append(r"\fill[otOrange!85!black] (%s,0) circle (2.6pt);" % _g(X(11.5)))
+    s.append(r"\node[txt,anchor=south,align=center,text=otNavy] at (%s,.25) {4e A\\$24$ élèves};" % _g(X(12.5)))
+    s.append(r"\node[txt,anchor=south,align=center,text=otOrange!85!black] at (%s,.25) {4e B\\$26$ élèves};" % _g(X(11.5)))
+    s.append(r"\draw[otMuted,line width=.5pt] (%s,.1) -- (%s,1.05);" % (_g(X(12)), _g(X(12))))
+    s.append(r"\node[txt,anchor=south,text=otMuted,align=center] at (%s,1.08) {moyenne des moyennes : $12$\\(faux)};" % _g(X(12)))
+    s.append(r"\fill[otGreenDark] (%s,0) circle (2.6pt);" % _g(X(11.98)))
+    s.append(r"\draw[otGreenDark,line width=.5pt] (%s,-.1) -- (%s,-.62);" % (_g(X(11.98)), _g(X(11.98))))
+    s.append(r"\node[txt,anchor=north,text=otGreenDark,align=center] at (%s,-.65) {vraie moyenne : $\dfrac{300 + 299}{50} = 11{,}98$\\un peu plus près de $11{,}5$ : la 4e B est plus nombreuse};" % _g(X(11.98)))
+    return figure(s)
+
+
+
+
+FIGURES["cours_moyenne_ecarts"] = moyenne_ecarts()
+FIGURES["ex2694_q4_corrige"] = deux_classes()

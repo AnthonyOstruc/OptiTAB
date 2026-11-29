@@ -1,0 +1,1951 @@
+=== Découverte - Lois usuelles : associativité, neutre, inversibles et distributivité
+Id: 5658
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chacune des lois suivantes, dire si elle est associative, si elle est commutative, si elle possède un élément neutre et, le cas échéant, quels éléments sont inversibles. Chaque réponse négative sera justifiée par un contre-exemple.
+
+1. Sur $\mathbb{N}^*$, la loi « puissance » : $a \star b = a^b$.
+2. Sur $\mathbb{R}$, la loi « moyenne » : $x \star y = \dfrac{x + y}{2}$.
+3. La loi « maximum », $(x, y) \mapsto \max(x, y)$ :
+   - a) sur $\mathbb{R}$ ;
+   - b) sur $\left[0\,;+\infty\right[$.
+4. Distributivité. Pour des réels $x$, $y$, $z$ :
+   - a) l’addition est-elle distributive sur la loi $\max$, c’est-à-dire a-t-on $x + \max(y, z) = \max(x + y, x + z)$ ?
+   - b) la loi $\max$ est-elle distributive sur l’addition ?
+   - c) la multiplication est-elle distributive sur la loi $\max$ dans $\mathbb{R}$ ? dans $\left[0\,;+\infty\right[$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La loi « puissance » sur $\mathbb{N}^*$
+
+::: methode
+Pour chaque propriété, on teste d’abord de petites valeurs : un seul contre-exemple suffit pour la nier. La loi est bien interne : si $a$ et $b$ sont des entiers naturels non nuls, $a^b$ aussi.
+:::
+
+::: etape Associativité
+$(a \star b) \star c = \left(a^b\right)^c = a^{bc}$, alors que $a \star (b \star c) = a^{\left(b^c\right)}$. Avec $a = 2$, $b = 3$, $c = 2$ :
+$$\left(2^3\right)^2 = 8^2 = 64$$
+$$2^{\left(3^2\right)} = 2^9 = 512$$
+La loi n’est pas associative.
+:::
+
+::: etape Commutativité
+$2 \star 3 = 2^3 = 8$ et $3 \star 2 = 3^2 = 9$ : la loi n’est pas commutative.
+:::
+
+::: etape Élément neutre
+Un neutre $e$ devrait vérifier $a^e = a$ pour tout $a$ : avec $a = 2$, $2^e = 2$ impose $e = 1$. Il devrait aussi vérifier $e^a = a$ pour tout $a$ ; or $1^2 = 1 \ne 2$. Le nombre $1$ n’est neutre qu’à droite : la loi n’a pas d’élément neutre, et la question des inversibles ne se pose pas.
+:::
+
+::: resultat
+La loi « puissance » n’est ni associative, ni commutative, et n’a pas d’élément neutre.
+:::
+
+::: retenir
+C’est parce que cette loi n’est pas associative qu’il faut une convention d’écriture : $a^{b^c}$ signifie $a^{\left(b^c\right)}$.
+:::
+
+## Question 2 : La loi « moyenne » sur $\mathbb{R}$
+
+::: methode
+On développe les deux parenthésages et on les compare ; le résultat $x \star y$ est l’abscisse du milieu des points d’abscisses $x$ et $y$, ce qui permet de visualiser le calcul.
+:::
+
+::: etape Commutativité
+$\dfrac{x + y}{2} = \dfrac{y + x}{2}$ : la loi est commutative.
+:::
+
+::: etape Associativité
+$$
+\begin{aligned}
+(x \star y) \star z &= \frac{\frac{x + y}{2} + z}{2} \\
+&= \frac{x + y + 2z}{4} \\
+x \star (y \star z) &= \frac{x + \frac{y + z}{2}}{2} \\
+&= \frac{2x + y + z}{4}
+\end{aligned}
+$$
+Ces deux nombres diffèrent dès que $x \ne z$. Avec $x = y = 0$ et $z = 4$ : $(0 \star 0) \star 4 = 2$, alors que $0 \star (0 \star 4) = 1$. La loi n’est pas associative.
+:::
+
+[IMAGE_1]
+
+::: etape Élément neutre
+Un neutre $e$ devrait vérifier $\frac{x + e}{2} = x$, c’est-à-dire $e = x$, pour **tout** réel $x$ : c’est impossible (avec $x = 0$, puis $x = 1$, on obtiendrait $e = 0$ et $e = 1$). Il n’y a pas d’élément neutre.
+:::
+
+::: resultat
+La moyenne est commutative, mais elle n’est pas associative et n’a pas d’élément neutre.
+:::
+
+::: attention
+La commutativité n’entraîne pas l’associativité : ce sont deux propriétés indépendantes, à vérifier séparément.
+:::
+
+## Question 3 : La loi « maximum »
+
+::: methode
+Le maximum de trois nombres est le plus grand d’entre eux, quel que soit l’ordre des calculs ; pour le neutre, on traduit $\max(x, e) = x$ par une inégalité.
+:::
+
+::: etape Associativité et commutativité
+$\max\big(\max(x, y), z\big)$ et $\max\big(x, \max(y, z)\big)$ sont tous deux égaux au plus grand des trois réels $x$, $y$, $z$ : la loi est associative. Elle est commutative, car $\max(x, y) = \max(y, x)$. C’est vrai sur $\mathbb{R}$, donc aussi sur $\left[0\,;+\infty\right[$, qui est stable.
+:::
+
+::: etape a) Pas de neutre sur $\mathbb{R}$
+$\max(x, e) = x$ équivaut à $e \le x$. Un neutre serait donc inférieur ou égal à **tout** réel ; mais $e - 1 \lt e$, et $e - 1$ est un réel. Il n’y a pas d’élément neutre sur $\mathbb{R}$.
+:::
+
+::: etape b) Neutre et inversibles sur $\left[0\,;+\infty\right[$
+Pour tout $x \ge 0$, $\max(x, 0) = \max(0, x) = x$ : $0$ est l’élément neutre. Un élément $x$ est inversible s’il existe $y \ge 0$ tel que $\max(x, y) = 0$ ; comme $\max(x, y) \ge x \ge 0$, cela impose $x = 0$ (et $y = 0$). Seul $0$ est inversible, et il est son propre inverse.
+:::
+
+::: resultat
+La loi $\max$ est associative et commutative. Sur $\mathbb{R}$, elle n’a pas d’élément neutre ; sur $\left[0\,;+\infty\right[$, son neutre est $0$, qui est le seul élément inversible.
+:::
+
+::: retenir
+L’existence d’un neutre dépend de l’**ensemble** sur lequel on travaille, pas seulement de la formule.
+:::
+
+## Question 4 : Distributivité
+
+::: methode
+Une loi est distributive sur une autre si l’égalité a lieu **pour tous** les éléments et **des deux côtés**. On cherche une raison générale pour une réponse positive, un contre-exemple numérique pour une réponse négative.
+:::
+
+::: etape a) L’addition sur le maximum
+Ajouter $x$ conserve l’ordre : si $y \le z$, alors $x + y \le x + z$, et les deux membres valent $x + z$ ; de même si $z \le y$. Comme l’addition est commutative, l’égalité de droite $\max(y, z) + x = \max(y + x, z + x)$ s’en déduit.
+:::
+
+::: etape b) Le maximum sur l’addition
+Il faudrait que $\max(x, y + z)$ soit égal à $\max(x, y) + \max(x, z)$. Avec $x = 1$, $y = z = 0$ : le premier membre vaut $1$, le second $1 + 1 = 2$.
+:::
+
+::: etape c) La multiplication sur le maximum
+Dans $\mathbb{R}$, avec $x = -1$, $y = 0$, $z = 1$ : $x \max(y, z) = -1$, mais $\max(xy, xz) = \max(0, -1) = 0$. Dans $\left[0\,;+\infty\right[$, multiplier par $x \ge 0$ conserve l’ordre : comme en a), $x\max(y, z) = \max(xy, xz)$, et l’autre côté s’obtient par commutativité.
+:::
+
+::: resultat
+- a) L’addition est distributive sur la loi $\max$.
+- b) La loi $\max$ n’est pas distributive sur l’addition.
+- c) La multiplication est distributive sur $\max$ dans $\left[0\,;+\infty\right[$, mais pas dans $\mathbb{R}$.
+:::
+
+::: remarque
+Le couple $(\max, +)$ se comporte comme le couple $(+, \times)$ : le maximum joue le rôle d’une addition, et l’addition celui d’une multiplication. Cette « algèbre max-plus » sert en ordonnancement de tâches.
+:::
+
+Solution:
+<!-- optitab:1 -->
+Questions 1 à 3 :
+
+| Loi | Associative ? Commutative ? | Neutre, inversibles |
+|---|---|---|
+| $a^b$ sur $\mathbb{N}^*$ | non ; non | pas de neutre |
+| moyenne sur $\mathbb{R}$ | non ; oui | pas de neutre |
+| $\max$ sur $\mathbb{R}$ | oui ; oui | pas de neutre |
+| $\max$ sur $\mathbb{R}_+$ | oui ; oui | $0$ ; seul $0$ est inversible |
+
+Question 4 : a) oui ; b) non, car $\max(1, 0 + 0) = 1 \ne 2$ ; c) non dans $\mathbb{R}$, oui dans $\left[0\,;+\infty\right[$.
+
+===
+
+=== Découverte - Sous-groupes : reconnaître, ou trouver ce qui manque
+Id: 5659
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans chaque cas, dire si $H$ est un sous-groupe du groupe $G$ indiqué. Justifier une réponse positive par la caractérisation des sous-groupes, et une réponse négative en désignant précisément la propriété qui est en défaut.
+
+1. $G = (\mathbb{R}^*, \times)$ :
+   - a) $H = \{2^p 3^q \mid p, q \in \mathbb{Z}\}$ ;
+   - b) $H = \left]0\,;1\right]$.
+2. $G = (\mathbb{C}^*, \times)$ :
+   - a) $H = \{z \in \mathbb{C}^* \mid |z| \ge 1\}$ ;
+   - b) $H = \{z \in \mathbb{C}^* \mid \operatorname{Re}(z) \gt 0\}$.
+3. $G = \left(\mathcal{F}(\mathbb{R}, \mathbb{R}), +\right)$ :
+   - a) $H$ est l’ensemble des fonctions bornées ;
+   - b) $H$ est l’ensemble des fonctions croissantes ;
+   - c) $H$ est l’ensemble des fonctions qui s’annulent au moins une fois ;
+   - d) $H$ est l’ensemble des fonctions $f$ telles que $f(1) = 2f(0)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Dans $(\mathbb{R}^*, \times)$
+
+::: methode
+Caractérisation : $H \subset G$, le neutre $1$ est dans $H$, et $xy^{-1} \in H$ pour tous $x$, $y$ de $H$. Pour une réponse négative, on cherche lequel des trois points (neutre, stabilité, inverses) échoue.
+:::
+
+::: etape a) $H = \{2^p 3^q\}$
+- Un nombre $2^p 3^q$ est strictement positif, donc $H \subset \mathbb{R}^*$ ; et $1 = 2^0 3^0 \in H$.
+- Si $x = 2^p 3^q$ et $y = 2^r 3^s$ sont dans $H$, les règles sur les puissances donnent
+$$xy^{-1} = 2^{p - r}\, 3^{q - s}$$
+avec $p - r$ et $q - s$ entiers : $xy^{-1} \in H$.
+:::
+
+::: etape b) $H = \left]0\,;1\right]$
+$H$ contient $1$ et il est stable par produit : si $0 \lt x \le 1$ et $0 \lt y \le 1$, alors $0 \lt xy \le 1$. Mais $\frac{1}{2} \in H$, et son inverse $2$ n’est pas dans $H$.
+:::
+
+::: resultat
+a) $H$ est un sous-groupe de $(\mathbb{R}^*, \times)$. b) $H$ n’est pas un sous-groupe : il est stable et contient $1$, mais il n’est pas stable par passage à l’inverse.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à « $H$ contient $1$ et il est stable par produit » : c’est insuffisant ; il faut aussi que l’inverse de chaque élément reste dans $H$, ce qui échoue pour $\left]0\,;1\right]$.
+:::
+
+## Question 2 : Dans $(\mathbb{C}^*, \times)$
+
+::: methode
+On dessine chaque ensemble dans le plan complexe : on voit ainsi quel produit, ou quel inverse, risque d’en sortir.
+:::
+
+::: etape a) Les complexes de module au moins $1$
+$1 \in H$, et $H$ est stable : $|zw| = |z|\,|w| \ge 1$ si $|z| \ge 1$ et $|w| \ge 1$. En revanche, $2 \in H$ alors que $\left|\frac{1}{2}\right| \lt 1$ : l’inverse de $2$ sort de $H$.
+:::
+
+::: etape b) Le demi-plan $\operatorname{Re}(z) \gt 0$
+$1 \in H$, et $H$ est stable par passage à l’inverse : $\frac{1}{z} = \frac{\overline{z}}{|z|^2}$ a pour partie réelle $\frac{\operatorname{Re}(z)}{|z|^2} \gt 0$. Mais $H$ n’est pas stable par produit : $1 + \mathrm{i} \in H$, et
+$$(1 + \mathrm{i})^2 = 1 + 2\mathrm{i} - 1 = 2\mathrm{i}$$
+a une partie réelle nulle. Géométriquement, un argument de $1 + \mathrm{i}$ est $\frac{\pi}{4}$ ; celui du carré, $\frac{\pi}{2}$, sort du demi-plan.
+:::
+
+[IMAGE_1]
+
+::: resultat
+a) Non : l’inverse de $2$ n’est pas dans $H$. b) Non : $H$ n’est pas stable par produit.
+:::
+
+## Question 3 : Dans $\left(\mathcal{F}(\mathbb{R}, \mathbb{R}), +\right)$
+
+::: methode
+Le neutre est la fonction nulle et l’opposé de $f$ est $-f$ : on vérifie que la fonction nulle est dans $H$ et que $f - g \in H$ dès que $f, g \in H$.
+:::
+
+::: etape a) Fonctions bornées
+La fonction nulle est bornée. Si $|f(x)| \le M$ et $|g(x)| \le M'$ pour tout réel $x$, l’inégalité triangulaire donne
+$$
+\begin{aligned}
+|f(x) - g(x)| &\le |f(x)| + |g(x)| \\
+&\le M + M'
+\end{aligned}
+$$
+pour tout $x$ : $f - g$ est bornée.
+:::
+
+::: etape b) Fonctions croissantes
+La fonction nulle est croissante, et une somme de fonctions croissantes est croissante. Mais $\mathrm{Id}_{\mathbb{R}}$ est croissante, alors que son opposée $x \mapsto -x$ ne l’est pas.
+:::
+
+::: etape c) Fonctions qui s’annulent
+La fonction nulle s’annule. Les fonctions $f : x \mapsto x$ et $g : x \mapsto 1 - x$ s’annulent, en $0$ et en $1$. Leur somme est la fonction constante égale à $1$, qui ne s’annule jamais.
+:::
+
+[IMAGE_2]
+
+::: etape d) Condition $f(1) = 2f(0)$
+La fonction nulle convient ($0 = 2 \times 0$). Si $f(1) = 2f(0)$ et $g(1) = 2g(0)$, alors
+$$
+\begin{aligned}
+(f - g)(1) &= 2f(0) - 2g(0) \\
+&= 2(f - g)(0)
+\end{aligned}
+$$
+:::
+
+::: resultat
+- a) Sous-groupe.
+- b) Non : l’opposé d’une fonction croissante n’est pas croissant en général.
+- c) Non : l’ensemble n’est pas stable par addition.
+- d) Sous-groupe.
+:::
+
+::: attention Erreur fréquente
+Pour c), montrer seulement que la fonction nulle est dans $H$ : un seul contre-exemple de stabilité ($x$ et $1 - x$, de somme constante égale à $1$) suffit à conclure que ce n’est pas un sous-groupe.
+:::
+
+::: retenir
+- Un ensemble stable qui contient le neutre n’est pas forcément un sous-groupe (1. b, 2. a, 3. b) : la condition sur les inverses est indispensable.
+- L’ensemble du d) est le noyau du morphisme $f \mapsto f(1) - 2f(0)$, de $\left(\mathcal{F}(\mathbb{R}, \mathbb{R}), +\right)$ dans $(\mathbb{R}, +)$ : c’est une autre façon de voir que c’est un sous-groupe.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) Oui. b) Non : $\frac{1}{2} \in H$ mais $2 \notin H$.
+2. a) Non : $2 \in H$ mais $\frac{1}{2} \notin H$. b) Non : $(1 + \mathrm{i})^2 = 2\mathrm{i} \notin H$.
+3. a) Oui. b) Non : $-\mathrm{Id}_{\mathbb{R}}$ n’est pas croissante. c) Non : $x + (1 - x) = 1$ ne s’annule pas. d) Oui.
+
+===
+
+=== Découverte - Morphismes de groupes : noyau, image et injectivité
+Id: 5660
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $\sigma : (\mathbb{R}^*, \times) \to (\{-1, 1\}, \times)$, $x \mapsto \dfrac{x}{|x|}$ (le signe de $x$). Montrer que $\sigma$ est un morphisme de groupes ; déterminer son noyau et son image. Est-il injectif ? surjectif ?
+2. Soit $\delta : (\mathbb{C}^*, \times) \to (\mathbb{C}^*, \times)$, $z \mapsto \dfrac{z}{\overline{z}}$.
+   - a) Montrer que $\delta$ est un morphisme de groupes.
+   - b) Déterminer $\operatorname{Ker}\delta$ et $\operatorname{Im}\delta$. On pourra écrire $z = r\,\mathrm{e}^{\mathrm{i}\theta}$, avec $r \gt 0$.
+   - c) Déterminer et représenter $\delta^{-1}(\mathbb{U}_4)$. Pourquoi est-ce, sans calcul, un sous-groupe de $\mathbb{C}^*$ ?
+3. Soit $\varphi : (\mathbb{R}^2, +) \to (\mathbb{R}, +)$, $(x, y) \mapsto x - 2y$.
+   - a) Montrer que $\varphi$ est un morphisme de groupes ; déterminer son noyau et son image.
+   - b) Pour un réel $c$, décrire et représenter l’ensemble des couples $(x, y)$ tels que $\varphi(x, y) = c$.
+4. Soit $\psi : (\mathbb{R}^2, +) \to (\mathbb{R}^2, +)$, $(x, y) \mapsto (x - 2y,\ x + y)$. Montrer que $\psi$ est un automorphisme du groupe $(\mathbb{R}^2, +)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le signe d’un réel
+
+::: methode
+On vérifie la relation $\sigma(xy) = \sigma(x)\sigma(y)$, puis on résout $\sigma(x) = 1$ (le neutre de l’arrivée) pour obtenir le noyau.
+:::
+
+::: etape Morphisme
+Pour $x$, $y$ non nuls, $|xy| = |x|\,|y|$, donc
+$$
+\begin{aligned}
+\sigma(xy) &= \frac{xy}{|x|\,|y|} = \frac{x}{|x|} \times \frac{y}{|y|} \\
+&= \sigma(x)\sigma(y)
+\end{aligned}
+$$
+:::
+
+::: etape Noyau et image
+$\sigma(x) = 1 \iff x = |x| \iff x \gt 0$ : $\operatorname{Ker}\sigma = \mathbb{R}_+^*$. Comme $\sigma(1) = 1$ et $\sigma(-1) = -1$, l’image est $\{-1, 1\}$ tout entier.
+:::
+
+::: resultat
+$\operatorname{Ker}\sigma = \mathbb{R}_+^*$ et $\operatorname{Im}\sigma = \{-1, 1\}$ : $\sigma$ est surjectif, mais pas injectif, car son noyau n’est pas réduit à $\{1\}$ (par exemple, $\sigma(2) = \sigma(1)$).
+:::
+
+## Question 2 : Le morphisme $z \mapsto \dfrac{z}{\overline{z}}$
+
+::: methode
+La conjugaison respecte les produits : $\delta$ en hérite. En forme trigonométrique, $\delta$ **double l’argument** et efface le module, ce qui rend noyau et image lisibles.
+:::
+
+::: etape a) Morphisme
+Si $z \ne 0$, alors $\overline{z} \ne 0$ et $\delta(z) \in \mathbb{C}^*$. Pour $z$, $w$ non nuls, $\overline{zw} = \overline{z}\,\overline{w}$, donc
+$$
+\begin{aligned}
+\delta(zw) &= \frac{zw}{\overline{z}\,\overline{w}} = \frac{z}{\overline{z}} \times \frac{w}{\overline{w}} \\
+&= \delta(z)\delta(w)
+\end{aligned}
+$$
+:::
+
+::: etape b) Forme trigonométrique
+Pour $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ ($r \gt 0$), on a $\overline{z} = r\,\mathrm{e}^{-\mathrm{i}\theta}$, donc
+$$\delta(z) = \frac{r\,\mathrm{e}^{\mathrm{i}\theta}}{r\,\mathrm{e}^{-\mathrm{i}\theta}} = \mathrm{e}^{2\mathrm{i}\theta}$$
+:::
+
+::: etape b) Image
+Ainsi $|\delta(z)| = 1$ : $\operatorname{Im}\delta \subset \mathbb{U}$. Réciproquement, tout $u = \mathrm{e}^{\mathrm{i}\alpha}$ de $\mathbb{U}$ s’écrit $u = \delta\left(\mathrm{e}^{\mathrm{i}\alpha/2}\right)$. Donc $\operatorname{Im}\delta = \mathbb{U}$.
+:::
+
+::: etape b) Noyau
+$\delta(z) = 1 \iff z = \overline{z} \iff z \in \mathbb{R}$. Comme $z \ne 0$ : $\operatorname{Ker}\delta = \mathbb{R}^*$.
+:::
+
+::: etape c) Image réciproque de $\mathbb{U}_4$
+Pour $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ :
+$$
+\begin{aligned}
+\delta(z) \in \mathbb{U}_4 &\iff \left(\mathrm{e}^{2\mathrm{i}\theta}\right)^4 = 1 \\
+&\iff \mathrm{e}^{8\mathrm{i}\theta} = 1 \\
+&\iff 8\theta \in 2\pi\mathbb{Z}
+\end{aligned}
+$$
+c’est-à-dire $\theta = \frac{k\pi}{4}$ avec $k \in \mathbb{Z}$. Les points correspondants forment les quatre droites passant par $O$ et dirigées par $1$, $1 + \mathrm{i}$, $\mathrm{i}$ et $-1 + \mathrm{i}$, privées de $O$ :
+- $\delta(z) = 1$ sur l’axe réel, $\delta(z) = -1$ sur l’axe imaginaire ;
+- $\delta(z) = \mathrm{i}$ sur la droite $y = x$, $\delta(z) = -\mathrm{i}$ sur la droite $y = -x$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\operatorname{Ker}\delta = \mathbb{R}^*$ et $\operatorname{Im}\delta = \mathbb{U}$ : $\delta$ n’est ni injectif, ni surjectif sur $\mathbb{C}^*$. L’ensemble $\delta^{-1}(\mathbb{U}_4)$ est la réunion des quatre droites ci-dessus, privées de $O$ : c’est un sous-groupe de $\mathbb{C}^*$, comme image réciproque du sous-groupe $\mathbb{U}_4$ par un morphisme.
+:::
+
+::: retenir
+D’après le cours, $\delta(z) = \delta(z_0)$ si et seulement si $z \in z_0 \operatorname{Ker}\delta = z_0\mathbb{R}^*$ : les complexes qui ont la même image que $z_0$ forment la droite $(Oz_0)$, privée de $O$.
+:::
+
+## Question 3 : Le morphisme $(x, y) \mapsto x - 2y$
+
+::: methode
+Le groupe de départ est le groupe produit $\mathbb{R} \times \mathbb{R}$ : on additionne composante par composante. Les solutions de $\varphi(x, y) = c$ sont « une solution particulière plus le noyau ».
+:::
+
+::: etape a) Morphisme, noyau, image
+Pour tous couples $(x, y)$ et $(x', y')$ :
+$$
+\begin{aligned}
+&\varphi\big((x, y) + (x', y')\big) \\
+&= (x + x') - 2(y + y') \\
+&= \varphi(x, y) + \varphi(x', y')
+\end{aligned}
+$$
+Le noyau est
+$$
+\begin{aligned}
+\operatorname{Ker}\varphi &= \{(x, y) \mid x = 2y\} \\
+&= \{(2t, t) \mid t \in \mathbb{R}\}
+\end{aligned}
+$$
+la droite passant par l’origine et dirigée par $(2, 1)$. Pour tout réel $c$, $\varphi(c, 0) = c$ : $\operatorname{Im}\varphi = \mathbb{R}$.
+:::
+
+::: etape b) Les ensembles $\varphi(x, y) = c$
+$(c, 0)$ est une solution particulière ; d’après le cours, les solutions sont les $(c, 0) + (2t, t) = (c + 2t, t)$, $t \in \mathbb{R}$. C’est la droite d’équation $x - 2y = c$ : la parallèle au noyau passant par $(c, 0)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\operatorname{Ker}\varphi$ est la droite $x = 2y$ et $\operatorname{Im}\varphi = \mathbb{R}$ : $\varphi$ est surjectif, non injectif. Pour chaque $c$, les antécédents de $c$ forment la droite $x - 2y = c$, parallèle au noyau ; ces droites recouvrent le plan sans se couper.
+:::
+
+## Question 4 : Un automorphisme de $(\mathbb{R}^2, +)$
+
+::: methode
+Grâce au noyau, l’injectivité se réduit à **un seul** système, au lieu de comparer $\psi(u)$ et $\psi(v)$ pour tous les couples.
+:::
+
+::: etape Morphisme
+Chaque coordonnée de $\psi(x, y)$ est de la forme $\alpha x + \beta y$ : l’image d’une somme est la somme des images, coordonnée par coordonnée.
+:::
+
+::: etape Injectivité
+$\psi(x, y) = (0, 0)$ s’écrit $x - 2y = 0$ et $x + y = 0$. En soustrayant, $-3y = 0$, donc $y = 0$, puis $x = 0$. Le noyau est réduit à $\{(0, 0)\}$ : $\psi$ est injectif.
+:::
+
+::: etape Surjectivité
+Soit $(a, b) \in \mathbb{R}^2$. Le système $x - 2y = a$, $x + y = b$ donne, en soustrayant, $3y = b - a$, puis $x = b - y$ :
+$$y = \frac{b - a}{3} \quad\text{et}\quad x = \frac{a + 2b}{3}$$
+Ce couple vérifie bien les deux équations : $(a, b)$ a un antécédent.
+:::
+
+::: resultat
+$\psi$ est un morphisme bijectif de $(\mathbb{R}^2, +)$ dans lui-même : c’est un automorphisme, de réciproque
+$$\psi^{-1}(a, b) = \left(\frac{a + 2b}{3},\ \frac{b - a}{3}\right)$$
+:::
+
+::: attention
+Pour un morphisme, injectif équivaut à « noyau réduit au neutre ». Pour une application quelconque, cette équivalence est fausse : $x \mapsto x^2$ n’a qu’un antécédent de $0$ et n’est pas injective sur $\mathbb{R}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Ker}\sigma = \mathbb{R}_+^*$, $\operatorname{Im}\sigma = \{-1, 1\}$ : surjectif, non injectif.
+2. $\delta(r\,\mathrm{e}^{\mathrm{i}\theta}) = \mathrm{e}^{2\mathrm{i}\theta}$ ; $\operatorname{Ker}\delta = \mathbb{R}^*$, $\operatorname{Im}\delta = \mathbb{U}$ ; $\delta^{-1}(\mathbb{U}_4)$ : les droites d’angles $0$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, privées de $O$.
+3. $\operatorname{Ker}\varphi = \{(2t, t)\}$, $\operatorname{Im}\varphi = \mathbb{R}$ ; $\varphi(x, y) = c$ : droite $x - 2y = c$, parallèle au noyau.
+4. Noyau $\{(0, 0)\}$, et $\psi^{-1}(a, b) = \left(\frac{a + 2b}{3}, \frac{b - a}{3}\right)$.
+
+===
+
+=== Découverte - Calcul dans un anneau : commutation, binôme et matrice nilpotente
+Id: 5661
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $(A, +, \times)$ un anneau.
+
+1. Soient $a$ et $b$ deux éléments de $A$.
+   - a) Développer $(a + b)^2$ et $(a + b)(a - b)$.
+   - b) Montrer que $(a + b)^2 = a^2 + 2ab + b^2$ si et seulement si $ab = ba$.
+2. Soit $x \in A$ tel que $x^p = 0$ pour un entier $p \ge 1$ (on dit que $x$ est **nilpotent**). Montrer que $1 - x$ est inversible, et donner son inverse.
+
+On admet (chapitre « Calcul matriciel et systèmes linéaires ») que l’ensemble $\mathcal{M}_2(\mathbb{R})$ des matrices $2 \times 2$, muni de l’addition terme à terme et du produit
+$$
+\begin{aligned}
+&\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix} \\
+&= \begin{pmatrix} aa' + bc' & ab' + bd' \\ ca' + dc' & cb' + dd' \end{pmatrix}
+\end{aligned}
+$$
+est un anneau, de neutre $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$. On pose
+$$N = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix} \quad\text{et}\quad M = \begin{pmatrix} 3 & -4 \\ 1 & -1 \end{pmatrix}$$
+
+3. Calculer $N^2$. Vérifier que $M = I + N$, puis calculer $M^n$ pour tout $n \in \mathbb{N}$ à l’aide de la formule du binôme. Contrôler le résultat pour $n = 2$.
+4. Montrer que $M$ est inversible, calculer $M^{-1}$, puis $M^n$ pour tout entier relatif $n$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Développer sans commuter
+
+::: methode
+On développe avec la seule distributivité, en gardant l’**ordre** des facteurs : dans un anneau quelconque, $ab$ et $ba$ peuvent être différents.
+:::
+
+::: etape a) Développements
+$$
+\begin{aligned}
+(a + b)^2 &= (a + b)a + (a + b)b \\
+&= a^2 + ba + ab + b^2
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&(a + b)(a - b) \\
+&= (a + b)a - (a + b)b \\
+&= a^2 + ba - ab - b^2
+\end{aligned}
+$$
+:::
+
+::: etape b) L’équivalence
+D’après a), l’égalité $(a + b)^2 = a^2 + 2ab + b^2$ s’écrit
+$$a^2 + ba + ab + b^2 = a^2 + 2ab + b^2$$
+En retranchant $a^2 + ab + b^2$ aux deux membres (calcul dans le groupe $(A, +)$), elle équivaut à $ba = ab$.
+:::
+
+::: resultat
+$(a + b)^2 = a^2 + ab + ba + b^2$ et $(a + b)(a - b) = a^2 - ab + ba - b^2$. L’identité $(a + b)^2 = a^2 + 2ab + b^2$ est vraie si et seulement si $a$ et $b$ commutent ; de même, $(a + b)(a - b) = a^2 - b^2$ équivaut à $ab = ba$.
+:::
+
+## Question 2 : Inverse de $1 - x$ quand $x$ est nilpotent
+
+::: methode
+Dans $\mathbb{R}$, on écrirait $\frac{1}{1 - x} = 1 + x + x^2 + \cdots$ ; ici, la somme s’arrête, car $x^p = 0$. On utilise la factorisation de $1 - x^p$, valable dans tout anneau car $1$ commute avec $x$.
+:::
+
+::: etape Un produit télescopique
+Posons $S = 1 + x + \dots + x^{p-1}$. Comme $x$ commute avec ses puissances :
+$$
+\begin{aligned}
+(1 - x)S &= \sum_{k=0}^{p-1} x^k - \sum_{k=0}^{p-1} x^{k+1} \\
+&= 1 - x^p \\
+S(1 - x) &= \sum_{k=0}^{p-1} x^k - \sum_{k=0}^{p-1} x^{k+1} \\
+&= 1 - x^p
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+Comme $x^p = 0$, on obtient $(1 - x)S = S(1 - x) = 1$.
+:::
+
+::: resultat
+$1 - x$ est inversible, et
+$$(1 - x)^{-1} = 1 + x + x^2 + \dots + x^{p-1}$$
+:::
+
+::: attention
+Dans un anneau qui n’est pas commutatif, il faut vérifier les **deux** produits $(1 - x)S$ et $S(1 - x)$ pour conclure à l’inversibilité.
+:::
+
+## Question 3 : Puissances de $M = I + N$
+
+::: methode
+$I$ commute avec toute matrice : la formule du binôme s’applique à $(I + N)^n$. Comme $N^2 = 0$, presque tous ses termes disparaissent.
+:::
+
+::: etape Le carré de $N$
+Par la formule du produit, les quatre coefficients de $N^2$ sont :
+- en haut : $2 \times 2 + (-4) \times 1 = 0$ et $2 \times (-4) + (-4)(-2) = 0$ ;
+- en bas : $1 \times 2 + (-2) \times 1 = 0$ et $1 \times (-4) + (-2)(-2) = 0$.
+
+Ainsi $N^2 = 0$. Donc $N^k = N^{k-2}N^2 = 0$ pour tout $k \ge 2$. Par ailleurs, $I + N = \begin{pmatrix} 3 & -4 \\ 1 & -1 \end{pmatrix} = M$.
+:::
+
+::: etape Binôme
+Pour $n \ge 1$, comme $IN = NI$ :
+$$
+\begin{aligned}
+M^n &= \sum_{k=0}^{n} \binom{n}{k} N^k I^{n-k} \\
+&= I + nN + \sum_{k=2}^{n} \binom{n}{k} N^k \\
+&= I + nN
+\end{aligned}
+$$
+La formule reste vraie pour $n = 0$, car $M^0 = I$.
+:::
+
+::: etape Contrôle pour $n = 2$
+Par le produit :
+$$
+\begin{aligned}
+M^2 &= \begin{pmatrix} 9 - 4 & -12 + 4 \\ 3 - 1 & -4 + 1 \end{pmatrix} \\
+&= \begin{pmatrix} 5 & -8 \\ 2 & -3 \end{pmatrix}
+\end{aligned}
+$$
+et $I + 2N = \begin{pmatrix} 5 & -8 \\ 2 & -3 \end{pmatrix}$ : les deux calculs concordent.
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{N}$ :
+$$M^n = I + nN = \begin{pmatrix} 1 + 2n & -4n \\ n & 1 - 2n \end{pmatrix}$$
+:::
+
+## Question 4 : Inverse et puissances négatives
+
+::: methode
+On écrit $M = I - (-N)$ : la matrice $-N$ est nilpotente, car $(-N)^2 = N^2 = 0$, et la question 2 donne l’inverse sans aucun calcul de système.
+:::
+
+::: etape L’inverse
+D’après la question 2, avec $x = -N$ et $p = 2$, la matrice $M = I - x$ est inversible, d’inverse
+$$M^{-1} = I + x = I - N$$
+c’est-à-dire
+$$M^{-1} = \begin{pmatrix} -1 & 4 \\ -1 & 3 \end{pmatrix}$$
+Vérification :
+$$
+\begin{aligned}
+M(I - N) &= \begin{pmatrix} -3 + 4 & 12 - 12 \\ -1 + 1 & 4 - 3 \end{pmatrix} \\
+&= I
+\end{aligned}
+$$
+:::
+
+::: etape Puissances négatives
+Pour $n \in \mathbb{N}$, $M^{-n} = \left(M^{-1}\right)^n = (I - N)^n$. Le même calcul qu’à la question 3, avec $-N$ à la place de $N$, donne $(I - N)^n = I - nN$.
+:::
+
+::: resultat
+$M$ est inversible, $M^{-1} = I - N$, et pour tout entier relatif $n$ :
+$$M^n = I + nN = \begin{pmatrix} 1 + 2n & -4n \\ n & 1 - 2n \end{pmatrix}$$
+:::
+
+::: retenir
+Si $N^2 = 0$, alors $(I + N)^n = I + nN$ pour tout $n \in \mathbb{Z}$ : tout se passe comme pour $(1 + \varepsilon)^n \approx 1 + n\varepsilon$ quand $\varepsilon$ est très petit, mais ici l’égalité est exacte.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(a + b)^2 = a^2 + ab + ba + b^2$ et $(a + b)(a - b) = a^2 - ab + ba - b^2$ ; $(a + b)^2 = a^2 + 2ab + b^2 \iff ab = ba$.
+2. $(1 - x)^{-1} = 1 + x + \dots + x^{p-1}$.
+3. $N^2 = 0$, $M^n = I + nN = \begin{pmatrix} 1 + 2n & -4n \\ n & 1 - 2n \end{pmatrix}$.
+4. $M^{-1} = I - N = \begin{pmatrix} -1 & 4 \\ -1 & 3 \end{pmatrix}$, et $M^n = I + nN$ pour tout $n \in \mathbb{Z}$.
+
+===
+
+=== Entraînement - Composition relativiste des vitesses : un groupe caché sous une loi physique
+Id: 5662
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+En relativité restreinte, on prend la vitesse de la lumière comme unité : la vitesse d’un objet qui se déplace le long d’un axe est alors un réel de $I = \left]-1\,;1\right[$. Si un train roule à la vitesse $u$ par rapport au sol, et qu’un passager s’y déplace à la vitesse $v$ par rapport au train, la vitesse du passager par rapport au sol n’est pas $u + v$, mais
+$$u \oplus v = \frac{u + v}{1 + uv}$$
+
+1. Montrer que $\oplus$ est une loi de composition interne sur $I$. On pourra calculer $1 - u \oplus v$ et $1 + u \oplus v$.
+2. Pour $u \in I$, on pose $\varphi(u) = \dfrac{1 + u}{1 - u}$.
+   - a) Montrer que $\varphi$ est une bijection de $I$ sur $\mathbb{R}_+^*$ et déterminer sa réciproque.
+   - b) Montrer que, pour tous $u$, $v$ de $I$ : $\varphi(u \oplus v) = \varphi(u)\,\varphi(v)$.
+3. En déduire, sans nouveau calcul, que $(I, \oplus)$ est un groupe commutatif, isomorphe à $\left(\mathbb{R}_+^*, \times\right)$. Préciser son neutre et le symétrique de $u$.
+4. Pour $u \in I$ et $n \in \mathbb{N}^*$, on note $u_{(n)} = u \oplus u \oplus \dots \oplus u$ ($n$ termes).
+   - a) Exprimer $u_{(n)}$ en fonction de $u$ et de $n$.
+   - b) Calculer $0{,}9 \oplus 0{,}9$. Pour $u \in \left]0\,;1\right[$, déterminer la limite de $u_{(n)}$ quand $n$ tend vers $+\infty$. Interpréter.
+5. On rappelle (chapitre « Techniques fondamentales de calcul différentiel et intégral ») que $\operatorname{th}$ est une bijection de $\mathbb{R}$ sur $I$. Montrer que $\operatorname{th}$ est un isomorphisme de $(\mathbb{R}, +)$ sur $(I, \oplus)$, et interpréter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une loi interne sur $I$
+
+::: methode
+Il faut vérifier deux choses : le dénominateur ne s’annule pas, et le résultat reste strictement entre $-1$ et $1$. Les écarts à $1$ et à $-1$ se factorisent.
+:::
+
+::: etape Le dénominateur
+Pour $u$, $v$ dans $I$, $|uv| \lt 1$, donc $1 + uv \gt 0$ : $u \oplus v$ est bien défini.
+:::
+
+::: etape Les écarts à $1$ et à $-1$
+$$
+\begin{aligned}
+1 - u \oplus v &= \frac{1 + uv - u - v}{1 + uv} \\
+&= \frac{(1 - u)(1 - v)}{1 + uv} \\
+1 + u \oplus v &= \frac{1 + uv + u + v}{1 + uv} \\
+&= \frac{(1 + u)(1 + v)}{1 + uv}
+\end{aligned}
+$$
+Les quatre facteurs $1 \pm u$, $1 \pm v$ sont strictement positifs, ainsi que $1 + uv$ : les deux quotients sont strictement positifs.
+:::
+
+::: resultat
+Pour tous $u$, $v$ de $I$ : $-1 \lt u \oplus v \lt 1$. La loi $\oplus$ est interne sur $I$ : composer deux vitesses inférieures à celle de la lumière ne la dépasse jamais.
+:::
+
+::: attention Erreur fréquente
+Oublier de vérifier que $1 + uv$ ne s’annule pas : c’est $|uv| \lt 1$ qui garantit que $u \oplus v$ est défini.
+:::
+
+## Question 2 : La bijection $\varphi$
+
+::: methode
+Pour montrer que $\varphi$ est bijective, on résout l’équation $\varphi(u) = y$ : une solution unique pour chaque $y$ donne la bijectivité **et** la réciproque. Pour la relation de morphisme, on réutilise les factorisations de la question 1.
+:::
+
+::: etape a) Résolution de $\varphi(u) = y$
+Pour $u \in I$, $1 + u \gt 0$ et $1 - u \gt 0$, donc $\varphi(u) \gt 0$. Soit $y \gt 0$. Pour $u \in I$ :
+$$
+\begin{aligned}
+\varphi(u) = y &\iff 1 + u = y(1 - u) \\
+&\iff u(1 + y) = y - 1 \\
+&\iff u = \frac{y - 1}{y + 1}
+\end{aligned}
+$$
+Ce réel appartient bien à $I$, car $|y - 1| \lt y + 1$ lorsque $y \gt 0$.
+:::
+
+::: etape b) Image de $u \oplus v$
+En divisant les deux égalités de la question 1 :
+$$
+\begin{aligned}
+\varphi(u \oplus v) &= \frac{1 + u \oplus v}{1 - u \oplus v} \\
+&= \frac{(1 + u)(1 + v)}{(1 - u)(1 - v)} \\
+&= \varphi(u)\varphi(v)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\varphi$ est une bijection de $I$ sur $\mathbb{R}_+^*$, de réciproque $\varphi^{-1}(y) = \dfrac{y - 1}{y + 1}$, et $\varphi(u \oplus v) = \varphi(u)\varphi(v)$ pour tous $u$, $v$ de $I$.
+:::
+
+## Question 3 : Un groupe obtenu par transport de structure
+
+::: methode
+Vérifier directement l’associativité de $\oplus$ serait long. Mais $\varphi$ est **injective** et transforme $\oplus$ en la multiplication, qui est associative : on compare les images des deux membres.
+:::
+
+::: etape Associativité
+Pour $u$, $v$, $w$ dans $I$, en appliquant deux fois la question 2 :
+$$
+\begin{aligned}
+\varphi\big((u \oplus v) \oplus w\big) &= \varphi(u)\varphi(v)\varphi(w) \\
+\varphi\big(u \oplus (v \oplus w)\big) &= \varphi(u)\varphi(v)\varphi(w)
+\end{aligned}
+$$
+Comme $\varphi$ est injective, $(u \oplus v) \oplus w = u \oplus (v \oplus w)$.
+:::
+
+::: etape Commutativité, neutre, symétrique
+- La formule de $u \oplus v$ est symétrique en $u$ et $v$ : la loi est commutative.
+- $u \oplus 0 = \frac{u + 0}{1 + 0} = u$ : $0$ est neutre.
+- $u \oplus (-u) = \frac{0}{1 - u^2} = 0$, et $-u \in I$ : le symétrique de $u$ est $-u$.
+:::
+
+::: resultat
+$(I, \oplus)$ est un groupe commutatif, de neutre $0$, où le symétrique de $u$ est $-u$. L’application $\varphi$ est un morphisme bijectif de $(I, \oplus)$ sur $\left(\mathbb{R}_+^*, \times\right)$ : c’est un isomorphisme.
+:::
+
+::: attention Erreur fréquente
+Vérifier l’associativité de $\oplus$ par un long calcul direct : l’isomorphisme $\varphi$ la donne sans calcul, car $\varphi$ est injective et la multiplication est associative.
+:::
+
+::: retenir
+**Transport de structure** : quand une bijection transforme une loi inconnue en une loi de groupe connue, toutes les propriétés de groupe se transmettent. C’est souvent bien plus court qu’un calcul direct.
+:::
+
+## Question 4 : Composer $n$ fois la même vitesse
+
+::: methode
+Dans $\left(\mathbb{R}_+^*, \times\right)$, composer $n$ fois revient à élever à la puissance $n$. On passe par $\varphi$, on calcule, puis on revient par $\varphi^{-1}$.
+:::
+
+::: etape a) Formule
+Un morphisme respecte les puissances : $\varphi\left(u_{(n)}\right) = \varphi(u)^n$. Donc
+$$
+\begin{aligned}
+u_{(n)} &= \varphi^{-1}\left(\varphi(u)^n\right) \\
+&= \frac{\varphi(u)^n - 1}{\varphi(u)^n + 1}
+\end{aligned}
+$$
+En multipliant le numérateur et le dénominateur par $(1 - u)^n$ :
+$$u_{(n)} = \frac{(1 + u)^n - (1 - u)^n}{(1 + u)^n + (1 - u)^n}$$
+:::
+
+::: etape a) Contrôle
+Pour $n = 2$ :
+$$
+\begin{aligned}
+u_{(2)} &= \frac{(1 + u)^2 - (1 - u)^2}{(1 + u)^2 + (1 - u)^2} \\
+&= \frac{4u}{2 + 2u^2} = \frac{2u}{1 + u^2}
+\end{aligned}
+$$
+qui est bien $u \oplus u$.
+:::
+
+::: etape b) Application numérique
+$$
+\begin{aligned}
+0{,}9 \oplus 0{,}9 &= \frac{1{,}8}{1 + 0{,}81} = \frac{180}{181} \\
+&\approx 0{,}994\,5
+\end{aligned}
+$$
+:::
+
+::: etape b) Limite
+Pour $u \in \left]0\,;1\right[$, $q = \varphi(u) \gt 1$, donc $q^n \to +\infty$. En divisant par $q^n$ :
+$$u_{(n)} = \frac{1 - q^{-n}}{1 + q^{-n}} \xrightarrow[n \to +\infty]{} 1$$
+:::
+
+::: resultat
+$u_{(n)} = \dfrac{(1 + u)^n - (1 - u)^n}{(1 + u)^n + (1 - u)^n}$ ; $0{,}9 \oplus 0{,}9 = \dfrac{180}{181}$ ; et $u_{(n)} \to 1$. En composant indéfiniment une même vitesse, on s’approche de la vitesse de la lumière sans jamais l’atteindre : chaque $u_{(n)}$ appartient à $I$.
+:::
+
+## Question 5 : La tangente hyperbolique, isomorphisme de $(\mathbb{R}, +)$ sur $(I, \oplus)$
+
+::: methode
+On calcule $\varphi \circ \operatorname{th}$ : si c’est un morphisme connu, $\operatorname{th}$ s’écrit comme composée de morphismes.
+:::
+
+::: etape Calcul de $\varphi(\operatorname{th} a)$
+Avec $\operatorname{th} a = \frac{\operatorname{sh} a}{\operatorname{ch} a}$, $\operatorname{ch} a + \operatorname{sh} a = \mathrm{e}^a$ et $\operatorname{ch} a - \operatorname{sh} a = \mathrm{e}^{-a}$ :
+$$
+\begin{aligned}
+\varphi(\operatorname{th} a) &= \frac{\operatorname{ch} a + \operatorname{sh} a}{\operatorname{ch} a - \operatorname{sh} a} \\
+&= \frac{\mathrm{e}^a}{\mathrm{e}^{-a}} = \mathrm{e}^{2a}
+\end{aligned}
+$$
+:::
+
+::: etape Composée de morphismes
+L’application $E : a \mapsto \mathrm{e}^{2a}$ est un morphisme de $(\mathbb{R}, +)$ dans $\left(\mathbb{R}_+^*, \times\right)$, car $\mathrm{e}^{2(a + b)} = \mathrm{e}^{2a}\mathrm{e}^{2b}$. D’après la question 3 et le cours, $\varphi^{-1}$ est un isomorphisme de $\left(\mathbb{R}_+^*, \times\right)$ sur $(I, \oplus)$. Donc $\operatorname{th} = \varphi^{-1} \circ E$ est un morphisme, et il est bijectif (rappel de l’énoncé).
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\operatorname{th}$ est un isomorphisme de $(\mathbb{R}, +)$ sur $(I, \oplus)$ : pour tous réels $a$ et $b$,
+$$\operatorname{th}(a + b) = \frac{\operatorname{th} a + \operatorname{th} b}{1 + \operatorname{th} a\operatorname{th} b}$$
+Les physiciens appellent **rapidité** le réel $a$ tel que $u = \operatorname{th} a$ : les rapidités s’ajoutent comme des nombres ordinaires.
+:::
+
+::: retenir
+Les trois groupes $(\mathbb{R}, +)$, $\left(\mathbb{R}_+^*, \times\right)$ et $(I, \oplus)$ sont isomorphes : ce sont « le même groupe », écrit dans trois langages différents.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1 \mp u \oplus v = \frac{(1 \mp u)(1 \mp v)}{1 + uv} \gt 0$, donc $u \oplus v \in I$.
+2. $\varphi^{-1}(y) = \frac{y - 1}{y + 1}$ et $\varphi(u \oplus v) = \varphi(u)\varphi(v)$.
+3. Groupe commutatif de neutre $0$ ; symétrique de $u$ : $-u$ ; $\varphi$ est un isomorphisme sur $\left(\mathbb{R}_+^*, \times\right)$.
+4. $u_{(n)} = \frac{(1 + u)^n - (1 - u)^n}{(1 + u)^n + (1 - u)^n}$ ; $0{,}9 \oplus 0{,}9 = \frac{180}{181}$ ; $u_{(n)} \to 1$.
+5. $\varphi(\operatorname{th} a) = \mathrm{e}^{2a}$, donc $\operatorname{th}(a + b) = \operatorname{th} a \oplus \operatorname{th} b$.
+
+===
+
+=== Entraînement - Le groupe affine de la droite : un groupe non commutatif
+Id: 5663
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $a \in \mathbb{R}^*$ et $b \in \mathbb{R}$, on note $f_{a,b}$ l’application de $\mathbb{R}$ dans $\mathbb{R}$ définie par $f_{a,b}(x) = ax + b$, et l’on pose $G = \{f_{a,b} \mid a \in \mathbb{R}^*,\ b \in \mathbb{R}\}$. On note $S_{\mathbb{R}}$ le groupe des bijections de $\mathbb{R}$ dans $\mathbb{R}$, muni de la composition.
+
+1. Calculer $f_{a,b} \circ f_{c,d}$. Montrer que $G$ est un sous-groupe de $(S_{\mathbb{R}}, \circ)$, et préciser $f_{a,b}^{-1}$.
+2. On pose $u = f_{2,0}$ (« doubler ») et $v = f_{1,1}$ (« ajouter $1$ »).
+   - a) Comparer $u \circ v$ et $v \circ u$. Le groupe $G$ est-il commutatif ?
+   - b) Calculer $(u \circ v)^{-1}$ de deux façons, et comparer avec $u^{-1} \circ v^{-1}$.
+3. On définit $\theta : G \to \mathbb{R}^*$ par $\theta(f_{a,b}) = a$.
+   - a) Justifier que $\theta$ est bien définie (l’écriture $f_{a,b}$ d’un élément de $G$ est unique), puis que c’est un morphisme de $(G, \circ)$ dans $(\mathbb{R}^*, \times)$.
+   - b) Déterminer son noyau $T$ et son image. Que représentent les éléments de $T$ ?
+4. Montrer que $T$ est isomorphe à $(\mathbb{R}, +)$, et que $H = \{f_{a,0} \mid a \in \mathbb{R}^*\}$ est un sous-groupe de $G$ isomorphe à $(\mathbb{R}^*, \times)$.
+5. Soit $f = f_{a,b}$, avec $a \ne 1$.
+   - a) Montrer que $f$ a un unique point fixe $\omega$, et que $f(x) - \omega = a(x - \omega)$ pour tout réel $x$.
+   - b) En déduire $f^n$ pour tout $n \in \mathbb{Z}$ (puissance pour la loi $\circ$).
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $G$ est un sous-groupe de $S_{\mathbb{R}}$
+
+::: methode
+Plutôt que de vérifier les quatre axiomes de groupe, on montre que $G$ est un **sous-groupe** du groupe connu $S_{\mathbb{R}}$ : $G \subset S_{\mathbb{R}}$, $\mathrm{Id} \in G$, stabilité par composition et par passage à l’inverse.
+:::
+
+::: etape Composée
+Pour tout réel $x$ :
+$$
+\begin{aligned}
+(f_{a,b} \circ f_{c,d})(x) &= a(cx + d) + b \\
+&= acx + (ad + b)
+\end{aligned}
+$$
+donc $f_{a,b} \circ f_{c,d} = f_{ac,\ ad + b}$, et $ac \ne 0$ : la composée est dans $G$.
+:::
+
+::: etape Inclusion, neutre, inverse
+- Pour $y$ réel, $f_{a,b}(x) = y \iff x = \frac{y - b}{a}$ : chaque $f_{a,b}$ est une bijection de $\mathbb{R}$ dans $\mathbb{R}$, et sa réciproque est $y \mapsto \frac{1}{a}y - \frac{b}{a}$, c’est-à-dire $f_{1/a,\,-b/a}$, qui appartient à $G$.
+- $\mathrm{Id}_{\mathbb{R}} = f_{1,0} \in G$.
+:::
+
+::: resultat
+$f_{a,b} \circ f_{c,d} = f_{ac,\ ad + b}$ ; $G$ est un sous-groupe de $(S_{\mathbb{R}}, \circ)$, et $f_{a,b}^{-1} = f_{1/a,\,-b/a}$.
+:::
+
+## Question 2 : Non-commutativité et inverse d’une composée
+
+::: methode
+Pour comparer deux applications, on calcule leurs expressions ; la formule de la question 1 fait le travail.
+:::
+
+::: etape a) Les deux composées
+$(u \circ v)(x) = 2(x + 1) = 2x + 2$ et $(v \circ u)(x) = 2x + 1$ : $u \circ v = f_{2,2}$ et $v \circ u = f_{2,1}$. Par exemple, en partant de $3$, « ajouter $1$ puis doubler » donne $8$, et « doubler puis ajouter $1$ » donne $7$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Inverse de $u \circ v$
+- Directement : $(u \circ v)^{-1} = f_{2,2}^{-1} = f_{1/2,\,-1}$, c’est-à-dire $x \mapsto \frac{x}{2} - 1$.
+- Par la règle du cours : $(u \circ v)^{-1} = v^{-1} \circ u^{-1}$, avec $u^{-1} = f_{1/2,\,0}$ (« diviser par $2$ ») et $v^{-1} = f_{1,-1}$ (« retrancher $1$ ») : $x \mapsto \frac{x}{2} - 1$. Les deux calculs concordent.
+- En revanche, $\left(u^{-1} \circ v^{-1}\right)(x) = \frac{x - 1}{2} = \frac{x}{2} - \frac{1}{2}$.
+:::
+
+::: resultat
+$u \circ v = f_{2,2} \ne f_{2,1} = v \circ u$ : $G$ n’est pas commutatif. $(u \circ v)^{-1} = v^{-1} \circ u^{-1} = f_{1/2,\,-1}$, différent de $u^{-1} \circ v^{-1} = f_{1/2,\,-1/2}$.
+:::
+
+::: retenir
+Pour défaire « ajouter $1$, puis doubler », on divise d’abord par $2$, puis on retranche $1$ : l’ordre se renverse.
+:::
+
+## Question 3 : Le morphisme « coefficient directeur »
+
+::: methode
+$\theta$ lit le coefficient $a$ sur l’application : il faut d’abord s’assurer que ce coefficient est déterminé par l’application elle-même, puis la question 1 donne la relation de morphisme.
+:::
+
+::: etape a) Bonne définition
+Si $f_{a,b} = f_{c,d}$, l’évaluation en $0$ donne $b = d$, puis l’évaluation en $1$ donne $a + b = c + d$, donc $a = c$. L’application $\theta$ est donc bien définie.
+:::
+
+::: etape a) Morphisme
+D’après la question 1 :
+$$
+\begin{aligned}
+\theta(f_{a,b} \circ f_{c,d}) &= \theta(f_{ac,\ ad + b}) = ac \\
+&= \theta(f_{a,b})\,\theta(f_{c,d})
+\end{aligned}
+$$
+:::
+
+::: etape b) Noyau et image
+Le neutre de $(\mathbb{R}^*, \times)$ est $1$ : $\operatorname{Ker}\theta = \{f_{1,b} \mid b \in \mathbb{R}\}$, l’ensemble des **translations** $x \mapsto x + b$. Pour tout $a \in \mathbb{R}^*$, $\theta(f_{a,0}) = a$ : $\theta$ est surjectif.
+:::
+
+::: resultat
+$\theta$ est un morphisme surjectif ; son noyau $T$ est l’ensemble des translations, qui est donc un sous-groupe de $G$. Comme $T$ n’est pas réduit à $\{\mathrm{Id}_{\mathbb{R}}\}$, $\theta$ n’est pas injectif.
+:::
+
+## Question 4 : Deux groupes connus à l’intérieur de $G$
+
+::: methode
+Pour montrer un isomorphisme, on exhibe une application naturelle, on vérifie la relation de morphisme avec la question 1, puis la bijectivité.
+:::
+
+::: etape Les translations
+Soit $\tau : b \mapsto f_{1,b}$, de $\mathbb{R}$ dans $T$. D’après la question 1, $f_{1,b} \circ f_{1,b'} = f_{1,\ b + b'}$, c’est-à-dire $\tau(b + b') = \tau(b) \circ \tau(b')$. Elle est surjective par définition de $T$, et injective par unicité de l’écriture (question 3).
+:::
+
+::: etape Les homothéties de centre $0$
+$H$ est inclus dans $G$, contient $f_{1,0} = \mathrm{Id}_{\mathbb{R}}$, et pour $a$, $c$ non nuls, $f_{c,0}^{-1} = f_{1/c,\,0}$, donc $f_{a,0} \circ f_{c,0}^{-1} = f_{a/c,\,0}$, qui appartient à $H$ : c’est un sous-groupe de $G$. L’application $a \mapsto f_{a,0}$, de $\mathbb{R}^*$ dans $H$, vérifie $f_{a,0} \circ f_{c,0} = f_{ac,0}$ : c’est un morphisme, bijectif pour les mêmes raisons.
+:::
+
+::: resultat
+$\tau : (\mathbb{R}, +) \to (T, \circ)$ et $a \mapsto f_{a,0}$, de $(\mathbb{R}^*, \times)$ sur $(H, \circ)$, sont des isomorphismes. Le groupe non commutatif $G$ contient deux groupes commutatifs bien connus.
+:::
+
+## Question 5 : Puissances d’une application affine
+
+::: methode
+Une application affine de coefficient $a \ne 1$ est une **homothétie** : en se plaçant à son centre $\omega$, elle multiplie simplement les distances par $a$, et ses puissances deviennent faciles à calculer.
+:::
+
+::: etape a) Le point fixe
+On résout :
+$$
+\begin{aligned}
+f(\omega) = \omega &\iff a\omega + b = \omega \\
+&\iff \omega(1 - a) = -b
+\end{aligned}
+$$
+Comme $a \ne 1$, l’unique point fixe est $\omega = \frac{b}{1 - a}$. Alors, pour tout réel $x$, en soustrayant $\omega = a\omega + b$ :
+$$
+\begin{aligned}
+f(x) - \omega &= (ax + b) - (a\omega + b) \\
+&= a(x - \omega)
+\end{aligned}
+$$
+:::
+
+::: etape b) Puissances positives
+Par récurrence sur $n \in \mathbb{N}$, montrons $f^n(x) - \omega = a^n(x - \omega)$ pour tout réel $x$. Pour $n = 0$, $f^0 = \mathrm{Id}_{\mathbb{R}}$. Si c’est vrai au rang $n$, alors
+$$
+\begin{aligned}
+f^{n+1}(x) - \omega &= f\big(f^n(x)\big) - \omega \\
+&= a\big(f^n(x) - \omega\big) \\
+&= a^{n+1}(x - \omega)
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: etape b) Puissances négatives
+En posant $y = f(x)$, la relation de a) s’écrit $f^{-1}(y) - \omega = a^{-1}(y - \omega)$ : $f^{-1}$ a le même point fixe $\omega$ et le coefficient $\frac{1}{a} \ne 1$. Le cas positif, appliqué à $f^{-1}$ et à l’entier $m \ge 0$, donne $f^{-m}(x) - \omega = a^{-m}(x - \omega)$.
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{Z}$ et tout réel $x$, avec $\omega = \dfrac{b}{1 - a}$ :
+$$f^n(x) = \omega + a^n(x - \omega)$$
+c’est-à-dire $f^n = f_{a^n,\ \omega(1 - a^n)}$. On retrouve $\theta(f^n) = a^n = \theta(f)^n$ : un morphisme respecte les puissances.
+:::
+
+::: attention
+Pour $a = 1$, la formule ne s’applique pas : il n’y a aucun point fixe si $b \ne 0$, et $f = \mathrm{Id}_{\mathbb{R}}$ si $b = 0$. Dans ce cas, $f = f_{1,b}$ est une translation, et $f^n = f_{1,\ nb}$, d’après l’isomorphisme $\tau$ de la question 4.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f_{a,b} \circ f_{c,d} = f_{ac,\ ad + b}$ ; $G$ est un sous-groupe de $S_{\mathbb{R}}$ ; $f_{a,b}^{-1} = f_{1/a,\,-b/a}$.
+2. $u \circ v = f_{2,2}$ et $v \circ u = f_{2,1}$ : non commutatif. $(u \circ v)^{-1} = v^{-1} \circ u^{-1} = f_{1/2,\,-1}$, alors que $u^{-1} \circ v^{-1} = f_{1/2,\,-1/2}$.
+3. $\operatorname{Ker}\theta = T$ (les translations), $\operatorname{Im}\theta = \mathbb{R}^*$.
+4. $b \mapsto f_{1,b}$ et $a \mapsto f_{a,0}$ sont des isomorphismes.
+5. $\omega = \frac{b}{1 - a}$ et $f^n(x) = \omega + a^n(x - \omega)$ pour $n \in \mathbb{Z}$.
+
+===
+
+=== Entraînement - Groupes produits : symétries d’un rectangle et racines de l’unité
+Id: 5664
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $ABCD$ un rectangle de centre $O$, qui n’est pas un carré. On note $\Delta_1$ et $\Delta_2$ ses deux axes de symétrie : $\Delta_1$ est parallèle à $(AB)$ et $\Delta_2$ est parallèle à $(AD)$. On admet que les transformations du plan qui conservent les distances et envoient le rectangle sur lui-même sont exactement : l’identité $\mathrm{id}$, le demi-tour $r$ de centre $O$, la réflexion $s_1$ d’axe $\Delta_1$ et la réflexion $s_2$ d’axe $\Delta_2$. On pose $V = \{\mathrm{id}, r, s_1, s_2\}$.
+
+[IMAGE_1]
+
+1. En suivant l’image de chaque sommet, dresser la table de $(V, \circ)$. En déduire que $V$ est un groupe commutatif, dans lequel chaque élément est son propre inverse.
+2. On note $\mathbb{U}_2 = \{-1, 1\}$.
+   - a) Dresser la table du groupe produit $\mathbb{U}_2 \times \mathbb{U}_2$.
+   - b) On rapporte le plan au repère orthonormé d’origine $O$ dont les axes sont $\Delta_1$ (abscisses) et $\Delta_2$ (ordonnées). Chaque élément $g$ de $V$ s’écrit alors $g(x, y) = (\varepsilon x, \varepsilon' y)$, avec $(\varepsilon, \varepsilon') \in \mathbb{U}_2 \times \mathbb{U}_2$. Montrer que $\Phi : g \mapsto (\varepsilon, \varepsilon')$ est un isomorphisme de $(V, \circ)$ sur $\mathbb{U}_2 \times \mathbb{U}_2$.
+3. Montrer que $\mathbb{U}_2 \times \mathbb{U}_2$ n’est pas isomorphe à $(\mathbb{U}_4, \times)$.
+4. Un autre groupe produit.
+   - a) Montrer que $p : \mathbb{U}_2 \times \mathbb{U}_3 \to \mathbb{U}_6$, $(u, v) \mapsto uv$, est un isomorphisme de groupes.
+   - b) Pourquoi le même procédé ne fournit-il pas un isomorphisme de $\mathbb{U}_2 \times \mathbb{U}_2$ sur $\mathbb{U}_4$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La table des symétries du rectangle
+
+::: methode
+Une isométrie qui conserve le rectangle est déterminée par l’image de ses sommets : on suit $A$, $B$, $C$, $D$ à travers chaque composée et on reconnaît le résultat parmi les quatre éléments de $V$.
+:::
+
+::: etape Action sur les sommets
+- $s_1$ (axe $\Delta_1$, parallèle à $(AB)$) échange $A$ et $D$, et $B$ et $C$ ;
+- $s_2$ (axe $\Delta_2$, parallèle à $(AD)$) échange $A$ et $B$, et $C$ et $D$ ;
+- $r$ échange $A$ et $C$, et $B$ et $D$.
+:::
+
+::: etape Composées
+$s_1 \circ s_2$ envoie $A$ sur $s_1(B) = C$, $B$ sur $s_1(A) = D$, $C$ sur $s_1(D) = A$ et $D$ sur $s_1(C) = B$ : c’est $r$. On obtient de même $s_2 \circ s_1 = r$, $r \circ s_1 = s_1 \circ r = s_2$, $r \circ s_2 = s_2 \circ r = s_1$ et $g \circ g = \mathrm{id}$ pour tout $g \in V$. D’où la table (à l’intersection de la ligne de $g$ et de la colonne de $h$, on lit $g \circ h$) :
+:::
+
+| $\circ$ | $\mathrm{id}$ | $s_1$ | $s_2$ | $r$ |
+|---|---|---|---|---|
+| $\mathrm{id}$ | $\mathrm{id}$ | $s_1$ | $s_2$ | $r$ |
+| $s_1$ | $s_1$ | $\mathrm{id}$ | $r$ | $s_2$ |
+| $s_2$ | $s_2$ | $r$ | $\mathrm{id}$ | $s_1$ |
+| $r$ | $r$ | $s_2$ | $s_1$ | $\mathrm{id}$ |
+
+::: etape Structure de groupe
+$V$ est inclus dans le groupe des bijections du plan. Il contient l’identité, il est stable par composition (la table ne contient que des éléments de $V$), et chaque $g$ vérifie $g \circ g = \mathrm{id}$, donc $g^{-1} = g \in V$ : c’est un sous-groupe, donc un groupe. La table est symétrique par rapport à sa diagonale : il est commutatif.
+:::
+
+::: resultat
+$V$ est un groupe commutatif à quatre éléments, dans lequel $g \circ g = \mathrm{id}$ pour tout $g$, et la composée de deux éléments distincts autres que $\mathrm{id}$ est le troisième.
+:::
+
+::: attention Erreur fréquente
+Écrire $s_1 \circ s_2$ en appliquant d’abord $s_1$ : dans $g \circ h$, c’est $h$ qui agit en premier ; ici le groupe est commutatif, mais l’habitude compte dans un groupe qui ne l’est pas.
+:::
+
+## Question 2 : $V$ et $\mathbb{U}_2 \times \mathbb{U}_2$
+
+::: methode
+Dans le repère proposé, chaque élément de $V$ change ou non le signe de chaque coordonnée. Composer revient à **multiplier les signes** : c’est exactement la loi du groupe produit.
+:::
+
+::: etape a) Table de $\mathbb{U}_2 \times \mathbb{U}_2$
+La loi est $(\varepsilon, \varepsilon')(\eta, \eta') = (\varepsilon\eta, \varepsilon'\eta')$, de neutre $(1, 1)$. Tout élément vérifie $(\varepsilon, \varepsilon')^2 = (1, 1)$, et le produit de deux éléments distincts autres que $(1, 1)$ est le troisième : par exemple, $(1, -1)(-1, 1) = (-1, -1)$. La table complète est dessinée ci-dessous, à côté de celle de $V$.
+:::
+
+::: etape b) Les quatre éléments de $V$ en coordonnées
+$\mathrm{id}(x, y) = (x, y)$, $s_1(x, y) = (x, -y)$, $s_2(x, y) = (-x, y)$ et $r(x, y) = (-x, -y)$. Donc $\Phi(\mathrm{id}) = (1, 1)$, $\Phi(s_1) = (1, -1)$, $\Phi(s_2) = (-1, 1)$ et $\Phi(r) = (-1, -1)$.
+:::
+
+::: etape b) Morphisme bijectif
+Si $g(x, y) = (\varepsilon x, \varepsilon' y)$ et $h(x, y) = (\eta x, \eta' y)$, alors
+$$(g \circ h)(x, y) = (\varepsilon\eta x,\ \varepsilon'\eta' y)$$
+donc $\Phi(g \circ h) = \Phi(g)\Phi(h)$. Les quatre images sont distinctes et décrivent $\mathbb{U}_2 \times \mathbb{U}_2$ : $\Phi$ est bijective.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\Phi$ est un isomorphisme de $(V, \circ)$ sur $\mathbb{U}_2 \times \mathbb{U}_2$ : les deux tables se correspondent case par case.
+:::
+
+## Question 3 : $\mathbb{U}_2 \times \mathbb{U}_2$ et $\mathbb{U}_4$ ne sont pas isomorphes
+
+::: methode
+Les deux groupes ont quatre éléments et sont commutatifs : il faut une propriété plus fine. Dans $\mathbb{U}_2 \times \mathbb{U}_2$, **tout** élément a un carré égal au neutre ; un isomorphisme transporterait cette propriété.
+:::
+
+::: etape Raisonnement par l’absurde
+Supposons qu’il existe un isomorphisme $f : \mathbb{U}_2 \times \mathbb{U}_2 \to \mathbb{U}_4$. Soit $y \in \mathbb{U}_4$ ; il s’écrit $y = f(x)$, et
+$$
+\begin{aligned}
+y^2 &= f(x)^2 = f\left(x^2\right) \\
+&= f\big((1, 1)\big) = 1
+\end{aligned}
+$$
+Or $\mathrm{i} \in \mathbb{U}_4$ et $\mathrm{i}^2 = -1 \ne 1$ : contradiction.
+:::
+
+::: resultat
+$\mathbb{U}_2 \times \mathbb{U}_2$ et $\mathbb{U}_4$ ne sont pas isomorphes : l’équation $x^2 = e$ a quatre solutions dans le premier, deux seulement ($1$ et $-1$) dans le second. Il existe donc au moins deux groupes à quatre éléments vraiment différents.
+:::
+
+::: attention Erreur fréquente
+Conclure que deux groupes sont isomorphes parce qu’ils ont le même nombre d’éléments et sont tous deux commutatifs : $\mathbb{U}_2 \times \mathbb{U}_2$ et $\mathbb{U}_4$ en sont un contre-exemple.
+:::
+
+## Question 4 : $\mathbb{U}_2 \times \mathbb{U}_3$ et $\mathbb{U}_6$
+
+::: methode
+On vérifie que $p$ est un morphisme à valeurs dans $\mathbb{U}_6$, puis on calcule son noyau. Pour des ensembles finis de **même cardinal**, une application injective est bijective.
+:::
+
+::: etape a) Morphisme à valeurs dans $\mathbb{U}_6$
+Si $u^2 = 1$ et $v^3 = 1$, alors $(uv)^6 = \left(u^2\right)^3\left(v^3\right)^2 = 1$ : $uv \in \mathbb{U}_6$. Comme $\mathbb{C}$ est commutatif, $p\big((u, v)(u', v')\big) = uu'vv'$, qui vaut $(uv)(u'v')$.
+:::
+
+::: etape a) Noyau
+Si $uv = 1$, alors $u = v^{-1} \in \mathbb{U}_3$, donc $u$ vérifie $u^2 = 1$ et $u^3 = 1$, puis $u = \frac{u^3}{u^2} = 1$, et $v = 1$. Le noyau est réduit à $\{(1, 1)\}$ : $p$ est injectif.
+:::
+
+::: etape a) Bijectivité
+$\mathbb{U}_2 \times \mathbb{U}_3$ a $2 \times 3 = 6$ éléments, comme $\mathbb{U}_6$ ; une injection entre deux ensembles finis de même cardinal est une bijection. Explicitement, avec $j = \mathrm{e}^{2\mathrm{i}\pi/3}$ : $p(-1, j) = -j = \mathrm{e}^{5\mathrm{i}\pi/3}$ et $p\left(-1, j^2\right) = -j^2 = \mathrm{e}^{\mathrm{i}\pi/3}$.
+:::
+
+[IMAGE_3]
+
+::: etape b) Le cas de $\mathbb{U}_2 \times \mathbb{U}_2$
+$(u, v) \mapsto uv$ est encore un morphisme, mais à valeurs dans $\{-1, 1\}$ : il n’atteint ni $\mathrm{i}$ ni $-\mathrm{i}$, et son noyau contient $(-1, -1)$. Le point clé de a) était $\mathbb{U}_2 \cap \mathbb{U}_3 = \{1\}$ ; ici, $\mathbb{U}_2 \cap \mathbb{U}_2 = \mathbb{U}_2$. D’ailleurs, d’après la question 3, **aucun** isomorphisme n’existe.
+:::
+
+::: resultat
+$p$ est un isomorphisme de $\mathbb{U}_2 \times \mathbb{U}_3$ sur $\mathbb{U}_6$ : chaque racine sixième de l’unité s’écrit de façon unique comme produit d’un élément de $\{-1, 1\}$ et d’une racine cubique de l’unité. Pour $\mathbb{U}_2 \times \mathbb{U}_2$, le produit $uv$ n’est ni injectif, ni surjectif sur $\mathbb{U}_4$.
+:::
+
+::: retenir
+Pour un morphisme entre deux groupes finis de **même cardinal** : injectif $\iff$ surjectif $\iff$ bijectif. Il suffit donc de calculer le noyau.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $s_1 \circ s_2 = s_2 \circ s_1 = r$, $r \circ s_1 = s_2$, $r \circ s_2 = s_1$, $g \circ g = \mathrm{id}$ : groupe commutatif.
+2. $\Phi(\mathrm{id}) = (1, 1)$, $\Phi(s_1) = (1, -1)$, $\Phi(s_2) = (-1, 1)$, $\Phi(r) = (-1, -1)$ : isomorphisme.
+3. $x^2 = e$ pour tout $x$ de $\mathbb{U}_2 \times \mathbb{U}_2$, mais $\mathrm{i}^2 \ne 1$ dans $\mathbb{U}_4$.
+4. $\operatorname{Ker} p = \{(1, 1)\}$ et $6 = 6$ éléments : isomorphisme. Pour $\mathbb{U}_2 \times \mathbb{U}_2$, le produit prend seulement les valeurs $\pm 1$.
+
+===
+
+=== Entraînement - L’anneau des suites réelles : inversibles, diviseurs de zéro, idempotents
+Id: 5665
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On note $A = \mathbb{R}^{\mathbb{N}}$ l’ensemble des suites réelles, muni de l’addition et de la multiplication **terme à terme** : $(u_n) + (v_n) = (u_n + v_n)$ et $(u_n)(v_n) = (u_n v_n)$. On admet que $(A, +, \times)$ est un anneau commutatif : c’est l’anneau $\mathcal{F}(\mathbb{N}, \mathbb{R})$ du cours.
+
+1. Préciser les éléments $0_A$ et $1_A$, puis déterminer le groupe $A^\times$ des inversibles de $A$.
+2. Un élément $u \ne 0$ de $A$ est un **diviseur de zéro** s’il existe $v \in A$, $v \ne 0$, tel que $uv = 0$.
+   - a) Montrer qu’une suite non nulle est un diviseur de zéro si et seulement si elle s’annule au moins une fois.
+   - b) En déduire que $A$ n’est pas intègre, et que tout élément non nul de $A$ est soit inversible, soit diviseur de zéro, mais pas les deux.
+3. Les équations $x^2 = x$ et $x^2 = 1$.
+   - a) Montrer que, dans un anneau intègre, les seules solutions de $x^2 = x$ sont $0$ et $1$, et les seules solutions de $x^2 = 1$ sont $1$ et $-1$.
+   - b) Déterminer les suites $u \in A$ telles que $u^2 = u$, puis celles telles que $u^2 = 1$. Combien y en a-t-il ?
+4. On note $C$ l’ensemble des suites réelles convergentes.
+   - a) Montrer que $C$ est un sous-anneau de $A$. Est-il intègre ?
+   - b) Déterminer le groupe $C^\times$ des inversibles de l’anneau $C$. Le comparer avec $A^\times \cap C$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Neutres et inversibles
+
+::: methode
+Les opérations se font terme à terme : chaque question sur $A$ se ramène à une question sur des **réels**, posée pour chaque indice $n$.
+:::
+
+::: etape Les neutres
+$0_A$ est la suite nulle et $1_A$ la suite constante égale à $1$ : pour toute suite $u$, $u + 0_A = u$ et $u \times 1_A = u$, terme à terme.
+:::
+
+::: etape Les inversibles
+$u$ est inversible s’il existe une suite $v$ telle que $u_n v_n = 1$ pour tout $n$. Cela impose $u_n \ne 0$ pour tout $n$. Réciproquement, si aucun terme de $u$ n’est nul, la suite $v = \left(\frac{1}{u_n}\right)$ convient.
+:::
+
+::: resultat
+$A^\times$ est l’ensemble des suites dont **aucun terme n’est nul**, et l’inverse de $u$ est la suite $\left(\frac{1}{u_n}\right)$.
+:::
+
+## Question 2 : Diviseurs de zéro
+
+::: methode
+Si $u$ s’annule en un indice $n_0$, on fabrique une suite $v$ non nulle « concentrée » en $n_0$ : la suite qui vaut $1$ en $n_0$ et $0$ ailleurs.
+:::
+
+::: etape a) Si $u$ s’annule
+Supposons $u_{n_0} = 0$. Soit $v$ la suite définie par $v_{n_0} = 1$ et $v_n = 0$ pour $n \ne n_0$ ; elle n’est pas nulle. Pour $n \ne n_0$, $u_n v_n = u_n \times 0 = 0$, et $u_{n_0}v_{n_0} = 0 \times 1 = 0$ : $uv = 0$.
+:::
+
+[IMAGE_1]
+
+::: etape a) Réciproque
+Supposons $uv = 0$ avec $v \ne 0$. Il existe un indice $n_0$ tel que $v_{n_0} \ne 0$ ; alors $u_{n_0}v_{n_0} = 0$ impose $u_{n_0} = 0$.
+:::
+
+::: etape b) Conséquences
+- La suite $u = (0, 1, 1, 1, \dots)$ n’est pas nulle et s’annule en $0$ : c’est un diviseur de zéro. Avec $v = (1, 0, 0, \dots)$, on a $uv = 0$ sans que $u$ ni $v$ ne soit nulle : $A$ n’est pas intègre.
+- Une suite non nulle, soit ne s’annule jamais (elle est inversible, question 1), soit s’annule au moins une fois (c’est un diviseur de zéro, d’après a).
+- Elle ne peut pas être les deux : si $u$ est inversible et $uv = 0$, alors $v = u^{-1}(uv) = 0$.
+:::
+
+::: resultat
+Une suite non nulle est un diviseur de zéro si et seulement si elle s’annule au moins une fois. $A$ n’est pas intègre, et ses éléments non nuls se partagent en inversibles (aucun terme nul) et diviseurs de zéro (au moins un terme nul).
+:::
+
+## Question 3 : Les équations $x^2 = x$ et $x^2 = 1$
+
+::: methode
+Dans un anneau intègre, on factorise et on utilise « un produit nul a un facteur nul ». Dans $A$, on résout l’équation **terme à terme**, ce qui laisse un choix pour chaque indice.
+:::
+
+::: etape a) Dans un anneau intègre
+- $x^2 = x$ équivaut à $x(x - 1) = 0$, donc à $x = 0$ ou $x = 1$.
+- $x^2 = 1$ équivaut à $(x - 1)(x + 1) = 0$, car $(x - 1)(x + 1) = x^2 - 1$ (l’anneau est commutatif), donc à $x = 1$ ou $x = -1$.
+:::
+
+::: etape b) Dans $A$
+- $u^2 = u$ signifie $u_n^2 = u_n$, c’est-à-dire $u_n \in \{0, 1\}$, pour **chaque** indice $n$.
+- $u^2 = 1_A$ signifie $u_n \in \{-1, 1\}$ pour chaque $n$.
+
+Il y a une infinité de telles suites : par exemple, pour chaque entier $k$, la suite qui vaut $1$ en $k$ et $0$ ailleurs vérifie $u^2 = u$, et la suite qui vaut $-1$ en $k$ et $1$ ailleurs vérifie $u^2 = 1$ ; ces suites sont deux à deux distinctes.
+:::
+
+::: resultat
+- Dans un anneau intègre, $x^2 = x$ a pour seules solutions $0$ et $1$, et $x^2 = 1$ a pour seules solutions $\pm 1$.
+- Dans $A$, les solutions de $u^2 = u$ sont les suites à valeurs dans $\{0, 1\}$, celles de $u^2 = 1$ les suites à valeurs dans $\{-1, 1\}$ : il y en a une infinité.
+:::
+
+::: attention
+La méthode « je factorise, donc un des facteurs est nul » n’est valable que dans un anneau **intègre**. Dans $A$, $u(u - 1) = 0$ n’impose ni $u = 0$, ni $u = 1$.
+:::
+
+## Question 4 : Le sous-anneau des suites convergentes
+
+::: methode
+Pour le sous-anneau, les théorèmes d’opérations sur les limites (chapitre « Nombres réels et suites numériques ») font tout le travail. Pour les inversibles, il faut que l’inverse soit **lui-même convergent**.
+:::
+
+::: etape a) Sous-anneau
+$C \subset A$, et la suite constante $1_A$ converge. Si $u$ et $v$ convergent vers $\ell$ et $\ell'$, alors $u - v$ et $uv$ convergent, vers $\ell - \ell'$ et $\ell\ell'$. Donc $C$ est un sous-anneau de $A$. Il n’est pas intègre : les suites $(0, 1, 1, \dots)$ et $(1, 0, 0, \dots)$ convergent, ne sont pas nulles, et ont un produit nul.
+:::
+
+::: etape b) Condition nécessaire
+Soit $u \in C$, de limite $\ell$, inversible dans $C$ : il existe $v \in C$, de limite $\ell'$, telle que $u_n v_n = 1$ pour tout $n$. Alors aucun $u_n$ n’est nul, et, par passage à la limite, $\ell\ell' = 1$ : donc $\ell \ne 0$.
+:::
+
+::: etape b) Condition suffisante
+Si aucun $u_n$ n’est nul et si $\ell \ne 0$, la suite $\left(\frac{1}{u_n}\right)$ converge vers $\frac{1}{\ell}$ : elle appartient à $C$ et c’est l’inverse de $u$.
+:::
+
+::: resultat
+$C$ est un sous-anneau non intègre de $A$, et $C^\times$ est l’ensemble des suites convergentes dont aucun terme n’est nul **et** dont la limite n’est pas nulle. $C^\times$ est strictement inclus dans $A^\times \cap C$ : la suite $\left(\frac{1}{n + 1}\right)$ est convergente et inversible dans $A$, mais son inverse $(n + 1)$ diverge, donc elle n’est pas inversible dans $C$.
+:::
+
+::: retenir
+Être inversible dépend de l’anneau dans lequel on travaille : $2$ est inversible dans $\mathbb{Q}$, pas dans $\mathbb{Z}$. Pour un sous-anneau $B$ de $A$, on a seulement $B^\times \subset A^\times \cap B$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $0_A = (0)$, $1_A = (1)$ ; $A^\times$ : suites sans terme nul.
+2. Diviseur de zéro $\iff$ au moins un terme nul ; $A$ n’est pas intègre : $(0, 1, 1, \dots) \times (1, 0, 0, \dots) = 0$.
+3. Intègre : $x^2 = x \iff x \in \{0, 1\}$, $x^2 = 1 \iff x = \pm 1$. Dans $A$ : suites à valeurs dans $\{0, 1\}$, ou dans $\{-1, 1\}$ ; une infinité.
+4. $C$ est un sous-anneau non intègre ; $C^\times$ : suites convergentes sans terme nul et de limite non nulle ; $\left(\frac{1}{n + 1}\right) \in A^\times \cap C$, mais $\notin C^\times$.
+
+===
+
+=== Approfondissement - Sous-groupes finis de ℂ* : les groupes de racines de l’unité
+Id: 5666
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $G$ un sous-groupe **fini** de $(\mathbb{C}^*, \times)$, ayant $n$ éléments.
+   - a) Soit $g \in G$. Montrer que l’application $\mu_g : x \mapsto gx$ est une bijection de $G$ sur $G$.
+   - b) On note $P$ le produit de tous les éléments de $G$. En calculant de deux façons le produit des $gx$, pour $x$ parcourant $G$, montrer que $g^n = 1$.
+   - c) En déduire que $G = \mathbb{U}_n$.
+2. Soit $n \ge 1$ un entier.
+   - a) Montrer que, pour tout entier $d \ge 1$ : $\mathbb{U}_d \subset \mathbb{U}_n$ si et seulement si $d$ divise $n$.
+   - b) En déduire que les sous-groupes de $\mathbb{U}_n$ sont exactement les $\mathbb{U}_d$, où $d$ parcourt les diviseurs positifs de $n$.
+   - c) Représenter les sous-groupes de $\mathbb{U}_{12}$ et leurs inclusions.
+3. Soient $m$ et $n$ deux entiers supérieurs ou égaux à $1$.
+   - a) Montrer que $\mathbb{U}_m \cap \mathbb{U}_n = \mathbb{U}_{m \wedge n}$, où $m \wedge n$ désigne le PGCD de $m$ et $n$.
+   - b) Soient $H$ et $K$ deux sous-groupes d’un groupe $(\Gamma, \cdot)$. Montrer que $H \cup K$ est un sous-groupe de $\Gamma$ si et seulement si $H \subset K$ ou $K \subset H$.
+   - c) À quelle condition sur $m$ et $n$ la réunion $\mathbb{U}_m \cup \mathbb{U}_n$ est-elle un sous-groupe de $\mathbb{C}^*$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un sous-groupe fini de $\mathbb{C}^*$ est un $\mathbb{U}_n$
+
+::: methode
+Multiplier tous les éléments de $G$ par un même $g$ ne fait que les **permuter** ; le produit de tous les éléments ne change donc pas. Comme $\mathbb{C}^*$ est commutatif, ce produit vaut aussi $g^n$ fois le produit initial : on en tire $g^n = 1$.
+:::
+
+::: etape a) $\mu_g$ est une bijection de $G$
+- Pour $x \in G$, $gx \in G$ car $G$ est stable : $\mu_g$ va de $G$ dans $G$.
+- Injectivité : si $gx = gy$, alors $x = y$ (simplification dans un groupe).
+- Surjectivité : pour $y \in G$, l’élément $x = g^{-1}y$ appartient à $G$ (sous-groupe) et vérifie $gx = y$.
+:::
+
+::: etape b) Le produit calculé de deux façons
+Notons $x_1, \dots, x_n$ les éléments de $G$ et $P = x_1 x_2 \cdots x_n$.
+- Comme $\mu_g$ est une bijection de $G$, les nombres $gx_1, \dots, gx_n$ sont **les mêmes** que $x_1, \dots, x_n$, dans un autre ordre. La multiplication étant commutative, $(gx_1)(gx_2)\cdots(gx_n) = P$.
+- En regroupant les $n$ facteurs $g$ : $(gx_1)\cdots(gx_n) = g^n P$.
+
+Donc $g^n P = P$. Comme $P$ est un produit de complexes non nuls, $P \ne 0$, et $g^n = 1$.
+:::
+
+::: etape c) Conclusion
+Tout élément de $G$ vérifie $g^n = 1$ : $G \subset \mathbb{U}_n$. Or $\mathbb{U}_n$ a exactement $n$ éléments (chapitre « Nombres complexes »), comme $G$. Une partie à $n$ éléments d’un ensemble à $n$ éléments est l’ensemble tout entier.
+:::
+
+::: resultat
+Tout sous-groupe fini de $(\mathbb{C}^*, \times)$ à $n$ éléments est égal à $\mathbb{U}_n$.
+:::
+
+::: attention
+La commutativité est indispensable à l’étape b) : dans un groupe non commutatif, on ne peut pas réordonner les facteurs ni regrouper les $g$.
+:::
+
+## Question 2 : Les sous-groupes de $\mathbb{U}_n$
+
+::: methode
+Un sous-groupe de $\mathbb{U}_n$ est un sous-groupe fini de $\mathbb{C}^*$ : la question 1 dit qu’il est de la forme $\mathbb{U}_d$, et il reste à savoir pour quels $d$ on a $\mathbb{U}_d \subset \mathbb{U}_n$.
+:::
+
+::: etape a) Inclusion et divisibilité
+- Si $d$ divise $n$, alors $\mathbb{U}_d \subset \mathbb{U}_n$ (cours).
+- Réciproquement, si $\mathbb{U}_d \subset \mathbb{U}_n$, l’élément $\mathrm{e}^{2\mathrm{i}\pi/d}$ de $\mathbb{U}_d$ appartient à $\mathbb{U}_n$ : $\mathrm{e}^{2\mathrm{i}\pi n/d} = 1$. Donc $\frac{2\pi n}{d}$ est un multiple entier de $2\pi$, c’est-à-dire $\frac{n}{d} \in \mathbb{Z}$ : $d$ divise $n$.
+:::
+
+::: etape b) Les sous-groupes
+- Soit $H$ un sous-groupe de $\mathbb{U}_n$, ayant $d$ éléments. C’est un sous-groupe fini de $\mathbb{C}^*$, donc $H = \mathbb{U}_d$ (question 1), et $\mathbb{U}_d \subset \mathbb{U}_n$ impose que $d$ divise $n$.
+- Réciproquement, si $d$ divise $n$, $\mathbb{U}_d$ est un sous-groupe de $\mathbb{C}^*$ contenu dans $\mathbb{U}_n$, donc un sous-groupe de $\mathbb{U}_n$.
+:::
+
+::: etape c) Le cas $n = 12$
+Les diviseurs de $12$ sont $1$, $2$, $3$, $4$, $6$ et $12$ : $\mathbb{U}_{12}$ a exactement six sous-groupes. D’après a), $\mathbb{U}_d \subset \mathbb{U}_{d'}$ si et seulement si $d$ divise $d'$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les sous-groupes de $\mathbb{U}_n$ sont les $\mathbb{U}_d$, $d$ diviseur positif de $n$, et $\mathbb{U}_d \subset \mathbb{U}_{d'} \iff d \mid d'$. Pour $n = 12$ : $\{1\}$, $\mathbb{U}_2$, $\mathbb{U}_3$, $\mathbb{U}_4$, $\mathbb{U}_6$ et $\mathbb{U}_{12}$.
+:::
+
+## Question 3 : Intersection et réunion
+
+::: methode
+L’intersection est un sous-groupe fini, donc un $\mathbb{U}_d$ : on identifie $d$ par des divisibilités dans les deux sens. Pour la réunion, on prend un élément de $H$ hors de $K$ et un élément de $K$ hors de $H$, et l’on regarde où peut tomber leur produit.
+:::
+
+::: etape a) $\mathbb{U}_m \cap \mathbb{U}_n$
+L’intersection de deux sous-groupes est un sous-groupe ; il est fini, donc égal à $\mathbb{U}_d$, où $d$ est son nombre d’éléments (question 1). Notons $\delta = m \wedge n$.
+- $\mathbb{U}_d \subset \mathbb{U}_m$ et $\mathbb{U}_d \subset \mathbb{U}_n$, donc $d$ divise $m$ et $n$ (question 2), donc $d$ divise $\delta$ (chapitre « Arithmétique dans l’ensemble des entiers relatifs » : les diviseurs communs à $m$ et $n$ sont les diviseurs de $m \wedge n$).
+- $\delta$ divise $m$ et $n$, donc $\mathbb{U}_\delta \subset \mathbb{U}_m \cap \mathbb{U}_n = \mathbb{U}_d$, et $\delta$ divise $d$.
+
+Deux entiers positifs qui se divisent mutuellement sont égaux : $d = \delta$.
+:::
+
+::: etape b) Réunion de deux sous-groupes
+- Si $H \subset K$, alors $H \cup K = K$ est un sous-groupe ; de même si $K \subset H$.
+- Supposons que $H \not\subset K$ et $K \not\subset H$ : il existe $h \in H \setminus K$ et $k \in K \setminus H$. Si l’on avait $hk \in H$, alors $k = h^{-1}(hk) \in H$, ce qui est faux ; si l’on avait $hk \in K$, alors $h = (hk)k^{-1} \in K$, ce qui est faux. Donc $hk \notin H \cup K$ : la réunion n’est pas stable.
+:::
+
+::: etape c) Application
+D’après b), $\mathbb{U}_m \cup \mathbb{U}_n$ est un sous-groupe si et seulement si $\mathbb{U}_m \subset \mathbb{U}_n$ ou $\mathbb{U}_n \subset \mathbb{U}_m$, c’est-à-dire, d’après 2. a), si $m$ divise $n$ ou $n$ divise $m$. Par exemple, $\mathbb{U}_4 \cup \mathbb{U}_6$ n’en est pas un : $\mathrm{i}$ et $\mathrm{e}^{\mathrm{i}\pi/3}$ y sont, mais leur produit $\mathrm{e}^{5\mathrm{i}\pi/6}$ n’est ni dans $\mathbb{U}_4$, ni dans $\mathbb{U}_6$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\mathbb{U}_m \cap \mathbb{U}_n = \mathbb{U}_{m \wedge n}$ ; $H \cup K$ est un sous-groupe si et seulement si l’un contient l’autre ; $\mathbb{U}_m \cup \mathbb{U}_n$ est un sous-groupe si et seulement si $m \mid n$ ou $n \mid m$.
+:::
+
+::: retenir
+Les sous-groupes de $\mathbb{U}_n$ reproduisent exactement la divisibilité des diviseurs de $n$ : l’inclusion correspond à « divise », l’intersection au PGCD.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\mu_g$ permute $G$, donc $g^n P = P$ et $g^n = 1$ ; $G \subset \mathbb{U}_n$ et les cardinaux sont égaux : $G = \mathbb{U}_n$.
+2. $\mathbb{U}_d \subset \mathbb{U}_n \iff d \mid n$ ; sous-groupes de $\mathbb{U}_n$ : les $\mathbb{U}_d$, $d \mid n$. Pour $n = 12$ : $\mathbb{U}_1$, $\mathbb{U}_2$, $\mathbb{U}_3$, $\mathbb{U}_4$, $\mathbb{U}_6$, $\mathbb{U}_{12}$.
+3. $\mathbb{U}_m \cap \mathbb{U}_n = \mathbb{U}_{m \wedge n}$ ; $H \cup K$ sous-groupe $\iff H \subset K$ ou $K \subset H$ ; $\mathbb{U}_m \cup \mathbb{U}_n$ sous-groupe $\iff m \mid n$ ou $n \mid m$.
+
+===
+
+=== Approfondissement - Rigidité des morphismes d’anneaux : de ℤ, ℚ, ℝ et ℂ
+Id: 5667
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $A$ et $B$ désignent des anneaux.
+
+1. Montrer que l’application $n \mapsto n \cdot 1_A$ est l’**unique** morphisme d’anneaux de $\mathbb{Z}$ dans $A$.
+2. Soient $K$ un corps et $f : K \to B$ un morphisme d’anneaux, l’anneau $B$ étant non nul. Montrer que $f$ est injectif.
+3. Soit $f : \mathbb{Q} \to \mathbb{R}$ un morphisme d’anneaux. Montrer que $f(r) = r$ pour tout $r \in \mathbb{Q}$.
+4. Soit $f : \mathbb{R} \to \mathbb{R}$ un morphisme d’anneaux.
+   - a) Montrer que $f(x) \ge 0$ pour tout réel $x \ge 0$, puis que $f$ est croissante.
+   - b) En déduire que $f = \mathrm{Id}_{\mathbb{R}}$ : l’identité est le seul automorphisme de l’anneau $\mathbb{R}$.
+5. Morphismes définis sur $\mathbb{C}$.
+   - a) Déterminer les morphismes d’anneaux $f : \mathbb{C} \to \mathbb{C}$ tels que $f(x) = x$ pour tout réel $x$.
+   - b) Existe-t-il un morphisme d’anneaux de $\mathbb{C}$ dans $\mathbb{R}$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le seul morphisme de $\mathbb{Z}$ dans $A$
+
+::: methode
+Tout entier s’obtient à partir de $1$ par additions et passages à l’opposé ; or un morphisme d’anneaux doit envoyer $1$ sur $1_A$ et respecter l’addition. Il n’a donc aucune liberté.
+:::
+
+::: etape Unicité
+Soit $f : \mathbb{Z} \to A$ un morphisme d’anneaux. C’est en particulier un morphisme de groupes de $(\mathbb{Z}, +)$ dans $(A, +)$ ; il respecte donc les multiples (version additive de $f(x^n) = f(x)^n$) : pour tout $n \in \mathbb{Z}$,
+$$f(n) = f(n \cdot 1) = n \cdot f(1) = n \cdot 1_A$$
+:::
+
+::: etape Existence
+Posons $g(n) = n \cdot 1_A$. Les règles de calcul sur les multiples dans le groupe $(A, +)$ donnent $g(m + n) = g(m) + g(n)$. La règle $(ma)b = m(ab)$ du cours donne
+$$
+\begin{aligned}
+g(m)g(n) &= (m \cdot 1_A)(n \cdot 1_A) \\
+&= m \cdot \big(n \cdot 1_A\big) \\
+&= (mn) \cdot 1_A = g(mn)
+\end{aligned}
+$$
+Enfin, $g(1) = 1_A$.
+:::
+
+::: resultat
+$n \mapsto n \cdot 1_A$ est un morphisme d’anneaux de $\mathbb{Z}$ dans $A$, et c’est le seul.
+:::
+
+## Question 2 : Un morphisme défini sur un corps est injectif
+
+::: methode
+On montre que le noyau est réduit à $\{0\}$ : si un élément non nul avait pour image $0$, son inverse ferait « disparaître » l’image de $1$.
+:::
+
+::: etape Le noyau
+Soit $x \in K$, $x \ne 0$, tel que $f(x) = 0$. Comme $K$ est un corps, $x$ est inversible, et
+$$
+\begin{aligned}
+1_B &= f(1_K) = f\left(xx^{-1}\right) \\
+&= f(x)f\left(x^{-1}\right) = 0
+\end{aligned}
+$$
+Alors $B$ serait l’anneau nul, ce qui est exclu. Donc $\operatorname{Ker} f = \{0\}$.
+:::
+
+::: resultat
+Tout morphisme d’anneaux d’un corps vers un anneau non nul est injectif (critère du noyau pour le morphisme de groupes additifs).
+:::
+
+::: attention Erreur fréquente
+Oublier l’hypothèse « $B$ non nul » : vers l’anneau nul, l’application nulle est un morphisme d’anneaux, et elle n’est pas injective.
+:::
+
+## Question 3 : Les morphismes de $\mathbb{Q}$ dans $\mathbb{R}$
+
+::: methode
+$f$ est déjà connue sur les entiers par la question 1 ; un rationnel $\frac{p}{q}$ s’obtient en multipliant $p$ par l’inverse de $q$, et un morphisme d’anneaux respecte les inverses.
+:::
+
+::: etape Sur les entiers, puis sur les inverses
+La restriction de $f$ à $\mathbb{Z}$ est un morphisme d’anneaux de $\mathbb{Z}$ dans $\mathbb{R}$ : d’après la question 1, $f(n) = n \cdot 1 = n$. Pour $q \in \mathbb{N}^*$, $f(q)f\left(\frac{1}{q}\right) = f(1) = 1$, donc $f\left(\frac{1}{q}\right) = \frac{1}{f(q)} = \frac{1}{q}$.
+:::
+
+::: etape Sur les rationnels
+Pour $r = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$ : $f(r) = f(p)\,f\left(\frac{1}{q}\right) = \frac{p}{q}$.
+:::
+
+::: resultat
+Le seul morphisme d’anneaux de $\mathbb{Q}$ dans $\mathbb{R}$ est l’inclusion $r \mapsto r$.
+:::
+
+## Question 4 : Les morphismes de $\mathbb{R}$ dans $\mathbb{R}$
+
+::: methode
+L’idée surprenante : la multiplication suffit à reconnaître les réels positifs, car ce sont exactement les **carrés**. Un morphisme d’anneaux conserve donc l’ordre ; coincé entre des rationnels qu’il fixe, il ne peut que fixer chaque réel.
+:::
+
+::: etape a) Positivité et croissance
+Si $x \ge 0$, alors $x = \left(\sqrt{x}\right)^2$, donc $f(x) = f\left(\sqrt{x}\right)^2 \ge 0$. Si $x \le y$, alors $y - x \ge 0$, donc
+$$f(y) - f(x) = f(y - x) \ge 0$$
+$f$ est croissante.
+:::
+
+::: etape b) $f$ fixe les rationnels
+La restriction de $f$ à $\mathbb{Q}$ est un morphisme d’anneaux de $\mathbb{Q}$ dans $\mathbb{R}$ : d’après la question 3, $f(r) = r$ pour tout $r \in \mathbb{Q}$.
+:::
+
+::: etape b) Encadrement par des rationnels
+Soit $x$ réel ; supposons par l’absurde $f(x) \ne x$.
+- Si $f(x) \lt x$, la densité de $\mathbb{Q}$ dans $\mathbb{R}$ fournit un rationnel $r$ tel que $f(x) \lt r \lt x$. Par croissance, $r = f(r) \le f(x)$ : contradiction avec $f(x) \lt r$.
+- Si $f(x) \gt x$, on prend un rationnel $r$ tel que $x \lt r \lt f(x)$ : alors $f(x) \le f(r) = r$, contradiction.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Tout morphisme d’anneaux de $\mathbb{R}$ dans $\mathbb{R}$ est l’identité ; en particulier, l’identité est le seul automorphisme de l’anneau $\mathbb{R}$.
+:::
+
+::: attention Erreur fréquente
+Supposer $f$ continue pour conclure : l’énoncé ne le dit pas ; c’est la croissance, déduite de $f(x) = f(\sqrt{x})^2 \ge 0$, qui remplace la continuité.
+:::
+
+::: remarque
+On n’a supposé ni continuité ni monotonie : la seule structure d’anneau les impose. Pour le groupe $(\mathbb{R}, +)$, en revanche, il y a beaucoup d’automorphismes, par exemple les $x \mapsto cx$ avec $c \ne 0$.
+:::
+
+## Question 5 : Morphismes définis sur $\mathbb{C}$
+
+::: methode
+Tout complexe s’écrit $a + \mathrm{i}b$ avec $a$, $b$ réels : un morphisme qui fixe les réels est entièrement déterminé par l’image de $\mathrm{i}$, qui doit vérifier la même équation que $\mathrm{i}$, à savoir $z^2 = -1$.
+:::
+
+::: etape a) L’image de $\mathrm{i}$
+$f(\mathrm{i})^2 = f\left(\mathrm{i}^2\right) = f(-1) = -1$, donc $f(\mathrm{i}) \in \{\mathrm{i}, -\mathrm{i}\}$. Pour $a$, $b$ réels :
+$$
+\begin{aligned}
+f(a + \mathrm{i}b) &= f(a) + f(\mathrm{i})f(b) \\
+&= a + b\,f(\mathrm{i})
+\end{aligned}
+$$
+Si $f(\mathrm{i}) = \mathrm{i}$, alors $f = \mathrm{Id}_{\mathbb{C}}$ ; si $f(\mathrm{i}) = -\mathrm{i}$, alors $f$ est la conjugaison. Ces deux applications sont bien des morphismes d’anneaux (cours).
+:::
+
+::: etape b) Vers $\mathbb{R}$
+Si $f : \mathbb{C} \to \mathbb{R}$ était un morphisme d’anneaux, le réel $f(\mathrm{i})$ vérifierait $f(\mathrm{i})^2 = f(-1) = -1$ : impossible, un carré réel est positif.
+:::
+
+::: resultat
+Les morphismes d’anneaux de $\mathbb{C}$ dans $\mathbb{C}$ qui fixent les réels sont exactement l’identité et la conjugaison. Il n’existe aucun morphisme d’anneaux de $\mathbb{C}$ dans $\mathbb{R}$.
+:::
+
+::: retenir
+Un morphisme d’anneaux transporte les équations polynomiales : si $x^2 = -1$, alors $f(x)^2 = -1$. C’est l’outil de base pour prouver qu’un morphisme ne peut pas exister.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(n) = n \cdot f(1) = n \cdot 1_A$ : un seul morphisme, $n \mapsto n \cdot 1_A$.
+2. $f(x) = 0$ avec $x \ne 0$ donnerait $1_B = f(x)f(x^{-1}) = 0$ ; donc $\operatorname{Ker} f = \{0\}$.
+3. $f(n) = n$, $f(1/q) = 1/q$, donc $f(p/q) = p/q$.
+4. $f(x) = f(\sqrt{x})^2 \ge 0$ pour $x \ge 0$ : $f$ croissante ; elle fixe $\mathbb{Q}$, dense, donc $f = \mathrm{Id}_{\mathbb{R}}$.
+5. a) $f(\mathrm{i}) = \pm\mathrm{i}$ : l’identité et la conjugaison. b) Aucun : $f(\mathrm{i})^2 = -1$ est impossible dans $\mathbb{R}$.
+
+===
+
+=== Type concours - Sous-groupes de (ℝ, +) : monogènes ou denses
+Id: 5668
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $H$ un sous-groupe de $(\mathbb{R}, +)$, non réduit à $\{0\}$. On pose $H_+ = H \cap \left]0\,;+\infty\right[$.
+
+1. Montrer que $H_+$ n’est pas vide, et qu’il possède une borne inférieure $\alpha \ge 0$.
+2. On suppose $\alpha \gt 0$.
+   - a) Montrer que $\alpha \in H$. On pourra raisonner par l’absurde et trouver deux éléments de $H$ dans $\left]\alpha\,;2\alpha\right[$.
+   - b) En déduire que $H = \alpha\mathbb{Z} = \{k\alpha \mid k \in \mathbb{Z}\}$. On pourra utiliser la partie entière de $\frac{x}{\alpha}$.
+3. On suppose $\alpha = 0$. Montrer que $H$ est **dense** dans $\mathbb{R}$ : tout intervalle $\left]a\,;b\right[$, avec $a \lt b$, contient un élément de $H$.
+4. Applications.
+   - a) Déterminer tous les sous-groupes de $(\mathbb{Z}, +)$.
+   - b) Montrer que $\mathbb{Z} + \sqrt{2}\,\mathbb{Z} = \left\{p + q\sqrt{2} \mid p, q \in \mathbb{Z}\right\}$ est un sous-groupe dense de $\mathbb{R}$.
+   - c) On admet que $\pi$ est irrationnel. Montrer que $\Gamma = \left\{\mathrm{e}^{\mathrm{i}n} \mid n \in \mathbb{Z}\right\}$ est un sous-groupe de $\mathbb{U}$, et qu’il est dense dans $\mathbb{U}$ : pour tout réel $t$ et tout $\varepsilon \gt 0$, il existe un entier $n$ tel que $\left|\mathrm{e}^{\mathrm{i}n} - \mathrm{e}^{\mathrm{i}t}\right| \lt \varepsilon$. On établira d’abord l’inégalité $\left|\mathrm{e}^{\mathrm{i}u} - \mathrm{e}^{\mathrm{i}v}\right| \le |u - v|$ pour tous réels $u$, $v$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Existence de $\alpha$
+
+::: methode
+Un sous-groupe contient l’opposé de chacun de ses éléments : un élément non nul fournit donc un élément strictement positif. La borne inférieure vient de la propriété fondamentale de $\mathbb{R}$.
+:::
+
+::: etape $H_+$ est non vide et minoré
+Il existe $h \in H$, $h \ne 0$ ; comme $-h \in H$, l’un des deux réels $h$, $-h$ est un élément strictement positif de $H$. Donc $H_+ \ne \varnothing$. De plus, $H_+$ est minoré par $0$.
+:::
+
+::: resultat
+$H_+$ est une partie non vide et minorée de $\mathbb{R}$ : elle possède une borne inférieure $\alpha$, et $\alpha \ge 0$ car $0$ est un minorant.
+:::
+
+## Question 2 : Le cas $\alpha \gt 0$
+
+::: methode
+On utilise la caractérisation de la borne inférieure : il y a des éléments de $H_+$ aussi proches de $\alpha$ qu’on veut. Leur différence est un élément de $H$, strictement positif et trop petit : contradiction. Ensuite, la partie entière joue le rôle de la division euclidienne.
+:::
+
+::: etape a) Deux éléments de $H$ entre $\alpha$ et $2\alpha$
+Supposons $\alpha \notin H$. Comme $\alpha \lt 2\alpha$, il existe $h_1 \in H_+$ tel que $\alpha \le h_1 \lt 2\alpha$, et même $\alpha \lt h_1$ puisque $\alpha \notin H$. De même, comme $\alpha \lt h_1$, il existe $h_2 \in H_+$ tel que $\alpha \lt h_2 \lt h_1$.
+:::
+
+::: etape a) Contradiction
+$h_1 - h_2 \in H$, car $H$ est un sous-groupe, et
+$$
+\begin{aligned}
+0 \lt h_1 - h_2 &\lt h_1 - \alpha \\
+&\lt 2\alpha - \alpha = \alpha
+\end{aligned}
+$$
+Donc $h_1 - h_2$ est un élément de $H_+$ strictement inférieur à sa borne inférieure : c’est impossible. Ainsi $\alpha \in H$ ; c’est le plus petit élément de $H_+$.
+:::
+
+::: etape b) $\alpha\mathbb{Z} \subset H$
+$\alpha \in H$ et $H$ est un sous-groupe : il contient tous les multiples $k\alpha$, $k \in \mathbb{Z}$.
+:::
+
+::: etape b) $H \subset \alpha\mathbb{Z}$
+Soit $x \in H$, et $k = \left\lfloor \frac{x}{\alpha} \right\rfloor$. Alors $k \le \frac{x}{\alpha} \lt k + 1$, donc $0 \le x - k\alpha \lt \alpha$. Or $x - k\alpha \in H$. S’il était strictement positif, ce serait un élément de $H_+$ strictement inférieur à $\alpha$ : impossible. Donc $x = k\alpha$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Si $\alpha \gt 0$, alors $\alpha = \min H_+$ et $H = \alpha\mathbb{Z}$ : les éléments de $H$ sont régulièrement espacés.
+:::
+
+::: attention Erreur fréquente
+Affirmer directement que la borne inférieure $\alpha$ appartient à $H$ : une borne inférieure n’est pas toujours atteinte ; c’est l’hypothèse $\alpha \gt 0$ et la structure de groupe qui le garantissent.
+:::
+
+## Question 3 : Le cas $\alpha = 0$
+
+::: methode
+$H$ contient des éléments $h \gt 0$ aussi petits qu’on veut. Les multiples de $h$ avancent par pas de longueur $h$ : si le pas est plus court que l’intervalle $\left]a\,;b\right[$, l’un d’eux tombe forcément dedans.
+:::
+
+::: etape Un petit élément
+Comme $\inf H_+ = 0 \lt b - a$, il existe $h \in H_+$ tel que $0 \lt h \lt b - a$.
+:::
+
+::: etape Un multiple dans l’intervalle
+Posons $k = \left\lfloor \frac{a}{h} \right\rfloor + 1$. Alors $k - 1 \le \frac{a}{h} \lt k$, donc
+$$a \lt kh \le a + h \lt a + (b - a) = b$$
+Et $kh \in H$, comme multiple d’un élément du sous-groupe $H$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Si $\alpha = 0$, tout intervalle $\left]a\,;b\right[$ non vide contient un élément de $H$ : $H$ est dense dans $\mathbb{R}$.
+:::
+
+::: retenir
+Un sous-groupe de $(\mathbb{R}, +)$ est soit de la forme $\alpha\mathbb{Z}$ (on dit **monogène**), soit dense dans $\mathbb{R}$ : il n’y a pas d’intermédiaire.
+:::
+
+## Question 4 : Applications
+
+::: methode
+Pour prouver qu’un sous-groupe est dense, on montre qu’il n’est **pas** de la forme $\alpha\mathbb{Z}$ : sinon, deux de ses éléments seraient des multiples entiers de $\alpha$, et leur quotient serait rationnel.
+:::
+
+::: etape a) Les sous-groupes de $\mathbb{Z}$
+Soit $H$ un sous-groupe de $(\mathbb{Z}, +)$ ; c’est aussi un sous-groupe de $(\mathbb{R}, +)$. Si $H = \{0\}$, alors $H = 0\mathbb{Z}$. Sinon, $H_+$ est formé d’entiers supérieurs ou égaux à $1$, donc $\alpha \ge 1 \gt 0$ : d’après la question 2, $H = \alpha\mathbb{Z}$ avec $\alpha = \min H_+ \in \mathbb{N}^*$. Réciproquement, chaque $n\mathbb{Z}$ est un sous-groupe de $\mathbb{Z}$ (cours).
+:::
+
+::: etape b) $\mathbb{Z} + \sqrt{2}\,\mathbb{Z}$
+Il contient $0$, et
+$$
+\begin{aligned}
+&(p + q\sqrt{2}) - (p' + q'\sqrt{2}) \\
+&= (p - p') + (q - q')\sqrt{2}
+\end{aligned}
+$$
+c’est un sous-groupe de $\mathbb{R}$, non réduit à $\{0\}$. S’il était égal à $\alpha\mathbb{Z}$ avec $\alpha \gt 0$, on aurait $1 = k\alpha$ et $\sqrt{2} = \ell\alpha$ avec $k$, $\ell$ entiers, $k \ne 0$, donc $\sqrt{2} = \frac{\ell}{k} \in \mathbb{Q}$ : c’est faux. Donc $\alpha = 0$, et il est dense.
+:::
+
+::: etape c) L’inégalité de la corde
+Par la technique de l’angle moitié, pour $\theta$ réel, $\mathrm{e}^{\mathrm{i}\theta} - 1 = 2\mathrm{i}\sin\frac{\theta}{2}\,\mathrm{e}^{\mathrm{i}\theta/2}$, donc $\left|\mathrm{e}^{\mathrm{i}\theta} - 1\right| = 2\left|\sin\frac{\theta}{2}\right| \le |\theta|$, car $|\sin x| \le |x|$. Avec $\theta = u - v$ :
+$$\left|\mathrm{e}^{\mathrm{i}u} - \mathrm{e}^{\mathrm{i}v}\right| = \left|\mathrm{e}^{\mathrm{i}(u - v)} - 1\right| \le |u - v|$$
+:::
+
+::: etape c) $\Gamma$ est un sous-groupe de $\mathbb{U}$
+$\Gamma$ est l’image du sous-groupe $\mathbb{Z}$ de $\mathbb{R}$ par le morphisme $t \mapsto \mathrm{e}^{\mathrm{i}t}$ : c’est un sous-groupe de $\mathbb{U}$. C’est aussi l’image de $K = \mathbb{Z} + 2\pi\mathbb{Z}$, car $\mathrm{e}^{\mathrm{i}(n + 2\pi m)} = \mathrm{e}^{\mathrm{i}n}$.
+:::
+
+::: etape c) Densité
+$K$ est un sous-groupe de $\mathbb{R}$ (même calcul qu’en b). S’il était égal à $\alpha\mathbb{Z}$, on aurait $1 = k\alpha$ et $2\pi = \ell\alpha$, d’où $\pi = \frac{\ell}{2k} \in \mathbb{Q}$ : c’est exclu. Donc $K$ est dense. Soient $t$ réel et $\varepsilon \gt 0$ : il existe $n + 2\pi m \in K$ dans $\left]t - \varepsilon\,;t + \varepsilon\right[$, et
+$$
+\begin{aligned}
+\left|\mathrm{e}^{\mathrm{i}n} - \mathrm{e}^{\mathrm{i}t}\right| &= \left|\mathrm{e}^{\mathrm{i}(n + 2\pi m)} - \mathrm{e}^{\mathrm{i}t}\right| \\
+&\le |n + 2\pi m - t| \lt \varepsilon
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+- a) Les sous-groupes de $(\mathbb{Z}, +)$ sont les $n\mathbb{Z}$, $n \in \mathbb{N}$.
+- b) $\mathbb{Z} + \sqrt{2}\,\mathbb{Z}$ est un sous-groupe dense de $\mathbb{R}$.
+- c) $\Gamma = \left\{\mathrm{e}^{\mathrm{i}n}\right\}$ est un sous-groupe dense de $\mathbb{U}$ : les points $\mathrm{e}^{\mathrm{i}n}$ ne reviennent jamais en $1$ (sinon $\pi$ serait rationnel), et passent aussi près qu’on veut de n’importe quel point du cercle.
+:::
+
+::: attention Erreur fréquente
+Pour la densité de $\mathbb{Z} + \sqrt{2}\,\mathbb{Z}$, chercher directement un élément dans chaque intervalle : il suffit de montrer que le sous-groupe n’est pas de la forme $\alpha\mathbb{Z}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|h| \in H_+$ pour $h \in H \setminus \{0\}$ ; $H_+$ est minoré par $0$.
+2. Si $\alpha \notin H$, deux éléments de $H$ dans $\left]\alpha\,;2\alpha\right[$ ont une différence dans $\left]0\,;\alpha\right[$ : absurde. Puis $H = \alpha\mathbb{Z}$.
+3. Un $h \in H$ avec $0 \lt h \lt b - a$ a un multiple dans $\left]a\,;b\right[$.
+4. a) Les $n\mathbb{Z}$, $n \in \mathbb{N}$. b) Sinon $\sqrt{2} \in \mathbb{Q}$. c) $\Gamma$ est l’image de $\mathbb{Z} + 2\pi\mathbb{Z}$, dense car $\pi \notin \mathbb{Q}$, et $\left|\mathrm{e}^{\mathrm{i}u} - \mathrm{e}^{\mathrm{i}v}\right| \le |u - v|$.
+
+===
+
+=== Type concours - L’anneau ℤ[√2] : inversibles et équation de Pell-Fermat
+Id: 5669
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On note $\mathbb{Z}[\sqrt{2}] = \left\{a + b\sqrt{2} \mid a, b \in \mathbb{Z}\right\}$.
+
+1. Structure de $\mathbb{Z}[\sqrt{2}]$.
+   - a) Montrer que $\mathbb{Z}[\sqrt{2}]$ est un sous-anneau de $\mathbb{R}$, et que tout élément s’écrit de **manière unique** $a + b\sqrt{2}$, avec $a$, $b$ entiers.
+   - b) Pour $z = a + b\sqrt{2}$, on pose $\tilde{z} = a - b\sqrt{2}$, le **conjugué** de $z$. Montrer que $\sigma : z \mapsto \tilde{z}$ est un automorphisme de l’anneau $\mathbb{Z}[\sqrt{2}]$.
+   - c) On pose $N(z) = z\tilde{z} = a^2 - 2b^2$, la **norme** de $z$. Montrer que $N(zz') = N(z)N(z')$.
+2. Montrer que $z$ est inversible dans $\mathbb{Z}[\sqrt{2}]$ si et seulement si $N(z) = \pm 1$.
+3. On pose $\omega = 1 + \sqrt{2}$. Montrer que $\omega$ est inversible, et que les éléments $\pm\omega^n$, $n \in \mathbb{Z}$, sont des inversibles deux à deux distincts. Comparer avec le groupe $\mathbb{Z}[\mathrm{i}]^\times$ du cours.
+4. Réciproquement, soit $u$ un élément inversible de $\mathbb{Z}[\sqrt{2}]$.
+   - a) On suppose $u \gt 1$, et l’on écrit $u = a + b\sqrt{2}$. Montrer que $|\tilde{u}| \lt 1$, puis que $a \ge 1$ et $b \ge 1$. En déduire que $u \ge \omega$.
+   - b) On suppose $u \gt 0$. Montrer qu’il existe un unique entier relatif $n$ tel que $\omega^n \le u \lt \omega^{n+1}$, puis que $u = \omega^n$.
+   - c) Conclure : $\mathbb{Z}[\sqrt{2}]^\times = \{\pm\omega^n \mid n \in \mathbb{Z}\}$, et ce groupe est isomorphe au groupe produit $\{-1, 1\} \times \mathbb{Z}$, où $\{-1, 1\}$ est muni de la multiplication et $\mathbb{Z}$ de l’addition.
+5. Équation de Pell-Fermat : on cherche les couples $(x, y)$ d’entiers naturels tels que $x^2 - 2y^2 = 1$.
+   - a) Montrer que $E = \left\{z \in \mathbb{Z}[\sqrt{2}] \mid N(z) = 1\right\}$ est un sous-groupe de $\mathbb{Z}[\sqrt{2}]^\times$.
+   - b) Montrer que les solutions sont les couples $(x_k, y_k)$ définis par $x_k + y_k\sqrt{2} = \left(3 + 2\sqrt{2}\right)^k$, $k \in \mathbb{N}$, et donner les quatre premières.
+
+La figure représente, pour $x \ge 0$ et $y \ge 0$, les courbes d’équations $x^2 - 2y^2 = 1$ et $x^2 - 2y^2 = -1$, sur lesquelles on pourra placer les points $(a, b)$ rencontrés dans les questions 2 à 5.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Sous-anneau, conjugaison, norme
+
+::: methode
+Pour le sous-anneau, on calcule différence et produit sous la forme $a + b\sqrt{2}$. L’unicité de cette écriture repose sur l’irrationalité de $\sqrt{2}$ ; elle garantit que le conjugué est bien défini. La norme est alors multiplicative, car elle est le produit de deux applications multiplicatives.
+:::
+
+::: etape a) Sous-anneau
+$1 = 1 + 0\sqrt{2} \in \mathbb{Z}[\sqrt{2}]$ et, pour $a$, $b$, $c$, $d$ entiers :
+$$
+\begin{aligned}
+&(a + b\sqrt{2}) - (c + d\sqrt{2}) \\
+&= (a - c) + (b - d)\sqrt{2}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&(a + b\sqrt{2})(c + d\sqrt{2}) \\
+&= (ac + 2bd) + (ad + bc)\sqrt{2}
+\end{aligned}
+$$
+:::
+
+::: etape a) Unicité de l’écriture
+Si $a + b\sqrt{2} = a' + b'\sqrt{2}$ avec $b \ne b'$, alors $\sqrt{2} = \frac{a - a'}{b' - b} \in \mathbb{Q}$, ce qui est faux. Donc $b = b'$, puis $a = a'$.
+:::
+
+::: etape b) La conjugaison est un automorphisme
+$\sigma$ est bien définie par unicité de l’écriture. Soient $z = a + b\sqrt{2}$ et $z' = c + d\sqrt{2}$. On a $\sigma(1) = 1$ et $\sigma(z + z') = \sigma(z) + \sigma(z')$. Pour le produit, d’après a), $\sigma(zz')$ vaut $(ac + 2bd) - (ad + bc)\sqrt{2}$ ; en développant,
+$$
+\begin{aligned}
+&\sigma(z)\sigma(z') = (a - b\sqrt{2})(c - d\sqrt{2}) \\
+&= (ac + 2bd) - (ad + bc)\sqrt{2}
+\end{aligned}
+$$
+On obtient bien $\sigma(zz') = \sigma(z)\sigma(z')$.
+Enfin, $\sigma \circ \sigma = \mathrm{Id}$ : $\sigma$ est bijective.
+:::
+
+::: etape c) La norme est multiplicative
+Comme $\mathbb{R}$ est commutatif :
+$$
+\begin{aligned}
+N(zz') &= zz'\,\sigma(z)\sigma(z') \\
+&= \big(z\sigma(z)\big)\big(z'\sigma(z')\big) \\
+&= N(z)N(z')
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathbb{Z}[\sqrt{2}]$ est un sous-anneau de $\mathbb{R}$, l’écriture $a + b\sqrt{2}$ est unique, $\sigma$ est un automorphisme d’anneau, et $N(zz') = N(z)N(z')$, avec $N(z) = a^2 - 2b^2 \in \mathbb{Z}$.
+:::
+
+## Question 2 : Les inversibles sont les éléments de norme $\pm 1$
+
+::: methode
+La norme transforme un produit en produit d’**entiers** : l’égalité $zw = 1$ devient $N(z)N(w) = 1$ dans $\mathbb{Z}$, où l’on sait conclure.
+:::
+
+::: etape Condition nécessaire
+Si $zw = 1$ avec $w \in \mathbb{Z}[\sqrt{2}]$, alors $N(z)N(w) = N(1) = 1$ avec $N(z)$, $N(w)$ entiers, donc $N(z) \in \mathbb{Z}^\times = \{-1, 1\}$.
+:::
+
+::: etape Condition suffisante
+Si $N(z) = \varepsilon$ avec $\varepsilon = \pm 1$, alors $z \times \varepsilon\tilde{z} = \varepsilon N(z) = \varepsilon^2 = 1$, et $\varepsilon\tilde{z} \in \mathbb{Z}[\sqrt{2}]$.
+:::
+
+::: resultat
+$z$ est inversible dans $\mathbb{Z}[\sqrt{2}]$ si et seulement si $N(z) = \pm 1$, et alors $z^{-1} = N(z)\,\tilde{z}$.
+:::
+
+::: attention Erreur fréquente
+Croire que $z$ est inversible dès que $N(z) \ne 0$ : l’inverse $\frac{\tilde{z}}{N(z)}$ doit être dans $\mathbb{Z}[\sqrt{2}]$, ce qui impose $N(z) = \pm 1$.
+:::
+
+## Question 3 : Une infinité d’inversibles
+
+::: methode
+L’ensemble des inversibles est un groupe : toutes les puissances d’un inversible, positives et négatives, sont inversibles. Il reste à voir qu’elles sont distinctes, ce que donne $\omega \gt 1$.
+:::
+
+::: etape $\omega$ est inversible
+$N(\omega) = 1 - 2 = -1$, donc $\omega$ est inversible, d’inverse $-\tilde{\omega} = \sqrt{2} - 1$. Comme $\mathbb{Z}[\sqrt{2}]^\times$ est un groupe contenant $\omega$ et $-1$, il contient tous les $\pm\omega^n$, $n \in \mathbb{Z}$.
+:::
+
+::: etape Ils sont distincts
+$\omega \gt 1$, donc $n \mapsto \omega^n$ est strictement croissante sur $\mathbb{Z}$, à valeurs strictement positives : les $\omega^n$ sont deux à deux distincts, les $-\omega^n$ aussi, et un $\omega^n$ (positif) ne peut pas égaler un $-\omega^m$ (négatif).
+:::
+
+::: resultat
+$\mathbb{Z}[\sqrt{2}]^\times$ est infini : il contient les $\pm\omega^n$, $n \in \mathbb{Z}$. C’est très différent de $\mathbb{Z}[\mathrm{i}]^\times = \{1, -1, \mathrm{i}, -\mathrm{i}\}$, qui n’a que quatre éléments : dans $\mathbb{Z}[\mathrm{i}]$, la norme $a^2 + b^2$ ne vaut $1$ qu’en quatre points, alors que $a^2 - 2b^2 = \pm 1$ a une infinité de solutions.
+:::
+
+## Question 4 : Tous les inversibles sont des $\pm\omega^n$
+
+::: methode
+Un inversible $u \gt 1$ a un conjugué de valeur absolue $\frac{1}{u} \lt 1$ : les deux nombres $a = \frac{u + \tilde{u}}{2}$ et $b\sqrt{2} = \frac{u - \tilde{u}}{2}$ sont alors positifs, ce qui force $u \ge 1 + \sqrt{2}$. On en déduit qu’**aucun** inversible ne se glisse strictement entre $1$ et $\omega$, puis on « ramène » tout inversible positif dans $[1\,;\omega[$ en divisant par une puissance de $\omega$.
+:::
+
+::: etape a) Le conjugué est petit
+$N(u) = u\tilde{u} = \pm 1$ et $u \gt 1$, donc $|\tilde{u}| = \frac{1}{u} \lt 1$, c’est-à-dire $-1 \lt \tilde{u} \lt 1$.
+:::
+
+::: etape a) Les coordonnées sont positives
+$u + \tilde{u} = 2a$ et $u - \tilde{u} = 2b\sqrt{2}$. Comme $u \gt 1$ et $\tilde{u} \gt -1$, on a $2a \gt 0$ ; comme $u \gt 1 \gt \tilde{u}$, on a $2b\sqrt{2} \gt 0$. Les entiers $a$ et $b$ sont strictement positifs : $a \ge 1$ et $b \ge 1$, donc $u = a + b\sqrt{2} \ge 1 + \sqrt{2} = \omega$.
+:::
+
+::: etape b) Encadrement entre deux puissances de $\omega$
+Comme $\omega \gt 1$, $\ln \omega \gt 0$, et
+$$
+\begin{aligned}
+&\omega^n \le u \lt \omega^{n+1} \\
+&\iff n \ln \omega \le \ln u \lt (n + 1)\ln \omega \\
+&\iff n \le \frac{\ln u}{\ln \omega} \lt n + 1
+\end{aligned}
+$$
+L’unique entier qui convient est donc $n = \left\lfloor \frac{\ln u}{\ln \omega} \right\rfloor$.
+:::
+
+::: etape b) Conclusion
+$v = u\,\omega^{-n}$ est inversible (produit d’inversibles) et vérifie $1 \le v \lt \omega$. Si l’on avait $v \gt 1$, la question a) donnerait $v \ge \omega$ : c’est exclu. Donc $v = 1$, et $u = \omega^n$.
+:::
+
+::: etape c) Le groupe des inversibles
+Un inversible $u$ n’est pas nul. Si $u \gt 0$, alors $u = \omega^n$ ; si $u \lt 0$, alors $-u$ est un inversible strictement positif, donc $u = -\omega^n$. Avec la question 3 : $\mathbb{Z}[\sqrt{2}]^\times = \{\pm\omega^n \mid n \in \mathbb{Z}\}$. L’application $\Psi : (\varepsilon, n) \mapsto \varepsilon\omega^n$ vérifie
+$$
+\begin{aligned}
+\Psi\big((\varepsilon, n)(\varepsilon', n')\big) &= \varepsilon\varepsilon'\omega^{n + n'} \\
+&= \Psi(\varepsilon, n)\,\Psi(\varepsilon', n')
+\end{aligned}
+$$
+elle est surjective d’après ce qui précède, et injective d’après la question 3.
+:::
+
+::: resultat
+$\mathbb{Z}[\sqrt{2}]^\times = \{\pm(1 + \sqrt{2})^n \mid n \in \mathbb{Z}\}$, et $\Psi$ est un isomorphisme du groupe produit $\{-1, 1\} \times \mathbb{Z}$ sur $\mathbb{Z}[\sqrt{2}]^\times$.
+:::
+
+## Question 5 : L’équation de Pell-Fermat
+
+::: methode
+Les solutions de $x^2 - 2y^2 = 1$ sont les éléments $x + y\sqrt{2}$ de norme $1$ : la structure du groupe des inversibles, obtenue à la question 4, donne toutes les solutions d’un coup.
+:::
+
+::: etape a) $E$ est un noyau
+D’après les questions 1 et 2, la norme est un morphisme du groupe $\left(\mathbb{Z}[\sqrt{2}]^\times, \times\right)$ dans $(\{-1, 1\}, \times)$. Son noyau est exactement $E$ : c’est un sous-groupe de $\mathbb{Z}[\sqrt{2}]^\times$.
+:::
+
+::: etape b) Traduction
+Soit $(x, y) \in \mathbb{N}^2$ une solution, et $z = x + y\sqrt{2}$. Alors $N(z) = 1$, donc $z$ est inversible ; de plus $x^2 = 1 + 2y^2 \ge 1$, donc $x \ge 1$, et $z \ge 1 \gt 0$. D’après la question 4, $z = \omega^n$, avec $n \ge 0$ puisque $\omega^n \lt 1$ pour $n \lt 0$.
+:::
+
+::: etape b) La parité de $n$
+$N(\omega^n) = N(\omega)^n = (-1)^n$ doit valoir $1$ : $n$ est pair, $n = 2k$. Or $\omega^2 = 1 + 2\sqrt{2} + 2 = 3 + 2\sqrt{2}$, donc $z = \left(3 + 2\sqrt{2}\right)^k$.
+:::
+
+::: etape b) Réciproque et premières solutions
+Pour $k \in \mathbb{N}$, la formule du binôme montre que $\left(3 + 2\sqrt{2}\right)^k = x_k + y_k\sqrt{2}$ avec $x_k$, $y_k$ entiers naturels ; et, comme $N\left(3 + 2\sqrt{2}\right) = 9 - 8 = 1$, la multiplicativité de $N$ donne $x_k^2 - 2y_k^2 = 1^k = 1$. En multipliant par $3 + 2\sqrt{2}$ :
+$$
+\begin{aligned}
+x_{k+1} &= 3x_k + 4y_k \\
+y_{k+1} &= 2x_k + 3y_k
+\end{aligned}
+$$
+d’où, à partir de $(x_0, y_0) = (1, 0)$ : $(3, 2)$, $(17, 12)$, $(99, 70)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les solutions dans $\mathbb{N}^2$ de $x^2 - 2y^2 = 1$ sont les $(x_k, y_k)$, $k \in \mathbb{N}$, définis par $x_k + y_k\sqrt{2} = \left(3 + 2\sqrt{2}\right)^k$. Les quatre premières sont $(1, 0)$, $(3, 2)$, $(17, 12)$ et $(99, 70)$ : par exemple, $99^2 - 2 \times 70^2 = 9\,801 - 9\,800 = 1$.
+:::
+
+::: attention Erreur fréquente
+Prendre toutes les puissances $\omega^n$ : celles d’exposant impair ont une norme égale à $-1$ et donnent l’équation $x^2 - 2y^2 = -1$ ; seules les puissances paires conviennent.
+:::
+
+::: retenir
+Une équation diophantienne peut cacher un groupe : ici, les solutions de $x^2 - 2y^2 = 1$ forment le noyau de la norme, et la structure de ce groupe ($\{\omega^{2k}\}$, au signe près) donne toutes les solutions.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Différence et produit restent de la forme $a + b\sqrt{2}$ ; $\sigma$ est un automorphisme ; $N(zz') = N(z)N(z')$.
+2. Inversible $\iff N(z) = \pm 1$, et $z^{-1} = N(z)\tilde{z}$.
+3. $N(\omega) = -1$ ; les $\pm\omega^n$ sont des inversibles distincts : $\mathbb{Z}[\sqrt{2}]^\times$ est infini, contrairement à $\mathbb{Z}[\mathrm{i}]^\times = \mathbb{U}_4$.
+4. Aucun inversible dans $\left]1\,;\omega\right[$ ; $\mathbb{Z}[\sqrt{2}]^\times = \{\pm\omega^n\} \simeq \{-1, 1\} \times \mathbb{Z}$.
+5. Solutions : $x_k + y_k\sqrt{2} = (3 + 2\sqrt{2})^k$ ; $(1, 0)$, $(3, 2)$, $(17, 12)$, $(99, 70)$.

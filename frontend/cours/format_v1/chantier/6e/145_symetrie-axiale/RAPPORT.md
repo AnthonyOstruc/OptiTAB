@@ -1,17 +1,30 @@
-# Symétrie axiale — prêt
+# Notion 145 — Symétrie axiale (6e) — refonte du 2026-11-16
 
-Cours et fiche réécrits au format du pilote ; 21 exercices complets, 63 questions. Les 21 IDs existants sont conservés et leurs blocs remplacés pédagogiquement ; les types Découverte / Entraînement / Problème sont conservés. Aucun exercice supprimé ni ajouté. 
+Fait directement par le coordinateur (consigne du 11/11 : plus d'agents), règles de FILE_6E.md / FILE_5E.md.
 
-Figures : 18 PNG TikZ uniques, tous inspectés ; 23 positions refaites, 0 ajoutées, 22 anciennes positions retirées, aucune ancienne image conservée. Les doublons exacts partagent un même PNG. Aucune tolérance de chevauchement.
+## Programme (BO n° 16 du 17/04/2025)
+6e : définition du symétrique d'un point par rapport à une droite ; propriétés de la symétrie axiale pour construire ;
+supports papier quadrillé, pointé et uni ; automatisme : reconnaître les axes de symétrie d'une figure.
+Le mot « parallélogramme » (5e) n'apparaît que comme vocabulaire annoncé, jamais comme notion utilisée.
 
-Contrôles : vérificateur de notion local à zéro problème ; navigateur téléphone 390 px et ordinateur 1280 px, 130 vues distinctes, zéro anomalie. 27 assertions mathématiques ; empreintes SHA-256 des exports intactes. Cours entier, fiche et exercices 1, 4, 7 (énoncé et étapes) inspectés en téléphone. Voir VALIDATION_FINALE.json, navigateur.json et captures/.
+## Contenu
+- Cours (≈ 14 300 car., 7 figures) : figures symétriques ; symétrique d'un point (médiatrice) ; constructions sur
+  quadrillage (axe vertical, horizontal, diagonal, raccourci de l'échange des coordonnées), à l'équerre et au compas,
+  au compas seul (justification par la médiatrice) ; propriétés de conservation, images des figures usuelles, points
+  de l'axe ; compléter une figure ; axes de symétrie des figures usuelles (tableau), lettres, bissectrice.
+- Fiche : définition, constructions, propriétés, tableau des axes, pièges ; 3 figures.
+- 10 exercices (Id gardés, tous réécrits) : 3524, 3530, 3543 (Découverte) ; 3527, 3533, 3525, 3536 (Entraînement) ;
+  3539, 3540 (Problème) ; 3538 (Synthèse : le billard). 11 retirés (doublons) : voir exercices_retires.txt.
+- 20 figures d'exercices + 7 de cours, neuves (énoncés sans réponse, corrigés en vert), aucun texte sur un trait.
 
-Adaptations locales uniquement : fermeture Chrome bornée sous Windows ; audit des erreurs MathJax SVG ; bandeau de navigation masqué pendant les captures. Les outils partagés et les sources exportées ne sont pas modifiés.
+## Contrôles
+- verif_145.py : 103 contrôles, 0 échec (symétries recalculées, axes testés sur chaque figure, longueurs, aires).
+- controle_pedagogie.py : conforme (84 étapes, 15 attention, 11 retenir, 11 figures dans les corrigés, corrigé moyen 3 252 car.).
+- verifier_notion.py --navigateur : OK ; controle_apercu.mjs : 76 vues, aucun problème ; captures téléphone relues.
+- Import du 16/11 09 h 36 ; retrait des 11 Id (sauvegarde retirer_exercices_145_20261116-093647.json) ; export de contrôle : 10 exercices en base.
 
-La couverture détaillée et les IDs figurent dans COUVERTURE.md. Aucun accès en base, aucun import, aucune commande git.
+## Reprise des schémas — 17/11 9 h 57
+Reprise des schémas question par question : le schéma des axes de l'exercice 3543 est remonté de la question 5 à la question 1 (il répond aux questions 1 à 5). Les autres questions visuelles avaient déjà leur schéma. Contrôles : pédagogie conforme, notion OK, aperçu OK, verif 103/103. Mis en ligne (sauvegarde avant_import_20261117-095613.json).
 
-Corrections particulières : Labels sortis des quadrillages ; axes obliques et mesures conservées ; grands cercles ramenés à une largeur lisible.
-
-Relecture finale : axe raccourci au-dessus de la légende du triangle ; noms du carré dégagés des diagonales ; C dégagé de l’axe du triangle isocèle. Trois figures recompilées et inspectées ; accords « carreau / carreaux » et virgule du titre corrigés.
-
-Contrôle des énoncés après normalisation des espaces : aucun doublon exact dans la notion. Les empreintes des fichiers finaux figurent dans VALIDATION_FINALE.json.
+## Reprise des schémas — 17/11 23 h 07
+13 calculs refaits, aucun faux (axe en diagonale et billard vérifiés case par case) ; figure 3525 : « M′ » décollé de l'arc ; 1 erreur fréquente rangée (3538) ; 61 espaces insécables ; verif mis à jour

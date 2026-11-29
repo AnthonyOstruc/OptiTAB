@@ -7,6 +7,8 @@ Chaque ligne compare la valeur écrite dans le cours, la fiche ou un corrigé à
 calcul exact (sympy) ; les aires sont recalculées avec la valeur absolue
 (intégration numérique), les signes et intersections sont contrôlés.
 """
+import math
+
 import sympy as sp
 
 x, t = sp.symbols("x t", real=True)
@@ -163,12 +165,71 @@ for nom, prim, f in [("Q1", (x**2 + 1) ** 4 / 4, 2 * x * (x**2 + 1) ** 3),
                      ("Q5", -1 / (x + 1), 1 / (x + 1) ** 2)]:
     egal(f"1237 {nom} primitive", sp.diff(prim, x) - f, 0)
 
-# ------------------------------------------------------------------ 1233 exponentielles et trigonométriques
-egal("1233 Q1", I(sp.exp(2 * x), 0, 1), (E**2 - 1) / 2)
-egal("1233 Q2", I(sp.sin(x), 0, pi / 2), 1)
-egal("1233 Q3", I(sp.cos(x), 0, pi), 0)
-egal("1233 Q4", I(sp.exp(x) + sp.sin(x), 0, 1), E - sp.cos(1))
-egal("1233 Q5", I(sp.exp(-x), -1, 1), E - 1 / E)
+# ------------------------------------------------------------------ 1233 fonction définie par une intégrale (réécrit le 25/11)
+egal("1233 Q1 F'(x) = e^{-x²}", sp.diff(sp.Integral(sp.exp(-t**2), (t, 0, x)).doit(), x) - sp.exp(-x**2), 0)
+for k in range(0, 101):
+    tt = k / 100
+    if math.exp(-tt) <= math.exp(-tt**2) + 1e-15 and math.exp(-tt**2) <= 1:
+        nb_ok += 1
+    else:
+        erreurs.append(f"1233 Q3 : e^-t <= e^-t² <= 1 faux en t = {tt}")
+egal("1233 Q3 ∫_0^1 e^{-t}", I(sp.exp(-t), 0, 1, t), 1 - 1 / E)
+proche("1233 Q3 1 - 1/e ≈ 0,63", sp.N(1 - 1 / E), 0.63, 0.005)
+F1 = float(sp.N(sp.Integral(sp.exp(-t**2), (t, 0, 1))))
+if float(1 - 1 / E) <= F1 <= 1:
+    nb_ok += 1
+else:
+    erreurs.append("1233 Q3 : F(1) hors de l'encadrement")
+for xx in (0.1, 0.5, 1.0, 2.0, 5.0):
+    Fx = float(sp.N(sp.Integral(sp.exp(-t**2), (t, 0, xx))))
+    if 0 < Fx <= xx:
+        nb_ok += 1
+    else:
+        erreurs.append(f"1233 Q2-Q4 : 0 < F(x) <= x faux en {xx}")
+if float(sp.N(sp.Integral(sp.exp(-t**2), (t, 0, -1)))) < 0:
+    nb_ok += 1
+else:
+    erreurs.append("1233 Q2 : F(-1) devrait être négatif")
+xp = sp.symbols("xp", positive=True)
+G = xp * sp.log(xp) - xp + 1
+egal("1233 Q5 G = ∫_1^x ln", sp.integrate(sp.log(t), (t, 1, xp)) - G, 0)
+egal("1233 Q5 G' = ln", sp.diff(G, xp) - sp.log(xp), 0)
+proche("1233 figure e^{-1,5²}", sp.N(sp.exp(-sp.Rational(9, 4))), 0.1054, 1e-4)
+# cours VIII à X (25/11)
+egal("cours VIII ∫_1^x 1/t = ln x", sp.integrate(1 / t, (t, 1, xp)) - sp.log(xp), 0)
+for xx in (0.5, 1.0, 3.0):
+    Gx = float(sp.N(sp.Integral(sp.sqrt(1 + t**4), (t, 0, xx))))
+    if Gx >= xx:
+        nb_ok += 1
+    else:
+        erreurs.append(f"cours VIII : G(x) >= x faux en {xx}")
+egal("cours IX ∫_1^2 ln", I(sp.log(x), 1, 2), 2 * sp.log(2) - 1)
+proche("cours IX 2 ln 2 - 1 ≈ 0,386", sp.N(2 * sp.log(2) - 1), 0.386, 0.0005)
+proche("cours IX ln 2 ≈ 0,693", sp.N(sp.log(2)), 0.693, 0.0005)
+proche("cours IX figure ln 2", sp.N(sp.log(2)), 0.6931, 1e-4)
+egal("cours X.1 ∫_0^{2π} sin", I(sp.sin(x), 0, 2 * pi), 0)
+egal("cours X.3 ∫_0^1 x e^x", I(x * sp.exp(x), 0, 1), 1)
+egal("cours X.3 produit", I(x, 0, 1) * I(sp.exp(x), 0, 1), (E - 1) / 2)
+proche("cours X.3 (e - 1)/2 ≈ 0,86", sp.N((E - 1) / 2), 0.86, 0.005)
+egal("cours X.4 moyenne de x² sur [0;3]", I(x**2, 0, 3) / 3, 3)
+# erreurs fréquentes chiffrées (25/11)
+egal("1231 Q2 F(3)", (x**2 + 5 * x).subs(x, 3), 24)
+egal("1231 Q2 F(1)", (x**2 + 5 * x).subs(x, 1), 6)
+egal("1232 Q1 ∫ 3x²", I(3 * x**2, 0, 2), 8)
+egal("1235 Q1 bas moins haut", I(x**2 - 2 * x, 0, 2), -sp.Rational(4, 3))
+egal("1239 Q1 ∫_{-1}^2 x³", I(x**3, -1, 2), sp.Rational(15, 4))
+egal("1239 Q1 aire", I(-x**3, -1, 0) + I(x**3, 0, 2), sp.Rational(17, 4))
+egal("1237 Q1 (5⁴ - 1)/4", sp.Rational(5**4 - 1, 4), 156)
+egal("1237 Q4 dérivée", sp.diff(sp.sqrt(2 * x + 3), x) - 1 / sp.sqrt(2 * x + 3), 0)
+egal("1241 Q5 morceau [0;1]", I(x**2 - 4 * x + 3, 0, 1), sp.Rational(4, 3))
+egal("1241 Q5 morceau [1;3]", I(x**2 - 4 * x + 3, 1, 3), -sp.Rational(4, 3))
+egal("1241 Q3 arche", I(sp.sin(x), 0, pi), 2)
+egal("1238 Q3 crochet", (x * sp.log(x) - x).subs(x, E) - (x * sp.log(x) - x).subs(x, 1), 1)
+proche("1240 Q1 cumul ≈ 11 070", sp.N(50000 * (sp.exp(sp.Rational(1, 5)) - 1)), 11070, 0.5)
+proche("1240 Q4 demi-somme ≈ 74,7", sp.N((100 + 20 + 80 * sp.exp(-1)) / 2), 74.7, 0.05)
+proche("1236 Q3 (1 + e)/2 ≈ 1,86", sp.N((1 + E) / 2), 1.86, 0.005)
+egal("1236 Q4 ∫_1^4 (2x + 1)", I(2 * x + 1, 1, 4), 18)
+egal("1242 Q4 bas moins haut", I(x**2 - (2 * x - x**2), 0, 1), -sp.Rational(1, 3))
 
 # ------------------------------------------------------------------ 1241 fonctions de signe quelconque
 egal("1241 Q1 intégrale", I(x**2 - 1, -2, 1), 0)
@@ -254,8 +315,7 @@ for nom, val, ecrit in [
     ("1234 Q5 e - 1", E - 1, 1.72), ("1239 Q1 17/4", sp.Rational(17, 4), 4.25),
     ("1239 Q3 4√2", 4 * sp.sqrt(2), 5.66), ("1239 Q4 e + 1/e - 2", E + 1 / E - 2, 1.09),
     ("1239 Q5 128/15", sp.Rational(128, 15), 8.53), ("1237 Q4 √7 - √3", sp.sqrt(7) - sp.sqrt(3), 0.91),
-    ("1233 Q1 (e² - 1)/2", (E**2 - 1) / 2, 3.19), ("1233 Q4 e - cos 1", E - sp.cos(1), 2.18),
-    ("1233 Q5 e - 1/e", E - 1 / E, 2.35), ("1238 Q2 π/2 - 1", pi / 2 - 1, 0.57),
+    ("1238 Q2 π/2 - 1", pi / 2 - 1, 0.57),
     ("1238 Q4 (e² + 1)/4", (E**2 + 1) / 4, 2.10), ("1240 Q2 t1", 1 - sp.sqrt(3) / 3, 0.42),
     ("1240 Q2 t2", 1 + sp.sqrt(3) / 3, 1.58), ("1242 Q2 (e² - 3)/2", (E**2 - 3) / 2, 2.19),
     ("1242 Q3 (e² + 1)/4", (E**2 + 1) / 4, 2.10), ("1242 Q5 ln 3 / 2", sp.log(3) / 2, 0.55),
@@ -301,11 +361,9 @@ egal("1231 Q4 F(1)", F.subs(x, 1), sp.Rational(5, 6))
 egal("1231 Q4 ∫_{-1}^1", I(x**2 - 3 * x + 2, -1, 1), sp.Rational(14, 3))
 egal("1231 Q4 ∫_1^2", I(x**2 - 3 * x + 2, 1, 2), -sp.Rational(1, 6))
 egal("1231 Q4 14/3 - 1/6", sp.Rational(14, 3) - sp.Rational(1, 6), sp.Rational(9, 2))
-# 1232 Q2 (figure) et 1233 Q3 (remarque + figure)
+# 1232 Q2 (figure)
 egal("1232 fig 1/3", I(x**2, 0, 1), sp.Rational(1, 3))
 egal("1232 fig 7/3", I(x**2, 1, 2), sp.Rational(7, 3))
-egal("1233 Q3 ∫_0^{π/2} cos", I(sp.cos(x), 0, pi / 2), 1)
-egal("1233 Q3 ∫_{π/2}^π cos", I(sp.cos(x), pi / 2, pi), -1)
 # 1240 Q2 : partie orange (marche arrière) et Q4 : demi-somme
 v = 3 * t**2 - 6 * t + 2
 t1, t2 = 1 - sp.sqrt(3) / 3, 1 + sp.sqrt(3) / 3

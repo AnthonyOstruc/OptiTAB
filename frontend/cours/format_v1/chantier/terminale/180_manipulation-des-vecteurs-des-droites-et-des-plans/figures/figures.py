@@ -403,7 +403,7 @@ f.ligne([S["B"], S["E"]], "bordB, line width=0.8pt"); f.ligne([S["C"], S["H"]], 
 Kc, Lc = (0.5, 0, 0.5), (0.5, 1, 0.5)
 f.ligne([mil(Kc, Lc, -0.55), Kc], "droiteO", dessus=True); f.ligne([Kc, mil(Kc, Lc, 1.3)], "droiteOC", dessus=True)
 f.point(Kc, "ptO"); f.point(Lc, "ptO")
-f.label(Kc, "$K$", style="lblO", pref=-90); f.label(Lc, "$L$", style="lblO", pref=90)
+f.label(Kc, "$K$", style="lblO", pref=-90, r=0.2); f.label(Lc, "$L$", style="lblO", pref=90)
 f.label(mil(Kc, Lc, -0.55), r"$\Delta$", style="lblO", pref=200)
 FIGURES["cube_toit"] = f.tikz()
 
@@ -670,3 +670,145 @@ def plan_1100(f, avec_d2):
 
 f = es.Fig(1.0); plan_1100(f, False); FIGURES["n1100_d1"] = f.tikz()
 f = es.Fig(1.0); plan_1100(f, True); FIGURES["n1100_bilan"] = f.tikz()
+
+
+# ================================================================ AUDIT DES TYPES DU BAC (25/11)
+# 1102 Q5 : les faces ADHE et BCGF sont parallèles ; le plan (IJK) les coupe suivant (IJ) et (KN), parallèles
+f = Fig(3.3)
+f.fill([S["A"], S["D"], S["H"], S["E"]], "planO")
+f.fill([S["B"], S["C"], S["G"], S["F"]], "planO")
+f.fill([Is, Js, Rs, Ks, Ns, Ms], "section")
+cube(f, S, leger=True, pref={"E": 150, "D": -60})
+f.ligne([Js, Rs], "rep", dessus=True); f.ligne([Rs, Ks], "rep", dessus=True)
+f.ligne([Ns, Ms], "repC", dessus=True); f.ligne([Ms, Is], "repC", dessus=True)
+f.ligne([Is, Js], "droiteO", dessus=True); f.ligne([Ks, Ns], "droiteO", dessus=True)
+for q, nom, pr in ((Is, "I", -40), (Js, "J", 180), (Ks, "K", 70), (Ns, "N", 0)):
+    f.point(q, "ptO")
+    f.label(q, f"${nom}$", style="lblO", pref=pr)
+for q, nom, pr in ((Rs, "R", 110), (Ms, "M", -60)):
+    f.point(q, "ptV")
+    f.label(q, f"${nom}$", style="lblV", pref=pr)
+FIGURES["section_cube_q5"] = f.tikz()
+
+# 1103 Q3-Q4 : la droite (IJ) est strictement parallèle au plan (CEG) = (ACGE)
+f = Fig(3.5)
+f.fill([S["A"], S["C"], S["G"], S["E"]], "planB")
+cube(f, S, leger=True)
+f.ligne([S["A"], S["C"]], "bordB"); f.ligne([S["E"], S["G"]], "bordB")
+f.vec(S["C"], S["E"]); f.vec(S["C"], S["G"])
+O3 = mil(S["A"], S["C"])
+f.vec(S["E"], O3, "vecNC")
+f.point(O3, "ptN"); f.label(O3, "$O$", style="lblN", pref=-90)
+f.vec(I3, J3, "vecV")
+f.point(I3, "ptV"); f.point(J3, "ptV")
+f.label(I3, "$I$", style="lblV", pref=90); f.label(J3, "$J$", style="lblV", pref=-30)
+FIGURES["cube_IJ_plan_CEG"] = f.tikz()
+
+
+# ================================================================ FIGURES D'ÉNONCÉ (26/11) : les données seules
+def fig_donnees(points=(), vecteurs=(), s=0.62, marge=0.8):
+    """Repère (O ; x, y, z) avec les points (nom, (x, y, z)) repérés par leurs chemins de coordonnées
+    (en pointillés) et les vecteurs (nom, origine, coordonnées). Aucune conclusion n'est dessinée."""
+    f = es.Fig(s)
+    tout = [q for _, q in points] + [o for _, o, _ in vecteurs] + [es.add(o, c) for _, o, c in vecteurs] + [(0, 0, 0)]
+    mins = [min(q[i] for q in tout) for i in range(3)]
+    maxs = [max(q[i] for q in tout) for i in range(3)]
+    O = (0, 0, 0)
+    for i, nom in enumerate("xyz"):
+        a = [0, 0, 0]; b = [0, 0, 0]
+        a[i] = min(mins[i], 0) - (0.4 if mins[i] < 0 else 0)
+        b[i] = max(maxs[i], 0) + marge
+        f.vec(tuple(a), tuple(b), "eAxe")
+        f.label(tuple(b), f"${nom}$", style="eLblM", pref={"x": 225, "y": 0, "z": 90}[nom], r=0.04)
+    f.point(O, "ptM")
+    f.label(O, "$O$", style="eLblM", pref=200)
+    for nom, (x, y, z) in points:
+        f.ligne([(x, 0, 0), (x, y, 0)], "eGuide")
+        f.ligne([(0, y, 0), (x, y, 0)], "eGuide")
+        if z:
+            f.ligne([(x, y, 0), (x, y, z)], "eGuide")
+        f.point((x, y, z))
+        f.label((x, y, z), f"${nom}$", pref=60)
+    for nom, o, c in vecteurs:
+        f.vec(o, es.add(o, c), "eVecV")
+        f.label(es.add(o, es.mul(0.55, c)), nom, n=2, h=0.5, style="eLblV", pref=90, r=0.06)
+    return f.tikz()
+
+
+FIGURES["e1093_enonce"] = fig_donnees(points=[("A", (1, 2, 3)), ("B", (4, -1, 5))])
+FIGURES["e1099_enonce"] = fig_donnees(points=[("A", (1, 0, 0)), ("B", (2, 1, 0)), ("C", (0, 1, 1)), ("D", (3, 2, 1))], s=0.8)
+
+
+# ================================================================ RENFORT 26/11 : 1099 et 1104 réécrits en vrais exercices de bac
+# 1099 : cube, plans (BDG) et (AFH) parallèles, diagonale [CE] coupée au tiers (K) et aux deux tiers (L).
+K99 = (2 / 3, 2 / 3, 1 / 3)
+L99 = (1 / 3, 1 / 3, 2 / 3)
+
+
+def tri99(f, remplir):
+    """Triangles BDG et AFH : côtés visibles en trait plein, côtés cachés en pointillés."""
+    if remplir:
+        f.fill([S["B"], S["D"], S["G"]], "planB, fill opacity=0.75")
+        f.fill([S["A"], S["F"], S["H"]], "planV, fill opacity=0.85")
+    # BDG : [BG] sur la face de droite (vue), [BD] sur la face du bas et [DG] sur la face du fond (cachées)
+    f.ligne([S["B"], S["G"]], "droiteN", dessus=True)
+    f.ligne([S["B"], S["D"]], "droiteNC", dessus=True)
+    f.ligne([S["D"], S["G"]], "droiteNC", dessus=True)
+    # AFH : [AF] face avant et [FH] face du haut (vues), [AH] face de gauche (cachée)
+    f.ligne([S["A"], S["F"]], "droiteV", dessus=True)
+    f.ligne([S["F"], S["H"]], "droiteV", dessus=True)
+    f.ligne([S["A"], S["H"]], "droiteVC", dessus=True)
+
+
+f = Fig(3.3)
+cube(f, S, leger=True, pref={"E": 150, "D": -60, "F": -35})
+tri99(f, False)
+f.ligne([S["C"], S["E"]], "droiteOC", dessus=True)
+FIGURES["e1099_cube"] = f.tikz()
+
+f = Fig(3.3)
+cube(f, S, leger=True, pref={"E": 150, "D": -60, "F": -35})
+tri99(f, True)
+f.vec(S["A"], S["H"], "otGreenDark,line width=1.3pt,dash pattern=on 3.5pt off 2pt,-{Stealth[length=2.7mm,width=2.1mm]}"); f.vec(S["B"], S["G"], "vecN")
+FIGURES["n1099_plans"] = f.tikz()
+
+f = Fig(3.3)
+cube(f, S, leger=True, pref={"E": 150, "D": -60, "F": -35})
+tri99(f, True)
+f.ligne([S["C"], S["E"]], "droiteOC", dessus=True)
+f.point(K99, "ptO"); f.point(L99, "ptO")
+f.label(K99, "$K$", style="lblO", pref=-20, r=0.12)
+f.label(L99, "$L$", style="lblO", pref=160, r=0.12)
+FIGURES["n1099_KL"] = f.tikz()
+
+# 1104 : pavé, I milieu de [BF], J milieu de [DH], section AIGJ, (BD) parallèle au plan, centre Ω
+JP = mil(SP["D"], SP["H"])
+OP = mil(SP["A"], SP["G"])
+
+f = Fig(2.05)
+pave(f, False)
+f.point(IP, "ptN"); f.label(IP, "$I$", style="lblN", pref=0)
+f.point(JP, "ptN"); f.label(JP, "$J$", style="lblN", pref=160)
+FIGURES["pave_IJ"] = f.tikz()
+
+f = Fig(2.05)
+f.fill([SP["A"], IP, SP["G"], JP], "section, fill opacity=0.9")
+pave(f, True)
+f.ligne([SP["A"], IP], "rep", dessus=True); f.ligne([IP, SP["G"]], "rep", dessus=True)
+f.ligne([SP["G"], JP], "repC", dessus=True); f.ligne([JP, SP["A"]], "repC", dessus=True)
+f.ligne([IP, JP], "droiteVC", dessus=True)
+f.ligne([SP["B"], SP["D"]], "droiteOC", dessus=True)
+for q, nom, pr in ((IP, "I", 0), (JP, "J", 160)):
+    f.point(q, "ptV"); f.label(q, f"${nom}$", style="lblV", pref=pr)
+FIGURES["pave_section_AIGJ"] = f.tikz()
+
+f = Fig(2.05)
+f.fill([SP["A"], IP, SP["G"], JP], "section, fill opacity=0.6")
+pave(f, True)
+f.ligne([SP["A"], SP["G"]], "droiteNC", dessus=True)
+f.ligne([IP, JP], "droiteVC", dessus=True)
+f.ligne([SP["E"], SP["C"]], "droiteOC", dessus=True)
+for q, nom, pr in ((IP, "I", 0), (JP, "J", 160)):
+    f.point(q, "ptV"); f.label(q, f"${nom}$", style="lblV", pref=pr)
+f.point(OP, "ptO"); f.label(OP, r"$\Omega$", style="lblO", pref=-90, r=0.12)
+FIGURES["pave_centre"] = f.tikz()

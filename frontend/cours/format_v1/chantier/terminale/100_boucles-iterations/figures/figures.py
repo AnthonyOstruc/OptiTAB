@@ -543,3 +543,26 @@ def escalier(corrige):
 
 FIGURES["escalier_enonce"] = escalier(False)
 FIGURES["escalier_corrige"] = escalier(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def capital_double():
+    c = [1000 * 1.03 ** n for n in range(29)]
+    pp = [(n, v) for n, v in enumerate(c) if n != 24]
+    return r"""
+\begin{tikzpicture}
+\begin{axis}[otSuite, width=7cm, height=4.8cm, xmin=-0.5, xmax=29.5,
+  ymin=800, ymax=2500, xtick={0,4,...,28}, ytick={1000,1500,2000},
+  yticklabels={$1\,000$,$1\,500$,$2\,000$}, xlabel={$n$ (années)}, ylabel={capital (€)}]
+  \draw[seuil] (axis cs:-0.5,2000) -- (axis cs:29.5,2000);
+  \node[legendeO,anchor=south west] at (axis cs:0.3,2060) {seuil : $2\,000$ €};
+  \draw[guide] (axis cs:23.45,800) -- (axis cs:23.45,1985);
+  \node[legendeN,anchor=east] at (axis cs:23.1,1150) {calcul : $n \approx 23{,}45$};
+  """ + pts(pp) + r"""
+  \fill[otGreenDark] (axis cs:24,""" + "%.3f" % c[24] + r""") circle (2.7pt);
+  \node[legendeV,anchor=south east] at (axis cs:23.6,2190) {$n = 24$ : $2\,032{,}79$ €};
+\end{axis}
+\end{tikzpicture}"""
+
+
+FIGURES["cours_capital_double"] = capital_double()

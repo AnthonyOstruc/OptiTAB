@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Vérification de la notion 178 « Notion de fonction (Python) ».
 
+Reprise du 26/11 : 1938 et 1941 retirés du site (règle des 10 exercices), leurs contrôles aussi.
+
 1. Tous les blocs ```python des fichiers finaux : lignes <= 30 caractères,
    syntaxe correcte.
 2. Chaque résultat annoncé (cours, fiche, exercices) recalculé en exécutant
@@ -116,17 +118,6 @@ ok(affine(3, -1, 4) == 11 and affine(-1, 4, 3) == 1, "1937 Q2-Q3")
 ok(affine(2, -7, 5) == 3, "1937 Q4")
 ok(repr(8 * 2.5) == "20.0", "1937 Q5")
 
-# 1938
-def mystere(x):
-    y = x + 5
-    y = y * 3
-    return y
-
-
-ok(mystere(2) == 21 and all(mystere(x) == 3 * x + 15 for x in range(-5, 6)), "1938 Q1-Q2")
-ok((7 + 3) * (7 - 3) == 40 == 7 ** 2 - 3 ** 2, "1938 Q3-Q4")
-ok(4 * 2 + 10 == 18, "1938 Q5")
-
 # 1939
 ok(round(2 * math.pi * 5, 2) == 31.42, "1939 Q1")
 ok(repr(4 * 3 / 2) == "6.0", "1939 Q2")
@@ -147,30 +138,6 @@ ok(repr(math.sqrt(3 ** 2 + 4 ** 2)) == "5.0", "1939 Q5")
 # 1940 : valeurs de deux dés, 2 * randint pair
 ok(sorted({a + b for a in range(1, 7) for b in range(1, 7)}) == list(range(2, 13)), "1940 Q2")
 ok(all((2 * a) % 2 == 0 for a in range(1, 7)), "1940 attention")
-
-# 1941 : exécution avec 2, 5, 2
-de = De([2, 5, 2])
-s = s2 = 0
-for _ in range(3):
-    x = de.randint(1, 6)
-    s, s2 = s + x, s2 + x * x
-m = s / 3
-v = s2 / 3 - m * m
-ok((s, s2, m, v) == (9, 33, 3.0, 2.0) and round(v ** 0.5, 3) == 1.414, "1941 Q3")
-
-
-def stats_des(n, gen):
-    s = s2 = 0
-    for _ in range(n):
-        x = gen.randint(1, 6)
-        s, s2 = s + x, s2 + x * x
-    m = s / n
-    return m, (s2 / n - m * m) ** 0.5
-
-
-m, e = stats_des(10000, random.Random(41))
-ok((round(m, 4), round(e, 3)) == (3.475, 1.713), f"1941 Q4 sortie annoncée : {m:.4f}, {e:.4f}")
-ok(abs(e - e_th) < 0.01 and abs(m - 3.5) < 0.03, "1941 Q4 : valeurs plausibles")
 
 # 1943
 def gain_tombola(num):
@@ -276,13 +243,6 @@ ok(X["somme"](7, 5) == 12, "exec 1937 Q1")
 ok(X["affine"](3, -1, 4) == 11 and X["affine"](-1, 4, 3) == 1 and X["affine"](2, -7, 5) == 3, "exec 1937 Q2-Q4")
 ok(repr(X["aire_rectangle"](8, 2.5)) == "20.0", "exec 1937 Q5 : 20.0")
 
-# ---- 1938
-X = run(*exercice(1938))
-ok(X["mystere"](2) == 21, "exec 1938 Q1")
-ok([X["mystere"](t) for t in range(-6, 2)] == [-3, 0, 3, 6, 9, 12, 15, 18], "exec 1938 table de valeurs")
-ok(X["calcul"](7, 3) == 40 and X["double_puis_ajoute"](4, 10) == 18, "exec 1938 Q3-Q5")
-ok(FIG.PTS_MYSTERE == [(t, X["mystere"](t)) for t in range(-6, 2)], "figure 1938 = valeurs de mystere")
-
 # ---- 1939 (version fausse et version corrigée exécutées séparément)
 B = exercice(1939)
 peri = run(avec(B, "return 2 * pi * r")[0])
@@ -306,25 +266,6 @@ ok(isinstance(k, int) and 0 <= k <= 100 and 0 <= X["freq_piles"](100) <= 1, "exe
 ok(0 <= X["nombre_six"](100) <= 100, "exec 1940 Q5")
 ok(FIG.FREQ_DEUX[5][0] == 7 and max(FIG.FREQ_DEUX, key=lambda t: t[1])[0] == 7, "figure 1940 : 7 la plus fréquente")
 ok(abs(sum(f for _, f in FIG.FREQ_DEUX) - 1) < 1e-9, "figure 1940 : somme des fréquences = 1")
-
-# ---- 1941
-B = exercice(1941)
-X = run(B[0])
-force(X, [2, 5, 2])
-m3, e3 = X["stats_des"](3)
-ok(m3 == 3.0 and round(e3, 3) == 1.414, "exec 1941 Q3 avec 2, 5, 2")
-X = run(B[0])
-random.seed(41)
-m41, e41 = X["stats_des"](10000)
-ok(round(m41, 3) == 3.475 and round(e41, 3) == 1.713, f"exec 1941 Q4 sortie annoncée : {m41}, {e41}")
-ok((FIG.M_STATS, FIG.E_STATS) == (m41, e41), "figure 1941 = sortie de stats_des(10000)")
-ok(round(m41 - e41, 2) == 1.76 and round(m41 + e41, 2) == 5.19, "figure 1941 bande m ± σ")
-random.seed(3)
-buf = io.StringIO()
-with contextlib.redirect_stdout(buf):
-    exec(B[1], X)
-lignes = buf.getvalue().split()
-ok(len(lignes) == 2, "exec 1941 Q5 : m, e = stats_des(1000) puis deux print")
 
 # ---- 1942
 X = run(*exercice(1942))

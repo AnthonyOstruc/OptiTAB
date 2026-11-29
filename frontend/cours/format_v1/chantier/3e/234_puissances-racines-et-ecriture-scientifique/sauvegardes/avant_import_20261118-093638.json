@@ -1,0 +1,392 @@
+{
+ "notion": 234,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\3e\\234_puissances-racines-et-ecriture-scientifique",
+ "date": "2026-11-18T09:36:37",
+ "cours": [
+  {
+   "id": 229,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Calculer avec des puissances d’exposant entier, positif ou négatif.\n- Utiliser les puissances de $10$, les préfixes de nano à giga et les ordres de grandeur.\n- Écrire un nombre en notation scientifique et calculer avec cette écriture.\n- Connaître la racine carrée d’un nombre positif, les carrés parfaits, et encadrer une racine.\n- Résoudre une équation du type $x^2 = a$.\n:::\n\n## I. Puissances d’un nombre\n\n::: definition Puissance d’exposant entier\nPour un nombre $a$ et un entier $n \\ge 1$ :\n\n$$a^n = \\underbrace{a \\times a \\times \\cdots \\times a}_{n \\text{ facteurs}}$$\n\nPour $a \\neq 0$, on pose $a^0 = 1$ et $a^{-n} = \\dfrac{1}{a^n}$ (l’inverse de $a^n$).\n:::\n\n::: exemple\n$7^4 = 7 \\times 7 \\times 7 \\times 7 = 2\\,401$ ; $2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8}$ ; $9^0 = 1$.\n:::\n\n::: attention Signes et parenthèses\n- $(-5)^2 = (-5) \\times (-5) = 25$, mais $-5^2 = -(5 \\times 5) = -25$.\n- Une puissance **paire** d’un nombre négatif est positive, une puissance **impaire** est négative : $(-2)^3 = -8$ et $(-2)^4 = 16$.\n- $2^{-3}$ n’est pas négatif : $2^{-3} = \\dfrac{1}{8}$.\n:::\n\n### Règles de calcul\n\n::: propriete Règles de calcul (pour $a \\neq 0$, $m$ et $n$ entiers relatifs)\n| Règle | Exemple |\n|---|---|\n| $a^m \\times a^n = a^{m+n}$ | $3^4 \\times 3^2 = 3^6$ |\n| $\\dfrac{a^m}{a^n} = a^{m-n}$ | $\\dfrac{5^7}{5^3} = 5^4$ |\n| $(a^m)^n = a^{m \\times n}$ | $(2^3)^4 = 2^{12}$ |\n| $(ab)^n = a^n b^n$ | $6^2 = 2^2 \\times 3^2$ |\n:::\n\n::: demonstration Pourquoi $a^m \\times a^n = a^{m+n}$ ?\n$3^4 \\times 3^2 = (3 \\times 3 \\times 3 \\times 3) \\times (3 \\times 3)$ : on obtient $4 + 2 = 6$ facteurs égaux à $3$, donc $3^6$.\n:::\n\n[IMAGE_4]\n\n::: attention\nLes règles concernent les **produits** et les **quotients**, jamais les sommes : $2^3 + 2^2 = 8 + 4 = 12$, alors que $2^5 = 32$.\n:::\n\n## II. Puissances de 10 et ordres de grandeur\n\n::: propriete Puissances de 10\nPour $n$ entier naturel :\n\n- $10^n = 1\\underbrace{0\\ldots0}_{n \\text{ zéros}}$ : $10^3 = 1\\,000$ ;\n- $10^{-n} = 0{,}\\underbrace{0\\ldots0}_{n-1 \\text{ zéros}}1$ : $10^{-3} = 0{,}001$.\n\nMultiplier par $10^n$ décale la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$ la décale de $n$ rangs vers la gauche.\n:::\n\n::: propriete Préfixes à connaître\n| Préfixe | Valeur | Exemple |\n|---|---|---|\n| giga (G) | $10^{9}$ | gigaoctet (Go) |\n| méga (M) | $10^{6}$ | mégawatt (MW) |\n| kilo (k) | $10^{3}$ | kilomètre (km) |\n| milli (m) | $10^{-3}$ | millimètre (mm) |\n| micro (µ) | $10^{-6}$ | micromètre (µm) |\n| nano (n) | $10^{-9}$ | nanomètre (nm) |\n\nPar exemple, $1$ km $= 10^3$ m et $1$ µm $= 10^{-6}$ m.\n:::\n\n::: definition Ordre de grandeur\nL’**ordre de grandeur** d’une quantité est la puissance de $10$ la plus proche : il permet de comparer rapidement des tailles très différentes.\n:::\n\n[IMAGE_1]\n\n## III. Notation scientifique\n\n::: definition Notation scientifique\nTout nombre décimal positif non nul peut s’écrire de façon unique sous la forme\n\n$$a \\times 10^n$$\n\navec $1 \\le a \\lt 10$ et $n$ entier relatif.\n:::\n\n::: exemple\n$74\\,000\\,000 = 7{,}4 \\times 10^7$ ; $0{,}000\\,056 = 5{,}6 \\times 10^{-5}$ ; $3\\,450 = 3{,}45 \\times 10^3$.\n:::\n\n[IMAGE_5]\n\n::: methode Écrire un nombre en notation scientifique\n1. Placer la virgule juste après le premier chiffre non nul : on obtient $a$.\n2. Compter de combien de rangs la virgule a bougé : c’est $n$.\n3. Grand nombre ($\\ge 10$) : $n$ positif ; nombre plus petit que $1$ : $n$ négatif.\n:::\n\n::: methode Calculer en notation scientifique\nOn regroupe les nombres d’un côté et les puissances de $10$ de l’autre, puis on **normalise** :\n\n$$\n\\begin{aligned}\n(3 \\times 10^5) \\times (4 \\times 10^{-2}) &= (3 \\times 4) \\times 10^{5 + (-2)} \\\\\n&= 12 \\times 10^3 \\\\\n&= 1{,}2 \\times 10^1 \\times 10^3 \\\\\n&= 1{,}2 \\times 10^4\n\\end{aligned}\n$$\n:::\n\n::: attention\n$12 \\times 10^3$ est juste mais n’est **pas** une notation scientifique, car $12 \\ge 10$. De même, $0{,}5 \\times 10^4 = 5 \\times 10^3$.\n:::\n\n## IV. Racine carrée\n\n::: definition Racine carrée\nPour un nombre $a \\ge 0$, la **racine carrée** de $a$, notée $\\sqrt{a}$, est le nombre **positif** dont le carré est $a$ :\n\n$$\\left(\\sqrt{a}\\right)^2 = a \\qquad \\text{et} \\qquad \\sqrt{a} \\ge 0$$\n:::\n\n::: exemple\n$\\sqrt{49} = 7$ car $7^2 = 49$ et $7 \\ge 0$ ; $\\sqrt{0{,}81} = 0{,}9$ ; $\\sqrt{\\dfrac{9}{16}} = \\dfrac{3}{4}$.\n:::\n\n### Interprétation géométrique\n\nUn carré d’aire $A$ a pour côté $\\sqrt{A}$. Un carré d’aire $25$ cm² a un côté de $5$ cm ; un carré d’aire $45$ cm² a un côté de $\\sqrt{45}$ cm $\\approx 6{,}71$ cm.\n\n[IMAGE_2]\n\n::: propriete Carrés parfaits à connaître\n| $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|---|\n| $n^2$ | $1$ | $4$ | $9$ | $16$ | $25$ | $36$ |\n\n| $n$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |\n|---|---|---|---|---|---|---|\n| $n^2$ | $49$ | $64$ | $81$ | $100$ | $121$ | $144$ |\n\nAinsi $\\sqrt{1} = 1$, $\\sqrt{4} = 2$, …, $\\sqrt{144} = 12$.\n:::\n\n::: methode Encadrer une racine carrée\nOn encadre le nombre entre deux carrés consécutifs : $36 \\lt 37 \\lt 49$, donc $6 \\lt \\sqrt{37} \\lt 7$. Pour aller au dixième : $6{,}0^2 = 36 \\lt 37 \\lt 37{,}21 = 6{,}1^2$, donc $6{,}0 \\lt \\sqrt{37} \\lt 6{,}1$.\n:::\n\n[IMAGE_3]\n\n::: propriete Équation $x^2 = a$\n- Si $a \\gt 0$ : deux solutions, $\\sqrt{a}$ et $-\\sqrt{a}$.\n- Si $a = 0$ : une solution, $0$.\n- Si $a \\lt 0$ : aucune solution (un carré n’est jamais négatif).\n:::\n\n::: exemple\n$x^2 = 45$ a deux solutions : $\\sqrt{45} \\approx 6{,}71$ et $-\\sqrt{45} \\approx -6{,}71$. Mais une longueur est positive : le côté du carré d’aire $45$ cm² est $\\sqrt{45}$ cm.\n:::\n\n::: attention\n- $\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$ en général : $\\sqrt{9 + 16} = \\sqrt{25} = 5$, alors que $\\sqrt{9} + \\sqrt{16} = 7$.\n- $\\sqrt{-4}$ n’existe pas, mais $\\sqrt{(-4)^2} = \\sqrt{16} = 4$.\n:::\n\n::: remarque Pour aller plus loin\nPour $a \\ge 0$ et $b \\ge 0$, on a $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$, par exemple $\\sqrt{36 \\times 25} = 6 \\times 5 = 30$. Cette propriété sera étudiée en Seconde.\n:::\n\n::: retenir\n- $a^{-n} = \\dfrac{1}{a^n}$ ; produit : on **additionne** les exposants ; puissance de puissance : on les **multiplie**.\n- Notation scientifique : $a \\times 10^n$ avec $1 \\le a \\lt 10$.\n- Préfixes : giga $10^9$, méga $10^6$, kilo $10^3$, milli $10^{-3}$, micro $10^{-6}$, nano $10^{-9}$.\n- $\\sqrt{a}$ est le nombre positif dont le carré vaut $a$ ; $x^2 = a$ ($a \\gt 0$) a deux solutions $\\pm\\sqrt{a}$.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 149,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : puissances et règles de calcul, puissances de 10 et préfixes, notation scientifique, racine carrée.\n:::\n\n## I. Puissances\n\n- $a^n = a \\times \\cdots \\times a$ ($n$ facteurs) ; $a^0 = 1$ ; $a^{-n} = \\dfrac{1}{a^n}$ ($a \\neq 0$).\n- $(-5)^2 = 25$ mais $-5^2 = -25$ ; $2^{-3} = \\dfrac{1}{8}$ est positif.\n\n| Règle | Exemple |\n|---|---|\n| $a^m \\times a^n = a^{m+n}$ | $3^4 \\times 3^2 = 3^6$ |\n| $\\dfrac{a^m}{a^n} = a^{m-n}$ | $\\dfrac{5^7}{5^3} = 5^4$ |\n| $(a^m)^n = a^{mn}$ | $(2^3)^4 = 2^{12}$ |\n\n## II. Puissances de 10 et notation scientifique\n\n::: formule\n$$a \\times 10^n$$\n:::\n\nNotation scientifique : $1 \\le a \\lt 10$ et $n$ entier relatif.\n\n- $74\\,000\\,000 = 7{,}4 \\times 10^7$ ; $0{,}000\\,092 = 9{,}2 \\times 10^{-5}$.\n- Calcul : on regroupe, puis on normalise : $(3 \\times 10^5) \\times (4 \\times 10^{-2}) = 12 \\times 10^3 = 1{,}2 \\times 10^4$.\n- Préfixes : G $10^9$ ; M $10^6$ ; k $10^3$ ; m $10^{-3}$ ; µ $10^{-6}$ ; n $10^{-9}$.\n\n[IMAGE_1]\n\n## III. Racine carrée\n\n- $\\sqrt{a}$ ($a \\ge 0$) est le nombre **positif** dont le carré vaut $a$ : $\\left(\\sqrt{a}\\right)^2 = a$.\n- Carré d’aire $A$ : côté $\\sqrt{A}$.\n- Carrés parfaits : $1$ ; $4$ ; $9$ ; $16$ ; $25$ ; $36$ ; $49$ ; $64$ ; $81$ ; $100$ ; $121$ ; $144$.\n- Encadrer : $36 \\lt 37 \\lt 49$ donc $6 \\lt \\sqrt{37} \\lt 7$.\n- $x^2 = a$ : deux solutions $\\sqrt{a}$ et $-\\sqrt{a}$ si $a \\gt 0$ ; aucune si $a \\lt 0$.\n\n[IMAGE_2]\n\n## IV. Les pièges à éviter\n\n::: attention Les 4 erreurs classiques\n1. $2^3 + 2^2 \\neq 2^5$ : les règles des exposants ne concernent pas les sommes.\n2. $\\sqrt{9 + 16} = 5 \\neq \\sqrt{9} + \\sqrt{16} = 7$.\n3. Oublier de normaliser : $24 \\times 10^3$ n’est pas une notation scientifique ($2{,}4 \\times 10^4$).\n4. Confondre $(-5)^2 = 25$ et $-5^2 = -25$.\n:::\n\n::: conseil Réflexe brevet\nTrès grand ou très petit nombre : notation scientifique et contrôle de l’ordre de grandeur. Aire d’un carré : racine carrée. On garde les valeurs exactes et on arrondit à la fin avec $\\approx$.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 2120,
+   "question": "<!-- optitab:1 -->\nÉcrire sous la forme d’une seule puissance.\n\n1. $3^4 \\times 3^2$\n2. $\\dfrac{5^7}{5^3}$\n3. $(2^3)^4$\n4. $7^5 \\times 7^{-2}$\n5. Calculer $(3 \\times 5)^2$ de deux façons différentes.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $3^4 \\times 3^2$\n\n::: methode\n$a^m \\times a^n = a^{m+n}$ : on additionne les exposants.\n:::\n\n::: etape Compter les facteurs\n$(3 \\times 3 \\times 3 \\times 3) \\times (3 \\times 3)$ : $4 + 2 = 6$ facteurs.\n:::\n\n::: resultat\n$$3^4 \\times 3^2 = 3^6$$\n:::\n\n## Question 2 : $\\dfrac{5^7}{5^3}$\n\n::: methode\n$\\dfrac{a^m}{a^n} = a^{m-n}$ : on soustrait les exposants.\n:::\n\n::: etape Simplifier\nOn simplifie $3$ facteurs $5$ en haut et en bas : il en reste $7 - 3 = 4$ au numérateur.\n:::\n\n::: resultat\n$$\\dfrac{5^7}{5^3} = 5^4$$\n:::\n\n## Question 3 : $(2^3)^4$\n\n::: methode\n$(a^m)^n = a^{m \\times n}$ : on multiplie les exposants.\n:::\n\n::: etape Développer\n$(2^3)^4 = 2^3 \\times 2^3 \\times 2^3 \\times 2^3 = 2^{3+3+3+3} = 2^{12}$.\n:::\n\n::: resultat\n$$(2^3)^4 = 2^{12}$$\n:::\n\n## Question 4 : $7^5 \\times 7^{-2}$\n\n::: etape Additionner les exposants\n$5 + (-2) = 3$.\n:::\n\n::: resultat\n$$7^5 \\times 7^{-2} = 7^3$$\n:::\n\n## Question 5 : $(3 \\times 5)^2$\n\n::: etape Façon 1 : la parenthèse d’abord\n$(3 \\times 5)^2 = 15^2 = 225$.\n:::\n\n::: etape Façon 2 : $(a \\times b)^n = a^n \\times b^n$\n$(3 \\times 5)^2 = 3^2 \\times 5^2 = 9 \\times 25 = 225$.\n:::\n\n::: resultat\n$$(3 \\times 5)^2 = 225$$\n:::\n\n::: attention\nOn n’additionne pas les exposants d’une puissance de puissance : $(2^3)^4 = 2^{12}$, et non $2^7$. Et $3^4 \\times 3^2 \\neq 9^6$ : la base reste $3$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3^6$\n2. $5^4$\n3. $2^{12}$\n4. $7^3$\n5. $15^2 = 3^2 \\times 5^2 = 225$",
+   "titre": "Découverte - Appliquer les règles de calcul",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nÉcrire sous la forme d’une seule puissance.\n\n1. $3^4 \\times 3^2$\n2. $\\dfrac{5^7}{5^3}$\n3. $(2^3)^4$\n4. $7^5 \\times 7^{-2}$\n5. Calculer $(3 \\times 5)^2$ de deux façons différentes."
+  },
+  {
+   "id": 2124,
+   "question": "<!-- optitab:1 -->\n1. Calculer $\\left(\\sqrt{5}\\right)^2$.\n2. Calculer $\\sqrt{5^2}$ et $\\sqrt{(-5)^2}$.\n3. Calculer $\\sqrt{16} + \\sqrt{9}$.\n4. Calculer $\\sqrt{16 + 9}$.\n5. Comparer les résultats des questions 3 et 4. Que peut-on en conclure ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\left(\\sqrt{5}\\right)^2$\n\n::: methode\nPar définition, $\\sqrt{a}$ est le nombre positif dont le carré est $a$.\n:::\n\n::: resultat\n$$\\left(\\sqrt{5}\\right)^2 = 5$$\n:::\n\n## Question 2 : $\\sqrt{5^2}$ et $\\sqrt{(-5)^2}$\n\n::: methode\nOn calcule d’abord sous la racine.\n:::\n\n::: etape Calculer sous la racine\n$5^2 = 25$ et $(-5)^2 = 25$.\n:::\n\n::: etape Prendre la racine\n$\\sqrt{25} = 5$ : c’est le nombre **positif** dont le carré vaut $25$.\n:::\n\n::: resultat\n$\\sqrt{5^2} = 5$ et $\\sqrt{(-5)^2} = 5$ (et non $-5$).\n:::\n\n## Question 3 : $\\sqrt{16} + \\sqrt{9}$\n\n::: etape Chaque racine\n$\\sqrt{16} = 4$ et $\\sqrt{9} = 3$.\n:::\n\n::: resultat\n$$\\sqrt{16} + \\sqrt{9} = 7$$\n:::\n\n## Question 4 : $\\sqrt{16 + 9}$\n\n::: etape La somme d’abord\n$16 + 9 = 25$, puis $\\sqrt{25} = 5$.\n:::\n\n::: resultat\n$$\\sqrt{16 + 9} = 5$$\n:::\n\n## Question 5 : Conclusion\n\n::: etape Comparer\n$7 \\neq 5$.\n:::\n\n::: resultat\nEn général, $\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}$ : on ne « coupe » pas une racine carrée sur une somme.\n:::\n\n::: attention\nErreur fréquente en géométrie : écrire $\\sqrt{3^2 + 4^2} = 3 + 4 = 7$. Le bon calcul est $\\sqrt{9 + 16} = \\sqrt{25} = 5$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $5$\n2. $5$ et $5$\n3. $7$\n4. $5$\n5. $\\sqrt{16 + 9} \\neq \\sqrt{16} + \\sqrt{9}$ : la racine d’une somme n’est pas la somme des racines.",
+   "titre": "Découverte - Carré d’une racine et racine d’une somme",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n1. Calculer $\\left(\\sqrt{5}\\right)^2$.\n2. Calculer $\\sqrt{5^2}$ et $\\sqrt{(-5)^2}$.\n3. Calculer $\\sqrt{16} + \\sqrt{9}$.\n4. Calculer $\\sqrt{16 + 9}$.\n5. Comparer les résultats des questions 3 et 4. Que peut-on en conclure ?"
+  },
+  {
+   "id": 2118,
+   "question": "<!-- optitab:1 -->\n1. Écrire le produit $7 \\times 7 \\times 7 \\times 7$ sous la forme d’une puissance, puis le calculer.\n2. Écrire $5 \\times 5 \\times 5$ et $(-3) \\times (-3) \\times (-3) \\times (-3)$ sous forme de puissances, puis les calculer.\n3. Calculer $2^{-3}$ sous forme de fraction.\n4. Calculer $9^0$ et $10^{-1}$.\n5. Écrire $\\dfrac{1}{25}$ sous la forme d’une puissance de $5$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $7 \\times 7 \\times 7 \\times 7$\n\n::: methode\n$a^n$ est le produit de $n$ facteurs égaux à $a$ : on compte les facteurs.\n:::\n\n::: etape Compter les facteurs\nIl y a $4$ facteurs égaux à $7$ : $7 \\times 7 \\times 7 \\times 7 = 7^4$.\n:::\n\n::: etape Calculer\n$7^4 = 49 \\times 49 = 2\\,401$.\n:::\n\n::: resultat\n$$7 \\times 7 \\times 7 \\times 7 = 7^4 = 2\\,401$$\n:::\n\n## Question 2 : Deux autres produits\n\n::: etape Compter les facteurs\n- $5 \\times 5 \\times 5 = 5^3 = 125$ ;\n- $(-3) \\times (-3) \\times (-3) \\times (-3) = (-3)^4$ : $4$ facteurs négatifs, le produit est positif.\n:::\n\n::: etape Calculer $(-3)^4$\n$(-3)^4 = 9 \\times 9 = 81$.\n:::\n\n::: resultat\n$5^3 = 125$ et $(-3)^4 = 81$.\n:::\n\n## Question 3 : $2^{-3}$\n\n::: methode\nPour $a \\neq 0$ : $a^{-n} = \\dfrac{1}{a^n}$.\n:::\n\n::: etape Appliquer\n$$2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8}$$\n:::\n\n::: resultat\n$2^{-3} = \\dfrac{1}{8}$ (un nombre positif).\n:::\n\n## Question 4 : $9^0$ et $10^{-1}$\n\n::: etape Appliquer les définitions\n- $a^0 = 1$ pour $a \\neq 0$, donc $9^0 = 1$ ;\n- $10^{-1} = \\dfrac{1}{10} = 0{,}1$.\n:::\n\n::: resultat\n$9^0 = 1$ et $10^{-1} = 0{,}1$.\n:::\n\n## Question 5 : $\\dfrac{1}{25}$\n\n::: etape Reconnaître une puissance\n$25 = 5^2$, donc $\\dfrac{1}{25} = \\dfrac{1}{5^2} = 5^{-2}$.\n:::\n\n::: resultat\n$$\\dfrac{1}{25} = 5^{-2}$$\n:::\n\n::: attention\nUn exposant négatif ne rend **pas** le nombre négatif : $2^{-3} = \\dfrac{1}{8}$, et non $-8$ ni $-6$. Et $9^0 = 1$, pas $0$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $7^4 = 2\\,401$\n2. $5^3 = 125$ et $(-3)^4 = 81$\n3. $2^{-3} = \\dfrac{1}{8}$\n4. $9^0 = 1$ ; $10^{-1} = 0{,}1$\n5. $\\dfrac{1}{25} = 5^{-2}$",
+   "titre": "Découverte - Comprendre un exposant",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n1. Écrire le produit $7 \\times 7 \\times 7 \\times 7$ sous la forme d’une puissance, puis le calculer.\n2. Écrire $5 \\times 5 \\times 5$ et $(-3) \\times (-3) \\times (-3) \\times (-3)$ sous forme de puissances, puis les calculer.\n3. Calculer $2^{-3}$ sous forme de fraction.\n4. Calculer $9^0$ et $10^{-1}$.\n5. Écrire $\\dfrac{1}{25}$ sous la forme d’une puissance de $5$."
+  },
+  {
+   "id": 2121,
+   "question": "<!-- optitab:1 -->\n1. Écrire $74\\,000\\,000$ en notation scientifique.\n2. Écrire $0{,}000\\,092$ en notation scientifique.\n3. Écrire $3\\,450$ en notation scientifique.\n4. Écrire $0{,}06$ en notation scientifique.\n5. L’écriture $25 \\times 10^3$ est-elle une notation scientifique ? Sinon, la corriger.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $74\\,000\\,000$\n\n::: methode\nOn place la virgule après le premier chiffre non nul, puis on compte de combien de rangs elle s’est déplacée.\n:::\n\n::: etape Déplacer la virgule\n$74\\,000\\,000 = 7{,}4 \\times 10\\,000\\,000$ : la virgule a reculé de $7$ rangs.\n:::\n\n::: resultat\n$$74\\,000\\,000 = 7{,}4 \\times 10^7$$\n:::\n\n## Question 2 : $0{,}000\\,092$\n\n::: etape Déplacer la virgule\nLe premier chiffre non nul est $9$ : $0{,}000\\,092 = 9{,}2 \\times 0{,}000\\,01$, la virgule avance de $5$ rangs.\n:::\n\n::: resultat\n$0{,}000\\,092 = 9{,}2 \\times 10^{-5}$ (nombre plus petit que $1$ : exposant négatif).\n:::\n\n## Question 3 : $3\\,450$\n\n::: etape Déplacer la virgule\n$3\\,450 = 3{,}45 \\times 1\\,000$.\n:::\n\n::: resultat\n$$3\\,450 = 3{,}45 \\times 10^3$$\n:::\n\n## Question 4 : $0{,}06$\n\n::: etape Déplacer la virgule\n$0{,}06 = 6 \\times 0{,}01$.\n:::\n\n::: resultat\n$$0{,}06 = 6 \\times 10^{-2}$$\n:::\n\n## Question 5 : $25 \\times 10^3$\n\n::: methode\nVérifier la condition $1 \\le a \\lt 10$.\n:::\n\n::: etape Tester et normaliser\n$25 \\ge 10$ : ce n’est pas une notation scientifique. $25 = 2{,}5 \\times 10^1$, donc $25 \\times 10^3 = 2{,}5 \\times 10^{1+3}$.\n:::\n\n::: resultat\nNon ; la notation scientifique est $2{,}5 \\times 10^4$.\n:::\n\n::: attention\nContrôle rapide : un nombre plus grand que $10$ a un exposant positif, un nombre plus petit que $1$ a un exposant négatif. Écrire $0{,}06 = 6 \\times 10^2$ est une erreur de sens.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $7{,}4 \\times 10^7$\n2. $9{,}2 \\times 10^{-5}$\n3. $3{,}45 \\times 10^3$\n4. $6 \\times 10^{-2}$\n5. Non : $2{,}5 \\times 10^4$",
+   "titre": "Découverte - Écrire en notation scientifique",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n1. Écrire $74\\,000\\,000$ en notation scientifique.\n2. Écrire $0{,}000\\,092$ en notation scientifique.\n3. Écrire $3\\,450$ en notation scientifique.\n4. Écrire $0{,}06$ en notation scientifique.\n5. L’écriture $25 \\times 10^3$ est-elle une notation scientifique ? Sinon, la corriger."
+  },
+  {
+   "id": 2123,
+   "question": "<!-- optitab:1 -->\nVoici quelques longueurs, en mètres :\n\n| Objet | Longueur (m) |\n|---|---|\n| virus | $0{,}000\\,000\\,1$ |\n| bactérie | $0{,}000\\,001$ |\n| épaisseur d’un cheveu | $0{,}000\\,1$ |\n| terrain de football | $100$ |\n| distance Paris – Lyon | $400\\,000$ |\n\n[IMAGE_1]\n\n1. Écrire la taille du virus et celle de la bactérie sous la forme d’une puissance de $10$.\n2. Écrire l’épaisseur d’un cheveu et la longueur du terrain sous la forme d’une puissance de $10$.\n3. Donner l’ordre de grandeur de la distance Paris – Lyon (la puissance de $10$ la plus proche dans l’écriture $a \\times 10^n$).\n4. Placer les cinq objets sur l’axe gradué en puissances de $10$ ci-dessus.\n5. Combien de fois le terrain de football est-il plus long que la bactérie ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Virus et bactérie\n\n::: methode\n$10^{-n}$ s’écrit avec un $1$ à la $n$-ième décimale : on compte la position du chiffre $1$ après la virgule.\n:::\n\n::: etape Compter les décimales\n- $0{,}000\\,000\\,1$ : le $1$ est à la $7$ᵉ décimale, donc $10^{-7}$ ;\n- $0{,}000\\,001$ : le $1$ est à la $6$ᵉ décimale, donc $10^{-6}$.\n:::\n\n::: resultat\nVirus : $10^{-7}$ m ; bactérie : $10^{-6}$ m.\n:::\n\n## Question 2 : Cheveu et terrain\n\n::: etape Compter\n- $0{,}000\\,1$ : $1$ à la $4$ᵉ décimale, donc $10^{-4}$ ;\n- $100 = 10 \\times 10 = 10^2$.\n:::\n\n::: resultat\nCheveu : $10^{-4}$ m ; terrain : $10^2$ m.\n:::\n\n## Question 3 : Paris – Lyon\n\n::: etape Écriture scientifique\n$400\\,000 = 4 \\times 10^5$.\n:::\n\n::: resultat\nL’ordre de grandeur de la distance Paris – Lyon est $10^5$ m (environ $400$ km).\n:::\n\n## Question 4 : Placer sur l’axe\n\n::: etape Repérer les exposants\nVirus : $-7$ ; bactérie : $-6$ ; cheveu : $-4$ ; terrain : $2$ ; Paris – Lyon : environ $5$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nChaque objet est placé à la graduation de son exposant : plus l’exposant est grand, plus l’objet est grand.\n:::\n\n## Question 5 : Terrain et bactérie\n\n::: methode\n« Combien de fois plus long » : on divise, avec la règle $\\dfrac{10^m}{10^n} = 10^{m-n}$.\n:::\n\n::: etape Diviser\n$$\\dfrac{10^2}{10^{-6}} = 10^{2 - (-6)} = 10^{8}$$\n:::\n\n::: resultat\nLe terrain est $10^8$ fois (cent millions de fois) plus long que la bactérie.\n:::\n\n::: attention\nSur cet axe, deux graduations voisines ne diffèrent pas de $1$ m : on **multiplie** par $10$ à chaque graduation. Et $2 - (-6) = 8$, pas $-4$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Virus : $10^{-7}$ m ; bactérie : $10^{-6}$ m\n2. Cheveu : $10^{-4}$ m ; terrain : $10^2$ m\n3. $10^5$ m\n4. Voir la figure du corrigé.\n5. $10^8$ fois",
+   "titre": "Découverte - Puissances de 10 et ordres de grandeur",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nVoici quelques longueurs, en mètres :\n\n| Objet | Longueur (m) |\n|---|---|\n| virus | $0{,}000\\,000\\,1$ |\n| bactérie | $0{,}000\\,001$ |\n| épaisseur d’un cheveu | $0{,}000\\,1$ |\n| terrain de football | $100$ |\n| distance Paris – Lyon | $400\\,000$ |\n\n[IMAGE_1]\n\n1. Écrire la taille du virus et celle de la bactérie sous la forme d’une puissance de $10$.\n2. Écrire l’épaisseur d’un cheveu et la longueur du terrain sous la forme d’une puissance de $10$.\n3. Donner l’ordre de grandeur de la distance Paris – Lyon (la puissance de $10$ la plus proche dans l’écriture $a \\times 10^n$).\n4. Placer les cinq objets sur l’axe gradué en puissances de $10$ ci-dessus.\n5. Combien de fois le terrain de football est-il plus long que la bactérie ?"
+  },
+  {
+   "id": 2119,
+   "question": "<!-- optitab:1 -->\nCalculer :\n\n1. $(-5)^2$\n2. $-5^2$\n3. $(-2)^3$\n4. $(-2)^4$\n5. $(-1)^{10}$ et $(-1)^{15}$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $(-5)^2$\n\n::: methode\nAvec les parenthèses, l’exposant porte sur le nombre $-5$ tout entier.\n:::\n\n::: etape Écrire le produit\n$(-5)^2 = (-5) \\times (-5) = 25$ (deux facteurs négatifs).\n:::\n\n::: resultat\n$$(-5)^2 = 25$$\n:::\n\n## Question 2 : $-5^2$\n\n::: methode\nSans parenthèses, la puissance est prioritaire : on calcule $5^2$, puis on prend l’opposé.\n:::\n\n::: etape Calculer\n$-5^2 = -(5 \\times 5) = -25$.\n:::\n\n::: resultat\n$$-5^2 = -25$$\n:::\n\n## Question 3 : $(-2)^3$\n\n::: etape Écrire le produit\n$(-2) \\times (-2) \\times (-2) = 4 \\times (-2) = -8$ : trois facteurs négatifs, le produit est négatif.\n:::\n\n::: resultat\n$$(-2)^3 = -8$$\n:::\n\n## Question 4 : $(-2)^4$\n\n::: etape Écrire le produit\n$(-2)^4 = (-2)^3 \\times (-2) = (-8) \\times (-2) = 16$.\n:::\n\n::: resultat\n$$(-2)^4 = 16$$\n:::\n\n## Question 5 : $(-1)^{10}$ et $(-1)^{15}$\n\n::: methode\nUne puissance d’un nombre négatif est positive si l’exposant est pair, négative s’il est impair.\n:::\n\n::: etape Regarder la parité\n$10$ est pair et $15$ est impair ; de plus $1^{10} = 1^{15} = 1$.\n:::\n\n::: resultat\n$(-1)^{10} = 1$ et $(-1)^{15} = -1$.\n:::\n\n::: attention\nÀ la calculatrice, taper `-5²` donne $-25$ : pour élever $-5$ au carré, il faut taper les parenthèses `(-5)²`.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $25$\n2. $-25$\n3. $-8$\n4. $16$\n5. $1$ et $-1$",
+   "titre": "Découverte - Puissances et signes",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nCalculer :\n\n1. $(-5)^2$\n2. $-5^2$\n3. $(-2)^3$\n4. $(-2)^4$\n5. $(-1)^{10}$ et $(-1)^{15}$"
+  },
+  {
+   "id": 2122,
+   "question": "<!-- optitab:1 -->\nCalculer sans calculatrice.\n\n1. $\\sqrt{144}$\n2. $\\sqrt{0{,}81}$\n3. $\\sqrt{\\dfrac{49}{64}}$\n4. $\\sqrt{225}$\n5. $\\sqrt{1}$, $\\sqrt{0}$ et $\\sqrt{10^4}$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\sqrt{144}$\n\n::: methode\n$\\sqrt{a}$ est le nombre **positif** dont le carré vaut $a$ : on cherche ce nombre parmi les carrés connus.\n:::\n\n::: etape Chercher le carré\n$12^2 = 144$ et $12 \\ge 0$.\n:::\n\n::: resultat\n$$\\sqrt{144} = 12$$\n:::\n\n## Question 2 : $\\sqrt{0{,}81}$\n\n::: etape Chercher le carré\n$0{,}9^2 = 0{,}81$ et $0{,}9 \\ge 0$.\n:::\n\n::: resultat\n$$\\sqrt{0{,}81} = 0{,}9$$\n:::\n\n## Question 3 : $\\sqrt{\\dfrac{49}{64}}$\n\n::: etape Chercher le carré\n$\\left(\\dfrac{7}{8}\\right)^2 = \\dfrac{49}{64}$ et $\\dfrac{7}{8} \\ge 0$.\n:::\n\n::: resultat\n$$\\sqrt{\\dfrac{49}{64}} = \\dfrac{7}{8}$$\n:::\n\n## Question 4 : $\\sqrt{225}$\n\n::: etape Encadrer, puis tester\n$14^2 = 196$ et $16^2 = 256$ ; on teste $15^2 = 225$.\n:::\n\n::: resultat\n$$\\sqrt{225} = 15$$\n:::\n\n## Question 5 : $\\sqrt{1}$, $\\sqrt{0}$ et $\\sqrt{10^4}$\n\n::: etape Chaque nombre\n- $1^2 = 1$, donc $\\sqrt{1} = 1$ ;\n- $0^2 = 0$, donc $\\sqrt{0} = 0$ ;\n- $10^4 = 10\\,000 = 100^2$, donc $\\sqrt{10^4} = 100$.\n:::\n\n::: resultat\n$\\sqrt{1} = 1$ ; $\\sqrt{0} = 0$ ; $\\sqrt{10^4} = 100$.\n:::\n\n::: attention\n$\\sqrt{0{,}81} \\neq 0{,}09$ : on vérifie toujours en élevant au carré, $0{,}09^2 = 0{,}0081$. De même, $\\sqrt{144}$ n’est pas $72$ (la moitié) : la racine carrée n’est pas une division par $2$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $12$\n2. $0{,}9$\n3. $\\dfrac{7}{8}$\n4. $15$\n5. $1$ ; $0$ ; $100$",
+   "titre": "Découverte - Racines carrées des carrés parfaits",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nCalculer sans calculatrice.\n\n1. $\\sqrt{144}$\n2. $\\sqrt{0{,}81}$\n3. $\\sqrt{\\dfrac{49}{64}}$\n4. $\\sqrt{225}$\n5. $\\sqrt{1}$, $\\sqrt{0}$ et $\\sqrt{10^4}$"
+  },
+  {
+   "id": 2131,
+   "question": "<!-- optitab:1 -->\nUn carré a une aire de $169$ cm².\n\n[IMAGE_1]\n\n1. Calculer la longueur de son côté.\n2. En déduire son périmètre.\n3. Un autre carré a un côté de $\\sqrt{7}$ cm. Calculer son aire.\n4. Un troisième carré a un côté de $1{,}5$ cm. Calculer son aire.\n5. Un dernier carré a une aire de $32$ cm². Donner la valeur exacte de son côté, puis l’encadrer entre deux entiers et en donner l’arrondi au dixième.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Côté du carré d’aire $169$ cm²\n\n::: methode\nL’aire d’un carré de côté $c$ est $c^2$ ; si l’aire vaut $A$, le côté (positif) vaut $\\sqrt{A}$.\n:::\n\n::: etape Chercher le côté\n$c^2 = 169$ et $c \\gt 0$, donc $c = \\sqrt{169} = 13$ car $13^2 = 169$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe côté mesure $13$ cm.\n:::\n\n## Question 2 : Périmètre\n\n::: etape Calculer\n$4 \\times 13 = 52$.\n:::\n\n::: resultat\nLe périmètre vaut $52$ cm.\n:::\n\n## Question 3 : Côté $\\sqrt{7}$ cm\n\n::: etape Élever au carré\n$\\left(\\sqrt{7}\\right)^2 = 7$.\n:::\n\n::: resultat\nL’aire vaut $7$ cm².\n:::\n\n## Question 4 : Côté $1{,}5$ cm\n\n::: etape Élever au carré\n$1{,}5^2 = 1{,}5 \\times 1{,}5 = 2{,}25$.\n:::\n\n::: resultat\nL’aire vaut $2{,}25$ cm².\n:::\n\n## Question 5 : Aire $32$ cm²\n\n::: etape Valeur exacte\n$c = \\sqrt{32}$ cm.\n:::\n\n::: etape Encadrer\n$5^2 = 25 \\lt 32 \\lt 36 = 6^2$, donc $5 \\lt \\sqrt{32} \\lt 6$. Au dixième : $5{,}6^2 = 31{,}36 \\lt 32 \\lt 32{,}49 = 5{,}7^2$.\n:::\n\n::: etape Arrondir\n$5{,}65^2 = 31{,}922\\,5 \\lt 32$, donc $\\sqrt{32} \\gt 5{,}65$.\n:::\n\n::: resultat\nLe côté mesure $\\sqrt{32}$ cm $\\approx 5{,}7$ cm, avec $5 \\lt \\sqrt{32} \\lt 6$.\n:::\n\n::: attention\nLe côté d’un carré d’aire $169$ cm² n’est pas $169 \\div 4$ (c’est le périmètre qu’on divise par $4$) ni $169 \\div 2$ : c’est $\\sqrt{169}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $13$ cm\n2. $52$ cm\n3. $7$ cm²\n4. $2{,}25$ cm²\n5. $\\sqrt{32}$ cm ; $5 \\lt \\sqrt{32} \\lt 6$ ; $\\approx 5{,}7$ cm",
+   "titre": "Entraînement - Aire et côté d’un carré",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn carré a une aire de $169$ cm².\n\n[IMAGE_1]\n\n1. Calculer la longueur de son côté.\n2. En déduire son périmètre.\n3. Un autre carré a un côté de $\\sqrt{7}$ cm. Calculer son aire.\n4. Un troisième carré a un côté de $1{,}5$ cm. Calculer son aire.\n5. Un dernier carré a une aire de $32$ cm². Donner la valeur exacte de son côté, puis l’encadrer entre deux entiers et en donner l’arrondi au dixième."
+  },
+  {
+   "id": 2130,
+   "question": "<!-- optitab:1 -->\n1. Comparer $2^{10}$ et $10^3$.\n2. Calculer $3^4$, $4^3$ et $2^6$, puis les ranger dans l’ordre croissant.\n3. Montrer, avec une règle de calcul, que $4^3 = 2^6$.\n4. Comparer $(-3)^4$ et $-3^4$.\n5. Comparer $5^0$ et $0^5$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $2^{10}$ et $10^3$\n\n::: methode\nCalculer chaque puissance, puis comparer.\n:::\n\n::: etape Calculer\n$2^{10} = 2^5 \\times 2^5 = 32 \\times 32 = 1\\,024$ et $10^3 = 1\\,000$.\n:::\n\n::: resultat\n$2^{10} \\gt 10^3$ (de peu : $1\\,024 \\gt 1\\,000$).\n:::\n\n## Question 2 : Ranger $3^4$, $4^3$ et $2^6$\n\n::: etape Calculer\n$3^4 = 81$ ; $4^3 = 64$ ; $2^6 = 64$.\n:::\n\n::: resultat\n$4^3 = 2^6 \\lt 3^4$.\n:::\n\n## Question 3 : $4^3 = 2^6$\n\n::: methode\nÉcrire $4$ comme une puissance de $2$, puis utiliser $(a^m)^n = a^{m \\times n}$.\n:::\n\n::: etape Appliquer\n$4^3 = (2^2)^3 = 2^{2 \\times 3} = 2^6$.\n:::\n\n::: resultat\n$$4^3 = 2^6$$\n:::\n\n## Question 4 : $(-3)^4$ et $-3^4$\n\n::: etape Calculer\n$(-3)^4 = 81$ (exposant pair) et $-3^4 = -(3^4) = -81$.\n:::\n\n::: resultat\n$(-3)^4 \\gt -3^4$.\n:::\n\n## Question 5 : $5^0$ et $0^5$\n\n::: etape Calculer\n$5^0 = 1$ (exposant nul) et $0^5 = 0 \\times 0 \\times 0 \\times 0 \\times 0 = 0$.\n:::\n\n::: resultat\n$5^0 \\gt 0^5$.\n:::\n\n::: attention\nOn ne compare pas des puissances en regardant seulement les exposants ou seulement les bases : $3^4 \\gt 4^3$ alors que $3 \\lt 4$. Il faut calculer ou se ramener à une même base.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2^{10} = 1\\,024 \\gt 1\\,000 = 10^3$\n2. $4^3 = 2^6 = 64 \\lt 81 = 3^4$\n3. $4^3 = (2^2)^3 = 2^6$\n4. $81 \\gt -81$\n5. $1 \\gt 0$",
+   "titre": "Entraînement - Comparer des puissances",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n1. Comparer $2^{10}$ et $10^3$.\n2. Calculer $3^4$, $4^3$ et $2^6$, puis les ranger dans l’ordre croissant.\n3. Montrer, avec une règle de calcul, que $4^3 = 2^6$.\n4. Comparer $(-3)^4$ et $-3^4$.\n5. Comparer $5^0$ et $0^5$."
+  },
+  {
+   "id": 2187,
+   "question": "<!-- optitab:1 -->\n1. Calculer $\\dfrac{8{,}4 \\times 10^{-3}}{2{,}1 \\times 10^5}$ en notation scientifique.\n2. Le résultat de la question 1 est-il un grand ou un petit nombre ? Était-ce prévisible ?\n3. Calculer $\\dfrac{9 \\times 10^4}{3 \\times 10^{-2}}$ en notation scientifique.\n4. Écrire le résultat de la question 1 en écriture décimale.\n5. Lequel des résultats des questions 1 et 3 est le plus grand ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\dfrac{8{,}4 \\times 10^{-3}}{2{,}1 \\times 10^5}$\n\n::: methode\nOn sépare les nombres et les puissances de $10$ : $\\dfrac{a \\times 10^m}{b \\times 10^n} = \\dfrac{a}{b} \\times 10^{m-n}$.\n:::\n\n::: etape Séparer\n$$\\dfrac{8{,}4}{2{,}1} \\times \\dfrac{10^{-3}}{10^5} = 4 \\times 10^{-3-5}$$\n:::\n\n::: etape Calculer l’exposant\n$-3 - 5 = -8$.\n:::\n\n::: resultat\n$$\\dfrac{8{,}4 \\times 10^{-3}}{2{,}1 \\times 10^5} = 4 \\times 10^{-8}$$\n:::\n\n## Question 2 : Grand ou petit ?\n\n::: etape Raisonner\nOn divise un petit nombre ($0{,}008\\,4$) par un grand nombre ($210\\,000$) : le quotient est très petit.\n:::\n\n::: resultat\nC’est un très petit nombre, ce qui était prévisible : l’exposant $-8$ est cohérent.\n:::\n\n## Question 3 : $\\dfrac{9 \\times 10^4}{3 \\times 10^{-2}}$\n\n::: etape Séparer\n$\\dfrac{9}{3} \\times 10^{4-(-2)} = 3 \\times 10^{6}$.\n:::\n\n::: resultat\n$$\\dfrac{9 \\times 10^4}{3 \\times 10^{-2}} = 3 \\times 10^6$$\n:::\n\n## Question 4 : Écriture décimale de $4 \\times 10^{-8}$\n\n::: etape Décaler la virgule de $8$ rangs vers la gauche\n$4 \\times 10^{-8} = 0{,}000\\,000\\,04$ ($4$ est à la $8$ᵉ décimale).\n:::\n\n::: resultat\n$$4 \\times 10^{-8} = 0{,}000\\,000\\,04$$\n:::\n\n## Question 5 : Comparer\n\n::: methode\nEn notation scientifique, on compare d’abord les exposants.\n:::\n\n::: resultat\n$3 \\times 10^6 \\gt 4 \\times 10^{-8}$ : le résultat de la question 3 est le plus grand ($6 \\gt -8$).\n:::\n\n::: attention\nDiviser par $10^{-2}$, c’est multiplier par $10^2$ : $4 - (-2) = 6$. L’erreur fréquente est d’écrire $4 - 2 = 2$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $4 \\times 10^{-8}$\n2. Très petit : petit nombre divisé par un grand.\n3. $3 \\times 10^6$\n4. $0{,}000\\,000\\,04$\n5. $3 \\times 10^6$",
+   "titre": "Entraînement - Diviser en notation scientifique",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n1. Calculer $\\dfrac{8{,}4 \\times 10^{-3}}{2{,}1 \\times 10^5}$ en notation scientifique.\n2. Le résultat de la question 1 est-il un grand ou un petit nombre ? Était-ce prévisible ?\n3. Calculer $\\dfrac{9 \\times 10^4}{3 \\times 10^{-2}}$ en notation scientifique.\n4. Écrire le résultat de la question 1 en écriture décimale.\n5. Lequel des résultats des questions 1 et 3 est le plus grand ?"
+  },
+  {
+   "id": 2188,
+   "question": "<!-- optitab:1 -->\nSans calculatrice (sauf pour des produits de décimaux) :\n\n1. Encadrer $\\sqrt{37}$ entre deux entiers consécutifs.\n2. Encadrer $\\sqrt{37}$ entre deux dixièmes consécutifs.\n3. En calculant $6{,}05^2$, donner l’arrondi de $\\sqrt{37}$ au dixième.\n4. Encadrer $\\sqrt{90}$ entre deux entiers consécutifs, puis entre deux dixièmes consécutifs.\n5. En calculant $9{,}45^2$, donner l’arrondi de $\\sqrt{90}$ au dixième.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\sqrt{37}$ entre deux entiers\n\n::: methode\nEncadrer le nombre entre deux carrés parfaits consécutifs : pour des nombres positifs, les carrés et les racines sont rangés dans le même ordre.\n:::\n\n::: etape Carrés voisins\n$6^2 = 36 \\lt 37 \\lt 49 = 7^2$.\n:::\n\n::: resultat\n$$6 \\lt \\sqrt{37} \\lt 7$$\n:::\n\n## Question 2 : Au dixième\n\n::: etape Tester les dixièmes après $6$\n$6{,}0^2 = 36 \\lt 37$ et $6{,}1^2 = 37{,}21 \\gt 37$.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$$6{,}0 \\lt \\sqrt{37} \\lt 6{,}1$$\n:::\n\n## Question 3 : Arrondi au dixième\n\n::: methode\nComparer $\\sqrt{37}$ au milieu $6{,}05$ de l’encadrement.\n:::\n\n::: etape Calculer $6{,}05^2$\n$6{,}05^2 = 36{,}602\\,5 \\lt 37$, donc $6{,}05 \\lt \\sqrt{37}$ : $\\sqrt{37}$ est plus proche de $6{,}1$.\n:::\n\n::: resultat\n$$\\sqrt{37} \\approx 6{,}1$$\n:::\n\n## Question 4 : $\\sqrt{90}$\n\n::: etape Entre deux entiers\n$9^2 = 81 \\lt 90 \\lt 100 = 10^2$, donc $9 \\lt \\sqrt{90} \\lt 10$.\n:::\n\n::: etape Entre deux dixièmes\n$9{,}4^2 = 88{,}36 \\lt 90$ et $9{,}5^2 = 90{,}25 \\gt 90$.\n:::\n\n::: resultat\n$9 \\lt \\sqrt{90} \\lt 10$ et $9{,}4 \\lt \\sqrt{90} \\lt 9{,}5$.\n:::\n\n## Question 5 : Arrondi de $\\sqrt{90}$\n\n::: etape Calculer $9{,}45^2$\n$9{,}45^2 = 89{,}302\\,5 \\lt 90$, donc $9{,}45 \\lt \\sqrt{90} \\lt 9{,}5$.\n:::\n\n::: resultat\n$$\\sqrt{90} \\approx 9{,}5$$\n:::\n\n::: attention\nEncadrer $\\sqrt{37}$ entre $6$ et $7$ ne suffit pas pour arrondir à l’unité ou au dixième : il faut savoir de quel côté du milieu se trouve la racine.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6 \\lt \\sqrt{37} \\lt 7$\n2. $6{,}0 \\lt \\sqrt{37} \\lt 6{,}1$\n3. $\\sqrt{37} \\approx 6{,}1$\n4. $9 \\lt \\sqrt{90} \\lt 10$ ; $9{,}4 \\lt \\sqrt{90} \\lt 9{,}5$\n5. $\\sqrt{90} \\approx 9{,}5$",
+   "titre": "Entraînement - Encadrer une racine carrée",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nSans calculatrice (sauf pour des produits de décimaux) :\n\n1. Encadrer $\\sqrt{37}$ entre deux entiers consécutifs.\n2. Encadrer $\\sqrt{37}$ entre deux dixièmes consécutifs.\n3. En calculant $6{,}05^2$, donner l’arrondi de $\\sqrt{37}$ au dixième.\n4. Encadrer $\\sqrt{90}$ entre deux entiers consécutifs, puis entre deux dixièmes consécutifs.\n5. En calculant $9{,}45^2$, donner l’arrondi de $\\sqrt{90}$ au dixième."
+  },
+  {
+   "id": 2186,
+   "question": "<!-- optitab:1 -->\n1. Pour calculer $(6 \\times 10^8) \\times (4 \\times 10^{-5})$, regrouper les nombres et les puissances de $10$.\n2. Donner le résultat de la question 1 en notation scientifique.\n3. Calculer $(2 \\times 10^3) \\times (3{,}5 \\times 10^4)$ en notation scientifique.\n4. Calculer $(5 \\times 10^{-2})^2$ en notation scientifique.\n5. Écrire le résultat de la question 2 en écriture décimale.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Regrouper\n\n::: methode\nUn produit peut se calculer dans n’importe quel ordre : on regroupe les facteurs de même nature.\n:::\n\n::: etape Regrouper\n$$\n\\begin{aligned}\n(6 \\times 10^8) \\times (4 \\times 10^{-5}) &= (6 \\times 4) \\times (10^8 \\times 10^{-5}) \\\\\n&= 24 \\times 10^{3}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$(6 \\times 10^8) \\times (4 \\times 10^{-5}) = 24 \\times 10^3$.\n:::\n\n## Question 2 : Normaliser\n\n::: methode\n$24 \\ge 10$ : on écrit $24 = 2{,}4 \\times 10^1$.\n:::\n\n::: etape Normaliser\n$24 \\times 10^3 = 2{,}4 \\times 10^1 \\times 10^3 = 2{,}4 \\times 10^4$.\n:::\n\n::: resultat\n$$2{,}4 \\times 10^4$$\n:::\n\n## Question 3 : $(2 \\times 10^3) \\times (3{,}5 \\times 10^4)$\n\n::: etape Regrouper\n$(2 \\times 3{,}5) \\times 10^{3+4} = 7 \\times 10^7$ ; $7$ est bien entre $1$ et $10$.\n:::\n\n::: resultat\n$$7 \\times 10^7$$\n:::\n\n## Question 4 : $(5 \\times 10^{-2})^2$\n\n::: methode\n$(a \\times b)^2 = a^2 \\times b^2$ et $(10^{-2})^2 = 10^{-4}$.\n:::\n\n::: etape Élever chaque facteur au carré\n$(5 \\times 10^{-2})^2 = 5^2 \\times 10^{-4} = 25 \\times 10^{-4}$.\n:::\n\n::: etape Normaliser\n$25 \\times 10^{-4} = 2{,}5 \\times 10^1 \\times 10^{-4} = 2{,}5 \\times 10^{-3}$.\n:::\n\n::: resultat\n$$(5 \\times 10^{-2})^2 = 2{,}5 \\times 10^{-3}$$\n:::\n\n## Question 5 : Écriture décimale\n\n::: etape Décaler la virgule\n$2{,}4 \\times 10^4$ : on décale la virgule de $4$ rangs vers la droite.\n:::\n\n::: resultat\n$2{,}4 \\times 10^4 = 24\\,000$.\n:::\n\n::: attention\nEn normalisant, l’exposant **augmente** quand le nombre devant diminue : $24 \\times 10^3 = 2{,}4 \\times 10^4$, et non $2{,}4 \\times 10^2$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $24 \\times 10^3$\n2. $2{,}4 \\times 10^4$\n3. $7 \\times 10^7$\n4. $2{,}5 \\times 10^{-3}$\n5. $24\\,000$",
+   "titre": "Entraînement - Multiplier en notation scientifique",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n1. Pour calculer $(6 \\times 10^8) \\times (4 \\times 10^{-5})$, regrouper les nombres et les puissances de $10$.\n2. Donner le résultat de la question 1 en notation scientifique.\n3. Calculer $(2 \\times 10^3) \\times (3{,}5 \\times 10^4)$ en notation scientifique.\n4. Calculer $(5 \\times 10^{-2})^2$ en notation scientifique.\n5. Écrire le résultat de la question 2 en écriture décimale."
+  },
+  {
+   "id": 2189,
+   "question": "<!-- optitab:1 -->\nUn élève affirme : « pour tous nombres positifs $a$ et $b$, $\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$ ».\n\n1. Tester cette affirmation avec $a = 9$ et $b = 16$. Que peut-on conclure ?\n2. Calculer $\\sqrt{36 + 64}$ et $\\sqrt{36} + \\sqrt{64}$.\n3. On s’intéresse maintenant à l’égalité $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$. La tester avec $a = 4$ et $b = 9$.\n4. La tester avec $a = 16$ et $b = 25$.\n5. En admettant que cette seconde égalité est vraie pour tous nombres positifs, calculer $\\sqrt{36 \\times 25}$ sans calculer $36 \\times 25$, puis vérifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Tester avec $9$ et $16$\n\n::: methode\nPour montrer qu’une affirmation générale est fausse, un seul **contre-exemple** suffit.\n:::\n\n::: etape Calculer les deux membres\n- $\\sqrt{9 + 16} = \\sqrt{25} = 5$ ;\n- $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$.\n:::\n\n::: resultat\n$5 \\neq 7$ : l’affirmation est **fausse**.\n:::\n\n## Question 2 : Un deuxième exemple\n\n::: etape Calculer\n$\\sqrt{36 + 64} = \\sqrt{100} = 10$ et $\\sqrt{36} + \\sqrt{64} = 6 + 8 = 14$.\n:::\n\n::: resultat\n$10 \\neq 14$ : on retrouve que la racine d’une somme n’est pas la somme des racines.\n:::\n\n## Question 3 : Produit avec $4$ et $9$\n\n::: etape Calculer les deux membres\n$\\sqrt{4 \\times 9} = \\sqrt{36} = 6$ et $\\sqrt{4} \\times \\sqrt{9} = 2 \\times 3 = 6$.\n:::\n\n::: resultat\nL’égalité est vérifiée pour $a = 4$ et $b = 9$.\n:::\n\n## Question 4 : Produit avec $16$ et $25$\n\n::: etape Calculer les deux membres\n$\\sqrt{16 \\times 25} = \\sqrt{400} = 20$ et $\\sqrt{16} \\times \\sqrt{25} = 4 \\times 5 = 20$.\n:::\n\n::: resultat\nL’égalité est encore vérifiée.\n:::\n\n::: remarque\nDes exemples ne **démontrent** pas une propriété générale. Cette égalité est bien vraie pour tous $a \\ge 0$ et $b \\ge 0$ : elle sera démontrée en Seconde.\n:::\n\n## Question 5 : $\\sqrt{36 \\times 25}$\n\n::: etape Utiliser l’égalité\n$\\sqrt{36 \\times 25} = \\sqrt{36} \\times \\sqrt{25} = 6 \\times 5 = 30$.\n:::\n\n::: etape Vérifier\n$36 \\times 25 = 900$ et $30^2 = 900$.\n:::\n\n::: resultat\n$$\\sqrt{36 \\times 25} = 30$$\n:::\n\n::: attention\nUn exemple qui « marche » ne prouve rien, un contre-exemple suffit à prouver qu’une affirmation est fausse.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $5 \\neq 7$ : affirmation fausse.\n2. $10$ et $14$\n3. $6 = 6$ : vérifiée.\n4. $20 = 20$ : vérifiée.\n5. $30$",
+   "titre": "Entraînement - Tester des égalités avec des racines",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn élève affirme : « pour tous nombres positifs $a$ et $b$, $\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$ ».\n\n1. Tester cette affirmation avec $a = 9$ et $b = 16$. Que peut-on conclure ?\n2. Calculer $\\sqrt{36 + 64}$ et $\\sqrt{36} + \\sqrt{64}$.\n3. On s’intéresse maintenant à l’égalité $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$. La tester avec $a = 4$ et $b = 9$.\n4. La tester avec $a = 16$ et $b = 25$.\n5. En admettant que cette seconde égalité est vraie pour tous nombres positifs, calculer $\\sqrt{36 \\times 25}$ sans calculer $36 \\times 25$, puis vérifier."
+  },
+  {
+   "id": 2128,
+   "question": "<!-- optitab:1 -->\nOn rappelle : giga (G) $= 10^9$ ; méga (M) $= 10^6$ ; kilo (k) $= 10^3$ ; milli (m) $= 10^{-3}$ ; micro (µ) $= 10^{-6}$ ; nano (n) $= 10^{-9}$.\n\n1. Convertir $3$ km et $250$ mm en mètres, en notation scientifique.\n2. Un globule blanc mesure environ $12$ µm. Convertir cette longueur en mètres, en notation scientifique.\n3. Un transistor de processeur mesure environ $45$ nm. Convertir en mètres, en notation scientifique.\n4. Une clé USB a une capacité de $64$ Go. Combien d’octets cela représente-t-il ?\n5. Combien de photos de $4$ Mo peut-on enregistrer sur cette clé ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $3$ km et $250$ mm\n\n::: methode\nOn remplace le préfixe par sa puissance de $10$, puis on normalise.\n:::\n\n::: etape Remplacer les préfixes\n- $3$ km $= 3 \\times 10^3$ m ;\n- $250$ mm $= 250 \\times 10^{-3}$ m $= 2{,}5 \\times 10^2 \\times 10^{-3}$ m.\n:::\n\n::: resultat\n$3$ km $= 3 \\times 10^3$ m et $250$ mm $= 2{,}5 \\times 10^{-1}$ m.\n:::\n\n## Question 2 : $12$ µm\n\n::: etape Remplacer et normaliser\n$12$ µm $= 12 \\times 10^{-6}$ m $= 1{,}2 \\times 10^1 \\times 10^{-6}$ m.\n:::\n\n::: resultat\n$12$ µm $= 1{,}2 \\times 10^{-5}$ m.\n:::\n\n## Question 3 : $45$ nm\n\n::: etape Remplacer et normaliser\n$45$ nm $= 45 \\times 10^{-9}$ m $= 4{,}5 \\times 10^1 \\times 10^{-9}$ m.\n:::\n\n::: resultat\n$45$ nm $= 4{,}5 \\times 10^{-8}$ m.\n:::\n\n## Question 4 : $64$ Go en octets\n\n::: etape Remplacer le préfixe\n$64$ Go $= 64 \\times 10^9$ octets $= 6{,}4 \\times 10^{10}$ octets.\n:::\n\n::: resultat\nLa clé contient $6{,}4 \\times 10^{10}$ octets, soit $64$ milliards d’octets.\n:::\n\n## Question 5 : Nombre de photos\n\n::: methode\nMettre les deux quantités dans la même unité (l’octet), puis diviser.\n:::\n\n::: etape Diviser\n$$\\dfrac{64 \\times 10^9}{4 \\times 10^6} = \\dfrac{64}{4} \\times 10^{9-6} = 16 \\times 10^3 = 16\\,000$$\n:::\n\n::: resultat\nOn peut enregistrer $16\\,000$ photos ($1{,}6 \\times 10^4$).\n:::\n\n::: attention\nNe pas confondre **m** (milli, $10^{-3}$) et **M** (méga, $10^6$) : la majuscule change tout. Et l’on ne divise pas des Go par des Mo sans convertir : $64 \\div 4 = 16$ serait faux.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3 \\times 10^3$ m et $2{,}5 \\times 10^{-1}$ m\n2. $1{,}2 \\times 10^{-5}$ m\n3. $4{,}5 \\times 10^{-8}$ m\n4. $6{,}4 \\times 10^{10}$ octets\n5. $16\\,000$ photos",
+   "titre": "Entraînement - Utiliser les préfixes de nano à giga",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn rappelle : giga (G) $= 10^9$ ; méga (M) $= 10^6$ ; kilo (k) $= 10^3$ ; milli (m) $= 10^{-3}$ ; micro (µ) $= 10^{-6}$ ; nano (n) $= 10^{-9}$.\n\n1. Convertir $3$ km et $250$ mm en mètres, en notation scientifique.\n2. Un globule blanc mesure environ $12$ µm. Convertir cette longueur en mètres, en notation scientifique.\n3. Un transistor de processeur mesure environ $45$ nm. Convertir en mètres, en notation scientifique.\n4. Une clé USB a une capacité de $64$ Go. Combien d’octets cela représente-t-il ?\n5. Combien de photos de $4$ Mo peut-on enregistrer sur cette clé ?"
+  },
+  {
+   "id": 2190,
+   "question": "<!-- optitab:1 -->\nLa lumière parcourt $3 \\times 10^5$ km par seconde. La lumière du Soleil met $8$ min $20$ s pour atteindre la Terre ; celle de la Lune met environ $1{,}28$ s.\n\n1. Convertir $8$ min $20$ s en secondes.\n2. Calculer la distance Terre – Soleil en kilomètres, en notation scientifique.\n3. Convertir cette distance en mètres.\n4. Calculer la distance Terre – Lune en kilomètres, en notation scientifique.\n5. Une année compte environ $3{,}15 \\times 10^7$ secondes. Calculer la distance parcourue par la lumière en un an (une « année-lumière »), en kilomètres.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Durée en secondes\n\n::: etape Convertir\n$8$ min $= 8 \\times 60 = 480$ s, puis $480 + 20 = 500$ s.\n:::\n\n::: resultat\n$8$ min $20$ s $= 500$ s.\n:::\n\n## Question 2 : Distance Terre – Soleil\n\n::: methode\nDistance $=$ vitesse $\\times$ durée.\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\n3 \\times 10^5 \\times 500 &= 3 \\times 10^5 \\times 5 \\times 10^2 \\\\\n&= 15 \\times 10^{7} \\\\\n&= 1{,}5 \\times 10^8\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa distance Terre – Soleil est d’environ $1{,}5 \\times 10^8$ km.\n:::\n\n## Question 3 : En mètres\n\n::: etape Multiplier par $10^3$\n$1$ km $= 10^3$ m : $1{,}5 \\times 10^8 \\times 10^3 = 1{,}5 \\times 10^{11}$.\n:::\n\n::: resultat\n$1{,}5 \\times 10^{11}$ m.\n:::\n\n## Question 4 : Distance Terre – Lune\n\n::: etape Calculer\n$3 \\times 10^5 \\times 1{,}28 = 3{,}84 \\times 10^5$.\n:::\n\n::: resultat\nLa distance Terre – Lune est d’environ $3{,}84 \\times 10^5$ km ($384\\,000$ km).\n:::\n\n## Question 5 : L’année-lumière\n\n::: etape Calculer\n$$\n\\begin{aligned}\n3 \\times 10^5 \\times 3{,}15 \\times 10^7 &= (3 \\times 3{,}15) \\times 10^{5+7} \\\\\n&= 9{,}45 \\times 10^{12}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nUne année-lumière vaut environ $9{,}45 \\times 10^{12}$ km.\n:::\n\n::: attention\n$8$ min $20$ s ne vaut pas $8{,}20$ min ni $820$ s : une minute fait $60$ secondes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $500$ s\n2. $1{,}5 \\times 10^8$ km\n3. $1{,}5 \\times 10^{11}$ m\n4. $3{,}84 \\times 10^5$ km\n5. $9{,}45 \\times 10^{12}$ km",
+   "titre": "Problème - Des distances astronomiques",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLa lumière parcourt $3 \\times 10^5$ km par seconde. La lumière du Soleil met $8$ min $20$ s pour atteindre la Terre ; celle de la Lune met environ $1{,}28$ s.\n\n1. Convertir $8$ min $20$ s en secondes.\n2. Calculer la distance Terre – Soleil en kilomètres, en notation scientifique.\n3. Convertir cette distance en mètres.\n4. Calculer la distance Terre – Lune en kilomètres, en notation scientifique.\n5. Une année compte environ $3{,}15 \\times 10^7$ secondes. Calculer la distance parcourue par la lumière en un an (une « année-lumière »), en kilomètres."
+  },
+  {
+   "id": 2138,
+   "question": "<!-- optitab:1 -->\nLe carré $ABCD$ a un côté de $5$ cm. On veut construire un carré dont l’aire est le double de celle de $ABCD$.\n\n1. Calculer l’aire de $ABCD$, puis l’aire du carré cherché.\n2. Donner la valeur exacte du côté du carré cherché.\n3. Encadrer ce côté entre deux entiers consécutifs, puis donner son arrondi au millimètre.\n4. Calculer la longueur de la diagonale $[AC]$ avec le théorème de Pythagore. En déduire une construction du carré cherché.\n5. Si l’on avait doublé le côté au lieu de l’aire, par combien l’aire aurait-elle été multipliée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les aires\n\n::: etape Calculer\nAire de $ABCD$ : $5^2 = 25$ cm² ; aire cherchée : $2 \\times 25 = 50$ cm².\n:::\n\n::: resultat\n$25$ cm², puis $50$ cm².\n:::\n\n## Question 2 : Côté exact\n\n::: methode\nLe côté $c$ du carré cherché vérifie $c^2 = 50$ avec $c \\gt 0$.\n:::\n\n::: resultat\nLe côté vaut $\\sqrt{50}$ cm.\n:::\n\n## Question 3 : Encadrer et arrondir\n\n::: etape Entre deux entiers\n$7^2 = 49 \\lt 50 \\lt 64 = 8^2$, donc $7 \\lt \\sqrt{50} \\lt 8$.\n:::\n\n::: etape Au millimètre\nLe millimètre est le dixième de centimètre : $7{,}0^2 = 49 \\lt 50 \\lt 50{,}41 = 7{,}1^2$ et $7{,}05^2 = 49{,}702\\,5 \\lt 50$.\n:::\n\n::: resultat\nLe côté mesure environ $7{,}1$ cm (et $7 \\lt \\sqrt{50} \\lt 8$).\n:::\n\n## Question 4 : La diagonale\n\n::: methode\nLe triangle $ABC$ est rectangle en $B$ : on applique le théorème de Pythagore.\n:::\n\n::: etape Pythagore\n$AC^2 = AB^2 + BC^2 = 25 + 25 = 50$, donc $AC = \\sqrt{50}$ cm.\n:::\n\n[IMAGE_1]\n\n::: resultat\nLa diagonale mesure $\\sqrt{50}$ cm : le carré construit sur la diagonale $[AC]$ a une aire de $50$ cm², le double de $ABCD$.\n:::\n\n## Question 5 : Doubler le côté\n\n::: etape Calculer\nCôté $10$ cm : aire $10^2 = 100$ cm², et $100 \\div 25 = 4$.\n:::\n\n::: resultat\nL’aire aurait été multipliée par $4$ (et non par $2$).\n:::\n\n::: attention\nDoubler le côté ne double pas l’aire, elle est multipliée par $2^2 = 4$. Pour doubler l’aire, on multiplie le côté par $\\sqrt{2} \\approx 1{,}41$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $25$ cm² et $50$ cm²\n2. $\\sqrt{50}$ cm\n3. $7 \\lt \\sqrt{50} \\lt 8$ ; $\\approx 7{,}1$ cm\n4. $AC = \\sqrt{50}$ cm : on construit le carré sur la diagonale $[AC]$.\n5. Par $4$",
+   "titre": "Problème - Doubler l’aire d’un carré",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLe carré $ABCD$ a un côté de $5$ cm. On veut construire un carré dont l’aire est le double de celle de $ABCD$.\n\n1. Calculer l’aire de $ABCD$, puis l’aire du carré cherché.\n2. Donner la valeur exacte du côté du carré cherché.\n3. Encadrer ce côté entre deux entiers consécutifs, puis donner son arrondi au millimètre.\n4. Calculer la longueur de la diagonale $[AC]$ avec le théorème de Pythagore. En déduire une construction du carré cherché.\n5. Si l’on avait doublé le côté au lieu de l’aire, par combien l’aire aurait-elle été multipliée ?"
+  },
+  {
+   "id": 2135,
+   "question": "<!-- optitab:1 -->\nUne dalle carrée a une aire de $2$ m².\n\n[IMAGE_1]\n\n1. Donner la valeur exacte de son côté.\n2. Donner l’arrondi de ce côté au millimètre.\n3. Un carreleur propose une dalle de $1{,}4$ m de côté. A-t-elle une aire de $2$ m² ? Justifier.\n4. Une autre dalle carrée a une aire de $8$ m². Donner la valeur exacte de son côté, puis son arrondi au centimètre.\n5. Vérifier que $\\left(2 \\times \\sqrt{2}\\right)^2 = 8$. Que peut-on en déduire sur le côté de la deuxième dalle par rapport à la première ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Valeur exacte\n\n::: methode\nLe côté $c$ vérifie $c^2 = 2$ avec $c \\gt 0$.\n:::\n\n::: resultat\nLe côté vaut $\\sqrt{2}$ m.\n:::\n\n## Question 2 : Arrondi au millimètre\n\n::: etape Calculatrice\n$\\sqrt{2} \\approx 1{,}414\\,21$ m. Le millimètre est le millième de mètre : on garde $3$ décimales.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe côté mesure environ $1{,}414$ m.\n:::\n\n## Question 3 : Une dalle de $1{,}4$ m\n\n::: etape Calculer l’aire\n$1{,}4^2 = 1{,}96$.\n:::\n\n::: resultat\nNon : $1{,}96 \\neq 2$. Cette dalle a une aire de $1{,}96$ m² ; $1{,}4$ n’est qu’une valeur approchée de $\\sqrt{2}$.\n:::\n\n## Question 4 : Dalle de $8$ m²\n\n::: etape Valeur exacte\n$c^2 = 8$ et $c \\gt 0$, donc $c = \\sqrt{8}$ m.\n:::\n\n::: etape Arrondi au centimètre\n$\\sqrt{8} \\approx 2{,}828$ ; au centième de mètre : $2{,}83$.\n:::\n\n::: resultat\nLe côté vaut $\\sqrt{8}$ m $\\approx 2{,}83$ m.\n:::\n\n## Question 5 : Comparer les côtés\n\n::: methode\nUtiliser $(a \\times b)^2 = a^2 \\times b^2$.\n:::\n\n::: etape Calculer\n$\\left(2 \\times \\sqrt{2}\\right)^2 = 2^2 \\times \\left(\\sqrt{2}\\right)^2 = 4 \\times 2 = 8$.\n:::\n\n::: etape Conclure\n$2\\sqrt{2}$ est positif et son carré vaut $8$ : c’est donc $\\sqrt{8}$. Ainsi $\\sqrt{8} = 2 \\times \\sqrt{2}$.\n:::\n\n::: resultat\nLe côté de la deuxième dalle est le **double** de celui de la première : quand l’aire est multipliée par $4$, le côté est multiplié par $\\sqrt{4} = 2$.\n:::\n\n::: attention\nUne aire $4$ fois plus grande ne donne pas un côté $4$ fois plus grand : $4 \\times 1{,}414 = 5{,}656$ m donnerait une aire de $32$ m².\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\sqrt{2}$ m\n2. $\\approx 1{,}414$ m\n3. Non : $1{,}4^2 = 1{,}96 \\neq 2$.\n4. $\\sqrt{8}$ m $\\approx 2{,}83$ m\n5. $\\left(2\\sqrt{2}\\right)^2 = 8$, donc $\\sqrt{8} = 2\\sqrt{2}$ : le côté est doublé.",
+   "titre": "Problème - Le côté d’une dalle carrée",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne dalle carrée a une aire de $2$ m².\n\n[IMAGE_1]\n\n1. Donner la valeur exacte de son côté.\n2. Donner l’arrondi de ce côté au millimètre.\n3. Un carreleur propose une dalle de $1{,}4$ m de côté. A-t-elle une aire de $2$ m² ? Justifier.\n4. Une autre dalle carrée a une aire de $8$ m². Donner la valeur exacte de son côté, puis son arrondi au centimètre.\n5. Vérifier que $\\left(2 \\times \\sqrt{2}\\right)^2 = 8$. Que peut-on en déduire sur le côté de la deuxième dalle par rapport à la première ?"
+  },
+  {
+   "id": 2137,
+   "question": "<!-- optitab:1 -->\nUne feuille de papier a une épaisseur de $0{,}1$ mm. On la plie en deux, puis encore en deux, et ainsi de suite : à chaque pliage, l’épaisseur double (modèle théorique).\n\n1. Par combien l’épaisseur est-elle multipliée après $10$ pliages ?\n2. Calculer l’épaisseur après $10$ pliages, en millimètres puis en centimètres.\n3. Écrire cette épaisseur en notation scientifique, en millimètres.\n4. Après $20$ pliages, l’épaisseur dépasserait-elle $100$ m ?\n5. Après combien de pliages l’épaisseur dépasserait-elle la hauteur de la tour Eiffel (environ $330$ m) ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le coefficient\n\n::: methode\nDoubler $10$ fois, c’est multiplier par $2^{10}$.\n:::\n\n::: etape Calculer\n$2^{10} = 1\\,024$.\n:::\n\n::: resultat\nL’épaisseur est multipliée par $1\\,024$.\n:::\n\n## Question 2 : Épaisseur après $10$ pliages\n\n::: etape Multiplier\n$0{,}1 \\times 1\\,024 = 102{,}4$ mm.\n:::\n\n::: resultat\n$102{,}4$ mm, soit $10{,}24$ cm.\n:::\n\n## Question 3 : Notation scientifique\n\n::: resultat\n$102{,}4$ mm $= 1{,}024 \\times 10^2$ mm.\n:::\n\n## Question 4 : Après $20$ pliages\n\n::: etape Calculer\n$2^{20} = 2^{10} \\times 2^{10} = 1\\,048\\,576$, donc l’épaisseur vaut $0{,}1 \\times 1\\,048\\,576 = 104\\,857{,}6$ mm.\n:::\n\n::: etape Convertir\n$104\\,857{,}6$ mm $\\approx 104{,}9$ m.\n:::\n\n::: resultat\nOui : environ $105$ m, plus de $100$ m.\n:::\n\n## Question 5 : Dépasser $330$ m\n\n::: methode\nMettre les deux longueurs dans la même unité : $330$ m $= 330\\,000$ mm.\n:::\n\n::: etape Traduire\nIl faut $0{,}1 \\times 2^n \\gt 330\\,000$, c’est-à-dire $2^n \\gt 3\\,300\\,000 = 3{,}3 \\times 10^6$.\n:::\n\n::: etape Tester\n$2^{21} = 2\\,097\\,152 \\lt 3\\,300\\,000$ et $2^{22} = 4\\,194\\,304 \\gt 3\\,300\\,000$.\n:::\n\n::: resultat\nIl faudrait $22$ pliages (environ $419$ m d’épaisseur).\n:::\n\n::: attention\nPenser à convertir : comparer $0{,}1 \\times 2^n$ (en mm) avec $330$ (en m) donnerait $12$ pliages, résultat faux.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Par $2^{10} = 1\\,024$\n2. $102{,}4$ mm $= 10{,}24$ cm\n3. $1{,}024 \\times 10^2$ mm\n4. Oui, environ $105$ m\n5. $22$ pliages",
+   "titre": "Problème - Plier une feuille en deux",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne feuille de papier a une épaisseur de $0{,}1$ mm. On la plie en deux, puis encore en deux, et ainsi de suite : à chaque pliage, l’épaisseur double (modèle théorique).\n\n1. Par combien l’épaisseur est-elle multipliée après $10$ pliages ?\n2. Calculer l’épaisseur après $10$ pliages, en millimètres puis en centimètres.\n3. Écrire cette épaisseur en notation scientifique, en millimètres.\n4. Après $20$ pliages, l’épaisseur dépasserait-elle $100$ m ?\n5. Après combien de pliages l’épaisseur dépasserait-elle la hauteur de la tour Eiffel (environ $330$ m) ?"
+  },
+  {
+   "id": 2136,
+   "question": "<!-- optitab:1 -->\nUn fichier de $6{,}4 \\times 10^9$ octets est transmis à la vitesse constante de $8 \\times 10^6$ octets par seconde. Un autre système annonce une transmission du même fichier en $10$ minutes.\n\n1. Calculer la durée de transmission avec le premier système, en secondes.\n2. Convertir cette durée en minutes et secondes.\n3. Combien de fois le second système est-il plus rapide ?\n4. Quel débit (en octets par seconde) le second système atteint-il ? Arrondir à $10^5$ près, en notation scientifique.\n5. Quelle quantité de données le premier système transmet-il en une heure ? Donner le résultat en notation scientifique, puis en gigaoctets ($1$ Go $= 10^9$ octets).",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Durée\n\n::: methode\nDurée $=$ quantité $\\div$ débit.\n:::\n\n::: etape Diviser\n$$\\dfrac{6{,}4 \\times 10^9}{8 \\times 10^6} = \\dfrac{6{,}4}{8} \\times 10^{9-6} = 0{,}8 \\times 10^3 = 800$$\n:::\n\n::: resultat\nLa transmission dure $800$ s.\n:::\n\n## Question 2 : En minutes et secondes\n\n::: etape Diviser par $60$\n$800 = 13 \\times 60 + 20$.\n:::\n\n::: resultat\n$800$ s $= 13$ min $20$ s.\n:::\n\n## Question 3 : Comparer\n\n::: etape Durées en secondes\n$10$ min $= 600$ s ; $\\dfrac{800}{600} = \\dfrac{4}{3} \\approx 1{,}33$.\n:::\n\n::: resultat\nLe second système est $\\dfrac{4}{3}$ fois plus rapide (environ $1{,}33$ fois).\n:::\n\n## Question 4 : Débit du second système\n\n::: etape Diviser\n$\\dfrac{6{,}4 \\times 10^9}{600} \\approx 10\\,666\\,667$ octets par seconde.\n:::\n\n::: resultat\nEnviron $1{,}07 \\times 10^7$ octets par seconde.\n:::\n\n## Question 5 : En une heure\n\n::: etape Multiplier\n$1$ h $= 3\\,600$ s ; $8 \\times 10^6 \\times 3\\,600 = 28\\,800 \\times 10^6 = 2{,}88 \\times 10^{10}$ octets.\n:::\n\n::: etape En gigaoctets\n$2{,}88 \\times 10^{10} \\div 10^9 = 2{,}88 \\times 10 = 28{,}8$.\n:::\n\n::: resultat\n$2{,}88 \\times 10^{10}$ octets, soit $28{,}8$ Go.\n:::\n\n::: attention\n« $10$ minutes » doit être converti en secondes avant de comparer avec $800$ s : comparer $800$ et $10$ n’a pas de sens.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $800$ s\n2. $13$ min $20$ s\n3. $\\dfrac{4}{3} \\approx 1{,}33$ fois\n4. $\\approx 1{,}07 \\times 10^7$ octets/s\n5. $2{,}88 \\times 10^{10}$ octets $= 28{,}8$ Go",
+   "titre": "Problème - Transférer un fichier volumineux",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn fichier de $6{,}4 \\times 10^9$ octets est transmis à la vitesse constante de $8 \\times 10^6$ octets par seconde. Un autre système annonce une transmission du même fichier en $10$ minutes.\n\n1. Calculer la durée de transmission avec le premier système, en secondes.\n2. Convertir cette durée en minutes et secondes.\n3. Combien de fois le second système est-il plus rapide ?\n4. Quel débit (en octets par seconde) le second système atteint-il ? Arrondir à $10^5$ près, en notation scientifique.\n5. Quelle quantité de données le premier système transmet-il en une heure ? Donner le résultat en notation scientifique, puis en gigaoctets ($1$ Go $= 10^9$ octets)."
+  },
+  {
+   "id": 2132,
+   "question": "<!-- optitab:1 -->\nUne culture contient $800$ cellules. Leur nombre double toutes les $20$ minutes (on suppose ce modèle valable pendant toute l’expérience).\n\n1. Combien de doublements ont lieu en $2$ heures ?\n2. Combien de cellules y a-t-il après $2$ heures ? Donner le résultat en notation scientifique.\n3. Combien de cellules y a-t-il après $3$ heures ?\n4. Au bout de combien de temps la population dépasse-t-elle $100\\,000$ cellules ?\n5. Pourquoi ce modèle ne peut-il pas rester valable indéfiniment ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nombre de doublements\n\n::: etape Convertir et diviser\n$2$ h $= 120$ min et $120 \\div 20 = 6$.\n:::\n\n::: resultat\nIl y a $6$ doublements en $2$ heures.\n:::\n\n## Question 2 : Après $2$ heures\n\n::: methode\nDoubler $6$ fois revient à multiplier par $2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^6$.\n:::\n\n::: etape Calculer\n$800 \\times 2^6 = 800 \\times 64 = 51\\,200$.\n:::\n\n::: etape Notation scientifique\n$51\\,200 = 5{,}12 \\times 10^4$.\n:::\n\n::: resultat\nAprès $2$ heures, il y a $5{,}12 \\times 10^4$ cellules.\n:::\n\n## Question 3 : Après $3$ heures\n\n::: etape Nombre de doublements\n$180 \\div 20 = 9$ doublements.\n:::\n\n::: etape Calculer\n$800 \\times 2^9 = 800 \\times 512 = 409\\,600$.\n:::\n\n::: resultat\nAprès $3$ heures, il y a $409\\,600$ cellules, soit $4{,}096 \\times 10^5$.\n:::\n\n## Question 4 : Dépasser $100\\,000$\n\n::: methode\nCalculer les effectifs successifs à partir de la question 2.\n:::\n\n::: etape Tester\n- $6$ doublements : $51\\,200 \\lt 100\\,000$ ;\n- $7$ doublements : $51\\,200 \\times 2 = 102\\,400 \\gt 100\\,000$.\n:::\n\n::: resultat\nIl faut $7$ doublements, soit $7 \\times 20 = 140$ min $= 2$ h $20$ min.\n:::\n\n## Question 5 : Limite du modèle\n\n::: resultat\nLa place et la nourriture sont limitées : la croissance finit par ralentir, la population ne peut pas doubler indéfiniment.\n:::\n\n::: attention\nDoubler $6$ fois, ce n’est pas multiplier par $2 \\times 6 = 12$, mais par $2^6 = 64$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6$ doublements\n2. $800 \\times 2^6 = 5{,}12 \\times 10^4$\n3. $800 \\times 2^9 = 409\\,600$\n4. $140$ min ($2$ h $20$ min)\n5. Les ressources limitées freinent la croissance.",
+   "titre": "Problème - Une population de cellules qui double",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne culture contient $800$ cellules. Leur nombre double toutes les $20$ minutes (on suppose ce modèle valable pendant toute l’expérience).\n\n1. Combien de doublements ont lieu en $2$ heures ?\n2. Combien de cellules y a-t-il après $2$ heures ? Donner le résultat en notation scientifique.\n3. Combien de cellules y a-t-il après $3$ heures ?\n4. Au bout de combien de temps la population dépasse-t-elle $100\\,000$ cellules ?\n5. Pourquoi ce modèle ne peut-il pas rester valable indéfiniment ?"
+  },
+  {
+   "id": 2133,
+   "question": "<!-- optitab:1 -->\nUn globule rouge a la forme d’un petit disque de $7$ µm de diamètre ($1$ µm $= 10^{-6}$ m). Un litre de sang contient environ $5 \\times 10^{12}$ globules rouges, et le corps d’un adulte contient environ $5$ litres de sang.\n\n1. Écrire le diamètre d’un globule rouge en mètres, en notation scientifique.\n2. Combien de globules rouges le corps d’un adulte contient-il ? Donner le résultat en notation scientifique.\n3. On imagine que l’on aligne tous ces globules rouges côte à côte. Quelle serait la longueur de la chaîne obtenue, en mètres ?\n4. Convertir cette longueur en kilomètres.\n5. Le tour de la Terre mesure environ $40\\,000$ km. Combien de fois pourrait-on faire le tour de la Terre avec cette chaîne ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Diamètre en mètres\n\n::: methode\nRemplacer le préfixe micro par $10^{-6}$.\n:::\n\n::: resultat\n$7$ µm $= 7 \\times 10^{-6}$ m.\n:::\n\n## Question 2 : Nombre de globules rouges\n\n::: etape Multiplier par le volume de sang\n$5 \\times (5 \\times 10^{12}) = 25 \\times 10^{12}$.\n:::\n\n::: etape Normaliser\n$25 \\times 10^{12} = 2{,}5 \\times 10^1 \\times 10^{12} = 2{,}5 \\times 10^{13}$.\n:::\n\n::: resultat\nUn adulte a environ $2{,}5 \\times 10^{13}$ globules rouges (vingt-cinq mille milliards).\n:::\n\n## Question 3 : Longueur de la chaîne\n\n::: methode\nLongueur $=$ nombre de globules $\\times$ diamètre d’un globule.\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\n2{,}5 \\times 10^{13} \\times 7 \\times 10^{-6} &= (2{,}5 \\times 7) \\times 10^{13 - 6} \\\\\n&= 17{,}5 \\times 10^{7} \\\\\n&= 1{,}75 \\times 10^{8}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa chaîne mesurerait $1{,}75 \\times 10^8$ m.\n:::\n\n## Question 4 : En kilomètres\n\n::: etape Diviser par $10^3$\n$1{,}75 \\times 10^8 \\div 10^3 = 1{,}75 \\times 10^5$ km.\n:::\n\n::: resultat\nLa chaîne mesurerait $1{,}75 \\times 10^5$ km, soit $175\\,000$ km.\n:::\n\n## Question 5 : Tours de la Terre\n\n::: etape Diviser\n$175\\,000 \\div 40\\,000 = 4{,}375$.\n:::\n\n::: resultat\nOn pourrait faire plus de $4$ fois le tour de la Terre (environ $4{,}4$ fois).\n:::\n\n::: attention\nPour convertir des mètres en kilomètres, on **divise** par $10^3$ : l’exposant diminue de $3$. Écrire $1{,}75 \\times 10^{11}$ km serait une erreur de sens de conversion.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $7 \\times 10^{-6}$ m\n2. $2{,}5 \\times 10^{13}$ globules rouges\n3. $1{,}75 \\times 10^8$ m\n4. $1{,}75 \\times 10^5$ km $= 175\\,000$ km\n5. Environ $4{,}4$ fois",
+   "titre": "Type brevet - Les globules rouges",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn globule rouge a la forme d’un petit disque de $7$ µm de diamètre ($1$ µm $= 10^{-6}$ m). Un litre de sang contient environ $5 \\times 10^{12}$ globules rouges, et le corps d’un adulte contient environ $5$ litres de sang.\n\n1. Écrire le diamètre d’un globule rouge en mètres, en notation scientifique.\n2. Combien de globules rouges le corps d’un adulte contient-il ? Donner le résultat en notation scientifique.\n3. On imagine que l’on aligne tous ces globules rouges côte à côte. Quelle serait la longueur de la chaîne obtenue, en mètres ?\n4. Convertir cette longueur en kilomètres.\n5. Le tour de la Terre mesure environ $40\\,000$ km. Combien de fois pourrait-on faire le tour de la Terre avec cette chaîne ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 507,
+   "proprietaire": 229,
+   "position": 1,
+   "image": "cours_images/v1_n234_co229_1_ordres_cours.png",
+   "legende": null,
+   "alt_text": "Axe vertical gradué en puissances de 10, de 10^−8 à 10^8 mètres, avec les ordres de grandeur d’un virus (10^−7), d’une cellule (10^−5), d’une fourmi (10^−3), d’un humain (10^0), de la tour Eiffel (10^2), de l’Everest (10^4) et du diamètre de la Terre (10^",
+   "title_text": "",
+   "width": 260,
+   "height": 466
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1115,
+   "proprietaire": 229,
+   "position": 2,
+   "image": "cours_images/v1_n234_co229_2_carre_racine.png",
+   "legende": null,
+   "alt_text": "Deux carrés : l’un d’aire 25 cm² a un côté de 5 cm, l’autre d’aire 45 cm² a un côté de √45 cm, environ 6,71 cm.",
+   "title_text": "",
+   "width": 401,
+   "height": 240
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1116,
+   "proprietaire": 229,
+   "position": 3,
+   "image": "cours_images/v1_n234_co229_3_encadrement.png",
+   "legende": null,
+   "alt_text": "Encadrement de √37 par zooms : sur la droite des entiers, √37 est entre 6 et 7 ; sur la droite graduée en dixièmes de 6 à 7, √37 est entre 6,0 et 6,1.",
+   "title_text": "",
+   "width": 377,
+   "height": 214
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2298,
+   "proprietaire": 229,
+   "position": 4,
+   "image": "cours_images/v1_n234_co229_4_cours_facteurs.png",
+   "legende": null,
+   "alt_text": "Quatre facteurs 3 (3 puissance 4) suivis de deux facteurs 3 (3 au carré) : six facteurs en tout, soit 3 puissance 6",
+   "title_text": "",
+   "width": 328,
+   "height": 138
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2299,
+   "proprietaire": 229,
+   "position": 5,
+   "image": "cours_images/v1_n234_co229_5_cours_sauts.png",
+   "legende": null,
+   "alt_text": "La virgule de 74 000 000 recule de 7 rangs : 7,4 × 10 puissance 7 ; celle de 0,000 056 avance de 5 rangs : 5,6 × 10 puissance −5",
+   "title_text": "",
+   "width": 386,
+   "height": 150
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 189,
+   "proprietaire": 149,
+   "position": 1,
+   "image": "synthesis_images/v1_n234_fi149_1_ordres_cours.png",
+   "legende": null,
+   "alt_text": "Axe vertical gradué en puissances de 10, de 10^−8 à 10^8 mètres, avec les ordres de grandeur d’un virus (10^−7), d’une cellule (10^−5), d’une fourmi (10^−3), d’un humain (10^0), de la tour Eiffel (10^2), de l’Everest (10^4) et du diamètre de la Terre (10^",
+   "title_text": "",
+   "width": 260,
+   "height": 466
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 457,
+   "proprietaire": 149,
+   "position": 2,
+   "image": "synthesis_images/v1_n234_fi149_2_carre_racine.png",
+   "legende": null,
+   "alt_text": "Deux carrés : l’un d’aire 25 cm² a un côté de 5 cm, l’autre d’aire 45 cm² a un côté de √45 cm, environ 6,71 cm.",
+   "title_text": "",
+   "width": 401,
+   "height": 240
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4469,
+   "proprietaire": 2123,
+   "position": 1,
+   "image": "exercice_images/v1_n234_ex2123_1_ex_ordres_enonce.png",
+   "legende": null,
+   "alt_text": "Axe vertical gradué en puissances de 10, de 10^−8 à 10^6 mètres, sans aucun objet placé.",
+   "title_text": "",
+   "width": 179,
+   "height": 418
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4470,
+   "proprietaire": 2123,
+   "position": 2,
+   "image": "exercice_images/v1_n234_ex2123_2_ex_ordres_corrige.png",
+   "legende": null,
+   "alt_text": "Axe vertical gradué en puissances de 10 avec, en vert, le virus à 10^−7, la bactérie à 10^−6, le cheveu à 10^−4, le terrain à 10^2 et la distance Paris – Lyon à 10^5 mètres.",
+   "title_text": "",
+   "width": 210,
+   "height": 418
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4472,
+   "proprietaire": 2131,
+   "position": 1,
+   "image": "exercice_images/v1_n234_ex2131_1_ex_carre169_enonce.png",
+   "legende": null,
+   "alt_text": "Carré d’aire 169 cm² dont le côté est inconnu.",
+   "title_text": "",
+   "width": 206,
+   "height": 232
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4473,
+   "proprietaire": 2131,
+   "position": 2,
+   "image": "exercice_images/v1_n234_ex2131_2_ex_carre169_corrige.png",
+   "legende": null,
+   "alt_text": "Carré d’aire 169 cm² dont le côté vaut √169 = 13 cm, écrit en vert.",
+   "title_text": "",
+   "width": 206,
+   "height": 234
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4471,
+   "proprietaire": 2188,
+   "position": 1,
+   "image": "exercice_images/v1_n234_ex2188_1_encadrement.png",
+   "legende": null,
+   "alt_text": "Encadrement de √37 par zooms : sur la droite des entiers, √37 est entre 6 et 7 ; sur la droite graduée en dixièmes de 6 à 7, √37 est entre 6,0 et 6,1.",
+   "title_text": "",
+   "width": 377,
+   "height": 214
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4476,
+   "proprietaire": 2138,
+   "position": 1,
+   "image": "exercice_images/v1_n234_ex2138_1_ex_double.png",
+   "legende": null,
+   "alt_text": "Carré ABCD de côté 5 cm et d’aire 25 cm², et carré ACEF construit sur sa diagonale [AC], d’aire 50 cm², de côté √50 cm.",
+   "title_text": "",
+   "width": 443,
+   "height": 348
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4474,
+   "proprietaire": 2135,
+   "position": 1,
+   "image": "exercice_images/v1_n234_ex2135_1_ex_dalle_enonce.png",
+   "legende": null,
+   "alt_text": "Dalle carrée d’aire 2 m² dont le côté est inconnu.",
+   "title_text": "",
+   "width": 192,
+   "height": 218
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4475,
+   "proprietaire": 2135,
+   "position": 2,
+   "image": "exercice_images/v1_n234_ex2135_2_ex_dalle_corrige.png",
+   "legende": null,
+   "alt_text": "Dalle carrée d’aire 2 m² dont le côté vaut √2 m, environ 1,414 m, écrit en vert.",
+   "title_text": "",
+   "width": 192,
+   "height": 220
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

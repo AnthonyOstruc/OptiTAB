@@ -4,8 +4,9 @@ Titre: Utiliser les variables et les instructions élémentaires
 ::: objectifs
 - Choisir ou reconnaître le type d’une variable : entier, flottant, chaîne de caractères, booléen.
 - Écrire une affectation, une séquence d’instructions et une formule combinant des variables.
-- Programmer une instruction conditionnelle `if` / `elif` / `else`.
+- Programmer une instruction conditionnelle `if` / `elif` / `else`, avec des conditions composées `and`, `or`, `not`.
 - Programmer une boucle bornée `for` et une boucle non bornée `while`.
+- Parcourir une liste pour filtrer et compter des données.
 - Lire, comprendre, compléter ou modifier un programme grâce à un tableau de suivi.
 :::
 
@@ -21,6 +22,8 @@ Une **variable** est une case de la mémoire de l’ordinateur, repérée par un
 | `float` | nombre flottant (décimal) | `2.5`, `-0.1`, `3.0` |
 | `str` | chaîne de caractères | `"bonjour"`, `"12"` |
 | `bool` | booléen | `True`, `False` |
+
+[IMAGE_4]
 
 ::: propriete Reconnaître et changer un type
 - La fonction `type` donne le type d’une valeur : `type(2.5)` donne `float`.
@@ -70,25 +73,25 @@ print(a, b)
 
 Le **tableau de suivi** donne la valeur de chaque variable après chaque instruction (– : pas encore de valeur).
 
-| Instruction | `a` | `b` | `c` |
-|---|---|---|---|
-| `a = 3` | $3$ | – | – |
-| `b = 8` | $3$ | $8$ | – |
-| `c = a` | $3$ | $8$ | $3$ |
-| `a = b` | $8$ | $8$ | $3$ |
-| `b = c` | $8$ | $3$ | $3$ |
+| Instruction | `a` ; `b` ; `c` après |
+|---|---|
+| `a = 3` | $3$ ; – ; – |
+| `b = 8` | $3$ ; $8$ ; – |
+| `c = a` | $3$ ; $8$ ; $3$ |
+| `a = b` | $8$ ; $8$ ; $3$ |
+| `b = c` | $8$ ; $3$ ; $3$ |
 :::
 
 ## III. Écrire une formule combinant des variables
 
-| Opération | Python | Exemple | Résultat |
-|---|---|---|---|
-| somme, différence | `+`, `-` | `7 - 2` | `5` |
-| produit | `*` | `7 * 2` | `14` |
-| quotient | `/` | `7 / 2` | `3.5` |
-| quotient entier | `//` | `7 // 2` | `3` |
-| reste | `%` | `7 % 2` | `1` |
-| puissance | `**` | `2 ** 3` | `8` |
+| Opération | Python | Exemple |
+|---|---|---|
+| somme, différence | `+`, `-` | `7 - 2` donne `5` |
+| produit | `*` | `7 * 2` donne `14` |
+| quotient | `/` | `7 / 2` donne `3.5` |
+| quotient entier | `//` | `7 // 2` donne `3` |
+| reste | `%` | `7 % 2` donne `1` |
+| puissance | `**` | `2 ** 3` donne `8` |
 
 ::: propriete Priorités
 Python respecte les priorités des mathématiques : d’abord les parenthèses, puis les puissances `**`, puis `*`, `/`, `//`, `%`, enfin `+` et `-`.
@@ -208,10 +211,13 @@ print(s)
 10
 ```
 
-| | début | tour 1 | tour 2 | tour 3 | tour 4 |
-|---|---|---|---|---|---|
-| `i` | – | $1$ | $2$ | $3$ | $4$ |
-| `s` | $0$ | $1$ | $3$ | $6$ | $10$ |
+|  | `i` | `s` |
+|---|---|---|
+| début | – | $0$ |
+| tour 1 | $1$ | $1$ |
+| tour 2 | $2$ | $3$ |
+| tour 3 | $3$ | $6$ |
+| tour 4 | $4$ | $10$ |
 
 Le programme calcule $1 + 2 + 3 + 4 = 10$.
 :::
@@ -245,14 +251,14 @@ print(n)
 
 [IMAGE_3]
 
-| Après le tour | `n` | `p` | `p <= 1000` ? |
-|---|---|---|---|
-| début | $0$ | $1$ | Vrai |
-| 1 | $1$ | $2$ | Vrai |
-| 2 | $2$ | $4$ | Vrai |
-| … | … | … | … |
-| 9 | $9$ | $512$ | Vrai |
-| 10 | $10$ | $1\,024$ | Faux : on sort |
+| Après le tour | `n` ; `p` | `p <= 1000` ? |
+|---|---|---|
+| début | $0$ ; $1$ | Vrai |
+| 1 | $1$ ; $2$ | Vrai |
+| 2 | $2$ ; $4$ | Vrai |
+| … | … | … |
+| 9 | $9$ ; $512$ | Vrai |
+| 10 | $10$ ; $1\,024$ | Faux : on sort |
 
 Comme $2^9 = 512 \leqslant 1\,000$ et $2^{10} = 1\,024 \gt 1\,000$, le programme affiche $10$.
 :::
@@ -267,10 +273,190 @@ Comme $2^9 = 512 \leqslant 1\,000$ et $2^{10} = 1\,024 \gt 1\,000$, le programme
 - Répétition jusqu’à ce qu’un seuil soit atteint (« à partir de quand… ? ») : boucle `while`, avec un **compteur** qui compte les tours.
 :::
 
+## VII. Conditions composées : and, or, not
+
+::: definition Connecteurs logiques
+Une comparaison comme `x > 3` est un **booléen** : elle vaut `True` (vrai) ou `False` (faux). On combine des conditions avec trois connecteurs :
+
+- `c1 and c2` est vraie quand les **deux** conditions sont vraies (ET) ;
+- `c1 or c2` est vraie quand **au moins une** des deux est vraie (OU) ;
+- `not c1` est vraie quand `c1` est fausse (NON).
+:::
+
+[IMAGE_5]
+
+::: exemple Appartenance à un intervalle
+$x \in [0\,;10]$ s’écrit `x >= 0 and x <= 10` (ou `0 <= x <= 10`), et $x \notin [0\,;10]$ s’écrit `x < 0 or x > 10`.
+
+```python
+x = 7
+dans = x >= 0 and x <= 10
+dehors = x < 0 or x > 10
+print(dans, dehors)
+```
+
+```console
+True False
+```
+:::
+
+::: exemple Le connecteur not
+```python
+pluie = False
+if not pluie:
+    print("On sort")
+```
+
+```console
+On sort
+```
+
+`not (n >= 10)` est vraie exactement quand `n < 10`.
+:::
+
+::: attention Écrire chaque comparaison en entier
+- `x == 1 or 2` ne teste pas « $x$ vaut $1$ ou $2$ » : on écrit `x == 1 or x == 2`.
+- La négation de « $x \ge 0$ **et** $x \le 10$ » est « $x \lt 0$ **ou** $x \gt 10$ » : le ET devient OU.
+:::
+
+## VIII. Listes : stocker, parcourir et filtrer des données
+
+::: definition Liste
+Une **liste** range plusieurs valeurs dans une seule variable : `notes = [12, 7, 15]`. Les éléments sont numérotés à partir de $0$ : `notes[0]` est le premier, et `len(notes)` donne le nombre d’éléments. `notes.append(10)` ajoute $10$ à la fin.
+:::
+
+::: exemple
+```python
+notes = [12, 7, 15, 9, 18]
+print(notes[0], notes[4])
+print(len(notes))
+notes.append(10)
+print(notes)
+```
+
+```console
+12 18
+5
+[12, 7, 15, 9, 18, 10]
+```
+:::
+
+::: methode Filtrer et compter
+1. Initialiser un compteur à $0$ **avant** la boucle.
+2. Parcourir la liste avec `for n in notes:`.
+3. Tester la condition du filtre (avec `and`, `or`, `not` si besoin) ; si elle est vraie, ajouter $1$ au compteur, ou ajouter l’élément à une nouvelle liste avec `append`.
+:::
+
+::: exemple Compter les notes de l’intervalle $[10\,;15[$
+```python
+notes = [12, 7, 15, 9, 18]
+nb = 0
+for n in notes:
+    if n >= 10 and n < 15:
+        nb = nb + 1
+print(nb)
+```
+
+```console
+1
+```
+
+Seule la note $12$ convient : $15$ n’est pas strictement inférieure à $15$.
+:::
+
+::: exemple Construire la liste des notes d’au moins $10$
+```python
+notes = [12, 7, 15, 9, 18]
+admis = []
+for n in notes:
+    if n >= 10:
+        admis.append(n)
+print(admis)
+```
+
+```console
+[12, 15, 18]
+```
+:::
+
+::: exemple Chercher la plus grande note
+On part du premier élément, puis on remplace `m` chaque fois qu’on rencontre une note plus grande.
+
+```python
+notes = [12, 7, 15, 9, 18]
+m = notes[0]
+for n in notes:
+    if n > m:
+        m = n
+print(m)
+```
+
+```console
+18
+```
+:::
+
+::: exemple Deux critères : vers un tableau croisé
+La liste `opt` indique si chaque élève suit l’option. On compte les élèves qui ont au moins $10$ **et** suivent l’option.
+
+```python
+notes = [12, 7, 15, 9, 18]
+opt = [True, False, True,
+       True, False]
+nb = 0
+for i in range(5):
+    n = notes[i]
+    if n >= 10 and opt[i]:
+        nb = nb + 1
+print(nb)
+```
+
+```console
+2
+```
+
+En changeant la condition (`not opt[i]`, `n < 10`), on remplit les quatre cases du tableau croisé :
+
+| Note | option | sans option |
+|---|---|---|
+| au moins $10$ | $2$ | $1$ |
+| moins de $10$ | $1$ | $1$ |
+:::
+
+## IX. Méthodes et erreurs fréquentes
+
+::: methode Faire un tableau de suivi
+1. Une colonne par variable, une ligne par instruction ou par tour de boucle.
+2. À chaque ligne, on calcule la partie droite avec les valeurs **actuelles**, puis on met à jour la variable de gauche.
+3. Pour une boucle `while`, on écrit le test au début de chaque tour : on s’arrête au premier test faux.
+4. On compare la dernière ligne à ce que le programme affiche.
+:::
+
+::: methode Lire un message d’erreur
+- `SyntaxError` : faute d’écriture, par exemple deux-points oubliés ou `=` au lieu de `==` dans un test.
+- `IndentationError` : retrait incorrect d’un bloc.
+- `NameError` : variable utilisée avant d’avoir reçu une valeur.
+- `TypeError` : opération impossible entre deux types, par exemple `"15" + 1`.
+- `IndexError` : indice en dehors de la liste, par exemple `notes[8]` pour une liste de $8$ éléments.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « `x = x + 1` est une équation sans solution » : **faux** ; c’est une affectation, `x` augmente de $1$.
+- « `range(1, 5)` contient $5$ » : **faux** ; il contient $1$, $2$, $3$, $4$.
+- « `7 / 2` vaut `3` » : **faux** ; `7 / 2` vaut `3.5`, et le quotient entier `7 // 2` vaut `3`.
+- « `0 < x < 10` est une condition correcte en Python » : **vrai** ; elle équivaut à `x > 0 and x < 10`.
+- « `not (n >= 10)` équivaut à `n < 10` » : **vrai**.
+- « Le premier élément d’une liste a l’indice $1$ » : **faux** ; c’est l’indice $0$.
+- « Une boucle `while` peut ne faire aucun tour » : **vrai** ; c’est le cas si la condition est fausse dès le départ.
+:::
+
 ::: retenir
 - Une variable a un nom, un type (`int`, `float`, `str`, `bool`) et une valeur ; `=` affecte, `==` compare.
 - Une séquence d’instructions s’exécute de haut en bas ; une formule respecte les priorités et utilise les parenthèses.
 - `if` / `elif` / `else` pour choisir ; `for` quand on connaît le nombre de répétitions ; `while` pour atteindre un seuil.
-- Deux-points et indentation délimitent les blocs.
-- Pour comprendre un programme, on fait son **tableau de suivi**.
+- `and` : les deux conditions ; `or` : au moins une ; `not` : le contraire.
+- Une liste se parcourt avec `for` ; ses indices vont de $0$ à `len(L) - 1` ; un filtre est une condition dans la boucle, avec un compteur.
+- Deux-points et indentation délimitent les blocs ; pour comprendre un programme, on fait son **tableau de suivi**.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

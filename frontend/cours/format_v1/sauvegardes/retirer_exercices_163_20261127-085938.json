@@ -1,0 +1,68 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 4954,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:35.586Z",
+  "date_modification": "2026-11-02T11:29:35.586Z",
+  "titre": "Entraînement - Simuler un jeu : fréquence et moyenne d'un échantillon",
+  "contenu": "<!-- optitab:1 -->\nUne roue de loterie fait gagner $8$ € avec la probabilité $0{,}1$, $2$ € avec la probabilité $0{,}3$, et fait perdre $2$ € dans les autres cas. On note $G$ le gain algébrique d'une partie.\n\n```python\nfrom random import random\n\ndef gain():\n    a = random()\n    if a < 0.1:\n        return 8\n    elif a < 0.4:\n        return 2\n    else:\n        return -2\n```\n\n1. Donner la loi de $G$ et calculer $E(G)$.\n2. Expliquer pourquoi la fonction `gain()` simule une partie.\n3. Écrire une fonction `frequence(N)` qui renvoie la fréquence des parties gagnantes ($G \\gt 0$) sur $N$ parties. Quelle valeur attend-on pour $N$ grand ?\n4. Écrire une fonction `moyenne(n)` qui renvoie la moyenne des gains d'un échantillon de $n$ parties. Comparer avec $E(G)$ les moyennes de trois échantillons de taille $100$, puis d'un échantillon de taille $10\\,000$.",
+  "difficulty": "medium",
+  "notion": 163,
+  "question": "<!-- optitab:1 -->\nUne roue de loterie fait gagner $8$ € avec la probabilité $0{,}1$, $2$ € avec la probabilité $0{,}3$, et fait perdre $2$ € dans les autres cas. On note $G$ le gain algébrique d'une partie.\n\n```python\nfrom random import random\n\ndef gain():\n    a = random()\n    if a < 0.1:\n        return 8\n    elif a < 0.4:\n        return 2\n    else:\n        return -2\n```\n\n1. Donner la loi de $G$ et calculer $E(G)$.\n2. Expliquer pourquoi la fonction `gain()` simule une partie.\n3. Écrire une fonction `frequence(N)` qui renvoie la fréquence des parties gagnantes ($G \\gt 0$) sur $N$ parties. Quelle valeur attend-on pour $N$ grand ?\n4. Écrire une fonction `moyenne(n)` qui renvoie la moyenne des gains d'un échantillon de $n$ parties. Comparer avec $E(G)$ les moyennes de trois échantillons de taille $100$, puis d'un échantillon de taille $10\\,000$.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $P(G = -2) = 0{,}6$, $P(G = 2) = 0{,}3$, $P(G = 8) = 0{,}1$ ; $E(G) = 0{,}2$.\n2. Les intervalles $[0\\,;0{,}1[$, $[0{,}1\\,;0{,}4[$ et $[0{,}4\\,;1[$ ont pour longueurs $0{,}1$, $0{,}3$ et $0{,}6$.\n3. Compteur des parties où `gain() > 0`, divisé par $N$ : fréquence proche de $0{,}4$.\n4. Accumulateur des gains divisé par $n$ : proche de $0{,}2$ pour $n = 10\\,000$, plus dispersé pour $n = 100$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Loi et espérance de $G$\n\n::: methode\nLa probabilité de perdre est le complément à $1$ des deux autres.\n:::\n\n::: etape Loi de $G$\n$P(G = -2) = 1 - 0{,}1 - 0{,}3 = 0{,}6$.\n\n| $g$ | $P(G = g)$ |\n|---|---|\n| $-2$ | $0{,}6$ |\n| $2$ | $0{,}3$ |\n| $8$ | $0{,}1$ |\n:::\n\n::: etape Espérance\n$$\n\\begin{aligned}\nE(G) &= -2 \\times 0{,}6 + 2 \\times 0{,}3 + 8 \\times 0{,}1 \\\\\n&= -1{,}2 + 0{,}6 + 0{,}8 \\\\\n&= 0{,}2\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$E(G) = 0{,}2$ : en moyenne, le joueur gagne $0{,}20$ € par partie.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de la perte : $E(G) = 8 \\times 0{,}1 + 2 \\times 0{,}3 - 2 \\times 0{,}6 = 0{,}2$.\n:::\n\n## Question 2 : Pourquoi `gain()` simule une partie\n\n::: methode\n`random()` renvoie un réel au hasard dans $[0\\,;1[$ : la probabilité qu'il tombe dans un intervalle est la longueur de cet intervalle.\n:::\n\n::: etape Les trois intervalles\n- $[0\\,;0{,}1[$, de longueur $0{,}1$ : gain de $8$ € ;\n- $[0{,}1\\,;0{,}4[$, de longueur $0{,}3$ : gain de $2$ € (le cas `a < 0.1` a déjà été traité) ;\n- $[0{,}4\\,;1[$, de longueur $0{,}6$ : perte de $2$ €.\n:::\n\n::: resultat\nLes longueurs des intervalles sont les probabilités de la loi de $G$ : la fonction simule bien une partie.\n:::\n\n::: attention Erreur fréquente\nCroire que `random()` donne un entier : il renvoie un nombre de $[0\\,;1[$, et la longueur de chaque intervalle est la probabilité de l’issue.\n:::\n\n## Question 3 : Fréquence des parties gagnantes\n\n::: methode\nOn répète $N$ parties et on compte celles où le gain est strictement positif.\n:::\n\n::: etape Programme et affichage\n```python\nfrom random import random\n\ndef gain():\n    a = random()\n    if a < 0.1:\n        return 8\n    elif a < 0.4:\n        return 2\n    else:\n        return -2\n\ndef frequence(N):\n    c = 0\n    for i in range(N):\n        if gain() > 0:\n            c = c + 1\n    return c / N\n\nprint(frequence(10000))\n```\n\n```console\n0.4052\n```\n:::\n\n::: resultat\n$P(G \\gt 0) = 0{,}1 + 0{,}3 = 0{,}4$ : pour $N$ grand, on attend une fréquence proche de $0{,}4$.\n:::\n\n::: attention Erreur fréquente\nCompter aussi les parties perdantes : on ne compte que les parties où $G \\gt 0$, de probabilité $0{,}1 + 0{,}3 = 0{,}4$.\n:::\n\n## Question 4 : Moyenne d'un échantillon\n\n::: methode\nOn ajoute les gains de $n$ parties dans un accumulateur, puis on divise par $n$.\n:::\n\n::: etape Programme et affichage\n```python\ndef moyenne(n):\n    s = 0\n    for i in range(n):\n        s = s + gain()\n    return s / n\n\nfor k in range(3):\n    print(moyenne(100))\nprint(moyenne(10000))\n```\n\n```console\n0.2\n0.52\n0.38\n0.2196\n```\n:::\n\n::: attention Erreur fréquente\nUne moyenne calculée sur $100$ parties peut être assez loin de $E(G)$ ; elle change d'une exécution à l'autre.\n:::\n\n::: resultat\nLes trois échantillons de taille $100$ donnent $0{,}2$ ; $0{,}52$ ; $0{,}38$ : ces moyennes fluctuent beaucoup. Pour $n = 10\\,000$, la moyenne $0{,}2196$ est proche de $E(G) = 0{,}2$.\n:::\n\n::: retenir\n- `random() < p` simule un événement de probabilité $p$ ; une fréquence se calcule en comptant les succès.\n- La moyenne d’un grand échantillon est proche de l’espérance.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 4955,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:35.609Z",
+  "date_modification": "2026-11-02T11:29:35.609Z",
+  "titre": "Problème - Approximation de pi par la méthode d'Archimède",
+  "contenu": "<!-- optitab:1 -->\nSur un cercle de centre $O$ et de rayon $1$, on place les $n$ sommets d'un polygone régulier. On note $c_n$ la longueur d'un côté et $p_n = \\dfrac{n\\,c_n}{2}$ le demi-périmètre. Sur la figure, $A$ et $B$ sont deux sommets consécutifs, $I$ est le milieu de $[AB]$ et $C$ le point du cercle sur la demi-droite $[OI)$.\n\n[IMAGE_1]\n\n1. Justifier que $c_6 = 1$ et $p_6 = 3$.\n2. Montrer que $OI = \\dfrac{\\sqrt{4 - c_n^2}}{2}$, puis que $AC^2 = 2 - \\sqrt{4 - c_n^2}$. Que représente $AC$ ?\n3. Expliquer pourquoi $p_n \\lt \\pi$.\n4. Écrire un programme qui part de l'hexagone et double le nombre de côtés **tant que** $p_n \\le 3{,}14$. Combien de côtés faut-il ?",
+  "difficulty": "hard",
+  "notion": 163,
+  "question": "<!-- optitab:1 -->\nSur un cercle de centre $O$ et de rayon $1$, on place les $n$ sommets d'un polygone régulier. On note $c_n$ la longueur d'un côté et $p_n = \\dfrac{n\\,c_n}{2}$ le demi-périmètre. Sur la figure, $A$ et $B$ sont deux sommets consécutifs, $I$ est le milieu de $[AB]$ et $C$ le point du cercle sur la demi-droite $[OI)$.\n\n[IMAGE_1]\n\n1. Justifier que $c_6 = 1$ et $p_6 = 3$.\n2. Montrer que $OI = \\dfrac{\\sqrt{4 - c_n^2}}{2}$, puis que $AC^2 = 2 - \\sqrt{4 - c_n^2}$. Que représente $AC$ ?\n3. Expliquer pourquoi $p_n \\lt \\pi$.\n4. Écrire un programme qui part de l'hexagone et double le nombre de côtés **tant que** $p_n \\le 3{,}14$. Combien de côtés faut-il ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $OAB$ est équilatéral (angle au centre de $60°$) : $c_6 = 1$ et $p_6 = 3$.\n2. Pythagore dans $OIA$ puis dans $AIC$ : $AC^2 = 2 - \\sqrt{4 - c_n^2}$, et $AC = c_{2n}$.\n3. Chaque côté est plus court que son arc : $n\\,c_n \\lt 2\\pi$, donc $p_n \\lt \\pi$.\n4. Boucle `while p <= 3.14` : il faut $96$ côtés, $p_{96} \\approx 3{,}1410$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : L'hexagone\n\n::: methode\nOn regarde le triangle formé par le centre et deux sommets consécutifs.\n:::\n\n::: etape Un triangle équilatéral\nL'angle au centre vaut $\\dfrac{360°}{6} = 60°$ et $OA = OB = 1$ : le triangle $OAB$ est isocèle avec un angle de $60°$, il est donc équilatéral. Ainsi $c_6 = AB = 1$.\n:::\n\n::: etape Demi-périmètre\n$$p_6 = \\frac{6 \\times 1}{2} = 3$$\n:::\n\n::: resultat\n$c_6 = 1$ et $p_6 = 3$.\n:::\n\n::: attention Erreur fréquente\nOublier que l’hexagone régulier est formé de six triangles équilatéraux : chaque côté vaut le rayon, $c_6 = 1$.\n:::\n\n## Question 2 : Du polygone à $n$ côtés au polygone à $2n$ côtés\n\n::: methode\nLe point $C$ est au milieu de l'arc $AB$ : $[AC]$ est un côté du polygone à $2n$ côtés. On applique deux fois le théorème de Pythagore.\n:::\n\n::: etape Le triangle $OIA$, rectangle en $I$\nLa médiatrice de $[AB]$ passe par $O$, donc $(OI) \\perp (AB)$ et $AI = \\dfrac{c_n}{2}$ :\n\n$$\n\\begin{aligned}\nOI^2 &= OA^2 - AI^2 \\\\\n&= 1 - \\frac{c_n^2}{4} = \\frac{4 - c_n^2}{4}\n\\end{aligned}\n$$\n\ndonc $OI = \\dfrac{\\sqrt{4 - c_n^2}}{2}$.\n:::\n\n[IMAGE_2]\n\n::: etape Le triangle $AIC$, rectangle en $I$\n$IC = OC - OI = 1 - OI$, donc\n\n$$\n\\begin{aligned}\nAC^2 &= AI^2 + IC^2 \\\\\n&= \\frac{c_n^2}{4} + 1 - 2\\,OI + OI^2 \\\\\n&= \\frac{c_n^2}{4} + 1 - \\sqrt{4 - c_n^2} + \\frac{4 - c_n^2}{4} \\\\\n&= 2 - \\sqrt{4 - c_n^2}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$AC = c_{2n}$ est le côté du polygone à $2n$ côtés, et $c_{2n} = \\sqrt{2 - \\sqrt{4 - c_n^2}}$.\n:::\n\n::: attention Erreur fréquente\nOublier que $OC = 1$ : $IC = 1 - OI$, puis le théorème de Pythagore dans le triangle $AIC$ rectangle en $I$ donne $AC^2$.\n:::\n\n## Question 3 : Pourquoi $p_n \\lt \\pi$\n\n::: methode\nOn compare chaque côté du polygone avec l'arc de cercle qu'il sous-tend.\n:::\n\n::: etape Comparaison\nChaque côté $[AB]$ est plus court que l'arc $AB$ (le segment est le plus court chemin). En ajoutant les $n$ côtés, le périmètre $n\\,c_n$ est inférieur à la longueur du cercle, $2\\pi$.\n:::\n\n::: resultat\n$n\\,c_n \\lt 2\\pi$, donc $p_n = \\dfrac{n\\,c_n}{2} \\lt \\pi$ : on obtient des valeurs approchées de $\\pi$ par défaut.\n:::\n\n::: attention Erreur fréquente\nSe contenter de la figure : chaque côté est plus court que l’arc de cercle qu’il sous-tend, donc $n\\,c_n \\lt 2\\pi$.\n:::\n\n## Question 4 : Nombre de côtés pour dépasser $3{,}14$\n\n::: methode\nOn ne sait pas combien de doublements faire : boucle `while`, avec la condition contraire $p \\le 3{,}14$. À chaque tour, on applique la formule de la question 2 (en deux temps, avec `r` $= \\sqrt{4 - c^2}$) et on double `n`.\n:::\n\n::: etape Programme et affichage\n```python\nfrom math import sqrt\n\nn = 6\nc = 1\np = 3\nwhile p <= 3.14:\n    r = sqrt(4 - c**2)\n    c = sqrt(2 - r)\n    n = 2 * n\n    p = n * c / 2\nprint(n, p)\n```\n\n```console\n96 3.14103195089053\n```\n:::\n\n::: etape Les étapes intermédiaires\n| $n$ | $p_n$ |\n|---|---|\n| $6$ | $3$ |\n| $12$ | $3{,}1058$ |\n| $24$ | $3{,}1326$ |\n| $48$ | $3{,}1394$ |\n| $96$ | $3{,}1410$ |\n\n$p_{48} \\approx 3{,}1394 \\le 3{,}14$ et $p_{96} \\approx 3{,}1410 \\gt 3{,}14$.\n:::\n\n::: resultat\nIl faut un polygone à $96$ côtés : $3{,}14 \\lt p_{96} \\lt \\pi$, c'est le calcul d'Archimède.\n:::\n\n::: attention Erreur fréquente\nOublier de recalculer `p` dans la boucle : la condition `p <= 3.14` resterait toujours vraie et la boucle ne s’arrêterait jamais.\n:::\n\n::: retenir\n- Polygones réguliers inscrits : le demi-périmètre $p_n$ approche $\\pi$ par défaut.\n- On double le nombre de côtés avec $c_{2n} = \\sqrt{2 - \\sqrt{4 - c_n^2}}$.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3449,
+ "fields": {
+  "exercice": 4955,
+  "image": "exercice_images/v1_n163_ex4955_1_archimede.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Hexagone régulier inscrit dans un cercle de centre O de rayon 1 : sommets A et B, milieu I de [AB] et point C du cercle sur [OI)",
+  "title_text": "",
+  "width": 343,
+  "height": 368,
+  "date_creation": "2026-11-02T11:29:35.772Z",
+  "date_modification": "2026-11-26T21:23:58.836Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3450,
+ "fields": {
+  "exercice": 4955,
+  "image": "exercice_images/v1_n163_ex4955_2_archimede_corrige.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Triangles rectangles OIA et AIC : AI = c_n/2, OA = 1 et la longueur OI utilisée pour calculer AC",
+  "title_text": "",
+  "width": 343,
+  "height": 368,
+  "date_creation": "2026-11-02T11:29:35.947Z",
+  "date_modification": "2026-11-26T21:23:58.980Z"
+ }
+}
+]

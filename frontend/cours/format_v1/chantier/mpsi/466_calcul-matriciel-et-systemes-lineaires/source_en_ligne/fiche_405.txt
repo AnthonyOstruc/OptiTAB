@@ -1,0 +1,101 @@
+Titre: Calcul matriciel et systèmes linéaires
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : produit matriciel et ses lectures, matrices élémentaires, transposée, anneau $\mathcal{M}_n(\mathbb{K})$ (binôme, diagonales, triangulaires, symétriques), opérations élémentaires, systèmes $AX = B$, matrices inversibles et calcul de l’inverse. Programme de MPSI / MP2I ; $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$.
+:::
+
+## I. Matrices et produit
+
+1. $\mathcal{M}_{n,p}(\mathbb{K})$ : $n$ lignes, $p$ colonnes. Somme et produit par un scalaire **coefficient par coefficient**, entre matrices de même taille.
+2. **Kronecker** : $\delta_{i,j} = 1$ si $i = j$, $0$ sinon ; $\sum_k \delta_{i,k}x_k = x_i$.
+3. **Matrices élémentaires** : $[E_{i,j}]_{k,l} = \delta_{i,k}\delta_{j,l}$ ; toute matrice s’écrit de façon unique $A = \sum_{i,j} a_{i,j}E_{i,j}$.
+
+::: formule Produit
+$$[AB]_{i,j} = \sum_{k=1}^{p} a_{i,k}\,b_{k,j}$$
+:::
+
+[IMAGE_1]
+
+4. Défini si (colonnes de $A$) $=$ (lignes de $B$) : $(n \times p)(p \times q) = n \times q$.
+5. $AX = x_1C_1 + \dots + x_pC_p$ : combinaison des **colonnes** de $A$. Colonne $j$ de $AB$ $= A \times$ (colonne $j$ de $B$) ; ligne $i$ de $AB$ $=$ (ligne $i$ de $A$) $\times B$.
+6. $AB$ = action « $B$, puis $A$ » : $A(BX) = (AB)X$. Bilinéaire, associatif, neutre $I_n$ ($[I_n]_{i,j} = \delta_{i,j}$), **non commutatif**.
+
+::: formule Matrices élémentaires
+$$E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$$
+:::
+
+7. $E_{i,j}A$ : seule la ligne $i$ est non nulle, égale à la ligne $j$ de $A$. $AE_{i,j}$ : seule la colonne $j$ est non nulle, égale à la colonne $i$ de $A$.
+8. **Transposée** : $[A^\top]_{i,j} = a_{j,i}$ ; $(A^\top)^\top = A$, $(\lambda A + \mu B)^\top = \lambda A^\top + \mu B^\top$, $(AB)^\top = B^\top A^\top$. Pour $X$ réelle, $X^\top X = x_1^2 + \dots + x_n^2$.
+
+## II. L’anneau $\mathcal{M}_n(\mathbb{K})$
+
+1. Anneau d’unité $I_n$ ; les **matrices scalaires** $\lambda I_n$ commutent avec toutes les matrices.
+2. Pour $n \ge 2$ : non commutatif ($E_{1,2}E_{2,1} = E_{1,1}$, $E_{2,1}E_{1,2} = E_{2,2}$), diviseurs de zéro ($E_{1,2}^2 = 0$), **nilpotents** ($N^m = 0$).
+
+::: formule Binôme, si $AB = BA$
+$$(A + B)^m = \sum_{k=0}^{m}\binom{m}{k}A^kB^{m-k}$$
+:::
+
+3. Puissances de $\lambda I_n + N$ avec $N^p = 0$ : le binôme n’a que $p$ termes.
+4. $\operatorname{diag}(a_i)\operatorname{diag}(b_i) = \operatorname{diag}(a_ib_i)$ ; un produit de triangulaires supérieures est triangulaire supérieur, de diagonale le produit des diagonales. Une triangulaire supérieure **stricte** vérifie $N^n = 0$.
+
+[IMAGE_2]
+
+5. $\mathcal{S}_n(\mathbb{K})$ : $A^\top = A$ ; $\mathcal{A}_n(\mathbb{K})$ : $A^\top = -A$, diagonale nulle. $A = \dfrac{A + A^\top}{2} + \dfrac{A - A^\top}{2}$, de façon unique.
+
+## III. Matrices inversibles
+
+1. $AB = BA = I_n$ ; $\mathrm{GL}_n(\mathbb{K})$ est un groupe ; $(AB)^{-1} = B^{-1}A^{-1}$.
+2. $\left(A^\top\right)^{-1} = \left(A^{-1}\right)^\top$.
+3. Si $AX = 0$ avec $X \ne 0$, $A$ n’est pas inversible : colonne nulle, nilpotente, diviseur de zéro.
+
+::: formule Cas $n = 2$
+$$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+:::
+
+4. Inversible $\iff$ $ad - bc \ne 0$ pour $n = 2$. Diagonale ou triangulaire : inversible $\iff$ **coefficients diagonaux tous non nuls** ; l’inverse est du même type, de diagonale $1/t_{i,i}$.
+5. $A$ inversible $\iff$ $AX = Y$ a une unique solution pour tout $Y$ $\iff$ $AX = 0 \Rightarrow X = 0$ $\iff$ $A$ se ramène à $I_n$ par opérations sur les lignes.
+6. Pour une matrice **carrée**, $AB = I_n$ suffit : alors $B = A^{-1}$.
+
+## IV. Opérations élémentaires
+
+| Opération sur les lignes | Matrice (à gauche) |
+|---|---|
+| $L_i \leftarrow L_i + \lambda L_j$ | $T_{i,j}(\lambda) = I_n + \lambda E_{i,j}$ |
+| $L_i \leftarrow \lambda L_i$, $\lambda \ne 0$ | $D_i(\lambda)$ |
+| $L_i \leftrightarrow L_j$ | $P_{i,j}$ |
+
+1. La matrice d’une opération = cette opération appliquée à $I_n$. Plusieurs opérations : la **première** est le facteur **le plus à droite**.
+2. À droite, on opère sur les colonnes : $A\,T_{i,j}(\lambda)$ fait $C_j \leftarrow C_j + \lambda C_i$.
+3. Inverses : $T_{i,j}(-\lambda)$, $D_i(1/\lambda)$, $P_{i,j}$. Les opérations élémentaires **préservent l’inversibilité**.
+
+[IMAGE_3]
+
+## V. Systèmes linéaires
+
+1. $AX = B$ ; système homogène $AX = 0$ ; **compatible** $\iff$ $B$ est combinaison des colonnes de $A$.
+2. Si $X_0$ est une solution : solutions $= X_0 +$ solutions de $AX = 0$. Une seule solution, ou une infinité.
+3. **Pivot** : échelonner $(A \mid B)$ par opérations sur les lignes (système équivalent) ; une ligne $(0 \cdots 0 \mid c)$, $c \ne 0$ : incompatible ; sinon, inconnues secondaires = paramètres, remontée.
+
+[IMAGE_4]
+
+## VI. Calculer un inverse
+
+1. **Par $AX = Y$** : résoudre pour $Y$ quelconque ; si l’unique solution est $X = BY$, alors $A^{-1} = B$.
+2. **Gauss-Jordan** : $(A \mid I_n) \to (I_n \mid A^{-1})$ par les mêmes opérations sur les lignes ; une ligne nulle à gauche : $A$ non inversible. Contrôler par $AA^{-1} = I_n$.
+
+## VII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Multiplier des matrices de tailles incompatibles, ou écrire $AB = BA$ sans justification.
+2. Écrire $(A + B)^2 = A^2 + 2AB + B^2$ ou appliquer le binôme sans vérifier $AB = BA$.
+3. Simplifier $AB = AC$ en $B = C$, ou conclure de $AB = 0$ que $A = 0$ ou $B = 0$, avec $A$ non inversible.
+4. Écrire $(AB)^\top = A^\top B^\top$ ou $(AB)^{-1} = A^{-1}B^{-1}$ : l’ordre se renverse.
+5. Écrire les matrices d’opérations dans le mauvais ordre, ou oublier la partie droite du tableau de Gauss-Jordan.
+6. Donner une seule solution d’un système qui a des inconnues secondaires, au lieu de $X_0 +$ solutions homogènes.
+:::
+
+::: remarque Réflexe
+Une matrice inconnue à étudier ? Je lis ses colonnes (images des vecteurs de base). Une puissance ? Je cherche $\lambda I_n + N$ avec $N$ nilpotente, ou une écriture qui simplifie le produit. Un inverse ? Je pense $AX = Y$ ou Gauss-Jordan, et je contrôle par un seul produit.
+:::

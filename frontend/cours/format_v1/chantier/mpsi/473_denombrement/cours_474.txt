@@ -1,0 +1,532 @@
+Titre: Dénombrement
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer le cardinal d’une réunion, d’un complémentaire, d’une différence, d’un produit cartésien ; utiliser les cardinaux pour montrer qu’une application entre deux ensembles de même cardinal est bijective ; compter les applications, les injections, les permutations et les parties d’un ensemble fini ; distinguer listes, listes d’éléments distincts et parties ; démontrer par le dénombrement les formules de Pascal et du binôme ; éviter les pièges du double comptage, et s’en servir pour démontrer des identités.
+:::
+
+::: prerequis
+Ensembles, parties, produit cartésien, applications injectives, surjectives, bijectives, indicatrices (chapitre « Raisonnement et vocabulaire ensembliste ») ; factorielle, coefficients binomiaux et triangle de Pascal (chapitre « Compléments de calcul algébrique et de trigonométrie »).
+:::
+
+Dénombrer, c’est compter les éléments d’un ensemble fini **sans les énumérer un par un**. Ce chapitre est d’abord une boîte à outils pour les probabilités du chapitre suivant ; il dialogue aussi avec l’algèbre et l’informatique. Le fil est le suivant :
+- deux principes de base : le **principe additif** (on découpe en cas disjoints, puis on additionne) et le **principe multiplicatif** (on construit par étapes, puis on multiplie) ;
+- trois modèles à reconnaître : les **listes** (l’ordre compte, les répétitions sont permises), les **listes d’éléments distincts** (l’ordre compte, sans répétition) et les **parties** (l’ordre ne compte pas) ;
+- enfin, compter un même ensemble de deux façons, le **double comptage**, démontre des formules : celles de Pascal et du binôme, et bien d’autres.
+
+Dans tout le chapitre, $n$ et $p$ désignent des entiers naturels. Comme le prévoit le programme, les propriétés les plus intuitives sont admises : l’essentiel est d’apprendre à compter juste.
+
+## I. Ensembles finis et cardinal
+
+### 1. Compter, c’est numéroter
+
+Pour compter les élèves d’une classe, on les numérote $1$, $2$, $3$… sans en oublier aucun et sans en numéroter un deux fois : on fabrique une **bijection** entre $\{1, \dots, n\}$ et la classe. C’est exactement la définition du cardinal.
+
+::: definition Ensemble fini, cardinal
+Un ensemble $E$ est **fini** s’il est vide, ou s’il existe un entier $n \ge 1$ et une bijection de $\{1, \dots, n\}$ sur $E$. Cet entier $n$ est unique (admis) : c’est le **cardinal** de $E$, noté $|E|$ ou $\operatorname{Card}(E)$. Par convention, $|\varnothing| = 0$.
+:::
+
+::: exemple Les entiers d’un intervalle
+Pour des entiers $a \le b$, l’ensemble $\{a, a + 1, \dots, b\}$ a $b - a + 1$ éléments : en donnant à $a$ le numéro $1$, à $a + 1$ le numéro $2$, etc., l’entier $k$ reçoit le numéro $k - a + 1$, donc $b$ reçoit le numéro $b - a + 1$. Lire un livre de la page $12$ à la page $47$ incluses, c’est lire $47 - 12 + 1 = 36$ pages.
+:::
+
+::: attention L’erreur des piquets
+Entre $a$ et $b$ inclus, il y a $b - a + 1$ entiers, et non $b - a$ : pour une clôture de $10$ mètres avec un piquet tous les mètres, il faut $11$ piquets.
+:::
+
+::: propriete Cardinal et bijections (admis)
+Soient $E$ un ensemble fini et $F$ un ensemble. S’il existe une bijection de $E$ sur $F$, alors $F$ est fini et $|F| = |E|$. Ainsi, deux ensembles finis ont le même cardinal si et seulement s’il existe une bijection de l’un sur l’autre.
+:::
+
+::: remarque
+Tout fondement théorique des notions d’entier naturel et de cardinal est hors programme. Mettre un ensemble en bijection avec un ensemble plus simple est une **méthode** de comptage parfois commode, jamais une obligation : on peut toujours raisonner par étapes, comme dans la suite du chapitre.
+:::
+
+### 2. Le principe additif
+
+::: propriete Réunion disjointe (admis)
+Si $A$ et $B$ sont deux ensembles finis **disjoints**, alors
+$$|A \cup B| = |A| + |B|.$$
+Plus généralement, si $A_1, \dots, A_p$ sont finis et deux à deux disjoints,
+$$\left|\bigcup_{i=1}^{p} A_i\right| = \sum_{i=1}^{p} |A_i|.$$
+:::
+
+::: methode Principe additif
+Pour compter les éléments d’un ensemble $E$, on le **découpe en cas** $A_1, \dots, A_p$ deux à deux disjoints et de réunion $E$, on compte chaque cas, puis on **additionne**. Le mot-clé est « ou » : un élément est dans le premier cas, **ou** dans le deuxième, etc., mais jamais dans deux cas à la fois.
+:::
+
+::: exemple Numéroter les pages d’un livre
+Pour numéroter les pages d’un livre de $999$ pages, combien de chiffres faut-il imprimer ? On classe les numéros selon leur nombre de chiffres : $9$ numéros à un chiffre ($1$ à $9$), $90$ à deux chiffres ($10$ à $99$) et $900$ à trois chiffres ($100$ à $999$). Il faut donc
+$$9 \times 1 + 90 \times 2 + 900 \times 3 = 2889$$
+chiffres.
+:::
+
+### 3. Parties, complémentaire, différence
+
+Une partie $A$ de $E$ et son complémentaire $E \setminus A$ se partagent les éléments de $E$ : c’est le principe additif qui relie leurs cardinaux.
+
+::: theoreme Cardinal d’une partie
+Soient $E$ un ensemble fini et $A$ une partie de $E$. Alors $A$ est finie et :
+- $|E \setminus A| = |E| - |A|$ (complémentaire) ;
+- $|A| \le |E|$ ;
+- **cas d’égalité** : $|A| = |E|$ si et seulement si $A = E$.
+:::
+
+::: demonstration
+Idée : $E$ est la réunion disjointe de $A$ et de son complémentaire. (Que $A$ soit finie est admis.) Comme $A$ et $E \setminus A$ sont disjoints, de réunion $E$, le principe additif donne
+$$|E| = |A| + |E \setminus A|.$$
+On en déduit la formule du complémentaire, puis $|A| \le |E|$, car $|E \setminus A| \ge 0$. Enfin, $|A| = |E|$ équivaut à $|E \setminus A| = 0$, c’est-à-dire à $E \setminus A = \varnothing$, c’est-à-dire à $A = E$.
+:::
+
+::: methode Montrer une égalité d’ensembles par les cardinaux
+Si $A \subset E$, avec $E$ fini, pour montrer que $A = E$, il suffit de montrer que $|A| \ge |E|$ (ou que $|A| = |E|$) : l’inclusion et le cardinal suffisent, sans revenir aux éléments.
+:::
+
+::: propriete Différence
+Pour deux ensembles finis $A$ et $B$ :
+$$|A \setminus B| = |A| - |A \cap B|.$$
+En particulier, si $B \subset A$, alors $|A \setminus B| = |A| - |B|$.
+:::
+
+::: demonstration
+$A$ est la réunion disjointe de $A \setminus B$ (les éléments de $A$ qui ne sont pas dans $B$) et de $A \cap B$ (ceux qui sont dans $B$). Le principe additif donne $|A| = |A \setminus B| + |A \cap B|$.
+:::
+
+::: attention
+La formule $|A \setminus B| = |A| - |B|$ est fausse si $B \not\subset A$. Avec $A = \{1, 2\}$ et $B = \{2, 3, 4\}$, on a $A \setminus B = \{1\}$, de cardinal $1$, et non $2 - 3 = -1$.
+:::
+
+### 4. Réunion de deux ensembles quelconques
+
+Lorsque $A$ et $B$ se chevauchent, la somme $|A| + |B|$ compte **deux fois** les éléments communs : il faut les retirer une fois.
+
+[IMAGE_1]
+
+::: theoreme Cardinal d’une réunion
+Pour deux ensembles finis $A$ et $B$ :
+$$|A \cup B| = |A| + |B| - |A \cap B|.$$
+:::
+
+::: demonstration
+Idée : se ramener à une réunion disjointe. $A \cup B$ est la réunion disjointe de $A$ et de $B \setminus A$, et $|B \setminus A| = |B| - |A \cap B|$ d’après la propriété précédente. Donc
+$$
+\begin{aligned}
+|A \cup B| &= |A| + |B \setminus A| \\
+&= |A| + |B| - |A \cap B|.
+\end{aligned}
+$$
+:::
+
+::: exemple
+Dans une classe de $45$ étudiants, $28$ pratiquent un sport, $17$ jouent d’un instrument, et $9$ font les deux. En notant $S$ et $M$ ces deux ensembles d’étudiants :
+$$|S \cup M| = 28 + 17 - 9 = 36.$$
+Ainsi $36$ étudiants ont au moins une de ces deux activités et, par passage au complémentaire, $45 - 36 = 9$ n’en ont aucune.
+:::
+
+::: remarque
+La formule analogue pour trois ensembles ou plus (la « formule du crible ») est **hors programme**. Pour trois ensembles, on découpe la réunion en morceaux disjoints sur un diagramme, et l’on additionne.
+:::
+
+### 5. Produit cartésien : le principe multiplicatif
+
+::: theoreme Cardinal d’un produit cartésien
+Pour deux ensembles finis $E$ et $F$ :
+$$|E \times F| = |E| \times |F|.$$
+Plus généralement, pour des ensembles finis $E_1, \dots, E_p$,
+$$\left|E_1 \times \cdots \times E_p\right| = \prod_{i=1}^{p} |E_i|,$$
+et en particulier $\left|E^p\right| = |E|^p$.
+:::
+
+::: demonstration
+Idée : ranger les couples selon leur première coordonnée. Pour $x \in E$, l’ensemble $\{x\} \times F$ des couples $(x, y)$, avec $y \in F$, a $|F|$ éléments, car $y \mapsto (x, y)$ est une bijection de $F$ sur cet ensemble. Ces ensembles sont deux à deux disjoints, il y en a un pour chaque $x \in E$, et leur réunion est $E \times F$. Le principe additif donne $|E \times F| = |E| \times |F|$. Le cas de $p$ ensembles s’en déduit par récurrence sur $p$, en identifiant $E_1 \times \cdots \times E_p$ à $\left(E_1 \times \cdots \times E_{p-1}\right) \times E_p$.
+:::
+
+On visualise un produit cartésien par un **arbre de choix**. Un restaurant propose $2$ entrées et $3$ plats : un menu (entrée, plat) se choisit en deux étapes, et chaque étage de l’arbre multiplie le nombre de branches.
+
+[IMAGE_2]
+
+::: methode Principe multiplicatif (choix successifs)
+On construit un objet en $p$ **étapes successives**, avec $n_1$ possibilités pour la première étape et, **quels que soient les choix précédents**, $n_k$ possibilités pour l’étape $k$. Si deux suites de choix différentes donnent toujours deux objets différents, le nombre d’objets est
+$$n_1 \times n_2 \times \cdots \times n_p.$$
+Le mot-clé est « puis » : je choisis d’abord…, puis…, puis… (C’est une forme du théorème précédent, admise.)
+:::
+
+::: attention
+- Les possibilités offertes à une étape peuvent dépendre des choix précédents ; c’est leur **nombre** qui ne doit pas en dépendre.
+- La condition « deux suites de choix différentes donnent deux objets différents » est essentielle : si un même objet peut être obtenu de plusieurs façons, on le compte plusieurs fois (partie IV).
+:::
+
+::: exemple Codes d’accès
+Un code est formé de deux lettres puis de trois chiffres. Je choisis la première lettre ($26$ possibilités), puis la deuxième ($26$), puis chacun des trois chiffres ($10$ à chaque fois). Il y a $26^2 \times 10^3 = 676\,000$ codes.
+:::
+
+## II. Applications et parties d’un ensemble fini
+
+### 1. Cardinaux et applications
+
+Pour une application $f : E \to F$, on peut compter les éléments de $E$ en les regroupant selon leur image. Pour $y \in f(E)$, l’ensemble $f^{-1}(\{y\})$ des antécédents de $y$ n’est pas vide, et ces ensembles se partagent les éléments de $E$, puisque chaque élément a une seule image.
+
+::: propriete Regrouper selon l’image
+Soient $E$ un ensemble fini et $f : E \to F$ une application.
+- $|f(E)| \le |E|$, avec égalité si et seulement si $f$ est injective.
+- **Principe des bergers** : si chaque élément de $F$ a exactement $k$ antécédents ($k \ge 1$), alors $|E| = k\,|F|$.
+:::
+
+::: demonstration
+Idée : compter $E$ par paquets, un paquet par image. Les ensembles $f^{-1}(\{y\})$, pour $y \in f(E)$, sont deux à deux disjoints et de réunion $E$. Par le principe additif,
+$$|E| = \sum_{y \in f(E)} \left|f^{-1}(\{y\})\right|.$$
+- Chaque terme vaut au moins $1$, donc $|E| \ge |f(E)|$. Il y a égalité si et seulement si chaque terme vaut $1$, c’est-à-dire si chaque élément de $f(E)$ a un seul antécédent : c’est la définition de l’injectivité.
+- Si chaque élément de $F$ a exactement $k \ge 1$ antécédents, alors $f(E) = F$ et chaque terme vaut $k$, d’où $|E| = k\,|F|$.
+:::
+
+::: exemple Pourquoi « des bergers »
+Un berger compte $96$ pattes dans son troupeau : il a $\dfrac{96}{4} = 24$ moutons. L’application « patte $\mapsto$ mouton » donne à chaque mouton exactement $4$ antécédents. Chaque fois que l’on « divise par le nombre de répétitions », c’est ce principe qui s’applique.
+:::
+
+::: theoreme Comparer des cardinaux
+Soient $E$ et $F$ deux ensembles finis et $f : E \to F$.
+- Si $f$ est injective, alors $|E| \le |F|$.
+- Si $f$ est surjective, alors $|E| \ge |F|$.
+- Si $f$ est bijective, alors $|E| = |F|$.
+:::
+
+::: demonstration
+Comme $f(E) \subset F$, on a toujours $|f(E)| \le |F|$. Si $f$ est injective, $|E| = |f(E)| \le |F|$ d’après la propriété précédente. Si $f$ est surjective, $f(E) = F$, donc $|F| = |f(E)| \le |E|$. Le cas bijectif réunit les deux.
+:::
+
+::: propriete Principe des tiroirs
+Si $|E| \gt |F|$, aucune application de $E$ dans $F$ n’est injective : il existe deux éléments distincts de $E$ qui ont la même image. Image concrète : si l’on range $n + 1$ chaussettes dans $n$ tiroirs, un tiroir contient au moins deux chaussettes.
+:::
+
+C’est la contraposée du premier point du théorème. Lorsque $E$ et $F$ ont le même cardinal, on obtient beaucoup plus : un seul des deux critères suffit pour conclure à la bijectivité.
+
+::: theoreme Applications entre ensembles de même cardinal
+Soient $E$ et $F$ deux ensembles finis de **même cardinal** et $f : E \to F$. Alors :
+$$
+\begin{aligned}
+&f \text{ est injective} \\
+\iff\ &f \text{ est surjective} \\
+\iff\ &f \text{ est bijective.}
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : l’image $f(E)$ est une partie de $F$, et tout se joue sur le cas d’égalité $|f(E)| = |F|$.
+- Si $f$ est injective, $|f(E)| = |E| = |F|$. Comme $f(E) \subset F$, le cas d’égalité donne $f(E) = F$ : $f$ est surjective, donc bijective.
+- Si $f$ est surjective, $f(E) = F$, donc $|f(E)| = |F| = |E|$ : d’après la propriété « Regrouper selon l’image », $f$ est injective, donc bijective.
+- Enfin, une bijection est injective et surjective.
+:::
+
+[IMAGE_3]
+
+::: attention
+- L’hypothèse $|E| = |F|$ est indispensable : l’application $x \mapsto x$ de $\{1, 2\}$ dans $\{1, 2, 3\}$ est injective, mais pas surjective.
+- Le théorème est faux pour des ensembles infinis : $n \mapsto n + 1$ est injective de $\mathbb{N}$ dans $\mathbb{N}$, mais pas surjective (chapitre « Raisonnement et vocabulaire ensembliste »).
+:::
+
+::: methode Prouver une bijection entre ensembles finis de même cardinal
+On vérifie que les deux ensembles ont le même cardinal, puis on prouve **seulement l’injectivité** (souvent le plus simple : on part de $f(x) = f(x')$ et l’on montre $x = x'$), **ou seulement** la surjectivité.
+:::
+
+::: exemple Un anneau intègre fini est un corps
+Soient $A$ un anneau intègre fini et $a \in A$, avec $a \ne 0$. L’application $x \mapsto ax$ de $A$ dans $A$ est injective : si $ax = ax'$, alors $a(x - x') = 0$, donc $x = x'$ par intégrité. Comme elle va de $A$ dans $A$, elle est aussi surjective : il existe $x \in A$ tel que $ax = 1$. Tout élément non nul de $A$ est donc inversible : $A$ est un corps (chapitre « Structures algébriques usuelles »). On n’a jamais eu besoin de calculer l’inverse.
+:::
+
+### 2. Nombre d’applications
+
+Trois amis choisissent chacun un film parmi les quatre que propose un cinéma. Le premier a $4$ possibilités, puis le deuxième $4$, puis le troisième $4$ : il y a $4 \times 4 \times 4 = 64$ façons de choisir. Un choix collectif n’est rien d’autre qu’une application de l’ensemble des amis dans l’ensemble des films.
+
+::: theoreme Nombre d’applications
+Soient $E$ et $F$ deux ensembles finis, avec $|E| = p$ et $|F| = n$. L’ensemble $F^E$ des applications de $E$ dans $F$ est fini, et
+$$\left|F^E\right| = n^p.$$
+:::
+
+::: demonstration
+Idée : une application est déterminée par la liste de ses images. Si $p = 0$, il y a une seule application de $\varnothing$ dans $F$, et $n^0 = 1$. Sinon, numérotons $E = \{x_1, \dots, x_p\}$. Construire $f$, c’est choisir $f(x_1)$ ($n$ possibilités), puis $f(x_2)$ ($n$ possibilités), …, puis $f(x_p)$ ($n$ possibilités) ; deux suites de choix différentes donnent deux applications différentes. Par le principe multiplicatif, il y a $n^p$ applications. Autrement dit, $f \mapsto \big(f(x_1), \dots, f(x_p)\big)$ est une bijection de $F^E$ sur $F^p$.
+:::
+
+::: remarque
+La formule $\left|F^E\right| = |F|^{|E|}$ justifie la notation $F^E$ du chapitre 1. Attention à l’ordre : il y a $n^p$ applications de $E$ (cardinal $p$) **dans** $F$ (cardinal $n$), et $p^n$ dans l’autre sens.
+:::
+
+### 3. Nombre de parties
+
+Pour choisir une partie de $\{a, b, c\}$, je décide pour chaque élément s’il en fait partie ou non : deux possibilités pour $a$, puis deux pour $b$, puis deux pour $c$. L’arbre de ces décisions a $2^3 = 8$ feuilles, une par partie.
+
+[IMAGE_4]
+
+::: theoreme Nombre de parties
+Si $E$ est un ensemble fini à $n$ éléments, alors $\mathcal{P}(E)$ est fini, et
+$$|\mathcal{P}(E)| = 2^n.$$
+:::
+
+::: demonstration
+Idée : une partie se construit par $n$ décisions « je garde / je ne garde pas ». Le cas $n = 0$ est clair : $\mathcal{P}(\varnothing) = \{\varnothing\}$. Sinon, numérotons $E = \{x_1, \dots, x_n\}$. Pour construire une partie $A$, je décide si $x_1 \in A$ ($2$ possibilités), puis si $x_2 \in A$ ($2$ possibilités), et ainsi de suite jusqu’à $x_n$. Deux suites de décisions différentes donnent deux parties différentes, et toute partie s’obtient ainsi : il y a $2^n$ parties.
+:::
+
+::: remarque Avec les indicatrices
+De façon équivalente, l’application $A \mapsto \mathbf{1}_A$ est une bijection de $\mathcal{P}(E)$ sur l’ensemble $\{0, 1\}^E$ des applications de $E$ dans $\{0, 1\}$ : une partie est déterminée par son indicatrice, et toute application $g$ de $E$ dans $\{0, 1\}$ est l’indicatrice de la partie où $g$ vaut $1$. On retrouve $|\mathcal{P}(E)| = 2^n$.
+:::
+
+## III. Listes et combinaisons
+
+### 1. Listes
+
+::: definition $p$-liste
+Soient $F$ un ensemble et $p \ge 1$. Une **$p$-liste** (ou $p$-uplet) d’éléments de $F$ est un élément $(x_1, \dots, x_p)$ de $F^p$. **L’ordre compte** : $(1, 2) \ne (2, 1)$ ; **les répétitions sont permises** : $(1, 1)$ est une $2$-liste.
+:::
+
+::: propriete Nombre de $p$-listes
+Si $|F| = n$, il y a $n^p$ listes de $p$ éléments de $F$ : c’est le cardinal du produit cartésien $F^p$.
+:::
+
+::: exemple
+Un QCM comporte $10$ questions, chacune avec $4$ réponses proposées, et l’on coche une réponse par question. Une copie est une $10$-liste de réponses : il y a $4^{10} = 1\,048\,576$ façons de remplir le QCM.
+:::
+
+### 2. Listes d’éléments distincts
+
+Huit finalistes se disputent l’or, l’argent et le bronze. Je choisis le médaillé d’or ($8$ possibilités), puis le médaillé d’argent parmi les $7$ autres, puis le médaillé de bronze parmi les $6$ restants : il y a $8 \times 7 \times 6 = 336$ podiums. Les candidats possibles pour l’argent dépendent du médaillé d’or, mais leur **nombre**, $7$, n’en dépend pas.
+
+::: theoreme Listes d’éléments distincts
+Soit $F$ un ensemble à $n$ éléments. Pour $1 \le p \le n$, le nombre de $p$-listes d’éléments **deux à deux distincts** de $F$ est
+$$n(n - 1) \cdots (n - p + 1) = \frac{n!}{(n - p)!}.$$
+Si $p \gt n$, il n’y en a aucune.
+:::
+
+::: demonstration
+Je choisis $x_1$ ($n$ possibilités), puis $x_2$ parmi les éléments autres que $x_1$ ($n - 1$ possibilités), puis $x_3$ parmi les éléments autres que $x_1$ et $x_2$ ($n - 2$ possibilités), …, puis $x_p$ parmi les $n - (p - 1)$ éléments restants. Le nombre de possibilités de chaque étape ne dépend pas des choix précédents : par le principe multiplicatif, il y a $n(n - 1) \cdots (n - p + 1)$ listes, et ce produit de $p$ facteurs vaut $\dfrac{n!}{(n - p)!}$. Si $p \gt n$, $p$ éléments distincts ne tiennent pas dans un ensemble à $n$ éléments (principe des tiroirs).
+:::
+
+::: remarque
+Ces listes sont parfois appelées **arrangements**. Pour $p = 0$, la formule donne $\dfrac{n!}{n!} = 1$ : on convient qu’il y a une seule liste vide.
+:::
+
+### 3. Injections
+
+::: theoreme Nombre d’injections
+Soient $E$ et $F$ deux ensembles finis, avec $|E| = p$ et $|F| = n$. Le nombre d’applications injectives de $E$ dans $F$ est $\dfrac{n!}{(n - p)!}$ si $p \le n$, et $0$ si $p \gt n$.
+:::
+
+::: demonstration
+Si $p = 0$, l’application vide est la seule, et elle est injective. Sinon, numérotons $E = \{x_1, \dots, x_p\}$. L’application $f$ est injective si et seulement si ses images $f(x_1), \dots, f(x_p)$ sont deux à deux distinctes. La bijection $f \mapsto \big(f(x_1), \dots, f(x_p)\big)$ de $F^E$ sur $F^p$ fait donc correspondre les injections et les $p$-listes d’éléments distincts de $F$. On conclut par le théorème précédent.
+:::
+
+::: exemple
+Pour installer $3$ stagiaires dans $5$ bureaux libres, au plus un stagiaire par bureau, on compte les injections de l’ensemble des stagiaires dans celui des bureaux : il y a $5 \times 4 \times 3 = 60$ installations.
+:::
+
+### 4. Permutations
+
+::: definition Permutation
+Une **permutation** d’un ensemble $E$ est une bijection de $E$ dans $E$. L’ensemble des permutations de $\{1, \dots, n\}$ est noté $S_n$ (chapitre « Structures algébriques usuelles »).
+:::
+
+::: theoreme Nombre de permutations
+Si $|E| = |F| = n$, il y a $n!$ bijections de $E$ sur $F$. En particulier, un ensemble à $n$ éléments a $n!$ permutations, et $|S_n| = n!$.
+:::
+
+::: demonstration
+Comme $|E| = |F|$, une application de $E$ dans $F$ est bijective si et seulement si elle est injective (partie II). Il y a donc autant de bijections que d’injections, soit $\dfrac{n!}{(n - n)!} = n!$.
+:::
+
+::: exemple
+Six personnes peuvent former une file d’attente de $6! = 720$ façons : une file est une $6$-liste formée des $6$ personnes, chacune une seule fois.
+:::
+
+### 5. Parties à $p$ éléments
+
+Former une équipe de $2$ étudiants parmi $a$, $b$, $c$, $d$, c’est choisir une **partie** à $2$ éléments : $\{a, b\}$, $\{a, c\}$, $\{a, d\}$, $\{b, c\}$, $\{b, d\}$, $\{c, d\}$, soit $6$ équipes. Il y a deux fois plus de $2$-listes d’éléments distincts, $4 \times 3 = 12$, car chaque équipe $\{x, y\}$ donne exactement deux listes, $(x, y)$ et $(y, x)$.
+
+[IMAGE_5]
+
+::: definition Combinaison
+Soit $E$ un ensemble à $n$ éléments. Une **combinaison** de $p$ éléments de $E$ (ou $p$-combinaison) est une **partie** de $E$ à $p$ éléments : ni ordre, ni répétition.
+:::
+
+::: theoreme Nombre de parties à $p$ éléments
+Le nombre de parties à $p$ éléments d’un ensemble à $n$ éléments est
+$$\binom{n}{p} = \frac{n!}{p!\,(n - p)!} \quad \text{si } 0 \le p \le n,$$
+et il est nul si $p \gt n$, conformément à la convention $\dbinom{n}{p} = 0$.
+:::
+
+::: demonstration
+Idée : regrouper les listes d’éléments distincts selon l’ensemble de leurs éléments, puis appliquer le principe des bergers. Supposons $p \le n$. Notons $L$ l’ensemble des $p$-listes d’éléments distincts de $E$, $\mathcal{C}$ l’ensemble des parties de $E$ à $p$ éléments, et $\varphi : L \to \mathcal{C}$ l’application qui associe à une liste l’ensemble de ses éléments. Une partie $A \in \mathcal{C}$ a exactement $p!$ antécédents par $\varphi$ : les listes formées des éléments de $A$ rangés dans tous les ordres possibles, c’est-à-dire les $p!$ façons d’écrire les éléments de $A$ en liste. Par le principe des bergers,
+$$|L| = p!\,|\mathcal{C}|.$$
+Comme $|L| = \dfrac{n!}{(n - p)!}$, on obtient $|\mathcal{C}| = \dfrac{n!}{p!\,(n - p)!}$. Si $p \gt n$, aucune partie de $E$ n’a $p$ éléments.
+:::
+
+::: remarque
+On retrouve le coefficient binomial $\dbinom{n}{p}$, défini par les factorielles au chapitre « Compléments de calcul algébrique et de trigonométrie » : c’est le nombre de façons de **choisir $p$ éléments parmi $n$**, d’où la lecture « $p$ parmi $n$ ».
+:::
+
+::: exemple
+Dans un groupe de $10$ personnes, chacun serre la main de chacun des autres. Une poignée de main correspond à une paire de personnes : il y en a $\dbinom{10}{2} = \dfrac{10 \times 9}{2} = 45$.
+:::
+
+### 6. Démonstrations combinatoires
+
+Le chapitre 2 a établi la symétrie, la formule de Pascal et la formule du binôme par le calcul. Le dénombrement en donne des preuves presque sans calcul, qui expliquent **pourquoi** ces formules sont vraies.
+
+::: propriete Symétrie
+Pour $0 \le p \le n$ :
+$$\binom{n}{p} = \binom{n}{n - p}.$$
+:::
+
+::: demonstration
+Choisir les $p$ éléments que l’on garde revient à choisir les $n - p$ éléments que l’on écarte. Précisément, $A \mapsto E \setminus A$ est une bijection (elle est sa propre réciproque) de l’ensemble des parties de $E$ à $p$ éléments sur l’ensemble des parties à $n - p$ éléments.
+:::
+
+::: theoreme Formule de Pascal
+Pour $n \ge 1$ et $1 \le p \le n$ :
+$$\binom{n}{p} = \binom{n-1}{p-1} + \binom{n-1}{p}.$$
+:::
+
+::: demonstration Preuve combinatoire
+Idée : distinguer un élément. Soient $E$ un ensemble à $n$ éléments et $a \in E$. Les parties de $E$ à $p$ éléments se partagent en deux groupes disjoints :
+- celles qui **contiennent** $a$ : une telle partie s’écrit $\{a\} \cup B$, où $B$ est une partie à $p - 1$ éléments de $E \setminus \{a\}$, ensemble à $n - 1$ éléments ; il y en a donc $\dbinom{n-1}{p-1}$ ;
+- celles qui **ne contiennent pas** $a$ : ce sont les parties à $p$ éléments de $E \setminus \{a\}$ ; il y en a $\dbinom{n-1}{p}$.
+
+Le principe additif donne la formule.
+:::
+
+[IMAGE_6]
+
+::: theoreme Formule du binôme
+Pour tous nombres complexes $a$, $b$ et tout $n \in \mathbb{N}$ :
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}.$$
+:::
+
+::: demonstration Preuve combinatoire
+Idée : développer sans rien regrouper, puis compter les termes identiques. Pour $n = 0$, les deux membres valent $1$. Pour $n \ge 1$, écrivons $(a + b)^n$ comme un produit de $n$ facteurs $(a + b)$, numérotés de $1$ à $n$. En développant par distributivité, on obtient une somme de $2^n$ produits : chacun s’obtient en choisissant, dans chaque facteur, soit $a$, soit $b$. Un tel choix est déterminé par l’ensemble $K \subset \{1, \dots, n\}$ des facteurs dans lesquels on prend $a$, et le produit correspondant vaut $a^{|K|} b^{n - |K|}$, car la multiplication est commutative. Le produit $a^k b^{n-k}$ apparaît donc autant de fois qu’il y a de parties $K$ à $k$ éléments, soit $\dbinom{n}{k}$ fois.
+:::
+
+[IMAGE_7]
+
+::: exemple Somme d’une ligne du triangle de Pascal
+En classant les parties d’un ensemble à $n$ éléments selon leur cardinal $k$ (principe additif) :
+$$\sum_{k=0}^{n} \binom{n}{k} = 2^n.$$
+C’est aussi la formule du binôme pour $a = b = 1$ : les deux preuves comptent la même chose.
+:::
+
+## IV. Méthodes de dénombrement
+
+### 1. Choisir le bon modèle
+
+On tire $p$ objets parmi $n$. Avant tout calcul, deux questions décident du modèle :
+- **l’ordre compte-t-il ?** Si j’échange deux objets, est-ce que j’obtiens un autre résultat ?
+- **les répétitions sont-elles possibles ?** Un même objet peut-il être obtenu deux fois ?
+
+[IMAGE_8]
+
+| Situation | Modèle | Nombre |
+|---|---|---|
+| tirages successifs avec remise | $p$-listes | $n^p$ |
+| tirages successifs sans remise | $p$-listes d’éléments distincts | $\dfrac{n!}{(n - p)!}$ |
+| tirage simultané | parties à $p$ éléments | $\dbinom{n}{p}$ |
+
+::: remarque Sans ordre, avec répétitions
+Le cas « sans ordre, avec répétitions » n’a pas de formule au programme : on le traite en distinguant des cas. Par exemple, pour acheter $3$ croissants parmi $5$ sortes (plusieurs de la même sorte étant permis) : $3$ de la même sorte ($5$ possibilités), $2$ d’une sorte et $1$ d’une autre ($5 \times 4 = 20$ : je choisis la sorte doublée, puis l’autre) ou $3$ sortes différentes ($\dbinom{5}{3} = 10$), soit $35$ achats.
+:::
+
+### 2. Additionner ou multiplier ?
+
+::: methode Additionner ou multiplier
+- Je **découpe en cas** disjoints (mot-clé « ou ») : j’**additionne**.
+- Je construis l’objet **par étapes** (mot-clé « puis ») : je **multiplie**.
+
+Souvent, on combine les deux : on découpe en cas, puis on compte chaque cas par étapes.
+:::
+
+::: exemple Entiers à chiffres distincts
+Combien d’entiers de $1$ à $999$ s’écrivent avec des chiffres deux à deux distincts ? On découpe selon le nombre de chiffres (on additionne), puis on choisit les chiffres de gauche à droite (on multiplie), le premier chiffre n’étant jamais $0$ :
+- un chiffre : $9$ entiers ;
+- deux chiffres : $9 \times 9 = 81$ (le premier parmi $1$ à $9$, puis le second parmi les $9$ chiffres restants, $0$ compris) ;
+- trois chiffres : $9 \times 9 \times 8 = 648$.
+
+Il y en a $9 + 81 + 648 = 738$.
+:::
+
+### 3. Passer au complémentaire
+
+::: methode « Au moins un » : passer au complémentaire
+Quand l’énoncé dit « au moins un », il est souvent plus simple de compter le contraire, « aucun », puis de le soustraire du total.
+:::
+
+::: exemple
+Parmi les $10^4$ codes à quatre chiffres (de $0000$ à $9999$), ceux qui ne contiennent aucun $0$ sont au nombre de $9^4 = 6561$. Il y a donc $10\,000 - 6561 = 3439$ codes qui contiennent au moins un $0$.
+:::
+
+### 4. Les pièges du double comptage
+
+::: attention Piège 1 : des choix qui se recouvrent
+Une étagère contient $10$ livres : $4$ romans et $6$ bandes dessinées. De combien de façons peut-on emprunter $3$ livres dont au moins un roman ? Le raisonnement « je choisis un roman ($4$ façons), puis $2$ livres parmi les $9$ restants ($36$ façons) » donne $144$ : c’est **faux**. Un emprunt formé de deux romans $r_1$, $r_2$ et d’une bande dessinée est obtenu deux fois : en choisissant d’abord $r_1$, ou d’abord $r_2$. La condition « deux suites de choix différentes donnent deux objets différents » n’est pas remplie. Le bon calcul passe au complémentaire :
+$$\binom{10}{3} - \binom{6}{3} = 120 - 20 = 100.$$
+:::
+
+::: attention Piège 2 : un ordre qui n’existe pas
+Combien de diagonales a un polygone convexe à $n$ côtés ($n \ge 4$) ? De chaque sommet partent $n - 3$ diagonales, vers tous les sommets sauf lui-même et ses deux voisins : on compte $n(n - 3)$ couples (sommet, diagonale issue de ce sommet). Mais chaque diagonale est comptée **deux fois**, une fois depuis chacune de ses extrémités. Par le principe des bergers, il y a $\dfrac{n(n - 3)}{2}$ diagonales, soit $9$ pour un hexagone.
+:::
+
+[IMAGE_9]
+
+::: methode Se protéger du double comptage
+- Vérifier que l’objet obtenu permet de retrouver les choix qui l’ont produit ; sinon, il est compté plusieurs fois.
+- Si chaque objet est obtenu exactement $k$ fois, diviser par $k$ (principe des bergers).
+- Contrôler le résultat sur un petit cas, à la main ou par un programme.
+:::
+
+### 5. Le double comptage pour démontrer une identité
+
+On compte un même ensemble de deux façons différentes : les deux résultats sont égaux. C’est ainsi qu’on a démontré la formule de Pascal. En voici un autre exemple, dont le nom vient de la forme qu’il dessine dans le triangle de Pascal.
+
+::: propriete Formule de la crosse de hockey
+Pour $0 \le p \le n$ :
+$$\sum_{k=p}^{n} \binom{k}{p} = \binom{n+1}{p+1}.$$
+:::
+
+::: demonstration
+Idée : classer des parties selon leur plus grand élément. Comptons de deux façons les parties à $p + 1$ éléments de $\{1, \dots, n + 1\}$.
+- D’une part, il y en a $\dbinom{n+1}{p+1}$.
+- D’autre part, classons-les selon leur plus grand élément, que l’on note $k + 1$. Les $p + 1$ éléments de la partie sont des entiers distincts de $\{1, \dots, k + 1\}$, donc $p + 1 \le k + 1$ ; et $k + 1 \le n + 1$. Ainsi $p \le k \le n$. Une partie de plus grand élément $k + 1$ s’obtient, de façon unique, en ajoutant $k + 1$ à une partie à $p$ éléments de $\{1, \dots, k\}$ : il y en a $\dbinom{k}{p}$. Par le principe additif, il y a en tout $\displaystyle\sum_{k=p}^{n} \binom{k}{p}$ parties.
+:::
+
+[IMAGE_10]
+
+### 6. Vérifier par un programme
+
+Sur de petits exemples, un programme peut énumérer tous les objets et confirmer une formule. Le module `itertools` de Python fournit les trois modèles : `product` (listes), `permutations` (listes d’éléments distincts) et `combinations` (parties, écrites dans l’ordre croissant).
+
+```python
+from itertools import product
+from itertools import permutations
+from itertools import combinations
+from math import comb, perm
+
+E = "abcde"  # n = 5, p = 3
+L = list(product(E, repeat=3))
+A = list(permutations(E, 3))
+C = list(combinations(E, 3))
+print(len(L), 5**3)
+print(len(A), perm(5, 3))
+print(len(C), comb(5, 3))
+```
+
+Le programme affiche, pour chaque modèle, le nombre d’objets énumérés puis la valeur donnée par la formule :
+
+```console
+125 125
+60 60
+10 10
+```
+
+::: retenir
+- Principe additif : des cas disjoints, on additionne. Principe multiplicatif : des étapes successives, on multiplie, à condition que chaque objet soit obtenu une seule fois.
+- $|A \cup B| = |A| + |B| - |A \cap B|$ ; $|E \setminus A| = |E| - |A|$ ; $|E \times F| = |E| \times |F|$.
+- Si $A \subset E$, avec $E$ fini, et $|A| = |E|$, alors $A = E$. Entre deux ensembles finis de même cardinal : injective $\iff$ surjective $\iff$ bijective.
+- Avec $|E| = p$ et $|F| = n$ : $n^p$ applications de $E$ dans $F$ ; $\dfrac{n!}{(n - p)!}$ injections ; $n!$ permutations d’un ensemble à $n$ éléments ; $2^n$ parties de $F$, dont $\dbinom{n}{p}$ à $p$ éléments.
+- L’ordre compte-t-il ? Les répétitions sont-elles possibles ? Ces deux questions choisissent le modèle.
+- « Au moins un » : passer au complémentaire. Chaque objet compté $k$ fois : diviser par $k$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -441,3 +441,37 @@ def proportions():
 
 
 FIGURES["ex2931_corrige"] = proportions()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== REPRISE DES SCHÉMAS (17/11)
+FIGURES["cours_linearite"] = tableau(("baguettes", "prix (€)"), ("5", "15", "20"), ("4{,}50", "13{,}50", "18"),
+                                     w0=1.95, w=1.25, haut=[(0, 1, r"\times 3")], bas=[(0, 1, r"\times 3")],
+                                     note=r"$20 = 15 + 5$, donc $13{,}50 + 4{,}50 = 18$ €")
+FIGURES["ex2915_q6_corrige"] = tableau(("volume (L)", "prix (€)"), ("10", "5", "15"), ("18", "9", "27"),
+                                       w0=2.05, w=1.1, vertes={(1, 1), (1, 2)},
+                                       haut=[(0, 1, r"\div 2")], bas=[(0, 1, r"\div 2", True)],
+                                       note=r"$15 = 10 + 5$, donc $18 + 9 = 27$ € (et non $18 + 5$)")
+
+
+def hausse_baisse():
+    k, H = .145, .62
+    s = []
+
+    def bloc(x0, x1, y, fond, bord, texte):
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (fond, bord, f(x0), f(y), f(x1), f(y + H)))
+        s.append(r"\node[text=otInk,font=\otMedium\fontsize{8.5}{10}\selectfont] at (%s,%s) {%s};" % (f((x0 + x1) / 2), f(y + H / 2), texte))
+
+    bloc(0, 50 * k, 0, "otSky", "otNavy", r"$50$ €")
+    bloc(50 * k, 56 * k, 0, "otGreen!35", "otGreenDark", r"$+6$")
+    s.append(r"\draw[accolV] (0,%s) -- (%s,%s);" % (f(H + .12), f(56 * k), f(H + .12)))
+    s.append(r"\node[anchor=south,text=otGreenDark] at (%s,%s) {hausse : $12\,\%%$ de $50$ € $= 6$ € ; nouveau prix $56$ €};" % (f(28 * k), f(H + .42)))
+    y2 = -1.05
+    bloc(0, 49.28 * k, y2, "otSky", "otNavy", r"$49{,}28$ €")
+    bloc(49.28 * k, 56 * k, y2, "otOrange!35", "otOrange!85!black", r"$-6{,}72$")
+    s.append(r"\draw[accol] (%s,%s) -- (0,%s);" % (f(56 * k), f(y2 - .12), f(y2 - .12)))
+    s.append(r"\node[anchor=north,text=otOrange!85!black,align=center] at (%s,%s) {baisse : $12\,\%%$ de $56$ € $= 6{,}72$ €, plus que $6$ €\\le prix revient à $49{,}28$ €, et non à $50$ €};" % (f(28 * k), f(y2 - .42)))
+    return figure(s)
+
+
+FIGURES["ex2927_q4_corrige"] = hausse_baisse()

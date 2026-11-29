@@ -64,3 +64,23 @@ Les boucles et les tests sont rappelés dans un encadré « Rappel de Seconde »
 - **Défaut d'outil (détection)** : déjà signalé pour la notion 161. Une formule centrée trop large est coupée sur téléphone sans être signalée, et une ligne de code qui défile dans un encadré d'étape n'est pas signalée non plus.
 - **Titre** : l'en-tête de l'aperçu affiche encore « Boucles / Itérations » (nom de la notion en base). Il faut renommer la notion « Algorithmes du programme de Première ».
 - **Programme** : le texte de 2019 cite, me semble-t-il, la méthode de Newton parmi les exemples d'algorithmes (partie « Variations et courbes représentatives des fonctions », « en se limitant à des cas favorables »). Elle est exclue ici selon votre consigne ; c'est à confirmer si vous voulez l'ajouter plus tard en « Pour aller plus loin ».
+
+## Reprise des schémas — 17/11 16 h 59
+2 schémas au cours : balayage de x² − 4x + 1 par pas de 0,1 (partie III), sécantes de x² en 1 vers la tangente (partie IV). Parties I et VIII (rappels, bilan) : pas de schéma utile
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 22 h 24
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (verif_algorithmes.py, 69 contrôles, conservé tel quel).
+- 10 exercices (au lieu de 11), un par algorithme du programme : 1058, 4951 (+ question 4 : approximation affine de 1,1³), 7242 (nouveau : questions flash « lire un programme Python », 8 programmes courts exécutés à la main), 1059 (+ question 4 : somme des carrés), 1060, 4950, 4954, 1061, 4952, 4955. Chapitre de programmation : pas de DS.
+- Retirés (sauvegarde `sauvegardes/retirer_exercices_163_20261126-222254.json`) : 1062 (simulation déjà traitée en probabilités), 4953 (valeur approchée de e, déjà dans 4952 et en exponentielle).
+- Erreur fréquente à chacune des 47 questions, « À retenir » partout ; renvoi à la fiche corrigé (apostrophe typographique).
+- Énoncés et corrigés sans schéma déclarés : programmes à lire ou à écrire (1058, 7242, 1059, 4950, 4952, 4954).
+- Contrôles : verif_ajouts_20261126.py 24 contrôles (programmes exécutés), verif_163.py 1 829, pédagogie conforme, MathJax 1 144 formules sans erreur, base relue.
+
+## 27/11/2026 — compléments (vérification de couverture du programme 2026)
+- [x] Deux exemples d’algorithmes du programme manquaient : **méthode de Newton** (dérivation) et **méthode de Monte-Carlo** (probabilités).
+- [x] 4954 (simuler un jeu, doublon de 4935 en 161) remplacé par **7244** « Méthode de Monte-Carlo : aire sous une parabole et nombre π » (5 questions, schéma d’énoncé + 3 schémas de corrigé).
+- [x] 4955 (Archimède, doublon de 4606 en 157) remplacé par **7245** « Méthode de Newton : résoudre x³ − 2x − 5 = 0 » (5 questions, schéma d’énoncé + 2 schémas de corrigé ; sortie console vérifiée par verif_algorithmes.py).
+- [x] Cours : méthode de Newton (partie IV, exemple √2, sortie console exacte, schéma c163_cours_newton) ; « 5. Méthode de Monte-Carlo » (partie VII, schéma c163_cours_montecarlo) ; bilan, objectifs, À retenir et fiche complétés.
+- [x] Retrait en base de 4954 et 4955 (simulation puis application ; seulement Exercice × 2 et ExerciceImage × 2 ; sauvegarde sauvegardes/retirer_exercices_163_20261127-085938.json).
+- [x] verif_ajouts_20261127.py (39 contrôles) ; verif_ajouts_20261126.py mis à jour (liste des retirés) ; verif_163 : 1 963 contrôles justes ; MathJax 0 erreur.
+- [x] EN LIGNE le 27/11 à 09 h 01. Outil : scratchpad completer.py + compl163.py (Id réels 7244/7245 reportés dans n163b.txt pour ne jamais recréer de doublon).

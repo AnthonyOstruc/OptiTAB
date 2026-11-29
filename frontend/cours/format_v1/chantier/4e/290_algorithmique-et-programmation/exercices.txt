@@ -880,6 +880,14 @@ Le lutin a fait exactement $2$ tours sur lui-même : le tracé se referme.
 
 ## Question 4 : La figure
 
+::: methode
+On suit le lutin segment par segment, en ajoutant $144^\circ$ à son orientation à chaque pointe.
+:::
+
+::: etape Les premiers segments
+De $(-75\ ;\ 20)$, il trace $150$ pas vers la droite, puis repart presque en sens inverse, vers le bas et la gauche : les segments suivants recoupent les précédents.
+:::
+
 [IMAGE_2]
 
 ::: resultat
@@ -1273,6 +1281,14 @@ Une ligne brisée de $4$ côtés d'hexagone : la figure n'est pas fermée.
 
 ## Question 3 : Le nombre de répétitions
 
+::: methode
+La boucle trace un côté à chaque tour : il faut autant de tours que de côtés.
+:::
+
+::: etape Compter les côtés
+Un triangle a $3$ côtés, alors que la boucle de Maël en trace $4$.
+:::
+
 ::: resultat
 Un triangle a $3$ côtés : il faut « répéter 3 fois ».
 :::
@@ -1395,6 +1411,14 @@ Croire que l'ordre des blocs n'a pas d'importance : « envoyer à tous » décle
 :::
 
 ## Question 6 : Le rôle des messages
+
+::: methode
+On relit le déroulement de la question 3 : chaque réplique commence quand un message arrive.
+:::
+
+::: etape Ce que l'on observe
+Le chien attend « à toi » pour parler, le chat attend « fin » pour répondre : sans ces messages, les deux lutins parleraient en même temps.
+:::
 
 ::: resultat
 Les messages synchronisent les lutins : un script attend le signal envoyé par un autre, ce qui fixe l'ordre des actions.
@@ -1660,23 +1684,23 @@ Difficulté: hard
 
 Énoncé:
 <!-- optitab:1 -->
-Un distributeur rend la monnaie (sommes entières) avec des pièces de $2$ € et de $1$ €. Voici son programme : il dit d'abord le nombre de pièces de $2$ €, puis le nombre de pièces de $1$ €.
+Un distributeur rend la monnaie (sommes entières) avec des pièces de $2$ € et de $1$ €. Voici son programme : il dit d'abord le nombre de pièces de $2$ €, puis le nombre de pièces de $1$ €.
 
 [IMAGE_1]
 
-1. Exécuter le programme pour une somme de $7$ € avec un tableau d'exécution. Combien de pièces de chaque sorte sont rendues ?
-2. Même question pour $10$ € et pour $1$ €.
-3. Pour $15$ €, combien de tours de boucle sont effectués ?
+1. Exécuter le programme pour une somme de $7$ € avec un tableau d'exécution. Combien de pièces de chaque sorte sont rendues ?
+2. Même question pour $10$ € et pour $1$ €.
+3. Pour $15$ €, combien de tours de boucle sont effectués ?
 4. Pourquoi pièces1 vaut-il toujours $0$ ou $1$ à la fin ?
-5. On ajoute des billets de $5$ €, rendus en premier. Combien de billets et de pièces de chaque sorte pour $18$ € ?
-6. Quels blocs faut-il ajouter au programme pour rendre les billets de $5$ € ? Où les placer ?
+5. On ajoute des billets de $5$ €, rendus en premier. Combien de billets et de pièces de chaque sorte pour $18$ € ?
+6. Quels blocs faut-il ajouter au programme pour rendre les billets de $5$ € ? Où les placer ?
 
 Étapes:
 <!-- optitab:1 -->
 ## Question 1 : Avec 7 €
 
 ::: methode
-La condition « reste < 2 » est testée avant chaque tour ; à chaque tour, on retire $2$ € et on compte une pièce de $2$ €.
+La condition « reste < 2 » est testée avant chaque tour ; à chaque tour, on retire $2$ € et on compte une pièce de $2$ €.
 :::
 
 ::: etape Tableau d'exécution
@@ -1693,21 +1717,21 @@ $1 < 2$ est vrai : la boucle s'arrête. pièces1 prend la valeur de reste, soit 
 :::
 
 ::: resultat
-$3$ pièces de $2$ € et $1$ pièce de $1$ €. Vérification : $3 \times 2 + 1 = 7$.
+$3$ pièces de $2$ € et $1$ pièce de $1$ €. Vérification : $3 \times 2 + 1 = 7$.
 :::
 
 ## Question 2 : Avec 10 € et avec 1 €
 
-::: etape Avec $10$ €
+::: etape Avec $10$ €
 reste : $10 \to 8 \to 6 \to 4 \to 2 \to 0$ en $5$ tours ; pièces2 $= 5$ et pièces1 $= 0$.
 :::
 
-::: etape Avec $1$ €
+::: etape Avec $1$ €
 La condition « $1 < 2$ » est vraie **dès le départ** : la boucle n'est pas exécutée. pièces2 $= 0$ et pièces1 $= 1$.
 :::
 
 ::: resultat
-$10$ € : $5$ pièces de $2$ € et aucune de $1$ € ; $1$ € : une pièce de $1$ €.
+$10$ € : $5$ pièces de $2$ € et aucune de $1$ € ; $1$ € : une pièce de $1$ €.
 :::
 
 ## Question 3 : Avec 15 €
@@ -1717,7 +1741,7 @@ $15 \to 13 \to 11 \to 9 \to 7 \to 5 \to 3 \to 1$ : $7$ soustractions.
 :::
 
 ::: resultat
-$7$ tours ($7$ pièces de $2$ € et $1$ pièce de $1$ €).
+$7$ tours ($7$ pièces de $2$ € et $1$ pièce de $1$ €).
 :::
 
 ## Question 4 : Le reste final
@@ -1733,11 +1757,11 @@ pièces1 vaut $0$ si la somme est paire et $1$ si elle est impaire.
 ## Question 5 : Avec des billets de 5 €
 
 ::: etape
-On rend d'abord le plus de billets possible : $18 = 3 \times 5 + 3$. Puis les $3$ € restants : $3 = 1 \times 2 + 1$.
+On rend d'abord le plus de billets possible : $18 = 3 \times 5 + 3$. Puis les $3$ € restants : $3 = 1 \times 2 + 1$.
 :::
 
 ::: resultat
-$3$ billets de $5$ €, $1$ pièce de $2$ € et $1$ pièce de $1$ €. Vérification : $15 + 2 + 1 = 18$.
+$3$ billets de $5$ €, $1$ pièce de $2$ € et $1$ pièce de $1$ €. Vérification : $15 + 2 + 1 = 18$.
 :::
 
 ## Question 6 : Les blocs à ajouter
@@ -1749,20 +1773,20 @@ Juste après « mettre reste à réponse », on ajoute une boucle du même modè
 [IMAGE_2]
 
 ::: resultat
-Les blocs en vert, placés **avant** la boucle des pièces de $2$ €. Le script dit alors $3$, $1$ et $1$ pour $18$ €.
+Les blocs en vert, placés **avant** la boucle des pièces de $2$ €. Le script dit alors $3$, $1$ et $1$ pour $18$ €.
 :::
 
 ::: attention Erreur fréquente
-Placer la boucle des billets **après** celle des pièces de $2$ € : il ne resterait jamais $5$ € à rendre, et aucun billet ne serait rendu.
+Placer la boucle des billets **après** celle des pièces de $2$ € : il ne resterait jamais $5$ € à rendre, et aucun billet ne serait rendu.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $3$ pièces de $2$ € et $1$ pièce de $1$ €
+1. $3$ pièces de $2$ € et $1$ pièce de $1$ €
 2. $5$ et $0$ ; $0$ et $1$
 3. $7$ tours
 4. C'est le reste de la division de la somme par $2$
-5. $3$ billets, $1$ pièce de $2$ €, $1$ pièce de $1$ €
+5. $3$ billets, $1$ pièce de $2$ €, $1$ pièce de $1$ €
 6. Une boucle « répéter jusqu'à reste < 5 », placée en premier
 
 ===
@@ -1929,7 +1953,7 @@ $A(120\ ;\ 90)$.
 ## Question 3 : Un tour de boucle
 
 ::: etape Distance parcourue
-Le robot avance de $40$ dm horizontalement, puis de $30$ dm verticalement : $40 + 30 = 70$ dm.
+Le robot avance de $40$ dm horizontalement, puis de $30$ dm verticalement : $40 + 30 = 70$ dm.
 :::
 
 ::: etape À vol d'oiseau (théorème de Pythagore)
@@ -1944,7 +1968,7 @@ $$
 :::
 
 ::: resultat
-Il parcourt $70$ dm, mais ne s'éloigne que de $50$ dm à chaque tour.
+Il parcourt $70$ dm, mais ne s'éloigne que de $50$ dm à chaque tour.
 :::
 
 ## Question 4 : La distance OA
@@ -1965,7 +1989,7 @@ Les trois « marches » sont identiques et les points $O$, $(40\ ;\ 30)$, $(80\ 
 :::
 
 ::: resultat
-$OA = 150$ dm, soit $15$ m.
+$OA = 150$ dm, soit $15$ m.
 :::
 
 ## Question 5 : Le point B
@@ -1975,13 +1999,13 @@ $2$ tours de « ajouter −60 à x » : $x = 120 - 2 \times 60 = 0$ ; y reste é
 :::
 
 ::: etape Distance parcourue
-$3 \times 70 + 2 \times 60 = 210 + 120 = 330$ dm.
+$3 \times 70 + 2 \times 60 = 210 + 120 = 330$ dm.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-$B(0\ ;\ 90)$ ; le robot a parcouru $330$ dm, soit $33$ m (trajet en vert, $[OA]$ en pointillés orange).
+$B(0\ ;\ 90)$ ; le robot a parcouru $330$ dm, soit $33$ m (trajet en vert, $[OA]$ en pointillés orange).
 :::
 
 ## Question 6 : La distance OB
@@ -1991,21 +2015,21 @@ $B$ est sur l'axe des ordonnées, comme $O$ : $OB = 90 - 0 = 90$.
 :::
 
 ::: resultat
-$OB = 90$ dm, soit $9$ m.
+$OB = 90$ dm, soit $9$ m.
 :::
 
 ::: attention Erreur fréquente
-Confondre la distance **parcourue** ($330$ dm) et la distance **à vol d'oiseau** entre le départ et l'arrivée ($90$ dm).
+Confondre la distance **parcourue** ($330$ dm) et la distance **à vol d'oiseau** entre le départ et l'arrivée ($90$ dm).
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. $(40\ ;\ 30)$
 2. $A(120\ ;\ 90)$
-3. $70$ dm ; $50$ dm
-4. $OA = 150$ dm
-5. $B(0\ ;\ 90)$ ; $330$ dm
-6. $OB = 90$ dm
+3. $70$ dm ; $50$ dm
+4. $OA = 150$ dm
+5. $B(0\ ;\ 90)$ ; $330$ dm
+6. $OB = 90$ dm
 
 ===
 

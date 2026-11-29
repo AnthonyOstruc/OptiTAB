@@ -1,0 +1,376 @@
+Titre: Méthodes physiques d'analyse
+
+<!-- optitab:1 -->
+::: objectifs
+Déterminer une concentration ou une quantité de matière à partir d’une grandeur physique mesurée : l’absorbance (loi de Beer-Lambert), la conductance et la conductivité (loi de Kohlrausch), la pression d’un gaz (équation d’état du gaz parfait) ; réaliser un dosage par étalonnage ; citer les domaines de validité de ces relations ; identifier un groupe caractéristique ou une espèce chimique à l’aide d’un spectre infrarouge ou UV-visible.
+:::
+
+::: prerequis
+- Concentration en quantité de matière $c = \dfrac{n}{V}$ et concentration en masse $c_\text{m} = c \times M$.
+- Dilution : facteur de dilution $F = \dfrac{c_\text{mère}}{c_\text{fille}} = \dfrac{V_\text{fille}}{V_\text{mère}}$.
+- Couleur d’une solution, absorbance et spectre d’absorption (Première).
+- Groupes caractéristiques et familles fonctionnelles (Première) ; logarithme décimal.
+:::
+
+Pour connaître la composition d’une solution, on peut faire réagir l’espèce étudiée avec un réactif : c’est le **titrage**, étudié au chapitre suivant. On peut aussi **mesurer une grandeur physique** qui dépend de sa concentration : une solution plus concentrée est plus colorée, conduit mieux le courant, ou produit plus de gaz. Ces méthodes physiques sont rapides et ne consomment pas l’échantillon. Elles reposent toutes sur le même principe : une **loi** relie la grandeur mesurée à la concentration, et des **solutions étalons** de concentrations connues permettent de l’exploiter.
+
+## I. Absorbance et spectre d’absorption
+
+Un sirop de menthe dilué est vert pâle ; pur, il est vert foncé. Plus une espèce colorée est concentrée, plus elle absorbe la lumière qui traverse la solution. Pour chiffrer cette absorption, on utilise un **spectrophotomètre**.
+
+::: definition Absorbance
+Le spectrophotomètre envoie sur la solution une lumière **monochromatique** (une seule longueur d’onde $\lambda$) d’intensité $I_0$ et mesure l’intensité $I$ transmise. L’**absorbance** de la solution est
+$$A = \log\left(\frac{I_0}{I}\right)$$
+C’est une grandeur **positive et sans unité**. Une solution qui n’absorbe pas a une absorbance nulle ($I = I_0$).
+:::
+
+[IMAGE_1]
+
+::: exemple Ordres de grandeur
+- $A = 1$ : $\dfrac{I_0}{I} = 10$, la solution ne transmet que $10\ \%$ de la lumière.
+- $A = 2$ : $\dfrac{I_0}{I} = 100$, elle n’en transmet plus que $1\ \%$ : la mesure devient imprécise.
+:::
+
+::: methode Mesurer une absorbance avec un spectrophotomètre
+1. Régler la longueur d’onde de travail.
+2. Faire le **blanc** : placer une cuve remplie de solvant (en général de l’eau) et régler l’appareil sur $A = 0$. On élimine ainsi l’absorption due au solvant et à la cuve.
+3. Rincer la cuve avec la solution à étudier, la remplir aux trois quarts, essuyer ses faces et la placer dans l’appareil, faces lisses dans le trajet de la lumière.
+4. Lire l’absorbance $A$.
+:::
+
+::: definition Spectre d’absorption
+Le **spectre d’absorption** d’une espèce est la courbe $A = f(\lambda)$. Il présente un ou plusieurs maximums ; la longueur d’onde du maximum principal est notée $\lambda_{\max}$.
+:::
+
+[IMAGE_2]
+
+::: propriete Couleur perçue d’une solution
+Une solution colorée absorbe surtout les radiations proches de $\lambda_{\max}$. Sa **couleur perçue** est la **couleur complémentaire** de la couleur la plus absorbée : sur le cercle chromatique, elle lui est diamétralement opposée.
+:::
+
+[IMAGE_3]
+
+::: exemple
+- L’ion permanganate $\ce{MnO4-}$ absorbe surtout le vert ($\lambda_{\max} = 525\ \mathrm{nm}$) : sa solution paraît **magenta** (violet-rose).
+- L’ion cuivre(II) $\ce{Cu^2+}$ absorbe surtout le rouge (vers $800\ \mathrm{nm}$) : sa solution paraît **bleu-cyan**.
+:::
+
+::: attention
+- Ne pas confondre la couleur **absorbée** et la couleur **perçue** : une solution bleue n’absorbe pas le bleu, elle absorbe l’orangé.
+- Une solution **incolore** n’absorbe pas dans le visible, mais elle peut absorber dans l’ultraviolet ($\lambda \lt 400\ \mathrm{nm}$).
+:::
+
+## II. Loi de Beer-Lambert et dosage par étalonnage
+
+L’absorbance dépend de la longueur d’onde, mais aussi de la quantité d’espèce colorée rencontrée par la lumière : elle augmente avec la concentration et avec l’épaisseur de solution traversée. La loi de Beer-Lambert précise cette dépendance.
+
+::: theoreme Loi de Beer-Lambert
+À une longueur d’onde $\lambda$ donnée, l’absorbance d’une solution **diluée** d’une espèce colorée est proportionnelle à sa concentration :
+$$A = \varepsilon(\lambda) \times \ell \times c$$
+- $\varepsilon(\lambda)$ : coefficient d’absorption molaire de l’espèce, en $\mathrm{L\cdot mol^{-1}\cdot cm^{-1}}$ (il dépend de l’espèce, de $\lambda$ et du solvant) ;
+- $\ell$ : épaisseur de solution traversée (largeur intérieure de la cuve), en $\mathrm{cm}$ ;
+- $c$ : concentration en quantité de matière de l’espèce, en $\mathrm{mol\cdot L^{-1}}$.
+
+Pour une cuve et une longueur d’onde fixées, la loi s’écrit $A = k \times c$, avec $k = \varepsilon \times \ell$.
+:::
+
+**À quoi sert-elle ?** Mesurer $A$ permet de calculer $c$ : c’est un **dosage par étalonnage**, sans réaction chimique.
+
+::: attention Domaine de validité
+La loi de Beer-Lambert n’est valable que :
+- pour des solutions **diluées** : en pratique, avec les spectrophotomètres du lycée, pour une absorbance inférieure à $1{,}5$ environ (au-delà, l’appareil reçoit trop peu de lumière et $A$ n’est plus proportionnelle à $c$) ;
+- en lumière **monochromatique** ;
+- pour une solution **limpide** (sans trouble, sans précipité) ;
+- si l’espèce dosée ne réagit pas pendant la mesure.
+
+Une solution trop concentrée doit être **diluée** avant la mesure.
+:::
+
+::: propriete Additivité des absorbances
+Si plusieurs espèces absorbent à la longueur d’onde de travail, leurs absorbances s’ajoutent :
+$$A = \varepsilon_1\,\ell\,c_1 + \varepsilon_2\,\ell\,c_2 + \dots$$
+:::
+
+::: exemple
+Pour l’ion permanganate, $\varepsilon(525\ \mathrm{nm}) = 2{,}4 \times 10^{3}\ \mathrm{L\cdot mol^{-1}\cdot cm^{-1}}$. Une solution de concentration $c = 2{,}0 \times 10^{-4}\ \mathrm{mol\cdot L^{-1}}$, dans une cuve de $\ell = 1{,}00\ \mathrm{cm}$, a pour absorbance :
+$$
+\begin{aligned}
+A &= \varepsilon \times \ell \times c \\
+&= 2{,}4 \times 10^{3} \times 1{,}00 \times 2{,}0 \times 10^{-4} \\
+&= 0{,}48
+\end{aligned}
+$$
+:::
+
+::: methode Doser une espèce colorée par étalonnage
+1. **Choisir la longueur d’onde** : tracer le spectre de l’espèce et se placer à $\lambda_{\max}$. L’absorbance y est la plus grande, donc la mesure la plus **sensible**, et elle varie peu si la longueur d’onde est légèrement mal réglée.
+2. **Préparer une gamme d’étalons** : par dilution d’une solution mère de concentration connue (pipette jaugée et fiole jaugée).
+3. **Mesurer** l’absorbance de chaque étalon, après avoir fait le blanc.
+4. **Tracer** $A = f(c)$ : si les points sont alignés sur une droite passant par l’origine, la loi de Beer-Lambert est vérifiée ; on modélise par $A = k\,c$.
+5. **Mesurer** l’absorbance $A_\text{s}$ de la solution inconnue, dans les mêmes conditions, et en déduire $c_\text{s} = \dfrac{A_\text{s}}{k}$, par le calcul ou par lecture graphique.
+:::
+
+[IMAGE_4]
+
+::: exemple Exploitation de la droite d’étalonnage
+Une gamme de solutions de permanganate de potassium donne la droite ci-dessus, de coefficient directeur $k = 2{,}40\ \mathrm{L\cdot mmol^{-1}}$. Une solution inconnue a une absorbance $A_\text{s} = 0{,}600$ :
+$$c_\text{s} = \frac{A_\text{s}}{k} = \frac{0{,}600}{2{,}40} = 0{,}250\ \mathrm{mmol\cdot L^{-1}}$$
+:::
+
+La modélisation se fait au tableur ou avec Python. Le programme ci-dessous calcule le coefficient directeur $k$ de la droite passant par l’origine qui s’ajuste le mieux aux points (méthode des moindres carrés), puis la concentration de la solution inconnue :
+
+```python
+import numpy as np
+
+# gamme : c en mmol/L, absorbances A
+c = np.array([0.050, 0.10, 0.20,
+              0.30, 0.40])
+A = np.array([0.121, 0.238, 0.482,
+              0.718, 0.962])
+
+# modèle A = k × c (passe par 0)
+k = np.sum(c * A) / np.sum(c ** 2)
+print(round(k, 3))
+
+A_inc = 0.600   # solution inconnue
+print(round(A_inc / k, 3))
+```
+
+```console
+2.401
+0.25
+```
+
+::: attention
+- Ne **jamais extrapoler** : si l’absorbance de la solution inconnue dépasse celle de l’étalon le plus concentré, on dilue la solution, puis on multiplie la concentration trouvée par le facteur de dilution $F$.
+- Toutes les mesures (étalons et solution inconnue) se font à la **même longueur d’onde** et avec la **même cuve**.
+:::
+
+## III. Conductance, conductivité et loi de Kohlrausch
+
+L’eau distillée ne conduit presque pas le courant électrique ; l’eau salée le conduit bien. Dans une solution, le courant est dû au déplacement des **ions** : plus il y a d’ions, mieux la solution conduit. Mesurer cette aptitude à conduire permet donc de doser une espèce ionique, même incolore.
+
+::: definition Conductance
+On plonge dans la solution deux plaques métalliques parallèles et on applique entre elles une tension **alternative** $U$ ; un courant d’intensité $I$ traverse la solution. La **conductance** de la portion de solution comprise entre les plaques est
+$$G = \frac{I}{U}$$
+$G$ s’exprime en **siemens** ($\mathrm{S}$), avec $U$ en volts et $I$ en ampères. C’est l’inverse de la résistance : $G = \dfrac{1}{R}$.
+:::
+
+[IMAGE_5]
+
+::: methode Mesurer une conductance
+1. Réaliser le montage : générateur de tension alternative (fréquence de quelques centaines de hertz, tension de l’ordre du volt), ampèremètre en série, voltmètre aux bornes de la cellule ; multimètres en mode alternatif.
+2. Plonger entièrement les plaques dans la solution, toujours de la même façon, et travailler à **température constante**.
+3. Relever $U$ et $I$, puis calculer $G = \dfrac{I}{U}$.
+
+La tension est alternative pour éviter l’électrolyse de la solution : une tension continue provoquerait des réactions aux électrodes, qui fausseraient la mesure.
+:::
+
+::: definition Conductivité
+La conductance dépend de la solution, mais aussi de la cellule : elle est proportionnelle à l’aire $S$ des plaques et inversement proportionnelle à leur distance $L$ :
+$$G = \sigma \times \frac{S}{L}$$
+La **conductivité** $\sigma$, en $\mathrm{S\cdot m^{-1}}$ (avec $S$ en $\mathrm{m^2}$ et $L$ en $\mathrm{m}$), ne dépend que de la **solution** (nature et concentration des ions) et de sa **température**. Un **conductimètre**, étalonné avec une solution de conductivité connue, affiche directement $\sigma$, souvent en $\mathrm{mS\cdot cm^{-1}}$.
+:::
+
+::: theoreme Loi de Kohlrausch
+La conductivité d’une solution **diluée** est la somme des contributions de tous les ions qu’elle contient :
+$$\sigma = \sum_i \lambda_i\,[X_i]$$
+- $\lambda_i$ : **conductivité molaire ionique** de l’ion $X_i$, en $\mathrm{S\cdot m^2\cdot mol^{-1}}$ (valeurs tabulées, à $25\ ^\circ\mathrm{C}$) ;
+- $[X_i]$ : concentration de l’ion $X_i$, en $\mathrm{mol\cdot m^{-3}}$.
+:::
+
+| Ion | $\lambda$ à $25\ ^\circ\mathrm{C}$ ($\mathrm{mS\cdot m^2\cdot mol^{-1}}$) |
+|---|---|
+| $\ce{H3O+}$ | $35{,}0$ |
+| $\ce{HO-}$ | $19{,}9$ |
+| $\ce{SO4^2-}$ | $16{,}0$ |
+| $\ce{Ca^2+}$ | $11{,}9$ |
+| $\ce{Mg^2+}$ | $10{,}6$ |
+| $\ce{Cl-}$ | $7{,}63$ |
+| $\ce{K+}$ | $7{,}35$ |
+| $\ce{NH4+}$ | $7{,}35$ |
+| $\ce{NO3-}$ | $7{,}14$ |
+| $\ce{Na+}$ | $5{,}01$ |
+| $\ce{HCO3-}$ | $4{,}45$ |
+| $\ce{CH3COO-}$ | $4{,}09$ |
+
+::: remarque
+Les ions oxonium $\ce{H3O+}$ et hydroxyde $\ce{HO-}$ conduisent beaucoup mieux que les autres ions : cette propriété sera exploitée dans les titrages suivis par conductimétrie.
+:::
+
+::: exemple Conductivité et conductance d’une solution de chlorure de sodium
+Une solution de chlorure de sodium $(\ce{Na+}, \ce{Cl-})$ a pour concentration $c = 1{,}50\ \mathrm{mmol\cdot L^{-1}}$, donc $[\ce{Na+}] = [\ce{Cl-}] = 1{,}50\ \mathrm{mol\cdot m^{-3}}$.
+$$
+\begin{aligned}
+\sigma &= \lambda(\ce{Na+})\,[\ce{Na+}] + \lambda(\ce{Cl-})\,[\ce{Cl-}] \\
+&= (5{,}01 + 7{,}63) \times 1{,}50 \\
+&= 19{,}0\ \mathrm{mS\cdot m^{-1}}
+\end{aligned}
+$$
+soit $\sigma = 0{,}190\ \mathrm{mS\cdot cm^{-1}}$. Avec une cellule de plaques d’aire $S = 1{,}00\ \mathrm{cm^2} = 1{,}00 \times 10^{-4}\ \mathrm{m^2}$ distantes de $L = 1{,}00\ \mathrm{cm} = 1{,}00 \times 10^{-2}\ \mathrm{m}$ :
+$$
+\begin{aligned}
+G &= \sigma \times \frac{S}{L} \\
+&= 19{,}0 \times 10^{-3} \times \frac{1{,}00 \times 10^{-4}}{1{,}00 \times 10^{-2}} \\
+&= 1{,}90 \times 10^{-4}\ \mathrm{S}
+\end{aligned}
+$$
+:::
+
+::: attention Unités et domaine de validité
+- Dans la loi de Kohlrausch, les concentrations sont en $\mathrm{mol\cdot m^{-3}}$ : $1\ \mathrm{mmol\cdot L^{-1}} = 1\ \mathrm{mol\cdot m^{-3}}$.
+- $1\ \mathrm{mS\cdot cm^{-1}} = 100\ \mathrm{mS\cdot m^{-1}}$, soit $0{,}1\ \mathrm{S\cdot m^{-1}}$.
+- La loi n’est valable que pour des solutions **diluées** (en pratique $c \lesssim 10^{-2}\ \mathrm{mol\cdot L^{-1}}$) : au-delà, les ions interagissent et la conductivité réelle est plus faible que la valeur calculée.
+- La conductivité augmente avec la température (d’environ $2\ \%$ par degré) : toutes les mesures se font à la même température.
+:::
+
+::: propriete Conductivité et concentration
+Pour une solution diluée d’un seul soluté ionique, toutes les concentrations ioniques sont proportionnelles à la concentration $c$ du soluté : la conductivité est **proportionnelle** à $c$,
+$$\sigma = k \times c$$
+Par exemple, pour le chlorure de sodium, $k = \lambda(\ce{Na+}) + \lambda(\ce{Cl-})$. Avec une même cellule, la conductance $G$ est elle aussi proportionnelle à $c$.
+:::
+
+::: methode Doser par étalonnage conductimétrique
+1. Préparer une gamme d’étalons du **même soluté** que l’espèce à doser.
+2. Mesurer la conductivité $\sigma$ (ou la conductance $G$, avec la même cellule) de chaque étalon, à la même température.
+3. Tracer $\sigma = f(c)$ et modéliser par une droite passant par l’origine : $\sigma = k\,c$.
+4. Mesurer la conductivité de la solution inconnue, diluée si nécessaire pour rester dans la gamme, et en déduire sa concentration.
+:::
+
+[IMAGE_6]
+
+::: exemple
+Une gamme de solutions de chlorure de potassium donne $k = 0{,}147\ \mathrm{mS\cdot cm^{-1}}$ par $\mathrm{mmol\cdot L^{-1}}$. Une solution inconnue de chlorure de potassium a pour conductivité $\sigma_\text{s} = 0{,}75\ \mathrm{mS\cdot cm^{-1}}$ :
+$$c_\text{s} = \frac{\sigma_\text{s}}{k} = \frac{0{,}75}{0{,}147} \approx 5{,}1\ \mathrm{mmol\cdot L^{-1}}$$
+:::
+
+## IV. Quantité de matière d’un gaz
+
+Quand une réaction produit un gaz dans un récipient fermé, la pression augmente : plus il se forme de gaz, plus elle monte. Mesurer la pression, le volume et la température du gaz permet de calculer sa quantité de matière.
+
+::: theoreme Équation d’état du gaz parfait
+$$p \times V = n \times R \times T$$
+- $p$ : pression du gaz, en pascals ($\mathrm{Pa}$) ;
+- $V$ : volume occupé par le gaz, en $\mathrm{m^3}$ ;
+- $n$ : quantité de matière de gaz, en $\mathrm{mol}$ ;
+- $T$ : température absolue, en kelvins ($\mathrm{K}$), avec $T = \theta + 273{,}15$ ($\theta$ en $^\circ\mathrm{C}$) ;
+- $R = 8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$ : constante des gaz parfaits.
+:::
+
+::: propriete Volume molaire
+Le volume occupé par une mole de gaz, $V_\text{m} = \dfrac{V}{n} = \dfrac{R\,T}{p}$, ne dépend **pas de la nature** du gaz. À $20\ ^\circ\mathrm{C}$ et sous $1{,}013 \times 10^{5}\ \mathrm{Pa}$, $V_\text{m} \approx 24{,}1\ \mathrm{L\cdot mol^{-1}}$.
+:::
+
+::: exemple
+Un flacon de $0{,}500\ \mathrm{L}$ contient un gaz à $20\ ^\circ\mathrm{C}$ sous $p = 1{,}20 \times 10^{5}\ \mathrm{Pa}$. On convertit d’abord : $V = 0{,}500 \times 10^{-3}\ \mathrm{m^3}$ et $T = 20 + 273{,}15 = 293{,}15\ \mathrm{K}$.
+$$
+\begin{aligned}
+n &= \frac{p\,V}{R\,T} \\
+&= \frac{1{,}20 \times 10^{5} \times 0{,}500 \times 10^{-3}}{8{,}314 \times 293{,}15} \\
+&= 2{,}46 \times 10^{-2}\ \mathrm{mol}
+\end{aligned}
+$$
+:::
+
+::: attention Domaine de validité et conversions
+- Le modèle du gaz parfait décrit bien les gaz sous **faible pression** (jusqu’à quelques bars) et loin de leur liquéfaction : les entités du gaz sont alors très éloignées les unes des autres. Sous forte pression (bouteille de plongée à $200\ \mathrm{bar}$), il n’est plus qu’une approximation.
+- Convertir systématiquement : $1\ \mathrm{bar} = 10^{5}\ \mathrm{Pa}$ ; $1\ \mathrm{hPa} = 100\ \mathrm{Pa}$ ; $1\ \mathrm{L} = 10^{-3}\ \mathrm{m^3}$ ; $T$ en kelvins.
+:::
+
+::: methode Déterminer la quantité de gaz formé par une mesure de pression
+On réalise la transformation dans un récipient **fermé**, à **volume et température constants** ; un capteur mesure la pression.
+- Avant la réaction, l’air du récipient vérifie $p_\text{i}\,V = n_\text{air}\,R\,T$.
+- Après la réaction, le gaz formé s’ajoute à l’air : $p_\text{f}\,V = (n_\text{air} + n_\text{gaz})\,R\,T$.
+
+En soustrayant les deux relations, l’augmentation de pression $\Delta p = p_\text{f} - p_\text{i}$ ne dépend que du gaz formé :
+$$n_\text{gaz} = \frac{\Delta p \times V}{R\,T}$$
+:::
+
+[IMAGE_7]
+
+::: remarque
+L’interprétation microscopique du modèle du gaz parfait et ses limites sont approfondies dans le chapitre « Modèle du gaz parfait ».
+:::
+
+## V. Spectroscopie infrarouge
+
+Comment savoir quelle molécule on a obtenue à la fin d’une synthèse ? Les liaisons d’une molécule vibrent ; chaque type de liaison absorbe le rayonnement infrarouge dans un domaine qui lui est propre. Le spectre infrarouge révèle ainsi les liaisons, donc les groupes caractéristiques, présents dans la molécule.
+
+::: definition Spectre infrarouge
+Un spectre infrarouge (IR) représente la **transmittance** $T$ (en $\%$, rapport de l’intensité transmise à l’intensité incidente) en fonction du **nombre d’onde** $\sigma = \dfrac{1}{\lambda}$, exprimé en $\mathrm{cm^{-1}}$, de $4\,000$ à $500\ \mathrm{cm^{-1}}$ environ. L’axe des nombres d’onde est orienté **vers la gauche**.
+
+Une **bande d’absorption** est un « creux » du spectre : la liaison absorbe, la transmittance diminue.
+:::
+
+::: exemple
+Une radiation de longueur d’onde $\lambda = 3{,}0\ \mu\mathrm{m} = 3{,}0 \times 10^{-4}\ \mathrm{cm}$ a pour nombre d’onde $\sigma = \dfrac{1}{3{,}0 \times 10^{-4}} \approx 3{,}3 \times 10^{3}\ \mathrm{cm^{-1}}$ : elle est absorbée par les liaisons $\mathrm{O{-}H}$.
+:::
+
+[IMAGE_8]
+
+::: propriete Deux zones dans un spectre infrarouge
+- **Au-dessus de $1\,500\ \mathrm{cm^{-1}}$** : les bandes caractérisent les liaisons, donc les **groupes caractéristiques** (table ci-dessous).
+- **En dessous de $1\,500\ \mathrm{cm^{-1}}$** : la **zone d’empreinte**, aux nombreuses bandes, est propre à chaque molécule. Elle sert à **identifier une espèce** en comparant son spectre à un spectre de référence.
+:::
+
+| Liaison | Nombre d’onde ($\mathrm{cm^{-1}}$) et allure de la bande |
+|---|---|
+| $\mathrm{O{-}H}$ d’un alcool, libre | $3\,580$ à $3\,670$ ; fine, forte |
+| $\mathrm{O{-}H}$ d’un alcool, lié | $3\,200$ à $3\,400$ ; large, forte |
+| $\mathrm{O{-}H}$ d’un acide carboxylique | $2\,500$ à $3\,200$ ; très large |
+| $\mathrm{N{-}H}$ d’une amine, d’un amide | $3\,100$ à $3\,500$ ; moyenne |
+| $\mathrm{C{-}H}$ | $2\,800$ à $3\,100$ ; moyenne à forte |
+| $\mathrm{C{-}H}$ d’un aldéhyde | $2\,650$ à $2\,800$ ; deux bandes fines |
+| $\mathrm{C{=}O}$ d’un ester | $1\,700$ à $1\,740$ ; fine, forte |
+| $\mathrm{C{=}O}$ d’un aldéhyde, d’une cétone | $1\,650$ à $1\,730$ ; fine, forte |
+| $\mathrm{C{=}O}$ d’un acide carboxylique | $1\,680$ à $1\,710$ ; forte |
+| $\mathrm{C{=}O}$ d’un amide | $1\,650$ à $1\,700$ ; forte |
+| $\mathrm{C{=}C}$ | $1\,625$ à $1\,685$ ; moyenne |
+| $\mathrm{C{-}O}$ | $1\,050$ à $1\,450$ ; forte |
+
+::: remarque Liaison hydrogène
+Dans un alcool liquide, les groupes hydroxyle s’associent par **liaisons hydrogène** : la bande $\mathrm{O{-}H}$ est large, vers $3\,300\ \mathrm{cm^{-1}}$ (« O–H lié »). À l’état gazeux, ou très dilué dans un solvant, les molécules sont isolées : la bande est fine, vers $3\,600\ \mathrm{cm^{-1}}$ (« O–H libre »).
+:::
+
+[IMAGE_9]
+
+::: methode Exploiter un spectre infrarouge
+1. Repérer les bandes **au-dessus de $1\,500\ \mathrm{cm^{-1}}$** et les associer aux liaisons à l’aide de la table (position, largeur, intensité).
+2. Exploiter aussi l’**absence** d’une bande : sans bande forte vers $1\,700\ \mathrm{cm^{-1}}$, la molécule ne possède pas de liaison $\mathrm{C{=}O}$.
+3. Conclure sur la famille fonctionnelle, puis confronter le résultat aux autres données (formule brute, réaction réalisée).
+4. Pour identifier précisément une espèce, comparer tout le spectre, zone d’empreinte comprise, à un spectre de référence.
+:::
+
+::: attention
+- Lire les nombres d’onde sur un axe **orienté vers la gauche** : $3\,000\ \mathrm{cm^{-1}}$ est à gauche de $1\,500\ \mathrm{cm^{-1}}$.
+- Les bandes $\mathrm{C{-}H}$ vers $2\,900\ \mathrm{cm^{-1}}$ sont présentes dans presque toutes les molécules organiques : elles ne permettent pas de conclure, sauf les deux bandes fines des aldéhydes.
+- Toujours citer le **nombre d’onde** et son unité, jamais une « longueur d’onde en $\mathrm{cm^{-1}}$ ».
+:::
+
+## VI. Identifier une espèce par spectroscopie UV-visible
+
+::: propriete
+Le spectre UV-visible d’une espèce (position de $\lambda_{\max}$, allure des bandes) est caractéristique de cette espèce dans un solvant donné. En le comparant à des **données tabulées** ou à des spectres de référence, on peut **identifier** l’espèce. Des espèces incolores, qui absorbent seulement dans l’ultraviolet, s’identifient de la même façon.
+:::
+
+::: exemple Identifier un colorant alimentaire
+Le spectre d’un colorant bleu présente un maximum à $638\ \mathrm{nm}$. D’après les données tabulées, le bleu patenté V (E131) a pour $\lambda_{\max} = 638\ \mathrm{nm}$, le bleu brillant FCF (E133) $\lambda_{\max} = 630\ \mathrm{nm}$ : le colorant est le bleu patenté V. Pour départager deux espèces aux maximums proches, on compare l’allure complète des spectres.
+:::
+
+::: conseil Bien rédiger
+- « On observe une bande large et forte vers $3\,300\ \mathrm{cm^{-1}}$, caractéristique de la liaison $\mathrm{O{-}H}$ d’un alcool lié. »
+- Pour un dosage, justifier le choix de la méthode et de la longueur d’onde, puis vérifier que la mesure est dans le **domaine de validité** de la loi utilisée et dans la gamme d’étalonnage.
+:::
+
+## VII. Bilan : choisir une méthode d’analyse
+
+::: retenir
+- **Spectrophotométrie** (espèce colorée, ou absorbant dans l’UV) : $A = \log\dfrac{I_0}{I} = \varepsilon\,\ell\,c$ ; solutions diluées ($A \lesssim 1{,}5$), lumière monochromatique, mesure à $\lambda_{\max}$.
+- **Conductimétrie** (espèces ioniques) : $G = \dfrac{I}{U} = \sigma\,\dfrac{S}{L}$ et $\sigma = \sum \lambda_i\,[X_i]$, concentrations en $\mathrm{mol\cdot m^{-3}}$ ; solutions diluées ($c \lesssim 10^{-2}\ \mathrm{mol\cdot L^{-1}}$), température constante.
+- **Gaz** : $p\,V = n\,R\,T$ en unités SI ; faibles pressions. À volume et température constants, $n_\text{gaz} = \dfrac{\Delta p\,V}{R\,T}$.
+- **Dosage par étalonnage** : gamme d’étalons, droite $y = k\,c$, mesure de la solution inconnue dans la gamme (diluer si besoin, puis multiplier par $F$).
+- **Spectroscopie IR** : bandes au-dessus de $1\,500\ \mathrm{cm^{-1}}$ → groupes caractéristiques ($\mathrm{O{-}H}$, $\mathrm{N{-}H}$, $\mathrm{C{=}O}$…) ; zone d’empreinte → identification par comparaison.
+- **Spectroscopie UV-visible** : $\lambda_{\max}$ et allure du spectre → identification ; couleur perçue = complémentaire de la couleur absorbée.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

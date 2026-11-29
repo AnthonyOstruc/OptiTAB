@@ -279,7 +279,7 @@ async function main() {
       description: a.description,
       chemin: url,
       contenu: pageArticle(a, articles),
-      catalogue, ctx, type: 'article', actif: null,
+      catalogue, ctx, type: 'article',
       image: a.image ? absolu(a.image) : undefined,
       markdown: `${url}index.md`,
       motsCles: (a.motsCles || []).join(', '),
@@ -294,7 +294,7 @@ async function main() {
     description: 'Conseils concrets pour progresser en maths du collège au lycée : méthodes de travail, brevet, bac, aide aux parents. Écrit par un professeur de maths.',
     chemin: RACINE_BLOG,
     contenu: pageBlog(articles),
-    catalogue, ctx, actif: null,
+    catalogue, ctx,
     image: articles[0]?.image ? absolu(articles[0].image) : undefined,
     jsonld: jsonldBlog(articles)
   }))
@@ -327,8 +327,9 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
       titre: f.titreSeo || f.titre,
       description: f.description,
       contenu: pageFormulaire(f, rendu, formulaires),
-      catalogue, ctx, type: 'article', actif: RACINE,
-      image: f.figures.length ? absolu(figuresAPublier(f)[0][1]) : undefined,
+      catalogue, ctx, type: 'article',
+      // Image de partage : la vignette (figure la plus parlante), sinon la première figure.
+      image: f.figures.length ? absolu(figuresAPublier(f)[Math.max(0, f.figures.findIndex((fig) => fig.nom === f.vignette))][1]) : undefined,
       markdown: `${url}index.md`,
       motsCles: f.motsCles.join(', '),
       jsonld: jsonldFormulaire(f, rendu.titres)

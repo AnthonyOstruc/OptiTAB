@@ -1,0 +1,13 @@
+# Notion 570 — Logique et raisonnement (Première, programme 2026)
+
+Chapitre créé le 27/11 (décision du propriétaire du 26/11) : thème 160 « Vocabulaire ensembliste et logique » (nom de la partie transversale du programme), notion 570, cours 572, fiche 510, créés inactifs par outils/creer_1ere_2026.py (contexte 44).
+
+Source : programme de spécialité de Première 2026, partie « Vocabulaire ensembliste et logique » (nouveautés : ensemble vide, notation { … }, Card(A), contraposée), raisonnements par disjonction des cas, par l’absurde, par contraposée.
+
+## Écrit de zéro — 27/11 10 h 00 → 10 h 18, EN LIGNE et ACTIF
+- [x] Cours 572 (14 130 car., 5 figures) : ensembles (appartenance, inclusion, vide, ensembles de nombres, intervalles), intersection, réunion, complémentaire, cardinal et formule de la réunion, couples et produit cartésien ; propositions, « et », « ou » inclusif, négations ; quantificateurs (∀, ∃ non exigibles), quantifications implicites, négations ; implication, réciproque, contraposée, équivalence, condition nécessaire ou suffisante (multiple de 6, f′(a) = 0 et x³) ; identité, équation, variable, inconnue, paramètre ; contre-exemple, disjonction des cas, contraposée, absurde (√2, 4a + 6b = 1). Fiche 510.
+- [x] 10 exercices 7257 → 7266 : 2 Découverte (ensembles de nombres et intervalles ; réunion, intersection, cardinal), 5 Entraînement (questions flash à réponses courtes ; cardinal, produit cartésien et probabilités ; négations et quantificateurs ; implication, réciproque, contraposée ; condition nécessaire ou suffisante), 2 Problème (disjonction des cas et contraposée ; raisonnement par l’absurde), 1 DS (le club de théâtre). 55 questions, méthode, étapes, résultat, erreur fréquente à chaque question.
+- [x] 24 figures (5 cours, 1 fiche, 18 exercices dont 3 d’énoncé) : diagrammes d’ensembles avec bande de titre (le titre ne touche jamais le nom d’un ensemble), droites graduées avec crochets, grille des 36 couples de deux dés, arbres de cas, schéma du raisonnement par l’absurde, ensembles de nombres emboîtés.
+- [x] Contrôles : verif_570 1 512 contrôles (verif_ajouts_20261127.py : 51 contrôles), pédagogie conforme, MathJax 1 218 formules 0 erreur, aperçu téléphone propre, base relue (7258, 7266, cours 5 images).
+- [x] Import 2026-11-27T10:17:34 ; notion 570 et thème 160 activés (sauvegardes activer_notion_570_20261127-101811.json, activer_theme_160_20261127-101816.json).
+- Pièges : la formule Card(A ∪ B) en ligne dépasse 28 caractères visibles → en affichage sur deux lignes ou reformulée ; « text width » dans les boîtes TikZ étirait les formules → boîtes à largeur naturelle.

@@ -94,7 +94,7 @@ export const createStatus = async (payload) => {
   return res
 }
 export const updateStatus = async (id, payload) => {
-  const res = await apiClient.patch(`/api/suvis/status/${id}/`, payload)
+  const res = await apiClient.patch(`/api/suivis/status/${id}/`, payload)
   try {
     apiUtils.invalidateUrl('/api/suivis/status/')
     apiUtils.invalidateUrl(`/api/suivis/status/${id}/`)

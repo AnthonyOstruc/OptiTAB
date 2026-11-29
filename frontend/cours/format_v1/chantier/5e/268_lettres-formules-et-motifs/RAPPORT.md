@@ -74,3 +74,9 @@ Relecture visuelle : cours mobile entier, fiche et quatre nouveaux exercices (3,
 Outil : copie locale du contrôle courant, audits conservés, attente de fermeture Chrome bornée à deux secondes pour contourner le nettoyage temporaire Windows déjà identifié. Aucun outil commun ni moteur frontend modifié.
 
 Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intactes. Aucun import ni accès en base. Programme de 5e rentrée 2026, BO du 5 mars 2026 vérifié par la coordination ; prolongements identifiés.
+
+## Reprise des schémas — 17/11 12 h 14
+6 schémas : au cours 2(a + 1) ≠ 2a + 1 en bandes, a² ≠ 2a en carreaux, balance pour tester une égalité ; corrigés 2854 Q4 (bandes), 2861 Q3 (erreur de Paul : 80 ≠ 400), 2872 Q5 (diagramme des deux tarifs)
+
+## Passe finale — 18/11 08 h 07
+251 calculs refaits, aucun faux ; formules fausses « P = 4 + c » (2856), « C = 3n » (2872) et « 4 × 3 = 12 est faux » (2867) réécrites en mots ; 1 erreur fréquente ajoutée (2854 Q4) ; 7 rangées sous leur question ; schémas 2854 et 2861 : valeur de x précisée

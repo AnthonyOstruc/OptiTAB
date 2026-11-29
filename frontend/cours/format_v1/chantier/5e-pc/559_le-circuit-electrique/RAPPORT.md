@@ -1,0 +1,5 @@
+# 559 « Le circuit électrique » (5e)
+
+Écrit de zéro le 2026-11-25, publié 12 h 55, activé 12 h 56. Cours 561 (9,5 k, 11 figures), fiche 499, 10 exos 7089–7098 (31 images), verif_559 : 427 contrôles (modèle de boucle : lampes et DEL allumées seulement si la boucle est fermée et la DEL passante ; symbole de la pile ; flèches du courant de + vers − à l’extérieur de la pile dans 8 figures, inversées quand la pile est retournée ; court-circuits ; énoncés sans état allumé ni flèche de courant), MathJax 47 formules, 0 erreur ; corrigé moyen 3 313 caractères, 135 étapes, 50 erreurs fréquentes.
+
+Rigueur : niveau 5e (générateur, récepteurs, boucle fermée, symboles normalisés, sens conventionnel, DEL et résistance de protection, conducteurs / isolants, court-circuit, secteur 230 V) ; ni intensité, ni lois, ni série / dérivation (chapitre suivant) ; une DEL bloquante arrête toute la boucle ; la lampe court-circuitée s’éteint et l’autre brille davantage ; l’eau du robinet conduit assez pour être dangereuse avec le secteur.

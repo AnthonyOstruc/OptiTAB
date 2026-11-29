@@ -35,3 +35,9 @@ Programme du cycle 4 : hypoténuse, côté adjacent et côté opposé à un angl
 
 ## Remarques pour l'orchestrateur
 - Le dossier temporaire (scratchpad) de cette session est **partagé** avec un autre agent (notion 247 : il y a écrit `ex1.txt`… sous les mêmes noms que moi). Mes fichiers de notion n'ont pas été touchés (vérifié), mais il faut prévoir des noms uniques par agent.
+
+## Reprise des schémas — 17/11 15 h 04
+3 schémas au cours : triangles des exemples avec le nom des côtés (sinus 35° → AC ≈ 5,7 cm ; cosinus 50° → BC ≈ 10,9 cm ; angle ≈ 53,1°), parties III et IV
+
+## Passe finale — 18/11 10 h 07
+cours + 5 erreurs fréquentes réécrites (2381, 2384, 2386, 2387, 2400) ; erreur fréquente ajoutée (2390) ; 2398 Q3 complété (212 m) ; méthode + étape (2380 Q4, 2387 Q1, 2393 Q3, 2394 Q1) ; tous les cosinus, sinus, tangentes recalculés à la machine : justes ; 50 schémas conformes

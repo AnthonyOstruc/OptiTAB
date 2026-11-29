@@ -190,7 +190,7 @@ FIGURES["ex1409_projete"] = repere(
     + r"\coordinate (H) at (2,3); \coordinate (M) at (3,1); \coordinate (Q) at (0,2);" "\n"
     + angle_droit("M", "H", "Q")
     + pt(3, 1, "$M(3\\,;1)$", "west", sep="3pt")
-    + pt(2, 3, "$H(2\\,;3)$", "south east", V, sep="2.5pt"),
+    + pt(2, 3, "", col=V) + lab(1.72, 3.12, "$H(2\\,;3)$", "east", V),
     u=0.82,
 )
 
@@ -611,3 +611,78 @@ FIGURES["ex1422_enonce"] = repere(
     + pt(4, 0, "$C$", "north west", sep="2.5pt"),
     u=0.62, xs=[-2, 2], ys=[-2], pas=2,
 )
+
+
+# ------------------------------------------------------------------ passe finale (19/11) : graduations touchées par un trait
+def _grad_fix(nom, retire=(), ajoute=()):
+    """Retire les graduations écrites (axe, valeur) qu'un trait traverse, et ajoute des graduations déplacées."""
+    t = FIGURES[nom]
+    for axe, k in retire:
+        if axe == "x":
+            a = r"\node[grad,anchor=north] at (" + f(k) + r",0) [yshift=-2.6pt] {$" + str(k) + "$};"
+        else:
+            a = r"\node[grad,anchor=east] at (0," + f(k) + r") [xshift=-2.6pt] {$" + str(k) + "$};"
+        assert t.count(a) == 1, (nom, axe, k)
+        t = t.replace(a, "")
+    assert t.count(r"\end{tikzpicture}") == 1, nom
+    FIGURES[nom] = t.replace(r"\end{tikzpicture}", "".join(x + "\n" for x in ajoute) + r"\end{tikzpicture}")
+
+
+_grad_fix("ex1411_symetrie", [("x", 1), ("x", 3)],
+          [r"\node[grad,anchor=south] at (1,0) [yshift=2.6pt] {$1$};",
+           r"\node[grad,anchor=south] at (3,0) [yshift=2.6pt] {$3$};"])
+_grad_fix("ex1408_perp", [("x", 2)],
+          [r"\node[grad,anchor=north west] at (2,0) [xshift=0.5pt,yshift=-2.6pt] {$2$};"])
+for _n in ("ex1409_projete", "ex1409_enonce", "ex1413_projete", "ex1413_enonce"):
+    _grad_fix(_n, [("y", 2)])
+_grad_fix("ex1422_configuration", [("x", 2)],
+          [r"\node[grad,anchor=south] at (2,0) [yshift=2.6pt] {$2$};"])
+_grad_fix("ex1418_parabole", [("x", 2), ("x", 4)],
+          [r"\node[grad,anchor=north east] at (2,0) [yshift=-2.6pt] {$2$};",
+           r"\node[grad,anchor=north west] at (4,0) [yshift=-2.6pt] {$4$};"])
+for _n in ("ex1417_intersection", "ex1417_enonce"):
+    _grad_fix(_n, [("x", 6), ("y", 6)],
+              [r"\node[grad,anchor=north east] at (6,0) [xshift=-1.5pt,yshift=-2.6pt] {$6$};",
+               r"\node[grad,anchor=north east] at (0,6) [xshift=-2.6pt,yshift=-1.5pt] {$6$};"])
+_grad_fix("ex1416_triangle", [("y", 3), ("y", -1)])
+_grad_fix("ex1420_mediatrices", [("x", 1), ("x", 2), ("x", 4)],
+          [r"\node[grad,anchor=north west] at (2,0) [xshift=1pt,yshift=-2.6pt] {$2$};",
+           r"\node[grad,anchor=south east] at (4,0) [xshift=-1pt,yshift=2.6pt] {$4$};"])
+_grad_fix("ex1420_enonce", [("x", 4)],
+          [r"\node[grad,anchor=south east] at (4,0) [xshift=-1pt,yshift=2.6pt] {$4$};"])
+_grad_fix("nouveau1_parabole", [("y", 3)])
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : d : y = x et M(1 ; 5) ; projeté H(3 ; 3), MH = 2√2
+_DFLASH = (droite(1, -1, 0, (0, 6.2, 0, 6.2), "geoTrait")
+           + lab(5.7, 5.3, "$d$", "north west", "otNavy"))
+FIGURES["n159_flash_proj_e"] = repere(
+    -0.6, 6.4, -0.6, 6.4,
+    _DFLASH + pt(1, 5, "$M$", "north east", sep="2pt"),
+    u=0.55)
+FIGURES["n159_flash_proj_c"] = repere(
+    -0.6, 6.4, -0.6, 6.4,
+    _DFLASH
+    + seg((1, 5), (3, 3), REP)
+    + r"\coordinate (M) at (1,5); \coordinate (H) at (3,3); \coordinate (P) at (5,5);" "\n"
+    + angle_droit("M", "H", "P", "0.22")
+    + pt(1, 5, "$M$", "north east", sep="2pt")
+    + pt(3, 3, "$H$", "north west", V, sep="2.2pt")
+    + lab(3.2, -1.0, r"$H(3\,;3)$ et $MH = 2\sqrt{2}$", "north", V),
+    u=0.55)
+
+# DS 1422, partie D : tangente T au cercle C (centre Ω(0 ; 1), rayon √17) en A(-1 ; 5), T : x - 4y + 21 = 0, E(3 ; 6)
+FIGURES["n159_ds_tangente"] = repere(
+    -5.0, 5.8, -4.4, 7.4,
+    cercle(0, 1, math.sqrt(17), "geoTrait")
+    + droite(1, -4, 21, (-5.0, 5.6, -4.4, 7.4), "otOrange,line width=1.1pt")
+    + vect((0, 1), (-1, 5), V)
+    + r"\coordinate (Om) at (0,1); \coordinate (A) at (-1,5); \coordinate (E) at (3,6);" "\n"
+    + angle_droit("Om", "A", "E", "0.22")
+    + pt(0, 1, r"$\Omega$", "north east", V, sep="2.5pt")
+    + pt(-1, 5, "$A$", "south east", sep="2.5pt")
+    + pt(3, 6, "$E$", "north west", sep="2.2pt")
+    + lab(5.55, 6.75, "$T$", "south east", "otOrange!85!black")
+    + lab(-2.9, -2.6, r"$\mathcal{C}$", "north east", "otNavy"),
+    u=0.6, xs=[-2, 2], ys=[-4, -2, 6], pas=2)

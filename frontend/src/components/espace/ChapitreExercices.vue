@@ -108,6 +108,9 @@
           <CheckCircleIcon aria-hidden="true" />
           Bien joué&nbsp;! {{ suivantId ? 'On passe au suivant ?' : 'Tu as fait le tour de cette sélection.' }}
         </p>
+        <p v-if="erreurStatut" class="cx-erreur" role="alert">
+          Ton choix n’a pas pu être enregistré. Vérifie ta connexion puis réessaie.
+        </p>
       </section>
 
       <!-- Navigation -->
@@ -178,6 +181,7 @@ const filtreType = ref('all')
 const filtreDifficulte = ref('all')
 const courantId = ref(null)
 const bravo = ref(false)
+const erreurStatut = ref(false)
 
 // ---------- Libellés ----------
 const PREFIXE = /^(Découverte|Entraînement|Problème|Approfondissement|Synthèse|Bilan|Type concours|Type brevet|Type bac|Type examen|DS)\s*[-–]\s*/i
@@ -258,6 +262,7 @@ watch(liste, (l) => {
 function choisir(id, { remonter = true } = {}) {
   if (!id) return
   bravo.value = false
+  erreurStatut.value = false
   courantId.value = id
   if (String(route.query.ex || '') !== String(id)) {
     router.replace({ query: { ...route.query, ex: String(id) } }).catch(() => {})
@@ -285,22 +290,25 @@ function reinitialiser() {
 const verrouilles = computed(() => new Set(exercices.value.filter((ex) => ex.acces_limite).map((ex) => ex.id)))
 const estVerrouille = (id) => verrouilles.value.has(id)
 
-// ---------- Enregistrement « J'ai compris / À revoir » (logique inchangée) ----------
+// ---------- Enregistrement « J'ai compris / À revoir » ----------
+// Le statut affiché est toujours celui enregistré : si le serveur refuse,
+// on garde l'ancien et on le dit (sinon il « revient » à la page suivante).
 async function enregistrerStatut({ exerciceId, status }) {
   const existant = statusMap.value[exerciceId]
+  erreurStatut.value = false
   try {
     if (status) {
+      const champs = {
+        exercice: exerciceId,
+        reponse_donnee: status,
+        est_correct: status === 'acquired',
+        points_obtenus: status === 'acquired' ? 1 : 0
+      }
       if (existant?.id) {
-        await updateStatus(existant.id, { exercice: exerciceId, reponse_donnee: status, est_correct: status === 'acquired' })
+        await updateStatus(existant.id, champs)
         statusMap.value = { ...statusMap.value, [exerciceId]: { status, id: existant.id } }
       } else {
-        const response = await createStatus({
-          exercice: exerciceId,
-          reponse_donnee: status,
-          est_correct: status === 'acquired',
-          points_obtenus: status === 'acquired' ? 1 : 0,
-          temps_seconde: 0
-        })
+        const response = await createStatus({ ...champs, temps_seconde: 0 })
         statusMap.value = { ...statusMap.value, [exerciceId]: { status, id: response?.data?.id || response?.id } }
       }
     } else {
@@ -309,14 +317,12 @@ async function enregistrerStatut({ exerciceId, status }) {
       delete copie[exerciceId]
       statusMap.value = copie
     }
+    bravo.value = status === 'acquired'
   } catch (e) {
     console.error('[Exercices] Statut non enregistré :', e)
-    const copie = { ...statusMap.value }
-    if (status) copie[exerciceId] = { status, id: existant?.id || null }
-    else delete copie[exerciceId]
-    statusMap.value = copie
+    bravo.value = false
+    erreurStatut.value = true
   }
-  bravo.value = status === 'acquired'
   invalider()
 }
 
@@ -781,6 +787,16 @@ watch(() => props.actif, (affiche) => {
 .cx-bravo svg {
   width: 20px;
   height: 20px;
+}
+
+.cx-erreur {
+  margin-top: 14px !important;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef3f2;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--es-red-700);
 }
 
 .cx-locked {

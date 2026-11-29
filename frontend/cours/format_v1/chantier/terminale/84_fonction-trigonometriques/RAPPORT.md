@@ -43,3 +43,17 @@ vérifiés numériquement, 22 figures style livre (sources : `figures/figures_pi
 - **Nom de la notion en base** : « Fonction trigonométriques » (faute d'accord, visible en tête de page) → à renommer « Fonctions sinus et cosinus » (intitulé officiel, titre du cours). Le cours 85 et le cours 86 n'ont pas ce défaut.
 - **Outils** : `controle_apercu.mjs` ne compte pas les formules qui défilent (`mjx-scrollable`) ni les formules réduites à 70-80 % : sur ces trois notions, une vingtaine de chaînes étaient coupées au téléphone sans être signalées. Un contrôle de la largeur naturelle des formules serait utile dans l'outil.
 - `figures_livre.py` : une compilation a échoué une fois (cache de polices luaotfload, sans doute deux compilations simultanées) ; relancée seule, elle passe.
+
+## Reprise des schémas — 17/11 17 h 21
+Vérifié : figure dans chaque partie et chaque exercice ; aucun ajout
+
+## Audit des types du bac — 25/11
+Consignes : 10 exercices suffisent, tous complets niveau Terminale ; schémas partout où ils aident, plusieurs par exercice si besoin.
+
+- Notions toutes présentes (cercle, parité, périodicité, dérivées, équations et inéquations, étude de fonction, limites, suites, primitives) : 10 exercices, aucun ajouté.
+- 1201 « Étude d’une fonction trigonométrique » devient « Type bac » (étude complète : période, symétrie, dérivée, variations, équation, extremums).
+- 10 schémas ajoutés aux corrigés : 1198 Q1, Q2, Q4 (lecture sur le cercle) ; 1201 Q2 (axe de symétrie x = π/2) et Q6 (motif périodique, extremums) ; 1202 Q1 (longueurs du trapèze) ; 1204 Q1 (période 2π/3), Q2 (x sin x paire, x + cos x sans symétrie) ; 1206 Q1 (points M(π/2ⁿ) qui se rapprochent de I).
+- 41 « Erreur fréquente » écrites + encadrés titrés : une par question ; « À retenir » ajouté à 8 exercices.
+- Téléphone : tableau des valeurs de vₙ passé en 2 colonnes, 5 formules trop larges coupées.
+- Cours : parties VI (sin(ax + b), période 2π/|a|, lien avec la physique, figure), VII (inégalités sin x ≤ x et cos x ≥ 1 − x²/2 par étude de fonction, figure), VIII (équations : méthode complète, second degré en cos x, inéquation sin x > 1/2), IX (au bac), X (angles associés, primitives et intégrales, suites) ; ≥ 14 000 caractères. Fiche complétée.
+- Contrôles : `verif_84.py` 1 852 contrôles (dont l’ancien `verif_trigo.py`) : TOUT EST JUSTE ; pédagogie conforme ; MathJax 0 erreur.

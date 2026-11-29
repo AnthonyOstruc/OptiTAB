@@ -1,5 +1,231 @@
 Titre: Deuxième loi de Newton
 
 <!-- optitab:1 -->
+::: objectifs
+Justifier qualitativement la position du centre de masse d’un système ; discuter du caractère galiléen d’un référentiel ; énoncer la deuxième loi de Newton ; l’utiliser pour déterminer l’accélération du centre de masse à partir des forces, ou la somme des forces à partir du mouvement ; caractériser l’équilibre d’un système.
+:::
 
-En préparation.
+::: prerequis
+- Forces usuelles (poids, réaction d’un support, tension d’un fil, frottements), principe des actions réciproques (classes de seconde et de première).
+- Lien qualitatif entre forces et variation du vecteur vitesse (classe de première).
+- Vecteurs vitesse et accélération, repère de Frenet (chapitre « Décrire un mouvement »).
+:::
+
+En première, on a vu qu’une force fait varier le vecteur vitesse. Newton a donné à cette idée une forme mathématique précise : la somme des forces est égale à la masse multipliée par l’accélération. Cette loi, une des plus importantes de la physique, permet de prévoir le mouvement d’une fusée, de calculer les forces dans un ascenseur ou de comprendre pourquoi une voiture dérape dans un virage.
+
+## I. Système et centre de masse
+
+::: definition Centre de masse
+Le **centre de masse** $G$ d’un système est le point dont le mouvement est le plus simple : quand le système est lancé en l’air, $G$ décrit une parabole, même si le système tourne sur lui-même. Pour un objet homogène qui a un centre de symétrie, $G$ est en ce centre.
+:::
+
+::: propriete Position du centre de masse
+- $G$ est plus proche des parties les plus lourdes du système.
+- $G$ n’est pas forcément dans la matière : pour un anneau, il est au centre, dans le vide ; un sauteur en hauteur qui passe la barre dos cambré peut avoir son centre de masse sous la barre.
+:::
+
+[IMAGE_1]
+
+::: exemple Le centre de masse d’un haltère
+Un haltère est formé de deux disques de $3{,}0\ \mathrm{kg}$ et $1{,}0\ \mathrm{kg}$, aux deux bouts d’une barre légère de $40\ \mathrm{cm}$. On admet que $G$ partage la barre en deux longueurs inversement proportionnelles aux masses : il est trois fois plus près du disque de $3{,}0\ \mathrm{kg}$, soit à $10\ \mathrm{cm}$ de lui et à $30\ \mathrm{cm}$ de l’autre. Si les deux masses étaient égales, $G$ serait au milieu.
+:::
+
+::: methode Situer qualitativement le centre de masse
+1. Chercher une **symétrie** : pour un objet homogène symétrique (boule, cube, anneau, tige), $G$ est au centre de symétrie.
+2. Sinon, repérer les **parties les plus lourdes** : $G$ s’en rapproche (tête d’un marteau, lest d’un culbuto, moteur d’une voiture).
+3. Pour un système de plusieurs objets, $G$ est entre les centres de masse de chacun, plus près du plus lourd.
+:::
+
+::: exemple Le saut en hauteur
+En passant la barre dos cambré, un sauteur en hauteur enroule son corps autour d’elle : la tête et les jambes sont sous la barre pendant que le bassin passe au-dessus. Son centre de masse peut alors rester **sous** la barre. Il franchit ainsi une barre plus haute que celle qu’il pourrait franchir en restant droit, pour la même vitesse d’impulsion : c’est le mouvement de $G$, et non celui du corps entier, qui est fixé par l’élan.
+:::
+
+## II. Référentiels galiléens
+
+::: definition Référentiel galiléen
+Un référentiel est **galiléen** si le principe d’inertie y est vérifié : un système soumis à des forces qui se compensent y est immobile ou en mouvement rectiligne uniforme.
+:::
+
+::: propriete Référentiels usuels
+- **Terrestre** (lié au sol) : considéré comme galiléen pour des mouvements courts devant une journée, à l’échelle d’un laboratoire, d’une route, d’un stade.
+- **Géocentrique** (centre de la Terre, axes vers des étoiles lointaines) : galiléen pour l’étude des satellites et de la Lune.
+- **Héliocentrique** (centre du Soleil) : galiléen pour l’étude des planètes.
+- Un référentiel qui accélère par rapport à un référentiel galiléen (voiture qui freine, manège qui tourne) **n’est pas** galiléen.
+:::
+
+[IMAGE_2]
+
+::: exemple Le sac dans la voiture qui freine
+Quand la voiture freine, un sac posé sur le siège glisse vers l’avant. Dans le référentiel de la voiture, il se met en mouvement sans qu’aucune force horizontale le pousse : le principe d’inertie n’y est pas vérifié, ce référentiel n’est pas galiléen. Dans le référentiel terrestre, galiléen, l’explication est simple : le sac continue tout droit à la même vitesse, c’est la voiture qui ralentit sous lui.
+:::
+
+::: exemple Le train et le manège
+Dans un train qui roule en ligne droite à vitesse constante, une balle lâchée tombe verticalement et une bille posée sur la tablette reste immobile : le référentiel du train est galiléen, comme le sol, car il est en mouvement **rectiligne uniforme** par rapport à lui. Sur un manège qui tourne, au contraire, une bille posée sur le plancher roule vers l’extérieur sans qu’aucune force horizontale ne la pousse : le référentiel du manège n’est pas galiléen. On étudie alors le mouvement dans le référentiel terrestre.
+:::
+
+## III. La deuxième loi de Newton
+
+::: propriete Forces usuelles
+- **Poids** $\vec{P} = m\,\vec{g}$ : vertical, vers le bas, de valeur $P = m\,g$ ($g = 9{,}81\ \mathrm{N\cdot kg^{-1}}$ au sol).
+- **Réaction normale** $\vec{R}$ d’un support : perpendiculaire au support, vers l’extérieur du support.
+- **Frottement** $\vec{f}$ : parallèle au déplacement relatif, opposé à celui-ci (air, sol, eau).
+- **Tension** $\vec{T}$ d’un fil ou d’une corde : le long du fil, vers le fil.
+- **Poussée d’Archimède** : verticale, vers le haut, de valeur égale au poids du fluide déplacé.
+:::
+
+::: theoreme Deuxième loi de Newton
+Dans un référentiel galiléen, la somme des forces extérieures appliquées à un système de masse $m$ constante est égale au produit de sa masse par l’accélération de son centre de masse :
+$$\sum \vec{F}_{\text{ext}} = m\,\vec{a}_G$$
+avec les forces en newtons (N), $m$ en kilogrammes (kg) et $\vec{a}_G$ en $\mathrm{m\cdot s^{-2}}$.
+:::
+
+::: remarque Le lien avec la classe de première
+Pendant une courte durée $\Delta t$, $\vec{a}_G \approx \dfrac{\Delta\vec{v}}{\Delta t}$ : la loi s’écrit $\Delta\vec{v} \approx \dfrac{\sum \vec{F}_{\text{ext}}}{m}\,\Delta t$. On retrouve le résultat de première : la variation du vecteur vitesse a la direction et le sens de la somme des forces, et elle est d’autant plus faible que la masse est grande. On en déduit aussi l’unité : $1\ \mathrm{N} = 1\ \mathrm{kg\cdot m\cdot s^{-2}}$.
+:::
+
+::: propriete Équilibre et principe d’inertie
+Si $\sum \vec{F}_{\text{ext}} = \vec{0}$, alors $\vec{a}_G = \vec{0}$ : le centre de masse est immobile ou en mouvement rectiligne uniforme. C’est le principe d’inertie, cas particulier de la deuxième loi. Un système est **à l’équilibre** s’il est immobile dans un référentiel galiléen.
+:::
+
+::: attention
+La deuxième loi relie les forces à l’**accélération**, pas à la vitesse : une voiture qui roule vite en ligne droite, à vitesse constante, est soumise à des forces qui se compensent.
+:::
+
+::: exemple Ordres de grandeur
+Un newton est la force qui donne à une masse de $1\ \mathrm{kg}$ une accélération de $1\ \mathrm{m\cdot s^{-2}}$ : c’est à peu près le poids d’une pomme de $100\ \mathrm{g}$. Pour faire passer une voiture de $1\,200\ \mathrm{kg}$ de $0$ à $100\ \mathrm{km\cdot h^{-1}}$ en $10\ \mathrm{s}$ ($a \approx 2{,}8\ \mathrm{m\cdot s^{-2}}$), il faut une somme des forces d’environ $3{,}3 \times 10^{3}\ \mathrm{N}$ ; pour la même accélération, un vélo et son cycliste ($90\ \mathrm{kg}$) n’ont besoin que de $250\ \mathrm{N}$ environ.
+:::
+
+::: attention
+Erreurs fréquentes :
+- confondre la **masse** (en kg, la même partout) et le **poids** (en N, $P = m\,g$, qui dépend du lieu) ;
+- additionner les **valeurs** des forces au lieu des **vecteurs** : deux forces de $3\ \mathrm{N}$ et $4\ \mathrm{N}$ perpendiculaires ont une somme de $5\ \mathrm{N}$, pas de $7\ \mathrm{N}$ ;
+- oublier une force dans le bilan, souvent la réaction du support ou les frottements.
+:::
+
+::: methode Appliquer la deuxième loi de Newton
+1. Définir le **système** et le **référentiel** (supposé galiléen).
+2. Faire le **bilan des forces** extérieures et les représenter sur un schéma.
+3. Écrire $\sum \vec{F}_{\text{ext}} = m\,\vec{a}_G$.
+4. **Projeter** cette relation sur des axes bien choisis (souvent l’un dans le sens du mouvement).
+5. Résoudre : accélération inconnue (forces connues) ou force inconnue (mouvement connu).
+:::
+
+::: methode Exemple résolu : pousser une caisse
+On pousse horizontalement une caisse de $40\ \mathrm{kg}$ avec une force de $200\ \mathrm{N}$ ; le sol exerce un frottement de $120\ \mathrm{N}$.
+1. **Système** : la caisse ; **référentiel** terrestre, galiléen.
+2. **Forces** : poids $\vec{P}$, réaction normale $\vec{R}$ (verticales), poussée $\vec{F}$ et frottement $\vec{f}$ (horizontales, opposées).
+3. **Projection verticale** : la caisse ne décolle pas, $R - P = 0$, donc $R = 40 \times 9{,}81 \approx 392\ \mathrm{N}$.
+4. **Projection horizontale**, dans le sens de la poussée :
+$$
+\begin{aligned}
+F - f &= m\,a \\
+a &= \frac{200 - 120}{40} = 2{,}0\ \mathrm{m\cdot s^{-2}}
+\end{aligned}
+$$
+Si l’on poussait avec seulement $120\ \mathrm{N}$, l’accélération serait nulle : la caisse glisserait à vitesse constante.
+:::
+
+Sur le schéma, les longueurs des flèches sont proportionnelles aux forces : les forces verticales se compensent, et la somme des forces, $80\ \mathrm{N}$, est dirigée vers l’avant, comme l’accélération.
+
+[IMAGE_3]
+
+::: methode Exemple résolu : choisir le système (voiture et remorque)
+Une voiture de masse $m_1 = 1\,200\ \mathrm{kg}$ tracte une remorque de masse $m_2 = 400\ \mathrm{kg}$ sur une route horizontale. La route exerce sur les roues motrices une force horizontale $F = 3{,}2 \times 10^{3}\ \mathrm{N}$ ; on néglige les frottements.
+1. **Système {voiture + remorque}** : les forces que la voiture et la remorque exercent l’une sur l’autre par l’attelage sont **intérieures** au système ; elles n’apparaissent pas dans la loi. Selon l’axe du mouvement : $F = (m_1 + m_2)\,a$, d’où $a = \dfrac{3\,200}{1\,600} = 2{,}0\ \mathrm{m\cdot s^{-2}}$.
+2. **Système {remorque}** : la force $\vec{T}$ exercée par l’attelage devient **extérieure**. Selon le même axe : $T = m_2\,a = 400 \times 2{,}0 = 800\ \mathrm{N}$.
+3. **Contrôle avec le système {voiture}** : l’attelage la retient avec une force de $800\ \mathrm{N}$ (actions réciproques), donc $F - T = 2\,400\ \mathrm{N}$, et l’on retrouve bien $m_1\,a = 1\,200 \times 2{,}0 = 2\,400\ \mathrm{N}$.
+
+Le choix du système décide des forces à écrire : on choisit celui qui fait apparaître la grandeur cherchée.
+:::
+
+[IMAGE_4]
+
+## IV. Des forces au mouvement, du mouvement aux forces
+
+::: exemple Un skieur sur une pente
+Un skieur de masse $m$ descend une piste rectiligne inclinée d’un angle $\alpha$, sans frottement. Il est soumis à son poids $\vec{P}$ et à la réaction normale $\vec{R}$ de la neige.
+:::
+
+[IMAGE_5]
+
+::: etape Projection sur l’axe de la pente
+L’axe $Ox$ suit la pente, vers le bas : $P_x = mg\sin\alpha$ et $R_x = 0$, donc $m\,a_x = mg\sin\alpha$, soit
+$$a = g\sin\alpha$$
+L’accélération ne dépend pas de la masse. Pour $\alpha = 20^\circ$ : $a \approx 3{,}4\ \mathrm{m\cdot s^{-2}}$.
+:::
+
+::: etape Projection sur l’axe perpendiculaire
+L’axe $Oy$ est perpendiculaire à la pente : le skieur ne décolle pas, $a_y = 0$, donc $R - mg\cos\alpha = 0$ et $R = mg\cos\alpha$.
+:::
+
+::: attention
+L’angle entre le poids et la perpendiculaire à la pente est égal à l’inclinaison $\alpha$. Vérification commode : pour une piste horizontale ($\alpha = 0$), la composante du poids le long de la pente, $mg\sin\alpha$, doit être nulle.
+:::
+
+::: exemple Du mouvement aux forces : l’ascenseur
+Une personne de masse $m = 60\ \mathrm{kg}$ est debout dans un ascenseur qui démarre vers le haut avec une accélération $a = 1{,}5\ \mathrm{m\cdot s^{-2}}$. Selon un axe vertical vers le haut : $R - mg = m\,a$, d’où
+$$R = m\,(g + a) \approx 679\ \mathrm{N}$$
+Le plancher pousse plus fort que le poids : la personne se sent plus lourde. À l’arrêt de l’ascenseur ($a$ dirigée vers le bas), c’est l’inverse : elle se sent plus légère.
+:::
+
+[IMAGE_6]
+
+::: methode Exemple résolu : une voiture dans un virage
+Une voiture de $1\,200\ \mathrm{kg}$ prend un virage plat de rayon $R = 80\ \mathrm{m}$ à $v = 54\ \mathrm{km\cdot h^{-1}}$, à vitesse constante.
+1. **Mouvement** : circulaire uniforme ; $v = \dfrac{54}{3{,}6} = 15\ \mathrm{m\cdot s^{-1}}$ ; accélération vers le centre, $a = \dfrac{v^2}{R} = \dfrac{225}{80} \approx 2{,}8\ \mathrm{m\cdot s^{-2}}$.
+2. **Forces** : poids et réaction verticale se compensent ; la seule force horizontale est le frottement latéral des pneus.
+3. **Deuxième loi** : ce frottement est la somme des forces, $F = m\,a = 1\,200 \times 2{,}8 \approx 3{,}4 \times 10^{3}\ \mathrm{N}$, dirigé vers le centre du virage.
+
+Si la route ne peut pas fournir cette force (verglas), la voiture ne tourne plus assez : elle part tout droit, vers l’extérieur du virage.
+:::
+
+[IMAGE_7]
+
+::: methode Exemple résolu : une caisse immobile sur une pente
+Une caisse de $20\ \mathrm{kg}$ reste immobile sur une rampe inclinée de $\alpha = 30^\circ$. On cherche la force de frottement qui la retient et la réaction normale de la rampe.
+1. **Système** : la caisse ; **référentiel** terrestre, galiléen ; la caisse est immobile, donc $\vec{a}_G = \vec{0}$.
+2. **Forces** : poids $\vec{P}$, réaction normale $\vec{R}$, frottement $\vec{f}$ dirigé vers le haut de la pente (il s’oppose au glissement).
+3. **Projection le long de la pente**, vers le bas :
+$$
+\begin{aligned}
+mg\sin\alpha - f &= 0 \\
+f = 20 \times 9{,}81 \times 0{,}5 &\approx 98\ \mathrm{N}
+\end{aligned}
+$$
+4. **Projection perpendiculaire** : $R = mg\cos\alpha \approx 170\ \mathrm{N}$.
+
+Si l’on graisse la rampe, le frottement ne peut plus atteindre $98\ \mathrm{N}$ : la somme des forces n’est plus nulle et la caisse glisse vers le bas.
+:::
+
+[IMAGE_8]
+
+::: methode Exemple résolu : une chute avec frottements, pas à pas
+Une bille de $m = 0{,}010\ \mathrm{kg}$ tombe dans l’air, avec un frottement $f = k\,v$ ($k = 0{,}020\ \mathrm{kg\cdot s^{-1}}$). Axe vertical vers le bas.
+1. **Deuxième loi** : $m\,g - k\,v = m\,a$, donc $a = g - \dfrac{k}{m}\,v$ : l’accélération dépend de la vitesse.
+2. **Méthode d’Euler** : on avance par petits pas $\Delta t$ : $v_{\text{suivante}} = v + a\,\Delta t$, en recalculant $a$ à chaque pas avec la vitesse du moment.
+3. **Premier pas** ($\Delta t = 0{,}10\ \mathrm{s}$, départ à $v = 0$) : $a = 9{,}81\ \mathrm{m\cdot s^{-2}}$, donc $v \approx 0{,}98\ \mathrm{m\cdot s^{-1}}$ à $t = 0{,}10\ \mathrm{s}$ ; au pas suivant, $a = 9{,}81 - 2{,}0 \times 0{,}98 \approx 7{,}85\ \mathrm{m\cdot s^{-2}}$, et ainsi de suite.
+4. **Vitesse limite** : l’accélération s’annule quand $k\,v = m\,g$, soit $v_{\lim} = \dfrac{m\,g}{k} \approx 4{,}9\ \mathrm{m\cdot s^{-1}}$.
+
+Un programme Python enchaîne ces pas en une boucle : c’est ce que l’on fait pour un parachutiste (exercice de simulation).
+:::
+
+En poursuivant les pas, on obtient la courbe de la vitesse : elle part avec la pente $g$ (au départ, la vitesse est faible et le frottement négligeable), puis s’aplatit et tend vers la vitesse limite.
+
+[IMAGE_9]
+
+::: methode Contrôler un résultat
+1. **Unités** : une force s’exprime en $\mathrm{N} = \mathrm{kg\cdot m\cdot s^{-2}}$ ; une expression comme $g\sin\alpha$ est bien une accélération.
+2. **Cas limites** : pour une pente, $a = g\sin\alpha$ donne $0$ sur le plat ($\alpha = 0$) et $g$ pour une paroi verticale ($\alpha = 90^\circ$, chute libre) : c’est cohérent.
+3. **Signe** : une accélération opposée au mouvement signifie que la vitesse diminue ; une force « négative » trouvée par projection est orientée dans l’autre sens que prévu.
+4. **Ordre de grandeur** : une voiture accélère de quelques $\mathrm{m\cdot s^{-2}}$ ; un skieur sans moteur ne peut pas dépasser $g$ le long d’une pente.
+:::
+
+::: retenir
+- Centre de masse $G$ : plus près des parties lourdes ; centre de symétrie d’un objet homogène.
+- Référentiel galiléen : le principe d’inertie y est vérifié (terrestre pour des mouvements courts).
+- $\sum \vec{F}_{\text{ext}} = m\,\vec{a}_G$ ; équilibre : $\sum \vec{F}_{\text{ext}} = \vec{0}$.
+- Méthode : système, référentiel, bilan des forces, loi de Newton, projection sur deux axes.
+- Choix du système : les forces entre deux parties du système sont intérieures et n’apparaissent pas dans la loi.
+- Mouvement circulaire uniforme : la somme des forces est dirigée vers le centre, de valeur $m\,\dfrac{v^2}{R}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

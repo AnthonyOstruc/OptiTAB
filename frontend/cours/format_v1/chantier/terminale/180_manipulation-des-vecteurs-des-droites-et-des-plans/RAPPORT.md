@@ -47,3 +47,16 @@
 ## Remarques pour l’orchestrateur
 - Les lignes `Image:` des en-têtes d’exercices sont celles de l’export (non modifiées) ; la correspondance fait foi.
 - figures_livre.py : un point dessiné en `\node` disparaît dans la version « sans texte » et fausse le contrôle (faux « texte sur un trait ») → points tracés en `\fill … circle`.
+
+## Audit des types du bac — 25/11
+
+- 1102 (section du cube par trois milieux) : 3 → **5 questions** — Q4 vérification de $R \in (IJK)$ par les coordonnées ($\overrightarrow{IR} = \overrightarrow{IJ} + \frac12\overrightarrow{IK}$), Q5 côtés opposés parallèles ($\overrightarrow{KN} = -\overrightarrow{IJ}$, faces parallèles) + schéma `section_cube_q5`.
+- 1103 (vecteurs coplanaires dans un cube) : 2 → **4 questions** — Q3 $(IJ)$ parallèle au plan $(CEG)$, Q4 $I \notin (CEG)$ donc strictement parallèle + schéma `cube_IJ_plan_CEG` (plan diagonal $ACGE$, $\overrightarrow{EO} = \overrightarrow{IJ}$).
+- 40 erreurs fréquentes ajoutées, 3 attentions renommées, 12 « À retenir » (il n'y en avait aucun).
+- Cours : partie VI « Méthodes du bac » (quatre points coplanaires avec système, droite parallèle à un plan, position de deux droites, intersection de deux plans, vrai ou faux) → 15 833 caractères. Coordonnées de $\overrightarrow{AB}$ écrites sur une ligne (cours, fiche) pour le téléphone.
+- verif_vecteurs_espace.py complété (1102 Q1-Q5, 1103 Q3-Q4, cours VI, erreurs chiffrées) ; verif_180.py : 2 412 contrôles.
+
+## Renfort du 26/11 (10 h 27) — demande « pas d'exercices faibles »
+- 1099 réécrit (même Id) : « Type bac - Cube : plans parallèles et diagonale partagée en trois », 8 questions (coordonnées, plan (BDG), plans (AFH) et (BDG) strictement parallèles, M_t sur (CE), K et L par systèmes 3 × 3, CK = KL = LE, centre de gravité), 3 figures (e1099_cube, n1099_plans, n1099_KL).
+- 1104 réécrit (même Id) : « Type bac - Pavé droit : coplanarité, section et centre du pavé », 6 questions (dont section AIGJ parallélogramme, (BD) strictement parallèle au plan, centre Ω), 5 figures (pave_IJ, pave_section_AIGJ, pave_centre + 2 reprises).
+- verif_vecteurs_espace.py : contrôles 1099/1104 remplacés (systèmes résolus par sympy, pavé quelconque) ; verif_180 : 2 659 contrôles, TOUT EST JUSTE ; sauvegarde sauvegardes/avant_renfort_20261126/.

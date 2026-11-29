@@ -514,9 +514,10 @@ def ex2962(corr):
     F.pt(S, "S", ts - 90, 0.17)
     F.pt(T, "T", ts - 90, 0.17)
     F.pt(A)
-    F.nom(A, "$A$", 158, 0.75)
+    # énoncé : pas d'arc en bas à droite, le nom se place contre le point
+    F.nom(A, "$A$", 158 if corr else 300, 0.75 if corr else 0.32)
     F.pt(B)
-    F.nom(B, "$B$", -22, 0.75)
+    F.nom(B, "$B$", -22 if corr else 300, 0.75 if corr else 0.32)
     return F.code()
 
 

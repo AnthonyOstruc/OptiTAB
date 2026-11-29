@@ -1,24 +1,17 @@
-# Couverture pédagogique — perimetres
+# Couverture du programme — notion 136 (6e) : Périmètres
 
-Référence : [programme officiel de mathématiques du cycle 3](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf), applicable en 6e depuis la rentrée 2025 ; [exemples de mise en œuvre](https://eduscol.education.fr/document/64878/download). Références vérifiées par l’orchestrateur.
+Programme : cycle 3, arrêté du 10 avril 2025 (BO n° 16 du 17 avril 2025), classe de 6e, « Grandeurs et mesures — Les longueurs » ; document « Exemples de réussite 6e » (2025). Archive locale : `livre/archives/programmes-officiels/sixieme-2026/`.
 
-| Compétence travaillée | Supports |
-|---|---|
-| Contour irrégulier et report des longueurs | Cours, fiche et exercices corrigés |
-| Carré et rectangle, conversions et dimension manquante | Cours, fiche et exercices corrigés |
-| Rayon, diamètre et périmètre du disque | Cours, fiche et exercices corrigés |
-| Encoche et distinction entre frontières intérieure et extérieure | Cours, fiche et exercices corrigés |
-| Clôture en rouleaux et recherche exhaustive de rectangles entiers | Cours, fiche et exercices corrigés |
+| Capacité du programme (6e) | Cours | Exercices |
+|---|---|---|
+| Calculer le périmètre d'un carré et d'un rectangle (formules, justification par le tour) | I.1-2 | 3761, 3763, 3767, 3760 (Q4) |
+| Retrouver une dimension à partir du périmètre | I.3 | 3763, 3767 (Q1) |
+| Savoir que le périmètre du disque est proportionnel au diamètre ; π (non décimal, 3,14 arrondi au centième, mesures expérimentales) | II.2 | 3762, 3765 (Q5), nouveau-10 (Q5) |
+| Connaître la formule P = π × D = 2 × π × R | II.3 | 3762, 3765, nouveau-10, 3760 |
+| Calculer le périmètre d'un disque (π ≈ 3,14 ou touche π, arrondi ; rayon / diamètre) | II.3 | 3765, nouveau-10, 3766 (Q5), 3760 (Q3) |
+| Demi-cercle, quart de cercle, demi-disque | III.1 | nouveau-9, 3764, 3766 |
+| Calculer des périmètres de figures composées (traits intérieurs exclus) | III.2 | 3764, 3766, 3760 |
+| Résoudre des problèmes impliquant des longueurs (clôture, bordure, piste, roue) | III.3 | 3766 (clôture), 3760 (piste homologuée, bordure), nouveau-10 (roue), cours (bordure d'un bassin) |
+| Distinguer périmètre et aire | I (attention), retenir | 3761 (Q3), 3767 (Q4), 3764 (Q4) |
 
-Les corrections distinguent méthode, étapes et résultat. Les unités, le tout de référence, les approximations et les décisions entières sont explicités.
-
-Exercices finaux :
-
-- nouveau-1 : Découverte - Périmètres - Suivre tout le contour
-- nouveau-2 : Découverte - Périmètres - Carré et rectangle
-- nouveau-3 : Découverte - Périmètres - Convertir avant de sommer
-- nouveau-4 : Entraînement - Périmètres - Retrouver un côté
-- nouveau-5 : Entraînement - Périmètres - Un contour avec une encoche
-- nouveau-6 : Entraînement - Périmètres - Le contour d’un cercle
-- nouveau-7 : Problème - Périmètres - Une clôture vendue en rouleaux
-- nouveau-8 : Problème - Périmètres - Chercher tous les rectangles possibles
+Découpage convenu avec la notion 135 « Longueurs et périmètres » (autre agent, en parallèle) : la 135 traite les longueurs (mesurer, unités, conversions, comparer), le périmètre comme longueur du contour et le périmètre des polygones par addition ; la 136 traite les formules du carré et du rectangle, la longueur du cercle et les figures composées, avec les problèmes concrets.

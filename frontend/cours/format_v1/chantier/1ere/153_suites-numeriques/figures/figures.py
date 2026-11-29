@@ -441,8 +441,9 @@ FIGURES["arith_t"] = r"""
 FIGURES["alternance"] = r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=6.6cm, height=4.8cm, xmin=-0.4, xmax=5.6, ymin=-36, ymax=21,
-  xtick={1,2,3,4,5}, ytick={-32,-16,16}, xlabel={$n$}, ylabel={$s_n$}]
+  xtick={1,2,3,4,5}, xticklabels={,2,3,4,5}, ytick={-32,-16,16}, xlabel={$n$}, ylabel={$s_n$}]
 """ + nuage([(k, (-2) ** k) for k in range(4)]) + r"""
+  \node[anchor=south,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:1,1.5) {1};
   \pnt[otGreenDark]{4}{16} \pnt[otGreenDark]{5}{-32}
   \node[note,fill=none,anchor=east,text=otGreenDark] at (axis cs:3.8,16) {$s_4 = 16$};
   \node[note,fill=none,anchor=east,text=otGreenDark] at (axis cs:4.8,-32) {$s_5 = -32$};
@@ -510,4 +511,46 @@ FIGURES["poignees"] = r"""
   \node[anchor=west,text=otGreenDark] at ($(E)+(0.12,0)$) {$E$};
   \node[anchor=north west,text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at (-0.3,-0.7) {groupe de $4$ : $p_4 = 6$ poignées (en bleu)};
   \node[anchor=north west,text=otGreenDark] at (-0.3,-1.2) {$E$ arrive : $p_5 = p_4 + 4 = 10$};
+\end{tikzpicture}"""
+
+
+# =====================================================================
+# Reprise du 26/11 : schémas d'énoncé (situations à modéliser, sans la réponse)
+# =====================================================================
+_STYLES_FLUX = r"""[case/.style={draw=#1,line width=0.9pt,rounded corners=1.5mm,minimum height=0.8cm,inner xsep=5pt,text=otInk,fill=white},
+  fleche/.style={otMuted,line width=0.9pt,-{Stealth[length=2.2mm]}}]
+"""
+
+# ---------------------------------------------------------------- 1362 : deux contrats (énoncé)
+FIGURES["n153_e1362_contrats"] = r"\begin{tikzpicture}" + _STYLES_FLUX + r"""
+  \node[case=otNavy,anchor=west] (a0) at (0,0) {$a_0 = 24\,000$};
+  \node[case=otNavy,anchor=west,minimum width=0.95cm] (a1) at ($(a0.east)+(1.55,0)$) {$a_1$};
+  \node[case=otNavy,anchor=west,minimum width=0.95cm] (a2) at ($(a1.east)+(1.55,0)$) {$a_2$};
+  \node[anchor=west,text=otNavy] at ($(a2.east)+(0.12,0)$) {$\cdots$};
+  \draw[fleche] (a0.east) -- (a1.west) node[midway,above=3pt,note,text=otNavy] {$+1\,000$ €};
+  \draw[fleche] (a1.east) -- (a2.west) node[midway,above=3pt,note,text=otNavy] {$+1\,000$ €};
+  \node[anchor=south west,text=otNavy] at ($(a0.north west)+(0,0.12)$) {\textbf{Contrat A}};
+
+  \node[case=otGreenDark,anchor=west] (b0) at (0,-2.0) {$b_0 = 24\,000$};
+  \node[case=otGreenDark,anchor=west,minimum width=0.95cm] (b1) at ($(b0.east)+(1.55,0)$) {$b_1$};
+  \node[case=otGreenDark,anchor=west,minimum width=0.95cm] (b2) at ($(b1.east)+(1.55,0)$) {$b_2$};
+  \node[anchor=west,text=otGreenDark] at ($(b2.east)+(0.12,0)$) {$\cdots$};
+  \draw[fleche] (b0.east) -- (b1.west) node[midway,above=3pt,note,text=otGreenDark] {$+4\,\%$};
+  \draw[fleche] (b1.east) -- (b2.west) node[midway,above=3pt,note,text=otGreenDark] {$+4\,\%$};
+  \node[anchor=south west,text=otGreenDark] at ($(b0.north west)+(0,0.12)$) {\textbf{Contrat B}};
+
+  \node[note,anchor=north,text=otMuted] at ($(b0.south)+(0,-0.14)$) {année 1};
+  \node[note,anchor=north,text=otMuted] at ($(b1.south)+(0,-0.14)$) {année 2};
+  \node[note,anchor=north,text=otMuted] at ($(b2.south)+(0,-0.14)$) {année 3};
+\end{tikzpicture}"""
+
+# ---------------------------------------------------------------- 1347 : bilan annuel du club (énoncé)
+FIGURES["n153_e1347_flux"] = r"\begin{tikzpicture}" + _STYLES_FLUX + r"""
+  \node[case=otNavy,align=center] (U) at (0,0) {$u_n$ adhérents\\[-1pt]{\otRegular\fontsize{8.5}{10}\selectfont\color{otMuted}année $2025 + n$}};
+  \node[case=otNavy,align=center] (V) at (5.6,0) {$u_{n+1}$ adhérents\\[-1pt]{\otRegular\fontsize{8.5}{10}\selectfont\color{otMuted}année suivante}};
+  \draw[fleche] (U.east) -- (V.west);
+  \draw[otRed,line width=1.1pt,-{Stealth[length=2.2mm]}] (2.15,0) -- (2.15,1.05);
+  \node[note,anchor=south,text=otRed,align=center] at (2.15,1.12) {$20\,\%$ ne renouvellent pas};
+  \draw[otGreenDark,line width=1.1pt,-{Stealth[length=2.2mm]}] (3.45,-1.05) -- (3.45,-0.06);
+  \node[note,anchor=north,text=otGreenDark,align=center] at (3.45,-1.12) {$40$ nouveaux adhérents};
 \end{tikzpicture}"""

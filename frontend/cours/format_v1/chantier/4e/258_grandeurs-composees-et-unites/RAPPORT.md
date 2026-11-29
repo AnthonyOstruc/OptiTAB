@@ -44,3 +44,9 @@ Programme de 4e (cycle 4) : grandeurs quotients (vitesse en km/h et m/s, débit,
 
 - 2649 (graphique distance-durée) recoupe un peu la notion 259 « Relier des grandeurs et lire des graphiques » : ici l'accent est mis sur le calcul des vitesses.
 - Les données de 2655 (densités) sont des valeurs arrondies, annoncées comme telles dans l'énoncé.
+
+## Reprise des schémas — 17/11 13 h 19
+2 schémas : au cours, l'énergie comme grandeur produit (2 kW × 3 h = 6 cases de 1 kWh, partie V) ; corrigé 2643 Q2 (36 km en 1 h 30 min = 1,5 h, pas 1,30 h)
+
+## Passe finale — 18/11 08 h 57
+21 exercices, 217 contrôles justes. 2661 Q6 : 10 000 ÷ 0,102 4 donnait 97 656 et non 97 600 → calcul exact (97 619, réponse 98 000 inchangée) ; 2661 Q4 : méthode et étape ajoutées. 2 égalités fausses d'erreurs fréquentes réécrites en mots (2644, 2660) + 1 dans la fiche (1 m³ = 100 L). Schémas : 33 relus, tous justes.

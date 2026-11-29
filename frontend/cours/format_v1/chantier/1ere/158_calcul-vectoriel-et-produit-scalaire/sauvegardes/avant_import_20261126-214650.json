@@ -1,0 +1,491 @@
+{
+ "notion": 158,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\1ere\\158_calcul-vectoriel-et-produit-scalaire",
+ "date": "2026-11-26T21:46:49",
+ "cours": [
+  {
+   "id": 158,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Calculer un produit scalaire de quatre façons : normes et angle, projection orthogonale, normes seules, coordonnées.\n- Utiliser la symétrie et la bilinéarité pour développer et transformer des expressions.\n- Démontrer une orthogonalité, calculer un angle ou une longueur.\n- Démontrer et utiliser la formule d’Al-Kashi et la formule de la médiane.\n- Déterminer l’ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$.\n:::\n\n::: prerequis\n- Vecteurs : relation de Chasles, coordonnées, norme $\\|\\vec{u}\\|$, colinéarité.\n- Cosinus d’un angle dans un triangle rectangle et valeurs remarquables.\n- Théorème de Pythagore.\n:::\n\n## I. Définition du produit scalaire\n\n### 1. Avec les normes et un angle\n\n::: definition Produit scalaire\nSoient $\\vec{u}$ et $\\vec{v}$ deux vecteurs non nuls du plan. Leur **produit scalaire** est le **nombre réel**\n\n$$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos(\\vec{u}, \\vec{v})$$\n\noù $(\\vec{u}, \\vec{v})$ désigne l’angle formé par les deux vecteurs. Si $\\vec{u} = \\vec{0}$ ou $\\vec{v} = \\vec{0}$, on pose $\\vec{u} \\cdot \\vec{v} = 0$.\n:::\n\nPour trois points $A$, $B$, $C$ distincts, on obtient : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}$.\n\n::: propriete Signe du produit scalaire\nPour deux vecteurs non nuls, le signe de $\\vec{u} \\cdot \\vec{v}$ est celui du cosinus :\n- angle aigu : $\\vec{u} \\cdot \\vec{v} \\gt 0$ ;\n- angle droit : $\\vec{u} \\cdot \\vec{v} = 0$ ;\n- angle obtus : $\\vec{u} \\cdot \\vec{v} \\lt 0$.\n:::\n\n[IMAGE_5]\n\n::: exemple Triangle équilatéral\n$ABC$ est un triangle équilatéral de côté $4$, donc $\\widehat{BAC} = 60°$ :\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 4 \\times 4 \\times \\cos 60° = 16 \\times \\frac{1}{2} = 8$$\n:::\n\n### 2. Carré scalaire et orthogonalité\n\n::: definition Carré scalaire\nLe produit scalaire d’un vecteur par lui-même est son **carré scalaire** : l’angle est nul et $\\cos 0 = 1$, donc\n\n$$\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2 \\qquad \\overrightarrow{AB} \\cdot \\overrightarrow{AB} = AB^2$$\n:::\n\n::: theoreme Caractérisation de l’orthogonalité\nDeux vecteurs $\\vec{u}$ et $\\vec{v}$ sont **orthogonaux** si et seulement si $\\vec{u} \\cdot \\vec{v} = 0$.\n:::\n\n::: remarque\nPar convention, le vecteur nul est orthogonal à tout vecteur. Pour des vecteurs non nuls, $\\vec{u} \\cdot \\vec{v} = 0$ équivaut à $\\cos(\\vec{u}, \\vec{v}) = 0$, c’est-à-dire à un angle droit.\n:::\n\n## II. Produit scalaire et projection orthogonale\n\n::: propriete Formule du projeté\nSoient $A$, $B$, $C$ trois points avec $A \\neq B$, et $H$ le projeté orthogonal de $C$ sur la droite $(AB)$.\n- Si $\\overrightarrow{AB}$ et $\\overrightarrow{AH}$ sont de même sens : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$.\n- S’ils sont de sens contraires : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$.\n\nAutrement dit, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\overrightarrow{AB} \\cdot \\overrightarrow{AH}$ : on peut remplacer $C$ par son projeté $H$.\n:::\n\n[IMAGE_1]\n\n::: demonstration\nOn suppose $C$ hors de la droite $(AB)$ (sinon $H = C$ et il n’y a rien à démontrer). Le triangle $AHC$ est rectangle en $H$.\n- Si l’angle $\\widehat{BAC}$ est aigu, $H$ est du côté de $B$ et $\\cos\\widehat{BAC} = \\frac{AH}{AC}$, donc :\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\frac{AH}{AC} = AB \\times AH$$\n\n- Si l’angle $\\widehat{BAC}$ est obtus, $H$ est de l’autre côté de $A$ ; l’angle $\\widehat{HAC}$ est le supplémentaire de $\\widehat{BAC}$, donc $\\cos\\widehat{BAC} = -\\cos\\widehat{HAC} = -\\frac{AH}{AC}$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH$.\n- Si l’angle est droit, $H = A$ et les deux membres sont nuls.\n:::\n\n::: methode Calculer par projection\n1. Repérer le projeté orthogonal $H$ de l’extrémité $C$ sur la droite qui porte l’autre vecteur.\n2. Calculer la longueur $AH$.\n3. Multiplier : $+AB \\times AH$ si $H$ est du côté de $B$, $-AB \\times AH$ sinon.\n:::\n\n::: exemple Dans un carré\n$ABCD$ est un carré de côté $3$. Le projeté orthogonal de $C$ sur $(AB)$ est $B$, donc\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AB = 3 \\times 3 = 9$$\n\nLe projeté de $D$ sur $(AB)$ est $A$ lui-même : $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$, les côtés $[AB]$ et $[AD]$ sont perpendiculaires.\n:::\n\n## III. Règles de calcul\n\n::: propriete Symétrie et bilinéarité\nPour tous vecteurs $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ et tout réel $k$ :\n- symétrie : $\\vec{u} \\cdot \\vec{v} = \\vec{v} \\cdot \\vec{u}$ ;\n- distributivité : $\\vec{u} \\cdot (\\vec{v} + \\vec{w}) = \\vec{u} \\cdot \\vec{v} + \\vec{u} \\cdot \\vec{w}$ ;\n- homogénéité : $(k\\vec{u}) \\cdot \\vec{v} = \\vec{u} \\cdot (k\\vec{v}) = k\\,(\\vec{u} \\cdot \\vec{v})$.\n:::\n\n::: propriete Identités remarquables\n$$\n\\begin{aligned}\n\\|\\vec{u} + \\vec{v}\\|^2 &= \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 \\\\\n\\|\\vec{u} - \\vec{v}\\|^2 &= \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 \\\\\n(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) &= \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\n\\end{aligned}\n$$\n:::\n\n::: demonstration\nPar bilinéarité et symétrie :\n\n$$\n\\begin{aligned}\n\\|\\vec{u} + \\vec{v}\\|^2 &= (\\vec{u} + \\vec{v}) \\cdot (\\vec{u} + \\vec{v}) \\\\\n&= \\vec{u} \\cdot \\vec{u} + \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} + \\vec{v} \\cdot \\vec{v} \\\\\n&= \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2\n\\end{aligned}\n$$\n\nLes deux autres identités se démontrent de la même façon.\n:::\n\n::: propriete Produit scalaire à l’aide des normes (polarisation)\n$$\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(\\|\\vec{u} + \\vec{v}\\|^2 - \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\\right)$$\n\n$$\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2 - \\|\\vec{u} - \\vec{v}\\|^2\\right)$$\n\nDans un triangle $ABC$, comme $\\overrightarrow{AC} - \\overrightarrow{AB} = \\overrightarrow{BC}$ :\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\frac{1}{2}\\left(AB^2 + AC^2 - BC^2\\right)$$\n:::\n\n::: exemple\nSi $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\|\\vec{u} + \\vec{v}\\| = 6$, alors\n\n$$\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(36 - 9 - 16\\right) = \\frac{11}{2}$$\n:::\n\n::: attention Erreurs fréquentes\n- Le produit scalaire est un **nombre**, pas un vecteur : écrire $\\vec{u} \\cdot \\vec{v} = \\vec{w}$ n’a pas de sens.\n- On ne « simplifie » pas : $\\vec{u} \\cdot \\vec{v} = \\vec{u} \\cdot \\vec{w}$ n’entraîne pas $\\vec{v} = \\vec{w}$.\n- Ne pas oublier le double produit : $\\|\\vec{u} + \\vec{v}\\|^2 \\neq \\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2$ en général (égalité seulement si $\\vec{u} \\perp \\vec{v}$).\n:::\n\n## IV. Dans un repère orthonormé\n\n::: propriete Expression analytique\nDans un repère **orthonormé**, si $\\vec{u}\\,(x\\,;y)$ et $\\vec{v}\\,(x'\\,;y')$, alors\n\n$$\\vec{u} \\cdot \\vec{v} = xx' + yy' \\qquad \\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$$\n\nEn particulier, $\\vec{u}$ et $\\vec{v}$ sont orthogonaux si et seulement si $xx' + yy' = 0$.\n:::\n\n::: demonstration\nAvec $\\|\\vec{u}\\|^2 = x^2 + y^2$ (Pythagore, repère orthonormé) et la polarisation :\n\n$$\n\\begin{aligned}\n\\vec{u} \\cdot \\vec{v} &= \\frac{1}{2}\\left(\\|\\vec{u} + \\vec{v}\\|^2 - \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\\right) \\\\\n&= \\frac{1}{2}\\left((x + x')^2 + (y + y')^2 - x^2 - y^2 - x'^2 - y'^2\\right) \\\\\n&= \\frac{1}{2}\\left(2xx' + 2yy'\\right) \\\\\n&= xx' + yy'\n\\end{aligned}\n$$\n:::\n\n::: exemple Orthogonalité\n$\\vec{u}\\,(2\\,;-1)$ et $\\vec{v}\\,(3\\,;6)$ : $\\vec{u} \\cdot \\vec{v} = 2 \\times 3 + (-1) \\times 6 = 0$. Les vecteurs sont orthogonaux.\n:::\n\n[IMAGE_6]\n\n::: methode Calculer un angle\n1. Calculer $\\vec{u} \\cdot \\vec{v}$ avec les coordonnées, puis $\\|\\vec{u}\\|$ et $\\|\\vec{v}\\|$.\n2. Isoler le cosinus : $\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$.\n3. Conclure avec une valeur remarquable ou la touche $\\cos^{-1}$ (Arccos) de la calculatrice.\n:::\n\n::: exemple Un angle de $45°$\n$\\vec{u}\\,(1\\,;2)$ et $\\vec{v}\\,(3\\,;1)$ : $\\vec{u} \\cdot \\vec{v} = 3 + 2 = 5$, $\\|\\vec{u}\\| = \\sqrt{5}$ et $\\|\\vec{v}\\| = \\sqrt{10}$.\n\n$$\\cos(\\vec{u}, \\vec{v}) = \\frac{5}{\\sqrt{5} \\times \\sqrt{10}} = \\frac{5}{5\\sqrt{2}} = \\frac{\\sqrt{2}}{2}$$\n\nL’angle entre $\\vec{u}$ et $\\vec{v}$ mesure $45°$.\n:::\n\n::: attention\nLa formule $xx' + yy'$ n’est valable que dans un repère **orthonormé**.\n:::\n\n::: remarque Choisir la méthode\n- Coordonnées connues : $xx' + yy'$.\n- Deux longueurs et l’angle connus : formule avec le cosinus.\n- Figure avec des angles droits (carré, rectangle, hauteur) : projection orthogonale.\n- Trois longueurs connues : $\\frac{1}{2}\\left(AB^2 + AC^2 - BC^2\\right)$.\n- Figure décomposable (Chasles) : bilinéarité.\n:::\n\n## V. Applications au triangle et au cercle\n\n### 1. Formule d’Al-Kashi\n\n::: theoreme Formule d’Al-Kashi\nDans un triangle $ABC$, on note $a = BC$, $b = AC$ et $c = AB$. Alors\n\n$$a^2 = b^2 + c^2 - 2bc\\cos\\widehat{A}$$\n:::\n\n[IMAGE_2]\n\n::: demonstration\nD’après la relation de Chasles, $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB}$. Donc\n\n$$\n\\begin{aligned}\nBC^2 &= \\|\\overrightarrow{AC} - \\overrightarrow{AB}\\|^2 \\\\\n&= AC^2 - 2\\,\\overrightarrow{AB} \\cdot \\overrightarrow{AC} + AB^2 \\\\\n&= b^2 + c^2 - 2bc\\cos\\widehat{A}\n\\end{aligned}\n$$\n:::\n\n::: exemple Calculer une longueur\n$b = 5$, $c = 8$ et $\\widehat{A} = 60°$ :\n\n$$a^2 = 25 + 64 - 2 \\times 5 \\times 8 \\times \\frac{1}{2} = 49$$\n\ndonc $a = 7$.\n:::\n\n::: exemple Calculer un angle\nUn triangle a pour côtés $7$, $8$ et $13$. L’angle $\\alpha$ opposé au côté $13$ vérifie $169 = 49 + 64 - 2 \\times 7 \\times 8 \\cos\\alpha$, d’où\n\n$$\\cos\\alpha = \\frac{49 + 64 - 169}{112} = -\\frac{1}{2}$$\n\ndonc $\\alpha = 120°$.\n:::\n\n::: remarque\nSi $\\widehat{A} = 90°$, alors $\\cos\\widehat{A} = 0$ et l’on retrouve le théorème de Pythagore : $a^2 = b^2 + c^2$.\n:::\n\n### 2. Formule de la médiane\n\n::: propriete Formule de la médiane\nSoient $A$ et $B$ deux points, $I$ le milieu de $[AB]$. Pour tout point $M$ du plan :\n\n$$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$$\n\n$$MA^2 + MB^2 = 2MI^2 + \\frac{AB^2}{2}$$\n:::\n\n[IMAGE_4]\n\n::: demonstration\nComme $I$ est le milieu de $[AB]$, $\\overrightarrow{IB} = -\\overrightarrow{IA}$ et $IA = \\frac{AB}{2}$. Avec Chasles, $\\overrightarrow{MA} = \\overrightarrow{MI} + \\overrightarrow{IA}$ et $\\overrightarrow{MB} = \\overrightarrow{MI} - \\overrightarrow{IA}$.\n\n$$\n\\begin{aligned}\n\\overrightarrow{MA} \\cdot \\overrightarrow{MB} &= (\\overrightarrow{MI} + \\overrightarrow{IA}) \\cdot (\\overrightarrow{MI} - \\overrightarrow{IA}) \\\\\n&= MI^2 - IA^2 \\\\\n&= MI^2 - \\frac{AB^2}{4}\n\\end{aligned}\n$$\n\nDe même, les doubles produits s’annulant :\n\n$$\n\\begin{aligned}\nMA^2 + MB^2 &= \\|\\overrightarrow{MI} + \\overrightarrow{IA}\\|^2 + \\|\\overrightarrow{MI} - \\overrightarrow{IA}\\|^2 \\\\\n&= 2MI^2 + 2IA^2 \\\\\n&= 2MI^2 + \\frac{AB^2}{2}\n\\end{aligned}\n$$\n:::\n\n::: exemple Longueur d’une médiane\nDans un triangle $MAB$ avec $MA = 5$, $MB = 7$ et $AB = 6$, la médiane $[MI]$ vérifie $25 + 49 = 2MI^2 + 18$, donc $MI^2 = 28$ et $MI = 2\\sqrt{7}$.\n:::\n\n### 3. Ensembles de points\n\n::: theoreme Cercle de diamètre $[AB]$\nSoient $A$ et $B$ deux points distincts. L’ensemble des points $M$ du plan tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0$ est le **cercle de diamètre $[AB]$**.\n:::\n\n[IMAGE_3]\n\n::: demonstration\nSoit $I$ le milieu de $[AB]$. D’après la formule de la médiane, $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - IA^2$. Donc\n\n$$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0 \\iff MI^2 = IA^2 \\iff MI = IA$$\n\ncar les longueurs sont positives. C’est exactement le cercle de centre $I$ et de rayon $IA = \\frac{AB}{2}$, c’est-à-dire le cercle de diamètre $[AB]$ ($A$ et $B$ compris).\n:::\n\n::: methode Ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = k$\n1. Introduire le milieu $I$ de $[AB]$ : l’égalité devient $MI^2 = k + \\frac{AB^2}{4}$.\n2. Conclure selon le signe du membre de droite $r^2 = k + \\frac{AB^2}{4}$ :\n   - s’il est strictement positif : cercle de centre $I$ et de rayon $\\sqrt{k + \\frac{AB^2}{4}}$ ;\n   - s’il est nul : le seul point $I$ ;\n   - s’il est strictement négatif : ensemble vide.\n:::\n\n::: exemple\n$AB = 6$ et $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 7$ : $MI^2 = 7 + 9 = 16$, donc $M$ décrit le cercle de centre $I$ et de rayon $4$.\n:::\n\n::: retenir\n- $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos(\\vec{u}, \\vec{v}) = xx' + yy'$ (repère orthonormé).\n- Projection : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\overrightarrow{AB} \\cdot \\overrightarrow{AH}$, soit $\\pm AB \\times AH$.\n- Normes : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\frac{1}{2}\\left(AB^2 + AC^2 - BC^2\\right)$.\n- $\\vec{u} \\cdot \\vec{v} = 0 \\iff \\vec{u}$ et $\\vec{v}$ orthogonaux.\n- Al-Kashi : $a^2 = b^2 + c^2 - 2bc\\cos\\widehat{A}$.\n- Médiane : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$ et $MA^2 + MB^2 = 2MI^2 + \\frac{AB^2}{2}$.\n- $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0 \\iff M$ appartient au cercle de diamètre $[AB]$.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 82,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nL’essentiel du produit scalaire dans le plan : quatre façons de le calculer, l’orthogonalité, Al-Kashi, la médiane et le cercle de diamètre $[AB]$.\n:::\n\n## I. Calculer un produit scalaire\n\n::: formule\n$$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos(\\vec{u}, \\vec{v})$$\n:::\n\n| Données | Formule |\n|---|---|\n| Normes et angle | $\\lVert\\vec{u}\\rVert \\times \\lVert\\vec{v}\\rVert \\times \\cos(\\vec{u}, \\vec{v})$ |\n| Projeté $H$ de $C$ sur $(AB)$ | $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\pm AB \\times AH$ |\n| Trois longueurs | $\\frac{1}{2}\\left(AB^2 + AC^2 - BC^2\\right)$ |\n| Coordonnées (repère orthonormé) | $xx' + yy'$ |\n\n[IMAGE_1]\n\n- Signe « $+$ » si $H$ est du côté de $B$ (angle aigu), « $-$ » sinon (angle obtus).\n- $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ et $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.\n\n## II. Règles de calcul et orthogonalité\n\n- Symétrie et bilinéarité : on développe comme avec des nombres.\n- $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$\n- $\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$\n- $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2$\n\n::: theoreme Orthogonalité\n$\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0 \\iff xx' + yy' = 0$\n:::\n\n::: methode Calculer un angle\n$$\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$$\n\npuis valeur remarquable ou touche $\\cos^{-1}$ de la calculatrice.\n:::\n\n## III. Triangle et cercle\n\n[IMAGE_2]\n\n::: theoreme Al-Kashi\n$$a^2 = b^2 + c^2 - 2bc\\cos\\widehat{A}$$\n:::\n\n::: propriete Médiane ($I$ milieu de $[AB]$)\n$$\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$$\n\n$$MA^2 + MB^2 = 2MI^2 + \\frac{AB^2}{2}$$\n:::\n\n- $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0 \\iff M$ est sur le cercle de diamètre $[AB]$.\n\n[IMAGE_3]\n\n- $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = k \\iff MI^2 = k + \\frac{AB^2}{4}$ : cercle de centre $I$, point $I$ ou ensemble vide.\n\n## IV. Les pièges à éviter\n\n::: attention Les erreurs classiques\n1. Écrire un produit scalaire comme un vecteur : c’est un **nombre**.\n2. Oublier le signe moins quand le projeté est de l’autre côté de $A$ (angle obtus).\n3. Utiliser $xx' + yy'$ dans un repère qui n’est pas orthonormé.\n4. Oublier le facteur $2$ du double produit dans $\\|\\vec{u} + \\vec{v}\\|^2$ ou dans Al-Kashi.\n5. Donner un angle arrondi sans indiquer la précision demandée.\n:::\n\n::: conseil Réflexe\nPour prouver un angle droit, je calcule un produit scalaire et je montre qu’il est nul.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 1393,
+   "question": "<!-- optitab:1 -->\nDans un repère orthonormé, on considère les vecteurs\n\n$$\\vec{u}\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\qquad \\vec{v}\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix} \\qquad \\vec{w}\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$$\n\n1. Calculer le produit scalaire $\\vec{u} \\cdot \\vec{v}$.\n2. Calculer la norme $\\|\\vec{u}\\|$.\n3. Calculer $\\vec{u} \\cdot \\vec{u}$ et comparer avec $\\|\\vec{u}\\|^2$.\n4. Calculer $(2\\vec{u}) \\cdot \\vec{v}$ et comparer avec $2\\,(\\vec{u} \\cdot \\vec{v})$.\n5. Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont-ils orthogonaux ?\n6. Calculer $(\\vec{u} + \\vec{v}) \\cdot \\vec{w}$, puis $\\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w}$. Que constate-t-on ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Calculer $\\vec{u} \\cdot \\vec{v}$\n\n::: methode\nDans un repère orthonormé, si $\\vec{u}\\,(x\\,;y)$ et $\\vec{v}\\,(x'\\,;y')$, alors $\\vec{u} \\cdot \\vec{v} = xx' + yy'$.\n:::\n\n::: etape Appliquer la formule\nOn multiplie les abscisses entre elles, les ordonnées entre elles, puis on additionne :\n\n$$\n\\begin{aligned}\n\\vec{u} \\cdot \\vec{v} &= 3 \\times 2 + 4 \\times (-1) \\\\\n&= 6 - 4 \\\\\n&= 2\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = 2$\n:::\n\n::: attention Erreur fréquente\nMultiplier « en croix » : on multiplie les abscisses entre elles et les ordonnées entre elles, $xx' + yy'$, et non $xy' + yx'$.\n:::\n\n## Question 2 : Calculer $\\|\\vec{u}\\|$\n\n::: methode\nDans un repère orthonormé, $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}$.\n:::\n\n::: etape Appliquer la formule\n$$\n\\begin{aligned}\n\\|\\vec{u}\\| &= \\sqrt{3^2 + 4^2} \\\\\n&= \\sqrt{25} \\\\\n&= 5\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$\\|\\vec{u}\\| = 5$\n:::\n\n## Question 3 : Comparer $\\vec{u} \\cdot \\vec{u}$ et $\\|\\vec{u}\\|^2$\n\n::: methode\nOn calcule les deux nombres séparément, puis on les compare.\n:::\n\n::: etape Calculer $\\vec{u} \\cdot \\vec{u}$\n$$\\vec{u} \\cdot \\vec{u} = 3 \\times 3 + 4 \\times 4 = 9 + 16 = 25$$\n:::\n\n::: etape Calculer $\\|\\vec{u}\\|^2$\nD’après la question 2, $\\|\\vec{u}\\| = 5$, donc $\\|\\vec{u}\\|^2 = 25$.\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{u} = 25 = \\|\\vec{u}\\|^2$\n:::\n\n::: retenir\nPour tout vecteur, $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ : c’est le **carré scalaire**.\n:::\n\n## Question 4 : Comparer $(2\\vec{u}) \\cdot \\vec{v}$ et $2\\,(\\vec{u} \\cdot \\vec{v})$\n\n::: methode\nOn calcule d’abord les coordonnées de $2\\vec{u}$, puis le produit scalaire.\n:::\n\n::: etape Calculer $(2\\vec{u}) \\cdot \\vec{v}$\n$2\\vec{u}$ a pour coordonnées $(6\\,;8)$, donc\n\n$$(2\\vec{u}) \\cdot \\vec{v} = 6 \\times 2 + 8 \\times (-1) = 12 - 8 = 4$$\n:::\n\n::: etape Calculer $2\\,(\\vec{u} \\cdot \\vec{v})$\nD’après la question 1, $2\\,(\\vec{u} \\cdot \\vec{v}) = 2 \\times 2 = 4$.\n:::\n\n::: resultat\n$(2\\vec{u}) \\cdot \\vec{v} = 2\\,(\\vec{u} \\cdot \\vec{v}) = 4$\n:::\n\n::: retenir\nUn coefficient « sort » du produit scalaire : $(k\\vec{u}) \\cdot \\vec{v} = k\\,(\\vec{u} \\cdot \\vec{v})$.\n:::\n\n## Question 5 : Orthogonalité de $\\vec{u}$ et $\\vec{v}$\n\n::: methode\nDeux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul.\n:::\n\n::: etape Conclure\nD’après la question 1, $\\vec{u} \\cdot \\vec{v} = 2$. Ce nombre n’est pas nul.\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} \\neq 0$ : les vecteurs $\\vec{u}$ et $\\vec{v}$ ne sont pas orthogonaux.\n:::\n\n## Question 6 : Distributivité\n\n::: methode\nOn calcule les deux expressions séparément avec les coordonnées.\n:::\n\n::: etape Calculer $(\\vec{u} + \\vec{v}) \\cdot \\vec{w}$\n$\\vec{u} + \\vec{v}$ a pour coordonnées $(3 + 2\\,;4 - 1) = (5\\,;3)$, donc\n\n$$(\\vec{u} + \\vec{v}) \\cdot \\vec{w} = 5 \\times (-2) + 3 \\times 5 = -10 + 15 = 5$$\n:::\n\n::: etape Calculer $\\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w}$\n$$\n\\begin{aligned}\n\\vec{u} \\cdot \\vec{w} &= 3 \\times (-2) + 4 \\times 5 = 14 \\\\\n\\vec{v} \\cdot \\vec{w} &= 2 \\times (-2) + (-1) \\times 5 = -9\n\\end{aligned}\n$$\n\nDonc $\\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w} = 14 - 9 = 5$.\n:::\n\n::: resultat\n$(\\vec{u} + \\vec{v}) \\cdot \\vec{w} = \\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w} = 5$ : le produit scalaire est **distributif** par rapport à l’addition.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\vec{u} \\cdot \\vec{v} = 2$\n2. $\\|\\vec{u}\\| = 5$\n3. $\\vec{u} \\cdot \\vec{u} = 25 = \\|\\vec{u}\\|^2$\n4. $(2\\vec{u}) \\cdot \\vec{v} = 2\\,(\\vec{u} \\cdot \\vec{v}) = 4$\n5. Non : $\\vec{u} \\cdot \\vec{v} = 2 \\neq 0$.\n6. Les deux valeurs sont égales à $5$ : $(\\vec{u} + \\vec{v}) \\cdot \\vec{w} = \\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w}$.",
+   "titre": "Découverte - Produit Scalaire - Exercices Fondamentaux",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDans un repère orthonormé, on considère les vecteurs\n\n$$\\vec{u}\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\qquad \\vec{v}\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix} \\qquad \\vec{w}\\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix}$$\n\n1. Calculer le produit scalaire $\\vec{u} \\cdot \\vec{v}$.\n2. Calculer la norme $\\|\\vec{u}\\|$.\n3. Calculer $\\vec{u} \\cdot \\vec{u}$ et comparer avec $\\|\\vec{u}\\|^2$.\n4. Calculer $(2\\vec{u}) \\cdot \\vec{v}$ et comparer avec $2\\,(\\vec{u} \\cdot \\vec{v})$.\n5. Les vecteurs $\\vec{u}$ et $\\vec{v}$ sont-ils orthogonaux ?\n6. Calculer $(\\vec{u} + \\vec{v}) \\cdot \\vec{w}$, puis $\\vec{u} \\cdot \\vec{w} + \\vec{v} \\cdot \\vec{w}$. Que constate-t-on ?"
+  },
+  {
+   "id": 1394,
+   "question": "<!-- optitab:1 -->\nLe plan est muni d’un repère orthonormé.\n\n1. Les vecteurs $\\vec{u}\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$ sont-ils orthogonaux ?\n2. Déterminer le réel $m$ pour que $\\vec{u}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} m \\\\ -4 \\end{pmatrix}$ soient orthogonaux.\n3. Donner un vecteur non nul orthogonal à $\\vec{u}\\begin{pmatrix} 5 \\\\ 2 \\end{pmatrix}$.\n4. Les vecteurs $\\vec{u}\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$ sont-ils orthogonaux ?\n5. Déterminer le réel $k$ pour que $\\vec{u}\\begin{pmatrix} k \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$ soient orthogonaux.\n6. Déterminer les réels $m$ pour lesquels $\\vec{u}\\begin{pmatrix} m \\\\ 2 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} m \\\\ -8 \\end{pmatrix}$ sont orthogonaux.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\vec{u}\\,(3\\,;4)$ et $\\vec{v}\\,(-4\\,;3)$\n\n::: methode\n$\\vec{u}$ et $\\vec{v}$ sont orthogonaux si et seulement si $xx' + yy' = 0$.\n:::\n\n::: etape Calculer le produit scalaire\n$$\\vec{u} \\cdot \\vec{v} = 3 \\times (-4) + 4 \\times 3 = -12 + 12 = 0$$\n\n[IMAGE_1]\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = 0$ : les vecteurs sont orthogonaux.\n:::\n\n## Question 2 : Trouver $m$\n\n::: methode\nOn écrit la condition $\\vec{u} \\cdot \\vec{v} = 0$ : c’est une équation d’inconnue $m$.\n:::\n\n::: etape Écrire la condition\n$$\\vec{u} \\cdot \\vec{v} = 2 \\times m + 3 \\times (-4) = 2m - 12$$\n:::\n\n::: etape Résoudre l’équation\n$$2m - 12 = 0 \\iff 2m = 12 \\iff m = 6$$\n:::\n\n::: point Vérification\nAvec $m = 6$ : $2 \\times 6 + 3 \\times (-4) = 12 - 12 = 0$.\n:::\n\n::: resultat\n$m = 6$\n:::\n\n## Question 3 : Un vecteur orthogonal à $\\vec{u}\\,(5\\,;2)$\n\n::: methode\nOn cherche $\\vec{v}\\,(x\\,;y)$ non nul tel que $5x + 2y = 0$ : on choisit une valeur de $x$ et on en déduit $y$.\n:::\n\n::: etape Choisir une solution\nAvec $x = 2$ : $5 \\times 2 + 2y = 0 \\iff 2y = -10 \\iff y = -5$.\n:::\n\n::: point Vérification\n$\\vec{u} \\cdot \\vec{v} = 5 \\times 2 + 2 \\times (-5) = 10 - 10 = 0$.\n:::\n\n::: resultat\n$\\vec{v}\\,(2\\,;-5)$ convient (ainsi que tous les vecteurs colinéaires à $\\vec{v}$, par exemple $(-2\\,;5)$).\n:::\n\n::: retenir\nLe vecteur $(-b\\,;a)$ est toujours orthogonal à $(a\\,;b)$, car $a \\times (-b) + b \\times a = 0$.\n:::\n\n## Question 4 : $\\vec{u}\\,(1\\,;2)$ et $\\vec{v}\\,(4\\,;-1)$\n\n::: methode\nOn calcule le produit scalaire et on regarde s’il est nul.\n:::\n\n::: etape Calculer le produit scalaire\n$$\\vec{u} \\cdot \\vec{v} = 1 \\times 4 + 2 \\times (-1) = 4 - 2 = 2$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = 2 \\neq 0$ : les vecteurs ne sont pas orthogonaux.\n:::\n\n## Question 5 : Trouver $k$\n\n::: methode\nMême démarche qu’à la question 2.\n:::\n\n::: etape Écrire et résoudre la condition\n$$\\vec{u} \\cdot \\vec{v} = 2k + 3 \\times (-1) = 2k - 3$$\n\n$$2k - 3 = 0 \\iff k = \\frac{3}{2}$$\n:::\n\n::: point Vérification\n$\\frac{3}{2} \\times 2 + 3 \\times (-1) = 3 - 3 = 0$.\n:::\n\n::: resultat\n$k = \\frac{3}{2}$\n:::\n\n## Question 6 : Une équation du second degré\n\n::: methode\nLa condition $\\vec{u} \\cdot \\vec{v} = 0$ donne cette fois une équation de degré $2$.\n:::\n\n::: etape Écrire la condition\n$$\\vec{u} \\cdot \\vec{v} = m \\times m + 2 \\times (-8) = m^2 - 16$$\n:::\n\n::: etape Résoudre\n$$m^2 - 16 = 0 \\iff m^2 = 16 \\iff m = 4 \\text{ ou } m = -4$$\n:::\n\n::: resultat\nLes vecteurs sont orthogonaux pour $m = 4$ et pour $m = -4$.\n:::\n\n::: attention\nNe pas oublier la solution négative : $m^2 = 16$ a **deux** solutions.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Oui : $\\vec{u} \\cdot \\vec{v} = 0$.\n2. $m = 6$\n3. Par exemple $\\vec{v}\\,(2\\,;-5)$ (ou tout vecteur colinéaire non nul).\n4. Non : $\\vec{u} \\cdot \\vec{v} = 2 \\neq 0$.\n5. $k = \\frac{3}{2}$\n6. $m = 4$ ou $m = -4$.",
+   "titre": "Découverte - Produit Scalaire - Orthogonalité",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLe plan est muni d’un repère orthonormé.\n\n1. Les vecteurs $\\vec{u}\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} -4 \\\\ 3 \\end{pmatrix}$ sont-ils orthogonaux ?\n2. Déterminer le réel $m$ pour que $\\vec{u}\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} m \\\\ -4 \\end{pmatrix}$ soient orthogonaux.\n3. Donner un vecteur non nul orthogonal à $\\vec{u}\\begin{pmatrix} 5 \\\\ 2 \\end{pmatrix}$.\n4. Les vecteurs $\\vec{u}\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$ sont-ils orthogonaux ?\n5. Déterminer le réel $k$ pour que $\\vec{u}\\begin{pmatrix} k \\\\ 3 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$ soient orthogonaux.\n6. Déterminer les réels $m$ pour lesquels $\\vec{u}\\begin{pmatrix} m \\\\ 2 \\end{pmatrix}$ et $\\vec{v}\\begin{pmatrix} m \\\\ -8 \\end{pmatrix}$ sont orthogonaux."
+  },
+  {
+   "id": 1401,
+   "question": "<!-- optitab:1 -->\n**Partie A : produits scalaires dans un rectangle**\n\n$ABCD$ est un rectangle tel que $AB = 6$ et $AD = 4$ ; $I$ est le milieu de $[DC]$.\n\n[IMAGE_1]\n\n1. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.\n2. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, puis $\\overrightarrow{AD} \\cdot \\overrightarrow{AC}$.\n3. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{CD}$.\n4. En écrivant $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}$, calculer $\\overrightarrow{AC} \\cdot \\overrightarrow{AC}$. En déduire la longueur $AC$.\n5. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AI}$.\n\n**Partie B : une orthogonalité dans un carré**\n\n$ABCD$ est un carré de côté $4$ ; $I$ est le milieu de $[AB]$ et $J$ le milieu de $[BC]$. On veut démontrer que les droites $(DI)$ et $(AJ)$ sont perpendiculaires.\n\n[IMAGE_2]\n\n1. Calculer $\\overrightarrow{DA} \\cdot \\overrightarrow{AB}$, $\\overrightarrow{DA} \\cdot \\overrightarrow{BJ}$, $\\overrightarrow{AI} \\cdot \\overrightarrow{AB}$ et $\\overrightarrow{AI} \\cdot \\overrightarrow{BJ}$.\n2. En écrivant $\\overrightarrow{DI} = \\overrightarrow{DA} + \\overrightarrow{AI}$ et $\\overrightarrow{AJ} = \\overrightarrow{AB} + \\overrightarrow{BJ}$, calculer $\\overrightarrow{DI} \\cdot \\overrightarrow{AJ}$ et conclure.\n3. Retrouver ce résultat dans le repère orthonormé d’origine $A$ dont les axes sont dirigés par $(AB)$ et $(AD)$, l’unité étant $1$.",
+   "etapes": "<!-- optitab:1 -->\n## Partie A : produits scalaires dans un rectangle\n\n## Question A1 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$\n\n::: methode\nDans une figure à angles droits, on utilise la **projection orthogonale** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\overrightarrow{AB} \\cdot \\overrightarrow{AH}$, où $H$ est le projeté de $C$ sur $(AB)$.\n:::\n\n::: etape Projeter $C$ sur $(AB)$\n$ABCD$ est un rectangle, donc $(BC) \\perp (AB)$ : le projeté orthogonal de $C$ sur $(AB)$ est $B$.\n:::\n\n[IMAGE_5]\n\n::: etape Calculer\nIci $H = B$ : on remplace $\\overrightarrow{AC}$ par $\\overrightarrow{AB}$, donc\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AB = 6 \\times 6 = 36$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 36$\n:::\n\n## Question A2 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$ et $\\overrightarrow{AD} \\cdot \\overrightarrow{AC}$\n\n::: methode\nDeux vecteurs portés par des droites perpendiculaires ont un produit scalaire nul ; sinon, on projette orthogonalement.\n:::\n\n::: etape Vecteurs orthogonaux\n$(AB) \\perp (AD)$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$.\n:::\n\n::: etape Projeter $C$ sur $(AD)$\n$(DC) \\perp (AD)$ : le projeté de $C$ sur $(AD)$ est $D$, d’où\n\n$$\\overrightarrow{AD} \\cdot \\overrightarrow{AC} = AD \\times AD = 4 \\times 4 = 16$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$ et $\\overrightarrow{AD} \\cdot \\overrightarrow{AC} = 16$.\n:::\n\n## Question A3 : $\\overrightarrow{AB} \\cdot \\overrightarrow{CD}$\n\n::: methode\nDans un rectangle, $\\overrightarrow{CD} = -\\overrightarrow{AB}$ : les vecteurs sont de sens contraires.\n:::\n\n::: etape Calculer\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = \\overrightarrow{AB} \\cdot (-\\overrightarrow{AB}) = -AB^2 = -36$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = -36$\n:::\n\n::: attention\nUn produit scalaire peut être négatif : ici l’angle entre les vecteurs vaut $180°$ et $\\cos 180° = -1$.\n:::\n\n## Question A4 : Longueur $AC$\n\n::: methode\nOn développe par distributivité, puis on utilise les résultats précédents.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\n\\overrightarrow{AC} \\cdot \\overrightarrow{AC} &= (\\overrightarrow{AB} + \\overrightarrow{AD}) \\cdot \\overrightarrow{AC} \\\\\n&= \\overrightarrow{AB} \\cdot \\overrightarrow{AC} + \\overrightarrow{AD} \\cdot \\overrightarrow{AC} \\\\\n&= 36 + 16 \\\\\n&= 52\n\\end{aligned}\n$$\n:::\n\n::: etape En déduire $AC$\n$\\overrightarrow{AC} \\cdot \\overrightarrow{AC} = AC^2 = 52$, donc $AC = \\sqrt{52} = 2\\sqrt{13}$.\n:::\n\n::: resultat\n$AC = 2\\sqrt{13} \\approx 7{,}21$ (on retrouve le résultat de Pythagore : $6^2 + 4^2 = 52$).\n:::\n\n## Question A5 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AI}$\n\n::: methode\nOn projette $I$ sur $(AB)$.\n:::\n\n::: etape Projeter $I$ sur $(AB)$\nLe projeté orthogonal de $I$ sur $(AB)$ est le milieu $J$ de $[AB]$ (le rectangle est symétrique par rapport à la droite $(IJ)$). Donc $AJ = 3$, et $\\overrightarrow{AJ}$ a le même sens que $\\overrightarrow{AB}$.\n:::\n\n[IMAGE_3]\n\n::: etape Calculer\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AI} = AB \\times AJ = 6 \\times 3 = 18$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AI} = 18$\n:::\n\n## Partie B : une orthogonalité dans un carré\n\n## Question B1 : Quatre produits scalaires\n\n::: methode\nOn reconnaît des vecteurs orthogonaux ou colinéaires, avec leur sens.\n:::\n\n::: etape Vecteurs orthogonaux\n$\\overrightarrow{DA}$ est porté par $(AD)$, perpendiculaire à $(AB)$ : $\\overrightarrow{DA} \\cdot \\overrightarrow{AB} = 0$.\n\n$\\overrightarrow{AI}$ est porté par $(AB)$ et $\\overrightarrow{BJ}$ par $(BC)$, perpendiculaires : $\\overrightarrow{AI} \\cdot \\overrightarrow{BJ} = 0$.\n:::\n\n::: etape Vecteurs colinéaires de sens contraires\n$\\overrightarrow{DA}$ « descend » de $D$ vers $A$ et $\\overrightarrow{BJ}$ « monte » de $B$ vers $J$ ; ils sont colinéaires de sens contraires, de longueurs $4$ et $2$ :\n\n$$\\overrightarrow{DA} \\cdot \\overrightarrow{BJ} = -DA \\times BJ = -4 \\times 2 = -8$$\n:::\n\n::: etape Vecteurs colinéaires de même sens\n$$\\overrightarrow{AI} \\cdot \\overrightarrow{AB} = AI \\times AB = 2 \\times 4 = 8$$\n:::\n\n::: resultat\n$\\overrightarrow{DA} \\cdot \\overrightarrow{AB} = 0$, $\\overrightarrow{DA} \\cdot \\overrightarrow{BJ} = -8$, $\\overrightarrow{AI} \\cdot \\overrightarrow{AB} = 8$, $\\overrightarrow{AI} \\cdot \\overrightarrow{BJ} = 0$.\n:::\n\n## Question B2 : Calculer $\\overrightarrow{DI} \\cdot \\overrightarrow{AJ}$\n\n::: methode\nOn développe le produit par bilinéarité, comme $(a + b)(c + d)$.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\n\\overrightarrow{DI} \\cdot \\overrightarrow{AJ} &= (\\overrightarrow{DA} + \\overrightarrow{AI}) \\cdot (\\overrightarrow{AB} + \\overrightarrow{BJ}) \\\\\n&= \\overrightarrow{DA} \\cdot \\overrightarrow{AB} + \\overrightarrow{DA} \\cdot \\overrightarrow{BJ} + \\overrightarrow{AI} \\cdot \\overrightarrow{AB} + \\overrightarrow{AI} \\cdot \\overrightarrow{BJ} \\\\\n&= 0 - 8 + 8 + 0 \\\\\n&= 0\n\\end{aligned}\n$$\n:::\n\n[IMAGE_4]\n\n::: resultat\n$\\overrightarrow{DI} \\cdot \\overrightarrow{AJ} = 0$ : les droites $(DI)$ et $(AJ)$ sont perpendiculaires.\n:::\n\n## Question B3 : Vérification avec des coordonnées\n\n::: methode\nLe carré permet de choisir un repère orthonormé : on calcule les coordonnées, puis $xx' + yy'$.\n:::\n\n::: etape Coordonnées\n$A(0\\,;0)$, $B(4\\,;0)$, $C(4\\,;4)$, $D(0\\,;4)$, $I(2\\,;0)$ et $J(4\\,;2)$. Donc $\\overrightarrow{DI}\\,(2\\,;-4)$ et $\\overrightarrow{AJ}\\,(4\\,;2)$.\n:::\n\n::: etape Calculer\n$$\\overrightarrow{DI} \\cdot \\overrightarrow{AJ} = 2 \\times 4 + (-4) \\times 2 = 8 - 8 = 0$$\n:::\n\n::: resultat\nOn retrouve $\\overrightarrow{DI} \\cdot \\overrightarrow{AJ} = 0$ : $(DI) \\perp (AJ)$.\n:::\n\n::: retenir\nDeux méthodes pour démontrer une orthogonalité : **décomposer** les vecteurs avec Chasles sur des côtés connus, ou **choisir un repère orthonormé** adapté à la figure.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n**Partie A**\n1. $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 36$\n2. $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 0$ et $\\overrightarrow{AD} \\cdot \\overrightarrow{AC} = 16$.\n3. $\\overrightarrow{AB} \\cdot \\overrightarrow{CD} = -36$\n4. $AC^2 = 36 + 16 = 52$, donc $AC = 2\\sqrt{13}$.\n5. $\\overrightarrow{AB} \\cdot \\overrightarrow{AI} = 6 \\times 3 = 18$\n\n**Partie B**\n1. $0$ ; $-8$ ; $8$ ; $0$.\n2. $\\overrightarrow{DI} \\cdot \\overrightarrow{AJ} = 0 - 8 + 8 + 0 = 0$ : $(DI) \\perp (AJ)$.\n3. $\\overrightarrow{DI}\\,(2\\,;-4)$, $\\overrightarrow{AJ}\\,(4\\,;2)$ et $8 - 8 = 0$.",
+   "titre": "DS - Projection et orthogonalité dans un rectangle et un carré",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Partie A : produits scalaires dans un rectangle**\n\n$ABCD$ est un rectangle tel que $AB = 6$ et $AD = 4$ ; $I$ est le milieu de $[DC]$.\n\n[IMAGE_1]\n\n1. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.\n2. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$, puis $\\overrightarrow{AD} \\cdot \\overrightarrow{AC}$.\n3. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{CD}$.\n4. En écrivant $\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}$, calculer $\\overrightarrow{AC} \\cdot \\overrightarrow{AC}$. En déduire la longueur $AC$.\n5. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AI}$.\n\n**Partie B : une orthogonalité dans un carré**\n\n$ABCD$ est un carré de côté $4$ ; $I$ est le milieu de $[AB]$ et $J$ le milieu de $[BC]$. On veut démontrer que les droites $(DI)$ et $(AJ)$ sont perpendiculaires.\n\n[IMAGE_2]\n\n1. Calculer $\\overrightarrow{DA} \\cdot \\overrightarrow{AB}$, $\\overrightarrow{DA} \\cdot \\overrightarrow{BJ}$, $\\overrightarrow{AI} \\cdot \\overrightarrow{AB}$ et $\\overrightarrow{AI} \\cdot \\overrightarrow{BJ}$.\n2. En écrivant $\\overrightarrow{DI} = \\overrightarrow{DA} + \\overrightarrow{AI}$ et $\\overrightarrow{AJ} = \\overrightarrow{AB} + \\overrightarrow{BJ}$, calculer $\\overrightarrow{DI} \\cdot \\overrightarrow{AJ}$ et conclure.\n3. Retrouver ce résultat dans le repère orthonormé d’origine $A$ dont les axes sont dirigés par $(AB)$ et $(AD)$, l’unité étant $1$."
+  },
+  {
+   "id": 1395,
+   "question": "<!-- optitab:1 -->\nDans chaque cas, $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs du plan.\n\n1. $\\|\\vec{u}\\| = 5$, $\\|\\vec{v}\\| = 3$ et $(\\vec{u}, \\vec{v}) = \\frac{\\pi}{3}$. Calculer $\\vec{u} \\cdot \\vec{v}$.\n2. $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 6$, et $\\vec{u}$, $\\vec{v}$ sont colinéaires de sens contraires. Calculer $\\vec{u} \\cdot \\vec{v}$.\n3. $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\vec{u} \\cdot \\vec{v} = 6$. Déterminer l’angle $(\\vec{u}, \\vec{v})$.\n4. $\\vec{u}$ et $\\vec{v}$ sont orthogonaux, avec $\\|\\vec{u}\\| = 5$ et $\\|\\vec{v}\\| = 2$. Calculer $\\|\\vec{u} + \\vec{v}\\|$.\n5. $\\|\\vec{u}\\| = 6$, $\\|\\vec{v}\\| = 4$ et $(\\vec{u}, \\vec{v}) = \\frac{2\\pi}{3}$. Calculer $\\vec{u} \\cdot \\vec{v}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Angle $\\frac{\\pi}{3}$\n\n::: methode\n$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos(\\vec{u}, \\vec{v})$.\n:::\n\n::: etape Calculer\n$$\\vec{u} \\cdot \\vec{v} = 5 \\times 3 \\times \\cos\\frac{\\pi}{3} = 15 \\times \\frac{1}{2} = \\frac{15}{2}$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = \\frac{15}{2} = 7{,}5$\n:::\n\n## Question 2 : Sens contraires\n\n::: methode\nDeux vecteurs colinéaires de sens contraires forment un angle de $\\pi$ radians, et $\\cos\\pi = -1$.\n:::\n\n::: etape Calculer\n$$\\vec{u} \\cdot \\vec{v} = 4 \\times 6 \\times \\cos\\pi = 24 \\times (-1) = -24$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = -24$\n:::\n\n## Question 3 : Retrouver l’angle\n\n::: methode\nOn isole le cosinus : $\\cos(\\vec{u}, \\vec{v}) = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$.\n:::\n\n::: etape Calculer le cosinus\n$$\\cos(\\vec{u}, \\vec{v}) = \\frac{6}{3 \\times 4} = \\frac{1}{2}$$\n:::\n\n::: etape Reconnaître une valeur remarquable\nL’angle géométrique est compris entre $0$ et $\\pi$, et $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$.\n:::\n\n::: resultat\n$(\\vec{u}, \\vec{v}) = \\frac{\\pi}{3}$, soit $60°$.\n:::\n\n## Question 4 : Vecteurs orthogonaux\n\n::: methode\n$\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$, avec ici $\\vec{u} \\cdot \\vec{v} = 0$.\n:::\n\n::: etape Calculer\n$$\\|\\vec{u} + \\vec{v}\\|^2 = 25 + 2 \\times 0 + 4 = 29$$\n:::\n\n::: resultat\n$\\|\\vec{u} + \\vec{v}\\| = \\sqrt{29} \\approx 5{,}39$\n:::\n\n::: retenir\nPour des vecteurs orthogonaux, $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2$ : c’est le théorème de Pythagore.\n:::\n\n## Question 5 : Angle $\\frac{2\\pi}{3}$\n\n::: methode\n$\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos(\\vec{u}, \\vec{v})$, avec la valeur remarquable $\\cos\\frac{2\\pi}{3}$.\n:::\n\n::: etape Calculer\n$\\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$, donc\n\n$$\\vec{u} \\cdot \\vec{v} = 6 \\times 4 \\times \\left(-\\frac{1}{2}\\right) = -12$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = -12$\n:::\n\n::: attention\nUn angle obtus donne un produit scalaire **négatif** : ne pas oublier le signe du cosinus.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\vec{u} \\cdot \\vec{v} = \\frac{15}{2}$\n2. $\\vec{u} \\cdot \\vec{v} = -24$\n3. $(\\vec{u}, \\vec{v}) = \\frac{\\pi}{3}$ ($60°$).\n4. $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{29}$\n5. $\\vec{u} \\cdot \\vec{v} = -12$",
+   "titre": "Entraînement - Produit Scalaire - Calculs avec Normes et Angles",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans chaque cas, $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs du plan.\n\n1. $\\|\\vec{u}\\| = 5$, $\\|\\vec{v}\\| = 3$ et $(\\vec{u}, \\vec{v}) = \\frac{\\pi}{3}$. Calculer $\\vec{u} \\cdot \\vec{v}$.\n2. $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 6$, et $\\vec{u}$, $\\vec{v}$ sont colinéaires de sens contraires. Calculer $\\vec{u} \\cdot \\vec{v}$.\n3. $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\vec{u} \\cdot \\vec{v} = 6$. Déterminer l’angle $(\\vec{u}, \\vec{v})$.\n4. $\\vec{u}$ et $\\vec{v}$ sont orthogonaux, avec $\\|\\vec{u}\\| = 5$ et $\\|\\vec{v}\\| = 2$. Calculer $\\|\\vec{u} + \\vec{v}\\|$.\n5. $\\|\\vec{u}\\| = 6$, $\\|\\vec{v}\\| = 4$ et $(\\vec{u}, \\vec{v}) = \\frac{2\\pi}{3}$. Calculer $\\vec{u} \\cdot \\vec{v}$."
+  },
+  {
+   "id": 1398,
+   "question": "<!-- optitab:1 -->\nOn rappelle la formule d’Al-Kashi : dans un triangle $ABC$, $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos\\widehat{BAC}$. Les angles sont arrondis à $0{,}1°$ près.\n\n[IMAGE_2]\n\n1. $AB = 5$, $AC = 7$ et $\\widehat{BAC} = 60°$. Calculer $BC$.\n2. $AB = 6$, $BC = 8$ et $AC = 10$. Calculer l’angle $\\widehat{ABC}$.\n3. $AB = 4$, $AC = 5$ et $BC = 6$. Calculer l’angle $\\widehat{BAC}$.\n4. Que devient la formule lorsque $\\widehat{BAC} = 90°$ ?\n5. $AB = 4$, $AC = 6$ et $BC = 8$. Calculer $\\widehat{BAC}$. Le triangle a-t-il un angle obtus ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Calculer $BC$\n\n::: methode\nDeux côtés et l’angle compris entre eux sont connus : Al-Kashi donne directement le troisième côté.\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\nBC^2 &= 5^2 + 7^2 - 2 \\times 5 \\times 7 \\times \\cos 60° \\\\\n&= 25 + 49 - 70 \\times \\frac{1}{2} \\\\\n&= 39\n\\end{aligned}\n$$\n:::\n\n[IMAGE_3]\n\n::: resultat\n$BC = \\sqrt{39} \\approx 6{,}24$\n:::\n\n## Question 2 : Angle $\\widehat{ABC}$\n\n::: methode\nLes trois côtés sont connus : on écrit Al-Kashi **au sommet $B$** (le côté opposé à $B$ est $AC$), puis on isole le cosinus.\n:::\n\n::: etape Écrire la formule en $B$\n$$AC^2 = BA^2 + BC^2 - 2 \\times BA \\times BC \\times \\cos\\widehat{ABC}$$\n:::\n\n::: etape Isoler le cosinus\n$$\\cos\\widehat{ABC} = \\frac{BA^2 + BC^2 - AC^2}{2 \\times BA \\times BC} = \\frac{36 + 64 - 100}{96} = 0$$\n:::\n\n[IMAGE_4]\n\n::: resultat\n$\\widehat{ABC} = 90°$ : le triangle est rectangle en $B$.\n:::\n\n## Question 3 : Angle $\\widehat{BAC}$\n\n::: methode\nLes trois côtés sont connus : on isole $\\cos\\widehat{BAC}$ dans la formule d’Al-Kashi écrite au sommet $A$.\n:::\n\n::: etape Isoler le cosinus\n$$\\cos\\widehat{BAC} = \\frac{AB^2 + AC^2 - BC^2}{2 \\times AB \\times AC} = \\frac{16 + 25 - 36}{40} = \\frac{5}{40} = \\frac{1}{8}$$\n:::\n\n::: etape Calculatrice\n$\\cos^{-1}\\left(\\frac{1}{8}\\right) \\approx 82{,}8°$.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$\\widehat{BAC} \\approx 82{,}8°$\n:::\n\n## Question 4 : Cas d’un angle droit\n\n::: methode\nRemplacer $\\cos\\widehat{BAC}$ par $\\cos 90° = 0$ dans la formule.\n:::\n\n::: etape Remplacer\nSi $\\widehat{BAC} = 90°$, alors $\\cos\\widehat{BAC} = 0$ et le dernier terme disparaît :\n\n$$BC^2 = AB^2 + AC^2$$\n:::\n\n::: resultat\nOn retrouve le théorème de Pythagore : Al-Kashi le généralise à tous les triangles.\n:::\n\n## Question 5 : Un angle obtus ?\n\n::: methode\nLe plus grand angle est opposé au plus grand côté ; il est obtus si son cosinus est négatif.\n:::\n\n::: etape Calculer le cosinus\n$\\widehat{BAC}$ est opposé au plus grand côté $BC = 8$ :\n\n$$\\cos\\widehat{BAC} = \\frac{16 + 36 - 64}{2 \\times 4 \\times 6} = \\frac{-12}{48} = -\\frac{1}{4}$$\n:::\n\n[IMAGE_5]\n\n::: resultat\n$\\cos\\widehat{BAC} \\lt 0$, donc $\\widehat{BAC} \\approx 104{,}5°$ : le triangle a un angle obtus en $A$.\n:::\n\n::: attention\nAu moment d’isoler le cosinus, garder l’ordre : (somme des carrés des deux côtés **adjacents**) moins (carré du côté **opposé**).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $BC = \\sqrt{39} \\approx 6{,}24$\n2. $\\cos\\widehat{ABC} = 0$, donc $\\widehat{ABC} = 90°$.\n3. $\\cos\\widehat{BAC} = \\frac{1}{8}$, donc $\\widehat{BAC} \\approx 82{,}8°$.\n4. $BC^2 = AB^2 + AC^2$ : théorème de Pythagore.\n5. $\\cos\\widehat{BAC} = -\\frac{1}{4}$, $\\widehat{BAC} \\approx 104{,}5°$ : angle obtus.",
+   "titre": "Entraînement - Produit Scalaire - Formule d'Al-Kashi",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn rappelle la formule d’Al-Kashi : dans un triangle $ABC$, $BC^2 = AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos\\widehat{BAC}$. Les angles sont arrondis à $0{,}1°$ près.\n\n[IMAGE_2]\n\n1. $AB = 5$, $AC = 7$ et $\\widehat{BAC} = 60°$. Calculer $BC$.\n2. $AB = 6$, $BC = 8$ et $AC = 10$. Calculer l’angle $\\widehat{ABC}$.\n3. $AB = 4$, $AC = 5$ et $BC = 6$. Calculer l’angle $\\widehat{BAC}$.\n4. Que devient la formule lorsque $\\widehat{BAC} = 90°$ ?\n5. $AB = 4$, $AC = 6$ et $BC = 8$. Calculer $\\widehat{BAC}$. Le triangle a-t-il un angle obtus ?"
+  },
+  {
+   "id": 1396,
+   "question": "<!-- optitab:1 -->\nDans chaque cas, $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs du plan.\n\n1. $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\vec{u} \\cdot \\vec{v} = 5$. Calculer $\\|\\vec{u} + \\vec{v}\\|^2$.\n2. $\\|\\vec{u}\\| = 5$, $\\|\\vec{v}\\| = 2$ et $\\vec{u} \\cdot \\vec{v} = 6$. Calculer $\\|\\vec{u} - \\vec{v}\\|^2$.\n3. $\\|\\vec{u}\\| = 4$ et $\\|\\vec{v}\\| = 3$. Calculer $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v})$.\n4. $\\|\\vec{u}\\| = 6$, $\\|\\vec{v}\\| = 4$ et $\\|\\vec{u} + \\vec{v}\\| = 8$. Calculer $\\vec{u} \\cdot \\vec{v}$.\n5. Démontrer que, pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ : $\\|\\vec{u} + \\vec{v}\\|^2 + \\|\\vec{u} - \\vec{v}\\|^2 = 2\\left(\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2\\right)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\|\\vec{u} + \\vec{v}\\|^2$\n\n::: methode\n$\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$.\n:::\n\n::: etape Calculer\n$$\\|\\vec{u} + \\vec{v}\\|^2 = 9 + 2 \\times 5 + 16 = 35$$\n:::\n\n::: resultat\n$\\|\\vec{u} + \\vec{v}\\|^2 = 35$\n:::\n\n## Question 2 : $\\|\\vec{u} - \\vec{v}\\|^2$\n\n::: methode\n$\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$.\n:::\n\n::: etape Calculer\n$$\\|\\vec{u} - \\vec{v}\\|^2 = 25 - 2 \\times 6 + 4 = 17$$\n:::\n\n::: resultat\n$\\|\\vec{u} - \\vec{v}\\|^2 = 17$\n:::\n\n## Question 3 : $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v})$\n\n::: methode\nOn développe : les termes $\\vec{u} \\cdot \\vec{v}$ et $\\vec{v} \\cdot \\vec{u}$ s’annulent.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\n(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) &= \\vec{u} \\cdot \\vec{u} - \\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} - \\vec{v} \\cdot \\vec{v} \\\\\n&= \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 \\\\\n&= 16 - 9\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = 7$ (le produit scalaire $\\vec{u} \\cdot \\vec{v}$ n’était pas nécessaire).\n:::\n\n::: attention Erreur fréquente\nCroire qu’il manque la valeur de $\\vec{u} \\cdot \\vec{v}$ : les termes $-\\vec{u} \\cdot \\vec{v}$ et $\\vec{v} \\cdot \\vec{u}$ s’annulent, car le produit scalaire est symétrique.\n:::\n\n## Question 4 : Retrouver $\\vec{u} \\cdot \\vec{v}$\n\n::: methode\nFormule de polarisation : $\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(\\|\\vec{u} + \\vec{v}\\|^2 - \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2\\right)$.\n:::\n\n::: etape Calculer\n$$\\vec{u} \\cdot \\vec{v} = \\frac{1}{2}\\left(64 - 36 - 16\\right) = \\frac{12}{2} = 6$$\n:::\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = 6$\n:::\n\n## Question 5 : Identité du parallélogramme\n\n::: methode\nOn développe les deux carrés et on additionne.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\n\\|\\vec{u} + \\vec{v}\\|^2 &= \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 \\\\\n\\|\\vec{u} - \\vec{v}\\|^2 &= \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2\n\\end{aligned}\n$$\n:::\n\n::: etape Additionner\nLes doubles produits s’annulent :\n\n$$\\|\\vec{u} + \\vec{v}\\|^2 + \\|\\vec{u} - \\vec{v}\\|^2 = 2\\|\\vec{u}\\|^2 + 2\\|\\vec{v}\\|^2 = 2\\left(\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2\\right)$$\n:::\n\n::: resultat\nL’égalité est démontrée pour tous vecteurs $\\vec{u}$ et $\\vec{v}$.\n:::\n\n::: remarque Interprétation\nDans un parallélogramme construit sur $\\vec{u}$ et $\\vec{v}$, les diagonales mesurent $\\|\\vec{u} + \\vec{v}\\|$ et $\\|\\vec{u} - \\vec{v}\\|$ : la somme des carrés des diagonales est égale à la somme des carrés des quatre côtés.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\|\\vec{u} + \\vec{v}\\|^2 = 35$\n2. $\\|\\vec{u} - \\vec{v}\\|^2 = 17$\n3. $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v}) = \\|\\vec{u}\\|^2 - \\|\\vec{v}\\|^2 = 7$\n4. $\\vec{u} \\cdot \\vec{v} = 6$\n5. En additionnant les deux développements, les doubles produits s’annulent.",
+   "titre": "Entraînement - Produit Scalaire - Identités Remarquables",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans chaque cas, $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs du plan.\n\n1. $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 4$ et $\\vec{u} \\cdot \\vec{v} = 5$. Calculer $\\|\\vec{u} + \\vec{v}\\|^2$.\n2. $\\|\\vec{u}\\| = 5$, $\\|\\vec{v}\\| = 2$ et $\\vec{u} \\cdot \\vec{v} = 6$. Calculer $\\|\\vec{u} - \\vec{v}\\|^2$.\n3. $\\|\\vec{u}\\| = 4$ et $\\|\\vec{v}\\| = 3$. Calculer $(\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - \\vec{v})$.\n4. $\\|\\vec{u}\\| = 6$, $\\|\\vec{v}\\| = 4$ et $\\|\\vec{u} + \\vec{v}\\| = 8$. Calculer $\\vec{u} \\cdot \\vec{v}$.\n5. Démontrer que, pour tous vecteurs $\\vec{u}$ et $\\vec{v}$ : $\\|\\vec{u} + \\vec{v}\\|^2 + \\|\\vec{u} - \\vec{v}\\|^2 = 2\\left(\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2\\right)$."
+  },
+  {
+   "id": 4938,
+   "question": "<!-- optitab:1 -->\nSur le quadrillage ci-dessous, les carreaux ont pour côté $1$.\n\n[IMAGE_1]\n\n1. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ par projection orthogonale.\n2. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$.\n3. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AE}$.\n4. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AF}$. Que peut-on dire des droites $(AB)$ et $(AF)$ ?\n5. Vérifier les résultats des questions 1 et 2 avec les coordonnées, dans le repère orthonormé d’origine $A$ dont l’axe des abscisses est la droite $(AB)$.\n6. $RST$ est un triangle équilatéral de côté $6$ et $K$ est le milieu de $[RS]$. Calculer $\\overrightarrow{RS} \\cdot \\overrightarrow{RT}$ par projection, puis avec la formule utilisant le cosinus.\n\n[IMAGE_4]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$\n\n::: methode\nSi $H$ est le projeté orthogonal de $C$ sur $(AB)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$ si $H$ est du côté de $B$ par rapport à $A$, et $-AB \\times AH$ sinon.\n:::\n\n::: etape Projeter $C$ sur $(AB)$\nOn descend verticalement de $C$ jusqu’à la droite $(AB)$ : on obtient le point $H$, à $3$ carreaux de $A$, du côté de $B$.\n:::\n\n[IMAGE_2]\n\n::: etape Calculer\n$AB = 4$ et $AH = 3$, de même sens :\n\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH = 4 \\times 3 = 12$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 12$\n:::\n\n## Question 2 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$\n\n::: methode\nMême méthode : projeter $D$ sur $(AB)$ et regarder de quel côté de $A$ tombe le projeté.\n:::\n\n::: etape Projeter $D$ sur $(AB)$\nLe projeté de $D$ est le point $K$, à $2$ carreaux de $A$, **de l’autre côté** de $A$ par rapport à $B$ (en rouge sur la figure).\n:::\n\n::: etape Calculer\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = -AB \\times AK = -4 \\times 2 = -8$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = -8$\n:::\n\n::: attention\nLe signe dépend de la position du projeté par rapport à $A$, pas de la position du point au-dessus ou au-dessous de la droite.\n:::\n\n## Question 3 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AE}$\n\n::: methode\nProjeter $E$ sur $(AB)$ : seule compte la position du projeté par rapport à $A$.\n:::\n\n::: etape Projeter $E$ sur $(AB)$\n$E$ est sous la droite, mais son projeté $L$ est à $2$ carreaux de $A$, du côté de $B$.\n:::\n\n::: etape Calculer\n$$\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = AB \\times AL = 4 \\times 2 = 8$$\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 8$\n:::\n\n## Question 4 : $\\overrightarrow{AB} \\cdot \\overrightarrow{AF}$\n\n::: methode\nSi le projeté est $A$ lui-même, la longueur projetée est nulle, donc le produit scalaire aussi.\n:::\n\n::: etape Projeter $F$ sur $(AB)$\n$F$ est à la verticale de $A$ : son projeté est $A$ lui-même, donc la longueur projetée est nulle.\n:::\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AF} = 0$ : les droites $(AB)$ et $(AF)$ sont perpendiculaires.\n:::\n\n## Question 5 : Vérification avec les coordonnées\n\n::: methode\nDans ce repère, $\\overrightarrow{AB}\\,(4\\,;0)$ : le produit scalaire $xx' + yy'$ se réduit à $4x'$.\n:::\n\n::: etape Coordonnées\nDans ce repère : $\\overrightarrow{AB}\\,(4\\,;0)$, $\\overrightarrow{AC}\\,(3\\,;2)$ et $\\overrightarrow{AD}\\,(-2\\,;3)$.\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\n\\overrightarrow{AB} \\cdot \\overrightarrow{AC} &= 4 \\times 3 + 0 \\times 2 = 12 \\\\\n\\overrightarrow{AB} \\cdot \\overrightarrow{AD} &= 4 \\times (-2) + 0 \\times 3 = -8\n\\end{aligned}\n$$\n:::\n\n::: resultat\nOn retrouve $12$ et $-8$ : seule l’abscisse du point (sa projection sur $(AB)$) intervient.\n:::\n\n## Question 6 : Triangle équilatéral\n\n::: methode\nDans un triangle équilatéral, la hauteur issue de $T$ tombe au milieu $K$ de $[RS]$.\n:::\n\n[IMAGE_3]\n\n::: etape Par projection\nLe projeté de $T$ sur $(RS)$ est $K$, avec $RK = 3$ du côté de $S$ :\n\n$$\\overrightarrow{RS} \\cdot \\overrightarrow{RT} = RS \\times RK = 6 \\times 3 = 18$$\n:::\n\n::: etape Avec le cosinus\nLes angles d’un triangle équilatéral mesurent $60°$ :\n\n$$\\overrightarrow{RS} \\cdot \\overrightarrow{RT} = 6 \\times 6 \\times \\cos 60° = 36 \\times \\frac{1}{2} = 18$$\n:::\n\n::: resultat\n$\\overrightarrow{RS} \\cdot \\overrightarrow{RT} = 18$ par les deux méthodes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 4 \\times 3 = 12$\n2. $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = -4 \\times 2 = -8$\n3. $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 4 \\times 2 = 8$\n4. $\\overrightarrow{AB} \\cdot \\overrightarrow{AF} = 0$ : $(AB) \\perp (AF)$.\n5. $4 \\times 3 + 0 \\times 2 = 12$ et $4 \\times (-2) + 0 \\times 3 = -8$.\n6. $\\overrightarrow{RS} \\cdot \\overrightarrow{RT} = 18$",
+   "titre": "Entraînement - Produit scalaire par projection orthogonale",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nSur le quadrillage ci-dessous, les carreaux ont pour côté $1$.\n\n[IMAGE_1]\n\n1. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ par projection orthogonale.\n2. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AD}$.\n3. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AE}$.\n4. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AF}$. Que peut-on dire des droites $(AB)$ et $(AF)$ ?\n5. Vérifier les résultats des questions 1 et 2 avec les coordonnées, dans le repère orthonormé d’origine $A$ dont l’axe des abscisses est la droite $(AB)$.\n6. $RST$ est un triangle équilatéral de côté $6$ et $K$ est le milieu de $[RS]$. Calculer $\\overrightarrow{RS} \\cdot \\overrightarrow{RT}$ par projection, puis avec la formule utilisant le cosinus.\n\n[IMAGE_4]"
+  },
+  {
+   "id": 4940,
+   "question": "<!-- optitab:1 -->\nUne randonneuse part du point $A$. Le refuge $B$ est à $3$ km de $A$, le refuge $C$ à $5$ km de $A$, et l’angle $\\widehat{BAC}$ mesure $120°$. Un lac empêche de mesurer directement la distance $BC$. Les angles sont arrondis à $0{,}1°$ près.\n\n[IMAGE_1]\n\n1. Calculer la distance $BC$.\n2. Calculer l’angle $\\widehat{ABC}$.\n3. En déduire l’angle $\\widehat{ACB}$, puis le vérifier par un calcul.\n4. Une route rectiligne suit la droite $(AC)$. On note $H$ le projeté orthogonal de $B$ sur $(AC)$.\n   - a) Calculer $\\overrightarrow{AC} \\cdot \\overrightarrow{AB}$.\n   - b) En déduire la distance $AH$ et préciser la position de $H$.\n   - c) Quelle est la plus courte distance du refuge $B$ à la route ? Arrondir à $0{,}1$ km.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Distance $BC$\n\n::: methode\nDeux côtés et l’angle compris sont connus : formule d’Al-Kashi en $A$.\n:::\n\n::: etape Calculer\n$\\cos 120° = -\\frac{1}{2}$, donc\n\n$$\n\\begin{aligned}\nBC^2 &= AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos 120° \\\\\n&= 9 + 25 - 2 \\times 3 \\times 5 \\times \\left(-\\frac{1}{2}\\right) \\\\\n&= 34 + 15 \\\\\n&= 49\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$BC = 7$ km.\n:::\n\n## Question 2 : Angle $\\widehat{ABC}$\n\n::: methode\nAl-Kashi en $B$ : le côté opposé à $B$ est $AC$.\n:::\n\n::: etape Isoler le cosinus\n$$\\cos\\widehat{ABC} = \\frac{BA^2 + BC^2 - AC^2}{2 \\times BA \\times BC} = \\frac{9 + 49 - 25}{2 \\times 3 \\times 7} = \\frac{33}{42} = \\frac{11}{14}$$\n:::\n\n::: resultat\n$\\widehat{ABC} \\approx 38{,}2°$\n:::\n\n## Question 3 : Angle $\\widehat{ACB}$\n\n::: methode\nLa somme des angles d’un triangle vaut $180°$ ; on vérifie ensuite avec Al-Kashi écrit au sommet $C$.\n:::\n\n::: etape Avec la somme des angles\n$\\widehat{ACB} \\approx 180° - 120° - 38{,}2° = 21{,}8°$.\n:::\n\n::: etape Vérification avec Al-Kashi en $C$\n$$\\cos\\widehat{ACB} = \\frac{CA^2 + CB^2 - AB^2}{2 \\times CA \\times CB} = \\frac{25 + 49 - 9}{2 \\times 5 \\times 7} = \\frac{65}{70} = \\frac{13}{14}$$\n\nd’où $\\widehat{ACB} \\approx 21{,}8°$.\n:::\n\n::: resultat\n$\\widehat{ACB} \\approx 21{,}8°$\n:::\n\n::: attention Erreur fréquente\nSe contenter de $180° - 120° - 38{,}2°$ : ce calcul utilise une valeur arrondie ; le calcul direct avec Al-Kashi confirme $21{,}8°$.\n:::\n\n## Question 4 : Distance de $B$ à la route\n\n::: methode\nOn calcule le produit scalaire avec le cosinus, puis on l’interprète par projection sur $(AC)$.\n:::\n\n::: etape a) Produit scalaire\n$$\\overrightarrow{AC} \\cdot \\overrightarrow{AB} = AC \\times AB \\times \\cos 120° = 5 \\times 3 \\times \\left(-\\frac{1}{2}\\right) = -\\frac{15}{2}$$\n:::\n\n::: etape b) Position de $H$ et distance $AH$\nLe produit scalaire est négatif : l’angle est obtus et $H$ est sur la droite $(AC)$, **de l’autre côté de $A$** par rapport à $C$. La formule du projeté donne\n\n$$\\overrightarrow{AC} \\cdot \\overrightarrow{AB} = -AC \\times AH \\iff -\\frac{15}{2} = -5 \\times AH \\iff AH = \\frac{3}{2}$$\n:::\n\n[IMAGE_2]\n\n::: etape c) Distance $BH$\nLe triangle $ABH$ est rectangle en $H$. Par le théorème de Pythagore :\n\n$$BH^2 = AB^2 - AH^2 = 9 - \\frac{9}{4} = \\frac{27}{4}$$\n\n$$BH = \\frac{3\\sqrt{3}}{2}$$\n:::\n\n::: resultat\n$AH = 1{,}5$ km ($H$ avant $A$ sur la route) et la distance du refuge $B$ à la route est $BH = \\frac{3\\sqrt{3}}{2} \\approx 2{,}6$ km.\n:::\n\n::: retenir\nLa distance d’un point à une droite est la longueur du segment qui le joint à son **projeté orthogonal** sur cette droite.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $BC^2 = 9 + 25 + 15 = 49$, donc $BC = 7$ km.\n2. $\\cos\\widehat{ABC} = \\frac{11}{14}$, $\\widehat{ABC} \\approx 38{,}2°$.\n3. $\\widehat{ACB} \\approx 21{,}8°$ ($\\cos\\widehat{ACB} = \\frac{13}{14}$).\n4. a) $-\\frac{15}{2}$ ; b) $AH = 1{,}5$ km, $H$ de l’autre côté de $A$ par rapport à $C$ ; c) $BH = \\frac{3\\sqrt{3}}{2} \\approx 2{,}6$ km.",
+   "titre": "Problème - Distance inaccessible et formule d'Al-Kashi",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne randonneuse part du point $A$. Le refuge $B$ est à $3$ km de $A$, le refuge $C$ à $5$ km de $A$, et l’angle $\\widehat{BAC}$ mesure $120°$. Un lac empêche de mesurer directement la distance $BC$. Les angles sont arrondis à $0{,}1°$ près.\n\n[IMAGE_1]\n\n1. Calculer la distance $BC$.\n2. Calculer l’angle $\\widehat{ABC}$.\n3. En déduire l’angle $\\widehat{ACB}$, puis le vérifier par un calcul.\n4. Une route rectiligne suit la droite $(AC)$. On note $H$ le projeté orthogonal de $B$ sur $(AC)$.\n   - a) Calculer $\\overrightarrow{AC} \\cdot \\overrightarrow{AB}$.\n   - b) En déduire la distance $AH$ et préciser la position de $H$.\n   - c) Quelle est la plus courte distance du refuge $B$ à la route ? Arrondir à $0{,}1$ km."
+  },
+  {
+   "id": 1400,
+   "question": "<!-- optitab:1 -->\nLes angles sont arrondis à $0{,}1°$ près.\n\n1. Dans un repère orthonormé, on donne $A(1\\,;2)$, $B(5\\,;4)$ et $C(3\\,;6)$.\n   - a) Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$ et $\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$.\n   - b) Le triangle $ABC$ est-il rectangle ?\n   - c) Calculer les trois angles du triangle.\n2. $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs tels que $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 3$ et $\\vec{u} \\cdot \\vec{v} = 6$.\n   - a) Calculer $\\|\\vec{u} + \\vec{v}\\|$.\n   - b) Calculer $\\|\\vec{u} - \\vec{v}\\|$.\n   - c) Déterminer l’angle $(\\vec{u}, \\vec{v})$.\n3. $ABC$ est un triangle tel que $AB = 5$, $AC = 6$ et $BC = 7$.\n   - a) Calculer ses trois angles.\n   - b) Contrôler leur somme.\n4. Dans un repère orthonormé, $A(0\\,;0)$ et $B(8\\,;0)$. Déterminer l’ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 12$.\n5. Démontrer que, dans tout triangle $ABC$ : $AB^2 = CA^2 + CB^2 - 2 \\times CA \\times CB \\times \\cos\\widehat{ACB}$.\n\nFigure de la question 1 :\n\n[IMAGE_5]\n\nFigure de la question 3 :\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Triangle dans un repère\n\n::: methode\nCoordonnées des vecteurs, puis $xx' + yy'$ ; les angles s’obtiennent avec $\\cos\\widehat{A} = \\frac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB \\times AC}$.\n:::\n\n::: etape a) Produits scalaires\n$\\overrightarrow{AB}\\,(4\\,;2)$, $\\overrightarrow{AC}\\,(2\\,;4)$, $\\overrightarrow{BC}\\,(-2\\,;2)$.\n\n$$\n\\begin{aligned}\n\\overrightarrow{AB} \\cdot \\overrightarrow{AC} &= 4 \\times 2 + 2 \\times 4 = 16 \\\\\n\\overrightarrow{BA} \\cdot \\overrightarrow{BC} &= (-4) \\times (-2) + (-2) \\times 2 = 4 \\\\\n\\overrightarrow{CA} \\cdot \\overrightarrow{CB} &= (-2) \\times 2 + (-4) \\times (-2) = 4\n\\end{aligned}\n$$\n:::\n\n::: etape b) Rectangle ?\nAucun des trois produits scalaires n’est nul : le triangle n’est pas rectangle.\n:::\n\n::: etape c) Longueurs\n$AB = \\sqrt{20} = 2\\sqrt{5}$, $AC = \\sqrt{20} = 2\\sqrt{5}$ et $BC = \\sqrt{8} = 2\\sqrt{2}$ : le triangle est isocèle en $A$.\n:::\n\n::: etape c) Angles\n$$\\cos\\widehat{A} = \\frac{16}{2\\sqrt{5} \\times 2\\sqrt{5}} = \\frac{16}{20} = 0{,}8$$\n\n$$\\cos\\widehat{B} = \\frac{4}{2\\sqrt{5} \\times 2\\sqrt{2}} = \\frac{1}{\\sqrt{10}}$$\n\nd’où $\\widehat{A} \\approx 36{,}9°$ et $\\widehat{B} \\approx 71{,}6°$ ; comme le triangle est isocèle en $A$, $\\widehat{C} = \\widehat{B} \\approx 71{,}6°$.\n:::\n\n[IMAGE_1]\n\n::: resultat\na) $16$, $4$ et $4$ ; b) non ; c) $\\widehat{A} \\approx 36{,}9°$, $\\widehat{B} \\approx \\widehat{C} \\approx 71{,}6°$.\n:::\n\n::: remarque\nAvec les valeurs arrondies, la somme vaut $180{,}1°$ : l’écart vient uniquement des arrondis (valeurs exactes : $36{,}87° + 2 \\times 71{,}57° = 180°$).\n:::\n\n## Question 2 : Normes et angle\n\n::: methode\n$\\|\\vec{u} \\pm \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 \\pm 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$.\n:::\n\n::: etape a) $\\|\\vec{u} + \\vec{v}\\|$\n$\\|\\vec{u} + \\vec{v}\\|^2 = 16 + 12 + 9 = 37$, donc $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{37}$.\n:::\n\n::: etape b) $\\|\\vec{u} - \\vec{v}\\|$\n$\\|\\vec{u} - \\vec{v}\\|^2 = 16 - 12 + 9 = 13$, donc $\\|\\vec{u} - \\vec{v}\\| = \\sqrt{13}$.\n:::\n\n::: etape c) Angle\n$\\cos(\\vec{u}, \\vec{v}) = \\frac{6}{4 \\times 3} = \\frac{1}{2}$, donc $(\\vec{u}, \\vec{v}) = \\frac{\\pi}{3}$.\n:::\n\n::: resultat\n$\\|\\vec{u} + \\vec{v}\\| = \\sqrt{37} \\approx 6{,}08$, $\\|\\vec{u} - \\vec{v}\\| = \\sqrt{13} \\approx 3{,}61$ et $(\\vec{u}, \\vec{v}) = 60°$.\n:::\n\n## Question 3 : Triangle de côtés $5$, $6$ et $7$\n\n::: methode\nAl-Kashi à chaque sommet : $\\cos\\widehat{A} = \\frac{AB^2 + AC^2 - BC^2}{2 \\times AB \\times AC}$, et de même en $B$ et en $C$.\n:::\n\n[IMAGE_4]\n\n::: etape a) Les trois cosinus\n$$\n\\begin{aligned}\n\\cos\\widehat{A} &= \\frac{25 + 36 - 49}{2 \\times 5 \\times 6} = \\frac{12}{60} = 0{,}2 \\\\\n\\cos\\widehat{B} &= \\frac{25 + 49 - 36}{2 \\times 5 \\times 7} = \\frac{38}{70} = \\frac{19}{35} \\\\\n\\cos\\widehat{C} &= \\frac{36 + 49 - 25}{2 \\times 6 \\times 7} = \\frac{60}{84} = \\frac{5}{7}\n\\end{aligned}\n$$\n:::\n\n::: etape a) Les angles\n$\\widehat{A} \\approx 78{,}5°$, $\\widehat{B} \\approx 57{,}1°$ et $\\widehat{C} \\approx 44{,}4°$.\n:::\n\n::: etape b) Contrôle\n$78{,}5° + 57{,}1° + 44{,}4° = 180°$.\n:::\n\n::: resultat\n$\\widehat{A} \\approx 78{,}5°$, $\\widehat{B} \\approx 57{,}1°$, $\\widehat{C} \\approx 44{,}4°$ ; leur somme vaut bien $180°$.\n:::\n\n::: attention Erreur fréquente\nSe tromper de côté opposé : pour $\\cos\\widehat{B}$, on retranche $AC^2$, le carré du côté opposé au sommet $B$.\n:::\n\n::: remarque\nLe plus grand angle ($\\widehat{A}$) est opposé au plus grand côté ($BC = 7$).\n:::\n\n## Question 4 : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 12$\n\n::: methode\nAvec $I$ milieu de $[AB]$ : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\frac{AB^2}{4}$.\n:::\n\n::: etape Calculer\n$I(4\\,;0)$ et $AB = 8$, donc $\\frac{AB^2}{4} = 16$ et\n\n$$MI^2 - 16 = 12 \\iff MI^2 = 28 \\iff MI = \\sqrt{28} = 2\\sqrt{7}$$\n:::\n\n[IMAGE_3]\n\n::: resultat\nL’ensemble est le cercle de centre $I(4\\,;0)$ et de rayon $2\\sqrt{7} \\approx 5{,}29$.\n:::\n\n## Question 5 : Al-Kashi au sommet $C$\n\n::: methode\nOn écrit $\\overrightarrow{AB}$ avec deux vecteurs issus de $C$, puis on calcule son carré scalaire.\n:::\n\n::: etape Relation de Chasles\n$\\overrightarrow{AB} = \\overrightarrow{AC} + \\overrightarrow{CB} = \\overrightarrow{CB} - \\overrightarrow{CA}$.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\nAB^2 &= \\|\\overrightarrow{CB} - \\overrightarrow{CA}\\|^2 \\\\\n&= CB^2 - 2\\,\\overrightarrow{CA} \\cdot \\overrightarrow{CB} + CA^2 \\\\\n&= CA^2 + CB^2 - 2 \\times CA \\times CB \\times \\cos\\widehat{ACB}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa formule d’Al-Kashi au sommet $C$ est démontrée.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. a) $16$, $4$, $4$ ; b) non ; c) $\\widehat{A} \\approx 36{,}9°$, $\\widehat{B} \\approx \\widehat{C} \\approx 71{,}6°$.\n2. a) $\\sqrt{37}$ ; b) $\\sqrt{13}$ ; c) $60°$.\n3. a) $\\widehat{A} \\approx 78{,}5°$, $\\widehat{B} \\approx 57{,}1°$, $\\widehat{C} \\approx 44{,}4°$ ; b) somme : $180°$.\n4. Cercle de centre $I(4\\,;0)$, de rayon $2\\sqrt{7}$.\n5. $AB^2 = \\|\\overrightarrow{CB} - \\overrightarrow{CA}\\|^2 = CA^2 + CB^2 - 2\\,\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$.",
+   "titre": "Problème - Produit Scalaire - Synthèse Complète",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLes angles sont arrondis à $0{,}1°$ près.\n\n1. Dans un repère orthonormé, on donne $A(1\\,;2)$, $B(5\\,;4)$ et $C(3\\,;6)$.\n   - a) Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$, $\\overrightarrow{BA} \\cdot \\overrightarrow{BC}$ et $\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$.\n   - b) Le triangle $ABC$ est-il rectangle ?\n   - c) Calculer les trois angles du triangle.\n2. $\\vec{u}$ et $\\vec{v}$ sont deux vecteurs tels que $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 3$ et $\\vec{u} \\cdot \\vec{v} = 6$.\n   - a) Calculer $\\|\\vec{u} + \\vec{v}\\|$.\n   - b) Calculer $\\|\\vec{u} - \\vec{v}\\|$.\n   - c) Déterminer l’angle $(\\vec{u}, \\vec{v})$.\n3. $ABC$ est un triangle tel que $AB = 5$, $AC = 6$ et $BC = 7$.\n   - a) Calculer ses trois angles.\n   - b) Contrôler leur somme.\n4. Dans un repère orthonormé, $A(0\\,;0)$ et $B(8\\,;0)$. Déterminer l’ensemble des points $M$ tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 12$.\n5. Démontrer que, dans tout triangle $ABC$ : $AB^2 = CA^2 + CB^2 - 2 \\times CA \\times CB \\times \\cos\\widehat{ACB}$.\n\nFigure de la question 1 :\n\n[IMAGE_5]\n\nFigure de la question 3 :\n\n[IMAGE_2]"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 727,
+   "proprietaire": 158,
+   "position": 1,
+   "image": "cours_images/v1_n158_co158_1_cours_projection.png",
+   "legende": null,
+   "alt_text": "Produit scalaire par projection : en haut angle aigu, le projeté H de C est du côté de B et AB·AC = AB × AH ; en bas angle obtus, H est de l’autre côté de A et AB·AC = −AB × AH",
+   "title_text": "",
+   "width": 236,
+   "height": 390
+  },
+  {
+   "modele": "CoursImage",
+   "id": 728,
+   "proprietaire": 158,
+   "position": 2,
+   "image": "cours_images/v1_n158_co158_2_cours_alkashi.png",
+   "legende": null,
+   "alt_text": "Triangle ABC avec les côtés a = BC, b = AC, c = AB et l’angle en A marqué : formule d’Al-Kashi a² = b² + c² − 2bc cos Â",
+   "title_text": "",
+   "width": 304,
+   "height": 234
+  },
+  {
+   "modele": "CoursImage",
+   "id": 729,
+   "proprietaire": 158,
+   "position": 3,
+   "image": "cours_images/v1_n158_co158_3_cours_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle de diamètre [AB] de centre I : pour deux points M et M’ du cercle, les angles AMB et AM’B sont droits, donc MA·MB = 0",
+   "title_text": "",
+   "width": 377,
+   "height": 256
+  },
+  {
+   "modele": "CoursImage",
+   "id": 986,
+   "proprietaire": 158,
+   "position": 4,
+   "image": "cours_images/v1_n158_co158_4_cours_mediane.png",
+   "legende": null,
+   "alt_text": "Triangle MAB avec I milieu de [AB] et la médiane [MI] en vert : MA² + MB² = 2MI² + AB²/2",
+   "title_text": "",
+   "width": 295,
+   "height": 230
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2333,
+   "proprietaire": 158,
+   "position": 5,
+   "image": "cours_images/v1_n158_co158_5_cours_signe_scalaire.png",
+   "legende": null,
+   "alt_text": "Trois paires de vecteurs : angle aigu, produit scalaire positif ; angle droit, produit scalaire nul ; angle obtus, produit scalaire négatif",
+   "title_text": "",
+   "width": 426,
+   "height": 179
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2334,
+   "proprietaire": 158,
+   "position": 6,
+   "image": "cours_images/v1_n158_co158_6_cours_ortho_repere.png",
+   "legende": null,
+   "alt_text": "Dans un repère, u(2 ; −1) et v(3 ; 6) forment un angle droit : 2 × 3 + (−1) × 6 = 0",
+   "title_text": "",
+   "width": 312,
+   "height": 243
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 318,
+   "proprietaire": 82,
+   "position": 1,
+   "image": "synthesis_images/v1_n158_fi82_1_cours_projection.png",
+   "legende": null,
+   "alt_text": "Produit scalaire par projection : en haut angle aigu, le projeté H de C est du côté de B et AB·AC = AB × AH ; en bas angle obtus, H est de l’autre côté de A et AB·AC = −AB × AH",
+   "title_text": "",
+   "width": 236,
+   "height": 390
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 319,
+   "proprietaire": 82,
+   "position": 2,
+   "image": "synthesis_images/v1_n158_fi82_2_cours_alkashi.png",
+   "legende": null,
+   "alt_text": "Triangle ABC avec les côtés a = BC, b = AC, c = AB et l’angle en A marqué : formule d’Al-Kashi a² = b² + c² − 2bc cos Â",
+   "title_text": "",
+   "width": 304,
+   "height": 234
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 394,
+   "proprietaire": 82,
+   "position": 3,
+   "image": "synthesis_images/v1_n158_fi82_3_cours_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle de diamètre [AB] de centre I : pour deux points M et M’ du cercle, les angles AMB et AM’B sont droits, donc MA·MB = 0",
+   "title_text": "",
+   "width": 377,
+   "height": 256
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8172,
+   "proprietaire": 1394,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex1394_1_ex1394_q1_corrige.png",
+   "legende": null,
+   "alt_text": "Dans un repère, u(3 ; 4) et v(−4 ; 3) forment un angle droit : 3 × (−4) + 4 × 3 = 0",
+   "title_text": "",
+   "width": 308,
+   "height": 209
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 436,
+   "proprietaire": 1401,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex1401_1_ex1401_rectangle.png",
+   "legende": null,
+   "alt_text": "Rectangle ABCD de longueur AB = 6 et de largeur BC = 4, avec I milieu de [DC] relié au sommet A",
+   "title_text": "",
+   "width": 300,
+   "height": 224
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 437,
+   "proprietaire": 1401,
+   "position": 2,
+   "image": "exercice_images/v1_n158_ex1401_2_ex1401_carre.png",
+   "legende": null,
+   "alt_text": "Carré ABCD avec I milieu de [AB] et J milieu de [BC] ; les segments [DI] et [AJ] sont tracés en orange",
+   "title_text": "",
+   "width": 240,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3376,
+   "proprietaire": 1401,
+   "position": 3,
+   "image": "exercice_images/v1_n158_ex1401_3_ex1401_projection.png",
+   "legende": null,
+   "alt_text": "Rectangle ABCD : le projeté orthogonal de I sur (AB) est le milieu J de [AB], le segment [AJ] de longueur 3 est en vert",
+   "title_text": "",
+   "width": 300,
+   "height": 228
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3377,
+   "proprietaire": 1401,
+   "position": 4,
+   "image": "exercice_images/v1_n158_ex1401_4_ex1401_carre_corrige.png",
+   "legende": null,
+   "alt_text": "Carré ABCD : les segments [DI] et [AJ] se coupent à angle droit, l’angle droit est marqué en vert",
+   "title_text": "",
+   "width": 240,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3378,
+   "proprietaire": 1401,
+   "position": 5,
+   "image": "exercice_images/v1_n158_ex1401_5_ex1401_rect_corrige.png",
+   "legende": null,
+   "alt_text": "Rectangle ABCD : le projeté orthogonal de C sur (AB) est B, le segment [AB] de longueur 6 est en vert et le vecteur AC en orange",
+   "title_text": "",
+   "width": 300,
+   "height": 222
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 427,
+   "proprietaire": 1398,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex1398_1_ex1398_triangle.png",
+   "legende": null,
+   "alt_text": "Triangle ABC de côtés AB = 4, AC = 5 et BC = 6, l’angle en A étant marqué en vert",
+   "title_text": "",
+   "width": 220,
+   "height": 262
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3382,
+   "proprietaire": 1398,
+   "position": 2,
+   "image": "exercice_images/v1_n158_ex1398_2_cours_alkashi.png",
+   "legende": null,
+   "alt_text": "Triangle ABC avec les côtés a = BC, b = AC, c = AB et l’angle en A marqué : formule d’Al-Kashi a² = b² + c² − 2bc cos Â",
+   "title_text": "",
+   "width": 304,
+   "height": 234
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3383,
+   "proprietaire": 1398,
+   "position": 3,
+   "image": "exercice_images/v1_n158_ex1398_3_ex1398_q1.png",
+   "legende": null,
+   "alt_text": "Triangle ABC avec AB = 5, AC = 7 et un angle de 60° en A ; le côté [BC] de longueur racine de 39 est en vert",
+   "title_text": "",
+   "width": 190,
+   "height": 222
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3384,
+   "proprietaire": 1398,
+   "position": 4,
+   "image": "exercice_images/v1_n158_ex1398_4_ex1398_q2.png",
+   "legende": null,
+   "alt_text": "Triangle ABC de côtés AB = 6, BC = 8 et AC = 10, rectangle en B (angle droit marqué en vert)",
+   "title_text": "",
+   "width": 248,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3385,
+   "proprietaire": 1398,
+   "position": 5,
+   "image": "exercice_images/v1_n158_ex1398_5_ex1398_q5.png",
+   "legende": null,
+   "alt_text": "Triangle ABC de côtés AB = 4, AC = 6 et BC = 8 ; l’angle obtus en A est marqué en vert",
+   "title_text": "",
+   "width": 198,
+   "height": 214
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3365,
+   "proprietaire": 4938,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex4938_1_n1_quadrillage.png",
+   "legende": null,
+   "alt_text": "Quadrillage avec le vecteur AB de longueur 4 sur une droite horizontale et les points C, D, F au-dessus, E au-dessous",
+   "title_text": "",
+   "width": 340,
+   "height": 304
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3366,
+   "proprietaire": 4938,
+   "position": 2,
+   "image": "exercice_images/v1_n158_ex4938_2_n1_quadrillage_corrige.png",
+   "legende": null,
+   "alt_text": "Projetés orthogonaux sur (AB) : H pour C, L pour E du côté de B, K pour D de l’autre côté de A (en rouge), F se projette en A",
+   "title_text": "",
+   "width": 340,
+   "height": 304
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3367,
+   "proprietaire": 4938,
+   "position": 3,
+   "image": "exercice_images/v1_n158_ex4938_3_n1_equilateral.png",
+   "legende": null,
+   "alt_text": "Triangle équilatéral RST : la hauteur issue de T tombe au milieu K de [RS], le segment [RK] est en vert",
+   "title_text": "",
+   "width": 270,
+   "height": 249
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3368,
+   "proprietaire": 4938,
+   "position": 4,
+   "image": "exercice_images/v1_n158_ex4938_4_n1_equilateral_enonce.png",
+   "legende": null,
+   "alt_text": "Triangle équilatéral RST, K milieu du côté [RS]",
+   "title_text": "",
+   "width": 270,
+   "height": 249
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3371,
+   "proprietaire": 4940,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex4940_1_n3_schema.png",
+   "legende": null,
+   "alt_text": "Triangle ABC : AB = 3 km, AC = 5 km, angle en A de 120°, la distance BC inconnue en pointillés",
+   "title_text": "",
+   "width": 298,
+   "height": 163
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3372,
+   "proprietaire": 4940,
+   "position": 2,
+   "image": "exercice_images/v1_n158_ex4940_2_n3_corrige.png",
+   "legende": null,
+   "alt_text": "Le projeté orthogonal H de B sur la droite (AC) est de l’autre côté de A ; le segment [HA] et la distance [BH] sont en vert",
+   "title_text": "",
+   "width": 310,
+   "height": 163
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 433,
+   "proprietaire": 1400,
+   "position": 1,
+   "image": "exercice_images/v1_n158_ex1400_1_ex1400_triangle.png",
+   "legende": null,
+   "alt_text": "Triangle ABC isocèle en A avec A(1 ; 2), B(5 ; 4) et C(3 ; 6), l’angle en A marqué en vert",
+   "title_text": "",
+   "width": 269,
+   "height": 302
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 434,
+   "proprietaire": 1400,
+   "position": 2,
+   "image": "exercice_images/v1_n158_ex1400_2_ex1400_triangle567.png",
+   "legende": null,
+   "alt_text": "Triangle ABC de côtés AB = 5, AC = 6 et BC = 7",
+   "title_text": "",
+   "width": 238,
+   "height": 272
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 435,
+   "proprietaire": 1400,
+   "position": 3,
+   "image": "exercice_images/v1_n158_ex1400_3_ex1400_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle vert de centre I(4 ; 0) et de rayon 2 racine de 7, avec A(0 ; 0) et B(8 ; 0) à l’intérieur du cercle",
+   "title_text": "",
+   "width": 276,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3386,
+   "proprietaire": 1400,
+   "position": 4,
+   "image": "exercice_images/v1_n158_ex1400_4_ex1400_triangle567_corrige.png",
+   "legende": null,
+   "alt_text": "Triangle ABC de côtés AB = 5, AC = 6 et BC = 7, ses trois angles marqués en vert",
+   "title_text": "",
+   "width": 238,
+   "height": 272
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3387,
+   "proprietaire": 1400,
+   "position": 5,
+   "image": "exercice_images/v1_n158_ex1400_5_ex1400_triangle_enonce.png",
+   "legende": null,
+   "alt_text": "Triangle ABC dans un repère orthonormé avec A(1 ; 2), B(5 ; 4) et C(3 ; 6)",
+   "title_text": "",
+   "width": 269,
+   "height": 302
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "ExerciceImage",
+   "id": 12943
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12944
+  }
+ ],
+ "exercices_crees": [
+  {
+   "cle": "nouveau-1",
+   "id": 7237,
+   "titre": "Entraînement - Questions flash d’automatismes : produit scalaire (réponses courtes, sans calculatrice)"
+  }
+ ]
+}

@@ -421,7 +421,7 @@ _ux, _uy = .82, .0019
 _W75 = (len(PM) - .4) * _ux
 FIGURES["ex3075_enonce"] = figure(cartesien(PM, PE, 3000, 200, 400, _ux, _uy, "mois", "nombre d'entrées"))
 FIGURES["ex3075_corrige"] = figure(cartesien(PM, PE, 3000, 200, 400, _ux, _uy, "mois", "nombre d'entrées",
-                                             lectures=[(2, r"1\,000", "south east", 2.4 * _ux - .1, 1000 * _uy + .03),
+                                             lectures=[(2, r"1\,000", "north west", 2.4 * _ux + .12, 1000 * _uy - .08),
                                                        (5, r"2\,800", "west", _W75 + .1, 2800 * _uy)],
                                              moyenne=sum(PE) / len(PE), moy_txt=r"moyenne :\\1\,500"))
 
@@ -487,3 +487,39 @@ FIGURES["ex3082_enonce"] = figure(barres(CJ, CR, 340, 10, unite=.05, dx=1.5, lar
                                          titre_y="nombre de repas servis", style="barreO"))
 FIGURES["ex3082_corrige"] = figure(barres(CJ, CR, 350, 50, unite=.0095, dx=1.5, larg=.36,
                                           titre_y="nombre de repas servis", valeurs=True, style="barreV", lab_pas=50))
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# =============================================================================== REPRISE DES SCHÉMAS (17/11)
+_tb20 = sum(e for _, e in BO)
+FIGURES["cours_frequences"] = figure([l.replace("40 élèves", "%d élèves" % _tb20)
+                                      for l in barre_pourcent([(COURT[n], e * 100 // _tb20) for n, e in BO], hauts=(3,))])
+
+
+def moyenne_partage(valeurs, unite=.55, dx=.85, larg=.27):
+    """Gauche : les valeurs et la moyenne ; droite : le même total partagé également."""
+    s = []
+    n = len(valeurs)
+    m = sum(valeurs) / n
+    W = n * dx + .1
+    for panneau_i, (vals, titre, style) in enumerate(((valeurs, "les quatre colis", "barre"),
+                                                      ([m] * n, r"même total\\partagé également", "barreV"))):
+        x0 = panneau_i * (W + 1.6)
+        for k in range(0, 5):
+            y = k * unite
+            s.append(r"\draw[axeS] (%s,%s) -- (%s,%s);" % (f(x0 - .08), f(y), f(x0), f(y)))
+            s.append(r"\node[petit,anchor=east] at (%s,%s) {%d};" % (f(x0 - .12), f(y), k))
+        for i, v in enumerate(vals):
+            x = x0 + (i + .6) * dx
+            s.append(r"\draw[%s] (%s,0) rectangle (%s,%s);" % (style, f(x - larg), f(x + larg), f(v * unite)))
+            s.append(r"\node[petit,anchor=north] at (%s,-.08) {%s};" % (f(x), num(v)))
+        s.append(r"\draw[axeS] (%s,0) -- (%s,0);" % (f(x0), f(x0 + W)))
+        s.append(r"\draw[axeS] (%s,0) -- (%s,%s);" % (f(x0), f(x0), f(4.3 * unite)))
+        s.append(r"\draw[moy] (%s,%s) -- (%s,%s);" % (f(x0), f(m * unite), f(x0 + W), f(m * unite)))
+        s.append(r"\node[txt,text=otNavy,anchor=north,align=center] at (%s,-.45) {%s};" % (f(x0 + W / 2), titre))
+    s.append(r"\node[petit,anchor=south west] at (-.45,%s) {masse (kg)};" % f(4.35 * unite))
+    s.append(r"\node[txt,text=otGreenDark,anchor=north west,align=left] at (-.45,-1.25) {moyenne : $11 \div 4 = 2{,}75$ kg (en pointillés),\\la hauteur commune quand on partage le total};")
+    return s
+
+
+FIGURES["cours_moyenne"] = figure(moyenne_partage([2.5, 3, 1.5, 4]))

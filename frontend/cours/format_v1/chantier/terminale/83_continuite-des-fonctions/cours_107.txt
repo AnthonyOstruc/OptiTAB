@@ -190,11 +190,106 @@ def dichotomie(f, a, b, e):
 
 `dichotomie(f, 0, 1, 0.001)` renvoie $(0{,}681640625\,;\,0{,}6826171875)$ après $10$ étapes (car $\frac{1}{2^{10}} \lt 0{,}001$) : on en déduit $0{,}6816 \lt \alpha \lt 0{,}6827$, donc $\alpha \approx 0{,}682$ à $10^{-3}$ près.
 
+## V. Méthodes du bac
+
+### 1. Compter les solutions d’une équation sur $\mathbb{R}$
+
+::: methode Plusieurs intervalles de monotonie
+1. Dresser le tableau de variations complet de $f$, avec les limites aux bornes.
+2. Sur **chaque** intervalle où $f$ est strictement monotone, appliquer le corollaire du TVI : regarder si $k$ est compris entre les valeurs (ou limites) aux bornes.
+3. Additionner : chaque intervalle apporte $0$ ou $1$ solution.
+:::
+
+::: exemple L’équation $x^3 - 3x + 1 = 0$
+Soit $f(x) = x^3 - 3x + 1$. On a $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$, $f(-1) = 3$, $f(1) = -1$, et les limites de $f$ sont $-\infty$ en $-\infty$ et $+\infty$ en $+\infty$.
+
+::: tableau Variations de $f$
+x : -\infty, -1, 1, +\infty
+f'(x) : , +, z, -, z, +,
+f(x) : -/-\infty, +/3, -/-1, +/+\infty
+:::
+
+- Sur $]-\infty\,;-1]$, $f$ est continue, strictement croissante, et $0$ est compris entre $-\infty$ et $3$ : une solution.
+- Sur $[-1\,;1]$, $f$ est strictement décroissante de $3$ à $-1$ : une solution.
+- Sur $[1\,;+\infty[$, $f$ est strictement croissante de $-1$ à $+\infty$ : une solution.
+
+L’équation admet donc exactement **trois** solutions réelles.
+:::
+
+[IMAGE_6]
+
+### 2. Encadrer une solution par balayage
+
+::: methode Tableau de valeurs de la calculatrice
+On tabule $f$ avec un pas de $0{,}1$, puis de $0{,}01$ : la solution $\alpha$ se trouve entre deux valeurs consécutives où $f$ **change de signe**.
+:::
+
+::: exemple
+Pour $f(x) = x^3 + x - 1$, dont la solution $\alpha$ est dans $[0\,;1]$ :
+
+| $x$ | $f(x)$ (valeur approchée) | signe |
+|---|---|---|
+| $0{,}6$ | $-0{,}184$ | $-$ |
+| $0{,}7$ | $0{,}043$ | $+$ |
+| $0{,}68$ | $-0{,}006$ | $-$ |
+| $0{,}69$ | $0{,}019$ | $+$ |
+
+Donc $0{,}6 \lt \alpha \lt 0{,}7$, puis $0{,}68 \lt \alpha \lt 0{,}69$ : c’est un encadrement d’amplitude $10^{-2}$.
+:::
+
+::: remarque Balayage ou dichotomie ?
+Le balayage fait gagner une décimale à chaque nouveau tableau de valeurs. La dichotomie divise l’amplitude par $2$ à chaque étape : comme $2^{10} = 1\,024$, dix étapes font gagner trois décimales. Au bac, les deux méthodes sont acceptées ; l’algorithme de dichotomie est souvent donné en Python, avec une ligne à compléter ou un résultat à interpréter.
+:::
+
+### 3. La fonction auxiliaire
+
+::: methode Démarche des sujets de bac
+Quand le signe de $f'(x)$ dépend d’une expression $g(x)$ qu’on ne sait pas résoudre :
+1. **Partie A** : on étudie $g$ (limites, variations), puis le corollaire du TVI donne une unique solution $\alpha$ de $g(x) = 0$ et son encadrement ; on en déduit le **signe** de $g$.
+2. **Partie B** : $f'(x)$ a le signe de $g(x)$ : on obtient les variations de $f$ et son extremum en $\alpha$.
+3. Pour calculer $f(\alpha)$, on utilise la relation $g(\alpha) = 0$ pour remplacer le terme impossible à calculer ($\ln \alpha$, $e^\alpha$…).
+:::
+
+::: exemple Utiliser $g(\alpha) = 0$
+Si $g(x) = x^2 - 4 + 2\ln x$ et $g(\alpha) = 0$, alors $2\ln \alpha = 4 - \alpha^2$, c’est-à-dire $\ln \alpha = 2 - \dfrac{\alpha^2}{2}$. Toute expression contenant $\ln \alpha$ s’écrit alors avec $\alpha$ seul.
+:::
+
+### 4. Le TVI sur un intervalle ouvert ou non borné
+
+::: methode Utiliser les limites aux bornes
+Sur un intervalle comme $]0\,;+\infty[$, on ne peut pas calculer $f(0)$ : on remplace les valeurs aux bornes par les **limites**. Si $f$ est continue et strictement croissante sur $]a\,;b[$, avec $\lim\limits_{x \to a} f(x) = -\infty$ et $\lim\limits_{x \to b} f(x) = +\infty$, alors pour **tout** réel $k$, l’équation $f(x) = k$ admet une unique solution dans $]a\,;b[$.
+:::
+
+::: exemple
+$g(x) = x^2 - 4 + 2\ln x$ sur $]0\,;+\infty[$ : $g$ est continue, $g'(x) = 2x + \dfrac{2}{x} \gt 0$, $\lim\limits_{x \to 0} g(x) = -\infty$ et $\lim\limits_{x \to +\infty} g(x) = +\infty$. L’équation $g(x) = 0$ admet donc une unique solution $\alpha$ ; à la calculatrice, $g(1{,}71) \lt 0 \lt g(1{,}72)$, d’où $1{,}71 \lt \alpha \lt 1{,}72$.
+:::
+
+### 5. Continuité et dérivabilité en un point de raccord
+
+::: methode
+Pour une fonction définie par deux formules de part et d’autre de $a$ :
+1. **continuité** : la valeur en $a$ et les deux limites latérales sont égales ;
+2. **dérivabilité** (si $f$ est continue en $a$) : les nombres dérivés à gauche et à droite, c’est-à-dire les pentes des deux morceaux en $a$, sont égaux.
+
+Une fonction peut être continue sans être dérivable : la courbe n’a pas de saut, mais elle présente une « pointe ».
+:::
+
+::: exemple
+$h(x) = 2x + 1$ si $x \lt 0$ et $h(x) = e^{2x}$ si $x \ge 0$. On a $h(0) = 1$ et la limite à gauche vaut $1$ : $h$ est continue en $0$. Les pentes valent $2$ à gauche et $2e^{0} = 2$ à droite : $h$ est aussi dérivable en $0$.
+:::
+
+::: attention Vrai ou faux
+- « Si $f(a)$ et $f(b)$ sont de signes contraires, alors $f$ s’annule entre $a$ et $b$ » est **faux** sans la continuité sur $[a\,;b]$ : contre-exemple $x \mapsto \frac{1}{x}$ sur $[-1\,;1]$.
+- « Une fonction continue est dérivable » est **faux** : $x \mapsto |x|$ en $0$.
+- Pour répondre « vrai », il faut citer un théorème du cours et vérifier **toutes** ses hypothèses.
+:::
+
 ::: retenir
 - Continue en $a$ : $\lim\limits_{x \to a} f(x) = f(a)$ ; dérivable $\Rightarrow$ continue (réciproque fausse).
 - Limite finie en un point où $f$ n’est pas définie : prolongement par continuité.
 - Si $u_{n+1} = f(u_n)$ converge vers $\ell$ avec $f$ continue en $\ell$, alors $f(\ell) = \ell$.
 - TVI : continue $\Rightarrow$ au moins une solution ; continue et strictement monotone $\Rightarrow$ une unique solution ; la dichotomie en donne une valeur approchée.
+- Au bac : tableau de variations complet, corollaire du TVI sur chaque intervalle de monotonie, encadrement par balayage, fonction auxiliaire et relation $g(\alpha) = 0$.
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

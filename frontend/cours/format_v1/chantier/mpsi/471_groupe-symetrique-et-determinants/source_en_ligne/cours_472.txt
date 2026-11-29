@@ -1,0 +1,762 @@
+Titre: Groupe symétrique et déterminants
+
+<!-- optitab:1 -->
+::: objectifs
+Écrire, composer et inverser des permutations ; décomposer une permutation en produit de cycles à supports disjoints, puis en produit de transpositions ; calculer une signature ; comprendre le déterminant comme une aire ou un volume orientés, puis comme l’unique forme $n$-linéaire alternée qui vaut $1$ sur une base donnée ; caractériser les bases, les automorphismes et les matrices inversibles par le déterminant ; calculer un déterminant (opérations élémentaires, matrices triangulaires, développement selon une ligne ou une colonne, Vandermonde) ; exprimer l’inverse d’une matrice à l’aide de sa comatrice.
+:::
+
+::: prerequis
+Groupes, morphismes de groupes, groupe $S_X$ des permutations d’un ensemble (chapitre « Structures algébriques usuelles ») ; produit matriciel, transposée, opérations élémentaires, matrices triangulaires (chapitre « Calcul matriciel et systèmes linéaires ») ; bases, dimension, applications linéaires (chapitre « Espaces vectoriels et applications linéaires ») ; matrice d’une application linéaire, matrices semblables (chapitre « Matrices ») ; interpolation de Lagrange (chapitre « Polynômes et fractions rationnelles »).
+:::
+
+Au chapitre « Calcul matriciel », un seul nombre décidait de l’inversibilité d’une matrice carrée d’ordre $2$ :
+$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \text{ est inversible} \iff ad - bc \ne 0$$
+Ce nombre a un sens géométrique : au signe près, c’est l’aire du parallélogramme construit sur les deux colonnes $(a, c)$ et $(b, d)$. Il est nul exactement quand ces deux vecteurs sont colinéaires, c’est-à-dire quand le parallélogramme est aplati. Le but de ce chapitre est de construire le même nombre en toute dimension : le **déterminant**. En dimension $3$, ce sera un volume orienté ; en dimension $n$, une « mesure orientée » d’une famille de $n$ vecteurs, nulle exactement quand la famille est liée.
+
+Pour écrire ce nombre en dimension $n$, il faut savoir permuter $n$ objets et attribuer un signe à chaque permutation : c’est l’objet de la première partie, consacrée au groupe symétrique. Le fil du chapitre est le suivant :
+- **I.** Les permutations de $\{1, \dots, n\}$ forment un groupe, $S_n$ ; chacune se décompose en cycles qui « tournent » chacun de leur côté.
+- **II.** Toute permutation est un produit d’échanges (les transpositions) ; la parité du nombre d’échanges ne dépend pas de la façon de procéder : c’est la signature.
+- **III.** Les règles de calcul de l’aire orientée (linéarité, alternance) définissent les formes $n$-linéaires alternées ; dans une base donnée, une seule vaut $1$ sur cette base : le déterminant.
+- **IV.** On en déduit le déterminant d’un endomorphisme et celui d’une matrice carrée ; il caractérise les automorphismes et les matrices inversibles.
+- **V.** On apprend à le calculer : opérations élémentaires, matrices triangulaires, développement selon une ligne ou une colonne, Vandermonde.
+- **VI.** La comatrice fournit une formule pour l’inverse d’une matrice.
+
+[IMAGE_1]
+
+## I. Le groupe symétrique
+
+### 1. Permutations de $\{1, \dots, n\}$
+
+Battre un jeu de cartes, ranger des copies dans un autre ordre, échanger deux objets : ce sont des façons de **permuter** des objets. On numérote ces objets $1, \dots, n$ ; une permutation dit où va chacun d’eux.
+
+::: definition Groupe symétrique
+Soit $n \in \mathbb{N}^*$. Une **permutation** de $\{1, \dots, n\}$ est une bijection de $\{1, \dots, n\}$ dans lui-même. Muni de la composition, l’ensemble de ces permutations est un groupe, de neutre $\mathrm{id}$ : c’est le groupe $S_X$ du chapitre « Structures algébriques usuelles », avec $X = \{1, \dots, n\}$. On le note $S_n$ et on l’appelle le **groupe symétrique** d’indice $n$.
+:::
+
+::: notation Écriture à deux lignes, produit
+On écrit une permutation $\sigma$ en plaçant sous chaque entier $i$ son image $\sigma(i)$ :
+$$\sigma = \begin{pmatrix} 1 & 2 & \cdots & n \\ \sigma(1) & \sigma(2) & \cdots & \sigma(n) \end{pmatrix}$$
+Le produit $\sigma\tau$ désigne la composée $\sigma \circ \tau$ : on applique **d’abord** $\tau$, **puis** $\sigma$. Un produit de permutations se lit donc **de droite à gauche**.
+:::
+
+::: propriete Premiers faits
+- $S_n$ possède $n!$ éléments (chapitre « Dénombrement »).
+- $S_n$ n’est pas commutatif dès que $n \ge 3$ (chapitre « Structures algébriques usuelles »).
+- L’inverse $\sigma^{-1}$ s’obtient en lisant l’écriture à deux lignes de bas en haut : si $\sigma(i) = j$, alors $\sigma^{-1}(j) = i$.
+:::
+
+::: exemple Composer dans les deux ordres
+Dans $S_4$, soient
+$$\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 3 & 1 \end{pmatrix}$$
+$$\tau = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 3 & 2 & 1 & 4 \end{pmatrix}$$
+Pour calculer $\sigma\tau$, on suit chaque entier à travers $\tau$, puis à travers $\sigma$ : $1 \mapsto 3 \mapsto 3$, $2 \mapsto 2 \mapsto 4$, $3 \mapsto 1 \mapsto 2$ et $4 \mapsto 4 \mapsto 1$. On procède de même pour $\tau\sigma$, en appliquant d’abord $\sigma$ :
+$$\sigma\tau = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 3 & 4 & 2 & 1 \end{pmatrix}$$
+$$\tau\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 1 & 3 \end{pmatrix}$$
+Ainsi $\sigma\tau \ne \tau\sigma$. Enfin, en lisant $\sigma$ de bas en haut ($2 \mapsto 1$, $4 \mapsto 2$, $3 \mapsto 3$, $1 \mapsto 4$) :
+$$\sigma^{-1} = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 4 & 1 & 3 & 2 \end{pmatrix}$$
+:::
+
+[IMAGE_2]
+
+### 2. Cycles et transpositions
+
+Certaines permutations font tourner en rond quelques éléments et laissent tous les autres en place : ce sont les briques élémentaires de $S_n$.
+
+::: definition Cycle, transposition
+Soient $p \ge 2$ et $a_1, \dots, a_p$ des éléments **distincts** de $\{1, \dots, n\}$. Le **cycle** $(a_1\ a_2\ \cdots\ a_p)$ est la permutation $c$ qui envoie
+$$a_1 \mapsto a_2 \mapsto a_3 \mapsto \cdots \mapsto a_p \mapsto a_1$$
+et qui fixe tout élément différent des $a_k$. L’entier $p$ est la **longueur** du cycle, et l’ensemble $\{a_1, \dots, a_p\}$ son **support**. Un cycle de longueur $2$, noté $(a\ b)$, est une **transposition** : il échange $a$ et $b$ et fixe tout le reste.
+:::
+
+::: exemple
+Dans $S_5$, le cycle $c = (2\ 5\ 3)$ envoie $2$ sur $5$, $5$ sur $3$, $3$ sur $2$, et fixe $1$ et $4$ :
+$$c = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\ 1 & 5 & 2 & 4 & 3 \end{pmatrix}$$
+:::
+
+::: propriete Calculs sur un cycle
+Soit $c = (a_1\ a_2\ \cdots\ a_p)$ un cycle de longueur $p$.
+1. On peut commencer l’écriture par n’importe quel élément du support : $(a_1\ a_2\ \cdots\ a_p) = (a_2\ \cdots\ a_p\ a_1)$.
+2. Son inverse est le même cycle parcouru dans l’autre sens : $c^{-1} = (a_p\ \cdots\ a_2\ a_1)$.
+3. Pour $k \in \mathbb{N}$, $c^k = \mathrm{id}$ si et seulement si $p$ divise $k$. En particulier $c^p = \mathrm{id}$, et une transposition est sa propre inverse.
+:::
+
+::: demonstration
+Idée : $c$ fait avancer chaque $a_i$ d’un cran sur la boucle $a_1 \to a_2 \to \cdots \to a_p \to a_1$. Numérotons les indices modulo $p$ ($a_{p+1} = a_1$, $a_{p+2} = a_2$, etc.). Alors $c(a_i) = a_{i+1}$, donc $c^k(a_i) = a_{i+k}$ par récurrence sur $k$. Ainsi $c^k$ fixe $a_i$ si et seulement si $i + k \equiv i\ [p]$, c’est-à-dire si $p$ divise $k$ ; et $c^k$ fixe toujours les éléments hors du support. Les points 1 et 2 se lisent sur la définition.
+:::
+
+::: attention Deux écritures à ne pas confondre
+$(2\ 5\ 3)$ n’est pas la permutation qui envoie $1$ sur $2$, $2$ sur $5$ et $3$ sur $3$ : c’est le cycle $2 \mapsto 5 \mapsto 3 \mapsto 2$. Et l’ordre compte : $(1\ 2\ 3) \ne (1\ 3\ 2)$, le second est l’inverse du premier.
+:::
+
+### 3. Décomposition en produit de cycles à supports disjoints
+
+Suivons un élément $i$ : $i$, puis $\sigma(i)$, puis $\sigma^2(i)$… Comme l’ensemble $\{1, \dots, n\}$ est fini, on finit par revenir à $i$ : on décrit une boucle. Les boucles issues de deux éléments différents sont égales ou ne se rencontrent pas. Une permutation n’est donc qu’une juxtaposition de cycles qui tournent chacun de leur côté.
+
+::: propriete Deux cycles à supports disjoints commutent
+Si $c$ et $c'$ sont deux cycles de supports disjoints, alors $cc' = c'c$.
+:::
+
+::: demonstration
+Idée : chaque cycle ne bouge que les éléments de son support, et les deux supports ne se rencontrent pas. Notons $S$ et $S'$ ces supports, et soit $x \in \{1, \dots, n\}$.
+- Si $x \in S$, alors $x \notin S'$, donc $c'(x) = x$ et $cc'(x) = c(x)$. De plus $c(x) \in S$, donc $c(x) \notin S'$ et $c'c(x) = c(x)$.
+- Si $x \in S'$, on échange les rôles de $c$ et $c'$.
+- Si $x$ n’appartient à aucun des deux supports, $cc'(x) = x = c'c(x)$.
+:::
+
+::: theoreme Décomposition en produit de cycles à supports disjoints
+Toute permutation $\sigma \in S_n$ différente de l’identité s’écrit comme un produit de cycles à supports deux à deux disjoints :
+$$\sigma = c_1c_2 \cdots c_r$$
+Cette décomposition est unique à l’ordre des facteurs près, et ses facteurs commutent deux à deux.
+:::
+
+::: demonstration Idée de la démonstration (non exigible)
+On regroupe les éléments selon leurs boucles. Pour $x \in \{1, \dots, n\}$, la suite $x, \sigma(x), \sigma^2(x), \dots$ prend ses valeurs dans un ensemble fini : deux termes coïncident, $\sigma^i(x) = \sigma^j(x)$ avec $i \lt j$, et en composant par $\sigma^{-i}$, on obtient $\sigma^{j-i}(x) = x$. Si $p$ est le plus petit entier $k \ge 1$ tel que $\sigma^k(x) = x$, les éléments $x, \sigma(x), \dots, \sigma^{p-1}(x)$ sont distincts, et $\sigma$ les fait tourner comme le cycle $\big(x\ \sigma(x)\ \cdots\ \sigma^{p-1}(x)\big)$. Deux boucles sont égales ou disjointes, et $\sigma$ est le produit des cycles de ses boucles de longueur au moins $2$, qui commutent d’après la propriété précédente. Unicité : dans toute décomposition en cycles disjoints, le cycle qui contient $x$ envoie $x$ sur $\sigma(x)$, puis sur $\sigma^2(x)$, etc. : c’est forcément le cycle de la boucle de $x$.
+:::
+
+::: methode Décomposer une permutation en cycles
+1. Partir du plus petit entier non encore placé, et suivre ses images successives jusqu’à revenir à lui : on obtient un cycle.
+2. Recommencer avec le plus petit entier non encore placé.
+3. Ne pas écrire les points fixes (ce seraient des « cycles » de longueur $1$).
+
+Contrôle : chaque entier apparaît dans un seul cycle, ou bien il est fixe.
+:::
+
+::: exemple
+Dans $S_9$, soit
+$$\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\ 4 & 8 & 7 & 6 & 9 & 1 & 3 & 5 & 2 \end{pmatrix}$$
+On suit $1 \to 4 \to 6 \to 1$, puis $2 \to 8 \to 5 \to 9 \to 2$, puis $3 \to 7 \to 3$ : tous les entiers sont placés, et
+$$\sigma = (1\ 4\ 6)(2\ 8\ 5\ 9)(3\ 7)$$
+:::
+
+[IMAGE_3]
+
+::: remarque Calculer une puissance grâce aux cycles
+Comme les cycles $c_1, \dots, c_r$ commutent, $\sigma^k = c_1^k c_2^k \cdots c_r^k$ pour tout $k \in \mathbb{N}$, et chaque $c_i^k$ se calcule sur son seul support. Pour la permutation $\sigma$ ci-dessus et $k = 2026$ : $2026$ est pair, $2026 \equiv 1\ [3]$ et $2026 \equiv 2\ [4]$. Donc $(3\ 7)^{2026} = \mathrm{id}$, $(1\ 4\ 6)^{2026} = (1\ 4\ 6)$, et $(2\ 8\ 5\ 9)^{2026} = (2\ 8\ 5\ 9)^2$, qui envoie $2$ sur $5$, $5$ sur $2$, $8$ sur $9$ et $9$ sur $8$ :
+$$\sigma^{2026} = (1\ 4\ 6)(2\ 5)(8\ 9)$$
+:::
+
+## II. Transpositions et signature
+
+### 1. Toute permutation est un produit de transpositions
+
+Pour remettre dans l’ordre un jeu de cartes, il suffit d’échanger des cartes deux à deux, autant de fois qu’il le faut. Cette évidence pratique devient un théorème.
+
+[IMAGE_13]
+
+::: propriete Un cycle est un produit de transpositions
+Pour $p \ge 2$ et $a_1, \dots, a_p$ distincts :
+$$
+\begin{aligned}
+&(a_1\ a_2\ \cdots\ a_p) \\
+&= (a_1\ a_2)(a_2\ a_3) \cdots (a_{p-1}\ a_p)
+\end{aligned}
+$$
+Un cycle de longueur $p$ est donc un produit de $p - 1$ transpositions.
+:::
+
+::: demonstration
+Idée : une récurrence sur $p$, en isolant la première transposition. Pour $p = 2$, il n’y a rien à démontrer. Soit $p \ge 3$ ; vérifions que $(a_1\ a_2)(a_2\ a_3\ \cdots\ a_p) = (a_1\ a_2\ \cdots\ a_p)$ en suivant chaque élément (on applique d’abord le cycle de droite) :
+- $a_1$ est fixé par $(a_2\ \cdots\ a_p)$, puis envoyé sur $a_2$ ;
+- pour $2 \le k \le p - 1$, $a_k$ est envoyé sur $a_{k+1}$, que $(a_1\ a_2)$ fixe puisque $k + 1 \ge 3$ ;
+- $a_p$ est envoyé sur $a_2$, puis sur $a_1$ ;
+- les autres éléments sont fixés par les deux facteurs.
+
+L’hypothèse de récurrence, appliquée au cycle $(a_2\ \cdots\ a_p)$ de longueur $p - 1$, conclut.
+:::
+
+::: theoreme Décomposition en produit de transpositions
+Pour $n \ge 2$, toute permutation de $S_n$ est un produit de transpositions.
+:::
+
+::: demonstration
+Idée : décomposer en cycles, puis chaque cycle en transpositions. Si $\sigma = \mathrm{id}$, on écrit $\mathrm{id} = (1\ 2)(1\ 2)$. Sinon, $\sigma = c_1 \cdots c_r$ (cycles à supports disjoints), et chaque $c_i$ est un produit de transpositions d’après la propriété précédente.
+:::
+
+::: exemple
+Pour la permutation $\sigma = (1\ 4\ 6)(2\ 8\ 5\ 9)(3\ 7)$ de la partie I :
+$$\sigma = (1\ 4)(4\ 6)(2\ 8)(8\ 5)(5\ 9)(3\ 7)$$
+soit $2 + 3 + 1 = 6$ transpositions.
+:::
+
+::: attention La décomposition en transpositions n’est pas unique
+Dans $S_3$, $(1\ 2\ 3) = (1\ 2)(2\ 3)$, mais aussi $(1\ 2\ 3) = (1\ 3)(1\ 2)$, ou encore $(1\ 2\ 3) = (1\ 2)(2\ 3)(1\ 2)(1\ 2)$ : ni les transpositions, ni leur nombre ne sont imposés. En revanche, la **parité** de ce nombre est imposée : c’est le théorème suivant.
+:::
+
+### 2. La signature
+
+::: theoreme Signature
+Soit $n \ge 2$. Il existe un **unique** morphisme de groupes
+$$\varepsilon : S_n \to \{-1, 1\}$$
+qui envoie toute transposition sur $-1$ (l’ensemble $\{-1, 1\}$ étant un groupe pour la multiplication). On l’appelle la **signature**. Une permutation $\sigma$ est **paire** si $\varepsilon(\sigma) = 1$, **impaire** si $\varepsilon(\sigma) = -1$.
+:::
+
+::: demonstration
+Idée : l’unicité vient de ce que les transpositions « fabriquent » toutes les permutations. Si $\varepsilon$ et $\varepsilon'$ sont deux tels morphismes et si $\sigma = \tau_1 \cdots \tau_k$ est un produit de transpositions, alors
+$$\varepsilon(\sigma) = \varepsilon(\tau_1) \cdots \varepsilon(\tau_k) = (-1)^k$$
+et de même $\varepsilon'(\sigma) = (-1)^k$ : donc $\varepsilon = \varepsilon'$. L’existence est admise (sa démonstration n’est pas exigible) ; une construction, par le nombre d’« inversions » d’une permutation, est proposée en exercice.
+:::
+
+::: propriete Conséquences
+1. Si $\sigma$ est un produit de $k$ transpositions, alors $\varepsilon(\sigma) = (-1)^k$ : toutes les décompositions de $\sigma$ en transpositions ont un nombre de facteurs de même parité.
+2. Un cycle de longueur $p$ a pour signature $(-1)^{p-1}$.
+3. Si $\sigma = c_1 \cdots c_r$, produit de cycles à supports disjoints de longueurs $p_1, \dots, p_r$, alors
+   $$\varepsilon(\sigma) = (-1)^{p_1 - 1} \cdots (-1)^{p_r - 1}$$
+4. Pour tous $\sigma$, $\tau \in S_n$ : $\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau)$ et $\varepsilon(\sigma^{-1}) = \varepsilon(\sigma)$.
+5. Les permutations paires forment un sous-groupe de $S_n$, qui possède exactement $\dfrac{n!}{2}$ éléments.
+:::
+
+::: demonstration
+Idée : tout découle du caractère de morphisme. Le point 1 est le calcul fait pour l’unicité ; un cycle de longueur $p$ étant un produit de $p - 1$ transpositions, on en déduit le point 2, puis le point 3 en multipliant. Pour le point 4, $\varepsilon(\sigma^{-1}) = \varepsilon(\sigma)^{-1} = \varepsilon(\sigma)$, car $\varepsilon(\sigma) = \pm 1$. Pour le point 5, les permutations paires forment le noyau de $\varepsilon$, qui est un sous-groupe. De plus, l’application $\sigma \mapsto (1\ 2)\sigma$ est une bijection de $S_n$ (elle est sa propre réciproque) qui envoie les permutations paires sur les impaires, et inversement : il y en a autant de chaque sorte, soit $\dfrac{n!}{2}$.
+:::
+
+::: methode Calculer une signature
+Décomposer la permutation en cycles à supports disjoints, puis multiplier les signatures $(-1)^{p-1}$ de ces cycles. Une autre méthode, par le nombre d’inversions, est développée en exercice.
+:::
+
+::: exemple
+Pour $\sigma = (1\ 4\ 6)(2\ 8\ 5\ 9)(3\ 7)$ :
+$$\varepsilon(\sigma) = (-1)^2 \times (-1)^3 \times (-1)^1 = 1$$
+$\sigma$ est paire, ce qui est cohérent avec sa décomposition en $6$ transpositions.
+:::
+
+::: attention Longueur et parité
+Un cycle de longueur **impaire** est une permutation **paire** : $(1\ 2\ 3)$ a pour signature $(-1)^2 = 1$. C’est le nombre de transpositions, $p - 1$, qui compte, et non la longueur $p$.
+:::
+
+## III. Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs
+
+### 1. L’intuition : aire et volume orientés
+
+Dans le plan $\mathbb{R}^2$, muni de sa base canonique $(e_1, e_2)$, notons $\mathcal{A}(u, v)$ l’**aire orientée** du parallélogramme construit sur deux vecteurs $u$ et $v$ : c’est son aire, comptée positivement si l’on tourne de $u$ vers $v$ dans le sens direct (de moins d’un demi-tour), négativement sinon.
+
+[IMAGE_4]
+
+Les figures suggèrent quatre règles :
+1. $\mathcal{A}(e_1, e_2) = 1$ : le carré unité a pour aire $1$.
+2. $\mathcal{A}(u, u) = 0$ : un parallélogramme aplati a une aire nulle.
+3. $\mathcal{A}$ est linéaire par rapport à chacun des deux vecteurs. En prenant $v$ pour base, l’aire vaut « base × hauteur », et la hauteur dépend linéairement de $u$ : multiplier $u$ par $\lambda$ multiplie la hauteur par $\lambda$, et les hauteurs de $u$ et de $u'$ s’ajoutent.
+4. Ajouter à $u$ un multiple de $v$ ne change pas l’aire (même base, même hauteur), et échanger $u$ et $v$ change l’orientation : $\mathcal{A}(v, u) = -\mathcal{A}(u, v)$.
+
+[IMAGE_5]
+
+[IMAGE_6]
+
+Ces règles **suffisent** à calculer l’aire. Si $u = ae_1 + ce_2$ et $v = be_1 + de_2$, la linéarité par rapport à chaque vecteur donne
+$$
+\begin{aligned}
+\mathcal{A}(u, v) &= ab\,\mathcal{A}(e_1, e_1) + ad\,\mathcal{A}(e_1, e_2) \\
+&\quad + cb\,\mathcal{A}(e_2, e_1) + cd\,\mathcal{A}(e_2, e_2) \\
+&= ad - bc
+\end{aligned}
+$$
+car $\mathcal{A}(e_1, e_1) = \mathcal{A}(e_2, e_2) = 0$ et $\mathcal{A}(e_2, e_1) = -\mathcal{A}(e_1, e_2) = -1$. On retrouve le nombre $ad - bc$ du chapitre « Calcul matriciel ». Par exemple, pour $u = (3, 1)$ et $v = (1, 2)$, l’aire orientée vaut $3 \times 2 - 1 \times 1 = 5$.
+
+De même, dans $\mathbb{R}^3$, le **volume orienté** du parallélépipède construit sur trois vecteurs obéit aux mêmes règles : il vaut $1$ pour la base canonique, il est nul si deux des vecteurs sont égaux, et il est linéaire par rapport à chacun des trois vecteurs.
+
+[IMAGE_7]
+
+La suite du chapitre fait de ces règles une **définition**, valable dans tout espace vectoriel de dimension finie.
+
+### 2. Formes $n$-linéaires alternées
+
+Dans toute la suite du chapitre, $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$, et $E$ est un $\mathbb{K}$-espace vectoriel de dimension $n \ge 1$.
+
+::: definition Forme $n$-linéaire alternée
+Une application $f : E^n \to \mathbb{K}$ est une **forme $n$-linéaire** si elle est linéaire par rapport à chacune de ses $n$ variables, les autres étant fixées. Elle est **alternée** si $f(x_1, \dots, x_n) = 0$ dès que deux des vecteurs $x_1, \dots, x_n$ sont égaux.
+:::
+
+::: propriete Antisymétrie
+Si $f$ est une forme $n$-linéaire alternée, échanger deux des vecteurs (les autres restant à leur place) change $f(x_1, \dots, x_n)$ en son opposé.
+:::
+
+::: demonstration
+Idée : développer une expression que l’on sait nulle. Échangeons $x_i$ et $x_j$ ($i \ne j$) ; on n’écrit que les arguments placés aux places $i$ et $j$, les autres étant fixés. Comme $f$ est alternée, $f(x_i + x_j, x_i + x_j) = 0$. En développant par linéarité par rapport à chacune des deux places :
+$$
+\begin{aligned}
+0 &= f(x_i, x_i) + f(x_i, x_j) \\
+&\quad + f(x_j, x_i) + f(x_j, x_j)
+\end{aligned}
+$$
+Le premier et le dernier terme sont nuls (deux vecteurs égaux), donc $f(x_j, x_i) = -f(x_i, x_j)$.
+:::
+
+::: propriete Effet d’une permutation des vecteurs
+Si $f$ est une forme $n$-linéaire alternée, alors pour toute permutation $\sigma \in S_n$ et tous $x_1, \dots, x_n \in E$ :
+$$
+\begin{aligned}
+&f\big(x_{\sigma(1)}, \dots, x_{\sigma(n)}\big) \\
+&= \varepsilon(\sigma)\, f(x_1, \dots, x_n)
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : c’est vrai pour une transposition (antisymétrie), et toute permutation est un produit de transpositions. Pour une famille $x = (x_1, \dots, x_n)$, notons $x_\sigma = \big(x_{\sigma(1)}, \dots, x_{\sigma(n)}\big)$. Si $y = x_\sigma$, alors $y_{\sigma'(i)} = x_{\sigma\sigma'(i)}$ : ainsi $(x_\sigma)_{\sigma'} = x_{\sigma\sigma'}$. Disons qu’une permutation $\sigma$ est « bonne » si $f(x_\sigma) = \varepsilon(\sigma)f(x)$ pour toute famille $x$. L’identité et les transpositions sont bonnes. Si $\sigma$ et $\sigma'$ sont bonnes, alors
+$$
+\begin{aligned}
+f(x_{\sigma\sigma'}) &= f\big((x_\sigma)_{\sigma'}\big) \\
+&= \varepsilon(\sigma')f(x_\sigma) \\
+&= \varepsilon(\sigma')\varepsilon(\sigma)f(x)
+\end{aligned}
+$$
+et $\varepsilon(\sigma')\varepsilon(\sigma) = \varepsilon(\sigma\sigma')$ : le produit $\sigma\sigma'$ est bon. Toute permutation, produit de transpositions, est donc bonne.
+:::
+
+::: propriete Familles liées
+Soit $f$ une forme $n$-linéaire alternée sur $E$.
+1. Si la famille $(x_1, \dots, x_n)$ est liée, alors $f(x_1, \dots, x_n) = 0$.
+2. On ne change pas $f(x_1, \dots, x_n)$ en ajoutant à l’un des vecteurs une combinaison linéaire des **autres**.
+:::
+
+::: demonstration
+Idée : écrire le vecteur « de trop » comme combinaison linéaire des autres, puis développer.
+1. Si la famille est liée, l’un des vecteurs, disons $x_i$, est combinaison linéaire des autres : $x_i = \sum_{j \ne i} \lambda_jx_j$. Par linéarité par rapport à la place $i$, $f(x_1, \dots, x_n)$ est la somme des termes $\lambda_j f(x_1, \dots, x_j, \dots, x_n)$, où $x_j$ est placé à la place $i$. Chacun de ces termes contient deux fois le vecteur $x_j$ : il est nul.
+2. Remplacer $x_i$ par $x_i + y$, où $y$ est une combinaison linéaire des autres vecteurs, ajoute le terme obtenu en mettant $y$ à la place $i$ ; ce terme est nul d’après le point 1, puisque la famille correspondante est liée.
+:::
+
+### 3. Le déterminant dans une base
+
+Le théorème central du chapitre affirme que les règles de l’aire déterminent entièrement l’aire : une fois fixée la valeur sur une base, il n’y a qu’une forme $n$-linéaire alternée possible.
+
+::: theoreme Déterminant dans une base
+Soit $\mathcal{B} = (e_1, \dots, e_n)$ une base de $E$.
+1. Il existe une **unique** forme $n$-linéaire alternée $f$ sur $E$ telle que $f(e_1, \dots, e_n) = 1$. On la note $\operatorname{det}_{\mathcal{B}}$ : c’est le **déterminant dans la base** $\mathcal{B}$.
+2. Toute forme $n$-linéaire alternée $f$ sur $E$ est proportionnelle à $\operatorname{det}_{\mathcal{B}}$ : $f = f(e_1, \dots, e_n)\operatorname{det}_{\mathcal{B}}$.
+3. Si, pour tout $j$, $x_j = \sum_{i=1}^{n} a_{i,j}\,e_i$, alors
+   $$
+   \begin{aligned}
+   &\operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n) \\
+   &= \sum_{\sigma \in S_n} \varepsilon(\sigma) \prod_{j=1}^{n} a_{\sigma(j),j}
+   \end{aligned}
+   $$
+:::
+
+::: demonstration
+Idée : en développant par multilinéarité, une forme alternée se ramène à ses valeurs sur les vecteurs de la base rangés dans un certain ordre, c’est-à-dire à une permutation. Soit $f$ une forme $n$-linéaire alternée. En développant $f(x_1, \dots, x_n)$ par linéarité par rapport à chaque place, on obtient la somme, sur toutes les listes $(i_1, \dots, i_n)$ d’éléments de $\{1, \dots, n\}$, des termes
+$$a_{i_1,1} \cdots a_{i_n,n}\, f(e_{i_1}, \dots, e_{i_n})$$
+Si deux des indices sont égaux, $f(e_{i_1}, \dots, e_{i_n}) = 0$, car $f$ est alternée. Les listes restantes, formées d’indices distincts, sont exactement les listes $\big(\sigma(1), \dots, \sigma(n)\big)$ pour $\sigma \in S_n$, et $f(e_{\sigma(1)}, \dots, e_{\sigma(n)}) = \varepsilon(\sigma) f(e_1, \dots, e_n)$. Ainsi
+$$
+\begin{aligned}
+&f(x_1, \dots, x_n) \\
+&= f(e_1, \dots, e_n) \sum_{\sigma \in S_n} \varepsilon(\sigma) \prod_{j=1}^{n} a_{\sigma(j),j}
+\end{aligned}
+$$
+- **Unicité et point 2** : une forme $n$-linéaire alternée est entièrement déterminée par le nombre $f(e_1, \dots, e_n)$ ; si ce nombre vaut $1$, elle est donnée par la formule du point 3.
+- **Existence** (non exigible) : on vérifie que la formule du point 3 définit une forme $n$-linéaire (chaque terme est linéaire par rapport à chaque vecteur), alternée, et qu’elle vaut $1$ sur $\mathcal{B}$ (seul le terme de $\sigma = \mathrm{id}$ est non nul). Pour l’alternance, lorsque $x_k = x_l$, on regroupe chaque $\sigma$ avec $\sigma (k\ l)$ : les deux termes sont opposés.
+:::
+
+::: notation
+On écrit le déterminant en rangeant les coordonnées des vecteurs **en colonnes**, entre deux barres verticales :
+$$\operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n) = \begin{vmatrix} a_{1,1} & \cdots & a_{1,n} \\ \vdots & & \vdots \\ a_{n,1} & \cdots & a_{n,n} \end{vmatrix}$$
+:::
+
+::: exemple Les petites dimensions
+- Pour $n = 2$, $S_2 = \{\mathrm{id}, (1\ 2)\}$, et
+  $$\begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - cb$$
+  On retrouve l’aire orientée de la partie III.1.
+- Pour $n = 3$, les six permutations de $S_3$ donnent six termes : les trois permutations paires (l’identité et les deux cycles de longueur $3$) avec le signe $+$, les trois transpositions avec le signe $-$. C’est la **règle de Sarrus** :
+  $$
+  \begin{aligned}
+  &\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} \\
+  &= aei + bfg + cdh - ceg - bdi - afh
+  \end{aligned}
+  $$
+:::
+
+[IMAGE_8]
+
+::: attention La règle de Sarrus ne vaut qu’en dimension 3
+Pour $n = 4$, la formule compte $4! = 24$ termes, et non $8$ : recopier des colonnes « à la Sarrus » donne un résultat faux. En dimension $n \ge 4$, on calcule par les méthodes de la partie V.
+:::
+
+::: remarque Aire et volume orientés
+Dans $\mathbb{R}^2$ (resp. $\mathbb{R}^3$) muni de sa base canonique, $\det(u, v)$ est l’aire orientée du parallélogramme construit sur $u$ et $v$ (resp. $\det(u, v, w)$ est le volume orienté du parallélépipède construit sur $u$, $v$, $w$) : l’aire orientée vérifie les règles de la partie III.1, et le théorème dit qu’une seule forme les vérifie. La valeur absolue du déterminant donne l’aire (le volume) ; son signe donne l’orientation : la base $(u, v)$ (resp. $(u, v, w)$) est dite **directe** quand le déterminant est strictement positif.
+:::
+
+::: remarque Une formule théorique
+La somme compte $n!$ termes : $6$ pour $n = 3$, mais $3\,628\,800$ pour $n = 10$. Elle sert à démontrer des propriétés, rarement à calculer.
+:::
+
+### 4. Changement de base, caractérisation des bases
+
+::: propriete Changement de base
+Si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$, alors
+$$\operatorname{det}_{\mathcal{B}'} = \operatorname{det}_{\mathcal{B}'}(\mathcal{B}) \operatorname{det}_{\mathcal{B}}$$
+En particulier, $\operatorname{det}_{\mathcal{B}'}(\mathcal{B}) \times \operatorname{det}_{\mathcal{B}}(\mathcal{B}') = 1$.
+:::
+
+::: demonstration
+Idée : $\operatorname{det}_{\mathcal{B}'}$ est une forme $n$-linéaire alternée, que le point 2 du théorème compare à $\operatorname{det}_{\mathcal{B}}$ : on obtient l’égalité annoncée. En l’appliquant à la famille $\mathcal{B}'$, on trouve $1 = \operatorname{det}_{\mathcal{B}'}(\mathcal{B}') = \operatorname{det}_{\mathcal{B}'}(\mathcal{B}) \operatorname{det}_{\mathcal{B}}(\mathcal{B}')$.
+:::
+
+::: theoreme Caractérisation des bases
+Soit $\mathcal{B}$ une base de $E$. Une famille $(x_1, \dots, x_n)$ de $n$ vecteurs de $E$ est une base de $E$ si et seulement si
+$$\operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n) \ne 0$$
+:::
+
+::: demonstration
+Idée : une famille liée annule toute forme alternée, tandis qu’une base a un déterminant inversible.
+- Si $(x_1, \dots, x_n)$ n’est pas une base, elle est liée (en dimension $n$, une famille libre de $n$ vecteurs est une base), donc $\operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n) = 0$.
+- Si $\mathcal{B}' = (x_1, \dots, x_n)$ est une base, alors $\operatorname{det}_{\mathcal{B}}(\mathcal{B}') \times \operatorname{det}_{\mathcal{B}'}(\mathcal{B}) = 1$, donc $\operatorname{det}_{\mathcal{B}}(\mathcal{B}') \ne 0$.
+:::
+
+::: methode Montrer que $n$ vecteurs forment une base
+En dimension $n$, on écrit les coordonnées des $n$ vecteurs dans une base connue, et l’on calcule **un seul nombre** : la famille est une base si et seulement si ce déterminant est non nul. C’est souvent plus rapide que de résoudre un système, surtout en présence d’un paramètre.
+:::
+
+::: exemple
+Dans $\mathbb{R}_2[X]$, muni de la base canonique $(1, X, X^2)$, les polynômes $1 + X$, $X + X^2$ et $1 + X^2$ ont pour coordonnées les colonnes du déterminant suivant, calculé par la règle de Sarrus :
+$$
+\begin{aligned}
+\begin{vmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{vmatrix} &= 1 + 0 + 1 - 0 - 0 - 0 \\
+&= 2
+\end{aligned}
+$$
+Il est non nul : $(1 + X,\ X + X^2,\ 1 + X^2)$ est une base de $\mathbb{R}_2[X]$.
+:::
+
+## IV. Déterminant d’un endomorphisme, d’une matrice carrée
+
+### 1. Déterminant d’un endomorphisme
+
+Une application linéaire du plan transforme le carré unité en un parallélogramme, et un quadrillage en un quadrillage de parallélogrammes tous identiques : elle multiplie **toutes** les aires par un même facteur. Ce facteur, avec son signe, est le déterminant de l’application.
+
+[IMAGE_9]
+
+Pour une famille $\mathcal{B} = (e_1, \dots, e_n)$ et $u \in \mathcal{L}(E)$, on note $u(\mathcal{B})$ la famille $\big(u(e_1), \dots, u(e_n)\big)$.
+
+::: theoreme Déterminant d’un endomorphisme
+Soit $u \in \mathcal{L}(E)$. Le scalaire $\operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B})\big)$ ne dépend pas de la base $\mathcal{B}$ de $E$ choisie : on l’appelle le **déterminant** de $u$, noté $\det u$. De plus, pour toute base $\mathcal{B}$ et tous $x_1, \dots, x_n \in E$ :
+$$
+\begin{aligned}
+&\operatorname{det}_{\mathcal{B}}\big(u(x_1), \dots, u(x_n)\big) \\
+&= \det u \times \operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n)
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : l’application $(x_1, \dots, x_n) \mapsto \operatorname{det}_{\mathcal{B}}\big(u(x_1), \dots, u(x_n)\big)$ est une forme $n$-linéaire alternée (car $u$ est linéaire) ; elle est donc proportionnelle à $\operatorname{det}_{\mathcal{B}}$, et l’on obtient le coefficient en l’évaluant sur $\mathcal{B}$. Cela prouve la formule, avec $d_{\mathcal{B}} = \operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B})\big)$ à la place de $\det u$. Soit $\mathcal{B}'$ une autre base ; avec le changement de base, puis cette formule :
+$$
+\begin{aligned}
+d_{\mathcal{B}'} &= \operatorname{det}_{\mathcal{B}'}\big(u(\mathcal{B}')\big) \\
+&= \operatorname{det}_{\mathcal{B}'}(\mathcal{B}) \operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B}')\big) \\
+&= \operatorname{det}_{\mathcal{B}'}(\mathcal{B})\, d_{\mathcal{B}} \operatorname{det}_{\mathcal{B}}(\mathcal{B}') \\
+&= d_{\mathcal{B}}
+\end{aligned}
+$$
+:::
+
+::: remarque Interprétation géométrique
+Dans $\mathbb{R}^2$ (resp. $\mathbb{R}^3$), $u$ transforme le carré (resp. le cube) unité en un parallélogramme (resp. un parallélépipède) de mesure $|\det u|$, et multiplie toutes les aires orientées (resp. tous les volumes orientés) par $\det u$. Un déterminant négatif signale un renversement d’orientation, comme dans un miroir.
+:::
+
+::: exemple Quelques endomorphismes de référence
+- $\det(\mathrm{id}_E) = 1$ et, pour une homothétie, $\det(\lambda\,\mathrm{id}_E) = \lambda^n$, car $\operatorname{det}_{\mathcal{B}}(\lambda e_1, \dots, \lambda e_n) = \lambda^n$ par linéarité par rapport à chaque place.
+- Supposons $E = F \oplus G$, avec $F$ et $G$ non nuls, et prenons une base adaptée : une base de $F$ suivie d’une base de $G$. La symétrie $s$ par rapport à $F$ parallèlement à $G$ fixe les premiers vecteurs et change les suivants en leurs opposés ; par linéarité, $\det s = (-1)^{\dim G}$. Le projecteur $p$ sur $F$ parallèlement à $G$ annule les vecteurs de $G$ : la famille $p(\mathcal{B})$ contient le vecteur nul, et $\det p = 0$.
+- Dans $\mathbb{R}^2$, la rotation $r$ d’angle $\theta$ envoie $e_1$ sur $(\cos\theta, \sin\theta)$ et $e_2$ sur $(-\sin\theta, \cos\theta)$ ; donc $\det r = \cos^2\theta + \sin^2\theta = 1$ : une rotation conserve les aires et l’orientation.
+:::
+
+::: theoreme Déterminant d’une composée, automorphismes
+Pour tous $u$, $v \in \mathcal{L}(E)$ :
+$$\det(v \circ u) = \det v \times \det u$$
+L’endomorphisme $u$ est un automorphisme si et seulement si $\det u \ne 0$, et dans ce cas
+$$\det\big(u^{-1}\big) = \frac{1}{\det u}$$
+Ainsi, l’application $u \mapsto \det u$ induit un morphisme de groupes de $\mathrm{GL}(E)$ sur $\mathbb{K}^*$ (il est surjectif).
+:::
+
+::: demonstration
+Idée : appliquer la formule du théorème précédent, avec $x_j = u(e_j)$.
+- En notant $v\big(u(\mathcal{B})\big)$ la famille des $v\big(u(e_j)\big)$ :
+  $$
+  \begin{aligned}
+  \det(v \circ u) &= \operatorname{det}_{\mathcal{B}}\big(v(u(\mathcal{B}))\big) \\
+  &= \det v \times \operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B})\big) \\
+  &= \det v \det u
+  \end{aligned}
+  $$
+- $u$ est un automorphisme si et seulement si l’image $u(\mathcal{B})$ de la base $\mathcal{B}$ est une base de $E$ (chapitre « Espaces vectoriels et applications linéaires »), c’est-à-dire si et seulement si $\operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B})\big) \ne 0$.
+- Si $u$ est un automorphisme :
+  $$
+  \begin{aligned}
+  \det u \times \det(u^{-1}) &= \det(u \circ u^{-1}) \\
+  &= \det(\mathrm{id}_E) = 1
+  \end{aligned}
+  $$
+- Surjectivité : pour $\lambda \in \mathbb{K}^*$, l’endomorphisme qui envoie $e_1$ sur $\lambda e_1$ et fixe $e_2, \dots, e_n$ est un automorphisme de déterminant $\lambda$.
+:::
+
+::: attention Le déterminant n’est pas linéaire
+$\det(u + v) \ne \det u + \det v$ en général : par exemple, $\det(\mathrm{id}_E + \mathrm{id}_E) = 2^n$, et non $2$. De même, $\det(\lambda u) = \lambda^n \det u$, et non $\lambda \det u$.
+:::
+
+### 2. Déterminant d’une matrice carrée
+
+::: definition Déterminant d’une matrice carrée
+Le **déterminant** d’une matrice $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$ est le déterminant de ses colonnes dans la base canonique de $\mathbb{K}^n$ :
+$$\det A = \sum_{\sigma \in S_n} \varepsilon(\sigma) \prod_{j=1}^{n} a_{\sigma(j),j}$$
+On le note aussi en remplaçant les parenthèses de la matrice par des barres verticales.
+:::
+
+::: propriete Matrice d’un endomorphisme
+Si $u \in \mathcal{L}(E)$ a pour matrice $A$ dans une base $\mathcal{B}$, alors $\det u = \det A$. En particulier, $\det A$ est le déterminant de l’endomorphisme $X \mapsto AX$ de $\mathbb{K}^n$.
+:::
+
+::: demonstration
+Idée : les deux nombres sont donnés par la même formule. La colonne $j$ de $A$ contient les coordonnées de $u(e_j)$ dans $\mathcal{B}$ ; la formule du déterminant dans une base donne donc $\operatorname{det}_{\mathcal{B}}\big(u(\mathcal{B})\big) = \det A$.
+:::
+
+::: theoreme Propriétés du déterminant des matrices
+Soient $A$, $B \in \mathcal{M}_n(\mathbb{K})$ et $\lambda \in \mathbb{K}$.
+1. $\det$ est une forme $n$-linéaire alternée des **colonnes** de la matrice, et $\det(I_n) = 1$.
+2. $\det(\lambda A) = \lambda^n \det A$.
+3. $\det(AB) = \det A \det B$.
+4. $A$ est inversible si et seulement si $\det A \ne 0$, et alors $\det(A^{-1}) = \dfrac{1}{\det A}$ : $\det$ induit un morphisme de groupes surjectif de $\mathrm{GL}_n(\mathbb{K})$ sur $\mathbb{K}^*$.
+5. Deux matrices semblables ont le même déterminant.
+6. $\det(A^\top) = \det A$ ; par conséquent, $\det$ est aussi une forme $n$-linéaire alternée des **lignes** de la matrice.
+:::
+
+::: demonstration
+Idée : les points 1 à 5 se déduisent des endomorphismes ; le point 6 se lit sur la formule.
+1. C’est la définition, dans la base canonique de $\mathbb{K}^n$, dont la matrice est $I_n$.
+2. Chacune des $n$ colonnes est multipliée par $\lambda$, et $\det$ est linéaire par rapport à chacune d’elles.
+3. L’endomorphisme $X \mapsto ABX$ de $\mathbb{K}^n$ est la composée de $X \mapsto BX$, suivi de $X \mapsto AX$ : on applique le déterminant d’une composée.
+4. $A$ est inversible si et seulement si $X \mapsto AX$ est un automorphisme de $\mathbb{K}^n$ (chapitre « Matrices ») ; pour la surjectivité, $\operatorname{diag}(\lambda, 1, \dots, 1)$ a pour déterminant $\lambda$.
+5. D’après 3 et 4 :
+   $$
+   \begin{aligned}
+   &\det(P^{-1}AP) \\
+   &= \det(P^{-1}) \det A \det P \\
+   &= \det A
+   \end{aligned}
+   $$
+6. Le coefficient d’indice $(i, j)$ de $A^\top$ est $a_{j,i}$, donc
+   $$\det(A^\top) = \sum_{\sigma \in S_n} \varepsilon(\sigma) \prod_{j=1}^{n} a_{j,\sigma(j)}$$
+   Dans le produit, on renumérote les facteurs avec $i = \sigma(j)$, c’est-à-dire $j = \sigma^{-1}(i)$ : il devient $\prod_{i=1}^{n} a_{\sigma^{-1}(i),i}$. Comme $\varepsilon(\sigma) = \varepsilon(\sigma^{-1})$, et comme $\sigma \mapsto \sigma^{-1}$ est une bijection de $S_n$, la somme obtenue est celle qui définit $\det A$. Enfin, les lignes de $A$ sont les colonnes de $A^\top$.
+:::
+
+::: attention Les pièges du déterminant
+- $\det(A + B) \ne \det A + \det B$ en général : $\det(I_2 + I_2) = 4$, alors que $\det I_2 + \det I_2 = 2$.
+- $\det(\lambda A) = \lambda^n \det A$, et non $\lambda \det A$ ; en particulier, $\det(-A) = (-1)^n \det A$.
+- $AB \ne BA$ en général, mais $\det(AB) = \det(BA)$ pour des matrices **carrées**.
+:::
+
+::: exemple Une matrice antisymétrique d’ordre impair n’est pas inversible
+Soit $A \in \mathcal{M}_n(\mathbb{R})$ telle que $A^\top = -A$, avec $n$ impair. Alors
+$$
+\begin{aligned}
+\det A &= \det(A^\top) = \det(-A) \\
+&= (-1)^n \det A = -\det A
+\end{aligned}
+$$
+donc $\det A = 0$ : $A$ n’est pas inversible. Pour $n$ pair, c’est faux : la matrice antisymétrique $\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$ a pour déterminant $1$.
+:::
+
+::: remarque Un nouvel invariant de similitude
+Avec le rang et la trace (chapitre « Matrices »), le déterminant est un invariant de similitude : deux matrices de déterminants différents ne sont pas semblables.
+:::
+
+## V. Calcul des déterminants
+
+La formule à $n!$ termes devient vite inutilisable : $24$ termes pour $n = 4$, $120$ pour $n = 5$. On calcule en simplifiant d’abord le déterminant, grâce aux opérations élémentaires, puis en le ramenant à des déterminants plus petits ou triangulaires.
+
+### 1. Opérations élémentaires
+
+::: theoreme Effet des opérations élémentaires
+Sur les colonnes d’une matrice carrée, et de même sur ses lignes :
+1. échanger deux colonnes multiplie le déterminant par $-1$ ;
+2. multiplier une colonne par un scalaire $\lambda$ multiplie le déterminant par $\lambda$ ;
+3. ajouter à une colonne une combinaison linéaire des **autres** colonnes ne change pas le déterminant.
+:::
+
+::: demonstration
+Idée : ce sont les trois propriétés d’une forme $n$-linéaire alternée. Le point 1 est l’antisymétrie, le point 2 la linéarité par rapport à une colonne, le point 3 la propriété des familles liées. Pour les lignes, on applique ces résultats à $A^\top$, qui a le même déterminant que $A$.
+:::
+
+Le point 3 est l’arme principale : il crée des zéros sans rien changer. Géométriquement, c’est le glissement d’un côté du parallélogramme parallèlement à l’autre, qui conserve l’aire :
+
+[IMAGE_10]
+
+::: attention Deux erreurs classiques
+- L’opération $C_1 \leftarrow 2C_1 + C_2$ multiplie le déterminant par $2$ : seule l’addition d’une combinaison linéaire des **autres** colonnes est gratuite.
+- Les opérations s’effectuent **l’une après l’autre**. Effectuer « en même temps » $C_1 \leftarrow C_1 - C_2$ et $C_2 \leftarrow C_2 - C_1$, à partir des anciennes colonnes, produirait deux colonnes opposées, donc un déterminant nul, quel que soit le déterminant de départ.
+:::
+
+### 2. Matrices triangulaires
+
+::: theoreme Déterminant d’une matrice triangulaire
+Le déterminant d’une matrice triangulaire, supérieure ou inférieure, est le produit de ses coefficients diagonaux :
+$$\begin{vmatrix} a_{1,1} & \ast & \cdots & \ast \\ 0 & a_{2,2} & \ddots & \vdots \\ \vdots & \ddots & \ddots & \ast \\ 0 & \cdots & 0 & a_{n,n} \end{vmatrix}$$
+vaut $a_{1,1}a_{2,2} \cdots a_{n,n}$.
+:::
+
+::: demonstration
+Idée : dans la formule du déterminant, un seul terme peut être non nul. Soit $A$ triangulaire supérieure : $a_{i,j} = 0$ dès que $i \gt j$. Le terme associé à $\sigma$ contient les facteurs $a_{\sigma(j),j}$ ; il est nul dès qu’il existe $j$ tel que $\sigma(j) \gt j$. Supposons donc $\sigma(j) \le j$ pour tout $j$. Alors $\sigma(1) = 1$ ; puis $\sigma(2) \le 2$ et $\sigma(2) \ne \sigma(1)$, donc $\sigma(2) = 2$ ; de proche en proche, $\sigma(j) = j$ pour tout $j$. Seul le terme de l’identité, $a_{1,1} \cdots a_{n,n}$, subsiste. Pour une matrice triangulaire inférieure, on passe à la transposée.
+:::
+
+On retrouve qu’une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls (chapitre « Calcul matriciel »).
+
+::: methode La méthode du pivot
+Pour calculer un déterminant d’ordre $n \ge 4$, on se ramène à une matrice triangulaire par des opérations élémentaires, comme dans la méthode du pivot de Gauss, en tenant compte des facteurs introduits : $-1$ pour chaque échange de lignes, $\lambda$ pour chaque ligne multipliée par $\lambda$. Le nombre d’opérations est de l’ordre de $n^3$, contre $n!$ pour la formule.
+:::
+
+::: exemple
+Calculons
+$$\Delta = \begin{vmatrix} 0 & 1 & 2 & 1 \\ 1 & 2 & 0 & 1 \\ 2 & 3 & 1 & 4 \\ 1 & 1 & 2 & 1 \end{vmatrix}$$
+On échange $L_1$ et $L_2$ pour avoir un pivot non nul, ce qui change le signe ; puis $L_3 \leftarrow L_3 - 2L_1$ et $L_4 \leftarrow L_4 - L_1$, qui ne changent rien :
+$$\Delta = -\begin{vmatrix} 1 & 2 & 0 & 1 \\ 0 & 1 & 2 & 1 \\ 0 & -1 & 1 & 2 \\ 0 & -1 & 2 & 0 \end{vmatrix}$$
+Puis $L_3 \leftarrow L_3 + L_2$ et $L_4 \leftarrow L_4 + L_2$, et enfin $L_4 \leftarrow L_4 - \dfrac{4}{3}L_3$ :
+$$\Delta = -\begin{vmatrix} 1 & 2 & 0 & 1 \\ 0 & 1 & 2 & 1 \\ 0 & 0 & 3 & 3 \\ 0 & 0 & 0 & -3 \end{vmatrix}$$
+La matrice est triangulaire : $\Delta = -\big(1 \times 1 \times 3 \times (-3)\big) = 9$.
+:::
+
+### 3. Développement selon une ligne ou une colonne
+
+Une autre façon de réduire la taille consiste à exprimer un déterminant d’ordre $n$ à l’aide de déterminants d’ordre $n - 1$.
+
+::: definition Mineurs, cofacteurs
+Soient $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$, avec $n \ge 2$, et $1 \le i, j \le n$. Le **mineur** $\Delta_{i,j}$ est le déterminant de la matrice carrée d’ordre $n - 1$ obtenue en supprimant la ligne $i$ et la colonne $j$ de $A$. Le **cofacteur** d’indice $(i, j)$ est le scalaire $(-1)^{i+j}\Delta_{i,j}$.
+:::
+
+[IMAGE_11]
+
+::: theoreme Développement selon une colonne ou selon une ligne
+Soit $A \in \mathcal{M}_n(\mathbb{K})$, avec $n \ge 2$. Pour toute colonne $j$ :
+$$\det A = \sum_{i=1}^{n} (-1)^{i+j} a_{i,j}\Delta_{i,j}$$
+Pour toute ligne $i$ :
+$$\det A = \sum_{j=1}^{n} (-1)^{i+j} a_{i,j}\Delta_{i,j}$$
+:::
+
+::: demonstration
+Idée : la linéarité par rapport à la colonne $j$ découpe $\det A$ en $n$ morceaux, et chaque morceau se ramène à un déterminant d’ordre $n - 1$.
+- Notons $C_1, \dots, C_n$ les colonnes de $A$ et $(E_1, \dots, E_n)$ la base canonique de $\mathbb{K}^n$. Comme $C_j = \sum_i a_{i,j}E_i$, la linéarité par rapport à la colonne $j$ donne $\det A = \sum_i a_{i,j}D_i$, où $D_i$ est le déterminant de la matrice obtenue en remplaçant la colonne $C_j$ par $E_i$.
+- Calcul de $D_i$. On amène la colonne $j$ en première position par $j - 1$ échanges de colonnes voisines, puis la ligne $i$ en première position par $i - 1$ échanges de lignes voisines : on obtient le signe $(-1)^{i+j-2} = (-1)^{i+j}$. La nouvelle matrice a pour première colonne $E_1$ ; en dessous de sa première ligne et à droite de sa première colonne, on trouve la matrice obtenue en supprimant la ligne $i$ et la colonne $j$ de $A$. En retranchant à chaque colonne $k \ge 2$ le bon multiple de la première colonne, on annule le reste de la première ligne sans changer le déterminant.
+- Il reste à voir que le déterminant de la matrice $\begin{pmatrix} 1 & 0 \\ 0 & M \end{pmatrix}$ (écrite par blocs) vaut $\det M$ pour $M \in \mathcal{M}_{n-1}(\mathbb{K})$ : en fonction des colonnes de $M$, c’est une forme $(n-1)$-linéaire alternée qui vaut $1$ en $I_{n-1}$, donc c’est $\det M$ par unicité. Ainsi $D_i = (-1)^{i+j}\Delta_{i,j}$.
+- Le développement selon une ligne s’obtient en appliquant le précédent à $A^\top$.
+:::
+
+::: methode Développer intelligemment
+On développe selon la ligne ou la colonne qui contient le plus de zéros : seuls les coefficients non nuls produisent un terme. Le signe $(-1)^{i+j}$ se lit sur un damier qui commence par $+$ en haut à gauche. Le plus souvent, on **crée d’abord des zéros** par opérations élémentaires, puis on développe.
+:::
+
+::: exemple
+Dans
+$$\Delta = \begin{vmatrix} 2 & 0 & 1 & 3 \\ 1 & 0 & 0 & 2 \\ 0 & 4 & 1 & 1 \\ 3 & 0 & 2 & 1 \end{vmatrix}$$
+la deuxième colonne ne contient qu’un coefficient non nul, $a_{3,2} = 4$, de signe $(-1)^{3+2} = -1$ :
+$$\Delta = -4\begin{vmatrix} 2 & 1 & 3 \\ 1 & 0 & 2 \\ 3 & 2 & 1 \end{vmatrix}$$
+On développe ce déterminant selon sa deuxième ligne, qui contient un zéro (signes $-$, $+$, $-$) :
+$$
+\begin{aligned}
+\begin{vmatrix} 2 & 1 & 3 \\ 1 & 0 & 2 \\ 3 & 2 & 1 \end{vmatrix} &= -1\begin{vmatrix} 1 & 3 \\ 2 & 1 \end{vmatrix} - 2\begin{vmatrix} 2 & 1 \\ 3 & 2 \end{vmatrix} \\
+&= -1 \times (-5) - 2 \times 1 \\
+&= 3
+\end{aligned}
+$$
+Ainsi $\Delta = -4 \times 3 = -12$.
+:::
+
+### 4. Le déterminant de Vandermonde
+
+::: theoreme Déterminant de Vandermonde
+Pour $n \ge 2$ et $a_1, \dots, a_n \in \mathbb{K}$, on note $V(a_1, \dots, a_n)$ le déterminant
+$$\begin{vmatrix} 1 & 1 & \cdots & 1 \\ a_1 & a_2 & \cdots & a_n \\ \vdots & \vdots & & \vdots \\ a_1^{n-1} & a_2^{n-1} & \cdots & a_n^{n-1} \end{vmatrix}$$
+Alors
+$$V(a_1, \dots, a_n) = \prod_{1 \le i \lt j \le n} (a_j - a_i)$$
+En particulier, $V(a_1, \dots, a_n) \ne 0$ si et seulement si les $a_i$ sont deux à deux distincts.
+:::
+
+::: demonstration
+Idée : faire apparaître des zéros sous le premier coefficient, factoriser, et se ramener au déterminant de Vandermonde d’ordre $n - 1$. On raisonne par récurrence sur $n$. Pour $n = 2$, $V(a_1, a_2) = a_2 - a_1$. Soit $n \ge 3$ ; notons $L_1, \dots, L_n$ les lignes. On effectue, **de la dernière à la deuxième**, les opérations $L_k \leftarrow L_k - a_1L_{k-1}$ : chacune ajoute à une ligne un multiple d’une autre ligne, pas encore modifiée, et ne change pas le déterminant. Le coefficient de la ligne $k$ et de la colonne $j$ devient
+$$a_j^{k-1} - a_1a_j^{k-2} = a_j^{k-2}(a_j - a_1)$$
+et la première colonne devient $(1, 0, \dots, 0)$. On développe selon cette colonne, puis on factorise $a_j - a_1$ dans chaque colonne $j \ge 2$ :
+$$
+\begin{aligned}
+&V(a_1, \dots, a_n) \\
+&= \prod_{j=2}^{n} (a_j - a_1) \times V(a_2, \dots, a_n)
+\end{aligned}
+$$
+L’hypothèse de récurrence donne la formule. Enfin, un produit est nul si et seulement si l’un de ses facteurs l’est, c’est-à-dire si deux des $a_i$ sont égaux.
+:::
+
+::: propriete Lien avec les polynômes de Lagrange
+Soient $a_1, \dots, a_n$ des éléments de $\mathbb{K}$ deux à deux distincts, et
+$$\varphi : \mathbb{K}_{n-1}[X] \to \mathbb{K}^n$$
+$$P \mapsto \big(P(a_1), \dots, P(a_n)\big)$$
+Dans les bases canoniques, la matrice de $\varphi$ est la transposée de la matrice de Vandermonde : elle est inversible, et $\varphi$ est un isomorphisme. Pour toutes valeurs $y_1, \dots, y_n$, il existe donc un unique $P \in \mathbb{K}_{n-1}[X]$ tel que $P(a_i) = y_i$ pour tout $i$ : c’est le théorème d’interpolation de Lagrange. Les polynômes de Lagrange $L_1, \dots, L_n$ sont les antécédents par $\varphi$ des vecteurs de la base canonique de $\mathbb{K}^n$ ; les colonnes de la matrice inverse contiennent leurs coefficients.
+:::
+
+::: demonstration
+Idée : lire la matrice colonne par colonne. La colonne $k$ contient les coordonnées de $\varphi(X^{k-1}) = (a_1^{k-1}, \dots, a_n^{k-1})$ : c’est la ligne $k$ de la matrice de Vandermonde. Une matrice et sa transposée ont le même déterminant, ici $V(a_1, \dots, a_n) \ne 0$. Enfin, $L_k$ est l’unique polynôme de $\mathbb{K}_{n-1}[X]$ qui vaut $1$ en $a_k$ et $0$ aux autres $a_i$ : $\varphi(L_k)$ est le $k$-ième vecteur de la base canonique, donc la colonne $k$ de la matrice de $\varphi^{-1}$ contient les coordonnées de $L_k$.
+:::
+
+::: exemple Les nœuds $-1$, $0$ et $1$
+La matrice de $\varphi$, pour $a_1 = -1$, $a_2 = 0$ et $a_3 = 1$, et son inverse sont
+$$M = \begin{pmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \end{pmatrix}$$
+$$M^{-1} = \frac{1}{2}\begin{pmatrix} 0 & 2 & 0 \\ -1 & 0 & 1 \\ 1 & -2 & 1 \end{pmatrix}$$
+avec $\det M = V(-1, 0, 1) = 1 \times 2 \times 1 = 2$. Les colonnes de $M^{-1}$ donnent les polynômes de Lagrange :
+$$L_1 = \frac{X^2 - X}{2}$$
+$$L_2 = 1 - X^2$$
+$$L_3 = \frac{X^2 + X}{2}$$
+:::
+
+[IMAGE_12]
+
+## VI. La comatrice
+
+Au chapitre « Calcul matriciel », on a vu que $A\tilde{A} = \tilde{A}A = (ad - bc)I_2$ pour $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ et $\tilde{A} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$. Les cofacteurs permettent de généraliser la matrice $\tilde{A}$ à toute taille.
+
+::: definition Comatrice
+La **comatrice** d’une matrice $A \in \mathcal{M}_n(\mathbb{K})$, avec $n \ge 2$, est la matrice de ses cofacteurs :
+$$\operatorname{Com}(A) = \big((-1)^{i+j}\Delta_{i,j}\big)_{1 \le i, j \le n}$$
+:::
+
+::: theoreme Comatrice et inverse
+Pour toute matrice $A \in \mathcal{M}_n(\mathbb{K})$ :
+$$
+\begin{aligned}
+A\operatorname{Com}(A)^\top &= \operatorname{Com}(A)^\top A \\
+&= \det(A)\,I_n
+\end{aligned}
+$$
+Par conséquent, si $A$ est inversible :
+$$A^{-1} = \frac{1}{\det A}\operatorname{Com}(A)^\top$$
+:::
+
+::: demonstration
+Idée : chaque coefficient du produit est un développement selon une ligne, soit de $A$ elle-même, soit d’une matrice qui a deux lignes égales. Le coefficient d’indice $(i, k)$ de $A\operatorname{Com}(A)^\top$ vaut
+$$\sum_{j=1}^{n} a_{i,j}(-1)^{k+j}\Delta_{k,j}$$
+- Si $k = i$, c’est le développement de $\det A$ selon la ligne $i$.
+- Si $k \ne i$, soit $A'$ la matrice obtenue en remplaçant la ligne $k$ de $A$ par une copie de la ligne $i$. Les mineurs $\Delta_{k,j}$ de $A'$ et de $A$ sont les mêmes, puisqu’on supprime la ligne $k$ ; la somme est donc le développement de $\det A'$ selon sa ligne $k$. Or $A'$ a deux lignes égales : $\det A' = 0$.
+
+Ainsi $A\operatorname{Com}(A)^\top = \det(A)\,I_n$. L’autre égalité s’obtient de même, avec des développements selon les colonnes. Si $\det A \ne 0$, on divise par $\det A$.
+:::
+
+::: exemple L’ordre 2
+Pour $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, les mineurs sont $\Delta_{1,1} = d$, $\Delta_{1,2} = c$, $\Delta_{2,1} = b$ et $\Delta_{2,2} = a$, d’où
+$$\operatorname{Com}(A) = \begin{pmatrix} d & -c \\ -b & a \end{pmatrix}$$
+et $\operatorname{Com}(A)^\top = \tilde{A}$ : on retrouve la formule du chapitre « Calcul matriciel ».
+:::
+
+::: exemple Un inverse d’ordre 3
+Soit
+$$A = \begin{pmatrix} 1 & 2 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$$
+Par la règle de Sarrus, $\det A = 1 + 2 + 0 - 0 - 0 - 0 = 3$. On calcule les neuf cofacteurs ; par exemple $(-1)^{1+2}\Delta_{1,2} = -(0 \times 1 - 1 \times 1) = 1$. On obtient
+$$\operatorname{Com}(A) = \begin{pmatrix} 1 & 1 & -1 \\ -2 & 1 & 2 \\ 2 & -1 & 1 \end{pmatrix}$$
+d’où
+$$A^{-1} = \frac{1}{3}\begin{pmatrix} 1 & -2 & 2 \\ 1 & 1 & -1 \\ -1 & 2 & 1 \end{pmatrix}$$
+Contrôle : la première ligne de $A$ multipliée par la première colonne de $3A^{-1}$ donne $1 + 2 + 0 = 3$, et par la deuxième, $-2 + 2 + 0 = 0$.
+:::
+
+::: remarque À quoi sert la comatrice
+Pour inverser une matrice d’ordre $n \ge 4$, la méthode du pivot est bien plus économique : la formule demande $n^2$ déterminants d’ordre $n - 1$. La comatrice sert surtout à **raisonner** : elle montre que chaque coefficient de $A^{-1}$ est un quotient de deux déterminants formés avec les coefficients de $A$.
+:::
+
+::: retenir À retenir
+- **Permutations** : $S_n$ est un groupe à $n!$ éléments, non commutatif pour $n \ge 3$ ; toute permutation est un produit de cycles à supports disjoints (qui commutent), unique à l’ordre près, et un produit de transpositions, de façon non unique.
+- **Signature** : l’unique morphisme $\varepsilon : S_n \to \{-1, 1\}$ qui vaut $-1$ sur les transpositions ; un cycle de longueur $p$ a pour signature $(-1)^{p-1}$.
+- **Formes alternées** : antisymétriques ; permuter les vecteurs par $\sigma$ multiplie la valeur par $\varepsilon(\sigma)$ ; nulles sur toute famille liée.
+- **Déterminant dans une base** : l’unique forme $n$-linéaire alternée qui vaut $1$ sur $\mathcal{B}$ ; aire ou volume orientés ; $(x_1, \dots, x_n)$ est une base si et seulement si $\operatorname{det}_{\mathcal{B}}(x_1, \dots, x_n) \ne 0$.
+- **Endomorphismes et matrices** : $\det(v \circ u) = \det v \det u$, $\det(AB) = \det A \det B$, $\det(A^\top) = \det A$, $\det(\lambda A) = \lambda^n \det A$ ; inversible si et seulement si $\det \ne 0$.
+- **Calcul** : opérations élémentaires (échange : $-1$ ; multiplication : $\lambda$ ; ajout d’une combinaison des autres : rien) ; triangulaire : produit de la diagonale ; développement selon une ligne ou une colonne ; Vandermonde : $\prod_{i \lt j}(a_j - a_i)$.
+- **Comatrice** : $A\operatorname{Com}(A)^\top$ et $\operatorname{Com}(A)^\top A$ valent $\det(A)\,I_n$ ; si $\det A \ne 0$, $A^{-1} = \dfrac{1}{\det A}\operatorname{Com}(A)^\top$.
+:::

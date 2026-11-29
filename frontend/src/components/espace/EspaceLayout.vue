@@ -3,7 +3,7 @@
     <!-- Menu latéral (ordinateur) -->
     <aside class="es-side" aria-label="Menu principal">
       <router-link :to="homeLink" class="es-side__logo" aria-label="Accueil de mon espace">
-        <img src="@/assets/logos/Logo_bg.png" alt="OptiTAB" width="124" height="39" />
+        <img src="@/assets/logos/logo-optitab.png" alt="OptiTAB" width="124" height="39" />
       </router-link>
 
       <p v-if="admin" class="es-side__admin">
@@ -46,7 +46,7 @@
       </nav>
 
       <nav v-else class="es-side__nav">
-        <p class="es-side__group">{{ isParent ? 'Suivi' : 'Apprendre' }}</p>
+        <p class="es-side__group">{{ isProf ? 'Professeur' : isParent ? 'Suivi' : 'Apprendre' }}</p>
         <router-link
           v-for="item in mainItems"
           :key="item.to"
@@ -72,7 +72,7 @@
 
       <div v-else class="es-side__bottom">
         <!-- Le prof, toujours à portée de main -->
-        <div class="es-prof">
+        <div v-if="!isProf" class="es-prof">
           <div class="es-prof__head">
             <span class="es-prof__photo" aria-hidden="true"></span>
             <span class="es-prof__who">
@@ -110,10 +110,10 @@
           <ChevronLeftIcon aria-hidden="true" />
         </router-link>
         <router-link :to="homeLink" class="es-top__logo" aria-label="Accueil de mon espace">
-          <img src="@/assets/logos/Logo_bg.png" alt="OptiTAB" width="102" height="32" />
+          <img src="@/assets/logos/logo-optitab.png" alt="OptiTAB" width="102" height="32" />
         </router-link>
         <p v-if="title" class="es-top__title">{{ title }}</p>
-        <EspaceSearch v-if="!isParent && !admin" class="es-top__search" />
+        <EspaceSearch v-if="!isParent && !isProf && !admin" class="es-top__search" />
         <p v-if="admin && adminTitre" class="es-top__admin">
           <span>Administration</span>
           <ChevronRightIcon aria-hidden="true" />
@@ -121,7 +121,8 @@
         </p>
       </div>
       <div class="es-top__right">
-        <router-link v-if="!isParent && !admin" :to="{ path: ESPACE_ROUTES.chapitres, query: { recherche: '1' } }" class="es-top__icon-btn" aria-label="Rechercher un chapitre">
+        <!-- Loupe = raccourci vers la recherche de « Mes chapitres » : inutile sur cette page, qui a déjà son champ. -->
+        <router-link v-if="!isParent && !isProf && !admin && route.path !== ESPACE_ROUTES.chapitres" :to="{ path: ESPACE_ROUTES.chapitres, query: { recherche: '1' } }" class="es-top__icon-btn" aria-label="Rechercher un chapitre">
           <MagnifyingGlassIcon aria-hidden="true" />
         </router-link>
         <EspaceNotifications />
@@ -184,7 +185,8 @@ import {
   HomeIcon as HomeSolid,
   QuestionMarkCircleIcon as QuestionSolid,
   Squares2X2Icon as Squares2X2Solid,
-  UserCircleIcon as UserCircleSolid
+  UserCircleIcon as UserCircleSolid,
+  UserGroupIcon as UserGroupSolid
 } from '@heroicons/vue/24/solid'
 import EspaceNotifications from './EspaceNotifications.vue'
 import EspaceCompte from './EspaceCompte.vue'
@@ -210,16 +212,19 @@ const props = defineProps({
   // Outils plein écran (calculatrice) : pas de marge latérale sur téléphone.
   pleineLargeur: { type: Boolean, default: false },
   // Administration : menu des outils d'administration, contenu en pleine largeur.
-  admin: { type: Boolean, default: false }
+  admin: { type: Boolean, default: false },
+  // Force le menu professeur (pages /professeur) ; sinon, d'après le compte.
+  prof: { type: Boolean, default: null }
 })
 
 const route = useRoute()
 const userStore = useUserStore()
 const subscriptionStore = useSubscriptionStore()
 
-const isParent = computed(() => props.parent ?? userStore.role === 'parent')
+const isProf = computed(() => !props.admin && userStore.isTeacher && (props.prof ?? (props.parent === null && userStore.role === 'teacher')))
+const isParent = computed(() => !isProf.value && (props.parent ?? userStore.role === 'parent'))
 const homeLink = ESPACE_ROUTES.accueil
-const classe = computed(() => (isParent.value ? '' : userStore.niveau_pays?.nom || ''))
+const classe = computed(() => (isParent.value || isProf.value ? '' : userStore.niveau_pays?.nom || ''))
 
 const whatsappUrl = computed(() => {
   const texte = isParent.value
@@ -249,12 +254,46 @@ const avecQuiz = computed(() => quizDisponible.value || route.path.startsWith('/
 // /calculator reste accessible et garde ce cadre (onglet actif si on y est).
 const avecCalcul = computed(() => route.path === CALCUL.to)
 
+// Espace professeur : la liste des élèves (page d'accueil si le profil est « Professeur »).
+const ELEVES = computed(() => ({
+  label: 'Mes élèves',
+  short: 'Élèves',
+  to: userStore.role === 'teacher' ? ESPACE_ROUTES.accueil : '/professeur',
+  icon: UserGroupIcon,
+  iconOn: UserGroupSolid,
+  pages: [ESPACE_ROUTES.accueil, '/professeur'],
+  prefix: '/professeur/'
+}))
+const ESPACE_PROF = { label: 'Espace professeur', to: '/professeur', icon: UserGroupIcon, iconOn: UserGroupSolid, prefix: '/professeur/' }
+
+// Professeur dans l'espace d'un élève : le même menu que l'élève (son tableau
+// de bord, ses chapitres), en plus du retour à la liste.
+const eleveSuivi = computed(() => {
+  if (!isProf.value) return null
+  const id = route.path.match(/^\/professeur\/eleve\/(\d+)/)?.[1]
+  if (!id) return null
+  const base = `/professeur/eleve/${id}`
+  return {
+    liste: { ...ELEVES.value, prefix: undefined },
+    accueil: { label: 'Tableau de bord', short: 'Suivi', to: base, icon: HomeIcon, iconOn: HomeSolid, exact: true },
+    chapitres: { label: 'Chapitres', to: `${base}/chapitres`, icon: BookOpenIcon, iconOn: BookOpenSolid, exact: true }
+  }
+})
+const itemsProf = computed(() => (eleveSuivi.value
+  ? [eleveSuivi.value.liste, eleveSuivi.value.accueil, eleveSuivi.value.chapitres]
+  : [ELEVES.value]))
+
 const mainItems = computed(() => {
+  if (isProf.value) return itemsProf.value
   if (isParent.value) return [ACCUEIL, PROF]
   return [ACCUEIL, CHAPITRES, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, ...(avecCalcul.value ? [CALCUL] : [])]
 })
 const ABONNEMENT = computed(() => ({ ...ABONNEMENT_BASE, to: subscriptionStore.hasAccess ? '/subscription' : '/billing' }))
-const accountItems = computed(() => [ABONNEMENT.value, COMPTE, ...(userStore.isAdmin ? [ADMIN] : [])])
+const accountItems = computed(() => {
+  const admin = userStore.isAdmin ? [ADMIN] : []
+  if (isProf.value) return [COMPTE, ...admin]
+  return [ABONNEMENT.value, COMPTE, ...(userStore.isTeacher ? [ESPACE_PROF] : []), ...admin]
+})
 // Administration : entrée « Tableau de bord » et titre de la page en cours.
 const ADMIN_HOME = { label: 'Tableau de bord', short: 'Admin', to: ADMIN_ACCUEIL, icon: Squares2X2Icon, iconOn: Squares2X2Solid, exact: true }
 const adminTitre = computed(() => (props.admin ? pageAdmin(route.path)?.label || 'Tableau de bord' : ''))
@@ -270,6 +309,7 @@ const tabItems = computed(() => {
       { ...ACCUEIL, label: 'Mon espace', short: 'Espace' }
     ]
   }
+  if (isProf.value) return [...itemsProf.value, COMPTE]
   if (isParent.value) return [ACCUEIL, PROF, ABONNEMENT.value, COMPTE]
   return [ACCUEIL, CHAPITRES, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, PROF]
 })
@@ -277,7 +317,8 @@ const tabItems = computed(() => {
 const isActive = (item) => {
   const path = route.path
   if (item.exact) return path === item.to
-  if (item.pages) return item.pages.includes(path)
+  if (item.pages?.includes(path)) return true
+  if (item.pages && !item.prefix) return false
   if (path === item.to) return true
   return Boolean(item.prefix && path.startsWith(item.prefix))
 }
@@ -308,7 +349,7 @@ function quitterLien() {
 // `overflow-x: clip` sur #app permet en plus les éléments collants.
 onMounted(() => {
   document.documentElement.classList.add('es-page')
-  if (!isParent.value) verifierQuiz()
+  if (!isParent.value && !isProf.value) verifierQuiz()
   // Statut gardé une minute dans le magasin : sert au lien « Abonnement ».
   subscriptionStore.fetchStatus().catch(() => {})
   document.addEventListener('pointerover', survolLien, { passive: true })

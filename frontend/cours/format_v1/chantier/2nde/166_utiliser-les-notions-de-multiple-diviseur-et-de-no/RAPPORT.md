@@ -53,3 +53,16 @@
 - `verif_166.py` : **75 contrôles**, tout juste (fonction Python exécutée sur 1 680 couples).
 - `verifier_notion.py --navigateur` : OK ; `controle_apercu.mjs` avec captures : aucun problème.
 - Captures téléphone regardées : 1914, 1923 (étapes) ; corrigé : 1914 Q4 (somme et différence sur une ligne, réduite) découpée en deux étapes alignées.
+
+## Reprise des schémas — 17/11 15 h 21
+1 schéma au cours (partie IV) : un bouquet de 2 roses et 3 tulipes répété 42 fois (plus grand diviseur commun). Exercices de calcul : pas de schéma utile
+
+## Passe finale — 18/11 11 h 01
+Tous les calculs refaits (divisions euclidiennes, critères, décompositions, PGCD/PPCM, démonstrations) : aucun résultat faux. 12 erreurs fréquentes ajoutées (une par exercice). 13 figures relues (crible jusqu'à 100 : 25 nombres premiers exacts).
+
+## 26/11 — Programme de Seconde 2026, 10 exercices au plus (16 h 30 → 16 h 56)
+- Consigne du propriétaire (26/11) : 10 exercices au plus par chapitre. Gardés : 8 exercices du programme (1915, 1916, 1914, 1918, 1917, 1924, 1921, 1925) ; retirés de la base, avec sauvegarde (sauvegardes/retirer_exercices_166_20261126-165459.json) : 1919, 1920, 1923 (nombres premiers, hors programme 2026) et 1922 (en double avec 1925).
+- Cours (14 100 car.) : diviseurs par couples, division euclidienne, reste nul, différence de multiples, transitivité (démontrée), montrer qu’un nombre est un multiple, critères par 4 et 6, somme de trois consécutifs, histoire (Euclide) ; parité : somme et produit (démonstrations), consécutifs, carré d’un pair ; nombres premiers passés en « Pour aller plus loin » ; fraction irréductible sans nombres premiers ; plus grand diviseur commun (algorithme d’Euclide), plus petit multiple commun, problèmes de partage et de rendez-vous ; quotient et reste en Python ; partie « V. Méthodes et erreurs fréquentes ». Fiche mise à jour (nombres premiers en approfondissement).
+- 8 exercices gardés : une erreur fréquente à chaque question (31 ajoutées, 7 déplacées), « À retenir » partout.
+- 2 nouveaux : 7199 (QCM d’automatismes : reste, critère par 9, parité, diviseurs, fraction, plus grand multiple, différence de multiples), 7200 (DS : division euclidienne, multiples, démonstrations de parité, fraction irréductible, phares).
+- verif_arith.py (ancien verif_166) + verif_ajouts_20261126.py (39 contrôles) ; verif_166 1 802 contrôles ; pédagogie conforme ; MathJax 1 530 formules 0 erreur ; aperçu téléphone propre ; base relue : 10 exercices.

@@ -43,6 +43,10 @@ Les indices vont de $0$ (lundi) à $6$ (dimanche). En comptant depuis la fin, il
 `T` contient $7$ éléments, d’indices $0$, $1$, $2$, $3$, $4$, $5$, $6$.
 :::
 
+::: attention Erreur fréquente
+Compter les indices de $1$ à $7$ : les indices commencent à $0$ et vont jusqu’à $6$.
+:::
+
 ## Question 2 : Lire des éléments
 
 ::: methode
@@ -72,7 +76,7 @@ print(T[len(T) - 2])
 11
 ```
 
-::: attention
+::: attention Erreur fréquente
 `T[3]` n’est pas le troisième élément mais le quatrième : on compte à partir de $0$.
 :::
 
@@ -81,6 +85,10 @@ a) $14$ ; b) $19$ ; c) $15$ ; d) $11$.
 :::
 
 ## Question 3 : Retrouver un indice
+
+::: methode
+Les indices commencent à $0$ : l’indice d’un élément est son rang dans la liste moins $1$.
+:::
 
 ::: etape Jeudi
 Lundi a l’indice $0$, mardi $1$, mercredi $2$, donc jeudi a l’indice $3$.
@@ -92,6 +100,10 @@ La plus petite valeur de la liste est $11$ ; elle est en sixième position, à l
 
 ::: resultat
 Le jeudi a l’indice $3$ ; la plus basse température, $11$ °C, a l’indice $5$.
+:::
+
+::: attention Erreur fréquente
+Donner le rang au lieu de l’indice : le jeudi est le $4^{\text{e}}$ jour, d’indice $3$.
 :::
 
 ## Question 4 : Modifier un élément
@@ -118,7 +130,15 @@ print(T)
 `T[2] = 13` ; la liste devient `[14, 17, 13, 19, 16, 11, 15]`.
 :::
 
+::: attention Erreur fréquente
+Écrire `T[3] = 13` pour le mercredi : le mercredi est le $3^{\text{e}}$ jour, d’indice $2$.
+:::
+
 ## Question 5 : Indice hors de la liste
+
+::: methode
+Une liste de $n$ éléments n’a pas d’élément d’indice $n$ : son dernier indice est $n - 1$.
+:::
 
 ::: etape Analyse
 Les indices de `T` vont de $0$ à $6$ : l’indice $7$ n’existe pas. Python arrête le programme sur l’erreur `IndexError: list index out of range` (indice hors de la liste).
@@ -126,6 +146,15 @@ Les indices de `T` vont de $0$ à $6$ : l’indice $7$ n’existe pas. Python ar
 
 ::: resultat
 `print(T[7])` provoque une erreur `IndexError`. Le dimanche, dernier jour, s’obtient par `T[6]` ou `T[-1]`.
+:::
+
+::: attention Erreur fréquente
+Croire que `T[7]` donne le dernier élément : le dernier indice est $6$ ; on écrit `T[6]` ou `T[-1]`.
+:::
+
+::: retenir
+- Les indices d’une liste de $n$ éléments vont de $0$ à $n - 1$ ; `L[-1]` est le dernier élément.
+- `L[i] = v` remplace l’élément d’indice $i$.
 :::
 
 Solution:
@@ -155,12 +184,12 @@ print(L)
 
 1. Recopier et compléter le tableau de suivi : à chaque tour de boucle, donner la valeur de `k`, le dernier élément `L[-1]` avant l’ajout et la valeur ajoutée.
 
-| Tour | $k$ | Dernier élément avant | Valeur ajoutée |
-|---|---|---|---|
-| 1 | … | … | … |
-| 2 | … | … | … |
-| 3 | … | … | … |
-| 4 | … | … | … |
+| Tour ($k$) | Dernier élément avant | Valeur ajoutée |
+|---|---|---|
+| 1 ($k = \ldots$) | … | … |
+| 2 ($k = \ldots$) | … | … |
+| 3 ($k = \ldots$) | … | … |
+| 4 ($k = \ldots$) | … | … |
 
 2. Qu’affiche le programme ? Quelle est la longueur finale de `L` ?
 3. La liste `L` contient les termes $u_0$, $u_1$, … d’une suite $(u_n)$. Donner $u_0$ et la relation entre $u_{n+1}$ et $u_n$. Quel élément de `L` est égal à $u_4$ ?
@@ -185,12 +214,12 @@ print(L)
 - `k` vaut $3$ : `L[-1]` vaut $9$, on ajoute $9 + 6 = 15$.
 :::
 
-| Tour | $k$ | Dernier élément avant | Valeur ajoutée |
-|---|---|---|---|
-| 1 | $0$ | $3$ | $3$ |
-| 2 | $1$ | $3$ | $5$ |
-| 3 | $2$ | $5$ | $9$ |
-| 4 | $3$ | $9$ | $15$ |
+| Tour ($k$) | Dernier élément avant | Valeur ajoutée |
+|---|---|---|
+| 1 ($k = 0$) | $3$ | $3$ |
+| 2 ($k = 1$) | $3$ | $5$ |
+| 3 ($k = 2$) | $5$ | $9$ |
+| 4 ($k = 3$) | $9$ | $15$ |
 
 [IMAGE_1]
 
@@ -198,7 +227,15 @@ print(L)
 Valeurs ajoutées successivement : $3$, $5$, $9$, $15$.
 :::
 
+::: attention Erreur fréquente
+Ajouter $2k$ au premier élément à chaque tour : on ajoute $2k$ au **dernier** élément `L[-1]`, qui change à chaque tour.
+:::
+
 ## Question 2 : Affichage
+
+::: methode
+La liste de départ contient $1$ élément et chaque tour de boucle en ajoute $1$ : la longueur finale est $1$ plus le nombre de tours.
+:::
 
 ::: etape Liste finale
 La liste de départ `[3]` reçoit $4$ éléments : elle en contient $1 + 4 = 5$.
@@ -217,7 +254,7 @@ print(len(L))
 5
 ```
 
-::: attention
+::: attention Erreur fréquente
 La boucle fait $4$ tours, mais la liste a $5$ éléments : le premier, $3$, était présent avant la boucle.
 :::
 
@@ -226,6 +263,10 @@ Le programme affiche `[3, 3, 5, 9, 15]` ; la longueur finale est $5$.
 :::
 
 ## Question 3 : La suite associée
+
+::: methode
+Dans une liste construite par ajouts successifs à partir de $u_0$, l’indice est le rang : `L[n]` est le terme $u_n$.
+:::
 
 ::: etape Premier terme et relation
 `L[0]` vaut $3$, donc $u_0 = 3$. Au tour où `k` vaut $n$, le dernier élément est $u_n$ et l’on ajoute $u_{n+1} = u_n + 2n$.
@@ -237,6 +278,10 @@ L’indice est le rang : $u_4$ est `L[4]`, c’est-à-dire $15$ (le dernier él�
 
 ::: resultat
 $u_0 = 3$ et $u_{n+1} = u_n + 2n$ ; $u_4$ = `L[4]` $= 15$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_{n+1} = u_n + 2$ : la valeur ajoutée dépend du tour, $u_{n+1} = u_n + 2n$.
 :::
 
 ## Question 4 : Calculer $u_{10}$
@@ -272,12 +317,290 @@ $$
 On remplace `range(4)` par `range(10)` et `print(L)` par `print(L[-1])` (ou `print(L[10])`) : $u_{10} = 93$.
 :::
 
+::: attention Erreur fréquente
+Garder `range(4)` : pour atteindre $u_{10}$, il faut $10$ ajouts, donc `range(10)`.
+:::
+
+::: retenir
+- `L.append(x)` ajoute $x$ à la fin ; `L[-1]` est le dernier élément ajouté.
+- Un tableau de suivi, tour par tour, évite les erreurs.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Valeurs de `k` : $0$, $1$, $2$, $3$ ; dernier élément avant l’ajout : $3$, $3$, $5$, $9$ ; valeurs ajoutées : $3$, $5$, $9$, $15$.
 2. `[3, 3, 5, 9, 15]` ; longueur $5$.
 3. $u_0 = 3$, $u_{n+1} = u_n + 2n$ ; $u_4$ est `L[4]` $= 15$.
 4. `range(10)` et `print(L[-1])` : $u_{10} = 93$.
+
+===
+
+=== DS - Deux placements : suites et listes
+Id: 5570
+Difficulté: hard
+Image: v1_n164_ex5570_1_exn7_placements.png
+
+Énoncé: <!-- optitab:1 -->
+Le 1er janvier 2026, Léa dispose de $1\,000$ € et hésite entre deux placements.
+- **Placement A** : chaque année, le capital augmente de $60$ € (intérêts simples, égaux à $6\,\%$ du capital de départ).
+- **Placement B** : chaque année, le capital augmente de $4\,\%$ (intérêts composés).
+
+On note $a_n$ et $b_n$ les capitaux (en €) au bout de $n$ années avec les placements A et B ; ainsi $a_0 = b_0 = 1\,000$.
+
+**Partie A : étude des deux suites**
+
+1. Calculer $a_1$, $a_2$, $b_1$ et $b_2$.
+2. Déterminer la nature de chaque suite, puis exprimer $a_n$ et $b_n$ en fonction de $n$.
+3. Calculer le capital au bout de $10$ ans avec chaque placement (au centime près). Quel placement est le plus intéressant sur $10$ ans ?
+
+**Partie B : comparaison à l’aide de listes**
+
+On exécute le programme suivant.
+
+```python
+A = [1000 + 60*n
+     for n in range(31)]
+B = [1000]
+for n in range(30):
+    B.append(B[-1] * 1.04)
+```
+
+4. Que contiennent les listes `A` et `B` ? Quelle est leur longueur ? Expliquer pourquoi `A` est écrite en compréhension et `B` par ajouts successifs, puis écrire aussi `B` en compréhension.
+5. Écrire un programme qui détermine le plus petit entier $n$ tel que $b_n > a_n$ en parcourant les indices des deux listes. Interpréter le résultat.
+6. On note `I` la liste des intérêts versés chaque année par le placement B : `I[n]` vaut $b_{n+1} - b_n$.
+   - a) Écrire `I` en compréhension. Démontrer que, pour tout entier naturel $n$, $b_{n+1} - b_n = 40 \times 1{,}04^n$.
+   - b) À partir de quelle année le placement B rapporte-t-il plus de $60$ € d’intérêts dans l’année ? Comparer avec la question 5 et expliquer.
+
+Étapes:
+
+<!-- optitab:1 -->
+**Partie A : étude des deux suites**
+
+## Question 1 : Premiers termes
+
+::: methode
+Placement A : on ajoute $60$ chaque année. Placement B : augmenter de $4\,\%$ revient à multiplier par $1 + \dfrac{4}{100} = 1{,}04$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+a_1 &= 1\,000 + 60 = 1\,060 \\
+a_2 &= 1\,060 + 60 = 1\,120 \\
+b_1 &= 1\,000 \times 1{,}04 = 1\,040 \\
+b_2 &= 1\,040 \times 1{,}04 = 1\,081{,}6
+\end{aligned}
+$$
+:::
+
+::: resultat
+$a_1 = 1\,060$, $a_2 = 1\,120$, $b_1 = 1\,040$ et $b_2 = 1\,081{,}60$ (en €).
+:::
+
+::: attention Erreur fréquente
+Appliquer des intérêts composés au placement A : A rapporte $60$ € par an, $a_n = 1\,000 + 60n$ ; seul B est multiplié par $1{,}04$ chaque année.
+:::
+
+## Question 2 : Nature des deux suites
+
+::: methode
+Une suite où l’on ajoute toujours le même nombre est arithmétique ; une suite où l’on multiplie toujours par le même nombre est géométrique.
+:::
+
+::: etape Suite $(a_n)$
+Pour tout entier naturel $n$, $a_{n+1} = a_n + 60$ : la suite $(a_n)$ est arithmétique de raison $r = 60$ et de premier terme $a_0 = 1\,000$. Donc $a_n = a_0 + nr = 1\,000 + 60n$.
+:::
+
+::: etape Suite $(b_n)$
+Pour tout entier naturel $n$, $b_{n+1} = 1{,}04\,b_n$ : la suite $(b_n)$ est géométrique de raison $q = 1{,}04$ et de premier terme $b_0 = 1\,000$. Donc $b_n = b_0 \times q^n = 1\,000 \times 1{,}04^n$.
+:::
+
+::: attention Erreur fréquente
+Une hausse de $4\,\%$ par an n’ajoute pas $40$ € chaque année : on multiplie par $1{,}04$ le capital **de l’année précédente**, qui a déjà augmenté. La suite $(b_n)$ n’est donc pas arithmétique.
+:::
+
+::: resultat
+$(a_n)$ est arithmétique de raison $60$ : $a_n = 1\,000 + 60n$. $(b_n)$ est géométrique de raison $1{,}04$ : $b_n = 1\,000 \times 1{,}04^n$.
+:::
+
+## Question 3 : Capitaux au bout de 10 ans
+
+::: methode
+Remplacer $n$ par $10$ dans les formules explicites trouvées à la question 2.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+a_{10} &= 1\,000 + 60 \times 10 = 1\,600 \\
+b_{10} &= 1\,000 \times 1{,}04^{10} \approx 1\,480{,}24
+\end{aligned}
+$$
+:::
+
+::: resultat
+Au bout de $10$ ans : $1\,600$ € avec A et environ $1\,480{,}24$ € avec B. Sur $10$ ans, le placement A est le plus intéressant.
+:::
+
+::: attention Erreur fréquente
+Comparer au bout d’un an seulement : la comparaison dépend de la durée ; sur $10$ ans, A rapporte plus que B.
+:::
+
+**Partie B : comparaison à l’aide de listes**
+
+## Question 4 : Les listes `A` et `B`
+
+::: methode
+L’indice est le rang : `A[n]` vaut $a_n$ et `B[n]` vaut $b_n$.
+:::
+
+::: etape Contenu et longueur
+`range(31)` donne $n$ de $0$ à $30$ : `A` contient $a_0$, …, $a_{30}$, soit $31$ termes. `B` part de `[1000]` et reçoit $30$ termes : elle contient $b_0$, …, $b_{30}$, soit $31$ termes aussi.
+:::
+
+::: etape Choix des écritures
+$a_n$ se calcule directement à partir de $n$ (formule explicite) : la compréhension convient. `B` suit la relation de récurrence : chaque terme est le précédent, `B[-1]`, multiplié par $1{,}04$, et on l’ajoute avec `append`. La formule explicite de la question 2 permet aussi d’écrire `B` en compréhension.
+:::
+
+```python
+A = [1000 + 60*n
+     for n in range(31)]
+B = [1000 * 1.04**n
+     for n in range(31)]
+print(len(A), len(B))
+print(A[10], round(B[10], 2))
+```
+
+```console
+31 31
+1600 1480.24
+```
+
+::: resultat
+`A` et `B` contiennent les capitaux des rangs $0$ à $30$ : $31$ éléments chacune. En compréhension, `B` est la liste des `1000 * 1.04**n` pour `n` dans `range(31)` (programme ci-dessus).
+:::
+
+::: attention Erreur fréquente
+Compter $30$ éléments : les rangs vont de $0$ à $30$, soit $31$ éléments.
+:::
+
+## Question 5 : Quand le placement B dépasse-t-il A ?
+
+::: methode
+Parcours par indices avec une boucle `while` : on avance `n` tant que `B[n] <= A[n]`. Les deux listes sont lues au **même indice**.
+:::
+
+```python
+A = [1000 + 60*n
+     for n in range(31)]
+B = [1000]
+for n in range(30):
+    B.append(B[-1] * 1.04)
+n = 0
+while B[n] <= A[n]:
+    n = n + 1
+print(n, A[n], round(B[n], 2))
+```
+
+```console
+21 2260 2278.77
+```
+
+::: etape Vérification par le calcul
+- $a_{20} = 2\,200$ et $b_{20} = 1\,000 \times 1{,}04^{20} \approx 2\,191{,}12$ : $b_{20} < a_{20}$ ;
+- $a_{21} = 2\,260$ et $b_{21} = 1\,000 \times 1{,}04^{21} \approx 2\,278{,}77$ : $b_{21} > a_{21}$.
+
+Le nuage montre les deux suites : les points de B restent sous ceux de A jusqu’au rang $20$, puis passent au-dessus.
+:::
+
+[IMAGE_1]
+
+::: attention Erreur fréquente
+Avec `while B[n] < A[n]`, la boucle s’arrêterait dès $n = 0$, car $b_0 = a_0 = 1\,000$ : le programme afficherait $0$. Il faut continuer tant que $b_n \leqslant a_n$.
+:::
+
+::: resultat
+$n = 21$ : c’est au bout de $21$ ans, le 1er janvier 2047, que le capital du placement B dépasse pour la première fois celui du placement A.
+:::
+
+## Question 6 : Les intérêts du placement B
+
+::: methode
+a) Les intérêts de l’année qui va du rang $n$ au rang $n + 1$ sont la différence de deux capitaux consécutifs, `B[n + 1] - B[n]` ; pour la démonstration, on factorise par $1{,}04^n$.
+:::
+
+::: etape a) Liste des intérêts
+`I[n]` est `B[n + 1] - B[n]`. L’élément `B[n + 1]` doit exister, donc $n$ va de $0$ à $29$ : on utilise `range(30)`.
+
+```python
+# suite du programme
+I = [B[n + 1] - B[n]
+     for n in range(30)]
+```
+:::
+
+::: etape a) Démonstration
+$$
+\begin{aligned}
+b_{n+1} - b_n &= 1\,000 \times 1{,}04^{n+1} \\
+&\quad - 1\,000 \times 1{,}04^n \\
+&= 1\,000 \times 1{,}04^n \times (1{,}04 - 1) \\
+&= 1\,000 \times 1{,}04^n \times 0{,}04 \\
+&= 40 \times 1{,}04^n
+\end{aligned}
+$$
+:::
+
+::: methode
+b) On cherche le premier indice `k` tel que `I[k] > 60`, avec la même boucle `while` qu’à la question 5.
+:::
+
+```python
+# suite du programme
+I = [B[n + 1] - B[n]
+     for n in range(30)]
+k = 0
+while I[k] <= 60:
+    k = k + 1
+print(k, round(I[k], 2))
+```
+
+```console
+11 61.58
+```
+
+::: etape b) Interprétation
+`I[10]` vaut $40 \times 1{,}04^{10} \approx 59{,}21$ et `I[11]` vaut $40 \times 1{,}04^{11} \approx 61{,}58$. `I[11]` est $b_{12} - b_{11}$ : ce sont les intérêts de la 12e année de placement. À partir de là, B rapporte chaque année plus que les $60$ € de A.
+:::
+
+::: etape b) Comparaison avec la question 5
+Pendant les $11$ premières années, B rapporte moins que A chaque année : son retard grandit. Au rang $11$, $a_{11} = 1\,660$ et $b_{11} = 1\,000 \times 1{,}04^{11} \approx 1\,539{,}45$, donc le retard vaut environ $120{,}55$ €. Ensuite, B rattrape ce retard peu à peu, et il lui faut jusqu’au rang $21$ pour dépasser A.
+:::
+
+::: resultat
+- a) `I` contient les `B[n + 1] - B[n]` pour `n` dans `range(30)`, et $b_{n+1} - b_n = 40 \times 1{,}04^n$.
+- b) Dès la 12e année, B rapporte plus de $60$ € par an (environ $61{,}58$ €). Mais il doit d’abord combler son retard d’environ $120{,}55$ € : son capital ne dépasse celui de A qu’au bout de $21$ ans.
+:::
+
+::: attention Erreur fréquente
+Se tromper d’année : `I[k]` contient les intérêts de l’année qui va du rang $k$ au rang $k + 1$, donc `I[11]` correspond à la douzième année, et non à la onzième.
+:::
+
+::: retenir
+- Intérêts simples : suite arithmétique ; intérêts composés : suite géométrique.
+- Les listes permettent de comparer les deux placements rang par rang.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_1 = 1\,060$, $a_2 = 1\,120$, $b_1 = 1\,040$ et $b_2 = 1\,081{,}60$.
+2. $(a_n)$ arithmétique de raison $60$ : $a_n = 1\,000 + 60n$ ; $(b_n)$ géométrique de raison $1{,}04$ : $b_n = 1\,000 \times 1{,}04^n$.
+3. $a_{10} = 1\,600$ et $b_{10} \approx 1\,480{,}24$ : A est plus intéressant sur $10$ ans.
+4. Les capitaux des rangs $0$ à $30$ ($31$ éléments) ; en compréhension, `B` est la liste des `1000 * 1.04**n` pour `n` dans `range(31)`.
+5. $n = 21$ : B dépasse A au bout de $21$ ans.
+6. Les intérêts du placement B :
+   - a) liste des `B[n + 1] - B[n]` pour `n` dans `range(30)` ; $b_{n+1} - b_n = 40 \times 1{,}04^n$ ;
+   - b) dès la 12e année ; B doit d’abord combler un retard d’environ $120{,}55$ €, d’où les $21$ ans.
 
 ===
 
@@ -326,6 +649,10 @@ Les multiples de $5$ de $0$ à $30$ sont $0$, $5$, $10$, $15$, $20$, $25$, $30$ 
 `M = [0, 5, 10, 15, 20, 25, 30]`
 :::
 
+::: attention Erreur fréquente
+Oublier $0$ ou $30$ : la liste des multiples de $5$ de $0$ à $30$ contient $7$ éléments.
+:::
+
 ## Question 2 : Par ajouts successifs
 
 ::: methode
@@ -347,7 +674,7 @@ print(M)
 [0, 5, 10, 15, 20, 25, 30]
 ```
 
-::: attention
+::: attention Erreur fréquente
 On n’écrit pas `M = M.append(5 * k)` : `append` ne renvoie rien, `M` vaudrait `None`.
 :::
 
@@ -370,11 +697,23 @@ print(M)
 [0, 5, 10, 15, 20, 25, 30]
 ```
 
+::: etape Vérifier
+L’affichage `[0, 5, 10, 15, 20, 25, 30]` est bien la liste écrite en extension à la question 1.
+:::
+
 ::: resultat
 `M = [5 * k for k in range(7)]`
 :::
 
+::: attention Erreur fréquente
+Écrire `range(6)` : il faut $7$ valeurs de $k$, de $0$ à $6$, donc `range(7)`.
+:::
+
 ## Question 4 : Lire des listes en compréhension
+
+::: methode
+Lire une liste en compréhension : pour chaque valeur de `k` donnée par `range`, on calcule l’expression écrite avant `for` ; une condition `if` ne garde que les éléments qui la vérifient.
+:::
 
 ::: etape Liste A
 $k$ prend les valeurs $0$ à $4$ ; $2k + 1$ vaut $1$, $3$, $5$, $7$, $9$ : les cinq premiers entiers impairs.
@@ -403,7 +742,7 @@ print(C)
 [4, 16]
 ```
 
-::: attention
+::: attention Erreur fréquente
 `range(1, 6)` s’arrête à $5$ : la borne $6$ n’est pas atteinte.
 :::
 
@@ -451,6 +790,15 @@ print(v)
 ::: resultat
 - a) En compréhension : `[-1, 2, 5, 8, 11]`.
 - b) Par ajouts successifs ($4$ tours pour $5$ termes) : `[2, 4, 10, 28, 82]`.
+:::
+
+::: attention Erreur fréquente
+Faire $5$ tours de boucle pour $5$ termes : le premier terme est déjà dans la liste, il suffit de $4$ ajouts.
+:::
+
+::: retenir
+- Trois écritures : en extension, par ajouts successifs (`append`), en compréhension.
+- `range(n)` donne $n$ valeurs, de $0$ à $n - 1$.
 :::
 
 Solution:
@@ -511,6 +859,10 @@ $$
 $u_1 = 7$, $u_2 = 11$, $u_3 = 19$.
 :::
 
+::: attention Erreur fréquente
+Calculer chaque terme à partir de $u_0$ : $u_2 = 2 \times 7 - 3 = 11$ se calcule à partir de $u_1$.
+:::
+
 ## Question 2 : Fonction `termes`
 
 ::: methode
@@ -537,6 +889,10 @@ La liste part de $u_0$ et la boucle fait $n$ tours : `termes(n)` contient $n + 1
 
 ::: resultat
 `termes(5)` renvoie `[5, 7, 11, 19, 35, 67]`.
+:::
+
+::: attention Erreur fréquente
+Renvoyer seulement le dernier terme : `termes(5)` renvoie la liste complète des termes $u_0$ à $u_5$.
 :::
 
 ## Question 3 : Avec la formule explicite
@@ -569,7 +925,7 @@ True
 `v == termes(5)` vaut `True` : les deux listes ont les mêmes éléments, dans le même ordre. Par exemple $u_5 = 2^6 + 3 = 64 + 3 = 67$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 En Python, la puissance s’écrit `**` : `2**(n + 1)`. Le symbole `^` ne calcule pas une puissance.
 :::
 
@@ -578,6 +934,10 @@ La liste en compréhension des $2^{n+1} + 3$, pour $n$ de $0$ à $5$, est `[5, 7
 :::
 
 ## Question 4 : Somme des termes
+
+::: methode
+La fonction `sum` additionne tous les éléments d’une liste : la somme cherchée est `sum(termes(5))`.
+:::
 
 ::: etape Calcul
 `sum(termes(5))` additionne les éléments de la liste :
@@ -593,7 +953,15 @@ $$
 $u_0 + u_1 + \dots + u_5 = 144$.
 :::
 
+::: attention Erreur fréquente
+Oublier $u_0$ dans la somme : $5 + 7 + 11 + 19 + 35 + 67 = 144$.
+:::
+
 ## Question 5 : Nuage de points
+
+::: methode
+Chaque élément de rang $n$ donne le point $(n\,;u_n)$ ; on regarde ensuite si les points montent ou descendent.
+:::
 
 ::: etape Points à placer
 La liste donne les ordonnées : $(0 \,;\, 5)$, $(1 \,;\, 7)$, $(2 \,;\, 11)$, $(3 \,;\, 19)$, $(4 \,;\, 35)$, $(5 \,;\, 67)$.
@@ -607,6 +975,15 @@ Les points montent de plus en plus vite : chaque terme semble plus grand que le 
 
 ::: resultat
 On conjecture que la suite $(u_n)$ est croissante.
+:::
+
+::: attention Erreur fréquente
+Présenter la conjecture comme une preuve : un nuage de points permet seulement de **conjecturer** le sens de variation.
+:::
+
+::: retenir
+- Liste des termes d’une suite : on part de $[u_0]$ et l’on ajoute chaque nouveau terme.
+- Un nuage de points permet de conjecturer le sens de variation.
 :::
 
 Solution:
@@ -705,6 +1082,10 @@ print(n)
 `X[2]` vaut $12$ et `N[2]` vaut $7$ : la note $12$ a été obtenue par $7$ élèves. L’effectif total est $1 + 4 + 7 + 5 + 3 = 20$.
 :::
 
+::: attention Erreur fréquente
+Confondre `X[2]` et `N[2]` : `X` contient les notes et `N` les effectifs.
+:::
+
 ## Question 2 : La liste de toutes les notes
 
 ::: methode
@@ -750,7 +1131,7 @@ print(L[9], L[10])
 La série a $20$ valeurs (un nombre pair) rangées dans l’ordre croissant : la médiane est la moyenne de la 10e et de la 11e valeur. On compte les indices à partir de $0$ : ce sont `L[9]` et `L[10]`, en vert sur le schéma. Elles valent toutes deux $12$, donc la médiane vaut $\dfrac{12 + 12}{2} = 12$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 La 10e valeur est `L[9]` et non `L[10]` : l’indice est égal au rang moins $1$.
 :::
 
@@ -799,7 +1180,7 @@ $$
 donc $m = \dfrac{250}{20} = 12{,}5$. Avec la liste `L` de la question 2, `sum(L) / len(L)` donne aussi $12{,}5$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 On ne peut pas parcourir seulement `X` avec `for x in X` : il faut aussi l’effectif de chaque note, rangé au **même indice** dans `N`. Et on divise par l’effectif total $20$, pas par `len(X)`, qui vaut $5$ (le nombre de notes différentes).
 :::
 
@@ -847,7 +1228,7 @@ $$
 donc $V = \dfrac{95}{20} = 4{,}75$ et $s = \sqrt{4{,}75} \approx 2{,}18$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Les parenthèses sont indispensables : `(X[i] - m)**2` calcule $(x_i - m)^2$, alors que `X[i] - m**2` calculerait $x_i - m^2$.
 :::
 
@@ -890,6 +1271,15 @@ Seule la note $8$, obtenue par un élève, est en dehors de l’intervalle $[8{,
 
 ::: resultat
 La liste `A` contient $19$ notes : la proportion est $\dfrac{19}{20} = 0{,}95$, soit $95\,\%$ des élèves.
+:::
+
+::: attention Erreur fréquente
+Compter les élèves hors de l’intervalle : on compte ceux qui sont dedans, $19$ sur $20$.
+:::
+
+::: retenir
+- Série statistique : une liste des valeurs et une liste des effectifs, de même longueur.
+- Moyenne, écart type et proportion dans $[m - 2s\,;m + 2s]$ se calculent par parcours.
 :::
 
 Solution:
@@ -957,7 +1347,7 @@ $$
 La moyenne vaut $\dfrac{77}{10} = 7{,}7$ mm par jour.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Il faut initialiser `s` **avant** la boucle : écrit dans la boucle, `s = 0` effacerait le total à chaque tour.
 :::
 
@@ -985,8 +1375,16 @@ print(c, c / len(P))
 3 0.3
 ```
 
+::: etape Vérifier
+Les éléments nuls de `P` sont aux indices $1$, $4$ et $7$ : $3$ jours sur $10$.
+:::
+
 ::: resultat
 $3$ jours sans pluie sur $10$ : la fréquence est $\dfrac{3}{10} = 0{,}3$.
+:::
+
+::: attention Erreur fréquente
+Diviser par le nombre de jours de pluie : la fréquence se calcule sur les $10$ jours, $\frac{3}{10}$.
 :::
 
 ## Question 3 : Plus forte précipitation
@@ -1013,7 +1411,7 @@ print(P[imax], imax)
 `P[0]` correspond au jour $1$ : l’indice $i$ correspond au jour $i + 1$. L’indice $3$ correspond donc au jour $4$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Ne pas confondre l’indice ($3$), la valeur ($23$ mm) et le numéro du jour ($4$).
 :::
 
@@ -1049,6 +1447,15 @@ Les valeurs supérieures à $10$ sont $12$ (indice $0$), $23$ (indice $3$) et $1
 `J = [1, 4, 7]`
 :::
 
+::: attention Erreur fréquente
+Ajouter les hauteurs de pluie au lieu des numéros de jours : on ajoute l’indice `i` à `J` quand `P[i]` dépasse le seuil.
+:::
+
+::: retenir
+- Parcourir une liste : `for x in L` (valeurs) ou `for i in range(len(L))` (indices).
+- Somme, compteur, maximum : une variable initialisée avant la boucle.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Total $77$ mm, moyenne $7{,}7$ mm par jour.
@@ -1058,685 +1465,198 @@ Solution:
 
 ===
 
-=== Entraînement - Parcours par indices et sens de variation d'une suite
-Id: 4949
-Difficulté: medium
-Image: v1_n164_ex4949_1_exn4_nuage.png
+=== Entraînement - Questions flash : lire des listes en Python (réponses courtes)
+Id: 7243
+Difficulté: easy
 
 Énoncé: <!-- optitab:1 -->
-La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = n^2 - 7n + 1$. On exécute le programme suivant.
+Répondre à chaque question par une valeur ou une liste, sans ordinateur. Dans les questions 1 à 3, `L = [4, 7, 1, 9]`.
+
+1. Que vaut `L[2]` ?
+2. Que vaut `len(L)` ?
+3. Que vaut `L[-1]` ?
+4. Après `M = [1, 2]` puis `M.append(5)`, que contient `M` ?
+5. Quelle liste obtient-on avec `[2 * k for k in range(5)]` ?
+6. Que vaut `s` à la fin du programme suivant ?
 
 ```python
-def u(n):
-    return n**2 - 7*n + 1
-
-U = [u(n) for n in range(8)]
-D = []
-for i in range(len(U) - 1):
-    D.append(U[i + 1] - U[i])
-print(U)
-print(D)
+P = [3, 8, 5]
+s = 0
+for x in P:
+    s = s + x
 ```
 
-1. Que contient la liste `U` ? Donner sa longueur, puis `U[3]`, `U[4]` et `U[-1]`.
-2. Que représente l’élément `D[i]` ? Pourquoi la boucle s’arrête-t-elle à l’indice `len(U) - 2` ? Donner la liste `D`.
-3. Démontrer que, pour tout entier naturel $n$, $u_{n+1} - u_n = 2n - 6$. En déduire le sens de variation de la suite.
-4. Écrire un programme qui affiche le premier indice `i` tel que `D[i] > 0`. Interpréter le résultat.
+7. Après `P = [3, 8, 5]` puis `P[1] = 0`, que contient `P` ?
+8. Que contient `U` à la fin du programme suivant ?
+
+```python
+U = [1]
+for k in range(3):
+    U.append(2 * U[-1] + 1)
+```
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : La liste `U`
+## Question 1 : Lire un élément
 
 ::: methode
-`[u(n) for n in range(8)]` est la liste des termes $u_0$, …, $u_7$ : l’indice est le rang.
+Les indices commencent à $0$ : `L[0]` est le premier élément, `L[2]` le troisième.
 :::
 
-::: etape Calculs
-$$
-\begin{aligned}
-u_3 &= 9 - 21 + 1 = -11 \\
-u_4 &= 16 - 28 + 1 = -11 \\
-u_7 &= 49 - 49 + 1 = 1
-\end{aligned}
-$$
-`U[-1]` est le dernier terme de la liste, $u_7$.
+::: etape Lecture
+`L[0] = 4`, `L[1] = 7`, `L[2] = 1`.
 :::
 
 ::: resultat
-`U` contient les $8$ termes $u_0$ à $u_7$ ; `U[3]` $= -11$, `U[4]` $= -11$ et `U[-1]` $= u_7 = 1$.
+`L[2]` vaut $1$.
 :::
 
-## Question 2 : La liste `D` des différences
+::: attention Erreur fréquente
+Répondre $7$, le deuxième élément : l’indice $2$ correspond au **troisième** élément.
+:::
+
+## Question 2 : Longueur d’une liste
 
 ::: methode
-`D[i]` est `U[i + 1] - U[i]`, c’est-à-dire $u_{i+1} - u_i$ : la différence entre un terme et le précédent.
+`len(L)` est le nombre d’éléments de la liste.
 :::
 
-::: etape Dernier indice
-`U[i + 1]` doit exister : $i + 1 \leqslant 7$, donc $i \leqslant 6$. Avec `range(len(U) - 1)`, c’est-à-dire `range(7)`, `i` va de $0$ à $6$ : `D` contient $7$ éléments.
-:::
-
-```python
-def u(n):
-    return n**2 - 7*n + 1
-
-U = [u(n) for n in range(8)]
-D = []
-for i in range(len(U) - 1):
-    D.append(U[i + 1] - U[i])
-print(U)
-print(D)
-```
-
-```console
-[1, -5, -9, -11, -11, -9, -5, 1]
-[-6, -4, -2, 0, 2, 4, 6]
-```
-
-::: attention
-Avec `range(len(U))`, le dernier tour calculerait `U[8]`, qui n’existe pas : erreur `IndexError`.
+::: etape Comptage
+`L` contient les quatre éléments $4$, $7$, $1$ et $9$.
 :::
 
 ::: resultat
-`D[i]` $= u_{i+1} - u_i$ ; `D = [-6, -4, -2, 0, 2, 4, 6]`.
+`len(L)` vaut $4$.
 :::
 
-## Question 3 : Démonstration et sens de variation
-
-::: etape Calcul de la différence
-$$
-\begin{aligned}
-u_{n+1} - u_n &= (n + 1)^2 - 7(n + 1) + 1 \\
-&\quad - (n^2 - 7n + 1) \\
-&= n^2 + 2n + 1 - 7n - 7 + 1 \\
-&\quad - n^2 + 7n - 1 \\
-&= 2n - 6
-\end{aligned}
-$$
-On retrouve les éléments de `D` : $2 \times 0 - 6 = -6$, $2 \times 1 - 6 = -4$, etc.
+::: attention Erreur fréquente
+Répondre $3$, le dernier indice : la longueur vaut le dernier indice plus $1$.
 :::
 
-::: etape Signe
-- Pour $n \leqslant 2$ : $2n - 6 < 0$, donc $u_{n+1} < u_n$.
-- Pour $n = 3$ : $2n - 6 = 0$, donc $u_4 = u_3$.
-- Pour $n \geqslant 4$ : $2n - 6 > 0$, donc $u_{n+1} > u_n$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-La suite est décroissante de $u_0$ à $u_3$, $u_3 = u_4 = -11$, puis elle est croissante à partir du rang $3$ ($u_{n+1} \geqslant u_n$ pour $n \geqslant 3$).
-:::
-
-## Question 4 : Premier indice où `D[i] > 0`
+## Question 3 : Indice négatif
 
 ::: methode
-Boucle `while` : on avance l’indice tant que `D[i] <= 0`.
+`L[-1]` désigne le dernier élément, `L[-2]` l’avant-dernier.
 :::
 
-```python
-D = [-6, -4, -2, 0, 2, 4, 6]
-i = 0
-while D[i] <= 0:
-    i = i + 1
-print(i)
-```
-
-```console
-4
-```
-
-::: etape Interprétation
-`D[4]` $= u_5 - u_4 = 2 > 0$, et `D[i]` $\leqslant 0$ pour $i \leqslant 3$ : à partir du rang $4$, chaque terme est strictement plus grand que le précédent.
+::: etape Lecture
+Le dernier élément de `[4, 7, 1, 9]` est $9$.
 :::
 
 ::: resultat
-Le programme affiche $4$ : $u_5 > u_4$ est la première hausse de la suite.
+`L[-1]` vaut $9$.
+:::
+
+::: attention Erreur fréquente
+Penser qu’un indice négatif provoque une erreur : en Python, `L[-1]` est le dernier élément.
+:::
+
+## Question 4 : La méthode `append`
+
+::: methode
+`M.append(x)` ajoute `x` à la **fin** de la liste `M`.
+:::
+
+::: etape Ajout
+`[1, 2]` devient `[1, 2, 5]`.
+:::
+
+::: resultat
+`M` contient `[1, 2, 5]`.
+:::
+
+::: attention Erreur fréquente
+Placer $5$ au début : `append` ajoute toujours à la fin de la liste.
+:::
+
+## Question 5 : Liste en compréhension
+
+::: methode
+On calcule `2 * k` pour chaque valeur de `k` dans `range(5)`, c’est-à-dire $0$, $1$, $2$, $3$, $4$.
+:::
+
+::: etape Calcul
+$2 \times 0$, $2 \times 1$, $2 \times 2$, $2 \times 3$, $2 \times 4$.
+:::
+
+::: resultat
+`[0, 2, 4, 6, 8]`.
+:::
+
+::: attention Erreur fréquente
+Écrire `[2, 4, 6, 8, 10]` : `range(5)` commence à $0$ et s’arrête à $4$.
+:::
+
+## Question 6 : Parcourir une liste
+
+::: methode
+`for x in P` parcourt les valeurs de `P` ; on les ajoute une à une à `s`.
+:::
+
+::: etape Exécution
+$s = 0 + 3 + 8 + 5$.
+:::
+
+::: resultat
+`s` vaut $16$.
+:::
+
+::: attention Erreur fréquente
+Additionner les indices $0 + 1 + 2$ : avec `for x in P`, la variable `x` prend les **valeurs** de la liste.
+:::
+
+## Question 7 : Modifier un élément
+
+::: methode
+`P[1] = 0` remplace l’élément d’indice $1$, c’est-à-dire le deuxième.
+:::
+
+::: etape Remplacement
+Le $8$ est remplacé par $0$.
+:::
+
+::: resultat
+`P` contient `[3, 0, 5]`.
+:::
+
+::: attention Erreur fréquente
+Remplacer le premier élément : l’indice $1$ désigne le **deuxième** élément.
+:::
+
+## Question 8 : Construire une liste pas à pas
+
+::: methode
+À chaque tour, on calcule `2 * U[-1] + 1` à partir du **dernier** élément, puis on l’ajoute à la fin.
+:::
+
+::: etape Tableau de suivi
+$1 \to 2 \times 1 + 1 = 3 \to 2 \times 3 + 1 = 7 \to 2 \times 7 + 1 = 15$.
+:::
+
+::: resultat
+`U` contient `[1, 3, 7, 15]` : quatre éléments, le premier plus trois ajouts.
+:::
+
+::: attention Erreur fréquente
+Calculer chaque ajout à partir du premier élément : `U[-1]` change à chaque tour, c’est le dernier élément ajouté.
+:::
+
+::: retenir
+- Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; `append` ajoute à la fin.
+- Pour lire un programme, on suit la liste tour par tour.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Les termes $u_0$ à $u_7$ ($8$ éléments) ; `U[3]` $= -11$, `U[4]` $= -11$, `U[-1]` $= 1$.
-2. `D[i]` $= u_{i+1} - u_i$ ; `U[i + 1]` doit exister ; `D = [-6, -4, -2, 0, 2, 4, 6]`.
-3. $u_{n+1} - u_n = 2n - 6$ : la suite décroît jusqu’à $u_3$, $u_3 = u_4$, puis elle croît.
-4. Le programme affiche $4$ : première hausse entre $u_4$ et $u_5$.
-
-===
-
-=== Entraînement - Tableau de valeurs d'une fonction avec deux listes
-Id: 4946
-Difficulté: medium
-Image: v1_n164_ex4946_1_exn1_repere.png,v1_n164_ex4946_2_exn1_points.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^2 - 4x + 3$ et le programme suivant.
-
-```python
-def f(x):
-    return x**2 - 4*x + 3
-
-X = [0.5 * k for k in range(9)]
-Y = [f(x) for x in X]
-```
-
-1. Quelles valeurs contient la liste `X` ?
-2. Que contient la liste `Y` ? Recopier et compléter le tableau de valeurs.
-
-| $x$ | $f(x)$ |
-|---|---|
-| $0$ | … |
-| $0{,}5$ | … |
-| $1$ | … |
-| $1{,}5$ | … |
-| $2$ | … |
-| $2{,}5$ | … |
-| $3$ | … |
-| $3{,}5$ | … |
-| $4$ | … |
-
-3. Écrire un programme qui parcourt les indices pour trouver la plus petite valeur de `Y` et l’abscisse correspondante.
-4. Écrire en compréhension la liste des abscisses de `X` pour lesquelles $f(x) < 0$.
-5. Placer les points de coordonnées $(x \,;\, f(x))$ dans le repère ci-dessous. Conjecturer le minimum de $f$ sur $[0 \,;\, 4]$, puis le démontrer en vérifiant que $f(x) = (x - 2)^2 - 1$.
-
-[IMAGE_1]
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : La liste des abscisses
-
-::: methode
-`range(9)` donne $k = 0$, $1$, …, $8$ ; la liste contient les valeurs de $0{,}5k$.
-:::
-
-::: etape Valeurs
-$0{,}5 \times 0 = 0$, $0{,}5 \times 1 = 0{,}5$, …, $0{,}5 \times 8 = 4$ : ce sont les nombres de $0$ à $4$ avec un pas de $0{,}5$. Python les écrit `0.0`, `0.5`, …, `4.0`.
-:::
-
-::: resultat
-`X` contient $9$ abscisses : $0$ ; $0{,}5$ ; $1$ ; $1{,}5$ ; $2$ ; $2{,}5$ ; $3$ ; $3{,}5$ ; $4$.
-:::
-
-## Question 2 : Le tableau de valeurs
-
-::: methode
-`Y[i]` est l’image de `X[i]` : les deux listes forment le tableau de valeurs.
-:::
-
-::: etape Deux calculs détaillés
-$$
-\begin{aligned}
-f(0{,}5) &= 0{,}25 - 2 + 3 = 1{,}25 \\
-f(1{,}5) &= 2{,}25 - 6 + 3 = -0{,}75
-\end{aligned}
-$$
-:::
-
-```python
-def f(x):
-    return x**2 - 4*x + 3
-
-X = [0.5 * k for k in range(9)]
-Y = [f(x) for x in X]
-for i in range(len(X)):
-    print(X[i], Y[i])
-```
-
-```console
-0.0 3.0
-0.5 1.25
-1.0 0.0
-1.5 -0.75
-2.0 -1.0
-2.5 -0.75
-3.0 0.0
-3.5 1.25
-4.0 3.0
-```
-
-::: resultat
-| $x$ | $f(x)$ |
-|---|---|
-| $0$ | $3$ |
-| $0{,}5$ | $1{,}25$ |
-| $1$ | $0$ |
-| $1{,}5$ | $-0{,}75$ |
-| $2$ | $-1$ |
-| $2{,}5$ | $-0{,}75$ |
-| $3$ | $0$ |
-| $3{,}5$ | $1{,}25$ |
-| $4$ | $3$ |
-:::
-
-## Question 3 : Plus petite valeur
-
-::: methode
-Parcours par indices : on retient l’indice `imin` de la plus petite image rencontrée ; l’abscisse correspondante est `X[imin]`.
-:::
-
-```python
-def f(x):
-    return x**2 - 4*x + 3
-
-X = [0.5 * k for k in range(9)]
-Y = [f(x) for x in X]
-imin = 0
-for i in range(len(Y)):
-    if Y[i] < Y[imin]:
-        imin = i
-print(Y[imin], X[imin])
-```
-
-```console
--1.0 2.0
-```
-
-::: resultat
-La plus petite valeur de la liste `Y` est $-1$, obtenue pour $x = 2$ (indice $4$).
-:::
-
-## Question 4 : Abscisses où $f(x) < 0$
-
-::: methode
-Compréhension avec filtre : `[x for x in X if condition]`.
-:::
-
-```python
-def f(x):
-    return x**2 - 4*x + 3
-
-X = [0.5 * k for k in range(9)]
-N = [x for x in X if f(x) < 0]
-print(N)
-```
-
-```console
-[1.5, 2.0, 2.5]
-```
-
-::: attention
-En $x = 1$ et $x = 3$, $f(x) = 0$ : ces abscisses ne vérifient pas $f(x) < 0$ (inégalité stricte).
-:::
-
-::: resultat
-`[1.5, 2.0, 2.5]` : pour les abscisses de la liste, $f(x) < 0$ seulement en $1{,}5$ ; $2$ et $2{,}5$.
-:::
-
-## Question 5 : Nuage de points et minimum
-
-::: etape Points
-Les points sont ceux du tableau ; les trois points d’ordonnée négative sont en vert.
-:::
-
-[IMAGE_2]
-
-::: etape Conjecture
-Le point le plus bas est $(2 \,;\, -1)$ et le nuage est symétrique par rapport à la droite d’équation $x = 2$. On conjecture que le minimum de $f$ sur $[0 \,;\, 4]$ est $-1$, atteint en $2$.
-:::
-
-::: etape Démonstration
-$$
-\begin{aligned}
-(x - 2)^2 - 1 &= x^2 - 4x + 4 - 1 \\
-&= x^2 - 4x + 3 \\
-&= f(x)
-\end{aligned}
-$$
-Un carré est positif ou nul : $(x - 2)^2 \geqslant 0$, donc $f(x) \geqslant -1$ pour tout réel $x$, avec égalité si et seulement si $x = 2$.
-:::
-
-::: attention
-La liste ne contient que $9$ valeurs : elle permet une conjecture, pas une preuve. Le minimum pourrait se trouver entre deux abscisses de la liste ; c’est le calcul qui le prouve.
-:::
-
-::: resultat
-Le minimum de $f$ sur $[0 \,;\, 4]$ est $f(2) = -1$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Les nombres de $0$ à $4$ avec un pas de $0{,}5$ ($9$ valeurs).
-2. $f(x)$ : $3$ ; $1{,}25$ ; $0$ ; $-0{,}75$ ; $-1$ ; $-0{,}75$ ; $0$ ; $1{,}25$ ; $3$.
-3. Plus petite valeur $-1$, pour $x = 2$.
-4. `[x for x in X if f(x) < 0]` donne `[1.5, 2.0, 2.5]`.
-5. Minimum conjecturé puis démontré : $f(x) = (x - 2)^2 - 1 \geqslant -1$, donc le minimum est $f(2) = -1$.
-
-===
-
-=== Problème - Coefficients directeurs des sécantes et nombre dérivé
-Id: 4948
-Difficulté: medium
-Image: v1_n164_ex4948_1_exn3_enonce.png,v1_n164_ex4948_2_exn3_secantes.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $g$ définie sur $\mathbb{R}$ par $g(x) = x^2 - 3x$, sa courbe $\mathcal{C}_g$, le point $A$ de $\mathcal{C}_g$ d’abscisse $2$ et, pour $h \neq 0$, le point $M$ de $\mathcal{C}_g$ d’abscisse $2 + h$.
-
-[IMAGE_1]
-
-1. Calculer $g(2)$. Montrer que, pour $h \neq 0$, le coefficient directeur de la sécante $(AM)$ est égal à $1 + h$.
-2. Sans ordinateur, donner l’affichage du programme suivant.
-
-```python
-def g(x):
-    return x**2 - 3*x
-
-def taux(h):
-    return (g(2 + h) - g(2)) / h
-
-H = [1, 0.5, 0.25, 0.125]
-P = [taux(h) for h in H]
-print(P)
-```
-
-3. Écrire la liste `H` en compréhension, à l’aide de puissances de $2$.
-4. Quand $h$ se rapproche de $0$, de quel nombre les coefficients directeurs se rapprochent-ils ? Le vérifier avec la fonction dérivée de $g$, puis donner une équation de la tangente à $\mathcal{C}_g$ en $A$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Coefficient directeur de $(AM)$
-
-::: methode
-Le coefficient directeur de $(AM)$ est le taux de variation $\dfrac{g(2 + h) - g(2)}{h}$.
-:::
-
-::: etape Calcul de $g(2)$ et de $g(2 + h)$
-$g(2) = 4 - 6 = -2$, donc $A(2 \,;\, -2)$.
-$$
-\begin{aligned}
-g(2 + h) &= (2 + h)^2 - 3(2 + h) \\
-&= 4 + 4h + h^2 - 6 - 3h \\
-&= h^2 + h - 2
-\end{aligned}
-$$
-:::
-
-::: etape Taux de variation
-$$
-\begin{aligned}
-\frac{g(2 + h) - g(2)}{h} &= \frac{h^2 + h - 2 + 2}{h} \\
-&= \frac{h(h + 1)}{h} \\
-&= 1 + h
-\end{aligned}
-$$
-:::
-
-::: resultat
-$g(2) = -2$ et le coefficient directeur de $(AM)$ vaut $1 + h$.
-:::
-
-## Question 2 : Affichage du programme
-
-::: methode
-`P` est la liste des valeurs de `taux(h)`, c’est-à-dire de $1 + h$, pour chaque `h` de la liste `H`, dans l’ordre.
-:::
-
-::: etape Valeurs
-$1 + 1 = 2$, $1 + 0{,}5 = 1{,}5$, $1 + 0{,}25 = 1{,}25$, $1 + 0{,}125 = 1{,}125$. Une division `/` donne un nombre décimal : Python écrit `2.0` et non `2`.
-:::
-
-```python
-def g(x):
-    return x**2 - 3*x
-
-def taux(h):
-    return (g(2 + h) - g(2)) / h
-
-H = [1, 0.5, 0.25, 0.125]
-P = [taux(h) for h in H]
-print(P)
-```
-
-```console
-[2.0, 1.5, 1.25, 1.125]
-```
-
-::: resultat
-Le programme affiche `[2.0, 1.5, 1.25, 1.125]`.
-:::
-
-## Question 3 : `H` en compréhension
-
-::: methode
-$1 = \dfrac{1}{2^0}$, $0{,}5 = \dfrac{1}{2^1}$, $0{,}25 = \dfrac{1}{2^2}$, $0{,}125 = \dfrac{1}{2^3}$ : le terme général est $\dfrac{1}{2^k}$ pour $k$ de $0$ à $3$.
-:::
-
-```python
-H = [1 / 2**k for k in range(4)]
-print(H)
-```
-
-```console
-[1.0, 0.5, 0.25, 0.125]
-```
-
-::: resultat
-`H = [1 / 2**k for k in range(4)]` (Python écrit le premier élément `1.0`).
-:::
-
-## Question 4 : Nombre dérivé et tangente
-
-::: etape Conjecture
-Les coefficients directeurs $2$ ; $1{,}5$ ; $1{,}25$ ; $1{,}125$ se rapprochent de $1$, comme $1 + h$ quand $h$ se rapproche de $0$.
-:::
-
-::: attention
-On ne peut pas calculer `taux(0)` : Python s’arrête sur l’erreur `ZeroDivisionError` (division par zéro). C’est pourquoi on calcule les taux pour une liste de valeurs de $h$ de plus en plus proches de $0$, sans jamais prendre $h = 0$.
-:::
-
-[IMAGE_2]
-
-::: etape Fonction dérivée
-$g'(x) = 2x - 3$, donc $g'(2) = 4 - 3 = 1$ : c’est bien la limite de $1 + h$ quand $h$ tend vers $0$.
-:::
-
-::: etape Tangente en $A$
-$$
-\begin{aligned}
-y &= g'(2)(x - 2) + g(2) \\
-&= 1 \times (x - 2) - 2 \\
-&= x - 4
-\end{aligned}
-$$
-:::
-
-::: resultat
-Les coefficients directeurs se rapprochent de $g'(2) = 1$ ; la tangente en $A$ a pour équation $y = x - 4$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $g(2) = -2$ ; $\dfrac{g(2 + h) - g(2)}{h} = 1 + h$.
-2. `[2.0, 1.5, 1.25, 1.125]`
-3. `H = [1 / 2**k for k in range(4)]`
-4. Ils se rapprochent de $1 = g'(2)$ ; tangente : $y = x - 4$.
-
-===
-
-=== Problème - Simuler des lancers de deux dés avec une liste
-Id: 4947
-Difficulté: hard
-Image: v1_n164_ex4947_1_exn2_histo.png
-
-Énoncé: <!-- optitab:1 -->
-On lance deux dés équilibrés à six faces et on note la somme $S$ des deux résultats. Le programme suivant simule $1\,000$ lancers ; l’instruction `seed(2)` fixe les tirages, pour que chacun obtienne les mêmes résultats.
-
-```python
-from random import randint, seed
-
-seed(2)
-S = []
-for k in range(1000):
-    a = randint(1, 6)
-    b = randint(1, 6)
-    S.append(a + b)
-```
-
-1. Que contient la liste `S` ? Quelle est sa longueur ? Quelles valeurs peuvent y apparaître ?
-2. Compléter le programme pour qu’il calcule la fréquence de la somme $7$ dans `S`. L’exécution donne $0{,}172$.
-3. À l’aide d’un tableau à double entrée, calculer la probabilité $P(S = 7)$ et la comparer à la fréquence observée.
-4. Compléter le programme pour qu’il calcule la moyenne des sommes obtenues. L’exécution donne $7{,}008$. Comparer avec $3{,}5 + 3{,}5$.
-5. On complète le programme pour ranger dans une liste `E` les effectifs des sommes $2$, $3$, …, $12$.
-
-```python
-# suite du programme
-E = [0 for k in range(11)]
-for s in S:
-    E[s - 2] = E[s - 2] + 1
-```
-
-- a) Pourquoi `E` a-t-elle $11$ éléments ? Pourquoi utilise-t-on l’indice `s - 2` ?
-- b) Quel élément de `E` contient l’effectif de la somme $7$ ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Contenu de la liste
-
-::: methode
-À chaque tour, `append` ajoute un élément : la liste reçoit autant d’éléments que de tours de boucle.
-:::
-
-::: etape Contenu et longueur
-À chaque tour, on tire deux entiers entre $1$ et $6$ et on ajoute leur somme à la fin de `S`. La boucle fait $1\,000$ tours : `len(S)` vaut $1\,000$.
-:::
-
-::: etape Valeurs possibles
-La plus petite somme est $1 + 1 = 2$, la plus grande $6 + 6 = 12$ : toutes les sommes entières de $2$ à $12$ sont possibles, soit $11$ valeurs.
-:::
-
-::: resultat
-`S` contient les $1\,000$ sommes simulées ; ses éléments sont des entiers de $2$ à $12$.
-:::
-
-## Question 2 : Fréquence de la somme 7
-
-::: methode
-Compteur : `c` augmente de $1$ chaque fois qu’un élément de `S` vaut $7$ ; la fréquence est `c / len(S)`.
-:::
-
-```python
-from random import randint, seed
-
-seed(2)
-S = []
-for k in range(1000):
-    a = randint(1, 6)
-    b = randint(1, 6)
-    S.append(a + b)
-c = 0
-for s in S:
-    if s == 7:
-        c = c + 1
-print(c, c / len(S))
-```
-
-```console
-172 0.172
-```
-
-::: resultat
-La somme $7$ apparaît $172$ fois : sa fréquence est $0{,}172$.
-:::
-
-## Question 3 : Probabilité de la somme 7
-
-::: methode
-Les $6 \times 6 = 36$ couples (dé 1 ; dé 2) sont équiprobables : on compte ceux dont la somme vaut $7$.
-:::
-
-::: etape Issues favorables
-$(1 \,;\, 6)$, $(2 \,;\, 5)$, $(3 \,;\, 4)$, $(4 \,;\, 3)$, $(5 \,;\, 2)$, $(6 \,;\, 1)$ : $6$ couples.
-:::
-
-::: etape Probabilité
-$$P(S = 7) = \frac{6}{36} = \frac{1}{6} \approx 0{,}167$$
-:::
-
-::: resultat
-$P(S = 7) = \dfrac{1}{6} \approx 0{,}167$ : la fréquence observée $0{,}172$ en est proche (écart d’environ $0{,}005$).
-:::
-
-## Question 4 : Moyenne des sommes
-
-::: methode
-La moyenne d’une liste de nombres est `sum(S) / len(S)`.
-:::
-
-```python
-from random import randint, seed
-
-seed(2)
-S = []
-for k in range(1000):
-    a = randint(1, 6)
-    b = randint(1, 6)
-    S.append(a + b)
-print(sum(S) / len(S))
-```
-
-```console
-7.008
-```
-
-::: etape Comparaison
-Un dé donne en moyenne $\dfrac{1 + 2 + \dots + 6}{6} = 3{,}5$ ; on s’attend donc à une somme moyenne proche de $3{,}5 + 3{,}5 = 7$.
-:::
-
-::: resultat
-La moyenne observée, $7{,}008$, est très proche de $7$.
-:::
-
-## Question 5 : Liste des effectifs
-
-::: etape a) Taille de `E` et indice `s - 2`
-Il y a $11$ sommes possibles, de $2$ à $12$ : `E` a un élément par somme. La somme $2$ doit correspondre à l’indice $0$, la somme $3$ à l’indice $1$… : la somme `s` correspond à l’indice `s - 2`, qui va de $0$ à $10$.
-:::
-
-::: etape b) Effectif de la somme 7
-La somme $7$ correspond à l’indice $7 - 2 = 5$ : son effectif est `E[5]`.
-:::
-
-```python
-from random import randint, seed
-
-seed(2)
-S = []
-for k in range(1000):
-    a = randint(1, 6)
-    b = randint(1, 6)
-    S.append(a + b)
-E = [0 for k in range(11)]
-for s in S:
-    E[s - 2] = E[s - 2] + 1
-print(E[5], len(E), sum(E))
-```
-
-```console
-172 11 1000
-```
-
-Le diagramme compare les fréquences observées $\dfrac{E[s-2]}{1\,000}$ (barres, la somme $7$ en vert) aux probabilités théoriques (traits orange).
-
-[IMAGE_1]
-
-::: attention
-`E[7]` n’est pas l’effectif de la somme $7$ mais celui de la somme $9$ : l’indice est décalé de $2$.
-:::
-
-::: resultat
-- a) Une case par somme possible ($11$ sommes) ; la somme $s$ est rangée à l’indice $s - 2$.
-- b) L’effectif de la somme $7$ est `E[5]`, qui vaut $172$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Les $1\,000$ sommes simulées ; longueur $1\,000$ ; valeurs de $2$ à $12$.
-2. Compteur `c` des éléments égaux à $7$, puis `c / len(S)` : $0{,}172$.
-3. $P(S = 7) = \dfrac{6}{36} = \dfrac{1}{6} \approx 0{,}167$, proche de $0{,}172$.
-4. `sum(S) / len(S)` donne $7{,}008$, proche de $7$.
-5. a) $11$ sommes possibles, la somme $s$ à l’indice $s - 2$ ; b) `E[5]`, qui vaut $172$.
+1. $1$.
+2. $4$.
+3. $9$.
+4. `[1, 2, 5]`.
+5. `[0, 2, 4, 6, 8]`.
+6. $16$.
+7. `[3, 0, 5]`.
+8. `[1, 3, 7, 15]`.
 
 ===
 
@@ -1801,6 +1721,10 @@ Le premier terme égal à $1$ est $u_8$ : il faut $8$ étapes. Le plus grand ter
 Vol de $6$ : $6$, $3$, $10$, $5$, $16$, $8$, $4$, $2$, $1$. Temps de vol : $8$ ; altitude maximale : $16$.
 :::
 
+::: attention Erreur fréquente
+Oublier la règle pour un nombre impair : on calcule $3u + 1$ (par exemple $3 \times 3 + 1 = 10$) ; on divise par $2$ seulement les nombres pairs.
+:::
+
 ## Question 2 : La fonction `vol`
 
 ::: methode
@@ -1835,7 +1759,7 @@ print(vol(6))
 On ne sait pas à l’avance combien de termes il faudra calculer : on continue **tant que** le dernier terme n’est pas égal à $1$. Une boucle `for` demande de connaître le nombre de tours avant de commencer.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Avec `u / 2` au lieu de `u // 2`, Python calculerait des nombres décimaux : le vol de $6$ s’écrirait `[6, 3.0, 10.0, …]`. Le quotient entier `u // 2` garde des entiers.
 :::
 
@@ -1845,11 +1769,15 @@ Instruction manquante : `L.append(suivant(L[-1]))`. La fonction `vol(6)` renvoie
 
 ## Question 3 : Temps de vol et longueur
 
+::: methode
+Compter les éléments de la liste du vol : le premier terme $u_0$ est dans la liste, mais ce n’est pas une étape.
+:::
+
 ::: etape Compter les étapes
 Si le temps de vol est $t$, la liste `vol(N)` contient $u_0$, $u_1$, …, $u_t$ : elle a $t + 1$ éléments. Pour $6$ : $9$ éléments et $8$ étapes.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Le temps de vol n’est pas `len(vol(N))` : le terme de départ $u_0 = N$ est dans la liste, mais ce n’est pas une étape.
 :::
 
@@ -1904,7 +1832,7 @@ Le vol de $7$ est $7$, $22$, $11$, $34$, $17$, $52$, $26$, $13$, $40$, $20$, $10
 
 [IMAGE_1]
 
-::: attention
+::: attention Erreur fréquente
 Ne pas confondre le rang du plus grand terme ($5$, c’est l’indice dans la liste) et sa valeur ($52$, l’altitude maximale).
 :::
 
@@ -1954,13 +1882,18 @@ print(altitude(imax + 1))
 9232
 ```
 
-::: attention
+::: attention Erreur fréquente
 `T[i]` est le temps de vol de l’entier `i + 1` : l’entier cherché est `imax + 1`, et non `imax`.
 :::
 
 ::: resultat
 - a) `T` vaut `[0, 1, 7, 2, 5, 8, 16, 3, 19, 6]`.
 - b) C’est $27$ : son vol dure $111$ étapes et monte jusqu’à $9\,232$, alors que les autres entiers jusqu’à $30$ ont des temps de vol inférieurs à $25$. Le vol est imprévisible : un petit entier peut avoir un vol très long et très haut.
+:::
+
+::: retenir
+- Une boucle `while` construit la liste tant que l’on n’a pas atteint $1$.
+- Temps de vol : longueur de la liste moins $1$ ; altitude maximale : `max(L)`.
 :::
 
 Solution:
@@ -1972,245 +1905,5 @@ Solution:
 5. Temps de vol de plusieurs entiers :
    - a) liste des `len(vol(N)) - 1` pour `N` dans `range(1, 11)` : `[0, 1, 7, 2, 5, 8, 16, 3, 19, 6]` ;
    - b) $27$ : temps de vol $111$, altitude $9\,232$.
-
-===
-
-=== Type examen - Deux placements : suites et listes
-Id: 5570
-Difficulté: hard
-Image: v1_n164_ex5570_1_exn7_placements.png
-
-Énoncé: <!-- optitab:1 -->
-Le 1er janvier 2026, Léa dispose de $1\,000$ € et hésite entre deux placements.
-- **Placement A** : chaque année, le capital augmente de $60$ € (intérêts simples, égaux à $6\,\%$ du capital de départ).
-- **Placement B** : chaque année, le capital augmente de $4\,\%$ (intérêts composés).
-
-On note $a_n$ et $b_n$ les capitaux (en €) au bout de $n$ années avec les placements A et B ; ainsi $a_0 = b_0 = 1\,000$.
-
-**Partie A : étude des deux suites**
-
-1. Calculer $a_1$, $a_2$, $b_1$ et $b_2$.
-2. Déterminer la nature de chaque suite, puis exprimer $a_n$ et $b_n$ en fonction de $n$.
-3. Calculer le capital au bout de $10$ ans avec chaque placement (au centime près). Quel placement est le plus intéressant sur $10$ ans ?
-
-**Partie B : comparaison à l’aide de listes**
-
-On exécute le programme suivant.
-
-```python
-A = [1000 + 60*n
-     for n in range(31)]
-B = [1000]
-for n in range(30):
-    B.append(B[-1] * 1.04)
-```
-
-4. Que contiennent les listes `A` et `B` ? Quelle est leur longueur ? Expliquer pourquoi `A` est écrite en compréhension et `B` par ajouts successifs, puis écrire aussi `B` en compréhension.
-5. Écrire un programme qui détermine le plus petit entier $n$ tel que $b_n > a_n$ en parcourant les indices des deux listes. Interpréter le résultat.
-6. On note `I` la liste des intérêts versés chaque année par le placement B : `I[n]` vaut $b_{n+1} - b_n$.
-   - a) Écrire `I` en compréhension. Démontrer que, pour tout entier naturel $n$, $b_{n+1} - b_n = 40 \times 1{,}04^n$.
-   - b) À partir de quelle année le placement B rapporte-t-il plus de $60$ € d’intérêts dans l’année ? Comparer avec la question 5 et expliquer.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Partie A : étude des deux suites
-
-## Question 1 : Premiers termes
-
-::: methode
-Placement A : on ajoute $60$ chaque année. Placement B : augmenter de $4\,\%$ revient à multiplier par $1 + \dfrac{4}{100} = 1{,}04$.
-:::
-
-::: etape Calculs
-$$
-\begin{aligned}
-a_1 &= 1\,000 + 60 = 1\,060 \\
-a_2 &= 1\,060 + 60 = 1\,120 \\
-b_1 &= 1\,000 \times 1{,}04 = 1\,040 \\
-b_2 &= 1\,040 \times 1{,}04 = 1\,081{,}6
-\end{aligned}
-$$
-:::
-
-::: resultat
-$a_1 = 1\,060$, $a_2 = 1\,120$, $b_1 = 1\,040$ et $b_2 = 1\,081{,}60$ (en €).
-:::
-
-## Question 2 : Nature des deux suites
-
-::: etape Suite $(a_n)$
-Pour tout entier naturel $n$, $a_{n+1} = a_n + 60$ : la suite $(a_n)$ est arithmétique de raison $r = 60$ et de premier terme $a_0 = 1\,000$. Donc $a_n = a_0 + nr = 1\,000 + 60n$.
-:::
-
-::: etape Suite $(b_n)$
-Pour tout entier naturel $n$, $b_{n+1} = 1{,}04\,b_n$ : la suite $(b_n)$ est géométrique de raison $q = 1{,}04$ et de premier terme $b_0 = 1\,000$. Donc $b_n = b_0 \times q^n = 1\,000 \times 1{,}04^n$.
-:::
-
-::: attention
-Une hausse de $4\,\%$ par an n’ajoute pas $40$ € chaque année : on multiplie par $1{,}04$ le capital **de l’année précédente**, qui a déjà augmenté. La suite $(b_n)$ n’est donc pas arithmétique.
-:::
-
-::: resultat
-$(a_n)$ est arithmétique de raison $60$ : $a_n = 1\,000 + 60n$. $(b_n)$ est géométrique de raison $1{,}04$ : $b_n = 1\,000 \times 1{,}04^n$.
-:::
-
-## Question 3 : Capitaux au bout de 10 ans
-
-::: etape Calculs
-$$
-\begin{aligned}
-a_{10} &= 1\,000 + 60 \times 10 = 1\,600 \\
-b_{10} &= 1\,000 \times 1{,}04^{10} \approx 1\,480{,}24
-\end{aligned}
-$$
-:::
-
-::: resultat
-Au bout de $10$ ans : $1\,600$ € avec A et environ $1\,480{,}24$ € avec B. Sur $10$ ans, le placement A est le plus intéressant.
-:::
-
-## Partie B : comparaison à l’aide de listes
-
-## Question 4 : Les listes `A` et `B`
-
-::: methode
-L’indice est le rang : `A[n]` vaut $a_n$ et `B[n]` vaut $b_n$.
-:::
-
-::: etape Contenu et longueur
-`range(31)` donne $n$ de $0$ à $30$ : `A` contient $a_0$, …, $a_{30}$, soit $31$ termes. `B` part de `[1000]` et reçoit $30$ termes : elle contient $b_0$, …, $b_{30}$, soit $31$ termes aussi.
-:::
-
-::: etape Choix des écritures
-$a_n$ se calcule directement à partir de $n$ (formule explicite) : la compréhension convient. `B` suit la relation de récurrence : chaque terme est le précédent, `B[-1]`, multiplié par $1{,}04$, et on l’ajoute avec `append`. La formule explicite de la question 2 permet aussi d’écrire `B` en compréhension.
-:::
-
-```python
-A = [1000 + 60*n
-     for n in range(31)]
-B = [1000 * 1.04**n
-     for n in range(31)]
-print(len(A), len(B))
-print(A[10], round(B[10], 2))
-```
-
-```console
-31 31
-1600 1480.24
-```
-
-::: resultat
-`A` et `B` contiennent les capitaux des rangs $0$ à $30$ : $31$ éléments chacune. En compréhension, `B` est la liste des `1000 * 1.04**n` pour `n` dans `range(31)` (programme ci-dessus).
-:::
-
-## Question 5 : Quand le placement B dépasse-t-il A ?
-
-::: methode
-Parcours par indices avec une boucle `while` : on avance `n` tant que `B[n] <= A[n]`. Les deux listes sont lues au **même indice**.
-:::
-
-```python
-A = [1000 + 60*n
-     for n in range(31)]
-B = [1000]
-for n in range(30):
-    B.append(B[-1] * 1.04)
-n = 0
-while B[n] <= A[n]:
-    n = n + 1
-print(n, A[n], round(B[n], 2))
-```
-
-```console
-21 2260 2278.77
-```
-
-::: etape Vérification par le calcul
-- $a_{20} = 2\,200$ et $b_{20} = 1\,000 \times 1{,}04^{20} \approx 2\,191{,}12$ : $b_{20} < a_{20}$ ;
-- $a_{21} = 2\,260$ et $b_{21} = 1\,000 \times 1{,}04^{21} \approx 2\,278{,}77$ : $b_{21} > a_{21}$.
-
-Le nuage montre les deux suites : les points de B restent sous ceux de A jusqu’au rang $20$, puis passent au-dessus.
-:::
-
-[IMAGE_1]
-
-::: attention
-Avec `while B[n] < A[n]`, la boucle s’arrêterait dès $n = 0$, car $b_0 = a_0 = 1\,000$ : le programme afficherait $0$. Il faut continuer tant que $b_n \leqslant a_n$.
-:::
-
-::: resultat
-$n = 21$ : c’est au bout de $21$ ans, le 1er janvier 2047, que le capital du placement B dépasse pour la première fois celui du placement A.
-:::
-
-## Question 6 : Les intérêts du placement B
-
-::: etape a) Liste des intérêts
-`I[n]` est `B[n + 1] - B[n]`. L’élément `B[n + 1]` doit exister, donc $n$ va de $0$ à $29$ : on utilise `range(30)`.
-
-```python
-# suite du programme
-I = [B[n + 1] - B[n]
-     for n in range(30)]
-```
-:::
-
-::: etape a) Démonstration
-$$
-\begin{aligned}
-b_{n+1} - b_n &= 1\,000 \times 1{,}04^{n+1} \\
-&\quad - 1\,000 \times 1{,}04^n \\
-&= 1\,000 \times 1{,}04^n \times (1{,}04 - 1) \\
-&= 1\,000 \times 1{,}04^n \times 0{,}04 \\
-&= 40 \times 1{,}04^n
-\end{aligned}
-$$
-:::
-
-::: methode
-b) On cherche le premier indice `k` tel que `I[k] > 60`, avec la même boucle `while` qu’à la question 5.
-:::
-
-```python
-# suite du programme
-I = [B[n + 1] - B[n]
-     for n in range(30)]
-k = 0
-while I[k] <= 60:
-    k = k + 1
-print(k, round(I[k], 2))
-```
-
-```console
-11 61.58
-```
-
-::: etape b) Interprétation
-`I[10]` vaut $40 \times 1{,}04^{10} \approx 59{,}21$ et `I[11]` vaut $40 \times 1{,}04^{11} \approx 61{,}58$. `I[11]` est $b_{12} - b_{11}$ : ce sont les intérêts de la 12e année de placement. À partir de là, B rapporte chaque année plus que les $60$ € de A.
-:::
-
-::: etape b) Comparaison avec la question 5
-Pendant les $11$ premières années, B rapporte moins que A chaque année : son retard grandit. Au rang $11$, $a_{11} = 1\,660$ et $b_{11} = 1\,000 \times 1{,}04^{11} \approx 1\,539{,}45$, donc le retard vaut environ $120{,}55$ €. Ensuite, B rattrape ce retard peu à peu, et il lui faut jusqu’au rang $21$ pour dépasser A.
-:::
-
-::: attention
-`I[k]` contient les intérêts de l’année qui va du rang $k$ au rang $k + 1$ : `I[11]` correspond à la douzième année, et non à la onzième.
-:::
-
-::: resultat
-- a) `I` contient les `B[n + 1] - B[n]` pour `n` dans `range(30)`, et $b_{n+1} - b_n = 40 \times 1{,}04^n$.
-- b) Dès la 12e année, B rapporte plus de $60$ € par an (environ $61{,}58$ €). Mais il doit d’abord combler son retard d’environ $120{,}55$ € : son capital ne dépasse celui de A qu’au bout de $21$ ans.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $a_1 = 1\,060$, $a_2 = 1\,120$, $b_1 = 1\,040$ et $b_2 = 1\,081{,}60$.
-2. $(a_n)$ arithmétique de raison $60$ : $a_n = 1\,000 + 60n$ ; $(b_n)$ géométrique de raison $1{,}04$ : $b_n = 1\,000 \times 1{,}04^n$.
-3. $a_{10} = 1\,600$ et $b_{10} \approx 1\,480{,}24$ : A est plus intéressant sur $10$ ans.
-4. Les capitaux des rangs $0$ à $30$ ($31$ éléments) ; en compréhension, `B` est la liste des `1000 * 1.04**n` pour `n` dans `range(31)`.
-5. $n = 21$ : B dépasse A au bout de $21$ ans.
-6. Les intérêts du placement B :
-   - a) liste des `B[n + 1] - B[n]` pour `n` dans `range(30)` ; $b_{n+1} - b_n = 40 \times 1{,}04^n$ ;
-   - b) dès la 12e année ; B doit d’abord combler un retard d’environ $120{,}55$ €, d’où les $21$ ans.
 
 ===

@@ -264,11 +264,11 @@ FIGURES["livre_corrige"] = livre(True)
 def club(corrige):
     s = []
     if corrige:
-        cols = [VERTS] * 4 + [VERT2] * 2 + [VERTC] + [None]
+        cols = [BLEU] * 4 + [ORANGE] * 2 + [ROSE] + [None]
         s.append(disque(1.15, 0, 1.15, cols))
-        s.append(legende(2.7, 1.05, VERTS, r"sport : $\dfrac{1}{2} = \dfrac{4}{8}$"))
-        s.append(legende(2.7, .35, VERT2, r"théâtre : $\dfrac{1}{4} = \dfrac{2}{8}$"))
-        s.append(legende(2.7, -.35, VERTC, r"musique : %s" % fr(1, 8)))
+        s.append(legende(2.7, 1.05, BLEU, r"sport : $\dfrac{1}{2} = \dfrac{4}{8}$"))
+        s.append(legende(2.7, .35, ORANGE, r"théâtre : $\dfrac{1}{4} = \dfrac{2}{8}$"))
+        s.append(legende(2.7, -.35, ROSE, r"musique : %s" % fr(1, 8)))
         s.append(legende(2.7, -1.05, "white", r"échecs : %s ($5$ élèves)" % fr(1, 8)))
     else:
         cols = [BLEU] * 4 + [ORANGE] * 2 + [ROSE] + [None]
@@ -303,3 +303,28 @@ def rando(corrige):
 
 FIGURES["rando_enonce"] = rando(False)
 FIGURES["rando_corrige"] = rando(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ex2812_q4():
+    W, H = 6.0, .55
+    s = [barre(0, 0, W, H, 5, [BLEU, BLEU, ORANGE])]
+    s.append(accolade_dessus(0, 2 * W / 5, H, fr(2, 5)))
+    s.append(accolade_dessus(2 * W / 5, 3 * W / 5, H, fr(1, 5), ORF))
+    s.append(accolade_dessous(0, 3 * W / 5, 0, fr(3, 5) + r" : toujours des cinquièmes", VERTF, style="accolV"))
+    s.append(r"\node[anchor=north west,text=otOrange!85!black,align=left] at (0,-1.45) {Lina écrit $\dfrac{3}{10}$ : en additionnant aussi les dénominateurs,\\elle obtient moins que $\dfrac{2}{5}$ tout seul, ce qui est impossible};")
+    return tikz(s)
+
+
+def ex2819_q1():
+    W, H = 6.0, .55
+    s = [barre(0, .95, W, H, 4, [BLEU] * 3), barre(0, 0, W, H, 8, [BLEU] * 6 + [ORANGE])]
+    s.append(r"\node[anchor=east] at (-.15,%s) {%s};" % (f(.95 + H / 2), fr(3, 4)))
+    s.append(r"\node[anchor=east] at (-.15,%s) {%s};" % (f(H / 2), r"$\dfrac{6}{8} + \dfrac{1}{8}$"))
+    s.append(accolade_dessous(0, 7 * W / 8, 0, r"$\dfrac{7}{8}$ : presque une unité", VERTF, style="accolV"))
+    s.append(r"\node[anchor=north west,text=otOrange!85!black,align=left] at (0,-1.45) {Tom trouve $\dfrac{4}{12} = \dfrac{1}{3}$, moins que $\dfrac{3}{4}$ :\\c'est impossible pour une somme};")
+    return tikz(s)
+
+
+FIGURES["ex2812_q4_corrige"] = ex2812_q4()
+FIGURES["ex2819_q1_corrige"] = ex2819_q1()

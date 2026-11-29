@@ -11,6 +11,7 @@
     <!-- Pricing Cards Component -->
     <PricingCards
       :submitting="submitting"
+      :ordre-prix="ordrePrix"
       cta-location="pricing"
       @select="handleSubscribe"
     />
@@ -25,24 +26,24 @@
         <button
           class="modal-close"
           type="button"
-          aria-label="Fermer le choix du niveau"
+          aria-label="Fermer le choix de la classe"
           :disabled="submitting"
           @click="closeLevelModal"
         >
           <span aria-hidden="true">&times;</span>
         </button>
         <div class="modal-header">
-          <p class="modal-eyebrow">Activation de l'accès</p>
-          <h3>Choisis ton niveau</h3>
+          <p class="modal-eyebrow">Avant le paiement</p>
+          <h3>Choisis ta classe</h3>
           <p class="modal-subtitle">
-            L'abonnement <strong>{{ pendingPlanName || 'OptiTAB' }}</strong> débloquera un seul niveau.
-            Sélectionne celui que tu veux activer maintenant.
+            La formule <strong>{{ pendingPlanName || 'OptiTAB' }}</strong> ouvre une classe,
+            dans toutes ses matières.
           </p>
         </div>
         <div class="modal-body">
           <div v-if="niveauxLoading" class="modal-loading">
             <div class="spinner small"></div>
-            <p>Chargement des niveaux…</p>
+            <p>Chargement des classes…</p>
           </div>
           <div v-else-if="niveauxError" class="modal-error">
             <p>{{ niveauxError }}</p>
@@ -51,12 +52,14 @@
             </button>
           </div>
           <div v-else class="modal-select-group">
-            <label for="home-level-select">Niveau à débloquer</label>
+            <label for="home-level-select">Ta classe</label>
             <div class="modal-select-wrapper">
               <select
                 id="home-level-select"
                 v-model.number="selectedNiveauId"
               >
+                <!-- Aucune classe imposée : on ne paie jamais pour une classe choisie par défaut. -->
+                <option :value="null" disabled>Choisis ta classe…</option>
                 <option
                   v-for="niveau in niveaux"
                   :key="niveau.id"
@@ -68,7 +71,7 @@
               </select>
             </div>
             <p class="modal-hint">
-              Tu pourras débloquer un autre niveau plus tard avec un nouvel abonnement.
+              Pour une autre classe, il faudra un autre abonnement.
             </p>
             <p v-if="selectedNiveauLabel" class="modal-selection">
               Accès prévu : {{ selectedNiveauLabel }}
@@ -78,7 +81,7 @@
             v-if="!userStore.isAuthenticated"
             class="modal-signup-hint"
           >
-            Ton compte OptiTAB sera créé automatiquement après le paiement avec l'email renseigné sur Stripe.
+            Ton compte OptiTAB sera créé automatiquement après le paiement, avec l’adresse e-mail saisie sur la page de paiement.
           </p>
         </div>
         <div class="modal-actions">
@@ -111,7 +114,8 @@ import { ref, computed, watch } from 'vue'
 // La vitrine intègre ce bloc dans sa propre section « tarifs », avec son titre.
 defineProps({
   showHeader: { type: Boolean, default: true },
-  sectionId: { type: String, default: 'tarifs' }
+  sectionId: { type: String, default: 'tarifs' },
+  ordrePrix: { type: Boolean, default: false }
 })
 import { createCheckoutSession, createGuestCheckoutSession } from '@/api/subscriptions'
 import PricingCards from '@/components/shared/PricingCards.vue'
@@ -165,14 +169,15 @@ async function loadLevels(force = false) {
         : (Array.isArray(data?.data) ? data.data : [])
     const activeList = rawList.filter(n => n && (n.est_actif === undefined || n.est_actif))
     niveaux.value = activeList
+    // Seule la classe du compte connecté est présélectionnée ; sinon l'élève choisit.
     if (!selectedNiveauId.value && activeList.length) {
       const preferredId = userStore.niveau_pays?.id
       const match = preferredId ? activeList.find(n => Number(n.id) === Number(preferredId)) : null
-      selectedNiveauId.value = match ? match.id : activeList[0].id
+      selectedNiveauId.value = match ? match.id : null
     }
   } catch (error) {
     console.error('Erreur lors du chargement des niveaux:', error)
-    niveauxError.value = 'Impossible de récupérer les niveaux pour le moment.'
+    niveauxError.value = 'Impossible de récupérer les classes pour le moment.'
   } finally {
     niveauxLoading.value = false
   }
@@ -188,13 +193,10 @@ async function handleSubscribe(card) {
   pendingPlanName.value = card?.title || 'OptiTAB'
   await loadLevels()
   if (!niveaux.value.length) {
-    showErrorToast('Impossible de proposer les niveaux pour le moment, réessaie plus tard.')
+    showErrorToast('Impossible de proposer les classes pour le moment, réessaie plus tard.')
     pendingPriceId.value = ''
     pendingPlanName.value = ''
     return
-  }
-  if (!selectedNiveauId.value) {
-    selectedNiveauId.value = niveaux.value[0].id
   }
   showLevelModal.value = true
 }
@@ -212,7 +214,7 @@ async function confirmSubscription() {
     return
   }
   if (!selectedNiveauId.value) {
-    showErrorToast('Choisis un niveau pour continuer.')
+    showErrorToast('Choisis ta classe pour continuer.')
     return
   }
   try {

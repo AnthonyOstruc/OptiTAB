@@ -1,4 +1,4 @@
-Titre: Fonction exponentielle
+Titre: Fonction exponentielle : rappels et compléments
 
 <!-- optitab:1 -->
 ::: objectifs
@@ -127,6 +127,8 @@ En particulier, $\left(e^{ax + b}\right)' = a\,e^{ax + b}$. Comme $e^u \gt 0$, l
 - Limites : $-x^2 \to -\infty$ quand $x \to \pm\infty$, et $\lim\limits_{X \to -\infty} e^X = 0$ ; par composition, $\lim\limits_{x \to \pm\infty} e^{-x^2} = 0$.
 :::
 
+[IMAGE_5]
+
 ::: attention
 - Ne pas oublier le facteur $u'$ : $\left(e^{x^2}\right)' = 2x\,e^{x^2}$, et non $e^{x^2}$.
 - $\left(e^x\right)^2 = e^{2x}$, et non $e^{x^2}$ ; $e^a \times e^b = e^{a + b}$, et non $e^{ab}$.
@@ -192,7 +194,7 @@ La tension aux bornes d’un condensateur qui se charge vaut $u(t) = 5\left(1 - 
 
 ::: exemple Étude du modèle
 - **Départ.** $u(0) = 5\left(1 - e^0\right) = 0$ : le condensateur est initialement déchargé.
-- **Variations.** $u'(t) = 5 \times 0{,}5\,e^{-0{,}5t} = 2{,}5\,e^{-0{,}5t} \gt 0$ : la tension augmente.
+- **Variations.** $u'(t) = 2{,}5\,e^{-0{,}5t} \gt 0$ : la tension augmente.
 - **Limite.** $-0{,}5t \to -\infty$ quand $t \to +\infty$, donc $e^{-0{,}5t} \to 0$ et $\lim\limits_{t \to +\infty} u(t) = 5$ : la tension se rapproche de $5$ V.
 - **Valeur.** $u(4) = 5\left(1 - e^{-2}\right) \approx 4{,}32$ V.
 :::
@@ -203,9 +205,95 @@ La tension aux bornes d’un condensateur qui se charge vaut $u(t) = 5\left(1 - 
 La valeur limite $5$ n’est jamais atteinte : $u(t) \lt 5$ pour tout $t$, car $e^{-0{,}5t} \gt 0$.
 :::
 
+## VI. Lire $f$, $f'$ et $f''$ sur un graphique
+
+Dans presque tous les sujets de bac, l’étude d’une fonction exponentielle commence par une **lecture graphique** : on donne la courbe de $f$ (parfois celle de $f'$ ou de $f''$) et une ou deux tangentes.
+
+::: methode Ce que l’on lit
+- $f(a)$ : ordonnée du point de la courbe d’abscisse $a$.
+- $f'(a)$ : **pente** de la tangente au point d’abscisse $a$, calculée avec deux points de la tangente : $\dfrac{y_2 - y_1}{x_2 - x_1}$. Une tangente horizontale donne $f'(a) = 0$.
+- Signe de $f'$ : $f$ croissante $\iff f' \ge 0$, décroissante $\iff f' \le 0$.
+- Convexité : courbe au-dessus de ses tangentes (convexe, $f'' \ge 0$) ou au-dessous (concave, $f'' \le 0$). Au **point d’inflexion**, la tangente traverse la courbe.
+:::
+
+::: exemple
+Pour $g(x) = (1 - x)e^{x}$ : $g'(x) = -x\,e^{x}$ et $g''(x) = -(x + 1)e^{x}$. Sur la figure, la tangente en $0$ est horizontale ($g'(0) = 0$, maximum $g(0) = 1$) ; la tangente en $-1$ traverse la courbe : $g''$ s’annule en $-1$ en changeant de signe, c’est un point d’inflexion. $g$ est convexe sur $]-\infty\,;-1]$ et concave sur $[-1\,;+\infty[$.
+:::
+
+[IMAGE_6]
+
+::: attention Lecture graphique et démonstration
+Une lecture graphique donne une **conjecture** ou une valeur approchée. Quand l’énoncé demande de « montrer » ou de « démontrer », il faut un calcul.
+:::
+
+## VII. Équations et inéquations : changement de variable
+
+::: methode Expressions en $e^{2x}$ et $e^x$
+On pose $X = e^x$, avec $X \gt 0$ ; alors $e^{2x} = \left(e^x\right)^2 = X^2$. On résout l’équation du second degré en $X$, on ne garde que les solutions **strictement positives**, puis on revient à $x$ avec $x = \ln X$.
+:::
+
+::: exemple Résoudre $e^{2x} - 5e^x + 4 = 0$
+Avec $X = e^x$ : $X^2 - 5X + 4 = 0$, soit $(X - 1)(X - 4) = 0$, donc $X = 1$ ou $X = 4$. Les deux sont strictement positives : $e^x = 1$ donne $x = 0$, et $e^x = 4$ donne $x = \ln 4$.
+
+$$S = \{0\,;\ln 4\}$$
+:::
+
+::: exemple Une inéquation : $e^{2x} - 5e^x + 4 \lt 0$
+Avec $X = e^x \gt 0$ : $(X - 1)(X - 4) \lt 0 \iff 1 \lt X \lt 4$, soit $1 \lt e^x \lt 4$. La fonction $\ln$ étant strictement croissante : $0 \lt x \lt \ln 4$.
+
+$$S = \left]0\,;\ln 4\right[$$
+:::
+
+::: remarque Factoriser directement
+On peut aussi écrire $e^{2x} - 5e^x + 4 = \left(e^x - 1\right)\left(e^x - 4\right)$ : le tableau de signes des deux facteurs donne directement les solutions de l’inéquation.
+:::
+
+::: attention
+Une solution $X \le 0$ ne donne aucun $x$ : l’équation $e^x = -2$ n’a pas de solution, car $e^x \gt 0$ pour tout réel $x$.
+:::
+
+## VIII. Seuils : calcul avec $\ln$ ou algorithme
+
+::: methode
+Pour un modèle $N(t) = N_0\,e^{kt}$ avec $k \gt 0$, on cherche à partir de quand $N(t) \gt S$ :
+1. isoler l’exponentielle : $e^{kt} \gt \dfrac{S}{N_0}$ ;
+2. appliquer $\ln$, strictement croissante : $kt \gt \ln\dfrac{S}{N_0}$ ;
+3. diviser par $k \gt 0$ (le sens ne change pas).
+:::
+
+::: exemple
+Une population de $500$ bactéries suit $N(t) = 500\,e^{0{,}1t}$ ($t$ en heures). Elle dépasse $2\,000$ quand $e^{0{,}1t} \gt 4$, soit $0{,}1t \gt \ln 4$, c’est-à-dire $t \gt 10\ln 4 \approx 13{,}9$ : à partir de $14$ heures (en heures entières). Quand la question porte sur un nombre entier (d’heures, d’années), on prend le premier entier qui vérifie l’inégalité, et on le vérifie par un calcul.
+:::
+
+```python
+from math import exp
+
+def seuil():
+    t = 0
+    while 500*exp(0.1*t) <= 2000:
+        t = t + 1
+    return t
+```
+
+La fonction `seuil()` renvoie $14$ : le même résultat, obtenu sans logarithme, en testant les heures une par une.
+
+## IX. Au bac : vrai ou faux
+
+::: methode Deux affirmations classiques
+- « Pour tout réel $x$, $e^x \ge x + 1$ » : **vrai**. Avec $h(x) = e^x - x - 1$, on a $h'(x) = e^x - 1$, négative sur $]-\infty\,;0]$ et positive sur $[0\,;+\infty[$ : le minimum de $h$ est $h(0) = 0$, donc $h(x) \ge 0$. C’est aussi la position de la courbe de $\exp$, convexe, au-dessus de sa tangente en $0$.
+- « Pour tout réel $x$, $e^{-x} \ge 1 - x$ » : **vrai**. On applique $e^X \ge X + 1$ avec $X = -x$ : c’est la même inégalité, lue en un autre point.
+- « L’équation $e^x = x$ n’a aucune solution réelle » : **vrai**. Pour tout réel $x$, $e^x \ge x + 1 \gt x$ : la courbe de $\exp$ est toujours strictement au-dessus de la droite d’équation $y = x$.
+- « La fonction $x \mapsto e^{-x^2}$ est convexe sur $\mathbb{R}$ » : **faux**. Sa dérivée seconde $2\left(2x^2 - 1\right)e^{-x^2}$ est négative en $0$ ; la courbe en cloche est concave autour de son sommet.
+:::
+
+::: remarque Famille de fonctions
+Certains sujets étudient une famille $f_k(x) = x\,e^{-kx}$ avec $k \gt 0$. Pour tout $k$, $f_k'(x) = (1 - kx)e^{-kx}$ : le maximum est atteint en $x = \dfrac{1}{k}$ et vaut $f_k\left(\dfrac{1}{k}\right) = \dfrac{1}{k\,e}$. Le paramètre déplace le sommet, mais la méthode d’étude ne change pas.
+:::
+
 ::: retenir
 - $\lim\limits_{x \to +\infty} e^x = +\infty$, $\lim\limits_{x \to -\infty} e^x = 0$ et $\lim\limits_{x \to 0} \frac{e^x - 1}{x} = 1$.
 - Croissances comparées : en l’infini, l’exponentielle l’emporte sur toute puissance de $x$.
 - $\left(e^u\right)' = u' e^u$ ; dans $f'(x) = (\ldots)\,e^{\ldots}$, le signe est celui du facteur devant l’exponentielle.
+- Au bac : lecture graphique (valeur, pente de tangente, convexité) puis démonstration ; $X = e^x \gt 0$ pour les équations ; $\ln$ pour les seuils.
 - Fiche de synthèse dans l’onglet Fiches !
 :::

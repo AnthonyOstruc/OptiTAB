@@ -1,0 +1,107 @@
+Titre: Structures algébriques usuelles
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : lois internes, groupes, sous-groupes, morphismes (noyau, image, isomorphisme), anneaux, groupe des inversibles, anneaux intègres, corps, sous-anneaux, morphismes d’anneaux. Programme de MPSI / MP2I.
+:::
+
+[IMAGE_1]
+
+## I. Lois de composition interne
+
+1. **Loi interne** sur $E$ : application $E \times E \to E$, $(x, y) \mapsto x \star y$. Le résultat doit rester dans $E$.
+2. **Associative** : $(x \star y) \star z = x \star (y \star z)$ ; **commutative** : $x \star y = y \star x$. Un contre-exemple suffit pour nier.
+3. **Neutre** $e$ : $x \star e = e \star x = x$ pour tout $x$ (les deux côtés) ; s’il existe, il est **unique**.
+4. **Inversible** ($\star$ associative, de neutre $e$) : $\exists y,\ x \star y = y \star x = e$ ; l’inverse est **unique**, noté $x^{-1}$ (ou $-x$).
+5. **Distributive** : $x \star (y \top z) = (x \star y) \top (x \star z)$, **et** de même à droite.
+6. **Partie stable** $F$ : $x, y \in F \Rightarrow x \star y \in F$ ; associativité et commutativité se transmettent, pas le neutre ni les inverses.
+
+::: formule Inverse d’un produit
+$$(x \star y)^{-1} = y^{-1} \star x^{-1}$$
+$$\left(x^{-1}\right)^{-1} = x$$
+:::
+
+## II. Groupes
+
+1. **Groupe** : loi associative, élément neutre, **tout** élément inversible ; **commutatif** (abélien) si la loi l’est. Notation additive réservée aux groupes commutatifs.
+2. Exemples : $(\mathbb{Z}, +)$, $(\mathbb{Q}, +)$, $(\mathbb{R}, +)$, $(\mathbb{C}, +)$ ; $(\mathbb{Q}^*, \times)$, $(\mathbb{Q}_+^*, \times)$, $(\mathbb{R}^*, \times)$, $(\mathbb{R}_+^*, \times)$, $(\mathbb{C}^*, \times)$, $(\mathbb{U}, \times)$, $(\mathbb{U}_n, \times)$.
+3. Non-groupes : $(\mathbb{N}, +)$, $(\mathbb{Z}, \times)$, $(\mathbb{R}, \times)$, $(\mathbb{R}_-^*, \times)$ (pas stable).
+4. **Simplification** : $ax = ay \Rightarrow x = y$. L’équation $ax = b$ a pour unique solution $a^{-1}b$ ; $xa = b$ a pour unique solution $ba^{-1}$.
+5. Table d’un groupe fini : chaque élément une fois et une seule par ligne et par colonne.
+6. **Puissances** ($n \in \mathbb{Z}$) : $x^0 = e$, $x^{-n} = \left(x^{-1}\right)^n$ ; $x^m x^n = x^{m+n}$, $\left(x^m\right)^n = x^{mn}$ ; additif : $nx$. $(xy)^n = x^n y^n$ **si** $xy = yx$.
+7. $S_X$ : bijections de $X$ dans $X$, muni de $\circ$ ; neutre $\mathrm{Id}_X$, inverse $f^{-1}$ ; non commutatif dès que $X$ a au moins trois éléments.
+8. **Groupe produit** $G \times G'$ : loi composante par composante, neutre $(e, e')$, inverse $\left(x^{-1}, x'^{-1}\right)$.
+
+[IMAGE_2]
+
+## III. Sous-groupes
+
+Une partie $H$ de $G$ est un sous-groupe si et seulement si :
+
+::: formule Caractérisation
+$$H \ne \varnothing$$
+$$\forall x, y \in H,\ xy^{-1} \in H$$
+:::
+
+1. En pratique : $e \in H$, puis $xy^{-1} \in H$ (additif : $x - y \in H$).
+2. Exemples : $n\mathbb{Z} \subset \mathbb{Z}$ ; $\mathbb{U} \subset \mathbb{C}^*$ ; $\mathbb{U}_d \subset \mathbb{U}_n$ si $d$ divise $n$ ; $\{e\}$ et $G$.
+3. Pièges : $\mathbb{N}$ est stable dans $(\mathbb{Z}, +)$ et contient $0$, mais n’est pas un sous-groupe.
+4. Une **intersection** de sous-groupes est un sous-groupe ; une **réunion**, presque jamais ($2\mathbb{Z} \cup 3\mathbb{Z}$ : $2 + 3 = 5$).
+
+## IV. Morphismes de groupes
+
+1. **Morphisme** : $f(xy) = f(x)f(y)$. Alors $f(e) = e'$, $f\left(x^{-1}\right) = f(x)^{-1}$, $f\left(x^n\right) = f(x)^n$. Composée de morphismes : morphisme.
+2. Exemples : $\exp$, $\ln$, $z \mapsto |z|$, $t \mapsto \mathrm{e}^{\mathrm{i}t}$, $z \mapsto \mathrm{e}^z$, $z \mapsto z^n$, $n \mapsto a^n$.
+3. **Image** d’un sous-groupe et **image réciproque** d’un sous-groupe : des sous-groupes.
+4. $\operatorname{Ker} f = f^{-1}(\{e'\})$ et $\operatorname{Im} f = f(G)$ : des sous-groupes.
+
+::: formule Injectivité
+$$f \text{ injectif} \iff \operatorname{Ker} f = \{e\}$$
+$$f(x) = f(x_0) \iff x \in x_0 \operatorname{Ker} f$$
+:::
+
+[IMAGE_3]
+
+5. **Isomorphisme** : morphisme bijectif ; sa réciproque est un morphisme. $\exp : (\mathbb{R}, +) \to (\mathbb{R}_+^*, \times)$ ; $(r, u) \mapsto ru$, de $\mathbb{R}_+^* \times \mathbb{U}$ sur $\mathbb{C}^*$.
+6. **Non isomorphes** : trouver une propriété de la loi que l’un a et pas l’autre (commutativité, cardinal, nombre de solutions de $x^2 = e$…).
+
+## V. Anneaux et corps
+
+1. **Anneau** : $(A, +)$ groupe commutatif ; $\times$ associative, de neutre $1$, distributive des deux côtés. Exemples : $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, $\mathcal{F}(X, \mathbb{R})$ ; $\mathcal{M}_2(\mathbb{R})$ (non commutatif).
+2. Règles : $0a = a0 = 0$, $(-a)b = -(ab)$, $(-a)(-b) = ab$.
+
+::: formule Si $ab = ba$
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$$
+$$1 - a^n = (1 - a)\sum_{k=0}^{n-1} a^k$$
+:::
+
+3. **Groupe des inversibles** $A^\times$ : $\mathbb{Z}^\times = \{-1, 1\}$, $\mathbb{Z}[\mathrm{i}]^\times = \mathbb{U}_4$, $\mathcal{F}(X, \mathbb{R})^\times$ = fonctions qui ne s’annulent pas.
+4. **Intègre** : commutatif, $1 \ne 0$, $ab = 0 \Rightarrow a = 0$ ou $b = 0$ ; on peut alors simplifier : $ab = ac$, $a \ne 0 \Rightarrow b = c$.
+5. **Corps** : commutatif, $1 \ne 0$, tout élément non nul inversible. **Tout corps est intègre** ; $\mathbb{Z}$ est intègre, pas un corps.
+6. **Sous-anneau** $B$ : $1 \in B$, et $x - y \in B$, $xy \in B$ pour $x, y \in B$. Exemples : $\mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q}$, $\mathbb{Z}[\mathrm{i}] \subset \mathbb{C}$, $\mathbb{Q}[\sqrt{2}]$ (un corps).
+7. **Morphisme d’anneaux** : $f(x + y) = f(x) + f(y)$, $f(xy) = f(x)f(y)$, $f(1) = 1$ ; injectif $\iff \operatorname{Ker} f = \{0\}$ ; $f(A^\times) \subset B^\times$. Exemples : $z \mapsto \overline{z}$ (automorphisme de $\mathbb{C}$), $f \mapsto f(x_0)$.
+
+[IMAGE_4]
+
+| Ensemble | Anneau ? | Intègre ? | Corps ? |
+|---|---|---|---|
+| $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Z}[\mathrm{i}]$ | oui | oui | non |
+| $\mathbb{Q}$, $\mathbb{Q}[\sqrt{2}]$, $\mathbb{R}$, $\mathbb{C}$ | oui | oui | oui |
+| $\mathcal{F}(\mathbb{R}, \mathbb{R})$ | oui | non | non |
+| $\mathbb{N}$, $2\mathbb{Z}$ | non | — | — |
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Oublier de vérifier que la loi est **interne** ; ne vérifier qu’un côté pour le neutre ou la distributivité.
+2. Écrire $(xy)^{-1} = x^{-1}y^{-1}$ ou $(xy)^2 = x^2y^2$ dans un groupe non commutatif.
+3. Conclure qu’une partie stable contenant $e$ est un sous-groupe sans vérifier les inverses ($\mathbb{N}$ dans $\mathbb{Z}$).
+4. Croire qu’une réunion de sous-groupes est un sous-groupe.
+5. Appliquer le binôme à deux éléments qui ne commutent pas ; simplifier par $a \ne 0$ dans un anneau non intègre.
+6. Oublier $f(1) = 1$ pour un morphisme d’anneaux, ou $1 \in B$ pour un sous-anneau ($2\mathbb{Z}$ n’en est pas un).
+:::
+
+::: remarque Réflexe
+Prouver qu’un ensemble est un groupe ? Je cherche un groupe connu qui le contient (sous-groupe), ou un morphisme dont il est le noyau ou l’image. Prouver qu’un morphisme est injectif ? Je calcule son noyau.
+:::

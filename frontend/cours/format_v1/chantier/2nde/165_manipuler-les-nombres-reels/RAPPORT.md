@@ -74,3 +74,15 @@
 - `verifier_notion.py --navigateur` : OK ; `controle_apercu.mjs` avec captures : aucun problème (téléphone et ordinateur).
 - Captures téléphone regardées : nouveau-1, nouveau-2, 1932 (étapes) : rien de coupé.
 - À l'import : 2 exercices `nouveau-N` à relier.
+
+## Reprise des schémas — 17/11 15 h 22
+Vérifié question par question : une figure par partie du cours ; seul l'exercice 1927 (écritures décimales périodiques, calcul pur) n'en a pas, et n'en a pas besoin ; aucun ajout
+
+## Passe finale — 18/11 10 h 30
+Tous les calculs refaits (fractions périodiques, encadrements, valeurs absolues, chiffres significatifs, Pythagore) : aucun résultat faux. 5 erreurs fréquentes ajoutées (1927, 1929, 1930, 1934, 1935). Figure ex_balayage : police du « pas h » harmonisée. 20 figures relues, aucune manquante.
+
+## 26/11 — Programme de Seconde 2026 (15 h 02 → 15 h 16)
+- Cours (14 150 car.) : nature d’un nombre (méthode, exemples, valeur exacte et approchée, écriture périodique), placer √2, comparer deux réels, représenter un intervalle, réunion, inéquations et intervalles, deux conditions à la fois, résolution de |x − a| = r, ≤ r, ≥ r, centre et rayon, troncature et arrondi, arrondir dans un problème, partie « V. Méthodes et erreurs fréquentes » ; renvoi à la fiche. Fiche : nature des fractions, réunion, |x − a| ≥ r, 6 erreurs classiques.
+- 12 exercices existants : une erreur fréquente à chaque question (47 ajoutées, 2 réécrites, 4 déplacées), « À retenir » partout, 8 étapes manquantes ajoutées, schémas ajoutés aux corrigés de 1927 et 5563.
+- 3 nouveaux : 7197 (QCM d’automatismes), 7196 (inéquations du premier degré et intervalles, intersection, réunion, entiers solutions), 7198 (DS).
+- verif_reels.py (ancien verif_165) + verif_ajouts_20261126.py (51 contrôles) ; verif_165 2 042 contrôles ; pédagogie conforme ; MathJax 1 632 formules 0 erreur ; aperçu téléphone propre ; base relue.

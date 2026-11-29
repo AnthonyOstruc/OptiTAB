@@ -1,7 +1,7 @@
 <template>
   <div class="vp">
     <!-- Du gratuit à l'abonnement, dans l'ordre où l'élève les découvre. -->
-    <ol class="vp-ladder">
+    <ol v-if="etapes" class="vp-ladder">
       <li
         v-for="(formule, index) in vitrineFormules"
         :key="formule.titre"
@@ -21,7 +21,7 @@
     <!-- Bloc d'abonnement existant (paiement Stripe, choix du niveau), réutilisé
          tel quel : seules ses couleurs sont alignées sur la vitrine. -->
     <div class="vp-plans">
-      <PricingPlans :show-header="false" section-id="" />
+      <PricingPlans :show-header="false" section-id="" ordre-prix />
       <p class="vp-swipe" aria-hidden="true">Fais glisser pour voir les autres formules →</p>
     </div>
 
@@ -37,6 +37,12 @@
 import { CheckIcon } from '@heroicons/vue/24/outline'
 import PricingPlans from '@/components/home/PricingPlans.vue'
 import { vitrineFormules } from '@/config/vitrineContent'
+
+defineProps({
+  // Les trois étapes (gratuit → compte → abonnement) au-dessus des formules.
+  // La page Tarifs les remplace par son tableau comparatif.
+  etapes: { type: Boolean, default: true }
+})
 </script>
 
 <style scoped>
@@ -207,6 +213,79 @@ import { vitrineFormules } from '@/config/vitrineContent'
 
 .vp-plans :deep(.level-modal-overlay) {
   z-index: 12600;
+}
+
+/* Mention répétée sous chaque bouton : déjà dite une fois sous les cartes. */
+.vp-plans :deep(.card-note) {
+  display: none;
+}
+
+/* Choix de la classe avant le paiement : aux couleurs de la vitrine. */
+.vp-plans :deep(.level-modal) {
+  border-radius: var(--vt-radius);
+  font-family: var(--vt-font);
+  color: var(--vt-ink);
+}
+
+.vp-plans :deep(.modal-eyebrow) {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--vt-green-700);
+}
+
+.vp-plans :deep(.modal-header h3) {
+  font-family: var(--vt-font);
+  letter-spacing: -0.02em;
+  color: var(--vt-ink);
+}
+
+.vp-plans :deep(.modal-subtitle),
+.vp-plans :deep(.modal-hint) {
+  color: var(--vt-muted);
+}
+
+.vp-plans :deep(.modal-select-wrapper select) {
+  border-color: var(--vt-line-strong);
+  background: #fff;
+  font-family: var(--vt-font);
+  font-weight: 600;
+  color: var(--vt-ink);
+}
+
+.vp-plans :deep(.modal-select-wrapper select:focus) {
+  border-color: var(--vt-navy);
+  box-shadow: 0 0 0 3px var(--vt-navy-100);
+}
+
+.vp-plans :deep(.modal-selection) {
+  background: var(--vt-green-50);
+  color: var(--vt-green-700);
+}
+
+.vp-plans :deep(.modal-signup-hint) {
+  border: 0;
+  background: var(--vt-bg-soft);
+  font-size: 14px;
+  color: var(--vt-ink-soft);
+}
+
+.vp-plans :deep(.modal-btn) {
+  font-family: var(--vt-font);
+}
+
+.vp-plans :deep(.modal-btn.primary) {
+  background: var(--vt-navy);
+}
+
+.vp-plans :deep(.modal-btn.primary:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vp-plans :deep(.modal-btn.secondary) {
+  border: 1px solid var(--vt-line-strong);
+  background: #fff;
+  color: var(--vt-ink-soft);
 }
 
 .vp-plans :deep(.spinner) {

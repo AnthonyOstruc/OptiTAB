@@ -1,218 +1,3 @@
-=== Entraînement - Fonctions pour un jeu de dé : gain, moyenne et fréquence
-Id: 1942
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Dans un jeu, on mise une somme puis on lance un dé équilibré à six faces : si le dé donne $4$, $5$ ou $6$, on gagne la mise ; sinon, on la perd. On modélise ce jeu par la fonction suivante.
-
-```python
-from random import randint
-
-def gain_jeu(mise):
-    de = randint(1, 6)
-    if de >= 4:
-        return mise
-    else:
-        return -mise
-```
-
-1. Quel est l’argument de `gain_jeu` ? Que renvoie l’appel `gain_jeu(4)` si le dé donne $4$ ? si le dé donne $2$ ?
-2. Écrire une fonction `gain_total` qui prend une mise `mise` et un nombre de parties `n`, et renvoie la somme des gains obtenus sur les `n` parties.
-3. Compléter la fonction suivante pour qu’elle renvoie la moyenne de `n` lancers de dé, sans utiliser de liste.
-
-   ```python
-   def moyenne_des(n):
-       s = 0
-       for i in range(n):
-           ...
-       return ...
-   ```
-
-4. Cinq lancers donnent $3$, $1$, $6$, $2$, $3$. Calculer à la main la moyenne $m$, la variance $V$ et l’écart type $\sigma$ de cette série (arrondi au centième).
-
-   Rappel :
-
-   $$m = \frac{x_1 + \cdots + x_n}{n}$$
-
-   $$V = \frac{x_1^2 + \cdots + x_n^2}{n} - m^2$$
-
-5. Écrire une fonction `frequence_pair` qui prend un entier `n` et renvoie la **fréquence** d’apparition d’un nombre pair sur `n` lancers de dé.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Lire la fonction `gain_jeu`
-
-::: methode
-Repérer l’argument (entre parenthèses après `def`), puis suivre le test `if` pour savoir quel `return` est exécuté.
-:::
-
-::: etape Argument et valeur renvoyée
-L’argument est `mise`. La fonction tire un entier `de` entre $1$ et $6$, puis renvoie `mise` (gain) si `de >= 4`, et `-mise` (perte) sinon.
-:::
-
-::: etape Si le dé donne 4
-`mise` vaut $4$ et le test `4 >= 4` est **vrai** : la fonction exécute `return mise` et renvoie $4$.
-:::
-
-::: etape Si le dé donne 2
-Le test `2 >= 4` est **faux** : la fonction exécute `return -mise` et renvoie $-4$.
-:::
-
-::: resultat
-L’argument est `mise`. `gain_jeu(4)` renvoie $4$ si le dé donne $4$ (gain de $4$ €) et $-4$ si le dé donne $2$ (perte de $4$ €).
-:::
-
-::: attention
-`>=` signifie « supérieur **ou égal** » : le cas `de` égal à $4$ est bien un gain.
-:::
-
-## Question 2 : Écrire `gain_total`
-
-::: methode
-Répéter `n` fois la partie avec une boucle `for` et ajouter chaque gain à un total initialisé à $0$.
-:::
-
-::: etape Entrées et sortie
-Deux arguments : `mise` et `n`. Sortie : la somme des `n` gains.
-:::
-
-::: etape Accumuler les gains
-On crée `total = 0` **avant** la boucle ; à chaque tour, on appelle `gain_jeu(mise)` et on ajoute son résultat à `total`.
-:::
-
-::: resultat
-```python
-def gain_total(mise, n):
-    total = 0
-    for i in range(n):
-        g = gain_jeu(mise)
-        total = total + g
-    return total
-```
-:::
-
-::: attention
-Le `return total` est aligné avec le `for` : placé dans la boucle, il arrêterait la fonction après une seule partie.
-:::
-
-## Question 3 : Compléter `moyenne_des`
-
-::: methode
-Additionner les `n` lancers dans `s`, puis diviser par `n` après la boucle.
-:::
-
-::: etape Dans la boucle
-À chaque tour, on lance le dé et on ajoute le résultat : `s = s + randint(1, 6)`.
-:::
-
-::: etape Après la boucle
-La moyenne est la somme divisée par le nombre de lancers : `return s / n`.
-:::
-
-::: resultat
-```python
-def moyenne_des(n):
-    s = 0
-    for i in range(n):
-        s = s + randint(1, 6)
-    return s / n
-```
-:::
-
-## Question 4 : Moyenne, variance et écart type à la main
-
-::: methode
-Calculer la somme des valeurs et la somme de leurs carrés, puis appliquer les formules du rappel avec $n = 5$.
-:::
-
-::: etape Moyenne
-$$
-\begin{aligned}
-m &= \frac{3 + 1 + 6 + 2 + 3}{5} \\
-&= \frac{15}{5} \\
-&= 3
-\end{aligned}
-$$
-:::
-
-::: etape Somme des carrés
-$$
-\begin{aligned}
-3^2 + 1^2 + 6^2 + 2^2 + 3^2 &= 9 + 1 + 36 + 4 + 9 \\
-&= 59
-\end{aligned}
-$$
-:::
-
-::: etape Variance
-$$
-\begin{aligned}
-V &= \frac{59}{5} - 3^2 \\
-&= 11{,}8 - 9 \\
-&= 2{,}8
-\end{aligned}
-$$
-:::
-
-::: etape Écart type
-$$\sigma = \sqrt{2{,}8} \approx 1{,}67$$
-:::
-
-::: resultat
-$m = 3$, $V = 2{,}8$ et $\sigma \approx 1{,}67$.
-:::
-
-::: attention
-On soustrait le **carré de la moyenne** ($3^2 = 9$), pas la moyenne elle-même.
-:::
-
-## Question 5 : Écrire `frequence_pair`
-
-::: methode
-Compter les lancers pairs avec un compteur, puis diviser par `n`.
-:::
-
-::: etape Tester la parité
-Un entier `de` est pair lorsque le reste de sa division par $2$ est nul : `de % 2 == 0`.
-:::
-
-::: etape Compter puis diviser
-Compteur `k = 0` avant la boucle ; on ajoute $1$ à chaque lancer pair ; on renvoie `k / n`.
-:::
-
-::: resultat
-```python
-def frequence_pair(n):
-    k = 0
-    for i in range(n):
-        de = randint(1, 6)
-        if de % 2 == 0:
-            k = k + 1
-    return k / n
-```
-:::
-
-::: point Ce que renvoie la fonction
-Chaque point de la courbe ci-dessous est la valeur renvoyée par un appel `frequence_pair(n)`, pour $n = 10$, $20$, …, $3\,000$ : les valeurs fluctuent beaucoup pour $n$ petit, puis se resserrent autour de $0{,}5$.
-:::
-
-[IMAGE_1]
-
-::: retenir
-La probabilité d’obtenir un nombre pair est $\frac{3}{6} = 0{,}5$ : pour $n$ grand, `frequence_pair(n)` renvoie une valeur proche de $0{,}5$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Argument : `mise`. `gain_jeu(4)` renvoie $4$ si le dé donne $4$, et $-4$ si le dé donne $2$.
-2. Boucle de `n` tours qui ajoute `gain_jeu(mise)` à `total` (initialisé à $0$), puis `return total`.
-3. Dans la boucle : `s = s + randint(1, 6)` ; après la boucle : `return s / n`.
-4. $m = 3$, $V = 2{,}8$, $\sigma \approx 1{,}67$.
-5. Compteur des lancers vérifiant `de % 2 == 0`, puis `return k / n`.
-
-===
-
 === Découverte - Définir et appeler une fonction à un argument
 Id: 1936
 Difficulté: easy
@@ -262,7 +47,7 @@ def triple(x):
 ```
 :::
 
-::: attention
+::: attention Erreur fréquente
 Le produit s’écrit avec `*` : `3x` provoque une erreur de syntaxe en Python.
 :::
 
@@ -286,6 +71,10 @@ Remplacer l’argument `x` par la valeur donnée dans l’appel.
 `triple(4)` renvoie $12$ et `y` vaut $13$.
 :::
 
+::: attention Erreur fréquente
+Répondre $12$ pour `y` : on ajoute $1$ au résultat renvoyé, $12 + 1 = 13$.
+:::
+
 ## Question 3 : `return` ou `print` ?
 
 ::: methode
@@ -306,6 +95,10 @@ L’instruction `print(3 * x)` affiche `12` à l’écran. La fonction ne contie
 `y` contient `None`. `return` renvoie une valeur réutilisable (variable, calcul) ; `print` ne fait que l’afficher.
 :::
 
+::: attention Erreur fréquente
+Croire que `y` vaut $12$ parce que l’écran affiche `12` : `print` affiche sans renvoyer, la fonction renvoie `None`.
+:::
+
 ::: retenir
 Une fonction qui calcule un résultat doit le **renvoyer** avec `return`.
 :::
@@ -322,6 +115,10 @@ Remplacer `n` par $10$ dans l’instruction `return`.
 
 ::: resultat
 `suivant(10)` renvoie $11$.
+:::
+
+::: attention Erreur fréquente
+Croire que la fonction modifie le nombre $10$ : elle renvoie une **nouvelle** valeur, $10 + 1 = 11$.
 :::
 
 ## Question 5 : Écrire la fonction `carre`
@@ -347,7 +144,7 @@ def carre(x):
 `carre(-3)` renvoie $9$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 La puissance s’écrit `**` en Python ; le symbole `^` a un autre sens et donne un résultat faux.
 :::
 
@@ -404,6 +201,10 @@ def somme(a, b):
 `somme(7, 5)` renvoie $12$.
 :::
 
+::: attention Erreur fréquente
+Afficher la somme avec `print` au lieu de la renvoyer : on écrit `return a + b` pour pouvoir réutiliser le résultat.
+:::
+
 ## Question 2 : Appel `affine(3, -1, 4)`
 
 ::: methode
@@ -420,6 +221,10 @@ $$3 \times 4 + (-1) = 12 - 1 = 11$$
 
 ::: resultat
 `affine(3, -1, 4)` renvoie $11$.
+:::
+
+::: attention Erreur fréquente
+Lire les valeurs dans l’ordre de la formule : `affine(3, -1, 4)` donne `a = 3`, `b = -1` et `x = 4`, donc $3 \times 4 - 1 = 11$.
 :::
 
 ## Question 3 : Appel `affine(-1, 4, 3)`
@@ -442,7 +247,7 @@ $$(-1) \times 3 + 4 = -3 + 4 = 1$$
 
 [IMAGE_1]
 
-::: attention
+::: attention Erreur fréquente
 Python ne « devine » pas quel nombre est `a`, `b` ou `x` : seule la position dans l’appel compte.
 :::
 
@@ -462,6 +267,10 @@ L’appel est `affine(2, -7, 5)`, qui calcule $2 \times 5 - 7 = 3$.
 
 ::: resultat
 `affine(2, -7, 5)` renvoie $3$ : l’image de $5$ par $g$ est $3$.
+:::
+
+::: attention Erreur fréquente
+Écrire `affine(5, 2, -7)` : l’ordre est `a`, `b`, puis `x` ; l’appel correct est `affine(2, -7, 5)`.
 :::
 
 ## Question 5 : Écrire `aire_rectangle`
@@ -485,6 +294,15 @@ $8 \times 2{,}5 = 20$ ; Python l’affiche `20.0` car $2{,}5$ s’écrit `2.5` (
 `aire_rectangle(8, 2.5)` renvoie $20$ (affiché `20.0`).
 :::
 
+::: attention Erreur fréquente
+S’étonner de l’affichage `20.0` : avec un nombre décimal comme `2.5`, le résultat est un flottant.
+:::
+
+::: retenir
+- Les valeurs d’un appel vont aux arguments **dans l’ordre** de la définition.
+- Une fonction mathématique $x \mapsto ax + b$ se programme avec `return a * x + b`.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. `def somme(a, b):` puis `return a + b` ; `somme(7, 5)` renvoie $12$.
@@ -492,999 +310,6 @@ Solution:
 3. `affine(-1, 4, 3)` renvoie $-3 + 4 = 1$ : les valeurs sont affectées aux arguments dans l’ordre, l’ordre compte.
 4. `affine(2, -7, 5)` renvoie $3$.
 5. `def aire_rectangle(L, l):` puis `return L * l` ; `aire_rectangle(8, 2.5)` renvoie `20.0`.
-
-===
-
-=== Découverte - Exécuter une fonction à la main
-Id: 1938
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-On exécute « à la main » des fonctions Python, ligne par ligne.
-
-1. On donne la fonction ci-dessous. Que renvoie `mystere(2)` ?
-
-   ```python
-   def mystere(x):
-       y = x + 5
-       y = y * 3
-       return y
-   ```
-
-2. Quelle fonction mathématique la fonction `mystere` programme-t-elle ? Donner son expression développée.
-3. On donne la fonction ci-dessous. Que renvoie `calcul(7, 3)` ?
-
-   ```python
-   def calcul(a, b):
-       s = a + b
-       d = a - b
-       return s * d
-   ```
-
-4. Quelle expression de $a$ et $b$ la fonction `calcul` renvoie-t-elle ? La simplifier et vérifier avec la question 3.
-5. On propose la fonction ci-dessous. Que renvoie `double_puis_ajoute(4, 10)` ?
-
-   ```python
-   def double_puis_ajoute(x, y):
-       x = x * 2
-       return x + y
-   ```
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Exécuter `mystere(2)`
-
-::: methode
-Suivre les instructions dans l’ordre en notant la valeur de chaque variable.
-:::
-
-::: etape Ligne y = x + 5
-`x` vaut $2$, donc `y` vaut $2 + 5 = 7$.
-:::
-
-::: etape Ligne y = y * 3
-La nouvelle valeur de `y` est l’ancienne multipliée par $3$ : $7 \times 3 = 21$.
-:::
-
-::: resultat
-`mystere(2)` renvoie $21$.
-:::
-
-## Question 2 : Expression mathématique de `mystere`
-
-::: methode
-Traduire chaque instruction en calcul, puis enchaîner les calculs.
-:::
-
-::: etape Enchaîner les opérations
-On ajoute $5$ à $x$, puis on multiplie le résultat par $3$ : on obtient $3(x + 5)$.
-:::
-
-::: etape Développer
-$$3(x + 5) = 3x + 15$$
-Vérification : pour $x = 2$, $3 \times 2 + 15 = 21$.
-:::
-
-Table de valeurs calculée par la fonction `mystere` :
-
-| `x` | `mystere(x)` |
-|---|---|
-| $-6$ | $-3$ |
-| $-5$ | $0$ |
-| $-4$ | $3$ |
-| $-3$ | $6$ |
-| $-2$ | $9$ |
-| $-1$ | $12$ |
-| $0$ | $15$ |
-| $1$ | $18$ |
-
-[IMAGE_1]
-
-Les points $(x\,;\text{mystere}(x))$ sont alignés sur la droite d’équation $y = 3x + 15$ : quand `x` augmente de $1$, la valeur renvoyée augmente de $3$.
-
-::: resultat
-`mystere` programme la fonction $x \mapsto 3(x + 5) = 3x + 15$.
-:::
-
-::: attention
-L’ordre compte : « ajouter $5$ puis multiplier par $3$ » donne $3(x + 5)$, et non $3x + 5$.
-:::
-
-## Question 3 : Exécuter `calcul(7, 3)`
-
-::: methode
-Remplacer `a` par $7$ et `b` par $3$, puis suivre les lignes.
-:::
-
-::: etape Ligne s = a + b
-`s` vaut $7 + 3 = 10$.
-:::
-
-::: etape Ligne d = a - b
-`d` vaut $7 - 3 = 4$.
-:::
-
-::: etape Ligne return s * d
-La fonction renvoie $10 \times 4 = 40$.
-:::
-
-::: resultat
-`calcul(7, 3)` renvoie $40$.
-:::
-
-## Question 4 : Expression renvoyée par `calcul`
-
-::: methode
-Remplacer `s` et `d` par leurs expressions, puis reconnaître une identité remarquable.
-:::
-
-::: etape Expression renvoyée
-La fonction renvoie $(a + b)(a - b)$.
-:::
-
-::: etape Simplifier
-$$(a + b)(a - b) = a^2 - b^2$$
-:::
-
-::: etape Vérifier
-Pour $a = 7$ et $b = 3$ : $7^2 - 3^2 = 49 - 9 = 40$, comme à la question 3.
-:::
-
-::: resultat
-`calcul(a, b)` renvoie $(a + b)(a - b) = a^2 - b^2$.
-:::
-
-## Question 5 : Exécuter `double_puis_ajoute(4, 10)`
-
-::: methode
-Une affectation peut modifier un argument à l’intérieur de la fonction.
-:::
-
-::: etape Ligne x = x * 2
-`x` vaut d’abord $4$ ; après cette ligne, `x` vaut $4 \times 2 = 8$.
-:::
-
-::: etape Ligne return x + y
-`y` vaut $10$ : la fonction renvoie $8 + 10 = 18$.
-:::
-
-::: resultat
-`double_puis_ajoute(4, 10)` renvoie $18$.
-:::
-
-::: attention
-Erreur fréquente : utiliser l’ancienne valeur de `x` et répondre $4 + 10 = 14$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `mystere(2)` renvoie $21$.
-2. $x \mapsto 3(x + 5) = 3x + 15$.
-3. `calcul(7, 3)` renvoie $40$.
-4. $(a + b)(a - b) = a^2 - b^2$ ; pour $a = 7$ et $b = 3$ : $49 - 9 = 40$.
-5. `double_puis_ajoute(4, 10)` renvoie $18$.
-
-===
-
-=== Entraînement - Compléter, corriger et modifier une fonction
-Id: 1939
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On complète, on corrige et on modifie des fonctions Python.
-
-1. Compléter la fonction suivante pour qu’elle renvoie le périmètre d’un cercle de rayon `r` ($P = 2\pi r$). La constante $\pi$ est fournie par le module `math`. Donner une valeur approchée de `perimetre(5)`.
-
-   ```python
-   from math import pi
-
-   def perimetre(r):
-       return ...
-   ```
-
-2. La fonction suivante doit renvoyer l’aire d’un triangle de base `b` et de hauteur `h`. Elle renvoie $12$ pour `aire_triangle(4, 3)`. Trouver l’erreur et la corriger.
-
-   ```python
-   def aire_triangle(b, h):
-       return b * h
-   ```
-
-3. On donne la fonction ci-dessous.
-
-   ```python
-   def f(x):
-       y = x ** 2
-       y = y - 4 * x
-       y = y + 3
-       return y
-   ```
-
-   - a) Que renvoie `f(1)` ? Que renvoie `f(3)` ?
-   - b) Quelle est l’expression mathématique de $f(x)$ ?
-
-4. Modifier la fonction `f` pour qu’elle programme $g(x) = x^2 - 4x + 7$. Que renvoie alors l’appel pour $x = 1$ ?
-5. Écrire une fonction `distance` qui prend quatre arguments `xA`, `yA`, `xB`, `yB` et renvoie la distance entre les points $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$. Tester avec $A(0\,;0)$ et $B(3\,;4)$.
-
-   Rappel : $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Compléter `perimetre`
-
-::: methode
-Traduire la formule $P = 2\pi r$ avec `*` pour chaque produit.
-:::
-
-::: etape Écrire le return
-$2\pi r$ s’écrit `2 * pi * r` ; `pi` est disponible grâce à `from math import pi`.
-:::
-
-::: etape Tester avec r = 5
-$2 \times \pi \times 5 = 10\pi \approx 31{,}42$.
-:::
-
-::: resultat
-```python
-from math import pi
-
-def perimetre(r):
-    return 2 * pi * r
-```
-
-`perimetre(5)` renvoie environ $31{,}42$.
-:::
-
-## Question 2 : Corriger `aire_triangle`
-
-::: methode
-Comparer avec la formule $\mathcal{A} = \dfrac{b \times h}{2}$ et avec un cas connu.
-:::
-
-::: etape Repérer l’erreur
-Pour $b = 4$ et $h = 3$, l’aire vaut $\dfrac{4 \times 3}{2} = 6$, mais la fonction renvoie $12$ : la division par $2$ manque.
-:::
-
-::: resultat
-```python
-def aire_triangle(b, h):
-    return b * h / 2
-```
-
-`aire_triangle(4, 3)` renvoie alors `6.0`.
-:::
-
-::: attention
-Tester une fonction sur un cas dont on connaît la réponse permet de détecter ce type d’erreur.
-:::
-
-## Question 3 : Exécuter `f` et trouver son expression
-
-::: methode
-Remplacer `x` par la valeur et suivre les trois affectations de `y`.
-:::
-
-::: etape Appel f(1)
-- `y = 1 ** 2` : `y` vaut $1$ ;
-- `y = y - 4 * x` : `y` vaut $1 - 4 = -3$ ;
-- `y = y + 3` : `y` vaut $-3 + 3 = 0$.
-:::
-
-::: etape Appel f(3)
-- `y = 3 ** 2` : `y` vaut $9$ ;
-- `y = y - 4 * x` : `y` vaut $9 - 12 = -3$ ;
-- `y = y + 3` : `y` vaut $-3 + 3 = 0$.
-:::
-
-::: etape Expression de f(x)
-On part de $x^2$, on retranche $4x$, puis on ajoute $3$ : $f(x) = x^2 - 4x + 3$.
-:::
-
-Points $(x\,;f(x))$ calculés par la fonction pour $x$ allant de $-1$ à $5$ : la courbe coupe l’axe des abscisses en $1$ et en $3$, ce qui confirme `f(1)` et `f(3)` égaux à $0$.
-
-[IMAGE_1]
-
-::: resultat
-a) `f(1)` renvoie $0$ et `f(3)` renvoie $0$. b) $f(x) = x^2 - 4x + 3$.
-:::
-
-## Question 4 : Programmer $g(x) = x^2 - 4x + 7$
-
-::: methode
-Comparer $g(x)$ et $f(x)$ : seule la constante change ($7$ au lieu de $3$).
-:::
-
-::: etape Modifier une seule ligne
-On remplace `y = y + 3` par `y = y + 7`.
-:::
-
-::: etape Tester avec x = 1
-$1 - 4 + 7 = 4$.
-:::
-
-::: resultat
-```python
-def g(x):
-    y = x ** 2
-    y = y - 4 * x
-    y = y + 7
-    return y
-```
-
-`g(1)` renvoie $4$.
-:::
-
-[IMAGE_2]
-
-Chaque valeur renvoyée par `g` vaut $4$ de plus que celle de `f` : la courbe de $g$ est celle de $f$ décalée de $4$ vers le haut.
-
-## Question 5 : Écrire `distance`
-
-::: methode
-Calculer les écarts des abscisses et des ordonnées, puis appliquer la formule avec `sqrt` (module `math`).
-:::
-
-::: etape Écrire la fonction
-Deux variables intermédiaires `dx` et `dy` rendent le code lisible.
-
-```python
-from math import sqrt
-
-def distance(xA, yA, xB, yB):
-    dx = xB - xA
-    dy = yB - yA
-    return sqrt(dx**2 + dy**2)
-```
-:::
-
-::: etape Tester avec A(0 ; 0) et B(3 ; 4)
-$$\sqrt{(3 - 0)^2 + (4 - 0)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$$
-:::
-
-::: resultat
-`distance(0, 0, 3, 4)` renvoie `5.0`.
-:::
-
-::: attention
-L’ordre des arguments doit être respecté à l’appel : `xA, yA, xB, yB`.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `return 2 * pi * r` ; `perimetre(5)` $\approx 31{,}42$.
-2. La division par $2$ manque : `return b * h / 2`.
-3. a) `f(1)` renvoie $0$ et `f(3)` renvoie $0$ ; b) $f(x) = x^2 - 4x + 3$.
-4. Remplacer `y = y + 3` par `y = y + 7` ; l’appel pour $x = 1$ renvoie $4$.
-5. `dx = xB - xA`, `dy = yB - yA`, `return sqrt(dx**2 + dy**2)` ; `distance(0, 0, 3, 4)` renvoie `5.0`.
-
-===
-
-=== Entraînement - Simuler des expériences aléatoires avec randint
-Id: 1940
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On utilise la fonction `randint` du module `random` pour simuler des expériences aléatoires.
-
-1. On donne la fonction ci-dessous. Quelles sont les valeurs que peut renvoyer `lancer_de()` ? Pourquoi les parenthèses sont-elles vides ?
-
-   ```python
-   from random import randint
-
-   def lancer_de():
-       return randint(1, 6)
-   ```
-
-2. Écrire une fonction `deux_des`, sans argument, qui renvoie la **somme** de deux lancers de dé. Quelles sont ses valeurs possibles ?
-3. On considère les fonctions suivantes (`1` code « Pile », `0` code « Face »). Expliquer ce que renvoie `nombre_piles(100)`.
-
-   ```python
-   def piece():
-       return randint(0, 1)
-
-   def nombre_piles(n):
-       k = 0
-       for i in range(n):
-           if piece() == 1:
-               k = k + 1
-       return k
-   ```
-
-4. Écrire une fonction `freq_piles` qui prend un entier `n` et renvoie la **fréquence** de « Pile » sur `n` lancers, en utilisant `nombre_piles`. De quelle valeur cette fréquence est-elle proche quand `n` est grand ?
-5. Écrire une fonction `nombre_six` qui prend un entier `n` et renvoie le nombre de $6$ obtenus en `n` lancers d’un dé.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Valeurs renvoyées par `lancer_de()`
-
-::: methode
-`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, **bornes incluses**.
-:::
-
-::: etape Valeurs possibles
-`randint(1, 6)` peut renvoyer $1$, $2$, $3$, $4$, $5$ ou $6$, chacun avec la probabilité $\frac{1}{6}$.
-:::
-
-::: etape Parenthèses vides
-La fonction n’a besoin d’aucune donnée d’entrée : elle n’a **pas d’argument**. On l’appelle quand même avec des parenthèses : `lancer_de()`.
-:::
-
-::: resultat
-`lancer_de()` renvoie un entier de $1$ à $6$ ; elle n’a pas d’argument.
-:::
-
-## Question 2 : Écrire `deux_des`
-
-::: methode
-Faire deux tirages **séparés** et renvoyer leur somme.
-:::
-
-::: etape Deux appels indépendants
-Chaque appel à `randint(1, 6)` donne un nouveau nombre au hasard.
-:::
-
-::: resultat
-```python
-def deux_des():
-    d1 = randint(1, 6)
-    d2 = randint(1, 6)
-    return d1 + d2
-```
-
-Valeurs possibles : les entiers de $2$ ($1 + 1$) à $12$ ($6 + 6$).
-:::
-
-::: point Ce que montre une simulation
-On a appelé `deux_des()` $10\,000$ fois et calculé la fréquence de chaque somme : toutes les sommes de $2$ à $12$ apparaissent, et $7$ est la plus fréquente.
-:::
-
-[IMAGE_1]
-
-::: attention
-`2 * randint(1, 6)` ne simule pas deux dés : ce calcul ne donne que des nombres pairs ($2$, $4$, …, $12$).
-:::
-
-## Question 3 : Que renvoie `nombre_piles(100)` ?
-
-::: methode
-Lire la fonction pas à pas : compteur, boucle, test.
-:::
-
-::: etape Le compteur
-`k` est initialisé à $0$ avant la boucle.
-:::
-
-::: etape La boucle
-`for i in range(100)` répète $100$ fois : on lance la pièce et, si elle donne `1` (Pile), on ajoute $1$ à `k`.
-:::
-
-::: resultat
-`nombre_piles(100)` renvoie le **nombre de « Pile »** obtenus sur $100$ lancers : un entier entre $0$ et $100$, le plus souvent assez proche de $50$.
-:::
-
-## Question 4 : Écrire `freq_piles`
-
-::: methode
-Fréquence = nombre de succès divisé par le nombre de répétitions.
-:::
-
-::: etape Écrire la fonction
-```python
-def freq_piles(n):
-    return nombre_piles(n) / n
-```
-:::
-
-::: etape Valeur attendue
-La probabilité d’obtenir Pile est $\frac{1}{2}$ : quand `n` est grand, la fréquence est en général proche de $0{,}5$.
-:::
-
-::: resultat
-`freq_piles(n)` renvoie `nombre_piles(n) / n`, un nombre entre $0$ et $1$, proche de $0{,}5$ pour `n` grand.
-:::
-
-## Question 5 : Écrire `nombre_six`
-
-::: methode
-Reprendre la structure de `nombre_piles` en changeant le test.
-:::
-
-::: etape Le test
-On lance le dé avec `randint(1, 6)` et on teste l’égalité avec `== 6` (deux signes égal).
-:::
-
-::: resultat
-```python
-def nombre_six(n):
-    k = 0
-    for i in range(n):
-        if randint(1, 6) == 6:
-            k = k + 1
-    return k
-```
-:::
-
-::: attention
-`=` affecte une valeur, `==` compare : écrire `if randint(1, 6) = 6:` provoque une erreur.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $1$, $2$, $3$, $4$, $5$ ou $6$ ; la fonction n’a pas d’argument.
-2. `d1 = randint(1, 6)`, `d2 = randint(1, 6)`, `return d1 + d2` ; valeurs de $2$ à $12$.
-3. Le nombre de « Pile » obtenus sur $100$ lancers (entier entre $0$ et $100$).
-4. `return nombre_piles(n) / n` ; proche de $0{,}5$ pour `n` grand.
-5. Compteur des lancers vérifiant `randint(1, 6) == 6`, puis `return k`.
-
-===
-
-=== Entraînement - Comprendre une fonction qui renvoie une moyenne et un écart type
-Id: 1941
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-La fonction suivante simule `n` lancers d’un dé et renvoie la moyenne et l’écart type des résultats, **sans utiliser de liste**.
-
-```python
-from random import randint
-
-def stats_des(n):
-    s = 0
-    s2 = 0
-    for i in range(n):
-        x = randint(1, 6)
-        s = s + x
-        s2 = s2 + x * x
-    m = s / n
-    v = s2 / n - m * m
-    e = v ** 0.5
-    return m, e
-```
-
-1. Quel est le rôle de chacune des variables `s`, `s2`, `x`, `m`, `v` et `e` ?
-2. Pourquoi n’a-t-on pas besoin de liste pour calculer la moyenne et l’écart type ?
-3. On suppose que `n` vaut $3$ et que les trois lancers donnent successivement $2$, $5$ et $2$. Exécuter la fonction à la main et donner les valeurs finales de `s`, `s2`, `m`, `v` et `e` (arrondi au millième).
-4. Un appel `stats_des(10000)` renvoie une moyenne égale à $3{,}475$ et un écart type d’environ $1{,}713$. Interpréter ces deux nombres. Un second appel renverra-t-il exactement le même couple ?
-5. Comment récupérer séparément la moyenne et l’écart type renvoyés par la fonction ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Rôle des variables
-
-::: methode
-Regarder où chaque variable est créée et comment elle est modifiée.
-:::
-
-::: etape Avant et pendant la boucle
-- `s` : somme des résultats, augmentée de `x` à chaque tour ;
-- `s2` : somme des carrés des résultats, augmentée de `x * x` ;
-- `x` : résultat du lancer en cours (entier de $1$ à $6$).
-:::
-
-::: etape Après la boucle
-- `m` : moyenne $\dfrac{s}{n}$ ;
-- `v` : variance $\dfrac{s_2}{n} - m^2$ ;
-- `e` : écart type $\sqrt{v}$ (`** 0.5` calcule une racine carrée).
-:::
-
-::: resultat
-`s` et `s2` accumulent la somme et la somme des carrés, `x` est le lancer, `m` la moyenne, `v` la variance, `e` l’écart type.
-:::
-
-## Question 2 : Pourquoi pas de liste ?
-
-::: methode
-Regarder de quoi ont besoin les formules de la moyenne et de la variance.
-:::
-
-::: etape Ce qu’utilisent les formules
-$$m = \frac{x_1 + \cdots + x_n}{n}$$
-
-$$V = \frac{x_1^2 + \cdots + x_n^2}{n} - m^2$$
-
-Ces formules n’utilisent que **deux sommes** et le nombre $n$.
-:::
-
-::: resultat
-Il suffit d’accumuler la somme et la somme des carrés au fil de la boucle : inutile de conserver chaque résultat dans une liste.
-:::
-
-## Question 3 : Exécution à la main avec 2, 5, 2
-
-::: methode
-Dresser un tableau de suivi : une ligne par tour de boucle.
-:::
-
-::: etape Tableau de suivi
-| Tour | `x` | `s` | `s2` |
-|---|---|---|---|
-| départ | | $0$ | $0$ |
-| $1$ | $2$ | $2$ | $4$ |
-| $2$ | $5$ | $7$ | $29$ |
-| $3$ | $2$ | $9$ | $33$ |
-:::
-
-::: etape Après la boucle
-$$
-\begin{aligned}
-m &= \frac{9}{3} = 3 \\
-v &= \frac{33}{3} - 3^2 = 11 - 9 = 2 \\
-e &= \sqrt{2} \approx 1{,}414
-\end{aligned}
-$$
-:::
-
-::: resultat
-`s` vaut $9$, `s2` vaut $33$, `m` vaut $3$, `v` vaut $2$ et `e` $\approx 1{,}414$.
-:::
-
-::: attention
-`s2` ajoute les **carrés** : au tour 2, on ajoute $5^2 = 25$, pas $5$.
-:::
-
-## Question 4 : Interpréter la moyenne et l’écart type
-
-::: methode
-La moyenne indique la valeur « centrale » ; l’écart type mesure la dispersion autour d’elle.
-:::
-
-::: etape La moyenne
-Sur $10\,000$ lancers, le résultat moyen est $3{,}475$, très proche de la moyenne des six faces :
-
-$$\frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = 3{,}5$$
-:::
-
-::: etape L’écart type
-Les résultats s’écartent en moyenne d’environ $1{,}7$ de la moyenne : ils sont assez dispersés (de $1$ à $6$).
-:::
-
-::: etape Lecture sur un diagramme
-Le diagramme donne la fréquence de chaque face sur ces $10\,000$ lancers : chacune est proche de $\frac{1}{6} \approx 0{,}17$. Le trait vert marque la moyenne $m \approx 3{,}48$ ; la bande verte va de $m - \sigma \approx 1{,}76$ à $m + \sigma \approx 5{,}19$.
-:::
-
-[IMAGE_1]
-
-::: etape Un second appel
-Les lancers sont tirés au hasard : un second appel donne en général un couple **légèrement différent**, toujours proche de $(3{,}5\,;\,1{,}7)$. C’est la fluctuation d’échantillonnage.
-:::
-
-::: resultat
-Moyenne $3{,}475$ (proche de $3{,}5$), écart type $\approx 1{,}71$ ; un nouvel appel donne en général un résultat un peu différent.
-:::
-
-## Question 5 : Récupérer `m` et `e`
-
-::: methode
-La fonction renvoie un **couple** : on l’affecte à deux variables à la fois.
-:::
-
-::: resultat
-```python
-m, e = stats_des(1000)
-print(m)
-print(e)
-```
-
-On peut aussi écrire `r = stats_des(1000)`, puis utiliser `r[0]` (moyenne) et `r[1]` (écart type).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `s` : somme ; `s2` : somme des carrés ; `x` : lancer ; `m` : moyenne ; `v` : variance ; `e` : écart type.
-2. Les formules n’utilisent que la somme et la somme des carrés, accumulées au fil de la boucle.
-3. `s` vaut $9$, `s2` vaut $33$, `m` vaut $3$, `v` vaut $2$, `e` $\approx 1{,}414$.
-4. Moyenne proche de $3{,}5$, écart type proche de $1{,}7$ ; un autre appel donne en général un couple légèrement différent.
-5. `m, e = stats_des(1000)`.
-
-===
-
-=== Problème - Simuler une tombola
-Id: 1943
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-Lors d’une tombola, chaque participant tire au hasard un numéro entier de $1$ à $20$ (tous les numéros ont la même probabilité). Le gain dépend du numéro tiré :
-
-| Numéro tiré | Gain |
-|---|---|
-| $20$ | $50$ € |
-| $5$, $10$ ou $15$ | $10$ € |
-| autre numéro | $0$ € |
-
-1. Écrire une fonction `tirage`, sans argument, qui simule un tirage et renvoie le **gain** du participant.
-2. Écrire une fonction `nb_gagnants` qui prend un entier `n` (nombre de participants) et renvoie le nombre de participants ayant un gain strictement positif.
-3. Écrire une fonction `gains` qui prend un entier `n` et renvoie le couple `(total, moyenne)` : somme des gains distribués et gain moyen par participant.
-4. On suppose que les $5$ tirages de l’appel `gains(5)` donnent $7$, $10$, $20$, $3$ et $15$. Que renvoie cet appel ?
-5. Calculer la probabilité qu’un participant gagne un lot. Vers quelle valeur la fréquence `nb_gagnants(n) / n` devrait-elle se stabiliser pour un très grand nombre de participants ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Écrire `tirage`
-
-::: methode
-Tirer un numéro avec `randint(1, 20)`, puis tester les cas avec `if`, `elif`, `else`.
-:::
-
-::: etape Tirer le numéro
-`num = randint(1, 20)` donne un entier de $1$ à $20$.
-:::
-
-::: etape Ordre des tests
-On teste d’abord le cas particulier `num == 20`, puis le cas « multiple de $5$ » avec `num % 5 == 0`, et enfin tous les autres numéros.
-:::
-
-::: resultat
-```python
-from random import randint
-
-def tirage():
-    num = randint(1, 20)
-    if num == 20:
-        return 50
-    elif num % 5 == 0:
-        return 10
-    else:
-        return 0
-```
-:::
-
-::: attention
-Si l’on testait `num % 5 == 0` en premier, le numéro $20$ (multiple de $5$) rapporterait $10$ € au lieu de $50$ € : dans une suite `if` / `elif`, seul le **premier** test vrai est exécuté.
-:::
-
-## Question 2 : Écrire `nb_gagnants`
-
-::: methode
-Compteur initialisé à $0$, boucle de `n` tours, test `tirage() > 0`.
-:::
-
-::: resultat
-```python
-def nb_gagnants(n):
-    k = 0
-    for i in range(n):
-        if tirage() > 0:
-            k = k + 1
-    return k
-```
-:::
-
-## Question 3 : Écrire `gains`
-
-::: methode
-Accumuler les gains dans `total`, puis calculer la moyenne **après** la boucle et renvoyer un couple.
-:::
-
-::: etape Accumuler
-Le total `tot` vaut $0$ avant la boucle ; à chaque tour, `tot = tot + tirage()`.
-:::
-
-::: etape Moyenne et couple
-Après la boucle : `moy = tot / n`, puis `return tot, moy`.
-:::
-
-::: resultat
-```python
-def gains(n):
-    tot = 0
-    for i in range(n):
-        tot = tot + tirage()
-    moy = tot / n
-    return tot, moy
-```
-:::
-
-## Question 4 : Exécuter `gains(5)` à la main
-
-::: methode
-Déterminer le gain de chaque tirage, puis faire la somme et la moyenne.
-:::
-
-::: etape Gains de chaque tirage
-| Tirage | $7$ | $10$ | $20$ | $3$ | $15$ |
-|---|---|---|---|---|---|
-| Gain (€) | $0$ | $10$ | $50$ | $0$ | $10$ |
-:::
-
-::: etape Total
-$$0 + 10 + 50 + 0 + 10 = 70$$
-:::
-
-::: etape Moyenne
-$$\frac{70}{5} = 14$$
-:::
-
-::: resultat
-`gains(5)` renvoie `(70, 14.0)` : $70$ € distribués, soit $14$ € en moyenne par participant.
-:::
-
-## Question 5 : Probabilité de gagner un lot
-
-::: methode
-Les $20$ numéros sont équiprobables : probabilité = nombre de numéros gagnants divisé par $20$.
-:::
-
-::: etape Numéros gagnants
-Les numéros gagnants sont $5$, $10$, $15$ et $20$ : il y en a $4$.
-:::
-
-::: etape Probabilité
-$$
-\begin{aligned}
-P(\text{gagner}) &= \frac{4}{20} \\
-&= \frac{1}{5} \\
-&= 0{,}2
-\end{aligned}
-$$
-:::
-
-::: etape Fréquence pour un grand nombre de participants
-Quand `n` est très grand, la fréquence des gagnants se rapproche de la probabilité $0{,}2$. La courbe donne `nb_gagnants(n) / n` calculé par la fonction pour $n = 10$, $20$, …, $3\,000$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-La probabilité de gagner un lot est $0{,}2$ ; pour `n` très grand, `nb_gagnants(n) / n` est proche de $0{,}2$ (soit $20\,\%$ de gagnants).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `num = randint(1, 20)` ; renvoie $50$ si `num == 20`, $10$ si `num % 5 == 0`, $0$ sinon (tests dans cet ordre).
-2. Compteur des appels vérifiant `tirage() > 0`.
-3. Boucle qui accumule `tirage()` dans `tot`, puis `return tot, tot / n`.
-4. `gains(5)` renvoie `(70, 14.0)`.
-5. $P(\text{gagner}) = \frac{4}{20} = 0{,}2$ ; la fréquence des gagnants se stabilise autour de $0{,}2$.
-
-===
-
-=== Entraînement - Simuler un événement de probabilité p avec random()
-Id: 3741
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Une joueuse de basket réussit chaque lancer franc avec la probabilité $0{,}7$ ; les lancers sont indépendants. On rappelle que `random()` (module `random`) renvoie un nombre décimal au hasard dans ${[0\,;1[}$.
-
-1. Expliquer pourquoi la condition `random() < 0.7` est vraie avec la probabilité $0{,}7$.
-2. Écrire une fonction `lancer_franc`, sans argument, qui renvoie $1$ si le lancer est réussi et $0$ sinon.
-3. Écrire une fonction `nb_reussites` qui prend un entier `n` et renvoie le nombre de lancers réussis sur `n` lancers.
-4. Écrire une fonction `freq_reussite` qui prend un entier `n` et renvoie la fréquence de réussite sur `n` lancers. Quelle valeur peut-on attendre pour `n` égal à $3\,000$ ?
-5. Une autre joueuse réussit avec la probabilité $0{,}85$. Modifier `lancer_franc` et `nb_reussites` en ajoutant un argument `p` (probabilité de réussite), puis écrire l’appel qui simule $500$ lancers de cette joueuse.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Pourquoi `random() < 0.7` ?
-
-::: methode
-`random()` répartit ses valeurs uniformément dans ${[0\,;1[}$ : la probabilité de tomber dans un intervalle est égale à sa longueur.
-:::
-
-::: etape L’intervalle favorable
-`random() < 0.7` est vraie lorsque le nombre tiré est dans ${[0\,;0{,}7[}$.
-:::
-
-::: etape Longueur de l’intervalle
-Cet intervalle a pour longueur $0{,}7 - 0 = 0{,}7$, sur une longueur totale de $1$.
-:::
-
-::: resultat
-La condition `random() < 0.7` est vraie avec la probabilité $0{,}7$ : elle simule un lancer réussi.
-:::
-
-## Question 2 : Écrire `lancer_franc`
-
-::: methode
-Un test `if` sur `random() < 0.7` : $1$ si c’est vrai, $0$ sinon.
-:::
-
-::: resultat
-```python
-from random import random
-
-def lancer_franc():
-    if random() < 0.7:
-        return 1
-    return 0
-```
-:::
-
-::: remarque
-Le second `return 0` n’est exécuté que si le test est faux : le premier `return` a déjà arrêté la fonction sinon.
-:::
-
-## Question 3 : Écrire `nb_reussites`
-
-::: methode
-Répéter `n` lancers et **additionner** les résultats : chaque réussite vaut $1$, chaque échec $0$.
-:::
-
-::: etape Additionner des 0 et des 1
-La somme des résultats de `lancer_franc()` est exactement le nombre de réussites : pas besoin de test.
-:::
-
-::: resultat
-```python
-def nb_reussites(n):
-    k = 0
-    for i in range(n):
-        k = k + lancer_franc()
-    return k
-```
-:::
-
-## Question 4 : Fréquence de réussite
-
-::: methode
-Fréquence = nombre de réussites divisé par le nombre de lancers.
-:::
-
-::: etape Écrire la fonction
-```python
-def freq_reussite(n):
-    return nb_reussites(n) / n
-```
-:::
-
-::: etape Ce que montre une simulation
-La figure trace la fréquence de réussite obtenue pour $n$ allant de $10$ à $3\,000$ : elle varie beaucoup au début, puis se stabilise près de $0{,}7$.
-
-[IMAGE_1]
-:::
-
-::: resultat
-`freq_reussite(3000)` renvoie une valeur proche de $0{,}7$ (par exemple $0{,}707$), différente d’un appel à l’autre.
-:::
-
-::: attention
-La fréquence n’est pas **égale** à $0{,}7$ : elle en est seulement proche quand `n` est grand.
-:::
-
-## Question 5 : Ajouter un argument `p`
-
-::: methode
-Remplacer la valeur fixe $0{,}7$ par un argument `p`, et transmettre `p` d’une fonction à l’autre.
-:::
-
-::: etape Lancer de probabilité p
-```python
-def lancer_franc(p):
-    if random() < p:
-        return 1
-    return 0
-```
-:::
-
-::: etape Répétition
-```python
-def nb_reussites(n, p):
-    k = 0
-    for i in range(n):
-        r = lancer_franc(p)
-        k = k + r
-    return k
-```
-:::
-
-::: resultat
-L’appel `nb_reussites(500, 0.85)` simule $500$ lancers de la seconde joueuse ; il renvoie un entier proche de $500 \times 0{,}85 = 425$.
-:::
-
-::: attention
-Dans le code, la virgule décimale s’écrit avec un point : `0.85`. Avec `0,85`, Python verrait deux arguments `0` et `85`, et l’appel provoquerait une erreur.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `random()` tombe dans ${[0\,;0{,}7[}$, de longueur $0{,}7$, avec la probabilité $0{,}7$.
-2. `if random() < 0.7:` `return 1`, sinon `return 0`.
-3. Boucle de `n` tours qui ajoute `lancer_franc()` à `k`, puis `return k`.
-4. `return nb_reussites(n) / n` ; pour `n` égal à $3\,000$, valeur proche de $0{,}7$.
-5. `lancer_franc(p)` teste `random() < p` ; `nb_reussites(n, p)` appelle `lancer_franc(p)` ; appel : `nb_reussites(500, 0.85)`.
 
 ===
 
@@ -1561,6 +386,10 @@ def double(x):
 Alors `y` vaut $11$.
 :::
 
+::: attention Erreur fréquente
+Croire que l’erreur vient de `+ 1` : c’est `double(5)` qui vaut `None`, car la fonction affiche sans renvoyer.
+:::
+
 ## Question 2 : Compteur dans la boucle
 
 ::: methode
@@ -1582,6 +411,10 @@ def nb_six(n):
 ```
 
 `k = 0` est placé **avant** la boucle ; `nb_six(600)` renvoie alors un entier proche de $100$.
+:::
+
+::: attention Erreur fréquente
+Penser que le compteur fonctionne parce qu’il augmente : remis à $0$ à chaque tour, il ne garde que le dernier lancer, d’où $0$ ou $1$.
 :::
 
 ## Question 3 : `return` dans la boucle
@@ -1606,6 +439,10 @@ def somme_des(n):
 Le `return` est aligné avec le `for` : il est exécuté une fois la boucle terminée.
 :::
 
+::: attention Erreur fréquente
+Croire que la fonction additionne les $10$ lancers : le `return` placé dans la boucle l’arrête au premier tour.
+:::
+
 ## Question 4 : Import oublié
 
 ::: methode
@@ -1623,6 +460,10 @@ from random import randint
 def de():
     return randint(1, 6)
 ```
+:::
+
+::: attention Erreur fréquente
+Corriger en renommant la fonction : l’erreur `NameError` vient de `randint`, inconnue sans la ligne `from random import randint`.
 :::
 
 ## Question 5 : Priorités opératoires
@@ -1648,6 +489,10 @@ def moyenne(a, b):
 Toujours tester une fonction sur un cas simple dont on connaît la réponse : les cinq erreurs ci-dessus se repèrent ainsi immédiatement.
 :::
 
+::: attention Erreur fréquente
+Croire qu’une fonction est juste parce qu’elle **affiche** le bon nombre : il faut vérifier ce qu’elle **renvoie**, en utilisant le résultat dans un calcul (par exemple `double(5) + 1`) ou en le stockant dans une variable.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. `double` affiche mais renvoie `None` : remplacer `print(2 * x)` par `return 2 * x`.
@@ -1657,3 +502,1349 @@ Solution:
 5. Priorité de la division : écrire `return (a + b) / 2`.
 
 ===
+
+=== Entraînement - Compléter, corriger et modifier une fonction
+Id: 1939
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On complète, on corrige et on modifie des fonctions Python.
+
+1. Compléter la fonction suivante pour qu’elle renvoie le périmètre d’un cercle de rayon `r` ($P = 2\pi r$). La constante $\pi$ est fournie par le module `math`. Donner une valeur approchée de `perimetre(5)`.
+
+   ```python
+   from math import pi
+
+   def perimetre(r):
+       return ...
+   ```
+
+2. La fonction suivante doit renvoyer l’aire d’un triangle de base `b` et de hauteur `h`. Elle renvoie $12$ pour `aire_triangle(4, 3)`. Trouver l’erreur et la corriger.
+
+   ```python
+   def aire_triangle(b, h):
+       return b * h
+   ```
+
+3. On donne la fonction ci-dessous.
+
+   ```python
+   def f(x):
+       y = x ** 2
+       y = y - 4 * x
+       y = y + 3
+       return y
+   ```
+
+   - a) Que renvoie `f(1)` ? Que renvoie `f(3)` ?
+   - b) Quelle est l’expression mathématique de $f(x)$ ?
+
+4. Modifier la fonction `f` pour qu’elle programme $g(x) = x^2 - 4x + 7$. Que renvoie alors l’appel pour $x = 1$ ?
+5. Écrire une fonction `distance` qui prend quatre arguments `xA`, `yA`, `xB`, `yB` et renvoie la distance entre les points $A(x_A\,;y_A)$ et $B(x_B\,;y_B)$. Tester avec $A(0\,;0)$ et $B(3\,;4)$.
+
+   Rappel : $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Compléter `perimetre`
+
+::: methode
+Traduire la formule $P = 2\pi r$ avec `*` pour chaque produit.
+:::
+
+::: etape Écrire le return
+$2\pi r$ s’écrit `2 * pi * r` ; `pi` est disponible grâce à `from math import pi`.
+:::
+
+::: etape Tester avec r = 5
+$2 \times \pi \times 5 = 10\pi \approx 31{,}42$.
+:::
+
+::: resultat
+```python
+from math import pi
+
+def perimetre(r):
+    return 2 * pi * r
+```
+
+`perimetre(5)` renvoie environ $31{,}42$.
+:::
+
+::: attention Erreur fréquente
+Écrire `2pi r` ou `2 * pi r` : chaque produit demande le signe `*`, soit `2 * pi * r`.
+:::
+
+## Question 2 : Corriger `aire_triangle`
+
+::: methode
+Comparer avec la formule $\mathcal{A} = \dfrac{b \times h}{2}$ et avec un cas connu.
+:::
+
+::: etape Repérer l’erreur
+Pour $b = 4$ et $h = 3$, l’aire vaut $\dfrac{4 \times 3}{2} = 6$, mais la fonction renvoie $12$ : la division par $2$ manque.
+:::
+
+::: resultat
+```python
+def aire_triangle(b, h):
+    return b * h / 2
+```
+
+`aire_triangle(4, 3)` renvoie alors `6.0`.
+:::
+
+::: attention Erreur fréquente
+Tester une fonction sur un cas dont on connaît la réponse permet de détecter ce type d’erreur.
+:::
+
+## Question 3 : Exécuter `f` et trouver son expression
+
+::: methode
+Remplacer `x` par la valeur et suivre les trois affectations de `y`.
+:::
+
+::: etape Appel f(1)
+- `y = 1 ** 2` : `y` vaut $1$ ;
+- `y = y - 4 * x` : `y` vaut $1 - 4 = -3$ ;
+- `y = y + 3` : `y` vaut $-3 + 3 = 0$.
+:::
+
+::: etape Appel f(3)
+- `y = 3 ** 2` : `y` vaut $9$ ;
+- `y = y - 4 * x` : `y` vaut $9 - 12 = -3$ ;
+- `y = y + 3` : `y` vaut $-3 + 3 = 0$.
+:::
+
+::: etape Expression de f(x)
+On part de $x^2$, on retranche $4x$, puis on ajoute $3$ : $f(x) = x^2 - 4x + 3$.
+:::
+
+Points $(x\,;f(x))$ calculés par la fonction pour $x$ allant de $-1$ à $5$ : la courbe coupe l’axe des abscisses en $1$ et en $3$, ce qui confirme `f(1)` et `f(3)` égaux à $0$.
+
+[IMAGE_1]
+
+::: resultat
+a) `f(1)` renvoie $0$ et `f(3)` renvoie $0$. b) $f(x) = x^2 - 4x + 3$.
+:::
+
+::: attention Erreur fréquente
+Calculer chaque ligne avec la valeur de départ : `y` change à chaque instruction ; pour $x = 1$, on obtient $1$, puis $-3$, puis $0$.
+:::
+
+## Question 4 : Programmer $g(x) = x^2 - 4x + 7$
+
+::: methode
+Comparer $g(x)$ et $f(x)$ : seule la constante change ($7$ au lieu de $3$).
+:::
+
+::: etape Modifier une seule ligne
+On remplace `y = y + 3` par `y = y + 7`.
+:::
+
+::: etape Tester avec x = 1
+$1 - 4 + 7 = 4$.
+:::
+
+::: resultat
+```python
+def g(x):
+    y = x ** 2
+    y = y - 4 * x
+    y = y + 7
+    return y
+```
+
+`g(1)` renvoie $4$.
+:::
+
+::: attention Erreur fréquente
+Modifier la mauvaise ligne : seul le terme constant change, on remplace `y + 3` par `y + 7`.
+:::
+
+[IMAGE_2]
+
+Chaque valeur renvoyée par `g` vaut $4$ de plus que celle de `f` : la courbe de $g$ est celle de $f$ décalée de $4$ vers le haut.
+
+## Question 5 : Écrire `distance`
+
+::: methode
+Calculer les écarts des abscisses et des ordonnées, puis appliquer la formule avec `sqrt` (module `math`).
+:::
+
+::: etape Écrire la fonction
+Deux variables intermédiaires `dx` et `dy` rendent le code lisible.
+
+```python
+from math import sqrt
+
+def distance(xA, yA, xB, yB):
+    dx = xB - xA
+    dy = yB - yA
+    return sqrt(dx**2 + dy**2)
+```
+:::
+
+::: etape Tester avec A(0 ; 0) et B(3 ; 4)
+$$\sqrt{(3 - 0)^2 + (4 - 0)^2} = \sqrt{9 + 16} = \sqrt{25} = 5$$
+:::
+
+::: resultat
+`distance(0, 0, 3, 4)` renvoie `5.0`.
+:::
+
+::: attention Erreur fréquente
+L’ordre des arguments doit être respecté à l’appel : `xA, yA, xB, yB`.
+:::
+
+::: retenir
+- Pour corriger une fonction, on la teste sur un cas dont on connaît la réponse.
+- Dans une suite d’affectations, chaque ligne utilise la valeur **actuelle** de la variable.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `return 2 * pi * r` ; `perimetre(5)` $\approx 31{,}42$.
+2. La division par $2$ manque : `return b * h / 2`.
+3. a) `f(1)` renvoie $0$ et `f(3)` renvoie $0$ ; b) $f(x) = x^2 - 4x + 3$.
+4. Remplacer `y = y + 3` par `y = y + 7` ; l’appel pour $x = 1$ renvoie $4$.
+5. `dx = xB - xA`, `dy = yB - yA`, `return sqrt(dx**2 + dy**2)` ; `distance(0, 0, 3, 4)` renvoie `5.0`.
+
+===
+
+=== Entraînement - Simuler des expériences aléatoires avec randint
+Id: 1940
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On utilise la fonction `randint` du module `random` pour simuler des expériences aléatoires.
+
+1. On donne la fonction ci-dessous. Quelles sont les valeurs que peut renvoyer `lancer_de()` ? Pourquoi les parenthèses sont-elles vides ?
+
+   ```python
+   from random import randint
+
+   def lancer_de():
+       return randint(1, 6)
+   ```
+
+2. Écrire une fonction `deux_des`, sans argument, qui renvoie la **somme** de deux lancers de dé. Quelles sont ses valeurs possibles ?
+3. On considère les fonctions suivantes (`1` code « Pile », `0` code « Face »). Expliquer ce que renvoie `nombre_piles(100)`.
+
+   ```python
+   def piece():
+       return randint(0, 1)
+
+   def nombre_piles(n):
+       k = 0
+       for i in range(n):
+           if piece() == 1:
+               k = k + 1
+       return k
+   ```
+
+4. Écrire une fonction `freq_piles` qui prend un entier `n` et renvoie la **fréquence** de « Pile » sur `n` lancers, en utilisant `nombre_piles`. De quelle valeur cette fréquence est-elle proche quand `n` est grand ?
+5. Écrire une fonction `nombre_six` qui prend un entier `n` et renvoie le nombre de $6$ obtenus en `n` lancers d’un dé.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Valeurs renvoyées par `lancer_de()`
+
+::: methode
+`randint(a, b)` renvoie un entier au hasard entre `a` et `b`, **bornes incluses**.
+:::
+
+::: etape Valeurs possibles
+`randint(1, 6)` peut renvoyer $1$, $2$, $3$, $4$, $5$ ou $6$, chacun avec la probabilité $\frac{1}{6}$.
+:::
+
+::: etape Parenthèses vides
+La fonction n’a besoin d’aucune donnée d’entrée : elle n’a **pas d’argument**. On l’appelle quand même avec des parenthèses : `lancer_de()`.
+:::
+
+::: resultat
+`lancer_de()` renvoie un entier de $1$ à $6$ ; elle n’a pas d’argument.
+:::
+
+::: attention Erreur fréquente
+Croire que `randint(1, 6)` ne peut pas renvoyer $6$ : les deux bornes sont incluses.
+:::
+
+## Question 2 : Écrire `deux_des`
+
+::: methode
+Faire deux tirages **séparés** et renvoyer leur somme.
+:::
+
+::: etape Deux appels indépendants
+Chaque appel à `randint(1, 6)` donne un nouveau nombre au hasard.
+:::
+
+::: resultat
+```python
+def deux_des():
+    d1 = randint(1, 6)
+    d2 = randint(1, 6)
+    return d1 + d2
+```
+
+Valeurs possibles : les entiers de $2$ ($1 + 1$) à $12$ ($6 + 6$).
+:::
+
+::: point Ce que montre une simulation
+On a appelé `deux_des()` $10\,000$ fois et calculé la fréquence de chaque somme : toutes les sommes de $2$ à $12$ apparaissent, et $7$ est la plus fréquente.
+:::
+
+[IMAGE_1]
+
+::: attention Erreur fréquente
+`2 * randint(1, 6)` ne simule pas deux dés : ce calcul ne donne que des nombres pairs ($2$, $4$, …, $12$).
+:::
+
+## Question 3 : Que renvoie `nombre_piles(100)` ?
+
+::: methode
+Lire la fonction pas à pas : compteur, boucle, test.
+:::
+
+::: etape Le compteur
+`k` est initialisé à $0$ avant la boucle.
+:::
+
+::: etape La boucle
+`for i in range(100)` répète $100$ fois : on lance la pièce et, si elle donne `1` (Pile), on ajoute $1$ à `k`.
+:::
+
+::: resultat
+`nombre_piles(100)` renvoie le **nombre de « Pile »** obtenus sur $100$ lancers : un entier entre $0$ et $100$, le plus souvent assez proche de $50$.
+:::
+
+::: attention Erreur fréquente
+Croire que `nombre_piles(100)` renvoie toujours $50$ : le résultat varie d’un appel à l’autre, il est seulement souvent proche de $50$.
+:::
+
+## Question 4 : Écrire `freq_piles`
+
+::: methode
+Fréquence = nombre de succès divisé par le nombre de répétitions.
+:::
+
+::: etape Écrire la fonction
+```python
+def freq_piles(n):
+    return nombre_piles(n) / n
+```
+:::
+
+::: etape Valeur attendue
+La probabilité d’obtenir Pile est $\frac{1}{2}$ : quand `n` est grand, la fréquence est en général proche de $0{,}5$.
+:::
+
+::: resultat
+`freq_piles(n)` renvoie `nombre_piles(n) / n`, un nombre entre $0$ et $1$, proche de $0{,}5$ pour `n` grand.
+:::
+
+::: attention Erreur fréquente
+Renvoyer `nombre_piles(n)` sans diviser par `n` : une fréquence est un nombre entre $0$ et $1$.
+:::
+
+## Question 5 : Écrire `nombre_six`
+
+::: methode
+Reprendre la structure de `nombre_piles` en changeant le test.
+:::
+
+::: etape Le test
+On lance le dé avec `randint(1, 6)` et on teste l’égalité avec `== 6` (deux signes égal).
+:::
+
+::: resultat
+```python
+def nombre_six(n):
+    k = 0
+    for i in range(n):
+        if randint(1, 6) == 6:
+            k = k + 1
+    return k
+```
+:::
+
+::: attention Erreur fréquente
+`=` affecte une valeur, `==` compare : écrire `if randint(1, 6) = 6:` provoque une erreur.
+:::
+
+::: retenir
+- `randint(a, b)` renvoie un entier de $a$ à $b$, bornes incluses ; une fonction sans argument s’écrit avec des parenthèses vides.
+- Fréquence : nombre de succès divisé par `n` ; elle varie d’une simulation à l’autre.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1$, $2$, $3$, $4$, $5$ ou $6$ ; la fonction n’a pas d’argument.
+2. `d1 = randint(1, 6)`, `d2 = randint(1, 6)`, `return d1 + d2` ; valeurs de $2$ à $12$.
+3. Le nombre de « Pile » obtenus sur $100$ lancers (entier entre $0$ et $100$).
+4. `return nombre_piles(n) / n` ; proche de $0{,}5$ pour `n` grand.
+5. Compteur des lancers vérifiant `randint(1, 6) == 6`, puis `return k`.
+
+===
+
+=== Entraînement - Simuler un événement de probabilité p avec random()
+Id: 3741
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Une joueuse de basket réussit chaque lancer franc avec la probabilité $0{,}7$ ; les lancers sont indépendants. On rappelle que `random()` (module `random`) renvoie un nombre décimal au hasard dans ${[0\,;1[}$.
+
+1. Expliquer pourquoi la condition `random() < 0.7` est vraie avec la probabilité $0{,}7$.
+2. Écrire une fonction `lancer_franc`, sans argument, qui renvoie $1$ si le lancer est réussi et $0$ sinon.
+3. Écrire une fonction `nb_reussites` qui prend un entier `n` et renvoie le nombre de lancers réussis sur `n` lancers.
+4. Écrire une fonction `freq_reussite` qui prend un entier `n` et renvoie la fréquence de réussite sur `n` lancers. Quelle valeur peut-on attendre pour `n` égal à $3\,000$ ?
+5. Une autre joueuse réussit avec la probabilité $0{,}85$. Modifier `lancer_franc` et `nb_reussites` en ajoutant un argument `p` (probabilité de réussite), puis écrire l’appel qui simule $500$ lancers de cette joueuse.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Pourquoi `random() < 0.7` ?
+
+::: methode
+`random()` répartit ses valeurs uniformément dans ${[0\,;1[}$ : la probabilité de tomber dans un intervalle est égale à sa longueur.
+:::
+
+::: etape L’intervalle favorable
+`random() < 0.7` est vraie lorsque le nombre tiré est dans ${[0\,;0{,}7[}$.
+:::
+
+::: etape Longueur de l’intervalle
+Cet intervalle a pour longueur $0{,}7 - 0 = 0{,}7$, sur une longueur totale de $1$.
+:::
+
+::: resultat
+La condition `random() < 0.7` est vraie avec la probabilité $0{,}7$ : elle simule un lancer réussi.
+:::
+
+::: attention Erreur fréquente
+Croire que `random()` renvoie un entier : il renvoie un décimal de ${[0\,;1[}$, et la partie ${[0\,;0{,}7[}$ correspond au succès.
+:::
+
+## Question 2 : Écrire `lancer_franc`
+
+::: methode
+Un test `if` sur `random() < 0.7` : $1$ si c’est vrai, $0$ sinon.
+:::
+
+::: etape Le test
+Si `random() < 0.7` est vrai (probabilité $0{,}7$), la fonction renvoie $1$ ; sinon, elle renvoie $0$.
+:::
+
+::: resultat
+```python
+from random import random
+
+def lancer_franc():
+    if random() < 0.7:
+        return 1
+    return 0
+```
+:::
+
+::: attention Erreur fréquente
+Oublier les parenthèses de `random()` : sans elles, on compare la fonction elle-même à `0.7`, ce qui provoque une erreur.
+:::
+
+::: remarque
+Le second `return 0` n’est exécuté que si le test est faux : le premier `return` a déjà arrêté la fonction sinon.
+:::
+
+## Question 3 : Écrire `nb_reussites`
+
+::: methode
+Répéter `n` lancers et **additionner** les résultats : chaque réussite vaut $1$, chaque échec $0$.
+:::
+
+::: etape Additionner des 0 et des 1
+La somme des résultats de `lancer_franc()` est exactement le nombre de réussites : pas besoin de test.
+:::
+
+::: resultat
+```python
+def nb_reussites(n):
+    k = 0
+    for i in range(n):
+        k = k + lancer_franc()
+    return k
+```
+:::
+
+::: attention Erreur fréquente
+Initialiser `k` dans la boucle : il serait remis à $0$ à chaque lancer ; `k = 0` se place avant la boucle.
+:::
+
+## Question 4 : Fréquence de réussite
+
+::: methode
+Fréquence = nombre de réussites divisé par le nombre de lancers.
+:::
+
+::: etape Écrire la fonction
+```python
+def freq_reussite(n):
+    return nb_reussites(n) / n
+```
+:::
+
+::: etape Ce que montre une simulation
+La figure trace la fréquence de réussite obtenue pour $n$ allant de $10$ à $3\,000$ : elle varie beaucoup au début, puis se stabilise près de $0{,}7$.
+
+[IMAGE_1]
+:::
+
+::: resultat
+`freq_reussite(3000)` renvoie une valeur proche de $0{,}7$ (par exemple $0{,}707$), différente d’un appel à l’autre.
+:::
+
+::: attention Erreur fréquente
+La fréquence n’est pas **égale** à $0{,}7$ : elle en est seulement proche quand `n` est grand.
+:::
+
+## Question 5 : Ajouter un argument `p`
+
+::: methode
+Remplacer la valeur fixe $0{,}7$ par un argument `p`, et transmettre `p` d’une fonction à l’autre.
+:::
+
+::: etape Lancer de probabilité p
+```python
+def lancer_franc(p):
+    if random() < p:
+        return 1
+    return 0
+```
+:::
+
+::: etape Répétition
+```python
+def nb_reussites(n, p):
+    k = 0
+    for i in range(n):
+        r = lancer_franc(p)
+        k = k + r
+    return k
+```
+:::
+
+::: resultat
+L’appel `nb_reussites(500, 0.85)` simule $500$ lancers de la seconde joueuse ; il renvoie un entier proche de $500 \times 0{,}85 = 425$.
+:::
+
+::: attention Erreur fréquente
+Dans le code, la virgule décimale s’écrit avec un point : `0.85`. Avec `0,85`, Python verrait deux arguments `0` et `85`, et l’appel provoquerait une erreur.
+:::
+
+::: retenir
+- `random() < p` est vraie avec la probabilité $p$ : on simule ainsi un succès.
+- Un argument `p` rend la fonction utilisable pour n’importe quelle probabilité.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `random()` tombe dans ${[0\,;0{,}7[}$, de longueur $0{,}7$, avec la probabilité $0{,}7$.
+2. `if random() < 0.7:` `return 1`, sinon `return 0`.
+3. Boucle de `n` tours qui ajoute `lancer_franc()` à `k`, puis `return k`.
+4. `return nb_reussites(n) / n` ; pour `n` égal à $3\,000$, valeur proche de $0{,}7$.
+5. `lancer_franc(p)` teste `random() < p` ; `nb_reussites(n, p)` appelle `lancer_franc(p)` ; appel : `nb_reussites(500, 0.85)`.
+
+===
+
+=== Entraînement - Fonctions pour un jeu de dé : gain, moyenne et fréquence
+Id: 1942
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans un jeu, on mise une somme puis on lance un dé équilibré à six faces : si le dé donne $4$, $5$ ou $6$, on gagne la mise ; sinon, on la perd. On modélise ce jeu par la fonction suivante.
+
+```python
+from random import randint
+
+def gain_jeu(mise):
+    de = randint(1, 6)
+    if de >= 4:
+        return mise
+    else:
+        return -mise
+```
+
+1. Quel est l’argument de `gain_jeu` ? Que renvoie l’appel `gain_jeu(4)` si le dé donne $4$ ? si le dé donne $2$ ?
+2. Écrire une fonction `gain_total` qui prend une mise `mise` et un nombre de parties `n`, et renvoie la somme des gains obtenus sur les `n` parties.
+3. Compléter la fonction suivante pour qu’elle renvoie la moyenne de `n` lancers de dé, sans utiliser de liste.
+
+   ```python
+   def moyenne_des(n):
+       s = 0
+       for i in range(n):
+           ...
+       return ...
+   ```
+
+4. Cinq lancers donnent $3$, $1$, $6$, $2$, $3$. Calculer à la main la moyenne $m$, la variance $V$ et l’écart type $\sigma$ de cette série (arrondi au centième).
+
+   Rappel :
+
+   $$m = \frac{x_1 + \cdots + x_n}{n}$$
+
+   $$V = \frac{x_1^2 + \cdots + x_n^2}{n} - m^2$$
+
+5. Écrire une fonction `frequence_pair` qui prend un entier `n` et renvoie la **fréquence** d’apparition d’un nombre pair sur `n` lancers de dé.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Lire la fonction `gain_jeu`
+
+::: methode
+Repérer l’argument (entre parenthèses après `def`), puis suivre le test `if` pour savoir quel `return` est exécuté.
+:::
+
+::: etape Argument et valeur renvoyée
+L’argument est `mise`. La fonction tire un entier `de` entre $1$ et $6$, puis renvoie `mise` (gain) si `de >= 4`, et `-mise` (perte) sinon.
+:::
+
+::: etape Si le dé donne 4
+`mise` vaut $4$ et le test `4 >= 4` est **vrai** : la fonction exécute `return mise` et renvoie $4$.
+:::
+
+::: etape Si le dé donne 2
+Le test `2 >= 4` est **faux** : la fonction exécute `return -mise` et renvoie $-4$.
+:::
+
+::: resultat
+L’argument est `mise`. `gain_jeu(4)` renvoie $4$ si le dé donne $4$ (gain de $4$ €) et $-4$ si le dé donne $2$ (perte de $4$ €).
+:::
+
+::: attention Erreur fréquente
+`>=` signifie « supérieur **ou égal** » : le cas `de` égal à $4$ est bien un gain.
+:::
+
+## Question 2 : Écrire `gain_total`
+
+::: methode
+Répéter `n` fois la partie avec une boucle `for` et ajouter chaque gain à un total initialisé à $0$.
+:::
+
+::: etape Entrées et sortie
+Deux arguments : `mise` et `n`. Sortie : la somme des `n` gains.
+:::
+
+::: etape Accumuler les gains
+On crée `total = 0` **avant** la boucle ; à chaque tour, on appelle `gain_jeu(mise)` et on ajoute son résultat à `total`.
+:::
+
+::: resultat
+```python
+def gain_total(mise, n):
+    total = 0
+    for i in range(n):
+        g = gain_jeu(mise)
+        total = total + g
+    return total
+```
+:::
+
+::: attention Erreur fréquente
+Le `return total` est aligné avec le `for` : placé dans la boucle, il arrêterait la fonction après une seule partie.
+:::
+
+## Question 3 : Compléter `moyenne_des`
+
+::: methode
+Additionner les `n` lancers dans `s`, puis diviser par `n` après la boucle.
+:::
+
+::: etape Dans la boucle
+À chaque tour, on lance le dé et on ajoute le résultat : `s = s + randint(1, 6)`.
+:::
+
+::: etape Après la boucle
+La moyenne est la somme divisée par le nombre de lancers : `return s / n`.
+:::
+
+::: resultat
+```python
+def moyenne_des(n):
+    s = 0
+    for i in range(n):
+        s = s + randint(1, 6)
+    return s / n
+```
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par `n` : `return s` renverrait la somme des lancers, pas leur moyenne ; on écrit `return s / n`.
+:::
+
+## Question 4 : Moyenne, variance et écart type à la main
+
+::: methode
+Calculer la somme des valeurs et la somme de leurs carrés, puis appliquer les formules du rappel avec $n = 5$.
+:::
+
+::: etape Moyenne
+$$
+\begin{aligned}
+m &= \frac{3 + 1 + 6 + 2 + 3}{5} \\
+&= \frac{15}{5} \\
+&= 3
+\end{aligned}
+$$
+:::
+
+::: etape Somme des carrés
+$$
+\begin{aligned}
+3^2 + 1^2 + 6^2 + 2^2 + 3^2 &= 9 + 1 + 36 + 4 + 9 \\
+&= 59
+\end{aligned}
+$$
+:::
+
+::: etape Variance
+$$
+\begin{aligned}
+V &= \frac{59}{5} - 3^2 \\
+&= 11{,}8 - 9 \\
+&= 2{,}8
+\end{aligned}
+$$
+:::
+
+::: etape Écart type
+$$\sigma = \sqrt{2{,}8} \approx 1{,}67$$
+:::
+
+::: resultat
+$m = 3$, $V = 2{,}8$ et $\sigma \approx 1{,}67$.
+:::
+
+::: attention Erreur fréquente
+On soustrait le **carré de la moyenne** ($3^2 = 9$), pas la moyenne elle-même.
+:::
+
+## Question 5 : Écrire `frequence_pair`
+
+::: methode
+Compter les lancers pairs avec un compteur, puis diviser par `n`.
+:::
+
+::: etape Tester la parité
+Un entier `de` est pair lorsque le reste de sa division par $2$ est nul : `de % 2 == 0`.
+:::
+
+::: etape Compter puis diviser
+Compteur `k = 0` avant la boucle ; on ajoute $1$ à chaque lancer pair ; on renvoie `k / n`.
+:::
+
+::: resultat
+```python
+def frequence_pair(n):
+    k = 0
+    for i in range(n):
+        de = randint(1, 6)
+        if de % 2 == 0:
+            k = k + 1
+    return k / n
+```
+:::
+
+::: attention Erreur fréquente
+Tester `de % 2 == 1` : c’est le test d’un nombre **impair** ; un nombre pair a un reste nul, `de % 2 == 0`.
+:::
+
+::: point Ce que renvoie la fonction
+Chaque point de la courbe ci-dessous est la valeur renvoyée par un appel `frequence_pair(n)`, pour $n = 10$, $20$, …, $3\,000$ : les valeurs fluctuent beaucoup pour $n$ petit, puis se resserrent autour de $0{,}5$.
+:::
+
+[IMAGE_1]
+
+::: retenir
+La probabilité d’obtenir un nombre pair est $\frac{3}{6} = 0{,}5$ : pour $n$ grand, `frequence_pair(n)` renvoie une valeur proche de $0{,}5$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Argument : `mise`. `gain_jeu(4)` renvoie $4$ si le dé donne $4$, et $-4$ si le dé donne $2$.
+2. Boucle de `n` tours qui ajoute `gain_jeu(mise)` à `total` (initialisé à $0$), puis `return total`.
+3. Dans la boucle : `s = s + randint(1, 6)` ; après la boucle : `return s / n`.
+4. $m = 3$, $V = 2{,}8$, $\sigma \approx 1{,}67$.
+5. Compteur des lancers vérifiant `de % 2 == 0`, puis `return k / n`.
+
+===
+
+=== Entraînement - QCM d’automatismes : définir, appeler et simuler (sans ordinateur)
+Id: 7209
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque question, une seule réponse est exacte. Répondre sans ordinateur, puis justifier.
+
+1. On définit la fonction ci-dessous. L’appel `f(3)` renvoie : a) $5$ ; b) $6$ ; c) $7$ ; d) $2$.
+
+   ```python
+   def f(x):
+       return 2 * x - 1
+   ```
+
+2. On définit la fonction ci-dessous. L’appel `g(10, 3)` renvoie : a) $-17$ ; b) $4$ ; c) $24$ ; d) $1$.
+
+   ```python
+   def g(a, b):
+       return a - 2 * b
+   ```
+
+3. Une fonction se termine par `print(r)` et ne contient aucun `return`. Elle renvoie : a) la valeur de `r` ; b) $0$ ; c) `None` ; d) une erreur.
+4. L’appel `randint(1, 4)` peut renvoyer : a) $0$ ; b) $4$ ; c) $4{,}5$ ; d) $5$.
+5. La condition `random() < 0.3` est vraie avec la probabilité : a) $0{,}7$ ; b) $3$ ; c) $0{,}3$ ; d) $1$.
+6. On définit la fonction ci-dessous. L’appel `h(5)` renvoie : a) $15$ ; b) $10$ ; c) $20$ ; d) $5$.
+
+   ```python
+   def h(n):
+       if n > 3:
+           return n * 2
+       return n + 10
+   ```
+
+7. On définit la fonction ci-dessous. L’appel `compte(10)` renvoie : a) $4$ ; b) $9$ ; c) $10$ ; d) $3$.
+
+   ```python
+   def compte(n):
+       k = 0
+       for i in range(1, n + 1):
+           if i % 3 == 0:
+               k = k + 1
+       return k
+   ```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Appeler une fonction
+
+::: methode
+L’appel remplace l’argument `x` par la valeur donnée.
+:::
+
+::: etape Calcul
+$2 \times 3 - 1 = 6 - 1 = 5$.
+:::
+
+::: resultat
+Réponse **a)** : $5$.
+:::
+
+::: attention Erreur fréquente
+Calculer $2 \times (3 - 1) = 4$ : la multiplication est faite avant la soustraction.
+:::
+
+## Question 2 : L’ordre des arguments
+
+::: methode
+Les valeurs vont aux arguments dans l’ordre : `a` reçoit $10$ et `b` reçoit $3$.
+:::
+
+::: etape Calcul
+$10 - 2 \times 3 = 10 - 6 = 4$.
+:::
+
+::: resultat
+Réponse **b)** : $4$.
+:::
+
+::: attention Erreur fréquente
+Échanger les arguments et calculer $3 - 2 \times 10 = -17$ : la première valeur va toujours au premier argument.
+:::
+
+## Question 3 : print ou return ?
+
+::: methode
+Une fonction sans `return` renvoie la valeur spéciale `None`, même si elle affiche quelque chose.
+:::
+
+::: etape Conclusion
+`print(r)` affiche la valeur de `r` à l’écran, mais ne la renvoie pas.
+:::
+
+::: resultat
+Réponse **c)** : `None`.
+:::
+
+::: attention Erreur fréquente
+Confondre « afficher » et « renvoyer » : seule une valeur renvoyée par `return` peut être stockée ou réutilisée dans un calcul.
+:::
+
+## Question 4 : Les valeurs de randint
+
+::: methode
+`randint(a, b)` renvoie un **entier** compris entre $a$ et $b$, bornes incluses.
+:::
+
+::: etape Valeurs possibles
+`randint(1, 4)` renvoie $1$, $2$, $3$ ou $4$.
+:::
+
+::: resultat
+Réponse **b)** : $4$.
+:::
+
+::: attention Erreur fréquente
+Exclure la borne $4$ comme pour `range` : avec `randint`, les deux bornes sont incluses.
+:::
+
+## Question 5 : Simuler une probabilité
+
+::: methode
+`random()` renvoie un nombre au hasard dans ${[0\,;1[}$ ; il tombe dans ${[0\,;0{,}3[}$ avec la probabilité $0{,}3$.
+:::
+
+::: etape Conclusion
+La longueur de l’intervalle ${[0\,;0{,}3[}$ est $0{,}3$.
+:::
+
+::: resultat
+Réponse **c)** : $0{,}3$.
+:::
+
+::: attention Erreur fréquente
+Répondre $0{,}7$ : c’est la probabilité de l’événement contraire, `random() >= 0.3`.
+:::
+
+## Question 6 : Un test dans une fonction
+
+::: methode
+On suit l’appel ligne par ligne ; le premier `return` exécuté arrête la fonction.
+:::
+
+::: etape Suivi
+`n` vaut $5$ ; le test $5 > 3$ est vrai, donc on exécute `return n * 2`, soit $10$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Réponse **b)** : $10$.
+:::
+
+::: attention Erreur fréquente
+Exécuter aussi la dernière ligne et répondre $15$ : après `return n * 2`, la fonction est terminée.
+:::
+
+## Question 7 : Une boucle dans une fonction
+
+::: methode
+On fait le tableau de suivi : `i` va de $1$ à $10$, et `k` augmente quand `i` est un multiple de $3$.
+:::
+
+::: etape Suivi
+`i % 3 == 0` est vrai pour $3$, $6$ et $9$ : `k` vaut successivement $1$, $2$, $3$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Réponse **d)** : $3$.
+:::
+
+::: attention Erreur fréquente
+Répondre $9$, le dernier multiple trouvé : la fonction renvoie le **nombre** de multiples, c’est-à-dire le compteur `k`.
+:::
+
+::: retenir
+- L’appel remplace les arguments par les valeurs, dans l’ordre ; le premier `return` exécuté arrête la fonction.
+- Sans `return`, une fonction renvoie `None` ; `randint(a, b)` inclut les bornes ; `random() < p` a la probabilité $p$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $5$.
+2. b) $4$.
+3. c) `None`.
+4. b) $4$.
+5. c) $0{,}3$.
+6. b) $10$.
+7. d) $3$.
+
+===
+
+=== Problème - Simuler une tombola
+Id: 1943
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Lors d’une tombola, chaque participant tire au hasard un numéro entier de $1$ à $20$ (tous les numéros ont la même probabilité). Le gain dépend du numéro tiré :
+
+| Numéro tiré | Gain |
+|---|---|
+| $20$ | $50$ € |
+| $5$, $10$ ou $15$ | $10$ € |
+| autre numéro | $0$ € |
+
+1. Écrire une fonction `tirage`, sans argument, qui simule un tirage et renvoie le **gain** du participant.
+2. Écrire une fonction `nb_gagnants` qui prend un entier `n` (nombre de participants) et renvoie le nombre de participants ayant un gain strictement positif.
+3. Écrire une fonction `gains` qui prend un entier `n` et renvoie le couple `(total, moyenne)` : somme des gains distribués et gain moyen par participant.
+4. On suppose que les $5$ tirages de l’appel `gains(5)` donnent $7$, $10$, $20$, $3$ et $15$. Que renvoie cet appel ?
+5. Calculer la probabilité qu’un participant gagne un lot. Vers quelle valeur la fréquence `nb_gagnants(n) / n` devrait-elle se stabiliser pour un très grand nombre de participants ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Écrire `tirage`
+
+::: methode
+Tirer un numéro avec `randint(1, 20)`, puis tester les cas avec `if`, `elif`, `else`.
+:::
+
+::: etape Tirer le numéro
+`num = randint(1, 20)` donne un entier de $1$ à $20$.
+:::
+
+::: etape Ordre des tests
+On teste d’abord le cas particulier `num == 20`, puis le cas « multiple de $5$ » avec `num % 5 == 0`, et enfin tous les autres numéros.
+:::
+
+::: resultat
+```python
+from random import randint
+
+def tirage():
+    num = randint(1, 20)
+    if num == 20:
+        return 50
+    elif num % 5 == 0:
+        return 10
+    else:
+        return 0
+```
+:::
+
+::: attention Erreur fréquente
+Si l’on testait `num % 5 == 0` en premier, le numéro $20$ (multiple de $5$) rapporterait $10$ € au lieu de $50$ € : dans une suite `if` / `elif`, seul le **premier** test vrai est exécuté.
+:::
+
+## Question 2 : Écrire `nb_gagnants`
+
+::: methode
+Compteur initialisé à $0$, boucle de `n` tours, test `tirage() > 0`.
+:::
+
+::: etape Compteur et test
+`k = 0` avant la boucle ; à chaque tour, si `tirage() > 0`, on ajoute $1$ à `k` ; après la boucle, `return k`.
+:::
+
+::: resultat
+```python
+def nb_gagnants(n):
+    k = 0
+    for i in range(n):
+        if tirage() > 0:
+            k = k + 1
+    return k
+```
+:::
+
+::: attention Erreur fréquente
+Compter tous les participants : on n’ajoute $1$ au compteur que si `tirage() > 0`.
+:::
+
+## Question 3 : Écrire `gains`
+
+::: methode
+Accumuler les gains dans `total`, puis calculer la moyenne **après** la boucle et renvoyer un couple.
+:::
+
+::: etape Accumuler
+Le total `tot` vaut $0$ avant la boucle ; à chaque tour, `tot = tot + tirage()`.
+:::
+
+::: etape Moyenne et couple
+Après la boucle : `moy = tot / n`, puis `return tot, moy`.
+:::
+
+::: resultat
+```python
+def gains(n):
+    tot = 0
+    for i in range(n):
+        tot = tot + tirage()
+    moy = tot / n
+    return tot, moy
+```
+:::
+
+::: attention Erreur fréquente
+Calculer la moyenne dans la boucle : on divise par `n` une seule fois, **après** la boucle.
+:::
+
+## Question 4 : Exécuter `gains(5)` à la main
+
+::: methode
+Déterminer le gain de chaque tirage, puis faire la somme et la moyenne.
+:::
+
+::: etape Gains de chaque tirage
+| Tirage | Gain (€) |
+|---|---|
+| $7$ | $0$ |
+| $10$ | $10$ |
+| $20$ | $50$ |
+| $3$ | $0$ |
+| $15$ | $10$ |
+:::
+
+::: etape Total
+$$0 + 10 + 50 + 0 + 10 = 70$$
+:::
+
+::: etape Moyenne
+$$\frac{70}{5} = 14$$
+:::
+
+::: resultat
+`gains(5)` renvoie `(70, 14.0)` : $70$ € distribués, soit $14$ € en moyenne par participant.
+:::
+
+::: attention Erreur fréquente
+Oublier que le numéro $20$ rapporte $50$ € : les gains sont $0$, $10$, $50$, $0$ et $10$, soit $70$ €.
+:::
+
+## Question 5 : Probabilité de gagner un lot
+
+::: methode
+Les $20$ numéros sont équiprobables : probabilité = nombre de numéros gagnants divisé par $20$.
+:::
+
+::: etape Numéros gagnants
+Les numéros gagnants sont $5$, $10$, $15$ et $20$ : il y en a $4$.
+:::
+
+::: etape Probabilité
+$$
+\begin{aligned}
+P(\text{gagner}) &= \frac{4}{20} \\
+&= \frac{1}{5} \\
+&= 0{,}2
+\end{aligned}
+$$
+:::
+
+::: etape Fréquence pour un grand nombre de participants
+Quand `n` est très grand, la fréquence des gagnants se rapproche de la probabilité $0{,}2$. La courbe donne `nb_gagnants(n) / n` calculé par la fonction pour $n = 10$, $20$, …, $3\,000$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La probabilité de gagner un lot est $0{,}2$ ; pour `n` très grand, `nb_gagnants(n) / n` est proche de $0{,}2$ (soit $20\,\%$ de gagnants).
+:::
+
+::: attention Erreur fréquente
+Compter $3$ numéros gagnants au lieu de $4$ : $5$, $10$, $15$ **et** $20$ rapportent un lot, d’où $\frac{4}{20} = 0{,}2$.
+:::
+
+::: retenir
+- Dans une suite de tests `if` / `elif`, on place le cas le plus particulier en premier.
+- Un compteur ou une somme s’initialise avant la boucle ; la moyenne se calcule après.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `num = randint(1, 20)` ; renvoie $50$ si `num == 20`, $10$ si `num % 5 == 0`, $0$ sinon (tests dans cet ordre).
+2. Compteur des appels vérifiant `tirage() > 0`.
+3. Boucle qui accumule `tirage()` dans `tot`, puis `return tot, tot / n`.
+4. `gains(5)` renvoie `(70, 14.0)`.
+5. $P(\text{gagner}) = \frac{4}{20} = 0{,}2$ ; la fréquence des gagnants se stabilise autour de $0{,}2$.
+
+===
+
+=== DS - Fonctions et simulation : un jeu de deux dés
+Id: 7210
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans un jeu, on lance deux dés équilibrés à six faces : on gagne la partie si la somme des deux dés vaut au moins $10$. On modélise ce jeu par les fonctions suivantes.
+
+```python
+from random import randint
+
+def lancer():
+    return randint(1, 6)
+
+def partie():
+    s = lancer() + lancer()
+    if s >= 10:
+        return 1
+    return 0
+
+def frequence(n):
+    g = 0
+    for i in range(n):
+        g = g + partie()
+    return g / n
+```
+
+1. Quelles valeurs l’appel `lancer()` peut-il renvoyer ? Et l’appel `partie()` ?
+2. Les deux appels de `lancer()` donnent $4$ puis $6$ : que renvoie `partie()` ? Même question si les dés donnent $5$ puis $3$.
+3. Calculer la probabilité de gagner une partie. On pourra s’aider d’un tableau des $36$ issues.
+4. Que renvoie `frequence(n)` ? De quelle valeur est-elle proche quand `n` est grand ? Deux appels `frequence(1000)` donnent-ils le même résultat ?
+5. Une partie coûte $1$ € et une partie gagnée rapporte $5$ €. Compléter la fonction `bilan` pour qu’elle renvoie le gain total du joueur, positif ou négatif, après `n` parties.
+
+   ```python
+   def bilan(n):
+       b = ...
+       for i in range(n):
+           b = b + ...
+       return b
+   ```
+
+6. Le jeu est-il favorable au joueur ? Donner une estimation de la valeur renvoyée par `bilan(6000)`.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Valeurs possibles
+
+::: methode
+On lit ce que renvoie chaque `return`.
+:::
+
+::: etape Lecture
+`lancer()` renvoie `randint(1, 6)` ; `partie()` contient deux `return`, l’un avec $1$, l’autre avec $0$.
+:::
+
+::: resultat
+`lancer()` renvoie un entier de $1$ à $6$ ; `partie()` renvoie $1$ (partie gagnée) ou $0$ (partie perdue).
+:::
+
+::: attention Erreur fréquente
+Croire que `partie()` renvoie la somme des dés : la somme `s` est une variable locale, la fonction renvoie seulement $1$ ou $0$.
+:::
+
+## Question 2 : Exécuter partie à la main
+
+::: methode
+On calcule `s`, puis on teste `s >= 10`.
+:::
+
+::: etape Avec 4 puis 6
+$s = 4 + 6 = 10$ et $10 \geq 10$ est vrai : la fonction renvoie $1$.
+:::
+
+::: etape Avec 5 puis 3
+$s = 5 + 3 = 8$ et $8 \geq 10$ est faux : la fonction renvoie $0$.
+:::
+
+::: resultat
+Avec $4$ puis $6$, `partie()` renvoie $1$ ; avec $5$ puis $3$, elle renvoie $0$.
+:::
+
+::: attention Erreur fréquente
+Lire `s >= 10` comme « strictement supérieur » : une somme égale à $10$ fait gagner.
+:::
+
+## Question 3 : Probabilité de gagner
+
+::: methode
+Les $36$ issues (premier dé, second dé) sont équiprobables : on compte celles dont la somme vaut au moins $10$.
+:::
+
+::: etape Issues gagnantes
+$(4\,;6)$, $(5\,;5)$, $(6\,;4)$, $(5\,;6)$, $(6\,;5)$ et $(6\,;6)$ : $6$ issues.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La probabilité de gagner une partie est $\frac{6}{36} = \frac{1}{6} \approx 0{,}167$.
+:::
+
+::: attention Erreur fréquente
+Compter les sommes $10$, $11$, $12$ comme $3$ cas sur $11$ : les sommes ne sont pas équiprobables ; on compte les **issues**, au nombre de $36$.
+:::
+
+## Question 4 : La fonction frequence
+
+::: methode
+`g` compte les parties gagnées, car `partie()` vaut $1$ en cas de gain ; on divise par `n` à la fin.
+:::
+
+::: etape Interprétation
+`frequence(n)` renvoie la fréquence des parties gagnées sur `n` parties simulées.
+:::
+
+[IMAGE_2]
+
+::: resultat
+`frequence(n)` est proche de $\frac{1}{6} \approx 0{,}167$ quand `n` est grand ; deux appels `frequence(1000)` donnent en général deux résultats différents, tous deux proches de $0{,}167$.
+:::
+
+::: attention Erreur fréquente
+Croire que la fréquence est exactement égale à $\frac{1}{6}$ : elle varie d’une simulation à l’autre et s’en rapproche seulement quand `n` grandit.
+:::
+
+## Question 5 : Compléter bilan
+
+::: methode
+Le joueur paie $n$ € au total ; chaque partie gagnée rapporte $5$ €, et `partie()` vaut $1$ en cas de gain.
+:::
+
+::: etape Programme
+```python
+def bilan(n):
+    b = -n
+    for i in range(n):
+        b = b + 5 * partie()
+    return b
+```
+:::
+
+::: resultat
+On complète par `b = -n` et `b = b + 5 * partie()`.
+:::
+
+::: attention Erreur fréquente
+Écrire `b = 0` puis `b = b + 5 * partie()` : on oublie de retirer le prix des parties, $1$ € chacune.
+:::
+
+## Question 6 : Le jeu est-il favorable ?
+
+::: methode
+En moyenne, une partie rapporte $5 \times \frac{1}{6}$ € et coûte $1$ €.
+:::
+
+::: etape Gain moyen par partie
+$5 \times \dfrac{1}{6} - 1 = -\dfrac{1}{6} \approx -0{,}17$ €.
+:::
+
+::: etape Estimation
+$6\,000 \times \left(-\dfrac{1}{6}\right) = -1\,000$.
+:::
+
+::: resultat
+Le jeu est défavorable au joueur : il perd en moyenne environ $0{,}17$ € par partie, et `bilan(6000)` renvoie une valeur proche de $-1\,000$.
+:::
+
+::: attention Erreur fréquente
+Comparer seulement $5$ € et $1$ € : on gagne rarement, une fois sur six en moyenne ; il faut tenir compte de la probabilité.
+:::
+
+::: retenir
+- Une fonction de simulation renvoie $1$ ou $0$ ; une boucle additionne ces valeurs pour compter les succès.
+- La fréquence fluctue mais se rapproche de la probabilité, calculée en comptant les issues équiprobables.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `lancer()` : de $1$ à $6$ ; `partie()` : $1$ ou $0$.
+2. $1$, puis $0$.
+3. $\frac{6}{36} = \frac{1}{6}$.
+4. La fréquence de gain, proche de $\frac{1}{6}$ ; résultats différents.
+5. `b = -n` et `b = b + 5 * partie()`.
+6. Défavorable ; environ $-1\,000$.

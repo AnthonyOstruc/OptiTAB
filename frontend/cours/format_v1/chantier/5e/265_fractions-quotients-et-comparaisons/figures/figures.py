@@ -318,8 +318,8 @@ def reserve(corrige):
     if corrige:
         for i in range(5):
             s.append(r"\node[anchor=north,text=otInk,inner sep=1pt] at (%s,-.1) {$30$ L};" % f(w * i + w / 2))
-        s.append(accolade_dessous(0, 2 * w, -.55, r"jour 1\\$60$ L", VERTF, style="accolV"))
-        s.append(accolade_dessous(2 * w, 3 * w, -.55, r"jour 2\\$30$ L", ORF))
+        s.append(accolade_dessous(0, 2 * w, -.55, r"lundi\\$60$ L", VERTF, style="accolV"))
+        s.append(accolade_dessous(2 * w, 3 * w, -.55, r"mardi\\$30$ L", ORF))
         s.append(accolade_dessous(3 * w, 5 * w, -.55, r"reste\\$60$ L", "otNavy"))
     return tikz(s)
 
@@ -343,3 +343,22 @@ def cross(corrige):
 
 FIGURES["cross_enonce"] = cross(False)
 FIGURES["cross_corrige"] = cross(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def bandes_cmp(lignes, note, W=8.0, H=.5, gap=.5):
+    """lignes : (num, den, étiquette, couleur) ; même longueur pour l'unité."""
+    s = []
+    for i, (a, b, et, c) in enumerate(lignes):
+        y = -i * (H + gap)
+        s.append(barre(0, y, W, H, b, [c] * a))
+        s.append(r"\node[anchor=east,inner sep=1pt] at (-.15,%s) {%s};" % (f(y + H / 2), et))
+    yb = -(len(lignes) - 1) * (H + gap)
+    s.append(r"\node[anchor=north west,text=otGreenDark,inner sep=1pt] at (0,%s) {%s};" % (f(yb - .2), note))
+    return tikz(s)
+
+
+FIGURES["cours_comparer"] = bandes_cmp([(3, 5, fr(3, 5), BLEU), (12, 20, r"$=$ " + fr(12, 20), BLEU), (13, 20, fr(13, 20), VERT)],
+                                       r"en vingtièmes : $12 < 13$, donc $\dfrac{3}{5} < \dfrac{13}{20}$")
+FIGURES["ex2794_q5_corrige"] = bandes_cmp([(1, 2, fr(1, 2), BLEU), (3, 4, fr(3, 4), ORANGE)],
+                                          r"ajouter $2$ en haut et en bas change la longueur : $\dfrac{1}{2} \neq \dfrac{3}{4}$", W=6.0)

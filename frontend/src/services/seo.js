@@ -1,4 +1,4 @@
-import { vitrineFaq } from '@/config/vitrineContent.js'
+import { vitrineFaq, vitrineMatieres, vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout, chiffresMatiere } from '@/config/vitrineContent.js'
 import { FREE_RESOURCES_FAQ_BY_ROUTE } from '@/config/freeResourcesAuthority'
 import { getManualSeoOverrideByPath } from '@/config/manualSeoOverrides'
 import { FAQ as BIO_LANDING_FAQ } from '@/config/bioLandingContent'
@@ -530,7 +530,8 @@ export function setPageSeo({
           '@id': organizationId,
           name: DEFAULT_SITE_NAME,
           url: `${siteUrl}/`,
-          description: 'Cours de maths en ligne, fiches de révision et exercices corrigés du CP à la Terminale, et cours particuliers.',
+          description: vitrineSeoAccueil.organisation,
+          knowsAbout: vitrineMatieres.map((matiere) => matiere.nom),
           sameAs: ORGANISATION_RESEAUX,
           email: 'contact@optitab.net',
           telephone: '+33764040251',
@@ -579,16 +580,55 @@ export function setPageSeo({
   }
 }
 
+// Une fiche Course par matière de l'accueil (liste « tout sur une page » de Google).
+function buildMatieresJsonLd() {
+  const siteUrl = getSiteBaseUrl()
+  return {
+    '@type': 'ItemList',
+    '@id': `${siteUrl}/#matieres`,
+    name: 'Matières proposées sur OptiTAB',
+    itemListElement: vitrineMatieres.map((matiere, index) => {
+      const chiffres = chiffresMatiere(matiere)
+      const classes = matiere.cycles.flatMap((cycle) => cycle.classes.map((classe) => classe.libelle))
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Course',
+          '@id': `${siteUrl}/#${matiere.cle}`,
+          url: `${siteUrl}/#${matiere.cle}`,
+          name: `${matiere.nom} ${matiere.portee}`,
+          description: `Cours de ${matiere.nomCourt} en ligne ${matiere.portee} : ${chiffres.chapitres} chapitres, chacun avec un cours, une fiche de synthèse et des exercices corrigés pas à pas (${chiffres.exercices} exercices), conformes au programme officiel.`,
+          inLanguage: 'fr-FR',
+          educationalLevel: classes.join(', '),
+          about: matiere.nom,
+          provider: {
+            '@type': 'EducationalOrganization',
+            '@id': `${siteUrl}/#organization`,
+            name: DEFAULT_SITE_NAME,
+            sameAs: `${siteUrl}/`
+          },
+          hasCourseInstance: {
+            '@type': 'CourseInstance',
+            courseMode: 'online',
+            inLanguage: 'fr-FR'
+          }
+        }
+      }
+    })
+  }
+}
+
 const ROUTE_SEO = {
   Home: {
-    title: 'Cours de maths en ligne et exercices corrigés | OptiTAB',
-    description:
-      'Cours de maths clairs, fiches de synthèse et plus de 3 300 exercices corrigés pas à pas, du CE2 à la Terminale. Essai gratuit, sans carte bancaire.',
+    title: vitrineSeoAccueil.titre,
+    description: vitrineSeoAccueil.description,
     canonicalPath: '/',
-    // Les données structurées reprennent exactement la FAQ affichée sur l'accueil.
+    // Données structurées : la FAQ affichée sur l'accueil, et une fiche « cours »
+    // par matière, qui renvoie à sa carte sur la page (#maths, #physique-chimie…).
     jsonLdGraph: (() => {
       const faqGraph = buildFaqJsonLd(vitrineFaq)
-      return faqGraph ? [faqGraph] : undefined
+      return [faqGraph, buildMatieresJsonLd()].filter(Boolean)
     })()
   },
   CoursParticuliers: {
@@ -654,9 +694,8 @@ const ROUTE_SEO = {
     ogType: 'article'
   },
   About: {
-    title: 'À propos d’OptiTAB : notre histoire et notre méthode',
-    description:
-      'OptiTAB est né de plus de 15 ans de cours particuliers : des cours clairs, des fiches de synthèse et des exercices corrigés pas à pas, du CE2 à la Terminale.',
+    title: vitrineSeoAbout.titre,
+    description: vitrineSeoAbout.description,
     canonicalPath: '/about'
   },
   Contact: {
@@ -666,9 +705,8 @@ const ROUTE_SEO = {
     canonicalPath: '/contact'
   },
   TarifsPage: {
-    title: 'Tarifs : abonnement maths en ligne sans engagement | OptiTAB',
-    description:
-      'Pass 24 h, abonnement à la semaine ou au mois : accède aux cours, fiches et exercices corrigés de ta classe dès 3,99 €. Sans engagement, annulable à tout moment.',
+    title: vitrineSeoTarifs.titre,
+    description: vitrineSeoTarifs.description,
     canonicalPath: '/tarifs'
   },
   GoogleAdsLanding: {

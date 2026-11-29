@@ -44,3 +44,9 @@ Programme de 4e (cycle 4) : inégalité triangulaire et construction possible ; 
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur.
+
+## Reprise des schémas — 17/11 13 h 35
+Vérifié question par question : figure dans chaque partie du cours et dans chaque exercice (constructions, cas d'égalité, semblables) ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 09 h 09
+21 exercices, 118 contrôles justes ; mesures recalculées par trigonométrie (41°, 3,9 cm, 5,3 cm, 3,6 cm, 6,9 et 2,3 cm) : toutes justes. 3151 Q2 : méthode et étape ajoutées. 2 erreurs fréquentes déplacées sous leur question (3154 → Q3, 3166 → Q2). Schémas : 3160, l'arbre A était dessiné dans l'eau → placé sur l'autre rive ; 3155, médiatrice (d2) prolongée jusqu'au croisement d'arcs qui la construit.

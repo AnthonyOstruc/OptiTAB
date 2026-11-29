@@ -2,7 +2,7 @@ Titre: Notion de liste
 
 <!-- optitab:1 -->
 ::: objectifs
-Générer une liste en extension, par ajouts successifs avec `append` et en compréhension ; lire et modifier ses éléments grâce à leurs indices ; parcourir une liste par ses éléments ou par ses indices ; utiliser des listes en mathématiques : termes d’une suite, valeurs d’une fonction, résultats d’une simulation, coefficients directeurs de sécantes.
+Générer une liste en extension, par ajouts successifs avec `append` et en compréhension ; lire, modifier et supprimer ses éléments grâce à leurs indices ; parcourir une liste par ses éléments ou par ses indices ; utiliser des listes en mathématiques : termes d’une suite, valeurs d’une fonction, résultats d’une simulation, coefficients directeurs de sécantes.
 :::
 
 ::: prerequis
@@ -83,7 +83,39 @@ print(notes)
 [12, 15, 11, 14, 12]
 ```
 
-### 3. Indices et rangs d’une suite
+### 3. Supprimer un élément
+
+::: propriete Trois façons de supprimer
+- `L.remove(v)` supprime la **première** occurrence de la valeur `v` (erreur `ValueError` si `v` n’est pas dans la liste).
+- `L.pop(i)` supprime l’élément d’indice `i` et le renvoie ; `L.pop()` supprime le dernier élément.
+- `del L[i]` supprime l’élément d’indice `i`.
+
+Dans les trois cas, la liste perd un élément : les éléments qui suivaient **reculent d’un rang**.
+:::
+
+```python
+L = [4, 7, 1, 7, 9]
+L.remove(7)
+print(L)
+x = L.pop(0)
+print(x, L)
+del L[-1]
+print(L)
+```
+
+```console
+[4, 1, 7, 9]
+4 [1, 7, 9]
+[1, 7]
+```
+
+Seul le premier $7$ a été supprimé par `remove` ; `pop(0)` a renvoyé $4$, l’ancien premier élément.
+
+::: attention Supprimer pendant un parcours
+Supprimer des éléments d’une liste pendant qu’on la parcourt avec `for x in L` décale les éléments suivants : certains sont sautés. Pour retirer toutes les valeurs `v`, on recommence tant qu’il en reste (`while v in L:` puis `L.remove(v)`) ou l’on construit une nouvelle liste avec un filtre, `[x for x in L if x != v]`.
+:::
+
+### 4. Indices et rangs d’une suite
 
 ::: methode Faire correspondre indice et rang
 Si la liste `u` contient les termes $u_0$, $u_1$, $u_2$, … d’une suite, dans cet ordre, alors l’élément `u[n]` est le terme $u_n$ : **l’indice est le rang**.
@@ -201,6 +233,8 @@ print(s, s / len(notes))
 La moyenne vaut $\dfrac{60}{5} = 12$. Python écrit le résultat d’une division `/` avec un point décimal : `12.0`. Les fonctions `sum(L)`, `max(L)` et `min(L)` donnent directement la somme, le plus grand et le plus petit élément.
 :::
 
+[IMAGE_6]
+
 ::: methode Compter, calculer une fréquence
 Un **compteur** `c`, initialisé à $0$, augmente de $1$ pour chaque élément qui vérifie la condition.
 
@@ -238,6 +272,28 @@ print(imax, notes[imax])
 
 La meilleure note, $15$, est la deuxième : son indice est $1$.
 :::
+
+### Un exemple : la fréquence des lettres d’un texte
+
+`list(texte)` est la liste des caractères d’une chaîne, espaces compris. On supprime les espaces, puis on compte une lettre avec un compteur.
+
+```python
+texte = "le chat et le chien"
+L = list(texte)
+while " " in L:
+    L.remove(" ")
+nb = 0
+for x in L:
+    if x == "e":
+        nb = nb + 1
+print(len(L), nb, nb / len(L))
+```
+
+```console
+15 4 0.26666666666666666
+```
+
+La lettre e représente $\frac{4}{15} \approx 27\,\%$ des $15$ lettres. En répétant ce comptage pour chaque lettre, on obtient la **loi** de la lettre tirée au hasard dans le texte (chapitre « Variables aléatoires »). Les fréquences dépendent de la langue : le e est la lettre la plus fréquente en français comme en anglais, mais le h (environ $6\,\%$ des lettres en anglais, moins de $1\,\%$ en français) et le w sont bien plus fréquents en anglais. C’est ainsi qu’un programme peut reconnaître la langue d’un texte.
 
 ## V. Les listes en mathématiques
 
@@ -373,11 +429,43 @@ qui tend vers $2$ quand $h$ tend vers $0$ : le nombre dérivé de $f$ en $1$ est
 3. Se tromper sur le nombre de termes : partir de `[u0]` puis faire `range(n)` tours donne $n + 1$ termes, de $u_0$ à $u_n$.
 4. Confondre l’indice `i` et la valeur `L[i]` dans un parcours par indices.
 5. Oublier de diviser par le nombre d’éléments pour une moyenne ou une fréquence.
+6. Supprimer des éléments pendant un parcours `for` de la même liste : les éléments suivants reculent et certains sont sautés.
+:::
+
+## VII. Lire un programme qui manipule une liste
+
+::: methode Suivre une liste tour par tour
+1. Écrire la liste de départ.
+2. Suivre, tour par tour, les indices et les valeurs dans un tableau de suivi.
+3. Contrôler la longueur finale : $n$ ajouts à une liste de longueur $p$ donnent une liste de longueur $p + n$.
+:::
+
+::: exemple Un tableau de suivi
+On exécute le programme suivant.
+
+```python
+L = [2]
+for k in range(3):
+    L.append(L[-1] * 3)
+```
+
+La liste devient successivement `[2, 6]`, `[2, 6, 18]` et `[2, 6, 18, 54]` : elle contient $1 + 3 = 4$ éléments, et `L[-1]` vaut $54$.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Le premier élément de `L` est `L[1]` » : **faux** ; c’est `L[0]`.
+- « `len(L)` est le dernier indice de `L` » : **faux** ; le dernier indice est `len(L) - 1`.
+- « `L.append(x)` ajoute `x` au début de la liste » : **faux** ; il l’ajoute à la fin.
+- « `[k ** 2 for k in range(3)]` vaut `[0, 1, 4]` » : **vrai**.
+- « `L[len(L)]` est le dernier élément de `L` » : **faux** ; cet indice n’existe pas et provoque une erreur `IndexError` ; le dernier élément est `L[len(L) - 1]`, c’est-à-dire `L[-1]`.
+- « Dans `for x in L`, la variable `x` prend les indices de `L` » : **faux** ; elle prend les valeurs ; pour les indices, on écrit `for i in range(len(L))`.
+- « `L.remove(3)` supprime l’élément d’indice $3$ » : **faux** ; il supprime la première valeur égale à $3$ ; pour l’indice $3$, on écrit `del L[3]` ou `L.pop(3)`.
 :::
 
 ::: retenir
 - Une liste s’écrit entre crochets ; `len(L)` donne son nombre d’éléments.
 - Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; `L[i] = v` remplace un élément.
+- Supprimer : `L.remove(v)` (première occurrence de la valeur `v`), `L.pop(i)` ou `del L[i]` (élément d’indice `i`) ; les éléments suivants reculent d’un rang.
 - Trois façons de générer une liste : en extension, par ajouts successifs (`append` dans une boucle), en compréhension (`[… for k in range(n)]`, avec un filtre `if` éventuel).
 - Deux parcours : par les éléments (`for x in L:`) ou par les indices (`for i in range(len(L)):`).
 - En mathématiques : termes d’une suite, tableau de valeurs, résultats d’une simulation, coefficients directeurs de sécantes.

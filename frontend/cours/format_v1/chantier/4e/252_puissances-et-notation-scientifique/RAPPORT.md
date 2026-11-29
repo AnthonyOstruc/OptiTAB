@@ -39,3 +39,9 @@
 
 - Programme : $a^{-n}$ pour une base quelconque est défini (demande de la consigne) ; les règles $a^m \times a^n$ ne sont exigées que pour les puissances de 10 (base quelconque en remarque de découverte et dans les exercices de découverte uniquement).
 - 2528 (pliage) garde les puissances de 2 comme découverte de la notion de puissance.
+
+## Reprise des schémas — 17/11 12 h 57
+3 schémas : au cours, l'échelle 2³ → 2⁻³ (÷ 2 à chaque pas) pour l'exposant négatif, la virgule qui saute de 4 rangs (45 000 et 0,000 72) ; corrigé 2540 Q3 (3,5 × 10⁻² = 0,035). Exercices de calcul pur : pas de schéma utile
+
+## Passe finale — 18/11 08 h 44
+21 exercices, calculs refaits (sympy) + 272 contrôles, aucun résultat faux ; 3 égalités fausses de la fiche (« 2³ = 6 », « 10³ × 10⁴ = 10¹² », « 10⁵/10⁻² = 10³ ») et 3 des erreurs fréquentes (2527, 2535, 2545) réécrites en mots ; valeur harmonisée (2542 : 5 580) ; 1 erreur fréquente ajoutée (2528) ; schémas vérifiés (échelles logarithmiques, satellite), aucun à refaire

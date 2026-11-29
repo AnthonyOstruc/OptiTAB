@@ -1,0 +1,240 @@
+{
+ "notion": 449,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\449_modele-du-gaz-parfait",
+ "date": "2026-11-11T22:43:30",
+ "cours": [
+  {
+   "id": 450,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nRelier qualitativement la masse volumique, la température et la pression d’un gaz aux propriétés des molécules qui le composent ; exploiter l’équation d’état du gaz parfait pour décrire le comportement d’un gaz ; identifier quelques limites du modèle du gaz parfait.\n:::\n\n::: prerequis\n- Quantité de matière, masse molaire, volume molaire (classe de seconde).\n- Pression, loi de Mariotte, force pressante (classe de première).\n:::\n\nUn pneu se regonfle tout seul au soleil, une bouteille de plongée de $12\\ \\mathrm{L}$ contient de quoi respirer une heure, un aérosol peut exploser s’il chauffe. Pour comprendre ces comportements, on décrit un gaz à deux échelles : l’échelle **macroscopique** (pression, volume, température que l’on mesure) et l’échelle **microscopique** (molécules en mouvement). Le modèle du gaz parfait relie les deux par une équation très simple.\n\n## I. Un gaz vu à l’échelle microscopique\n\n::: propriete Un gaz est formé de molécules en mouvement\nLes molécules d’un gaz sont très éloignées les unes des autres et se déplacent en tous sens, à grande vitesse (environ $500\\ \\mathrm{m\\cdot s^{-1}}$ dans l’air à $20\\ ^\\circ\\mathrm{C}$) : c’est l’**agitation thermique**. Elles se heurtent entre elles et heurtent les parois du récipient.\n:::\n\n[IMAGE_1]\n\n::: propriete Interpréter les grandeurs macroscopiques\n- **Masse volumique** $\\rho$ : elle est d’autant plus grande que les molécules sont nombreuses dans un volume donné et qu’elles sont lourdes.\n- **Pression** $p$ : elle résulte des chocs des molécules sur les parois ; elle augmente si les chocs sont plus nombreux ou plus violents.\n- **Température** : elle mesure l’agitation thermique ; plus la température est élevée, plus les molécules vont vite en moyenne.\n:::\n\n::: definition Température thermodynamique\nLa **température thermodynamique** $T$, en kelvins (K), est liée à la température Celsius $\\theta$ par\n$$T = \\theta + 273{,}15$$\nAu **zéro absolu** ($T = 0\\ \\mathrm{K}$, soit $-273{,}15\\ ^\\circ\\mathrm{C}$), l’agitation thermique cesserait : aucune température ne peut être plus basse.\n:::\n\n## II. Le modèle du gaz parfait\n\n::: definition Gaz parfait\nDans le modèle du **gaz parfait**, les molécules sont considérées comme des points sans volume, qui n’exercent aucune action les unes sur les autres en dehors des chocs. Ce modèle décrit bien les gaz réels **sous faible pression** (molécules éloignées).\n:::\n\n::: theoreme Équation d’état du gaz parfait\nPour $n$ moles de gaz parfait occupant un volume $V$ à la température $T$ et à la pression $p$ :\n$$p\\,V = n\\,R\\,T$$\navec $p$ en pascals (Pa), $V$ en $\\mathrm{m^3}$, $n$ en mol, $T$ en kelvins et $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ (constante des gaz parfaits).\n:::\n\n::: propriete Conséquences\n- À $n$ et $T$ fixés : $p\\,V$ est constant (loi de Mariotte).\n- À $n$ et $V$ fixés : $p$ est proportionnelle à $T$ ; à $n$ et $p$ fixés : $V$ est proportionnel à $T$.\n- Le volume molaire $V_{\\mathrm{m}} = \\dfrac{V}{n} = \\dfrac{R\\,T}{p}$ est le même pour tous les gaz parfaits : environ $24{,}1\\ \\mathrm{L\\cdot mol^{-1}}$ à $20\\ ^\\circ\\mathrm{C}$ sous $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n- La masse volumique vaut $\\rho = \\dfrac{m}{V} = \\dfrac{p\\,M}{R\\,T}$.\n:::\n\n[IMAGE_2]\n\n::: exemple Le pneu au soleil\nUn pneu (volume constant) contient de l’air à $3{,}2 \\times 10^{5}\\ \\mathrm{Pa}$ à $15\\ ^\\circ\\mathrm{C}$. Après un long trajet, l’air est à $45\\ ^\\circ\\mathrm{C}$ :\n$$p_2 = p_1 \\times \\frac{T_2}{T_1} = 3{,}2 \\times 10^{5} \\times \\frac{318}{288}$$\nsoit $p_2 \\approx 3{,}5 \\times 10^{5}\\ \\mathrm{Pa}$. On mesure la pression des pneus à froid.\n:::\n\n::: attention\nLa température doit **toujours** être en kelvins dans $pV = nRT$ : avec des degrés Celsius, doubler $\\theta$ ne double pas $p$.\n:::\n\n## III. Limites du modèle\n\n::: propriete Quand le modèle ne s’applique plus\n- À **haute pression**, les molécules sont proches : leur volume propre et leurs interactions ne sont plus négligeables.\n- À **basse température**, près de la liquéfaction, les interactions entre molécules deviennent importantes ; un liquide n’est jamais un gaz parfait.\n- On mesure l’écart au modèle avec $Z = \\dfrac{p\\,V}{n\\,R\\,T}$, égal à $1$ pour un gaz parfait.\n:::\n\n### Tester le modèle avec Python\n\nPour une mole de diazote à $0\\ ^\\circ\\mathrm{C}$, on dispose du volume molaire mesuré $V_{\\mathrm{m}}$ (en $\\mathrm{m^3\\cdot mol^{-1}}$) sous différentes pressions (en bar, $1\\ \\mathrm{bar} = 10^{5}\\ \\mathrm{Pa}$). Le programme calcule $Z$.\n\n```python\nR, T = 8.314, 273.15\nP = [1, 50, 100, 200, 400]\nVm = [2.271e-2, 4.47e-4, 2.236e-4,\n      1.177e-4, 7.13e-5]\nfor p, v in zip(P, Vm):\n    Z = p * 1e5 * v / (R * T)\n    print(p, round(Z, 2))\n```\n\n```console\n1 1.0\n50 0.98\n100 0.98\n200 1.04\n400 1.26\n```\n\nJusqu’à une centaine de bars, $Z$ reste proche de $1$ (écart d’environ $2\\ \\%$) : le modèle est satisfaisant. À $400\\ \\mathrm{bar}$, l’écart dépasse $25\\ \\%$ : le diazote n’est plus un gaz parfait.\n\n::: retenir\n- Pression : chocs des molécules sur les parois ; température : agitation thermique ; $T(\\mathrm{K}) = \\theta(^\\circ\\mathrm{C}) + 273{,}15$.\n- Gaz parfait : molécules ponctuelles, sans interaction ; valable à faible pression.\n- $p\\,V = n\\,R\\,T$, avec $p$ en Pa, $V$ en $\\mathrm{m^3}$, $T$ en K, $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n- Limites : hautes pressions, basses températures ; $Z = \\dfrac{pV}{nRT}$ s’écarte de $1$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 388,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : interprétation microscopique de la pression, de la température et de la masse volumique, équation d’état du gaz parfait, limites du modèle. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Deux échelles\n\n[IMAGE_1]\n\n1. Molécules éloignées, en agitation thermique permanente.\n2. Pression : chocs sur les parois. Température : agitation. Masse volumique : nombre et masse des molécules par unité de volume.\n3. $T(\\mathrm{K}) = \\theta(^\\circ\\mathrm{C}) + 273{,}15$ ; zéro absolu : $0\\ \\mathrm{K}$.\n\n## II. Équation d’état\n\n::: formule\n$$p\\,V = n\\,R\\,T$$\n:::\n\n- $p$ en Pa, $V$ en $\\mathrm{m^3}$, $n$ en mol, $T$ en K ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n- $n$, $T$ fixés : $pV$ constant ; $n$, $V$ fixés : $p \\propto T$ ; $n$, $p$ fixés : $V \\propto T$.\n- $V_{\\mathrm{m}} = \\dfrac{RT}{p} \\approx 24{,}1\\ \\mathrm{L\\cdot mol^{-1}}$ à $20\\ ^\\circ\\mathrm{C}$, $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n- $\\rho = \\dfrac{pM}{RT}$.\n\n## III. Limites\n\n- Modèle valable à faible pression, loin de la liquéfaction.\n- Écart mesuré par $Z = \\dfrac{pV}{nRT}$ (égal à $1$ pour un gaz parfait).\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Laisser la température en degrés Celsius.\n2. Laisser le volume en litres : $1\\ \\mathrm{L} = 10^{-3}\\ \\mathrm{m^3}$.\n3. Utiliser une pression en bar ou en hPa sans la convertir en pascals.\n4. Appliquer $pV = nRT$ à un liquide ou à un gaz sous très forte pression.\n5. Oublier que la quantité de matière change si du gaz entre ou sort.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6017,
+   "question": "<!-- optitab:1 -->\nOn bouche l’embout d’une seringue contenant de l’air, puis on réalise plusieurs expériences. Pour chacune, interpréter à l’échelle des molécules ce que l’on observe.\n\n[IMAGE_1]\n\n1. On enfonce le piston : la pression de l’air augmente.\n2. Seringue bloquée, on la chauffe dans la main : la pression augmente.\n3. On met la seringue bloquée au congélateur : la pression diminue.\n4. On compare l’air de la seringue à celui d’une pièce, à la même température : l’air de la seringue comprimée a une masse volumique plus grande.",
+   "etapes": "<!-- optitab:1 -->\n## Méthode\n\n::: methode\nLa pression vient des chocs des molécules sur les parois : elle augmente si les chocs sont plus fréquents ou plus violents. La température mesure l’agitation des molécules.\n:::\n\n## Les quatre situations\n\n::: resultat\n1. Même nombre de molécules dans un volume plus petit : elles heurtent les parois plus souvent, la pression augmente.\n2. La température augmente : les molécules vont plus vite, leurs chocs sont plus fréquents et plus violents.\n3. La température baisse : les molécules ralentissent, les chocs sont moins violents et moins fréquents.\n4. Le même nombre de molécules occupe un volume plus petit : il y a plus de molécules, donc plus de masse, par unité de volume.\n:::\n\n::: retenir\nLes trois grandeurs macroscopiques que l’on mesure ont toutes une origine microscopique : nombre de molécules par volume, vitesse et fréquence des chocs.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Chocs plus fréquents.\n2. Molécules plus rapides.\n3. Molécules plus lentes.\n4. Plus de molécules par unité de volume.",
+   "titre": "Découverte - Ce que voient les molécules",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn bouche l’embout d’une seringue contenant de l’air, puis on réalise plusieurs expériences. Pour chacune, interpréter à l’échelle des molécules ce que l’on observe.\n\n[IMAGE_1]\n\n1. On enfonce le piston : la pression de l’air augmente.\n2. Seringue bloquée, on la chauffe dans la main : la pression augmente.\n3. On met la seringue bloquée au congélateur : la pression diminue.\n4. On compare l’air de la seringue à celui d’une pièce, à la même température : l’air de la seringue comprimée a une masse volumique plus grande."
+  },
+  {
+   "id": 6018,
+   "question": "<!-- optitab:1 -->\nUne bouteille rigide de $10\\ \\mathrm{L}$ contient de l’air sous une pression de $2{,}0 \\times 10^{5}\\ \\mathrm{Pa}$, à $20\\ ^\\circ\\mathrm{C}$. On assimile l’air à un gaz parfait ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Convertir le volume en $\\mathrm{m^3}$ et la température en kelvins.\n2. Calculer la quantité de matière d’air dans la bouteille.\n3. On chauffe la bouteille jusqu’à $60\\ ^\\circ\\mathrm{C}$. Calculer la nouvelle pression.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Conversions\n\n::: resultat\n$V = 10 \\times 10^{-3} = 1{,}0 \\times 10^{-2}\\ \\mathrm{m^3}$ et $T = 20 + 273{,}15 = 293{,}15\\ \\mathrm{K}$.\n:::\n\n## Question 2 : Quantité de matière\n\n::: resultat\n$p\\,V = 2{,}0 \\times 10^{5} \\times 1{,}0 \\times 10^{-2} = 2{,}0 \\times 10^{3}$ (en joules).\n$$\n\\begin{aligned}\nn &= \\frac{p\\,V}{R\\,T} \\\\\n&= \\frac{2{,}0 \\times 10^{3}}{8{,}314 \\times 293{,}15}\n\\end{aligned}\n$$\nsoit $n \\approx 0{,}82\\ \\mathrm{mol}$.\n:::\n\n## Question 3 : Chauffage\n\n::: resultat\n$n$ et $V$ ne changent pas : $p$ est proportionnelle à $T$.\n$$p_2 = p_1\\,\\frac{T_2}{T_1} = 2{,}0 \\times 10^{5} \\times \\frac{333{,}15}{293{,}15}$$\nsoit $p_2 \\approx 2{,}3 \\times 10^{5}\\ \\mathrm{Pa}$.\n:::\n\n::: attention\nLe rapport des températures se calcule en kelvins : $\\dfrac{60}{20} = 3$ n’a aucun sens physique ici.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $V = 1{,}0 \\times 10^{-2}\\ \\mathrm{m^3}$ ; $T = 293{,}15\\ \\mathrm{K}$.\n2. $n \\approx 0{,}82\\ \\mathrm{mol}$.\n3. $p_2 \\approx 2{,}3 \\times 10^{5}\\ \\mathrm{Pa}$.",
+   "titre": "Découverte - Combien de moles dans une bouteille ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne bouteille rigide de $10\\ \\mathrm{L}$ contient de l’air sous une pression de $2{,}0 \\times 10^{5}\\ \\mathrm{Pa}$, à $20\\ ^\\circ\\mathrm{C}$. On assimile l’air à un gaz parfait ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Convertir le volume en $\\mathrm{m^3}$ et la température en kelvins.\n2. Calculer la quantité de matière d’air dans la bouteille.\n3. On chauffe la bouteille jusqu’à $60\\ ^\\circ\\mathrm{C}$. Calculer la nouvelle pression."
+  },
+  {
+   "id": 6019,
+   "question": "<!-- optitab:1 -->\n$R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ ; $p = 1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n\n1. Établir l’expression du volume molaire $V_{\\mathrm{m}}$ d’un gaz parfait.\n2. Calculer $V_{\\mathrm{m}}$ à $0\\ ^\\circ\\mathrm{C}$ puis à $20\\ ^\\circ\\mathrm{C}$, en $\\mathrm{L\\cdot mol^{-1}}$.\n3. Le volume molaire dépend-il de la nature du gaz ? Justifier.\n4. Quel volume occupent $4{,}0\\ \\mathrm{g}$ de dihélium ($M = 4{,}0\\ \\mathrm{g\\cdot mol^{-1}}$) à $20\\ ^\\circ\\mathrm{C}$ sous cette pression ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$p\\,V = n\\,R\\,T$ donne $V_{\\mathrm{m}} = \\dfrac{V}{n} = \\dfrac{R\\,T}{p}$.\n:::\n\n## Question 2 : Valeurs\n\n::: resultat\n- À $0\\ ^\\circ\\mathrm{C}$ : \n$$\n\\begin{aligned}\nV_{\\mathrm{m}} &= \\frac{8{,}314 \\times 273{,}15}{1{,}013 \\times 10^{5}} \\\\\n&\\approx 2{,}24 \\times 10^{-2}\\ \\mathrm{m^3\\cdot mol^{-1}}\n\\end{aligned}\n$$\nSoit $22{,}4\\ \\mathrm{L\\cdot mol^{-1}}$.\n- À $20\\ ^\\circ\\mathrm{C}$ : $V_{\\mathrm{m}} \\approx 24{,}1\\ \\mathrm{L\\cdot mol^{-1}}$.\n:::\n\n## Question 3 : Nature du gaz\n\n::: resultat\nNon : $V_{\\mathrm{m}} = \\dfrac{RT}{p}$ ne fait intervenir ni la masse ni la taille des molécules. Dans le modèle du gaz parfait, une mole de n’importe quel gaz occupe le même volume, à la même température et à la même pression.\n:::\n\n## Question 4 : Dihélium\n\n::: resultat\n$n = \\dfrac{4{,}0}{4{,}0} = 1{,}0\\ \\mathrm{mol}$, donc $V \\approx 24\\ \\mathrm{L}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $V_{\\mathrm{m}} = \\dfrac{RT}{p}$.\n2. $22{,}4\\ \\mathrm{L\\cdot mol^{-1}}$ à $0\\ ^\\circ\\mathrm{C}$ ; $24{,}1\\ \\mathrm{L\\cdot mol^{-1}}$ à $20\\ ^\\circ\\mathrm{C}$.\n3. Non.\n4. Environ $24\\ \\mathrm{L}$.",
+   "titre": "Découverte - Le volume molaire",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n$R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ ; $p = 1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n\n1. Établir l’expression du volume molaire $V_{\\mathrm{m}}$ d’un gaz parfait.\n2. Calculer $V_{\\mathrm{m}}$ à $0\\ ^\\circ\\mathrm{C}$ puis à $20\\ ^\\circ\\mathrm{C}$, en $\\mathrm{L\\cdot mol^{-1}}$.\n3. Le volume molaire dépend-il de la nature du gaz ? Justifier.\n4. Quel volume occupent $4{,}0\\ \\mathrm{g}$ de dihélium ($M = 4{,}0\\ \\mathrm{g\\cdot mol^{-1}}$) à $20\\ ^\\circ\\mathrm{C}$ sous cette pression ?"
+  },
+  {
+   "id": 6023,
+   "question": "<!-- optitab:1 -->\nUne bouteille de plongée de $12\\ \\mathrm{L}$ contient de l’air comprimé à $200\\ \\mathrm{bar}$ ($1\\ \\mathrm{bar} = 10^{5}\\ \\mathrm{Pa}$), à $20\\ ^\\circ\\mathrm{C}$. On assimile l’air à un gaz parfait ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Calculer la quantité d’air dans la bouteille.\n2. Quel volume occuperait cet air sous $1\\ \\mathrm{bar}$, à la même température ?\n3. Un plongeur consomme $20\\ \\mathrm{L}$ d’air par minute, mesurés à la pression qui l’entoure. À $30\\ \\mathrm{m}$ de profondeur, la pression vaut $4\\ \\mathrm{bar}$. Quel volume d’air, mesuré sous $1\\ \\mathrm{bar}$, consomme-t-il par minute ?\n4. En déduire la durée de plongée possible à cette profondeur (sans garder de réserve).",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Quantité d’air\n\n::: resultat\n$p\\,V = 2{,}0 \\times 10^{7} \\times 1{,}2 \\times 10^{-2} = 2{,}4 \\times 10^{5}$ (en joules).\n$$\n\\begin{aligned}\nn &= \\frac{p\\,V}{R\\,T} \\\\\n&= \\frac{2{,}4 \\times 10^{5}}{8{,}314 \\times 293{,}15}\n\\end{aligned}\n$$\nsoit $n \\approx 98\\ \\mathrm{mol}$.\n:::\n\n## Question 2 : Volume sous 1 bar\n\n::: resultat\nÀ $n$ et $T$ constants, $pV$ est constant : $V = 12 \\times \\dfrac{200}{1} = 2\\,400\\ \\mathrm{L}$, soit $2{,}4\\ \\mathrm{m^3}$.\n:::\n\n## Question 3 : Consommation en profondeur\n\n::: resultat\n$20\\ \\mathrm{L}$ à $4\\ \\mathrm{bar}$ correspondent à $20 \\times 4 = 80\\ \\mathrm{L}$ sous $1\\ \\mathrm{bar}$ (loi de Mariotte).\n:::\n\n## Question 4 : Durée\n\n::: resultat\n$\\dfrac{2\\,400}{80} = 30\\ \\mathrm{min}$. En profondeur, chaque inspiration utilise plus de molécules d’air : la bouteille se vide plus vite qu’en surface.\n:::\n\n::: remarque\nÀ $200\\ \\mathrm{bar}$, l’air s’écarte déjà un peu du gaz parfait : les calculs donnent un bon ordre de grandeur, pas une valeur exacte.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $n \\approx 98\\ \\mathrm{mol}$.\n2. $2\\,400\\ \\mathrm{L}$.\n3. $80\\ \\mathrm{L}$ par minute.\n4. $30\\ \\mathrm{min}$.",
+   "titre": "Entraînement - La bouteille de plongée",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne bouteille de plongée de $12\\ \\mathrm{L}$ contient de l’air comprimé à $200\\ \\mathrm{bar}$ ($1\\ \\mathrm{bar} = 10^{5}\\ \\mathrm{Pa}$), à $20\\ ^\\circ\\mathrm{C}$. On assimile l’air à un gaz parfait ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Calculer la quantité d’air dans la bouteille.\n2. Quel volume occuperait cet air sous $1\\ \\mathrm{bar}$, à la même température ?\n3. Un plongeur consomme $20\\ \\mathrm{L}$ d’air par minute, mesurés à la pression qui l’entoure. À $30\\ \\mathrm{m}$ de profondeur, la pression vaut $4\\ \\mathrm{bar}$. Quel volume d’air, mesuré sous $1\\ \\mathrm{bar}$, consomme-t-il par minute ?\n4. En déduire la durée de plongée possible à cette profondeur (sans garder de réserve)."
+  },
+  {
+   "id": 6021,
+   "question": "<!-- optitab:1 -->\nL’air est assimilé à un gaz parfait de masse molaire $M = 29\\ \\mathrm{g\\cdot mol^{-1}}$ ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Montrer que la masse volumique d’un gaz parfait s’écrit $\\rho = \\dfrac{p\\,M}{R\\,T}$.\n2. Calculer $\\rho$ au niveau de la mer, à $20\\ ^\\circ\\mathrm{C}$ sous $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n3. Au sommet du mont Blanc, $p = 0{,}70 \\times 10^{5}\\ \\mathrm{Pa}$ et $\\theta = -5\\ ^\\circ\\mathrm{C}$. Calculer $\\rho$.\n4. Pourquoi les alpinistes s’essoufflent-ils plus vite en altitude ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$\\rho = \\dfrac{m}{V} = \\dfrac{n\\,M}{V}$, et $\\dfrac{n}{V} = \\dfrac{p}{R\\,T}$ d’après l’équation d’état, d’où $\\rho = \\dfrac{p\\,M}{R\\,T}$.\n:::\n\n## Question 2 : Au niveau de la mer\n\n::: resultat\n$p\\,M = 1{,}013 \\times 10^{5} \\times 0{,}029 \\approx 2{,}94 \\times 10^{3}$ (unités SI).\n$$\n\\begin{aligned}\n\\rho &= \\frac{p\\,M}{R\\,T} = \\frac{2{,}94 \\times 10^{3}}{8{,}314 \\times 293{,}15} \\\\\n&\\approx 1{,}21\\ \\mathrm{kg\\cdot m^{-3}}\n\\end{aligned}\n$$\n(attention : $M$ en $\\mathrm{kg\\cdot mol^{-1}}$).\n:::\n\n## Question 3 : Au mont Blanc\n\n::: resultat\n$p\\,M = 0{,}70 \\times 10^{5} \\times 0{,}029 = 2{,}03 \\times 10^{3}$ (unités SI).\n$$\n\\begin{aligned}\n\\rho &= \\frac{2{,}03 \\times 10^{3}}{8{,}314 \\times 268{,}15} \\\\\n&\\approx 0{,}91\\ \\mathrm{kg\\cdot m^{-3}}\n\\end{aligned}\n$$\n:::\n\n## Question 4 : Essoufflement\n\n::: resultat\nÀ chaque inspiration, le même volume d’air contient environ $24\\ \\%$ de molécules de moins (près d’un quart), donc moins de dioxygène : il faut respirer plus vite pour en absorber autant.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\rho = \\dfrac{nM}{V}$ et $\\dfrac{n}{V} = \\dfrac{p}{RT}$.\n2. $\\rho \\approx 1{,}21\\ \\mathrm{kg\\cdot m^{-3}}$.\n3. $\\rho \\approx 0{,}91\\ \\mathrm{kg\\cdot m^{-3}}$.\n4. Moins de dioxygène par inspiration.",
+   "titre": "Entraînement - La masse volumique de l’air",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nL’air est assimilé à un gaz parfait de masse molaire $M = 29\\ \\mathrm{g\\cdot mol^{-1}}$ ; $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Montrer que la masse volumique d’un gaz parfait s’écrit $\\rho = \\dfrac{p\\,M}{R\\,T}$.\n2. Calculer $\\rho$ au niveau de la mer, à $20\\ ^\\circ\\mathrm{C}$ sous $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n3. Au sommet du mont Blanc, $p = 0{,}70 \\times 10^{5}\\ \\mathrm{Pa}$ et $\\theta = -5\\ ^\\circ\\mathrm{C}$. Calculer $\\rho$.\n4. Pourquoi les alpinistes s’essoufflent-ils plus vite en altitude ?"
+  },
+  {
+   "id": 6020,
+   "question": "<!-- optitab:1 -->\nAvant un départ en vacances, à $15\\ ^\\circ\\mathrm{C}$, la pression de l’air dans un pneu vaut $3{,}2 \\times 10^{5}\\ \\mathrm{Pa}$. Après deux heures d’autoroute, l’air du pneu est à $45\\ ^\\circ\\mathrm{C}$. Le volume du pneu reste constant et il n’y a pas de fuite.\n\n1. Quelles grandeurs restent constantes ? Laquelle varie avec la température ?\n2. Calculer la pression de l’air dans le pneu à l’arrivée.\n3. Le constructeur recommande de vérifier la pression « à froid ». Pourquoi ?\n4. Interpréter l’augmentation de pression à l’échelle microscopique.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Grandeurs constantes\n\n::: resultat\nLa quantité d’air $n$ et le volume $V$ sont constants ; la pression varie avec la température : $\\dfrac{p}{T} = \\dfrac{nR}{V}$ est constant.\n:::\n\n## Question 2 : Pression à l’arrivée\n\n::: resultat\n$$p_2 = p_1\\,\\frac{T_2}{T_1} = 3{,}2 \\times 10^{5} \\times \\frac{318{,}15}{288{,}15}$$\nsoit $p_2 \\approx 3{,}5 \\times 10^{5}\\ \\mathrm{Pa}$ (environ $10\\ \\%$ de plus).\n:::\n\n## Question 3 : À froid\n\n::: resultat\nLa pression dépend de la température : une mesure à chaud donnerait une valeur trop forte, et on risquerait de dégonfler un pneu qui, une fois refroidi, serait sous-gonflé.\n:::\n\n## Question 4 : Interprétation\n\n::: resultat\nEn s’échauffant, les molécules d’air s’agitent davantage : leurs chocs sur la paroi du pneu sont plus violents et plus fréquents.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $n$ et $V$ constants ; $p$ proportionnelle à $T$.\n2. $p_2 \\approx 3{,}5 \\times 10^{5}\\ \\mathrm{Pa}$.\n3. La pression augmente à chaud.\n4. Agitation thermique plus forte.",
+   "titre": "Entraînement - La pression des pneus",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nAvant un départ en vacances, à $15\\ ^\\circ\\mathrm{C}$, la pression de l’air dans un pneu vaut $3{,}2 \\times 10^{5}\\ \\mathrm{Pa}$. Après deux heures d’autoroute, l’air du pneu est à $45\\ ^\\circ\\mathrm{C}$. Le volume du pneu reste constant et il n’y a pas de fuite.\n\n1. Quelles grandeurs restent constantes ? Laquelle varie avec la température ?\n2. Calculer la pression de l’air dans le pneu à l’arrivée.\n3. Le constructeur recommande de vérifier la pression « à froid ». Pourquoi ?\n4. Interpréter l’augmentation de pression à l’échelle microscopique."
+  },
+  {
+   "id": 6022,
+   "question": "<!-- optitab:1 -->\nUne seringue contenant de l’air est reliée à un capteur de pression. On enfonce lentement le piston, à température constante ($20\\ ^\\circ\\mathrm{C}$), et on relève :\n\n- $V = 60\\ \\mathrm{mL}$ : $p = 1\\,013\\ \\mathrm{hPa}$ ;\n- $V = 50\\ \\mathrm{mL}$ : $p = 1\\,216\\ \\mathrm{hPa}$ ;\n- $V = 40\\ \\mathrm{mL}$ : $p = 1\\,520\\ \\mathrm{hPa}$ ;\n- $V = 30\\ \\mathrm{mL}$ : $p = 2\\,027\\ \\mathrm{hPa}$ ;\n- $V = 20\\ \\mathrm{mL}$ : $p = 3\\,040\\ \\mathrm{hPa}$.\n\n$R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Pourquoi enfonce-t-on le piston lentement ?\n2. Calculer le produit $p\\,V$ pour chaque mesure. Conclure.\n3. Quelle représentation graphique donnerait une droite passant par l’origine ?\n4. Calculer la quantité d’air contenue dans la seringue.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Lentement\n\n::: resultat\nPour que l’air ait le temps d’échanger de l’énergie avec l’extérieur et reste à $20\\ ^\\circ\\mathrm{C}$ : une compression rapide l’échaufferait.\n:::\n\n## Question 2 : Produit pV\n\n::: resultat\nOn trouve $60\\,780$ ; $60\\,800$ ; $60\\,800$ ; $60\\,810$ et $60\\,800\\ \\mathrm{hPa\\cdot mL}$ : le produit est constant à moins de $0{,}1\\ \\%$ près. La loi de Mariotte est vérifiée : à $n$ et $T$ fixés, $pV$ est constant.\n:::\n\n## Question 3 : Droite\n\n[IMAGE_1]\n\n::: resultat\n$p$ en fonction de $\\dfrac{1}{V}$ : comme $p = \\dfrac{nRT}{V}$, on obtient une droite passant par l’origine, de coefficient directeur $nRT$.\n:::\n\n## Question 4 : Quantité d’air\n\n::: resultat\n$p\\,V = 1{,}013 \\times 10^{5} \\times 60 \\times 10^{-6} \\approx 6{,}08\\ \\mathrm{J}$.\n$$\n\\begin{aligned}\nn &= \\frac{p\\,V}{R\\,T} \\\\\n&= \\frac{6{,}08}{8{,}314 \\times 293{,}15}\n\\end{aligned}\n$$\nsoit $n \\approx 2{,}5 \\times 10^{-3}\\ \\mathrm{mol}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Pour garder la température constante.\n2. $pV \\approx 6{,}08 \\times 10^{4}\\ \\mathrm{hPa\\cdot mL}$, constant.\n3. $p$ en fonction de $\\dfrac{1}{V}$.\n4. $n \\approx 2{,}5 \\times 10^{-3}\\ \\mathrm{mol}$.",
+   "titre": "Entraînement - Vérifier la loi de Mariotte",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne seringue contenant de l’air est reliée à un capteur de pression. On enfonce lentement le piston, à température constante ($20\\ ^\\circ\\mathrm{C}$), et on relève :\n\n- $V = 60\\ \\mathrm{mL}$ : $p = 1\\,013\\ \\mathrm{hPa}$ ;\n- $V = 50\\ \\mathrm{mL}$ : $p = 1\\,216\\ \\mathrm{hPa}$ ;\n- $V = 40\\ \\mathrm{mL}$ : $p = 1\\,520\\ \\mathrm{hPa}$ ;\n- $V = 30\\ \\mathrm{mL}$ : $p = 2\\,027\\ \\mathrm{hPa}$ ;\n- $V = 20\\ \\mathrm{mL}$ : $p = 3\\,040\\ \\mathrm{hPa}$.\n\n$R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$.\n\n1. Pourquoi enfonce-t-on le piston lentement ?\n2. Calculer le produit $p\\,V$ pour chaque mesure. Conclure.\n3. Quelle représentation graphique donnerait une droite passant par l’origine ?\n4. Calculer la quantité d’air contenue dans la seringue."
+  },
+  {
+   "id": 6026,
+   "question": "<!-- optitab:1 -->\nUn ballon de verre fermé, de volume constant, contient de l’air relié à un capteur de pression. On le plonge successivement dans de la glace fondante puis dans de l’eau bouillante :\n\n- $\\theta = 0\\ ^\\circ\\mathrm{C}$ : $p = 1{,}000 \\times 10^{5}\\ \\mathrm{Pa}$ ;\n- $\\theta = 100\\ ^\\circ\\mathrm{C}$ : $p = 1{,}366 \\times 10^{5}\\ \\mathrm{Pa}$.\n\n1. Comment évolue la pression quand la température augmente ? Pourquoi ?\n2. On admet que $p$ est une fonction affine de $\\theta$. Déterminer son expression.\n3. Pour quelle température la pression s’annulerait-elle ? Comment l’interpréter ?\n4. Retrouver ce résultat à l’aide de l’équation d’état du gaz parfait.\n5. Pourquoi ne peut-on pas vérifier directement cette prévision en refroidissant l’air jusque-là ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Évolution\n\n::: resultat\nLa pression augmente : les molécules, plus agitées, frappent la paroi plus fort et plus souvent.\n:::\n\n## Question 2 : Fonction affine\n\n::: resultat\nPente : \n$$\n\\begin{aligned}\na &= \\frac{1{,}366 \\times 10^{5} - 1{,}000 \\times 10^{5}}{100} \\\\\n&= 366\\ \\mathrm{Pa\\cdot ^\\circ C^{-1}}\n\\end{aligned}\n$$\nD’où\n$$p = 1{,}000 \\times 10^{5} + 366\\,\\theta$$\n:::\n\n## Question 3 : Pression nulle\n\n[IMAGE_1]\n\n::: resultat\n$p = 0$ pour $\\theta = -\\dfrac{1{,}000 \\times 10^{5}}{366} \\approx -273\\ ^\\circ\\mathrm{C}$ : c’est le **zéro absolu**, où l’agitation thermique cesserait et les chocs sur la paroi disparaîtraient.\n:::\n\n## Question 4 : Gaz parfait\n\n::: resultat\nÀ $n$ et $V$ fixés, $p = \\dfrac{nR}{V}\\,T$ est proportionnelle à $T = \\theta + 273{,}15$ : $p$ s’annule pour $T = 0$, soit $\\theta = -273{,}15\\ ^\\circ\\mathrm{C}$.\n:::\n\n## Question 5 : Vérification impossible\n\n::: resultat\nBien avant, l’air se liquéfie (vers $-190\\ ^\\circ\\mathrm{C}$) : ce n’est plus un gaz, le modèle ne s’applique plus. On obtient le zéro absolu par extrapolation.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Elle augmente (agitation plus forte).\n2. $p = 1{,}000 \\times 10^{5} + 366\\,\\theta$.\n3. $\\theta \\approx -273\\ ^\\circ\\mathrm{C}$ : zéro absolu.\n4. $p \\propto T$, nul pour $T = 0$.\n5. L’air se liquéfie avant.",
+   "titre": "Problème - À la recherche du zéro absolu",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn ballon de verre fermé, de volume constant, contient de l’air relié à un capteur de pression. On le plonge successivement dans de la glace fondante puis dans de l’eau bouillante :\n\n- $\\theta = 0\\ ^\\circ\\mathrm{C}$ : $p = 1{,}000 \\times 10^{5}\\ \\mathrm{Pa}$ ;\n- $\\theta = 100\\ ^\\circ\\mathrm{C}$ : $p = 1{,}366 \\times 10^{5}\\ \\mathrm{Pa}$.\n\n1. Comment évolue la pression quand la température augmente ? Pourquoi ?\n2. On admet que $p$ est une fonction affine de $\\theta$. Déterminer son expression.\n3. Pour quelle température la pression s’annulerait-elle ? Comment l’interpréter ?\n4. Retrouver ce résultat à l’aide de l’équation d’état du gaz parfait.\n5. Pourquoi ne peut-on pas vérifier directement cette prévision en refroidissant l’air jusque-là ?"
+  },
+  {
+   "id": 6025,
+   "question": "<!-- optitab:1 -->\nUn ballon-sonde contient $4{,}0\\ \\mathrm{m^3}$ d’hélium au sol, sous $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$ et à $15\\ ^\\circ\\mathrm{C}$. Son enveloppe éclate si son volume dépasse $10\\ \\mathrm{m^3}$. On suppose que l’hélium reste à la pression et à la température de l’air extérieur, et qu’il ne fuit pas.\n\n**Document : l’atmosphère à $10\\ \\mathrm{km}$ d’altitude.** $p = 0{,}265 \\times 10^{5}\\ \\mathrm{Pa}$ ; $\\theta = -50\\ ^\\circ\\mathrm{C}$.\n\n[IMAGE_1]\n\n1. Quelle grandeur reste constante pendant l’ascension ?\n2. Établir la relation entre $V_2$, $V_1$, $p_1$, $p_2$, $T_1$ et $T_2$.\n3. Calculer le volume du ballon à $10\\ \\mathrm{km}$ d’altitude. Éclate-t-il ?\n4. Deux effets s’opposent : lesquels ? Lequel l’emporte ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Grandeur constante\n\n::: resultat\nLa quantité d’hélium $n$ (pas de fuite).\n:::\n\n## Question 2 : Relation\n\n::: resultat\n$\\dfrac{p_1 V_1}{T_1} = n R = \\dfrac{p_2 V_2}{T_2}$, donc $V_2 = V_1\\,\\dfrac{p_1}{p_2}\\,\\dfrac{T_2}{T_1}$.\n:::\n\n## Question 3 : Volume à 10 km\n\n::: resultat\n$$V_2 = 4{,}0 \\times \\frac{1{,}013}{0{,}265} \\times \\frac{223{,}15}{288{,}15}$$\nsoit $V_2 \\approx 11{,}8\\ \\mathrm{m^3}$ : plus que $10\\ \\mathrm{m^3}$, le ballon **éclate** avant d’atteindre $10\\ \\mathrm{km}$.\n:::\n\n## Question 4 : Deux effets\n\n::: resultat\nLa baisse de pression fait gonfler le ballon (facteur $3{,}8$) ; la baisse de température le fait dégonfler (facteur $0{,}77$). L’effet de la pression l’emporte nettement.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. La quantité d’hélium.\n2. $V_2 = V_1\\,\\dfrac{p_1}{p_2}\\,\\dfrac{T_2}{T_1}$.\n3. $V_2 \\approx 11{,}8\\ \\mathrm{m^3}$ : il éclate.\n4. Baisse de pression (gonfle) et baisse de température (dégonfle) ; la pression l’emporte.",
+   "titre": "Problème - Le ballon-sonde en altitude",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn ballon-sonde contient $4{,}0\\ \\mathrm{m^3}$ d’hélium au sol, sous $1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$ et à $15\\ ^\\circ\\mathrm{C}$. Son enveloppe éclate si son volume dépasse $10\\ \\mathrm{m^3}$. On suppose que l’hélium reste à la pression et à la température de l’air extérieur, et qu’il ne fuit pas.\n\n**Document : l’atmosphère à $10\\ \\mathrm{km}$ d’altitude.** $p = 0{,}265 \\times 10^{5}\\ \\mathrm{Pa}$ ; $\\theta = -50\\ ^\\circ\\mathrm{C}$.\n\n[IMAGE_1]\n\n1. Quelle grandeur reste constante pendant l’ascension ?\n2. Établir la relation entre $V_2$, $V_1$, $p_1$, $p_2$, $T_1$ et $T_2$.\n3. Calculer le volume du ballon à $10\\ \\mathrm{km}$ d’altitude. Éclate-t-il ?\n4. Deux effets s’opposent : lesquels ? Lequel l’emporte ?"
+  },
+  {
+   "id": 6024,
+   "question": "<!-- optitab:1 -->\nPour une mole de diazote à $0\\ ^\\circ\\mathrm{C}$, on a mesuré le volume molaire $V_{\\mathrm{m}}$ sous différentes pressions. On calcule le facteur $Z = \\dfrac{p\\,V_{\\mathrm{m}}}{R\\,T}$.\n\n```python\nR, T = 8.314, 273.15\nP = [1, 50, 100, 200, 400]\nVm = [2.271e-2, 4.47e-4, 2.236e-4,\n      1.177e-4, 7.13e-5]\nfor p, v in zip(P, Vm):\n    Z = ...\n    print(p, round(Z, 2))\n```\n\nLes pressions sont en bar ($1\\ \\mathrm{bar} = 10^{5}\\ \\mathrm{Pa}$), les volumes en $\\mathrm{m^3\\cdot mol^{-1}}$.\n\n1. Que vaut $Z$ pour un gaz parfait ?\n2. Compléter la ligne 6.\n3. Le programme affiche $1.0$ ; $0.98$ ; $0.98$ ; $1.04$ ; $1.26$. Tracer l’allure de $Z$ en fonction de $p$.\n4. Jusqu’à quelle pression peut-on utiliser le modèle du gaz parfait avec une erreur inférieure à $5\\ \\%$ ?\n5. Proposer une explication microscopique de l’écart à $400\\ \\mathrm{bar}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Gaz parfait\n\n::: resultat\n$p\\,V_{\\mathrm{m}} = R\\,T$, donc $Z = 1$ quelle que soit la pression.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    Z = p * 1e5 * v / (R * T)\n```\nLa pression est convertie en pascals.\n:::\n\n## Question 3 : Allure\n\n[IMAGE_1]\n\n## Question 4 : Domaine de validité\n\n::: resultat\n$|Z - 1| \\le 0{,}05$ jusqu’à $200\\ \\mathrm{bar}$ ($Z = 1{,}04$) ; à $400\\ \\mathrm{bar}$, l’écart atteint $26\\ \\%$. Le modèle convient donc jusqu’à environ $200\\ \\mathrm{bar}$ pour le diazote à $0\\ ^\\circ\\mathrm{C}$.\n:::\n\n## Question 5 : Explication\n\n::: resultat\nÀ très haute pression, les molécules sont très proches : leur volume propre n’est plus négligeable devant le volume disponible, et elles interagissent. Le modèle du gaz parfait, qui suppose des molécules ponctuelles sans interaction, ne s’applique plus.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $Z = 1$.\n2. `Z = p * 1e5 * v / (R * T)`.\n3. Proche de $1$ jusqu’à $200\\ \\mathrm{bar}$, puis croissant.\n4. Jusqu’à environ $200\\ \\mathrm{bar}$.\n5. Volume propre des molécules et interactions.",
+   "titre": "Problème - Les limites du modèle avec Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nPour une mole de diazote à $0\\ ^\\circ\\mathrm{C}$, on a mesuré le volume molaire $V_{\\mathrm{m}}$ sous différentes pressions. On calcule le facteur $Z = \\dfrac{p\\,V_{\\mathrm{m}}}{R\\,T}$.\n\n```python\nR, T = 8.314, 273.15\nP = [1, 50, 100, 200, 400]\nVm = [2.271e-2, 4.47e-4, 2.236e-4,\n      1.177e-4, 7.13e-5]\nfor p, v in zip(P, Vm):\n    Z = ...\n    print(p, round(Z, 2))\n```\n\nLes pressions sont en bar ($1\\ \\mathrm{bar} = 10^{5}\\ \\mathrm{Pa}$), les volumes en $\\mathrm{m^3\\cdot mol^{-1}}$.\n\n1. Que vaut $Z$ pour un gaz parfait ?\n2. Compléter la ligne 6.\n3. Le programme affiche $1.0$ ; $0.98$ ; $0.98$ ; $1.04$ ; $1.26$. Tracer l’allure de $Z$ en fonction de $p$.\n4. Jusqu’à quelle pression peut-on utiliser le modèle du gaz parfait avec une erreur inférieure à $5\\ \\%$ ?\n5. Proposer une explication microscopique de l’écart à $400\\ \\mathrm{bar}$."
+  },
+  {
+   "id": 6028,
+   "question": "<!-- optitab:1 -->\n**Document.** Lors d’un choc, un capteur déclenche la décomposition très rapide de l’azoture de sodium $\\ce{NaN3}$ solide :\n$$\\ce{2 NaN3 -> 2 Na + 3 N2}$$\nLe diazote produit gonfle le coussin, de volume $60\\ \\mathrm{L}$, en quelques centièmes de seconde. Le coussin doit atteindre une pression de $1{,}3 \\times 10^{5}\\ \\mathrm{Pa}$ ; le gaz est alors à $30\\ ^\\circ\\mathrm{C}$.\n\nDonnées : $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ ; $M(\\ce{NaN3}) = 65{,}0\\ \\mathrm{g\\cdot mol^{-1}}$.\n\n1. Calculer la quantité de diazote nécessaire, assimilé à un gaz parfait.\n2. En déduire la quantité, puis la masse d’azoture de sodium à prévoir.\n3. Le sodium formé est très réactif : il est ensuite transformé. Citer un risque si l’on ne le transformait pas.\n4. À la même pression, le diazote est-il plus ou moins dense que l’air ($M = 29\\ \\mathrm{g\\cdot mol^{-1}}$) ? Justifier sans calcul ($M(\\ce{N2}) = 28\\ \\mathrm{g\\cdot mol^{-1}}$).\n5. Le modèle du gaz parfait est-il justifié ici ? Justifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Diazote\n\n::: resultat\n$p\\,V = 1{,}3 \\times 10^{5} \\times 60 \\times 10^{-3} = 7{,}8 \\times 10^{3}\\ \\mathrm{J}$.\n$$\n\\begin{aligned}\nn(\\ce{N2}) &= \\frac{p\\,V}{R\\,T} \\\\\n&= \\frac{7{,}8 \\times 10^{3}}{8{,}314 \\times 303{,}15}\n\\end{aligned}\n$$\nsoit $n(\\ce{N2}) \\approx 3{,}1\\ \\mathrm{mol}$.\n:::\n\n## Question 2 : Azoture de sodium\n\n::: resultat\nD’après l’équation, $2$ moles de $\\ce{NaN3}$ donnent $3$ moles de $\\ce{N2}$ : $n(\\ce{NaN3}) = \\dfrac{2}{3} \\times 3{,}09 \\approx 2{,}06\\ \\mathrm{mol}$, soit $m \\approx 2{,}06 \\times 65{,}0 \\approx 134\\ \\mathrm{g}$.\n:::\n\n## Question 3 : Sodium\n\n::: resultat\nLe sodium réagit violemment avec l’eau (et l’humidité de l’air) en produisant du dihydrogène inflammable et de la soude corrosive : il serait dangereux pour les passagers.\n:::\n\n## Question 4 : Densité\n\n::: resultat\n$\\rho = \\dfrac{pM}{RT}$ : à même pression et même température, la masse volumique est proportionnelle à $M$. $M(\\ce{N2}) = 28 \\lt 29$ : le diazote est très légèrement moins dense que l’air.\n:::\n\n## Question 5 : Validité du modèle\n\n::: resultat\nOui : la pression, $1{,}3\\ \\mathrm{bar}$, est faible, et la température est loin de la liquéfaction du diazote ($-196\\ ^\\circ\\mathrm{C}$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $n(\\ce{N2}) \\approx 3{,}1\\ \\mathrm{mol}$.\n2. $n(\\ce{NaN3}) \\approx 2{,}06\\ \\mathrm{mol}$ ; $m \\approx 134\\ \\mathrm{g}$.\n3. Sodium très réactif avec l’eau.\n4. Un peu moins dense ($M$ plus faible).\n5. Oui : faible pression, loin de la liquéfaction.",
+   "titre": "Type bac - Le coussin gonflable de sécurité",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Lors d’un choc, un capteur déclenche la décomposition très rapide de l’azoture de sodium $\\ce{NaN3}$ solide :\n$$\\ce{2 NaN3 -> 2 Na + 3 N2}$$\nLe diazote produit gonfle le coussin, de volume $60\\ \\mathrm{L}$, en quelques centièmes de seconde. Le coussin doit atteindre une pression de $1{,}3 \\times 10^{5}\\ \\mathrm{Pa}$ ; le gaz est alors à $30\\ ^\\circ\\mathrm{C}$.\n\nDonnées : $R = 8{,}314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$ ; $M(\\ce{NaN3}) = 65{,}0\\ \\mathrm{g\\cdot mol^{-1}}$.\n\n1. Calculer la quantité de diazote nécessaire, assimilé à un gaz parfait.\n2. En déduire la quantité, puis la masse d’azoture de sodium à prévoir.\n3. Le sodium formé est très réactif : il est ensuite transformé. Citer un risque si l’on ne le transformait pas.\n4. À la même pression, le diazote est-il plus ou moins dense que l’air ($M = 29\\ \\mathrm{g\\cdot mol^{-1}}$) ? Justifier sans calcul ($M(\\ce{N2}) = 28\\ \\mathrm{g\\cdot mol^{-1}}$).\n5. Le modèle du gaz parfait est-il justifié ici ? Justifier."
+  },
+  {
+   "id": 6027,
+   "question": "<!-- optitab:1 -->\n**Document 1 : étiquette d’un aérosol.** « Récipient sous pression. Protéger des rayons solaires et ne pas exposer à une température supérieure à $50\\ ^\\circ\\mathrm{C}$. »\n\n**Document 2.** À $20\\ ^\\circ\\mathrm{C}$, le gaz contenu dans la bombe est à $3{,}0 \\times 10^{5}\\ \\mathrm{Pa}$. La paroi en aluminium cède au-delà de $1{,}0 \\times 10^{6}\\ \\mathrm{Pa}$. On considère d’abord que la bombe ne contient qu’un gaz, assimilé à un gaz parfait.\n\n1. Quelles grandeurs restent constantes quand la bombe chauffe ?\n2. Calculer la pression à $50\\ ^\\circ\\mathrm{C}$.\n3. À quelle température la paroi céderait-elle ?\n4. En réalité, la bombe contient aussi un gaz liquéfié qui se vaporise quand la température augmente. Quel est l’effet sur la pression ? Pourquoi la limite indiquée ($50\\ ^\\circ\\mathrm{C}$) est-elle bien plus basse que la température calculée ?\n5. Interpréter à l’échelle microscopique l’augmentation de pression.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Constantes\n\n::: resultat\nLe volume (paroi rigide) et la quantité de gaz (récipient fermé).\n:::\n\n## Question 2 : À 50 °C\n\n::: resultat\n$$p_2 = p_1\\,\\frac{T_2}{T_1} = 3{,}0 \\times 10^{5} \\times \\frac{323{,}15}{293{,}15}$$\nsoit $p_2 \\approx 3{,}3 \\times 10^{5}\\ \\mathrm{Pa}$.\n:::\n\n## Question 3 : Rupture\n\n::: resultat\n\n$$\n\\begin{aligned}\nT &= T_1\\,\\frac{p_{\\max}}{p_1} \\\\\n&= 293{,}15 \\times \\frac{1{,}0 \\times 10^{6}}{3{,}0 \\times 10^{5}} \\\\\n&\\approx 977\\ \\mathrm{K}\n\\end{aligned}\n$$\nSoit environ $704\\ ^\\circ\\mathrm{C}$ dans ce modèle.\n:::\n\n## Question 4 : Gaz liquéfié\n\n::: resultat\nLa vaporisation du liquide ajoute des molécules de gaz : $n$ augmente, et la pression croît bien plus vite que ne le prévoit le calcul à $n$ constant. Le modèle du gaz parfait à quantité fixée sous-estime fortement le danger : la limite de $50\\ ^\\circ\\mathrm{C}$ intègre cet effet et une marge de sécurité.\n:::\n\n## Question 5 : Interprétation\n\n::: resultat\nPlus de molécules de gaz et des molécules plus agitées : les chocs sur la paroi sont plus nombreux et plus violents.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $V$ et $n$ (en l’absence de liquide).\n2. $p_2 \\approx 3{,}3 \\times 10^{5}\\ \\mathrm{Pa}$.\n3. Environ $977\\ \\mathrm{K}$ ($704\\ ^\\circ\\mathrm{C}$).\n4. La vaporisation augmente $n$ : la pression croît bien plus vite.\n5. Chocs plus nombreux et plus violents.",
+   "titre": "Type bac - Un aérosol au soleil",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1 : étiquette d’un aérosol.** « Récipient sous pression. Protéger des rayons solaires et ne pas exposer à une température supérieure à $50\\ ^\\circ\\mathrm{C}$. »\n\n**Document 2.** À $20\\ ^\\circ\\mathrm{C}$, le gaz contenu dans la bombe est à $3{,}0 \\times 10^{5}\\ \\mathrm{Pa}$. La paroi en aluminium cède au-delà de $1{,}0 \\times 10^{6}\\ \\mathrm{Pa}$. On considère d’abord que la bombe ne contient qu’un gaz, assimilé à un gaz parfait.\n\n1. Quelles grandeurs restent constantes quand la bombe chauffe ?\n2. Calculer la pression à $50\\ ^\\circ\\mathrm{C}$.\n3. À quelle température la paroi céderait-elle ?\n4. En réalité, la bombe contient aussi un gaz liquéfié qui se vaporise quand la température augmente. Quel est l’effet sur la pression ? Pourquoi la limite indiquée ($50\\ ^\\circ\\mathrm{C}$) est-elle bien plus basse que la température calculée ?\n5. Interpréter à l’échelle microscopique l’augmentation de pression."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1850,
+   "proprietaire": 450,
+   "position": 1,
+   "image": "cours_images/v1_n449_co450_1_c_micro.png",
+   "legende": null,
+   "alt_text": "Boîte contenant des molécules de gaz éloignées les unes des autres, chacune avec une flèche de vitesse ; une molécule heurte la paroi : les chocs sur les parois expliquent la pression, les vitesses la température",
+   "title_text": "",
+   "width": 271,
+   "height": 242
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1851,
+   "proprietaire": 450,
+   "position": 2,
+   "image": "cours_images/v1_n449_co450_2_c_mariotte.png",
+   "legende": null,
+   "alt_text": "Graphique de la pression p en hectopascals en fonction du volume V en millilitres : deux courbes décroissantes en forme d'hyperbole, l'une à la température T1, l'autre au-dessus à la température T2 plus grande ; sur chaque courbe, le produit pV est consta",
+   "title_text": "",
+   "width": 422,
+   "height": 275
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 645,
+   "proprietaire": 388,
+   "position": 1,
+   "image": "synthesis_images/v1_n449_fi388_1_c_micro.png",
+   "legende": null,
+   "alt_text": "Molécules de gaz éloignées en agitation permanente dans une boîte : chocs sur les parois pour la pression, vitesses pour la température",
+   "title_text": "",
+   "width": 271,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6662,
+   "proprietaire": 6017,
+   "position": 1,
+   "image": "exercice_images/v1_n449_ex6017_1_ex1_seringue.png",
+   "legende": null,
+   "alt_text": "Seringue dont l'embout est bouché, contenant de l'air dont les molécules sont dessinées avec leurs vitesses ; le piston est à droite",
+   "title_text": "",
+   "width": 312,
+   "height": 130
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6663,
+   "proprietaire": 6022,
+   "position": 1,
+   "image": "exercice_images/v1_n449_ex6022_1_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Graphique de p en hectopascals en fonction de 1 sur V : les cinq points de mesure sont alignés sur une droite passant par l'origine, donc pV est constant",
+   "title_text": "",
+   "width": 440,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6666,
+   "proprietaire": 6026,
+   "position": 1,
+   "image": "exercice_images/v1_n449_ex6026_1_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Graphique de la pression en 10 puissance 5 pascals en fonction de la température Celsius : les mesures à 0 et 100 degrés sont reliées par une droite, prolongée en pointillés jusqu'à p égal zéro vers moins 273 degrés Celsius",
+   "title_text": "",
+   "width": 426,
+   "height": 268
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6665,
+   "proprietaire": 6025,
+   "position": 1,
+   "image": "exercice_images/v1_n449_ex6025_1_ex9_ballon.png",
+   "legende": null,
+   "alt_text": "Ballon-sonde au sol, de volume 4,0 mètres cubes, sous 1,013 fois 10 puissance 5 pascals et à 15 degrés Celsius ; flèche d'ascension vers le même ballon, plus gros, à 10 kilomètres, sous 0,265 fois 10 puissance 5 pascals et à moins 50 degrés Celsius, volum",
+   "title_text": "",
+   "width": 377,
+   "height": 250
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6664,
+   "proprietaire": 6024,
+   "position": 1,
+   "image": "exercice_images/v1_n449_ex6024_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Graphique du facteur Z en fonction de la pression en bar : Z reste proche de la droite Z égal 1 jusqu'à 200 bar, puis monte jusqu'à 1,26 à 400 bar, soit un écart de 26 pour cent",
+   "title_text": "",
+   "width": 414,
+   "height": 270
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1896
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6774
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6775
+  }
+ ],
+ "exercices_crees": []
+}

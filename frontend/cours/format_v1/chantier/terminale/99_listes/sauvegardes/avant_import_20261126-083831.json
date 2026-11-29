@@ -1,0 +1,470 @@
+{
+ "notion": 99,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale\\99_listes",
+ "date": "2026-11-26T08:38:31",
+ "cours": [
+  {
+   "id": 105,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nConsolider la notion de liste vue en Première : générer une liste (en extension, par ajouts successifs, en compréhension), manipuler ses éléments et leurs indices (ajouter, supprimer), la parcourir. L'utiliser en Terminale pour les termes d'une suite et un seuil, la simulation d'une loi binomiale, les échantillons et la loi des grands nombres, et le dénombrement des $k$-uplets et des combinaisons.\n:::\n\n::: prerequis\nNotion de liste de Première ; boucles `for` et `while`, instruction `if`, fonctions. Terminale : suites, loi binomiale, loi des grands nombres, dénombrement.\n:::\n\n## I. Rappels : créer et lire une liste\n\n::: definition Liste\nUne **liste** est une suite finie et **ordonnée** de valeurs, écrite entre crochets : `u = [3, 5, 9, 17, 33]`. La liste vide s'écrit `[]` et `len(L)` donne le **nombre d'éléments** de `L`.\n:::\n\n::: definition Indices\nLe premier élément a l'indice $0$ : une liste de $n$ éléments a pour indices $0$, $1$, …, $n - 1$. L'élément d'indice `i` s'écrit `L[i]` ; `L[-1]` est le dernier élément. L'instruction `L[i] = v` remplace l'élément d'indice `i` par `v`.\n:::\n\n[IMAGE_1]\n\n```python\nu = [3, 5, 9, 17, 33]\nprint(len(u))\nprint(u[0], u[2], u[-1])\nu[4] = 34\nprint(u)\n```\n\n```console\n5\n3 9 33\n[3, 5, 9, 17, 34]\n```\n\n::: methode Indice et rang d'une suite\nSi la liste `u` contient $u_0$, $u_1$, $u_2$, … dans cet ordre, alors `u[n]` est le terme $u_n$ : **l'indice est le rang**. Le dernier terme calculé est `u[-1]`, de rang `len(u) - 1`.\n:::\n\n::: attention Indice hors de la liste\nAvec $5$ éléments, les indices vont de $0$ à $4$ : `u[5]` provoque l'erreur `IndexError` (« list index out of range » : indice hors de la liste). Le dernier élément est `u[-1]` ou `u[len(u) - 1]`, jamais `u[len(u)]`.\n:::\n\n## II. Générer une liste\n\n### 1. Trois façons de générer une liste\n\n- **En extension** : on écrit toutes les valeurs, `[2, 3, 5, 7]`.\n- **Par ajouts successifs** : on part d'une liste et une boucle ajoute un élément à chaque tour avec `append`.\n- **En compréhension** : `[expression for x in …]`, éventuellement avec un filtre `if`.\n\n```python\nu = [1]\nfor k in range(5):\n    u.append(2 * u[-1] + 1)\nprint(u)\nprint([n**2 for n in range(6)])\n```\n\n```console\n[1, 3, 7, 15, 31, 63]\n[0, 1, 4, 9, 16, 25]\n```\n\nLa première liste contient les termes $u_0$ à $u_5$ de la suite définie par $u_0 = 1$ et $u_{n+1} = 2u_n + 1$ : chaque terme est calculé à partir du précédent, `u[-1]`. La seconde est la liste des carrés des entiers de $0$ à $5$.\n\n### 2. Listes en compréhension et ensembles\n\nUne liste en compréhension s'écrit comme un ensemble défini par une propriété :\n\n- l'ensemble $\\{n^2 \\mid n \\in \\{0, …, 5\\}\\}$ s'écrit `[n**2 for n in range(6)]` ;\n- l'ensemble $\\{x \\in E \\mid x \\text{ pair}\\}$ s'écrit `[x for x in E if x%2 == 0]`.\n\n::: propriete Conditions et opérations sur les ensembles\nAvec deux propriétés $\\mathcal{P}_A$ et $\\mathcal{P}_B$ qui définissent les parties $A$ et $B$ de $E$ :\n- `and` (« et ») donne l'**intersection** $A \\cap B$ ;\n- `or` (« ou ») donne la **réunion** $A \\cup B$ ;\n- `not` (« non ») donne le **complémentaire** $\\overline{A}$.\n:::\n\n::: exemple Multiples de $2$ et de $3$ entre $1$ et $20$\n$E = \\{1, 2, …, 20\\}$ ; $A$ est l'ensemble des multiples de $2$ et $B$ celui des multiples de $3$. Le test `x % 2 == 0` est vrai quand le reste de la division de `x` par $2$ est nul.\n:::\n\n```python\nE = range(1, 21)\nA = [x for x in E if x % 2 == 0]\nB = [x for x in E if x % 3 == 0]\nI = [x for x in E\n     if x % 2 == 0 and x % 3 == 0]\nU = [x for x in E\n     if x % 2 == 0 or x % 3 == 0]\nprint(len(A), len(B))\nprint(I)\nprint(len(U))\n```\n\n```console\n10 6\n[6, 12, 18]\n13\n```\n\nLes éléments de $A \\cap B$ sont les multiples de $6$. On retrouve la formule\n$$\n\\begin{aligned}\n\\mathrm{card}(A \\cup B) &= \\mathrm{card}(A) + \\mathrm{card}(B) \\\\\n&\\quad - \\mathrm{card}(A \\cap B) \\\\\n&= 10 + 6 - 3 = 13\n\\end{aligned}\n$$\n\n[IMAGE_2]\n\n## III. Ajouter et supprimer des éléments\n\n| Instruction | Effet sur la liste `L` |\n|---|---|\n| `L.append(x)` | ajoute `x` à la fin |\n| `L.pop()` | retire le dernier élément et le renvoie |\n| `L.pop(i)` | retire l'élément d'indice `i` et le renvoie |\n| `L.remove(x)` | supprime la première valeur égale à `x` |\n| `x in L` | vaut `True` si `x` est dans `L` |\n\n::: exemple Deux tirages sans remise\nUne urne contient cinq boules numérotées de $1$ à $5$. La fonction `choice(L)` du module `random` choisit un élément de `L` au hasard ; on le **supprime** de l'urne avec `remove`, puis on l'**ajoute** à la liste des boules tirées. L'instruction `seed(2026)` fixe la graine du générateur pseudo-aléatoire : le programme donne toujours le même affichage, celui imprimé ici.\n:::\n\n```python\nfrom random import choice, seed\n\nseed(2026)\nurne = [1, 2, 3, 4, 5]\ntirage = []\nfor k in range(2):\n    b = choice(urne)\n    urne.remove(b)\n    tirage.append(b)\nprint(tirage)\nprint(urne)\n```\n\n```console\n[1, 4]\n[2, 3, 5]\n```\n\n[IMAGE_3]\n\nUne boule tirée n'est plus dans l'urne : le second tirage se fait parmi les $4$ boules restantes. C'est un tirage **sans remise**.\n\n::: attention Valeur ou indice\n`L.remove(x)` supprime une **valeur**, alors que `L.pop(i)` retire l'élément d'**indice** `i`. `L.remove(x)` provoque une erreur `ValueError` si `x` n'est pas dans `L` : on teste d'abord `if x in L:`.\n:::\n\n## IV. Parcourir une liste\n\n::: propriete Deux parcours\n- **Par les éléments** : `for x in L:` ; `x` prend chaque valeur de `L`.\n- **Par les indices** : `for i in range(len(L)):` ; on utilise `L[i]`. Ce parcours est nécessaire quand la position compte : rang d'un terme, comparaison de deux termes voisins.\n:::\n\n| Écriture | Renvoie |\n|---|---|\n| `sum(L)`, `len(L)` | la somme, le nombre d'éléments |\n| `max(L)`, `min(L)` | le plus grand, le plus petit élément |\n| `L.count(x)` | le nombre d'éléments égaux à `x` |\n\n::: exemple Somme, moyenne et différences\nOn parcourt la liste des termes $u_0$ à $u_5$ de la partie II.\n:::\n\n```python\nu = [1, 3, 7, 15, 31, 63]\ns = 0\nfor x in u:\n    s = s + x\nprint(s, s / len(u))\nd = [u[i+1] - u[i]\n     for i in range(len(u) - 1)]\nprint(d)\n```\n\n```console\n120 20.0\n[2, 4, 8, 16, 32]\n```\n\nLa liste `d` des différences $u_{n+1} - u_n$ se parcourt par les indices : avec `range(len(u) - 1)`, l'indice `i + 1` reste dans la liste. Tous ses éléments sont positifs : la suite semble croissante.\n\n[IMAGE_7]\n\n## V. Listes et suites : termes et seuil\n\n::: methode Seuil avec une liste\nOn ajoute les termes **tant que** le seuil n'est pas dépassé. À la sortie, le dernier terme `u[-1]` est le premier qui dépasse le seuil, et son rang est `len(u) - 1`. La liste garde tous les termes : on peut les représenter.\n:::\n\n::: exemple $u_0 = 2$, $u_{n+1} = 1{,}5\\,u_n$ et le seuil $100$\nOn cherche le plus petit rang $n$ tel que $u_n \\gt 100$.\n:::\n\n```python\nu = [2]\nwhile u[-1] <= 100:\n    u.append(1.5 * u[-1])\nprint(len(u) - 1)\nprint(round(u[-2], 2))\nprint(round(u[-1], 2))\n```\n\n```console\n10\n76.89\n115.33\n```\n\nLe rang cherché est $n = 10$ : $u_9 \\approx 76{,}89 \\le 100$ et $u_{10} \\approx 115{,}33 \\gt 100$. Par le calcul, la suite étant géométrique :\n$$\n\\begin{aligned}\n2 \\times 1{,}5^n \\gt 100 &\\iff 1{,}5^n \\gt 50 \\\\\n&\\iff n \\gt \\frac{\\ln(50)}{\\ln(1{,}5)} \\approx 9{,}65\n\\end{aligned}\n$$\n\n[IMAGE_4]\n\n::: remarque Sommes partielles\nLa liste des sommes $S_n = u_0 + u_1 + \\dots + u_n$ se construit aussi par ajouts successifs : `S.append(S[-1] + u[n])`. Elle permet de conjecturer la limite d'une somme.\n:::\n\n## VI. Listes et probabilités\n\n### 1. Simuler une loi binomiale : effectifs et fréquences\n\n::: exemple Nombre de « pile » en $6$ lancers d'une pièce\n$X$ suit la loi binomiale $\\mathcal{B}(6\\,;0{,}5)$. On range $10\\,000$ valeurs simulées de $X$ dans la liste `R`, puis on compte les effectifs avec `count` et on calcule les fréquences en compréhension.\n:::\n\n```python\nfrom random import random, seed\n\nseed(2026)\nR = []\nfor i in range(10000):\n    x = 0\n    for k in range(6):\n        if random() < 0.5:\n            x = x + 1\n    R.append(x)\nE = [R.count(k) for k in range(7)]\nF = [e / 10000 for e in E]\nfor k in range(7):\n    print(k, E[k], F[k])\n```\n\n```console\n0 130 0.013\n1 930 0.093\n2 2328 0.2328\n3 3124 0.3124\n4 2405 0.2405\n5 933 0.0933\n6 150 0.015\n```\n\n`E[k]` est l'effectif de la valeur $k$ et `F[k]` sa fréquence. Par exemple, la fréquence de $X = 3$ est proche de\n$$\n\\begin{aligned}\nP(X = 3) &= \\dbinom{6}{3} \\times 0{,}5^6 \\\\\n&= \\frac{20}{64} = 0{,}3125\n\\end{aligned}\n$$\n\n[IMAGE_5]\n\n### 2. Échantillons, moyennes et loi des grands nombres\n\n::: exemple Moyennes de $5$ échantillons de taille $10\\,000$\nOn lance un dé équilibré : l'espérance du numéro obtenu est $3{,}5$. La liste `M` contient les moyennes de $5$ échantillons de $10\\,000$ lancers.\n:::\n\n```python\nfrom random import randint, seed\n\nseed(2026)\nM = []\nfor j in range(5):\n    s = 0\n    for i in range(10000):\n        s = s + randint(1, 6)\n    M.append(s / 10000)\nfor m in M:\n    print(m)\n```\n\n```console\n3.4689\n3.4871\n3.4743\n3.4951\n3.4917\n```\n\nLes moyennes varient d'un échantillon à l'autre, mais restent toutes proches de l'espérance $3{,}5$ : c'est la loi des grands nombres.\n\n## VII. Listes et dénombrement\n\n### 1. Les $k$-uplets : une liste de listes\n\n::: definition Liste de listes\nLes éléments d'une liste peuvent être des listes. Si `C` est une liste de listes, `C[i]` est une liste et `C[i][j]` est l'élément d'indice `j` de cette liste.\n:::\n\n```python\nE = [\"a\", \"b\", \"c\"]\nC = [[x, y] for x in E for y in E]\nprint(len(C))\nprint(C[0], C[1], C[5])\nprint(C[5][0])\n```\n\n```console\n9\n['a', 'a'] ['a', 'b'] ['b', 'c']\nb\n```\n\nLes deux `for` sont imbriqués : pour chacune des $3$ valeurs de `x`, `y` prend les $3$ valeurs. On obtient les $3^2 = 9$ couples d'éléments de $E$ ; il y a de même $n^k$ $k$-uplets d'éléments d'un ensemble à $n$ éléments.\n\n[IMAGE_6]\n\n### 2. Arrangements et combinaisons\n\n| Condition | Ce que l'on obtient | Nombre |\n|---|---|---|\n| aucune | couples (2-uplets) | $n^2$ |\n| `x != y` | couples d'éléments distincts | $n(n-1)$ |\n| `x < y` | parties à $2$ éléments | $\\dbinom{n}{2}$ |\n\n```python\nE = [1, 2, 3, 4]\nD = [[x, y] for x in E\n     for y in E if x != y]\nP = [[x, y] for x in E\n     for y in E if x < y]\nprint(len(D), len(P))\nfor p in P:\n    print(p)\n```\n\n```console\n12 6\n[1, 2]\n[1, 3]\n[1, 4]\n[2, 3]\n[2, 4]\n[3, 4]\n```\n\nOn retrouve $4 \\times 3 = 12$ couples d'éléments distincts et $\\dbinom{4}{2} = 6$ parties à $2$ éléments. La condition `x < y` impose l'ordre croissant : chaque partie $\\{x, y\\}$ n'est écrite qu'une fois.\n\n::: remarque Pour aller plus loin\nLe module `itertools` de Python fournit des fonctions qui génèrent directement ces objets (`product`, `permutations`, `combinations`). Elles renvoient des $k$-uplets d'un autre type que les listes : au lycée, les listes en compréhension suffisent.\n:::\n\n## VIII. Erreurs fréquentes\n\n::: attention Les erreurs classiques\n1. Oublier que le premier indice est $0$ : `L[len(L)]` provoque une erreur `IndexError`.\n2. Écrire `u = u.append(x)` : `append` ne renvoie rien, la liste est perdue.\n3. Se tromper de rang : à partir de `[u0]`, après $n$ ajouts, le dernier terme est $u_n$ et la liste a $n + 1$ éléments.\n4. Confondre `remove(x)` (une valeur) et `pop(i)` (un indice).\n5. Supprimer des éléments d'une liste pendant qu'on la parcourt : certains sont « sautés ». On construit plutôt une nouvelle liste par filtrage.\n6. Confondre `or` et `and` dans un filtre : `or` donne la réunion, `and` l'intersection.\n:::\n\n::: retenir\n- Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; pour une suite, l'indice est le rang.\n- Générer : en extension, par ajouts successifs (`append`), en compréhension (avec `if`, `and`, `or`, `not`).\n- Ajouter : `append` ; supprimer : `pop`, `remove`.\n- Seuil : `while u[-1] <= A:` puis rang `len(u) - 1`.\n- Simulation : liste des résultats, effectifs avec `count`, fréquences en compréhension.\n- Dénombrement : une liste de listes en compréhension, avec deux `for` et un filtre éventuel, donne les couples ($n^2$), les couples distincts ($n(n-1)$), les parties à $2$ éléments ($\\binom{n}{2}$).\n\nFiche de synthèse dans l'onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 37,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nL'essentiel sur les listes en Terminale : générer, manipuler, parcourir, et les utiliser pour les suites, les simulations et le dénombrement.\n:::\n\n## I. Éléments et indices\n\n- `L = [3, 5, 9, 17, 33]` ; `len(L)` vaut $5$.\n- Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; `L[len(L)]` provoque une erreur `IndexError`.\n- Si `u` contient $u_0$, $u_1$, …, alors `u[n]` est $u_n$ : l'indice est le rang.\n\n[IMAGE_1]\n\n## II. Générer une liste\n\n::: methode Trois façons\n- En extension : `[2, 3, 5, 7]`.\n- Par ajouts successifs : `u = [1]` puis `u.append(2 * u[-1] + 1)` dans une boucle (suite récurrente).\n- En compréhension : `[n**2 for n in range(6)]`, avec un filtre `if`.\n:::\n\n| Dans le filtre | Ensemble obtenu |\n|---|---|\n| `and` | intersection $A \\cap B$ |\n| `or` | réunion $A \\cup B$ |\n| `not` | complémentaire $\\overline{A}$ |\n\n## III. Ajouter et supprimer\n\n- `L.append(x)` ajoute `x` à la fin.\n- `L.pop()` retire le dernier élément, `L.pop(i)` celui d'indice `i`.\n- `L.remove(x)` supprime la première valeur `x` (tester d'abord `x in L`).\n\n## IV. Parcourir\n\n- Par les éléments : `for x in L:`.\n- Par les indices : `for i in range(len(L)):` puis `L[i]`.\n- `sum(L)`, `max(L)`, `min(L)`, `L.count(x)`.\n\n## V. En Terminale\n\n::: methode Seuil d'une suite\n```python\nu = [2]\nwhile u[-1] <= 100:\n    u.append(1.5 * u[-1])\nprint(len(u) - 1)\n```\n\n```console\n10\n```\n\nLe rang du premier terme qui dépasse le seuil est `len(u) - 1`.\n:::\n\n- **Simulation** : liste `R` des résultats ; effectif de $k$ : `R.count(k)` ; fréquences en compréhension : `[e / N for e in E]`.\n- **Loi des grands nombres** : la liste des moyennes d'échantillons de grande taille reste proche de l'espérance.\n\n::: methode Dénombrement\nUne liste de listes en compréhension, avec deux `for` :\n\n```python\nE = [1, 2, 3, 4]\nP = [[x, y] for x in E\n     for y in E if x < y]\nprint(len(P))\n```\n\n```console\n6\n```\n\nSelon le filtre :\n- sans condition : les $n^2$ couples ;\n- avec `x != y` : les $n(n-1)$ couples d'éléments distincts ;\n- avec `x < y` : les $\\dbinom{n}{2}$ parties à $2$ éléments.\n:::\n\n[IMAGE_2]\n\n::: attention Les pièges\n1. Le premier indice est $0$.\n2. `u = u.append(x)` perd la liste : écrire `u.append(x)` seul.\n3. À partir de `[u0]`, après $n$ ajouts, le dernier terme est $u_n$.\n4. `remove(x)` : une valeur ; `pop(i)` : un indice.\n5. `or` donne la réunion, `and` l'intersection.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 836,
+   "question": "<!-- optitab:1 -->\nLa suite $(u_n)$ est définie par $u_0 = 100$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}5\\,u_n + 20$. On exécute le programme suivant.\n\n```python\nu = [100]\nfor k in range(4):\n    u.append(0.5 * u[-1] + 20)\n```\n\n1. Quelle est la liste `u` à la fin du programme ? Combien a-t-elle d'éléments ?\n2. Que valent `u[0]`, `u[2]` et `u[-1]` ? À quels termes de la suite correspondent-ils ?\n3. Que provoque l'instruction `print(u[5])` ? Écrire une instruction qui ajoute le terme $u_5$ à la liste.\n4. Écrire une instruction qui affiche le rang du dernier terme de `u`, quelle que soit la longueur de la liste.\n5. On admet que $u_n = 40 + 60 \\times 0{,}5^n$. Construire en compréhension la liste `v` des termes $u_0$ à $u_5$ calculés avec cette formule, et vérifier qu'elle est égale à `u`.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Contenu de la liste\n\n::: methode\nLa liste part de `[100]` ; chaque tour ajoute le terme suivant, calculé à partir du dernier, `u[-1]`.\n:::\n\n::: etape Calcul des termes\n$$\n\\begin{aligned}\nu_1 &= 0{,}5 \\times 100 + 20 = 70 \\\\\nu_2 &= 0{,}5 \\times 70 + 20 = 55 \\\\\nu_3 &= 0{,}5 \\times 55 + 20 = 47{,}5 \\\\\nu_4 &= 0{,}5 \\times 47{,}5 + 20 = 43{,}75\n\\end{aligned}\n$$\n:::\n\nVérification par l'exécution :\n\n```python\nprint(u)\nprint(len(u))\n```\n\n```console\n[100, 70.0, 55.0, 47.5, 43.75]\n5\n```\n\nPython écrit `70.0` : le résultat d'un calcul avec un nombre décimal est un nombre décimal.\n\n::: resultat\n`u` contient les $5$ termes $u_0$ à $u_4$ : $100$ ; $70$ ; $55$ ; $47{,}5$ ; $43{,}75$. La boucle fait $4$ tours, mais $u_0$ était déjà dans la liste.\n:::\n\n## Question 2 : Lire des éléments\n\n::: methode\nL'indice est le rang : `u[n]` est $u_n$. `u[-1]` est le dernier élément.\n:::\n\n::: etape Exécution\n```python\nprint(u[0], u[2], u[-1])\n```\n\n```console\n100 55.0 43.75\n```\n:::\n\n[IMAGE_1]\n\n::: resultat\n`u[0]` $= u_0 = 100$, `u[2]` $= u_2 = 55$ et `u[-1]` $= u_4 = 43{,}75$.\n:::\n\n## Question 3 : Indice hors de la liste, ajout de $u_5$\n\n::: methode\nLes indices d’une liste de $5$ éléments vont de $0$ à $4$ ; `append` ajoute un élément à la fin de la liste.\n:::\n\n::: etape L'erreur\nLes indices vont de $0$ à $4$ : `u[5]` n'existe pas, et Python s'arrête sur l'erreur `IndexError` (« list index out of range »).\n:::\n\n::: etape Ajouter $u_5$\n```python\nu.append(0.5 * u[-1] + 20)\nprint(u[5])\n```\n\n```console\n41.875\n```\n:::\n\n::: resultat\n`print(u[5])` provoque une erreur `IndexError` ; l'instruction `u.append(0.5 * u[-1] + 20)` ajoute $u_5 = 41{,}875$.\n:::\n\n## Question 4 : Rang du dernier terme\n\n::: methode\nUne liste de $N$ éléments a pour indices $0$ à $N - 1$ : le dernier terme a pour rang `len(u) - 1`.\n:::\n\n::: etape Exécution\n```python\nprint(len(u) - 1)\n```\n\n```console\n5\n```\n:::\n\n::: resultat\n`print(len(u) - 1)` affiche le rang du dernier terme ; ici $5$, puisque l'on a ajouté $u_5$.\n:::\n\n::: attention Erreur fréquente\nAfficher `len(u)` : c’est le nombre d’éléments ; le dernier rang est `len(u) - 1`, car les indices commencent à $0$.\n:::\n\n## Question 5 : Avec la formule explicite\n\n::: methode\nPour une formule explicite $u_n = f(n)$, on écrit la liste en compréhension : `[f(n) for n in range(6)]`.\n:::\n\n::: etape Programme\n```python\nv = [40 + 60 * 0.5**n\n     for n in range(6)]\nprint(v[5])\nprint(v == u)\n```\n\n```console\n41.875\nTrue\n```\n:::\n\n::: etape Pourquoi la formule est juste\nLa suite $w_n = u_n - 40$ vérifie $w_{n+1} = 0{,}5\\,u_n + 20 - 40 = 0{,}5\\,w_n$ : elle est géométrique de raison $0{,}5$ et $w_0 = 60$. Donc $u_n = 40 + 60 \\times 0{,}5^n$.\n:::\n\n::: resultat\nLes deux listes sont égales (`True`) : on obtient les mêmes termes par ajouts successifs et en compréhension.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $100$ ; $70$ ; $55$ ; $47{,}5$ ; $43{,}75$ : $5$ éléments, $u_0$ à $u_4$.\n2. `u[0]` $= u_0 = 100$, `u[2]` $= u_2 = 55$, `u[-1]` $= u_4 = 43{,}75$.\n3. Erreur `IndexError` ; `u.append(0.5 * u[-1] + 20)` ajoute $u_5 = 41{,}875$.\n4. `print(len(u) - 1)`.\n5. Liste en compréhension des `40 + 60 * 0.5**n` ; `v == u` vaut `True`.",
+   "titre": "Découverte - Indices et termes d'une suite",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLa suite $(u_n)$ est définie par $u_0 = 100$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}5\\,u_n + 20$. On exécute le programme suivant.\n\n```python\nu = [100]\nfor k in range(4):\n    u.append(0.5 * u[-1] + 20)\n```\n\n1. Quelle est la liste `u` à la fin du programme ? Combien a-t-elle d'éléments ?\n2. Que valent `u[0]`, `u[2]` et `u[-1]` ? À quels termes de la suite correspondent-ils ?\n3. Que provoque l'instruction `print(u[5])` ? Écrire une instruction qui ajoute le terme $u_5$ à la liste.\n4. Écrire une instruction qui affiche le rang du dernier terme de `u`, quelle que soit la longueur de la liste.\n5. On admet que $u_n = 40 + 60 \\times 0{,}5^n$. Construire en compréhension la liste `v` des termes $u_0$ à $u_5$ calculés avec cette formule, et vérifier qu'elle est égale à `u`."
+  },
+  {
+   "id": 5534,
+   "question": "<!-- optitab:1 -->\nOn lance trois fois une pièce et on note P (pile) ou F (face). Un résultat est un triplet d'éléments de $E = \\{P, F\\}$.\n\n```python\nE = [\"P\", \"F\"]\nT = [[a, b, c] for a in E\n     for b in E for c in E]\n```\n\n[IMAGE_1]\n\n1. Combien la liste `T` a-t-elle d'éléments ? Justifier par un calcul.\n2. Que valent `T[0]`, `T[5]` et `T[5][1]` ?\n3. Écrire en compréhension la liste des triplets qui contiennent exactement deux P. En déduire la probabilité d'obtenir exactement deux piles.\n4. Combien de résultats aurait-on avec $10$ lancers ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nombre de triplets\n\n::: methode\nTrois `for` imbriqués : $2$ choix pour `a`, puis $2$ pour `b`, puis $2$ pour `c`.\n:::\n\n::: etape Calcul et exécution\nIl y a $2 \\times 2 \\times 2 = 2^3 = 8$ triplets.\n\n```python\nprint(len(T))\nfor t in T:\n    print(t)\n```\n\n```console\n8\n['P', 'P', 'P']\n['P', 'P', 'F']\n['P', 'F', 'P']\n['P', 'F', 'F']\n['F', 'P', 'P']\n['F', 'P', 'F']\n['F', 'F', 'P']\n['F', 'F', 'F']\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\n`T` a $2^3 = 8$ éléments : les $8$ issues de l'arbre.\n:::\n\n## Question 2 : Lire une liste de listes\n\n::: methode\n`T[5]` est une liste ; `T[5][1]` est l'élément d'indice $1$ de cette liste.\n:::\n\n::: etape Exécution\n```python\nprint(T[0])\nprint(T[5])\nprint(T[5][1])\n```\n\n```console\n['P', 'P', 'P']\n['F', 'P', 'F']\nP\n```\n:::\n\n::: resultat\n`T[0]` est `['P', 'P', 'P']`, `T[5]` est `['F', 'P', 'F']` et `T[5][1]` vaut `'P'` : le deuxième lancer de ce triplet.\n:::\n\n::: attention Erreur fréquente\nCroire que `T[5]` est le cinquième triplet : les indices commencent à $0$, `T[5]` est le sixième triplet et `T[5][1]` son deuxième élément.\n:::\n\n## Question 3 : Exactement deux P\n\n::: methode\n`t.count(\"P\")` compte les P du triplet `t` ; on filtre avec la condition `t.count(\"P\") == 2`.\n:::\n\n::: etape Programme\n```python\nD = [t for t in T\n     if t.count(\"P\") == 2]\nprint(len(D))\n```\n\n```console\n3\n```\n:::\n\n::: etape Probabilité\nLa pièce est équilibrée : les $8$ issues sont équiprobables, d'où $P = \\dfrac{3}{8}$. On retrouve $\\dbinom{3}{2} \\times 0{,}5^3 = \\dfrac{3}{8}$ (loi binomiale $\\mathcal{B}(3\\,;0{,}5)$).\n:::\n\n::: resultat\n$3$ triplets contiennent exactement deux P ; la probabilité est $\\dfrac{3}{8} = 0{,}375$.\n:::\n\n## Question 4 : Dix lancers\n\n::: methode\nAvec $10$ lancers, un résultat est un $10$-uplet d’éléments de $E$ : $2$ choix à chaque lancer.\n:::\n\n::: etape Principe multiplicatif\n$2$ choix pour chacun des $10$ lancers : $2 \\times 2 \\times \\cdots \\times 2 = 2^{10}$.\n:::\n\n::: resultat\nAvec $10$ lancers, il y a $2^{10} = 1\\,024$ résultats (des $10$-uplets d'éléments de $E$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2^3 = 8$ triplets.\n2. `['P', 'P', 'P']`, `['F', 'P', 'F']` et `'P'`.\n3. Filtre `t.count(\"P\") == 2` : $3$ triplets, probabilité $\\dfrac{3}{8}$.\n4. $2^{10} = 1\\,024$.",
+   "titre": "Découverte - Lister les k-uplets d'un ensemble",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn lance trois fois une pièce et on note P (pile) ou F (face). Un résultat est un triplet d'éléments de $E = \\{P, F\\}$.\n\n```python\nE = [\"P\", \"F\"]\nT = [[a, b, c] for a in E\n     for b in E for c in E]\n```\n\n[IMAGE_1]\n\n1. Combien la liste `T` a-t-elle d'éléments ? Justifier par un calcul.\n2. Que valent `T[0]`, `T[5]` et `T[5][1]` ?\n3. Écrire en compréhension la liste des triplets qui contiennent exactement deux P. En déduire la probabilité d'obtenir exactement deux piles.\n4. Combien de résultats aurait-on avec $10$ lancers ?"
+  },
+  {
+   "id": 837,
+   "question": "<!-- optitab:1 -->\nUne urne contient cinq boules numérotées de $1$ à $5$. La fonction `tirer(n)` simule le tirage successif et sans remise de $n$ boules ; `choice(L)` choisit au hasard un élément de la liste `L`.\n\n```python\nfrom random import choice, seed\n\ndef tirer(n):\n    urne = [1, 2, 3, 4, 5]\n    t = []\n    for k in range(n):\n        b = choice(urne)\n        urne.remove(b)\n        t.append(b)\n    return t\n```\n\n1. Expliquer le rôle des instructions `urne.remove(b)` et `t.append(b)`. Que contient `urne` à la fin de l'appel `tirer(2)` si l'on a tiré les boules $1$ puis $4$ ?\n2. Combien y a-t-il de tirages possibles de $2$ boules, l'ordre comptant ? Combien de parties à $2$ boules ?\n3. Écrire un programme qui simule $10\\,000$ tirages de $2$ boules et calcule la fréquence des tirages dont la somme vaut $5$. Comparer avec la probabilité.\n4. Que se passe-t-il lors de l'appel `tirer(6)` ?\n5. Que devient l'expérience si l'on supprime la ligne `urne.remove(b)` ? Calculer alors la probabilité que la somme vaille $5$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Supprimer et ajouter\n\n::: methode\n`remove` **supprime** une valeur de la liste ; `append` **ajoute** une valeur à la fin d'une liste.\n:::\n\n::: etape Rôle des deux instructions\n- `urne.remove(b)` retire la boule tirée de l'urne : elle ne peut plus être tirée, c'est un tirage **sans remise**.\n- `t.append(b)` ajoute la boule tirée à la liste `t` des résultats, dans l'ordre des tirages.\n:::\n\n[IMAGE_1]\n\n::: resultat\nAprès le tirage de $1$ puis de $4$ : `t` vaut `[1, 4]` et `urne` vaut `[2, 3, 5]`.\n:::\n\n## Question 2 : Dénombrement\n\n::: methode\nOrdre compté : $5$ choix pour la première boule, puis $4$ pour la seconde. Sans ordre : on compte les parties à $2$ éléments.\n:::\n\n::: etape Calculs\n- Tirages ordonnés : $5 \\times 4 = 20$.\n- Parties à $2$ boules : $\\dbinom{5}{2} = \\dfrac{5 \\times 4}{2} = 10$.\n:::\n\n::: resultat\n$20$ tirages ordonnés et $10$ parties.\n:::\n\n::: attention Erreur fréquente\nConfondre tirages ordonnés et parties : $(1\\,;4)$ et $(4\\,;1)$ sont deux tirages ordonnés différents, mais une seule partie $\\{1, 4\\}$.\n:::\n\n## Question 3 : Simulation\n\n::: methode\nLes tirages ordonnés sont équiprobables. La somme vaut $5$ pour $(1\\,;4)$, $(4\\,;1)$, $(2\\,;3)$ et $(3\\,;2)$ : la probabilité est $\\dfrac{4}{20} = 0{,}2$.\n:::\n\n::: etape Programme\n```python\nseed(2026)\nN = 10000\nc = 0\nfor i in range(N):\n    t = tirer(2)\n    if t[0] + t[1] == 5:\n        c = c + 1\nprint(c / N)\n```\n\n```console\n0.1959\n```\n\n`seed(2026)` fixe la graine : le programme donne toujours ce résultat ; une autre graine donnerait une fréquence voisine.\n:::\n\n::: resultat\nLa fréquence observée, $0{,}1959$, est proche de la probabilité $0{,}2$.\n:::\n\n## Question 4 : Appel `tirer(6)`\n\n::: methode\nOn suit le contenu de `urne` à chaque tour de boucle.\n:::\n\n::: etape Exécution pas à pas\nAprès $5$ tirages, l'urne est vide : `urne` vaut `[]`. Au sixième tour, `choice([])` provoque une erreur `IndexError` : on ne peut pas choisir dans une liste vide.\n:::\n\n::: resultat\n`tirer(6)` provoque une erreur : on ne peut pas tirer $6$ boules sans remise dans une urne qui en contient $5$.\n:::\n\n## Question 5 : Tirage avec remise\n\n::: methode\nSans `remove`, l’urne garde ses $5$ boules : chaque tirage se fait parmi les $5$, et les $25$ couples sont équiprobables.\n:::\n\n::: etape Nouvelle expérience\nSans `remove`, la boule reste dans l'urne : c'est un tirage **avec remise**. Il y a $5 \\times 5 = 25$ couples équiprobables, et la somme vaut $5$ pour les $4$ mêmes couples.\n:::\n\n::: resultat\nAvec remise, la probabilité que la somme vaille $5$ est $\\dfrac{4}{25} = 0{,}16$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. `remove` retire la boule de l'urne (sans remise), `append` l'ajoute aux résultats ; `urne` vaut `[2, 3, 5]`.\n2. $20$ tirages ordonnés ; $10$ parties.\n3. Fréquence $0{,}1959$ ; probabilité $\\dfrac{4}{20} = 0{,}2$.\n4. Erreur au sixième tirage : l'urne est vide.\n5. Tirage avec remise ; probabilité $\\dfrac{4}{25} = 0{,}16$.",
+   "titre": "Entraînement - Ajouter et supprimer : tirages sans remise",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne urne contient cinq boules numérotées de $1$ à $5$. La fonction `tirer(n)` simule le tirage successif et sans remise de $n$ boules ; `choice(L)` choisit au hasard un élément de la liste `L`.\n\n```python\nfrom random import choice, seed\n\ndef tirer(n):\n    urne = [1, 2, 3, 4, 5]\n    t = []\n    for k in range(n):\n        b = choice(urne)\n        urne.remove(b)\n        t.append(b)\n    return t\n```\n\n1. Expliquer le rôle des instructions `urne.remove(b)` et `t.append(b)`. Que contient `urne` à la fin de l'appel `tirer(2)` si l'on a tiré les boules $1$ puis $4$ ?\n2. Combien y a-t-il de tirages possibles de $2$ boules, l'ordre comptant ? Combien de parties à $2$ boules ?\n3. Écrire un programme qui simule $10\\,000$ tirages de $2$ boules et calcule la fréquence des tirages dont la somme vaut $5$. Comparer avec la probabilité.\n4. Que se passe-t-il lors de l'appel `tirer(6)` ?\n5. Que devient l'expérience si l'on supprime la ligne `urne.remove(b)` ? Calculer alors la probabilité que la somme vaille $5$."
+  },
+  {
+   "id": 5538,
+   "question": "<!-- optitab:1 -->\nOn lance $2\\,000$ fois un dé équilibré. Après chaque lancer, le programme ajoute à la liste `f` la fréquence des « 6 » obtenus depuis le début ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import randint, seed\n\nseed(2026)\nc = 0\nf = []\nfor n in range(1, 2001):\n    if randint(1, 6) == 6:\n        c = c + 1\n    f.append(c / n)\n```\n\n[IMAGE_1]\n\n1. Combien la liste `f` a-t-elle d'éléments ? Quel élément de `f` donne la fréquence après $n$ lancers ?\n2. Afficher la fréquence après $10$, $100$, $1\\,000$ et $2\\,000$ lancers.\n3. Quelle propriété du cours ces résultats illustrent-ils ?\n4. Construire la liste des nombres de lancers $n$, de $100$ à $2\\,000$, pour lesquels la fréquence s'écarte de $\\dfrac{1}{6}$ de plus de $0{,}05$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Indices et nombres de lancers\n\n::: methode\nLa boucle fait $2\\,000$ tours et ajoute une fréquence à chaque tour. La première fréquence, celle du lancer $1$, a l'indice $0$.\n:::\n\n::: resultat\n`f` a $2\\,000$ éléments ; la fréquence après $n$ lancers est `f[n - 1]`.\n:::\n\n## Question 2 : Quatre fréquences\n\n::: methode\nLa fréquence après $n$ lancers est `f[n - 1]` (question 1).\n:::\n\n::: etape Programme\n```python\nN = [10, 100, 1000, 2000]\nfor n in N:\n    x = round(f[n - 1], 4)\n    print(n, x)\n```\n\n```console\n10 0.1\n100 0.17\n1000 0.177\n2000 0.165\n```\n:::\n\n::: attention\nÉcrire `f[n]` décale tout d'un rang, et `f[2000]` provoque une erreur `IndexError` : le dernier indice est $1\\,999$.\n:::\n\n::: resultat\nAprès $10$, $100$, $1\\,000$ et $2\\,000$ lancers, les fréquences sont $0{,}1$ ; $0{,}17$ ; $0{,}177$ ; $0{,}165$.\n:::\n\n## Question 3 : Loi des grands nombres\n\n::: methode\nOn compare les fréquences obtenues à la probabilité $\\frac{1}{6}$ quand $n$ augmente.\n:::\n\n::: etape Interprétation\nLa fréquence des « 6 » est la moyenne de $n$ variables de Bernoulli indépendantes de paramètre $p = \\dfrac{1}{6} \\approx 0{,}167$. D'après la loi des grands nombres, elle se rapproche de $p$ quand $n$ devient grand.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLes fréquences fluctuent beaucoup au début, puis se stabilisent autour de $\\dfrac{1}{6}$ : c'est la loi des grands nombres.\n:::\n\n## Question 4 : Les grands écarts\n\n::: methode\nOn parcourt les nombres de lancers $n$ de $100$ à $2\\,000$ et l'on garde ceux pour lesquels $\\left|f_n - \\frac{1}{6}\\right| \\gt 0{,}05$.\n:::\n\n::: etape Programme\n```python\np = 1 / 6\nR = range(100, 2001)\nG = [n for n in R\n     if abs(f[n-1]-p) > 0.05]\nprint(len(G))\n```\n\n```console\n0\n```\n:::\n\n::: resultat\nLa liste est vide : à partir de $100$ lancers, la fréquence reste toujours à moins de $0{,}05$ de $\\dfrac{1}{6}$ dans cette simulation.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2\\,000$ éléments ; la fréquence après $n$ lancers est `f[n - 1]`.\n2. $0{,}1$ ; $0{,}17$ ; $0{,}177$ ; $0{,}165$.\n3. La loi des grands nombres : la fréquence se rapproche de $\\dfrac{1}{6}$.\n4. La liste est vide : aucun écart supérieur à $0{,}05$ à partir de $100$ lancers.",
+   "titre": "Entraînement - Fréquences successives et loi des grands nombres",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn lance $2\\,000$ fois un dé équilibré. Après chaque lancer, le programme ajoute à la liste `f` la fréquence des « 6 » obtenus depuis le début ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import randint, seed\n\nseed(2026)\nc = 0\nf = []\nfor n in range(1, 2001):\n    if randint(1, 6) == 6:\n        c = c + 1\n    f.append(c / n)\n```\n\n[IMAGE_1]\n\n1. Combien la liste `f` a-t-elle d'éléments ? Quel élément de `f` donne la fréquence après $n$ lancers ?\n2. Afficher la fréquence après $10$, $100$, $1\\,000$ et $2\\,000$ lancers.\n3. Quelle propriété du cours ces résultats illustrent-ils ?\n4. Construire la liste des nombres de lancers $n$, de $100$ à $2\\,000$, pour lesquels la fréquence s'écarte de $\\dfrac{1}{6}$ de plus de $0{,}05$."
+  },
+  {
+   "id": 5535,
+   "question": "<!-- optitab:1 -->\nOn note $E = \\{1, 2, 3, 4, 5\\}$. Une partie à $2$ éléments $\\{a, b\\}$ s'écrit une seule fois si l'on impose $a \\lt b$.\n\n[IMAGE_1]\n\n1. Écrire en compréhension la liste `C2` des parties à $2$ éléments de $E$, chacune écrite `[a, b]` avec $a \\lt b$. Combien y en a-t-il ?\n2. Écrire de même la liste `C3` des parties à $3$ éléments. Expliquer pourquoi `C2` et `C3` ont le même nombre d'éléments.\n3. On choisit au hasard une partie à $2$ éléments. Construire la liste des parties qui contiennent $5$ et calculer la probabilité que la partie choisie contienne $5$.\n4. Construire la liste des sommes $a + b$ des parties de `C2`. Quelle est la probabilité que la somme vaille $7$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Parties à $2$ éléments\n\n::: methode\nDeux `for` imbriqués et la condition `a < b` : chaque partie n'est obtenue qu'une fois, dans l'ordre croissant.\n:::\n\n::: etape Programme\n```python\nE = [1, 2, 3, 4, 5]\nC2 = [[a, b] for a in E\n      for b in E if a < b]\nprint(len(C2))\nprint(C2[0], C2[9])\n```\n\n```console\n10\n[1, 2] [4, 5]\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\nIl y a $10$ parties à $2$ éléments : on retrouve $\\dbinom{5}{2} = \\dfrac{5 \\times 4}{2} = 10$.\n:::\n\n::: attention Erreur fréquente\nOublier la condition `a < b` : chaque partie serait comptée deux fois (par exemple `[1, 2]` et `[2, 1]`), et l’on obtiendrait aussi des listes comme `[3, 3]`.\n:::\n\n## Question 2 : Parties à $3$ éléments\n\n::: methode\nTrois `for` imbriqués et la condition `a < b < c` : chaque partie n’apparaît qu’une fois.\n:::\n\n::: etape Programme\n```python\nC3 = [[a, b, c]\n      for a in E for b in E\n      for c in E\n      if a < b < c]\nprint(len(C3))\n```\n\n```console\n10\n```\n:::\n\n::: etape Pourquoi le même nombre\nChoisir les $3$ éléments d'une partie revient à choisir les $2$ éléments qui n'y sont pas : $\\dbinom{5}{3} = \\dbinom{5}{2} = 10$.\n:::\n\n::: resultat\n`C3` a $10$ éléments, car $\\dbinom{5}{3} = \\dbinom{5}{5 - 3} = \\dbinom{5}{2}$.\n:::\n\n## Question 3 : Parties qui contiennent $5$\n\n::: methode\nLe test `5 in p` est vrai si $5$ est un élément de la partie `p`.\n:::\n\n```python\nA = [p for p in C2 if 5 in p]\nprint(A)\n```\n\n```console\n[[1, 5], [2, 5], [3, 5], [4, 5]]\n```\n\n::: resultat\n$4$ parties sur $10$ contiennent $5$ : la probabilité est $\\dfrac{4}{10} = 0{,}4$.\n:::\n\n## Question 4 : Somme égale à $7$\n\n::: methode\n`p[0]` et `p[1]` sont les deux éléments de la partie `p`.\n:::\n\n```python\nS = [p[0] + p[1] for p in C2]\nprint(S)\nprint(S.count(7))\n```\n\n```console\n[3, 4, 5, 6, 5, 6, 7, 7, 8, 9]\n2\n```\n\n::: resultat\nLes parties $\\{2, 5\\}$ et $\\{3, 4\\}$ ont pour somme $7$ : la probabilité est $\\dfrac{2}{10} = 0{,}2$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Deux `for` et le filtre `a < b` : $10 = \\dbinom{5}{2}$ parties.\n2. Condition `a < b < c` : $10$ parties, car $\\dbinom{5}{3} = \\dbinom{5}{2}$.\n3. `[p for p in C2 if 5 in p]` : $4$ parties, probabilité $0{,}4$.\n4. `[p[0] + p[1] for p in C2]` : la somme $7$ apparaît $2$ fois, probabilité $0{,}2$.",
+   "titre": "Entraînement - Lister les combinaisons d'un petit ensemble",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn note $E = \\{1, 2, 3, 4, 5\\}$. Une partie à $2$ éléments $\\{a, b\\}$ s'écrit une seule fois si l'on impose $a \\lt b$.\n\n[IMAGE_1]\n\n1. Écrire en compréhension la liste `C2` des parties à $2$ éléments de $E$, chacune écrite `[a, b]` avec $a \\lt b$. Combien y en a-t-il ?\n2. Écrire de même la liste `C3` des parties à $3$ éléments. Expliquer pourquoi `C2` et `C3` ont le même nombre d'éléments.\n3. On choisit au hasard une partie à $2$ éléments. Construire la liste des parties qui contiennent $5$ et calculer la probabilité que la partie choisie contienne $5$.\n4. Construire la liste des sommes $a + b$ des parties de `C2`. Quelle est la probabilité que la somme vaille $7$ ?"
+  },
+  {
+   "id": 838,
+   "question": "<!-- optitab:1 -->\nOn note $E = \\{1, 2, …, 30\\}$, $A$ l'ensemble des multiples de $3$ de $E$ et $B$ celui des multiples de $5$. En Python, `E = range(1, 31)` et le test `x % 3 == 0` est vrai quand $x$ est un multiple de $3$.\n\n[IMAGE_1]\n\n1. Écrire en compréhension les listes `A` et `B`. Combien ont-elles d'éléments ?\n2. Écrire en compréhension la liste `I` des éléments de $A \\cap B$ et la liste `U` des éléments de $A \\cup B$.\n3. Vérifier la formule\n$$\n\\begin{aligned}\n\\mathrm{card}(A \\cup B) &= \\mathrm{card}(A) + \\mathrm{card}(B) \\\\\n&\\quad - \\mathrm{card}(A \\cap B)\n\\end{aligned}\n$$\n4. Que représente la liste `C` ci-dessous ? Combien a-t-elle d'éléments ?\n\n```python\nE = range(1, 31)\nC = [x for x in E\n     if not (x % 3 == 0\n             or x % 5 == 0)]\n```\n\n5. Écrire en compréhension la liste des diviseurs de $36$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les listes `A` et `B`\n\n::: methode\nOn garde les éléments de `E` qui vérifient la propriété : `[x for x in E if …]`.\n:::\n\n::: etape Programme\n```python\nE = range(1, 31)\nA = [x for x in E\n     if x % 3 == 0]\nB = [x for x in E\n     if x % 5 == 0]\nprint(len(A), len(B))\n```\n\n```console\n10 6\n```\n:::\n\n::: resultat\n$A = \\{3, 6, 9, …, 30\\}$ a $10$ éléments et $B = \\{5, 10, 15, 20, 25, 30\\}$ en a $6$.\n:::\n\n## Question 2 : Intersection et réunion\n\n::: methode\n« Et » (`and`) donne l'intersection, « ou » (`or`) donne la réunion.\n:::\n\n::: etape Programme\n```python\nI = [x for x in E\n     if x % 3 == 0\n     and x % 5 == 0]\nU = [x for x in E\n     if x % 3 == 0\n     or x % 5 == 0]\nprint(I)\nprint(len(U))\n```\n\n```console\n[15, 30]\n14\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\n$A \\cap B = \\{15, 30\\}$ (les multiples de $15$) et $A \\cup B$ a $14$ éléments.\n:::\n\n::: attention Erreur fréquente\nUtiliser `or` pour l’intersection : « et » (`and`) donne l’intersection, « ou » (`or`) donne la réunion.\n:::\n\n## Question 3 : La formule du cardinal\n\n::: methode\nOn remplace chaque cardinal par la longueur de la liste correspondante.\n:::\n\n::: etape Vérification\n$$\n\\begin{aligned}\n&\\mathrm{card}(A) + \\mathrm{card}(B) - \\mathrm{card}(A \\cap B) \\\\\n&= 10 + 6 - 2 = 14 = \\mathrm{card}(A \\cup B)\n\\end{aligned}\n$$\n\nLes éléments $15$ et $30$ sont comptés deux fois dans $\\mathrm{card}(A) + \\mathrm{card}(B)$ : on les retire une fois.\n:::\n\n::: resultat\nLa formule est vérifiée : $14 = 10 + 6 - 2$.\n:::\n\n## Question 4 : Le complémentaire\n\n::: methode\n`not (condition)` est vrai quand la condition est fausse : on obtient le complémentaire de $A \\cup B$ dans $E$.\n:::\n\n::: etape Exécution\n```python\nC = [x for x in E\n     if not (x % 3 == 0\n             or x % 5 == 0)]\nprint(len(C))\n```\n\n```console\n16\n```\n:::\n\n::: resultat\nC'est la liste des entiers de $1$ à $30$ qui ne sont multiples ni de $3$ ni de $5$, c'est-à-dire $\\overline{A \\cup B}$ : $30 - 14 = 16$ éléments.\n:::\n\n## Question 5 : Diviseurs de $36$\n\n::: methode\n$d$ divise $36$ quand le reste de la division de $36$ par $d$ est nul : `36 % d == 0`.\n:::\n\n```python\nD = [d for d in range(1, 37)\n     if 36 % d == 0]\nprint(D)\n```\n\n```console\n[1, 2, 3, 4, 6, 9, 12, 18, 36]\n```\n\n::: resultat\n$36$ a $9$ diviseurs : $1$, $2$, $3$, $4$, $6$, $9$, $12$, $18$, $36$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Filtres `x % 3 == 0` pour `A` ($10$ éléments) et `x % 5 == 0` pour `B` ($6$ éléments).\n2. `and` pour `I = [15, 30]`, `or` pour `U` ($14$ éléments).\n3. $10 + 6 - 2 = 14$.\n4. Le complémentaire de $A \\cup B$ : $16$ éléments.\n5. Filtre `36 % d == 0` sur `range(1, 37)` : $9$ diviseurs.",
+   "titre": "Entraînement - Listes en compréhension et ensembles",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn note $E = \\{1, 2, …, 30\\}$, $A$ l'ensemble des multiples de $3$ de $E$ et $B$ celui des multiples de $5$. En Python, `E = range(1, 31)` et le test `x % 3 == 0` est vrai quand $x$ est un multiple de $3$.\n\n[IMAGE_1]\n\n1. Écrire en compréhension les listes `A` et `B`. Combien ont-elles d'éléments ?\n2. Écrire en compréhension la liste `I` des éléments de $A \\cap B$ et la liste `U` des éléments de $A \\cup B$.\n3. Vérifier la formule\n$$\n\\begin{aligned}\n\\mathrm{card}(A \\cup B) &= \\mathrm{card}(A) + \\mathrm{card}(B) \\\\\n&\\quad - \\mathrm{card}(A \\cap B)\n\\end{aligned}\n$$\n4. Que représente la liste `C` ci-dessous ? Combien a-t-elle d'éléments ?\n\n```python\nE = range(1, 31)\nC = [x for x in E\n     if not (x % 3 == 0\n             or x % 5 == 0)]\n```\n\n5. Écrire en compréhension la liste des diviseurs de $36$."
+  },
+  {
+   "id": 5536,
+   "question": "<!-- optitab:1 -->\nUn QCM comporte $5$ questions ; un candidat répond au hasard et chaque réponse est juste avec la probabilité $0{,}4$, indépendamment des autres. $X$ est le nombre de réponses justes. Le programme suivant simule $10\\,000$ candidats ; `seed(2026)` fixe la graine, pour que le programme donne toujours le même résultat.\n\n```python\nfrom random import random, seed\n\nseed(2026)\nR = []\nfor i in range(10000):\n    x = 0\n    for k in range(5):\n        if random() < 0.4:\n            x = x + 1\n    R.append(x)\n```\n\n[IMAGE_1]\n\n1. Que contient la liste `R` ? Quelle est la loi de $X$ ?\n2. Construire la liste `E` des effectifs des valeurs $0$ à $5$, puis la liste `F` des fréquences.\n3. Construire la liste `P` des probabilités $P(X = k)$ et calculer le plus grand écart entre une fréquence et la probabilité correspondante.\n4. Calculer la moyenne des valeurs de `R` et la comparer à l'espérance de $X$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La liste `R` et la loi de $X$\n\n::: methode\nOn suit le programme : la boucle intérieure simule les $5$ réponses d’un candidat.\n:::\n\n::: etape Lecture du programme\nChaque tour de la boucle intérieure simule une réponse, juste avec la probabilité $0{,}4$ ; `x` compte les réponses justes et la valeur est ajoutée à `R`. `R` contient donc $10\\,000$ valeurs simulées de $X$.\n:::\n\n::: resultat\n$X$ compte les succès de $5$ épreuves de Bernoulli indépendantes de paramètre $0{,}4$ : $X$ suit la loi $\\mathcal{B}(5\\,;0{,}4)$.\n:::\n\n## Question 2 : Effectifs et fréquences\n\n::: methode\n`R.count(k)` donne le nombre de valeurs de `R` égales à `k` ; une fréquence est un effectif divisé par $10\\,000$.\n:::\n\n::: etape Programme\n```python\nE = [R.count(k)\n     for k in range(6)]\nF = [e / 10000 for e in E]\nfor k in range(6):\n    print(k, E[k], F[k])\n```\n\n```console\n0 811 0.0811\n1 2490 0.249\n2 3494 0.3494\n3 2304 0.2304\n4 799 0.0799\n5 102 0.0102\n```\n:::\n\n::: resultat\nLa liste `F` contient les fréquences des valeurs $0$ à $5$ ; leur somme vaut $1$.\n:::\n\n::: attention Erreur fréquente\nDiviser les effectifs par $6$, le nombre de valeurs, au lieu de $10\\,000$, le nombre de simulations.\n:::\n\n## Question 3 : Probabilités et écart\n\n::: methode\nOn utilise $P(X = k) = \\dbinom{5}{k}\\,0{,}4^k\\,0{,}6^{5-k}$ ; on calcule la liste des écarts $|F[k] - P[k]|$ avec `abs`, puis son maximum.\n:::\n\n::: etape Programme\n```python\nfrom math import comb\n\nP = [comb(5, k) * 0.4**k\n     * 0.6**(5 - k)\n     for k in range(6)]\nd = [abs(F[k] - P[k])\n     for k in range(6)]\nprint(round(max(d), 4))\n```\n\n```console\n0.0102\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\nLes fréquences sont très proches des probabilités : le plus grand écart vaut environ $0{,}01$.\n:::\n\n## Question 4 : Moyenne et espérance\n\n::: methode\nLa moyenne d’une liste est `sum(R) / len(R)` ; on la compare à l’espérance $E(X) = np$.\n:::\n\n::: etape Programme\n```python\nprint(sum(R) / len(R))\n```\n\n```console\n2.0096\n```\n:::\n\n::: resultat\nLa moyenne des valeurs simulées, $2{,}0096$, est proche de l'espérance $E(X) = 5 \\times 0{,}4 = 2$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $10\\,000$ valeurs simulées de $X$, qui suit $\\mathcal{B}(5\\,;0{,}4)$.\n2. Effectifs avec `R.count(k)`, fréquences `e / 10000`.\n3. Liste `P` des probabilités binomiales ; plus grand écart $\\approx 0{,}01$.\n4. Moyenne proche de $E(X) = 2$.",
+   "titre": "Entraînement - Simuler une loi binomiale avec des listes",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn QCM comporte $5$ questions ; un candidat répond au hasard et chaque réponse est juste avec la probabilité $0{,}4$, indépendamment des autres. $X$ est le nombre de réponses justes. Le programme suivant simule $10\\,000$ candidats ; `seed(2026)` fixe la graine, pour que le programme donne toujours le même résultat.\n\n```python\nfrom random import random, seed\n\nseed(2026)\nR = []\nfor i in range(10000):\n    x = 0\n    for k in range(5):\n        if random() < 0.4:\n            x = x + 1\n    R.append(x)\n```\n\n[IMAGE_1]\n\n1. Que contient la liste `R` ? Quelle est la loi de $X$ ?\n2. Construire la liste `E` des effectifs des valeurs $0$ à $5$, puis la liste `F` des fréquences.\n3. Construire la liste `P` des probabilités $P(X = k)$ et calculer le plus grand écart entre une fréquence et la probabilité correspondante.\n4. Calculer la moyenne des valeurs de `R` et la comparer à l'espérance de $X$."
+  },
+  {
+   "id": 839,
+   "question": "<!-- optitab:1 -->\nPour tout entier naturel $n$, on pose $S_n = 1 + \\dfrac{1}{2} + \\dfrac{1}{2^2} + \\dots + \\dfrac{1}{2^n}$. Le programme suivant construit la liste `T` des termes $\\dfrac{1}{2^k}$ et la liste `S` des sommes $S_0$ à $S_{10}$.\n\n```python\nT = [0.5**k for k in range(11)]\nS = [T[0]]\nfor k in range(1, 11):\n    S.append(S[-1] + T[k])\n```\n\n[IMAGE_1]\n\n1. Calculer $S_0$, $S_1$, $S_2$ et $S_3$.\n2. Expliquer comment la liste `S` est construite. Que valent `S[3]` et `S[10]` ?\n3. Démontrer que $S_n = 2 - \\dfrac{1}{2^n}$, puis déterminer la limite de $(S_n)$.\n4. Écrire un programme qui détermine le plus petit $n$ tel que $2 - S_n \\lt 10^{-6}$. Retrouver ce résultat par le calcul.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Premières sommes\n\n::: methode\nOn ajoute à chaque fois le terme suivant $\\frac{1}{2^k}$ à la somme précédente.\n:::\n\n::: etape Calculs\n$S_0 = 1$, $S_1 = 1 + 0{,}5 = 1{,}5$, $S_2 = 1{,}5 + 0{,}25 = 1{,}75$ et $S_3 = 1{,}75 + 0{,}125 = 1{,}875$.\n:::\n\n::: resultat\n$S_0 = 1$ ; $S_1 = 1{,}5$ ; $S_2 = 1{,}75$ ; $S_3 = 1{,}875$.\n:::\n\n## Question 2 : Construction de `S`\n\n::: methode\n$S_k = S_{k-1} + \\dfrac{1}{2^k}$ : chaque somme est la précédente, `S[-1]`, augmentée du terme `T[k]`.\n:::\n\n::: etape Exécution\n```python\nprint(S[3])\nprint(S[10])\n```\n\n```console\n1.875\n1.9990234375\n```\n:::\n\n::: resultat\n`S` part de `[1]` et reçoit `S[-1] + T[k]` pour $k$ de $1$ à $10$ ; `S[3]` $= 1{,}875$ et `S[10]` $\\approx 1{,}9990$.\n:::\n\n## Question 3 : Formule et limite\n\n::: methode\n$S_n$ est la somme des $n + 1$ premiers termes d'une suite géométrique de premier terme $1$ et de raison $q = \\dfrac{1}{2}$.\n:::\n\n::: etape Somme géométrique\n$$\n\\begin{aligned}\nS_n &= \\frac{1 - q^{n+1}}{1 - q} = \\frac{1 - \\frac{1}{2^{n+1}}}{\\frac{1}{2}} \\\\\n&= 2 - \\frac{2}{2^{n+1}} = 2 - \\frac{1}{2^n}\n\\end{aligned}\n$$\n:::\n\n::: etape Limite\nComme $-1 \\lt \\dfrac{1}{2} \\lt 1$, $\\lim\\limits_{n \\to +\\infty} \\dfrac{1}{2^n} = 0$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$S_n = 2 - \\dfrac{1}{2^n}$ et la suite $(S_n)$ converge vers $2$.\n:::\n\n## Question 4 : Seuil $10^{-6}$\n\n::: methode\nOn ajoute des sommes à la liste **tant que** l'écart $2 - S_n$ est supérieur ou égal à $10^{-6}$.\n:::\n\n::: etape Programme\n```python\nS = [1]\nn = 0\nwhile 2 - S[-1] >= 1e-6:\n    n = n + 1\n    S.append(S[-1] + 0.5**n)\nprint(n)\n```\n\n```console\n20\n```\n\n`1e-6` est l'écriture de $10^{-6}$ en Python.\n:::\n\n::: etape Par le calcul\n$$\n\\begin{aligned}\n2 - S_n \\lt 10^{-6} &\\iff \\frac{1}{2^n} \\lt 10^{-6} \\\\\n&\\iff 2^n \\gt 10^6 \\\\\n&\\iff n \\gt \\frac{6\\ln(10)}{\\ln(2)} \\approx 19{,}93\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe plus petit entier est $n = 20$.\n:::\n\n::: attention Erreur fréquente\nÉcrire la condition de la boucle à l’envers : on continue **tant que** l’écart est supérieur ou égal à $10^{-6}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $S_0 = 1$, $S_1 = 1{,}5$, $S_2 = 1{,}75$, $S_3 = 1{,}875$.\n2. Ajouts successifs de `S[-1] + T[k]` ; `S[3]` $= 1{,}875$, `S[10]` $\\approx 1{,}9990$.\n3. Somme géométrique : $S_n = 2 - \\dfrac{1}{2^n}$, de limite $2$.\n4. $n = 20$, car $2^{20} \\gt 10^6 \\ge 2^{19}$.",
+   "titre": "Entraînement - Sommes partielles et limite",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour tout entier naturel $n$, on pose $S_n = 1 + \\dfrac{1}{2} + \\dfrac{1}{2^2} + \\dots + \\dfrac{1}{2^n}$. Le programme suivant construit la liste `T` des termes $\\dfrac{1}{2^k}$ et la liste `S` des sommes $S_0$ à $S_{10}$.\n\n```python\nT = [0.5**k for k in range(11)]\nS = [T[0]]\nfor k in range(1, 11):\n    S.append(S[-1] + T[k])\n```\n\n[IMAGE_1]\n\n1. Calculer $S_0$, $S_1$, $S_2$ et $S_3$.\n2. Expliquer comment la liste `S` est construite. Que valent `S[3]` et `S[10]` ?\n3. Démontrer que $S_n = 2 - \\dfrac{1}{2^n}$, puis déterminer la limite de $(S_n)$.\n4. Écrire un programme qui détermine le plus petit $n$ tel que $2 - S_n \\lt 10^{-6}$. Retrouver ce résultat par le calcul."
+  },
+  {
+   "id": 840,
+   "question": "<!-- optitab:1 -->\nLe 1er janvier 2026, Léa place $1\\,000$ € sur un compte rémunéré à $2\\,\\%$ par an ; chaque 1er janvier suivant, elle y ajoute $100$ €. On note $u_n$ le capital (en euros) au 1er janvier de l'année $2026 + n$ : $u_0 = 1\\,000$ et $u_{n+1} = 1{,}02\\,u_n + 100$.\n\n[IMAGE_1]\n\n1. Calculer $u_1$ et $u_2$.\n2. Compléter le programme pour qu'il affiche le rang $n$ à partir duquel le capital atteint au moins $2\\,000$ €.\n\n```python\nu = [1000]\nwhile …:\n    u.append(…)\nprint(len(u) - 1)\n```\n\n3. Le programme affiche $8$. Afficher les deux derniers termes de la liste et interpréter.\n4. On admet que $u_n = 6\\,000 \\times 1{,}02^n - 5\\,000$. Retrouver le résultat par le calcul.\n5. Les intérêts de l'année $2026 + n$ valent $0{,}02\\,u_n$. Construire la liste des intérêts des années 2026 à 2033, puis calculer leur somme.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Premiers termes\n\n::: methode\nOn applique la relation de récurrence avec $n = 0$, puis avec $n = 1$.\n:::\n\n::: etape Calculs\n$$\n\\begin{aligned}\nu_1 &= 1{,}02 \\times 1\\,000 + 100 = 1\\,120 \\\\\nu_2 &= 1{,}02 \\times 1\\,120 + 100 = 1\\,242{,}4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$u_1 = 1\\,120$ € et $u_2 = 1\\,242{,}40$ €.\n:::\n\n## Question 2 : Compléter le programme\n\n::: methode\nOn ajoute des termes **tant que** le dernier, `u[-1]`, est inférieur à $2\\,000$. À la sortie, `u[-1]` est le premier terme supérieur ou égal à $2\\,000$.\n:::\n\n::: etape Programme complet\n```python\nu = [1000]\nwhile u[-1] < 2000:\n    x = 1.02 * u[-1] + 100\n    u.append(x)\nprint(len(u) - 1)\n```\n\n```console\n8\n```\n:::\n\n::: attention\nLe rang du dernier terme est `len(u) - 1` et non `len(u)` : la liste contient $u_0$, …, $u_8$, soit $9$ éléments.\n:::\n\n::: resultat\nLes trous sont `u[-1] < 2000` et `1.02 * u[-1] + 100` (calculé ici dans la variable `x`).\n:::\n\n## Question 3 : Les deux derniers termes\n\n::: etape Exécution\n```python\nprint(round(u[-2], 2))\nprint(round(u[-1], 2))\n```\n\n```console\n1892.11\n2029.96\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\n$u_7 \\approx 1\\,892{,}11 \\lt 2\\,000$ et $u_8 \\approx 2\\,029{,}96 \\ge 2\\,000$ : le capital atteint $2\\,000$ € le 1er janvier $2026 + 8 = 2034$.\n:::\n\n## Question 4 : Par le calcul\n\n::: methode\nOn isole $1{,}02^n$, puis on applique la fonction $\\ln$, strictement croissante.\n:::\n\n::: etape Résolution\n$$\n\\begin{aligned}\nu_n \\ge 2\\,000 &\\iff 6\\,000 \\times 1{,}02^n \\ge 7\\,000 \\\\\n&\\iff 1{,}02^n \\ge \\frac{7}{6} \\\\\n&\\iff n \\ge \\frac{\\ln(7/6)}{\\ln(1{,}02)}\n\\end{aligned}\n$$\n\ncar $\\ln(1{,}02) \\gt 0$ ; et $\\dfrac{\\ln(7/6)}{\\ln(1{,}02)} \\approx 7{,}78$.\n:::\n\n::: resultat\nLe plus petit entier est $n = 8$ : on retrouve l'année 2034.\n:::\n\n## Question 5 : La liste des intérêts\n\n::: methode\nOn parcourt les indices $0$ à $7$ de `u` (années 2026 à 2033) et l'on calcule $0{,}02\\,u_n$ en compréhension.\n:::\n\n::: etape Programme\n```python\nI = [0.02 * u[n]\n     for n in range(8)]\nprint(len(I))\nprint(round(sum(I), 2))\n```\n\n```console\n8\n229.96\n```\n:::\n\n::: etape Contrôle\nLe capital est passé de $1\\,000$ à $u_8$ grâce aux $8$ versements de $100$ € et aux intérêts : $u_8 - 1\\,000 - 800 \\approx 229{,}96$.\n:::\n\n::: resultat\nLes intérêts des années 2026 à 2033 s'élèvent à $229{,}96$ € au total.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $u_1 = 1\\,120$ et $u_2 = 1\\,242{,}4$.\n2. `while u[-1] < 2000:` et `u.append(x)`, avec `x = 1.02 * u[-1] + 100`.\n3. $u_7 \\approx 1\\,892{,}11$ et $u_8 \\approx 2\\,029{,}96$ : $2\\,000$ € atteints en 2034.\n4. $n \\ge \\dfrac{\\ln(7/6)}{\\ln(1{,}02)} \\approx 7{,}78$, donc $n = 8$.\n5. Liste en compréhension des `0.02 * u[n]` ; somme $\\approx 229{,}96$ €.",
+   "titre": "Entraînement - Termes d'une suite et seuil avec une liste",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe 1er janvier 2026, Léa place $1\\,000$ € sur un compte rémunéré à $2\\,\\%$ par an ; chaque 1er janvier suivant, elle y ajoute $100$ €. On note $u_n$ le capital (en euros) au 1er janvier de l'année $2026 + n$ : $u_0 = 1\\,000$ et $u_{n+1} = 1{,}02\\,u_n + 100$.\n\n[IMAGE_1]\n\n1. Calculer $u_1$ et $u_2$.\n2. Compléter le programme pour qu'il affiche le rang $n$ à partir duquel le capital atteint au moins $2\\,000$ €.\n\n```python\nu = [1000]\nwhile …:\n    u.append(…)\nprint(len(u) - 1)\n```\n\n3. Le programme affiche $8$. Afficher les deux derniers termes de la liste et interpréter.\n4. On admet que $u_n = 6\\,000 \\times 1{,}02^n - 5\\,000$. Retrouver le résultat par le calcul.\n5. Les intérêts de l'année $2026 + n$ valent $0{,}02\\,u_n$. Construire la liste des intérêts des années 2026 à 2033, puis calculer leur somme."
+  },
+  {
+   "id": 5539,
+   "question": "<!-- optitab:1 -->\nUn pion part de la position $0$ sur un axe gradué. À chaque étape, il avance de $1$ ou recule de $1$, avec la même probabilité $0{,}5$, indépendamment des étapes précédentes. Le programme range dans la liste `P` les positions successives au cours de $20$ étapes ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import random, seed\n\nseed(2026)\nP = [0]\nfor k in range(20):\n    if random() < 0.5:\n        P.append(P[-1] + 1)\n    else:\n        P.append(P[-1] - 1)\n```\n\n[IMAGE_1]\n\n1. Combien la liste `P` a-t-elle d'éléments ? Que représente `P[k]` ?\n2. Déterminer la position finale, la position la plus haute et la plus basse, et les étapes où le pion revient en $0$.\n3. Expliquer pourquoi le pion ne peut revenir en $0$ qu'après un nombre pair d'étapes.\n4. On note $S$ le nombre d'étapes où le pion avance et $X_{20}$ sa position finale. Exprimer $X_{20}$ en fonction de $S$ ; en déduire $E(X_{20})$ et $P(X_{20} = 0)$.\n5. Simuler $10\\,000$ marches de $20$ étapes et calculer la fréquence des marches qui finissent en $0$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La liste `P`\n\n::: methode\nOn compte les éléments de la liste : la position de départ, puis une position par étape.\n:::\n\n::: etape Lecture du programme\n`P` part de `[0]` et reçoit une position à chacune des $20$ étapes : elle a $21$ éléments. `P[k]` est la position du pion après $k$ étapes ; `P[0]` $= 0$ est la position de départ.\n:::\n\n::: resultat\n`P` a $21$ éléments ; `P[k]` est la position après $k$ étapes.\n:::\n\n## Question 2 : Lire la marche\n\n::: methode\nOn utilise `P[-1]`, `max`, `min`, et une liste en compréhension parcourue par les indices pour repérer les retours en $0$.\n:::\n\n::: etape Programme\n```python\nprint(P[-1])\nprint(max(P), min(P))\nZ = [k for k in range(1, 21)\n     if P[k] == 0]\nprint(Z)\n```\n\n```console\n-8\n1 -8\n[2, 6]\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa position finale est $-8$ ; le pion est monté jusqu'à $1$ et descendu jusqu'à $-8$ ; il est revenu en $0$ aux étapes $2$ et $6$.\n:::\n\n## Question 3 : Retours en $0$ et parité\n\n::: etape Raisonnement\nAprès $k$ étapes, si le pion a avancé $a$ fois et reculé $r$ fois, alors $a + r = k$ et sa position vaut $a - r$. Il est en $0$ si $a = r$, et alors $k = 2a$ est pair.\n:::\n\n::: resultat\nUn retour en $0$ n'est possible qu'après un nombre pair d'étapes, ce que confirme la liste `[2, 6]`.\n:::\n\n## Question 4 : Loi de la position finale\n\n::: methode\nLes $20$ étapes sont des épreuves de Bernoulli indépendantes de succès « avancer », de probabilité $0{,}5$ : $S$ suit la loi $\\mathcal{B}(20\\,;0{,}5)$.\n:::\n\n::: etape Expression de $X_{20}$\nLe pion avance $S$ fois et recule $20 - S$ fois : $X_{20} = S - (20 - S) = 2S - 20$.\n:::\n\n::: etape Espérance et probabilité\n$E(S) = 20 \\times 0{,}5 = 10$, donc $E(X_{20}) = 2 \\times 10 - 20 = 0$.\n\n$X_{20} = 0 \\iff S = 10$, donc\n$$P(X_{20} = 0) = \\dbinom{20}{10} \\times 0{,}5^{20} \\approx 0{,}176$$\n:::\n\n::: resultat\n$X_{20} = 2S - 20$, $E(X_{20}) = 0$ et $P(X_{20} = 0) \\approx 0{,}176$.\n:::\n\n::: attention Erreur fréquente\nCroire que $X_{20}$ suit une loi binomiale : c’est $S$ qui suit $\\mathcal{B}(20\\,;0{,}5)$ ; $X_{20} = 2S - 20$ prend aussi des valeurs négatives.\n:::\n\n## Question 5 : Simulation de $10\\,000$ marches\n\n::: methode\nOn n'a besoin que de la position finale : une fonction la calcule sans garder la liste.\n:::\n\n::: etape Programme\n```python\ndef finale(n):\n    x = 0\n    for k in range(n):\n        if random() < 0.5:\n            x = x + 1\n        else:\n            x = x - 1\n    return x\n\nseed(2026)\nc = 0\nfor j in range(10000):\n    if finale(20) == 0:\n        c = c + 1\nprint(c / 10000)\n```\n\n```console\n0.1837\n```\n:::\n\n::: resultat\nLa fréquence observée, $0{,}1837$, est proche de $P(X_{20} = 0) \\approx 0{,}176$. La marche simulée dans l'énoncé, qui finit en $-8$, est un cas plus rare.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $21$ éléments ; `P[k]` est la position après $k$ étapes.\n2. Position finale $-8$ ; maximum $1$, minimum $-8$ ; retours en $0$ aux étapes $2$ et $6$.\n3. En $0$ après $k$ étapes : $a = r$, donc $k = 2a$ est pair.\n4. $X_{20} = 2S - 20$ avec $S \\sim \\mathcal{B}(20\\,;0{,}5)$ ; $E(X_{20}) = 0$ ; $P(X_{20} = 0) \\approx 0{,}176$.\n5. Fréquence observée proche de $0{,}176$.",
+   "titre": "Problème - Marche aléatoire avec une liste des positions",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn pion part de la position $0$ sur un axe gradué. À chaque étape, il avance de $1$ ou recule de $1$, avec la même probabilité $0{,}5$, indépendamment des étapes précédentes. Le programme range dans la liste `P` les positions successives au cours de $20$ étapes ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import random, seed\n\nseed(2026)\nP = [0]\nfor k in range(20):\n    if random() < 0.5:\n        P.append(P[-1] + 1)\n    else:\n        P.append(P[-1] - 1)\n```\n\n[IMAGE_1]\n\n1. Combien la liste `P` a-t-elle d'éléments ? Que représente `P[k]` ?\n2. Déterminer la position finale, la position la plus haute et la plus basse, et les étapes où le pion revient en $0$.\n3. Expliquer pourquoi le pion ne peut revenir en $0$ qu'après un nombre pair d'étapes.\n4. On note $S$ le nombre d'étapes où le pion avance et $X_{20}$ sa position finale. Exprimer $X_{20}$ en fonction de $S$ ; en déduire $E(X_{20})$ et $P(X_{20} = 0)$.\n5. Simuler $10\\,000$ marches de $20$ étapes et calculer la fréquence des marches qui finissent en $0$."
+  },
+  {
+   "id": 5537,
+   "question": "<!-- optitab:1 -->\nDans une ville, $52\\,\\%$ des électeurs votent pour la candidate A. On interroge au hasard $n = 400$ électeurs (tirage assimilé à un tirage avec remise) et on calcule la fréquence $F$ de votes pour A dans l'échantillon. Le programme simule $200$ sondages ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import random, seed\n\ndef frequence(n, p):\n    c = 0\n    for i in range(n):\n        if random() < p:\n            c = c + 1\n    return c / n\n\nseed(2026)\nL = [frequence(400, 0.52)\n     for j in range(200)]\n```\n\n[IMAGE_1]\n\n**Partie A : simulation**\n\n1. Que contient la liste `L` ? Combien a-t-elle d'éléments ?\n2. Calculer la moyenne des éléments de `L`.\n3. Calculer la proportion des sondages dont la fréquence est dans l'intervalle $[0{,}47\\,;0{,}57]$.\n\n**Partie B : inégalité de Bienaymé-Tchebychev**\n\nOn note $F_n$ la fréquence de votes pour A dans un échantillon de taille $n$ ; $F_n = \\dfrac{X_1 + \\dots + X_n}{n}$ où les $X_i$ sont des variables de Bernoulli indépendantes de paramètre $p = 0{,}52$.\n\n4. Calculer $E(F_n)$ et $V(F_n)$.\n5. Montrer que, pour $n = 400$, $P\\big(|F_n - 0{,}52| \\lt 0{,}05\\big) \\ge 0{,}75$. Comparer avec la partie A.\n6. Écrire un programme qui détermine la plus petite taille $n$ pour laquelle l'inégalité garantit $P\\big(|F_n - 0{,}52| \\ge 0{,}05\\big) \\le 0{,}05$.",
+   "etapes": "<!-- optitab:1 -->\n## Partie A : simulation\n\n## Question 1 : La liste `L`\n\n::: methode\nOn lit la fonction `frequence`, puis la liste en compréhension qui l’appelle $200$ fois.\n:::\n\n::: etape Lecture du programme\n`frequence(400, 0.52)` simule un sondage : $400$ réponses, chacune pour A avec la probabilité $0{,}52$, et renvoie la fréquence des réponses pour A. La liste en compréhension répète $200$ fois ce sondage.\n:::\n\n::: etape Exécution\n```python\nprint(len(L))\nprint(L[0], L[1])\n```\n\n```console\n200\n0.4975 0.5325\n```\n:::\n\n::: resultat\n`L` contient les $200$ fréquences de $200$ sondages simulés.\n:::\n\n## Question 2 : Moyenne des fréquences\n\n::: methode\nLa moyenne des éléments de `L` s’obtient avec `sum(L) / len(L)`.\n:::\n\n::: etape Exécution\n```python\nm = sum(L) / len(L)\nprint(round(m, 4))\n```\n\n```console\n0.5214\n```\n:::\n\n::: resultat\nLa moyenne des $200$ fréquences, environ $0{,}521$, est très proche de $p = 0{,}52$.\n:::\n\n## Question 3 : Proportion dans $[0{,}47\\,;0{,}57]$\n\n::: methode\nOn filtre les fréquences $x$ de la liste telles que $|x - 0{,}52| \\le 0{,}05$, puis on divise leur nombre par $200$.\n:::\n\n::: etape Programme\n```python\nB = [x for x in L\n     if abs(x-0.52) <= 0.05]\nprint(len(B) / len(L))\n```\n\n```console\n0.925\n```\n:::\n\n[IMAGE_2]\n\n::: resultat\n$92{,}5\\,\\%$ des sondages simulés donnent une fréquence dans $[0{,}47\\,;0{,}57]$.\n:::\n\n## Partie B : inégalité de Bienaymé-Tchebychev\n\n## Question 4 : Espérance et variance\n\n::: methode\nLinéarité de l'espérance ; la variance d'une somme de variables **indépendantes** est la somme des variances, et $V(aX) = a^2V(X)$.\n:::\n\n::: etape Calculs\n$E(X_i) = p$ et $V(X_i) = p(1 - p)$, donc\n$$\n\\begin{aligned}\nE(F_n) &= \\frac{np}{n} = p = 0{,}52 \\\\\nV(F_n) &= \\frac{n\\,p(1 - p)}{n^2} = \\frac{0{,}2496}{n}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$E(F_n) = 0{,}52$ et $V(F_n) = \\dfrac{0{,}2496}{n}$.\n:::\n\n## Question 5 : Minoration pour $n = 400$\n\n::: methode\nInégalité de Bienaymé-Tchebychev, pour $\\delta \\gt 0$ :\n$$P\\big(|F_n - E(F_n)| \\ge \\delta\\big) \\le \\frac{V(F_n)}{\\delta^2}$$\n:::\n\n::: etape Application avec $\\delta = 0{,}05$\n$$\n\\begin{aligned}\n\\frac{V(F_{400})}{0{,}05^2} &= \\frac{0{,}2496}{400 \\times 0{,}0025} \\\\\n&= 0{,}2496\n\\end{aligned}\n$$\n\nDonc $P\\big(|F_{400} - 0{,}52| \\ge 0{,}05\\big) \\le 0{,}2496$. Par passage à l'événement contraire :\n$$P\\big(|F_{400} - 0{,}52| \\lt 0{,}05\\big) \\ge 0{,}7504$$\n:::\n\n::: resultat\nLa probabilité est au moins $0{,}75$ ; la simulation donne $0{,}925$ : l'inégalité est vraie mais loin d'être précise.\n:::\n\n::: attention Erreur fréquente\nConfondre majorant et valeur : $0{,}2496$ majore la probabilité de l’écart ; on en déduit seulement que la probabilité contraire est au moins $0{,}7504$.\n:::\n\n## Question 6 : Taille d'échantillon\n\n::: methode\nOn augmente $n$ **tant que** le majorant $\\dfrac{0{,}2496}{n \\times 0{,}05^2}$ est strictement supérieur à $0{,}05$.\n:::\n\n::: etape Programme\n```python\nm = 0.2496 / 0.0025\nn = 1\nwhile m / n > 0.05:\n    n = n + 1\nprint(n)\n```\n\n```console\n1997\n```\n:::\n\n::: etape Vérification par le calcul\n$$\n\\begin{aligned}\n\\frac{0{,}2496}{0{,}0025\\,n} \\le 0{,}05 &\\iff n \\ge \\frac{0{,}2496}{0{,}05 \\times 0{,}0025} \\\\\n&\\iff n \\ge 1\\,996{,}8\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl faut interroger au moins $1\\,997$ électeurs.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Les $200$ fréquences de $200$ sondages simulés de taille $400$.\n2. Moyenne $\\approx 0{,}521$.\n3. Proportion $0{,}925$.\n4. $E(F_n) = 0{,}52$ et $V(F_n) = \\dfrac{0{,}2496}{n}$.\n5. Majorant $0{,}2496$, donc probabilité au moins $0{,}7504$ ; la simulation donne $0{,}925$.\n6. $n = 1\\,997$.",
+   "titre": "Type examen - Sondage, échantillons et inégalité de Bienaymé-Tchebychev",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDans une ville, $52\\,\\%$ des électeurs votent pour la candidate A. On interroge au hasard $n = 400$ électeurs (tirage assimilé à un tirage avec remise) et on calcule la fréquence $F$ de votes pour A dans l'échantillon. Le programme simule $200$ sondages ; `seed(2026)` fixe la graine.\n\n```python\nfrom random import random, seed\n\ndef frequence(n, p):\n    c = 0\n    for i in range(n):\n        if random() < p:\n            c = c + 1\n    return c / n\n\nseed(2026)\nL = [frequence(400, 0.52)\n     for j in range(200)]\n```\n\n[IMAGE_1]\n\n**Partie A : simulation**\n\n1. Que contient la liste `L` ? Combien a-t-elle d'éléments ?\n2. Calculer la moyenne des éléments de `L`.\n3. Calculer la proportion des sondages dont la fréquence est dans l'intervalle $[0{,}47\\,;0{,}57]$.\n\n**Partie B : inégalité de Bienaymé-Tchebychev**\n\nOn note $F_n$ la fréquence de votes pour A dans un échantillon de taille $n$ ; $F_n = \\dfrac{X_1 + \\dots + X_n}{n}$ où les $X_i$ sont des variables de Bernoulli indépendantes de paramètre $p = 0{,}52$.\n\n4. Calculer $E(F_n)$ et $V(F_n)$.\n5. Montrer que, pour $n = 400$, $P\\big(|F_n - 0{,}52| \\lt 0{,}05\\big) \\ge 0{,}75$. Comparer avec la partie A.\n6. Écrire un programme qui détermine la plus petite taille $n$ pour laquelle l'inégalité garantit $P\\big(|F_n - 0{,}52| \\ge 0{,}05\\big) \\le 0{,}05$."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 840,
+   "proprietaire": 105,
+   "position": 1,
+   "image": "cours_images/v1_n99_co105_1_liste_suite.png",
+   "legende": null,
+   "alt_text": "La liste u = [3, 5, 9, 17, 33] en cinq cases, avec les indices 0 à 4 au-dessus et les termes u0 à u4 au-dessous : l'indice est le rang",
+   "title_text": "",
+   "width": 354,
+   "height": 111
+  },
+  {
+   "modele": "CoursImage",
+   "id": 841,
+   "proprietaire": 105,
+   "position": 2,
+   "image": "cours_images/v1_n99_co105_2_venn_cours.png",
+   "legende": null,
+   "alt_text": "Diagramme de Venn dans E = {1, …, 20} : A les multiples de 2, B les multiples de 3, et leur intersection {6, 12, 18}",
+   "title_text": "",
+   "width": 342,
+   "height": 252
+  },
+  {
+   "modele": "CoursImage",
+   "id": 842,
+   "proprietaire": 105,
+   "position": 3,
+   "image": "cours_images/v1_n99_co105_3_urne_remove.png",
+   "legende": null,
+   "alt_text": "Évolution des listes urne et t : au départ [1, 2, 3, 4, 5] et [ ], puis la boule 1 passe de urne à t, puis la boule 4",
+   "title_text": "",
+   "width": 401,
+   "height": 228
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1089,
+   "proprietaire": 105,
+   "position": 4,
+   "image": "cours_images/v1_n99_co105_4_seuil_liste.png",
+   "legende": null,
+   "alt_text": "Termes de la suite u_n = 2 × 1,5^n et seuil 100 : u9 ≈ 76,89 est en dessous, u10 ≈ 115,33 (en vert) est le premier au-dessus",
+   "title_text": "",
+   "width": 412,
+   "height": 288
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1090,
+   "proprietaire": 105,
+   "position": 5,
+   "image": "cours_images/v1_n99_co105_5_histo_binom6.png",
+   "legende": null,
+   "alt_text": "Diagramme en barres des fréquences de 10 000 valeurs simulées de la loi binomiale B(6 ; 0,5), comparées aux probabilités P(X = k)",
+   "title_text": "",
+   "width": 436,
+   "height": 278
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1091,
+   "proprietaire": 105,
+   "position": 6,
+   "image": "cours_images/v1_n99_co105_6_grille_couples.png",
+   "legende": null,
+   "alt_text": "Tableau des 9 couples [x, y] d'éléments de {a, b, c} : la diagonale x = y en gris, les 3 couples x < y en vert, qui correspondent aux parties à 2 éléments",
+   "title_text": "",
+   "width": 336,
+   "height": 196
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2354,
+   "proprietaire": 105,
+   "position": 7,
+   "image": "cours_images/v1_n99_co105_7_cours_differences.png",
+   "legende": null,
+   "alt_text": "La liste u = [1, 3, 7, 15, 31, 63] et, sous chaque paire de cases voisines, leur différence : d = [2, 4, 8, 16, 32] ; i va de 0 à 4",
+   "title_text": "",
+   "width": 440,
+   "height": 236
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 369,
+   "proprietaire": 37,
+   "position": 1,
+   "image": "synthesis_images/v1_n99_fi37_1_liste_suite.png",
+   "legende": null,
+   "alt_text": "La liste u = [3, 5, 9, 17, 33] avec ses indices 0 à 4 et les termes u0 à u4 correspondants",
+   "title_text": "",
+   "width": 354,
+   "height": 111
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 450,
+   "proprietaire": 37,
+   "position": 2,
+   "image": "synthesis_images/v1_n99_fi37_2_grille_couples.png",
+   "legende": null,
+   "alt_text": "Les 9 couples d'éléments de {a, b, c} ; en vert les 3 couples x < y, c'est-à-dire les parties à 2 éléments",
+   "title_text": "",
+   "width": 336,
+   "height": 196
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3003,
+   "proprietaire": 836,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex836_1_e836_corrige.png",
+   "legende": null,
+   "alt_text": "La liste u = [100, 70.0, 55.0, 47.5, 43.75] avec ses indices 0 à 4 et les termes u0 à u4, en vert",
+   "title_text": "",
+   "width": 402,
+   "height": 111
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4173,
+   "proprietaire": 5534,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5534_1_arbre_pf_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre des trois lancers d'une pièce : à chaque lancer, deux branches P et F, soit 8 chemins",
+   "title_text": "",
+   "width": 312,
+   "height": 272
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4174,
+   "proprietaire": 5534,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5534_2_arbre_pf_corrige.png",
+   "legende": null,
+   "alt_text": "Arbre des trois lancers avec, au bout de chaque chemin, le triplet correspondant ; les trois triplets à exactement deux P sont en vert",
+   "title_text": "",
+   "width": 429,
+   "height": 273
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3004,
+   "proprietaire": 837,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex837_1_urne_remove.png",
+   "legende": null,
+   "alt_text": "Évolution des listes urne et t lors du tirage de la boule 1 puis de la boule 4 : urne finit à [2, 3, 5] et t à [1, 4]",
+   "title_text": "",
+   "width": 401,
+   "height": 228
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4181,
+   "proprietaire": 5538,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5538_1_frequences_enonce.png",
+   "legende": null,
+   "alt_text": "Courbe de la fréquence des 6 en fonction du nombre n de lancers, de 1 à 2000",
+   "title_text": "",
+   "width": 434,
+   "height": 287
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4182,
+   "proprietaire": 5538,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5538_2_frequences_corrige.png",
+   "legende": null,
+   "alt_text": "Fréquence des 6 qui se stabilise autour de 1/6 (droite verte), en restant dans la bande d'écart 0,05 à partir de n = 100",
+   "title_text": "",
+   "width": 434,
+   "height": 287
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4175,
+   "proprietaire": 5535,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5535_1_e_n2_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau vide à 5 lignes (a de 1 à 5) et 5 colonnes (b de 1 à 5)",
+   "title_text": "",
+   "width": 353,
+   "height": 204
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4176,
+   "proprietaire": 5535,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5535_2_e_n2_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des 25 couples [a, b] : la diagonale a = b en gris et les 10 couples a < b en vert, qui sont les parties à 2 éléments",
+   "title_text": "",
+   "width": 354,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4185,
+   "proprietaire": 838,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex838_1_venn_enonce.png",
+   "legende": null,
+   "alt_text": "Diagramme de Venn vide : deux ensembles A et B dans E = {1, …, 30}",
+   "title_text": "",
+   "width": 342,
+   "height": 234
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4186,
+   "proprietaire": 838,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex838_2_venn_corrige.png",
+   "legende": null,
+   "alt_text": "Diagramme de Venn complété : multiples de 3 seulement, multiples de 5 seulement, et intersection {15, 30} en vert ; 16 nombres hors de A ∪ B",
+   "title_text": "",
+   "width": 342,
+   "height": 252
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4177,
+   "proprietaire": 5536,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5536_1_e_n3_enonce.png",
+   "legende": null,
+   "alt_text": "Diagramme en barres des fréquences du nombre de bonnes réponses sur 10 000 candidats simulés",
+   "title_text": "",
+   "width": 418,
+   "height": 278
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4178,
+   "proprietaire": 5536,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5536_2_e_n3_corrige.png",
+   "legende": null,
+   "alt_text": "Fréquences simulées comparées aux probabilités de la loi binomiale B(5 ; 0,4), marquées en vert",
+   "title_text": "",
+   "width": 418,
+   "height": 278
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4189,
+   "proprietaire": 839,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex839_1_e839_enonce.png",
+   "legende": null,
+   "alt_text": "Nuage des points (n ; S_n) des sommes partielles 1 + 1/2 + … + 1/2^n pour n de 0 à 10",
+   "title_text": "",
+   "width": 408,
+   "height": 291
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4190,
+   "proprietaire": 839,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex839_2_e839_corrige.png",
+   "legende": null,
+   "alt_text": "Les sommes S_n se rapprochent de la droite y = 2, en vert, qui représente leur limite",
+   "title_text": "",
+   "width": 408,
+   "height": 291
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4187,
+   "proprietaire": 840,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex840_1_e840_enonce.png",
+   "legende": null,
+   "alt_text": "Nuage des points (n ; u_n) du capital en milliers d'euros, de n = 0 à n = 10",
+   "title_text": "",
+   "width": 448,
+   "height": 292
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4188,
+   "proprietaire": 840,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex840_2_e840_corrige.png",
+   "legende": null,
+   "alt_text": "Capital et seuil de 2 000 € : u8 ≈ 2 030 €, en vert, est le premier terme au-dessus du seuil",
+   "title_text": "",
+   "width": 448,
+   "height": 292
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4183,
+   "proprietaire": 5539,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5539_1_marche_enonce.png",
+   "legende": null,
+   "alt_text": "Graphique des positions P[k] de la marche aléatoire simulée pour k de 0 à 20",
+   "title_text": "",
+   "width": 434,
+   "height": 306
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4184,
+   "proprietaire": 5539,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5539_2_marche_corrige.png",
+   "legende": null,
+   "alt_text": "Marche aléatoire : retours en 0 aux étapes 2 et 6 en vert, maximum 1, position finale −8",
+   "title_text": "",
+   "width": 434,
+   "height": 306
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4179,
+   "proprietaire": 5537,
+   "position": 1,
+   "image": "exercice_images/v1_n99_ex5537_1_sondages_enonce.png",
+   "legende": null,
+   "alt_text": "Nuage des fréquences de 200 sondages simulés de 400 personnes, dispersées autour de p = 0,52",
+   "title_text": "",
+   "width": 444,
+   "height": 296
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4180,
+   "proprietaire": 5537,
+   "position": 2,
+   "image": "exercice_images/v1_n99_ex5537_2_sondages_corrige.png",
+   "legende": null,
+   "alt_text": "Fréquences des 200 sondages : en vert celles de la bande [0,47 ; 0,57], en orange les 15 qui en sortent",
+   "title_text": "",
+   "width": 444,
+   "height": 296
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

@@ -242,7 +242,7 @@ c = [r"\coordinate (A) at %s; \coordinate (B) at %s; \coordinate (C) at %s; \coo
 c += [r"\draw[geoTrait] (A) -- (B) -- (C) -- cycle;", r"\draw[geoReponse] (A) -- (E);",
       r"\codage{B}{D}", r"\codage{D}{D2}", r"\codage{D2}{C}", r"\codage[2]{A}{D}", r"\codage[2]{D}{E}"]
 c += pt(A, "A", 225) + pt(B, "B", 300) + pt(C, "C", 90)
-c += pt(D, "D", 84, "otGreenDark") + pt(E, "E", 45, "otGreenDark")
+c += pt(D, "D", 172, "otGreenDark") + pt(E, "E", 45, "otGreenDark")
 FIGURES["ex_triangle_ade"] = figure(1.0, c)
 
 
@@ -306,7 +306,7 @@ c = repere(-3, 7, -5, 5, xt=(1, 3, 6), yt=(-4, -2, 1, 3), origine=False)
 c += [r"\draw[aide] %s -- %s -- %s;" % (P(Uu), P(S), P(Vv))]
 c += vect(O, Uu) + vect(O, Vv) + vect(O, S, "otGreenDark") + vect(W0, W1, "otGreenDark")
 c += lvec(O, Uu, r"\vec{u}", 1, t=.62, U=U) + lvec(O, Vv, r"\vec{v}", -1, t=.6, U=U)
-c += lvec(O, S, r"\vec{u} + \vec{v}", -1, t=.62, U=U, coul="otGreenDark")
+c += lvec(O, S, r"\vec{u} + \vec{v}", -1, t=.36, U=U, coul="otGreenDark")  # loin du pointillé
 c += lvec(W0, W1, r"\vec{w} = 2\vec{u}", -1, t=.55, U=U, coul="otGreenDark")
 c += pt(O, "O", 225, U=U)
 FIGURES["ex_somme_colineaire"] = figure(U, c)
@@ -421,3 +421,40 @@ c += [r"\draw[geoTrait] (A) -- (B) -- (C) -- cycle;",
       r"\codage{B}{D}", r"\codage{D}{D2}", r"\codage{D2}{C}"]
 c += pt(A, "A", 225) + pt(B, "B", 300) + pt(C, "C", 90) + pt(D, "D", 30)
 FIGURES["ex_triangle_ade_enonce"] = figure(1.0, c)
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : combinaison de
+# deux vecteurs non colinéaires ; QCM et DS)
+# cours : w = 2u + v avec u(1 ; 2), v(3 ; -1), w(5 ; 3)
+U = .72
+O, Uu, U2, W = (0, 0), (1, 2), (2, 4), (5, 3)
+c = repere(-1, 6, -1, 5, xt=(1, 5), yt=(1, 3))
+c += [r"\fill[otGreen!12] %s -- %s -- %s -- %s -- cycle;" % (P(O), P(U2), P(W), P((3, -1)))]
+c += [r"\draw[aide] %s -- %s;" % (P(O), P((3, -1))), r"\draw[aide] %s -- %s;" % (P((3, -1)), P(W))]
+c += vect(O, Uu, "otNavy") + vect(Uu, U2, "otNavy") + vect(U2, W, "otOrange!90!black") + vect(O, W, "otGreenDark")
+c += lvec(O, Uu, r"\vec{u}", 1, U=U, coul="otNavy") + lvec(Uu, U2, r"\vec{u}", 1, U=U, coul="otNavy")
+c += lvec(U2, W, r"\vec{v}", 1, U=U, coul="otOrange!85!black")
+c += [r"\node[lab,text=otGreenDark,anchor=west] at (5.2,2.45) {$\vec{w} = 2\vec{u} + \vec{v}$};"]
+c += pt(O, "O", 225, U=U)
+FIGURES["n168_combinaison"] = figure(U, c)
+
+# QCM Q4 : u(2 ; -3) et v(-4 ; 6) colinéaires (v = -2u)
+U = .62
+c = repere(-1, 8, -1, 7, axes=False)
+c += vect((0, 4), (2, 1), "otNavy") + vect((7, 0), (3, 6), "otOrange!90!black")
+c += lvec((0, 4), (2, 1), r"\vec{u}", 1, U=U, coul="otNavy")
+c += lvec((7, 0), (3, 6), r"\vec{v}", 1, U=U, coul="otOrange!85!black")
+c += [r"\node[lab,text=otGreenDark,anchor=north] at (3.5,-1.25) {$\vec{v} = -2\vec{u}$ : même direction, sens contraire, deux fois plus long};"]
+FIGURES["n168_qcm_colineaires"] = figure(U, c)
+
+# DS : A(-1 ; 2), B(3 ; 4), C(5 ; 0), D(1 ; -2) ; I(2 ; 1) ; F(9 ; 7) aligné avec A et B
+U = .5
+A, B, C, Dd, I, Fp = (-1, 2), (3, 4), (5, 0), (1, -2), (2, 1), (9, 7)
+c = repere(-2, 10, -3, 8, xt=(1, 5, 9), yt=(1, 4, 7))
+c += [r"\fill[otSky] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(Dd))]
+c += [r"\draw[geoTrait] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(Dd))]
+c += [r"\draw[aide] %s -- %s %s -- %s;" % (P(A), P(C), P(B), P(Dd))]
+c += [r"\draw[aideV] %s -- %s;" % (P(B), P(Fp))]
+c += pt(A, "A", 180, U=U) + pt(B, "B", 120, U=U) + pt(C, "C", 30, U=U) + pt(Dd, "D", 270, "otGreenDark", U=U)
+c += pt(I, "I", 0, "otGreenDark", U=U) + pt(Fp, "F", 0, "otGreenDark", U=U)
+FIGURES["n168_ds"] = figure(U, c)

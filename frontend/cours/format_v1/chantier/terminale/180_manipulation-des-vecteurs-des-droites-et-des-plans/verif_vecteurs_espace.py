@@ -186,14 +186,25 @@ ok(comb2(J - I, vec("C", "E"), vec("C", "G")) == (Q(-1, 2), Q(-1, 2)), "1103 : u
 ok(J - I == Q(1, 2) * vec("A", "B") + Q(1, 2) * vec("A", "D") - vec("A", "E"), "1103 : IJ = AB/2 + AD/2 - AE")
 ok(vec("C", "E") == -vec("A", "B") - vec("A", "D") + vec("A", "E"), "1103 : CE = -AB - AD + AE")
 
-# 1099
-A, B, Cc, D = V(1, 0, 0), V(2, 1, 0), V(0, 1, 1), V(3, 2, 1)
-AB, AC, AD = B - A, Cc - A, D - A
-ok(AB == V(1, 1, 0) and AC == V(-1, 1, 1) and AD == V(2, 2, 1), "1099 Q1")
-ok(not colineaires(AB, AC), "1099 Q2")
-ok(comb2(AD, AB, AC) is None, "1099 Q4")
-ok(3 + 1 == 4 and 4 != 2, "1099 Q4 : a = 3, b = 1, a + b = 4 ≠ 2")
-ok(not coplanaires(AB, AC, AD), "1099 Q5")
+# 1099 (réécrit le 26/11) : cube, plans (BDG) et (AFH), diagonale [CE]
+BD, BG = vec("B", "D"), vec("B", "G")
+ok(BD == V(-1, 1, 0) and BG == V(0, 1, 1) and not colineaires(BD, BG), "1099 Q2 : BD, BG non colinéaires")
+ok(vec("A", "H") == BG and vec("F", "H") == BD and not colineaires(vec("A", "H"), vec("F", "H")), "1099 Q3a : AH = BG, FH = BD")
+ok(comb2(vec("B", "A"), BD, BG) is None, "1099 Q3b : A hors de (BDG), plans strictement parallèles")
+ok(BD.cross(BG).cross(vec("A", "F").cross(vec("A", "H"))) == V(0, 0, 0), "1099 Q3b : normales colinéaires (contrôle)")
+tt, aa, bb = symbols("tt aa bb")
+Mt = C["C"] + tt * vec("C", "E")
+ok(vec("C", "E") == V(-1, -1, 1) and Mt == Matrix([1 - tt, 1 - tt, tt]), "1099 Q4 : M_t(1 - t ; 1 - t ; t)")
+s5 = solve(list(Mt - C["B"] - aa * BD - bb * BG), [tt, aa, bb], dict=True)
+ok(s5 == [{tt: Q(1, 3), aa: Q(1, 3), bb: Q(1, 3)}], f"1099 Q5 : {s5}")
+K99 = Mt.subs(tt, Q(1, 3))
+ok(K99 == V(Q(2, 3), Q(2, 3), Q(1, 3)), "1099 Q5 : K(2/3 ; 2/3 ; 1/3)")
+s6 = solve(list(Mt - C["A"] - aa * vec("A", "F") - bb * vec("A", "H")), [tt, aa, bb], dict=True)
+ok(s6 == [{tt: Q(2, 3), aa: Q(1, 3), bb: Q(1, 3)}], f"1099 Q6 : {s6}")
+L99 = Mt.subs(tt, Q(2, 3))
+ok(L99 == V(Q(1, 3), Q(1, 3), Q(2, 3)), "1099 Q6 : L(1/3 ; 1/3 ; 2/3)")
+ok(K99 - C["C"] == L99 - K99 == C["E"] - L99 == vec("C", "E") / 3, "1099 Q7 : CK = KL = LE = CE/3")
+ok(K99 == (C["B"] + C["D"] + C["G"]) / 3 and L99 == (C["A"] + C["F"] + C["H"]) / 3, "1099 Q8 : K et L centres de gravité")
 
 # 1100
 u1, u2, v1, v2 = V(2, 1, -1), V(1, -1, 2), V(1, 1, 0), V(0, 1, 1)
@@ -215,23 +226,35 @@ t1, t2 = symbols("t1 t2")
 ok(solve(list(A + t1 * u1 - (B + t2 * u2)), [t1, t2], dict=True) == [], "1100 Q7 : d1 ∩ d2 = ∅")
 ok(1 + 2 * Q(1, 3) == Q(5, 3) and 1 - Q(1, 3) == Q(2, 3) and 2 * Q(5, 3) == Q(10, 3), "1100 Q7 : valeurs t = 1/3, s = 5/3")
 
-# 1104 : pavé ABCDEFGH, repère (A ; AB, AD, AE) — coordonnées « comme dans un cube »
+# 1104 (réécrit le 26/11) : pavé ABCDEFGH, repère (A ; AB, AD, AE) — coordonnées « comme dans un cube »
 I = (C["B"] + C["F"]) / 2
-ok(I == V(1, 0, Q(1, 2)), "1104 : I")
+J = (C["D"] + C["H"]) / 2
+ok(I == V(1, 0, Q(1, 2)) and J == V(0, 1, Q(1, 2)), "1104 Q1 : I et J")
 CA, DE, DG = vec("C", "A"), vec("D", "E"), vec("D", "G")
-ok(CA == V(-1, -1, 0) and DE == V(0, -1, 1) and DG == V(1, 0, 1), "1104 Q1 coordonnées")
-ok(CA == DE - DG and comb2(CA, DE, DG) == (1, -1), "1104 Q1 : CA = DE - DG")
+ok(CA == V(-1, -1, 0) and DE == V(0, -1, 1) and DG == V(1, 0, 1), "1104 Q2 coordonnées")
+ok(CA == DE - DG and comb2(CA, DE, DG) == (1, -1), "1104 Q2 : CA = DE - DG")
 AI, DF, HE = I - C["A"], vec("D", "F"), vec("H", "E")
-ok(AI == V(1, 0, Q(1, 2)) and DF == V(1, -1, 1) and HE == V(0, -1, 0), "1104 Q2 coordonnées")
-ok(not colineaires(DF, HE), "1104 Q2 : DF, HE non colinéaires")
-ok(comb2(AI, DF, HE) is None and not coplanaires(AI, DF, HE), "1104 Q2 : non coplanaires")
+ok(AI == V(1, 0, Q(1, 2)) and DF == V(1, -1, 1) and HE == V(0, -1, 0), "1104 Q3 coordonnées")
+ok(not colineaires(DF, HE) and comb2(AI, DF, HE) is None and not coplanaires(AI, DF, HE), "1104 Q3 : non coplanaires")
+AJ = J - C["A"]
+ok(AI + AJ == vec("A", "G") and C["G"] - J == AI and not colineaires(AI, AJ), "1104 Q4 : AG = AI + AJ, JG = AI")
+ok(vec("B", "D") == AJ - AI == J - I, "1104 Q5 : BD = IJ")
+ok(comb2(vec("A", "B"), AI, AJ) is None, "1104 Q5 : B hors de (AIG)")
+EC = vec("E", "C")
+Mt4 = C["E"] + tt * EC
+s46 = solve(list(Mt4 - C["A"] - aa * AI - bb * AJ), [tt, aa, bb], dict=True)
+ok(EC == V(1, 1, -1) and s46 == [{tt: Q(1, 2), aa: Q(1, 2), bb: Q(1, 2)}], f"1104 Q6 : {s46}")
+Om = Mt4.subs(tt, Q(1, 2))
+ok(Om == V(Q(1, 2), Q(1, 2), Q(1, 2)) == (C["A"] + C["G"]) / 2 == (I + J) / 2 == (C["E"] + C["C"]) / 2, "1104 Q6 : Ω milieu de [AG], [IJ], [EC]")
 # vérité dans un pavé de dimensions quelconques (repère orthonormé)
 la, lb, lc = symbols("la lb lc", positive=True)
 Pv = {"A": Matrix([0, 0, 0]), "B": Matrix([la, 0, 0]), "C": Matrix([la, lb, 0]), "D": Matrix([0, lb, 0]),
       "E": Matrix([0, 0, lc]), "F": Matrix([la, 0, lc]), "G": Matrix([la, lb, lc]), "H": Matrix([0, lb, lc])}
 ok(simplify(vec("C", "A", Pv) - (vec("D", "E", Pv) - vec("D", "G", Pv))) == Matrix([0, 0, 0]), "1104 : CA = DE - DG (pavé quelconque)")
-Ip = (Pv["B"] + Pv["F"]) / 2
+Ip, Jp = (Pv["B"] + Pv["F"]) / 2, (Pv["D"] + Pv["H"]) / 2
 ok(simplify(Matrix.hstack(Ip - Pv["A"], vec("D", "F", Pv), vec("H", "E", Pv)).det()) != 0, "1104 : non coplanaires (pavé quelconque)")
+ok(simplify((Ip - Pv["A"]) + (Jp - Pv["A"]) - Pv["G"]) == Matrix([0, 0, 0]), "1104 : AG = AI + AJ (pavé quelconque)")
+ok(simplify((Jp - Ip) - vec("B", "D", Pv)) == Matrix([0, 0, 0]), "1104 : IJ = BD (pavé quelconque)")
 
 # =============================================================== FINITION 2026-11-02
 # valeurs écrites sur les nouvelles figures et dans les textes ajoutés
@@ -246,10 +269,47 @@ ok(not coplanaires(u5, v5, t5), "1095 Q5 : u, v, t non coplanaires")
 A6, B6, C6, D6, E6 = V(0, 0, 0), V(2, 1, 0), V(1, 2, 1), V(3, 3, 1), V(1, 0, 2)
 ok(D6 - C6 == B6 - A6 and D6 - A6 == (B6 - A6) + (C6 - A6), "fig 1096 : ABDC parallélogramme")
 ok(not coplanaires(B6 - A6, C6 - A6, E6 - A6), "fig 1096 : E hors de (ABC)")
-A9, B9, C9, D9 = V(1, 0, 0), V(2, 1, 0), V(0, 1, 1), V(3, 2, 1)
-ok(not coplanaires(B9 - A9, C9 - A9, D9 - A9), "fig 1099 : ABCD tétraèdre")
 u1_, v1_, v2_ = V(2, 1, -1), V(1, 1, 0), V(0, 1, 1)
 ok(u1_ == 2 * v1_ - v2_, "fig 1100 : u1 = 2 v1 - v2")
+
+# --------------------------------------------------------------- REPRISE 25/11
+# 1102 Q4-Q5 : I, J, K, R, N dans le repère (A ; AB, AD, AE)
+I2, J2, K2 = (C["A"] + C["D"]) / 2, (C["A"] + C["E"]) / 2, (C["F"] + C["G"]) / 2
+R2, N2, M2 = (C["E"] + C["F"]) / 2, (C["C"] + C["G"]) / 2, (C["C"] + C["D"]) / 2
+ok(I2 == V(0, Q(1, 2), 0) and J2 == V(0, 0, Q(1, 2)) and K2 == V(1, Q(1, 2), 1) and R2 == V(Q(1, 2), 0, 1), "1102 Q4 : coordonnées")
+ok(J2 - I2 == V(0, Q(-1, 2), Q(1, 2)) and K2 - I2 == V(1, 0, 1) and R2 - I2 == V(Q(1, 2), Q(-1, 2), 1), "1102 Q4 : vecteurs")
+ok(R2 - I2 == (J2 - I2) + Q(1, 2) * (K2 - I2), "1102 Q4 : IR = IJ + 1/2 IK")
+ok(comb2(R2 - I2, J2 - I2, K2 - I2) == (1, Q(1, 2)), "1102 Q4 : combinaison unique")
+ok(N2 == V(1, 1, Q(1, 2)) and N2 - K2 == V(0, Q(1, 2), Q(-1, 2)) and N2 - K2 == -(J2 - I2), "1102 Q5 : KN = -IJ")
+nrm = (J2 - I2).cross(K2 - I2)
+for nom, Pt in (("R", R2), ("N", N2), ("M", M2)):
+    ok(nrm.dot(Pt - I2) == 0, f"1102 : {nom} dans le plan (IJK)")
+P2 = V(0, Q(-1, 2), 1)
+ok(nrm.dot(P2 - I2) == 0 and colineaires(P2 - C["E"], C["H"] - C["E"]), "1102 Q1 : P sur (EH) et dans (IJK)")
+ok(I2[0] == 0 and J2[0] == 0 and K2[0] == 1 and N2[0] == 1, "1102 Q5 : [IJ] dans x = 0, [KN] dans x = 1")
+# 1103 Q3-Q4 : (IJ) strictement parallèle au plan (CEG)
+I3_, J3_ = (C["E"] + C["F"]) / 2, (C["B"] + C["C"]) / 2
+CE, CG = C["E"] - C["C"], C["G"] - C["C"]
+ok(CE == V(-1, -1, 1) and CG == V(0, 0, 1) and not colineaires(CE, CG), "1103 Q3 : CE, CG non colinéaires")
+ok(J3_ - I3_ == -Q(1, 2) * CE - Q(1, 2) * CG, "1103 Q3 : IJ = -1/2 CE - 1/2 CG")
+O3_ = (C["A"] + C["C"]) / 2
+ok(O3_ - C["E"] == J3_ - I3_ == V(Q(1, 2), Q(1, 2), -1), "1103 Q3 : EO = IJ")
+ok(coplanaires(CE, CG, C["A"] - C["C"]) and coplanaires(CE, CG, O3_ - C["C"]), "1103 : A et O dans (CEG)")
+ok(I3_ - C["C"] == V(Q(-1, 2), -1, 1) and comb2(I3_ - C["C"], CE, CG) is None, "1103 Q4 : I hors de (CEG)")
+ok(comb2(J3_ - C["C"], CE, CG) is None, "1103 Q4 : J hors de (CEG)")
+# cours VI
+Ac, Bc, Cc, Dc = V(0, 0, 0), V(1, 1, 0), V(0, 1, 1), V(2, 3, 1)
+ok(Dc - Ac == 2 * (Bc - Ac) + (Cc - Ac) and comb2(Dc - Ac, Bc - Ac, Cc - Ac) == (2, 1), "cours VI : AD = 2 AB + AC")
+ok(not colineaires(C["B"] - C["A"], C["G"] - C["C"]), "cours VI : (AB) et (CG) non parallèles")
+ok(not coplanaires(C["B"] - C["A"], C["G"] - C["C"], C["C"] - C["A"]), "cours VI : (AB) et (CG) non coplanaires")
+# erreurs fréquentes chiffrées
+u_, v_ = V(2, -1, 3), V(1, 4, -2)
+ok(-2 * v_ == V(-2, -8, 4) and 3 * u_ - 2 * v_ == V(4, -11, 13), "EF 1093 Q2")
+ok(Q(u_[0], v_[0]) == 2 and Q(u_[1], v_[1]) == Q(-1, 4), "EF 1093 Q3 : k = 2 et k = -1/4")
+ok(u_ + v_ == V(3, 3, 1) and u_ + v_ + V(0, 2, 1) == V(3, 5, 2), "EF 1093 Q4")
+u95, v95, w95 = V(1, 2, 0), V(0, 1, 1), V(2, 5, 1)
+ok(w95 == 2 * u95 + v95, "EF 1095 Q1 : w = 2u + v")
+ok(V(2, 1, -1) == 2 * V(1, 1, 0) - V(0, 1, 1) and comb2(V(1, -1, 2), V(1, 1, 0), V(0, 1, 1)) is None, "EF 1100 Q3-Q4")
 
 if ERREURS:
     print("ÉCARTS :")

@@ -142,7 +142,7 @@ FIGURES["ex_parite_f"] = fig(
   \node[etiq,text=otNavy,anchor=east] at (axis cs:2.4,3.9) {$y=x^2-5$};
 """)
 FIGURES["ex_parite_g"] = fig(
-    r"width=5cm, height=4.6cm, xmin=-1.9, xmax=2, ymin=-3, ymax=3, xtick={-1,1}, ytick={-2,-1,1,2}",
+    r"width=5cm, height=4.6cm, xmin=-1.9, xmax=2, ymin=-3, ymax=3, xtick={-1,1}, xticklabels={}, ytick={-2,-1,1,2}",
     r"""
   \addplot[courbe, domain=-1.68:1.68] {x^3-x};
   \draw[sym] (axis cs:-1.5,-1.875) -- (axis cs:1.5,1.875);
@@ -335,6 +335,8 @@ FIGURES["ex_enclos_resolution"] = fig(PN2, r"""
 P37 = r"width=6cm, height=4.6cm, xmin=-3.6, xmax=3.7, ymin=-1.8, ymax=6, xtick={-3,-2,-1,1,2,3}, ytick={-1,1,2,3,4,5}"
 PTS37 = [(-3, 5), (-2, 2), (-1, 0), (0, -1), (1, 0), (2, 2), (3, 5)]
 XLAB["ex_table_q4"] = [(-3, "c", "-3"), (-1, "h", "-1"), (1, "h", "1"), (3, "c", "3")]
+# 2040 Q2 : « −1 » et « 1 » touchaient la courbe de x³ − x → placés en bas à droite, côté libre
+XLAB["ex_parite_g"] = [(-1, "d", "-1"), (1, "d", "1")]
 XLAB["ex_table_q5"] = [(-3, "c", "-3"), (-2, "c", "-2"), (2, "c", "2"), (3, "c", "3")]
 FIGURES["ex_table_q4"] = fig(P37 + ", xticklabels={}", r"""
   \draw[seuil] (axis cs:-3.6,2) -- (axis cs:3.6,2);
@@ -375,3 +377,125 @@ FIGURES["ex_parite_table"] = r"""
   \node[note,anchor=north,yshift=-3.5pt] at (axis cs:3,0) {$3$};
 \end{axis}
 \end{tikzpicture}"""
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# V. (x + 1)(x - 3) <= 0 : la parabole est sous l'axe entre -1 et 3
+FIGURES["cours_signe_parabole"] = fig(
+    r"width=6.6cm, height=6.2cm, xmin=-2.4, xmax=4.7, ymin=-4.7, ymax=6.3, xtick={-2,-1,1,2,3,4}, xticklabels={}, gm, ytick={-4,1,2,3,4,5}, minor ytick={-3,-2,-1,6}",
+    cours_base + r"""
+  \sol{-1}{3} \borneF{-1} \borneF{3}
+  \node[note,text=otGreenDark,anchor=north,align=center] at (axis cs:1.6,5.9) {sous l'axe\\entre $-1$ et $3$ :\\$x \in [-1\,;3]$};
+""")
+XLAB["cours_signe_parabole"] = [(-2, "c", "-2"), (-1, "g", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "d", "3"), (4, "c", "4")]
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : ensemble de définition,
+# équation quotient, modélisation ; QCM et DS)
+# cours : valeur interdite de x -> 1/(x - 2)
+FIGURES["cours_valeur_interdite"] = fig(
+    r"width=6.6cm, height=5.6cm, xmin=-2.4, xmax=6.4, ymin=-4.4, ymax=4.6, xtick={-2,-1,1,3,4,5,6}, xticklabels={}, gm, ytick={-4,-3,-2,-1,1,2,3,4}",
+    r"""
+  \draw[otRed!80!black,line width=.8pt,dash pattern=on 4pt off 2.5pt] (axis cs:2,-4.4) -- (axis cs:2,4.6);
+  \addplot[courbe, domain=2.23:6.3] {1/(x-2)};
+  \addplot[courbe, domain=-2.3:1.77] {1/(x-2)};
+  \node[etiq,text=otNavy,anchor=south west] at (axis cs:3.1,0.75) {$y=\dfrac{1}{x-2}$};
+  \node[note,text=otRed!80!black,anchor=north west,align=left] at (axis cs:3.0,-1.2) {$x=2$ :\\valeur interdite};
+""")
+XLAB["cours_valeur_interdite"] = [(-2, "h", "-2"), (-1, "h", "-1"), (1, "h", "1"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5"), (6, "c", "6")]
+
+# nouveau-1 Q5 : (x^2 - 9)/(x - 3) = x + 3 pour x != 3 : droite trouée en (3 ; 6)
+FIGURES["n172_trou"] = fig(
+    r"width=6.4cm, height=5.8cm, xmin=-4.6, xmax=4.6, ymin=-1.7, ymax=8.4, xtick={-4,-3,-2,-1,1,2,3,4}, xticklabels={}, gm, ytick={1,2,3,4,5,6,7,8}",
+    r"""
+  \addplot[courbe, domain=-4.5:2.9] {x+3};
+  \addplot[courbe, domain=3.1:4.5] {x+3};
+  \pntv[otRed]{3}{6}
+  \guidev{3}{6}
+  \pnt[otGreenDark]{-3}{0}
+  \node[note,text=otRed!80!black,anchor=north west,align=left] at (axis cs:3.1,5.5) {point exclu :\\$3$ interdit};
+  \node[etiq,text=otGreenDark,anchor=south east] at (axis cs:-3.1,0.15) {$-3$};
+  \node[etiq,text=otNavy,anchor=north west] at (axis cs:1.0,2.6) {$y=\dfrac{x^2-9}{x-3}$};
+""")
+XLAB["n172_trou"] = [(-4, "c", "-4"), (-2, "c", "-2"), (-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4")]
+
+# nouveau-1 Q6 : (x + 2)/(x - 1) = 3 en x = 2,5
+FIGURES["n172_quot3"] = fig(
+    r"width=6.6cm, height=6cm, xmin=-3.4, xmax=6.4, ymin=-4.4, ymax=8.4, xtick={-3,-2,-1,1,2,3,4,5,6}, xticklabels={}, gm, ytick={-4,2,4,6,8}, minor ytick={-2}",
+    r"""
+  \draw[otRed!80!black,line width=.8pt,dash pattern=on 4pt off 2.5pt] (axis cs:1,-4.4) -- (axis cs:1,8.4);
+  \draw[seuil] (axis cs:-3.3,3) -- (axis cs:6.3,3);
+  \addplot[courbe, domain=1.42:6.3] {(x+2)/(x-1)};
+  \addplot[courbe, domain=-3.3:0.45] {(x+2)/(x-1)};
+  \guidev{2.5}{3}
+  \pnt[otGreenDark]{2.5}{3}
+  \node[etiq,text=otOrange!85!black,anchor=south east] at (axis cs:6.3,3.1) {$y=3$};
+  \node[etiq,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:2.5,0) {$2{,}5$};
+  \node[note,text=otRed!80!black,anchor=south west] at (axis cs:1.1,7.2) {$x=1$ interdit};
+""")
+XLAB["n172_quot3"] = [(-3, "c", "-3"), (-2, "h", "-2"), (-1, "h", "-1"), (1, "h", "1"), (4, "c", "4"), (5, "c", "5"), (6, "c", "6")]
+
+# nouveau-2 : hauteur d'une balle h(t) = -5t^2 + 20t sur [0 ; 4]
+PB = r"width=6.6cm, height=5.8cm, xmin=-0.4, xmax=4.6, ymin=-2.5, ymax=23.5, xtick={1,2,3,4}, gm, ytick={5,10,15,20}, minor xtick={0.5,1.5,2.5,3.5}, minor ytick={2.5,7.5,12.5,17.5,22.5}, xlabel={$t$ (s)}, ylabel={$h$ (m)}"
+BB = r"""
+  \addplot[courbe, domain=0:4] {-5*x^2+20*x};
+  \node[etiq,text=otNavy,anchor=west] at (axis cs:3.55,10.5) {$\mathcal{C}_h$};
+"""
+FIGURES["n172_balle_enonce"] = fig(PB, BB)
+FIGURES["n172_balle_15"] = fig(PB, r"""
+  \draw[seuil] (axis cs:-0.3,15) -- (axis cs:4.5,15);
+""" + BB + r"""
+  \addplot[otGreenDark, line width=1.8pt, domain=1:3] {-5*x^2+20*x};
+  \guidev{1}{15} \guidev{3}{15}
+  \sol{1}{3} \borneF{1} \borneF{3}
+  \node[etiq,text=otOrange!85!black,anchor=south east] at (axis cs:4.5,15.4) {$y=15$};
+""")
+
+# nouveau-3 (QCM) : ligne brisée A(-3 ; -1), B(-1 ; 3), C(2 ; 0), D(4 ; 2)
+PQ = r"width=7cm, height=5cm, xmin=-3.6, xmax=4.7, ymin=-1.8, ymax=3.9, xtick={-3,-2,-1,1,2,3,4}, xticklabels={}, gm, ytick={-1,1,3}, minor ytick={2}, minor xtick={-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5}"
+BQ = r"""
+  \draw[ligne] (axis cs:-3,-1) -- (axis cs:-1,3) -- (axis cs:2,0) -- (axis cs:4,2);
+  \pnt{-3}{-1} \pnt{-1}{3} \pnt{2}{0} \pnt{4}{2}
+  \node[etiq,text=otNavy,anchor=north west] at (axis cs:3.3,0.6) {$\mathcal{C}_f$};
+"""
+FIGURES["n172_qcm_courbe"] = fig(PQ, BQ)
+XLAB["n172_qcm_courbe"] = [(-3, "h", "-3"), (-2, "c", "-2"), (-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4")]
+FIGURES["n172_qcm_ant2"] = fig(PQ, r"""
+  \draw[seuil] (axis cs:-3.5,2) -- (axis cs:4.6,2);
+""" + BQ + r"""
+  \guidev{-1.5}{2} \guidev{4}{2}
+  \pnt[otGreenDark]{-1.5}{2} \pnt[otGreenDark]{0}{2} \pnt[otGreenDark]{4}{2}
+  \node[etiq,text=otOrange!85!black,anchor=north east] at (axis cs:-1.85,1.95) {$y=2$};
+""")
+XLAB["n172_qcm_ant2"] = [(-3, "h", "-3"), (-1.5, "c", "-1{,}5"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4")]
+FIGURES["n172_qcm_pos"] = fig(PQ, BQ + r"""
+  \sol{-2.5}{4} \borneF{-2.5} \borneF{4}
+  \pnt[otGreenDark]{2}{0}
+""")
+XLAB["n172_qcm_pos"] = [(-3, "h", "-3"), (-2.5, "d", "-2{,}5"), (-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4")]
+
+# nouveau-4 (DS) : f(x) = x^2 - 4x + 3 et g(x) = -x + 3
+PD = r"width=6.6cm, height=6.2cm, xmin=-1.6, xmax=5.6, ymin=-1.9, ymax=8.6, xtick={-1,1,2,3,4,5}, xticklabels={}, yticklabels={}, gm, ytick={-1,1,2,3,4,5,6,7,8}"
+BD = r"""
+  \addplot[courbe, domain=-1.1:5.1] {x^2-4*x+3};
+  \addplot[courbeB, domain=-1.5:5.5] {-x+3};
+  \node[etiq,text=otNavy,anchor=west] at (axis cs:5.05,7.6) {$\mathcal{C}_f$};
+  \node[etiq,text=otOrange!85!black,anchor=south west] at (axis cs:4.9,-1.5) {$\mathcal{C}_g$};
+  \node[note,text=otMuted,anchor=west,xshift=3pt] at (axis cs:0,4) {$4$};
+  \node[note,text=otMuted,anchor=west,xshift=3pt] at (axis cs:0,5) {$5$};
+  \node[note,text=otMuted,anchor=west,xshift=3pt] at (axis cs:0,6) {$6$};
+  \node[note,text=otMuted,anchor=west,xshift=3pt] at (axis cs:0,7) {$7$};
+  \node[note,text=otMuted,anchor=west,xshift=3pt] at (axis cs:0,8) {$8$};
+  \node[note,text=otMuted,anchor=east,xshift=-3pt] at (axis cs:0,-1) {$-1$};
+  \node[note,text=otMuted,anchor=east,xshift=-3pt] at (axis cs:0,1) {$1$};
+  \node[note,text=otMuted,anchor=east,xshift=-3pt] at (axis cs:0,2) {$2$};
+"""
+FIGURES["n172_ds_enonce"] = fig(PD, BD)
+XLAB["n172_ds_enonce"] = [(-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5")]
+FIGURES["n172_ds_inter"] = fig(PD, BD + r"""
+  \guidev{3}{0}
+  \pnt[otGreenDark]{0}{3} \pnt[otGreenDark]{3}{0}
+  \sol{0}{3} \borneO{0} \borneO{3}
+  \node[note,text=otGreenDark,anchor=south west] at (axis cs:0.15,3.1) {$(0\,;3)$};
+""")
+XLAB["n172_ds_inter"] = [(-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5")]

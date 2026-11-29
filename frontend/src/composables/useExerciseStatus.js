@@ -65,7 +65,8 @@ export function useExerciseStatus() {
           await updateStatus(existingStatus.id, {
             exercice: exerciceId,
             reponse_donnee: status,
-            est_correct: status === 'acquired'
+            est_correct: status === 'acquired',
+            points_obtenus: status === 'acquired' ? 1 : 0
           })
           
           // Mettre à jour le statut local

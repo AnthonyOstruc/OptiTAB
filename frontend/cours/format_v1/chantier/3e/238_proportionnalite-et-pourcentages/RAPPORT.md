@@ -28,3 +28,12 @@ Programme du cycle 4 : reconnaître la proportionnalité (tableau, graphique), q
 ## Remarques pour l'orchestrateur
 - Appliquer les nouveaux titres du cours et de la fiche (`titres_docs.py`).
 - Les évolutions successives et le pourcentage d'évolution sont traités comme dans les sujets de brevet (coefficients multiplicateurs), sans formule de taux réciproque.
+
+## Reprise des schémas — 17/11 14 h 35
+2 schémas au cours : tableau des pommes avec passage à l'unité (partie II), barre du partage selon le ratio 2 : 3 (partie III)
+
+## Passe finale — 18/11 09 h 50
+2 erreurs fréquentes précisées (2236, 2240 : un calcul juste présenté comme « faux ») ; méthode + étape (2241 Q4, 2245 Q4, 2246 Q1, 2247 Q2, 2248 Q4, 2250 Q4) ; schéma ajouté : baisse de 20 % puis hausse de 25 % (2246) ; calculs tous justes
+
+## Transition texte → images — 29/11 18 h 28
+Dosage 3e atteint : 0,31 image par question (14 schémas ajoutés aux corrigés : barres de pourcentage, partages selon un ratio, chaînes de coefficients, échelles, récipients, barres comparées), 61 % des énoncés illustrés (9 ajoutés), 8 figures au cours ; cours complété (exprimer une part en pourcentage, échelle 1/n, second exemple d'échelle) : 6 082 caractères. Méthode, étapes et erreur fréquente à chaque question (414 caractères par question) ; 6 « À retenir ». Retirés car en double : 2241 (= 2251), 2246 (= 2253, 2240), 2239 (= 2244). 18 exercices. Programme vérifié : proportionnalité (tableau, graphique), quatrième proportionnelle, ratios, échelles, pourcentages, coefficient multiplicateur, évolutions successives.

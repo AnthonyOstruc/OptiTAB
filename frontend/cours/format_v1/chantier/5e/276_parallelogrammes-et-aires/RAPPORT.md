@@ -80,3 +80,9 @@ Relecture : cours mobile intégral, fiche et exercices 5, 12, 19, 21, énoncés 
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 36
+4 schémas : au cours, diagonales de même milieu face au trapèze (partie II), 1 dm² = 100 cm² en quadrillage, logo carré percé ; corrigé 3040 Q3 (1 m² = 4 dalles)
+
+## Passe finale — 18/11 08 h 27
+252 calculs refaits (aires, conversions, π, arrondis), aucun faux ; 5 erreurs fréquentes ajoutées (3031, 3021, 3033, 3038 ×2, 3022), 2 blocs scindés par question, 6 rangées ; schémas vérifiés (proportions contrôlées), aucun à refaire

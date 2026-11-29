@@ -1,0 +1,239 @@
+Titre: Le principe d’inertie
+
+<!-- optitab:1 -->
+::: objectifs
+Modéliser un système par un point matériel ; construire la somme de plusieurs forces ; énoncer et exploiter le principe d’inertie et sa contraposée ; construire la variation du vecteur vitesse entre deux instants voisins et la relier à la somme des forces ; étudier la chute libre ; calculer des variations de vitesse avec Python.
+:::
+
+::: prerequis
+- Vecteur vitesse $\vec{v}_i$ en un point d’une chronophotographie (chapitre « Décrire un mouvement »).
+- Forces : point d’application, direction, sens, norme ; poids $P = m\,g$ (chapitre « Modéliser une action par une force »).
+- Somme de deux vecteurs et coordonnées d’un vecteur (mathématiques).
+:::
+
+Pourquoi un palet glisse-t-il si loin sur la glace ? Pourquoi une sonde spatiale, moteurs éteints, file-t-elle droit devant elle pendant des dizaines d’années ? Pourquoi une voiture qui freine ralentit-elle, et pourquoi faut-il une force pour prendre un virage ? Toutes ces questions trouvent leur réponse dans un seul principe, découvert par Galilée et énoncé par Newton : le **principe d’inertie**. Il relie les forces qui s’exercent sur un système à la façon dont sa vitesse varie. Dans ce chapitre, on apprend à additionner des forces, à reconnaître quand elles se compensent, puis à prévoir comment le vecteur vitesse change quand elles ne se compensent pas.
+
+## I. Système et somme des forces
+
+### 1. Modéliser le système par un point
+
+::: definition Point matériel
+Pour étudier le mouvement d’ensemble d’un système, on le **modélise par un point**, en général son centre de gravité G, auquel on attribue toute la masse du système. On représente alors toutes les forces qui s’exercent sur le système à partir de ce point.
+:::
+
+::: remarque Ce que l’on perd
+Le modèle du point matériel ne décrit ni la rotation du système sur lui-même ni sa déformation. Il suffit pour étudier la trajectoire et la vitesse d’une balle, d’une voiture ou d’un satellite, mais pas pour comprendre pourquoi une toupie tourne ou pourquoi une porte pivote.
+:::
+
+::: remarque Le référentiel
+Comme pour tout mouvement, on précise le référentiel d’étude. Dans ce chapitre, on travaille dans le **référentiel terrestre** (lié au sol), sur des durées courtes : c’est dans ce référentiel que s’applique le principe d’inertie étudié ici.
+:::
+
+### 2. La somme des forces
+
+::: definition Somme des forces
+La **somme des forces** qui s’exercent sur un système est le vecteur obtenu en additionnant tous les vecteurs forces :
+$$\sum\vec{F} = \vec{F}_1 + \vec{F}_2 + \vec{F}_3 + \dots$$
+On l’appelle aussi « résultante des forces ». Elle se mesure en newtons (N).
+:::
+
+::: methode Construire la somme de deux forces
+1. **Tracer** $\vec{F}_1$ à l’échelle, depuis le point A.
+2. **Reporter** une copie de $\vec{F}_2$ à partir de l’extrémité de $\vec{F}_1$ (même direction, même sens, même longueur).
+3. **Tracer** la somme : elle va de A jusqu’à l’extrémité de la copie de $\vec{F}_2$.
+4. **Mesurer** sa longueur et la convertir en newtons avec l’échelle.
+:::
+
+[IMAGE_1]
+
+::: exemple Une caisse tirée par deux cordes
+Deux cordes perpendiculaires tirent sur l’anneau A d’une caisse : $F_1 = 60$ N vers la droite et $F_2 = 80$ N vers le haut du schéma. Avec l’échelle $1$ cm pour $20$ N, les flèches mesurent $3{,}0$ cm et $4{,}0$ cm. La somme mesure $5{,}0$ cm, soit $5{,}0 \times 20 = 100$ N. Le triangle étant rectangle, on peut le vérifier avec le théorème de Pythagore :
+$$\sqrt{60^2 + 80^2} = 100 \text{ N}$$
+La norme de la somme ne vaut pas $60 + 80 = 140$ N : on additionne des **vecteurs**, pas des nombres.
+:::
+
+::: propriete Forces de même direction
+- Si deux forces ont **même direction et même sens**, la somme a ce sens et sa norme est la somme des normes.
+- Si elles ont **même direction et des sens opposés**, la somme a le sens de la plus grande et sa norme est la différence des normes.
+:::
+
+::: exemple Le tir à la corde
+L’équipe de gauche tire avec $300$ N, celle de droite avec $250$ N, sur la même corde horizontale. La somme des deux forces vaut $300 - 250 = 50$ N, vers la gauche : la corde part vers la gauche.
+:::
+
+::: definition Forces qui se compensent
+Les forces qui s’exercent sur un système **se compensent** lorsque leur somme est le vecteur nul :
+$$\sum\vec{F} = \vec{0}$$
+Deux forces se compensent si elles ont la même direction, des sens opposés et la même norme.
+:::
+
+::: attention Se compenser n’est pas être réciproques
+Le poids d’un livre posé et l’action de la table se compensent : ce sont deux forces **sur le même système**, le livre. Les forces réciproques du chapitre précédent, elles, s’exercent sur **deux systèmes différents** ; elles ne s’additionnent jamais pour étudier le mouvement d’un seul système.
+:::
+
+## II. Le principe d’inertie
+
+::: propriete Principe d’inertie
+Dans le référentiel terrestre, si les forces qui s’exercent sur un système **se compensent**, alors le système est **immobile** ou en **mouvement rectiligne uniforme** (trajectoire droite, vitesse constante). Réciproquement, si un système est immobile ou en mouvement rectiligne uniforme, les forces qui s’exercent sur lui se compensent.
+:::
+
+En d’autres termes, un système conserve son vecteur vitesse tant que rien ne vient le modifier : il « persévère » dans son état de repos ou de mouvement rectiligne uniforme. Cette tendance à conserver sa vitesse s’appelle l’**inertie**.
+
+[IMAGE_2]
+
+::: exemple Le palet sur coussin d’air
+Un palet de masse $0{,}30$ kg glisse sur une table à coussin d’air horizontale. Son poids vaut $P = 0{,}30 \times 9{,}8 = 2{,}94$ N ; le coussin d’air exerce une force $\vec{R}$ verticale, vers le haut, de même norme. Les frottements sont négligeables : $\vec{P} + \vec{R} = \vec{0}$. Le principe d’inertie prévoit un mouvement rectiligne uniforme, et c’est bien ce que montre la chronophotographie : positions alignées et régulièrement espacées.
+:::
+
+::: exemple Un livre immobile
+Un livre immobile sur une table est soumis à son poids et à l’action de la table. D’après le principe d’inertie, ces deux forces se compensent : $\vec{R} = -\vec{P}$. Si le livre a une masse de $0{,}50$ kg, la table exerce donc une force verticale, vers le haut, de norme $0{,}50 \times 9{,}8 = 4{,}9$ N.
+:::
+
+::: propriete Contraposée du principe d’inertie
+Si un système n’est **ni immobile ni en mouvement rectiligne uniforme** (sa trajectoire est courbe, ou sa vitesse varie), alors les forces qui s’exercent sur lui **ne se compensent pas**.
+:::
+
+::: exemple Trois mouvements, trois conclusions
+- Une pomme qui tombe va de plus en plus vite : son mouvement n’est pas uniforme, donc les forces ne se compensent pas (le poids l’emporte sur l’action de l’air).
+- Une voiture qui roule à $50$ km/h dans un virage n’a pas une trajectoire droite : même à vitesse constante, les forces ne se compensent pas.
+- Un parachutiste qui descend à vitesse constante, en ligne droite : les forces se compensent, l’action de l’air équilibre exactement son poids.
+:::
+
+::: methode Exploiter le principe d’inertie
+- **Des forces vers le mouvement** : faire le bilan des forces, construire leur somme. Si elle est nulle, le système est immobile ou en mouvement rectiligne uniforme ; sinon, son vecteur vitesse change.
+- **Du mouvement vers les forces** : observer le mouvement (chronophotographie, graphique). S’il est rectiligne uniforme ou si le système est immobile, en déduire que les forces se compensent, puis la valeur d’une force inconnue.
+:::
+
+::: attention Il ne faut pas de force pour avancer
+Une idée très répandue affirme qu’un objet a besoin d’une force pour continuer d’avancer. C’est faux : sans frottements, un objet lancé continue indéfiniment en ligne droite à vitesse constante. Si une voiture doit garder son moteur allumé à vitesse constante, c’est seulement pour **compenser** les frottements de l’air et de la route.
+:::
+
+::: remarque Galilée et Newton
+Au XVIIe siècle, Galilée remarque qu’une bille qui roule sur un plan horizontal bien lisse ralentit de moins en moins à mesure que l’on réduit les frottements. Il en conclut que, sans frottements, elle ne s’arrêterait jamais. Newton fait de cette idée la première loi de sa mécanique, publiée en 1687.
+:::
+
+::: remarque Quand le référentiel n’est pas terrestre
+Dans un bus qui freine, un passager est projeté vers l’avant sans qu’aucune force ne le pousse : dans le référentiel du bus, le principe d’inertie ne s’applique pas. Dans le référentiel terrestre, tout s’explique : le passager continue sur sa lancée pendant que le bus ralentit.
+:::
+
+## III. Variation du vecteur vitesse et somme des forces
+
+### 1. La variation du vecteur vitesse
+
+::: definition Variation du vecteur vitesse
+Sur une chronophotographie de durée $\Delta t$ entre deux positions, le vecteur vitesse en $\mathrm{M_i}$ est $\vec{v}_i = \dfrac{\overrightarrow{\mathrm{M_{i}M_{i+1}}}}{\Delta t}$. La **variation du vecteur vitesse** entre deux instants voisins est
+$$\Delta\vec{v}_i = \vec{v}_{i+1} - \vec{v}_i$$
+:::
+
+::: methode Construire le vecteur $\Delta\vec{v}$
+1. **Tracer** $\vec{v}_{i+1}$ au point $\mathrm{M_{i+1}}$, à l’échelle.
+2. **Reporter** $\vec{v}_i$ au même point $\mathrm{M_{i+1}}$ (même direction, même sens, même longueur).
+3. **Tracer** $\Delta\vec{v}_i$ : il va de l’extrémité de $\vec{v}_i$ jusqu’à l’extrémité de $\vec{v}_{i+1}$.
+4. **Mesurer** sa longueur et la convertir avec l’échelle des vitesses.
+:::
+
+[IMAGE_3]
+
+::: exemple Une balle lancée
+Une balle est lancée vers le haut et vers l’avant ; ses positions sont relevées toutes les $0{,}10$ s. Les calculs donnent, en m/s, $\vec{v}_1\,(2{,}0 \,;\, 1{,}03)$ et $\vec{v}_2\,(2{,}0 \,;\, 0{,}05)$. Les coordonnées de $\Delta\vec{v}_1 = \vec{v}_2 - \vec{v}_1$ sont :
+$$(2{,}0 - 2{,}0 \,;\, 0{,}05 - 1{,}03)$$
+soit $(0 \,;\, -0{,}98)$ : le vecteur $\Delta\vec{v}$ est vertical, dirigé vers le bas, de norme $0{,}98$ m/s. La composante horizontale de la vitesse n’a pas changé ; seule la composante verticale a diminué.
+:::
+
+::: remarque Trois cas à reconnaître
+- $\Delta\vec{v}$ dans le sens du mouvement : le système **accélère**.
+- $\Delta\vec{v}$ dans le sens opposé au mouvement : le système **ralentit**.
+- $\Delta\vec{v}$ perpendiculaire au mouvement : le système **tourne** sans changer de vitesse.
+:::
+
+### 2. Le lien avec la somme des forces
+
+::: propriete Direction et sens de $\Delta\vec{v}$
+Entre deux instants voisins, la variation du vecteur vitesse $\Delta\vec{v}$ a la **même direction** et le **même sens** que la somme des forces $\sum\vec{F}$ qui s’exercent sur le système.
+:::
+
+::: propriete Relation approchée
+Pour une durée $\Delta t$ courte, la somme des forces et la variation du vecteur vitesse d’un système de masse $m$ sont liées par
+$$m\,\Delta\vec{v} \approx \sum\vec{F} \times \Delta t$$
+$m$ en kg, $\Delta v$ en m/s, $\sum F$ en N, $\Delta t$ en s.
+:::
+
+| Somme des forces | Vecteur $\Delta\vec{v}$ | Mouvement |
+|---|---|---|
+| nulle | nul | immobile ou rectiligne uniforme |
+| dans le sens de $\vec{v}$ | même sens que $\vec{v}$ | le système accélère |
+| opposée à $\vec{v}$ | sens opposé à $\vec{v}$ | le système ralentit |
+| perpendiculaire à $\vec{v}$ | perpendiculaire à $\vec{v}$ | le système tourne |
+
+::: exemple Le rôle de la masse
+On pousse un chariot avec une force horizontale de $20$ N pendant $0{,}50$ s, les frottements étant négligeables. Pour un chariot vide de $10$ kg :
+$$\Delta v \approx \dfrac{20 \times 0{,}50}{10} = 1{,}0 \text{ m/s}$$
+Chargé, avec une masse de $20$ kg, il ne gagne que $0{,}50$ m/s. Plus la masse est grande, plus il est difficile de modifier la vitesse : c’est le sens physique de l’inertie.
+:::
+
+::: attention $\Delta\vec{v}$ n’a pas forcément le sens de $\vec{v}$
+La somme des forces indique comment la vitesse **change**, pas dans quel sens le système se déplace. Une voiture qui freine avance vers l’avant alors que $\sum\vec{F}$ et $\Delta\vec{v}$ sont dirigés vers l’arrière.
+:::
+
+## IV. La chute libre
+
+::: definition Chute libre
+Un système est en **chute libre** lorsqu’il n’est soumis qu’à son **poids** : les actions de l’air sont négligeables. C’est presque le cas d’une bille d’acier qui tombe de quelques mètres ; c’est exactement le cas d’un objet lancé sur la Lune, qui n’a pas d’atmosphère.
+:::
+
+::: propriete La variation de vitesse en chute libre
+En chute libre, $\sum\vec{F} = \vec{P}$. Le vecteur $\Delta\vec{v}$ est donc **vertical, vers le bas**, et la relation approchée donne $m\,\Delta v \approx m\,g\,\Delta t$, soit
+$$\Delta v \approx g\,\Delta t$$
+Cette variation est la même à chaque intervalle et ne dépend pas de la masse.
+:::
+
+[IMAGE_4]
+
+::: exemple Une bille lâchée sans vitesse
+Une bille de $100$ g est lâchée sans vitesse ; ses positions sont relevées toutes les $0{,}10$ s. Elle descend de $4{,}9$ cm, puis $14{,}7$ cm, $24{,}5$ cm et $34{,}3$ cm. Les vitesses valent donc $0{,}49$ m/s, $1{,}47$ m/s, $2{,}45$ m/s et $3{,}43$ m/s : elles augmentent à chaque fois de $0{,}98$ m/s. On retrouve
+$$g\,\Delta t = 9{,}8 \times 0{,}10 = 0{,}98 \text{ m/s}$$
+:::
+
+::: remarque Une balle lancée en biais
+Pour une balle lancée en biais, aucune force horizontale ne s’exerce en chute libre : la composante horizontale de la vitesse reste constante, comme dans l’exemple de la balle lancée. Seule la composante verticale varie, de $g\,\Delta t$ à chaque intervalle : la trajectoire est une courbe en cloche (une parabole).
+:::
+
+::: attention Lourd ou léger, même chute
+Une bille de $10$ g et une boule de $5$ kg lâchées ensemble tombent de la même façon tant que l’air est négligeable : $\Delta v \approx g\,\Delta t$ ne dépend pas de la masse. Une plume tombe plus lentement uniquement à cause de l’air ; dans le vide, elle tombe comme un marteau.
+:::
+
+### Calculer $\Delta v$ avec Python
+
+Le programme suivant reprend les positions de la bille lâchée (axe vertical orienté vers le bas, en mètres), calcule les vitesses puis leurs variations successives.
+
+```python
+dt = 0.10
+y = [0, 0.049, 0.196,
+     0.441, 0.784]
+v = []
+for i in range(len(y) - 1):
+    v.append((y[i+1] - y[i]) / dt)
+for i in range(len(v) - 1):
+    print(round(v[i+1] - v[i], 2))
+```
+
+Le programme affiche :
+
+```console
+0.98
+0.98
+0.98
+```
+
+::: remarque Lire le programme
+La première boucle remplit la liste `v` avec les vitesses $v_i = \dfrac{y_{i+1} - y_i}{\Delta t}$. La seconde calcule $\Delta v_i = v_{i+1} - v_i$. La valeur affichée est toujours $0{,}98$ m/s, positive car l’axe est orienté vers le bas : la vitesse augmente de $g\,\Delta t$ à chaque intervalle, comme le prévoit la relation approchée.
+:::
+
+::: retenir
+- La somme des forces $\sum\vec{F}$ s’obtient en mettant les vecteurs bout à bout ; des forces se compensent si $\sum\vec{F} = \vec{0}$.
+- Principe d’inertie : dans le référentiel terrestre, forces qui se compensent $\Leftrightarrow$ système immobile ou en mouvement rectiligne uniforme.
+- Contraposée : trajectoire courbe ou vitesse qui varie $\Rightarrow$ les forces ne se compensent pas.
+- $\Delta\vec{v}_i = \vec{v}_{i+1} - \vec{v}_i$ a la direction et le sens de $\sum\vec{F}$ ; $m\,\Delta\vec{v} \approx \sum\vec{F} \times \Delta t$.
+- Chute libre : seul le poids agit ; $\Delta\vec{v}$ vertical, vers le bas, $\Delta v \approx g\,\Delta t$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

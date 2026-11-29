@@ -64,3 +64,15 @@
 
 ### Remarque pour l'orchestrateur
 - Titres du cours et de la fiche changés (intitulé officiel) : penser à `titres_docs.py` à l'import.
+
+## Reprise des schémas — 17/11 15 h 36
+Vérifié : 9 figures au cours (une courbe par fonction, lecture de x² = k, comparaison x, x², x³) ; la partie VI récapitule des méthodes déjà illustrées ; exercices tous illustrés ; aucun ajout
+
+## Passe finale — 18/11 11 h 14
+Tous les calculs refaits (images, équations et inéquations x², 1/x, √x, x³, encadrements, balayage) : aucun résultat faux. 3 erreurs fréquentes ajoutées (2027, 2031, 3745) ; fiche : erreur classique 2 réécrite sans fausse équivalence. 30 figures relues, conformes.
+
+## 26/11 — Programme de Seconde 2026 (14 h 08 → 14 h 27)
+- Cours (17 100 car.) : nouvelle partie « IV. La fonction valeur absolue » (définition par la distance, courbe en V, signe, variations, tableau, équations et inéquations, distance entre deux réels, erreurs) ; racine carrée et cube passées en « Pour aller plus loin » (remarque : hors programme de Seconde depuis la rentrée 2026, rien supprimé) ; « Signe des fonctions de référence » + tableau de signes ; tableau du répertoire complété ; nouvelle partie « X. Méthodes et erreurs fréquentes » (vrai ou faux, choix de méthode). 2 figures (cours_valeur_absolue, cours_va_ineq). Fiche : valeur absolue, tableau ramené à 3 colonnes (téléphone), 6 erreurs classiques.
+- 13 exercices existants : une erreur fréquente à chaque question (47 ajoutées, 5 réécrites, 2 déplacées vers la bonne question), « À retenir » partout ; 2028 et 2029 titrés « Approfondissement » avec une phrase sur le programme.
+- 4 nouveaux : 7184 (valeur absolue : images, courbe dans l’énoncé, équations, inéquations), 7185 (signe, variations, encadrements, tableau de signes, vrai ou faux), 7186 (QCM d’automatismes avec 4 courbes à reconnaître), 7187 (DS : carré, valeur absolue, inverse, résolutions graphiques et algébriques).
+- verif_fonctions.py (ancien verif_171) + verif_ajouts_20261126.py (60 contrôles, ensembles de solutions balayés en fractions exactes) ; verif_171 2 623 contrôles ; pédagogie conforme ; MathJax 2 133 formules 0 erreur ; aperçu téléphone propre ; base relue.

@@ -1,0 +1,157 @@
+{
+ "notion": 150,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\6e\\150_programmes-de-calcul",
+ "date": "2026-11-16T11:04:29",
+ "cours": [
+  {
+   "id": 138,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Exécuter un programme de calcul en notant chaque résultat intermédiaire.\n- Traduire une suite d’instructions par une expression.\n- Retrouver un nombre initial en remontant les étapes.\n- Comparer des programmes et expliquer une régularité.\n:::\n\n::: prerequis\nConnaître les quatre opérations et lire une expression avec des parenthèses.\n:::\n\n## I. Comprendre la notion de programme\n\n::: definition Programme de calcul\nUn programme de calcul est une suite ordonnée d’instructions. On choisit un nombre de départ ; chaque instruction agit sur le résultat obtenu à l’étape précédente. Le dernier nombre calculé est le résultat final.\n:::\n\n::: exemple\nProgramme : choisir un nombre, ajouter 3, multiplier le résultat par 2, puis retirer 4. Avec le départ 5 :\n\n$$5+3=8$$\n$$8\\times2=16$$\n$$16-4=12$$\n\nLes nombres successifs sont 5, 8, 16 et 12. Écrire $5=8=16=12$ serait faux : ce sont des étapes successives, pas des nombres égaux.\n:::\n\n::: methode Exécuter sans oublier d’étape\nLire toutes les consignes, entourer le nombre initial, puis noter un résultat par instruction. Garder les éventuelles unités dans un problème concret. Vérifier qu’aucune opération n’a été sautée ni appliquée deux fois.\n:::\n\n## II. Traduire avec des parenthèses\n\n::: propriete Regrouper ce qui doit être calculé d’abord\nLes parenthèses indiquent un groupe à calculer avant de l’utiliser dans la suite. « Ajouter 3 puis multiplier le résultat par 2 » s’écrit $(5+3)\\times2$ pour un départ 5.\n:::\n\n::: exemple\nLe programme précédent se traduit par :\n\n$$(5+3)\\times2-4=12$$\n\nSans les parenthèses, $5+3\\times2-4=7$ ne traduit pas la même suite d’instructions.\n:::\n\n::: attention Portée d’une instruction\n« Multiplier le résultat par 2 » concerne toute la somme déjà obtenue. Ce n’est pas seulement multiplier le dernier nombre ajouté. On peut relire l’expression de l’intérieur des parenthèses vers l’extérieur pour contrôler la traduction.\n:::\n\n## III. L’ordre des opérations change le résultat\n\n::: exemple Comparer deux programmes\nProgramme A : ajouter 3, puis multiplier par 2. Programme B : multiplier par 2, puis ajouter 3. Avec le départ 5 :\n\n$$A:(5+3)\\times2=16$$\n$$B:5\\times2+3=13$$\n\nLes résultats sont différents : dans A, les 3 unités ajoutées sont aussi doublées ; dans B, elles sont ajoutées après le doublement.\n:::\n\n::: remarque Justifier la différence\nIl ne suffit pas de dire « les résultats sont différents ». On précise quelle quantité est multipliée, quelle quantité est ajoutée et à quel moment. On n’affirme pas non plus que changer l’ordre modifie toujours le résultat : certaines opérations peuvent donner le même résultat dans un autre ordre.\n:::\n\n## IV. Retrouver le nombre de départ\n\n::: methode Remonter les instructions\n1. Partir du résultat final.\n2. Défaire la dernière opération, puis l’avant-dernière, jusqu’au début.\n3. Remplacer une addition par une soustraction, et inversement.\n4. Remplacer une multiplication par une division, et inversement, avec un nombre non nul.\n5. Refaire le programme dans le sens initial pour vérifier.\n:::\n\n::: exemple\nProgramme : multiplier le nombre initial par 3, puis ajouter 7. Le résultat est 19.\n\nOn retire d’abord 7 : $19-7=12$. Puis on divise par 3 : $12\\div3=4$. Le nombre initial est 4. Vérification : $4\\times3+7=19$.\n:::\n\n::: exemple Trois opérations à remonter\nProgramme : ajouter 10, multiplier par 2, puis retirer 6. Le résultat vaut 20. On effectue successivement $20+6=26$, $26\\div2=13$, puis $13-10=3$. Vérification : $(3+10)\\times2-6=20$.\n:::\n\n::: attention Inverser l’ordre aussi\nPour remonter un programme, on inverse les opérations ET leur ordre. Retirer 10 avant de défaire les deux dernières consignes ne retrouve pas le départ du programme précédent. Un programme comportant une multiplication par 0 ne permet pas de retrouver un départ unique : tous les nombres sont alors transformés en 0 à cette étape.\n:::\n\n## V. Explorer un programme avec un tableau\n\n::: exemple\nProgramme : ajouter 3 puis multiplier par 2.\n\n| Départ | Après l’addition | Résultat |\n|---|---|---|\n| 0 | 3 | 6 |\n| 1 | 4 | 8 |\n| 2 | 5 | 10 |\n| 10 | 13 | 26 |\n\nQuand le départ augmente de 1, la somme augmente de 1, puis la multiplication par 2 transforme cette variation en une augmentation de 2.\n:::\n\n::: attention Une régularité à expliquer\nLe résultat ne double pas quand le départ double : les départs 1 et 2 donnent 8 et 10, et $2\\times8=16\\ne10$. Observer une différence constante ne suffit pas à conclure à une proportionnalité.\n:::\n\n## VI. Construire un programme qui traduit une situation\n\n::: exemple Prix d’une activité\nUne activité coûte 3 € par séance et 5 € d’inscription, payés une fois. Le programme « multiplier le nombre de séances par 3, puis ajouter 5 » calcule le prix. Pour 8 séances, $8\\times3+5=29$ €.\n\nSi un élève paie 35 €, on retire l’inscription : $35-5=30$ €, puis on divise par le tarif : $30\\div3=10$. Il suit 10 séances.\n:::\n\n::: methode Tester puis justifier\nPour vérifier un programme proposé, essayer un départ facile, puis un autre. Un contre-exemple suffit à montrer qu’une règle est fausse. Pour expliquer une règle valable pour tous les départs, analyser ce que chaque opération fait au nombre et aux quantités ajoutées.\n:::\n\n::: exemple Raccourcir une suite\n« Multiplier par 2, ajouter 6, puis diviser par 2 » revient à ajouter 3 : la première multiplication est annulée par la division, tandis que les 6 unités ajoutées deviennent 3 unités. Cette explication dépasse la simple observation de quelques essais.\n:::\n\n::: retenir\nSuivre l’ordre, noter les résultats intermédiaires et utiliser des parenthèses adaptées. Pour retrouver le départ, remonter les consignes avec leurs opérations inverses, puis vérifier. Un tableau aide à chercher ; une explication donne le sens de la règle.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 229,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nExécuter, traduire, remonter et vérifier un programme de calcul.\n:::\n## I. Suivre les instructions\nChaque instruction agit sur le résultat précédent. Exemple : ajouter 3, multiplier par 2, retirer 4. Avec le départ 5 : $5+3=8$, puis $8\\times2=16$, puis $16-4=12$.\n\n::: methode Traduire\nLes parenthèses regroupent ce qui doit être calculé d’abord : $(5+3)\\times2-4=12$. Le calcul $5+3\\times2-4$ décrit autre chose.\n:::\n\n## II. Retrouver le départ\n::: methode\nPartir du résultat final, défaire la dernière opération puis remonter. Inverser addition et soustraction ; multiplication et division par un nombre non nul. Refaire ensuite le programme dans le bon sens.\n:::\nMultiplier par 3 puis ajouter 7 donne 19 : $19-7=12$, puis $12\\div3=4$. Vérification : $4\\times3+7=19$.\n\n## III. Comparer et expliquer\nUn tableau aide à chercher une régularité. Un contre-exemple réfute une règle ; une explication du rôle des opérations justifie une règle générale.\n::: attention\nInverser l’ordre peut changer le résultat. Multiplier par 0 fait perdre le nombre initial : on ne peut pas diviser par 0 pour le retrouver.\n:::\n::: retenir\nNoter les résultats intermédiaires, respecter l’ordre, traduire les parenthèses et contrôler le retour au départ.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 3828,
+   "question": "<!-- optitab:1 -->\nProgramme : multiplier par 2, ajouter 6, puis diviser le résultat par 2.\n\n1. Exécuter le programme avec le départ 3.\n2. Exécuter avec le départ 4.\n3. Proposer un programme plus court donnant le même résultat pour ces départs.\n4. Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Exécuter le programme avec le départ 3.\n\n::: methode\nNoter chaque résultat intermédiaire.\n:::\n\n::: etape Raisonnement et calcul\n$3\\times2=6$ ; $6+6=12$ ; $12\\div2=6$\n:::\n\n::: resultat\n$6$.\n:::\n\n## Question 2 : Exécuter avec le départ 4.\n\n::: methode\nAppliquer les mêmes instructions.\n:::\n\n::: etape Raisonnement et calcul\n$((4\\times2)+6)\\div2=7$\n:::\n\n::: resultat\n$7$.\n:::\n\n## Question 3 : Proposer un programme plus court donnant le même résultat pour ces départs.\n\n::: methode\nObserver la quantité ajoutée à chaque nombre de départ.\n:::\n\n::: etape Raisonnement et calcul\nLe résultat dépasse chaque nombre choisi de 3.\n:::\n\n::: resultat\nAjouter 3 au nombre de départ.\n:::\n\n## Question 4 : Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif.\n\n::: methode\nPartager la somme en deux parts lors de la division.\n:::\n\n::: etape Raisonnement et calcul\nLa multiplication par 2, suivie de la division par 2, redonne le nombre initial. La quantité 6, divisée par 2, fournit 3.\n:::\n\n::: resultat\nOn retrouve toujours le nombre de départ augmenté de 3.\n:::\n\n::: retenir\nTester plusieurs cas suggère une règle ; expliquer le fonctionnement permet de la justifier.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6$.\n2. $7$.\n3. Ajouter 3 au nombre de départ.\n4. On retrouve toujours le nombre de départ augmenté de 3.",
+   "titre": "Découverte - Comparer un programme à une prédiction - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nProgramme : multiplier par 2, ajouter 6, puis diviser le résultat par 2.\n\n1. Exécuter le programme avec le départ 3.\n2. Exécuter avec le départ 4.\n3. Proposer un programme plus court donnant le même résultat pour ces départs.\n4. Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif."
+  },
+  {
+   "id": 3825,
+   "question": "<!-- optitab:1 -->\nProgramme : ajouter 3, puis multiplier le résultat par 2. On l’exécute avec les départs 0, 1, 2, 10.\n\n1. Calculer le résultat pour le départ 0.\n2. Calculer le résultat pour le départ 1.\n3. Calculer le résultat pour le départ 2.\n4. Prévoir le résultat pour 10, puis contrôler avec le programme.\n5. Le résultat double-t-il toujours quand le nombre de départ double ?",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Calculer le résultat pour le départ 0.\n\n::: methode\nAppliquer les deux étapes dans l’ordre.\n:::\n\n::: etape Raisonnement et calcul\n$(0+3)\\times2=6$\n:::\n\n::: resultat\n$6$.\n:::\n\n## Question 2 : Calculer le résultat pour le départ 1.\n\n::: methode\nAppliquer les deux étapes dans l’ordre.\n:::\n\n::: etape Raisonnement et calcul\n$(1+3)\\times2=8$\n:::\n\n::: resultat\n$8$.\n:::\n\n## Question 3 : Calculer le résultat pour le départ 2.\n\n::: methode\nAppliquer les deux étapes dans l’ordre.\n:::\n\n::: etape Raisonnement et calcul\n$(2+3)\\times2=10$\n:::\n\n::: resultat\n$10$.\n:::\n\n## Question 4 : Prévoir le résultat pour 10, puis contrôler avec le programme.\n\n::: methode\nUne unité supplémentaire au départ ajoute le multiplicateur au résultat.\n:::\n\n::: etape Raisonnement et calcul\n$(10+3)\\times2=26$\n:::\n\n::: resultat\n$26$.\n:::\n\n## Question 5 : Le résultat double-t-il toujours quand le nombre de départ double ?\n\n::: methode\nTester les départs 1 et 2.\n:::\n\n::: etape Raisonnement et calcul\nPour 1 : 8. Pour 2 : 10. Or $2\\times8=16$, différent de 10.\n:::\n\n::: resultat\nNon ; la quantité ajoutée au départ empêche cette règle générale.\n:::\n\n::: retenir\nUn tableau permet d’explorer une règle, puis d’expliquer une régularité.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6$.\n2. $8$.\n3. $10$.\n4. $26$.\n5. Non ; la quantité ajoutée au départ empêche cette règle générale.",
+   "titre": "Découverte - Compléter un tableau de programme - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nProgramme : ajouter 3, puis multiplier le résultat par 2. On l’exécute avec les départs 0, 1, 2, 10.\n\n1. Calculer le résultat pour le départ 0.\n2. Calculer le résultat pour le départ 1.\n3. Calculer le résultat pour le départ 2.\n4. Prévoir le résultat pour 10, puis contrôler avec le programme.\n5. Le résultat double-t-il toujours quand le nombre de départ double ?"
+  },
+  {
+   "id": 3827,
+   "question": "<!-- optitab:1 -->\nUne activité coûte 2 € par séance et 3 € d’inscription, payés une seule fois. On suit 8 séances.\n\n1. Calculer le prix des séances seules.\n2. Calculer le prix total.\n3. Écrire le programme qui calcule le prix à partir du nombre de séances.\n4. Un élève paie 21 €. Combien de séances a-t-il suivies ?",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Calculer le prix des séances seules.\n\n::: methode\nMultiplier le prix unitaire par le nombre de séances.\n:::\n\n::: etape Raisonnement et calcul\n$2\\times8=16$\n:::\n\n::: resultat\n16 €.\n:::\n\n## Question 2 : Calculer le prix total.\n\n::: methode\nAjouter les frais fixes une seule fois.\n:::\n\n::: etape Raisonnement et calcul\n$16+3=19$\n:::\n\n::: resultat\n19 €.\n:::\n\n## Question 3 : Écrire le programme qui calcule le prix à partir du nombre de séances.\n\n::: methode\nRepérer ce qui varie et ce qui reste fixe.\n:::\n\n::: etape Raisonnement et calcul\nLa quantité variable est le nombre de séances. Le tarif par séance multiplie cette quantité ; l’inscription se rajoute ensuite.\n:::\n\n::: resultat\nMultiplier le nombre de séances par 2, puis ajouter 3.\n:::\n\n## Question 4 : Un élève paie 21 €. Combien de séances a-t-il suivies ?\n\n::: methode\nRetirer les frais fixes puis diviser par le tarif.\n:::\n\n::: etape Raisonnement et calcul\n$(21-3)\\div2=9$\n:::\n\n::: resultat\n9 séances.\n:::\n\n::: retenir\nLe programme doit traduire le contexte : frais fixes et prix par unité ne jouent pas le même rôle.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. 16 €.\n2. 19 €.\n3. Multiplier le nombre de séances par 2, puis ajouter 3.\n4. 9 séances.",
+   "titre": "Découverte - Produire un programme à partir d’une histoire - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne activité coûte 2 € par séance et 3 € d’inscription, payés une seule fois. On suit 8 séances.\n\n1. Calculer le prix des séances seules.\n2. Calculer le prix total.\n3. Écrire le programme qui calcule le prix à partir du nombre de séances.\n4. Un élève paie 21 €. Combien de séances a-t-il suivies ?"
+  },
+  {
+   "id": 3823,
+   "question": "<!-- optitab:1 -->\nProgramme A : ajouter 3, puis multiplier par 2. Programme B : multiplier par 2, puis ajouter 3. Départ : 5.\n\n1. Calculer le résultat de A.\n2. Calculer le résultat de B.\n3. Comparer les résultats et calculer leur écart.\n4. Quel programme est traduit par des parenthèses autour de la somme initiale ?",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Calculer le résultat de A.\n\n::: methode\nFaire l’addition avant la multiplication.\n:::\n\n::: etape Raisonnement et calcul\n$(5+3)\\times2=16$\n:::\n\n::: resultat\n$16$.\n:::\n\n## Question 2 : Calculer le résultat de B.\n\n::: methode\nFaire la multiplication avant l’addition.\n:::\n\n::: etape Raisonnement et calcul\n$5\\times2+3=13$\n:::\n\n::: resultat\n$13$.\n:::\n\n## Question 3 : Comparer les résultats et calculer leur écart.\n\n::: methode\nLa quantité ajoutée est multipliée dans A, mais pas dans B.\n:::\n\n::: etape Raisonnement et calcul\n$16-13=3$\n:::\n\n::: resultat\nA donne 3 de plus que B.\n:::\n\n## Question 4 : Quel programme est traduit par des parenthèses autour de la somme initiale ?\n\n::: methode\nLire la portée de la multiplication.\n:::\n\n::: etape Raisonnement et calcul\nDans A, toute la somme est multipliée. Dans B, seul le nombre initial est multiplié.\n:::\n\n::: resultat\nLe programme A est traduit par une somme entre parenthèses.\n:::\n\n::: retenir\nChanger l’ordre de deux opérations peut changer le résultat.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $16$.\n2. $13$.\n3. A donne 3 de plus que B.\n4. Le programme A est traduit par une somme entre parenthèses.",
+   "titre": "Découverte - Reconnaître deux ordres différents - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nProgramme A : ajouter 3, puis multiplier par 2. Programme B : multiplier par 2, puis ajouter 3. Départ : 5.\n\n1. Calculer le résultat de A.\n2. Calculer le résultat de B.\n3. Comparer les résultats et calculer leur écart.\n4. Quel programme est traduit par des parenthèses autour de la somme initiale ?"
+  },
+  {
+   "id": 3824,
+   "question": "<!-- optitab:1 -->\nOn multiplie un nombre par 2, puis on ajoute 3. Le résultat final est 11.\n\n1. Quelle opération faut-il défaire en premier ?\n2. Quel nombre avait-on avant cette addition ?\n3. Retrouver le nombre initial.\n4. Vérifier en exécutant le programme dans le bon sens.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Quelle opération faut-il défaire en premier ?\n\n::: methode\nRemonter le programme à partir de sa dernière instruction.\n:::\n\n::: etape Raisonnement et calcul\nLa dernière instruction est « ajouter 3 ». Son opération inverse est « soustraire 3 ».\n:::\n\n::: resultat\nSoustraire 3.\n:::\n\n## Question 2 : Quel nombre avait-on avant cette addition ?\n\n::: methode\nRetirer la quantité ajoutée.\n:::\n\n::: etape Raisonnement et calcul\n$11-3=8$\n:::\n\n::: resultat\n$8$.\n:::\n\n## Question 3 : Retrouver le nombre initial.\n\n::: methode\nDéfaire la multiplication par une division.\n:::\n\n::: etape Raisonnement et calcul\n$8\\div2=4$\n:::\n\n::: resultat\n$4$.\n:::\n\n## Question 4 : Vérifier en exécutant le programme dans le bon sens.\n\n::: methode\nSubstituer le nombre trouvé au départ.\n:::\n\n::: etape Raisonnement et calcul\n$4\\times2+3=11$\n:::\n\n::: resultat\nLe nombre 4 convient.\n:::\n\n::: retenir\nPour remonter un programme, on inverse les opérations ET leur ordre.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Soustraire 3.\n2. $8$.\n3. $4$.\n4. Le nombre 4 convient.",
+   "titre": "Découverte - Retrouver un nombre de départ - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn multiplie un nombre par 2, puis on ajoute 3. Le résultat final est 11.\n\n1. Quelle opération faut-il défaire en premier ?\n2. Quel nombre avait-on avant cette addition ?\n3. Retrouver le nombre initial.\n4. Vérifier en exécutant le programme dans le bon sens."
+  },
+  {
+   "id": 3822,
+   "question": "<!-- optitab:1 -->\nProgramme : choisir un nombre, ajouter 3, multiplier le résultat par 2, puis retirer 4. Le nombre choisi est $3$.\n\n1. Quel nombre obtient-on après l’addition ?\n2. Quel nombre obtient-on après la multiplication ?\n3. Donner le résultat final.\n4. Écrire le calcul en une expression avec des parenthèses.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Quel nombre obtient-on après l’addition ?\n\n::: methode\nPartir du nombre choisi.\n:::\n\n::: etape Raisonnement et calcul\n$3+3=6$\n:::\n\n::: resultat\n$6$.\n:::\n\n## Question 2 : Quel nombre obtient-on après la multiplication ?\n\n::: methode\nMultiplier le résultat précédent, pas seulement le nombre initial.\n:::\n\n::: etape Raisonnement et calcul\n$6\\times2=12$\n:::\n\n::: resultat\n$12$.\n:::\n\n## Question 3 : Donner le résultat final.\n\n::: methode\nAppliquer la dernière consigne.\n:::\n\n::: etape Raisonnement et calcul\n$12-4=8$\n:::\n\n::: resultat\n$8$.\n:::\n\n## Question 4 : Écrire le calcul en une expression avec des parenthèses.\n\n::: methode\nLes parenthèses imposent d’additionner avant de multiplier.\n:::\n\n::: etape Raisonnement et calcul\n$(3+3)\\times2-4=8$\n:::\n\n::: resultat\n$(3+3)\\times2-4$.\n:::\n\n::: retenir\nChaque instruction agit sur le résultat de l’étape précédente.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6$.\n2. $12$.\n3. $8$.\n4. $(3+3)\\times2-4$.",
+   "titre": "Découverte - Suivre les étapes dans le bon ordre - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nProgramme : choisir un nombre, ajouter 3, multiplier le résultat par 2, puis retirer 4. Le nombre choisi est $3$.\n\n1. Quel nombre obtient-on après l’addition ?\n2. Quel nombre obtient-on après la multiplication ?\n3. Donner le résultat final.\n4. Écrire le calcul en une expression avec des parenthèses."
+  },
+  {
+   "id": 3826,
+   "question": "<!-- optitab:1 -->\nProgramme : ajouter 3, puis multiplier par 2. Pour le départ 6, un élève calcule 6 fois 2, puis ajoute 3.\n\n1. Quel résultat l’élève obtient-il ?\n2. Pourquoi son calcul ne suit-il pas le programme ?\n3. Corriger le calcul.\n4. Calculer l’écart entre les deux résultats et expliquer son origine.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Quel résultat l’élève obtient-il ?\n\n::: methode\nExécuter exactement son calcul.\n:::\n\n::: etape Raisonnement et calcul\n$6\\times2+3=15$\n:::\n\n::: resultat\n$15$.\n:::\n\n## Question 2 : Pourquoi son calcul ne suit-il pas le programme ?\n\n::: methode\nComparer l’ordre des opérations.\n:::\n\n::: etape Raisonnement et calcul\nLe programme commence par une addition ; l’élève commence par une multiplication.\n:::\n\n::: resultat\nIl a interverti les deux instructions.\n:::\n\n## Question 3 : Corriger le calcul.\n\n::: methode\nRevenir à l’ordre annoncé.\n:::\n\n::: etape Raisonnement et calcul\n$(6+3)\\times2=18$\n:::\n\n::: resultat\n$18$.\n:::\n\n## Question 4 : Calculer l’écart entre les deux résultats et expliquer son origine.\n\n::: methode\nComparer le traitement de la quantité ajoutée.\n:::\n\n::: etape Raisonnement et calcul\n$18-15=3$ : dans le bon programme, les 3 unités ajoutées sont aussi multipliées par 2.\n:::\n\n::: resultat\n$3$.\n:::\n\n::: retenir\nUn résultat numérique ne suffit pas : la suite des opérations doit traduire toutes les consignes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $15$.\n2. Il a interverti les deux instructions.\n3. $18$.\n4. $3$.",
+   "titre": "Découverte - Trouver l’étape oubliée - Parcours 1",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nProgramme : ajouter 3, puis multiplier par 2. Pour le départ 6, un élève calcule 6 fois 2, puis ajoute 3.\n\n1. Quel résultat l’élève obtient-il ?\n2. Pourquoi son calcul ne suit-il pas le programme ?\n3. Corriger le calcul.\n4. Calculer l’écart entre les deux résultats et expliquer son origine."
+  },
+  {
+   "id": 3831,
+   "question": "<!-- optitab:1 -->\nOn multiplie un nombre par 3, puis on ajoute 5. Le résultat final est 23.\n\n1. Quelle opération faut-il défaire en premier ?\n2. Quel nombre avait-on avant cette addition ?\n3. Retrouver le nombre initial.\n4. Vérifier en exécutant le programme dans le bon sens.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Quelle opération faut-il défaire en premier ?\n\n::: methode\nRemonter le programme à partir de sa dernière instruction.\n:::\n\n::: etape Raisonnement et calcul\nLa dernière instruction est « ajouter 5 ». Son opération inverse est « soustraire 5 ».\n:::\n\n::: resultat\nSoustraire 5.\n:::\n\n## Question 2 : Quel nombre avait-on avant cette addition ?\n\n::: methode\nRetirer la quantité ajoutée.\n:::\n\n::: etape Raisonnement et calcul\n$23-5=18$\n:::\n\n::: resultat\n$18$.\n:::\n\n## Question 3 : Retrouver le nombre initial.\n\n::: methode\nDéfaire la multiplication par une division.\n:::\n\n::: etape Raisonnement et calcul\n$18\\div3=6$\n:::\n\n::: resultat\n$6$.\n:::\n\n## Question 4 : Vérifier en exécutant le programme dans le bon sens.\n\n::: methode\nSubstituer le nombre trouvé au départ.\n:::\n\n::: etape Raisonnement et calcul\n$6\\times3+5=23$\n:::\n\n::: resultat\nLe nombre 6 convient.\n:::\n\n::: retenir\nPour remonter un programme, on inverse les opérations ET leur ordre.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Soustraire 5.\n2. $18$.\n3. $6$.\n4. Le nombre 6 convient.",
+   "titre": "Entraînement - Retrouver un nombre de départ - Parcours 2",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn multiplie un nombre par 3, puis on ajoute 5. Le résultat final est 23.\n\n1. Quelle opération faut-il défaire en premier ?\n2. Quel nombre avait-on avant cette addition ?\n3. Retrouver le nombre initial.\n4. Vérifier en exécutant le programme dans le bon sens."
+  },
+  {
+   "id": 3829,
+   "question": "<!-- optitab:1 -->\nProgramme : choisir un nombre, ajouter 5, multiplier le résultat par 3, puis retirer 5. Le nombre choisi est $7{,}5$.\n\n1. Quel nombre obtient-on après l’addition ?\n2. Quel nombre obtient-on après la multiplication ?\n3. Donner le résultat final.\n4. Écrire le calcul en une expression avec des parenthèses.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Quel nombre obtient-on après l’addition ?\n\n::: methode\nPartir du nombre choisi.\n:::\n\n::: etape Raisonnement et calcul\n$7{,}5+5=12{,}5$\n:::\n\n::: resultat\n$12{,}5$.\n:::\n\n## Question 2 : Quel nombre obtient-on après la multiplication ?\n\n::: methode\nMultiplier le résultat précédent, pas seulement le nombre initial.\n:::\n\n::: etape Raisonnement et calcul\n$12{,}5\\times3=37{,}5$\n:::\n\n::: resultat\n$37{,}5$.\n:::\n\n## Question 3 : Donner le résultat final.\n\n::: methode\nAppliquer la dernière consigne.\n:::\n\n::: etape Raisonnement et calcul\n$37{,}5-5=32{,}5$\n:::\n\n::: resultat\n$32{,}5$.\n:::\n\n## Question 4 : Écrire le calcul en une expression avec des parenthèses.\n\n::: methode\nLes parenthèses imposent d’additionner avant de multiplier.\n:::\n\n::: etape Raisonnement et calcul\n$(7{,}5+5)\\times3-5=32{,}5$\n:::\n\n::: resultat\n$(7{,}5+5)\\times3-5$.\n:::\n\n::: retenir\nChaque instruction agit sur le résultat de l’étape précédente.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $12{,}5$.\n2. $37{,}5$.\n3. $32{,}5$.\n4. $(7{,}5+5)\\times3-5$.",
+   "titre": "Entraînement - Suivre les étapes dans le bon ordre - Parcours 2",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nProgramme : choisir un nombre, ajouter 5, multiplier le résultat par 3, puis retirer 5. Le nombre choisi est $7{,}5$.\n\n1. Quel nombre obtient-on après l’addition ?\n2. Quel nombre obtient-on après la multiplication ?\n3. Donner le résultat final.\n4. Écrire le calcul en une expression avec des parenthèses."
+  },
+  {
+   "id": 3842,
+   "question": "<!-- optitab:1 -->\nProgramme : multiplier par 4, ajouter 28, puis diviser le résultat par 4.\n\n1. Exécuter le programme avec le départ 5.\n2. Exécuter avec le départ 6.\n3. Proposer un programme plus court donnant le même résultat pour ces départs.\n4. Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Exécuter le programme avec le départ 5.\n\n::: methode\nNoter chaque résultat intermédiaire.\n:::\n\n::: etape Raisonnement et calcul\n$5\\times4=20$ ; $20+28=48$ ; $48\\div4=12$\n:::\n\n::: resultat\n$12$.\n:::\n\n## Question 2 : Exécuter avec le départ 6.\n\n::: methode\nAppliquer les mêmes instructions.\n:::\n\n::: etape Raisonnement et calcul\n$((6\\times4)+28)\\div4=13$\n:::\n\n::: resultat\n$13$.\n:::\n\n## Question 3 : Proposer un programme plus court donnant le même résultat pour ces départs.\n\n::: methode\nObserver la quantité ajoutée à chaque nombre de départ.\n:::\n\n::: etape Raisonnement et calcul\nLe résultat dépasse chaque nombre choisi de 7.\n:::\n\n::: resultat\nAjouter 7 au nombre de départ.\n:::\n\n## Question 4 : Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif.\n\n::: methode\nPartager la somme en deux parts lors de la division.\n:::\n\n::: etape Raisonnement et calcul\nLa multiplication par 4, suivie de la division par 4, redonne le nombre initial. La quantité 28, divisée par 4, fournit 7.\n:::\n\n::: resultat\nOn retrouve toujours le nombre de départ augmenté de 7.\n:::\n\n::: retenir\nTester plusieurs cas suggère une règle ; expliquer le fonctionnement permet de la justifier.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $12$.\n2. $13$.\n3. Ajouter 7 au nombre de départ.\n4. On retrouve toujours le nombre de départ augmenté de 7.",
+   "titre": "Problème - Comparer un programme à une prédiction - Parcours 3",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nProgramme : multiplier par 4, ajouter 28, puis diviser le résultat par 4.\n\n1. Exécuter le programme avec le départ 5.\n2. Exécuter avec le départ 6.\n3. Proposer un programme plus court donnant le même résultat pour ces départs.\n4. Expliquer pourquoi le programme court fonctionne pour tout nombre de départ positif."
+  }
+ ],
+ "images": [],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 2101
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2102
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2103
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 699
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 700
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7584
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7585
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7586
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7587
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7588
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7589
+  }
+ ],
+ "exercices_crees": []
+}

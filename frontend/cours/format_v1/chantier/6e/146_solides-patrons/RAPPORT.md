@@ -1,47 +1,38 @@
-# Solides & patrons — prêt
+# Notion 146 — Solides et patrons (6e) — refonte du 2026-11-16
 
-Les deux documents et les 21 exercices sont entièrement rédigés au format OptiTAB v1, suivant le même gabarit que la cinquième : objectifs, cours structuré, fiche courte, deux questions corrigées par exercice, méthodes et résultats explicites. Les patrons relèvent explicitement de la consolidation des acquis CM1/CM2 ; les attendus nouveaux de sixième portent sur la vision des assemblages de cubes. Le pliage de la croix et l’échec du rectangle 2 × 3 sont contrôlés par transport exact de repères.
+Fait directement par le coordinateur (consigne du 11/11 : plus d'agents), règles de FILE_6E.md / FILE_5E.md.
 
-## Programme et contenu
+## Programme (BO n° 16 du 17/04/2025)
+6e : connaissance des solides du cours moyen entretenue en automatismes (reconnaître pyramides, boules, cubes,
+cylindres, pavés, cônes, prismes droits) ; vision dans l'espace. Patrons du cube et du pavé : cours moyen, revus ici.
+Les assemblages de cubes (vues, dénombrements) sont traités dans la notion 138 ; ici un seul problème de dénombrement
+(le grand cube peint). Patrons de prisme, pyramide, cylindre : 5e → « Pour aller plus loin » seulement.
 
-Programme officiel 2025 vérifié le 31 octobre 2026 : voir [la couverture détaillée](COUVERTURE_PROGRAMME.md). 0 identifiants historiques conservés sans retirer de bloc ; 21 exercices nouveaux. Chaque exercice existant est repris dans le catalogue ci-dessous.
-
-## Figures
-
-11 PNG TikZ au style livre, avec corrigés en vert lorsque pertinent ; 20 emplacements déclarés. Compilation et contrôle texte/trait acceptés sans tolérance. Chaque PNG est examiné individuellement, puis contrôlé en situation dans les captures. Aucune ancienne image conservée ; 0 anciennes occurrences ne sont plus appelées. Tableaux, données et code restent du texte natif.
+## Contenu
+- Cours (≈ 14 100 car., 6 figures) : solides usuels (méthode pour reconnaître, objets du quotidien), faces/arêtes/sommets
+  (tableau, méthode de décompte, relation d'Euler), perspective cavalière (lecture), patrons du cube (définition, critères,
+  pliage en pensée, 11 patrons, faces opposées, dé), patrons du pavé (faces, construction, côtés qui se collent, aire,
+  longueur de la bande), sommets qui se rejoignent, boîte ouverte.
+- Fiche : solides, tableau, critères de patron, faces opposées, patron de pavé et aire, pièges ; 2 figures.
+- 10 exercices (Id gardés, tous réécrits) : 3780, 3781, 3786 (Découverte) ; 3797, 3788, 3790, 3787 (Entraînement) ;
+  3794, 3799 (Problème) ; 3800 (Synthèse). 11 retirés : voir exercices_retires.txt.
+- 24 figures neuves : perspective cavalière avec faces visibles calculées (arêtes cachées en pointillés) ; patrons pliés
+  par calcul (validité, faces opposées, sommets qui se rejoignent).
 
 ## Contrôles
+- verif_146.py : 75 contrôles, 0 échec (dont : les 35 hexaminos → exactement 11 patrons du cube par pliage calculé ;
+  règle des faces opposées ; verdicts, dé, sommets de 3787, aires et volumes).
+- controle_pedagogie.py : conforme (76 étapes, 19 attention, 15 retenir, 9 figures dans les corrigés, corrigé moyen 3 008 car.).
+- verifier_notion.py --navigateur : OK ; controle_apercu.mjs : aucun problème ; captures téléphone relues.
+- Import du 16/11 09 h 59 ; retrait des 11 Id (sauvegarde retirer_exercices_146_20261116-095959.json) ; export : 10 exercices en base.
 
-- Vérificateur commun exécuté par `verifier_visible.py` : **OK** ; ajout des nouveaux documents dans les métadonnées en mémoire uniquement.
-- Chrome headless : **130 vues distinctes** (65 téléphone à 390 px et 65 ordinateur), tous les onglets des 21 exercices ; **0 anomalie** de débordement, formule, texte brut, image ou bloc.
-- `verifier_maths_lot.py` : **17 calculs et modèles exacts validés** pour cette notion ; identifiants, unicité et structure également contrôlés.
-- Captures réellement examinées : toutes les parties du cours en téléphone, la fiche et les exercices 1, 10 et 21 (énoncés et étapes). Captures et journaux conservés.
-- [Preuves machine](PREUVES_FINALES.json) : vues distinctes, captures, figures et empreintes SHA-256 des sources.
+## Reprise des schémas — 17/11 8 h 55
+- 1 schéma ajouté dans le cours : « Pour aller plus loin », patrons du prisme droit, de la pyramide et du cylindre.
+- Contrôles : verif_146 75/0 ; controle_pedagogie conforme ; verifier_notion OK ; controle_apercu OK.
+- MISE EN LIGNE le 17/11 à 8 h 55 (sauvegarde avant_import_20261117-085500.json).
 
-## Remise à l’orchestrateur
+## Reprise des schémas — 17/11 10 h 14
+Relecture question par question : 1 schéma ajouté (3781 Q1, les trois polyèdres avec leurs sommets en vert et le décompte faces, arêtes, sommets). Patrons, dé, boîtes et cube peint avaient déjà leurs schémas. Contrôles : pédagogie conforme, notion OK, aperçu OK, verif 75/75. Mis en ligne (sauvegarde avant_import_20261117-101411.json).
 
-Aucun import ni accès à la base. `source_en_ligne/meta.json` reste inchangé. Les fichiers à créer conservent leurs noms `cours_nouveau.txt` / `fiche_nouvelle.txt` lorsque nécessaires. Les adaptations d’aperçu et de contrôle sont exclusivement locales et gardent le moteur et les audits communs. Pas de point bloquant.
-
-## Catalogue des remplacements et ajouts
-
-- Id nouveau-1 : Découverte - 1. Reconnaître les solides
-- Id nouveau-2 : Découverte - 2. Faces, arêtes et sommets
-- Id nouveau-3 : Découverte - 3. Un pavé droit
-- Id nouveau-4 : Découverte - 4. Prisme ou pyramide
-- Id nouveau-5 : Découverte - 5. Cylindre et cône
-- Id nouveau-6 : Découverte - 6. Ce qu’est un patron
-- Id nouveau-7 : Découverte - 7. Observer une croix de six carrés
-- Id nouveau-8 : Entraînement - 8. Le faux patron rectangulaire
-- Id nouveau-9 : Entraînement - 9. Construire un patron à la règle
-- Id nouveau-10 : Entraînement - 10. Apparier les faces du pavé
-- Id nouveau-11 : Entraînement - 11. Des arêtes incompatibles
-- Id nouveau-12 : Entraînement - 12. Nommer les bases
-- Id nouveau-13 : Entraînement - 13. Une pyramide triangulaire
-- Id nouveau-14 : Entraînement - 14. Voir les arêtes cachées
-- Id nouveau-15 : Problème - 15. Fabriquer une boîte ouverte
-- Id nouveau-16 : Problème - 16. Budget de papier
-- Id nouveau-17 : Problème - 17. Trouver une erreur de vocabulaire
-- Id nouveau-18 : Problème - 18. Faces opposées dans la croix
-- Id nouveau-19 : Problème - 19. Ajouter une languette
-- Id nouveau-20 : Problème - 20. Un solide à partir de ses faces
-- Id nouveau-21 : Problème - 21. Deux dessins, un seul bon patron
+## Reprise des schémas — 17/11 23 h 09
+87 calculs refaits, aucun faux ; 17 schémas vérifiés (patrons, dé, cube peint), aucun à refaire ; 114 espaces insécables

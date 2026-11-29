@@ -440,7 +440,7 @@ for b in blocs:
         ok((ICI / "figures" / "images" / f_["fichier"]).exists(), f"{eid} : {f_['fichier']} absent")
 ok(len(blocs) == 10, "10 exercices")
 ok(len(set(titres)) == len(titres), "titres uniques")
-ok(set(ids) | retires == ids_en_ligne and not set(ids) & retires, "10 gardés + 11 retirés = 21 Id")
+ok(set(ids) == ids_en_ligne and not retires & ids_en_ligne, "Id gardés = Id en ligne, aucun retiré en ligne")
 ok(types == ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2, f"progression {types}")
 for nom, cle, idd in (("cours_270.txt", "cours", "270"), ("fiche_190.txt", "fiches", "190")):
     t = (ICI / nom).read_text(encoding="utf-8")

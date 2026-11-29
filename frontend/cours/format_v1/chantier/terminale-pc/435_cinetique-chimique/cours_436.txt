@@ -1,0 +1,347 @@
+Titre: Cinétique chimique
+
+<!-- optitab:1 -->
+::: objectifs
+Distinguer une transformation lente d’une transformation rapide, justifier le choix d’un capteur pour suivre l’évolution d’un système, déterminer une vitesse volumique de disparition d’un réactif ou d’apparition d’un produit et un temps de demi-réaction, identifier des facteurs cinétiques et un catalyseur à partir de données expérimentales, reconnaître une évolution qui suit une loi de vitesse d’ordre 1, tester une loi de vitesse à l’aide d’un programme Python.
+:::
+
+::: prerequis
+- Tableau d’avancement, réactif limitant, avancement final (classe de première).
+- Lois de Beer-Lambert et de Kohlrausch, équation d’état du gaz parfait (chapitre « Méthodes physiques d’analyse »).
+- Dérivée, fonction exponentielle, logarithme népérien (mathématiques).
+:::
+
+Un précipité apparaît en une fraction de seconde ; un clou rouille en plusieurs jours ; un aliment se conserve mieux au réfrigérateur. Toutes les transformations chimiques n’évoluent pas au même rythme. La **cinétique chimique** étudie l’évolution d’un système au cours du temps : à quelle vitesse les réactifs disparaissent, de quoi dépend cette vitesse et comment la modifier.
+
+## I. Transformations lentes et rapides
+
+::: definition Transformation rapide, transformation lente
+- Une transformation est **rapide** lorsqu’elle semble achevée dès que les réactifs sont mis en contact : son évolution ne peut être suivie ni à l’œil, ni avec les appareils de mesure usuels.
+- Une transformation est **lente** lorsqu’elle dure de quelques secondes à plusieurs heures, voire davantage : on peut mesurer la composition du système à différentes dates.
+:::
+
+::: exemple
+- Rapides : la précipitation du chlorure d’argent $\ce{Ag+ + Cl- -> AgCl(s)}$, les réactions acide-base en solution aqueuse.
+- Lentes : la décoloration d’une solution de permanganate de potassium par l’acide oxalique (quelques minutes), la formation de la rouille (plusieurs jours).
+:::
+
+::: attention
+« Lent » et « rapide » dépendent des moyens d’observation : une transformation qui dure un dixième de seconde est rapide pour l’œil, mais peut être suivie par un appareil d’acquisition très rapide. C’est pourquoi la réaction support d’un titrage doit être **rapide** : chaque goutte versée doit réagir aussitôt.
+:::
+
+## II. Suivre l’évolution d’un système
+
+Pour suivre une transformation lente, on mesure à différentes dates une grandeur physique qui dépend de la concentration d’une espèce. Le choix du capteur se fait en lisant l’équation de la réaction : quelle espèce change, et que peut-on mesurer à son sujet ?
+
+::: propriete Choisir un capteur de suivi
+- **Spectrophotomètre** (absorbance $A = k \times c$) : une espèce colorée apparaît ou disparaît, et elle est la seule à absorber à la longueur d’onde de travail.
+- **Conductimètre** (conductivité $\sigma$) : des ions apparaissent ou disparaissent, ou sont remplacés par des ions de conductivité molaire ionique différente.
+- **Capteur de pression** (ou mesure d’un volume de gaz) : un gaz est formé ou consommé, dans un récipient fermé.
+- **pH-mètre** : des ions oxonium ou hydroxyde sont formés ou consommés.
+:::
+
+::: methode Justifier le choix d’un capteur
+1. Repérer dans l’équation une espèce dont la quantité varie : espèce colorée, ions, gaz, ions oxonium.
+2. Vérifier que la grandeur mesurée dépend de cette espèce, et d’elle seule (une seule espèce colorée à la longueur d’onde choisie, par exemple).
+3. Relier la grandeur mesurée à la concentration par une loi connue : Beer-Lambert, Kohlrausch, gaz parfait.
+:::
+
+[IMAGE_1]
+
+::: methode Passer de la mesure à la concentration
+Chaque capteur donne une grandeur ; une loi la relie à la concentration ou à la quantité de l’espèce suivie :
+- spectrophotométrie : $A = k \times c$ (loi de Beer-Lambert), donc $c = \dfrac{A}{k}$ ;
+- conductimétrie : $\sigma = \sum_i \lambda_i\,[X_i]$ (loi de Kohlrausch), en exprimant les concentrations des ions à l’aide de l’avancement ;
+- pression : $p\,V = n\,R\,T$ (équation d’état du gaz parfait), donc $n = \dfrac{p\,V}{R\,T}$, avec $V$ le volume occupé par le gaz.
+:::
+
+::: exemple Un gaz suivi par sa pression
+Du dihydrogène se forme dans un flacon fermé ; le gaz occupe $V = 0{,}500\ \mathrm{L}$ à $T = 293\ \mathrm{K}$. À la date $t$, la pression a augmenté de $\Delta p = 12{,}0\ \mathrm{kPa}$ par rapport à la pression initiale de l’air : cette surpression est due au seul dihydrogène formé.
+$$
+\begin{aligned}
+n(\ce{H2}) &= \frac{\Delta p \times V}{R \times T} \\
+&= \frac{12{,}0 \times 10^{3} \times 0{,}500 \times 10^{-3}}{8{,}314 \times 293} \\
+&\approx 2{,}46 \times 10^{-3}\ \mathrm{mol}
+\end{aligned}
+$$
+Les unités du Système international sont indispensables : $\Delta p$ en pascals, $V$ en mètres cubes.
+:::
+
+::: methode Réaliser un suivi spectrophotométrique
+1. Régler le spectrophotomètre à la longueur d’onde du **maximum d’absorption** de l’espèce colorée, là où les autres espèces n’absorbent pas.
+2. Faire le **blanc** avec une cuve remplie de solvant : l’appareil affiche alors $A = 0$.
+3. Déterminer le coefficient $k$ de la loi de Beer-Lambert avec une **gamme étalon** (solutions de concentrations connues), ou le lire dans les données.
+4. Mélanger les réactifs en déclenchant le chronomètre ($t = 0$), remplir la cuve et l’introduire sans attendre.
+5. Relever $A$ à intervalles réguliers, rapprochés au début, où la vitesse est la plus grande, puis convertir : $[\mathrm{P}] = \dfrac{A}{k}$.
+:::
+
+::: remarque Méthodes physiques ou titrages de prélèvements ?
+Les méthodes physiques donnent des mesures **en continu**, sans prélever ni perturber le système. On peut aussi faire des prélèvements à différentes dates et titrer une espèce dans chacun : il faut alors stopper la transformation dans le prélèvement par une **trempe** (dilution dans de l’eau glacée), sinon sa composition continuerait d’évoluer pendant le titrage.
+:::
+
+## III. Vitesses volumiques
+
+Quand on suit une transformation lente, la concentration d’un réactif diminue d’abord vite, puis de plus en plus lentement. Pour chiffrer cette rapidité, indépendamment de la taille du système, on utilise la dérivée de la concentration par rapport au temps.
+
+::: definition Vitesses volumiques de disparition et d’apparition
+À volume constant, à la date $t$ :
+- la **vitesse volumique de disparition** d’un réactif $\mathrm{R}$ est
+$$v_{\mathrm{disp}}(\mathrm{R}) = -\frac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t}$$
+- la **vitesse volumique d’apparition** d’un produit $\mathrm{P}$ est
+$$v_{\mathrm{app}}(\mathrm{P}) = \frac{\mathrm{d}[\mathrm{P}]}{\mathrm{d}t}$$
+
+Ces vitesses sont **positives** (le signe moins compense la diminution de $[\mathrm{R}]$). Elles s’expriment en $\mathrm{mol\cdot L^{-1}\cdot s^{-1}}$ ou en $\mathrm{mol\cdot L^{-1}\cdot min^{-1}}$.
+:::
+
+::: methode Déterminer une vitesse volumique sur une courbe
+1. Tracer la **tangente** à la courbe $[\mathrm{R}] = f(t)$ au point d’abscisse $t$ choisie.
+2. Calculer son coefficient directeur avec deux points éloignés de la tangente : $a = \dfrac{\Delta [\mathrm{R}]}{\Delta t}$.
+3. La vitesse de disparition est l’**opposé** de ce coefficient : $v_{\mathrm{disp}} = -a$. Pour un produit, la vitesse d’apparition est égale au coefficient directeur.
+:::
+
+[IMAGE_2]
+
+::: exemple Lecture de la figure
+- La tangente à $t = 0$ passe par les points $(0\,;\,10{,}0)$ et $(10{,}0\,;\,0)$ :
+$$
+\begin{aligned}
+a_0 &= \frac{0 - 10{,}0}{10{,}0 - 0} \\
+&= -1{,}0\ \mathrm{mmol\cdot L^{-1}\cdot min^{-1}}
+\end{aligned}
+$$
+donc $v_{\mathrm{disp}}(0) = 1{,}0\ \mathrm{mmol\cdot L^{-1}\cdot min^{-1}}$.
+- La tangente à $t = 10{,}0\ \mathrm{min}$ passe par les points $(10{,}0\,;\,3{,}7)$ et $(20{,}0\,;\,0)$ :
+$$
+\begin{aligned}
+a_{10} &= \frac{0 - 3{,}7}{20{,}0 - 10{,}0} \\
+&= -0{,}37\ \mathrm{mmol\cdot L^{-1}\cdot min^{-1}}
+\end{aligned}
+$$
+donc $v_{\mathrm{disp}}(10) = 0{,}37\ \mathrm{mmol\cdot L^{-1}\cdot min^{-1}}$.
+
+La vitesse a été divisée par près de trois en dix minutes. En général, la vitesse volumique **diminue** au cours du temps, car les réactifs s’épuisent.
+:::
+
+::: attention
+La pente de la **sécante** qui joint deux points de la courbe donne une vitesse **moyenne** sur l’intervalle, pas la vitesse à une date précise : pour la vitesse à la date $t$, il faut la **tangente** en ce point.
+:::
+
+::: propriete Vitesses et nombres stœchiométriques
+Pour la réaction $\alpha\,\mathrm{A} + \beta\,\mathrm{B} \longrightarrow \gamma\,\mathrm{C} + \delta\,\mathrm{D}$, à volume constant :
+$$
+\begin{aligned}
+\frac{v_{\mathrm{disp}}(\mathrm{A})}{\alpha} &= \frac{v_{\mathrm{disp}}(\mathrm{B})}{\beta} \\
+&= \frac{v_{\mathrm{app}}(\mathrm{C})}{\gamma} = \frac{v_{\mathrm{app}}(\mathrm{D})}{\delta}
+\end{aligned}
+$$
+:::
+
+::: demonstration
+D’après le tableau d’avancement, avec $x$ l’avancement et $V$ le volume, $[\mathrm{A}] = [\mathrm{A}]_0 - \dfrac{\alpha\,x}{V}$ et $[\mathrm{C}] = \dfrac{\gamma\,x}{V}$. En dérivant par rapport au temps :
+$$
+\begin{aligned}
+v_{\mathrm{disp}}(\mathrm{A}) &= \frac{\alpha}{V}\,\frac{\mathrm{d}x}{\mathrm{d}t} \\
+v_{\mathrm{app}}(\mathrm{C}) &= \frac{\gamma}{V}\,\frac{\mathrm{d}x}{\mathrm{d}t}
+\end{aligned}
+$$
+Chaque vitesse divisée par son nombre stœchiométrique vaut donc $\dfrac{1}{V}\,\dfrac{\mathrm{d}x}{\mathrm{d}t}$.
+:::
+
+::: exemple
+Pour $\ce{H2O2 + 2 I- + 2 H3O+ -> I2 + 4 H2O}$, les ions iodure disparaissent deux fois plus vite que le diiode n’apparaît : $v_{\mathrm{disp}}(\ce{I-}) = 2\,v_{\mathrm{app}}(\ce{I2})$.
+:::
+
+## IV. Temps de demi-réaction
+
+::: definition Temps de demi-réaction
+Le **temps de demi-réaction** $t_{1/2}$ est la durée au bout de laquelle l’avancement atteint la moitié de sa valeur finale :
+$$x(t_{1/2}) = \frac{x_{\mathrm{f}}}{2}$$
+Pour une transformation totale, la concentration du réactif limitant est alors divisée par deux, et celle d’un produit vaut la moitié de sa valeur finale.
+:::
+
+::: methode Lire un temps de demi-réaction
+1. Lire sur la courbe la valeur finale (palier) de la concentration du produit, $[\mathrm{P}]_{\mathrm{f}}$.
+2. Calculer $\dfrac{[\mathrm{P}]_{\mathrm{f}}}{2}$ et la reporter sur l’axe des ordonnées.
+3. Lire l’abscisse du point de la courbe d’ordonnée $\dfrac{[\mathrm{P}]_{\mathrm{f}}}{2}$ : c’est $t_{1/2}$.
+:::
+
+[IMAGE_3]
+
+::: attention
+Le temps de demi-réaction n’est **pas** la moitié de la durée de la transformation : à la date $2\,t_{1/2}$, la transformation n’est pas terminée, car la vitesse diminue au cours du temps. On l’utilise pour **comparer** des cinétiques et pour choisir l’intervalle entre deux mesures.
+:::
+
+## V. Facteurs cinétiques
+
+Un aliment se conserve plus longtemps au réfrigérateur ; une cocotte-minute, où l’eau bout vers $120\ ^\circ\mathrm{C}$, cuit les aliments plus vite. La température change donc la vitesse des transformations.
+
+::: definition Facteur cinétique
+Un **facteur cinétique** est un paramètre qui modifie la vitesse d’une transformation.
+:::
+
+::: propriete Température et concentration des réactifs
+En général, la vitesse d’une transformation **augmente** quand :
+- la **température** augmente ;
+- la **concentration des réactifs** augmente.
+
+Quand un solide réagit, la vitesse augmente aussi avec sa surface de contact : un solide en poudre réagit plus vite qu’un bloc de même masse.
+:::
+
+[IMAGE_4]
+
+::: methode Identifier un facteur cinétique à partir de données expérimentales
+Comparer deux expériences qui ne diffèrent que par **un seul** paramètre (température, concentration d’un réactif, présence d’une espèce) : si leurs temps de demi-réaction sont différents, ce paramètre est un facteur cinétique.
+:::
+
+::: exemple Mettre en évidence les facteurs cinétiques : l’expérience de la croix
+Les ions thiosulfate réagissent lentement avec les ions oxonium en formant du soufre, un solide jaune pâle qui trouble la solution :
+$$\ce{S2O3^2- + 2 H3O+ -> S(s) + SO2(aq) + 3 H2O}$$
+On pose le bécher sur une feuille marquée d’une croix et l’on chronomètre la durée $\tau$ au bout de laquelle la croix, observée par-dessus, n’est plus visible : plus $\tau$ est courte, plus la transformation est rapide.
+- expérience 1 : $[\ce{S2O3^2-}]_0 = 0{,}10\ \mathrm{mol\cdot L^{-1}}$ à $20\ ^\circ\mathrm{C}$ : $\tau = 60\ \mathrm{s}$ ;
+- expérience 2 : $[\ce{S2O3^2-}]_0 = 0{,}050\ \mathrm{mol\cdot L^{-1}}$ à $20\ ^\circ\mathrm{C}$ : $\tau = 120\ \mathrm{s}$ ;
+- expérience 3 : $[\ce{S2O3^2-}]_0 = 0{,}10\ \mathrm{mol\cdot L^{-1}}$ à $40\ ^\circ\mathrm{C}$ : $\tau = 20\ \mathrm{s}$.
+
+Les expériences 1 et 2 ne diffèrent que par la concentration : la diviser par deux allonge $\tau$, la concentration est un facteur cinétique. Les expériences 1 et 3 ne diffèrent que par la température : à $40\ ^\circ\mathrm{C}$, $\tau$ est trois fois plus courte, la température est un facteur cinétique. On ne compare pas les expériences 2 et 3, qui diffèrent par deux paramètres.
+:::
+
+[IMAGE_5]
+
+::: exemple La trempe
+Pour stopper presque complètement une transformation dans un prélèvement, on le verse dans de l’eau glacée : on abaisse à la fois la **température** et les **concentrations**, deux facteurs cinétiques.
+:::
+
+::: remarque
+L’interprétation microscopique de ces facteurs (fréquence et efficacité des chocs entre entités) est présentée dans le chapitre « Mécanismes réactionnels ».
+:::
+
+## VI. Catalyse
+
+L’eau oxygénée se décompose très lentement en eau et en dioxygène. Une pointe de spatule de dioxyde de manganèse provoque une effervescence immédiate ; à la fin, le solide noir est toujours là, avec la même masse.
+
+::: definition Catalyseur
+Un **catalyseur** est une espèce qui **accélère** une transformation sans être consommée : il est régénéré à la fin, et il n’apparaît pas dans l’équation de la réaction. Il ne modifie **pas** l’état final du système.
+:::
+
+::: propriete Types de catalyse
+- Catalyse **homogène** : le catalyseur et les réactifs forment une seule phase (par exemple des ions fer(III) dissous dans l’eau oxygénée).
+- Catalyse **hétérogène** : le catalyseur est dans une autre phase, souvent un solide (platine, dioxyde de manganèse) ; plus sa surface est grande, plus il est efficace.
+- Catalyse **enzymatique** : le catalyseur est une **enzyme**, une protéine très efficace et très **sélective** (la catalase du foie décompose l’eau oxygénée).
+:::
+
+[IMAGE_6]
+
+::: methode Identifier un catalyseur à partir de données expérimentales
+Une espèce est un catalyseur si les trois conditions sont réunies :
+1. sa présence rend la transformation plus rapide (temps de demi-réaction plus court) ;
+2. on la retrouve intacte, en même quantité, à la fin ;
+3. l’état final du système est le même qu’en son absence.
+:::
+
+::: attention
+Un catalyseur ne rend pas possible une transformation qui ne se ferait pas, et il ne change pas la quantité de produit formé : il permet seulement d’atteindre plus vite le même état final.
+:::
+
+## VII. Loi de vitesse d’ordre 1
+
+Pour de nombreuses transformations, la vitesse de disparition d’un réactif est d’autant plus grande que sa concentration est grande. Le modèle le plus simple est la proportionnalité.
+
+::: definition Loi de vitesse d’ordre 1
+La disparition d’un réactif $\mathrm{R}$ suit une **loi de vitesse d’ordre 1** si, à chaque instant :
+$$v_{\mathrm{disp}}(\mathrm{R}) = k \times [\mathrm{R}]$$
+La **constante de vitesse** $k$ est positive ; elle s’exprime en $\mathrm{s^{-1}}$ ou en $\mathrm{min^{-1}}$ et dépend de la température.
+:::
+
+::: theoreme Évolution de la concentration
+Si la loi de vitesse est d’ordre 1, alors :
+$$[\mathrm{R}](t) = [\mathrm{R}]_0 \times \mathrm{e}^{-k\,t}$$
+$$\ln\left(\frac{[\mathrm{R}]}{[\mathrm{R}]_0}\right) = -k\,t$$
+$$t_{1/2} = \frac{\ln 2}{k}$$
+Le temps de demi-réaction **ne dépend pas** de la concentration initiale : la concentration est divisée par deux à chaque nouvelle durée $t_{1/2}$.
+:::
+
+::: demonstration
+Comme $v_{\mathrm{disp}}(\mathrm{R}) = -\dfrac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t}$, la loi d’ordre 1 s’écrit $\dfrac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t} = -k\,[\mathrm{R}]$ : la fonction $t \mapsto [\mathrm{R}](t)$ est solution de l’équation différentielle $y' = -k\,y$.
+
+Ses solutions sont les fonctions $t \mapsto C\,\mathrm{e}^{-k\,t}$ ; la condition initiale impose $C = [\mathrm{R}]_0$.
+
+À la date $t_{1/2}$, $[\mathrm{R}] = \dfrac{[\mathrm{R}]_0}{2}$, donc $\mathrm{e}^{-k\,t_{1/2}} = \dfrac{1}{2}$, soit $-k\,t_{1/2} = \ln\dfrac{1}{2} = -\ln 2$ et $t_{1/2} = \dfrac{\ln 2}{k}$.
+:::
+
+[IMAGE_7]
+
+::: methode Reconnaître une loi de vitesse d’ordre 1
+À partir des mesures, vérifier l’un des trois critères suivants :
+1. la vitesse volumique de disparition est **proportionnelle** à $[\mathrm{R}]$ : les points $\big([\mathrm{R}]\,;\,v_{\mathrm{disp}}\big)$ sont alignés sur une droite passant par l’origine, de coefficient directeur $k$ ;
+2. $\ln\left(\dfrac{[\mathrm{R}]}{[\mathrm{R}]_0}\right)$ est une fonction **linéaire** du temps : les points sont alignés sur une droite passant par l’origine, de coefficient directeur $-k$ ;
+3. les temps de demi-réaction successifs sont **égaux** (la concentration est divisée par deux pendant chaque durée $t_{1/2}$).
+:::
+
+::: attention
+« La courbe ressemble à une exponentielle » ne prouve rien : beaucoup de courbes décroissantes lui ressemblent. Il faut citer un critère vérifié sur les mesures, par exemple « les points sont alignés sur une droite passant par l’origine ».
+:::
+
+::: methode Déterminer $k$ par une régression linéaire
+1. Calculer $y = \ln\left(\dfrac{[\mathrm{R}]}{[\mathrm{R}]_0}\right)$ pour chaque mesure (tableur ou calculatrice).
+2. Tracer $y$ en fonction de $t$ : pour une loi d’ordre 1, les points sont alignés sur une droite passant par l’origine.
+3. Modéliser les points par une droite (régression linéaire) : son coefficient directeur vaut $-k$.
+4. En déduire $t_{1/2} = \dfrac{\ln 2}{k}$ et le comparer aux mesures.
+:::
+
+::: exemple Avec les mesures du programme ci-dessous
+Pour $t = 0$, $10$, $20$, $30$ et $40\ \mathrm{min}$, on a mesuré $[\mathrm{R}] = 10{,}0$ ; $7{,}58$ ; $5{,}74$ ; $4{,}35$ et $3{,}30\ \mathrm{mmol\cdot L^{-1}}$. Avec $[\mathrm{R}]_0 = 10{,}0\ \mathrm{mmol\cdot L^{-1}}$, on obtient $y = 0$ ; $-0{,}277$ ; $-0{,}555$ ; $-0{,}832$ et $-1{,}109$. Les points sont alignés avec l’origine, et le coefficient directeur vaut
+$$
+\begin{aligned}
+a &= \frac{-1{,}109 - 0}{40 - 0} \\
+&\approx -0{,}0277\ \mathrm{min^{-1}}
+\end{aligned}
+$$
+donc $k \approx 0{,}0277\ \mathrm{min^{-1}}$ et $t_{1/2} = \dfrac{\ln 2}{k} \approx 25\ \mathrm{min}$.
+:::
+
+[IMAGE_8]
+
+### Tester une loi de vitesse avec Python
+
+La vitesse à la date $t_i$ est approchée par le taux de variation de la concentration entre les dates voisines $t_{i-1}$ et $t_{i+1}$. On calcule ensuite le quotient $\dfrac{v}{[\mathrm{R}]}$ : s’il est constant, la loi est d’ordre 1 et ce quotient est $k$.
+
+```python
+t = [0, 5, 10, 15, 20,
+     25, 30, 35, 40]     # min
+c = [10.0, 8.71, 7.58, 6.6,
+     5.74, 5.0, 4.35, 3.79,
+     3.3]                # mmol/L
+V, C = [], []
+for i in range(1, len(t) - 1):
+    dc = c[i+1] - c[i-1]
+    dt = t[i+1] - t[i-1]
+    V.append(-dc / dt)
+    C.append(c[i])
+for i in range(len(V)):
+    print(C[i], round(V[i], 3),
+          round(V[i] / C[i], 3))
+```
+
+```console
+8.71 0.242 0.028
+7.58 0.211 0.028
+6.6 0.184 0.028
+5.74 0.16 0.028
+5.0 0.139 0.028
+4.35 0.121 0.028
+3.79 0.105 0.028
+```
+
+La première boucle commence au deuxième point et s’arrête à l’avant-dernier, car le premier et le dernier point n’ont pas deux voisins. Chaque ligne affichée donne la concentration, la vitesse et le quotient $\dfrac{v}{[\mathrm{R}]}$ : la vitesse diminue avec la concentration, mais le quotient est constant. La loi de vitesse est d’ordre 1, avec $k \approx 0{,}028\ \mathrm{min^{-1}}$. On en déduit
+$$t_{1/2} = \frac{\ln 2}{k} \approx \frac{0{,}693}{0{,}028} \approx 25\ \mathrm{min}$$
+ce que confirment les mesures : $[\mathrm{R}] = 5{,}0\ \mathrm{mmol\cdot L^{-1}}$, la moitié de $10{,}0\ \mathrm{mmol\cdot L^{-1}}$, à $t = 25\ \mathrm{min}$.
+
+[IMAGE_9]
+
+::: retenir
+- Vitesses volumiques : $v_{\mathrm{disp}}(\mathrm{R}) = -\dfrac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t}$ et $v_{\mathrm{app}}(\mathrm{P}) = \dfrac{\mathrm{d}[\mathrm{P}]}{\mathrm{d}t}$, lues avec la tangente ; divisées par les nombres stœchiométriques, elles sont égales.
+- Temps de demi-réaction : $x(t_{1/2}) = \dfrac{x_{\mathrm{f}}}{2}$.
+- Facteurs cinétiques : température, concentration des réactifs (et surface d’un solide) ; un catalyseur accélère sans être consommé et sans changer l’état final.
+- Ordre 1 : $v_{\mathrm{disp}} = k\,[\mathrm{R}]$, $[\mathrm{R}] = [\mathrm{R}]_0\,\mathrm{e}^{-k\,t}$, $t_{1/2} = \dfrac{\ln 2}{k}$ ; à reconnaître par un critère vérifié sur les mesures.
+- Suivi : le capteur se choisit en lisant l’équation (couleur, ions, gaz) ; la mesure se convertit en concentration par la loi de Beer-Lambert, celle de Kohlrausch ou l’équation d’état du gaz parfait.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

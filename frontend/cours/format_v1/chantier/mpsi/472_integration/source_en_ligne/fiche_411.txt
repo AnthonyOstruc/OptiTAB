@@ -1,0 +1,125 @@
+Titre: Intégration
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : continuité uniforme et théorème de Heine, fonctions en escalier et continues par morceaux, construction et propriétés de l’intégrale, sommes de Riemann, rectangles et trapèzes, lien avec les primitives, formules de Taylor globales. Programme de MPSI / MP2I.
+:::
+
+## I. Continuité uniforme
+
+::: formule Uniformément continue sur $I$
+$$
+\begin{aligned}
+&\forall \varepsilon \gt 0,\ \exists \delta \gt 0,\ \forall x, y \in I, \\
+&|x - y| \le \delta \Rightarrow |f(x) - f(y)| \le \varepsilon
+\end{aligned}
+$$
+:::
+
+1. Le même $\delta$ sert **pour tous les points**. Lipschitzienne $\Rightarrow$ uniformément continue $\Rightarrow$ continue.
+2. **Heine** : continue sur un **segment** $\Rightarrow$ uniformément continue (démonstration par Bolzano-Weierstrass, non exigible).
+3. **Non uniformément continue** : deux suites avec $x_n - y_n \to 0$ et $|f(x_n) - f(y_n)| \ge \varepsilon$. Exemples : $x^2$ sur $\mathbb{R}$, $\frac{1}{x}$ sur $\left]0\,;1\right]$.
+
+## II. Escalier et continues par morceaux
+
+1. **Subdivision** $a = x_0 \lt \dots \lt x_n = b$ ; son **pas** est le plus grand des $x_{k+1} - x_k$ ; subdivision commune $\sigma_1 \cup \sigma_2$.
+2. **En escalier** : constante sur chaque $\left]x_k\,;x_{k+1}\right[$. **Continue par morceaux** : continue sur chaque $\left]x_k\,;x_{k+1}\right[$ avec des limites **finies** aux bornes.
+3. Ce sont des sous-espaces vectoriels et des sous-anneaux de $\mathbb{K}^{[a;b]}$. Une fonction continue par morceaux est **bornée**.
+4. **Approximation** : pour tout $\varepsilon \gt 0$, il existe $\varphi$, $\psi$ en escalier avec $\varphi \le f \le \psi$ et $\psi - \varphi \le \varepsilon$.
+
+[IMAGE_1]
+
+## III. Intégrale et propriétés
+
+$\int_a^b f$ est la valeur commune de $\sup\int\varphi$ ($\varphi \le f$ en escalier) et de $\inf\int\psi$ ($\psi \ge f$) : l’**aire algébrique** sous la courbe. Cas complexe : $\int f = \int \operatorname{Re} f + \mathrm{i}\int \operatorname{Im} f$.
+
+::: formule Règles de calcul
+$$
+\begin{aligned}
+&\int_a^b (\lambda f + \mu g) \\
+&= \lambda\int_a^b f + \mu\int_a^b g
+\end{aligned}
+$$
+$$\int_a^b f = \int_a^c f + \int_c^b f$$
+$$\int_a^b f = -\int_b^a f$$
+$$\left|\int_a^b f\right| \le \int_a^b |f| \quad (a \le b)$$
+:::
+
+1. **Positivité, croissance** : $f \le g$ et $a \le b$ $\Rightarrow$ $\int_a^b f \le \int_a^b g$. Si $|f| \le M$ : $\left|\int_a^b f\right| \le M(b - a)$.
+2. $f$ **continue**, **positive**, $\int_a^b f = 0$ $\Rightarrow$ $f = 0$. D’où : $f \le g$ continues, $f \ne g$ $\Rightarrow$ $\int f \lt \int g$.
+3. **Valeur moyenne** $\mu(f) = \frac{1}{b - a}\int_a^b f$ ; si $f$ est continue réelle, $f(c) = \mu(f)$ pour un $c \in [a\,;b]$.
+4. **Impaire** : $\int_{-a}^{a} f = 0$. **Paire** : $\int_{-a}^{a} f = 2\int_0^a f$. **$T$-périodique** : $\int_a^{a+T} f = \int_0^T f$.
+5. Changer $f$ en un nombre fini de points ne change pas l’intégrale.
+
+## IV. Sommes de Riemann
+
+::: formule $f$ continue par morceaux sur $[a\,;b]$
+$$
+\begin{aligned}
+&\frac{b - a}{n}\sum_{k=0}^{n-1} f\left(a + k\,\frac{b - a}{n}\right) \\
+&\xrightarrow[n \to +\infty]{} \int_a^b f(t)\,\mathrm{d}t
+\end{aligned}
+$$
+:::
+
+1. Même limite avec $\sum_{k=1}^{n}$ (points à droite). Le plus souvent : $\frac{1}{n}\sum f\left(\frac{k}{n}\right) \to \int_0^1 f$.
+2. **Démonstration exigible** ($f$ $K$-lipschitzienne) : erreur $\le \frac{Kh^2}{2}$ par rectangle, soit $\le \frac{K(b - a)^2}{2n}$ au total.
+3. **Trapèzes** $T_n = \frac{R_n + R'_n}{2}$ : erreur $\le \frac{M_2(b - a)^3}{12n^2}$ si $|f''| \le M_2$. Rectangles : ordre $1$ ; trapèzes : ordre $2$.
+4. Produit : passer au **logarithme**. Si $n$ apparaît autrement qu’à travers $\frac{k}{n}$ : **encadrer**.
+
+[IMAGE_2]
+
+[IMAGE_3]
+
+## V. Intégrale et primitives
+
+::: formule $f$ continue sur l’intervalle $I$, $a \in I$
+$$F(x) = \int_a^x f(t)\,\mathrm{d}t \text{ est } \mathcal{C}^1, \ F' = f$$
+$$\int_a^b f = G(b) - G(a) \quad (G' = f)$$
+$$
+\begin{aligned}
+&\left(\int_{u(x)}^{v(x)} f\right)' \\
+&= v'(x)f\big(v(x)\big) - u'(x)f\big(u(x)\big)
+\end{aligned}
+$$
+:::
+
+1. Toute fonction **continue** sur un intervalle a des primitives. Si $f$ est seulement continue par morceaux, $x \mapsto \int_a^x f$ est continue, pas forcément dérivable.
+2. Complexe : $f(b) - f(a) = \int_a^b f'$, d’où $|f(b) - f(a)| \le K(b - a)$ si $|f'| \le K$.
+
+## VI. Formules de Taylor globales
+
+::: formule $f$ de classe $\mathcal{C}^{n+1}$
+$$
+\begin{aligned}
+f(b) = &\sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k \\
+&+ \int_a^b \frac{(b - t)^n}{n!}f^{(n+1)}(t)\,\mathrm{d}t
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&\left|f(b) - \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k\right| \\
+&\le M\,\frac{|b - a|^{n+1}}{(n + 1)!}
+\end{aligned}
+$$
+avec $\left|f^{(n+1)}\right| \le M$ entre $a$ et $b$.
+:::
+
+1. **Reste intégral** : son **signe** donne des inégalités valables sur tout un intervalle.
+2. **Taylor-Young** : locale, $o\left((x - a)^n\right)$ quand $x \to a$. **Taylor-Lagrange** : globale, majoration chiffrée pour tout $x$. L’égalité de Taylor-Lagrange est hors programme.
+
+## VII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Écrire $\int_a^b f \le \int_a^b g$ ou $\left|\int_a^b f\right| \le \int_a^b |f|$ avec $b \lt a$.
+2. Conclure $f = 0$ de $\int f = 0$ sans **continuité** ou sans **positivité**.
+3. Croire que $\int fg = \int f \times \int g$.
+4. Appliquer Heine sur un intervalle qui n’est pas un segment ; confondre continuité et continuité uniforme.
+5. Reconnaître une somme de Riemann dont la fonction dépend de $n$.
+6. Dériver $\int_a^x f$ quand $f$ n’est que continue par morceaux ; oublier $u'(x)$ quand la borne est $u(x)$.
+7. Utiliser la variable d’intégration à l’extérieur : $\int_0^x f(x)\,\mathrm{d}x$ n’a pas de sens.
+:::
+
+::: remarque Réflexe
+Une intégrale à majorer : inégalité triangulaire, puis croissance (bornes dans l’ordre). Une somme à étudier : chercher $\frac{1}{n}\sum f\left(\frac{k}{n}\right)$. Une erreur à contrôler pour tout $x$ : Taylor avec reste intégral ou Taylor-Lagrange, pas Taylor-Young.
+:::

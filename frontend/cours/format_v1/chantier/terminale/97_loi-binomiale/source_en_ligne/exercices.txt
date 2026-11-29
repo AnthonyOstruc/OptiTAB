@@ -1,6 +1,139 @@
-=== Découverte - Application de la Loi Binomiale : Jeu de Cartes
+=== Découverte - Tests d’un logiciel
+Id: 1120
+Difficulté: easy
+Image: v1_n97_ex1120_1_e1120_b14.png
+
+Énoncé: <!-- optitab:1 -->
+Un développeur teste un algorithme sur $14$ jeux de données différents. Chaque jeu de données passe tous les tests avec la probabilité $0{,}6$, indépendamment des autres. On note $X$ le nombre de jeux de données réussis ; un jeu de données réussi constitue un succès.
+
+1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
+2. Calculer la probabilité qu’exactement $9$ jeux de données soient réussis.
+3. Calculer la probabilité qu’au moins $7$ jeux de données soient réussis.
+4. Calculer l’espérance et l’écart-type de $X$.
+5. Chaque jeu de données réussi rapporte une prime de $100$ €. Quel est le montant moyen de la prime ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Justifier que $X$ suit une loi binomiale
+
+::: methode
+Reconnaître un schéma de Bernoulli.
+:::
+
+::: etape Schéma de Bernoulli
+Chaque test d’un jeu de données est une épreuve à deux issues : succès « réussi », de probabilité $p = 0{,}6$, ou échec, de probabilité $0{,}4$. Les $14$ épreuves sont identiques et indépendantes, et $X$ compte les succès.
+:::
+
+::: resultat
+$X$ suit la loi binomiale $\mathcal{B}(14\,;0{,}6)$.
+:::
+
+## Question 2 : Probabilité d’exactement $9$ jeux réussis
+
+::: methode
+Formule $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ avec $k = 9$.
+:::
+
+::: etape Coefficient binomial
+$$
+\begin{aligned}
+\binom{14}{9} = \binom{14}{5} &= \frac{14 \times 13 \times 12 \times 11 \times 10}{5 \times 4 \times 3 \times 2 \times 1} \\
+&= 2002
+\end{aligned}
+$$
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P(X = 9) &= 2002 \times 0{,}6^9 \times 0{,}4^5 \\
+&\approx 2002 \times 0{,}010078 \times 0{,}01024 \\
+&\approx 0{,}2066
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(X = 9) \approx 0{,}207$
+:::
+
+## Question 3 : Probabilité d’au moins $7$ jeux réussis
+
+::: methode
+Passer à l’événement contraire : $P(X \ge 7) = 1 - P(X \le 6)$.
+:::
+
+::: etape Calcul
+La calculatrice donne $P(X \le 6) \approx 0{,}1501$ (« binomFRép(14, 0.6, 6) »), donc
+
+$$
+\begin{aligned}
+P(X \ge 7) &= 1 - P(X \le 6) \\
+&\approx 1 - 0{,}1501 \\
+&= 0{,}8499
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: attention
+$P(X \ge 7) = 1 - P(X \le 6)$ et non $1 - P(X \le 7)$ : la valeur $7$ fait partie de l’événement.
+:::
+
+::: resultat
+$P(X \ge 7) \approx 0{,}850$
+:::
+
+## Question 4 : Espérance et écart-type
+
+::: methode
+$E(X) = np$ et $\sigma(X) = \sqrt{np(1 - p)}$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+E(X) &= 14 \times 0{,}6 = 8{,}4 \\
+V(X) &= 14 \times 0{,}6 \times 0{,}4 = 3{,}36 \\
+\sigma(X) &= \sqrt{3{,}36} \approx 1{,}833
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(X) = 8{,}4$ et $\sigma(X) \approx 1{,}833$.
+:::
+
+## Question 5 : Montant moyen de la prime
+
+::: methode
+La prime vaut $100X$ euros ; par linéarité, $E(100X) = 100\,E(X)$.
+:::
+
+::: etape Calcul
+$$E(100X) = 100 \times 8{,}4 = 840$$
+:::
+
+::: resultat
+La prime moyenne est de $840$ €.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X$ suit la loi binomiale $\mathcal{B}(14\,;0{,}6)$.
+2. $P(X = 9) \approx 0{,}207$.
+3. $P(X \ge 7) = 1 - P(X \le 6) \approx 0{,}850$.
+4. $E(X) = 8{,}4$ ; $\sigma(X) \approx 1{,}833$.
+5. Prime moyenne : $840$ €.
+
+===
+
+=== Découverte - Tirages de cartes avec remise
 Id: 1111
 Difficulté: easy
+Image: v1_n97_ex1111_1_e1111_loi.png
 
 Énoncé: <!-- optitab:1 -->
 Un jeu de société contient $20$ cartes : $12$ cartes bleues et $8$ cartes rouges. On tire successivement $5$ cartes **avec remise** et l’on note $X$ le nombre de cartes bleues obtenues. Le tirage d’une carte bleue constitue un succès.
@@ -87,6 +220,10 @@ $$
 $P(X \le 2) = 0{,}31744 \approx 0{,}317$
 :::
 
+::: attention Erreur fréquente
+Oublier $P(X = 0)$ : « au plus $2$ » comprend aussi le cas où l’on n’obtient aucune carte bleue.
+:::
+
 ## Question 4 : Espérance, variance et écart-type
 
 ::: methode
@@ -149,7 +286,9 @@ $$
 | $4$ | $0{,}2592$ |
 | $5$ | $0{,}07776$ |
 
-La somme des probabilités vaut bien $1$.
+La somme des probabilités vaut bien $1$. Sur le diagramme en bâtons, $P(X \le 2)$ correspond aux barres orange et $P(X \ge 4)$ aux barres vertes.
+
+[IMAGE_1]
 :::
 
 ::: resultat
@@ -166,18 +305,165 @@ Solution:
 
 ===
 
-=== Découverte - Informatique : Tests de Logiciels
-Id: 1120
+=== Découverte - Trois lancers francs : arbre et loi binomiale
+Id: 5262
 Difficulté: easy
+Image: v1_n97_ex5262_1_n1_arbre_enonce.png,v1_n97_ex5262_2_n1_arbre_corrige.png,v1_n97_ex5262_3_n1_loi.png
 
 Énoncé: <!-- optitab:1 -->
-Un développeur teste un algorithme sur $14$ jeux de données différents. Chaque jeu de données passe tous les tests avec la probabilité $0{,}6$, indépendamment des autres. On note $X$ le nombre de jeux de données réussis ; un jeu de données réussi constitue un succès.
+Une joueuse de basket réussit chaque lancer franc avec la probabilité $0{,}7$, indépendamment des autres lancers. Elle tire $3$ lancers francs. On note $R$ l’événement « le lancer est réussi » et $X$ le nombre de lancers réussis.
+
+[IMAGE_1]
+
+1. Recopier et compléter l’arbre pondéré ci-dessus.
+2. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
+3. Événement $\{X = 2\}$.
+  - a) Quels chemins de l’arbre réalisent cet événement ?
+  - b) En déduire $P(X = 2)$, puis retrouver ce résultat avec la formule du cours.
+4. Donner la loi de $X$ sous forme d’un tableau et vérifier que la somme des probabilités vaut $1$.
+5. Calculer $P(X \ge 2)$ et l’espérance $E(X)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Compléter l’arbre
+
+::: methode
+Sur chaque branche « réussi », on écrit $0{,}7$ ; sur chaque branche « raté », la probabilité de l’événement contraire, $1 - 0{,}7 = 0{,}3$. Les lancers sont indépendants : les mêmes probabilités se répètent à chaque niveau.
+:::
+
+::: etape Arbre complété
+Les probabilités ajoutées sont en vert. Au bout de chaque chemin, on note la valeur de $X$ et la probabilité du chemin, produit des probabilités de ses branches (par exemple $0{,}7 \times 0{,}7 \times 0{,}3 = 0{,}147$).
+
+[IMAGE_2]
+:::
+
+::: resultat
+Chaque branche $R$ porte $0{,}7$ et chaque branche $\overline{R}$ porte $0{,}3$.
+:::
+
+## Question 2 : Loi de $X$
+
+::: methode
+Reconnaître un schéma de Bernoulli et rédiger la justification.
+:::
+
+::: etape Schéma de Bernoulli
+Chaque lancer est une épreuve à deux issues : succès « réussi », de probabilité $p = 0{,}7$, ou échec, de probabilité $0{,}3$. Les $3$ lancers sont identiques et indépendants, et $X$ compte le nombre de succès.
+:::
+
+::: resultat
+$X$ suit la loi binomiale $\mathcal{B}(3\,;0{,}7)$.
+:::
+
+## Question 3 : Calculer $P(X = 2)$
+
+::: methode
+On repère les chemins à exactement $2$ réussites, on calcule la probabilité de l’un d’eux, puis on multiplie par leur nombre.
+:::
+
+::: etape Les chemins favorables
+Trois chemins comportent exactement $2$ réussites (traits épais sur l’arbre) : $R\,R\,\overline{R}$, $R\,\overline{R}\,R$ et $\overline{R}\,R\,R$. Ils correspondent aux $\binom{3}{2} = 3$ façons de choisir les rangs des deux réussites.
+:::
+
+::: etape Probabilité
+Chacun de ces chemins a pour probabilité $0{,}7^2 \times 0{,}3 = 0{,}147$, donc
+$$P(X = 2) = 3 \times 0{,}147 = 0{,}441$$
+:::
+
+::: point Avec la formule du cours
+$$
+\begin{aligned}
+P(X = 2) &= \binom{3}{2} \times 0{,}7^2 \times 0{,}3^1 \\
+&= 3 \times 0{,}49 \times 0{,}3 \\
+&= 0{,}441
+\end{aligned}
+$$
+:::
+
+::: resultat
+a) $R\,R\,\overline{R}$, $R\,\overline{R}\,R$ et $\overline{R}\,R\,R$ ; b) $P(X = 2) = 0{,}441$.
+:::
+
+## Question 4 : Loi de $X$
+
+::: methode
+On regroupe les chemins selon la valeur de $X$, ou l’on applique la formule pour $k = 0$, $1$, $2$, $3$.
+:::
+
+::: etape Les quatre probabilités
+$$
+\begin{aligned}
+P(X = 0) &= 0{,}3^3 = 0{,}027 \\
+P(X = 1) &= 3 \times 0{,}7 \times 0{,}3^2 = 0{,}189 \\
+P(X = 2) &= 3 \times 0{,}7^2 \times 0{,}3 = 0{,}441 \\
+P(X = 3) &= 0{,}7^3 = 0{,}343
+\end{aligned}
+$$
+:::
+
+::: etape Tableau et vérification
+| $k$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $P(X = k)$ | $0{,}027$ | $0{,}189$ | $0{,}441$ | $0{,}343$ |
+
+$0{,}027 + 0{,}189 + 0{,}441 + 0{,}343 = 1$.
+:::
+
+::: resultat
+La loi de $X$ est donnée par le tableau ci-dessus ; la somme des probabilités vaut bien $1$.
+:::
+
+## Question 5 : $P(X \ge 2)$ et espérance
+
+::: methode
+« Au moins $2$ » : $X = 2$ ou $X = 3$. Pour l’espérance, $E(X) = np$.
+:::
+
+::: etape Au moins deux réussites
+$$P(X \ge 2) = 0{,}441 + 0{,}343 = 0{,}784$$
+
+Ce sont les deux barres vertes du diagramme en bâtons de la loi de $X$.
+
+[IMAGE_3]
+:::
+
+::: etape Espérance
+$$E(X) = 3 \times 0{,}7 = 2{,}1$$
+On retrouve ce nombre avec la définition : $0 \times 0{,}027 + 1 \times 0{,}189 + 2 \times 0{,}441 + 3 \times 0{,}343 = 2{,}1$.
+:::
+
+::: attention
+Oublier le coefficient $\binom{3}{2} = 3$ conduit à $0{,}147$ : c’est la probabilité d’**un seul** chemin, pas celle de l’événement $\{X = 2\}$.
+:::
+
+::: resultat
+$P(X \ge 2) = 0{,}784$ et $E(X) = 2{,}1$ : sur un grand nombre de séries de $3$ lancers, la joueuse en réussit en moyenne $2{,}1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Branches $R$ : $0{,}7$ ; branches $\overline{R}$ : $0{,}3$.
+2. $X$ suit la loi binomiale $\mathcal{B}(3\,;0{,}7)$.
+3. a) $R\,R\,\overline{R}$, $R\,\overline{R}\,R$, $\overline{R}\,R\,R$ ; b) $P(X = 2) = 3 \times 0{,}7^2 \times 0{,}3 = 0{,}441$.
+4. $P(X = 0) = 0{,}027$ ; $P(X = 1) = 0{,}189$ ; $P(X = 2) = 0{,}441$ ; $P(X = 3) = 0{,}343$.
+5. $P(X \ge 2) = 0{,}784$ ; $E(X) = 2{,}1$.
+
+===
+
+=== Entraînement - Efficacité d’un traitement
+Id: 1115
+Difficulté: medium
+Image: v1_n97_ex1115_1_e1115_b12.png
+
+Énoncé: <!-- optitab:1 -->
+Un nouveau médicament contre la migraine est efficace dans $75\,\%$ des cas. Un médecin traite $12$ patients souffrant de migraines chroniques ; on admet que leurs réactions au traitement sont indépendantes. On note $X$ le nombre de patients guéris ; une guérison constitue un succès.
 
 1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
-2. Calculer la probabilité qu’exactement $9$ jeux de données soient réussis.
-3. Calculer la probabilité qu’au moins $7$ jeux de données soient réussis.
-4. Calculer l’espérance et l’écart-type de $X$.
-5. Chaque jeu de données réussi rapporte une prime de $100$ €. Quel est le montant moyen de la prime ?
+2. Calculer la probabilité de guérir exactement $10$ patients.
+3. Calculer la probabilité de guérir au moins $8$ patients.
+4. Quel est le nombre moyen de patients guéris ?
+5. Chaque traitement coûte $150$ €. Quel est, en moyenne, le coût du traitement par patient guéri ?
 
 Étapes:
 
@@ -189,113 +475,102 @@ Reconnaître un schéma de Bernoulli.
 :::
 
 ::: etape Schéma de Bernoulli
-Chaque test d’un jeu de données est une épreuve à deux issues : succès « réussi », de probabilité $p = 0{,}6$, ou échec, de probabilité $0{,}4$. Les $14$ épreuves sont identiques et indépendantes, et $X$ compte les succès.
+Chaque patient traité est guéri (succès, probabilité $p = 0{,}75$) ou non (probabilité $0{,}25$). Les $12$ épreuves sont identiques et indépendantes, et $X$ compte les guérisons.
 :::
 
 ::: resultat
-$X$ suit la loi binomiale $\mathcal{B}(14\,;0{,}6)$.
+$X$ suit la loi binomiale $\mathcal{B}(12\,;0{,}75)$.
 :::
 
-## Question 2 : Probabilité d’exactement $9$ jeux réussis
+## Question 2 : Probabilité de guérir exactement $10$ patients
 
 ::: methode
-Formule $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ avec $k = 9$.
-:::
-
-::: etape Coefficient binomial
-$$
-\begin{aligned}
-\binom{14}{9} = \binom{14}{5} &= \frac{14 \times 13 \times 12 \times 11 \times 10}{5 \times 4 \times 3 \times 2 \times 1} \\
-&= 2002
-\end{aligned}
-$$
+Formule $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ avec $k = 10$.
 :::
 
 ::: etape Calcul
+$\binom{12}{10} = \binom{12}{2} = \frac{12 \times 11}{2} = 66$, donc
+
 $$
 \begin{aligned}
-P(X = 9) &= 2002 \times 0{,}6^9 \times 0{,}4^5 \\
-&\approx 2002 \times 0{,}010078 \times 0{,}01024 \\
-&\approx 0{,}2066
+P(X = 10) &= 66 \times 0{,}75^{10} \times 0{,}25^2 \\
+&\approx 66 \times 0{,}0563 \times 0{,}0625 \\
+&\approx 0{,}2323
 \end{aligned}
 $$
 :::
 
 ::: resultat
-$P(X = 9) \approx 0{,}207$
+$P(X = 10) \approx 0{,}232$
 :::
 
-## Question 3 : Probabilité d’au moins $7$ jeux réussis
+## Question 3 : Probabilité de guérir au moins $8$ patients
 
 ::: methode
-Passer à l’événement contraire : $P(X \ge 7) = 1 - P(X \le 6)$.
+Événement contraire : $P(X \ge 8) = 1 - P(X \le 7)$.
 :::
 
 ::: etape Calcul
-La calculatrice donne $P(X \le 6) \approx 0{,}1501$ (« binomFRép(14, 0.6, 6) »), donc
+La calculatrice donne $P(X \le 7) \approx 0{,}1576$, donc
 
-$$
-\begin{aligned}
-P(X \ge 7) &= 1 - P(X \le 6) \\
-&\approx 1 - 0{,}1501 \\
-&= 0{,}8499
-\end{aligned}
-$$
-:::
+$$P(X \ge 8) \approx 1 - 0{,}1576 = 0{,}8424$$
 
-::: attention
-$P(X \ge 7) = 1 - P(X \le 6)$ et non $1 - P(X \le 7)$ : la valeur $7$ fait partie de l’événement.
+[IMAGE_1]
 :::
 
 ::: resultat
-$P(X \ge 7) \approx 0{,}850$
+$P(X \ge 8) \approx 0{,}842$
 :::
 
-## Question 4 : Espérance et écart-type
+## Question 4 : Nombre moyen de patients guéris
 
 ::: methode
-$E(X) = np$ et $\sigma(X) = \sqrt{np(1 - p)}$.
-:::
-
-::: etape Calculs
-$$
-\begin{aligned}
-E(X) &= 14 \times 0{,}6 = 8{,}4 \\
-V(X) &= 14 \times 0{,}6 \times 0{,}4 = 3{,}36 \\
-\sigma(X) &= \sqrt{3{,}36} \approx 1{,}833
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(X) = 8{,}4$ et $\sigma(X) \approx 1{,}833$.
-:::
-
-## Question 5 : Montant moyen de la prime
-
-::: methode
-La prime vaut $100X$ euros ; par linéarité, $E(100X) = 100\,E(X)$.
+Le nombre moyen est l’espérance $E(X) = np$.
 :::
 
 ::: etape Calcul
-$$E(100X) = 100 \times 8{,}4 = 840$$
+$$E(X) = 12 \times 0{,}75 = 9$$
 :::
 
 ::: resultat
-La prime moyenne est de $840$ €.
+En moyenne, $9$ patients sur $12$ sont guéris (moyenne sur un grand nombre de groupes de $12$ patients).
+:::
+
+## Question 5 : Coût moyen par patient guéri
+
+::: methode
+Rapporter le coût total des $12$ traitements au nombre moyen de guérisons.
+:::
+
+::: etape Coût total
+$$12 \times 150 = 1\,800$$
+
+Les $12$ traitements coûtent $1\,800$ €.
+:::
+
+::: etape Coût par patient guéri
+$$\frac{1\,800}{E(X)} = \frac{1\,800}{9} = 200$$
+:::
+
+::: resultat
+Le coût moyen est de $200$ € par patient guéri.
+:::
+
+::: attention Erreur fréquente
+Diviser par $12$ au lieu de $9$ : on cherche le coût par patient **guéri**, il faut diviser le coût total par le nombre moyen de guérisons.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $X$ suit la loi binomiale $\mathcal{B}(14\,;0{,}6)$.
-2. $P(X = 9) \approx 0{,}207$.
-3. $P(X \ge 7) = 1 - P(X \le 6) \approx 0{,}850$.
-4. $E(X) = 8{,}4$ ; $\sigma(X) \approx 1{,}833$.
-5. Prime moyenne : $840$ €.
+1. $X$ suit la loi binomiale $\mathcal{B}(12\,;0{,}75)$.
+2. $P(X = 10) \approx 0{,}232$.
+3. $P(X \ge 8) = 1 - P(X \le 7) \approx 0{,}842$.
+4. $E(X) = 9$ patients guéris en moyenne.
+5. $\frac{1\,800}{9} = 200$ € par patient guéri.
 
 ===
 
-=== Entraînement - Biologie : Génétique des Pois
+=== Entraînement - Génétique des pois
 Id: 1117
 Difficulté: medium
 Image: v1_n97_ex1117_1_pois_b16.png
@@ -437,9 +712,10 @@ Solution:
 
 ===
 
-=== Entraînement - Commerce : Satisfaction Clientèle
+=== Entraînement - Satisfaction des clients
 Id: 1118
 Difficulté: medium
+Image: v1_n97_ex1118_1_e1118_b20.png
 
 Énoncé: <!-- optitab:1 -->
 Une entreprise de vente en ligne a un taux de satisfaction de $82\,\%$. Un commercial contacte $20$ clients choisis au hasard parmi un très grand nombre de clients ; on note $X$ le nombre de clients satisfaits. Un client satisfait constitue un succès.
@@ -509,10 +785,16 @@ $$
 $$P(X \ge 18) \approx 0{,}1730 + 0{,}0829 + 0{,}0189 = 0{,}2748$$
 
 On retrouve ce résultat avec $1 - P(X \le 17)$.
+
+[IMAGE_1]
 :::
 
 ::: resultat
 $P(X \ge 18) \approx 0{,}275$
+:::
+
+::: attention Erreur fréquente
+Retirer $P(X \le 18)$ au lieu de $P(X \le 17)$ : la valeur $18$ fait partie de l’événement « au moins $18$ ».
 :::
 
 ## Question 4 : Écart-type du nombre de clients satisfaits
@@ -563,121 +845,10 @@ Solution:
 
 ===
 
-=== Entraînement - Médecine : Efficacité d'un Traitement
-Id: 1115
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Un nouveau médicament contre la migraine est efficace dans $75\,\%$ des cas. Un médecin traite $12$ patients souffrant de migraines chroniques ; on admet que leurs réactions au traitement sont indépendantes. On note $X$ le nombre de patients guéris ; une guérison constitue un succès.
-
-1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
-2. Calculer la probabilité de guérir exactement $10$ patients.
-3. Calculer la probabilité de guérir au moins $8$ patients.
-4. Quel est le nombre moyen de patients guéris ?
-5. Chaque traitement coûte $150$ €. Quel est, en moyenne, le coût du traitement par patient guéri ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Justifier que $X$ suit une loi binomiale
-
-::: methode
-Reconnaître un schéma de Bernoulli.
-:::
-
-::: etape Schéma de Bernoulli
-Chaque patient traité est guéri (succès, probabilité $p = 0{,}75$) ou non (probabilité $0{,}25$). Les $12$ épreuves sont identiques et indépendantes, et $X$ compte les guérisons.
-:::
-
-::: resultat
-$X$ suit la loi binomiale $\mathcal{B}(12\,;0{,}75)$.
-:::
-
-## Question 2 : Probabilité de guérir exactement $10$ patients
-
-::: methode
-Formule $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ avec $k = 10$.
-:::
-
-::: etape Calcul
-$\binom{12}{10} = \binom{12}{2} = \frac{12 \times 11}{2} = 66$, donc
-
-$$
-\begin{aligned}
-P(X = 10) &= 66 \times 0{,}75^{10} \times 0{,}25^2 \\
-&\approx 66 \times 0{,}0563 \times 0{,}0625 \\
-&\approx 0{,}2323
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P(X = 10) \approx 0{,}232$
-:::
-
-## Question 3 : Probabilité de guérir au moins $8$ patients
-
-::: methode
-Événement contraire : $P(X \ge 8) = 1 - P(X \le 7)$.
-:::
-
-::: etape Calcul
-La calculatrice donne $P(X \le 7) \approx 0{,}1576$, donc
-
-$$P(X \ge 8) \approx 1 - 0{,}1576 = 0{,}8424$$
-:::
-
-::: resultat
-$P(X \ge 8) \approx 0{,}842$
-:::
-
-## Question 4 : Nombre moyen de patients guéris
-
-::: methode
-Le nombre moyen est l’espérance $E(X) = np$.
-:::
-
-::: etape Calcul
-$$E(X) = 12 \times 0{,}75 = 9$$
-:::
-
-::: resultat
-En moyenne, $9$ patients sur $12$ sont guéris (moyenne sur un grand nombre de groupes de $12$ patients).
-:::
-
-## Question 5 : Coût moyen par patient guéri
-
-::: methode
-Rapporter le coût total des $12$ traitements au nombre moyen de guérisons.
-:::
-
-::: etape Coût total
-$$12 \times 150 = 1\,800$$
-
-Les $12$ traitements coûtent $1\,800$ €.
-:::
-
-::: etape Coût par patient guéri
-$$\frac{1\,800}{E(X)} = \frac{1\,800}{9} = 200$$
-:::
-
-::: resultat
-Le coût moyen est de $200$ € par patient guéri.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $X$ suit la loi binomiale $\mathcal{B}(12\,;0{,}75)$.
-2. $P(X = 10) \approx 0{,}232$.
-3. $P(X \ge 8) = 1 - P(X \le 7) \approx 0{,}842$.
-4. $E(X) = 9$ patients guéris en moyenne.
-5. $\frac{1\,800}{9} = 200$ € par patient guéri.
-
-===
-
-=== Entraînement - Sondage Politique : Intentions de Vote
+=== Entraînement - Sondage et intentions de vote
 Id: 1113
 Difficulté: medium
+Image: v1_n97_ex1113_1_e1113_b25.png
 
 Énoncé: <!-- optitab:1 -->
 Dans une ville de $5\,000$ habitants, $35\,\%$ des habitants ont l’intention de voter pour un candidat à l’élection municipale. On interroge $25$ habitants choisis au hasard et l’on note $X$ le nombre de réponses favorables au candidat ; une réponse favorable constitue un succès.
@@ -709,6 +880,10 @@ Chaque personne interrogée répond favorablement (succès, probabilité $p = 0{
 $X$ suit la loi binomiale $\mathcal{B}(25\,;0{,}35)$.
 :::
 
+::: attention Erreur fréquente
+Refuser la loi binomiale parce que le choix est sans remise : l’échantillon ($25$ personnes) est très petit devant la population ($5\,000$), on l’assimile à des tirages avec remise.
+:::
+
 ## Question 2 : Probabilité d’au moins $10$ réponses favorables
 
 ::: methode
@@ -719,6 +894,8 @@ $X$ suit la loi binomiale $\mathcal{B}(25\,;0{,}35)$.
 La calculatrice donne $P(X \le 9) \approx 0{,}6303$, donc
 
 $$P(X \ge 10) \approx 1 - 0{,}6303 = 0{,}3697$$
+
+[IMAGE_1]
 :::
 
 ::: resultat
@@ -792,146 +969,7 @@ Solution:
 
 ===
 
-=== Problème - Contrôle Qualité : Analyse Statistique des Défauts
-Id: 1112
-Difficulté: hard
-
-Énoncé: <!-- optitab:1 -->
-Un contrôle de qualité porte sur $15$ produits identiques. Chaque produit est défectueux avec la probabilité $0{,}1$, indépendamment des autres. On note $X$ le nombre de produits défectueux.
-
-1. Calculer la probabilité d’avoir exactement $2$ produits défectueux.
-2. Calculer la probabilité d’avoir au plus $1$ produit défectueux.
-3. Calculer la probabilité d’avoir au moins $3$ produits défectueux.
-4. Calculer l’espérance et l’écart-type du nombre de produits défectueux.
-5. Le remplacement d’un produit défectueux coûte $50$ €. Quel est le coût moyen de remplacement ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Probabilité d’exactement $2$ produits défectueux
-
-::: methode
-Identifier la loi de $X$, puis appliquer la formule de la loi binomiale.
-:::
-
-::: etape Loi de $X$
-Chaque produit est défectueux (succès, probabilité $p = 0{,}1$) ou non ; les $15$ épreuves sont identiques et indépendantes. Donc $X$ suit la loi $\mathcal{B}(15\,;0{,}1)$.
-:::
-
-::: etape Calcul
-$\binom{15}{2} = \frac{15 \times 14}{2} = 105$, donc
-
-$$
-\begin{aligned}
-P(X = 2) &= 105 \times 0{,}1^2 \times 0{,}9^{13} \\
-&\approx 105 \times 0{,}01 \times 0{,}2542 \\
-&\approx 0{,}2669
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P(X = 2) \approx 0{,}267$
-:::
-
-## Question 2 : Probabilité d’au plus $1$ produit défectueux
-
-::: methode
-$X \le 1$ signifie $X = 0$ ou $X = 1$.
-:::
-
-::: etape Les deux probabilités
-$$
-\begin{aligned}
-P(X = 0) &= 0{,}9^{15} \approx 0{,}2059 \\
-P(X = 1) &= 15 \times 0{,}1 \times 0{,}9^{14} = 1{,}5 \times 0{,}9^{14} \approx 0{,}3432
-\end{aligned}
-$$
-:::
-
-::: etape Somme sans arrondi intermédiaire
-$$
-\begin{aligned}
-P(X \le 1) &= 0{,}9^{15} + 1{,}5 \times 0{,}9^{14} \\
-&= 0{,}9^{14} \times (0{,}9 + 1{,}5) \\
-&= 2{,}4 \times 0{,}9^{14} \approx 0{,}5490
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P(X \le 1) \approx 0{,}549$
-:::
-
-## Question 3 : Probabilité d’au moins $3$ produits défectueux
-
-::: methode
-Événement contraire : $P(X \ge 3) = 1 - P(X \le 2)$.
-:::
-
-::: etape Calcul de $P(X \le 2)$
-$$
-\begin{aligned}
-P(X \le 2) &= P(X \le 1) + P(X = 2) \\
-&\approx 0{,}5490 + 0{,}2669 \\
-&= 0{,}8159
-\end{aligned}
-$$
-:::
-
-::: etape Conclusion
-$$P(X \ge 3) \approx 1 - 0{,}8159 = 0{,}1841$$
-:::
-
-::: resultat
-$P(X \ge 3) \approx 0{,}184$
-:::
-
-## Question 4 : Espérance et écart-type
-
-::: methode
-$E(X) = np$ et $\sigma(X) = \sqrt{np(1 - p)}$.
-:::
-
-::: etape Calculs
-$$
-\begin{aligned}
-E(X) &= 15 \times 0{,}1 = 1{,}5 \\
-V(X) &= 15 \times 0{,}1 \times 0{,}9 = 1{,}35 \\
-\sigma(X) &= \sqrt{1{,}35} \approx 1{,}162
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(X) = 1{,}5$ et $\sigma(X) \approx 1{,}162$.
-:::
-
-## Question 5 : Coût moyen de remplacement
-
-::: methode
-Le coût vaut $50X$ euros, d’espérance $50\,E(X)$.
-:::
-
-::: etape Calcul
-$$E(50X) = 50 \times 1{,}5 = 75$$
-:::
-
-::: resultat
-Le coût moyen de remplacement est de $75$ €.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $X$ suit la loi $\mathcal{B}(15\,;0{,}1)$ et $P(X = 2) \approx 0{,}267$.
-2. $P(X \le 1) = 2{,}4 \times 0{,}9^{14} \approx 0{,}549$.
-3. $P(X \ge 3) = 1 - P(X \le 2) \approx 0{,}184$.
-4. $E(X) = 1{,}5$ ; $\sigma(X) \approx 1{,}162$.
-5. Coût moyen : $75$ €.
-
-===
-
-=== Problème - Contrôle Qualité : Tests de Résistance
+=== Problème - Composants défectueux et probabilités cumulées
 Id: 1114
 Difficulté: hard
 Image: v1_n97_ex1114_1_resistance_b30.png
@@ -1068,7 +1106,284 @@ Solution:
 
 ===
 
-=== Problème - Environnement : Recyclage des Déchets
+=== Problème - Contrôle qualité et règle de décision
+Id: 1112
+Difficulté: hard
+Image: v1_n97_ex1112_1_e1112_decision.png
+
+Énoncé: <!-- optitab:1 -->
+Une machine fabrique des pièces en très grande série. Lorsqu’elle est bien réglée, $6\,\%$ des pièces sont défectueuses. Chaque jour, on prélève au hasard $50$ pièces dans la production ; la production étant très grande, on assimile ce prélèvement à $50$ tirages avec remise. On note $X$ le nombre de pièces défectueuses de l’échantillon, la machine étant supposée bien réglée.
+
+Pour la question 4, on donne des probabilités cumulées $P(X \le k)$, arrondies à $10^{-4}$.
+
+| $k$ | $3$ | $4$ | $5$ | $6$ | $7$ |
+|---|---|---|---|---|---|
+| $P(X \le k)$ | $0{,}6473$ | $0{,}8206$ | $0{,}9224$ | $0{,}9711$ | $0{,}9906$ |
+
+1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
+2. Calculer $P(X = 3)$, puis $P(X \le 2)$. Arrondir à $10^{-4}$.
+3. Calculer l’espérance et l’écart-type de $X$. Interpréter l’espérance.
+4. À l’aide du tableau, déterminer le plus petit entier $k$ tel que $P(X \le k) \ge 0{,}95$.
+5. Le responsable adopte la règle suivante : si l’échantillon du jour contient **strictement plus de $6$** pièces défectueuses, on arrête la machine pour la régler.
+  - a) Calculer la probabilité d’arrêter à tort une machine bien réglée.
+  - b) Un jour, l’échantillon contient $7$ pièces défectueuses. Que décide-t-on ? Ce choix peut-il être une erreur ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Loi de $X$
+
+::: methode
+Reconnaître un schéma de Bernoulli : des épreuves à deux issues, identiques et indépendantes.
+:::
+
+::: etape Schéma de Bernoulli
+Chaque pièce prélevée est défectueuse (succès, probabilité $p = 0{,}06$) ou non (probabilité $0{,}94$). Le prélèvement est assimilé à $50$ tirages avec remise : les $50$ épreuves sont identiques et indépendantes. $X$ compte le nombre de succès.
+:::
+
+::: resultat
+$X$ suit la loi binomiale $\mathcal{B}(50\,;0{,}06)$.
+:::
+
+## Question 2 : Calculer $P(X = 3)$ et $P(X \le 2)$
+
+::: methode
+Formule $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$ ; pour « au plus $2$ », on additionne les cas $X = 0$, $1$ et $2$ (ou on utilise « binomFRép »).
+:::
+
+::: etape Calcul de $P(X = 3)$
+$\binom{50}{3} = \dfrac{50 \times 49 \times 48}{6} = 19\,600$, donc
+$$
+\begin{aligned}
+P(X = 3) &= 19\,600 \times 0{,}06^3 \times 0{,}94^{47} \\
+&\approx 0{,}2311
+\end{aligned}
+$$
+:::
+
+::: etape Calcul de $P(X \le 2)$
+$$
+\begin{aligned}
+P(X = 0) &= 0{,}94^{50} \approx 0{,}0453 \\
+P(X = 1) &= 50 \times 0{,}06 \times 0{,}94^{49} \approx 0{,}1447 \\
+P(X = 2) &= 1\,225 \times 0{,}06^2 \times 0{,}94^{48} \approx 0{,}2262
+\end{aligned}
+$$
+La calculatrice (« binomFRép(50, 0.06, 2) ») donne directement $P(X \le 2) \approx 0{,}4162$.
+:::
+
+::: resultat
+$P(X = 3) \approx 0{,}2311$ et $P(X \le 2) \approx 0{,}4162$.
+:::
+
+## Question 3 : Espérance et écart-type
+
+::: methode
+$E(X) = np$ et $\sigma(X) = \sqrt{np(1 - p)}$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+E(X) &= 50 \times 0{,}06 = 3 \\
+V(X) &= 50 \times 0{,}06 \times 0{,}94 = 2{,}82 \\
+\sigma(X) &= \sqrt{2{,}82} \approx 1{,}679
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(X) = 3$ et $\sigma(X) \approx 1{,}679$ : sur un grand nombre de jours, une machine bien réglée donne en moyenne $3$ pièces défectueuses par échantillon de $50$.
+:::
+
+## Question 4 : Plus petit $k$ tel que $P(X \le k) \ge 0{,}95$
+
+::: methode
+On parcourt les probabilités cumulées dans l’ordre croissant de $k$ et l’on s’arrête à la première qui atteint $0{,}95$.
+:::
+
+::: etape Lecture du tableau
+- $P(X \le 5) \approx 0{,}9224 < 0{,}95$ : $k = 5$ ne convient pas ;
+- $P(X \le 6) \approx 0{,}9711 \ge 0{,}95$ : $k = 6$ convient.
+
+Les probabilités cumulées augmentent avec $k$, donc aucun entier plus petit que $6$ ne convient.
+:::
+
+::: point Avec Python
+La fonction `seuil` du cours donne le même résultat : `seuil(50, 0.06, 0.05)` renvoie $6$.
+:::
+
+::: resultat
+Le plus petit entier cherché est $k = 6$ : une machine bien réglée donne au plus $6$ pièces défectueuses dans au moins $95\,\%$ des échantillons.
+:::
+
+## Question 5 : La règle de décision
+
+::: methode
+« Strictement plus de $6$ » se traduit par $X \ge 7$ ; on calcule sa probabilité quand la machine est bien réglée.
+:::
+
+::: point a) Arrêt à tort
+On arrête à tort une machine bien réglée lorsque $X \ge 7$ :
+$$
+\begin{aligned}
+P(X \ge 7) &= 1 - P(X \le 6) \\
+&\approx 1 - 0{,}9711 \\
+&= 0{,}0289
+\end{aligned}
+$$
+
+[IMAGE_1]
+:::
+
+::: point b) Un jour avec $7$ pièces défectueuses
+$7 > 6$ : la règle conduit à arrêter la machine pour la régler. Ce choix peut être une erreur : une machine bien réglée donne $7$ pièces défectueuses ou plus avec une probabilité d’environ $0{,}029$. Ce risque est faible, mais pas nul.
+:::
+
+::: attention
+« Strictement plus de $6$ » correspond à $X \ge 7$, et $P(X \ge 7) = 1 - P(X \le 6)$, pas $1 - P(X \le 7)$.
+:::
+
+::: resultat
+a) $P(X \ge 7) \approx 0{,}029$ ; b) on arrête la machine, avec un risque d’erreur d’environ $2{,}9\,\%$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X$ suit la loi binomiale $\mathcal{B}(50\,;0{,}06)$.
+2. $P(X = 3) \approx 0{,}2311$ ; $P(X \le 2) \approx 0{,}4162$.
+3. $E(X) = 3$ ; $\sigma(X) = \sqrt{2{,}82} \approx 1{,}679$.
+4. $k = 6$ (car $P(X \le 5) \approx 0{,}9224 < 0{,}95 \le P(X \le 6) \approx 0{,}9711$).
+5. a) $P(X \ge 7) = 1 - P(X \le 6) \approx 0{,}029$ ; b) on arrête la machine ; risque d’erreur d’environ $2{,}9\,\%$.
+
+===
+
+=== Problème - Contrôles d’alcoolémie
+Id: 1116
+Difficulté: hard
+Image: v1_n97_ex1116_1_e1116_b40.png
+
+Énoncé: <!-- optitab:1 -->
+Lors d’un contrôle routier, $15\,\%$ des conducteurs contrôlés présentent un taux d’alcoolémie supérieur à la limite légale. Les forces de l’ordre contrôlent $40$ conducteurs choisis au hasard parmi un très grand nombre ; on note $X$ le nombre de conducteurs en infraction. Un conducteur en infraction constitue un succès.
+
+1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
+2. Calculer la probabilité d’interpeller exactement $6$ conducteurs en infraction.
+3. Calculer la probabilité d’interpeller au plus $4$ conducteurs en infraction.
+4. Calculer la variance et l’écart-type du nombre d’infractions.
+5. Chaque infraction est sanctionnée par une amende de $135$ €. Quel est le montant total moyen des amendes ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Justifier que $X$ suit une loi binomiale
+
+::: methode
+Reconnaître un schéma de Bernoulli.
+:::
+
+::: etape Schéma de Bernoulli
+Chaque conducteur contrôlé est en infraction (succès, probabilité $p = 0{,}15$) ou non. Les conducteurs étant choisis au hasard parmi un très grand nombre, les $40$ contrôles sont assimilés à des épreuves identiques et indépendantes ; $X$ compte les succès.
+:::
+
+::: resultat
+$X$ suit la loi binomiale $\mathcal{B}(40\,;0{,}15)$.
+:::
+
+## Question 2 : Probabilité d’exactement $6$ infractions
+
+::: methode
+Formule de la loi binomiale, calculée à la calculatrice (« binomFdp(40, 0.15, 6) »).
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P(X = 6) &= \binom{40}{6} \times 0{,}15^6 \times 0{,}85^{34} \\
+&\approx 0{,}1742
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(X = 6) \approx 0{,}174$
+:::
+
+## Question 3 : Probabilité d’au plus $4$ infractions
+
+::: methode
+« Au plus $4$ » signifie $X \le 4$ : c’est une probabilité cumulée (« binomFRép »).
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P(X \le 4) &= P(X = 0) + P(X = 1) + \cdots + P(X = 4) \\
+&\approx 0{,}2633
+\end{aligned}
+$$
+
+Ce sont les cinq barres vertes du diagramme ($k$ de $0$ à $4$) ; les barres au-delà de $16$ sont trop petites pour être visibles.
+
+[IMAGE_1]
+:::
+
+::: resultat
+$P(X \le 4) \approx 0{,}263$
+:::
+
+::: attention Erreur fréquente
+Calculer seulement $P(X = 4)$ : « au plus $4$ » regroupe les cinq valeurs $0$, $1$, $2$, $3$ et $4$.
+:::
+
+## Question 4 : Variance et écart-type
+
+::: methode
+$V(X) = np(1 - p)$ et $\sigma(X) = \sqrt{V(X)}$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+V(X) &= 40 \times 0{,}15 \times 0{,}85 = 5{,}1 \\
+\sigma(X) &= \sqrt{5{,}1} \approx 2{,}258
+\end{aligned}
+$$
+:::
+
+::: resultat
+$V(X) = 5{,}1$ et $\sigma(X) \approx 2{,}258$.
+:::
+
+## Question 5 : Montant total moyen des amendes
+
+::: methode
+Le montant vaut $135X$ euros, d’espérance $135\,E(X)$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+E(X) &= 40 \times 0{,}15 = 6 \\
+E(135X) &= 135 \times 6 = 810
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le montant total moyen des amendes est de $810$ €.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X$ suit la loi binomiale $\mathcal{B}(40\,;0{,}15)$.
+2. $P(X = 6) \approx 0{,}174$.
+3. $P(X \le 4) \approx 0{,}263$.
+4. $V(X) = 5{,}1$ ; $\sigma(X) \approx 2{,}258$.
+5. Montant moyen des amendes : $810$ €.
+
+===
+
+=== Problème - Tri des déchets et rentabilité d’une campagne
 Id: 1119
 Difficulté: hard
 Image: v1_n97_ex1119_1_recyclage_b35.png
@@ -1206,125 +1521,10 @@ Solution:
 
 ===
 
-=== Problème - Sécurité Routière : Contrôle d'Alcoolémie
-Id: 1116
-Difficulté: hard
-
-Énoncé: <!-- optitab:1 -->
-Lors d’un contrôle routier, $15\,\%$ des conducteurs contrôlés présentent un taux d’alcoolémie supérieur à la limite légale. Les forces de l’ordre contrôlent $40$ conducteurs choisis au hasard parmi un très grand nombre ; on note $X$ le nombre de conducteurs en infraction. Un conducteur en infraction constitue un succès.
-
-1. Justifier que $X$ suit une loi binomiale et préciser ses paramètres.
-2. Calculer la probabilité d’interpeller exactement $6$ conducteurs en infraction.
-3. Calculer la probabilité d’interpeller au plus $4$ conducteurs en infraction.
-4. Calculer la variance et l’écart-type du nombre d’infractions.
-5. Chaque infraction est sanctionnée par une amende de $135$ €. Quel est le montant total moyen des amendes ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Justifier que $X$ suit une loi binomiale
-
-::: methode
-Reconnaître un schéma de Bernoulli.
-:::
-
-::: etape Schéma de Bernoulli
-Chaque conducteur contrôlé est en infraction (succès, probabilité $p = 0{,}15$) ou non. Les conducteurs étant choisis au hasard parmi un très grand nombre, les $40$ contrôles sont assimilés à des épreuves identiques et indépendantes ; $X$ compte les succès.
-:::
-
-::: resultat
-$X$ suit la loi binomiale $\mathcal{B}(40\,;0{,}15)$.
-:::
-
-## Question 2 : Probabilité d’exactement $6$ infractions
-
-::: methode
-Formule de la loi binomiale, calculée à la calculatrice (« binomFdp(40, 0.15, 6) »).
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-P(X = 6) &= \binom{40}{6} \times 0{,}15^6 \times 0{,}85^{34} \\
-&\approx 0{,}1742
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P(X = 6) \approx 0{,}174$
-:::
-
-## Question 3 : Probabilité d’au plus $4$ infractions
-
-::: methode
-« Au plus $4$ » signifie $X \le 4$ : c’est une probabilité cumulée (« binomFRép »).
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-P(X \le 4) &= P(X = 0) + P(X = 1) + \cdots + P(X = 4) \\
-&\approx 0{,}2633
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P(X \le 4) \approx 0{,}263$
-:::
-
-## Question 4 : Variance et écart-type
-
-::: methode
-$V(X) = np(1 - p)$ et $\sigma(X) = \sqrt{V(X)}$.
-:::
-
-::: etape Calculs
-$$
-\begin{aligned}
-V(X) &= 40 \times 0{,}15 \times 0{,}85 = 5{,}1 \\
-\sigma(X) &= \sqrt{5{,}1} \approx 2{,}258
-\end{aligned}
-$$
-:::
-
-::: resultat
-$V(X) = 5{,}1$ et $\sigma(X) \approx 2{,}258$.
-:::
-
-## Question 5 : Montant total moyen des amendes
-
-::: methode
-Le montant vaut $135X$ euros, d’espérance $135\,E(X)$.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-E(X) &= 40 \times 0{,}15 = 6 \\
-E(135X) &= 135 \times 6 = 810
-\end{aligned}
-$$
-:::
-
-::: resultat
-Le montant total moyen des amendes est de $810$ €.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $X$ suit la loi binomiale $\mathcal{B}(40\,;0{,}15)$.
-2. $P(X = 6) \approx 0{,}174$.
-3. $P(X \le 4) \approx 0{,}263$.
-4. $V(X) = 5{,}1$ ; $\sigma(X) \approx 2{,}258$.
-5. Montant moyen des amendes : $810$ €.
-
-===
-
-=== Type Bac - Campagne de Conseils Financiers
+=== Type examen - Démarchage téléphonique et seuil
 Id: 1121
 Difficulté: medium
+Image: v1_n97_ex1121_1_e1121_seuil_n.png
 
 Énoncé: <!-- optitab:1 -->
 Un conseiller d’une banque organise une campagne de démarchage téléphonique. Parmi toutes les personnes contactées, $15\,\%$ acceptent de prendre un rendez-vous pour un bilan financier. Chaque employé de la banque passe $30$ appels par jour ; on admet que les réponses des personnes appelées sont indépendantes. On note $X$ le nombre de rendez-vous obtenus par un employé en une journée.
@@ -1440,11 +1640,17 @@ La fonction $\ln$ est strictement croissante, ce qui justifie la deuxième équi
 | $18$ | $\approx 0{,}9464$ |
 | $19$ | $\approx 0{,}9544$ |
 
-$18$ appels ne suffisent pas, $19$ appels suffisent.
+$18$ appels ne suffisent pas, $19$ appels suffisent. La probabilité $1 - 0{,}85^n$ augmente avec $n$ et franchit $0{,}95$ à partir de $n = 19$ (barres vertes).
+
+[IMAGE_1]
 :::
 
 ::: resultat
 Le plus petit entier qui convient est $n = 19$.
+:::
+
+::: attention Erreur fréquente
+Garder le sens de l’inégalité en divisant par $\ln(0{,}85)$ : ce nombre est négatif, la division change le sens.
 :::
 
 Solution:

@@ -1,0 +1,1508 @@
+Titre: Espaces vectoriels et applications linéaires
+
+<!-- optitab:1 -->
+::: objectifs
+Reconnaître un espace vectoriel, un sous-espace vectoriel, un sous-espace engendré ; étudier une famille de vecteurs (libre, génératrice, base, coordonnées) ; reconnaître une somme directe et des sous-espaces supplémentaires ; calculer des dimensions (base extraite, base incomplète, rang d’une famille, formule de Grassmann) ; étudier une application linéaire (noyau, image, rang, injectivité, surjectivité, isomorphisme) ; reconnaître et utiliser projecteurs et symétries ; appliquer le théorème du rang ; décrire un sous-espace par des équations (formes linéaires, hyperplans) ; résoudre une équation linéaire $u(x) = a$ à l’aide des sous-espaces affines.
+:::
+
+::: prerequis
+Groupes, sous-groupes, morphismes de groupes, noyau et injectivité, anneaux (chapitre « Structures algébriques usuelles ») ; systèmes linéaires, méthode du pivot et matrices (chapitre « Calcul matriciel et systèmes linéaires ») ; polynômes, racines, division euclidienne, interpolation de Lagrange (chapitre « Polynômes et fractions rationnelles ») ; équations différentielles linéaires (chapitre « Techniques fondamentales de calcul différentiel et intégral ») ; suites récurrentes linéaires d’ordre $2$ (chapitre « Nombres réels et suites numériques »).
+:::
+
+Des vecteurs du plan, des polynômes, des fonctions, des suites, des matrices : ces objets sont très différents, mais on les **additionne** et on les **multiplie par un nombre** de la même façon, avec les mêmes règles. Chaque fois qu’un problème est **linéaire** (la somme de deux solutions et le multiple d’une solution sont encore des solutions), la même théorie s’applique. Ce chapitre construit ce cadre commun, l’**algèbre linéaire**, en s’appuyant sur l’intuition des droites et des plans de l’espace. Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$. Le fil est le suivant :
+- les **espaces vectoriels** et leurs **sous-espaces** sont les ensembles où l’on calcule ;
+- les **familles libres, génératrices** et les **bases** permettent de repérer chaque vecteur par des **coordonnées** ;
+- la **dimension** compte le nombre de « degrés de liberté » d’un problème linéaire, et elle se calcule ;
+- les **applications linéaires** transportent cette structure ; leur **noyau**, leur **image** et leur **rang** sont reliés par le **théorème du rang** ;
+- les **formes linéaires** et les **hyperplans** décrivent un sous-espace par des équations, et les **sous-espaces affines** décrivent les solutions d’une équation $u(x) = a$.
+
+[IMAGE_1]
+
+## I. Espaces vectoriels
+
+### 1. La structure d’espace vectoriel
+
+Dans le plan, on sait additionner deux vecteurs et multiplier un vecteur par un réel ; une expression comme $2\vec{u} - 3\vec{v}$ est une **combinaison linéaire** de $\vec{u}$ et $\vec{v}$. Les mêmes calculs se font avec des polynômes, comme $2(X^2 + 1) - 3X$, avec des fonctions, comme $2\cos{} - 3\sin$, avec des suites ou des matrices. Ce qui compte n’est pas la nature des objets, mais les règles de calcul : on les rassemble dans une définition.
+
+::: definition Espace vectoriel sur $\mathbb{K}$
+Un **$\mathbb{K}$-espace vectoriel** est un ensemble $E$ muni :
+- d’une loi interne $+$ telle que $(E, +)$ soit un **groupe commutatif**, dont le neutre $0_E$ est appelé **vecteur nul** ;
+- d’une loi externe $\mathbb{K} \times E \to E$, $(\lambda, x) \mapsto \lambda x$,
+
+telles que, pour tous $\lambda, \mu \in \mathbb{K}$ et tous $x, y \in E$ :
+$$\lambda(x + y) = \lambda x + \lambda y$$
+$$(\lambda + \mu)x = \lambda x + \mu x$$
+$$\lambda(\mu x) = (\lambda\mu)x$$
+$$1x = x$$
+Les éléments de $E$ sont appelés **vecteurs**, ceux de $\mathbb{K}$ **scalaires**.
+:::
+
+::: propriete Règles de calcul
+Pour tout scalaire $\lambda$ et tout vecteur $x$ :
+- $0x = 0_E$ et $\lambda 0_E = 0_E$ ;
+- $(-1)x = -x$ ;
+- $\lambda x = 0_E$ si et seulement si $\lambda = 0$ ou $x = 0_E$.
+:::
+
+::: demonstration
+Idée : tout découle de la distributivité, en simplifiant dans le groupe $(E, +)$.
+- $0x = (0 + 0)x = 0x + 0x$ ; en simplifiant par $0x$, on obtient $0x = 0_E$. De même, $\lambda 0_E = \lambda(0_E + 0_E) = \lambda 0_E + \lambda 0_E$ donne $\lambda 0_E = 0_E$.
+- $x + (-1)x = \big(1 + (-1)\big)x$, qui vaut $0x = 0_E$ : le vecteur $(-1)x$ est l’opposé de $x$.
+- Si $\lambda x = 0_E$ avec $\lambda \ne 0$, alors
+$$x = 1x = \left(\lambda^{-1}\lambda\right)x = \lambda^{-1}(\lambda x) = 0_E.$$
+:::
+
+::: definition Combinaison linéaire d’une famille finie
+Soient $x_1, \dots, x_p$ des vecteurs de $E$. Une **combinaison linéaire** de $x_1, \dots, x_p$ est un vecteur de la forme
+$$\lambda_1 x_1 + \lambda_2 x_2 + \cdots + \lambda_p x_p$$
+où $\lambda_1, \dots, \lambda_p$ sont des scalaires, appelés les **coefficients** de la combinaison.
+:::
+
+### 2. Les espaces de référence
+
+::: exemple Espaces déjà rencontrés
+- $\mathbb{K}^n$, l’ensemble des $n$-uplets $(x_1, \dots, x_n)$, muni des opérations coordonnée par coordonnée. Pour $n = 2$ et $n = 3$, on retrouve les vecteurs du plan et de l’espace.
+- $\mathbb{K}$ lui-même (cas $n = 1$). Le même ensemble $\mathbb{C}$ est aussi un $\mathbb{R}$-espace vectoriel, si l’on ne multiplie que par des réels : la structure dépend du corps des scalaires.
+- $\mathbb{K}[X]$, muni de la somme des polynômes et du produit par un scalaire.
+- $\mathcal{M}_{n,p}(\mathbb{K})$, muni de la somme des matrices et du produit par un scalaire.
+:::
+
+Les vérifications sont des calculs coordonnée par coordonnée, ou coefficient par coefficient. Deux constructions fournissent d’un coup beaucoup d’autres espaces.
+
+::: theoreme Espace des fonctions à valeurs dans un espace vectoriel
+Soient $\Omega$ un ensemble non vide et $E$ un $\mathbb{K}$-espace vectoriel. L’ensemble $\mathcal{F}(\Omega, E)$ des applications de $\Omega$ dans $E$, muni des opérations définies pour tout $\omega \in \Omega$ par
+$$(f + g)(\omega) = f(\omega) + g(\omega)$$
+$$(\lambda f)(\omega) = \lambda f(\omega)$$
+est un $\mathbb{K}$-espace vectoriel ; son vecteur nul est la fonction nulle.
+:::
+
+::: demonstration
+Idée : chaque axiome se vérifie « point par point », dans l’espace $E$ où il est déjà vrai. Par exemple, pour tout $\omega \in \Omega$,
+$$
+\begin{aligned}
+\big(\lambda(f + g)\big)(\omega) &= \lambda\big(f(\omega) + g(\omega)\big) \\
+&= \lambda f(\omega) + \lambda g(\omega) \\
+&= (\lambda f + \lambda g)(\omega).
+\end{aligned}
+$$
+L’opposé de $f$ est la fonction $\omega \mapsto -f(\omega)$, et les autres axiomes se vérifient de la même façon.
+:::
+
+::: notation Fonctions et suites
+On note $\mathbb{K}^\Omega = \mathcal{F}(\Omega, \mathbb{K})$. En particulier :
+- $\mathbb{K}^{\mathbb{N}}$ est l’espace des **suites** à valeurs dans $\mathbb{K}$ ;
+- $\mathbb{R}^I = \mathcal{F}(I, \mathbb{R})$ est l’espace des fonctions réelles définies sur un intervalle $I$.
+:::
+
+::: theoreme Produit d’espaces vectoriels
+Soient $E_1, \dots, E_p$ des $\mathbb{K}$-espaces vectoriels. Le produit $E_1 \times \cdots \times E_p$, muni des opérations composante par composante,
+$$
+\begin{aligned}
+&(x_1, \dots, x_p) + (y_1, \dots, y_p) \\
+&= (x_1 + y_1, \dots, x_p + y_p)
+\end{aligned}
+$$
+$$\lambda(x_1, \dots, x_p) = (\lambda x_1, \dots, \lambda x_p)$$
+est un $\mathbb{K}$-espace vectoriel, de vecteur nul $(0_{E_1}, \dots, 0_{E_p})$.
+:::
+
+::: demonstration
+Idée : chaque axiome se vérifie composante par composante, dans chaque $E_i$. Par exemple, la $i$-ième composante de $\lambda\big((x_k) + (y_k)\big)$ est $\lambda(x_i + y_i) = \lambda x_i + \lambda y_i$, qui est celle de $\lambda(x_k) + \lambda(y_k)$.
+:::
+
+L’espace $\mathbb{K}^n$ est le cas particulier $E_1 = \cdots = E_n = \mathbb{K}$.
+
+### 3. Familles presque nulles
+
+Une combinaison linéaire ne contient qu’un nombre **fini** de termes : une somme infinie de vecteurs n’a pas de sens algébrique (il faudrait une notion de limite). Pour une famille infinie de vecteurs, on impose donc aux coefficients d’être presque tous nuls.
+
+::: definition Famille presque nulle, combinaison linéaire d’une famille quelconque
+- Une famille $(\lambda_i)_{i \in I}$ de scalaires est **presque nulle** (ou **à support fini**) si l’ensemble des indices $i$ tels que $\lambda_i \ne 0$ est fini.
+- Si $(x_i)_{i \in I}$ est une famille de vecteurs de $E$, une **combinaison linéaire** de cette famille est un vecteur $\sum_{i \in I} \lambda_i x_i$, où $(\lambda_i)_{i \in I}$ est presque nulle : la somme ne porte que sur les indices, en nombre fini, tels que $\lambda_i \ne 0$.
+:::
+
+::: exemple
+Un polynôme $P = \sum a_k X^k$ est une combinaison linéaire de la famille infinie $(X^k)_{k \in \mathbb{N}}$, à coefficients $(a_k)_{k \in \mathbb{N}}$ presque nuls. En revanche, l’écriture $1 + X + X^2 + \cdots$, avec une infinité de coefficients non nuls, ne désigne pas un polynôme.
+:::
+
+## II. Sous-espaces vectoriels
+
+### 1. Définition et caractérisation
+
+Dans l’espace, une droite ou un plan **passant par l’origine** est stable par les opérations : la somme de deux vecteurs d’un tel plan reste dans ce plan, et un multiple aussi. On peut y faire de l’algèbre linéaire sans en sortir.
+
+::: definition Sous-espace vectoriel
+Une partie $F$ de $E$ est un **sous-espace vectoriel** de $E$ si $F$ est stable par addition et par multiplication par un scalaire, et si $F$, muni des lois induites, est un $\mathbb{K}$-espace vectoriel.
+:::
+
+::: theoreme Caractérisation des sous-espaces vectoriels
+Une partie $F$ de $E$ est un sous-espace vectoriel de $E$ si et seulement si :
+- $0_E \in F$ ;
+- $F$ est stable par combinaison linéaire : pour tous $x, y \in F$ et tout $\lambda \in \mathbb{K}$,
+$$\lambda x + y \in F.$$
+Un sous-espace vectoriel est donc lui-même un espace vectoriel.
+:::
+
+::: demonstration
+Idée : les axiomes, déjà vrais dans $E$, restent vrais dans $F$ ; il ne reste qu’à vérifier que les calculs ne sortent pas de $F$.
+- Si $F$ est un sous-espace, $(F, +)$ est un sous-groupe de $(E, +)$ : il contient le neutre $0_E$ (chapitre « Structures algébriques usuelles »). Et $\lambda x + y \in F$ par stabilité.
+- Réciproquement, supposons les deux conditions. Avec $\lambda = 1$, $x + y \in F$ ; avec $y = 0_E$, $\lambda x \in F$ : les lois induites sont bien définies. Avec $\lambda = -1$, $y - x \in F$ : $(F, +)$ est un sous-groupe de $(E, +)$, donc un groupe commutatif. Les quatre égalités de la définition sont vraies pour tous les vecteurs de $E$, donc pour ceux de $F$.
+:::
+
+::: methode Montrer qu’une partie est un sous-espace vectoriel
+1. Vérifier que $F \subset E$ et que $0_E \in F$.
+2. Fixer $x, y \in F$ et $\lambda \in \mathbb{K}$, et montrer que $\lambda x + y \in F$.
+
+Plus rapide quand c’est possible : reconnaître $F$ comme un sous-espace engendré, une intersection de sous-espaces ou le noyau d’une application linéaire (partie VII) ; il n’y a alors rien à vérifier. Pour montrer qu’un ensemble est un espace vectoriel, on montre presque toujours que c’est un sous-espace d’un espace de référence.
+:::
+
+::: exemple Sous-espaces de référence
+- $\{0_E\}$ (le **sous-espace nul**) et $E$ lui-même.
+- La **droite vectorielle** engendrée par un vecteur $u \ne 0_E$ :
+$$\mathbb{K}u = \{\lambda u \mid \lambda \in \mathbb{K}\}.$$
+- Un **plan vectoriel de $\mathbb{R}^3$** : $\{(x, y, z) \in \mathbb{R}^3 \mid ax + by + cz = 0\}$, avec $(a, b, c) \ne (0, 0, 0)$. Il contient $(0, 0, 0)$ ; et si deux vecteurs $v$ et $w$ vérifient l’équation, alors $\lambda v + w$ la vérifie aussi, car le membre de gauche, calculé en $\lambda v + w$, vaut $\lambda \times 0 + 0$.
+- $\mathbb{K}_n[X]$ dans $\mathbb{K}[X]$ : le degré d’une combinaison linéaire de polynômes de degré au plus $n$ est au plus $n$.
+- L’ensemble des solutions d’un **système linéaire homogène** $AX = 0$, dans $\mathcal{M}_{p,1}(\mathbb{K})$ : si $AX = 0$ et $AY = 0$, alors $A(\lambda X + Y) = \lambda AX + AY = 0$.
+- L’ensemble des solutions de $y' + a(x)y = 0$ sur un intervalle $I$, dans $\mathbb{K}^I$, et l’ensemble des suites vérifiant $u_{n+2} = au_{n+1} + bu_n$, dans $\mathbb{K}^{\mathbb{N}}$ : une combinaison linéaire de solutions est une solution.
+:::
+
+[IMAGE_2]
+
+::: attention Ce qui n’est pas un sous-espace vectoriel
+- La droite d’équation $x + y = 1$ dans $\mathbb{R}^2$ : elle ne contient pas $(0, 0)$.
+- La réunion des deux axes de $\mathbb{R}^2$ : elle contient $(1, 0)$ et $(0, 1)$, mais pas leur somme $(1, 1)$.
+- Le demi-plan $\{(x, y) \mid x \ge 0\}$ : il contient $(1, 0)$, mais pas $(-1)(1, 0)$.
+- $\{P \in \mathbb{K}[X] \mid \deg P = 3\}$ : il ne contient pas $0$ ; de plus, la somme de $X^3$ et de $-X^3 + X$ est $X$, de degré $1$.
+
+Un sous-espace contient toujours $0_E$ : c’est le premier test.
+:::
+
+[IMAGE_3]
+
+### 2. Intersection et réunion
+
+::: theoreme Intersection de sous-espaces
+L’intersection d’une famille quelconque $(F_i)_{i \in I}$ de sous-espaces vectoriels de $E$ est un sous-espace vectoriel de $E$.
+:::
+
+::: demonstration
+Idée : chaque $F_i$ vérifie la caractérisation, donc leur intersection aussi. Le vecteur $0_E$ appartient à chaque $F_i$. Si $x$ et $y$ appartiennent à tous les $F_i$ et si $\lambda \in \mathbb{K}$, alors $\lambda x + y$ appartient à chaque $F_i$, donc à leur intersection.
+:::
+
+::: propriete Réunion de deux sous-espaces
+Soient $F$ et $G$ deux sous-espaces de $E$. La réunion $F \cup G$ est un sous-espace vectoriel si et seulement si $F \subset G$ ou $G \subset F$.
+:::
+
+::: demonstration
+Idée : si aucun des deux n’est contenu dans l’autre, on additionne un vecteur « propre » à chacun.
+- Si $F \subset G$, alors $F \cup G = G$ est un sous-espace ; de même si $G \subset F$.
+- Réciproquement, supposons $F \not\subset G$ et $G \not\subset F$ : il existe $x \in F$ tel que $x \notin G$, et $y \in G$ tel que $y \notin F$. Si $x + y$ appartenait à $F$, alors $y = (x + y) - x$ appartiendrait à $F$ ; s’il appartenait à $G$, alors $x = (x + y) - y$ appartiendrait à $G$. Donc $x + y \notin F \cup G$, qui n’est pas stable.
+:::
+
+### 3. Sous-espace engendré par une partie
+
+Dans l’espace, deux vecteurs $u$ et $v$ non colinéaires « engendrent » un plan : celui de toutes les combinaisons $au + bv$. C’est le plus petit sous-espace qui contient $u$ et $v$.
+
+::: definition Sous-espace engendré
+Soit $A$ une partie de $E$. On note $\operatorname{Vect}(A)$ l’ensemble des combinaisons linéaires (finies) de vecteurs de $A$, avec la convention $\operatorname{Vect}(\varnothing) = \{0_E\}$. Pour une famille, on note $\operatorname{Vect}(x_i)_{i \in I}$ l’ensemble des combinaisons linéaires de la famille $(x_i)_{i \in I}$, et, pour une famille finie,
+$$
+\begin{aligned}
+&\operatorname{Vect}(x_1, \dots, x_p) \\
+&= \{\lambda_1 x_1 + \cdots + \lambda_p x_p \mid \lambda_i \in \mathbb{K}\}.
+\end{aligned}
+$$
+:::
+
+::: theoreme $\operatorname{Vect}(A)$ est le plus petit sous-espace contenant $A$
+$\operatorname{Vect}(A)$ est un sous-espace vectoriel de $E$ qui contient $A$, et tout sous-espace vectoriel qui contient $A$ contient $\operatorname{Vect}(A)$.
+:::
+
+::: demonstration
+Idée : un sous-espace est stable par combinaison linéaire ; il contient donc toutes les combinaisons des vecteurs qu’il contient.
+- $0_E \in \operatorname{Vect}(A)$. Si $x$ et $y$ sont des combinaisons linéaires de vecteurs de $A$, alors $\lambda x + y$ en est encore une : on regroupe les deux sommes finies. Enfin, chaque $a \in A$ est la combinaison $1 \times a$.
+- Soit $F$ un sous-espace qui contient $A$. Par stabilité (et par récurrence sur le nombre de termes), toute combinaison linéaire de vecteurs de $A$ appartient à $F$ : $\operatorname{Vect}(A) \subset F$.
+:::
+
+::: exemple Paramétrer, ou donner une équation
+Dans $\mathbb{R}^3$, soient $u = (1, 0, 2)$ et $v = (0, 1, -1)$. Alors
+$$\operatorname{Vect}(u, v) = \{(a, b, 2a - b) \mid a, b \in \mathbb{R}\}.$$
+Un vecteur $(x, y, z)$ s’écrit $au + bv$ si et seulement si $x = a$, $y = b$ et $z = 2a - b$, c’est-à-dire si et seulement si $z = 2x - y$. Ainsi $\operatorname{Vect}(u, v)$ est le plan d’équation
+$$2x - y - z = 0.$$
+:::
+
+[IMAGE_4]
+
+::: remarque Deux façons de décrire un sous-espace
+- Par un **paramétrage** : $F = \operatorname{Vect}(x_1, \dots, x_p)$. On produit facilement des vecteurs de $F$ ; pour tester si un vecteur donné est dans $F$, il faut résoudre un système.
+- Par des **équations** : $F$ est l’ensemble des solutions d’un système homogène. Le test d’appartenance est immédiat ; pour produire des vecteurs de $F$, il faut résoudre le système.
+
+On passe de l’une à l’autre en résolvant un système linéaire. Les parties V et XI expliquent comment la dimension compte les paramètres et les équations.
+:::
+
+::: propriete Règles de calcul sur les $\operatorname{Vect}$
+1. Si $A \subset B$, alors $\operatorname{Vect}(A) \subset \operatorname{Vect}(B)$.
+2. $F$ est un sous-espace vectoriel si et seulement si $\operatorname{Vect}(F) = F$.
+3. $\operatorname{Vect}(x_1, \dots, x_p)$ ne change pas si l’on permute les vecteurs, si l’on multiplie l’un d’eux par un scalaire **non nul**, ou si l’on ajoute à l’un d’eux une combinaison linéaire des autres.
+:::
+
+::: demonstration
+Idée : pour comparer deux $\operatorname{Vect}$, on montre que les vecteurs de chaque famille sont combinaisons de ceux de l’autre, puis on applique le théorème précédent.
+1. $\operatorname{Vect}(B)$ est un sous-espace qui contient $B$, donc $A$ : il contient $\operatorname{Vect}(A)$.
+2. Si $F$ est un sous-espace, c’est le plus petit sous-espace qui contient $F$. Réciproquement, $\operatorname{Vect}(F)$ est un sous-espace.
+3. Pour la troisième opération, posons $x'_1 = x_1 + \mu_2 x_2 + \cdots + \mu_p x_p$. Les vecteurs $x'_1, x_2, \dots, x_p$ sont dans $\operatorname{Vect}(x_1, \dots, x_p)$, d’où une inclusion ; et $x_1 = x'_1 - \mu_2 x_2 - \cdots - \mu_p x_p$ donne l’autre. Les deux premières opérations se traitent de même (si $\lambda \ne 0$, $x_1 = \lambda^{-1}(\lambda x_1)$).
+:::
+
+## III. Familles de vecteurs
+
+### 1. Familles génératrices
+
+::: definition Famille génératrice
+Une famille $(x_i)_{i \in I}$ de vecteurs de $E$ est **génératrice** de $E$ si $\operatorname{Vect}(x_i)_{i \in I} = E$ : tout vecteur de $E$ est une combinaison linéaire des $x_i$. On parle de même de **partie génératrice**.
+:::
+
+::: exemple
+- $\big((1, 0), (0, 1)\big)$ engendre $\mathbb{R}^2$, et $\big((1, 0), (0, 1), (1, 1)\big)$ aussi : une famille génératrice peut contenir des vecteurs « en trop ».
+- $(1, X, \dots, X^n)$ engendre $\mathbb{K}_n[X]$, et $(X^k)_{k \in \mathbb{N}}$ engendre $\mathbb{K}[X]$.
+- Les matrices élémentaires $E_{i,j}$ engendrent $\mathcal{M}_{n,p}(\mathbb{K})$ : $A = \sum_{i,j} a_{i,j}E_{i,j}$.
+:::
+
+::: propriete Retirer ou ajouter des vecteurs
+- Une famille qui contient une famille génératrice est génératrice.
+- Si $(x_1, \dots, x_p)$ engendre $E$ et si $x_p$ est une combinaison linéaire de $x_1, \dots, x_{p-1}$, alors $(x_1, \dots, x_{p-1})$ engendre encore $E$.
+:::
+
+::: demonstration
+Idée : comparer les $\operatorname{Vect}$ grâce au plus petit sous-espace. Le premier point vient de la règle 1 des $\operatorname{Vect}$. Pour le second, $\operatorname{Vect}(x_1, \dots, x_{p-1})$ est un sous-espace qui contient $x_1, \dots, x_p$ ; il contient donc $\operatorname{Vect}(x_1, \dots, x_p) = E$.
+:::
+
+### 2. Familles libres, familles liées
+
+Dans le plan, deux vecteurs non colinéaires ne sont pas « redondants » : chacun apporte une direction nouvelle. Trois vecteurs du plan, en revanche, le sont toujours : l’un d’eux s’écrit à l’aide des deux autres.
+
+::: definition Famille libre, famille liée
+- Une famille finie $(x_1, \dots, x_p)$ est **libre** si
+$$\lambda_1 x_1 + \cdots + \lambda_p x_p = 0_E$$
+entraîne $\lambda_1 = \cdots = \lambda_p = 0$. On dit aussi que les vecteurs sont **linéairement indépendants**.
+- Sinon, elle est **liée** : il existe des scalaires non tous nuls tels que $\lambda_1 x_1 + \cdots + \lambda_p x_p = 0_E$ ; une telle égalité est une **relation de liaison**.
+- Une famille infinie est libre si toutes ses sous-familles finies sont libres : une combinaison linéaire de la famille, à coefficients presque nuls, n’est nulle que si tous ses coefficients sont nuls.
+:::
+
+[IMAGE_5]
+
+::: propriete Premières propriétés
+1. La famille $(x)$ est libre si et seulement si $x \ne 0_E$.
+2. La famille $(x, y)$ est liée si et seulement si $x$ et $y$ sont **colinéaires** : l’un est un multiple de l’autre.
+3. Une famille qui contient $0_E$, ou deux fois le même vecteur, est liée.
+4. Toute sous-famille d’une famille libre est libre ; toute famille qui contient une famille liée est liée.
+5. Une famille $(x_1, \dots, x_p)$, avec $p \ge 2$, est liée si et seulement si l’un de ses vecteurs est une combinaison linéaire des autres.
+:::
+
+::: demonstration
+Idée : une relation de liaison se transforme en expression d’un vecteur à l’aide des autres, en divisant par un coefficient non nul.
+- 5. Si $\sum_i \lambda_i x_i = 0_E$ avec $\lambda_k \ne 0$, alors
+$$x_k = -\sum_{i \ne k} \frac{\lambda_i}{\lambda_k}\,x_i.$$
+Réciproquement, si $x_k = \sum_{i \ne k} \mu_i x_i$, alors $\sum_{i \ne k} \mu_i x_i - x_k = 0_E$ est une relation de liaison, car le coefficient de $x_k$ vaut $-1$.
+- 1. D’après les règles de calcul, $\lambda x = 0_E$ avec $\lambda \ne 0$ équivaut à $x = 0_E$. Le point 2 est le point 5 pour $p = 2$.
+- 3. $1 \times 0_E = 0_E$ et $x - x = 0_E$ sont des relations de liaison.
+- 4. Une relation de liaison d’une sous-famille, complétée par des coefficients nuls, est une relation de liaison de la famille.
+:::
+
+::: theoreme Ajout d’un vecteur à une famille libre
+Si $(x_1, \dots, x_p)$ est libre et si $x \notin \operatorname{Vect}(x_1, \dots, x_p)$, alors la famille $(x_1, \dots, x_p, x)$ est libre.
+:::
+
+::: demonstration
+Idée : dans une relation de liaison, le coefficient de $x$ est forcément nul, sinon $x$ serait combinaison des autres. Soit $\lambda_1 x_1 + \cdots + \lambda_p x_p + \lambda x = 0_E$. Si $\lambda \ne 0$, on en tire
+$$x = -\frac{\lambda_1}{\lambda}x_1 - \cdots - \frac{\lambda_p}{\lambda}x_p,$$
+ce qui contredit $x \notin \operatorname{Vect}(x_1, \dots, x_p)$. Donc $\lambda = 0$, puis $\lambda_1 x_1 + \cdots + \lambda_p x_p = 0_E$, et la liberté donne $\lambda_1 = \cdots = \lambda_p = 0$.
+:::
+
+::: methode Étudier la liberté d’une famille
+- Deux vecteurs : examiner la colinéarité.
+- Des vecteurs de $\mathbb{K}^n$ : l’égalité $\lambda_1 x_1 + \cdots + \lambda_p x_p = 0$ est un système linéaire homogène d’inconnues $\lambda_1, \dots, \lambda_p$ ; la famille est libre si et seulement si ce système n’a que la solution nulle (méthode du pivot).
+- Des fonctions : évaluer la relation en des points bien choisis, la dériver, ou étudier une limite.
+- Des polynômes : utiliser les degrés (théorème ci-dessous).
+:::
+
+::: exemple
+- Dans $\mathbb{R}^3$, la famille $\big((1, 1, 0), (0, 1, 1), (1, 0, 1)\big)$ est libre : la relation $a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 1) = 0$ donne $a + c = 0$, $a + b = 0$ et $b + c = 0$, d’où $c = -a$, $b = -a$, puis $-2a = 0$ : $a = b = c = 0$.
+- La famille formée de $u = (1, 2, 3)$, $v = (4, 5, 6)$ et $w = (7, 8, 9)$ est liée : $u - 2v + w = 0$.
+- Dans $\mathbb{R}^{\mathbb{R}}$, les fonctions $f_k : x \mapsto \mathrm{e}^{kx}$ ($k = 1, 2, 3$) forment une famille libre. Si $af_1 + bf_2 + cf_3 = 0$, on divise par $\mathrm{e}^{3x}$ :
+$$a\mathrm{e}^{-2x} + b\mathrm{e}^{-x} + c = 0$$
+pour tout réel $x$ ; quand $x \to +\infty$, on obtient $c = 0$. On recommence en divisant par $\mathrm{e}^{2x}$ : $b = 0$, puis $a = 0$.
+:::
+
+::: theoreme Polynômes de degrés deux à deux distincts
+Toute famille finie de polynômes non nuls, de degrés deux à deux distincts, est libre.
+:::
+
+::: demonstration
+Idée : dans une combinaison, le terme de plus haut degré ne peut être compensé par aucun autre. Numérotons les polynômes par degrés croissants : $\deg P_1 \lt \cdots \lt \deg P_p$. Supposons $\sum \lambda_i P_i = 0$ avec des coefficients non tous nuls, et notons $k$ le plus grand indice tel que $\lambda_k \ne 0$. Alors
+$$\lambda_k P_k = -\sum_{i \lt k} \lambda_i P_i.$$
+Le membre de gauche est de degré $\deg P_k$, celui de droite de degré au plus $\deg P_{k-1} \lt \deg P_k$ : c’est impossible.
+:::
+
+### 3. Bases et coordonnées
+
+::: definition Base
+Une famille de vecteurs de $E$ est une **base** de $E$ si elle est à la fois **libre** et **génératrice**.
+:::
+
+::: theoreme Coordonnées dans une base
+Une famille $(e_i)_{i \in I}$ est une base de $E$ si et seulement si tout vecteur $x$ de $E$ s’écrit de façon **unique**
+$$x = \sum_{i \in I} \lambda_i e_i$$
+avec $(\lambda_i)_{i \in I}$ presque nulle. Les scalaires $\lambda_i$ sont les **coordonnées** de $x$ dans la base $(e_i)_{i \in I}$.
+:::
+
+::: demonstration
+Idée : « génératrice » donne l’existence de l’écriture, « libre » donne son unicité.
+- Si $(e_i)$ est une base, l’écriture existe car la famille est génératrice. Si $\sum \lambda_i e_i = \sum \mu_i e_i$, alors $\sum (\lambda_i - \mu_i)e_i = 0_E$, et la liberté donne $\lambda_i = \mu_i$ pour tout $i$.
+- Réciproquement, l’existence de l’écriture dit que la famille est génératrice. L’unicité, appliquée au vecteur nul, qui s’écrit déjà $\sum 0 \times e_i$, dit que $\sum \lambda_i e_i = 0_E$ impose $\lambda_i = 0$ pour tout $i$ : la famille est libre.
+:::
+
+[IMAGE_6]
+
+::: exemple Bases canoniques
+- Dans $\mathbb{K}^n$, $e_1 = (1, 0, \dots, 0)$, …, $e_n = (0, \dots, 0, 1)$ : les coordonnées de $(x_1, \dots, x_n)$ sont $x_1, \dots, x_n$.
+- Dans $\mathcal{M}_{n,p}(\mathbb{K})$, la famille des matrices élémentaires $(E_{i,j})$ : les coordonnées d’une matrice sont ses coefficients.
+- Dans $\mathbb{K}_n[X]$, la famille $(1, X, \dots, X^n)$ ; dans $\mathbb{K}[X]$, la famille infinie $(X^k)_{k \in \mathbb{N}}$ : les coordonnées d’un polynôme sont ses coefficients.
+:::
+
+::: theoreme Bases de polynômes à degrés échelonnés
+- Si $P_0, P_1, \dots, P_n$ sont des polynômes tels que $\deg P_k = k$ pour tout $k$, alors $(P_0, \dots, P_n)$ est une base de $\mathbb{K}_n[X]$.
+- Si $(P_k)_{k \in \mathbb{N}}$ vérifie $\deg P_k = k$ pour tout $k$, c’est une base de $\mathbb{K}[X]$.
+:::
+
+::: demonstration
+Idée : la liberté vient des degrés distincts ; pour montrer que la famille est génératrice, on élimine les termes dominants un à un.
+- La famille est libre d’après le théorème précédent.
+- Montrons par récurrence sur $n$ que $\mathbb{K}_n[X] = \operatorname{Vect}(P_0, \dots, P_n)$. Pour $n = 0$, $P_0$ est une constante non nulle, et elle engendre les constantes. Supposons le résultat vrai au rang $n - 1$, et soit $P \in \mathbb{K}_n[X]$, de coefficient $a$ devant $X^n$ ; notons $c \ne 0$ le coefficient dominant de $P_n$. Le polynôme $P - \dfrac{a}{c}P_n$ est de degré au plus $n - 1$, donc combinaison de $P_0, \dots, P_{n-1}$ : $P$ est combinaison de $P_0, \dots, P_n$.
+- Tout polynôme appartient à un $\mathbb{K}_n[X]$ : la famille infinie $(P_k)_{k \in \mathbb{N}}$ engendre $\mathbb{K}[X]$.
+:::
+
+::: exemple Deux bases utiles de $\mathbb{K}_n[X]$
+- **Base de Taylor.** Pour $a \in \mathbb{K}$, la famille $\big(1, X - a, (X - a)^2, \dots, (X - a)^n\big)$ est échelonnée en degré : c’est une base. La formule de Taylor donne les coordonnées de $P$ : ce sont les $\dfrac{P^{(k)}(a)}{k!}$.
+- **Base de Lagrange.** Soient $x_0, \dots, x_n$ des scalaires deux à deux distincts et $L_0, \dots, L_n$ les polynômes de Lagrange associés, qui vérifient $L_i(x_j) = 1$ si $i = j$ et $0$ sinon. La formule $P = \sum_{i=0}^{n} P(x_i)L_i$, valable pour tout $P \in \mathbb{K}_n[X]$, montre que la famille est génératrice ; si $\sum \lambda_i L_i = 0$, l’évaluation en $x_j$ donne $\lambda_j = 0$ : elle est libre. Les coordonnées de $P$ dans cette base sont ses valeurs $P(x_0), \dots, P(x_n)$.
+:::
+
+::: remarque Le corps des scalaires compte
+Vu comme $\mathbb{C}$-espace vectoriel, $\mathbb{C}$ a pour base $(1)$ ; vu comme $\mathbb{R}$-espace vectoriel, il a pour base $(1, \mathrm{i})$, car tout complexe s’écrit de façon unique $a + \mathrm{i}b$ avec $a$, $b$ réels. La famille $(1, \mathrm{i})$ est libre sur $\mathbb{R}$, mais liée sur $\mathbb{C}$ : $\mathrm{i} \times 1 + (-1) \times \mathrm{i} = 0$.
+:::
+
+## IV. Somme de deux sous-espaces
+
+### 1. Somme
+
+Deux droites vectorielles distinctes de l’espace engendrent un plan : chaque vecteur de ce plan est la somme d’un vecteur de chaque droite. La réunion des deux droites n’est pas un sous-espace ; le bon objet est leur **somme**.
+
+::: definition Somme de deux sous-espaces
+Soient $F$ et $G$ deux sous-espaces de $E$. Leur **somme** est
+$$F + G = \{f + g \mid f \in F,\ g \in G\}.$$
+:::
+
+::: propriete
+$F + G$ est un sous-espace vectoriel de $E$ ; c’est le plus petit sous-espace qui contient $F$ et $G$ :
+$$F + G = \operatorname{Vect}(F \cup G).$$
+Si $F = \operatorname{Vect}(A)$ et $G = \operatorname{Vect}(B)$, alors $F + G = \operatorname{Vect}(A \cup B)$ : on obtient une famille génératrice de $F + G$ en réunissant des familles génératrices de $F$ et de $G$.
+:::
+
+::: demonstration
+Idée : vérifier la caractérisation, puis comparer avec $\operatorname{Vect}(F \cup G)$.
+- $0_E = 0_E + 0_E \in F + G$, et
+$$
+\begin{aligned}
+&\lambda(f + g) + (f' + g') \\
+&= (\lambda f + f') + (\lambda g + g').
+\end{aligned}
+$$
+- $F + G$ contient $F$ (prendre $g = 0_E$) et $G$, donc $\operatorname{Vect}(F \cup G)$. Inversement, chaque $f + g$ est une combinaison de vecteurs de $F \cup G$.
+- $\operatorname{Vect}(A \cup B)$ est un sous-espace qui contient $A$ et $B$, donc $F$ et $G$, donc $F + G$ ; et $F + G$ est un sous-espace qui contient $A \cup B$, donc $\operatorname{Vect}(A \cup B)$.
+:::
+
+### 2. Somme directe
+
+::: definition Somme directe
+La somme $F + G$ est **directe** si tout vecteur de $F + G$ se décompose de façon **unique** sous la forme $f + g$, avec $f \in F$ et $g \in G$. On la note alors $F \oplus G$.
+:::
+
+::: theoreme Caractérisation par l’intersection
+La somme $F + G$ est directe si et seulement si $F \cap G = \{0_E\}$.
+:::
+
+::: demonstration
+Idée : un vecteur non nul de $F \cap G$ fournit deux décompositions du vecteur nul ; inversement, deux décompositions d’un même vecteur diffèrent d’un vecteur de $F \cap G$.
+- Supposons la somme directe et soit $x \in F \cap G$. Le vecteur nul se décompose en $0_E + 0_E$, mais aussi en $x + (-x)$, avec $x \in F$ et $-x \in G$. Par unicité, $x = 0_E$.
+- Supposons $F \cap G = \{0_E\}$. Si $f + g = f' + g'$, alors $f - f' = g' - g$ ; ce vecteur appartient à $F$ et à $G$, donc il est nul : $f = f'$ et $g = g'$.
+:::
+
+::: attention
+$F \cap G = \{0_E\}$ ne signifie pas que $F$ et $G$ sont disjoints : deux sous-espaces ont toujours $0_E$ en commun. Et $F \oplus G$ n’est pas la réunion $F \cup G$.
+:::
+
+### 3. Sous-espaces supplémentaires
+
+::: definition Sous-espaces supplémentaires
+Deux sous-espaces $F$ et $G$ de $E$ sont **supplémentaires** dans $E$ si $E = F \oplus G$ : tout vecteur $x$ de $E$ se décompose de façon unique en
+$$x = f + g, \quad f \in F,\ g \in G.$$
+On dit que $G$ est **un** supplémentaire de $F$ dans $E$.
+:::
+
+[IMAGE_7]
+
+::: methode Montrer que $E = F \oplus G$
+1. **Analyse-synthèse**, valable en toute dimension. Analyse : on suppose $x = f + g$ et l’on exprime $f$ et $g$ en fonction de $x$ ; cela prouve l’unicité. Synthèse : on vérifie que les vecteurs trouvés sont dans $F$ et dans $G$ et que leur somme vaut $x$ ; cela prouve l’existence.
+2. **Intersection et somme** : $F \cap G = \{0_E\}$ et tout vecteur s’écrit $f + g$.
+3. En dimension finie (partie VI) : $F \cap G = \{0_E\}$ et $\dim F + \dim G = \dim E$.
+:::
+
+::: exemple Un plan et une droite de $\mathbb{R}^3$
+Soient $P = \{(x, y, z) \mid x + 2y + 3z = 0\}$ et $D = \operatorname{Vect}\big((1, 1, 1)\big)$. Montrons que $\mathbb{R}^3 = P \oplus D$.
+- **Analyse.** Si $(x, y, z) = p + \lambda(1, 1, 1)$ avec $p \in P$, alors $p = (x - \lambda, y - \lambda, z - \lambda)$ vérifie l’équation de $P$ :
+$$(x - \lambda) + 2(y - \lambda) + 3(z - \lambda) = 0,$$
+donc $\lambda = \dfrac{x + 2y + 3z}{6}$ : $\lambda$, puis $p$, sont déterminés.
+- **Synthèse.** Avec cette valeur de $\lambda$, le vecteur $p = (x, y, z) - \lambda(1, 1, 1)$ appartient à $P$, d’après le calcul précédent, et $(x, y, z) = p + \lambda(1, 1, 1)$.
+
+Par exemple, $(6, 0, 0) = (5, -1, -1) + (1, 1, 1)$.
+:::
+
+::: exemple Des supplémentaires déjà rencontrés
+- $\mathcal{F}(\mathbb{R}, \mathbb{R})$ est la somme directe du sous-espace des fonctions paires et de celui des fonctions impaires : c’est l’analyse-synthèse du chapitre « Raisonnement et vocabulaire ensembliste ».
+- $\mathcal{M}_n(\mathbb{K}) = \mathcal{S}_n(\mathbb{K}) \oplus \mathcal{A}_n(\mathbb{K})$ : toute matrice carrée est, de façon unique, la somme d’une matrice symétrique et d’une matrice antisymétrique (chapitre « Calcul matriciel et systèmes linéaires »).
+- Si $B$ est un polynôme de degré $d \ge 1$, la division euclidienne dit exactement que
+$$\mathbb{K}[X] = B\,\mathbb{K}[X] \oplus \mathbb{K}_{d-1}[X] :$$
+tout polynôme s’écrit de façon unique $A = BQ + R$, somme d’un multiple de $B$ et d’un reste de degré au plus $d - 1$.
+:::
+
+::: attention Un supplémentaire n’est pas unique
+Dans $\mathbb{R}^2$, **toute** droite vectorielle $D'$ différente d’une droite $D$ est un supplémentaire de $D$. Ne pas confondre « supplémentaire » et « complémentaire » : le complémentaire $E \setminus F$ d’un sous-espace ne contient pas $0_E$, ce n’est jamais un sous-espace.
+:::
+
+[IMAGE_8]
+
+## V. Espaces de dimension finie
+
+### 1. Le lemme fondamental
+
+::: definition Espace de dimension finie
+Un espace vectoriel est **de dimension finie** s’il possède une famille génératrice **finie**. Sinon, il est de dimension infinie.
+:::
+
+::: exemple
+- $\mathbb{K}^n$, $\mathbb{K}_n[X]$ et $\mathcal{M}_{n,p}(\mathbb{K})$ sont de dimension finie : leurs bases canoniques sont finies.
+- $\mathbb{K}[X]$ est de dimension infinie : une famille finie $(P_1, \dots, P_p)$ n’engendre que des polynômes de degré au plus $d = \max \deg P_i$, et pas $X^{d+1}$.
+:::
+
+Dans le plan, engendré par deux vecteurs, trois vecteurs sont toujours liés. Le résultat suivant généralise cette observation ; c’est sur lui que repose toute la notion de dimension.
+
+::: theoreme Lemme fondamental
+Dans un espace engendré par $n$ vecteurs, toute famille de $n + 1$ vecteurs est liée.
+:::
+
+::: demonstration
+Idée : c’est la méthode du pivot ; on élimine le dernier vecteur générateur, et l’on se ramène à $n - 1$ générateurs. Pour $n \ge 1$, notons $\mathcal{H}_n$ l’assertion : « pour tous vecteurs $e_1, \dots, e_n$ d’un espace $E$, toute famille de $n + 1$ vecteurs de $\operatorname{Vect}(e_1, \dots, e_n)$ est liée ».
+- **$n = 1$.** Si $x = ae_1$ et $y = be_1$ : si $a = 0$, alors $x = 0_E$ et la famille est liée ; sinon, $bx - ay = 0_E$ est une relation de liaison, car $-a \ne 0$.
+- **De $n - 1$ à $n$** ($n \ge 2$). Soient $x_1, \dots, x_{n+1}$ dans $\operatorname{Vect}(e_1, \dots, e_n)$. Écrivons $x_j = y_j + a_j e_n$, avec $y_j \in \operatorname{Vect}(e_1, \dots, e_{n-1})$ et $a_j \in \mathbb{K}$.
+  - Si tous les $a_j$ sont nuls, $x_1, \dots, x_n$ sont $n$ vecteurs de $\operatorname{Vect}(e_1, \dots, e_{n-1})$ : ils sont liés d’après $\mathcal{H}_{n-1}$, donc la famille entière aussi.
+  - Sinon, quitte à renuméroter, $a_{n+1} \ne 0$. Pour $1 \le j \le n$, posons $z_j = x_j - \dfrac{a_j}{a_{n+1}}x_{n+1}$ : les termes en $e_n$ se compensent, donc $z_j \in \operatorname{Vect}(e_1, \dots, e_{n-1})$. D’après $\mathcal{H}_{n-1}$, il existe $\lambda_1, \dots, \lambda_n$ non tous nuls tels que $\sum_{j=1}^{n} \lambda_j z_j = 0_E$, c’est-à-dire
+$$\sum_{j=1}^{n} \lambda_j x_j - \mu\,x_{n+1} = 0_E,$$
+où
+$$\mu = \sum_{j=1}^{n} \frac{\lambda_j a_j}{a_{n+1}}.$$
+C’est une relation de liaison entre $x_1, \dots, x_{n+1}$, car $\lambda_1, \dots, \lambda_n$ ne sont pas tous nuls.
+:::
+
+::: remarque
+Lu sur les coordonnées, c’est un résultat du chapitre « Calcul matriciel et systèmes linéaires » : un système linéaire homogène de $n$ équations à $n + 1$ inconnues a au plus $n$ pivots, donc au moins une inconnue secondaire, donc une solution non nulle.
+:::
+
+### 2. Existence de bases
+
+::: theoreme Théorème de la base incomplète (forme générale)
+Soit $E$ un espace engendré par une famille finie $(x_1, \dots, x_n)$. Si la sous-famille $(x_i)_{i \in I}$ est libre pour une certaine partie $I$ de $\{1, \dots, n\}$, alors il existe une partie $J$ de $\{1, \dots, n\}$ **contenant** $I$ telle que $(x_j)_{j \in J}$ soit une base de $E$.
+:::
+
+::: demonstration
+Idée : on ajoute des vecteurs à la famille libre tant que c’est possible ; quand ce n’est plus possible, elle engendre tout. Parmi les parties $J$ de $\{1, \dots, n\}$ qui contiennent $I$ et telles que $(x_j)_{j \in J}$ soit libre (il y en a : $I$ elle-même), choisissons-en une de cardinal maximal.
+- Soit $k \in \{1, \dots, n\}$. Si $x_k \notin \operatorname{Vect}(x_j)_{j \in J}$, alors $k \notin J$ et, d’après le théorème d’ajout d’un vecteur, la famille indexée par $J \cup \{k\}$ est libre : cela contredit la maximalité de $J$.
+- Donc chaque $x_k$ appartient à $\operatorname{Vect}(x_j)_{j \in J}$, qui contient alors $\operatorname{Vect}(x_1, \dots, x_n) = E$. La famille $(x_j)_{j \in J}$ est libre et génératrice.
+:::
+
+::: theoreme Existence de bases
+Soit $E$ un espace de dimension finie.
+1. **Base extraite** : de toute famille génératrice finie de $E$, on peut extraire une base de $E$.
+2. **Base incomplète** : toute famille libre finie de $E$ peut être complétée en une base de $E$, avec des vecteurs pris dans n’importe quelle famille génératrice donnée.
+3. En particulier, $E$ possède une base finie (la famille vide si $E = \{0_E\}$).
+:::
+
+::: demonstration
+Idée : ce sont deux cas particuliers du théorème précédent.
+1. On l’applique avec $I = \varnothing$ (la famille vide est libre).
+2. Si $(y_1, \dots, y_p)$ est libre et si $(g_1, \dots, g_m)$ engendre $E$, la famille $(y_1, \dots, y_p, g_1, \dots, g_m)$ engendre $E$ ; on applique le théorème avec $I = \{1, \dots, p\}$.
+3. On applique 1 à une famille génératrice finie de $E$.
+:::
+
+::: methode Compléter une famille libre en une base
+On essaie un à un les vecteurs d’une famille génératrice connue (souvent la base canonique) : on garde un vecteur s’il n’est pas combinaison linéaire des vecteurs déjà retenus (la famille reste libre), on l’écarte sinon. On s’arrête quand on a autant de vecteurs que la dimension.
+:::
+
+### 3. Dimension
+
+::: theoreme Toutes les bases ont le même nombre d’éléments
+Si $E$ est de dimension finie, toutes les bases de $E$ sont finies et ont le même nombre d’éléments.
+:::
+
+::: demonstration
+Idée : une base est à la fois libre et génératrice ; le lemme fondamental interdit à une famille libre d’avoir plus de vecteurs qu’une famille génératrice.
+- Soit $(g_1, \dots, g_m)$ une famille génératrice de $E$. D’après le lemme, une famille libre a au plus $m$ vecteurs : toute base est finie.
+- Si $(e_1, \dots, e_n)$ et $(f_1, \dots, f_p)$ sont deux bases, $(f_1, \dots, f_p)$ est libre dans un espace engendré par $n$ vecteurs, donc $p \le n$ ; en échangeant les rôles, $n \le p$.
+:::
+
+::: definition Dimension
+Si $E$ est de dimension finie, sa **dimension**, notée $\dim E$, est le nombre d’éléments de n’importe laquelle de ses bases. Par convention, $\dim\{0_E\} = 0$. Une **droite** est un espace de dimension $1$, un **plan** un espace de dimension $2$.
+:::
+
+::: propriete Dimensions de référence
+- $\dim \mathbb{K}^n = n$ ;
+- $\dim \mathbb{K}_n[X] = n + 1$ ;
+- $\dim \mathcal{M}_{n,p}(\mathbb{K}) = np$ ;
+- $\mathbb{C}$ est de dimension $2$ sur $\mathbb{R}$ et de dimension $1$ sur $\mathbb{C}$.
+:::
+
+::: theoreme Dimension d’un produit
+Si $E$ et $F$ sont de dimension finie, $E \times F$ aussi, et
+$$\dim(E \times F) = \dim E + \dim F.$$
+Par récurrence, pour un produit de $p$ espaces de dimension finie :
+$$
+\begin{aligned}
+&\dim(E_1 \times \cdots \times E_p) \\
+&= \dim E_1 + \cdots + \dim E_p.
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : on juxtapose une base de $E$, « placée » dans la première composante, et une base de $F$, placée dans la seconde. Soient $(e_1, \dots, e_n)$ une base de $E$ et $(f_1, \dots, f_p)$ une base de $F$. Considérons la famille
+$$
+\begin{aligned}
+\big(&(e_1, 0), \dots, (e_n, 0), \\
+&(0, f_1), \dots, (0, f_p)\big).
+\end{aligned}
+$$
+- Elle engendre $E \times F$ : si $x = \sum a_i e_i$ et $y = \sum b_j f_j$, alors $(x, y) = \sum a_i(e_i, 0) + \sum b_j(0, f_j)$.
+- Elle est libre : si $\sum a_i(e_i, 0) + \sum b_j(0, f_j) = (0, 0)$, alors $\sum a_i e_i = 0$ et $\sum b_j f_j = 0$, donc tous les coefficients sont nuls.
+
+Elle a $n + p$ vecteurs.
+:::
+
+::: theoreme Caractérisation des bases en dimension $n$
+Soit $E$ un espace de dimension $n$.
+1. Toute famille libre de $E$ a au plus $n$ vecteurs ; toute famille génératrice de $E$ en a au moins $n$.
+2. Pour une famille d’**exactement** $n$ vecteurs de $E$ :
+$$\text{libre} \iff \text{génératrice} \iff \text{base}.$$
+:::
+
+::: demonstration
+Idée : compléter ou extraire ne peut ni ajouter ni retirer de vecteur à une famille qui en a déjà exactement $n$.
+1. $E$ est engendré par une base de $n$ vecteurs : le lemme fondamental limite une famille libre à $n$ vecteurs. Une famille génératrice contient une base extraite, qui a $n$ vecteurs.
+2. Une famille libre de $n$ vecteurs se complète en une base, qui a $n$ vecteurs : on n’a rien ajouté, c’est déjà une base. Une famille génératrice de $n$ vecteurs contient une base extraite de $n$ vecteurs : on n’a rien retiré.
+:::
+
+::: methode Montrer qu’une famille est une base
+Quand on connaît la dimension $n$ de $E$ et que la famille a exactement $n$ vecteurs, il suffit de prouver **ou bien** qu’elle est libre, **ou bien** qu’elle est génératrice : la moitié du travail suffit.
+:::
+
+::: exemple Dimensions de $\mathcal{S}_n(\mathbb{K})$ et de $\mathcal{A}_n(\mathbb{K})$
+Une matrice symétrique $A$ s’écrit
+$$A = \sum_{i=1}^{n} a_{i,i}E_{i,i} + \sum_{i \lt j} a_{i,j}\big(E_{i,j} + E_{j,i}\big).$$
+Les matrices $E_{i,i}$ ($1 \le i \le n$) et $E_{i,j} + E_{j,i}$ ($i \lt j$) engendrent donc $\mathcal{S}_n(\mathbb{K})$ ; elles forment une famille libre, car une combinaison de ces matrices a pour coefficients les coefficients de la combinaison. Ainsi
+$$
+\begin{aligned}
+\dim \mathcal{S}_n(\mathbb{K}) &= n + \frac{n(n - 1)}{2} \\
+&= \frac{n(n + 1)}{2}.
+\end{aligned}
+$$
+De même, les $E_{i,j} - E_{j,i}$ ($i \lt j$) forment une base de $\mathcal{A}_n(\mathbb{K})$, de dimension $\dfrac{n(n - 1)}{2}$. La somme vaut bien $n^2 = \dim \mathcal{M}_n(\mathbb{K})$.
+:::
+
+### 4. Espaces de solutions
+
+Les ensembles de solutions des équations linéaires homogènes rencontrées depuis le début de l’année sont des espaces vectoriels ; leur dimension est le nombre de conditions initiales qui déterminent une solution.
+
+::: theoreme Dimension d’espaces de solutions
+1. Soit $a$ une fonction continue sur un intervalle $I$, à valeurs dans $\mathbb{K}$. L’ensemble des solutions sur $I$ de $y' + a(x)y = 0$ est une droite vectorielle de $\mathbb{K}^I$.
+2. Soient $a, b \in \mathbb{K}$. L’ensemble des solutions sur $\mathbb{R}$, à valeurs dans $\mathbb{K}$, de $y'' + ay' + by = 0$ est un plan vectoriel (sous-espace de dimension $2$).
+3. Soient $a, b \in \mathbb{K}$. L’ensemble des suites $(u_n) \in \mathbb{K}^{\mathbb{N}}$ telles que $u_{n+2} = au_{n+1} + bu_n$ pour tout $n$ est un sous-espace de dimension $2$ de $\mathbb{K}^{\mathbb{N}}$.
+:::
+
+::: demonstration
+Idée : on écrit chaque ensemble comme le $\operatorname{Vect}$ d’une famille connue, puis on vérifie qu’elle est libre.
+1. D’après le chapitre « Techniques fondamentales… », les solutions sont les $x \mapsto C\mathrm{e}^{-A(x)}$, où $A$ est une primitive de $a$ : c’est $\operatorname{Vect}\big(\mathrm{e}^{-A}\big)$, et $\mathrm{e}^{-A}$ n’est pas la fonction nulle.
+2. D’après le même chapitre, les solutions sont les combinaisons $\lambda f_1 + \mu f_2$ d’un couple de fonctions $(f_1, f_2)$ qui dépend des racines de l’équation caractéristique. Dans chaque cas, la famille $(f_1, f_2)$ est libre ; supposons $\lambda f_1 + \mu f_2 = 0$.
+   - Deux racines distinctes $r_1$, $r_2$ : $f_k(x) = \mathrm{e}^{r_k x}$. En $0$, la relation et sa dérivée donnent $\lambda + \mu = 0$ et $\lambda r_1 + \mu r_2 = 0$, d’où $\mu(r_2 - r_1) = 0$, puis $\mu = 0$ et $\lambda = 0$.
+   - Une racine double $r_0$ : $f_1(x) = \mathrm{e}^{r_0 x}$ et $f_2(x) = x\mathrm{e}^{r_0 x}$. En $0$, on obtient $\lambda = 0$ ; en $1$, $\mu\,\mathrm{e}^{r_0} = 0$, donc $\mu = 0$.
+   - Solutions réelles, $\Delta \lt 0$ : $f_1(x) = \mathrm{e}^{\alpha x}\cos(\omega x)$ et $f_2(x) = \mathrm{e}^{\alpha x}\sin(\omega x)$. En $0$, $\lambda = 0$ ; en $\dfrac{\pi}{2\omega}$, $\mu\,\mathrm{e}^{\alpha\pi/(2\omega)} = 0$, donc $\mu = 0$.
+3. Notons $e$ et $f$ les suites de l’ensemble telles que $(e_0, e_1) = (1, 0)$ et $(f_0, f_1) = (0, 1)$ ; la relation de récurrence les définit. Si $u$ est solution, $w = u - u_0 e - u_1 f$ est solution et vérifie $w_0 = w_1 = 0$ : par récurrence double, $w = 0$. Donc $u = u_0 e + u_1 f$ : la famille $(e, f)$ est génératrice. Elle est libre : si $\lambda e + \mu f = 0$, les deux premiers termes donnent $\lambda = 0$ et $\mu = 0$.
+:::
+
+::: remarque
+Dans chacun des trois cas, la dimension est le nombre de conditions initiales nécessaires pour déterminer une solution : une valeur au premier ordre, deux valeurs (position et vitesse, ou deux premiers termes) au second. La dimension mesure les **degrés de liberté** du problème.
+:::
+
+### 5. Rang d’une famille de vecteurs
+
+::: definition Rang d’une famille
+Le **rang** d’une famille finie $(x_1, \dots, x_p)$ de vecteurs est la dimension du sous-espace qu’elle engendre :
+$$
+\begin{aligned}
+&\operatorname{rg}(x_1, \dots, x_p) \\
+&= \dim \operatorname{Vect}(x_1, \dots, x_p).
+\end{aligned}
+$$
+:::
+
+::: propriete
+1. $\operatorname{rg}(x_1, \dots, x_p) \le p$, avec égalité si et seulement si la famille est libre.
+2. Si $\dim E = n$, alors $\operatorname{rg}(x_1, \dots, x_p) \le n$, avec égalité si et seulement si la famille engendre $E$.
+:::
+
+::: demonstration
+Idée : extraire une base de $\operatorname{Vect}(x_1, \dots, x_p)$ et compter ses vecteurs.
+1. Une base extraite de $(x_1, \dots, x_p)$ a au plus $p$ vecteurs ; elle en a $p$ si et seulement si l’on n’a rien retiré, c’est-à-dire si $(x_1, \dots, x_p)$ est elle-même une base de son $\operatorname{Vect}$, c’est-à-dire libre.
+2. Une base de $\operatorname{Vect}(x_1, \dots, x_p)$ est une famille libre de $E$ : elle a au plus $n$ vecteurs. Si elle en a $n$, c’est une base de $E$, donc $\operatorname{Vect}(x_1, \dots, x_p) = E$. Réciproquement, si la famille engendre $E$, son rang est $\dim E = n$.
+:::
+
+::: methode Calculer un rang par la méthode du pivot
+Les opérations qui ne changent pas le $\operatorname{Vect}$ (permuter les vecteurs, multiplier l’un d’eux par un scalaire non nul, lui ajouter un multiple d’un autre) ne changent pas le rang. Dans $\mathbb{K}^n$, on les utilise pour **échelonner** la famille : chaque vecteur commence (première coordonnée non nulle) strictement plus à droite que le précédent. Les vecteurs non nuls d’une famille échelonnée forment une famille libre (comme des polynômes de degrés distincts, en regardant la première coordonnée non nulle) : le rang est leur nombre.
+:::
+
+::: exemple
+Calculons le rang de $x_1 = (1, 1, 1)$, $x_2 = (1, 2, 3)$, $x_3 = (2, 3, 4)$, $x_4 = (0, 1, 2)$.
+- $x_2 \leftarrow x_2 - x_1$ et $x_3 \leftarrow x_3 - 2x_1$ donnent $(0, 1, 2)$ et $(0, 1, 2)$.
+- $x_3 \leftarrow x_3 - x_2$ et $x_4 \leftarrow x_4 - x_2$ donnent deux vecteurs nuls.
+
+Il reste $(1, 1, 1)$ et $(0, 1, 2)$, famille échelonnée : le rang vaut $2$, et $\operatorname{Vect}(x_1, x_2, x_3, x_4)$ est un plan, d’équation $x - 2y + z = 0$ (les quatre vecteurs la vérifient).
+:::
+
+## VI. Sous-espaces et dimension
+
+### 1. Dimension d’un sous-espace
+
+::: theoreme Dimension d’un sous-espace
+Soient $E$ un espace de dimension finie et $F$ un sous-espace de $E$. Alors $F$ est de dimension finie, $\dim F \le \dim E$, et
+$$\dim F = \dim E \iff F = E.$$
+:::
+
+::: demonstration
+Idée : une base de $F$ est une famille libre de $E$ ; elle a donc au plus $\dim E$ vecteurs, et exactement $\dim E$ seulement si c’est déjà une base de $E$. Notons $n = \dim E$.
+- Une famille libre de $F$ est libre dans $E$, donc a au plus $n$ vecteurs. Choisissons une famille libre $(f_1, \dots, f_p)$ de $F$ ayant le plus grand nombre possible de vecteurs. Pour tout $x \in F$, si $x \notin \operatorname{Vect}(f_1, \dots, f_p)$, la famille $(f_1, \dots, f_p, x)$ serait libre (ajout d’un vecteur) et plus longue : c’est exclu. Donc $(f_1, \dots, f_p)$ engendre $F$ : c’est une base de $F$, et $\dim F = p \le n$.
+- Si $p = n$, c’est une famille libre de $n$ vecteurs de $E$, donc une base de $E$ : $F = \operatorname{Vect}(f_1, \dots, f_p) = E$.
+:::
+
+::: exemple Les sous-espaces de $\mathbb{R}^3$
+Un sous-espace de $\mathbb{R}^3$ est de dimension $0$, $1$, $2$ ou $3$ : c’est $\{0\}$, une droite vectorielle, un plan vectoriel, ou $\mathbb{R}^3$ lui-même (figure de la partie II).
+:::
+
+::: methode Montrer que deux sous-espaces sont égaux, en dimension finie
+Prouver **une** inclusion $F \subset G$ et l’égalité des dimensions : alors $F = G$. Sans l’inclusion, l’égalité des dimensions ne prouve rien (deux droites distinctes ont la même dimension).
+:::
+
+### 2. Formule de Grassmann
+
+Deux plans vectoriels distincts de l’espace se coupent selon une droite : les dimensions $2 + 2$ dépassent $3$, et l’excédent se retrouve dans l’intersection. La formule suivante fait ce compte en toute dimension.
+
+::: theoreme Formule de Grassmann
+Si $F$ et $G$ sont deux sous-espaces d’un espace de dimension finie :
+$$
+\begin{aligned}
+&\dim(F + G) \\
+&= \dim F + \dim G - \dim(F \cap G).
+\end{aligned}
+$$
+:::
+
+[IMAGE_9]
+
+::: demonstration
+Idée : on part d’une base de l’intersection, que l’on complète de deux façons ; dans $\dim F + \dim G$, les vecteurs de l’intersection sont comptés deux fois.
+Soit $(e_1, \dots, e_r)$ une base de $F \cap G$. On la complète en une base $(e_1, \dots, e_r, f_1, \dots, f_s)$ de $F$, et en une base $(e_1, \dots, e_r, g_1, \dots, g_t)$ de $G$. Montrons que
+$$\mathcal{B} = (e_1, \dots, e_r, f_1, \dots, f_s, g_1, \dots, g_t)$$
+est une base de $F + G$.
+- **Génératrice** : $F + G$ est engendré par la réunion d’une famille génératrice de $F$ et d’une famille génératrice de $G$.
+- **Libre** : supposons $\sum a_i e_i + \sum b_j f_j + \sum c_k g_k = 0_E$. Le vecteur $v = \sum c_k g_k$ appartient à $G$, et il est égal à $-\sum a_i e_i - \sum b_j f_j$, qui appartient à $F$ : $v \in F \cap G$, donc $v = \sum d_i e_i$. Alors $\sum d_i e_i - \sum c_k g_k = 0_E$ est une relation entre les vecteurs d’une base de $G$ : tous les $c_k$ sont nuls. Il reste $\sum a_i e_i + \sum b_j f_j = 0_E$, relation entre les vecteurs d’une base de $F$ : tous les coefficients sont nuls.
+
+Donc $\dim(F + G) = r + s + t$, c’est-à-dire $(r + s) + (r + t) - r$.
+:::
+
+[IMAGE_10]
+
+::: exemple Deux plans de l’espace
+Soient $P$ et $P'$ deux plans vectoriels distincts de $\mathbb{R}^3$. Comme $P' \not\subset P$, le sous-espace $P + P'$ contient $P$ strictement : sa dimension dépasse $2$, donc vaut $3$. La formule de Grassmann donne
+$$\dim(P \cap P') = 2 + 2 - 3 = 1 :$$
+deux plans vectoriels distincts de l’espace se coupent selon une droite. Dans $\mathbb{R}^4$, en revanche, deux plans peuvent n’avoir que $0$ en commun : $\operatorname{Vect}(e_1, e_2) \cap \operatorname{Vect}(e_3, e_4) = \{0\}$.
+:::
+
+::: propriete
+$\dim(F + G) \le \dim F + \dim G$, avec égalité si et seulement si la somme $F + G$ est directe.
+:::
+
+### 3. Supplémentaires en dimension finie
+
+::: theoreme Existence d’un supplémentaire
+Dans un espace de dimension finie, tout sous-espace possède au moins un supplémentaire.
+:::
+
+::: demonstration
+Idée : compléter une base de $F$ en une base de $E$ ; les vecteurs ajoutés engendrent un supplémentaire. Soit $(f_1, \dots, f_p)$ une base de $F$, complétée en une base $(f_1, \dots, f_p, g_1, \dots, g_q)$ de $E$, et soit $G = \operatorname{Vect}(g_1, \dots, g_q)$.
+- Tout $x \in E$ s’écrit $\sum a_i f_i + \sum b_j g_j$ : c’est une somme d’un vecteur de $F$ et d’un vecteur de $G$.
+- Si $x \in F \cap G$, alors $x = \sum a_i f_i = \sum b_j g_j$, d’où $\sum a_i f_i - \sum b_j g_j = 0_E$ : tous les coefficients sont nuls, et $x = 0_E$.
+:::
+
+::: theoreme Caractérisation dimensionnelle des supplémentaires
+Soient $E$ de dimension $n$, et $F$, $G$ deux sous-espaces de $E$. Les assertions suivantes sont équivalentes :
+1. $E = F \oplus G$ ;
+2. $F \cap G = \{0_E\}$ et $\dim F + \dim G = n$ ;
+3. $F + G = E$ et $\dim F + \dim G = n$.
+:::
+
+::: demonstration
+Idée : la formule de Grassmann relie $\dim(F + G)$, $\dim(F \cap G)$ et $\dim F + \dim G$ : deux informations donnent la troisième.
+- 1 ⟹ 2 et 3 : $F \cap G = \{0_E\}$ et $F + G = E$ ; la formule donne $n = \dim F + \dim G - 0$.
+- 2 ⟹ 1 : la formule donne $\dim(F + G) = n$, donc $F + G = E$ (sous-espace de même dimension).
+- 3 ⟹ 1 : la formule donne $\dim(F \cap G) = \dim F + \dim G - n$, c’est-à-dire $0$ : $F \cap G = \{0_E\}$.
+:::
+
+::: methode Montrer que $E = F \oplus G$ en dimension finie
+1. Calculer $\dim F$ et $\dim G$, et vérifier que leur somme vaut $\dim E$.
+2. Vérifier **une seule** des deux conditions : $F \cap G = \{0_E\}$ (souvent un petit calcul), ou $F + G = E$.
+:::
+
+::: exemple
+Dans $\mathbb{R}^3$, toute droite $D$ non contenue dans un plan vectoriel $P$ en est un supplémentaire : $P \cap D$ est un sous-espace de $D$ différent de $D$, donc de dimension $0$, et $\dim P + \dim D = 3$.
+:::
+
+### 4. Bases adaptées
+
+::: definition Base adaptée
+- Une base de $E$ est **adaptée** à un sous-espace $F$ si ses premiers vecteurs forment une base de $F$ ; il en existe toujours, par le théorème de la base incomplète.
+- Si $E = F \oplus G$, une base de $E$ obtenue en juxtaposant une base de $F$ et une base de $G$ est dite **adaptée à la décomposition** $E = F \oplus G$.
+:::
+
+::: theoreme Bases et sommes directes
+- Si $E = F \oplus G$, la juxtaposition d’une base de $F$ et d’une base de $G$ est une base de $E$.
+- Réciproquement, si $(e_1, \dots, e_n)$ est une base de $E$ et $0 \le p \le n$, alors
+$$
+\begin{aligned}
+E &= \operatorname{Vect}(e_1, \dots, e_p) \\
+&\quad \oplus \operatorname{Vect}(e_{p+1}, \dots, e_n).
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : l’unicité de la décomposition sur $F \oplus G$ correspond à l’unicité des coordonnées.
+- Soient $(f_i)$ une base de $F$ et $(g_j)$ une base de $G$. Tout $x$ s’écrit $f + g$, puis $f$ et $g$ sur leurs bases : la famille juxtaposée est génératrice. Si $\sum a_i f_i + \sum b_j g_j = 0_E$, c’est une décomposition du vecteur nul en un vecteur de $F$ plus un vecteur de $G$ ; par unicité, $\sum a_i f_i = 0_E$ et $\sum b_j g_j = 0_E$, donc tous les coefficients sont nuls.
+- Tout $x = \sum x_i e_i$ s’écrit $\sum_{i \le p} x_i e_i + \sum_{i \gt p} x_i e_i$. Si $x$ appartient aux deux sous-espaces, $x = \sum_{i \le p} a_i e_i = \sum_{i \gt p} b_i e_i$ : par unicité des coordonnées dans la base, tous ces coefficients sont nuls, et $x = 0_E$.
+:::
+
+## VII. Applications linéaires
+
+### 1. Définition et exemples
+
+Les transformations intéressantes entre espaces vectoriels sont celles qui respectent les combinaisons linéaires : l’image d’une somme est la somme des images, l’image d’un multiple est le multiple de l’image. Ce sont les morphismes de la structure d’espace vectoriel.
+
+::: definition Application linéaire
+Soient $E$ et $F$ deux $\mathbb{K}$-espaces vectoriels. Une application $u : E \to F$ est **linéaire** si, pour tous $x, y \in E$ et tout $\lambda \in \mathbb{K}$ :
+$$u(\lambda x + y) = \lambda u(x) + u(y).$$
+On note $\mathcal{L}(E, F)$ l’ensemble des applications linéaires de $E$ dans $F$.
+- Si $E = F$, on parle d’**endomorphisme** de $E$, et l’on note $\mathcal{L}(E) = \mathcal{L}(E, E)$.
+- Une application linéaire bijective est un **isomorphisme** ; un endomorphisme bijectif est un **automorphisme**.
+- Une application linéaire de $E$ dans $\mathbb{K}$ est une **forme linéaire** sur $E$.
+:::
+
+::: propriete Premières conséquences
+Si $u$ est linéaire, alors $u(0_E) = 0_F$, $u(-x) = -u(x)$ et, pour toute combinaison linéaire,
+$$u\Big(\sum_{i=1}^{p} \lambda_i x_i\Big) = \sum_{i=1}^{p} \lambda_i u(x_i).$$
+En particulier, $u$ est un morphisme du groupe $(E, +)$ dans le groupe $(F, +)$.
+:::
+
+::: demonstration
+Idée : appliquer la définition à des vecteurs bien choisis. Avec $\lambda = 1$ et $x = y = 0_E$ : $u(0_E) = 2u(0_E)$, donc $u(0_E) = 0_F$. Avec $\lambda = -1$ et $y = 0_E$ : $u(-x) = -u(x)$. La formule pour une combinaison de $p$ vecteurs s’obtient par récurrence sur $p$.
+:::
+
+::: exemple Applications linéaires de référence
+- Pour $A \in \mathcal{M}_{n,p}(\mathbb{K})$, l’application $X \mapsto AX$, de $\mathcal{M}_{p,1}(\mathbb{K})$ dans $\mathcal{M}_{n,1}(\mathbb{K})$ : $A(\lambda X + Y) = \lambda AX + AY$.
+- La **dérivation** $D : \mathbb{K}[X] \to \mathbb{K}[X]$, $P \mapsto P'$.
+- L’**évaluation** en un point $a$ : $P \mapsto P(a)$, de $\mathbb{K}[X]$ dans $\mathbb{K}$, ou $f \mapsto f(a)$, de $\mathbb{K}^I$ dans $\mathbb{K}$ ; ce sont des formes linéaires.
+- L’**intégrale** $f \mapsto \int_a^b f$, forme linéaire sur l’espace $\mathcal{C}([a, b], \mathbb{R})$ des fonctions continues sur $[a, b]$.
+- La transposition $M \mapsto M^\top$, de $\mathcal{M}_{n,p}(\mathbb{K})$ dans $\mathcal{M}_{p,n}(\mathbb{K})$.
+- La conjugaison $z \mapsto \overline{z}$ est $\mathbb{R}$-linéaire sur $\mathbb{C}$, mais pas $\mathbb{C}$-linéaire : l’image de $\mathrm{i} \times 1$ est $-\mathrm{i}$, alors que $\mathrm{i} \times \overline{1} = \mathrm{i}$.
+:::
+
+::: attention
+Les applications $x \mapsto x + 1$ (qui n’envoie pas $0$ sur $0$), $(x, y) \mapsto xy$ (l’image de $2(1, 1)$ vaut $4$, alors que $2 \times (1 \times 1) = 2$) ou $f \mapsto f^2$ ne sont pas linéaires. Le premier test est toujours : $u(0) = 0$ ?
+:::
+
+### 2. Opérations sur les applications linéaires
+
+::: theoreme Combinaisons linéaires et composition
+1. $\mathcal{L}(E, F)$ est un sous-espace vectoriel de $\mathcal{F}(E, F)$.
+2. Si $u \in \mathcal{L}(E, F)$ et $v \in \mathcal{L}(F, G)$, alors $v \circ u \in \mathcal{L}(E, G)$.
+3. La composition est **bilinéaire** : pour tous $u, u_1, u_2 \in \mathcal{L}(E, F)$, $v, v_1, v_2 \in \mathcal{L}(F, G)$ et $\lambda \in \mathbb{K}$,
+$$(\lambda v_1 + v_2) \circ u = \lambda\,v_1 \circ u + v_2 \circ u$$
+$$v \circ (\lambda u_1 + u_2) = \lambda\,v \circ u_1 + v \circ u_2$$
+:::
+
+::: demonstration
+Idée : chaque égalité se vérifie en un vecteur $x$ quelconque, en utilisant la linéarité au bon endroit.
+1. L’application nulle est linéaire. Si $u$ et $v$ sont linéaires et $\lambda \in \mathbb{K}$, pour tous $\alpha$, $x$, $y$ :
+$$
+\begin{aligned}
+&(\lambda u + v)(\alpha x + y) \\
+&= \lambda\big(\alpha u(x) + u(y)\big) + \alpha v(x) + v(y) \\
+&= \alpha(\lambda u + v)(x) + (\lambda u + v)(y).
+\end{aligned}
+$$
+2. La linéarité de $u$, puis celle de $v$, donnent
+$$
+\begin{aligned}
+v\big(u(\alpha x + y)\big) &= v\big(\alpha u(x) + u(y)\big) \\
+&= \alpha v\big(u(x)\big) + v\big(u(y)\big).
+\end{aligned}
+$$
+3. La première égalité est la définition des opérations sur les fonctions. Pour la seconde, la linéarité de $v$ donne
+$$
+\begin{aligned}
+&v\big(\lambda u_1(x) + u_2(x)\big) \\
+&= \lambda v\big(u_1(x)\big) + v\big(u_2(x)\big).
+\end{aligned}
+$$
+:::
+
+::: attention
+La seconde égalité utilise la linéarité de $v$ : pour des applications quelconques, $h \circ (f + g) \ne h \circ f + h \circ g$ en général (chapitre « Structures algébriques usuelles »).
+:::
+
+::: theoreme Réciproque d’un isomorphisme
+Si $u \in \mathcal{L}(E, F)$ est bijective, sa réciproque $u^{-1}$ est linéaire : c’est un isomorphisme de $F$ sur $E$.
+:::
+
+::: demonstration
+Idée : se ramener à $u$, qui est injective. Pour $y, y' \in F$ et $\lambda \in \mathbb{K}$, la linéarité de $u$ donne
+$$u\big(\lambda u^{-1}(y) + u^{-1}(y')\big) = \lambda y + y'.$$
+En appliquant $u^{-1}$ : $u^{-1}(\lambda y + y') = \lambda u^{-1}(y) + u^{-1}(y')$.
+:::
+
+### 3. Noyau et image
+
+::: theoreme Image directe et image réciproque d’un sous-espace
+Soit $u \in \mathcal{L}(E, F)$.
+- Si $E'$ est un sous-espace de $E$, son image $u(E')$ est un sous-espace de $F$.
+- Si $F'$ est un sous-espace de $F$, son image réciproque $u^{-1}(F')$ est un sous-espace de $E$.
+:::
+
+::: demonstration
+Idée : transporter la caractérisation des sous-espaces à travers $u$, grâce à $u(\lambda x + y) = \lambda u(x) + u(y)$.
+- $0_F = u(0_E) \in u(E')$. Si $y = u(x)$ et $y' = u(x')$ avec $x, x' \in E'$, alors $\lambda y + y' = u(\lambda x + x')$, et $\lambda x + x' \in E'$.
+- $u(0_E) = 0_F \in F'$, donc $0_E \in u^{-1}(F')$. Si $u(x)$ et $u(x')$ sont dans $F'$, alors $u(\lambda x + x') = \lambda u(x) + u(x') \in F'$.
+:::
+
+::: definition Noyau, image
+Soit $u \in \mathcal{L}(E, F)$.
+- Le **noyau** de $u$ est $\operatorname{Ker} u = \{x \in E \mid u(x) = 0_F\}$, c’est-à-dire $u^{-1}(\{0_F\})$ : c’est un sous-espace de $E$.
+- L’**image** de $u$ est $\operatorname{Im} u = u(E) = \{u(x) \mid x \in E\}$ : c’est un sous-espace de $F$.
+:::
+
+[IMAGE_11]
+
+::: theoreme Injectivité, surjectivité
+Soit $u \in \mathcal{L}(E, F)$.
+- $u$ est injective si et seulement si $\operatorname{Ker} u = \{0_E\}$.
+- $u$ est surjective si et seulement si $\operatorname{Im} u = F$.
+:::
+
+::: demonstration
+Idée : $u$ est un morphisme de groupes additifs, et le chapitre « Structures algébriques usuelles » a montré qu’un morphisme est injectif si et seulement si son noyau est trivial. Directement : $u(x) = u(y)$ équivaut à $u(x - y) = 0_F$, c’est-à-dire à $x - y \in \operatorname{Ker} u$. Le second point est la définition de la surjectivité.
+:::
+
+::: theoreme Image d’une famille génératrice
+Si $(x_i)_{i \in I}$ engendre $E$ et si $u \in \mathcal{L}(E, F)$, alors
+$$\operatorname{Im} u = \operatorname{Vect}\big(u(x_i)\big)_{i \in I}.$$
+:::
+
+::: demonstration
+Idée : l’image d’une combinaison linéaire est la combinaison linéaire des images. Chaque $u(x_i)$ est dans le sous-espace $\operatorname{Im} u$, d’où une inclusion. Inversement, si $y = u(x)$, on écrit $x = \sum \lambda_i x_i$ (coefficients presque nuls), et $y = \sum \lambda_i u(x_i)$.
+:::
+
+::: methode Calculer un noyau et une image
+- **Noyau** : résoudre $u(x) = 0$ ; en dimension finie, c’est un système linéaire homogène, et l’on donne une base de ses solutions.
+- **Image** : calculer les images des vecteurs d’une base (ou d’une famille génératrice) de $E$ : elles engendrent $\operatorname{Im} u$ ; en extraire une base.
+- **Contrôle** : le théorème du rang (partie X) relie les deux dimensions.
+:::
+
+::: exemple La dérivation sur $\mathbb{K}_n[X]$
+Pour $n \ge 1$, la dérivation $D$ est un endomorphisme de $\mathbb{K}_n[X]$, car la dérivée d’un polynôme de degré au plus $n$ est de degré au plus $n - 1$.
+- $\operatorname{Ker} D$ est l’ensemble des polynômes constants, $\mathbb{K}_0[X]$ : un polynôme de dérivée nulle est constant.
+- $\operatorname{Im} D$ est engendrée par les images $D(1), D(X), \dots, D(X^n)$, c’est-à-dire par $0, 1, 2X, \dots, nX^{n-1}$ : $\operatorname{Im} D = \mathbb{K}_{n-1}[X]$.
+
+$D$ n’est ni injective ni surjective sur $\mathbb{K}_n[X]$. Sur $\mathbb{K}[X]$ tout entier, elle est surjective (tout polynôme a une primitive polynomiale), mais toujours pas injective.
+:::
+
+### 4. Rang d’une application linéaire
+
+::: definition Rang
+Une application linéaire $u \in \mathcal{L}(E, F)$ est **de rang fini** si $\operatorname{Im} u$ est de dimension finie ; son **rang** est alors
+$$\operatorname{rg}(u) = \dim \operatorname{Im} u.$$
+:::
+
+Si $E$ est de dimension finie, de base $(e_1, \dots, e_n)$, alors $u$ est de rang fini et
+$$\operatorname{rg}(u) = \operatorname{rg}\big(u(e_1), \dots, u(e_n)\big) \le \dim E.$$
+Si $F$ est de dimension finie, $\operatorname{rg}(u) \le \dim F$, avec égalité si et seulement si $u$ est surjective.
+
+::: theoreme Rang d’une composée
+Soient $u \in \mathcal{L}(E, F)$ et $v \in \mathcal{L}(F, G)$, de rang fini.
+1. $\operatorname{rg}(v \circ u) \le \min\big(\operatorname{rg}(u), \operatorname{rg}(v)\big)$.
+2. Le rang est invariant par composition par un isomorphisme : si $u$ est un isomorphisme, $\operatorname{rg}(v \circ u) = \operatorname{rg}(v)$ ; si $v$ est un isomorphisme, $\operatorname{rg}(v \circ u) = \operatorname{rg}(u)$.
+:::
+
+::: demonstration
+Idée : $\operatorname{Im}(v \circ u) = v(\operatorname{Im} u)$ est à la fois contenu dans $\operatorname{Im} v$ et engendré par l’image d’une base de $\operatorname{Im} u$.
+1. $\operatorname{Im}(v \circ u) = v(\operatorname{Im} u) \subset v(F) = \operatorname{Im} v$, donc $\operatorname{rg}(v \circ u) \le \operatorname{rg}(v)$. Si $(y_1, \dots, y_r)$ est une base de $\operatorname{Im} u$, alors $v(\operatorname{Im} u) = \operatorname{Vect}\big(v(y_1), \dots, v(y_r)\big)$, de dimension au plus $r = \operatorname{rg}(u)$.
+2. Si $u$ est un isomorphisme, $\operatorname{Im} u = F$ et $\operatorname{Im}(v \circ u) = v(F) = \operatorname{Im} v$. Si $v$ est un isomorphisme, le point 1 donne
+$$
+\begin{aligned}
+\operatorname{rg}(u) &= \operatorname{rg}\big(v^{-1} \circ (v \circ u)\big) \\
+&\le \operatorname{rg}(v \circ u) \le \operatorname{rg}(u).
+\end{aligned}
+$$
+:::
+
+## VIII. Endomorphismes
+
+### 1. L’anneau $\mathcal{L}(E)$
+
+::: definition Identité, homothéties
+L’**identité** de $E$ est $\mathrm{id}_E : x \mapsto x$ (notée aussi $\mathrm{id}$). Pour $\lambda \in \mathbb{K}$, l’**homothétie** de rapport $\lambda$ est $\lambda\,\mathrm{id}_E : x \mapsto \lambda x$.
+:::
+
+::: theoreme L’anneau des endomorphismes
+$\big(\mathcal{L}(E), +, \circ\big)$ est un anneau, d’élément unité $\mathrm{id}_E$. Il n’est pas commutatif dès que $\dim E \ge 2$.
+:::
+
+::: demonstration
+Idée : la structure découle des propriétés de la composition ; pour la non-commutativité, un exemple suffit.
+- $\big(\mathcal{L}(E), +\big)$ est un groupe commutatif (sous-espace de $\mathcal{F}(E, E)$) ; la composition est une loi interne associative, de neutre $\mathrm{id}_E$, distributive des deux côtés sur $+$ par bilinéarité.
+- Dans $\mathbb{K}^2$, soient $u(x, y) = (2x, y)$ et $v(x, y) = (y, x)$. Alors $u \circ v(x, y) = (2y, x)$ et $v \circ u(x, y) = (y, 2x)$ : ces deux endomorphismes diffèrent en $(1, 0)$. Si $\dim E \ge 2$, on reproduit cet exemple sur deux vecteurs d’une base de $E$, en fixant les autres (partie IX).
+:::
+
+::: notation Puissances
+Pour $u, v \in \mathcal{L}(E)$, on note $vu = v \circ u$, puis $u^0 = \mathrm{id}_E$ et $u^{k+1} = u \circ u^k$ pour $k \in \mathbb{N}$.
+:::
+
+Toutes les règles de calcul dans un anneau s’appliquent, avec prudence quand les endomorphismes ne commutent pas (chapitre « Structures algébriques usuelles »). Par exemple, comme $u$ commute avec $\mathrm{id}_E$,
+$$
+\begin{aligned}
+&(\mathrm{id}_E - u)\circ\big(\mathrm{id}_E + u + \cdots + u^{k-1}\big) \\
+&= \mathrm{id}_E - u^k.
+\end{aligned}
+$$
+
+::: attention L’anneau $\mathcal{L}(E)$ n’est pas intègre
+Dans $\mathbb{K}^2$, l’endomorphisme $u(x, y) = (0, x)$ n’est pas nul, mais $u \circ u(x, y) = u(0, x) = (0, 0)$ : $u^2 = 0$.
+:::
+
+### 2. Projecteurs
+
+Un objet éclairé par le soleil projette son ombre sur le sol : chaque point est décomposé en un point du sol et un déplacement le long des rayons, et l’ombre ne garde que la première composante. La projection sur un sous-espace parallèlement à un supplémentaire formalise cette idée.
+
+::: definition Projecteur
+Soit $E = F \oplus G$. Pour $x \in E$, décomposé en $x = f + g$ avec $f \in F$ et $g \in G$, on pose $p(x) = f$. L’application $p$ est la **projection** (ou le **projecteur**) **sur $F$ parallèlement à $G$**.
+:::
+
+[IMAGE_12]
+
+::: propriete Propriétés d’un projecteur
+Soit $p$ le projecteur sur $F$ parallèlement à $G$.
+- $p$ est linéaire et $p \circ p = p$.
+- $\operatorname{Im} p = F = \operatorname{Ker}(p - \mathrm{id}_E)$ : $F$ est l’ensemble des vecteurs **fixes** par $p$.
+- $\operatorname{Ker} p = G$.
+- $\mathrm{id}_E - p$ est le projecteur sur $G$ parallèlement à $F$.
+:::
+
+::: demonstration
+Idée : tout se lit sur la décomposition $x = f + g$.
+- Si $x = f + g$ et $x' = f' + g'$, alors $\lambda x + x' = (\lambda f + f') + (\lambda g + g')$, avec $\lambda f + f' \in F$ et $\lambda g + g' \in G$ : c’est **la** décomposition de $\lambda x + x'$, donc $p(\lambda x + x') = \lambda p(x) + p(x')$.
+- Un vecteur $f$ de $F$ se décompose en $f + 0_E$, donc $p(f) = f$. Ainsi $p\big(p(x)\big) = p(f) = f = p(x)$.
+- $\operatorname{Im} p \subset F$, et tout $f \in F$ vérifie $f = p(f)$ : $\operatorname{Im} p = F$. Un vecteur vérifie $p(x) = x$ si et seulement si $x = f$, c’est-à-dire $g = 0_E$, c’est-à-dire $x \in F$.
+- $p(x) = 0_E$ si et seulement si $f = 0_E$, c’est-à-dire $x = g \in G$.
+- $(\mathrm{id}_E - p)(x) = x - f = g$.
+:::
+
+::: theoreme Caractérisation des projecteurs
+Soit $p \in \mathcal{L}(E)$ tel que $p \circ p = p$. Alors
+$$E = \operatorname{Ker} p \oplus \operatorname{Im} p,$$
+et $p$ est le projecteur sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$.
+:::
+
+::: demonstration
+Idée : la décomposition naturelle est $x = p(x) + \big(x - p(x)\big)$.
+- Si $y = p(x)$, alors $p(y) = p^2(x) = p(x) = y$ : les vecteurs de $\operatorname{Im} p$ sont fixes par $p$.
+- Si $y \in \operatorname{Ker} p \cap \operatorname{Im} p$, alors $y = p(y) = 0_E$.
+- Tout $x$ s’écrit $x = p(x) + \big(x - p(x)\big)$, avec $p(x) \in \operatorname{Im} p$ et $p\big(x - p(x)\big) = p(x) - p^2(x) = 0_E$.
+
+Donc $E = \operatorname{Im} p \oplus \operatorname{Ker} p$, et la composante de $x$ sur $\operatorname{Im} p$ est $p(x)$ : $p$ est bien le projecteur annoncé.
+:::
+
+::: methode Reconnaître un projecteur
+1. Vérifier que $p$ est linéaire et que $p \circ p = p$.
+2. Déterminer $\operatorname{Im} p$ en résolvant $p(x) = x$, et $\operatorname{Ker} p$ en résolvant $p(x) = 0$.
+3. Conclure : $p$ est le projecteur sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$.
+:::
+
+::: exemple
+Dans $\mathbb{R}^2$, projetons sur $D_1 = \operatorname{Vect}\big((1, 0)\big)$ parallèlement à $D_2 = \operatorname{Vect}\big((1, 1)\big)$. On décompose
+$$(x, y) = (x - y)(1, 0) + y(1, 1),$$
+donc $p(x, y) = (x - y, 0)$. On vérifie : $p(x - y, 0) = (x - y, 0)$, c’est-à-dire $p \circ p = p$.
+:::
+
+En dimension $3$, la figure est la même : on projette sur un plan parallèlement à une droite qui ne lui appartient pas, comme une ombre portée sur le sol.
+
+[IMAGE_13]
+
+### 3. Symétries
+
+::: definition Symétrie
+Soit $E = F \oplus G$. Pour $x = f + g$, avec $f \in F$ et $g \in G$, on pose $s(x) = f - g$ : $s$ est la **symétrie par rapport à $F$ parallèlement à $G$**. Si $p$ est le projecteur sur $F$ parallèlement à $G$, alors
+$$s = 2p - \mathrm{id}_E.$$
+:::
+
+[IMAGE_14]
+
+::: theoreme Caractérisation des symétries
+- La symétrie $s$ par rapport à $F$ parallèlement à $G$ est linéaire, vérifie $s \circ s = \mathrm{id}_E$, et
+$$F = \operatorname{Ker}(s - \mathrm{id}_E),$$
+$$G = \operatorname{Ker}(s + \mathrm{id}_E).$$
+- Réciproquement, si $s \in \mathcal{L}(E)$ vérifie $s \circ s = \mathrm{id}_E$, alors $E = \operatorname{Ker}(s - \mathrm{id}_E) \oplus \operatorname{Ker}(s + \mathrm{id}_E)$, et $s$ est la symétrie par rapport à $\operatorname{Ker}(s - \mathrm{id}_E)$ parallèlement à $\operatorname{Ker}(s + \mathrm{id}_E)$.
+:::
+
+::: demonstration
+Idée : on se ramène aux projecteurs grâce à la relation $p = \dfrac{1}{2}(s + \mathrm{id}_E)$.
+- $s = 2p - \mathrm{id}_E$ est linéaire, et $s(f - g) = f + g$, donc $s \circ s = \mathrm{id}_E$. De plus, $s(x) = x$ équivaut à $f - g = f + g$, soit $g = 0_E$, soit $x \in F$ ; et $s(x) = -x$ équivaut à $f = 0_E$, soit $x \in G$.
+- Réciproquement, posons $p = \dfrac{1}{2}(s + \mathrm{id}_E)$. Comme $s^2 = \mathrm{id}_E$ :
+$$
+\begin{aligned}
+p^2 &= \tfrac{1}{4}\left(s^2 + 2s + \mathrm{id}_E\right) \\
+&= \tfrac{1}{2}(s + \mathrm{id}_E) = p.
+\end{aligned}
+$$
+Donc $p$ est le projecteur sur $\operatorname{Im} p = \operatorname{Ker}(p - \mathrm{id}_E)$ parallèlement à $\operatorname{Ker} p$. Or $p - \mathrm{id}_E = \dfrac{1}{2}(s - \mathrm{id}_E)$ et $p = \dfrac{1}{2}(s + \mathrm{id}_E)$ : ces deux sous-espaces sont $\operatorname{Ker}(s - \mathrm{id}_E)$ et $\operatorname{Ker}(s + \mathrm{id}_E)$. Enfin $s = 2p - \mathrm{id}_E$ est la symétrie associée.
+:::
+
+::: exemple
+- Avec le projecteur de l’exemple précédent, $s = 2p - \mathrm{id}$ donne $s(x, y) = (x - 2y, -y)$, et l’on vérifie $s\big(s(x, y)\big) = (x - 2y + 2y, y) = (x, y)$.
+- La transposition $M \mapsto M^\top$ est un endomorphisme de $\mathcal{M}_n(\mathbb{K})$ qui vérifie $(M^\top)^\top = M$ : c’est la symétrie par rapport à $\mathcal{S}_n(\mathbb{K})$ parallèlement à $\mathcal{A}_n(\mathbb{K})$. On retrouve sans calcul $\mathcal{M}_n(\mathbb{K}) = \mathcal{S}_n(\mathbb{K}) \oplus \mathcal{A}_n(\mathbb{K})$.
+:::
+
+### 4. Automorphismes et groupe linéaire
+
+::: definition Groupe linéaire
+L’ensemble des automorphismes de $E$, c’est-à-dire des éléments inversibles de l’anneau $\mathcal{L}(E)$, est un groupe pour la composition : c’est le **groupe linéaire** de $E$, noté $\mathrm{GL}(E)$. Pour $u \in \mathrm{GL}(E)$ et $k \in \mathbb{N}$, on pose $u^{-k} = \left(u^{-1}\right)^k$ : les puissances $u^k$ sont définies pour tout $k \in \mathbb{Z}$.
+:::
+
+::: exemple
+- Les homothéties $\lambda\,\mathrm{id}_E$ avec $\lambda \ne 0$, d’inverse $\lambda^{-1}\mathrm{id}_E$.
+- Les symétries : $s^{-1} = s$.
+- Un projecteur $p \ne \mathrm{id}_E$ n’est pas inversible : son noyau $G$ n’est pas réduit à $\{0_E\}$, car $F \ne E$.
+:::
+
+## IX. Applications linéaires et bases
+
+### 1. Une application linéaire est déterminée par l’image d’une base
+
+Dans $\mathbb{R}^2$, si l’on connaît $u(e_1)$ et $u(e_2)$, on connaît $u(x, y) = x\,u(e_1) + y\,u(e_2)$. Réciproquement, on peut choisir librement ces deux images.
+
+::: theoreme Détermination par l’image d’une base
+Soient $(e_i)_{i \in I}$ une base de $E$ et $(f_i)_{i \in I}$ une famille **quelconque** de vecteurs de $F$. Il existe une **unique** application $u \in \mathcal{L}(E, F)$ telle que $u(e_i) = f_i$ pour tout $i \in I$ ; elle est donnée par
+$$u\Big(\sum_{i \in I} \lambda_i e_i\Big) = \sum_{i \in I} \lambda_i f_i.$$
+:::
+
+::: demonstration
+Idée : l’unicité est imposée par la linéarité ; l’existence vient de l’unicité des coordonnées.
+- **Unicité.** Si $u$ convient et si $x = \sum \lambda_i e_i$, alors $u(x) = \sum \lambda_i u(e_i) = \sum \lambda_i f_i$ : $u(x)$ est imposé.
+- **Existence.** Tout $x$ a des coordonnées uniques $(\lambda_i)$ ; on pose $u(x) = \sum \lambda_i f_i$. Les coordonnées de $\alpha x + y$ sont les $\alpha\lambda_i + \mu_i$ (si $y = \sum \mu_i e_i$), donc $u(\alpha x + y) = \alpha u(x) + u(y)$ ; et $u(e_i) = f_i$.
+:::
+
+::: exemple
+Il existe un unique $u \in \mathcal{L}(\mathbb{R}^2)$ tel que $u(1, 1) = (2, 0)$ et $u(1, 2) = (1, 1)$, car $\big((1, 1), (1, 2)\big)$ est une base de $\mathbb{R}^2$ (deux vecteurs non colinéaires). Pour l’expliciter, on décompose
+$$(x, y) = (2x - y)(1, 1) + (y - x)(1, 2),$$
+d’où
+$$
+\begin{aligned}
+u(x, y) &= (2x - y)(2, 0) + (y - x)(1, 1) \\
+&= (3x - y,\ y - x).
+\end{aligned}
+$$
+:::
+
+::: theoreme Caractérisation par l’image d’une base
+Soient $(e_1, \dots, e_n)$ une base de $E$ et $u \in \mathcal{L}(E, F)$.
+- $u$ est injective si et seulement si $\big(u(e_1), \dots, u(e_n)\big)$ est libre ;
+- $u$ est surjective si et seulement si $\big(u(e_1), \dots, u(e_n)\big)$ engendre $F$ ;
+- $u$ est bijective si et seulement si $\big(u(e_1), \dots, u(e_n)\big)$ est une base de $F$.
+:::
+
+::: demonstration
+Idée : une relation entre les $u(e_i)$ est l’image d’une combinaison des $e_i$, qui doit alors être dans le noyau. Pour des scalaires $\lambda_i$ :
+$$
+\begin{aligned}
+&\sum \lambda_i u(e_i) = 0_F \\
+&\iff \sum \lambda_i e_i \in \operatorname{Ker} u.
+\end{aligned}
+$$
+- Si $\operatorname{Ker} u = \{0_E\}$, une relation $\sum \lambda_i u(e_i) = 0_F$ donne $\sum \lambda_i e_i = 0_E$, donc $\lambda_i = 0$ : la famille est libre. Si la famille est libre et si $x = \sum \lambda_i e_i \in \operatorname{Ker} u$, alors $\sum \lambda_i u(e_i) = 0_F$, donc $\lambda_i = 0$ et $x = 0_E$.
+- $\operatorname{Im} u = \operatorname{Vect}\big(u(e_1), \dots, u(e_n)\big)$ : ce sous-espace vaut $F$ si et seulement si la famille engendre $F$.
+- On combine les deux points.
+:::
+
+### 2. Recollement sur une somme directe
+
+::: theoreme Recollement
+Soient $E = E_1 \oplus E_2$, $u_1 \in \mathcal{L}(E_1, F)$ et $u_2 \in \mathcal{L}(E_2, F)$. Il existe une unique application $u \in \mathcal{L}(E, F)$ qui coïncide avec $u_1$ sur $E_1$ et avec $u_2$ sur $E_2$ ; pour $x = x_1 + x_2$ ($x_1 \in E_1$, $x_2 \in E_2$) :
+$$u(x) = u_1(x_1) + u_2(x_2).$$
+:::
+
+::: demonstration
+Idée : la décomposition $x = x_1 + x_2$ est unique, ce qui permet de définir $u$ ; la linéarité impose la formule.
+- **Unicité.** Si $u$ convient, $u(x) = u(x_1) + u(x_2)$, qui vaut $u_1(x_1) + u_2(x_2)$.
+- **Existence.** La formule définit bien $u$, car la décomposition est unique. La décomposition de $\lambda x + y$ est $(\lambda x_1 + y_1) + (\lambda x_2 + y_2)$, d’où la linéarité ; et si $x \in E_1$, sa décomposition est $x + 0_E$, donc $u(x) = u_1(x)$ (de même sur $E_2$).
+:::
+
+::: exemple
+Le projecteur sur $F$ parallèlement à $G$ est le recollement de $\mathrm{id}_F$ sur $F$ et de l’application nulle sur $G$ ; la symétrie, celui de $\mathrm{id}_F$ et de $-\mathrm{id}_G$.
+:::
+
+### 3. Isomorphismes et dimension
+
+::: theoreme Espaces isomorphes
+Soit $E$ un espace de dimension finie. Un espace $F$ est isomorphe à $E$ si et seulement si $F$ est de dimension finie et $\dim F = \dim E$. En particulier, tout $\mathbb{K}$-espace vectoriel de dimension $n$ est isomorphe à $\mathbb{K}^n$, par l’application qui associe à un vecteur ses coordonnées dans une base.
+:::
+
+::: demonstration
+Idée : un isomorphisme envoie une base sur une base, et deux bases de même cardinal se correspondent par un isomorphisme.
+- Si $u : E \to F$ est un isomorphisme et $(e_1, \dots, e_n)$ une base de $E$, alors $\big(u(e_1), \dots, u(e_n)\big)$ est une base de $F$ : $\dim F = n$.
+- Si $(e_1, \dots, e_n)$ et $(f_1, \dots, f_n)$ sont des bases de $E$ et de $F$, l’application linéaire $u$ telle que $u(e_i) = f_i$ envoie une base sur une base : c’est un isomorphisme.
+:::
+
+::: theoreme Injective, surjective, bijective en même dimension
+Soient $E$ et $F$ de même dimension finie $n$, et $u \in \mathcal{L}(E, F)$. Alors
+$$
+\begin{aligned}
+&u \text{ injective} \\
+\iff &u \text{ surjective} \\
+\iff &u \text{ bijective}.
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : en dimension $n$, une famille de $n$ vecteurs est libre si et seulement si elle est génératrice. Soit $(e_1, \dots, e_n)$ une base de $E$ : $u$ est injective si et seulement si $\big(u(e_1), \dots, u(e_n)\big)$ est libre, si et seulement si cette famille de $n$ vecteurs de $F$ engendre $F$, si et seulement si $u$ est surjective.
+:::
+
+::: theoreme Inverse d’un seul côté
+Soient $E$ de dimension finie et $u \in \mathcal{L}(E)$. S’il existe $v \in \mathcal{L}(E)$ tel que $v \circ u = \mathrm{id}_E$, ou tel que $u \circ v = \mathrm{id}_E$, alors $u \in \mathrm{GL}(E)$ et $v = u^{-1}$.
+:::
+
+::: demonstration
+Idée : un inverse d’un seul côté donne l’injectivité ou la surjectivité, et la dimension finie fait le reste.
+- Si $v \circ u = \mathrm{id}_E$ et $u(x) = 0_E$, alors $x = v\big(u(x)\big) = 0_E$ : $u$ est injective, donc bijective, et $v = v \circ u \circ u^{-1} = u^{-1}$.
+- Si $u \circ v = \mathrm{id}_E$, tout $y$ s’écrit $u\big(v(y)\big)$ : $u$ est surjective, donc bijective, et $v = u^{-1} \circ u \circ v = u^{-1}$.
+:::
+
+::: attention En dimension infinie, c’est faux
+Sur $\mathbb{K}[X]$, notons $I$ l’endomorphisme qui associe à $P$ sa primitive nulle en $0$. Alors $D \circ I = \mathrm{id}$, mais $I \circ D \ne \mathrm{id}$, car $I\big(D(1)\big) = 0$. Ni $D$ ni $I$ n’est bijective.
+:::
+
+::: exemple L’interpolation de Lagrange, vue par la dimension
+Soient $x_0, \dots, x_n$ des scalaires deux à deux distincts. L’application
+$$\Phi : \mathbb{K}_n[X] \to \mathbb{K}^{n+1}$$
+$$P \mapsto \big(P(x_0), \dots, P(x_n)\big)$$
+est linéaire et injective : un polynôme de degré au plus $n$ qui a $n + 1$ racines est nul. Les deux espaces sont de dimension $n + 1$, donc $\Phi$ est bijective : pour toutes valeurs $y_0, \dots, y_n$, il existe un unique $P \in \mathbb{K}_n[X]$ tel que $P(x_i) = y_i$ pour tout $i$. On obtient l’existence et l’unicité sans aucune formule ; les polynômes de Lagrange sont les antécédents par $\Phi$ des vecteurs de la base canonique de $\mathbb{K}^{n+1}$.
+:::
+
+### 4. Dimension de $\mathcal{L}(E, F)$
+
+::: theoreme Dimension de $\mathcal{L}(E, F)$
+Si $E$ et $F$ sont de dimension finie,
+$$\dim \mathcal{L}(E, F) = \dim E \times \dim F.$$
+En particulier, $\dim \mathcal{L}(E) = (\dim E)^2$, et les formes linéaires sur $E$ forment un espace de dimension $\dim E$.
+:::
+
+::: demonstration
+Idée : d’après le théorème de détermination, choisir $u$ revient à choisir librement les $n$ vecteurs $u(e_1), \dots, u(e_n)$ de $F$. Soit $(e_1, \dots, e_n)$ une base de $E$. L’application
+$$\Psi : \mathcal{L}(E, F) \to F^n$$
+$$u \mapsto \big(u(e_1), \dots, u(e_n)\big)$$
+est linéaire, car $(\lambda u + v)(e_i) = \lambda u(e_i) + v(e_i)$, et bijective d’après le théorème de détermination (existence et unicité). Donc $\dim \mathcal{L}(E, F) = \dim F^n = n \dim F$.
+:::
+
+## X. Le théorème du rang
+
+### 1. Forme géométrique
+
+Une application linéaire « écrase » son noyau sur $0$ ; tout ce qui n’est pas écrasé est transporté fidèlement. Sur un supplémentaire du noyau, elle est injective, et elle y atteint déjà toute l’image.
+
+::: theoreme Forme géométrique du théorème du rang
+Soient $u \in \mathcal{L}(E, F)$ et $S$ un supplémentaire de $\operatorname{Ker} u$ dans $E$. Alors $u$ induit un isomorphisme de $S$ sur $\operatorname{Im} u$ : l’application
+$$w : S \to \operatorname{Im} u,\quad x \mapsto u(x)$$
+est bijective.
+:::
+
+::: demonstration
+Idée : l’injectivité vient de $S \cap \operatorname{Ker} u = \{0_E\}$, la surjectivité de $E = \operatorname{Ker} u + S$.
+- $w$ est linéaire, et $\operatorname{Ker} w = S \cap \operatorname{Ker} u = \{0_E\}$ : $w$ est injective.
+- Soit $y = u(x) \in \operatorname{Im} u$. On écrit $x = k + s$ avec $k \in \operatorname{Ker} u$ et $s \in S$ ; alors $y = u(k) + u(s) = u(s) = w(s)$ : $w$ est surjective.
+:::
+
+[IMAGE_15]
+
+### 2. Le théorème du rang
+
+::: theoreme Théorème du rang
+Soient $E$ un espace de dimension finie et $u \in \mathcal{L}(E, F)$. Alors $u$ est de rang fini et
+$$\dim E = \dim \operatorname{Ker} u + \operatorname{rg}(u).$$
+:::
+
+::: demonstration
+Idée : appliquer la forme géométrique à un supplémentaire du noyau, qui existe en dimension finie. Soit $S$ un supplémentaire de $\operatorname{Ker} u$ : $\dim S = \dim E - \dim \operatorname{Ker} u$. Comme $S$ et $\operatorname{Im} u$ sont isomorphes, ils ont la même dimension : $\operatorname{rg}(u) = \dim S$.
+:::
+
+::: attention
+Le théorème du rang compare des **dimensions**, pas des sous-espaces : pour un endomorphisme, on n’a pas toujours $E = \operatorname{Ker} u \oplus \operatorname{Im} u$. Pour $u(x, y) = (0, x)$ sur $\mathbb{K}^2$, on a $\operatorname{Ker} u = \operatorname{Im} u = \operatorname{Vect}\big((0, 1)\big)$, et pourtant $1 + 1 = 2$.
+:::
+
+::: propriete Conséquences
+Soit $u \in \mathcal{L}(E, F)$, avec $E$ de dimension finie.
+- $u$ est injective si et seulement si $\operatorname{rg}(u) = \dim E$.
+- Si $F$ est de dimension finie, $u$ est surjective si et seulement si $\operatorname{rg}(u) = \dim F$.
+- Si $u$ est injective, $\dim E \le \dim F$ ; si $u$ est surjective, $\dim E \ge \dim F$.
+- Si $\dim E = \dim F$, alors $u$ est injective si et seulement si elle est surjective (seconde preuve).
+:::
+
+::: demonstration
+Idée : tout se lit sur l’égalité $\dim E = \dim \operatorname{Ker} u + \operatorname{rg}(u)$. $u$ est injective si et seulement si $\dim \operatorname{Ker} u = 0$, c’est-à-dire $\operatorname{rg}(u) = \dim E$. Elle est surjective si et seulement si $\operatorname{Im} u = F$, c’est-à-dire $\operatorname{rg}(u) = \dim F$ (sous-espace de même dimension). Enfin, si $u$ est injective, $\dim E = \operatorname{rg}(u) \le \dim F$ ; si $u$ est surjective, $\dim F = \operatorname{rg}(u) \le \dim E$ : c’est la troisième assertion. La quatrième s’obtient en comparant les deux premières.
+:::
+
+::: methode Utiliser le théorème du rang
+- Calculer celui des deux sous-espaces, noyau ou image, qui est le plus simple, et en déduire la dimension de l’autre.
+- Combiner une inclusion évidente et une égalité de dimensions : si $\operatorname{Im} u \subset G$ et $\operatorname{rg}(u) = \dim G$, alors $\operatorname{Im} u = G$.
+:::
+
+::: exemple L’opérateur de différence
+Soient $n \ge 1$ et $\Delta : \mathbb{K}_n[X] \to \mathbb{K}_n[X]$, $P \mapsto P(X + 1) - P(X)$.
+- $\Delta$ est linéaire : le polynôme $(\lambda P + Q)(X + 1)$ est égal à $\lambda P(X + 1) + Q(X + 1)$.
+- **Noyau.** Si $P(X + 1) = P(X)$, alors $P(k + 1) = P(k)$ pour tout entier $k$, donc $P(k) = P(0)$ pour tout $k \in \mathbb{N}$ : le polynôme $P - P(0)$ a une infinité de racines, il est nul. Réciproquement, les constantes sont dans le noyau : $\operatorname{Ker}\Delta = \mathbb{K}_0[X]$, de dimension $1$.
+- **Rang.** Le théorème du rang donne $\operatorname{rg}(\Delta) = (n + 1) - 1 = n$.
+- **Image.** $\Delta$ fait baisser le degré : dans $(X + 1)^d - X^d$, les termes en $X^d$ se compensent. Donc $\operatorname{Im}\Delta \subset \mathbb{K}_{n-1}[X]$, qui est de dimension $n$ : $\operatorname{Im}\Delta = \mathbb{K}_{n-1}[X]$.
+
+Conséquence, obtenue sans aucun calcul : pour tout polynôme $Q$ de degré au plus $n - 1$, il existe $P$ tel que $P(X + 1) - P(X) = Q$, et, par télescopage,
+$$\sum_{k=0}^{m-1} Q(k) = P(m) - P(0).$$
+Toute somme $\sum_{k=0}^{m-1} Q(k)$ est donc un polynôme en $m$.
+:::
+
+## XI. Formes linéaires et hyperplans
+
+### 1. Formes linéaires
+
+::: theoreme Formes coordonnées, expression dans une base
+Soit $\mathcal{B} = (e_1, \dots, e_n)$ une base de $E$. Pour chaque $i$, l’application $e_i^*$ qui associe à un vecteur $x = \sum_k x_k e_k$ sa $i$-ième coordonnée $x_i$ est une forme linéaire : c’est la $i$-ième **forme coordonnée** relative à $\mathcal{B}$. Toute forme linéaire $\varphi$ sur $E$ s’écrit
+$$\varphi(x) = a_1 x_1 + \cdots + a_n x_n,$$
+avec $a_i = \varphi(e_i)$ ; autrement dit, $\varphi = a_1 e_1^* + \cdots + a_n e_n^*$.
+:::
+
+::: demonstration
+Idée : la linéarité de $\varphi$, appliquée à $x = \sum x_i e_i$. Les coordonnées de $\lambda x + y$ sont les $\lambda x_i + y_i$ : $e_i^*$ est linéaire. Puis $\varphi(x) = \sum x_i \varphi(e_i)$.
+:::
+
+### 2. Hyperplans
+
+Dans $\mathbb{R}^3$, un plan vectoriel est l’ensemble des solutions d’**une** équation $ax + by + cz = 0$ : c’est le noyau d’une forme linéaire non nulle. On généralise cette situation en toute dimension.
+
+::: definition Hyperplan
+Un **hyperplan** de $E$ est le noyau d’une forme linéaire **non nulle** sur $E$.
+:::
+
+::: exemple
+- Les plans vectoriels de $\mathbb{R}^3$, les droites vectorielles de $\mathbb{R}^2$.
+- $\{P \in \mathbb{K}_n[X] \mid P(1) = P(0)\}$, noyau de la forme $P \mapsto P(1) - P(0)$, qui n’est pas nulle (elle vaut $1$ en $X$).
+- En dimension infinie : $H = \left\{f \in \mathcal{C}([0, 1], \mathbb{R}) \,\middle|\, \int_0^1 f = 0\right\}$, noyau de l’intégrale.
+:::
+
+::: theoreme Hyperplan et droite supplémentaire
+Soient $H$ un hyperplan de $E$ et $D = \operatorname{Vect}(a)$ une droite **non contenue** dans $H$. Alors $E = H \oplus D$. Réciproquement, tout supplémentaire d’une droite est un hyperplan.
+:::
+
+::: demonstration
+Idée : avec $H = \operatorname{Ker}\varphi$, la composante de $x$ sur la droite se lit sur la valeur de $\varphi(x)$.
+- Écrivons $H = \operatorname{Ker}\varphi$ ; comme $a \notin H$, $\varphi(a) \ne 0$. **Analyse** : si $x = h + \lambda a$ avec $h \in H$, alors $\varphi(x) = \lambda\varphi(a)$, donc $\lambda = \dfrac{\varphi(x)}{\varphi(a)}$, puis $h = x - \lambda a$. **Synthèse** : avec ce $\lambda$, $\varphi(x - \lambda a) = \varphi(x) - \lambda\varphi(a) = 0$. Donc $E = H \oplus D$.
+- Réciproquement, supposons $E = H \oplus \operatorname{Vect}(a)$, avec $a \ne 0_E$. Tout $x$ s’écrit de façon unique $x = h + \lambda a$ ; posons $\varphi(x) = \lambda$. Par unicité de la décomposition (comme pour un projecteur), $\varphi$ est linéaire ; elle n’est pas nulle, car $\varphi(a) = 1$ ; et $\varphi(x) = 0$ si et seulement si $x \in H$. Donc $H = \operatorname{Ker}\varphi$ est un hyperplan.
+:::
+
+[IMAGE_16]
+
+::: theoreme Hyperplans en dimension finie
+Si $\dim E = n \ge 1$, les hyperplans de $E$ sont exactement ses sous-espaces de dimension $n - 1$.
+:::
+
+::: demonstration
+Idée : le théorème du rang dans un sens, le théorème précédent dans l’autre.
+- Si $H = \operatorname{Ker}\varphi$ avec $\varphi \ne 0$, l’image de $\varphi$ est un sous-espace non nul de $\mathbb{K}$, qui est de dimension $1$ : $\operatorname{Im}\varphi = \mathbb{K}$ et $\operatorname{rg}(\varphi) = 1$. Le théorème du rang donne $\dim H = n - 1$.
+- Si $\dim H = n - 1$, choisissons $a \notin H$ (possible car $H \ne E$). Alors $H \cap \operatorname{Vect}(a) = \{0_E\}$ et $(n - 1) + 1 = n$ : $E = H \oplus \operatorname{Vect}(a)$, et $H$ est un hyperplan d’après le théorème précédent.
+:::
+
+### 3. Équations d’un hyperplan
+
+D’après l’expression des formes linéaires dans une base, si $\mathcal{B}$ est une base de $E$ (de dimension $n$), tout hyperplan a une **équation** de la forme
+$$a_1 x_1 + \cdots + a_n x_n = 0,$$
+avec $(a_1, \dots, a_n) \ne (0, \dots, 0)$, où $x_1, \dots, x_n$ sont les coordonnées dans $\mathcal{B}$ ; réciproquement, une telle équation définit un hyperplan. Un même hyperplan peut-il avoir plusieurs équations ?
+
+::: theoreme Comparaison de deux équations d’un même hyperplan
+Soient $\varphi$ et $\psi$ deux formes linéaires non nulles sur $E$. Alors
+$$
+\begin{aligned}
+&\operatorname{Ker}\varphi = \operatorname{Ker}\psi \\
+&\iff \exists \lambda \in \mathbb{K}^*,\ \psi = \lambda\varphi.
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : on décompose $E$ en somme de l’hyperplan et d’une droite, et l’on compare les deux formes sur la droite.
+- Si $\psi = \lambda\varphi$ avec $\lambda \ne 0$, les deux formes s’annulent aux mêmes vecteurs.
+- Réciproquement, soit $H = \operatorname{Ker}\varphi = \operatorname{Ker}\psi$, et soit $a \notin H$, de sorte que $E = H \oplus \operatorname{Vect}(a)$. Posons $\lambda = \dfrac{\psi(a)}{\varphi(a)}$, non nul car $a \notin \operatorname{Ker}\psi$. La forme $\psi - \lambda\varphi$ s’annule sur $H$ et en $a$, donc sur $H \oplus \operatorname{Vect}(a) = E$.
+:::
+
+::: exemple
+Dans $\mathbb{R}^3$, les équations $x + 2y - z = 0$ et $-3x - 6y + 3z = 0$ définissent le même plan ; $x + 2y - z = 0$ et $x + 2y + z = 0$ définissent deux plans différents, car leurs coefficients ne sont pas proportionnels.
+:::
+
+### 4. Intersections d’hyperplans et systèmes d’équations
+
+::: theoreme Intersection d’hyperplans
+Soit $E$ de dimension $n$.
+1. L’intersection de $m$ hyperplans de $E$ est de dimension au moins $n - m$.
+2. Réciproquement, tout sous-espace de $E$ de dimension $n - m$ (avec $0 \le m \le n$) est l’intersection de $m$ hyperplans.
+:::
+
+::: demonstration
+Idée : un système de $m$ équations homogènes à $n$ inconnues ne peut pas faire perdre plus de $m$ dimensions ; c’est le théorème du rang.
+1. Notons $H_k = \operatorname{Ker}\varphi_k$ pour $1 \le k \le m$. L’application $\Phi : E \to \mathbb{K}^m$, $x \mapsto \big(\varphi_1(x), \dots, \varphi_m(x)\big)$ est linéaire, de noyau $H_1 \cap \cdots \cap H_m$. Le théorème du rang donne
+$$
+\begin{aligned}
+\dim(H_1 \cap \cdots \cap H_m) &= n - \operatorname{rg}(\Phi) \\
+&\ge n - m.
+\end{aligned}
+$$
+2. Soit $F$ de dimension $n - m$. On complète une base $(e_1, \dots, e_{n-m})$ de $F$ en une base $(e_1, \dots, e_n)$ de $E$. Un vecteur appartient à $F$ si et seulement si ses $m$ dernières coordonnées sont nulles :
+$$F = \operatorname{Ker} e_{n-m+1}^* \cap \cdots \cap \operatorname{Ker} e_n^*.$$
+:::
+
+::: remarque Systèmes d’équations d’un sous-espace
+- Une droite vectorielle de $\mathbb{R}^2$ est décrite par **une** équation $ax + by = 0$.
+- Un plan vectoriel de $\mathbb{R}^3$ est décrit par **une** équation, une droite vectorielle de $\mathbb{R}^3$ par **deux** : c’est l’intersection de deux plans distincts.
+- En général, un sous-espace de dimension $n - m$ demande au moins $m$ équations (point 1), et $m$ équations bien choisies suffisent (point 2). La dimension est le nombre d’inconnues moins le nombre d’équations « vraiment indépendantes ».
+:::
+
+::: exemple
+La droite $D$ de $\mathbb{R}^3$ d’équations $x - y = 0$ et $2x - z = 0$ est l’intersection de deux plans ; ses vecteurs sont les $(t, t, 2t)$ : $D = \operatorname{Vect}\big((1, 1, 2)\big)$, de dimension $1 = 3 - 2$.
+:::
+
+[IMAGE_17]
+
+## XII. Sous-espaces affines
+
+Les solutions de l’équation $x + 2y = 3$ forment une droite du plan qui ne passe pas par l’origine : ce n’est pas un sous-espace vectoriel, mais c’est la droite vectorielle $x + 2y = 0$ **translatée**. La géométrie affine est la géométrie vectorielle « déplacée ».
+
+### 1. Points et vecteurs
+
+Dans un espace vectoriel $E$, un même élément peut être vu comme un **point** ou comme un **vecteur**. Pour deux points $A$ et $B$, on note $\overrightarrow{AB} = B - A$ ; l’écriture $B = A + \vec{u}$ équivaut à $\overrightarrow{AB} = \vec{u}$. Pour $\vec{u} \in E$, la **translation** de vecteur $\vec{u}$ est l’application $x \mapsto x + \vec{u}$ ; elle n’est pas linéaire si $\vec{u} \ne 0_E$.
+
+### 2. Sous-espaces affines
+
+::: definition Sous-espace affine, direction
+Un **sous-espace affine** de $E$ est une partie de la forme
+$$a + F = \{a + f \mid f \in F\},$$
+où $a \in E$ et $F$ est un sous-espace vectoriel de $E$, appelé la **direction** du sous-espace affine. On dit que $a + F$ passe par $a$ et est dirigé par $F$. Si $F$ est de dimension finie, la **dimension** de $a + F$ est celle de $F$ : on parle de point, de droite affine, de plan affine ; si $F$ est un hyperplan, $a + F$ est un **hyperplan affine**.
+:::
+
+::: propriete
+Soit $\mathcal{A} = a + F$ un sous-espace affine.
+- Pour tout $b \in \mathcal{A}$, on a aussi $\mathcal{A} = b + F$ : on peut le décrire à partir de n’importe lequel de ses points.
+- Sa direction est déterminée par $\mathcal{A}$ : $F = \{y - x \mid x, y \in \mathcal{A}\}$.
+- $\mathcal{A}$ est un sous-espace vectoriel si et seulement si $0_E \in \mathcal{A}$, et alors $\mathcal{A} = F$.
+:::
+
+::: demonstration
+Idée : tout repose sur le fait que $F$ est stable par addition et par passage à l’opposé.
+- Si $b = a + f_0$ avec $f_0 \in F$, alors $b + F = a + (f_0 + F) = a + F$, car $f_0 + F = F$.
+- Si $x = a + f$ et $y = a + f'$, alors $y - x = f' - f \in F$ ; inversement, $f = (a + f) - a$ avec $a$ et $a + f$ dans $\mathcal{A}$.
+- Si $0_E \in \mathcal{A}$, le premier point donne $\mathcal{A} = 0_E + F = F$ ; la réciproque est claire.
+:::
+
+::: exemple Sous-espaces affines de $\mathbb{R}^2$ et de $\mathbb{R}^3$
+- Dans $\mathbb{R}^2$ : les points, les droites affines, et $\mathbb{R}^2$. La droite d’équation $x + 2y = 3$ s’écrit $(3, 0) + \operatorname{Vect}\big((-2, 1)\big)$ ; sa direction est la droite vectorielle d’équation $x + 2y = 0$.
+- Dans $\mathbb{R}^3$ s’y ajoutent les plans affines : $\{(x, y, z) \mid ax + by + cz = d\}$, avec $(a, b, c) \ne (0, 0, 0)$, est un plan affine dirigé par le plan vectoriel $ax + by + cz = 0$.
+:::
+
+[IMAGE_18]
+
+### 3. Intersection de sous-espaces affines
+
+::: theoreme Intersection
+L’intersection de deux sous-espaces affines $a + F$ et $b + G$ est soit vide, soit un sous-espace affine de direction $F \cap G$.
+:::
+
+::: demonstration
+Idée : si l’intersection contient un point $c$, on décrit les deux sous-espaces à partir de $c$. D’après la propriété précédente, $a + F = c + F$ et $b + G = c + G$. Alors $x$ appartient aux deux si et seulement si $x - c \in F$ et $x - c \in G$ : l’intersection est $c + (F \cap G)$.
+:::
+
+::: exemple Deux droites affines du plan
+Soient $a + F$ et $b + G$ deux droites affines de $\mathbb{R}^2$, de directions $F \ne G$. Alors $F \oplus G = \mathbb{R}^2$ : on peut écrire $b - a = f - g$, avec $f \in F$ et $g \in G$. Le point $c = a + f = b + g$ appartient aux deux droites, et leur intersection est $c + (F \cap G) = \{c\}$ : un seul point. Si $F = G$, les deux droites sont parallèles : elles sont égales ou disjointes.
+:::
+
+### 4. Équations linéaires
+
+::: theoreme Structure des solutions d’une équation linéaire
+Soient $u \in \mathcal{L}(E, F)$ et $a \in F$. L’ensemble $\mathcal{S}$ des solutions de l’équation $u(x) = a$ est :
+- vide si $a \notin \operatorname{Im} u$ ;
+- sinon, le sous-espace affine $x_0 + \operatorname{Ker} u$, où $x_0$ est une solution particulière.
+:::
+
+::: demonstration
+Idée : la différence de deux solutions est dans le noyau. Si $x_0$ est une solution :
+$$
+\begin{aligned}
+u(x) = a &\iff u(x) = u(x_0) \\
+&\iff u(x - x_0) = 0_F,
+\end{aligned}
+$$
+c’est-à-dire $x - x_0 \in \operatorname{Ker} u$.
+:::
+
+[IMAGE_19]
+
+::: retenir Solution générale = solution particulière + solution de l’équation homogène
+Ce théorème unique explique la forme des solutions de nombreux problèmes déjà rencontrés.
+- **Systèmes linéaires** $AX = B$ : $u$ est $X \mapsto AX$, et les solutions sont $X_0 + \{Y \mid AY = 0\}$.
+- **Équations différentielles linéaires** $y' + a(x)y = c(x)$ et $y'' + ay' + by = f$ : $u$ est $y \mapsto y' + ay$, ou $y \mapsto y'' + ay' + by$. Les solutions forment une droite affine, ou un plan affine.
+- **Suites arithmético-géométriques** $w_{n+1} = qw_n + r$, avec $q \ne 1$ : $u$ est $w \mapsto (w_{n+1} - qw_n)_{n \in \mathbb{N}}$ ; la suite constante égale à $\ell = \dfrac{r}{1 - q}$ est une solution particulière, et les solutions homogènes sont les suites géométriques, d’où $w_n = \ell + Cq^n$.
+- **Interpolation** : les polynômes $P \in \mathbb{K}[X]$ tels que $P(x_i) = y_i$ ($0 \le i \le n$) sont les $P_0 + NQ$, où $P_0$ est le polynôme interpolateur de Lagrange, $N = \prod (X - x_i)$ et $Q \in \mathbb{K}[X]$ : $N\,\mathbb{K}[X]$ est le noyau de $P \mapsto \big(P(x_0), \dots, P(x_n)\big)$.
+:::
+
+::: retenir À retenir
+- Un sous-espace contient $0$ et est stable par combinaison linéaire ; on le reconnaît comme un $\operatorname{Vect}$, une intersection ou un noyau.
+- Libre : seule la combinaison nulle donne $0$. Génératrice : tout vecteur est combinaison. Base : les deux, et chaque vecteur a des coordonnées uniques.
+- En dimension $n$, une famille de $n$ vecteurs est une base dès qu’elle est libre **ou** génératrice.
+- Formule de Grassmann : $\dim(F + G)$ est égale à $\dim F + \dim G - \dim(F \cap G)$. Et $E = F \oplus G$ si et seulement si $F \cap G = \{0\}$ et $\dim F + \dim G = \dim E$.
+- $u$ injective $\iff \operatorname{Ker} u = \{0\}$ ; $\operatorname{Im} u$ est engendrée par l’image d’une base.
+- Théorème du rang : $\dim E = \dim \operatorname{Ker} u + \operatorname{rg}(u)$ ; en même dimension finie, injective $\iff$ surjective $\iff$ bijective.
+- Projecteur : $p^2 = p$, sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$. Symétrie : $s^2 = \mathrm{id}$, $s = 2p - \mathrm{id}$.
+- Hyperplan = noyau d’une forme linéaire non nulle = sous-espace de dimension $n - 1$ ; deux équations d’un même hyperplan sont proportionnelles.
+- Solutions de $u(x) = a$ : vide, ou $x_0 + \operatorname{Ker} u$.
+:::

@@ -1,7 +1,7 @@
 <template>
   <div class="pc">
     <a href="/" class="pc-logo" aria-label="OptiTAB, accueil">
-      <img src="/Logo_bg.png" alt="OptiTAB" width="132" height="43" />
+      <img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43" />
     </a>
     <main class="pc-carte" aria-live="polite">
       <slot />

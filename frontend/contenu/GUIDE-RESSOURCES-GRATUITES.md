@@ -280,6 +280,15 @@ Supprimer ensuite `figures/build`, `figures/__pycache__` et les planches.
 - **maillage des pages de classe** (20/11) : bloc « Outils et fiches gratuits utiles
   en … » sur les 12 pages de classe ; **IndexNow** prêt (`scripts/ressources/indexnow.mjs`).
 
+- **sujet de bac de maths corrigé** (26/11, rubrique `bac`, adresse
+  `/ressources-gratuites/bac/sujet-bac-maths-corrige/`) : nouvelle rubrique `RUBRIQUES.bac`
+  (formulaires.mjs, carte d'accueil, pied de page, FAQ de l'accueil, bloc de la page Terminale
+  `bacMaths`). Le texte vient TEL QUEL du sujet 02 de la notion 369 (exercice 7133, vérifié par
+  `verif_sujets.py`) : ne jamais modifier `formulaire.md`, relancer `generer.py`. Les figures sont
+  reprises de la notion 369 par `figures/figures.py`. Corrections communes faites à cette occasion :
+  l'image de partage (og:image) est désormais la `vignette` (generer.mjs), et les étapes sont
+  numérotées question par question même sous un titre `### Question` (src/utils/optitabDoc.js).
+
 **À faire ensuite, par demande décroissante :**
 1. **Énergie** (Première) : énergie cinétique, travail d'une force, théorème de
    l'énergie cinétique, énergie potentielle et mécanique. Page à relier à

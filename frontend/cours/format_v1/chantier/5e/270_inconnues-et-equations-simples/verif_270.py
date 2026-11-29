@@ -190,7 +190,7 @@ retires = [int(k) for k in re.findall(r"^(\d+)", (ICI / "exercices_retires.txt")
 src = (ICI / "source_en_ligne" / "exercices.txt").read_text(encoding="utf-8")
 ids_src = [int(k) for k in re.findall(r"^Id:\s*(\d+)", src, re.M)]
 ok(len(ids) == 10 and len(retires) == 11 and not set(ids) & set(retires), "10 gardés, 11 retirés, disjoints")
-ok(sorted(ids + retires) == sorted(ids_src) and len(ids_src) == 21, "gardés + retirés = les 21 Id en ligne")
+ok(sorted(ids) == sorted(ids_src) and not set(retires) & set(ids_src), "Id gardés = Id en ligne, aucun retiré en ligne")
 for bloc in ex.split("\n===\n"):
     if not bloc.strip():
         continue

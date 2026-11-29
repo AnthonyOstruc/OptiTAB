@@ -1,0 +1,1063 @@
+Titre: Nombres complexes
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer avec les formes algébrique et trigonométrique, le conjugué et le module ; interpréter géométriquement le module, les distances et les arguments ; utiliser l’exponentielle $\mathrm{e}^{\mathrm{i}t}$ (formules d’Euler et de Moivre, technique de l’angle moitié) pour factoriser, linéariser et calculer des sommes trigonométriques ; résoudre les équations du second degré dans $\mathbb{C}$ et déterminer les racines $n$-ièmes ; résoudre l’équation $\exp(z) = a$ ; traduire alignement, orthogonalité et transformations du plan à l’aide des nombres complexes.
+:::
+
+::: prerequis
+Trigonométrie : cercle trigonométrique, formules d’addition, congruence modulo $2\pi$ ; somme géométrique, factorisation de $a^n - b^n$ et formule du binôme (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; vecteurs, repères et second degré (lycée).
+:::
+
+Au XVIe siècle, pour résoudre des équations du troisième degré, des mathématiciens italiens ont dû calculer avec des « racines carrées de nombres négatifs ». Ces nombres, longtemps qualifiés d’« impossibles », se sont révélés d’une puissance remarquable : ils rendent résolubles toutes les équations du second degré, transforment la trigonométrie en calcul algébrique et traduisent la géométrie plane (distances, angles, rotations) en calculs. Ce chapitre développe ces trois points de vue : **algébrique**, **trigonométrique** et **géométrique**.
+
+## I. L’ensemble $\mathbb{C}$ et le plan complexe
+
+### 1. Forme algébrique
+
+Dans $\mathbb{R}$, l’équation $x^2 = -1$ n’a pas de solution, puisqu’un carré est positif. On s’autorise un nombre nouveau, noté $\mathrm{i}$, dont le carré vaut $-1$, et l’on calcule avec lui comme avec les réels. La construction rigoureuse de l’ensemble obtenu est hors programme : on admet son existence.
+
+::: definition Nombres complexes
+On admet l’existence d’un ensemble $\mathbb{C}$ qui contient $\mathbb{R}$, muni d’une addition et d’une multiplication qui prolongent celles de $\mathbb{R}$ et suivent les mêmes règles de calcul (associativité, commutativité, distributivité), et d’un élément $\mathrm{i}$ tel que $\mathrm{i}^2 = -1$. Tout nombre complexe $z$ s’écrit de manière **unique**
+$$z = x + \mathrm{i}y$$
+avec $x$ et $y$ réels : c’est la **forme algébrique** de $z$.
+- $x = \operatorname{Re}(z)$ est la **partie réelle** de $z$, et $y = \operatorname{Im}(z)$ sa **partie imaginaire** : ce sont deux réels.
+- Lorsque $\operatorname{Re}(z) = 0$, on dit que $z$ est **imaginaire pur** ; on note $\mathrm{i}\mathbb{R}$ l’ensemble des imaginaires purs.
+:::
+
+::: propriete Identification et opérations
+- **Identification** : deux complexes sont égaux si et seulement s’ils ont même partie réelle et même partie imaginaire. En particulier, pour $x$ et $y$ réels, $x + \mathrm{i}y = 0 \iff x = y = 0$.
+- Pour $z = x + \mathrm{i}y$ et $z' = x' + \mathrm{i}y'$ ($x$, $y$, $x'$, $y'$ réels) :
+$$z + z' = (x + x') + \mathrm{i}(y + y')$$
+$$zz' = (xx' - yy') + \mathrm{i}(xy' + x'y)$$
+- Les applications $\operatorname{Re}$ et $\operatorname{Im}$ sont **additives**, et $\operatorname{Re}(\lambda z) = \lambda\operatorname{Re}(z)$, $\operatorname{Im}(\lambda z) = \lambda\operatorname{Im}(z)$ pour tout **réel** $\lambda$.
+:::
+
+La formule du produit s’obtient en développant, avec $\mathrm{i}^2 = -1$ :
+$$
+\begin{aligned}
+&(x + \mathrm{i}y)(x' + \mathrm{i}y') \\
+&= xx' + \mathrm{i}xy' + \mathrm{i}x'y + \mathrm{i}^2yy'
+\end{aligned}
+$$
+
+::: attention
+$\operatorname{Re}(zz')$ n’est pas $\operatorname{Re}(z)\operatorname{Re}(z')$ en général : $\operatorname{Re}(\mathrm{i} \times \mathrm{i}) = -1$, alors que $\operatorname{Re}(\mathrm{i}) \times \operatorname{Re}(\mathrm{i}) = 0$.
+:::
+
+::: theoreme Inverse d’un complexe non nul
+Tout complexe non nul $z = x + \mathrm{i}y$ ($x$, $y$ réels) admet un unique inverse, noté $\frac{1}{z}$ :
+$$\frac{1}{x + \mathrm{i}y} = \frac{x - \mathrm{i}y}{x^2 + y^2}$$
+On dit que $\mathbb{C}$ est un **corps** : on peut y additionner, soustraire, multiplier et diviser par un nombre non nul, avec les règles habituelles.
+:::
+
+::: demonstration
+Idée : multiplier $x + \mathrm{i}y$ par $x - \mathrm{i}y$ fait disparaître $\mathrm{i}$, grâce à l’identité $(A + B)(A - B) = A^2 - B^2$ :
+$$(x + \mathrm{i}y)(x - \mathrm{i}y) = x^2 - \mathrm{i}^2y^2 = x^2 + y^2$$
+Comme $z \ne 0$, les réels $x$ et $y$ ne sont pas tous les deux nuls, donc $x^2 + y^2 \gt 0$, et le complexe $w = \frac{x - \mathrm{i}y}{x^2 + y^2}$ vérifie $zw = 1$. Si $w'$ vérifie aussi $zw' = 1$, alors $w' = w'(zw) = (w'z)w = w$ : l’inverse est unique.
+:::
+
+::: exemple
+- Un produit :
+$$
+\begin{aligned}
+&(3 + 2\mathrm{i})(1 - 4\mathrm{i}) \\
+&= 3 - 12\mathrm{i} + 2\mathrm{i} - 8\mathrm{i}^2 \\
+&= 11 - 10\mathrm{i}
+\end{aligned}
+$$
+- $\dfrac{1}{3 + 4\mathrm{i}} = \dfrac{3 - 4\mathrm{i}}{9 + 16} = \dfrac{3}{25} - \dfrac{4}{25}\mathrm{i}$.
+- Puissances de $\mathrm{i}$ : $\mathrm{i}^2 = -1$, $\mathrm{i}^3 = -\mathrm{i}$ et $\mathrm{i}^4 = 1$. Elles se répètent de quatre en quatre : $\mathrm{i}^{4q + r} = \mathrm{i}^r$ pour tous entiers $q$ et $r$.
+:::
+
+::: attention Pas d’ordre dans $\mathbb{C}$
+On ne compare pas deux nombres complexes : écrire $z \le z'$ n’a de sens que si $z$ et $z'$ sont réels. Si l’on pouvait dire $\mathrm{i} \ge 0$ (ou $-\mathrm{i} \ge 0$) avec les règles habituelles des inégalités, on en déduirait $\mathrm{i}^2 \ge 0$, alors que $\mathrm{i}^2 = -1$ est strictement négatif.
+:::
+
+### 2. Calculs algébriques dans $\mathbb{C}$
+
+Les démonstrations de la somme géométrique, de la factorisation de $a^n - b^n$ et de la formule du binôme n’utilisent que les règles de calcul, dont la commutativité $ab = ba$. Elles restent donc valables, mot pour mot, avec des nombres complexes.
+
+::: theoreme Extension des formules de calcul
+Pour tous complexes $a$, $b$, $z$ et tout entier $n \in \mathbb{N}$ :
+- si $z \ne 1$ :
+$$\sum_{k=0}^{n} z^k = \frac{1 - z^{n+1}}{1 - z}$$
+- si $n \ge 1$ :
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k}b^k$$
+- formule du binôme :
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+:::
+
+::: exemple
+- La somme $\displaystyle\sum_{k=0}^{7} \mathrm{i}^k$ vaut $\dfrac{1 - \mathrm{i}^8}{1 - \mathrm{i}} = 0$, car $\mathrm{i}^8 = 1$ : les termes $1$, $\mathrm{i}$, $-1$, $-\mathrm{i}$ se compensent par paquets de quatre.
+- Par la formule du binôme :
+$$
+\begin{aligned}
+(1 + \mathrm{i})^4 &= 1 + 4\mathrm{i} + 6\mathrm{i}^2 + 4\mathrm{i}^3 + \mathrm{i}^4 \\
+&= 1 + 4\mathrm{i} - 6 - 4\mathrm{i} + 1 \\
+&= -4
+\end{aligned}
+$$
+:::
+
+### 3. Le plan complexe
+
+Un nombre complexe $x + \mathrm{i}y$ est déterminé par le couple de réels $(x, y)$ : on peut donc le représenter par un point du plan. C’est cette représentation qui fait des nombres complexes un outil de géométrie.
+
+::: definition Plan complexe, affixe
+Le plan est muni d’un repère orthonormé direct $(O, \vec{u}, \vec{v})$ ; on l’identifie à $\mathbb{C}$ et on l’appelle **plan complexe**.
+- Au complexe $z = x + \mathrm{i}y$ correspond le point $M$ de coordonnées $(x, y)$, appelé **image** de $z$ ; on dit que $z$ est l’**affixe** de $M$, et l’on note $M(z)$.
+- De même, $z$ est l’**affixe** du vecteur $\vec{w} = x\vec{u} + y\vec{v}$.
+- L’axe des abscisses est l’**axe réel** (affixes réelles), l’axe des ordonnées est l’**axe imaginaire** (affixes imaginaires pures).
+:::
+
+[IMAGE_1]
+
+::: propriete Affixes et vecteurs
+Soient $A$ et $B$ deux points d’affixes $a$ et $b$, $\vec{w}$ et $\vec{w}'$ deux vecteurs d’affixes $w$ et $w'$, et $\lambda$ un réel.
+- Le vecteur $\overrightarrow{AB}$ a pour affixe $b - a$.
+- Le vecteur $\vec{w} + \vec{w}'$ a pour affixe $w + w'$, et $\lambda\vec{w}$ a pour affixe $\lambda w$.
+- Le milieu du segment $[AB]$ a pour affixe $\frac{a + b}{2}$.
+:::
+
+Ces règles traduisent celles des coordonnées : les coordonnées d’une somme de vecteurs sont les sommes des coordonnées, et $\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}$. L’addition des complexes est donc l’addition des vecteurs : $z + z'$ est l’affixe de la diagonale du parallélogramme construit sur les vecteurs d’affixes $z$ et $z'$.
+
+[IMAGE_2]
+
+## II. Conjugaison et module
+
+### 1. Le conjugué
+
+Remplacer $\mathrm{i}$ par $-\mathrm{i}$ ne change aucune règle de calcul, puisque $(-\mathrm{i})^2 = -1$ également : c’est l’idée de la conjugaison. Dans le plan, elle échange deux points symétriques par rapport à l’axe réel.
+
+::: definition Conjugué
+Le **conjugué** du complexe $z = x + \mathrm{i}y$ ($x$, $y$ réels) est le complexe
+$$\overline{z} = x - \mathrm{i}y$$
+Son image est le symétrique de $M(z)$ par rapport à l’axe réel.
+:::
+
+[IMAGE_3]
+
+::: propriete Compatibilité avec les opérations
+Pour tous complexes $z$ et $z'$ et tout entier $n \in \mathbb{N}$ :
+- $\overline{\overline{z}} = z$ ;
+- $\overline{z + z'} = \overline{z} + \overline{z'}$ et $\overline{zz'} = \overline{z}\,\overline{z'}$ ;
+- $\overline{z^n} = \overline{z}^{\,n}$ ;
+- si $z' \ne 0$ : $\overline{\left(\dfrac{1}{z'}\right)} = \dfrac{1}{\overline{z'}}$ et $\overline{\left(\dfrac{z}{z'}\right)} = \dfrac{\overline{z}}{\overline{z'}}$.
+:::
+
+::: demonstration
+Idée : un calcul direct pour le produit ; le reste en découle. Avec $z = x + \mathrm{i}y$ et $z' = x' + \mathrm{i}y'$, on a $zz' = (xx' - yy') + \mathrm{i}(xy' + x'y)$, et
+$$
+\begin{aligned}
+\overline{z}\,\overline{z'} &= (x - \mathrm{i}y)(x' - \mathrm{i}y') \\
+&= (xx' - yy') - \mathrm{i}(xy' + x'y)
+\end{aligned}
+$$
+qui est bien $\overline{zz'}$. La somme est immédiate et la puissance s’obtient par récurrence. Enfin, en conjuguant l’égalité $z' \times \frac{1}{z'} = 1$, on obtient $\overline{z'} \times \overline{\left(\frac{1}{z'}\right)} = 1$ : c’est la formule de l’inverse, dont on déduit celle du quotient en écrivant $\frac{z}{z'} = z \times \frac{1}{z'}$.
+:::
+
+::: propriete Parties réelle et imaginaire
+Pour tout complexe $z$ :
+$$\operatorname{Re}(z) = \frac{z + \overline{z}}{2}$$
+$$\operatorname{Im}(z) = \frac{z - \overline{z}}{2\mathrm{i}}$$
+En conséquence :
+- $z$ est réel si et seulement si $\overline{z} = z$ ;
+- $z$ est imaginaire pur si et seulement si $\overline{z} = -z$.
+:::
+
+En effet, pour $z = x + \mathrm{i}y$, on a $z + \overline{z} = 2x$ et $z - \overline{z} = 2\mathrm{i}y$ ; et $z$ est réel si et seulement si $y = 0$, c’est-à-dire $z - \overline{z} = 0$.
+
+::: methode Montrer qu’un complexe est réel ou imaginaire pur
+- Si sa forme algébrique est facile à obtenir, on la calcule.
+- Sinon, on calcule son conjugué avec les règles ci-dessus, et l’on montre que $\overline{Z} = Z$ (réel) ou $\overline{Z} = -Z$ (imaginaire pur).
+:::
+
+::: exemple
+Pour tous complexes $z$ et $z'$, le nombre $Z = z\overline{z'} + \overline{z}z'$ est réel. En effet, $\overline{Z} = \overline{z}\,z' + z\,\overline{z'} = Z$. On a même $Z = 2\operatorname{Re}\left(z\overline{z'}\right)$, puisque $\overline{z}z'$ est le conjugué de $z\overline{z'}$.
+:::
+
+::: methode Forme algébrique d’un quotient
+On multiplie le numérateur et le dénominateur par le **conjugué du dénominateur** : le nouveau dénominateur $w\overline{w} = x^2 + y^2$ est un réel.
+$$
+\begin{aligned}
+\frac{3 + \mathrm{i}}{1 - 2\mathrm{i}} &= \frac{(3 + \mathrm{i})(1 + 2\mathrm{i})}{(1 - 2\mathrm{i})(1 + 2\mathrm{i})} \\
+&= \frac{3 + 6\mathrm{i} + \mathrm{i} - 2}{1 + 4} \\
+&= \frac{1}{5} + \frac{7}{5}\mathrm{i}
+\end{aligned}
+$$
+:::
+
+### 2. Le module
+
+Dans le plan complexe, la distance de l’origine au point $M$ d’affixe $x + \mathrm{i}y$ vaut $\sqrt{x^2 + y^2}$, d’après le théorème de Pythagore. Ce nombre prolonge la valeur absolue des réels.
+
+::: definition Module
+Le **module** du complexe $z = x + \mathrm{i}y$ ($x$, $y$ réels) est le réel positif
+$$|z| = \sqrt{x^2 + y^2}$$
+C’est la distance $OM$, où $M$ est l’image de $z$, et c’est aussi la norme de tout vecteur d’affixe $z$. Pour $z$ réel ($y = 0$), $|z| = \sqrt{x^2}$ est la valeur absolue de $x$ : la notation est cohérente.
+:::
+
+[IMAGE_4]
+
+::: theoreme Propriétés du module
+Pour tous complexes $z$ et $z'$ et tout entier $n \in \mathbb{N}$ :
+- $|z|^2 = z\overline{z}$ ;
+- $|z| = 0 \iff z = 0$, et $|\overline{z}| = |-z| = |z|$ ;
+- $|\operatorname{Re}(z)| \le |z|$ et $|\operatorname{Im}(z)| \le |z|$ ;
+- $|zz'| = |z|\,|z'|$ et $|z^n| = |z|^n$ ;
+- si $z' \ne 0$ : $\left|\dfrac{1}{z'}\right| = \dfrac{1}{|z'|}$ et $\left|\dfrac{z}{z'}\right| = \dfrac{|z|}{|z'|}$.
+:::
+
+::: demonstration
+Idée : la relation $|z|^2 = z\overline{z}$ ramène les modules aux conjugués, qui se comportent bien avec les produits.
+- $z\overline{z} = (x + \mathrm{i}y)(x - \mathrm{i}y)$, c’est-à-dire $z\overline{z} = x^2 + y^2 = |z|^2$.
+- $|z| = 0$ équivaut à $x^2 + y^2 = 0$, c’est-à-dire à $x = y = 0$. Les parties réelle et imaginaire de $\overline{z}$ et de $-z$ sont égales ou opposées à celles de $z$ : leurs carrés sont les mêmes.
+- $|x| = \sqrt{x^2} \le \sqrt{x^2 + y^2}$, et de même pour $y$.
+- $|zz'|^2 = zz'\,\overline{zz'} = z\overline{z} \times z'\overline{z'} = |z|^2|z'|^2$ ; ce sont des réels positifs, on prend les racines carrées. La formule pour $z^n$ s’en déduit par récurrence.
+- En appliquant le point précédent à $z' \times \frac{1}{z'} = 1$, on obtient $|z'| \times \left|\frac{1}{z'}\right| = 1$.
+:::
+
+::: exemple Calculer un module sans rien développer
+Comme $|1 + 2\mathrm{i}| = |2 - \mathrm{i}| = \sqrt{5}$ :
+$$\left|\frac{(1 + 2\mathrm{i})^3}{(2 - \mathrm{i})^2}\right| = \frac{\sqrt{5}^{\,3}}{\sqrt{5}^{\,2}} = \sqrt{5}$$
+:::
+
+::: attention
+- Le module d’une **somme** n’est pas la somme des modules : $|1 + \mathrm{i}| = \sqrt{2}$, alors que $|1| + |\mathrm{i}| = 2$.
+- $|z|^2$ et $z^2$ sont différents en général : pour $z = \mathrm{i}$, $|z|^2 = 1$ et $z^2 = -1$. La relation juste est $|z|^2 = z\overline{z}$.
+:::
+
+### 3. L’inégalité triangulaire
+
+Dans un triangle, la longueur d’un côté ne dépasse pas la somme des longueurs des deux autres. Traduite avec les nombres complexes, cette évidence géométrique devient l’outil principal pour **majorer** un module.
+
+[IMAGE_5]
+
+::: theoreme Inégalité triangulaire
+Pour tous complexes $z$ et $z'$ :
+$$|z + z'| \le |z| + |z'|$$
+avec égalité si et seulement si $z' = 0$ ou s’il existe un réel $\lambda \ge 0$ tel que $z = \lambda z'$ : les vecteurs d’affixes $z$ et $z'$ sont alors colinéaires et de même sens. On en déduit, pour tous complexes $z$ et $z'$ :
+$$\big||z| - |z'|\big| \le |z - z'|$$
+:::
+
+::: demonstration
+Idée : comparer les carrés, qui se calculent avec $|w|^2 = w\overline{w}$.
+$$
+\begin{aligned}
+|z + z'|^2 &= (z + z')\left(\overline{z} + \overline{z'}\right) \\
+&= |z|^2 + z\overline{z'} + \overline{z}z' + |z'|^2 \\
+&= |z|^2 + 2\operatorname{Re}\left(z\overline{z'}\right) + |z'|^2
+\end{aligned}
+$$
+(exemple précédent). Or $\operatorname{Re}(w) \le |w|$ pour tout complexe $w$, et $\left|z\overline{z'}\right| = |z|\,|z'|$, donc
+$$|z + z'|^2 \le \left(|z| + |z'|\right)^2$$
+Les deux nombres $|z + z'|$ et $|z| + |z'|$ sont positifs : on peut prendre les racines carrées.
+
+**Cas d’égalité.** Il y a égalité si et seulement si $\operatorname{Re}(w) = |w|$, avec $w = z\overline{z'}$. En écrivant $w = \alpha + \mathrm{i}\beta$, cela s’écrit $\alpha = \sqrt{\alpha^2 + \beta^2}$, ce qui équivaut à $\beta = 0$ et $\alpha \ge 0$ : $w$ est un réel positif. Si $z' \ne 0$, comme $z'\overline{z'} = |z'|^2$, on a alors $z = \lambda z'$ avec $\lambda = \frac{w}{|z'|^2} \ge 0$. Réciproquement, si $z = \lambda z'$ avec $\lambda \ge 0$, alors $|z + z'| = (\lambda + 1)|z'| = |z| + |z'|$.
+
+**Seconde inégalité.** On écrit $z = (z - z') + z'$, d’où $|z| \le |z - z'| + |z'|$, soit $|z| - |z'| \le |z - z'|$ ; en échangeant les rôles de $z$ et $z'$, on obtient aussi $|z'| - |z| \le |z - z'|$.
+:::
+
+::: remarque
+Par récurrence, $\left|\sum_{k=1}^{n} z_k\right| \le \sum_{k=1}^{n} |z_k|$ : un chemin formé de plusieurs vecteurs mis bout à bout est plus long que le segment qui joint ses extrémités.
+:::
+
+### 4. Distances, cercles et disques
+
+::: propriete Interprétation de $|z - z'|$
+Si $A$ et $B$ ont pour affixes $a$ et $b$, alors $AB = |b - a|$, puisque $b - a$ est l’affixe de $\overrightarrow{AB}$. Par conséquent, pour tout complexe $a$ et tout réel $r \gt 0$ :
+- l’ensemble des $z$ tels que $|z - a| = r$ est le **cercle** de centre $A(a)$ et de rayon $r$ ;
+- l’ensemble des $z$ tels que $|z - a| \le r$ est le **disque fermé** de centre $A$ et de rayon $r$ ; avec $|z - a| \lt r$, on obtient le **disque ouvert** ;
+- pour $a \ne b$, l’ensemble des $z$ tels que $|z - a| = |z - b|$ est la **médiatrice** du segment $[AB]$.
+:::
+
+::: methode Reconnaître un cercle ou un disque
+On met la condition sous la forme $|z - a| = r$ ou $|z - a| \le r$ : le coefficient de $z$ doit être $1$, et l’on doit **retrancher** l’affixe du centre. Si $z$ est multiplié par un complexe $\lambda \ne 0$, on le met en facteur : $|\lambda z - c| = |\lambda|\left|z - \frac{c}{\lambda}\right|$.
+:::
+
+::: exemple
+Soit $E$ l’ensemble des complexes $z$ tels que $|\mathrm{i}z + 2 + \mathrm{i}| \le 3$. On met $\mathrm{i}$ en facteur : comme $\frac{2 + \mathrm{i}}{\mathrm{i}} = (2 + \mathrm{i})(-\mathrm{i}) = 1 - 2\mathrm{i}$,
+$$\mathrm{i}z + 2 + \mathrm{i} = \mathrm{i}\,(z + 1 - 2\mathrm{i})$$
+Comme $|\mathrm{i}| = 1$, la condition s’écrit $|z - (-1 + 2\mathrm{i})| \le 3$ : $E$ est le disque fermé de centre $\Omega(-1 + 2\mathrm{i})$ et de rayon $3$.
+:::
+
+[IMAGE_6]
+
+::: attention
+$|z + 1 - 2\mathrm{i}|$ est la distance de $z$ au point d’affixe $-1 + 2\mathrm{i}$, et non $1 - 2\mathrm{i}$ : on écrit toujours $|z - a|$ avant de lire le centre.
+:::
+
+## III. Nombres complexes de module 1 et trigonométrie
+
+### 1. Le cercle $\mathbb{U}$ et l’exponentielle $\mathrm{e}^{\mathrm{i}t}$
+
+Les complexes de module $1$ sont les affixes des points situés à la distance $1$ de $O$ : ce sont exactement les points du cercle trigonométrique. On sait que ces points ont pour coordonnées $(\cos t, \sin t)$, avec $t$ réel : d’où la notation suivante, au cœur de tout le chapitre.
+
+::: definition L’ensemble $\mathbb{U}$ et l’exponentielle $\mathrm{e}^{\mathrm{i}t}$
+On note $\mathbb{U}$ l’ensemble des nombres complexes de module $1$ ; son image dans le plan complexe est le cercle trigonométrique. Pour tout réel $t$, on pose
+$$\mathrm{e}^{\mathrm{i}t} = \cos t + \mathrm{i}\sin t$$
+Un complexe $z$ appartient à $\mathbb{U}$ si et seulement s’il existe un réel $t$ tel que $z = \mathrm{e}^{\mathrm{i}t}$.
+:::
+
+En effet, $|\mathrm{e}^{\mathrm{i}t}|^2 = \cos^2 t + \sin^2 t = 1$. Réciproquement, si $z = x + \mathrm{i}y$ est de module $1$, le point $(x, y)$ est sur le cercle trigonométrique, donc il existe un réel $t$ tel que $x = \cos t$ et $y = \sin t$ (chapitre précédent).
+
+[IMAGE_7]
+
+::: exemple Valeurs remarquables
+$\mathrm{e}^{\mathrm{i}0} = 1$, $\mathrm{e}^{\mathrm{i}\pi/2} = \mathrm{i}$, $\mathrm{e}^{\mathrm{i}\pi} = -1$, $\mathrm{e}^{-\mathrm{i}\pi/2} = -\mathrm{i}$ et $\mathrm{e}^{\mathrm{i}\pi/3} = \frac{1}{2} + \mathrm{i}\frac{\sqrt{3}}{2}$. La relation $\mathrm{e}^{\mathrm{i}\pi} + 1 = 0$, due à Euler, relie cinq nombres fondamentaux.
+:::
+
+::: theoreme Exponentielle d’une somme
+Pour tous réels $a$ et $b$ :
+$$\mathrm{e}^{\mathrm{i}(a + b)} = \mathrm{e}^{\mathrm{i}a}\,\mathrm{e}^{\mathrm{i}b}$$
+En conséquence, pour tous réels $t$ et $t'$ :
+- $\overline{\mathrm{e}^{\mathrm{i}t}} = \mathrm{e}^{-\mathrm{i}t} = \dfrac{1}{\mathrm{e}^{\mathrm{i}t}}$ ;
+- $\mathrm{e}^{\mathrm{i}t} = \mathrm{e}^{\mathrm{i}t'} \iff t \equiv t'\ [2\pi]$ ;
+- le produit de deux éléments de $\mathbb{U}$ et l’inverse d’un élément de $\mathbb{U}$ appartiennent à $\mathbb{U}$.
+:::
+
+::: demonstration
+Idée : développer le produit et reconnaître les formules d’addition du chapitre précédent.
+$$
+\begin{aligned}
+&\mathrm{e}^{\mathrm{i}a}\,\mathrm{e}^{\mathrm{i}b} \\
+&= (\cos a + \mathrm{i}\sin a)(\cos b + \mathrm{i}\sin b) \\
+&= (\cos a\cos b - \sin a\sin b) \\
+&\quad + \mathrm{i}(\sin a\cos b + \cos a\sin b) \\
+&= \cos(a + b) + \mathrm{i}\sin(a + b)
+\end{aligned}
+$$
+- Comme $\cos$ est paire et $\sin$ impaire, $\mathrm{e}^{-\mathrm{i}t} = \cos t - \mathrm{i}\sin t = \overline{\mathrm{e}^{\mathrm{i}t}}$ ; et $\mathrm{e}^{\mathrm{i}t}\,\mathrm{e}^{-\mathrm{i}t} = \mathrm{e}^{\mathrm{i}0} = 1$.
+- $\mathrm{e}^{\mathrm{i}t} = \mathrm{e}^{\mathrm{i}t'}$ signifie que les points $M(t)$ et $M(t')$ du cercle trigonométrique coïncident, ce qui équivaut à $t \equiv t'\ [2\pi]$ (chapitre précédent).
+- Si $|z| = |z'| = 1$, alors $|zz'| = 1$ et $\left|\frac{1}{z}\right| = 1$.
+:::
+
+::: remarque Les formules d’addition, retrouvées
+Inversement, la seule relation $\mathrm{e}^{\mathrm{i}(a + b)} = \mathrm{e}^{\mathrm{i}a}\mathrm{e}^{\mathrm{i}b}$ contient les formules d’addition : en développant le second membre et en identifiant les parties réelles et imaginaires, on retrouve $\cos(a + b)$ et $\sin(a + b)$. Retenir cette relation suffit.
+:::
+
+::: propriete Interprétation géométrique
+Multiplier par $\mathrm{e}^{\mathrm{i}\theta}$ fait **tourner** d’un angle $\theta$ autour de $O$ : le point d’affixe $\mathrm{e}^{\mathrm{i}t}$ vient en $\mathrm{e}^{\mathrm{i}(t + \theta)}$. Quand on multiplie deux éléments de $\mathbb{U}$, les angles s’ajoutent.
+:::
+
+[IMAGE_8]
+
+### 2. Formules d’Euler et de Moivre
+
+::: theoreme Formules d’Euler
+Pour tout réel $t$ :
+$$\cos t = \frac{\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}}{2}$$
+$$\sin t = \frac{\mathrm{e}^{\mathrm{i}t} - \mathrm{e}^{-\mathrm{i}t}}{2\mathrm{i}}$$
+:::
+
+::: demonstration
+Ce sont les formules $\operatorname{Re}(z) = \frac{z + \overline{z}}{2}$ et $\operatorname{Im}(z) = \frac{z - \overline{z}}{2\mathrm{i}}$, appliquées à $z = \mathrm{e}^{\mathrm{i}t}$, dont le conjugué est $\mathrm{e}^{-\mathrm{i}t}$.
+:::
+
+::: theoreme Formule de Moivre
+Pour tout réel $t$ et tout entier relatif $n$ :
+$$\left(\mathrm{e}^{\mathrm{i}t}\right)^n = \mathrm{e}^{\mathrm{i}nt}$$
+c’est-à-dire
+$$(\cos t + \mathrm{i}\sin t)^n = \cos(nt) + \mathrm{i}\sin(nt)$$
+:::
+
+::: demonstration
+Idée : une récurrence avec l’exponentielle d’une somme, puis un passage à l’inverse pour les exposants négatifs. Pour $n = 0$, les deux membres valent $1$. Si $\left(\mathrm{e}^{\mathrm{i}t}\right)^n = \mathrm{e}^{\mathrm{i}nt}$ pour un entier $n \ge 0$, alors $\left(\mathrm{e}^{\mathrm{i}t}\right)^{n+1} = \mathrm{e}^{\mathrm{i}nt}\,\mathrm{e}^{\mathrm{i}t} = \mathrm{e}^{\mathrm{i}(n+1)t}$. Pour $n = -m$ avec $m \in \mathbb{N}$ : $\left(\mathrm{e}^{\mathrm{i}t}\right)^{-m} = \frac{1}{\mathrm{e}^{\mathrm{i}mt}} = \mathrm{e}^{-\mathrm{i}mt}$.
+:::
+
+::: attention
+- $(\cos t + \mathrm{i}\sin t)^n$ n’est **pas** $\cos^n t + \mathrm{i}\sin^n t$.
+- La formule s’applique à $\cos t + \mathrm{i}\sin t$. Pour $\cos t - \mathrm{i}\sin t = \mathrm{e}^{-\mathrm{i}t}$, on obtient $\cos(nt) - \mathrm{i}\sin(nt)$.
+:::
+
+### 3. La technique de l’angle moitié
+
+Les complexes $1$ et $\mathrm{e}^{\mathrm{i}t}$ ont le même module. Le parallélogramme construit sur eux est donc un **losange**, et sa diagonale, d’affixe $1 + \mathrm{e}^{\mathrm{i}t}$, est la bissectrice de l’angle formé par les deux côtés : elle fait l’angle $\frac{t}{2}$ avec l’axe réel. L’**angle moitié** $\frac{t}{2}$ est la clé des factorisations qui suivent.
+
+[IMAGE_9]
+
+::: propriete Factorisations par l’angle moitié
+Pour tous réels $t$, $p$ et $q$ :
+$$1 + \mathrm{e}^{\mathrm{i}t} = 2\cos\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$$
+$$1 - \mathrm{e}^{\mathrm{i}t} = -2\mathrm{i}\sin\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$$
+$$\mathrm{e}^{\mathrm{i}p} + \mathrm{e}^{\mathrm{i}q} = 2\cos\frac{p - q}{2}\,\mathrm{e}^{\mathrm{i}(p + q)/2}$$
+$$\mathrm{e}^{\mathrm{i}p} - \mathrm{e}^{\mathrm{i}q} = 2\mathrm{i}\sin\frac{p - q}{2}\,\mathrm{e}^{\mathrm{i}(p + q)/2}$$
+:::
+
+::: demonstration
+Idée : mettre en facteur l’exponentielle de l’**angle moyen** ; il reste deux exponentielles conjuguées, que les formules d’Euler regroupent. Posons $m = \frac{p + q}{2}$ et $d = \frac{p - q}{2}$, de sorte que $p = m + d$ et $q = m - d$ :
+$$
+\begin{aligned}
+\mathrm{e}^{\mathrm{i}p} + \mathrm{e}^{\mathrm{i}q} &= \mathrm{e}^{\mathrm{i}m}\left(\mathrm{e}^{\mathrm{i}d} + \mathrm{e}^{-\mathrm{i}d}\right) \\
+&= 2\cos d\;\mathrm{e}^{\mathrm{i}m}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\mathrm{e}^{\mathrm{i}p} - \mathrm{e}^{\mathrm{i}q} &= \mathrm{e}^{\mathrm{i}m}\left(\mathrm{e}^{\mathrm{i}d} - \mathrm{e}^{-\mathrm{i}d}\right) \\
+&= 2\mathrm{i}\sin d\;\mathrm{e}^{\mathrm{i}m}
+\end{aligned}
+$$
+Avec $p = t$ et $q = 0$, la première donne $1 + \mathrm{e}^{\mathrm{i}t}$ ; la seconde donne $\mathrm{e}^{\mathrm{i}t} - 1$, qui est l’opposé de $1 - \mathrm{e}^{\mathrm{i}t}$.
+:::
+
+::: remarque
+Le module se lit aussitôt, puisque $\left|\mathrm{e}^{\mathrm{i}t/2}\right| = 1$ : $\left|1 + \mathrm{e}^{\mathrm{i}t}\right| = 2\left|\cos\frac{t}{2}\right|$ et $\left|1 - \mathrm{e}^{\mathrm{i}t}\right| = 2\left|\sin\frac{t}{2}\right|$. Les valeurs absolues sont indispensables : $\cos\frac{t}{2}$ et $\sin\frac{t}{2}$ peuvent être négatifs.
+:::
+
+### 4. Retrouver $\cos p \pm \cos q$ et $\sin p \pm \sin q$
+
+::: propriete Transformer une somme en produit
+Pour tous réels $p$ et $q$ :
+$$\cos p + \cos q = 2\cos\frac{p + q}{2}\cos\frac{p - q}{2}$$
+$$\cos p - \cos q = -2\sin\frac{p + q}{2}\sin\frac{p - q}{2}$$
+$$\sin p + \sin q = 2\sin\frac{p + q}{2}\cos\frac{p - q}{2}$$
+$$\sin p - \sin q = 2\cos\frac{p + q}{2}\sin\frac{p - q}{2}$$
+:::
+
+::: demonstration Idée : prendre les parties réelle et imaginaire
+Avec $m = \frac{p + q}{2}$ et $d = \frac{p - q}{2}$, on développe les deux dernières factorisations par l’angle moitié.
+- $\mathrm{e}^{\mathrm{i}p} + \mathrm{e}^{\mathrm{i}q} = 2\cos d\,(\cos m + \mathrm{i}\sin m)$ : la partie réelle donne $\cos p + \cos q = 2\cos d\cos m$, la partie imaginaire $\sin p + \sin q = 2\cos d\sin m$.
+- De même, en développant :
+$$
+\begin{aligned}
+&\mathrm{e}^{\mathrm{i}p} - \mathrm{e}^{\mathrm{i}q} \\
+&= 2\mathrm{i}\sin d\,(\cos m + \mathrm{i}\sin m) \\
+&= 2\sin d\,(-\sin m + \mathrm{i}\cos m)
+\end{aligned}
+$$
+On obtient $\cos p - \cos q = -2\sin d\sin m$ et $\sin p - \sin q = 2\sin d\cos m$.
+:::
+
+::: conseil Retrouver plutôt qu’apprendre
+Ces quatre formules se retrouvent en quelques secondes par l’angle moitié : c’est ce que demande le programme. Elles servent à **factoriser** une somme de deux cosinus ou de deux sinus, par exemple pour résoudre une équation ou étudier un signe.
+:::
+
+::: exemple
+Avec $p = 5x$ et $q = x$ :
+$$\sin(5x) - \sin x = 2\cos(3x)\sin(2x)$$
+Cette expression s’annule si et seulement si $\cos(3x) = 0$ ou $\sin(2x) = 0$.
+:::
+
+### 5. Linéariser
+
+Une expression comme $\cos^3 t$ est malcommode à intégrer ; une **combinaison linéaire** de termes $\cos(kt)$ et $\sin(kt)$ l’est beaucoup moins. **Linéariser**, c’est passer de la première forme à la seconde. Le chapitre précédent l’a fait pour $\cos^2$ et $\sin^2$ ; les formules d’Euler le font pour toutes les puissances.
+
+::: methode Linéariser $\cos^p t\,\sin^q t$
+1. Remplacer $\cos t$ et $\sin t$ par leurs expressions d’Euler.
+2. Développer avec la formule du binôme, en utilisant $\mathrm{e}^{\mathrm{i}at}\,\mathrm{e}^{\mathrm{i}bt} = \mathrm{e}^{\mathrm{i}(a + b)t}$.
+3. Regrouper les exponentielles conjuguées $\mathrm{e}^{\mathrm{i}kt}$ et $\mathrm{e}^{-\mathrm{i}kt}$ : leur somme vaut $2\cos(kt)$, leur différence $2\mathrm{i}\sin(kt)$.
+:::
+
+::: exemple Linéariser $\cos^3 t$
+Par la formule du binôme, avec $\mathrm{e}^{\mathrm{i}t}\,\mathrm{e}^{-\mathrm{i}t} = 1$ :
+$$
+\begin{aligned}
+\cos^3 t &= \frac{\left(\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}\right)^3}{8} \\
+&= \frac{1}{8}\left(\mathrm{e}^{3\mathrm{i}t} + \mathrm{e}^{-3\mathrm{i}t}\right) \\
+&\quad + \frac{3}{8}\left(\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}\right) \\
+&= \frac{\cos(3t) + 3\cos t}{4}
+\end{aligned}
+$$
+On en déduit aussitôt une primitive de $\cos^3$ sur $\mathbb{R}$ : $t \mapsto \frac{1}{12}\sin(3t) + \frac{3}{4}\sin t$.
+:::
+
+::: remarque
+Pour une puissance de $\sin t$, le dénominateur $(2\mathrm{i})^q$ fait apparaître des puissances de $\mathrm{i}$, que l’on simplifie avec $\mathrm{i}^2 = -1$. Plus généralement, $\cos^p t\,\sin^q t$ se linéarise en sinus si $q$ est impair, et en cosinus si $q$ est pair : c’est une question de parité de la fonction.
+:::
+
+### 6. Exprimer $\cos(nt)$ et $\sin(nt)$ en fonction de $\cos t$ et $\sin t$
+
+C’est le chemin inverse de la linéarisation : on part de $\cos(nt)$ et l’on cherche une expression polynomiale en $\cos t$ et $\sin t$.
+
+::: methode Avec la formule de Moivre
+1. Écrire $\cos(nt) + \mathrm{i}\sin(nt)$ sous la forme $(\cos t + \mathrm{i}\sin t)^n$.
+2. Développer le second membre avec la formule du binôme.
+3. Identifier les parties réelles et les parties imaginaires, sans oublier que $\cos t$ et $\sin t$ sont des **réels**.
+:::
+
+::: exemple Exprimer $\cos(4t)$ et $\sin(4t)$
+Notons $c = \cos t$ et $s = \sin t$. Avec $\mathrm{i}^2 = -1$, $\mathrm{i}^3 = -\mathrm{i}$ et $\mathrm{i}^4 = 1$ :
+$$
+\begin{aligned}
+(c + \mathrm{i}s)^4 &= c^4 + 4\mathrm{i}c^3s - 6c^2s^2 \\
+&\quad - 4\mathrm{i}cs^3 + s^4
+\end{aligned}
+$$
+On identifie les parties réelles et imaginaires :
+$$\cos(4t) = c^4 - 6c^2s^2 + s^4$$
+$$\sin(4t) = 4c^3s - 4cs^3$$
+En remplaçant $s^2$ par $1 - c^2$, on obtient un polynôme en $\cos t$ :
+$$\cos(4t) = 8\cos^4 t - 8\cos^2 t + 1$$
+:::
+
+::: remarque
+Le même calcul montre, pour tout entier $n$, que $\cos(nt)$ s’écrit comme un polynôme en $\cos t$ : seuls les termes du binôme qui contiennent une puissance **paire** de $\mathrm{i}s$ sont réels, et $s^{2p} = \left(1 - c^2\right)^p$.
+:::
+
+### 7. Sommes trigonométriques
+
+Pour calculer $\sum \cos(kt)$, on reconnaît la partie réelle d’une somme **géométrique** de raison $\mathrm{e}^{\mathrm{i}t}$ : on la calcule, puis l’angle moitié simplifie le quotient obtenu. Géométriquement, on met bout à bout des vecteurs de longueur $1$ qui tournent chaque fois de l’angle $t$ : la somme est le vecteur qui joint le départ à l’arrivée.
+
+[IMAGE_10]
+
+::: theoreme Sommes de cosinus et de sinus
+Soient $n \in \mathbb{N}$ et $t$ un réel tel que $t \not\equiv 0\ [2\pi]$. Alors
+$$\sum_{k=0}^{n} \mathrm{e}^{\mathrm{i}kt} = \frac{\sin\frac{(n + 1)t}{2}}{\sin\frac{t}{2}}\,\mathrm{e}^{\mathrm{i}nt/2}$$
+et, en prenant les parties réelle et imaginaire :
+$$\sum_{k=0}^{n} \cos(kt) = \frac{\sin\frac{(n + 1)t}{2}\cos\frac{nt}{2}}{\sin\frac{t}{2}}$$
+$$\sum_{k=0}^{n} \sin(kt) = \frac{\sin\frac{(n + 1)t}{2}\sin\frac{nt}{2}}{\sin\frac{t}{2}}$$
+Si $t \equiv 0\ [2\pi]$, ces deux sommes valent $n + 1$ et $0$.
+:::
+
+::: demonstration
+Idée : une somme géométrique, puis l’angle moitié au numérateur et au dénominateur. Comme $t \not\equiv 0\ [2\pi]$, la raison $\mathrm{e}^{\mathrm{i}t}$ est différente de $1$, et $\left(\mathrm{e}^{\mathrm{i}t}\right)^k = \mathrm{e}^{\mathrm{i}kt}$ par la formule de Moivre :
+$$
+\begin{aligned}
+\sum_{k=0}^{n} \mathrm{e}^{\mathrm{i}kt} &= \frac{1 - \mathrm{e}^{\mathrm{i}(n+1)t}}{1 - \mathrm{e}^{\mathrm{i}t}} \\
+&= \frac{-2\mathrm{i}\sin\frac{(n+1)t}{2}\,\mathrm{e}^{\mathrm{i}(n+1)t/2}}{-2\mathrm{i}\sin\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}}
+\end{aligned}
+$$
+Le dénominateur n’est pas nul, car $\frac{t}{2} \not\equiv 0\ [\pi]$. On simplifie par $-2\mathrm{i}$, et l’on utilise $\frac{\mathrm{e}^{\mathrm{i}(n+1)t/2}}{\mathrm{e}^{\mathrm{i}t/2}} = \mathrm{e}^{\mathrm{i}nt/2}$. Enfin, $\cos(kt) = \operatorname{Re}\left(\mathrm{e}^{\mathrm{i}kt}\right)$ et la partie réelle d’une somme est la somme des parties réelles ; de même pour les sinus. Si $t \equiv 0\ [2\pi]$, chaque $\cos(kt)$ vaut $1$ et chaque $\sin(kt)$ vaut $0$.
+:::
+
+::: attention
+Le résultat n’est pas à apprendre par cœur : c’est la **méthode** qu’il faut savoir refaire (somme géométrique, angle moitié, parties réelle et imaginaire). Penser au cas $t \equiv 0\ [2\pi]$, où la raison vaut $1$ et la formule de la somme géométrique ne s’applique pas.
+:::
+
+## IV. Forme trigonométrique
+
+### 1. Module et arguments
+
+Un point du plan se repère par ses coordonnées $(x, y)$, mais aussi par sa distance $r$ à l’origine et par l’angle $\theta$ que fait $\overrightarrow{OM}$ avec l’axe réel. Ces « coordonnées polaires » donnent une écriture des complexes parfaitement adaptée aux produits.
+
+::: theoreme Forme trigonométrique
+Tout complexe **non nul** $z$ s’écrit
+$$z = r\,\mathrm{e}^{\mathrm{i}\theta}$$
+avec $r \gt 0$ et $\theta$ réel. Dans une telle écriture, $r = |z|$ ; et deux écritures $r\,\mathrm{e}^{\mathrm{i}\theta}$ et $r'\,\mathrm{e}^{\mathrm{i}\theta'}$, avec $r \gt 0$ et $r' \gt 0$, sont égales si et seulement si $r = r'$ et $\theta \equiv \theta'\ [2\pi]$.
+:::
+
+::: demonstration
+Idée : diviser $z$ par son module pour se ramener au cercle $\mathbb{U}$. Le complexe $\frac{z}{|z|}$ est de module $1$, donc il s’écrit $\mathrm{e}^{\mathrm{i}\theta}$ : d’où $z = |z|\,\mathrm{e}^{\mathrm{i}\theta}$. Si $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$, alors $|z| = r\,|\mathrm{e}^{\mathrm{i}\theta}| = r$. Enfin, si $r\,\mathrm{e}^{\mathrm{i}\theta} = r'\,\mathrm{e}^{\mathrm{i}\theta'}$, les modules donnent $r = r'$, puis $\mathrm{e}^{\mathrm{i}\theta} = \mathrm{e}^{\mathrm{i}\theta'}$, c’est-à-dire $\theta \equiv \theta'\ [2\pi]$.
+:::
+
+::: definition Arguments
+Si $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$, on dit que $\theta$ est **un argument** de $z$, et l’on note $\arg z \equiv \theta\ [2\pi]$ : les arguments de $z$ sont les réels $\theta + 2k\pi$, avec $k \in \mathbb{Z}$. Celui qui appartient à $\left]-\pi\,;\pi\right]$ est l’**argument principal** de $z$. Géométriquement, $\theta$ est une mesure de l’angle orienté $\left(\vec{u}, \overrightarrow{OM}\right)$. Le complexe $0$ n’a pas d’argument.
+:::
+
+[IMAGE_11]
+
+::: methode Passer d’une forme à l’autre
+- De la forme trigonométrique à la forme algébrique : $r\,\mathrm{e}^{\mathrm{i}\theta} = r\cos\theta + \mathrm{i}\,r\sin\theta$.
+- De la forme algébrique $z = x + \mathrm{i}y \ne 0$ à la forme trigonométrique : on calcule $r = |z|$, on met $r$ en facteur, puis on cherche un réel $\theta$ tel que $\cos\theta = \frac{x}{r}$ et $\sin\theta = \frac{y}{r}$, en reconnaissant des valeurs usuelles.
+:::
+
+::: exemple
+Pour $z = -\sqrt{3} + \mathrm{i}$ : $r = \sqrt{3 + 1} = 2$ et $z = 2\left(-\frac{\sqrt{3}}{2} + \frac{1}{2}\mathrm{i}\right)$. Le réel $\theta = \frac{5\pi}{6}$ vérifie $\cos\theta = -\frac{\sqrt{3}}{2}$ et $\sin\theta = \frac{1}{2}$, donc
+$$-\sqrt{3} + \mathrm{i} = 2\,\mathrm{e}^{5\mathrm{i}\pi/6}$$
+:::
+
+::: attention
+Dans l’écriture $r\,\mathrm{e}^{\mathrm{i}\theta}$, il faut $r \gt 0$ : $-2\,\mathrm{e}^{\mathrm{i}\pi/3}$ n’est pas une forme trigonométrique. Comme $-1 = \mathrm{e}^{\mathrm{i}\pi}$, on écrit $-2\,\mathrm{e}^{\mathrm{i}\pi/3} = 2\,\mathrm{e}^{4\mathrm{i}\pi/3}$ : son module est $2$ et son argument principal $-\frac{2\pi}{3}$.
+:::
+
+### 2. Arguments d’un produit, d’un quotient
+
+::: theoreme Arguments d’un produit, d’un quotient
+Pour tous complexes non nuls $z$ et $z'$ et tout entier $n \in \mathbb{Z}$ :
+- $\arg(zz') \equiv \arg z + \arg z'\ [2\pi]$ ;
+- $\arg\left(\dfrac{1}{z}\right) \equiv -\arg z\ [2\pi]$ et $\arg\left(\dfrac{z}{z'}\right) \equiv \arg z - \arg z'\ [2\pi]$ ;
+- $\arg\left(\overline{z}\right) \equiv -\arg z\ [2\pi]$ et $\arg\left(z^n\right) \equiv n\arg z\ [2\pi]$.
+
+Multiplier deux complexes, c’est **multiplier les modules** et **ajouter les arguments**.
+:::
+
+::: demonstration
+Idée : tout se lit sur l’exponentielle d’une somme. Si $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ et $z' = r'\,\mathrm{e}^{\mathrm{i}\theta'}$, alors $zz' = rr'\,\mathrm{e}^{\mathrm{i}(\theta + \theta')}$, avec $rr' \gt 0$ : c’est une forme trigonométrique de $zz'$. De même, $\frac{1}{z} = \frac{1}{r}\,\mathrm{e}^{-\mathrm{i}\theta}$, $\overline{z} = r\,\mathrm{e}^{-\mathrm{i}\theta}$ et, par la formule de Moivre, $z^n = r^n\,\mathrm{e}^{\mathrm{i}n\theta}$.
+:::
+
+::: propriete Lire la nature d’un complexe sur ses arguments
+Pour tout complexe $z$ non nul :
+- $z$ est un réel strictement positif si et seulement si $\arg z \equiv 0\ [2\pi]$ ;
+- $z$ est réel si et seulement si $\arg z \equiv 0\ [\pi]$ ;
+- $z$ est imaginaire pur si et seulement si $\arg z \equiv \frac{\pi}{2}\ [\pi]$.
+:::
+
+::: exemple Calculer une puissance
+Calculons $(-1 + \mathrm{i})^6$. On a $-1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{3\mathrm{i}\pi/4}$, donc
+$$
+\begin{aligned}
+(-1 + \mathrm{i})^6 &= \sqrt{2}^{\,6}\,\mathrm{e}^{18\mathrm{i}\pi/4} = 8\,\mathrm{e}^{9\mathrm{i}\pi/2} \\
+&= 8\,\mathrm{e}^{\mathrm{i}\pi/2} = 8\mathrm{i}
+\end{aligned}
+$$
+car $\frac{9\pi}{2} = 4\pi + \frac{\pi}{2}$. Vérification par la forme algébrique : $(-1 + \mathrm{i})^2 = -2\mathrm{i}$, puis $(-2\mathrm{i})^3 = -8\mathrm{i}^3 = 8\mathrm{i}$.
+:::
+
+::: methode Module et argument d’une somme
+Il n’y a pas de formule pour l’argument d’une somme. Pour une somme de deux exponentielles, on utilise l’**angle moitié**, puis on discute le **signe** du facteur réel. Par exemple, pour $t \in \left]-\pi\,;\pi\right[$, on a $\frac{t}{2} \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, donc $\cos\frac{t}{2} \gt 0$, et l’écriture $1 + \mathrm{e}^{\mathrm{i}t} = 2\cos\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$ est une forme trigonométrique : le module vaut $2\cos\frac{t}{2}$ et $\frac{t}{2}$ est un argument.
+:::
+
+### 3. Transformer $a\cos t + b\sin t$
+
+En physique, la superposition de deux oscillations de même pulsation, $a\cos t$ et $b\sin t$, est encore une oscillation de cette pulsation : il suffit de trouver son **amplitude** et sa **phase**. Les nombres complexes le font en une ligne.
+
+::: theoreme Transformation de $a\cos t + b\sin t$
+Soient $a$ et $b$ deux réels non tous les deux nuls, et $A\,\mathrm{e}^{\mathrm{i}\varphi}$ une forme trigonométrique de $a + \mathrm{i}b$ (donc $A = \sqrt{a^2 + b^2}$). Pour tout réel $t$ :
+$$a\cos t + b\sin t = A\cos(t - \varphi)$$
+:::
+
+::: demonstration
+Idée : reconnaître la partie réelle d’un produit. Comme $a - \mathrm{i}b = \overline{a + \mathrm{i}b} = A\,\mathrm{e}^{-\mathrm{i}\varphi}$, on a d’une part
+$$
+\begin{aligned}
+(a - \mathrm{i}b)\,\mathrm{e}^{\mathrm{i}t} &= (a - \mathrm{i}b)(\cos t + \mathrm{i}\sin t) \\
+&= (a\cos t + b\sin t) \\
+&\quad + \mathrm{i}(a\sin t - b\cos t)
+\end{aligned}
+$$
+et d’autre part $(a - \mathrm{i}b)\,\mathrm{e}^{\mathrm{i}t} = A\,\mathrm{e}^{\mathrm{i}(t - \varphi)}$, dont la partie réelle est $A\cos(t - \varphi)$. On identifie les parties réelles.
+:::
+
+::: exemple
+Pour $f(t) = -\cos t + \sin t$ : $a + \mathrm{i}b = -1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{3\mathrm{i}\pi/4}$, donc
+$$f(t) = \sqrt{2}\cos\left(t - \frac{3\pi}{4}\right)$$
+La fonction $f$ oscille entre $-\sqrt{2}$ et $\sqrt{2}$, et atteint son maximum aux réels $t \equiv \frac{3\pi}{4}\ [2\pi]$.
+:::
+
+[IMAGE_12]
+
+::: retenir
+L’amplitude $A = \sqrt{a^2 + b^2}$ est le module de $a + \mathrm{i}b$ ; la phase $\varphi$ en est un argument.
+:::
+
+## V. Équations algébriques
+
+### 1. Racines carrées d’un nombre complexe
+
+Dans $\mathbb{R}$, seuls les réels positifs ont des racines carrées. Dans $\mathbb{C}$, tout nombre en a : par exemple, $(2\mathrm{i})^2 = (-2\mathrm{i})^2 = -4$.
+
+::: definition Racine carrée
+Soit $Z$ un complexe. On appelle **racine carrée** de $Z$ tout complexe $w$ tel que $w^2 = Z$.
+:::
+
+::: theoreme Racines carrées d’un complexe non nul
+Tout complexe non nul $Z$ admet exactement deux racines carrées, opposées l’une de l’autre. Si $Z = R\,\mathrm{e}^{\mathrm{i}\alpha}$ avec $R \gt 0$, ce sont
+$$w_0 = \sqrt{R}\,\mathrm{e}^{\mathrm{i}\alpha/2}$$
+et $-w_0$. Le complexe $0$ a pour seule racine carrée $0$.
+:::
+
+::: demonstration
+Idée : la forme trigonométrique fournit une racine carrée ; une factorisation donne toutes les autres. Par la formule de Moivre, $w_0^2 = R\,\mathrm{e}^{\mathrm{i}\alpha} = Z$. Pour tout complexe $w$ :
+$$
+\begin{aligned}
+w^2 = Z &\iff w^2 - w_0^2 = 0 \\
+&\iff (w - w_0)(w + w_0) = 0
+\end{aligned}
+$$
+Or un produit de complexes est nul si et seulement si l’un des facteurs l’est (si $z_1z_2 = 0$ et $z_1 \ne 0$, on multiplie par $\frac{1}{z_1}$). Donc $w = w_0$ ou $w = -w_0$, et ces deux nombres sont distincts car $w_0 \ne 0$. Enfin, $w^2 = 0$ impose $w = 0$.
+:::
+
+::: methode Racines carrées sous forme algébrique
+Pour $Z = a + \mathrm{i}b$ sans argument simple, on cherche $w = x + \mathrm{i}y$, avec $x$ et $y$ réels.
+1. L’égalité $w^2 = Z$ donne, par identification : $x^2 - y^2 = a$ et $2xy = b$.
+2. L’égalité des modules $|w|^2 = |Z|$ donne : $x^2 + y^2 = \sqrt{a^2 + b^2}$.
+3. Les deux équations en $x^2$ et $y^2$ donnent $x^2$ et $y^2$ ; le **signe** de $xy$, qui est celui de $b$, permet d’associer les bonnes valeurs de $x$ et de $y$.
+:::
+
+::: exemple Racines carrées de $8 - 6\mathrm{i}$
+On a $|8 - 6\mathrm{i}| = \sqrt{64 + 36} = 10$, d’où le système
+$$\begin{cases} x^2 - y^2 = 8 \\ x^2 + y^2 = 10 \\ 2xy = -6 \end{cases}$$
+Les deux premières équations donnent $x^2 = 9$ et $y^2 = 1$ ; la troisième impose à $x$ et à $y$ des signes contraires. Les racines carrées de $8 - 6\mathrm{i}$ sont donc $3 - \mathrm{i}$ et $-3 + \mathrm{i}$. Vérification : $(3 - \mathrm{i})^2 = 9 - 6\mathrm{i} + \mathrm{i}^2 = 8 - 6\mathrm{i}$.
+:::
+
+[IMAGE_21]
+
+::: attention
+Le symbole $\sqrt{\ }$ est réservé aux réels positifs. Écrire $\sqrt{-1} = \mathrm{i}$ mène à des absurdités :
+$$
+\begin{aligned}
+-1 = \mathrm{i} \times \mathrm{i} &= \sqrt{-1} \times \sqrt{-1} \\
+&= \sqrt{(-1) \times (-1)} = 1
+\end{aligned}
+$$
+On parle toujours d’**une** racine carrée de $Z$.
+:::
+
+### 2. Équation du second degré
+
+::: theoreme Équation du second degré dans $\mathbb{C}$
+Soient $a$, $b$, $c$ trois complexes, avec $a \ne 0$, et $\Delta = b^2 - 4ac$ le **discriminant** de l’équation $az^2 + bz + c = 0$.
+- Si $\Delta \ne 0$ et si $\delta$ est une racine carrée de $\Delta$, l’équation a exactement deux solutions :
+$$z_1 = \frac{-b - \delta}{2a}$$
+$$z_2 = \frac{-b + \delta}{2a}$$
+- Si $\Delta = 0$, elle a une seule solution, dite **double** : $z_0 = -\frac{b}{2a}$.
+
+Dans tous les cas, pour tout complexe $z$, $az^2 + bz + c = a(z - z_1)(z - z_2)$, avec $z_1 = z_2 = z_0$ si $\Delta = 0$.
+:::
+
+::: demonstration
+Idée : la mise sous forme canonique, comme au lycée ; la seule nouveauté est que $\Delta$ admet toujours une racine carrée $\delta$ (on prend $\delta = 0$ si $\Delta = 0$).
+$$
+\begin{aligned}
+&az^2 + bz + c \\
+&= a\left[\left(z + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a^2}\right] \\
+&= a\left[\left(z + \frac{b}{2a}\right)^2 - \left(\frac{\delta}{2a}\right)^2\right] \\
+&= a\left(z + \frac{b - \delta}{2a}\right)\left(z + \frac{b + \delta}{2a}\right)
+\end{aligned}
+$$
+Ce produit est nul si et seulement si $z = \frac{-b + \delta}{2a}$ ou $z = \frac{-b - \delta}{2a}$ ; ces deux nombres sont distincts si et seulement si $\delta \ne 0$, c’est-à-dire $\Delta \ne 0$.
+:::
+
+::: propriete Cas des coefficients réels
+Si $a$, $b$, $c$ sont réels et $\Delta \lt 0$, on peut prendre $\delta = \mathrm{i}\sqrt{-\Delta}$ : les deux solutions sont **conjuguées**,
+$$z = \frac{-b \pm \mathrm{i}\sqrt{-\Delta}}{2a}$$
+:::
+
+::: exemple Une équation à coefficients complexes
+Résolvons $z^2 - (4 + 3\mathrm{i})z + 1 + 7\mathrm{i} = 0$.
+$$
+\begin{aligned}
+\Delta &= (4 + 3\mathrm{i})^2 - 4(1 + 7\mathrm{i}) \\
+&= 16 + 24\mathrm{i} - 9 - 4 - 28\mathrm{i} \\
+&= 3 - 4\mathrm{i}
+\end{aligned}
+$$
+On cherche $\delta = x + \mathrm{i}y$ : $x^2 - y^2 = 3$, $x^2 + y^2 = |\Delta| = 5$ et $2xy = -4$. D’où $x^2 = 4$, $y^2 = 1$ et $xy \lt 0$ : $\delta = 2 - \mathrm{i}$ convient. Les solutions sont
+$$z_1 = \frac{4 + 3\mathrm{i} - (2 - \mathrm{i})}{2} = 1 + 2\mathrm{i}$$
+$$z_2 = \frac{4 + 3\mathrm{i} + (2 - \mathrm{i})}{2} = 3 + \mathrm{i}$$
+:::
+
+### 3. Somme et produit des racines
+
+::: theoreme Somme et produit des racines
+Si $z_1$ et $z_2$ sont les solutions (éventuellement égales) de l’équation $az^2 + bz + c = 0$, avec $a \ne 0$, alors
+$$z_1 + z_2 = -\frac{b}{a}$$
+$$z_1 z_2 = \frac{c}{a}$$
+Réciproquement, deux complexes de somme $s$ et de produit $p$ sont les solutions de l’équation $z^2 - sz + p = 0$.
+:::
+
+::: demonstration
+Avec les notations du théorème précédent :
+$$z_1 + z_2 = \frac{(-b - \delta) + (-b + \delta)}{2a} = -\frac{b}{a}$$
+$$z_1 z_2 = \frac{b^2 - \delta^2}{4a^2} = \frac{b^2 - \Delta}{4a^2} = \frac{c}{a}$$
+Réciproquement, si $u + v = s$ et $uv = p$, alors $(z - u)(z - v) = z^2 - sz + p$ pour tout complexe $z$, et ce produit s’annule exactement en $u$ et en $v$.
+:::
+
+::: exemple
+Dans l’exemple précédent, $(1 + 2\mathrm{i}) + (3 + \mathrm{i}) = 4 + 3\mathrm{i}$ et $(1 + 2\mathrm{i})(3 + \mathrm{i}) = 1 + 7\mathrm{i}$ : on retrouve $-\frac{b}{a}$ et $\frac{c}{a}$. C’est un excellent moyen de **vérifier** une résolution.
+:::
+
+### 4. Factorisation par $z - a$
+
+Pour une équation de degré $3$ ou plus, on ne dispose pas de formule simple. Mais si l’on connaît une solution, on peut abaisser le degré.
+
+::: definition Fonction polynomiale, racine
+Une **fonction polynomiale** à coefficients complexes est une fonction $P$ de $\mathbb{C}$ dans $\mathbb{C}$ de la forme $P(z) = \sum_{k=0}^{n} c_k z^k$, où $c_0, \dots, c_n$ sont des complexes. Un complexe $a$ tel que $P(a) = 0$ est une **racine** de $P$.
+:::
+
+::: theoreme Factorisation par $z - a$
+Soient $P(z) = \sum_{k=0}^{n} c_k z^k$ une fonction polynomiale à coefficients complexes, avec $n \ge 1$, et $a$ une racine de $P$. Il existe une fonction polynomiale $Q(z) = \sum_{k=0}^{n-1} d_k z^k$, avec $d_{n-1} = c_n$, telle que
+$$\forall z \in \mathbb{C}, \quad P(z) = (z - a)\,Q(z)$$
+:::
+
+::: demonstration
+Idée : retrancher $P(a) = 0$, puis factoriser chaque différence $z^k - a^k$ par $z - a$. Pour tout complexe $z$ :
+$$
+\begin{aligned}
+P(z) &= P(z) - P(a) \\
+&= \sum_{k=1}^{n} c_k\left(z^k - a^k\right)
+\end{aligned}
+$$
+(le terme d’indice $0$ disparaît). Pour $k \ge 1$, la factorisation de $a^n - b^n$ donne
+$$z^k - a^k = (z - a)\sum_{j=0}^{k-1} a^j z^{k-1-j}$$
+En mettant $z - a$ en facteur, on obtient $P(z) = (z - a)\,Q(z)$, où $Q(z)$ est une somme de termes $c_k a^j z^{k-1-j}$, d’exposants au plus $n - 1$ : c’est une fonction polynomiale, et le seul terme en $z^{n-1}$ est $c_n z^{n-1}$ (pour $k = n$ et $j = 0$).
+:::
+
+::: methode Résoudre une équation de degré 3 dont on connaît une racine
+1. Trouver une racine « évidente » $a$ (essayer $1$, $-1$, $\mathrm{i}$, $-\mathrm{i}$…) ou suivre l’énoncé.
+2. Chercher $Q$ sous la forme $\alpha z^2 + \beta z + \gamma$ : en développant $(z - a)(\alpha z^2 + \beta z + \gamma)$, il **suffit** que les coefficients de $z^3$, $z^2$, $z$ et le terme constant soient ceux de $P$ pour que l’égalité soit vraie pour tout $z$.
+3. Résoudre l’équation du second degré $Q(z) = 0$.
+:::
+
+::: exemple
+Soit $P(z) = z^3 - 3z^2 + 4z - 2$. On a $P(1) = 1 - 3 + 4 - 2 = 0$. En développant,
+$$
+\begin{aligned}
+&(z - 1)(z^2 + \beta z + \gamma) \\
+&= z^3 + (\beta - 1)z^2 + (\gamma - \beta)z - \gamma
+\end{aligned}
+$$
+Il suffit que $\beta - 1 = -3$, $\gamma - \beta = 4$ et $-\gamma = -2$, soit $\beta = -2$ et $\gamma = 2$ : ces trois conditions sont compatibles. Le trinôme $z^2 - 2z + 2$ a pour discriminant $-4 = (2\mathrm{i})^2$, et pour racines $1 + \mathrm{i}$ et $1 - \mathrm{i}$. Finalement, les solutions de $P(z) = 0$ sont $1$, $1 + \mathrm{i}$ et $1 - \mathrm{i}$.
+:::
+
+## VI. Racines $n$-ièmes
+
+### 1. Racines $n$-ièmes de l’unité
+
+Cherchons les complexes $z$ tels que $z^n = 1$. Si $z = r\,\mathrm{e}^{\mathrm{i}\theta}$, alors $z^n = r^n\,\mathrm{e}^{\mathrm{i}n\theta}$ : il faut $r^n = 1$, donc $r = 1$, et $n\theta \equiv 0\ [2\pi]$. Les solutions sont donc sur le cercle unité, régulièrement espacées.
+
+::: definition Racines $n$-ièmes de l’unité
+Soit $n \ge 1$ un entier. On appelle **racine $n$-ième de l’unité** tout complexe $z$ tel que $z^n = 1$, et l’on note $\mathbb{U}_n$ leur ensemble.
+:::
+
+::: theoreme Description de $\mathbb{U}_n$
+Pour tout entier $n \ge 1$, $\mathbb{U}_n$ a exactement $n$ éléments :
+$$\mathbb{U}_n = \left\{\mathrm{e}^{2\mathrm{i}k\pi/n},\ 0 \le k \le n - 1\right\}$$
+En posant $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$, on a donc $\mathbb{U}_n = \left\{1, \omega, \omega^2, \dots, \omega^{n-1}\right\}$. Pour $n \ge 3$, les images de ces nombres sont les sommets d’un **polygone régulier** à $n$ côtés inscrit dans le cercle unité, dont l’un des sommets est le point d’affixe $1$.
+:::
+
+::: demonstration
+Idée : passer en forme trigonométrique, puis trier les arguments modulo $2\pi$. Une solution $z$ est non nulle ; écrivons-la $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$. Comme $1 = 1 \times \mathrm{e}^{\mathrm{i}0}$, l’unicité de la forme trigonométrique donne : $z^n = 1$ si et seulement si $r^n = 1$ et $n\theta \equiv 0\ [2\pi]$, c’est-à-dire $r = 1$ (car $r \gt 0$) et $\theta = \frac{2k\pi}{n}$ avec $k \in \mathbb{Z}$.
+
+Comptons les points $\mathrm{e}^{2\mathrm{i}k\pi/n}$ distincts. La division euclidienne $k = qn + m$, avec $0 \le m \le n - 1$, donne $\frac{2k\pi}{n} = \frac{2m\pi}{n} + 2q\pi$ : on retombe sur l’un des $n$ points obtenus pour $m \in \{0, \dots, n - 1\}$. Ces $n$ points sont distincts : pour $0 \le m \lt m' \le n - 1$, la différence $\frac{2(m' - m)\pi}{n}$ appartient à $\left]0\,;2\pi\right[$, donc n’est pas un multiple de $2\pi$. Enfin, on passe d’un point au suivant en multipliant par $\omega$, c’est-à-dire par la rotation de centre $O$ et d’angle $\frac{2\pi}{n}$ : ces points forment un polygone régulier.
+:::
+
+[IMAGE_13]
+
+::: exemple
+- $\mathbb{U}_2 = \{1, -1\}$ et $\mathbb{U}_4 = \{1, \mathrm{i}, -1, -\mathrm{i}\}$.
+- $\mathbb{U}_3 = \left\{1, j, j^2\right\}$, où l’on note $j = \mathrm{e}^{2\mathrm{i}\pi/3} = -\frac{1}{2} + \mathrm{i}\frac{\sqrt{3}}{2}$. On a $j^3 = 1$, $j^2 = \overline{j} = \frac{1}{j}$ et $1 + j + j^2 = 0$.
+:::
+
+::: propriete Somme des racines $n$-ièmes de l’unité
+Pour tout entier $n \ge 2$, avec $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$ :
+$$\sum_{k=0}^{n-1} \omega^k = 0$$
+:::
+
+::: demonstration
+C’est une somme géométrique de raison $\omega$, et $\omega \ne 1$ car $n \ge 2$ : elle vaut $\frac{1 - \omega^n}{1 - \omega} = 0$, puisque $\omega^n = 1$. Géométriquement, le centre de gravité des sommets d’un polygone régulier est son centre $O$.
+:::
+
+### 2. Racines $n$-ièmes d’un complexe non nul
+
+::: theoreme Racines $n$-ièmes d’un complexe non nul
+Soient $n \ge 1$ un entier et $Z = R\,\mathrm{e}^{\mathrm{i}\alpha}$ un complexe non nul ($R \gt 0$). L’équation $z^n = Z$ a exactement $n$ solutions, appelées **racines $n$-ièmes** de $Z$ :
+$$z_k = R^{1/n}\,\mathrm{e}^{\mathrm{i}(\alpha + 2k\pi)/n}$$
+pour $k \in \{0, 1, \dots, n - 1\}$. On les obtient en multipliant l’une d’entre elles par les éléments de $\mathbb{U}_n$ : leurs images sont les sommets d’un polygone régulier de centre $O$, inscrit dans le cercle de rayon $R^{1/n}$.
+:::
+
+::: demonstration
+Idée : une solution suffit, et l’on se ramène aux racines de l’unité. Le complexe $z_0 = R^{1/n}\,\mathrm{e}^{\mathrm{i}\alpha/n}$ vérifie $z_0^n = R\,\mathrm{e}^{\mathrm{i}\alpha} = Z$ (formule de Moivre), et $z_0 \ne 0$. Pour tout complexe $z$ :
+$$
+\begin{aligned}
+z^n = Z &\iff \left(\frac{z}{z_0}\right)^n = 1 \\
+&\iff \frac{z}{z_0} \in \mathbb{U}_n
+\end{aligned}
+$$
+Les solutions sont donc les $n$ complexes distincts $z_0\,\mathrm{e}^{2\mathrm{i}k\pi/n} = z_k$, pour $0 \le k \le n - 1$.
+:::
+
+::: methode Résoudre $z^n = Z$
+1. Écrire $Z$ sous forme trigonométrique : $Z = R\,\mathrm{e}^{\mathrm{i}\alpha}$.
+2. Écrire la solution $z_0 = R^{1/n}\,\mathrm{e}^{\mathrm{i}\alpha/n}$, puis les autres, en ajoutant $\frac{2k\pi}{n}$ à l’argument.
+3. Passer en forme algébrique si on le demande.
+:::
+
+::: exemple Résoudre $z^3 = 4\sqrt{2}\,(-1 + \mathrm{i})$
+On a $-1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{3\mathrm{i}\pi/4}$, donc $Z = 8\,\mathrm{e}^{3\mathrm{i}\pi/4}$. Comme $8^{1/3} = 2$, les solutions sont les complexes
+$$z_k = 2\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{4} + \frac{2k\pi}{3}\right)}$$
+pour $k \in \{0, 1, 2\}$, c’est-à-dire $z_0 = 2\,\mathrm{e}^{\mathrm{i}\pi/4} = \sqrt{2} + \mathrm{i}\sqrt{2}$, $z_1 = 2\,\mathrm{e}^{11\mathrm{i}\pi/12}$ et $z_2 = 2\,\mathrm{e}^{19\mathrm{i}\pi/12}$ : ce sont les sommets d’un triangle équilatéral inscrit dans le cercle de centre $O$ et de rayon $2$.
+:::
+
+[IMAGE_14]
+
+::: attention
+- Il y a $n$ solutions : l’argument est $\frac{\alpha + 2k\pi}{n}$, et non $\frac{\alpha}{n} + 2k\pi$, qui ne donnerait qu’un seul point.
+- La notation $\sqrt[n]{Z}$ n’a pas de sens pour un complexe $Z$ : il y a $n$ racines $n$-ièmes, et aucune n’est privilégiée.
+:::
+
+## VII. L’exponentielle complexe
+
+On sait calculer $\mathrm{e}^x$ pour $x$ réel et $\mathrm{e}^{\mathrm{i}y}$ pour $y$ réel. Si l’on veut que la règle $\mathrm{e}^{u + v} = \mathrm{e}^u\,\mathrm{e}^v$ reste vraie, il n’y a qu’un choix possible pour $\mathrm{e}^{x + \mathrm{i}y}$ : le produit $\mathrm{e}^x\,\mathrm{e}^{\mathrm{i}y}$.
+
+::: definition Exponentielle complexe
+Pour tout complexe $z$, on pose
+$$\exp(z) = \mathrm{e}^z = \mathrm{e}^{\operatorname{Re}(z)}\,\mathrm{e}^{\mathrm{i}\operatorname{Im}(z)}$$
+Pour $z$ réel, on retrouve l’exponentielle réelle ; pour $z = \mathrm{i}t$ imaginaire pur, on retrouve $\mathrm{e}^{\mathrm{i}t}$.
+:::
+
+::: propriete Module, arguments, exponentielle d’une somme
+Pour tous complexes $z$ et $z'$ :
+- $|\mathrm{e}^z| = \mathrm{e}^{\operatorname{Re}(z)}$, et $\operatorname{Im}(z)$ est un argument de $\mathrm{e}^z$ ; en particulier, $\mathrm{e}^z \ne 0$ ;
+- $\mathrm{e}^{z + z'} = \mathrm{e}^z\,\mathrm{e}^{z'}$ ; en particulier, $\frac{1}{\mathrm{e}^z} = \mathrm{e}^{-z}$ ;
+- $\overline{\mathrm{e}^z} = \mathrm{e}^{\overline{z}}$.
+:::
+
+::: demonstration
+Écrivons $z = x + \mathrm{i}y$ et $z' = x' + \mathrm{i}y'$. L’écriture $\mathrm{e}^z = \mathrm{e}^x\,\mathrm{e}^{\mathrm{i}y}$ est une forme trigonométrique, car $\mathrm{e}^x \gt 0$ : d’où le module et l’argument. Pour la somme, les propriétés de l’exponentielle réelle et de $\mathrm{e}^{\mathrm{i}t}$ donnent
+$$
+\begin{aligned}
+\mathrm{e}^z\,\mathrm{e}^{z'} &= \mathrm{e}^x\,\mathrm{e}^{x'}\,\mathrm{e}^{\mathrm{i}y}\,\mathrm{e}^{\mathrm{i}y'} \\
+&= \mathrm{e}^{x + x'}\,\mathrm{e}^{\mathrm{i}(y + y')} = \mathrm{e}^{z + z'}
+\end{aligned}
+$$
+Enfin, $\overline{\mathrm{e}^z} = \mathrm{e}^x\,\mathrm{e}^{-\mathrm{i}y} = \mathrm{e}^{x - \mathrm{i}y} = \mathrm{e}^{\overline{z}}$.
+:::
+
+::: theoreme Égalité de deux exponentielles
+Pour tous complexes $z$ et $z'$ :
+$$\mathrm{e}^z = \mathrm{e}^{z'} \iff z - z' \in 2\mathrm{i}\pi\mathbb{Z}$$
+c’est-à-dire si et seulement s’il existe un entier $k$ tel que $z = z' + 2\mathrm{i}k\pi$.
+:::
+
+::: demonstration
+Idée : comparer modules et arguments. Avec $z = x + \mathrm{i}y$ et $z' = x' + \mathrm{i}y'$, les écritures $\mathrm{e}^x\,\mathrm{e}^{\mathrm{i}y}$ et $\mathrm{e}^{x'}\,\mathrm{e}^{\mathrm{i}y'}$ sont des formes trigonométriques : elles sont égales si et seulement si $\mathrm{e}^x = \mathrm{e}^{x'}$ et $y \equiv y'\ [2\pi]$, c’est-à-dire $x = x'$ (l’exponentielle réelle est injective) et $y - y' \in 2\pi\mathbb{Z}$. Cela signifie exactement que $z - z' = \mathrm{i}(y - y')$ appartient à $2\mathrm{i}\pi\mathbb{Z}$.
+:::
+
+::: remarque
+Contrairement à l’exponentielle réelle, l’exponentielle complexe n’est **pas injective** : elle est périodique, de période $2\mathrm{i}\pi$.
+:::
+
+::: theoreme Résolution de l’équation $\exp(z) = a$
+Soit $a$ un complexe.
+- Si $a = 0$, l’équation $\mathrm{e}^z = a$ n’a pas de solution.
+- Si $a = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$, ses solutions sont les complexes
+$$z = \ln r + \mathrm{i}\theta + 2\mathrm{i}k\pi$$
+avec $k \in \mathbb{Z}$. Leurs images sont alignées sur la droite verticale d’abscisse $\ln r$, régulièrement espacées de $2\pi$.
+:::
+
+::: demonstration
+L’exponentielle ne s’annule pas, d’où le premier point. Si $a = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$, le complexe $z_0 = \ln r + \mathrm{i}\theta$ vérifie $\mathrm{e}^{z_0} = \mathrm{e}^{\ln r}\,\mathrm{e}^{\mathrm{i}\theta} = a$. D’après le théorème précédent, $\mathrm{e}^z = \mathrm{e}^{z_0}$ si et seulement si $z - z_0 \in 2\mathrm{i}\pi\mathbb{Z}$.
+:::
+
+::: exemple Résoudre $\mathrm{e}^z = 1 - \mathrm{i}\sqrt{3}$
+On a $1 - \mathrm{i}\sqrt{3} = 2\left(\frac{1}{2} - \mathrm{i}\frac{\sqrt{3}}{2}\right) = 2\,\mathrm{e}^{-\mathrm{i}\pi/3}$. Les solutions sont les complexes
+$$z_k = \ln 2 + \mathrm{i}\left(-\frac{\pi}{3} + 2k\pi\right)$$
+avec $k \in \mathbb{Z}$.
+:::
+
+[IMAGE_15]
+
+## VIII. Nombres complexes et géométrie plane
+
+### 1. Module et argument de $\dfrac{c - a}{b - a}$
+
+Le complexe $b - a$ code le vecteur $\overrightarrow{AB}$ : sa longueur et sa direction. Le quotient $\frac{c - a}{b - a}$ compare donc les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ : son module compare leurs longueurs, et son argument mesure l’angle dont il faut tourner pour passer de l’un à l’autre.
+
+Rappelons qu’un argument de l’affixe d’un vecteur non nul $\vec{w}$ est une mesure de l’angle orienté $\left(\vec{u}, \vec{w}\right)$, et que les angles orientés vérifient la relation de Chasles.
+
+::: theoreme Interprétation de $\dfrac{c - a}{b - a}$
+Soient $A$, $B$, $C$ trois points d’affixes $a$, $b$, $c$, avec $A \ne B$ et $A \ne C$. Alors
+$$\left|\frac{c - a}{b - a}\right| = \frac{AC}{AB}$$
+$$\arg\left(\frac{c - a}{b - a}\right) \equiv \left(\overrightarrow{AB}, \overrightarrow{AC}\right)\ [2\pi]$$
+:::
+
+::: demonstration
+Idée : $b - a$ et $c - a$ sont les affixes de $\overrightarrow{AB}$ et de $\overrightarrow{AC}$. Le module d’un quotient est le quotient des modules, donc $\left|\frac{c - a}{b - a}\right| = \frac{|c - a|}{|b - a|} = \frac{AC}{AB}$. Pour l’argument, par la relation de Chasles :
+$$
+\begin{aligned}
+\left(\overrightarrow{AB}, \overrightarrow{AC}\right) &\equiv \left(\vec{u}, \overrightarrow{AC}\right) - \left(\vec{u}, \overrightarrow{AB}\right) \\
+&\equiv \arg(c - a) - \arg(b - a)
+\end{aligned}
+$$
+modulo $2\pi$, et $\arg(c - a) - \arg(b - a)$ est un argument du quotient $\frac{c - a}{b - a}$.
+:::
+
+[IMAGE_16]
+
+::: theoreme Alignement et orthogonalité
+Soient $A$, $B$, $C$ trois points d’affixes $a$, $b$, $c$, avec $A \ne B$.
+- $A$, $B$, $C$ sont **alignés** si et seulement si $\frac{c - a}{b - a}$ est réel.
+- Si de plus $C \ne A$ : les droites $(AB)$ et $(AC)$ sont **perpendiculaires** si et seulement si $\frac{c - a}{b - a}$ est imaginaire pur.
+:::
+
+::: demonstration
+Idée : traduire chaque propriété sur l’argument du quotient. Si $C = A$, le quotient est nul, donc réel, et les points sont alignés. Sinon, le quotient est non nul. Il est réel si et seulement si son argument est congru à $0$ modulo $\pi$, c’est-à-dire $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) \equiv 0\ [\pi]$ : les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires, et les points alignés. De même, il est imaginaire pur si et seulement si $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) \equiv \frac{\pi}{2}\ [\pi]$.
+:::
+
+::: remarque Triangle équilatéral
+De la même façon, le triangle $ABC$ est **équilatéral direct** (c’est-à-dire $AC = AB$ et $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) \equiv \frac{\pi}{3}\ [2\pi]$) si et seulement si $\frac{c - a}{b - a} = \mathrm{e}^{\mathrm{i}\pi/3}$ : le module traduit l’égalité des longueurs, l’argument traduit l’angle.
+:::
+
+::: exemple
+Soient $A$, $B$, $C$ les points d’affixes $a = 2$, $b = 1 + \mathrm{i}$ et $c = 4 + 2\mathrm{i}$.
+$$
+\begin{aligned}
+\frac{c - a}{b - a} &= \frac{2 + 2\mathrm{i}}{-1 + \mathrm{i}} \\
+&= \frac{(2 + 2\mathrm{i})(-1 - \mathrm{i})}{(-1 + \mathrm{i})(-1 - \mathrm{i})} \\
+&= \frac{-4\mathrm{i}}{2} = -2\mathrm{i}
+\end{aligned}
+$$
+Ce quotient est imaginaire pur, de module $2$ et d’argument $-\frac{\pi}{2}$ : le triangle $ABC$ est rectangle en $A$, avec $AC = 2AB$ et $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) \equiv -\frac{\pi}{2}\ [2\pi]$.
+:::
+
+[IMAGE_17]
+
+### 2. Les transformations $z \mapsto az + b$
+
+Ajouter un complexe fixe, c’est translater ; multiplier par un réel, c’est agrandir ou réduire depuis $O$ ; multiplier par $\mathrm{e}^{\mathrm{i}\theta}$, c’est tourner autour de $O$. Les applications $z \mapsto az + b$ combinent ces mouvements.
+
+::: propriete Écriture complexe des transformations usuelles
+On note $z'$ l’affixe de l’image $M'$ du point $M$ d’affixe $z$.
+- La **translation** de vecteur $\vec{w}$ d’affixe $b$ s’écrit $z' = z + b$.
+- L’**homothétie** de centre $\Omega(\omega)$ et de rapport $k \in \mathbb{R}^*$ s’écrit $z' - \omega = k(z - \omega)$.
+- La **rotation** de centre $\Omega(\omega)$ et d’angle $\theta$ s’écrit $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$.
+:::
+
+::: demonstration
+- Translation : la relation $\overrightarrow{MM'} = \vec{w}$ s’écrit $z' - z = b$.
+- Homothétie : par définition, $\overrightarrow{\Omega M'} = k\,\overrightarrow{\Omega M}$, ce qui s’écrit $z' - \omega = k(z - \omega)$.
+- Rotation : le centre est fixe, et pour $M \ne \Omega$, l’image $M'$ est définie par $\Omega M' = \Omega M$ et $\left(\overrightarrow{\Omega M}, \overrightarrow{\Omega M'}\right) \equiv \theta\ [2\pi]$. D’après le paragraphe précédent, cela signifie que $\frac{z' - \omega}{z - \omega}$ a pour module $1$ et pour argument $\theta$, c’est-à-dire $\frac{z' - \omega}{z - \omega} = \mathrm{e}^{\mathrm{i}\theta}$.
+:::
+
+[IMAGE_18]
+
+::: theoreme Les applications $z \mapsto az + b$
+Soient $a \in \mathbb{C}^*$, $b \in \mathbb{C}$ et $f$ l’application $z \mapsto az + b$.
+- Si $a = 1$, $f$ est la translation de vecteur d’affixe $b$.
+- Si $a \ne 1$, $f$ a un unique point fixe $\Omega$, d’affixe $\omega = \frac{b}{1 - a}$, et pour tout complexe $z$ :
+$$f(z) - \omega = a(z - \omega)$$
+En écrivant $a = r\,\mathrm{e}^{\mathrm{i}\theta}$ ($r \gt 0$), $f$ est la composée de la rotation de centre $\Omega$ et d’angle $\theta$ et de l’homothétie de centre $\Omega$ et de rapport $r$, dans un ordre quelconque : on dit que $f$ est la **similitude directe** de centre $\Omega$, de rapport $|a|$ et d’angle $\arg a$.
+- Cas particuliers : si $a$ est réel, $a \notin \{0, 1\}$, $f$ est l’homothétie de centre $\Omega$ et de rapport $a$ ; si $|a| = 1$ et $a \ne 1$, $f$ est la rotation de centre $\Omega$ et d’angle $\arg a$.
+:::
+
+::: demonstration
+Idée : faire apparaître le point fixe, puis lire $a$ sous forme trigonométrique. Si $a \ne 1$, l’équation $\omega = a\omega + b$ équivaut à $\omega = \frac{b}{1 - a}$ : c’est l’unique point fixe. En retranchant l’égalité $\omega = a\omega + b$ à $f(z) = az + b$, on obtient $f(z) - \omega = a(z - \omega)$. Avec $a = r\,\mathrm{e}^{\mathrm{i}\theta}$, la rotation multiplie $z - \omega$ par $\mathrm{e}^{\mathrm{i}\theta}$ et l’homothétie le multiplie par $r$ : leur composée, dans un ordre ou dans l’autre, multiplie $z - \omega$ par $r\,\mathrm{e}^{\mathrm{i}\theta} = a$, comme $f$.
+:::
+
+::: propriete Distances et angles
+La similitude directe $f : z \mapsto az + b$ multiplie les distances par $|a|$ et conserve les angles orientés : pour tous complexes $z_1$, $z_2$, $z_3$, avec $z_1 \ne z_2$,
+$$|f(z_2) - f(z_1)| = |a|\,|z_2 - z_1|$$
+$$\frac{f(z_3) - f(z_1)}{f(z_2) - f(z_1)} = \frac{z_3 - z_1}{z_2 - z_1}$$
+:::
+
+En effet, $f(z_2) - f(z_1) = a(z_2 - z_1)$ et $f(z_3) - f(z_1) = a(z_3 - z_1)$ : dans le quotient, $a$ se simplifie. Une similitude directe transforme donc un triangle en un triangle de même forme, agrandi ou réduit, et tourné.
+
+::: methode Reconnaître l’application $z \mapsto az + b$
+1. Si $a = 1$ : c’est une translation.
+2. Sinon, calculer le point fixe $\omega = \frac{b}{1 - a}$.
+3. Écrire $a$ sous forme trigonométrique : son module est le rapport, son argument est l’angle.
+:::
+
+::: exemple
+Soit $f : z \mapsto 2\mathrm{i}z + 1 - 2\mathrm{i}$. Ici $a = 2\mathrm{i} = 2\,\mathrm{e}^{\mathrm{i}\pi/2}$ et $\omega = \frac{1 - 2\mathrm{i}}{1 - 2\mathrm{i}} = 1$. Donc $f$ est la similitude directe de centre $\Omega(1)$, de rapport $2$ et d’angle $\frac{\pi}{2}$ : pour tout complexe $z$, $f(z) - 1 = 2\mathrm{i}(z - 1)$. Par exemple, $f(2) = 1 + 2\mathrm{i}$.
+:::
+
+[IMAGE_19]
+
+### 3. Interprétation géométrique de la conjugaison
+
+::: propriete La conjugaison est une réflexion
+L’application $z \mapsto \overline{z}$ est la **réflexion** (symétrie orthogonale) d’axe l’axe réel. Elle conserve les distances, puisque $\left|\overline{z_2} - \overline{z_1}\right| = |z_2 - z_1|$, mais elle **change le signe des angles orientés** : pour des complexes $z_1$, $z_2$, $z_3$ deux à deux distincts,
+$$\arg\left(\frac{\overline{z_3} - \overline{z_1}}{\overline{z_2} - \overline{z_1}}\right) \equiv -\arg\left(\frac{z_3 - z_1}{z_2 - z_1}\right)$$
+Elle n’est donc pas de la forme $z \mapsto az + b$. De même, $z \mapsto -\overline{z}$ est la réflexion d’axe l’axe imaginaire.
+:::
+
+En effet, le quotient de gauche est le conjugué de celui de droite, et $\arg\left(\overline{w}\right) \equiv -\arg w$. Un triangle parcouru dans le sens direct a pour image un triangle parcouru dans le sens indirect.
+
+[IMAGE_20]
+
+::: retenir
+- $|z|^2 = z\overline{z}$ ; $|zz'| = |z|\,|z'|$ ; $|z + z'| \le |z| + |z'|$ ; $AB = |b - a|$.
+- $\mathrm{e}^{\mathrm{i}(a + b)} = \mathrm{e}^{\mathrm{i}a}\,\mathrm{e}^{\mathrm{i}b}$ ; Euler : $\cos t = \frac{\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}}{2}$ et $\sin t = \frac{\mathrm{e}^{\mathrm{i}t} - \mathrm{e}^{-\mathrm{i}t}}{2\mathrm{i}}$ ; Moivre : $\left(\mathrm{e}^{\mathrm{i}t}\right)^n = \mathrm{e}^{\mathrm{i}nt}$.
+- Angle moitié : $1 + \mathrm{e}^{\mathrm{i}t} = 2\cos\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$ et $\mathrm{e}^{\mathrm{i}p} + \mathrm{e}^{\mathrm{i}q} = 2\cos\frac{p - q}{2}\,\mathrm{e}^{\mathrm{i}(p + q)/2}$.
+- Produit : on multiplie les modules et on ajoute les arguments.
+- $a\cos t + b\sin t = A\cos(t - \varphi)$, où $A\,\mathrm{e}^{\mathrm{i}\varphi}$ est la forme trigonométrique de $a + \mathrm{i}b$.
+- Second degré : $z = \frac{-b \pm \delta}{2a}$ avec $\delta^2 = \Delta$ ; $z_1 + z_2 = -\frac{b}{a}$ et $z_1z_2 = \frac{c}{a}$.
+- Racines de $z^n = R\,\mathrm{e}^{\mathrm{i}\alpha}$ : $R^{1/n}\,\mathrm{e}^{\mathrm{i}(\alpha + 2k\pi)/n}$, pour $0 \le k \le n - 1$ ; $\sum_{k=0}^{n-1} \omega^k = 0$.
+- $\mathrm{e}^z = \mathrm{e}^{z'} \iff z - z' \in 2\mathrm{i}\pi\mathbb{Z}$.
+- $\frac{c - a}{b - a}$ a pour module $\frac{AC}{AB}$ et pour argument $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ ; $z \mapsto az + b$ est une similitude de rapport $|a|$ et d’angle $\arg a$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

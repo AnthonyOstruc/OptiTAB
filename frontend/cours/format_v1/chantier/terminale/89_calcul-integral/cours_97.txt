@@ -63,9 +63,9 @@ On calcule $F(b) - F(a)$, dans cet ordre : la borne du haut moins la borne du ba
 ## III. Propriétés de l’intégrale
 
 ::: propriete
-Soit $f$ et $g$ continues sur un intervalle $I$, $a$, $b$, $c$ des réels de $I$ et $\lambda$ un réel.
-- **Linéarité :** $\displaystyle\int_a^b \big(f(x) + g(x)\big)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_a^b g(x)\,\mathrm{d}x$ et $\displaystyle\int_a^b \lambda f(x)\,\mathrm{d}x = \lambda\int_a^b f(x)\,\mathrm{d}x$.
-- **Relation de Chasles :** $\displaystyle\int_a^c f(x)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_b^c f(x)\,\mathrm{d}x$. En particulier, $\displaystyle\int_a^a f(x)\,\mathrm{d}x = 0$ et $\displaystyle\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$.
+Soit $f$ et $g$ continues sur un intervalle $I$, $a$, $b$, $c$ des réels de $I$ et $\lambda$ un réel. On note $\displaystyle\int_a^b f$ pour $\displaystyle\int_a^b f(x)\,\mathrm{d}x$.
+- **Linéarité :** $\displaystyle\int_a^b (f + g) = \int_a^b f + \int_a^b g$ et $\displaystyle\int_a^b \lambda f = \lambda\int_a^b f$.
+- **Relation de Chasles :** $\displaystyle\int_a^c f = \int_a^b f + \int_b^c f$. En particulier, $\displaystyle\int_a^a f(x)\,\mathrm{d}x = 0$ et $\displaystyle\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$.
 - **Positivité :** si $a \le b$ et $f \ge 0$ sur $[a\,;b]$, alors $\displaystyle\int_a^b f(x)\,\mathrm{d}x \ge 0$.
 - **Croissance :** si $a \le b$ et $f \le g$ sur $[a\,;b]$, alors $\displaystyle\int_a^b f(x)\,\mathrm{d}x \le \int_a^b g(x)\,\mathrm{d}x$.
 :::
@@ -162,12 +162,24 @@ En général, la valeur moyenne n’est ni $f\left(\frac{a + b}{2}\right)$ ni $\
 
 ::: theoreme Intégration par parties
 Si $u$ et $v$ sont dérivables sur $[a\,;b]$, à dérivées continues, alors
-$$\int_a^b u(x)\,v'(x)\,\mathrm{d}x = \big[u(x)\,v(x)\big]_a^b - \int_a^b u'(x)\,v(x)\,\mathrm{d}x$$
+$$
+\begin{aligned}
+&\int_a^b u(x)\,v'(x)\,\mathrm{d}x \\
+&= \big[u(x)\,v(x)\big]_a^b \\
+&\quad - \int_a^b u'(x)\,v(x)\,\mathrm{d}x
+\end{aligned}
+$$
 :::
 
 ::: demonstration
 La fonction $uv$ est dérivable et $(uv)' = u'v + uv'$, qui est continue : $uv$ est une primitive de $u'v + uv'$. Donc, par linéarité :
-$$\big[u(x)\,v(x)\big]_a^b = \int_a^b u'(x)\,v(x)\,\mathrm{d}x + \int_a^b u(x)\,v'(x)\,\mathrm{d}x$$
+$$
+\begin{aligned}
+&\big[u(x)\,v(x)\big]_a^b \\
+&= \int_a^b u'(x)\,v(x)\,\mathrm{d}x \\
+&\quad + \int_a^b u(x)\,v'(x)\,\mathrm{d}x
+\end{aligned}
+$$
 ce qui donne la formule.
 :::
 
@@ -226,6 +238,72 @@ def rectangles(f, a, b, n):
 ```
 
 Avec $f(x) = x^2$, $a = 0$, $b = 2$ et $n = 100$, elle renvoie $2{,}6268$, proche de la valeur exacte $\frac{8}{3} \approx 2{,}6667$.
+
+## VIII. Fonction définie par une intégrale
+
+::: theoreme Cas général
+Si $f$ est continue sur un intervalle $I$, de signe quelconque, et si $a$ est un réel de $I$, la fonction $F$ définie sur $I$ par
+$$F(x) = \int_a^x f(t)\,\mathrm{d}t$$
+est **la primitive de $f$ sur $I$ qui s’annule en $a$** : $F(a) = 0$ et, pour tout $x$ de $I$, $F'(x) = f(x)$.
+:::
+
+::: methode Étudier une fonction définie par une intégrale
+1. **Valeur particulière :** $F(a) = 0$, car les deux bornes sont égales.
+2. **Dérivée :** $F'(x) = f(x)$ ; on remplace $t$ par $x$, sans chercher de primitive.
+3. **Variations :** le signe de $f$ donne le sens de variation de $F$.
+4. **Comparaison :** on encadre $f(t)$, puis on intègre entre $a$ et $x$, en vérifiant l’ordre des bornes.
+:::
+
+::: exemple
+Pour $x \gt 0$, on pose $L(x) = \displaystyle\int_1^x \frac{1}{t}\,\mathrm{d}t$. La fonction inverse est continue sur $]0\,;+\infty[$, donc $L$ est sa primitive qui s’annule en $1$ : $L(x) = \ln x$.
+:::
+
+::: exemple Une limite sans calculer de primitive
+Pour $x \ge 0$, on pose $G(x) = \displaystyle\int_0^x \sqrt{1 + t^4}\,\mathrm{d}t$.
+- $G'(x) = \sqrt{1 + x^4} \gt 0$ : $G$ est strictement croissante sur $[0\,;+\infty[$.
+- Pour tout réel $t$, $\sqrt{1 + t^4} \ge 1$. Pour $x \ge 0$, par croissance de l’intégrale :
+$$G(x) \ge \int_0^x 1\,\mathrm{d}t = x$$
+- Comme $\lim\limits_{x \to +\infty} x = +\infty$, le théorème de comparaison donne $\lim\limits_{x \to +\infty} G(x) = +\infty$.
+:::
+
+::: attention
+Pour $x \lt a$, les bornes sont dans l’ordre décroissant : $F(x) = -\displaystyle\int_x^a f(t)\,\mathrm{d}t$. Une fonction $f$ positive donne alors $F(x) \le 0$.
+:::
+
+## IX. Encadrer une intégrale
+
+::: propriete Encadrement par deux constantes
+Si $a \le b$ et si, pour tout $x$ de $[a\,;b]$, $m \le f(x) \le M$, alors
+$$m(b - a) \le \int_a^b f(x)\,\mathrm{d}x \le M(b - a)$$
+En divisant par $b - a \gt 0$, la valeur moyenne de $f$ est elle aussi comprise entre $m$ et $M$.
+:::
+
+::: exemple
+La fonction $\ln$ est croissante : pour $x$ dans $[1\,;2]$, $0 \le \ln x \le \ln 2$. Donc
+$$0 \le \int_1^2 \ln x\,\mathrm{d}x \le \ln 2$$
+Sur la figure, l’aire verte $I = \displaystyle\int_1^2 \ln x\,\mathrm{d}x$ est contenue dans le rectangle orange, de largeur $1$ et de hauteur $\ln 2$. La valeur exacte, obtenue par parties, est $2\ln 2 - 1 \approx 0{,}386$ : elle est bien comprise entre $0$ et $\ln 2 \approx 0{,}693$.
+:::
+
+[IMAGE_10]
+
+::: methode Trois façons d’encadrer une intégrale
+1. **Par deux constantes :** les variations de $f$ donnent son minimum $m$ et son maximum $M$ sur $[a\,;b]$.
+2. **Par deux fonctions :** on compare $f$ à des fonctions dont on connaît une primitive ($e^u \ge 1 + u$, $t^2 \le t$ sur $[0\,;1]$…), puis on intègre.
+3. **Par la méthode des rectangles :** l’encadrement est aussi précis que l’on veut quand $n$ augmente (partie VII).
+:::
+
+## X. Vrai ou faux : les pièges classiques
+
+::: exemple Vrai ou faux
+1. « Si $\displaystyle\int_a^b f(x)\,\mathrm{d}x = 0$ avec $a \lt b$, alors $f$ est nulle sur $[a\,;b]$. » **Faux** : $\displaystyle\int_0^{2\pi} \sin x\,\mathrm{d}x = 0$, alors que la fonction sinus n’est pas nulle.
+2. « Si $f \le g$ sur $[0\,;1]$, alors $\displaystyle\int_0^1 f \le \int_0^1 g$. » **Vrai** : c’est la croissance de l’intégrale, les bornes étant dans l’ordre croissant.
+3. « L’intégrale d’un produit est le produit des intégrales. » **Faux** : $\displaystyle\int_0^1 xe^x\,\mathrm{d}x = 1$ (par parties), alors que $\displaystyle\int_0^1 x\,\mathrm{d}x \times \int_0^1 e^x\,\mathrm{d}x = \frac{e - 1}{2} \approx 0{,}86$.
+4. « La valeur moyenne de $f$ sur $[a\,;b]$ est $\dfrac{f(a) + f(b)}{2}$. » **Faux** en général : pour $x \mapsto x^2$ sur $[0\,;3]$, la valeur moyenne est $3$, et non $\dfrac{0 + 9}{2} = 4{,}5$.
+:::
+
+::: attention
+Dans un « vrai ou faux », une affirmation fausse se justifie par un **contre-exemple** précis ; une affirmation vraie se justifie par une **démonstration** (propriété du cours ou calcul).
+:::
 
 ::: retenir
 - $\displaystyle\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$ pour toute primitive $F$ de $f$ ; $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ est la primitive de $f$ qui s’annule en $a$.

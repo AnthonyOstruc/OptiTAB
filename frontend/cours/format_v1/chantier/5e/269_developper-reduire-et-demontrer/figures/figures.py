@@ -237,3 +237,48 @@ def consecutifs():
 
 
 FIGURES["ex2887_corrige"] = consecutifs()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def arbre(x0, racine, gauche, droite, titre, verdict, nom):
+    """Arbre de calcul : racine = opération ; gauche / droite = feuille (texte) ou (op, f1, f2)."""
+    L = [r"\node[circle,draw=otGreenDark,fill=otGreen!25,line width=1pt,minimum size=.62cm,text=otGreenDark,font=\bfseries] (%sr) at (%s,0) {$%s$};" % (nom, f(x0), racine)]
+    for cote, (dx, el) in (("g", (-1.0, gauche)), ("d", (1.0, droite))):
+        if isinstance(el, tuple):
+            op, f1, f2 = el
+            L.append(r"\node[circle,draw=otNavy,fill=otSky,line width=.8pt,minimum size=.56cm,text=otNavy] (%s%s) at (%s,-1.1) {$%s$};" % (nom, cote, f(x0 + dx), op))
+            L.append(r"\draw[otNavy,line width=.8pt] (%sr) -- (%s%s);" % (nom, nom, cote))
+            for k, (ddx, t) in enumerate(((-.55, f1), (.55, f2))):
+                L.append(r"\node[draw=otNavy,rounded corners=2pt,line width=.7pt,inner sep=3pt,text=otInk] (%s%s%d) at (%s,-2.1) {$%s$};" % (nom, cote, k, f(x0 + dx + ddx), t))
+                L.append(r"\draw[otNavy,line width=.8pt] (%s%s) -- (%s%s%d);" % (nom, cote, nom, cote, k))
+        else:
+            L.append(r"\node[draw=otNavy,rounded corners=2pt,line width=.7pt,inner sep=3pt,text=otInk] (%s%s) at (%s,-1.1) {$%s$};" % (nom, cote, f(x0 + dx), el))
+            L.append(r"\draw[otNavy,line width=.8pt] (%sr) -- (%s%s);" % (nom, nom, cote))
+    L.append(r"\node[anchor=south,text=otNavy,font=\bfseries] at (%s,.45) {%s};" % (f(x0), titre))
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-2.55) {%s};" % (f(x0), verdict))
+    return L
+
+
+def cours_arbres():
+    L = arbre(0, "+", ("\\times", "4", "x"), "2", r"$4x + 2$", r"on calcule $4x$ d'abord ;\\la dernière opération est $+$ :\\c'est une \textbf{somme}", "a")
+    L += arbre(4.6, "\\times", "4", ("+", "x", "2"), r"$4(x + 2)$", r"on calcule $x + 2$ d'abord ;\\la dernière opération est $\times$ :\\c'est un \textbf{produit}", "b")
+    return tikz(L)
+
+
+def ex2880_q3():
+    L = aires([(3.4, "$x$"), (2.0, "$3$")], [(1.5, "$5$")], [["$5x$", "$15$"]], DEUX, cell_col=VERT)
+    L.append(r"\node[anchor=west,text=otOrange!85!black,align=left] at (5.75,.75) {Sami a écrit $3$\\au lieu de $15$ :\\il a oublié de\\multiplier $3$ par $5$};")
+    L.append(r"\node[anchor=north west,text=otGreenDark] at (0,-.2) {$5(x + 3) = 5x + 15$, puis $5x + 15 + 2x = 7x + 15$};")
+    return tikz(L)
+
+
+def ex2874_q4():
+    L = aires([(3.4, "$x$"), (2.0, "$3$")], [(1.2, "$2$")], [["$2x$", "$6$"]], DEUX, cell_col=VERT)
+    L.append(r"\node[anchor=north west,text=otGreenDark,align=left] at (0,-.2) {aire totale : $2(x + 3)$ ; somme des morceaux : $2x + 6$\\c'est vrai quelle que soit la longueur $x$};")
+    return tikz(L)
+
+
+FIGURES["cours_arbres"] = cours_arbres()
+FIGURES["ex2880_q3_corrige"] = ex2880_q3()
+FIGURES["ex2874_q4_corrige"] = ex2874_q4()

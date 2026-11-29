@@ -1,0 +1,24 @@
+# CM2 — 302 Comparer et mesurer des aires
+
+## Refonte du 10 novembre 2026
+
+Rédaction menée directement par Codex, sans sous-agent, suivant la nouvelle consigne du propriétaire. Le préparatif initial avait sauvegardé l'export dans `sauvegardes/302_source_initiale/` et converti une seule fois les contenus. Cette conversion n'a pas été relancée. Aucun accès à Django ou à la base pendant la rédaction ; aucun git.
+
+Cours et fiche entièrement réécrits : couvrir une surface ou suivre un bord, comparer sans nombres, compter des carreaux et des moitiés, encadrer une surface courbe, construire les unités carrées et les conversions, justifier les formules du rectangle/carré et décomposer une surface. L'encadrement par quadrillage, explicitement demandé par Éduscol, a été ajouté à la couverture initiale de la notion.
+
+Dix exercices distincts et 28 questions. Identifiants : 4078,4085,4074,4076,4083,4075,4080,4077,4092,4093 ; onze variantes retirées avec motif, aucun nouvel identifiant. Chaque question a méthode, étapes et résultat encadré ; chaque exercice a erreur fréquente et solution courte. La synthèse vérifie le pavage matériel avant l'achat de boîtes entières, puis le budget.
+
+23 figures originales à 24 emplacements : trois images de cours remplacées, une image d'exercice remplacée, vingt emplacements ajoutés. Les deux autres anciennes images d'exercices se trouvent dans les variantes retirées. Toutes les figures utiles sont présentes dans l'énoncé et complétées en vert dans la correction. Comparaisons sans mesures, pavages exacts, ovale encadré, contours et surfaces séparés. Compilation 23/23, sans avertissement ni tolérance ; largeurs 317 à 664 px. Trois planches de relecture inspectées intégralement, aucun chevauchement ni coupure observé.
+
+`verif_302.py` : 254 contrôles exacts réussis, dont 56 égalités extraites des textes et recalculées, conversions, aire de chaque polygone par une méthode indépendante, inclusion après rotation, recomposition du L, comptage géométrique exact des carreaux et demi-carreaux de l'ovale, minimum de boîtes et budget. Les sources sauvegardées sont identiques octet pour octet. Le contrôle vérifie aussi l'absence de caractères de contrôle et de commandes LaTeX tronquées.
+
+Contrôle navigateur final : zéro problème. 64 vues testées sur téléphone 390 px et ordinateur 1280 px, 51 captures finales conservées. Première passe : cours intégral, fiche et les dix énoncés/corrigés mobiles relus ; figures sans chevauchement, coupure ou réponse dans l'énoncé. Deux signes de multiplication mal échappés dans le script de rédaction ont été repérés visuellement puis corrigés ; contrôle ciblé ajouté. Le titre de synthèse a été simplifié. Seconde passe finale terminée sans problème ; les vues modifiées ont été relues. Nombres et unités liés par des espaces insécables, fiche courte. Journaux : `302_verification.log`, `302_captures.log`.
+
+**État : prêt**, aucun point bloquant. Publication après sauvegarde et simulation, puis vérification de la production.
+
+
+### Publication vérifiée — 302
+
+Mis en ligne et relu le 2026-11-10 à 14 h 26 (Paris). 1 cours, 1 fiche(s), 10 exercices ; 23 figures distinctes à 24 emplacements. **141 contrôles de relecture en production réussis** : titres, textes, énoncé affiché, dimensions, textes alternatifs et empreintes des images du stockage conformes aux fichiers validés.
+
+Sauvegarde intégrale avant écriture : `302_integrale_avant_publication_20261110-142442.json` dans `sauvegardes/`. Sauvegarde automatique de l'import : voir `etat.json`. Retrait de 11 variantes, avec sauvegarde dans `format_v1/sauvegardes/`. Cascade simulée : {'curriculum.Exercice': 11, 'curriculum.ExerciceImage': 2}. Journaux : `302_simulation.log`, `302_publication.log`, `302_retrait.log`, `302_relecture_publication.log` et JSON de preuve.

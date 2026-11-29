@@ -1,3 +1,212 @@
+=== Découverte - Bienaymé-Tchebychev pour une loi connue
+Id: 5556
+Difficulté: easy
+Image: v1_n98_ex5556_1_n1_loi.png,v1_n98_ex5556_2_n1_ecarts_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Le nombre $X$ de colis livrés en une heure par un livreur suit la loi suivante.
+
+| $x$ | $P(X = x)$ |
+|---|---|
+| $0$ | $0{,}05$ |
+| $1$ | $0{,}10$ |
+| $2$ | $0{,}20$ |
+| $3$ | $0{,}30$ |
+| $4$ | $0{,}20$ |
+| $5$ | $0{,}10$ |
+| $6$ | $0{,}05$ |
+
+[IMAGE_1]
+
+1. Calculer $E(X)$ et $V(X)$, puis $\sigma(X)$ arrondi au centième.
+2. On étudie l'écart $|X - 3| \ge 2$.
+   - a) À l'aide de l'inégalité de Bienaymé-Tchebychev, majorer $P\big(|X - 3| \ge 2\big)$.
+   - b) Calculer la valeur exacte de $P\big(|X - 3| \ge 2\big)$ et la comparer au majorant.
+3. Reprendre la question 2 avec $P\big(|X - 3| \ge 3\big)$.
+4. Minorer $P(1 \lt X \lt 5)$ avec l'inégalité de Bienaymé-Tchebychev, puis calculer sa valeur exacte.
+5. Que donne l'inégalité pour $P\big(|X - 3| \ge 1\big)$ ? Commenter.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Espérance, variance et écart type
+
+::: methode
+On applique les définitions : $E(X) = \sum x_i\,p_i$ et $V(X) = \sum (x_i - \mu)^2\,p_i$.
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(X) &= 0 \times 0{,}05 + 1 \times 0{,}10 \\
+&\quad + 2 \times 0{,}20 + 3 \times 0{,}30 \\
+&\quad + 4 \times 0{,}20 + 5 \times 0{,}10 \\
+&\quad + 6 \times 0{,}05 \\
+&= 0{,}1 + 0{,}4 + 0{,}9 \\
+&\quad + 0{,}8 + 0{,}5 + 0{,}3 \\
+&= 3
+\end{aligned}
+$$
+On pouvait le prévoir : la loi est symétrique par rapport à $3$.
+:::
+
+::: etape Variance
+Les écarts à $3$ valent $-3$, $-2$, $-1$, $0$, $1$, $2$ et $3$ :
+$$
+\begin{aligned}
+V(X) &= 9 \times 0{,}05 + 4 \times 0{,}10 \\
+&\quad + 1 \times 0{,}20 + 0 \times 0{,}30 \\
+&\quad + 1 \times 0{,}20 + 4 \times 0{,}10 \\
+&\quad + 9 \times 0{,}05 \\
+&= 0{,}45 + 0{,}4 + 0{,}2 + 0 \\
+&\quad + 0{,}2 + 0{,}4 + 0{,}45 \\
+&= 2{,}1
+\end{aligned}
+$$
+:::
+
+::: etape Écart type
+$$\sigma(X) = \sqrt{2{,}1} \approx 1{,}45$$
+:::
+
+::: resultat
+$E(X) = 3$, $V(X) = 2{,}1$ et $\sigma(X) \approx 1{,}45$.
+:::
+
+## Question 2 : Écart d'au moins $2$
+
+::: methode
+On majore avec l'inégalité de Bienaymé-Tchebychev, $P\big(|X - \mu| \ge \delta\big) \le \dfrac{V}{\delta^2}$. La valeur exacte se lit dans le tableau de la loi.
+:::
+
+::: etape a) Majorant
+Avec $\mu = 3$, $V = 2{,}1$ et $\delta = 2$ :
+$$
+\begin{aligned}
+P\big(|X - 3| \ge 2\big) &\le \frac{2{,}1}{2^2} \\
+&= \frac{2{,}1}{4} = 0{,}525
+\end{aligned}
+$$
+:::
+
+::: etape b) Valeur exacte
+$|X - 3| \ge 2$ signifie $X \le 1$ ou $X \ge 5$, donc $X \in \{0\,;1\,;5\,;6\}$ :
+$$
+\begin{aligned}
+P\big(|X - 3| \ge 2\big) &= 0{,}05 + 0{,}10 \\
+&\quad + 0{,}10 + 0{,}05 \\
+&= 0{,}3
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P\big(|X - 3| \ge 2\big) \le 0{,}525$ ; la valeur exacte est $0{,}3$, bien inférieure au majorant.
+:::
+
+::: attention Erreur fréquente
+Prendre le majorant pour la valeur exacte : l’inégalité ne donne qu’une borne ($0{,}525$) ; la vraie probabilité ($0{,}3$) peut être bien plus petite.
+:::
+
+## Question 3 : Écart d'au moins $3$
+
+::: methode
+Même démarche avec $\delta = 3$.
+:::
+
+::: etape Majorant
+$$
+\begin{aligned}
+P\big(|X - 3| \ge 3\big) &\le \frac{2{,}1}{3^2} \\
+&= \frac{7}{30} \approx 0{,}233
+\end{aligned}
+$$
+:::
+
+::: etape Valeur exacte
+$|X - 3| \ge 3$ signifie $X = 0$ ou $X = 6$ :
+$$P\big(|X - 3| \ge 3\big) = 0{,}05 + 0{,}05 = 0{,}1$$
+:::
+
+::: resultat
+$P\big(|X - 3| \ge 3\big) \le \frac{7}{30} \approx 0{,}233$ ; la valeur exacte est $0{,}1$.
+:::
+
+## Question 4 : Minorer $P(1 \lt X \lt 5)$
+
+::: methode
+On écrit l'événement comme un écart **strictement inférieur** à $\delta$, puis on utilise la forme équivalente : $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{\delta^2}$.
+:::
+
+::: etape Traduction
+$$
+\begin{aligned}
+1 \lt X \lt 5 &\iff -2 \lt X - 3 \lt 2 \\
+&\iff |X - 3| \lt 2
+\end{aligned}
+$$
+C'est l'événement contraire de celui de la question 2.
+:::
+
+::: etape Minoration
+$$
+\begin{aligned}
+P(1 \lt X \lt 5) &\ge 1 - \frac{2{,}1}{2^2} \\
+&= 1 - 0{,}525 = 0{,}475
+\end{aligned}
+$$
+:::
+
+::: etape Valeur exacte
+$$
+\begin{aligned}
+P(1 \lt X \lt 5) &= P(X = 2) \\
+&\quad + P(X = 3) \\
+&\quad + P(X = 4) \\
+&= 0{,}20 + 0{,}30 + 0{,}20 \\
+&= 0{,}7
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(1 \lt X \lt 5) \ge 0{,}475$ ; la valeur exacte est $0{,}7$.
+:::
+
+## Question 5 : Le cas $\delta = 1$
+
+::: methode
+On calcule le majorant et on le compare à $1$, car une probabilité est toujours inférieure ou égale à $1$.
+:::
+
+::: etape Majorant
+$$P\big(|X - 3| \ge 1\big) \le \frac{2{,}1}{1^2} = 2{,}1$$
+:::
+
+::: etape Commentaire
+Le majorant $2{,}1$ est supérieur à $1$ : l'inégalité n'apprend rien ici. Elle n'est utile que si $\delta^2 \gt V$, c'est-à-dire si $\delta$ dépasse l'écart type $\sigma \approx 1{,}45$. La valeur exacte est $P(X \ne 3) = 1 - 0{,}30 = 0{,}7$.
+:::
+
+::: resultat
+L'inégalité donne $P\big(|X - 3| \ge 1\big) \le 2{,}1$ : aucune information, car $\delta = 1$ est inférieur à l'écart type.
+:::
+
+::: retenir
+L'inégalité de Bienaymé-Tchebychev est valable pour **toute** loi, mais elle est souvent grossière : ici, les majorants $0{,}525$ et $0{,}233$ sont nettement plus grands que les valeurs exactes $0{,}3$ et $0{,}1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E(X) = 3$, $V(X) = 2{,}1$, $\sigma(X) \approx 1{,}45$.
+2. a) $P\big(|X - 3| \ge 2\big) \le 0{,}525$. b) Valeur exacte : $0{,}3$.
+3. $P\big(|X - 3| \ge 3\big) \le \frac{7}{30} \approx 0{,}233$ ; valeur exacte : $0{,}1$.
+4. $P(1 \lt X \lt 5) \ge 0{,}475$ ; valeur exacte : $0{,}7$.
+5. Majorant $2{,}1 \gt 1$ : aucune information ($\delta \lt \sigma$).
+
+===
+
 === Découverte - Fréquences et moyennes qui se stabilisent
 Id: 821
 Difficulté: easy
@@ -462,6 +671,377 @@ Solution:
 
 ===
 
+=== Entraînement - Inégalité de concentration pour un gain moyen
+Id: 5557
+Difficulté: medium
+Image: v1_n98_ex5557_1_n2_loi.png,v1_n98_ex5557_2_n2_intervalle_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Chaque jour, un placement rapporte un gain $Y$ (en euros, négatif en cas de perte) dont la loi est donnée ci-dessous. On admet que les gains des différents jours sont indépendants et suivent tous cette loi.
+
+| $y$ | $-1$ | $0$ | $4$ |
+|---|---|---|---|
+| $P(Y = y)$ | $0{,}5$ | $0{,}3$ | $0{,}2$ |
+
+[IMAGE_1]
+
+Pour $n \ge 1$, on note $M_n$ le gain moyen par jour sur $n$ jours.
+
+1. Calculer $E(Y)$, $V(Y)$ et $\sigma(Y)$.
+2. Donner $E(M_n)$ et $V(M_n)$ en fonction de $n$.
+3. Majorer $P\big(|M_n - 0{,}3| \ge 0{,}3\big)$ pour $n = 100$, puis pour $n = 1\,000$.
+4. En déduire une majoration de la probabilité que le gain moyen sur $1\,000$ jours soit négatif ou nul.
+5. On cherche un intervalle de fluctuation du gain.
+   - a) Déterminer un réel $\delta$, arrondi au centième par excès, tel que $P\big(|M_{1\,000} - 0{,}3| \ge \delta\big) \le 0{,}05$.
+   - b) En déduire un intervalle qui contient le gain total sur $1\,000$ jours avec une probabilité d'au moins $0{,}95$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Espérance, variance et écart type de $Y$
+
+::: methode
+On applique les définitions, en calculant d'abord les écarts à l'espérance.
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(Y) &= -1 \times 0{,}5 + 0 \times 0{,}3 + 4 \times 0{,}2 \\
+&= -0{,}5 + 0{,}8 = 0{,}3
+\end{aligned}
+$$
+:::
+
+::: etape Variance
+Les écarts à $0{,}3$ valent $-1{,}3$, $-0{,}3$ et $3{,}7$ :
+$$
+\begin{aligned}
+V(Y) &= 0{,}5 \times 1{,}69 + 0{,}3 \times 0{,}09 \\
+&\quad + 0{,}2 \times 13{,}69 \\
+&= 0{,}845 + 0{,}027 + 2{,}738 \\
+&= 3{,}61
+\end{aligned}
+$$
+:::
+
+::: etape Écart type
+$$\sigma(Y) = \sqrt{3{,}61} = 1{,}9$$
+:::
+
+::: resultat
+$E(Y) = 0{,}3$ euro, $V(Y) = 3{,}61$ et $\sigma(Y) = 1{,}9$ euro.
+:::
+
+## Question 2 : Espérance et variance de $M_n$
+
+::: methode
+$M_n$ est la moyenne d'un échantillon de taille $n$ de la loi de $Y$ : $E(M_n) = E(Y)$ et $V(M_n) = \dfrac{V(Y)}{n}$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+E(M_n) &= 0{,}3 \\
+V(M_n) &= \frac{3{,}61}{n}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(M_n) = 0{,}3$ et $V(M_n) = \dfrac{3{,}61}{n}$.
+:::
+
+## Question 3 : Inégalité de concentration
+
+::: methode
+$P\big(|M_n - \mu| \ge \delta\big) \le \dfrac{V}{n\delta^2}$, avec $V = 3{,}61$ et $\delta = 0{,}3$.
+:::
+
+::: etape Pour $n = 100$
+$$
+\begin{aligned}
+P\big(|M_{100} - 0{,}3| \ge 0{,}3\big) &\le \frac{3{,}61}{100 \times 0{,}09} \\
+&= \frac{3{,}61}{9} \approx 0{,}401
+\end{aligned}
+$$
+:::
+
+::: etape Pour $n = 1\,000$
+$$
+\begin{aligned}
+P\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big) &\le \frac{3{,}61}{1\,000 \times 0{,}09} \\
+&= \frac{3{,}61}{90} \approx 0{,}040
+\end{aligned}
+$$
+:::
+
+::: resultat
+Majorants : environ $0{,}401$ pour $n = 100$ et $0{,}040$ pour $n = 1\,000$. Multiplier $n$ par $10$ divise le majorant par $10$.
+:::
+
+## Question 4 : Gain moyen négatif ou nul
+
+::: methode
+On montre que l'événement $(M_{1\,000} \le 0)$ est **inclus** dans l'événement $\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big)$.
+:::
+
+::: etape Inclusion
+Si $M_{1\,000} \le 0$, alors $M_{1\,000} - 0{,}3 \le -0{,}3$, donc $|M_{1\,000} - 0{,}3| \ge 0{,}3$. Par conséquent,
+$$
+\begin{aligned}
+P(M_{1\,000} \le 0) &\le P\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big) \\
+&\le \frac{3{,}61}{90} \approx 0{,}040
+\end{aligned}
+$$
+:::
+
+::: resultat
+La probabilité que le gain moyen sur $1\,000$ jours soit négatif ou nul est au plus $\dfrac{3{,}61}{90} \approx 0{,}040$.
+:::
+
+::: attention
+L'événement $(M_{1\,000} \le 0)$ ne correspond qu'à **un seul côté** de l'écart : on ne peut pas l'écrire comme une égalité avec $\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big)$, seulement comme une inclusion, d'où une inégalité.
+:::
+
+## Question 5 : Intervalle pour le gain total
+
+::: methode
+On cherche $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}05$, puis on passe de la moyenne $M_{1\,000}$ au total $S = 1\,000\,M_{1\,000}$.
+:::
+
+::: etape a) Condition sur $\delta$
+$$
+\begin{aligned}
+&\frac{3{,}61}{1\,000\,\delta^2} \le 0{,}05 \\
+\iff\ &\delta^2 \ge \frac{3{,}61}{50} = 0{,}072\,2 \\
+\iff\ &\delta \ge \sqrt{0{,}072\,2} \approx 0{,}268\,7
+\end{aligned}
+$$
+On prend $\delta = 0{,}27$ (arrondi **par excès**, pour garder la garantie).
+:::
+
+::: etape b) Intervalle pour la moyenne
+Avec une probabilité d'au moins $0{,}95$, $|M_{1\,000} - 0{,}3| \lt 0{,}27$, soit
+$$0{,}03 \lt M_{1\,000} \lt 0{,}57$$
+:::
+
+::: etape b) Intervalle pour le total
+Le gain total est $S = 1\,000\,M_{1\,000}$ : en multipliant par $1\,000 \gt 0$,
+$$30 \lt S \lt 570$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\delta = 0{,}27$ ; avec une probabilité d'au moins $0{,}95$, le gain total sur $1\,000$ jours est strictement compris entre $30$ et $570$ euros.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E(Y) = 0{,}3$, $V(Y) = 3{,}61$, $\sigma(Y) = 1{,}9$.
+2. $E(M_n) = 0{,}3$ et $V(M_n) = \frac{3{,}61}{n}$.
+3. $n = 100$ : $\frac{3{,}61}{9} \approx 0{,}401$ ; $n = 1\,000$ : $\frac{3{,}61}{90} \approx 0{,}040$.
+4. $(M_{1\,000} \le 0) \subset \big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big)$ : probabilité au plus $0{,}040$.
+5. a) $\delta \ge \sqrt{0{,}072\,2} \approx 0{,}268\,7$ : $\delta = 0{,}27$. b) Gain total strictement entre $30$ et $570$ euros, avec une probabilité d'au moins $0{,}95$.
+
+===
+
+=== Entraînement - Simulation et loi faible des grands nombres
+Id: 5558
+Difficulté: medium
+Image: v1_n98_ex5558_1_n3_comparaison_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Une roue de loterie est partagée en $5$ secteurs identiques, dont un seul est rouge. On la fait tourner $n$ fois (lancers indépendants) et l'on note $S_n$ le nombre de résultats « rouge » et $F_n = \dfrac{S_n}{n}$ leur fréquence. On simule cette expérience en Python.
+
+```python
+from random import randint
+
+def rouges(n):
+    s = 0
+    for i in range(n):
+        if randint(1, 5) == 1:
+            s = s + 1
+    return s
+
+def ecarts(n, N):
+    c = 0
+    for k in range(N):
+        s = rouges(n)
+        if abs(20 * s - 4 * n) >= n:
+            c = c + 1
+    return c / N
+```
+
+1. Donner la loi de $S_n$, puis $E(F_n)$ et $V(F_n)$.
+2. Montrer que le test `abs(20 * s - 4 * n) >= n` traduit l'événement $|F_n - 0{,}2| \ge 0{,}05$. Pourquoi ne pas écrire `abs(s / n - 0.2) >= 0.05` ?
+3. Que représente le nombre renvoyé par `ecarts(n, 1000)` ?
+4. Une exécution a donné les résultats du tableau ci-dessous. Calculer, pour chaque valeur de $n$, le majorant de $P\big(|F_n - 0{,}2| \ge 0{,}05\big)$ donné par l'inégalité de concentration, et le comparer au résultat de la simulation.
+
+| $n$ | `ecarts(n, 1000)` |
+|---|---|
+| $50$ | $0{,}398$ |
+| $100$ | $0{,}25$ |
+| $200$ | $0{,}091$ |
+| $500$ | $0{,}004$ |
+| $1\,000$ | $0$ |
+
+5. Quelle propriété du cours ces résultats illustrent-ils ?
+6. On fait tourner une vraie roue $1\,000$ fois et l'on obtient $254$ fois « rouge ». Peut-on soupçonner que la roue est truquée ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Loi de $S_n$, espérance et variance de $F_n$
+
+::: methode
+$S_n$ compte les succès de $n$ épreuves de Bernoulli indépendantes de paramètre $p = \dfrac{1}{5} = 0{,}2$.
+:::
+
+::: etape Loi de $S_n$
+$S_n$ suit la loi binomiale $\mathcal{B}(n\,;0{,}2)$ : $E(S_n) = 0{,}2n$ et $V(S_n) = n \times 0{,}2 \times 0{,}8 = 0{,}16n$.
+:::
+
+::: etape Fréquence $F_n = \dfrac{S_n}{n}$
+$$
+\begin{aligned}
+E(F_n) &= \frac{0{,}2n}{n} = 0{,}2 \\
+V(F_n) &= \frac{0{,}16n}{n^2} = \frac{0{,}16}{n}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$S_n \sim \mathcal{B}(n\,;0{,}2)$, $E(F_n) = 0{,}2$ et $V(F_n) = \dfrac{0{,}16}{n}$.
+:::
+
+## Question 2 : Traduction du test
+
+::: methode
+On multiplie l'inégalité par le nombre positif $20n$ pour n'avoir que des entiers.
+:::
+
+::: etape Équivalences
+$$
+\begin{aligned}
+&\left|\frac{s}{n} - 0{,}2\right| \ge 0{,}05 \\
+\iff\ &|s - 0{,}2n| \ge 0{,}05n \\
+\iff\ &|20s - 4n| \ge n
+\end{aligned}
+$$
+:::
+
+::: etape Pourquoi des entiers ?
+`s` et `n` sont des entiers : le calcul `abs(20 * s - 4 * n)` est exact. Avec des nombres décimaux, la machine fait des erreurs d'arrondi : pour $s = 25$ et $n = 100$, l'écart vaut exactement $0{,}05$, mais `abs(25 / 100 - 0.2)` vaut `0.04999999999999999`, et le test `>= 0.05` répondrait à tort `False`.
+:::
+
+::: resultat
+Le test `abs(20 * s - 4 * n) >= n` équivaut à $|F_n - 0{,}2| \ge 0{,}05$, sans erreur d'arrondi.
+:::
+
+## Question 3 : Rôle de `ecarts(n, 1000)`
+
+::: methode
+On lit le programme : chaque passage dans la boucle simule un échantillon de $n$ lancers.
+:::
+
+::: etape Lecture du programme
+La fonction simule $N = 1\,000$ échantillons de $n$ lancers, compte ceux dont la fréquence de « rouge » s'écarte de $0{,}2$ d'au moins $0{,}05$, puis divise par $N$.
+:::
+
+::: resultat
+`ecarts(n, 1000)` est la proportion d'échantillons, sur $1\,000$, pour lesquels $|F_n - 0{,}2| \ge 0{,}05$ : c'est une estimation de $P\big(|F_n - 0{,}2| \ge 0{,}05\big)$.
+:::
+
+## Question 4 : Comparaison avec l'inégalité de concentration
+
+::: methode
+$P\big(|F_n - p| \ge \delta\big) \le \dfrac{p(1 - p)}{n\delta^2}$ avec $p(1 - p) = 0{,}16$ et $\delta^2 = 0{,}05^2 = 0{,}002\,5$.
+:::
+
+::: etape Majorant en fonction de $n$
+$$
+\frac{0{,}16}{n \times 0{,}002\,5} = \frac{64}{n}
+$$
+:::
+
+::: etape Tableau comparatif
+| $n$ | majorant $\frac{64}{n}$ | simulation |
+|---|---|---|
+| $50$ | $1{,}28$ | $0{,}398$ |
+| $100$ | $0{,}64$ | $0{,}25$ |
+| $200$ | $0{,}32$ | $0{,}091$ |
+| $500$ | $0{,}128$ | $0{,}004$ |
+| $1\,000$ | $0{,}064$ | $0$ |
+:::
+
+[IMAGE_1]
+
+::: etape Commentaire
+- Pour $n = 50$, le majorant $1{,}28$ dépasse $1$ : l'inégalité n'apprend rien.
+- Pour les autres valeurs, la proportion simulée est toujours inférieure au majorant, souvent très largement : la majoration est grossière.
+- Les valeurs exactes, calculées avec la loi binomiale, sont environ $0{,}376$, $0{,}260$, $0{,}092$, $0{,}006$ et $0{,}000\,1$ : la simulation en donne une bonne estimation.
+:::
+
+::: resultat
+Majorants : $1{,}28$ ; $0{,}64$ ; $0{,}32$ ; $0{,}128$ ; $0{,}064$. La simulation reste sous le majorant, qui est très large.
+:::
+
+## Question 5 : Loi des grands nombres
+
+::: methode
+On regarde comment évoluent les résultats quand $n$ augmente.
+:::
+
+::: etape Interprétation
+Quand $n$ augmente, la proportion d'échantillons dont la fréquence s'écarte de $0{,}2$ d'au moins $0{,}05$ diminue et devient presque nulle. Le majorant $\dfrac{64}{n}$ tend lui aussi vers $0$.
+:::
+
+::: resultat
+C'est la loi faible des grands nombres : pour tout $\delta \gt 0$, $\lim\limits_{n \to +\infty} P\big(|F_n - 0{,}2| \ge \delta\big) = 0$. La fréquence de « rouge » se rapproche de la probabilité $0{,}2$.
+:::
+
+::: attention
+Une simulation illustre la loi des grands nombres, elle ne la démontre pas : une autre exécution donnerait d'autres résultats, proches de ceux-ci.
+:::
+
+## Question 6 : Une roue suspecte ?
+
+::: methode
+On calcule l'écart entre la fréquence observée et $0{,}2$, puis on majore la probabilité d'un tel écart **si la roue est équilibrée**.
+:::
+
+::: etape Écart observé
+$$
+\begin{aligned}
+f &= \frac{254}{1\,000} = 0{,}254 \\
+|f - 0{,}2| &= 0{,}054 \ge 0{,}05
+\end{aligned}
+$$
+:::
+
+::: etape Probabilité d'un tel écart
+Si la roue est équilibrée, d'après la question 4 :
+$$P\big(|F_{1\,000} - 0{,}2| \ge 0{,}05\big) \le 0{,}064$$
+(et la valeur exacte est de l'ordre de $0{,}000\,1$).
+:::
+
+::: resultat
+Un tel écart aurait une probabilité au plus égale à $0{,}064$ avec une roue équilibrée : le résultat est surprenant, et l'on peut soupçonner que la roue est truquée (sans en avoir la preuve).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S_n \sim \mathcal{B}(n\,;0{,}2)$ ; $E(F_n) = 0{,}2$ et $V(F_n) = \frac{0{,}16}{n}$.
+2. $\left|\frac{s}{n} - 0{,}2\right| \ge 0{,}05 \iff |20s - 4n| \ge n$ ; les entiers évitent les erreurs d'arrondi.
+3. La proportion d'échantillons de taille $n$ (sur $1\,000$) dont la fréquence s'écarte de $0{,}2$ d'au moins $0{,}05$.
+4. Majorants $\frac{64}{n}$ : $1{,}28$ ; $0{,}64$ ; $0{,}32$ ; $0{,}128$ ; $0{,}064$, toujours supérieurs aux résultats simulés.
+5. La loi faible des grands nombres.
+6. $|0{,}254 - 0{,}2| = 0{,}054 \ge 0{,}05$, probabilité au plus $0{,}064$ pour une roue équilibrée : la roue est suspecte.
+
+===
+
 === Entraînement - Taille d'échantillon suffisante
 Id: 823
 Difficulté: medium
@@ -622,6 +1202,151 @@ Solution:
 3. $V = \dfrac{35}{12}$ et $n \ge \dfrac{350}{3} \approx 116{,}7$ : $n \ge 117$.
 4. $n \ge 10\,000$.
 5. $n \ge \dfrac{7\,000}{3} \approx 2\,333{,}3$ : $n \ge 2\,334$.
+
+===
+
+=== Problème - Bienaymé-Tchebychev face à la loi binomiale
+Id: 5560
+Difficulté: hard
+Image: v1_n98_ex5560_1_n5_loi.png,v1_n98_ex5560_2_n5_ecarts_corrige.png,v1_n98_ex5560_3_n5_intervalles_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Un télévendeur passe $50$ appels par jour. Chaque appel aboutit à une vente avec la probabilité $0{,}2$, indépendamment des autres. On note $X$ le nombre de ventes dans une journée. La figure donne la loi de $X$.
+
+[IMAGE_1]
+
+1. Donner la loi de $X$, son espérance et sa variance.
+2. À l'aide de l'inégalité de Bienaymé-Tchebychev, majorer $P\big(|X - 10| \ge 5\big)$.
+3. À la calculatrice, calculer $P(X \le 5)$ et $P(X \ge 15)$, arrondies au millième, puis $P\big(|X - 10| \ge 5\big)$. Comparer au majorant.
+4. On cherche un intervalle qui contient $X$ avec une probabilité d'au moins $0{,}95$.
+   - a) Avec l'inégalité de Bienaymé-Tchebychev, déterminer le plus petit entier $\delta$ tel que $P\big(|X - 10| \ge \delta\big) \le 0{,}05$. En déduire un intervalle d'entiers qui contient $X$ avec une probabilité d'au moins $0{,}95$.
+   - b) À la calculatrice, on obtient $P\big(|X - 10| \ge 6\big) \approx 0{,}049$. Quel intervalle d'entiers contient $X$ avec une probabilité d'au moins $0{,}95$ ? Comparer.
+5. Quel est alors l'intérêt de l'inégalité de Bienaymé-Tchebychev ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Loi, espérance et variance de $X$
+
+::: methode
+On reconnaît un schéma de Bernoulli : $50$ épreuves identiques et indépendantes, à deux issues.
+:::
+
+::: etape Loi de $X$
+$X$ compte les succès (« vente ») de $50$ épreuves de Bernoulli indépendantes de paramètre $0{,}2$ : $X$ suit la loi binomiale $\mathcal{B}(50\,;0{,}2)$.
+:::
+
+::: etape Espérance et variance
+$$
+\begin{aligned}
+E(X) &= 50 \times 0{,}2 = 10 \\
+V(X) &= 50 \times 0{,}2 \times 0{,}8 = 8
+\end{aligned}
+$$
+:::
+
+::: resultat
+$X \sim \mathcal{B}(50\,;0{,}2)$, $E(X) = 10$ et $V(X) = 8$.
+:::
+
+## Question 2 : Majorant de Bienaymé-Tchebychev
+
+::: methode
+$P\big(|X - \mu| \ge \delta\big) \le \dfrac{V}{\delta^2}$ avec $\mu = 10$, $V = 8$ et $\delta = 5$.
+:::
+
+::: etape Calcul
+$$
+P\big(|X - 10| \ge 5\big) \le \frac{8}{5^2} = \frac{8}{25} = 0{,}32
+$$
+:::
+
+::: resultat
+$P\big(|X - 10| \ge 5\big) \le 0{,}32$.
+:::
+
+## Question 3 : Valeur exacte
+
+::: methode
+$|X - 10| \ge 5$ signifie $X \le 5$ ou $X \ge 15$ : deux événements incompatibles, dont on ajoute les probabilités (fonction de répartition de la loi binomiale).
+:::
+
+::: etape Calculs à la calculatrice
+$$
+\begin{aligned}
+P(X \le 5) &\approx 0{,}048 \\
+P(X \ge 15) &= 1 - P(X \le 14) \approx 0{,}061
+\end{aligned}
+$$
+:::
+
+::: etape Somme
+$$
+\begin{aligned}
+P\big(|X - 10| \ge 5\big) &= P(X \le 5) \\
+&\quad + P(X \ge 15) \\
+&\approx 0{,}109
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P\big(|X - 10| \ge 5\big) \approx 0{,}109$ : environ trois fois moins que le majorant $0{,}32$.
+:::
+
+::: attention
+$P(X \ge 15) = 1 - P(X \le 14)$, et non $1 - P(X \le 15)$ : on retire tous les entiers **strictement** inférieurs à $15$.
+:::
+
+## Question 4 : Intervalle contenant $X$ à $95\,\%$
+
+::: methode
+On cherche $\delta$ tel que $P\big(|X - 10| \ge \delta\big) \le 0{,}05$ : alors $P\big(|X - 10| \lt \delta\big) \ge 0{,}95$.
+:::
+
+::: etape a) Avec Bienaymé-Tchebychev
+$$
+\begin{aligned}
+\frac{8}{\delta^2} \le 0{,}05 &\iff \delta^2 \ge 160 \\
+&\iff \delta \ge \sqrt{160} \approx 12{,}6
+\end{aligned}
+$$
+Le plus petit entier est $\delta = 13$. Alors $P\big(|X - 10| \lt 13\big) \ge 0{,}95$, c'est-à-dire $-3 \lt X \lt 23$ ; comme $X \ge 0$ est entier, $X \in \{0\,;1\,;\dots\,;22\}$.
+:::
+
+::: etape b) Avec la loi binomiale
+$P\big(|X - 10| \ge 6\big) \approx 0{,}049 \le 0{,}05$, alors que $P\big(|X - 10| \ge 5\big) \approx 0{,}109 \gt 0{,}05$. Donc $P\big(|X - 10| \lt 6\big) \approx 0{,}951$ : $4 \lt X \lt 16$, soit $X \in \{5\,;6\,;\dots\,;15\}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Bienaymé-Tchebychev garantit $0 \le X \le 22$ (au moins $95\,\%$) ; la loi binomiale donne $5 \le X \le 15$ (environ $95\,\%$) : un intervalle deux fois plus court.
+:::
+
+## Question 5 : Intérêt de l'inégalité
+
+::: methode
+On compare ce dont chaque méthode a besoin.
+:::
+
+::: etape Universalité
+Le calcul exact demande de connaître **la loi** de $X$. L'inégalité de Bienaymé-Tchebychev n'utilise que l'espérance et la variance : elle s'applique à **toute** variable aléatoire, même de loi inconnue, et elle permet de démontrer des résultats généraux, comme la loi des grands nombres.
+:::
+
+::: resultat
+Elle est grossière, mais universelle et simple : c'est un outil de démonstration et une garantie valable sans connaître la loi.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X \sim \mathcal{B}(50\,;0{,}2)$, $E(X) = 10$, $V(X) = 8$.
+2. $P\big(|X - 10| \ge 5\big) \le \frac{8}{25} = 0{,}32$.
+3. $P(X \le 5) \approx 0{,}048$, $P(X \ge 15) \approx 0{,}061$, donc $P\big(|X - 10| \ge 5\big) \approx 0{,}109$, environ trois fois moins que $0{,}32$.
+4. a) $\delta = 13$ : $X \in \{0\,;\dots\,;22\}$ avec une probabilité d'au moins $0{,}95$. b) $X \in \{5\,;\dots\,;15\}$ avec une probabilité d'environ $0{,}951$ : intervalle bien plus court.
+5. Elle ne demande que $E(X)$ et $V(X)$ : elle vaut pour toute loi.
 
 ===
 
@@ -801,5 +1526,498 @@ Solution:
 3. $P(F \ge 0{,}08) \le \dfrac{0{,}047\,5}{0{,}9} \approx 0{,}053$.
 4. $n \ge 2\,000$.
 5. $[9{,}73\,;9{,}91]$.
+
+===
+
+=== Problème - Taille d'échantillon et coût d'un sondage
+Id: 5559
+Difficulté: hard
+Image: v1_n98_ex5559_1_n4_parabole_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Une mairie veut estimer la proportion $p$ d'habitants qui se rendent au travail à vélo. Elle interroge $n$ habitants choisis au hasard (on assimile ces choix à des tirages indépendants) et note $F_n$ la fréquence des cyclistes dans l'échantillon. Chaque entretien coûte $3$ euros.
+
+1. Une majoration indépendante de $p$.
+   - a) Rappeler $E(F_n)$ et $V(F_n)$.
+   - b) Montrer que, pour tout $p \in [0\,;1]$, $p(1 - p) \le \dfrac{1}{4}$.
+   - c) En déduire que, pour tout $\delta \gt 0$, $P\big(|F_n - p| \ge \delta\big) \le \dfrac{1}{4n\delta^2}$.
+2. La mairie veut une précision $\delta = 0{,}05$ avec un risque d'au plus $0{,}05$. Déterminer une taille d'échantillon suffisante et le coût du sondage.
+3. Même question pour une précision deux fois meilleure, $\delta = 0{,}025$. Commenter.
+4. Le budget est limité à $4\,500$ euros. Quelle précision $\delta$ (arrondie au millième par excès) peut-on garantir avec un risque d'au plus $0{,}05$ ?
+5. Une étude antérieure montre que $p \le 0{,}1$.
+   - a) Montrer qu'alors $p(1 - p) \le 0{,}09$.
+   - b) En déduire une taille d'échantillon suffisante pour une précision $\delta = 0{,}02$ avec un risque d'au plus $0{,}05$, et la comparer à celle obtenue sans cette information.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une majoration indépendante de $p$
+
+::: methode
+$F_n$ est la fréquence d'un échantillon de Bernoulli de paramètre $p$ ; on majore $p(1 - p)$ par une forme canonique.
+:::
+
+::: etape a) Espérance et variance
+$nF_n$ suit la loi $\mathcal{B}(n\,;p)$, donc
+$$
+\begin{aligned}
+E(F_n) &= p \\
+V(F_n) &= \frac{p(1 - p)}{n}
+\end{aligned}
+$$
+:::
+
+::: etape b) Forme canonique
+$$
+\begin{aligned}
+p(1 - p) &= -p^2 + p \\
+&= \frac{1}{4} - \left(p - \frac{1}{2}\right)^2
+\end{aligned}
+$$
+Un carré est positif, donc $p(1 - p) \le \dfrac{1}{4}$, avec égalité pour $p = \dfrac{1}{2}$.
+:::
+
+::: etape c) Inégalité de concentration
+$$
+\begin{aligned}
+P\big(|F_n - p| \ge \delta\big) &\le \frac{p(1 - p)}{n\delta^2} \\
+&\le \frac{1}{4n\delta^2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(F_n) = p$, $V(F_n) = \dfrac{p(1 - p)}{n}$ et $P\big(|F_n - p| \ge \delta\big) \le \dfrac{1}{4n\delta^2}$, quelle que soit la valeur inconnue de $p$.
+:::
+
+## Question 2 : Précision $0{,}05$
+
+::: methode
+Condition suffisante : $\dfrac{1}{4n\delta^2} \le \alpha$, soit $n \ge \dfrac{1}{4\alpha\delta^2}$.
+:::
+
+::: etape Taille suffisante
+$$
+\begin{aligned}
+n &\ge \frac{1}{4 \times 0{,}05 \times 0{,}05^2} \\
+&= \frac{1}{0{,}000\,5} = 2\,000
+\end{aligned}
+$$
+:::
+
+::: etape Coût
+$2\,000 \times 3 = 6\,000$ euros.
+:::
+
+::: resultat
+$2\,000$ entretiens suffisent, pour un coût de $6\,000$ euros.
+:::
+
+## Question 3 : Précision $0{,}025$
+
+::: methode
+Même calcul ; on observe l'effet de $\delta$ au carré.
+:::
+
+::: etape Taille suffisante
+$$
+\begin{aligned}
+n &\ge \frac{1}{4 \times 0{,}05 \times 0{,}025^2} \\
+&= \frac{1}{0{,}000\,125} = 8\,000
+\end{aligned}
+$$
+:::
+
+::: etape Coût et commentaire
+$8\,000 \times 3 = 24\,000$ euros. Diviser la précision $\delta$ par $2$ oblige à multiplier $n$ par $2^2 = 4$, et donc le coût aussi.
+:::
+
+::: resultat
+$8\,000$ entretiens, soit $24\,000$ euros : une précision deux fois meilleure coûte quatre fois plus cher.
+:::
+
+## Question 4 : Budget de $4\,500$ euros
+
+::: methode
+On calcule le nombre d'entretiens possibles, puis on résout $\dfrac{1}{4n\delta^2} \le 0{,}05$ en $\delta$.
+:::
+
+::: etape Nombre d'entretiens
+$\dfrac{4\,500}{3} = 1\,500$ : on peut interroger $n = 1\,500$ habitants.
+:::
+
+::: etape Précision garantie
+$$
+\begin{aligned}
+&\frac{1}{4 \times 1\,500 \times \delta^2} \le 0{,}05 \\
+\iff\ &\delta^2 \ge \frac{1}{300} \\
+\iff\ &\delta \ge \frac{1}{\sqrt{300}} \approx 0{,}057\,7
+\end{aligned}
+$$
+:::
+
+::: resultat
+Avec $1\,500$ entretiens, on peut garantir une précision $\delta = 0{,}058$ avec un risque d'au plus $0{,}05$.
+:::
+
+::: attention
+On arrondit $\delta$ **par excès** : avec $\delta = 0{,}057$, on aurait $\delta^2 \lt \frac{1}{300}$, et la garantie ne serait plus assurée.
+:::
+
+## Question 5 : Utiliser l'information $p \le 0{,}1$
+
+::: methode
+La fonction $p \mapsto p(1 - p)$ est croissante sur $\left[0\,;\frac{1}{2}\right]$ : sur $[0\,;0{,}1]$, elle est majorée par sa valeur en $0{,}1$.
+:::
+
+::: etape a) Majoration de $p(1 - p)$
+La parabole d'équation $y = p(1 - p)$ a pour sommet le point d'abscisse $\frac{1}{2}$ et elle est tournée vers le bas : la fonction est croissante sur $\left[0\,;\frac{1}{2}\right]$. Pour $0 \le p \le 0{,}1$ :
+$$p(1 - p) \le 0{,}1 \times 0{,}9 = 0{,}09$$
+:::
+
+[IMAGE_1]
+
+::: etape b) Taille avec l'information
+$$
+\begin{aligned}
+n &\ge \frac{0{,}09}{0{,}05 \times 0{,}02^2} \\
+&= \frac{0{,}09}{0{,}000\,02} = 4\,500
+\end{aligned}
+$$
+:::
+
+::: etape b) Taille sans l'information
+$$
+\begin{aligned}
+n &\ge \frac{1}{4 \times 0{,}05 \times 0{,}02^2} \\
+&= \frac{1}{0{,}000\,08} = 12\,500
+\end{aligned}
+$$
+:::
+
+::: resultat
+$p(1 - p) \le 0{,}09$ ; $4\,500$ entretiens suffisent ($13\,500$ euros) au lieu de $12\,500$ ($37\,500$ euros) sans l'information $p \le 0{,}1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $E(F_n) = p$, $V(F_n) = \frac{p(1 - p)}{n}$. b) $p(1 - p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2 \le \frac{1}{4}$. c) Inégalité de concentration et majoration de $p(1 - p)$.
+2. $n \ge 2\,000$ : $6\,000$ euros.
+3. $n \ge 8\,000$ : $24\,000$ euros (précision $\times 2$, coût $\times 4$).
+4. $n = 1\,500$ : $\delta \ge \frac{1}{\sqrt{300}} \approx 0{,}057\,7$, soit $\delta = 0{,}058$.
+5. a) $p(1 - p) \le 0{,}1 \times 0{,}9 = 0{,}09$. b) $n \ge 4\,500$ au lieu de $12\,500$.
+
+===
+
+=== Type examen - Jeu en ligne : binomiale et concentration
+Id: 5561
+Difficulté: hard
+Image: v1_n98_ex5561_1_n6_arbre_corrige.png,v1_n98_ex5561_2_n6_loi_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Un jeu en ligne propose deux niveaux. À chaque partie, le joueur choisit le niveau facile avec la probabilité $0{,}6$, sinon le niveau difficile. Il gagne une partie de niveau facile avec la probabilité $0{,}4$ et une partie de niveau difficile avec la probabilité $0{,}15$. On note $F$ l'événement « le joueur choisit le niveau facile » et $G$ l'événement « le joueur gagne la partie ».
+
+**Partie A : une partie**
+
+**A1.** Construire un arbre pondéré décrivant la situation.
+
+**A2.** Montrer que $P(G) = 0{,}3$.
+
+**A3.** Le joueur a gagné la partie. Quelle est la probabilité qu'il ait choisi le niveau facile ?
+
+**Partie B : vingt parties**
+
+Le joueur joue $20$ parties, indépendantes les unes des autres. On note $X$ le nombre de parties gagnées.
+
+**B1.** Justifier que $X$ suit une loi binomiale dont on précisera les paramètres.
+
+**B2.** Calculer $P(X = 6)$ et $P(X \ge 10)$, arrondies au millième.
+
+**B3.** Calculer $E(X)$ et $V(X)$.
+
+**B4.** À l'aide de l'inégalité de Bienaymé-Tchebychev, minorer $P(3 \le X \le 9)$. Comparer à la valeur exacte $P(3 \le X \le 9) \approx 0{,}917$.
+
+**B5.** Une partie gagnée rapporte $5$ points, une partie perdue en retire $1$. Exprimer le total $T$ de points sur les $20$ parties en fonction de $X$, puis calculer $E(T)$ et $P(T \gt 0)$.
+
+**Partie C : beaucoup de parties**
+
+On note $Y$ le nombre de points obtenus lors d'une partie ($5$ ou $-1$) et $M_n$ la moyenne des points obtenus sur $n$ parties indépendantes.
+
+**C1.** Calculer $E(Y)$ et $V(Y)$.
+
+**C2.** À l'aide de l'inégalité de concentration, déterminer un nombre $n$ de parties qui garantit $P(M_n \le 0) \le 0{,}05$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : une partie
+
+## Question A1 : Arbre pondéré
+
+::: methode
+Premier niveau : le choix du niveau ($F$ ou $\overline{F}$) ; second niveau : le résultat ($G$ ou $\overline{G}$), avec les probabilités conditionnelles. Les branches issues d'un même nœud ont une somme égale à $1$.
+:::
+
+::: etape Probabilités des branches
+- $P(F) = 0{,}6$ et $P\big(\overline{F}\big) = 0{,}4$ ;
+- $P_F(G) = 0{,}4$ et $P_F\big(\overline{G}\big) = 0{,}6$ ;
+- $P_{\overline{F}}(G) = 0{,}15$ et $P_{\overline{F}}\big(\overline{G}\big) = 0{,}85$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+L'arbre est donné ci-dessus ; en vert, les probabilités des chemins menant à $G$.
+:::
+
+## Question A2 : Probabilité de gagner
+
+::: methode
+Formule des probabilités totales : $F$ et $\overline{F}$ forment une partition de l'univers.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P(G) &= P(F \cap G) + P\big(\overline{F} \cap G\big) \\
+&= 0{,}6 \times 0{,}4 + 0{,}4 \times 0{,}15 \\
+&= 0{,}24 + 0{,}06 = 0{,}3
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(G) = 0{,}3$.
+:::
+
+## Question A3 : Probabilité conditionnelle
+
+::: methode
+On cherche $P_G(F) = \dfrac{P(F \cap G)}{P(G)}$ (le joueur **a gagné** : on conditionne par $G$).
+:::
+
+::: etape Calcul
+$$P_G(F) = \frac{0{,}24}{0{,}3} = 0{,}8$$
+:::
+
+::: resultat
+Sachant que le joueur a gagné, il a choisi le niveau facile avec la probabilité $0{,}8$.
+:::
+
+::: attention
+Ne pas confondre $P_G(F) = 0{,}8$ et $P_F(G) = 0{,}4$ : la condition est l'événement placé en indice.
+:::
+
+## Partie B : vingt parties
+
+## Question B1 : Loi de $X$
+
+::: methode
+On vérifie les conditions d'un schéma de Bernoulli.
+:::
+
+::: etape Schéma de Bernoulli
+Chaque partie est une épreuve à deux issues : succès « gagner », de probabilité $0{,}3$ (partie A), ou échec. Les $20$ parties sont identiques et indépendantes, et $X$ compte les succès.
+:::
+
+::: resultat
+$X$ suit la loi binomiale $\mathcal{B}(20\,;0{,}3)$.
+:::
+
+## Question B2 : Probabilités
+
+::: methode
+$P(X = k) = \dbinom{20}{k}\,0{,}3^k\,0{,}7^{20 - k}$ ; pour $P(X \ge 10)$, on passe par l'événement contraire $(X \le 9)$.
+:::
+
+::: etape $P(X = 6)$
+$$
+\begin{aligned}
+P(X = 6) &= \binom{20}{6} \times 0{,}3^6 \times 0{,}7^{14} \\
+&\approx 0{,}192
+\end{aligned}
+$$
+:::
+
+::: etape $P(X \ge 10)$
+$$
+\begin{aligned}
+P(X \ge 10) &= 1 - P(X \le 9) \\
+&\approx 0{,}048
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(X = 6) \approx 0{,}192$ et $P(X \ge 10) \approx 0{,}048$.
+:::
+
+## Question B3 : Espérance et variance
+
+::: methode
+Pour $X \sim \mathcal{B}(n\,;p)$ : $E(X) = np$ et $V(X) = np(1 - p)$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+E(X) &= 20 \times 0{,}3 = 6 \\
+V(X) &= 20 \times 0{,}3 \times 0{,}7 = 4{,}2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(X) = 6$ et $V(X) = 4{,}2$.
+:::
+
+## Question B4 : Minoration de $P(3 \le X \le 9)$
+
+::: methode
+On écrit l'événement sous la forme $|X - 6| \lt \delta$, puis on utilise $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{\delta^2}$.
+:::
+
+::: etape Traduction
+$X$ est entier, donc
+$$
+\begin{aligned}
+3 \le X \le 9 &\iff 2 \lt X \lt 10 \\
+&\iff |X - 6| \lt 4
+\end{aligned}
+$$
+:::
+
+::: etape Minoration
+$$
+\begin{aligned}
+P(3 \le X \le 9) &\ge 1 - \frac{4{,}2}{4^2} \\
+&= 1 - 0{,}262\,5 = 0{,}737\,5
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P(3 \le X \le 9) \ge 0{,}737\,5$, alors que la valeur exacte est environ $0{,}917$ : la minoration est correcte mais grossière.
+:::
+
+## Question B5 : Total de points
+
+::: methode
+$X$ parties gagnées et $20 - X$ parties perdues ; on utilise la linéarité de l'espérance.
+:::
+
+::: etape Expression de $T$
+$$
+\begin{aligned}
+T &= 5X - (20 - X) \\
+&= 6X - 20
+\end{aligned}
+$$
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(T) &= 6E(X) - 20 \\
+&= 36 - 20 = 16
+\end{aligned}
+$$
+:::
+
+::: etape $P(T \gt 0)$
+$$
+\begin{aligned}
+T \gt 0 &\iff 6X \gt 20 \\
+&\iff X \gt \frac{10}{3}
+\end{aligned}
+$$
+$X$ étant entier, cela équivaut à $X \ge 4$ :
+$$
+\begin{aligned}
+P(T \gt 0) &= 1 - P(X \le 3) \\
+&\approx 0{,}893
+\end{aligned}
+$$
+:::
+
+::: resultat
+$T = 6X - 20$, $E(T) = 16$ points et $P(T \gt 0) \approx 0{,}893$.
+:::
+
+## Partie C : beaucoup de parties
+
+## Question C1 : Espérance et variance de $Y$
+
+::: methode
+$Y$ vaut $5$ avec la probabilité $0{,}3$ et $-1$ avec la probabilité $0{,}7$ ; on applique les définitions.
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(Y) &= 5 \times 0{,}3 + (-1) \times 0{,}7 \\
+&= 1{,}5 - 0{,}7 = 0{,}8
+\end{aligned}
+$$
+:::
+
+::: etape Variance
+Les écarts à $0{,}8$ valent $4{,}2$ et $-1{,}8$ :
+$$
+\begin{aligned}
+V(Y) &= 0{,}3 \times 4{,}2^2 + 0{,}7 \times 1{,}8^2 \\
+&= 0{,}3 \times 17{,}64 + 0{,}7 \times 3{,}24 \\
+&= 5{,}292 + 2{,}268 = 7{,}56
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(Y) = 0{,}8$ et $V(Y) = 7{,}56$.
+:::
+
+## Question C2 : Nombre de parties
+
+::: methode
+$(M_n \le 0)$ est inclus dans $\big(|M_n - 0{,}8| \ge 0{,}8\big)$ ; on rend le majorant de concentration inférieur ou égal à $0{,}05$.
+:::
+
+::: etape Inclusion
+Si $M_n \le 0$, alors $M_n - 0{,}8 \le -0{,}8$, donc $|M_n - 0{,}8| \ge 0{,}8$. Ainsi
+$$
+\begin{aligned}
+P(M_n \le 0) &\le P\big(|M_n - 0{,}8| \ge 0{,}8\big) \\
+&\le \frac{7{,}56}{n \times 0{,}8^2}
+\end{aligned}
+$$
+:::
+
+::: etape Condition suffisante
+$$
+\begin{aligned}
+&\frac{7{,}56}{0{,}64\,n} \le 0{,}05 \\
+\iff\ &n \ge \frac{7{,}56}{0{,}64 \times 0{,}05} \\
+\iff\ &n \ge 236{,}25
+\end{aligned}
+$$
+:::
+
+::: resultat
+Avec $n = 237$ parties (ou plus), la probabilité que la moyenne des points soit négative ou nulle est au plus $0{,}05$.
+:::
+
+::: attention
+$n$ est un entier : on arrondit $236{,}25$ **par excès**. Avec $n = 236$, la condition n'est pas satisfaite.
+:::
+
+Solution:
+<!-- optitab:1 -->
+**Partie A.** A1 : arbre $P(F) = 0{,}6$, $P_F(G) = 0{,}4$, $P_{\overline{F}}(G) = 0{,}15$. A2 : $P(G) = 0{,}24 + 0{,}06 = 0{,}3$. A3 : $P_G(F) = \frac{0{,}24}{0{,}3} = 0{,}8$.
+
+**Partie B.** B1 : $X \sim \mathcal{B}(20\,;0{,}3)$. B2 : $P(X = 6) \approx 0{,}192$, $P(X \ge 10) \approx 0{,}048$. B3 : $E(X) = 6$, $V(X) = 4{,}2$. B4 : $P(3 \le X \le 9) \ge 0{,}737\,5$ (valeur exacte $\approx 0{,}917$). B5 : $T = 6X - 20$, $E(T) = 16$, $P(T \gt 0) = P(X \ge 4) \approx 0{,}893$.
+
+**Partie C.** C1 : $E(Y) = 0{,}8$, $V(Y) = 7{,}56$. C2 : $n \ge 236{,}25$, soit $n = 237$.
 
 ===

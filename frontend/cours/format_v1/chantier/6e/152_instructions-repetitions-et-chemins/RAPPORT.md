@@ -1,47 +1,35 @@
-# Instructions, répétitions et chemins — prêt
+# Notion 152 — Instructions, répétitions et chemins (6e) — refonte du 2026-11-16
 
-Les deux documents et les 21 exercices sont entièrement rédigés au format OptiTAB v1, suivant le même gabarit que la cinquième : objectifs, cours structuré, fiche courte, deux questions corrigées par exercice, méthodes et résultats explicites. Les notions demandées sont explicitement présentes : instructions, séquences, entrées, sorties et répétitions, avec ou sans machine. L’exercice 21 propose une erreur possible pour la sortie 14, sans prétendre identifier une erreur unique. Le contrôle mobile a conduit à sortir l’état initial du bloc de code et à raccourcir la consigne du quart de tour, sans débordement.
+Fait directement par le coordinateur (consigne du 11/11 : plus d'agents).
 
-## Programme et contenu
+## Programme (BO n° 16 du 17/04/2025)
+Initiation à la pensée informatique, 6e : identifier une instruction / une séquence ; produire et exécuter une séquence ;
+répéter à la main une séquence ; programmer la construction d'un chemin simple ; entrées, sorties, répétitions ; avec ou
+sans machine (Scratch), tableur pour les suites. Conditions (« si ») non abordées (cycle 4).
 
-Programme officiel 2025 vérifié le 31 octobre 2026 : voir [la couverture détaillée](COUVERTURE_PROGRAMME.md). 21 identifiants historiques conservés sans retirer de bloc ; 0 exercices nouveaux. Chaque exercice existant est repris dans le catalogue ci-dessous.
-
-## Figures
-
-13 PNG TikZ au style livre, avec corrigés en vert lorsque pertinent ; 16 emplacements déclarés. Compilation et contrôle texte/trait acceptés sans tolérance. Chaque PNG est examiné individuellement, puis contrôlé en situation dans les captures. Aucune ancienne image conservée ; 45 anciennes occurrences ne sont plus appelées. Tableaux, données et code restent du texte natif.
+## Contenu
+- Cours (≈ 14 000 car., 5 figures) : instructions, séquences, ordre, algorithmes du quotidien, informatique débranchée,
+  chemins sur quadrillage, entrée / sortie / variable, événement de départ, lutin (scène, avancer / tourner), répétition,
+  polygones réguliers, répétitions imbriquées, tableur, tester et déboguer, comparer deux programmes.
+- Fiche ; 2 figures. 10 exercices : 3608, 3611, 3609 (D) ; 3613, 3615, 3616, 3612 (E) ; 3617, 3623 (P) ; 3628 (S).
+  11 retirés (exercices_retires.txt).
+- 25 figures : vrais blocs Scratch 3 (module scratch.py repris de la notion 248), tracés produits par l'exécution des
+  scripts ; quadrillages calculés à partir des codes de flèches.
 
 ## Contrôles
+- verif_152.py : 22 contrôles, 0 échec (scripts exécutés, positions / directions / longueurs, plus court chemin par
+  parcours en largeur, obstacle rencontré au bon moment).
+- controle_scratch.py : 12 figures de blocs conformes. controle_pedagogie.py : conforme.
+- verifier_notion.py --navigateur : OK ; controle_apercu.mjs : aucun problème.
+- Import du 16/11 11 h 43 ; retrait des 11 Id (sauvegarde retirer_exercices_152_20261116-114345.json) ; export : 10 exercices.
 
-- Vérificateur commun exécuté par `verifier_visible.py` : **OK** ; ajout des nouveaux documents dans les métadonnées en mémoire uniquement.
-- Chrome headless : **130 vues distinctes** (65 téléphone à 390 px et 65 ordinateur), tous les onglets des 21 exercices ; **0 anomalie** de débordement, formule, texte brut, image ou bloc.
-- `verifier_maths_lot.py` : **49 calculs et modèles exacts validés** pour cette notion ; identifiants, unicité et structure également contrôlés.
-- Captures réellement examinées : toutes les parties du cours en téléphone, la fiche et les exercices 1, 10 et 21 (énoncés et étapes). Captures et journaux conservés.
-- [Preuves machine](PREUVES_FINALES.json) : vues distinctes, captures, figures et empreintes SHA-256 des sources.
+## Reprise des schémas — 17/11 9 h 20
+- 3 schémas ajoutés : 2 dans le cours (partie I, l'ordre des instructions ; partie VI, triangle ouvert ou fermé selon le virage) et 1 dans le corrigé de 3608 Q2 (la séquence de la tartine).
+- Contrôles : verif_152 22/0 ; controle_pedagogie conforme ; verifier_notion OK ; controle_apercu OK.
+- MISE EN LIGNE le 17/11 à 9 h 20 (sauvegarde avant_import_20261117-092011.json).
 
-## Remise à l’orchestrateur
+## Reprise des schémas — 17/11 10 h 11
+Relecture question par question : 2 schémas ajoutés (3609 Q5, programme remonté : 31 − 4 = 27, 27 ÷ 3 = 9 ; 3612 Q2, six bonds de 5 sur une droite graduée, un par tour). Contrôles : pédagogie conforme, notion OK, aperçu OK, verif 22/22. Mis en ligne (sauvegarde avant_import_20261117-101108.json).
 
-Aucun import ni accès à la base. `source_en_ligne/meta.json` reste inchangé. Les fichiers à créer conservent leurs noms `cours_nouveau.txt` / `fiche_nouvelle.txt` lorsque nécessaires. Les adaptations d’aperçu et de contrôle sont exclusivement locales et gardent le moteur et les audits communs. Pas de point bloquant.
-
-## Catalogue des remplacements et ajouts
-
-- Id 3608 : Découverte - 1. Reconnaître une instruction
-- Id 3609 : Découverte - 2. Entrée et sortie
-- Id 3610 : Découverte - 3. Un programme en deux étapes
-- Id 3611 : Découverte - 4. Coder un déplacement global
-- Id 3612 : Découverte - 5. Répéter une addition
-- Id 3613 : Découverte - 6. Tourner n’est pas avancer
-- Id 3614 : Découverte - 7. Compresser une séquence
-- Id 3615 : Entraînement - 8. Dessiner un carré
-- Id 3616 : Entraînement - 9. Corriger un carré ouvert
-- Id 3617 : Entraînement - 10. Un escalier régulier
-- Id 3618 : Entraînement - 11. Deux ordres de calcul
-- Id 3619 : Entraînement - 12. Répéter un bloc entier
-- Id 3620 : Entraînement - 13. Tester plusieurs entrées
-- Id 3621 : Entraînement - 14. Une suite évolutive
-- Id 3622 : Problème - 15. Programmer un rectangle
-- Id 3623 : Problème - 16. Un détour autour d’un obstacle
-- Id 3624 : Problème - 17. Déboguer une direction
-- Id 3625 : Problème - 18. Un compteur de motifs
-- Id 3626 : Problème - 19. Une donnée ne change pas toute seule
-- Id 3627 : Problème - 20. Limiter le nombre de pas
-- Id 3628 : Problème - 21. Un petit projet autonome
+## Reprise des schémas — 17/11 23 h 18
+32 calculs refaits, aucun faux ; chemins exécutés case par case sur les grilles, scripts et tracés concordants ; phrase hésitante affirmée après vérification sur la grille (3623) ; 20 schémas vérifiés, aucun à refaire

@@ -1,0 +1,1618 @@
+=== Découverte - Milieu, distance, cercle et parallélogramme
+Id: 959
+Difficulté: medium
+Image: transformations_geometriques_complexes.png
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe muni d’un repère orthonormé direct, on considère les points $A$, $B$, $C$ d’affixes $z_A = 1 + 2\mathrm{i}$, $z_B = 3 - \mathrm{i}$ et $z_C = -2 + 3\mathrm{i}$.
+
+1. Déterminer l’affixe du milieu $I$ du segment $[AB]$.
+2. Calculer la distance $AB$.
+3. Déterminer l’ensemble des points $M$ d’affixe $z$ tels que $|z - z_A| = 3$.
+4. Déterminer l’ensemble des points $M$ d’affixe $z$ tels que $|z - z_A| = |z - z_B|$.
+5. Déterminer l’affixe du point $D$ tel que $ABCD$ soit un parallélogramme.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Milieu $I$ de $[AB]$
+
+::: methode
+$z_I = \dfrac{z_A + z_B}{2}$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+z_I &= \frac{(1 + 2\mathrm{i}) + (3 - \mathrm{i})}{2} \\
+&= \frac{4 + \mathrm{i}}{2} \\
+&= 2 + \frac{1}{2}\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$z_I = 2 + \frac{1}{2}\mathrm{i}$$
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par $2$ : le milieu a pour affixe $\frac{z_A + z_B}{2}$, et non $z_A + z_B$.
+:::
+
+## Question 2 : Distance $AB$
+
+::: methode
+$AB = |z_B - z_A|$.
+:::
+
+::: etape Calcul
+$z_B - z_A = (3 - \mathrm{i}) - (1 + 2\mathrm{i}) = 2 - 3\mathrm{i}$, donc
+$$AB = \sqrt{2^2 + (-3)^2} = \sqrt{13}$$
+:::
+
+::: resultat
+$$AB = \sqrt{13}$$
+:::
+
+::: attention Erreur fréquente
+Calculer $|z_A + z_B|$ au lieu de $|z_B - z_A|$ : la distance $AB$ est le module de la **différence** des affixes.
+:::
+
+## Question 3 : $|z - z_A| = 3$
+
+::: methode
+$|z - z_A| = AM$ : distance de $M$ au point $A$.
+:::
+
+::: etape Interprétation
+$|z - z_A| = 3 \iff AM = 3$. Équation cartésienne : $(x - 1)^2 + (y - 2)^2 = 9$.
+:::
+
+::: resultat
+Le cercle $\mathcal{C}$ de centre $A(1\,;2)$ et de rayon $3$.
+:::
+
+::: attention Erreur fréquente
+Confondre le cercle ($|z - z_A| = 3$) et le disque ($|z - z_A| \leqslant 3$).
+:::
+
+## Question 4 : $|z - z_A| = |z - z_B|$
+
+::: methode
+$|z - z_A| = |z - z_B| \iff MA = MB$ : médiatrice de $[AB]$.
+:::
+
+::: etape Équation
+Avec $z = x + \mathrm{i}y$, en élevant au carré :
+$$
+\begin{aligned}
+(x - 1)^2 + (y - 2)^2 &= (x - 3)^2 + (y + 1)^2 \\
+-2x + 1 - 4y + 4 &= -6x + 9 + 2y + 1 \\
+4x - 6y - 5 &= 0
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$I\left(2\,;\frac{1}{2}\right)$ vérifie $4 \times 2 - 6 \times \frac{1}{2} - 5 = 0$ : la médiatrice passe bien par le milieu de $[AB]$.
+:::
+
+::: resultat
+La médiatrice $\Delta$ de $[AB]$, d’équation $4x - 6y - 5 = 0$.
+:::
+
+::: attention Erreur fréquente
+Garder les termes $x^2$ et $y^2$ : ils sont des deux côtés et s’éliminent ; il reste l’équation d’une **droite**.
+:::
+
+[IMAGE_1]
+
+## Question 5 : Point $D$ tel que $ABCD$ soit un parallélogramme
+
+::: methode
+$ABCD$ est un parallélogramme $\iff \overrightarrow{AB} = \overrightarrow{DC} \iff z_B - z_A = z_C - z_D$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+z_D &= z_C - z_B + z_A \\
+&= (-2 + 3\mathrm{i}) - (3 - \mathrm{i}) + (1 + 2\mathrm{i}) \\
+&= -4 + 6\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$z_C - z_D = (-2 + 3\mathrm{i}) - (-4 + 6\mathrm{i}) = 2 - 3\mathrm{i}$, soit $z_B - z_A$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$z_D = -4 + 6\mathrm{i}$$
+:::
+
+::: attention Erreur fréquente
+L’ordre des lettres compte : $ABCD$ parallélogramme signifie $\overrightarrow{AB} = \overrightarrow{DC}$ (et non $\overrightarrow{AB} = \overrightarrow{CD}$).
+:::
+
+::: retenir
+- Milieu $\frac{a + b}{2}$ ; distance $|b - a|$ ; parallélogramme $ABCD$ : $d = a + c - b$.
+- Cercle et médiatrice se reconnaissent sur la forme $|z - a|$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $z_I = 2 + \frac{1}{2}\mathrm{i}$.
+2. $AB = \sqrt{13}$.
+3. Cercle de centre $A(1\,;2)$ et de rayon $3$.
+4. Médiatrice de $[AB]$ : $4x - 6y - 5 = 0$.
+5. $z_D = -4 + 6\mathrm{i}$.
+
+===
+
+=== Découverte - Nature d’un triangle avec le quotient (c − a)/(b − a)
+Id: 7142
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe muni d’un repère orthonormé direct, on considère les points $A$, $B$, $C$, $D$ d’affixes $a = 2 + \mathrm{i}$, $b = 5 + 2\mathrm{i}$, $c = 1 + 4\mathrm{i}$ et $d = 8 + 3\mathrm{i}$.
+
+1. Calculer les affixes des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.
+2. Écrire $\dfrac{c - a}{b - a}$ sous forme algébrique.
+3. En déduire le rapport $\dfrac{AC}{AB}$, une mesure de l’angle $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ et la nature du triangle $ABC$.
+4. Démontrer que les points $A$, $B$ et $D$ sont alignés.
+5. Calculer l’aire du triangle $ABC$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Affixes des vecteurs
+
+::: methode
+Le vecteur $\overrightarrow{AB}$ a pour affixe $b - a$ : « arrivée moins départ ».
+:::
+
+::: etape Calculs
+- $b - a = (5 + 2\mathrm{i}) - (2 + \mathrm{i}) = 3 + \mathrm{i}$ ;
+- $c - a = (1 + 4\mathrm{i}) - (2 + \mathrm{i}) = -1 + 3\mathrm{i}$.
+:::
+
+::: resultat
+$\overrightarrow{AB}$ a pour affixe $3 + \mathrm{i}$ et $\overrightarrow{AC}$ a pour affixe $-1 + 3\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Calculer $a - b$ au lieu de $b - a$ : on obtient le vecteur opposé $\overrightarrow{BA}$, ce qui change le signe et donc l’angle de $\pi$.
+:::
+
+## Question 2 : Le quotient sous forme algébrique
+
+::: methode
+On multiplie numérateur et dénominateur par le conjugué du dénominateur, $3 - \mathrm{i}$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+\frac{c - a}{b - a} &= \frac{(-1 + 3\mathrm{i})(3 - \mathrm{i})}{(3 + \mathrm{i})(3 - \mathrm{i})} \\
+&= \frac{-3 + \mathrm{i} + 9\mathrm{i} + 3}{10} \\
+&= \frac{10\mathrm{i}}{10} = \mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\dfrac{c - a}{b - a} = \mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Oublier que $3\mathrm{i} \times (-\mathrm{i}) = -3\mathrm{i}^2 = +3$ : les parties réelles $-3$ et $+3$ s’annulent, il ne reste que la partie imaginaire.
+:::
+
+## Question 3 : Rapport, angle et nature du triangle
+
+[IMAGE_1]
+
+::: methode
+$\left|\frac{c - a}{b - a}\right| = \frac{AC}{AB}$ et $\arg\left(\frac{c - a}{b - a}\right) = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)\ [2\pi]$.
+:::
+
+::: etape Module et argument de $\mathrm{i}$
+$|\mathrm{i}| = 1$ et $\arg(\mathrm{i}) = \frac{\pi}{2}$, donc $\frac{AC}{AB} = 1$ et $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \frac{\pi}{2}\ [2\pi]$.
+:::
+
+::: resultat
+$AC = AB$ et l’angle en $A$ est droit : le triangle $ABC$ est **rectangle isocèle en $A$**.
+:::
+
+::: attention Erreur fréquente
+Retenir seulement l’angle droit : le module $1$ donne aussi l’égalité $AB = AC$, donc le triangle est isocèle **et** rectangle.
+:::
+
+## Question 4 : Alignement de $A$, $B$, $D$
+
+::: methode
+$A$, $B$, $D$ sont alignés si et seulement si $\frac{d - a}{b - a}$ est réel (argument $0$ ou $\pi$).
+:::
+
+::: etape Calcul
+$d - a = 6 + 2\mathrm{i} = 2(3 + \mathrm{i})$, donc :
+$$\frac{d - a}{b - a} = 2$$
+:::
+
+::: resultat
+Le quotient vaut $2$, réel : $A$, $B$, $D$ sont alignés, et même $\overrightarrow{AD} = 2\overrightarrow{AB}$.
+:::
+
+::: attention Erreur fréquente
+Comparer seulement les parties réelles ou les parties imaginaires : c’est le **quotient** qui doit être réel (ou, de façon équivalente, les vecteurs colinéaires).
+:::
+
+## Question 5 : Aire du triangle $ABC$
+
+::: methode
+Le triangle est rectangle en $A$ : son aire vaut $\frac{AB \times AC}{2}$.
+:::
+
+::: etape Calcul
+$AB = |3 + \mathrm{i}| = \sqrt{10}$ et $AC = AB = \sqrt{10}$, donc :
+$$\mathcal{A} = \frac{\sqrt{10} \times \sqrt{10}}{2} = 5$$
+:::
+
+::: resultat
+L’aire du triangle $ABC$ vaut $5$ unités d’aire.
+:::
+
+::: attention Erreur fréquente
+Prendre $BC$ pour un côté de l’angle droit : l’angle droit est en $A$, les côtés perpendiculaires sont $[AB]$ et $[AC]$ ; $[BC]$ est l’hypoténuse.
+:::
+
+::: retenir
+- $\overrightarrow{AB}$ a pour affixe $b - a$ ; $AB = |b - a|$.
+- Le quotient $\frac{c - a}{b - a}$ : son module donne $\frac{AC}{AB}$, son argument l’angle $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ ; réel : alignement ; imaginaire pur : angle droit.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $b - a = 3 + \mathrm{i}$ et $c - a = -1 + 3\mathrm{i}$.
+2. $\frac{c - a}{b - a} = \mathrm{i}$.
+3. $AC = AB$ et angle droit : triangle rectangle isocèle en $A$.
+4. $\frac{d - a}{b - a} = 2$ est réel : $A$, $B$, $D$ alignés.
+5. Aire $= 5$.
+
+===
+
+=== Entraînement - Ensembles de points et lieux géométriques
+Id: 963
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Le plan complexe est muni d’un repère orthonormé direct. Pour chaque condition, déterminer l’ensemble des points $M$ d’affixe $z$ qui la vérifient.
+
+1. $\mathcal{E}_1$ : $|z - 2 - 3\mathrm{i}| = 4$.
+2. $\mathcal{E}_2$ : $|z - 1 + \mathrm{i}| = |z + 2 - \mathrm{i}|$.
+3. $\mathcal{E}_3$ : $\arg(z - \mathrm{i}) = \dfrac{\pi}{4}\ [2\pi]$.
+4. $\mathcal{E}_4$ : $z$ est un nombre réel.
+5. $\mathcal{E}_5$ : $|z|^2 = z + \overline{z}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $|z - 2 - 3\mathrm{i}| = 4$
+
+::: methode
+Écrire la condition sous la forme $|z - \omega| = r$ : c’est la distance $\Omega M$.
+:::
+
+::: etape Faire apparaître un point
+$|z - 2 - 3\mathrm{i}| = |z - (2 + 3\mathrm{i})|$. Avec $\Omega(2 + 3\mathrm{i})$, la condition s’écrit $\Omega M = 4$.
+:::
+
+::: etape Équation cartésienne
+Avec $z = x + \mathrm{i}y$ : $(x - 2)^2 + (y - 3)^2 = 16$.
+:::
+
+::: resultat
+$\mathcal{E}_1$ est le cercle de centre $\Omega(2\,;3)$ et de rayon $4$.
+:::
+
+::: attention Erreur fréquente
+Lire le centre $(-2\,;-3)$ : on écrit $|z - 2 - 3\mathrm{i}| = |z - (2 + 3\mathrm{i})|$, le centre a pour affixe $2 + 3\mathrm{i}$. On met toujours la condition sous la forme $|z - \omega|$.
+:::
+
+[IMAGE_1]
+
+## Question 2 : $|z - 1 + \mathrm{i}| = |z + 2 - \mathrm{i}|$
+
+::: methode
+Une égalité $|z - a| = |z - b|$ signifie $MA = MB$ : médiatrice de $[AB]$.
+:::
+
+::: etape Faire apparaître deux points
+$|z - (1 - \mathrm{i})| = |z - (-2 + \mathrm{i})|$. Avec $A(1 - \mathrm{i})$ et $B(-2 + \mathrm{i})$, la condition s’écrit $MA = MB$.
+:::
+
+::: etape Équation de la médiatrice
+On élève au carré (distances positives), avec $z = x + \mathrm{i}y$ :
+$$
+\begin{aligned}
+(x - 1)^2 + (y + 1)^2 &= (x + 2)^2 + (y - 1)^2 \\
+x^2 - 2x + 1 + y^2 + 2y + 1 &= x^2 \\
+&\quad + 4x + 4 + y^2 - 2y + 1 \\
+-2x + 2y + 2 &= 4x - 2y + 5 \\
+0 &= 6x - 4y + 3
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+Le milieu de $[AB]$, d’affixe $-\frac{1}{2}$, vérifie $6 \times \left(-\frac{1}{2}\right) - 4 \times 0 + 3 = 0$.
+:::
+
+::: resultat
+$\mathcal{E}_2$ est la médiatrice de $[AB]$, droite d’équation $6x - 4y + 3 = 0$.
+:::
+
+::: attention Erreur fréquente
+Se tromper de signe sur les affixes : $|z - 1 + \mathrm{i}| = |z - (1 - \mathrm{i})|$ et $|z + 2 - \mathrm{i}| = |z - (-2 + \mathrm{i})|$.
+:::
+
+[IMAGE_2]
+
+## Question 3 : $\arg(z - \mathrm{i}) = \dfrac{\pi}{4}\ [2\pi]$
+
+::: methode
+$z - \mathrm{i}$ est l’affixe du vecteur $\overrightarrow{\Omega M}$ avec $\Omega(\mathrm{i})$ : son argument est l’angle $\left(\vec{u}, \overrightarrow{\Omega M}\right)$.
+:::
+
+::: etape Interprétation
+La condition impose $M \neq \Omega$ (le nombre $0$ n’a pas d’argument) et $\left(\vec{u}, \overrightarrow{\Omega M}\right) = \frac{\pi}{4}\ [2\pi]$.
+:::
+
+::: etape Description
+$z - \mathrm{i} = t\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$ avec $t \gt 0$, soit $x = \frac{\sqrt{2}}{2}t$ et $y = 1 + \frac{\sqrt{2}}{2}t$. Donc $y = x + 1$ avec $x \gt 0$.
+:::
+
+::: resultat
+$\mathcal{E}_3$ est la demi-droite d’origine $\Omega(0\,;1)$ dirigée par $\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$, **privée de $\Omega$** : points tels que $y = x + 1$ et $x \gt 0$.
+:::
+
+::: attention Erreur fréquente
+Une condition sur l’argument modulo $2\pi$ donne une demi-droite (et non une droite entière) ; l’origine $\Omega$ est exclue.
+:::
+
+[IMAGE_3]
+
+## Question 4 : $z$ réel
+
+::: methode
+$z = x + \mathrm{i}y$ est réel si et seulement si $y = 0$.
+:::
+
+::: etape Traduction
+$z \in \mathbb{R} \iff \mathrm{Im}(z) = 0 \iff y = 0$.
+:::
+
+::: resultat
+$\mathcal{E}_4$ est l’axe réel, d’équation $y = 0$.
+:::
+
+::: attention Erreur fréquente
+Confondre « $z$ réel » ($y = 0$, axe réel) et « $z$ imaginaire pur » ($x = 0$, axe imaginaire).
+:::
+
+## Question 5 : $|z|^2 = z + \overline{z}$
+
+::: methode
+Passer en coordonnées avec $|z|^2 = x^2 + y^2$ et $z + \overline{z} = 2x$, puis reconnaître une équation de cercle.
+:::
+
+::: etape Traduction
+$$|z|^2 = z + \overline{z} \iff x^2 + y^2 = 2x$$
+:::
+
+::: etape Forme canonique
+$$
+\begin{aligned}
+x^2 - 2x + y^2 &= 0 \iff (x - 1)^2 - 1 + y^2 \\
+&= 0 \iff (x - 1)^2 + y^2 \\
+&= 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathcal{E}_5$ est le cercle de centre $\Omega'(1\,;0)$ et de rayon $1$ (il passe par $O$).
+:::
+
+::: attention Erreur fréquente
+Oublier que $z + \overline{z} = 2x$ et $|z|^2 = x^2 + y^2$ : l’équation devient $x^2 - 2x + y^2 = 0$, puis $(x - 1)^2 + y^2 = 1$ en complétant le carré.
+:::
+
+[IMAGE_4]
+
+::: retenir
+- Cercle : $|z - \omega| = r$ ; médiatrice : $|z - a| = |z - b|$ ; on écrit toujours « $z$ moins une affixe ».
+- Une condition sur un argument donne une demi-droite privée de son origine.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Cercle de centre $\Omega(2\,;3)$ et de rayon $4$.
+2. Médiatrice de $[AB]$ avec $A(1 - \mathrm{i})$, $B(-2 + \mathrm{i})$ : $6x - 4y + 3 = 0$.
+3. Demi-droite d’origine $\Omega(0\,;1)$ privée de $\Omega$ : $y = x + 1$ avec $x \gt 0$.
+4. L’axe réel ($y = 0$).
+5. Cercle de centre $(1\,;0)$ et de rayon $1$.
+
+===
+
+=== Entraînement - Rotation : écriture complexe, image et centre
+Id: 7143
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe, on note $r$ la rotation de centre $\Omega$ d’affixe $\omega = 1 + \mathrm{i}$ et d’angle $\frac{\pi}{2}$. On rappelle que l’image $M'$ d’un point $M$ d’affixe $z$ a pour affixe $z'$ vérifiant $z' - \omega = \mathrm{e}^{\mathrm{i}\frac{\pi}{2}}(z - \omega)$.
+
+1. Démontrer que l’écriture complexe de $r$ est $z' = \mathrm{i}z + 2$.
+2. Déterminer l’affixe de l’image $A'$ du point $A$ d’affixe $3 + \mathrm{i}$.
+3. Déterminer l’affixe du point $B$ dont l’image par $r$ est le point d’affixe $2 - \mathrm{i}$.
+4. On considère la transformation $f$ d’écriture complexe $z' = \mathrm{i}z + 2$. Retrouver son centre en cherchant son unique point invariant.
+5. Déterminer l’image par $r$ du cercle $\mathcal{C}$ de centre $O$ et de rayon $1$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Écriture complexe de $r$
+
+::: methode
+On remplace $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$ par $\mathrm{i}$, puis l’on développe et l’on isole $z'$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+z' &= \mathrm{i}(z - 1 - \mathrm{i}) + 1 + \mathrm{i} \\
+&= \mathrm{i}z - \mathrm{i} - \mathrm{i}^2 + 1 + \mathrm{i} \\
+&= \mathrm{i}z + 2
+\end{aligned}
+$$
+:::
+
+::: resultat
+L’écriture complexe de $r$ est $z' = \mathrm{i}z + 2$.
+:::
+
+::: attention Erreur fréquente
+Écrire $z' = \mathrm{i}z$ : c’est la rotation de centre $O$. Quand le centre n’est pas l’origine, il faut le terme constant $\omega - \mathrm{i}\omega$.
+:::
+
+## Question 2 : Image de $A$
+
+[IMAGE_1]
+
+::: methode
+On remplace $z$ par l’affixe de $A$ dans l’écriture complexe.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+z_{A'} &= \mathrm{i}(3 + \mathrm{i}) + 2 \\
+&= 3\mathrm{i} - 1 + 2 = 1 + 3\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$\Omega A = |2| = 2$ et $\Omega A' = |2\mathrm{i}| = 2$ : la rotation conserve la distance au centre.
+:::
+
+::: resultat
+$A'$ a pour affixe $1 + 3\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Oublier $\mathrm{i}^2 = -1$ : $\mathrm{i} \times \mathrm{i} = -1$, d’où le terme $-1$ dans la partie réelle.
+:::
+
+## Question 3 : Antécédent du point d’affixe $2 - \mathrm{i}$
+
+::: methode
+On résout l’équation d’inconnue $z$ : $\mathrm{i}z + 2 = 2 - \mathrm{i}$.
+:::
+
+::: etape Résolution
+$\mathrm{i}z = -\mathrm{i}$, donc $z = \frac{-\mathrm{i}}{\mathrm{i}} = -1$.
+:::
+
+::: resultat
+$B$ a pour affixe $-1$.
+:::
+
+::: attention Erreur fréquente
+Calculer l’image de $2 - \mathrm{i}$ au lieu de son antécédent : on cherche le point $B$ **de départ**, on résout donc $r(B) = $ point donné.
+:::
+
+## Question 4 : Centre de la transformation $f$
+
+::: methode
+Le centre d’une rotation est son seul point invariant : on résout $z = \mathrm{i}z + 2$.
+:::
+
+::: etape Résolution
+$$
+\begin{aligned}
+z - \mathrm{i}z = 2 &\iff z(1 - \mathrm{i}) = 2 \\
+&\iff z = \frac{2(1 + \mathrm{i})}{2} = 1 + \mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape Retour à la forme réduite
+Avec $\omega = 1 + \mathrm{i}$ : $z' - \omega = \mathrm{i}z + 2 - 1 - \mathrm{i} = \mathrm{i}(z - \omega)$, et $\mathrm{i} = \mathrm{e}^{\mathrm{i}\frac{\pi}{2}}$.
+:::
+
+::: resultat
+Le point invariant est $\Omega(1 + \mathrm{i})$ : $f$ est la rotation de centre $\Omega$ et d’angle $\frac{\pi}{2}$, c’est-à-dire $r$.
+:::
+
+::: attention Erreur fréquente
+Diviser par $1 - \mathrm{i}$ sans multiplier par le conjugué : $\frac{2}{1 - \mathrm{i}} = \frac{2(1 + \mathrm{i})}{2} = 1 + \mathrm{i}$.
+:::
+
+## Question 5 : Image du cercle $\mathcal{C}$
+
+::: methode
+Une rotation conserve les distances : l’image d’un cercle est un cercle de même rayon, dont le centre est l’image du centre.
+:::
+
+::: etape Image du centre
+$r(O)$ a pour affixe $\mathrm{i} \times 0 + 2 = 2$.
+:::
+
+::: resultat
+L’image de $\mathcal{C}$ est le cercle de centre le point d’affixe $2$ et de rayon $1$.
+:::
+
+::: attention Erreur fréquente
+Garder le centre $O$ : seul le centre de la **rotation**, $\Omega$, est fixe ; le centre du cercle tourne comme les autres points.
+:::
+
+::: retenir
+- Rotation de centre $\Omega$ et d’angle $\theta$ : $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$.
+- Une écriture $z' = az + b$ avec $|a| = 1$, $a \neq 1$, est une rotation d’angle $\arg(a)$ ; son centre est le point invariant.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $z' = \mathrm{i}(z - 1 - \mathrm{i}) + 1 + \mathrm{i} = \mathrm{i}z + 2$.
+2. $z_{A'} = 1 + 3\mathrm{i}$.
+3. $\mathrm{i}z + 2 = 2 - \mathrm{i}$ donne $z = -1$.
+4. $z = \mathrm{i}z + 2 \iff z = 1 + \mathrm{i}$ : centre $\Omega$.
+5. Cercle de centre le point d’affixe $2$ et de rayon $1$.
+
+===
+
+=== Entraînement - Ensembles de points : Z réel ou imaginaire pur
+Id: 7144
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On note $A$ et $B$ les points d’affixes $2\mathrm{i}$ et $-1$. À tout point $M$ d’affixe $z \neq -1$, on associe $Z = \dfrac{z - 2\mathrm{i}}{z + 1}$. On pose $z = x + \mathrm{i}y$ avec $x$ et $y$ réels.
+
+1. Démontrer que la partie réelle de $Z$ est $\dfrac{x^2 + x + y^2 - 2y}{(x + 1)^2 + y^2}$ et que sa partie imaginaire est $\dfrac{y - 2x - 2}{(x + 1)^2 + y^2}$.
+2. Déterminer l’ensemble $\mathcal{E}_1$ des points $M$ tels que $Z$ soit réel.
+3. Déterminer l’ensemble $\mathcal{E}_2$ des points $M$ tels que $Z$ soit imaginaire pur.
+4. Retrouver ces résultats géométriquement, en remarquant que $Z = \dfrac{z - z_A}{z - z_B}$.
+5. Le point $M$ d’affixe $-1 + 2\mathrm{i}$ appartient-il à $\mathcal{E}_2$ ? Calculer $Z$ pour ce point.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Parties réelle et imaginaire de $Z$
+
+::: methode
+On multiplie numérateur et dénominateur par le conjugué du dénominateur, $(x + 1) - \mathrm{i}y$, puis l’on sépare les parties réelle et imaginaire du numérateur.
+:::
+
+::: etape Dénominateur
+Le produit de $(x + 1) + \mathrm{i}y$ par son conjugué vaut $(x + 1)^2 + y^2$, réel strictement positif car $z \neq -1$.
+:::
+
+::: etape Numérateur
+$$
+\begin{aligned}
+& \left(x + \mathrm{i}(y - 2)\right)\left((x + 1) - \mathrm{i}y\right) \\
+&= x(x + 1) + y(y - 2) \\
+&\quad + \mathrm{i}\left((y - 2)(x + 1) - xy\right)
+\end{aligned}
+$$
+et $(y - 2)(x + 1) - xy = y - 2x - 2$.
+:::
+
+::: resultat
+$\mathrm{Re}(Z) = \dfrac{x^2 + x + y^2 - 2y}{(x + 1)^2 + y^2}$ et $\mathrm{Im}(Z) = \dfrac{y - 2x - 2}{(x + 1)^2 + y^2}$.
+:::
+
+::: attention Erreur fréquente
+Oublier le terme $\mathrm{i}(y - 2) \times (-\mathrm{i}y) = (y - 2)y$, qui est **réel** : il passe dans la partie réelle avec le signe $+$.
+:::
+
+## Question 2 : $Z$ réel
+
+[IMAGE_1]
+
+::: methode
+$Z$ est réel si et seulement si sa partie imaginaire est nulle (avec $z \neq -1$).
+:::
+
+::: etape Équation
+$y - 2x - 2 = 0 \iff y = 2x + 2$ : c’est la droite passant par $A(0\,;2)$ et $B(-1\,;0)$.
+:::
+
+::: resultat
+$\mathcal{E}_1$ est la droite $(AB)$, d’équation $y = 2x + 2$, **privée du point $B$**.
+:::
+
+::: attention Erreur fréquente
+Oublier d’exclure $B$ : pour $z = -1$, le quotient n’est pas défini, même si les coordonnées de $B$ vérifient l’équation de la droite.
+:::
+
+## Question 3 : $Z$ imaginaire pur
+
+::: methode
+$Z$ est imaginaire pur si et seulement si sa partie réelle est nulle. On reconnaît l’équation d’un cercle en complétant les carrés.
+:::
+
+::: etape Équation
+$$
+\begin{aligned}
+& x^2 + x + y^2 - 2y = 0 \\
+\iff {} & \left(x + \frac{1}{2}\right)^2 + (y - 1)^2 = \frac{5}{4}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathcal{E}_2$ est le cercle de centre $\left(-\frac{1}{2}\,;1\right)$ et de rayon $\frac{\sqrt{5}}{2}$, **privé du point $B$**.
+:::
+
+::: attention Erreur fréquente
+Se tromper en complétant le carré : $x^2 + x = \left(x + \frac{1}{2}\right)^2 - \frac{1}{4}$ et $y^2 - 2y = (y - 1)^2 - 1$, d’où le rayon au carré $\frac{1}{4} + 1 = \frac{5}{4}$.
+:::
+
+## Question 4 : Interprétation géométrique
+
+::: methode
+Pour $M \neq A$ et $M \neq B$, $\arg(Z) = \left(\overrightarrow{MB}, \overrightarrow{MA}\right)$ : $Z$ réel signifie $M$, $A$, $B$ alignés ; $Z$ imaginaire pur signifie $\overrightarrow{MA} \perp \overrightarrow{MB}$.
+:::
+
+::: etape Le cas réel
+$Z$ réel : $M$ est sur la droite $(AB)$ (le cas $M = A$ donne $Z = 0$, réel aussi).
+:::
+
+::: etape Le cas imaginaire pur
+$Z$ imaginaire pur : l’angle $\widehat{AMB}$ est droit, donc $M$ est sur le cercle de **diamètre** $[AB]$. Son centre est le milieu de $[AB]$, $\left(-\frac{1}{2}\,;1\right)$, et son rayon $\frac{AB}{2} = \frac{\sqrt{5}}{2}$.
+:::
+
+::: resultat
+On retrouve la droite $(AB)$ privée de $B$ et le cercle de diamètre $[AB]$ privé de $B$ (le point $A$ donne $Z = 0$, qui est à la fois réel et imaginaire pur).
+:::
+
+::: attention Erreur fréquente
+Écrire $\arg(Z) = \left(\overrightarrow{MA}, \overrightarrow{MB}\right)$ : avec $Z = \frac{z - z_A}{z - z_B}$, le vecteur du **dénominateur** est le premier : $\left(\overrightarrow{MB}, \overrightarrow{MA}\right)$.
+:::
+
+## Question 5 : Un point particulier
+
+::: methode
+On vérifie l’équation du cercle, puis on calcule $Z$.
+:::
+
+::: etape Vérification
+$\left(-1 + \frac{1}{2}\right)^2 + (2 - 1)^2 = \frac{1}{4} + 1 = \frac{5}{4}$ : le point est sur le cercle, et ce n’est pas $B$.
+:::
+
+::: etape Calcul de $Z$
+$$Z = \frac{-1 + 2\mathrm{i} - 2\mathrm{i}}{-1 + 2\mathrm{i} + 1} = \frac{-1}{2\mathrm{i}} = \frac{\mathrm{i}}{2}$$
+:::
+
+::: resultat
+Le point appartient à $\mathcal{E}_2$ et $Z = \dfrac{\mathrm{i}}{2}$ est bien imaginaire pur.
+:::
+
+::: attention Erreur fréquente
+Écrire $\frac{-1}{2\mathrm{i}} = -\frac{\mathrm{i}}{2}$ : on a $\frac{1}{\mathrm{i}} = -\mathrm{i}$, donc $\frac{-1}{2\mathrm{i}} = \frac{\mathrm{i}}{2}$.
+:::
+
+::: retenir
+- $Z$ réel $\iff \mathrm{Im}(Z) = 0$ ; $Z$ imaginaire pur $\iff \mathrm{Re}(Z) = 0$ ; on n’oublie pas les points exclus.
+- Avec $Z = \frac{z - a}{z - b}$ : réel donne la droite $(AB)$, imaginaire pur le cercle de diamètre $[AB]$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Multiplication par le conjugué du dénominateur : $\mathrm{Re}(Z)$ et $\mathrm{Im}(Z)$ comme indiqué.
+2. $\mathcal{E}_1$ : droite $y = 2x + 2$, privée de $B$.
+3. $\mathcal{E}_2$ : cercle de centre $\left(-\frac{1}{2}\,;1\right)$ et de rayon $\frac{\sqrt{5}}{2}$, privé de $B$.
+4. Droite $(AB)$ et cercle de diamètre $[AB]$.
+5. Oui, et $Z = \frac{\mathrm{i}}{2}$.
+
+===
+
+=== Entraînement - Translation et homothétie : écritures complexes
+Id: 7145
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe, on considère :
+- la translation $t$ de vecteur $\vec{w}$ d’affixe $2 - \mathrm{i}$ ;
+- l’homothétie $h$ de centre $\Omega(1 + \mathrm{i})$ et de rapport $-2$ ;
+- la transformation $g$ d’écriture complexe $z' = 2z - 1 - \mathrm{i}$.
+
+1. Donner l’écriture complexe de $t$, puis l’affixe de l’image de $A(1 + 3\mathrm{i})$ par $t$.
+2. Donner l’écriture complexe de $h$, puis l’affixe de l’image de $O$ par $h$.
+3. Démontrer que $g$ admet un unique point invariant, puis que $g$ est une homothétie dont on précisera le centre et le rapport.
+4. Déterminer l’image par $g$ du cercle $\mathcal{C}$ de centre $C(2 + \mathrm{i})$ et de rayon $1$.
+5. Déterminer l’affixe du point $M$ dont l’image par $g$ est le point d’affixe $5 + 3\mathrm{i}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La translation $t$
+
+::: methode
+Une translation de vecteur $\vec{w}$ d’affixe $b$ a pour écriture complexe $z' = z + b$.
+:::
+
+::: etape Calcul
+$z' = z + 2 - \mathrm{i}$, donc l’image de $A$ a pour affixe $1 + 3\mathrm{i} + 2 - \mathrm{i} = 3 + 2\mathrm{i}$.
+:::
+
+::: resultat
+$t : z' = z + 2 - \mathrm{i}$ et $t(A)$ a pour affixe $3 + 2\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Multiplier par l’affixe du vecteur : une translation **ajoute** une affixe constante, elle ne multiplie pas.
+:::
+
+## Question 2 : L’homothétie $h$
+
+::: methode
+Homothétie de centre $\Omega$ d’affixe $\omega$ et de rapport $k$ réel non nul : $z' - \omega = k(z - \omega)$.
+:::
+
+::: etape Écriture complexe
+$$
+\begin{aligned}
+z' &= -2(z - 1 - \mathrm{i}) + 1 + \mathrm{i} \\
+&= -2z + 3 + 3\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape Image de $O$
+$z' = -2 \times 0 + 3 + 3\mathrm{i} = 3 + 3\mathrm{i}$.
+:::
+
+::: resultat
+$h : z' = -2z + 3 + 3\mathrm{i}$ et $h(O)$ a pour affixe $3 + 3\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $z' = -2z + \omega$ : le terme constant vaut $\omega - k\omega = (1 - k)\omega = 3\omega$, et non $\omega$.
+:::
+
+## Question 3 : La transformation $g$
+
+[IMAGE_1]
+
+::: methode
+On cherche le point invariant en résolvant $z = 2z - 1 - \mathrm{i}$, puis l’on écrit $z' - \omega = 2(z - \omega)$.
+:::
+
+::: etape Point invariant
+$z = 2z - 1 - \mathrm{i} \iff z = 1 + \mathrm{i}$ : unique point invariant $\Omega(1 + \mathrm{i})$.
+:::
+
+::: etape Forme réduite
+$$
+\begin{aligned}
+z' - (1 + \mathrm{i}) &= 2z - 2 - 2\mathrm{i} \\
+&= 2\left(z - (1 + \mathrm{i})\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$g$ est l’homothétie de centre $\Omega(1 + \mathrm{i})$ et de rapport $2$.
+:::
+
+::: attention Erreur fréquente
+Prendre pour centre le point d’affixe $-1 - \mathrm{i}$, lu dans le terme constant : le centre est le point **invariant**, ici $1 + \mathrm{i}$.
+:::
+
+## Question 4 : Image du cercle $\mathcal{C}$
+
+::: methode
+Une homothétie de rapport $k$ transforme un cercle de rayon $R$ en un cercle de rayon $|k|R$, centré en l’image du centre.
+:::
+
+::: etape Image du centre
+$g(C)$ a pour affixe $2(2 + \mathrm{i}) - 1 - \mathrm{i} = 3 + \mathrm{i}$.
+:::
+
+::: resultat
+L’image de $\mathcal{C}$ est le cercle de centre le point d’affixe $3 + \mathrm{i}$ et de rayon $2 \times 1 = 2$.
+:::
+
+::: attention Erreur fréquente
+Garder le rayon $1$ : une homothétie de rapport $2$ multiplie toutes les longueurs par $2$, contrairement à une rotation ou une translation.
+:::
+
+## Question 5 : Antécédent du point d’affixe $5 + 3\mathrm{i}$
+
+::: methode
+On résout $2z - 1 - \mathrm{i} = 5 + 3\mathrm{i}$.
+:::
+
+::: etape Résolution
+$2z = 6 + 4\mathrm{i}$, donc $z = 3 + 2\mathrm{i}$.
+:::
+
+::: resultat
+$M$ a pour affixe $3 + 2\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser **les deux** parties par $2$ : $\frac{6 + 4\mathrm{i}}{2} = 3 + 2\mathrm{i}$.
+:::
+
+::: retenir
+- Translation : $z' = z + b$ ; homothétie : $z' - \omega = k(z - \omega)$ ; rotation : $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$.
+- Pour $z' = az + b$ avec $a \neq 1$ : le centre est le point invariant ; $a$ réel donne une homothétie de rapport $a$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $z' = z + 2 - \mathrm{i}$ ; image de $A$ : $3 + 2\mathrm{i}$.
+2. $z' = -2z + 3 + 3\mathrm{i}$ ; image de $O$ : $3 + 3\mathrm{i}$.
+3. Point invariant $1 + \mathrm{i}$ ; homothétie de centre $\Omega(1 + \mathrm{i})$ et de rapport $2$.
+4. Cercle de centre $3 + \mathrm{i}$ et de rayon $2$.
+5. $z = 3 + 2\mathrm{i}$.
+
+===
+
+=== Problème - Angles orientés et applications géométriques
+Id: 962
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe muni d’un repère orthonormé direct, on considère les points $A$, $B$, $C$ d’affixes $z_A = 1$, $z_B = \mathrm{i}$ et $z_C = -\mathrm{i}$.
+
+1. Écrire $\dfrac{z_B - z_A}{z_C - z_A}$ sous forme algébrique, puis sous forme exponentielle.
+2. En déduire une mesure de l’angle orienté $\left(\overrightarrow{AC}, \overrightarrow{AB}\right)$.
+3. Calculer le rapport $\dfrac{AB}{AC}$.
+4. En déduire la nature du triangle $ABC$.
+5. Déterminer l’affixe du point $M$ tel que le triangle $ABM$ soit équilatéral direct, c’est-à-dire $AM = AB$ et $\left(\overrightarrow{AB}, \overrightarrow{AM}\right) = \dfrac{\pi}{3}\ [2\pi]$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le quotient $\dfrac{z_B - z_A}{z_C - z_A}$
+
+::: methode
+Calculer les affixes des vecteurs, puis multiplier par le conjugué du dénominateur.
+:::
+
+::: etape Affixes des vecteurs
+$z_B - z_A = -1 + \mathrm{i}$ (vecteur $\overrightarrow{AB}$) et $z_C - z_A = -1 - \mathrm{i}$ (vecteur $\overrightarrow{AC}$).
+:::
+
+::: etape Forme algébrique
+$$
+\begin{aligned}
+\frac{-1 + \mathrm{i}}{-1 - \mathrm{i}} &= \frac{(-1 + \mathrm{i})(-1 + \mathrm{i})}{(-1 - \mathrm{i})(-1 + \mathrm{i})} \\
+&= \frac{1 - 2\mathrm{i} + \mathrm{i}^2}{(-1)^2 + (-1)^2} \\
+&= \frac{-2\mathrm{i}}{2} = -\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape Forme exponentielle
+$-\mathrm{i}$ a pour module $1$ et pour argument $-\frac{\pi}{2}$ : $-\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{\pi}{2}}$.
+:::
+
+::: resultat
+$$\frac{z_B - z_A}{z_C - z_A} = -\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{\pi}{2}}$$
+:::
+
+::: attention Erreur fréquente
+Multiplier par le conjugué du numérateur : on multiplie numérateur et dénominateur par le conjugué du **dénominateur**, $\overline{z_C - z_A}$.
+:::
+
+## Question 2 : Angle $\left(\overrightarrow{AC}, \overrightarrow{AB}\right)$
+
+::: methode
+$\arg\left(\dfrac{z_B - z_A}{z_C - z_A}\right) = \left(\overrightarrow{AC}, \overrightarrow{AB}\right)\ [2\pi]$ : le vecteur de départ $\overrightarrow{AC}$ est au dénominateur.
+:::
+
+::: etape Lecture
+D’après la question 1, $\arg\left(\dfrac{z_B - z_A}{z_C - z_A}\right) = -\frac{\pi}{2}\ [2\pi]$.
+:::
+
+::: resultat
+$$\left(\overrightarrow{AC}, \overrightarrow{AB}\right) = -\frac{\pi}{2}\ [2\pi]$$
+:::
+
+::: attention Erreur fréquente
+Inverser le quotient : $\dfrac{z_C - z_A}{z_B - z_A}$ donne l'angle $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$, de mesure $\dfrac{\pi}{2}$, et non l'angle demandé.
+:::
+
+## Question 3 : Rapport $\dfrac{AB}{AC}$
+
+::: methode
+$\dfrac{AB}{AC} = \dfrac{|z_B - z_A|}{|z_C - z_A|} = \left|\dfrac{z_B - z_A}{z_C - z_A}\right|$.
+:::
+
+::: etape Calcul
+$\left|-\mathrm{i}\right| = 1$. Directement : $AB = |-1 + \mathrm{i}| = \sqrt{2}$ et $AC = |-1 - \mathrm{i}| = \sqrt{2}$.
+:::
+
+::: resultat
+$$\frac{AB}{AC} = 1$$
+:::
+
+::: attention Erreur fréquente
+Calculer le rapport sans module : $\frac{AB}{AC} = \left|\frac{z_B - z_A}{z_C - z_A}\right| = |-\mathrm{i}| = 1$.
+:::
+
+## Question 4 : Nature du triangle $ABC$
+
+::: methode
+Combiner l’angle (question 2) et le rapport des longueurs (question 3).
+:::
+
+::: etape Conclusion
+L’angle en $A$ est droit et $AB = AC$.
+:::
+
+::: point Vérification
+$BC = |z_C - z_B| = |-2\mathrm{i}| = 2$ et $AB^2 + AC^2 = 2 + 2 = 4 = BC^2$. De plus $A$, $B$, $C$ sont sur le cercle trigonométrique et $[BC]$ en est un diamètre.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le triangle $ABC$ est **rectangle isocèle en $A$**.
+:::
+
+::: attention Erreur fréquente
+Conclure « rectangle » sans « isocèle » : le module $1$ donne $AB = AC$, l’argument donne l’angle droit ; il faut les deux.
+:::
+
+## Question 5 : Point $M$ tel que $ABM$ soit équilatéral direct
+
+::: methode
+$AM = AB$ et $\left(\overrightarrow{AB}, \overrightarrow{AM}\right) = \frac{\pi}{3}$ se traduisent par $\dfrac{z_M - z_A}{z_B - z_A} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$ (module $1$, argument $\frac{\pi}{3}$).
+:::
+
+::: etape Expression de $z_M$
+$$
+\begin{aligned}
+z_M &= z_A + \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}(z_B - z_A) \\
+&= 1 + \left(\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}\right)(-1 + \mathrm{i})
+\end{aligned}
+$$
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+\left(\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}\right)(-1 + \mathrm{i}) &= -\frac{1}{2} + \frac{1}{2}\mathrm{i} - \frac{\sqrt{3}}{2}\mathrm{i} \\
+&\quad + \frac{\sqrt{3}}{2}\mathrm{i}^2 \\
+&= -\frac{1 + \sqrt{3}}{2} + \frac{1 - \sqrt{3}}{2}\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape Affixe de $M$
+$$
+\begin{aligned}
+z_M &= 1 - \frac{1 + \sqrt{3}}{2} + \frac{1 - \sqrt{3}}{2}\mathrm{i} \\
+&= \frac{1 - \sqrt{3}}{2} + \frac{1 - \sqrt{3}}{2}\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$z_M - z_A = -\frac{1 + \sqrt{3}}{2} + \frac{1 - \sqrt{3}}{2}\mathrm{i}$ a pour module au carré $\frac{(1 + \sqrt{3})^2 + (1 - \sqrt{3})^2}{4} = \frac{8}{4} = 2 = AB^2$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$z_M = \frac{1 - \sqrt{3}}{2}(1 + \mathrm{i}) \approx -0{,}37 - 0{,}37\mathrm{i}$$
+:::
+
+::: attention Erreur fréquente
+Multiplier $z_B$ par $\mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$ au lieu de $z_B - z_A$ : la rotation est de centre $A$, et non de centre $O$.
+:::
+
+::: retenir
+- $\left|\frac{c - a}{b - a}\right| = \frac{AC}{AB}$ et $\arg\frac{c - a}{b - a} = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)$.
+- Quotient $\pm\mathrm{i}$ : rectangle isocèle ; $\mathrm{e}^{\pm\mathrm{i}\frac{\pi}{3}}$ : équilatéral.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\frac{z_B - z_A}{z_C - z_A} = -\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{\pi}{2}}$.
+2. $\left(\overrightarrow{AC}, \overrightarrow{AB}\right) = -\frac{\pi}{2}$ $[2\pi]$.
+3. $\frac{AB}{AC} = 1$.
+4. $ABC$ est rectangle isocèle en $A$.
+5. $z_M = \frac{1 - \sqrt{3}}{2}(1 + \mathrm{i})$.
+
+===
+
+=== Problème - Rotation d’angle π/2 et construction d’un carré
+Id: 7146
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le plan complexe muni d’un repère orthonormé direct, on considère les points $A$ et $B$ d’affixes $a = 1 + \mathrm{i}$ et $b = 4 + 2\mathrm{i}$.
+
+1. On note $D$ l’image de $B$ par la rotation de centre $A$ et d’angle $\frac{\pi}{2}$. Démontrer que $D$ a pour affixe $d = 4\mathrm{i}$.
+2. Déterminer l’affixe $c$ du point $C$ tel que $ABCD$ soit un parallélogramme.
+3. Démontrer que $ABCD$ est un carré.
+4. Déterminer l’affixe du centre $\Omega$ du carré, puis calculer $\dfrac{c - a}{d - b}$. Que peut-on en déduire pour les diagonales ?
+5. Calculer l’aire du carré $ABCD$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le point $D$
+
+::: methode
+Rotation de centre $A$ et d’angle $\frac{\pi}{2}$ : $d - a = \mathrm{e}^{\mathrm{i}\frac{\pi}{2}}(b - a) = \mathrm{i}(b - a)$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+d &= a + \mathrm{i}(b - a) \\
+&= 1 + \mathrm{i} + \mathrm{i}(3 + \mathrm{i}) \\
+&= 1 + \mathrm{i} + 3\mathrm{i} - 1 = 4\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$d = 4\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $d = \mathrm{i}b$ : c’est la rotation de centre $O$. Le centre est $A$, on fait tourner le **vecteur** $\overrightarrow{AB}$, d’affixe $b - a$.
+:::
+
+## Question 2 : Le point $C$
+
+[IMAGE_1]
+
+::: methode
+$ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$, soit $b - a = c - d$.
+:::
+
+::: etape Calcul
+$c = b + d - a = 4 + 2\mathrm{i} + 4\mathrm{i} - 1 - \mathrm{i} = 3 + 5\mathrm{i}$.
+:::
+
+::: resultat
+$c = 3 + 5\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $\overrightarrow{AB} = \overrightarrow{CD}$ : dans le parallélogramme $ABCD$, les côtés $[AB]$ et $[DC]$ sont parcourus dans le **même sens**.
+:::
+
+## Question 3 : $ABCD$ est un carré
+
+::: methode
+Un parallélogramme qui a deux côtés consécutifs de même longueur et perpendiculaires est un carré.
+:::
+
+::: etape Côtés consécutifs
+$\frac{d - a}{b - a} = \mathrm{i}$ (question 1) : $\frac{AD}{AB} = |\mathrm{i}| = 1$ et $\left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \frac{\pi}{2}$.
+:::
+
+::: resultat
+$AB = AD = \sqrt{10}$ et $(AB) \perp (AD)$ : le parallélogramme $ABCD$ est un carré.
+:::
+
+::: attention Erreur fréquente
+Vérifier seulement l’angle droit : un parallélogramme avec un angle droit est un **rectangle** ; il faut aussi deux côtés consécutifs égaux.
+:::
+
+## Question 4 : Centre et diagonales
+
+::: methode
+Le centre est le milieu commun des diagonales. Le quotient $\frac{c - a}{d - b}$ compare les diagonales $[AC]$ et $[BD]$ : longueurs et angle.
+:::
+
+::: etape Centre
+$\omega = \frac{a + c}{2} = \frac{4 + 6\mathrm{i}}{2} = 2 + 3\mathrm{i}$, et $\frac{b + d}{2} = \frac{4 + 6\mathrm{i}}{2}$ aussi.
+:::
+
+::: etape Quotient
+$$
+\begin{aligned}
+\frac{c - a}{d - b} &= \frac{2 + 4\mathrm{i}}{-4 + 2\mathrm{i}} \\
+&= \frac{(2 + 4\mathrm{i})(-4 - 2\mathrm{i})}{20} \\
+&= \frac{-20\mathrm{i}}{20} = -\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\Omega(2 + 3\mathrm{i})$ ; $\frac{c - a}{d - b} = -\mathrm{i}$, de module $1$ et d’argument $-\frac{\pi}{2}$ : les diagonales ont la même longueur et sont perpendiculaires.
+:::
+
+::: attention Erreur fréquente
+Oublier le terme $4\mathrm{i} \times (-2\mathrm{i}) = +8$ en développant : $-8 - 4\mathrm{i} - 16\mathrm{i} + 8 = -20\mathrm{i}$.
+:::
+
+## Question 5 : Aire du carré
+
+::: methode
+L’aire d’un carré est le carré de son côté.
+:::
+
+::: etape Calcul
+$AB = |b - a| = |3 + \mathrm{i}| = \sqrt{10}$, donc $\mathcal{A} = AB^2 = 10$.
+:::
+
+::: resultat
+L’aire du carré $ABCD$ vaut $10$ unités d’aire.
+:::
+
+::: attention Erreur fréquente
+Prendre la diagonale pour côté : $AC = |2 + 4\mathrm{i}| = \sqrt{20}$ ; avec elle, l’aire vaut $\frac{AC^2}{2} = 10$, pas $20$.
+:::
+
+::: retenir
+- Construire un carré : faire tourner $\overrightarrow{AB}$ de $\frac{\pi}{2}$ autour de $A$, puis compléter le parallélogramme.
+- Diagonales d’un carré : même milieu, même longueur, perpendiculaires (quotient $\pm\mathrm{i}$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $d = a + \mathrm{i}(b - a) = 4\mathrm{i}$.
+2. $c = b + d - a = 3 + 5\mathrm{i}$.
+3. $\frac{d - a}{b - a} = \mathrm{i}$ : $AD = AB$ et angle droit, donc carré.
+4. $\Omega(2 + 3\mathrm{i})$ ; $\frac{c - a}{d - b} = -\mathrm{i}$ : diagonales égales et perpendiculaires.
+5. Aire $= 10$.
+
+===
+
+=== DS - Transformation du plan complexe : une projection
+Id: 1133
+Difficulté: medium
+Image: transformation_plan_complexe_Q1.png
+
+Énoncé:
+<!-- optitab:1 -->
+Le plan complexe est muni d’un repère orthonormé direct $(O\,;\vec{u},\vec{v})$. On considère l’application $f$ qui, à tout point $M$ d’affixe $z$, associe le point $M'$ d’affixe
+$$z' = \frac{(3 + \mathrm{i})z + (3 - \mathrm{i})\overline{z}}{6}$$
+On note $A$, $B$, $C$ les points d’affixes $z_A = \mathrm{i}$, $z_B = 2 + \mathrm{i}$ et $z_C = -1 + 3\mathrm{i}$.
+
+1. Images de points particuliers.
+
+   a) Déterminer les affixes des points $A'$, $B'$, $C'$, images respectives de $A$, $B$, $C$ par $f$.
+
+   b) Placer les points $A$, $B$, $C$, $A'$, $B'$, $C'$ dans le plan complexe.
+
+2. Expression de $z'$. On pose $z = x + \mathrm{i}y$ avec $x$ et $y$ réels.
+
+   a) Exprimer $\overline{z}$ en fonction de $x$ et $y$.
+
+   b) Déterminer la partie réelle et la partie imaginaire de $z'$.
+
+3. Points invariants : on cherche les points $M$ tels que $M' = M$.
+
+   a) Traduire cette condition à l’aide de $x$ et $y$.
+
+   b) En déduire que l’ensemble des points invariants est une droite $\mathscr{D}$ dont on donnera une équation.
+
+   c) Représenter la droite $\mathscr{D}$.
+
+4. Démontrer que, pour tout point $M$, son image $M'$ appartient à $\mathscr{D}$.
+
+5. Direction des segments $[MM']$.
+
+   a) Montrer que, pour tout nombre complexe $z$, le nombre $\dfrac{z' - z}{1 + 3\mathrm{i}}$ est réel.
+
+   b) En déduire que, si $M' \neq M$, la droite $(MM')$ est parallèle au vecteur $\vec{w}$ d’affixe $1 + 3\mathrm{i}$.
+
+6. Soit $N$ un point du plan. Décrire une construction géométrique de son image $N'$, en distinguant les cas $N \in \mathscr{D}$ et $N \notin \mathscr{D}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Images de $A$, $B$ et $C$
+
+::: methode
+Remplacer $z$ par l’affixe du point et $\overline{z}$ par son conjugué dans la formule de $f$.
+:::
+
+::: etape a) Image de $A$ : $z_A = \mathrm{i}$, $\overline{z_A} = -\mathrm{i}$
+$$
+\begin{aligned}
+(3 + \mathrm{i})\mathrm{i} &= 3\mathrm{i} + \mathrm{i}^2 \\
+&= -1 + 3\mathrm{i} \\
+(3 - \mathrm{i})(-\mathrm{i}) &= -3\mathrm{i} + \mathrm{i}^2 \\
+&= -1 - 3\mathrm{i}
+\end{aligned}
+$$
+La somme vaut $-2$, donc $z_{A'} = \dfrac{-2}{6} = -\dfrac{1}{3}$.
+:::
+
+::: etape a) Image de $B$ : $z_B = 2 + \mathrm{i}$, $\overline{z_B} = 2 - \mathrm{i}$
+$$
+\begin{aligned}
+(3 + \mathrm{i})(2 + \mathrm{i}) &= 6 + 3\mathrm{i} + 2\mathrm{i} + \mathrm{i}^2 \\
+&= 5 + 5\mathrm{i} \\
+(3 - \mathrm{i})(2 - \mathrm{i}) &= 6 - 3\mathrm{i} - 2\mathrm{i} + \mathrm{i}^2 \\
+&= 5 - 5\mathrm{i}
+\end{aligned}
+$$
+La somme vaut $10$, donc $z_{B'} = \dfrac{10}{6} = \dfrac{5}{3}$.
+:::
+
+::: etape a) Image de $C$ : $z_C = -1 + 3\mathrm{i}$, $\overline{z_C} = -1 - 3\mathrm{i}$
+$$
+\begin{aligned}
+(3 + \mathrm{i})(-1 + 3\mathrm{i}) &= -3 + 9\mathrm{i} - \mathrm{i} + 3\mathrm{i}^2 \\
+&= -6 + 8\mathrm{i} \\
+(3 - \mathrm{i})(-1 - 3\mathrm{i}) &= -3 - 9\mathrm{i} + \mathrm{i} + 3\mathrm{i}^2 \\
+&= -6 - 8\mathrm{i}
+\end{aligned}
+$$
+La somme vaut $-12$, donc $z_{C'} = \dfrac{-12}{6} = -2$.
+:::
+
+::: resultat
+$z_{A'} = -\dfrac{1}{3}$, $z_{B'} = \dfrac{5}{3}$ et $z_{C'} = -2$ : les trois images sont réelles, donc situées sur l’axe réel.
+:::
+
+::: attention Erreur fréquente
+Remplacer $\overline{z}$ par l'affixe elle-même : pour le point $A$, on utilise $\overline{z_A} = -\mathrm{i}$, et non $\mathrm{i}$.
+:::
+
+::: etape b) Placement des points
+$A(0\,;1)$, $B(2\,;1)$, $C(-1\,;3)$ et leurs images $A'\left(-\frac{1}{3}\,;0\right)$, $B'\left(\frac{5}{3}\,;0\right)$, $C'(-2\,;0)$ sur l’axe réel.
+:::
+
+[IMAGE_1]
+
+## Question 2 : Expression de $z'$ en fonction de $x$ et $y$
+
+::: methode
+Développer chaque produit avec $z = x + \mathrm{i}y$ et $\overline{z} = x - \mathrm{i}y$, puis additionner.
+:::
+
+::: etape a) Conjugué
+$\overline{z} = x - \mathrm{i}y$.
+:::
+
+::: etape b) Les deux produits
+$$
+\begin{aligned}
+(3 + \mathrm{i})(x + \mathrm{i}y) &= 3x + 3\mathrm{i}y + \mathrm{i}x + \mathrm{i}^2 y \\
+&= (3x - y) + \mathrm{i}(x + 3y) \\
+(3 - \mathrm{i})(x - \mathrm{i}y) &= 3x - 3\mathrm{i}y - \mathrm{i}x + \mathrm{i}^2 y \\
+&= (3x - y) - \mathrm{i}(x + 3y)
+\end{aligned}
+$$
+:::
+
+::: etape b) Somme et division par $6$
+Les parties imaginaires s’annulent :
+$$z' = \frac{2(3x - y)}{6} = x - \frac{y}{3}$$
+:::
+
+::: resultat
+$\mathrm{Re}(z') = x - \dfrac{y}{3}$ et $\mathrm{Im}(z') = 0$ : $z'$ est toujours réel.
+:::
+
+::: attention Erreur fréquente
+Développer sans regrouper : en ajoutant $(3 + \mathrm{i})z$ et $(3 - \mathrm{i})\overline{z}$, les parties imaginaires se compensent ; c’est ce qui rend $z'$ réel.
+:::
+
+::: remarque
+Les deux produits sont conjugués l’un de l’autre, car $(3 - \mathrm{i})\overline{z} = \overline{(3 + \mathrm{i})z}$. Leur somme vaut donc $2\,\mathrm{Re}\big((3 + \mathrm{i})z\big)$ : elle est réelle.
+:::
+
+## Question 3 : Points invariants
+
+::: methode
+$M' = M \iff z' = z$ ; on identifie parties réelles et parties imaginaires.
+:::
+
+::: etape a) Traduction
+$$z' = z \iff x - \frac{y}{3} = x + \mathrm{i}y$$
+$$\iff \begin{cases} x - \dfrac{y}{3} = x \\ 0 = y \end{cases}$$
+:::
+
+::: etape b) Résolution
+Les deux équations donnent $y = 0$, et $x$ est quelconque. Réciproquement, si $y = 0$, alors $z' = x = z$.
+:::
+
+::: resultat
+L’ensemble des points invariants est la droite $\mathscr{D}$ d’équation $y = 0$ : c’est l’**axe réel**.
+:::
+
+::: attention Erreur fréquente
+Oublier une condition : $z' = z$ exige $\mathrm{Re}(z') = x$ **et** $\mathrm{Im}(z') = y$.
+:::
+
+::: etape c) Représentation
+La droite $\mathscr{D}$ est l’axe des abscisses (tracée en vert sur la figure de la question 6).
+:::
+
+## Question 4 : $M'$ appartient toujours à $\mathscr{D}$
+
+::: methode
+Utiliser l’expression de $z'$ obtenue à la question 2.
+:::
+
+::: etape Conclusion
+Pour tout $z = x + \mathrm{i}y$, $z' = x - \dfrac{y}{3}$ est réel : le point $M'$ a pour coordonnées $\left(x - \dfrac{y}{3}\,;0\right)$, donc son ordonnée est nulle.
+:::
+
+::: resultat
+Pour tout point $M$, son image $M'$ appartient à $\mathscr{D}$.
+:::
+
+::: attention Erreur fréquente
+Vérifier seulement sur $A'$, $B'$, $C'$ : la question porte sur **tout** point $M$ ; on utilise $\mathrm{Im}(z') = 0$ pour tout $z$.
+:::
+
+## Question 5 : Direction des segments $[MM']$
+
+::: methode
+Le vecteur $\overrightarrow{MM'}$ a pour affixe $z' - z$ ; deux vecteurs non nuls sont colinéaires lorsque le quotient de leurs affixes est réel.
+:::
+
+::: etape a) Calcul de $z' - z$
+$$
+\begin{aligned}
+z' - z &= \left(x - \frac{y}{3}\right) - (x + \mathrm{i}y) \\
+&= -\frac{y}{3} - \mathrm{i}y \\
+&= -\frac{y}{3}(1 + 3\mathrm{i})
+\end{aligned}
+$$
+:::
+
+::: etape a) Quotient
+$$\frac{z' - z}{1 + 3\mathrm{i}} = -\frac{y}{3}, \quad \text{qui est un réel.}$$
+:::
+
+::: etape b) Interprétation
+Si $M' \neq M$, alors $y \neq 0$ et $z' - z = k(1 + 3\mathrm{i})$ avec $k = -\dfrac{y}{3}$ réel non nul : $\overrightarrow{MM'} = k\,\vec{w}$. Les vecteurs $\overrightarrow{MM'}$ et $\vec{w}$ sont colinéaires.
+:::
+
+::: resultat
+Pour tout point $M$ non situé sur $\mathscr{D}$, la droite $(MM')$ est parallèle au vecteur $\vec{w}$ d’affixe $1 + 3\mathrm{i}$.
+:::
+
+::: attention Erreur fréquente
+Conclure que $(MM')$ est parallèle à $\vec{w}$ sans exclure le cas $M \in \mathscr{D}$ : alors $M' = M$, le vecteur $\overrightarrow{MM'}$ est nul et la droite $(MM')$ n'existe pas.
+:::
+
+## Question 6 : Construction de $N'$
+
+::: methode
+Rassembler les résultats : $N'$ est sur $\mathscr{D}$ (question 4) et $(NN')$ est parallèle à $\vec{w}$ (question 5).
+:::
+
+::: etape Si $N \in \mathscr{D}$
+$N$ est invariant (question 3) : $N' = N$.
+:::
+
+::: etape Si $N \notin \mathscr{D}$
+On trace la droite passant par $N$ et dirigée par $\vec{w}(1\,;3)$. Elle n’est pas parallèle à l’axe réel, donc elle le coupe en un unique point : c’est $N'$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f$ est la **projection sur l’axe réel parallèlement à $\vec{w}$** : $N'$ est l’intersection de $\mathscr{D}$ avec la parallèle à $\vec{w}$ passant par $N$ (et $N' = N$ si $N \in \mathscr{D}$).
+:::
+
+::: attention Erreur fréquente
+Projeter orthogonalement sur l’axe réel : la projection se fait **parallèlement à $\vec{w}$**, qui n’est pas vertical.
+:::
+
+::: retenir
+- Une transformation s’étudie avec $z = x + \mathrm{i}y$ : parties réelle et imaginaire de $z'$.
+- Points invariants : résoudre $z' = z$ ; direction de $(MM')$ : quotient $\frac{z' - z}{w}$ réel.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $z_{A'} = -\frac{1}{3}$, $z_{B'} = \frac{5}{3}$, $z_{C'} = -2$. b) $A'$, $B'$, $C'$ sont sur l’axe réel (voir la figure).
+2. a) $\overline{z} = x - \mathrm{i}y$. b) $\mathrm{Re}(z') = x - \frac{y}{3}$ et $\mathrm{Im}(z') = 0$.
+3. a) $x - \frac{y}{3} = x$ et $y = 0$. b) $\mathscr{D}$ : $y = 0$ (axe réel). c) $\mathscr{D}$ est l’axe des abscisses.
+4. $z' = x - \frac{y}{3}$ est réel, donc $M' \in \mathscr{D}$.
+5. a) $\frac{z' - z}{1 + 3\mathrm{i}} = -\frac{y}{3} \in \mathbb{R}$. b) $\overrightarrow{MM'}$ est colinéaire à $\vec{w}(1\,;3)$.
+6. Si $N \in \mathscr{D}$, $N' = N$ ; sinon $N'$ est l’intersection de l’axe réel et de la parallèle à $\vec{w}$ passant par $N$.
+
+===
+
+=== DS - Polynôme de degré 3, cercle et triangle rectangle isocèle
+Id: 7147
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On considère le polynôme $P(z) = z^3 - 2z^2 + 4z - 8$, où $z$ est un nombre complexe.
+
+1. Calculer $P(2)$, puis démontrer que, pour tout nombre complexe $z$, $P(z) = (z - 2)(z^2 + 4)$.
+2. Résoudre dans $\mathbb{C}$ l’équation $P(z) = 0$.
+3. On note $A$, $B$, $C$ les points d’affixes $a = 2$, $b = 2\mathrm{i}$ et $c = -2\mathrm{i}$. Démontrer que ces points appartiennent à un même cercle de centre $O$, dont on précisera le rayon.
+4. Calculer $\dfrac{b - a}{c - a}$ sous forme algébrique, puis sous forme exponentielle. En déduire la nature du triangle $ABC$.
+5. Déterminer l’affixe du point $D$ tel que $ABDC$ soit un carré, et vérifier que $D$ appartient au cercle de la question 3.
+6. Déterminer l’ensemble des points $M$ d’affixe $z$ tels que $|z - 2| = |z - 2\mathrm{i}|$. Vérifier que cet ensemble passe par $O$ et expliquer pourquoi.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Factorisation de $P$
+
+::: methode
+On vérifie que $2$ est racine, puis l’on développe le produit proposé pour retrouver $P(z)$.
+:::
+
+::: etape Valeur en $2$
+$P(2) = 8 - 8 + 8 - 8 = 0$.
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+(z - 2)(z^2 + 4) &= z^3 + 4z - 2z^2 - 8 \\
+&= z^3 - 2z^2 + 4z - 8
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(2) = 0$ et $P(z) = (z - 2)(z^2 + 4)$ pour tout $z$.
+:::
+
+::: attention Erreur fréquente
+Se contenter de $P(2) = 0$ : cela prouve que $z - 2$ divise $P(z)$, mais il faut encore établir le **quotient** $z^2 + 4$ (par développement ou identification).
+:::
+
+## Question 2 : Résolution de $P(z) = 0$
+
+::: methode
+Un produit est nul si et seulement si l’un de ses facteurs est nul. Dans $\mathbb{C}$, $z^2 = -4$ a deux solutions.
+:::
+
+::: etape Les deux facteurs
+- $z - 2 = 0 \iff z = 2$ ;
+- $z^2 + 4 = 0 \iff z^2 = (2\mathrm{i})^2 \iff z = 2\mathrm{i}$ ou $z = -2\mathrm{i}$.
+:::
+
+::: resultat
+$S = \{2\,;2\mathrm{i}\,;-2\mathrm{i}\}$.
+:::
+
+::: attention Erreur fréquente
+Conclure que $z^2 + 4 = 0$ n’a pas de solution : c’est vrai dans $\mathbb{R}$, mais dans $\mathbb{C}$ elle en a deux, conjuguées.
+:::
+
+## Question 3 : Un cercle de centre $O$
+
+[IMAGE_1]
+
+::: methode
+$OM = |z|$ : on calcule les modules des trois affixes.
+:::
+
+::: etape Modules
+$|2| = |2\mathrm{i}| = |-2\mathrm{i}| = 2$.
+:::
+
+::: resultat
+$OA = OB = OC = 2$ : $A$, $B$, $C$ sont sur le cercle de centre $O$ et de rayon $2$.
+:::
+
+::: attention Erreur fréquente
+Calculer $|2\mathrm{i}| = 2\mathrm{i}$ : un module est un **réel positif**, ici $\sqrt{0 + 4} = 2$.
+:::
+
+## Question 4 : Nature du triangle $ABC$
+
+::: methode
+Le quotient $\frac{b - a}{c - a}$ a pour module $\frac{AB}{AC}$ et pour argument $\left(\overrightarrow{AC}, \overrightarrow{AB}\right)$.
+:::
+
+::: etape Forme algébrique
+$$
+\begin{aligned}
+\frac{b - a}{c - a} &= \frac{-2 + 2\mathrm{i}}{-2 - 2\mathrm{i}} = \frac{-1 + \mathrm{i}}{-1 - \mathrm{i}} \\
+&= \frac{(-1 + \mathrm{i})^2}{(-1)^2 + 1^2} = \frac{-2\mathrm{i}}{2} = -\mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape Forme exponentielle
+$-\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{\pi}{2}}$ : module $1$, argument $-\frac{\pi}{2}$.
+:::
+
+::: resultat
+$AB = AC$ et $\left(\overrightarrow{AC}, \overrightarrow{AB}\right) = -\frac{\pi}{2}$ : le triangle $ABC$ est **rectangle isocèle en $A$**.
+:::
+
+::: attention Erreur fréquente
+Écrire $(-1 + \mathrm{i})^2 = 1 + \mathrm{i}^2 = 0$ en oubliant le double produit : $(-1 + \mathrm{i})^2 = 1 - 2\mathrm{i} + \mathrm{i}^2 = -2\mathrm{i}$.
+:::
+
+## Question 5 : Le point $D$
+
+::: methode
+$ABDC$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{CD}$ ; un parallélogramme avec un angle droit et deux côtés consécutifs égaux est un carré (question 4).
+:::
+
+::: etape Calcul
+$d - c = b - a$, donc $d = b + c - a = 2\mathrm{i} - 2\mathrm{i} - 2 = -2$.
+:::
+
+::: resultat
+$D$ a pour affixe $-2$, et $|-2| = 2$ : $D$ est sur le même cercle. $ABDC$ est un carré inscrit dans ce cercle.
+:::
+
+::: attention Erreur fréquente
+Se tromper d’ordre des sommets : dans $ABDC$, le sommet opposé à $A$ est $D$, d’où $d = b + c - a$ (et non $a + b - c$).
+:::
+
+## Question 6 : Une médiatrice
+
+::: methode
+$|z - a| = |z - b|$ signifie $MA = MB$ : c’est la médiatrice de $[AB]$. On l’obtient aussi avec $z = x + \mathrm{i}y$.
+:::
+
+::: etape Équation
+$$
+\begin{aligned}
+& (x - 2)^2 + y^2 = x^2 + (y - 2)^2 \\
+\iff {} & -4x + 4 = -4y + 4 \\
+\iff {} & y = x
+\end{aligned}
+$$
+:::
+
+::: resultat
+L’ensemble cherché est la droite d’équation $y = x$, médiatrice de $[AB]$ ; elle passe par $O$ car $OA = OB = 2$ : la médiatrice d’une corde d’un cercle passe par son centre.
+:::
+
+::: attention Erreur fréquente
+Garder les carrés $x^2$ et $y^2$ : ils apparaissent des deux côtés et s’éliminent ; une médiatrice est une **droite**, pas un cercle.
+:::
+
+::: retenir
+- Équation de degré $3$ : une racine évidente, puis factorisation et second degré.
+- Points sur un cercle de centre $O$ : même module ; nature d’un triangle : quotient $\frac{b - a}{c - a}$.
+- Médiatrice : $|z - a| = |z - b|$ ; elle passe par le centre de tout cercle contenant $A$ et $B$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P(2) = 0$ ; $(z - 2)(z^2 + 4) = z^3 - 2z^2 + 4z - 8$.
+2. $S = \{2\,;2\mathrm{i}\,;-2\mathrm{i}\}$.
+3. Modules tous égaux à $2$ : cercle de centre $O$ et de rayon $2$.
+4. $\frac{b - a}{c - a} = -\mathrm{i} = \mathrm{e}^{-\mathrm{i}\frac{\pi}{2}}$ : rectangle isocèle en $A$.
+5. $d = -2$, sur le cercle : $ABDC$ est un carré.
+6. Droite $y = x$, médiatrice de $[AB]$, passant par $O$.

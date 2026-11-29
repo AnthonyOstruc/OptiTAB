@@ -6,12 +6,16 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
+import { vitrineHero, vitrineMatieres } from '../../src/config/vitrineContent.js'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const FRONT = path.resolve(ICI, '..', '..')
 const SORTIE = path.join(FRONT, 'public', 'og')
 const LOGO = pathToFileURL(path.join(FRONT, 'public', 'Logo_bg.png')).href
 fs.mkdirSync(SORTIE, { recursive: true })
+
+// Matières et accroche reprises de l'accueil (src/config/vitrineContent.js).
+const MATIERES = vitrineMatieres.map((m) => m.nomCourt.charAt(0).toUpperCase() + m.nomCourt.slice(1)).join(' · ')
 
 const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap">
@@ -33,8 +37,8 @@ h1 span{display:block;color:#1b3c8e}
 .l b{flex-shrink:0;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#1b3c8e;font-size:20px}
 </style></head><body>
 <div class="g"><img class="logo" src="${LOGO}" alt="">
-<p class="k">Cours de maths en ligne</p>
-<h1>Les maths,<span>enfin claires.</span></h1>
+<p class="k">${MATIERES}</p>
+<h1>${vitrineHero.titre}<span>${vitrineHero.titreAccent}</span></h1>
 <p class="s">Cours, fiches et exercices corrigés pas à pas, du CP à la Terminale.</p>
 <p class="pied"><b>optitab.net</b> · Cours, fiches, exercices, professeurs</p></div>
 <div class="p"><div class="v">

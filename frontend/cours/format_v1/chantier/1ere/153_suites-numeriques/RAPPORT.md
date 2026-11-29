@@ -67,3 +67,15 @@ Contenus vérifiés : modes de génération (explicite, récurrence, algorithme,
 
 ### Remarque pour l'orchestrateur
 - L'exercice `nouveau-1` a déjà été créé en production à l'import du matin (Id **4602**, voir `sauvegardes/avant_import_20261102-083531.json`), mais le fichier garde `Id: nouveau-1` et `meta.json` ne le connaît pas : ré-exporter la notion (ou remplacer la clé par 4602 dans `exercices.txt` et `correspondance.json`) **avant** le prochain import, sinon l'exercice sera créé une seconde fois.
+
+## Reprise des schémas — 17/11 15 h 59
+Vérifié : la partie II renvoie au nuage de points de la partie I ; les exercices sans figure sont des calculs de termes et de sommes ; aucun ajout
+
+## Audit programme de Première 2026 — 26/11 20 h 26 → 20 h 34 (10 exercices au plus)
+- Cours 153 (14 311 car.) : objectifs mis à jour ; méthode « évolutions successives et taux réciproque » ; liste des premiers termes en Python (append) et factorielle ; nouvelle partie VI « Méthodes et erreurs fréquentes » (reconnaître le bon modèle, choisir une méthode pour le sens de variation, suite non monotone, vrai/faux, erreurs de calcul) ; À retenir (absence de limite).
+- Exercices : 10 (1354, 4602 | 7231 questions flash réponses courtes sans calculatrice, 1348, 1356, 1355, 1424 | 1362, 1347 | DS 1351) ; une erreur fréquente par question (61/61), un À retenir par exercice ; « Type examen » → Problème ; questions A1, B2… renumérotées 1 → n (1351, 1362, 4602), parties en gras dans les étapes.
+- Retirés de la base : 1353, 1346, 1342, 1343, 1352, 1364, 1425, 1344, 1345, 1349, 1350, 1361, 1363 (4 suivis de test du compte du propriétaire emportés) — sauvegarde sauvegardes/retirer_exercices_153_20261126-203228.json.
+- Contrôles : verif_153 1 797 contrôles (verif_suites.py + verif_ajouts_20261126.py), pédagogie conforme, MathJax 1 362 formules 0 erreur, aperçu propre. Import 2026-11-26T20:33:41.
+
+## Schémas d’énoncé ajoutés — 26/11, republié à 20 h 57
+À la demande du propriétaire (« vérifie même l’énoncé, là où j’ai besoin de schéma il faut toujours les avoir ») : 1362 (deux chaînes de salaires, +1 000 € / +4 %) et 1347 (bilan annuel du club : 20 % partent, 40 arrivent), sans donner la réponse. Énoncés restants sans schéma : 1354, 7231, 1348, 1356, 1355, calculs purs. verif_153 1 799 contrôles, MathJax 1 362 formules sans erreur.

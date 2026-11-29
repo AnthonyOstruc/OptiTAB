@@ -1,37 +1,22 @@
-# Couverture pédagogique — longueurs et perimetres
+# Couverture du programme — Longueurs et périmètres (6e)
 
-Référence : [programme officiel de mathématiques du cycle 3](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf), applicable en 6e depuis la rentrée 2025 ; [exemples de mise en œuvre](https://eduscol.education.fr/document/64878/download). Références vérifiées par l’orchestrateur.
+Référence : programme de mathématiques du cycle 3, arrêté du 10 avril 2025 (BO n° 16 du 17 avril 2025), en vigueur en 6e à la rentrée 2026 : rubrique « Grandeurs et mesures — Les longueurs » de la 6e (automatismes et objectifs), avec les attendus du cours moyen qu'elle consolide, et document « Exemples pour la mise en œuvre » (copies locales : `livre/archives/programmes-officiels/sixieme-2026/`).
 
-| Compétence travaillée | Supports |
-|---|---|
-| Choix et conversion des unités de longueur | Cours, fiche et exercices corrigés |
-| Périmètres du polygone, carré et rectangle | Cours, fiche et exercices corrigés |
-| Rayon, diamètre, périmètre du disque ; exact et approché | Cours, fiche et exercices corrigés |
-| Retrouver une dimension et suivre un contour composé | Cours, fiche et exercices corrigés |
-| Ouverture, achat par lots, budget et reste | Cours, fiche et exercices corrigés |
+**Découpage avec la notion 136 « Périmètres »** (refaite en parallèle par un autre agent) :
+- 135 (ici) : les LONGUEURS — mesurer à la règle, unités et préfixes, conversions sans tableau, comparer et estimer, le périmètre comme longueur du contour, le périmètre d'un polygone par addition, le report de longueurs au compas, problèmes de longueurs (côté manquant, plans, parcours) ;
+- 136 : les formules du périmètre du carré et du rectangle, la longueur du cercle (π), les figures composées.
+Le cours renvoie au chapitre « Périmètres » pour les formules ; aucun exercice de la 135 n'utilise π ni la formule du rectangle.
 
-Les corrections distinguent méthode, étapes et résultat. Les unités, le tout de référence, les approximations et les décisions entières sont explicités.
+| Attendu officiel | Cours | Exercices |
+|---|---|---|
+| Unités du millimètre au kilomètre et symboles ; sens des préfixes kilo- à milli-, lien avec la numération | I | 3378, 3381 |
+| Relations entre deux unités successives (1 dm = 10 cm, 1 cm = 0,1 dm) | I | 3378 (q. 2), 3381 (q. 3) |
+| Convertir en mètre une longueur donnée dans une autre unité, et inversement, **sans tableau** (en s'appuyant sur la relation entre les unités) | II | 3381, 3384, 3390, 3391, 3396 |
+| Choisir une unité adaptée ; longueurs de référence ; estimer, juger la vraisemblance | I, III | 3378 (q. 3 à 5), 3391 (erreur fréquente) |
+| Comparer et ranger des longueurs | III | 3384, 3391 (q. 2), 3396 (q. 2) |
+| Mesurer un segment et déterminer un périmètre avec une règle graduée | III | 3377, 3387 (q. 2) |
+| Le périmètre est la longueur du contour ; périmètre d'un polygone (somme des côtés, même unité, côtés codés) | IV | 3380, 3385, 3377 (q. 5) |
+| Utiliser le compas pour reporter des longueurs | V | 3387 |
+| Résoudre des problèmes de longueurs (côtés d'un polygone et périmètre, côté manquant, plans, parcours) | VI | 3385 (q. 4 et 5), 3390, 3391, 3396 |
 
-Exercices finaux :
-
-- 3377 : Découverte - Longueurs et périmètres - 1. Clôturer un potager
-- 3378 : Découverte - Longueurs - Choisir et convertir les unités
-- 3379 : Découverte - Longueurs et périmètres - 3. Faire le tour d’un bassin rond
-- 3380 : Découverte - Périmètres - Un rectangle avec des unités différentes
-- 3381 : Découverte - Longueurs et périmètres - 5. Clôturer un potager
-- 3382 : Découverte - Longueurs et périmètres - 6. Faire le tour d’un bassin rond
-- 3383 : Découverte - Périmètres - Rayon ou diamètre ?
-- 3384 : Entraînement - Longueurs et périmètres - 8. Clôturer un potager
-- 3385 : Entraînement - Périmètres - Retrouver une dimension
-- 3386 : Entraînement - Longueurs et périmètres - 10. Faire le tour d’un bassin rond
-- 3387 : Entraînement - Longueurs et périmètres - 11. Clôturer un potager
-- 3388 : Entraînement - Longueurs et périmètres - 12. Clôturer un potager
-- 3389 : Entraînement - Longueurs et périmètres - 13. Faire le tour d’un bassin rond
-- 3390 : Entraînement - Périmètres - Ne compter que le bord extérieur
-- 3391 : Entraînement - Longueurs et périmètres - 15. Clôturer un potager
-- 3392 : Entraînement - Longueurs et périmètres - 16. Clôturer un potager
-- 3393 : Entraînement - Longueurs et périmètres - 17. Faire le tour d’un bassin rond
-- 3394 : Entraînement - Longueurs et périmètres - 18. Clôturer un potager
-- 3395 : Entraînement - Longueurs et périmètres - 19. Clôturer un potager
-- 3396 : Problème - Périmètres - Choisir un achat de bordure
-- 3397 : Entraînement - Longueurs et périmètres - 21. Clôturer un potager
+Exercices finaux : 3377, 3378, 3380 (Découverte) ; 3381, 3384, 3385, 3387 (Entraînement) ; 3390, 3391 (Problème) ; 3396 (Synthèse).

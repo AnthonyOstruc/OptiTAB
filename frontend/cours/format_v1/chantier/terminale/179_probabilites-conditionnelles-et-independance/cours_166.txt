@@ -1,4 +1,4 @@
-Titre: Probabilités conditionnelles et indépendance
+Titre: Probabilités conditionnelles et succession d’épreuves
 
 <!-- optitab:1 -->
 ::: objectifs
@@ -88,7 +88,13 @@ $$
 
 On inverse alors le conditionnement :
 
-$$P_T(M) = \frac{P(M \cap T)}{P(T)} = \frac{0{,}019}{0{,}117} = \frac{19}{117} \approx 0{,}162$$
+$$
+\begin{aligned}
+P_T(M) &= \frac{P(M \cap T)}{P(T)} \\
+&= \frac{0{,}019}{0{,}117} \\
+&= \frac{19}{117} \approx 0{,}162
+\end{aligned}
+$$
 
 ::: remarque Interprétation
 Même avec un test positif, la probabilité d’être malade n’est que d’environ $16\,\%$ : la maladie étant rare, la plupart des tests positifs sont de « faux positifs ». C’est pourquoi on confirme un résultat positif par un second test.
@@ -116,6 +122,8 @@ On lance un dé équilibré ; $A$ : « obtenir un nombre pair », $B$ : « obten
 
 Les deux nombres sont égaux : $A$ et $B$ sont indépendants. En revanche, avec $C$ : « obtenir un nombre inférieur ou égal à $3$ », $P(A \cap C) = P(\{2\}) = \dfrac{1}{6}$ alors que $P(A) \times P(C) = \dfrac{1}{4}$ : $A$ et $C$ ne sont pas indépendants.
 :::
+
+[IMAGE_5]
 
 ::: propriete Indépendance et événement contraire
 Si $A$ et $B$ sont indépendants, alors $\overline{A}$ et $B$ sont indépendants (de même que $A$ et $\overline{B}$, et $\overline{A}$ et $\overline{B}$).
@@ -149,7 +157,12 @@ On réalise successivement $n$ épreuves, d’univers $\Omega_1$, $\Omega_2$, �
 ::: propriete Épreuves indépendantes
 Les épreuves sont **indépendantes** lorsque le résultat de l’une n’a pas d’influence sur les autres (lancers successifs, tirages **avec remise**…). On modélise alors la situation en posant que la probabilité d’une issue est le produit des probabilités de chaque résultat :
 
-$$P\big((x_1\,;x_2\,;\ldots\,;x_n)\big) = P(x_1) \times P(x_2) \times \cdots \times P(x_n)$$
+$$
+\begin{aligned}
+&P\big((x_1\,;x_2\,;\ldots\,;x_n)\big) \\
+&= P(x_1) \times P(x_2) \times \cdots \times P(x_n)
+\end{aligned}
+$$
 
 Dans l’arbre, les probabilités d’un niveau ne dépendent pas des branches précédentes.
 :::
@@ -157,10 +170,11 @@ Dans l’arbre, les probabilités d’un niveau ne dépendent pas des branches p
 ::: exemple Deux épreuves différentes : un tableau croisé
 On tire une boule dans une urne ($R$ : « rouge », de probabilité $0{,}3$ ; $B$ : « bleue », de probabilité $0{,}7$), puis on fait tourner une roue indépendante qui affiche $1$, $2$ ou $3$ avec les probabilités $0{,}5$, $0{,}3$ et $0{,}2$. L’univers $\{R\,;B\} \times \{1\,;2\,;3\}$ compte $6$ issues ; chaque case du tableau est le **produit** des probabilités de sa ligne et de sa colonne.
 
-| | $1$ ($0{,}5$) | $2$ ($0{,}3$) | $3$ ($0{,}2$) |
-|---|---|---|---|
-| $R$ ($0{,}3$) | $0{,}15$ | $0{,}09$ | $0{,}06$ |
-| $B$ ($0{,}7$) | $0{,}35$ | $0{,}21$ | $0{,}14$ |
+|  | $R$ ($0{,}3$) | $B$ ($0{,}7$) |
+|---|---|---|
+| $1$ ($0{,}5$) | $0{,}15$ | $0{,}35$ |
+| $2$ ($0{,}3$) | $0{,}09$ | $0{,}21$ |
+| $3$ ($0{,}2$) | $0{,}06$ | $0{,}14$ |
 
 La somme des six cases vaut $1$. Par exemple, $P\big((R\,;3)\big) = 0{,}3 \times 0{,}2 = 0{,}06$.
 :::
@@ -173,11 +187,23 @@ Un joueur tire $3$ penalties ; chacun est réussi ($S$) avec la probabilité $0{
 
 « Exactement $2$ réussites » est réalisé par les $3$ chemins verts ($SSE$, $SES$, $ESS$), qui ont tous la même probabilité $0{,}6^2 \times 0{,}4$ :
 
-$$P(\text{exactement 2 réussites}) = 3 \times 0{,}6^2 \times 0{,}4 = 0{,}432$$
+$$
+\begin{aligned}
+&P(\text{exactement 2 réussites}) \\
+&= 3 \times 0{,}6^2 \times 0{,}4 \\
+&= 0{,}432
+\end{aligned}
+$$
 
 « Au moins une réussite » est le contraire de « aucune réussite » (chemin $EEE$) :
 
-$$P(\text{au moins une réussite}) = 1 - 0{,}4^3 = 1 - 0{,}064 = 0{,}936$$
+$$
+\begin{aligned}
+P(\text{au moins une réussite}) &= 1 - 0{,}4^3 \\
+&= 1 - 0{,}064 \\
+&= 0{,}936
+\end{aligned}
+$$
 
 ::: retenir Lien avec la loi binomiale
 Quand les $n$ épreuves indépendantes sont **identiques** et n’ont que **deux issues** (succès de probabilité $p$, échec), on parle de **schéma de Bernoulli** ; le nombre $X$ de succès suit la loi binomiale $\mathcal{B}(n\,;p)$ et $P(X = k) = \binom{n}{k}p^k(1 - p)^{n - k}$. Pour les penalties, $X$ suit $\mathcal{B}(3\,;0{,}6)$ et l’on retrouve $P(X = 2) = \binom{3}{2} \times 0{,}6^2 \times 0{,}4 = 0{,}432$ : $\binom{3}{2} = 3$ compte les chemins verts. Voir la notion « Schéma de Bernoulli et loi binomiale ».
@@ -189,6 +215,68 @@ Si les probabilités changent d’une épreuve à l’autre (trois feux verts av
 
 ::: attention
 Tirages **sans remise** : la composition de l’urne change après chaque tirage, les épreuves ne sont pas indépendantes. Les probabilités du second niveau de l’arbre sont alors conditionnelles et différentes d’une branche à l’autre.
+:::
+
+## V. Méthodes du bac
+
+::: methode Rédiger avec un arbre pondéré
+1. **Nommer les événements** avec des lettres et traduire chaque donnée de l’énoncé : une proportion dans toute la population est une probabilité $P(A)$ ; une proportion **parmi** un groupe est une probabilité conditionnelle $P_A(B)$.
+2. **Construire l’arbre** : la somme des probabilités issues d’un même nœud vaut $1$.
+3. **Calculer** : produit le long d’un chemin pour une intersection ; somme des chemins qui réalisent un événement (probabilités totales) ; quotient $P_B(A) = \dfrac{P(A \cap B)}{P(B)}$ pour remonter à la cause.
+:::
+
+::: methode Arbre ou tableau croisé
+Un tableau croisé d’effectifs donne directement les intersections et les totaux. Pour $P_A(B)$, on lit dans la **ligne** (ou la colonne) de $A$ : effectif de $A \cap B$ divisé par l’effectif de $A$. Un arbre convient mieux quand l’énoncé donne des proportions « parmi » un groupe.
+:::
+
+::: exemple Un tableau croisé
+Dans un lycée de $500$ élèves, on relève le régime (interne ou externe) et la pratique d’un sport :
+
+| | Internes | Externes |
+|---|---|---|
+| Sport | $120$ | $180$ |
+| Pas de sport | $80$ | $120$ |
+
+On choisit un élève au hasard. On note $I$ « l’élève est interne » et $S$ « l’élève pratique un sport ».
+- $P(I) = \frac{200}{500} = 0{,}4$, $P(S) = \frac{300}{500} = 0{,}6$ et $P(I \cap S) = \frac{120}{500} = 0{,}24$.
+- $P_I(S) = \frac{120}{200} = 0{,}6$ : on lit dans la colonne des internes.
+- Comme $P_I(S) = P(S)$, ou encore $P(I \cap S) = 0{,}4 \times 0{,}6$, les événements $I$ et $S$ sont indépendants : être interne ne change pas la probabilité de pratiquer un sport.
+:::
+
+::: methode Suite de probabilités
+Quand une situation se répète (parties successives, jours successifs…), on note $p_n$ la probabilité d’un événement à l’étape $n$. Un arbre entre l’étape $n$ et l’étape $n + 1$, avec les probabilités conditionnelles données, conduit à une relation $p_{n+1} = a\,p_n + b$ : on étudie alors une suite arithmético-géométrique.
+:::
+
+::: exemple Un joueur régulier
+Un joueur gagne une partie avec une probabilité de $0{,}7$ s’il a gagné la précédente, et de $0{,}4$ s’il l’a perdue. On note $G_n$ l’événement « il gagne la partie $n$ » et $p_n = P(G_n)$.
+- D’après la formule des probabilités totales (figure) :
+$$
+\begin{aligned}
+p_{n+1} &= 0{,}7\,p_n + 0{,}4\,(1 - p_n) \\
+&= 0{,}3\,p_n + 0{,}4
+\end{aligned}
+$$
+- Le réel $\ell$ tel que $\ell = 0{,}3\,\ell + 0{,}4$ vaut $\ell = \frac{4}{7}$. La suite $u_n = p_n - \frac{4}{7}$ vérifie $u_{n+1} = 0{,}3\,u_n$ : elle est géométrique de raison $0{,}3$.
+- Comme $-1 \lt 0{,}3 \lt 1$, $u_n$ tend vers $0$, et $p_n$ tend vers $\frac{4}{7} \approx 0{,}571$, quelle que soit la première partie.
+:::
+
+[IMAGE_6]
+
+::: methode Utiliser l’indépendance
+- Pour **démontrer** que $A$ et $B$ sont indépendants, on calcule séparément $P(A \cap B)$ et $P(A) \times P(B)$, puis on compare.
+- Si $A$ et $B$ sont indépendants, alors $A$ et $\overline{B}$ le sont aussi : $P(A \cap \overline{B}) = P(A) \times P(\overline{B})$.
+- Pour $n$ épreuves indépendantes, la probabilité d’un chemin est le produit des probabilités de ses branches ; « au moins un succès » se calcule avec l’événement contraire « aucun succès ».
+:::
+
+::: exemple Vrai ou faux
+1. « $P_A(B) = P_B(A)$ pour tous événements $A$ et $B$ de probabilités non nulles. » **Faux** : les deux quotients ont le même numérateur $P(A \cap B)$, mais des dénominateurs $P(A)$ et $P(B)$ en général différents.
+2. « Deux événements incompatibles de probabilités non nulles sont indépendants. » **Faux** : $P(A \cap B) = 0$, alors que $P(A) \times P(B) \gt 0$.
+3. « Si $P(A) = 0{,}5$, $P(B) = 0{,}4$ et $P(A \cap B) = 0{,}2$, alors $A$ et $B$ sont indépendants. » **Vrai** : $0{,}5 \times 0{,}4 = 0{,}2$.
+4. « On lance $5$ fois une pièce équilibrée ; la probabilité d’obtenir au moins un « pile » vaut $1 - \left(\frac{1}{2}\right)^5 = \frac{31}{32}$. » **Vrai** : l’événement contraire est « que des faces », de probabilité $\left(\frac{1}{2}\right)^5$.
+:::
+
+::: attention
+Le piège le plus classique du bac : confondre $P_M(T)$ (la qualité du test, donnée dans l’énoncé) et $P_T(M)$ (la probabilité d’être malade quand le test est positif, à calculer).
 :::
 
 ::: retenir

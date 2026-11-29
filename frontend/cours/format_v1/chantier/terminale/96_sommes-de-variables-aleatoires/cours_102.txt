@@ -23,7 +23,17 @@ En pratique, des variables associées à des expériences indépendantes (lancer
 
 ::: exemple Loi de la somme de deux dés
 On lance deux dés équilibrés ; $X$ et $Y$ sont leurs résultats et $S = X + Y$. Les $36$ couples de résultats sont équiprobables, donc $P(S = k)$ est le nombre de couples de somme $k$ divisé par $36$ :
-$$P(S = 2) = \frac{1}{36}, \quad P(S = 7) = \frac{6}{36} = \frac{1}{6}, \quad P(S = 12) = \frac{1}{36}.$$
+$$
+\begin{aligned}
+P(S &= 2) \\
+&= \frac{1}{36}, \quad P(S \\
+&= 7) \\
+&= \frac{6}{36} \\
+&= \frac{1}{6}, \quad P(S \\
+&= 12) \\
+&= \frac{1}{36}.
+\end{aligned}
+$$
 :::
 
 [IMAGE_1]
@@ -32,13 +42,20 @@ $$P(S = 2) = \frac{1}{36}, \quad P(S = 7) = \frac{6}{36} = \frac{1}{6}, \quad P(
 
 ::: propriete Linéarité de l’espérance
 Pour toutes variables aléatoires $X$ et $Y$ et tous réels $a$ et $b$ :
-$$E(X + Y) = E(X) + E(Y) \quad \text{et} \quad E(aX + b) = aE(X) + b.$$
+$$
+\begin{aligned}
+E(X + Y) &= E(X) + E(Y) \quad \text{et} \quad E(aX + b) \\
+&= aE(X) + b.
+\end{aligned}
+$$
 Ces égalités sont vraies **même si** $X$ et $Y$ ne sont pas indépendantes.
 :::
 
 ::: exemple
 Pour un dé équilibré, $E(X) = 3{,}5$. La somme de deux dés a donc pour espérance $E(S) = 3{,}5 + 3{,}5 = 7$, sans avoir besoin de sa loi.
 :::
+
+[IMAGE_3]
 
 ::: methode Calculer une espérance en décomposant
 Pour une variable compliquée, on l’écrit comme une somme de variables simples (souvent des variables de Bernoulli), puis on additionne leurs espérances.
@@ -94,6 +111,8 @@ $$
 **Les $n$ épreuves.** Par linéarité, $E(X) = p + \cdots + p = np$. Par indépendance, les variances s’ajoutent : $V(X) = np(1 - p)$.
 :::
 
+[IMAGE_4]
+
 ::: exemple
 Pour $X \sim \mathcal{B}(20\,;0{,}4)$ : $E(X) = 20 \times 0{,}4 = 8$, $V(X) = 20 \times 0{,}4 \times 0{,}6 = 4{,}8$ et $\sigma(X) = \sqrt{4{,}8} \approx 2{,}19$.
 :::
@@ -125,6 +144,139 @@ elle est très concentrée autour de $3{,}5$.
 
 ::: remarque Concentration de la moyenne
 Quand la taille $n$ de l’échantillon est multipliée par $4$, l’écart type de la moyenne est divisé par $2$ : la moyenne se concentre autour de $E(X)$. C’est le point de départ de la loi des grands nombres (chapitre suivant).
+:::
+
+## VI. Méthodes du bac
+
+::: methode Décomposer une variable en somme
+Quand une variable compte quelque chose (un nombre de succès, de points, de pièces…), on l’écrit comme une **somme** de variables simples, une par épreuve :
+1. on définit $X_i$ pour la $i$-ème épreuve (souvent $X_i = 1$ en cas de succès, $0$ sinon) ;
+2. on calcule $E(X_i)$ et $V(X_i)$ ;
+3. on additionne les espérances (toujours permis), puis les variances (si les épreuves sont indépendantes).
+:::
+
+::: exemple
+On lance $10$ fois un dé équilibré et l’on note $N$ le nombre de $6$ obtenus. Avec $X_i = 1$ si le $i$-ème lancer donne $6$ et $X_i = 0$ sinon, $N = X_1 + \cdots + X_{10}$, où chaque $X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{6}$. Donc
+$$E(N) = 10 \times \frac{1}{6} = \frac{5}{3}$$
+et, les lancers étant indépendants,
+$$V(N) = 10 \times \frac{1}{6} \times \frac{5}{6} = \frac{25}{18}.$$
+:::
+
+::: methode Une grandeur affine d’une variable
+Si un gain s’écrit $G = aX + b$ (par exemple $a$ euros par succès et une mise $b \lt 0$), alors $E(G) = aE(X) + b$ et $\sigma(G) = |a|\,\sigma(X)$. La constante $b$ décale la moyenne, mais ne change pas la dispersion.
+:::
+
+::: methode Taille d’un échantillon pour une précision donnée
+Pour que l’écart type de la moyenne d’un échantillon soit au plus égal à $\varepsilon$, on résout
+$$
+\begin{aligned}
+\frac{\sigma(X)}{\sqrt{n}} \le \varepsilon &\iff \sqrt{n} \ge \frac{\sigma(X)}{\varepsilon} \\
+&\iff n \ge \left(\frac{\sigma(X)}{\varepsilon}\right)^2
+\end{aligned}
+$$
+Par exemple, pour $\sigma(X) = 12$ et $\varepsilon = 0{,}5$, il faut $n \ge 24^2 = 576$.
+:::
+
+::: remarque Mutualisation des risques
+C’est le principe de l’assurance : le gain sur **un** contrat est très dispersé, mais la moyenne sur $n$ contrats indépendants a un écart type divisé par $\sqrt{n}$. Pour une grande compagnie, le bénéfice moyen par contrat devient presque certain.
+:::
+
+## VII. Un exemple de bac résolu
+
+::: exemple Un jeu de dé répété
+**Énoncé.** À chaque partie, on lance un dé équilibré : on gagne $5$ euros si l’on obtient $6$ et l’on perd $1$ euro sinon. On note $G$ le gain d’une partie, puis on joue $30$ parties indépendantes, de gains $G_1, \ldots, G_{30}$, et l’on note $T = G_1 + \cdots + G_{30}$ le gain total.
+1. Calculer $E(G)$ et $V(G)$.
+2. En déduire $E(T)$ et $\sigma(T)$.
+3. On note $N$ le nombre de parties gagnées. Exprimer $T$ en fonction de $N$ et retrouver $E(T)$ et $V(T)$.
+
+**Solution.**
+1. $G$ prend la valeur $5$ avec la probabilité $\frac{1}{6}$ et $-1$ avec la probabilité $\frac{5}{6}$ :
+$$E(G) = 5 \times \frac{1}{6} - 1 \times \frac{5}{6} = 0,$$
+donc le jeu est équitable, et
+$$V(G) = \frac{1}{6}(5 - 0)^2 + \frac{5}{6}(-1 - 0)^2 = \frac{25}{6} + \frac{5}{6} = 5.$$
+2. Par linéarité, $E(T) = 30 \times 0 = 0$. Les parties étant indépendantes, $V(T) = 30 \times 5 = 150$, donc $\sigma(T) = \sqrt{150} \approx 12{,}25$ euros : le jeu est équitable en moyenne, mais le gain total varie beaucoup.
+3. $N$ suit la loi $\mathcal{B}\left(30\,;\frac{1}{6}\right)$. On gagne $5$ euros $N$ fois et l’on perd $1$ euro $30 - N$ fois :
+$$T = 5N - (30 - N) = 6N - 30.$$
+Donc $E(T) = 6 \times 5 - 30 = 0$ et
+$$V(T) = 6^2 \times V(N) = 36 \times 30 \times \frac{1}{6} \times \frac{5}{6} = 150.$$
+On retrouve les mêmes résultats par les deux méthodes.
+:::
+
+::: attention
+Dans la question 2, on n’écrit pas $\sigma(T) = 30\,\sigma(G)$ : ce sont les **variances** qui s’additionnent, donc $\sigma(T) = \sqrt{30}\,\sigma(G)$.
+:::
+
+## VIII. Simulation et pièges
+
+La fonction Python suivante simule la moyenne de $n$ lancers d’un dé équilibré :
+
+```python
+from random import randint
+
+def moyenne_des(n):
+    s = 0
+    for i in range(n):
+        s = s + randint(1, 6)
+    return s / n
+```
+
+En l’appelant plusieurs fois avec $n = 100$, on obtient des valeurs proches de $3{,}5$, qui s’en écartent en général de moins de $2 \times 0{,}17 = 0{,}34$, car $\sigma(M_{100}) \approx 0{,}17$. Avec $n = 400$, les écarts sont environ deux fois plus petits.
+
+::: exemple Vrai ou faux
+1. « $E(X + Y) = E(X) + E(Y)$ seulement si $X$ et $Y$ sont indépendantes. » **Faux** : la linéarité de l’espérance est toujours vraie.
+2. « Si $X$ et $Y$ sont indépendantes, $V(X - Y) = V(X) - V(Y)$. » **Faux** : $V(X - Y) = V(X) + (-1)^2V(Y)$, soit $V(X) + V(Y)$.
+3. « $V(3X + 2) = 9V(X)$. » **Vrai** : la constante ne change pas la variance et le coefficient sort au carré.
+4. « La moyenne d’un échantillon de taille $100$ a un écart type $10$ fois plus petit que celui de $X$. » **Vrai** : $\sigma(M_{100}) = \frac{\sigma(X)}{\sqrt{100}} = \frac{\sigma(X)}{10}$.
+5. « Le nombre de boules rouges obtenues en $5$ tirages **sans remise** est une somme de variables de Bernoulli indépendantes. » **Faux** : sans remise, les tirages ne sont pas indépendants ; on peut additionner les espérances, mais pas les variances.
+6. « Si $X$ suit $\mathcal{B}(n\,;p)$, alors la fréquence $F = \frac{X}{n}$ a pour espérance $p$ et pour variance $\frac{p(1 - p)}{n}$. » **Vrai** : $E(F) = \frac{np}{n} = p$ et $V(F) = \frac{np(1 - p)}{n^2} = \frac{p(1 - p)}{n}$ ; la fréquence se concentre autour de $p$ quand $n$ augmente.
+:::
+
+::: attention
+Les trois pièges du chapitre : additionner des variances sans indépendance, additionner des écarts types, et oublier que le coefficient $a$ sort **au carré** dans $V(aX + b)$.
+:::
+
+## IX. Loi d’une somme et récapitulatif
+
+::: methode Déterminer la loi d’une somme
+Pour deux variables **indépendantes** $X$ et $Y$, on liste les valeurs possibles de $S = X + Y$ ; pour chacune, on additionne les probabilités $P(X = x) \times P(Y = y)$ de tous les couples $(x\,;y)$ qui donnent cette valeur.
+:::
+
+::: exemple
+$X$ prend les valeurs $0$ et $1$ avec les probabilités $0{,}6$ et $0{,}4$ ; $Y$, indépendante de $X$, prend les valeurs $0$, $1$ et $2$ avec les probabilités $0{,}5$, $0{,}3$ et $0{,}2$.
+- $P(S = 0) = 0{,}6 \times 0{,}5 = 0{,}30$ ;
+- $P(S = 1) = 0{,}6 \times 0{,}3 + 0{,}4 \times 0{,}5 = 0{,}38$ ;
+- $P(S = 2) = 0{,}6 \times 0{,}2 + 0{,}4 \times 0{,}3 = 0{,}24$ ;
+- $P(S = 3) = 0{,}4 \times 0{,}2 = 0{,}08$.
+
+La somme des probabilités vaut bien $1$. On vérifie la linéarité : $E(S) = 0{,}38 + 2 \times 0{,}24 + 3 \times 0{,}08 = 1{,}1$, et $E(X) + E(Y) = 0{,}4 + 0{,}7 = 1{,}1$. De même, $V(X) = 0{,}24$, $V(Y) = 0{,}61$, et le calcul direct donne $V(S) = 0{,}85 = V(X) + V(Y)$.
+:::
+
+::: remarque
+Quand on demande seulement l’espérance ou la variance d’une somme, il est inutile de chercher sa loi : les propriétés des parties II et III suffisent. Avant tout calcul, on se demande donc ce qui est vraiment demandé : une moyenne, une dispersion ou une probabilité. La loi n’est nécessaire que pour une **probabilité**, comme $P(S \ge 2)$.
+:::
+
+::: methode Récapitulatif
+| Quantité | Formule | Condition |
+|---|---|---|
+| $E(X + Y)$ | $E(X) + E(Y)$ | aucune |
+| $E(aX + b)$ | $aE(X) + b$ | aucune |
+| $V(X + Y)$ | $V(X) + V(Y)$ | indépendance |
+| $V(aX + b)$ | $a^2V(X)$ | aucune |
+| $E(M_n)$ | $E(X)$ | échantillon |
+| $\sigma(M_n)$ | $\frac{\sigma(X)}{\sqrt{n}}$ | échantillon |
+:::
+
+::: remarque Interpréter dans un contexte
+L’espérance est une **moyenne à long terme** : pour un jeu, c’est le gain moyen par partie sur un très grand nombre de parties. L’écart type mesure le **risque** : deux jeux de même espérance peuvent avoir des écarts types très différents, et le plus dispersé est le plus risqué.
+:::
+
+::: exemple Deux jeux de même espérance
+- Jeu A : on gagne $1$ euro ou on perd $1$ euro, avec la probabilité $\frac{1}{2}$ chacun. $E(A) = 0$ et $V(A) = 1$, donc $\sigma(A) = 1$.
+- Jeu B : on gagne $10$ euros avec la probabilité $0{,}1$ et on perd $\frac{10}{9}$ euro avec la probabilité $0{,}9$. $E(B) = 1 - 1 = 0$ et
+$$V(B) = 0{,}1 \times 10^2 + 0{,}9 \times \left(\frac{10}{9}\right)^2 = \frac{100}{9},$$
+donc $\sigma(B) = \frac{10}{3} \approx 3{,}33$.
+
+Les deux jeux sont équitables, mais le jeu B est plus de trois fois plus dispersé : sur $100$ parties, l’écart type du gain total vaut $10$ euros pour le jeu A et environ $33$ euros pour le jeu B.
 :::
 
 ::: retenir

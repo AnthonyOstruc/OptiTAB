@@ -66,3 +66,16 @@
   - 1251 Q2 (système) : chaîne qui défilait → redécoupée ;
   - chaînes réduites à 73-79 % (peu lisibles) → membre de gauche seul sur la première ligne : 1247 Q3 et Q5, 1248 Q5, 1250 Q1, Q2 et Q3, 1246 (dérivée de u).
   - Résultat : 0 formule qui défile, 0 formule réduite sous 80 %. Restent quelques tableaux de signes qui défilent de 12 à 58 px dans leur cadre (rendu normal du moteur).
+
+## Reprise des schémas — 17/11 17 h 26
+1 schéma au cours (partie II) : courbe de ln aux points 1, 2, 4, 8, chaque doublement de x ajoute ln 2. Exercices 1243 et 1244 (calcul algébrique) : pas de schéma utile
+
+## Audit des types du bac — 25/11
+Consignes : 10 exercices suffisent, tous complets niveau Terminale ; schémas là où ils aident.
+
+- 1252 devient « Type bac - Fonction logarithme, équation et suite récurrente » : partie A inchangée (étude de ln x − x + 2, deux solutions α et β) ; partie B ajoutée : suite u(n+1) = ln(u(n)) + 2, construction graphique (figure d’énoncé), récurrence 1 ≤ u(n) ≤ u(n+1) ≤ β, limite β, algorithme Python (approx(0.001) renvoie 8 et u ≈ 3,146). 1 figure de plus au corrigé (escalier).
+- 1244 : schéma ajouté (courbes de exp et ln symétriques, point (√e ; 1/2)).
+- 39 « Erreur fréquente » + encadrés titrés : une par question ; « À retenir » ajouté à 7 exercices.
+- Cours : parties VI (concavité, ln x ≤ x − 1 démontré, ln(1 + x) ≤ x), VII (étude de ln x / x avec tableau), VIII (seuils et changement de sens, programme Python), IX (vrai/faux), X (limites de ln u), XI (croissances comparées généralisées), XII (exemple type bac x − 2 ln x) ; ≥ 14 000 caractères. Fiche complétée.
+- 5 formules trop larges coupées ; système passé en formule centrée.
+- Contrôles : `verif_86.py` 2 094 contrôles (dont l’ancien `verif_logarithme.py`) : TOUT EST JUSTE ; pédagogie conforme ; MathJax 0 erreur.

@@ -72,3 +72,9 @@ Défaut d’outil Windows déjà établi : le nettoyage du profil temporaire Chr
 Contrôle complémentaire : les 65 panneaux de la notion ont aussi été inspectés après composition MathJax avec les sélecteurs `mjx-merror`, `.mjx-merror`, `[data-mjx-error]` et `.MathJax_Error`, ainsi que le message « Math input error » : zéro anomalie (`controle_mathjax_etendu.json`). Les caractères de contrôle interdits ont été recherchés dans les trois fichiers finaux : aucun trouvé.
 
 Aucun import, aucune écriture en base, aucune modification des sources en ligne. Programme de Cinquième rentrée 2026, BO du 5 mars 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 10 h 42
+Reprise des schémas : 1 schéma de cours (partie III, critères de divisibilité lus sur 1 548 : chiffre des unités, deux derniers chiffres, somme des chiffres). Corrigés : les exercices 2726, 2730 et 2737 sont purement numériques (pas de dessin utile) ; les autres questions visuelles avaient leur schéma. Contrôles : notion OK, aperçu OK, verif 144/144 ; pédagogie sous les seuils (cours 9 468 car., corrigé moyen 2 654), comme avant. Mis en ligne (sauvegarde avant_import_20261117-104147.json).
+
+## Passe finale — 18/11 07 h 51
+202 calculs refaits, aucun faux ; 6 erreurs fréquentes rangées sous leur question, 2 scindées (elles visaient deux questions) ; espace manquante « Diviseurs :1 » ; 12 schémas vérifiés (crible, potences, navettes), aucun à refaire

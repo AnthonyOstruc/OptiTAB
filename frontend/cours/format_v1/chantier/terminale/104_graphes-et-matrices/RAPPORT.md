@@ -60,3 +60,13 @@
 
 ### Pour l'orchestrateur
 - 3 exercices à créer (`nouveau-1` à `nouveau-3`, figures déclarées dans `correspondance.json`) : `relier_nouveaux` avant l'import.
+
+## Reprise des schémas — 17/11 18 h 07
+2 schémas au cours : position du coefficient a_ij (partie I) ; chaîne U_0 → U_n par multiplications par A (partie IV)
+
+## 26/11 — Reprise (12 h 46 → 12 h 57)
+- Partie « VIII. Chaînes de Markov » du cours retirée (→ notion 567), objectifs et « L’essentiel » ajustés, renvoi à la fiche ajouté ; fiche 49 sans la partie Markov. Images du cours renumérotées 1 → 11.
+- 1140 et 5547 DÉPLACÉS vers 567 (sauvegarde deplacer_exercices_567_20261126-125531.json) ; 5549 (U(n+1) = AU(n) + C) reste ici.
+- 10 exercices : 35 erreurs fréquentes ajoutées (une à chaque question), « À retenir » partout, « Type examen » 1141 et 1142 → « DS » ; schémas nouveaux dans les corrigés de 1135 (f104_determinants), 1141 (f104_triangulaire), 1137 (f104_puissances_2).
+- verif_graphes_matrices.py (inchangé) + verif_ajouts_20261126.py ; verif_104 2 413 contrôles ; pédagogie conforme ; MathJax 1 860 formules 0 erreur ; base relue.
+- Outil commun corrigé : outils/chaine/verif_pied.py, fonction visible() — une matrice compte pour la largeur de sa ligne la plus large (avant : toutes ses lignes bout à bout + le mot « pmatrix »), ce qui bloquait à tort les matrices écrites dans le texte.

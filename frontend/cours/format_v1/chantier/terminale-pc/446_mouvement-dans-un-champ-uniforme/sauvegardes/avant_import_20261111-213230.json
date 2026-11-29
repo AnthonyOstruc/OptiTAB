@@ -1,0 +1,304 @@
+{
+ "notion": 446,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\446_mouvement-dans-un-champ-uniforme",
+ "date": "2026-11-11T21:32:29",
+ "cours": [
+  {
+   "id": 447,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nMontrer que le mouvement dans un champ uniforme est plan ; établir et exploiter les équations horaires et l’équation de la trajectoire ; discuter de l’influence de la tension et de la distance sur le champ d’un condensateur plan ; décrire le principe d’un accélérateur linéaire ; exploiter la conservation de l’énergie mécanique et le théorème de l’énergie cinétique ; représenter l’évolution des énergies avec Python.\n:::\n\n::: prerequis\n- Deuxième loi de Newton (chapitre « Deuxième loi de Newton »).\n- Vecteurs vitesse et accélération, équations horaires (chapitre « Décrire un mouvement »).\n- Énergies cinétique, potentielle et mécanique, travail d’une force (classe de première) ; primitive d’une fonction (mathématiques).\n:::\n\nUn ballon de basket, un boulet de canon, un jet d’eau : tous décrivent la même courbe, une parabole. Un électron dans un écran de télévision ancien ou dans un accélérateur suit les mêmes lois, mais à cause d’une force électrique. Le point commun : une force **constante**, créée par un **champ uniforme**. Ce chapitre établit les équations de ces mouvements.\n\n## I. Mouvement dans un champ de pesanteur uniforme\n\n::: propriete Accélération\nUn projectile de masse $m$, soumis à son seul poids (frottements négligés), a une accélération égale au champ de pesanteur : la deuxième loi de Newton donne $m\\,\\vec{a} = m\\,\\vec{g}$, soit\n$$\\vec{a} = \\vec{g}$$\nL’accélération est verticale, vers le bas, de valeur $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$, quelle que soit la masse.\n:::\n\nOn lance le projectile depuis le point de coordonnées $(0\\,;h)$, avec une vitesse $\\vec{v}_0$ qui fait un angle $\\alpha$ avec l’horizontale. On choisit l’axe $Ox$ horizontal, dans le plan vertical qui contient $\\vec{v}_0$, et l’axe $Oz$ vertical vers le haut.\n\n[IMAGE_1]\n\n::: propriete Le mouvement est plan\nSelon l’axe $Oy$, perpendiculaire à ce plan : $a_y = 0$, $v_{0y} = 0$ et $y_0 = 0$, donc $y(t) = 0$ à chaque instant. Le mouvement a lieu dans le plan vertical $(Oxz)$ qui contient $\\vec{v}_0$.\n:::\n\n::: methode Établir les équations horaires\nOn intègre deux fois, en utilisant les conditions initiales :\n- accélération : $a_x = 0$ et $a_z = -g$ ;\n- vitesse : $v_x = v_0\\cos\\alpha$ et $v_z = -g\\,t + v_0\\sin\\alpha$ ;\n- position : $x = (v_0\\cos\\alpha)\\,t$ et $z = -\\tfrac{1}{2}\\,g\\,t^2 + (v_0\\sin\\alpha)\\,t + h$.\n:::\n\n::: propriete Équation de la trajectoire\nOn élimine le temps : $t = \\dfrac{x}{v_0\\cos\\alpha}$, puis on remplace dans $z$ :\n$$z = -\\frac{g}{2\\,v_0^2\\cos^2\\alpha}\\,x^2 + x\\tan\\alpha + h$$\nLa trajectoire est une **parabole**. Au sommet, $v_z = 0$ ; le projectile retombe au sol quand $z = 0$.\n:::\n\n::: attention\nLe mouvement horizontal est uniforme ($v_x$ constant) et le mouvement vertical uniformément accéléré : ils sont indépendants. Une balle lâchée et une balle lancée horizontalement de la même hauteur touchent le sol en même temps.\n:::\n\n## II. Le champ électrique d’un condensateur plan\n\n::: definition Condensateur plan\nDeux plaques métalliques parallèles, distantes de $d$, soumises à une tension $U$, forment un **condensateur plan**. Entre les plaques, le champ électrique $\\vec{E}$ est **uniforme** : perpendiculaire aux plaques, dirigé de la plaque positive vers la plaque négative, de valeur\n$$E = \\frac{U}{d}$$\navec $E$ en $\\mathrm{V\\cdot m^{-1}}$, $U$ en volts et $d$ en mètres.\n:::\n\n[IMAGE_2]\n\n::: propriete Influence des grandeurs\nLe champ est d’autant plus intense que la tension est grande et que les plaques sont proches : doubler $U$ double $E$ ; doubler $d$ divise $E$ par deux.\n:::\n\n::: propriete Force électrique\nUne particule de charge $q$ placée dans ce champ subit la force $\\vec{F} = q\\,\\vec{E}$, dans le sens de $\\vec{E}$ si $q \\gt 0$ et en sens opposé si $q \\lt 0$. Pour un électron ou un proton, le poids est totalement négligeable devant cette force.\n:::\n\n## III. Particule chargée dans un champ électrique uniforme\n\n::: propriete Accélération\nLa deuxième loi de Newton donne $m\\,\\vec{a} = q\\,\\vec{E}$, soit $\\vec{a} = \\dfrac{q}{m}\\,\\vec{E}$ : vecteur constant. On retrouve les mêmes mouvements que dans le champ de pesanteur, avec $\\dfrac{q\\vec{E}}{m}$ à la place de $\\vec{g}$ :\n- vitesse initiale parallèle à $\\vec{E}$ : mouvement rectiligne uniformément accéléré (ou ralenti) ;\n- vitesse initiale perpendiculaire à $\\vec{E}$ : trajectoire parabolique, la particule est **déviée**.\n:::\n\n[IMAGE_3]\n\n::: definition Accélérateur linéaire de particules\nDes particules chargées traversent une succession d’électrodes en forme de tubes. Entre deux tubes, une tension $U$ les accélère : à chaque passage, leur énergie cinétique augmente de $|q|\\,U$. La tension alterne pour que le champ soit toujours dans le bon sens au moment du passage ; comme les particules vont de plus en plus vite, les tubes sont de plus en plus longs. On obtient ainsi des faisceaux de très grande énergie (radiothérapie, recherche).\n:::\n\n## IV. Aspects énergétiques\n\n::: propriete Théorème de l’énergie cinétique\nDans un référentiel galiléen, la variation d’énergie cinétique d’un système entre deux positions A et B est égale à la somme des travaux des forces qu’il subit :\n$$\\Delta E_{\\mathrm{c}} = \\sum W_{\\mathrm{A}\\to\\mathrm{B}}(\\vec{F})$$\nLe travail du poids vaut $m\\,g\\,(z_{\\mathrm{A}} - z_{\\mathrm{B}})$ ; celui de la force électrique, entre deux points de potentiels qui diffèrent de $U$, vaut $q\\,U$.\n:::\n\n::: exemple Accélérer un électron\nUn électron, parti du repos, est accéléré par une tension $U$ : $\\tfrac{1}{2}\\,m\\,v^2 = e\\,U$, d’où\n$$v = \\sqrt{\\frac{2\\,e\\,U}{m}}$$\nPour $U = 2{,}0\\ \\mathrm{kV}$ : $v \\approx 2{,}7 \\times 10^{7}\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: propriete Conservation de l’énergie mécanique\nSi seul le poids travaille (frottements négligés), l’énergie mécanique se conserve :\n$$E_{\\mathrm{m}} = \\tfrac{1}{2}\\,m\\,v^2 + m\\,g\\,z = \\text{constante}$$\nSi des frottements interviennent, $E_{\\mathrm{m}}$ diminue : sa variation est égale au travail (négatif) des frottements.\n:::\n\n### Calculer les énergies avec Python\n\nPour un ballon de $0{,}50\\ \\mathrm{kg}$ lancé depuis $h = 1{,}0\\ \\mathrm{m}$ avec $v_{0x} = 6{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $v_{0z} = 8{,}0\\ \\mathrm{m\\cdot s^{-1}}$, le programme utilise les équations horaires pour calculer les énergies à plusieurs dates.\n\n```python\nm, g = 0.50, 9.81\nvx, v0z, h = 6.0, 8.0, 1.0\n\ndef r(x):\n    return round(x, 1)\n\nfor t in [0, 0.4, 0.8, 1.2]:\n    vz = v0z - g * t\n    z = h + v0z * t - g * t**2 / 2\n    Ec = m * (vx**2 + vz**2) / 2\n    Ep = m * g * z\n    Em = Ec + Ep\n    print(t, r(Ec), r(Ep), r(Em))\n```\n\n```console\n0 25.0 4.9 29.9\n0.4 13.2 16.8 29.9\n0.8 9.0 20.9 29.9\n1.2 12.6 17.3 29.9\n```\n\nL’énergie cinétique diminue pendant la montée et augmente à la descente ; l’énergie potentielle fait l’inverse ; leur somme reste égale à $29{,}9\\ \\mathrm{J}$.\n\n::: retenir\n- Champ uniforme : force constante, accélération constante ($\\vec{g}$, ou $\\dfrac{q\\vec{E}}{m}$), mouvement plan.\n- Équations horaires : $x = (v_0\\cos\\alpha)\\,t$ ; $z = -\\tfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t + h$ ; trajectoire parabolique.\n- Condensateur plan : $E = \\dfrac{U}{d}$, de la plaque $+$ vers la plaque $-$ ; $\\vec{F} = q\\vec{E}$.\n- Accélérateur linéaire : gain de $|q|\\,U$ d’énergie cinétique à chaque intervalle.\n- $\\Delta E_{\\mathrm{c}} = \\sum W$ ; sans frottement, $E_{\\mathrm{m}}$ constante.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 385,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : mouvement dans le champ de pesanteur (équations horaires, trajectoire), champ d’un condensateur plan, particule chargée dans un champ électrique, accélérateur linéaire, énergies. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Champ de pesanteur\n\n[IMAGE_1]\n\n1. $\\vec{a} = \\vec{g}$ (seul le poids) ; mouvement dans le plan vertical contenant $\\vec{v}_0$.\n2. $v_x = v_0\\cos\\alpha$ ; $v_z = -gt + v_0\\sin\\alpha$.\n3. $x = (v_0\\cos\\alpha)\\,t$ ; $z = -\\tfrac{1}{2}gt^2 + (v_0\\sin\\alpha)\\,t + h$.\n4. Trajectoire : parabole $z = -\\dfrac{g\\,x^2}{2v_0^2\\cos^2\\alpha} + x\\tan\\alpha + h$.\n5. Sommet : $v_z = 0$ ; arrivée au sol : $z = 0$.\n\n## II. Champ électrique\n\n::: formule\n$$E = \\frac{U}{d} \\qquad \\vec{F} = q\\,\\vec{E} \\qquad \\vec{a} = \\frac{q}{m}\\,\\vec{E}$$\n:::\n\n- Champ uniforme entre les plaques, de la plaque $+$ vers la plaque $-$.\n- $\\vec{v}_0$ parallèle à $\\vec{E}$ : accéléré ou ralenti ; perpendiculaire : déviation parabolique.\n- Accélérateur linéaire : $+|q|\\,U$ d’énergie cinétique à chaque intervalle entre deux tubes.\n- Poids négligeable pour un électron ou un proton.\n\n## III. Énergie\n\n- $\\Delta E_{\\mathrm{c}} = \\sum W$ ; $W(\\vec{P}) = mg(z_{\\mathrm{A}} - z_{\\mathrm{B}})$ ; $W = qU$ pour la force électrique.\n- Sans frottement : $E_{\\mathrm{m}} = \\tfrac{1}{2}mv^2 + mgz$ constante.\n- Électron accéléré depuis le repos : $v = \\sqrt{2eU/m}$.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Écrire $x = v_0 t$ en oubliant le $\\cos\\alpha$.\n2. Oublier la hauteur initiale $h$ dans $z(t)$.\n3. Orienter $\\vec{E}$ de la plaque $-$ vers la plaque $+$.\n4. Oublier que la force sur un électron est opposée au champ ($q = -e$).\n5. Croire qu’un objet plus lourd tombe plus vite (sans frottement, $a = g$ pour tous).\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 5983,
+   "question": "<!-- optitab:1 -->\nUne bille roule sur une table horizontale de hauteur $h = 0{,}80\\ \\mathrm{m}$ et la quitte avec une vitesse horizontale $v_0 = 1{,}5\\ \\mathrm{m\\cdot s^{-1}}$. On néglige les frottements de l’air ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n[IMAGE_1]\n\n1. Établir les équations horaires $x(t)$ et $z(t)$ (origine au pied de la table, axe $Oz$ vers le haut).\n2. Calculer la durée de la chute.\n3. À quelle distance du pied de la table la bille touche-t-elle le sol ?\n4. Une seconde bille, lâchée du bord de la table au même instant, touche-t-elle le sol avant, après ou en même temps ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Équations horaires\n\n::: resultat\n$a_x = 0$ et $a_z = -g$ ; avec $v_x(0) = v_0$, $v_z(0) = 0$, $x(0) = 0$ et $z(0) = h$ :\n$$x(t) = v_0\\,t \\qquad z(t) = -\\tfrac{1}{2}\\,g\\,t^2 + h$$\n:::\n\n## Question 2 : Durée\n\n::: resultat\n$z = 0$ pour $t = \\sqrt{\\dfrac{2h}{g}} = \\sqrt{\\dfrac{1{,}60}{9{,}81}} \\approx 0{,}40\\ \\mathrm{s}$.\n:::\n\n## Question 3 : Point d’impact\n\n::: resultat\n$x = v_0\\,t = 1{,}5 \\times 0{,}404 \\approx 0{,}61\\ \\mathrm{m}$.\n:::\n\n## Question 4 : Bille lâchée\n\n::: resultat\nEn même temps : $z(t)$ ne dépend pas de $v_0$. Le mouvement vertical est le même pour les deux billes ; seule la première avance horizontalement.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $x = v_0t$ ; $z = -\\tfrac{1}{2}gt^2 + h$.\n2. $t \\approx 0{,}40\\ \\mathrm{s}$.\n3. $x \\approx 0{,}61\\ \\mathrm{m}$.\n4. En même temps.",
+   "titre": "Découverte - La bille qui quitte la table",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne bille roule sur une table horizontale de hauteur $h = 0{,}80\\ \\mathrm{m}$ et la quitte avec une vitesse horizontale $v_0 = 1{,}5\\ \\mathrm{m\\cdot s^{-1}}$. On néglige les frottements de l’air ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n[IMAGE_1]\n\n1. Établir les équations horaires $x(t)$ et $z(t)$ (origine au pied de la table, axe $Oz$ vers le haut).\n2. Calculer la durée de la chute.\n3. À quelle distance du pied de la table la bille touche-t-elle le sol ?\n4. Une seconde bille, lâchée du bord de la table au même instant, touche-t-elle le sol avant, après ou en même temps ?"
+  },
+  {
+   "id": 5982,
+   "question": "<!-- optitab:1 -->\nDeux plaques parallèles distantes de $d = 4{,}0\\ \\mathrm{cm}$ sont soumises à une tension $U = 200\\ \\mathrm{V}$ ; la plaque A est reliée à la borne $+$.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l’électron $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Donner la direction et le sens du champ électrique entre les plaques. Calculer sa valeur.\n2. Que devient $E$ si l’on double la tension ? Si l’on double la distance ?\n3. Calculer la force électrique subie par un électron entre les plaques. Préciser son sens.\n4. Comparer au poids de l’électron. Conclure.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le champ\n\n::: resultat\n$\\vec{E}$ est perpendiculaire aux plaques, dirigé de A (plaque $+$) vers l’autre plaque. $E = \\dfrac{U}{d} = \\dfrac{200}{0{,}040} = 5{,}0 \\times 10^{3}\\ \\mathrm{V\\cdot m^{-1}}$.\n:::\n\n## Question 2 : Influence de U et d\n\n::: resultat\n$E$ est proportionnel à $U$ : il double si $U$ double. Il est inversement proportionnel à $d$ : il est divisé par deux si $d$ double.\n:::\n\n## Question 3 : Force sur l’électron\n\n::: resultat\n$$\n\\begin{aligned}\nF &= e\\,E = 1{,}6 \\times 10^{-19} \\times 5{,}0 \\times 10^{3} \\\\\n&= 8{,}0 \\times 10^{-16}\\ \\mathrm{N}\n\\end{aligned}\n$$\nLa charge de l’électron est négative : la force est opposée au champ, dirigée vers la plaque A (positive).\n:::\n\n## Question 4 : Comparaison au poids\n\n::: resultat\n$P = m\\,g \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$ : la force électrique est environ $10^{14}$ fois plus grande. Le poids de l’électron est **totalement négligeable**.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. De A vers l’autre plaque ; $E = 5{,}0 \\times 10^{3}\\ \\mathrm{V\\cdot m^{-1}}$.\n2. Doublé ; divisé par deux.\n3. $F = 8{,}0 \\times 10^{-16}\\ \\mathrm{N}$, vers la plaque A.\n4. $P \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$ : négligeable.",
+   "titre": "Découverte - Le champ d’un condensateur plan",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDeux plaques parallèles distantes de $d = 4{,}0\\ \\mathrm{cm}$ sont soumises à une tension $U = 200\\ \\mathrm{V}$ ; la plaque A est reliée à la borne $+$.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse de l’électron $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Donner la direction et le sens du champ électrique entre les plaques. Calculer sa valeur.\n2. Que devient $E$ si l’on double la tension ? Si l’on double la distance ?\n3. Calculer la force électrique subie par un électron entre les plaques. Préciser son sens.\n4. Comparer au poids de l’électron. Conclure."
+  },
+  {
+   "id": 5981,
+   "question": "<!-- optitab:1 -->\nOn lâche une bille sans vitesse initiale d’une hauteur $h = 20\\ \\mathrm{m}$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. On choisit un axe $Oz$ vertical vers le haut, avec $z = 0$ au sol.\n\n1. Appliquer la deuxième loi de Newton pour déterminer l’accélération de la bille.\n2. Établir les équations horaires $v_z(t)$ et $z(t)$.\n3. Calculer la durée de la chute et la vitesse de la bille au sol.\n4. Retrouver cette vitesse grâce à la conservation de l’énergie mécanique.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Accélération\n\n::: resultat\nSeul le poids agit : $m\\,\\vec{a} = m\\,\\vec{g}$, donc $\\vec{a} = \\vec{g}$, soit $a_z = -g$.\n:::\n\n## Question 2 : Équations horaires\n\n::: methode\nOn cherche une primitive de $a_z$, puis de $v_z$, en utilisant les conditions initiales $v_z(0) = 0$ et $z(0) = h$.\n:::\n\n::: resultat\n$v_z(t) = -g\\,t$ et $z(t) = -\\tfrac{1}{2}\\,g\\,t^2 + h$.\n:::\n\n## Question 3 : Durée et vitesse\n\n::: etape Durée\nLa bille touche le sol quand $z = 0$ : $t = \\sqrt{\\dfrac{2h}{g}} = \\sqrt{\\dfrac{40}{9{,}81}} \\approx 2{,}0\\ \\mathrm{s}$.\n:::\n\n::: resultat\n$v = g\\,t \\approx 9{,}81 \\times 2{,}02 \\approx 19{,}8\\ \\mathrm{m\\cdot s^{-1}}$ (environ $71\\ \\mathrm{km\\cdot h^{-1}}$).\n:::\n\n## Question 4 : Par l’énergie\n\n::: resultat\n$E_{\\mathrm{m}}$ se conserve : $m\\,g\\,h = \\tfrac{1}{2}\\,m\\,v^2$, donc $v = \\sqrt{2gh} = \\sqrt{2 \\times 9{,}81 \\times 20} \\approx 19{,}8\\ \\mathrm{m\\cdot s^{-1}}$. On retrouve la même valeur, sans passer par le temps.\n:::\n\n::: retenir\nPour une vitesse à une hauteur donnée, l’énergie est la méthode la plus rapide ; pour une durée ou une position à un instant, il faut les équations horaires.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\vec{a} = \\vec{g}$.\n2. $v_z = -gt$ ; $z = -\\tfrac{1}{2}gt^2 + h$.\n3. $t \\approx 2{,}0\\ \\mathrm{s}$ ; $v \\approx 19{,}8\\ \\mathrm{m\\cdot s^{-1}}$.\n4. $v = \\sqrt{2gh} \\approx 19{,}8\\ \\mathrm{m\\cdot s^{-1}}$.",
+   "titre": "Découverte - Une chute libre verticale",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn lâche une bille sans vitesse initiale d’une hauteur $h = 20\\ \\mathrm{m}$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. On choisit un axe $Oz$ vertical vers le haut, avec $z = 0$ au sol.\n\n1. Appliquer la deuxième loi de Newton pour déterminer l’accélération de la bille.\n2. Établir les équations horaires $v_z(t)$ et $z(t)$.\n3. Calculer la durée de la chute et la vitesse de la bille au sol.\n4. Retrouver cette vitesse grâce à la conservation de l’énergie mécanique."
+  },
+  {
+   "id": 5985,
+   "question": "<!-- optitab:1 -->\nDans un tube à électrons, des électrons émis sans vitesse par une cathode C sont accélérés vers une anode A, percée d’un trou, par une tension $U_{\\mathrm{AC}} = 2{,}0\\ \\mathrm{kV}$. La distance entre C et A est $d = 2{,}0\\ \\mathrm{cm}$.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Dans quel sens doit être dirigé le champ électrique entre C et A pour accélérer les électrons ? Quelle plaque doit être positive ?\n2. Calculer la valeur du champ, supposé uniforme.\n3. Calculer le travail de la force électrique entre C et A.\n4. Appliquer le théorème de l’énergie cinétique pour calculer la vitesse des électrons en A.\n5. Pourquoi peut-on négliger le poids des électrons ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Sens du champ\n\n::: resultat\nLa force doit aller de C vers A. Pour un électron ($q = -e$), la force est opposée au champ : $\\vec{E}$ doit être dirigé de A vers C, donc l’anode A est la plaque **positive**.\n:::\n\n## Question 2 : Valeur du champ\n\n::: resultat\n$$E = \\frac{U}{d} = \\frac{2{,}0 \\times 10^{3}}{0{,}020} = 1{,}0 \\times 10^{5}\\ \\mathrm{V\\cdot m^{-1}}$$\n:::\n\n## Question 3 : Travail\n\n::: resultat\n$$\n\\begin{aligned}\nW &= e\\,U = 1{,}6 \\times 10^{-19} \\times 2{,}0 \\times 10^{3} \\\\\n&= 3{,}2 \\times 10^{-16}\\ \\mathrm{J}\n\\end{aligned}\n$$\nC’est un travail moteur.\n:::\n\n## Question 4 : Vitesse en A\n\n::: resultat\n$\\tfrac{1}{2}\\,m\\,v^2 - 0 = e\\,U$, donc\n$$v = \\sqrt{\\frac{2\\,e\\,U}{m}} = \\sqrt{\\frac{2 \\times 3{,}2 \\times 10^{-16}}{9{,}11 \\times 10^{-31}}}$$\nsoit $v \\approx 2{,}7 \\times 10^{7}\\ \\mathrm{m\\cdot s^{-1}}$, environ un dixième de la vitesse de la lumière.\n:::\n\n## Question 5 : Poids négligeable\n\n::: resultat\n$P = m\\,g \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$, alors que $F = e\\,E = 1{,}6 \\times 10^{-14}\\ \\mathrm{N}$ : le poids est plus de $10^{15}$ fois plus faible.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. De A vers C ; A positive.\n2. $E = 1{,}0 \\times 10^{5}\\ \\mathrm{V\\cdot m^{-1}}$.\n3. $W = 3{,}2 \\times 10^{-16}\\ \\mathrm{J}$.\n4. $v \\approx 2{,}7 \\times 10^{7}\\ \\mathrm{m\\cdot s^{-1}}$.\n5. $P \\approx 8{,}9 \\times 10^{-30}\\ \\mathrm{N}$, négligeable devant $F$.",
+   "titre": "Entraînement - Accélérer un électron",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans un tube à électrons, des électrons émis sans vitesse par une cathode C sont accélérés vers une anode A, percée d’un trou, par une tension $U_{\\mathrm{AC}} = 2{,}0\\ \\mathrm{kV}$. La distance entre C et A est $d = 2{,}0\\ \\mathrm{cm}$.\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Dans quel sens doit être dirigé le champ électrique entre C et A pour accélérer les électrons ? Quelle plaque doit être positive ?\n2. Calculer la valeur du champ, supposé uniforme.\n3. Calculer le travail de la force électrique entre C et A.\n4. Appliquer le théorème de l’énergie cinétique pour calculer la vitesse des électrons en A.\n5. Pourquoi peut-on négliger le poids des électrons ?"
+  },
+  {
+   "id": 5987,
+   "question": "<!-- optitab:1 -->\nDes électrons entrent en O entre deux plaques horizontales, avec une vitesse horizontale $v_0 = 2{,}0 \\times 10^{7}\\ \\mathrm{m\\cdot s^{-1}}$. Les plaques, de longueur $L = 5{,}0\\ \\mathrm{cm}$ et distantes de $d = 2{,}0\\ \\mathrm{cm}$, créent un champ vertical $E = 1{,}0 \\times 10^{4}\\ \\mathrm{V\\cdot m^{-1}}$, dirigé vers le bas. Le point O est à mi-distance des plaques.\n\n[IMAGE_1]\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Quelle tension faut-il appliquer entre les plaques ? Laquelle est positive ?\n2. Déterminer le vecteur accélération d’un électron entre les plaques.\n3. Établir les équations horaires $x(t)$ et $y(t)$ ($Ox$ horizontal, $Oy$ vertical vers le haut).\n4. Calculer la durée de traversée des plaques, puis la déviation verticale à la sortie. Les électrons heurtent-ils une plaque ?\n5. Établir l’équation de la trajectoire. Quelle est sa forme ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Tension\n\n::: resultat\n$U = E\\,d = 1{,}0 \\times 10^{4} \\times 0{,}020 = 200\\ \\mathrm{V}$. Le champ va de la plaque $+$ vers la plaque $-$ : il est vers le bas, la plaque du **haut** est positive.\n:::\n\n## Question 2 : Accélération\n\n::: resultat\n$\\vec{a} = \\dfrac{-e\\,\\vec{E}}{m}$ : verticale, **vers le haut** (opposée au champ), de valeur\n$$\n\\begin{aligned}\na &= \\frac{e\\,E}{m} = \\frac{1{,}6 \\times 10^{-15}}{9{,}11 \\times 10^{-31}}\n\\end{aligned}\n$$\n(la force vaut $e\\,E = 1{,}6 \\times 10^{-15}\\ \\mathrm{N}$),\nsoit $a \\approx 1{,}76 \\times 10^{15}\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n## Question 3 : Équations horaires\n\n::: resultat\n$x(t) = v_0\\,t$ et $y(t) = \\tfrac{1}{2}\\,a\\,t^2$.\n:::\n\n## Question 4 : Déviation\n\n::: etape Durée\n$t = \\dfrac{L}{v_0} = \\dfrac{0{,}050}{2{,}0 \\times 10^{7}} = 2{,}5 \\times 10^{-9}\\ \\mathrm{s}$.\n:::\n\n::: resultat\n$$\n\\begin{aligned}\ny &= \\tfrac{1}{2} \\times 1{,}76 \\times 10^{15} \\times (2{,}5 \\times 10^{-9})^2 \\\\\n&\\approx 5{,}5 \\times 10^{-3}\\ \\mathrm{m}\n\\end{aligned}\n$$\nsoit $5{,}5\\ \\mathrm{mm}$ vers le haut. C’est moins que $d/2 = 10\\ \\mathrm{mm}$ : les électrons ressortent sans toucher les plaques.\n:::\n\n## Question 5 : Trajectoire\n\n::: resultat\n$t = \\dfrac{x}{v_0}$, d’où $y = \\dfrac{a}{2\\,v_0^2}\\,x^2$ : une **parabole**, comme celle d’un projectile, mais tournée vers le haut.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $U = 200\\ \\mathrm{V}$ ; plaque du haut positive.\n2. Vers le haut, $a \\approx 1{,}76 \\times 10^{15}\\ \\mathrm{m\\cdot s^{-2}}$.\n3. $x = v_0t$ ; $y = \\tfrac{1}{2}at^2$.\n4. $2{,}5 \\times 10^{-9}\\ \\mathrm{s}$ ; $5{,}5\\ \\mathrm{mm}$ : pas de choc.\n5. $y = \\dfrac{a}{2v_0^2}x^2$ : parabole.",
+   "titre": "Entraînement - Dévier un faisceau d’électrons",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDes électrons entrent en O entre deux plaques horizontales, avec une vitesse horizontale $v_0 = 2{,}0 \\times 10^{7}\\ \\mathrm{m\\cdot s^{-1}}$. Les plaques, de longueur $L = 5{,}0\\ \\mathrm{cm}$ et distantes de $d = 2{,}0\\ \\mathrm{cm}$, créent un champ vertical $E = 1{,}0 \\times 10^{4}\\ \\mathrm{V\\cdot m^{-1}}$, dirigé vers le bas. Le point O est à mi-distance des plaques.\n\n[IMAGE_1]\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Quelle tension faut-il appliquer entre les plaques ? Laquelle est positive ?\n2. Déterminer le vecteur accélération d’un électron entre les plaques.\n3. Établir les équations horaires $x(t)$ et $y(t)$ ($Ox$ horizontal, $Oy$ vertical vers le haut).\n4. Calculer la durée de traversée des plaques, puis la déviation verticale à la sortie. Les électrons heurtent-ils une plaque ?\n5. Établir l’équation de la trajectoire. Quelle est sa forme ?"
+  },
+  {
+   "id": 5986,
+   "question": "<!-- optitab:1 -->\nUn athlète lance le poids (boule de $7{,}26\\ \\mathrm{kg}$) depuis une hauteur $h = 2{,}0\\ \\mathrm{m}$, avec une vitesse $v_0 = 13{,}0\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 40^\\circ$ avec l’horizontale. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Établir les équations horaires du mouvement.\n2. Calculer la date et l’altitude du sommet de la trajectoire.\n3. Établir l’équation de la trajectoire.\n4. La boule touche le sol à la date $t \\approx 1{,}92\\ \\mathrm{s}$. Vérifier cette valeur et calculer la longueur du jet.\n5. La masse de la boule intervient-elle ? Justifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Équations horaires\n\n::: etape Vitesse initiale\n$v_{0x} = 13{,}0\\cos 40^\\circ \\approx 9{,}96\\ \\mathrm{m\\cdot s^{-1}}$ et $v_{0z} = 13{,}0\\sin 40^\\circ \\approx 8{,}36\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$$\n\\begin{aligned}\nx(t) &= 9{,}96\\,t \\\\\nz(t) &= -4{,}905\\,t^2 + 8{,}36\\,t + 2{,}0\n\\end{aligned}\n$$\n:::\n\n## Question 2 : Sommet\n\n::: resultat\n$v_z = -9{,}81\\,t + 8{,}36 = 0$ pour $t_{\\mathrm{S}} \\approx 0{,}85\\ \\mathrm{s}$ ; alors\n$$z_{\\mathrm{S}} = 2{,}0 + \\frac{8{,}36^2}{2 \\times 9{,}81} \\approx 5{,}6\\ \\mathrm{m}$$\n:::\n\n## Question 3 : Trajectoire\n\n::: resultat\n$t = \\dfrac{x}{9{,}96}$, d’où\n$$z = -0{,}0495\\,x^2 + 0{,}839\\,x + 2{,}0$$\n(avec $0{,}839 = \\tan 40^\\circ$).\n:::\n\n## Question 4 : Longueur du jet\n\n[IMAGE_1]\n\n::: resultat\n$$\n\\begin{aligned}\nz(1{,}92) &= -4{,}905 \\times 1{,}92^2 \\\\\n&\\quad + 8{,}36 \\times 1{,}92 + 2{,}0 \\approx 0\n\\end{aligned}\n$$\nLa boule est bien au sol. Longueur du jet : $x = 9{,}96 \\times 1{,}92 \\approx 19\\ \\mathrm{m}$.\n:::\n\n## Question 5 : Rôle de la masse\n\n::: resultat\nNon : l’accélération vaut $\\vec{g}$ quelle que soit la masse. Les équations horaires ne dépendent que de $v_0$, $\\alpha$ et $h$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $x = 9{,}96\\,t$ ; $z = -4{,}905\\,t^2 + 8{,}36\\,t + 2{,}0$.\n2. $t_{\\mathrm{S}} \\approx 0{,}85\\ \\mathrm{s}$ ; $z_{\\mathrm{S}} \\approx 5{,}6\\ \\mathrm{m}$.\n3. $z = -0{,}0495\\,x^2 + 0{,}839\\,x + 2{,}0$.\n4. Environ $19\\ \\mathrm{m}$.\n5. Non.",
+   "titre": "Entraînement - Le lancer du poids",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn athlète lance le poids (boule de $7{,}26\\ \\mathrm{kg}$) depuis une hauteur $h = 2{,}0\\ \\mathrm{m}$, avec une vitesse $v_0 = 13{,}0\\ \\mathrm{m\\cdot s^{-1}}$ faisant un angle $\\alpha = 40^\\circ$ avec l’horizontale. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Établir les équations horaires du mouvement.\n2. Calculer la date et l’altitude du sommet de la trajectoire.\n3. Établir l’équation de la trajectoire.\n4. La boule touche le sol à la date $t \\approx 1{,}92\\ \\mathrm{s}$. Vérifier cette valeur et calculer la longueur du jet.\n5. La masse de la boule intervient-elle ? Justifier."
+  },
+  {
+   "id": 5984,
+   "question": "<!-- optitab:1 -->\nOn lance verticalement vers le haut une balle de masse $m = 60\\ \\mathrm{g}$, depuis une hauteur $h = 1{,}0\\ \\mathrm{m}$, avec une vitesse $v_0 = 8{,}0\\ \\mathrm{m\\cdot s^{-1}}$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; l’énergie potentielle de pesanteur est nulle au sol.\n\n1. Calculer l’énergie mécanique de la balle au lancer.\n2. En utilisant la conservation de l’énergie mécanique, calculer l’altitude maximale atteinte.\n3. Calculer la vitesse de la balle quand elle touche le sol.\n4. Avec des frottements, l’altitude maximale mesurée n’est que de $3{,}9\\ \\mathrm{m}$. Calculer le travail des frottements pendant la montée.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Énergie mécanique\n\n::: resultat\n$$\n\\begin{aligned}\nE_{\\mathrm{m}} &= \\tfrac{1}{2}\\,m\\,v_0^2 + m\\,g\\,h \\\\\n&= 0{,}5 \\times 0{,}060 \\times 8{,}0^2 \\\\\n&\\quad + 0{,}060 \\times 9{,}81 \\times 1{,}0 \\\\\n&\\approx 2{,}51\\ \\mathrm{J}\n\\end{aligned}\n$$\n:::\n\n## Question 2 : Altitude maximale\n\n::: resultat\nAu sommet, $v = 0$ : $m\\,g\\,z_{\\max} = E_{\\mathrm{m}}$, donc\n$$z_{\\max} = h + \\frac{v_0^2}{2g} = 1{,}0 + \\frac{64}{19{,}62} \\approx 4{,}3\\ \\mathrm{m}$$\n:::\n\n## Question 3 : Vitesse au sol\n\n::: resultat\nAu sol, $z = 0$ : $\\tfrac{1}{2}\\,m\\,v^2 = E_{\\mathrm{m}}$, donc $v = \\sqrt{v_0^2 + 2gh} = \\sqrt{64 + 19{,}6} \\approx 9{,}1\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 4 : Travail des frottements\n\n::: resultat\nLa variation d’énergie mécanique est égale au travail des frottements :\n$$W = m\\,g\\,z_{\\max} - E_{\\mathrm{m}} = 0{,}060 \\times 9{,}81 \\times 3{,}9 - 2{,}51$$\nsoit $W \\approx -0{,}21\\ \\mathrm{J}$ (travail résistant).\n:::\n\n::: attention\nLa masse se simplifie dans les questions 2 et 3, mais pas dans la question 4 : on ne peut pas calculer un travail sans elle.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $E_{\\mathrm{m}} \\approx 2{,}51\\ \\mathrm{J}$.\n2. $z_{\\max} \\approx 4{,}3\\ \\mathrm{m}$.\n3. $v \\approx 9{,}1\\ \\mathrm{m\\cdot s^{-1}}$.\n4. $W \\approx -0{,}21\\ \\mathrm{J}$.",
+   "titre": "Entraînement - Les énergies d’une balle",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn lance verticalement vers le haut une balle de masse $m = 60\\ \\mathrm{g}$, depuis une hauteur $h = 1{,}0\\ \\mathrm{m}$, avec une vitesse $v_0 = 8{,}0\\ \\mathrm{m\\cdot s^{-1}}$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; l’énergie potentielle de pesanteur est nulle au sol.\n\n1. Calculer l’énergie mécanique de la balle au lancer.\n2. En utilisant la conservation de l’énergie mécanique, calculer l’altitude maximale atteinte.\n3. Calculer la vitesse de la balle quand elle touche le sol.\n4. Avec des frottements, l’altitude maximale mesurée n’est que de $3{,}9\\ \\mathrm{m}$. Calculer le travail des frottements pendant la montée."
+  },
+  {
+   "id": 5990,
+   "question": "<!-- optitab:1 -->\nDans un accélérateur linéaire, des protons traversent une suite de tubes métalliques alignés. Entre deux tubes consécutifs, une tension de $50\\ \\mathrm{kV}$ les accélère ; à l’intérieur d’un tube, le champ est nul.\n\n[IMAGE_1]\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse du proton $m = 1{,}67 \\times 10^{-27}\\ \\mathrm{kg}$ ; les protons entrent avec une vitesse négligeable.\n\n1. Quel est le mouvement d’un proton à l’intérieur d’un tube ? Justifier.\n2. Calculer le gain d’énergie cinétique à chaque intervalle entre deux tubes.\n3. Calculer l’énergie cinétique et la vitesse d’un proton après $10$ intervalles.\n4. La tension entre les tubes est alternative, de période fixe : le proton doit passer chaque intervalle au bon moment. Expliquer pourquoi les tubes doivent être de plus en plus longs.\n5. Quel est l’intérêt d’accélérer par petites étapes plutôt qu’avec une seule tension de $500\\ \\mathrm{kV}$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Dans un tube\n\n::: resultat\nChamp nul, poids négligeable : la somme des forces est nulle, le mouvement est **rectiligne uniforme**.\n:::\n\n## Question 2 : Gain par intervalle\n\n::: resultat\nThéorème de l’énergie cinétique :\n$$\n\\begin{aligned}\n\\Delta E_{\\mathrm{c}} &= e\\,U = 1{,}6 \\times 10^{-19} \\times 5{,}0 \\times 10^{4} \\\\\n&= 8{,}0 \\times 10^{-15}\\ \\mathrm{J}\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Après 10 intervalles\n\n::: etape Énergie\n$E_{\\mathrm{c}} = 10 \\times 8{,}0 \\times 10^{-15} = 8{,}0 \\times 10^{-14}\\ \\mathrm{J}$.\n:::\n\n::: resultat\n$$v = \\sqrt{\\frac{2\\,E_{\\mathrm{c}}}{m}} = \\sqrt{\\frac{2 \\times 8{,}0 \\times 10^{-14}}{1{,}67 \\times 10^{-27}}}$$\nsoit $v \\approx 9{,}8 \\times 10^{6}\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 4 : Tubes de plus en plus longs\n\n::: resultat\nLe proton doit rester dans chaque tube pendant la même durée (une demi-période de la tension), le temps que la tension s’inverse. Comme il va de plus en plus vite, il parcourt une distance de plus en plus grande pendant cette durée : les tubes doivent s’allonger.\n:::\n\n## Question 5 : Intérêt\n\n::: resultat\nProduire et isoler une tension unique très élevée est difficile et dangereux (étincelles). En répétant une tension modérée, on additionne les gains d’énergie : en principe, sans limite autre que la longueur de l’accélérateur.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Rectiligne uniforme.\n2. $8{,}0 \\times 10^{-15}\\ \\mathrm{J}$.\n3. $8{,}0 \\times 10^{-14}\\ \\mathrm{J}$ ; $v \\approx 9{,}8 \\times 10^{6}\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Durée fixe dans chaque tube, vitesse croissante.\n5. Éviter une tension unique trop élevée.",
+   "titre": "Problème - L’accélérateur linéaire",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDans un accélérateur linéaire, des protons traversent une suite de tubes métalliques alignés. Entre deux tubes consécutifs, une tension de $50\\ \\mathrm{kV}$ les accélère ; à l’intérieur d’un tube, le champ est nul.\n\n[IMAGE_1]\n\nDonnées : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; masse du proton $m = 1{,}67 \\times 10^{-27}\\ \\mathrm{kg}$ ; les protons entrent avec une vitesse négligeable.\n\n1. Quel est le mouvement d’un proton à l’intérieur d’un tube ? Justifier.\n2. Calculer le gain d’énergie cinétique à chaque intervalle entre deux tubes.\n3. Calculer l’énergie cinétique et la vitesse d’un proton après $10$ intervalles.\n4. La tension entre les tubes est alternative, de période fixe : le proton doit passer chaque intervalle au bon moment. Expliquer pourquoi les tubes doivent être de plus en plus longs.\n5. Quel est l’intérêt d’accélérer par petites étapes plutôt qu’avec une seule tension de $500\\ \\mathrm{kV}$ ?"
+  },
+  {
+   "id": 5988,
+   "question": "<!-- optitab:1 -->\nUne vidéo d’un volant de badminton ($m = 5{,}0\\ \\mathrm{g}$) a été pointée : on dispose, toutes les $0{,}10\\ \\mathrm{s}$, de sa vitesse $v$ (en $\\mathrm{m\\cdot s^{-1}}$) et de son altitude $z$ (en m). Le programme trace l’évolution de ses énergies ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n```python\nimport matplotlib.pyplot as plt\n\nm, g = 0.0050, 9.81\nt = [0.1 * i for i in range(10)]\nv = [13.42, 10.04, 7.95, 6.59,\n     5.70, 5.15, 4.88, 4.81,\n     4.89, 5.04]\nz = [1.50, 1.98, 2.28, 2.43, 2.48,\n     2.42, 2.28, 2.06, 1.77, 1.42]\nEc = [m * vi**2 / 2 for vi in v]\nEp = ...\nEm = [a + b for a, b in zip(Ec, Ep)]\nplt.plot(t, Ec, label=\"Ec\")\nplt.plot(t, Ep, label=\"Ep\")\nplt.plot(t, Em, label=\"Em\")\nplt.legend()\nplt.show()\n```\n\n1. Compléter la ligne 11.\n2. Calculer l’énergie mécanique au départ ($t = 0$) et à $t = 0{,}90\\ \\mathrm{s}$.\n3. Le graphique obtenu est donné dans le corrigé. L’énergie mécanique se conserve-t-elle ? Interpréter.\n4. Calculer le travail des forces de frottement entre $0$ et $0{,}90\\ \\mathrm{s}$.\n5. À quelle date le volant est-il au sommet ? Pourquoi sa vitesse n’y est-elle pas nulle ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Compléter\n\n::: resultat\n```python\nEp = [m * g * zi for zi in z]\n```\n:::\n\n## Question 2 : Énergie mécanique\n\n::: etape À t = 0\n$E_{\\mathrm{c}} = \\tfrac{1}{2} \\times 0{,}0050 \\times 13{,}42^2 \\approx 0{,}450\\ \\mathrm{J}$ et $E_{\\mathrm{p}} = 0{,}0050 \\times 9{,}81 \\times 1{,}50 \\approx 0{,}074\\ \\mathrm{J}$, soit $E_{\\mathrm{m}} \\approx 0{,}524\\ \\mathrm{J}$.\n:::\n\n::: etape À t = 0,90 s\n$E_{\\mathrm{c}} \\approx 0{,}064\\ \\mathrm{J}$ et $E_{\\mathrm{p}} \\approx 0{,}070\\ \\mathrm{J}$, soit $E_{\\mathrm{m}} \\approx 0{,}133\\ \\mathrm{J}$.\n:::\n\n## Question 3 : Interprétation\n\n[IMAGE_1]\n\n::: resultat\n$E_{\\mathrm{m}}$ diminue nettement : elle ne se conserve pas. Le volant, très léger et très freiné par l’air, perd de l’énergie à cause des frottements.\n:::\n\n## Question 4 : Travail des frottements\n\n::: resultat\n$W = \\Delta E_{\\mathrm{m}} \\approx 0{,}133 - 0{,}524 \\approx -0{,}39\\ \\mathrm{J}$ : les frottements ont « consommé » les trois quarts de l’énergie mécanique.\n:::\n\n## Question 5 : Sommet\n\n::: resultat\nLe sommet ($z$ maximal, $E_{\\mathrm{p}}$ maximale) est atteint vers $t = 0{,}40\\ \\mathrm{s}$. La vitesse n’y est pas nulle : seule sa composante **verticale** s’annule ; le volant avance encore horizontalement.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. `Ep = [m * g * zi for zi in z]`.\n2. $E_{\\mathrm{m}} \\approx 0{,}524\\ \\mathrm{J}$ au départ ; $\\approx 0{,}133\\ \\mathrm{J}$ à $0{,}90\\ \\mathrm{s}$.\n3. Elle diminue : frottements de l’air.\n4. $W \\approx -0{,}39\\ \\mathrm{J}$.\n5. Vers $0{,}40\\ \\mathrm{s}$ ; seule la vitesse verticale est nulle.",
+   "titre": "Problème - Les énergies d’un volant de badminton avec Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne vidéo d’un volant de badminton ($m = 5{,}0\\ \\mathrm{g}$) a été pointée : on dispose, toutes les $0{,}10\\ \\mathrm{s}$, de sa vitesse $v$ (en $\\mathrm{m\\cdot s^{-1}}$) et de son altitude $z$ (en m). Le programme trace l’évolution de ses énergies ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n```python\nimport matplotlib.pyplot as plt\n\nm, g = 0.0050, 9.81\nt = [0.1 * i for i in range(10)]\nv = [13.42, 10.04, 7.95, 6.59,\n     5.70, 5.15, 4.88, 4.81,\n     4.89, 5.04]\nz = [1.50, 1.98, 2.28, 2.43, 2.48,\n     2.42, 2.28, 2.06, 1.77, 1.42]\nEc = [m * vi**2 / 2 for vi in v]\nEp = ...\nEm = [a + b for a, b in zip(Ec, Ep)]\nplt.plot(t, Ec, label=\"Ec\")\nplt.plot(t, Ep, label=\"Ep\")\nplt.plot(t, Em, label=\"Em\")\nplt.legend()\nplt.show()\n```\n\n1. Compléter la ligne 11.\n2. Calculer l’énergie mécanique au départ ($t = 0$) et à $t = 0{,}90\\ \\mathrm{s}$.\n3. Le graphique obtenu est donné dans le corrigé. L’énergie mécanique se conserve-t-elle ? Interpréter.\n4. Calculer le travail des forces de frottement entre $0$ et $0{,}90\\ \\mathrm{s}$.\n5. À quelle date le volant est-il au sommet ? Pourquoi sa vitesse n’y est-elle pas nulle ?"
+  },
+  {
+   "id": 5989,
+   "question": "<!-- optitab:1 -->\nUn joueur tire au panier : le ballon quitte ses mains à $2{,}00\\ \\mathrm{m}$ du sol, à une distance horizontale $D = 4{,}60\\ \\mathrm{m}$ du centre du panier, situé à $3{,}05\\ \\mathrm{m}$ du sol. Le ballon part avec un angle $\\alpha = 50^\\circ$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n[IMAGE_1]\n\nOn prend l’origine au point de départ du ballon.\n\n1. Écrire l’équation de la trajectoire du ballon.\n2. Quelle condition doit vérifier la trajectoire pour que le ballon passe par le centre du panier ?\n3. En déduire l’expression puis la valeur de la vitesse initiale nécessaire.\n4. Le joueur lance à $7{,}0\\ \\mathrm{m\\cdot s^{-1}}$. Le ballon passe-t-il au-dessus ou en dessous du panier ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Trajectoire\n\n::: resultat\nAvec $h = 0$ (origine au point de départ) :\n$$z = -\\frac{g}{2\\,v_0^2\\cos^2\\alpha}\\,x^2 + x\\tan\\alpha$$\n:::\n\n## Question 2 : Condition\n\n::: resultat\nLe centre du panier est en $x = 4{,}60\\ \\mathrm{m}$, $z = 3{,}05 - 2{,}00 = 1{,}05\\ \\mathrm{m}$ : il faut $z(4{,}60) = 1{,}05$.\n:::\n\n## Question 3 : Vitesse nécessaire\n\n::: etape Isoler v0\n$\\dfrac{g\\,D^2}{2\\,v_0^2\\cos^2\\alpha} = D\\tan\\alpha - 1{,}05$, donc\n$$v_0^2 = \\frac{g\\,D^2}{2\\cos^2\\alpha\\,(D\\tan\\alpha - 1{,}05)}$$\n:::\n\n::: resultat\n$D\\tan\\alpha \\approx 5{,}48$, donc\n$$v_0^2 \\approx \\frac{9{,}81 \\times 21{,}2}{2 \\times 0{,}413 \\times 4{,}43} \\approx 56{,}7$$\nsoit $v_0 \\approx 7{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 4 : Lancer à 7,0 m/s\n\n::: resultat\nAvec $v_0 = 7{,}0\\ \\mathrm{m\\cdot s^{-1}}$ :\n$$\\frac{g\\,D^2}{2\\,v_0^2\\cos^2\\alpha} = \\frac{207{,}6}{40{,}5} \\approx 5{,}13$$\ndonc $z(4{,}60) \\approx -5{,}13 + 5{,}48 \\approx 0{,}36\\ \\mathrm{m}$. C’est inférieur à $1{,}05\\ \\mathrm{m}$ : le ballon passe **sous** le panier (il est trop court).\n:::\n\n::: attention\nToutes les altitudes sont mesurées à partir du point de départ : la hauteur du panier vaut $1{,}05\\ \\mathrm{m}$ dans ce repère, pas $3{,}05\\ \\mathrm{m}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $z = -\\dfrac{g}{2v_0^2\\cos^2\\alpha}x^2 + x\\tan\\alpha$.\n2. $z(4{,}60) = 1{,}05\\ \\mathrm{m}$.\n3. $v_0 \\approx 7{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n4. $z \\approx 0{,}36\\ \\mathrm{m}$ : sous le panier.",
+   "titre": "Problème - Réussir un tir au basket",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn joueur tire au panier : le ballon quitte ses mains à $2{,}00\\ \\mathrm{m}$ du sol, à une distance horizontale $D = 4{,}60\\ \\mathrm{m}$ du centre du panier, situé à $3{,}05\\ \\mathrm{m}$ du sol. Le ballon part avec un angle $\\alpha = 50^\\circ$. On néglige les frottements ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n[IMAGE_1]\n\nOn prend l’origine au point de départ du ballon.\n\n1. Écrire l’équation de la trajectoire du ballon.\n2. Quelle condition doit vérifier la trajectoire pour que le ballon passe par le centre du panier ?\n3. En déduire l’expression puis la valeur de la vitesse initiale nécessaire.\n4. Le joueur lance à $7{,}0\\ \\mathrm{m\\cdot s^{-1}}$. Le ballon passe-t-il au-dessus ou en dessous du panier ?"
+  },
+  {
+   "id": 5992,
+   "question": "<!-- optitab:1 -->\nEn 1909, Robert Millikan a mesuré la charge de l’électron en immobilisant de fines gouttelettes d’huile chargées entre les plaques horizontales d’un condensateur.\n\n[IMAGE_1]\n\n**Données.** Gouttelette sphérique de rayon $r = 1{,}0\\ \\mathrm{µm}$ ; masse volumique de l’huile $\\rho = 900\\ \\mathrm{kg\\cdot m^{-3}}$ ; distance entre les plaques $d = 1{,}0\\ \\mathrm{cm}$ ; plaque du haut positive ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$. Volume d’une sphère : $\\tfrac{4}{3}\\pi r^3$. On néglige la poussée d’Archimède.\n\n1. Calculer la masse et le poids de la gouttelette.\n2. La gouttelette est immobile quand la tension vaut $U = 1\\,156\\ \\mathrm{V}$. Faire le bilan des forces et écrire la condition d’équilibre.\n3. Donner la direction et le sens du champ entre les plaques. En déduire le signe de la charge $q$ de la gouttelette.\n4. Calculer $|q|$. Combien d’électrons la gouttelette porte-t-elle en excès ?\n5. Pourquoi cette expérience a-t-elle montré que la charge électrique est « quantifiée » ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Masse et poids\n\n::: resultat\n$$\n\\begin{aligned}\nm &= \\rho \\times \\tfrac{4}{3}\\pi r^3 = 900 \\times \\tfrac{4}{3}\\pi \\times (1{,}0 \\times 10^{-6})^3 \\\\\n&\\approx 3{,}8 \\times 10^{-15}\\ \\mathrm{kg}\n\\end{aligned}\n$$\net $P = m\\,g \\approx 3{,}7 \\times 10^{-14}\\ \\mathrm{N}$.\n:::\n\n## Question 2 : Équilibre\n\n::: resultat\nForces : le poids $\\vec{P}$ (vers le bas) et la force électrique $\\vec{F} = q\\,\\vec{E}$. Immobile : $\\vec{P} + \\vec{F} = \\vec{0}$, donc $\\vec{F}$ est verticale, vers le haut, et $|q|\\,E = m\\,g$.\n:::\n\n## Question 3 : Signe de la charge\n\n::: resultat\nLe champ va de la plaque $+$ (en haut) vers la plaque $-$ : il est dirigé **vers le bas**. La force est vers le haut, opposée au champ : la charge est **négative**.\n:::\n\n## Question 4 : Valeur de la charge\n\n::: etape Champ\n$E = \\dfrac{U}{d} = \\dfrac{1\\,156}{0{,}010} \\approx 1{,}16 \\times 10^{5}\\ \\mathrm{V\\cdot m^{-1}}$.\n:::\n\n::: resultat\n$$\n\\begin{aligned}\n|q| &= \\frac{m\\,g}{E} = \\frac{3{,}70 \\times 10^{-14}}{1{,}156 \\times 10^{5}} \\\\\n&\\approx 3{,}2 \\times 10^{-19}\\ \\mathrm{C}\n\\end{aligned}\n$$\nsoit $\\dfrac{|q|}{e} = 2{,}0$ : la gouttelette porte $2$ électrons en excès.\n:::\n\n## Question 5 : Quantification\n\n::: resultat\nEn répétant la mesure sur des centaines de gouttelettes, Millikan n’a trouvé que des charges multiples entières d’une même valeur, $e \\approx 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ : une charge ne peut pas prendre n’importe quelle valeur, c’est toujours un nombre entier de fois la charge élémentaire.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $m \\approx 3{,}8 \\times 10^{-15}\\ \\mathrm{kg}$ ; $P \\approx 3{,}7 \\times 10^{-14}\\ \\mathrm{N}$.\n2. $\\vec{P} + q\\vec{E} = \\vec{0}$ ; $|q|E = mg$.\n3. Champ vers le bas ; charge négative.\n4. $|q| \\approx 3{,}2 \\times 10^{-19}\\ \\mathrm{C}$ ; $2$ électrons.\n5. Toujours des multiples entiers de $e$.",
+   "titre": "Type bac - La gouttelette de Millikan",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nEn 1909, Robert Millikan a mesuré la charge de l’électron en immobilisant de fines gouttelettes d’huile chargées entre les plaques horizontales d’un condensateur.\n\n[IMAGE_1]\n\n**Données.** Gouttelette sphérique de rayon $r = 1{,}0\\ \\mathrm{µm}$ ; masse volumique de l’huile $\\rho = 900\\ \\mathrm{kg\\cdot m^{-3}}$ ; distance entre les plaques $d = 1{,}0\\ \\mathrm{cm}$ ; plaque du haut positive ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$. Volume d’une sphère : $\\tfrac{4}{3}\\pi r^3$. On néglige la poussée d’Archimède.\n\n1. Calculer la masse et le poids de la gouttelette.\n2. La gouttelette est immobile quand la tension vaut $U = 1\\,156\\ \\mathrm{V}$. Faire le bilan des forces et écrire la condition d’équilibre.\n3. Donner la direction et le sens du champ entre les plaques. En déduire le signe de la charge $q$ de la gouttelette.\n4. Calculer $|q|$. Combien d’électrons la gouttelette porte-t-elle en excès ?\n5. Pourquoi cette expérience a-t-elle montré que la charge électrique est « quantifiée » ?"
+  },
+  {
+   "id": 5991,
+   "question": "<!-- optitab:1 -->\n**Document.** Au service, le joueur frappe la balle à $h = 2{,}50\\ \\mathrm{m}$ du sol. Le filet, haut de $0{,}914\\ \\mathrm{m}$, est à $11{,}9\\ \\mathrm{m}$ ; la balle doit retomber avant la ligne de service, à $18{,}3\\ \\mathrm{m}$.\n\n[IMAGE_1]\n\nOn néglige les frottements et l’effet de rotation de la balle ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. On suppose d’abord la balle frappée **horizontalement** à $v_0 = 50\\ \\mathrm{m\\cdot s^{-1}}$ (soit $180\\ \\mathrm{km\\cdot h^{-1}}$).\n\n1. Établir les équations horaires et l’équation de la trajectoire.\n2. La balle passe-t-elle au-dessus du filet ?\n3. À quelle distance touche-t-elle le sol ? Le service est-il bon ?\n4. Quelle vitesse horizontale permettrait de retomber exactement sur la ligne de service ? La balle passerait-elle alors le filet ?\n5. Les grands serveurs servent pourtant à plus de $200\\ \\mathrm{km\\cdot h^{-1}}$. Que font-ils de différent ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Équations\n\n::: resultat\n$x = v_0\\,t$ et $z = -\\tfrac{1}{2}\\,g\\,t^2 + h$, d’où\n$$z = -\\frac{g}{2\\,v_0^2}\\,x^2 + h$$\n:::\n\n## Question 2 : Le filet\n\n::: resultat\nLa balle atteint le filet à $t = \\dfrac{11{,}9}{50} = 0{,}238\\ \\mathrm{s}$ ; alors $z = 2{,}50 - 4{,}905 \\times 0{,}238^2 \\approx 2{,}22\\ \\mathrm{m}$ : elle passe largement au-dessus du filet.\n:::\n\n## Question 3 : Point de chute\n\n::: resultat\n$z = 0$ pour $t = \\sqrt{\\dfrac{2h}{g}} \\approx 0{,}714\\ \\mathrm{s}$, soit $x = 50 \\times 0{,}714 \\approx 35{,}7\\ \\mathrm{m}$ : bien au-delà de la ligne de service. Le service est **faute**.\n:::\n\n## Question 4 : Vitesse pour la ligne de service\n\n::: resultat\nLa durée de chute ne dépend pas de $v_0$ : $v_0 = \\dfrac{18{,}3}{0{,}714} \\approx 25{,}6\\ \\mathrm{m\\cdot s^{-1}}$ (environ $92\\ \\mathrm{km\\cdot h^{-1}}$). Au filet : $t = \\dfrac{11{,}9}{25{,}6} \\approx 0{,}465\\ \\mathrm{s}$ et $z \\approx 2{,}50 - 1{,}06 \\approx 1{,}44\\ \\mathrm{m}$ : la balle passe le filet.\n:::\n\n## Question 5 : Les grands serveurs\n\n::: resultat\nIls frappent la balle **vers le bas**, avec un angle sous l’horizontale, et lui donnent de l’effet (rotation), qui la fait plonger plus vite : la trajectoire n’est plus celle d’une balle lancée horizontalement.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $z = -\\dfrac{g}{2v_0^2}x^2 + h$.\n2. Oui ($z \\approx 2{,}22\\ \\mathrm{m}$ au filet).\n3. $35{,}7\\ \\mathrm{m}$ : faute.\n4. $v_0 \\approx 25{,}6\\ \\mathrm{m\\cdot s^{-1}}$ ; oui ($z \\approx 1{,}44\\ \\mathrm{m}$ au filet).\n5. Ils frappent vers le bas, avec de l’effet.",
+   "titre": "Type bac - Le service au tennis",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Au service, le joueur frappe la balle à $h = 2{,}50\\ \\mathrm{m}$ du sol. Le filet, haut de $0{,}914\\ \\mathrm{m}$, est à $11{,}9\\ \\mathrm{m}$ ; la balle doit retomber avant la ligne de service, à $18{,}3\\ \\mathrm{m}$.\n\n[IMAGE_1]\n\nOn néglige les frottements et l’effet de rotation de la balle ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. On suppose d’abord la balle frappée **horizontalement** à $v_0 = 50\\ \\mathrm{m\\cdot s^{-1}}$ (soit $180\\ \\mathrm{km\\cdot h^{-1}}$).\n\n1. Établir les équations horaires et l’équation de la trajectoire.\n2. La balle passe-t-elle au-dessus du filet ?\n3. À quelle distance touche-t-elle le sol ? Le service est-il bon ?\n4. Quelle vitesse horizontale permettrait de retomber exactement sur la ligne de service ? La balle passerait-elle alors le filet ?\n5. Les grands serveurs servent pourtant à plus de $200\\ \\mathrm{km\\cdot h^{-1}}$. Que font-ils de différent ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1842,
+   "proprietaire": 447,
+   "position": 1,
+   "image": "cours_images/v1_n446_co447_1_c_trajectoire.png",
+   "legende": null,
+   "alt_text": "Trajectoire parabolique d'un projectile lancé depuis la hauteur h avec une vitesse v0 faisant un angle alpha avec l'horizontale ; sommet de la trajectoire, champ de pesanteur g vertical vers le bas, point de chute sur l'axe x",
+   "title_text": "",
+   "width": 292,
+   "height": 188
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1843,
+   "proprietaire": 447,
+   "position": 2,
+   "image": "cours_images/v1_n446_co447_2_c_condensateur.png",
+   "legende": null,
+   "alt_text": "Condensateur plan : deux plaques parallèles distantes de d, la plaque du haut positive ; entre elles, le champ électrique E est uniforme, perpendiculaire aux plaques, dirigé de la plaque positive vers la plaque négative",
+   "title_text": "",
+   "width": 266,
+   "height": 134
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1844,
+   "proprietaire": 447,
+   "position": 3,
+   "image": "cours_images/v1_n446_co447_3_c_deviation.png",
+   "legende": null,
+   "alt_text": "Faisceau d'électrons entrant horizontalement en O entre les plaques d'un condensateur : le champ est dirigé vers le bas, les électrons sont déviés vers le haut selon une parabole, puis ressortent en ligne droite",
+   "title_text": "",
+   "width": 324,
+   "height": 157
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 642,
+   "proprietaire": 385,
+   "position": 1,
+   "image": "synthesis_images/v1_n446_fi385_1_c_trajectoire.png",
+   "legende": null,
+   "alt_text": "Trajectoire parabolique d'un projectile lancé depuis la hauteur h avec une vitesse v0 inclinée d'un angle alpha",
+   "title_text": "",
+   "width": 292,
+   "height": 188
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6646,
+   "proprietaire": 5983,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5983_1_ex3_table.png",
+   "legende": null,
+   "alt_text": "Bille quittant le bord d'une table de hauteur h avec une vitesse horizontale v0 et décrivant une trajectoire courbe jusqu'au sol",
+   "title_text": "",
+   "width": 258,
+   "height": 141
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6648,
+   "proprietaire": 5987,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5987_1_ex7_plaques.png",
+   "legende": null,
+   "alt_text": "Électrons entrant horizontalement en O, à mi-distance de deux plaques de longueur L distantes de d, la plaque du haut positive ; champ vertical vers le bas ; le faisceau est dévié vers le haut",
+   "title_text": "",
+   "width": 324,
+   "height": 157
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6647,
+   "proprietaire": 5986,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5986_1_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Trajectoire du poids : parabole partant de 2 m de hauteur, sommet à 5,6 m, retour au sol vers 19 m",
+   "title_text": "",
+   "width": 402,
+   "height": 227
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6651,
+   "proprietaire": 5990,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5990_1_ex10_accel.png",
+   "legende": null,
+   "alt_text": "Accélérateur linéaire : quatre tubes alignés de plus en plus longs, reliés alternativement à un générateur de tension alternative ; les protons traversent les tubes et sont accélérés par la tension U entre deux tubes",
+   "title_text": "",
+   "width": 404,
+   "height": 120
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6649,
+   "proprietaire": 5988,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5988_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Énergies du volant en fonction du temps : l'énergie cinétique chute rapidement, l'énergie potentielle augmente puis diminue un peu, l'énergie mécanique décroît de 0,52 J à 0,13 J",
+   "title_text": "",
+   "width": 382,
+   "height": 258
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6650,
+   "proprietaire": 5989,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5989_1_ex9_basket.png",
+   "legende": null,
+   "alt_text": "Tir au basket : le ballon part à 2,00 m du sol avec une vitesse inclinée ; le panier est à 3,05 m du sol et à une distance horizontale de 4,60 m",
+   "title_text": "",
+   "width": 385,
+   "height": 186
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6653,
+   "proprietaire": 5992,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5992_1_ex12_millikan.png",
+   "legende": null,
+   "alt_text": "Gouttelette d'huile immobile entre deux plaques horizontales distantes de d, la plaque du haut positive ; champ électrique vertical vers le bas",
+   "title_text": "",
+   "width": 266,
+   "height": 134
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6652,
+   "proprietaire": 5991,
+   "position": 1,
+   "image": "exercice_images/v1_n446_ex5991_1_ex11_tennis.png",
+   "legende": null,
+   "alt_text": "Service au tennis vu de profil : balle frappée horizontalement à 2,50 m de hauteur ; filet à 11,9 m ; ligne de service 6,4 m plus loin",
+   "title_text": "",
+   "width": 413,
+   "height": 194
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1890
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1891
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6758
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6759
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6760
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6761
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6762
+  }
+ ],
+ "exercices_crees": []
+}

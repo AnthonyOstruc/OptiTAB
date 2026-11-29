@@ -82,3 +82,14 @@ Le BO ne demande que de consolider la Première : générer une liste (en extens
 - **6 exercices à créer** à l'import (`nouveau-1` à `nouveau-6`) ; leurs figures sont dans `correspondance.json`.
 - **Défaut du contrôleur** : un tableau dont une cellule contient du code (`white-space: nowrap`) est tronqué sur téléphone sans alerte dans le cours. Le même code est signalé dans les exercices.
 - Un fichier temporaire abandonné du 28/10, `etat.json.tmp.3604…`, a été supprimé (dans ce dossier).
+
+## Reprise des schémas — 17/11 17 h 50
+1 schéma au cours (partie IV) : liste des différences de termes voisins, d[i] = u[i+1] - u[i], i de 0 à len(u) - 2
+
+## Audit des types du bac — 26/11
+
+- 5537 « Type examen » → **« Type bac »** (intertitres « Partie » mis en gras). Ordre : 2 Découverte, 7 Entraînement, 1 Problème, 1 Type bac.
+- 6 questions complétées (étape « Lecture de l’affichage » pour 838 Q5, 5535 Q3-Q4 ; étape pour 5538 Q1 ; méthode pour 840 Q3 et 5539 Q3).
+- 41 erreurs fréquentes ajoutées, 11 « À retenir » ajoutés (il n’y en avait aucun).
+- Cours : partie IX « Méthodes du bac » (tableau d’exécution + exemple, compléter une liste en compréhension, simuler avec une liste, vrai ou faux) → 14 267 caractères ; renvoi à la fiche corrigé.
+- verif_listes.py : tout vérifié ; verif_99.py : 1 378 contrôles.

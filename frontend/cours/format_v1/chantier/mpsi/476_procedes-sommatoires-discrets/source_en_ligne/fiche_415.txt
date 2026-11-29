@@ -1,0 +1,116 @@
+Titre: Procédés sommatoires discrets
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : vocabulaire des séries, séries de référence, séries à termes positifs, convergence absolue, séries alternées, familles sommables positives puis complexes, produit de Cauchy, méthode pour trouver la nature d’une série. Programme de MPSI / MP2I.
+:::
+
+## I. Séries : le vocabulaire
+
+::: formule Sommes partielles, somme, reste
+$$S_N = \sum_{n=0}^{N} u_n$$
+$$\sum_{n=0}^{+\infty} u_n = \lim_{N \to +\infty} S_N$$
+$$R_N = \sum_{n=N+1}^{+\infty} u_n = S - S_N \longrightarrow 0$$
+:::
+
+1. La **série** $\sum u_n$ est la suite $(S_N)$ ; elle **converge** si $(S_N)$ a une limite finie. On n’écrit $\sum\limits_{n=0}^{+\infty} u_n$ qu’après avoir justifié la convergence.
+2. Convergence $\Rightarrow$ $u_n \longrightarrow 0$. Si $(u_n)$ ne tend pas vers $0$ : **divergence grossière**. La réciproque est fausse : $\sum \frac{1}{n}$ diverge.
+3. **Linéarité** de la somme (pour des séries convergentes). Convergente $+$ divergente $=$ divergente. Les premiers termes ne changent pas la nature.
+4. **Lien suite-série** : $(a_n)$ et $\sum (a_{n+1} - a_n)$ ont la même nature, et $\sum\limits_{n=0}^{+\infty} (a_{n+1} - a_n) = \lim a_n - a_0$.
+
+::: formule Séries de référence
+$$\sum_{n=0}^{+\infty} z^n = \frac{1}{1 - z} \quad (|z| \lt 1)$$
+$$\mathrm{e}^z = \sum_{n=0}^{+\infty} \frac{z^n}{n!} \quad (z \in \mathbb{C})$$
+$$\sum_{n \ge 1} \frac{1}{n^\alpha} \text{ converge} \iff \alpha \gt 1$$
+:::
+
+La série géométrique $\sum z^n$ diverge grossièrement si $|z| \ge 1$. Pour $\alpha \gt 1$, on note $\zeta(\alpha) = \sum\limits_{n=1}^{+\infty} \frac{1}{n^\alpha}$.
+
+## II. Séries à termes positifs
+
+1. $u_n \ge 0$ : $\sum u_n$ converge $\iff$ $(S_N)$ est **majorée** ; sinon $S_N \longrightarrow +\infty$.
+2. **Comparaison** : $0 \le u_n \le v_n$ et $\sum v_n$ converge $\Rightarrow$ $\sum u_n$ converge.
+3. **Domination** : $u_n = O(v_n)$, $v_n \ge 0$, $\sum v_n$ converge $\Rightarrow$ $\sum u_n$ converge.
+4. **Équivalents** : $u_n \sim v_n$, termes de **signe constant** $\Rightarrow$ même nature.
+5. **Règle $n^\alpha u_n$** : $n^\alpha u_n \longrightarrow 0$ avec $\alpha \gt 1$ $\Rightarrow$ convergence ; $n u_n \longrightarrow +\infty$ $\Rightarrow$ divergence.
+
+::: formule Comparaison série-intégrale ($f \ge 0$ décroissante)
+$$\int_k^{k+1} f \le f(k) \le \int_{k-1}^{k} f$$
+$$
+\begin{aligned}
+\int_{n_0+1}^{N+1} f &\le \sum_{k=n_0+1}^{N} f(k) \\
+&\le \int_{n_0}^{N} f
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+6. $\sum f(n)$ converge $\iff$ $\left(\int_{n_0}^{N} f\right)_N$ est majorée. La même méthode donne des **équivalents de sommes partielles** (aussi pour $f$ croissante) et des **encadrements de restes**.
+7. Reste de Riemann ($\alpha \gt 1$) : $R_N \sim \dfrac{1}{(\alpha - 1)N^{\alpha-1}}$ ; pour $\alpha = 2$, $\dfrac{1}{N + 1} \le R_N \le \dfrac{1}{N}$.
+
+## III. Convergence absolue
+
+1. $\sum |u_n|$ converge $\Rightarrow$ $\sum u_n$ converge, et $\left|\sum\limits_{n=0}^{+\infty} u_n\right| \le \sum\limits_{n=0}^{+\infty} |u_n|$.
+2. **Outil principal** : $u_n = O(v_n)$ avec $v_n \ge 0$ et $\sum v_n$ convergente $\Rightarrow$ convergence absolue.
+3. Convergente mais pas absolument : **semi-convergente** (exemples : séries alternées).
+
+## IV. Séries alternées
+
+::: formule $(u_n)$ décroissante de limite nulle
+$$\sum (-1)^n u_n \text{ converge}$$
+$$S_{2p+1} \le S \le S_{2p}$$
+$$|R_N| \le u_{N+1}$$
+:::
+
+[IMAGE_2]
+
+1. Le reste $R_N$ a le **signe de son premier terme** $(-1)^{N+1}u_{N+1}$ ; la somme a le signe de $u_0$ et $|S| \le u_0$.
+2. $\sum \frac{(-1)^{n-1}}{n}$ converge (vers $\ln 2$), sans converger absolument.
+3. **Signe non constant** : pas d’équivalents ! On écrit $u_n = a_n + b_n + c_n$ : $a_n$ alterné, $b_n$ de signe constant (équivalent), $c_n = O\left(\frac{1}{n^{3/2}}\right)$.
+
+## V. Familles de réels positifs
+
+::: formule Somme dans $[0\,;+\infty]$
+$$\sum_{i \in I} u_i = \sup_{F \subset I \text{ finie}} \sum_{i \in F} u_i$$
+:::
+
+1. Conventions : $x + (+\infty) = +\infty$ ; $x \times (+\infty) = +\infty$ si $x \gt 0$ ; $0 \times (+\infty) = 0$. **Sommable** : somme finie.
+2. $I = \mathbb{N}$ : sommable $\iff$ la série converge ; sinon $\sum\limits_{n=0}^{+\infty} u_n = +\infty$.
+3. **Invariance par permutation**, somme, produit par $\lambda \ge 0$, croissance.
+4. **Paquets** et **Fubini positif** : on regroupe comme on veut, **sans aucune justification** ; le résultat dit si la famille est sommable.
+
+[IMAGE_3]
+
+## VI. Familles sommables de complexes
+
+1. $(u_i)$ **sommable** $\iff$ $\sum\limits_{i \in I} |u_i| \lt +\infty$ ; ensemble $\ell^1(I)$. Pour $I = \mathbb{N}$ : sommable $\iff$ absolument convergente.
+2. Somme linéaire, invariante par permutation ; sous-familles sommables ; domination $|u_i| \le v_i$ ; approximation par une somme finie à $\varepsilon$ près.
+3. **Paquets** et **Fubini** : valables **après** avoir montré la sommabilité. Méthode : calcul formel, puis justification par le calcul de $\sum |u_i|$ avec les mêmes paquets.
+4. **Produit** : $(a_i b_j)$ sommable, de somme $\left(\sum a_i\right)\left(\sum b_j\right)$.
+
+::: formule Produit de Cauchy (séries absolument convergentes)
+$$c_n = \sum_{k=0}^{n} a_k b_{n-k}$$
+$$\sum_{n=0}^{+\infty} c_n = \left(\sum_{n=0}^{+\infty} a_n\right)\left(\sum_{n=0}^{+\infty} b_n\right)$$
+$$\mathrm{e}^a\,\mathrm{e}^b = \mathrm{e}^{a+b}$$
+:::
+
+## VII. Méthode
+
+[IMAGE_4]
+
+## VIII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Conclure « $u_n \longrightarrow 0$, donc la série converge ».
+2. Écrire $\sum\limits_{n=0}^{+\infty} u_n$ avant d’avoir prouvé la convergence ; couper $\sum (u_n + v_n)$ en deux sommes sans savoir qu’elles convergent.
+3. Utiliser un équivalent pour une série de **signe non constant**.
+4. Lire « $\frac{1}{n^{1 + 1/n}}$ : exposant $\gt 1$, donc convergence » : l’exposant d’une série de Riemann doit être **fixe**.
+5. Oublier la **décroissance** dans le théorème des séries alternées.
+6. Intervertir deux sommes, regrouper ou réordonner des termes de signe quelconque sans avoir vérifié la **sommabilité**.
+7. Faire le produit de Cauchy de séries qui ne convergent pas absolument.
+:::
+
+::: remarque Réflexe
+Terme général vers $0$ ? Termes positifs : équivalent et séries de référence. Signe quelconque : modules. Pas de convergence absolue : séries alternées ou développement asymptotique. Une somme double : positivité, sinon sommabilité d’abord.
+:::

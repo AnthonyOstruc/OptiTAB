@@ -211,7 +211,7 @@ body.rg {
 .rg-header__inner {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   height: 100%;
 }
 
@@ -226,116 +226,137 @@ body.rg {
   height: auto;
 }
 
+/* Même en-tête que le site : « Cours particuliers » à droite, près de
+   « Se connecter » ; les autres pages sont dans le pied de page. */
 .rg-nav {
   display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
   align-items: center;
   gap: 4px;
-  margin-right: auto;
+  min-width: 0;
 }
 
 .rg-nav a {
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
   color: var(--rg-ink-soft) !important;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.rg-nav a:hover,
-.rg-nav a.is-active {
+.rg-nav a:hover {
   background: var(--rg-navy-50);
   color: var(--rg-navy) !important;
 }
 
-.rg-nav__login {
-  display: none;
-}
-
 .rg-header__actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  margin-left: auto;
 }
 
 .rg-login {
-  color: var(--rg-ink-soft) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  color: var(--rg-navy) !important;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .rg-login:hover {
-  color: var(--rg-navy) !important;
+  background: var(--rg-navy-50);
 }
 
-.rg-menu {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--rg-line);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--rg-ink);
-  cursor: pointer;
+.rg-login__ico {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Comme le bouton « S’abonner » du site (vt-btn--sm). */
+.rg-header .rg-header__cta {
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+/* En dessous de 1024 px, seuls le logo et les deux boutons restent. */
+@media (max-width: 1023px) {
+  .rg-nav {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
-  .rg-header__inner {
-    gap: 12px;
-  }
-
-  .rg-brand {
-    margin-right: auto;
-  }
-
-  .rg-menu {
-    display: inline-flex;
-  }
-
-  .rg-login {
-    display: none;
-  }
-
-  .rg-nav {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    margin: 0;
-    padding: 12px var(--rg-gutter) 18px;
-    border-bottom: 1px solid var(--rg-line);
-    background: #fff;
-    box-shadow: var(--rg-shadow);
-  }
-
-  .rg-nav.is-open {
-    display: flex;
-  }
-
-  .rg-nav a {
-    padding: 12px 14px;
-    font-size: 16px;
-  }
-
-  .rg-nav__login {
-    display: block;
-  }
-}
-
-@media (max-width: 400px) {
   .rg-brand img {
     width: 112px;
   }
+}
 
-  .rg-header .rg-btn--sm {
+@media (max-width: 480px) {
+  .rg-header__inner {
+    gap: 8px;
+  }
+
+  .rg-brand img {
+    width: 100px;
+  }
+
+  .rg-login {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--rg-line);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .rg-login__ico {
+    display: none;
+  }
+
+  .rg-header .rg-header__cta {
+    min-height: 40px;
     padding: 0 14px;
+    font-size: 14px;
+  }
+}
+
+/* Très petits écrans : l'icône remplace le texte « Se connecter ». */
+@media (max-width: 374px) {
+  .rg-login {
+    justify-content: center;
+    width: 40px;
+    padding: 0;
+  }
+
+  .rg-login__ico {
+    display: block;
+  }
+
+  .rg-login__texte {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 }
 
@@ -490,6 +511,11 @@ body.rg {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* La marque s'écrit toujours « OptiTAB », même dans un texte mis en majuscules. */
+.marque {
+  text-transform: none;
 }
 
 .rg-h1 {

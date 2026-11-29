@@ -647,3 +647,44 @@ def ex2505(corrige):
 
 FIGURES["ex2505_enonce"] = ex2505(False)
 FIGURES["ex2505_corrige"] = ex2505(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def trois_consecutifs_barres():
+    u = .55
+    s = []
+    for i, (lab_, k) in enumerate((("$n$", 0), ("$n + 1$", 1), ("$n + 2$", 2))):
+        y = -i * .8
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (0,%s) rectangle (%s,%s);" % (f(y), f(4 * u), f(y + .5)))
+        s.append(r"\node[text=otInk] at (%s,%s) {$n$};" % (f(2 * u), f(y + .25)))
+        for j in range(k):
+            x = 4 * u + j * u
+            orange = (i == 2 and j == 1)
+            s.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,%s) rectangle (%s,%s);" % ("otOrange!35" if orange else "otGreen!30", "otOrange!85!black" if orange else "otGreenDark", f(x), f(y), f(x + u), f(y + .5)))
+            s.append(r"\node[text=otInk] at (%s,%s) {$1$};" % (f(x + u / 2), f(y + .25)))
+        s.append(r"\node[anchor=east,text=otNavy] at (-.15,%s) {%s};" % (f(y + .25), lab_))
+    s.append(r"\draw[otOrange!85!black,dashed,line width=.8pt] (%s,.05) rectangle (%s,.45);" % (f(4 * u + .03), f(5 * u - .03)))
+    s.append(r"\draw[otOrange!85!black,line width=.8pt,-{Stealth[length=2mm]}] (%s,-1.35) to[out=20,in=-20] (%s,.0);" % (f(6 * u + .1), f(5 * u + .05)))
+    s.append(r"\node[anchor=west,text=otOrange!85!black] at (%s,-.65) {on déplace ce $1$};" % f(6 * u + .45))
+    s.append(r"\node[anchor=north west,text=otGreenDark,align=left] at (-1.2,-1.85) {chaque ligne devient $n + 1$ : la somme vaut $3(n + 1)$,\\trois fois l'entier du milieu, donc un multiple de $3$};")
+    return figure(s)
+
+
+def carre_x_plus_3():
+    a, b = 2.6, 1.3
+    s = []
+    cells = [((0, b), (a, a + b), "otSky", "$x^2$"), ((a, b), (a + b, a + b), "otOrange!16", "$3x$"),
+             ((0, 0), (a, b), "otGreen!16", "$3x$"), ((a, 0), (a + b, b), "otOrange!30", "$9$")]
+    for (x0, y0), (x1, y1), c, t in cells:
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (c, f(x0), f(y0), f(x1), f(y1)))
+        s.append(r"\node[text=otInk] at (%s,%s) {%s};" % (f((x0 + x1) / 2), f((y0 + y1) / 2), t))
+    s += [r"\draw[cote] (0,%s) -- (%s,%s);" % (f(a + b + .3), f(a), f(a + b + .3)),
+          r"\node[anchor=south] at (%s,%s) {$x$};" % (f(a / 2), f(a + b + .36)),
+          r"\draw[cote] (%s,%s) -- (%s,%s);" % (f(a), f(a + b + .3), f(a + b), f(a + b + .3)),
+          r"\node[anchor=south] at (%s,%s) {$3$};" % (f(a + b / 2), f(a + b + .36)),
+          r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {$(x + 3)^2 = x^2 + 6x + 9$\\[3pt]\textcolor{otOrange!85!black}{$x^2 + 9$ oublie les deux rectangles $3x$}\\[3pt]contre-exemple : $x = 1$ donne $16 \neq 10$};" % (f(a + b + .35), f((a + b) / 2))]
+    return figure(s)
+
+
+FIGURES["ex2493_q3_corrige"] = trois_consecutifs_barres()
+FIGURES["ex2494_q1_corrige"] = carre_x_plus_3()

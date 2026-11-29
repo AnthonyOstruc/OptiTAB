@@ -1,0 +1,252 @@
+Titre: Nombres complexes et géométrie
+
+<!-- optitab:1 -->
+::: objectifs
+Utiliser les nombres complexes pour résoudre des problèmes de géométrie : affixes, distances et milieux ; cercles, médiatrices et ensembles de points ; angles orientés, alignement, orthogonalité, nature d’un triangle ou d’un quadrilatère ; écriture complexe des translations, homothéties et rotations. Programme de Terminale, option Mathématiques expertes (nombres complexes, point de vue géométrique).
+:::
+
+::: prerequis
+Forme algébrique, module, argument et forme exponentielle d’un nombre complexe (chapitres précédents), vecteurs et produit scalaire du plan, équations de cercles et de droites.
+:::
+
+## I. Affixes, distances et milieux
+
+### 1. Image et affixe
+
+::: definition Image, affixe
+Le plan est muni d’un repère orthonormé direct $(O\,;\vec{u},\vec{v})$.
+- À tout nombre complexe $z = x + \mathrm{i}y$, on associe le point $M(x\,;y)$, appelé **image** de $z$, et le vecteur $\vec{w}(x\,;y)$, image vectorielle de $z$.
+- Réciproquement, $z$ est l’**affixe** du point $M$ (notée $z_M$) et du vecteur $\vec{w}$ (notée $z_{\vec{w}}$).
+
+L’axe des abscisses est l’**axe réel**, l’axe des ordonnées est l’**axe imaginaire**.
+:::
+
+[IMAGE_1]
+
+::: propriete
+Pour tous points $A$ et $B$ d’affixes $z_A$ et $z_B$ :
+- le vecteur $\overrightarrow{AB}$ a pour affixe $z_B - z_A$ ;
+- le milieu $I$ de $[AB]$ a pour affixe $z_I = \frac{z_A + z_B}{2}$ ;
+- l’affixe d’une somme de vecteurs est la somme des affixes, et $k\vec{w}$ ($k$ réel) a pour affixe $k\,z_{\vec{w}}$ ;
+- l’image de $\overline{z}$ est le symétrique de l’image de $z$ par rapport à l’axe réel ; celle de $-z$ est son symétrique par rapport à $O$.
+:::
+
+::: exemple
+Avec $A(1 + 2\mathrm{i})$ et $B(5 - \mathrm{i})$ : $\overrightarrow{AB}$ a pour affixe $(5 - \mathrm{i}) - (1 + 2\mathrm{i}) = 4 - 3\mathrm{i}$ et le milieu de $[AB]$ a pour affixe $\frac{6 + \mathrm{i}}{2} = 3 + \frac{1}{2}\mathrm{i}$.
+:::
+
+### 2. Distance et milieu
+
+::: propriete
+Si $A$ et $B$ ont pour affixes $a$ et $b$ :
+- la distance $AB$ est le module de la différence des affixes : $AB = |b - a|$ ;
+- le milieu $I$ de $[AB]$ a pour affixe $\frac{a + b}{2}$ ;
+- $ABCD$ est un parallélogramme si et seulement si $\overrightarrow{AB} = \overrightarrow{DC}$, soit $b - a = c - d$, ou encore $a + c = b + d$ (les diagonales ont le même milieu).
+:::
+
+::: exemple
+Avec $A(1 + 2\mathrm{i})$ et $B(3 - \mathrm{i})$ : $AB = |2 - 3\mathrm{i}| = \sqrt{13}$, et le milieu de $[AB]$ a pour affixe $2 + \frac{1}{2}\mathrm{i}$. Avec $C(-2 + 3\mathrm{i})$, le point $D$ tel que $ABCD$ soit un parallélogramme a pour affixe $d = a + c - b = -4 + 6\mathrm{i}$.
+:::
+
+::: attention
+La distance $AB$ est $|b - a|$, et non $|b| - |a|$ ni $|a + b|$ : on calcule d’abord l’affixe du vecteur $\overrightarrow{AB}$, puis son module.
+:::
+
+## II. Cercles, médiatrices et ensembles de points
+
+### 1. Cercles et médiatrices
+
+::: propriete
+Soit $\Omega$, $A$, $B$ des points d’affixes $\omega$, $a$, $b$ (avec $a \neq b$), $r$ un réel strictement positif et $M$ un point d’affixe $z$.
+- $|z - \omega| = r \iff \Omega M = r \iff M$ appartient au **cercle** de centre $\Omega$ et de rayon $r$ ($|z - \omega| \le r$ : disque).
+- $|z - a| = |z - b| \iff MA = MB \iff M$ appartient à la **médiatrice** de $[AB]$.
+:::
+
+[IMAGE_2]
+
+::: methode Reconnaître un ensemble de points
+Écrire la condition sous la forme $|z - a|$, c’est-à-dire avec un **signe moins** devant l’affixe du point : $|z + 1 - 2\mathrm{i}| = |z - (-1 + 2\mathrm{i})|$. Si nécessaire, mettre en facteur le coefficient de $z$ : $|2z - 2 - 4\mathrm{i}| = 2\,|z - (1 + 2\mathrm{i})|$.
+:::
+
+::: exemple
+- $|z + 1 - 2\mathrm{i}| = 3$ : cercle de centre $\Omega(-1 + 2\mathrm{i})$ et de rayon $3$.
+- $|z - 2\mathrm{i}| = |z + 2|$ : médiatrice du segment $[AB]$ avec $A(2\mathrm{i})$ et $B(-2)$. En posant $z = x + \mathrm{i}y$ : $x^2 + (y - 2)^2 = (x + 2)^2 + y^2 \iff -4y = 4x \iff y$, soit $-x$.
+:::
+
+### 2. Conditions sur un argument
+
+::: propriete
+Soit $A$ un point d’affixe $a$ et $\theta$ un réel. L’ensemble des points $M$ d’affixe $z \neq a$ tels que $\arg(z - a) = \theta\ [2\pi]$ est la **demi-droite** d’origine $A$, dirigée par le vecteur d’affixe $\mathrm{e}^{\mathrm{i}\theta}$, **privée de $A$**.
+:::
+
+::: exemple
+$\arg(z - \mathrm{i}) = \frac{\pi}{4}\ [2\pi]$ : demi-droite d’origine le point d’affixe $\mathrm{i}$, dirigée par $\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$, c’est-à-dire les points $M(x\,;y)$ avec $y = x + 1$ et $x \gt 0$.
+:::
+
+### 3. Quotient réel ou imaginaire pur
+
+::: methode Ensemble des points tels que $Z = \frac{z - a}{z - b}$ soit réel ou imaginaire pur
+- **Par le calcul** : poser $z = x + \mathrm{i}y$, multiplier par le conjugué du dénominateur, puis écrire $\mathrm{Im}(Z) = 0$ (réel) ou $\mathrm{Re}(Z) = 0$ (imaginaire pur).
+- **Géométriquement** : pour $M \neq A$ et $M \neq B$, $\arg(Z) = \left(\overrightarrow{MB}, \overrightarrow{MA}\right)$. $Z$ réel signifie $M$ sur la droite $(AB)$ ; $Z$ imaginaire pur signifie $\widehat{AMB}$ droit, donc $M$ sur le cercle de diamètre $[AB]$.
+- Dans les deux cas, on retire le point $B$, pour lequel $Z$ n’est pas défini.
+:::
+
+::: exemple
+Avec $A(2\mathrm{i})$ et $B(-1)$ : $Z = \frac{z - 2\mathrm{i}}{z + 1}$ est réel sur la droite $y = 2x + 2$ privée de $B$, et imaginaire pur sur le cercle de centre $\left(-\frac{1}{2}\,;1\right)$ et de rayon $\frac{\sqrt{5}}{2}$ privé de $B$.
+:::
+
+## III. Angles et configurations
+
+### 1. Module et argument de $\frac{c - a}{b - a}$
+
+::: propriete
+Soit $A$, $B$, $C$ des points d’affixes $a$, $b$, $c$, avec $A \neq B$ et $A \neq C$. Alors
+::: formule
+$$\left|\frac{c - a}{b - a}\right| = \frac{AC}{AB}$$
+$$\arg\left(\frac{c - a}{b - a}\right) = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)\ [2\pi]$$
+:::
+:::
+
+::: demonstration
+$\left|\frac{c - a}{b - a}\right| = \frac{|c - a|}{|b - a|} = \frac{AC}{AB}$. Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ont pour affixes $b - a$ et $c - a$, donc $\arg(b - a) = \left(\vec{u}, \overrightarrow{AB}\right)$ et $\arg(c - a) = \left(\vec{u}, \overrightarrow{AC}\right)$ à $2\pi$ près. Par la relation de Chasles :
+$$
+\begin{aligned}
+\arg\left(\frac{c - a}{b - a}\right) &= \left(\vec{u}, \overrightarrow{AC}\right) - \left(\vec{u}, \overrightarrow{AB}\right) \\
+&= \left(\overrightarrow{AB}, \overrightarrow{AC}\right)\ [2\pi]
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: propriete Conséquences
+Pour $A$, $B$, $C$ distincts, avec $q = \frac{c - a}{b - a}$ :
+- $A$, $B$, $C$ sont alignés $\iff q$ est réel ;
+- $(AB) \perp (AC) \iff q$ est imaginaire pur ;
+- $ABC$ est isocèle en $A$ $\iff |q| = 1$ ; $ABC$ est équilatéral direct $\iff q = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$.
+:::
+
+::: methode Étudier une configuration du plan
+1. Calculer les affixes des vecteurs utiles ($b - a$, $c - a$…).
+2. Calculer le quotient et l’écrire sous forme algébrique ou exponentielle.
+3. Interpréter : réel (alignement), imaginaire pur (orthogonalité), module (rapport de longueurs), argument (angle).
+:::
+
+::: exemple
+Avec $A(1 + \mathrm{i})$, $B(3 + 2\mathrm{i})$ et $C(-1 + 5\mathrm{i})$ :
+$$
+\begin{aligned}
+\frac{c - a}{b - a} &= \frac{-2 + 4\mathrm{i}}{2 + \mathrm{i}} \\
+&= \frac{(-2 + 4\mathrm{i})(2 - \mathrm{i})}{5} \\
+&= \frac{10\mathrm{i}}{5} \\
+&= 2\mathrm{i} \\
+&= 2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{2}}
+\end{aligned}
+$$
+Donc $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \frac{\pi}{2}\ [2\pi]$ et $AC = 2AB$ : le triangle $ABC$ est rectangle en $A$.
+:::
+
+### 2. Carrés et triangles équilatéraux
+
+::: propriete
+Soit $A$, $B$, $C$ trois points distincts d’affixes $a$, $b$, $c$.
+- $ABC$ est rectangle isocèle en $A$, de sens direct, si et seulement si $\frac{c - a}{b - a} = \mathrm{i}$.
+- $ABC$ est équilatéral, de sens direct, si et seulement si $\frac{c - a}{b - a} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$.
+- Pour construire un carré $ABCD$ de sens direct : $d = a + \mathrm{i}(b - a)$, puis $c = b + d - a$.
+:::
+
+::: exemple
+Avec $a = 1 + \mathrm{i}$ et $b = 4 + 2\mathrm{i}$ : $d = 1 + \mathrm{i} + \mathrm{i}(3 + \mathrm{i}) = 4\mathrm{i}$ et $c = b + d - a = 3 + 5\mathrm{i}$. Le centre du carré a pour affixe $\frac{a + c}{2} = 2 + 3\mathrm{i}$.
+:::
+
+::: demonstration Triangle équilatéral
+Si $\frac{c - a}{b - a} = \mathrm{e}^{\mathrm{i}\frac{\pi}{3}}$, alors $\frac{AC}{AB} = 1$ et $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \frac{\pi}{3}$ : le triangle $ABC$ est isocèle en $A$ avec un angle de $60°$ au sommet ; ses deux autres angles mesurent donc $\frac{180° - 60°}{2} = 60°$, et il est équilatéral. Réciproquement, dans un triangle équilatéral direct, $AC = AB$ et l’angle orienté en $A$ vaut $\frac{\pi}{3}$.
+:::
+
+::: exemple Construire un triangle équilatéral et son centre
+Avec $A(0)$ et $B(4)$, le point $C$ tel que $ABC$ soit équilatéral direct a pour affixe
+$$
+\begin{aligned}
+c &= 4\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} \\
+&= 4\left(\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}\right) = 2 + 2\sqrt{3}\,\mathrm{i}
+\end{aligned}
+$$
+Le centre de gravité $G$, qui est aussi le centre du cercle circonscrit, a pour affixe $g = \frac{a + b + c}{3} = 2 + \frac{2\sqrt{3}}{3}\mathrm{i}$. La rotation de centre $G$ et d’angle $\frac{2\pi}{3}$ envoie $A$ sur $B$, $B$ sur $C$ et $C$ sur $A$ : on peut le vérifier en calculant $\mathrm{e}^{\mathrm{i}\frac{2\pi}{3}}(a - g) + g = b$.
+:::
+
+## IV. Transformations du plan
+
+### 1. Écritures complexes
+
+::: propriete
+Soit $\omega$ l’affixe d’un point $\Omega$. L’image $M'$ d’un point $M$ d’affixe $z$ a pour affixe $z'$ :
+- par la **translation** de vecteur $\vec{w}$ d’affixe $b$ : $z' = z + b$ ;
+- par l’**homothétie** de centre $\Omega$ et de rapport $k$ (réel non nul) : $z' - \omega = k(z - \omega)$ ;
+- par la **rotation** de centre $\Omega$ et d’angle $\theta$ : $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$.
+:::
+
+::: demonstration
+Pour la rotation : $M'$ est l’image de $M \neq \Omega$ si et seulement si $\Omega M' = \Omega M$ et $\left(\overrightarrow{\Omega M}, \overrightarrow{\Omega M'}\right) = \theta\ [2\pi]$, c’est-à-dire $\left|\frac{z' - \omega}{z - \omega}\right| = 1$ et $\arg\left(\frac{z' - \omega}{z - \omega}\right) = \theta$. Le quotient vaut donc $\mathrm{e}^{\mathrm{i}\theta}$. Pour l’homothétie, $\overrightarrow{\Omega M'} = k\,\overrightarrow{\Omega M}$ se traduit directement.
+:::
+
+[IMAGE_4]
+
+::: propriete Propriétés de conservation
+- Translations et rotations conservent les distances : l’image d’un cercle de rayon $R$ est un cercle de rayon $R$.
+- Une homothétie de rapport $k$ multiplie les distances par $|k|$ : l’image d’un cercle de rayon $R$ est un cercle de rayon $|k|R$.
+- Dans les trois cas, l’image d’un cercle a pour centre l’image du centre.
+:::
+
+### 2. Reconnaître une transformation $z' = az + b$
+
+::: methode Reconnaître une transformation d’écriture $z' = az + b$
+1. Si $a = 1$ : c’est la translation de vecteur d’affixe $b$.
+2. Si $a \neq 1$ : chercher le point invariant en résolvant $\omega = a\omega + b$, soit $\omega = \frac{b}{1 - a}$ ; on a alors $z' - \omega = a(z - \omega)$.
+3. Si $a$ est réel ($a \neq 0$, $a \neq 1$) : homothétie de centre $\Omega$ et de rapport $a$. Si $|a| = 1$ : rotation de centre $\Omega$ et d’angle $\arg(a)$.
+:::
+
+::: exemple
+- $z' = \mathrm{i}z + 2$ : $\omega = \frac{2}{1 - \mathrm{i}} = 1 + \mathrm{i}$ et $|\mathrm{i}| = 1$ : rotation de centre $\Omega(1 + \mathrm{i})$ et d’angle $\frac{\pi}{2}$.
+- $z' = 2z - 1 - \mathrm{i}$ : $\omega = 1 + \mathrm{i}$ : homothétie de centre $\Omega(1 + \mathrm{i})$ et de rapport $2$.
+- $z' = z + 2 - \mathrm{i}$ : translation de vecteur d’affixe $2 - \mathrm{i}$.
+:::
+
+::: attention
+Le centre n’est pas le point d’affixe $b$ : c’est le point **invariant**, solution de $\omega = a\omega + b$. Seule la rotation de centre $O$ s’écrit $z' = \mathrm{e}^{\mathrm{i}\theta}z$.
+:::
+
+## V. Méthodes pour les devoirs
+
+::: methode Étudier une configuration avec les nombres complexes
+1. Placer les points et calculer les affixes des vecteurs utiles.
+2. Choisir le bon outil : $|b - a|$ pour une distance, $\frac{a + b}{2}$ pour un milieu, $\frac{c - a}{b - a}$ pour un angle ou un rapport de longueurs.
+3. Conclure en français : « rectangle isocèle en $A$ », « alignés », « carré »… en citant le résultat du calcul utilisé.
+:::
+
+::: methode Démontrer que des points sont sur un même cercle
+Trouver un point $\Omega$ tel que les distances $|z - \omega|$ soient toutes égales ; si $\Omega = O$, il suffit de comparer les modules des affixes.
+:::
+
+::: exemple Vrai ou faux
+1. « Si $\frac{c - a}{b - a}$ est réel, alors $A$, $B$, $C$ sont alignés. » **Vrai** : son argument vaut $0$ ou $\pi$.
+2. « L’écriture complexe de la rotation de centre $\Omega(\omega)$ et d’angle $\theta$ est $z' = \mathrm{e}^{\mathrm{i}\theta}z + \omega$. » **Faux** : c’est $z' = \mathrm{e}^{\mathrm{i}\theta}(z - \omega) + \omega$.
+3. « L’image d’un cercle de rayon $1$ par l’homothétie de rapport $-3$ est un cercle de rayon $3$. » **Vrai** : le rayon est multiplié par $|-3| = 3$.
+4. « $|z - 1 - \mathrm{i}| = 2$ est le cercle de centre $(-1\,;-1)$. » **Faux** : $|z - (1 + \mathrm{i})| = 2$, le centre est le point $(1\,;1)$.
+:::
+
+## VI. Erreurs fréquentes
+
+::: attention
+1. Calculer une distance avec $|a + b|$ ou $|b| - |a|$ : c’est $|b - a|$.
+2. Lire le centre d’un cercle avec le mauvais signe : on écrit d’abord $|z - \omega|$.
+3. Oublier les points exclus d’un ensemble (là où un quotient n’est pas défini, ou l’origine d’une demi-droite).
+4. Inverser le quotient : $\arg\frac{c - a}{b - a} = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)$, le vecteur du dénominateur est le premier.
+5. Écrire une rotation de centre $\Omega \neq O$ sous la forme $z' = \mathrm{e}^{\mathrm{i}\theta}z$.
+6. Garder le rayon d’un cercle après une homothétie : il est multiplié par $|k|$.
+:::
+
+::: retenir
+$AB = |b - a|$ ; milieu $\frac{a + b}{2}$ ; parallélogramme $ABCD$ : $a + c = b + d$ ; cercle $|z - \omega| = r$ ; médiatrice $|z - a| = |z - b|$ ; $\left|\frac{c - a}{b - a}\right| = \frac{AC}{AB}$ et $\arg\frac{c - a}{b - a} = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ ; translation $z' = z + b$, homothétie $z' - \omega = k(z - \omega)$, rotation $z' - \omega = \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

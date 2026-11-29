@@ -1,4 +1,4 @@
-Titre: Matrices
+Titre: Graphes et matrices
 
 <!-- optitab:1 -->
 ::: objectifs
@@ -18,6 +18,8 @@ Soient $m$ et $n$ deux entiers naturels non nuls. Une **matrice de taille $m \ti
 ::: exemple
 $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$ est de taille $2 \times 3$ et $a_{23} = 6$ (ligne $2$, colonne $3$). $X = \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$ est une matrice colonne de taille $3 \times 1$ et $L = \begin{pmatrix} 1 & 2 & 3 & 4 \end{pmatrix}$ une matrice ligne de taille $1 \times 4$.
 :::
+
+[IMAGE_13]
 
 ::: definition Matrices carrées particulières
 - La **matrice nulle** $0_n$ : tous ses coefficients sont nuls.
@@ -238,6 +240,8 @@ $$U_n = A^nU_0$$
 Par récurrence : $U_0 = I\,U_0 = A^0U_0$ ; si $U_n = A^nU_0$, alors $U_{n+1} = AU_n = A\,A^nU_0 = A^{n+1}U_0$.
 :::
 
+[IMAGE_14]
+
 ::: exemple Écrire une suite récurrente sous forme matricielle
 La suite définie par $u_0 = 0$, $u_1 = 1$ et $u_{n+2} = u_{n+1} + 2u_n$ s’étudie avec $U_n = \begin{pmatrix} u_{n+1} \\ u_n \end{pmatrix}$ :
 
@@ -450,16 +454,9 @@ Pour tout entier $n \geq 0$ :
 :::
 
 ::: demonstration
-Les événements $(X_n = k)$, pour les différents états $k$, forment une partition. D’après la formule des probabilités totales :
+Les événements $(X_n = k)$, pour les différents états $k$, forment une partition. D’après la formule des probabilités totales, $P(X_{n+1} = j)$ est la somme, sur tous les états $k$, des produits $P(X_n = k) \times P_{(X_n = k)}(X_{n+1} = j)$. Comme $P_{(X_n = k)}(X_{n+1} = j) = p_{kj}$ :
 
-$$
-\begin{aligned}
-P(X_{n+1} = j) &= \sum_{k} P(X_n \\
-&=  k)\,P_{(X_n = k)}(X_{n+1} \\
-&= j) \\
-&= \sum_{k} P(X_n = k)\,p_{kj}
-\end{aligned}
-$$
+$$P(X_{n+1} = j) = \sum_{k} P(X_n = k)\,p_{kj}$$
 
 C’est le coefficient $j$ de la matrice ligne $\pi_nP$ : donc $\pi_{n+1} = \pi_nP$, et par récurrence $\pi_n = \pi_0P^n$.
 

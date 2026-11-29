@@ -1,0 +1,605 @@
+=== Problème - Les notes de musique avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un élève programme une carte à microcontrôleur pour jouer quatre notes sur un petit haut-parleur. Il commence par calculer la période de chaque note.
+
+[IMAGE_1]
+
+```python
+notes = {"do": 262, "mi": 330,
+         "sol": 392, "la": 440}
+for nom in notes:
+    T = 1 / notes[nom]
+    print(nom, round(T * 1000, 2))
+```
+
+1. Que contient le dictionnaire `notes` ? Que calcule la ligne `T = 1 / notes[nom]`, et dans quelle unité ?
+2. Pourquoi multiplie-t-on `T` par $1\,000$ ? Qu’affiche le programme ?
+3. Quelle note est la plus aiguë ? Comment le voit-on sur les périodes ?
+4. Ajouter une ligne dans la boucle pour afficher aussi la fréquence de la même note une octave plus haut. Qu’affiche-t-elle pour le la ?
+5. Pour produire le la, la carte allume le haut-parleur pendant une demi-période, puis l’éteint pendant une demi-période, et recommence. Calculer la durée d’une demi-période en microsecondes.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le dictionnaire et le calcul
+
+::: methode
+Un dictionnaire associe une clé (le nom de la note) à une valeur (sa fréquence en Hz).
+:::
+
+::: etape Le contenu
+`notes` associe à chaque nom de note sa fréquence en hertz : do $262$ Hz, mi $330$ Hz, sol $392$ Hz, la $440$ Hz.
+:::
+
+::: etape Le calcul
+`T = 1 / notes[nom]` applique $T = \dfrac{1}{f}$ : avec $f$ en hertz, $T$ est en secondes.
+:::
+
+::: resultat
+Le dictionnaire donne les fréquences ; la ligne calcule la période de chaque note, en secondes.
+:::
+
+::: attention Erreur fréquente
+Croire que `T` est en millisecondes : l’inverse d’une fréquence en Hz est une durée en secondes.
+:::
+
+## Question 2 : L’affichage
+
+::: methode
+On calcule chaque période, on la convertit en ms et on l’arrondit à $0{,}01$.
+:::
+
+::: etape Pourquoi $\times 1\,000$
+Les périodes valent quelques millièmes de seconde : en ms, elles sont plus lisibles ($1$ s $= 1\,000$ ms).
+:::
+
+::: etape Les valeurs
+do : $\dfrac{1}{262} = 3{,}82 \times 10^{-3}$ s ; mi : $3{,}03$ ms ; sol : $2{,}55$ ms ; la : $2{,}27$ ms.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le programme affiche `do 3.82`, `mi 3.03`, `sol 2.55`, `la 2.27`.
+:::
+
+::: attention Erreur fréquente
+Diviser par $1\,000$ pour passer en ms : une durée en ms est mille fois plus grande que la même durée en s.
+:::
+
+## Question 3 : La note la plus aiguë
+
+::: methode
+Le son le plus aigu a la plus grande fréquence, donc la plus petite période.
+:::
+
+::: etape Comparaison des fréquences
+$440$ Hz est la plus grande fréquence : c’est le la.
+:::
+
+::: etape Sur les périodes
+La période du la ($2{,}27$ ms) est la plus courte : sur un même écran, son signal compte plus d’oscillations que celui du do.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le la est la note la plus aiguë : plus grande fréquence, plus petite période.
+:::
+
+::: attention Erreur fréquente
+Associer la plus grande période au son le plus aigu : c’est l’inverse.
+:::
+
+## Question 4 : Une octave plus haut
+
+::: methode
+Une octave plus haut, la fréquence est multipliée par $2$.
+:::
+
+::: etape La ligne ajoutée
+Dans la boucle, en dessous du `print` : `print(nom, 2 * notes[nom])`.
+:::
+
+::: etape Pour le la
+$2 \times 440 = 880$ : la ligne affiche `la 880`.
+:::
+
+::: resultat
+On ajoute `print(nom, 2 * notes[nom])` ; elle affiche `la 880` pour le la.
+:::
+
+::: attention Erreur fréquente
+Ajouter $12$ ou $100$ Hz pour monter d’une octave : une octave correspond toujours à une fréquence doublée.
+:::
+
+## Question 5 : La demi-période
+
+::: methode
+Demi-période $= \dfrac{T}{2}$ ; $1$ s $= 10^{6}$ µs.
+:::
+
+::: etape En secondes
+$\dfrac{T}{2} = \dfrac{1}{2 \times 440} \approx 1{,}136 \times 10^{-3}$ s.
+:::
+
+::: etape En microsecondes
+$1{,}136 \times 10^{-3} \times 10^{6} \approx 1\,136$ µs.
+:::
+
+::: resultat
+Le haut-parleur est allumé environ $1\,136$ µs, puis éteint $1\,136$ µs, et ainsi de suite.
+:::
+
+::: attention Erreur fréquente
+Utiliser la période entière : allumé puis éteint, cela fait une période, chaque étape n’en dure que la moitié.
+:::
+
+::: retenir
+- $T = \dfrac{1}{f}$ : $f$ en Hz donne $T$ en s ; $\times 1\,000$ pour l’avoir en ms.
+- Plus aigu : fréquence plus grande, période plus courte.
+- Une octave plus haut : fréquence multipliée par $2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les fréquences des notes ; la période en secondes.
+2. Passage en ms ; `do 3.82`, `mi 3.03`, `sol 2.55`, `la 2.27`.
+3. Le la (plus grande fréquence, plus petite période).
+4. `print(nom, 2 * notes[nom])` ; `la 880`.
+5. Environ $1\,136$ µs.
+
+===
+=== Problème - L’écholocation de la chauve-souris
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une chauve-souris chasse dans l’obscurité : elle émet de brefs cris d’ultrasons de fréquence $50$ kHz et écoute leur écho pour repérer ses proies. Un écho lui revient $12$ ms après son cri. Elle pousse un cri toutes les $50$ ms.
+
+[IMAGE_1]
+
+Donnée : vitesse du son dans l’air : $340$ m/s.
+
+1. Calculer la période des ultrasons émis. Un être humain peut-il entendre ces cris ?
+2. Quel trajet le son effectue-t-il pendant les $12$ ms ?
+3. Calculer la distance entre la chauve-souris et l’insecte.
+4. L’écho doit revenir avant le cri suivant. Jusqu’à quelle distance la chauve-souris peut-elle repérer un insecte ?
+5. La chauve-souris fonce vers l’insecte : il n’est plus qu’à $1{,}02$ m. Au bout de combien de temps l’écho revient-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Des ultrasons
+
+::: methode
+$T = \dfrac{1}{f}$ avec $f$ en Hz, puis comparaison à $20$ kHz.
+:::
+
+::: etape La période
+$$T = \dfrac{1}{50 \times 10^{3}} = 2{,}0 \times 10^{-5} \text{ s}$$
+:::
+
+::: etape Audibilité
+$50$ kHz $> 20$ kHz : ce sont des ultrasons.
+:::
+
+::: resultat
+$T = 2{,}0 \times 10^{-5}$ s ($20$ µs) ; les cris sont inaudibles pour l’être humain.
+:::
+
+::: attention Erreur fréquente
+Penser que les chauves-souris sont silencieuses : elles crient très fort, mais à des fréquences que nous n’entendons pas.
+:::
+
+## Question 2 : Le trajet
+
+::: methode
+Un écho : le son va jusqu’à l’obstacle, s’y réfléchit et revient.
+:::
+
+::: etape L’aller
+Le cri part de la chauve-souris et atteint l’insecte.
+:::
+
+::: etape Le retour
+Il se réfléchit sur l’insecte et revient vers les oreilles de la chauve-souris.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pendant les $12$ ms, le son fait l’aller et le retour entre la chauve-souris et l’insecte.
+:::
+
+::: attention Erreur fréquente
+Considérer seulement l’aller : l’information n’arrive à la chauve-souris qu’au retour de l’écho.
+:::
+
+## Question 3 : La distance de l’insecte
+
+::: methode
+$d = \dfrac{v \times \Delta t}{2}$ avec $\Delta t$ en s.
+:::
+
+::: etape Conversion
+$\Delta t = 12$ ms $= 12 \times 10^{-3}$ s $= 0{,}012$ s.
+:::
+
+::: etape Calcul
+$$d = \dfrac{340 \times 0{,}012}{2} = 2{,}04 \text{ m}$$
+:::
+
+::: resultat
+L’insecte se trouve à environ $2{,}0$ m de la chauve-souris.
+:::
+
+::: attention Erreur fréquente
+Garder $12$ ms comme $12$ s : on trouverait $2\,040$ m, une distance absurde pour une chasse.
+:::
+
+## Question 4 : La portée
+
+::: methode
+L’écho doit revenir en moins de $50$ ms : on calcule la distance pour un aller et retour de $50$ ms.
+:::
+
+::: etape Calcul
+$$d_{\max} = \dfrac{340 \times 0{,}050}{2} = 8{,}5 \text{ m}$$
+:::
+
+::: etape Interprétation
+Pour l’insecte à $2{,}04$ m, l’écho revient à $12$ ms, bien avant le cri suivant à $50$ ms.
+:::
+
+[IMAGE_3]
+
+::: resultat
+La chauve-souris peut repérer un insecte jusqu’à environ $8{,}5$ m.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par $2$ : on trouverait $17$ m, mais l’écho de cet insecte reviendrait au bout de $100$ ms, après le cri suivant.
+:::
+
+## Question 5 : L’insecte se rapproche
+
+::: methode
+$\Delta t = \dfrac{2\,d}{v}$.
+:::
+
+::: etape Calcul
+$$\Delta t = \dfrac{2 \times 1{,}02}{340} = 6{,}0 \times 10^{-3} \text{ s}$$
+:::
+
+::: etape Comparaison
+$6{,}0$ ms au lieu de $12$ ms : distance divisée par $2$, retard divisé par $2$.
+:::
+
+::: resultat
+L’écho revient au bout de $6{,}0$ ms : la chauve-souris sait que sa proie se rapproche.
+:::
+
+::: attention Erreur fréquente
+Penser que le retard dépend de la vitesse de vol de la chauve-souris : il ne dépend que de la distance et de la vitesse du son.
+:::
+
+::: retenir
+- Écholocation : $d = \dfrac{v \times \Delta t}{2}$.
+- Toujours convertir les ms en s.
+- La portée est limitée par l’intervalle entre deux cris.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $T = 2{,}0 \times 10^{-5}$ s ; inaudibles.
+2. Aller et retour.
+3. $d \approx 2{,}04$ m.
+4. Environ $8{,}5$ m.
+5. $6{,}0$ ms.
+
+===
+=== Type examen - Le diapason et sa caisse de résonance
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** On frappe un diapason, d’abord tenu à la main, puis fixé sur sa caisse de résonance en bois. Un microphone placé à la même distance enregistre les deux sons, avec les mêmes réglages : $1$ division $= 1$ ms horizontalement et $0{,}2$ V verticalement.
+
+[IMAGE_1]
+
+Lectures : deux périodes occupent $7{,}8$ divisions dans les deux cas ; l’amplitude vaut $1{,}0$ division sans la caisse et $2{,}5$ divisions avec la caisse. Données : vitesse du son dans l’air : $340$ m/s ; dans le bois : $4\,000$ m/s.
+
+1. Expliquer comment le diapason produit un son.
+2. Déterminer la période et la fréquence du son. Ce son est-il audible ? Est-il plus grave ou plus aigu que le la à $440$ Hz ?
+3. Calculer les deux amplitudes, en volts. Quel est le rôle de la caisse de résonance ?
+4. Le niveau d’intensité sonore est-il le même dans les deux cas ? La hauteur du son change-t-elle ?
+5. La caisse est posée au bout d’une table en bois de $2{,}0$ m. Un élève colle son oreille à l’autre bout. Calculer la durée de propagation du son dans le bois et dans l’air. Que perçoit l’élève ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’émission
+
+::: methode
+Un son est émis par un objet qui vibre et qui met l’air en vibration.
+:::
+
+::: etape La vibration
+Frappées, les deux branches du diapason vibrent : elles s’écartent et se rapprochent très rapidement.
+:::
+
+::: etape La transmission
+Leur va-et-vient comprime et dilate l’air voisin ; ces compressions et dilatations se propagent de proche en proche jusqu’au microphone.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le diapason vibre et transmet sa vibration à l’air : c’est le son.
+:::
+
+::: attention Erreur fréquente
+Dire que le diapason « envoie de l’air » vers le micro : l’air oscille sur place, seule la perturbation se propage.
+:::
+
+## Question 2 : Période et fréquence
+
+::: methode
+$T = \dfrac{\text{durée de } 2 \text{ périodes}}{2}$, puis $f = \dfrac{1}{T}$ avec $T$ en s.
+:::
+
+::: etape La période
+$2T = 7{,}8 \times 1 = 7{,}8$ ms, donc $T = 3{,}9$ ms $= 3{,}9 \times 10^{-3}$ s.
+:::
+
+[IMAGE_3]
+
+::: etape La fréquence
+$$f = \dfrac{1}{3{,}9 \times 10^{-3}} \approx 256 \text{ Hz}$$
+Comprise entre $20$ Hz et $20$ kHz : audible ; inférieure à $440$ Hz : plus grave que le la.
+:::
+
+::: resultat
+$T = 3{,}9$ ms, $f \approx 256$ Hz : son audible, plus grave que le la à $440$ Hz.
+:::
+
+::: attention Erreur fréquente
+Comparer les périodes à l’envers : une période plus longue ($3{,}9$ ms contre $2{,}27$ ms) correspond à un son plus grave.
+:::
+
+## Question 3 : Les amplitudes
+
+::: methode
+Amplitude en V = nombre de divisions × sensibilité verticale.
+:::
+
+::: etape Sans caisse
+$1{,}0 \times 0{,}2 = 0{,}20$ V.
+:::
+
+::: etape Avec caisse
+$2{,}5 \times 0{,}2 = 0{,}50$ V : $2{,}5$ fois plus.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$0{,}20$ V sans caisse, $0{,}50$ V avec : la caisse de résonance amplifie le son.
+:::
+
+::: attention Erreur fréquente
+Croire que la caisse change la fréquence : elle vibre au même rythme que le diapason.
+:::
+
+## Question 4 : Niveau et hauteur
+
+::: methode
+Amplitude plus grande : intensité et niveau plus grands ; même période : même hauteur.
+:::
+
+::: etape Le niveau
+Avec la caisse, l’amplitude est plus grande : l’intensité sonore et donc le niveau d’intensité sonore sont plus grands, le son est plus fort.
+:::
+
+::: etape La hauteur
+La période est la même ($3{,}9$ ms) : la fréquence, donc la hauteur, ne change pas.
+:::
+
+::: resultat
+Le niveau est plus élevé avec la caisse ; la hauteur est la même.
+:::
+
+::: attention Erreur fréquente
+Confondre « plus fort » et « plus aigu » : la force dépend de l’amplitude, la hauteur de la fréquence.
+:::
+
+## Question 5 : Par la table ou par l’air
+
+::: methode
+$\Delta t = \dfrac{d}{v}$ dans chaque milieu.
+:::
+
+::: etape Dans le bois
+$\Delta t = \dfrac{2{,}0}{4\,000} = 5{,}0 \times 10^{-4}$ s $= 0{,}50$ ms.
+:::
+
+::: etape Dans l’air
+$\Delta t = \dfrac{2{,}0}{340} \approx 5{,}9 \times 10^{-3}$ s $= 5{,}9$ ms.
+:::
+
+::: resultat
+Le son arrive d’abord par la table ($0{,}50$ ms), puis par l’air ($5{,}9$ ms) ; l’oreille ne distingue pas un écart aussi court : l’élève entend un seul son, plus fort grâce au bois.
+:::
+
+::: attention Erreur fréquente
+Penser que le son est plus lent dans les solides parce qu’ils sont « plus denses » : il y est au contraire beaucoup plus rapide.
+:::
+
+::: retenir
+- La caisse de résonance augmente l’amplitude (son plus fort) sans changer la fréquence (même hauteur).
+- $f = \dfrac{1}{T}$ : période longue, son grave.
+- Le son est plus rapide dans les solides que dans l’air.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les branches vibrent et mettent l’air en vibration.
+2. $T = 3{,}9$ ms ; $f \approx 256$ Hz ; audible, plus grave que le la.
+3. $0{,}20$ V et $0{,}50$ V : la caisse amplifie le son.
+4. Niveau plus élevé avec la caisse ; même hauteur.
+5. Bois : $0{,}50$ ms ; air : $5{,}9$ ms ; un seul son perçu.
+
+===
+=== Type examen - Un concert en plein air
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Lors d’un concert en plein air, un spectateur se tient à $170$ m de la scène, juste à côté d’un écran géant qui retransmet l’image du batteur. Le signal vidéo arrive à l’écran par câble, pratiquement instantanément. Un sonomètre mesure $103$ dB près de la scène et $97$ dB à l’endroit du spectateur.
+
+[IMAGE_1]
+
+Données : vitesse du son dans l’air : $340$ m/s ; seuil de danger : $85$ dB, avec $8$ h d’exposition au plus par jour, durée divisée par $2$ chaque fois que le niveau augmente de $3$ dB.
+
+1. Calculer la durée mise par le son pour aller de la scène au spectateur. Que remarque le spectateur en regardant l’écran ?
+2. De combien les techniciens doivent-ils retarder l’image de l’écran pour qu’elle soit synchronisée avec le son pour ce spectateur ?
+3. Calculer la durée maximale d’exposition à $97$ dB, puis près de la scène.
+4. Le spectateur porte des bouchons qui retirent $20$ dB. Quel niveau perçoit-il ? Peut-il écouter les $2$ h de concert sans risque ?
+5. Pourquoi le niveau sonore est-il plus faible loin de la scène ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le décalage
+
+::: methode
+$\Delta t = \dfrac{d}{v}$ ; l’image, elle, arrive instantanément.
+:::
+
+::: etape Calcul
+$$\Delta t = \dfrac{170}{340} = 0{,}50 \text{ s}$$
+:::
+
+::: etape Conséquence
+Le spectateur voit le batteur frapper sur l’écran une demi-seconde avant d’entendre le coup.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le son met $0{,}50$ s : l’image de l’écran est en avance d’une demi-seconde sur le son.
+:::
+
+::: attention Erreur fréquente
+Penser que le son et l’image arrivent ensemble parce qu’ils sont émis ensemble : le son est beaucoup plus lent que le signal vidéo.
+:::
+
+## Question 2 : Synchroniser l’écran
+
+::: methode
+On retarde l’image de la durée de propagation du son jusqu’au spectateur.
+:::
+
+::: etape Le retard à appliquer
+L’image doit apparaître $0{,}50$ s après l’instant réel, en même temps que le son arrive.
+:::
+
+::: etape Limite
+Ce réglage ne vaut que pour les spectateurs à $170$ m : plus près de la scène, le son arrive plus tôt et l’image paraîtrait en retard.
+:::
+
+::: resultat
+Il faut retarder l’image de $0{,}50$ s pour les spectateurs situés à $170$ m.
+:::
+
+::: attention Erreur fréquente
+Retarder le son au lieu de l’image : on ne peut pas ralentir le son dans l’air, on ne peut agir que sur l’image.
+:::
+
+## Question 3 : Les durées d’exposition
+
+::: methode
+On compte le nombre de fois où le niveau gagne $3$ dB depuis $85$ dB, et on divise $8$ h par $2$ autant de fois.
+:::
+
+::: etape À $97$ dB
+$97 - 85 = 12$ dB, soit $4$ fois $3$ dB : $\dfrac{8}{2^{4}} = \dfrac{8}{16} = 0{,}5$ h $= 30$ min.
+:::
+
+::: etape Près de la scène
+$103 - 85 = 18$ dB, soit $6$ fois $3$ dB : $\dfrac{480}{64} = 7{,}5$ min.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$30$ min au plus à $97$ dB, et seulement $7{,}5$ min près de la scène : un concert de $2$ h est dangereux sans protection.
+:::
+
+::: attention Erreur fréquente
+Diviser $8$ h par $4$ (nombre d’étapes) au lieu de diviser $4$ fois par $2$ : on trouverait $2$ h au lieu de $30$ min.
+:::
+
+## Question 4 : Avec des bouchons
+
+::: methode
+Niveau perçu = niveau ambiant − atténuation.
+:::
+
+::: etape Niveau perçu
+$97 - 20 = 77$ dB.
+:::
+
+::: etape Comparaison
+$77$ dB $< 85$ dB : en dessous du seuil de danger.
+:::
+
+::: resultat
+Le spectateur perçoit $77$ dB : il peut écouter tout le concert sans risque pour son audition.
+:::
+
+::: attention Erreur fréquente
+Penser que les bouchons empêchent d’entendre la musique : ils réduisent le niveau, mais le son reste audible.
+:::
+
+## Question 5 : Loin de la scène
+
+::: methode
+On pense à la façon dont la puissance sonore se répartit dans l’espace.
+:::
+
+::: etape L’étalement
+En s’éloignant des enceintes, la puissance sonore se répartit sur une surface de plus en plus grande.
+:::
+
+::: etape Conséquence
+L’intensité sonore (puissance par mètre carré) diminue, donc le niveau d’intensité sonore aussi ; l’air absorbe aussi un peu d’énergie.
+:::
+
+::: resultat
+Le niveau diminue avec la distance car l’énergie du son se répartit sur une surface de plus en plus grande.
+:::
+
+::: attention Erreur fréquente
+Croire que le son « ralentit » en s’éloignant : sa vitesse reste $340$ m/s, c’est son intensité qui diminue.
+:::
+
+::: retenir
+- Son et image : $\Delta t = \dfrac{d}{v}$ pour le son, quasi instantané pour l’image.
+- $+3$ dB : durée d’exposition divisée par $2$.
+- S’éloigner et porter des protections réduisent le niveau perçu.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $0{,}50$ s : l’image précède le son.
+2. Retarder l’image de $0{,}50$ s.
+3. $30$ min à $97$ dB ; $7{,}5$ min près de la scène.
+4. $77$ dB : sans risque.
+5. L’énergie du son se répartit sur une surface de plus en plus grande.
+
+===

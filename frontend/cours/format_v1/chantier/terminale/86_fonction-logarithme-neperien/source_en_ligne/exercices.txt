@@ -1,4 +1,4 @@
-=== Découverte - Fonction Logarithme - Calculs avec Puissances et Racines
+=== Découverte - Calculs avec puissances et racines
 Id: 1244
 Difficulté: easy
 
@@ -72,6 +72,10 @@ $$\ln\left(\frac{1}{e^2}\right) = -\ln\left(e^2\right) = -2$$
 $$\ln\left(\frac{1}{e^2}\right) = -2$$
 :::
 
+::: attention Erreur fréquente
+Prendre l’inverse du logarithme, ce qui donnerait $\frac{1}{2}$ : le logarithme d’un inverse est l’**opposé** du logarithme, d’où $-2$.
+:::
+
 ## Question 4 : Calculer $\ln\sqrt[3]{e}$
 
 ::: methode
@@ -114,7 +118,7 @@ Solution:
 
 ===
 
-=== Découverte - Fonction Logarithme - Propriétés Algébriques et Calculs
+=== Découverte - Propriétés algébriques et calculs
 Id: 1243
 Difficulté: easy
 
@@ -243,9 +247,10 @@ Solution:
 
 ===
 
-=== Entraînement - Fonction Logarithme - Dérivées et Calculs
+=== Entraînement - Ensembles de définition et dérivées
 Id: 1245
 Difficulté: medium
+Image: v1_n86_ex1245_1_ex1245_domaine.png
 
 Énoncé: <!-- optitab:1 -->
 Pour chacune des fonctions suivantes, préciser l’ensemble de définition puis calculer la dérivée.
@@ -291,7 +296,11 @@ Ensemble de définition par le signe de $x^2 - 4$, puis $\big(\ln u\big)' = \dfr
 $x^2 - 4 = (x - 2)(x + 2)$ est strictement positif à l’extérieur des racines $-2$ et $2$ :
 
 $$D_g = ]-\infty\,;-2[ \cup ]2\,;+\infty[$$
+
+La courbe de $g$ est formée de deux branches, une de chaque côté de l’intervalle $[-2\,;2]$ où $g$ n’est pas définie (voir la figure ci-dessous).
 :::
+
+[IMAGE_1]
 
 ::: etape Identifier $u$ et calculer $u'$
 $g = \ln u$ avec $u(x) = x^2 - 4$, donc $u'(x) = 2x$.
@@ -303,6 +312,10 @@ $$g'(x) = \frac{2x}{x^2 - 4}$$
 
 ::: resultat
 Pour tout $x \in D_g$ : $g'(x) = \dfrac{2x}{x^2 - 4}$.
+:::
+
+::: attention Erreur fréquente
+Ne garder que $]2\,;+\infty[$ : $x^2 - 4$ est aussi strictement positif pour $x \lt -2$, l’ensemble de définition a deux morceaux.
 :::
 
 ## Question 3 : Dériver $h(x) = x^2\ln x$
@@ -397,7 +410,7 @@ Solution:
 
 ===
 
-=== Entraînement - Fonction Logarithme - Équations Logarithmiques
+=== Entraînement - Équations avec logarithme
 Id: 1247
 Difficulté: medium
 Image: v1_n86_ex1247_1_eq_q1.png,v1_n86_ex1247_2_eq_q2.png,v1_n86_ex1247_3_eq_q3.png,v1_n86_ex1247_4_eq_q4.png,v1_n86_ex1247_5_eq_q5.png
@@ -482,7 +495,8 @@ Les deux existent si et seulement si $x \gt 2$ : on résout sur $I = ]2\,;+\inft
 ::: etape Transformer l’équation sur $I$
 $$
 \begin{aligned}
-\ln\left(x^2 - 4\right) - \ln(x - 2) &= \ln\left(\frac{x^2 - 4}{x - 2}\right) \\
+&\ln\left(x^2 - 4\right) - \ln(x - 2) \\
+&= \ln\left(\frac{x^2 - 4}{x - 2}\right) \\
 &= \ln\left(\frac{(x - 2)(x + 2)}{x - 2}\right) \\
 &= \ln(x + 2)
 \end{aligned}
@@ -564,13 +578,13 @@ $\ln x$ existe pour $x \gt 0$ et $x^2 + 3 \gt 0$ toujours : $I = ]0\,;+\infty[$.
 ::: etape Transformer et résoudre
 $$
 \begin{aligned}
-2\ln x = \ln\left(x^2 + 3\right) &\iff \ln\left(x^2\right) = \ln\left(x^2 + 3\right) \\
-&\iff x^2 = x^2 + 3 \\
-&\iff 0 = 3
+& 2\ln x = \ln\left(x^2 + 3\right) \\
+\iff\; & \ln\left(x^2\right) = \ln\left(x^2 + 3\right) \\
+\iff\; & x^2 = x^2 + 3
 \end{aligned}
 $$
 
-La dernière égalité est fausse : l’équation n’a aucune solution.
+Or $x^2 + 3 \gt x^2$ pour tout réel $x$ : l’égalité $x^2 = x^2 + 3$ n’est jamais vraie, et l’équation n’a aucune solution.
 :::
 
 ::: resultat
@@ -593,7 +607,7 @@ Solution:
 
 ===
 
-=== Entraînement - Fonction Logarithme - Inéquations Logarithmiques
+=== Entraînement - Inéquations avec logarithme
 Id: 1248
 Difficulté: medium
 Image: v1_n86_ex1248_1_ineq_q1.png,v1_n86_ex1248_2_ineq_q2.png,v1_n86_ex1248_3_ineq_q3.png,v1_n86_ex1248_4_ineq_q4.png,v1_n86_ex1248_5_ineq_q5.png
@@ -752,9 +766,10 @@ Il faut $x \gt 0$ et $x - 2 \gt 0$, soit $x \gt 2$ : $I = ]2\,;+\infty[$.
 ::: etape Regrouper et appliquer la croissance de $\ln$ sur $I$
 $$
 \begin{aligned}
-\ln x + \ln(x - 2) \le \ln 8 &\iff \ln\big(x(x - 2)\big) \le \ln 8 \\
-&\iff x^2 - 2x \le 8 \\
-&\iff x^2 - 2x - 8 \le 0
+& \ln x + \ln(x - 2) \le \ln 8 \\
+\iff\; & \ln\big(x(x - 2)\big) \le \ln 8 \\
+\iff\; & x^2 - 2x \le 8 \\
+\iff\; & x^2 - 2x - 8 \le 0
 \end{aligned}
 $$
 :::
@@ -794,9 +809,10 @@ Solution:
 
 ===
 
-=== Entraînement - Fonction Logarithme - Limites et Continuité
+=== Entraînement - Limites et croissances comparées
 Id: 1249
 Difficulté: medium
+Image: v1_n86_ex1249_1_ex1249_xlnx.png,v1_n86_ex1249_2_ex1249_lnx_x.png,v1_n86_ex1249_3_ex1249_tangente.png
 
 Énoncé: <!-- optitab:1 -->
 Calculer les limites suivantes.
@@ -824,6 +840,8 @@ Quand $x \to 0^+$ : $x \to 0$ et $\ln x \to -\infty$. C’est une forme indéter
 D’après le cours, $\lim\limits_{x \to 0^+} x\ln x = 0$ : au voisinage de $0$, $x$ « l’emporte » sur $\ln x$.
 :::
 
+[IMAGE_1]
+
 ::: resultat
 $$\lim_{x \to 0^+} x\ln x = 0$$
 :::
@@ -841,6 +859,8 @@ Quand $x \to +\infty$, $\ln x \to +\infty$ et $x \to +\infty$ : forme indétermi
 ::: etape Croissance comparée
 En $+\infty$, $x$ croît beaucoup plus vite que $\ln x$ : $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$.
 :::
+
+[IMAGE_2]
 
 ::: resultat
 $$\lim_{x \to +\infty} \frac{\ln x}{x} = 0$$
@@ -868,6 +888,10 @@ qui tend vers $u'(0)$ quand $x \to 0$.
 $u'(x) = \dfrac{1}{1 + x}$, donc $u'(0) = 1$.
 :::
 
+Graphiquement, $1$ est la pente de la tangente en $0$ à la courbe de $x \mapsto \ln(1 + x)$ ; cette tangente est la droite d’équation $y = x$ :
+
+[IMAGE_3]
+
 ::: resultat
 $$\lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1$$
 :::
@@ -894,6 +918,10 @@ D’après la question 2, $\dfrac{\ln x}{x} \to 0$ en $+\infty$, avec $\dfrac{\l
 
 ::: resultat
 $$\lim_{x \to +\infty} \frac{x}{\ln x} = +\infty$$
+:::
+
+::: attention Erreur fréquente
+Conclure que la limite vaut $1$ parce que le numérateur et le dénominateur tendent tous deux vers $+\infty$ : c’est une forme indéterminée, et ici $x$ l’emporte sur $\ln x$.
 :::
 
 ## Question 5 : Calculer $\lim\limits_{x \to 1} \dfrac{\ln x}{x - 1}$
@@ -932,9 +960,10 @@ Solution:
 
 ===
 
-=== Problème - Fonction Logarithme - Applications et Modélisation
+=== Problème - Applications et modélisation
 Id: 1250
 Difficulté: medium
+Image: v1_n86_ex1250_1_ex1250_newton.png,v1_n86_ex1250_2_ex1250_seuil.png
 
 Énoncé: <!-- optitab:1 -->
 Résoudre les problèmes suivants à l’aide du logarithme népérien.
@@ -943,7 +972,7 @@ Résoudre les problèmes suivants à l’aide du logarithme népérien.
 2. Un capital de $1\,000$ € est placé à intérêts composés au taux de $5\,\%$ par an (les intérêts sont versés en fin d’année). Au bout de combien d’années le capital aura-t-il doublé ?
 3. La température d’un objet suit la loi de refroidissement de Newton : $T(t) = T_a + (T_0 - T_a)\,e^{-kt}$ ($t$ en minutes), où $T_a = 20$ °C est la température ambiante. On a $T_0 = 100$ °C et $T(10) = 60$ °C. Déterminer $k$.
 4. Une substance radioactive se désintègre selon $Q(t) = Q_0\,e^{-\lambda t}$ ($t$ en années). Sa demi-vie est de $30$ ans. Calculer $\lambda$, puis la proportion de substance restante après $100$ ans.
-5. Une échelle de niveau sonore est définie par $L = 10\ln\left(\dfrac{I}{I_0}\right)$, où $I$ est l’intensité du son et $I_0$ une intensité de référence. Exprimer $I$ en fonction de $I_0$ lorsque $L = 80$.
+5. Juste après une injection, la concentration d’un médicament dans le sang vaut $50$ mg/L ; elle diminue ensuite de $20\,\%$ chaque heure. Au bout de $n$ heures, elle vaut donc $C_n = 50 \times 0{,}8^n$ (en mg/L). Au bout de combien d’heures la concentration devient-elle inférieure à $5$ mg/L ?
 
 Étapes:
 
@@ -969,9 +998,10 @@ $$
 ::: etape Résoudre $P(t) = 10\,000$
 $$
 \begin{aligned}
-100\,e^{kt} = 10\,000 &\iff e^{kt} = 100 \\
-&\iff kt = \ln 100 \\
-&\iff t = \frac{\ln 100}{k} = \frac{3\ln 100}{\ln 2}
+& 100\,e^{kt} = 10\,000 \\
+\iff\; & e^{kt} = 100 \\
+\iff\; & kt = \ln 100 \\
+\iff\; & t = \frac{\ln 100}{k} = \frac{3\ln 100}{\ln 2}
 \end{aligned}
 $$
 :::
@@ -997,9 +1027,10 @@ Chaque année, le capital est multiplié par $1{,}05$. Après $n$ années : $C_n
 ::: etape Résoudre l’inéquation
 $$
 \begin{aligned}
-1\,000 \times 1{,}05^n \ge 2\,000 &\iff 1{,}05^n \ge 2 \\
-&\iff n\ln 1{,}05 \ge \ln 2 \\
-&\iff n \ge \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2
+& 1\,000 \times 1{,}05^n \ge 2\,000 \\
+\iff\; & 1{,}05^n \ge 2 \\
+\iff\; & n\ln 1{,}05 \ge \ln 2 \\
+\iff\; & n \ge \frac{\ln 2}{\ln 1{,}05} \approx 14{,}2
 \end{aligned}
 $$
 
@@ -1027,8 +1058,9 @@ Remplacer par les données, isoler l’exponentielle, puis prendre le logarithme
 ::: etape Utiliser $T(10) = 60$
 $$
 \begin{aligned}
-20 + (100 - 20)\,e^{-10k} = 60 &\iff 80\,e^{-10k} = 40 \\
-&\iff e^{-10k} = \frac{1}{2}
+& 20 + (100 - 20)\,e^{-10k} = 60 \\
+\iff\; & 80\,e^{-10k} = 40 \\
+\iff\; & e^{-10k} = \frac{1}{2}
 \end{aligned}
 $$
 :::
@@ -1040,6 +1072,10 @@ $$
 \end{aligned}
 $$
 :::
+
+La température passe de $100$ °C à $60$ °C en $10$ minutes, puis se rapproche de la température ambiante :
+
+[IMAGE_1]
 
 ::: resultat
 $k = \dfrac{\ln 2}{10} \approx 0{,}069$ min$^{-1}$
@@ -1080,30 +1116,41 @@ On a utilisé $e^{a\ln 2} = \left(e^{\ln 2}\right)^a = 2^a$.
 $\lambda = \dfrac{\ln 2}{30} \approx 0{,}0231$ an$^{-1}$ ; après $100$ ans, il reste environ $9{,}9\,\%$ de la substance.
 :::
 
-## Question 5 : Niveau sonore
+## Question 5 : Seuil de concentration
 
 ::: methode
-Isoler le logarithme, puis appliquer l’exponentielle.
+Inéquation de seuil : on applique $\ln$, puis on divise par $\ln 0{,}8$ en faisant attention à son signe.
 :::
 
-::: etape Isoler le logarithme
+::: etape Appliquer le logarithme
+$\ln$ est strictement croissante sur $]0\,;+\infty[$ :
+
 $$
 \begin{aligned}
-10\ln\left(\frac{I}{I_0}\right) = 80 &\iff \ln\left(\frac{I}{I_0}\right) = 8
+50 \times 0{,}8^n \lt 5 &\iff 0{,}8^n \lt 0{,}1 \\
+&\iff n\ln 0{,}8 \lt \ln 0{,}1
 \end{aligned}
 $$
 :::
 
-::: etape Appliquer l’exponentielle
-$$\frac{I}{I_0} = e^8 \iff I = e^8\,I_0$$
+::: etape Diviser par $\ln 0{,}8$
+Comme $0 \lt 0{,}8 \lt 1$, on a $\ln 0{,}8 \lt 0$ : en divisant par ce nombre négatif, on change le sens de l’inégalité.
+
+$$n \gt \frac{\ln 0{,}1}{\ln 0{,}8} \approx 10{,}32$$
 :::
+
+::: etape Conclure avec un entier
+Le plus petit entier qui convient est $n = 11$. Vérification : $C_{10} \approx 5{,}37$ mg/L et $C_{11} \approx 4{,}29$ mg/L.
+:::
+
+[IMAGE_2]
 
 ::: resultat
-$I = e^8\,I_0 \approx 2\,981\,I_0$
+La concentration devient inférieure à $5$ mg/L au bout de $11$ heures.
 :::
 
-::: remarque Pour aller plus loin
-L’échelle réelle des décibels utilise le logarithme décimal $\log x = \dfrac{\ln x}{\ln 10}$ : $L = 10\log\left(\dfrac{I}{I_0}\right)$. Avec $L = 80$ dB, on obtiendrait $I = 10^8\,I_0$.
+::: attention
+Diviser par $\ln 0{,}8$, qui est négatif, inverse le sens de l’inégalité : c’est l’erreur la plus fréquente dans les problèmes de seuil.
 :::
 
 Solution:
@@ -1112,11 +1159,11 @@ Solution:
 2. $n \ge \dfrac{\ln 2}{\ln 1{,}05} \approx 14{,}2$ : le capital double au bout de $15$ ans
 3. $k = \dfrac{\ln 2}{10} \approx 0{,}069$ min$^{-1}$
 4. $\lambda = \dfrac{\ln 2}{30} \approx 0{,}0231$ an$^{-1}$ ; il reste $2^{-\frac{10}{3}} \approx 9{,}9\,\%$ après $100$ ans
-5. $I = e^8\,I_0 \approx 2\,981\,I_0$
+5. $n \gt \dfrac{\ln 0{,}1}{\ln 0{,}8} \approx 10{,}3$ : la concentration passe sous $5$ mg/L au bout de $11$ heures
 
 ===
 
-=== Problème - Fonction Logarithme - Étude de Fonctions
+=== Problème - Étude de fonctions
 Id: 1246
 Difficulté: medium
 Image: v1_n86_ex1246_1_etude_f.png,v1_n86_ex1246_2_etude_g.png,v1_n86_ex1246_3_etude_h.png,v1_n86_ex1246_4_etude_k.png,v1_n86_ex1246_5_etude_m.png
@@ -1264,6 +1311,10 @@ h(x) : +/+\infty, -D/-\infty, D-/-\infty, +/+\infty
 $h$ est strictement décroissante sur $]-\infty\,;1[$ et strictement croissante sur $]2\,;+\infty[$ ; les droites d’équations $x = 1$ et $x = 2$ sont asymptotes verticales.
 :::
 
+::: attention Erreur fréquente
+Chercher un extremum en $\frac{3}{2}$, où $2x - 3$ s’annule : $\frac{3}{2}$ n’appartient pas à l’ensemble de définition, $h$ n’y est pas définie.
+:::
+
 ::: remarque
 $h(3 - x) = h(x)$ : la courbe est symétrique par rapport à la droite d’équation $x = \frac{3}{2}$.
 :::
@@ -1346,7 +1397,12 @@ Donc $D_m = ]-\infty\,;-1[ \cup ]1\,;+\infty[$.
 ::: etape Dérivée
 Avec $u(x) = \dfrac{x + 1}{x - 1}$ :
 
-$$u'(x) = \frac{1 \times (x - 1) - (x + 1) \times 1}{(x - 1)^2} = \frac{-2}{(x - 1)^2}$$
+$$
+\begin{aligned}
+u'(x) &= \frac{1 \times (x - 1) - (x + 1) \times 1}{(x - 1)^2} \\
+&= \frac{-2}{(x - 1)^2}
+\end{aligned}
+$$
 
 $$
 \begin{aligned}
@@ -1394,7 +1450,167 @@ Solution:
 
 ===
 
-=== Problème - Fonction Logarithme - Problèmes de Synthèse 1
+=== Problème - Étude de ln x − x + 2
+Id: 1252
+Difficulté: hard
+Image: v1_n86_ex1252_1_synth2_f.png,v1_n86_ex1252_2_synth2_ineq.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction $f$ définie sur $]0\,;+\infty[$ par $f(x) = \ln x - x + 2$.
+
+1. Calculer $f'(x)$ et étudier son signe.
+2. Dresser le tableau de variations de $f$ et déterminer ses extremums.
+3. Calculer les limites de $f$ en $0^+$ et en $+\infty$.
+4. Déterminer le nombre de solutions de l’équation $\ln x = x - 2$.
+5. Résoudre l’inéquation $\ln x \ge x - 2$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $f'(x)$ et étudier son signe
+
+::: methode
+Dériver terme à terme, réduire au même dénominateur, puis étudier le signe du numérateur.
+:::
+
+::: etape Dérivée
+$$
+\begin{aligned}
+f'(x) &= \frac{1}{x} - 1 \\
+&= \frac{1 - x}{x}
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Sur $]0\,;+\infty[$, $x \gt 0$ : $f'(x)$ a le signe de $1 - x$.
+
+::: tableau
+x : 0, 1, +\infty
+1 - x : , +, z, -,
+x : z, +, t, +,
+f'(x) : d, +, z, -,
+:::
+:::
+
+::: resultat
+$f'(x) = \dfrac{1 - x}{x}$ : $f'(x) \gt 0$ sur $]0\,;1[$, $f'(1) = 0$ et $f'(x) \lt 0$ sur $]1\,;+\infty[$.
+:::
+
+## Question 2 : Tableau de variations et extremums
+
+::: methode
+Lire les variations sur le signe de $f'$ et calculer la valeur en $1$.
+:::
+
+::: etape Valeur en $1$
+$$f(1) = \ln 1 - 1 + 2 = 1$$
+:::
+
+::: point Tableau de variations
+::: tableau
+x : 0, 1, +\infty
+f'(x) : d, +, z, -,
+f(x) : D-/-\infty, +/1, -/-\infty
+:::
+:::
+
+::: remarque
+Les limites inscrites dans le tableau sont justifiées à la question 3.
+:::
+
+::: resultat
+$f$ est croissante sur $]0\,;1]$ et décroissante sur $[1\,;+\infty[$ ; elle admet un **maximum** égal à $1$ en $x = 1$, et aucun minimum.
+:::
+
+[IMAGE_1]
+
+## Question 3 : Limites en $0^+$ et en $+\infty$
+
+::: methode
+En $0^+$, pas d’indétermination ; en $+\infty$, factoriser par $x$ pour lever la forme « $\infty - \infty$ ».
+:::
+
+::: etape Limite en $0^+$
+$\ln x \to -\infty$ et $-x + 2 \to 2$, donc
+
+$$\lim_{x \to 0^+} f(x) = -\infty$$
+:::
+
+::: etape Limite en $+\infty$
+$\ln x \to +\infty$ et $-x + 2 \to -\infty$ : forme indéterminée. Pour $x \gt 0$ :
+
+$$f(x) = x\left(\frac{\ln x}{x} - 1 + \frac{2}{x}\right)$$
+
+Or $\dfrac{\ln x}{x} \to 0$ et $\dfrac{2}{x} \to 0$ : la parenthèse tend vers $-1$, donc
+
+$$\lim_{x \to +\infty} f(x) = -\infty$$
+:::
+
+::: resultat
+$\lim\limits_{x \to 0^+} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$.
+:::
+
+## Question 4 : Nombre de solutions de $\ln x = x - 2$
+
+::: methode
+$\ln x = x - 2 \iff f(x) = 0$ ; appliquer le corollaire du théorème des valeurs intermédiaires sur chaque intervalle de monotonie.
+:::
+
+::: etape Sur $]0\,;1]$
+$f$ est continue et strictement croissante, $\lim\limits_{x \to 0^+} f(x) = -\infty$ et $f(1) = 1 \gt 0$ : l’équation $f(x) = 0$ a une unique solution $\alpha$ dans $]0\,;1[$.
+:::
+
+::: etape Sur $[1\,;+\infty[$
+$f$ est continue et strictement décroissante, $f(1) = 1 \gt 0$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$ : une unique solution $\beta$ dans $]1\,;+\infty[$.
+:::
+
+::: etape Encadrements à la calculatrice
+- $f(0{,}15) \approx -0{,}047 \lt 0$ et $f(0{,}16) \approx 0{,}007 \gt 0$, donc $0{,}15 \lt \alpha \lt 0{,}16$.
+- $f(3{,}14) \approx 0{,}004 \gt 0$ et $f(3{,}15) \approx -0{,}003 \lt 0$, donc $3{,}14 \lt \beta \lt 3{,}15$.
+:::
+
+::: resultat
+L’équation $\ln x = x - 2$ admet exactement **deux** solutions : $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
+:::
+
+::: attention Erreur fréquente
+Ne chercher qu’une solution : $f$ change de sens de variation en $1$, il faut appliquer le corollaire du théorème des valeurs intermédiaires sur chacun des deux intervalles.
+:::
+
+## Question 5 : Résoudre $\ln x \ge x - 2$
+
+::: methode
+$\ln x \ge x - 2 \iff f(x) \ge 0$ : lire le signe de $f$ sur son tableau de variations.
+:::
+
+::: etape Signe de $f$
+- Sur $]0\,;\alpha[$ : $f$ croissante et $f(\alpha) = 0$, donc $f(x) \lt 0$.
+- Sur $[\alpha\,;\beta]$ : $f(x) \ge 0$ ($f$ croît de $0$ à $1$, puis décroît de $1$ à $0$).
+- Sur $]\beta\,;+\infty[$ : $f$ décroissante et $f(\beta) = 0$, donc $f(x) \lt 0$.
+:::
+
+::: resultat
+$$S = [\alpha\,;\beta] \quad \text{avec } \alpha \approx 0{,}16 \text{ et } \beta \approx 3{,}15$$
+:::
+
+::: remarque Interprétation graphique
+Sur $[\alpha\,;\beta]$, la courbe de $\ln$ est au-dessus de la droite d’équation $y = x - 2$.
+:::
+
+[IMAGE_2]
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) = \dfrac{1 - x}{x}$ : positive sur $]0\,;1[$, nulle en $1$, négative sur $]1\,;+\infty[$.
+2. $f$ croît sur $]0\,;1]$ et décroît sur $[1\,;+\infty[$ ; maximum $f(1) = 1$.
+3. $\lim\limits_{x \to 0^+} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$.
+4. Deux solutions : $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
+5. $S = [\alpha\,;\beta]$, avec $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
+
+===
+
+=== Problème - Synthèse en cinq questions indépendantes
 Id: 1251
 Difficulté: hard
 Image: v1_n86_ex1251_1_synth1_f.png,v1_n86_ex1251_2_synth1_ineg.png,v1_n86_ex1251_3_synth1_ax.png
@@ -1487,8 +1703,10 @@ $\ln x$ et $\ln y$ existent si et seulement si $x \gt 0$ et $y \gt 0$.
 ::: etape Éliminer les logarithmes
 $$
 \begin{aligned}
-\ln x + \ln y = \ln 12 &\iff \ln(xy) = \ln 12 \iff xy = 12 \\
-\ln x - \ln y = \ln 3 &\iff \ln\left(\frac{x}{y}\right) = \ln 3 \iff \frac{x}{y} = 3
+\ln x + \ln y = \ln 12 &\iff \ln(xy) = \ln 12 \\
+&\iff xy = 12 \\
+\ln x - \ln y = \ln 3 &\iff \ln\left(\frac{x}{y}\right) = \ln 3 \\
+&\iff \frac{x}{y} = 3
 \end{aligned}
 $$
 :::
@@ -1503,6 +1721,10 @@ $y \gt 0$ impose $y = 2$, puis $x = 3 \times 2 = 6$. Vérification : $\ln 6 + \l
 
 ::: resultat
 $$(x\,;y) = (6\,;2)$$
+:::
+
+::: attention Erreur fréquente
+Garder $y = -2$ : $\ln y$ n’existe que pour $y \gt 0$ ; il faut toujours confronter les solutions au domaine.
 :::
 
 ## Question 3 : Montrer que $\ln(1 + x) \le x$ pour tout $x \gt -1$
@@ -1528,7 +1750,7 @@ Sur $]-1\,;+\infty[$, $1 + x \gt 0$ : $g'(x)$ a le signe de $x$.
 :::
 
 ::: etape Limites aux bornes
-- En $-1^+$ : $\ln(1 + x) \to -\infty$, donc $g(x) \to -1 + \infty = +\infty$.
+- En $-1^+$ : $x \to -1$ et $\ln(1 + x) \to -\infty$, donc $-\ln(1 + x) \to +\infty$ et, par somme, $g(x) \to +\infty$.
 - En $+\infty$ (forme « $\infty - \infty$ ») : avec $X = 1 + x$,
 
 $$g(x) = X - 1 - \ln X = X\left(1 - \frac{\ln X}{X}\right) - 1$$
@@ -1655,161 +1877,5 @@ Solution:
 3. $g(x) = x - \ln(1 + x)$ a pour minimum $g(0) = 0$, donc $\ln(1 + x) \le x$ pour tout $x \gt -1$.
 4. $\lim\limits_{x \to +\infty} \dfrac{\ln\left(x^2 + 1\right)}{x} = 0$
 5. Exactement une solution si et seulement si $a \le 0$ ou $a = \dfrac{1}{e}$ (deux si $0 \lt a \lt \frac{1}{e}$, aucune si $a \gt \frac{1}{e}$).
-
-===
-
-=== Problème - Fonction Logarithme - Problèmes de Synthèse 2
-Id: 1252
-Difficulté: hard
-Image: v1_n86_ex1252_1_synth2_f.png,v1_n86_ex1252_2_synth2_ineq.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $f$ définie sur $]0\,;+\infty[$ par $f(x) = \ln x - x + 2$.
-
-1. Calculer $f'(x)$ et étudier son signe.
-2. Dresser le tableau de variations de $f$ et déterminer ses extremums.
-3. Calculer les limites de $f$ en $0^+$ et en $+\infty$.
-4. Déterminer le nombre de solutions de l’équation $\ln x = x - 2$.
-5. Résoudre l’inéquation $\ln x \ge x - 2$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Calculer $f'(x)$ et étudier son signe
-
-::: methode
-Dériver terme à terme, réduire au même dénominateur, puis étudier le signe du numérateur.
-:::
-
-::: etape Dérivée
-$$
-\begin{aligned}
-f'(x) &= \frac{1}{x} - 1 \\
-&= \frac{1 - x}{x}
-\end{aligned}
-$$
-:::
-
-::: etape Signe
-Sur $]0\,;+\infty[$, $x \gt 0$ : $f'(x)$ a le signe de $1 - x$.
-
-::: tableau
-x : 0, 1, +\infty
-1 - x : , +, z, -,
-x : z, +, t, +,
-f'(x) : d, +, z, -,
-:::
-:::
-
-::: resultat
-$f'(x) = \dfrac{1 - x}{x}$ : $f'(x) \gt 0$ sur $]0\,;1[$, $f'(1) = 0$ et $f'(x) \lt 0$ sur $]1\,;+\infty[$.
-:::
-
-## Question 2 : Tableau de variations et extremums
-
-::: methode
-Lire les variations sur le signe de $f'$ et calculer la valeur en $1$.
-:::
-
-::: etape Valeur en $1$
-$$f(1) = \ln 1 - 1 + 2 = 1$$
-:::
-
-::: point Tableau de variations
-::: tableau
-x : 0, 1, +\infty
-f'(x) : d, +, z, -,
-f(x) : D-/-\infty, +/1, -/-\infty
-:::
-:::
-
-::: remarque
-Les limites inscrites dans le tableau sont justifiées à la question 3.
-:::
-
-::: resultat
-$f$ est croissante sur $]0\,;1]$ et décroissante sur $[1\,;+\infty[$ ; elle admet un **maximum** égal à $1$ en $x = 1$, et aucun minimum.
-:::
-
-[IMAGE_1]
-
-## Question 3 : Limites en $0^+$ et en $+\infty$
-
-::: methode
-En $0^+$, pas d’indétermination ; en $+\infty$, factoriser par $x$ pour lever la forme « $\infty - \infty$ ».
-:::
-
-::: etape Limite en $0^+$
-$\ln x \to -\infty$ et $-x + 2 \to 2$, donc
-
-$$\lim_{x \to 0^+} f(x) = -\infty$$
-:::
-
-::: etape Limite en $+\infty$
-$\ln x \to +\infty$ et $-x + 2 \to -\infty$ : forme indéterminée. Pour $x \gt 0$ :
-
-$$f(x) = x\left(\frac{\ln x}{x} - 1 + \frac{2}{x}\right)$$
-
-Or $\dfrac{\ln x}{x} \to 0$ et $\dfrac{2}{x} \to 0$ : la parenthèse tend vers $-1$, donc
-
-$$\lim_{x \to +\infty} f(x) = -\infty$$
-:::
-
-::: resultat
-$\lim\limits_{x \to 0^+} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$.
-:::
-
-## Question 4 : Nombre de solutions de $\ln x = x - 2$
-
-::: methode
-$\ln x = x - 2 \iff f(x) = 0$ ; appliquer le corollaire du théorème des valeurs intermédiaires sur chaque intervalle de monotonie.
-:::
-
-::: etape Sur $]0\,;1]$
-$f$ est continue et strictement croissante, $\lim\limits_{x \to 0^+} f(x) = -\infty$ et $f(1) = 1 \gt 0$ : l’équation $f(x) = 0$ a une unique solution $\alpha$ dans $]0\,;1[$.
-:::
-
-::: etape Sur $[1\,;+\infty[$
-$f$ est continue et strictement décroissante, $f(1) = 1 \gt 0$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$ : une unique solution $\beta$ dans $]1\,;+\infty[$.
-:::
-
-::: etape Encadrements à la calculatrice
-- $f(0{,}15) \approx -0{,}047 \lt 0$ et $f(0{,}16) \approx 0{,}007 \gt 0$, donc $0{,}15 \lt \alpha \lt 0{,}16$.
-- $f(3{,}14) \approx 0{,}004 \gt 0$ et $f(3{,}15) \approx -0{,}003 \lt 0$, donc $3{,}14 \lt \beta \lt 3{,}15$.
-:::
-
-::: resultat
-L’équation $\ln x = x - 2$ admet exactement **deux** solutions : $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
-:::
-
-## Question 5 : Résoudre $\ln x \ge x - 2$
-
-::: methode
-$\ln x \ge x - 2 \iff f(x) \ge 0$ : lire le signe de $f$ sur son tableau de variations.
-:::
-
-::: etape Signe de $f$
-- Sur $]0\,;\alpha[$ : $f$ croissante et $f(\alpha) = 0$, donc $f(x) \lt 0$.
-- Sur $[\alpha\,;\beta]$ : $f(x) \ge 0$ ($f$ croît de $0$ à $1$, puis décroît de $1$ à $0$).
-- Sur $]\beta\,;+\infty[$ : $f$ décroissante et $f(\beta) = 0$, donc $f(x) \lt 0$.
-:::
-
-::: resultat
-$$S = [\alpha\,;\beta] \quad \text{avec } \alpha \approx 0{,}16 \text{ et } \beta \approx 3{,}15$$
-:::
-
-::: remarque Interprétation graphique
-Sur $[\alpha\,;\beta]$, la courbe de $\ln$ est au-dessus de la droite d’équation $y = x - 2$.
-:::
-
-[IMAGE_2]
-
-Solution:
-<!-- optitab:1 -->
-1. $f'(x) = \dfrac{1 - x}{x}$ : positive sur $]0\,;1[$, nulle en $1$, négative sur $]1\,;+\infty[$.
-2. $f$ croît sur $]0\,;1]$ et décroît sur $[1\,;+\infty[$ ; maximum $f(1) = 1$.
-3. $\lim\limits_{x \to 0^+} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = -\infty$.
-4. Deux solutions : $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
-5. $S = [\alpha\,;\beta]$, avec $\alpha \approx 0{,}16$ et $\beta \approx 3{,}15$.
 
 ===

@@ -1,0 +1,117 @@
+Titre: Espaces vectoriels et applications linéaires
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : sous-espaces et $\operatorname{Vect}$, familles libres, génératrices, bases, sommes directes, dimension et formule de Grassmann, applications linéaires (noyau, image, rang), projecteurs et symétries, théorème du rang, hyperplans, sous-espaces affines. Programme de MPSI / MP2I ($\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$).
+:::
+
+## I. Espaces et sous-espaces
+
+1. Espaces de référence : $\mathbb{K}^n$, $\mathbb{K}[X]$, $\mathcal{M}_{n,p}(\mathbb{K})$, $\mathcal{F}(\Omega, E)$ (dont les suites $\mathbb{K}^{\mathbb{N}}$), produits $E_1 \times \cdots \times E_p$.
+2. $F$ est un sous-espace $\iff$ $0_E \in F$ et $\lambda x + y \in F$ pour tous $x, y \in F$, $\lambda \in \mathbb{K}$.
+3. Une intersection de sous-espaces en est un ; une réunion $F \cup G$ seulement si $F \subset G$ ou $G \subset F$.
+4. $\operatorname{Vect}(A)$ = combinaisons linéaires (finies) de vecteurs de $A$ = plus petit sous-espace contenant $A$.
+
+**Réflexe** : un ensemble défini par des équations linéaires homogènes, un $\operatorname{Vect}$, un noyau sont des sous-espaces, sans rien vérifier.
+
+## II. Familles et bases
+
+1. **Libre** : $\sum \lambda_i x_i = 0 \Rightarrow$ tous les $\lambda_i$ nuls. Liée $\iff$ un vecteur est combinaison des autres.
+2. **Génératrice** : $\operatorname{Vect}(x_i) = E$. **Base** : libre et génératrice $\iff$ coordonnées uniques.
+3. $(x_1, \dots, x_p)$ libre et $x \notin \operatorname{Vect}(x_1, \dots, x_p)$ $\Rightarrow$ $(x_1, \dots, x_p, x)$ libre.
+4. Polynômes de degrés distincts : libres ; degrés échelonnés $0, 1, \dots, n$ : base de $\mathbb{K}_n[X]$.
+5. Bases canoniques : $(e_i)$ de $\mathbb{K}^n$, $(E_{i,j})$ de $\mathcal{M}_{n,p}(\mathbb{K})$, $(X^k)$ de $\mathbb{K}[X]$.
+
+## III. Sommes et dimension
+
+::: formule Somme directe
+$$F + G \text{ directe} \iff F \cap G = \{0\}$$
+$E = F \oplus G$ : tout $x$ s’écrit de façon unique $f + g$.
+:::
+
+[IMAGE_1]
+
+| Dimension | À savoir |
+|---|---|
+| $\mathbb{K}^n$, $\mathbb{K}_n[X]$ | $n$, $n + 1$ |
+| $\mathcal{M}_{n,p}(\mathbb{K})$, $\mathcal{L}(E, F)$ | $np$, $\dim E \times \dim F$ |
+| $E \times F$ | $\dim E + \dim F$ |
+| Solutions de $y' + ay = 0$ | $1$ |
+| $y'' + ay' + by = 0$, $u_{n+2} = au_{n+1} + bu_n$ | $2$ |
+
+1. Lemme : dans un espace engendré par $n$ vecteurs, $n + 1$ vecteurs sont liés.
+2. **Base extraite** (d’une génératrice), **base incomplète** (une libre se complète avec des vecteurs d’une génératrice).
+3. En dimension $n$ : libre $\le n$ vecteurs ; génératrice $\ge n$ vecteurs ; avec **exactement** $n$ vecteurs, libre $\iff$ génératrice $\iff$ base.
+4. $F \subset E$ : $\dim F \le \dim E$, égalité $\iff F = E$. Rang d’une famille : $\operatorname{rg}(x_1, \dots, x_p) = \dim \operatorname{Vect}(x_1, \dots, x_p)$ (pivot).
+
+::: formule Grassmann et supplémentaires
+$$
+\begin{aligned}
+&\dim(F + G) \\
+&= \dim F + \dim G - \dim(F \cap G)
+\end{aligned}
+$$
+$E = F \oplus G \iff F \cap G = \{0\}$ et $\dim F + \dim G = \dim E$.
+:::
+
+Tout sous-espace a un supplémentaire (base incomplète), qui n’est **pas unique**.
+
+## IV. Applications linéaires
+
+1. $u(\lambda x + y) = \lambda u(x) + u(y)$ ; $u(0) = 0$. Composition bilinéaire ; réciproque d’un isomorphisme linéaire.
+2. $\operatorname{Ker} u$, $\operatorname{Im} u$ sont des sous-espaces ; $u$ injective $\iff \operatorname{Ker} u = \{0\}$.
+3. $\operatorname{Im} u = \operatorname{Vect}\big(u(e_i)\big)$ pour une famille $(e_i)$ génératrice de $E$.
+4. $\operatorname{rg}(v \circ u) \le \min(\operatorname{rg} u, \operatorname{rg} v)$ ; le rang ne change pas par composition avec un isomorphisme.
+5. $u$ est déterminée par l’image d’une base, que l’on choisit librement. Image d’une base : libre $\iff$ $u$ injective ; génératrice $\iff$ surjective ; base $\iff$ bijective.
+6. Si $E$ est de dimension finie : $F$ est isomorphe à $E$ $\iff$ $\dim F = \dim E$. En même dimension finie, injective $\iff$ surjective $\iff$ bijective ; en dimension finie, un endomorphisme inversible d’un seul côté est inversible.
+
+::: formule Théorème du rang
+$$\dim E = \dim \operatorname{Ker} u + \operatorname{rg}(u)$$
+$u$ induit un isomorphisme de tout supplémentaire de $\operatorname{Ker} u$ sur $\operatorname{Im} u$.
+:::
+
+[IMAGE_2]
+
+## V. Projecteurs et symétries
+
+Pour $E = F \oplus G$ et $x = f + g$ :
+
+| | Projecteur | Symétrie |
+|---|---|---|
+| Image de $x$ | $p(x) = f$ | $s(x) = f - g$ |
+| Relation | $p \circ p = p$ | $s \circ s = \mathrm{id}$ |
+| $F$ | $\operatorname{Im} p$ | $\operatorname{Ker}(s - \mathrm{id})$ |
+| $G$ | $\operatorname{Ker} p$ | $\operatorname{Ker}(s + \mathrm{id})$ |
+
+Relations : $\operatorname{Im} p = \operatorname{Ker}(p - \mathrm{id})$ ; $s = 2p - \mathrm{id}$ ; $\mathrm{id} - p$ est le projecteur sur $G$ parallèlement à $F$. $\mathcal{L}(E)$ est un anneau non commutatif (si $\dim E \ge 2$) ; ses inversibles forment $\mathrm{GL}(E)$.
+
+[IMAGE_3]
+
+## VI. Formes linéaires, hyperplans, sous-espaces affines
+
+1. Dans une base, une forme linéaire s’écrit $\varphi(x) = a_1 x_1 + \cdots + a_n x_n$.
+2. Hyperplan = noyau d’une forme linéaire non nulle = (en dimension $n$) sous-espace de dimension $n - 1$.
+3. $H$ hyperplan, $a \notin H$ $\Rightarrow$ $E = H \oplus \operatorname{Vect}(a)$ ; tout supplémentaire d’une droite est un hyperplan.
+4. $\operatorname{Ker}\varphi = \operatorname{Ker}\psi \iff \psi = \lambda\varphi$, $\lambda \ne 0$.
+5. $m$ hyperplans se coupent en dimension $\ge n - m$ ; un sous-espace de dimension $n - m$ s’écrit avec $m$ équations.
+
+[IMAGE_4]
+
+::: formule Équation linéaire $u(x) = a$
+Ensemble des solutions : vide, ou $x_0 + \operatorname{Ker} u$ (sous-espace affine de direction $\operatorname{Ker} u$).
+:::
+
+## VII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Oublier de vérifier $0 \in F$ : une droite qui ne passe pas par $0$ n’est pas un sous-espace.
+2. Confondre $F + G$ et $F \cup G$, ou « supplémentaire » et « complémentaire ».
+3. Croire qu’une famille de vecteurs deux à deux non colinéaires est libre : $(1, 0)$, $(0, 1)$, $(1, 1)$ est liée.
+4. Conclure $F = G$ de $\dim F = \dim G$ sans inclusion.
+5. Croire que $E = \operatorname{Ker} u \oplus \operatorname{Im} u$ découle du théorème du rang : c’est faux si $u(x, y) = (0, x)$.
+6. Utiliser « injective $\iff$ surjective » hors de la dimension finie, ou entre espaces de dimensions différentes.
+:::
+
+::: remarque Réflexe
+Un sous-espace ? Un $\operatorname{Vect}$, une intersection ou un noyau. Une base ? Le bon nombre de vecteurs, puis libre **ou** génératrice. Une somme directe ? L’intersection et les dimensions. Un noyau et une image ? L’un des deux, puis le théorème du rang. Un projecteur ? $p^2 = p$, puis $\operatorname{Im} p$ et $\operatorname{Ker} p$. Une équation $u(x) = a$ ? Une solution particulière plus le noyau.
+:::

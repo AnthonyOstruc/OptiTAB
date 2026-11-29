@@ -377,3 +377,43 @@ FIGURES.update({
     "n5_arbre_corrige": n5_arbre(True),
     "n6_defauts_corrige": n6_defauts(),
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def loi_somme_deux_des():
+    k, dx, larg = 22.0, .62, .2
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for v in (1, 2, 3, 4, 5, 6):
+        y = v / 36 * k
+        s.append(r"\draw[otRule,line width=.35pt] (0,%.3f) -- (%.2f,%.3f);" % (y, 11.6 * dx, y))
+        s.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.08,%.3f) {$\frac{%d}{36}$};" % (y, v))
+    for sm in range(2, 13):
+        n = 6 - abs(7 - sm)
+        x = (sm - 1.4) * dx
+        fond, bord = ("otGreen!45", "otGreenDark") if sm == 7 else ("otNavy!30", "otNavy")
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.6pt] (%.3f,0) rectangle (%.3f,%.3f);" % (fond, bord, x - larg, x + larg, n / 36 * k))
+        s.append(r"\node[anchor=north,text=otInk,font=\small] at (%.3f,-.05) {$%d$};" % (x, sm))
+    s.append(r"\draw[otMuted,line width=.6pt] (0,0) -- (%.2f,0);" % (11.6 * dx))
+    s.append(r"\draw[otMuted,line width=.6pt] (0,0) -- (0,%.3f);" % (6.6 / 36 * k))
+    s.append(r"\node[anchor=north,text=otMuted,font=\small] at (%.2f,-.45) {somme $S$ des deux dés};" % (5.8 * dx))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%.2f,-.9) {loi symétrique autour de $7$ : $E(S) = 3{,}5 + 3{,}5 = 7$\\$V(S) = \frac{35}{12} + \frac{35}{12} \approx 5{,}83$};" % (5.8 * dx))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def bernoulli_somme():
+    tirages = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for i, t in enumerate(tirages):
+        x = i * .75
+        fond, bord = ("otGreen!40", "otGreenDark") if t else ("white", "otMuted")
+        s.append(r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=2pt,minimum size=.55cm] at (%.2f,0) {$%d$};" % (bord, fond, x, t))
+        s.append(r"\node[anchor=north,text=otMuted,font=\scriptsize] at (%.2f,-.35) {$X_{%d}$};" % (x, i + 1))
+    s.append(r"\draw[decorate,decoration={brace,amplitude=5pt,mirror},otGreenDark,line width=.8pt] (-.3,-.85) -- (%.2f,-.85);" % (9 * .75 + .3))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%.2f,-1.15) {$X = X_1 + X_2 + \cdots + X_{10} = 5$ succès\\chaque $X_i$ : Bernoulli, $E = p$, $V = p(1 - p)$\\donc $E(X) = np$ et $V(X) = np(1 - p)$};" % (4.5 * .75))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_loi_deux_des"] = loi_somme_deux_des()
+FIGURES["cours_bernoulli_somme"] = bernoulli_somme()

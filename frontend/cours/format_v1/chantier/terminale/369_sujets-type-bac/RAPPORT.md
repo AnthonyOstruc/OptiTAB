@@ -124,3 +124,6 @@ Titre : « Type bac - Sujet 01 : Loi binomiale, vrai-faux, espace, exponentielle
 2. **Titre de la fiche** à renommer à part (voir § 3). L'**activation de la notion** (est_actif) reste à faire, comme prévu.
 3. **Livre** : `livre-terminale/bac/sujet-01.tex` et `corrige-01.tex` gardent le conflit de nom « H » (sommet du cube et point d'intersection). Je n'y ai pas touché : c'est hors de mon dossier, mais c'est à corriger dans le livre.
 4. Les chiffres « 5 pages » et le barème 18 + 2 sont des choix de présentation, expliqués au § 1.
+
+## Reprise des schémas — 17/11 18 h 17
+2 schémas au cours (méthodes 5 et 6) : escalier de la suite u_(n+1) = 0,5 u_n + 1 vers 2 ; aire entre deux courbes. 180 vérifié complet (rien à ajouter)

@@ -1,341 +1,1469 @@
-=== Boucles FOR avec range() - Calculs et accumulations
-Id: 1059
-Difficulté: easy
-
-Énoncé: Utiliser des boucles FOR avec range() pour effectuer des calculs et des accumulations.
-**Question 1 :** Calculer la somme des carrés des nombres de 1 à 5 en utilisant une boucle <code>for</code> et <code>range()</code>.
-$\\$
-**Question 2 :** Afficher la table de multiplication de 7 (de 1 à 10) en utilisant une boucle <code>for</code> et <code>range()</code>.
-
-Étapes:
-
-**Méthode générale :** Boucles FOR avec range() pour calculs
-● **Accumulation** : Utiliser une variable pour accumuler les valeurs
-$\\$
-● **Calculs dans la boucle** : Effectuer des opérations à chaque itération
-$\\$
-● **Fonction range()** : <code>range(début, fin)</code> génère une séquence
-$\\$
-● **Affichage formaté** : Utiliser des f-strings pour un affichage propre
-$\\$
-**Question 1 :** Somme des carrés de 1 à 5
-$\\$
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-somme_carres = <span style="color:#bd93f9;">0</span><br>
-<br>
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">6</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;carre = i <span style="color:#ffffff;">$\ast$</span> i<br>
-&nbsp;&nbsp;&nbsp;&nbsp;somme_carres = somme_carres + carre<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"</span><span style="color:#8be9fd;">{i}</span><span style="color:#f1fa8c;">² = </span><span style="color:#8be9fd;">{carre}</span><span style="color:#f1fa8c;">"</span>)<br>
-<br>
-<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"Somme des carrés : </span><span style="color:#8be9fd;">{somme_carres}</span><span style="color:#f1fa8c;">"</span>)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 1, 2, 3, 4, 5</code> → <code>carre = 1, 4, 9, 16, 25</code> → <code>somme = 55</code>
-$\\$
-● **Résultat :** Le programme affiche :<br>
-1² = 1<br>
-2² = 4<br>
-3² = 9<br>
-4² = 16<br>
-5² = 25<br>
-Somme des carrés : 55
-$\\$
-**Question 2 :** Table de multiplication de 7
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">11</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;resultat = <span style="color:#bd93f9;">7</span> <span style="color:#ffffff;">$\ast$</span> i<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"7 × </span><span style="color:#8be9fd;">{i}</span><span style="color:#f1fa8c;"> = </span><span style="color:#8be9fd;">{resultat}</span><span style="color:#f1fa8c;">"</span>)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 1, 2, 3, ..., 10</code> → calcul et affichage de chaque multiplication
-$\\$
-● **Résultat :** Le programme affiche :<br>
-7 × 1 = 7<br>
-7 × 2 = 14<br>
-7 × 3 = 21<br>
-...<br>
-7 × 10 = 70
-$\\$
-
-Solution:
-1. Le programme affiche les carrés et "Somme des carrés : 55"
-$\\$
-2. Le programme affiche la table de multiplication de 7
-
-===
-
-=== Boucles FOR avec range() - Exercices de Base
+=== Découverte - Calculer les termes d'une suite
 Id: 1058
 Difficulté: easy
 
-Énoncé: Écrire des programmes Python utilisant des boucles FOR avec la fonction range() pour résoudre les problèmes suivants.
-**Question 1 :** Écrire un programme qui affiche tous les nombres pairs de 2 à 20 inclus en utilisant une boucle <code>for</code> et <code>range()</code>.
-$\\$
-**Question 2 :** Calculer la somme des nombres de 1 à 15 en utilisant une boucle <code>for</code> et <code>range()</code>. Afficher le résultat.
+Énoncé: <!-- optitab:1 -->
+On considère la suite $(u_n)$ définie par $u_0 = 5$ et, pour tout entier naturel $n$, $u_{n+1} = 2u_n - 3$.
+
+1. Calculer $u_1$, $u_2$ et $u_3$.
+2. Compléter la fonction suivante pour qu'elle renvoie le terme $u_n$.
+
+```python
+def terme(n):
+    u = …
+    for k in range(…):
+        u = …
+    return u
+```
+
+3. Écrire une boucle qui affiche $n$ et $u_n$ pour $n$ allant de $0$ à $5$. Donner l'affichage obtenu.
+4. On pose $v_n = u_n - 3$. Montrer que la suite $(v_n)$ est géométrique, puis exprimer $u_n$ en fonction de $n$. Vérifier avec l'affichage de la question 3.
 
 Étapes:
 
-**Méthode générale :** Boucles FOR avec range()
-● **Boucle FOR** : Répète un bloc d'instructions pour chaque élément d'une séquence
-$\\$
-● **Fonction range()** : Génère une séquence de nombres
-$\\$
-● **Syntaxe Python** : <code>for variable in range(début, fin, pas):</code>
-$\\$
-● **Indentation** : 4 espaces obligatoires pour le bloc de la boucle
-$\\$
-**Question 1 :** Nombres pairs de 2 à 20
-$\\$
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">2</span>, <span style="color:#bd93f9;">21</span>, <span style="color:#bd93f9;">2</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(i)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>range(2, 21, 2)</code> génère : 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
-$\\$
-● **Résultat :** Le programme affiche 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
-$\\$
-**Question 2 :** Somme des nombres de 1 à 15
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-somme = <span style="color:#bd93f9;">0</span><br>
-<br>
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">16</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;somme = somme + i<br>
-<br>
-<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"La somme est : </span><span style="color:#8be9fd;">{somme}</span><span style="color:#f1fa8c;">"</span>)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** Initialisation <code>somme = 0</code>, puis accumulation à chaque itération
-$\\$
-● **Résultat :** Le programme affiche "La somme est : 120"
-$\\$
+<!-- optitab:1 -->
+## Question 1 : Calculer $u_1$, $u_2$ et $u_3$
+
+::: methode
+On applique la relation de récurrence avec $n = 0$, puis $n = 1$, puis $n = 2$ : chaque terme se calcule à partir du précédent.
+:::
+
+::: etape Trois applications de la relation
+$$
+\begin{aligned}
+u_1 &= 2u_0 - 3 = 2 \times 5 - 3 = 7 \\
+u_2 &= 2u_1 - 3 = 2 \times 7 - 3 = 11 \\
+u_3 &= 2u_2 - 3 = 2 \times 11 - 3 = 19
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_1 = 7$, $u_2 = 11$ et $u_3 = 19$.
+:::
+
+::: attention Erreur fréquente
+Calculer chaque terme à partir de $u_0$ : chaque terme se calcule à partir du **précédent**, $u_2 = 2 \times 7 - 3 = 11$.
+:::
+
+## Question 2 : Compléter la fonction `terme`
+
+::: methode
+On part de $u_0$ et on applique $n$ fois la relation de récurrence : une boucle `for` de $n$ tours.
+:::
+
+::: etape Les trois trous
+- valeur de départ : `u = 5`, car $u_0 = 5$.
+- nombre de tours : `range(n)`, qui fait exactement $n$ tours.
+- relation de récurrence : `u = 2 * u - 3`.
+:::
+
+::: etape Fonction complète
+```python
+def terme(n):
+    u = 5
+    for k in range(n):
+        u = 2 * u - 3
+    return u
+```
+:::
+
+::: etape Tableau d'état de l'appel `terme(3)`
+| Étape | `k` | `u` |
+|---|---|---|
+| avant la boucle | — | $5$ |
+| tour 1 | $0$ | $7$ |
+| tour 2 | $1$ | $11$ |
+| tour 3 | $2$ | $19$ |
+
+On retrouve $u_3 = 19$.
+:::
+
+::: attention Erreur fréquente
+Avec `range(n + 1)`, la boucle ferait un tour de trop et la fonction renverrait $u_{n+1}$.
+:::
+
+::: resultat
+`u = 5`, `range(n)` et `u = 2 * u - 3`.
+:::
+
+## Question 3 : Afficher les premiers termes
+
+::: methode
+La variable `n` prend les valeurs $0$ à $5$, donc `range(6)` ; à chaque tour, on affiche `n` et `terme(n)`.
+:::
+
+::: etape Programme et affichage
+```python
+def terme(n):
+    u = 5
+    for k in range(n):
+        u = 2 * u - 3
+    return u
+
+for n in range(6):
+    print(n, terme(n))
+```
+
+```console
+0 5
+1 7
+2 11
+3 19
+4 35
+5 67
+```
+:::
+
+::: resultat
+Les termes de $u_0$ à $u_5$ sont $5$, $7$, $11$, $19$, $35$ et $67$.
+:::
+
+::: attention Erreur fréquente
+Afficher un terme de trop ou oublier $u_0$ : la boucle `for n in range(6)` parcourt $n = 0$ à $5$, soit six termes.
+:::
+
+## Question 4 : Formule explicite
+
+::: methode
+On exprime $v_{n+1}$ en fonction de $v_n$ en remplaçant $u_{n+1}$ par $2u_n - 3$.
+:::
+
+::: etape La suite $(v_n)$ est géométrique
+$$
+\begin{aligned}
+v_{n+1} &= u_{n+1} - 3 \\
+&= 2u_n - 3 - 3 \\
+&= 2u_n - 6 \\
+&= 2(u_n - 3) \\
+&= 2v_n
+\end{aligned}
+$$
+
+$(v_n)$ est géométrique de raison $2$ et de premier terme $v_0 = u_0 - 3 = 2$.
+:::
+
+::: etape Expression de $u_n$
+$$v_n = 2 \times 2^n = 2^{n+1}$$
+
+donc
+
+$$u_n = v_n + 3 = 2^{n+1} + 3$$
+:::
+
+::: etape Vérification
+Pour $n = 5$ : $2^6 + 3 = 64 + 3 = 67$, comme dans l'affichage. De même $2^5 + 3 = 35$ pour $n = 4$.
+:::
+
+::: retenir
+Avec une formule explicite, la boucle devient inutile : la fonction peut renvoyer directement `2**(n + 1) + 3`.
+:::
+
+::: resultat
+$(v_n)$ est géométrique de raison $2$ et, pour tout entier naturel $n$, $u_n = 2^{n+1} + 3$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_n = 2^n + 3$ : $v_0 = u_0 - 3 = 2$, donc $v_n = 2 \times 2^n = 2^{n+1}$ et $u_n = 2^{n+1} + 3$.
+:::
 
 Solution:
-1. Le programme affiche 2, 4, 6, 8, 10, 12, 14, 16, 18, 20
-$\\$
-2. Le programme affiche "La somme est : 120"
+<!-- optitab:1 -->
+1. $u_1 = 7$, $u_2 = 11$, $u_3 = 19$.
+2. `u = 5`, `range(n)` et `u = 2 * u - 3`.
+3. Une boucle `for n in range(6)` qui affiche `n` et `terme(n)` donne $5$, $7$, $11$, $19$, $35$, $67$.
+4. $v_{n+1} = 2v_n$ et $v_0 = 2$, donc $v_n = 2^{n+1}$ et $u_n = 2^{n+1} + 3$.
 
 ===
 
-=== Boucles imbriquées - Structures complexes
-Id: 1062
-Difficulté: medium
+=== Découverte - Coefficients directeurs des sécantes
+Id: 4951
+Difficulté: easy
+Image: v1_n163_ex4951_1_secante_cube.png,v1_n163_ex4951_2_secante_cube.png
 
-Énoncé: Utiliser des boucles imbriquées pour créer des motifs et des structures complexes.
-**Question 1 :** Afficher la table de multiplication de 3 (de 1 à 5) en utilisant une boucle <code>for</code>.
-$\\$
-**Question 2 :** Afficher un triangle de nombres avec des boucles imbriquées : afficher les nombres de 1 à 3 sur la première ligne, 1 à 2 sur la deuxième ligne, et 1 sur la troisième ligne.
+Énoncé: <!-- optitab:1 -->
+On considère la fonction cube $f(x) = x^3$, le point $A(1\,;1)$ de sa courbe et, pour $h \ne 0$, le point $M$ de la courbe d'abscisse $1 + h$.
+
+[IMAGE_1]
+
+1. Montrer que le coefficient directeur de la sécante $(AM)$ vaut $3 + 3h + h^2$.
+2. Écrire un programme qui affiche ce coefficient directeur pour $h = 0{,}1$, $h = 0{,}01$ et $h = 0{,}001$. Quelle valeur de $f'(1)$ peut-on conjecturer ? La vérifier.
+3. Pour le pas $h = 0{,}01$, écrire un programme qui affiche la liste des coefficients directeurs des sécantes entre $x$ et $x + h$ pour $x = 0$ ; $0{,}5$ ; $1$ ; $1{,}5$. Comparer avec $f'(x)$.
+4. Avec $h = 0{,}1$, l’approximation affine $f(1 + h) \approx f(1) + f'(1)h$ donne une valeur approchée de $1{,}1^3$. La calculer, puis la comparer à la valeur exacte.
 
 Étapes:
 
-**Méthode générale :** Boucles imbriquées
-● **Principe** : Placer une boucle à l'intérieur d'une autre
-$\\$
-● **Boucle externe** : Contrôle les lignes ou les groupes
-$\\$
-● **Boucle interne** : Contrôle les colonnes ou les éléments
-$\\$
-● **Indentation** : 4 espaces par niveau de boucle
-$\\$
-**Question 1 :** Table de multiplication de 3
-$\\$
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">6</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;resultat = <span style="color:#bd93f9;">3</span> <span style="color:#ffffff;">$\ast$</span> i<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"3 × </span><span style="color:#8be9fd;">{i}</span><span style="color:#f1fa8c;"> = </span><span style="color:#8be9fd;">{resultat}</span><span style="color:#f1fa8c;">"</span>)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 1, 2, 3, 4, 5</code> → calcul et affichage de chaque multiplication
-$\\$
-● **Résultat :** Le programme affiche :<br>
-3 × 1 = 3<br>
-3 × 2 = 6<br>
-3 × 3 = 9<br>
-3 × 4 = 12<br>
-3 × 5 = 15
-$\\$
-**Question 2 :** Motif en étoiles
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> ligne <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">3</span>, <span style="color:#bd93f9;">0</span>, -<span style="color:#bd93f9;">1</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff79c6;">for</span> nombre <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, ligne + <span style="color:#bd93f9;">1</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(nombre, end=<span style="color:#f1fa8c;">" "</span>)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>() <span style="color:#6272a4;"># Retour à la ligne</span>
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** Boucle externe (ligne = 3, 2, 1) + boucle interne (nombre = 1 à ligne)
-$\\$
-● **Résultat :** Le programme affiche :
-$\qquad$• 1 2 3
-$\qquad$• 1 2
-$\qquad$• 1
-$\\$
+<!-- optitab:1 -->
+## Question 1 : Coefficient directeur de $(AM)$
+
+::: methode
+Le coefficient directeur de la droite passant par $A(1\,;f(1))$ et $M(1 + h\,;f(1 + h))$ est le taux de variation $\dfrac{f(1 + h) - f(1)}{h}$.
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+\frac{f(1 + h) - f(1)}{h} &= \frac{(1 + h)^3 - 1}{h} \\
+&= \frac{1 + 3h + 3h^2 + h^3 - 1}{h} \\
+&= \frac{h(3 + 3h + h^2)}{h} \\
+&= 3 + 3h + h^2
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le coefficient directeur de $(AM)$ vaut $3 + 3h + h^2$.
+:::
+
+::: attention Erreur fréquente
+Mal développer $(1 + h)^3$ : $(1 + h)^3 = 1 + 3h + 3h^2 + h^3$, d’où $\frac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2$.
+:::
+
+## Question 2 : Des sécantes de plus en plus proches de la tangente
+
+::: methode
+On calcule le taux de variation pour des valeurs de $h$ de plus en plus petites ; la valeur limite est le nombre dérivé $f'(1)$.
+:::
+
+::: etape Programme et affichage
+```python
+def f(x):
+    return x**3
+
+for h in [0.1, 0.01, 0.001]:
+    t = (f(1 + h) - f(1)) / h
+    print(h, round(t, 6))
+```
+
+```console
+0.1 3.31
+0.01 3.0301
+0.001 3.003001
+```
+
+On retrouve $3 + 3h + h^2$ : par exemple $3 + 0{,}3 + 0{,}01 = 3{,}31$ pour $h = 0{,}1$.
+:::
+
+::: etape Vérification
+La dérivée de $x \mapsto x^3$ est $x \mapsto 3x^2$, donc $f'(1) = 3 \times 1^2 = 3$.
+:::
+
+::: resultat
+Les coefficients directeurs se rapprochent de $3$ : on conjecture $f'(1) = 3$, ce que confirme $f'(x) = 3x^2$.
+:::
+
+::: attention Erreur fréquente
+Conjecturer avec un $h$ trop grand : pour $h = 0{,}1$, le taux vaut $3{,}31$, encore loin de $3$ ; ce sont les valeurs de $h$ proches de $0$ qui donnent le nombre dérivé.
+:::
+
+## Question 3 : Liste des coefficients directeurs pour le pas $h = 0{,}01$
+
+::: methode
+Pour un pas fixé, on calcule $\dfrac{f(x + h) - f(x)}{h}$ pour chaque valeur de $x$ ; ici $x = \dfrac{k}{2}$ pour $k$ allant de $0$ à $3$.
+:::
+
+::: etape Programme et affichage
+```python
+h = 0.01
+for k in range(4):
+    x = k / 2
+    t = (f(x + h) - f(x)) / h
+    print(x, round(t, 4))
+```
+
+```console
+0.0 0.0001
+0.5 0.7651
+1.0 3.0301
+1.5 6.7951
+```
+:::
+
+::: etape Comparaison avec $f'(x) = 3x^2$
+| $x$ | coefficient directeur | $f'(x) = 3x^2$ |
+|---|---|---|
+| $0$ | $0{,}0001$ | $0$ |
+| $0{,}5$ | $0{,}7651$ | $0{,}75$ |
+| $1$ | $3{,}0301$ | $3$ |
+| $1{,}5$ | $6{,}7951$ | $6{,}75$ |
+:::
+
+::: resultat
+Avec le pas $0{,}01$, chaque coefficient directeur est proche de $f'(x) = 3x^2$ (écart inférieur à $0{,}05$).
+:::
+
+::: attention Erreur fréquente
+Comparer toutes les valeurs à $f'(1) = 3$ : on compare chaque coefficient à $f'(x) = 3x^2$ calculé au même $x$.
+:::
+
+## Question 4 : Approximation affine
+
+::: methode
+Près de $1$, la courbe est proche de sa tangente : $f(1 + h) \approx f(1) + f'(1)h$, avec $f(1) = 1$ et $f'(1) = 3$.
+:::
+
+::: etape Calcul
+$1{,}1^3 \approx 1 + 3 \times 0{,}1 = 1{,}3$.
+:::
+
+::: etape Comparaison
+$1{,}1^3 = 1{,}331$ : l’écart vaut $0{,}031$, soit $h \times (3h + h^2) = 0{,}1 \times 0{,}31$ ; c’est l’écart entre la sécante et la tangente.
+:::
+
+::: resultat
+$1{,}1^3 \approx 1{,}3$ ; la valeur exacte est $1{,}331$, soit un écart de $0{,}031$.
+:::
+
+::: attention Erreur fréquente
+Utiliser la pente de la sécante, $3{,}31$, au lieu de $f'(1) = 3$ : l’approximation affine utilise la pente de la **tangente**.
+:::
+
+::: retenir
+- Coefficient directeur de la sécante : $\frac{f(a + h) - f(a)}{h}$ ; pour $h$ petit, il est proche de $f'(a)$.
+- Approximation affine : $f(a + h) \approx f(a) + f'(a)h$.
+:::
 
 Solution:
-1. Le programme affiche la table de multiplication de 3
-$\\$
-2. Le programme affiche un triangle de nombres (1 2 3, 1 2, 1)
+<!-- optitab:1 -->
+1. $\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.
+2. Affichage : $3{,}31$ ; $3{,}0301$ ; $3{,}003001$. On conjecture $f'(1) = 3$, et en effet $f'(x) = 3x^2$.
+3. $0{,}0001$ ; $0{,}7651$ ; $3{,}0301$ ; $6{,}7951$, proches de $0$ ; $0{,}75$ ; $3$ ; $6{,}75$.
+4. $1{,}1^3 \approx 1{,}3$ (valeur exacte $1{,}331$, écart $0{,}031$).
 
 ===
 
-=== Boucles WHILE - Répétition conditionnelle
+=== Entraînement - Algorithme de seuil d'une suite
 Id: 1060
+Difficulté: medium
+Image: v1_n163_ex1060_1_ville_enonce.png,v1_n163_ex1060_2_ville_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Une ville compte $20\,000$ habitants le 1er janvier 2025. Chaque année, sa population augmente de $3\,\%$ et $400$ nouveaux habitants s'installent. On note $u_n$ la population le 1er janvier de l'année $2025 + n$ : $u_0 = 20\,000$ et $u_{n+1} = 1{,}03\,u_n + 400$.
+
+[IMAGE_1]
+
+1. Calculer $u_1$ et $u_2$.
+2. Montrer que la suite $(u_n)$ est croissante.
+3. Compléter la fonction suivante pour qu'elle renvoie le plus petit rang $n$ tel que $u_n \gt A$.
+
+```python
+def seuil(A):
+    n = 0
+    u = 20000
+    while …:
+        u = …
+        n = n + 1
+    return n
+```
+
+4. L'appel `seuil(30000)` renvoie $9$. En quelle année la population dépassera-t-elle $30\,000$ habitants ? Vérifier en calculant $u_8$ et $u_9$.
+5. En quelle année la population aura-t-elle doublé par rapport à 2025 ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $u_1$ et $u_2$
+
+::: methode
+Augmenter de $3\,\%$ revient à multiplier par $1{,}03$ ; on ajoute ensuite les $400$ nouveaux habitants.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+u_1 &= 1{,}03 \times 20\,000 + 400 = 21\,000 \\
+u_2 &= 1{,}03 \times 21\,000 + 400 = 22\,030
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_1 = 21\,000$ et $u_2 = 22\,030$.
+:::
+
+::: attention Erreur fréquente
+Ajouter les $400$ habitants avant d’appliquer les $3\,\%$ : $u_1 = 1{,}03 \times 20\,000 + 400 = 21\,000$.
+:::
+
+## Question 2 : Sens de variation
+
+::: methode
+On étudie le signe de $u_{n+1} - u_n$.
+:::
+
+::: etape Différence de deux termes consécutifs
+$$
+\begin{aligned}
+u_{n+1} - u_n &= 1{,}03\,u_n + 400 - u_n \\
+&= 0{,}03\,u_n + 400
+\end{aligned}
+$$
+
+Tous les termes sont positifs (on part de $20\,000$, on multiplie par $1{,}03$ et on ajoute $400$), donc $0{,}03\,u_n + 400 \gt 0$.
+:::
+
+::: resultat
+Pour tout $n$, $u_{n+1} - u_n \gt 0$ : la suite $(u_n)$ est croissante.
+:::
+
+::: attention Erreur fréquente
+Conclure « croissante » sur deux termes seulement : on étudie le signe de $u_{n+1} - u_n = 0{,}03\,u_n + 400$, positif pour tout $n$.
+:::
+
+## Question 3 : Compléter l'algorithme de seuil
+
+::: methode
+On veut s'arrêter dès que $u \gt A$ : on répète donc **tant que** $u \le A$, en calculant à chaque tour le terme suivant.
+:::
+
+::: etape Fonction complète
+```python
+def seuil(A):
+    n = 0
+    u = 20000
+    while u <= A:
+        u = 1.03 * u + 400
+        n = n + 1
+    return n
+
+print(seuil(30000))
+```
+
+```console
+9
+```
+:::
+
+::: attention Erreur fréquente
+La condition du `while` est le **contraire** de la condition cherchée. Avec `while u > A:`, la boucle ne ferait aucun tour (car $20\,000 \le 30\,000$) et la fonction renverrait $0$.
+:::
+
+::: resultat
+Les trous sont `u <= A` et `u = 1.03 * u + 400`.
+:::
+
+## Question 4 : Interpréter le résultat
+
+::: methode
+Le rang $n = 9$ correspond à l'année $2025 + 9$ ; on vérifie que $u_8 \le 30\,000 \lt u_9$.
+:::
+
+::: etape Les termes $u_8$ et $u_9$
+```python
+u = 20000
+for n in range(1, 10):
+    u = 1.03 * u + 400
+    if n >= 8:
+        print(n, round(u, 2))
+```
+
+```console
+8 28892.34
+9 30159.11
+```
+:::
+
+[IMAGE_2]
+
+::: resultat
+$u_8 \approx 28\,892 \le 30\,000$ et $u_9 \approx 30\,159 \gt 30\,000$ : la population dépassera $30\,000$ habitants en $2025 + 9 = 2034$.
+:::
+
+::: attention Erreur fréquente
+Répondre $2025 + 8$ : le rang $9$ est le premier où $u_n \gt 30\,000$, l’année est donc $2025 + 9 = 2034$.
+:::
+
+## Question 5 : Doublement de la population
+
+::: methode
+La population a doublé quand elle dépasse $2 \times 20\,000 = 40\,000$ : on réutilise la fonction avec $A = 40\,000$.
+:::
+
+::: etape Appel de la fonction
+```python
+print(seuil(40000))
+```
+
+```console
+16
+```
+:::
+
+::: resultat
+La population aura doublé en $2025 + 16 = 2041$.
+:::
+
+::: attention Erreur fréquente
+Chercher le rang où $u_n = 40\,000$ exactement : on cherche le premier rang où $u_n$ **dépasse** $40\,000$, avec `seuil(40000)`.
+:::
+
+::: retenir
+- Seuil : boucle `while u <= A` qui calcule le terme suivant et augmente le rang.
+- Le rang renvoyé est le premier où le seuil est dépassé.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_1 = 21\,000$ et $u_2 = 22\,030$.
+2. $u_{n+1} - u_n = 0{,}03\,u_n + 400 \gt 0$ : la suite est croissante.
+3. `while u <= A:` et `u = 1.03 * u + 400`.
+4. $u_8 \approx 28\,892$ et $u_9 \approx 30\,159$ : la population dépassera $30\,000$ habitants en 2034.
+5. `seuil(40000)` renvoie $16$ : la population aura doublé en 2041.
+
+===
+
+=== Entraînement - Questions flash : lire un programme Python (réponses courtes)
+Id: 7242
 Difficulté: easy
 
-Énoncé: Utiliser des boucles WHILE pour résoudre les problèmes suivants.
-**Question 1 :** Écrire un programme qui affiche les nombres de 1 à 5 en utilisant une boucle <code>while</code>.
-$\\$
-**Question 2 :** Calculer la factorielle de 4 (4!) en utilisant une boucle <code>while</code>. Rappel : 4! = 1 × 2 × 3 × 4.
+Énoncé: <!-- optitab:1 -->
+Répondre à chaque question par une valeur, sans ordinateur, en exécutant le programme « à la main ».
+
+1. Que vaut `s` à la fin du programme suivant ?
+
+```python
+s = 0
+for k in range(4):
+    s = s + k
+```
+
+2. Que vaut `u` à la fin du programme suivant ?
+
+```python
+u = 2
+for i in range(3):
+    u = 3 * u
+```
+
+3. Combien de fois le corps de la boucle `for k in range(1, 10):` est-il exécuté ?
+4. On définit la fonction ci-dessous. Que renvoie `f(3)` ?
+
+```python
+def f(x):
+    return x ** 2 - 1
+```
+
+5. Que vaut `n` à la fin du programme suivant ?
+
+```python
+u = 1
+n = 0
+while u < 100:
+    u = 2 * u
+    n = n + 1
+```
+
+6. Avec la fonction `random()` du module `random`, la condition `random() < 0.3` est vraie avec quelle probabilité ?
+7. Quelle liste est obtenue avec `[k ** 2 for k in range(4)]` ?
+8. Que vaut `y` à la fin du programme suivant (deux pas de la méthode d’Euler) ?
+
+```python
+y = 1
+h = 0.5
+for k in range(2):
+    y = y + h * y
+```
 
 Étapes:
 
-**Méthode générale :** Boucles WHILE
-● **Boucle WHILE** : Répète tant qu'une condition est vraie
-$\\$
-● **Initialisation** : Définir la variable de contrôle avant la boucle
-$\\$
-● **Incrémentation** : Modifier la variable de contrôle pour éviter les boucles infinies
-$\\$
-● **Condition d'arrêt** : S'assurer que la condition deviendra fausse
-$\\$
-**Question 1 :** Nombres de 1 à 5 avec while
-$\\$
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-compteur = <span style="color:#bd93f9;">1</span><br>
-<br>
-<span style="color:#ff79c6;">while</span> compteur <= <span style="color:#bd93f9;">5</span>:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(compteur)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;compteur = compteur + <span style="color:#bd93f9;">1</span>
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>compteur = 1, 2, 3, 4, 5</code> puis <code>compteur = 6</code> → condition fausse
-$\\$
-● **Résultat :** Le programme affiche 1, 2, 3, 4, 5
-$\\$
-**Question 2 :** Factorielle de 4
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-n = <span style="color:#bd93f9;">4</span><br>
-factorielle = <span style="color:#bd93f9;">1</span><br>
-i = <span style="color:#bd93f9;">1</span><br>
-<br>
-<span style="color:#ff79c6;">while</span> i <= n:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;factorielle = factorielle <span style="color:#ffffff;">$\ast$</span> i<br>
-&nbsp;&nbsp;&nbsp;&nbsp;i = i + <span style="color:#bd93f9;">1</span><br>
-<br>
-<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"</span><span style="color:#8be9fd;">{n}</span><span style="color:#f1fa8c;">! = </span><span style="color:#8be9fd;">{factorielle}</span><span style="color:#f1fa8c;">"</span>)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 1, 2, 3, 4</code> → <code>factorielle = 1 × 1 × 2 × 3 × 4 = 24</code>
-$\\$
-● **Résultat :** Le programme affiche "4! = 24"
-$\\$
+<!-- optitab:1 -->
+## Question 1 : Une somme dans une boucle
+
+::: methode
+`range(4)` parcourt $k = 0, 1, 2, 3$ ; on ajoute chaque valeur de `k` à `s`.
+:::
+
+::: etape Exécution
+$s = 0 + 0 + 1 + 2 + 3$.
+:::
+
+::: resultat
+`s` vaut $6$.
+:::
+
+::: attention Erreur fréquente
+Croire que `range(4)` va de $1$ à $4$ : il commence à $0$ et s’arrête **avant** $4$.
+:::
+
+## Question 2 : Des multiplications successives
+
+::: methode
+La boucle est exécutée $3$ fois ; à chaque passage, `u` est multiplié par $3$.
+:::
+
+::: etape Exécution
+$2 \to 6 \to 18 \to 54$.
+:::
+
+::: resultat
+`u` vaut $54$, c’est-à-dire $2 \times 3^3$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter après deux passages ($18$) : `range(3)` donne trois passages, pour $i = 0$, $1$ et $2$.
+:::
+
+## Question 3 : Nombre de passages
+
+::: methode
+`range(a, b)` parcourt les entiers de $a$ inclus à $b$ exclu : il y en a $b - a$.
+:::
+
+::: etape Calcul
+$10 - 1 = 9$ : $k$ prend les valeurs $1$ à $9$.
+:::
+
+::: resultat
+Le corps de la boucle est exécuté $9$ fois.
+:::
+
+::: attention Erreur fréquente
+Répondre $10$ : la borne de droite, $10$, est exclue.
+:::
+
+## Question 4 : Appeler une fonction
+
+::: methode
+On remplace `x` par $3$ dans l’expression renvoyée ; `**` désigne la puissance.
+:::
+
+::: etape Calcul
+$3^2 - 1 = 9 - 1$.
+:::
+
+::: resultat
+`f(3)` renvoie $8$.
+:::
+
+::: attention Erreur fréquente
+Lire `x ** 2` comme $x \times 2$ : en Python, `**` est la puissance, donc $3^2 = 9$.
+:::
+
+## Question 5 : Un algorithme de seuil
+
+::: methode
+On suit les valeurs de `u` et de `n` tant que la condition `u < 100` est vraie.
+:::
+
+::: etape Tableau de suivi
+`u` prend les valeurs $1, 2, 4, 8, 16, 32, 64, 128$ ; `n` augmente de $1$ à chaque doublement. La boucle s’arrête quand `u` vaut $128$.
+:::
+
+::: resultat
+`n` vaut $7$ ($2^7 = 128$ est la première puissance de $2$ supérieure ou égale à $100$).
+:::
+
+::: attention Erreur fréquente
+Répondre $6$ en s’arrêtant à $64$ : $64 \lt 100$, donc la boucle effectue encore un passage.
+:::
+
+## Question 6 : Simuler un événement
+
+::: methode
+`random()` renvoie un nombre au hasard dans $[0\,;1[$ : la probabilité qu’il soit dans $[0\,;0{,}3[$ est la longueur de cet intervalle.
+:::
+
+::: etape Longueur de l’intervalle
+$0{,}3 - 0 = 0{,}3$.
+:::
+
+::: resultat
+La condition est vraie avec la probabilité $0{,}3$.
+:::
+
+::: attention Erreur fréquente
+Répondre $0{,}7$ en confondant avec `random() > 0.3` : le signe `<` correspond à l’intervalle $[0\,;0{,}3[$.
+:::
+
+## Question 7 : Une liste en compréhension
+
+::: methode
+On calcule `k ** 2` pour chaque valeur de `k` dans `range(4)`, c’est-à-dire $0$, $1$, $2$, $3$.
+:::
+
+::: etape Calcul
+$0^2$, $1^2$, $2^2$, $3^2$.
+:::
+
+::: resultat
+La liste est `[0, 1, 4, 9]`.
+:::
+
+::: attention Erreur fréquente
+Oublier le terme $0$ et écrire `[1, 4, 9, 16]` : `range(4)` commence à $0$ et s’arrête à $3$.
+:::
+
+## Question 8 : Deux pas de la méthode d’Euler
+
+::: methode
+À chaque passage, `y` est remplacé par `y + h * y`, c’est-à-dire multiplié par $1 + h = 1{,}5$.
+:::
+
+::: etape Exécution
+$1 \to 1{,}5 \to 2{,}25$.
+:::
+
+::: resultat
+`y` vaut $2{,}25$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $0{,}5$ à chaque pas ($y = 2$) : on ajoute `h * y`, qui dépend de la valeur actuelle de `y`.
+:::
+
+::: retenir
+- `range(n)` parcourt $0$ à $n - 1$ ; `range(a, b)` parcourt $a$ à $b - 1$.
+- Pour lire un programme, on suit l’évolution des variables dans un tableau, passage par passage.
+:::
 
 Solution:
-1. Le programme affiche 1, 2, 3, 4, 5
-$\\$
-2. Le programme affiche "4! = 24"
+<!-- optitab:1 -->
+1. $6$.
+2. $54$.
+3. $9$ fois.
+4. $8$.
+5. $7$.
+6. $0{,}3$.
+7. `[0, 1, 4, 9]`.
+8. $2{,}25$.
 
 ===
 
-=== Instructions break et continue - Contrôle de boucles
-Id: 1061
+=== Entraînement - Sommes de termes, factorielle et suite de Fibonacci
+Id: 1059
 Difficulté: medium
 
-Énoncé: Utiliser les instructions <code>break</code> et <code>continue</code> pour contrôler l'exécution des boucles.
-**Question 1 :** Chercher le premier nombre supérieur à 10 dans la séquence de 1 à 20 en utilisant <code>break</code>.
-$\\$
-**Question 2 :** Afficher tous les nombres de 1 à 10 sauf les multiples de 3 en utilisant <code>continue</code>.
+Énoncé: <!-- optitab:1 -->
+Les quatre questions sont indépendantes.
+
+1. On note $S = 1 + 3 + 5 + \dots + 99$ la somme des nombres impairs de $1$ à $99$.
+   - a) Écrire un programme qui calcule $S$ à l'aide d'une boucle.
+   - b) Retrouver le résultat avec la formule de la somme des termes d'une suite arithmétique.
+2. Pour $n \ge 1$, on note $n! = 1 \times 2 \times \dots \times n$.
+   - a) Écrire une fonction `factorielle(n)` et calculer $12!$.
+   - b) Écrire un programme qui détermine le plus petit entier $n$ tel que $n! \gt 10^9$.
+3. La suite de Fibonacci est définie par $F_0 = 0$, $F_1 = 1$ et $F_{n+2} = F_{n+1} + F_n$. Écrire un programme qui affiche les termes $F_0$ à $F_{10}$.
+4. Écrire une fonction `somme_carres(n)` qui renvoie $1^2 + 2^2 + \dots + n^2$, puis calculer `somme_carres(10)`.
 
 Étapes:
 
-**Méthode générale :** Contrôle de boucles
-● **break** : Sort immédiatement de la boucle
-$\\$
-● **continue** : Passe à l'itération suivante sans exécuter le reste du bloc
-$\\$
-● **Utilisation** : <code>break</code> pour arrêter, <code>continue</code> pour sauter
-$\\$
-● **Attention** : Bien placer ces instructions dans la structure conditionnelle
-$\\$
-**Question 1 :** Premier nombre > 10
-$\\$
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">21</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff79c6;">if</span> i > <span style="color:#bd93f9;">10</span>:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(<span style="color:#f1fa8c;">f"Premier nombre > 10 : </span><span style="color:#8be9fd;">{i}</span><span style="color:#f1fa8c;">"</span>)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff79c6;">break</span>
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 1, 2, 3, ..., 10</code> → <code>False</code>, <code>i = 11</code> → <code>True</code> → affiche et <code>break</code>
-$\\$
-● **Résultat :** Le programme affiche "Premier nombre > 10 : 11"
-$\\$
-**Question 2 :** Nombres sauf multiples de 3
-<p><strong>Code Python :</strong></p>
-<table style="border-collapse: collapse; margin:10px 0;">
-<tr>
-<td style="background:#2c3e50; color:#ffffff; padding:15px; border-radius:6px; font-family:monospace; border:none;">
-<span style="color:#ff79c6;">for</span> i <span style="color:#ff79c6;">in</span> <span style="color:#50fa7b;">range</span>(<span style="color:#bd93f9;">1</span>, <span style="color:#bd93f9;">11</span>):<br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff79c6;">if</span> i % <span style="color:#bd93f9;">3</span> == <span style="color:#bd93f9;">0</span>:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff79c6;">continue</span><br>
-&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#50fa7b;">print</span>(i)
-</td>
-</tr>
-</table>
-$\\$
-● **Analyse :** <code>i = 3, 6, 9</code> → <code>continue</code>, autres valeurs → affichage
-$\\$
-● **Résultat :** Le programme affiche 1, 2, 4, 5, 7, 8, 10
-$\\$
+<!-- optitab:1 -->
+## Question 1 : Somme des nombres impairs de $1$ à $99$
+
+::: methode
+Les nombres impairs s'écrivent $u_k = 2k + 1$. On ajoute les termes $u_0 = 1$ à $u_{49} = 99$ dans un accumulateur.
+:::
+
+::: etape Compter les termes
+$2k + 1 = 99$ donne $k = 49$ : $k$ va de $0$ à $49$, il y a donc $50$ termes et la boucle est `for k in range(50)`.
+:::
+
+::: etape Programme et affichage
+```python
+s = 0
+for k in range(50):
+    s = s + (2 * k + 1)
+print(s)
+```
+
+```console
+2500
+```
+:::
+
+::: etape Vérification par la formule
+$(u_k)$ est arithmétique de raison $2$. La somme de termes consécutifs vaut « nombre de termes × (premier + dernier) ÷ 2 » :
+
+$$S = 50 \times \frac{1 + 99}{2} = 2500$$
+:::
+
+::: attention Erreur fréquente
+Avec `range(49)`, le dernier terme $99$ serait oublié : de $u_0$ à $u_{49}$, il y a $50$ termes.
+:::
+
+::: resultat
+$$S = 1 + 3 + \dots + 99 = 2500$$
+:::
+
+## Question 2 : Factorielle
+
+::: methode
+Un produit s'initialise à $1$, puis on le multiplie par $k$ pour $k$ allant de $1$ à $n$.
+:::
+
+::: etape a) Fonction et calcul de $12!$
+```python
+def factorielle(n):
+    p = 1
+    for k in range(1, n + 1):
+        p = p * k
+    return p
+
+print(factorielle(12))
+```
+
+```console
+479001600
+```
+:::
+
+::: etape b) Plus petit $n$ tel que $n! \gt 10^9$
+On ne sait pas combien de tours faire : boucle `while`. On fait avancer ensemble `n` et `p`, qui vaut $n!$, et on continue **tant que** $p \le 10^9$.
+
+```python
+n = 1
+p = 1
+while p <= 10**9:
+    n = n + 1
+    p = p * n
+print(n, p)
+```
+
+```console
+13 6227020800
+```
+:::
+
+::: etape Vérification
+$12! = 479\,001\,600 \le 10^9$ et $13! = 6\,227\,020\,800 \gt 10^9$.
+:::
+
+::: attention Erreur fréquente
+Un accumulateur de produit initialisé à $0$ resterait nul : `p = 1` avant la boucle.
+:::
+
+::: resultat
+$12! = 479\,001\,600$ ; le plus petit entier $n$ tel que $n! \gt 10^9$ est $n = 13$.
+:::
+
+## Question 3 : Suite de Fibonacci
+
+::: methode
+Chaque terme dépend des **deux** précédents : on garde deux variables, `a` $= F_n$ et `b` $= F_{n+1}$, et une variable `c` pour calculer le terme suivant.
+:::
+
+::: etape Programme et affichage
+```python
+a = 0
+b = 1
+for k in range(11):
+    print(a, end=" ")
+    c = a + b
+    a = b
+    b = c
+```
+
+```console
+0 1 1 2 3 5 8 13 21 34 55
+```
+
+`end=" "` affiche les termes sur une même ligne.
+:::
+
+::: attention Erreur fréquente
+Sans la variable `c`, l'écriture `a = b` puis `b = a + b` est fausse : `a` a déjà pris sa nouvelle valeur.
+
+```python
+a = 0
+b = 1
+for k in range(6):
+    print(a, end=" ")
+    a = b
+    b = a + b
+```
+
+```console
+0 1 2 4 8 16
+```
+
+Ce programme affiche les puissances de $2$, pas la suite de Fibonacci.
+:::
+
+::: resultat
+$F_0$ à $F_{10}$ : $0$, $1$, $1$, $2$, $3$, $5$, $8$, $13$, $21$, $34$, $55$.
+:::
+
+## Question 4 : Somme des carrés
+
+::: methode
+On initialise une variable `s` à $0$, puis on ajoute $k^2$ pour $k$ allant de $1$ à $n$, avec `range(1, n + 1)`.
+:::
+
+::: etape Fonction
+```python
+def somme_carres(n):
+    s = 0
+    for k in range(1, n + 1):
+        s = s + k ** 2
+    return s
+```
+:::
+
+::: etape Calcul
+$1 + 4 + 9 + 16 + 25 = 55$ et $36 + 49 + 64 + 81 + 100 = 330$, d’où $55 + 330 = 385$.
+:::
+
+::: resultat
+`somme_carres(10)` renvoie $385$.
+:::
+
+::: attention Erreur fréquente
+Écrire `range(n)` : $k$ irait de $0$ à $n - 1$ et le terme $n^2$ manquerait ; on écrit `range(1, n + 1)`.
+:::
+
+::: retenir
+- Somme : variable initialisée à $0$, puis `s = s + terme` dans la boucle.
+- `range(1, n + 1)` parcourt les entiers de $1$ à $n$ ; une variable intermédiaire évite d’écraser une valeur.
+:::
 
 Solution:
-1. Le programme affiche "Premier nombre > 10 : 11"
-$\\$
-2. Le programme affiche 1, 2, 4, 5, 7, 8, 10
+<!-- optitab:1 -->
+1. a) `s = 0` puis `s = s + (2 * k + 1)` pour `k` dans `range(50)` : $S = 2500$. b) $50 \times \dfrac{1 + 99}{2} = 2500$.
+2. a) $12! = 479\,001\,600$. b) Boucle `while p <= 10**9` : $n = 13$, car $13! = 6\,227\,020\,800$.
+3. $0$, $1$, $1$, $2$, $3$, $5$, $8$, $13$, $21$, $34$, $55$ (avec une variable intermédiaire `c`).
+4. `somme_carres(10)` renvoie $385$.
+
+===
+
+=== Entraînement - Tableau de valeurs et balayage
+Id: 4950
+Difficulté: medium
+Image: v1_n163_ex4950_1_parabole_balayage.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = -x^2 + 6x - 4$.
+
+1. Écrire un programme qui affiche un tableau de valeurs de $f$ pour $x$ entier de $0$ à $6$.
+2. En déduire deux intervalles d'amplitude $1$ contenant chacun une solution de $f(x) = 0$. Justifier à l'aide des variations de $f$.
+3. Écrire une fonction de balayage qui donne un encadrement d'amplitude $0{,}01$ de la plus grande solution.
+4. Résoudre $f(x) = 0$ de façon exacte et contrôler le résultat de la question 3.
+5. Adapter le balayage pour encadrer la plus petite solution.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Tableau de valeurs
+
+::: methode
+On définit $f$ par une fonction Python, puis une boucle `for` parcourt les entiers de $0$ à $6$ : `range(7)`.
+:::
+
+::: etape Programme et affichage
+```python
+def f(x):
+    return -x**2 + 6*x - 4
+
+for x in range(7):
+    print(x, f(x))
+```
+
+```console
+0 -4
+1 1
+2 4
+3 5
+4 4
+5 1
+6 -4
+```
+:::
+
+::: attention Erreur fréquente
+`-x**2` calcule $-(x^2)$, car la puissance est prioritaire : c'est bien $-x^2$.
+:::
+
+::: resultat
+Les images de $0$, $1$, …, $6$ sont $-4$, $1$, $4$, $5$, $4$, $1$, $-4$.
+:::
+
+## Question 2 : Localiser les solutions
+
+::: methode
+On repère les changements de signe dans le tableau, puis on utilise le sens de variation de $f$ pour montrer qu'il n'y a qu'une solution dans chaque intervalle.
+:::
+
+::: etape Variations
+$a = -1 \lt 0$ et le sommet a pour abscisse $-\dfrac{b}{2a} = \dfrac{-6}{-2} = 3$ : $f$ est strictement croissante sur $]-\infty\,;3]$ et strictement décroissante sur $[3\,;+\infty[$, de maximum $f(3) = 5$.
+:::
+
+::: etape Changements de signe
+- $f(0) = -4 \lt 0$ et $f(1) = 1 \gt 0$, et $f$ est croissante sur $[0\,;1]$ ;
+- $f(5) = 1 \gt 0$ et $f(6) = -4 \lt 0$, et $f$ est décroissante sur $[5\,;6]$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Une solution est dans $]0\,;1[$, l'autre dans $]5\,;6[$.
+:::
+
+::: attention Erreur fréquente
+Se contenter d’un changement de signe sans justifier l’unicité : sur chaque intervalle, $f$ est strictement monotone, ce qui garantit une seule solution.
+:::
+
+## Question 3 : Balayage de pas $0{,}01$
+
+::: methode
+Sur $[5\,;6]$, $f$ est décroissante et $f(5) \gt 0$ : on avance de $0{,}01$ en $0{,}01$ **tant que** $f$ reste positive.
+:::
+
+::: etape Programme et affichage
+```python
+def balayage(a, pas):
+    x = a
+    while f(x + pas) > 0:
+        x = x + pas
+    x = round(x, 6)
+    return x, round(x + pas, 6)
+
+print(balayage(5, 0.01))
+```
+
+```console
+(5.23, 5.24)
+```
+
+`round(…, 6)` efface les erreurs d'arrondi des nombres décimaux en machine.
+:::
+
+::: resultat
+La plus grande solution vérifie $5{,}23 \lt x \lt 5{,}24$.
+:::
+
+::: attention Erreur fréquente
+Mal choisir le départ ou le pas : on part de $x = 5$ avec un pas de $0{,}01$ et l’on s’arrête au premier changement de signe.
+:::
+
+## Question 4 : Résolution exacte
+
+::: methode
+On calcule le discriminant de $-x^2 + 6x - 4$.
+:::
+
+::: etape Discriminant et solutions
+$$
+\begin{aligned}
+\Delta &= 6^2 - 4 \times (-1) \times (-4) \\
+&= 36 - 16 = 20 \\
+x_1 &= \frac{-6 + \sqrt{20}}{-2} = 3 - \sqrt{5} \\
+x_2 &= \frac{-6 - \sqrt{20}}{-2} = 3 + \sqrt{5}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions sont $3 - \sqrt{5} \approx 0{,}7639$ et $3 + \sqrt{5} \approx 5{,}2361$ ; on a bien $5{,}23 \lt 3 + \sqrt{5} \lt 5{,}24$.
+:::
+
+::: attention Erreur fréquente
+Se tromper dans le discriminant : $-x^2 + 6x - 4 = 0 \iff x^2 - 6x + 4 = 0$, $\Delta = 36 - 16 = 20$, d’où $x = 3 \pm \sqrt{5}$.
+:::
+
+## Question 5 : La plus petite solution
+
+::: methode
+Sur $[0\,;1]$, $f$ est **croissante** et $f(0) \lt 0$ : on avance tant que $f$ reste **négative**. Seule la condition du `while` change.
+:::
+
+::: etape Programme et affichage
+```python
+def balayage2(a, pas):
+    x = a
+    while f(x + pas) < 0:
+        x = x + pas
+    x = round(x, 6)
+    return x, round(x + pas, 6)
+
+print(balayage2(0, 0.01))
+```
+
+```console
+(0.76, 0.77)
+```
+:::
+
+::: attention Erreur fréquente
+Avec la condition `f(x + pas) > 0` en partant de $0$, la boucle ne ferait aucun tour, car $f(0{,}01) \lt 0$ : la fonction renverrait $(0\,;0{,}01)$, ce qui est faux.
+:::
+
+::: resultat
+La plus petite solution vérifie $0{,}76 \lt x \lt 0{,}77$, en accord avec $3 - \sqrt{5} \approx 0{,}7639$.
+:::
+
+::: retenir
+- Balayage : on avance d’un pas fixe tant que le signe de $f$ ne change pas.
+- L’encadrement obtenu a pour amplitude le pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Images de $0$ à $6$ : $-4$, $1$, $4$, $5$, $4$, $1$, $-4$.
+2. Changements de signe et monotonie : une solution dans $]0\,;1[$, une dans $]5\,;6[$.
+3. `balayage(5, 0.01)` donne $(5{,}23\,;5{,}24)$.
+4. $\Delta = 20$ : $x = 3 - \sqrt{5}$ ou $x = 3 + \sqrt{5} \approx 5{,}2361$.
+5. Condition `f(x + pas) < 0` : $0{,}76 \lt 3 - \sqrt{5} \lt 0{,}77$.
+
+===
+
+=== Problème - Méthode d'Euler et fonction exponentielle
+Id: 4952
+Difficulté: hard
+Image: v1_n163_ex4952_1_euler_exo.png
+
+Énoncé: <!-- optitab:1 -->
+La fonction exponentielle est l'unique fonction $f$ dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. On en construit des valeurs approchées par la méthode d'Euler.
+
+1. Justifier que, pour $h$ proche de $0$, $f(x + h) \approx (1 + h)\,f(x)$.
+2. On prend $h = 0{,}5$. On pose $x_0 = 0$, $y_0 = 1$ et $x_{k+1} = x_k + h$, $y_{k+1} = (1 + h)\,y_k$. Calculer $y_1$, $y_2$, $y_3$ et $y_4$.
+3. Écrire une fonction `euler(h, n)` qui affiche les $n$ points $(x_k\,;y_k)$ suivant le point de départ, et contrôler la question 2.
+4. Exprimer $y_k$ en fonction de $h$ et $k$. En déduire qu'avec $n$ pas de longueur $h = \dfrac{1}{n}$, on obtient $\left(1 + \dfrac{1}{n}\right)^n$ comme valeur approchée de $e$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L'approximation d'Euler
+
+::: methode
+On utilise l'approximation affine d'une fonction dérivable : $f(x + h) \approx f(x) + h\,f'(x)$ pour $h$ proche de $0$.
+:::
+
+::: etape Avec $f' = f$
+$$
+\begin{aligned}
+f(x + h) &\approx f(x) + h\,f'(x) \\
+&\approx f(x) + h\,f(x) \\
+&\approx (1 + h)\,f(x)
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour $h$ proche de $0$, $f(x + h) \approx (1 + h)\,f(x)$ : avancer de $h$ revient à multiplier par $1 + h$.
+:::
+
+::: attention Erreur fréquente
+Remplacer $f'(x)$ par $1$ : c’est $f' = f$ qui donne $f(x) + h\,f(x) = (1 + h)\,f(x)$.
+:::
+
+## Question 2 : Calcul à la main avec $h = 0{,}5$
+
+::: methode
+À chaque pas, on multiplie l'ordonnée par $1 + h = 1{,}5$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+y_1 &= 1{,}5 \times 1 = 1{,}5 \\
+y_2 &= 1{,}5 \times 1{,}5 = 2{,}25 \\
+y_3 &= 1{,}5 \times 2{,}25 = 3{,}375 \\
+y_4 &= 1{,}5 \times 3{,}375 = 5{,}0625
+\end{aligned}
+$$
+:::
+
+::: resultat
+Aux abscisses $0{,}5$ ; $1$ ; $1{,}5$ ; $2$, on obtient $y_1 = 1{,}5$, $y_2 = 2{,}25$, $y_3 = 3{,}375$ et $y_4 = 5{,}0625$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $h$ à l’ordonnée au lieu de la multiplier par $1 + h$ : à chaque pas, $y$ devient $(1 + h)\,y$, et non $y + h$.
+:::
+
+## Question 3 : La fonction `euler`
+
+::: methode
+Une boucle `for` de $n$ tours : à chaque tour, on avance de $h$ en abscisse et on remplace $y$ par $y + h\,y$.
+:::
+
+::: etape Programme et affichage
+```python
+def euler(h, n):
+    x = 0
+    y = 1
+    for k in range(n):
+        x = x + h
+        y = y + h * y
+        print(x, y)
+
+euler(0.5, 4)
+```
+
+```console
+0.5 1.5
+1.0 2.25
+1.5 3.375
+2.0 5.0625
+```
+:::
+
+::: etape Comparaison avec la courbe
+[IMAGE_1]
+
+Les points sont sous la courbe : par exemple $y_4 = 5{,}0625$ alors que $e^2 \approx 7{,}389$. Avec un pas plus petit, la ligne brisée se rapproche de la courbe.
+:::
+
+::: resultat
+`euler(0.5, 4)` affiche les points $(0{,}5\,;1{,}5)$, $(1\,;2{,}25)$, $(1{,}5\,;3{,}375)$ et $(2\,;5{,}0625)$, comme à la question 2.
+:::
+
+::: attention Erreur fréquente
+Oublier de mettre $x$ à jour : à chaque pas, on remplace $x$ par $x + h$ et $y$ par $(1 + h)\,y$.
+:::
+
+## Question 4 : Valeur approchée de $e$
+
+::: methode
+La suite $(y_k)$ est géométrique ; on l'utilise avec $h = \dfrac{1}{n}$ et $k = n$.
+:::
+
+::: etape Expression de $y_k$
+$y_{k+1} = (1 + h)\,y_k$ et $y_0 = 1$ : $(y_k)$ est géométrique de raison $1 + h$, donc $y_k = (1 + h)^k$.
+:::
+
+::: etape Le cas $h = \frac{1}{n}$
+Après $n$ pas de longueur $\dfrac{1}{n}$, on arrive à l'abscisse $n \times \dfrac{1}{n} = 1$, et
+
+$$y_n = \left(1 + \frac{1}{n}\right)^n \approx f(1) = e$$
+:::
+
+::: etape Contrôle numérique
+```python
+for n in [10, 100, 1000]:
+    print(n, (1 + 1/n)**n)
+```
+
+```console
+10 2.5937424601000023
+100 2.7048138294215285
+1000 2.7169239322355936
+```
+
+Les valeurs se rapprochent de $e \approx 2{,}71828$.
+:::
+
+::: resultat
+$y_k = (1 + h)^k$ ; avec $h = \dfrac{1}{n}$, la méthode d'Euler donne $\left(1 + \dfrac{1}{n}\right)^n$ comme valeur approchée de $e$.
+:::
+
+::: attention Erreur fréquente
+Écrire $y_k = 1 + kh$ : on **multiplie** par $1 + h$ à chaque pas, donc $y_k = (1 + h)^k$.
+:::
+
+::: retenir
+- Euler : $y_{k+1} = (1 + h)\,y_k$ approche l’exponentielle ; avec $h = \frac{1}{n}$, on obtient $\left(1 + \frac{1}{n}\right)^n \approx e$.
+- Plus le pas est petit, meilleure est l’approximation.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(x + h) \approx f(x) + h\,f'(x)$, soit $(1 + h)\,f(x)$ car $f' = f$.
+2. $y_1 = 1{,}5$ ; $y_2 = 2{,}25$ ; $y_3 = 3{,}375$ ; $y_4 = 5{,}0625$.
+3. Boucle de $n$ tours avec `x = x + h` et `y = y + h * y` ; `euler(0.5, 4)` retrouve ces valeurs.
+4. $y_k = (1 + h)^k$ ; pour $h = \dfrac{1}{n}$, $y_n = \left(1 + \dfrac{1}{n}\right)^n \approx e$.
+
+===
+
+=== Problème - Une suite qui ne dépasse jamais un seuil
+Id: 1061
+Difficulté: hard
+Image: v1_n163_ex1061_1_bornee_enonce.png,v1_n163_ex1061_2_bornee_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = 0{,}8\,u_n + 3$, et la fonction Python suivante.
+
+```python
+def seuil(A):
+    n = 0
+    u = 1
+    while u <= A:
+        u = 0.8 * u + 3
+        n = n + 1
+    return n
+```
+
+Le graphique donne les termes $u_0$ à $u_{20}$.
+
+[IMAGE_1]
+
+1. Calculer $u_1$ et $u_2$.
+2. Que renvoie l'appel `seuil(14)` ? Interpréter ce résultat.
+3. On pose $v_n = u_n - 15$. Montrer que $(v_n)$ est géométrique, puis que $u_n = 15 - 14 \times 0{,}8^n$.
+4. Expliquer pourquoi l'appel `seuil(16)` ne se termine jamais. Pour quelles valeurs de $A$ l'appel `seuil(A)` se termine-t-il ?
+5. Modifier la fonction pour qu'elle fasse au plus $1000$ tours et renvoie `None` si le seuil n'est pas dépassé.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $u_1$ et $u_2$
+
+::: methode
+On applique la relation de récurrence avec $n = 0$ puis $n = 1$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+u_1 &= 0{,}8 \times 1 + 3 = 3{,}8 \\
+u_2 &= 0{,}8 \times 3{,}8 + 3 = 6{,}04
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_1 = 3{,}8$ et $u_2 = 6{,}04$.
+:::
+
+::: attention Erreur fréquente
+Mal enchaîner les calculs : $u_1 = 0{,}8 \times 1 + 3 = 3{,}8$, puis $u_2 = 0{,}8 \times 3{,}8 + 3 = 6{,}04$.
+:::
+
+## Question 2 : L'appel `seuil(14)`
+
+::: methode
+La boucle s'arrête au premier rang $n$ tel que $u_n \gt 14$ : la fonction renvoie ce rang.
+:::
+
+::: etape Exécution
+```python
+def seuil(A):
+    n = 0
+    u = 1
+    while u <= A:
+        u = 0.8 * u + 3
+        n = n + 1
+    return n
+
+print(seuil(14))
+```
+
+```console
+12
+```
+:::
+
+::: etape Vérification avec la formule de la question 3
+$u_{11} = 15 - 14 \times 0{,}8^{11} \approx 13{,}80 \le 14$ et $u_{12} = 15 - 14 \times 0{,}8^{12} \approx 14{,}04 \gt 14$.
+:::
+
+::: resultat
+`seuil(14)` renvoie $12$ : $u_{12}$ est le premier terme strictement supérieur à $14$.
+:::
+
+::: attention Erreur fréquente
+Confondre le rang et la valeur : `seuil(14)` renvoie le **rang** $12$, pas la valeur de $u_{12}$.
+:::
+
+## Question 3 : Une suite géométrique auxiliaire
+
+::: methode
+On exprime $v_{n+1}$ en fonction de $v_n$, puis on revient à $u_n = v_n + 15$.
+:::
+
+::: etape $(v_n)$ est géométrique
+$$
+\begin{aligned}
+v_{n+1} &= u_{n+1} - 15 \\
+&= 0{,}8\,u_n + 3 - 15 \\
+&= 0{,}8\,u_n - 12 \\
+&= 0{,}8\,(u_n - 15) \\
+&= 0{,}8\,v_n
+\end{aligned}
+$$
+
+$(v_n)$ est géométrique de raison $0{,}8$ et de premier terme $v_0 = 1 - 15 = -14$.
+:::
+
+::: etape Expression de $u_n$
+$$v_n = -14 \times 0{,}8^n$$
+
+donc
+
+$$u_n = 15 - 14 \times 0{,}8^n$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $u_n = 15 - 14 \times 0{,}8^n$.
+:::
+
+::: attention Erreur fréquente
+Prendre $v_0 = 1$ : $v_0 = u_0 - 15 = -14$, d’où $v_n = -14 \times 0{,}8^n$.
+:::
+
+## Question 4 : Quand la boucle s'arrête-t-elle ?
+
+::: methode
+La boucle ne s'arrête que si la condition `u <= A` devient fausse, c'est-à-dire si un terme dépasse $A$.
+:::
+
+::: etape Le cas $A = 16$
+Pour tout $n$, $14 \times 0{,}8^n \gt 0$, donc $u_n = 15 - 14 \times 0{,}8^n \lt 15$. Ainsi $u_n \lt 16$ : la condition `u <= 16` reste toujours vraie et la boucle est infinie.
+:::
+
+[IMAGE_2]
+
+::: etape Le cas général
+- Si $A \ge 15$ : tous les termes sont inférieurs à $15$, donc à $A$ ; la boucle est infinie.
+- Si $A \lt 15$ : $u_n \gt A$ équivaut à $14 \times 0{,}8^n \lt 15 - A$. Comme $0{,}8^n$ devient aussi proche de $0$ que l'on veut (on l'admet), cette inégalité finit par être vraie : la boucle s'arrête.
+:::
+
+::: attention Erreur fréquente
+Un graphique ou un tableau de valeurs ne suffit pas : les termes « semblent » pouvoir dépasser $15$. Seule la formule $u_n = 15 - 14 \times 0{,}8^n$ prouve que $15$ n'est jamais atteint.
+:::
+
+::: resultat
+`seuil(16)` ne se termine pas car $u_n \lt 15$ pour tout $n$. L'appel `seuil(A)` se termine si et seulement si $A \lt 15$.
+:::
+
+## Question 5 : Un garde-fou
+
+::: methode
+On ajoute à la condition du `while` une limite sur le nombre de tours, puis on teste à la sortie si le seuil a bien été dépassé.
+:::
+
+::: etape Programme et affichage
+```python
+def seuil(A):
+    n = 0
+    u = 1
+    while u <= A and n < 1000:
+        u = 0.8 * u + 3
+        n = n + 1
+    if u > A:
+        return n
+    return None
+
+print(seuil(14))
+print(seuil(16))
+```
+
+```console
+12
+None
+```
+:::
+
+::: resultat
+Avec la condition `u <= A and n < 1000`, la fonction s'arrête toujours : elle renvoie $12$ pour $A = 14$ et `None` pour $A = 16$.
+:::
+
+::: attention Erreur fréquente
+Relier les deux conditions par `or` : il faut `and`, pour que la boucle s’arrête dès que l’une des deux conditions devient fausse.
+:::
+
+::: retenir
+- Une suite convergente peut ne jamais dépasser un seuil : la boucle `while` ne s’arrête alors jamais.
+- Un garde-fou (`and n < 1000`) assure l’arrêt.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_1 = 3{,}8$ et $u_2 = 6{,}04$.
+2. `seuil(14)` renvoie $12$ : $u_{12} \approx 14{,}04$ est le premier terme supérieur à $14$.
+3. $v_{n+1} = 0{,}8\,v_n$ et $v_0 = -14$, donc $u_n = 15 - 14 \times 0{,}8^n$.
+4. $u_n \lt 15 \lt 16$ pour tout $n$ : la boucle est infinie. `seuil(A)` se termine si et seulement si $A \lt 15$.
+5. Condition `while u <= A and n < 1000:`, puis `return n` si `u > A`, sinon `return None`.
 
 ===

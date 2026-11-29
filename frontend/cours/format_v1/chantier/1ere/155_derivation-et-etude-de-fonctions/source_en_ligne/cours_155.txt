@@ -1,12 +1,13 @@
-Titre: Dérivation
+Titre: Dérivation, variations et courbes représentatives
 
 <!-- optitab:1 -->
 ::: objectifs
-- Calculer un taux de variation et un nombre dérivé à partir de la définition.
+- Comprendre le nombre dérivé comme limite d’un taux de variation et l’interpréter (pente, vitesse instantanée).
 - Lire graphiquement un nombre dérivé et déterminer l’équation réduite d’une tangente.
 - Connaître les dérivées des fonctions usuelles et les règles de calcul.
 - Étudier les variations d’une fonction et ses extremums à l’aide du signe de sa dérivée.
 - Résoudre un problème d’optimisation, établir une inégalité, comparer deux courbes.
+- Utiliser l’approximation affine $f(a + h) \approx f(a) + f'(a)h$ ; reconnaître une fonction paire ou impaire.
 :::
 
 ## I. Taux de variation et nombre dérivé
@@ -42,7 +43,7 @@ $$
 Quand $h$ tend vers $0$, $2 + h$ tend vers $2$ : $f$ est dérivable en $1$ et $f'(1) = 2$.
 :::
 
-::: methode Calculer un nombre dérivé avec la définition
+::: methode Calculer un nombre dérivé avec la définition (utile pour les démonstrations)
 1. Écrire le taux de variation $\dfrac{f(a + h) - f(a)}{h}$ avec $h \neq 0$.
 2. Développer le numérateur, puis simplifier par $h$.
 3. Chercher la limite de l’expression obtenue quand $h$ tend vers $0$.
@@ -94,6 +95,18 @@ $f'(a)$ est le coefficient directeur de la tangente au point d’abscisse $a$. O
 
 ::: attention
 Ne pas confondre $f(a)$, l’**ordonnée** du point de contact, et $f'(a)$, la **pente** de la tangente.
+:::
+
+::: propriete Approximation affine
+Si $f$ est dérivable en $a$, alors, pour $h$ proche de $0$ :
+
+$$f(a + h) \approx f(a) + f'(a)\,h$$
+
+Près du point d’abscisse $a$, la courbe est très proche de sa tangente : on remplace la fonction par la **fonction affine tangente** $x \mapsto f'(a)(x - a) + f(a)$.
+:::
+
+::: exemple Valeur approchée de $1{,}003^2$
+Avec $f(x) = x^2$, $a = 1$ et $h = 0{,}003$ : $f(1) = 1$ et $f'(1) = 2$, donc $1{,}003^2 \approx 1 + 2 \times 0{,}003 = 1{,}006$. La valeur exacte est $1{,}006009$.
 :::
 
 ## III. Fonction dérivée
@@ -176,19 +189,24 @@ Soit $u$ et $v$ deux fonctions dérivables sur un intervalle $I$ et $k$ un réel
 Pour $\dfrac{1}{v}$ et $\dfrac{u}{v}$, la fonction $v$ ne doit pas s’annuler sur $I$.
 :::
 
-::: propriete Dérivée de $x \mapsto g(ax + b)$
-Soit $g$ une fonction dérivable et $a$, $b$ deux réels. La fonction $f$ définie par $f(x) = g(ax + b)$ est dérivable (pour les $x$ tels que $g$ est dérivable en $ax + b$) et :
-
-$$f'(x) = a\,g'(ax + b)$$
+::: remarque Pour aller plus loin : la fonction $x \mapsto g(ax + b)$
+La formule $\big(g(ax + b)\big)' = a\,g'(ax + b)$ ne figure plus au programme de Première ; elle sera généralisée en Terminale. En Première, on développe d’abord : $(3x - 1)^2 = 9x^2 - 6x + 1$ a pour dérivée $18x - 6$.
 :::
 
 ::: demonstration Dérivée d’un produit (au programme)
 Soit $x$ dans $I$ et $h \neq 0$ tel que $x + h$ soit dans $I$. En ajoutant et en retranchant $u(x)v(x + h)$ au numérateur, le taux de variation de $uv$ entre $x$ et $x + h$ s’écrit :
 
-$$\frac{u(x + h) - u(x)}{h}\,v(x + h) + u(x)\,\frac{v(x + h) - v(x)}{h}$$
+$$
+\begin{aligned}
+&\frac{u(x + h) - u(x)}{h}\,v(x + h) \\
+&+ u(x)\,\frac{v(x + h) - v(x)}{h}
+\end{aligned}
+$$
 
 Quand $h$ tend vers $0$, le premier quotient tend vers $u'(x)$, $v(x + h)$ tend vers $v(x)$ (admis) et le second quotient tend vers $v'(x)$. Le taux tend donc vers $u'(x)v(x) + u(x)v'(x)$ : $(uv)' = u'v + uv'$.
 :::
+
+[IMAGE_7]
 
 ::: exemple Produit
 $f(x) = (2x + 1)(x^2 - 3)$ sur $\mathbb{R}$. On pose $u(x) = 2x + 1$, $u'(x) = 2$, $v(x) = x^2 - 3$, $v'(x) = 2x$.
@@ -214,15 +232,10 @@ g'(x) &= \frac{3(x + 2) - (3x - 1) \times 1}{(x + 2)^2} \\
 $$
 :::
 
-::: exemple Fonction $x \mapsto g(ax + b)$
-- $h(x) = \sqrt{4x + 1}$ sur ${]{-\frac{1}{4}}\,;+\infty[}$ : $g = \sqrt{\phantom{x}}$, $a = 4$, donc $h'(x) = 4 \times \dfrac{1}{2\sqrt{4x + 1}} = \dfrac{2}{\sqrt{4x + 1}}$.
-- $k(x) = (2x - 5)^3$ sur $\mathbb{R}$ : $g(X) = X^3$, $g'(X) = 3X^2$, $a = 2$, donc $k'(x) = 2 \times 3(2x - 5)^2 = 6(2x - 5)^2$.
-:::
-
 ::: attention Erreurs fréquentes
 - La dérivée d’un produit n’est pas le produit des dérivées : $(uv)' \neq u'v'$.
 - Dans un quotient, l’ordre compte : c’est $u'v - uv'$ au numérateur.
-- Pour $g(ax + b)$, ne pas oublier le facteur $a$ : $\big((3x - 1)^2\big)' = 3 \times 2(3x - 1)$, et non $2(3x - 1)$.
+- Pour $(3x - 1)^2$, développer d’abord : $9x^2 - 6x + 1$ a pour dérivée $18x - 6$, et non $2(3x - 1)$.
 :::
 
 ::: conseil
@@ -290,6 +303,22 @@ Pour $f(x) = ax^2 + bx + c$ avec $a \neq 0$, on a $f'(x) = 2ax + b$, qui s’ann
 4. Conclure : valeur de $x$, valeur de l’extremum, avec les unités.
 :::
 
+::: exemple Enclos rectangulaire le long d’un mur
+Avec $20$ m de grillage, on clôture un enclos rectangulaire adossé à un mur (le mur forme un côté et n’a pas besoin de grillage). On note $x$ la longueur des deux côtés perpendiculaires au mur, avec $0 \lt x \lt 10$ ; le côté parallèle au mur mesure alors $20 - 2x$.
+
+L’aire est $A(x) = x(20 - 2x) = 20x - 2x^2$, et $A'(x) = 20 - 4x$, qui est positif pour $x \lt 5$ et négatif pour $x \gt 5$.
+
+::: tableau
+x : 0, 5, 10
+A'(x) : , +, z, -,
+A(x) : -/0, +/50, -/0
+:::
+
+L’aire est maximale pour $x = 5$ m : elle vaut $A(5) = 5 \times 10 = 50$ m².
+:::
+
+[IMAGE_5]
+
 ::: methode Établir une inégalité ou comparer deux courbes
 Pour montrer que $f(x) \ge g(x)$ sur $I$, on étudie la différence $d(x) = f(x) - g(x)$ : si son minimum sur $I$ est positif ou nul, alors $d(x) \ge 0$ sur $I$. Graphiquement, $\mathcal{C}_f$ est alors au-dessus de $\mathcal{C}_g$ sur $I$.
 :::
@@ -300,11 +329,51 @@ On pose $d(x) = x + \dfrac{1}{x} - 2$ sur ${]0\,;+\infty[}$. Alors :
 $$d'(x) = 1 - \frac{1}{x^2} = \frac{(x - 1)(x + 1)}{x^2}$$
 
 Sur ${]0\,;+\infty[}$, $x + 1 \gt 0$ et $x^2 \gt 0$ : $d'(x)$ a le signe de $x - 1$. Donc $d$ est décroissante sur ${]0\,;1]}$ et croissante sur ${[1\,;+\infty[}$ : son minimum est $d(1) = 1 + 1 - 2 = 0$. Ainsi $d(x) \ge 0$, c’est-à-dire $x + \dfrac{1}{x} \ge 2$.
+
+Graphiquement, sur ${]0\,;+\infty[}$, la courbe de $x \mapsto x + \dfrac{1}{x}$ est au-dessus de la droite d’équation $y = 2$, qu’elle touche au point $(1\,;2)$.
+:::
+
+[IMAGE_6]
+
+## VI. Fonctions paires et impaires
+
+::: definition Fonction paire, fonction impaire
+Soit $f$ une fonction définie sur un ensemble $D$ symétrique par rapport à $0$ (si $x$ est dans $D$, alors $-x$ aussi).
+- $f$ est **paire** si $f(-x) = f(x)$ pour tout $x$ de $D$ : sa courbe est symétrique par rapport à l’axe des ordonnées.
+- $f$ est **impaire** si $f(-x) = -f(x)$ pour tout $x$ de $D$ : sa courbe est symétrique par rapport à l’origine $O$.
+:::
+
+::: exemple Les fonctions de référence
+- $x \mapsto x^2$, $x \mapsto x^4$ et $x \mapsto |x|$ sont paires : par exemple $(-x)^2 = x^2$.
+- $x \mapsto x$, $x \mapsto x^3$ et $x \mapsto \dfrac{1}{x}$ sont impaires : $(-x)^3 = -x^3$ et $\dfrac{1}{-x} = -\dfrac{1}{x}$.
+- $x \mapsto \sqrt{x}$ n’est ni paire ni impaire : elle n’est définie que sur $[0\,;+\infty[$.
+:::
+
+::: methode Étudier la parité d’une fonction
+1. Vérifier que l’ensemble de définition est symétrique par rapport à $0$.
+2. Calculer $f(-x)$, puis le comparer à $f(x)$ et à $-f(x)$.
+3. Pour montrer qu’une fonction n’est **ni paire ni impaire**, un contre-exemple suffit : pour $f(x) = x^2 + 2x$, on a $f(1) = 3$ et $f(-1) = -1$, qui n’est égal ni à $3$ ni à $-3$.
+:::
+
+::: remarque Intérêt de la parité
+Pour une fonction paire ou impaire, il suffit de l’étudier sur la partie positive de son ensemble de définition : on obtient le reste de la courbe par symétrie.
+:::
+
+## VII. Automatismes
+
+::: methode Les automatismes de l’épreuve anticipée
+- Dériver un polynôme, $\dfrac{1}{x}$, $\sqrt{x}$ ou un produit simple.
+- Écrire l’équation d’une tangente à partir de $f(a)$ et de $f'(a)$.
+- Lire $f'(a)$ comme la pente d’une tangente ; lire le signe de $f'$ et en déduire les variations de $f$.
+- Donner une valeur approchée $f(a + h) \approx f(a) + f'(a)h$ ; utiliser la parité pour trouver $f(-2)$ à partir de $f(2)$.
 :::
 
 ::: retenir
-- $f'(a)$ est la limite du taux de variation et la pente de la tangente : $y = f'(a)(x - a) + f(a)$.
+- $f'(a)$ est la limite du taux de variation et la pente de la tangente : $y = f'(a)(x - a) + f(a)$ ; approximation affine $f(a + h) \approx f(a) + f'(a)h$.
 - $(x^n)' = nx^{n-1}$, $\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$, $(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$ ; $\sqrt{\phantom{x}}$ et $|\cdot|$ ne sont pas dérivables en $0$.
-- $(uv)' = u'v + uv'$, $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$, $\big(g(ax + b)\big)' = a\,g'(ax + b)$.
+- $(uv)' = u'v + uv'$ et $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$.
 - Signe de $f'$ → sens de variation de $f$ ; $f'$ s’annule en changeant de signe → extremum local.
+- Paire : $f(-x) = f(x)$, symétrie par rapport à l’axe des ordonnées ; impaire : $f(-x) = -f(x)$, symétrie de centre $O$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

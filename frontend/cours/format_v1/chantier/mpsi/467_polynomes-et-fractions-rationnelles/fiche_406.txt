@@ -1,0 +1,112 @@
+Titre: Polynômes et fractions rationnelles
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : degré, division euclidienne, racines et multiplicités, formule de Taylor, formules de Viète, arithmétique de $\mathbb{K}[X]$, factorisation dans $\mathbb{C}[X]$ et $\mathbb{R}[X]$, interpolation de Lagrange, éléments simples. Programme de MPSI / MP2I ($\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$).
+:::
+
+## I. Degré et division euclidienne
+
+1. $\deg(PQ) = \deg P + \deg Q$ ; $\deg(P + Q) \le \max(\deg P, \deg Q)$, avec égalité si les degrés diffèrent. Convention : $\deg 0 = -\infty$.
+2. $\mathbb{K}[X]$ est intègre ; ses inversibles sont les constantes non nulles ; $A$ et $B$ associés $\iff$ $B = \lambda A$, $\lambda \ne 0$.
+3. $\deg(P \circ Q) = \deg P \times \deg Q$ si $\deg Q \ge 1$.
+
+::: formule Division euclidienne ($B \ne 0$)
+Il existe un unique couple $(Q, R)$ tel que
+$$A = BQ + R, \quad \deg R \lt \deg B.$$
+:::
+
+**Horner** : $b_n = a_n$, $b_k = c\,b_{k+1} + a_k$ ; alors $P(c) = b_0$ et le quotient de $P$ par $X - c$ a pour coefficients $b_n, \dots, b_1$.
+
+## II. Racines et multiplicités
+
+1. $P(a) = 0$ $\iff$ $X - a \mid P$ ; le reste de la division par $X - a$ est $P(a)$.
+2. Un polynôme non nul a au plus $\deg P$ racines (comptées avec multiplicité). Un polynôme de $\mathbb{K}_n[X]$ nul en $n + 1$ points est nul : un polynôme est déterminé par sa fonction polynomiale.
+3. Multiplicité $m$ : $P = (X - a)^m Q$ avec $Q(a) \ne 0$.
+
+::: formule Taylor et multiplicité
+$$P = \sum_{k=0}^{n} \frac{P^{(k)}(a)}{k!}(X - a)^k$$
+$a$ racine de multiplicité $m$ $\iff$ $P^{(k)}(a) = 0$ pour $k \lt m$ et $P^{(m)}(a) \ne 0$.
+:::
+
+[IMAGE_1]
+
+Racine multiple $\iff$ $P(a) = P'(a) = 0$. Leibniz : $(PQ)^{(n)} = \sum_{k} \binom{n}{k} P^{(k)} Q^{(n-k)}$.
+
+::: formule Viète ($P = a_n \prod (X - x_i)$ scindé)
+$$\sigma_k = (-1)^k \frac{a_{n-k}}{a_n}$$
+Somme : $-\dfrac{a_{n-1}}{a_n}$. Produit : $(-1)^n \dfrac{a_0}{a_n}$. Et $\sum x_i^2 = \sigma_1^2 - 2\sigma_2$.
+:::
+
+**Localiser** : dans $\mathbb{R}$, valeurs intermédiaires, variations, Rolle ; dans $\mathbb{C}$, disque de Cauchy : pour $P$ unitaire, toute racine vérifie $|z| \le 1 + \max_k |a_k|$.
+
+## III. Arithmétique dans $\mathbb{K}[X]$
+
+| Notion | À savoir |
+|---|---|
+| PGCD | diviseur commun de degré maximal |
+| $A \wedge B$ | le PGCD **unitaire** (dernier reste non nul normalisé) |
+| Diviseurs | diviseurs communs = diviseurs de $A \wedge B$ |
+| Bézout | $AU + BV = A \wedge B$ (Euclide étendu) |
+| $A \vee B$ | multiples communs = multiples de $A \vee B$ |
+
+::: theoreme Les théorèmes clés (comme dans $\mathbb{Z}$)
+- **Bézout** : $A \wedge B = 1$ si et seulement s’il existe $U$, $V$ tels que $AU + BV = 1$.
+- **Gauss** : $A \mid BC$ et $A \wedge B = 1$ $\Rightarrow$ $A \mid C$.
+- $A \mid C$, $B \mid C$, $A \wedge B = 1$ $\Rightarrow$ $AB \mid C$.
+:::
+
+**Euclide étendu** : $L_0 = (A, 1, 0)$, $L_1 = (B, 0, 1)$, $L_{i+1} = L_{i-1} - Q_i L_i$ ; chaque ligne $(R, U, V)$ vérifie $R = AU + BV$.
+
+## IV. Factorisation
+
+1. **D’Alembert-Gauss** : tout polynôme non constant de $\mathbb{C}[X]$ a une racine ; tout polynôme de $\mathbb{C}[X]$ est scindé.
+2. Irréductibles de $\mathbb{C}[X]$ : degré $1$. Irréductibles de $\mathbb{R}[X]$ : degré $1$, et degré $2$ avec $\Delta \lt 0$.
+3. Dans $\mathbb{C}[X]$ : $A \mid B$ $\iff$ racines de $A$ dans celles de $B$ avec multiplicités au moins égales ; $A \wedge B = 1$ $\iff$ aucune racine commune.
+4. $P \in \mathbb{R}[X]$ : $z$ et $\overline{z}$ sont racines de même multiplicité, et $(X - z)(X - \overline{z})$ vaut $X^2 - 2\operatorname{Re}(z)X + |z|^2$.
+
+::: formule Les racines de l’unité
+$$X^n - 1 = \prod_{k=0}^{n-1}\left(X - \mathrm{e}^{2\mathrm{i}k\pi/n}\right)$$
+Facteurs réels : $X^2 - 2\cos\dfrac{2k\pi}{n}X + 1$.
+:::
+
+[IMAGE_2]
+
+## V. Interpolation de Lagrange
+
+::: formule Polynôme interpolateur ($x_i$ distincts)
+$$P = \sum_{i=1}^{n} y_i L_i, \quad L_i = \prod_{j \ne i} \frac{X - x_j}{x_i - x_j}$$
+Unique dans $\mathbb{K}_{n-1}[X]$ ; tous les autres : $P + (X - x_1)\cdots(X - x_n)R$.
+:::
+
+**Erreur** : si $f$ est $\mathcal{C}^n$, $|f(x) - P(x)| \le \dfrac{M_n}{n!}\prod |x - x_i|$, avec $M_n = \max |f^{(n)}|$ (Rolle $n$ fois).
+
+## VI. Fractions rationnelles et éléments simples
+
+1. **Forme irréductible** unique : $\dfrac{P}{Q}$ avec $P \wedge Q = 1$, $Q$ unitaire. Zéros = racines de $P$, pôles = racines de $Q$.
+2. $\deg \dfrac{P}{Q} = \deg P - \deg Q$. **Partie entière** = quotient de $P$ par $Q$.
+3. Sur $\mathbb{C}$ : $F = E + \sum \dfrac{a_{k,j}}{(X - \lambda_k)^j}$. Sur $\mathbb{R}$, s’y ajoutent des $\dfrac{bX + c}{X^2 + pX + q}$ ($\Delta \lt 0$).
+
+::: formule Coefficients à connaître
+Pôle simple $\lambda$ de $\dfrac{P}{Q}$ : $\dfrac{P(\lambda)}{Q'(\lambda)}$. Pôle d’ordre $m$ : terme en $\dfrac{1}{(X - \lambda)^m}$ de coefficient $\big[(X - \lambda)^m F\big](\lambda)$.
+$$\frac{P'}{P} = \sum_{k} \frac{m_k}{X - \lambda_k}$$
+:::
+
+[IMAGE_3]
+
+**Applications** : primitives ($\ln|x - \lambda|$, $\ln(x^2 + px + q)$, $\operatorname{Arctan}$) ; dérivées : $\left(\dfrac{1}{x - \lambda}\right)^{(k)} = \dfrac{(-1)^k k!}{(x - \lambda)^{k+1}}$.
+
+## VII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Oublier que $\deg(P + Q)$ peut chuter (termes dominants opposés).
+2. Oublier de normaliser le PGCD : il est **unitaire**.
+3. Croire qu’un polynôme réel sans racine réelle est irréductible : $X^4 + 1$ est le produit de $X^2 - \sqrt{2}X + 1$ et de $X^2 + \sqrt{2}X + 1$.
+4. Appliquer Viète à un polynôme non scindé sans passer par $\mathbb{C}$.
+5. Une racine de multiplicité $m$ de $P$ est de multiplicité $m - 1$ (et non $m$) pour $P'$.
+6. Lire les pôles avant d’avoir mis la fraction sous forme irréductible, ou décomposer sans avoir extrait la partie entière.
+:::
+
+::: remarque Réflexe
+Une racine ? Horner, puis factorisation par $X - a$. Une racine multiple ? Les dérivées. Une somme ou un produit de racines ? Viète. Un PGCD ? Euclide, ou les racines dans $\mathbb{C}$. Des valeurs imposées ? Lagrange. Une primitive ou une dérivée $k$-ième d’une fraction ? Éléments simples.
+:::

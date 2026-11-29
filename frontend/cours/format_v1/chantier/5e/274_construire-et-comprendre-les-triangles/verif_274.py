@@ -299,7 +299,7 @@ retires = [int(m.group(1)) for m in re.finditer(r"^(\d+)\s", (ICI / "exercices_r
 ids_ligne = {e["id"] for e in meta["exercices"]}
 ctrl("structure : 10 exercices gardés", len(ids) == 10 and len(set(ids)) == 10)
 ctrl("structure : 11 retirés", len(retires) == 11 and len(set(retires)) == 11)
-ctrl("structure : gardés + retirés = 21 Id en ligne", set(ids) | set(retires) == ids_ligne and not set(ids) & set(retires))
+ctrl("structure : Id gardés = Id en ligne, aucun retiré en ligne", set(ids) == ids_ligne and not set(retires) & ids_ligne)
 corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
 titres = []
 types = []

@@ -2,7 +2,7 @@ Titre: Équations différentielles
 
 <!-- optitab:1 -->
 ::: objectifs
-Vérifier qu’une fonction est solution d’une équation différentielle, résoudre $y' = ay$ et $y' = ay + b$, trouver la solution qui vérifie une condition initiale, résoudre $y' = ay + f$ à l’aide d’une solution particulière, et modéliser des phénomènes d’évolution (refroidissement, charge d’un condensateur, population).
+Vérifier qu’une fonction est solution d’une équation différentielle, résoudre $y' = ay$ et $y' = ay + b$, trouver la solution qui vérifie une condition initiale, résoudre $y' = ay + f$ à l’aide d’une solution particulière, se ramener à $y' = ay + b$ par un changement de fonction, approcher une solution par la méthode d’Euler, et modéliser des phénomènes d’évolution (refroidissement, charge d’un condensateur, population).
 :::
 
 ::: prerequis
@@ -38,6 +38,8 @@ Si $f$ est continue sur un intervalle $I$, les solutions sur $I$ de l’équatio
 ::: exemple
 Les solutions sur $\mathbb{R}$ de $y' = 2x$ sont les fonctions $x \mapsto x^2 + C$, où $C$ est un réel quelconque.
 :::
+
+[IMAGE_5]
 
 ## II. L’équation $y' = ay$
 
@@ -132,7 +134,8 @@ Autrement dit : solutions $=$ une solution particulière $+$ les solutions de $y
 Soit $y$ une fonction dérivable sur $I$. Comme $y_p' - ay_p = f$ :
 $$
 \begin{aligned}
-(y - y_p)' - a(y - y_p) &= (y' - ay) - (y_p' - ay_p) \\
+&(y - y_p)' - a(y - y_p) \\
+&= (y' - ay) - (y_p' - ay_p) \\
 &= y' - ay - f.
 \end{aligned}
 $$
@@ -195,12 +198,101 @@ soit au bout d’environ $12{,}5$ minutes. Comme $e^{-0{,}1t}$ tend vers $0$, l
 
 [IMAGE_4]
 
+## VI. Se ramener à une équation $y' = ay + b$
+
+::: methode Changement de fonction
+Certaines équations ne sont pas de la forme $y' = ay + b$, par exemple parce qu’elles contiennent $y^2$. L’énoncé propose alors une nouvelle fonction $z$, exprimée à l’aide de $y$ :
+1. on exprime $z'$ à l’aide de $y$ et de $y'$, puis on remplace $y'$ grâce à l’équation ;
+2. on obtient une équation $z' = az + b$, que l’on résout avec la condition initiale traduite pour $z$ ;
+3. on revient à $y$ en inversant la relation entre $y$ et $z$.
+:::
+
+::: exemple Le modèle logistique
+On cherche une fonction $y$ strictement positive sur $\mathbb{R}$ telle que $y' = y(1 - y)$ et $y(0) = \frac{1}{2}$. On pose $z = \frac{1}{y}$.
+- La dérivée de $\frac{1}{y}$ est $-\frac{y'}{y^2}$, donc :
+$$
+\begin{aligned}
+z' &= -\frac{y'}{y^2} = -\frac{y(1 - y)}{y^2} \\
+&= -\frac{1}{y} + 1 = -z + 1
+\end{aligned}
+$$
+- Les solutions de $z' = -z + 1$ sont les fonctions $x \mapsto Ce^{-x} + 1$. La condition $z(0) = \frac{1}{y(0)} = 2$ donne $C = 1$.
+- On revient à $y$ : pour tout réel $x$, $y(x) = \dfrac{1}{1 + e^{-x}}$.
+
+La courbe a une forme en « S » : $y$ tend vers $0$ en $-\infty$ et vers $1$ en $+\infty$. C’est le modèle d’une population limitée par les ressources du milieu.
+:::
+
+[IMAGE_6]
+
+::: attention
+La dérivée de $\frac{1}{y}$ est $-\frac{y'}{y^2}$, et non $\frac{1}{y'}$. Et l’on n’oublie pas de revenir à $y$ à la fin : la question porte sur $y$, pas sur $z$.
+:::
+
+## VII. Méthode d’Euler
+
+::: definition Principe de la méthode
+Pour une fonction $f$ dérivable et un petit pas $h \gt 0$, l’approximation affine donne $f(x + h) \approx f(x) + hf'(x)$ : on avance le long de la tangente. Si $f$ est solution de $y' = ay + b$, on remplace $f'(x)$ par $af(x) + b$. Partant de $y_0 = f(x_0)$, on construit des valeurs approchées $y_n$ de $f(x_0 + nh)$ :
+$$y_{n+1} = y_n + h(ay_n + b)$$
+:::
+
+::: exemple
+Pour $y' = y$ avec $y(0) = 1$, la solution est la fonction exponentielle. Avec $h = 0{,}25$ : $y_{n+1} = y_n + 0{,}25y_n = 1{,}25y_n$, donc $y_n = 1{,}25^n$. Après $4$ pas, on arrive en $x = 1$ avec $y_4 = 1{,}25^4 \approx 2{,}44$, valeur approchée de $e \approx 2{,}72$.
+:::
+
+[IMAGE_7]
+
+::: remarque Précision de la méthode
+Sur la figure, la ligne brisée suit des tangentes successives. La courbe de $\exp$ est convexe, donc au-dessus de ses tangentes : ici, la méthode donne des valeurs approchées par défaut. L’approximation s’améliore quand le pas diminue : avec $h = 0{,}1$, on obtient $1{,}1^{10} \approx 2{,}59$ ; avec $h = 0{,}01$, $1{,}01^{100} \approx 2{,}70$.
+:::
+
+La fonction Python ci-dessous applique $n$ fois la méthode d’Euler à l’équation $y' = ay + b$, à partir de la valeur $y_0$ :
+
+```python
+def euler(a, b, y0, h, n):
+    y = y0
+    for k in range(n):
+        y = y + h * (a * y + b)
+    return y
+```
+
+Par exemple, `euler(1, 0, 1, 0.1, 10)` renvoie $1{,}1^{10} \approx 2{,}5937$.
+
+## VIII. Méthodes du bac
+
+::: methode Lire une équation écrite autrement
+On isole toujours $y'$ avant de lire $a$ et $b$. Par exemple, $3y' - 6y = 12$ s’écrit $y' = 2y + 4$, de solution constante $-2$ ; et $y' + y = 1$ s’écrit $y' = -y + 1$, de solution constante $1$.
+:::
+
+::: methode Retrouver l’équation à partir des solutions
+Si les solutions sont les fonctions $x \mapsto Ce^{ax} + k$, alors $a$ se lit dans l’exponentielle et $k = -\frac{b}{a}$ est la solution constante, d’où $b = -ak$. Par exemple, les fonctions $x \mapsto Ce^{-2x} + 3$ sont les solutions de $y' = -2y + 6$.
+:::
+
+::: methode Une condition ailleurs qu’en $0$
+Si la condition est $y(x_0) = y_0$ avec $x_0 \neq 0$, on écrit $Ce^{ax_0} - \frac{b}{a} = y_0$ et on isole $C$ en divisant par $e^{ax_0}$. Par exemple, pour $y' = y$ et $y(1) = 3$ : $Ce = 3$, donc $C = \frac{3}{e}$ et $y(x) = 3e^{x - 1}$.
+:::
+
+::: exemple Retrouver $a$ et $b$ à partir d’une courbe
+La courbe d’une solution de $y' = ay + b$ admet la droite d’équation $y = 3$ pour asymptote en $+\infty$, et elle passe par le point $(0\,;1)$ avec une tangente de coefficient directeur $4$.
+- La limite $3$ est la solution constante : $-\frac{b}{a} = 3$, donc $b = -3a$.
+- En $0$, l’équation donne $y'(0) = a \times y(0) + b$, soit $4 = a + b$.
+- En remplaçant $b$ par $-3a$ : $a - 3a = 4$, donc $a = -2$ et $b = 6$.
+
+L’équation est $y' = -2y + 6$. On vérifie la cohérence : $a \lt 0$, donc toutes les solutions tendent bien vers $3$.
+:::
+
+::: exemple Vrai ou faux
+1. « Si $f$ et $g$ sont solutions de $y' = 2y$, alors $f + g$ aussi. » **Vrai** : $(f + g)' = 2f + 2g = 2(f + g)$.
+2. « Si $f$ et $g$ sont solutions de $y' = 2y + 1$, alors $f + g$ aussi. » **Faux** : la fonction constante $-\frac{1}{2}$ est solution, mais la somme $-1$ ne l’est pas, car $0 \neq 2 \times (-1) + 1$.
+3. « Toute solution de $y' = 0{,}5y + 1$ tend vers $-2$ en $+\infty$. » **Faux** : ici $a = 0{,}5 \gt 0$ ; seule la solution constante $-2$ a cette limite, les autres tendent vers $+\infty$ ou vers $-\infty$.
+:::
+
 ::: retenir
 - $y' = ay$ : solutions $x \mapsto Ce^{ax}$.
 - $y' = ay + b$ ($a \neq 0$) : solutions $x \mapsto Ce^{ax} - \frac{b}{a}$, où $-\frac{b}{a}$ est la solution constante.
 - $y' = ay + f$ : solutions $y_p + Ce^{ax}$, où $y_p$ est une solution particulière.
 - Une condition initiale détermine $C$, donc une unique solution.
 - Si $a \lt 0$, toutes les solutions tendent vers la solution constante.
+- Méthode d’Euler de pas $h$ : $y_{n+1} = y_n + h(ay_n + b)$.
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

@@ -1,161 +1,211 @@
 # -*- coding: utf-8 -*-
-"""Vérification de tous les résultats de la notion 166 (cours, fiche, exercices)."""
-from math import gcd
-from fractions import Fraction
-from sympy import factorint, isprime, divisors, primerange
+"""Début commun des scripts verif_<id>.py (assemblés par creer_verif.py).
 
-def lcm(*xs):
-    r = 1
-    for x in xs:
-        r = r * x // gcd(r, x)
-    return r
+Charge le cours, la fiche et les exercices du dossier de la notion, et fournit :
+  ok(condition, message)          contrôle (arrêt au premier échec, avec le message)
+  r(x, d)                         arrondi « demi vers le haut » à d décimales
+  egal(x, attendu, d, message)    x arrondi à d décimales doit valoir attendu
+  sci(x, mantisse, ch, message)   x en écriture scientifique : mantisse à ch chiffres significatifs
+  bilan("2 H2 + O2 -> 2 H2O")     équation chimique équilibrée (éléments et charges)
+Le milieu (propre à la notion) recalcule TOUTES les valeurs du texte ; la fin (verif_pied.py)
+contrôle la structure et la largeur des formules, puis affiche « TOUT EST JUSTE : n contrôles. »
+"""
+import contextlib
+import io
+import re
+from collections import Counter
+from pathlib import Path
 
-def ok(cond, msg):
-    assert cond, msg
-    print("OK", msg)
-
-# ---------------- cours / fiche
-ok(36 == 4 * 9, "36 = 4 x 9")
-ok(divisors(36) == [1, 2, 3, 4, 6, 9, 12, 18, 36], "diviseurs de 36")
-ok(sum(map(int, "4512")) == 12 and 4512 % 3 == 0, "4512 divisible par 3")
-ok(isprime(97) and all(97 % p for p in (2, 3, 5, 7)) and 11**2 > 97, "97 premier")
-ok(factorint(84) == {2: 2, 3: 1, 7: 1} and factorint(126) == {2: 1, 3: 2, 7: 1}, "84, 126")
-ok(Fraction(84, 126) == Fraction(2, 3), "84/126 = 2/3")
-ok(gcd(84, 126) == 42 and 84 // 42 == 2 and 126 // 42 == 3, "bouquets 42 (2 roses, 3 tulipes)")
-ok(factorint(360) == {2: 3, 3: 2, 5: 1}, "360 = 2^3 3^2 5")
-ok(360 == 2 * 180 and 180 == 2 * 90 and 90 == 2 * 45 and 45 == 3 * 15 and 15 == 3 * 5, "arbre 360")
-pr = list(primerange(1, 101))
-ok(len(pr) == 25 and pr[-1] == 97, "25 premiers < 100")
-ok(7**2 < 100 < 11**2, "crible : 2, 3, 5, 7 suffisent")
-
-# ---------------- 1923 algorithmique
-def est_multiple(a, b):
-    return a % b == 0
-def est_premier(n, trace=None):
-    if n < 2:
-        return False
-    i = 2
-    while i * i <= n:
-        if trace is not None:
-            trace.append(i)
-        if n % i == 0:
-            return False
-        i = i + 1
-    return True
-ok(est_multiple(84, 7) and 84 == 7 * 12, "1923 Q1")
-ok(not est_multiple(85, 7) and 85 == 7 * 12 + 1, "1923 Q2")
-ok(est_multiple(0, 5), "1923 Q3")
-t = []; r = est_premier(49, t)
-ok(r is False and t == [2, 3, 4, 5, 6, 7], "1923 Q4 i = 2..7")
-t = []; r = est_premier(97, t)
-ok(r is True and t == [2, 3, 4, 5, 6, 7, 8, 9], "1923 Q5 i = 2..9")
-
-# ---------------- 1916 division euclidienne
-ok(divmod(125, 7) == (17, 6), "1916 Q1")
-ok(156 % 12 == 0 and 156 == 12 * 13, "1916 Q2")
-ok(divmod(83, 9) == (9, 2), "1916 Q3")
-ok(max(m for m in range(0, 71, 8)) == 64, "1916 Q4")
-ok(divmod(2024, 9) == (224, 8) and sum(map(int, "2024")) == 8, "1916 Q5")
-
-# ---------------- 1915
-ok(72 == 9 * 8 and 65 == 8 * 8 + 1, "1915 Q1-2")
-ok(divisors(24) == [1, 2, 3, 4, 6, 8, 12, 24], "1915 Q3")
-ok(54 == 6 * 9 and 203 == 7 * 29, "1915 Q4-5")
-
-# ---------------- 1918 critères
-ok([d for d in (2, 3, 4, 5, 6, 9, 10) if 7290 % d == 0] == [2, 3, 5, 6, 9, 10], "1918 Q1")
-ok(1428 % 4 == 0 and 1428 % 6 == 0 and 1428 % 9 != 0, "1918 Q2")
-ok([a for a in range(10) if (240 + a) % 3 == 0] == [0, 3, 6, 9], "1918 Q3")
-ok([b for b in range(10) if (305 + 10 * b) % 9 == 0] == [1], "1918 Q4")
-ok(all(5040 % d == 0 for d in (4, 6, 10)), "1918 Q5")
-
-# ---------------- 1920 décompositions
-ok(factorint(84) == {2: 2, 3: 1, 7: 1}, "1920 Q1")
-ok(factorint(120) == {2: 3, 3: 1, 5: 1} and 120 == 2 * 60 and 60 == 2 * 30 and 30 == 2 * 15, "1920 Q2 (arbre)")
-ok(factorint(45) == {3: 2, 5: 1} and factorint(210) == {2: 1, 3: 1, 5: 1, 7: 1}, "1920 Q3-4")
-ok([d for d in divisors(60) if d > 10] == [12, 15, 20, 30, 60], "1920 Q5")
-
-# ---------------- 1924 preuves
-couples = [(a, b) for a in range(10) for b in range(10) if (7020 + 100 * a + b) % 12 == 0]
-ok(sorted(couples) == sorted([(0, 0), (3, 0), (6, 0), (9, 0), (2, 4), (5, 4), (8, 4), (1, 8), (4, 8), (7, 8)]), "1924 Q3 (10 couples)")
-ok(sorted(7020 + 100 * a + b for a, b in couples) == [7020, 7128, 7224, 7320, 7428, 7524, 7620, 7728, 7824, 7920], "1924 Q3 nombres")
-ok(sum(d for d in divisors(6) if d < 6) == 6, "1924 Q2")
-ok(all((n * n - 1) % 8 == 0 for n in range(1, 2000, 4)), "1924 Q4")
-ok(all((n * n) % 9 == 0 for n in range(0, 3000, 3)), "1924 Q5")
-
-# ---------------- 1919 primalité
-ok(isprime(29) and 5**2 <= 29 < 6**2, "1919 Q1")
-ok(91 == 7 * 13, "1919 Q2")
-ok(isprime(97) and divmod(97, 7) == (13, 6), "1919 Q3")
-ok([n for n in (21, 23, 25, 29, 31) if isprime(n)] == [23, 29, 31], "1919 Q4")
-ok(121 == 11**2, "1919 Q5")
-
-# ---------------- 1917 parité
-ok(38 == 2 * 19 and 57 == 2 * 28 + 1, "1917 Q1-2")
-ok(all((2 * k + 1)**2 == 2 * (2 * k * k + 2 * k) + 1 for k in range(-50, 50)), "1917 Q5")
-
-# ---------------- 1921 PGCD
-for (a, b, f) in ((84, 126, Fraction(2, 3)), (45, 60, Fraction(3, 4)), (150, 210, Fraction(5, 7)), (168, 252, Fraction(2, 3))):
-    ok(Fraction(a, b) == f, f"1921 {a}/{b} = {f}")
-ok(gcd(84, 126) == 42 and gcd(45, 60) == 15 and gcd(150, 210) == 30 and gcd(168, 252) == 84, "1921 PGCD")
-ok(gcd(72, 120) == 24 and factorint(72) == {2: 3, 3: 2}, "1921 Q3")
-ok(factorint(150) == {2: 1, 3: 1, 5: 2} and factorint(168) == {2: 3, 3: 1, 7: 1} and factorint(252) == {2: 2, 3: 2, 7: 1}, "1921 décompositions")
-
-# ---------------- 1922 PPCM
-ok(lcm(12, 18) == 36 and lcm(45, 60) == 180, "1922 Q1-2")
-ok(min(n for n in range(201, 1000) if n % 9 == 0 and n % 14 == 0) == 252 and lcm(9, 14) == 126, "1922 Q3")
-ok(Fraction(1, 6) + Fraction(1, 8) == Fraction(7, 24) and lcm(6, 8) == 24, "1922 Q4")
-ok(lcm(6, 8, 9) == 72, "1922 Q5")
-
-# ---------------- 1925 kermesse
-ok(gcd(84, 126) == 42, "1925 Q1-2")
-communs = [t for t in range(0, 181) if t % 12 == 0 and t % 18 == 0]
-ok(communs == [0, 36, 72, 108, 144, 180], "1925 Q3-4 (6 clignotements)")
-ok(min(n for n in range(100, 1000) if n % 90 == 0) == 180, "1925 Q5")
-# ================= finition 2026-11-02
-import sympy as sp
-
-# 1914 (réécrit) : somme de deux multiples
-ok(35 == 7 * 5 and 56 == 7 * 8 and 35 + 56 == 91 == 7 * 13, "1914 Q1")
-k, kp, a = sp.symbols("k kp a", integer=True)
-ok(sp.expand(7 * k + 7 * kp - 7 * (k + kp)) == 0, "1914 Q2")
-ok(sp.expand(k * a + kp * a - (k + kp) * a) == 0, "1914 Q3")
-ok(7007 == 7 * 1001 and 140 == 7 * 20 and 7007 + 140 == 7147 == 7 * 1021 and 7007 - 140 == 6867 == 7 * 981, "1914 Q4")
-ok((3 + 4) % 7 == 0 and 3 % 7 and 4 % 7, "1914 Q5 contre-exemple")
-ok(all((7 * x + 7 * y) % 7 == 0 for x in range(-20, 20) for y in range(-20, 20)), "1914 balayage")
+ICI = Path(__file__).resolve().parent
+COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
+FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
+EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TOUT = COURS + FICHE + EXOS
+TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
+OK = [0]
 
 
-# 1923 Q6 et cours : fonction plus_grand_multiple (exécutée)
-def plus_grand_multiple(a, b):
-    m = 0
-    while m + a <= b:
-        m = m + a
-    return m
+def ok(c, m):
+    if not c:
+        raise AssertionError(m)
+    OK[0] += 1
 
 
-ok(plus_grand_multiple(8, 70) == 64 and 8 * 8 == 64 and 8 * 9 == 72 > 70, "1923 Q6 / 1916 Q4 figure")
-ok(all(plus_grand_multiple(a_, b_) == (b_ // a_) * a_ for a_ in range(1, 15) for b_ in range(0, 120)), "plus_grand_multiple")
-vals = []
-m = 0
-while m + 8 <= 70:
-    vals.append(m)
-    m += 8
-vals.append(m)
-ok(vals == [0, 8, 16, 24, 32, 40, 48, 56, 64], "1923 Q6 valeurs de m")
+def r(x, d):
+    return float(f"{x + 1e-12:.{d}f}")
 
-# 1915 Q3 (figure) : rectangles de 24
-ok(divisors(24) == [1, 2, 3, 4, 6, 8, 12, 24] and all(24 == l * h for l, h in [(24, 1), (12, 2), (8, 3), (6, 4)]), "1915 figure")
 
-# 1919 (figure) : crible 20-39
-ok([n for n in range(20, 40) if isprime(n)] == [23, 29, 31, 37], "premiers 20-39")
-ok(all(any(n % p == 0 for p in (2, 3, 5)) for n in range(20, 40) if not isprime(n)), "composés 20-39 : 2, 3 ou 5")
-ok(7 ** 2 == 49 > 39, "inutile de tester 7")
+def egal(x, attendu, d, m=""):
+    ok(r(x, d) == attendu, f"{m} : {x} -> {r(x, d)} ≠ {attendu}")
 
-# 1917 (figure) et cours
-ok(7 == 2 * 3 + 1 and 5 == 2 * 2 + 1 and 12 == 2 * 6 and 8 == 2 * 4 and 9 == 2 * 4 + 1, "parité figures")
 
-# 1922 Q2 (figure) : feux 45 s / 60 s
-ok([t for t in range(1, 400) if t % 45 == 0 and t % 60 == 0][0] == 180 == lcm(45, 60), "feux 180 s")
-ok([t for t in range(0, 181) if t % 45 == 0] == [0, 45, 90, 135, 180] and [t for t in range(0, 181) if t % 60 == 0] == [0, 60, 120, 180], "frise feux")
+def sci(x, mant, ch=2, m=""):
+    ex = int(f"{x:e}".split("e")[1])
+    ok(r(x / 10 ** ex, ch - 1) == mant, f"{m} : {x:.4e} ≠ {mant}e{ex}")
 
-print("Tout est juste.")
+
+# ---------------------------------------------------------------- équations chimiques (mhchem)
+def espece(t):
+    """'Cr2O7^2-' -> (Counter des atomes, charge)."""
+    if t == "e-":
+        return Counter(), -1
+    if "^" in t:
+        corps, c = t.split("^")
+        q = int(c[:-1] or 1) * (1 if c[-1] == "+" else -1)
+    elif t[-1] in "+-":
+        corps, q = t[:-1], (1 if t[-1] == "+" else -1)
+    else:
+        corps, q = t, 0
+    at = re.findall(r"([A-Z][a-z]?)(\d*)", corps)
+    ok("".join(a + n for a, n in at) == corps, f"formule illisible : {t}")
+    cpt = Counter()
+    for a, n in at:
+        cpt[a] += int(n or 1)
+    return cpt, q
+
+
+def membre(s):
+    cpt, q = Counter(), 0
+    for terme in s.split(" + "):
+        terme = terme.strip()
+        m = re.fullmatch(r"(\d+)\s+(\S+)", terme)
+        k, sp = (int(m.group(1)), m.group(2)) if m else (1, terme)
+        c, qq = espece(sp)
+        for a in c:
+            cpt[a] += k * c[a]
+        q += k * qq
+    return cpt, q
+
+
+def bilan(eq):
+    g, d = re.split(r" -> | = ", eq)
+    return membre(g) == membre(d)
+
+
+def lance(code):
+    """Exécute un programme Python du texte et renvoie ce qu'il affiche."""
+    with contextlib.redirect_stdout(io.StringIO()) as s_:
+        exec(code, {})
+    return s_.getvalue().strip()
+
+
+BLOCS_PYTHON = re.findall(r"```python\n(.*?)```", TOUT, re.S)
+
+
+# ================================================================ contrôles propres à la notion 166
+# Notion 166 « Utiliser les notions de multiple, diviseur et de nombre premier » (Seconde) — reprise du 26/11
+# (programme 2026, 10 exercices au plus) : 3 Découverte, 5 Entraînement, 1 Problème, 1 DS.
+TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 5 + ["Problème"] * 1 + ["DS"] * 1
+SANS_FIGURE_ENONCE = {"1915", "1916", "1914", "1918", "1917", "1924", "1921", "7199", "1925", "7200"}
+# corrigés de calcul pur (critères, démonstrations algébriques, simplifications) : pas de schéma utile
+SANS_FIGURE_CORRIGE = {"1918", "1924", "1921"}
+
+import json
+import subprocess
+import sys
+
+for script, marque in (("verif_arith.py", "Tout est juste"), ("verif_ajouts_20261126.py", "TOUT EST JUSTE")):
+    res = subprocess.run([sys.executable, str(ICI / script)], capture_output=True, text=True, encoding="utf-8")
+    ok(res.returncode == 0 and marque in res.stdout, f"{script} : " + res.stdout[-600:] + res.stderr[-600:])
+
+corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
+for b_ in EXOS.split("\n===\n"):
+    if "Id: " not in b_:
+        continue
+    cle = re.search(r"^Id: (\S+)$", b_, re.M).group(1)
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", b_)})
+    ok(sorted(int(p) for p in corr["exercices"].get(cle, {})) == nums, f"{cle} : images du texte {nums} ≠ correspondance")
+    for p, v in corr["exercices"].get(cle, {}).items():
+        ok((ICI / "figures" / "images" / v["fichier"]).exists(), f"{cle} : image absente {v['fichier']}")
+for genre, txt in (("cours", COURS), ("fiches", FICHE)):
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", txt)})
+    ok(sorted(int(p) for v in corr[genre].values() for p in v) == nums, f"{genre} : images {nums}")
+ok(TITRE == "Utiliser les notions de multiple, diviseur et de nombre premier", f"titre {TITRE}")
+ok(len(COURS) >= 14000, f"cours : {len(COURS)} caractères")
+
+
+# ================================================================ fin commune (outils/chaine/verif_pied.py)
+# Nombre et types d'exercices attendus : à adapter en tête du milieu si besoin, par exemple
+#   TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2   (5e → CP, 10 exercices)
+try:
+    TYPES_ATTENDUS
+except NameError:
+    TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 4 + ["Problème"] * 3 + ["Type bac"] * 2
+
+# ---------------------------------------------------------------- structure
+titres = [t_ for t_ in re.findall(r"^=== (.+)$", EXOS, re.M) if t_.strip()]
+n_exos = len(TYPES_ATTENDUS)
+ok(len(titres) == n_exos and len(set(titres)) == n_exos, f"{n_exos} titres uniques attendus, {len(titres)} trouvés")
+types = [t_.split(" - ")[0] for t_ in titres]
+ok(types == TYPES_ATTENDUS, f"types : {types}")
+ok(len(re.findall(r"^Id: ", EXOS, re.M)) == n_exos, "un Id par exercice")
+ok(f"Titre: Résumé : {TITRE}" in FICHE, "titre de la fiche = « Résumé : » + titre du cours")
+ok("Fiche de synthèse dans l’onglet Fiches !" in COURS, "renvoi à la fiche à la fin du cours")
+ok("SWEELCO" not in TOUT.upper(), "jamais le nom SWEELCO")
+ok("Erreur fréquente\nErreur fréquente" not in EXOS and "::: attention\nErreur fréquente :" not in EXOS,
+   "format des erreurs fréquentes : « ::: attention Erreur fréquente »")
+for bloc in EXOS.split("\n===\n"):
+    nums = sorted({int(n) for n in re.findall(r"\[IMAGE_(\d+)\]", bloc)})
+    ok(nums == list(range(1, len(nums) + 1)), f"images non continues : {nums}")
+    if "Id: " not in bloc:
+        continue
+    ident = re.search(r"Id: (\S+)", bloc).group(1)
+    enonce = bloc.split("Énoncé:")[1].split("Étapes:")[0]
+    etapes = bloc.split("Étapes:")[1].split("Solution:")[0]
+    sol = bloc.split("Solution:")[1]
+    ok(("[IMAGE_" in enonce) != (ident in SANS_FIGURE_ENONCE), f"{ident} : figure de l'énoncé (liste SANS_FIGURE_ENONCE)")
+    ok("[IMAGE_" in etapes or ident in globals().get("SANS_FIGURE_CORRIGE", set()), f"{ident} : corrigé sans schéma")
+    nq = len(re.findall(r"^\d+\. ", enonce, re.M))
+    sections = re.split(r"^## Question \d+ : ", etapes, flags=re.M)[1:]
+    ok(nq == len(sections) == len(re.findall(r"^\d+\. ", sol, re.M)), f"{ident} : {nq} questions, corrigé et solution alignés")
+    for k, sec in enumerate(sections, 1):
+        ok(sec.count("::: methode") >= 1 and sec.count("::: etape") >= 1 and sec.count("::: resultat") == 1,
+           f"{ident} Q{k} incomplète (méthode, étape, résultat)")
+        ok(sec.index("::: methode") < sec.index("::: etape") < sec.index("::: resultat"), f"{ident} Q{k} ordre")
+        ok("::: attention Erreur fréquente" in sec, f"{ident} Q{k} sans erreur fréquente")
+    ok("::: retenir" in etapes, f"{ident} : pas de « retenir » à la fin des étapes")
+for t_ in (COURS, FICHE, EXOS):
+    for ligne in t_.splitlines():
+        if ligne.startswith("|"):
+            ok(ligne.count("|") <= 4, f"tableau trop large pour le téléphone : {ligne}")
+
+
+# ---------------------------------------------------------------- largeur des formules et du code (téléphone)
+def visible(s):
+    # Une matrice s’affiche ligne sous ligne : sa largeur est celle de sa ligne la plus large, entre parenthèses
+    # (correctif du 26/11 : avant, toutes les lignes étaient comptées bout à bout, plus le mot « pmatrix »).
+    s = re.sub(r"\\begin\{([pbvBV]?matrix)\}(.*?)\\end\{\1\}",
+               lambda m: "(" + max(m.group(2).split("\\\\"), key=lambda l: len(re.sub(r"\s|&", "", l))).replace("&", " ") + ")", s, flags=re.S)
+    s = re.sub(r"\\(begin|end)\{[a-zA-Z*]+\}", "", s)
+    s = re.sub(r"\\(mathrm|text|ce|operatorname)\{([^{}]*)\}", r"\2", s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                   lambda m: m.group(1) if len(m.group(1)) > len(m.group(2)) else m.group(2), s)
+    s = re.sub(r"\\(times|cdot|approx|leq|geq|le|ge|lt|gt|quad|qquad|longrightarrow|rightarrow|to|iff)\b", " x ", s)
+    s = re.sub(r"\\(eta|Delta|rho|tau|lambda|sigma|mu|pi|theta|omega|alpha|beta|gamma|varphi|phi|Pi|varepsilon|ell)\b", "x", s)
+    s = re.sub(r"\\(sin|cos|tan|log|ln|exp|sum)\b", "fff", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{,}", ",").replace("->", ">")
+    s = re.sub(r"[{}&^_\\]", "", s)
+    return len(s.replace(" ", ""))
+
+
+larges = []
+for nom, t_ in (("cours", COURS), ("fiche", FICHE), ("exercices", EXOS)):
+    for m in re.finditer(r"\$\$(.*?)\$\$", t_, re.S):
+        for ligne in m.group(1).split("\\\\"):
+            ligne = ligne.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "")
+            if visible(ligne) > 30:
+                larges.append(f"{nom} ({visible(ligne)}) : {ligne.strip()[:110]}")
+            OK[0] += 1
+    sans = re.sub(r"```.*?```", "", re.sub(r"\$\$.*?\$\$", "", t_, flags=re.S), flags=re.S)
+    for m in re.finditer(r"\$([^$\n]+)\$", sans):
+        if visible(m.group(1)) > 28:
+            larges.append(f"{nom} en ligne ({visible(m.group(1))}) : {m.group(1)[:110]}")
+        OK[0] += 1
+ok(not larges, "formules trop larges pour le téléphone :\n" + "\n".join(larges))
+for code in BLOCS_PYTHON:
+    for ligne in code.splitlines():
+        ok(len(ligne) <= 36, f"ligne de code trop longue (> 36) : {ligne!r}")
+
+print(f"TOUT EST JUSTE : {OK[0]} contrôles.")

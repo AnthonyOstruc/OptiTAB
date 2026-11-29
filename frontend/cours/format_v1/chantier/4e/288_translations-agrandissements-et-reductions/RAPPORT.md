@@ -78,3 +78,9 @@ Programme de 4e (cycle 4) couvert : translation (construire l'image d'un point o
 
 - Titres du cours et de la fiche inchangés ; les 21 titres d'exercices changent.
 - Une compilation `lualatex` est restée bloquée au démarrage, sans écrire de journal (probablement une contention avec les autres agents). Je l'ai arrêtée puis la figure a été recompilée. Aucun défaut d'outil durable.
+
+## Reprise des schémas — 17/11 13 h 46
+2 schémas : au cours, l'échelle 1/50 (8 cases de 1 cm ↔ 8 × 50 cm = 4 m, partie VI) ; corrigé 3677 Q6 (carré de côté doublé : 4 carrés de départ, aire × 4)
+
+## Passe finale — 18/11 09 h 22
+21 exercices, 249 contrôles justes, aucun résultat faux. Méthode et étape ajoutées à 4 questions qui n'avaient que le résultat (3675 Q2, 3679 Q5, 3683 Q5, 3684 Q3). Schéma 3680 : « 4 cm » et « 5 cm » ambigus dans le triangle → « 4 cm » contre [EF], « 5 cm » à l'extérieur de [FG] ; corrigé : tracé [FF'] masqué par le triangle image → remis au premier plan. 49 schémas relus (quadrillages recomptés).

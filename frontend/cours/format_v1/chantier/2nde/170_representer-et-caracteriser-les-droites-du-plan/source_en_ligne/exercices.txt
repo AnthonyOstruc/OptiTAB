@@ -1,6 +1,7 @@
 === Algorithmique - Fonctions Python : alignement et équation de droite
 Id: 2054
 Difficulté: medium
+Image: v1_n170_ex2054_1_ex_python_q1.png,v1_n170_ex2054_2_ex_python_q2.png,v1_n170_ex2054_3_ex_python_q5.png
 
 Énoncé: <!-- optitab:1 -->
 Un point est représenté par le couple de ses coordonnées, par exemple `A = (-1, 0)`. On considère les deux fonctions Python suivantes.
@@ -59,6 +60,8 @@ $$\det(\overrightarrow{AB}, \overrightarrow{AC}) = 3 \times 6 - 3 \times 6 = 0$$
 Le déterminant est nul : la fonction renvoie `True`, les trois points sont alignés.
 :::
 
+[IMAGE_1]
+
 ## Question 2 : Résultat de `alignes((0, 1), (2, 2), (4, 6))`
 
 ::: methode
@@ -77,6 +80,8 @@ $$\det(\overrightarrow{AB}, \overrightarrow{AC}) = 2 \times 5 - 1 \times 4 = 6$$
 ::: resultat
 $6 \neq 0$ : la fonction renvoie `False`, les points ne sont pas alignés.
 :::
+
+[IMAGE_2]
 
 ## Question 3 : Résultat de `equation_droite((-1, 0), (5, 6))`
 
@@ -144,6 +149,8 @@ $$-6x + 12 = 0 \iff x = 2$$
 `(-6, 0, 12)` : la droite a pour équation $x = 2$, elle est parallèle à l'axe des ordonnées (les deux points ont la même abscisse).
 :::
 
+[IMAGE_3]
+
 ## Question 6 : Pourquoi l'équation est-elle correcte ?
 
 ::: methode
@@ -168,6 +175,10 @@ $(-b\,;a) = (x_A - x_B\,;y_A - y_B)$, c'est le vecteur $-\overrightarrow{AB}$ : 
 L'équation renvoyée est celle de la droite passant par $A$ et dirigée par $\overrightarrow{AB}$ : c'est bien la droite $(AB)$.
 :::
 
+::: attention Erreur fréquente
+Croire que `alignes` compare des pentes : la fonction calcule un **déterminant**, ce qui marche aussi quand deux points ont la même abscisse (droite sans pente). Et `det == 0` renvoie un booléen, `True` ou `False`, pas un nombre.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. `True` (déterminant nul)
@@ -179,7 +190,7 @@ Solution:
 
 ===
 
-=== Découverte - Lire graphiquement pente et ordonnée à l'origine
+=== Découverte - Lire graphiquement pente et ordonnée à l’origine
 Id: 2046
 Difficulté: easy
 Image: v1_n170_ex2046_1_ex_lecture_enonce.png,v1_n170_ex2046_2_ex_lecture_corrige.png
@@ -300,10 +311,12 @@ Solution:
 === Découverte - Vecteur directeur et pente : calculs de base
 Id: 2045
 Difficulté: easy
-Image: v1_n170_ex2045_1_ex_vecteur_pente.png
+Image: v1_n170_ex2045_1_ex_vecteur_pente.png,v1_n170_ex2045_2_ex_vecteur_pente_enonce.png
 
 Énoncé: <!-- optitab:1 -->
 Dans un repère orthonormé, on considère les points $A(-2\,;3)$, $B(4\,;-1)$, $C(2\,;-5)$ et $D(2\,;4)$.
+
+[IMAGE_2]
 
 1. Calculer les coordonnées du vecteur $\overrightarrow{AB}$, puis donner un vecteur directeur de $(AB)$ à coordonnées plus simples.
 2. Calculer la pente $m$ de la droite $(AB)$.
@@ -398,6 +411,10 @@ $\det(\vec{u}, \vec{v}) = 3 \times (-2) - (-2) \times 5 = -6 + 10 = 4 \neq 0$ : 
 Les droites $(AB)$ et $\Delta$ ne sont pas parallèles : elles sont sécantes.
 :::
 
+::: attention Erreur fréquente
+Inverser l’ordre dans la pente : on calcule $\dfrac{y_B - y_A}{x_B - x_A}$, avec le **même** point en premier en haut et en bas ; mélanger les ordres changerait le signe de la pente.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $\overrightarrow{AB}\,(6\,;-4)$ ; vecteur directeur possible : $(3\,;-2)$
@@ -408,7 +425,7 @@ Solution:
 
 ===
 
-=== Entraînement - Alignement de trois points (déterminant)
+=== Entraînement - Alignement de trois points par le déterminant
 Id: 2051
 Difficulté: medium
 Image: v1_n170_ex2051_1_ex_align_q1.png,v1_n170_ex2051_2_ex_align_q2.png,v1_n170_ex2051_3_ex_align_q3.png
@@ -721,61 +738,6 @@ Solution:
 
 ===
 
-=== Entraînement - Droite passant par un point et parallèle
-Id: 2047
-Difficulté: easy
-Image: v1_n170_ex2047_1_ex_parallele.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la droite $d : y = -3x + 2$ et le point $B(0\,;5)$.
-
-1. Déterminer l'équation réduite de la droite $d'$ parallèle à $d$ passant par $B$.
-2. Le point $C(3\,;-4)$ appartient-il à $d'$ ?
-
-Étapes:
-
-<!-- optitab:1 -->
-[IMAGE_1]
-
-## Question 1 : Droite parallèle passant par $B$
-
-::: methode
-Deux droites parallèles ont la même pente : $d'$ a une équation de la forme $y = -3x + p$.
-:::
-
-::: etape Calcul de $p$
-$B(0\,;5)$ est sur $d'$ : $5 = -3 \times 0 + p$, donc $p = 5$.
-:::
-
-::: etape $B$ n'est pas sur $d$
-$-3 \times 0 + 2 = 2 \neq 5$ : $B \notin d$, donc $d'$ et $d$ sont parallèles et distinctes.
-:::
-
-::: resultat
-$d' : y = -3x + 5$
-:::
-
-## Question 2 : Le point $C(3\,;-4)$
-
-::: methode
-On remplace $x$ par $x_C$ dans l'équation de $d'$ et on compare avec $y_C$.
-:::
-
-::: etape Calcul
-$-3 \times 3 + 5 = -9 + 5 = -4$, et $y_C = -4$.
-:::
-
-::: resultat
-Les coordonnées de $C$ vérifient l'équation : $C \in d'$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $d' : y = -3x + 5$
-2. Oui, car $-3 \times 3 + 5 = -4$
-
-===
-
 === Entraînement - Droites parallèles, confondues ou sécantes
 Id: 2052
 Difficulté: medium
@@ -903,6 +865,10 @@ $d_8$ et $d_9$ sont sécantes au point $(2\,;2)$.
 
 [IMAGE_5]
 
+::: attention Erreur fréquente
+Conclure « parallèles » sans tester un point : deux droites parallèles peuvent être **confondues**. On vérifie si un point de l’une est sur l’autre.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Parallèles distinctes
@@ -910,393 +876,6 @@ Solution:
 3. Parallèles distinctes (toutes deux parallèles à l'axe des ordonnées)
 4. $3x + y - 5 = 0$
 5. Sécantes au point $(2\,;2)$
-
-===
-
-=== Entraînement - Lire une droite à partir de son équation
-Id: 2048
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Pour chaque droite, donner la pente $m$ et l'ordonnée à l'origine $p$ lorsqu'elles existent, ainsi qu'un vecteur directeur.
-
-1. $d_1 : y = -2x + 3$
-2. $d_2 : 3x - 2y + 6 = 0$
-3. $d_3 : 5x + 10y - 15 = 0$
-4. $d_4 : x = -4$
-5. Parmi les équations suivantes, lesquelles sont des équations de droites ?
-   - a) $y = \frac{3}{2}x - 1$
-   - b) $x^2 + y = 2$
-   - c) $2x - 6 = 0$
-   - d) $y = \frac{1}{x + 1}$
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : $d_1 : y = -2x + 3$
-
-::: methode
-Dans $y = mx + p$, on lit directement $m$ et $p$ ; le vecteur $(1\,;m)$ est un vecteur directeur.
-:::
-
-::: etape Lecture
-$m = -2$ et $p = 3$ ; vecteur directeur $(1\,;-2)$.
-:::
-
-::: resultat
-$m = -2$, $p = 3$, vecteur directeur $(1\,;-2)$.
-:::
-
-## Question 2 : $d_2 : 3x - 2y + 6 = 0$
-
-::: methode
-On isole $y$ pour obtenir l'équation réduite.
-:::
-
-::: etape Équation réduite
-$$
-\begin{aligned}
-3x - 2y + 6 = 0 &\iff 2y = 3x + 6 \\
-&\iff y = \frac{3}{2}x + 3
-\end{aligned}
-$$
-:::
-
-::: etape Vecteur directeur
-$\left(1\,;\frac{3}{2}\right)$, ou, en multipliant par $2$, $(2\,;3)$. On retrouve aussi $(-b\,;a) = (2\,;3)$.
-:::
-
-::: resultat
-$m = \frac{3}{2}$, $p = 3$, vecteur directeur $(2\,;3)$.
-:::
-
-## Question 3 : $d_3 : 5x + 10y - 15 = 0$
-
-::: methode
-On isole $y$.
-:::
-
-::: etape Équation réduite
-$$
-\begin{aligned}
-5x + 10y - 15 = 0 &\iff 10y = -5x + 15 \\
-&\iff y = -\frac{1}{2}x + \frac{3}{2}
-\end{aligned}
-$$
-:::
-
-::: etape Vecteur directeur
-$\left(1\,;-\frac{1}{2}\right)$, ou, en multipliant par $2$, $(2\,;-1)$.
-:::
-
-::: resultat
-$m = -\frac{1}{2}$, $p = \frac{3}{2}$, vecteur directeur $(2\,;-1)$.
-:::
-
-## Question 4 : $d_4 : x = -4$
-
-::: methode
-Une droite d'équation $x = k$ est parallèle à l'axe des ordonnées.
-:::
-
-::: etape Conséquences
-Elle n'a ni pente ni ordonnée à l'origine (elle ne coupe pas l'axe des ordonnées). Un vecteur directeur est $(0\,;1)$.
-:::
-
-::: resultat
-Pas de pente, pas d'ordonnée à l'origine ; vecteur directeur $(0\,;1)$.
-:::
-
-## Question 5 : Reconnaître une équation de droite
-
-::: methode
-Une équation de droite peut s'écrire $ax + by + c = 0$ avec $(a\,;b) \neq (0\,;0)$. Pour montrer qu'une courbe n'est pas une droite, il suffit de trouver trois de ses points non alignés.
-:::
-
-::: etape Cas a) et c)
-- a) $y = \frac{3}{2}x - 1$ est une équation réduite : c'est une droite.
-- c) $2x - 6 = 0 \iff x = 3$ : c'est une droite parallèle à l'axe des ordonnées.
-:::
-
-::: etape Cas b)
-Les points $(0\,;2)$, $(1\,;1)$ et $(-1\,;1)$ vérifient $x^2 + y = 2$. Avec $\overrightarrow{AB}\,(1\,;-1)$ et $\overrightarrow{AC}\,(-1\,;-1)$ : $\det = 1 \times (-1) - (-1) \times (-1) = -2 \neq 0$. Ces trois points ne sont pas alignés.
-:::
-
-::: etape Cas d)
-Les points $(0\,;1)$, $\left(1\,;\frac{1}{2}\right)$ et $\left(3\,;\frac{1}{4}\right)$ vérifient $y = \frac{1}{x + 1}$. Avec $\left(1\,;-\frac{1}{2}\right)$ et $\left(3\,;-\frac{3}{4}\right)$ : $\det = -\frac{3}{4} + \frac{3}{2} = \frac{3}{4} \neq 0$. Ces trois points ne sont pas alignés.
-:::
-
-::: resultat
-a) et c) sont des équations de droites ; b) et d) n'en sont pas.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $m = -2$, $p = 3$, vecteur directeur $(1\,;-2)$
-2. $y = \frac{3}{2}x + 3$ : $m = \frac{3}{2}$, $p = 3$, vecteur directeur $(2\,;3)$
-3. $y = -\frac{1}{2}x + \frac{3}{2}$ : $m = -\frac{1}{2}$, $p = \frac{3}{2}$, vecteur directeur $(2\,;-1)$
-4. Pas de pente ni d'ordonnée à l'origine ; vecteur directeur $(0\,;1)$
-5. a) et c)
-
-===
-
-=== Entraînement - Tracer une droite et tester l'appartenance d'un point
-Id: 2050
-Difficulté: medium
-Image: v1_n170_ex2050_1_ex_trace_q1.png,v1_n170_ex2050_2_ex_trace_q2.png,v1_n170_ex2050_3_ex_trace_q3.png,v1_n170_ex2050_4_ex_trace_q4.png,v1_n170_ex2050_5_ex_trace_q5.png
-
-Énoncé: <!-- optitab:1 -->
-Pour tracer une droite, il suffit d'en connaître deux points : on choisit des valeurs simples (souvent $x = 0$ ou $y = 0$). Pour savoir si un point est sur une droite, on remplace ses coordonnées dans l'équation.
-
-1. Donner deux points à coordonnées entières de la droite $d_1 : y = \frac{3}{2}x - 1$, puis la tracer.
-2. Déterminer les points d'intersection de $d_2 : 4x + 2y - 8 = 0$ avec les axes du repère, puis tracer $d_2$.
-3. Donner deux points de la droite $d_3 : x = 3$, puis la tracer.
-4. Le point $P(4\,;1)$ appartient-il à la droite $d_4 : y = -x + 5$ ?
-5. Pour $d_5 : x - 2y + 6 = 0$, calculer $y$ pour $x = 0$ puis pour $x = 4$, et tracer $d_5$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Deux points de $d_1 : y = \frac{3}{2}x - 1$
-
-::: methode
-On choisit des abscisses paires pour que $\frac{3}{2}x$ soit un entier.
-:::
-
-::: etape Pour $x = 0$
-$y = \frac{3}{2} \times 0 - 1 = -1$ : point $(0\,;-1)$.
-:::
-
-::: etape Pour $x = 2$
-$y = \frac{3}{2} \times 2 - 1 = 3 - 1 = 2$ : point $(2\,;2)$.
-:::
-
-::: resultat
-Deux points possibles : $(0\,;-1)$ et $(2\,;2)$.
-:::
-
-[IMAGE_1]
-
-## Question 2 : Intersections de $d_2$ avec les axes
-
-::: methode
-Sur l'axe des abscisses, $y = 0$ ; sur l'axe des ordonnées, $x = 0$.
-:::
-
-::: etape Avec l'axe des abscisses ($y = 0$)
-$4x - 8 = 0 \iff x = 2$ : point $(2\,;0)$.
-:::
-
-::: etape Avec l'axe des ordonnées ($x = 0$)
-$2y - 8 = 0 \iff y = 4$ : point $(0\,;4)$.
-:::
-
-::: resultat
-$d_2$ coupe les axes en $(2\,;0)$ et en $(0\,;4)$.
-:::
-
-[IMAGE_2]
-
-## Question 3 : Deux points de $d_3 : x = 3$
-
-::: methode
-Sur la droite $x = 3$, l'abscisse vaut toujours $3$ et l'ordonnée est quelconque.
-:::
-
-::: etape Choix de deux ordonnées
-$y = 0$ donne $(3\,;0)$ et $y = 2$ donne $(3\,;2)$.
-:::
-
-::: resultat
-Par exemple $(3\,;0)$ et $(3\,;2)$.
-:::
-
-[IMAGE_3]
-
-## Question 4 : $P(4\,;1)$ est-il sur $d_4$ ?
-
-::: methode
-On calcule $-x_P + 5$ et on compare avec $y_P$.
-:::
-
-::: etape Calcul
-$-4 + 5 = 1$ et $y_P = 1$.
-:::
-
-::: resultat
-Les coordonnées de $P$ vérifient l'équation : $P \in d_4$.
-:::
-
-[IMAGE_4]
-
-## Question 5 : Deux points de $d_5 : x - 2y + 6 = 0$
-
-::: methode
-On remplace $x$ par la valeur donnée et on résout l'équation d'inconnue $y$.
-:::
-
-::: etape Pour $x = 0$
-$0 - 2y + 6 = 0 \iff y = 3$ : point $(0\,;3)$.
-:::
-
-::: etape Pour $x = 4$
-$4 - 2y + 6 = 0 \iff 2y = 10 \iff y = 5$ : point $(4\,;5)$.
-:::
-
-::: resultat
-$d_5$ passe par $(0\,;3)$ et $(4\,;5)$ ; son équation réduite est $y = \frac{1}{2}x + 3$.
-:::
-
-[IMAGE_5]
-
-Solution:
-<!-- optitab:1 -->
-1. Par exemple $(0\,;-1)$ et $(2\,;2)$
-2. $(2\,;0)$ et $(0\,;4)$
-3. Par exemple $(3\,;0)$ et $(3\,;2)$
-4. Oui, car $-4 + 5 = 1$
-5. $(0\,;3)$ et $(4\,;5)$
-
-===
-
-=== Maîtrise - Point d'intersection : résoudre des systèmes de droites
-Id: 2053
-Difficulté: hard
-
-Énoncé: <!-- optitab:1 -->
-Le point d'intersection de deux droites sécantes a pour coordonnées la solution du système formé par leurs équations. Préciser à chaque fois le nombre de solutions (aucune, une ou une infinité).
-
-1. Résoudre le système $(S_1) : \begin{cases} 2x + y = 8 \\ x - y = 1 \end{cases}$
-2. Les droites $y = -2x + 3$ et $4x + 2y - 10 = 0$ se coupent-elles ? Justifier.
-3. Résoudre le système $(S_2) : \begin{cases} 3x - y + 6 = 0 \\ 6x - 2y + 12 = 0 \end{cases}$
-4. Résoudre le système $(S_3) : \begin{cases} y = x - 2 \\ y = \frac{1}{2}x + 1 \end{cases}$
-5. Déterminer le point d'intersection des droites $d_1 : x + 2y - 4 = 0$ et $d_2 : 3x - y - 5 = 0$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Résoudre $(S_1)$
-
-::: methode
-Combinaison : en additionnant les deux équations, $y$ disparaît.
-:::
-
-::: etape Addition des deux équations
-$$
-\begin{aligned}
-(2x + y) + (x - y) = 8 + 1 &\iff 3x = 9 \\
-&\iff x = 3
-\end{aligned}
-$$
-:::
-
-::: etape Calcul de $y$
-Dans $x - y = 1$ : $3 - y = 1$, donc $y = 2$.
-:::
-
-::: point Contrôle
-$2 \times 3 + 2 = 8$ et $3 - 2 = 1$.
-:::
-
-::: resultat
-Une unique solution : $S = \{(3\,;2)\}$.
-:::
-
-## Question 2 : Les droites se coupent-elles ?
-
-::: methode
-On met la seconde équation sous forme réduite et on compare les pentes.
-:::
-
-::: etape Équation réduite
-$$
-\begin{aligned}
-4x + 2y - 10 = 0 &\iff 2y = -4x + 10 \\
-&\iff y = -2x + 5
-\end{aligned}
-$$
-:::
-
-::: etape Comparaison
-Les deux droites ont la même pente $-2$, mais des ordonnées à l'origine différentes ($3 \neq 5$).
-:::
-
-::: resultat
-Elles sont parallèles et distinctes : elles ne se coupent pas, le système n'a aucune solution.
-:::
-
-## Question 3 : Résoudre $(S_2)$
-
-::: methode
-On compare les deux équations : sont-elles proportionnelles ?
-:::
-
-::: etape Comparaison
-En multipliant la première équation par $2$, on obtient exactement la seconde : $2(3x - y + 6) = 6x - 2y + 12$.
-:::
-
-::: resultat
-Les deux équations décrivent la même droite $y = 3x + 6$ : le système a une infinité de solutions, tous les couples $(x\,;3x + 6)$ avec $x$ réel.
-:::
-
-## Question 4 : Résoudre $(S_3)$
-
-::: methode
-Substitution : les deux équations donnent $y$, on égale les deux expressions.
-:::
-
-::: etape Équation en $x$
-$$
-\begin{aligned}
-x - 2 = \frac{1}{2}x + 1 &\iff x - \frac{1}{2}x = 3 \\
-&\iff \frac{1}{2}x = 3 \\
-&\iff x = 6
-\end{aligned}
-$$
-:::
-
-::: etape Calcul de $y$
-$y = 6 - 2 = 4$ ; contrôle : $\frac{1}{2} \times 6 + 1 = 4$.
-:::
-
-::: resultat
-Une unique solution : $S = \{(6\,;4)\}$.
-:::
-
-## Question 5 : Intersection de $d_1$ et $d_2$
-
-::: methode
-Substitution : on isole $y$ dans l'équation de $d_2$, puis on remplace dans celle de $d_1$.
-:::
-
-::: etape Isoler $y$
-$3x - y - 5 = 0 \iff y = 3x - 5$
-:::
-
-::: etape Remplacer dans $d_1$
-$$
-\begin{aligned}
-x + 2(3x - 5) - 4 = 0 &\iff 7x - 14 = 0 \\
-&\iff x = 2
-\end{aligned}
-$$
-:::
-
-::: etape Calcul de $y$
-$y = 3 \times 2 - 5 = 1$ ; contrôle dans $d_1$ : $2 + 2 \times 1 - 4 = 0$.
-:::
-
-::: resultat
-$d_1$ et $d_2$ se coupent au point $(2\,;1)$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Une solution : $(3\,;2)$
-2. Non : droites parallèles distinctes, aucune solution
-3. Infinité de solutions : les couples $(x\,;3x + 6)$
-4. Une solution : $(6\,;4)$
-5. $(2\,;1)$
 
 ===
 
@@ -1308,8 +887,8 @@ Image: v1_n170_ex3740_1_ex_location.png
 Énoncé: <!-- optitab:1 -->
 Une agence loue des vélos électriques avec deux tarifs.
 
-- Tarif A : le prix est une fonction affine de la durée ; un client a payé $15$ € pour $2$ h, un autre $21$ € pour $6$ h.
-- Tarif B : $3$ € par heure, sans autres frais.
+- Tarif A : le prix est une fonction affine de la durée ; un client a payé $15$ € pour $2$ h, un autre $21$ € pour $6$ h.
+- Tarif B : $3$ € par heure, sans autres frais.
 
 Dans un repère, on représente le prix $y$ (en euros) en fonction de la durée $x$ (en heures) : le tarif A par une droite $d_A$, le tarif B par une droite $d_B$.
 
@@ -1351,15 +930,15 @@ La pente est l'augmentation de $y$ quand $x$ augmente de $1$ ; l'ordonnée à l'
 :::
 
 ::: etape Pente
-Quand la durée augmente de $1$ h, le prix augmente de $1{,}50$ € : c'est le prix de chaque heure.
+Quand la durée augmente de $1$ h, le prix augmente de $1{,}50$ € : c'est le prix de chaque heure.
 :::
 
 ::: etape Ordonnée à l'origine
-Pour $0$ h, le prix serait de $12$ € : ce sont des frais fixes.
+Pour $0$ h, le prix serait de $12$ € : ce sont des frais fixes.
 :::
 
 ::: resultat
-Tarif A : $12$ € de frais fixes, puis $1{,}50$ € par heure.
+Tarif A : $12$ € de frais fixes, puis $1{,}50$ € par heure.
 :::
 
 ## Question 3 : La droite $d_B$
@@ -1396,7 +975,7 @@ $y = 3 \times 8 = 24$ ; contrôle : $1{,}5 \times 8 + 12 = 24$.
 :::
 
 ::: resultat
-$d_A$ et $d_B$ se coupent au point $(8\,;24)$ : pour $8$ h, les deux tarifs coûtent $24$ €.
+$d_A$ et $d_B$ se coupent au point $(8\,;24)$ : pour $8$ h, les deux tarifs coûtent $24$ €.
 :::
 
 ## Question 5 : Le tarif le plus avantageux
@@ -1418,32 +997,36 @@ Donc le tarif B est moins cher pour une durée inférieure à $8$ h, et plus che
 :::
 
 ::: resultat
-Moins de $8$ h : tarif B ; exactement $8$ h : même prix ($24$ €) ; plus de $8$ h : tarif A.
+Moins de $8$ h : tarif B ; exactement $8$ h : même prix ($24$ €) ; plus de $8$ h : tarif A.
+:::
+
+::: attention Erreur fréquente
+Confondre la pente et l’ordonnée à l’origine : $12$ € est le prix pour $0$ h (frais fixes), et $1{,}50$ € est le prix de **chaque** heure supplémentaire.
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. $d_A : y = 1{,}5x + 12$
-2. $1{,}50$ € par heure et $12$ € de frais fixes
+2. $1{,}50$ € par heure et $12$ € de frais fixes
 3. $d_B : y = 3x$ ; pentes différentes, droites sécantes
 4. $(8\,;24)$
-5. Tarif B pour moins de $8$ h, tarif A pour plus de $8$ h, égalité à $8$ h ($24$ €)
+5. Tarif B pour moins de $8$ h, tarif A pour plus de $8$ h, égalité à $8$ h ($24$ €)
 
 ===
 
-=== Problème - Tarifs d'un musée : mettre en équations un système
+=== Problème - Tarifs d’un musée et système d’équations
 Id: 3739
 Difficulté: medium
 Image: v1_n170_ex3739_1_ex_systeme_tarifs.png
 
 Énoncé: <!-- optitab:1 -->
-Un musée pratique un tarif adulte et un tarif enfant. Un groupe de $5$ adultes et $3$ enfants a payé $63$ € ; un autre groupe de $2$ adultes et $4$ enfants a payé $42$ €. On note $a$ le prix d'un billet adulte et $e$ le prix d'un billet enfant, en euros.
+Un musée pratique un tarif adulte et un tarif enfant. Un groupe de $5$ adultes et $3$ enfants a payé $63$ € ; un autre groupe de $2$ adultes et $4$ enfants a payé $42$ €. On note $a$ le prix d'un billet adulte et $e$ le prix d'un billet enfant, en euros.
 
 1. Traduire l'énoncé par un système de deux équations d'inconnues $a$ et $e$.
 2. Justifier, sans le résoudre, que ce système a une unique solution.
 3. Résoudre le système par combinaison.
 4. Interpréter graphiquement la solution.
-5. Le musée propose un « pass famille » à $33$ € pour $2$ adultes et $3$ enfants. Est-il avantageux ?
+5. Le musée propose un « pass famille » à $33$ € pour $2$ adultes et $3$ enfants. Est-il avantageux ?
 
 Étapes:
 
@@ -1506,7 +1089,7 @@ $5 \times 9 + 3 \times 6 = 45 + 18 = 63$ et $2 \times 9 + 4 \times 6 = 18 + 24 =
 :::
 
 ::: resultat
-$S = \{(9\,;6)\}$ : un billet adulte coûte $9$ € et un billet enfant $6$ €.
+$S = \{(9\,;6)\}$ : un billet adulte coûte $9$ € et un billet enfant $6$ €.
 :::
 
 ::: attention
@@ -1532,23 +1115,23 @@ La solution du système est le couple des coordonnées du point d'intersection d
 ## Question 5 : Le pass famille
 
 ::: methode
-On calcule le prix normal pour $2$ adultes et $3$ enfants, puis on compare avec $33$ €.
+On calcule le prix normal pour $2$ adultes et $3$ enfants, puis on compare avec $33$ €.
 :::
 
 ::: etape Prix normal
-$2 \times 9 + 3 \times 6 = 18 + 18 = 36$ €
+$2 \times 9 + 3 \times 6 = 18 + 18 = 36$ €
 :::
 
 ::: resultat
-$33 \lt 36$ : le pass famille est avantageux, il fait économiser $3$ €.
+$33 \lt 36$ : le pass famille est avantageux, il fait économiser $3$ €.
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. $5a + 3e = 63$ et $2a + 4e = 42$
 2. $5 \times 4 - 2 \times 3 = 14 \neq 0$ : une unique solution
-3. $a = 9$ et $e = 6$ : billet adulte $9$ €, billet enfant $6$ €
+3. $a = 9$ et $e = 6$ : billet adulte $9$ €, billet enfant $6$ €
 4. Les deux droites se coupent au point $(9\,;6)$
-5. Oui : $36$ € au tarif normal, soit $3$ € d'économie
+5. Oui : $36$ € au tarif normal, soit $3$ € d'économie
 
 ===

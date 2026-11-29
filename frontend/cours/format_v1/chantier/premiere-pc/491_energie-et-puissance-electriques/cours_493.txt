@@ -1,0 +1,293 @@
+Titre: Énergie et puissance électriques
+
+<!-- optitab:1 -->
+::: objectifs
+Relier l’intensité d’un courant au débit de charges électriques ; modéliser une source réelle de tension par une source idéale associée à une résistance ; calculer une puissance et une énergie électriques ; exploiter l’effet Joule ; établir un bilan de puissance et calculer le rendement d’un convertisseur.
+:::
+
+::: prerequis
+- Circuit électrique, dipôles, branchement en série et en dérivation (collège).
+- Loi d’Ohm $U = R I$ pour un conducteur ohmique ; loi des mailles et loi des nœuds.
+- Puissances de dix, conversions d’unités de temps.
+:::
+
+Un téléphone qui se recharge, une bouilloire qui chauffe l’eau, une ligne à haute tension qui alimente une ville : dans tous ces cas, de l’énergie est transportée par un courant électrique, puis convertie en une autre forme. Ce chapitre explique ce qui circule dans un fil, comment se comporte une vraie pile, et comment calculer la puissance et l’énergie mises en jeu, y compris la part perdue en chaleur.
+
+## I. Le courant électrique
+
+### 1. Les porteurs de charge
+
+::: definition Porteurs de charge électrique
+Un courant électrique est un déplacement d’ensemble de particules chargées, appelées **porteurs de charge** :
+- dans un métal (cuivre, aluminium), ce sont des **électrons libres**, de charge $-e$ ;
+- dans une solution (électrolyte), ce sont des **ions**, positifs et négatifs, qui se déplacent en sens opposés.
+
+La charge élémentaire vaut $e = 1{,}6 \times 10^{-19}$ C (coulomb).
+:::
+
+::: propriete Sens conventionnel du courant
+Par convention, le courant circule à l’extérieur du générateur de sa borne $+$ vers sa borne $-$. Dans un métal, les électrons, chargés négativement, se déplacent **dans le sens opposé** au sens conventionnel du courant.
+:::
+
+[IMAGE_1]
+
+::: remarque Une convention historique
+Le sens du courant a été fixé au XIXe siècle, bien avant la découverte de l’électron en 1897. On a choisi par hasard le mauvais sens pour les électrons, mais la convention est restée : elle ne change rien aux calculs.
+:::
+
+### 2. Intensité et débit de charges
+
+::: definition Intensité d’un courant continu
+L’intensité $I$ d’un courant continu est le **débit de charges électriques** à travers une section du circuit. Si une charge $Q$ traverse cette section pendant la durée $\Delta t$ :
+$$I = \dfrac{Q}{\Delta t}$$
+avec $I$ en ampères (A), $Q$ en coulombs (C) et $\Delta t$ en secondes (s).
+:::
+
+::: methode Compter les électrons qui traversent un fil
+1. **Calculer** la charge qui traverse la section : $Q = I \times \Delta t$, avec $\Delta t$ en secondes.
+2. **Diviser** par la charge élémentaire : $N = \dfrac{Q}{e}$.
+3. **Vérifier** l’ordre de grandeur : pour des courants usuels, $N$ est gigantesque, de l’ordre de $10^{18}$ à $10^{20}$ par seconde.
+:::
+
+::: exemple Une lampe de bureau
+Une lampe est traversée par un courant de $0{,}20$ A pendant $1$ minute. La charge qui traverse une section du fil vaut $Q = 0{,}20 \times 60 = 12$ C, soit $N = \dfrac{12}{1{,}6 \times 10^{-19}} = 7{,}5 \times 10^{19}$ électrons.
+:::
+
+::: exemple L’unité ampère-heure
+La capacité d’une batterie s’exprime souvent en ampères-heures (Ah) : c’est la charge qu’elle peut faire circuler. Comme $1\ \mathrm{Ah} = 1\ \mathrm{A} \times 3\,600\ \mathrm{s}$, on a $1\ \mathrm{Ah} = 3\,600$ C. Une batterie de $4\,000$ mAh peut donc faire circuler $4{,}0 \times 3\,600 = 14\,400$ C.
+:::
+
+::: remarque Ordres de grandeur d’intensités
+Diode électroluminescente : quelques dizaines de milliampères ; lampe de bureau : quelques dixièmes d’ampère ; bouilloire ou four : environ $10$ A ; démarreur de voiture : plus de $100$ A ; éclair d’orage : plusieurs dizaines de milliers d’ampères.
+:::
+
+::: attention
+Erreur fréquente : garder la durée en minutes ou en heures dans $Q = I\,\Delta t$. Avec $I$ en ampères, la durée doit être en secondes pour obtenir des coulombs ; le produit $\mathrm{A} \times \mathrm{h}$ donne des ampères-heures, pas des coulombs.
+:::
+
+### 3. Mesurer une intensité et une tension
+
+::: propriete Branchement des appareils de mesure
+- L’**ampèremètre** mesure l’intensité qui le traverse : il se branche **en série** dans la branche étudiée.
+- Le **voltmètre** mesure la tension entre deux points : il se branche **en dérivation** aux bornes du dipôle étudié.
+:::
+
+[IMAGE_2]
+
+::: remarque Ordres de grandeur de tensions
+Pile ronde : $1{,}5$ V ; batterie de voiture : $12$ V ; prise de courant : $230$ V ; caténaire de TGV : $25\,000$ V ; lignes à très haute tension : $400\,000$ V.
+:::
+
+::: attention
+Erreur fréquente : brancher un ampèremètre en dérivation. Sa résistance étant très faible, il court-circuite le dipôle : un courant intense le traverse et peut détruire son fusible.
+:::
+
+## II. Modéliser une source réelle de tension
+
+### 1. Source idéale et source réelle
+
+::: definition Source idéale de tension
+Une **source idéale de tension** maintient entre ses bornes une tension $E$ constante, quelle que soit l’intensité du courant qu’elle débite.
+:::
+
+Une pile réelle ne se comporte pas ainsi : quand on lui demande un courant plus intense, la tension entre ses bornes diminue. On le constate en traçant sa **caractéristique**, c’est-à-dire la courbe $U = f(I)$, à l’aide d’un circuit comprenant la pile, une résistance variable, un ampèremètre et un voltmètre.
+
+::: propriete Modèle d’une source réelle
+Une source réelle de tension continue se modélise par une **source idéale de tension** $E$ en série avec une **résistance interne** $r$. La tension entre ses bornes vaut :
+$$U = E - r I$$
+$E$ est la tension à vide (pour $I = 0$) ; $r I$ est la tension « perdue » dans la source.
+:::
+
+[IMAGE_3]
+
+::: methode Déterminer $E$ et $r$ à partir de la caractéristique
+1. **Vérifier** que les points sont alignés sur une droite décroissante : le modèle $U = E - r I$ convient.
+2. **Lire** l’ordonnée à l’origine : c’est $E$, la tension à vide.
+3. **Calculer** le coefficient directeur $a = \dfrac{\Delta U}{\Delta I}$ avec deux points éloignés de la droite : $r = -a$.
+:::
+
+::: exemple La pile plate de $4{,}5$ V
+Sur la caractéristique ci-dessus, la tension vaut $4{,}5$ V à vide, et elle baisse de $0{,}90$ V quand l’intensité augmente de $0{,}60$ A. Donc $E = 4{,}5$ V et $r = \dfrac{0{,}90}{0{,}60} = 1{,}5\ \Omega$. Pour $I = 0{,}40$ A, la tension aux bornes vaut $U = 4{,}5 - 1{,}5 \times 0{,}40 = 3{,}9$ V.
+:::
+
+::: exemple Le court-circuit
+Si l’on relie directement les deux bornes de cette pile par un fil, $U = 0$ et l’intensité vaut $I_{cc} = \dfrac{E}{r} = \dfrac{4{,}5}{1{,}5} = 3{,}0$ A. Toute la puissance est alors dissipée dans la pile, qui chauffe et s’use très vite.
+:::
+
+::: remarque Une batterie de voiture
+Une batterie de voiture a une résistance interne très faible, de l’ordre de $0{,}01\ \Omega$ : même pour les $150$ A du démarreur, la tension perdue $r I = 1{,}5$ V reste faible devant $12$ V. C’est pour cela qu’elle peut fournir des courants intenses.
+:::
+
+::: attention
+Erreur fréquente : prendre $r$ égal au coefficient directeur, qui est négatif. La résistance interne est positive : c’est l’opposé du coefficient directeur.
+:::
+
+## III. Puissance et énergie électriques
+
+### 1. Puissance électrique
+
+::: definition Puissance électrique
+Un dipôle soumis à une tension $U$ et traversé par un courant d’intensité $I$ reçoit, ou fournit, la puissance électrique :
+$$P = U \times I$$
+avec $P$ en watts (W), $U$ en volts (V) et $I$ en ampères (A).
+:::
+
+::: propriete Récepteur et générateur
+- Un **récepteur** (lampe, moteur, résistance) **reçoit** de la puissance électrique et la convertit en une autre forme.
+- Un **générateur** (pile, batterie, alternateur, panneau solaire) **fournit** de la puissance électrique au reste du circuit.
+
+Dans un circuit, la puissance fournie par les générateurs est égale à la somme des puissances reçues par les récepteurs.
+:::
+
+::: exemple La puissance nominale
+La plaque signalétique d’une bouilloire indique « $230$ V ; $2\,200$ W » : sous sa tension nominale, elle reçoit $2\,200$ W. L’intensité qui la traverse vaut alors $I = \dfrac{P}{U} = \dfrac{2\,200}{230} \approx 9{,}6$ A.
+:::
+
+### 2. Énergie électrique
+
+::: definition Énergie électrique
+L’énergie électrique reçue ou fournie pendant la durée $\Delta t$, à puissance constante, vaut :
+$$\mathcal{E} = P \times \Delta t$$
+En joules (J) si $P$ est en watts et $\Delta t$ en secondes ; en wattheures (Wh) si $\Delta t$ est en heures.
+:::
+
+::: propriete Conversions d’unités d’énergie
+$1\ \mathrm{Wh} = 1\ \mathrm{W} \times 3\,600\ \mathrm{s} = 3\,600$ J, et $1\ \mathrm{kWh} = 3{,}6 \times 10^{6}$ J. Le kilowattheure est l’unité utilisée sur les factures d’électricité.
+:::
+
+::: methode Calculer une énergie électrique
+1. **Déterminer** la puissance : lue sur la plaque signalétique, ou calculée par $P = U I$.
+2. **Choisir** l’unité de la durée selon l’unité voulue : secondes pour des joules, heures pour des wattheures.
+3. **Multiplier**, puis convertir si besoin, en vérifiant l’ordre de grandeur.
+:::
+
+::: exemple Un four électrique
+Un four de $2\,000$ W fonctionne pendant $1$ h $30$ min, soit $1{,}5$ h : il consomme $\mathcal{E} = 2{,}0 \times 1{,}5 = 3{,}0$ kWh, soit $3{,}0 \times 3{,}6 \times 10^{6} = 1{,}1 \times 10^{7}$ J. Au prix de $0{,}25$ € le kilowattheure, la cuisson coûte $0{,}75$ €.
+:::
+
+::: exemple L’énergie d’une batterie
+Une batterie de téléphone de $4\,000$ mAh sous $3{,}85$ V stocke $\mathcal{E} = U \times Q = 3{,}85 \times 4{,}0 = 15{,}4$ Wh, soit $15{,}4 \times 3\,600 \approx 5{,}5 \times 10^{4}$ J.
+:::
+
+::: attention
+Erreur fréquente : confondre puissance et énergie. La puissance (en W) indique la rapidité du transfert ; l’énergie (en J ou kWh) dépend aussi de la durée. Un « kilowatt par heure » n’existe pas : on parle de kilowattheures.
+:::
+
+## IV. L’effet Joule
+
+::: definition Effet Joule
+Tout conducteur parcouru par un courant s’échauffe : une partie de l’énergie électrique qu’il reçoit est convertie en énergie thermique. C’est l’**effet Joule**.
+:::
+
+::: propriete Puissance dissipée par effet Joule
+Pour un conducteur ohmique de résistance $R$, on a $U = R I$ ; la puissance reçue est entièrement dissipée par effet Joule :
+$$P_J = U I = R I^2$$
+On peut aussi écrire $P_J = \dfrac{U^2}{R}$.
+:::
+
+::: exemple Un radiateur électrique
+Un radiateur de résistance $R = 26{,}5\ \Omega$ est branché sous $230$ V. Il reçoit $P = \dfrac{230^2}{26{,}5} \approx 2{,}0 \times 10^{3}$ W, entièrement convertis en énergie thermique : c’est un effet Joule **utile**.
+:::
+
+::: remarque Effet utile ou effet nuisible
+L’effet Joule est recherché dans les radiateurs, les bouilloires, les grille-pain et les fusibles. Il est au contraire nuisible dans les câbles, les moteurs, les ordinateurs ou les chargeurs, qui chauffent sans que cela serve : c’est de l’énergie perdue, et il faut parfois des ventilateurs pour évacuer la chaleur.
+:::
+
+::: propriete Transport de l’électricité
+Pour transporter une puissance $P$ sous la tension $U$, l’intensité dans la ligne vaut $I = \dfrac{P}{U}$, et les pertes par effet Joule valent $R I^2$. Multiplier la tension par $20$ divise l’intensité par $20$, donc les pertes par $20^2 = 400$ : c’est pourquoi l’électricité est transportée sous très haute tension.
+:::
+
+::: exemple Une ligne de transport
+Une ligne de résistance $5{,}0\ \Omega$ transporte $1{,}0$ MW. Sous $20$ kV : $I = \dfrac{10^{6}}{2{,}0 \times 10^{4}} = 50$ A et les pertes valent $5{,}0 \times 50^2 = 12{,}5$ kW. Sous $400$ kV : $I = 2{,}5$ A et les pertes ne valent plus que $5{,}0 \times 2{,}5^2 \approx 31$ W.
+:::
+
+::: attention
+Erreur fréquente : oublier le carré dans $R I^2$. Doubler l’intensité ne double pas les pertes : il les multiplie par $4$.
+:::
+
+## V. Bilan de puissance et rendement
+
+### 1. Bilan de puissance d’une source réelle
+
+::: propriete Bilan de puissance d’un générateur
+En multipliant $U = E - r I$ par $I$, on obtient :
+$$E I = U I + r I^2$$
+- $E I$ est la puissance totale convertie par la source (chimique en électrique pour une pile) ;
+- $U I$ est la puissance électrique fournie au reste du circuit ;
+- $r I^2$ est la puissance dissipée par effet Joule dans la source elle-même.
+:::
+
+::: exemple Une pile qui alimente une résistance
+Une pile ($E = 9{,}0$ V, $r = 2{,}0\ \Omega$) alimente une résistance $R = 16\ \Omega$. La loi des mailles donne $E = (R + r) I$, d’où $I = \dfrac{9{,}0}{18} = 0{,}50$ A. La pile convertit $E I = 4{,}5$ W, dont $R I^2 = 4{,}0$ W fournis à la résistance et $r I^2 = 0{,}50$ W perdus dans la pile.
+:::
+
+### 2. Rendement d’un convertisseur
+
+::: definition Rendement
+Un convertisseur reçoit une puissance $P_{reçue}$ et fournit une puissance utile $P_{utile}$, le reste étant perdu (souvent en chaleur). Son rendement vaut :
+$$\eta = \dfrac{P_{utile}}{P_{reçue}}$$
+C’est un nombre sans unité, compris entre $0$ et $1$, souvent exprimé en pourcentage. On peut aussi l’écrire avec les énergies sur une même durée.
+:::
+
+[IMAGE_4]
+
+::: methode Établir un bilan et calculer un rendement
+1. **Identifier** la forme d’énergie reçue, la forme utile et les pertes, puis dessiner la chaîne énergétique.
+2. **Calculer** la puissance reçue et la puissance utile.
+3. **Calculer** $\eta = P_{utile} / P_{reçue}$ et les pertes $P_{reçue} - P_{utile}$ ; vérifier que $\eta < 1$.
+:::
+
+::: exemple Un moteur électrique
+Un moteur alimenté sous $12$ V est traversé par $2{,}5$ A : il reçoit $P = 12 \times 2{,}5 = 30$ W. Il fournit une puissance mécanique de $24$ W. Son rendement vaut $\eta = \dfrac{24}{30} = 0{,}80$, soit $80\ \%$ ; les $6{,}0$ W restants sont perdus par effet Joule dans les bobinages et par frottements.
+:::
+
+::: exemple Rendement de la pile précédente
+Pour la pile qui alimente la résistance de $16\ \Omega$, la puissance utile est celle fournie au circuit : $\eta = \dfrac{4{,}0}{4{,}5} \approx 0{,}89$, soit $89\ \%$.
+:::
+
+::: remarque Quelques rendements
+Moteur électrique : $80$ à $95\ \%$ ; transformateur : plus de $95\ \%$ ; chargeur de téléphone : environ $85\ \%$ ; lampe à LED : environ $30\ \%$ de lumière ; lampe halogène : moins de $5\ \%$ ; panneau solaire : environ $20\ \%$.
+:::
+
+::: attention
+Erreur fréquente : obtenir un rendement supérieur à $1$. C’est le signe d’une inversion entre puissance utile et puissance reçue : la puissance utile est toujours la plus petite.
+:::
+
+## VI. Calculer une consommation avec Python
+
+::: methode Lire un programme de bilan énergétique
+1. **Repérer** les données : pour chaque appareil, sa puissance en watts et sa durée d’utilisation en heures.
+2. **Repérer** la boucle : à chaque tour, on ajoute l’énergie $P \times \Delta t$ d’un appareil, convertie en kilowattheures par la division par $1\,000$.
+3. **Lire** ce qui est affiché à la fin : le total, avec son unité.
+:::
+
+Le programme suivant calcule l’énergie consommée en une journée par trois appareils : un four utilisé $1$ h, un réfrigérateur dont le moteur tourne $8$ h, et une box internet allumée $24$ h.
+
+```python
+appareils = [("four", 2000, 1.0),
+             ("frigo", 150, 8.0),
+             ("box", 10, 24.0)]
+total = 0
+for nom, P, h in appareils:
+    total = total + P * h / 1000
+print(round(total, 2), "kWh")
+```
+
+```console
+3.44 kWh
+```
+
+Le four consomme $2{,}0$ kWh, le réfrigérateur $1{,}2$ kWh et la box $0{,}24$ kWh : la box, de faible puissance, consomme pourtant beaucoup parce qu’elle reste allumée en permanence.
+
+::: remarque Les appareils en veille
+Un appareil en veille consomme souvent quelques watts. Multiplié par les $8\,760$ heures d’une année, cela représente plusieurs dizaines de kilowattheures : une multiprise à interrupteur permet de les économiser.
+:::
+
+::: retenir
+- Intensité : $I = Q / \Delta t$ ; charge élémentaire $e = 1{,}6 \times 10^{-19}$ C ; $1$ Ah $= 3\,600$ C.
+- Source réelle : $U = E - r I$ ; $E$ = tension à vide, $r$ = opposé du coefficient directeur.
+- Puissance : $P = U I$ ; énergie : $\mathcal{E} = P \Delta t$ ; $1$ kWh $= 3{,}6 \times 10^{6}$ J.
+- Effet Joule : $P_J = R I^2$ ; on transporte l’électricité sous haute tension pour réduire les pertes.
+- Bilan d’une source : $E I = U I + r I^2$ ; rendement $\eta = P_{utile} / P_{reçue} < 1$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

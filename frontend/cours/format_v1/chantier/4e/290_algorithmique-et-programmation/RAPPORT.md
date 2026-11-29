@@ -32,3 +32,9 @@ Programme de 4e (cycle 4, programmation par blocs) : variables, entrées et sort
 
 ## Remarques pour l'orchestrateur
 - 1 image en ligne non appelée (ancien tableau de 3718) sera supprimée à l'import : voulu.
+
+## Reprise des schémas — 17/11 13 h 48
+Vérifié question par question : scripts et tracés déjà présents partout ; aucun ajout nécessaire
+
+## Passe finale — 18/11 09 h 27
+21 exercices, 206 contrôles justes, 56 scripts retraduits en Python : tout est juste. Méthode et étape ajoutées à 3 questions (3721 Q4, 3725 Q3, 3726 Q6). 62 schémas relus (tracés de lutin vérifiés point par point) : aucun défaut. FIN DE LA 4e.

@@ -1,0 +1,5 @@
+# 553 « Les transformations chimiques » (5e)
+
+Écrit de zéro le 2026-11-25, publié 10 h 25, activé 10 h 26. Cours 555 (9,6 k, 8 figures), fiche 493, 10 exos 7029–7038 (30 images), verif_553 : 357 contrôles (215,0 − 213,8 = 1,2 g ; 12 g de calcaire → 240 mL de vinaigre ; 500 g de farine → 22 g de levure ; aucune formule chimique, aucun atome, aucune équation ; tube à dégagement plongeant dans l’eau de chaux ; énoncés sans rouille, sans buée, sans eau de chaux troublée ; gaz non nommé quand la question le demande), MathJax 91 formules, 0 erreur ; corrigé moyen 3 085 caractères, 150 étapes, 50 erreurs fréquentes.
+
+Rigueur : niveau 5e (bilans en mots, eau de chaux comme simple constat, dioxygène « gaz présent dans l’air » sans composition de l’air) ; bulles d’ébullition ≠ effervescence ; le vinaigre ne « dissout » pas le calcaire ; rouille = fer + eau + dioxygène de l’air (expérience des trois clous) ; buée de la bougie identifiée au sulfate de cuivre anhydre ; masse perdue par le verre ouvert = gaz échappé.

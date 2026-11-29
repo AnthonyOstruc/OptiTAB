@@ -1,13 +1,26 @@
-# Rapport — reprise et clôture du 31 octobre 2026
+# Notion 284 — Comparer et calculer des fractions (6e) — refonte du 2026-11-16
 
-État : **prêt**.
+Fait directement par le coordinateur (consigne du 11/11 : plus d'agents).
 
-Cours et fiche relus intégralement, structure OptiTAB v1, méthodes et erreurs fréquentes. 21 identifiants historiques conservés ; 0 exercices ajoutés. Tous les blocs existants sont conservés avec leur contenu corrigé ; six situations diversifiées par notion historique complètent les entraînements gradués. Les titres finaux et leur couverture figurent dans COUVERTURE.md.
+## Programme (BO n° 16 du 17/04/2025)
+6e : établir des égalités de fractions ; comparer, encadrer, ordonner (fractions, nombres mixtes) ; additionner et
+soustraire ; multiplier une fraction par un entier ; fraction opérateur sur un entier ; problèmes et invention de
+problèmes ; prolongement historique (nombres rompus). Dénominateurs quelconques (1/2 + 1/3) : 5e, en « Pour aller plus loin ».
+Le sens quotient et la demi-droite graduée sont l'objet de la notion 132.
 
-Points mathématiques explicités et contrôlés dans le lot : quotient exact et approximation, même unité avant un calcul, même tout avant une somme de fractions ou une proportion, distinction rayon/diamètre, facteur 100 pour les aires, contours extérieurs et achats en nombres entiers. Aucun résultat faux restant détecté.
+## Contenu
+- Cours (≈ 14 000 car., 4 figures), fiche (2 figures), 10 exercices : 3294, 3296, 3293 (D) ; 3299, 3301, 3306, 3295 (E) ;
+  3297, 3300 (P) ; 3312 (S). 11 retirés (séries numérotées en double).
 
-Figures : 1 PNG TikZ de style livre produits et vus individuellement, 1 appels documentaires, aucune ancienne image conservée. Les 44 anciennes références sont remplacées ou retirées lorsqu’elles sont redondantes ; les données restent en texte. Aucun chevauchement texte/trait, aucune figure trop large.
+## Contrôles
+- verif_284.py : 31 contrôles, 0 échec (fractions exactes, unicité de 9/16 en seizièmes).
+- controle_pedagogie.py : conforme. verifier_notion.py --navigateur : OK ; controle_apercu.mjs : aucun problème.
+- Import du 16/11 11 h 55 ; retrait des 11 Id (sauvegarde retirer_exercices_284_20261116-115542.json) ; export : 10 exercices.
 
-Contrôles : vérificateur local complet OK, syntaxe et images OK ; 130 vues distinctes contrôlées en Chrome mobile/ordinateur, aucune anomalie. 8 captures mobiles regardées par planches : cours entier, fiche entière, trois exercices (énoncé et étapes). Le bandeau fixe d’aperçu est désactivé uniquement pour les captures afin de ne masquer aucun contenu. 1385 contrôles mathématiques exacts dans le lot, dont 250 propres à cette notion ; zéro erreur. Preuves dans preuves_finales_20261031.json.
+## Reprise des schémas — 17/11 9 h 28
+- 17 schémas ajoutés : 2 dans le cours (la randonnée en quarts ; un demi plus un tiers en sixièmes) et 15 dans les étapes des corrigés, question par question là où ils aident : 3294 Q5, 3296 Q2, Q3, Q5, 3293 Q3, Q5, 3299 Q3, Q4, 3306 Q2, Q3, 3297 Q1, Q4, 3300 Q1, Q4, 3312 Q3.
+- Contrôles : verif_284 31/0 ; controle_pedagogie conforme ; verifier_notion OK ; controle_apercu OK.
+- MISE EN LIGNE le 17/11 à 9 h 28 (sauvegarde avant_import_20261117-092803.json).
 
-Aucun point pédagogique ou visuel restant. source_en_ligne reste immuable ; aucun outil commun ni code du frontend modifié.
+## Reprise des schémas — 17/11 23 h 21
+263 calculs refaits, aucun résultat faux ; 2 égalités fausses d'erreurs fréquentes réécrites en mots (3301 : « 1 + 1/2 = 2/3 », « 11/4 = 11 + 1/4 ») ; phrase ambiguë « 2/2 = 1, ce qui est faux » reformulée (3294) ; figure 3294 Q5 refaite sur l'exemple de Tom (3/5 et 5/7) ; 92 espaces insécables

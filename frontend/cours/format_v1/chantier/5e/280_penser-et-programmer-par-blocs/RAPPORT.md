@@ -77,3 +77,9 @@ Relecture : cours mobile intégral, fiche et exercices 5, 12, 19, 21, énoncés 
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 43
+Vérifié question par question : 10 figures au cours, scripts et tracés du lutin dans les corrigés ; aucun ajout nécessaire
+
+## Passe finale — 18/11 08 h 34
+132 contrôles refaits (exécutions des scripts, tracés et coordonnées recalculés), aucun faux ; 8 conditions fausses écrites en formules (3106, 3115, 3124, cours, fiche) réécrites en conditions « … » ; 1 erreur fréquente ajoutée (3105), 4 rangées ; schémas vérifiés, aucun à refaire

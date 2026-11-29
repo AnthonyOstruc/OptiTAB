@@ -36,3 +36,9 @@
 
 - `nouveau-1` à relier par `relier_nouveaux.py` (publier_lot.ps1 le fait).
 - Pyramide coupée (`nouveau-1`) : le point $O'$ est marqué sur $[SO]$ mais non nommé sur la figure (place insuffisante) ; l'énoncé le définit.
+
+## Reprise des schémas — 17/11 15 h 13
+2 schémas au cours : le cône de l'exemple du III (48π ≈ 150,8 cm³), le cône coupé à mi-hauteur (rapport 1/2, volume ÷ 8, partie V)
+
+## Passe finale — 18/11 10 h 18
+corrigé 2427 séparé en 3 questions (il regroupait Q1 à Q3) ; 3 erreurs fréquentes réécrites (2427, 2428, 2432) ; méthode + étape à 6 questions ; schémas : 6 étiquettes qui touchaient un trait (cône 2425, boule 2426 ×2, cavité 2434, cube 2437, pyramide du cours) ; cote 12 cm du cône coupé 2435 redessinée (elle semblait mesurer la moitié basse) ; calculs tous justes

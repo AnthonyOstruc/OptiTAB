@@ -1,0 +1,1830 @@
+=== Découverte - Cardinaux : multiples, réunion, complémentaire et produit cartésien
+Id: 5706
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On note $E = \{1, 2, \dots, 1000\}$, $A$ l’ensemble des multiples de $6$ appartenant à $E$, et $B$ l’ensemble des multiples de $10$ appartenant à $E$.
+
+[IMAGE_1]
+
+1. Soient $N$ et $d$ deux entiers naturels non nuls. Montrer que $\{1, \dots, N\}$ contient exactement $\left\lfloor \dfrac{N}{d} \right\rfloor$ multiples de $d$. En déduire $|A|$ et $|B|$.
+2. Décrire $A \cap B$, puis calculer $|A \cap B|$ et $|A \cup B|$.
+3. Combien d’éléments de $E$ ne sont multiples ni de $6$ ni de $10$ ? Combien sont multiples de $6$ mais pas de $10$ ? Combien sont multiples d’exactement un des deux entiers $6$ et $10$ ?
+4. Combien y a-t-il de couples $(x, y) \in A \times B$ ? Combien de couples $(x, y) \in E^2$ vérifient « $x \in A$ ou $y \in B$ » ? On donnera deux méthodes.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Compter les multiples de $d$
+
+::: methode
+Un multiple de $d$ s’écrit $kd$ : au lieu de compter les multiples, on compte les valeurs possibles de l’entier $k$, qui forment un ensemble d’entiers consécutifs $\{1, \dots, q\}$.
+:::
+
+::: etape Les multiples de $d$ dans $\{1, \dots, N\}$
+Un multiple de $d$ compris entre $1$ et $N$ s’écrit $kd$, avec $k$ entier et $1 \le kd \le N$, c’est-à-dire $1 \le k \le \dfrac{N}{d}$. Pour un entier $k$, l’inégalité $k \le \dfrac{N}{d}$ équivaut à $k \le q$, où $q = \left\lfloor \dfrac{N}{d} \right\rfloor$ (propriété de la partie entière). L’application $k \mapsto kd$ est une bijection de $\{1, \dots, q\}$ sur l’ensemble de ces multiples (elle est injective car $d \ne 0$) : il y en a $q$.
+:::
+
+::: etape Application
+Comme $\dfrac{1000}{6} \approx 166{,}7$ et $\dfrac{1000}{10} = 100$, on obtient $|A| = 166$ et $|B| = 100$.
+:::
+
+::: resultat
+$\{1, \dots, N\}$ contient $\left\lfloor \dfrac{N}{d} \right\rfloor$ multiples de $d$ ; $|A| = 166$ et $|B| = 100$.
+:::
+
+::: attention
+Le plus grand multiple de $6$ de $E$ est $996 = 6 \times 166$. Écrire « de $6$ à $996$ de $6$ en $6$, soit $\dfrac{996 - 6}{6} = 165$ multiples » est l’erreur des piquets : il y en a $165 + 1 = 166$, de $6 \times 1$ à $6 \times 166$.
+:::
+
+## Question 2 : Intersection et réunion
+
+::: methode
+Un entier est multiple de $6$ et de $10$ si et seulement s’il est multiple de leur PPCM : on se ramène à la question 1. Puis, comme $A$ et $B$ ne sont pas disjoints, on applique la formule du cardinal d’une réunion.
+:::
+
+::: etape L’intersection
+On a $6 = 2 \times 3$ et $10 = 2 \times 5$, donc le PPCM de $6$ et $10$ vaut $2 \times 3 \times 5 = 30$. Les multiples communs de $6$ et $10$ sont les multiples de $30$ (chapitre « Arithmétique dans l’ensemble des entiers relatifs ») : $A \cap B$ est l’ensemble des multiples de $30$ appartenant à $E$, et
+$$|A \cap B| = \left\lfloor \frac{1000}{30} \right\rfloor = 33.$$
+:::
+
+::: etape La réunion
+$$
+\begin{aligned}
+|A \cup B| &= |A| + |B| - |A \cap B| \\
+&= 166 + 100 - 33 \\
+&= 233.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$A \cap B$ est l’ensemble des multiples de $30$ de $E$ ; $|A \cap B| = 33$ et $|A \cup B| = 233$.
+:::
+
+::: attention
+Les multiples communs de $6$ et de $10$ sont les multiples de $30$, et non ceux de $6 \times 10 = 60$ : le produit ne convient que pour deux entiers premiers entre eux.
+:::
+
+## Question 3 : Complémentaire et différences
+
+::: methode
+On traduit chaque phrase en opération ensembliste : « ni l’un ni l’autre » est le complémentaire de la réunion ; « $6$ mais pas $10$ » est la différence $A \setminus B$ ; « exactement un des deux » est la réunion disjointe de $A \setminus B$ et de $B \setminus A$.
+:::
+
+::: etape Ni $6$ ni $10$
+Le complémentaire de $A \cup B$ dans $E$ a $1000 - 233 = 767$ éléments.
+:::
+
+::: etape Les différences
+$$
+\begin{aligned}
+|A \setminus B| &= |A| - |A \cap B| \\
+&= 166 - 33 = 133,
+\end{aligned}
+$$
+et de même $|B \setminus A| = 100 - 33 = 67$.
+:::
+
+::: etape Exactement un des deux
+Les ensembles $A \setminus B$ et $B \setminus A$ sont disjoints : $133 + 67 = 200$ éléments. Contrôle : c’est aussi $|A \cup B| - |A \cap B| = 233 - 33 = 200$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$767$ entiers de $E$ ne sont multiples ni de $6$ ni de $10$ ; $133$ sont multiples de $6$ mais pas de $10$ ; $200$ sont multiples d’exactement un des deux.
+:::
+
+::: retenir
+Sur un diagramme à deux ensembles, on remplit les zones de l’intérieur vers l’extérieur : d’abord $A \cap B$, puis $A \setminus B$ et $B \setminus A$, enfin l’extérieur. Les quatre zones sont disjointes et redonnent $E$ : $33 + 133 + 67 + 767 = 1000$.
+:::
+
+## Question 4 : Couples
+
+::: methode
+$A \times B$ est un produit cartésien. L’ensemble des couples tels que « $x \in A$ ou $y \in B$ » est la réunion de deux produits cartésiens, que l’on compte par la formule de la réunion ; on contrôle par le complémentaire.
+:::
+
+::: etape Le produit $A \times B$
+$$
+\begin{aligned}
+|A \times B| &= |A| \times |B| \\
+&= 166 \times 100 = 16\,600.
+\end{aligned}
+$$
+:::
+
+::: etape Première méthode : la réunion
+Notons $C$ l’ensemble des couples $(x, y) \in E^2$ tels que « $x \in A$ ou $y \in B$ ». Alors $C = (A \times E) \cup (E \times B)$, et un couple appartient aux deux ensembles exactement lorsque $x \in A$ et $y \in B$ :
+$$(A \times E) \cap (E \times B) = A \times B.$$
+Donc
+$$
+\begin{aligned}
+|C| &= |A \times E| + |E \times B| - |A \times B| \\
+&= 166\,000 + 100\,000 - 16\,600 \\
+&= 249\,400.
+\end{aligned}
+$$
+:::
+
+::: etape Seconde méthode : le complémentaire
+Un couple n’est pas dans $C$ si et seulement si $x \notin A$ et $y \notin B$. Le complémentaire de $C$ dans $E^2$ est donc $(E \setminus A) \times (E \setminus B)$, de cardinal $834 \times 900 = 750\,600$, et
+$$
+\begin{aligned}
+|C| &= 1\,000\,000 - 750\,600 \\
+&= 249\,400.
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+$|A \times B| = 16\,600$, et $249\,400$ couples de $E^2$ vérifient « $x \in A$ ou $y \in B$ ».
+:::
+
+::: retenir
+La négation de « $x \in A$ ou $y \in B$ » est « $x \notin A$ et $y \notin B$ » : le complémentaire est un produit cartésien, qui se compte en une seule multiplication. Passer au complémentaire transforme souvent un « ou » en « et ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\left\lfloor \dfrac{N}{d} \right\rfloor$ multiples ; $|A| = 166$ et $|B| = 100$.
+2. $A \cap B$ : les multiples de $30$ ; $|A \cap B| = 33$ et $|A \cup B| = 233$.
+3. $767$ ; $133$ ; $200$.
+4. $16\,600$ ; $249\,400$ (par la réunion ou par le complémentaire).
+
+===
+
+=== Découverte - Applications entre ensembles finis : compter, puis conclure par le cardinal
+Id: 5707
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On note $E = \{1, 2, 3\}$ et $F = \{a, b, c, d, e\}$.
+
+1. Combien y a-t-il d’applications de $E$ dans $F$ ? d’applications injectives ? d’applications surjectives ?
+2. Combien y a-t-il d’applications de $F$ dans $E$ ? Pourquoi aucune n’est-elle injective ?
+3. Combien y a-t-il d’applications injectives de $\{1, 2, 3, 4, 5\}$ dans $F$ ? surjectives ? bijectives ?
+4. Pour un entier $a$, on note $\varphi_a$ l’application de $R = \{0, 1, \dots, 7\}$ dans $R$ qui à $k$ associe le reste de la division euclidienne de $ak$ par $8$. Dresser la table de $\varphi_3$ et celle de $\varphi_6$. Ces applications sont-elles injectives ? surjectives ? Pour $\varphi_6$, combien chaque élément de l’image a-t-il d’antécédents ?
+5. Soient $n \ge 2$ et $a$ un entier premier avec $n$. On note $\varphi$ l’application de $\{0, 1, \dots, n - 1\}$ dans lui-même qui à $k$ associe le reste de la division euclidienne de $ak$ par $n$. Montrer que $\varphi$ est bijective. En déduire qu’il existe un entier $u$ tel que $au \equiv 1\ [n]$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Applications de $E$ dans $F$
+
+::: methode
+Une application de $E$ dans $F$ est déterminée par les images de $1$, $2$ et $3$ : on les choisit l’une après l’autre (principe multiplicatif). Pour une injection, chaque image doit être différente des précédentes. Pour la surjectivité, on compare les cardinaux.
+:::
+
+::: etape Toutes les applications
+Je choisis $f(1)$ ($5$ possibilités), puis $f(2)$ ($5$), puis $f(3)$ ($5$) : il y a $5^3 = 125$ applications.
+:::
+
+::: etape Les injections
+Je choisis $f(1)$ ($5$ possibilités), puis $f(2)$ différente de $f(1)$ ($4$ possibilités), puis $f(3)$ différente des deux premières ($3$ possibilités) : $5 \times 4 \times 3 = 60$ injections. C’est la formule du cours :
+$$\frac{5!}{(5 - 3)!} = \frac{120}{2} = 60.$$
+:::
+
+::: etape Les surjections
+Pour toute application $f$ de $E$ dans $F$, $|f(E)| \le |E| = 3$, alors que $|F| = 5$. Donc $f(E) \ne F$ : aucune application de $E$ dans $F$ n’est surjective.
+:::
+
+::: resultat
+$125$ applications de $E$ dans $F$, dont $60$ injectives et aucune surjective.
+:::
+
+::: attention
+Il y a $n^p = 5^3$ applications d’un ensemble à $p = 3$ éléments dans un ensemble à $n = 5$ éléments, et non $3^5$ : l’exposant est le cardinal de l’ensemble de **départ**, car on choisit une image pour chaque élément de départ.
+:::
+
+## Question 2 : Applications de $F$ dans $E$
+
+::: methode
+Les rôles sont échangés : il y a $5$ éléments de départ, et chacun a $3$ images possibles. Pour l’injectivité, on compare les cardinaux (principe des tiroirs).
+:::
+
+::: etape Le nombre d’applications
+Une application de $F$ dans $E$ est déterminée par les images de $a$, $b$, $c$, $d$ et $e$, choisies chacune parmi $3$ valeurs : il y a $3^5 = 243$ applications.
+:::
+
+::: etape Aucune injection
+Comme $|F| = 5 \gt 3 = |E|$, le principe des tiroirs affirme que toute application de $F$ dans $E$ envoie deux éléments distincts sur la même image : aucune n’est injective. C’est cohérent avec le cours : le nombre d’injections est nul lorsque le cardinal de départ dépasse le cardinal d’arrivée.
+:::
+
+::: resultat
+$243$ applications de $F$ dans $E$, aucune injective.
+:::
+
+## Question 3 : Deux ensembles de même cardinal
+
+::: methode
+Les ensembles $\{1, \dots, 5\}$ et $F$ ont tous deux $5$ éléments : pour une application de l’un dans l’autre, être injective, surjective ou bijective, c’est la même chose. Il suffit donc de compter les injections.
+:::
+
+::: etape Les injections
+Je choisis $f(1)$ ($5$ possibilités), puis $f(2)$ ($4$), puis $f(3)$ ($3$), puis $f(4)$ ($2$), puis $f(5)$ ($1$) : il y a $5! = 120$ injections.
+:::
+
+::: etape Surjections et bijections
+Comme les deux ensembles ont le même cardinal, une application est injective si et seulement si elle est surjective, si et seulement si elle est bijective : les trois ensembles d’applications sont égaux.
+:::
+
+::: resultat
+$120$ injections, $120$ surjections, $120$ bijections : ce sont exactement les mêmes applications.
+:::
+
+## Question 4 : Les applications $\varphi_3$ et $\varphi_6$
+
+::: methode
+On calcule les huit images, puis on lit la table : deux images égales prouvent la non-injectivité ; un élément jamais atteint prouve la non-surjectivité.
+:::
+
+::: etape Les tables
+Par exemple, $3 \times 5 = 15 = 8 + 7$, donc $\varphi_3(5) = 7$, et $6 \times 5 = 30 = 3 \times 8 + 6$, donc $\varphi_6(5) = 6$.
+
+| $k$ | $\varphi_3(k)$ | $\varphi_6(k)$ |
+|---|---|---|
+| $0$ | $0$ | $0$ |
+| $1$ | $3$ | $6$ |
+| $2$ | $6$ | $4$ |
+| $3$ | $1$ | $2$ |
+| $4$ | $4$ | $0$ |
+| $5$ | $7$ | $6$ |
+| $6$ | $2$ | $4$ |
+| $7$ | $5$ | $2$ |
+:::
+
+::: etape L’application $\varphi_3$
+Les huit valeurs $0, 3, 6, 1, 4, 7, 2, 5$ sont deux à deux distinctes : $\varphi_3$ est injective. Comme elle va de $R$ dans $R$, elle est aussi surjective, donc bijective ; on le constate d’ailleurs sur la table, où chaque élément de $R$ apparaît une fois.
+:::
+
+::: etape L’application $\varphi_6$
+$\varphi_6(0) = \varphi_6(4) = 0$ : $\varphi_6$ n’est pas injective, donc pas surjective non plus, puisqu’elle va de $R$ dans $R$. En effet, les entiers impairs ne sont jamais atteints : le reste $6k - 8q$ est toujours pair. L’image est $\{0, 2, 4, 6\}$, et chacun de ces quatre éléments a exactement $2$ antécédents : $0$ a pour antécédents $0$ et $4$, $2$ a pour antécédents $3$ et $7$, $4$ a pour antécédents $2$ et $6$, $6$ a pour antécédents $1$ et $5$.
+:::
+
+[IMAGE_1]
+
+::: etape Contrôle par le principe des bergers
+Chaque élément de l’image a $2$ antécédents, donc $|R| = 2 \times |\varphi_6(R)|$ : on vérifie que $8 = 2 \times 4$.
+:::
+
+::: resultat
+$\varphi_3$ est bijective ; $\varphi_6$ n’est ni injective ni surjective, d’image $\{0, 2, 4, 6\}$, et chaque élément de l’image a $2$ antécédents.
+:::
+
+## Question 5 : Le cas général
+
+::: methode
+L’application $\varphi$ va d’un ensemble fini dans lui-même : il suffit de prouver qu’elle est injective. On part de $\varphi(k) = \varphi(k')$ et l’on utilise le lemme de Gauss.
+:::
+
+::: etape L’injectivité
+Soient $k, k' \in \{0, \dots, n - 1\}$ tels que $\varphi(k) = \varphi(k')$. Alors $ak$ et $ak'$ ont le même reste dans la division par $n$, donc $n$ divise $ak - ak' = a(k - k')$. Comme $n$ est premier avec $a$, le lemme de Gauss donne $n \mid k - k'$. Or $|k - k'| \le n - 1$, et le seul multiple de $n$ dans $\{-(n - 1), \dots, n - 1\}$ est $0$ : donc $k = k'$.
+:::
+
+::: etape La bijectivité
+$\varphi$ est une injection de l’ensemble fini $\{0, \dots, n - 1\}$ dans lui-même : d’après le cours, elle est bijective.
+:::
+
+::: etape Un inverse modulo $n$
+Comme $n \ge 2$, l’entier $1$ appartient à $\{0, \dots, n - 1\}$. Par surjectivité, il a un antécédent $u$ : le reste de $au$ dans la division par $n$ vaut $1$, c’est-à-dire $au \equiv 1\ [n]$.
+:::
+
+::: resultat
+$\varphi$ est bijective, et il existe $u \in \{0, \dots, n - 1\}$ tel que $au \equiv 1\ [n]$.
+:::
+
+::: retenir
+Ici, aucun calcul ne fournit $u$ : l’injectivité et l’égalité des cardinaux donnent la surjectivité, donc l’existence. Pour calculer $u$ effectivement, on utilise l’algorithme d’Euclide étendu (chapitre « Arithmétique dans l’ensemble des entiers relatifs »). Sur l’exemple de la question 4 : $3 \times 3 = 9 \equiv 1\ [8]$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $125$ ; $60$ ; $0$.
+2. $3^5 = 243$ ; aucune injection, car $5 \gt 3$ (principe des tiroirs).
+3. $120$ injections, $120$ surjections, $120$ bijections (ce sont les mêmes).
+4. $\varphi_3$ : $0, 3, 6, 1, 4, 7, 2, 5$, bijective ; $\varphi_6$ : $0, 6, 4, 2, 0, 6, 4, 2$, ni injective ni surjective, $2$ antécédents par élément de l’image.
+5. $\varphi$ est injective (lemme de Gauss), donc bijective ; l’antécédent $u$ de $1$ vérifie $au \equiv 1\ [n]$.
+
+===
+
+=== Découverte - Tirages dans une urne : avec remise, sans remise ou simultanés
+Id: 5708
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Une urne contient $10$ boules numérotées de $1$ à $10$. On tire $3$ boules et l’on note les numéros obtenus.
+
+1. On tire les boules **une par une, avec remise** : chaque boule est remise dans l’urne avant le tirage suivant, et l’on note la liste des numéros dans l’ordre de sortie. Combien y a-t-il de résultats possibles ? Combien comportent trois numéros distincts ? au moins deux numéros égaux ?
+2. On tire les boules **une par une, sans remise**. Combien y a-t-il de résultats ? Combien dans lesquels les numéros sortent dans l’ordre croissant ?
+3. On tire les **trois boules simultanément**. Combien y a-t-il de résultats ? Combien comportent exactement un numéro pair ? au moins un numéro pair ?
+4. On revient aux tirages avec remise de la question 1. Pour $k \in \{1, \dots, 10\}$, combien de résultats ont tous leurs numéros inférieurs ou égaux à $k$ ? En déduire le nombre de résultats dont le plus grand numéro vaut exactement $7$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Tirages successifs avec remise
+
+::: methode
+L’ordre de sortie compte et un numéro peut ressortir : un résultat est une $3$-liste d’éléments de $\{1, \dots, 10\}$. « Au moins deux numéros égaux » est le contraire de « trois numéros distincts ».
+:::
+
+::: etape Tous les résultats
+Je choisis le premier numéro ($10$ possibilités), puis le deuxième ($10$), puis le troisième ($10$) : $10^3 = 1000$ résultats.
+:::
+
+::: etape Trois numéros distincts
+Ce sont les $3$-listes d’éléments distincts : $10 \times 9 \times 8 = 720$ résultats.
+:::
+
+::: etape Au moins deux numéros égaux
+Par passage au complémentaire : $1000 - 720 = 280$ résultats.
+:::
+
+::: resultat
+$1000$ résultats, dont $720$ avec trois numéros distincts et $280$ avec au moins deux numéros égaux.
+:::
+
+::: attention
+Le décompte direct de « au moins deux égaux » oblige à distinguer « exactement deux égaux » et « trois égaux ». Pour « exactement deux », je choisis la position du numéro différent des autres ($3$ possibilités), puis le numéro répété ($10$), puis l’autre numéro ($9$) : $270$ ; pour « trois égaux », $10$. On retrouve $270 + 10 = 280$, mais le complémentaire est plus rapide et plus sûr.
+:::
+
+## Question 2 : Tirages successifs sans remise
+
+::: methode
+L’ordre compte, mais un numéro ne peut pas ressortir : ce sont les $3$-listes d’éléments distincts. Pour l’ordre croissant, on remarque qu’une liste croissante est déterminée par l’ensemble de ses trois numéros.
+:::
+
+::: etape Tous les résultats
+$10 \times 9 \times 8 = 720$ résultats.
+:::
+
+::: etape Les résultats croissants
+À chaque ensemble de trois numéros $\{x, y, z\}$, avec $x \lt y \lt z$, correspond exactement un résultat croissant, $(x, y, z)$, et tout résultat croissant s’obtient ainsi. Il y a donc autant de résultats croissants que de parties à $3$ éléments de $\{1, \dots, 10\}$ :
+$$\binom{10}{3} = \frac{10 \times 9 \times 8}{3!} = 120.$$
+:::
+
+::: etape Contrôle par le principe des bergers
+Un même ensemble de trois numéros peut sortir dans $3! = 6$ ordres, dont un seul est croissant : $\dfrac{720}{6} = 120$.
+:::
+
+::: resultat
+$720$ résultats, dont $120$ dans l’ordre croissant.
+:::
+
+## Question 3 : Tirage simultané
+
+::: methode
+Les trois boules sortent ensemble : pas d’ordre, pas de répétition, un résultat est une partie à $3$ éléments. Pour « exactement un numéro pair », je construis la partie en deux étapes : la boule paire, puis les boules impaires.
+:::
+
+::: etape Tous les résultats
+Il y a $\dbinom{10}{3} = 120$ résultats.
+:::
+
+::: etape Exactement un numéro pair
+L’urne contient $5$ numéros pairs et $5$ numéros impairs. Je choisis le numéro pair ($5$ possibilités), puis les deux numéros impairs, sans ordre ($\dbinom{5}{2} = 10$ possibilités) : $5 \times 10 = 50$ résultats.
+:::
+
+::: etape Au moins un numéro pair
+Les résultats sans numéro pair sont les parties à $3$ éléments de l’ensemble des $5$ numéros impairs : il y en a $\dbinom{5}{3} = 10$. Par passage au complémentaire : $120 - 10 = 110$.
+:::
+
+::: resultat
+$120$ résultats ; $50$ avec exactement un numéro pair ; $110$ avec au moins un numéro pair.
+:::
+
+::: retenir
+Les trois façons de tirer correspondent aux trois modèles du cours. Avec remise : des $p$-listes ($n^p$) ; sans remise : des listes d’éléments distincts ($\dfrac{n!}{(n - p)!}$) ; simultanément : des parties ($\dbinom{n}{p}$). Le tirage sans remise et le tirage simultané ne diffèrent que par l’ordre : $720 = 3! \times 120$.
+:::
+
+## Question 4 : Le plus grand numéro
+
+::: methode
+« Le plus grand numéro vaut exactement $7$ » se lit comme une différence d’ensembles : tous les numéros sont inférieurs ou égaux à $7$, mais ils ne sont pas tous inférieurs ou égaux à $6$.
+:::
+
+::: etape Tous les numéros inférieurs ou égaux à $k$
+Ce sont les $3$-listes d’éléments de $\{1, \dots, k\}$ : il y en a $k^3$.
+:::
+
+::: etape Le plus grand numéro vaut $7$
+Notons $M_k$ l’ensemble des résultats dont tous les numéros sont inférieurs ou égaux à $k$. Le plus grand numéro vaut exactement $7$ pour les résultats de $M_7 \setminus M_6$. Comme $M_6 \subset M_7$ :
+$$
+\begin{aligned}
+|M_7 \setminus M_6| &= |M_7| - |M_6| \\
+&= 7^3 - 6^3 \\
+&= 343 - 216 = 127.
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$k^3$ résultats ont tous leurs numéros inférieurs ou égaux à $k$ ; $127$ résultats ont pour plus grand numéro $7$.
+:::
+
+::: retenir
+La figure montre la même idée pour deux tirages : les couples de plus grand numéro $7$ forment une « équerre » de $7^2 - 6^2 = 13$ cases. Pour trois tirages, en sommant les nombres $k^3 - (k - 1)^3$ pour $k$ de $1$ à $10$, on retrouve les $10^3 = 1000$ résultats : c’est une somme télescopique, et un bon contrôle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $10^3 = 1000$ ; $720$ ; $280$.
+2. $720$ ; $\dbinom{10}{3} = 120$.
+3. $120$ ; $50$ ; $110$.
+4. $k^3$ ; $7^3 - 6^3 = 127$.
+
+===
+
+=== Découverte - Anagrammes : lettres répétées, blocs et places libres
+Id: 5709
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Une **anagramme** d’un mot est un mot obtenu en permutant ses lettres, qu’il ait un sens ou non. On étudie le mot ENSEMBLE, formé de $8$ lettres, dont trois E.
+
+1. Combien le mot ENSEMBLE a-t-il d’anagrammes (lui-même compris) ? On donnera deux méthodes : en plaçant d’abord les E, puis en distinguant provisoirement les trois E.
+2. Combien de ces anagrammes ont leurs trois E côte à côte ?
+3. Combien n’ont jamais deux E côte à côte ?
+4. Un mot de $n$ lettres est formé de $r$ lettres distinctes, la $i$-ème apparaissant $k_i$ fois, avec $k_1 + \dots + k_r = n$. Montrer que ce mot a $\dfrac{n!}{k_1!\,k_2! \cdots k_r!}$ anagrammes. Application : le mot ANANAS.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les anagrammes de ENSEMBLE
+
+::: methode
+Première méthode : construire l’anagramme par étapes, en choisissant d’abord les places des E, puis l’ordre des autres lettres. Seconde méthode : rendre les E différents, compter des permutations, puis corriger le surcompte par le principe des bergers.
+:::
+
+::: etape Première méthode : placer d’abord les E
+Une anagramme est déterminée par les $3$ places occupées par les E parmi les $8$, puis par l’ordre des $5$ lettres distinctes N, S, M, B, L dans les $5$ places restantes. Je choisis les places des E, sans ordre ($\dbinom{8}{3} = 56$ possibilités), puis je range N, S, M, B, L dans les places libres, de gauche à droite ($5! = 120$ possibilités) :
+$$56 \times 120 = 6720.$$
+:::
+
+[IMAGE_1]
+
+::: etape Seconde méthode : distinguer les E
+Indiçons provisoirement les trois E : $\mathrm{E}_1$, $\mathrm{E}_2$, $\mathrm{E}_3$. Les $8$ lettres deviennent distinctes et forment $8! = 40\,320$ mots. Effacer les indices envoie chacun de ces mots sur une anagramme de ENSEMBLE, et chaque anagramme est obtenue exactement $3! = 6$ fois, une fois pour chaque façon de répartir les indices entre ses trois E. Par le principe des bergers, il y a $\dfrac{40\,320}{6} = 6720$ anagrammes.
+:::
+
+::: resultat
+Le mot ENSEMBLE a $6720$ anagrammes.
+:::
+
+::: attention
+Répondre $8! = 40\,320$ revient à compter comme différents des mots identiques : échanger deux E ne change pas le mot.
+:::
+
+## Question 2 : Les trois E côte à côte
+
+::: methode
+On « soude » les trois E en un seul bloc EEE, qui se déplace comme une seule lettre.
+:::
+
+::: etape Le bloc
+Une anagramme dont les trois E sont consécutifs correspond exactement à un rangement des $6$ objets distincts EEE, N, S, M, B, L. Il y en a $6! = 720$.
+:::
+
+::: resultat
+$720$ anagrammes ont leurs trois E côte à côte.
+:::
+
+## Question 3 : Jamais deux E côte à côte
+
+::: methode
+On place d’abord les consonnes, puis on glisse les E dans les intervalles qui les séparent, au plus un E par intervalle : ainsi, deux E ne peuvent jamais se toucher.
+:::
+
+::: etape Les consonnes
+Je range d’abord N, S, M, B, L : $5! = 120$ possibilités. Elles délimitent $6$ intervalles : avant la première consonne, entre deux consonnes voisines ($4$ intervalles), après la dernière.
+:::
+
+::: etape Les E
+Deux E ne sont pas côte à côte si et seulement s’ils sont dans des intervalles différents, puisque deux intervalles différents sont séparés par au moins une consonne. Je choisis donc $3$ intervalles parmi les $6$ : $\dbinom{6}{3} = 20$ possibilités.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$120 \times 20 = 2400$ anagrammes n’ont jamais deux E côte à côte.
+:::
+
+::: retenir
+Le contraire de « jamais deux E côte à côte » n’est pas « les trois E côte à côte », mais « au moins deux E côte à côte » : $6720 - 2400 = 4320$ anagrammes, bien plus que les $720$ de la question 2. Pour séparer des objets, on place d’abord **les autres**, puis on choisit des intervalles distincts.
+:::
+
+## Question 4 : Le cas général
+
+::: methode
+On généralise la seconde méthode de la question 1 : on distingue toutes les lettres par des indices, puis on divise par le nombre de façons de répartir les indices.
+:::
+
+::: etape Distinguer les lettres
+En indiçant les $k_i$ exemplaires de chaque lettre, on obtient $n$ lettres distinctes, qui forment $n!$ mots.
+:::
+
+::: etape Le surcompte
+Effacer les indices envoie chaque mot sur une anagramme. Une anagramme donnée est obtenue autant de fois qu’il y a de façons de répartir les indices sur ses lettres : $k_1!$ façons pour les exemplaires de la première lettre, puis $k_2!$ pour la deuxième, …, puis $k_r!$ pour la dernière, soit $k_1!\,k_2! \cdots k_r!$ fois (principe multiplicatif). Par le principe des bergers, il y a
+$$\frac{n!}{k_1!\,k_2! \cdots k_r!}$$
+anagrammes.
+:::
+
+::: etape Le mot ANANAS
+$n = 6$ lettres : A trois fois, N deux fois, S une fois.
+$$\frac{6!}{3!\,2!\,1!} = \frac{720}{12} = 60.$$
+:::
+
+::: resultat
+Un mot de $n$ lettres dont la $i$-ème lettre apparaît $k_i$ fois a $\dfrac{n!}{k_1! \cdots k_r!}$ anagrammes ; ANANAS en a $60$.
+:::
+
+::: retenir
+On peut aussi placer les lettres sorte par sorte, comme dans la première méthode : $\dbinom{6}{3} = 20$ choix pour les places des A, puis $\dbinom{3}{2} = 3$ pour celles des N parmi les places restantes, puis $1$ pour S : $20 \times 3 \times 1 = 60$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dbinom{8}{3} \times 5! = \dfrac{8!}{3!} = 6720$.
+2. $6! = 720$.
+3. $5! \times \dbinom{6}{3} = 2400$.
+4. $\dfrac{n!}{k_1! \cdots k_r!}$ ; ANANAS : $\dfrac{6!}{3!\,2!\,1!} = 60$.
+
+===
+
+=== Entraînement - Chemins dans une grille : passage obligé, rue barrée et formule de Pascal
+Id: 5710
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $p, q \in \mathbb{N}$, on appelle **chemin** de $(0, 0)$ à $(p, q)$ une suite de pas unitaires « vers la droite » (D) ou « vers le haut » (H) qui mène du point $(0, 0)$ au point $(p, q)$. On note $N(p, q)$ le nombre de ces chemins. La figure représente la grille de $O = (0, 0)$ à $B = (6, 4)$, le point $A = (2, 2)$ et une rue barrée, le segment qui joint $(3, 2)$ à $(4, 2)$.
+
+[IMAGE_1]
+
+1. Montrer qu’un chemin de $(0, 0)$ à $(p, q)$ comporte $p + q$ pas, et que $N(p, q) = \dbinom{p+q}{p}$. Calculer $N(6, 4)$.
+2. Combien de chemins de $O$ à $B$ passent par $A$ ? Combien évitent $A$ ?
+3. Combien de chemins de $O$ à $B$ évitent la rue barrée ?
+4. Montrer que $N(p, q) = N(p - 1, q) + N(p, q - 1)$ pour $p, q \ge 1$. Quelle formule du cours retrouve-t-on ? Remplir la grille en écrivant en chaque point $(x, y)$ le nombre $N(x, y)$, et retrouver $N(6, 4)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le nombre de chemins
+
+::: methode
+On code un chemin par le mot formé de ses pas, par exemple DHDHHDDDHD. Choisir un chemin revient à choisir les **places** des pas D dans ce mot : c’est une partie, et non une liste.
+:::
+
+::: etape Le nombre de pas
+Chaque pas D augmente l’abscisse de $1$, et chaque pas H augmente l’ordonnée de $1$. Pour aller de $(0, 0)$ à $(p, q)$, il faut donc exactement $p$ pas D et $q$ pas H, soit $p + q$ pas.
+:::
+
+::: etape Coder un chemin par une partie
+Un chemin est déterminé par la suite de ses $p + q$ pas, donc par l’ensemble des rangs, parmi $1, \dots, p + q$, des pas D : les autres rangs sont ceux des pas H. Inversement, toute partie à $p$ éléments de $\{1, \dots, p + q\}$ définit un chemin. Il y a donc autant de chemins que de parties à $p$ éléments d’un ensemble à $p + q$ éléments.
+:::
+
+::: etape Application
+$$
+\begin{aligned}
+N(6, 4) &= \binom{10}{6} = \binom{10}{4} \\
+&= \frac{10 \times 9 \times 8 \times 7}{4!} = 210.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Un chemin de $(0, 0)$ à $(p, q)$ compte $p + q$ pas, et $N(p, q) = \dbinom{p+q}{p}$ ; $N(6, 4) = 210$.
+:::
+
+::: attention
+Les pas ne sont pas des objets distincts que l’on range : compter $(p + q)!$ ordres reviendrait à compter chaque chemin $p!\,q!$ fois. On choisit seulement **les places** des pas D.
+:::
+
+## Question 2 : Passer par $A$
+
+::: methode
+Un chemin qui passe par $A$ se coupe en deux morceaux : de $O$ à $A$, puis de $A$ à $B$. On les choisit l’un après l’autre (principe multiplicatif). Pour « éviter $A$ », on passe au complémentaire.
+:::
+
+::: etape De $O$ à $A$, puis de $A$ à $B$
+De $O = (0, 0)$ à $A = (2, 2)$, il faut $2$ pas D et $2$ pas H : $\dbinom{4}{2} = 6$ chemins. De $A = (2, 2)$ à $B = (6, 4)$, il faut $4$ pas D et $2$ pas H (on prend $A$ comme nouvelle origine) : $\dbinom{6}{2} = 15$ chemins.
+:::
+
+::: etape Les chemins par $A$
+Je choisis le morceau de $O$ à $A$, puis celui de $A$ à $B$. Un chemin passant par $A$ détermine ses deux morceaux, donc chacun est compté une seule fois : $6 \times 15 = 90$ chemins.
+:::
+
+::: etape Les chemins qui évitent $A$
+$210 - 90 = 120$ chemins.
+:::
+
+::: resultat
+$90$ chemins passent par $A$, et $120$ l’évitent.
+:::
+
+## Question 3 : La rue barrée
+
+::: methode
+On compte les chemins qui **empruntent** la rue barrée, puis on passe au complémentaire. Emprunter la rue, c’est arriver en $(3, 2)$, faire le pas D vers $(4, 2)$, puis aller de $(4, 2)$ à $B$.
+:::
+
+::: etape Les chemins qui empruntent la rue
+De $O$ à $(3, 2)$ : $\dbinom{5}{2} = 10$ chemins. Puis le pas D imposé, de $(3, 2)$ à $(4, 2)$ : $1$ possibilité. Puis de $(4, 2)$ à $B = (6, 4)$, avec $2$ pas D et $2$ pas H : $\dbinom{4}{2} = 6$ chemins. Par le principe multiplicatif, $10 \times 1 \times 6 = 60$ chemins empruntent la rue.
+:::
+
+::: etape Les chemins qui l’évitent
+$210 - 60 = 150$ chemins.
+:::
+
+::: resultat
+$150$ chemins de $O$ à $B$ évitent la rue barrée.
+:::
+
+::: attention
+Passer par le point $(3, 2)$ ne suffit pas pour emprunter la rue : depuis $(3, 2)$, on peut aussi monter. C’est le pas D précis de $(3, 2)$ à $(4, 2)$ qu’il faut imposer, d’où le facteur $1$ au milieu du produit.
+:::
+
+## Question 4 : La formule de Pascal sur la grille
+
+::: methode
+On classe les chemins selon leur **dernier pas** : il arrive de la gauche ou d’en dessous. Ces deux cas forment une partition, donc on additionne.
+:::
+
+::: etape Le dernier pas
+Soient $p, q \ge 1$. Un chemin de $(0, 0)$ à $(p, q)$ se termine :
+- soit par un pas D : il est alors formé d’un chemin de $(0, 0)$ à $(p - 1, q)$, suivi de ce pas ; il y en a $N(p - 1, q)$ ;
+- soit par un pas H : il est formé d’un chemin de $(0, 0)$ à $(p, q - 1)$, suivi de ce pas ; il y en a $N(p, q - 1)$.
+
+Ces deux cas sont disjoints et couvrent tous les chemins : $N(p, q) = N(p - 1, q) + N(p, q - 1)$.
+:::
+
+::: etape La formule de Pascal
+Avec $n = p + q$ et $N(p, q) = \dbinom{n}{p}$, on a $N(p - 1, q) = \dbinom{n-1}{p-1}$ et $N(p, q - 1) = \dbinom{n-1}{p}$. La relation s’écrit
+$$\binom{n}{p} = \binom{n-1}{p-1} + \binom{n-1}{p}.$$
+C’est la formule de Pascal, obtenue cette fois en regardant le dernier pas.
+:::
+
+::: etape Remplir la grille
+Sur les bords, $N(x, 0) = N(0, y) = 1$ : un seul chemin, tout droit. Ensuite, chaque nombre est la somme du nombre situé à sa gauche et du nombre situé en dessous. Le dernier point donne $N(6, 4) = 84 + 126 = 210$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$N(p, q) = N(p - 1, q) + N(p, q - 1)$ : c’est la formule de Pascal. La grille complétée redonne $N(6, 4) = 210$.
+:::
+
+::: retenir
+La grille des $N(x, y)$ est le triangle de Pascal « tourné » : sur chaque diagonale $x + y = n$, on lit la ligne $n$ du triangle. Ce remplissage s’adapte aux rues barrées : en $(4, 2)$, il suffit de ne pas ajouter le nombre venu de $(3, 2)$, et l’on retrouve $150$ au point $B$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $p + q$ pas ; $N(p, q) = \dbinom{p+q}{p}$ ; $N(6, 4) = 210$.
+2. $6 \times 15 = 90$ chemins par $A$ ; $120$ l’évitent.
+3. $210 - 10 \times 6 = 150$.
+4. Dernier pas D ou H : c’est la formule de Pascal ; $N(6, 4) = 84 + 126 = 210$.
+
+===
+
+=== Entraînement - Mains de cartes : « exactement », « au moins » et pièges du double comptage
+Id: 5711
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un jeu de $32$ cartes comporte $4$ couleurs (pique, cœur, carreau, trèfle) et, dans chaque couleur, $8$ valeurs : $7$, $8$, $9$, $10$, valet, dame, roi, as. Une **main** est un ensemble de $5$ cartes du jeu.
+
+[IMAGE_1]
+
+1. Combien y a-t-il de mains ? Combien contiennent exactement deux as ?
+2. Combien de mains contiennent exactement deux as **et** exactement deux cœurs ?
+3. Combien de mains contiennent au moins un as ? Un étudiant propose : « je choisis un as ($4$ façons), puis $4$ cartes parmi les $31$ restantes », soit $4\dbinom{31}{4}$ mains. Calculer ce nombre, expliquer pourquoi il est trop grand, et préciser combien de fois il compte chaque main.
+4. Une main contient **une paire** si elle comporte deux cartes de même valeur, les trois autres cartes ayant trois valeurs distinctes, différentes de celle de la paire. Combien de mains contiennent une paire ? Un étudiant choisit les valeurs des trois autres cartes « l’une après l’autre » : de quel facteur se trompe-t-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les mains et les as
+
+::: methode
+Une main est une partie à $5$ éléments du jeu : il n’y a pas d’ordre. Pour « exactement deux as », je construis la main en deux étapes : les as, puis les autres cartes.
+:::
+
+::: etape Toutes les mains
+$$
+\begin{aligned}
+\binom{32}{5} &= \frac{32 \times 31 \times 30 \times 29 \times 28}{5!} \\
+&= 201\,376.
+\end{aligned}
+$$
+:::
+
+::: etape Exactement deux as
+Je choisis les $2$ as parmi les $4$ ($\dbinom{4}{2} = 6$ possibilités), puis les $3$ autres cartes parmi les $28$ cartes qui ne sont pas des as ($\dbinom{28}{3} = 3276$ possibilités) : $6 \times 3276 = 19\,656$ mains.
+:::
+
+::: resultat
+Il y a $201\,376$ mains, dont $19\,656$ avec exactement deux as.
+:::
+
+## Question 2 : Deux as et deux cœurs
+
+::: methode
+L’as de cœur est à la fois un as et un cœur : si on l’oublie, on compte faux. On partage le jeu en quatre paquets disjoints, puis on distingue deux cas, selon que la main contient l’as de cœur ou non.
+:::
+
+::: etape Quatre paquets
+Le jeu se partage en : l’as de cœur ($1$ carte), les autres as ($3$ cartes), les autres cœurs ($7$ cartes) et les cartes qui ne sont ni des as ni des cœurs ($21$ cartes). On vérifie que $1 + 3 + 7 + 21 = 32$.
+:::
+
+[IMAGE_2]
+
+::: etape Premier cas : la main contient l’as de cœur
+Il compte déjà pour un as et pour un cœur. Il faut encore exactement $1$ as parmi les $3$ autres, exactement $1$ cœur parmi les $7$ autres, et $2$ cartes parmi les $21$ restantes :
+$$3 \times 7 \times \binom{21}{2} = 21 \times 210 = 4410.$$
+:::
+
+::: etape Second cas : la main ne contient pas l’as de cœur
+Il faut $2$ as parmi les $3$ autres, $2$ cœurs parmi les $7$ autres et $1$ carte parmi les $21$ :
+$$
+\begin{aligned}
+&\binom{3}{2} \times \binom{7}{2} \times 21 \\
+&= 3 \times 21 \times 21 = 1323.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$4410 + 1323 = 5733$ mains contiennent exactement deux as et exactement deux cœurs.
+:::
+
+::: attention
+Le calcul « $2$ as parmi $4$, puis $2$ cœurs parmi $8$, puis $1$ carte parmi les $21$ autres » est faux : si l’as de cœur est l’un des deux as choisis, la main obtenue contient en fait trois cœurs ; et l’as de cœur peut même être choisi deux fois, comme as puis comme cœur.
+:::
+
+## Question 3 : Au moins un as
+
+::: methode
+« Au moins un » : on passe au complémentaire. Pour analyser l’erreur de l’étudiant, on classe les mains selon leur nombre exact $k$ d’as et l’on cherche combien de fois chacune est obtenue par son procédé.
+:::
+
+::: etape Le complémentaire
+Les mains sans as sont les parties à $5$ éléments de l’ensemble des $28$ cartes qui ne sont pas des as : il y en a $\dbinom{28}{5} = 98\,280$. Donc
+$$201\,376 - 98\,280 = 103\,096$$
+mains contiennent au moins un as.
+:::
+
+::: etape Le calcul de l’étudiant
+$$4\binom{31}{4} = 4 \times 31\,465 = 125\,860,$$
+ce qui dépasse $103\,096$. Une main contenant exactement $k$ as ($k \ge 1$) est obtenue $k$ fois : une fois pour chacun de ses as choisi « en premier ». Le principe multiplicatif ne s’applique pas, car une même main provient de plusieurs suites de choix.
+:::
+
+::: etape Vérification
+Notons $N_k$ le nombre de mains contenant exactement $k$ as : $N_k = \dbinom{4}{k}\dbinom{28}{5-k}$, soit $N_1 = 81\,900$, $N_2 = 19\,656$, $N_3 = 1512$ et $N_4 = 28$. On retrouve les deux nombres :
+$$
+\begin{aligned}
+&N_1 + N_2 + N_3 + N_4 \\
+&= 103\,096, \\
+&N_1 + 2N_2 + 3N_3 + 4N_4 \\
+&= 125\,860.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$103\,096$ mains contiennent au moins un as. Le calcul de l’étudiant donne $125\,860$, car il compte $k$ fois chaque main qui contient $k$ as.
+:::
+
+## Question 4 : Une paire
+
+::: methode
+Je construis la main par étapes : la valeur de la paire, ses deux couleurs, puis l’**ensemble** des trois autres valeurs (sans ordre), enfin la couleur de chacune de ces trois cartes.
+:::
+
+::: etape Le compte
+- la valeur de la paire : $8$ possibilités ;
+- les deux couleurs de la paire : $\dbinom{4}{2} = 6$ possibilités ;
+- les trois autres valeurs, distinctes entre elles et de celle de la paire : $\dbinom{7}{3} = 35$ possibilités ;
+- la couleur de chacune de ces trois cartes : $4^3 = 64$ possibilités.
+
+Une main contenant une paire permet de retrouver chacun de ces choix, donc elle est comptée une seule fois :
+$$8 \times 6 \times 35 \times 64 = 107\,520.$$
+:::
+
+::: etape L’erreur de l’étudiant
+Choisir les trois autres valeurs l’une après l’autre donne $7 \times 6 \times 5 = 210$ possibilités au lieu de $35$ : chaque ensemble de trois valeurs est obtenu dans ses $3! = 6$ ordres. L’étudiant trouve $6 \times 107\,520 = 645\,120$.
+:::
+
+::: resultat
+$107\,520$ mains contiennent une paire ; l’étudiant compte chaque main $3! = 6$ fois.
+:::
+
+::: retenir
+Avant de multiplier, je me demande : « en regardant l’objet final, puis-je retrouver mes choix de façon unique ? ». Si oui, chaque objet est compté une fois. Sinon, je cherche combien de fois il est compté, puis je divise, ou bien je change de construction.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dbinom{32}{5} = 201\,376$ ; $\dbinom{4}{2}\dbinom{28}{3} = 19\,656$.
+2. $4410 + 1323 = 5733$ (selon la présence de l’as de cœur).
+3. $201\,376 - 98\,280 = 103\,096$ ; l’étudiant trouve $125\,860$ : chaque main à $k$ as est comptée $k$ fois.
+4. $8 \times 6 \times 35 \times 64 = 107\,520$ ; l’étudiant se trompe d’un facteur $3! = 6$.
+
+===
+
+=== Entraînement - Surjections sur deux ou trois éléments : classer selon l’image
+Id: 5712
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $n \ge 1$, on note $E_n = \{1, \dots, n\}$. On rappelle qu’une application $f : E \to F$ est surjective si $f(E) = F$.
+
+1. Combien y a-t-il de surjections de $E_n$ sur $\{a, b\}$ ?
+2. On note $s_n$ le nombre de surjections de $E_n$ sur $\{a, b, c\}$. En classant les $3^n$ applications de $E_n$ dans $\{a, b, c\}$ selon le nombre d’éléments de leur image, montrer que $s_n = 3^n - 3 \times 2^n + 3$. Vérifier la formule pour $n = 3$.
+3. Soit $n \ge 1$. Montrer qu’il y a $\dfrac{n\,(n + 1)!}{2}$ surjections de $E_{n+1}$ sur $E_n$. Comparer avec la question 2 pour $n = 3$.
+4. Le programme suivant compte des surjections par énumération exhaustive. Expliquer son fonctionnement, puis prévoir ce qu’il affiche.
+
+```python
+from itertools import product
+
+def nb_surj(n, p):
+    c = 0
+    for f in product(range(p),
+                     repeat=n):
+        if len(set(f)) == p:
+            c += 1
+    return c
+
+for n in range(3, 7):
+    print(n, nb_surj(n, 3),
+          3**n - 3*2**n + 3)
+print(nb_surj(5, 4))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Surjections sur deux éléments
+
+::: methode
+Il est plus simple de compter les applications **non** surjectives : leur image, qui n’est pas vide, n’a qu’un seul élément.
+:::
+
+::: etape Le passage au complémentaire
+Il y a $2^n$ applications de $E_n$ dans $\{a, b\}$. Une application non surjective a pour image $\{a\}$ ou $\{b\}$ : c’est l’une des deux applications constantes.
+:::
+
+::: resultat
+Il y a $2^n - 2$ surjections de $E_n$ sur $\{a, b\}$ (aucune pour $n = 1$).
+:::
+
+## Question 2 : Surjections sur trois éléments
+
+::: methode
+On partage l’ensemble des applications selon leur image (principe additif) : l’image a $1$, $2$ ou $3$ éléments. Dans chaque cas, on choisit d’abord l’image, puis une surjection de $E_n$ sur cette image.
+:::
+
+::: etape Image à un élément
+Ce sont les $3$ applications constantes.
+:::
+
+::: etape Image à deux éléments
+Je choisis l’image, partie à $2$ éléments de $\{a, b, c\}$ ($\dbinom{3}{2} = 3$ possibilités), puis une surjection de $E_n$ sur cette partie ($2^n - 2$ possibilités, d’après la question 1). Une application détermine son image, donc elle n’est comptée qu’une fois : il y en a $3\,(2^n - 2)$.
+:::
+
+::: etape Image à trois éléments
+Ce sont les surjections : il y en a $s_n$.
+:::
+
+::: etape Conclusion
+Les trois cas forment une partition de l’ensemble des $3^n$ applications :
+$$3^n = 3 + 3\,(2^n - 2) + s_n,$$
+donc
+$$
+\begin{aligned}
+s_n &= 3^n - 3 \times 2^n + 6 - 3 \\
+&= 3^n - 3 \times 2^n + 3.
+\end{aligned}
+$$
+Pour $n = 3$ : $s_3 = 27 - 24 + 3 = 6$. C’est cohérent : une surjection de $E_3$ sur un ensemble à $3$ éléments est une bijection, et il y en a $3! = 6$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$s_n = 3^n - 3 \times 2^n + 3$ ; par exemple $s_3 = 6$ et $s_4 = 36$.
+:::
+
+::: attention
+Retirer de $3^n$ « les applications qui évitent $a$, celles qui évitent $b$, celles qui évitent $c$ », soit $3^n - 3 \times 2^n$, est faux : une application constante évite deux valeurs à la fois, et elle serait retirée deux fois. Le classement selon l’image évite ce double comptage.
+:::
+
+## Question 3 : Surjections de $E_{n+1}$ sur $E_n$
+
+::: methode
+Une surjection de $E_{n+1}$ sur $E_n$ atteint les $n$ valeurs avec $n + 1$ éléments : une seule valeur a deux antécédents, les autres en ont un. On construit la surjection en choisissant d’abord la paire d’éléments qui partagent la même image.
+:::
+
+::: etape La structure d’une telle surjection
+Soit $f$ une surjection de $E_{n+1}$ sur $E_n$. Les $n$ ensembles d’antécédents $f^{-1}(\{y\})$, pour $y \in E_n$, sont non vides, deux à deux disjoints, et la somme de leurs cardinaux vaut $n + 1$. Des entiers $\ge 1$, au nombre de $n$, de somme $n + 1$ : un seul vaut $2$, et les autres valent $1$. Il existe donc une unique paire $\{i, j\}$ d’éléments distincts de $E_{n+1}$ tels que $f(i) = f(j)$.
+:::
+
+::: etape Le compte
+Je choisis cette paire $\{i, j\}$ ($\dbinom{n+1}{2}$ possibilités). En regroupant $i$ et $j$, il reste $n$ « blocs » : la paire $\{i, j\}$ et les $n - 1$ autres éléments. Je choisis ensuite une bijection de l’ensemble de ces $n$ blocs sur $E_n$ ($n!$ possibilités). Une surjection détermine sa paire, puis cette bijection, donc chacune est comptée une fois :
+$$
+\begin{aligned}
+\binom{n+1}{2} \times n! &= \frac{(n + 1)\,n}{2} \times n! \\
+&= \frac{n\,(n + 1)!}{2}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: etape Comparaison avec la question 2
+Pour $n = 3$, on trouve $\dfrac{3 \times 4!}{2} = 36$ surjections de $E_4$ sur $E_3$, comme $s_4 = 81 - 48 + 3 = 36$ à la question 2 : deux méthodes différentes donnent le même nombre.
+:::
+
+::: resultat
+Il y a $\dfrac{n\,(n + 1)!}{2}$ surjections de $E_{n+1}$ sur $E_n$ ; pour $n = 3$, on retrouve $36 = s_4$.
+:::
+
+## Question 4 : Le programme
+
+::: methode
+On identifie une application $f$ de $E_n$ dans $\{0, \dots, p - 1\}$ à la liste $\big(f(1), \dots, f(n)\big)$ de ses images : `product` énumère toutes ces listes.
+:::
+
+::: etape Le fonctionnement
+`product(range(p), repeat=n)` parcourt les $p^n$ listes de $n$ éléments de $\{0, \dots, p - 1\}$, c’est-à-dire toutes les applications de $E_n$ dans un ensemble à $p$ éléments. `set(f)` est l’ensemble des valeurs prises, c’est-à-dire l’image de $f$ : la condition `len(set(f)) == p` signifie que l’image a $p$ éléments, donc que $f$ est surjective. La fonction renvoie le nombre de surjections de $E_n$ sur un ensemble à $p$ éléments.
+:::
+
+::: etape L’affichage
+Pour $n$ de $3$ à $6$, la boucle affiche $n$, le nombre de surjections sur $3$ éléments compté par le programme, puis la valeur de la formule de la question 2 : $s_5 = 243 - 96 + 3 = 150$ et $s_6 = 729 - 192 + 3 = 540$. La dernière ligne compte les surjections de $E_5$ sur un ensemble à $4$ éléments, soit $\dfrac{4 \times 5!}{2} = 240$ d’après la question 3.
+
+```console
+3 6 6
+4 36 36
+5 150 150
+6 540 540
+240
+```
+:::
+
+::: resultat
+Le programme énumère les $p^n$ applications et garde celles dont l’image a $p$ éléments. Il confirme $s_3 = 6$, $s_4 = 36$, $s_5 = 150$, $s_6 = 540$, puis affiche $240$.
+:::
+
+::: retenir
+L’énumération exhaustive coûte $p^n$ essais : elle devient vite impraticable ($3^{20} \approx 3{,}5 \times 10^9$), d’où l’intérêt des formules. Sur de petits cas, en revanche, c’est un excellent contrôle d’un raisonnement de dénombrement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2^n - 2$ (on retire les deux applications constantes).
+2. $3^n = 3 + 3\,(2^n - 2) + s_n$, d’où $s_n = 3^n - 3 \times 2^n + 3$ ; $s_3 = 6 = 3!$.
+3. $\dbinom{n+1}{2} \times n! = \dfrac{n\,(n + 1)!}{2}$ ; $36 = s_4$ pour $n = 3$.
+4. Le programme énumère les $p^n$ applications et garde celles dont l’image a $p$ éléments ; il affiche $3\ 6\ 6$, $4\ 36\ 36$, $5\ 150\ 150$, $6\ 540\ 540$, puis $240$.
+
+===
+
+=== Entraînement - Formule de Vandermonde : un comité, deux façons de compter
+Id: 5713
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans cet exercice, on utilise la convention $\dbinom{m}{k} = 0$ lorsque $k \lt 0$ ou $k \gt m$.
+
+1. Un groupe est formé de $6$ femmes et de $5$ hommes. Combien de comités de $4$ personnes peut-on former ? Pour $k \in \{0, \dots, 4\}$, combien de ces comités comptent exactement $k$ femmes ? Vérifier que la somme redonne le premier résultat.
+2. Soient $p, q, n \in \mathbb{N}$. Démontrer par un dénombrement la **formule de Vandermonde** :
+   $$\sum_{k=0}^{n} \binom{p}{k}\binom{q}{n-k} = \binom{p+q}{n}.$$
+3. En déduire que, pour tout $n \in \mathbb{N}$, $\displaystyle\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}$, puis que, pour $n \ge 1$, $\displaystyle\sum_{k=0}^{n-1} \binom{n}{k}\binom{n}{k+1} = \binom{2n}{n+1}$.
+4. Redémontrer la formule de Vandermonde par le calcul, en comparant les coefficients de $X^n$ dans les deux membres de l’égalité $(1 + X)^p (1 + X)^q = (1 + X)^{p+q}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les comités
+
+::: methode
+Un comité est une partie du groupe : on compte d’abord tous les comités, puis on les classe selon leur nombre de femmes. Pour $k$ femmes, je choisis les femmes, puis les hommes.
+:::
+
+::: etape Tous les comités
+$$\binom{11}{4} = \frac{11 \times 10 \times 9 \times 8}{4!} = 330.$$
+:::
+
+::: etape Exactement $k$ femmes
+Je choisis les $k$ femmes parmi les $6$, puis les $4 - k$ hommes parmi les $5$ : il y a $\dbinom{6}{k}\dbinom{5}{4-k}$ comités.
+
+| $k$ | calcul | comités |
+|---|---|---|
+| $0$ | $1 \times 5$ | $5$ |
+| $1$ | $6 \times 10$ | $60$ |
+| $2$ | $15 \times 10$ | $150$ |
+| $3$ | $20 \times 5$ | $100$ |
+| $4$ | $15 \times 1$ | $15$ |
+:::
+
+::: etape Vérification
+$5 + 60 + 150 + 100 + 15 = 330$ : les cinq cas forment une partition de l’ensemble des comités, car chaque comité a un nombre de femmes bien déterminé.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Il y a $330$ comités ; selon le nombre $k = 0, 1, 2, 3, 4$ de femmes, il y en a $5$, $60$, $150$, $100$ et $15$, de somme $330$.
+:::
+
+## Question 2 : La formule de Vandermonde
+
+::: methode
+C’est un double comptage : on compte de deux façons les comités de $n$ personnes d’un groupe de $p$ femmes et $q$ hommes, une fois globalement, une fois en les classant selon leur nombre de femmes, comme à la question 1.
+:::
+
+::: etape Première façon
+Soit $G$ un groupe de $p$ femmes et de $q$ hommes, donc de $p + q$ personnes. Il y a $\dbinom{p+q}{n}$ comités de $n$ personnes.
+:::
+
+::: etape Seconde façon
+Pour $k \in \{0, \dots, n\}$, notons $C_k$ l’ensemble des comités de $n$ personnes comptant exactement $k$ femmes, donc $n - k$ hommes. Je choisis les femmes ($\dbinom{p}{k}$ possibilités), puis les hommes ($\dbinom{q}{n-k}$ possibilités) : $|C_k| = \dbinom{p}{k}\dbinom{q}{n-k}$. Ce nombre est nul quand $k \gt p$ ou $n - k \gt q$, conformément à la convention. Les $C_k$ forment une partition de l’ensemble des comités.
+:::
+
+::: etape Conclusion
+Par le principe additif :
+$$
+\begin{aligned}
+\binom{p+q}{n} &= \sum_{k=0}^{n} |C_k| \\
+&= \sum_{k=0}^{n} \binom{p}{k}\binom{q}{n-k}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\sum_{k=0}^{n} \binom{p}{k}\binom{q}{n-k} = \binom{p+q}{n}$$
+:::
+
+## Question 3 : Deux conséquences
+
+::: methode
+On choisit $p$, $q$ et la taille du comité pour se ramener à la formule de Vandermonde, après avoir utilisé la symétrie $\dbinom{n}{k} = \dbinom{n}{n-k}$ pour faire apparaître des indices du bas de somme constante.
+:::
+
+::: etape La somme des carrés
+Par symétrie, $\dbinom{n}{k}^2 = \dbinom{n}{k}\dbinom{n}{n-k}$. Avec $p = q = n$ et des comités de $n$ personnes, la formule de Vandermonde donne
+$$\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}.$$
+:::
+
+::: etape La seconde somme
+Soit $n \ge 1$. Par symétrie, $\dbinom{n}{k+1} = \dbinom{n}{n-1-k}$. On applique la formule de Vandermonde avec $p = q = n$ et des comités de $n - 1$ personnes :
+$$
+\begin{aligned}
+&\sum_{k=0}^{n-1} \binom{n}{k}\binom{n}{k+1} \\
+&= \sum_{k=0}^{n-1} \binom{n}{k}\binom{n}{n-1-k} \\
+&= \binom{2n}{n-1} = \binom{2n}{n+1}.
+\end{aligned}
+$$
+:::
+
+::: etape Vérification pour $n = 4$
+$$1 + 16 + 36 + 16 + 1 = 70 = \binom{8}{4}$$
+$$4 + 24 + 24 + 4 = 56 = \binom{8}{5}$$
+:::
+
+::: resultat
+$$\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}$$
+$$\sum_{k=0}^{n-1} \binom{n}{k}\binom{n}{k+1} = \binom{2n}{n+1}$$
+:::
+
+::: attention
+Dans la seconde somme, le comité a $n - 1$ personnes, et non $n$ : la somme des indices du bas, $k + (n - 1 - k)$, vaut $n - 1$. C’est cette somme constante qui désigne le coefficient $\dbinom{2n}{n-1}$.
+:::
+
+## Question 4 : Une preuve par le calcul
+
+::: methode
+Deux polynômes égaux ont les mêmes coefficients : on développe les deux membres par la formule du binôme et l’on compare les coefficients de $X^n$.
+:::
+
+::: etape Le membre de droite
+Par la formule du binôme, le coefficient de $X^n$ dans $(1 + X)^{p+q}$ est $\dbinom{p+q}{n}$, nul si $n \gt p + q$.
+:::
+
+::: etape Le membre de gauche
+Par la formule du binôme,
+$$(1 + X)^p = \sum_{i=0}^{p} \binom{p}{i} X^i$$
+$$(1 + X)^q = \sum_{j=0}^{q} \binom{q}{j} X^j$$
+Dans le produit, un terme en $X^n$ provient d’un produit $\dbinom{p}{i}X^i \times \dbinom{q}{j}X^j$ avec $i + j = n$, c’est-à-dire $j = n - i$. Le coefficient de $X^n$ est donc $\displaystyle\sum_{i=0}^{n} \binom{p}{i}\binom{q}{n-i}$ ; grâce à la convention, les termes où $i \gt p$ ou $n - i \gt q$ sont nuls.
+:::
+
+::: resultat
+L’égalité des coefficients de $X^n$ redonne la formule de Vandermonde.
+:::
+
+::: retenir
+Deux preuves, deux points de vue : le dénombrement explique **pourquoi** la formule est vraie (on compte les comités globalement, ou selon leur nombre de femmes), le calcul polynomial la vérifie mécaniquement. Les deux reposent sur la même idée : répartir $n$ entre deux « réservoirs » de tailles $p$ et $q$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dbinom{11}{4} = 330$ ; $5$, $60$, $150$, $100$, $15$ comités pour $k = 0, \dots, 4$.
+2. Comités de $n$ personnes parmi $p$ femmes et $q$ hommes, comptés globalement, puis selon le nombre $k$ de femmes.
+3. $p = q = n$ et symétrie : $\dbinom{2n}{n}$ ; comités de $n - 1$ personnes : $\dbinom{2n}{n-1} = \dbinom{2n}{n+1}$.
+4. Coefficient de $X^n$ : $\displaystyle\sum_{i=0}^{n} \binom{p}{i}\binom{q}{n-i} = \binom{p+q}{n}$.
+
+===
+
+=== Approfondissement - Double comptage sur les parties : éléments distingués, parité et parties emboîtées
+Id: 5714
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $n \ge 1$ et $E = \{1, \dots, n\}$. On appelle **partie pointée** de $E$ un couple $(A, x)$ formé d’une partie $A$ de $E$ et d’un élément $x$ de $A$, dit distingué. On note $\Omega_1$ l’ensemble des parties pointées de $E$.
+
+1. En comptant $\Omega_1$ de deux façons, montrer que $\displaystyle\sum_{k=0}^{n} k\binom{n}{k} = n\,2^{n-1}$. La figure, à compléter, représente $\Omega_1$ pour $n = 3$ : une ligne par partie $A$, une colonne par élément $x$, une marque dans la case quand $x \in A$.
+
+[IMAGE_1]
+
+2. Pour $n \ge 2$, en comptant de deux façons les triplets $(A, x, y)$ tels que $A \subset E$, $x \in A$, $y \in A$ et $x \ne y$, calculer $\displaystyle\sum_{k=0}^{n} k(k - 1)\binom{n}{k}$. En déduire $\displaystyle\sum_{k=0}^{n} k^2\binom{n}{k}$.
+3. On note $\mathcal{P}_0$ et $\mathcal{P}_1$ les ensembles des parties de $E$ de cardinal pair et de cardinal impair. Soit $\tau : \mathcal{P}(E) \to \mathcal{P}(E)$ l’application qui à $A$ associe $A \setminus \{1\}$ si $1 \in A$, et $A \cup \{1\}$ sinon. Montrer que $\tau$ réalise une bijection de $\mathcal{P}_0$ sur $\mathcal{P}_1$. En déduire $|\mathcal{P}_0|$, puis la somme des $\dbinom{n}{k}$ pour $k$ pair compris entre $0$ et $n$.
+4. Combien y a-t-il de couples $(A, B)$ de parties de $E$ tels que $A \subset B$ ? En comptant ces couples d’une seconde façon, retrouver une conséquence de la formule du binôme.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les parties pointées
+
+::: methode
+Double comptage : je compte les parties pointées en choisissant d’abord la partie, puis d’abord l’élément distingué. Sur le tableau, cela revient à compter les marques ligne par ligne, puis colonne par colonne.
+:::
+
+::: etape D’abord la partie
+Classons les parties pointées selon le cardinal $k$ de $A$. Je choisis une partie $A$ à $k$ éléments ($\dbinom{n}{k}$ possibilités), puis l’élément distingué $x \in A$ ($k$ possibilités) : il y a $k\dbinom{n}{k}$ parties pointées dont la partie a $k$ éléments. Par le principe additif,
+$$|\Omega_1| = \sum_{k=0}^{n} k\binom{n}{k}.$$
+:::
+
+::: etape D’abord l’élément distingué
+Je choisis $x \in E$ ($n$ possibilités), puis une partie $A$ contenant $x$. Une telle partie s’écrit $A = \{x\} \cup B$, avec $B$ partie quelconque de $E \setminus \{x\}$, ensemble à $n - 1$ éléments : il y a $2^{n-1}$ possibilités. Donc $|\Omega_1| = n\,2^{n-1}$.
+:::
+
+[IMAGE_2]
+
+::: etape Le cas $n = 3$
+Sur le tableau, les sommes des lignes sont les cardinaux des parties : $0, 1, 1, 1, 2, 2, 2, 3$, de total $12$. Chaque colonne contient $4 = 2^2$ marques, et $3 \times 4 = 12$.
+:::
+
+::: resultat
+$$\sum_{k=0}^{n} k\binom{n}{k} = n\,2^{n-1}$$
+:::
+
+::: retenir
+Compter les marques d’un tableau ligne par ligne, puis colonne par colonne : c’est le double comptage sous sa forme la plus simple, l’analogue de l’interversion de deux sommes.
+:::
+
+## Question 2 : Deux éléments distingués
+
+::: methode
+Même idée avec deux éléments distingués distincts, $x$ puis $y$ : d’abord la partie puis les deux éléments, ou d’abord les deux éléments puis le reste de la partie. On en déduit la somme des $k^2\dbinom{n}{k}$ en écrivant $k^2 = k(k - 1) + k$.
+:::
+
+::: etape D’abord la partie
+Pour une partie $A$ à $k$ éléments, je choisis $x \in A$ ($k$ possibilités), puis $y \in A$ différent de $x$ ($k - 1$ possibilités) : $k(k - 1)$ choix. Le nombre de triplets est donc
+$$\sum_{k=0}^{n} k(k - 1)\binom{n}{k}.$$
+:::
+
+::: etape D’abord les deux éléments
+Je choisis $x$ ($n$ possibilités), puis $y \ne x$ ($n - 1$ possibilités), puis le reste de la partie, partie quelconque des $n - 2$ autres éléments ($2^{n-2}$ possibilités) : il y a $n(n - 1)\,2^{n-2}$ triplets.
+:::
+
+::: etape La somme des $k^2\binom{n}{k}$
+Comme $k^2 = k(k - 1) + k$, les questions 1 et 2 donnent
+$$
+\begin{aligned}
+&\sum_{k=0}^{n} k^2\binom{n}{k} \\
+&= n(n - 1)\,2^{n-2} + n\,2^{n-1} \\
+&= n\,2^{n-2}\,(n - 1 + 2) \\
+&= n(n + 1)\,2^{n-2}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour $n \ge 2$ :
+$$\sum_{k=0}^{n} k(k - 1)\binom{n}{k} = n(n - 1)\,2^{n-2}$$
+$$\sum_{k=0}^{n} k^2\binom{n}{k} = n(n + 1)\,2^{n-2}$$
+La seconde formule reste vraie pour $n = 1$ : les deux membres valent $1$.
+:::
+
+::: attention Erreur fréquente
+Choisir $x$ puis $y$ ($n^2$ façons), puis le reste de la partie parmi $n - 2$ éléments : si $y = x$, il reste $n - 1$ éléments libres, et non $n - 2$. C’est pourquoi on impose $x \ne y$, puis l’on écrit $k^2 = k(k - 1) + k$.
+:::
+
+## Question 3 : Autant de parties paires que de parties impaires
+
+::: methode
+$\tau$ ajoute ou retire l’élément $1$ : le cardinal change de $1$, donc de parité. Pour prouver la bijectivité sans calcul, on remarque que $\tau \circ \tau = \mathrm{Id}$.
+:::
+
+::: etape $\tau$ est sa propre réciproque
+Si $1 \in A$, alors $\tau(A) = A \setminus \{1\}$ ne contient pas $1$, donc $\tau\big(\tau(A)\big) = (A \setminus \{1\}) \cup \{1\} = A$. Si $1 \notin A$, alors $\tau(A) = A \cup \{1\}$ contient $1$, donc $\tau\big(\tau(A)\big) = A$. Ainsi $\tau \circ \tau = \mathrm{Id}_{\mathcal{P}(E)}$ : $\tau$ est bijective, égale à sa réciproque.
+:::
+
+::: etape $\tau$ échange les parités
+On a $|\tau(A)| = |A| - 1$ ou $|\tau(A)| = |A| + 1$ : $\tau$ envoie $\mathcal{P}_0$ dans $\mathcal{P}_1$, et $\mathcal{P}_1$ dans $\mathcal{P}_0$. L’application de $\mathcal{P}_0$ dans $\mathcal{P}_1$ définie par $\tau$ est injective, comme $\tau$, et surjective : toute partie $B \in \mathcal{P}_1$ s’écrit $B = \tau\big(\tau(B)\big)$, avec $\tau(B) \in \mathcal{P}_0$. C’est donc une bijection de $\mathcal{P}_0$ sur $\mathcal{P}_1$.
+:::
+
+::: etape Conclusion
+Donc $|\mathcal{P}_0| = |\mathcal{P}_1|$. Comme $\mathcal{P}_0$ et $\mathcal{P}_1$ forment une partition de $\mathcal{P}(E)$, $|\mathcal{P}_0| + |\mathcal{P}_1| = 2^n$, d’où $|\mathcal{P}_0| = 2^{n-1}$. En classant les parties de cardinal pair selon leur cardinal $k$ :
+$$\sum_{\substack{0 \le k \le n \\ k \text{ pair}}} \binom{n}{k} = 2^{n-1}.$$
+:::
+
+::: resultat
+$|\mathcal{P}_0| = |\mathcal{P}_1| = 2^{n-1}$, et la somme des $\dbinom{n}{k}$ pour $k$ pair vaut $2^{n-1}$.
+:::
+
+::: retenir
+La formule du binôme avec $a = -1$ et $b = 1$ donne $\displaystyle\sum_{k=0}^{n} (-1)^k \binom{n}{k} = 0$, c’est-à-dire la même égalité. La bijection $\tau$ en est la version combinatoire : elle dit **quelle** partie impaire correspond à chaque partie paire. L’hypothèse $n \ge 1$ est indispensable : pour $n = 0$, la seule partie, $\varnothing$, est de cardinal pair.
+:::
+
+## Question 4 : Parties emboîtées
+
+::: methode
+Un couple $(A, B)$ avec $A \subset B$ se construit élément par élément : chaque élément de $E$ est soit dans $A$, soit dans $B \setminus A$, soit hors de $B$. On compte ensuite les mêmes couples en choisissant d’abord $B$.
+:::
+
+::: etape Élément par élément
+Se donner $(A, B)$ avec $A \subset B \subset E$, c’est placer chaque élément de $E$ dans l’une des trois zones $A$, $B \setminus A$ et $E \setminus B$, qui sont disjointes et de réunion $E$. C’est donc se donner une application de $E$ dans un ensemble à $3$ éléments (les trois zones) ; inversement, une telle application définit $A$ et $B = A \cup (B \setminus A)$. Il y a $3^n$ couples.
+:::
+
+[IMAGE_3]
+
+::: etape En choisissant d’abord $B$
+Je choisis $B$, de cardinal $k$ ($\dbinom{n}{k}$ possibilités), puis $A \subset B$ ($2^k$ possibilités). En classant selon $k$ :
+$$3^n = \sum_{k=0}^{n} \binom{n}{k}\,2^k.$$
+:::
+
+::: resultat
+Il y a $3^n$ couples $(A, B)$ tels que $A \subset B \subset E$, et $\displaystyle\sum_{k=0}^{n} \binom{n}{k}\,2^k = 3^n$.
+:::
+
+::: attention Erreur fréquente
+Compter $2^n \times 2^n$ couples $(A, B)$ : $A$ et $B$ ne se choisissent pas indépendamment ; une fois $B$ choisie, il ne reste que $2^{|B|}$ choix pour $A$.
+:::
+
+::: retenir
+C’est la formule du binôme pour $a = 2$ et $b = 1$ : $(2 + 1)^n = 3^n$. Le même codage par trois zones compte les couples de parties **disjointes** (zones $A$, $B$, ni l’une ni l’autre) : il y en a aussi $3^n$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|\Omega_1| = \displaystyle\sum_{k=0}^{n} k\binom{n}{k} = n\,2^{n-1}$ (la partie d’abord, ou l’élément distingué d’abord).
+2. $\displaystyle\sum_{k=0}^{n} k(k - 1)\binom{n}{k} = n(n - 1)\,2^{n-2}$ ; $\displaystyle\sum_{k=0}^{n} k^2\binom{n}{k} = n(n + 1)\,2^{n-2}$.
+3. $\tau \circ \tau = \mathrm{Id}$ et $\tau$ change la parité du cardinal ; $|\mathcal{P}_0| = 2^{n-1}$, qui est aussi la somme des $\dbinom{n}{k}$ pour $k$ pair.
+4. $3^n$ couples ; $\displaystyle\sum_{k=0}^{n} \binom{n}{k}\,2^k = 3^n$.
+
+===
+
+=== Approfondissement - Relations binaires sur un ensemble fini : compter selon les propriétés
+Id: 5715
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $n \ge 1$ et $E = \{1, \dots, n\}$. Une relation binaire $\mathcal{R}$ sur $E$ est déterminée par son **graphe** $G = \{(x, y) \in E^2 \mid x\,\mathcal{R}\,y\}$, partie de $E^2$ ; inversement, toute partie de $E^2$ est le graphe d’une unique relation. On représente $E^2$ par un tableau carré de $n^2$ cases, la case $(x, y)$ étant noircie quand $x\,\mathcal{R}\,y$.
+
+[IMAGE_1]
+
+1. Combien y a-t-il de relations binaires sur $E$ ?
+2. Combien sont réflexives ? symétriques ? à la fois réflexives et symétriques ?
+3. Combien sont antisymétriques ?
+4. Combien y a-t-il de relations d’ordre **total** sur $E$ ? On admettra que toute partie finie non vide d’un ensemble totalement ordonné possède un plus petit élément.
+5. Les classes d’une relation d’équivalence forment une partition de $E$ (chapitre « Raisonnement et vocabulaire ensembliste ») ; on admet qu’inversement toute partition de $E$ est l’ensemble des classes d’une unique relation d’équivalence (« être dans la même partie »). Combien y a-t-il de relations d’équivalence sur $\{1, 2, 3, 4\}$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Toutes les relations
+
+::: methode
+Une relation est déterminée par son graphe : compter les relations, c’est compter les parties de $E^2$.
+:::
+
+::: etape Le compte
+Comme $|E^2| = n^2$, l’ensemble $E^2$ a $2^{n^2}$ parties. Concrètement, je décide pour chacune des $n^2$ cases du tableau si elle est noircie ou non.
+:::
+
+::: resultat
+Il y a $2^{n^2}$ relations binaires sur $E$ ($65\,536$ pour $n = 4$).
+:::
+
+## Question 2 : Relations réflexives, symétriques
+
+::: methode
+On regroupe les cases du tableau en groupes sur lesquels la propriété impose une contrainte, on compte les choix permis dans chaque groupe, puis on multiplie (principe multiplicatif).
+:::
+
+::: etape Réflexives
+Une relation est réflexive si et seulement si les $n$ cases $(x, x)$ de la diagonale sont noircies. Les $n^2 - n$ autres cases sont libres : il y a $2^{n^2 - n}$ relations réflexives.
+:::
+
+::: etape Symétriques
+Une relation est symétrique si et seulement si, pour $x \ne y$, les cases $(x, y)$ et $(y, x)$ sont noircies toutes les deux, ou aucune des deux. Les cases situées hors de la diagonale se groupent donc par paires $\{(x, y), (y, x)\}$, une par paire $\{x, y\}$ d’éléments distincts : il y en a $\dbinom{n}{2} = \dfrac{n(n - 1)}{2}$. Chacune de ces paires offre $2$ choix, et chacune des $n$ cases de la diagonale aussi :
+$$2^{n} \times 2^{n(n-1)/2} = 2^{n(n+1)/2}$$
+relations symétriques.
+:::
+
+::: etape Réflexives et symétriques
+La diagonale est imposée ; il reste les $\dfrac{n(n - 1)}{2}$ paires de cases symétriques, avec $2$ choix chacune : $2^{n(n-1)/2}$ relations.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Il y a $2^{n^2 - n}$ relations réflexives, $2^{n(n+1)/2}$ relations symétriques et $2^{n(n-1)/2}$ relations réflexives et symétriques.
+:::
+
+## Question 3 : Relations antisymétriques
+
+::: methode
+On garde le même découpage du tableau : la diagonale, puis les paires de cases symétriques. Seul change le nombre de choix permis pour une paire.
+:::
+
+::: etape Une paire de cases symétriques
+L’antisymétrie interdit, pour $x \ne y$, d’avoir à la fois $x\,\mathcal{R}\,y$ et $y\,\mathcal{R}\,x$. Pour la paire de cases $\{(x, y), (y, x)\}$, trois choix restent possibles : aucune case noircie, seulement $(x, y)$, ou seulement $(y, x)$.
+:::
+
+::: etape Le compte
+Les $n$ cases de la diagonale sont libres ($2$ choix chacune), et chacune des $\dfrac{n(n - 1)}{2}$ paires offre $3$ choix. Il y a donc
+$$2^n \times 3^{n(n-1)/2}$$
+relations antisymétriques.
+:::
+
+::: resultat
+Il y a $2^n\,3^{n(n-1)/2}$ relations antisymétriques sur $E$ ($16 \times 729 = 11\,664$ pour $n = 4$).
+:::
+
+::: attention
+« Antisymétrique » n’est pas le contraire de « symétrique » : la relation vide est à la fois symétrique et antisymétrique, et une relation peut n’être ni l’une ni l’autre.
+:::
+
+## Question 4 : Relations d’ordre total
+
+::: methode
+Un ordre total range les éléments du plus petit au plus grand : on associe à chaque ordre total la liste de ses éléments rangés, et l’on montre que cette correspondance est une bijection sur l’ensemble des listes des $n$ éléments de $E$, sans répétition.
+:::
+
+::: etape De l’ordre à la liste
+Soit $\preccurlyeq$ un ordre total sur $E$. Notons $x_1$ le plus petit élément de $E$, puis $x_2$ le plus petit élément de $E \setminus \{x_1\}$, et ainsi de suite jusqu’à $x_n$. On obtient une liste $(x_1, \dots, x_n)$ des $n$ éléments de $E$, chacun une fois. Pour $i \le j$, on a $x_i \preccurlyeq x_j$, car $x_j$ appartient à $E \setminus \{x_1, \dots, x_{i-1}\}$, dont $x_i$ est le plus petit élément. Pour $i \gt j$, on a de même $x_j \preccurlyeq x_i$ avec $x_i \ne x_j$, donc, par antisymétrie, $x_i \preccurlyeq x_j$ est faux. Ainsi $x_i \preccurlyeq x_j$ si et seulement si $i \le j$ : l’ordre est déterminé par la liste.
+:::
+
+::: etape De la liste à l’ordre
+Inversement, toute liste $(x_1, \dots, x_n)$ des $n$ éléments de $E$, sans répétition, définit un ordre total en comparant les rangs : $x_i \preccurlyeq x_j$ si et seulement si $i \le j$. La liste rangée de cet ordre est la liste de départ. Les deux constructions sont donc réciproques l’une de l’autre.
+:::
+
+::: resultat
+Il y a autant d’ordres totaux sur $E$ que de listes des $n$ éléments de $E$ sans répétition, c’est-à-dire $n!$ ($24$ pour $n = 4$).
+:::
+
+## Question 5 : Relations d’équivalence sur $\{1, 2, 3, 4\}$
+
+::: methode
+Compter les relations d’équivalence revient à compter les partitions de $\{1, 2, 3, 4\}$. On les classe selon les tailles de leurs parties, en prenant garde à ne pas ordonner des parties de même taille.
+:::
+
+::: etape Les cinq types de partitions
+| Tailles des parties | Partitions |
+|---|---|
+| $4$ | $1$ |
+| $3 + 1$ | $\dbinom{4}{3} = 4$ |
+| $2 + 2$ | $\dfrac{1}{2}\dbinom{4}{2} = 3$ |
+| $2 + 1 + 1$ | $\dbinom{4}{2} = 6$ |
+| $1 + 1 + 1 + 1$ | $1$ |
+:::
+
+::: etape Justifications
+- Type $3 + 1$ : la partie à $3$ éléments détermine la partition, et toute partie à $3$ éléments convient.
+- Type $2 + 1 + 1$ : la seule paire détermine la partition.
+- Type $2 + 2$ : choisir une paire ($6$ possibilités) détermine l’autre, qui est son complémentaire. Mais chaque partition, par exemple $\big\{\{1, 2\}, \{3, 4\}\big\}$, est obtenue deux fois, en choisissant $\{1, 2\}$ ou $\{3, 4\}$ : par le principe des bergers, il y en a $\dfrac{6}{2} = 3$.
+:::
+
+::: resultat
+Il y a $1 + 4 + 3 + 6 + 1 = 15$ relations d’équivalence sur $\{1, 2, 3, 4\}$.
+:::
+
+::: retenir
+Dans le type $2 + 2$, les deux parties ont la même taille et ne sont pas ordonnées : c’est le piège « un ordre qui n’existe pas ». Les nombres de partitions d’un ensemble à $1$, $2$, $3$, $4$, $5$ éléments, soit $1$, $2$, $5$, $15$, $52$, s’appellent les nombres de Bell.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2^{n^2}$.
+2. $2^{n^2 - n}$ ; $2^{n(n+1)/2}$ ; $2^{n(n-1)/2}$.
+3. $2^n\,3^{n(n-1)/2}$.
+4. $n!$ (un ordre total correspond à la liste de ses éléments rangés).
+5. $1 + 4 + 3 + 6 + 1 = 15$.
+
+===
+
+=== Type concours - Les dérangements : compter les permutations sans point fixe
+Id: 5716
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un secrétaire distrait glisse $n$ lettres dans les $n$ enveloppes qui leur sont destinées, une lettre par enveloppe. De combien de façons peut-il se tromper pour **chacune** des lettres ?
+
+Pour $n \ge 1$, un **dérangement** de $\{1, \dots, n\}$ est une permutation $\sigma$ de $\{1, \dots, n\}$ sans point fixe : $\sigma(i) \ne i$ pour tout $i$. On note $D_n$ leur nombre, et l’on pose $D_0 = 1$. On admet que, pour tout $m$, un ensemble à $m$ éléments possède $D_m$ permutations sans point fixe.
+
+**Partie A : premières valeurs**
+
+1. Calculer $D_1$, $D_2$ et $D_3$ en listant les dérangements.
+2. En classant les permutations de $\{1, \dots, n\}$ selon l’ensemble de leurs points fixes, montrer que
+   $$n! = \sum_{k=0}^{n} \binom{n}{k} D_{n-k}.$$
+   En déduire $D_4$.
+
+**Partie B : une relation de récurrence**
+
+3. Soient $n \ge 2$ et $j \in \{1, \dots, n - 1\}$. On note $\mathcal{D}_j$ l’ensemble des dérangements $\sigma$ de $\{1, \dots, n\}$ tels que $\sigma(n) = j$.
+   - a) Montrer que les dérangements $\sigma \in \mathcal{D}_j$ tels que $\sigma(j) = n$ sont au nombre de $D_{n-2}$.
+   - b) Soit $\sigma \in \mathcal{D}_j$ tel que $\sigma(j) \ne n$, et soit $i$ l’antécédent de $n$ par $\sigma$. On définit $\sigma'$ sur $\{1, \dots, n - 1\}$ par $\sigma'(i) = j$ et $\sigma'(x) = \sigma(x)$ pour $x \ne i$. Montrer que $\sigma'$ est un dérangement de $\{1, \dots, n - 1\}$, puis que $\sigma \mapsto \sigma'$ est une bijection de l’ensemble de ces dérangements $\sigma$ sur l’ensemble des dérangements de $\{1, \dots, n - 1\}$.
+   - c) En déduire que $D_n = (n - 1)(D_{n-1} + D_{n-2})$.
+4. Montrer que $D_n - nD_{n-1} = (-1)^n$ pour tout $n \ge 1$, puis que
+   $$D_n = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}.$$
+
+**Partie C : comportement asymptotique et vérification**
+
+5. À l’aide de l’inégalité de Taylor-Lagrange appliquée à la fonction exponentielle entre $0$ et $-1$, montrer que $\left|\dfrac{n!}{\mathrm{e}} - D_n\right| \le \dfrac{1}{n + 1}$. En déduire la limite de $\dfrac{D_n}{n!}$, puis que $D_n$ est l’entier le plus proche de $\dfrac{n!}{\mathrm{e}}$ pour tout $n \ge 1$.
+6. Expliquer ce que fait le programme suivant, puis prévoir son affichage.
+
+```python
+from itertools import permutations
+from math import e, factorial
+
+def D_brut(n):
+    c = 0
+    P = permutations(range(n))
+    for s in P:
+        if all(s[i] != i
+               for i in range(n)):
+            c += 1
+    return c
+
+D = [1, 0]
+for n in range(2, 8):
+    D.append((n-1)*(D[-1]+D[-2]))
+for n in range(1, 8):
+    print(n, D_brut(n), D[n],
+          round(factorial(n)/e))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les premières valeurs
+
+::: methode
+On écrit une permutation $\sigma$ de $\{1, \dots, n\}$ comme la liste $\big(\sigma(1), \dots, \sigma(n)\big)$ de ses images, et l’on élimine celles qui ont un point fixe.
+:::
+
+::: etape $n = 1$ et $n = 2$
+Pour $n = 1$, la seule permutation est l’identité, qui fixe $1$ : $D_1 = 0$. Pour $n = 2$, les permutations sont $(1, 2)$, l’identité, et $(2, 1)$, qui échange $1$ et $2$ : $D_2 = 1$.
+:::
+
+::: etape $n = 3$
+Une permutation sans point fixe vérifie $\sigma(1) \ne 1$. Si $\sigma(1) = 2$, alors $\sigma(3) \ne 3$ impose $\sigma(3) = 1$, puis $\sigma(2) = 3$ : c’est $(2, 3, 1)$. Si $\sigma(1) = 3$, alors $\sigma(2) \ne 2$ impose $\sigma(2) = 1$, puis $\sigma(3) = 2$ : c’est $(3, 1, 2)$.
+:::
+
+::: resultat
+$D_1 = 0$, $D_2 = 1$ et $D_3 = 2$ ; les dérangements de $\{1, 2, 3\}$ sont $(2, 3, 1)$ et $(3, 1, 2)$.
+:::
+
+## Question 2 : Classer selon les points fixes
+
+::: methode
+Une permutation est déterminée par l’ensemble $K$ de ses points fixes et par ce qu’elle fait sur les autres éléments, qu’elle permute sans en fixer aucun. On partage $S_n$ selon le cardinal $k$ de $K$.
+:::
+
+::: etape Exactement $k$ points fixes
+Je choisis l’ensemble $K$ des points fixes, partie à $k$ éléments de $\{1, \dots, n\}$ ($\dbinom{n}{k}$ possibilités). Une permutation dont l’ensemble des points fixes est exactement $K$ envoie le complémentaire $\overline{K}$ dans lui-même, sans point fixe : sa restriction à $\overline{K}$ est un dérangement de $\overline{K}$, ensemble à $n - k$ éléments. Inversement, un dérangement de $\overline{K}$, prolongé par l’identité sur $K$, donne une telle permutation. Il y a donc $D_{n-k}$ possibilités, et $\dbinom{n}{k} D_{n-k}$ permutations ont exactement $k$ points fixes.
+:::
+
+::: etape La partition de $S_n$
+Chaque permutation a un nombre de points fixes $k \in \{0, \dots, n\}$ bien déterminé. Par le principe additif :
+$$n! = \sum_{k=0}^{n} \binom{n}{k} D_{n-k}.$$
+:::
+
+::: etape Le calcul de $D_4$
+Pour $n = 4$, avec $D_0 = 1$, $D_1 = 0$, $D_2 = 1$, $D_3 = 2$ :
+$$
+\begin{aligned}
+24 &= D_4 + 4D_3 + 6D_2 + 4D_1 + D_0 \\
+&= D_4 + 8 + 6 + 0 + 1,
+\end{aligned}
+$$
+d’où $D_4 = 9$.
+:::
+
+::: resultat
+$n! = \displaystyle\sum_{k=0}^{n} \binom{n}{k} D_{n-k}$, et $D_4 = 9$.
+:::
+
+## Question 3 : La relation de récurrence
+
+::: methode
+On classe les dérangements selon l’image $j$ de $n$, puis selon que $j$ renvoie sur $n$ ou non. Dans le second cas, on « court-circuite » $n$ : l’élément $i$ qui allait sur $n$ va directement sur $j$.
+:::
+
+::: etape a) Le cas $\sigma(j) = n$
+Si $\sigma(n) = j$ et $\sigma(j) = n$, alors $\sigma$ échange $n$ et $j$, et envoie l’ensemble $F$ des $n - 2$ autres éléments dans lui-même : sa restriction à $F$ est un dérangement de $F$. Inversement, tout dérangement de $F$, complété par $n \mapsto j$ et $j \mapsto n$, est un dérangement de $\{1, \dots, n\}$ appartenant à $\mathcal{D}_j$, car $j \ne n$. Il y en a donc $D_{n-2}$.
+:::
+
+::: etape b) Le cas $\sigma(j) \ne n$ : $\sigma'$ est un dérangement
+Comme $\sigma(n) = j \ne n$, l’antécédent $i$ de $n$ n’est pas $n$ ; et $i \ne j$, car $\sigma(j) \ne n$. Les valeurs de $\sigma$ sur $\{1, \dots, n - 1\}$ sont tous les éléments de $\{1, \dots, n\}$ sauf $j = \sigma(n)$ ; $\sigma'$ remplace la valeur $n$, prise en $i$, par $j$. Ainsi $\sigma'$ est une bijection de $\{1, \dots, n - 1\}$ sur lui-même. Elle n’a pas de point fixe : $\sigma'(i) = j \ne i$, et $\sigma'(x) = \sigma(x) \ne x$ pour $x \ne i$.
+:::
+
+::: etape b) La bijection $\sigma \mapsto \sigma'$
+Partons d’un dérangement $\tau$ de $\{1, \dots, n - 1\}$. Soit $i$ l’antécédent de $j$ par $\tau$ ; on a $i \ne j$ car $\tau$ n’a pas de point fixe. Définissons $\sigma$ par $\sigma(n) = j$, $\sigma(i) = n$ et $\sigma(x) = \tau(x)$ pour les autres $x$. Alors $\sigma$ est une permutation sans point fixe, $\sigma(n) = j$, et $\sigma(j) = \tau(j) \ne n$. Enfin, le court-circuit de $\sigma$ redonne $\tau$, et la construction appliquée à $\sigma'$ redonne $\sigma$ : les deux constructions sont réciproques. Il y a donc $D_{n-1}$ dérangements $\sigma \in \mathcal{D}_j$ tels que $\sigma(j) \ne n$.
+:::
+
+[IMAGE_1]
+
+::: etape c) La récurrence
+Par a) et b), $|\mathcal{D}_j| = D_{n-2} + D_{n-1}$ pour chaque $j$. Un dérangement vérifie $\sigma(n) \ne n$ : les $n - 1$ ensembles $\mathcal{D}_1, \dots, \mathcal{D}_{n-1}$ forment une partition de l’ensemble des dérangements. Par le principe additif :
+$$D_n = (n - 1)(D_{n-1} + D_{n-2}).$$
+:::
+
+::: resultat
+Pour $n \ge 2$, $D_n = (n - 1)(D_{n-1} + D_{n-2})$ ; par exemple $D_4 = 3 \times (2 + 1) = 9$ et $D_5 = 4 \times (9 + 2) = 44$.
+:::
+
+## Question 4 : La formule explicite
+
+::: methode
+On pose $u_n = D_n - nD_{n-1}$ et l’on montre, grâce à la récurrence, que $u_n = -u_{n-1}$. Puis on divise par $n!$ pour faire apparaître une somme télescopique.
+:::
+
+::: etape La suite $u_n$
+Pour $n \ge 2$ :
+$$
+\begin{aligned}
+u_n &= D_n - nD_{n-1} \\
+&= (n - 1)D_{n-1} + (n - 1)D_{n-2} \\
+&\quad - nD_{n-1} \\
+&= -D_{n-1} + (n - 1)D_{n-2} \\
+&= -u_{n-1}.
+\end{aligned}
+$$
+Montrons par récurrence que $u_n = (-1)^n$ pour tout $n \ge 1$. Pour $n = 1$ : $u_1 = D_1 - 1 \times D_0 = -1$. Si $u_{n-1} = (-1)^{n-1}$ pour un $n \ge 2$, alors $u_n = -u_{n-1} = (-1)^n$. Ainsi $D_n - nD_{n-1} = (-1)^n$ pour tout $n \ge 1$.
+:::
+
+::: etape Le télescopage
+En divisant par $n!$ :
+$$\frac{D_n}{n!} - \frac{D_{n-1}}{(n - 1)!} = \frac{(-1)^n}{n!}.$$
+En sommant ces égalités pour les indices de $1$ à $n$, les termes intermédiaires se compensent :
+$$\frac{D_n}{n!} - \frac{D_0}{0!} = \sum_{k=1}^{n} \frac{(-1)^k}{k!}.$$
+Comme $D_0 = 1$, c’est le terme $k = 0$ de la somme.
+:::
+
+::: resultat
+$$D_n = n! \sum_{k=0}^{n} \frac{(-1)^k}{k!}$$
+:::
+
+## Question 5 : Limite et entier le plus proche
+
+::: methode
+La somme $\displaystyle\sum_{k=0}^{n} \frac{(-1)^k}{k!}$ est le polynôme de Taylor de $\exp$ en $0$, évalué en $-1$ : l’inégalité de Taylor-Lagrange (chapitre « Intégration ») majore l’écart avec $\mathrm{e}^{-1}$.
+:::
+
+::: etape L’inégalité de Taylor-Lagrange
+La fonction $\exp$ est de classe $\mathcal{C}^{n+1}$, ses dérivées sont égales à $\exp$, et $|\exp| \le 1$ sur $[-1\,;0]$. Entre $0$ et $-1$ :
+$$
+\begin{aligned}
+&\left|\mathrm{e}^{-1} - \sum_{k=0}^{n} \frac{(-1)^k}{k!}\right| \\
+&\le \frac{|-1|^{n+1}}{(n + 1)!} = \frac{1}{(n + 1)!}.
+\end{aligned}
+$$
+En multipliant par $n!$ et avec la question 4 :
+$$\left|\frac{n!}{\mathrm{e}} - D_n\right| \le \frac{n!}{(n + 1)!} = \frac{1}{n + 1}.$$
+:::
+
+::: etape La limite
+En divisant par $n!$, $\left|\dfrac{1}{\mathrm{e}} - \dfrac{D_n}{n!}\right| \le \dfrac{1}{(n + 1)!}$, qui tend vers $0$. Donc $\dfrac{D_n}{n!}$ tend vers $\dfrac{1}{\mathrm{e}} \approx 0{,}368$.
+:::
+
+[IMAGE_2]
+
+::: etape L’entier le plus proche
+Pour $n \ge 2$, $\left|\dfrac{n!}{\mathrm{e}} - D_n\right| \le \dfrac{1}{3} \lt \dfrac{1}{2}$ : l’entier $D_n$ est à distance strictement inférieure à $\dfrac{1}{2}$ de $\dfrac{n!}{\mathrm{e}}$, c’est donc l’entier le plus proche. Pour $n = 1$, on vérifie directement : $\dfrac{1}{\mathrm{e}} \approx 0{,}37$, dont l’entier le plus proche est $0 = D_1$.
+:::
+
+::: resultat
+$\dfrac{D_n}{n!} \to \dfrac{1}{\mathrm{e}}$, et $D_n$ est l’entier le plus proche de $\dfrac{n!}{\mathrm{e}}$ pour tout $n \ge 1$.
+:::
+
+::: retenir
+Dès que $n \ge 4$, environ $37\,\%$ des façons de remplir les enveloppes ne mettent aucune lettre à sa place : la proportion $\dfrac{D_n}{n!}$ ne dépend presque plus de $n$.
+:::
+
+## Question 6 : Le programme
+
+::: methode
+Le programme compare trois calculs de $D_n$ : l’énumération exhaustive des permutations, la récurrence de la question 3 et l’entier le plus proche de $\dfrac{n!}{\mathrm{e}}$ (question 5).
+:::
+
+::: etape Le fonctionnement
+`permutations(range(n))` énumère les $n!$ permutations de $\{0, \dots, n - 1\}$, écrites comme listes d’images ; la condition `all(s[i] != i …)` garde celles qui n’ont aucun point fixe : `D_brut(n)` vaut $D_n$. La liste `D` est remplie par la récurrence $D_n = (n - 1)(D_{n-1} + D_{n-2})$, à partir de $D_0 = 1$ et $D_1 = 0$. Enfin, `round(factorial(n)/e)` est l’entier le plus proche de $\dfrac{n!}{\mathrm{e}}$.
+:::
+
+::: etape L’affichage
+Les trois colonnes coïncident, avec $D_5 = 4 \times (9 + 2) = 44$, $D_6 = 5 \times (44 + 9) = 265$ et $D_7 = 6 \times (265 + 44) = 1854$ :
+
+```console
+1 0 0 0
+2 1 1 1
+3 2 2 2
+4 9 9 9
+5 44 44 44
+6 265 265 265
+7 1854 1854 1854
+```
+:::
+
+::: resultat
+Pour $n$ de $1$ à $7$, l’énumération, la récurrence et l’arrondi de $\dfrac{n!}{\mathrm{e}}$ donnent les mêmes valeurs : $0$, $1$, $2$, $9$, $44$, $265$, $1854$.
+:::
+
+::: attention
+L’énumération exhaustive examine $n!$ permutations : $7! = 5040$, mais déjà $15! \approx 1{,}3 \times 10^{12}$. La récurrence calcule $D_n$ en $n$ étapes.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $D_1 = 0$, $D_2 = 1$, $D_3 = 2$.
+2. On choisit les $k$ points fixes, puis un dérangement des $n - k$ autres éléments ; $D_4 = 9$.
+3. a) $D_{n-2}$ ; b) le court-circuit $\sigma'(i) = j$ est une bijection sur les dérangements de $\{1, \dots, n - 1\}$ ; c) $D_n = (n - 1)(D_{n-1} + D_{n-2})$.
+4. $u_n = D_n - nD_{n-1} = -u_{n-1}$, $u_1 = -1$ ; télescopage : $D_n = n!\displaystyle\sum_{k=0}^{n} \frac{(-1)^k}{k!}$.
+5. $\left|\dfrac{n!}{\mathrm{e}} - D_n\right| \le \dfrac{1}{n + 1}$ ; $\dfrac{D_n}{n!} \to \dfrac{1}{\mathrm{e}}$ ; $D_n$ est l’entier le plus proche de $\dfrac{n!}{\mathrm{e}}$.
+6. Trois calculs de $D_n$ (énumération, récurrence, arrondi) qui coïncident : $0, 1, 2, 9, 44, 265, 1854$.
+
+===
+
+=== Type concours - Le principe des tiroirs : géométrie, diviseurs, amitiés et suites monotones
+Id: 5717
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On rappelle le **principe des tiroirs** : si $|E| \gt |F|$, toute application de $E$ dans $F$ prend au moins deux fois une même valeur. Pour l’appliquer, tout l’art est de bien choisir les « tiroirs » $F$ et l’application.
+
+1. On place $5$ points dans un carré de côté $2$. Montrer que deux d’entre eux sont à une distance inférieure ou égale à $\sqrt{2}$. Le résultat reste-t-il vrai avec $4$ points ?
+2. Soit $n \ge 1$. Montrer que, parmi $n + 1$ entiers distincts de $\{1, \dots, 2n\}$, il y en a toujours deux dont l’un divise l’autre. On écrira chaque entier sous la forme $2^a m$, avec $a \in \mathbb{N}$ et $m$ impair. Montrer que le résultat devient faux avec $n$ entiers.
+3. Dans un groupe de $n \ge 2$ personnes, certaines sont amies ; l’amitié est réciproque, et personne n’est ami avec lui-même. Montrer que deux personnes au moins ont le même nombre d’amis dans le groupe.
+4. **Théorème d’Erdős-Szekeres.** Soient $n \ge 1$ et $(x_1, \dots, x_N)$ une suite de $N = n^2 + 1$ réels deux à deux distincts. Une **sous-suite** est une suite $(x_{k_1}, \dots, x_{k_r})$ avec $k_1 \lt \dots \lt k_r$. Pour chaque $k$, on note $c_k$ (resp. $d_k$) la plus grande longueur d’une sous-suite strictement croissante (resp. strictement décroissante) qui commence par $x_k$.
+   - a) Pour la suite de la figure ($n = 3$, donc $10$ termes), calculer les couples $(c_k, d_k)$ et exhiber une sous-suite strictement monotone de longueur $4$.
+   - b) Montrer que, si $k \lt \ell$, alors $(c_k, d_k) \ne (c_\ell, d_\ell)$.
+   - c) En déduire que toute suite de $n^2 + 1$ réels distincts possède une sous-suite strictement monotone de longueur $n + 1$.
+   - d) Montrer que la suite $(3, 2, 1, 6, 5, 4, 9, 8, 7)$ n’a aucune sous-suite strictement monotone de longueur $4$. Que montre cet exemple ?
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Cinq points dans un carré
+
+::: methode
+Les tiroirs sont les $4$ carrés de côté $1$ obtenus en coupant le grand carré en deux dans chaque direction : deux points d’un même petit carré sont à distance au plus égale à sa diagonale, $\sqrt{2}$.
+:::
+
+::: etape Les tiroirs
+Coupons le carré de côté $2$ en $4$ carrés fermés de côté $1$. Chaque point appartient à au moins un de ces petits carrés ; s’il est sur un bord commun, on en choisit un. On définit ainsi une application de l’ensemble des $5$ points dans l’ensemble des $4$ petits carrés. Par le principe des tiroirs, deux points $P$ et $Q$ sont dans le même petit carré.
+:::
+
+::: etape La distance
+Dans un repère d’axes parallèles aux côtés, les coordonnées de $P$ et de $Q$ diffèrent d’au plus $1$ chacune, donc
+$$PQ \le \sqrt{1^2 + 1^2} = \sqrt{2}.$$
+:::
+
+[IMAGE_2]
+
+::: etape Avec quatre points
+Les quatre sommets du grand carré sont à distance au moins $2 \gt \sqrt{2}$ les uns des autres : le résultat devient faux avec $4$ points.
+:::
+
+::: resultat
+Parmi $5$ points d’un carré de côté $2$, deux sont à distance au plus $\sqrt{2}$ ; avec $4$ points, ce n’est plus vrai.
+:::
+
+## Question 2 : L’un divise l’autre
+
+::: methode
+Les tiroirs sont les $n$ entiers impairs de $\{1, \dots, 2n\}$ : on range chaque entier selon sa « partie impaire » $m$. Deux entiers de même partie impaire ne diffèrent que par une puissance de $2$, donc le plus petit divise le plus grand.
+:::
+
+::: etape L’écriture $2^a m$
+Tout entier $x \ge 1$ s’écrit de façon unique $x = 2^a m$, avec $a \in \mathbb{N}$ et $m$ impair : $2^a$ est la plus grande puissance de $2$ qui divise $x$. Si $x \le 2n$, alors $m \le x \le 2n$, donc $m$ appartient à $\{1, 3, \dots, 2n - 1\}$, ensemble à $n$ éléments.
+:::
+
+::: etape Les tiroirs
+L’application qui à chacun des $n + 1$ entiers choisis associe sa partie impaire va dans un ensemble à $n$ éléments : deux entiers distincts $x = 2^a m$ et $y = 2^b m$ ont la même partie impaire. Comme $x \ne y$, on a $a \ne b$ ; si par exemple $a \lt b$, alors $y = 2^{b-a}x$, donc $x$ divise $y$.
+:::
+
+[IMAGE_3]
+
+::: etape Avec $n$ entiers
+Les $n$ entiers $n + 1, n + 2, \dots, 2n$ forment un contre-exemple : si $x \lt y$ sont deux d’entre eux et si $x$ divise $y$, alors $y \ge 2x \ge 2n + 2$, ce qui est impossible.
+:::
+
+::: resultat
+Parmi $n + 1$ entiers distincts de $\{1, \dots, 2n\}$, l’un divise un autre ; parmi les $n$ entiers $n + 1, \dots, 2n$, aucun ne divise un autre.
+:::
+
+::: retenir
+Le principe des tiroirs garantit l’existence sans dire **lesquels**. Un bon exercice sur les tiroirs se termine souvent par un contre-exemple qui montre que le nombre d’objets est optimal.
+:::
+
+## Question 3 : Le même nombre d’amis
+
+::: methode
+Les objets sont les $n$ personnes, les tiroirs sont les nombres d’amis possibles. Il y a a priori $n$ valeurs, de $0$ à $n - 1$ : il faut remarquer que les valeurs $0$ et $n - 1$ ne peuvent pas être prises toutes les deux.
+:::
+
+::: etape Les valeurs possibles
+Notons $f(x)$ le nombre d’amis de la personne $x$. Comme personne n’est ami avec lui-même, $f(x) \in \{0, \dots, n - 1\}$.
+:::
+
+::: etape Deux valeurs incompatibles
+Si une personne $x$ a $n - 1$ amis, elle est amie avec toutes les autres ; par réciprocité, chaque autre personne a au moins un ami, et aucune n’a $0$ ami. Donc $f$ ne prend pas à la fois les valeurs $0$ et $n - 1$ : elle est à valeurs dans $\{0, \dots, n - 2\}$ ou dans $\{1, \dots, n - 1\}$, ensemble à $n - 1$ éléments.
+:::
+
+::: etape Les tiroirs
+$f$ va d’un ensemble à $n$ éléments dans un ensemble à $n - 1$ éléments : par le principe des tiroirs, deux personnes distinctes ont le même nombre d’amis.
+:::
+
+::: resultat
+Dans tout groupe d’au moins deux personnes, deux personnes ont le même nombre d’amis dans le groupe.
+:::
+
+::: attention
+Avec les $n$ valeurs $0, \dots, n - 1$, le principe des tiroirs ne conclut pas ($n$ objets, $n$ tiroirs) : c’est l’argument d’incompatibilité qui retire un tiroir.
+:::
+
+## Question 4 : Le théorème d’Erdős-Szekeres
+
+::: methode
+Les objets sont les termes de la suite, les tiroirs sont les couples $(c_k, d_k)$. S’il n’y avait aucune sous-suite strictement monotone de longueur $n + 1$, il n’y aurait que $n^2$ tiroirs pour $n^2 + 1$ termes ; or la question b) montre que deux termes ne partagent jamais un tiroir.
+:::
+
+::: etape a) L’exemple de la figure
+On calcule $c_k$ et $d_k$ en partant de la fin : $c_k$ vaut $1$ plus le plus grand des $c_\ell$ tels que $\ell \gt k$ et $x_\ell \gt x_k$ (ou $1$ s’il n’y en a pas), et de même pour $d_k$ avec $x_\ell \lt x_k$. Par exemple $c_{10} = d_{10} = 1$ ; puis $x_9 = 5 \lt x_{10} = 7$, donc $c_9 = 2$ et $d_9 = 1$.
+
+| $k$ | $x_k$ | $(c_k, d_k)$ |
+|---|---|---|
+| $1$ | $6$ | $(3, 3)$ |
+| $2$ | $2$ | $(4, 2)$ |
+| $3$ | $9$ | $(2, 3)$ |
+| $4$ | $4$ | $(3, 2)$ |
+| $5$ | $1$ | $(4, 1)$ |
+| $6$ | $8$ | $(2, 2)$ |
+| $7$ | $3$ | $(3, 1)$ |
+| $8$ | $10$ | $(1, 2)$ |
+| $9$ | $5$ | $(2, 1)$ |
+| $10$ | $7$ | $(1, 1)$ |
+
+Les dix couples sont deux à deux distincts. Comme $c_2 = 4$, il existe une sous-suite strictement croissante de longueur $4$ qui commence par $x_2 = 2$ : par exemple $(x_2, x_4, x_6, x_8) = (2, 4, 8, 10)$.
+:::
+
+[IMAGE_4]
+
+::: etape b) Deux termes ne partagent pas un tiroir
+Soient $k \lt \ell$. Les termes étant distincts, on a $x_k \lt x_\ell$ ou $x_k \gt x_\ell$.
+- Si $x_k \lt x_\ell$ : en plaçant $x_k$ devant une sous-suite strictement croissante de longueur $c_\ell$ qui commence par $x_\ell$, on obtient une sous-suite strictement croissante qui commence par $x_k$, de longueur $c_\ell + 1$. Donc $c_k \ge c_\ell + 1$, et $c_k \ne c_\ell$.
+- Si $x_k \gt x_\ell$ : de même avec les sous-suites strictement décroissantes, $d_k \ge d_\ell + 1$, donc $d_k \ne d_\ell$.
+:::
+
+::: etape c) Conclusion par les tiroirs
+Supposons, par l’absurde, que la suite n’ait aucune sous-suite strictement monotone de longueur $n + 1$. Alors $1 \le c_k \le n$ et $1 \le d_k \le n$ pour tout $k$ : l’application $k \mapsto (c_k, d_k)$ va de $\{1, \dots, n^2 + 1\}$ dans $\{1, \dots, n\}^2$, qui a $n^2$ éléments. Par le principe des tiroirs, elle n’est pas injective, ce qui contredit b). Il existe donc $k$ tel que $c_k \ge n + 1$ ou $d_k \ge n + 1$ : il y a une sous-suite strictement monotone de longueur au moins $n + 1$, dont on garde les $n + 1$ premiers termes.
+:::
+
+::: etape d) Un exemple à $n^2$ termes
+La suite $(3, 2, 1, 6, 5, 4, 9, 8, 7)$ est formée de trois blocs décroissants, chaque bloc étant au-dessus du précédent. Une sous-suite strictement croissante prend au plus un terme dans chaque bloc, puisque les termes d’un bloc décroissent : elle a au plus $3$ termes. Une sous-suite strictement décroissante reste dans un seul bloc, puisque tout terme d’un bloc suivant est plus grand : elle a au plus $3$ termes. Cette suite de $9 = 3^2$ termes n’a donc aucune sous-suite strictement monotone de longueur $4$.
+:::
+
+::: resultat
+Toute suite de $n^2 + 1$ réels distincts possède une sous-suite strictement monotone de longueur $n + 1$ ; l’exemple de d) montre que $n^2 + 1$ ne peut pas être remplacé par $n^2$ (ici pour $n = 3$).
+:::
+
+::: retenir
+Le schéma est celui de toutes les questions : des objets (les termes), des tiroirs (les couples $(c_k, d_k)$), et un argument qui interdit à deux objets de partager un tiroir. Une application injective oblige l’ensemble d’arrivée à être assez grand.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Quatre petits carrés de côté $1$ pour $5$ points : deux points à distance au plus $\sqrt{2}$ ; faux avec les $4$ sommets.
+2. Tiroirs : les parties impaires ; $x = 2^a m$, $y = 2^b m$ et $a \lt b$ donnent $x \mid y$ ; contre-exemple $\{n + 1, \dots, 2n\}$.
+3. Les nombres d’amis prennent au plus $n - 1$ valeurs ($0$ et $n - 1$ s’excluent) : deux personnes ont le même nombre d’amis.
+4. a) Couples distincts, sous-suite $(2, 4, 8, 10)$ ; b) $c_k \ge c_\ell + 1$ ou $d_k \ge d_\ell + 1$ ; c) $n^2$ tiroirs pour $n^2 + 1$ termes ; d) trois blocs décroissants : $n^2 + 1$ est optimal.

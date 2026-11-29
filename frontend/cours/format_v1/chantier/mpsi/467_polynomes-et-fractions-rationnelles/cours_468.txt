@@ -1,0 +1,1309 @@
+Titre: Polynômes et fractions rationnelles
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer dans $\mathbb{K}[X]$ : degré, composition, division euclidienne, méthode de Horner ; relier racines, divisibilité, multiplicités et polynômes dérivés (formule de Taylor) ; utiliser les relations entre coefficients et racines ; localiser des racines ; transposer l’arithmétique de $\mathbb{Z}$ (PGCD, Bézout, Gauss) ; factoriser dans $\mathbb{C}[X]$ et dans $\mathbb{R}[X]$ ; interpoler par Lagrange et majorer l’erreur d’interpolation ; décomposer une fraction rationnelle en éléments simples pour calculer des primitives et des dérivées $k$-ièmes.
+:::
+
+::: prerequis
+Second degré dans $\mathbb{C}$, racines $n$-ièmes de l’unité et groupe $\mathbb{U}_n$ (chapitre « Nombres complexes ») ; arithmétique de $\mathbb{Z}$ (chapitre « Arithmétique dans l’ensemble des entiers relatifs ») ; anneaux, anneau intègre, inversibles (chapitre « Structures algébriques usuelles ») ; théorème de Rolle et formule de Leibniz (chapitre « Fonctions d’une variable réelle… ») ; primitives usuelles (chapitre « Techniques fondamentales de calcul différentiel et intégral »).
+:::
+
+Depuis le lycée, on manipule des expressions comme $3x^2 - 2x + 1$. Dans ce chapitre, la lettre $X$ n’est plus un nombre : un polynôme devient un objet algébrique à part entière, déterminé par la liste de ses coefficients. Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$. Le fil est le suivant :
+- le **degré** joue pour les polynômes le rôle que joue la valeur absolue pour les entiers ; il permet une **division euclidienne** ;
+- un nombre $a$ est **racine** de $P$ exactement quand $X - a$ divise $P$ : l’étude des racines (multiplicités, dérivées, relations avec les coefficients, localisation) en découle ;
+- l’**arithmétique** de $\mathbb{K}[X]$ suit le plan de celle de $\mathbb{Z}$ ;
+- le **théorème de d’Alembert-Gauss** donne la factorisation complète dans $\mathbb{C}[X]$, puis dans $\mathbb{R}[X]$ ;
+- enfin, l’**interpolation de Lagrange** reconstitue un polynôme à partir de ses valeurs, et les **fractions rationnelles** se décomposent en éléments simples, ce qui sert au calcul de primitives.
+
+[IMAGE_1]
+
+## I. L’anneau $\mathbb{K}[X]$
+
+### 1. Polynômes à une indéterminée
+
+L’expression $2x^2 - x + 3$ définit une fonction, mais pour calculer, seuls comptent ses coefficients $3$, $-1$, $2$ (rangés par puissances croissantes). On introduit donc un symbole $X$, appelé **indéterminée**, avec lequel on calcule comme avec un nombre, en utilisant $X^k X^\ell = X^{k + \ell}$.
+
+::: definition Polynôme à coefficients dans $\mathbb{K}$
+Un **polynôme** à coefficients dans $\mathbb{K}$ est une expression
+$$
+\begin{aligned}
+P &= \sum_{k=0}^{n} a_k X^k \\
+&= a_0 + a_1 X + \cdots + a_n X^n,
+\end{aligned}
+$$
+où $n \in \mathbb{N}$ et $a_0, \dots, a_n \in \mathbb{K}$ sont les **coefficients** de $P$ (on pose $a_k = 0$ pour $k \gt n$). Deux polynômes sont **égaux** si et seulement s’ils ont les mêmes coefficients. L’ensemble des polynômes est noté $\mathbb{K}[X]$.
+- Le polynôme dont tous les coefficients sont nuls est le **polynôme nul**, noté $0$.
+- Les polynômes $a_0$ (tous les autres coefficients nuls) sont les **polynômes constants**.
+:::
+
+::: remarque
+La construction rigoureuse de $\mathbb{K}[X]$ (un polynôme vu comme une suite de coefficients nulle à partir d’un certain rang) est hors programme. Retenir l’essentiel : **deux polynômes sont égaux si et seulement si leurs coefficients sont égaux un à un**. C’est le principe d’identification des coefficients.
+:::
+
+::: definition Opérations
+Soient $P = \sum a_k X^k$, $Q = \sum b_k X^k$ et $\lambda \in \mathbb{K}$.
+- $P + Q = \sum (a_k + b_k) X^k$ et $\lambda P = \sum \lambda a_k X^k$.
+- $PQ = \sum c_n X^n$, avec, pour tout $n \in \mathbb{N}$,
+$$c_n = \sum_{k=0}^{n} a_k b_{n-k}.$$
+:::
+
+La formule du produit n’est rien d’autre que la distributivité : on développe, puis on regroupe les termes de même puissance $X^n$, qui proviennent des produits $a_k X^k \times b_{n-k} X^{n-k}$.
+
+::: exemple
+$$
+\begin{aligned}
+&(1 + 2X - X^2)(3 - X) \\
+&= 3 - X + 6X - 2X^2 - 3X^2 + X^3 \\
+&= 3 + 5X - 5X^2 + X^3.
+\end{aligned}
+$$
+Contrôle par la formule : $c_2 = a_0 b_2 + a_1 b_1 + a_2 b_0$, soit $0 - 2 - 3 = -5$.
+:::
+
+::: theoreme Structure d’anneau (admis)
+$(\mathbb{K}[X], +, \times)$ est un anneau commutatif, d’élément nul le polynôme $0$ et d’élément unité le polynôme constant $1$.
+:::
+
+Toutes les règles de calcul dans un anneau commutatif (chapitre « Structures algébriques usuelles ») s’appliquent donc : développement, formule du binôme de Newton, factorisation de $A^n - B^n$.
+
+### 2. Degré et coefficient dominant
+
+::: definition Degré, coefficient dominant, polynôme unitaire
+Soit $P = \sum a_k X^k$ un polynôme **non nul**.
+- Le **degré** de $P$, noté $\deg P$, est le plus grand entier $n$ tel que $a_n \ne 0$.
+- $a_n$ est le **coefficient dominant** de $P$ et $a_n X^n$ son **terme dominant**.
+- $P$ est **unitaire** si son coefficient dominant vaut $1$.
+
+Par convention, $\deg 0 = -\infty$. Pour $n \in \mathbb{N}$, on note $\mathbb{K}_n[X]$ l’ensemble des polynômes de degré **au plus** $n$ (polynôme nul compris).
+:::
+
+::: exemple
+- $\deg(3X^4 - X + 2) = 4$ et son coefficient dominant est $3$ : il n’est pas unitaire, mais $\dfrac{1}{3}(3X^4 - X + 2)$ l’est.
+- Les constantes non nulles sont les polynômes de degré $0$.
+- $\mathbb{K}_1[X] = \{aX + b \mid a, b \in \mathbb{K}\}$.
+:::
+
+La convention $\deg 0 = -\infty$, avec les règles $-\infty + n = -\infty$ et $-\infty \lt n$ pour tout entier $n$, permet d’énoncer les règles suivantes sans exception.
+
+::: theoreme Degré d’une somme, d’un produit
+Pour tous $P, Q \in \mathbb{K}[X]$ :
+1. $\deg(P + Q) \le \max(\deg P, \deg Q)$, avec égalité si $\deg P \ne \deg Q$ ;
+2. $\deg(PQ) = \deg P + \deg Q$ ; si $P$ et $Q$ sont non nuls, le coefficient dominant de $PQ$ est le produit de leurs coefficients dominants.
+:::
+
+::: demonstration
+**Idée.** Le degré se lit sur les coefficients d’indice élevé : on regarde quels coefficients de $P + Q$ et de $PQ$ sont forcément nuls, et lequel ne l’est pas.
+1. Notons $m = \max(\deg P, \deg Q)$. Pour $k \gt m$, $a_k = b_k = 0$, donc $a_k + b_k = 0$. Si de plus $\deg P = n \gt \deg Q$, le coefficient d’indice $n$ de $P + Q$ est $a_n + 0 \ne 0$.
+2. Si $P = 0$ ou $Q = 0$, les deux membres valent $-\infty$. Sinon, notons $n = \deg P$ et $m = \deg Q$. Pour $k \gt n + m$, chaque terme $a_i b_{k-i}$ de $c_k$ est nul, car $i \gt n$ ou $k - i \gt m$. Pour $k = n + m$, le seul terme qui peut être non nul est celui d’indice $i = n$ : $c_{n+m} = a_n b_m$. Il est non nul, car $a_n \ne 0$ et $b_m \ne 0$ dans le corps $\mathbb{K}$.
+:::
+
+::: attention
+Le degré d’une somme peut **chuter** quand les termes dominants se compensent :
+$$(X^2 + X) + (1 - X^2) = X + 1.$$
+Les deux polynômes sont de degré $2$, leur somme de degré $1$.
+:::
+
+::: propriete Intégrité, inversibles
+1. L’anneau $\mathbb{K}[X]$ est **intègre** : si $PQ = 0$, alors $P = 0$ ou $Q = 0$. Par conséquent, si $P \ne 0$ et $PQ = PR$, alors $Q = R$.
+2. Les éléments inversibles de $\mathbb{K}[X]$ sont les **constantes non nulles**.
+:::
+
+::: demonstration
+1. Si $P \ne 0$ et $Q \ne 0$, alors $\deg(PQ) = \deg P + \deg Q \ge 0$, donc $PQ \ne 0$. Pour simplifier, on écrit $P(Q - R) = 0$ avec $P \ne 0$.
+2. Si $PQ = 1$, alors $\deg P + \deg Q = 0$ avec deux degrés positifs : $\deg P = 0$. Réciproquement, une constante $c \ne 0$ a pour inverse $\dfrac{1}{c}$.
+:::
+
+::: remarque
+$\mathbb{K}_n[X]$ est stable par somme et par multiplication par un scalaire, mais **pas** par produit : $X^n \times X = X^{n+1}$.
+:::
+
+### 3. Composition
+
+::: definition Composée de deux polynômes
+Pour $P = \sum_{k=0}^{n} a_k X^k$ et $Q \in \mathbb{K}[X]$, on pose
+$$P \circ Q = P(Q) = \sum_{k=0}^{n} a_k Q^k :$$
+on remplace $X$ par $Q$.
+:::
+
+::: exemple
+Pour $P = X^2 - 3X + 1$ :
+- $P(X + 1) = (X + 1)^2 - 3(X + 1) + 1$, c’est-à-dire $X^2 - X - 1$ ;
+- $P(X^2) = X^4 - 3X^2 + 1$ ;
+- $P \circ X = P$ et $X \circ P = P$.
+:::
+
+::: propriete Degré d’une composée
+Si $P \ne 0$ et $\deg Q \ge 1$, alors $\deg(P \circ Q) = \deg P \times \deg Q$.
+:::
+
+::: demonstration
+**Idée.** Le terme $a_n Q^n$ l’emporte sur tous les autres. Notons $n = \deg P$ et $d = \deg Q \ge 1$. Pour $k \lt n$, $\deg(a_k Q^k) \le kd \lt nd$, tandis que $\deg(a_n Q^n) = nd$ puisque $a_n \ne 0$. D’après la règle de la somme (cas de degrés différents, appliquée de proche en proche), $\deg(P \circ Q) = nd$.
+:::
+
+::: attention
+- L’hypothèse $\deg Q \ge 1$ est nécessaire : si $Q = c$ est constant, $P \circ Q = P(c)$ est constant.
+- La composition n’est pas commutative : $X^2 \circ (X + 1) = (X + 1)^2$, alors que $(X + 1) \circ X^2 = X^2 + 1$.
+:::
+
+## II. Divisibilité et division euclidienne
+
+### 1. Diviseurs et multiples
+
+::: definition Divisibilité dans $\mathbb{K}[X]$
+Soient $A, B \in \mathbb{K}[X]$. On dit que $A$ **divise** $B$, et on note $A \mid B$, s’il existe $Q \in \mathbb{K}[X]$ tel que $B = AQ$. On dit aussi que $A$ est un **diviseur** de $B$, ou que $B$ est un **multiple** de $A$.
+:::
+
+::: exemple
+- $X - 1 \mid X^2 - 1$, car $X^2 - 1 = (X - 1)(X + 1)$ ; de même, $X^2 + 1 \mid X^4 - 1$.
+- Tout polynôme divise $0$ ; $0$ ne divise que $0$.
+- Une constante $c \ne 0$ divise tout polynôme : $P = c \times \dfrac{1}{c}P$.
+- $2X - 2$ divise aussi $X^2 - 1 = (2X - 2) \times \dfrac{X + 1}{2}$ : les coefficients fractionnaires sont permis, puisque $\mathbb{K}$ est un corps.
+:::
+
+::: propriete Règles de calcul
+Pour tous $A, B, C, D \in \mathbb{K}[X]$ :
+1. $A \mid A$ ; si $A \mid B$ et $B \mid C$, alors $A \mid C$ ;
+2. si $D \mid A$ et $D \mid B$, alors $D \mid AU + BV$ pour tous $U, V \in \mathbb{K}[X]$ ;
+3. si $A \mid B$ et $B \ne 0$, alors $\deg A \le \deg B$.
+:::
+
+::: demonstration
+1 et 2 se démontrent exactement comme dans $\mathbb{Z}$ (chapitre « Arithmétique… ») : si $A = DQ_1$ et $B = DQ_2$, alors $AU + BV = D(Q_1 U + Q_2 V)$. Pour 3 : si $B = AQ$ avec $B \ne 0$, alors $Q \ne 0$, donc $\deg B = \deg A + \deg Q \ge \deg A$.
+:::
+
+### 2. Polynômes associés
+
+Dans $\mathbb{Z}$, deux entiers qui se divisent mutuellement sont égaux au signe près, car $\pm 1$ sont les seuls inversibles. Dans $\mathbb{K}[X]$, les inversibles sont les constantes non nulles : le « signe » est remplacé par un facteur constant.
+
+::: definition Polynômes associés
+Deux polynômes $A$ et $B$ sont **associés** si $A \mid B$ et $B \mid A$.
+:::
+
+::: theoreme Caractérisation des couples de polynômes associés
+$A$ et $B$ sont associés si et seulement s’il existe $\lambda \in \mathbb{K}^*$ tel que $B = \lambda A$.
+:::
+
+::: demonstration
+**Idée.** Si $A$ et $B$ se divisent mutuellement, le produit des deux quotients vaut $1$ : ce sont des inversibles, donc des constantes.
+- Si $B = \lambda A$ avec $\lambda \ne 0$, alors $A = \lambda^{-1} B$ : chacun divise l’autre.
+- Réciproquement, supposons $B = AQ$ et $A = BR$. Si $A = 0$, alors $B = 0 = 1 \times A$. Sinon, $A = AQR$, donc $A(1 - QR) = 0$, et par intégrité $QR = 1$ : $Q$ est inversible, c’est une constante $\lambda \ne 0$.
+:::
+
+::: propriete Normalisation
+Tout polynôme non nul $P$, de coefficient dominant $a_n$, est associé à un **unique** polynôme unitaire : $\dfrac{1}{a_n} P$.
+:::
+
+C’est la raison pour laquelle, dans la partie V, on choisira toujours le PGCD **unitaire** : il joue le rôle du PGCD positif dans $\mathbb{Z}$.
+
+### 3. Division euclidienne
+
+Comme pour les entiers, on divise $A$ par $B$ en éliminant le terme de plus haut degré, étape par étape. Chaque étape fait baisser le degré du « reste partiel » ; on s’arrête quand il devient strictement inférieur au degré de $B$.
+
+::: theoreme Division euclidienne
+Soient $A, B \in \mathbb{K}[X]$ avec $B \ne 0$. Il existe un **unique** couple $(Q, R) \in \mathbb{K}[X]^2$ tel que
+$$A = BQ + R \quad \text{et} \quad \deg R \lt \deg B.$$
+$Q$ est le **quotient** et $R$ le **reste** de la division euclidienne de $A$ par $B$.
+:::
+
+::: demonstration
+**Idée.** L’existence s’obtient en retirant à $A$ un multiple de $B$ qui tue son terme dominant ; l’unicité vient de ce qu’un multiple non nul de $B$ ne peut pas être de degré strictement inférieur à $\deg B$.
+
+**Existence.** Notons $m = \deg B$ et $b_m$ le coefficient dominant de $B$. On montre, par récurrence forte sur $n \in \mathbb{N}$, que tout $A$ de degré $\lt n$ admet un tel couple. C’est vrai pour $n \le m$ : on prend $Q = 0$ et $R = A$. Supposons-le vrai pour $n \ge m$, et soit $A$ de degré $n$, de coefficient dominant $a_n$. Le polynôme
+$$A_1 = A - \frac{a_n}{b_m} X^{n-m} B$$
+est de degré $\lt n$ : les termes en $X^n$ s’annulent. Par hypothèse, $A_1 = BQ_1 + R_1$ avec $\deg R_1 \lt m$, d’où
+$$A = B\left(Q_1 + \frac{a_n}{b_m} X^{n-m}\right) + R_1.$$
+
+**Unicité.** Si $BQ + R = BQ' + R'$ avec $\deg R, \deg R' \lt m$, alors $B(Q - Q') = R' - R$. Si $Q \ne Q'$, le membre de gauche est de degré $\ge \deg B$, alors que celui de droite est de degré $\lt \deg B$ : c’est impossible. Donc $Q = Q'$, puis $R = R'$.
+:::
+
+La démonstration est un algorithme : on le présente comme une division posée.
+
+::: methode Poser une division euclidienne
+1. On écrit $A$ et $B$ selon les puissances décroissantes.
+2. On divise le terme dominant du reste partiel par celui de $B$ : c’est le terme suivant du quotient.
+3. On retranche au reste partiel ce terme multiplié par $B$.
+4. On recommence tant que le degré du reste partiel est supérieur ou égal à $\deg B$.
+:::
+
+::: exemple Division de $A = X^4 + 3X^3 - X + 2$ par $B = X^2 + X - 1$
+- $\dfrac{X^4}{X^2} = X^2$ : on retranche $X^2 B = X^4 + X^3 - X^2$, il reste $2X^3 + X^2 - X + 2$.
+- $\dfrac{2X^3}{X^2} = 2X$ : on retranche $2XB = 2X^3 + 2X^2 - 2X$, il reste $-X^2 + X + 2$.
+- $\dfrac{-X^2}{X^2} = -1$ : on retranche $-B$, il reste $2X + 1$, de degré $1 \lt 2$ : on s’arrête.
+
+Ainsi
+$$
+\begin{aligned}
+A &= (X^2 + X - 1)(X^2 + 2X - 1) \\
+&\quad + 2X + 1.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: attention
+- On s’arrête **dès que** $\deg R \lt \deg B$, ni avant ni après.
+- $B \mid A$ si et seulement si le reste est nul.
+:::
+
+## III. Fonctions polynomiales et racines
+
+### 1. Fonction polynomiale, méthode de Horner
+
+::: definition Valeur en un point, fonction polynomiale
+Soient $P = \sum a_k X^k$ et $x \in \mathbb{K}$. On note $P(x) = \sum a_k x^k \in \mathbb{K}$. L’application $\widetilde{P} : x \mapsto P(x)$, de $\mathbb{K}$ dans $\mathbb{K}$, est la **fonction polynomiale associée** à $P$.
+:::
+
+Pour tous $P, Q$ et tout $x \in \mathbb{K}$, $(P + Q)(x) = P(x) + Q(x)$, $(PQ)(x) = P(x)Q(x)$ et $(P \circ Q)(x) = P(Q(x))$ : on peut évaluer avant ou après avoir calculé.
+
+Évaluer $P(x) = a_n x^n + \cdots + a_0$ « terme à terme » demande beaucoup de multiplications. L’idée de Horner est d’emboîter les parenthèses, par exemple :
+$$
+\begin{aligned}
+&2x^3 - 5x^2 + 4x - 1 \\
+&= \big((2x - 5)x + 4\big)x - 1.
+\end{aligned}
+$$
+La seconde écriture demande $3$ multiplications au lieu de $6$.
+
+::: methode Méthode de Horner
+Pour évaluer $P = a_n X^n + \cdots + a_1 X + a_0$ en $c \in \mathbb{K}$, on calcule de proche en proche
+$$b_n = a_n, \qquad b_k = c\,b_{k+1} + a_k,$$
+pour $k = n - 1, \dots, 0$. Alors $P(c) = b_0$. Coût : $n$ multiplications et $n$ additions.
+:::
+
+::: theoreme Horner donne aussi le quotient par $X - c$
+Avec ces notations,
+$$P = (X - c)\sum_{k=1}^{n} b_k X^{k-1} + b_0.$$
+:::
+
+::: demonstration
+**Idée.** On développe et on reconnaît la relation $b_k - c\,b_{k+1} = a_k$.
+$$
+\begin{aligned}
+&(X - c)\sum_{k=1}^{n} b_k X^{k-1} \\
+&= \sum_{k=1}^{n} b_k X^k - \sum_{k=0}^{n-1} c\,b_{k+1} X^k \\
+&= b_n X^n + \sum_{k=1}^{n-1} (b_k - c\,b_{k+1}) X^k - c\,b_1.
+\end{aligned}
+$$
+Or $b_n = a_n$, $b_k - c\,b_{k+1} = a_k$ pour $1 \le k \le n - 1$, et $-c\,b_1 = a_0 - b_0$. La somme vaut donc $P - b_0$.
+:::
+
+::: exemple $P = 3X^3 - 7X^2 + 2X + 5$ en $c = 2$
+On calcule $b_3 = 3$, puis $b_2 = 2 \times 3 - 7 = -1$, $b_1 = 2 \times (-1) + 2 = 0$ et $b_0 = 2 \times 0 + 5 = 5$. Donc $P(2) = 5$ et
+$$P = (X - 2)(3X^2 - X) + 5.$$
+:::
+
+[IMAGE_3]
+
+Le programme suivant applique la méthode : la liste `b` reçoit les $b_k$ successifs.
+
+```python
+def horner(coeffs, c):
+    # coeffs = [a_n, ..., a_1, a_0]
+    b = [coeffs[0]]
+    for a in coeffs[1:]:
+        b.append(c * b[-1] + a)
+    # (quotient, valeur P(c))
+    return b[:-1], b[-1]
+
+print(horner([3, -7, 2, 5], 2))
+```
+
+Il affiche :
+
+```console
+([3, -1, 0], 5)
+```
+
+### 2. Racines et divisibilité
+
+::: definition Racine
+On dit que $a \in \mathbb{K}$ est une **racine** (ou un **zéro**) de $P$ si $P(a) = 0$.
+:::
+
+::: theoreme Racine et divisibilité
+$a$ est racine de $P$ si et seulement si $X - a$ divise $P$.
+:::
+
+::: demonstration
+**Idée.** Le reste de la division par $X - a$ est une constante, et cette constante vaut $P(a)$. On écrit $P = (X - a)Q + R$ avec $\deg R \lt 1$ : $R$ est une constante $r$. En évaluant en $a$, $P(a) = 0 \times Q(a) + r = r$. Donc $X - a \mid P$ si et seulement si $r = 0$, c’est-à-dire $P(a) = 0$.
+:::
+
+::: exemple
+$P = X^3 - 2X^2 - 5X + 6$ vérifie $P(1) = 0$. La méthode de Horner en $1$ donne $1$, $-1$, $-6$, $0$, donc $P = (X - 1)(X^2 - X - 6)$, puis
+$$P = (X - 1)(X + 2)(X - 3).$$
+:::
+
+::: propriete Plusieurs racines distinctes
+Si $a_1, \dots, a_r$ sont des racines **deux à deux distinctes** de $P$, alors $(X - a_1)\cdots(X - a_r)$ divise $P$.
+:::
+
+::: demonstration
+**Idée.** On factorise les racines une à une : chaque facteur déjà extrait ne s’annule pas en la racine suivante. Récurrence sur $r$ ; le cas $r = 1$ est le théorème. Si $P = (X - a_1)\cdots(X - a_{r-1})\,Q$, on évalue en $a_r$ :
+$$0 = (a_r - a_1)\cdots(a_r - a_{r-1})\,Q(a_r).$$
+Le produit est non nul (racines distinctes), donc $Q(a_r) = 0$ et $X - a_r$ divise $Q$.
+:::
+
+::: theoreme Nombre de racines
+Un polynôme **non nul** de degré $n$ possède au plus $n$ racines distinctes.
+:::
+
+::: demonstration
+Si $a_1, \dots, a_r$ sont des racines distinctes de $P \ne 0$, le produit $(X - a_1)\cdots(X - a_r)$, de degré $r$, divise $P$, donc $r \le \deg P$.
+:::
+
+Ce théorème, d’apparence modeste, est l’outil le plus utilisé du chapitre : il rend les polynômes « rigides ».
+
+::: propriete Conséquences
+1. Un polynôme de $\mathbb{K}_n[X]$ qui possède au moins $n + 1$ racines distinctes est **nul**. Un polynôme qui a une infinité de racines est nul.
+2. Deux polynômes de $\mathbb{K}_n[X]$ qui prennent les mêmes valeurs en $n + 1$ points distincts sont égaux.
+3. Si $P(x) = Q(x)$ pour tout $x \in \mathbb{K}$, alors $P = Q$ : un polynôme est **déterminé par sa fonction polynomiale**.
+:::
+
+::: demonstration
+1 est la contraposée du théorème. Pour 2 et 3, on applique 1 à $P - Q$ : dans 2, il est de degré $\le n$ et a $n + 1$ racines ; dans 3, il a une infinité de racines, car $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$ est infini.
+:::
+
+::: remarque
+Grâce à 3, on peut identifier un polynôme et sa fonction polynomiale, et écrire $P(x)$ ou $P$ sans ambiguïté. C’est aussi ce qui justifie l’identification des coefficients pratiquée depuis le lycée : si $ax^2 + bx + c = 0$ pour tout réel $x$, alors $a = b = c = 0$.
+:::
+
+::: exemple La fonction sinus n’est pas polynomiale
+S’il existait $P \in \mathbb{R}[X]$ tel que $P(x) = \sin x$ pour tout réel $x$, le polynôme $P$ aurait une infinité de racines (les $k\pi$), donc serait nul ; or $\sin$ n’est pas la fonction nulle.
+:::
+
+### 3. Multiplicité d’une racine
+
+Dans $(X - 1)^2(X + 2)$, la racine $1$ « compte deux fois ». Sur la courbe d’un polynôme réel, cela se voit : en une racine simple, la courbe **traverse** l’axe ; en une racine double, elle le **touche sans le traverser** (tangente horizontale) ; en une racine triple, elle le traverse **avec une tangente horizontale** (point d’inflexion).
+
+[IMAGE_4]
+
+::: definition Multiplicité
+Soient $P \ne 0$, $a \in \mathbb{K}$ et $m \in \mathbb{N}^*$. On dit que $a$ est racine de **multiplicité** $m$ de $P$ si
+$$(X - a)^m \mid P \quad \text{et} \quad (X - a)^{m+1} \nmid P.$$
+Une racine de multiplicité $1$ est dite **simple**, de multiplicité $2$ **double**, de multiplicité $m \ge 2$ **multiple**.
+:::
+
+Comme $(X - a)^m \mid P$ impose $m \le \deg P$, la multiplicité d’une racine existe et vaut au plus $\deg P$.
+
+::: propriete Caractérisation par un facteur
+$a$ est racine de multiplicité $m$ de $P$ si et seulement si $P = (X - a)^m Q$ avec $Q(a) \ne 0$.
+:::
+
+::: demonstration
+**Idée.** « $Q(a) = 0$ » signifie exactement qu’on peut encore extraire un facteur $X - a$.
+- Si $(X - a)^m \mid P$, écrivons $P = (X - a)^m Q$. Si l’on avait $Q(a) = 0$, alors $Q = (X - a)Q_1$ et $(X - a)^{m+1}$ diviserait $P$.
+- Réciproquement, si $P = (X - a)^m Q$ avec $Q(a) \ne 0$ et si $P = (X - a)^{m+1} S$, on simplifie par $(X - a)^m$ (intégrité) : $Q = (X - a)S$, d’où $Q(a) = 0$, ce qui est exclu.
+:::
+
+::: propriete Racines comptées avec multiplicité
+Si $a_1, \dots, a_r$ sont des racines distinctes de $P \ne 0$, de multiplicités $m_1, \dots, m_r$, alors
+$$(X - a_1)^{m_1} \cdots (X - a_r)^{m_r} \mid P.$$
+En particulier, $m_1 + \cdots + m_r \le \deg P$.
+:::
+
+::: demonstration
+**Idée.** Comme pour les racines distinctes, on extrait les facteurs un par un ; les facteurs déjà extraits ne s’annulent pas en la racine suivante, donc ne « volent » pas sa multiplicité. Par récurrence, supposons $P = (X - a_1)^{m_1}\cdots(X - a_{r-1})^{m_{r-1}} Q$. Notons $k$ la multiplicité de $a_r$ dans $Q$ (éventuellement $0$) : $Q = (X - a_r)^k Q_2$ avec $Q_2(a_r) \ne 0$. Alors
+$$P = (X - a_r)^k\,S,$$
+où le polynôme
+$$S = Q_2\prod_{i \lt r}(X - a_i)^{m_i}$$
+vérifie $S(a_r) \ne 0$. D’après la caractérisation, la multiplicité de $a_r$ dans $P$ est $k$ : donc $k = m_r$ et $(X - a_r)^{m_r}$ divise $Q$.
+:::
+
+### 4. Polynômes scindés et formules de Viète
+
+::: definition Polynôme scindé
+Un polynôme non nul $P$ est **scindé** sur $\mathbb{K}$ s’il est produit de polynômes de degré $1$ de $\mathbb{K}[X]$ :
+$$P = a_n (X - x_1) \cdots (X - x_n),$$
+avec $x_1, \dots, x_n \in \mathbb{K}$ non nécessairement distincts : ce sont les racines de $P$, **répétées selon leur multiplicité**.
+:::
+
+::: exemple
+- $X^2 - 3X + 2 = (X - 1)(X - 2)$ est scindé sur $\mathbb{R}$.
+- $X^2 + 1$ n’est pas scindé sur $\mathbb{R}$ (pas de racine réelle), mais il l’est sur $\mathbb{C}$ : $X^2 + 1 = (X - \mathrm{i})(X + \mathrm{i})$.
+:::
+
+::: propriete
+Un polynôme $P$ de degré $n \ge 1$ est scindé sur $\mathbb{K}$ si et seulement si la somme des multiplicités de ses racines dans $\mathbb{K}$ vaut $n$.
+:::
+
+::: demonstration
+Si $P$ est scindé, ses racines comptées avec multiplicité sont les $x_i$ : il y en a $n$. Réciproquement, si la somme des multiplicités vaut $n$, le produit $\prod (X - a_i)^{m_i}$ divise $P$ et a le même degré $n$ : le quotient est une constante, égale au coefficient dominant $a_n$.
+:::
+
+Pour $n = 2$, on connaît la relation (chapitre « Nombres complexes ») :
+$$
+\begin{aligned}
+&(X - x_1)(X - x_2) \\
+&= X^2 - (x_1 + x_2)X + x_1 x_2.
+\end{aligned}
+$$
+En degré $n$, on développe de même.
+
+::: definition Fonctions symétriques élémentaires
+Pour $x_1, \dots, x_n \in \mathbb{K}$ et $1 \le k \le n$, on note $\sigma_k$ la somme de tous les produits de $k$ nombres $x_i$ d’indices distincts :
+$$\sigma_k = \sum_{1 \le i_1 \lt \cdots \lt i_k \le n} x_{i_1} \cdots x_{i_k}.$$
+Ainsi $\sigma_1 = x_1 + \cdots + x_n$ et $\sigma_n = x_1 x_2 \cdots x_n$. Pour $n = 3$ :
+$$
+\begin{aligned}
+\sigma_1 &= x_1 + x_2 + x_3, \\
+\sigma_2 &= x_1x_2 + x_1x_3 + x_2x_3, \\
+\sigma_3 &= x_1x_2x_3.
+\end{aligned}
+$$
+:::
+
+::: theoreme Relations entre coefficients et racines (formules de Viète)
+Soit $P = a_n X^n + \cdots + a_1 X + a_0$, avec $a_n \ne 0$, **scindé** de racines $x_1, \dots, x_n$ (répétées selon leur multiplicité). Pour $1 \le k \le n$ :
+$$\sigma_k = (-1)^k\,\frac{a_{n-k}}{a_n}.$$
+En particulier, à connaître par cœur :
+$$x_1 + \cdots + x_n = -\frac{a_{n-1}}{a_n},$$
+$$x_1 x_2 \cdots x_n = (-1)^n\,\frac{a_0}{a_n}.$$
+:::
+
+::: demonstration
+**Idée.** En développant $(X - x_1)\cdots(X - x_n)$, on choisit dans chaque facteur soit $X$, soit $-x_i$. On obtient $X^{n-k}$ en choisissant $-x_i$ dans exactement $k$ facteurs : le coefficient de $X^{n-k}$ est donc $(-1)^k \sigma_k$, et
+$$\prod_{i=1}^{n} (X - x_i) = \sum_{k=0}^{n} (-1)^k \sigma_k X^{n-k},$$
+avec $\sigma_0 = 1$. Comme $P = a_n \prod (X - x_i)$, l’identification des coefficients de $X^{n-k}$ donne $a_{n-k} = a_n (-1)^k \sigma_k$.
+:::
+
+::: exemple
+Pour $P = X^3 - 2X^2 - 5X + 6$, qui vaut $(X - 1)(X + 2)(X - 3)$ :
+- $\sigma_1 = 1 - 2 + 3 = 2 = -\dfrac{-2}{1}$ ;
+- $\sigma_2 = -2 + 3 - 6 = -5 = a_1$ ;
+- $\sigma_3 = -6 = -a_0$.
+:::
+
+Les formules pour $k = 1$ et $k = n$ (somme et produit) sont à connaître ; les autres se retrouvent en développant le produit.
+
+::: methode Calculer une expression symétrique des racines sans les connaître
+On l’exprime à l’aide des $\sigma_k$, puis on applique les formules de Viète. Par exemple :
+$$\sum_{i=1}^{n} x_i^2 = \sigma_1^2 - 2\sigma_2,$$
+et, si $\sigma_n \ne 0$,
+$$\sum_{i=1}^{n} \frac{1}{x_i} = \frac{\sigma_{n-1}}{\sigma_n}.$$
+:::
+
+::: exemple Les racines de $2X^3 + 3X^2 - X + 5$
+Ce polynôme est scindé sur $\mathbb{C}$ (théorème de d’Alembert-Gauss, partie VI). Ses racines vérifient $\sigma_1 = -\dfrac{3}{2}$, $\sigma_2 = -\dfrac{1}{2}$ et $\sigma_3 = -\dfrac{5}{2}$, donc
+$$x_1^2 + x_2^2 + x_3^2 = \frac{9}{4} + 1 = \frac{13}{4},$$
+$$\frac{1}{x_1} + \frac{1}{x_2} + \frac{1}{x_3} = \frac{-1/2}{-5/2} = \frac{1}{5}.$$
+:::
+
+::: attention
+Les formules de Viète supposent $P$ **scindé**. Sur $\mathbb{R}$, $X^2 + X + 1$ n’a pas de racine : la « somme des racines égale à $-1$ » concerne ses racines complexes $\mathrm{j}$ et $\mathrm{j}^2$. En cas de doute, on travaille dans $\mathbb{C}$.
+:::
+
+### 5. Localisation des racines
+
+On ne sait pas, en général, calculer les racines d’un polynôme. On peut pourtant dire **où** elles se trouvent : dans le cas réel, par l’analyse (signe, variations) ; dans le cas complexe, par la géométrie (disques).
+
+::: methode Localiser les racines réelles
+- **Valeurs intermédiaires** : si $P(a)$ et $P(b)$ sont de signes contraires, $P$ a une racine dans $\left]a\,;b\right[$.
+- **Variations** : sur un intervalle où $P$ est strictement monotone, il a au plus une racine.
+- **Rolle** : entre deux racines réelles distinctes de $P$ se trouve une racine de $P'$. Si $P'$ a $r$ racines réelles, $P$ en a donc au plus $r + 1$.
+:::
+
+::: exemple Les racines de $P = X^3 - 4X + 1$
+$P(-3) = -14$, $P(-2) = 1$, $P(0) = 1$, $P(1) = -2$ et $P(2) = 1$. Les changements de signe donnent une racine dans chacun des intervalles $\left]-3\,;-2\right[$, $\left]0\,;1\right[$ et $\left]1\,;2\right[$. Il n’y en a pas d’autre (degré $3$) : $P$ est scindé sur $\mathbb{R}$, à racines simples. Les racines de $P' = 3X^2 - 4$, à savoir $\pm\dfrac{2}{\sqrt{3}}$, s’intercalent entre elles, comme l’annonce le théorème de Rolle.
+:::
+
+[IMAGE_5]
+
+Dans $\mathbb{C}$, l’inégalité triangulaire montre que le terme dominant l’emporte dès que $|z|$ est grand : les racines sont dans un disque.
+
+::: theoreme Disque de Cauchy
+Soit $P \in \mathbb{C}[X]$ unitaire de degré $n \ge 1$ :
+$$P = X^n + \sum_{k=0}^{n-1} a_k X^k.$$
+On note $M = \max(|a_0|, \dots, |a_{n-1}|)$. Toute racine complexe $z$ de $P$ vérifie
+$$|z| \le 1 + M.$$
+:::
+
+::: demonstration
+**Idée.** Pour $|z| \gt 1 + M$, on montre que $|z^n|$ est strictement plus grand que la somme $S$ des autres termes : $P(z)$ ne peut pas être nul. Soit $z$ tel que $|z| \gt 1 + M$ ; en particulier $|z| \gt 1$. Posons $S = \sum_{k=0}^{n-1} a_k z^k$. Par l’inégalité triangulaire et la somme géométrique :
+$$
+\begin{aligned}
+|S| &\le M\left(|z|^{n-1} + \cdots + 1\right) \\
+&= M\,\frac{|z|^n - 1}{|z| - 1} \\
+&\lt \frac{M}{|z| - 1}\,|z|^n \le |z|^n,
+\end{aligned}
+$$
+car $0 \le M \lt |z| - 1$. Comme $P(z) = z^n + S$, on obtient $|P(z)| \ge |z|^n - |S| \gt 0$.
+:::
+
+Pour un polynôme non unitaire, on divise d’abord par le coefficient dominant.
+
+::: exemple
+Pour $P = X^5 - 2X^4 + X - 3$, $M = 3$ : toutes les racines sont dans le disque fermé de centre $0$ et de rayon $4$. Un calcul numérique les place en réalité dans le disque de rayon $2{,}1$ : la borne de Cauchy est grossière, mais elle ne demande aucun calcul.
+:::
+
+[IMAGE_6]
+
+## IV. Dérivation
+
+### 1. Polynôme dérivé
+
+Pour une fonction polynomiale réelle, on sait dériver : $(x^k)' = kx^{k-1}$. On définit la dérivée d’un polynôme par la même formule, ce qui a un sens aussi pour des coefficients complexes, sans aucune limite.
+
+::: definition Polynôme dérivé
+Pour $P = \sum_{k=0}^{n} a_k X^k$, le **polynôme dérivé** est
+$$P' = \sum_{k=1}^{n} k\,a_k X^{k-1}.$$
+On définit les dérivées successives par $P^{(0)} = P$ et $P^{(k+1)} = \left(P^{(k)}\right)'$.
+:::
+
+Pour $\mathbb{K} = \mathbb{R}$, la fonction polynomiale associée à $P'$ est la dérivée de la fonction polynomiale associée à $P$.
+
+::: propriete Degré du polynôme dérivé
+1. Si $\deg P = n \ge 1$, alors $\deg P' = n - 1$, de coefficient dominant $n\,a_n$ ; $P' = 0$ si et seulement si $P$ est constant.
+2. Pour $k \le n$, $\left(X^n\right)^{(k)} = \dfrac{n!}{(n-k)!}\,X^{n-k}$, et $\left(X^n\right)^{(k)} = 0$ pour $k \gt n$. Ainsi, si $\deg P = n$, alors $P^{(n)} = n!\,a_n$ et $P^{(k)} = 0$ pour $k \gt n$.
+:::
+
+::: theoreme Opérations
+Pour tous $P, Q \in \mathbb{K}[X]$, $\lambda, \mu \in \mathbb{K}$ et $n \in \mathbb{N}$ :
+1. $(\lambda P + \mu Q)' = \lambda P' + \mu Q'$ ;
+2. $(PQ)' = P'Q + PQ'$ ;
+3. formule de Leibniz :
+$$(PQ)^{(n)} = \sum_{k=0}^{n} \binom{n}{k} P^{(k)} Q^{(n-k)}.$$
+:::
+
+::: demonstration
+**Idée.** Tout se ramène aux monômes. 1 découle de la définition. Pour 2, les deux membres dépendent linéairement de $P$ et de $Q$ (à $Q$ fixé, puis à $P$ fixé) : il suffit de traiter $P = X^p$ et $Q = X^q$, et
+$$
+\begin{aligned}
+&(p + q)X^{p+q-1} \\
+&= pX^{p-1}X^q + X^p\,qX^{q-1}.
+\end{aligned}
+$$
+3 se déduit de 1 et 2 par récurrence sur $n$, avec la formule de Pascal, exactement comme pour les fonctions (chapitre « Fonctions d’une variable réelle… »).
+:::
+
+::: exemple
+Par récurrence sur $m$, avec la règle du produit, $\left((X - a)^m\right)' = m(X - a)^{m-1}$. Plus généralement :
+$$
+\begin{aligned}
+&\left((X - a)^m Q\right)' \\
+&= (X - a)^{m-1}\left(mQ + (X - a)Q'\right).
+\end{aligned}
+$$
+:::
+
+### 2. Formule de Taylor polynomiale
+
+Pour étudier $P$ près d’un point $a$, il est commode de l’écrire selon les puissances de $X - a$ : c’est « recentrer » le polynôme en $a$.
+
+::: theoreme Formule de Taylor polynomiale
+Pour tout $P \in \mathbb{K}_n[X]$ et tout $a \in \mathbb{K}$ :
+$$P = \sum_{k=0}^{n} \frac{P^{(k)}(a)}{k!}\,(X - a)^k.$$
+:::
+
+::: demonstration
+**Idée.** On écrit d’abord $P$ selon les puissances de $X - a$ ; les coefficients se lisent ensuite en dérivant puis en évaluant en $a$.
+
+**Écriture en puissances de $X - a$.** Avec $X = (X - a) + a$ et la formule du binôme, chaque $X^j$ ($j \le n$) est une combinaison des $(X - a)^k$, $k \le j$. Donc $P = \sum_{k=0}^{n} c_k (X - a)^k$ pour certains $c_k \in \mathbb{K}$.
+
+**Identification des $c_k$.** En dérivant $j$ fois :
+$$P^{(j)} = \sum_{k=j}^{n} c_k\,\frac{k!}{(k-j)!}\,(X - a)^{k-j}.$$
+En $a$, seul le terme $k = j$ ne s’annule pas : $P^{(j)}(a) = j!\,c_j$.
+:::
+
+::: exemple $P = X^3 - 2X + 1$ en $a = 1$
+$P(1) = 0$, $P'(1) = 3 - 2 = 1$, $P''(1) = 6$ et $P'''(1) = 6$, donc
+$$P = (X - 1) + 3(X - 1)^2 + (X - 1)^3.$$
+:::
+
+::: remarque
+C’est la formule de Taylor des fonctions, mais ici **exacte** : il n’y a aucun reste, car $P^{(n+1)} = 0$. On l’utilise souvent sous la forme $P(a + h) = \sum_{k=0}^{n} \dfrac{P^{(k)}(a)}{k!} h^k$.
+:::
+
+### 3. Multiplicité et dérivées successives
+
+::: theoreme Caractérisation de la multiplicité par les dérivées
+Soient $P \ne 0$, $a \in \mathbb{K}$ et $m \in \mathbb{N}^*$. $a$ est racine de multiplicité $m$ de $P$ si et seulement si
+$$P(a) = P'(a) = \cdots = P^{(m-1)}(a) = 0$$
+et $P^{(m)}(a) \ne 0$.
+:::
+
+::: demonstration
+**Idée.** Dans la formule de Taylor en $a$, la multiplicité est l’indice du premier coefficient non nul. Écrivons $P = \sum_{k=0}^{n} c_k (X - a)^k$ avec $c_k = \dfrac{P^{(k)}(a)}{k!}$.
+- Si $c_0 = \cdots = c_{m-1} = 0$ et $c_m \ne 0$, alors $P = (X - a)^m Q$ avec $Q = \sum_{k \ge m} c_k (X - a)^{k-m}$ et $Q(a) = c_m \ne 0$ : la multiplicité vaut $m$.
+- Réciproquement, si la multiplicité vaut $m$, notons $j$ le premier indice tel que $c_j \ne 0$ (il existe car $P \ne 0$). D’après le premier point, la multiplicité vaut $j$ : donc $j = m$.
+:::
+
+::: propriete Conséquences
+1. $a$ est racine **multiple** de $P$ si et seulement si $P(a) = P'(a) = 0$.
+2. Si $a$ est racine de multiplicité $m \ge 1$ de $P$, alors $a$ est racine de multiplicité $m - 1$ de $P'$.
+:::
+
+::: demonstration
+1 est le cas « multiplicité $\ge 2$ » du théorème. Pour 2, les dérivées successives de $P'$ en $a$ sont $P^{(k+1)}(a)$ : elles sont nulles pour $k \le m - 2$ et non nulle pour $k = m - 1$.
+:::
+
+::: exemple
+Pour $P = X^4 - 2X^3 + 2X - 1$ : $P(1) = 0$, $P' = 4X^3 - 6X^2 + 2$ donne $P'(1) = 0$, $P'' = 12X^2 - 12X$ donne $P''(1) = 0$, et $P''' = 24X - 12$ donne $P'''(1) = 12 \ne 0$. La racine $1$ est triple : $P = (X - 1)^3(X + c)$, le quotient étant unitaire de degré $1$. Les termes constants donnent $-1 = (-1)^3 c$, donc $c = 1$ :
+$$P = (X - 1)^3(X + 1).$$
+:::
+
+::: attention
+- $P(a) = P'(a) = 0$ prouve seulement que la multiplicité est **au moins** $2$.
+- Une racine de multiplicité $m$ de $P$ est de multiplicité $m - 1$ de $P'$, et non $m$.
+:::
+
+## V. Arithmétique dans $\mathbb{K}[X]$
+
+La division euclidienne de $\mathbb{K}[X]$ joue exactement le rôle de celle de $\mathbb{Z}$, le degré remplaçant la valeur absolue. Toute l’arithmétique du chapitre « Arithmétique dans l’ensemble des entiers relatifs » se transpose donc **avec le même plan et les mêmes démonstrations** ; on signale ce qui change.
+
+| Dans $\mathbb{Z}$ | Dans $\mathbb{K}[X]$ |
+|---|---|
+| valeur absolue | degré |
+| inversibles $\pm 1$ | constantes non nulles |
+| associés : $b = \pm a$ | associés : $B = \lambda A$ |
+| entier positif | polynôme unitaire |
+| reste : $0 \le r \lt b$ | reste : $\deg R \lt \deg B$ |
+| nombre premier | polynôme irréductible |
+
+### 1. PGCD et algorithme d’Euclide
+
+::: definition PGCD de deux polynômes
+Soient $A, B \in \mathbb{K}[X]$, non tous deux nuls. Tout diviseur commun à $A$ et $B$ **de degré maximal** est appelé **un PGCD** de $A$ et $B$.
+:::
+
+Un tel diviseur existe : $1$ est un diviseur commun, et le degré d’un diviseur commun est majoré par celui de $A$ ou de $B$ (celui qui est non nul).
+
+::: propriete Lemme clé
+Si $A = BQ + R$ avec $B \ne 0$, les diviseurs communs à $A$ et $B$ sont exactement les diviseurs communs à $B$ et $R$.
+:::
+
+::: demonstration
+Comme dans $\mathbb{Z}$ : un diviseur commun à $A$ et $B$ divise $R = A - BQ$, et un diviseur commun à $B$ et $R$ divise $A = BQ + R$.
+:::
+
+::: theoreme Algorithme d’Euclide, PGCD unitaire
+Soient $A \in \mathbb{K}[X]$ et $B \ne 0$. On pose $R_0 = A$, $R_1 = B$ et, tant que $R_i \ne 0$, $R_{i+1}$ est le reste de la division de $R_{i-1}$ par $R_i$. Il existe un rang $N$ tel que $R_N \ne 0$ et $R_{N+1} = 0$, et :
+1. les diviseurs communs à $A$ et $B$ sont exactement les diviseurs de $R_N$ ;
+2. les PGCD de $A$ et $B$ sont exactement les polynômes associés à $R_N$ : ils sont tous associés entre eux, et **un seul est unitaire**. On le note $A \wedge B$.
+:::
+
+::: demonstration
+**Idée.** La même que dans $\mathbb{Z}$ : chaque division conserve les diviseurs communs, et les degrés des restes décroissent strictement.
+- **Arrêt** : $\deg R_1 \gt \deg R_2 \gt \cdots$ ; une suite strictement décroissante d’entiers naturels est finie, donc un reste finit par être nul.
+- **Point 1** : par le lemme clé, les diviseurs communs à $A$ et $B$ sont ceux de $R_N$ et $0$, c’est-à-dire les diviseurs de $R_N$.
+- **Point 2** : $R_N$ est un diviseur commun ; tout diviseur commun $D$ divise $R_N$, donc $\deg D \le \deg R_N$. Le degré maximal est donc $\deg R_N$. Si $D$ est un PGCD, $D \mid R_N$ avec le même degré : le quotient est une constante non nulle, $D$ et $R_N$ sont associés. Réciproquement, tout $\lambda R_N$ ($\lambda \ne 0$) est un diviseur commun de degré maximal. Enfin, un seul polynôme associé à $R_N$ est unitaire (normalisation).
+:::
+
+Si $B = 0$ et $A \ne 0$, on pose de même $A \wedge 0 = \dfrac{1}{a_n}A$, où $a_n$ est le coefficient dominant de $A$.
+
+::: exemple $A = X^4 - X^3 + X^2 - X$ et $B = X^3 - 1$
+$$
+\begin{aligned}
+A &= (X - 1)B + X^2 - 1 \\
+B &= X(X^2 - 1) + X - 1 \\
+X^2 - 1 &= (X + 1)(X - 1) + 0
+\end{aligned}
+$$
+Le dernier reste non nul est $X - 1$, déjà unitaire : $A \wedge B = X - 1$. Contrôle : $A = X(X - 1)(X^2 + 1)$ et $B = (X - 1)(X^2 + X + 1)$.
+:::
+
+::: attention
+Le dernier reste non nul doit être **normalisé** : s’il vaut $2X - 2$, le PGCD unitaire est $X - 1$.
+:::
+
+### 2. Relation de Bézout et algorithme d’Euclide étendu
+
+::: theoreme Relation de Bézout
+Soient $A, B \in \mathbb{K}[X]$ non tous deux nuls. Il existe $U, V \in \mathbb{K}[X]$ tels que
+$$AU + BV = A \wedge B.$$
+:::
+
+::: demonstration
+Comme dans $\mathbb{Z}$ : par récurrence double, chaque reste $R_i$ de l’algorithme d’Euclide s’écrit $AU_i + BV_i$, car $R_{i+1} = R_{i-1} - Q_i R_i$. Pour $R_N$, on divise ensuite par son coefficient dominant.
+:::
+
+::: methode Algorithme d’Euclide étendu
+On range les calculs en lignes $L_i = (R_i, U_i, V_i)$, qui vérifient toutes $R_i = AU_i + BV_i$ :
+1. $L_0 = (A, 1, 0)$ et $L_1 = (B, 0, 1)$ ;
+2. si $Q_i$ est le quotient de $R_{i-1}$ par $R_i$, on calcule
+   $$L_{i+1} = L_{i-1} - Q_i\,L_i ;$$
+3. la ligne du dernier reste non nul donne une relation de Bézout, qu’on divise par le coefficient dominant du reste.
+:::
+
+::: exemple
+Pour les polynômes $A$ et $B$ précédents, les quotients sont $Q_1 = X - 1$ et $Q_2 = X$. Le tableau ci-dessous donne
+$$-X A + (X^2 - X + 1)B = X - 1.$$
+:::
+
+[IMAGE_7]
+
+Contrôle : $-XA = -X^5 + X^4 - X^3 + X^2$ et $(X^2 - X + 1)(X^3 - 1)$ vaut $X^5 - X^4 + X^3 - X^2 + X - 1$ ; la somme est bien $X - 1$.
+
+::: definition PPCM
+Soient $A$ et $B$ deux polynômes non nuls. Le **PPCM** de $A$ et $B$, noté $A \vee B$, est l’unique multiple commun **unitaire** de degré minimal. Si $A = 0$ ou $B = 0$, on pose $A \vee B = 0$.
+:::
+
+::: propriete Multiples communs
+Les multiples communs à $A$ et $B$ sont exactement les multiples de $A \vee B$. Si $A$ et $B$ sont unitaires,
+$$(A \wedge B)(A \vee B) = AB.$$
+:::
+
+La démonstration est celle de $\mathbb{Z}$ : on divise un multiple commun par $A \vee B$, et le reste, multiple commun de degré trop petit, est nul. Pour l’exemple précédent :
+$$A \vee B = X(X - 1)(X^2 + 1)(X^2 + X + 1).$$
+
+### 3. Polynômes premiers entre eux : Bézout et Gauss
+
+::: definition Polynômes premiers entre eux
+$A$ et $B$ (non tous deux nuls) sont **premiers entre eux** si $A \wedge B = 1$ : leurs seuls diviseurs communs sont les constantes non nulles.
+:::
+
+::: theoreme Théorème de Bézout
+$A \wedge B = 1$ si et seulement s’il existe $U, V \in \mathbb{K}[X]$ tels que $AU + BV = 1$.
+:::
+
+::: theoreme Lemme de Gauss
+Si $A$ divise $BC$ et si $A \wedge B = 1$, alors $A$ divise $C$.
+:::
+
+::: propriete Conséquences
+1. Si $A \mid C$, $B \mid C$ et $A \wedge B = 1$, alors $AB \mid C$.
+2. Si $A \wedge C = 1$ et $B \wedge C = 1$, alors $AB \wedge C = 1$.
+3. Si $D = A \wedge B$, avec $A = DA_1$ et $B = DB_1$, alors $A_1 \wedge B_1 = 1$.
+:::
+
+::: demonstration
+**Idée.** Ce sont, mot pour mot, les démonstrations de $\mathbb{Z}$.
+- Bézout : un diviseur commun divise $AU + BV = 1$, c’est donc une constante ; l’autre sens est la relation de Bézout.
+- Gauss : on multiplie $AU + BV = 1$ par $C$ ; alors $C = A(CU) + (BC)V$ est une combinaison de deux multiples de $A$.
+- Conséquences : comme au chapitre « Arithmétique… » (Gauss pour 1, produit de deux relations de Bézout pour 2, division d’une relation de Bézout par $D$ pour 3).
+:::
+
+::: exemple
+Si $a \ne b$, alors $X - a$ et $X - b$ sont premiers entre eux, car
+$$\frac{1}{b - a}(X - a) - \frac{1}{b - a}(X - b) = 1.$$
+Par la conséquence 1 : $(X - a)(X - b) \mid P$ si et seulement si $P(a) = P(b) = 0$.
+:::
+
+### 4. Plusieurs polynômes
+
+::: definition PGCD d’une famille finie
+Soient $A_1, \dots, A_n$ non tous nuls. Leur PGCD unitaire $A_1 \wedge \cdots \wedge A_n$ est l’unique diviseur commun unitaire de degré maximal ; les diviseurs communs sont exactement ses diviseurs, et il se calcule de proche en proche :
+$$
+\begin{aligned}
+&A_1 \wedge \cdots \wedge A_n \\
+&= (A_1 \wedge \cdots \wedge A_{n-1}) \wedge A_n.
+\end{aligned}
+$$
+Il existe $U_1, \dots, U_n$ tels que $\sum A_i U_i = A_1 \wedge \cdots \wedge A_n$. Les $A_i$ sont **premiers entre eux dans leur ensemble** si ce PGCD vaut $1$, **deux à deux** si $A_i \wedge A_j = 1$ pour tous $i \ne j$.
+:::
+
+::: exemple
+$A = X(X - 1)$, $B = (X - 1)(X - 2)$ et $C = X(X - 2)$ ne sont pas premiers entre eux deux à deux : $A \wedge B = X - 1$, $B \wedge C = X - 2$, $A \wedge C = X$. Mais ils le sont dans leur ensemble, car $A - C = X$ et $B - C = -(X - 2)$, d’où
+$$A + B - 2C = X - (X - 2) = 2.$$
+:::
+
+### 5. Polynômes irréductibles
+
+::: definition Polynôme irréductible
+Un polynôme $P \in \mathbb{K}[X]$ est **irréductible** si $\deg P \ge 1$ et si ses seuls diviseurs sont les constantes non nulles et les polynômes associés à $P$.
+:::
+
+Ce sont les analogues des nombres premiers. Une différence importante : l’irréductibilité **dépend du corps**.
+
+::: exemple
+- Tout polynôme de degré $1$ est irréductible : un diviseur est de degré $0$ ou $1$.
+- $X^2 + 1$ est irréductible dans $\mathbb{R}[X]$ (un diviseur de degré $1$ donnerait une racine réelle), mais pas dans $\mathbb{C}[X]$ : $X^2 + 1 = (X - \mathrm{i})(X + \mathrm{i})$.
+:::
+
+::: propriete Degré 2 ou 3
+Un polynôme de degré $2$ ou $3$ est irréductible dans $\mathbb{K}[X]$ si et seulement s’il n’a **pas de racine** dans $\mathbb{K}$.
+:::
+
+::: demonstration
+Si $P$ a une racine $a$, alors $X - a$ est un diviseur de degré $1 \lt \deg P$ : $P$ n’est pas irréductible. Si $P = QR$ avec $1 \le \deg Q \le \deg R$, alors $\deg Q + \deg R \in \{2, 3\}$ impose $\deg Q = 1$ : $Q = \alpha(X - a)$ et $a$ est racine de $P$.
+:::
+
+::: attention
+C’est faux en degré $4$ : $(X^2 + 1)^2$ n’a pas de racine réelle, mais n’est pas irréductible dans $\mathbb{R}[X]$.
+:::
+
+Comme dans $\mathbb{Z}$, tout polynôme non constant se décompose de façon unique (à l’ordre près) en produit d’une constante et de polynômes irréductibles unitaires. Dans $\mathbb{C}[X]$ et $\mathbb{R}[X]$, on va décrire **explicitement** les irréductibles.
+
+## VI. Polynômes irréductibles de $\mathbb{C}[X]$ et de $\mathbb{R}[X]$
+
+### 1. Le théorème de d’Alembert-Gauss
+
+Pour résoudre $x^2 + 1 = 0$, on a inventé le nombre $\mathrm{i}$. Fait remarquable : il n’est plus nécessaire d’inventer de nouveaux nombres pour les équations de degré supérieur.
+
+::: theoreme Théorème de d’Alembert-Gauss (admis)
+Tout polynôme **non constant** de $\mathbb{C}[X]$ possède au moins une racine dans $\mathbb{C}$.
+:::
+
+La démonstration est hors programme. Le théorème affirme une **existence** : en degré $5$ ou plus, il n’existe pas de formule générale donnant les racines à l’aide de radicaux.
+
+::: theoreme Irréductibles et décomposition dans $\mathbb{C}[X]$
+1. Les polynômes irréductibles de $\mathbb{C}[X]$ sont exactement les polynômes de degré $1$.
+2. Tout polynôme non nul de $\mathbb{C}[X]$ est scindé : il s’écrit de façon unique, à l’ordre près,
+$$P = a_n \prod_{k=1}^{r} (X - z_k)^{m_k},$$
+où $z_1, \dots, z_r$ sont ses racines distinctes, $m_1, \dots, m_r$ leurs multiplicités, et $m_1 + \cdots + m_r = \deg P$.
+:::
+
+::: demonstration
+**Idée.** D’Alembert-Gauss fournit une racine, donc un facteur de degré $1$ ; on recommence avec le quotient.
+1. Un polynôme de degré $1$ est irréductible. Si $\deg P \ge 2$, $P$ a une racine $z$, et $X - z$ est un diviseur de degré $1 \lt \deg P$ : $P$ n’est pas irréductible.
+2. Récurrence sur le degré : un polynôme de degré $0$ est le produit vide multiplié par $a_0$. Si $\deg P \ge 1$, $P$ a une racine $z$, $P = (X - z)Q$ avec $\deg Q = \deg P - 1$, et $Q$ est scindé par hypothèse de récurrence. On regroupe les facteurs égaux. Unicité : les $z_k$ sont les racines de $P$ et les $m_k$ leurs multiplicités (caractérisation par un facteur).
+:::
+
+Un polynôme de $\mathbb{C}[X]$ de degré $n$ a donc **exactement $n$ racines comptées avec multiplicité**, et les formules de Viète s’appliquent toujours dans $\mathbb{C}$.
+
+::: theoreme Divisibilité dans $\mathbb{C}[X]$
+Soient $A, B \in \mathbb{C}[X]$ avec $A \ne 0$ et $B \ne 0$. $A$ divise $B$ si et seulement si toute racine de $A$ est racine de $B$, avec une multiplicité au moins égale.
+:::
+
+::: demonstration
+- Si $B = AQ$ et si $z$ est racine de multiplicité $m$ de $A$, alors $(X - z)^m \mid A \mid B$ : la multiplicité de $z$ dans $B$ est au moins $m$.
+- Réciproquement, écrivons $A = a \prod (X - z_k)^{m_k}$. Chaque $z_k$ est racine de $B$ de multiplicité $\mu_k \ge m_k$, donc $\prod (X - z_k)^{\mu_k}$ divise $B$ (racines comptées avec multiplicité), et $A$ divise ce produit.
+:::
+
+::: theoreme Polynômes premiers entre eux dans $\mathbb{C}[X]$
+Deux polynômes de $\mathbb{C}[X]$, non tous deux nuls, sont premiers entre eux si et seulement s’ils n’ont **aucune racine commune**.
+:::
+
+::: demonstration
+- Une racine commune $z$ donne un diviseur commun $X - z$ de degré $1$ : alors $A \wedge B \ne 1$.
+- Si $D = A \wedge B$ n’est pas constant, il a une racine $z$ (d’Alembert-Gauss), qui est racine de $A$ et de $B$, puisque $D$ les divise.
+:::
+
+En particulier, $P$ n’a que des racines simples si et seulement si $P \wedge P' = 1$ (une racine multiple est une racine commune à $P$ et $P'$).
+
+::: attention
+Dans $\mathbb{R}[X]$, il faut regarder les racines **complexes** : $X^2 + 1$ et $X(X^2 + 1)$ n’ont aucune racine réelle commune, et pourtant leur PGCD est $X^2 + 1$.
+:::
+
+### 2. Factorisation de $X^n - 1$
+
+Les racines de $X^n - 1$ sont les racines $n$-ièmes de l’unité $\omega_k = \mathrm{e}^{2\mathrm{i}k\pi/n}$, $0 \le k \le n - 1$, deux à deux distinctes (chapitre « Nombres complexes »).
+
+::: theoreme Factorisation de $X^n - 1$ dans $\mathbb{C}[X]$
+Pour $n \in \mathbb{N}^*$ :
+$$X^n - 1 = \prod_{k=0}^{n-1} \left(X - \mathrm{e}^{2\mathrm{i}k\pi/n}\right).$$
+:::
+
+::: demonstration
+Les $n$ racines distinctes donnent un produit de degré $n$ qui divise $X^n - 1$ ; les deux polynômes étant unitaires de degré $n$, le quotient vaut $1$.
+:::
+
+### 3. Polynômes réels : racines conjuguées et irréductibles
+
+Si $P$ est à coefficients **réels**, alors, pour tout $z \in \mathbb{C}$,
+$$P(\overline{z}) = \overline{P(z)},$$
+puisque la conjugaison respecte sommes et produits et laisse fixes les coefficients. Les racines non réelles vont donc par paires conjuguées.
+
+::: theoreme Racines conjuguées
+Soient $P \in \mathbb{R}[X]$ non nul et $z \in \mathbb{C}$. Si $z$ est racine de $P$ de multiplicité $m$, alors $\overline{z}$ est racine de $P$ de **même multiplicité** $m$.
+:::
+
+::: demonstration
+**Idée.** On applique la caractérisation par les dérivées : les dérivées de $P$ sont encore réelles. Pour tout $k$, $P^{(k)} \in \mathbb{R}[X]$, donc $P^{(k)}(\overline{z}) = \overline{P^{(k)}(z)}$. Ainsi $P^{(k)}(\overline{z}) = 0$ si et seulement si $P^{(k)}(z) = 0$ : les premières dérivées non nulles en $z$ et en $\overline{z}$ ont le même ordre, donc les multiplicités sont égales.
+:::
+
+::: theoreme Polynômes irréductibles de $\mathbb{R}[X]$
+Les polynômes irréductibles de $\mathbb{R}[X]$ sont exactement :
+- les polynômes de degré $1$ ;
+- les polynômes de degré $2$ de discriminant **strictement négatif**.
+:::
+
+::: demonstration
+**Idée.** Un polynôme réel de degré $\ge 3$ a toujours un diviseur réel de degré $1$ ou $2$ : un facteur $X - x$ pour une racine réelle $x$, ou le produit $(X - z)(X - \overline{z})$ pour une paire de racines conjuguées.
+- Les polynômes de degré $1$ sont irréductibles. En degré $2$, irréductible équivaut à « sans racine réelle », c’est-à-dire $\Delta \lt 0$.
+- Soit $\deg P \ge 3$. Par d’Alembert-Gauss, $P$ a une racine $z \in \mathbb{C}$. Si $z \in \mathbb{R}$, $X - z$ divise $P$ dans $\mathbb{R}[X]$. Sinon, $\overline{z} \ne z$ est aussi racine, donc $(X - z)(X - \overline{z})$ divise $P$ dans $\mathbb{C}[X]$. Or
+$$
+\begin{aligned}
+&(X - z)(X - \overline{z}) \\
+&= X^2 - 2\operatorname{Re}(z)X + |z|^2
+\end{aligned}
+$$
+est réel. La division de $P$ par ce polynôme dans $\mathbb{R}[X]$ est aussi une division dans $\mathbb{C}[X]$, dont le reste est nul : par unicité, le reste réel est nul. Dans les deux cas, $P$ a un diviseur de degré $1$ ou $2$, strictement inférieur à $\deg P$.
+:::
+
+::: theoreme Décomposition dans $\mathbb{R}[X]$
+Tout polynôme non nul $P \in \mathbb{R}[X]$ s’écrit de façon unique, à l’ordre près,
+$$
+\begin{aligned}
+P &= a_n \prod_{k} (X - x_k)^{m_k} \\
+&\quad \times \prod_{j} (X^2 + p_j X + q_j)^{n_j},
+\end{aligned}
+$$
+où les $x_k$ sont les racines réelles distinctes de $P$ et où les $X^2 + p_j X + q_j$ sont distincts, de discriminant $p_j^2 - 4q_j \lt 0$ : chacun regroupe une paire de racines conjuguées non réelles, de multiplicité $n_j$.
+:::
+
+::: methode Factoriser dans $\mathbb{R}[X]$
+On factorise dans $\mathbb{C}[X]$, puis on regroupe chaque racine non réelle $z$ avec sa conjuguée :
+$$
+\begin{aligned}
+&(X - z)(X - \overline{z}) \\
+&= X^2 - 2\operatorname{Re}(z)X + |z|^2.
+\end{aligned}
+$$
+:::
+
+::: exemple $X^4 + 1$
+Ses racines sont les solutions de $z^4 = -1$ : $\mathrm{e}^{\mathrm{i}\pi/4}$, $\mathrm{e}^{3\mathrm{i}\pi/4}$ et leurs conjuguées. En regroupant :
+$$
+\begin{aligned}
+X^4 + 1 &= (X^2 - \sqrt{2}X + 1) \\
+&\quad \times (X^2 + \sqrt{2}X + 1).
+\end{aligned}
+$$
+Contrôle : $(X^2 + 1)^2 - 2X^2 = X^4 + 1$. Ainsi $X^4 + 1$ n’a aucune racine réelle, mais il n’est pas irréductible dans $\mathbb{R}[X]$.
+:::
+
+[IMAGE_8]
+
+::: exemple $X^n - 1$ dans $\mathbb{R}[X]$
+Les racines non réelles $\omega_k$ et $\omega_{n-k} = \overline{\omega_k}$ se regroupent en
+$$
+\begin{aligned}
+C_k &= (X - \omega_k)(X - \omega_{n-k}) \\
+&= X^2 - 2\cos\frac{2k\pi}{n}X + 1.
+\end{aligned}
+$$
+Les racines réelles sont $1$, et $-1$ si $n$ est pair. Si $n = 2p + 1$ est impair :
+$$X^n - 1 = (X - 1)\prod_{k=1}^{p} C_k.$$
+Si $n = 2p$ est pair :
+$$X^n - 1 = (X - 1)(X + 1)\prod_{k=1}^{p-1} C_k.$$
+Par exemple :
+$$
+\begin{aligned}
+X^6 - 1 &= (X - 1)(X + 1) \\
+&\quad \times (X^2 - X + 1)(X^2 + X + 1).
+\end{aligned}
+$$
+:::
+
+[IMAGE_9]
+
+::: propriete Degré impair
+Un polynôme réel de degré impair possède au moins une racine réelle.
+:::
+
+::: demonstration
+Les racines non réelles vont par paires conjuguées de même multiplicité : leur nombre total, compté avec multiplicité, est pair. Comme la somme de toutes les multiplicités vaut le degré (impair), il reste au moins une racine réelle.
+:::
+
+## VII. Interpolation de Lagrange
+
+### 1. Le polynôme interpolateur
+
+Par deux points d’abscisses distinctes passe une unique droite ; par trois points, une unique parabole (ou une droite). En général, $n$ valeurs imposées en $n$ points distincts déterminent un unique polynôme de degré au plus $n - 1$.
+
+::: theoreme Interpolation de Lagrange
+Soient $x_1, \dots, x_n \in \mathbb{K}$ **deux à deux distincts** et $y_1, \dots, y_n \in \mathbb{K}$. Il existe un **unique** $P \in \mathbb{K}_{n-1}[X]$ tel que $P(x_i) = y_i$ pour tout $i$, à savoir
+$$P = \sum_{i=1}^{n} y_i\,L_i, \qquad L_i = \prod_{j \ne i} \frac{X - x_j}{x_i - x_j}.$$
+:::
+
+::: demonstration
+**Idée.** On fabrique d’abord, pour chaque $i$, un polynôme $L_i$ qui vaut $1$ en $x_i$ et $0$ aux autres points ; on les combine ensuite avec les poids $y_i$.
+- **Existence.** $L_i$ est un produit de $n - 1$ facteurs de degré $1$, donc $L_i \in \mathbb{K}_{n-1}[X]$. Il s’annule en chaque $x_j$, $j \ne i$ (facteur $X - x_j$), et vaut $1$ en $x_i$ (chaque facteur vaut $1$). Ainsi $P = \sum y_i L_i \in \mathbb{K}_{n-1}[X]$, et pour tout $k$, $P(x_k) = \sum_i y_i L_i(x_k) = y_k$.
+- **Unicité.** Si $P$ et $\widetilde{P}$ conviennent, $P - \widetilde{P} \in \mathbb{K}_{n-1}[X]$ s’annule en $n$ points distincts : il est nul.
+:::
+
+[IMAGE_10]
+
+::: exemple Les points $(-1, 4)$, $(1, 0)$ et $(2, 1)$
+$$
+\begin{aligned}
+L_1 &= \frac{(X - 1)(X - 2)}{(-2) \times (-3)}, \\
+L_2 &= \frac{(X + 1)(X - 2)}{2 \times (-1)}, \\
+L_3 &= \frac{(X + 1)(X - 1)}{3 \times 1}.
+\end{aligned}
+$$
+Comme $y_2 = 0$, le terme en $L_2$ disparaît :
+$$
+\begin{aligned}
+P &= \frac{2}{3}(X^2 - 3X + 2) + \frac{1}{3}(X^2 - 1) \\
+&= X^2 - 2X + 1 = (X - 1)^2.
+\end{aligned}
+$$
+Contrôle : $P(-1) = 4$, $P(1) = 0$ et $P(2) = 1$.
+:::
+
+[IMAGE_11]
+
+::: theoreme Tous les polynômes qui prennent ces valeurs
+Avec les notations du théorème, posons $N = (X - x_1)\cdots(X - x_n)$. Les polynômes $Q \in \mathbb{K}[X]$ tels que $Q(x_i) = y_i$ pour tout $i$ sont exactement les
+$$Q = P + N R, \qquad R \in \mathbb{K}[X].$$
+:::
+
+::: demonstration
+$Q(x_i) = y_i$ pour tout $i$ équivaut à : $Q - P$ s’annule en $x_1, \dots, x_n$, distincts, c’est-à-dire $N \mid Q - P$ (plusieurs racines distinctes).
+:::
+
+Autrement dit, $P$ est le reste de la division euclidienne de n’importe quel tel $Q$ par $N$.
+
+### 2. Erreur d’interpolation
+
+Si les valeurs $y_i = f(x_i)$ proviennent d’une fonction $f$, le polynôme interpolateur $P$ approche $f$. Mais avec quelle précision ?
+
+::: theoreme Erreur d’interpolation
+Soient $f$ une fonction de classe $\mathcal{C}^n$ sur $[a\,;b]$, $x_1, \dots, x_n$ des points distincts de $[a\,;b]$, et $P \in \mathbb{R}_{n-1}[X]$ le polynôme qui interpole $f$ en ces points. Pour tout $x \in [a\,;b]$, il existe $\xi \in \left]a\,;b\right[$ tel que
+$$f(x) - P(x) = \frac{f^{(n)}(\xi)}{n!}\prod_{i=1}^{n} (x - x_i).$$
+En notant $M_n = \max_{[a\,;b]} \left|f^{(n)}\right|$ :
+$$|f(x) - P(x)| \le \frac{M_n}{n!}\prod_{i=1}^{n} |x - x_i|.$$
+:::
+
+::: demonstration
+**Idée.** On fabrique une fonction auxiliaire qui s’annule $n + 1$ fois, puis on applique le théorème de Rolle $n$ fois de suite.
+
+Si $x$ est l’un des $x_i$, les deux membres sont nuls. Sinon, posons $\omega(t) = \prod (t - x_i)$ : $\omega(x) \ne 0$, et l’on définit $K$ par $f(x) - P(x) = K\,\omega(x)$, puis
+$$g(t) = f(t) - P(t) - K\,\omega(t).$$
+La fonction $g$ est de classe $\mathcal{C}^n$ et s’annule en $n + 1$ points distincts : $x_1, \dots, x_n$ et $x$. Entre deux zéros consécutifs, le théorème de Rolle fournit un zéro de $g'$ : $g'$ a au moins $n$ zéros distincts dans $\left]a\,;b\right[$. De même, $g''$ en a au moins $n - 1$, …, et $g^{(n)}$ en a au moins un, noté $\xi$.
+
+Or $P^{(n)} = 0$, car $\deg P \le n - 1$, et $\omega^{(n)} = n!$, car $\omega$ est unitaire de degré $n$. Donc $0 = g^{(n)}(\xi) = f^{(n)}(\xi) - K\,n!$, c’est-à-dire $K = \dfrac{f^{(n)}(\xi)}{n!}$. La majoration en découle ; $M_n$ existe, car $\left|f^{(n)}\right|$ est continue sur le segment $[a\,;b]$.
+:::
+
+::: attention Plus de points ne veut pas dire meilleure approximation
+La majoration fait intervenir $\dfrac{M_n}{n!}$, qui peut grandir avec $n$. C’est le **phénomène de Runge** : pour $f(x) = \dfrac{1}{1 + x^2}$ sur $[-5\,;5]$, avec des points équirépartis, le polynôme interpolateur oscille de plus en plus près des bords quand $n$ augmente.
+:::
+
+[IMAGE_12]
+
+## VIII. Fractions rationnelles
+
+### 1. Le corps $\mathbb{K}(X)$
+
+De même que $\mathbb{Q}$ est formé des quotients d’entiers, on forme les quotients de polynômes.
+
+::: definition Fraction rationnelle
+Une **fraction rationnelle** est un quotient $F = \dfrac{P}{Q}$, avec $P, Q \in \mathbb{K}[X]$ et $Q \ne 0$. Deux écritures représentent la même fraction :
+$$\frac{P}{Q} = \frac{P_1}{Q_1} \iff PQ_1 = P_1 Q.$$
+On note $\mathbb{K}(X)$ l’ensemble des fractions rationnelles ; il contient $\mathbb{K}[X]$, en identifiant $P$ et $\dfrac{P}{1}$.
+:::
+
+La construction de $\mathbb{K}(X)$ est hors programme. On calcule comme avec des fractions de nombres :
+$$\frac{P}{Q} + \frac{R}{S} = \frac{PS + RQ}{QS},$$
+$$\frac{P}{Q} \times \frac{R}{S} = \frac{PR}{QS}.$$
+
+::: theoreme Structure (admis)
+$(\mathbb{K}(X), +, \times)$ est un **corps** commutatif : toute fraction non nulle $\dfrac{P}{Q}$ a pour inverse $\dfrac{Q}{P}$.
+:::
+
+::: theoreme Forme irréductible
+Toute fraction rationnelle $F$ s’écrit de façon **unique** $F = \dfrac{P}{Q}$ avec $Q$ unitaire et $P \wedge Q = 1$. C’est la **forme irréductible** de $F$.
+:::
+
+::: demonstration
+**Idée.** Comme pour les rationnels : on simplifie par le PGCD, et Gauss donne l’unicité.
+- **Existence.** Si $F = 0$, on écrit $\dfrac{0}{1}$. Sinon, $F = \dfrac{A}{B}$ ; avec $D = A \wedge B$, $A = DA_1$ et $B = DB_1$, où $A_1 \wedge B_1 = 1$. On divise $A_1$ et $B_1$ par le coefficient dominant de $B_1$.
+- **Unicité.** Si $\dfrac{P}{Q} = \dfrac{P_1}{Q_1}$ sous forme irréductible, $PQ_1 = P_1 Q$. Ainsi $Q \mid PQ_1$ et $Q \wedge P = 1$, donc $Q \mid Q_1$ (Gauss) ; de même $Q_1 \mid Q$. Associés et unitaires, $Q$ et $Q_1$ sont égaux, puis $P = P_1$.
+:::
+
+### 2. Degré et partie entière
+
+::: definition Degré d’une fraction rationnelle
+$\deg \dfrac{P}{Q} = \deg P - \deg Q$, élément de $\mathbb{Z} \cup \{-\infty\}$.
+:::
+
+Il ne dépend pas de l’écriture : $PQ_1 = P_1Q$ donne $\deg P + \deg Q_1 = \deg P_1 + \deg Q$. Les règles des polynômes subsistent : $\deg(F + G) \le \max(\deg F, \deg G)$ et $\deg(FG) = \deg F + \deg G$.
+
+::: theoreme Partie entière
+Toute fraction $F$ s’écrit de façon unique $F = E + G$ avec $E \in \mathbb{K}[X]$ et $\deg G \lt 0$. Le polynôme $E$ est la **partie entière** de $F$ : si $F = \dfrac{P}{Q}$, c’est le quotient de la division euclidienne de $P$ par $Q$.
+:::
+
+::: demonstration
+- **Existence.** $P = QE + R$ avec $\deg R \lt \deg Q$, donc $F = E + \dfrac{R}{Q}$ et $\deg \dfrac{R}{Q} \lt 0$.
+- **Unicité.** Si $E + G = E' + G'$, alors $E - E' = G' - G$ est un polynôme de degré $\lt 0$ : il est nul.
+:::
+
+En particulier, la partie entière est nulle si et seulement si $\deg F \lt 0$.
+
+### 3. Zéros, pôles, fonction rationnelle
+
+::: definition Zéros et pôles
+Soit $F = \dfrac{P}{Q}$ sous forme irréductible. Les racines de $P$ sont les **zéros** de $F$, celles de $Q$ ses **pôles** ; leur multiplicité est leur multiplicité comme racine de $P$, ou de $Q$.
+:::
+
+Comme $P \wedge Q = 1$, un zéro n’est jamais un pôle : une racine commune $a$ donnerait le diviseur commun $X - a$.
+
+::: definition Fonction rationnelle
+Soit $F = \dfrac{P}{Q}$ sous forme irréductible, et $\mathcal{P}$ l’ensemble de ses pôles dans $\mathbb{K}$. L’application $x \mapsto \dfrac{P(x)}{Q(x)}$, définie sur $\mathbb{K} \setminus \mathcal{P}$, est la **fonction rationnelle** associée à $F$.
+:::
+
+::: attention
+Il faut mettre la fraction sous forme irréductible **avant** de lire zéros et pôles :
+$$
+\begin{aligned}
+\frac{X^2 - 4}{X^2 + X - 6} &= \frac{(X - 2)(X + 2)}{(X - 2)(X + 3)} \\
+&= \frac{X + 2}{X + 3}.
+\end{aligned}
+$$
+Le seul zéro est $-2$, le seul pôle est $-3$ ; $2$ n’est ni l’un ni l’autre.
+:::
+
+::: exemple La fraction $F = \dfrac{X^3}{X^2 - 1}$
+- Forme irréductible : $X^3$ et $X^2 - 1$ n’ont pas de racine commune ($0$ d’un côté, $\pm 1$ de l’autre).
+- $\deg F = 1$ ; zéro : $0$ (triple) ; pôles : $1$ et $-1$ (simples).
+- Partie entière : $X^3 = X(X^2 - 1) + X$, donc
+$$F = X + \frac{X}{X^2 - 1}.$$
+- Comme $\dfrac{x}{x^2 - 1} \to 0$ en $\pm\infty$, la droite d’équation $y = x$ est asymptote à la courbe ; les pôles donnent les asymptotes verticales $x = \pm 1$.
+:::
+
+[IMAGE_13]
+
+## IX. Décomposition en éléments simples
+
+### 1. Décomposition sur $\mathbb{C}$
+
+Pour trouver une primitive de $\dfrac{1}{x^2 - 4}$, on l’écrit
+$$\frac{1}{x^2 - 4} = \frac{1}{4}\left(\frac{1}{x - 2} - \frac{1}{x + 2}\right) :$$
+chaque morceau a une primitive connue. Le théorème suivant dit que toute fraction rationnelle se découpe ainsi en sa partie entière et en morceaux simples attachés à ses pôles.
+
+::: theoreme Décomposition en éléments simples sur $\mathbb{C}$ (admis)
+Soit $F = \dfrac{P}{Q} \in \mathbb{C}(X)$ sous forme irréductible, avec $Q = \prod_{k=1}^{r} (X - \lambda_k)^{m_k}$ (pôles $\lambda_k$ distincts). Il existe un unique polynôme $E$ (la partie entière de $F$) et des complexes $a_{k,j}$, uniques, tels que
+$$F = E + \sum_{k=1}^{r} \sum_{j=1}^{m_k} \frac{a_{k,j}}{(X - \lambda_k)^j}.$$
+:::
+
+La démonstration est hors programme. Les fractions $\dfrac{a}{(X - \lambda)^j}$ sont les **éléments simples** ; la somme des termes relatifs à un pôle $\lambda_k$ est la **partie polaire** de $F$ en $\lambda_k$. En pratique, on écrit d’abord la forme de la décomposition avec des coefficients inconnus, puis on les calcule.
+
+::: theoreme Coefficient d’un pôle simple
+Si $\lambda$ est un pôle **simple** de $F = \dfrac{P}{Q}$ (forme irréductible), le coefficient $a$ de $\dfrac{1}{X - \lambda}$ est
+$$a = \big[(X - \lambda)F\big](\lambda) = \frac{P(\lambda)}{Q'(\lambda)}.$$
+:::
+
+::: demonstration
+**Idée.** On multiplie par $X - \lambda$ : tous les autres termes de la décomposition s’annulent en $\lambda$. Écrivons $Q = (X - \lambda)Q_1$ avec $Q_1(\lambda) \ne 0$, et $F = \dfrac{a}{X - \lambda} + G$, où $G$ (partie entière et autres éléments simples) n’a pas de pôle en $\lambda$. Alors
+$$\frac{P}{Q_1} = (X - \lambda)F = a + (X - \lambda)G.$$
+En évaluant en $\lambda$ : $a = \dfrac{P(\lambda)}{Q_1(\lambda)}$. Enfin $Q' = Q_1 + (X - \lambda)Q_1'$, donc $Q'(\lambda) = Q_1(\lambda)$.
+:::
+
+::: exemple
+- $\dfrac{1}{X^2 - 4}$ : avec $Q' = 2X$, les coefficients sont $\dfrac{1}{4}$ en $2$ et $-\dfrac{1}{4}$ en $-2$.
+- $F = \dfrac{X^3}{X^2 - 1} = X + \dfrac{a}{X - 1} + \dfrac{b}{X + 1}$, avec $a = \dfrac{1^3}{2 \times 1} = \dfrac{1}{2}$ et $b = \dfrac{(-1)^3}{2 \times (-1)} = \dfrac{1}{2}$ :
+$$F = X + \frac{1/2}{X - 1} + \frac{1/2}{X + 1}.$$
+:::
+
+::: methode Pôle multiple
+Pour un pôle $\lambda$ de multiplicité $m \ge 2$ :
+- le coefficient de $\dfrac{1}{(X - \lambda)^m}$ vaut $\big[(X - \lambda)^m F\big](\lambda)$ ;
+- les autres s’obtiennent en évaluant en des valeurs particulières, ou par la limite de $xF(x)$ en $+\infty$, qui vaut la somme des coefficients des $\dfrac{1}{X - \lambda_k}$ quand $\deg F \lt 0$.
+:::
+
+::: exemple $F = \dfrac{1}{X(X - 1)^2}$
+On cherche $F = \dfrac{a}{X} + \dfrac{b}{X - 1} + \dfrac{c}{(X - 1)^2}$.
+- $a = [XF](0) = \dfrac{1}{(0 - 1)^2} = 1$ et $c = \big[(X - 1)^2F\big](1) = 1$.
+- $xF(x) \to 0$ en $+\infty$, et $xF(x) \to a + b$ : donc $b = -1$.
+
+Contrôle en $x = 2$ : $F(2) = \dfrac{1}{2}$ et $\dfrac{1}{2} - 1 + 1 = \dfrac{1}{2}$.
+:::
+
+### 2. Décomposition sur $\mathbb{R}$
+
+Sur $\mathbb{R}$, le dénominateur se factorise en facteurs $X - \lambda$ et en facteurs $X^2 + pX + q$ sans racine réelle. Il apparaît alors des éléments simples d’un second type.
+
+::: theoreme Décomposition en éléments simples sur $\mathbb{R}$ (admis)
+Soit $F = \dfrac{P}{Q} \in \mathbb{R}(X)$ sous forme irréductible, avec
+$$
+\begin{aligned}
+Q &= \prod_{k} (X - \lambda_k)^{m_k} \\
+&\quad \times \prod_{j} (X^2 + p_j X + q_j)^{n_j}
+\end{aligned}
+$$
+(décomposition de $Q$ dans $\mathbb{R}[X]$). Il existe une unique écriture
+$$
+\begin{aligned}
+F &= E + \sum_{k} \sum_{i=1}^{m_k} \frac{a_{k,i}}{(X - \lambda_k)^i} \\
+&\quad + \sum_{j} \sum_{i=1}^{n_j} \frac{b_{j,i}X + c_{j,i}}{(X^2 + p_j X + q_j)^i},
+\end{aligned}
+$$
+avec $E \in \mathbb{R}[X]$ et des coefficients réels.
+:::
+
+Toute technicité est exclue par le programme : dans les exemples, les facteurs $X^2 + pX + q$ sont simples ($n_j = 1$).
+
+::: methode Facteur $X^2 + pX + q$ de racines $z$ et $\overline{z}$
+- On multiplie $F$ par $X^2 + pX + q$ et on évalue en $z$ : l’égalité $bz + c = \cdots$ donne $b$ et $c$ par identification des parties réelle et imaginaire.
+- Ou bien on part de la décomposition sur $\mathbb{C}$ et on regroupe les deux termes conjugués.
+- Ou bien on utilise des valeurs particulières et la limite de $xF(x)$.
+:::
+
+::: exemple $F = \dfrac{X}{(X - 1)(X^2 + 1)}$
+On cherche $F = \dfrac{a}{X - 1} + \dfrac{bX + c}{X^2 + 1}$.
+- $a = [(X - 1)F](1) = \dfrac{1}{2}$.
+- On multiplie par $X^2 + 1$ et on évalue en $\mathrm{i}$ :
+$$b\mathrm{i} + c = \frac{\mathrm{i}}{\mathrm{i} - 1} = \frac{1 - \mathrm{i}}{2},$$
+d’où $c = \dfrac{1}{2}$ et $b = -\dfrac{1}{2}$.
+
+Ainsi $F = \dfrac{1}{2}\left(\dfrac{1}{X - 1} - \dfrac{X - 1}{X^2 + 1}\right)$. Contrôle en $0$ : $F(0) = 0$ et $\dfrac{1}{2}(-1 + 1) = 0$.
+:::
+
+### 3. Décomposition de $\dfrac{P'}{P}$
+
+::: theoreme Décomposition de la dérivée logarithmique
+Si $P = c\prod_{k=1}^{r} (X - \lambda_k)^{m_k}$, avec $c \ne 0$ et des $\lambda_k$ distincts (c’est toujours possible dans $\mathbb{C}[X]$), alors
+$$\frac{P'}{P} = \sum_{k=1}^{r} \frac{m_k}{X - \lambda_k}.$$
+:::
+
+::: demonstration
+**Idée.** Comme pour la dérivée de $\ln |u|$, la dérivée d’un produit divisée par ce produit est la somme des dérivées logarithmiques des facteurs. Si $P = AB$, alors
+$$\frac{P'}{P} = \frac{A'B + AB'}{AB} = \frac{A'}{A} + \frac{B'}{B}.$$
+Par récurrence sur le nombre de facteurs, on se ramène à $(X - \lambda)^m$, pour lequel
+$$\frac{m(X - \lambda)^{m-1}}{(X - \lambda)^m} = \frac{m}{X - \lambda}.$$
+Le facteur constant $c$ disparaît.
+:::
+
+Les pôles de $\dfrac{P'}{P}$ sont donc exactement les racines de $P$, tous simples, et le coefficient de chacun est la **multiplicité** de la racine.
+
+::: exemple Une somme sur les racines de l’unité
+Avec $P = X^n - 1 = \prod_{k=0}^{n-1}(X - \omega_k)$ :
+$$\frac{nX^{n-1}}{X^n - 1} = \sum_{k=0}^{n-1} \frac{1}{X - \omega_k}.$$
+En évaluant en $2$ :
+$$\sum_{k=0}^{n-1} \frac{1}{2 - \omega_k} = \frac{n\,2^{n-1}}{2^n - 1}.$$
+:::
+
+### 4. Applications : primitives et dérivées $k$-ièmes
+
+Chaque élément simple réel a une primitive explicite sur tout intervalle qui ne contient pas de pôle :
+- $\dfrac{1}{x - \lambda}$ a pour primitive $\ln|x - \lambda|$ ;
+- pour $k \ge 2$, $\dfrac{1}{(x - \lambda)^k}$ a pour primitive $-\dfrac{1}{(k - 1)(x - \lambda)^{k-1}}$ ;
+- $\dfrac{bx + c}{x^2 + px + q}$ se ramène à $\dfrac{2x + p}{x^2 + px + q}$ (primitive $\ln(x^2 + px + q)$) et à $\dfrac{1}{x^2 + px + q}$ (une $\operatorname{Arctan}$, comme au chapitre « Techniques fondamentales… »).
+
+::: methode Primitive d’une fonction rationnelle
+1. Partie entière, puis décomposition en éléments simples (sur $\mathbb{R}$).
+2. Primitive de chaque terme, sur un intervalle sans pôle.
+:::
+
+::: exemple Une primitive de $x \mapsto \dfrac{x^3}{x^2 - 1}$ sur $\left]1\,;+\infty\right[$
+D’après la décomposition de $F = \dfrac{X^3}{X^2 - 1}$ :
+$$
+\begin{aligned}
+&\frac{x^2}{2} + \frac{1}{2}\ln(x - 1) + \frac{1}{2}\ln(x + 1) \\
+&= \frac{x^2}{2} + \frac{1}{2}\ln(x^2 - 1).
+\end{aligned}
+$$
+:::
+
+Pour dériver $k$ fois, on utilise la formule, obtenue par récurrence sur $k$ :
+$$\left(\frac{1}{x - \lambda}\right)^{(k)} = \frac{(-1)^k\,k!}{(x - \lambda)^{k+1}}.$$
+
+::: methode Dériver $k$ fois une fonction rationnelle
+On décompose en éléments simples (sur $\mathbb{C}$ si nécessaire), puis on dérive chaque élément simple : la dérivée $k$-ième d’un produit, souvent inextricable, devient une somme de termes explicites.
+:::
+
+::: exemple Les dérivées de $f : x \mapsto \dfrac{1}{x^2 - 1}$
+Les coefficients des pôles simples $1$ et $-1$ sont $\dfrac{1}{2}$ et $-\dfrac{1}{2}$, donc, sur $\mathbb{R} \setminus \{-1, 1\}$ :
+$$
+\begin{aligned}
+f^{(k)}(x) = \frac{(-1)^k k!}{2}\bigg(&\frac{1}{(x - 1)^{k+1}} \\
+&- \frac{1}{(x + 1)^{k+1}}\bigg).
+\end{aligned}
+$$
+:::
+
+::: retenir
+- $\deg(PQ) = \deg P + \deg Q$ ; $\deg(P + Q)$ peut chuter ; $\mathbb{K}[X]$ est intègre ; associés : $B = \lambda A$.
+- Division euclidienne : $A = BQ + R$ avec $\deg R \lt \deg B$ ; reste de la division par $X - a$ : $P(a)$ (méthode de Horner).
+- $a$ racine $\iff$ $X - a \mid P$ ; au plus $\deg P$ racines ; un polynôme est déterminé par sa fonction polynomiale.
+- Multiplicité $m$ : $P(a) = \cdots = P^{(m-1)}(a) = 0$ et $P^{(m)}(a) \ne 0$ (formule de Taylor).
+- Viète : somme $= -\dfrac{a_{n-1}}{a_n}$, produit $= (-1)^n\dfrac{a_0}{a_n}$, pour un polynôme scindé.
+- Arithmétique : comme dans $\mathbb{Z}$, avec un PGCD **unitaire** $A \wedge B$ ; Euclide, Bézout, Gauss.
+- $\mathbb{C}[X]$ : tout est scindé ; premiers entre eux $\iff$ pas de racine commune. $\mathbb{R}[X]$ : irréductibles de degré $1$, ou $2$ avec $\Delta \lt 0$.
+- Lagrange : un unique $P \in \mathbb{K}_{n-1}[X]$ ; les autres : $P + NR$ ; erreur en $\dfrac{M_n}{n!}\prod|x - x_i|$.
+- Éléments simples : forme irréductible, puis partie entière ; pôle simple : $\dfrac{P(\lambda)}{Q'(\lambda)}$ ; $\dfrac{P'}{P} = \sum \dfrac{m_k}{X - \lambda_k}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

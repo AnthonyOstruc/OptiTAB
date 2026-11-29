@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+"""Figures vectorielles originales : les constructions se complètent en vert."""
+from pathlib import Path
+import math,json
+FIGURES={}
+BLUE='otNavy';GREEN='otGreenDark'
+def xy(p):return f'({p[0]:.6f},{p[1]:.6f})'
+def node(x,y,t,c=BLUE):return rf'\node[text={c}] at ({x:.6f},{y:.6f}) {{{t}}};'
+def line(a,b,c=BLUE,style=''):return rf'\draw[{c},line width=1pt{","+style if style else ""}] {xy(a)}--{xy(b)};'
+def dot(p,n,c=BLUE,dx=0,dy=-.32):return [rf'\fill[{c}] {xy(p)} circle (1.5pt);',node(p[0]+dx,p[1]+dy,f'${n}$',c)]
+def pic(L):return '\\begin{tikzpicture}\n'+'\n'.join(L)+'\n\\end{tikzpicture}'
+def tick(a,b,c=GREEN):
+ dx=b[0]-a[0];dy=b[1]-a[1];z=math.hypot(dx,dy);x=(a[0]+b[0])/2;y=(a[1]+b[1])/2
+ return line((x-.1*dy/z,y+.1*dx/z),(x+.1*dy/z,y-.1*dx/z),c)
+def right(p,a,b,c=GREEN):
+ u=(a[0]-p[0],a[1]-p[1]);v=(b[0]-p[0],b[1]-p[1]);un=math.hypot(*u);vn=math.hypot(*v);s=.16
+ x=(p[0]+s*u[0]/un,p[1]+s*u[1]/un);z=(p[0]+s*v[0]/vn,p[1]+s*v[1]/vn);y=(x[0]+z[0]-p[0],x[1]+z[1]-p[1])
+ return rf'\draw[{c},line width=.7pt] {xy(x)}--{xy(y)}--{xy(z)};'
+def poly(p,c=GREEN):return [line(a,b,c) for a,b in zip(p,p[1:]+p[:1])]
+def labels(p,names,c=GREEN):
+ cx=sum(x for x,y in p)/len(p);cy=sum(y for x,y in p)/len(p);L=[]
+ for (x,y),n in zip(p,names):
+  dx=x-cx;dy=y-cy;z=math.hypot(dx,dy);L.append(node(x+.32*dx/z,y+.32*dy/z,f'${n}$',c))
+ return L
+def scaled(p,s=.65,dy=0):return [(x*s,y*s+dy) for x,y in p]
+def circle(p,r,c=GREEN,style=''):return rf'\draw[{c},line width=1pt{","+style if style else ""}] {xy(p)} circle ({r:.6f});'
+
+def segment(corr=False):
+ s=.55;A=(0,0);B=(6*s,0);M=(3*s,0);C=(9*s,0);L=[line(A,B)]+dot(A,'A')+dot(B,'B')+[node(1.65,.55,'Base : 6 cm')]
+ if corr:
+  L+=[line(B,C,GREEN)]+dot(M,'M',GREEN)+dot(C,'C',GREEN)
+  L += [tick(A,M),tick(M,B),tick(B,C),node(1.65,-1,'AM = MB = BC = 3 cm',GREEN),node(2.5,-1.6,'AC = 9 cm',GREEN)]
+ return pic(L)
+
+SLOPE=.25;P=(1.8,2);A=(.7,.175)
+FOOT=((P[0]+SLOPE*P[1])/(1+SLOPE**2),SLOPE*(P[0]+SLOPE*P[1])/(1+SLOPE**2))
+def directions(corr=False):
+ L=[line((-.4,-.1),(4.4,1.1),BLUE,'<->'),node(4.7,1.1,'$d$')]+dot(P,'P',dx=.3,dy=.25)+dot(A,'A',dx=-.25,dy=-.3)
+ if corr:
+  # Perpendiculaires de direction (-0.25,1), et parallèle de direction (1,0.25).
+  for centre in [P,A]:
+   L.append(line((centre[0]+.25*1.8,centre[1]-1.8),(centre[0]-.25*1.2,centre[1]+1.2),GREEN))
+  L += [line((-.2,1.5),(4.2,2.6),GREEN,'<->'),right(FOOT,(FOOT[0]+1,FOOT[1]+.25),P),right(A,(A[0]+1,A[1]+.25),(A[0]-.25,A[1]+1))]
+  L += [node(2,-2.1,'Par P : une parallèle et une perpendiculaire',GREEN),node(2,-2.7,'Par A : une perpendiculaire',GREEN)]
+ return pic(L)
+
+def triangle_right(corr=False):
+ p=scaled([(0,0),(4,0),(0,3)],.8);L=[line(p[0],p[1])]+dot(p[0],'A')+dot(p[1],'B')+[node(1.6,-.9,'AB = 4 cm')]
+ if corr:
+  L += [line(p[0],p[2],GREEN),line(p[1],p[2],GREEN),right(p[0],p[1],p[2])]+dot(p[2],'C',GREEN,dx=-.3,dy=.2)+[node(-1,1.2,'3 cm',GREEN),node(1.6,3.2,'Angle droit en A',GREEN)]
+ return pic(L)
+
+RECT=[(1,1),(5,1),(5,3),(1,3)]
+def gridrect(corr=False):
+ s=.65;L=[rf'\draw[otRule,line width=.3pt,step={s}] (0,0) grid ({6*s},{4*s});']
+ p=scaled(RECT,s);L += [line(p[0],p[1])]+dot(p[0],'A',dx=-.2)+dot(p[1],'B',dx=.2)
+ L += [node(1.95,-.6,'Un intervalle : 1 cm')]
+ if corr:
+  L += [line(p[1],p[2],GREEN),line(p[2],p[3],GREEN),line(p[3],p[0],GREEN)]
+  L+=dot(p[2],'C',GREEN,dx=.25,dy=.3)+dot(p[3],'D',GREEN,dx=-.25,dy=.3)
+  for i in range(4):L.append(right(p[i],p[i-1],p[(i+1)%4]))
+  L += [node(1.95,3.4,'4 cm sur 2 cm',GREEN)]
+ return pic(L)
+
+TILTED=[(1,1),(3,2),(2,4),(0,3)]
+def pointed(corr=False):
+ p=scaled(TILTED,.8);L=[]
+ for x in range(5):
+  for y in range(6):L.append(rf'\fill[otRule] ({x*.8},{y*.8}) circle (.8pt);')
+ for idx,n,dx,dy in [(0,'A',-.2,-.3),(1,'B',.3,-.1),(3,'D',-.3,.1)]:L+=dot(p[idx],n,BLUE,dx,dy)
+ if corr:
+  L+=poly(p)+dot(p[2],'C',GREEN,.25,.3)
+  for i in range(4):L += [right(p[i],p[i-1],p[(i+1)%4]),tick(p[i],p[(i+1)%4])]
+  L.append(node(1.6,-.9,'Quatre côtés égaux, quatre angles droits',GREEN))
+ return pic(L)
+
+def circles(corr=False):
+ s=.65;O=(0,0);A=(2.5*s,0);L=[line(O,A,BLUE,'dashed')]+dot(O,'O',dx=-.2,dy=-.35)+dot(A,'A',dx=.2,dy=-.35)+[node(.8125,2.15 if corr else .55,'OA = 2,5 cm')]
+ if corr:
+  L += [circle(O,2.5*s),circle(A,2.5*s),node(.8125,-2.25,'Deux centres, même ouverture : 2,5 cm',GREEN),node(.8125,-2.9,'Chaque diamètre : 5 cm',GREEN)]
+ return pic(L)
+
+def ambiguity(corr=False):
+ L=[]
+ for k in range(2):
+  p=scaled([(0,0),(4,0),(4,2 if k==0 else -2),(0,2)],.65,dy=-k*4.1);col=GREEN if corr and k==0 else BLUE
+  L+=poly(p,col)+labels(p,'ABCD',col)
+  L += [node(1.3,2.3-k*4.1,'Placement '+str(k+1),col)]
+  if corr and k==0:
+   for i in range(4):L.append(right(p[i],p[i-1],p[(i+1)%4]))
+ if corr:L.append(node(1.3,-6.7,'1 : rectangle ; 2 : tracé croisé',GREEN))
+ return pic(L)
+
+TRI_X=2.25;TRI_Y=math.sqrt(16-TRI_X**2)
+def compass(corr=False):
+ s=.65;p=scaled([(0,0),(6,0),(TRI_X,TRI_Y)],s);L=[line(p[0],p[1])]+dot(p[0],'A')+dot(p[1],'B')+[node(1.95,-.9,'AB = 6 cm')]
+ if corr:
+  L += [rf'\draw[otMuted,dashed] {xy((4*s*math.cos(math.radians(20)),4*s*math.sin(math.radians(20))))} arc[start angle=20,end angle=100,radius={4*s}];',rf'\draw[otMuted,dashed] {xy((6*s+5*s*math.cos(math.radians(110)),5*s*math.sin(math.radians(110))))} arc[start angle=110,end angle=175,radius={5*s}];']
+  L += [line(p[0],p[2],GREEN),line(p[1],p[2],GREEN)]+dot(p[2],'C',GREEN,dy=.35)
+  L += [node(.2,1.5,'4 cm',GREEN),node(3.2,1.8,'5 cm',GREEN),node(2,-1.55,'Deux arcs de rayons différents',GREEN)]
+ return pic(L)
+
+HOUSE=[(0,0),(4,0),(4,4),(0,4)];ROOF=(2,4+math.sqrt(12))
+def house(corr=False):
+ p=scaled(HOUSE,.65);t=scaled([ROOF],.65)[0];col=GREEN if corr else BLUE;L=poly(p,col)+labels(p,'ABCD',col)+[line(p[3],t,col),line(p[2],t,col)]+dot(t,'T',col,dy=.35)
+ for i in range(4):L += [right(p[i],p[i-1],p[(i+1)%4],col),tick(p[i],p[(i+1)%4],col)]
+ L += [tick(p[3],t,col),tick(p[2],t,col),node(1.3,-.9,'Côté du carré : 4 cm',col)]
+ if corr:
+  r=2.6
+  L += [rf'\draw[otMuted,dashed] (2.6,2.6) arc[start angle=0,end angle=100,radius={r}];',rf'\draw[otMuted,dashed] (2.6,5.2) arc[start angle=90,end angle=180,radius={r}];',node(1.3,-1.5,'DC = DT = CT = 4 cm',GREEN)]
+ return pic(L)
+
+BADGE=[(0,0),(4,0),(4,4),(0,4)]
+def badge(corr=False):
+ p=scaled(BADGE,.8);O=(1.6,1.6);col=GREEN if corr else BLUE;L=poly(p,col)+labels(p,'ABCD',col)
+ L += [line(p[0],p[2],'otMuted','dashed'),line(p[1],p[3],'otMuted','dashed'),circle(O,.8,col)]+dot(O,'O',col,dx=.32,dy=0)
+ for i in range(4):L += [right(p[i],p[i-1],p[(i+1)%4],col),tick(p[i],p[(i+1)%4],col)]
+ L += [node(1.6,-.9,'Côté : 4 cm ; rayon : 1 cm',col)]
+ if corr:L += [node(1.6,-1.5,'Diagonales puis centre O puis cercle',GREEN)]
+ return pic(L)
+
+def rect_stages():
+ L=[]
+ for k in range(3):
+  p=scaled([(0,0),(4,0),(4,2),(0,2)],.75,dy=-k*3.8)
+  L += [node(1.5,2.3-k*3.8,['1. Tracer la base','2. Tracer les largeurs','3. Relier et coder'][k])]
+  L += [line(p[0],p[1])]+dot(p[0],'A')+dot(p[1],'B')
+  if k>=1:
+   L += [line(p[0],(p[0][0],p[0][1]+1.8),GREEN),line(p[1],(p[1][0],p[1][1]+1.8),GREEN)]+dot(p[3],'D',GREEN,dx=-.3,dy=.2)+dot(p[2],'C',GREEN,dx=.3,dy=.2)
+  if k==2:
+   L.append(line(p[3],p[2],GREEN))
+   for i in range(4):L.append(right(p[i],p[i-1],p[(i+1)%4]))
+ return pic(L)
+
+COURSE=[('directions',directions(True),'Deux perpendiculaires à d par A et P et une parallèle à d passant par P, constructions et codes verts'),('milieu_report',segment(True),'Segment de six centimètres partagé en deux, report au compas de trois centimètres au-delà de B'),('rectangle_etapes',rect_stages(),'Trois étapes du rectangle quatre sur deux : base, perpendiculaires et reports, fermeture et codes'),('triangle_compas',compass(True),'Triangle de côtés six, quatre et cinq centimètres construit avec deux arcs de rayons différents'),('carre_pointe',pointed(True),'Carré incliné sur support pointé, quatre côtés égaux et quatre angles droits codés'),('badge',badge(True),'Carré de quatre centimètres, diagonales, centre O et cercle de rayon un centimètre construits en vert')]
+C={'cours':{'306':{}},'fiches':{},'exercices':{}}
+for k,(key,value,alt) in enumerate(COURSE,1):
+ name='305_cours_'+key;FIGURES[name]=value;C['cours']['306'][str(k)]={'fichier':name+'.png','alt':alt}
+for eid,key,fn,alt in [(4137,'segment',segment,'Segment AB de six centimètres et report de la moitié au-delà de B'),(4138,'directions',directions,'Droite d oblique, A sur d et P extérieur, constructions perpendiculaires et parallèle'),(4142,'triangle_rectangle',triangle_right,'Construction du triangle rectangle en A avec deux côtés de quatre et trois centimètres'),(4140,'rectangle_quadrille',gridrect,'Rectangle quatre sur deux sur quadrillage de pas un centimètre'),(4154,'carre_pointe',pointed,'Sommets A B D sur papier pointé puis carré incliné ABCD complété et codé'),(4139,'cercles',circles,'Points O A distants de deux virgule cinq centimètres puis deux cercles de même rayon et centres différents'),(4156,'ambiguite',ambiguity,'Deux placements des sommets, du même côté ou de part et autre de la base'),(4153,'triangle_compas',compass,'Base AB de six centimètres puis triangle ABC construit avec arcs de quatre et cinq centimètres'),(4143,'maison',house,'Modèle du carré de quatre centimètres avec toit équilatéral extérieur, puis construction complétée en vert'),(4151,'badge',badge,'Modèle du carré avec diagonales et petit cercle central, puis figure contrôlée en vert')]:
+ C['exercices'][str(eid)]={}
+ for corr in [False,True]:
+  name='305_'+key+('_corrige' if corr else '_enonce');FIGURES[name]=fn(corr)
+  C['exercices'][str(eid)]['2' if corr else '1']={'fichier':name+'.png','alt':alt+(' ; corrigé complété en vert' if corr else ' ; données de départ sans résultat ajouté')}
+if __name__=='__main__':
+ (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+ print(len(FIGURES),'figures et correspondance originales écrites.')

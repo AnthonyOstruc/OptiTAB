@@ -1,0 +1,212 @@
+Titre: Écoulement des fluides
+
+<!-- optitab:1 -->
+::: objectifs
+Expliquer qualitativement l’origine de la poussée d’Archimède et utiliser son expression vectorielle ; exploiter la conservation du débit volumique d’un fluide incompressible ; exploiter la relation de Bernoulli, fournie, pour étudier un écoulement permanent ; expliquer l’effet Venturi ; mettre en œuvre un dispositif pour tester ces lois.
+:::
+
+::: prerequis
+- Pression, force pressante, loi fondamentale de la statique des fluides $p_{\mathrm{B}} - p_{\mathrm{A}} = \rho\,g\,(z_{\mathrm{A}} - z_{\mathrm{B}})$ (classe de première).
+- Masse volumique, énergie cinétique et énergie potentielle (classe de première).
+- Deuxième loi de Newton (chapitre « Deuxième loi de Newton »).
+:::
+
+Un paquebot de cent mille tonnes flotte, un ballon gonflé à l’hélium s’élève, l’eau jaillit plus vite d’un tuyau dont on pince l’extrémité, une aile d’avion est « aspirée » vers le haut. Tous ces phénomènes s’expliquent par les lois des fluides, liquides ou gaz : la poussée d’Archimède pour les fluides au repos, la conservation du débit et la relation de Bernoulli pour les fluides en mouvement.
+
+## I. La poussée d’Archimède
+
+::: propriete Origine
+Dans un fluide au repos, la pression augmente avec la profondeur. Un objet immergé subit donc des forces pressantes plus intenses sur sa face inférieure que sur sa face supérieure ; les forces latérales se compensent. La résultante de toutes ces forces est verticale, vers le haut : c’est la **poussée d’Archimède**.
+:::
+
+[IMAGE_1]
+
+::: methode Établir la poussée sur un cube
+On considère un cube d’arête $a$, immergé dans un fluide de masse volumique $\rho_{\mathrm{f}}$, faces horizontales.
+1. **Faces latérales** : deux faces opposées sont à la même profondeur et ont la même aire ; leurs forces pressantes se compensent.
+2. **Différence de pression** entre la face du bas et celle du haut, distantes de $a$ (statique des fluides) : $p_{\mathrm{bas}} - p_{\mathrm{haut}} = \rho_{\mathrm{f}}\,g\,a$.
+3. **Résultante verticale**, vers le haut, sur des faces d’aire $a^2$ :
+$$
+\begin{aligned}
+\Pi &= (p_{\mathrm{bas}} - p_{\mathrm{haut}})\,a^2 \\
+&= \rho_{\mathrm{f}}\,a^3\,g
+\end{aligned}
+$$
+4. **Interprétation** : $\rho_{\mathrm{f}}\,a^3$ est la masse du fluide qui occuperait la place du cube ; $\Pi$ est donc le poids du fluide déplacé.
+:::
+
+::: propriete Expression vectorielle
+Un objet qui déplace un volume $V$ d’un fluide de masse volumique $\rho_{\mathrm{f}}$ subit la poussée
+$$\vec{\Pi} = -\rho_{\mathrm{f}}\,V\,\vec{g}$$
+verticale, vers le haut, de valeur $\Pi = \rho_{\mathrm{f}}\,V\,g$ : c’est le poids du fluide déplacé. $V$ est le volume **immergé** (sous la surface du fluide).
+:::
+
+::: attention
+Erreurs fréquentes :
+- utiliser la masse volumique de l’**objet** au lieu de celle du **fluide** ;
+- utiliser le volume total d’un objet qui flotte, au lieu de son volume immergé ;
+- oublier que l’air aussi exerce une poussée : faible pour un objet dense, essentielle pour un ballon.
+:::
+
+::: methode Flotter ou couler ?
+Pour un objet plein, entièrement immergé, de masse volumique $\rho$ : poids $\rho\,V\,g$, poussée $\rho_{\mathrm{f}}\,V\,g$.
+- $\rho \lt \rho_{\mathrm{f}}$ : la poussée l’emporte, l’objet monte (et flotte en partie émergé) ;
+- $\rho \gt \rho_{\mathrm{f}}$ : le poids l’emporte, l’objet coule ;
+- $\rho = \rho_{\mathrm{f}}$ : l’objet reste en équilibre à toute profondeur (comme un sous-marin bien réglé).
+:::
+
+::: exemple Un bloc maintenu sous l’eau
+Un bloc de $1{,}0\ \mathrm{L}$ entièrement maintenu sous l’eau subit $\Pi = 1\,000 \times 1{,}0 \times 10^{-3} \times 9{,}81 \approx 9{,}8\ \mathrm{N}$, quel que soit le matériau : la poussée ne dépend que du volume déplacé et du fluide.
+:::
+
+::: methode Exemple résolu : soulever un rocher sous l’eau
+Un rocher de $30\ \mathrm{kg}$ ($\rho = 2\,500\ \mathrm{kg\cdot m^{-3}}$) repose au fond d’une rivière.
+1. **Volume** : $V = \dfrac{m}{\rho} = \dfrac{30}{2\,500} = 0{,}012\ \mathrm{m^3}$.
+2. **Poids et poussée** : $P = 30 \times 9{,}81 \approx 294\ \mathrm{N}$ et $\Pi = 1\,000 \times 0{,}012 \times 9{,}81 \approx 118\ \mathrm{N}$.
+3. **Poids apparent** : $P - \Pi \approx 177\ \mathrm{N}$, celui d’un objet de $18\ \mathrm{kg}$ hors de l’eau.
+
+Sous l’eau, on soulève ce rocher comme s’il ne pesait que $18\ \mathrm{kg}$ ; dès qu’il sort de l’eau, il retrouve tout son poids.
+:::
+
+::: methode Exemple résolu : la partie cachée de l’iceberg
+Un iceberg ($\rho = 917\ \mathrm{kg\cdot m^{-3}}$) flotte dans l’eau de mer ($\rho_{\mathrm{f}} = 1\,025\ \mathrm{kg\cdot m^{-3}}$). On cherche la fraction immergée.
+1. **Équilibre** dans le référentiel terrestre : $\vec{P} + \vec{\Pi} = \vec{0}$, donc $\Pi = P$.
+2. **Expressions** : $\rho_{\mathrm{f}}\,V_{\mathrm{imm}}\,g = \rho\,V\,g$.
+3. **Fraction immergée** :
+$$\frac{V_{\mathrm{imm}}}{V} = \frac{\rho}{\rho_{\mathrm{f}}} = \frac{917}{1\,025} \approx 0{,}89$$
+Près de $90\ \%$ du volume de l’iceberg est sous l’eau : on n’en voit qu’environ un dixième.
+:::
+
+[IMAGE_2]
+
+::: remarque Le paquebot d’acier
+L’acier est huit fois plus dense que l’eau, et pourtant un paquebot flotte : sa coque creuse, remplie d’air, déplace un très grand volume d’eau. Sa masse volumique **moyenne** (acier et air compris) est inférieure à celle de l’eau. Si la coque se remplit d’eau, cette masse volumique moyenne dépasse celle de l’eau et le navire coule.
+:::
+
+## II. Écoulement d’un fluide et débit
+
+::: definition Régime permanent, débit volumique
+Un écoulement est en **régime permanent** si, en chaque point, la vitesse et la pression du fluide ne varient pas au cours du temps. Le **débit volumique** $D_{\mathrm{v}}$ est le volume de fluide qui traverse une section par unité de temps ; pour une section $S$ traversée à la vitesse $v$ :
+$$D_{\mathrm{v}} = S\,v$$
+en $\mathrm{m^3\cdot s^{-1}}$.
+:::
+
+::: remarque D’où vient l’expression S v ?
+Pendant une durée $\Delta t$, le fluide avance de $v\,\Delta t$ : le volume qui traverse la section est celui d’un cylindre de base $S$ et de longueur $v\,\Delta t$, soit $S\,v\,\Delta t$. Divisé par $\Delta t$, il donne $S\,v$. Le **débit massique** vaut $D_{\mathrm{m}} = \rho\,D_{\mathrm{v}}$, en $\mathrm{kg\cdot s^{-1}}$.
+:::
+
+::: definition Ligne de courant
+Une **ligne de courant** est une courbe tangente en chacun de ses points à la vitesse du fluide. En régime permanent, c’est le chemin suivi par chaque particule de fluide ; on la rend visible avec un filet de colorant dans l’eau ou de fumée dans l’air. Là où les lignes de courant se resserrent, le fluide va plus vite.
+:::
+
+::: propriete Conservation du débit
+Pour un fluide **incompressible** en régime permanent, le débit est le même dans toutes les sections d’un tuyau :
+$$S_1\,v_1 = S_2\,v_2$$
+Ce qui entre dans une portion de tuyau en ressort, puisque le fluide ne peut ni s’accumuler ni se comprimer. Là où le tuyau se rétrécit, le fluide va plus vite.
+:::
+
+[IMAGE_3]
+
+::: methode Exemple résolu : la seringue
+On pousse le piston d’une seringue de diamètre intérieur $20\ \mathrm{mm}$ à $1{,}0\ \mathrm{cm\cdot s^{-1}}$ ; l’aiguille a un diamètre intérieur de $0{,}40\ \mathrm{mm}$.
+1. **Sections** : pour un tube circulaire, $S = \dfrac{\pi\,d^2}{4}$, donc $\dfrac{S_1}{S_2} = \left(\dfrac{d_1}{d_2}\right)^2 = \left(\dfrac{20}{0{,}40}\right)^2 = 2\,500$.
+2. **Conservation du débit** : $v_2 = v_1\,\dfrac{S_1}{S_2} = 1{,}0 \times 10^{-2} \times 2\,500$.
+3. **Résultat** : $v_2 = 25\ \mathrm{m\cdot s^{-1}}$, soit $90\ \mathrm{km\cdot h^{-1}}$ : un liquide poussé lentement jaillit très vite d’un orifice fin.
+:::
+
+::: attention
+Erreur fréquente : utiliser le rapport des diamètres au lieu du rapport des sections. La section varie comme le **carré** du diamètre : diviser le diamètre par $2$ divise la section par $4$.
+:::
+
+## III. La relation de Bernoulli
+
+::: theoreme Relation de Bernoulli (fournie)
+Le long d’une ligne de courant d’un fluide incompressible, en régime permanent et sans frottement :
+$$p + \tfrac{1}{2}\,\rho\,v^2 + \rho\,g\,z = \text{constante}$$
+avec $p$ la pression (Pa), $\rho$ la masse volumique ($\mathrm{kg\cdot m^{-3}}$), $v$ la vitesse ($\mathrm{m\cdot s^{-1}}$) et $z$ l’altitude (m), mesurée selon un axe vertical vers le haut.
+:::
+
+::: remarque Une conservation de l’énergie
+Chaque terme est une énergie par unité de volume ($1\ \mathrm{Pa} = 1\ \mathrm{J\cdot m^{-3}}$) : $\tfrac{1}{2}\rho v^2$ est l’énergie cinétique d’un mètre cube de fluide, $\rho g z$ son énergie potentielle, $p$ l’énergie liée à la pression. Pour un fluide immobile ($v = 0$), on retrouve la loi de la statique des fluides : $p_1 + \rho g z_1 = p_2 + \rho g z_2$.
+:::
+
+::: methode Appliquer la relation de Bernoulli
+1. **Vérifier les conditions** : fluide incompressible (liquide, ou gaz à faible vitesse), régime permanent, frottements négligés.
+2. **Choisir deux points** A et B d’une même ligne de courant, où l’on connaît le plus de grandeurs.
+3. **Recenser** en A et en B : pression (à l’air libre, $p = p_{\mathrm{atm}}$), vitesse (quasi nulle à la surface d’un grand réservoir), altitude.
+4. **Écrire** $p_{\mathrm{A}} + \tfrac{1}{2}\rho v_{\mathrm{A}}^2 + \rho g z_{\mathrm{A}} = p_{\mathrm{B}} + \tfrac{1}{2}\rho v_{\mathrm{B}}^2 + \rho g z_{\mathrm{B}}$, simplifier les termes égaux.
+5. **Compléter** si besoin par la conservation du débit, puis résoudre.
+:::
+
+::: methode Exemple résolu : monter l’eau dans un immeuble
+Une canalisation verticale, de section constante, monte l’eau du rez-de-chaussée à un appartement situé $12\ \mathrm{m}$ plus haut. On cherche la baisse de pression.
+1. **Débit** : la section est constante, donc la vitesse aussi ($v_1 = v_2$).
+2. **Bernoulli** : les termes $\tfrac{1}{2}\rho v^2$ se simplifient, il reste $p_1 + \rho g z_1 = p_2 + \rho g z_2$.
+3. **Calcul** : $p_1 - p_2 = \rho\,g\,(z_2 - z_1)$ $= 1\,000 \times 9{,}81 \times 12 \approx 1{,}2 \times 10^{5}\ \mathrm{Pa}$.
+
+L’appartement perd environ $1{,}2$ bar de pression par rapport au rez-de-chaussée : c’est pourquoi l’eau coule moins fort dans les étages élevés.
+:::
+
+::: attention
+Erreur fréquente : appliquer la relation de Bernoulli hors de ses conditions de validité. Elle ne vaut ni pour un gaz très rapide (compressible), ni quand les frottements sont importants (fluide visqueux, longue canalisation), ni entre deux points pris sur des lignes de courant différentes sans précaution.
+:::
+
+::: propriete Effet Venturi
+Dans un tuyau horizontal ($z$ constant), là où la section diminue, la vitesse augmente (conservation du débit) et la **pression diminue** (relation de Bernoulli) :
+$$p_1 - p_2 = \tfrac{1}{2}\,\rho\,(v_2^2 - v_1^2)$$
+:::
+
+[IMAGE_4]
+
+::: exemple Un tube de Venturi chiffré
+De l’eau passe d’une section de $10\ \mathrm{cm^2}$ à $0{,}40\ \mathrm{m\cdot s^{-1}}$ dans un étranglement de $2{,}5\ \mathrm{cm^2}$. La section est divisée par $4$ : $v_2 = 1{,}6\ \mathrm{m\cdot s^{-1}}$. Alors
+$$
+\begin{aligned}
+p_1 - p_2 &= 500 \times (1{,}6^2 - 0{,}40^2) \\
+&= 1{,}2 \times 10^{3}\ \mathrm{Pa}
+\end{aligned}
+$$
+Dans deux petits tubes verticaux branchés sur le tuyau, l’eau monte $\dfrac{1\,200}{1\,000 \times 9{,}81} \approx 12\ \mathrm{cm}$ plus haut dans la partie large.
+:::
+
+::: remarque L’effet Venturi au quotidien
+Un vaporisateur à parfum, une trompe à eau de laboratoire, un carburateur utilisent la dépression créée par un étranglement pour aspirer un liquide ou un gaz. Par vent violent, l’air qui file au-dessus d’un toit y crée une dépression : la pression plus forte sous le toit peut le soulever.
+:::
+
+::: remarque Pourquoi un avion vole
+Le profil d’une aile dévie l’air vers le bas : l’air qui passe au-dessus de l’aile va plus vite que celui qui passe dessous. D’après Bernoulli, la pression est donc plus faible au-dessus qu’au-dessous ; cette différence, multipliée par la grande surface des ailes, crée la **portance**, une force vers le haut qui équilibre le poids de l’avion.
+:::
+
+::: propriete Vidange d’un réservoir (formule de Torricelli)
+L’eau qui s’écoule par un petit orifice situé à une profondeur $h$ sous la surface libre sort à la vitesse
+$$v = \sqrt{2\,g\,h}$$
+:::
+
+::: methode Établir la formule de Torricelli
+1. **Points choisis** : A à la surface libre, B à la sortie de l’orifice, $h$ plus bas.
+2. **Pressions** : A et B sont à l’air libre, $p_{\mathrm{A}} = p_{\mathrm{B}} = p_{\mathrm{atm}}$.
+3. **Vitesse en A** : la surface d’un grand réservoir descend très lentement, $v_{\mathrm{A}} \approx 0$.
+4. **Bernoulli** : $\rho\,g\,z_{\mathrm{A}} = \tfrac{1}{2}\,\rho\,v_{\mathrm{B}}^2 + \rho\,g\,z_{\mathrm{B}}$, donc $v_{\mathrm{B}}^2 = 2\,g\,(z_{\mathrm{A}} - z_{\mathrm{B}}) = 2\,g\,h$.
+:::
+
+[IMAGE_5]
+
+::: exemple Ordre de grandeur
+Pour un trou situé $1{,}25\ \mathrm{m}$ sous la surface : $v = \sqrt{2 \times 9{,}81 \times 1{,}25} \approx 5{,}0\ \mathrm{m\cdot s^{-1}}$. C’est la vitesse qu’atteindrait une pierre lâchée de $1{,}25\ \mathrm{m}$ de haut : l’eau « tombe » de la surface jusqu’à l’orifice.
+:::
+
+::: methode Tester la relation de Bernoulli
+Un tube de Venturi horizontal est muni de petits tubes verticaux ouverts (piézomètres) : la hauteur d’eau dans chacun mesure la pression. On mesure le débit (volume recueilli pendant une durée chronométrée), on calcule les vitesses avec $D_{\mathrm{v}} = S\,v$, puis on compare la différence de hauteur mesurée à celle prévue : $\Delta h = \dfrac{v_2^2 - v_1^2}{2\,g}$.
+:::
+
+::: remarque Limites du modèle
+Dans un fluide réel, les frottements (viscosité) dissipent de l’énergie : la quantité $p + \tfrac{1}{2}\rho v^2 + \rho g z$ diminue le long de l’écoulement. C’est la « perte de charge » des longues canalisations, qui explique qu’un robinet débite moins que ne le prévoit la relation de Bernoulli.
+:::
+
+::: retenir
+- Poussée d’Archimède : $\vec{\Pi} = -\rho_{\mathrm{f}}\,V\,\vec{g}$, poids du fluide déplacé ($V$ volume immergé).
+- Débit $D_{\mathrm{v}} = S\,v$, conservé : $S_1 v_1 = S_2 v_2$.
+- Bernoulli : $p + \tfrac{1}{2}\rho v^2 + \rho g z$ constante ; effet Venturi : plus vite, moins de pression.
+- Torricelli : $v = \sqrt{2gh}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

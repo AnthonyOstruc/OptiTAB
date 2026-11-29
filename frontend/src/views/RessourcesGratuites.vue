@@ -2,7 +2,13 @@
   <VitrineLayout>
     <section class="vt-section rg-secours">
       <div class="vt-container">
-        <p class="vt-kicker">{{ texte.kicker }}</p>
+        <!-- « OptiTAB » garde sa casse malgré les majuscules du surtitre. -->
+        <p class="vt-kicker">
+          <template v-for="(morceau, i) in texte.kicker.split(/(OptiTAB)/)" :key="i">
+            <span v-if="morceau === 'OptiTAB'" class="marque">OptiTAB</span>
+            <template v-else>{{ morceau }}</template>
+          </template>
+        </p>
         <h1 class="vt-title">{{ texte.titre }}</h1>
         <p class="vt-lead">{{ texte.lead }}</p>
         <a class="vt-btn vt-btn--primary" :href="texte.lien">{{ texte.bouton }}</a>

@@ -70,3 +70,15 @@
 - `verifier_notion.py --navigateur` : OK, 0 problème.
 - Captures téléphone regardées : cours partie IV (figure de la solution particulière), exercice nouveau-1 (étapes) ; une ponctuation isolée corrigée dans nouveau-1.
 - controle_apercu.mjs (captures) bloqué à la fermeture de Chrome (défaut connu) : seul mon processus a été arrêté et son verrou libéré.
+
+## Reprise des schémas — 17/11 17 h 33
+1 schéma au cours (partie I) : famille des solutions y = x² + C de y' = 2x, courbes décalées verticalement
+
+## Audit des types du bac — 25/11
+
+- **1129 réécrit** (même Id, doublon de 1126 « décroissance radioactive ») : « Méthode d’Euler et programme Python » — $y' = -y + 2$, trois pas à la main, programme à compléter, suite géométrique $y_n = 2 - 2(1-h)^n$, limite quand le pas tend vers 0 ; schéma ligne brisée / courbe. Algorithme du programme officiel absent jusque-là.
+- **1130 réécrit** (même Id, doublon de 1125 « refroidissement ») : « Type bac — Vrai ou faux » (5 affirmations : unicité, limite, vérification $y' = ay + f$, condition initiale, solution par deux points) ; 2 schémas dans le corrigé.
+- 1123 : question 4 ajoutée (taux annuel $e^{0,03} - 1 \approx 3,05$ %). 5259 : « Type examen » → **« Type bac »**. Ordre : 2 Découverte, 7 Entraînement, 1 Problème, 2 Type bac.
+- 32 erreurs fréquentes ajoutées, attentions renommées, 5 « À retenir » ajoutés (12/12) ; 5259 Q2 complétée d’une étape.
+- Cours : VI (changement de fonction, modèle logistique + schéma), VII (méthode d’Euler + schéma + programme Python), VIII (méthodes du bac : lire l’équation, retrouver $a$ et $b$, condition ailleurs qu’en 0, vrai ou faux) → 14 184 caractères, 7 figures. Fiche : changement de fonction et Euler.
+- 10 formules trop larges découpées. verif_equations-differentielles.py mis à jour (nouveaux 1129/1130, cours, erreurs chiffrées) ; verif_90.py : 1 873 contrôles.

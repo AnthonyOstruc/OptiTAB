@@ -1,6 +1,7 @@
-=== Découverte - Limites et Convergence - Limites Usuelles
+=== Découverte - Limites de référence
 Id: 1162
 Difficulté: easy
+Image: v1_n81_ex1162_1_decouv_sn.png
 
 Énoncé: <!-- optitab:1 -->
 On considère les suites suivantes, définies pour tout entier $n \ge 1$. Déterminer leur limite quand $n$ tend vers $+\infty$.
@@ -103,6 +104,12 @@ $$\lim_{n \to +\infty} s_n = 5$$
 La suite $(s_n)$ converge vers $5$.
 :::
 
+[IMAGE_1]
+
+::: retenir
+Les points $(n\,;s_n)$ se rapprochent de la droite d’équation $y = 5$ en restant au-dessus, car $\dfrac{2}{n} \gt 0$.
+:::
+
 ::: attention
 Une suite qui tend vers $+\infty$ (questions 3 et 4) ne converge pas : elle est **divergente**.
 :::
@@ -117,9 +124,10 @@ Solution:
 
 ===
 
-=== Découverte - Limites et Convergence - Opérations sur les Limites
+=== Découverte - Opérations sur les limites
 Id: 1163
 Difficulté: easy
+Image: v1_n81_ex1163_1_decouv_2moins.png
 
 Énoncé: <!-- optitab:1 -->
 Déterminer les limites suivantes en utilisant les opérations sur les limites.
@@ -177,6 +185,10 @@ La suite est constante, égale à $3$.
 $$\lim_{n \to +\infty} \left(3n \times \frac{1}{n}\right) = 3$$
 :::
 
+::: attention Erreur fréquente
+Conclure avec la règle du produit : « $+\infty$ fois $0$ » est une forme indéterminée ; il faut d’abord simplifier l’expression.
+:::
+
 ::: retenir
 Une forme indéterminée n’est pas un résultat : il faut transformer l’expression (ici, simplifier).
 :::
@@ -229,6 +241,12 @@ $$
 $$\lim_{n \to +\infty} \left(2 - \frac{5}{n^2}\right) = 2$$
 :::
 
+[IMAGE_1]
+
+::: retenir
+Ici les termes se rapprochent de $2$ par valeurs inférieures, car $\dfrac{5}{n^2} \gt 0$ : la suite converge vers $2$ sans jamais atteindre cette valeur.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $\lim\limits_{n \to +\infty} (n + 7) = +\infty$
@@ -238,10 +256,10 @@ Solution:
 
 ===
 
-=== DS - Limites et Convergence - Devoir Surveillé Complet
+=== DS - Limites, gendarmes et suite récurrente
 Id: 1171
 Difficulté: hard
-Image: v1_n81_ex1171_1_escalier_ds.png
+Image: v1_n81_ex1171_1_escalier_ds.png,v1_n81_ex1171_2_ds_gend.png
 
 Énoncé: <!-- optitab:1 -->
 ## Partie A : Limites usuelles et opérations
@@ -365,6 +383,8 @@ Ces deux suites tendent vers $\dfrac{2}{1} = 2$.
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{2n + \sin n}{n + 1} = 2$$
 :::
+
+[IMAGE_2]
 
 ## Question B2 : Limite de $\dfrac{n^2 - 1}{n^2 + \cos n}$
 
@@ -507,9 +527,10 @@ Solution:
 
 ===
 
-=== Entraînement - Limites et Convergence - Formes Indéterminées
+=== Entraînement - Formes indéterminées
 Id: 1167
 Difficulté: medium
+Image: v1_n81_ex1167_1_fi_racine.png
 
 Énoncé: <!-- optitab:1 -->
 Déterminer les limites suivantes en transformant les expressions pour lever les formes indéterminées.
@@ -681,6 +702,8 @@ $1 + \dfrac{1}{n}$ tend vers $1$, donc $\sqrt{1 + \dfrac{1}{n}}$ tend vers $1$ e
 $$\lim_{n \to +\infty} \left(\sqrt{n^2 + n} - n\right) = \frac{1}{2}$$
 :::
 
+[IMAGE_1]
+
 ::: attention
 Factoriser directement par $n$ donne $n\left(\sqrt{1 + \frac{1}{n}} - 1\right)$ : encore une forme indéterminée ($\infty \times 0$). La quantité conjuguée est indispensable ici.
 :::
@@ -729,9 +752,273 @@ Solution:
 
 ===
 
-=== Entraînement - Limites et Convergence - Raisonnement par Récurrence (Inégalités)
+=== Entraînement - Limites des suites géométriques
+Id: 1164
+Difficulté: medium
+Image: v1_n81_ex1164_1_geo_moins2.png
+
+Énoncé: <!-- optitab:1 -->
+Déterminer, si elle existe, la limite de chacune des suites géométriques suivantes.
+
+1. $(u_n)$ est définie par $u_0 = 2$ et, pour tout entier naturel $n$, $u_{n+1} = 3u_n$.
+2. $(v_n)$ est définie par $v_0 = 5$ et, pour tout entier naturel $n$, $v_{n+1} = \dfrac{1}{2}v_n$.
+3. $(w_n)$ est définie, pour tout entier naturel $n$, par $w_n = 4 \times \left(\dfrac{1}{3}\right)^n$.
+4. $(t_n)$ est définie, pour tout entier naturel $n$, par $t_n = (-2)^n$. La suite $(t_n)$ a-t-elle une limite ?
+
+::: rappel Limite de $q^n$
+- Si $q \gt 1$ : $\lim\limits_{n \to +\infty} q^n = +\infty$.
+- Si $-1 \lt q \lt 1$ : $\lim\limits_{n \to +\infty} q^n = 0$.
+- Si $q \le -1$ : la suite $(q^n)$ n’a pas de limite.
+:::
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Limite de $(u_n)$
+
+::: methode
+Écrire le terme général $u_n = u_0 \times q^n$, puis utiliser la limite de $q^n$.
+:::
+
+::: etape Terme général
+$u_{n+1} = 3u_n$ : $(u_n)$ est géométrique de raison $q = 3$ et de premier terme $u_0 = 2$, donc $u_n = 2 \times 3^n$.
+:::
+
+::: etape Limite de $q^n$
+$3 \gt 1$, donc $\lim\limits_{n \to +\infty} 3^n = +\infty$.
+:::
+
+::: etape Produit par $2 \gt 0$
+$\lim\limits_{n \to +\infty} \left(2 \times 3^n\right) = +\infty$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} u_n = +\infty$$
+:::
+
+## Question 2 : Limite de $(v_n)$
+
+::: methode
+Écrire le terme général, puis utiliser la limite de $q^n$.
+:::
+
+::: etape Terme général
+$(v_n)$ est géométrique de raison $q = \dfrac{1}{2}$ et de premier terme $v_0 = 5$, donc $v_n = 5 \times \left(\dfrac{1}{2}\right)^n$.
+:::
+
+::: etape Limite de $q^n$
+$-1 \lt \dfrac{1}{2} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{1}{2}\right)^n = 0$, puis $\lim\limits_{n \to +\infty} v_n = 5 \times 0 = 0$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} v_n = 0$$
+:::
+
+## Question 3 : Limite de $(w_n)$
+
+::: methode
+Utiliser directement la limite de $q^n$.
+:::
+
+::: etape Limite de $q^n$
+$w_n = 4 \times \left(\dfrac{1}{3}\right)^n$ avec $-1 \lt \dfrac{1}{3} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{1}{3}\right)^n = 0$ et $\lim\limits_{n \to +\infty} w_n = 4 \times 0 = 0$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} w_n = 0$$
+:::
+
+## Question 4 : La suite $(t_n)$ a-t-elle une limite ?
+
+::: methode
+Ici $q = -2 \le -1$ : la suite n’a pas de limite. On le vérifie sur les termes.
+:::
+
+::: etape Premiers termes
+$t_0 = 1$, $t_1 = -2$, $t_2 = 4$, $t_3 = -8$, $t_4 = 16$, $t_5 = -32$, $t_6 = 64$.
+:::
+
+[IMAGE_1]
+
+::: etape Interprétation
+Pour $n$ pair, $t_n = 2^n$ devient arbitrairement grand ; pour $n$ impair, $t_n = -2^n$ devient arbitrairement négatif. Les termes ne se rapprochent d’aucun réel et ne restent ni au-dessus ni au-dessous d’un nombre donné : la suite ne tend ni vers un réel, ni vers $+\infty$, ni vers $-\infty$.
+:::
+
+::: resultat
+La suite $(t_n)$ n’a pas de limite (elle est divergente).
+:::
+
+::: attention Erreur fréquente
+Appliquer la règle « $q^n$ tend vers $0$ » : elle exige $-1 \lt q \lt 1$, alors qu’ici $q = -2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_n = 2 \times 3^n$ et $3 \gt 1$ : $\lim\limits_{n \to +\infty} u_n = +\infty$.
+2. $v_n = 5 \times \left(\frac{1}{2}\right)^n$ et $-1 \lt \frac{1}{2} \lt 1$ : $\lim\limits_{n \to +\infty} v_n = 0$.
+3. $-1 \lt \frac{1}{3} \lt 1$ : $\lim\limits_{n \to +\infty} w_n = 0$.
+4. $q = -2 \le -1$ : la suite $(t_n)$ n’a pas de limite.
+
+===
+
+=== Entraînement - Récurrence : formules de sommes
+Id: 1168
+Difficulté: medium
+Image: v1_n81_ex1168_1_gauss_escalier.png
+
+Énoncé: <!-- optitab:1 -->
+Démontrer par récurrence les formules suivantes.
+
+1. Pour tout entier $n \ge 1$ : $1 + 2 + 3 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+2. Pour tout entier $n \ge 1$ : $1^2 + 2^2 + 3^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
+3. Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
+4. Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \dfrac{1}{2 \times 3} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Somme des entiers de $1$ à $n$
+
+::: methode
+Récurrence avec $P(n)$ : « $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ».
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : le membre de gauche vaut $1$ et $\dfrac{1 \times 2}{2} = 1$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $1 + 2 + \cdots + k = \dfrac{k(k + 1)}{2}$ pour un entier $k \ge 1$. On ajoute le terme suivant, $k + 1$ :
+
+$$
+\begin{aligned}
+1 + 2 + \cdots + k + (k + 1) &= \frac{k(k + 1)}{2} + (k + 1) \\
+&= \frac{k(k + 1) + 2(k + 1)}{2} \\
+&= \frac{(k + 1)(k + 2)}{2}
+\end{aligned}
+$$
+
+C’est la formule au rang $k + 1$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+:::
+
+::: attention Erreur fréquente
+Oublier d’ajouter le terme $k + 1$ dans l’hérédité : la somme au rang $k + 1$ contient un terme de plus que la somme au rang $k$.
+:::
+
+[IMAGE_1]
+
+::: retenir
+Interprétation (ici $n = 5$) : deux escaliers de $1 + 2 + \cdots + n$ carreaux forment un rectangle de $n$ sur $n + 1$ carreaux, donc $2(1 + 2 + \cdots + n) = n(n + 1)$.
+:::
+
+## Question 2 : Somme des carrés de $1$ à $n$
+
+::: methode
+Récurrence avec $P(n)$ : « $1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$ ».
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : $1^2 = 1$ et $\dfrac{1 \times 2 \times 3}{6} = 1$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons la formule vraie au rang $k \ge 1$. On ajoute $(k + 1)^2$ et on factorise par $k + 1$ :
+
+$$
+\begin{aligned}
+1^2 + \cdots + k^2 + (k + 1)^2 &= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 \\
+&= \frac{(k + 1)\left[k(2k + 1) + 6(k + 1)\right]}{6} \\
+&= \frac{(k + 1)(2k^2 + 7k + 6)}{6} \\
+&= \frac{(k + 1)(k + 2)(2k + 3)}{6}
+\end{aligned}
+$$
+
+En effet $(k + 2)(2k + 3) = 2k^2 + 7k + 6$. C’est la formule au rang $k + 1$, puisque $2(k + 1) + 1 = 2k + 3$.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $1^2 + 2^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
+:::
+
+## Question 3 : Somme des puissances de $2$
+
+::: methode
+Récurrence avec $P(n)$ : « $\sum_{k=0}^{n} 2^k = 2^{n+1} - 1$ ». On note $p$ l’entier de l’hérédité, pour ne pas le confondre avec l’indice $k$ de la somme.
+:::
+
+::: etape Initialisation
+Pour $n = 0$ : $\displaystyle \sum_{k=0}^{0} 2^k = 2^0 = 1$ et $2^{0+1} - 1 = 1$. $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $\displaystyle \sum_{k=0}^{p} 2^k = 2^{p+1} - 1$ pour un entier $p \ge 0$. Alors :
+
+$$
+\begin{aligned}
+\sum_{k=0}^{p+1} 2^k &= \sum_{k=0}^{p} 2^k + 2^{p+1} \\
+&= \left(2^{p+1} - 1\right) + 2^{p+1} \\
+&= 2 \times 2^{p+1} - 1 \\
+&= 2^{p+2} - 1
+\end{aligned}
+$$
+
+C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
+:::
+
+## Question 4 : Somme des $\dfrac{1}{k(k + 1)}$
+
+::: methode
+Récurrence avec $P(n)$ : « $\sum_{k=1}^{n} \frac{1}{k(k + 1)} = \frac{n}{n + 1}$ », en notant $p$ l’entier de l’hérédité.
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : $\dfrac{1}{1 \times 2} = \dfrac{1}{2}$ et $\dfrac{1}{1 + 1} = \dfrac{1}{2}$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $\displaystyle \sum_{k=1}^{p} \frac{1}{k(k + 1)} = \frac{p}{p + 1}$ pour un entier $p \ge 1$. Alors :
+
+$$
+\begin{aligned}
+\sum_{k=1}^{p+1} \frac{1}{k(k + 1)} &= \frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} \\
+&= \frac{p(p + 2) + 1}{(p + 1)(p + 2)} \\
+&= \frac{(p + 1)^2}{(p + 1)(p + 2)} \\
+&= \frac{p + 1}{p + 2}
+\end{aligned}
+$$
+
+C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
+:::
+
+::: retenir
+Dans l’hérédité d’une formule de somme, on écrit la somme au rang suivant comme « somme au rang $p$ + dernier terme », puis on utilise l’hypothèse de récurrence.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Initialisation $1 = \frac{1 \times 2}{2}$ ; hérédité : $\frac{k(k + 1)}{2} + (k + 1) = \frac{(k + 1)(k + 2)}{2}$.
+2. Initialisation $1 = \frac{1 \times 2 \times 3}{6}$ ; hérédité : $\frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 = \frac{(k + 1)(k + 2)(2k + 3)}{6}$.
+3. Initialisation $1 = 2^1 - 1$ ; hérédité : $\left(2^{p+1} - 1\right) + 2^{p+1} = 2^{p+2} - 1$.
+4. Initialisation $\frac{1}{2} = \frac{1}{2}$ ; hérédité : $\frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} = \frac{p + 1}{p + 2}$.
+
+===
+
+=== Entraînement - Récurrence : inégalités et divisibilité
 Id: 1169
 Difficulté: medium
+Image: v1_n81_ex1169_1_rec_2n_n2.png
 
 Énoncé: <!-- optitab:1 -->
 Démontrer par récurrence les propriétés suivantes.
@@ -861,6 +1148,8 @@ Par récurrence, pour tout entier $n \ge 4$ : $2^n \ge n^2$.
 L’inégalité est fausse pour $n = 3$ ($2^3 = 8 \lt 9$) : le rang d’initialisation $n_0 = 4$ fait partie de l’énoncé et doit être respecté.
 :::
 
+[IMAGE_1]
+
 Solution:
 <!-- optitab:1 -->
 1. Initialisation $2^0 = 1 \ge 1$ ; hérédité : $2^{k+1} \ge 2(k + 1) \ge k + 2$.
@@ -870,255 +1159,223 @@ Solution:
 
 ===
 
-=== Entraînement - Limites et Convergence - Raisonnement par Récurrence (Sommes)
-Id: 1168
+=== Entraînement - Théorème des gendarmes : encadrements plus fins
+Id: 1166
 Difficulté: medium
+Image: v1_n81_ex1166_1_gend_racine.png
 
 Énoncé: <!-- optitab:1 -->
-Démontrer par récurrence les formules suivantes.
+Utiliser le théorème des gendarmes pour déterminer les limites suivantes (encadrements plus délicats).
 
-1. Pour tout entier $n \ge 1$ : $1 + 2 + 3 + \cdots + n = \dfrac{n(n + 1)}{2}$.
-2. Pour tout entier $n \ge 1$ : $1^2 + 2^2 + 3^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
-3. Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
-4. Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \dfrac{1}{2 \times 3} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
+1. $\lim\limits_{n \to +\infty} \dfrac{n + (-1)^n \sqrt{n}}{n + 1}$
+2. $\lim\limits_{n \to +\infty} \dfrac{2n^2 + n\cos n}{2n^2 - n + 1}$
+3. $\lim\limits_{n \to +\infty} \dfrac{\sin n + \cos n}{n}$
+4. $\lim\limits_{n \to +\infty} \dfrac{n^4 + (-1)^n n^2}{n^4 + 3n}$
+5. $\lim\limits_{n \to +\infty} \dfrac{4n + 2\sin n - 1}{4n + 3}$
+6. $\lim\limits_{n \to +\infty} \dfrac{n^2 - n + \cos n}{n^2 + 2}$
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : Somme des entiers de $1$ à $n$
+## Question 1 : Limite de $\dfrac{n + (-1)^n \sqrt{n}}{n + 1}$
 
 ::: methode
-Récurrence avec $P(n)$ : « $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ».
+Encadrer $(-1)^n\sqrt{n}$ entre $-\sqrt{n}$ et $\sqrt{n}$, puis diviser par $n + 1 \gt 0$.
 :::
 
-::: etape Initialisation
-Pour $n = 1$ : le membre de gauche vaut $1$ et $\dfrac{1 \times 2}{2} = 1$. $P(1)$ est vraie.
+::: etape Encadrer la suite
+$-\sqrt{n} \le (-1)^n \sqrt{n} \le \sqrt{n}$, donc :
+
+$$\frac{n - \sqrt{n}}{n + 1} \le \frac{n + (-1)^n \sqrt{n}}{n + 1} \le \frac{n + \sqrt{n}}{n + 1}$$
 :::
 
-::: etape Hérédité
-Supposons $1 + 2 + \cdots + k = \dfrac{k(k + 1)}{2}$ pour un entier $k \ge 1$. On ajoute le terme suivant, $k + 1$ :
+::: etape Limites des suites qui encadrent
+Pour $n \ge 1$, on divise numérateur et dénominateur par $n$ (avec $\frac{\sqrt{n}}{n} = \frac{1}{\sqrt{n}}$) :
 
 $$
 \begin{aligned}
-1 + 2 + \cdots + k + (k + 1) &= \frac{k(k + 1)}{2} + (k + 1) \\
-&= \frac{k(k + 1) + 2(k + 1)}{2} \\
-&= \frac{(k + 1)(k + 2)}{2}
+\frac{n - \sqrt{n}}{n + 1} &= \frac{1 - \frac{1}{\sqrt{n}}}{1 + \frac{1}{n}} \\
+\frac{n + \sqrt{n}}{n + 1} &= \frac{1 + \frac{1}{\sqrt{n}}}{1 + \frac{1}{n}}
 \end{aligned}
 $$
 
-C’est la formule au rang $k + 1$ : $P(k + 1)$ est vraie.
+Ces deux suites tendent vers $1$.
 :::
 
 ::: resultat
-Pour tout entier $n \ge 1$ : $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
-:::
-
-## Question 2 : Somme des carrés de $1$ à $n$
-
-::: methode
-Récurrence avec $P(n)$ : « $1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$ ».
-:::
-
-::: etape Initialisation
-Pour $n = 1$ : $1^2 = 1$ et $\dfrac{1 \times 2 \times 3}{6} = 1$. $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons la formule vraie au rang $k \ge 1$. On ajoute $(k + 1)^2$ et on factorise par $k + 1$ :
-
-$$
-\begin{aligned}
-1^2 + \cdots + k^2 + (k + 1)^2 &= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 \\
-&= \frac{(k + 1)\left[k(2k + 1) + 6(k + 1)\right]}{6} \\
-&= \frac{(k + 1)(2k^2 + 7k + 6)}{6} \\
-&= \frac{(k + 1)(k + 2)(2k + 3)}{6}
-\end{aligned}
-$$
-
-En effet $(k + 2)(2k + 3) = 2k^2 + 7k + 6$. C’est la formule au rang $k + 1$, puisque $2(k + 1) + 1 = 2k + 3$.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$ : $1^2 + 2^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
-:::
-
-## Question 3 : Somme des puissances de $2$
-
-::: methode
-Récurrence avec $P(n)$ : « $\sum_{k=0}^{n} 2^k = 2^{n+1} - 1$ ». On note $p$ l’entier de l’hérédité, pour ne pas le confondre avec l’indice $k$ de la somme.
-:::
-
-::: etape Initialisation
-Pour $n = 0$ : $\displaystyle \sum_{k=0}^{0} 2^k = 2^0 = 1$ et $2^{0+1} - 1 = 1$. $P(0)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $\displaystyle \sum_{k=0}^{p} 2^k = 2^{p+1} - 1$ pour un entier $p \ge 0$. Alors :
-
-$$
-\begin{aligned}
-\sum_{k=0}^{p+1} 2^k &= \sum_{k=0}^{p} 2^k + 2^{p+1} \\
-&= \left(2^{p+1} - 1\right) + 2^{p+1} \\
-&= 2 \times 2^{p+1} - 1 \\
-&= 2^{p+2} - 1
-\end{aligned}
-$$
-
-C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
-:::
-
-::: resultat
-Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
-:::
-
-## Question 4 : Somme des $\dfrac{1}{k(k + 1)}$
-
-::: methode
-Récurrence avec $P(n)$ : « $\sum_{k=1}^{n} \frac{1}{k(k + 1)} = \frac{n}{n + 1}$ », en notant $p$ l’entier de l’hérédité.
-:::
-
-::: etape Initialisation
-Pour $n = 1$ : $\dfrac{1}{1 \times 2} = \dfrac{1}{2}$ et $\dfrac{1}{1 + 1} = \dfrac{1}{2}$. $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $\displaystyle \sum_{k=1}^{p} \frac{1}{k(k + 1)} = \frac{p}{p + 1}$ pour un entier $p \ge 1$. Alors :
-
-$$
-\begin{aligned}
-\sum_{k=1}^{p+1} \frac{1}{k(k + 1)} &= \frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} \\
-&= \frac{p(p + 2) + 1}{(p + 1)(p + 2)} \\
-&= \frac{(p + 1)^2}{(p + 1)(p + 2)} \\
-&= \frac{p + 1}{p + 2}
-\end{aligned}
-$$
-
-C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
-:::
-
-::: retenir
-Dans l’hérédité d’une formule de somme, on écrit la somme au rang suivant comme « somme au rang $p$ + dernier terme », puis on utilise l’hypothèse de récurrence.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Initialisation $1 = \frac{1 \times 2}{2}$ ; hérédité : $\frac{k(k + 1)}{2} + (k + 1) = \frac{(k + 1)(k + 2)}{2}$.
-2. Initialisation $1 = \frac{1 \times 2 \times 3}{6}$ ; hérédité : $\frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 = \frac{(k + 1)(k + 2)(2k + 3)}{6}$.
-3. Initialisation $1 = 2^1 - 1$ ; hérédité : $\left(2^{p+1} - 1\right) + 2^{p+1} = 2^{p+2} - 1$.
-4. Initialisation $\frac{1}{2} = \frac{1}{2}$ ; hérédité : $\frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} = \frac{p + 1}{p + 2}$.
-
-===
-
-=== Entraînement - Limites et Convergence - Suites Géométriques
-Id: 1164
-Difficulté: medium
-Image: v1_n81_ex1164_1_geo_moins2.png
-
-Énoncé: <!-- optitab:1 -->
-Déterminer, si elle existe, la limite de chacune des suites géométriques suivantes.
-
-1. $(u_n)$ est définie par $u_0 = 2$ et, pour tout entier naturel $n$, $u_{n+1} = 3u_n$.
-2. $(v_n)$ est définie par $v_0 = 5$ et, pour tout entier naturel $n$, $v_{n+1} = \dfrac{1}{2}v_n$.
-3. $(w_n)$ est définie, pour tout entier naturel $n$, par $w_n = 4 \times \left(\dfrac{1}{3}\right)^n$.
-4. $(t_n)$ est définie, pour tout entier naturel $n$, par $t_n = (-2)^n$. La suite $(t_n)$ a-t-elle une limite ?
-
-::: rappel Limite de $q^n$
-- Si $q \gt 1$ : $\lim\limits_{n \to +\infty} q^n = +\infty$.
-- Si $-1 \lt q \lt 1$ : $\lim\limits_{n \to +\infty} q^n = 0$.
-- Si $q \le -1$ : la suite $(q^n)$ n’a pas de limite.
-:::
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Limite de $(u_n)$
-
-::: methode
-Écrire le terme général $u_n = u_0 \times q^n$, puis utiliser la limite de $q^n$.
-:::
-
-::: etape Terme général
-$u_{n+1} = 3u_n$ : $(u_n)$ est géométrique de raison $q = 3$ et de premier terme $u_0 = 2$, donc $u_n = 2 \times 3^n$.
-:::
-
-::: etape Limite de $q^n$
-$3 \gt 1$, donc $\lim\limits_{n \to +\infty} 3^n = +\infty$.
-:::
-
-::: etape Produit par $2 \gt 0$
-$\lim\limits_{n \to +\infty} \left(2 \times 3^n\right) = +\infty$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} u_n = +\infty$$
-:::
-
-## Question 2 : Limite de $(v_n)$
-
-::: methode
-Écrire le terme général, puis utiliser la limite de $q^n$.
-:::
-
-::: etape Terme général
-$(v_n)$ est géométrique de raison $q = \dfrac{1}{2}$ et de premier terme $v_0 = 5$, donc $v_n = 5 \times \left(\dfrac{1}{2}\right)^n$.
-:::
-
-::: etape Limite de $q^n$
-$-1 \lt \dfrac{1}{2} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{1}{2}\right)^n = 0$, puis $\lim\limits_{n \to +\infty} v_n = 5 \times 0 = 0$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} v_n = 0$$
-:::
-
-## Question 3 : Limite de $(w_n)$
-
-::: methode
-Utiliser directement la limite de $q^n$.
-:::
-
-::: etape Limite de $q^n$
-$w_n = 4 \times \left(\dfrac{1}{3}\right)^n$ avec $-1 \lt \dfrac{1}{3} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{1}{3}\right)^n = 0$ et $\lim\limits_{n \to +\infty} w_n = 4 \times 0 = 0$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} w_n = 0$$
-:::
-
-## Question 4 : La suite $(t_n)$ a-t-elle une limite ?
-
-::: methode
-Ici $q = -2 \le -1$ : la suite n’a pas de limite. On le vérifie sur les termes.
-:::
-
-::: etape Premiers termes
-$t_0 = 1$, $t_1 = -2$, $t_2 = 4$, $t_3 = -8$, $t_4 = 16$, $t_5 = -32$, $t_6 = 64$.
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{n + (-1)^n \sqrt{n}}{n + 1} = 1$$
 :::
 
 [IMAGE_1]
 
-::: etape Interprétation
-Pour $n$ pair, $t_n = 2^n$ devient arbitrairement grand ; pour $n$ impair, $t_n = -2^n$ devient arbitrairement négatif. Les termes ne se rapprochent d’aucun réel et ne restent ni au-dessus ni au-dessous d’un nombre donné : la suite ne tend ni vers un réel, ni vers $+\infty$, ni vers $-\infty$.
+::: retenir
+Les termes alternent entre la suite minorante (rangs impairs) et la suite majorante (rangs pairs) ; l’écart entre les deux gendarmes vaut $\dfrac{2\sqrt{n}}{n + 1}$ et tend vers $0$, mais lentement.
+:::
+
+## Question 2 : Limite de $\dfrac{2n^2 + n\cos n}{2n^2 - n + 1}$
+
+::: methode
+Encadrer $n\cos n$ entre $-n$ et $n$ ; le dénominateur est strictement positif.
+:::
+
+::: etape Signe du dénominateur
+$2n^2 - n + 1 = n(2n - 1) + 1 \gt 0$ pour tout entier naturel $n$.
+:::
+
+::: etape Encadrer la suite
+Pour $n \ge 0$, $-n \le n\cos n \le n$, donc :
+
+$$\frac{2n^2 - n}{2n^2 - n + 1} \le \frac{2n^2 + n\cos n}{2n^2 - n + 1} \le \frac{2n^2 + n}{2n^2 - n + 1}$$
+:::
+
+::: etape Limites des suites qui encadrent
+Pour $n \ge 1$, on factorise par $n^2$ :
+
+$$
+\begin{aligned}
+\frac{2n^2 - n}{2n^2 - n + 1} &= \frac{2 - \frac{1}{n}}{2 - \frac{1}{n} + \frac{1}{n^2}} \\
+\frac{2n^2 + n}{2n^2 - n + 1} &= \frac{2 + \frac{1}{n}}{2 - \frac{1}{n} + \frac{1}{n^2}}
+\end{aligned}
+$$
+
+Ces deux suites tendent vers $\dfrac{2}{2} = 1$.
 :::
 
 ::: resultat
-La suite $(t_n)$ n’a pas de limite (elle est divergente).
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{2n^2 + n\cos n}{2n^2 - n + 1} = 1$$
+:::
+
+## Question 3 : Limite de $\dfrac{\sin n + \cos n}{n}$
+
+::: methode
+Additionner les encadrements de $\sin n$ et de $\cos n$.
+:::
+
+::: etape Encadrer le numérateur
+$-1 \le \sin n \le 1$ et $-1 \le \cos n \le 1$, donc $-2 \le \sin n + \cos n \le 2$.
+:::
+
+::: etape Encadrer la suite
+Pour $n \ge 1$ :
+
+$$-\frac{2}{n} \le \frac{\sin n + \cos n}{n} \le \frac{2}{n}$$
+
+Les deux suites qui encadrent tendent vers $0$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{\sin n + \cos n}{n} = 0$$
+:::
+
+## Question 4 : Limite de $\dfrac{n^4 + (-1)^n n^2}{n^4 + 3n}$
+
+::: methode
+Encadrer $(-1)^n n^2$ entre $-n^2$ et $n^2$, puis diviser par $n^4 + 3n \gt 0$.
+:::
+
+::: etape Encadrer la suite
+Pour $n \ge 1$ :
+
+$$\frac{n^4 - n^2}{n^4 + 3n} \le \frac{n^4 + (-1)^n n^2}{n^4 + 3n} \le \frac{n^4 + n^2}{n^4 + 3n}$$
+:::
+
+::: etape Limites des suites qui encadrent
+On factorise par $n^4$ :
+
+$$
+\begin{aligned}
+\frac{n^4 - n^2}{n^4 + 3n} &= \frac{1 - \frac{1}{n^2}}{1 + \frac{3}{n^3}} \\
+\frac{n^4 + n^2}{n^4 + 3n} &= \frac{1 + \frac{1}{n^2}}{1 + \frac{3}{n^3}}
+\end{aligned}
+$$
+
+Ces deux suites tendent vers $1$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{n^4 + (-1)^n n^2}{n^4 + 3n} = 1$$
+:::
+
+## Question 5 : Limite de $\dfrac{4n + 2\sin n - 1}{4n + 3}$
+
+::: methode
+Encadrer $2\sin n$, puis diviser par $4n + 3 \gt 0$.
+:::
+
+::: etape Encadrer la suite
+$-2 \le 2\sin n \le 2$, donc $4n - 3 \le 4n + 2\sin n - 1 \le 4n + 1$, puis :
+
+$$\frac{4n - 3}{4n + 3} \le \frac{4n + 2\sin n - 1}{4n + 3} \le \frac{4n + 1}{4n + 3}$$
+:::
+
+::: etape Limites des suites qui encadrent
+Pour $n \ge 1$, on factorise par $n$ :
+
+$$
+\begin{aligned}
+\frac{4n - 3}{4n + 3} &= \frac{4 - \frac{3}{n}}{4 + \frac{3}{n}} \\
+\frac{4n + 1}{4n + 3} &= \frac{4 + \frac{1}{n}}{4 + \frac{3}{n}}
+\end{aligned}
+$$
+
+Ces deux suites tendent vers $\dfrac{4}{4} = 1$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{4n + 2\sin n - 1}{4n + 3} = 1$$
+:::
+
+## Question 6 : Limite de $\dfrac{n^2 - n + \cos n}{n^2 + 2}$
+
+::: methode
+Encadrer $\cos n$, puis diviser par $n^2 + 2 \gt 0$.
+:::
+
+::: etape Encadrer la suite
+$n^2 - n - 1 \le n^2 - n + \cos n \le n^2 - n + 1$, donc :
+
+$$\frac{n^2 - n - 1}{n^2 + 2} \le \frac{n^2 - n + \cos n}{n^2 + 2} \le \frac{n^2 - n + 1}{n^2 + 2}$$
+:::
+
+::: etape Limites des suites qui encadrent
+Pour $n \ge 1$, on factorise par $n^2$ :
+
+$$
+\begin{aligned}
+\frac{n^2 - n - 1}{n^2 + 2} &= \frac{1 - \frac{1}{n} - \frac{1}{n^2}}{1 + \frac{2}{n^2}} \\
+\frac{n^2 - n + 1}{n^2 + 2} &= \frac{1 - \frac{1}{n} + \frac{1}{n^2}}{1 + \frac{2}{n^2}}
+\end{aligned}
+$$
+
+Ces deux suites tendent vers $1$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{n^2 - n + \cos n}{n^2 + 2} = 1$$
+:::
+
+::: attention
+Avant de diviser une inégalité, vérifier que le dénominateur est **strictement positif** : sinon le sens des inégalités change.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $u_n = 2 \times 3^n$ et $3 \gt 1$ : $\lim\limits_{n \to +\infty} u_n = +\infty$.
-2. $v_n = 5 \times \left(\frac{1}{2}\right)^n$ et $-1 \lt \frac{1}{2} \lt 1$ : $\lim\limits_{n \to +\infty} v_n = 0$.
-3. $-1 \lt \frac{1}{3} \lt 1$ : $\lim\limits_{n \to +\infty} w_n = 0$.
-4. $q = -2 \le -1$ : la suite $(t_n)$ n’a pas de limite.
+1. $\lim\limits_{n \to +\infty} \dfrac{n + (-1)^n \sqrt{n}}{n + 1} = 1$
+2. $\lim\limits_{n \to +\infty} \dfrac{2n^2 + n\cos n}{2n^2 - n + 1} = 1$
+3. $\lim\limits_{n \to +\infty} \dfrac{\sin n + \cos n}{n} = 0$
+4. $\lim\limits_{n \to +\infty} \dfrac{n^4 + (-1)^n n^2}{n^4 + 3n} = 1$
+5. $\lim\limits_{n \to +\infty} \dfrac{4n + 2\sin n - 1}{4n + 3} = 1$
+6. $\lim\limits_{n \to +\infty} \dfrac{n^2 - n + \cos n}{n^2 + 2} = 1$
 
 ===
 
-=== Entraînement - Limites et Convergence - Théorème des Gendarmes (Partie 1)
+=== Entraînement - Théorème des gendarmes : premiers encadrements
 Id: 1165
 Difficulté: medium
 Image: v1_n81_ex1165_1_gend_sin_n.png
@@ -1158,6 +1415,10 @@ $\lim\limits_{n \to +\infty} \left(-\dfrac{1}{n}\right) = 0$ et $\lim\limits_{n 
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{\sin n}{n} = 0$$
+:::
+
+::: attention Erreur fréquente
+Chercher la limite de $\sin n$ : elle n’existe pas ; c’est pourquoi on encadre $\sin n$ entre $-1$ et $1$.
 :::
 
 ## Question 2 : Limite de $\dfrac{n^2 + \cos n}{n^2 + 1}$
@@ -1328,216 +1589,7 @@ Solution:
 
 ===
 
-=== Entraînement - Limites et Convergence - Théorème des Gendarmes (Partie 2)
-Id: 1166
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Utiliser le théorème des gendarmes pour déterminer les limites suivantes (encadrements plus délicats).
-
-1. $\lim\limits_{n \to +\infty} \dfrac{n + (-1)^n \sqrt{n}}{n + 1}$
-2. $\lim\limits_{n \to +\infty} \dfrac{2n^2 + n\cos n}{2n^2 - n + 1}$
-3. $\lim\limits_{n \to +\infty} \dfrac{\sin n + \cos n}{n}$
-4. $\lim\limits_{n \to +\infty} \dfrac{n^4 + (-1)^n n^2}{n^4 + 3n}$
-5. $\lim\limits_{n \to +\infty} \dfrac{4n + 2\sin n - 1}{4n + 3}$
-6. $\lim\limits_{n \to +\infty} \dfrac{n^2 - n + \cos n}{n^2 + 2}$
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Limite de $\dfrac{n + (-1)^n \sqrt{n}}{n + 1}$
-
-::: methode
-Encadrer $(-1)^n\sqrt{n}$ entre $-\sqrt{n}$ et $\sqrt{n}$, puis diviser par $n + 1 \gt 0$.
-:::
-
-::: etape Encadrer la suite
-$-\sqrt{n} \le (-1)^n \sqrt{n} \le \sqrt{n}$, donc :
-
-$$\frac{n - \sqrt{n}}{n + 1} \le \frac{n + (-1)^n \sqrt{n}}{n + 1} \le \frac{n + \sqrt{n}}{n + 1}$$
-:::
-
-::: etape Limites des suites qui encadrent
-Pour $n \ge 1$, on divise numérateur et dénominateur par $n$ (avec $\frac{\sqrt{n}}{n} = \frac{1}{\sqrt{n}}$) :
-
-$$
-\begin{aligned}
-\frac{n - \sqrt{n}}{n + 1} &= \frac{1 - \frac{1}{\sqrt{n}}}{1 + \frac{1}{n}} \\
-\frac{n + \sqrt{n}}{n + 1} &= \frac{1 + \frac{1}{\sqrt{n}}}{1 + \frac{1}{n}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{n + (-1)^n \sqrt{n}}{n + 1} = 1$$
-:::
-
-## Question 2 : Limite de $\dfrac{2n^2 + n\cos n}{2n^2 - n + 1}$
-
-::: methode
-Encadrer $n\cos n$ entre $-n$ et $n$ ; le dénominateur est strictement positif.
-:::
-
-::: etape Signe du dénominateur
-$2n^2 - n + 1 = n(2n - 1) + 1 \gt 0$ pour tout entier naturel $n$.
-:::
-
-::: etape Encadrer la suite
-Pour $n \ge 0$, $-n \le n\cos n \le n$, donc :
-
-$$\frac{2n^2 - n}{2n^2 - n + 1} \le \frac{2n^2 + n\cos n}{2n^2 - n + 1} \le \frac{2n^2 + n}{2n^2 - n + 1}$$
-:::
-
-::: etape Limites des suites qui encadrent
-Pour $n \ge 1$, on factorise par $n^2$ :
-
-$$
-\begin{aligned}
-\frac{2n^2 - n}{2n^2 - n + 1} &= \frac{2 - \frac{1}{n}}{2 - \frac{1}{n} + \frac{1}{n^2}} \\
-\frac{2n^2 + n}{2n^2 - n + 1} &= \frac{2 + \frac{1}{n}}{2 - \frac{1}{n} + \frac{1}{n^2}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $\dfrac{2}{2} = 1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{2n^2 + n\cos n}{2n^2 - n + 1} = 1$$
-:::
-
-## Question 3 : Limite de $\dfrac{\sin n + \cos n}{n}$
-
-::: methode
-Additionner les encadrements de $\sin n$ et de $\cos n$.
-:::
-
-::: etape Encadrer le numérateur
-$-1 \le \sin n \le 1$ et $-1 \le \cos n \le 1$, donc $-2 \le \sin n + \cos n \le 2$.
-:::
-
-::: etape Encadrer la suite
-Pour $n \ge 1$ :
-
-$$-\frac{2}{n} \le \frac{\sin n + \cos n}{n} \le \frac{2}{n}$$
-
-Les deux suites qui encadrent tendent vers $0$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{\sin n + \cos n}{n} = 0$$
-:::
-
-## Question 4 : Limite de $\dfrac{n^4 + (-1)^n n^2}{n^4 + 3n}$
-
-::: methode
-Encadrer $(-1)^n n^2$ entre $-n^2$ et $n^2$, puis diviser par $n^4 + 3n \gt 0$.
-:::
-
-::: etape Encadrer la suite
-Pour $n \ge 1$ :
-
-$$\frac{n^4 - n^2}{n^4 + 3n} \le \frac{n^4 + (-1)^n n^2}{n^4 + 3n} \le \frac{n^4 + n^2}{n^4 + 3n}$$
-:::
-
-::: etape Limites des suites qui encadrent
-On factorise par $n^4$ :
-
-$$
-\begin{aligned}
-\frac{n^4 - n^2}{n^4 + 3n} &= \frac{1 - \frac{1}{n^2}}{1 + \frac{3}{n^3}} \\
-\frac{n^4 + n^2}{n^4 + 3n} &= \frac{1 + \frac{1}{n^2}}{1 + \frac{3}{n^3}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{n^4 + (-1)^n n^2}{n^4 + 3n} = 1$$
-:::
-
-## Question 5 : Limite de $\dfrac{4n + 2\sin n - 1}{4n + 3}$
-
-::: methode
-Encadrer $2\sin n$, puis diviser par $4n + 3 \gt 0$.
-:::
-
-::: etape Encadrer la suite
-$-2 \le 2\sin n \le 2$, donc $4n - 3 \le 4n + 2\sin n - 1 \le 4n + 1$, puis :
-
-$$\frac{4n - 3}{4n + 3} \le \frac{4n + 2\sin n - 1}{4n + 3} \le \frac{4n + 1}{4n + 3}$$
-:::
-
-::: etape Limites des suites qui encadrent
-Pour $n \ge 1$, on factorise par $n$ :
-
-$$
-\begin{aligned}
-\frac{4n - 3}{4n + 3} &= \frac{4 - \frac{3}{n}}{4 + \frac{3}{n}} \\
-\frac{4n + 1}{4n + 3} &= \frac{4 + \frac{1}{n}}{4 + \frac{3}{n}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $\dfrac{4}{4} = 1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{4n + 2\sin n - 1}{4n + 3} = 1$$
-:::
-
-## Question 6 : Limite de $\dfrac{n^2 - n + \cos n}{n^2 + 2}$
-
-::: methode
-Encadrer $\cos n$, puis diviser par $n^2 + 2 \gt 0$.
-:::
-
-::: etape Encadrer la suite
-$n^2 - n - 1 \le n^2 - n + \cos n \le n^2 - n + 1$, donc :
-
-$$\frac{n^2 - n - 1}{n^2 + 2} \le \frac{n^2 - n + \cos n}{n^2 + 2} \le \frac{n^2 - n + 1}{n^2 + 2}$$
-:::
-
-::: etape Limites des suites qui encadrent
-Pour $n \ge 1$, on factorise par $n^2$ :
-
-$$
-\begin{aligned}
-\frac{n^2 - n - 1}{n^2 + 2} &= \frac{1 - \frac{1}{n} - \frac{1}{n^2}}{1 + \frac{2}{n^2}} \\
-\frac{n^2 - n + 1}{n^2 + 2} &= \frac{1 - \frac{1}{n} + \frac{1}{n^2}}{1 + \frac{2}{n^2}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{n^2 - n + \cos n}{n^2 + 2} = 1$$
-:::
-
-::: attention
-Avant de diviser une inégalité, vérifier que le dénominateur est **strictement positif** : sinon le sens des inégalités change.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\lim\limits_{n \to +\infty} \dfrac{n + (-1)^n \sqrt{n}}{n + 1} = 1$
-2. $\lim\limits_{n \to +\infty} \dfrac{2n^2 + n\cos n}{2n^2 - n + 1} = 1$
-3. $\lim\limits_{n \to +\infty} \dfrac{\sin n + \cos n}{n} = 0$
-4. $\lim\limits_{n \to +\infty} \dfrac{n^4 + (-1)^n n^2}{n^4 + 3n} = 1$
-5. $\lim\limits_{n \to +\infty} \dfrac{4n + 2\sin n - 1}{4n + 3} = 1$
-6. $\lim\limits_{n \to +\infty} \dfrac{n^2 - n + \cos n}{n^2 + 2} = 1$
-
-===
-
-=== Problème - Limites et Convergence - Suite Récurrente et Convergence
+=== Problème - Suite récurrente et convergence monotone
 Id: 1170
 Difficulté: hard
 Image: v1_n81_ex1170_1_escalier_pb.png
@@ -1548,7 +1600,19 @@ On considère la suite $(u_n)$ définie par $u_0 = 1$ et, pour tout entier natur
 1. Montrer par récurrence que, pour tout entier naturel $n$, $u_n$ est bien défini et $0 \le u_n \le 2$.
 2. Montrer que la suite $(u_n)$ est croissante.
 3. En déduire que la suite $(u_n)$ converge, puis déterminer sa limite $\ell$.
-4. Vérifier que $\ell$ vérifie bien $\ell = \sqrt{\ell + 2}$.
+4. On cherche le plus petit entier $n$ tel que $2 - u_n \lt 10^{-3}$. Compléter la fonction Python ci-dessous (les deux `...`), puis donner la valeur renvoyée par `seuil(0.001)`.
+
+```python
+from math import sqrt
+
+def seuil(e):
+    n = 0
+    u = 1
+    while ...:
+        n = n + 1
+        u = ...
+    return n
+```
 
 Étapes:
 
@@ -1637,30 +1701,58 @@ Les solutions sont $-1$ et $2$. Comme $1 \le \ell \le 2$, on garde $\ell = 2$.
 La suite $(u_n)$ converge et $\lim\limits_{n \to +\infty} u_n = 2$.
 :::
 
+::: attention Erreur fréquente
+Garder les deux solutions de l’équation : la limite doit vérifier $1 \le \ell \le 2$, ce qui élimine $-1$.
+:::
+
 [IMAGE_1]
 
 ::: retenir
 L’escalier (en vert) monte vers le point d’intersection de la courbe $y = \sqrt{x + 2}$ et de la droite $y = x$ : son abscisse est la limite $\ell = 2$. Valeurs approchées : $u_1 = \sqrt{3} \approx 1{,}732$, $u_2 \approx 1{,}932$, $u_3 \approx 1{,}983$.
 :::
 
-## Question 4 : Vérification
+## Question 4 : Algorithme de seuil
 
 ::: methode
-Remplacer $\ell$ par $2$ dans l’équation.
+Tant que l’écart $2 - u$ est supérieur ou égal à $e$, on passe au terme suivant ; la boucle s’arrête au premier rang où $2 - u_n \lt e$.
 :::
 
-::: etape Calcul
-$$
-\begin{aligned}
-\sqrt{\ell + 2} &= \sqrt{2 + 2} \\
-&= \sqrt{4} \\
-&= 2
-\end{aligned}
-$$
+::: etape Compléter le programme
+La condition de la boucle est la négation de la condition d’arrêt, et le terme suivant se calcule avec la relation de récurrence :
+
+```python
+from math import sqrt
+
+def seuil(e):
+    n = 0
+    u = 1
+    while 2 - u >= e:
+        n = n + 1
+        u = sqrt(u + 2)
+    return n
+```
+
+La boucle se termine : $(u_n)$ converge vers $2$ (question 3), donc l’écart $2 - u_n$ finit par être inférieur à $e$.
+:::
+
+::: etape Valeurs successives
+| $n$ | $u_n$ (valeur approchée) | $2 - u_n$ |
+|---|---|---|
+| $0$ | $1$ | $1$ |
+| $1$ | $1{,}732\,05$ | $0{,}267\,9$ |
+| $2$ | $1{,}931\,85$ | $0{,}068\,1$ |
+| $3$ | $1{,}982\,89$ | $0{,}017\,1$ |
+| $4$ | $1{,}995\,72$ | $0{,}004\,3$ |
+| $5$ | $1{,}998\,93$ | $0{,}001\,07$ |
+| $6$ | $1{,}999\,73$ | $0{,}000\,27$ |
 :::
 
 ::: resultat
-$\sqrt{\ell + 2} = 2 = \ell$ : la limite $\ell = 2$ vérifie bien $\ell = \sqrt{\ell + 2}$.
+`seuil(0.001)` renvoie $6$ : $u_6$ est le premier terme tel que $2 - u_n \lt 10^{-3}$ (pour $n = 5$, l’écart vaut encore environ $0{,}001\,07$).
+:::
+
+::: retenir
+L’écart à la limite est divisé environ par $4$ d’un rang au suivant : la convergence est rapide.
 :::
 
 Solution:
@@ -1668,6 +1760,6 @@ Solution:
 1. Par récurrence : si $0 \le u_k \le 2$, alors $\sqrt{2} \le u_{k+1} \le 2$ ; donc $0 \le u_n \le 2$ pour tout $n$.
 2. $u_{n+1} \ge u_n \iff u_n^2 - u_n - 2 \le 0$, vrai car $u_n \in [-1\,;2]$ : $(u_n)$ est croissante.
 3. Croissante et majorée par $2$, donc convergente ; $\ell = \sqrt{\ell + 2}$ avec $1 \le \ell \le 2$ donne $\ell = 2$.
-4. $\sqrt{2 + 2} = 2$.
+4. Condition `2 - u >= e`, affectation `u = sqrt(u + 2)` ; `seuil(0.001)` renvoie $6$.
 
 ===

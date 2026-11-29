@@ -18,6 +18,7 @@ export const ORGANISATION = {
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/logo-optitab-carre.png`, width: 512, height: 512 },
   email: 'contact@optitab.net',
+  knowsAbout: ['Mathématiques', 'Physique-chimie'],
   sameAs: ['https://instagram.com/opti.tab', 'https://tiktok.com/@optitab', 'https://facebook.com/optitab']
 }
 const EDITEUR = { '@id': `${SITE}/#organization` }
@@ -33,6 +34,8 @@ export const FAQ = [
     'Oui. Chaque cours, fiche, série d’exercices, formulaire et table a un bouton «\u00a0Imprimer\u00a0». Les <a href="/ressources-gratuites/fiches-a-imprimer/">fiches à imprimer</a> sont en PDF, avec leur corrigé.'],
   ['Y a-t-il aussi la maternelle et la physique-chimie ?',
     'Oui : des <a href="/ressources-gratuites/maternelle/">activités de maths en maternelle</a>, de la petite à la grande section, et des <a href="/ressources-gratuites/physique-chimie/">fiches de physique-chimie</a> avec les formules expliquées, du collège à la prépa.'],
+  ['Y a-t-il des sujets de bac de maths corrigés ?',
+    'Oui : un <a href="/ressources-gratuites/bac/sujet-bac-maths-corrige/">sujet complet de bac de maths</a> (spécialité, Terminale), au format de l’épreuve, avec son barème sur 20 et un corrigé détaillé question par question.'],
   ['Que propose l’abonnement en plus ?',
     'Tous les exercices corrigés de chaque chapitre (plus de 3 700), le suivi des progrès, les exercices à revoir et un espace parent. <a href="/tarifs">Voir les formules</a>.'],
   ['Proposez-vous des cours particuliers de maths ?',
@@ -173,7 +176,7 @@ export function llmsTxt(catalogue) {
   }).join('\n')
   return `# OptiTAB : cours de maths gratuits, du CP à la Terminale
 
-> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme d’entraînement sur abonnement (plus de 3 700 exercices corrigés, suivi des progrès) et des cours particuliers en ligne en maths, physique-chimie et informatique, du collège à la prépa.
+> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, en maths (du CP à la Terminale et en prépa MPSI) et en physique-chimie (de la 5e à la Terminale) : plus de 4 700 exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en maths, physique-chimie et informatique, du collège à la prépa.
 
 - Accueil des ressources gratuites : ${absolu(RACINE)}
 - Cours particuliers de maths en ligne : ${SITE}/cours-particuliers

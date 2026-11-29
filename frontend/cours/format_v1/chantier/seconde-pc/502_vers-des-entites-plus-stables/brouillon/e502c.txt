@@ -1,0 +1,597 @@
+=== Problème - Prévoir la charge d’un ion avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour prévoir la charge de l’ion formé par un atome, on cherche le gaz noble dont le numéro atomique est le plus proche de celui de l’atome. Le schéma place les gaz nobles sur l’axe des numéros atomiques. On écrit le programme suivant.
+
+[IMAGE_1]
+
+```python
+gaz_nobles = [2, 10, 18]
+Z = 12
+proche = gaz_nobles[0]
+for g in gaz_nobles:
+    if abs(Z - g) < abs(Z - proche):
+        proche = g
+charge = Z - proche
+print(proche, charge)
+```
+
+1. Que contient la liste `gaz_nobles` ? Que représente la variable `proche` à la fin de la boucle ?
+2. Exécuter le programme à la main pour $Z = 12$. Quel ion prévoit-il ?
+3. Qu’affiche le programme pour $Z = 9$ ? Interpréter.
+4. Qu’affiche-t-il pour l’hydrogène ($Z = 1$) ? Comparer à l’ion usuel de l’hydrogène.
+5. Qu’affiche-t-il pour le silicium ($Z = 14$) ? Pourquoi ce résultat n’a-t-il pas de sens chimique ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les variables
+
+::: methode
+On relie chaque variable à la méthode du cours : trouver le gaz noble le plus proche.
+:::
+
+::: etape La liste
+`gaz_nobles` contient les numéros atomiques de l’hélium, du néon et de l’argon : $2$, $10$ et $18$.
+:::
+
+::: etape La variable `proche`
+Elle part de $2$ et n’est remplacée que par un gaz noble plus proche de `Z` : à la fin, c’est le numéro atomique du gaz noble le plus proche.
+:::
+
+::: resultat
+`gaz_nobles` : numéros atomiques des gaz nobles ; `proche` : celui du gaz noble le plus proche de l’atome.
+:::
+
+::: attention Erreur fréquente
+Croire que `abs` calcule une moyenne : `abs` donne la valeur absolue, c’est-à-dire l’écart sans signe.
+:::
+
+## Question 2 : Exécution pour $Z = 12$
+
+::: methode
+On suit la boucle valeur par valeur et on note `proche` à chaque tour.
+:::
+
+::: etape Tours de boucle
+$g = 2$ : écarts égaux ($10$ et $10$), `proche` reste $2$. $g = 10$ : $2 < 10$, `proche` devient $10$. $g = 18$ : $6 > 2$, rien ne change.
+:::
+
+::: etape Affichage
+`charge` vaut $12 - 10 = 2$ : le programme affiche `10 2`.
+:::
+
+::: resultat
+Il affiche `10 2` : l’atome perd $2$ électrons, l’ion prévu est $\text{Mg}^{2+}$.
+:::
+
+::: attention Erreur fréquente
+Interpréter `charge = 2` comme deux électrons gagnés : une charge positive signifie que l’atome a perdu des électrons.
+:::
+
+## Question 3 : Le fluor
+
+::: methode
+Même démarche avec $Z = 9$.
+:::
+
+::: etape Exécution
+$g = 2$ : écart $7$ ; $g = 10$ : écart $1$, `proche` devient $10$ ; $g = 18$ : écart $9$, rien ne change. `charge` $= 9 - 10 = -1$.
+:::
+
+[IMAGE_2]
+
+::: etape Interprétation
+Le programme affiche `10 -1` : l’atome de fluor gagne $1$ électron et devient l’ion $\text{F}^{-}$, de configuration $1s^2\,2s^2\,2p^6$.
+:::
+
+::: resultat
+Affichage `10 -1` : ion $\text{F}^{-}$.
+:::
+
+::: attention Erreur fréquente
+Oublier le signe moins : `-1` signifie un électron gagné, donc un anion.
+:::
+
+## Question 4 : L’hydrogène
+
+::: methode
+On exécute le programme, puis on confronte le résultat à ce que l’on sait de l’hydrogène.
+:::
+
+::: etape Exécution
+$Z = 1$ : le gaz noble le plus proche est l’hélium ; `charge` $= 1 - 2 = -1$. Affichage : `2 -1`.
+:::
+
+::: etape Comparaison
+Le programme prévoit $\text{H}^{-}$, alors que l’ion usuel de l’hydrogène est $\text{H}^{+}$, obtenu en perdant son unique électron.
+:::
+
+::: resultat
+Le programme affiche `2 -1` ; il ne prévoit pas l’ion usuel $\text{H}^{+}$ : l’hydrogène est un cas particulier.
+:::
+
+::: attention Erreur fréquente
+Faire une confiance aveugle au programme : il applique une règle simplifiée qui ne s’applique pas à tous les atomes.
+:::
+
+## Question 5 : Le silicium
+
+::: methode
+On exécute, puis on se demande si un atome peut vraiment perdre autant d’électrons.
+:::
+
+::: etape Exécution
+$Z = 14$ : écarts de $4$ avec le néon et l’argon ; la condition `<` étant stricte, `proche` reste $10$. Affichage : `10 4`.
+:::
+
+::: etape Analyse
+Le programme prévoit $\text{Si}^{4+}$, mais perdre (ou gagner) $4$ électrons demanderait trop d’énergie : le silicium, comme le carbone, forme des liaisons covalentes plutôt que des ions.
+:::
+
+::: resultat
+Affichage `10 4` : résultat sans sens chimique, les éléments de la colonne $14$ ne forment pas d’ions monoatomiques usuels.
+:::
+
+::: attention Erreur fréquente
+Conclure que le silicium forme l’ion $\text{Si}^{4+}$ dans le sable : il y est engagé dans des liaisons, pas sous forme d’ions isolés.
+:::
+
+::: retenir
+- Le programme cherche le gaz noble le plus proche et en déduit la charge.
+- Charge positive : électrons perdus ; charge négative : électrons gagnés.
+- La règle ne vaut que pour les colonnes $1$, $2$, $13$, $16$ et $17$ ; l’hydrogène donne $\text{H}^{+}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Numéros atomiques des gaz nobles ; gaz noble le plus proche.
+2. `10 2` : $\text{Mg}^{2+}$.
+3. `10 -1` : $\text{F}^{-}$.
+4. `2 -1`, alors que l’ion usuel est $\text{H}^{+}$.
+5. `10 4` : le silicium ne forme pas d’ion.
+
+===
+
+=== Problème - Les ions d’une eau minérale
+Id: nouveau-10
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+L’étiquette d’une eau minérale indique les ions qu’elle contient, avec leur concentration en masse en mg/L.
+
+[IMAGE_1]
+
+1. Classer les ions de l’étiquette en cations et en anions.
+2. Lesquels de ces ions sont polyatomiques ?
+3. Écrire la formule du sulfate de calcium et celle du nitrate de magnésium.
+4. Écrire la formule du sulfate de sodium et celle de l’hydrogénocarbonate de calcium.
+5. Quel ion est le plus abondant en masse ? Quelle masse de cet ion boit-on avec un verre de $0{,}25$ L ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Cations et anions
+
+::: methode
+Exposant positif : cation ; exposant négatif : anion.
+:::
+
+::: etape Cations
+$\text{Ca}^{2+}$, $\text{Mg}^{2+}$, $\text{Na}^{+}$ et $\text{K}^{+}$.
+:::
+
+::: etape Anions
+$\text{HCO}_3^{-}$, $\text{SO}_4^{2-}$, $\text{Cl}^{-}$ et $\text{NO}_3^{-}$.
+:::
+
+::: resultat
+Quatre cations ($\text{Ca}^{2+}$, $\text{Mg}^{2+}$, $\text{Na}^{+}$, $\text{K}^{+}$) et quatre anions ($\text{HCO}_3^{-}$, $\text{SO}_4^{2-}$, $\text{Cl}^{-}$, $\text{NO}_3^{-}$).
+:::
+
+::: attention Erreur fréquente
+Classer un ion d’après le nombre de ses atomes : seul le signe de sa charge distingue un cation d’un anion.
+:::
+
+## Question 2 : Ions polyatomiques
+
+::: methode
+Un ion polyatomique contient plusieurs atomes : sa formule comporte plusieurs symboles.
+:::
+
+::: etape Repérage
+$\text{HCO}_3^{-}$ (H, C et O), $\text{SO}_4^{2-}$ (S et O), $\text{NO}_3^{-}$ (N et O).
+:::
+
+::: etape Les autres
+$\text{Ca}^{2+}$, $\text{Mg}^{2+}$, $\text{Na}^{+}$, $\text{K}^{+}$ et $\text{Cl}^{-}$ sont monoatomiques.
+:::
+
+::: resultat
+Les ions hydrogénocarbonate, sulfate et nitrate sont polyatomiques.
+:::
+
+::: attention Erreur fréquente
+Prendre $\text{SO}_4^{2-}$ pour cinq ions séparés : c’est un seul ion, un groupe d’atomes liés portant une charge globale.
+:::
+
+## Question 3 : Deux premières formules
+
+::: methode
+On rend la charge totale nulle ; un ion polyatomique répété se met entre parenthèses.
+:::
+
+::: etape Sulfate de calcium
+$\text{Ca}^{2+}$ et $\text{SO}_4^{2-}$ : $+2 - 2 = 0$, un ion de chaque : $\text{CaSO}_4$.
+:::
+
+[IMAGE_2]
+
+::: etape Nitrate de magnésium
+$\text{Mg}^{2+}$ et $\text{NO}_3^{-}$ : deux ions nitrate pour un ion magnésium : $\text{Mg}(\text{NO}_3)_2$.
+:::
+
+::: resultat
+$\text{CaSO}_4$ et $\text{Mg}(\text{NO}_3)_2$.
+:::
+
+::: attention Erreur fréquente
+Écrire $\text{MgNO}_{32}$ sans parenthèses : l’indice $2$ porte sur tout l’ion nitrate.
+:::
+
+## Question 4 : Deux autres formules
+
+::: methode
+Même méthode : on ajuste le nombre de chaque ion.
+:::
+
+::: etape Sulfate de sodium
+Deux $\text{Na}^{+}$ compensent un $\text{SO}_4^{2-}$ : $\text{Na}_2\text{SO}_4$.
+:::
+
+::: etape Hydrogénocarbonate de calcium
+Deux $\text{HCO}_3^{-}$ compensent un $\text{Ca}^{2+}$ : $\text{Ca}(\text{HCO}_3)_2$.
+:::
+
+::: resultat
+$\text{Na}_2\text{SO}_4$ et $\text{Ca}(\text{HCO}_3)_2$.
+:::
+
+::: attention Erreur fréquente
+Vérifier la neutralité en comptant les atomes : on vérifie les charges, $2 \times (+1) - 2 = 0$ et $+2 + 2 \times (-1) = 0$.
+:::
+
+## Question 5 : L’ion le plus abondant
+
+::: methode
+On lit la plus grande valeur, puis on applique $m = C_m \times V$.
+:::
+
+::: etape Lecture
+L’ion hydrogénocarbonate $\text{HCO}_3^{-}$ : $360$ mg/L.
+:::
+
+::: etape Calcul
+$m = 360 \times 0{,}25 = 90$ mg.
+:::
+
+::: resultat
+On boit $90$ mg d’ions hydrogénocarbonate par verre.
+:::
+
+::: attention Erreur fréquente
+Garder $360$ mg pour un verre : cette valeur correspond à un litre d’eau.
+:::
+
+::: retenir
+- Cation : charge positive ; anion : charge négative.
+- Un ion polyatomique est un seul ion formé de plusieurs atomes.
+- Formule d’un composé ionique : charges compensées, parenthèses pour un ion polyatomique répété.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Cations : $\text{Ca}^{2+}$, $\text{Mg}^{2+}$, $\text{Na}^{+}$, $\text{K}^{+}$ ; anions : $\text{HCO}_3^{-}$, $\text{SO}_4^{2-}$, $\text{Cl}^{-}$, $\text{NO}_3^{-}$.
+2. $\text{HCO}_3^{-}$, $\text{SO}_4^{2-}$, $\text{NO}_3^{-}$.
+3. $\text{CaSO}_4$ ; $\text{Mg}(\text{NO}_3)_2$.
+4. $\text{Na}_2\text{SO}_4$ ; $\text{Ca}(\text{HCO}_3)_2$.
+5. $\text{HCO}_3^{-}$ ; $90$ mg.
+
+===
+
+=== Type examen - Le méthane, gaz naturel
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le gaz naturel est essentiellement formé de méthane, une molécule constituée d’un atome de carbone ($Z = 6$) et d’atomes d’hydrogène ($Z = 1$). Données : énergie de la liaison $\text{C–H}$ : $4{,}3$ eV ; $1$ eV $= 1{,}60 \times 10^{-19}$ J.
+
+[IMAGE_1]
+
+1. Écrire la configuration électronique du carbone et de l’hydrogène et donner leurs électrons de valence.
+2. Combien de liaisons forment un atome de carbone et un atome d’hydrogène ? En déduire la formule du méthane.
+3. Établir le schéma de Lewis du méthane et vérifier l’octet et le duet.
+4. La molécule de méthane possède-t-elle des doublets non liants ?
+5. Quelle énergie faut-il fournir pour séparer tous les atomes d’une molécule de méthane ? Donner le résultat en eV et en J.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Configurations
+
+::: methode
+On remplit les sous-couches, puis on compte les électrons de la couche externe.
+:::
+
+::: etape Carbone
+$1s^2\,2s^2\,2p^2$ : couche externe $n = 2$, $4$ électrons de valence.
+:::
+
+::: etape Hydrogène
+$1s^1$ : $1$ électron de valence.
+:::
+
+::: resultat
+C : $1s^2\,2s^2\,2p^2$, $4$ électrons de valence ; H : $1s^1$, $1$ électron de valence.
+:::
+
+::: attention Erreur fréquente
+Ne compter que les $2$ électrons $2p$ du carbone : la couche externe comprend aussi les $2$ électrons $2s$.
+:::
+
+## Question 2 : Liaisons et formule
+
+::: methode
+Liaisons $=$ électrons manquants pour l’octet (C) ou le duet (H).
+:::
+
+::: etape Nombres de liaisons
+C : $8 - 4 = 4$ liaisons. H : $2 - 1 = 1$ liaison.
+:::
+
+::: etape Formule
+Le carbone se lie à $4$ atomes d’hydrogène, qui ne forment chacun qu’une liaison : $\text{CH}_4$.
+:::
+
+::: resultat
+C forme $4$ liaisons, H en forme $1$ : la formule est $\text{CH}_4$.
+:::
+
+::: attention Erreur fréquente
+Écrire $\text{CH}_2$ en ne liant que deux hydrogènes : le carbone n’aurait alors que $6$ électrons autour de lui.
+:::
+
+## Question 3 : Schéma de Lewis
+
+::: methode
+Atome central : le carbone ; une liaison simple vers chaque hydrogène.
+:::
+
+::: etape Schéma
+Quatre liaisons $\text{C–H}$ partent de l’atome de carbone.
+:::
+
+[IMAGE_2]
+
+::: etape Vérification
+C : $4$ doublets liants, $8$ électrons (octet). Chaque H : $1$ doublet, $2$ électrons (duet).
+:::
+
+::: resultat
+Le schéma comporte $4$ liaisons simples $\text{C–H}$ ; octet et duet sont respectés.
+:::
+
+::: attention Erreur fréquente
+Relier les atomes d’hydrogène entre eux : chacun a déjà formé sa seule liaison, avec le carbone.
+:::
+
+## Question 4 : Doublets non liants
+
+::: methode
+On compte les électrons de valence qui ne participent à aucune liaison.
+:::
+
+::: etape Carbone
+$4$ électrons de valence, tous utilisés dans les $4$ liaisons.
+:::
+
+::: etape Hydrogène
+Son unique électron est utilisé dans la liaison.
+:::
+
+::: resultat
+Non : le méthane ne possède aucun doublet non liant.
+:::
+
+::: attention Erreur fréquente
+Ajouter des doublets non liants par habitude : il faut toujours les déduire des électrons restants.
+:::
+
+## Question 5 : Énergie de dissociation
+
+::: methode
+On additionne les énergies des $4$ liaisons, puis on convertit en joules.
+:::
+
+::: etape En eV
+$4 \times 4{,}3 = 17{,}2$ eV.
+:::
+
+::: etape En J
+$17{,}2 \times 1{,}60 \times 10^{-19} = 2{,}8 \times 10^{-18}$ J.
+:::
+
+::: resultat
+Il faut fournir $17{,}2$ eV, soit $2{,}8 \times 10^{-18}$ J, pour séparer les $5$ atomes.
+:::
+
+::: attention Erreur fréquente
+Ne compter qu’une liaison : la molécule en possède $4$, qu’il faut toutes rompre.
+:::
+
+::: retenir
+- Le carbone forme $4$ liaisons, l’hydrogène $1$.
+- Le méthane $\text{CH}_4$ : $4$ doublets liants, aucun non liant.
+- Énergie pour séparer tous les atomes : somme des énergies de liaison.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. C : $1s^2\,2s^2\,2p^2$ ($4$) ; H : $1s^1$ ($1$).
+2. $4$ et $1$ liaisons : $\text{CH}_4$.
+3. $4$ liaisons $\text{C–H}$ ; octet et duet respectés.
+4. Non.
+5. $17{,}2$ eV, soit $2{,}8 \times 10^{-18}$ J.
+
+===
+
+=== Type examen - Le sel de cuisine
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le sel de cuisine est du chlorure de sodium, un solide ionique formé d’ions sodium et d’ions chlorure. Le schéma représente une face d’un cristal de sel. Données : sodium $^{23}_{11}\text{Na}$ ; chlore $^{35}_{17}\text{Cl}$ ; masse d’un nucléon $m_{\text{n}} = 1{,}67 \times 10^{-27}$ kg.
+
+[IMAGE_1]
+
+1. Écrire la configuration électronique des atomes de sodium et de chlore. Quel est le gaz noble le plus proche de chacun ?
+2. Quels ions ces atomes forment-ils ? Écrire leur configuration électronique.
+3. Justifier la formule $\text{NaCl}$ du chlorure de sodium à l’aide du schéma.
+4. Donner la composition des ions sodium et chlorure.
+5. Estimer la masse d’un ensemble $\text{NaCl}$ (un ion de chaque), puis le nombre de ces ensembles dans $1{,}0$ g de sel.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Configurations des atomes
+
+::: methode
+On remplit les sous-couches et on repère le gaz noble de numéro atomique le plus proche.
+:::
+
+::: etape Sodium
+Na ($Z = 11$) : $1s^2\,2s^2\,2p^6\,3s^1$ ; gaz noble le plus proche : le néon ($Z = 10$).
+:::
+
+::: etape Chlore
+Cl ($Z = 17$) : $1s^2\,2s^2\,2p^6\,3s^2\,3p^5$ ; gaz noble le plus proche : l’argon ($Z = 18$).
+:::
+
+::: resultat
+Na : $1s^2\,2s^2\,2p^6\,3s^1$, proche du néon ; Cl : $1s^2\,2s^2\,2p^6\,3s^2\,3p^5$, proche de l’argon.
+:::
+
+::: attention Erreur fréquente
+Choisir l’argon pour le sodium parce qu’il est sur la même ligne : le néon est à $1$ électron, l’argon à $7$.
+:::
+
+## Question 2 : Les ions formés
+
+::: methode
+L’atome perd ou gagne les électrons qui le séparent du gaz noble le plus proche.
+:::
+
+::: etape Ion sodium
+Na perd $1$ électron : $\text{Na}^{+}$, $10$ électrons, $1s^2\,2s^2\,2p^6$.
+:::
+
+[IMAGE_2]
+
+::: etape Ion chlorure
+Cl gagne $1$ électron : $\text{Cl}^{-}$, $18$ électrons, $1s^2\,2s^2\,2p^6\,3s^2\,3p^6$.
+:::
+
+::: resultat
+$\text{Na}^{+}$ (configuration du néon) et $\text{Cl}^{-}$ (configuration de l’argon).
+:::
+
+::: attention Erreur fréquente
+Penser que le sodium gagne $7$ électrons pour obtenir un octet sur la couche $3$ : il lui est bien plus facile de perdre son seul électron $3s$.
+:::
+
+## Question 3 : La formule $\text{NaCl}$
+
+::: methode
+On applique l’électroneutralité et on observe le cristal.
+:::
+
+::: etape Charges
+$\text{Na}^{+}$ apporte $+1$, $\text{Cl}^{-}$ apporte $-1$ : un ion de chaque suffit à annuler la charge.
+:::
+
+::: etape Schéma
+Dans le cristal, les ions sodium et chlorure alternent : il y en a autant de chaque sorte.
+:::
+
+::: resultat
+Autant d’ions $\text{Na}^{+}$ que d’ions $\text{Cl}^{-}$ : la formule est $\text{NaCl}$.
+:::
+
+::: attention Erreur fréquente
+Croire que le sel est formé de molécules $\text{NaCl}$ : c’est un empilement régulier d’ions, la formule indique seulement leur proportion.
+:::
+
+## Question 4 : Composition des ions
+
+::: methode
+Même noyau que l’atome ; électrons : $Z - 1$ pour $\text{Na}^{+}$, $Z + 1$ pour $\text{Cl}^{-}$.
+:::
+
+::: etape Ion sodium
+$11$ protons, $23 - 11 = 12$ neutrons, $10$ électrons.
+:::
+
+::: etape Ion chlorure
+$17$ protons, $35 - 17 = 18$ neutrons, $18$ électrons.
+:::
+
+::: resultat
+$\text{Na}^{+}$ : $11$ p, $12$ n, $10$ e$^-$ ; $\text{Cl}^{-}$ : $17$ p, $18$ n, $18$ e$^-$.
+:::
+
+::: attention Erreur fréquente
+Modifier le nombre de neutrons en formant l’ion : seuls les électrons changent.
+:::
+
+## Question 5 : Masse et nombre d’ensembles $\text{NaCl}$
+
+::: methode
+La masse est portée par les nucléons ; on divise ensuite la masse de l’échantillon par la masse d’un ensemble.
+:::
+
+::: etape Masse d’un ensemble
+$$m = (23 + 35) \times 1{,}67 \times 10^{-27}$$
+$$m = 9{,}69 \times 10^{-26}\ \text{kg}$$
+La masse des électrons est négligeable.
+:::
+
+::: etape Nombre d’ensembles
+$$N = \dfrac{1{,}0 \times 10^{-3}}{9{,}69 \times 10^{-26}}$$
+$$N = 1{,}0 \times 10^{22}$$
+:::
+
+::: resultat
+Un gramme de sel contient environ $1{,}0 \times 10^{22}$ ions sodium et autant d’ions chlorure.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir $1{,}0$ g en $1{,}0 \times 10^{-3}$ kg : le résultat serait mille fois trop grand.
+:::
+
+::: retenir
+- Le sodium perd $1$ électron ($\text{Na}^{+}$), le chlore en gagne $1$ ($\text{Cl}^{-}$).
+- Un solide ionique est un empilement d’ions, électriquement neutre.
+- La masse d’un ion est pratiquement celle de son noyau.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Na : $1s^2\,2s^2\,2p^6\,3s^1$ (néon) ; Cl : $1s^2\,2s^2\,2p^6\,3s^2\,3p^5$ (argon).
+2. $\text{Na}^{+}$ : $1s^2\,2s^2\,2p^6$ ; $\text{Cl}^{-}$ : $1s^2\,2s^2\,2p^6\,3s^2\,3p^6$.
+3. Charges $+1$ et $-1$, autant de chaque ion : $\text{NaCl}$.
+4. $\text{Na}^{+}$ : $11$ p, $12$ n, $10$ e$^-$ ; $\text{Cl}^{-}$ : $17$ p, $18$ n, $18$ e$^-$.
+5. $9{,}69 \times 10^{-26}$ kg ; $1{,}0 \times 10^{22}$.
+
+===

@@ -191,7 +191,7 @@ def graphe_2624(corr):
          r"\fill[%s] (axis cs:5,12) circle (2.6pt);" % ("otGreenDark" if corr else "otNavy"),
          r"\node[text=%s,anchor=west] at (axis cs:5.25,11.75) {$A$};" % ("otGreenDark" if corr else "otNavy"),
          r"\node[text=%s,anchor=north west] at (axis cs:2.7,5.4) {$\mathcal{G}_1$};" % ("otGreenDark" if corr else "otNavy"),
-         r"\node[text=otOrange!80!black,anchor=south east] at (axis cs:1.6,9.4) {$\mathcal{G}_2$};",
+         r"\node[text=otOrange!80!black,anchor=south east] at (axis cs:1.6,%s) {$\mathcal{G}_2$};" % ("10.3" if corr else "9.4"),
          r"\node[text=otMuted,anchor=north west] at (axis cs:5.6,8.6) {$\mathcal{G}_3$};"]
     if corr:
         c += [r"\guides{4}{9.6}", r"\guides{7.5}{18}",
@@ -496,3 +496,26 @@ def echelle_cours():
 
 
 FIGURES["cours_echelle"] = echelle_cours()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def augmentation_2632():
+    k, H = .15, .75
+    L = 40 * k
+    a = 6 * k
+    s = [r"\fill[otSky] (0,0) rectangle (%.2f,%.2f);" % (L, H),
+         r"\fill[otGreen!35] (%.2f,0) rectangle (%.2f,%.2f);" % (L, L + a, H),
+         r"\draw[otNavy,line width=.8pt] (0,0) rectangle (%.2f,%.2f);" % (L, H),
+         r"\draw[otGreenDark,line width=.8pt] (%.2f,0) rectangle (%.2f,%.2f);" % (L, L + a, H),
+         r"\node at (%.2f,%.2f) {prix de départ : $40$ €};" % (L / 2, H / 2),
+         r"\node[text=otGreenDark] at (%.2f,%.2f) {$+6$};" % (L + a / 2, H / 2),
+         r"\draw[accol] (0,%.2f) -- (%.2f,%.2f);" % (H + .12, L, H + .12),
+         r"\node[anchor=south] at (%.2f,%.2f) {$100\ \%%$ : la référence};" % (L / 2, H + .42),
+         r"\draw[accolV] (%.2f,-.12) -- (%.2f,-.12);" % (L + a, L),
+         r"\node[text=otGreenDark,anchor=north] at (%.2f,-.42) {$\dfrac{6}{40} = 15\ \%%$};" % (L + a / 2),
+         r"\node[text=otOrange!85!black,anchor=north west,align=left] at (0,-1.35) {on compare l'augmentation au prix de \textbf{départ} ($40$ €),\\pas au nouveau prix ($46$ €)};"]
+    return figure(s)
+
+
+FIGURES["ex2632_q4_corrige"] = augmentation_2632()

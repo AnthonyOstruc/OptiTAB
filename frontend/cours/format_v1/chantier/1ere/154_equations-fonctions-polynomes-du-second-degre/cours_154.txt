@@ -2,7 +2,7 @@ Titre: Équations, fonctions polynômes du second degré
 
 <!-- optitab:1 -->
 ::: objectifs
-Passer d’une forme à l’autre (développée, canonique, factorisée) ; lire le sommet, l’axe de symétrie et les variations d’une parabole ; résoudre une équation du second degré avec le discriminant ; factoriser en diversifiant les stratégies (racine évidente, somme et produit, identité remarquable, formules) ; étudier le signe d’un trinôme et résoudre des inéquations ; choisir la forme adaptée pour résoudre un problème.
+Passer d’une forme à l’autre (développée, canonique, factorisée) ; lire le sommet, l’axe de symétrie et les variations d’une parabole ; résoudre une équation du second degré avec le discriminant ; factoriser en diversifiant les stratégies (racine évidente, somme et produit, identité remarquable, formules) ; étudier le signe d’un trinôme et résoudre des inéquations ; choisir la forme adaptée pour résoudre un problème ; automatiser le produit nul, le signe d’une expression factorisée et la recherche de racines évidentes.
 :::
 
 ## I. Fonctions polynômes du second degré
@@ -43,6 +43,10 @@ Donc $f(x) = 2(x + 1)^2 - 8$ : le sommet est $S(-1\,;-8)$ et l’axe de symétri
 :::
 
 [IMAGE_1]
+
+::: remarque Ce qui est attendu pour la forme canonique
+On complète le carré grâce à l’identité $x^2 + 2kx = (x + k)^2 - k^2$ : par exemple $x^2 + 6x = (x + 3)^2 - 9$. Le calcul de la forme canonique dans le cas général n’est pas exigé ; on retient en revanche que le sommet a pour abscisse $\alpha = -\dfrac{b}{2a}$.
+:::
 
 ::: propriete Variations
 - Si $a \gt 0$, $f$ est décroissante sur ${]-\infty\,;\alpha]}$ puis croissante sur ${[\alpha\,;+\infty[}$ : elle admet un **minimum** $\beta$, atteint en $\alpha$. La parabole est « tournée vers le haut ».
@@ -166,6 +170,8 @@ Deux nombres ont pour somme $7$ et pour produit $12$ : ce sont les racines de $x
 Les trinômes qui s’annulent en deux réels distincts $x_1$ et $x_2$ sont exactement les fonctions $x \mapsto a(x - x_1)(x - x_2)$ avec $a \neq 0$. Une condition supplémentaire (par exemple la valeur $f(0)$) permet de trouver $a$.
 :::
 
+[IMAGE_6]
+
 ## IV. Signe d’un trinôme et inéquations
 
 ::: theoreme Signe de $ax^2 + bx + c$
@@ -229,10 +235,75 @@ Une balle lancée depuis une hauteur de $10$ m suit la loi $h(t) = -5(t - 2)^2 +
 L’équation $x^4 - 5x^2 + 4 = 0$ n’est pas du second degré, mais en posant $X = x^2$ elle devient $X^2 - 5X + 4 = 0$, de racines $X = 1$ et $X = 4$. Puis $x^2 = 1$ ou $x^2 = 4$ : les solutions sont $-2$, $-1$, $1$ et $2$.
 :::
 
+## VI. Automatismes et méthodes rapides
+
+::: methode Équation produit nul
+Un produit est nul si et seulement si l’un au moins de ses facteurs est nul : $(2x - 3)(x + 5) = 0 \iff x = \frac{3}{2}$ ou $x = -5$. Pour une équation comme $x^2 = 5x$, on se ramène à zéro et l’on factorise : $x(x - 5) = 0$, d’où $x = 0$ ou $x = 5$, sans discriminant.
+:::
+
+::: methode Signe d’une expression factorisée
+- $ax + b$ (avec $a \neq 0$) est du signe de $a$ à droite de sa racine $-\frac{b}{a}$, et du signe contraire à gauche.
+- Pour $a(x - x_1)(x - x_2)$, on fait un tableau de signes, une ligne par facteur, ou l’on applique directement la règle : signe de $a$ à l’extérieur des racines.
+:::
+
+::: methode Repérer une racine évidente
+- Si $a + b + c = 0$, alors $1$ est racine : par exemple $2x^2 + 3x - 5$ s’annule en $1$, et l’autre racine vaut $\frac{c}{a} = -\frac{5}{2}$.
+- Si $a - b + c = 0$, alors $-1$ est racine.
+- Si $c = 0$, alors $0$ est racine : $ax^2 + bx = x(ax + b)$.
+:::
+
+::: methode Lire un trinôme sur sa parabole
+- Le **signe de $a$** : $a \gt 0$ si la parabole est tournée vers le haut, $a \lt 0$ si elle est tournée vers le bas.
+- Les **racines** : abscisses des points où la parabole coupe l’axe des abscisses ; le **sommet** donne $\alpha$ et $\beta$.
+- Le nombre **$c = f(0)$** : ordonnée du point où la parabole coupe l’axe des ordonnées.
+- Le **signe de $\Delta$** : $\Delta \gt 0$ si la parabole coupe l’axe des abscisses en deux points, $\Delta = 0$ si elle le touche en un seul point, $\Delta \lt 0$ si elle ne le rencontre pas.
+:::
+
+::: exemple Déterminer un trinôme connaissant ses racines et un point
+Le trinôme qui s’annule en $1$ et en $4$ s’écrit $f(x) = a(x - 1)(x - 4)$. S’il vérifie $f(0) = 8$, alors $a \times (-1) \times (-4) = 8$, donc $a = 2$ et $f(x) = 2(x - 1)(x - 4) = 2x^2 - 10x + 8$.
+:::
+
+::: exemple Une équation à paramètre
+Pour quelles valeurs de $m$ l’équation $x^2 + mx + 4 = 0$ a-t-elle une racine double ? On écrit $\Delta = m^2 - 16 = 0$, d’où $m = 4$ (racine double $-2$) ou $m = -4$ (racine double $2$).
+:::
+
+## VII. Méthodes et erreurs fréquentes
+
+::: methode Mettre un problème en équation
+1. Choisir l’inconnue et préciser ses **valeurs possibles** (une longueur est positive, un nombre de personnes est entier).
+2. Traduire l’énoncé par une équation ou une fonction du second degré.
+3. Résoudre, puis **trier** les solutions selon les valeurs possibles.
+4. Conclure par une phrase qui répond à la question, avec l’unité.
+:::
+
+::: exemple Un problème d’aire
+On borde un carré de côté $x$ (en mètres) d’une allée de $1$ m de large : l’ensemble forme un carré de côté $x + 2$. Pour quelle valeur de $x$ l’allée a-t-elle la même aire que le carré central ?
+- L’aire de l’allée vaut $(x + 2)^2 - x^2 = 4x + 4$ ; on résout $4x + 4 = x^2$, soit $x^2 - 4x - 4 = 0$.
+- $\Delta = 16 + 16 = 32$ et $\sqrt{32} = 4\sqrt{2}$, d’où $x = 2 - 2\sqrt{2}$ ou $x = 2 + 2\sqrt{2}$.
+- Une longueur est positive : on rejette $2 - 2\sqrt{2} \lt 0$ et l’on garde $x = 2 + 2\sqrt{2} \approx 4{,}83$ m.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Si $\Delta \lt 0$, on ne peut rien dire du signe du trinôme » : **faux** ; il est du signe de $a$ pour tout réel.
+- « $x^2 - 9 = (x - 3)^2$ » : **faux** ; $x^2 - 9 = (x - 3)(x + 3)$.
+- « Les racines de $(x - 2)(x + 3)$ sont $-2$ et $3$ » : **faux** ; ce sont $2$ et $-3$.
+- « Si $a \gt 0$, la parabole admet un minimum » : **vrai** ; il est atteint en $x = -\frac{b}{2a}$.
+- « $2(x - 1)(x - 3)$ et $(x - 1)(x - 3)$ ont les mêmes racines » : **vrai** ; mais ce ne sont pas les mêmes trinômes.
+- « Pour résoudre $x^2 = 5x$, on peut diviser par $x$ » : **faux** ; on perdrait la solution $0$.
+- « Un trinôme de discriminant nul s’écrit $a(x - x_0)^2$ » : **vrai**.
+:::
+
+::: attention Les erreurs de calcul les plus fréquentes
+- Écrire $\Delta = b^2 - 4ac$ avec $b$ sans son signe : pour $b = -8$, on calcule $(-8)^2 = 64$.
+- Diviser par $a$ au lieu de $2a$ dans $\dfrac{-b \pm \sqrt{\Delta}}{2a}$.
+- Oublier le coefficient $a$ dans la forme factorisée $a(x - x_1)(x - x_2)$.
+:::
+
 ::: retenir
 - Forme canonique : $f(x) = a(x - \alpha)^2 + \beta$ avec $\alpha = -\dfrac{b}{2a}$ et $\beta = f(\alpha)$ ; sommet $S(\alpha\,;\beta)$ ; extremum $\beta$ (minimum si $a \gt 0$, maximum si $a \lt 0$).
 - $\Delta = b^2 - 4ac$ ; si $\Delta \gt 0$, racines $\dfrac{-b \pm \sqrt{\Delta}}{2a}$ et $f(x) = a(x - x_1)(x - x_2)$.
-- Somme et produit des racines : $x_1 + x_2 = -\dfrac{b}{a}$ et $x_1x_2 = \dfrac{c}{a}$.
-- Signe de $a$ partout, sauf entre les racines.
-- Fiche de synthèse dans l’onglet Fiches !
+- Somme et produit des racines : $x_1 + x_2 = -\dfrac{b}{a}$ et $x_1x_2 = \dfrac{c}{a}$ ; racines évidentes : $a + b + c = 0$ donne la racine $1$.
+- Signe de $a$ partout, sauf entre les racines ; produit nul : un des facteurs est nul.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

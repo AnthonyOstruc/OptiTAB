@@ -84,3 +84,15 @@
 ### Contrôles
 - `verif_170.py` : 56 contrôles OK.
 - `verifier_notion.py --navigateur` : **OK, 0 problème**. `controle_apercu.mjs` avec captures : 76 vues, aucun problème ; capture téléphone de 2053 (étapes, 3 nouvelles figures) regardée.
+
+## Reprise des schémas — 17/11 15 h 34
+1 schéma au cours (partie IV) : y = 2x + 1 et y = 2x − 3 parallèles, y = −x + 3 sécante (graduations écartées des droites). Partie II : l'exemple est celui de la figure du I (A(2 ; 1), u(3 ; 2)), déjà illustré
+
+## Passe finale — 18/11 11 h 12
+Tous les calculs refaits (pentes, équations réduites et cartésiennes, déterminants, systèmes) : aucun résultat faux. 8 erreurs fréquentes ajoutées. Figure 2049 Q1 : graduation −4 barrée par la droite, retirée. 41 figures relues.
+
+## Audit programme de Seconde 2026 — 26/11 18 h 33 → 18 h 50 (10 exercices au plus)
+- Cours (cours_226, 14 966 car., 6 figures) : objectifs mis à jour (démonstration par le déterminant) ; nouvelle partie **V. Intersection de deux droites sécantes** (méthode par les équations réduites, exemples, figure de l’intersection déplacée ici) ; systèmes passés en **VI. Pour aller plus loin** (hors programme 2026, signalé) ; nouvelle partie VII « Méthodes et erreurs fréquentes » (vrai/faux, choisir une méthode, exemple complet) ; À retenir mis à jour avec la phrase de la fiche. Fiche_140 mise à jour.
+- Exercices : 10 (2 Découverte, 5 Entraînement, 2 Problème, 1 DS). Nouveaux : **7205** QCM automatismes (7 questions, figure d’énoncé + 2 figures de corrigé), **7206** DS (équations, déterminant, parallélisme, intersection, appartenance ; figure d’énoncé + figure de corrigé). 2054 passe de « Algorithmique » à « Entraînement » ; 3739 marqué « Approfondissement » (systèmes). Une erreur fréquente par question (EF déplacées dans 2054, 2045, 2052, 3740), un À retenir par exercice.
+- Retirés de la base (règle des 10 exercices) : 2047, 2048, 2050, 2053 — sauvegarde sauvegardes/retirer_exercices_170_20261126-184829.json.
+- Contrôles : verif_170 1 548 contrôles (verif_droites.py + verif_ajouts_20261126.py, 45 contrôles), controle_pedagogie conforme, MathJax 1 230 formules 0 erreur, aperçu téléphone propre, controle_base OK. Import 2026-11-26T18:49:45.

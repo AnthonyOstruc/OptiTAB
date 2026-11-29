@@ -1,207 +1,212 @@
 # -*- coding: utf-8 -*-
-"""Vérification de tous les résultats de la notion 155 (Dérivation), avec sympy."""
-import sympy as sp
+"""Début commun des scripts verif_<id>.py (assemblés par creer_verif.py).
 
-x, h, r, t = sp.symbols("x h r t", real=True)
-X = sp.Symbol("X")
-OK = []
+Charge le cours, la fiche et les exercices du dossier de la notion, et fournit :
+  ok(condition, message)          contrôle (arrêt au premier échec, avec le message)
+  r(x, d)                         arrondi « demi vers le haut » à d décimales
+  egal(x, attendu, d, message)    x arrondi à d décimales doit valoir attendu
+  sci(x, mantisse, ch, message)   x en écriture scientifique : mantisse à ch chiffres significatifs
+  bilan("2 H2 + O2 -> 2 H2O")     équation chimique équilibrée (éléments et charges)
+Le milieu (propre à la notion) recalcule TOUTES les valeurs du texte ; la fin (verif_pied.py)
+contrôle la structure et la largeur des formules, puis affiche « TOUT EST JUSTE : n contrôles. »
+"""
+import contextlib
+import io
+import re
+from collections import Counter
+from pathlib import Path
+
+ICI = Path(__file__).resolve().parent
+COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
+FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
+EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TOUT = COURS + FICHE + EXOS
+TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
+OK = [0]
 
 
-def eq(a, b, msg):
-    assert sp.simplify(sp.sympify(a) - sp.sympify(b)) == 0, (msg, a, b)
-    OK.append(msg)
+def ok(c, m):
+    if not c:
+        raise AssertionError(m)
+    OK[0] += 1
 
 
-def d(f, v=x):
-    return sp.diff(f, v)
+def r(x, d):
+    return float(f"{x + 1e-12:.{d}f}")
 
 
-def signes(fp, points, interieur):
-    """Vérifie le signe de fp en des points intérieurs des intervalles."""
-    for p, s in zip(points, interieur):
-        val = fp.subs(x, p)
-        assert (val > 0) == (s == "+"), (fp, p, s)
+def egal(x, attendu, d, m=""):
+    ok(r(x, d) == attendu, f"{m} : {x} -> {r(x, d)} ≠ {attendu}")
 
 
-# ---------------------------------------------------------------- cours
-eq(sp.limit(((1 + h)**2 - 1) / h, h, 0), 2, "cours f'(1)=2")
-eq(sp.expand(2 * (x - 1) + 1), 2 * x - 1, "cours tangente")
-eq(d((2*x + 1) * (x**2 - 3)), 6*x**2 + 2*x - 6, "cours produit")
-eq(d((3*x - 1) / (x + 2)), 7 / (x + 2)**2, "cours quotient")
-eq(d(sp.sqrt(4*x + 1)), 2 / sp.sqrt(4*x + 1), "cours racine ax+b")
-eq(d((2*x - 5)**3), 6 * (2*x - 5)**2, "cours cube ax+b")
-eq(d(x**3 - 3*x), 3 * (x - 1) * (x + 1), "cours x^3-3x")
-eq((x**3 - 3*x).subs(x, -1), 2, "f(-1)=2"); eq((x**3 - 3*x).subs(x, 1), -2, "f(1)=-2")
-eq(d(x + 1/x - 2), (x - 1) * (x + 1) / x**2, "cours inégalité"); eq((x + 1/x - 2).subs(x, 1), 0, "d(1)=0")
-assert sp.limit(sp.sqrt(h) / h, h, 0, "+") == sp.oo; OK.append("racine non dérivable")
+def sci(x, mant, ch=2, m=""):
+    ex = int(f"{x:e}".split("e")[1])
+    ok(r(x / 10 ** ex, ch - 1) == mant, f"{m} : {x:.4e} ≠ {mant}e{ex}")
 
-# ---------------------------------------------------------------- 1366
-f = x**2
-eq((f.subs(x, 4) - f.subs(x, 3)) / 1, 7, "1366 taux 7")
-for b, v in [(sp.Rational(7, 2), sp.Rational(13, 2)), (sp.Rational(31, 10), sp.Rational(61, 10)), (sp.Rational(301, 100), sp.Rational(601, 100))]:
-    eq((f.subs(x, b) - 9) / (b - 3), v, f"1366 taux {b}")
-eq(sp.simplify(((3 + h)**2 - 9) / h), 6 + h, "1366 6+h")
-g = x**2 / 2 + 3
-eq(g.subs(x, 2), 5, "g(2)=5"); eq(d(g).subs(x, 2), 2, "g'(2)=2"); eq(2*4 + 1, 9, "B sur T")
 
-# ---------------------------------------------------------------- 1365 (courbe de la figure)
-F = sp.Rational(5, 54)*x**3 + sp.Rational(1, 9)*x**2 - sp.Rational(19, 18)*x + sp.Rational(25, 27)
-eq(F.subs(x, -1), 2, "C"); eq(F.subs(x, 2), 0, "D")
-eq(d(F).subs(x, -1), -1, "f'(-1)"); eq(d(F).subs(x, 2), sp.Rational(1, 2), "f'(2)")
-eq(-1*(1 + 1) + 2, 0, "T_C par (1;0)"); eq(sp.Rational(1, 2)*0 - 1, -1, "T_D par (0;-1)")
+# ---------------------------------------------------------------- équations chimiques (mhchem)
+def espece(t):
+    """'Cr2O7^2-' -> (Counter des atomes, charge)."""
+    if t == "e-":
+        return Counter(), -1
+    if "^" in t:
+        corps, c = t.split("^")
+        q = int(c[:-1] or 1) * (1 if c[-1] == "+" else -1)
+    elif t[-1] in "+-":
+        corps, q = t[:-1], (1 if t[-1] == "+" else -1)
+    else:
+        corps, q = t, 0
+    at = re.findall(r"([A-Z][a-z]?)(\d*)", corps)
+    ok("".join(a + n for a, n in at) == corps, f"formule illisible : {t}")
+    cpt = Counter()
+    for a, n in at:
+        cpt[a] += int(n or 1)
+    return cpt, q
 
-# ---------------------------------------------------------------- 1369
-eq(d(3*x**3 - 5*x**2 + 7*x - 2), 9*x**2 - 10*x + 7, "A a")
-eq(d(2/x - x**2), -2/x**2 - 2*x, "A b")
-eq(d(x**2 * (3*x - 1)), 9*x**2 - 2*x, "A c")
-eq(d((x**2 + 1)/x), 1 - 1/x**2, "A d")
-eq(d((2*x + 5)**3), 6*(2*x + 5)**2, "A e")
-f = 2*x**2 - 8*x + 5
-eq(d(f), 4*x - 8, "B1"); eq(f.subs(x, 3), -1, "B2"); eq(d(f).subs(x, 3), 4, "B2'")
-eq(sp.expand(4*(x - 3) - 1), 4*x - 13, "B3"); eq(f.subs(x, 2), -3, "B4")
-g = -x**3 + 3*x**2 + 9*x - 5
-eq(d(g), -3*(x + 1)*(x - 3), "C1"); eq(g.subs(x, -1), -10, "C3a"); eq(g.subs(x, 3), 22, "C3b")
-eq(g.subs(x, -4), 71, "g(-4)"); eq(g.subs(x, 6), -59, "g(6)")
-signes(d(g), [-2, 0, 4], ["-", "+", "-"])
 
-# ---------------------------------------------------------------- 1371
-eq(d(4*x**3 - 5*x**2 + 2*x - 9), 12*x**2 - 10*x + 2, "A1")
-eq(d((2*x + 3)*(x - 1)), 4*x + 1, "A2"); eq(d((3*x + 1)/x), -1/x**2, "A3")
-eq(d((5*x - 2)**3), 15*(5*x - 2)**2, "A4")
-f = -x**2 + 6*x - 5
-eq(d(f), -2*x + 6, "B1"); eq(f.subs(x, 1), 0, "B2"); eq(d(f).subs(x, 1), 4, "B2'"); eq(f.subs(x, 3), 4, "B3")
-g = 2*x**3 - 3*x**2 - 12*x + 7
-eq(d(g), 6*(x + 1)*(x - 2), "C1"); eq(g.subs(x, -1), 14, "C3"); eq(g.subs(x, 2), -13, "C3'")
-signes(d(g), [-2, 0, 3], ["+", "-", "+"])
+def membre(s):
+    cpt, q = Counter(), 0
+    for terme in s.split(" + "):
+        terme = terme.strip()
+        m = re.fullmatch(r"(\d+)\s+(\S+)", terme)
+        k, sp = (int(m.group(1)), m.group(2)) if m else (1, terme)
+        c, qq = espece(sp)
+        for a in c:
+            cpt[a] += k * c[a]
+        q += k * qq
+    return cpt, q
 
-# ---------------------------------------------------------------- 1373
-A = x*(20 - x)
-eq(d(A), 20 - 2*x, "A'"); eq(A.subs(x, 10), 100, "Amax")
-C = x**2 - 10*x + 50
-eq(d(C), 2*x - 10, "C'"); eq(C.subs(x, 0), 50, "C0"); eq(C.subs(x, 5), 25, "C5"); eq(C.subs(x, 15), 125, "C15")
-s = -t**2 + 6*t + 2
-eq(d(s, t), -2*t + 6, "v"); eq(s.subs(t, 3), 11, "smax"); eq(s.subs(t, 0), 2, "s0")
 
-# ---------------------------------------------------------------- 1367
-eq(d(5*x**2 + 3*x - 7), 10*x + 3, "1a"); eq(d(x**3 - 2*x**2 + 4), 3*x**2 - 4*x, "1b"); eq(d(1/x + x), 1 - 1/x**2, "1c")
-f = x**2 - 4*x + 3
-eq(f.subs(x, 2), -1, "2b"); eq(d(f).subs(x, 2), 0, "2b'")
-eq(d(x*(2*x + 1)), 4*x + 1, "3a"); eq(d((x + 2)/x), -2/x**2, "3b"); eq(d((3*x - 1)**2), 18*x - 6, "3c")
+def bilan(eq):
+    g, d = re.split(r" -> | = ", eq)
+    return membre(g) == membre(d)
 
-# ---------------------------------------------------------------- 1372
-eq(d((2*x + 5)**4), 8*(2*x + 5)**3, "1a"); eq(d((4 - x)**5), -5*(4 - x)**4, "1b")
-eq(d(sp.sqrt(3*x + 6)), 3/(2*sp.sqrt(3*x + 6)), "1c"); eq(d(1/(2*x - 1)), -2/(2*x - 1)**2, "1d")
-eq(d(x**2*(x + 1)), 3*x**2 + 2*x, "2a"); eq(d((3*x - 2)*(x**2 + 1)), 9*x**2 - 4*x + 3, "2b")
-eq(d(x**2/(x + 1)), x*(x + 2)/(x + 1)**2, "2c")
-f = (x**2 - 3)**2
-eq(sp.expand(f), x**4 - 6*x**2 + 9, "3a"); eq(d(f), 4*x*(x**2 - 3), "3a'")
-assert set(sp.solve(d(f), x)) == {0, sp.sqrt(3), -sp.sqrt(3)}
-eq(f.subs(x, 0), 9, "f(0)"); eq(f.subs(x, sp.sqrt(3)), 0, "f(r3)")
-signes(d(f), [-2, -1, 1, 2], ["-", "+", "-", "+"])
 
-# ---------------------------------------------------------------- 1368
-f = x**3 - 6*x**2 + 9*x + 1
-eq(d(f), 3*(x - 1)*(x - 3), "1b"); eq(f.subs(x, 1), 5, "f1"); eq(f.subs(x, 3), 1, "f3"); eq(f.subs(x, 5), 21, "f5")
-signes(d(f), [0, 2, 4], ["+", "-", "+"])
+def lance(code):
+    """Exécute un programme Python du texte et renvoie ce qu'il affiche."""
+    with contextlib.redirect_stdout(io.StringIO()) as s_:
+        exec(code, {})
+    return s_.getvalue().strip()
 
-# ---------------------------------------------------------------- 1370
-f = x**3 - 6*x**2 + 12*x - 3
-eq(d(f), 3*(x - 2)**2, "B2"); eq(f.subs(x, 2), 5, "f(2)")
-V = x**2*(10 - x)
-eq(sp.expand(V), 10*x**2 - x**3, "C1"); eq(d(V), x*(20 - 3*x), "C2")
-eq(V.subs(x, sp.Rational(20, 3)), sp.Rational(4000, 27), "Vmax")
-assert round(4000/27, 1) == 148.1 and round(20/3, 2) == 6.67
-eq(V.subs(x, 2), 32, "V2"); eq(V.subs(x, 8), 128, "V8")
 
-# ---------------------------------------------------------------- 1374
-eq(d(3*x**4 - 2*x**3 + x - 5), 12*x**3 - 6*x**2 + 1, "B1")
-eq(d((x**2 - 1)*(2*x + 3)), 6*x**2 + 6*x - 2, "B2")
-eq(d((2*x - 1)/(x + 2)), 5/(x + 2)**2, "B3")
-eq(d(sp.sqrt(5 - 2*x)), -1/sp.sqrt(5 - 2*x), "B4")
-f = x**3 - 3*x**2 + 4
-eq(d(f), 3*x*(x - 2), "C1"); eq(f.subs(x, 0), 4, "f0"); eq(f.subs(x, 2), 0, "f2")
-eq(f.subs(x, 1), 2, "f1"); eq(d(f).subs(x, 1), -3, "f'1"); eq(sp.expand(-3*(x - 1) + 2), -3*x + 5, "C4")
-rp = sp.Symbol("r", positive=True)
-hh = 500/(sp.pi*rp**2)
-S = 2*sp.pi*rp**2 + 2*sp.pi*rp*hh
-eq(S, 2*sp.pi*rp**2 + 1000/rp, "D2"); eq(d(S, rp), 4*(sp.pi*rp**3 - 250)/rp**2, "D3")
-r0 = (250/sp.pi)**sp.Rational(1, 3)
-assert abs(float(r0) - 4.30) < 0.005, float(r0)
-eq(hh.subs(rp, r0), 2*r0, "D5"); assert abs(2*float(r0) - 8.60) < 0.01
+BLOCS_PYTHON = re.findall(r"```python\n(.*?)```", TOUT, re.S)
 
-# ---------------------------------------------------------------- nouveau-1
-f = x**3
-eq(sp.expand(d(f).subs(x, 1)*(x - 1) + f.subs(x, 1)), 3*x - 2, "T")
-dd = x**3 - 3*x + 2
-eq(d(dd), 3*(x - 1)*(x + 1), "d'"); eq(dd.subs(x, -2), 0, "d(-2)"); eq(dd.subs(x, -1), 4, "d(-1)"); eq(dd.subs(x, 1), 0, "d(1)")
-eq(sp.expand((x - 1)**2*(x + 2)), dd, "factorisation")
-signes(d(dd), [-1.5, 0, 2], ["+", "-", "+"])
 
-# ---------------------------------------------------------------- nouveau-2
-f = x + 4/x
-eq(d(f), (x - 2)*(x + 2)/x**2, "f'"); eq(f.subs(x, 1), 5, "f1"); eq(f.subs(x, 2), 4, "f2"); eq(f.subs(x, 6), sp.Rational(20, 3), "f6")
-xp = sp.Symbol("xp", positive=True)
-eq(d(xp*sp.sqrt(xp), xp), sp.Rational(3, 2)*sp.sqrt(xp), "g'")
-eq(sp.limit(h*sp.sqrt(h)/h, h, 0, "+"), 0, "g'(0)")
-eq(1/sp.sqrt(sp.Rational(1, 100)), 10, "h=0,01"); eq(1/sp.sqrt(sp.Rational(1, 10000)), 100, "h=0,0001")
+# ================================================================ contrôles propres à la notion 155
+# Notion 155 « Dérivation, variations et courbes représentatives » (Première) — reprise du 26/11 (programme 2026,
+# 10 exercices au plus) : 2 Découverte, 5 Entraînement, 2 Problème, 1 DS.
+TYPES_ATTENDUS = ["Découverte"] * 2 + ["Entraînement"] * 5 + ["Problème"] * 2 + ["DS"] * 1
+# énoncés avec figure : 1366, 4605, 1373, 4603, 1374, 7233 (questions flash, tangente à lire), 7234 (fonction impaire à compléter) ;
+# 1367, 4604, 1368 : calculs purs (un schéma donnerait la réponse). Tous les corrigés ont un schéma.
+SANS_FIGURE_ENONCE = {"1367", "4604", "1368"}
+SANS_FIGURE_CORRIGE = set()
 
-# ---------------------------------------------------------------- nouveau-3 (courbe de f' tracée)
-fp = (x + 1)*(x - 3)/3
-eq(fp.subs(x, -1), 0, "f'(-1)"); eq(fp.subs(x, 0), -1, "f'(0)"); eq(fp.subs(x, 3), 0, "f'(3)")
-eq(fp.subs(x, -3), 4, "f'(-3)"); eq(fp.subs(x, 4), sp.Rational(5, 3), "f'(4)")
-signes(fp, [-2, 0, 3.5], ["+", "-", "+"])
+import json
+import subprocess
+import sys
 
-# ---------------------------------------------------------------- figures
-eq((sp.Rational(1, 2)*x**2 + 1).subs(x, sp.Rational(16, 10)), sp.Rational(228, 100), "M3 sécantes")
-eq((sp.Rational(1, 2)*x**2 + 1).subs(x, sp.Rational(22, 10)), sp.Rational(342, 100), "M2 sécantes")
+for script, marque in (("verif_derivation.py", "toutes justes"), ("verif_ajouts_20261126.py", "TOUT EST JUSTE"), ("verif_ajouts_20261127.py", "TOUT EST JUSTE")):
+    res = subprocess.run([sys.executable, str(ICI / script)], capture_output=True, text=True, encoding="utf-8")
+    ok(res.returncode == 0 and marque in res.stdout, f"{script} : " + res.stdout[-600:] + res.stderr[-600:])
 
-# ---------------------------------------------------------------- finition 2026-11-02
-def tangente(f, a):
-    return sp.expand(d(f).subs(x, a)*(x - a) + f.subs(x, a))
+corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
+for b_ in EXOS.split("\n===\n"):
+    if "Id: " not in b_:
+        continue
+    cle = re.search(r"^Id: (\S+)$", b_, re.M).group(1)
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", b_)})
+    ok(sorted(int(p) for p in corr["exercices"].get(cle, {})) == nums, f"{cle} : images du texte {nums} ≠ correspondance")
+    for p, v in corr["exercices"].get(cle, {}).items():
+        ok((ICI / "figures" / "images" / v["fichier"]).exists(), f"{cle} : image absente {v['fichier']}")
+for genre, txt in (("cours", COURS), ("fiches", FICHE)):
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", txt)})
+    ok(sorted(int(p) for v in corr[genre].values() for p in v) == nums, f"{genre} : images {nums}")
+ok(TITRE == "Dérivation, variations et courbes représentatives", f"titre {TITRE}")
+ok(len(COURS) >= 14000, f"cours : {len(COURS)} caractères")
 
-# cours : enclos le long d'un mur
-A = x*(20 - 2*x)
-eq(sp.expand(A), 20*x - 2*x**2, "enclos A"); eq(d(A), 20 - 4*x, "enclos A'")
-eq(sp.solve(d(A), x)[0], 5, "enclos x=5"); eq(A.subs(x, 5), 50, "enclos 50")
-signes(d(A), [1, 8], ["+", "-"])
-eq(A.subs(x, 0), 0, "A(0)"); eq(A.subs(x, 10), 0, "A(10)")
-# cours : figure x + 1/x et y = 2
-eq((x + 1/x).subs(x, 1), 2, "x+1/x en 1")
-# 1369 B et C (figures)
-f = 2*x**2 - 8*x + 5
-eq(tangente(f, 3), 4*x - 13, "fig 1369 T"); eq(tangente(f, 2), -3, "fig 1369 tangente horizontale")
-g = -x**3 + 3*x**2 + 9*x - 5
-eq(g.subs(x, -1), -10, "fig g(-1)"); eq(g.subs(x, 3), 22, "fig g(3)")
-eq(g.subs(x, -4), 71, "g(-4)"); eq(g.subs(x, 6), -59, "g(6)")
-# 1371 B et C (figures)
-f = -x**2 + 6*x - 5
-eq(tangente(f, 1), 4*x - 4, "fig 1371 T"); eq(tangente(f, 3), 4, "fig 1371 horizontale")
-g = 2*x**3 - 3*x**2 - 12*x + 7
-eq(g.subs(x, -1), 14, "fig g(-1)=14"); eq(g.subs(x, 2), -13, "fig g(2)=-13")
-# 1373 : coût en centaines d'euros
-C = x**2 - 10*x + 50
-eq(C.subs(x, 5), 25, "C(5)"); eq(C.subs(x, 5)*100, 2500, "2500 euros"); eq(C.subs(x, 0), 50, "C(0)"); eq(C.subs(x, 15), 125, "C(15)")
-s = -t**2 + 6*t + 2
-eq(sp.diff(s, t).subs(t, 3), 0, "v(3)=0"); eq(s.subs(t, 3), 11, "s(3)=11"); eq(s.subs(t, 0), 2, "s(0)")
-# 1367 (figure)
-eq(tangente(x**2 - 4*x + 3, 2), -1, "fig 1367 y=-1")
-# 1372 (figure)
-f = (x**2 - 3)**2
-eq(f.subs(x, 0), 9, "f(0)=9"); eq(f.subs(x, sp.sqrt(3)), 0, "f(√3)=0")
-assert set(sp.solve(d(f), x)) == {0, sp.sqrt(3), -sp.sqrt(3)}; OK.append("f'=0")
-# 1370 B (figure) : (x-2)^3 + 5
-f = x**3 - 6*x**2 + 12*x - 3
-eq(sp.expand((x - 2)**3 + 5), f, "forme (x-2)^3+5"); eq(tangente(f, 2), 5, "fig 1370 y=5")
-V = 10*x**2 - x**3
-eq(V.subs(x, sp.Rational(20, 3)), sp.Rational(4000, 27), "Vmax"); assert abs(float(sp.Rational(4000, 27)) - 148.148) < 0.001
-eq(V.subs(x, 2), 32, "V(2)"); eq(V.subs(x, 8), 128, "V(8)")
-# 1374 C et D (figures)
-f = x**3 - 3*x**2 + 4
-eq(tangente(f, 1), -3*x + 5, "fig 1374 T"); eq(f.subs(x, 0), 4, "f(0)"); eq(f.subs(x, 2), 0, "f(2)")
-S = 2*sp.pi*r**2 + 1000/r
-r0 = (250/sp.pi)**sp.Rational(1, 3)
-assert abs(float(r0) - 4.3012701) < 1e-6 and abs(float(S.subs(r, r0)) - 348.73) < 0.01; OK.append("S(r0) figure")
-# nouveau-2 (figure)
-eq((x + 4/x).subs(x, 6), sp.Rational(20, 3), "f(6)")
 
-print(f"{len(OK)} vérifications : toutes justes.")
+# ================================================================ fin commune (outils/chaine/verif_pied.py)
+# Nombre et types d'exercices attendus : à adapter en tête du milieu si besoin, par exemple
+#   TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2   (5e → CP, 10 exercices)
+try:
+    TYPES_ATTENDUS
+except NameError:
+    TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 4 + ["Problème"] * 3 + ["Type bac"] * 2
+
+# ---------------------------------------------------------------- structure
+titres = [t_ for t_ in re.findall(r"^=== (.+)$", EXOS, re.M) if t_.strip()]
+n_exos = len(TYPES_ATTENDUS)
+ok(len(titres) == n_exos and len(set(titres)) == n_exos, f"{n_exos} titres uniques attendus, {len(titres)} trouvés")
+types = [t_.split(" - ")[0] for t_ in titres]
+ok(types == TYPES_ATTENDUS, f"types : {types}")
+ok(len(re.findall(r"^Id: ", EXOS, re.M)) == n_exos, "un Id par exercice")
+ok(f"Titre: Résumé : {TITRE}" in FICHE, "titre de la fiche = « Résumé : » + titre du cours")
+ok("Fiche de synthèse dans l’onglet Fiches !" in COURS, "renvoi à la fiche à la fin du cours")
+ok("SWEELCO" not in TOUT.upper(), "jamais le nom SWEELCO")
+ok("Erreur fréquente\nErreur fréquente" not in EXOS and "::: attention\nErreur fréquente :" not in EXOS,
+   "format des erreurs fréquentes : « ::: attention Erreur fréquente »")
+for bloc in EXOS.split("\n===\n"):
+    nums = sorted({int(n) for n in re.findall(r"\[IMAGE_(\d+)\]", bloc)})
+    ok(nums == list(range(1, len(nums) + 1)), f"images non continues : {nums}")
+    if "Id: " not in bloc:
+        continue
+    ident = re.search(r"Id: (\S+)", bloc).group(1)
+    enonce = bloc.split("Énoncé:")[1].split("Étapes:")[0]
+    etapes = bloc.split("Étapes:")[1].split("Solution:")[0]
+    sol = bloc.split("Solution:")[1]
+    ok(("[IMAGE_" in enonce) != (ident in SANS_FIGURE_ENONCE), f"{ident} : figure de l'énoncé (liste SANS_FIGURE_ENONCE)")
+    ok("[IMAGE_" in etapes or ident in globals().get("SANS_FIGURE_CORRIGE", set()), f"{ident} : corrigé sans schéma")
+    nq = len(re.findall(r"^\d+\. ", enonce, re.M))
+    sections = re.split(r"^## Question \d+ : ", etapes, flags=re.M)[1:]
+    ok(nq == len(sections) == len(re.findall(r"^\d+\. ", sol, re.M)), f"{ident} : {nq} questions, corrigé et solution alignés")
+    for k, sec in enumerate(sections, 1):
+        ok(sec.count("::: methode") >= 1 and sec.count("::: etape") >= 1 and sec.count("::: resultat") == 1,
+           f"{ident} Q{k} incomplète (méthode, étape, résultat)")
+        ok(sec.index("::: methode") < sec.index("::: etape") < sec.index("::: resultat"), f"{ident} Q{k} ordre")
+        ok("::: attention Erreur fréquente" in sec, f"{ident} Q{k} sans erreur fréquente")
+    ok("::: retenir" in etapes, f"{ident} : pas de « retenir » à la fin des étapes")
+for t_ in (COURS, FICHE, EXOS):
+    for ligne in t_.splitlines():
+        if ligne.startswith("|"):
+            ok(ligne.count("|") <= 4, f"tableau trop large pour le téléphone : {ligne}")
+
+
+# ---------------------------------------------------------------- largeur des formules et du code (téléphone)
+def visible(s):
+    # Une matrice s’affiche ligne sous ligne : sa largeur est celle de sa ligne la plus large, entre parenthèses
+    # (correctif du 26/11 : avant, toutes les lignes étaient comptées bout à bout, plus le mot « pmatrix »).
+    s = re.sub(r"\\begin\{([pbvBV]?matrix)\}(.*?)\\end\{\1\}",
+               lambda m: "(" + max(m.group(2).split("\\\\"), key=lambda l: len(re.sub(r"\s|&", "", l))).replace("&", " ") + ")", s, flags=re.S)
+    s = re.sub(r"\\(begin|end)\{[a-zA-Z*]+\}", "", s)
+    s = re.sub(r"\\(mathrm|text|ce|operatorname)\{([^{}]*)\}", r"\2", s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                   lambda m: m.group(1) if len(m.group(1)) > len(m.group(2)) else m.group(2), s)
+    s = re.sub(r"\\(times|cdot|approx|leq|geq|le|ge|lt|gt|quad|qquad|longrightarrow|rightarrow|to|iff)\b", " x ", s)
+    s = re.sub(r"\\(eta|Delta|rho|tau|lambda|sigma|mu|pi|theta|omega|alpha|beta|gamma|varphi|phi|Pi|varepsilon|ell)\b", "x", s)
+    s = re.sub(r"\\(sin|cos|tan|log|ln|exp|sum)\b", "fff", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{,}", ",").replace("->", ">")
+    s = re.sub(r"[{}&^_\\]", "", s)
+    return len(s.replace(" ", ""))
+
+
+larges = []
+for nom, t_ in (("cours", COURS), ("fiche", FICHE), ("exercices", EXOS)):
+    for m in re.finditer(r"\$\$(.*?)\$\$", t_, re.S):
+        for ligne in m.group(1).split("\\\\"):
+            ligne = ligne.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "")
+            if visible(ligne) > 30:
+                larges.append(f"{nom} ({visible(ligne)}) : {ligne.strip()[:110]}")
+            OK[0] += 1
+    sans = re.sub(r"```.*?```", "", re.sub(r"\$\$.*?\$\$", "", t_, flags=re.S), flags=re.S)
+    for m in re.finditer(r"\$([^$\n]+)\$", sans):
+        if visible(m.group(1)) > 28:
+            larges.append(f"{nom} en ligne ({visible(m.group(1))}) : {m.group(1)[:110]}")
+        OK[0] += 1
+ok(not larges, "formules trop larges pour le téléphone :\n" + "\n".join(larges))
+for code in BLOCS_PYTHON:
+    for ligne in code.splitlines():
+        ok(len(ligne) <= 36, f"ligne de code trop longue (> 36) : {ligne!r}")
+
+print(f"TOUT EST JUSTE : {OK[0]} contrôles.")

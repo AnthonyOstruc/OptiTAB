@@ -84,3 +84,14 @@ Les 11 titres sans majuscules abusives, au format « Type - Sujet » ; le « DS-
 - `verif_nombres-complexes.py` : 144 vérifications, toutes justes (+ 21 pour les valeurs des nouvelles figures).
 - `figures_livre.py` : 30/30, 0 erreur, 0 avertissement.
 - `verifier_notion.py --navigateur` : OK, 0 problème. Aucune chaîne `aligned` cassée (contrôle des parenthèses ligne à ligne sur cours, fiche, exercices).
+
+## Reprise des schémas — 17/11 17 h 56
+1 schéma au cours (partie I) : cycle des puissances de i (×i : 1, i, −1, −i), i^2026 = −1
+
+## Découpage des maths expertes — 26/11 (11 h 11 → 11 h 39)
+- Notion RENOMMÉE « Nombres complexes : point de vue algébrique » (notion, cours 108, fiche 47 ; outils/renommer_notion.py, sauvegarde renommer_notion_102_*.json). Sauvegarde du chapitre complet d'avant : sauvegardes/avant_decoupage_20261126/ (dont l'ancien verif_nombres-complexes.py).
+- Cours 108 recentré (≈ 16 700 car.) : parties I (forme algébrique) et V (équations polynomiales) gardées, + « III. Méthodes pour les devoirs » (racine évidente, identité cachée z⁴ + 4, bicarrée, racines conjuguées, vrai ou faux) et « IV. Erreurs fréquentes ». Parties II-IV et VI → 563 et 564.
+- Fiche 47 réécrite (algébrique seulement).
+- Exercices : 954, 955, 958 gardés et complétés (EF à chaque question) ; 956, 957, 960, 961 → 563 ; 959, 962, 963, 1133 → 564 ; 7 nouveaux 7148-7154 (équations avec z̄, puissances de i et binôme, équations se ramenant au second degré, degré 3 par racine évidente, racines conjuguées et j, DS z⁴ + 4 et carré, DS vrai ou faux).
+- Contrôles : verif_algebrique.py (47 calculs), verif_102 (1 577 contrôles), pédagogie conforme. Figures nouvelles f102_conjugues, f102_carre_z4.
+- À SURVEILLER : la page gratuite « terminale/nombres-complexes » (chapitresLies de 3 formulaires) vient de l'ancien catalogue (04/11) ; depuis la bascule du 25/11 les maths expertes ne sont plus dans le contexte Terminale : au prochain rafraîchissement du catalogue, vérifier ces liens (et SLUGS_FIGES).

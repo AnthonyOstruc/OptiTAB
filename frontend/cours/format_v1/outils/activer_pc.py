@@ -21,8 +21,11 @@ from curriculum.models import Matiere, MatiereContexte, Notion
 SORTIE = Path(r"c:\Users\SWEELCO-AT\Desktop\SWINDER\OptiTABV2\frontend\cours\format_v1\sauvegardes")
 ids = [int(a) for a in sys.argv[1:] if a.isdigit()]
 matiere = Matiere.objects.get(id=5)
-ctx = MatiereContexte.objects.get(id=55)
-notions = list(Notion.objects.filter(id__in=ids, theme__contexte=ctx).select_related("theme"))
+# contexte déduit des notions (55 = Terminale, 56 = Première), toujours dans la matière 5
+notions = list(Notion.objects.filter(id__in=ids, theme__contexte__matiere=matiere).select_related("theme"))
+ctxs = {n.theme.contexte_id for n in notions}
+assert len(ctxs) == 1, f"notions de plusieurs classes ou hors physique-chimie : {ctxs}"
+ctx = MatiereContexte.objects.get(id=ctxs.pop())
 themes = {n.theme for n in notions}
 avant = {
     "matiere": {matiere.id: matiere.est_actif}, "contexte": {ctx.id: ctx.est_actif},

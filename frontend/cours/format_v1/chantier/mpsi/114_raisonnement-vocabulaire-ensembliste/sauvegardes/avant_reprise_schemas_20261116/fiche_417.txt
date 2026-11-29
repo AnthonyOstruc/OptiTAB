@@ -1,0 +1,87 @@
+Titre: Résumé : Raisonnement et vocabulaire ensembliste
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : logique, raisonnements, récurrences, ensembles, applications, relations. Programme de MPSI / MP2I.
+:::
+
+## I. Logique
+
+| Proposition | Sa négation |
+|---|---|
+| $P$ et $Q$ | $\text{non}(P)$ ou $\text{non}(Q)$ |
+| $P$ ou $Q$ | $\text{non}(P)$ et $\text{non}(Q)$ |
+| $P \Rightarrow Q$ | $P$ et $\text{non}(Q)$ |
+| $\forall x \in E,\ P(x)$ | $\exists x \in E,\ \text{non}\big(P(x)\big)$ |
+| $\exists x \in E,\ P(x)$ | $\forall x \in E,\ \text{non}\big(P(x)\big)$ |
+
+1. $P \Rightarrow Q$ est fausse seulement si $P$ est vraie et $Q$ fausse ; elle équivaut à « $\text{non}(P)$ ou $Q$ ».
+2. **Contraposée** $\text{non}(Q) \Rightarrow \text{non}(P)$ : équivalente à $P \Rightarrow Q$. **Réciproque** $Q \Rightarrow P$ : pas forcément vraie.
+3. Si $P \Rightarrow Q$ : $Q$ est une condition **nécessaire** pour $P$ (il faut), $P$ une condition **suffisante** pour $Q$ (il suffit).
+4. On n’échange jamais $\forall$ et $\exists$ : dans « $\forall x,\ \exists y$ », $y$ peut dépendre de $x$.
+
+## II. Raisonnements
+
+| Raisonnement | Principe |
+|---|---|
+| Direct | supposer $P$, en déduire $Q$ |
+| Contraposée | montrer $\text{non}(Q) \Rightarrow \text{non}(P)$ |
+| Absurde | supposer $\text{non}(P)$, obtenir une contradiction |
+| Disjonction de cas | des cas qui couvrent tout, conclure dans chacun |
+| Analyse-synthèse | analyse : candidats (unicité) ; synthèse : vérification (existence) |
+| Contre-exemple | un seul suffit pour réfuter un « pour tout » |
+
+::: formule Récurrences (rang de départ $n_0$)
+- **Simple** : $P(n_0)$ et, pour tout $n \ge n_0$, $P(n) \Rightarrow P(n + 1)$.
+- **Double** : $P(n_0)$, $P(n_0 + 1)$ et « $P(n)$ et $P(n + 1)$ » $\Rightarrow P(n + 2)$.
+- **Forte** : $P(n_0)$ et « $P(n_0), \dots, P(n)$ » $\Rightarrow P(n + 1)$.
+:::
+
+[IMAGE_1]
+
+## III. Ensembles
+
+1. $A \subset B$ : « soit $x \in A$, montrons $x \in B$ » ; $A = B \iff (A \subset B$ et $B \subset A)$.
+2. $X \in \mathcal{P}(E) \iff X \subset E$ ; $\mathcal{P}(\{1, 2, 3\})$ a $8$ éléments. Ne pas confondre $1 \in E$, $\{1\} \subset E$, $\{1\} \in \mathcal{P}(E)$.
+3. De Morgan : $\overline{A \cup B} = \overline{A} \cap \overline{B}$ et $\overline{A \cap B} = \overline{A} \cup \overline{B}$ ; $A \setminus B = A \cap \overline{B}$.
+4. Distributivité : $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ et $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+5. $E \times F$ : couples **ordonnés** $(x, y)$. Partition : parties non vides, deux à deux disjointes, de réunion $E$.
+
+[IMAGE_2]
+
+## IV. Applications $f : E \to F$
+
+1. $f(A) = \{f(x) \mid x \in A\}$ ; $x \in f^{-1}(B) \iff f(x) \in B$ (même si $f$ n’est pas bijective).
+2. **Injective** : $f(x) = f(x') \Rightarrow x = x'$ (au plus un antécédent).
+3. **Surjective** : $\forall y \in F,\ \exists x \in E,\ y = f(x)$ (au moins un antécédent).
+4. **Bijective** : $f(x) = y$ a une unique solution pour tout $y \in F$ ; c’est elle, $f^{-1}(y)$.
+5. Composées d’injections : injective ; de surjections : surjective ; $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+6. $f$ bijective $\iff$ il existe $g$ telle que $g \circ f = \mathrm{Id}_E$ et $f \circ g = \mathrm{Id}_F$ (alors $g = f^{-1}$).
+
+[IMAGE_3]
+
+## V. Relations binaires
+
+| Relation | Propriétés |
+|---|---|
+| d’équivalence | réflexive, symétrique, transitive |
+| d’ordre | réflexive, antisymétrique, transitive |
+
+1. Les classes d’équivalence $\mathrm{cl}(x) = \{y \in E \mid x\,\mathcal{R}\,y\}$ forment une partition de $E$.
+2. $x \equiv y\ [c] \iff \exists k \in \mathbb{Z},\ x - y = kc$ (congruence modulo un réel $c \gt 0$).
+3. Ordre total : deux éléments toujours comparables ($\le$ sur $\mathbb{R}$) ; sinon partiel ($\subset$, divisibilité sur $\mathbb{N}^*$).
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Nier $P \Rightarrow Q$ par une implication, ou confondre réciproque et contraposée.
+2. Oublier la synthèse dans une analyse-synthèse.
+3. Supposer « $P(n)$ vraie pour tout $n$ » dans l’hérédité ; oublier l’initialisation.
+4. Écrire $f^{-1}$ (application) pour une $f$ non bijective : seule l’image réciproque $f^{-1}(B)$ existe toujours.
+5. Croire que $f(A \cap A') = f(A) \cap f(A')$ : seule l’inclusion $\subset$ est toujours vraie.
+6. Conclure « non injective » ou « non surjective » sans contre-exemple explicite.
+:::
+
+::: remarque Réflexe
+Pour un énoncé « pour tout… il existe… », je commence par « Soit $x \in E$ », puis je construis l’objet qui convient.
+:::

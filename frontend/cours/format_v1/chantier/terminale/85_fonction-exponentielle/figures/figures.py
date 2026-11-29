@@ -418,3 +418,121 @@ XLAB.update(XLAB_AJOUT)
 # sont vides ; sans fond, elles ne laissent plus de petit carré blanc sur la grille ou une courbe.
 for _nom in XLAB:
     FIGURES[_nom] = FIGURES[_nom].replace(r"\begin{axis}[", r"\begin{axis}[xticklabel style={fill=none}, ", 1)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cloche():
+    s = [r"\begin{tikzpicture}[x=1.1cm,y=2.4cm,line cap=round]",
+         r"\draw[otRule,line width=.35pt] (-3,0) grid[xstep=1,ystep=.5] (3,1.25);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-3.1,0) -- (3.3,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,0) -- (0,1.38) node[anchor=south,text=otMuted] {$y$};",
+         r"\draw[otNavy,line width=1.4pt,domain=-3:3,samples=120] plot (\x,{exp(-\x*\x)});",
+         r"\fill[otGreenDark] (0,1) circle (2.4pt);",
+         r"\node[anchor=south west,text=otGreenDark,font=\small] at (.08,1.02) {maximum $e^0 = 1$};",
+         r"\node[anchor=south,text=otGreenDark,font=\small,align=center] at (-1.9,.62) {croissante\\($u' = -2x > 0$)};",
+         r"\node[anchor=south,text=otOrange!85!black,font=\small,align=center] at (1.9,.62) {décroissante\\($u' = -2x < 0$)};",
+         r"\node[anchor=north,text=otMuted,font=\small] at (-2,-.03) {$-2$};",
+         r"\node[anchor=north,text=otMuted,font=\small] at (2,-.03) {$2$};",
+         r"\node[anchor=north,text=otInk,font=\small] at (0,-.2) {$\lim\limits_{x \to \pm\infty} e^{-x^2} = 0$ : l'axe des abscisses est asymptote};",
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["cours_cloche"] = cloche()
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+# 1216 réécrit en « Type bac » : f(x) = (x + 2) e^(-x), tangente T en A(0 ; 2) passant par B(2 ; 0).
+import math as _m
+
+F_TB = lambda x: (x + 2) * _m.exp(-x)
+_AXE = r"""\begin{axis}[otWeb, width=7.2cm, height=5cm, xmin=-2.5, xmax=5.4, ymin=-1.2, ymax=3.4,
+  xtick={-2,-1,1,2,3,4,5}, ytick={-1,1,2,3}, yticklabels={$-1$,$1$,,$3$}]
+  \addplot[courbe, domain=-2.08:5.2, samples=200] {(x+2)*exp(-x)};
+  \addplot[otGreen, line width=1.1pt, domain=-1:3.2] {2-x};
+  \node[anchor=south,text=otNavy,inner sep=1.5pt] at (axis cs:4.3,0.3) {$\mathcal{C}_f$};"""
+
+FIGURES["tb85_enonce"] = r"""
+\begin{tikzpicture}
+""" + _AXE + r"""
+  \pnt[otNavy]{0}{2} \pnt[otNavy]{2}{0}
+  \node[anchor=south west,inner sep=2pt] at (axis cs:0.05,2.05) {$A$};
+  \node[anchor=south west,inner sep=2pt] at (axis cs:2.05,0.05) {$B$};
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:3.2,-0.3) {$T$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["tb85_pente"] = r"""
+\begin{tikzpicture}
+""" + _AXE + r"""
+  \draw[otOrange!85!black,line width=1pt,-{Stealth[length=2mm]}] (axis cs:0,2) -- (axis cs:2,2);
+  \draw[otOrange!85!black,line width=1pt,-{Stealth[length=2mm]}] (axis cs:2,2) -- (axis cs:2,0.05);
+  \node[anchor=south,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:1,2.02) {$+2$};
+  \node[anchor=west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:2.05,1) {$-2$};
+  \pnt[otNavy]{0}{2} \pnt[otNavy]{2}{0}
+  \node[anchor=east,inner sep=2pt] at (axis cs:-0.05,2.1) {$A$};
+  \node[anchor=north east,inner sep=2pt] at (axis cs:1.97,-0.05) {$B$};
+  \node[anchor=south west,text=otGreenDark,inner sep=1.5pt] at (axis cs:2.6,2.0) {pente $\frac{-2}{2} = -1$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["tb85_convexite"] = r"""
+\begin{tikzpicture}
+""" + _AXE + r"""
+  \fill[otGreenDark] (axis cs:0,2) circle (2.4pt);
+  \node[anchor=south west,text=otGreenDark,inner sep=2pt] at (axis cs:0.08,2.05) {inflexion $A$};
+  \node[anchor=north,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:-0.9,0.9) {concave};
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:2.3,1.0) {convexe};
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:3.2,-0.3) {$T$};
+\end{axis}
+\end{tikzpicture}"""
+
+_ALPHA = -1.8414056604369606
+_BETA = 1.1461932206205825
+FIGURES["tb85_solutions"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.2cm, height=5cm, xmin=-2.5, xmax=5.4, ymin=-1.2, ymax=3.4,
+  xtick={-2,-1,1,2,3,4,5}, xticklabels={}, ytick={-1,1,2,3}, yticklabels={$-1$,$1$,,$3$}]
+  \addplot[courbe, domain=-2.08:5.2, samples=200] {(x+2)*exp(-x)};
+  \draw[seuil] (axis cs:-2.4,1) -- (axis cs:5.3,1);
+  \draw[guide] (axis cs:""" + f"{_ALPHA:.4f}" + r""",0) -- (axis cs:""" + f"{_ALPHA:.4f}" + r""",1);
+  \draw[guide] (axis cs:""" + f"{_BETA:.4f}" + r""",0) -- (axis cs:""" + f"{_BETA:.4f}" + r""",1);
+  \pnt[otGreenDark]{""" + f"{_ALPHA:.4f}" + r"""}{1} \pnt[otGreenDark]{""" + f"{_BETA:.4f}" + r"""}{1}
+  \node[anchor=north,text=otGreenDark,inner sep=1.5pt] at (axis cs:""" + f"{_ALPHA:.4f}" + r""",-0.05) {$\alpha$};
+  \node[anchor=north,text=otGreenDark,inner sep=1.5pt] at (axis cs:""" + f"{_BETA:.4f}" + r""",-0.05) {$\beta$};
+  \node[anchor=south east,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:5.3,1.05) {$y=1$};
+  \pnt[otNavy]{-1}{2.71828}
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:-1.2,3.0) {maximum $e$};
+\end{axis}
+\end{tikzpicture}"""
+
+# cours, partie VI : lecture graphique de g(x) = (1 - x) e^x (tangente horizontale en 0, inflexion en -1)
+FIGURES["cours_lecture_graphique"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.2cm, height=4.6cm, xmin=-4.4, xmax=1.6, ymin=-0.9, ymax=1.5,
+  xtick={-4,-3,-2,-1,1}, ytick={1}]
+  \addplot[courbe, domain=-4.3:1.25, samples=200] {(1-x)*exp(x)};
+  \addplot[otGreen, line width=1.1pt, domain=-0.9:1.0] {1};
+  \addplot[otOrange, line width=1pt, domain=-2.4:0.2] {2/e + (x+1)/e};
+  \pnt[otGreenDark]{0}{1} \pnt[otOrange!85!black]{-1}{0.7358}
+  \node[anchor=north west,align=left,inner sep=1.5pt,font=\otRegular\fontsize{9}{11}\selectfont] at (axis cs:-4.3,-0.25)
+    {\textcolor{otGreenDark}{vert : tangente en $0$}\\\textcolor{otOrange!85!black}{orange : tangente en $-1$}};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:-1.9,0.62) {$\mathcal{C}_g$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1208 Q4 : e^(-x) = 1 / e^x (courbes symétriques par rapport à l'axe des ordonnées)
+FIGURES["ex1208_inverse"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.6cm, xmin=-2.4, xmax=2.4, ymin=-0.3, ymax=4.4,
+  xtick={-2,-1,1,2}, ytick={1,2,3,4}, yticklabels={,$2$,$3$,$4$}]
+  \addplot[courbe, domain=-2.3:1.45, samples=150] {exp(x)};
+  \addplot[otOrange, line width=1.3pt, domain=-1.45:2.3, samples=150] {exp(-x)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,2.71828);
+  \pnt[otNavy]{1}{2.71828} \pnt[otOrange!85!black]{1}{0.36788}
+  \node[anchor=west,text=otNavy,inner sep=1.5pt] at (axis cs:1.05,2.75) {$e$};
+  \node[anchor=south west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:1.05,0.42) {$\frac{1}{e}$};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:1.4,3.9) {$y=e^x$};
+  \node[anchor=north east,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:-1.55,3.4) {$y=e^{-x}$};
+\end{axis}
+\end{tikzpicture}"""

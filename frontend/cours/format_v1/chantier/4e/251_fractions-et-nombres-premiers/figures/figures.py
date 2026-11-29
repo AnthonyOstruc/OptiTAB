@@ -506,3 +506,35 @@ def piece(corrige):
 
 FIGURES["piece_enonce"] = piece(False)
 FIGURES["piece_corrige"] = piece(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def egales():
+    s = somme_barres([
+        (r"$\dfrac{2}{3}$", [BLEU] * 2),
+        (r"$\dfrac{2 \times 2}{3 \times 2} = \dfrac{4}{6}$", [BLEU] * 4),
+        (r"$\dfrac{2 \times 4}{3 \times 4} = \dfrac{8}{12}$", [BLEU] * 8),
+    ], 3).split("\n")
+    # les barres 2 et 3 ont 6 et 12 parts : on les redessine
+    s = [l for l in s if l not in ("\\end{tikzpicture}",)]
+    out = [r"\begin{tikzpicture}"]
+    for i, (lab, n, k) in enumerate(((r"$\dfrac{2}{3}$", 3, 2),
+                                     (r"$\dfrac{2 \times 2}{3 \times 2} = \dfrac{4}{6}$", 6, 4),
+                                     (r"$\dfrac{2 \times 4}{3 \times 4} = \dfrac{8}{12}$", 12, 8))):
+        y = -1.0 * i
+        out.append(barre(0, y, 4.8, .6, n, [BLEU] * k))
+        out.append(r"\node[anchor=east,text=otInk] at (-.2,%s) {%s};" % (f(y + .3), lab))
+    out.append(r"\draw[otGreenDark,line width=.9pt,dash pattern=on 3pt off 2pt] (3.2,.75) -- (3.2,-2.15);")
+    out.append(r"\node[anchor=north,text=otGreenDark,align=center] at (2.4,-2.2) {même longueur coloriée :\\les trois fractions sont égales};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+FIGURES["cours_egales"] = egales()
+
+FIGURES["ex2519_q4_corrige"] = somme_barres([
+    (r"$\dfrac{1}{3} = \dfrac{4}{12}$", [BLEU] * 4),
+    (r"$\dfrac{1}{4} = \dfrac{3}{12}$", [ORANGE] * 3),
+    (r"\textcolor{otGreenDark}{$\dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{12}$}", [None] * 3 + [VERT]),
+], 12)

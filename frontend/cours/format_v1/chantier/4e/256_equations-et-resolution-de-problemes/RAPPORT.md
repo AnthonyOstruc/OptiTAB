@@ -40,3 +40,9 @@ Programme de 4e (cycle 4) : tester si un nombre est solution, résoudre une équ
 
 - 2612 utilise la double distributivité $(x + 4)(x - 2)$ : elle est au programme de 4e sur le site (notion 255, partie V), et les $x^2$ s'éliminent.
 - Les cas « aucune solution » et « tous les nombres » sont présentés en remarque (cours) et travaillés en Découverte (2603) : extension naturelle du premier degré, sans exigence supplémentaire.
+
+## Reprise des schémas — 17/11 13 h 10
+2 schémas : corrigés 2606 Q6 (x + 10 = 3x en barres) et 2617 Q3 (notes et écarts à la moyenne 12). Le cours a déjà la balance (partie II) et les barres de partage (partie IV) ; résolutions purement algébriques : pas de schéma utile
+
+## Passe finale — 18/11 08 h 50
+21 exercices, calculs refaits (sympy) + 222 contrôles, aucun résultat faux (les « 0 = 4 » signalés sont des conclusions justes : équation sans solution) ; égalité fausse (2604) et équation mal posée (2616) des erreurs fréquentes réécrites en mots ; 1 erreur fréquente ajoutée (2612) ; schémas vérifiés (balances, âges, angles, poursuite à vélo), aucun à refaire

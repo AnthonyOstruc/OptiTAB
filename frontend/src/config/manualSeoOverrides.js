@@ -1,15 +1,16 @@
 import { normalizePathname } from '../composables/useDynamicSeo.js'
+import { vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout } from './vitrineContent.js'
 
 export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
+  // Accueil : titre et description suivent la liste des matières (config/vitrineContent.js).
   '/': {
-    title: 'Cours de maths en ligne et exercices corrigés | OptiTAB',
-    description:
-      'Cours de maths clairs, fiches de synthèse et plus de 3 300 exercices corrigés pas à pas, du CE2 à la Terminale. Essai gratuit, sans carte bancaire.',
+    title: vitrineSeoAccueil.titre,
+    description: vitrineSeoAccueil.description,
     type: 'service',
-    level: 'CE2 a Terminale',
-    subject: 'mathematiques',
-    notion: 'plateforme maths',
-    primaryKeyword: 'cours de maths en ligne',
+    level: 'CP a Terminale',
+    subject: 'mathematiques et physique-chimie',
+    notion: 'plateforme de cours en ligne',
+    primaryKeyword: 'cours de maths et physique-chimie en ligne',
     searchIntent: 'apprendre'
   },
   '/cours-particuliers': {
@@ -24,14 +25,13 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     searchIntent: 'trouver un cours particulier'
   },
   '/tarifs': {
-    title: 'Tarifs : abonnement maths en ligne sans engagement | OptiTAB',
-    description:
-      'Pass 24 h, abonnement à la semaine ou au mois : accède aux cours, fiches et exercices corrigés de ta classe dès 3,99 €. Sans engagement, annulable à tout moment.',
+    title: vitrineSeoTarifs.titre,
+    description: vitrineSeoTarifs.description,
     type: 'service',
-    level: 'college a prepa',
-    subject: 'mathematiques',
+    level: 'CP a prepa',
+    subject: 'mathematiques et physique-chimie',
     notion: 'tarifs',
-    primaryKeyword: 'tarifs cours de maths en ligne',
+    primaryKeyword: 'tarifs cours de maths et physique-chimie en ligne',
     searchIntent: 'comparer une offre'
   },
   '/ressources-gratuites': {
@@ -79,14 +79,13 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     searchIntent: 'reviser'
   },
   '/about': {
-    title: 'À propos d’OptiTAB : notre histoire et notre méthode',
-    description:
-      'OptiTAB est né de plus de 15 ans de cours particuliers : des cours clairs, des fiches de synthèse et des exercices corrigés pas à pas, du CE2 à la Terminale.',
+    title: vitrineSeoAbout.titre,
+    description: vitrineSeoAbout.description,
     type: 'service',
-    level: 'college a prepa',
-    subject: 'mathematiques',
+    level: 'CP a prepa',
+    subject: 'mathematiques et physique-chimie',
     notion: 'methode pedagogique',
-    primaryKeyword: 'methode cours de maths',
+    primaryKeyword: 'a propos optitab',
     searchIntent: 'comprendre'
   },
   '/contact': {

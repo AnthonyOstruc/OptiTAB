@@ -1,2643 +1,1172 @@
-=== Découverte - Penser et programmer par blocs - 10. Répéter une séquence pour tracer un rectangle
-Id: 3113
-Difficulté: easy
-Image: v1_n280_ex3113_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 40 pas ; tourner à gauche de 90° ; avancer de 20 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 40 pas
-    tourner à gauche de 90°
-    avancer de 20 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 40 puis 20 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-40, 20, 40, 20 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 40 et 20 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(40+20)=120
-$$
-:::
-
-::: resultat
-120 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 20 par 40 (ou remplacer 40 par 20). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 20 par 40 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 40, 20, 40, 20 pas.
-4. Un rectangle de dimensions 40 et 20 pas.
-5. 120 pas ; le lutin revient au point A.
-6. Remplacer la longueur 20 par 40 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 11. Lire une donnée et prévoir une sortie
-Id: 3114
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 3 × réponse + 6 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((3 × réponse) + 6)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 5 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 3 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 3 fois ce nombre, plus 6.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 5 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $5$ : remplacer uniquement le bloc réponse donne $3\times5+6$.
-:::
-
-::: resultat
-$\displaystyle 3\times 5+6$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 3\times 5+6=21
-$$
-:::
-
-::: resultat
-21.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 3\times0+6=6
-$$
-:::
-
-::: resultat
-6.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 3 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 3(5+6)=33
-$$
-:::
-
-::: resultat
-33.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $5$, les sorties $21$ et $33$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 21, le second 33 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 3 fois ce nombre, plus 6.
-2. $\displaystyle 3\times 5+6$.
-3. 21.
-4. 6.
-5. 33.
-6. Non : le premier affiche 21, le second 33 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 13. Répéter une séquence pour tracer un rectangle
-Id: 3116
-Difficulté: easy
-Image: v1_n280_ex3116_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 55 pas ; tourner à gauche de 90° ; avancer de 20 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 55 pas
-    tourner à gauche de 90°
-    avancer de 20 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 55 puis 20 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-55, 20, 55, 20 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 55 et 20 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(55+20)=150
-$$
-:::
-
-::: resultat
-150 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 20 par 55 (ou remplacer 55 par 20). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 20 par 55 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 55, 20, 55, 20 pas.
-4. Un rectangle de dimensions 55 et 20 pas.
-5. 150 pas ; le lutin revient au point A.
-6. Remplacer la longueur 20 par 55 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 15. Lire une donnée et prévoir une sortie
-Id: 3118
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 4 × réponse + 3 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((4 × réponse) + 3)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 2 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 4 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 4 fois ce nombre, plus 3.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 2 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $2$ : remplacer uniquement le bloc réponse donne $4\times2+3$.
-:::
-
-::: resultat
-$\displaystyle 4\times 2+3$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 4\times 2+3=11
-$$
-:::
-
-::: resultat
-11.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 4\times0+3=3
-$$
-:::
-
-::: resultat
-3.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 4 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 4(2+3)=20
-$$
-:::
-
-::: resultat
-20.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $2$, les sorties $11$ et $20$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 11, le second 20 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 4 fois ce nombre, plus 3.
-2. $\displaystyle 4\times 2+3$.
-3. 11.
-4. 3.
-5. 20.
-6. Non : le premier affiche 11, le second 20 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 16. Programmer le tracé d’un carré
-Id: 3119
-Difficulté: easy
-Image: v1_n280_ex3119_2_carre.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part d’un point A, orienté vers la droite, stylo baissé. Il exécute : « répéter 4 fois : avancer de 20 pas ; tourner à gauche de 90° ». Un pas est une unité de longueur.
-
-Transcription textuelle des blocs :
-```console
-répéter 4 fois :
-    avancer de 20 pas
-    tourner à gauche de 90°
-```
-
-1. Combien de déplacements le programme exécute-t-il ?
-2. Quelle distance totale le lutin parcourt-il ?
-3. Quel angle total a-t-il tourné ?
-4. Quelle figure obtient-on ? Justifier.
-5. Quelle est la position et l’orientation finales du lutin ?
-6. On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien de déplacements le programme exécute-t-il ?
-
-::: methode
-La boucle répète son contenu quatre fois ; il y a une instruction avancer par tour.
-:::
-
-::: etape Compter les instructions répétées
-Une instruction avancer par répétition et quatre répétitions donnent 1 × 4 = 4 déplacements.
-:::
-
-::: resultat
-4 déplacements.
-:::
-
-## Question 2 : Quelle distance totale le lutin parcourt-il ?
-
-::: methode
-Additionner les quatre déplacements de même longueur. Cette distance est le périmètre du tracé.
-:::
-
-::: etape Additionner les déplacements
-$$
- 4\times 20=80
-$$
-:::
-
-::: resultat
-80 pas.
-:::
-
-## Question 3 : Quel angle total a-t-il tourné ?
-
-::: methode
-Une rotation de 90° est exécutée à chaque tour de boucle, y compris le dernier.
-:::
-
-::: etape Convertir une fréquence en angle
-$$
- 4\times90=360
-$$
-:::
-
-::: resultat
-360°, soit un tour complet.
-:::
-
-## Question 4 : Quelle figure obtient-on ? Justifier.
-
-::: methode
-Quatre côtés égaux sont tracés avec quatre angles droits. Après quatre déplacements, le lutin revient au point de départ.
-:::
-
-::: etape Identifier les côtés et les angles
-Les quatre segments ont la même longueur. Chaque changement de direction de 90° crée un angle droit ; le quatrième segment ferme la figure.
-:::
-
-::: resultat
-Un carré de côté 20 pas.
-:::
-
-## Question 5 : Quelle est la position et l’orientation finales du lutin ?
-
-::: methode
-Suivre les déplacements droite, haut, gauche, bas ; la quatrième rotation ramène l’orientation initiale.
-:::
-
-::: etape Suivre position et orientation
-On avance successivement à droite, vers le haut, à gauche et vers le bas. Les déplacements opposés se compensent ; les quatre rotations reconstituent un tour complet.
-:::
-
-::: resultat
-Au point A, orienté vers la droite.
-:::
-
-## Question 6 : On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-::: methode
-Une rotation sans déplacement ne dessine pas de segment ; elle modifie seulement l’orientation du lutin.
-:::
-
-::: etape Distinguer tracé et direction
-Le quatrième segment a déjà ramené le lutin en A. Avant la dernière rotation il est dirigé vers le bas ; supprimer cette seule rotation conserve le tracé et la position, mais change la direction finale.
-:::
-
-::: resultat
-Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Distinguer le dessin, la position et l’orientation. Une boucle compacte plusieurs instructions, mais chaque instruction est exécutée dans l’ordre.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. 4 déplacements.
-2. 80 pas.
-3. 360°, soit un tour complet.
-4. Un carré de côté 20 pas.
-5. Au point A, orienté vers la droite.
-6. Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 17. Répéter une séquence pour tracer un rectangle
-Id: 3120
-Difficulté: easy
-Image: v1_n280_ex3120_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 40 pas ; tourner à gauche de 90° ; avancer de 25 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 40 pas
-    tourner à gauche de 90°
-    avancer de 25 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 40 puis 25 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-40, 25, 40, 25 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 40 et 25 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(40+25)=130
-$$
-:::
-
-::: resultat
-130 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 25 par 40 (ou remplacer 40 par 25). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 25 par 40 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 40, 25, 40, 25 pas.
-4. Un rectangle de dimensions 40 et 25 pas.
-5. 130 pas ; le lutin revient au point A.
-6. Remplacer la longueur 25 par 40 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 18. Lire une donnée et prévoir une sortie
-Id: 3121
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 4 × réponse + 6 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((4 × réponse) + 6)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 5 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 4 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 4 fois ce nombre, plus 6.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 5 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $5$ : remplacer uniquement le bloc réponse donne $4\times5+6$.
-:::
-
-::: resultat
-$\displaystyle 4\times 5+6$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 4\times 5+6=26
-$$
-:::
-
-::: resultat
-26.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 4\times0+6=6
-$$
-:::
-
-::: resultat
-6.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 4 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 4(5+6)=44
-$$
-:::
-
-::: resultat
-44.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $5$, les sorties $26$ et $44$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 26, le second 44 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 4 fois ce nombre, plus 6.
-2. $\displaystyle 4\times 5+6$.
-3. 26.
-4. 6.
-5. 44.
-6. Non : le premier affiche 26, le second 44 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 1. Lire une donnée et prévoir une sortie
-Id: 3104
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 2 × réponse + 3 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((2 × réponse) + 3)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 2 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 2 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 2 fois ce nombre, plus 3.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 2 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $2$ : remplacer uniquement le bloc réponse donne $2\times2+3$.
-:::
-
-::: resultat
-$\displaystyle 2\times 2+3$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 2\times 2+3=7
-$$
-:::
-
-::: resultat
-7.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 2\times0+3=3
-$$
-:::
-
-::: resultat
-3.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 2 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 2(2+3)=10
-$$
-:::
-
-::: resultat
-10.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $2$, les sorties $7$ et $10$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 7, le second 10 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 2 fois ce nombre, plus 3.
-2. $\displaystyle 2\times 2+3$.
-3. 7.
-4. 3.
-5. 10.
-6. Non : le premier affiche 7, le second 10 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 20. Répéter une séquence pour tracer un rectangle
-Id: 3123
-Difficulté: easy
-Image: v1_n280_ex3123_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 55 pas ; tourner à gauche de 90° ; avancer de 25 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 55 pas
-    tourner à gauche de 90°
-    avancer de 25 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 55 puis 25 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-55, 25, 55, 25 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 55 et 25 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(55+25)=160
-$$
-:::
-
-::: resultat
-160 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 25 par 55 (ou remplacer 55 par 25). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 25 par 55 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 55, 25, 55, 25 pas.
-4. Un rectangle de dimensions 55 et 25 pas.
-5. 160 pas ; le lutin revient au point A.
-6. Remplacer la longueur 25 par 55 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 2. Programmer le tracé d’un carré
-Id: 3105
-Difficulté: easy
-Image: v1_n280_ex3105_2_carre.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part d’un point A, orienté vers la droite, stylo baissé. Il exécute : « répéter 4 fois : avancer de 10 pas ; tourner à gauche de 90° ». Un pas est une unité de longueur.
-
-Transcription textuelle des blocs :
-```console
-répéter 4 fois :
-    avancer de 10 pas
-    tourner à gauche de 90°
-```
-
-1. Combien de déplacements le programme exécute-t-il ?
-2. Quelle distance totale le lutin parcourt-il ?
-3. Quel angle total a-t-il tourné ?
-4. Quelle figure obtient-on ? Justifier.
-5. Quelle est la position et l’orientation finales du lutin ?
-6. On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien de déplacements le programme exécute-t-il ?
-
-::: methode
-La boucle répète son contenu quatre fois ; il y a une instruction avancer par tour.
-:::
-
-::: etape Compter les instructions répétées
-Une instruction avancer par répétition et quatre répétitions donnent 1 × 4 = 4 déplacements.
-:::
-
-::: resultat
-4 déplacements.
-:::
-
-## Question 2 : Quelle distance totale le lutin parcourt-il ?
-
-::: methode
-Additionner les quatre déplacements de même longueur. Cette distance est le périmètre du tracé.
-:::
-
-::: etape Additionner les déplacements
-$$
- 4\times 10=40
-$$
-:::
-
-::: resultat
-40 pas.
-:::
-
-## Question 3 : Quel angle total a-t-il tourné ?
-
-::: methode
-Une rotation de 90° est exécutée à chaque tour de boucle, y compris le dernier.
-:::
-
-::: etape Convertir une fréquence en angle
-$$
- 4\times90=360
-$$
-:::
-
-::: resultat
-360°, soit un tour complet.
-:::
-
-## Question 4 : Quelle figure obtient-on ? Justifier.
-
-::: methode
-Quatre côtés égaux sont tracés avec quatre angles droits. Après quatre déplacements, le lutin revient au point de départ.
-:::
-
-::: etape Identifier les côtés et les angles
-Les quatre segments ont la même longueur. Chaque changement de direction de 90° crée un angle droit ; le quatrième segment ferme la figure.
-:::
-
-::: resultat
-Un carré de côté 10 pas.
-:::
-
-## Question 5 : Quelle est la position et l’orientation finales du lutin ?
-
-::: methode
-Suivre les déplacements droite, haut, gauche, bas ; la quatrième rotation ramène l’orientation initiale.
-:::
-
-::: etape Suivre position et orientation
-On avance successivement à droite, vers le haut, à gauche et vers le bas. Les déplacements opposés se compensent ; les quatre rotations reconstituent un tour complet.
-:::
-
-::: resultat
-Au point A, orienté vers la droite.
-:::
-
-## Question 6 : On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-::: methode
-Une rotation sans déplacement ne dessine pas de segment ; elle modifie seulement l’orientation du lutin.
-:::
-
-::: etape Distinguer tracé et direction
-Le quatrième segment a déjà ramené le lutin en A. Avant la dernière rotation il est dirigé vers le bas ; supprimer cette seule rotation conserve le tracé et la position, mais change la direction finale.
-:::
-
-::: resultat
-Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Distinguer le dessin, la position et l’orientation. Une boucle compacte plusieurs instructions, mais chaque instruction est exécutée dans l’ordre.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. 4 déplacements.
-2. 40 pas.
-3. 360°, soit un tour complet.
-4. Un carré de côté 10 pas.
-5. Au point A, orienté vers la droite.
-6. Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 3. Répéter une séquence pour tracer un rectangle
-Id: 3106
-Difficulté: easy
-Image: v1_n280_ex3106_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 40 pas ; tourner à gauche de 90° ; avancer de 15 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 40 pas
-    tourner à gauche de 90°
-    avancer de 15 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 40 puis 15 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-40, 15, 40, 15 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 40 et 15 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(40+15)=110
-$$
-:::
-
-::: resultat
-110 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 15 par 40 (ou remplacer 40 par 15). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 15 par 40 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 40, 15, 40, 15 pas.
-4. Un rectangle de dimensions 40 et 15 pas.
-5. 110 pas ; le lutin revient au point A.
-6. Remplacer la longueur 15 par 40 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 4. Lire une donnée et prévoir une sortie
-Id: 3107
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 2 × réponse + 6 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((2 × réponse) + 6)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 5 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 2 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 2 fois ce nombre, plus 6.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 5 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $5$ : remplacer uniquement le bloc réponse donne $2\times5+6$.
-:::
-
-::: resultat
-$\displaystyle 2\times 5+6$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 2\times 5+6=16
-$$
-:::
-
-::: resultat
-16.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 2\times0+6=6
-$$
-:::
-
-::: resultat
-6.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 2 × (réponse + 6). Quel résultat obtient-on pour l’entrée 5 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 2(5+6)=22
-$$
-:::
-
-::: resultat
-22.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $5$, les sorties $16$ et $22$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 16, le second 22 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 2 fois ce nombre, plus 6.
-2. $\displaystyle 2\times 5+6$.
-3. 16.
-4. 6.
-5. 22.
-6. Non : le premier affiche 16, le second 22 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 6. Répéter une séquence pour tracer un rectangle
-Id: 3109
-Difficulté: easy
-Image: v1_n280_ex3109_2_rectangle.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part du point A vers la droite, stylo baissé. Il répète deux fois : « avancer de 55 pas ; tourner à gauche de 90° ; avancer de 15 pas ; tourner à gauche de 90° ».
-
-Transcription textuelle des blocs :
-```console
-répéter 2 fois :
-    avancer de 55 pas
-    tourner à gauche de 90°
-    avancer de 15 pas
-    tourner à gauche de 90°
-```
-
-1. Combien d’instructions avancer contient la séquence répétée ?
-2. Combien de segments le programme complet trace-t-il ?
-3. Donner les longueurs des segments dans l’ordre.
-4. Quelle figure est tracée ? Justifier.
-5. Calculer la distance parcourue et donner la position finale.
-6. Comment modifier un seul paramètre pour obtenir un carré ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien d’instructions avancer contient la séquence répétée ?
-
-::: methode
-Distinguer le contenu d’un tour de boucle du programme complet.
-:::
-
-::: etape Compter les instructions de la séquence
-À l’intérieur de la boucle, on lit deux instructions avancer, séparées par des rotations.
-:::
-
-::: resultat
-Deux instructions avancer par tour.
-:::
-
-## Question 2 : Combien de segments le programme complet trace-t-il ?
-
-::: methode
-Le tour contenant deux déplacements est exécuté deux fois.
-:::
-
-::: etape Multiplier instructions et répétitions
-$$
- 2\times2=4
-$$
-:::
-
-::: resultat
-Quatre segments.
-:::
-
-## Question 3 : Donner les longueurs des segments dans l’ordre.
-
-::: methode
-Lire la séquence de haut en bas, puis recommencer la même séquence sans revenir au point de départ entre les deux tours.
-:::
-
-::: etape Dérouler les deux répétitions
-Le premier tour trace 55 puis 15 pas. Le second tour reproduit les mêmes longueurs, dans le même ordre.
-:::
-
-::: resultat
-55, 15, 55, 15 pas.
-:::
-
-## Question 4 : Quelle figure est tracée ? Justifier.
-
-::: methode
-Les côtés opposés ont les mêmes longueurs et les rotations successives donnent des angles droits.
-:::
-
-::: etape Reconnaître le rectangle
-Les quatre changements de direction sont des angles droits ; les côtés opposés ont la même longueur. Le tracé fermé est donc un rectangle.
-:::
-
-::: resultat
-Un rectangle de dimensions 55 et 15 pas.
-:::
-
-## Question 5 : Calculer la distance parcourue et donner la position finale.
-
-::: methode
-Additionner les quatre côtés ; les déplacements opposés se compensent deux à deux.
-:::
-
-::: etape Additionner les déplacements
-$$
- 2(55+15)=140
-$$
-:::
-
-::: resultat
-140 pas ; le lutin revient au point A.
-:::
-
-## Question 6 : Comment modifier un seul paramètre pour obtenir un carré ?
-
-::: methode
-Pour un carré, les quatre côtés doivent être égaux. Les rotations de 90° et les deux répétitions conviennent déjà.
-:::
-
-::: etape Égaliser les longueurs des côtés
-Pour obtenir quatre côtés égaux, remplacer partout le paramètre 15 par 55 (ou remplacer 55 par 15). Modifier un bloc de la boucle agit lors des deux répétitions.
-:::
-
-::: resultat
-Remplacer la longueur 15 par 55 dans le second déplacement, ou inversement pour le premier.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Une boucle peut répéter une séquence de plusieurs instructions. Suivre l’ordre et la direction entre les déplacements pour prévoir la figure.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Deux instructions avancer par tour.
-2. Quatre segments.
-3. 55, 15, 55, 15 pas.
-4. Un rectangle de dimensions 55 et 15 pas.
-5. 140 pas ; le lutin revient au point A.
-6. Remplacer la longueur 15 par 55 dans le second déplacement, ou inversement pour le premier.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 8. Lire une donnée et prévoir une sortie
-Id: 3111
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Le programme demande un nombre, puis affiche le résultat de « 3 × réponse + 3 ». Le bloc « réponse » lit la donnée saisie ; cette donnée n’est pas modifiée.
-
-Transcription textuelle des blocs :
-```console
-demander « Nombre ? » et attendre
-dire ((3 × réponse) + 3)
-```
-
-1. Quelle est l’entrée du programme ? Quelle est sa sortie ?
-2. Quel calcul est effectué pour l’entrée 2 ?
-3. Prévoir le nombre affiché pour cette entrée.
-4. Quel nombre est affiché si on saisit 0 ?
-5. On imbrique autrement les blocs pour calculer 3 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-6. Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Quelle est l’entrée du programme ? Quelle est sa sortie ?
-
-::: methode
-L’entrée est la donnée demandée ; la sortie est le résultat affiché après le calcul.
-:::
-
-::: etape Distinguer entrée et sortie
-L’instruction demander reçoit le nombre saisi ; l’instruction dire affiche le calcul effectué à partir de cette donnée.
-:::
-
-::: resultat
-Entrée : le nombre saisi. Sortie : 3 fois ce nombre, plus 3.
-:::
-
-## Question 2 : Quel calcul est effectué pour l’entrée 2 ?
-
-::: methode
-Remplacer le bloc réponse par la donnée saisie, sans changer les opérations.
-:::
-
-::: etape Remplacer réponse par la donnée
-La réponse saisie vaut $2$ : remplacer uniquement le bloc réponse donne $3\times2+3$.
-:::
-
-::: resultat
-$\displaystyle 3\times 2+3$.
-:::
-
-## Question 3 : Prévoir le nombre affiché pour cette entrée.
-
-::: methode
-Effectuer la multiplication avant l’addition ; la donnée saisie reste inchangée.
-:::
-
-::: etape Respecter les priorités opératoires
-$$
- 3\times 2+3=9
-$$
-:::
-
-::: resultat
-9.
-:::
-
-## Question 4 : Quel nombre est affiché si on saisit 0 ?
-
-::: methode
-Remplacer réponse par zéro ; seul le terme ajouté subsiste.
-:::
-
-::: etape Tester la donnée zéro
-$$
- 3\times0+3=3
-$$
-:::
-
-::: resultat
-3.
-:::
-
-## Question 5 : On imbrique autrement les blocs pour calculer 3 × (réponse + 3). Quel résultat obtient-on pour l’entrée 2 ?
-
-::: methode
-Les blocs imbriqués imposent les parenthèses : additionner avant de multiplier change le programme.
-:::
-
-::: etape Calculer d’abord les parenthèses
-$$
- 3(2+3)=15
-$$
-:::
-
-::: resultat
-15.
-:::
-
-## Question 6 : Les deux organisations de blocs représentent-elles la même formule ? Justifier.
-
-::: methode
-Développer la formule avec parenthèses : l’ajout est alors multiplié par le facteur. Un exemple de résultats différents suffit aussi à distinguer les programmes.
-:::
-
-::: etape Comparer deux sorties pour une même entrée
-Pour la même entrée $2$, les sorties $9$ et $15$ sont différentes. Ce contre-exemple suffit à montrer que les deux formules ne sont pas identiques.
-:::
-
-::: resultat
-Non : le premier affiche 9, le second 15 pour la même entrée.
-:::
-
-
-
-::: retenir
-En 5e, on lit une donnée saisie pour calculer une formule. Prévoir la sortie avant d’exécuter et contrôler l’imbrication des blocs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Entrée : le nombre saisi. Sortie : 3 fois ce nombre, plus 3.
-2. $\displaystyle 3\times 2+3$.
-3. 9.
-4. 3.
-5. 15.
-6. Non : le premier affiche 9, le second 15 pour la même entrée.
-
-===
-
-=== Découverte - Penser et programmer par blocs - 9. Programmer le tracé d’un carré
-Id: 3112
-Difficulté: easy
-Image: v1_n280_ex3112_2_carre.png
-
-Énoncé: <!-- optitab:1 -->
-Un lutin part d’un point A, orienté vers la droite, stylo baissé. Il exécute : « répéter 4 fois : avancer de 15 pas ; tourner à gauche de 90° ». Un pas est une unité de longueur.
-
-Transcription textuelle des blocs :
-```console
-répéter 4 fois :
-    avancer de 15 pas
-    tourner à gauche de 90°
-```
-
-1. Combien de déplacements le programme exécute-t-il ?
-2. Quelle distance totale le lutin parcourt-il ?
-3. Quel angle total a-t-il tourné ?
-4. Quelle figure obtient-on ? Justifier.
-5. Quelle est la position et l’orientation finales du lutin ?
-6. On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Combien de déplacements le programme exécute-t-il ?
-
-::: methode
-La boucle répète son contenu quatre fois ; il y a une instruction avancer par tour.
-:::
-
-::: etape Compter les instructions répétées
-Une instruction avancer par répétition et quatre répétitions donnent 1 × 4 = 4 déplacements.
-:::
-
-::: resultat
-4 déplacements.
-:::
-
-## Question 2 : Quelle distance totale le lutin parcourt-il ?
-
-::: methode
-Additionner les quatre déplacements de même longueur. Cette distance est le périmètre du tracé.
-:::
-
-::: etape Additionner les déplacements
-$$
- 4\times 15=60
-$$
-:::
-
-::: resultat
-60 pas.
-:::
-
-## Question 3 : Quel angle total a-t-il tourné ?
-
-::: methode
-Une rotation de 90° est exécutée à chaque tour de boucle, y compris le dernier.
-:::
-
-::: etape Convertir une fréquence en angle
-$$
- 4\times90=360
-$$
-:::
-
-::: resultat
-360°, soit un tour complet.
-:::
-
-## Question 4 : Quelle figure obtient-on ? Justifier.
-
-::: methode
-Quatre côtés égaux sont tracés avec quatre angles droits. Après quatre déplacements, le lutin revient au point de départ.
-:::
-
-::: etape Identifier les côtés et les angles
-Les quatre segments ont la même longueur. Chaque changement de direction de 90° crée un angle droit ; le quatrième segment ferme la figure.
-:::
-
-::: resultat
-Un carré de côté 15 pas.
-:::
-
-## Question 5 : Quelle est la position et l’orientation finales du lutin ?
-
-::: methode
-Suivre les déplacements droite, haut, gauche, bas ; la quatrième rotation ramène l’orientation initiale.
-:::
-
-::: etape Suivre position et orientation
-On avance successivement à droite, vers le haut, à gauche et vers le bas. Les déplacements opposés se compensent ; les quatre rotations reconstituent un tour complet.
-:::
-
-::: resultat
-Au point A, orienté vers la droite.
-:::
-
-## Question 6 : On enlève la dernière rotation seulement. Le dessin change-t-il ? L’état final change-t-il ?
-
-::: methode
-Une rotation sans déplacement ne dessine pas de segment ; elle modifie seulement l’orientation du lutin.
-:::
-
-::: etape Distinguer tracé et direction
-Le quatrième segment a déjà ramené le lutin en A. Avant la dernière rotation il est dirigé vers le bas ; supprimer cette seule rotation conserve le tracé et la position, mais change la direction finale.
-:::
-
-::: resultat
-Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-:::
-
-Le schéma indique le sens du parcours ; $c$ désigne le côté du carré, ou $L$ et $\ell$ les côtés du rectangle, dans les unités de l’énoncé.
-
-[IMAGE_2]
-
-::: retenir
-Distinguer le dessin, la position et l’orientation. Une boucle compacte plusieurs instructions, mais chaque instruction est exécutée dans l’ordre.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. 4 déplacements.
-2. 60 pas.
-3. 360°, soit un tour complet.
-4. Un carré de côté 15 pas.
-5. Au point A, orienté vers la droite.
-6. Le carré reste identique, mais le lutin termine orienté vers le bas : il lui manque le dernier quart de tour.
-
-===
-
-=== Découverte - Penser et programmer par blocs - Compléter un trajet en rectangle
+=== Découverte - Compléter une suite de déplacements
 Id: 3110
 Difficulté: easy
-Image: v1_n280_ex3110_1_trajet_l.png,v1_n280_ex3110_2_rectangle_30_20.png
+Image: v1_n280_ex3110_1_ex3110_script.png,v1_n280_ex3110_2_ex3110_corrige.png,v1_n280_ex3110_3_ex3110_trace.png,v1_n280_ex3110_4_ex3110_boucle.png
 
 Énoncé: <!-- optitab:1 -->
-Le lutin part de $A$, orienté vers la droite, stylo baissé.
-```console
-avancer de 30 pas
-tourner à gauche de 90°
-avancer de 20 pas
-```
-
-1. Tracer le trajet et nommer $B$ puis $C$ les extrémités des deux déplacements.
-2. Donner la distance parcourue et la direction finale.
-3. Compléter le programme pour fermer le rectangle et revenir en $A$, orienté comme au départ.
-4. Calculer la distance totale de ce programme complété.
-
-Étapes:
-
-<!-- optitab:1 -->
-
-## Question 1 : Représenter les déplacements
-
-::: methode
-Suivre l’ordre des instructions.
-:::
-
-::: etape Premier segment
-Tracer $[AB]$ de 30 pas vers la droite.
-:::
-
-::: etape Deuxième segment
-Tourner à gauche puis tracer $[BC]$ de 20 pas vers le haut.
+Le lutin doit tracer un rectangle de $80$ pas sur $40$ pas. Il part de $(0\ ;\ 0)$, tourné vers la droite, et tourne toujours dans le sens inverse des aiguilles d'une montre (« tourner ↺ »).
 
 [IMAGE_1]
-:::
 
-::: resultat
-Un trajet en deux segments perpendiculaires, de $A$ à $C$.
-:::
-
-## Question 2 : Lire l’état final
-
-::: methode
-Distinguer déplacement et rotation.
-:::
-
-::: etape Distance
-$30+20=50$ pas.
-:::
-
-::: etape Direction
-La seule rotation a placé le lutin vers le haut ; avancer ensuite ne change pas cette direction.
-:::
-
-::: resultat
-$50$ pas ; direction vers le haut.
-:::
-
-## Question 3 : Fermer le rectangle
-
-::: methode
-Ajouter les deux côtés opposés, puis rétablir la direction.
-:::
-
-::: etape Écrire la suite
-```console
-tourner à gauche de 90°
-avancer de 30 pas
-tourner à gauche de 90°
-avancer de 20 pas
-tourner à gauche de 90°
-```
-:::
-
-::: etape Vérifier le tracé
-Les deux nouveaux déplacements reviennent en $A$. La dernière rotation dirige le lutin vers la droite.
-
-[IMAGE_2]
-:::
-
-::: resultat
-Le rectangle est fermé ; le lutin retrouve sa position et sa direction initiales.
-:::
-
-## Question 4 : Calculer la longueur totale
-
-::: methode
-Additionner les quatre côtés.
-:::
-
-::: etape Calculer
-$30+20+30+20=100$ pas.
-:::
-
-::: resultat
-$100$ pas.
-:::
-
-::: retenir
-Une rotation seule ne trace aucun segment ; la dernière rotation change l’état final sans modifier le rectangle.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Un trajet en deux segments perpendiculaires, de $A$ à $C$.
-2. $50$ pas ; direction vers le haut.
-3. Le rectangle est fermé ; le lutin retrouve sa position et sa direction initiales.
-4. $100$ pas.
-
-===
-
-=== Découverte - Penser et programmer par blocs - Déboguer des blocs imbriqués
-Id: 3108
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-On veut demander un nombre n puis afficher « quatre fois ce nombre, plus trois ». Le programme erroné est :
-```console
-demander « n ? » et attendre
-dire (4 × (réponse + 3))
-```
-
-1. Pour l'entrée 2, calculer la sortie attendue et la sortie du programme erroné.
-2. Expliquer l'erreur d'imbrication.
-3. Écrire la transcription du programme corrigé.
-4. Vérifier le programme corrigé pour l'entrée 0.
+1. Où se trouve le lutin après le bloc « avancer de 80 pas » ? Vers où regarde-t-il après le bloc « tourner ↺ de 90 degrés » qui suit ?
+2. Compléter les cases A, B, C et D pour que le lutin trace le rectangle et revienne en $(0\ ;\ 0)$.
+3. Donner les quatre sommets du rectangle dans l'ordre du tracé.
+4. Quelle longueur le stylo a-t-il tracée ? Vers où le lutin regarde-t-il à la fin ?
+5. Le script contient deux fois la même suite de quatre blocs. Écrire un script plus court avec une boucle.
 
 Étapes:
 
 <!-- optitab:1 -->
-
-## Question 1 : Comparer deux sorties
+## Question 1 : Le premier déplacement
 
 ::: methode
-Effectuer les deux calculs en respectant les parenthèses.
+« avancer » déplace le lutin dans la direction où il regarde ; « tourner ↺ de 90 » lui fait faire un quart de tour vers la gauche.
 :::
 
-::: etape Sortie voulue
-$4\times2+3=11$.
-:::
-
-::: etape Sortie du programme
-$4\times(2+3)=4\times5=20$.
+::: etape
+Le lutin regarde vers la droite : il avance de $80$ pas horizontalement et arrive en $(80\ ;\ 0)$. Un quart de tour vers la gauche le fait ensuite regarder vers le **haut** (orientation $0$).
 :::
 
 ::: resultat
-Attendue : $11$ ; obtenue : $20$.
+Le lutin est en $(80\ ;\ 0)$, puis il regarde vers le haut.
 :::
 
-## Question 2 : Localiser l’erreur
+## Question 2 : Compléter les cases
 
 ::: methode
-Identifier le calcul intérieur.
+Dans un rectangle, les côtés opposés ont la même longueur et tous les angles sont droits : chaque rotation est un quart de tour.
 :::
 
-::: etape Lire les blocs
-Le programme ajoute 3 à la réponse avant de multiplier le tout par 4.
+::: etape
+- A : le 2e côté est une largeur : $40$ pas.
+- B : on tourne encore d'un quart de tour : $90$ degrés.
+- C : le 3e côté est opposé au 1er : $80$ pas.
+- D : le 4e côté est opposé au 2e : $40$ pas.
 :::
 
-::: etape Comparer avec l’objectif
-L’objectif demande de multiplier d’abord la réponse par 4, puis d’ajouter seulement 3.
+[IMAGE_2]
+
+::: resultat
+A $= 40$, B $= 90$, C $= 80$, D $= 40$ (cases complétées en vert).
+:::
+
+## Question 3 : Les sommets
+
+::: etape Tableau d'exécution des déplacements
+| Bloc exécuté | Position | Orientation |
+|---|---|---|
+| avancer de 80 pas | $(80\ ;\ 0)$ | $90$ (droite) |
+| tourner ↺ de 90 degrés | $(80\ ;\ 0)$ | $0$ (haut) |
+| avancer de 40 pas | $(80\ ;\ 40)$ | $0$ (haut) |
+| tourner ↺ de 90 degrés | $(80\ ;\ 40)$ | $-90$ (gauche) |
+| avancer de 80 pas | $(0\ ;\ 40)$ | $-90$ (gauche) |
+| tourner ↺ de 90 degrés | $(0\ ;\ 40)$ | $180$ (bas) |
+| avancer de 40 pas | $(0\ ;\ 0)$ | $180$ (bas) |
+:::
+
+[IMAGE_3]
+
+::: resultat
+Les sommets sont $(0\ ;\ 0)$, $(80\ ;\ 0)$, $(80\ ;\ 40)$ et $(0\ ;\ 40)$.
+:::
+
+## Question 4 : Longueur et orientation finale
+
+::: etape Calcul
+$80 + 40 + 80 + 40 = 240$.
 :::
 
 ::: resultat
-L’addition est placée à l’intérieur de la multiplication.
+Le stylo a tracé $240$ pas (le périmètre du rectangle). Le lutin regarde vers le **bas** (orientation $180$).
 :::
 
-## Question 3 : Corriger le programme
+## Question 5 : Avec une boucle
 
 ::: methode
-Placer la multiplication dans le bloc addition.
+On repère la suite de blocs qui se répète : « avancer de 80 ; tourner ↺ de 90 ; avancer de 40 ; tourner ↺ de 90 ».
 :::
 
-::: etape Écrire les blocs dans l’ordre
-```console
-demander « n ? » et attendre
-dire ((4 × réponse) + 3)
-```
+::: etape
+On la place dans un bloc « répéter 2 fois ». Ce script exécute une rotation de plus que le script de départ : à la fin, le lutin regarde de nouveau vers la droite.
 :::
+
+[IMAGE_4]
 
 ::: resultat
-Afficher $(4\times\text{réponse})+3$.
+« répéter 2 fois : avancer de 80 pas, tourner ↺ de 90 degrés, avancer de 40 pas, tourner ↺ de 90 degrés » trace le même rectangle.
 :::
 
-## Question 4 : Tester l’entrée zéro
-
-::: methode
-Remplacer réponse par 0.
-:::
-
-::: etape Calculer
-$4\times0+3=3$.
-:::
-
-::: etape Contrôler le sens
-Le terme multiplié disparaît, mais le 3 ajouté reste présent.
-:::
-
-::: resultat
-Le programme corrigé affiche $3$.
-:::
-
-::: retenir
-Un test qui donne deux sorties différentes permet de repérer une erreur, mais il faut encore corriger l’organisation des blocs.
+::: attention Erreur fréquente
+Mettre $80$ dans la case A : on tracerait un carré de côté $80$ incomplet. Les côtés **consécutifs** d'un rectangle sont une longueur et une largeur.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Attendue : $11$ ; obtenue : $20$.
-2. L’addition est placée à l’intérieur de la multiplication.
-3. Afficher $(4\times\text{réponse})+3$.
-4. Le programme corrigé affiche $3$.
+1. En $(80\ ;\ 0)$ ; il regarde vers le haut
+2. A $= 40$, B $= 90$, C $= 80$, D $= 40$
+3. $(0\ ;\ 0)$, $(80\ ;\ 0)$, $(80\ ;\ 40)$, $(0\ ;\ 40)$
+4. $240$ pas ; vers le bas
+5. Répéter 2 fois : avancer de 80, tourner ↺ de 90, avancer de 40, tourner ↺ de 90
 
 ===
 
-=== Entraînement - Penser et programmer par blocs - Choisir l’angle pour un triangle
+=== Découverte - Exécuter un programme de calcul
+Id: 3104
+Difficulté: easy
+Image: v1_n280_ex3104_1_ex3104_script.png,v1_n280_ex3104_2_ex3104_mettre.png
+
+Énoncé: <!-- optitab:1 -->
+Voici un programme de calcul écrit avec Scratch. Le symbole « $\ast$ » est celui de la multiplication.
+
+[IMAGE_1]
+
+1. Quel bloc démarre le script ? Quel bloc permet de saisir un nombre ? Quelles sont les deux variables utilisées ?
+2. On choisit $5$. Présenter un tableau d'exécution et donner le nombre dit par le lutin.
+3. Quel nombre le lutin dit-il si l'on choisit $2{,}5$ ? Et si l'on choisit $0$ ?
+4. On choisit un nombre $x$. Exprimer en fonction de $x$ le nombre dit par le lutin.
+5. Quel nombre faut-il choisir pour que le lutin dise $50$ ?
+6. Remplacer le bloc « ajouter 6 à résultat » par un bloc « mettre résultat à … » qui fait exactement la même chose.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les blocs du script
+
+::: methode
+On regarde la couleur et le rôle de chaque bloc : jaune pour les événements, bleu clair pour les capteurs, orange pour les variables.
+:::
+
+::: etape Lecture du script
+- « quand le drapeau est cliqué » (jaune) démarre le script.
+- « demander Choisis un nombre et attendre » permet de saisir un nombre ; il est rangé dans **réponse**.
+- Les blocs orange utilisent deux variables : **nombre** et **résultat**.
+:::
+
+::: resultat
+Le script démarre avec le drapeau vert ; on saisit le nombre avec « demander » ; les variables sont nombre et résultat.
+:::
+
+## Question 2 : Avec le nombre 5
+
+::: methode
+On suit les blocs dans l'ordre et on note, après chaque bloc, la valeur des variables.
+:::
+
+::: etape Tableau d'exécution
+| Bloc exécuté | nombre | résultat |
+|---|---|---|
+| demander … (on tape $5$) | — | — |
+| mettre nombre à réponse | $5$ | — |
+| mettre résultat à nombre ∗ 4 | $5$ | $5 \times 4 = 20$ |
+| ajouter 6 à résultat | $5$ | $20 + 6 = 26$ |
+| dire résultat | $5$ | $26$ |
+:::
+
+::: resultat
+Le lutin dit $26$.
+:::
+
+## Question 3 : Avec 2,5 puis avec 0
+
+::: etape Avec $2{,}5$
+résultat vaut $2{,}5 \times 4 = 10$, puis $10 + 6 = 16$.
+:::
+
+::: etape Avec $0$
+résultat vaut $0 \times 4 = 0$, puis $0 + 6 = 6$.
+:::
+
+::: resultat
+Le lutin dit $16$, puis $6$.
+:::
+
+## Question 4 : L'expression en fonction de x
+
+::: methode
+On exécute le script avec la lettre $x$ à la place d'un nombre.
+:::
+
+::: etape
+résultat vaut d'abord $x \times 4 = 4x$, puis on lui ajoute $6$.
+:::
+
+::: resultat
+Le lutin dit $4x + 6$.
+:::
+
+## Question 5 : Pour obtenir 50
+
+::: methode
+On remonte le programme en faisant les opérations inverses, en partant de la fin.
+:::
+
+::: etape On remonte le calcul
+- Avant « ajouter 6 », résultat valait $50 - 6 = 44$.
+- Avant « ∗ 4 », le nombre valait $44 \div 4 = 11$.
+:::
+
+::: etape Vérification
+$11 \times 4 + 6 = 44 + 6 = 50$.
+:::
+
+::: resultat
+Il faut choisir $11$.
+:::
+
+## Question 6 : « mettre » à la place de « ajouter »
+
+::: etape
+« ajouter 6 à résultat » donne à résultat sa valeur **augmentée de 6**. Avec « mettre », il faut écrire ce calcul : nouvelle valeur $=$ ancienne valeur $+ 6$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+On écrit « mettre résultat à résultat + 6 » (bloc entouré de vert).
+:::
+
+::: attention Erreur fréquente
+Écrire « mettre résultat à 6 » : la valeur $20$ serait **remplacée** par $6$, et le lutin dirait $6$ quel que soit le nombre choisi.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Le drapeau vert ; « demander » ; les variables nombre et résultat
+2. $26$
+3. $16$ ; $6$
+4. $4x + 6$
+5. $11$
+6. « mettre résultat à résultat + 6 »
+
+===
+
+=== Découverte - Tracer un carré avec une boucle
+Id: 3105
+Difficulté: easy
+Image: v1_n280_ex3105_1_ex3105_script.png,v1_n280_ex3105_2_ex3105_trace.png
+
+Énoncé: <!-- optitab:1 -->
+L'orientation $90$ est vers la droite. « tourner ↻ » fait tourner le lutin dans le sens des aiguilles d'une montre.
+
+[IMAGE_1]
+
+1. Que font les cinq premiers blocs, avant la boucle ?
+2. Combien de fois le bloc « avancer de 50 pas » est-il exécuté ? Combien de segments sont tracés ?
+3. Donner, à la fin de chaque tour de boucle, la position et l'orientation du lutin. Quelle figure est tracée ?
+4. Quelle longueur le stylo a-t-il tracée ?
+5. Sans boucle, combien de blocs de mouvement faudrait-il écrire pour le même tracé ?
+6. On supprime le bloc « stylo en position d'écriture ». Que voit-on sur la scène ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Avant la boucle
+
+::: methode
+Un script s'exécute de haut en bas : on lit les blocs un par un.
+:::
+
+::: etape Les cinq premiers blocs
+- « quand le drapeau est cliqué » : le script démarre ;
+- « effacer tout » : les anciens dessins sont effacés ;
+- « aller à x : 0 y : 0 » : le lutin est placé au centre de la scène ;
+- « s'orienter à 90 » : il regarde vers la droite ;
+- « stylo en position d'écriture » : ses déplacements seront tracés.
+:::
+
+::: resultat
+Le lutin est prêt à dessiner : en $(0\ ;\ 0)$, tourné vers la droite, stylo baissé.
+:::
+
+## Question 2 : Le nombre d'exécutions
+
+::: etape
+Les blocs « avancer » et « tourner » sont **à l'intérieur** de « répéter 4 fois » : ils sont exécutés à chaque tour. Chaque « avancer » trace un segment.
+:::
+
+::: resultat
+« avancer de 50 pas » est exécuté $4$ fois : $4$ segments sont tracés.
+:::
+
+## Question 3 : La figure tracée
+
+::: methode
+À chaque tour : « avancer » déplace le lutin dans la direction où il regarde, puis « tourner ↻ de 90 » lui fait faire un quart de tour vers la droite.
+:::
+
+::: etape Tableau d'exécution, tour par tour
+| Tour | Position après « avancer » | Orientation après « tourner ↻ » |
+|---|---|---|
+| 1 | $(50\ ;\ 0)$ | $180$ (bas) |
+| 2 | $(50\ ;\ {-50})$ | $-90$ (gauche) |
+| 3 | $(0\ ;\ {-50})$ | $0$ (haut) |
+| 4 | $(0\ ;\ 0)$ | $90$ (droite) |
+:::
+
+[IMAGE_2]
+
+::: resultat
+Un carré de côté $50$, de sommets $(0\ ;\ 0)$, $(50\ ;\ 0)$, $(50\ ;\ {-50})$ et $(0\ ;\ {-50})$, situé **sous** l'axe des abscisses. Le lutin revient au départ, tourné vers la droite.
+:::
+
+## Question 4 : La longueur tracée
+
+::: etape Calcul
+$4$ segments de $50$ pas : $4 \times 50 = 200$.
+:::
+
+::: resultat
+Le stylo a tracé $200$ pas : c'est le périmètre du carré.
+:::
+
+## Question 5 : Sans boucle
+
+::: etape
+Il faudrait écrire les deux blocs « avancer de 50 pas » et « tourner ↻ de 90 degrés » quatre fois de suite : $4 \times 2 = 8$ blocs.
+:::
+
+::: resultat
+$8$ blocs de mouvement au lieu de $2$ : la boucle rend le script plus court et plus facile à modifier.
+:::
+
+## Question 6 : Sans le stylo
+
+::: etape
+Le lutin fait exactement les mêmes déplacements, mais son stylo n'est jamais baissé : aucun segment n'est dessiné.
+:::
+
+::: resultat
+La scène reste vide ; le lutin termine en $(0\ ;\ 0)$, tourné vers la droite.
+:::
+
+::: attention Erreur fréquente
+Croire que « tourner ↻ » trace un trait : une rotation change seulement la direction du lutin. Seul un déplacement, stylo baissé, trace un segment.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Efface la scène, place le lutin en $(0\ ;\ 0)$, l'oriente vers la droite, baisse le stylo
+2. $4$ fois ; $4$ segments
+3. $(50\ ;\ 0)$, $(50\ ;\ {-50})$, $(0\ ;\ {-50})$, $(0\ ;\ 0)$ : un carré de côté $50$
+4. $200$ pas
+5. $8$ blocs
+6. Rien n'est tracé
+
+===
+
+=== Entraînement - Des blocs opérateurs emboîtés
+Id: 3108
+Difficulté: medium
+Image: v1_n280_ex3108_1_ex3108_scripts.png,v1_n280_ex3108_2_ex3108_trou.png,v1_n280_ex3108_3_ex3108_tom_corrige.png,v1_n280_ex3108_4_ex3108_trou_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Le professeur demande un script qui « multiplie le nombre choisi par $4$, puis ajoute $3$ au résultat ». Léa et Tom proposent :
+
+[IMAGE_1]
+
+1. On choisit $2$. Quel nombre dit le lutin avec le script de Léa ? Avec celui de Tom ?
+2. Écrire, avec des parenthèses, le calcul effectué par chaque script pour un nombre $n$.
+3. Quel script répond à la consigne ? Corriger l'autre.
+4. Montrer que, pour n'importe quel nombre $n$, le script de Tom dit toujours $9$ de plus que celui de Léa.
+5. Voici un script à trous. Quel bloc faut-il glisser dans la case A pour qu'il « ajoute $5$ au nombre choisi, puis multiplie par $2$ » ? Que dit le lutin si l'on choisit $4$ ?
+
+[IMAGE_2]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Avec le nombre 2
+
+::: methode
+Dans des blocs emboîtés, on calcule d'abord le bloc **le plus à l'intérieur**.
+:::
+
+::: etape Script de Léa
+| Bloc exécuté | Valeur obtenue |
+|---|---|
+| mettre nombre à réponse | nombre $= 2$ |
+| bloc intérieur : nombre ∗ 4 | $2 \times 4 = 8$ |
+| mettre résultat à … + 3 | résultat $= 8 + 3 = 11$ |
+:::
+
+::: etape Script de Tom
+| Bloc exécuté | Valeur obtenue |
+|---|---|
+| mettre nombre à réponse | nombre $= 2$ |
+| bloc intérieur : nombre + 3 | $2 + 3 = 5$ |
+| mettre résultat à 4 ∗ … | résultat $= 4 \times 5 = 20$ |
+:::
+
+::: resultat
+Le lutin de Léa dit $11$ ; celui de Tom dit $20$.
+:::
+
+## Question 2 : Les calculs avec des parenthèses
+
+::: etape
+- Léa : le bloc intérieur est « nombre ∗ 4 » ; on lui ajoute $3$ : $(n \times 4) + 3$.
+- Tom : le bloc intérieur est « nombre + 3 » ; on multiplie $4$ par ce résultat : $4 \times (n + 3)$.
+:::
+
+::: resultat
+Léa : $(n \times 4) + 3$ ; Tom : $4 \times (n + 3)$.
+:::
+
+## Question 3 : Le bon script
+
+::: etape
+La consigne demande de **multiplier d'abord**, puis d'ajouter $3$ : c'est le calcul de Léa. Tom ajoute $3$ avant de multiplier.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le script de Léa est correct. Tom doit emboîter « 4 ∗ nombre » **dans** un bloc « … + 3 » (en vert).
+:::
+
+## Question 4 : Toujours 9 de plus
+
+::: methode
+On développe l'expression de Tom avec la distributivité.
+:::
+
+::: etape
+$$
+\begin{aligned}
+4 \times (n + 3) &= 4 \times n + 4 \times 3 \\
+&= 4n + 12
+\end{aligned}
+$$
+Léa obtient $4n + 3$. Or $12 = 3 + 9$ : le résultat de Tom est celui de Léa augmenté de $9$.
+:::
+
+::: etape Vérification avec $n = 2$
+$20 - 11 = 9$.
+:::
+
+::: resultat
+Pour tout nombre $n$, le script de Tom dit $9$ de plus que celui de Léa.
+:::
+
+## Question 5 : Le script à trous
+
+::: etape
+Il faut d'abord calculer « nombre + 5 », puis multiplier par $2$ : le bloc « nombre + 5 » doit être **à l'intérieur** du bloc « … ∗ 2 ».
+:::
+
+[IMAGE_4]
+
+::: etape Avec le nombre 4
+$(4 + 5) \times 2 = 9 \times 2 = 18$.
+:::
+
+::: resultat
+On glisse le bloc « nombre + 5 » dans la case A ; pour $4$, le lutin dit $18$.
+:::
+
+::: attention Erreur fréquente
+Lire les blocs de gauche à droite comme une phrase. C'est l'**emboîtement** qui décide de l'ordre des calculs : le bloc intérieur est calculé en premier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Léa : $11$ ; Tom : $20$
+2. Léa : $(n \times 4) + 3$ ; Tom : $4 \times (n + 3)$
+3. Le script de Léa ; Tom doit calculer $(4 \times n) + 3$
+4. $4(n + 3) = 4n + 12 = (4n + 3) + 9$
+5. Le bloc « nombre + 5 » ; $18$
+
+===
+
+=== Entraînement - Polygones réguliers : choisir l'angle
 Id: 3117
 Difficulté: medium
-Image: v1_n280_ex3117_1_triangle_40.png
+Image: v1_n280_ex3117_1_ex3117_script.png,v1_n280_ex3117_2_ex3117_hexagone.png,v1_n280_ex3117_3_ex3117_trace.png,v1_n280_ex3117_4_ex3117_triangle.png,v1_n280_ex3117_5_ex3117_triangle_trace.png,v1_n280_ex3117_6_ex3117_hexagone_corrige.png,v1_n280_ex3117_7_ex3117_hexagone_trace.png
 
 Énoncé: <!-- optitab:1 -->
-Le lutin part vers la droite, stylo baissé. Pour tracer un triangle équilatéral de côté 40 pas, un élève propose :
-```console
-répéter 3 fois :
-    avancer de 40 pas
-    tourner à gauche de 60°
-```
-
-1. Quelle confusion l'élève fait-il sur l'angle de rotation ?
-2. Calculer l'angle correct du bloc tourner.
-3. Écrire le programme corrigé et représenter son tracé.
-4. Donner la distance et la rotation totale du programme corrigé.
-
-Étapes:
-
-<!-- optitab:1 -->
-
-## Question 1 : Identifier la confusion
-
-::: methode
-Distinguer angle intérieur et changement de direction.
-:::
-
-::: etape Lire la mesure 60°
-Un triangle équilatéral a des angles intérieurs de 60°.
-:::
-
-::: etape Lire le bloc tourner
-Le bloc ne mesure pas l’angle intérieur : il mesure le changement de direction par rapport au déplacement précédent.
-:::
-
-::: resultat
-L’élève a utilisé l’angle intérieur au lieu de la rotation extérieure.
-:::
-
-## Question 2 : Calculer la rotation
-
-::: methode
-Compléter un angle plat.
-:::
-
-::: etape Utiliser les deux angles
-$180^\circ-60^\circ=120^\circ$.
-:::
-
-::: etape Vérifier sur un tour
-$3\times120^\circ=360^\circ$.
-:::
-
-::: resultat
-Tourner à gauche de $120^\circ$.
-:::
-
-## Question 3 : Tracer le triangle
-
-::: methode
-Répéter trois segments égaux avec la bonne rotation.
-:::
-
-::: etape Corriger les blocs
-```console
-répéter 3 fois :
-    avancer de 40 pas
-    tourner à gauche de 120°
-```
-:::
-
-::: etape Lire le résultat
-Le troisième segment rejoint le départ.
+Pour tracer un triangle équilatéral de côté $80$ pas, Inès écrit le script ci-dessous. Elle pense : « un triangle équilatéral a des angles de $60^\circ$ ».
 
 [IMAGE_1]
-:::
 
-::: resultat
-Un triangle équilatéral de côté 40 pas.
-:::
-
-## Question 4 : Contrôler les totaux
-
-::: methode
-Compter les trois répétitions.
-:::
-
-::: etape Longueur
-$3\times40=120$ pas.
-:::
-
-::: etape Rotation
-$3\times120=360^\circ$.
-:::
-
-::: resultat
-$120$ pas ; $360^\circ$ de rotation au total.
-:::
-
-::: retenir
-L’angle du bloc tourner est extérieur au polygone ; pour un triangle équilatéral, il vaut 120°, pas 60°.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. L’élève a utilisé l’angle intérieur au lieu de la rotation extérieure.
-2. Tourner à gauche de $120^\circ$.
-3. Un triangle équilatéral de côté 40 pas.
-4. $120$ pas ; $360^\circ$ de rotation au total.
-
-===
-
-=== Entraînement - Penser et programmer par blocs - Réparer une boucle trop courte
-Id: 3115
-Difficulté: medium
-Image: v1_n280_ex3115_1_carre_incomplet.png,v1_n280_ex3115_2_carre_20.png
-
-Énoncé: <!-- optitab:1 -->
-Le lutin part de $A$, vers la droite, stylo baissé. Il veut tracer un carré de côté 20 pas, mais exécute :
-```console
-répéter 3 fois :
-    avancer de 20 pas
-    tourner à gauche de 90°
-```
-
-1. Tracer la figure produite par ce programme.
-2. Calculer la distance parcourue et donner la direction finale.
-3. Corriger un seul nombre pour obtenir le carré.
-4. Avec le programme corrigé, donner la distance parcourue, la position et la direction finales.
-
-Étapes:
-
-<!-- optitab:1 -->
-
-## Question 1 : Suivre les trois répétitions
-
-::: methode
-Tracer un segment par répétition.
-:::
-
-::: etape Lister les directions
-Les déplacements vont vers la droite, vers le haut puis vers la gauche.
-:::
-
-::: etape Dessiner
-Le quatrième côté n’est pas tracé.
-
-[IMAGE_1]
-:::
-
-::: resultat
-Trois côtés d’un carré, sans fermeture.
-:::
-
-## Question 2 : Décrire l’état après trois tours
-
-::: methode
-Compter les déplacements et les rotations séparément.
-:::
-
-::: etape Distance
-$3\times20=60$ pas.
-:::
-
-::: etape Direction
-Les trois rotations successives donnent haut, gauche, puis bas ; le lutin termine donc orienté vers le bas.
-:::
-
-::: resultat
-$60$ pas ; direction vers le bas.
-:::
-
-## Question 3 : Corriger le nombre de répétitions
-
-::: methode
-Associer une répétition à chaque côté.
-:::
-
-::: etape Choisir le nombre
-Il faut quatre côtés : remplacer 3 par 4 dans le bloc répéter.
-:::
-
-::: etape Vérifier la fermeture
-Le quatrième déplacement descend de 20 pas jusqu’à $A$.
+1. Exécuter le script : de combien de degrés le lutin a-t-il tourné en tout après chaque tour ? Le tracé est-il fermé ?
+2. De combien de degrés le lutin doit-il tourner en tout pour revenir à son point de départ dans la même direction ? En déduire l'angle à écrire dans le bloc « tourner ».
+3. Corriger le script et décrire le tracé obtenu.
+4. On veut tracer un hexagone régulier (six côtés égaux) de côté $50$ pas. Compléter les cases A et B du script ci-dessous.
+5. Quelle longueur le stylo trace-t-il pour l'hexagone ?
 
 [IMAGE_2]
-:::
-
-::: resultat
-Répéter $4$ fois.
-:::
-
-## Question 4 : Contrôler le programme réparé
-
-::: methode
-Compter quatre segments et quatre quarts de tour.
-:::
-
-::: etape Distance
-$4\times20=80$ pas.
-:::
-
-::: etape État final
-Le déplacement ramène en A ; la quatrième rotation ramène la direction vers la droite.
-:::
-
-::: resultat
-$80$ pas ; en $A$, dirigé vers la droite.
-:::
-
-::: retenir
-Le contenu d’une boucle est répété entièrement : même la rotation du dernier tour est exécutée.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Trois côtés d’un carré, sans fermeture.
-2. $60$ pas ; direction vers le bas.
-3. Répéter $4$ fois.
-4. $80$ pas ; en $A$, dirigé vers la droite.
-
-===
-
-=== Problème - Penser et programmer par blocs - Programmer un projet de clôture
-Id: 3124
-Difficulté: hard
-Image: v1_n280_ex3124_1_rectangle_8_5.png
-
-Énoncé: <!-- optitab:1 -->
-Un programme demande une longueur $L$ puis une largeur $\ell$, en mètres. Il doit annoncer la longueur de clôture d'un rectangle. Les deux données restent inchangées pendant le calcul. Un élève propose d'afficher $L\times\ell$. On teste avec $L=8$ et $\ell=5$.
-
-1. Expliquer ce que calcule la formule proposée et pourquoi elle ne répond pas au problème.
-2. Écrire la formule correcte puis calculer la sortie pour les données du test.
-3. Une clôture coûte $3\,\text{€}$ par mètre. Le budget de $90\,\text{€}$ suffit-il ?
-4. Un robot trace le rectangle. Écrire une boucle répétée deux fois et préciser son état final s'il part vers la droite.
 
 Étapes:
 
 <!-- optitab:1 -->
-
-## Question 1 : Identifier la grandeur affichée
+## Question 1 : Le script d'Inès
 
 ::: methode
-Associer la formule à sa signification.
+On suit la boucle tour par tour en additionnant les rotations.
 :::
 
-::: etape Calcul proposé
-$8\times5=40$ correspond à l’aire du rectangle, en $\mathrm m^2$.
+::: etape Tableau d'exécution
+À chaque tour, le lutin trace un côté de $80$ pas, puis tourne de $60^\circ$.
+
+| Tour | Rotation totale depuis le départ |
+|---|---|
+| 1 | $60^\circ$ |
+| 2 | $60^\circ + 60^\circ = 120^\circ$ |
+| 3 | $120^\circ + 60^\circ = 180^\circ$ |
 :::
 
-::: etape Lire l’objectif
-La clôture longe les quatre côtés : on cherche une longueur, pas une surface.
+[IMAGE_3]
+
+::: resultat
+Après $3$ tours, le lutin n'a tourné que de $180^\circ$ : il regarde vers la gauche, loin de son départ. Le tracé (en vert) est une ligne de trois segments qui **ne se referme pas**.
+:::
+
+## Question 2 : L'angle de rotation
+
+::: methode
+Pour revenir à son point de départ dans la même direction, le lutin doit faire **un tour complet** : $360^\circ$, répartis sur les $3$ sommets.
+:::
+
+::: etape Calcul
+$$360 \div 3 = 120$$
+:::
+
+::: etape Lien avec l'angle du triangle
+En un sommet, l'angle du triangle et l'angle de rotation forment un angle plat : $60^\circ + 120^\circ = 180^\circ$. Le lutin tourne de l'angle qui **prolonge** sa direction, pas de l'angle intérieur.
 :::
 
 ::: resultat
-La formule calcule l’aire ; elle ne donne pas la longueur de clôture.
+Il faut écrire $120$ dans le bloc « tourner ↺ ».
 :::
 
-## Question 2 : Corriger la sortie
+## Question 3 : Le script corrigé
+
+[IMAGE_4]
+
+::: etape Tableau d'exécution
+| Tour | Rotation totale | Direction du lutin à la fin du tour |
+|---|---|---|
+| 1 | $120^\circ$ | vers le haut à gauche |
+| 2 | $240^\circ$ | vers le bas à gauche |
+| 3 | $360^\circ$ | vers la droite, comme au départ |
+:::
+
+[IMAGE_5]
+
+::: resultat
+Le lutin trace un triangle équilatéral de côté $80$ (en vert) et revient en $(0\ ;\ 0)$, tourné vers la droite.
+:::
+
+## Question 4 : L'hexagone régulier
 
 ::: methode
-Additionner deux longueurs et deux largeurs.
+Polygone régulier à $n$ côtés : on répète $n$ fois « avancer ; tourner de $360 \div n$ degrés ».
 :::
 
-::: etape Former la formule
-$P=2\times(L+\ell)$.
+::: etape
+- A : l'hexagone a $6$ côtés, donc $6$ répétitions.
+- B : $360 \div 6 = 60$ degrés.
 :::
 
-::: etape Calculer
-$$\begin{aligned}P&=2\times(8+5)\\&=2\times13=26\,\mathrm m.\end{aligned}$$
+[IMAGE_6]
+
+[IMAGE_7]
+
+::: resultat
+A $= 6$ et B $= 60$ : le lutin trace l'hexagone régulier (en vert).
+:::
+
+## Question 5 : La longueur tracée
+
+::: etape Calcul
+$6 \times 50 = 300$.
 :::
 
 ::: resultat
-$26\,\mathrm m$.
+Le stylo trace $300$ pas.
 :::
 
-## Question 3 : Tester le budget
-
-::: methode
-Multiplier le périmètre par le prix au mètre.
-:::
-
-::: etape Coût
-$26\times3=78\,\text{€}$.
-:::
-
-::: etape Comparer
-$78\lt90$ ; il reste $90-78=12\,\text{€}$.
-:::
-
-::: resultat
-Oui : coût de $78\,\text{€}$, reste $12\,\text{€}$.
-:::
-
-## Question 4 : Écrire une boucle de tracé
-
-::: methode
-Répéter une longueur, une largeur et deux quarts de tour.
-:::
-
-::: etape Écrire les blocs
-```console
-répéter 2 fois :
-    avancer de L
-    tourner à gauche de 90°
-    avancer de ℓ
-    tourner à gauche de 90°
-```
-:::
-
-::: etape Contrôler la figure et l’état
-Pour le test, les déplacements valent 8, 5, 8 et 5 mètres. Le robot revient au départ et retrouve la direction vers la droite.
-
-[IMAGE_1]
-:::
-
-::: resultat
-Deux tours de boucle ; rectangle fermé, position et direction initiales retrouvées.
-:::
-
-::: retenir
-Tester les unités de la sortie aide à détecter une erreur de formule : des m² ne peuvent pas représenter une longueur de clôture.
+::: attention Erreur fréquente
+Écrire l'angle intérieur du polygone dans le bloc « tourner ». Pour le triangle équilatéral, c'est $120^\circ$ et non $60^\circ$ ; pour l'hexagone régulier, c'est $60^\circ$ (et non $120^\circ$, son angle intérieur).
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. La formule calcule l’aire ; elle ne donne pas la longueur de clôture.
-2. $26\,\mathrm m$.
-3. Oui : coût de $78\,\text{€}$, reste $12\,\text{€}$.
-4. Deux tours de boucle ; rectangle fermé, position et direction initiales retrouvées.
+1. $60^\circ$, $120^\circ$, $180^\circ$ : le tracé n'est pas fermé
+2. $360^\circ$ en tout ; $360 \div 3 = 120^\circ$
+3. Tourner de $120$ degrés : triangle équilatéral de côté $80$
+4. A $= 6$, B $= 60$
+5. $300$ pas
 
 ===
 
-=== Problème - Penser et programmer par blocs - Une mauvaise rotation dans le rectangle
+=== Entraînement - Une condition : le tarif du cinéma
+Id: 3106
+Difficulté: medium
+Image: v1_n280_ex3106_1_ex3106_script.png,v1_n280_ex3106_2_ex3106_13.png,v1_n280_ex3106_3_ex3106_senior.png
+
+Énoncé: <!-- optitab:1 -->
+Un cinéma affiche ses prix avec ce script : le lutin dit le prix de la place, en euros.
+
+[IMAGE_1]
+
+1. Une enfant de $10$ ans répond à la question. Présenter un tableau d'exécution et donner le prix dit par le lutin.
+2. Quel prix le lutin dit-il pour une personne de $15$ ans ?
+3. Quel prix dit-il pour un enfant de $12$ ans ? Expliquer.
+4. Le cinéma décide que le tarif réduit concerne les enfants de $12$ ans **ou moins**. Changer un seul nombre du script.
+5. On ajoute un tarif à $7$ € pour les personnes de plus de $64$ ans. Quel bloc faut-il ajouter, et où ?
+6. Avec le script complet, une famille a quatre membres âgés de $8$, $12$, $40$ et $70$ ans. Combien paie-t-elle ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Avec l'âge 10
+
+::: methode
+On suit les blocs dans l'ordre ; arrivé au « si », on teste la condition : les blocs intérieurs ne sont exécutés que si elle est vraie.
+:::
+
+::: etape Tableau d'exécution
+| Bloc exécuté | réponse | prix |
+|---|---|---|
+| demander … (on tape $10$) | $10$ | — |
+| mettre prix à 9 | $10$ | $9$ |
+| si réponse < 12 : $10 < 12$ est **vrai** | $10$ | $9$ |
+| mettre prix à 6 (dans le « si ») | $10$ | $6$ |
+| dire prix | $10$ | $6$ |
+:::
+
+::: resultat
+Le lutin dit $6$ : la place coûte $6$ €.
+:::
+
+## Question 2 : Avec l'âge 15
+
+::: etape
+prix vaut $9$ ; la condition $15 < 12$ est **fausse** : le bloc « mettre prix à 6 » n'est pas exécuté.
+:::
+
+::: resultat
+Le lutin dit $9$ : la place coûte $9$ €.
+:::
+
+## Question 3 : Avec l'âge 12
+
+::: etape
+La condition $12 < 12$ est **fausse** ($12$ n'est pas strictement inférieur à $12$) : prix reste à $9$.
+:::
+
+::: resultat
+Le lutin dit $9$ : avec ce script, un enfant de $12$ ans paie le plein tarif.
+:::
+
+## Question 4 : Inclure les enfants de 12 ans
+
+::: methode
+Les âges sont des nombres entiers : « $12$ ans ou moins » signifie « moins de $13$ ans ».
+:::
+
+[IMAGE_2]
+
+::: etape Vérification
+- $12 < 13$ est vrai : tarif réduit à $6$ €.
+- $13 < 13$ est faux : plein tarif à $9$ €.
+:::
+
+::: resultat
+On remplace $12$ par $13$ : la condition devient « réponse < 13 » (case en vert).
+:::
+
+## Question 5 : Le tarif à 7 €
+
+::: etape
+« plus de $64$ ans » se traduit par la condition « réponse > 64 ». On ajoute, **avant** le bloc « dire prix », un second bloc « si réponse > 64 alors mettre prix à 7 ». S'il était placé après « dire prix », le prix serait changé trop tard.
+:::
+
+[IMAGE_3]
+
+::: resultat
+On ajoute « si réponse > 64 alors mettre prix à 7 » juste avant « dire prix » (en vert).
+:::
+
+## Question 6 : La famille
+
+::: etape Tableau d'exécution pour chaque âge
+| Âge | réponse < 13 ? | réponse > 64 ? | Prix dit |
+|---|---|---|---|
+| $8$ | vrai | faux | $6$ |
+| $12$ | vrai | faux | $6$ |
+| $40$ | faux | faux | $9$ |
+| $70$ | faux | vrai | $7$ |
+:::
+
+::: etape Total
+$6 + 6 + 9 + 7 = 28$.
+:::
+
+::: resultat
+La famille paie $28$ €.
+:::
+
+::: attention Erreur fréquente
+Oublier la valeur frontière : « réponse < 12 » est **faux** pour $12$. Il faut toujours tester le script avec la valeur limite.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $6$ €
+2. $9$ €
+3. $9$ €, car $12 < 12$ est faux
+4. Condition « réponse < 13 »
+5. « si réponse > 64 alors mettre prix à 7 », avant « dire prix »
+6. $28$ €
+
+===
+
+=== Problème - Piloter le lutin au clavier
+Id: 3114
+Difficulté: hard
+Image: v1_n280_ex3114_1_ex3114_scripts.png,v1_n280_ex3114_2_ex3114_trace.png,v1_n280_ex3114_3_ex3114_espace.png
+
+Énoncé: <!-- optitab:1 -->
+Dans un jeu, le joueur déplace un lutin avec les flèches du clavier. Le lutin a les cinq scripts ci-dessous.
+
+[IMAGE_1]
+
+1. Quel script s'exécute quand on clique sur le drapeau ? Quand on appuie sur la flèche haut ?
+2. On clique sur le drapeau, puis on appuie dans l'ordre sur : droite, droite, haut, haut, haut, gauche. Présenter un tableau d'exécution, puis représenter le tracé.
+3. Quelle longueur le stylo a-t-il tracée ?
+4. Le joueur veut ramener le lutin en $(0\ ;\ 0)$ avec le moins d'appuis possible. Sur quelles touches doit-il appuyer ?
+5. On veut que la touche « espace » relève le stylo. Écrire ce sixième script.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les événements
+
+::: methode
+Chaque script commence par un événement : il ne s'exécute que lorsque cet événement se produit.
+:::
+
+::: etape
+- Le drapeau déclenche le script 1 : effacer tout, aller en $(0\ ;\ 0)$, baisser le stylo.
+- La flèche haut déclenche le script 3 : s'orienter vers le haut ($0$), puis avancer de $20$ pas.
+:::
+
+::: resultat
+Script 1 pour le drapeau ; script 3 pour la flèche haut.
+:::
+
+## Question 2 : Le trajet
+
+::: methode
+À chaque appui, le lutin s'oriente dans la direction de la flèche puis avance de $20$ pas : il se déplace d'une case de $20$.
+:::
+
+::: etape Tableau d'exécution
+| Touche | Orientation | Position |
+|---|---|---|
+| (drapeau) | — | $(0\ ;\ 0)$ |
+| flèche droite | $90$ | $(20\ ;\ 0)$ |
+| flèche droite | $90$ | $(40\ ;\ 0)$ |
+| flèche haut | $0$ | $(40\ ;\ 20)$ |
+| flèche haut | $0$ | $(40\ ;\ 40)$ |
+| flèche haut | $0$ | $(40\ ;\ 60)$ |
+| flèche gauche | $-90$ | $(20\ ;\ 60)$ |
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin termine en $(20\ ;\ 60)$, tourné vers la gauche. Le stylo étant baissé, il a tracé la ligne brisée en vert.
+:::
+
+## Question 3 : La longueur tracée
+
+::: etape
+$6$ appuis, chacun trace un segment de $20$ pas : $6 \times 20 = 120$.
+:::
+
+::: resultat
+Le stylo a tracé $120$ pas.
+:::
+
+## Question 4 : Revenir au départ
+
+::: methode
+Chaque appui déplace le lutin de $20$ pas, horizontalement ou verticalement : on compte les déplacements nécessaires dans chaque direction.
+:::
+
+::: etape
+Le lutin est en $(20\ ;\ 60)$.
+- Horizontalement : il faut aller de $20$ à $0$, soit $20 \div 20 = 1$ appui sur la flèche gauche.
+- Verticalement : il faut aller de $60$ à $0$, soit $60 \div 20 = 3$ appuis sur la flèche bas.
+:::
+
+::: resultat
+$4$ appuis : flèche gauche une fois, puis flèche bas trois fois (dans n'importe quel ordre). Le lutin arrive en $(0\ ;\ 0)$, tourné vers le bas.
+:::
+
+## Question 5 : La touche espace
+
+::: etape
+Le script commence par l'événement « quand la touche espace est pressée » et contient le bloc du stylo « relever le stylo ».
+:::
+
+[IMAGE_3]
+
+::: resultat
+« quand la touche espace est pressée ; relever le stylo » (en vert). Après un appui sur espace, le lutin se déplace sans tracer.
+:::
+
+::: attention Erreur fréquente
+Croire que les scripts s'exécutent tous les uns après les autres, de haut en bas. Un script qui commence par « quand la touche … est pressée » ne s'exécute **que** lorsqu'on appuie sur cette touche, et autant de fois qu'on appuie.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Script 1 ; script 3
+2. $(20\ ;\ 0)$, $(40\ ;\ 0)$, $(40\ ;\ 20)$, $(40\ ;\ 40)$, $(40\ ;\ 60)$, $(20\ ;\ 60)$
+3. $120$ pas
+4. Flèche gauche une fois et flèche bas trois fois
+5. « quand la touche espace est pressée ; relever le stylo »
+
+===
+
+=== Problème - Un escalier
 Id: 3122
 Difficulté: hard
-Image: v1_n280_ex3122_1_escalier.png,v1_n280_ex3122_2_rectangle_50_20.png
+Image: v1_n280_ex3122_1_ex3122_script.png,v1_n280_ex3122_2_ex3122_trace.png,v1_n280_ex3122_3_ex3122_7.png,v1_n280_ex3122_4_ex3122_gauche.png,v1_n280_ex3122_5_ex3122_gauche_trace.png
 
 Énoncé: <!-- optitab:1 -->
-Le lutin part de $A$, dirigé vers la droite, stylo baissé. Il exécute :
-```console
-répéter 2 fois :
-    avancer de 50 pas
-    tourner à gauche de 90°
-    avancer de 20 pas
-    tourner à droite de 90°
-```
+Le lutin trace un escalier. La scène va de $-240$ à $240$ en abscisse et de $-180$ à $180$ en ordonnée.
 
-1. Décrire les quatre déplacements et représenter le tracé.
-2. Calculer la distance parcourue et décrire la position finale par rapport à $A$.
-3. Corriger un seul bloc pour tracer un rectangle.
-4. Donner la distance, la position et la direction finales après correction.
+[IMAGE_1]
+
+1. Exécuter pas à pas le premier tour de boucle : donner la position et l'orientation du lutin après chacun des quatre blocs.
+2. Donner la position du lutin à la fin de chaque tour, puis représenter le tracé.
+3. Quelle longueur le stylo a-t-il tracée ?
+4. On veut un escalier qui monte jusqu'à la hauteur $140$. Quel nombre faut-il écrire dans « répéter » ? Combien de marches peut-on tracer au plus sans sortir de la scène ?
+5. Un élève remplace le bloc « tourner ↻ de 90 degrés » par « tourner ↺ de 90 degrés ». Quel tracé obtient-il ?
 
 Étapes:
 
 <!-- optitab:1 -->
-
-## Question 1 : Dérouler les deux tours
+## Question 1 : Le premier tour, pas à pas
 
 ::: methode
-Après chaque tour, déterminer la nouvelle direction.
+Le lutin part de $(0\ ;\ 0)$, tourné vers la droite (orientation $90$). On suit les quatre blocs de la boucle.
 :::
 
-::: etape Premier tour
-Le lutin avance de 50 pas à droite puis de 20 pas vers le haut. La rotation à droite le remet vers la droite.
-:::
-
-::: etape Second tour
-Il recommence les mêmes déplacements : 50 pas à droite puis 20 pas vers le haut.
-
-[IMAGE_1]
+::: etape Tableau d'exécution
+| Bloc exécuté | Position | Orientation |
+|---|---|---|
+| avancer de 30 pas | $(30\ ;\ 0)$ | $90$ (droite) |
+| tourner ↺ de 90 degrés | $(30\ ;\ 0)$ | $0$ (haut) |
+| avancer de 20 pas | $(30\ ;\ 20)$ | $0$ (haut) |
+| tourner ↻ de 90 degrés | $(30\ ;\ 20)$ | $90$ (droite) |
 :::
 
 ::: resultat
-Droite 50, haut 20, droite 50, haut 20 : un escalier.
+Après un tour, le lutin est en $(30\ ;\ 20)$ et regarde de nouveau vers la droite : il a tracé une marche.
 :::
 
-## Question 2 : Distinguer longueur et position
+## Question 2 : Les quatre marches
 
-::: methode
-Additionner les segments puis regrouper leurs directions.
+::: etape
+Chaque tour recommence dans la même direction : il ajoute $30$ à l'abscisse et $20$ à l'ordonnée.
+
+| Fin du tour | Position |
+|---|---|
+| 1 | $(30\ ;\ 20)$ |
+| 2 | $(60\ ;\ 40)$ |
+| 3 | $(90\ ;\ 60)$ |
+| 4 | $(120\ ;\ 80)$ |
 :::
-
-::: etape Longueur du trajet
-$50+20+50+20=140$ pas.
-:::
-
-::: etape Position par rapport au départ
-Le décalage est $50+50=100$ pas vers la droite et $20+20=40$ pas vers le haut.
-:::
-
-::: resultat
-$140$ pas ; 100 pas à droite et 40 pas au-dessus de $A$.
-:::
-
-## Question 3 : Réparer la rotation
-
-::: methode
-Faire tourner dans le même sens à chaque angle.
-:::
-
-::: etape Modifier un seul bloc
-Remplacer la dernière instruction par tourner à gauche de 90°. Le second tour partira alors vers la gauche.
-:::
-
-::: etape Vérifier le rectangle
-Les déplacements deviennent droite, haut, gauche, bas.
 
 [IMAGE_2]
+
+::: resultat
+Un escalier de $4$ marches (en vert), de $(0\ ;\ 0)$ à $(120\ ;\ 80)$.
+:::
+
+## Question 3 : La longueur tracée
+
+::: etape Calcul
+Chaque marche mesure $30 + 20 = 50$ pas ; $4 \times 50 = 200$.
 :::
 
 ::: resultat
-Remplacer le dernier « droite » par « gauche ».
+Le stylo a tracé $200$ pas.
 :::
 
-## Question 4 : Contrôler le résultat réparé
+## Question 4 : Un escalier plus haut
 
-::: methode
-La longueur des segments ne change pas.
+::: etape Hauteur 140
+Chaque marche monte de $20$ : $140 \div 20 = 7$ marches.
 :::
 
-::: etape Distance
-$2\times(50+20)=140$ pas.
-:::
+[IMAGE_3]
 
-::: etape Position et direction
-Les déplacements opposés se compensent et les quatre rotations de 90° forment un tour complet.
+::: etape Sans sortir de la scène
+Après $n$ marches, le lutin est en $(30n\ ;\ 20n)$.
+- Abscisse : $30n \leqslant 240$ donne $n \leqslant 8$.
+- Ordonnée : $20n \leqslant 180$ donne $n \leqslant 9$.
+
+Avec $8$ marches, le lutin arrive en $(240\ ;\ 160)$, encore sur la scène ; avec $9$, il arriverait en $(270\ ;\ 180)$, hors de la scène.
 :::
 
 ::: resultat
-$140$ pas ; retour en $A$, dirigé vers la droite.
+Il faut écrire $7$ (case en vert). On peut tracer au plus $8$ marches.
 :::
 
-::: retenir
-Un programme peut parcourir la bonne distance sans tracer la bonne figure : contrôler aussi les rotations et la fermeture.
+## Question 5 : Toujours tourner à gauche
+
+::: etape Tableau d'exécution (deux premiers tours)
+| Bloc exécuté | Position | Orientation |
+|---|---|---|
+| avancer de 30 pas | $(30\ ;\ 0)$ | $90$ (droite) |
+| tourner ↺ de 90 degrés | $(30\ ;\ 0)$ | $0$ (haut) |
+| avancer de 20 pas | $(30\ ;\ 20)$ | $0$ (haut) |
+| tourner ↺ de 90 degrés | $(30\ ;\ 20)$ | $-90$ (gauche) |
+| avancer de 30 pas | $(0\ ;\ 20)$ | $-90$ (gauche) |
+| tourner ↺ de 90 degrés | $(0\ ;\ 20)$ | $180$ (bas) |
+| avancer de 20 pas | $(0\ ;\ 0)$ | $180$ (bas) |
+| tourner ↺ de 90 degrés | $(0\ ;\ 0)$ | $90$ (droite) |
+:::
+
+[IMAGE_4]
+
+[IMAGE_5]
+
+::: resultat
+Après deux tours, le lutin est revenu au départ : il trace un rectangle de $30$ sur $20$ (en vert). Les tours 3 et 4 repassent sur ce même rectangle.
+:::
+
+::: attention Erreur fréquente
+Penser que les deux rotations d'un tour s'annulent toujours. Ici, « ↺ puis ↻ » laisse le lutin dans sa direction de départ (escalier), mais « ↺ puis ↺ » le fait tourner d'un demi-tour à chaque tour.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Droite 50, haut 20, droite 50, haut 20 : un escalier.
-2. $140$ pas ; 100 pas à droite et 40 pas au-dessus de $A$.
-3. Remplacer le dernier « droite » par « gauche ».
-4. $140$ pas ; retour en $A$, dirigé vers la droite.
+1. $(30\ ;\ 0)$ droite ; $(30\ ;\ 0)$ haut ; $(30\ ;\ 20)$ haut ; $(30\ ;\ 20)$ droite
+2. $(30\ ;\ 20)$, $(60\ ;\ 40)$, $(90\ ;\ 60)$, $(120\ ;\ 80)$
+3. $200$ pas
+4. $7$ ; au plus $8$ marches
+5. Un rectangle de $30$ sur $20$, parcouru deux fois
+
+===
+
+=== Synthèse - La clôture du potager
+Id: 3124
+Difficulté: hard
+Image: v1_n280_ex3124_1_ex3124_script.png,v1_n280_ex3124_2_ex3124_budget.png,v1_n280_ex3124_3_ex3124_trace.png,v1_n280_ex3124_4_ex3124_budget_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+Un jardinier utilise ce script pour son potager rectangulaire : le lutin calcule la longueur de clôture, puis dessine le potager à l'échelle (1 m est représenté par $10$ pas).
+
+[IMAGE_1]
+
+1. Le jardinier répond $12$ puis $8$. Présenter un tableau d'exécution des variables et donner le nombre dit par le lutin.
+2. Pourquoi « avancer de (longueur ∗ 10) pas » ? Donner les sommets du rectangle tracé.
+3. Le grillage coûte $4$ € le mètre et le jardinier dispose de $150$ €. Il ajoute les blocs ci-dessous après « dire clôture ». Compléter les cases A et B, puis dire ce qu'affiche le lutin pour ce potager.
+4. Que dit le lutin pour un potager de $15$ m sur $3$ m ?
+
+[IMAGE_2]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les variables
+
+::: methode
+On suit les blocs dans l'ordre en notant, après chaque bloc, la valeur des variables.
+:::
+
+::: etape Tableau d'exécution
+| Bloc exécuté | Variable modifiée |
+|---|---|
+| mettre longueur à réponse | longueur $= 12$ |
+| mettre largeur à réponse | largeur $= 8$ |
+| mettre clôture à longueur + largeur | clôture $= 12 + 8 = 20$ |
+| mettre clôture à clôture ∗ 2 | clôture $= 20 \times 2 = 40$ |
+:::
+
+::: resultat
+Le lutin dit $40$ : il faut $40$ m de clôture (le périmètre du potager).
+:::
+
+## Question 2 : Le dessin à l'échelle
+
+::: etape
+$1$ m est représenté par $10$ pas : on multiplie chaque dimension par $10$. La longueur $12$ m donne $120$ pas et la largeur $8$ m donne $80$ pas.
+:::
+
+::: etape Tableau d'exécution de la boucle
+| Bloc exécuté | Position | Orientation |
+|---|---|---|
+| avancer de (longueur ∗ 10) pas | $(120\ ;\ 0)$ | $90$ (droite) |
+| tourner ↺ de 90 degrés | $(120\ ;\ 0)$ | $0$ (haut) |
+| avancer de (largeur ∗ 10) pas | $(120\ ;\ 80)$ | $0$ (haut) |
+| tourner ↺ de 90 degrés | $(120\ ;\ 80)$ | $-90$ (gauche) |
+| 2e tour : avancer, tourner | $(0\ ;\ 80)$ | $180$ (bas) |
+| 2e tour : avancer, tourner | $(0\ ;\ 0)$ | $90$ (droite) |
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le rectangle (en vert) a pour sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$ et $(0\ ;\ 80)$.
+:::
+
+## Question 3 : Le budget
+
+::: etape
+- A : le prix est la longueur de clôture multipliée par le prix d'un mètre : $4$.
+- B : le budget est dépassé quand le prix est supérieur à $150$.
+:::
+
+[IMAGE_4]
+
+::: etape Exécution pour ce potager
+| Bloc exécuté | clôture | prix |
+|---|---|---|
+| mettre prix à clôture ∗ 4 | $40$ | $40 \times 4 = 160$ |
+| si prix > 150 : $160 > 150$ est **vrai** | $40$ | $160$ |
+:::
+
+::: resultat
+A $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ € de grillage pour $150$ € de budget.
+:::
+
+## Question 4 : Un potager de 15 m sur 3 m
+
+::: etape
+- clôture $= (15 + 3) \times 2 = 36$ ;
+- prix $= 36 \times 4 = 144$.
+
+La condition $144 > 150$ est **fausse** : le message n'est pas affiché.
+:::
+
+::: resultat
+Le lutin dit $36$, sans message : le budget suffit. Il dessine ensuite un rectangle de $150$ pas sur $30$ pas.
+:::
+
+::: attention Erreur fréquente
+Confondre périmètre et aire : la clôture fait le **tour** du potager, $(12 + 8) \times 2 = 40$ m, et non $12 \times 8 = 96$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. clôture $= 40$ ; le lutin dit $40$
+2. Échelle : 1 m pour $10$ pas ; sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$, $(0\ ;\ 80)$
+3. A $= 4$, B $= 150$ ; « Budget dépassé ! » ($160$ €)
+4. $36$, sans message ($144$ €)
+
+===
+
+=== Synthèse - La tirelire de Lina
+Id: 3115
+Difficulté: hard
+Image: v1_n280_ex3115_1_ex3115_script.png,v1_n280_ex3115_2_ex3115_149.png,v1_n280_ex3115_3_ex3115_velo.png
+
+Énoncé: <!-- optitab:1 -->
+Lina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle simule ses économies avec ce script.
+
+[IMAGE_1]
+
+1. Présenter un tableau d'exécution de la boucle (valeurs de semaine et de tirelire à la fin de chaque tour).
+2. Que dit le lutin ? Lina a pourtant atteint son objectif de $150$ € : expliquer le problème et corriger la condition.
+3. Exprimer la somme contenue dans la tirelire après $n$ semaines.
+4. Lina veut acheter un vélo à $200$ €. Combien de semaines doit-elle économiser ? Modifier le script pour que le lutin annonce l'objectif atteint au bon moment.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Tableau d'exécution
+
+::: methode
+Avant la boucle : semaine $= 0$ et tirelire $= 30$. À chaque tour, semaine augmente de $1$ et tirelire de $15$.
+:::
+
+::: etape
+| Tour | semaine | tirelire |
+|---|---|---|
+| avant la boucle | $0$ | $30$ |
+| 1 | $1$ | $45$ |
+| 2 | $2$ | $60$ |
+| 3 | $3$ | $75$ |
+| 4 | $4$ | $90$ |
+| 5 | $5$ | $105$ |
+| 6 | $6$ | $120$ |
+| 7 | $7$ | $135$ |
+| 8 | $8$ | $150$ |
+:::
+
+::: resultat
+Après la boucle, semaine vaut $8$ et tirelire vaut $150$.
+:::
+
+## Question 2 : Ce que dit le lutin
+
+::: etape
+Le lutin dit $150$. Puis il teste la condition « tirelire > 150 » : $150 > 150$ est **faux**, donc il ne dit pas « Objectif atteint ! ».
+:::
+
+::: etape Correction
+L'objectif est atteint dès que tirelire vaut $150$ **ou plus**. Les sommes sont des nombres entiers d'euros : « tirelire > 149 » convient.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin dit seulement $150$. Avec la condition « tirelire > 149 » (en vert), il dit $150$ puis « Objectif atteint ! ».
+:::
+
+## Question 3 : L'expression
+
+::: etape
+Au départ, $30$ € ; chaque semaine, $15$ € de plus. Après $n$ semaines, on a ajouté $n$ fois $15$ €.
+:::
+
+::: etape Vérification avec $n = 8$
+$30 + 15 \times 8 = 30 + 120 = 150$.
+:::
+
+::: resultat
+Après $n$ semaines, la tirelire contient $30 + 15 \times n$ euros.
+:::
+
+## Question 4 : Le vélo à 200 €
+
+::: methode
+On cherche le premier nombre de semaines pour lequel $30 + 15 \times n$ atteint $200$.
+:::
+
+::: etape Essais
+- $n = 11$ : $30 + 15 \times 11 = 30 + 165 = 195$, pas assez.
+- $n = 12$ : $30 + 15 \times 12 = 30 + 180 = 210$, c'est suffisant.
+:::
+
+::: etape Modification du script
+On répète $12$ fois et on teste « tirelire > 199 » (au moins $200$ €).
+:::
+
+[IMAGE_3]
+
+::: resultat
+Il faut $12$ semaines. Le lutin dit alors $210$, puis « Objectif atteint ! » (modifications en vert).
+:::
+
+::: attention Erreur fréquente
+Diviser $200$ par $15$ sans tenir compte des $30$ € de départ. Il faut d'abord calculer ce qui manque : $200 - 30 = 170$ €, puis $170 \div 15 \approx 11{,}3$, donc $12$ semaines entières.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. tirelire : $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$
+2. Il dit $150$ seulement, car $150 > 150$ est faux ; condition « tirelire > 149 »
+3. $30 + 15 \times n$
+4. $12$ semaines ; répéter 12 fois et condition « tirelire > 199 »
 
 ===

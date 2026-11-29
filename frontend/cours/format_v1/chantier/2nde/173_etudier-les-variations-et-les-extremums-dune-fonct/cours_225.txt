@@ -6,8 +6,9 @@ Titre: Étudier les variations et les extremums d’une fonction
 - Lire et dresser un tableau de variations ; relier courbe et tableau.
 - Déterminer un maximum, un minimum sur un intervalle.
 - Relier le signe du coefficient directeur d’une fonction affine à ses variations.
-- Démontrer les variations des fonctions carré, inverse et racine carrée.
-- Approcher un maximum avec Python (balayage).
+- Démontrer les variations des fonctions affines, carré et inverse ; connaître celles de la fonction valeur absolue.
+- Résoudre des problèmes d’optimisation.
+- Approcher un extremum par balayage ou par dichotomie, et la longueur d’une courbe, avec Python.
 :::
 
 ## I. Sens de variation
@@ -148,7 +149,24 @@ $$
 On a $u - v \lt 0$ et $uv \gt 0$ (même signe), donc $\frac{1}{v} - \frac{1}{u} \lt 0$, soit $\frac{1}{u} \gt \frac{1}{v}$ : la fonction inverse est strictement décroissante sur chacun des deux intervalles.
 :::
 
-::: propriete Fonction racine carrée
+::: propriete Fonction valeur absolue
+La fonction valeur absolue est strictement décroissante sur ${]-\infty\,;0]}$ et strictement croissante sur $[0\,;+\infty[$. Son minimum sur $\mathbb{R}$ est $0$, atteint en $0$.
+
+::: tableau
+x : -\infty, 0, +\infty
+\lvert x \rvert : +/, -/0, +/
+:::
+:::
+
+::: demonstration
+Sur ${]-\infty\,;0]}$, $\lvert x \rvert = -x$ : c’est une fonction affine de coefficient directeur $-1 \lt 0$, donc elle est strictement décroissante. Sur $[0\,;+\infty[$, $\lvert x \rvert = x$ : coefficient directeur $1 \gt 0$, elle est strictement croissante.
+:::
+
+::: remarque Programme de Seconde 2026
+Depuis la rentrée 2026, la fonction racine carrée ne figure plus au programme de Seconde : la propriété et la démonstration qui suivent sont un approfondissement.
+:::
+
+::: propriete Fonction racine carrée (approfondissement)
 La fonction racine carrée est strictement croissante sur $[0\,;+\infty[$. Son minimum est $0$, atteint en $0$.
 
 ::: tableau
@@ -175,6 +193,8 @@ Le numérateur et le dénominateur sont strictement positifs, donc $\sqrt{u} \lt
 - La fonction inverse n’est pas décroissante sur ${]-\infty\,;0[} \cup {]0\,;+\infty[}$ : $-1 \lt 1$ et pourtant $\frac{1}{-1} \lt \frac{1}{1}$.
 :::
 
+[IMAGE_4]
+
 ## V. Approcher un maximum avec Python
 
 Méthode par **balayage** : on calcule les images de $n + 1$ valeurs régulièrement espacées de $[a\,;b]$, avec le pas $h = \frac{b - a}{n}$, et on garde la plus grande.
@@ -198,9 +218,111 @@ Avec $f(x) = -x^2 + 4x$ sur $[0\,;5]$ et $n = 100$ (pas $h = 0{,}05$), la valeur
 En général, le balayage donne une valeur **approchée par défaut** du maximum : le vrai maximum peut être atteint entre deux valeurs testées. Plus $n$ est grand, meilleure est l’approximation, mais plus il y a de calculs.
 :::
 
+::: methode Approcher un maximum par dichotomie
+On suppose que $f$ est croissante puis décroissante sur $[a\,;b]$ (son tableau de variations est connu). On coupe l’intervalle en deux au milieu $m$ et l’on compare $f(m)$ à $f(m + 0{,}001)$ :
+- si $f(m) \lt f(m + 0{,}001)$, $f$ croît encore en $m$ : le maximum est à droite, on remplace $a$ par $m$ ;
+- sinon, $f$ décroît déjà : le maximum est à gauche, on remplace $b$ par $m$.
+
+On recommence jusqu’à ce que l’intervalle soit assez petit. À chaque étape, la longueur est divisée par $2$.
+:::
+
+```python
+def max_dicho(f, a, b):
+    while b - a > 0.01:
+        m = (a + b) / 2
+        if f(m) < f(m + 0.001):
+            a = m
+        else:
+            b = m
+    return a, b
+```
+
+::: exemple
+Pour $f(x) = -x^2 + 4x + 1$ sur $[0\,;5]$, la fonction renvoie environ $(1{,}992\,;2{,}002)$ après $9$ passages dans la boucle : le maximum est atteint en un réel compris entre $1{,}99$ et $2{,}01$. Par le calcul, $f(x) = 5 - (x - 2)^2$ : le maximum est $5$, atteint en $x = 2$.
+:::
+
+## VI. Problèmes d’optimisation
+
+Optimiser, c’est chercher la valeur de la variable qui rend une grandeur **la plus grande** (aire, bénéfice, volume…) ou **la plus petite** (coût, distance, durée…).
+
+::: methode Résoudre un problème d’optimisation
+1. Choisir la variable $x$ et le domaine d’étude imposé par la situation.
+2. Exprimer la grandeur à optimiser en fonction de $x$.
+3. Trouver l’extremum : par lecture graphique ou numérique (calculatrice, Python), puis par le calcul, par exemple en écrivant la fonction sous la forme $k - (x - a)^2$ ou $k + (x - a)^2$, ou à l’aide du tableau de variations.
+4. Conclure par une phrase : la valeur de $x$ **et** la valeur optimale de la grandeur.
+:::
+
+::: exemple
+On cherche deux nombres positifs de somme $12$ dont le produit est le plus grand possible. Si l’un vaut $x$ (avec $0 \le x \le 12$), l’autre vaut $12 - x$ et le produit est $P(x) = x(12 - x)$. Or
+
+$$
+\begin{aligned}
+36 - (x - 6)^2 &= 36 - x^2 + 12x - 36 \\
+&= 12x - x^2 = P(x)
+\end{aligned}
+$$
+
+Comme $(x - 6)^2 \ge 0$, on a $P(x) \le 36$ pour tout $x$, avec égalité pour $x = 6$ seulement. Le produit maximal est $36$, obtenu pour $6 \times 6$.
+:::
+
+[IMAGE_5]
+
+::: attention
+- Un maximum est une valeur de la grandeur ($36$) ; il est atteint pour une valeur de $x$ ($6$) : on donne les deux.
+- L’extremum peut être atteint à une borne du domaine d’étude : on compare toujours avec les images des bornes.
+:::
+
+## VII. Longueur approchée d’une courbe
+
+Pour approcher la longueur d’une portion de courbe entre les abscisses $a$ et $b$, on la remplace par $n$ segments dont les extrémités sont sur la courbe, d’abscisses régulièrement espacées avec le pas $h = \dfrac{b - a}{n}$. Chaque segment a pour longueur, par le théorème de Pythagore,
+
+$$\sqrt{h^2 + \left(f(x + h) - f(x)\right)^2}$$
+
+et l’on additionne ces longueurs.
+
+[IMAGE_6]
+
+```python
+from math import sqrt
+
+def longueur(f, a, b, n):
+    h = (b - a) / n
+    L = 0
+    for k in range(n):
+        x = a + k * h
+        dy = f(x + h) - f(x)
+        L = L + sqrt(h**2 + dy**2)
+    return L
+```
+
+::: exemple
+- Pour une droite, $f(x) = 2x$ sur $[0\,;3]$, chaque segment est exactement sur la courbe : le programme renvoie $\sqrt{45} = 3\sqrt{5} \approx 6{,}708$ quel que soit $n$, la longueur exacte.
+- Pour $f(x) = x^2$ sur $[0\,;2]$, on obtient environ $4{,}627$ avec $n = 4$ et $4{,}647$ avec $n = 1\,000$ : les segments sont un peu plus courts que la courbe, l’approximation est **par défaut** et s’améliore quand $n$ augmente.
+:::
+
+## VIII. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Si $f(1) \lt f(3)$, alors $f$ est croissante sur $[1\,;3]$ » : **faux**, deux valeurs ne suffisent pas ; $f$ peut descendre puis remonter.
+- « Le maximum d’une fonction est atteint au sommet de sa courbe » : **faux** en général ; sur un intervalle, il peut être atteint à une borne.
+- « Si $f$ est croissante sur $[0\,;2]$ et sur $[2\,;5]$, elle est croissante sur $[0\,;5]$ » : **vrai**, car les deux intervalles se touchent en $2$.
+- « La fonction inverse est décroissante sur $\mathbb{R}^{*}$ » : **faux** ; $-1 \lt 1$ et $\dfrac{1}{-1} \lt \dfrac{1}{1}$.
+- « Le balayage donne toujours le maximum exact » : **faux**, il donne en général une valeur approchée par défaut.
+:::
+
+::: methode Choisir une méthode pour un extremum
+- Une courbe ou un tableau de variations est donné : lecture directe, sans oublier les bornes.
+- Une forme $k - (x - a)^2$ ou $k + (x - a)^2$ : le carré est positif, l’extremum vaut $k$, atteint en $a$.
+- Aucune forme exploitable : valeur approchée par balayage ou par dichotomie.
+:::
+
 ::: retenir
 - Croissante : $u \lt v \Rightarrow f(u) \le f(v)$ (ordre conservé) ; décroissante : ordre inversé.
 - Le tableau de variations résume la courbe et donne les extremums ; un extremum dépend de l’intervalle.
 - Affine $mx + p$ : croissante si $m \gt 0$, décroissante si $m \lt 0$ ; $m$ est le taux d’accroissement.
+- Carré et valeur absolue : décroissantes sur ${]-\infty\,;0]}$, croissantes sur $[0\,;+\infty[$, minimum $0$ en $0$.
 - Pour démontrer un sens de variation : signe de $f(v) - f(u)$ pour $u \lt v$ quelconques.
+- Optimiser : modéliser, trouver l’extremum (forme, variations ou Python), conclure en contexte.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

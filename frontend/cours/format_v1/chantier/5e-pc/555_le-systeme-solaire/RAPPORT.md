@@ -1,0 +1,5 @@
+# 555 « Le système solaire » (5e)
+
+Écrit de zéro le 2026-11-25, publié 11 h 20, activé 11 h 21. Cours 557 (9,4 k, 9 figures), fiche 495, 10 exos 7049–7058 (30 images), verif_555 : 651 contrôles (ordre des planètes, distances et périodes croissantes, Jupiter ≈ 11 Terres, Soleil ≈ 109 Terres, conversions ua → km (225, 780, 1 425, 4 500 millions), 365 ÷ 88 ≈ 4,1, 687 ÷ 365 ≈ 1,9, maquette du couloir (Neptune hors des 25 m, Mars – Jupiter 3,7 m = 555 millions de km), 365 ÷ 27 ≈ 13,5, 150 000 000 ÷ 384 000 ≈ 390, Halley 76 ans → 2062 (annoncé 2061) ; réponses absentes des énoncés), MathJax 365 formules, 0 erreur ; corrigé moyen 3 039 caractères, 156 étapes, 50 erreurs fréquentes.
+
+Rigueur : données réelles (NASA) arrondies ; figures « à l’échelle » vraiment à l’échelle, les autres marquées « tailles et distances non respectées » ; Terre vue du pôle Nord (rotation et révolution dans le sens inverse des aiguilles d’une montre) ; Soleil au foyer de l’ellipse de la comète ; niveau 5e (pas d’année-lumière, pas de puissance de dix, pas de gravitation).

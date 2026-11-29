@@ -155,7 +155,7 @@ def euler(h, n, largeur, label_h, ymax, yticks, nom_points):
 
 
 FIGURES["euler_cours"] = euler(0.25, 8, "6.4cm", r"$h = 0{,}25$", 8.2, "1,2,...,8", None)
-FIGURES["euler_exo"] = euler(0.5, 4, "6.4cm", r"$h = 0{,}5$", 8.2, "1,2,...,8", None)
+FIGURES["euler_exo"] = euler(0.5, 4, "6.4cm", r"$h = 0{,}5$", 8.2, "1,2,...,7", None)
 
 
 # ================================================================ dérivation : sécante et tangente
@@ -351,3 +351,227 @@ def arbre_de(squelette):
 
 FIGURES["arbre_de_enonce"] = arbre_de(True)
 FIGURES["arbre_de_corrige"] = arbre_de(False)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def balayage_figure():
+    ux, uy = 9.0, 1.3
+    f = lambda x: x * x - 4 * x + 1
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round]" % (ux, uy),
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.03,0) -- (.72,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-.85) -- (0,1.25) node[anchor=south,text=otMuted] {$y$};",
+         r"\draw[otNavy,line width=1.3pt,domain=0:.68,samples=60] plot (\x,{\x*\x-4*\x+1});"]
+    for k in range(7):
+        x = k / 10
+        y = f(x)
+        c = "otGreenDark" if k in (2, 3) else "otMuted"
+        s.append(r"\draw[%s,line width=.5pt,dash pattern=on 1.5pt off 1.5pt] (%.2f,0) -- (%.2f,%.4f);" % (c, x, x, y))
+        s.append(r"\fill[%s] (%.2f,%.4f) circle (1.6pt);" % ("otOrange" if y > 0 else "otRed!80!black", x, y))
+        if k in (2, 3, 5):
+            s.append(r"\node[anchor=%s,text=otMuted,font=\small] at (%.2f,%s) {$%s$};" % ("north" if y > 0 else "south", x, "-.06" if y > 0 else ".06", ("%.1f" % x).replace(".", "{,}")))
+    s.append(r"\draw[otGreenDark,line width=2.4pt] (.2,0) -- (.3,0);")
+    s.append(r"\node[anchor=west,text=otInk,align=left,font=\small] at (.42,.85) {\textcolor{otOrange!85!black}{$f > 0$} : on avance d'un pas\\\textcolor{otRed!80!black}{$f < 0$} : on s'arrête\\\textcolor{otGreenDark}{solution dans $[0{,}2\,;0{,}3]$}};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def secantes_figure():
+    u = 1.0
+    s = [r"\begin{tikzpicture}[x=1.4cm,y=.75cm,line cap=round]",
+         r"\draw[otRule,line width=.35pt] (-.2,-.4) grid (2.4,4.4);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.2,0) -- (2.55,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-.4) -- (0,4.6) node[anchor=south,text=otMuted] {$y$};",
+         r"\draw[otNavy,line width=1.3pt,domain=-.2:2.1,samples=60] plot (\x,{\x*\x});"]
+    s.append(r"\begin{scope}\clip (-.2,-.4) rectangle (2.4,4.4);")
+    for h, c, lab in ((1, "otOrange!70", "$h = 1$ : pente $3$"), (.5, "otOrange", "$h = 0{,}5$ : pente $2{,}5$"), (.1, "otOrange!85!black", "$h = 0{,}1$ : pente $2{,}1$")):
+        m = 2 + h
+        x0, x1 = .35, 2.25
+        s.append(r"\draw[%s,line width=.9pt] (%.2f,%.3f) -- (%.2f,%.3f);" % (c, x0, 1 + m * (x0 - 1), x1, 1 + m * (x1 - 1)))
+        s.append(r"\fill[%s] (%.2f,%.3f) circle (1.8pt);" % (c, 1 + h, (1 + h) ** 2))
+    s.append(r"\draw[otGreenDark,line width=1.1pt,dash pattern=on 4pt off 2pt] (.3,-.4) -- (2.2,3.4);")
+    s.append(r"\end{scope}")
+    s.append(r"\fill[otNavy] (1,1) circle (2.2pt);")
+    s.append(r"\node[anchor=north west,text=otNavy] at (1.02,.95) {$(1\,;1)$};")
+    s.append(r"\node[anchor=west,text=otInk,align=left,font=\small] at (2.6,2.6) {\textcolor{otOrange!70}{$h = 1$ : pente $3$}\\\textcolor{otOrange}{$h = 0{,}5$ : pente $2{,}5$}\\\textcolor{otOrange!85!black}{$h = 0{,}1$ : pente $2{,}1$}\\[3pt]\textcolor{otGreenDark}{tangente : pente $f'(1) = 2$}};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_balayage"] = balayage_figure()
+FIGURES["cours_secantes"] = secantes_figure()
+
+
+
+# ================================================================ compléments du 27/11 (programme 2026)
+import random as _rnd27
+
+# ---- Cours, méthode de Newton : f(x) = x^2 - 2, x0 = 3 (même figure que le cours de dérivation)
+FIGURES["c163_cours_newton"] = r"""\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.4cm, height=6.4cm, xmin=-0.4, xmax=3.5, ymin=-2.6, ymax=8.4,
+  xtick=\empty, ytick={-2,2,4,6,8}]
+  \addplot[courbe, domain=-0.3:3.18] {x^2-2};
+  \addplot[otGreenDark!80!otNavy, line width=1pt, domain=1.83333:3.12] {6*x-11};
+  \addplot[otOrange, line width=1pt, domain=1.46212:2.05] {(11/3)*x-193/36};
+  \draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] (axis cs:3,0) -- (axis cs:3,7);
+  \draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] (axis cs:1.83333,0) -- (axis cs:1.83333,1.36111);
+  \pnt{3}{7} \pnt{1.83333}{1.36111}
+  \pnt[otGreenDark]{3}{0} \pnt[otGreenDark]{1.83333}{0} \pnt[otOrange]{1.46212}{0}
+  \node[etiq, fill=none, anchor=north west] at (axis cs:3.06,6.9) {$M_0$};
+  \node[etiq, fill=none, anchor=south east] at (axis cs:1.78,1.5) {$M_1$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:3,-0.2) {$x_0$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:1.83333,-0.2) {$x_1$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:1.46212,-0.2) {$x_2$};
+  \node[etiq, fill=none, text=otNavy, anchor=south east] at (axis cs:1.36,0.12) {$\alpha$};
+  \node[etiq, fill=none, text=otNavy, anchor=east] at (axis cs:2.5,5.5) {$\mathcal{C}_f$};
+\end{axis}
+\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at ($(current axis.outer south west)+(0.1,-0.05)$) {$f(x) = x^2 - 2$ ; en vert : tangente en $M_0$, en orange : tangente en $M_1$\\$x_0 = 3$, $x_1 \approx 1{,}833$, $x_2 \approx 1{,}462$, $\alpha = \sqrt{2} \approx 1{,}414$};
+\end{tikzpicture}"""
+
+
+# ---- Exercice Newton : f(x) = x^3 - 2x - 5, x0 = 3, x1 = 2,36, x2 ≈ 2,1272, alpha ≈ 2,0946
+def newton_enonce():
+    return r"""\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.0cm, height=6.6cm, xmin=-0.7, xmax=3.45, ymin=-7.5, ymax=18.8,
+  xtick={1}, ytick={5,10,15}]
+  \addplot[courbe, domain=-0.65:3.09, samples=160] {x^3-2*x-5};
+  \addplot[otGreenDark!80!otNavy, line width=1pt, domain=2.36:3.07] {25*x-59};
+  \draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] (axis cs:3,0) -- (axis cs:3,16);
+  \pnt{3}{16}
+  \pnt[otGreenDark]{3}{0} \pnt[otGreenDark]{2.36}{0}
+  \node[etiq, fill=none, anchor=east] at (axis cs:2.9,16.3) {$M_0$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:3,-0.6) {$x_0$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:2.36,-0.6) {$x_1$};
+  \node[etiq, fill=none, text=otNavy, anchor=south east] at (axis cs:2.02,0.4) {$\alpha$};
+  \node[etiq, fill=none, text=otNavy, anchor=north west] at (axis cs:0.3,-5.9) {$\mathcal{C}$};
+\end{axis}
+\end{tikzpicture}"""
+
+
+FIGURES["c163_e_newton"] = newton_enonce()
+
+FIGURES["c163_c_newton_pente"] = r"""\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=6.4cm, xmin=1.75, xmax=3.45, ymin=-2.8, ymax=19.5,
+  axis y line=none, xtick=\empty, ytick=\empty, ylabel={}]
+  \fill[otGreen!14] (axis cs:2.36,0) -- (axis cs:3,0) -- (axis cs:3,16) -- cycle;
+  \addplot[courbe, domain=1.8:3.09, samples=120] {x^3-2*x-5};
+  \addplot[otGreenDark!80!otNavy, line width=1pt, domain=2.36:3.07] {25*x-59};
+  \draw[otGreenDark, line width=0.9pt] (axis cs:3,0) -- (axis cs:3,16);
+  \pnt{3}{16}
+  \pnt[otGreenDark]{3}{0} \pnt[otGreenDark]{2.36}{0}
+  \node[etiq, fill=none, anchor=east] at (axis cs:2.9,16.6) {$A$};
+  \node[etiq, fill=none, text=otGreenDark, anchor=west] at (axis cs:3.04,8) {$f(a)$};
+  \node[etiq, fill=none, text=otGreenDark, anchor=south] at (axis cs:2.74,0.6) {$a - x_1$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:3,-0.6) {$a$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:2.36,-0.6) {$x_1$};
+\end{axis}
+\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at ($(current axis.outer south west)+(0.1,-0.05)$) {pente de la tangente en $A$ : $f'(a) = \dfrac{f(a)}{a - x_1}$\\donc $a - x_1 = \dfrac{f(a)}{f'(a)}$};
+\end{tikzpicture}"""
+
+FIGURES["c163_c_newton_suite"] = r"""\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.0cm, height=6.4cm, xmin=1.88, xmax=3.3, ymin=-2.8, ymax=19.5,
+  axis y line=none, xtick=\empty, ytick=\empty, ylabel={}]
+  \addplot[courbe, domain=1.9:3.09, samples=160] {x^3-2*x-5};
+  \addplot[otGreenDark!80!otNavy, line width=1pt, domain=2.36:3.07] {25*x-59};
+  \addplot[otOrange, line width=1pt, domain=2.12720:2.47] {14.7088*(x-2.36)+3.424256};
+  \draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] (axis cs:3,0) -- (axis cs:3,16);
+  \draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] (axis cs:2.36,0) -- (axis cs:2.36,3.424256);
+  \pnt{3}{16} \pnt{2.36}{3.424256}
+  \pnt[otGreenDark]{3}{0} \pnt[otGreenDark]{2.36}{0} \pnt[otOrange]{2.12720}{0}
+  \node[etiq, fill=none, anchor=east] at (axis cs:2.9,16.6) {$M_0$};
+  \node[etiq, fill=none, anchor=south east] at (axis cs:2.31,3.9) {$M_1$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:3,-0.6) {$x_0$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:2.36,-0.6) {$x_1$};
+  \node[etiq, fill=none, anchor=north] at (axis cs:2.13,-0.6) {$x_2$};
+  \node[etiq, fill=none, text=otNavy, anchor=south east] at (axis cs:2.07,0.4) {$\alpha$};
+\end{axis}
+\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at ($(current axis.outer south west)+(0.1,-0.05)$) {en vert : tangente en $M_0$ ; en orange : tangente en $M_1$\\$x_0 = 3$, $x_1 = 2{,}36$, $x_2 \approx 2{,}1272$, $\alpha \approx 2{,}0946$};
+\end{tikzpicture}"""
+
+
+# ---- Monte-Carlo : carré de côté 1 (c cm), parabole y = x^2 ou quart de disque
+def _carre(c, zone):
+    o = [r"\begin{tikzpicture}"]
+    if zone == "parabole":
+        pts = " -- ".join(f"({c * k / 40:.3f},{c * (k / 40) ** 2:.3f})" for k in range(41))
+        o.append(rf"\fill[otGreen!16] (0,0) -- {pts} -- ({c},0) -- cycle;")
+    else:
+        o.append(rf"\fill[otNavy!6] (0,0) -- ({c},0) arc[start angle=0, end angle=90, radius={c}] -- cycle;")
+    o += [rf"\draw[otMuted, line width=0.6pt] (0,0) rectangle ({c},{c});",
+          rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.3mm]}}] (0,0) -- ({c + 0.55},0);",
+          rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.3mm]}}] (0,0) -- (0,{c + 0.55});"]
+    if zone == "parabole":
+        pts = " -- ".join(f"({c * k / 40:.3f},{c * (k / 40) ** 2:.3f})" for k in range(41))
+        o.append(rf"\draw[otNavy, line width=1.2pt] {pts};")
+    else:
+        o.append(rf"\draw[otNavy, line width=1.2pt] ({c},0) arc[start angle=0, end angle=90, radius={c}];")
+    return o
+
+
+def _fin_carre(o, c, sommets=True):
+    o += [r"\node[text=otMuted, anchor=north east] at (-0.05,-0.05) {$O$};",
+          rf"\node[text=otMuted, anchor=west] at ({c + 0.6},0) {{$x$}};",
+          rf"\node[text=otMuted, anchor=south] at (0,{c + 0.6}) {{$y$}};"]
+    if sommets:
+        o += [rf"\node[text=otMuted, anchor=north] at ({c},-0.08) {{$A$}};",
+              rf"\node[text=otMuted, anchor=south west] at ({c + 0.05},{c + 0.05}) {{$B$}};",
+              rf"\node[text=otMuted, anchor=east] at (-0.08,{c}) {{$C$}};"]
+    else:
+        o += [rf"\node[text=otMuted, anchor=north] at ({c},-0.08) {{$1$}};",
+              rf"\node[text=otMuted, anchor=east] at (-0.08,{c}) {{$1$}};"]
+    return o
+
+
+def parabole_enonce(c=5.0):
+    o = _carre(c, "parabole")
+    o += [rf"\node[text=otGreenDark] at ({0.78 * c},{0.22 * c}) {{$\mathcal{{D}}$}};",
+          rf"\node[text=otNavy, anchor=south east] at ({0.56 * c},{0.34 * c}) {{$y = x^2$}};"]
+    return "\n".join(_fin_carre(o, c) + [r"\end{tikzpicture}"])
+
+
+def parabole_points(c=5.0):
+    o = _carre(c, "parabole")
+    o += [rf"\node[text=otGreenDark] at ({0.8 * c},{0.15 * c}) {{$\mathcal{{D}}$}};",
+          rf"\draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] ({0.6 * c},0) -- ({0.6 * c},{0.36 * c});",
+          rf"\draw[otMuted, line width=0.7pt, dash pattern=on 3pt off 2pt] ({0.5 * c},0) -- ({0.5 * c},{0.4 * c});",
+          rf"\fill[otNavy] ({0.6 * c},{0.36 * c}) circle (1.6pt);",
+          rf"\fill[otNavy] ({0.5 * c},{0.25 * c}) circle (1.6pt);",
+          rf"\fill[otGreenDark] ({0.6 * c},{0.3 * c}) circle (2.4pt);",
+          rf"\fill[otOrange] ({0.5 * c},{0.4 * c}) circle (2.4pt);",
+          rf"\node[text=otGreenDark, anchor=west] at ({0.62 * c},{0.27 * c}) {{$M$}};",
+          rf"\node[text=otOrange, anchor=south east] at ({0.49 * c},{0.41 * c}) {{$N$}};",
+          rf"\node[text=otMuted, anchor=north] at ({0.5 * c},-0.08) {{$0{{,}}5$}};",
+          rf"\node[text=otMuted, anchor=north] at ({0.62 * c},-0.08) {{$0{{,}}6$}};"]
+    o = _fin_carre(o, c)
+    o.append(r"\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at (-0.4,-0.6) "
+             r"{$M$ : $0{,}3 \le 0{,}6^2 = 0{,}36$, sous la parabole\\$N$ : $0{,}4 > 0{,}5^2 = 0{,}25$, au-dessus};")
+    return "\n".join(o + [r"\end{tikzpicture}"])
+
+
+def nuage(zone, graine, n=300, c=5.0):
+    r = _rnd27.Random(graine)
+    pts = [(r.random(), r.random()) for _ in range(n)]
+    dedans = (lambda x, y: y <= x * x) if zone == "parabole" else (lambda x, y: x * x + y * y <= 1)
+    k = sum(1 for x, y in pts if dedans(x, y))
+    o = _carre(c, zone)
+    for x, y in pts:
+        o.append(rf"\fill[{'otNavy' if dedans(x, y) else 'otOrange'}] ({x * c:.3f},{y * c:.3f}) circle (1.1pt);")
+    o = _fin_carre(o, c, sommets=False)
+    fr = f"{k / n:.3f}".replace(".", "{,}")
+    if zone == "parabole":
+        leg = (rf"${n}$ points au hasard : ${k}$ sous la parabole (en bleu)\\"
+               rf"fréquence $\frac{{{k}}}{{{n}}} \approx {fr}$ : valeur approchée de l’aire de $\mathcal{{D}}$")
+    else:
+        pi_ = f"{4 * k / n:.2f}".replace(".", "{,}")
+        leg = (rf"${n}$ points au hasard : ${k}$ dans le quart de disque (en bleu)\\"
+               rf"fréquence $\frac{{{k}}}{{{n}}} \approx {fr}$, proche de $\frac{{\pi}}{{4}}$\\"
+               rf"$\pi \approx 4 \times \frac{{{k}}}{{{n}}} \approx {pi_}$")
+    o.append(r"\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at (-0.4,-0.6) {"
+             + leg + "};")
+    return "\n".join(o + [r"\end{tikzpicture}"]), k
+
+
+FIGURES["c163_cours_montecarlo"], _K_C163 = nuage("disque", 5)
+FIGURES["c163_e_parabole"] = parabole_enonce()
+FIGURES["c163_c_parabole_points"] = parabole_points()
+FIGURES["c163_c_parabole_nuage"], _K_PARA = nuage("parabole", 3)
+FIGURES["c163_c_quart_nuage"], _K_QUART = nuage("disque", 8)

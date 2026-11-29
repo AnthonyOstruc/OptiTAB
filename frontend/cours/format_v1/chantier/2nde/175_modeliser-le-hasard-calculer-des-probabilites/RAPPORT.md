@@ -77,3 +77,15 @@ Aucune probabilité conditionnelle, aucun arbre pondéré (programme de Premièr
 - `verifier_notion.py` : 0 problème de contenu ; seuls signalés : les Id 3754 et 3755, créés en base le 29/10 mais absents de `source_en_ligne/` (export du 29/10 antérieur à leur création) → **ré-export nécessaire avant import** (outil réservé à l’orchestrateur).
 - Contrôle navigateur (`controle_apercu.mjs`, téléphone + ordinateur) : 82 vues, aucun problème détecté. Chrome restant parfois bloqué à la fermeture (défaut connu), seul mon processus a été arrêté et son verrou libéré.
 - Captures téléphone regardées : cours, fiche et exercices à nouvelles figures.
+
+## Reprise des schémas — 17/11 15 h 46
+3 schémas : au cours, la loi du dé truqué en barres (partie III), le diagramme cœur / figure de la réunion (partie IV) ; corrigé 1995 Q3 (urne, boules non bleues entourées). Exercices 1993, 2001, 2002 (vocabulaire, modèle, Python) : pas de schéma utile
+
+## Passe finale — 18/11 11 h 24
+Tous les calculs refaits (univers, réunion/intersection, contraires, arbres, tableaux, fréquences) : aucun résultat faux. 3 erreurs fréquentes ajoutées (1995, 2000, 3755) ; 3 additions justes présentées comme « fausses » réécrites (1997, 2003, cours). 20 figures relues (diagrammes de Venn vérifiés case par case).
+
+## 26/11 — Programme de Seconde 2026 (13 h 05 → 13 h 42)
+- Programme 2026 : cours complété par « VII. Probabilités conditionnelles » (P_A(B), tableau croisé, inversion), « VIII. Arbres pondérés » (règles, exemple carte de fidélité), « IX. Tests de dépistage » (sensibilité, spécificité, faux positifs, exemple sur 1 000 personnes), « X. Méthodes et erreurs fréquentes » (vrai ou faux) ; tableau 6 × 6 des sommes remplacé par une grille dessinée (cours_somme7). Cours 16 300 car. Fiche : partie V (probabilités conditionnelles).
+- 13 exercices existants : une erreur fréquente à chaque question (50 ajoutées), « À retenir » partout, schémas ajoutés aux corrigés de 1993, 2001, 2002 ; tableau de 3755 sans colonne Total ; tableau 4 × 6 de 1998 remplacé par une grille (e1998_sommes) ; ensembles trop longs abrégés.
+- 5 nouveaux : 7175 (probabilité conditionnelle dans un tableau croisé), 7176 (arbre pondéré, bus ou vélo), 7177 (QCM d’automatismes sans calculatrice), 7178 (test de dépistage : faux positifs, sensibilité, spécificité), 7179 (DS : tirages sans remise, arbre pondéré, simulation).
+- verif_probas.py (inchangé) + verif_ajouts_20261126.py ; verif_175 2 184 contrôles ; pédagogie conforme ; MathJax 1 665 formules 0 erreur ; base relue.

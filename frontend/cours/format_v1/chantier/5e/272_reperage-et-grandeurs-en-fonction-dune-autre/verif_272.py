@@ -65,7 +65,7 @@ def bloc(ident):
 
 
 def dans(ident, *morceaux):
-    b = bloc(ident)
+    b = bloc(ident).replace(" ", " ")
     for t in morceaux:
         ok(t in b, "Id %s : texte attendu absent : %r" % (ident, t))
 
@@ -259,7 +259,7 @@ for i in ids:
        "Id %s : images %s" % (i, imgs))
 for texte, nom in ((EX, "exercices"), (COURS, "cours"), (FICHE, "fiche")):
     ok("brevet" not in texte.lower(), "%s : mot « brevet »" % nom)
-ok(set(re.findall(r"\[IMAGE_(\d+)\]", COURS)) == {"1", "2", "3", "4"}, "images du cours")
+ok(set(re.findall(r"\[IMAGE_(\d+)\]", COURS)) == {"1", "2", "3", "4", "5"}, "images du cours")
 ok(set(re.findall(r"\[IMAGE_(\d+)\]", FICHE)) == {"1", "2"}, "images de la fiche")
 
 print("%d contrôles réussis, %d échec(s)" % (n_ok, len(echecs)))

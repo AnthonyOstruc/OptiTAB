@@ -2,7 +2,7 @@ Titre: Géométrie repérée dans le plan
 
 <!-- optitab:1 -->
 ::: objectifs
-Déterminer une équation cartésienne de droite à l’aide d’un vecteur normal, calculer les coordonnées du projeté orthogonal d’un point sur une droite (et la distance du point à la droite), écrire et reconnaître l’équation d’un cercle, déterminer l’axe de symétrie et le sommet d’une parabole, et utiliser un repère pour étudier une configuration.
+Déterminer une équation cartésienne de droite à l’aide d’un vecteur normal, calculer les coordonnées du projeté orthogonal d’un point sur une droite (et la distance du point à la droite), écrire et reconnaître l’équation d’un cercle, étudier la position d’une droite et d’un cercle, et utiliser un repère pour étudier une configuration.
 :::
 
 ::: prerequis
@@ -146,40 +146,85 @@ Le point $A(4\,;3)$ est sur le cercle précédent : $(4 - 1)^2 + (3 + 1)^2 = 9 +
 Le membre de droite est $r^2$, pas $r$ : $(x - 1)^2 + (y + 1)^2 = 25$ donne un rayon $5$. Attention aux signes : $(y + 1)^2 = \big(y - (-1)\big)^2$ correspond à $b = -1$.
 :::
 
-## IV. Parabole d’équation $y = ax^2 + bx + c$
+## IV. Méthodes et configurations
 
-::: theoreme Axe de symétrie et sommet
-Soit $a \neq 0$. La parabole $\mathcal{P}$ d’équation $y = ax^2 + bx + c$ admet pour **axe de symétrie** la droite d’équation $x = \alpha$, avec $\alpha = -\frac{b}{2a}$. Son **sommet** est le point $S(\alpha\,;\beta)$, avec $\beta = a\alpha^2 + b\alpha + c$.
-
-Si $a \gt 0$, la parabole est tournée vers le haut et $\beta$ est le minimum ; si $a \lt 0$, elle est tournée vers le bas et $\beta$ est le maximum.
+::: methode Équation d’une médiatrice ou d’une hauteur
+- La médiatrice de $[AB]$ passe par le milieu $I$ de $[AB]$ et admet $\overrightarrow{AB}$ pour vecteur normal.
+- Dans un triangle $ABC$, la hauteur issue de $A$ passe par $A$ et admet $\overrightarrow{BC}$ pour vecteur normal.
 :::
 
-::: demonstration
-On note $f(x) = ax^2 + bx + c$. La forme canonique s’écrit $f(x) = a(x - \alpha)^2 + \beta$. Pour tout réel $h$ :
-$$
-\begin{aligned}
-f(\alpha + h) &= ah^2 + \beta \\
-&= a(-h)^2 + \beta \\
-&= f(\alpha - h)
-\end{aligned}
-$$
-Les points de $\mathcal{P}$ d’abscisses $\alpha + h$ et $\alpha - h$ ont donc la même ordonnée : ils sont symétriques par rapport à la droite $x = \alpha$.
+::: exemple Une médiatrice et une hauteur
+- $A(-1\,;2)$ et $B(3\,;4)$ : $I(1\,;3)$ et $\overrightarrow{AB}\,(4\,;2)$, d’où $4(x - 1) + 2(y - 3) = 0$, soit $2x + y - 5 = 0$.
+- $A(1\,;3)$, $B(-1\,;-1)$, $C(5\,;1)$ : $\overrightarrow{BC}\,(6\,;2)$, d’où la hauteur issue de $A$ : $6(x - 1) + 2(y - 3) = 0$, soit $3x + y - 6 = 0$.
 :::
 
-::: methode Déterminer l’axe et le sommet
-1. Identifier $a$ et $b$, calculer $\alpha = -\frac{b}{2a}$ : l’axe est la droite $x = \alpha$.
-2. Calculer $\beta = f(\alpha)$ : le sommet est $S(\alpha\,;\beta)$.
-3. Si la parabole coupe l’axe des abscisses en $x_1$ et $x_2$, on peut aussi utiliser $\alpha = \frac{x_1 + x_2}{2}$.
+::: methode Cercle de diamètre $[AB]$
+Le cercle de diamètre $[AB]$ a pour centre le milieu $I$ de $[AB]$ et pour rayon $\frac{AB}{2}$. On peut aussi utiliser la caractérisation : $M$ appartient à ce cercle si et seulement si $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0$.
 :::
 
-::: exemple
-$y = x^2 - 4x + 3$ : $\alpha = -\frac{-4}{2 \times 1} = 2$ et $\beta = 2^2 - 4 \times 2 + 3 = -1$. Axe $x = 2$, sommet $S(2\,;-1)$ (minimum, car $a = 1 \gt 0$). Forme canonique : $y = (x - 2)^2 - 1$. Les points d’intersection avec l’axe des abscisses, d’abscisses $1$ et $3$, sont bien symétriques par rapport à l’axe : $\frac{1 + 3}{2} = 2$.
+::: exemple Cercle de diamètre $[AB]$ avec $A(1\,;2)$ et $B(5\,;-2)$
+Pour $M(x\,;y)$ : $\overrightarrow{MA} \cdot \overrightarrow{MB} = (1 - x)(5 - x) + (2 - y)(-2 - y)$, ce qui donne $x^2 - 6x + 5 + y^2 - 4$. L’équation $x^2 + y^2 - 6x + 1 = 0$ s’écrit $(x - 3)^2 + y^2 = 8$ : centre $I(3\,;0)$, milieu de $[AB]$, et rayon $2\sqrt{2} = \frac{AB}{2}$.
 :::
 
-[IMAGE_4]
+::: exemple Démontrer qu’un triangle est rectangle
+$A(1\,;1)$, $B(4\,;2)$ et $C(0\,;4)$ : $\overrightarrow{AB}\,(3\,;1)$ et $\overrightarrow{AC}\,(-1\,;3)$, donc $\overrightarrow{AB} \cdot \overrightarrow{AC} = -3 + 3 = 0$ : le triangle est rectangle en $A$. Son cercle circonscrit a pour diamètre l’hypoténuse $[BC]$ : centre $(2\,;3)$ et rayon $\frac{BC}{2} = \frac{\sqrt{20}}{2} = \sqrt{5}$.
+:::
 
-::: attention
-L’axe de symétrie est une droite **verticale** : son équation est $x = \alpha$, et non $y = \alpha$. Dans $\alpha = -\frac{b}{2a}$, le signe « $-$ » est souvent oublié.
+::: methode Position d’une droite et d’un cercle
+On calcule la distance du centre $\Omega$ à la droite, à l’aide du projeté orthogonal $H$ de $\Omega$ sur la droite :
+- si $\Omega H \lt r$, la droite coupe le cercle en deux points ;
+- si $\Omega H = r$, elle est tangente au cercle en $H$ ;
+- si $\Omega H \gt r$, elle ne le rencontre pas.
+
+Par exemple, pour le cercle de centre $O$ et de rayon $2$ et la droite d’équation $y = 2$ : le projeté de $O$ est $H(0\,;2)$ et $OH = 2 = r$, donc la droite est tangente au cercle en $H$.
+:::
+
+::: exemple Intersection d’une droite et d’un cercle
+Cercle $x^2 + y^2 = 25$ et droite $y = x + 1$. On substitue : $x^2 + (x + 1)^2 = 25$, soit $2x^2 + 2x - 24 = 0$, puis $x^2 + x - 12 = 0$. Les racines sont $3$ et $-4$ : les points d’intersection sont $(3\,;4)$ et $(-4\,;-3)$.
+:::
+
+::: exemple Projeté sur une droite parallèle à un axe
+Le projeté orthogonal de $M(3\,;5)$ sur la droite d’équation $y = 1$ est $H(3\,;1)$, et la distance de $M$ à cette droite vaut $4$. Sur la droite d’équation $x = -2$, le projeté est $(-2\,;5)$, à la distance $5$.
+:::
+
+::: exemple Distance d’un point à une droite, pas à pas
+$M(5\,;0)$ et $d : x + 2y = 0$. Le vecteur directeur $(-2\,;1)$ de $d$ est normal à la perpendiculaire $\Delta$ passant par $M$ : $-2(x - 5) + y = 0$, soit $y = 2x - 10$. En remplaçant dans l’équation de $d$ : $x + 2(2x - 10) = 0$, d’où $x = 4$ et $y = -2$. Ainsi $H(4\,;-2)$ et la distance de $M$ à $d$ vaut $MH = \sqrt{1 + 4} = \sqrt{5}$.
+:::
+
+::: exemple Reconnaître un cercle… ou non
+- $x^2 + y^2 + 2x - 4y + 5 = 0$ s’écrit $(x + 1)^2 + (y - 2)^2 = 0$ : l’ensemble est réduit au point $(-1\,;2)$.
+- $x^2 + y^2 - 2x + 6 = 0$ s’écrit $(x - 1)^2 + y^2 = -5$ : aucun point, l’ensemble est vide.
+:::
+
+::: exemple Choisir un repère pour une configuration
+Dans le carré $ABCD$ de côté $4$, avec $I$ milieu de $[AB]$ et $J$ milieu de $[BC]$, on choisit le repère orthonormé d’origine $A$ dont les axes portent $(AB)$ et $(AD)$ : $D(0\,;4)$, $I(2\,;0)$ et $J(4\,;2)$. Alors $\overrightarrow{DI}\,(2\,;-4)$ et $\overrightarrow{AJ}\,(4\,;2)$ ont un produit scalaire $8 - 8 = 0$ : les droites $(DI)$ et $(AJ)$ sont perpendiculaires.
+:::
+
+::: attention Erreurs fréquentes du chapitre
+- Écrire $r$ au lieu de $r^2$ dans l’équation d’un cercle, ou se tromper de signe sur les coordonnées du centre.
+- Confondre vecteur normal et vecteur directeur d’une droite.
+- Oublier de vérifier que le projeté obtenu appartient bien à la droite.
+:::
+
+::: methode Les automatismes de l’épreuve anticipée
+- Lire un vecteur normal $(a\,;b)$ et un vecteur directeur $(-b\,;a)$ sur l’équation $ax + by + c = 0$.
+- Écrire l’équation d’une droite connaissant un point et un vecteur normal.
+- Lire le centre et le rayon d’un cercle, écrire son équation, tester si un point lui appartient.
+- Reconnaître deux droites perpendiculaires : leurs vecteurs normaux sont orthogonaux.
+- Lire ou calculer un projeté orthogonal simple et la distance d’un point à une droite.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Le vecteur $(a\,;b)$ dirige la droite $ax + by + c = 0$ » : **faux** ; il lui est normal.
+- « $(x - 1)^2 + (y + 2)^2 = 9$ est le cercle de centre $(1\,;-2)$ et de rayon $9$ » : **faux** ; le rayon vaut $3$.
+- « $x^2 + y^2 + 4 = 0$ est l’équation d’un cercle » : **faux** ; aucun point ne la vérifie.
+- « Les droites $x + 2y = 0$ et $2x - y + 3 = 0$ sont perpendiculaires » : **vrai** ; $1 \times 2 + 2 \times (-1) = 0$.
+- « Si $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0$, alors $M$ appartient au cercle de diamètre $[AB]$ » : **vrai**.
+- « La distance d’un point $M$ à une droite est la longueur $MP$ pour n’importe quel point $P$ de la droite » : **faux** ; c’est la plus courte, $MH$, avec $H$ le projeté orthogonal.
+:::
+
+::: remarque Pour aller plus loin : la parabole
+L’axe de symétrie $x = -\frac{b}{2a}$ et le sommet d’une parabole d’équation $y = ax^2 + bx + c$ s’obtiennent avec la forme canonique, étudiée dans le chapitre sur le second degré ; ils ne font plus partie de ce chapitre de géométrie repérée.
 :::
 
 ::: retenir
@@ -187,5 +232,7 @@ L’axe de symétrie est une droite **verticale** : son équation est $x = \alph
 - Droite par $A$ de vecteur normal $\vec{n}\,(a\,;b)$ : $a(x - x_A) + b(y - y_A) = 0$.
 - Projeté orthogonal $H$ de $M$ sur $d$ : intersection de $d$ et de la perpendiculaire à $d$ passant par $M$ ; distance de $M$ à $d$ : $MH$.
 - Cercle de centre $\Omega(a\,;b)$ et de rayon $r$ : $(x - a)^2 + (y - b)^2 = r^2$ ; tangente en $A$ : vecteur normal $\overrightarrow{\Omega A}$.
-- Parabole $y = ax^2 + bx + c$ : axe $x = -\frac{b}{2a}$, sommet $S\left(-\frac{b}{2a}\,;f\left(-\frac{b}{2a}\right)\right)$.
+- Cercle de diamètre $[AB]$ : $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0$ ; position d’une droite et d’un cercle : comparer $\Omega H$ et $r$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

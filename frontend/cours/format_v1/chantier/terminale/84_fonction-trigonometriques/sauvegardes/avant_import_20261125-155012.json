@@ -1,0 +1,606 @@
+{
+ "notion": 84,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale\\84_fonction-trigonometriques",
+ "date": "2026-11-25T15:50:11",
+ "cours": [
+  {
+   "id": 91,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nConnaître les dérivées, les variations et les courbes des fonctions sinus et cosinus ; résoudre une équation ou une inéquation trigonométrique sur un intervalle en s’aidant du cercle ; étudier une fonction trigonométrique en exploitant sa périodicité et sa parité.\n:::\n\n## I. Rappels : le cercle trigonométrique\n\n::: definition Cosinus et sinus d’un réel\nDans un repère orthonormé $(O\\,;I,J)$, le cercle trigonométrique est le cercle de centre $O$ et de rayon $1$, parcouru dans le sens direct. À tout réel $x$ correspond un unique point $M(x)$ de ce cercle : $\\cos x$ est son **abscisse** et $\\sin x$ son **ordonnée**.\n:::\n\n[IMAGE_3]\n\n::: propriete\nPour tout réel $x$ :\n\n$$\\cos^2 x + \\sin^2 x = 1$$\n\n$$-1 \\le \\cos x \\le 1 \\quad \\text{et} \\quad -1 \\le \\sin x \\le 1$$\n:::\n\n| $x$ | $\\cos x$ | $\\sin x$ |\n|---|---|---|\n| $0$ | $1$ | $0$ |\n| $\\dfrac{\\pi}{6}$ | $\\dfrac{\\sqrt{3}}{2}$ | $\\dfrac{1}{2}$ |\n| $\\dfrac{\\pi}{4}$ | $\\dfrac{\\sqrt{2}}{2}$ | $\\dfrac{\\sqrt{2}}{2}$ |\n| $\\dfrac{\\pi}{3}$ | $\\dfrac{1}{2}$ | $\\dfrac{\\sqrt{3}}{2}$ |\n| $\\dfrac{\\pi}{2}$ | $0$ | $1$ |\n| $\\pi$ | $-1$ | $0$ |\n\n## II. Périodicité, parité et courbes\n\n::: propriete\nPour tout réel $x$ :\n- $\\cos(x + 2\\pi) = \\cos x$ et $\\sin(x + 2\\pi) = \\sin x$ : les fonctions $\\cos$ et $\\sin$ sont **périodiques de période $2\\pi$** ;\n- $\\cos(-x) = \\cos x$ : la fonction $\\cos$ est **paire**, sa courbe est symétrique par rapport à l’axe des ordonnées ;\n- $\\sin(-x) = -\\sin x$ : la fonction $\\sin$ est **impaire**, sa courbe est symétrique par rapport à l’origine.\n:::\n\n[IMAGE_1]\n\n::: methode Réduire l’intervalle d’étude\n- Une fonction $f$ est périodique de période $T$ si, pour tout $x$, $f(x + T) = f(x)$ : on l’étudie sur un intervalle de longueur $T$, puis on complète la courbe par translations.\n- Si de plus $f$ est paire ou impaire, on peut se limiter à $\\left[0\\,;\\frac{T}{2}\\right]$ et compléter par symétrie.\n:::\n\n::: exemple\nPour $f(x) = \\cos(2x)$ : $f(x + \\pi) = \\cos(2x + 2\\pi) = \\cos(2x) = f(x)$, donc $f$ est périodique de période $\\pi$ ; et $f(-x) = \\cos(-2x) = \\cos(2x) = f(x)$, donc $f$ est paire. Il suffit de l’étudier sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$.\n:::\n\n## III. Dérivées et variations\n\n::: propriete Dérivées\nLes fonctions $\\sin$ et $\\cos$ sont dérivables sur $\\mathbb{R}$ et, pour tout réel $x$ :\n\n$$\\sin'(x) = \\cos x \\qquad \\cos'(x) = -\\sin x$$\n\nPlus généralement, pour tous réels $a$ et $b$ :\n\n$$\\big(\\sin(ax + b)\\big)' = a\\cos(ax + b)$$\n\n$$\\big(\\cos(ax + b)\\big)' = -a\\sin(ax + b)$$\n:::\n\n[IMAGE_2]\n\n::: propriete Une limite remarquable\nLe nombre dérivé de $\\sin$ en $0$ vaut $\\cos 0 = 1$. Comme $\\frac{\\sin x}{x} = \\frac{\\sin x - \\sin 0}{x - 0}$ est un taux d’accroissement :\n\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\n:::\n\n::: exemple\n- $\\big(\\cos(3x - 1)\\big)' = -3\\sin(3x - 1)$.\n- Forme $uv$ : $(x\\sin x)' = 1 \\times \\sin x + x \\times \\cos x$, donc $(x\\sin x)' = \\sin x + x\\cos x$.\n- $\\left(\\sin^2 x\\right)' = 2\\sin x \\times \\sin'(x) = 2\\sin x\\cos x$ (forme $u^2$, de dérivée $2uu'$).\n:::\n\n::: propriete Variations sur $[-\\pi\\,;\\pi]$\n- $\\cos'(x) = -\\sin x$ est positive sur $[-\\pi\\,;0]$ et négative sur $[0\\,;\\pi]$.\n- $\\sin'(x) = \\cos x$ est positive sur $\\left[-\\frac{\\pi}{2}\\,;\\frac{\\pi}{2}\\right]$ et négative ailleurs sur $[-\\pi\\,;\\pi]$.\n:::\n\n::: tableau Variations de $\\cos$ sur $[-\\pi\\,;\\pi]$\nx : -\\pi, 0, \\pi\n-\\sin x : z, +, z, -, z\n\\cos x : -/-1, +/1, -/-1\n:::\n\n::: tableau Variations de $\\sin$ sur $[-\\pi\\,;\\pi]$\nx : -\\pi, -\\frac{\\pi}{2}, \\frac{\\pi}{2}, \\pi\n\\cos x : , -, z, +, z, -,\n\\sin x : +/0, -/-1, +/1, -/0\n:::\n\n## IV. Équations et inéquations\n\n::: propriete Équations $\\cos x = \\cos a$ et $\\sin x = \\sin a$\nPour tous réels $x$ et $a$ ($k$ désigne un entier relatif) :\n- $\\cos x = \\cos a \\iff x = a + 2k\\pi$ ou $x = -a + 2k\\pi$ ;\n- $\\sin x = \\sin a \\iff x = a + 2k\\pi$ ou $x = \\pi - a + 2k\\pi$.\n:::\n\n::: methode Résoudre $\\cos x \\ge a$ sur $[-\\pi\\,;\\pi]$\n1. Trouver un réel $\\alpha$ de $[0\\,;\\pi]$ tel que $\\cos \\alpha = a$.\n2. Sur le cercle, tracer la droite verticale d’équation $x = a$ : elle coupe le cercle aux points $M(\\alpha)$ et $M(-\\alpha)$.\n3. Lire l’arc des points dont l’abscisse est supérieure ou égale à $a$, puis écrire l’intervalle correspondant.\n\nPour $\\sin x \\ge a$, on trace la droite horizontale d’équation $y = a$.\n:::\n\n::: exemple Résoudre $\\cos x \\ge \\frac{1}{2}$ sur $[-\\pi\\,;\\pi]$\nOn a $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$. Les points du cercle d’abscisse supérieure ou égale à $\\frac{1}{2}$ forment l’arc vert, qui va de $M\\left(-\\frac{\\pi}{3}\\right)$ à $M\\left(\\frac{\\pi}{3}\\right)$ :\n\n$$S = \\left[-\\frac{\\pi}{3}\\,;\\frac{\\pi}{3}\\right]$$\n:::\n\n[IMAGE_5]\n\n::: attention\nSur un intervalle de longueur $2\\pi$, une équation $\\cos x = a$ avec $-1 \\lt a \\lt 1$ a **deux** solutions. On vérifie toujours que les solutions trouvées appartiennent à l’intervalle demandé.\n:::\n\n## V. Étude d’une fonction trigonométrique\n\n::: exemple Étude de $f(x) = \\sin(2x)$\n- **Période et parité.** $f(x + \\pi) = \\sin(2x + 2\\pi) = \\sin(2x) = f(x)$ : $f$ est périodique de période $\\pi$. De plus $f(-x) = \\sin(-2x) = -f(x)$ : $f$ est impaire. On l’étudie sur $[0\\,;\\pi]$.\n- **Dérivée.** $f'(x) = 2\\cos(2x)$. Pour $x \\in [0\\,;\\pi]$, on a $2x \\in [0\\,;2\\pi]$, et $\\cos(2x) \\ge 0$ si et seulement si $2x \\in \\left[0\\,;\\frac{\\pi}{2}\\right] \\cup \\left[\\frac{3\\pi}{2}\\,;2\\pi\\right]$, c’est-à-dire $x \\in \\left[0\\,;\\frac{\\pi}{4}\\right] \\cup \\left[\\frac{3\\pi}{4}\\,;\\pi\\right]$.\n:::\n\n::: tableau Variations de $f$ sur $[0\\,;\\pi]$\nx : 0, \\frac{\\pi}{4}, \\frac{3\\pi}{4}, \\pi\nf'(x) : , +, z, -, z, +,\nf(x) : -/0, +/1, -/-1, +/0\n:::\n\n[IMAGE_4]\n\n::: methode Limites avec sinus et cosinus\n$\\sin x$ et $\\cos x$ n’ont pas de limite en $+\\infty$ ; on les encadre entre $-1$ et $1$, puis on conclut par le théorème des gendarmes ou par comparaison. Par exemple, pour $x \\gt 0$ :\n\n$$-\\frac{1}{x} \\le \\frac{\\cos x}{x} \\le \\frac{1}{x}$$\n\nComme $\\lim\\limits_{x \\to +\\infty} \\frac{1}{x} = 0$, on obtient $\\lim\\limits_{x \\to +\\infty} \\frac{\\cos x}{x} = 0$.\n:::\n\n::: retenir\n- $\\sin' = \\cos$, $\\cos' = -\\sin$ ; $\\big(\\cos(ax + b)\\big)' = -a\\sin(ax + b)$ ; $\\lim\\limits_{x \\to 0} \\frac{\\sin x}{x} = 1$.\n- Avant d’étudier une fonction trigonométrique : période et parité, pour réduire l’intervalle d’étude.\n- Équations et inéquations : on lit les solutions sur le cercle (deux solutions par tour en général).\n- Limites en l’infini : encadrement par $-1$ et $1$, puis gendarmes ou comparaison.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 29,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : périodicité et parité, dérivées, variations, équations et inéquations sur le cercle, étude d’une fonction trigonométrique. Programme de Terminale.\n:::\n\n## I. Courbes et dérivées\n\n1. $\\cos$ et $\\sin$ sont périodiques de période $2\\pi$ ; $\\cos$ est paire, $\\sin$ est impaire.\n2. $\\cos^2 x + \\sin^2 x = 1$ ; $-1 \\le \\cos x \\le 1$ ; $-1 \\le \\sin x \\le 1$.\n\n::: formule\n$\\sin'(x) = \\cos x \\qquad \\cos'(x) = -\\sin x$\n:::\n\n3. $\\big(\\sin(ax + b)\\big)' = a\\cos(ax + b)$ ; $\\big(\\cos(ax + b)\\big)' = -a\\sin(ax + b)$.\n4. $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$ (nombre dérivé de $\\sin$ en $0$).\n\n[IMAGE_1]\n\n## II. Variations, équations, inéquations\n\n::: tableau Variations de $\\cos$ sur $[-\\pi\\,;\\pi]$\nx : -\\pi, 0, \\pi\n-\\sin x : z, +, z, -, z\n\\cos x : -/-1, +/1, -/-1\n:::\n\n1. $\\cos x = \\cos a \\iff x = a + 2k\\pi$ ou $x = -a + 2k\\pi$.\n2. $\\sin x = \\sin a \\iff x = a + 2k\\pi$ ou $x = \\pi - a + 2k\\pi$.\n3. Inéquation : droite verticale $x = a$ (pour $\\cos$) ou horizontale $y = a$ (pour $\\sin$), puis lecture de l’arc sur le cercle.\n\n[IMAGE_2]\n\n## III. Les pièges à éviter\n\n::: attention Les 4 erreurs classiques\n1. Oublier le signe moins : $\\cos'(x) = -\\sin x$.\n2. Oublier le facteur $a$ en dérivant $\\cos(ax + b)$.\n3. Ne donner qu’une solution sur un tour complet.\n4. Chercher une limite de $\\cos x$ en $+\\infty$ : elle n’existe pas, on encadre.\n:::\n\n::: remarque Réflexe\nFonction trigonométrique à étudier → période et parité d’abord, puis étude sur l’intervalle réduit.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 1198,
+   "question": "<!-- optitab:1 -->\nOn utilise le cercle trigonométrique ci-dessous, gradué tous les $\\frac{\\pi}{6}$ et tous les $\\frac{\\pi}{4}$.\n\n[IMAGE_1]\n\n1. Donner les valeurs exactes de $\\cos\\left(\\frac{2\\pi}{3}\\right)$ et de $\\sin\\left(\\frac{2\\pi}{3}\\right)$.\n2. Donner les valeurs exactes de $\\cos\\left(-\\frac{\\pi}{4}\\right)$ et de $\\sin\\left(-\\frac{\\pi}{4}\\right)$.\n3. Donner les valeurs exactes de $\\cos\\left(\\frac{7\\pi}{6}\\right)$ et de $\\sin\\left(\\frac{7\\pi}{6}\\right)$.\n4. Calculer $\\cos\\left(\\frac{13\\pi}{3}\\right)$.\n5. On sait que $\\cos x = \\frac{3}{5}$ et que $x$ appartient à $\\left[-\\frac{\\pi}{2}\\,;0\\right]$. Calculer $\\sin x$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\cos\\left(\\frac{2\\pi}{3}\\right)$ et $\\sin\\left(\\frac{2\\pi}{3}\\right)$\n\n::: methode\nOn se ramène à un angle du premier quart de cercle par une symétrie.\n:::\n\n::: etape Symétrie par rapport à l’axe des ordonnées\n$\\frac{2\\pi}{3} = \\pi - \\frac{\\pi}{3}$ : le point $M\\left(\\frac{2\\pi}{3}\\right)$ est le symétrique de $M\\left(\\frac{\\pi}{3}\\right)$ par rapport à l’axe des ordonnées. Il a donc la même ordonnée et une abscisse opposée.\n:::\n\n::: resultat\n$$\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2} \\qquad \\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$$\n:::\n\n## Question 2 : $\\cos\\left(-\\frac{\\pi}{4}\\right)$ et $\\sin\\left(-\\frac{\\pi}{4}\\right)$\n\n::: methode\nOn utilise la parité : $\\cos(-a) = \\cos a$ et $\\sin(-a) = -\\sin a$.\n:::\n\n::: etape Symétrie par rapport à l’axe des abscisses\n$M\\left(-\\frac{\\pi}{4}\\right)$ est le symétrique de $M\\left(\\frac{\\pi}{4}\\right)$ par rapport à l’axe des abscisses : même abscisse, ordonnée opposée.\n:::\n\n::: resultat\n$$\\cos\\left(-\\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2} \\qquad \\sin\\left(-\\frac{\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}$$\n:::\n\n## Question 3 : $\\cos\\left(\\frac{7\\pi}{6}\\right)$ et $\\sin\\left(\\frac{7\\pi}{6}\\right)$\n\n::: methode\nOn utilise la symétrie par rapport à l’origine $O$.\n:::\n\n::: etape Symétrie de centre $O$\n$\\frac{7\\pi}{6} = \\pi + \\frac{\\pi}{6}$ : le point $M\\left(\\frac{7\\pi}{6}\\right)$ est le symétrique de $M\\left(\\frac{\\pi}{6}\\right)$ par rapport à $O$. Ses deux coordonnées sont opposées à celles de $M\\left(\\frac{\\pi}{6}\\right)$, qui sont $\\frac{\\sqrt{3}}{2}$ et $\\frac{1}{2}$.\n:::\n\n::: resultat\n$$\\cos\\left(\\frac{7\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2} \\qquad \\sin\\left(\\frac{7\\pi}{6}\\right) = -\\frac{1}{2}$$\n:::\n\nLes trois points placés, avec leurs coordonnées (en vert) :\n\n[IMAGE_2]\n\n## Question 4 : $\\cos\\left(\\frac{13\\pi}{3}\\right)$\n\n::: methode\nOn enlève des tours complets : la fonction $\\cos$ est périodique de période $2\\pi$.\n:::\n\n::: etape Réduction\n$$\\frac{13\\pi}{3} = \\frac{12\\pi}{3} + \\frac{\\pi}{3} = \\frac{\\pi}{3} + 2 \\times 2\\pi$$\n\nLes réels $\\frac{13\\pi}{3}$ et $\\frac{\\pi}{3}$ repèrent donc le même point du cercle.\n:::\n\n::: resultat\n$$\\cos\\left(\\frac{13\\pi}{3}\\right) = \\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}$$\n:::\n\n## Question 5 : calculer $\\sin x$\n\n::: methode\nOn utilise la relation $\\cos^2 x + \\sin^2 x = 1$, puis le signe de $\\sin x$.\n:::\n\n::: etape Calcul de $\\sin^2 x$\n$$\n\\begin{aligned}\n\\sin^2 x &= 1 - \\cos^2 x \\\\\n&= 1 - \\frac{9}{25} \\\\\n&= \\frac{16}{25}\n\\end{aligned}\n$$\n\nDonc $\\sin x = \\frac{4}{5}$ ou $\\sin x = -\\frac{4}{5}$.\n:::\n\n::: etape Choix du signe\nPour $x \\in \\left[-\\frac{\\pi}{2}\\,;0\\right]$, le point $M(x)$ est dans le quart de cercle situé sous l’axe des abscisses : $\\sin x \\le 0$.\n:::\n\n[IMAGE_3]\n\n::: resultat\n$$\\sin x = -\\frac{4}{5}$$\n:::\n\n::: attention\nLa relation $\\cos^2 x + \\sin^2 x = 1$ donne deux valeurs possibles : c’est la position du point sur le cercle qui permet de choisir.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\cos\\left(\\frac{2\\pi}{3}\\right) = -\\frac{1}{2}$ et $\\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$.\n2. $\\cos\\left(-\\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}$ et $\\sin\\left(-\\frac{\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}$.\n3. $\\cos\\left(\\frac{7\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$ et $\\sin\\left(\\frac{7\\pi}{6}\\right) = -\\frac{1}{2}$.\n4. $\\cos\\left(\\frac{13\\pi}{3}\\right) = \\frac{1}{2}$.\n5. $\\sin x = -\\frac{4}{5}$.",
+   "titre": "Découverte - Valeurs remarquables sur le cercle",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn utilise le cercle trigonométrique ci-dessous, gradué tous les $\\frac{\\pi}{6}$ et tous les $\\frac{\\pi}{4}$.\n\n[IMAGE_1]\n\n1. Donner les valeurs exactes de $\\cos\\left(\\frac{2\\pi}{3}\\right)$ et de $\\sin\\left(\\frac{2\\pi}{3}\\right)$.\n2. Donner les valeurs exactes de $\\cos\\left(-\\frac{\\pi}{4}\\right)$ et de $\\sin\\left(-\\frac{\\pi}{4}\\right)$.\n3. Donner les valeurs exactes de $\\cos\\left(\\frac{7\\pi}{6}\\right)$ et de $\\sin\\left(\\frac{7\\pi}{6}\\right)$.\n4. Calculer $\\cos\\left(\\frac{13\\pi}{3}\\right)$.\n5. On sait que $\\cos x = \\frac{3}{5}$ et que $x$ appartient à $\\left[-\\frac{\\pi}{2}\\,;0\\right]$. Calculer $\\sin x$."
+  },
+  {
+   "id": 1199,
+   "question": "<!-- optitab:1 -->\nLes fonctions suivantes sont dérivables sur l’intervalle indiqué. Calculer leurs dérivées.\n\n1. $f(x) = \\sin(3x)$ sur $\\mathbb{R}$\n2. $g(x) = x^2\\cos x$ sur $\\mathbb{R}$\n3. $h(x) = \\cos\\left(x^2 + 1\\right)$ sur $\\mathbb{R}$\n4. $k(x) = \\sin x\\cos x$ sur $\\mathbb{R}$\n5. $m(x) = \\dfrac{\\sin x}{x}$ sur $\\left]0\\,;+\\infty\\right[$\n6. Déterminer une équation de la tangente $T$ à la courbe de la fonction sinus au point d’abscisse $\\frac{\\pi}{3}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $f(x) = \\sin(3x)$\n\n::: methode\nForme $\\sin(ax + b)$, de dérivée $a\\cos(ax + b)$.\n:::\n\n::: etape Application avec $a = 3$ et $b = 0$\n$$f'(x) = 3\\cos(3x)$$\n:::\n\n::: resultat\n$$f'(x) = 3\\cos(3x)$$\n:::\n\n## Question 2 : $g(x) = x^2\\cos x$\n\n::: methode\nDérivée d’un produit : $(uv)' = u'v + uv'$.\n:::\n\n::: etape Identification\n$u(x) = x^2$ et $v(x) = \\cos x$, donc $u'(x) = 2x$ et $v'(x) = -\\sin x$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\ng'(x) &= 2x\\cos x + x^2 \\times (-\\sin x) \\\\\n&= 2x\\cos x - x^2\\sin x\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$g'(x) = 2x\\cos x - x^2\\sin x$$\n:::\n\n## Question 3 : $h(x) = \\cos\\left(x^2 + 1\\right)$\n\n::: methode\nDérivée d’une composée : $\\big(\\cos(u)\\big)' = -u'\\sin(u)$.\n:::\n\n::: etape Identification\n$u(x) = x^2 + 1$, donc $u'(x) = 2x$.\n:::\n\n::: resultat\n$$h'(x) = -2x\\sin\\left(x^2 + 1\\right)$$\n:::\n\n## Question 4 : $k(x) = \\sin x\\cos x$\n\n::: methode\nDérivée d’un produit, avec $u(x) = \\sin x$ et $v(x) = \\cos x$.\n:::\n\n::: etape Calcul\n$u'(x) = \\cos x$ et $v'(x) = -\\sin x$, donc\n\n$$\n\\begin{aligned}\nk'(x) &= \\cos x \\times \\cos x + \\sin x \\times (-\\sin x) \\\\\n&= \\cos^2 x - \\sin^2 x\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$k'(x) = \\cos^2 x - \\sin^2 x$$\n:::\n\n## Question 5 : $m(x) = \\dfrac{\\sin x}{x}$\n\n::: methode\nDérivée d’un quotient : $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$.\n:::\n\n::: etape Identification\n$u(x) = \\sin x$ et $v(x) = x$, donc $u'(x) = \\cos x$ et $v'(x) = 1$.\n:::\n\n::: etape Calcul\n$$m'(x) = \\frac{x\\cos x - \\sin x}{x^2}$$\n:::\n\n::: resultat\n$$m'(x) = \\frac{x\\cos x - \\sin x}{x^2}$$\n:::\n\n## Question 6 : tangente au point d’abscisse $\\frac{\\pi}{3}$\n\n::: methode\nLa tangente au point d’abscisse $a$ a pour équation $y = f'(a)(x - a) + f(a)$.\n:::\n\n::: etape Valeurs utiles\nAvec $f = \\sin$ et $a = \\frac{\\pi}{3}$ :\n- $\\sin\\left(\\frac{\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$ ;\n- $\\sin'\\left(\\frac{\\pi}{3}\\right) = \\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}$.\n:::\n\n::: etape Équation\n$$\n\\begin{aligned}\ny &= \\frac{1}{2}\\left(x - \\frac{\\pi}{3}\\right) + \\frac{\\sqrt{3}}{2} \\\\\n&= \\frac{1}{2}x + \\frac{\\sqrt{3}}{2} - \\frac{\\pi}{6}\n\\end{aligned}\n$$\n:::\n\n[IMAGE_1]\n\n::: resultat\n$$T : y = \\frac{1}{2}x + \\frac{\\sqrt{3}}{2} - \\frac{\\pi}{6}$$\n:::\n\n::: attention\nLa pente de la tangente est le nombre dérivé $\\cos\\left(\\frac{\\pi}{3}\\right)$, et non $\\sin\\left(\\frac{\\pi}{3}\\right)$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $f'(x) = 3\\cos(3x)$\n2. $g'(x) = 2x\\cos x - x^2\\sin x$\n3. $h'(x) = -2x\\sin\\left(x^2 + 1\\right)$\n4. $k'(x) = \\cos^2 x - \\sin^2 x$\n5. $m'(x) = \\dfrac{x\\cos x - \\sin x}{x^2}$\n6. $T : y = \\frac{1}{2}x + \\frac{\\sqrt{3}}{2} - \\frac{\\pi}{6}$",
+   "titre": "Entraînement - Dérivées et tangente",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLes fonctions suivantes sont dérivables sur l’intervalle indiqué. Calculer leurs dérivées.\n\n1. $f(x) = \\sin(3x)$ sur $\\mathbb{R}$\n2. $g(x) = x^2\\cos x$ sur $\\mathbb{R}$\n3. $h(x) = \\cos\\left(x^2 + 1\\right)$ sur $\\mathbb{R}$\n4. $k(x) = \\sin x\\cos x$ sur $\\mathbb{R}$\n5. $m(x) = \\dfrac{\\sin x}{x}$ sur $\\left]0\\,;+\\infty\\right[$\n6. Déterminer une équation de la tangente $T$ à la courbe de la fonction sinus au point d’abscisse $\\frac{\\pi}{3}$."
+  },
+  {
+   "id": 1200,
+   "question": "<!-- optitab:1 -->\nRésoudre les équations suivantes sur l’intervalle indiqué.\n\n1. $\\sin x = \\frac{1}{2}$ sur $\\left[0\\,;2\\pi\\right[$\n2. $\\cos x = -\\frac{\\sqrt{2}}{2}$ sur $\\left]-\\pi\\,;\\pi\\right]$\n3. $\\cos x = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$\n4. $2\\sin^2 x - 3\\sin x + 1 = 0$ sur $\\left[0\\,;2\\pi\\right[$\n5. $\\sin(2x) = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\sin x = \\frac{1}{2}$ sur $\\left[0\\,;2\\pi\\right[$\n\n::: methode\nOn trace la droite horizontale d’équation $y = \\frac{1}{2}$ : elle coupe le cercle en deux points.\n:::\n\n::: etape Valeur remarquable\n$\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}$, donc $\\sin x = \\sin\\left(\\frac{\\pi}{6}\\right)$, c’est-à-dire\n\n$$x = \\frac{\\pi}{6} + 2k\\pi \\quad \\text{ou} \\quad x = \\pi - \\frac{\\pi}{6} + 2k\\pi$$\n\navec $k \\in \\mathbb{Z}$, et $\\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$.\n:::\n\n::: etape Solutions dans $\\left[0\\,;2\\pi\\right[$\nSeul $k = 0$ convient.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$$S = \\left\\{\\frac{\\pi}{6}\\,;\\frac{5\\pi}{6}\\right\\}$$\n:::\n\n::: attention Erreur fréquente\nOublier la seconde solution : la droite d’équation $y = \\frac{1}{2}$ coupe le cercle en deux points, d’où $\\frac{\\pi}{6}$ **et** $\\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}$.\n:::\n\n## Question 2 : $\\cos x = -\\frac{\\sqrt{2}}{2}$ sur $\\left]-\\pi\\,;\\pi\\right]$\n\n::: methode\nOn trace la droite verticale d’équation $x = -\\frac{\\sqrt{2}}{2}$.\n:::\n\n::: etape Valeur remarquable\n$\\cos\\left(\\frac{3\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}$, donc $x = \\frac{3\\pi}{4} + 2k\\pi$ ou $x = -\\frac{3\\pi}{4} + 2k\\pi$ ($k \\in \\mathbb{Z}$).\n:::\n\n::: etape Solutions dans $\\left]-\\pi\\,;\\pi\\right]$\nAvec $k = 0$ : $\\frac{3\\pi}{4}$ et $-\\frac{3\\pi}{4}$, qui appartiennent bien à l’intervalle.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$S = \\left\\{-\\frac{3\\pi}{4}\\,;\\frac{3\\pi}{4}\\right\\}$$\n:::\n\n## Question 3 : $\\cos x = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$\n\n::: methode\nOn cherche les points du cercle dont l’abscisse est égale à l’ordonnée : ils sont sur la droite d’équation $y = x$.\n:::\n\n::: etape Valeurs possibles\nSi $\\cos x = \\sin x$, alors $\\cos^2 x + \\sin^2 x = 2\\cos^2 x = 1$, donc $\\cos x = \\frac{\\sqrt{2}}{2}$ ou $\\cos x = -\\frac{\\sqrt{2}}{2}$, avec $\\sin x = \\cos x$.\n:::\n\n::: etape Lecture sur le cercle\n- $\\cos x = \\sin x = \\frac{\\sqrt{2}}{2}$ : $x = \\frac{\\pi}{4}$.\n- $\\cos x = \\sin x = -\\frac{\\sqrt{2}}{2}$ : $x = \\frac{5\\pi}{4}$.\n:::\n\n[IMAGE_3]\n\n::: resultat\n$$S = \\left\\{\\frac{\\pi}{4}\\,;\\frac{5\\pi}{4}\\right\\}$$\n:::\n\n## Question 4 : $2\\sin^2 x - 3\\sin x + 1 = 0$ sur $\\left[0\\,;2\\pi\\right[$\n\n::: methode\nOn pose $X = \\sin x$ : on obtient une équation du second degré.\n:::\n\n::: etape Équation en $X$\n$2X^2 - 3X + 1 = 0$. Son discriminant vaut $\\Delta = (-3)^2 - 4 \\times 2 \\times 1 = 1$, donc\n\n$$X_1 = \\frac{3 - 1}{4} = \\frac{1}{2} \\qquad X_2 = \\frac{3 + 1}{4} = 1$$\n:::\n\n::: etape Retour à $x$\n- $\\sin x = \\frac{1}{2}$ : $x = \\frac{\\pi}{6}$ ou $x = \\frac{5\\pi}{6}$ (question 1).\n- $\\sin x = 1$ : $x = \\frac{\\pi}{2}$.\n:::\n\n[IMAGE_4]\n\n::: resultat\n$$S = \\left\\{\\frac{\\pi}{6}\\,;\\frac{\\pi}{2}\\,;\\frac{5\\pi}{6}\\right\\}$$\n:::\n\n## Question 5 : $\\sin(2x) = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$\n\n::: methode\n$\\sin A = \\sin B \\iff A = B + 2k\\pi$ ou $A = \\pi - B + 2k\\pi$ ($k \\in \\mathbb{Z}$).\n:::\n\n::: etape Premier cas\n$$2x = x + 2k\\pi \\iff x = 2k\\pi$$\n\nDans $\\left[0\\,;2\\pi\\right[$, seul $x = 0$ convient.\n:::\n\n::: etape Second cas\n$$\n\\begin{aligned}\n2x = \\pi - x + 2k\\pi &\\iff 3x = \\pi + 2k\\pi \\\\\n&\\iff x = \\frac{\\pi}{3} + \\frac{2k\\pi}{3}\n\\end{aligned}\n$$\n\nDans $\\left[0\\,;2\\pi\\right[$ : $k = 0$ donne $\\frac{\\pi}{3}$, $k = 1$ donne $\\pi$, $k = 2$ donne $\\frac{5\\pi}{3}$ ($k = 3$ donne $\\frac{7\\pi}{3} \\gt 2\\pi$).\n:::\n\n[IMAGE_5]\n\n::: resultat\n$$S = \\left\\{0\\,;\\frac{\\pi}{3}\\,;\\pi\\,;\\frac{5\\pi}{3}\\right\\}$$\n:::\n\n::: retenir\nGraphiquement, les solutions sont les abscisses des points d’intersection des courbes de $x \\mapsto \\sin(2x)$ et de $\\sin$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $S = \\left\\{\\frac{\\pi}{6}\\,;\\frac{5\\pi}{6}\\right\\}$\n2. $S = \\left\\{-\\frac{3\\pi}{4}\\,;\\frac{3\\pi}{4}\\right\\}$\n3. $S = \\left\\{\\frac{\\pi}{4}\\,;\\frac{5\\pi}{4}\\right\\}$\n4. $S = \\left\\{\\frac{\\pi}{6}\\,;\\frac{\\pi}{2}\\,;\\frac{5\\pi}{6}\\right\\}$\n5. $S = \\left\\{0\\,;\\frac{\\pi}{3}\\,;\\pi\\,;\\frac{5\\pi}{3}\\right\\}$",
+   "titre": "Entraînement - Équations sur le cercle",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nRésoudre les équations suivantes sur l’intervalle indiqué.\n\n1. $\\sin x = \\frac{1}{2}$ sur $\\left[0\\,;2\\pi\\right[$\n2. $\\cos x = -\\frac{\\sqrt{2}}{2}$ sur $\\left]-\\pi\\,;\\pi\\right]$\n3. $\\cos x = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$\n4. $2\\sin^2 x - 3\\sin x + 1 = 0$ sur $\\left[0\\,;2\\pi\\right[$\n5. $\\sin(2x) = \\sin x$ sur $\\left[0\\,;2\\pi\\right[$"
+  },
+  {
+   "id": 1203,
+   "question": "<!-- optitab:1 -->\nCalculer les limites suivantes.\n\n1. $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin x}{x}$\n2. $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$\n3. $\\displaystyle \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$ (on pourra multiplier le numérateur et le dénominateur par $1 + \\cos x$)\n4. $\\displaystyle \\lim_{x \\to +\\infty} \\frac{\\sin x}{x}$\n5. $\\displaystyle \\lim_{x \\to +\\infty} \\left(x + 2\\cos x\\right)$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin x}{x}$\n\n::: methode\nOn reconnaît un taux d’accroissement en $0$.\n:::\n\n::: etape Taux d’accroissement\nPour $x \\ne 0$ : $\\dfrac{\\sin x}{x} = \\dfrac{\\sin x - \\sin 0}{x - 0}$. Comme $\\sin$ est dérivable en $0$, ce taux tend vers $\\sin'(0) = \\cos 0 = 1$.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$$\n:::\n\n## Question 2 : $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$\n\n::: methode\nMême idée avec la fonction $g : x \\mapsto \\sin(3x)$.\n:::\n\n::: etape Nombre dérivé de $g$ en $0$\n$g(0) = 0$ et $g'(x) = 3\\cos(3x)$, donc $g'(0) = 3$. Or $\\dfrac{\\sin(3x)}{x} = \\dfrac{g(x) - g(0)}{x - 0}$.\n:::\n\n::: resultat\n$$\\lim_{x \\to 0} \\frac{\\sin(3x)}{x} = 3$$\n:::\n\n::: attention\nOn ne « simplifie » pas par $x$ : $\\frac{\\sin(3x)}{x}$ n’est pas égal à $\\sin 3$.\n:::\n\n## Question 3 : $\\displaystyle \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$\n\n::: methode\nOn fait apparaître $1 - \\cos^2 x = \\sin^2 x$, puis on utilise la question 1.\n:::\n\n::: etape Transformation\nPour $x$ proche de $0$ et non nul, $1 + \\cos x \\gt 0$ et\n\n$$\n\\begin{aligned}\n\\frac{1 - \\cos x}{x^2} &= \\frac{(1 - \\cos x)(1 + \\cos x)}{x^2(1 + \\cos x)} \\\\\n&= \\frac{\\sin^2 x}{x^2(1 + \\cos x)} \\\\\n&= \\left(\\frac{\\sin x}{x}\\right)^2 \\times \\frac{1}{1 + \\cos x}\n\\end{aligned}\n$$\n:::\n\n::: etape Limite\n$\\left(\\dfrac{\\sin x}{x}\\right)^2 \\to 1^2 = 1$ et $\\dfrac{1}{1 + \\cos x} \\to \\dfrac{1}{2}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$\n:::\n\n## Question 4 : $\\displaystyle \\lim_{x \\to +\\infty} \\frac{\\sin x}{x}$\n\n::: methode\n$\\sin x$ n’a pas de limite en $+\\infty$ : on l’encadre, puis on applique le théorème des gendarmes.\n:::\n\n::: etape Encadrement\nPour tout $x \\gt 0$, $-1 \\le \\sin x \\le 1$, donc\n\n$$-\\frac{1}{x} \\le \\frac{\\sin x}{x} \\le \\frac{1}{x}$$\n:::\n\n::: etape Gendarmes\n$\\lim\\limits_{x \\to +\\infty} \\left(-\\dfrac{1}{x}\\right) = \\lim\\limits_{x \\to +\\infty} \\dfrac{1}{x} = 0$.\n:::\n\n[IMAGE_3]\n\n::: resultat\n$$\\lim_{x \\to +\\infty} \\frac{\\sin x}{x} = 0$$\n:::\n\n## Question 5 : $\\displaystyle \\lim_{x \\to +\\infty} \\left(x + 2\\cos x\\right)$\n\n::: methode\nThéorème de comparaison : si $f(x) \\ge g(x)$ et $\\lim g = +\\infty$, alors $\\lim f = +\\infty$.\n:::\n\n::: etape Minoration\nPour tout réel $x$, $\\cos x \\ge -1$, donc $x + 2\\cos x \\ge x - 2$.\n:::\n\n::: etape Comparaison\n$\\lim\\limits_{x \\to +\\infty} (x - 2) = +\\infty$.\n:::\n\n[IMAGE_4]\n\n::: resultat\n$$\\lim_{x \\to +\\infty} \\left(x + 2\\cos x\\right) = +\\infty$$\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1$\n2. $3$\n3. $\\frac{1}{2}$\n4. $0$\n5. $+\\infty$",
+   "titre": "Entraînement - Limites avec sinus et cosinus",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nCalculer les limites suivantes.\n\n1. $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin x}{x}$\n2. $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$\n3. $\\displaystyle \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$ (on pourra multiplier le numérateur et le dénominateur par $1 + \\cos x$)\n4. $\\displaystyle \\lim_{x \\to +\\infty} \\frac{\\sin x}{x}$\n5. $\\displaystyle \\lim_{x \\to +\\infty} \\left(x + 2\\cos x\\right)$"
+  },
+  {
+   "id": 1204,
+   "question": "<!-- optitab:1 -->\n1. Montrer que la fonction $f : x \\mapsto \\cos(3x)$ est périodique de période $\\frac{2\\pi}{3}$.\n2. Étudier la parité de la fonction $g : x \\mapsto x\\sin x$, puis celle de $h : x \\mapsto x + \\cos x$.\n3. On considère la fonction $k : x \\mapsto \\sin^2 x$. Montrer que $k$ est paire et périodique de période $\\pi$.\n4. La courbe de $k$ est tracée ci-dessous sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$. Expliquer comment la compléter sur $[-\\pi\\,;\\pi]$.\n5. En déduire, sans calcul de dérivée, le tableau de variations de $k$ sur $[-\\pi\\,;\\pi]$.\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : période de $f$\n\n::: methode\nMontrer que $f(x + T) = f(x)$ pour tout réel $x$, avec $T = \\frac{2\\pi}{3}$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nf\\left(x + \\frac{2\\pi}{3}\\right) &= \\cos\\left(3x + 3 \\times \\frac{2\\pi}{3}\\right) \\\\\n&= \\cos(3x + 2\\pi) \\\\\n&= \\cos(3x) = f(x)\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$f$ est périodique de période $\\frac{2\\pi}{3}$.\n:::\n\n::: retenir\n$x \\mapsto \\cos(ax)$ et $x \\mapsto \\sin(ax)$ (avec $a \\gt 0$) sont périodiques de période $\\frac{2\\pi}{a}$.\n:::\n\n## Question 2 : parité de $g$ et de $h$\n\n::: methode\nOn compare $\\varphi(-x)$ avec $\\varphi(x)$ et $-\\varphi(x)$. Pour prouver qu’une fonction n’est ni paire ni impaire, un contre-exemple suffit.\n:::\n\n::: etape Fonction $g$\nPour tout réel $x$ :\n\n$$\n\\begin{aligned}\ng(-x) &= (-x)\\sin(-x) \\\\\n&= (-x)(-\\sin x) \\\\\n&= x\\sin x = g(x)\n\\end{aligned}\n$$\n\ndonc $g$ est paire.\n:::\n\n::: etape Fonction $h$\n- $h(\\pi) = \\pi - 1$ et $h(-\\pi) = -\\pi - 1$ : $h(-\\pi) \\ne h(\\pi)$, donc $h$ n’est pas paire.\n- $h(0) = 1 \\ne 0$ : une fonction impaire définie en $0$ vérifie $h(0) = -h(0)$, donc $h(0) = 0$. Ainsi $h$ n’est pas impaire.\n:::\n\n::: resultat\n$g$ est paire ; $h$ n’est ni paire ni impaire.\n:::\n\n::: attention Erreur fréquente\nConclure que $h$ est impaire parce qu’elle n’est pas paire : une fonction peut n’être ni paire ni impaire.\n:::\n\n## Question 3 : parité et période de $k$\n\n::: methode\nComparer $k(-x)$ et $k(x)$, puis $k(x + \\pi)$ et $k(x)$.\n:::\n\n::: etape Parité\n$k(-x) = \\left(\\sin(-x)\\right)^2 = (-\\sin x)^2$, donc $k(-x) = \\sin^2 x = k(x)$.\n:::\n\n::: etape Période $\\pi$\nComme $\\sin(x + \\pi) = -\\sin x$ : $k(x + \\pi) = (-\\sin x)^2 = \\sin^2 x = k(x)$.\n:::\n\n::: resultat\n$k$ est paire et périodique de période $\\pi$.\n:::\n\n## Question 4 : compléter la courbe\n\n::: methode\nLa parité donne une symétrie par rapport à l’axe des ordonnées ; la période $\\pi$ donne des translations de $\\pi$ vers la droite ou vers la gauche.\n:::\n\n::: etape Par parité\nLa courbe est symétrique par rapport à l’axe des ordonnées : on obtient la partie sur $\\left[-\\frac{\\pi}{2}\\,;0\\right]$ par cette symétrie.\n:::\n\n::: etape Par périodicité\nLa courbe sur $\\left[-\\frac{\\pi}{2}\\,;\\frac{\\pi}{2}\\right]$ couvre un intervalle de longueur $\\pi$ : on la translate de $\\pi$ vers la droite (partie sur $\\left[\\frac{\\pi}{2}\\,;\\pi\\right]$) et de $\\pi$ vers la gauche (partie sur $\\left[-\\pi\\,;-\\frac{\\pi}{2}\\right]$).\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa courbe complète sur $[-\\pi\\,;\\pi]$ est formée de deux « bosses » identiques, de hauteur $1$, qui touchent l’axe des abscisses en $-\\pi$, $0$ et $\\pi$.\n:::\n\n## Question 5 : variations de $k$ sur $[-\\pi\\,;\\pi]$\n\n::: methode\nLes variations se transmettent par la symétrie (le sens s’inverse) et par les translations (le sens se conserve).\n:::\n\n::: etape Lecture\n$k$ est croissante sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$ (courbe donnée). Par parité, elle est décroissante sur $\\left[-\\frac{\\pi}{2}\\,;0\\right]$ ; par périodicité, elle est décroissante sur $\\left[\\frac{\\pi}{2}\\,;\\pi\\right]$ et croissante sur $\\left[-\\pi\\,;-\\frac{\\pi}{2}\\right]$.\n:::\n\n::: point Tableau de variations\n::: tableau\nx : -\\pi, -\\frac{\\pi}{2}, 0, \\frac{\\pi}{2}, \\pi\nk(x) : -/0, +/1, -/0, +/1, -/0\n:::\n:::\n\n::: resultat\n$k$ admet le maximum $1$ en $-\\frac{\\pi}{2}$ et $\\frac{\\pi}{2}$, et le minimum $0$ en $-\\pi$, $0$ et $\\pi$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $f\\left(x + \\frac{2\\pi}{3}\\right) = \\cos(3x + 2\\pi) = f(x)$.\n2. $g$ est paire ; $h$ n’est ni paire ni impaire.\n3. $k(-x) = k(x)$ et $k(x + \\pi) = k(x)$.\n4. Symétrie par rapport à l’axe des ordonnées, puis translations de $\\pi$ et de $-\\pi$.\n5. $k$ croît sur $\\left[-\\pi\\,;-\\frac{\\pi}{2}\\right]$ et $\\left[0\\,;\\frac{\\pi}{2}\\right]$, décroît sur $\\left[-\\frac{\\pi}{2}\\,;0\\right]$ et $\\left[\\frac{\\pi}{2}\\,;\\pi\\right]$.",
+   "titre": "Entraînement - Parité, périodicité et courbes",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n1. Montrer que la fonction $f : x \\mapsto \\cos(3x)$ est périodique de période $\\frac{2\\pi}{3}$.\n2. Étudier la parité de la fonction $g : x \\mapsto x\\sin x$, puis celle de $h : x \\mapsto x + \\cos x$.\n3. On considère la fonction $k : x \\mapsto \\sin^2 x$. Montrer que $k$ est paire et périodique de période $\\pi$.\n4. La courbe de $k$ est tracée ci-dessous sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$. Expliquer comment la compléter sur $[-\\pi\\,;\\pi]$.\n5. En déduire, sans calcul de dérivée, le tableau de variations de $k$ sur $[-\\pi\\,;\\pi]$.\n\n[IMAGE_1]"
+  },
+  {
+   "id": 1202,
+   "question": "<!-- optitab:1 -->\nDans un repère orthonormé d’origine $O$, on considère le demi-cercle de centre $O$ et de rayon $1$ situé au-dessus de l’axe des abscisses, ainsi que les points $A(-1\\,;0)$ et $B(1\\,;0)$.\n\nPour $\\theta \\in \\left[0\\,;\\frac{\\pi}{2}\\right]$, on place sur le demi-cercle les points $C(\\cos\\theta\\,;\\sin\\theta)$ et $D(-\\cos\\theta\\,;\\sin\\theta)$. On note $H$ le projeté orthogonal de $C$ sur $[AB]$.\n\n[IMAGE_1]\n\n1. Exprimer la longueur $CD$ et la hauteur $CH$ du trapèze $ABCD$ en fonction de $\\theta$.\n2. Montrer que l’aire du trapèze vaut $\\mathcal{A}(\\theta) = (1 + \\cos\\theta)\\sin\\theta$.\n3. Montrer que, pour tout $\\theta$ de $\\left[0\\,;\\frac{\\pi}{2}\\right]$, $\\mathcal{A}'(\\theta) = (2\\cos\\theta - 1)(\\cos\\theta + 1)$.\n4. Étudier le signe de $\\mathcal{A}'(\\theta)$, puis dresser le tableau de variations de $\\mathcal{A}$ sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$.\n5. En déduire la position du point $C$ pour laquelle l’aire du trapèze est maximale, ainsi que cette aire maximale. Que remarque-t-on sur les triangles $OBC$, $OCD$ et $ODA$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : longueurs $CD$ et $CH$\n\n::: methode\nLire les coordonnées : $C$ et $D$ ont la même ordonnée, et $H$ a la même abscisse que $C$.\n:::\n\n::: etape Longueur $CD$\n$C$ et $D$ ont la même ordonnée et des abscisses opposées, avec $\\cos\\theta \\ge 0$ :\n\n$$CD = \\cos\\theta - (-\\cos\\theta) = 2\\cos\\theta$$\n:::\n\n::: etape Hauteur $CH$\n$H$ a pour coordonnées $(\\cos\\theta\\,;0)$, donc $CH = \\sin\\theta$ (positif sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$).\n:::\n\n::: resultat\n$CD = 2\\cos\\theta$ et $CH = \\sin\\theta$.\n:::\n\n## Question 2 : aire du trapèze\n\n::: methode\nAire d’un trapèze : $\\dfrac{\\text{grande base} + \\text{petite base}}{2} \\times \\text{hauteur}$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\n\\mathcal{A}(\\theta) &= \\frac{AB + CD}{2} \\times CH \\\\\n&= \\frac{2 + 2\\cos\\theta}{2} \\times \\sin\\theta \\\\\n&= (1 + \\cos\\theta)\\sin\\theta\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$\\mathcal{A}(\\theta) = (1 + \\cos\\theta)\\sin\\theta$$\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $2$ : l’aire d’un trapèze est la demi-somme des bases multipliée par la hauteur.\n:::\n\n## Question 3 : dérivée\n\n::: methode\nDérivée d’un produit, puis $\\sin^2\\theta = 1 - \\cos^2\\theta$ pour n’avoir que des cosinus.\n:::\n\n::: etape Dérivée du produit\nAvec $u(\\theta) = 1 + \\cos\\theta$ et $v(\\theta) = \\sin\\theta$ : $u'(\\theta) = -\\sin\\theta$ et $v'(\\theta) = \\cos\\theta$.\n\n$$\n\\begin{aligned}\n\\mathcal{A}'(\\theta) &= -\\sin\\theta \\times \\sin\\theta + (1 + \\cos\\theta)\\cos\\theta \\\\\n&= -\\left(1 - \\cos^2\\theta\\right) + \\cos\\theta + \\cos^2\\theta \\\\\n&= 2\\cos^2\\theta + \\cos\\theta - 1\n\\end{aligned}\n$$\n:::\n\n::: etape Vérification de la factorisation\n$$\n\\begin{aligned}\n&(2\\cos\\theta - 1)(\\cos\\theta + 1) \\\\\n&= 2\\cos^2\\theta + 2\\cos\\theta - \\cos\\theta - 1 \\\\\n&= 2\\cos^2\\theta + \\cos\\theta - 1\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$\\mathcal{A}'(\\theta) = (2\\cos\\theta - 1)(\\cos\\theta + 1)$$\n:::\n\n## Question 4 : variations de $\\mathcal{A}$\n\n::: methode\nLe signe de $\\mathcal{A}'(\\theta)$ est celui du facteur $2\\cos\\theta - 1$, car $\\cos\\theta + 1 \\gt 0$.\n:::\n\n::: etape Signe de chaque facteur\n- $\\cos\\theta + 1 \\gt 0$ sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$.\n- $2\\cos\\theta - 1 \\ge 0 \\iff \\cos\\theta \\ge \\frac{1}{2}$, c’est-à-dire $\\theta \\in \\left[0\\,;\\frac{\\pi}{3}\\right]$, car $\\cos$ est décroissante sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$ et $\\cos\\frac{\\pi}{3} = \\frac{1}{2}$.\n:::\n\n::: etape Valeurs\n$$\n\\begin{aligned}\n\\mathcal{A}(0) &= 0 \\\\\n\\mathcal{A}\\left(\\frac{\\pi}{3}\\right) &= \\left(1 + \\frac{1}{2}\\right) \\times \\frac{\\sqrt{3}}{2} = \\frac{3\\sqrt{3}}{4} \\\\\n\\mathcal{A}\\left(\\frac{\\pi}{2}\\right) &= 1\n\\end{aligned}\n$$\n:::\n\n::: point Tableau de variations\n::: tableau\n\\theta : 0, \\frac{\\pi}{3}, \\frac{\\pi}{2}\n\\mathcal{A}'(\\theta) : , +, z, -,\n\\mathcal{A}(\\theta) : -/0, +/\\frac{3\\sqrt{3}}{4}, -/1\n:::\n:::\n\n[IMAGE_3]\n\n::: resultat\n$\\mathcal{A}$ est croissante sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$ et décroissante sur $\\left[\\frac{\\pi}{3}\\,;\\frac{\\pi}{2}\\right]$ : elle atteint son maximum $\\frac{3\\sqrt{3}}{4}$ en $\\theta = \\frac{\\pi}{3}$.\n:::\n\n## Question 5 : aire maximale\n\n::: methode\nLe maximum se lit dans le tableau de variations ; on calcule ensuite les longueurs des côtés des trois triangles.\n:::\n\n::: etape Position de $C$\nL’aire est maximale pour $\\theta = \\frac{\\pi}{3}$, c’est-à-dire pour $C\\left(\\frac{1}{2}\\,;\\frac{\\sqrt{3}}{2}\\right)$.\n:::\n\n::: etape Les trois triangles\nPour $\\theta = \\frac{\\pi}{3}$ : $OB = OC = 1$ et $\\widehat{BOC} = \\frac{\\pi}{3}$, donc $OBC$ est équilatéral. De même, $CD = 2\\cos\\frac{\\pi}{3} = 1$, donc $OCD$ est équilatéral, et par symétrie $ODA$ aussi.\n:::\n\n[IMAGE_2]\n\n::: resultat\nL’aire maximale vaut $\\frac{3\\sqrt{3}}{4} \\approx 1{,}30$ unité d’aire : le trapèze optimal est un demi-hexagone régulier.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $CD = 2\\cos\\theta$ et $CH = \\sin\\theta$.\n2. $\\mathcal{A}(\\theta) = (1 + \\cos\\theta)\\sin\\theta$.\n3. $\\mathcal{A}'(\\theta) = 2\\cos^2\\theta + \\cos\\theta - 1$, soit $\\mathcal{A}'(\\theta) = (2\\cos\\theta - 1)(\\cos\\theta + 1)$.\n4. $\\mathcal{A}$ croît sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$ et décroît sur $\\left[\\frac{\\pi}{3}\\,;\\frac{\\pi}{2}\\right]$.\n5. Aire maximale $\\frac{3\\sqrt{3}}{4}$ pour $C\\left(\\frac{1}{2}\\,;\\frac{\\sqrt{3}}{2}\\right)$ ; les trois triangles sont équilatéraux.",
+   "titre": "Problème - Aire maximale d'un trapèze",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDans un repère orthonormé d’origine $O$, on considère le demi-cercle de centre $O$ et de rayon $1$ situé au-dessus de l’axe des abscisses, ainsi que les points $A(-1\\,;0)$ et $B(1\\,;0)$.\n\nPour $\\theta \\in \\left[0\\,;\\frac{\\pi}{2}\\right]$, on place sur le demi-cercle les points $C(\\cos\\theta\\,;\\sin\\theta)$ et $D(-\\cos\\theta\\,;\\sin\\theta)$. On note $H$ le projeté orthogonal de $C$ sur $[AB]$.\n\n[IMAGE_1]\n\n1. Exprimer la longueur $CD$ et la hauteur $CH$ du trapèze $ABCD$ en fonction de $\\theta$.\n2. Montrer que l’aire du trapèze vaut $\\mathcal{A}(\\theta) = (1 + \\cos\\theta)\\sin\\theta$.\n3. Montrer que, pour tout $\\theta$ de $\\left[0\\,;\\frac{\\pi}{2}\\right]$, $\\mathcal{A}'(\\theta) = (2\\cos\\theta - 1)(\\cos\\theta + 1)$.\n4. Étudier le signe de $\\mathcal{A}'(\\theta)$, puis dresser le tableau de variations de $\\mathcal{A}$ sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$.\n5. En déduire la position du point $C$ pour laquelle l’aire du trapèze est maximale, ainsi que cette aire maximale. Que remarque-t-on sur les triangles $OBC$, $OCD$ et $ODA$ ?"
+  },
+  {
+   "id": 1201,
+   "question": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par\n\n$$f(x) = \\cos^2 x + \\sin x$$\n\net on note $\\mathcal{C}_f$ sa courbe représentative dans un repère orthogonal.\n\n1. Montrer que $f$ est périodique de période $2\\pi$. Sur quel intervalle peut-on se contenter d’étudier $f$ ?\n2. Montrer que, pour tout réel $x$, $f(\\pi - x) = f(x)$. Interpréter graphiquement ce résultat.\n3. Montrer que, pour tout réel $x$, $f'(x) = \\cos x\\,(1 - 2\\sin x)$.\n4. Étudier le signe de $f'(x)$ sur $[0\\,;2\\pi]$, puis dresser le tableau de variations de $f$ sur $[0\\,;2\\pi]$.\n5. Résoudre l’équation $f(x) = 1$ sur $[0\\,;2\\pi]$.\n6. Déterminer le maximum et le minimum de $f$ sur $\\mathbb{R}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : périodicité\n\n::: methode\nOn calcule $f(x + 2\\pi)$ en utilisant la périodicité de $\\cos$ et de $\\sin$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nf(x + 2\\pi) &= \\cos^2(x + 2\\pi) + \\sin(x + 2\\pi) \\\\\n&= \\cos^2 x + \\sin x \\\\\n&= f(x)\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$f$ est périodique de période $2\\pi$ : il suffit de l’étudier sur un intervalle de longueur $2\\pi$, par exemple $[0\\,;2\\pi]$. La courbe complète s’obtient ensuite par des translations.\n:::\n\n## Question 2 : symétrie\n\n::: methode\nCalculer $f(\\pi - x)$ avec $\\cos(\\pi - x) = -\\cos x$ et $\\sin(\\pi - x) = \\sin x$ ; si $f(\\pi - x) = f(x)$, la courbe est symétrique par rapport à la droite d’équation $x = \\frac{\\pi}{2}$.\n:::\n\n::: etape Calcul\nComme $\\cos(\\pi - x) = -\\cos x$ et $\\sin(\\pi - x) = \\sin x$ :\n\n$$\n\\begin{aligned}\nf(\\pi - x) &= (-\\cos x)^2 + \\sin x \\\\\n&= \\cos^2 x + \\sin x \\\\\n&= f(x)\n\\end{aligned}\n$$\n:::\n\n::: etape Interprétation\nLes points de $\\mathcal{C}_f$ d’abscisses $x$ et $\\pi - x$ ont la même ordonnée, et le milieu de leurs abscisses vaut $\\frac{x + (\\pi - x)}{2} = \\frac{\\pi}{2}$.\n:::\n\n::: resultat\nLa droite d’équation $x = \\frac{\\pi}{2}$ est un axe de symétrie de $\\mathcal{C}_f$.\n:::\n\n## Question 3 : dérivée\n\n::: methode\n$\\cos^2 x = \\left(\\cos x\\right)^2$ est de la forme $u^2$, de dérivée $2u'u$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nf'(x) &= 2 \\times (-\\sin x) \\times \\cos x + \\cos x \\\\\n&= -2\\sin x\\cos x + \\cos x \\\\\n&= \\cos x\\,(1 - 2\\sin x)\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$f'(x) = \\cos x\\,(1 - 2\\sin x)$$\n:::\n\n::: attention Erreur fréquente\nDériver $\\cos^2 x$ en $2\\cos x$ : c’est la forme $u^2$, de dérivée $2u'u$, et ici $u'(x) = -\\sin x$.\n:::\n\n## Question 4 : signe de $f'$ et variations\n\n::: methode\nOn étudie le signe de chaque facteur sur $[0\\,;2\\pi]$, puis on applique la règle des signes.\n:::\n\n::: etape Signe de $\\cos x$\n$\\cos x \\ge 0$ sur $\\left[0\\,;\\frac{\\pi}{2}\\right]$ et sur $\\left[\\frac{3\\pi}{2}\\,;2\\pi\\right]$ ; $\\cos x \\le 0$ sur $\\left[\\frac{\\pi}{2}\\,;\\frac{3\\pi}{2}\\right]$.\n:::\n\n::: etape Signe de $1 - 2\\sin x$\n$1 - 2\\sin x \\ge 0 \\iff \\sin x \\le \\frac{1}{2}$. Sur $[0\\,;2\\pi]$, la droite $y = \\frac{1}{2}$ coupe le cercle en $M\\left(\\frac{\\pi}{6}\\right)$ et $M\\left(\\frac{5\\pi}{6}\\right)$ : $\\sin x \\le \\frac{1}{2}$ sur $\\left[0\\,;\\frac{\\pi}{6}\\right]$ et sur $\\left[\\frac{5\\pi}{6}\\,;2\\pi\\right]$.\n:::\n\n::: etape Valeurs aux points remarquables\n$$\n\\begin{aligned}\nf(0) &= 1 \\\\\nf\\left(\\frac{\\pi}{6}\\right) &= \\frac{3}{4} + \\frac{1}{2} = \\frac{5}{4} \\\\\nf\\left(\\frac{\\pi}{2}\\right) &= 0 + 1 = 1 \\\\\nf\\left(\\frac{5\\pi}{6}\\right) &= \\frac{3}{4} + \\frac{1}{2} = \\frac{5}{4} \\\\\nf\\left(\\frac{3\\pi}{2}\\right) &= 0 - 1 = -1 \\\\\nf(2\\pi) &= 1\n\\end{aligned}\n$$\n:::\n\n::: point Tableau de signes et de variations\n::: tableau\nx : 0, \\frac{\\pi}{6}, \\frac{\\pi}{2}, \\frac{5\\pi}{6}, \\frac{3\\pi}{2}, 2\\pi\n\\cos x : , +, t, +, z, -, t, -, z, +,\n1 - 2\\sin x : , +, z, -, t, -, z, +, t, +,\nf'(x) : , +, z, -, z, +, z, -, z, +,\nf(x) : -/1, +/\\frac{5}{4}, -/1, +/\\frac{5}{4}, -/-1, +/1\n:::\n:::\n\n[IMAGE_1]\n\n::: resultat\n$f$ est croissante sur $\\left[0\\,;\\frac{\\pi}{6}\\right]$, $\\left[\\frac{\\pi}{2}\\,;\\frac{5\\pi}{6}\\right]$ et $\\left[\\frac{3\\pi}{2}\\,;2\\pi\\right]$, décroissante sur $\\left[\\frac{\\pi}{6}\\,;\\frac{\\pi}{2}\\right]$ et $\\left[\\frac{5\\pi}{6}\\,;\\frac{3\\pi}{2}\\right]$.\n:::\n\n## Question 5 : équation $f(x) = 1$\n\n::: methode\nOn remplace $\\cos^2 x$ par $1 - \\sin^2 x$ pour n’avoir que des $\\sin x$.\n:::\n\n::: etape Transformation\n$$\n\\begin{aligned}\nf(x) = 1 &\\iff 1 - \\sin^2 x + \\sin x = 1 \\\\\n&\\iff \\sin x - \\sin^2 x = 0 \\\\\n&\\iff \\sin x\\,(1 - \\sin x) = 0\n\\end{aligned}\n$$\n:::\n\n::: etape Résolution sur $[0\\,;2\\pi]$\n- $\\sin x = 0$ : $x = 0$, $x = \\pi$ ou $x = 2\\pi$.\n- $\\sin x = 1$ : $x = \\frac{\\pi}{2}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$S = \\left\\{0\\,;\\frac{\\pi}{2}\\,;\\pi\\,;2\\pi\\right\\}$$\n:::\n\n## Question 6 : extremums sur $\\mathbb{R}$\n\n::: methode\nLire le maximum et le minimum dans le tableau de variations sur une période, puis utiliser la périodicité.\n:::\n\n::: etape Lecture du tableau\nSur $[0\\,;2\\pi]$, le maximum de $f$ vaut $\\frac{5}{4}$ (atteint en $\\frac{\\pi}{6}$ et en $\\frac{5\\pi}{6}$) et le minimum vaut $-1$ (atteint en $\\frac{3\\pi}{2}$).\n:::\n\n::: etape Périodicité\n$f$ prend sur $\\mathbb{R}$ les mêmes valeurs que sur $[0\\,;2\\pi]$.\n:::\n\n::: resultat\nSur $\\mathbb{R}$, le maximum de $f$ vaut $\\frac{5}{4}$ et le minimum vaut $-1$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $f(x + 2\\pi) = f(x)$ : on étudie $f$ sur $[0\\,;2\\pi]$.\n2. $f(\\pi - x) = f(x)$ : la droite d’équation $x = \\frac{\\pi}{2}$ est un axe de symétrie de $\\mathcal{C}_f$.\n3. $f'(x) = \\cos x\\,(1 - 2\\sin x)$.\n4. $f$ croît sur $\\left[0\\,;\\frac{\\pi}{6}\\right]$, $\\left[\\frac{\\pi}{2}\\,;\\frac{5\\pi}{6}\\right]$, $\\left[\\frac{3\\pi}{2}\\,;2\\pi\\right]$ et décroît sur $\\left[\\frac{\\pi}{6}\\,;\\frac{\\pi}{2}\\right]$, $\\left[\\frac{5\\pi}{6}\\,;\\frac{3\\pi}{2}\\right]$.\n5. $S = \\left\\{0\\,;\\frac{\\pi}{2}\\,;\\pi\\,;2\\pi\\right\\}$.\n6. Maximum $\\frac{5}{4}$, minimum $-1$.",
+   "titre": "Problème - Étude d'une fonction trigonométrique",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par\n\n$$f(x) = \\cos^2 x + \\sin x$$\n\net on note $\\mathcal{C}_f$ sa courbe représentative dans un repère orthogonal.\n\n1. Montrer que $f$ est périodique de période $2\\pi$. Sur quel intervalle peut-on se contenter d’étudier $f$ ?\n2. Montrer que, pour tout réel $x$, $f(\\pi - x) = f(x)$. Interpréter graphiquement ce résultat.\n3. Montrer que, pour tout réel $x$, $f'(x) = \\cos x\\,(1 - 2\\sin x)$.\n4. Étudier le signe de $f'(x)$ sur $[0\\,;2\\pi]$, puis dresser le tableau de variations de $f$ sur $[0\\,;2\\pi]$.\n5. Résoudre l’équation $f(x) = 1$ sur $[0\\,;2\\pi]$.\n6. Déterminer le maximum et le minimum de $f$ sur $\\mathbb{R}$."
+  },
+  {
+   "id": 1205,
+   "question": "<!-- optitab:1 -->\n1. Résoudre l’inéquation $\\sin x \\ge \\frac{\\sqrt{3}}{2}$ sur $[0\\,;2\\pi]$.\n2. Résoudre l’inéquation $\\cos x \\le \\frac{1}{2}$ sur $[-\\pi\\,;\\pi]$.\n3. Résoudre l’inéquation $\\cos(2x) \\lt \\frac{1}{2}$ sur $[0\\,;\\pi]$.\n4. Dresser le tableau de signes de $P(x) = (2\\cos x - 1)\\sin x$ sur $[0\\,;2\\pi]$.\n5. En déduire les solutions de l’inéquation $(2\\cos x - 1)\\sin x \\ge 0$ sur $[0\\,;2\\pi]$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\sin x \\ge \\frac{\\sqrt{3}}{2}$ sur $[0\\,;2\\pi]$\n\n::: methode\nOn trace la droite d’équation $y = \\frac{\\sqrt{3}}{2}$ et on lit l’arc des points situés au-dessus.\n:::\n\n::: etape Points d’intersection\n$\\sin\\left(\\frac{\\pi}{3}\\right) = \\sin\\left(\\frac{2\\pi}{3}\\right) = \\frac{\\sqrt{3}}{2}$ : la droite coupe le cercle en $M\\left(\\frac{\\pi}{3}\\right)$ et $M\\left(\\frac{2\\pi}{3}\\right)$.\n:::\n\n::: etape Lecture de l’arc\nLes points d’ordonnée supérieure ou égale à $\\frac{\\sqrt{3}}{2}$ forment l’arc vert, de $M\\left(\\frac{\\pi}{3}\\right)$ à $M\\left(\\frac{2\\pi}{3}\\right)$.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$$S = \\left[\\frac{\\pi}{3}\\,;\\frac{2\\pi}{3}\\right]$$\n:::\n\n## Question 2 : $\\cos x \\le \\frac{1}{2}$ sur $[-\\pi\\,;\\pi]$\n\n::: methode\nOn trace la droite d’équation $x = \\frac{1}{2}$ et on lit l’arc des points situés à sa gauche.\n:::\n\n::: etape Points d’intersection\n$\\cos\\left(\\frac{\\pi}{3}\\right) = \\cos\\left(-\\frac{\\pi}{3}\\right) = \\frac{1}{2}$.\n:::\n\n::: etape Lecture de l’arc\nL’arc des points d’abscisse inférieure ou égale à $\\frac{1}{2}$ va de $M\\left(\\frac{\\pi}{3}\\right)$ à $M\\left(-\\frac{\\pi}{3}\\right)$ en passant par $M(\\pi)$. Sur $[-\\pi\\,;\\pi]$, il correspond à deux intervalles.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$S = \\left[-\\pi\\,;-\\frac{\\pi}{3}\\right] \\cup \\left[\\frac{\\pi}{3}\\,;\\pi\\right]$$\n:::\n\n::: attention\nLe point $M(\\pi)$ correspond à la fois à $-\\pi$ et à $\\pi$ : l’arc lu sur le cercle se « coupe » en deux intervalles de $[-\\pi\\,;\\pi]$.\n:::\n\n## Question 3 : $\\cos(2x) \\lt \\frac{1}{2}$ sur $[0\\,;\\pi]$\n\n::: methode\nOn pose $X = 2x$ : quand $x$ décrit $[0\\,;\\pi]$, $X$ décrit $[0\\,;2\\pi]$.\n:::\n\n::: etape Inéquation en $X$\nSur $[0\\,;2\\pi]$ : $\\cos X \\lt \\frac{1}{2} \\iff X \\in \\left]\\frac{\\pi}{3}\\,;\\frac{5\\pi}{3}\\right[$.\n:::\n\n::: etape Retour à $x$\n$$\\frac{\\pi}{3} \\lt 2x \\lt \\frac{5\\pi}{3} \\iff \\frac{\\pi}{6} \\lt x \\lt \\frac{5\\pi}{6}$$\n:::\n\n[IMAGE_3]\n\n::: resultat\n$$S = \\left]\\frac{\\pi}{6}\\,;\\frac{5\\pi}{6}\\right[$$\n:::\n\n## Question 4 : signe de $P(x) = (2\\cos x - 1)\\sin x$\n\n::: methode\nÉtudier le signe de chaque facteur à l’aide du cercle, puis appliquer la règle des signes d’un produit.\n:::\n\n::: etape Signe de $\\sin x$\nSur $[0\\,;2\\pi]$ : $\\sin x$ s’annule en $0$, $\\pi$ et $2\\pi$ ; il est positif sur $[0\\,;\\pi]$ et négatif sur $[\\pi\\,;2\\pi]$.\n:::\n\n::: etape Signe de $2\\cos x - 1$\n$2\\cos x - 1 \\ge 0 \\iff \\cos x \\ge \\frac{1}{2}$. Avec la droite $x = \\frac{1}{2}$ sur le cercle, cela équivaut à $x \\in \\left[0\\,;\\frac{\\pi}{3}\\right] \\cup \\left[\\frac{5\\pi}{3}\\,;2\\pi\\right]$.\n:::\n\n::: point Tableau de signes\n::: tableau\nx : 0, \\frac{\\pi}{3}, \\pi, \\frac{5\\pi}{3}, 2\\pi\n\\sin x : z, +, t, +, z, -, t, -, z\n2\\cos x - 1 : , +, z, -, t, -, z, +,\nP(x) : z, +, z, -, z, +, z, -, z\n:::\n:::\n\n::: resultat\n$P(x) \\ge 0$ sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$ et sur $\\left[\\pi\\,;\\frac{5\\pi}{3}\\right]$ ; $P(x) \\le 0$ sur $\\left[\\frac{\\pi}{3}\\,;\\pi\\right]$ et sur $\\left[\\frac{5\\pi}{3}\\,;2\\pi\\right]$.\n:::\n\n## Question 5 : $P(x) \\ge 0$\n\n::: methode\nLire dans le tableau de signes les intervalles où $P(x)$ est positif ou nul, sans oublier les valeurs où $P$ s’annule.\n:::\n\n::: etape Lecture du tableau\n$P(x) \\ge 0$ sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$, sur $\\left[\\pi\\,;\\frac{5\\pi}{3}\\right]$, et en $x = 2\\pi$ où $P(2\\pi) = 0$.\n:::\n\n[IMAGE_4]\n\n::: resultat\n$$S = \\left[0\\,;\\frac{\\pi}{3}\\right] \\cup \\left[\\pi\\,;\\frac{5\\pi}{3}\\right] \\cup \\{2\\pi\\}$$\n:::\n\n::: attention\nNe pas oublier les valeurs isolées où le produit s’annule, comme $x = 2\\pi$ ici.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $S = \\left[\\frac{\\pi}{3}\\,;\\frac{2\\pi}{3}\\right]$\n2. $S = \\left[-\\pi\\,;-\\frac{\\pi}{3}\\right] \\cup \\left[\\frac{\\pi}{3}\\,;\\pi\\right]$\n3. $S = \\left]\\frac{\\pi}{6}\\,;\\frac{5\\pi}{6}\\right[$\n4. $P(x) \\ge 0$ sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$ et $\\left[\\pi\\,;\\frac{5\\pi}{3}\\right]$, $P(x) \\le 0$ sur $\\left[\\frac{\\pi}{3}\\,;\\pi\\right]$ et $\\left[\\frac{5\\pi}{3}\\,;2\\pi\\right]$.\n5. $S = \\left[0\\,;\\frac{\\pi}{3}\\right] \\cup \\left[\\pi\\,;\\frac{5\\pi}{3}\\right] \\cup \\{2\\pi\\}$",
+   "titre": "Problème - Inéquations et signe d'un produit",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n1. Résoudre l’inéquation $\\sin x \\ge \\frac{\\sqrt{3}}{2}$ sur $[0\\,;2\\pi]$.\n2. Résoudre l’inéquation $\\cos x \\le \\frac{1}{2}$ sur $[-\\pi\\,;\\pi]$.\n3. Résoudre l’inéquation $\\cos(2x) \\lt \\frac{1}{2}$ sur $[0\\,;\\pi]$.\n4. Dresser le tableau de signes de $P(x) = (2\\cos x - 1)\\sin x$ sur $[0\\,;2\\pi]$.\n5. En déduire les solutions de l’inéquation $(2\\cos x - 1)\\sin x \\ge 0$ sur $[0\\,;2\\pi]$."
+  },
+  {
+   "id": 1207,
+   "question": "<!-- optitab:1 -->\n1. Calculer $\\displaystyle\\int_0^{\\pi} \\sin x \\, \\mathrm{d}x$ et interpréter graphiquement ce résultat.\n2. À l’aide d’une intégration par parties, calculer $\\displaystyle\\int_0^{\\pi} x\\sin x \\, \\mathrm{d}x$.\n3. Déterminer une primitive sur $\\mathbb{R}$ de la fonction $x \\mapsto \\sin x\\cos x$.\n4. Calculer $\\displaystyle\\int_0^{\\pi} \\sin(2x) \\, \\mathrm{d}x$ et interpréter graphiquement ce résultat.\n5. On note $\\mathcal{D}$ le domaine compris entre les courbes des fonctions $\\sin$ et $\\cos$ pour $x$ compris entre $\\frac{\\pi}{4}$ et $\\frac{5\\pi}{4}$ (figure ci-dessous). Calculer l’aire de $\\mathcal{D}$ en unités d’aire.\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n::: rappel Calcul d’une intégrale\n$\\displaystyle\\int_a^b f(x)\\, \\mathrm{d}x = F(b) - F(a)$, où $F$ est une primitive de $f$ sur $[a\\,;b]$. Primitives utiles : $-\\cos$ pour $\\sin$, $\\sin$ pour $\\cos$, $-\\frac{1}{a}\\cos(ax)$ pour $\\sin(ax)$.\n:::\n\n## Question 1 : $\\displaystyle\\int_0^{\\pi} \\sin x \\, \\mathrm{d}x$\n\n::: methode\nUne primitive de $\\sin$ est $-\\cos$ : on calcule $F(\\pi) - F(0)$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\n\\int_0^{\\pi} \\sin x\\, \\mathrm{d}x &= \\Big[-\\cos x\\Big]_0^{\\pi} \\\\\n&= -\\cos\\pi - (-\\cos 0) \\\\\n&= 1 + 1 = 2\n\\end{aligned}\n$$\n:::\n\n::: etape Interprétation\n$\\sin x \\ge 0$ sur $[0\\,;\\pi]$ : l’intégrale est l’aire du domaine compris entre la courbe de $\\sin$ et l’axe des abscisses sur $[0\\,;\\pi]$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$\\int_0^{\\pi} \\sin x\\, \\mathrm{d}x = 2$$\n:::\n\n## Question 2 : $\\displaystyle\\int_0^{\\pi} x\\sin x \\, \\mathrm{d}x$\n\n::: methode\nIntégration par parties : $\\displaystyle\\int_a^b u v' = \\Big[uv\\Big]_a^b - \\int_a^b u' v$.\n:::\n\n::: etape Choix de $u$ et $v$\n$u(x) = x$ et $v'(x) = \\sin x$, donc $u'(x) = 1$ et $v(x) = -\\cos x$. Ces fonctions sont dérivables à dérivées continues sur $[0\\,;\\pi]$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\n&\\int_0^{\\pi} x\\sin x\\, \\mathrm{d}x \\\\\n&= \\Big[-x\\cos x\\Big]_0^{\\pi} - \\int_0^{\\pi} (-\\cos x)\\, \\mathrm{d}x \\\\\n&= \\Big[-x\\cos x\\Big]_0^{\\pi} + \\Big[\\sin x\\Big]_0^{\\pi} \\\\\n&= (-\\pi\\cos\\pi - 0) + (\\sin\\pi - \\sin 0) \\\\\n&= \\pi + 0 = \\pi\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$\\int_0^{\\pi} x\\sin x\\, \\mathrm{d}x = \\pi$$\n:::\n\n## Question 3 : primitive de $\\sin x\\cos x$\n\n::: methode\nOn reconnaît la forme $u'u$, dont une primitive est $\\frac{u^2}{2}$.\n:::\n\n::: etape Identification\nAvec $u(x) = \\sin x$ : $u'(x) = \\cos x$ et $\\sin x\\cos x = u'(x)\\,u(x)$.\n:::\n\n::: etape Vérification\n$\\left(\\dfrac{\\sin^2 x}{2}\\right)' = \\dfrac{2\\sin x\\cos x}{2} = \\sin x\\cos x$.\n:::\n\n::: resultat\n$F(x) = \\dfrac{\\sin^2 x}{2}$ est une primitive de $x \\mapsto \\sin x\\cos x$ sur $\\mathbb{R}$.\n:::\n\n## Question 4 : $\\displaystyle\\int_0^{\\pi} \\sin(2x) \\, \\mathrm{d}x$\n\n::: methode\nUne primitive de $\\sin(2x)$ est $-\\frac{1}{2}\\cos(2x)$ ; on regarde ensuite le signe de $\\sin(2x)$ sur $[0\\,;\\pi]$.\n:::\n\n::: etape Calcul\nUne primitive de $\\sin(2x)$ est $-\\frac{1}{2}\\cos(2x)$ :\n\n$$\n\\begin{aligned}\n\\int_0^{\\pi} \\sin(2x)\\, \\mathrm{d}x &= \\left[-\\frac{1}{2}\\cos(2x)\\right]_0^{\\pi} \\\\\n&= -\\frac{1}{2}\\cos(2\\pi) + \\frac{1}{2}\\cos 0 \\\\\n&= -\\frac{1}{2} + \\frac{1}{2} = 0\n\\end{aligned}\n$$\n:::\n\n::: etape Interprétation\nSur $\\left[0\\,;\\frac{\\pi}{2}\\right]$, $\\sin(2x) \\ge 0$ et l’intégrale vaut $1$ ; sur $\\left[\\frac{\\pi}{2}\\,;\\pi\\right]$, $\\sin(2x) \\le 0$ et l’intégrale vaut $-1$. Les deux domaines ont la même aire et se compensent.\n:::\n\n[IMAGE_3]\n\n::: resultat\n$$\\int_0^{\\pi} \\sin(2x)\\, \\mathrm{d}x = 0$$\n:::\n\n::: attention\nUne intégrale nulle ne signifie pas que la fonction est nulle : les parties au-dessus et au-dessous de l’axe se compensent.\n:::\n\n## Question 5 : aire du domaine $\\mathcal{D}$\n\n::: methode\nSi $f \\ge g$ sur $[a\\,;b]$, l’aire entre les deux courbes vaut $\\displaystyle\\int_a^b \\big(f(x) - g(x)\\big)\\, \\mathrm{d}x$.\n:::\n\n::: etape Position des courbes\nSur le cercle, les points $M(x)$ tels que $\\sin x \\ge \\cos x$ sont au-dessus de la droite d’équation $y = x$ : ils correspondent à $x \\in \\left[\\frac{\\pi}{4}\\,;\\frac{5\\pi}{4}\\right]$. Sur cet intervalle, la courbe de $\\sin$ est donc au-dessus de celle de $\\cos$.\n:::\n\n::: etape Calcul\nUne primitive de $\\sin x - \\cos x$ est $-\\cos x - \\sin x$ :\n\n$$\n\\begin{aligned}\n\\mathcal{A} &= \\int_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}} (\\sin x - \\cos x)\\, \\mathrm{d}x \\\\\n&= \\Big[-\\cos x - \\sin x\\Big]_{\\frac{\\pi}{4}}^{\\frac{5\\pi}{4}} \\\\\n&= \\left(\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2}\\right) - \\left(-\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2}\\right) \\\\\n&= \\sqrt{2} + \\sqrt{2} = 2\\sqrt{2}\n\\end{aligned}\n$$\n:::\n\n[IMAGE_4]\n\n::: resultat\nL’aire de $\\mathcal{D}$ vaut $2\\sqrt{2} \\approx 2{,}83$ unités d’aire.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\displaystyle\\int_0^{\\pi} \\sin x\\, \\mathrm{d}x = 2$ : aire sous une arche de la sinusoïde.\n2. $\\displaystyle\\int_0^{\\pi} x\\sin x\\, \\mathrm{d}x = \\pi$\n3. $F(x) = \\dfrac{\\sin^2 x}{2}$\n4. $\\displaystyle\\int_0^{\\pi} \\sin(2x)\\, \\mathrm{d}x = 0$ : les deux arches se compensent.\n5. $\\mathcal{A} = 2\\sqrt{2}$ unités d’aire.",
+   "titre": "Problème - Intégrales et aires avec sinus et cosinus",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n1. Calculer $\\displaystyle\\int_0^{\\pi} \\sin x \\, \\mathrm{d}x$ et interpréter graphiquement ce résultat.\n2. À l’aide d’une intégration par parties, calculer $\\displaystyle\\int_0^{\\pi} x\\sin x \\, \\mathrm{d}x$.\n3. Déterminer une primitive sur $\\mathbb{R}$ de la fonction $x \\mapsto \\sin x\\cos x$.\n4. Calculer $\\displaystyle\\int_0^{\\pi} \\sin(2x) \\, \\mathrm{d}x$ et interpréter graphiquement ce résultat.\n5. On note $\\mathcal{D}$ le domaine compris entre les courbes des fonctions $\\sin$ et $\\cos$ pour $x$ compris entre $\\frac{\\pi}{4}$ et $\\frac{5\\pi}{4}$ (figure ci-dessous). Calculer l’aire de $\\mathcal{D}$ en unités d’aire.\n\n[IMAGE_1]"
+  },
+  {
+   "id": 1206,
+   "question": "<!-- optitab:1 -->\nLes questions sont indépendantes.\n\n1. On pose $u_n = \\cos\\left(\\frac{\\pi}{2^n}\\right)$ pour tout entier naturel $n$. Calculer $u_0$, $u_1$ et $u_2$, puis déterminer la limite de la suite $(u_n)$.\n2. On pose $v_n = \\sin\\left(\\frac{n\\pi}{4}\\right)$ pour tout entier naturel $n$. Montrer que la suite $(v_n)$ est périodique de période $8$. Est-elle convergente ?\n3. On pose $w_n = \\dfrac{2n + \\sin n}{n}$ pour tout entier $n \\ge 1$. Montrer que $2 - \\frac{1}{n} \\le w_n \\le 2 + \\frac{1}{n}$, puis déterminer la limite de $(w_n)$.\n4. On pose $t_n = \\displaystyle\\sum_{k=0}^{n} \\cos\\left(\\frac{k\\pi}{3}\\right)$. Calculer $t_1$, $t_2$ et $t_6$, puis montrer que $t_{n+6} = t_n$ pour tout entier naturel $n$.\n5. On pose $z_n = n\\sin\\left(\\frac{1}{n}\\right)$ pour tout entier $n \\ge 1$. Déterminer la limite de $(z_n)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : la suite $(u_n)$\n\n::: methode\nRemplacer $n$ par $0$, $1$ et $2$, puis utiliser la continuité de $\\cos$ en $0$.\n:::\n\n::: etape Premiers termes\n$$\n\\begin{aligned}\nu_0 &= \\cos(\\pi) = -1 \\\\\nu_1 &= \\cos\\left(\\frac{\\pi}{2}\\right) = 0 \\\\\nu_2 &= \\cos\\left(\\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}\n\\end{aligned}\n$$\n:::\n\n::: etape Limite\n$\\lim\\limits_{n \\to +\\infty} 2^n = +\\infty$, donc $\\lim\\limits_{n \\to +\\infty} \\frac{\\pi}{2^n} = 0$. La fonction $\\cos$ est continue en $0$, donc $\\cos\\left(\\frac{\\pi}{2^n}\\right)$ tend vers $\\cos 0 = 1$.\n:::\n\n::: resultat\n$u_0 = -1$, $u_1 = 0$, $u_2 = \\frac{\\sqrt{2}}{2}$ et $\\lim\\limits_{n \\to +\\infty} u_n = 1$.\n:::\n\n## Question 2 : la suite $(v_n)$\n\n::: methode\nMontrer que $v_{n+8} = v_n$, puis regarder les valeurs prises par la suite.\n:::\n\n::: etape Périodicité\n$$\n\\begin{aligned}\nv_{n+8} &= \\sin\\left(\\frac{n\\pi}{4} + \\frac{8\\pi}{4}\\right) \\\\\n&= \\sin\\left(\\frac{n\\pi}{4} + 2\\pi\\right) \\\\\n&= v_n\n\\end{aligned}\n$$\n:::\n\n::: etape Les huit valeurs\nLes points $M\\left(\\frac{n\\pi}{4}\\right)$ font le tour du cercle par pas de $\\frac{\\pi}{4}$ ; $v_n$ est leur ordonnée :\n\n| $n$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| $v_n$ | $0$ | $\\dfrac{\\sqrt{2}}{2}$ | $1$ | $\\dfrac{\\sqrt{2}}{2}$ |\n\n| $n$ | $4$ | $5$ | $6$ | $7$ |\n|---|---|---|---|---|\n| $v_n$ | $0$ | $-\\dfrac{\\sqrt{2}}{2}$ | $-1$ | $-\\dfrac{\\sqrt{2}}{2}$ |\n:::\n\n[IMAGE_1]\n\n::: etape Convergence\nLa suite prend une infinité de fois la valeur $0$ (pour $n = 8p$) et une infinité de fois la valeur $1$ (pour $n = 8p + 2$) : elle ne peut pas se rapprocher d’un seul nombre.\n:::\n\n::: resultat\n$(v_n)$ est périodique de période $8$ et n’est pas convergente.\n:::\n\n::: attention Erreur fréquente\nCroire qu’une suite bornée converge : $(v_n)$ reste entre $-1$ et $1$, mais elle oscille sans se rapprocher d’un nombre.\n:::\n\n## Question 3 : la suite $(w_n)$\n\n::: methode\nOn encadre $\\sin n$ entre $-1$ et $1$, puis on applique le théorème des gendarmes.\n:::\n\n::: etape Encadrement\nPour $n \\ge 1$, $-1 \\le \\sin n \\le 1$, donc $2n - 1 \\le 2n + \\sin n \\le 2n + 1$. En divisant par $n \\gt 0$ :\n\n$$2 - \\frac{1}{n} \\le w_n \\le 2 + \\frac{1}{n}$$\n:::\n\n::: etape Gendarmes\n$\\lim\\limits_{n \\to +\\infty} \\left(2 - \\frac{1}{n}\\right) = \\lim\\limits_{n \\to +\\infty} \\left(2 + \\frac{1}{n}\\right) = 2$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$$\\lim_{n \\to +\\infty} w_n = 2$$\n:::\n\n## Question 4 : la suite $(t_n)$\n\n::: methode\nTabuler $\\cos\\left(\\frac{k\\pi}{3}\\right)$ pour $k$ de $0$ à $6$, puis remarquer que six termes consécutifs ont une somme nulle.\n:::\n\n::: etape Valeurs de $\\cos\\left(\\frac{k\\pi}{3}\\right)$\n| $k$ | $\\cos\\left(\\dfrac{k\\pi}{3}\\right)$ |\n|---|---|\n| $0$ | $1$ |\n| $1$ | $\\dfrac{1}{2}$ |\n| $2$ | $-\\dfrac{1}{2}$ |\n| $3$ | $-1$ |\n| $4$ | $-\\dfrac{1}{2}$ |\n| $5$ | $\\dfrac{1}{2}$ |\n| $6$ | $1$ |\n:::\n\n::: etape Calculs\n$$t_1 = 1 + \\frac{1}{2} = \\frac{3}{2} \\qquad t_2 = \\frac{3}{2} - \\frac{1}{2} = 1$$\n\n$$t_6 = 1 + \\frac{1}{2} - \\frac{1}{2} - 1 - \\frac{1}{2} + \\frac{1}{2} + 1 = 1$$\n:::\n\n::: etape Six termes consécutifs\nLa suite $k \\mapsto \\cos\\left(\\frac{k\\pi}{3}\\right)$ est périodique de période $6$, car $\\frac{(k + 6)\\pi}{3} = \\frac{k\\pi}{3} + 2\\pi$. La somme de six termes consécutifs est donc toujours égale à $1 + \\frac{1}{2} - \\frac{1}{2} - 1 - \\frac{1}{2} + \\frac{1}{2} = 0$.\n:::\n\n::: etape Conclusion\n$$t_{n+6} = t_n + \\sum_{k=n+1}^{n+6} \\cos\\left(\\frac{k\\pi}{3}\\right) = t_n + 0 = t_n$$\n:::\n\n::: resultat\n$t_1 = \\frac{3}{2}$, $t_2 = 1$, $t_6 = 1$, et $(t_n)$ est périodique de période $6$.\n:::\n\n## Question 5 : la suite $(z_n)$\n\n::: methode\nOn fait apparaître $\\dfrac{\\sin X}{X}$ avec $X = \\dfrac{1}{n}$.\n:::\n\n::: etape Réécriture\n$$z_n = n\\sin\\left(\\frac{1}{n}\\right) = \\frac{\\sin\\left(\\frac{1}{n}\\right)}{\\frac{1}{n}}$$\n:::\n\n::: etape Limite\n$X = \\frac{1}{n}$ tend vers $0$ et $\\lim\\limits_{X \\to 0} \\frac{\\sin X}{X} = 1$ : par composition, $z_n$ tend vers $1$.\n:::\n\n::: resultat\n$$\\lim_{n \\to +\\infty} z_n = 1$$\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $u_0 = -1$, $u_1 = 0$, $u_2 = \\frac{\\sqrt{2}}{2}$ ; $\\lim u_n = 1$.\n2. $v_{n+8} = v_n$ ; $(v_n)$ n’est pas convergente.\n3. $2 - \\frac{1}{n} \\le w_n \\le 2 + \\frac{1}{n}$ ; $\\lim w_n = 2$.\n4. $t_1 = \\frac{3}{2}$, $t_2 = 1$, $t_6 = 1$ ; $t_{n+6} = t_n$.\n5. $\\lim z_n = 1$.",
+   "titre": "Problème - Suites et fonctions trigonométriques",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLes questions sont indépendantes.\n\n1. On pose $u_n = \\cos\\left(\\frac{\\pi}{2^n}\\right)$ pour tout entier naturel $n$. Calculer $u_0$, $u_1$ et $u_2$, puis déterminer la limite de la suite $(u_n)$.\n2. On pose $v_n = \\sin\\left(\\frac{n\\pi}{4}\\right)$ pour tout entier naturel $n$. Montrer que la suite $(v_n)$ est périodique de période $8$. Est-elle convergente ?\n3. On pose $w_n = \\dfrac{2n + \\sin n}{n}$ pour tout entier $n \\ge 1$. Montrer que $2 - \\frac{1}{n} \\le w_n \\le 2 + \\frac{1}{n}$, puis déterminer la limite de $(w_n)$.\n4. On pose $t_n = \\displaystyle\\sum_{k=0}^{n} \\cos\\left(\\frac{k\\pi}{3}\\right)$. Calculer $t_1$, $t_2$ et $t_6$, puis montrer que $t_{n+6} = t_n$ pour tout entier naturel $n$.\n5. On pose $z_n = n\\sin\\left(\\frac{1}{n}\\right)$ pour tout entier $n \\ge 1$. Déterminer la limite de $(z_n)$."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 769,
+   "proprietaire": 91,
+   "position": 1,
+   "image": "cours_images/v1_n84_co91_1_cours_courbes.png",
+   "legende": null,
+   "alt_text": "Courbes des fonctions sinus et cosinus sur [−2π ; 2π] : deux sinusoïdes de période 2π",
+   "title_text": "",
+   "width": 429,
+   "height": 190
+  },
+  {
+   "modele": "CoursImage",
+   "id": 770,
+   "proprietaire": 91,
+   "position": 2,
+   "image": "cours_images/v1_n84_co91_2_cours_derivees.png",
+   "legende": null,
+   "alt_text": "Courbe de sinus et ses tangentes en 0, π/2 et π, de pentes 1, 0 et −1 (valeurs de cos)",
+   "title_text": "",
+   "width": 420,
+   "height": 214
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1042,
+   "proprietaire": 91,
+   "position": 3,
+   "image": "cours_images/v1_n84_co91_3_c_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle trigonométrique : le point M(x), son abscisse cos x et son ordonnée sin x",
+   "title_text": "",
+   "width": 338,
+   "height": 338
+  },
+  {
+   "modele": "CoursImage",
+   "id": 772,
+   "proprietaire": 91,
+   "position": 4,
+   "image": "cours_images/v1_n84_co91_4_cours_etude_sin2x.png",
+   "legende": null,
+   "alt_text": "Courbe de f(x) = sin(2x) : maximum 1 en π/4 et minimum −1 en 3π/4 sur [0 ; π]",
+   "title_text": "",
+   "width": 419,
+   "height": 204
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1043,
+   "proprietaire": 91,
+   "position": 5,
+   "image": "cours_images/v1_n84_co91_5_c_ineq_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle trigonométrique et droite x = 1/2 : l'arc vert de −π/3 à π/3 donne cos x ≥ 1/2",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 343,
+   "proprietaire": 29,
+   "position": 1,
+   "image": "synthesis_images/v1_n84_fi29_1_cours_derivees.png",
+   "legende": null,
+   "alt_text": "Courbe de sinus et ses tangentes en 0, π/2 et π, de pentes 1, 0 et −1 (valeurs de cos)",
+   "title_text": "",
+   "width": 420,
+   "height": 214
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 412,
+   "proprietaire": 29,
+   "position": 2,
+   "image": "synthesis_images/v1_n84_fi29_2_c_ineq_cercle.png",
+   "legende": null,
+   "alt_text": "Cercle trigonométrique et droite x = 1/2 : l'arc vert de −π/3 à π/3 donne cos x ≥ 1/2",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3690,
+   "proprietaire": 1198,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1198_1_ex1198_vierge.png",
+   "legende": null,
+   "alt_text": "Cercle trigonométrique gradué tous les π/6 et tous les π/4, avec les points π/6, π/4, π/3 et π",
+   "title_text": "",
+   "width": 338,
+   "height": 338
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3691,
+   "proprietaire": 1198,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1198_2_ex1198_points.png",
+   "legende": null,
+   "alt_text": "Points M(2π/3), M(−π/4) et M(7π/6) sur le cercle avec leurs coordonnées en vert",
+   "title_text": "",
+   "width": 363,
+   "height": 363
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3692,
+   "proprietaire": 1198,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1198_3_ex1198_q5.png",
+   "legende": null,
+   "alt_text": "Point M(x) du cercle d'abscisse 3/5 situé sous l'axe des abscisses : son ordonnée vaut −4/5",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3693,
+   "proprietaire": 1199,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1199_1_ex1199_tangente.png",
+   "legende": null,
+   "alt_text": "Courbe de sinus et sa tangente T au point d'abscisse π/3, de pente 1/2",
+   "title_text": "",
+   "width": 410,
+   "height": 214
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3694,
+   "proprietaire": 1200,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1200_1_ex1200_q1.png",
+   "legende": null,
+   "alt_text": "Cercle et droite y = 1/2 : solutions π/6 et 5π/6 de sin x = 1/2",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3695,
+   "proprietaire": 1200,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1200_2_ex1200_q2.png",
+   "legende": null,
+   "alt_text": "Cercle et droite x = −√2/2 : solutions 3π/4 et −3π/4 de cos x = −√2/2",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3696,
+   "proprietaire": 1200,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1200_3_ex1200_q3.png",
+   "legende": null,
+   "alt_text": "Cercle et droite y = x : solutions π/4 et 5π/4 de cos x = sin x",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3697,
+   "proprietaire": 1200,
+   "position": 4,
+   "image": "exercice_images/v1_n84_ex1200_4_ex1200_q4.png",
+   "legende": null,
+   "alt_text": "Cercle et droites y = 1/2 et y = 1 : solutions π/6, π/2 et 5π/6",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3698,
+   "proprietaire": 1200,
+   "position": 5,
+   "image": "exercice_images/v1_n84_ex1200_5_ex1200_q5.png",
+   "legende": null,
+   "alt_text": "Courbes de sin x et de sin(2x) sur [0 ; 2π] : points d'intersection en 0, π/3, π et 5π/3",
+   "title_text": "",
+   "width": 428,
+   "height": 196
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 290,
+   "proprietaire": 1203,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1203_1_lim_sinx_x.png",
+   "legende": null,
+   "alt_text": "Courbe de sin x / x : elle n'est pas définie en 0 mais tend vers 1",
+   "title_text": "",
+   "width": 419,
+   "height": 190
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 291,
+   "proprietaire": 1203,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1203_2_lim_1mcos.png",
+   "legende": null,
+   "alt_text": "Courbe de (1 − cos x) / x² : elle tend vers 1/2 en 0",
+   "title_text": "",
+   "width": 419,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 292,
+   "proprietaire": 1203,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1203_3_lim_gendarmes.png",
+   "legende": null,
+   "alt_text": "Courbe de sin x / x encadrée par les courbes de 1/x et −1/x : limite 0 en +∞",
+   "title_text": "",
+   "width": 437,
+   "height": 261
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 293,
+   "proprietaire": 1203,
+   "position": 4,
+   "image": "exercice_images/v1_n84_ex1203_4_lim_comparaison.png",
+   "legende": null,
+   "alt_text": "Courbe de x + 2 cos x comprise entre les droites y = x − 2 et y = x + 2 : limite +∞",
+   "title_text": "",
+   "width": 380,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3699,
+   "proprietaire": 1204,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1204_1_ex1204_enonce.png",
+   "legende": null,
+   "alt_text": "Courbe de k(x) = sin² x tracée seulement sur [0 ; π/2], dans un repère allant de −π à π",
+   "title_text": "",
+   "width": 419,
+   "height": 190
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3700,
+   "proprietaire": 1204,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1204_2_ex1204_corrige.png",
+   "legende": null,
+   "alt_text": "Courbe de sin² x complétée sur [−π ; π] : partie symétrique par parité et parties translatées de π en vert",
+   "title_text": "",
+   "width": 419,
+   "height": 200
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 286,
+   "proprietaire": 1202,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1202_1_ex1202_enonce.png",
+   "legende": null,
+   "alt_text": "Trapèze ABCD inscrit dans le demi-cercle de centre O et de rayon 1, angle θ en O et hauteur CH",
+   "title_text": "",
+   "width": 322,
+   "height": 182
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 287,
+   "proprietaire": 1202,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1202_2_ex1202_optimal.png",
+   "legende": null,
+   "alt_text": "Trapèze optimal pour θ = π/3 : trois triangles équilatéraux OBC, OCD et ODA, demi-hexagone régulier",
+   "title_text": "",
+   "width": 322,
+   "height": 182
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 288,
+   "proprietaire": 1202,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1202_3_ex1202_aire.png",
+   "legende": null,
+   "alt_text": "Courbe de l'aire A(θ) sur [0 ; π/2] : maximum 3√3/4 atteint en π/3",
+   "title_text": "",
+   "width": 376,
+   "height": 238
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 281,
+   "proprietaire": 1201,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1201_1_ex1201_courbe.png",
+   "legende": null,
+   "alt_text": "Courbe de f(x) = cos² x + sin x sur [0 ; 2π] : axe de symétrie x = π/2, maximums 5/4 en π/6 et 5π/6, minimum −1 en 3π/2",
+   "title_text": "",
+   "width": 428,
+   "height": 214
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 282,
+   "proprietaire": 1201,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1201_2_ex1201_egal1.png",
+   "legende": null,
+   "alt_text": "Courbe de f et droite y = 1 : solutions 0, π/2, π et 2π de f(x) = 1",
+   "title_text": "",
+   "width": 428,
+   "height": 214
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 295,
+   "proprietaire": 1205,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1205_1_ex1205_q1.png",
+   "legende": null,
+   "alt_text": "Cercle et droite y = √3/2 : arc vert de π/3 à 2π/3, solution de sin x ≥ √3/2",
+   "title_text": "",
+   "width": 325,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 296,
+   "proprietaire": 1205,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1205_2_ex1205_q2.png",
+   "legende": null,
+   "alt_text": "Cercle et droite x = 1/2 : arc vert de π/3 à −π/3 en passant par π, solution de cos x ≤ 1/2",
+   "title_text": "",
+   "width": 351,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 297,
+   "proprietaire": 1205,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1205_3_ineq_cos2x.png",
+   "legende": null,
+   "alt_text": "Courbe de cos(2x) sur [0 ; π] et droite y = 1/2 : solution ]π/6 ; 5π/6[ en vert",
+   "title_text": "",
+   "width": 383,
+   "height": 205
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 298,
+   "proprietaire": 1205,
+   "position": 4,
+   "image": "exercice_images/v1_n84_ex1205_4_ex1205_produit.png",
+   "legende": null,
+   "alt_text": "Courbe de (2 cos x − 1) sin x sur [0 ; 2π] : en vert les intervalles où elle est positive ou nulle",
+   "title_text": "",
+   "width": 410,
+   "height": 222
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3701,
+   "proprietaire": 1207,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1207_1_ex1207_enonce.png",
+   "legende": null,
+   "alt_text": "Domaine D compris entre les courbes de sinus et cosinus pour x entre π/4 et 5π/4",
+   "title_text": "",
+   "width": 421,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3702,
+   "proprietaire": 1207,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1207_2_ex1207_q1.png",
+   "legende": null,
+   "alt_text": "Aire sous une arche de la courbe de sinus entre 0 et π : elle vaut 2",
+   "title_text": "",
+   "width": 372,
+   "height": 190
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3703,
+   "proprietaire": 1207,
+   "position": 3,
+   "image": "exercice_images/v1_n84_ex1207_3_ex1207_q4.png",
+   "legende": null,
+   "alt_text": "Courbe de sin(2x) sur [0 ; π] : arche positive d'aire 1 et arche négative d'aire 1 qui se compensent",
+   "title_text": "",
+   "width": 390,
+   "height": 194
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3704,
+   "proprietaire": 1207,
+   "position": 4,
+   "image": "exercice_images/v1_n84_ex1207_4_ex1207_q5.png",
+   "legende": null,
+   "alt_text": "Domaine entre les courbes de sinus et cosinus de π/4 à 5π/4, d'aire 2√2",
+   "title_text": "",
+   "width": 421,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3705,
+   "proprietaire": 1206,
+   "position": 1,
+   "image": "exercice_images/v1_n84_ex1206_1_ex1206_q2.png",
+   "legende": null,
+   "alt_text": "Les huit points M(nπ/4) du cercle pour n de 0 à 7 : v_n est leur ordonnée",
+   "title_text": "",
+   "width": 315,
+   "height": 312
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3706,
+   "proprietaire": 1206,
+   "position": 2,
+   "image": "exercice_images/v1_n84_ex1206_2_ex1206_suite.png",
+   "legende": null,
+   "alt_text": "Termes w_n pour n de 1 à 20, encadrés par les courbes de 2 − 1/x et 2 + 1/x qui tendent vers 2",
+   "title_text": "",
+   "width": 413,
+   "height": 198
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 3359
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3360
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12696
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12697
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12698
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12699
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12700
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12701
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12702
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12703
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12704
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12705
+  }
+ ],
+ "exercices_crees": []
+}

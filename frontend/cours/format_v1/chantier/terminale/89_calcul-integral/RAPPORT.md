@@ -51,3 +51,15 @@
 - Captures téléphone regardées : cours (encadrement, suite d’intégrales, IPP illustrée, rectangles), exercice nouveau-2 (étapes). Deux ponctuations isolées en début de ligne corrigées dans le cours (Chasles, exemple du sinus).
 - controle_apercu.mjs (captures) est resté bloqué à la fermeture de Chrome après la dernière capture (défaut connu) : seul mon processus a été arrêté et son verrou libéré.
 - Remarque : la consigne parlait d’aire « hachurée » ; les domaines restent colorés (vert / orange), comme dans le livre Terminale et le reste de la notion, pour ne pas mélanger deux styles.
+
+## Reprise des schémas — 17/11 17 h 30
+Vérifié : chaque partie du cours a sa figure ; seul l'exercice 1237 (reconnaître u'f(u), calcul pur) n'en a pas, sans besoin ; aucun ajout
+
+## Audit des types du bac — 25/11
+
+- **1233 réécrit** (même Id) : « Fonction définie par une intégrale » — $F(x)=\int_0^x e^{-t^2}\,dt$ (dérivée, variations, signe, encadrement de $F(1)$, $F(x)\le x$) et $G(x)=\int_1^x \ln t\,dt$ ; 2 schémas (aire $F(x)$ dans l'énoncé, encadrement $e^{-t}\le e^{-t^2}\le 1$ dans le corrigé). Notion du programme absente des exercices jusque-là.
+- 1242 et 5256 : « Type examen » → **« Type bac »** ; ordre : 2 Découverte, 9 Entraînement, 1 Problème, 2 Type bac.
+- 55 erreurs fréquentes ajoutées (une par question), attentions existantes renommées, 10 « À retenir » ajoutés (14/14).
+- Cours : parties VIII (fonction définie par une intégrale, limite par comparaison), IX (encadrement par deux constantes + schéma), X (vrai ou faux) → 15 768 caractères, 10 figures. Fiche : encadrement $m(b-a)\le\int\le M(b-a)$.
+- 21 formules trop larges pour le téléphone découpées (IPP, Chasles, linéarité, calculs de 1238, 1240, 1242, 5257).
+- verif_calcul-integral.py mis à jour (nouveau 1233, cours VIII–X, erreurs chiffrées) : 392 contrôles ; verif_89.py : 2 429 contrôles.

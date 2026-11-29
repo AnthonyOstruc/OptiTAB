@@ -1,0 +1,8 @@
+# Notion 569 — Automatismes : calcul, proportions, géométrie et données (Seconde, programme 2026)
+
+Chapitre créé le 26/11 (programme de Seconde du BO du 2/04/2026, partie « Automatismes ») : thème 159 « Automatismes », cours 571, fiche 509, créés inactifs par outils/creer_2nde_2026.py.
+
+## Écrit de zéro — 26/11 19 h 38 → 19 h 56, EN LIGNE et ACTIF
+- Cours 571 (14 191 car., 4 figures) : calcul numérique (fractions, puissances, écriture scientifique, priorités, racines, calcul mental) ; calcul littéral (développer, identités, factoriser, équation du premier degré, équation produit nul) ; proportions, pourcentages, évolutions successives, valeur de départ, ratio ; conversions (longueurs, aires, volumes, durées, vitesses) ; géométrie (aires, volumes, Pythagore, trigonométrie, Thalès, choisir l’outil, repère) ; lecture graphique (image, antécédents, extremum, inéquation, appartenance) ; statistiques et probabilités (moyenne, moyenne pondérée, médiane, quartiles, boîte à moustaches, équiprobabilité) ; méthodes et erreurs fréquentes. Fiche 509.
+- 10 exercices 7221 → 7230 (2 Découverte, 5 Entraînement, 2 Problème : rénover une chambre, choisir un forfait ; 1 DS de huit questions flash) ; une erreur fréquente par question, un À retenir par exercice, étapes de contrôle ; 15 figures d’exercices (4 d’énoncé : triangle, Thalès, courbe, forfaits).
+- Contrôles : verif_569 1 366 contrôles (verif_ajouts_20261126.py : 50 contrôles en fractions exactes, développements testés, quartiles selon la définition du programme), pédagogie conforme, MathJax 1 096 formules 0 erreur, aperçu téléphone propre, base relue. Import 2026-11-26T19:54:58 ; notion 569 et thème 159 activés (sauvegardes activer_notion_569_20261126-195600.json, activer_theme_159_20261126-195604.json).

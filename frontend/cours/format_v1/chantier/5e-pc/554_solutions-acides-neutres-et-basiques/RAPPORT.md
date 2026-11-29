@@ -1,0 +1,5 @@
+# 554 « Solutions acides, neutres et basiques » (5e)
+
+Écrit de zéro le 2026-11-25, publié 10 h 46, activé 10 h 47. Cours 556 (9,2 k, 8 figures), fiche 494, 10 exos 7039–7048 (30 images), verif_554 : 597 contrôles (classements acide / neutre / basique de tous les produits ; lait 6,6 légèrement acide, eau minérale 7,2 légèrement basique ; seuil de l’émail 5,5 ; 8,1 − 7,6 = 0,5 ; plantes compatibles avec un sol de pH 5,2 ; pictogramme corrosif aux extrémités de l’échelle ; taches de papier pH de la couleur exacte du nuancier ; réponses absentes des énoncés), MathJax 325 formules, 0 erreur ; corrigé moyen 3 063 caractères, 161 étapes, 50 erreurs fréquentes.
+
+Rigueur : niveau 5e (aucune notion d’ion, pas de concentration) ; la dilution rapproche le pH de 7 sans le dépasser (acide : +0,5 par dilution pour le vinaigre, acide faible) ; basique ≠ inoffensif ; ne jamais mélanger eau de Javel et détartrant (gaz toxique) ; mesure du pH d’une terre sur le filtrat d’un mélange terre + eau distillée.

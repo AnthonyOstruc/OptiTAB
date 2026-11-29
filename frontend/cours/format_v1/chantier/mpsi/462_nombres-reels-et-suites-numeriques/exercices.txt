@@ -1,0 +1,1827 @@
+=== Découverte - Bornes supérieure et inférieure de parties de ℝ
+Id: 5598
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chacune des parties $A$, $B$, $C$ de $\mathbb{R}$ ci-dessous, déterminer, s’ils existent, la borne supérieure, la borne inférieure, le plus grand et le plus petit élément. Lorsqu’une partie n’est pas majorée (ou pas minorée), on donne sa borne dans $\overline{\mathbb{R}}$.
+
+1. $A = \left\{\dfrac{1}{n} + \dfrac{1}{m},\ (n, m) \in (\mathbb{N}^*)^2\right\}$.
+2. $B = \left\{(-1)^n\left(1 - \dfrac{1}{n}\right),\ n \in \mathbb{N}^*\right\}$. On construira une suite d’éléments de $B$ qui tend vers $\sup B$.
+3. $C = \left\{x + \dfrac{1}{x},\ x \in \left]0\,;+\infty\right[\right\}$.
+4. Soient $X$ et $Y$ deux parties non vides de $\mathbb{R}$ telles que $X \subset Y$.
+   - a) On suppose $Y$ majorée. Montrer que $X$ est majorée et que $\sup X \le \sup Y$.
+   - b) Peut-on avoir $X \ne Y$ et $\sup X = \sup Y$ ?
+   - c) Énoncer et démontrer le résultat analogue pour les bornes inférieures.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La partie $A$
+
+::: methode
+On encadre chaque élément grâce à $0 \lt \frac{1}{n} \le 1$. Une borne atteinte est un plus grand (ou plus petit) élément ; pour une borne non atteinte, on exhibe une suite d’éléments de $A$ qui tend vers elle.
+:::
+
+::: etape Majoration : un plus grand élément
+Pour tous $n, m \ge 1$, on a $\frac{1}{n} \le 1$ et $\frac{1}{m} \le 1$, donc $\frac{1}{n} + \frac{1}{m} \le 2$ : le réel $2$ majore $A$. De plus, $2 = \frac{1}{1} + \frac{1}{1}$ appartient à $A$. Un majorant qui appartient à $A$ est son plus grand élément, et donc aussi sa borne supérieure.
+:::
+
+::: etape Minoration : $0$ est le plus grand des minorants
+Tout élément de $A$ est strictement positif : $0$ minore $A$. La suite de terme général $x_n = \frac{1}{n} + \frac{1}{n} = \frac{2}{n}$ est formée d’éléments de $A$ et tend vers $0$. Si $c$ est un minorant de $A$, alors $c \le \frac{2}{n}$ pour tout $n \ge 1$, et par passage à la limite, $c \le 0$. Ainsi $0$ est le plus grand des minorants : $\inf A = 0$.
+:::
+
+::: etape Pas de plus petit élément
+Si $A$ avait un plus petit élément, ce serait sa borne inférieure $0$ ; or $0 \notin A$. Donc $A$ n’a pas de plus petit élément.
+:::
+
+::: resultat
+$\max A = \sup A = 2$ ; $\inf A = 0$, et $A$ n’a pas de plus petit élément.
+:::
+
+::: attention
+Constater que $0$ minore $A$ et n’appartient pas à $A$ ne suffit pas pour affirmer $\inf A = 0$ : $-1$ minore aussi $A$ sans lui appartenir. Il faut montrer qu’aucun réel strictement positif ne minore $A$ : c’est le rôle de la suite $\left(\frac{2}{n}\right)$.
+:::
+
+## Question 2 : La partie $B$
+
+::: methode
+Le facteur $(-1)^n$ invite à séparer les indices pairs et impairs. On obtient deux « morceaux » de $B$, que l’on encadre séparément ; les bornes, non atteintes, sont obtenues comme limites de suites d’éléments de $B$.
+:::
+
+::: etape Les deux morceaux
+Notons $b_n = (-1)^n\left(1 - \frac{1}{n}\right)$.
+- Si $n$ est pair, $n \ge 2$ et $b_n = 1 - \frac{1}{n}$, donc $\frac{1}{2} \le b_n \lt 1$.
+- Si $n$ est impair, $b_n = -1 + \frac{1}{n}$, donc $-1 \lt b_n \le 0$.
+
+Ainsi $-1 \lt b_n \lt 1$ pour tout $n \ge 1$ : $B$ est bornée, $1$ la majore, $-1$ la minore, et ni $1$ ni $-1$ n’appartient à $B$.
+:::
+
+::: etape Borne supérieure
+Pour $p \ge 1$, $b_{2p} = 1 - \frac{1}{2p}$ est un élément de $B$, et $b_{2p} \longrightarrow 1$. Comme $1$ majore $B$, la caractérisation séquentielle de la borne supérieure donne $\sup B = 1$. Puisque $1 \notin B$, $B$ n’a pas de plus grand élément.
+:::
+
+::: etape Borne inférieure
+De même, $b_{2p+1} = -1 + \frac{1}{2p + 1} \longrightarrow -1$ et $-1$ minore $B$ : $\inf B = -1$, et $B$ n’a pas de plus petit élément.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\sup B = 1$ et $\inf B = -1$ ; $B$ n’a ni plus grand ni plus petit élément. La suite $\left(b_{2p}\right)_{p \ge 1} = \left(1 - \frac{1}{2p}\right)$ est formée d’éléments de $B$ et tend vers $\sup B$.
+:::
+
+::: retenir
+Pour démontrer que $M = \sup X$ : vérifier que $M$ majore $X$, puis exhiber une suite d’éléments de $X$ qui tend vers $M$. C’est souvent plus simple que de manipuler un $\varepsilon$.
+:::
+
+## Question 3 : La partie $C$
+
+::: methode
+On compare $x + \frac{1}{x}$ à $2$ en écrivant la différence comme un carré divisé par un réel positif ; pour montrer que $C$ n’est pas majorée, on exhibe des éléments aussi grands que l’on veut.
+:::
+
+::: etape Minoration
+Pour $x \gt 0$ :
+$$
+\begin{aligned}
+x + \frac{1}{x} - 2 &= \frac{x^2 - 2x + 1}{x} \\
+&= \frac{(x - 1)^2}{x} \ge 0
+\end{aligned}
+$$
+Donc $2$ minore $C$, et $2 = 1 + \frac{1}{1}$ appartient à $C$ : c’est le plus petit élément.
+:::
+
+::: etape $C$ n’est pas majorée
+Pour tout entier $n \ge 1$, l’élément $n + \frac{1}{n}$ de $C$ dépasse $n$. Si $M$ est un réel, la propriété d’Archimède fournit un entier $n \ge 1$ tel que $n \gt M$ : l’élément $n + \frac{1}{n}$ dépasse $M$, donc $M$ ne majore pas $C$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\min C = \inf C = 2$, atteint pour $x = 1$ ; $C$ n’est pas majorée : $\sup C = +\infty$ dans $\overline{\mathbb{R}}$, et $C$ n’a pas de plus grand élément.
+:::
+
+::: attention
+L’écriture $\sup C = +\infty$ est une **notation** de la droite achevée : elle signifie que $C$ n’est pas majorée. Dans $\mathbb{R}$, la partie $C$ n’a pas de borne supérieure.
+:::
+
+## Question 4 : Bornes et inclusion
+
+::: methode
+On revient aux définitions : un majorant de $Y$ est un majorant de $X$, et $\sup X$ est le plus petit des majorants de $X$.
+:::
+
+::: etape a) Comparaison des bornes supérieures
+Soit $x \in X$. Comme $X \subset Y$, on a $x \in Y$, donc $x \le \sup Y$ : le réel $\sup Y$ majore $X$. La partie $X$ est donc non vide et majorée : elle admet une borne supérieure, qui est le plus petit de ses majorants. Ainsi $\sup X \le \sup Y$.
+:::
+
+::: etape b) Un exemple d’égalité
+Oui : $X = \left]0\,;1\right[$ est strictement incluse dans $Y = [0\,;1]$, et $\sup X = \sup Y = 1$. Dans la question 2, l’ensemble des $b_{2p}$ est aussi strictement inclus dans $B$, avec la même borne supérieure $1$.
+:::
+
+::: etape c) Bornes inférieures
+Si $Y$ est minorée, $\inf Y$ minore $Y$, donc $X$. La partie $X$ est non vide et minorée, et $\inf Y \le \inf X$, puisque $\inf X$ est le plus grand des minorants de $X$.
+:::
+
+::: resultat
+Si $X \subset Y$ : $\inf Y \le \inf X$ et $\sup X \le \sup Y$, avec égalité possible même si $X \ne Y$.
+:::
+
+::: retenir
+Quand une partie grossit, sa borne supérieure augmente (au sens large) et sa borne inférieure diminue.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\max A = \sup A = 2$ ; $\inf A = 0$, non atteinte (suite $\frac{2}{n}$).
+2. $\sup B = 1$ et $\inf B = -1$, non atteintes ; $b_{2p} = 1 - \frac{1}{2p} \longrightarrow 1$.
+3. $\min C = 2$, car $x + \frac{1}{x} - 2 = \frac{(x - 1)^2}{x}$ ; $\sup C = +\infty$.
+4. $\sup X \le \sup Y$ et $\inf Y \le \inf X$ ; égalité possible : $\left]0\,;1\right[ \subset [0\,;1]$.
+
+===
+
+=== Découverte - Définition de la limite : rangs explicites, valeur absolue, suites d’entiers
+Id: 5599
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans cet exercice, on revient à la définition de la limite.
+
+1. On pose $u_n = \dfrac{n^2 + 2}{n^2 + 1}$ pour $n \in \mathbb{N}$.
+   - a) Montrer que $|u_n - 1| \le \dfrac{1}{n}$ pour tout $n \ge 1$, puis, avec la définition, que $u_n \longrightarrow 1$.
+   - b) Déterminer le plus petit entier $N$ tel que $|u_n - 1| \le 10^{-4}$ pour tout $n \ge N$. Comparer avec le rang fourni par la question a).
+2. Montrer, avec la définition, que la suite définie par $v_n = n^2 - 10n$ tend vers $+\infty$.
+3. Soient $(u_n)$ une suite réelle et $\ell$ un réel.
+   - a) Montrer que si $u_n \longrightarrow \ell$, alors $|u_n| \longrightarrow |\ell|$.
+   - b) La réciproque est-elle vraie ?
+   - c) Montrer que $u_n \longrightarrow 0$ si et seulement si $|u_n| \longrightarrow 0$.
+4. Soit $(u_n)$ une suite d’**entiers relatifs** qui converge vers un réel $\ell$. Montrer que $(u_n)$ est stationnaire, puis que $\ell \in \mathbb{Z}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un rang explicite
+
+::: methode
+On calcule l’écart $|u_n - 1|$, on le majore par une expression simple, ici $\frac{1}{n}$, puis on cherche, pour $\varepsilon \gt 0$ donné, un rang à partir duquel cette expression est au plus $\varepsilon$.
+:::
+
+::: etape a) Majorer l’écart
+$$
+\begin{aligned}
+u_n - 1 &= \frac{n^2 + 2 - (n^2 + 1)}{n^2 + 1} \\
+&= \frac{1}{n^2 + 1}
+\end{aligned}
+$$
+Pour $n \ge 1$, $n^2 + 1 \gt n^2 \ge n$, donc $0 \lt u_n - 1 \le \frac{1}{n}$.
+:::
+
+::: etape a) Choisir le rang
+Soit $\varepsilon \gt 0$. Posons $N = \left\lfloor \frac{1}{\varepsilon} \right\rfloor + 1$ : c’est un entier tel que $N \ge 1$ et $N \gt \frac{1}{\varepsilon}$. Pour tout $n \ge N$ :
+$$|u_n - 1| \le \frac{1}{n} \le \frac{1}{N} \lt \varepsilon$$
+Ainsi $u_n \longrightarrow 1$.
+:::
+
+::: etape b) Le plus petit rang
+Pour $n \in \mathbb{N}$ :
+$$
+\begin{aligned}
+|u_n - 1| \le 10^{-4} &\iff n^2 + 1 \ge 10^4 \\
+&\iff n^2 \ge 9\,999
+\end{aligned}
+$$
+Comme $99^2 = 9\,801$ et $100^2 = 10\,000$, cette condition équivaut à $n \ge 100$. Le plus petit rang qui convient est $N = 100$.
+:::
+
+::: resultat
+$u_n \longrightarrow 1$ ; le plus petit rang $N$ tel que $|u_n - 1| \le 10^{-4}$ pour tout $n \ge N$ est $100$, alors que le rang de la question a), pour $\varepsilon = 10^{-4}$, vaut $10\,001$.
+:::
+
+::: attention Erreur fréquente
+Réutiliser la majoration $\frac{1}{n}$ pour trouver le **plus petit** rang : elle ne donne qu’un rang valable ($10\,001$) ; pour le plus petit, on résout exactement $n^2 \ge 9\,999$.
+:::
+
+::: retenir
+La définition demande **un** rang qui convient, pas le meilleur. La majoration grossière $\frac{1}{n}$ donne un rang cent fois trop grand, mais parfaitement valable : c’est le prix d’un calcul simple.
+:::
+
+## Question 2 : Une limite infinie
+
+::: methode
+Pour $A$ donné, il faut trouver un rang à partir duquel $v_n \ge A$. On commence par minorer $v_n$ par une expression simple, à partir d’un certain rang.
+:::
+
+::: etape Minorer $v_n$
+Pour $n \ge 11$, on a $n - 10 \ge 1$, donc $v_n = n(n - 10) \ge n$.
+:::
+
+::: etape Choisir le rang
+Soit $A \in \mathbb{R}$. Posons $N = 11 + \lfloor |A| \rfloor$. Comme $\lfloor |A| \rfloor \gt |A| - 1$, on a $N \gt |A| + 10 \ge A$, et $N \ge 11$. Pour tout $n \ge N$ :
+$$v_n \ge n \ge N \gt A$$
+:::
+
+::: resultat
+$v_n \longrightarrow +\infty$.
+:::
+
+::: attention
+Le rang $N$ ne doit dépendre que de $A$, jamais de $n$. Les termes d’indices $0$ à $10$ sont négatifs ou nuls : la minoration $v_n \ge n$ n’est valable qu’à partir du rang $11$, d’où le « $11 +$ » dans $N$.
+:::
+
+## Question 3 : Valeur absolue et limite
+
+::: methode
+L’inégalité triangulaire « renversée », $\big||x| - |y|\big| \le |x - y|$, majore l’écart des valeurs absolues par l’écart des nombres.
+:::
+
+::: etape a) Sens direct
+Pour tout $n$ : $\big||u_n| - |\ell|\big| \le |u_n - \ell|$. Si $u_n \longrightarrow \ell$, le second membre tend vers $0$ : par majoration de l’écart, $|u_n| \longrightarrow |\ell|$.
+:::
+
+::: etape b) La réciproque est fausse
+Prenons $u_n = -1$ pour tout $n$ et $\ell = 1$ : $|u_n| = 1 \longrightarrow |\ell|$, mais $u_n \longrightarrow -1 \ne \ell$. La suite $\left((-1)^n\right)$ fournit un contre-exemple encore plus net : $|u_n| \longrightarrow 1$, alors que $(u_n)$ n’a pas de limite.
+:::
+
+::: etape c) Le cas $\ell = 0$
+Pour tout $n$, $|u_n - 0| = |u_n| = \big||u_n| - 0\big|$ : les définitions de « $u_n \longrightarrow 0$ » et de « $|u_n| \longrightarrow 0$ » contiennent exactement les mêmes inégalités.
+:::
+
+::: resultat
+$u_n \longrightarrow \ell \Rightarrow |u_n| \longrightarrow |\ell|$ ; la réciproque est fausse ; mais $u_n \longrightarrow 0 \iff |u_n| \longrightarrow 0$.
+:::
+
+## Question 4 : Suites d’entiers convergentes
+
+::: methode
+On applique la définition avec un $\varepsilon$ assez petit pour que la bande $[\ell - \varepsilon\,;\ell + \varepsilon]$, de largeur $2\varepsilon \lt 1$, ne puisse pas contenir deux entiers distincts : $\varepsilon = \frac{1}{3}$ convient.
+:::
+
+::: etape Une bande de largeur $\frac{2}{3}$
+Il existe un rang $N$ tel que $|u_n - \ell| \le \frac{1}{3}$ pour tout $n \ge N$. Pour $n \ge N$, l’inégalité triangulaire donne
+$$
+\begin{aligned}
+|u_n - u_N| &\le |u_n - \ell| + |\ell - u_N| \\
+&\le \frac{2}{3} \lt 1
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: etape Stationnarité
+$u_n - u_N$ est un entier relatif de valeur absolue strictement inférieure à $1$ : il est nul. Donc $u_n = u_N$ pour tout $n \ge N$ : la suite est stationnaire.
+:::
+
+::: etape La limite est entière
+À partir du rang $N$, la suite est constante égale à $u_N$ : elle converge vers $u_N$. Par unicité de la limite, $\ell = u_N \in \mathbb{Z}$.
+:::
+
+::: resultat
+Une suite d’entiers convergente est stationnaire, et sa limite est un entier.
+:::
+
+::: retenir
+Tout $\varepsilon \lt \frac{1}{2}$ conviendrait : on choisit $\varepsilon$ pour « séparer » les entiers. Ce résultat sert souvent à démontrer qu’une suite d’entiers est constante à partir d’un certain rang.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|u_n - 1| = \frac{1}{n^2 + 1} \le \frac{1}{n}$ ; $N = \left\lfloor \frac{1}{\varepsilon} \right\rfloor + 1$ ; plus petit rang pour $10^{-4}$ : $N = 100$.
+2. $v_n \ge n$ pour $n \ge 11$ ; $N = 11 + \lfloor |A| \rfloor$.
+3. $\big||u_n| - |\ell|\big| \le |u_n - \ell|$ ; réciproque fausse ($u_n = -1$, $\ell = 1$) ; équivalence pour $\ell = 0$.
+4. $\varepsilon = \frac{1}{3}$ : $|u_n - u_N| \lt 1$, donc $u_n = u_N$ ; $\ell = u_N \in \mathbb{Z}$.
+
+===
+
+=== Découverte - Calculs de limites : opérations, formes indéterminées, comparaisons
+Id: 5600
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Déterminer la limite de chacune des suites suivantes, en justifiant. Dans tout l’exercice, $x$ désigne un réel fixé et $n$ un entier naturel non nul.
+
+1. $a_n = \dfrac{2^{n+1} + 3^n}{3^{n+1} - 2^n}$
+2. $b_n = \sqrt{n^2 + 3n} - n$
+3. $c_n = \dfrac{n\cos(n^2)}{n^2 + 1}$
+4. $d_n = \dfrac{1}{n^2}\displaystyle\sum_{k=1}^{n} \lfloor kx \rfloor$
+5. $e_n = \displaystyle\sum_{k=1}^{n} \frac{1}{\sqrt{k}}$
+6. $f_n = \left(1 + \dfrac{1}{n}\right)^n$. On utilisera la limite $\displaystyle\lim_{h \to 0} \frac{\ln(1 + h)}{h} = 1$ (nombre dérivé de $\ln$ en $1$).
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Puissances : factoriser par le terme dominant
+
+::: methode
+Forme indéterminée $\frac{\infty}{\infty}$. Le terme qui l’emporte est la puissance de plus grande base, $3^n$ : on factorise le numérateur et le dénominateur par $3^n$, pour faire apparaître $\left(\frac{2}{3}\right)^n$, qui tend vers $0$.
+:::
+
+::: etape Factorisation
+Avec $2^{n+1} = 2 \times 2^n$ et $3^{n+1} = 3 \times 3^n$ :
+$$
+\begin{aligned}
+a_n &= \frac{3^n\left(2\left(\frac{2}{3}\right)^n + 1\right)}{3^n\left(3 - \left(\frac{2}{3}\right)^n\right)} \\
+&= \frac{2\left(\frac{2}{3}\right)^n + 1}{3 - \left(\frac{2}{3}\right)^n}
+\end{aligned}
+$$
+:::
+
+::: etape Passage à la limite
+Comme $\left|\frac{2}{3}\right| \lt 1$, $\left(\frac{2}{3}\right)^n \longrightarrow 0$. Le numérateur tend vers $1$, le dénominateur vers $3 \ne 0$ : par quotient, $a_n \longrightarrow \frac{1}{3}$.
+:::
+
+::: resultat
+$a_n \longrightarrow \dfrac{1}{3}$.
+:::
+
+## Question 2 : Racines carrées : la quantité conjuguée
+
+::: methode
+Forme $\infty - \infty$. La différence de $\sqrt{n^2 + 3n}$ et de $n = \sqrt{n^2}$ se transforme en quotient grâce à la quantité conjuguée : $(\sqrt{A} - \sqrt{B})(\sqrt{A} + \sqrt{B}) = A - B$.
+:::
+
+::: etape Quantité conjuguée
+Comme $n \gt 0$, $\sqrt{n^2 + 3n} = n\sqrt{1 + \frac{3}{n}}$, donc
+$$
+\begin{aligned}
+b_n &= \frac{(n^2 + 3n) - n^2}{\sqrt{n^2 + 3n} + n} \\
+&= \frac{3n}{n\left(\sqrt{1 + \frac{3}{n}} + 1\right)} \\
+&= \frac{3}{\sqrt{1 + \frac{3}{n}} + 1}
+\end{aligned}
+$$
+:::
+
+::: etape Limite de la racine
+Pour $h \ge 0$ :
+$$
+\begin{aligned}
+0 \le \sqrt{1 + h} - 1 &= \frac{h}{\sqrt{1 + h} + 1} \\
+&\le h
+\end{aligned}
+$$
+Avec $h = \frac{3}{n}$, on obtient $\left|\sqrt{1 + \frac{3}{n}} - 1\right| \le \frac{3}{n}$, donc $\sqrt{1 + \frac{3}{n}} \longrightarrow 1$ par majoration de l’écart. Le dénominateur de $b_n$ tend vers $2$.
+:::
+
+::: resultat
+$b_n \longrightarrow \dfrac{3}{2}$.
+:::
+
+::: attention
+Écrire « $\sqrt{n^2 + 3n}$ est proche de $n$, donc $b_n \longrightarrow 0$ » est faux : les deux termes tendent vers $+\infty$, et leur différence peut avoir n’importe quelle limite. Seul un calcul lève l’indétermination.
+:::
+
+## Question 3 : Une suite bornée fois une suite de limite nulle
+
+::: methode
+On ne connaît rien de $\cos(n^2)$, sauf que c’est un réel de $[-1\,;1]$. On sépare donc un facteur borné et un facteur de limite nulle.
+:::
+
+::: etape Découpage
+$c_n = \cos(n^2) \times \dfrac{n}{n^2 + 1}$. La suite $\left(\cos(n^2)\right)$ est bornée par $1$, et
+$$0 \le \frac{n}{n^2 + 1} \le \frac{n}{n^2} = \frac{1}{n}$$
+donc $\frac{n}{n^2 + 1} \longrightarrow 0$ par encadrement.
+:::
+
+::: resultat
+$c_n \longrightarrow 0$, comme produit d’une suite bornée et d’une suite de limite nulle.
+:::
+
+## Question 4 : Une somme de parties entières
+
+::: methode
+On ne sait pas calculer $\lfloor kx \rfloor$, mais on sait l’encadrer : $kx - 1 \lt \lfloor kx \rfloor \le kx$. On somme ces encadrements, on divise par $n^2$ et l’on conclut par encadrement.
+:::
+
+::: etape Encadrer chaque terme, puis sommer
+Pour $1 \le k \le n$ : $kx - 1 \lt \lfloor kx \rfloor \le kx$. On somme ces $n$ inégalités, avec $\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$ :
+$$
+\begin{aligned}
+&\frac{n(n + 1)}{2}x - n \\
+&\lt \sum_{k=1}^{n} \lfloor kx \rfloor \le \frac{n(n + 1)}{2}x
+\end{aligned}
+$$
+:::
+
+::: etape Diviser par $n^2$
+$$\frac{(n + 1)x}{2n} - \frac{1}{n} \lt d_n \le \frac{(n + 1)x}{2n}$$
+Comme $\frac{n + 1}{n} = 1 + \frac{1}{n} \longrightarrow 1$, les deux bornes tendent vers $\frac{x}{2}$.
+:::
+
+::: resultat
+Par encadrement, $d_n \longrightarrow \dfrac{x}{2}$.
+:::
+
+::: retenir
+Quand un terme général contient une partie entière, on la remplace par son encadrement $y - 1 \lt \lfloor y \rfloor \le y$ : ici, l’erreur totale, au plus $n$, est négligeable devant $n^2$.
+:::
+
+## Question 5 : Une minoration
+
+::: methode
+Pour montrer que $e_n \longrightarrow +\infty$, il suffit de minorer $e_n$ par une suite qui tend vers $+\infty$. On minore chaque terme de la somme par le plus petit d’entre eux.
+:::
+
+::: etape Minorer chaque terme
+Pour $1 \le k \le n$, on a $\sqrt{k} \le \sqrt{n}$, donc $\frac{1}{\sqrt{k}} \ge \frac{1}{\sqrt{n}}$. En sommant ces $n$ inégalités :
+$$e_n \ge n \times \frac{1}{\sqrt{n}} = \sqrt{n}$$
+:::
+
+::: resultat
+$\sqrt{n} \longrightarrow +\infty$, donc $e_n \longrightarrow +\infty$ (théorème de minoration).
+:::
+
+## Question 6 : La forme indéterminée $1^\infty$
+
+::: methode
+L’exposant varie avec $n$ : on écrit la puissance sous forme exponentielle, $f_n = \exp\left(n \ln\left(1 + \frac{1}{n}\right)\right)$, et l’on étudie l’exposant, qui fait apparaître un taux d’accroissement.
+:::
+
+::: etape L’exposant
+Posons $h_n = \frac{1}{n}$, qui tend vers $0$ sans s’annuler. Alors
+$$n \ln\left(1 + \frac{1}{n}\right) = \frac{\ln(1 + h_n)}{h_n} \longrightarrow 1$$
+par la limite rappelée dans l’énoncé, composée avec la suite $(h_n)$.
+:::
+
+::: etape Retour à $f_n$
+La fonction $\exp$ est continue en $1$, donc
+$$
+\begin{aligned}
+f_n &= \exp\left(n\ln\left(1 + \frac{1}{n}\right)\right) \\
+&\longrightarrow \exp(1) = \mathrm{e}
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f_n \longrightarrow \mathrm{e} \approx 2{,}718$.
+:::
+
+::: attention
+Le raisonnement « $1 + \frac{1}{n} \longrightarrow 1$, donc $\left(1 + \frac{1}{n}\right)^n \longrightarrow 1$ » est faux : on ne peut pas passer à la limite dans la base en gardant l’exposant $n$, qui varie lui aussi. C’est la forme indéterminée $1^\infty$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_n = \dfrac{2\left(\frac{2}{3}\right)^n + 1}{3 - \left(\frac{2}{3}\right)^n} \longrightarrow \dfrac{1}{3}$.
+2. $b_n = \dfrac{3}{\sqrt{1 + \frac{3}{n}} + 1} \longrightarrow \dfrac{3}{2}$.
+3. Suite bornée × suite de limite nulle : $c_n \longrightarrow 0$.
+4. Encadrement : $d_n \longrightarrow \frac{x}{2}$.
+5. $e_n \ge \sqrt{n}$, donc $e_n \longrightarrow +\infty$.
+6. $f_n = \exp\left(n\ln\left(1 + \frac{1}{n}\right)\right) \longrightarrow \mathrm{e}$.
+
+===
+
+=== Découverte - Suites arithmético-géométriques et récurrences linéaires d’ordre 2
+Id: 5601
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Deux suites réelles couplées.** On définit deux suites réelles par $x_0 = y_0 = 0$ et, pour tout $n \in \mathbb{N}$, $x_{n+1} = \dfrac{x_n - y_n}{2} + 1$ et $y_{n+1} = \dfrac{x_n + y_n}{2}$. On pose $z_n = x_n + \mathrm{i}\,y_n$.
+   - a) Montrer que $z_{n+1} = a z_n + 1$, avec $a = \dfrac{1 + \mathrm{i}}{2}$.
+   - b) Déterminer le complexe $\omega$ tel que $\omega = a\omega + 1$, puis exprimer $z_n$ en fonction de $n$.
+   - c) En déduire que $(x_n)$ et $(y_n)$ convergent, et donner leurs limites.
+   - d) Calculer le module et un argument de $a$ ; interpréter géométriquement le passage de $z_n$ à $z_{n+1}$.
+2. Déterminer le terme général des suites définies par :
+   - a) $u_0 = 1$, $u_1 = 4$ et $u_{n+2} = 4u_{n+1} - 4u_n$ ;
+   - b) $v_0 = 1$, $v_1 = 1$ et $v_{n+2} = 2v_{n+1} - 4v_n$. La suite $(v_n)$ est-elle bornée ?
+3. Soient $\alpha$ et $\beta$ deux réels. On définit $(w_n)$ par $w_0 = \alpha$, $w_1 = \beta$ et $w_{n+2} = \dfrac{w_{n+1} + w_n}{2}$ : chaque terme est la moyenne des deux précédents. Déterminer $w_n$, puis la limite de $(w_n)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux suites réelles couplées
+
+::: methode
+Les deux relations mélangent $x_n$ et $y_n$ : on les regroupe en une seule relation complexe. On reconnaît une suite arithmético-géométrique, que l’on traite grâce à son point fixe, puis l’on revient aux parties réelle et imaginaire.
+:::
+
+::: etape a) La relation complexe
+$$
+\begin{aligned}
+a z_n &= \frac{(1 + \mathrm{i})(x_n + \mathrm{i}\,y_n)}{2} \\
+&= \frac{x_n - y_n}{2} + \mathrm{i}\,\frac{x_n + y_n}{2}
+\end{aligned}
+$$
+En ajoutant $1$ à la partie réelle, on obtient $x_{n+1} + \mathrm{i}\,y_{n+1}$ : $z_{n+1} = a z_n + 1$.
+:::
+
+::: etape b) Le point fixe et le terme général
+Comme $a \ne 1$ :
+$$
+\begin{aligned}
+\omega &= \frac{1}{1 - a} = \frac{2}{1 - \mathrm{i}} \\
+&= \frac{2(1 + \mathrm{i})}{2} = 1 + \mathrm{i}
+\end{aligned}
+$$
+La suite $(z_n - \omega)$ est géométrique de raison $a$ : $z_n - \omega = a^n(z_0 - \omega)$. Avec $z_0 = 0$ :
+$$z_n = (1 + \mathrm{i})(1 - a^n)$$
+:::
+
+::: etape c) Limites
+$|a| = \frac{|1 + \mathrm{i}|}{2} = \frac{\sqrt{2}}{2} \lt 1$, donc $|a^n| = |a|^n \longrightarrow 0$ : $a^n \longrightarrow 0$ et $z_n \longrightarrow 1 + \mathrm{i}$. Une suite complexe converge si et seulement si ses parties réelle et imaginaire convergent : $x_n \longrightarrow 1$ et $y_n \longrightarrow 1$.
+:::
+
+::: etape d) Interprétation géométrique
+$a = \frac{\sqrt{2}}{2}\,\mathrm{e}^{\mathrm{i}\pi/4}$. La relation $z_{n+1} - \omega = a(z_n - \omega)$ signifie que le point d’affixe $z_{n+1}$ est l’image du point d’affixe $z_n$ par la similitude directe de centre $\Omega(\omega)$, d’angle $\frac{\pi}{4}$ et de rapport $\frac{\sqrt{2}}{2}$ : une rotation suivie d’une homothétie de même centre. Les points tournent autour de $\Omega$ en s’en rapprochant : ils dessinent une spirale.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$z_n = (1 + \mathrm{i})(1 - a^n)$ ; $x_n \longrightarrow 1$ et $y_n \longrightarrow 1$ ; la distance $|z_n - \omega| = \sqrt{2}\left(\frac{\sqrt{2}}{2}\right)^n$ est divisée par $\sqrt{2}$ à chaque étape.
+:::
+
+::: attention Erreur fréquente
+Écrire $z_n = a^n z_0$ : à cause du « $+1$ », $(z_n)$ n’est pas géométrique ; c’est $(z_n - \omega)$ qui l’est, avec le point fixe $\omega = 1 + \mathrm{i}$.
+:::
+
+::: retenir
+Le théorème des suites arithmético-géométriques vaut pour $a \in \mathbb{C} \setminus \{1\}$ : deux suites réelles couplées deviennent une seule suite complexe, beaucoup plus simple à étudier.
+:::
+
+## Question 2 : Deux récurrences linéaires d’ordre 2
+
+::: methode
+Pour une relation $u_{n+2} = p\,u_{n+1} + q\,u_n$, on écrit l’équation caractéristique $r^2 = pr + q$ ; la forme du terme général dépend de ses racines (distinctes, double, complexes conjuguées). On ajuste les constantes avec les deux premiers termes, puis on contrôle avec le troisième.
+:::
+
+::: etape a) Une racine double
+L’équation $r^2 - 4r + 4 = 0$, c’est-à-dire $(r - 2)^2 = 0$, a la racine double $2$ : $u_n = (\lambda + \mu n)2^n$. Avec $u_0 = 1$ : $\lambda = 1$. Avec $u_1 = 4$ : $2(1 + \mu) = 4$, donc $\mu = 1$.
+
+Contrôle : $u_2 = 4 \times 4 - 4 \times 1 = 12$, et $(1 + 2) \times 2^2 = 12$.
+:::
+
+::: etape b) Deux racines complexes conjuguées
+L’équation $r^2 - 2r + 4 = 0$ a pour discriminant $-12$ ; ses racines sont $1 \pm \mathrm{i}\sqrt{3} = 2\,\mathrm{e}^{\pm \mathrm{i}\pi/3}$. La suite étant réelle :
+$$v_n = 2^n\left(\lambda \cos\frac{n\pi}{3} + \mu \sin\frac{n\pi}{3}\right)$$
+Avec $v_0 = 1$ : $\lambda = 1$. Avec $v_1 = 1$ : $2\left(\frac{1}{2} + \mu\frac{\sqrt{3}}{2}\right) = 1$, donc $\mu = 0$.
+
+Contrôle : $v_2 = 2 - 4 = -2$, et $2^2 \cos\frac{2\pi}{3} = -2$.
+:::
+
+::: etape b) La suite n’est pas bornée
+Pour $p \in \mathbb{N}$, $v_{6p} = 2^{6p}\cos(2p\pi) = 2^{6p}$, qui tend vers $+\infty$ : $(v_n)$ n’est pas majorée. De même, $v_{6p+3} = 2^{6p+3}\cos(2p\pi + \pi) = -2^{6p+3}$ : elle n’est pas minorée.
+:::
+
+::: resultat
+$u_n = (n + 1)\,2^n$ ; $v_n = 2^n \cos\dfrac{n\pi}{3}$, suite ni majorée ni minorée.
+:::
+
+::: attention
+Pour une racine double, la forme $\lambda\,2^n$ seule ne suffit pas : sans le terme $\mu n\,2^n$, on ne pourrait pas ajuster les deux premiers termes (avec $\lambda = 1$, on aurait $u_1 = 2 \ne 4$).
+:::
+
+## Question 3 : La moyenne des deux termes précédents
+
+::: methode
+C’est une récurrence linéaire d’ordre 2 : $w_{n+2} = \frac{1}{2}w_{n+1} + \frac{1}{2}w_n$. Son équation caractéristique a deux racines réelles, dont l’une vaut $1$ : le terme correspondant donnera la limite.
+:::
+
+::: etape Terme général
+L’équation $r^2 = \frac{1}{2}r + \frac{1}{2}$, soit $2r^2 - r - 1 = (r - 1)(2r + 1) = 0$, a pour racines $1$ et $-\frac{1}{2}$ :
+$$w_n = \lambda + \mu\left(-\frac{1}{2}\right)^n$$
+Les conditions $\lambda + \mu = \alpha$ et $\lambda - \frac{\mu}{2} = \beta$ donnent, par soustraction, $\frac{3}{2}\mu = \alpha - \beta$ :
+$$\mu = \frac{2(\alpha - \beta)}{3}$$
+$$\lambda = \alpha - \mu = \frac{\alpha + 2\beta}{3}$$
+Contrôle : $w_2 = \frac{\alpha + \beta}{2}$, et $\lambda + \frac{\mu}{4} = \frac{2\alpha + 4\beta + \alpha - \beta}{6} = \frac{\alpha + \beta}{2}$.
+:::
+
+::: etape Limite
+Comme $\left|-\frac{1}{2}\right| \lt 1$, $\left(-\frac{1}{2}\right)^n \longrightarrow 0$, donc $w_n \longrightarrow \lambda$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$w_n = \frac{\alpha + 2\beta}{3} + \frac{2(\alpha - \beta)}{3}\left(-\frac{1}{2}\right)^n$$
+et $w_n \longrightarrow \dfrac{\alpha + 2\beta}{3}$.
+:::
+
+::: retenir
+La limite n’est pas le milieu de $\alpha$ et $\beta$ : elle est deux fois plus proche de $\beta$, le terme le plus récent. Les termes oscillent autour de la limite, avec un écart divisé par $2$ à chaque étape (figure : $\alpha = 0$, $\beta = 3$, limite $2$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\omega = 1 + \mathrm{i}$, $z_n = (1 + \mathrm{i})(1 - a^n)$ ; $|a| = \frac{\sqrt{2}}{2} \lt 1$, donc $x_n \longrightarrow 1$ et $y_n \longrightarrow 1$ ; similitude de centre $\Omega$, d’angle $\frac{\pi}{4}$, de rapport $\frac{\sqrt{2}}{2}$.
+2. $u_n = (n + 1)2^n$ ; $v_n = 2^n\cos\frac{n\pi}{3}$, non bornée.
+3. $w_n = \frac{\alpha + 2\beta}{3} + \frac{2(\alpha - \beta)}{3}\left(-\frac{1}{2}\right)^n \longrightarrow \frac{\alpha + 2\beta}{3}$.
+
+===
+
+=== Entraînement - Approximations décimales et parties denses de ℝ
+Id: 5602
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Approximations décimales.** Pour $x \in \mathbb{R}$ et $n \in \mathbb{N}$, on note $d_n(x) = \dfrac{\lfloor 10^n x \rfloor}{10^n}$.
+   - a) Sans calculatrice, déterminer les valeurs décimales approchées de $\sqrt{7}$ à $10^{-3}$ près par défaut et par excès.
+   - b) Montrer que $d_n(x)$ est le plus grand nombre de la forme $\dfrac{k}{10^n}$, avec $k \in \mathbb{Z}$, qui soit inférieur ou égal à $x$.
+   - c) Soient $x$ et $y$ deux réels tels que $d_n(x) = d_n(y)$ pour tout $n \in \mathbb{N}$. Montrer que $x = y$.
+2. Montrer que tout intervalle ouvert non vide $\left]a\,;b\right[$ contient une infinité de rationnels.
+3. **Nombres dyadiques.** Soit $\mathbb{D}_2 = \left\{\dfrac{k}{2^n},\ k \in \mathbb{Z},\ n \in \mathbb{N}\right\}$. À l’aide de la caractérisation séquentielle de la densité, montrer que $\mathbb{D}_2$ est dense dans $\mathbb{R}$.
+4. **Différences de racines carrées.** Soit $E = \left\{\sqrt{p} - \sqrt{q},\ (p, q) \in \mathbb{N}^2\right\}$.
+   - a) Montrer que $\sqrt{m + 1} - \sqrt{m} = \dfrac{1}{\sqrt{m + 1} + \sqrt{m}}$ pour tout $m \in \mathbb{N}$, et en déduire que cette différence diminue quand $m$ augmente et tend vers $0$.
+   - b) Soient $0 \le a \lt b$. On fixe un entier $m$ tel que $\sqrt{m + 1} - \sqrt{m} \lt b - a$, et l’on pose $s_k = \sqrt{m + k} - \sqrt{m}$ pour $k \in \mathbb{N}$. Montrer qu’il existe un entier $k$ tel que $s_k \in \left]a\,;b\right[$.
+   - c) En déduire que $E$ est dense dans $\mathbb{R}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Approximations décimales
+
+::: methode
+Pour un nombre défini par une racine carrée, on compare des carrés d’entiers : $\lfloor 10^3\sqrt{7} \rfloor = k$ dès que $k^2 \le 7 \times 10^6 \lt (k + 1)^2$. Pour b) et c), on revient à la définition de la partie entière.
+:::
+
+::: etape a) Encadrement de $\sqrt{7}$
+On a $2\,645^2 = 6\,996\,025$ et $2\,646^2 = 7\,001\,316$, donc
+$$2\,645^2 \le 7 \times 10^6 \lt 2\,646^2$$
+La racine carrée étant croissante, $2\,645 \le 10^3\sqrt{7} \lt 2\,646$, c’est-à-dire $\lfloor 10^3\sqrt{7} \rfloor = 2\,645$.
+:::
+
+::: etape b) La meilleure approximation par défaut
+Posons $k_0 = \lfloor 10^n x \rfloor$. D’une part, $\frac{k_0}{10^n} = d_n(x) \le x$. D’autre part, si $k \in \mathbb{Z}$ vérifie $\frac{k}{10^n} \le x$, alors $k \le 10^n x$ : c’est un entier inférieur ou égal à $10^n x$, donc $k \le k_0$, puisque la partie entière est le plus grand de ces entiers. Ainsi $\frac{k}{10^n} \le d_n(x)$.
+:::
+
+::: etape c) Deux réels qui ont les mêmes approximations
+Pour tout $n$, notons $d_n = d_n(x) = d_n(y)$. Les réels $x$ et $y$ appartiennent tous deux à l’intervalle $\left[d_n\,;d_n + 10^{-n}\right[$, de longueur $10^{-n}$, donc $|x - y| \lt 10^{-n}$. Si l’on avait $x \ne y$, la suite $(10^{-n})$, qui tend vers $0$, finirait par être inférieure à $|x - y| \gt 0$ : c’est impossible. Donc $x = y$.
+:::
+
+::: resultat
+$2{,}645 \le \sqrt{7} \lt 2{,}646$ : la valeur approchée de $\sqrt{7}$ à $10^{-3}$ près par défaut est $2{,}645$, par excès $2{,}646$. De plus, $d_n(x)$ est la meilleure approximation de $x$ par défaut parmi les nombres $\frac{k}{10^n}$, et un réel est déterminé par ses approximations décimales.
+:::
+
+## Question 2 : Une infinité de rationnels
+
+::: methode
+La densité de $\mathbb{Q}$ fournit **un** rationnel dans tout intervalle ouvert non vide. Pour en obtenir une infinité, on l’applique de nouveau à un intervalle plus petit, indéfiniment : c’est une construction par récurrence.
+:::
+
+::: etape Construction par récurrence
+Par densité de $\mathbb{Q}$, il existe un rationnel $r_0 \in \left]a\,;b\right[$. Supposons construits des rationnels $r_0 \lt r_1 \lt \dots \lt r_n$ de $\left]a\,;b\right[$. L’intervalle $\left]r_n\,;b\right[$ est ouvert et non vide : il contient un rationnel $r_{n+1}$, et $r_n \lt r_{n+1} \lt b$.
+:::
+
+::: etape Conclusion
+La suite $(r_n)$ est strictement croissante : ses termes sont deux à deux distincts. On obtient ainsi une infinité de rationnels dans $\left]a\,;b\right[$.
+:::
+
+::: resultat
+Tout intervalle ouvert non vide contient une infinité de rationnels (et, de la même façon, une infinité d’irrationnels).
+:::
+
+::: attention Erreur fréquente
+S’arrêter après un seul appel à la densité : elle ne donne qu’**un** rationnel ; c’est la répétition, sur des intervalles emboîtés, qui en produit une infinité.
+:::
+
+## Question 3 : Les nombres dyadiques
+
+::: methode
+D’après la caractérisation séquentielle, il suffit de construire, pour chaque réel $x$, une suite de dyadiques qui tend vers $x$. On imite les approximations décimales, en remplaçant $10$ par $2$.
+:::
+
+::: etape Une suite de dyadiques
+Soit $x \in \mathbb{R}$. Pour $n \in \mathbb{N}$, posons $x_n = \dfrac{\lfloor 2^n x \rfloor}{2^n}$ : c’est un élément de $\mathbb{D}_2$. De $\lfloor 2^n x \rfloor \le 2^n x \lt \lfloor 2^n x \rfloor + 1$, on tire, en divisant par $2^n$ :
+$$x - \frac{1}{2^n} \lt x_n \le x$$
+:::
+
+::: etape Conclusion
+$\frac{1}{2^n} \longrightarrow 0$, donc $x_n \longrightarrow x$ par encadrement. Tout réel est limite d’une suite d’éléments de $\mathbb{D}_2$ : $\mathbb{D}_2$ est dense dans $\mathbb{R}$.
+:::
+
+::: resultat
+$\mathbb{D}_2$ est dense dans $\mathbb{R}$, car $\dfrac{\lfloor 2^n x \rfloor}{2^n} \longrightarrow x$ pour tout réel $x$.
+:::
+
+::: attention Erreur fréquente
+Prendre $x_n = \frac{\lfloor 10^n x \rfloor}{10^n}$ : ce nombre décimal n’est pas dyadique en général ; il faut un dénominateur qui soit une puissance de $2$.
+:::
+
+::: retenir
+Les nombres en virgule flottante d’un ordinateur sont des dyadiques : leur densité explique qu’on puisse approcher tout réel en binaire, avec autant de chiffres que nécessaire.
+:::
+
+## Question 4 : Différences de racines carrées
+
+::: methode
+Les nombres $s_k = \sqrt{m + k} - \sqrt{m}$ partent de $0$ et croissent jusqu’à $+\infty$ par « pas » plus petits que la longueur $b - a$ : ils ne peuvent pas sauter par-dessus l’intervalle $\left]a\,;b\right[$. On regarde le premier d’entre eux qui dépasse $a$.
+:::
+
+::: etape a) Les pas diminuent et tendent vers $0$
+Avec la quantité conjuguée :
+$$
+\begin{aligned}
+\sqrt{m + 1} - \sqrt{m} &= \frac{(m + 1) - m}{\sqrt{m + 1} + \sqrt{m}} \\
+&= \frac{1}{\sqrt{m + 1} + \sqrt{m}}
+\end{aligned}
+$$
+Le dénominateur augmente avec $m$ et tend vers $+\infty$ : la différence diminue et tend vers $0$. En particulier, un entier $m$ tel que $\sqrt{m + 1} - \sqrt{m} \lt b - a$ existe bien.
+:::
+
+::: etape b) Le premier $s_k$ qui dépasse $a$
+La suite $(s_k)$ est strictement croissante, $s_0 = 0$, et elle tend vers $+\infty$, car $s_k \ge \sqrt{k} - \sqrt{m}$. L’ensemble des entiers $k$ tels que $s_k \gt a$ est donc non vide : il a un plus petit élément $k$. Comme $s_0 = 0 \le a$, on a $k \ge 1$, et $s_{k-1} \le a$ par minimalité. D’après a), puisque $m + k - 1 \ge m$ :
+$$
+\begin{aligned}
+&s_k - s_{k-1} \\
+&= \sqrt{m + k} - \sqrt{m + k - 1} \\
+&\le \sqrt{m + 1} - \sqrt{m} \lt b - a
+\end{aligned}
+$$
+Donc $a \lt s_k \lt s_{k-1} + (b - a) \le b$.
+:::
+
+[IMAGE_1]
+
+::: etape c) Densité de $E$
+Soit $\left]a\,;b\right[$ un intervalle ouvert non vide.
+- Si $a \ge 0$, la question b) fournit $s_k = \sqrt{m + k} - \sqrt{m}$, élément de $E$ situé dans $\left]a\,;b\right[$.
+- Si $b \le 0$, on applique b) à $\left]-b\,;-a\right[$, avec $0 \le -b \lt -a$ : il existe $\sqrt{p} - \sqrt{q}$ dans $\left]-b\,;-a\right[$, et alors $\sqrt{q} - \sqrt{p} \in E \cap \left]a\,;b\right[$.
+- Si $a \lt 0 \lt b$, alors $0 = \sqrt{0} - \sqrt{0}$ convient.
+:::
+
+::: resultat
+$E = \left\{\sqrt{p} - \sqrt{q},\ (p, q) \in \mathbb{N}^2\right\}$ est dense dans $\mathbb{R}$.
+:::
+
+::: attention Erreur fréquente
+Oublier le cas où $a \lt 0$ : la question b) suppose $a \ge 0$ ; on traite à part $b \le 0$ (par symétrie) et $a \lt 0 \lt b$ (avec $0$).
+:::
+
+::: retenir
+Méthode des « petits pas » : une suite qui part d’en dessous de $a$, tend vers $+\infty$ et avance par pas plus petits que $b - a$ tombe forcément dans $\left]a\,;b\right[$ ; le premier terme qui dépasse $a$ convient.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2{,}645 \le \sqrt{7} \lt 2{,}646$ ; si $\frac{k}{10^n} \le x$, alors $k \le \lfloor 10^n x \rfloor$ ; $|x - y| \lt 10^{-n}$ pour tout $n$, donc $x = y$.
+2. Par récurrence : $r_{n+1} \in \mathbb{Q} \cap \left]r_n\,;b\right[$.
+3. $x - 2^{-n} \lt \frac{\lfloor 2^n x \rfloor}{2^n} \le x$.
+4. Pas $\sqrt{m + 1} - \sqrt{m} = \frac{1}{\sqrt{m + 1} + \sqrt{m}} \longrightarrow 0$ ; premier $s_k \gt a$ ; symétrie $\sqrt{q} - \sqrt{p}$ et $0 \in E$.
+
+===
+
+=== Entraînement - Une suite définie implicitement
+Id: 5603
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour tout entier $n \ge 1$, on considère la fonction $f_n : x \mapsto x^n + x - 1$ sur $[0\,;1]$. La figure montre les courbes de $f_1$, $f_2$, $f_3$ et $f_6$.
+
+[IMAGE_1]
+
+1. Montrer que $f_n$ s’annule en un unique point de $[0\,;1]$, noté $x_n$, et que $0 \lt x_n \lt 1$. Calculer $x_1$ et $x_2$.
+2. Montrer que $f_{n+1}(x_n) \lt 0$, et en déduire que la suite $(x_n)_{n \ge 1}$ est strictement croissante.
+3. En déduire que $(x_n)$ converge ; on note $\ell$ sa limite. Montrer que $\frac{1}{2} \le \ell \le 1$.
+4. On suppose que $\ell \lt 1$. Montrer que $x_n^n \longrightarrow 0$, et obtenir une contradiction. Conclure.
+5. La suite $\left(x_n^n\right)$ converge-t-elle ? Commenter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Existence et unicité de $x_n$
+
+::: methode
+Une fonction continue et strictement monotone sur un segment, qui change de signe, s’y annule exactement une fois : c’est le théorème de la bijection, vu en Terminale.
+:::
+
+::: etape Variations de $f_n$
+$f_n$ est polynomiale, donc continue. Sur $[0\,;1]$, $x \mapsto x^n$ est croissante et $x \mapsto x$ strictement croissante : leur somme $f_n$ est strictement croissante. De plus, $f_n(0) = -1 \lt 0$ et $f_n(1) = 1 \gt 0$.
+:::
+
+::: etape Conclusion
+$f_n$ réalise une bijection de $[0\,;1]$ sur $[-1\,;1]$, qui contient $0$ : il existe un unique $x_n \in [0\,;1]$ tel que $f_n(x_n) = 0$. Comme $f_n(0) \ne 0$ et $f_n(1) \ne 0$, on a $0 \lt x_n \lt 1$.
+:::
+
+::: etape Les deux premiers termes
+- Pour $n = 1$ : $2x - 1 = 0$, donc $x_1 = \frac{1}{2}$.
+- Pour $n = 2$ : $x^2 + x - 1 = 0$ a pour racines $\frac{-1 \pm \sqrt{5}}{2}$ ; la seule qui appartient à $[0\,;1]$ est $x_2 = \frac{\sqrt{5} - 1}{2} \approx 0{,}618$.
+:::
+
+::: resultat
+Pour tout $n \ge 1$, $x_n$ est l’unique solution de $x^n + x = 1$ dans $[0\,;1]$, et $0 \lt x_n \lt 1$ ; $x_1 = \frac{1}{2}$ et $x_2 = \frac{\sqrt{5} - 1}{2}$.
+:::
+
+## Question 2 : Monotonie
+
+::: methode
+On ne connaît pas $x_n$ explicitement : on compare $x_n$ et $x_{n+1}$ grâce au signe de $f_{n+1}(x_n)$. Comme $f_{n+1}(x_{n+1}) = 0$ et que $f_{n+1}$ est strictement croissante, ce signe indique de quel côté de $x_{n+1}$ se trouve $x_n$.
+:::
+
+::: etape Signe de $f_{n+1}(x_n)$
+La relation $x_n^n + x_n - 1 = 0$ donne $x_n - 1 = -x_n^n$. Donc
+$$
+\begin{aligned}
+f_{n+1}(x_n) &= x_n^{n+1} + x_n - 1 \\
+&= x_n^{n+1} - x_n^n \\
+&= x_n^n(x_n - 1) \lt 0
+\end{aligned}
+$$
+car $x_n^n \gt 0$ et $x_n - 1 \lt 0$.
+:::
+
+::: etape Comparaison
+On a $f_{n+1}(x_n) \lt 0 = f_{n+1}(x_{n+1})$. Si l’on avait $x_n \ge x_{n+1}$, la croissance de $f_{n+1}$ donnerait $f_{n+1}(x_n) \ge f_{n+1}(x_{n+1}) = 0$ : c’est faux. Donc $x_n \lt x_{n+1}$.
+:::
+
+::: resultat
+La suite $(x_n)_{n \ge 1}$ est strictement croissante.
+:::
+
+::: retenir
+Pour une suite définie implicitement par $f_n(x_n) = 0$, on étudie le signe de $f_{n+1}(x_n)$, puis on utilise la monotonie de $f_{n+1}$ : c’est la méthode standard.
+:::
+
+## Question 3 : Convergence
+
+::: methode
+Croissante et majorée : c’est le cadre du théorème de la limite monotone. Le passage à la limite dans un encadrement situe ensuite la limite.
+:::
+
+::: etape Limite monotone
+La suite $(x_n)$ est croissante et majorée par $1$ : elle converge. Pour tout $n \ge 1$, $\frac{1}{2} = x_1 \le x_n \lt 1$ ; par passage à la limite, l’inégalité stricte devenant large, $\frac{1}{2} \le \ell \le 1$.
+:::
+
+::: resultat
+$(x_n)$ converge vers un réel $\ell \in \left[\frac{1}{2}\,;1\right]$.
+:::
+
+## Question 4 : La limite vaut $1$
+
+::: methode
+Raisonnement par l’absurde. Si $\ell \lt 1$, tous les $x_n$ sont inférieurs à $\ell$ ; alors $x_n^n$ est écrasé par $\ell^n$, qui tend vers $0$, et la relation $x_n = 1 - x_n^n$ impose la limite $1$.
+:::
+
+::: etape Si $\ell \lt 1$
+La suite étant croissante, $x_n \le \ell$ pour tout $n$. Comme $x_n \gt 0$ :
+$$0 \lt x_n^n \le \ell^n$$
+Or $0 \le \ell \lt 1$, donc $\ell^n \longrightarrow 0$ : par encadrement, $x_n^n \longrightarrow 0$.
+:::
+
+::: etape La contradiction
+Par définition de $x_n$, $x_n = 1 - x_n^n$, qui tend vers $1$. Par unicité de la limite, $\ell = 1$, ce qui contredit $\ell \lt 1$.
+:::
+
+::: resultat
+$\ell = 1$ : la suite $(x_n)$ tend vers $1$.
+:::
+
+[IMAGE_2]
+
+## Question 5 : La suite $(x_n^n)$
+
+::: methode
+La relation qui définit $x_n$ relie directement $x_n^n$ à $x_n$ : il suffit de l’utiliser.
+:::
+
+::: etape Calcul
+$x_n^n = 1 - x_n$, qui tend vers $1 - 1 = 0$.
+:::
+
+::: resultat
+$x_n^n \longrightarrow 0$, alors que $x_n \longrightarrow 1$.
+:::
+
+::: attention
+Il serait faux de dire « $x_n \longrightarrow 1$, donc $x_n^n \longrightarrow 1$ » : l’exposant varie avec $n$. Les $x_n$ s’approchent de $1$, mais trop lentement pour compenser l’exposant, et $x_n^n$ tend vers $0$ (figure, points orange).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f_n$ continue, strictement croissante, $f_n(0) = -1$, $f_n(1) = 1$ ; $x_1 = \frac{1}{2}$, $x_2 = \frac{\sqrt{5} - 1}{2}$.
+2. $f_{n+1}(x_n) = x_n^n(x_n - 1) \lt 0$ et $f_{n+1}(x_{n+1}) = 0$, donc $x_n \lt x_{n+1}$.
+3. Croissante et majorée par $1$ : elle converge, et $\frac{1}{2} \le \ell \le 1$.
+4. Si $\ell \lt 1$ : $0 \lt x_n^n \le \ell^n \longrightarrow 0$, donc $x_n \longrightarrow 1$, absurde. Ainsi $\ell = 1$.
+5. $x_n^n = 1 - x_n \longrightarrow 0$.
+
+===
+
+=== Entraînement - Suite récurrente avec f croissante : discussion selon le premier terme
+Id: 5604
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^2 + 2}{3}$. Pour $u_0 \in \mathbb{R}$, on définit la suite $(u_n)$ par $u_{n+1} = f(u_n)$ pour tout $n \in \mathbb{N}$. On étudie le comportement de $(u_n)$ selon la valeur de $u_0$.
+
+[IMAGE_1]
+
+1. Étudier les variations de $f$ sur $\left[0\,;+\infty\right[$, déterminer ses points fixes et étudier le signe de $f(x) - x$.
+2. On note $(v_n)$ la suite définie par $v_0 = |u_0|$ et $v_{n+1} = f(v_n)$. Montrer que $u_n = v_n$ pour tout $n \ge 1$. On suppose désormais $u_0 \ge 0$.
+3. Montrer que les intervalles $[0\,;1]$, $[1\,;2]$ et $\left[2\,;+\infty\right[$ sont stables par $f$.
+4. On suppose $0 \le u_0 \lt 1$. Montrer que $(u_n)$ converge et déterminer sa limite.
+5. On suppose $1 \lt u_0 \lt 2$. Même question.
+6. Étudier les cas $u_0 = 1$, $u_0 = 2$, puis $u_0 \gt 2$.
+7. Résumer le comportement de $(u_n)$ en fonction de $u_0 \in \mathbb{R}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Étude de $f$
+
+::: methode
+Le signe de $f(x) - x$ décide de la monotonie de la suite sur un intervalle stable, et ses zéros, les points fixes, sont les seules limites possibles.
+:::
+
+::: etape Variations et points fixes
+$f$ est dérivable et $f'(x) = \frac{2x}{3} \ge 0$ sur $\left[0\,;+\infty\right[$ : $f$ y est croissante, et même strictement. Pour tout réel $x$ :
+$$
+\begin{aligned}
+f(x) - x &= \frac{x^2 - 3x + 2}{3} \\
+&= \frac{(x - 1)(x - 2)}{3}
+\end{aligned}
+$$
+Les points fixes de $f$ sont $1$ et $2$. On en déduit le signe de $f(x) - x$ sur $\left[0\,;+\infty\right[$ :
+:::
+
+::: tableau
+x : 0, 1, 2, +\infty
+f(x) - x : , +, z, -, z, +,
+:::
+
+::: resultat
+$f$ est croissante sur $\left[0\,;+\infty\right[$ ; ses points fixes sont $1$ et $2$ ; $f(x) \ge x$ sur $[0\,;1]$ et sur $\left[2\,;+\infty\right[$, et $f(x) \le x$ sur $[1\,;2]$.
+:::
+
+## Question 2 : Se ramener à $u_0 \ge 0$
+
+::: methode
+La fonction $f$ est paire : $u_0$ et $-u_0$ ont la même image. Après le premier terme, les deux suites coïncident.
+:::
+
+::: etape Parité
+$f(-x) = f(x)$ pour tout réel $x$, donc $u_1 = f(u_0) = f(|u_0|) = v_1$. Si $u_n = v_n$ pour un certain $n \ge 1$, alors $u_{n+1} = f(u_n) = f(v_n) = v_{n+1}$ : par récurrence, $u_n = v_n$ pour tout $n \ge 1$.
+:::
+
+::: resultat
+Les suites de premiers termes $u_0$ et $|u_0|$ ont les mêmes termes à partir du rang $1$ : elles ont le même comportement, et l’on peut supposer $u_0 \ge 0$.
+:::
+
+## Question 3 : Intervalles stables
+
+::: methode
+Pour une fonction croissante sur $[a\,;b]$, l’image de $[a\,;b]$ est contenue dans $[f(a)\,;f(b)]$ : il suffit de comparer $f(a)$ et $f(b)$ aux bornes de l’intervalle.
+:::
+
+::: etape Calculs
+$f$ est croissante sur $\left[0\,;+\infty\right[$, avec $f(0) = \frac{2}{3}$, $f(1) = 1$ et $f(2) = 2$.
+- Si $0 \le x \le 1$ : $\frac{2}{3} \le f(x) \le 1$, donc $f(x) \in [0\,;1]$.
+- Si $1 \le x \le 2$ : $1 \le f(x) \le 2$.
+- Si $x \ge 2$ : $f(x) \ge f(2) = 2$.
+:::
+
+::: resultat
+$[0\,;1]$, $[1\,;2]$ et $\left[2\,;+\infty\right[$ sont stables par $f$ ; les points fixes $1$ et $2$ séparent ces intervalles.
+:::
+
+## Question 4 : Le cas $0 \le u_0 \lt 1$
+
+::: methode
+Intervalle stable pour situer les termes, signe de $f(x) - x$ pour la monotonie, limite monotone pour la convergence, puis équation du point fixe pour la valeur de la limite.
+:::
+
+::: etape Monotonie
+Comme $u_0$ appartient à $[0\,;1]$, qui est stable, tous les termes sont dans $[0\,;1]$. Sur cet intervalle, $f(x) - x \ge 0$, donc $u_{n+1} - u_n = f(u_n) - u_n \ge 0$ : la suite est croissante.
+:::
+
+::: etape Convergence et limite
+Croissante et majorée par $1$, la suite converge vers un réel $\ell$, et $0 \le \ell \le 1$ par passage à la limite. La fonction $f$ est continue en $\ell$, donc $f(\ell) = \ell$ : $\ell \in \{1, 2\}$. Comme $\ell \le 1$, $\ell = 1$.
+:::
+
+::: resultat
+Si $0 \le u_0 \lt 1$, $(u_n)$ est croissante et tend vers $1$.
+:::
+
+## Question 5 : Le cas $1 \lt u_0 \lt 2$
+
+::: methode
+Même plan qu’à la question 4, sur l’intervalle stable $[1\,;2]$, où $f(x) - x \le 0$. Pour choisir entre les deux points fixes, on situe la limite grâce au premier terme.
+:::
+
+::: etape Monotonie et convergence
+Tous les termes sont dans $[1\,;2]$, où $f(x) - x \le 0$ : la suite est décroissante. Minorée par $1$, elle converge vers un réel $\ell$. Une suite décroissante est majorée par son premier terme, donc $1 \le \ell \le u_0 \lt 2$. Comme $f(\ell) = \ell$, on a $\ell \in \{1, 2\}$, donc $\ell = 1$.
+:::
+
+::: resultat
+Si $1 \lt u_0 \lt 2$, $(u_n)$ est décroissante et tend vers $1$.
+:::
+
+::: attention
+La majoration $\ell \le u_0 \lt 2$ est indispensable : sans elle, on ne pourrait pas écarter le point fixe $2$.
+:::
+
+## Question 6 : Les cas $u_0 = 1$, $u_0 = 2$ et $u_0 \gt 2$
+
+::: methode
+Si $u_0$ est un point fixe, la suite est constante. Si $u_0 \gt 2$, la suite est croissante ; pour montrer qu’elle ne converge pas, on raisonne par l’absurde : sa limite serait un point fixe supérieur à $u_0 \gt 2$.
+:::
+
+::: etape Points fixes
+Si $u_0 = 1$, alors $u_1 = f(1) = 1$, et par récurrence la suite est constante égale à $1$. De même si $u_0 = 2$.
+:::
+
+::: etape Le cas $u_0 \gt 2$ : la suite croît
+$f$ est strictement croissante sur $\left[0\,;+\infty\right[$, donc $x \gt 2$ implique $f(x) \gt f(2) = 2$ : l’intervalle $\left]2\,;+\infty\right[$ est stable, et $u_n \gt 2$ pour tout $n$. Sur cet intervalle, $f(x) - x \gt 0$ : la suite est croissante.
+:::
+
+::: etape Le cas $u_0 \gt 2$ : elle tend vers $+\infty$
+Si $(u_n)$ convergeait vers $\ell$, on aurait $\ell \ge u_0 \gt 2$, car une suite croissante est minorée par son premier terme, et $f(\ell) = \ell$ : or les seuls points fixes sont $1$ et $2$. Donc $(u_n)$ ne converge pas ; croissante, elle tend vers $+\infty$ (théorème de la limite monotone).
+:::
+
+::: etape Une preuve quantitative
+On peut aussi mesurer la croissance. La fonction $g : x \mapsto \frac{(x - 1)(x - 2)}{3}$ est croissante sur $\left[2\,;+\infty\right[$, car $g'(x) = \frac{2x - 3}{3} \gt 0$, et $u_n \ge u_0$. Donc
+$$u_{n+1} - u_n = g(u_n) \ge g(u_0) = c \gt 0$$
+En sommant ces inégalités, $u_n \ge u_0 + nc$, qui tend vers $+\infty$ : on retrouve la limite par minoration, avec en prime une croissance au moins linéaire.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Si $u_0 = 1$ ou $u_0 = 2$, la suite est constante. Si $u_0 \gt 2$, $(u_n)$ est croissante et tend vers $+\infty$.
+:::
+
+## Question 7 : Bilan
+
+::: methode
+On rassemble les cas étudiés, en se souvenant que seul $|u_0|$ compte (question 2).
+:::
+
+::: etape Rassembler les cas
+D’après la question 2, $u_1 = f(u_0) = f(|u_0|)$ : la suite ne dépend que de $|u_0|$ à partir du rang $1$. On applique donc les questions 4, 5 et 6 au réel $|u_0| \ge 0$ : le cas $|u_0| = 1$ donne la suite constante égale à $1$, qui tend bien vers $1$.
+:::
+
+::: resultat
+- Si $|u_0| \lt 2$, $u_n \longrightarrow 1$.
+- Si $|u_0| = 2$, $u_n = 2$ pour tout $n \ge 1$.
+- Si $|u_0| \gt 2$, $u_n \longrightarrow +\infty$.
+:::
+
+::: retenir
+Le point fixe $1$ attire les suites voisines, le point fixe $2$ les repousse : sur la figure, les escaliers s’approchent de $1$ et s’éloignent de $2$. En $1$, la courbe de $f$ coupe la droite $y = x$ en étant moins pentue qu’elle ($f'(1) = \frac{2}{3}$) ; en $2$, plus pentue ($f'(2) = \frac{4}{3}$). Ce critère sera justifié dans le chapitre suivant.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f$ croissante sur $\left[0\,;+\infty\right[$ ; $f(x) - x = \frac{(x - 1)(x - 2)}{3}$ ; points fixes $1$ et $2$.
+2. $f$ est paire : $u_n = v_n$ pour $n \ge 1$.
+3. $f([0\,;1]) \subset \left[\frac{2}{3}\,;1\right]$, $f([1\,;2]) \subset [1\,;2]$, $f(x) \ge 2$ pour $x \ge 2$.
+4. Croissante, majorée par $1$ : $u_n \longrightarrow 1$.
+5. Décroissante, $1 \le \ell \le u_0 \lt 2$ : $u_n \longrightarrow 1$.
+6. Constante si $u_0 \in \{1, 2\}$ ; $u_n \longrightarrow +\infty$ si $u_0 \gt 2$.
+7. Limite $1$ si $|u_0| \lt 2$ ; suite égale à $2$ dès le rang $1$ si $|u_0| = 2$ ; $+\infty$ si $|u_0| \gt 2$.
+
+===
+
+=== Entraînement - Suites extraites : prouver qu’une suite n’a pas de limite
+Id: 5605
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Montrer que les suites suivantes n’ont pas de limite, ni finie ni infinie :
+   - a) $a_n = n^{(-1)^n}$, pour $n \ge 1$ ;
+   - b) $b_n = \cos\dfrac{2n\pi}{3}$.
+2. Soit $(u_n)$ une suite réelle telle que les trois suites $(u_{2n})$, $(u_{2n+1})$ et $(u_{3n})$ convergent.
+   - a) Montrer que $(u_n)$ converge.
+   - b) Montrer, par un exemple, que la convergence de $(u_{2n})$ et de $(u_{3n})$ ne suffit pas.
+3. **La suite $(\cos n)$.** La figure montre ses premiers termes. On rappelle que, pour tous réels $p$ et $q$, $\cos(p + q) + \cos(p - q) = 2\cos p \cos q$. On suppose, par l’absurde, que $(\cos n)$ converge vers un réel $\ell$.
+   - a) À l’aide de cette formule, montrer que $\ell = 0$.
+   - b) En considérant la suite $(\cos 2n)$, obtenir une contradiction.
+   - c) Conclure, puis montrer que la suite $(\sin n)$ n’a pas de limite non plus.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux suites sans limite
+
+::: methode
+Si une suite a une limite, finie ou infinie, toutes ses suites extraites ont cette limite. Il suffit donc d’exhiber deux suites extraites de limites différentes, en choisissant des extractions adaptées à la forme du terme général.
+:::
+
+::: etape a) Indices pairs et impairs
+Pour $p \ge 1$ : $a_{2p} = (2p)^1 = 2p \longrightarrow +\infty$, et $a_{2p+1} = (2p + 1)^{-1} = \frac{1}{2p + 1} \longrightarrow 0$. Si $(a_n)$ avait une limite $\lambda \in \overline{\mathbb{R}}$, on aurait à la fois $\lambda = +\infty$ et $\lambda = 0$ : c’est impossible.
+:::
+
+::: etape b) Indices multiples de $3$
+Le cosinus est $2\pi$-périodique, et $b_n$ ne dépend que du reste de $n$ modulo $3$.
+- Pour $n = 3p$ : $b_{3p} = \cos(2p\pi) = 1$.
+- Pour $n = 3p + 1$ : $b_{3p+1} = \cos\left(2p\pi + \frac{2\pi}{3}\right) = -\frac{1}{2}$.
+
+Les suites extraites $(b_{3p})$ et $(b_{3p+1})$ sont constantes, de limites $1$ et $-\frac{1}{2}$ : $(b_n)$ n’a pas de limite.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$(a_n)$ et $(b_n)$ n’ont pas de limite, ni finie ni infinie.
+:::
+
+::: attention
+Pour $(b_n)$, séparer les indices pairs et impairs n’aide pas : $(b_{2p})$ prend les valeurs $1, -\frac{1}{2}, -\frac{1}{2}, 1, \dots$, et ne converge pas plus que $(b_n)$. On choisit les extractions selon la période, ici $3$.
+:::
+
+## Question 2 : Recoller trois suites extraites
+
+::: methode
+Les suites $(u_{2n})$ et $(u_{2n+1})$ recouvrent tous les indices, mais rien ne dit que leurs limites sont égales. La suite $(u_{3n})$ sert d’intermédiaire : elle a une infinité de termes communs avec chacune des deux autres.
+:::
+
+::: etape a) Des suites extraites communes
+Notons $\ell_1$, $\ell_2$, $\ell_3$ les limites de $(u_{2n})$, $(u_{2n+1})$ et $(u_{3n})$.
+- La suite $(u_{6n})$ est extraite de $(u_{2n})$, car $6n = 2 \times (3n)$, et de $(u_{3n})$, car $6n = 3 \times (2n)$ : elle tend vers $\ell_1$ et vers $\ell_3$. Donc $\ell_1 = \ell_3$.
+- La suite $(u_{6n+3})$ est extraite de $(u_{2n+1})$, car $6n + 3 = 2(3n + 1) + 1$, et de $(u_{3n})$, car $6n + 3 = 3(2n + 1)$ : donc $\ell_2 = \ell_3$.
+:::
+
+::: etape a) Conclusion
+Ainsi $\ell_1 = \ell_2$ : les termes d’indices pairs et ceux d’indices impairs ont la même limite, donc $(u_n)$ converge vers $\ell_1$.
+:::
+
+::: etape b) Un contre-exemple
+Posons $u_n = 1$ si $n$ n’est divisible ni par $2$ ni par $3$, et $u_n = 0$ sinon. Alors $u_{2n} = 0$ et $u_{3n} = 0$ pour tout $n$ : ces deux suites convergent. Mais $u_{6n} = 0$ et $u_{6n+1} = 1$ : $(u_n)$ a deux suites extraites de limites différentes, elle diverge.
+:::
+
+::: resultat
+Si $(u_{2n})$, $(u_{2n+1})$ et $(u_{3n})$ convergent, alors $(u_n)$ converge. Les seules $(u_{2n})$ et $(u_{3n})$ ne suffisent pas : elles ne contiennent aucun terme d’indice $6n + 1$.
+:::
+
+::: retenir
+Pour justifier qu’une suite est extraite d’une autre, on exhibe l’extractrice : $(u_{6n})$ s’obtient à partir de $(u_{2n})$ en gardant les indices $3n$, et $n \mapsto 3n$ est strictement croissante.
+:::
+
+## Question 3 : La suite $(\cos n)$
+
+::: methode
+On suppose la convergence, et l’on exploite des formules de trigonométrie qui relient $\cos n$, $\cos(n \pm 1)$ et $\cos 2n$. Ces suites se déduisent de $(\cos n)$ par extraction ou par décalage d’indice : elles ont toutes la limite $\ell$, et les relations obtenues entre les limites sont incompatibles.
+:::
+
+::: etape a) La limite serait nulle
+Avec $p = n$ et $q = 1$ : pour $n \ge 1$,
+$$
+\begin{aligned}
+&\cos(n + 1) + \cos(n - 1) \\
+&= 2\cos 1\,\cos n
+\end{aligned}
+$$
+La suite $(\cos(n + 1))$ est extraite de $(\cos n)$ (extractrice $n \mapsto n + 1$) : elle tend vers $\ell$. La suite $(\cos(n - 1))_{n \ge 1}$ a les mêmes termes que $(\cos n)_{n \ge 0}$, décalés d’un rang : elle tend aussi vers $\ell$. En passant à la limite, $2\ell = 2\ell\cos 1$, soit $\ell(1 - \cos 1) = 0$. Or $\cos 1 \ne 1$, car $1$ n’est pas un multiple de $2\pi$. Donc $\ell = 0$.
+:::
+
+::: etape b) La contradiction
+La formule de duplication donne $\cos 2n = 2\cos^2 n - 1$ ; par opérations, $\cos 2n \longrightarrow 2\ell^2 - 1 = -1$. Mais $(\cos 2n)$ est extraite de $(\cos n)$, donc elle tend vers $\ell = 0$. Par unicité de la limite, les deux limites obtenues, $-1$ et $0$, devraient être égales : c’est absurde.
+:::
+
+::: etape c) Conclusion pour $(\cos n)$
+La suite $(\cos n)$ ne converge pas. Bornée, elle ne tend pas non plus vers $+\infty$ ou $-\infty$ : elle n’a pas de limite.
+:::
+
+::: etape c) La suite $(\sin n)$
+Supposons que $\sin n \longrightarrow \ell'$. La formule
+$$
+\begin{aligned}
+&\sin(n + 1) - \sin(n - 1) \\
+&= 2\cos n \sin 1
+\end{aligned}
+$$
+donne, puisque $\sin 1 \ne 0$,
+$$
+\begin{aligned}
+\cos n &= \frac{\sin(n + 1) - \sin(n - 1)}{2\sin 1} \\
+&\longrightarrow \frac{\ell' - \ell'}{2\sin 1} = 0
+\end{aligned}
+$$
+ce qui contredit ce qui précède. Bornée, $(\sin n)$ n’a donc pas de limite.
+:::
+
+::: resultat
+Les suites $(\cos n)$ et $(\sin n)$ n’ont pas de limite.
+:::
+
+::: attention
+On a utilisé $\cos 1 \ne 1$ et $\sin 1 \ne 0$ : ce sont des points essentiels. Pour la suite $(\cos(2n\pi))$, constante égale à $1$, le même raisonnement échoue, et heureusement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_{2p} \longrightarrow +\infty$ et $a_{2p+1} \longrightarrow 0$ ; $b_{3p} = 1$ et $b_{3p+1} = -\frac{1}{2}$.
+2. $(u_{6n})$ et $(u_{6n+3})$ relient les limites : $\ell_1 = \ell_3 = \ell_2$. Contre-exemple : $u_n = 1$ si $n$ est premier avec $6$, $u_n = 0$ sinon.
+3. $2\ell = 2\ell\cos 1$, donc $\ell = 0$ ; $\cos 2n = 2\cos^2 n - 1 \longrightarrow -1 \ne 0$ ; pour $(\sin n)$ : $\cos n = \frac{\sin(n + 1) - \sin(n - 1)}{2\sin 1}$.
+
+===
+
+=== Approfondissement - Borne supérieure : somme de parties, intervalles et point fixe
+Id: 5606
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Somme de deux parties.** Soient $A$ et $B$ deux parties non vides et majorées de $\mathbb{R}$, et $A + B = \{a + b,\ a \in A,\ b \in B\}$. Montrer que $A + B$ admet une borne supérieure et que
+$$\sup(A + B) = \sup A + \sup B$$
+2. **Diamètre.** Soient $A$ une partie non vide et bornée de $\mathbb{R}$, et $D = \{|x - y|,\ (x, y) \in A^2\}$. Montrer que $\sup D = \sup A - \inf A$.
+3. **Intervalles.** On utilise la caractérisation des intervalles.
+   - a) Montrer que l’intersection de deux intervalles est un intervalle.
+   - b) Soient $I$ et $J$ deux intervalles ayant au moins un point commun. Montrer que $I \cup J$ est un intervalle.
+   - c) L’ensemble $\{x \in \mathbb{R},\ x^2 \ge 1\}$ est-il un intervalle ?
+4. **Un théorème de point fixe.** Soit $f : [0\,;1] \to [0\,;1]$ une fonction **croissante**, pas nécessairement continue. On pose $E = \{x \in [0\,;1],\ f(x) \ge x\}$. La figure montre un exemple d’une telle fonction, discontinue en $\frac{1}{2}$.
+   - a) Montrer que $E$ admet une borne supérieure $M$ et que $M \in [0\,;1]$.
+   - b) Montrer que $f(M)$ majore $E$, et en déduire que $M \le f(M)$.
+   - c) Montrer que $f(M) \in E$, puis que $f(M) = M$.
+   - d) La conclusion subsiste-t-elle si $f$ est décroissante ?
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $\sup(A + B) = \sup A + \sup B$
+
+::: methode
+On montre que $\sup A + \sup B$ majore $A + B$, puis, avec la caractérisation par $\varepsilon$, qu’aucun réel plus petit ne la majore : on partage $\varepsilon$ en deux moitiés, l’une pour $A$, l’autre pour $B$.
+:::
+
+::: etape Un majorant
+Pour $a \in A$ et $b \in B$ : $a \le \sup A$ et $b \le \sup B$, donc $a + b \le \sup A + \sup B$. La partie $A + B$ est non vide et majorée : elle admet une borne supérieure, et $\sup(A + B) \le \sup A + \sup B$.
+:::
+
+::: etape Le plus petit des majorants
+Soit $\varepsilon \gt 0$. Par la caractérisation de la borne supérieure, il existe $a \in A$ tel que $a \gt \sup A - \frac{\varepsilon}{2}$, et $b \in B$ tel que $b \gt \sup B - \frac{\varepsilon}{2}$. Alors $a + b \in A + B$ et
+$$a + b \gt \sup A + \sup B - \varepsilon$$
+Le réel $\sup A + \sup B$ vérifie donc les deux conditions de la caractérisation de la borne supérieure de $A + B$.
+:::
+
+::: resultat
+$\sup(A + B) = \sup A + \sup B$.
+:::
+
+::: attention
+L’analogue pour le produit est faux : avec $A = B = [-2\,;1]$, on a $\sup A \times \sup B = 1$, alors que $(-2) \times (-2) = 4$ appartient à $\{ab,\ a \in A,\ b \in B\}$.
+:::
+
+## Question 2 : Le diamètre d’une partie bornée
+
+::: methode
+Cette fois, on utilise la caractérisation séquentielle : $\sup A - \inf A$ majore $D$, et l’on fabrique une suite d’éléments de $D$ qui tend vers lui, à partir de suites de $A$ qui tendent vers $\sup A$ et vers $\inf A$.
+:::
+
+::: etape Un majorant
+Pour $x, y \in A$ : $\inf A \le x \le \sup A$ et $\inf A \le y \le \sup A$. Donc $x - y \le \sup A - \inf A$ et $y - x \le \sup A - \inf A$, c’est-à-dire $|x - y| \le \sup A - \inf A$.
+:::
+
+::: etape Une suite d’éléments de $D$
+Il existe des suites $(x_n)$ et $(y_n)$ d’éléments de $A$ telles que $x_n \longrightarrow \sup A$ et $y_n \longrightarrow \inf A$. Le réel $|x_n - y_n|$ appartient à $D$, et
+$$
+\begin{aligned}
+x_n - y_n &\le |x_n - y_n| \\
+&\le \sup A - \inf A
+\end{aligned}
+$$
+Le membre de gauche tend vers $\sup A - \inf A$ : par encadrement, $|x_n - y_n| \longrightarrow \sup A - \inf A$. Le réel $\sup A - \inf A$ majore $D$ et il est limite d’une suite d’éléments de $D$ : d’après la caractérisation séquentielle, c’est la borne supérieure de $D$.
+:::
+
+::: resultat
+$\sup D = \sup A - \inf A$ : le diamètre de $A$ est la longueur du plus petit segment qui contient $A$, à savoir $[\inf A\,;\sup A]$.
+:::
+
+::: retenir
+Deux méthodes pour une borne supérieure : la caractérisation par $\varepsilon$ (question 1) ou la caractérisation séquentielle (question 2). La seconde évite souvent de « partager $\varepsilon$ ».
+:::
+
+## Question 3 : Intervalles
+
+::: methode
+D’après la caractérisation, une partie $X$ est un intervalle si et seulement si, pour tous $a \le b$ dans $X$, le segment $[a\,;b]$ est contenu dans $X$. On vérifie ce critère, sans jamais distinguer les différents types d’intervalles.
+:::
+
+::: etape a) Intersection
+Soient $I$, $J$ deux intervalles et $a \le b$ deux éléments de $I \cap J$. Comme $a, b \in I$, on a $[a\,;b] \subset I$ ; de même, $[a\,;b] \subset J$. Donc $[a\,;b] \subset I \cap J$ : l’intersection est un intervalle, éventuellement vide.
+:::
+
+::: etape b) Réunion de deux intervalles qui se rencontrent
+Soient $c \in I \cap J$, et $a \le b$ deux éléments de $I \cup J$. Si $a$ et $b$ sont dans le même intervalle, $[a\,;b]$ y est contenu. Sinon, quitte à échanger les rôles de $I$ et $J$, $a \in I$ et $b \in J$. Soit $x \in [a\,;b]$.
+- Si $x \le c$ : $a \le x \le c$ avec $a, c \in I$, donc $x \in I$.
+- Si $x \ge c$ : $c \le x \le b$ avec $c, b \in J$, donc $x \in J$.
+
+Dans les deux cas, $x \in I \cup J$ : $[a\,;b] \subset I \cup J$.
+:::
+
+::: etape c) Un contre-exemple
+$X = \{x \in \mathbb{R},\ x^2 \ge 1\}$ est la réunion $\left]-\infty\,;-1\right] \cup \left[1\,;+\infty\right[$. Les réels $-1$ et $1$ appartiennent à $X$, mais $0 \in [-1\,;1]$ n’y appartient pas : $X$ n’est pas un intervalle.
+:::
+
+::: resultat
+L’intersection de deux intervalles est un intervalle ; la réunion de deux intervalles qui se rencontrent aussi ; $\{x \in \mathbb{R},\ x^2 \ge 1\}$ n’est pas un intervalle.
+:::
+
+## Question 4 : Un théorème de point fixe
+
+::: methode
+On cherche le point fixe comme borne supérieure de l’ensemble $E$ des points où le graphe de $f$ est au-dessus de la diagonale. La croissance de $f$ permet de transmettre les inégalités : c’est elle, et non la continuité, qui fait fonctionner la preuve.
+:::
+
+::: etape a) Existence de $M$
+$f(0) \in [0\,;1]$, donc $f(0) \ge 0$ : $0 \in E$, et $E$ est non vide. Comme $E \subset [0\,;1]$, $E$ est majorée par $1$ : $M = \sup E$ existe, et $0 \le M \le 1$, car $0 \in E$ et $1$ majore $E$.
+:::
+
+::: etape b) $M \le f(M)$
+Soit $x \in E$. On a $x \le M$, donc $f(x) \le f(M)$ par croissance de $f$ ; et $x \le f(x)$, car $x \in E$. Ainsi $x \le f(M)$ : $f(M)$ majore $E$. Comme $M$ est le plus petit des majorants de $E$, $M \le f(M)$.
+:::
+
+::: etape c) $f(M) = M$
+En appliquant $f$, croissante, à l’inégalité $M \le f(M)$, on obtient $f(M) \le f(f(M))$. Le réel $y = f(M)$ appartient à $[0\,;1]$ et vérifie $f(y) \ge y$ : donc $y \in E$, et $y \le M$, puisque $M$ majore $E$. Avec b), $f(M) = M$.
+:::
+
+[IMAGE_2]
+
+::: etape d) Avec $f$ décroissante
+La conclusion tombe. La fonction définie par $f(x) = 1$ si $x \lt \frac{1}{2}$ et $f(x) = 0$ si $x \ge \frac{1}{2}$ envoie $[0\,;1]$ dans $[0\,;1]$ et est décroissante, mais n’a aucun point fixe : si $x \lt \frac{1}{2}$, $f(x) = 1 \ne x$ ; si $x \ge \frac{1}{2}$, $f(x) = 0 \ne x$.
+:::
+
+::: resultat
+Toute fonction croissante de $[0\,;1]$ dans $[0\,;1]$ a un point fixe, à savoir $M = \sup\{x \in [0\,;1],\ f(x) \ge x\}$ ; c’est faux pour une fonction décroissante discontinue.
+:::
+
+::: retenir
+Pour la fonction de la figure, $E = \left[0\,;\frac{1}{4}\right] \cup \left[\frac{1}{2}\,;\frac{3}{4}\right]$ n’est pas un intervalle, et $M = \frac{3}{4}$ est bien un point fixe. Ce théorème, dû à Knaster et Tarski, n’utilise que l’ordre et la borne supérieure.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a + b \le \sup A + \sup B$ ; pour $\varepsilon \gt 0$, $a \gt \sup A - \frac{\varepsilon}{2}$ et $b \gt \sup B - \frac{\varepsilon}{2}$.
+2. $|x - y| \le \sup A - \inf A$ ; avec $x_n \longrightarrow \sup A$ et $y_n \longrightarrow \inf A$, $|x_n - y_n| \longrightarrow \sup A - \inf A$.
+3. Critère $[a\,;b] \subset X$ ; réunion : couper $[a\,;b]$ en $c$ ; $\{x^2 \ge 1\}$ n’est pas un intervalle, car $0 \notin X$.
+4. $0 \in E$ ; $x \le f(x) \le f(M)$ ; $f(f(M)) \ge f(M)$, donc $f(M) \in E$ ; contre-exemple décroissant sans point fixe.
+
+===
+
+=== Approfondissement - Suites adjacentes : encadrer e et démontrer son irrationalité
+Id: 5607
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour tout entier $n \ge 1$, on pose
+$$a_n = \sum_{k=0}^{n} \frac{1}{k!}$$
+$$b_n = a_n + \frac{1}{n \cdot n!}$$
+1. Montrer que les suites $(a_n)_{n \ge 1}$ et $(b_n)_{n \ge 1}$ sont adjacentes. On note $\mathrm{e}$ leur limite commune ; on démontrera dans le chapitre « Intégration » que c’est bien le nombre $\exp(1)$.
+2. Montrer que, pour tout $n \ge 1$, $a_n \lt \mathrm{e} \lt b_n$ (inégalités **strictes**).
+3. **Calculs approchés.**
+   - a) Donner l’encadrement de $\mathrm{e}$ obtenu pour $n = 5$.
+   - b) Déterminer le plus petit entier $n$ tel que $b_n - a_n \le 10^{-6}$.
+   - c) Que fait le programme ci-dessous ? Qu’affiche-t-il ?
+
+```python
+from fractions import Fraction as F
+from math import factorial as fact
+
+def encadrement(n):
+    a = sum(F(1, fact(k))
+            for k in range(n + 1))
+    b = a + F(1, n * fact(n))
+    return a, b
+
+n = 1
+a, b = encadrement(n)
+while b - a > F(1, 10**6):
+    n = n + 1
+    a, b = encadrement(n)
+print(n)
+print(float(a))
+print(float(b))
+```
+
+4. **Irrationalité de $\mathrm{e}$.** On suppose, par l’absurde, que $\mathrm{e} = \dfrac{p}{q}$, avec $p, q \in \mathbb{N}^*$.
+   - a) Montrer que $q!\,a_q$ et $q!\,\mathrm{e}$ sont des entiers.
+   - b) Montrer que l’entier $N = q!\,(\mathrm{e} - a_q)$ vérifie $0 \lt N \lt 1$, et conclure.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux suites adjacentes
+
+::: methode
+On vérifie les trois conditions de la définition : $(a_n)$ croissante, $(b_n)$ décroissante, $b_n - a_n \longrightarrow 0$. Pour $(b_n)$, on calcule $b_{n+1} - b_n$ en réduisant au même dénominateur.
+:::
+
+::: etape $(a_n)$ est strictement croissante
+$a_{n+1} - a_n = \frac{1}{(n + 1)!} \gt 0$.
+:::
+
+::: etape $(b_n)$ est strictement décroissante
+$$
+\begin{aligned}
+b_{n+1} - b_n &= \frac{1}{(n + 1)!} \\
+&\quad + \frac{1}{(n + 1)(n + 1)!} \\
+&\quad - \frac{1}{n \cdot n!}
+\end{aligned}
+$$
+On réduit au dénominateur commun $D = n(n + 1)(n + 1)!$. Comme $(n + 1)! = (n + 1) \cdot n!$, les trois fractions s’écrivent $\frac{n(n + 1)}{D}$, $\frac{n}{D}$ et $\frac{(n + 1)^2}{D}$. Le numérateur vaut $n(n + 1) + n - (n + 1)^2 = -1$, donc
+$$b_{n+1} - b_n = \frac{-1}{n(n + 1)(n + 1)!} \lt 0$$
+:::
+
+::: etape L’écart tend vers $0$
+$b_n - a_n = \frac{1}{n \cdot n!}$ et $0 \lt \frac{1}{n \cdot n!} \le \frac{1}{n}$ : par encadrement, $b_n - a_n \longrightarrow 0$.
+:::
+
+::: resultat
+$(a_n)$ et $(b_n)$ sont adjacentes : elles convergent vers une même limite $\mathrm{e}$.
+:::
+
+## Question 2 : Des inégalités strictes
+
+::: methode
+Le théorème des suites adjacentes donne $a_n \le \mathrm{e} \le b_n$. Pour obtenir des inégalités strictes, on utilise la **stricte** monotonie, en intercalant un terme de plus.
+:::
+
+::: etape Encadrement strict
+Pour $n \ge 1$ : $a_n \lt a_{n+1} \le \mathrm{e}$, car $(a_n)$ est strictement croissante et $a_{n+1} \le \mathrm{e}$. De même, $\mathrm{e} \le b_{n+1} \lt b_n$.
+:::
+
+::: resultat
+Pour tout $n \ge 1$ : $a_n \lt \mathrm{e} \lt b_n$.
+:::
+
+[IMAGE_1]
+
+## Question 3 : Calculs approchés
+
+::: methode
+L’encadrement $a_n \lt \mathrm{e} \lt b_n$ est **quantitatif** : il donne $\mathrm{e}$ à $b_n - a_n = \frac{1}{n \cdot n!}$ près. On choisit $n$ pour atteindre la précision voulue.
+:::
+
+::: etape a) Le cas $n = 5$
+$$
+\begin{aligned}
+a_5 &= 1 + 1 + \frac{1}{2} + \frac{1}{6} + \frac{1}{24} + \frac{1}{120} \\
+&= \frac{163}{60} \approx 2{,}716\,67
+\end{aligned}
+$$
+et $b_5 = \frac{163}{60} + \frac{1}{600} = \frac{1\,631}{600} \approx 2{,}718\,33$. Donc $2{,}7166 \lt \mathrm{e} \lt 2{,}7184$.
+:::
+
+::: etape b) Précision $10^{-6}$
+On cherche le plus petit $n$ tel que $n \cdot n! \ge 10^6$. Or $8 \cdot 8! = 322\,560 \lt 10^6$ et $9 \cdot 9! = 3\,265\,920 \ge 10^6$ ; comme $n \cdot n!$ croît avec $n$, le plus petit entier qui convient est $n = 9$.
+:::
+
+::: etape c) Le programme
+La fonction `encadrement` calcule $a_n$ et $b_n$ en **fractions exactes**, sans aucune erreur d’arrondi. La boucle augmente $n$ tant que $b_n - a_n \gt 10^{-6}$ : elle s’arrête au premier $n$ tel que $b_n - a_n \le 10^{-6}$, c’est-à-dire $n = 9$. Le programme affiche $n$, puis des valeurs approchées de $a_9$ et de $b_9$ :
+
+```console
+9
+2.7182815255731922
+2.718281831765628
+```
+:::
+
+::: resultat
+$2{,}7166 \lt \mathrm{e} \lt 2{,}7184$ ; pour $n = 9$ : $2{,}718\,281\,5 \lt \mathrm{e} \lt 2{,}718\,281\,9$, encadrement d’amplitude inférieure à $10^{-6}$.
+:::
+
+## Question 4 : $\mathrm{e}$ est irrationnel
+
+::: methode
+Si $\mathrm{e} = \frac{p}{q}$, la multiplication par $q!$ rend entiers à la fois $q!\,\mathrm{e}$ et $q!\,a_q$ ; leur différence est un entier coincé strictement entre $0$ et $1$ grâce à l’encadrement **strict** de la question 2. C’est impossible.
+:::
+
+::: etape a) Deux entiers
+$q!\,a_q = \displaystyle\sum_{k=0}^{q} \frac{q!}{k!}$, et, pour $0 \le k \le q$, $\frac{q!}{k!} = (k + 1)(k + 2) \cdots q$ est un entier (produit vide, égal à $1$, si $k = q$) : $q!\,a_q \in \mathbb{N}$. D’autre part, $q!\,\mathrm{e} = q! \times \frac{p}{q} = (q - 1)!\,p \in \mathbb{N}$.
+:::
+
+::: etape b) Un entier strictement entre $0$ et $1$
+$N = q!\,\mathrm{e} - q!\,a_q$ est donc un entier. D’après la question 2, avec $n = q$ :
+$$0 \lt \mathrm{e} - a_q \lt b_q - a_q = \frac{1}{q \cdot q!}$$
+En multipliant par $q! \gt 0$ : $0 \lt N \lt \frac{1}{q} \le 1$. Aucun entier n’est strictement compris entre $0$ et $1$ : c’est une contradiction.
+:::
+
+::: resultat
+$\mathrm{e}$ est irrationnel.
+:::
+
+::: attention
+Les inégalités **strictes** sont indispensables : avec seulement $a_q \le \mathrm{e} \le b_q$, on obtiendrait $0 \le N \le \frac{1}{q}$, ce qui n’exclut pas $N = 0$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_{n+1} - a_n = \frac{1}{(n + 1)!}$ ; $b_{n+1} - b_n = \frac{-1}{n(n + 1)(n + 1)!}$ ; $b_n - a_n = \frac{1}{n \cdot n!} \longrightarrow 0$.
+2. $a_n \lt a_{n+1} \le \mathrm{e} \le b_{n+1} \lt b_n$.
+3. $\frac{163}{60} \lt \mathrm{e} \lt \frac{1631}{600}$ ; $n = 9$ ; le programme affiche $9$, puis $a_9 \approx 2{,}718\,281\,5$ et $b_9 \approx 2{,}718\,281\,8$.
+4. $N = q!\,(\mathrm{e} - a_q)$ est un entier et $0 \lt N \lt \frac{1}{q} \le 1$ : absurde.
+
+===
+
+=== Type concours - Itérer le cosinus : escargot, vitesse de convergence et critère d’arrêt
+Id: 5608
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $u_0 \in [0\,;1]$ et $(u_n)$ la suite définie par $u_{n+1} = \cos(u_n)$ pour tout $n \in \mathbb{N}$.
+
+[IMAGE_1]
+
+1. Montrer que l’intervalle $[0\,;1]$ est stable par la fonction $\cos$, et en déduire que $u_n \in [0\,;1]$ pour tout $n$.
+2. Montrer que l’équation $\cos x = x$ admet une unique solution $\alpha$ dans $[0\,;1]$, et que $0 \lt \alpha \lt 1$.
+3. **Position des termes.**
+   - a) Montrer que, pour tout $n$, le réel $\alpha$ est compris entre $u_n$ et $u_{n+1}$.
+   - b) En déduire que $|u_{n+1} - \alpha| \le |u_{n+1} - u_n|$.
+   - c) La suite $(u_n)$ est-elle monotone lorsque $u_0 \ne \alpha$ ?
+4. **Vitesse de convergence.** On rappelle que, pour tous réels $a$ et $b$, $\cos a - \cos b = -2\sin\dfrac{a + b}{2}\sin\dfrac{a - b}{2}$.
+   - a) Montrer que, pour tous $a, b \in [0\,;1]$ : $|\cos a - \cos b| \le \sin(1)\,|a - b|$.
+   - b) En déduire que $|u_n - \alpha| \le (\sin 1)^n$ pour tout $n$, puis que $(u_n)$ converge vers $\alpha$.
+   - c) Déterminer un rang $N$ tel que $|u_n - \alpha| \le 10^{-6}$ pour tout $n \ge N$. On donne $\ln(\sin 1) \approx -0{,}1726$ et $\ln 10 \approx 2{,}3026$.
+5. On prend $u_0 = 0$. Expliquer pourquoi la fonction Python ci-dessous renvoie un terme $u_n$ qui approche $\alpha$ à $10^{-6}$ près. L’appel affiché renvoie l’indice $35$ : comparer avec la question 4c).
+
+```python
+from math import cos
+
+def approche(u, tol):
+    n = 0
+    v = cos(u)
+    while abs(v - u) > tol:
+        u = v
+        v = cos(u)
+        n = n + 1
+    return n + 1, v
+
+print(approche(0, 1e-6))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un intervalle stable
+
+::: methode
+Sur $[0\,;1] \subset \left[0\,;\frac{\pi}{2}\right]$, le cosinus est décroissant et positif : l’image de $[0\,;1]$ est le segment $[\cos 1\,;1]$.
+:::
+
+::: etape Image de $[0\,;1]$
+$\cos$ est décroissante sur $[0\,;\pi]$, qui contient $[0\,;1]$. Pour $x \in [0\,;1]$ : $\cos 1 \le \cos x \le \cos 0 = 1$. Comme $0 \lt 1 \lt \frac{\pi}{2}$, $\cos 1 \gt 0$. Donc $\cos x \in [0\,;1]$.
+:::
+
+::: resultat
+$[0\,;1]$ est stable par $\cos$ ; comme $u_0 \in [0\,;1]$, tous les termes $u_n$ sont dans $[0\,;1]$, par récurrence.
+:::
+
+## Question 2 : Le point fixe $\alpha$
+
+::: methode
+On étudie la fonction $g : x \mapsto \cos x - x$, strictement décroissante, et l’on applique le théorème de la bijection.
+:::
+
+::: etape Étude de $g$
+$g$ est dérivable sur $[0\,;1]$, avec $g'(x) = -\sin x - 1 \lt 0$, car $\sin x \ge 0$ sur $[0\,;1]$ : $g$ est continue et strictement décroissante. De plus, $g(0) = 1 \gt 0$ et $g(1) = \cos 1 - 1 \lt 0$, car $\cos 1 \ne 1$.
+:::
+
+::: resultat
+L’équation $\cos x = x$ a une unique solution $\alpha$ dans $[0\,;1]$, et $0 \lt \alpha \lt 1$ ; numériquement, $\alpha \approx 0{,}739$.
+:::
+
+## Question 3 : Les termes encadrent $\alpha$ alternativement
+
+::: methode
+La fonction $\cos$ est décroissante sur $[0\,;1]$ et fixe $\alpha$ : elle renverse les positions par rapport à $\alpha$. Un terme situé à gauche de $\alpha$ a son image à droite, et inversement : c’est l’escargot de la figure.
+:::
+
+::: etape a) Position de $u_{n+1}$
+- Si $u_n \le \alpha$, la décroissance de $\cos$ sur $[0\,;1]$ donne $\cos u_n \ge \cos \alpha$, c’est-à-dire $u_{n+1} \ge \alpha$.
+- Si $u_n \ge \alpha$, on obtient de même $u_{n+1} \le \alpha$.
+
+Dans les deux cas, $\alpha$ est compris entre $u_n$ et $u_{n+1}$.
+:::
+
+::: etape b) Un contrôle de l’erreur
+Comme $\alpha$ est entre $u_n$ et $u_{n+1}$, la distance de $u_{n+1}$ à $\alpha$ est au plus la distance de $u_{n+1}$ à $u_n$ :
+$$|u_{n+1} - \alpha| \le |u_{n+1} - u_n|$$
+:::
+
+::: etape c) Pas de monotonie
+Si $u_0 \ne \alpha$, alors $u_n \ne \alpha$ pour tout $n$ : en effet, $\cos$ est strictement décroissante, donc injective, sur $[0\,;1]$, et $u_{n+1} = \alpha = \cos \alpha$ imposerait $u_n = \alpha$. Les termes sont donc alternativement strictement à gauche et strictement à droite de $\alpha$ : la suite n’est pas monotone.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\alpha$ est toujours compris entre deux termes consécutifs ; $|u_{n+1} - \alpha| \le |u_{n+1} - u_n|$ ; si $u_0 \ne \alpha$, $(u_n)$ n’est pas monotone.
+:::
+
+::: attention
+Le théorème de la limite monotone ne s’applique donc pas directement : on va établir la convergence par une **majoration de l’écart**, qui a de plus l’avantage d’être quantitative.
+:::
+
+## Question 4 : Convergence et vitesse
+
+::: methode
+On majore $|u_{n+1} - \alpha| = |\cos u_n - \cos \alpha|$ par une fraction $k = \sin 1 \lt 1$ de $|u_n - \alpha|$ ; par récurrence, l’écart à $\alpha$ décroît au moins aussi vite qu’une suite géométrique de raison $k$.
+:::
+
+::: etape a) Une inégalité sur $[0\,;1]$
+Soient $a, b \in [0\,;1]$. Alors $\frac{a + b}{2} \in [0\,;1]$, et le sinus est croissant et positif sur $\left[0\,;\frac{\pi}{2}\right]$, qui contient $[0\,;1]$ : $0 \le \sin\frac{a + b}{2} \le \sin 1$. D’autre part, $|\sin t| \le |t|$ pour tout réel $t$. Donc
+$$
+\begin{aligned}
+&|\cos a - \cos b| \\
+&= 2\left|\sin\frac{a + b}{2}\right| \left|\sin\frac{a - b}{2}\right| \\
+&\le 2\sin 1 \times \frac{|a - b|}{2} \\
+&= \sin(1)\,|a - b|
+\end{aligned}
+$$
+:::
+
+::: etape b) Majoration de l’écart
+Posons $k = \sin 1$ ; comme $0 \lt 1 \lt \frac{\pi}{2}$, on a $0 \lt k \lt 1$. Pour tout $n$, $u_n$ et $\alpha$ sont dans $[0\,;1]$, donc
+$$
+\begin{aligned}
+|u_{n+1} - \alpha| &= |\cos u_n - \cos \alpha| \\
+&\le k\,|u_n - \alpha|
+\end{aligned}
+$$
+Par récurrence, $|u_n - \alpha| \le k^n |u_0 - \alpha| \le k^n$, car $u_0$ et $\alpha$ sont dans $[0\,;1]$. Comme $0 \lt k \lt 1$, $k^n \longrightarrow 0$ : par majoration de l’écart, $u_n \longrightarrow \alpha$.
+:::
+
+::: etape c) Un rang explicite
+Il suffit que $k^n \le 10^{-6}$, c’est-à-dire $n \ln k \le -6\ln 10$, soit, puisque $\ln k \lt 0$ :
+$$n \ge \frac{6\ln 10}{-\ln(\sin 1)} \approx \frac{13{,}816}{0{,}1726} \approx 80{,}04$$
+Le rang $N = 81$ convient.
+:::
+
+::: resultat
+$|u_n - \alpha| \le (\sin 1)^n$ : $(u_n)$ converge vers $\alpha$, et $|u_n - \alpha| \le 10^{-6}$ dès que $n \ge 81$.
+:::
+
+::: remarque
+L’inégalité de la question a) sera une conséquence immédiate de l’**inégalité des accroissements finis** (chapitre « Fonctions d’une variable réelle : limites et continuité, dérivabilité, convexité »), car $|\cos'| = |\sin| \le \sin 1$ sur $[0\,;1]$.
+:::
+
+## Question 5 : Un critère d’arrêt « a posteriori »
+
+::: methode
+La question 3b) contrôle l’erreur à partir de deux termes **calculés** : dès que deux termes consécutifs sont à distance au plus $10^{-6}$, le second approche $\alpha$ à $10^{-6}$ près. Le programme itère jusqu’à ce que ce test soit satisfait.
+:::
+
+::: etape Ce que fait la fonction
+Au début de chaque passage dans la boucle, la variable `u` contient $u_n$ et la variable `v` contient $u_{n+1}$. La boucle s’arrête au premier $n$ tel que $|u_{n+1} - u_n| \le 10^{-6}$, et la fonction renvoie l’indice $n + 1$ et le terme $u_{n+1}$. D’après la question 3b), $|u_{n+1} - \alpha| \le |u_{n+1} - u_n| \le 10^{-6}$ : le terme renvoyé approche $\alpha$ à $10^{-6}$ près.
+:::
+
+::: etape Le résultat
+Le programme affiche :
+
+```console
+(35, 0.7390855263619245)
+```
+
+Le calcul s’arrête au rang $35$, bien avant le rang $81$ garanti par la question 4c). Le rang $81$ est une borne « a priori », valable pour tout $u_0 \in [0\,;1]$, mais pessimiste : près de $\alpha$, l’écart est multiplié à chaque pas par environ $\sin \alpha \approx 0{,}67$, et non par $\sin 1 \approx 0{,}84$. Le test « a posteriori » s’adapte à la suite effectivement calculée.
+:::
+
+::: resultat
+$\alpha \approx 0{,}739\,085$ ; le test $|u_{n+1} - u_n| \le 10^{-6}$ arrête le calcul au rang $35$.
+:::
+
+::: retenir
+Deux façons de contrôler une approximation : une majoration **a priori** ($|u_n - \alpha| \le k^n$), qui prévoit le nombre d’itérations, et un test **a posteriori** (ici, grâce à l’encadrement alterné), qui utilise les termes calculés. Le second est souvent bien plus économique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\cos([0\,;1]) = [\cos 1\,;1] \subset [0\,;1]$.
+2. $g(x) = \cos x - x$ est strictement décroissante, $g(0) \gt 0 \gt g(1)$ : unique solution $\alpha \approx 0{,}739$.
+3. $\cos$ est décroissante et fixe $\alpha$ : $\alpha$ est entre $u_n$ et $u_{n+1}$ ; $|u_{n+1} - \alpha| \le |u_{n+1} - u_n|$ ; la suite n’est pas monotone.
+4. $|\cos a - \cos b| \le \sin(1)|a - b|$ ; $|u_n - \alpha| \le (\sin 1)^n \longrightarrow 0$ ; $N = 81$.
+5. Arrêt dès que $|u_{n+1} - u_n| \le 10^{-6}$ : rang $35$, $u_{35} \approx 0{,}739\,085\,5$.
+
+===
+
+=== Type concours - Valeurs d’adhérence et théorème de Bolzano-Weierstrass
+Id: 5609
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $(u_n)$ une suite de nombres réels ou complexes. On dit que $a$ est une **valeur d’adhérence** de $(u_n)$ s’il existe une suite extraite de $(u_n)$ qui converge vers $a$.
+
+1. **Premiers exemples.**
+   - a) Montrer qu’une suite convergente a une unique valeur d’adhérence, sa limite.
+   - b) Montrer que la suite $(n)_{n \in \mathbb{N}}$ n’a aucune valeur d’adhérence.
+   - c) Soit $(v_n)$ la suite définie par $v_n = 0$ si $n$ est pair et $v_n = n$ si $n$ est impair. Montrer que $0$ est l’unique valeur d’adhérence de $(v_n)$, et que $(v_n)$ diverge.
+2. **Caractérisation.** Montrer que $a$ est une valeur d’adhérence de $(u_n)$ si et seulement si, pour tout $\varepsilon \gt 0$, l’ensemble $\{n \in \mathbb{N},\ |u_n - a| \le \varepsilon\}$ est infini.
+3. **Le théorème.** Soit $(u_n)$ une suite réelle **bornée** qui a une unique valeur d’adhérence $a$. Montrer que $u_n \longrightarrow a$. On raisonnera par l’absurde, en utilisant le théorème de Bolzano-Weierstrass.
+4. **Une suite complexe.** On pose $z_n = \left(1 + \dfrac{1}{n}\right)\mathrm{i}^n$ pour $n \ge 1$ ; la figure représente ses premiers termes.
+   - a) Déterminer les valeurs d’adhérence de $(z_n)$.
+   - b) Justifier que le résultat de la question 3 s’étend aux suites complexes bornées, et expliquer pourquoi il ne s’applique pas à $(z_n)$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Premiers exemples
+
+::: methode
+On revient à la définition : on cherche toutes les limites possibles des suites extraites. Une suite extraite d’une suite qui a une limite a la même limite ; une suite extraite qui n’est pas bornée ne converge pas.
+:::
+
+::: etape a) Suite convergente
+Si $u_n \longrightarrow \ell$, toutes les suites extraites de $(u_n)$ tendent vers $\ell$. Donc $\ell$ est une valeur d’adhérence (avec l’extractrice $n \mapsto n$), et c’est la seule, par unicité de la limite.
+:::
+
+::: etape b) La suite $(n)$
+Toute suite extraite $(\varphi(n))$ vérifie $\varphi(n) \ge n$ : elle tend vers $+\infty$ par minoration, donc elle ne converge pas. La suite $(n)$ n’a aucune valeur d’adhérence.
+:::
+
+::: etape c) La suite $(v_n)$
+$v_{2n} = 0 \longrightarrow 0$ : $0$ est une valeur d’adhérence. Soit $(v_{\varphi(n)})$ une suite extraite convergente ; elle est bornée, par un réel $K$. Les entiers $n$ pour lesquels $\varphi(n)$ est impair vérifient $\varphi(n) = v_{\varphi(n)} \le K$ : ils sont en nombre fini, car $\varphi$ est injective. À partir d’un certain rang, $\varphi(n)$ est donc pair et $v_{\varphi(n)} = 0$ : la limite vaut $0$. Enfin, $(v_n)$ n’est pas bornée, car $v_{2n+1} = 2n + 1$ : elle diverge.
+:::
+
+::: resultat
+Une suite convergente a pour seule valeur d’adhérence sa limite ; $(n)$ n’en a aucune ; $(v_n)$ a pour unique valeur d’adhérence $0$, et pourtant elle diverge.
+:::
+
+::: attention
+Avoir une unique valeur d’adhérence ne suffit donc pas pour converger : l’exemple de $(v_n)$ montre que l’hypothèse « bornée » de la question 3 est indispensable.
+:::
+
+## Question 2 : Caractérisation des valeurs d’adhérence
+
+::: methode
+Sens direct : une suite extraite convergente fournit une infinité d’indices distincts. Réciproque : on construit l’extractrice par récurrence, en prenant à chaque étape un indice plus grand que le précédent, avec une précision $\frac{1}{k + 1}$ de plus en plus fine.
+:::
+
+::: etape Sens direct
+Soient $u_{\varphi(n)} \longrightarrow a$ et $\varepsilon \gt 0$. Il existe $N$ tel que $|u_{\varphi(n)} - a| \le \varepsilon$ pour tout $n \ge N$. Les indices $\varphi(n)$, pour $n \ge N$, sont deux à deux distincts, car $\varphi$ est strictement croissante : l’ensemble $\{n,\ |u_n - a| \le \varepsilon\}$ en contient une infinité.
+:::
+
+::: etape Réciproque : construction de $\varphi$
+Pour $k \in \mathbb{N}$, notons $J_k = \left\{n \in \mathbb{N},\ |u_n - a| \le \frac{1}{k + 1}\right\}$, qui est infini par hypothèse.
+- On choisit $\varphi(0) \in J_0$.
+- Si $\varphi(k)$ est choisi, $J_{k+1}$ est infini, donc il contient un entier strictement supérieur à $\varphi(k)$ : on le prend pour $\varphi(k + 1)$.
+
+L’application $\varphi$ est strictement croissante, et $|u_{\varphi(k)} - a| \le \frac{1}{k + 1}$ pour tout $k$ : par majoration de l’écart, $u_{\varphi(k)} \longrightarrow a$.
+:::
+
+::: resultat
+$a$ est une valeur d’adhérence de $(u_n)$ si et seulement si, pour tout $\varepsilon \gt 0$, il existe une infinité d’indices $n$ tels que $|u_n - a| \le \varepsilon$.
+:::
+
+## Question 3 : Une suite bornée qui n’a qu’une valeur d’adhérence converge
+
+::: methode
+Par l’absurde : si $(u_n)$ ne tend pas vers $a$, une infinité de termes restent à distance au moins $\varepsilon$ de $a$. Ces termes forment une suite bornée : le théorème de Bolzano-Weierstrass en extrait une suite convergente, dont la limite est une seconde valeur d’adhérence.
+:::
+
+::: etape Négation de la convergence
+Supposons que $(u_n)$ ne tende pas vers $a$. En niant la définition, il existe $\varepsilon \gt 0$ tel que, pour tout $N$, il existe $n \ge N$ avec $|u_n - a| \gt \varepsilon$ : l’ensemble des indices $n$ tels que $|u_n - a| \gt \varepsilon$ est infini. Comme à la question 2, on construit une extractrice $\psi$ telle que $|u_{\psi(n)} - a| \gt \varepsilon$ pour tout $n$.
+:::
+
+::: etape Bolzano-Weierstrass
+La suite $(u_{\psi(n)})$ est bornée : on peut en extraire une suite $(u_{\psi(\theta(n))})$ qui converge vers un réel $b$. Par passage à la limite dans l’inégalité large $|u_{\psi(\theta(n))} - a| \ge \varepsilon$, on obtient $|b - a| \ge \varepsilon \gt 0$.
+:::
+
+::: etape Contradiction
+L’application $\psi \circ \theta$ est strictement croissante : $b$ est une valeur d’adhérence de $(u_n)$, distincte de $a$. C’est contraire à l’hypothèse. Donc $u_n \longrightarrow a$.
+:::
+
+::: resultat
+Une suite réelle bornée qui a une unique valeur d’adhérence converge vers celle-ci.
+:::
+
+::: retenir
+Schéma classique : « bornée + Bolzano-Weierstrass » fournit des limites candidates ; s’il n’y en a qu’une, la suite converge. Ce raisonnement resservira souvent en analyse.
+:::
+
+## Question 4 : Une suite complexe
+
+::: methode
+Le facteur $\mathrm{i}^n$ prend périodiquement les valeurs $1$, $\mathrm{i}$, $-1$, $-\mathrm{i}$ : on sépare les indices selon leur reste modulo $4$. Pour exclure toute autre valeur d’adhérence, on utilise la caractérisation de la question 2.
+:::
+
+::: etape a) Quatre valeurs d’adhérence
+Pour $r \in \{0, 1, 2, 3\}$ et $p \ge 1$ :
+$$z_{4p+r} = \left(1 + \frac{1}{4p + r}\right)\mathrm{i}^r \longrightarrow \mathrm{i}^r$$
+Donc $1$, $\mathrm{i}$, $-1$ et $-\mathrm{i}$ sont des valeurs d’adhérence de $(z_n)$.
+:::
+
+::: etape a) Il n’y en a pas d’autre
+Soient $a \in \mathbb{C}$, distinct de ces quatre points, et $\delta \gt 0$ la plus petite des distances $|a - \mathrm{i}^r|$. Pour tout $n \ge 1$, comme $|z_n - \mathrm{i}^n| = \frac{1}{n}$ :
+$$
+\begin{aligned}
+|z_n - a| &\ge |\mathrm{i}^n - a| - |z_n - \mathrm{i}^n| \\
+&\ge \delta - \frac{1}{n}
+\end{aligned}
+$$
+Pour $n \ge \frac{2}{\delta}$, on a donc $|z_n - a| \ge \frac{\delta}{2}$. Ainsi, seul un nombre fini d’indices vérifie $|z_n - a| \le \frac{\delta}{4}$ : d’après la question 2, $a$ n’est pas une valeur d’adhérence.
+:::
+
+::: etape b) Extension aux suites complexes
+La démonstration de la question 3 n’utilise que la négation de la définition, les suites extraites, le passage à la limite dans $|u_{\psi(\theta(n))} - a| \ge \varepsilon$ (il porte sur une suite réelle de modules) et le théorème de Bolzano-Weierstrass, valable pour les suites complexes bornées. Elle s’étend donc : une suite complexe bornée qui a une unique valeur d’adhérence converge vers elle.
+
+Ici, $(z_n)$ est bornée, car $|z_n| \le 2$, mais elle a **quatre** valeurs d’adhérence : le théorème ne s’applique pas, et en effet $(z_n)$ diverge, puisqu’elle a des suites extraites de limites différentes.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les valeurs d’adhérence de $(z_n)$ sont $1$, $\mathrm{i}$, $-1$ et $-\mathrm{i}$ ; la suite $(z_n)$ est bornée mais diverge.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Limite unique ; $(n)$ : aucune valeur d’adhérence (extraites non bornées) ; $(v_n)$ : seulement $0$, et $(v_n)$ diverge car elle n’est pas bornée.
+2. Sens direct : les indices $\varphi(n)$ sont distincts ; réciproque : $\varphi(k + 1) \gt \varphi(k)$ avec $|u_{\varphi(k+1)} - a| \le \frac{1}{k + 2}$.
+3. Sinon, une infinité de termes vérifient $|u_n - a| \gt \varepsilon$ ; Bolzano-Weierstrass fournit une valeur d’adhérence $b$ avec $|b - a| \ge \varepsilon$.
+4. $z_{4p+r} \longrightarrow \mathrm{i}^r$ : valeurs d’adhérence $1$, $\mathrm{i}$, $-1$, $-\mathrm{i}$ ; bornée, mais quatre valeurs d’adhérence : divergente.
+
+===

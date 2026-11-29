@@ -69,3 +69,16 @@ Les seuils qui demandaient un logarithme sont désormais traités par un program
 - **Défaut d’outil (blocage)** : comme pour 159 et 161, `controle_apercu.mjs` ne rend pas la main après la dernière vue ; lancé avec `timeout`, puis arrêt de mon seul processus node.
 - **Défaut d’outil (détection)** : une formule centrée trop large est réduite (police plus petite) sans être signalée.
 - Programme : la démonstration de l’unicité n’est pas faite (unicité admise, consigne du propriétaire).
+
+## Reprise des schémas — 17/11 17 h 08
+1 schéma au cours (partie I) : courbe de exp avec ses tangentes en 0 (pente 1) et en 1 (pente e). Parties III et V : règles de calcul et résolutions algébriques, pas de schéma utile
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 21 h 23
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (ancienne vérification `verif_exponentielle.py`, 183 contrôles, conservée telle quelle).
+- 10 exercices (au lieu de 15) : 1289, 1290, 7235 (nouveau : questions flash à réponses courtes, dont la lecture de k sur la tangente en 0 de t ↦ e^{kt}), 1291, 1293, 4941 (modélisation : décroissance radioactive), 1295 (e^{kt} et e^{-kt}), 1299 (suites géométriques), 1301 (méthode d'Euler, exemple d'algorithme du programme), 1292 (devenu DS : partie A étude de fonction + partie B calculs, équation, modèle P(t) = 500 e^{0,04t}, suite géométrique et pourcentage).
+- Retirés en base (sauvegarde `sauvegardes/retirer_exercices_182_20261126-212237.json`) : 1294, 1296, 1297, 1298, 1300, 4942 (doublons ; 4942 reposait sur la dérivée de u(ax + b)).
+- Programme 2026 : dérivée de t ↦ e^{at} (et non plus e^{ax+b} via g(ax + b)) dans le cours, la fiche et 1291 ; démonstration de exp(x)exp(−x) = 1 sans g(ax + b) ; prérequis mis à jour.
+- Cours 14 195 car. : nouvelle partie VIII « Automatismes et erreurs fréquentes » (automatismes, vrai/faux dont e^x ≥ x + 1), renvoi à la fiche.
+- Erreur fréquente à chacune des 65 questions, « À retenir » partout ; 1299 renuméroté 1 → 7.
+- Schémas : 2 nouveaux (énoncé et corrigé des questions flash). Énoncés sans schéma : 1289, 1291, 1293 (calculs purs) ; corrigés sans schéma : 1289, 1291 (simplifications et dérivées).
+- Contrôles : verif_ajouts_20261126.py 36 contrôles, verif_182.py 1 888, pédagogie conforme, MathJax 1 470 formules sans erreur, base relue.

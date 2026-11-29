@@ -1,5 +1,61 @@
-Titre: Cinétique chimique
+Titre: Résumé : Cinétique chimique
 
 <!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : transformations lentes et rapides, choix d’un capteur, vitesses volumiques, temps de demi-réaction, facteurs cinétiques, catalyse, loi de vitesse d’ordre 1. Programme de Terminale, spécialité physique-chimie.
+:::
 
-En préparation.
+## I. Suivre une transformation
+
+1. **Rapide** : achevée dès le contact des réactifs. **Lente** : dure de quelques secondes à des heures ; on peut suivre son évolution.
+2. Capteur adapté à l’espèce qui varie : spectrophotomètre (espèce colorée, $A = k\,c$), conductimètre (ions), capteur de pression (gaz), pH-mètre ($\ce{H3O+}$ ou $\ce{HO-}$).
+3. Mesure → concentration : $c = \dfrac{A}{k}$ (Beer-Lambert), loi de Kohlrausch, $n = \dfrac{p\,V}{R\,T}$ (gaz parfait, unités SI).
+4. Titrage de prélèvements : **trempe** (eau glacée) avant de titrer.
+
+## II. Vitesses volumiques
+
+::: formule
+$$v_{\mathrm{disp}}(\mathrm{R}) = -\frac{\mathrm{d}[\mathrm{R}]}{\mathrm{d}t} \qquad v_{\mathrm{app}}(\mathrm{P}) = \frac{\mathrm{d}[\mathrm{P}]}{\mathrm{d}t}$$
+:::
+
+- En $\mathrm{mol\cdot L^{-1}\cdot s^{-1}}$ ou $\mathrm{mol\cdot L^{-1}\cdot min^{-1}}$ ; toujours positives.
+- Lecture : coefficient directeur de la **tangente** (opposé pour un réactif).
+- Pour $\alpha\,\mathrm{A} + \beta\,\mathrm{B} \longrightarrow \gamma\,\mathrm{C} + \ldots$ : $\dfrac{v_{\mathrm{disp}}(\mathrm{A})}{\alpha} = \dfrac{v_{\mathrm{disp}}(\mathrm{B})}{\beta} = \dfrac{v_{\mathrm{app}}(\mathrm{C})}{\gamma}$.
+
+[IMAGE_1]
+
+## III. Temps de demi-réaction
+
+- $x(t_{1/2}) = \dfrac{x_{\mathrm{f}}}{2}$ : réactif limitant divisé par deux, produit à la moitié de sa valeur finale.
+- Ce n’est **pas** la moitié de la durée totale.
+
+[IMAGE_2]
+
+## IV. Facteurs cinétiques et catalyse
+
+- La vitesse augmente avec la **température** et la **concentration des réactifs** (et la surface d’un solide).
+- Comparer deux expériences qui ne diffèrent que par **un** paramètre.
+- **Catalyseur** : accélère, n’est pas consommé, n’apparaît pas dans l’équation, ne change pas l’état final. Catalyse homogène (même phase), hétérogène (solide), enzymatique (enzyme, très sélective).
+
+## V. Loi de vitesse d’ordre 1
+
+::: formule
+$$v_{\mathrm{disp}}(\mathrm{R}) = k\,[\mathrm{R}]$$
+$$[\mathrm{R}] = [\mathrm{R}]_0\,\mathrm{e}^{-k\,t} \qquad t_{1/2} = \frac{\ln 2}{k}$$
+:::
+
+- Régression linéaire de $\ln\dfrac{[\mathrm{R}]}{[\mathrm{R}]_0}$ en fonction de $t$ : coefficient directeur $-k$.
+- Critères : points $\big([\mathrm{R}]\,;\,v\big)$ alignés avec l’origine ; $\ln\dfrac{[\mathrm{R}]}{[\mathrm{R}]_0}$ linéaire en $t$ (pente $-k$) ; $t_{1/2}$ successifs égaux.
+- Python : $v_i \approx -\dfrac{c_{i+1} - c_{i-1}}{t_{i+1} - t_{i-1}}$, puis tester si $\dfrac{v}{[\mathrm{R}]}$ est constant.
+
+[IMAGE_3]
+
+## VI. Les pièges à éviter
+
+::: attention Les 5 erreurs classiques
+1. Oublier le signe moins : une vitesse volumique est toujours positive.
+2. Calculer une pente avec deux points de la **courbe** au lieu de deux points de la **tangente**.
+3. Croire qu’à $2\,t_{1/2}$ la transformation est terminée.
+4. Dire qu’un catalyseur augmente la quantité de produit formé.
+5. Conclure à un ordre 1 parce que « la courbe ressemble à une exponentielle », sans critère vérifié.
+:::

@@ -1,270 +1,12 @@
-=== Algorithmique - Lire une fonction Python (moyenne, écart type, proportion)
-Id: 1991
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction Python suivante, où `L` est une liste de nombres.
-
-```python
-def stats(L):
-    n = len(L)
-    m = sum(L) / n
-    V = 0
-    for x in L:
-        V = V + (x - m)**2
-    V = V / n
-    s = V ** 0.5
-    a = m - 2*s
-    b = m + 2*s
-    c = 0
-    for x in L:
-        if a <= x <= b:
-            c = c + 1
-    prop = c / n
-    return m, s, prop
-```
-
-1. Que représentent les variables `n` et `m` ?
-2. Que représentent les variables `V` et `s` ?
-3. Que renvoie `stats([9, 9, 11, 11])` ?
-4. Que renvoie `stats([0, 0, 0, 0, 0, 10])` ? Donner des valeurs approchées au centième.
-5. Expliquer pourquoi `prop` est toujours compris entre $0$ et $1$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Interpréter `n` et `m`
-
-::: methode
-Lire chaque ligne et la traduire en langage mathématique.
-:::
-
-::: etape Ligne `n = len(L)`
-`len(L)` est la longueur de la liste : `n` est l’**effectif total** $N$ de la série.
-:::
-
-::: etape Ligne `m = sum(L) / n`
-`sum(L)` est la somme des valeurs ; divisée par l’effectif, elle donne la **moyenne** $\bar{x}$.
-:::
-
-::: resultat
-`n` est l’effectif total et `m` la moyenne de la série.
-:::
-
-## Question 2 : Interpréter `V` et `s`
-
-::: methode
-Suivre la boucle : elle additionne les carrés des écarts à la moyenne.
-:::
-
-::: etape Boucle sur `V`
-Après la boucle, `V` vaut $(x_1 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2$. La ligne `V = V / n` divise cette somme par $N$ : `V` est la moyenne des carrés des écarts à la moyenne (appelée **variance**).
-:::
-
-::: etape Ligne `s = V ** 0.5`
-`** 0.5` signifie « puissance $\dfrac{1}{2}$ », c’est-à-dire racine carrée : $s = \sqrt{V}$, c’est l’**écart type** $\sigma$.
-:::
-
-::: resultat
-`V` est la variance et `s` l’écart type de la série.
-:::
-
-## Question 3 : Exécuter `stats([9, 9, 11, 11])`
-
-::: methode
-Calculer $m$, puis $s$, puis compter les valeurs de l’intervalle $[a\,;\,b]$.
-:::
-
-::: etape Moyenne
-$$m = \frac{9 + 9 + 11 + 11}{4} = \frac{40}{4} = 10$$
-:::
-
-::: etape Variance et écart type
-Les écarts à la moyenne valent $-1$, $-1$, $1$, $1$ ; leurs carrés valent tous $1$.
-
-$$V = \frac{1 + 1 + 1 + 1}{4} = 1 \qquad s = \sqrt{1} = 1$$
-:::
-
-::: etape Proportion
-$a = 10 - 2 \times 1 = 8$ et $b = 10 + 2 \times 1 = 12$. Les quatre valeurs sont dans $[8\,;\,12]$, donc `c` vaut $4$ et `prop` vaut $\dfrac{4}{4} = 1$.
-:::
-
-::: resultat
-La fonction renvoie `(10.0, 1.0, 1.0)`, c’est-à-dire $m = 10$, $s = 1$ et une proportion de $1$ ($100\,\%$).
-:::
-
-## Question 4 : Exécuter `stats([0, 0, 0, 0, 0, 10])`
-
-::: methode
-Même démarche ; les calculs se font en fractions puis on arrondit.
-:::
-
-::: etape Moyenne
-$$m = \frac{0 \times 5 + 10}{6} = \frac{10}{6} = \frac{5}{3} \approx 1{,}67$$
-:::
-
-::: etape Variance
-Pour chacune des cinq valeurs $0$ : $\left(0 - \dfrac{5}{3}\right)^2 = \dfrac{25}{9}$. Pour la valeur $10$ : $\left(10 - \dfrac{5}{3}\right)^2 = \left(\dfrac{25}{3}\right)^2 = \dfrac{625}{9}$.
-
-$$
-\begin{aligned}
-V &= \frac{1}{6}\left(5 \times \frac{25}{9} + \frac{625}{9}\right) \\
-&= \frac{1}{6} \times \frac{750}{9} \\
-&= \frac{125}{9}
-\end{aligned}
-$$
-:::
-
-::: etape Écart type
-$$s = \sqrt{\frac{125}{9}} = \frac{5\sqrt{5}}{3} \approx 3{,}73$$
-:::
-
-::: etape Intervalle et proportion
-$a = m - 2s \approx 1{,}67 - 7{,}45 \approx -5{,}79$ et $b = m + 2s \approx 1{,}67 + 7{,}45 \approx 9{,}12$.
-
-Les cinq valeurs $0$ sont dans $[-5{,}79\,;\,9{,}12]$ ; la valeur $10$ n’y est pas car $10 \gt 9{,}12$. Donc `c` vaut $5$ et `prop` vaut $\dfrac{5}{6}$.
-:::
-
-::: resultat
-La fonction renvoie environ $(1{,}67\,;\,3{,}73\,;\,0{,}83)$ : $m = \dfrac{5}{3}$, $s = \dfrac{5\sqrt{5}}{3}$ et $\mathrm{prop} = \dfrac{5}{6}$.
-:::
-
-::: attention
-Python écrit les nombres avec un point décimal : `1.67` se lit $1{,}67$.
-:::
-
-## Question 5 : Pourquoi $0 \leqslant$ `prop` $\leqslant 1$ ?
-
-::: methode
-`c` compte des éléments de la liste.
-:::
-
-::: etape Encadrer `c`
-`c` part de $0$ et augmente de $1$ au plus une fois par valeur de la liste : $0 \leqslant c \leqslant n$.
-:::
-
-::: etape Diviser par $n$
-Comme $n \gt 0$, on peut diviser l’encadrement par $n$ : $0 \leqslant \dfrac{c}{n} \leqslant 1$.
-:::
-
-::: resultat
-`prop` $= \dfrac{c}{n}$ est une proportion : elle est toujours comprise entre $0$ et $1$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `n` est l’effectif total, `m` la moyenne.
-2. `V` est la variance (moyenne des carrés des écarts à la moyenne), `s` l’écart type.
-3. $m = 10$, $s = 1$, $\mathrm{prop} = 1$.
-4. $m = \dfrac{5}{3} \approx 1{,}67$, $s = \dfrac{5\sqrt{5}}{3} \approx 3{,}73$, $\mathrm{prop} = \dfrac{5}{6} \approx 0{,}83$.
-5. $0 \leqslant c \leqslant n$ donc $0 \leqslant \dfrac{c}{n} \leqslant 1$.
-
-===
-
-=== Découverte - Linéarité de la moyenne - Transformer une série
-Id: 1988
-Difficulté: easy
-
-Énoncé: <!-- optitab:1 -->
-Si une série est transformée par $y=ax+b$, alors la moyenne se transforme de la même façon : $\bar{y}=a\bar{x}+b$.
-
-1. Une classe a une moyenne $\bar{x}=11{,}8$. On ajoute $1{,}5$ à toutes les notes. Quelle est la nouvelle moyenne ?
-2. Une série a une moyenne $\bar{x}=6$. On multiplie toutes les valeurs par $3$. Quelle est la nouvelle moyenne ?
-3. La température est convertie de Celsius vers Fahrenheit par $F=1{,}8C+32$. Si la moyenne en Celsius vaut $18^\circ$C, quelle est la moyenne en Fahrenheit ?
-4. Une série transformée par $\displaystyle y=x-4$ a une moyenne $\displaystyle \bar{y}=9$. Quelle était la moyenne $\displaystyle \bar{x}$ ?
-5. Une série a une moyenne $\bar{x}=50$. On applique une baisse de $20\,\%$ à toutes les valeurs. Quelle est la nouvelle moyenne ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Ajouter $\displaystyle 1{,}5$
-
-::: methode
-$$\bar{y}=\bar{x}+1{,}5$$
-:::
-
-::: point Calcul
-$$\bar{y}=11{,}8+1{,}5=13{,}3$$
-:::
-
-::: resultat
-$$13{,}3$$
-:::
-
-## Question 2 : Multiplier par $\displaystyle 3$
-
-::: methode
-$$\bar{y}=3\bar{x}$$
-:::
-
-::: point Calcul
-$$\bar{y}=3\times 6=18$$
-:::
-
-::: resultat
-$$18$$
-:::
-
-## Question 3 : Conversion en Fahrenheit
-
-::: methode
-$$\overline{F}=1{,}8\overline{C}+32$$
-:::
-
-::: point Calcul
-$$\overline{F}=1{,}8\times 18+32=32{,}4+32=64{,}4$$
-:::
-
-::: resultat
-$\displaystyle 64{,}4^\circ$F
-:::
-
-## Question 4 : Retrouver $\displaystyle \bar{x}$
-
-::: methode
-$$\bar{y}=\bar{x}-4$$
-:::
-
-::: point Calcul
-$9=\bar{x}-4$ donc $\bar{x}=13$
-:::
-
-::: resultat
-$$\bar{x}=13$$
-:::
-
-## Question 5 : Baisse de $\displaystyle 20\,\%$
-
-::: methode
-Une baisse de $20\,\%$ correspond à $a=0{,}8$
-:::
-
-::: point Calcul
-$$\bar{y}=0{,}8\times 50=40$$
-:::
-
-::: resultat
-$$40$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\displaystyle 13{,}3$
-2. $\displaystyle 18$
-3. $\displaystyle 64{,}4^\circ$F
-4. $\displaystyle \bar{x}=13$
-5. $\displaystyle 40$
-
-===
-
-=== Découverte - Pourcentages de pourcentages - Ensembles inclus
+=== Découverte - Calculer une proportion de proportion
 Id: 1976
 Difficulté: easy
+Image: v1_n174_ex1976_1_e1976_emboites.png
 
 Énoncé: <!-- optitab:1 -->
 Quand une sous-population est incluse dans une autre, on **multiplie** les proportions : $p_{\mathrm{global}}=p_1\times p_2$.
 
-**Attention – erreur fréquente :** beaucoup d'élèves *additionnent* les pourcentages au lieu de les multiplier. Si une sous-population B est incluse dans une population A, la proportion de B dans l'ensemble vaut $p_A\times p_B$, et **non** $p_A+p_B$.
+**Attention, erreur fréquente :** beaucoup d’élèves *additionnent* les pourcentages au lieu de les multiplier. Si une sous-population $B$ est incluse dans une population $A$, la proportion de $B$ dans l’ensemble vaut $p_A\times p_B$, et **non** $p_A+p_B$.
 
 1. Dans un lycée, $40\,\%$ des élèves sont en seconde. Parmi eux, $25\,\%$ font Latin. Quel pourcentage d'élèves sont en seconde Latin ?
 2. Dans un magasin, $60\,\%$ des clients sont adultes. Parmi les adultes, $30\,\%$ payent par carte. Quel pourcentage de clients sont des adultes payant par carte ?
@@ -278,15 +20,17 @@ Quand une sous-population est incluse dans une autre, on **multiplie** les propo
 ## Question 1 : Pourcentage global
 
 ::: methode
-Multiplier les proportions : $\displaystyle 0{,}40\times 0{,}25$
+Multiplier les proportions : $0{,}40\times 0{,}25$
 :::
 
 ::: etape Calculer la proportion globale
-- $\displaystyle p=0{,}40\times 0{,}25=0{,}10$
+- $p=0{,}40\times 0{,}25=0{,}10$
 :::
 
+[IMAGE_1]
+
 ::: etape Convertir en pourcentage
-- $\displaystyle 0{,}10\times 100=10\,\%$
+- $0{,}10\times 100=10\,\%$
 :::
 
 ::: resultat
@@ -299,7 +43,7 @@ $10\,\%$ des élèves sont en seconde Latin
 $$0{,}60\times 0{,}30$$
 :::
 
-::: point Calcul
+::: etape Calcul
 $0{,}60\times 0{,}30=0{,}18$ donc $18\,\%$
 :::
 
@@ -322,7 +66,7 @@ Calculer les cadres puis appliquer $15\,\%$
 :::
 
 ::: resultat
-$\displaystyle 15$ cadres à temps partiel
+$15$ cadres à temps partiel
 :::
 
 ## Question 4 : Proportion globale métro
@@ -332,7 +76,7 @@ $$0{,}55\times 0{,}40$$
 :::
 
 ::: etape Proportion
-- $\displaystyle p=0{,}55\times 0{,}40=0{,}22$
+- $p=0{,}55\times 0{,}40=0{,}22$
 :::
 
 ::: resultat
@@ -346,28 +90,32 @@ Proportion (seconde Latin) = proportion (seconde) × proportion (Latin parmi les
 :::
 
 ::: etape Écrire l'égalité en proportion
-- $\displaystyle 0{,}12=0{,}40\times p$
+- $0{,}12=0{,}40\times p$
 :::
 
-::: etape Calculer $\displaystyle p$
-- $\displaystyle p=\dfrac{0{,}12}{0{,}40}=0{,}30$
+::: etape Calculer $p$
+- $p=\dfrac{0{,}12}{0{,}40}=0{,}30$
 :::
 
 ::: resultat
 $0{,}30$ soit $30\,\%$ des élèves de seconde font Latin
 :::
 
+::: attention Erreur fréquente
+Additionner les deux pourcentages : $40\,\%$ et $25\,\%$ donneraient $65\,\%$, plus que la part des élèves de seconde eux-mêmes. Une proportion de proportion se calcule par un **produit**.
+:::
+
 Solution:
 <!-- optitab:1 -->
-1. $\displaystyle 10\,\%$
-2. $\displaystyle 18\,\%$
-3. $\displaystyle 15$
+1. $10\,\%$
+2. $18\,\%$
+3. $15$
 4. $0{,}22$ (soit $22\,\%$)
-5. $\displaystyle 30\,\%$
+5. $30\,\%$
 
 ===
 
-=== Découverte - Proportions, pourcentages et effectifs - Conversions
+=== Découverte - Passer d’une proportion à un effectif ou à un pourcentage
 Id: 1975
 Difficulté: easy
 
@@ -376,11 +124,11 @@ Pour chaque situation, utiliser la relation $p=\dfrac{n}{N}$ et convertir si bes
 
 **Rappel :** Une proportion $p$ est toujours un nombre compris entre $0$ et $1$ (c'est-à-dire $0\le p\le 1$). Pour obtenir le pourcentage correspondant, on multiplie par $100$ : $\%=100\times p$.
 
-1. Dans une classe de $28$ élèves, $7$ portent des lunettes. Calculer la proportion $p$ puis le pourcentage
-2. Dans un club de $\displaystyle 250$ membres, $\displaystyle 18\,\%$ sont bénévoles. Combien y a-t-il de bénévoles ?
+1. Dans une classe de $28$ élèves, $7$ portent des lunettes. Calculer la proportion $p$ puis le pourcentage.
+2. Dans un club de $250$ membres, $18\,\%$ sont bénévoles. Combien y a-t-il de bénévoles ?
 3. Dans une ville de $1200$ habitants, $312$ sont mineurs. Quel est le pourcentage de mineurs ?
 4. Dans un sondage, la proportion de réponses « oui » est $p=0{,}075$. Sur $2000$ réponses, combien y a-t-il de « oui » ?
-5. Dans une entreprise de $80$ employés, $12$ sont en télétravail. Donner $p$ sous forme de fraction simplifiée puis le pourcentage
+5. Dans une entreprise de $80$ employés, $12$ sont en télétravail. Donner $p$ sous forme de fraction simplifiée puis le pourcentage.
 
 Étapes:
 
@@ -392,11 +140,11 @@ $p=\dfrac{n}{N}$ puis $\%=100p$
 :::
 
 ::: etape Calculer la proportion
-- $\displaystyle p=\dfrac{7}{28}=\dfrac{1}{4}=0{,}25$
+- $p=\dfrac{7}{28}=\dfrac{1}{4}=0{,}25$
 :::
 
 ::: etape Convertir en pourcentage
-- $\displaystyle 0{,}25\times 100=25\,\%$
+- $0{,}25\times 100=25\,\%$
 :::
 
 ::: resultat
@@ -410,15 +158,15 @@ $$n=\dfrac{\%}{100}\times N$$
 :::
 
 ::: etape Passer en proportion
-- $\displaystyle 18\,\% = 0{,}18$
+- $18\,\% = 0{,}18$
 :::
 
 ::: etape Calculer l'effectif
-- $\displaystyle n=0{,}18\times 250=45$
+- $n=0{,}18\times 250=45$
 :::
 
 ::: resultat
-$\displaystyle 45$ bénévoles
+$45$ bénévoles
 :::
 
 ## Question 3 : Retrouver un pourcentage à partir d'un effectif
@@ -428,16 +176,16 @@ $p=\dfrac{n}{N}$ puis $\%=100p$
 :::
 
 ::: etape Proportion
-- $\displaystyle p=\dfrac{312}{1200}=\dfrac{13}{50}=0{,}26$
+- $p=\dfrac{312}{1200}=\dfrac{13}{50}=0{,}26$
 - (Simplification : $\dfrac{312}{1200}=\dfrac{13}{50}$ en divisant numérateur et dénominateur par $24$)
 :::
 
 ::: etape Pourcentage
-- $\displaystyle 0{,}26\times 100=26\,\%$
+- $0{,}26\times 100=26\,\%$
 :::
 
 ::: resultat
-$\displaystyle 26\,\%$ de mineurs
+$26\,\%$ de mineurs
 :::
 
 ## Question 4 : Retrouver un effectif à partir d'une proportion
@@ -447,25 +195,25 @@ $$n=p\times N$$
 :::
 
 ::: etape Calculer
-- $\displaystyle n=0{,}075\times 2000=150$
+- $n=0{,}075\times 2000=150$
 :::
 
 ::: resultat
-$\displaystyle 150$ réponses « oui »
+$150$ réponses « oui »
 :::
 
 ## Question 5 : Proportion (fraction) et pourcentage
 
 ::: methode
-$\displaystyle p=\dfrac{n}{N}$ puis simplifier
+$p=\dfrac{n}{N}$ puis simplifier
 :::
 
 ::: etape Proportion
-- $\displaystyle p=\dfrac{12}{80}$
+- $p=\dfrac{12}{80}$
 :::
 
 ::: etape Simplifier la fraction
-- $\displaystyle \dfrac{12}{80}=\dfrac{3}{20}$
+- $\dfrac{12}{80}=\dfrac{3}{20}$
 :::
 
 ::: etape Pourcentage
@@ -476,17 +224,375 @@ $\displaystyle p=\dfrac{n}{N}$ puis simplifier
 $p=\dfrac{3}{20}=0{,}15$ et $15\,\%$
 :::
 
+::: attention Erreur fréquente
+Calculer avec le pourcentage au lieu de la proportion : $18\,\%$ de $250$ se calcule avec $0{,}18$ ; avec $18$, on trouverait $4\,500$ bénévoles pour un club de $250$ membres.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $p=\dfrac{7}{28}=0{,}25$ donc $25\,\%$
-2. $\displaystyle 45$ bénévoles
-3. $\displaystyle 26\,\%$
-4. $\displaystyle 150$
+2. $45$ bénévoles
+3. $26\,\%$
+4. $150$
 5. $p=\dfrac{3}{20}=0{,}15$ donc $15\,\%$
 
 ===
 
-=== Entraînement - Comparer deux séries - Position et dispersion
+=== Découverte - Transformer une série grâce à la linéarité de la moyenne
+Id: 1988
+Difficulté: easy
+
+Énoncé: <!-- optitab:1 -->
+Si une série est transformée par $y=ax+b$, alors la moyenne se transforme de la même façon : $\bar{y}=a\bar{x}+b$.
+
+1. Une classe a une moyenne $\bar{x}=11{,}8$. On ajoute $1{,}5$ à toutes les notes. Quelle est la nouvelle moyenne ?
+2. Une série a une moyenne $\bar{x}=6$. On multiplie toutes les valeurs par $3$. Quelle est la nouvelle moyenne ?
+3. La température est convertie de Celsius vers Fahrenheit par $F=1{,}8C+32$. Si la moyenne en Celsius vaut $18^\circ$C, quelle est la moyenne en Fahrenheit ?
+4. Une série transformée par $y=x-4$ a une moyenne $\bar{y}=9$. Quelle était la moyenne $\bar{x}$ ?
+5. Une série a une moyenne $\bar{x}=50$. On applique une baisse de $20\,\%$ à toutes les valeurs. Quelle est la nouvelle moyenne ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Ajouter $1{,}5$
+
+::: methode
+$$\bar{y}=\bar{x}+1{,}5$$
+:::
+
+::: etape Calcul
+$$\bar{y}=11{,}8+1{,}5=13{,}3$$
+:::
+
+::: resultat
+$$13{,}3$$
+:::
+
+## Question 2 : Multiplier par $3$
+
+::: methode
+$$\bar{y}=3\bar{x}$$
+:::
+
+::: etape Calcul
+$$\bar{y}=3\times 6=18$$
+:::
+
+::: resultat
+$$18$$
+:::
+
+## Question 3 : Conversion en Fahrenheit
+
+::: methode
+$$\overline{F}=1{,}8\overline{C}+32$$
+:::
+
+::: etape Calcul
+$$\overline{F}=1{,}8\times 18+32=32{,}4+32=64{,}4$$
+:::
+
+::: resultat
+$64{,}4^\circ$F
+:::
+
+## Question 4 : Retrouver $\bar{x}$
+
+::: methode
+$$\bar{y}=\bar{x}-4$$
+:::
+
+::: etape Calcul
+$9=\bar{x}-4$ donc $\bar{x}=13$
+:::
+
+::: resultat
+$$\bar{x}=13$$
+:::
+
+## Question 5 : Baisse de $20\,\%$
+
+::: methode
+Une baisse de $20\,\%$ correspond à $a=0{,}8$
+:::
+
+::: etape Calcul
+$$\bar{y}=0{,}8\times 50=40$$
+:::
+
+::: resultat
+$$40$$
+:::
+
+::: attention Erreur fréquente
+Oublier une partie de la transformation : pour $F = 1{,}8C + 32$, la moyenne est multipliée par $1{,}8$ **puis** augmentée de $32$ ; avec la multiplication seule, on trouverait $32{,}4$ au lieu de $64{,}4$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $13{,}3$
+2. $18$
+3. $64{,}4^\circ$F
+4. $\bar{x}=13$
+5. $40$
+
+===
+
+=== Entraînement - Calculer des moyennes pondérées
+Id: 1987
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+Calculer des moyennes pondérées.
+
+Rappel : si les valeurs $x_1, \ldots, x_p$ ont pour effectifs (ou coefficients) $n_1, \ldots, n_p$, alors
+
+$$\bar{x}=\dfrac{n_1x_1 + \cdots + n_px_p}{n_1 + \cdots + n_p}.$$
+
+1. Notes d’un contrôle : $8$ ($2$ élèves), $10$ ($6$ élèves), $12$ ($7$ élèves), $15$ ($5$ élèves). Calculer la moyenne de la classe.
+2. On achète $3$ kg de fruits à $2$ €/kg, $5$ kg à $1{,}5$ €/kg et $2$ kg à $3$ €/kg. Calculer le prix moyen d’un kilogramme.
+3. Moyenne avec coefficients : mathématiques (coefficient $4$) : $12$ ; français (coefficient $3$) : $14$ ; anglais (coefficient $2$) : $10$. Calculer la moyenne.
+4. Dans une classe, $5$ élèves ont $10$ et $x$ élèves ont $14$. La moyenne de la classe est $12$. Trouver $x$.
+5. Nombre de frères et sœurs : $0$ ($12$ élèves), $1$ ($15$ élèves), $2$ ($8$ élèves), $3$ ($5$ élèves). Calculer le nombre moyen de frères et sœurs.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Moyenne pondérée des notes
+
+::: methode
+$$\bar{x}=\dfrac{n_1x_1 + \cdots + n_px_p}{n_1 + \cdots + n_p}$$
+:::
+
+::: etape Effectif total
+- $N=2+6+7+5=20$
+:::
+
+::: etape Somme pondérée
+- $S=2\times 8+6\times 10+7\times 12+5\times 15$
+- $S=16+60+84+75=235$
+:::
+
+::: etape Moyenne
+- $\bar{x}=\dfrac{235}{20}=11{,}75$
+:::
+
+::: resultat
+$$\bar{x}=11{,}75$$
+:::
+
+## Question 2 : Prix moyen au kg
+
+::: methode
+Prix moyen = coût total / masse totale
+:::
+
+::: etape Masse totale
+- $3+5+2=10$ kg
+:::
+
+::: etape Coût total
+- $3\times 2=6$
+- $5\times 1{,}5=7{,}5$
+- $2\times 3=6$
+- Total : $19{,}5$
+:::
+
+::: etape Prix moyen
+- $\dfrac{19{,}5}{10}=1{,}95$
+:::
+
+::: resultat
+$1{,}95$ €/kg
+:::
+
+::: attention
+Le prix moyen n’est pas la moyenne des trois prix, $\dfrac{2 + 1{,}5 + 3}{3} \approx 2{,}17$ € : on pondère chaque prix par la masse achetée.
+:::
+
+## Question 3 : Moyenne avec coefficients
+
+::: methode
+$$\bar{x}=\dfrac{c_1x_1 + c_2x_2 + c_3x_3}{c_1 + c_2 + c_3}$$
+:::
+
+::: etape Somme pondérée
+- $S=4\times 12+3\times 14+2\times 10=48+42+20=110$
+:::
+
+::: etape Somme des coefficients
+- $4+3+2=9$
+:::
+
+::: etape Moyenne
+- $\bar{x}=\dfrac{110}{9}\approx 12{,}22$
+:::
+
+::: resultat
+$$\bar{x}\approx 12{,}22$$
+:::
+
+## Question 4 : Retrouver un effectif
+
+::: methode
+Écrire l'égalité de moyenne puis résoudre
+:::
+
+::: etape Équation
+- $\dfrac{5\times 10 + x\times 14}{5+x}=12$
+:::
+
+::: etape Résoudre
+- $50+14x=12(5+x)=60+12x$
+- $2x=10$ donc $x=5$
+:::
+
+::: point Vérification
+$\dfrac{5 \times 10 + 5 \times 14}{10} = \dfrac{120}{10} = 12$.
+:::
+
+::: resultat
+$$x=5$$
+:::
+
+## Question 5 : Nombre moyen de frères et sœurs
+
+::: methode
+Moyenne pondérée
+:::
+
+::: etape Effectif total
+- $N=12+15+8+5=40$
+:::
+
+::: etape Somme pondérée
+$$
+\begin{aligned}
+S &= 0\times 12+1\times 15+2\times 8+3\times 5 \\
+&= 0+15+16+15 \\
+&= 46
+\end{aligned}
+$$
+:::
+
+::: etape Moyenne
+- $\bar{x}=\dfrac{46}{40}=1{,}15$
+:::
+
+::: resultat
+$$\bar{x}=1{,}15$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $11{,}75$
+2. $1{,}95$ €/kg
+3. $\bar{x}=\dfrac{110}{9}\approx 12{,}22$
+4. $x=5$
+5. $1{,}15$
+
+===
+
+=== Entraînement - Calculer et interpréter un écart interquartile
+Id: 1989
+Difficulté: medium
+Image: v1_n174_ex1989_1_e1989_boite.png
+
+Énoncé: <!-- optitab:1 -->
+Rappel : la série étant rangée dans l’ordre croissant et comptant $N$ valeurs, $Q_1$ est la valeur dont le rang est le premier entier supérieur ou égal à $\dfrac{N}{4}$, et $Q_3$ celle dont le rang est le premier entier supérieur ou égal à $\dfrac{3N}{4}$.
+
+1. Série rangée : $5\,;\ 7\,;\ 8\,;\ 9\,;\ 10\,;\ 10\,;\ 11\,;\ 12\,;\ 14\,;\ 15\,;\ 18\,;\ 20$. Calculer $Q_1$, $Q_3$ et l’écart interquartile.
+2. Série rangée : $2\,;\ 3\,;\ 3\,;\ 4\,;\ 5\,;\ 6\,;\ 7\,;\ 8\,;\ 8\,;\ 9$. Calculer $Q_1$, $Q_3$ et l’écart interquartile.
+3. Les tailles des élèves d’une classe ont pour quartiles $Q_1 = 160$ cm et $Q_3 = 172$ cm. Calculer l’écart interquartile et l’interpréter.
+4. Deux séries ont pour quartiles : série A, $Q_1 = 10$ et $Q_3 = 14$ ; série B, $Q_1 = 8$ et $Q_3 = 16$. Quelle série est la plus dispersée au sens de l’écart interquartile ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Série de 12 valeurs
+
+::: methode
+Calculer $\dfrac{N}{4}$ et $\dfrac{3N}{4}$, prendre le premier entier supérieur ou égal, puis lire la valeur de ce rang.
+:::
+
+::: etape Rang de $Q_1$
+$N = 12$ et $\dfrac{12}{4} = 3$ : $Q_1$ est la $3^{e}$ valeur, $Q_1 = 8$.
+:::
+
+::: etape Rang de $Q_3$
+$\dfrac{3 \times 12}{4} = 9$ : $Q_3$ est la $9^{e}$ valeur, $Q_3 = 14$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$Q_1 = 8$ ; $Q_3 = 14$ ; écart interquartile $14 - 8 = 6$.
+:::
+
+## Question 2 : Série de 10 valeurs
+
+::: methode
+Même démarche ; ici $\dfrac{N}{4}$ n’est pas entier.
+:::
+
+::: etape Rang de $Q_1$
+$\dfrac{10}{4} = 2{,}5$ : le premier entier supérieur ou égal est $3$, donc $Q_1$ est la $3^{e}$ valeur, $Q_1 = 3$.
+:::
+
+::: etape Rang de $Q_3$
+$\dfrac{3 \times 10}{4} = 7{,}5$ : on prend le rang $8$, donc $Q_3 = 8$.
+:::
+
+::: resultat
+$Q_1 = 3$ ; $Q_3 = 8$ ; écart interquartile $8 - 3 = 5$.
+:::
+
+::: attention
+On n’arrondit pas au plus proche : $2{,}5$ donne le rang $3$, et $2{,}25$ donnerait aussi le rang $3$.
+:::
+
+## Question 3 : Interpréter un écart interquartile
+
+::: methode
+Entre $Q_1$ et $Q_3$ se trouve environ la moitié centrale des valeurs.
+:::
+
+::: etape Calcul
+$172 - 160 = 12$ cm.
+:::
+
+::: resultat
+L’écart interquartile vaut $12$ cm : environ la moitié des élèves (ceux du « milieu ») ont une taille comprise entre $160$ cm et $172$ cm, intervalle de $12$ cm.
+:::
+
+## Question 4 : Comparer deux dispersions
+
+::: methode
+Calculer l’écart interquartile de chaque série : le plus grand indique la série la plus dispersée.
+:::
+
+::: etape Série A
+$14 - 10 = 4$.
+:::
+
+::: etape Série B
+$16 - 8 = 8$.
+:::
+
+::: resultat
+$8 \gt 4$ : la série B est la plus dispersée (sa moitié centrale est deux fois plus étalée).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $Q_1 = 8$ ; $Q_3 = 14$ ; écart interquartile $6$.
+2. $Q_1 = 3$ ; $Q_3 = 8$ ; écart interquartile $5$.
+3. $12$ cm : environ la moitié centrale des tailles est comprise entre $160$ et $172$ cm.
+4. La série B (écart interquartile $8$ contre $4$).
+
+===
+
+=== Entraînement - Comparer deux groupes par la position et la dispersion
 Id: 3759
 Difficulté: medium
 Image: v1_n174_ex3759_1_groupes_AB.png
@@ -636,13 +742,13 @@ Solution:
 
 ===
 
-=== Entraînement - Contrôle qualité - Fréquences, effectifs cumulés et indicateurs
+=== Entraînement - Contrôle qualité : fréquences, quartiles et moyenne
 Id: 1977
 Difficulté: medium
 Image: v1_n174_ex1977_1_batons_masses.png
 
 Énoncé: <!-- optitab:1 -->
-Un contrôle qualité porte sur $200$ sachets de fruits secs annoncés à $250$ g. On a mesuré la masse de chaque sachet.
+Un contrôle qualité porte sur $200$ sachets de fruits secs annoncés à $250$ g. On a mesuré la masse de chaque sachet.
 
 | Masse (g) | Effectif |
 |---|---|
@@ -657,7 +763,7 @@ Un contrôle qualité porte sur $200$ sachets de fruits secs annoncés à $250$ 
 | $252$ | $6$ |
 
 1. Calculer la fréquence de chaque masse, puis les effectifs cumulés croissants.
-2. Quel pourcentage des sachets pèse moins de $250$ g ? Quel pourcentage pèse entre $249$ g et $251$ g (bornes incluses) ?
+2. Quel pourcentage des sachets pèse moins de $250$ g ? Quel pourcentage pèse entre $249$ g et $251$ g (bornes incluses) ?
 3. Déterminer la médiane et les quartiles de la série.
 4. Calculer la masse moyenne d’un sachet. On pourra d’abord calculer la moyenne des écarts $x - 250$.
 5. Représenter la série par un diagramme en bâtons.
@@ -672,8 +778,8 @@ Fréquence : $f_i = \dfrac{n_i}{N}$ avec $N = 200$ ; effectif cumulé : somme de
 :::
 
 ::: etape Exemples de calcul
-- Pour $248$ g : $f = \dfrac{2}{200} = 0{,}01$.
-- Pour $250$ g : $f = \dfrac{52}{200} = 0{,}26$ ; effectif cumulé $2 + 8 + 18 + 34 + 52 = 114$.
+- Pour $248$ g : $f = \dfrac{2}{200} = 0{,}01$.
+- Pour $250$ g : $f = \dfrac{52}{200} = 0{,}26$ ; effectif cumulé $2 + 8 + 18 + 34 + 52 = 114$.
 :::
 
 ::: resultat
@@ -709,7 +815,7 @@ $18 + 34 + 52 + 40 + 26 = 170$ sachets. $\dfrac{170}{200} = 0{,}85$, soit $85\,\
 :::
 
 ::: resultat
-$31\,\%$ des sachets pèsent moins de $250$ g ; $85\,\%$ pèsent entre $249$ et $251$ g.
+$31\,\%$ des sachets pèsent moins de $250$ g ; $85\,\%$ pèsent entre $249$ et $251$ g.
 :::
 
 ## Question 3 : Médiane et quartiles
@@ -719,16 +825,16 @@ Repérer les rangs utiles, puis lire dans la colonne des effectifs cumulés la m
 :::
 
 ::: etape Médiane
-$N = 200$ est pair : moyenne des valeurs de rangs $100$ et $101$. Les rangs $63$ à $114$ correspondent à $250$ g, donc $\mathrm{Me} = 250$ g.
+$N = 200$ est pair : moyenne des valeurs de rangs $100$ et $101$. Les rangs $63$ à $114$ correspondent à $250$ g, donc $\mathrm{Me} = 250$ g.
 :::
 
 ::: etape Quartiles
-- $\dfrac{200}{4} = 50$ : rang $50$, compris entre $29$ et $62$, donc $Q_1 = 249{,}5$ g.
-- $\dfrac{3 \times 200}{4} = 150$ : rang $150$, compris entre $115$ et $154$, donc $Q_3 = 250{,}5$ g.
+- $\dfrac{200}{4} = 50$ : rang $50$, compris entre $29$ et $62$, donc $Q_1 = 249{,}5$ g.
+- $\dfrac{3 \times 200}{4} = 150$ : rang $150$, compris entre $115$ et $154$, donc $Q_3 = 250{,}5$ g.
 :::
 
 ::: resultat
-$\mathrm{Me} = 250$ g ; $Q_1 = 249{,}5$ g ; $Q_3 = 250{,}5$ g (écart interquartile $1$ g).
+$\mathrm{Me} = 250$ g ; $Q_1 = 249{,}5$ g ; $Q_3 = 250{,}5$ g (écart interquartile $1$ g).
 :::
 
 ## Question 4 : Masse moyenne
@@ -759,11 +865,11 @@ donc $\bar{y} = \dfrac{28}{200} = 0{,}14$.
 :::
 
 ::: etape Retour aux masses
-$\bar{x} = \bar{y} + 250 = 250{,}14$ g.
+$\bar{x} = \bar{y} + 250 = 250{,}14$ g.
 :::
 
 ::: resultat
-La masse moyenne d’un sachet est $250{,}14$ g.
+La masse moyenne d’un sachet est $250{,}14$ g.
 :::
 
 ## Question 5 : Diagramme en bâtons
@@ -775,129 +881,460 @@ Les masses sont des valeurs isolées : un bâton par masse, de hauteur égale à
 [IMAGE_1]
 
 ::: resultat
-La série est presque symétrique autour de $250$ g, où se trouve le plus grand effectif ($52$).
+La série est presque symétrique autour de $250$ g, où se trouve le plus grand effectif ($52$).
+:::
+
+::: attention Erreur fréquente
+Faire la moyenne des neuf masses sans les effectifs : on trouverait $250$ g, alors que la moyenne pondérée par les effectifs vaut $250{,}14$ g.
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. Fréquences : $0{,}01$ ; $0{,}04$ ; $0{,}09$ ; $0{,}17$ ; $0{,}26$ ; $0{,}20$ ; $0{,}13$ ; $0{,}07$ ; $0{,}03$. Effectifs cumulés : $2$ ; $10$ ; $28$ ; $62$ ; $114$ ; $154$ ; $180$ ; $194$ ; $200$.
-2. Moins de $250$ g : $31\,\%$ ; entre $249$ et $251$ g : $85\,\%$.
-3. $\mathrm{Me} = 250$ g ; $Q_1 = 249{,}5$ g ; $Q_3 = 250{,}5$ g.
-4. $\bar{x} = 250{,}14$ g.
+2. Moins de $250$ g : $31\,\%$ ; entre $249$ et $251$ g : $85\,\%$.
+3. $\mathrm{Me} = 250$ g ; $Q_1 = 249{,}5$ g ; $Q_3 = 250{,}5$ g.
+4. $\bar{x} = 250{,}14$ g.
 5. Diagramme en bâtons : un bâton par masse, de hauteur l’effectif.
 
 ===
 
-=== Entraînement - Fréquences données - Retrouver les effectifs
-Id: 1979
-Difficulté: easy
-Image: v1_n174_ex1979_1_hist_appels.png
+=== Entraînement - Déterminer une évolution réciproque
+Id: 1986
+Difficulté: medium
+Image: v1_n174_ex1986_1_e1986_reciproque.png
 
 Énoncé: <!-- optitab:1 -->
-Un service client a relevé la durée (en minutes) de $50$ appels téléphoniques. Le tableau donne la fréquence de chaque classe de durées.
+Si une évolution a pour coefficient $C$, l'évolution réciproque a pour coefficient $\dfrac{1}{C}$, et son taux vaut $t_{\mathrm{rec}}=\dfrac{1}{C}-1$.
 
-| Durée (min) | $[0\,;2[$ | $[2\,;4[$ | $[4\,;6[$ | $[6\,;8[$ | $[8\,;10[$ |
-|---|---|---|---|---|---|
-| Fréquence | $0{,}12$ | $0{,}28$ | $0{,}30$ | $0{,}20$ | $0{,}10$ |
-
-1. Calculer l’effectif de chaque classe.
-2. Quel pourcentage des appels dure moins de $4$ minutes ? au moins $6$ minutes ?
-3. Estimer la durée moyenne d’un appel en utilisant le centre de chaque classe.
-4. Représenter la série par un histogramme des effectifs.
+1. Après une hausse de $25\,\%$, quel taux faut-il appliquer pour revenir à la valeur initiale ?
+2. Après une baisse de $30\,\%$, quel taux faut-il appliquer pour revenir à la valeur initiale ?
+3. Après une hausse de $12\,\%$, quel est le taux réciproque ?
+4. Une quantité passe de $500$ à $420$.
+   - a) Calculer le taux d’évolution.
+   - b) Calculer le taux de l’évolution réciproque.
+5. Expliquer pourquoi appliquer une évolution puis son évolution réciproque ramène à la valeur de départ.
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : Effectifs
+## Question 1 : Hausse de $25\,\%$
 
 ::: methode
-Effectif d’une classe : $n_i = f_i \times N$, avec $N = 50$.
+$C=1{,}25$ puis $C_{\mathrm{rec}}=\dfrac{1}{1{,}25}$
 :::
 
-::: etape Calculs
-- $[0\,;2[$ : $0{,}12 \times 50 = 6$
-- $[2\,;4[$ : $0{,}28 \times 50 = 14$
-- $[4\,;6[$ : $0{,}30 \times 50 = 15$
-- $[6\,;8[$ : $0{,}20 \times 50 = 10$
-- $[8\,;10[$ : $0{,}10 \times 50 = 5$
+::: etape Coefficient réciproque
+- $\dfrac{1}{1{,}25}=\dfrac{100}{125}=0{,}8$
 :::
 
-::: point Vérification
-$6 + 14 + 15 + 10 + 5 = 50$ : on retrouve l’effectif total.
+::: etape Taux réciproque
+- $t_{\mathrm{rec}}=0{,}8-1=-0{,}2=-20\,\%$
 :::
 
 ::: resultat
-Effectifs : $6$, $14$, $15$, $10$ et $5$.
+Il faut baisser de $20\,\%$
 :::
 
-## Question 2 : Pourcentages
+## Question 2 : Baisse de $30\,\%$
 
 ::: methode
-On additionne les fréquences des classes concernées.
+$C=0{,}70$ puis $C_{\mathrm{rec}}=\dfrac{1}{0{,}70}$
 :::
 
-::: etape Moins de 4 minutes
-Classes $[0\,;2[$ et $[2\,;4[$ : $0{,}12 + 0{,}28 = 0{,}40$, soit $40\,\%$.
+::: etape Coefficient réciproque
+- $\dfrac{1}{0{,}70}=\dfrac{10}{7}\approx 1{,}4286$
 :::
 
-::: etape Au moins 6 minutes
-Classes $[6\,;8[$ et $[8\,;10[$ : $0{,}20 + 0{,}10 = 0{,}30$, soit $30\,\%$.
-:::
-
-::: resultat
-$40\,\%$ des appels durent moins de $4$ min et $30\,\%$ au moins $6$ min.
-:::
-
-## Question 3 : Durée moyenne
-
-::: methode
-Dans chaque classe, on remplace les durées par le centre de la classe, puis on calcule une moyenne pondérée.
-:::
-
-::: etape Centres des classes
-$1$ ; $3$ ; $5$ ; $7$ ; $9$.
-:::
-
-::: etape Moyenne pondérée
+::: etape Taux réciproque
 $$
 \begin{aligned}
-\bar{x} &\approx \frac{6 \times 1 + 14 \times 3 + 15 \times 5 + 10 \times 7 + 5 \times 9}{50} \\
-&= \frac{6 + 42 + 75 + 70 + 45}{50} \\
-&= \frac{238}{50} = 4{,}76
+t_{\mathrm{rec}} &= \dfrac{10}{7}-1 \\
+&= \dfrac{3}{7}\approx 0{,}4286
 \end{aligned}
 $$
-:::
-
-::: resultat
-Un appel dure en moyenne environ $4{,}76$ minutes (environ $4$ min $46$ s).
-:::
-
-::: attention
-Ce n’est qu’une **estimation** : on ne connaît pas les durées exactes à l’intérieur de chaque classe.
-:::
-
-## Question 4 : Histogramme
-
-::: methode
-Les classes ont toutes la même amplitude ($2$ min) : les rectangles, accolés, ont une hauteur égale à l’effectif.
 :::
 
 [IMAGE_1]
 
 ::: resultat
-Cinq rectangles accolés de bases $[0\,;2[$, …, $[8\,;10[$ et de hauteurs $6$, $14$, $15$, $10$, $5$.
+Il faut augmenter d'environ $42{,}9\,\%$
+:::
+
+## Question 3 : Hausse de $12\,\%$
+
+::: methode
+$C=1{,}12$ puis $\dfrac{1}{1{,}12}=\dfrac{100}{112}=\dfrac{25}{28}$
+:::
+
+::: etape Coefficient réciproque
+- $C_{\mathrm{rec}}=\dfrac{25}{28}\approx 0{,}892857$
+:::
+
+::: etape Taux réciproque
+$$
+\begin{aligned}
+t_{\mathrm{rec}} &= \dfrac{25}{28}-1 \\
+&= -\dfrac{3}{28}\approx -0{,}1071
+\end{aligned}
+$$
+:::
+
+::: resultat
+Baisse d'environ $10{,}7\,\%$
+:::
+
+## Question 4 : De $500$ à $420$
+
+::: methode
+(a) $t=\dfrac{V_1-V_0}{V_0}$ ; (b) $C=\dfrac{V_1}{V_0}$ puis $t_{\mathrm{rec}}=\dfrac{1}{C}-1$
+:::
+
+::: etape Taux d'évolution
+$$
+\begin{aligned}
+t &= \dfrac{420-500}{500} \\
+&= \dfrac{-80}{500} \\
+&= -0{,}16 \\
+&= -16\,\%
+\end{aligned}
+$$
+:::
+
+::: etape Coefficient
+- $C=\dfrac{420}{500}=0{,}84$
+:::
+
+::: etape Taux réciproque
+$$
+\begin{aligned}
+t_{\mathrm{rec}} &= \dfrac{1}{0{,}84}-1 \\
+&= \dfrac{25}{21}-1 \\
+&= \dfrac{4}{21}\approx 0{,}1905
+\end{aligned}
+$$
+:::
+
+::: resultat
+$t=-16\,\%$ et $t_{\mathrm{rec}}\approx +19{,}0\,\%$
+:::
+
+## Question 5 : Pourquoi on revient à la valeur initiale ?
+
+::: methode
+Raisonner avec les coefficients
+:::
+
+::: etape Évolution puis réciproque
+- Après la 1re évolution : $V_1=CV_0$
+- Après l'évolution réciproque : $V_2=\dfrac{1}{C}V_1=\dfrac{1}{C}\times CV_0=V_0$
+:::
+
+::: resultat
+On retrouve bien la valeur initiale
+:::
+
+::: attention Erreur fréquente
+Croire que la réciproque d’une hausse de $25\,\%$ est une baisse de $25\,\%$ : $1{,}25 \times 0{,}75 = 0{,}9375$, on ne reviendrait pas au départ. Le coefficient réciproque est $\dfrac{1}{1{,}25} = 0{,}8$, soit une baisse de $20\,\%$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Effectifs : $6$ ; $14$ ; $15$ ; $10$ ; $5$.
-2. Moins de $4$ min : $40\,\%$ ; au moins $6$ min : $30\,\%$.
-3. $\bar{x} \approx \dfrac{238}{50} = 4{,}76$ min.
-4. Histogramme : rectangles accolés de hauteurs $6$, $14$, $15$, $10$, $5$.
+1. $-20\,\%$
+2. Environ $+42{,}9\,\%$
+3. Environ $-10{,}7\,\%$
+4. $t=-16\,\%$ et $t_{\mathrm{rec}}\approx +19{,}0\,\%$
+5. Car $C\times \dfrac{1}{C}=1$ donc on revient à $V_0$
 
 ===
 
-=== Entraînement - Médiane et écart interquartile - Plusieurs séries
+=== Entraînement - Enchaîner des évolutions successives
+Id: 1985
+Difficulté: medium
+Image: v1_n174_ex1985_1_e1985_chaine.png,v1_n174_ex1985_2_e1985_salaire.png
+
+Énoncé: <!-- optitab:1 -->
+Pour des évolutions successives de taux $t_1,t_2,\ldots$ on multiplie les coefficients : $C_{\mathrm{global}}=(1+t_1)(1+t_2)\cdots$. Puis $t_{\mathrm{global}}=C_{\mathrm{global}}-1$.
+
+1. Hausse de $20\,\%$ puis baisse de $15\,\%$ : calculer $C_{\mathrm{global}}$ puis $t_{\mathrm{global}}$.
+2. Baisse de $10\,\%$ puis hausse de $10\,\%$ : calculer $t_{\mathrm{global}}$.
+3. Un salaire de $1500$ augmente de $5\,\%$ par an pendant 3 ans. Calculer le coefficient global puis le salaire final.
+4. Baisse de $30\,\%$ puis baisse de $20\,\%$ : calculer le taux global.
+5. Hausse de $8\,\%$ puis hausse de $12\,\%$ : calculer le taux global.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $+20\,\%$ puis $-15\,\%$
+
+::: methode
+$$C_{\mathrm{global}}=1{,}20\times 0{,}85$$
+:::
+
+::: etape Coefficient global
+- $C_{\mathrm{global}}=1{,}20\times 0{,}85=1{,}02$
+:::
+
+::: etape Taux global
+- $t_{\mathrm{global}}=1{,}02-1=0{,}02=2\,\%$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$t_{\mathrm{global}}=2\,\%$$
+:::
+
+## Question 2 : $-10\,\%$ puis $+10\,\%$
+
+::: methode
+$$C_{\mathrm{global}}=0{,}90\times 1{,}10$$
+:::
+
+::: etape Calcul
+$C_{\mathrm{global}}=0{,}99$ donc $t_{\mathrm{global}}=-0{,}01=-1\,\%$
+:::
+
+::: resultat
+$$-1\,\%$$
+:::
+
+## Question 3 : $+5\,\%$ par an pendant 3 ans
+
+::: methode
+$C_{\mathrm{global}}=1{,}05^3$ puis $V_1=V_0\times C_{\mathrm{global}}$
+:::
+
+::: etape Coefficient global
+- $1{,}05^2=1{,}1025$ puis $1{,}05^3=1{,}1025\times 1{,}05=1{,}157625$
+:::
+
+::: etape Salaire final
+- $1500\times 1{,}157625=1736{,}4375$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Salaire final $\approx 1736{,}44$ (arrondi au centime)
+:::
+
+## Question 4 : $-30\,\%$ puis $-20\,\%$
+
+::: methode
+$$C_{\mathrm{global}}=0{,}70\times 0{,}80$$
+:::
+
+::: etape Coefficient global
+- $C_{\mathrm{global}}=0{,}56$
+:::
+
+::: etape Taux global
+- $t_{\mathrm{global}}=0{,}56-1=-0{,}44=-44\,\%$
+:::
+
+::: resultat
+$$-44\,\%$$
+:::
+
+## Question 5 : $+8\,\%$ puis $+12\,\%$
+
+::: methode
+$$C_{\mathrm{global}}=1{,}08\times 1{,}12$$
+:::
+
+::: etape Coefficient global
+- $C_{\mathrm{global}}=1{,}08\times 1{,}12=1{,}2096$
+:::
+
+::: etape Taux global
+- $t_{\mathrm{global}}=1{,}2096-1=0{,}2096=20{,}96\,\%$
+:::
+
+::: resultat
+$$20{,}96\,\%$$
+:::
+
+::: attention Erreur fréquente
+Additionner les taux : une hausse de $20\,\%$ puis une baisse de $15\,\%$ ne font pas $+5\,\%$ mais $+2\,\%$, car la baisse porte sur une valeur déjà augmentée. On multiplie les coefficients.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $C_{\mathrm{global}}=1{,}02$ donc $t_{\mathrm{global}}=2\,\%$
+2. $t_{\mathrm{global}}=-1\,\%$
+3. $C_{\mathrm{global}}=1{,}157625$ et salaire final $\approx 1736{,}44$
+4. $t_{\mathrm{global}}=-44\,\%$
+5. $t_{\mathrm{global}}=20{,}96\,\%$
+
+===
+
+=== Entraînement - Lire une fonction Python : moyenne, écart type et proportion
+Id: 1991
+Difficulté: medium
+Image: v1_n174_ex1991_1_e1991_intervalle.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction Python suivante, où `L` est une liste de nombres.
+
+```python
+def stats(L):
+    n = len(L)
+    m = sum(L) / n
+    V = 0
+    for x in L:
+        V = V + (x - m)**2
+    V = V / n
+    s = V ** 0.5
+    a = m - 2*s
+    b = m + 2*s
+    c = 0
+    for x in L:
+        if a <= x <= b:
+            c = c + 1
+    prop = c / n
+    return m, s, prop
+```
+
+1. Que représentent les variables `n` et `m` ?
+2. Que représentent les variables `V` et `s` ?
+3. Que renvoie `stats([9, 9, 11, 11])` ?
+4. Que renvoie `stats([0, 0, 0, 0, 0, 10])` ? Donner des valeurs approchées au centième.
+5. Expliquer pourquoi `prop` est toujours compris entre $0$ et $1$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Interpréter `n` et `m`
+
+::: methode
+Lire chaque ligne et la traduire en langage mathématique.
+:::
+
+::: etape Ligne `n = len(L)`
+`len(L)` est la longueur de la liste : `n` est l’**effectif total** $N$ de la série.
+:::
+
+::: etape Ligne `m = sum(L) / n`
+`sum(L)` est la somme des valeurs ; divisée par l’effectif, elle donne la **moyenne** $\bar{x}$.
+:::
+
+::: resultat
+`n` est l’effectif total et `m` la moyenne de la série.
+:::
+
+## Question 2 : Interpréter `V` et `s`
+
+::: methode
+Suivre la boucle : elle additionne les carrés des écarts à la moyenne.
+:::
+
+::: etape Boucle sur `V`
+Après la boucle, `V` vaut $(x_1 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2$. La ligne `V = V / n` divise cette somme par $N$ : `V` est la moyenne des carrés des écarts à la moyenne (appelée **variance**).
+:::
+
+::: etape Ligne `s = V ** 0.5`
+`** 0.5` signifie « puissance $\dfrac{1}{2}$ », c’est-à-dire racine carrée : $s = \sqrt{V}$, c’est l’**écart type** $\sigma$.
+:::
+
+::: resultat
+`V` est la variance et `s` l’écart type de la série.
+:::
+
+## Question 3 : Exécuter `stats([9, 9, 11, 11])`
+
+::: methode
+Calculer $m$, puis $s$, puis compter les valeurs de l’intervalle $[a\,;\,b]$.
+:::
+
+::: etape Moyenne
+$$m = \frac{9 + 9 + 11 + 11}{4} = \frac{40}{4} = 10$$
+:::
+
+::: etape Variance et écart type
+Les écarts à la moyenne valent $-1$, $-1$, $1$, $1$ ; leurs carrés valent tous $1$.
+
+$$V = \frac{1 + 1 + 1 + 1}{4} = 1 \qquad s = \sqrt{1} = 1$$
+:::
+
+::: etape Proportion
+$a = 10 - 2 \times 1 = 8$ et $b = 10 + 2 \times 1 = 12$. Les quatre valeurs sont dans $[8\,;\,12]$, donc `c` vaut $4$ et `prop` vaut $\dfrac{4}{4} = 1$.
+:::
+
+::: resultat
+La fonction renvoie `(10.0, 1.0, 1.0)`, c’est-à-dire $m = 10$, $s = 1$ et une proportion de $1$ ($100\,\%$).
+:::
+
+## Question 4 : Exécuter `stats([0, 0, 0, 0, 0, 10])`
+
+::: methode
+Même démarche ; les calculs se font en fractions puis on arrondit.
+:::
+
+::: etape Moyenne
+$$m = \frac{0 \times 5 + 10}{6} = \frac{10}{6} = \frac{5}{3} \approx 1{,}67$$
+:::
+
+::: etape Variance
+Pour chacune des cinq valeurs $0$ : $\left(0 - \dfrac{5}{3}\right)^2 = \dfrac{25}{9}$. Pour la valeur $10$ : $\left(10 - \dfrac{5}{3}\right)^2 = \left(\dfrac{25}{3}\right)^2 = \dfrac{625}{9}$.
+
+$$
+\begin{aligned}
+V &= \frac{1}{6}\left(5 \times \frac{25}{9} + \frac{625}{9}\right) \\
+&= \frac{1}{6} \times \frac{750}{9} \\
+&= \frac{125}{9}
+\end{aligned}
+$$
+:::
+
+::: etape Écart type
+$$s = \sqrt{\frac{125}{9}} = \frac{5\sqrt{5}}{3} \approx 3{,}73$$
+:::
+
+::: etape Intervalle et proportion
+$a = m - 2s \approx 1{,}67 - 7{,}45 \approx -5{,}79$ et $b = m + 2s \approx 1{,}67 + 7{,}45 \approx 9{,}12$.
+
+Les cinq valeurs $0$ sont dans $[-5{,}79\,;\,9{,}12]$ ; la valeur $10$ n’y est pas car $10 \gt 9{,}12$. Donc `c` vaut $5$ et `prop` vaut $\dfrac{5}{6}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La fonction renvoie environ $(1{,}67\,;\,3{,}73\,;\,0{,}83)$ : $m = \dfrac{5}{3}$, $s = \dfrac{5\sqrt{5}}{3}$ et $\mathrm{prop} = \dfrac{5}{6}$.
+:::
+
+::: attention
+Python écrit les nombres avec un point décimal : `1.67` se lit $1{,}67$.
+:::
+
+## Question 5 : Pourquoi $0 \leqslant$ `prop` $\leqslant 1$ ?
+
+::: methode
+`c` compte des éléments de la liste.
+:::
+
+::: etape Encadrer `c`
+`c` part de $0$ et augmente de $1$ au plus une fois par valeur de la liste : $0 \leqslant c \leqslant n$.
+:::
+
+::: etape Diviser par $n$
+Comme $n \gt 0$, on peut diviser l’encadrement par $n$ : $0 \leqslant \dfrac{c}{n} \leqslant 1$.
+:::
+
+::: resultat
+`prop` $= \dfrac{c}{n}$ est une proportion : elle est toujours comprise entre $0$ et $1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `n` est l’effectif total, `m` la moyenne.
+2. `V` est la variance (moyenne des carrés des écarts à la moyenne), `s` l’écart type.
+3. $m = 10$, $s = 1$, $\mathrm{prop} = 1$.
+4. $m = \dfrac{5}{3} \approx 1{,}67$, $s = \dfrac{5\sqrt{5}}{3} \approx 3{,}73$, $\mathrm{prop} = \dfrac{5}{6} \approx 0{,}83$.
+5. $0 \leqslant c \leqslant n$ donc $0 \leqslant \dfrac{c}{n} \leqslant 1$.
+
+===
+
+=== Entraînement - Médiane et écart interquartile de trois séries
 Id: 1981
 Difficulté: medium
 Image: v1_n174_ex1981_1_boites_3series.png
@@ -1017,7 +1454,7 @@ Solution:
 
 ===
 
-=== Entraînement - Moyenne, médiane, quartiles - Deux séries
+=== Entraînement - Moyenne, médiane et quartiles de deux séries
 Id: 1980
 Difficulté: medium
 Image: v1_n174_ex1980_1_boites_AB.png
@@ -1158,248 +1595,116 @@ Solution:
 
 ===
 
-=== Entraînement - Moyenne pondérée - Tableaux d'effectifs et coefficients
-Id: 1987
-Difficulté: medium
+=== Entraînement - Retrouver des effectifs à partir des fréquences
+Id: 1979
+Difficulté: easy
+Image: v1_n174_ex1979_1_hist_appels.png
 
 Énoncé: <!-- optitab:1 -->
-Calculer des moyennes pondérées.
+Un service client a relevé la durée (en minutes) de $50$ appels téléphoniques. Le tableau donne la fréquence de chaque classe de durées.
 
-Rappel : si la valeur $\displaystyle x_i$ apparaît $\displaystyle n_i$ fois, alors $\displaystyle \bar{x}=\dfrac{\sum n_i x_i}{\sum n_i}$.
+| Durée (min) | $[0\,;2[$ | $[2\,;4[$ | $[4\,;6[$ | $[6\,;8[$ | $[8\,;10[$ |
+|---|---|---|---|---|---|
+| Fréquence | $0{,}12$ | $0{,}28$ | $0{,}30$ | $0{,}20$ | $0{,}10$ |
 
-1. Notes : $\displaystyle 8$ (2 élèves), $\displaystyle 10$ (6 élèves), $\displaystyle 12$ (7 élèves), $\displaystyle 15$ (5 élèves). Calculer la moyenne
-2. On achète $\displaystyle 3$ kg à 2 €/kg, $\displaystyle 5$ kg à 1,5 €/kg et $\displaystyle 2$ kg à 3 €/kg. Calculer le prix moyen au kg
-3. Moyenne avec coefficients : Math (coef 4) note 12 ; Français (coef 3) note 14 ; Anglais (coef 2) note 10. Calculer la moyenne
-4. Dans une classe, 5 élèves ont 10 et $\displaystyle x$ élèves ont 14. La moyenne est 12. Trouver $\displaystyle x$
-5. Nombre de frères/sœurs : 0 (12 élèves), 1 (15 élèves), 2 (8 élèves), 3 (5 élèves). Calculer la moyenne
+1. Calculer l’effectif de chaque classe.
+2. Quel pourcentage des appels dure moins de $4$ minutes ? au moins $6$ minutes ?
+3. Estimer la durée moyenne d’un appel en utilisant le centre de chaque classe.
+4. Représenter la série par un histogramme des effectifs.
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : Moyenne pondérée des notes
+## Question 1 : Effectifs
 
 ::: methode
-$$\bar{x}=\dfrac{\sum n_ix_i}{\sum n_i}$$
+Effectif d’une classe : $n_i = f_i \times N$, avec $N = 50$.
 :::
 
-::: etape Effectif total
-- $\displaystyle N=2+6+7+5=20$
+::: etape Calculs
+- $[0\,;2[$ : $0{,}12 \times 50 = 6$
+- $[2\,;4[$ : $0{,}28 \times 50 = 14$
+- $[4\,;6[$ : $0{,}30 \times 50 = 15$
+- $[6\,;8[$ : $0{,}20 \times 50 = 10$
+- $[8\,;10[$ : $0{,}10 \times 50 = 5$
 :::
 
-::: etape Somme pondérée
-- $\displaystyle S=2\times 8+6\times 10+7\times 12+5\times 15$
-- $\displaystyle S=16+60+84+75=235$
-:::
-
-::: etape Moyenne
-- $\displaystyle \bar{x}=\dfrac{235}{20}=11{,}75$
+::: point Vérification
+$6 + 14 + 15 + 10 + 5 = 50$ : on retrouve l’effectif total.
 :::
 
 ::: resultat
-$$\bar{x}=11{,}75$$
+Effectifs : $6$, $14$, $15$, $10$ et $5$.
 :::
 
-## Question 2 : Prix moyen au kg
+## Question 2 : Pourcentages
 
 ::: methode
-Prix moyen = coût total / masse totale
+On additionne les fréquences des classes concernées.
 :::
 
-::: etape Masse totale
-- $\displaystyle 3+5+2=10$ kg
+::: etape Moins de 4 minutes
+Classes $[0\,;2[$ et $[2\,;4[$ : $0{,}12 + 0{,}28 = 0{,}40$, soit $40\,\%$.
 :::
 
-::: etape Coût total
-- $\displaystyle 3\times 2=6$
-- $\displaystyle 5\times 1{,}5=7{,}5$
-- $\displaystyle 2\times 3=6$
-- Total : $\displaystyle 19{,}5$
-:::
-
-::: etape Prix moyen
-- $\displaystyle \dfrac{19{,}5}{10}=1{,}95$
+::: etape Au moins 6 minutes
+Classes $[6\,;8[$ et $[8\,;10[$ : $0{,}20 + 0{,}10 = 0{,}30$, soit $30\,\%$.
 :::
 
 ::: resultat
-$\displaystyle 1{,}95$ €/kg
+$40\,\%$ des appels durent moins de $4$ min et $30\,\%$ au moins $6$ min.
 :::
 
-## Question 3 : Moyenne avec coefficients
+## Question 3 : Durée moyenne
 
 ::: methode
-$$\bar{x}=\dfrac{\sum c_ix_i}{\sum c_i}$$
+Dans chaque classe, on remplace les durées par le centre de la classe, puis on calcule une moyenne pondérée.
 :::
 
-::: etape Somme pondérée
-- $\displaystyle S=4\times 12+3\times 14+2\times 10=48+42+20=110$
+::: etape Centres des classes
+$1$ ; $3$ ; $5$ ; $7$ ; $9$.
 :::
 
-::: etape Somme des coefficients
-- $\displaystyle 4+3+2=9$
-:::
-
-::: etape Moyenne
-- $\displaystyle \bar{x}=\dfrac{110}{9}\approx 12{,}22$
-:::
-
-::: resultat
-$$\bar{x}\approx 12{,}22$$
-:::
-
-## Question 4 : Retrouver un effectif
-
-::: methode
-Écrire l'égalité de moyenne puis résoudre
-:::
-
-::: etape Équation
-- $\displaystyle \dfrac{5\times 10 + x\times 14}{5+x}=12$
-:::
-
-::: etape Résoudre
-- $\displaystyle 50+14x=12(5+x)=60+12x$
-- $2x=10$ donc $x=5$
-:::
-
-::: resultat
-$$x=5$$
-:::
-
-## Question 5 : Moyenne du nombre de frères/sœurs
-
-::: methode
-Moyenne pondérée
-:::
-
-::: etape Effectif total
-- $\displaystyle N=12+15+8+5=40$
-:::
-
-::: etape Somme pondérée
+::: etape Moyenne pondérée
 $$
 \begin{aligned}
-S &= 0\times 12+1\times 15+2\times 8+3\times 5 \\
-&= 0+15+16+15 \\
-&= 46
+\bar{x} &\approx \frac{6 \times 1 + 14 \times 3 + 15 \times 5 + 10 \times 7 + 5 \times 9}{50} \\
+&= \frac{6 + 42 + 75 + 70 + 45}{50} \\
+&= \frac{238}{50} = 4{,}76
 \end{aligned}
 $$
 :::
 
-::: etape Moyenne
-- $\displaystyle \bar{x}=\dfrac{46}{40}=1{,}15$
-:::
-
 ::: resultat
-$$\bar{x}=1{,}15$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\displaystyle 11{,}75$
-2. $\displaystyle 1{,}95$ €/kg
-3. $\displaystyle \bar{x}=\dfrac{110}{9}\approx 12{,}22$
-4. $\displaystyle x=5$
-5. $\displaystyle 1{,}15$
-
-===
-
-=== Entraînement - Quartiles et écart interquartile - Dispersion
-Id: 1989
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Rappel : la série étant rangée dans l’ordre croissant et comptant $N$ valeurs, $Q_1$ est la valeur dont le rang est le premier entier supérieur ou égal à $\dfrac{N}{4}$, et $Q_3$ celle dont le rang est le premier entier supérieur ou égal à $\dfrac{3N}{4}$.
-
-1. Série rangée : $5\,;\ 7\,;\ 8\,;\ 9\,;\ 10\,;\ 10\,;\ 11\,;\ 12\,;\ 14\,;\ 15\,;\ 18\,;\ 20$. Calculer $Q_1$, $Q_3$ et l’écart interquartile.
-2. Série rangée : $2\,;\ 3\,;\ 3\,;\ 4\,;\ 5\,;\ 6\,;\ 7\,;\ 8\,;\ 8\,;\ 9$. Calculer $Q_1$, $Q_3$ et l’écart interquartile.
-3. Les tailles des élèves d’une classe ont pour quartiles $Q_1 = 160$ cm et $Q_3 = 172$ cm. Calculer l’écart interquartile et l’interpréter.
-4. Deux séries ont pour quartiles : série A, $Q_1 = 10$ et $Q_3 = 14$ ; série B, $Q_1 = 8$ et $Q_3 = 16$. Quelle série est la plus dispersée au sens de l’écart interquartile ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Série de 12 valeurs
-
-::: methode
-Calculer $\dfrac{N}{4}$ et $\dfrac{3N}{4}$, prendre le premier entier supérieur ou égal, puis lire la valeur de ce rang.
-:::
-
-::: etape Rang de $Q_1$
-$N = 12$ et $\dfrac{12}{4} = 3$ : $Q_1$ est la $3^{e}$ valeur, $Q_1 = 8$.
-:::
-
-::: etape Rang de $Q_3$
-$\dfrac{3 \times 12}{4} = 9$ : $Q_3$ est la $9^{e}$ valeur, $Q_3 = 14$.
-:::
-
-::: resultat
-$Q_1 = 8$ ; $Q_3 = 14$ ; écart interquartile $14 - 8 = 6$.
-:::
-
-## Question 2 : Série de 10 valeurs
-
-::: methode
-Même démarche ; ici $\dfrac{N}{4}$ n’est pas entier.
-:::
-
-::: etape Rang de $Q_1$
-$\dfrac{10}{4} = 2{,}5$ : le premier entier supérieur ou égal est $3$, donc $Q_1$ est la $3^{e}$ valeur, $Q_1 = 3$.
-:::
-
-::: etape Rang de $Q_3$
-$\dfrac{3 \times 10}{4} = 7{,}5$ : on prend le rang $8$, donc $Q_3 = 8$.
-:::
-
-::: resultat
-$Q_1 = 3$ ; $Q_3 = 8$ ; écart interquartile $8 - 3 = 5$.
+Un appel dure en moyenne environ $4{,}76$ minutes (environ $4$ min $46$ s).
 :::
 
 ::: attention
-On n’arrondit pas au plus proche : $2{,}5$ donne le rang $3$, et $2{,}25$ donnerait aussi le rang $3$.
+Ce n’est qu’une **estimation** : on ne connaît pas les durées exactes à l’intérieur de chaque classe.
 :::
 
-## Question 3 : Interpréter un écart interquartile
+## Question 4 : Histogramme
 
 ::: methode
-Entre $Q_1$ et $Q_3$ se trouve environ la moitié centrale des valeurs.
+Les classes ont toutes la même amplitude ($2$ min) : les rectangles, accolés, ont une hauteur égale à l’effectif.
 :::
 
-::: etape Calcul
-$172 - 160 = 12$ cm.
-:::
+[IMAGE_1]
 
 ::: resultat
-L’écart interquartile vaut $12$ cm : environ la moitié des élèves (ceux du « milieu ») ont une taille comprise entre $160$ cm et $172$ cm, intervalle de $12$ cm.
-:::
-
-## Question 4 : Comparer deux dispersions
-
-::: methode
-Calculer l’écart interquartile de chaque série : le plus grand indique la série la plus dispersée.
-:::
-
-::: etape Série A
-$14 - 10 = 4$.
-:::
-
-::: etape Série B
-$16 - 8 = 8$.
-:::
-
-::: resultat
-$8 \gt 4$ : la série B est la plus dispersée (sa moitié centrale est deux fois plus étalée).
+Cinq rectangles accolés de bases $[0\,;2[$, …, $[8\,;10[$ et de hauteurs $6$, $14$, $15$, $10$, $5$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $Q_1 = 8$ ; $Q_3 = 14$ ; écart interquartile $6$.
-2. $Q_1 = 3$ ; $Q_3 = 8$ ; écart interquartile $5$.
-3. $12$ cm : environ la moitié centrale des tailles est comprise entre $160$ et $172$ cm.
-4. La série B (écart interquartile $8$ contre $4$).
+1. Effectifs : $6$ ; $14$ ; $15$ ; $10$ ; $5$.
+2. Moins de $4$ min : $40\,\%$ ; au moins $6$ min : $30\,\%$.
+3. $\bar{x} \approx \dfrac{238}{50} = 4{,}76$ min.
+4. Histogramme : rectangles accolés de hauteurs $6$, $14$, $15$, $10$, $5$.
 
 ===
 
-=== Entraînement - Série groupée - Effectifs cumulés et moyenne approchée
+=== Entraînement - Série regroupée en classes : effectifs cumulés et moyenne
 Id: 1978
 Difficulté: medium
 Image: v1_n174_ex1978_1_hist_sport.png
@@ -1510,6 +1815,10 @@ Les classes ont la même amplitude ($2$ h) : les rectangles, accolés, ont pour 
 Six rectangles accolés de hauteurs $12$, $28$, $44$, $50$, $34$, $12$ ; la classe la plus fréquente est $[6\,;8[$.
 :::
 
+::: attention Erreur fréquente
+Chercher la médiane dans la classe « du milieu » du tableau : c’est le **rang** des valeurs qui compte. Les effectifs cumulés montrent que les rangs $90$ et $91$ sont dans la classe $[6\,;8[$, et non dans $[4\,;6[$.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Effectifs cumulés : $12$ ; $40$ ; $84$ ; $134$ ; $168$ ; $180$.
@@ -1520,34 +1829,35 @@ Solution:
 
 ===
 
-=== Entraînement - Taux d'évolution - Variation relative et coefficient
+=== Entraînement - Variation absolue, taux d’évolution et coefficient multiplicateur
 Id: 1984
 Difficulté: medium
+Image: v1_n174_ex1984_1_e1984_axe.png
 
 Énoncé: <!-- optitab:1 -->
-Pour une valeur initiale $\displaystyle V_0$ et une valeur finale $\displaystyle V_1$ :
+Pour une valeur initiale $V_0$ et une valeur finale $V_1$ :
 
 - Variation absolue : $V_1-V_0$ ;
 - Taux d'évolution : $t=\dfrac{V_1-V_0}{V_0}$ ;
 - Coefficient multiplicateur : $C=1+t$, et $V_1=C\times V_0$.
 
-1. Un prix passe de $80$ à $92$. Calculer la variation absolue, le taux $t$ et le coefficient $C$
-2. Une population passe de $1500$ à $1350$. Calculer la variation absolue, le taux $t$ et le coefficient $C$
-3. Une quantité diminue de $\displaystyle 12\,\%$. Donner le coefficient multiplicateur
+1. Un prix passe de $80$ à $92$. Calculer la variation absolue, le taux $t$ et le coefficient $C$.
+2. Une population passe de $1500$ à $1350$. Calculer la variation absolue, le taux $t$ et le coefficient $C$.
+3. Une quantité diminue de $12\,\%$. Donner le coefficient multiplicateur.
 4. Une valeur est multipliée par $1{,}08$. Quel est le taux d'évolution correspondant ?
-5. Une valeur augmente de $\displaystyle 30\,\%$ et devient $\displaystyle 260$. Quelle était la valeur initiale ?
+5. Une valeur augmente de $30\,\%$ et devient $260$. Quelle était la valeur initiale ?
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : De $\displaystyle 80$ à $\displaystyle 92$
+## Question 1 : De $80$ à $92$
 
 ::: methode
 $t=\dfrac{V_1-V_0}{V_0}$ et $C=1+t$
 :::
 
 ::: etape Variation absolue
-- $\displaystyle 92-80=12$
+- $92-80=12$
 :::
 
 ::: etape Taux
@@ -1555,21 +1865,21 @@ $t=\dfrac{V_1-V_0}{V_0}$ et $C=1+t$
 :::
 
 ::: etape Coefficient
-- $\displaystyle C=1+0{,}15=1{,}15$
+- $C=1+0{,}15=1{,}15$
 :::
 
 ::: resultat
 Variation $+12$, $t=15\,\%$, $C=1{,}15$
 :::
 
-## Question 2 : De $\displaystyle 1500$ à $\displaystyle 1350$
+## Question 2 : De $1500$ à $1350$
 
 ::: methode
 Même formule
 :::
 
 ::: etape Variation absolue
-- $\displaystyle 1350-1500=-150$
+- $1350-1500=-150$
 :::
 
 ::: etape Taux
@@ -1577,20 +1887,20 @@ Même formule
 :::
 
 ::: etape Coefficient
-- $\displaystyle C=1-0{,}10=0{,}90$
+- $C=1-0{,}10=0{,}90$
 :::
 
 ::: resultat
 Variation $-150$, $t=-10\,\%$, $C=0{,}90$
 :::
 
-## Question 3 : Baisse de $\displaystyle 12\,\%$
+## Question 3 : Baisse de $12\,\%$
 
 ::: methode
 $t=-0{,}12$ donc $C=1+t$
 :::
 
-::: point Calcul
+::: etape Calcul
 $$C=1-0{,}12=0{,}88$$
 :::
 
@@ -1598,18 +1908,24 @@ $$C=1-0{,}12=0{,}88$$
 Coefficient multiplicateur $0{,}88$
 :::
 
-## Question 4 : Coefficient $\displaystyle 1{,}08$
+## Question 4 : Coefficient $1{,}08$
 
 ::: methode
 $$C=1+t \Rightarrow t=C-1$$
 :::
 
-::: point Calcul
+::: etape Calcul
 $t=1{,}08-1=0{,}08$ donc $8\,\%$
 :::
 
 ::: resultat
-Hausse de $\displaystyle 8\,\%$
+Hausse de $8\,\%$
+:::
+
+[IMAGE_1]
+
+::: retenir
+Les coefficients des questions 1 à 4, placés sur un axe : $C \lt 1$ correspond à une baisse, $C \gt 1$ à une hausse, et le taux vaut $t = C - 1$.
 :::
 
 ## Question 5 : Retrouver la valeur initiale
@@ -1619,416 +1935,35 @@ $V_1=CV_0$ avec $C=1{,}30$
 :::
 
 ::: etape Coefficient
-- $\displaystyle C=1+0{,}30=1{,}30$
+- $C=1+0{,}30=1{,}30$
 :::
 
-::: etape Calculer $\displaystyle V_0$
-- $\displaystyle V_0=\dfrac{V_1}{C}=\dfrac{260}{1{,}30}=200$
+::: etape Calculer $V_0$
+- $V_0=\dfrac{V_1}{C}=\dfrac{260}{1{,}30}=200$
 :::
 
 ::: resultat
 $$V_0=200$$
 :::
 
+::: attention Erreur fréquente
+Diviser la variation par la valeur **finale** : pour $80 \to 92$, $\dfrac{12}{92}$ donnerait environ $13\,\%$ au lieu de $15\,\%$. On divise toujours par la valeur initiale.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Variation $+12$, $t=15\,\%$, $C=1{,}15$
 2. Variation $-150$, $t=-10\,\%$, $C=0{,}90$
-3. $\displaystyle C=0{,}88$
-4. $\displaystyle t=8\,\%$
-5. $\displaystyle V_0=200$
+3. $C=0{,}88$
+4. $t=8\,\%$
+5. $V_0=200$
 
 ===
 
-=== Maîtrise - Écart type - Calculer et interpréter un écart type
-Id: 1990
-Difficulté: hard
-
-Énoncé: <!-- optitab:1 -->
-Pour une série $x_1, \ldots, x_N$ de moyenne $\bar{x}$, l’écart type est
-
-$$\sigma = \sqrt{\frac{(x_1 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2}{N}}.$$
-
-1. Calculer la moyenne et l’écart type de la série $9\,;\ 9\,;\ 11\,;\ 11$.
-2. Sans calcul, donner l’écart type de la série $10\,;\ 10\,;\ 10\,;\ 10$. Justifier.
-3. Calculer l’écart type de la série $8\,;\ 8\,;\ 12\,;\ 12$, puis comparer la dispersion des séries des questions 1 et 3.
-4. Pour la série $0\,;\ 0\,;\ 0\,;\ 0\,;\ 0\,;\ 10$, calculer la moyenne $\bar{x}$ et l’écart type $\sigma$ (valeur exacte puis arrondi au centième).
-5. Pour la série de la question 4, quelle proportion des valeurs se trouve dans l’intervalle $[\bar{x} - 2\sigma\,;\,\bar{x} + 2\sigma]$ ?
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Série $9\,;\ 9\,;\ 11\,;\ 11$
-
-::: methode
-Calculer la moyenne, puis les carrés des écarts à la moyenne, leur moyenne, et enfin la racine carrée.
-:::
-
-::: etape Moyenne
-$$\bar{x} = \frac{9 + 9 + 11 + 11}{4} = \frac{40}{4} = 10$$
-:::
-
-::: etape Carrés des écarts
-Écarts : $-1$ ; $-1$ ; $1$ ; $1$. Carrés : $1$ ; $1$ ; $1$ ; $1$, de somme $4$.
-:::
-
-::: etape Écart type
-$$\sigma = \sqrt{\frac{4}{4}} = \sqrt{1} = 1$$
-:::
-
-::: resultat
-$\bar{x} = 10$ et $\sigma = 1$.
-:::
-
-## Question 2 : Série constante
-
-::: methode
-Si toutes les valeurs sont égales, elles sont toutes égales à la moyenne.
-:::
-
-::: etape Écarts
-$\bar{x} = 10$ et tous les écarts $x_i - 10$ sont nuls, donc la somme des carrés est nulle.
-:::
-
-::: resultat
-$\sigma = 0$ : une série sans dispersion a un écart type nul.
-:::
-
-## Question 3 : Série $8\,;\ 8\,;\ 12\,;\ 12$
-
-::: methode
-Même démarche qu’à la question 1.
-:::
-
-::: etape Moyenne et carrés des écarts
-$\bar{x} = \dfrac{40}{4} = 10$. Écarts : $-2$ ; $-2$ ; $2$ ; $2$ ; carrés : $4$ ; $4$ ; $4$ ; $4$, de somme $16$.
-:::
-
-::: etape Écart type
-$$\sigma = \sqrt{\frac{16}{4}} = \sqrt{4} = 2$$
-:::
-
-::: resultat
-$\sigma = 2 \gt 1$ : les deux séries ont la même moyenne $10$, mais la série $8\,;\ 8\,;\ 12\,;\ 12$ est deux fois plus dispersée autour de sa moyenne.
-:::
-
-## Question 4 : Série $0\,;\ 0\,;\ 0\,;\ 0\,;\ 0\,;\ 10$
-
-::: methode
-Travailler en fractions pour obtenir une valeur exacte.
-:::
-
-::: etape Moyenne
-$$\bar{x} = \frac{5 \times 0 + 10}{6} = \frac{10}{6} = \frac{5}{3} \approx 1{,}67$$
-:::
-
-::: etape Carrés des écarts
-- Pour chaque $0$ : $\left(0 - \dfrac{5}{3}\right)^2 = \dfrac{25}{9}$, cinq fois.
-- Pour $10$ : $\left(10 - \dfrac{5}{3}\right)^2 = \left(\dfrac{25}{3}\right)^2 = \dfrac{625}{9}$.
-
-$$5 \times \frac{25}{9} + \frac{625}{9} = \frac{750}{9}$$
-:::
-
-::: etape Écart type
-$$
-\begin{aligned}
-\sigma &= \sqrt{\frac{1}{6} \times \frac{750}{9}} = \sqrt{\frac{125}{9}} \\
-&= \frac{\sqrt{125}}{3} = \frac{5\sqrt{5}}{3} \approx 3{,}73
-\end{aligned}
-$$
-:::
-
-::: resultat
-$\bar{x} = \dfrac{5}{3} \approx 1{,}67$ et $\sigma = \dfrac{5\sqrt{5}}{3} \approx 3{,}73$.
-:::
-
-## Question 5 : Proportion dans $[\bar{x} - 2\sigma\,;\,\bar{x} + 2\sigma]$
-
-::: methode
-Calculer les bornes (valeurs approchées), puis compter les valeurs de la série comprises entre elles.
-:::
-
-::: etape Bornes
-$2\sigma \approx 7{,}45$, donc $\bar{x} - 2\sigma \approx 1{,}67 - 7{,}45 \approx -5{,}79$ et $\bar{x} + 2\sigma \approx 1{,}67 + 7{,}45 \approx 9{,}12$.
-:::
-
-::: etape Comptage
-Les cinq valeurs $0$ sont dans $[-5{,}79\,;\,9{,}12]$. La valeur $10$ n’y est pas, car $10 \gt 9{,}12$.
-:::
-
-::: resultat
-$5$ valeurs sur $6$ : la proportion est $\dfrac{5}{6} \approx 0{,}83$, soit environ $83\,\%$.
-:::
-
-::: attention
-Arrondir trop tôt fausse les bornes : on garde $\bar{x} = \dfrac{5}{3}$ et $\sigma = \dfrac{5\sqrt{5}}{3}$ jusqu’au calcul final.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\bar{x} = 10$ ; $\sigma = 1$.
-2. $\sigma = 0$ (tous les écarts à la moyenne sont nuls).
-3. $\sigma = 2$ : même moyenne, mais série deux fois plus dispersée.
-4. $\bar{x} = \dfrac{5}{3} \approx 1{,}67$ ; $\sigma = \dfrac{5\sqrt{5}}{3} \approx 3{,}73$.
-5. $\dfrac{5}{6} \approx 83\,\%$ des valeurs sont dans $[-5{,}79\,;\,9{,}12]$.
-
-===
-
-=== Maîtrise - Évolution réciproque - Revenir à la valeur initiale
-Id: 1986
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Si une évolution a pour coefficient $C$, l'évolution réciproque a pour coefficient $\dfrac{1}{C}$, et son taux vaut $t_{\mathrm{rec}}=\dfrac{1}{C}-1$.
-
-1. Après une hausse de $25\,\%$, quel taux faut-il appliquer pour revenir à la valeur initiale ?
-2. Après une baisse de $30\,\%$, quel taux faut-il appliquer pour revenir à la valeur initiale ?
-3. Après une hausse de $\displaystyle 12\,\%$, quel est le taux réciproque ?
-4. Une quantité passe de $500$ à $420$. (a) Calculer le taux d'évolution. (b) Calculer le taux réciproque
-5. Expliquer pourquoi appliquer une évolution puis son évolution réciproque ramène à la valeur de départ
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Hausse de $\displaystyle 25\,\%$
-
-::: methode
-$C=1{,}25$ puis $C_{\mathrm{rec}}=\dfrac{1}{1{,}25}$
-:::
-
-::: etape Coefficient réciproque
-- $\displaystyle \dfrac{1}{1{,}25}=\dfrac{100}{125}=0{,}8$
-:::
-
-::: etape Taux réciproque
-- $\displaystyle t_{\mathrm{rec}}=0{,}8-1=-0{,}2=-20\,\%$
-:::
-
-::: resultat
-Il faut baisser de $\displaystyle 20\,\%$
-:::
-
-## Question 2 : Baisse de $\displaystyle 30\,\%$
-
-::: methode
-$C=0{,}70$ puis $C_{\mathrm{rec}}=\dfrac{1}{0{,}70}$
-:::
-
-::: etape Coefficient réciproque
-- $\displaystyle \dfrac{1}{0{,}70}=\dfrac{10}{7}\approx 1{,}4286$
-:::
-
-::: etape Taux réciproque
-$$
-\begin{aligned}
-t_{\mathrm{rec}} &= \dfrac{10}{7}-1 \\
-&= \dfrac{3}{7}\approx 0{,}4286
-\end{aligned}
-$$
-:::
-
-::: resultat
-Il faut augmenter d'environ $\displaystyle 42{,}9\,\%$
-:::
-
-## Question 3 : Hausse de $\displaystyle 12\,\%$
-
-::: methode
-$C=1{,}12$ puis $\dfrac{1}{1{,}12}=\dfrac{100}{112}=\dfrac{25}{28}$
-:::
-
-::: etape Coefficient réciproque
-- $\displaystyle C_{\mathrm{rec}}=\dfrac{25}{28}\approx 0{,}892857$
-:::
-
-::: etape Taux réciproque
-$$
-\begin{aligned}
-t_{\mathrm{rec}} &= \dfrac{25}{28}-1 \\
-&= -\dfrac{3}{28}\approx -0{,}1071
-\end{aligned}
-$$
-:::
-
-::: resultat
-Baisse d'environ $\displaystyle 10{,}7\,\%$
-:::
-
-## Question 4 : De $\displaystyle 500$ à $\displaystyle 420$
-
-::: methode
-(a) $t=\dfrac{V_1-V_0}{V_0}$ ; (b) $C=\dfrac{V_1}{V_0}$ puis $t_{\mathrm{rec}}=\dfrac{1}{C}-1$
-:::
-
-::: etape Taux d'évolution
-$$
-\begin{aligned}
-t &= \dfrac{420-500}{500} \\
-&= \dfrac{-80}{500} \\
-&= -0{,}16 \\
-&= -16\,\%
-\end{aligned}
-$$
-:::
-
-::: etape Coefficient
-- $\displaystyle C=\dfrac{420}{500}=0{,}84$
-:::
-
-::: etape Taux réciproque
-$$
-\begin{aligned}
-t_{\mathrm{rec}} &= \dfrac{1}{0{,}84}-1 \\
-&= \dfrac{25}{21}-1 \\
-&= \dfrac{4}{21}\approx 0{,}1905
-\end{aligned}
-$$
-:::
-
-::: resultat
-$t=-16\,\%$ et $t_{\mathrm{rec}}\approx +19{,}0\,\%$
-:::
-
-## Question 5 : Pourquoi on revient à la valeur initiale ?
-
-::: methode
-Raisonner avec les coefficients
-:::
-
-::: etape Évolution puis réciproque
-- Après la 1re évolution : $\displaystyle V_1=CV_0$
-- Après l'évolution réciproque : $V_2=\dfrac{1}{C}V_1=\dfrac{1}{C}\times CV_0=V_0$
-:::
-
-::: resultat
-On retrouve bien la valeur initiale
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\displaystyle -20\,\%$
-2. Environ $\displaystyle +42{,}9\,\%$
-3. Environ $\displaystyle -10{,}7\,\%$
-4. $t=-16\,\%$ et $t_{\mathrm{rec}}\approx +19{,}0\,\%$
-5. Car $C\times \dfrac{1}{C}=1$ donc on revient à $V_0$
-
-===
-
-=== Maîtrise - Évolutions successives - Coefficient et taux global
-Id: 1985
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Pour des évolutions successives de taux $t_1,t_2,\ldots$ on multiplie les coefficients : $C_{\mathrm{global}}=(1+t_1)(1+t_2)\cdots$. Puis $t_{\mathrm{global}}=C_{\mathrm{global}}-1$.
-
-1. Hausse de $\displaystyle 20\,\%$ puis baisse de $\displaystyle 15\,\%$ : calculer $\displaystyle C_{\mathrm{global}}$ puis $\displaystyle t_{\mathrm{global}}$
-2. Baisse de $\displaystyle 10\,\%$ puis hausse de $\displaystyle 10\,\%$ : calculer $\displaystyle t_{\mathrm{global}}$
-3. Un salaire de $1500$ augmente de $5\,\%$ par an pendant 3 ans. Calculer le coefficient global puis le salaire final
-4. Baisse de $\displaystyle 30\,\%$ puis baisse de $\displaystyle 20\,\%$ : calculer le taux global
-5. Hausse de $\displaystyle 8\,\%$ puis hausse de $\displaystyle 12\,\%$ : calculer le taux global
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : $\displaystyle +20\,\%$ puis $\displaystyle -15\,\%$
-
-::: methode
-$$C_{\mathrm{global}}=1{,}20\times 0{,}85$$
-:::
-
-::: etape Coefficient global
-- $\displaystyle C_{\mathrm{global}}=1{,}20\times 0{,}85=1{,}02$
-:::
-
-::: etape Taux global
-- $\displaystyle t_{\mathrm{global}}=1{,}02-1=0{,}02=2\,\%$
-:::
-
-::: resultat
-$$t_{\mathrm{global}}=2\,\%$$
-:::
-
-## Question 2 : $\displaystyle -10\,\%$ puis $\displaystyle +10\,\%$
-
-::: methode
-$$C_{\mathrm{global}}=0{,}90\times 1{,}10$$
-:::
-
-::: point Calcul
-$C_{\mathrm{global}}=0{,}99$ donc $t_{\mathrm{global}}=-0{,}01=-1\,\%$
-:::
-
-::: resultat
-$$-1\,\%$$
-:::
-
-## Question 3 : $\displaystyle +5\,\%$ par an pendant 3 ans
-
-::: methode
-$C_{\mathrm{global}}=1{,}05^3$ puis $V_1=V_0\times C_{\mathrm{global}}$
-:::
-
-::: etape Coefficient global
-- $1{,}05^2=1{,}1025$ puis $1{,}05^3=1{,}1025\times 1{,}05=1{,}157625$
-:::
-
-::: etape Salaire final
-- $\displaystyle 1500\times 1{,}157625=1736{,}4375$
-:::
-
-::: resultat
-Salaire final $\approx 1736{,}44$ (arrondi au centime)
-:::
-
-## Question 4 : $\displaystyle -30\,\%$ puis $\displaystyle -20\,\%$
-
-::: methode
-$$C_{\mathrm{global}}=0{,}70\times 0{,}80$$
-:::
-
-::: etape Coefficient global
-- $\displaystyle C_{\mathrm{global}}=0{,}56$
-:::
-
-::: etape Taux global
-- $\displaystyle t_{\mathrm{global}}=0{,}56-1=-0{,}44=-44\,\%$
-:::
-
-::: resultat
-$$-44\,\%$$
-:::
-
-## Question 5 : $\displaystyle +8\,\%$ puis $\displaystyle +12\,\%$
-
-::: methode
-$$C_{\mathrm{global}}=1{,}08\times 1{,}12$$
-:::
-
-::: etape Coefficient global
-- $\displaystyle C_{\mathrm{global}}=1{,}08\times 1{,}12=1{,}2096$
-:::
-
-::: etape Taux global
-- $\displaystyle t_{\mathrm{global}}=1{,}2096-1=0{,}2096=20{,}96\,\%$
-:::
-
-::: resultat
-$$20{,}96\,\%$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $C_{\mathrm{global}}=1{,}02$ donc $t_{\mathrm{global}}=2\,\%$
-2. $\displaystyle t_{\mathrm{global}}=-1\,\%$
-3. $C_{\mathrm{global}}=1{,}157625$ et salaire final $\approx 1736{,}44$
-4. $\displaystyle t_{\mathrm{global}}=-44\,\%$
-5. $\displaystyle t_{\mathrm{global}}=20{,}96\,\%$
-
-===
-
-=== Maîtrise - Indicateurs statistiques - Vrai/Faux
+=== Entraînement - Vrai ou faux sur la moyenne, la médiane et les quartiles
 Id: 1982
 Difficulté: medium
+Image: v1_n174_ex1982_1_e1982_boite.png
 
 Énoncé: <!-- optitab:1 -->
 Un professeur a calculé quelques indicateurs sur les notes des $28$ élèves de sa classe.
@@ -2100,6 +2035,8 @@ $\dfrac{28}{4} = 7$ : $Q_1 = 10$ est la $7^{e}$ note ; $Q_3 = 15$ est la $21^{e}
 Toutes les notes de rang $7$ à $21$ sont comprises entre $10$ et $15$ : cela fait $21 - 7 + 1 = 15$ notes, et $15 \geqslant 14$, la moitié de $28$.
 :::
 
+[IMAGE_1]
+
 ::: resultat
 Vrai : au moins $15$ notes sur $28$ sont comprises entre $10$ et $15$.
 :::
@@ -2128,172 +2065,24 @@ Solution:
 
 ===
 
-=== Maîtrise - Tableau de notes - Pourcentages et moyenne de classes
-Id: 1983
-Difficulté: hard
-
-Énoncé: <!-- optitab:1 -->
-Le tableau suivant donne les notes (sur 20) d'une classe lors d'un contrôle :
-
-| **Note** | $\displaystyle 5$ | $\displaystyle 7$ | $\displaystyle 8$ | $\displaystyle 9$ | $\displaystyle 10$ | $\displaystyle 11$ | $\displaystyle 12$ | $\displaystyle 13$ | $\displaystyle 14$ | $\displaystyle 15$ | $\displaystyle 16$ |
-| **Effectif** | $\displaystyle 1$ | $\displaystyle 2$ | $\displaystyle 3$ | $\displaystyle 3$ | $\displaystyle 4$ | $\displaystyle 5$ | $\displaystyle 6$ | $\displaystyle 4$ | $\displaystyle 2$ | $\displaystyle 1$ | $\displaystyle 1$ |
-
-1. Quel est le pourcentage (à $0{,}1\,\%$ près) d'élèves ayant une note comprise entre $10$ et $14$ (valeurs incluses) ?
-2. Quel est le pourcentage (à $0{,}1\,\%$ près) d'élèves ayant une note strictement inférieure à $9$ ?
-3. Déterminer l'étendue, la médiane et les quartiles de cette série.
-4. Déterminer la moyenne de la classe sur ce contrôle.
-5. Dans une autre classe, il y a $15$ filles et $15$ garçons. La moyenne des filles est $12{,}5$ et celle des garçons $10{,}8$. Quelle est la moyenne de cette classe ?
-6. Ce contrôle était commun aux deux classes (32 élèves dans la première, 30 dans la seconde). La moyenne des $62$ élèves est $11{,}25$. Retrouver la moyenne de la première classe.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Pourcentage $\displaystyle [10;14]$
-
-::: methode
-Additionner les effectifs des notes $10,11,12,13,14$ puis diviser par $32$
-:::
-
-::: point Calcul
-$n=4+5+6+4+2=21$ donc $\dfrac{21}{32}=0{,}65625$
-:::
-
-::: resultat
-$$65{,}6\,\%$$
-:::
-
-## Question 2 : Pourcentage $\displaystyle <9$
-
-::: methode
-Notes $\displaystyle 5,7,8$
-:::
-
-::: point Calcul
-$n=1+2+3=6$ donc $\dfrac{6}{32}=0{,}1875$
-:::
-
-::: resultat
-$$18{,}8\,\%$$
-:::
-
-## Question 3 : Étendue, médiane, quartiles
-
-::: methode
-Série rangée ; $Q_1$ rang $\left\lceil \frac{n}{4}\right\rceil$, $Q_3$ rang $\left\lceil \frac{3n}{4}\right\rceil$, médiane selon $n$ pair/impair
-:::
-
-::: etape Étendue
-- $\displaystyle 16-5=11$
-:::
-
-::: etape Effectifs cumulés croissants
-| Note | $5$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ | $16$ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Eff. cumulé | $1$ | $3$ | $6$ | $9$ | $13$ | $18$ | $24$ | $28$ | $30$ | $31$ | $32$ |
-:::
-
-::: etape Rangs
-- $N=32$ est pair : la médiane est la moyenne des notes de rangs $16$ et $17$. Les rangs $14$ à $18$ valent $11$, donc $\mathrm{Me}=11$.
-- $\dfrac{32}{4}=8$ : $Q_1$ est la $8^{e}$ note ; les rangs $7$ à $9$ valent $9$, donc $Q_1=9$.
-- $\dfrac{3\times 32}{4}=24$ : $Q_3$ est la $24^{e}$ note ; les rangs $19$ à $24$ valent $12$, donc $Q_3=12$.
-:::
-
-::: resultat
-Étendue $11$ ; $\mathrm{Me}=11$ ; $Q_1=9$ ; $Q_3=12$.
-:::
-
-## Question 4 : Moyenne
-
-::: methode
-$$\bar{x}=\dfrac{\sum n_i x_i}{N}$$
-:::
-
-::: point Calcul
-$$
-\begin{aligned}
-S &= 5\times 1+7\times 2+8\times 3+9\times 3 \\
-&\quad +10\times 4+11\times 5+12\times 6+13\times 4 \\
-&\quad +14\times 2+15\times 1+16\times 1 \\
-&= 5+14+24+27+40+55+72 \\
-&\quad +52+28+15+16 = 348 \\
-\bar{x} &= \dfrac{S}{32} = \dfrac{348}{32} \\
-&= 10{,}875
-\end{aligned}
-$$
-:::
-
-::: resultat
-$$\bar{x}=10{,}875\approx 10{,}88$$
-:::
-
-## Question 5 : Moyenne d'une autre classe
-
-::: methode
-Moyenne pondérée
-:::
-
-::: point Calcul
-$$
-\begin{aligned}
-\bar{x} &= \dfrac{15\times 12{,}5+15\times 10{,}8}{30} \\
-&= \dfrac{349{,}5}{30} \\
-&= 11{,}65
-\end{aligned}
-$$
-:::
-
-::: resultat
-$$11{,}65$$
-:::
-
-## Question 6 : Retrouver la moyenne de la 1re classe
-
-::: methode
-$$11{,}25=\dfrac{32\times \bar{x}_1+30\times 11{,}65}{62}$$
-:::
-
-::: point Calcul
-$$
-\begin{aligned}
-32\bar{x}_1 &= 62\times 11{,}25-30\times 11{,}65 \\
-&= 697{,}5-349{,}5 \\
-&= 348
-\end{aligned}
-$$
-:::
-
-::: resultat
-$$\bar{x}_1=\dfrac{348}{32}=10{,}875\approx 10{,}88$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\displaystyle 65{,}6\,\%$
-2. $\displaystyle 18{,}8\,\%$
-3. Étendue $11$ ; médiane $11$ ; $Q_1=9$ ; $Q_3=12$
-4. $\displaystyle \bar{x}=10{,}875\approx 10{,}88$
-5. Moyenne $\displaystyle 11{,}65$
-6. Moyenne de la 1re classe $\displaystyle 10{,}875\approx 10{,}88$
-
-===
-
-=== Problème - Cinéma - Proportions, remises et moyenne
+=== Problème - Recette d’un cinéma : proportions et remises
 Id: 1992
 Difficulté: hard
+Image: v1_n174_ex1992_1_e1992_arbre.png
 
 Énoncé: <!-- optitab:1 -->
-Un cinéma vend $\displaystyle 800$ tickets sur une journée.
+Un cinéma vend $800$ tickets sur une journée.
 
-- $35\,\%$ des tickets sont des tickets « étudiant » (prix normal : $6$ €) ;
-- les autres tickets sont « plein tarif » (prix normal : $9$ €) ;
+- $35\,\%$ des tickets sont des tickets « étudiant » (prix normal : $6$ €) ;
+- les autres tickets sont « plein tarif » (prix normal : $9$ €) ;
 - parmi les étudiants, $40\,\%$ achètent en ligne ;
 - parmi les clients plein tarif, $60\,\%$ achètent en ligne ;
 - l'achat en ligne donne une remise de $10\,\%$ (coefficient $0{,}9$).
 
-1. Calculer le nombre de tickets étudiants et le nombre de tickets plein tarif
-2. Calculer le nombre de tickets achetés en ligne dans chaque catégorie, puis le pourcentage total de tickets achetés en ligne
-3. Calculer la recette totale (en euros)
-4. Calculer le prix moyen d'un ticket sur la journée (recette totale / 800)
+1. Calculer le nombre de tickets étudiants et le nombre de tickets plein tarif.
+2. Calculer le nombre de tickets achetés en ligne dans chaque catégorie, puis le pourcentage total de tickets achetés en ligne.
+3. Calculer la recette totale (en euros).
+4. Calculer le prix moyen d'un ticket sur la journée (recette totale / 800).
 5. Le mois suivant, tous les prix augmentent de $5\,\%$ (la remise en ligne reste). Quelle est la nouvelle recette totale ?
 
 Étapes:
@@ -2310,7 +2099,7 @@ Effectif = proportion × total
 :::
 
 ::: etape Tickets plein tarif
-- $\displaystyle 800-280=520$
+- $800-280=520$
 :::
 
 ::: resultat
@@ -2332,8 +2121,10 @@ Pourcentage de pourcentage
 :::
 
 ::: etape Total en ligne
-- $\displaystyle 112+312=424$
+- $112+312=424$
 :::
+
+[IMAGE_1]
 
 ::: etape Pourcentage total en ligne
 - $\dfrac{424}{800}=0{,}53$ donc $53\,\%$
@@ -2350,21 +2141,21 @@ Calculer catégorie par catégorie, avec la remise en ligne (coefficient $0{,}9$
 :::
 
 ::: etape Étudiants
-- En ligne : $\displaystyle 112\times 6\times 0{,}9=112\times 5{,}4=604{,}8$
-- Au guichet : $\displaystyle (280-112)\times 6=168\times 6=1008$
+- En ligne : $112\times 6\times 0{,}9=112\times 5{,}4=604{,}8$
+- Au guichet : $(280-112)\times 6=168\times 6=1008$
 :::
 
 ::: etape Plein tarif
-- En ligne : $\displaystyle 312\times 9\times 0{,}9=312\times 8{,}1=2527{,}2$
-- Au guichet : $\displaystyle (520-312)\times 9=208\times 9=1872$
+- En ligne : $312\times 9\times 0{,}9=312\times 8{,}1=2527{,}2$
+- Au guichet : $(520-312)\times 9=208\times 9=1872$
 :::
 
 ::: etape Total
-- $\displaystyle 604{,}8+1008+2527{,}2+1872=6012$
+- $604{,}8+1008+2527{,}2+1872=6012$
 :::
 
 ::: resultat
-Recette totale $\displaystyle 6012$ euros
+Recette totale $6012$ euros
 :::
 
 ## Question 4 : Prix moyen d'un ticket
@@ -2373,41 +2164,46 @@ Recette totale $\displaystyle 6012$ euros
 Prix moyen = recette totale / nombre de tickets
 :::
 
-::: point Calcul
+::: etape Calcul
 $\dfrac{6012}{800}=7{,}515$ donc environ $7{,}52$ euros
 :::
 
 ::: resultat
-Prix moyen $\displaystyle \approx 7{,}52$ euros
+Prix moyen $\approx 7{,}52$ euros
 :::
 
-## Question 5 : Augmentation de $\displaystyle 5\,\%$ des prix
+## Question 5 : Augmentation de $5\,\%$ des prix
 
 ::: methode
 Si tous les prix sont multipliés par $1{,}05$, la recette totale est aussi multipliée par $1{,}05$
 :::
 
-::: point Calcul
+::: etape Calcul
 $$6012\times 1{,}05=6312{,}6$$
 :::
 
 ::: resultat
-Nouvelle recette $\displaystyle 6312{,}6$ euros
+Nouvelle recette $6312{,}6$ euros
+:::
+
+::: attention Erreur fréquente
+Appliquer la remise de $10\,\%$ à tous les tickets : elle ne concerne que les achats en ligne. On calcule séparément les tickets en ligne et au guichet, dans chaque catégorie.
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. $280$ étudiants et $520$ plein tarif
 2. $424$ tickets en ligne soit $53\,\%$
-3. Recette $\displaystyle 6012$ euros
-4. Prix moyen $\displaystyle \approx 7{,}52$ euros
-5. Nouvelle recette $\displaystyle 6312{,}6$ euros
+3. Recette $6012$ euros
+4. Prix moyen $\approx 7{,}52$ euros
+5. Nouvelle recette $6312{,}6$ euros
 
 ===
 
-=== Problème - Salaires d’une entreprise - Moyenne ou médiane ?
+=== Problème - Salaires d’une entreprise : moyenne ou médiane ?
 Id: 3758
 Difficulté: medium
+Image: v1_n174_ex3758_1_e3758_salaires.png
 
 Énoncé: <!-- optitab:1 -->
 Voici les salaires mensuels nets (en euros) des $11$ personnes d’une petite entreprise, rangés dans l’ordre croissant ; le dernier est celui de la dirigeante.
@@ -2417,7 +2213,7 @@ $1\,500\,;\ 1\,550\,;\ 1\,600\,;\ 1\,600\,;\ 1\,700\,;\ 1\,750\,;\ 1\,800\,;\ 1\
 1. Calculer le salaire moyen et le salaire médian.
 2. Combien de salariés gagnent moins que le salaire moyen ?
 3. Calculer $Q_1$, $Q_3$ et l’écart interquartile.
-4. La dirigeante porte son salaire à $9\,700$ €, les autres salaires restant inchangés.
+4. La dirigeante porte son salaire à $9\,700$ €, les autres salaires restant inchangés.
    - a) Calculer le taux d’évolution du salaire de la dirigeante (à $0{,}1\,\%$ près).
    - b) Calculer le nouveau salaire moyen, le nouveau salaire médian et le taux d’évolution du salaire moyen.
 5. Pour décrire le salaire « typique » dans cette entreprise, faut-il donner la moyenne ou la médiane ? Justifier.
@@ -2450,13 +2246,13 @@ La $6^{e}$ valeur est $1\,750$ : $\mathrm{Me} = 1\,750$.
 :::
 
 ::: resultat
-Salaire moyen : $2\,200$ € ; salaire médian : $1\,750$ €.
+Salaire moyen : $2\,200$ € ; salaire médian : $1\,750$ €.
 :::
 
 ## Question 2 : Salariés sous la moyenne
 
 ::: methode
-Compter les salaires strictement inférieurs à $2\,200$ €.
+Compter les salaires strictement inférieurs à $2\,200$ €.
 :::
 
 ::: etape Comptage
@@ -2478,7 +2274,7 @@ $Q_1$ est la $3^{e}$ valeur : $1\,600$ ; $Q_3$ est la $9^{e}$ valeur : $2\,000$.
 :::
 
 ::: resultat
-$Q_1 = 1\,600$ € ; $Q_3 = 2\,000$ € ; écart interquartile $400$ €.
+$Q_1 = 1\,600$ € ; $Q_3 = 2\,000$ € ; écart interquartile $400$ €.
 :::
 
 ## Question 4 : Hausse du salaire de la dirigeante
@@ -2508,7 +2304,7 @@ soit une hausse d’environ $13{,}6\,\%$, alors qu’aucun autre salarié n’a 
 :::
 
 ::: resultat
-a) $+51{,}6\,\%$ environ. b) Moyenne : $2\,500$ € ($+13{,}6\,\%$ environ) ; médiane inchangée : $1\,750$ €.
+a) $+51{,}6\,\%$ environ. b) Moyenne : $2\,500$ € ($+13{,}6\,\%$ environ) ; médiane inchangée : $1\,750$ €.
 :::
 
 ## Question 5 : Quel indicateur choisir ?
@@ -2521,20 +2317,361 @@ Se demander quel indicateur est influencé par la valeur extrême.
 La moyenne est tirée vers le haut par le salaire de la dirigeante : $9$ personnes sur $11$ gagnent moins que la moyenne, et la moyenne augmente de $13{,}6\,\%$ alors que $10$ salaires sur $11$ n’ont pas bougé. La médiane, elle, n’a pas changé.
 :::
 
+[IMAGE_1]
+
 ::: resultat
-La médiane ($1\,750$ €) décrit mieux le salaire typique : elle est peu sensible aux valeurs extrêmes. On l’accompagne de l’écart interquartile ($400$ €).
+La médiane ($1\,750$ €) décrit mieux le salaire typique : elle est peu sensible aux valeurs extrêmes. On l’accompagne de l’écart interquartile ($400$ €).
 :::
 
 ::: retenir
 Quand une série contient des valeurs extrêmes, on préfère le couple médiane et écart interquartile au couple moyenne et écart type.
 :::
 
+::: attention Erreur fréquente
+Prendre la moyenne pour le salaire « typique » : une seule valeur très élevée la tire vers le haut ; ici $9$ salariés sur $11$ gagnent moins que la moyenne.
+:::
+
 Solution:
 <!-- optitab:1 -->
-1. Moyenne $2\,200$ € ; médiane $1\,750$ €.
+1. Moyenne $2\,200$ € ; médiane $1\,750$ €.
 2. $9$ personnes sur $11$.
-3. $Q_1 = 1\,600$ € ; $Q_3 = 2\,000$ € ; écart interquartile $400$ €.
-4. a) Environ $+51{,}6\,\%$. b) Moyenne $2\,500$ € (environ $+13{,}6\,\%$) ; médiane inchangée $1\,750$ €.
+3. $Q_1 = 1\,600$ € ; $Q_3 = 2\,000$ € ; écart interquartile $400$ €.
+4. a) Environ $+51{,}6\,\%$. b) Moyenne $2\,500$ € (environ $+13{,}6\,\%$) ; médiane inchangée $1\,750$ €.
 5. La médiane, peu sensible au salaire extrême de la dirigeante.
+
+===
+
+=== Type examen - Comparer les températures de deux villes avec l’écart type
+Id: 1990
+Difficulté: hard
+Image: v1_n174_ex1990_1_e1990_villes.png,v1_n174_ex1990_2_e1990_canicule.png
+
+Énoncé: <!-- optitab:1 -->
+On a relevé la température maximale (en °C) pendant $8$ jours d’été dans deux villes.
+
+- Ville $A$ (bord de mer) : $22\,;\ 23\,;\ 23\,;\ 24\,;\ 24\,;\ 25\,;\ 25\,;\ 26$
+- Ville $B$ (intérieur des terres) : $18\,;\ 20\,;\ 22\,;\ 24\,;\ 24\,;\ 26\,;\ 28\,;\ 30$
+
+On rappelle que l’écart type d’une série $x_1, \ldots, x_N$ de moyenne $\bar{x}$ est
+
+$$\sigma = \sqrt{\frac{(x_1 - \bar{x})^2 + \cdots + (x_N - \bar{x})^2}{N}}.$$
+
+1. Calculer la température moyenne de chaque ville.
+2. Calculer l’écart type de chaque série : valeur exacte, puis arrondi au centième.
+3. Comparer les deux villes en une ou deux phrases.
+4. On s’aperçoit que, le dernier jour, la ville $B$ a en réalité relevé $42$ °C (record de chaleur), et non $30$ °C. Calculer la nouvelle moyenne, la nouvelle médiane et le nouvel écart type (arrondi au centième) de la ville $B$.
+5. Pour cette série corrigée, quelle proportion des températures se trouve dans l’intervalle $[\bar{x} - 2\sigma\,;\,\bar{x} + 2\sigma]$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Températures moyennes
+
+::: methode
+Additionner les $8$ valeurs, puis diviser par l’effectif $N = 8$.
+:::
+
+::: etape Ville A
+$$
+\begin{aligned}
+S_A &= 22 + 23 + 23 + 24 \\
+&\quad + 24 + 25 + 25 + 26 = 192
+\end{aligned}
+$$
+
+donc $\bar{x}_A = \dfrac{192}{8} = 24$.
+:::
+
+::: etape Ville B
+$$
+\begin{aligned}
+S_B &= 18 + 20 + 22 + 24 \\
+&\quad + 24 + 26 + 28 + 30 = 192
+\end{aligned}
+$$
+
+donc $\bar{x}_B = \dfrac{192}{8} = 24$.
+:::
+
+::: resultat
+Les deux villes ont la même température moyenne : $\bar{x}_A = \bar{x}_B = 24$ °C.
+:::
+
+## Question 2 : Écarts types
+
+::: methode
+Pour chaque valeur : écart à la moyenne $24$, puis carré de cet écart. On calcule la moyenne des carrés, puis on prend la racine carrée.
+:::
+
+::: etape Ville A
+Écarts : $-2$ ; $-1$ ; $-1$ ; $0$ ; $0$ ; $1$ ; $1$ ; $2$.
+
+Carrés : $4$ ; $1$ ; $1$ ; $0$ ; $0$ ; $1$ ; $1$ ; $4$, de somme $12$.
+
+$$\sigma_A = \sqrt{\frac{12}{8}} = \sqrt{1{,}5} \approx 1{,}22$$
+:::
+
+::: etape Ville B
+Écarts : $-6$ ; $-4$ ; $-2$ ; $0$ ; $0$ ; $2$ ; $4$ ; $6$.
+
+Carrés : $36$ ; $16$ ; $4$ ; $0$ ; $0$ ; $4$ ; $16$ ; $36$, de somme $112$.
+
+$$\sigma_B = \sqrt{\frac{112}{8}} = \sqrt{14} \approx 3{,}74$$
+:::
+
+::: resultat
+$\sigma_A = \sqrt{1{,}5} \approx 1{,}22$ °C et $\sigma_B = \sqrt{14} \approx 3{,}74$ °C.
+:::
+
+::: attention
+On divise la somme des carrés par l’effectif $N = 8$, puis on n’oublie pas la racine carrée : $\dfrac{112}{8} = 14$ n’est pas l’écart type.
+:::
+
+## Question 3 : Comparer les deux villes
+
+::: methode
+Comparer d’abord la position (moyenne), puis la dispersion (écart type), et conclure en contexte.
+:::
+
+[IMAGE_1]
+
+::: etape Position
+Les deux villes ont la même moyenne : $24$ °C.
+:::
+
+::: etape Dispersion
+$\sigma_B \approx 3{,}74$ est environ trois fois plus grand que $\sigma_A \approx 1{,}22$ : les températures de la ville $B$ s’écartent beaucoup plus de la moyenne.
+:::
+
+::: resultat
+Il fait en moyenne aussi chaud dans les deux villes, mais les températures de la ville $A$ (bord de mer) sont beaucoup plus régulières ; celles de la ville $B$ varient davantage d’un jour à l’autre.
+:::
+
+## Question 4 : Série corrigée de la ville B
+
+::: methode
+Une seule valeur change : on corrige la somme, puis on recalcule les écarts à la **nouvelle** moyenne.
+:::
+
+::: etape Nouvelle moyenne
+La somme augmente de $42 - 30 = 12$ : $S' = 192 + 12 = 204$, donc $\bar{x}' = \dfrac{204}{8} = 25{,}5$.
+:::
+
+::: etape Nouvelle médiane
+Série rangée : $18\,;\ 20\,;\ 22\,;\ 24\,;\ 24\,;\ 26\,;\ 28\,;\ 42$. Avec $N = 8$, la médiane est la moyenne des $4^{e}$ et $5^{e}$ valeurs : $\dfrac{24 + 24}{2} = 24$. Elle n’a pas changé.
+:::
+
+::: etape Nouvel écart type
+Écarts à $25{,}5$ : $-7{,}5$ ; $-5{,}5$ ; $-3{,}5$ ; $-1{,}5$ ; $-1{,}5$ ; $0{,}5$ ; $2{,}5$ ; $16{,}5$.
+
+$$
+\begin{aligned}
+S &= 56{,}25 + 30{,}25 + 12{,}25 + 2{,}25 \\
+&\quad + 2{,}25 + 0{,}25 + 6{,}25 + 272{,}25 \\
+&= 382
+\end{aligned}
+$$
+
+$$\sigma' = \sqrt{\frac{382}{8}} = \sqrt{47{,}75} \approx 6{,}91$$
+:::
+
+::: resultat
+$\bar{x}' = 25{,}5$ °C ; médiane $24$ °C (inchangée) ; $\sigma' \approx 6{,}91$ °C, presque le double de $3{,}74$.
+:::
+
+::: retenir
+Une seule valeur extrême modifie la moyenne et surtout l’écart type ; la médiane, elle, ne bouge pas.
+:::
+
+## Question 5 : Proportion dans l’intervalle
+
+::: methode
+Calculer les bornes $\bar{x}' - 2\sigma'$ et $\bar{x}' + 2\sigma'$, puis compter les valeurs comprises entre elles.
+:::
+
+::: etape Bornes
+$2\sigma' \approx 13{,}82$, donc $\bar{x}' - 2\sigma' \approx 25{,}5 - 13{,}82 = 11{,}68$ et $\bar{x}' + 2\sigma' \approx 25{,}5 + 13{,}82 = 39{,}32$.
+:::
+
+::: etape Comptage
+Les sept valeurs de $18$ à $28$ sont dans $[11{,}68\,;\,39{,}32]$. La valeur $42$ n’y est pas, car $42 \gt 39{,}32$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$7$ valeurs sur $8$ : la proportion est $\dfrac{7}{8} = 0{,}875$, soit $87{,}5\,\%$.
+:::
+
+::: remarque
+La seule valeur hors de l’intervalle est le record de $42$ °C : l’intervalle $[\bar{x} - 2\sigma\,;\,\bar{x} + 2\sigma]$ aide à repérer les valeurs exceptionnelles.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\bar{x}_A = \bar{x}_B = 24$ °C.
+2. $\sigma_A = \sqrt{1{,}5} \approx 1{,}22$ °C ; $\sigma_B = \sqrt{14} \approx 3{,}74$ °C.
+3. Même moyenne ; les températures de la ville $A$ sont beaucoup plus régulières (écart type environ trois fois plus petit).
+4. $\bar{x}' = 25{,}5$ °C ; médiane $24$ °C (inchangée) ; $\sigma' = \sqrt{47{,}75} \approx 6{,}91$ °C.
+5. $\dfrac{7}{8} = 87{,}5\,\%$ : seule la valeur $42$ est hors de $[11{,}68\,;\,39{,}32]$.
+
+===
+
+=== Type examen - Notes d’un contrôle : pourcentages, quartiles et moyennes
+Id: 1983
+Difficulté: hard
+Image: v1_n174_ex1983_1_e1983_boite.png
+
+Énoncé: <!-- optitab:1 -->
+Le tableau suivant donne les notes (sur $20$) des $32$ élèves d’une classe lors d’un contrôle.
+
+| Note | $5$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ | $16$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Effectif | $1$ | $2$ | $3$ | $3$ | $4$ | $5$ | $6$ | $4$ | $2$ | $1$ | $1$ |
+
+1. Quel est le pourcentage (à $0{,}1\,\%$ près) d'élèves ayant une note comprise entre $10$ et $14$ (valeurs incluses) ?
+2. Quel est le pourcentage (à $0{,}1\,\%$ près) d'élèves ayant une note strictement inférieure à $9$ ?
+3. Déterminer l'étendue, la médiane et les quartiles de cette série.
+4. Déterminer la moyenne de la classe sur ce contrôle.
+5. Le même contrôle a été donné à une autre classe de $30$ élèves, dont la moyenne est $11{,}65$. Calculer la moyenne de l’ensemble des $62$ élèves.
+6. Un élève affirme : « la moyenne des $62$ élèves est la moyenne des deux moyennes ». Calculer ce nombre et expliquer pourquoi l’affirmation est fausse.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Notes comprises entre $10$ et $14$
+
+::: methode
+Additionner les effectifs des notes $10$, $11$, $12$, $13$ et $14$, puis diviser par $N = 32$.
+:::
+
+::: etape Calcul
+$n=4+5+6+4+2=21$ donc $\dfrac{21}{32}=0{,}65625$
+:::
+
+::: resultat
+$$65{,}6\,\%$$
+:::
+
+## Question 2 : Notes strictement inférieures à $9$
+
+::: methode
+Les notes strictement inférieures à $9$ sont $5$, $7$ et $8$.
+:::
+
+::: etape Calcul
+$n=1+2+3=6$ donc $\dfrac{6}{32}=0{,}1875$
+:::
+
+::: resultat
+$$18{,}8\,\%$$
+:::
+
+## Question 3 : Étendue, médiane, quartiles
+
+::: methode
+Effectifs cumulés, puis rangs : $Q_1$ a pour rang le premier entier supérieur ou égal à $\dfrac{N}{4}$, $Q_3$ le premier entier supérieur ou égal à $\dfrac{3N}{4}$.
+:::
+
+::: etape Étendue
+- $16-5=11$
+:::
+
+::: etape Effectifs cumulés croissants
+| Note | $5$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ | $16$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eff. cumulé | $1$ | $3$ | $6$ | $9$ | $13$ | $18$ | $24$ | $28$ | $30$ | $31$ | $32$ |
+:::
+
+::: etape Rangs
+- $N=32$ est pair : la médiane est la moyenne des notes de rangs $16$ et $17$. Les rangs $14$ à $18$ valent $11$, donc $\mathrm{Me}=11$.
+- $\dfrac{32}{4}=8$ : $Q_1$ est la $8^{e}$ note ; les rangs $7$ à $9$ valent $9$, donc $Q_1=9$.
+- $\dfrac{3\times 32}{4}=24$ : $Q_3$ est la $24^{e}$ note ; les rangs $19$ à $24$ valent $12$, donc $Q_3=12$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Étendue $11$ ; $\mathrm{Me}=11$ ; $Q_1=9$ ; $Q_3=12$.
+:::
+
+## Question 4 : Moyenne
+
+::: methode
+$$\bar{x}=\dfrac{n_1x_1 + \cdots + n_px_p}{N}$$
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+S &= 5\times 1+7\times 2+8\times 3+9\times 3 \\
+&\quad +10\times 4+11\times 5+12\times 6+13\times 4 \\
+&\quad +14\times 2+15\times 1+16\times 1 \\
+&= 5+14+24+27+40+55+72 \\
+&\quad +52+28+15+16 = 348 \\
+\bar{x} &= \dfrac{S}{32} = \dfrac{348}{32} \\
+&= 10{,}875
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\bar{x}=10{,}875\approx 10{,}88$$
+:::
+
+## Question 5 : Moyenne des deux classes réunies
+
+::: methode
+La moyenne d’un groupe réuni est la moyenne des deux moyennes **pondérée par les effectifs** : on revient à la somme des notes de chaque classe.
+:::
+
+::: etape Somme des notes de chaque classe
+- Première classe : $32 \times 10{,}875 = 348$ (c’est la somme $S$ de la question 4).
+- Seconde classe : $30 \times 11{,}65 = 349{,}5$.
+:::
+
+::: etape Moyenne des 62 élèves
+$$
+\begin{aligned}
+\bar{x} &= \dfrac{348 + 349{,}5}{62} \\
+&= \dfrac{697{,}5}{62} = 11{,}25
+\end{aligned}
+$$
+:::
+
+::: resultat
+La moyenne des $62$ élèves est $11{,}25$.
+:::
+
+## Question 6 : La moyenne des deux moyennes
+
+::: methode
+Calculer le nombre proposé et le comparer au résultat de la question 5.
+:::
+
+::: etape Calcul
+$$\dfrac{10{,}875 + 11{,}65}{2} = \dfrac{22{,}525}{2} = 11{,}2625$$
+:::
+
+::: etape Explication
+$11{,}2625 \neq 11{,}25$ : les deux classes n’ont pas le même effectif. La classe de $32$ élèves, dont la moyenne est la plus basse, compte davantage : elle tire la moyenne globale vers $10{,}875$.
+:::
+
+::: resultat
+L’affirmation est fausse : la moyenne des deux moyennes vaut $11{,}2625$, alors que la vraie moyenne vaut $11{,}25$. On doit pondérer chaque moyenne par l’effectif de sa classe.
+:::
+
+::: attention
+On ne calcule la moyenne de deux moyennes que si les deux groupes ont le même effectif.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $65{,}6\,\%$
+2. $18{,}8\,\%$
+3. Étendue $11$ ; médiane $11$ ; $Q_1=9$ ; $Q_3=12$
+4. $\bar{x}=10{,}875\approx 10{,}88$
+5. Moyenne des $62$ élèves : $\dfrac{697{,}5}{62} = 11{,}25$.
+6. Fausse : $\dfrac{10{,}875 + 11{,}65}{2} = 11{,}2625 \neq 11{,}25$ (classes d’effectifs différents).
 
 ===

@@ -1,0 +1,319 @@
+=== Découverte - Graphe probabiliste à deux états
+Id: 5547
+Difficulté: easy
+Image: v1_n104_ex5547_1_n1_graphe.png
+
+Énoncé: <!-- optitab:1 -->
+Dans une région, on classe chaque journée en « beau temps » ($B$) ou « mauvais temps » ($M$). On modélise l'évolution du temps par le graphe probabiliste ci-dessous : par exemple, après une journée de beau temps, le lendemain est beau avec la probabilité $0{,}9$.
+
+[IMAGE_1]
+
+On note $\pi_n = \begin{pmatrix} b_n & m_n \end{pmatrix}$ la distribution du jour $n$, où $b_n$ et $m_n$ sont les probabilités qu'il fasse beau et mauvais ce jour-là. Le jour $0$ (un lundi), il fait beau.
+
+1. Écrire la matrice de transition $P$ (états rangés dans l'ordre $B$, $M$) et vérifier que la somme de chaque ligne vaut $1$.
+2. Donner $\pi_0$, puis calculer $\pi_1$ et $\pi_2$.
+3. Calculer $P^2$. Quelle probabilité le coefficient $(P^2)_{MB}$ représente-t-il ?
+4. Déterminer la distribution invariante $\pi = \begin{pmatrix} p & q \end{pmatrix}$.
+5. On admet que $\pi_n$ converge vers $\pi$. Interpréter ce résultat.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Matrice de transition
+
+::: methode
+Le coefficient $p_{ij}$ (ligne $i$, colonne $j$) est le poids de l'arc $i \to j$ : la ligne correspond à l'état du jour, la colonne à l'état du lendemain.
+:::
+
+::: etape Lire le graphe
+- Ligne $B$ : boucle $B \to B$ de poids $0{,}9$, arc $B \to M$ de poids $0{,}1$.
+- Ligne $M$ : arc $M \to B$ de poids $0{,}4$, boucle $M \to M$ de poids $0{,}6$.
+:::
+
+::: resultat
+$$P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}$$
+Chaque ligne a pour somme $1$ : $0{,}9 + 0{,}1 = 1$ et $0{,}4 + 0{,}6 = 1$.
+:::
+
+## Question 2 : $\pi_0$, $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_{n+1} = \pi_nP$, avec la distribution en ligne, à gauche de $P$.
+:::
+
+::: etape Distribution initiale
+Il fait beau le jour $0$ : $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, et $\pi_1 = \pi_0P$ est la première ligne de $P$ : $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$.
+:::
+
+::: etape Calcul de $\pi_2 = \pi_1P$
+$$
+\begin{aligned}
+b_2 &= 0{,}9 \times 0{,}9 + 0{,}1 \times 0{,}4 = 0{,}85 \\
+m_2 &= 0{,}9 \times 0{,}1 + 0{,}1 \times 0{,}6 = 0{,}15
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}85 & 0{,}15 \end{pmatrix}$ : mercredi, il fait beau avec la probabilité $0{,}85$.
+:::
+
+## Question 3 : $P^2$ et interprétation
+
+::: methode
+$P^2 = P \times P$ se calcule ligne par colonne ; le coefficient $(P^2)_{ij}$ est la probabilité de passer de l'état $i$ à l'état $j$ en deux transitions.
+:::
+
+::: etape Calcul de $P^2 = P \times P$
+$$
+\begin{aligned}
+(P^2)_{BB} &= 0{,}9 \times 0{,}9 + 0{,}1 \times 0{,}4 = 0{,}85 \\
+(P^2)_{BM} &= 0{,}9 \times 0{,}1 + 0{,}1 \times 0{,}6 = 0{,}15 \\
+(P^2)_{MB} &= 0{,}4 \times 0{,}9 + 0{,}6 \times 0{,}4 = 0{,}6 \\
+(P^2)_{MM} &= 0{,}4 \times 0{,}1 + 0{,}6 \times 0{,}6 = 0{,}4
+\end{aligned}
+$$
+:::
+
+::: etape Interprétation
+$(P^2)_{MB}$ est la probabilité de passer de l'état $M$ à l'état $B$ en deux transitions : s'il fait mauvais un jour, il fait beau deux jours plus tard avec la probabilité $0{,}6$.
+:::
+
+::: point Vérification sur le graphe
+Deux chemins de $M$ à $B$ en deux étapes : $M \to B \to B$, de probabilité $0{,}4 \times 0{,}9 = 0{,}36$, et $M \to M \to B$, de probabilité $0{,}6 \times 0{,}4 = 0{,}24$. Total : $0{,}36 + 0{,}24 = 0{,}6$.
+:::
+
+::: resultat
+$$P^2 = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}6 & 0{,}4 \end{pmatrix}$$
+$(P^2)_{MB} = 0{,}6$ : probabilité d'un beau temps deux jours après un jour de mauvais temps.
+:::
+
+## Question 4 : Distribution invariante
+
+::: methode
+Résoudre $\pi P = \pi$ avec la condition $p + q = 1$.
+:::
+
+::: etape Première équation de $\pi P = \pi$
+$$0{,}9p + 0{,}4q = p$$
+soit $0{,}4q = 0{,}1p$, c'est-à-dire $p = 4q$. La seconde équation, $0{,}1p + 0{,}6q = q$, donne la même condition.
+:::
+
+::: etape Condition $p + q = 1$
+$4q + q = 1$, donc $q = 0{,}2$ et $p = 0{,}8$.
+:::
+
+::: point Vérification
+Coefficients de $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}P$ :
+$$
+\begin{aligned}
+0{,}8 \times 0{,}9 + 0{,}2 \times 0{,}4 &= 0{,}8 \\
+0{,}8 \times 0{,}1 + 0{,}2 \times 0{,}6 &= 0{,}2
+\end{aligned}
+$$
+On retrouve bien $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la condition $p + q = 1$ : les deux équations de $\pi P = \pi$ sont équivalentes et ne suffisent pas à trouver $p$ et $q$.
+:::
+
+## Question 5 : Interprétation
+
+::: methode
+La distribution invariante est la limite de $\pi_n$ : ses coefficients donnent les probabilités à long terme.
+:::
+
+::: etape Limite de $\pi_n$
+$\pi_n = \begin{pmatrix} b_n & m_n \end{pmatrix}$ se rapproche de $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$ : $b_n$ tend vers $0{,}8$ et $m_n$ vers $0{,}2$.
+:::
+
+::: resultat
+À long terme, la probabilité qu'il fasse beau un jour donné se rapproche de $0{,}8$ : dans ce modèle, environ $80\,\%$ des jours sont beaux, quel que soit le temps du jour $0$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}$.
+2. $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}85 & 0{,}15 \end{pmatrix}$.
+3. $P^2 = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}6 & 0{,}4 \end{pmatrix}$ ; $(P^2)_{MB} = 0{,}6$ : probabilité de beau temps deux jours après un jour de mauvais temps.
+4. $\pi = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+5. À long terme, environ $80\,\%$ de jours de beau temps.
+
+===
+
+=== Entraînement - Marche aléatoire et état stable
+Id: 1140
+Difficulté: medium
+Image: v1_n104_ex1140_1_ex1140_graphe.png,v1_n104_ex1140_2_ex1140_convergence.png
+
+Énoncé: <!-- optitab:1 -->
+Un randonneur passe chaque nuit dans l'un des trois refuges $A$, $B$, $C$ d'un massif ; les refuges $A$ et $C$ ne sont reliés que par l'intermédiaire de $B$. Chaque matin, il choisit sa prochaine étape ainsi :
+
+- s'il est en $A$, il y reste avec la probabilité $0{,}7$, sinon il va en $B$ ;
+- s'il est en $B$, il va en $A$ avec la probabilité $0{,}2$, reste en $B$ avec la probabilité $0{,}3$, sinon il va en $C$ ;
+- s'il est en $C$, il y reste avec la probabilité $0{,}7$, sinon il va en $B$.
+
+On note $X_n$ le refuge de la nuit $n$ et $\pi_n = \begin{pmatrix} P(X_n = A) & P(X_n = B) & P(X_n = C) \end{pmatrix}$. La nuit $0$, le randonneur dort en $A$.
+
+1. Représenter la situation par un graphe probabiliste, puis écrire la matrice de transition $P$ (états rangés dans l'ordre $A$, $B$, $C$).
+2. Donner $\pi_0$, puis calculer $\pi_1$ et $\pi_2$.
+3. Quelle est la probabilité que le randonneur dorme en $C$ la nuit $2$ ? Quel coefficient de $P^2$ cette probabilité représente-t-elle ?
+4. Montrer que, pour tout entier $n \geq 1$, $P(X_n = B) = 0{,}3$.
+5. Déterminer la distribution invariante $\pi = \begin{pmatrix} a & b & c \end{pmatrix}$ de cette chaîne de Markov.
+6. On admet que $\pi_n$ converge vers $\pi$. Interpréter ce résultat.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Graphe probabiliste et matrice de transition
+
+::: methode
+Un sommet par état ; un arc $i \to j$ portant la probabilité $p_{ij}$ de passer de $i$ à $j$ (une boucle pour rester sur place). La ligne $i$ de $P$ contient les probabilités des arcs qui partent de $i$.
+:::
+
+::: etape Le graphe
+Depuis $A$ : boucle $0{,}7$ et arc vers $B$ de poids $1 - 0{,}7 = 0{,}3$. Depuis $B$ : arcs vers $A$ ($0{,}2$), vers $C$ ($1 - 0{,}2 - 0{,}3 = 0{,}5$) et boucle $0{,}3$. Depuis $C$ : boucle $0{,}7$ et arc vers $B$ de poids $0{,}3$.
+:::
+
+[IMAGE_1]
+
+::: etape La matrice de transition
+$$P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$$
+Contrôle : la somme de chaque ligne vaut $1$ ($0{,}7 + 0{,}3$ ; $0{,}2 + 0{,}3 + 0{,}5$ ; $0{,}3 + 0{,}7$).
+:::
+
+::: resultat
+$$P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$$
+:::
+
+## Question 2 : $\pi_0$, $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_{n+1} = \pi_nP$ : la distribution est une matrice **ligne**, placée à gauche de $P$.
+:::
+
+::: etape Distribution initiale et $\pi_1$
+Le randonneur est en $A$ la nuit $0$ : $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$. Alors $\pi_1 = \pi_0P$ est la première ligne de $P$ :
+$$\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$$
+:::
+
+::: etape Calcul de $\pi_2 = \pi_1P$, coefficient par coefficient
+$$
+\begin{aligned}
+0{,}7 \times 0{,}7 + 0{,}3 \times 0{,}2 + 0 \times 0 &= 0{,}55 \\
+0{,}7 \times 0{,}3 + 0{,}3 \times 0{,}3 + 0 \times 0{,}3 &= 0{,}3 \\
+0{,}7 \times 0 + 0{,}3 \times 0{,}5 + 0 \times 0{,}7 &= 0{,}15
+\end{aligned}
+$$
+Contrôle : $0{,}55 + 0{,}3 + 0{,}15 = 1$.
+:::
+
+::: resultat
+$\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}55 & 0{,}3 & 0{,}15 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $P\pi_n$ au lieu de $\pi_nP$ : avec des lignes de $P$ correspondant aux états de départ, la distribution se multiplie **à gauche**.
+:::
+
+## Question 3 : Probabilité d'être en $C$ la nuit $2$
+
+::: methode
+On lit le troisième coefficient de $\pi_2$, puis on relie $\pi_2 = \pi_0P^2$ aux coefficients de $P^2$.
+:::
+
+::: etape Lecture de $\pi_2$
+$P(X_2 = C)$ est le troisième coefficient de $\pi_2$ : $0{,}15$.
+:::
+
+::: etape Lien avec $P^2$
+$\pi_2 = \pi_0P^2$ et $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ : $\pi_2$ est la première ligne de $P^2$. Donc $0{,}15 = (P^2)_{AC}$, la probabilité de passer de $A$ à $C$ en deux transitions.
+:::
+
+::: point Vérification sur le graphe
+Le seul chemin de longueur $2$ de $A$ à $C$ est $A \to B \to C$ (il n'y a pas d'arc $A \to C$) : sa probabilité est $0{,}3 \times 0{,}5 = 0{,}15$.
+:::
+
+::: resultat
+$P(X_2 = C) = 0{,}15$ : c'est le coefficient $(P^2)_{AC}$, ligne $A$ et colonne $C$ de $P^2$.
+:::
+
+## Question 4 : $P(X_n = B) = 0{,}3$ pour $n \geq 1$
+
+::: methode
+Écrire le deuxième coefficient de $\pi_{n+1} = \pi_nP$ et remarquer que la colonne $B$ de $P$ est constante.
+:::
+
+::: etape Deuxième coefficient de $\pi_{n+1}$
+Avec $\pi_n = \begin{pmatrix} a_n & b_n & c_n \end{pmatrix}$ :
+$$
+\begin{aligned}
+b_{n+1} &= 0{,}3a_n + 0{,}3b_n + 0{,}3c_n \\
+&= 0{,}3\left(a_n + b_n + c_n\right)
+\end{aligned}
+$$
+:::
+
+::: etape Conclure
+$a_n + b_n + c_n = 1$ (les trois états forment une partition), donc $b_{n+1} = 0{,}3$ pour tout entier $n \geq 0$.
+:::
+
+::: resultat
+Pour tout entier $n \geq 1$, $P(X_n = B) = 0{,}3$ : quel que soit le refuge de la veille, il va en $B$ avec la probabilité $0{,}3$.
+:::
+
+## Question 5 : Distribution invariante
+
+::: methode
+Écrire le système $\pi P = \pi$, puis ajouter la condition $a + b + c = 1$.
+:::
+
+::: etape Le système $\pi P = \pi$
+$$\begin{cases} 0{,}7a + 0{,}2b = a \\ 0{,}3a + 0{,}3b + 0{,}3c = b \\ 0{,}5b + 0{,}7c = c \end{cases}$$
+:::
+
+::: etape Résolution avec $a + b + c = 1$
+- Deuxième équation : $0{,}3(a + b + c) = b$, donc $b = 0{,}3$.
+- Première équation : $0{,}2b = 0{,}3a$, donc $a = \dfrac{0{,}2 \times 0{,}3}{0{,}3} = 0{,}2$.
+- Troisième équation : $0{,}5b = 0{,}3c$, donc $c = \dfrac{0{,}5 \times 0{,}3}{0{,}3} = 0{,}5$.
+:::
+
+::: point Vérification
+$0{,}2 + 0{,}3 + 0{,}5 = 1$. Première équation : $0{,}7 \times 0{,}2 + 0{,}2 \times 0{,}3 = 0{,}2$, c'est bien $a$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}2 & 0{,}3 & 0{,}5 \end{pmatrix}$.
+:::
+
+## Question 6 : Interprétation
+
+::: methode
+La limite de $\pi_n$ donne les probabilités d'être dans chaque refuge après un grand nombre de nuits.
+:::
+
+::: etape État stable
+Lorsque $n$ devient grand, $P(X_n = A)$, $P(X_n = B)$ et $P(X_n = C)$ se rapprochent de $0{,}2$, $0{,}3$ et $0{,}5$ : c'est l'état stable de la marche.
+:::
+
+[IMAGE_2]
+
+::: resultat
+À long terme, le randonneur dort en $C$ une nuit sur deux en moyenne ($50\,\%$ des nuits), en $B$ $30\,\%$ des nuits et en $A$ $20\,\%$ des nuits, quel que soit son refuge de départ.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$ ; graphe : boucles $0{,}7$ ($A$), $0{,}3$ ($B$), $0{,}7$ ($C$) ; arcs $A \to B$ ($0{,}3$), $B \to A$ ($0{,}2$), $B \to C$ ($0{,}5$), $C \to B$ ($0{,}3$).
+2. $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}55 & 0{,}3 & 0{,}15 \end{pmatrix}$.
+3. $P(X_2 = C) = 0{,}15 = (P^2)_{AC}$.
+4. $b_{n+1} = 0{,}3(a_n + b_n + c_n) = 0{,}3$.
+5. $\pi = \begin{pmatrix} 0{,}2 & 0{,}3 & 0{,}5 \end{pmatrix}$.
+6. À long terme : $20\,\%$ des nuits en $A$, $30\,\%$ en $B$, $50\,\%$ en $C$.
+
+===

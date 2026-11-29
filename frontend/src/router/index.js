@@ -100,9 +100,11 @@ const routes = [
     component: () => import('@/views/DiagnosticMerci.vue'),
     meta: { robots: 'noindex,nofollow' }
   },
-  // Ressources gratuites : pages statiques (scripts/ressources). Les anciennes
-  // adresses gardent leur nom de route et mènent à la page statique.
-  { path: '/ressources-gratuites/maths/:chemin(.*)*', name: 'RessourcesGratuitesPage', component: RessourcesGratuites, beforeEnter: versRessources },
+  // Ressources gratuites : pages statiques (scripts/ressources). Toutes les
+  // rubriques (maths, physique-chimie, formulaires, tables, bac…) passent par
+  // cette route ; les anciennes adresses ci-dessous, plus précises, gardent leur
+  // nom de route et mènent à la page statique.
+  { path: '/ressources-gratuites/:chemin(.*)*', name: 'RessourcesGratuitesPage', component: RessourcesGratuites, beforeEnter: versRessources },
   { path: '/ressources-gratuites', name: 'FreeResourcesHome', component: RessourcesGratuites, beforeEnter: versRessources },
   { path: '/ressources-gratuites/cours', name: 'FreeCourses', component: RessourcesGratuites, beforeEnter: versRessources },
   { path: '/ressources-gratuites/cours/:pays/:niveauGroup/:matiere/:slug-:id(\\d+)', name: 'FreeCourseSlugGrouped', component: RessourcesGratuites, beforeEnter: versRessources },
@@ -124,6 +126,10 @@ const routes = [
   { path: '/chapitres', name: 'Chapitres', component: () => import('@/views/espace/EspaceChapitres.vue'), meta: { requiresAuth: true } },
   { path: '/chapitre/:notionId', name: 'Chapitre', component: () => import('@/views/espace/EspaceChapitre.vue'), meta: { requiresAuth: true } },
   { path: '/child/:childId', name: 'ChildOverview', component: () => import('@/views/espace/EspaceEnfant.vue'), meta: { requiresAuth: true } },
+  // Espace professeur (administrateurs et comptes autorisés) : élèves, puis suivi d'un élève.
+  { path: '/professeur', name: 'Professeur', component: () => import('@/views/espace/EspaceProfesseur.vue'), meta: { requiresAuth: true } },
+  { path: '/professeur/eleve/:childId', name: 'ProfesseurEleve', component: () => import('@/views/espace/ProfEleve.vue'), meta: { requiresAuth: true } },
+  { path: '/professeur/eleve/:childId/chapitres', name: 'ProfesseurEleveChapitres', component: () => import('@/views/espace/EspaceChapitres.vue'), props: { prof: true }, meta: { requiresAuth: true } },
 
   { path: '/account', name: 'Account', component: () => import('@/views/Account.vue'), meta: { requiresAuth: true } },
   // Ancienne page de formules (appelait une adresse serveur disparue) : les formules sont sur /billing.
@@ -194,10 +200,10 @@ const routes = [
       { path: 'subscriptions', name: 'AdminSubscriptions', component: () => import('@/views/admin/AdminSubscriptions.vue') },
       { path: 'subscribers', name: 'AdminSubscribers', component: () => import('@/views/admin/AdminSubscribers.vue') },
       { path: 'passes', name: 'AdminPasses', component: () => import('@/views/admin/AdminPasses.vue') },
+      { path: 'professeurs', name: 'AdminProfesseurs', component: () => import('@/views/admin/AdminProfesseurs.vue') },
       { path: 'matieres', name: 'AdminMatieres', component: () => import('@/views/admin/AdminMatieres.vue') },
       { path: 'themes', name: 'AdminThemes', component: () => import('@/views/admin/AdminThemes.vue') },
       { path: 'notions', name: 'AdminNotions', component: () => import('@/views/admin/AdminNotions.vue') },
-      // { path: 'chapitres', name: 'AdminChapitres', component: () => import('@/views/admin/AdminChapitres.vue') },
       { path: 'exercices', name: 'AdminExercices', component: () => import('@/views/admin/AdminExercices.vue') },
       { path: 'exercices-plus', name: 'AdminExercicesPlus', component: () => import('@/views/admin/AdminExercicesPlus.vue') },
       { path: 'cours', name: 'AdminCours', component: () => import('@/views/admin/AdminCours.vue') },

@@ -1,0 +1,907 @@
+Titre: Calcul matriciel et systèmes linéaires
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer avec les matrices : combinaisons linéaires, matrices élémentaires, produit, transposée ; lire $AX$ comme une combinaison des colonnes de $A$ ; calculer dans l’anneau $\mathcal{M}_n(\mathbb{K})$ (puissances, formule du binôme, matrices diagonales, triangulaires, symétriques, antisymétriques) ; traduire les opérations élémentaires en produits matriciels ; écrire un système linéaire sous la forme $AX = B$, discuter sa compatibilité et décrire ses solutions ; reconnaître une matrice inversible et calculer son inverse.
+:::
+
+::: prerequis
+Sommes, sommes doubles, formule du binôme et algorithme du pivot sur de petits systèmes (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; anneaux, groupe des inversibles d’un anneau, éléments nilpotents, formule du binôme dans un anneau (chapitre « Structures algébriques usuelles »).
+:::
+
+Un tableau de nombres peut décrire bien des choses : les coefficients d’un système linéaire, une transformation du plan, les liaisons d’un réseau. Dans chaque cas, le tableau **agit** : il transforme une colonne de nombres en une autre colonne. Ce chapitre construit le calcul sur ces tableaux, les **matrices**. On les additionne, on les multiplie ; et le produit, qui paraît étrange au premier abord, n’est rien d’autre que la **composition** de deux actions.
+
+Ce calcul sert immédiatement deux fois : il range un système linéaire dans une seule égalité $AX = B$, et il fournit l’exemple le plus important d’anneau non commutatif, $\mathcal{M}_n(\mathbb{K})$. Au second semestre, il deviendra le langage de l’algèbre linéaire.
+
+Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$, et $n$, $p$, $q$, $r$ des entiers naturels non nuls.
+
+## I. Matrices et combinaisons linéaires
+
+### 1. Définitions
+
+::: definition Matrice
+Une **matrice** à $n$ lignes et $p$ colonnes à coefficients dans $\mathbb{K}$ est une famille $A = (a_{i,j})$ d’éléments de $\mathbb{K}$ indexée par les couples $(i, j)$, avec $1 \le i \le n$ et $1 \le j \le p$. On la représente par un tableau : le **coefficient** $a_{i,j}$ est placé à la ligne $i$ et à la colonne $j$.
+$$A = \begin{pmatrix} a_{1,1} & \cdots & a_{1,p} \\ \vdots & & \vdots \\ a_{n,1} & \cdots & a_{n,p} \end{pmatrix}$$
+On note $\mathcal{M}_{n,p}(\mathbb{K})$ l’ensemble de ces matrices.
+:::
+
+- Si $n = p$, la matrice est **carrée** d’ordre $n$ ; on note $\mathcal{M}_n(\mathbb{K})$ au lieu de $\mathcal{M}_{n,n}(\mathbb{K})$.
+- Si $p = 1$, c’est une matrice **colonne** ; si $n = 1$, une matrice **ligne**.
+- La **matrice nulle** $0_{n,p}$, ou simplement $0$, a tous ses coefficients nuls.
+- Deux matrices sont égales si elles ont la même taille et les mêmes coefficients.
+
+On note aussi $[A]_{i,j}$ le coefficient d’indice $(i, j)$ de $A$ : cette notation est commode pour une matrice donnée par une formule, comme $[A + B]_{i,j}$. Pour une colonne $X$, on note simplement $x_i$ ou $[X]_i$ son $i$-ième coefficient.
+
+::: exemple
+La matrice $A = \begin{pmatrix} 1 & 0 & -2 \\ 3 & \mathrm{i} & 5 \end{pmatrix}$ appartient à $\mathcal{M}_{2,3}(\mathbb{C})$ : elle a $2$ lignes et $3$ colonnes. Son coefficient $a_{2,1}$ vaut $3$ (ligne $2$, colonne $1$), et $a_{1,3} = -2$.
+:::
+
+### 2. Combinaisons linéaires
+
+::: definition Addition, multiplication par un scalaire
+Pour $A = (a_{i,j})$ et $B = (b_{i,j})$ dans $\mathcal{M}_{n,p}(\mathbb{K})$ et $\lambda \in \mathbb{K}$, on définit, coefficient par coefficient :
+$$A + B = (a_{i,j} + b_{i,j})$$
+$$\lambda A = (\lambda a_{i,j})$$
+Une **combinaison linéaire** des matrices $A_1$, …, $A_m$ est une matrice $\lambda_1 A_1 + \dots + \lambda_m A_m$, où $\lambda_1$, …, $\lambda_m$ sont des scalaires.
+:::
+
+::: propriete Règles de calcul
+- $(\mathcal{M}_{n,p}(\mathbb{K}), +)$ est un groupe commutatif, de neutre $0_{n,p}$ ; l’opposé de $A$ est $-A = (-a_{i,j})$.
+- Pour tous scalaires $\lambda$, $\mu$ et toutes matrices $A$, $B$ de $\mathcal{M}_{n,p}(\mathbb{K})$ :
+$$
+\begin{aligned}
+\lambda(A + B) &= \lambda A + \lambda B \\
+(\lambda + \mu)A &= \lambda A + \mu A \\
+\lambda(\mu A) &= (\lambda\mu)A \\
+1A &= A
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : chaque égalité se lit coefficient par coefficient, où elle devient une règle de calcul dans $\mathbb{K}$. Par exemple :
+$$
+\begin{aligned}
+\left[\lambda(A + B)\right]_{i,j} &= \lambda(a_{i,j} + b_{i,j}) \\
+&= \lambda a_{i,j} + \lambda b_{i,j}
+\end{aligned}
+$$
+:::
+
+::: attention
+On n’additionne que des matrices **de même taille** : la somme d’une matrice ligne $\begin{pmatrix} 1 & 2 \end{pmatrix}$ et d’une matrice colonne $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ n’a pas de sens.
+:::
+
+### 3. Matrices élémentaires et symbole de Kronecker
+
+Une matrice est faite de ses coefficients, chacun posé à sa place. Pour l’écrire avec des formules, on utilise deux notations très commodes.
+
+::: definition Symbole de Kronecker
+Pour deux entiers $i$ et $j$, on pose
+$$\delta_{i,j} = \begin{cases} 1 & \text{si } i = j \\ 0 & \text{si } i \ne j \end{cases}$$
+:::
+
+::: propriete Le symbole de Kronecker sélectionne un terme
+Pour $1 \le i \le n$ et des scalaires $x_1$, …, $x_n$ :
+$$\sum_{k=1}^{n} \delta_{i,k}\, x_k = x_i$$
+En effet, tous les termes de la somme sont nuls, sauf celui d’indice $k = i$.
+:::
+
+::: definition Matrices élémentaires
+Pour $1 \le i \le n$ et $1 \le j \le p$, la **matrice élémentaire** $E_{i,j}$ de $\mathcal{M}_{n,p}(\mathbb{K})$ a tous ses coefficients nuls, sauf celui d’indice $(i, j)$, qui vaut $1$. Avec le symbole de Kronecker :
+$$\left[E_{i,j}\right]_{k,l} = \delta_{i,k}\,\delta_{j,l}$$
+:::
+
+::: exemple
+Dans $\mathcal{M}_2(\mathbb{K})$, les quatre matrices élémentaires sont
+$$E_{1,1} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad E_{1,2} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+$$E_{2,1} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \quad E_{2,2} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$$
+:::
+
+::: theoreme Décomposition sur les matrices élémentaires
+Toute matrice $A = (a_{i,j})$ de $\mathcal{M}_{n,p}(\mathbb{K})$ est combinaison linéaire des matrices élémentaires :
+$$A = \sum_{i=1}^{n} \sum_{j=1}^{p} a_{i,j}\, E_{i,j}$$
+et les coefficients d’une telle écriture sont uniques : ce sont les coefficients de $A$.
+:::
+
+::: demonstration
+Idée : comparer les coefficients des deux membres, en laissant le symbole de Kronecker faire le tri. Pour une famille de scalaires $(\lambda_{i,j})$, le coefficient d’indice $(k, l)$ de $\sum_{i,j} \lambda_{i,j}E_{i,j}$ vaut
+$$\sum_{i=1}^{n}\sum_{j=1}^{p} \lambda_{i,j}\,\delta_{i,k}\,\delta_{j,l} = \lambda_{k,l}$$
+car seul le terme $i = k$, $j = l$ subsiste. Avec $\lambda_{i,j} = a_{i,j}$, on trouve $a_{k,l}$ : l’égalité est vraie. Et si $\sum_{i,j} \lambda_{i,j}E_{i,j} = A$, alors $\lambda_{k,l} = a_{k,l}$ pour tout $(k, l)$ : l’écriture est unique.
+:::
+
+::: exemple
+La matrice $\begin{pmatrix} 4 & -1 & 0 \\ 0 & 2 & 7 \end{pmatrix}$ s’écrit
+$$4E_{1,1} - E_{1,2} + 2E_{2,2} + 7E_{2,3}$$
+:::
+
+## II. Le produit matriciel
+
+### 1. Une matrice agit sur une colonne
+
+Considérons le système
+$$\begin{cases} 3x - y = 1 \\ x + 2y = 5 \end{cases}$$
+Ses membres de gauche se calculent à partir du tableau des coefficients $A = \begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}$ et de la colonne des inconnues $X = \begin{pmatrix} x \\ y \end{pmatrix}$ : chaque ligne de $A$ est multipliée terme à terme par la colonne $X$, puis on additionne. C’est la définition du produit $AX$.
+
+::: definition Produit d’une matrice par une colonne
+Pour $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\mathbb{K})$ et une colonne $X \in \mathcal{M}_{p,1}(\mathbb{K})$ de coefficients $x_1$, …, $x_p$, le produit $AX$ est la colonne de $\mathcal{M}_{n,1}(\mathbb{K})$ dont le $i$-ième coefficient est
+$$[AX]_i = \sum_{k=1}^{p} a_{i,k}\, x_k$$
+:::
+
+Le système s’écrit alors $AX = B$, avec $B = \begin{pmatrix} 1 \\ 5 \end{pmatrix}$. Mais le même calcul se lit aussi **colonne par colonne**, et cette seconde lecture est la plus importante du chapitre.
+
+::: theoreme $AX$ est une combinaison linéaire des colonnes de $A$
+Notons $C_1$, …, $C_p$ les colonnes de $A$. Pour toute colonne $X$ de coefficients $x_1$, …, $x_p$ :
+$$AX = x_1 C_1 + x_2 C_2 + \dots + x_p C_p$$
+:::
+
+::: demonstration
+Idée : comparer les $i$-ièmes coefficients. Le $i$-ième coefficient de $C_k$ est $a_{i,k}$ ; celui du second membre vaut donc $\sum_{k=1}^{p} x_k\, a_{i,k}$, c’est-à-dire $[AX]_i$.
+:::
+
+::: exemple
+Avec $A = \begin{pmatrix} 3 & -1 \\ 1 & 2 \end{pmatrix}$ et $X = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ :
+$$AX = 1\begin{pmatrix} 3 \\ 1 \end{pmatrix} + 2\begin{pmatrix} -1 \\ 2 \end{pmatrix} = \begin{pmatrix} 1 \\ 5 \end{pmatrix}$$
+Le couple $(1, 2)$ est donc la solution du système ci-dessus. En identifiant une colonne $\begin{pmatrix} x \\ y \end{pmatrix}$ au vecteur du plan de coordonnées $(x, y)$, $AX$ s’obtient en mettant bout à bout les vecteurs $1\,C_1$ et $2\,C_2$.
+:::
+
+[IMAGE_1]
+
+::: retenir Lire $AX$ de deux façons
+- **Par lignes** : chaque coefficient de $AX$ est « une ligne de $A$ fois $X$ » ; c’est la façon de **calculer**.
+- **Par colonnes** : $AX$ est la combinaison des colonnes de $A$ de coefficients $x_1$, …, $x_p$ ; c’est la façon de **comprendre**. En particulier, si $X$ a un seul coefficient non nul, égal à $1$ en position $j$, alors $AX = C_j$.
+:::
+
+### 2. Le produit de deux matrices : composer deux actions
+
+Faisons agir deux matrices l’une après l’autre. Avec $B = \begin{pmatrix} 1 & 2 \\ 3 & -1 \end{pmatrix}$ et $A = \begin{pmatrix} 2 & 1 \\ 1 & -1 \end{pmatrix}$, transformons la colonne $X$ en $Y = BX$, puis $Y$ en $Z = AY$ :
+$$\begin{cases} y_1 = x_1 + 2x_2 \\ y_2 = 3x_1 - x_2 \end{cases}$$
+$$\begin{cases} z_1 = 2y_1 + y_2 \\ z_2 = y_1 - y_2 \end{cases}$$
+En substituant :
+$$
+\begin{aligned}
+z_1 &= 2(x_1 + 2x_2) + (3x_1 - x_2) \\
+&= 5x_1 + 3x_2 \\
+z_2 &= (x_1 + 2x_2) - (3x_1 - x_2) \\
+&= -2x_1 + 3x_2
+\end{aligned}
+$$
+L’action composée $X \mapsto Z$ a donc pour tableau $\begin{pmatrix} 5 & 3 \\ -2 & 3 \end{pmatrix}$. D’où vient le coefficient $5$ ? De $2 \times 1 + 1 \times 3$ : c’est la **ligne $1$ de $A$** « fois » la **colonne $1$ de $B$**. De même, $3 = 2 \times 2 + 1 \times (-1)$ combine la ligne $1$ de $A$ et la colonne $2$ de $B$. On appelle ce tableau le produit $AB$ : c’est la matrice de l’action « $B$, puis $A$ ».
+
+::: definition Produit matriciel
+Soient $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\mathbb{K})$ et $B = (b_{i,j}) \in \mathcal{M}_{p,q}(\mathbb{K})$. Le **produit** $AB$ est la matrice de $\mathcal{M}_{n,q}(\mathbb{K})$ de coefficients
+$$[AB]_{i,j} = \sum_{k=1}^{p} a_{i,k}\, b_{k,j}$$
+Le produit $AB$ n’est défini que si le **nombre de colonnes de $A$** est égal au **nombre de lignes de $B$**.
+:::
+
+[IMAGE_2]
+
+::: propriete Colonnes et lignes d’un produit
+- La colonne $j$ de $AB$ est $A$ fois la colonne $j$ de $B$ : c’est une combinaison linéaire des **colonnes de $A$**.
+- La ligne $i$ de $AB$ est la ligne $i$ de $A$ fois $B$ : c’est une combinaison linéaire des **lignes de $B$**, de coefficients $a_{i,1}$, …, $a_{i,p}$.
+:::
+
+::: demonstration
+Idée : relire la formule du produit en fixant un indice. À $j$ fixé, $\sum_k a_{i,k}b_{k,j}$ est le $i$-ième coefficient de $A$ fois la colonne $j$ de $B$. À $i$ fixé, la ligne $i$ de $AB$ a pour $j$-ième coefficient $\sum_k a_{i,k}b_{k,j}$ : c’est le $j$-ième coefficient de $\sum_k a_{i,k}\,(\text{ligne } k \text{ de } B)$.
+:::
+
+::: exemple Un produit de matrices rectangulaires
+Soient $A = \begin{pmatrix} 1 & 2 & 0 \\ -1 & 1 & 3 \end{pmatrix}$, de taille $2 \times 3$, et $B = \begin{pmatrix} 2 & 1 \\ 0 & -1 \\ 1 & 4 \end{pmatrix}$, de taille $3 \times 2$. Les deux produits sont définis, mais n’ont pas la même taille :
+$$AB = \begin{pmatrix} 2 & -1 \\ 1 & 10 \end{pmatrix}$$
+$$BA = \begin{pmatrix} 1 & 5 & 3 \\ 1 & -1 & -3 \\ -3 & 6 & 12 \end{pmatrix}$$
+Par exemple, $[AB]_{2,2}$ est la ligne $2$ de $A$ fois la colonne $2$ de $B$ :
+$$(-1) \times 1 + 1 \times (-1) + 3 \times 4 = 10$$
+:::
+
+::: attention Le produit n’est pas commutatif
+- $AB$ peut être défini sans que $BA$ le soit : par exemple si $A$ est de taille $2 \times 3$ et $B$ de taille $3 \times 4$.
+- Les deux produits peuvent être définis, mais de tailles différentes (exemple précédent).
+- Même pour deux matrices carrées de même taille, en général $AB \ne BA$ : « faire $B$, puis $A$ » n’est pas « faire $A$, puis $B$ ».
+:::
+
+::: exemple Tourner puis étirer, ou étirer puis tourner
+Identifions les colonnes de $\mathcal{M}_{2,1}(\mathbb{R})$ aux vecteurs du plan, et notons $\vec{\imath} = (1, 0)$ et $\vec{\jmath} = (0, 1)$. Les colonnes d’une matrice $2 \times 2$ sont les images de $\vec{\imath}$ et de $\vec{\jmath}$. Ainsi, $R = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ fait tourner d’un quart de tour dans le sens direct, et $D = \begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ double les abscisses. Le calcul donne
+$$DR = \begin{pmatrix} 0 & -2 \\ 1 & 0 \end{pmatrix}$$
+$$RD = \begin{pmatrix} 0 & -1 \\ 2 & 0 \end{pmatrix}$$
+Tourner puis étirer ($DR$) n’a pas le même effet qu’étirer puis tourner ($RD$) : le carré unité devient un rectangle couché dans un cas, debout dans l’autre.
+:::
+
+[IMAGE_3]
+
+### 3. Propriétés du produit
+
+::: theoreme Bilinéarité, associativité, matrice identité
+Pour des matrices de tailles convenables et des scalaires $\lambda$, $\mu$ :
+- **bilinéarité** :
+$$A(\lambda B + \mu B') = \lambda AB + \mu AB'$$
+$$(\lambda A + \mu A')B = \lambda AB + \mu A'B$$
+- **associativité** : $(AB)C = A(BC)$ ;
+- **élément neutre** : la **matrice identité** $I_n \in \mathcal{M}_n(\mathbb{K})$, de coefficients $[I_n]_{i,j} = \delta_{i,j}$, vérifie, pour tout $A \in \mathcal{M}_{n,p}(\mathbb{K})$ :
+$$I_n A = A = A I_p$$
+:::
+
+La matrice identité a des $1$ sur la diagonale et des $0$ ailleurs ; par exemple
+$$I_3 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+::: demonstration
+Idée : écrire le coefficient d’indice $(i, j)$ de chaque membre avec des sommes, puis réorganiser les sommes.
+- Bilinéarité : $\sum_k a_{i,k}(\lambda b_{k,j} + \mu b'_{k,j})$ se sépare en $\lambda\sum_k a_{i,k}b_{k,j} + \mu\sum_k a_{i,k}b'_{k,j}$ ; de même pour l’autre égalité.
+- Associativité : pour $A \in \mathcal{M}_{n,p}(\mathbb{K})$, $B \in \mathcal{M}_{p,q}(\mathbb{K})$ et $C \in \mathcal{M}_{q,r}(\mathbb{K})$, les deux membres ont pour coefficient d’indice $(i, l)$ la même somme double :
+$$
+\begin{aligned}
+\left[(AB)C\right]_{i,l} &= \sum_{k=1}^{q}\Big(\sum_{j=1}^{p} a_{i,j}b_{j,k}\Big)c_{k,l} \\
+&= \sum_{j=1}^{p} a_{i,j}\Big(\sum_{k=1}^{q} b_{j,k}c_{k,l}\Big) \\
+&= [A(BC)]_{i,l}
+\end{aligned}
+$$
+On a seulement échangé l’ordre de deux sommes finies.
+- Identité : $[I_nA]_{i,j} = \sum_k \delta_{i,k}a_{k,j} = a_{i,j}$, car le symbole de Kronecker ne garde que $k = i$ ; de même, $AI_p = A$.
+:::
+
+::: remarque Le produit compose bien les actions
+Pour une colonne $X$, l’associativité donne $A(BX) = (AB)X$ : agir par $B$, puis par $A$, revient à agir par $AB$. C’est exactement la propriété qui a guidé la définition du produit. Grâce à l’associativité, on écrit $ABC$ sans parenthèses ; mais on ne change **jamais l’ordre** des facteurs.
+:::
+
+### 4. Produits de matrices élémentaires
+
+Que fait $E_{i,j}$ à une colonne $X$ ? Par la lecture par colonnes, $E_{i,j}X$ est la colonne $j$ de $E_{i,j}$ multipliée par $x_j$ : $E_{i,j}$ **prend le coefficient $j$ de $X$ et le dépose en position $i$**. Faire agir $E_{k,l}$, puis $E_{i,j}$, ne donne donc un résultat non nul que si le coefficient déposé par $E_{k,l}$, en position $k$, est celui que $E_{i,j}$ vient prendre, en position $j$.
+
+::: theoreme Produit de deux matrices élémentaires
+Soient $E_{i,j} \in \mathcal{M}_{n,p}(\mathbb{K})$ et $E_{k,l} \in \mathcal{M}_{p,q}(\mathbb{K})$. Alors, dans $\mathcal{M}_{n,q}(\mathbb{K})$ :
+$$E_{i,j}\,E_{k,l} = \delta_{j,k}\, E_{i,l}$$
+:::
+
+La même notation $E_{i,j}$ désigne ici des matrices de tailles différentes : le contexte précise toujours la taille.
+
+::: demonstration
+Idée : calculer le coefficient d’indice $(r, s)$ et laisser les symboles de Kronecker travailler.
+$$
+\begin{aligned}
+\left[E_{i,j}E_{k,l}\right]_{r,s} &= \sum_{t=1}^{p} \delta_{i,r}\delta_{j,t}\,\delta_{k,t}\delta_{l,s} \\
+&= \delta_{i,r}\delta_{l,s}\sum_{t=1}^{p}\delta_{j,t}\delta_{k,t} \\
+&= \delta_{i,r}\delta_{l,s}\,\delta_{j,k}
+\end{aligned}
+$$
+car la dernière somme ne garde que le terme $t = j$, qui vaut $\delta_{k,j}$. C’est le coefficient d’indice $(r, s)$ de $\delta_{j,k}E_{i,l}$.
+:::
+
+[IMAGE_4]
+
+::: exemple
+Dans $\mathcal{M}_3(\mathbb{K})$ : $E_{1,2}E_{2,3} = E_{1,3}$, car les indices intérieurs sont égaux ; mais $E_{2,3}E_{1,2} = 0$, car $3 \ne 1$.
+:::
+
+::: propriete Multiplier par une matrice élémentaire
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$.
+- Pour $E_{i,j} \in \mathcal{M}_n(\mathbb{K})$, la matrice $E_{i,j}A$ a toutes ses lignes nulles, sauf la ligne $i$, qui est la **ligne $j$ de $A$**.
+- Pour $E_{i,j} \in \mathcal{M}_p(\mathbb{K})$, la matrice $AE_{i,j}$ a toutes ses colonnes nulles, sauf la colonne $j$, qui est la **colonne $i$ de $A$**.
+:::
+
+::: demonstration
+Idée : utiliser la lecture des lignes et des colonnes d’un produit. La ligne $r$ de $E_{i,j}A$ est la combinaison des lignes de $A$ de coefficients $[E_{i,j}]_{r,1}$, …, $[E_{i,j}]_{r,n}$ ; ces coefficients sont tous nuls si $r \ne i$, et si $r = i$, seul celui d’indice $j$ vaut $1$. On raisonne de même sur les colonnes de $AE_{i,j}$.
+:::
+
+## III. Transposée
+
+Échanger les rôles des lignes et des colonnes, c’est transposer. Cette opération permet de passer d’un énoncé sur les lignes à un énoncé sur les colonnes, et réciproquement.
+
+::: definition Transposée
+La **transposée** de $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\mathbb{K})$ est la matrice $A^\top \in \mathcal{M}_{p,n}(\mathbb{K})$ de coefficients
+$$\left[A^\top\right]_{i,j} = a_{j,i}$$
+Les lignes de $A^\top$ sont les colonnes de $A$, et inversement.
+:::
+
+::: exemple
+$$\begin{pmatrix} 1 & 2 & 0 \\ -1 & 1 & 3 \end{pmatrix}^\top = \begin{pmatrix} 1 & -1 \\ 2 & 1 \\ 0 & 3 \end{pmatrix}$$
+La transposée d’une colonne est une ligne. Pour gagner de la place, on écrit souvent une colonne comme la transposée d’une ligne : $(1, 0, 2)^\top$ désigne la colonne de coefficients $1$, $0$, $2$.
+:::
+
+[IMAGE_5]
+
+::: theoreme Opérations sur les transposées
+Pour des matrices de tailles convenables et des scalaires $\lambda$, $\mu$ :
+$$\left(A^\top\right)^\top = A$$
+$$(\lambda A + \mu B)^\top = \lambda A^\top + \mu B^\top$$
+$$(AB)^\top = B^\top A^\top$$
+:::
+
+::: demonstration
+Idée : comparer les coefficients. Les deux premières égalités se lisent coefficient par coefficient. Pour la troisième, avec $A \in \mathcal{M}_{n,p}(\mathbb{K})$ et $B \in \mathcal{M}_{p,q}(\mathbb{K})$, les deux membres sont dans $\mathcal{M}_{q,n}(\mathbb{K})$, et
+$$
+\begin{aligned}
+\left[(AB)^\top\right]_{i,j} &= [AB]_{j,i} = \sum_{k=1}^{p} a_{j,k}\,b_{k,i} \\
+&= \sum_{k=1}^{p} \left[B^\top\right]_{i,k}\left[A^\top\right]_{k,j} \\
+&= \left[B^\top A^\top\right]_{i,j}
+\end{aligned}
+$$
+:::
+
+::: attention L’ordre se renverse
+$(AB)^\top = B^\top A^\top$, et non $A^\top B^\top$, produit qui n’est d’ailleurs pas toujours défini. Avec les matrices $A$, de taille $2 \times 3$, et $B$, de taille $3 \times 2$, de la partie II :
+$$(AB)^\top = \begin{pmatrix} 2 & 1 \\ -1 & 10 \end{pmatrix} = B^\top A^\top$$
+alors que $A^\top B^\top$ est une matrice $3 \times 3$.
+:::
+
+::: remarque Une identité utile
+Pour une colonne réelle $X \in \mathcal{M}_{n,1}(\mathbb{R})$, le produit $X^\top X$ est une matrice $1 \times 1$, que l’on identifie à un réel :
+$$X^\top X = x_1^2 + \dots + x_n^2$$
+C’est le carré de la longueur de $X$ ; il est nul si et seulement si $X = 0$.
+:::
+
+## IV. L’anneau $\mathcal{M}_n(\mathbb{K})$
+
+### 1. Structure d’anneau, matrices scalaires
+
+Le produit de deux matrices carrées d’ordre $n$ est encore une matrice carrée d’ordre $n$ : le produit est une loi interne sur $\mathcal{M}_n(\mathbb{K})$.
+
+::: theoreme L’anneau des matrices carrées
+$(\mathcal{M}_n(\mathbb{K}), +, \times)$ est un anneau, d’élément unité $I_n$.
+:::
+
+::: demonstration
+Idée : tout a déjà été démontré. $(\mathcal{M}_n(\mathbb{K}), +)$ est un groupe commutatif (partie I). Le produit est associatif, de neutre $I_n$, et distributif des deux côtés sur l’addition : c’est le cas $\lambda = \mu = 1$ de la bilinéarité (partie II).
+:::
+
+Tous les résultats du chapitre « Structures algébriques usuelles » s’appliquent donc à $\mathcal{M}_n(\mathbb{K})$ : règles de calcul, puissances, formule du binôme pour deux éléments qui commutent, groupe des inversibles.
+
+::: definition Matrices scalaires
+Une **matrice scalaire** est une matrice $\lambda I_n$, avec $\lambda \in \mathbb{K}$ :
+$$\lambda I_3 = \begin{pmatrix} \lambda & 0 & 0 \\ 0 & \lambda & 0 \\ 0 & 0 & \lambda \end{pmatrix}$$
+:::
+
+::: propriete Les matrices scalaires commutent avec toutes les matrices
+Pour tout $\lambda \in \mathbb{K}$ et tout $A \in \mathcal{M}_n(\mathbb{K})$ :
+$$(\lambda I_n)A = \lambda A = A(\lambda I_n)$$
+:::
+
+Par bilinéarité, $(\lambda I_n)A = \lambda(I_nA) = \lambda A$, et de même à droite.
+
+### 2. Non-commutativité, diviseurs de zéro, nilpotents
+
+Pour $n = 1$, une matrice de $\mathcal{M}_1(\mathbb{K})$ n’a qu’un coefficient, et $\mathcal{M}_1(\mathbb{K})$ se calcule comme $\mathbb{K}$. Dès que $n \ge 2$, l’anneau $\mathcal{M}_n(\mathbb{K})$ réserve trois surprises, qu’il faut connaître pour ne pas calculer « comme dans $\mathbb{R}$ ».
+
+::: propriete Trois différences avec $\mathbb{K}$, pour $n \ge 2$
+1. **Non-commutativité** : $E_{1,2}E_{2,1} = E_{1,1}$, alors que $E_{2,1}E_{1,2} = E_{2,2}$.
+2. **Diviseurs de zéro** : un produit peut être nul sans qu’aucun facteur ne le soit ; par exemple, $E_{1,2}E_{1,2} = \delta_{2,1}E_{1,2} = 0$.
+3. **Éléments nilpotents** : une matrice $N$ est **nilpotente** s’il existe $m \in \mathbb{N}^*$ tel que $N^m = 0$. Ainsi $E_{1,2}$, non nulle, est nilpotente, car $E_{1,2}^2 = 0$.
+:::
+
+Ces trois égalités découlent de la formule $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$. Les diviseurs de zéro ne sont pas réservés aux matrices pleines de zéros :
+
+::: exemple Un produit nul de deux matrices sans coefficient nul
+$$\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 2 & -4 \\ -1 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$$
+alors que, dans l’autre ordre,
+$$\begin{pmatrix} 2 & -4 \\ -1 & 2 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix} = \begin{pmatrix} -6 & -12 \\ 3 & 6 \end{pmatrix}$$
+:::
+
+::: attention Les réflexes à abandonner
+Dans $\mathcal{M}_n(\mathbb{K})$, avec $n \ge 2$ :
+- $AB = 0$ n’entraîne pas $A = 0$ ou $B = 0$ ; $A^2 = 0$ n’entraîne pas $A = 0$ ;
+- $AB = AC$ n’entraîne pas $B = C$ : on ne simplifie par $A$ que si $A$ est inversible (paragraphe 6) ;
+- $(A + B)^2 = A^2 + AB + BA + B^2$, qui n’est égal à $A^2 + 2AB + B^2$ que si $AB = BA$.
+:::
+
+### 3. Puissances et formule du binôme
+
+::: definition Puissances d’une matrice carrée
+Pour $A \in \mathcal{M}_n(\mathbb{K})$, on pose $A^0 = I_n$ et $A^{k+1} = A^k A$ pour $k \in \mathbb{N}$. Pour tous $k$, $l$ de $\mathbb{N}$ :
+$$A^kA^l = A^{k+l}$$
+$$\left(A^k\right)^l = A^{kl}$$
+:::
+
+::: theoreme Formule du binôme
+Si $A$ et $B$ dans $\mathcal{M}_n(\mathbb{K})$ **commutent** ($AB = BA$), alors, pour tout $m \in \mathbb{N}$ :
+$$(A + B)^m = \sum_{k=0}^{m} \binom{m}{k} A^k B^{m-k}$$
+:::
+
+C’est la formule démontrée dans tout anneau au chapitre « Structures algébriques usuelles ». Elle s’applique notamment quand l’une des deux matrices est scalaire, puisqu’une matrice scalaire commute avec toutes les autres.
+
+::: methode Calculer les puissances de $\lambda I_n + N$, avec $N$ nilpotente
+1. Écrire $A = \lambda I_n + N$ et vérifier que $N$ est nilpotente : $N^p = 0$.
+2. $\lambda I_n$ commute avec $N$ : la formule du binôme s’applique.
+3. Tous les termes contenant $N^k$ avec $k \ge p$ sont nuls : la somme n’a plus que $p$ termes, **quel que soit** l’exposant $m$.
+:::
+
+::: exemple
+Soit $A = \begin{pmatrix} 2 & 2 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{pmatrix}$. On écrit $A = 2I_3 + N$ avec
+$$N = \begin{pmatrix} 0 & 2 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix}$$
+Le calcul donne
+$$N^2 = \begin{pmatrix} 0 & 0 & 2 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$$
+et $N^3 = N^2N = 0$. Pour $m \ge 2$, la formule du binôme ne garde que trois termes :
+$$
+\begin{aligned}
+A^m &= \sum_{k=0}^{m}\binom{m}{k} N^k (2I_3)^{m-k} \\
+&= 2^m I_3 + m2^{m-1}N + \binom{m}{2}2^{m-2}N^2
+\end{aligned}
+$$
+soit
+$$A^m = \begin{pmatrix} 2^m & m2^m & m(m-1)2^{m-2} \\ 0 & 2^m & m2^{m-1} \\ 0 & 0 & 2^m \end{pmatrix}$$
+On vérifie directement que cette formule reste vraie pour $m = 0$ et $m = 1$.
+:::
+
+::: attention
+Avant d’appliquer la formule du binôme, on **vérifie** que les deux matrices commutent. C’est automatique si l’une d’elles est scalaire ; sinon, il faut le prouver.
+:::
+
+### 4. Matrices diagonales et triangulaires
+
+::: definition Matrices diagonales et triangulaires
+Une matrice carrée $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$ est :
+- **diagonale** si $a_{i,j} = 0$ dès que $i \ne j$ ; on la note $\operatorname{diag}(a_{1,1}, \dots, a_{n,n})$ ;
+- **triangulaire supérieure** si $a_{i,j} = 0$ dès que $i \gt j$ : tout est nul sous la diagonale ;
+- **triangulaire inférieure** si $a_{i,j} = 0$ dès que $i \lt j$ : tout est nul au-dessus de la diagonale ;
+- **triangulaire supérieure stricte** si $a_{i,j} = 0$ dès que $i \ge j$ : la diagonale est nulle elle aussi.
+:::
+
+[IMAGE_6]
+
+::: theoreme Produits de matrices diagonales, de matrices triangulaires
+1. Le produit de deux matrices diagonales est diagonal, et l’on multiplie les coefficients diagonaux :
+$$\operatorname{diag}(a_i)\operatorname{diag}(b_i) = \operatorname{diag}(a_ib_i)$$
+En particulier, deux matrices diagonales commutent, et $\operatorname{diag}(a_i)^m = \operatorname{diag}\left(a_i^m\right)$ pour tout $m \in \mathbb{N}$.
+2. Le produit de deux matrices triangulaires supérieures est triangulaire supérieur, et ses coefficients diagonaux sont les produits des coefficients diagonaux. Il en est de même pour les matrices triangulaires inférieures.
+:::
+
+On a noté $\operatorname{diag}(a_i)$ au lieu de $\operatorname{diag}(a_1, \dots, a_n)$.
+
+::: demonstration
+Idée : dans la somme $\sum_k t_{i,k}t'_{k,j}$, repérer les termes qui peuvent être non nuls. Soient $T = (t_{i,j})$ et $T' = (t'_{i,j})$ triangulaires supérieures. Le terme $t_{i,k}\,t'_{k,j}$ est nul si $k \lt i$ (car $t_{i,k} = 0$) ou si $k \gt j$ (car $t'_{k,j} = 0$). Il ne reste donc que les indices $k$ tels que $i \le k \le j$ :
+- si $i \gt j$, il n’en reste aucun : $[TT']_{i,j} = 0$, donc $TT'$ est triangulaire supérieure ;
+- si $i = j$, il reste le seul terme $k = i$ : $[TT']_{i,i} = t_{i,i}\,t'_{i,i}$.
+
+Pour deux matrices triangulaires inférieures, on transpose : $(TT')^\top = T'^\top T^\top$ est un produit de matrices triangulaires supérieures. Enfin, une matrice diagonale est à la fois triangulaire supérieure et inférieure, d’où le point 1 ; la formule des puissances s’en déduit par récurrence.
+:::
+
+::: exemple
+$$
+\begin{aligned}
+&\begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 1 \\ 0 & 0 & 2 \end{pmatrix}\begin{pmatrix} 2 & 0 & 1 \\ 0 & -1 & 4 \\ 0 & 0 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} 2 & -2 & 8 \\ 0 & -3 & 13 \\ 0 & 0 & 2 \end{pmatrix}
+\end{aligned}
+$$
+La diagonale du produit est formée de $1 \times 2 = 2$, $3 \times (-1) = -3$ et $2 \times 1 = 2$.
+:::
+
+::: propriete Les matrices triangulaires supérieures strictes sont nilpotentes
+Si $N \in \mathcal{M}_n(\mathbb{K})$ est triangulaire supérieure stricte, alors $N^n = 0$.
+:::
+
+::: demonstration
+Idée : chaque multiplication par $N$ repousse les coefficients non nuls d’une diagonale de plus vers le coin supérieur droit. Montrons par récurrence sur $m \ge 1$ que $[N^m]_{i,j} = 0$ dès que $j - i \lt m$. Pour $m = 1$, c’est l’hypothèse, car $j - i \lt 1$ signifie $i \ge j$. Si c’est vrai au rang $m$, alors
+$$[N^{m+1}]_{i,j} = \sum_{k=1}^{n} [N^m]_{i,k}\,[N]_{k,j}$$
+Un terme non nul exige $k - i \ge m$ et $j - k \ge 1$, donc $j - i \ge m + 1$. Ainsi $[N^{m+1}]_{i,j} = 0$ dès que $j - i \lt m + 1$. Pour $m = n$, la condition $j - i \lt n$ est vraie pour tous les indices : $N^n = 0$.
+:::
+
+### 5. Matrices symétriques et antisymétriques
+
+::: definition Matrices symétriques, antisymétriques
+Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ est **symétrique** si $A^\top = A$, c’est-à-dire $a_{j,i} = a_{i,j}$ pour tous $i$, $j$ ; elle est **antisymétrique** si $A^\top = -A$. On note $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ les ensembles de ces matrices.
+:::
+
+Une matrice symétrique est son propre reflet par rapport à la diagonale. Les coefficients diagonaux d’une matrice antisymétrique sont nuls, car $a_{i,i} = -a_{i,i}$ impose $a_{i,i} = 0$. Par exemple, $\begin{pmatrix} 1 & 3 \\ 3 & 2 \end{pmatrix} \in \mathcal{S}_2(\mathbb{R})$ et $\begin{pmatrix} 0 & -5 \\ 5 & 0 \end{pmatrix} \in \mathcal{A}_2(\mathbb{R})$.
+
+::: propriete Combinaisons linéaires et décomposition
+- $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$ sont stables par combinaison linéaire.
+- Toute matrice carrée $A$ s’écrit de façon **unique** comme la somme d’une matrice symétrique et d’une matrice antisymétrique :
+$$A = \frac{A + A^\top}{2} + \frac{A - A^\top}{2}$$
+:::
+
+::: demonstration
+Idée : la stabilité vient de la linéarité de la transposition ; pour la décomposition, on raisonne par analyse-synthèse.
+- Si $A$ et $B$ sont symétriques, alors $(\lambda A + \mu B)^\top = \lambda A^\top + \mu B^\top$, qui vaut $\lambda A + \mu B$. De même pour les antisymétriques.
+- Analyse : si $A = S + T$ avec $S$ symétrique et $T$ antisymétrique, alors $A^\top = S - T$. En additionnant et en soustrayant ces deux égalités, $S = \dfrac{A + A^\top}{2}$ et $T = \dfrac{A - A^\top}{2}$ : il y a au plus une décomposition.
+- Synthèse : la transposée de $\dfrac{A + A^\top}{2}$ est $\dfrac{A^\top + A}{2}$, celle de $\dfrac{A - A^\top}{2}$ est son opposée, et la somme de ces deux matrices vaut $A$.
+:::
+
+::: exemple
+La matrice $A = \begin{pmatrix} 1 & 2 & 0 \\ 4 & 3 & -1 \\ 2 & 5 & 0 \end{pmatrix}$ s’écrit $A = S + T$, avec
+$$S = \begin{pmatrix} 1 & 3 & 1 \\ 3 & 3 & 2 \\ 1 & 2 & 0 \end{pmatrix}$$
+$$T = \begin{pmatrix} 0 & -1 & -1 \\ 1 & 0 & -3 \\ 1 & 3 & 0 \end{pmatrix}$$
+Chaque coefficient de $S$ est la moyenne de deux coefficients symétriques de $A$ : $s_{1,2} = \dfrac{2 + 4}{2} = 3$.
+:::
+
+### 6. Matrices inversibles et groupe linéaire
+
+Dans $\mathbb{K}$, tout élément non nul a un inverse. Dans $\mathcal{M}_n(\mathbb{K})$, ce n’est plus vrai : une matrice inversible est une action que l’on peut **défaire**.
+
+::: definition Matrice inversible, groupe linéaire
+Une matrice $A \in \mathcal{M}_n(\mathbb{K})$ est **inversible** s’il existe $B \in \mathcal{M}_n(\mathbb{K})$ telle que
+$$AB = BA = I_n$$
+Cette matrice $B$ est alors unique : c’est l’**inverse** de $A$, noté $A^{-1}$. On note $\mathrm{GL}_n(\mathbb{K})$ l’ensemble des matrices inversibles d’ordre $n$.
+:::
+
+::: theoreme Le groupe linéaire
+$(\mathrm{GL}_n(\mathbb{K}), \times)$ est un groupe, appelé **groupe linéaire** d’ordre $n$. En particulier, si $A$ et $B$ sont inversibles :
+$$(AB)^{-1} = B^{-1}A^{-1}$$
+$$\left(A^{-1}\right)^{-1} = A$$
+:::
+
+C’est le groupe des inversibles de l’anneau $\mathcal{M}_n(\mathbb{K})$ : l’unicité de l’inverse, l’inverse d’un produit et la structure de groupe ont été démontrés une fois pour toutes au chapitre « Structures algébriques usuelles ». Pour $n \ge 2$, ce groupe n’est pas commutatif. Il n’est pas stable par addition : $I_n$ et $-I_n$ sont inversibles, mais pas leur somme, qui est nulle.
+
+::: theoreme Inverse d’une transposée
+Si $A$ est inversible, alors $A^\top$ est inversible, et
+$$\left(A^\top\right)^{-1} = \left(A^{-1}\right)^\top$$
+:::
+
+::: demonstration
+Idée : transposer les égalités qui définissent $A^{-1}$, sans oublier que la transposition renverse les produits.
+$$A^\top\left(A^{-1}\right)^\top = \left(A^{-1}A\right)^\top = I_n^\top = I_n$$
+et de même, $\left(A^{-1}\right)^\top A^\top = \left(AA^{-1}\right)^\top = I_n$.
+:::
+
+::: propriete Un critère de non-inversibilité
+S’il existe une colonne $X \ne 0$ telle que $AX = 0$, alors $A$ n’est pas inversible.
+:::
+
+::: demonstration
+Idée : raisonner par l’absurde. Si $A$ était inversible, on aurait $X = A^{-1}(AX) = A^{-1}0 = 0$.
+:::
+
+Une action qui envoie un vecteur non nul sur $0$ perd de l’information : on ne peut pas la défaire.
+
+::: exemple Matrices non inversibles
+- Une matrice dont la colonne $j$ est nulle : on prend pour $X$ la colonne qui a un $1$ en position $j$ et des $0$ ailleurs, et $AX = C_j = 0$. De même si deux colonnes $C_j$ et $C_k$ sont égales ($j \ne k$), avec $X$ qui a $1$ en position $j$ et $-1$ en position $k$.
+- Une matrice nilpotente : si $N^m = 0$ et si $N$ était inversible, $N^m$ le serait aussi, comme produit de matrices inversibles ; or la matrice nulle ne l’est pas.
+- Un diviseur de zéro : si $AB = 0$ avec $B \ne 0$, une colonne $X \ne 0$ de $B$ vérifie $AX = 0$. Ainsi $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ n’est pas inversible (paragraphe 2).
+:::
+
+::: propriete Matrices diagonales inversibles
+$D = \operatorname{diag}(d_1, \dots, d_n)$ est inversible si et seulement si tous les $d_i$ sont non nuls, et alors
+$$D^{-1} = \operatorname{diag}\left(\frac{1}{d_1}, \dots, \frac{1}{d_n}\right)$$
+:::
+
+::: demonstration
+Idée : le produit de deux matrices diagonales se calcule terme à terme. Si tous les $d_i$ sont non nuls, le produit de $D$ et de $\operatorname{diag}(1/d_i)$, dans un sens ou dans l’autre, vaut $\operatorname{diag}(1, \dots, 1) = I_n$. Si $d_i = 0$, la colonne $i$ de $D$ est nulle : $D$ n’est pas inversible (exemple précédent).
+:::
+
+::: propriete Le cas $n = 2$
+$A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ est inversible si et seulement si $ad - bc \ne 0$, et alors
+$$A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+:::
+
+::: demonstration
+Idée : chercher une matrice dont le produit avec $A$ est scalaire. Avec $\tilde{A} = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, un calcul direct donne
+$$A\tilde{A} = \tilde{A}A = (ad - bc)\,I_2$$
+- Si $ad - bc \ne 0$, la matrice $\frac{1}{ad - bc}\tilde{A}$ est l’inverse de $A$.
+- Si $ad - bc = 0$, alors $A\tilde{A} = 0$. Si $A$ était inversible, on aurait $\tilde{A} = A^{-1}A\tilde{A} = 0$, donc $a = b = c = d = 0$ et $A = 0$, qui n’est pas inversible : c’est contradictoire.
+:::
+
+::: remarque
+Le nombre $ad - bc$ s’appellera le **déterminant** de $A$ au second semestre, où le critère sera étendu aux matrices carrées de toute taille.
+:::
+
+## V. Opérations élémentaires et produits matriciels
+
+L’algorithme du pivot transforme un système par des opérations sur ses lignes. Ces opérations sont en réalité des **produits matriciels** : c’est ce qui permet de les utiliser pour résoudre des systèmes en général et pour inverser des matrices.
+
+### 1. Les matrices des opérations élémentaires
+
+::: definition Matrices d’opérations élémentaires
+Dans $\mathcal{M}_n(\mathbb{K})$, pour $i \ne j$ et $\lambda \in \mathbb{K}$, on définit :
+- la **transvection** $T_{i,j}(\lambda) = I_n + \lambda E_{i,j}$ ;
+- pour $\lambda \ne 0$, la **dilatation** $D_i(\lambda) = I_n + (\lambda - 1)E_{i,i}$, matrice diagonale qui a $\lambda$ en position $i$ et des $1$ ailleurs ;
+- la matrice d’**échange** $P_{i,j} = I_n - E_{i,i} - E_{j,j} + E_{i,j} + E_{j,i}$, obtenue en échangeant les lignes $i$ et $j$ de $I_n$.
+:::
+
+::: exemple Dans $\mathcal{M}_3(\mathbb{K})$
+$$T_{2,1}(-2) = \begin{pmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$D_3(5) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 5 \end{pmatrix}$$
+$$P_{1,3} = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}$$
+:::
+
+### 2. À gauche, les lignes ; à droite, les colonnes
+
+::: theoreme Opérations élémentaires et produits
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$, de lignes $L_1$, …, $L_n$ et de colonnes $C_1$, …, $C_p$.
+
+Multiplier $A$ **à gauche** par une matrice d’opération de $\mathcal{M}_n(\mathbb{K})$ effectue une opération sur ses **lignes** :
+- $T_{i,j}(\lambda)A$ : $L_i \leftarrow L_i + \lambda L_j$ ;
+- $D_i(\lambda)A$ : $L_i \leftarrow \lambda L_i$ ;
+- $P_{i,j}A$ : $L_i \leftrightarrow L_j$.
+
+Multiplier $A$ **à droite** par une matrice d’opération de $\mathcal{M}_p(\mathbb{K})$ effectue une opération sur ses **colonnes** :
+- $A\,T_{i,j}(\lambda)$ : $C_j \leftarrow C_j + \lambda C_i$ ;
+- $A\,D_i(\lambda)$ : $C_i \leftarrow \lambda C_i$ ;
+- $A\,P_{i,j}$ : $C_i \leftrightarrow C_j$.
+:::
+
+[IMAGE_7]
+
+::: demonstration
+Idée : tout découle de la description de $E_{i,j}A$ et de $AE_{i,j}$ (partie II) et de la distributivité.
+- $T_{i,j}(\lambda)A = A + \lambda E_{i,j}A$, et $E_{i,j}A$ n’a qu’une ligne non nulle, la ligne $i$, égale à $L_j$ : on ajoute $\lambda L_j$ à la ligne $i$ de $A$, sans changer les autres lignes.
+- $D_i(\lambda)A = A + (\lambda - 1)E_{i,i}A$ : la ligne $i$ devient $L_i + (\lambda - 1)L_i = \lambda L_i$.
+- Enfin,
+  $$
+  \begin{aligned}
+  P_{i,j}A &= A - E_{i,i}A - E_{j,j}A \\
+  &\quad + E_{i,j}A + E_{j,i}A
+  \end{aligned}
+  $$
+  donc la ligne $i$ devient $L_i - L_i + L_j = L_j$, la ligne $j$ devient $L_i$, et les autres lignes sont inchangées.
+
+À droite, $AE_{i,j}$ n’a qu’une colonne non nulle, la colonne $j$, égale à $C_i$ : le raisonnement est le même.
+:::
+
+::: attention Les indices s’échangent à droite
+Multipliée **à gauche**, $T_{i,j}(\lambda)$ ajoute $\lambda L_j$ à $L_i$ ; multipliée **à droite**, elle ajoute $\lambda C_i$ à $C_j$.
+:::
+
+::: retenir Trouver la matrice d’une opération
+Pour obtenir la matrice d’une opération sur les lignes, on **applique cette opération à $I_n$** : par exemple, $L_2 \leftarrow L_2 - 2L_1$ appliquée à $I_3$ donne $T_{2,1}(-2)$. Plusieurs opérations à la suite reviennent à multiplier à gauche par le produit de leurs matrices, **la première opération étant écrite le plus à droite** : effectuer $L_2 \leftarrow L_2 - 2L_1$, puis $L_3 \leftarrow 5L_3$, c’est remplacer $A$ par $D_3(5)\,T_{2,1}(-2)\,A$.
+:::
+
+### 3. Elles sont inversibles
+
+::: theoreme Inverses des matrices d’opérations élémentaires
+Les matrices d’opérations élémentaires sont inversibles, et leurs inverses sont des matrices d’opérations élémentaires du même type :
+$$T_{i,j}(\lambda)^{-1} = T_{i,j}(-\lambda)$$
+$$D_i(\lambda)^{-1} = D_i\left(\frac{1}{\lambda}\right)$$
+$$P_{i,j}^{-1} = P_{i,j}$$
+:::
+
+::: demonstration
+Idée : chaque opération se défait par une opération du même type. Pour la transvection, comme $E_{i,j}^2 = \delta_{j,i}E_{i,j} = 0$ quand $i \ne j$ :
+$$
+\begin{aligned}
+&(I_n + \lambda E_{i,j})(I_n - \lambda E_{i,j}) \\
+&= I_n - \lambda E_{i,j} + \lambda E_{i,j} - \lambda^2E_{i,j}^2 = I_n
+\end{aligned}
+$$
+et de même dans l’autre ordre. $D_i(1/\lambda)$ divise par $\lambda$ la ligne que $D_i(\lambda)$ multiplie par $\lambda$ : c’est là que sert l’hypothèse $\lambda \ne 0$. Enfin, échanger deux fois les mêmes lignes ne change rien : $P_{i,j}^2 = I_n$.
+:::
+
+::: theoreme Les opérations élémentaires préservent l’inversibilité
+Soit $E$ un produit de matrices d’opérations élémentaires de $\mathcal{M}_n(\mathbb{K})$. Pour tout $A \in \mathcal{M}_n(\mathbb{K})$ :
+$$EA \in \mathrm{GL}_n(\mathbb{K}) \iff A \in \mathrm{GL}_n(\mathbb{K})$$
+et de même pour $AE$. Autrement dit, des opérations sur les lignes ou sur les colonnes ne changent pas le caractère inversible d’une matrice.
+:::
+
+::: demonstration
+Idée : $\mathrm{GL}_n(\mathbb{K})$ est un groupe. La matrice $E$ est inversible, comme produit de matrices inversibles. Si $A$ est inversible, $EA$ l’est, comme produit de deux matrices inversibles ; réciproquement, si $EA$ est inversible, $A = E^{-1}(EA)$ l’est aussi. Le raisonnement est le même pour $AE$.
+:::
+
+## VI. Systèmes linéaires
+
+### 1. Écriture matricielle
+
+::: definition Système linéaire, écriture matricielle
+Un système de $n$ équations linéaires à $p$ inconnues $x_1$, …, $x_p$ :
+$$
+\begin{cases}
+a_{1,1}x_1 + \dots + a_{1,p}x_p = b_1 \\
+\qquad\vdots \\
+a_{n,1}x_1 + \dots + a_{n,p}x_p = b_n
+\end{cases}
+$$
+s’écrit $AX = B$, avec la **matrice du système** $A = (a_{i,j}) \in \mathcal{M}_{n,p}(\mathbb{K})$, la colonne des inconnues $X \in \mathcal{M}_{p,1}(\mathbb{K})$ et le **second membre** $B \in \mathcal{M}_{n,1}(\mathbb{K})$.
+- Le **système homogène associé** est $AX = 0$.
+- Le système est **compatible** s’il possède au moins une solution.
+:::
+
+Le système homogène est toujours compatible : la colonne nulle en est une solution.
+
+### 2. Compatibilité
+
+::: theoreme Compatibilité
+Le système $AX = B$ est compatible si et seulement si $B$ est une combinaison linéaire des colonnes $C_1$, …, $C_p$ de $A$. Plus précisément, $X$ est solution si et seulement si
+$$x_1 C_1 + \dots + x_p C_p = B$$
+:::
+
+::: demonstration
+Idée : c’est la lecture de $AX$ par colonnes (partie II) : $AX = x_1C_1 + \dots + x_pC_p$.
+:::
+
+::: exemple Une matrice dont les colonnes sont proportionnelles
+Pour $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, les colonnes $C_1 = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ et $C_2 = 2C_1$ sont portées par une même droite $\mathcal{D}$, et toute combinaison $xC_1 + yC_2 = (x + 2y)C_1$ reste sur $\mathcal{D}$. Ainsi :
+- le système $AX = \begin{pmatrix} 3 \\ 6 \end{pmatrix}$ est compatible, car $\begin{pmatrix} 3 \\ 6 \end{pmatrix} = 3C_1$ ;
+- le système $AX = \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ est incompatible, car ce vecteur n’est pas sur $\mathcal{D}$.
+:::
+
+[IMAGE_8]
+
+### 3. Structure de l’ensemble des solutions
+
+::: theoreme Solution particulière et solutions du système homogène
+Supposons le système $AX = B$ compatible, et soit $X_0$ l’une de ses solutions. Alors les solutions de $AX = B$ sont exactement les colonnes
+$$X = X_0 + Y$$
+où $Y$ parcourt l’ensemble des solutions du système homogène $AX = 0$.
+:::
+
+::: demonstration
+Idée : la différence de deux solutions est solution du système homogène, grâce à la distributivité. Pour toute colonne $X$, on a $AX - AX_0 = A(X - X_0)$, et $AX_0 = B$, donc
+$$AX = B \iff A(X - X_0) = 0$$
+Autrement dit, $X$ est solution si et seulement si $Y = X - X_0$ est solution du système homogène.
+:::
+
+::: exemple
+Reprenons $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ et le second membre $\begin{pmatrix} 3 \\ 6 \end{pmatrix}$. Les deux équations se réduisent à $x + 2y = 3$ : la colonne $X_0 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ est une solution, et les solutions de $x + 2y = 0$ sont les $t\begin{pmatrix} -2 \\ 1 \end{pmatrix}$, $t \in \mathbb{R}$. Donc les solutions sont les
+$$X = \begin{pmatrix} 1 \\ 1 \end{pmatrix} + t\begin{pmatrix} -2 \\ 1 \end{pmatrix}, \quad t \in \mathbb{R}$$
+Géométriquement, la droite des solutions est parallèle à la droite des solutions homogènes, qui passe par l’origine.
+:::
+
+[IMAGE_9]
+
+::: remarque Une structure déjà rencontrée
+C’est la même structure que pour les équations différentielles linéaires (chapitre « Techniques fondamentales de calcul différentiel et intégral ») : une solution particulière, plus les solutions de l’équation homogène. Dans les deux cas, elle vient de la linéarité. En particulier, un système compatible a soit une unique solution, si le système homogène n’a que la solution nulle, soit une infinité : si $Y \ne 0$ est solution homogène, tous les $X_0 + tY$, $t \in \mathbb{K}$, sont des solutions distinctes.
+:::
+
+### 4. L’algorithme du pivot, en termes d’opérations élémentaires
+
+Le chapitre « Compléments de calcul algébrique et de trigonométrie » a présenté l’algorithme du pivot sur de petits systèmes. Le calcul matriciel permet de l’énoncer pour un système quelconque et de comprendre pourquoi il fonctionne.
+
+::: propriete Opérer sur les lignes donne un système équivalent
+On code le système $AX = B$ par sa **matrice augmentée** $(A \mid B) \in \mathcal{M}_{n,p+1}(\mathbb{K})$, obtenue en accolant $B$ à droite de $A$. Si $E \in \mathcal{M}_n(\mathbb{K})$ est un produit de matrices d’opérations élémentaires, le système $(EA)X = EB$ a les mêmes solutions que $AX = B$.
+:::
+
+::: demonstration
+Idée : $E$ est inversible, et l’on multiplie par $E$ ou par $E^{-1}$. Si $AX = B$, alors $EAX = EB$. Réciproquement, si $EAX = EB$, alors $AX = E^{-1}EAX = E^{-1}EB = B$.
+:::
+
+Opérer sur les lignes de $(A \mid B)$ revient à opérer sur les lignes de $A$ et sur celles de $B$, car le produit se calcule colonne par colonne : $E(A \mid B) = (EA \mid EB)$.
+
+::: definition Matrice échelonnée, pivots
+Une matrice est **échelonnée** (en lignes) si :
+- chaque ligne non nulle commence par strictement plus de zéros que la précédente ;
+- les lignes nulles, s’il y en a, sont en bas.
+
+Le premier coefficient non nul de chaque ligne non nulle est un **pivot**. Pour un système échelonné, les inconnues qui correspondent aux colonnes des pivots sont les **inconnues principales** ; les autres sont les **inconnues secondaires**.
+:::
+
+[IMAGE_10]
+
+::: methode Résoudre $AX = B$ par l’algorithme du pivot
+1. **Échelonner** $(A \mid B)$ par des opérations sur les lignes : choisir un pivot non nul dans la première colonne non nulle (par un échange de lignes si besoin), annuler les coefficients situés sous lui par des opérations $L_i \leftarrow L_i + \lambda L_1$, puis recommencer sur les lignes suivantes, sans plus toucher à la première.
+2. **Compatibilité** : le système est incompatible si et seulement s’il apparaît une ligne $(0 \ \cdots \ 0 \mid c)$ avec $c \ne 0$, c’est-à-dire l’équation $0 = c$.
+3. **Remonter** : sinon, on donne aux inconnues secondaires des valeurs arbitraires (ce sont les **paramètres**), et l’on calcule les inconnues principales de la dernière équation à la première.
+4. **Écrire** les solutions sous la forme $X_0 +$ (combinaison de solutions homogènes).
+:::
+
+::: exemple Trois équations, quatre inconnues
+Résolvons le système
+$$
+\begin{cases}
+x_1 + 2x_2 + x_4 = 1 \\
+2x_1 + 4x_2 + x_3 + 4x_4 = 4 \\
+x_1 + 2x_2 + x_3 + 3x_4 = 3
+\end{cases}
+$$
+Sa matrice augmentée est
+$$\left(\begin{array}{cccc|c} 1 & 2 & 0 & 1 & 1 \\ 2 & 4 & 1 & 4 & 4 \\ 1 & 2 & 1 & 3 & 3 \end{array}\right)$$
+Après $L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 - L_1$ :
+$$\left(\begin{array}{cccc|c} 1 & 2 & 0 & 1 & 1 \\ 0 & 0 & 1 & 2 & 2 \\ 0 & 0 & 1 & 2 & 2 \end{array}\right)$$
+Puis $L_3 \leftarrow L_3 - L_2$ :
+$$\left(\begin{array}{cccc|c} 1 & 2 & 0 & 1 & 1 \\ 0 & 0 & 1 & 2 & 2 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right)$$
+Les pivots sont en colonnes $1$ et $3$ : $x_1$ et $x_3$ sont les inconnues principales, $x_2$ et $x_4$ les inconnues secondaires. La dernière ligne s’écrit $0 = 0$ : le système est compatible. En remontant :
+$$x_3 = 2 - 2x_4$$
+$$x_1 = 1 - 2x_2 - x_4$$
+Les solutions sont donc, $x_2$ et $x_4$ décrivant $\mathbb{K}$ :
+$$X = \begin{pmatrix} 1 \\ 0 \\ 2 \\ 0 \end{pmatrix} + x_2\begin{pmatrix} -2 \\ 1 \\ 0 \\ 0 \end{pmatrix} + x_4\begin{pmatrix} -1 \\ 0 \\ -2 \\ 1 \end{pmatrix}$$
+On reconnaît la structure du paragraphe 3 : une solution particulière, plus toutes les solutions homogènes.
+:::
+
+::: remarque Le second membre décide de la compatibilité
+Avec un second membre quelconque $B = (b_1, b_2, b_3)^\top$, les mêmes opérations donnent pour dernière ligne $(0 \ 0 \ 0 \ 0 \mid b_1 - b_2 + b_3)$. Le système est donc compatible si et seulement si $b_2 = b_1 + b_3$. C’est exactement la condition pour que $B$ soit une combinaison des colonnes de $A$, dont chacune vérifie « deuxième coefficient $=$ premier $+$ troisième ».
+:::
+
+::: remarque Pourquoi l’algorithme aboutit toujours
+À chaque étape, on traite une colonne de plus, et l’on ne touche plus aux lignes déjà munies d’un pivot : après au plus $p$ étapes, la matrice est échelonnée. Matriciellement, on a obtenu une matrice $EA$ échelonnée, où $E$ est un produit de matrices d’opérations élémentaires, donc une matrice inversible.
+:::
+
+## VII. Calculer l’inverse d’une matrice
+
+Comment savoir si une matrice carrée est inversible, et comment calculer son inverse ? L’algorithme du pivot répond aux deux questions à la fois.
+
+### 1. Caractérisation des matrices inversibles
+
+::: theoreme Caractérisation des matrices inversibles
+Pour $A \in \mathcal{M}_n(\mathbb{K})$, les propriétés suivantes sont équivalentes :
+1. $A$ est inversible ;
+2. pour toute colonne $Y \in \mathcal{M}_{n,1}(\mathbb{K})$, le système $AX = Y$ a une unique solution ;
+3. le système homogène $AX = 0$ n’a que la solution $X = 0$ ;
+4. on peut transformer $A$ en $I_n$ par des opérations élémentaires sur les lignes.
+:::
+
+::: demonstration
+Idée : démontrer $1 \Rightarrow 2 \Rightarrow 3 \Rightarrow 4 \Rightarrow 1$. L’étape clé, $3 \Rightarrow 4$, est l’algorithme du pivot.
+- $1 \Rightarrow 2$ : si $AX = Y$, alors $X = A^{-1}Y$ ; réciproquement, $A(A^{-1}Y) = Y$. La solution existe et est unique.
+- $2 \Rightarrow 3$ : c’est le cas $Y = 0$.
+- $3 \Rightarrow 4$ : échelonnons $A$ ; on obtient $EA$ échelonnée, avec $E$ inversible, et le système $(EA)X = 0$ n’a que la solution nulle. Il n’a donc aucune inconnue secondaire : sinon, en donnant la valeur $1$ à l’une d’elles et $0$ aux autres, la remontée fournirait une solution non nulle. Il y a donc $n$ pivots ; comme leurs colonnes sont strictement croissantes, le pivot de la ligne $i$ est dans la colonne $i$. Ainsi $EA$ est triangulaire supérieure, à coefficients diagonaux non nuls. On divise chaque ligne par son pivot, puis on annule les coefficients situés au-dessus des pivots, de la dernière colonne à la première, par des opérations $L_i \leftarrow L_i + \lambda L_j$ : on obtient $I_n$.
+- $4 \Rightarrow 1$ : si $E'A = I_n$, avec $E'$ produit de matrices d’opérations élémentaires, alors $E'$ est inversible et $A = E'^{-1}E'A = E'^{-1}$. Donc $A$ est inversible, d’inverse $E'$.
+:::
+
+::: theoreme Pour une matrice carrée, un inverse d’un seul côté suffit
+Si $A$ et $B$ dans $\mathcal{M}_n(\mathbb{K})$ vérifient $AB = I_n$, alors $A$ et $B$ sont inversibles, et $B = A^{-1}$.
+:::
+
+::: demonstration
+Idée : vérifier la propriété 3 pour $B$. Si $BX = 0$, alors $X = I_nX = A(BX) = 0$ : la matrice $B$ est inversible. Alors $A = A(BB^{-1}) = (AB)B^{-1} = B^{-1}$, donc $A$ est inversible, d’inverse $B$.
+:::
+
+::: attention
+Ce résultat est propre aux matrices **carrées** : $\begin{pmatrix} 1 & 0 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = I_1$, alors que le produit dans l’autre ordre est $E_{1,1} \ne I_2$. Pour des matrices carrées, en revanche, un seul produit suffit pour vérifier qu’une matrice est l’inverse d’une autre.
+:::
+
+### 2. Par la résolution du système $AX = Y$
+
+::: methode Inverser $A$ en résolvant $AX = Y$
+1. Résoudre le système $AX = Y$, d’inconnue $X$, pour un second membre $Y$ **quelconque**, de coefficients $y_1$, …, $y_n$.
+2. Si, pour tout $Y$, il y a une unique solution, $A$ est inversible (propriété 2). Cette solution s’écrit $X = BY$, où $B$ se lit sur les coefficients des $y_j$, et alors $A^{-1} = B$.
+3. Si, pour un certain $Y$, il n’y a pas de solution, ou s’il y en a plusieurs, $A$ n’est pas inversible.
+:::
+
+Dans l’étape 2, l’égalité $A^{-1}Y = BY$ est vraie pour toute colonne $Y$ ; avec pour $Y$ la colonne $j$ de $I_n$, elle dit que les colonnes $j$ de $A^{-1}$ et de $B$ sont égales.
+
+::: exemple
+Soit $A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix}$. Pour $Y$ de coefficients $u$, $v$, $w$, le système $AX = Y$ s’écrit
+$$\begin{cases} x + y = u \\ y + z = v \\ x + z = w \end{cases}$$
+La première équation donne $x = u - y$ ; la troisième devient $z - y = w - u$ ; avec la deuxième, $2z = v + w - u$. On en déduit
+$$z = \frac{-u + v + w}{2}$$
+$$y = v - z = \frac{u + v - w}{2}$$
+$$x = u - y = \frac{u - v + w}{2}$$
+Chaque étape étant réversible, ces valeurs forment l’unique solution, pour tout $Y$. Donc $A$ est inversible, et
+$$A^{-1} = \frac{1}{2}\begin{pmatrix} 1 & -1 & 1 \\ 1 & 1 & -1 \\ -1 & 1 & 1 \end{pmatrix}$$
+:::
+
+### 3. Par opérations élémentaires : la méthode de Gauss-Jordan
+
+Si des opérations sur les lignes transforment $A$ en $I_n$, c’est que $E'A = I_n$, où $E'$ est le produit des matrices de ces opérations ; alors $A^{-1} = E' = E'I_n$. Autrement dit, **les mêmes opérations, appliquées à $I_n$, donnent $A^{-1}$**. On les effectue donc en même temps sur $A$ et sur $I_n$, placées côte à côte.
+
+[IMAGE_11]
+
+::: methode Méthode de Gauss-Jordan
+1. Écrire le tableau $(A \mid I_n)$.
+2. Par des opérations sur les lignes du tableau **entier**, échelonner la partie gauche. Si une ligne de la partie gauche devient nulle, $A$ n’est **pas** inversible : le système $AX = 0$ a une inconnue secondaire.
+3. Sinon, rendre les pivots égaux à $1$, puis annuler les coefficients situés au-dessus des pivots, en remontant.
+4. On obtient le tableau $(I_n \mid A^{-1})$. On contrôle en calculant $AA^{-1}$ : un seul produit suffit.
+:::
+
+::: exemple Avec la matrice précédente
+On part de
+$$\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array}\right)$$
+$L_3 \leftarrow L_3 - L_1$, puis $L_3 \leftarrow L_3 + L_2$ :
+$$\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 2 & -1 & 1 & 1 \end{array}\right)$$
+$L_3 \leftarrow \frac{1}{2}L_3$, puis $L_2 \leftarrow L_2 - L_3$, puis $L_1 \leftarrow L_1 - L_2$ :
+$$\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & \frac12 & -\frac12 & \frac12 \\ 0 & 1 & 0 & \frac12 & \frac12 & -\frac12 \\ 0 & 0 & 1 & -\frac12 & \frac12 & \frac12 \end{array}\right)$$
+On retrouve l’inverse obtenu par la résolution de $AX = Y$.
+:::
+
+::: attention
+- Chaque opération porte sur la ligne **entière** du tableau, partie droite comprise.
+- On n’opère que sur les lignes. Mélanger opérations sur les lignes et sur les colonnes fausse le résultat.
+:::
+
+### 4. Matrices triangulaires
+
+::: theoreme Inversibilité d’une matrice triangulaire
+Une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont **tous non nuls**. Son inverse est alors triangulaire du même type, et ses coefficients diagonaux sont les inverses des coefficients diagonaux.
+:::
+
+::: demonstration
+Idée : un système triangulaire se résout en remontant, et c’est la diagonale qui le permet. Soit $T = (t_{i,j})$ triangulaire supérieure ; le cas inférieur s’en déduit par transposition.
+
+**Si tous les $t_{i,i}$ sont non nuls.** L’équation $i$ du système $TX = Y$ s’écrit
+$$t_{i,i}x_i + \sum_{j=i+1}^{n} t_{i,j}x_j = y_i$$
+La dernière équation donne $x_n = y_n / t_{n,n}$, puis chaque équation, en remontant, donne $x_i$ en fonction de $x_{i+1}$, …, $x_n$ : le système a une unique solution pour tout $Y$, donc $T$ est inversible. De plus, une récurrence descendante montre que $x_i$ ne dépend que de $y_i$, …, $y_n$. Comme $X = T^{-1}Y$, la ligne $i$ de $T^{-1}$ n’a de coefficients non nuls qu’en colonnes $j \ge i$ : $T^{-1}$ est triangulaire supérieure. Enfin, la formule des produits de matrices triangulaires appliquée à $TT^{-1} = I_n$ donne $t_{i,i}\,[T^{-1}]_{i,i} = 1$.
+
+**Si un coefficient diagonal est nul.** Soit $i$ le plus petit indice tel que $t_{i,i} = 0$. Cherchons $X \ne 0$ tel que $TX = 0$, avec $x_i = 1$ et $x_j = 0$ pour $j \gt i$. Pour $k \gt i$, la ligne $k$ de $TX$ ne fait intervenir que des $x_j$ nuls ; la ligne $i$ vaut $t_{i,i}x_i = 0$. Les lignes $k \lt i$ forment un système triangulaire en $x_1$, …, $x_{i-1}$, de coefficients diagonaux $t_{k,k}$ non nuls par choix de $i$ : on le résout en remontant. On obtient $X \ne 0$ tel que $TX = 0$ : $T$ n’est pas inversible.
+:::
+
+::: exemple Le cas $n = 2$
+Si $a \ne 0$ et $d \ne 0$ :
+$$\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}^{-1} = \begin{pmatrix} \frac{1}{a} & -\frac{b}{ad} \\ 0 & \frac{1}{d} \end{pmatrix}$$
+On le vérifie par un seul produit, ou par la formule du cas $n = 2$ (partie IV), avec $ad - bc = ad$.
+:::
+
+::: retenir
+- **Produit** : $[AB]_{i,j} = \sum_k a_{i,k}b_{k,j}$, défini si le nombre de colonnes de $A$ est égal au nombre de lignes de $B$ ; $AB$ est l’action « $B$, puis $A$ ». Le produit est associatif, bilinéaire, **non commutatif**.
+- $AX = x_1C_1 + \dots + x_pC_p$ est une combinaison des colonnes de $A$.
+- $A = \sum a_{i,j}E_{i,j}$ et $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$.
+- $(AB)^\top = B^\top A^\top$, $(AB)^{-1} = B^{-1}A^{-1}$ et $\left(A^\top\right)^{-1} = \left(A^{-1}\right)^\top$ : l’ordre se renverse.
+- Dans $\mathcal{M}_n(\mathbb{K})$, $n \ge 2$ : diviseurs de zéro et nilpotents ; binôme seulement si $AB = BA$, ce qui est toujours vrai avec $\lambda I_n$.
+- Une opération sur les lignes est un produit **à gauche**, une opération sur les colonnes un produit **à droite** ; elles préservent l’inversibilité.
+- $AX = B$ est compatible si et seulement si $B$ est combinaison des colonnes de $A$ ; ses solutions sont $X_0 +$ les solutions homogènes.
+- $A$ est inversible si et seulement si $AX = 0$ n’a que la solution nulle, si et seulement si $A$ se ramène à $I_n$ par opérations sur les lignes ; inverse par $AX = Y$ ou par $(A \mid I_n) \to (I_n \mid A^{-1})$.
+- Une matrice diagonale ou triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls ; son inverse est du même type.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -1,0 +1,5 @@
+# 558 « Les formes et les conversions d’énergie » (5e)
+
+Écrit de zéro le 2026-11-25, publié 12 h 32, activé 12 h 33 (thème 153). Cours 560 (11,4 k, 9 figures), fiche 498, 10 exos 7079–7088 (30 images), verif_558 : 574 contrôles (couleur de chaque forme d’énergie identique dans toutes les figures ; diagrammes énergétiques complets ; sources bien classées ; puissances, rapports et relevés cohérents entre énoncé, figures et corrigés ; énoncés sans réponse : diagramme de l’exercice 3 à flèches grises et lettres A, B, C), MathJax 145 formules, 0 erreur ; corrigé moyen 3 489 caractères, 146 étapes, 50 erreurs fréquentes.
+
+Rigueur : niveau 5e (formes thermique, électrique, lumineuse, de mouvement ; sources renouvelables ou non ; convertisseur, diagramme énergétique, énergie utile / perdue ; rayonnement ; puissance en watts sans formule) ; ni énergie chimique, ni joule, ni kWh, ni E = P × t (4e/3e) ; pour un radiateur, l’énergie thermique est utile ; le bois est renouvelable si l’on replante ; une dynamo et un panneau solaire convertissent, ils ne stockent rien.

@@ -1,129 +1,118 @@
-=== Découverte - Restes et tables de congruences
-Id: 1156
-Difficulté: medium
+=== Découverte - Diviseurs et division euclidienne
+Id: 1143
+Difficulté: easy
 
 Énoncé:
 <!-- optitab:1 -->
-On travaille avec les congruences modulo différents entiers.
+On considère les entiers $a = 84$ et $b = 60$.
 
-1. Déterminer le reste de la division euclidienne :
-   - a) par $6$ de $18$, $47$, $89$, $124$ et $203$ ;
-   - b) par $9$ de $27$, $64$, $91$ et $145$ ;
-   - c) par $11$ de $33$, $78$, $156$ et $234$.
-2. Compléter les tables de congruences suivantes en indiquant chaque fois le reste.
-   - a) Modulo $6$, reste de $3N^2 + 2N + 1$ :
-
-   | $N$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
-   |---|---|---|---|---|---|---|
-   | Reste modulo $6$ | | | | | | |
-
-   - b) Modulo $8$, reste de $4N - 3$ :
-
-   | $N$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ |
-   |---|---|---|---|---|---|---|---|---|
-   | Reste modulo $8$ | | | | | | | | |
-
-   - c) Modulo $5$, reste de $N^3 - N + 2$ :
-
-   | $N$ | $0$ | $1$ | $2$ | $3$ | $4$ |
-   |---|---|---|---|---|---|
-   | Reste modulo $5$ | | | | | |
+1. $84$ divise-t-il $60$ ? $60$ divise-t-il $84$ ?
+2. Effectuer la division euclidienne de $84$ par $60$.
+3. Déterminer tous les diviseurs positifs de $84$.
+4. Déterminer tous les diviseurs positifs de $60$.
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Restes de divisions euclidiennes
+## Question 1 : $84$ divise-t-il $60$ ? $60$ divise-t-il $84$ ?
 
 ::: methode
-Écrire la division euclidienne $a = nq + r$ avec $0 \le r \lt n$ : alors $a \equiv r \pmod{n}$.
+Un multiple non nul de $84$ est, en valeur absolue, au moins égal à $84$ ; $b$ divise $a$ si et seulement si le reste de la division de $a$ par $b$ est nul.
 :::
 
-::: etape Division par $6$
-| Division euclidienne | Reste |
-|---|---|
-| $18 = 6 \times 3 + 0$ | $0$ |
-| $47 = 6 \times 7 + 5$ | $5$ |
-| $89 = 6 \times 14 + 5$ | $5$ |
-| $124 = 6 \times 20 + 4$ | $4$ |
-| $203 = 6 \times 33 + 5$ | $5$ |
+::: etape $84$ divise-t-il $60$ ?
+Les multiples de $84$ sont $0$, $\pm 84$, $\pm 168$… et $0 \lt 60 \lt 84$ : $60$ n’en fait pas partie.
 :::
 
-::: etape Division par $9$
-| Division euclidienne | Reste |
-|---|---|
-| $27 = 9 \times 3 + 0$ | $0$ |
-| $64 = 9 \times 7 + 1$ | $1$ |
-| $91 = 9 \times 10 + 1$ | $1$ |
-| $145 = 9 \times 16 + 1$ | $1$ |
-:::
-
-::: etape Division par $11$
-| Division euclidienne | Reste |
-|---|---|
-| $33 = 11 \times 3 + 0$ | $0$ |
-| $78 = 11 \times 7 + 1$ | $1$ |
-| $156 = 11 \times 14 + 2$ | $2$ |
-| $234 = 11 \times 21 + 3$ | $3$ |
+::: etape $60$ divise-t-il $84$ ?
+$84 = 60 \times 1 + 24$ : le reste $24$ n’est pas nul.
 :::
 
 ::: resultat
-- Modulo $6$ : $18 \equiv 0$, $47 \equiv 5$, $89 \equiv 5$, $124 \equiv 4$, $203 \equiv 5$.
-- Modulo $9$ : $27 \equiv 0$, $64 \equiv 1$, $91 \equiv 1$, $145 \equiv 1$.
-- Modulo $11$ : $33 \equiv 0$, $78 \equiv 1$, $156 \equiv 2$, $234 \equiv 3$.
+$84$ ne divise pas $60$, et $60$ ne divise pas $84$.
 :::
 
-::: retenir
-Modulo $9$, le reste se lit aussi sur la somme des chiffres : $1 + 4 + 5 = 10 \equiv 1 \pmod{9}$, donc $145 \equiv 1 \pmod{9}$.
+::: attention Erreur fréquente
+Confondre « $a$ divise $b$ » et « $b$ divise $a$ » : « $60$ divise $84$ » signifie que $84$ est un multiple de $60$.
 :::
 
-## Question 2 : Tables de congruences
+## Question 2 : Division euclidienne de $84$ par $60$
 
 ::: methode
-Pour chaque valeur de $N$, calculer l'expression puis la réduire modulo $n$ ; un résultat négatif se ramène entre $0$ et $n - 1$ en ajoutant $n$.
+Chercher $q$ et $r$ tels que $84 = 60q + r$ avec $0 \le r \lt 60$.
 :::
 
-::: etape Modulo $6$ : $3N^2 + 2N + 1$
-| $N$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
-|---|---|---|---|---|---|---|
-| $3N^2 + 2N + 1$ | $1$ | $6$ | $17$ | $34$ | $57$ | $86$ |
-| Reste modulo $6$ | $1$ | $0$ | $5$ | $4$ | $3$ | $2$ |
+::: etape Quotient et reste
+$60 \times 1 = 60 \le 84 \lt 120 = 60 \times 2$, donc $q = 1$ et $r = 84 - 60 = 24$, avec bien $0 \le 24 \lt 60$.
 :::
 
-::: etape Modulo $8$ : $4N - 3$
-| $N$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ |
-|---|---|---|---|---|---|---|---|---|
-| $4N - 3$ | $-3$ | $1$ | $5$ | $9$ | $13$ | $17$ | $21$ | $25$ |
-| Reste modulo $8$ | $5$ | $1$ | $5$ | $1$ | $5$ | $1$ | $5$ | $1$ |
+[IMAGE_1]
 
-Pour $N = 0$ : $-3 = 8 \times (-1) + 5$, le reste est $5$.
+::: resultat
+$$84 = 60 \times 1 + 24$$
 :::
 
-::: etape Modulo $5$ : $N^3 - N + 2$
-| $N$ | $0$ | $1$ | $2$ | $3$ | $4$ |
-|---|---|---|---|---|---|
-| $N^3 - N + 2$ | $2$ | $2$ | $8$ | $26$ | $62$ |
-| Reste modulo $5$ | $2$ | $2$ | $3$ | $1$ | $2$ |
+::: attention Erreur fréquente
+Écrire $84 = 60 \times 2 - 36$ : dans une division euclidienne, le reste est positif et inférieur au diviseur ; on a $84 = 60 \times 1 + 24$.
+:::
+
+## Question 3 : Diviseurs positifs de $84$
+
+::: methode
+Tester les entiers de $1$ à $\sqrt{84} \approx 9{,}2$ ; chaque diviseur $d$ en donne un second, $\dfrac{84}{d}$.
+:::
+
+::: etape Paires de diviseurs
+| Diviseur testé | Divise $84$ ? | Diviseur associé |
+|---|---|---|
+| $1$ | oui | $84$ |
+| $2$ | oui | $42$ |
+| $3$ | oui | $28$ |
+| $4$ | oui | $21$ |
+| $5$ | non |  |
+| $6$ | oui | $14$ |
+| $7$ | oui | $12$ |
+| $8$ | non |  |
+| $9$ | non |  |
+
+$84 = 5 \times 16 + 4$, $84 = 8 \times 10 + 4$ et $84 = 9 \times 9 + 3$ : $5$, $8$ et $9$ ne divisent pas $84$.
 :::
 
 ::: resultat
-- a) Restes modulo $6$ : $1$, $0$, $5$, $4$, $3$, $2$.
-- b) Restes modulo $8$ : $5$, $1$, $5$, $1$, $5$, $1$, $5$, $1$ ($5$ si $N$ est pair, $1$ si $N$ est impair).
-- c) Restes modulo $5$ : $2$, $2$, $3$, $1$, $2$.
+Les $12$ diviseurs positifs de $84$ sont $1$, $2$, $3$, $4$, $6$, $7$, $12$, $14$, $21$, $28$, $42$, $84$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $\sqrt{84}$ sans écrire les diviseurs associés : on oublierait $12$, $14$, $21$, $28$, $42$ et $84$.
+:::
+
+## Question 4 : Diviseurs positifs de $60$
+
+::: methode
+Même méthode, jusqu’à $\sqrt{60} \approx 7{,}7$.
+:::
+
+::: etape Paires de diviseurs
+$60 = 1 \times 60 = 2 \times 30 = 3 \times 20 = 4 \times 15 = 5 \times 12$, soit $6 \times 10$, et $7$ ne divise pas $60$ ($60 = 7 \times 8 + 4$).
+:::
+
+::: resultat
+Les $12$ diviseurs positifs de $60$ sont $1$, $2$, $3$, $4$, $5$, $6$, $10$, $12$, $15$, $20$, $30$, $60$.
+:::
+
+::: attention Erreur fréquente
+Oublier un diviseur en ne cherchant que les petits : on les obtient par paires, $1 \times 60$, $2 \times 30$, $3 \times 20$, $4 \times 15$, $5 \times 12$, $6 \times 10$.
 :::
 
 ::: retenir
-Une table de congruences étudie une expression pour **tous** les entiers : si $N \equiv r \pmod{n}$, l'expression en $N$ a le même reste que l'expression en $r$.
+Les diviseurs communs positifs de $84$ et $60$ sont $1, 2, 3, 4, 6, 12$ : le plus grand, $12$, est leur PGCD, que l’algorithme d’Euclide permet d’obtenir sans lister les diviseurs.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Restes :
-   - a) modulo $6$ : $0$, $5$, $5$, $4$, $5$ ;
-   - b) modulo $9$ : $0$, $1$, $1$, $1$ ;
-   - c) modulo $11$ : $0$, $1$, $2$, $3$.
-2. Tables :
-   - a) $1$, $0$, $5$, $4$, $3$, $2$ pour $N = 0, \ldots, 5$ ;
-   - b) $5$, $1$, $5$, $1$, $5$, $1$, $5$, $1$ pour $N = 0, \ldots, 7$ ;
-   - c) $2$, $2$, $3$, $1$, $2$ pour $N = 0, \ldots, 4$.
+1. Non dans les deux cas : $0 \lt 60 \lt 84$, et $84 = 60 \times 1 + 24$ avec un reste non nul.
+2. $84 = 60 \times 1 + 24$ : quotient $1$, reste $24$.
+3. Diviseurs positifs de $84$ : $1$, $2$, $3$, $4$, $6$, $7$, $12$, $14$, $21$, $28$, $42$, $84$.
+4. Diviseurs positifs de $60$ : $1$, $2$, $3$, $4$, $5$, $6$, $10$, $12$, $15$, $20$, $30$, $60$.
 
 ===
 
@@ -152,14 +141,18 @@ $a \equiv b \pmod{n}$ signifie que $n$ divise $a - b$.
 $17 - 2 = 15 = 5 \times 3$ : $5$ divise $17 - 2$.
 :::
 
-::: point Lecture sur « l'horloge » modulo $5$
-On range les entiers sur un cercle à $5$ positions, en avançant d'une position à chaque fois. Deux entiers sont congrus modulo $5$ lorsqu'ils arrivent à la même position : $17$ arrive sur la position $2$, après trois tours complets ($15 = 3 \times 5$).
+::: point Lecture sur « l’horloge » modulo $5$
+On range les entiers sur un cercle à $5$ positions, en avançant d’une position à chaque fois. Deux entiers sont congrus modulo $5$ lorsqu’ils arrivent à la même position : $17$ arrive sur la position $2$, après trois tours complets ($15 = 3 \times 5$).
 :::
 
 [IMAGE_1]
 
 ::: resultat
 $$17 \equiv 2 \pmod{5}$$
+:::
+
+::: attention Erreur fréquente
+Comparer les quotients au lieu de la différence : il s’agit de montrer que $17 - 2 = 15$ est un multiple de $5$.
 :::
 
 ## Question 2 : Reste de la division de $23$ par $5$
@@ -176,10 +169,14 @@ $23 = 5 \times 4 + 3$ avec $0 \le 3 \lt 5$.
 Le reste est $3$ : $23 \equiv 3 \pmod{5}$.
 :::
 
+::: attention Erreur fréquente
+Donner le quotient au lieu du reste : $23 = 5 \times 4 + 3$, le reste est $3$ et non $4$.
+:::
+
 ## Question 3 : Reste de $7 + 9$ modulo $5$
 
 ::: methode
-Remplacer chaque terme par son reste (compatibilité avec l'addition).
+Remplacer chaque terme par son reste (compatibilité avec l’addition).
 :::
 
 ::: etape Réduire chaque terme
@@ -193,6 +190,10 @@ Vérification directe : $16 = 5 \times 3 + 1$.
 
 ::: resultat
 $$7 + 9 \equiv 1 \pmod{5}$$
+:::
+
+::: attention Erreur fréquente
+Additionner les restes sans réduire le résultat : $2 + 4 = 6$ n’est pas un reste modulo $5$ ; on réduit encore et l’on obtient $1$.
 :::
 
 ## Question 4 : Reste de $7 \times 9$ modulo $5$
@@ -210,6 +211,10 @@ Vérification directe : $63 = 5 \times 12 + 3$.
 $$7 \times 9 \equiv 3 \pmod{5}$$
 :::
 
+::: attention Erreur fréquente
+Multiplier les restes sans réduire : $2 \times 4 = 8$ n’est pas un reste modulo $5$ ; on réduit, $8 \equiv 3$.
+:::
+
 ::: retenir
 On peut remplacer un nombre par son reste **avant** de calculer : les calculs restent petits.
 :::
@@ -223,519 +228,206 @@ Solution:
 
 ===
 
-=== Découverte - Diviseurs et division euclidienne
-Id: 1143
-Difficulté: easy
+=== Découverte - Restes et tables de congruences
+Id: 1156
+Difficulté: medium
 
 Énoncé:
 <!-- optitab:1 -->
-On considère les entiers $a = 84$ et $b = 60$.
+On travaille avec les congruences modulo différents entiers.
 
-1. $84$ divise-t-il $60$ ? $60$ divise-t-il $84$ ?
-2. Effectuer la division euclidienne de $84$ par $60$.
-3. Déterminer tous les diviseurs positifs de $84$.
-4. Déterminer tous les diviseurs positifs de $60$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $84$ divise-t-il $60$ ? $60$ divise-t-il $84$ ?
-
-::: methode
-Un multiple non nul de $84$ est, en valeur absolue, au moins égal à $84$ ; $b$ divise $a$ si et seulement si le reste de la division de $a$ par $b$ est nul.
-:::
-
-::: etape $84$ divise-t-il $60$ ?
-Les multiples de $84$ sont $0$, $\pm 84$, $\pm 168$… et $0 \lt 60 \lt 84$ : $60$ n'en fait pas partie.
-:::
-
-::: etape $60$ divise-t-il $84$ ?
-$84 = 60 \times 1 + 24$ : le reste $24$ n'est pas nul.
-:::
-
-::: resultat
-$84$ ne divise pas $60$, et $60$ ne divise pas $84$.
-:::
-
-## Question 2 : Division euclidienne de $84$ par $60$
-
-::: methode
-Chercher $q$ et $r$ tels que $84 = 60q + r$ avec $0 \le r \lt 60$.
-:::
-
-::: etape Quotient et reste
-$60 \times 1 = 60 \le 84 \lt 120 = 60 \times 2$, donc $q = 1$ et $r = 84 - 60 = 24$, avec bien $0 \le 24 \lt 60$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-$$84 = 60 \times 1 + 24$$
-:::
-
-## Question 3 : Diviseurs positifs de $84$
-
-::: methode
-Tester les entiers de $1$ à $\sqrt{84} \approx 9{,}2$ ; chaque diviseur $d$ en donne un second, $\dfrac{84}{d}$.
-:::
-
-::: etape Paires de diviseurs
-| Diviseur testé | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |
-|---|---|---|---|---|---|---|---|---|---|
-| Divise $84$ ? | oui | oui | oui | oui | non | oui | oui | non | non |
-| Diviseur associé | $84$ | $42$ | $28$ | $21$ | | $14$ | $12$ | | |
-
-$84 = 5 \times 16 + 4$, $84 = 8 \times 10 + 4$ et $84 = 9 \times 9 + 3$ : $5$, $8$ et $9$ ne divisent pas $84$.
-:::
-
-::: resultat
-Les $12$ diviseurs positifs de $84$ sont $1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84$.
-:::
-
-## Question 4 : Diviseurs positifs de $60$
-
-::: methode
-Même méthode, jusqu'à $\sqrt{60} \approx 7{,}7$.
-:::
-
-::: etape Paires de diviseurs
-$60 = 1 \times 60 = 2 \times 30 = 3 \times 20 = 4 \times 15 = 5 \times 12 = 6 \times 10$, et $7$ ne divise pas $60$ ($60 = 7 \times 8 + 4$).
-:::
-
-::: resultat
-Les $12$ diviseurs positifs de $60$ sont $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$.
-:::
-
-::: retenir
-Les diviseurs communs positifs de $84$ et $60$ sont $1, 2, 3, 4, 6, 12$ : le plus grand, $12$, est leur PGCD, que l'algorithme d'Euclide permet d'obtenir sans lister les diviseurs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Non dans les deux cas : $0 \lt 60 \lt 84$, et $84 = 60 \times 1 + 24$ avec un reste non nul.
-2. $84 = 60 \times 1 + 24$ : quotient $1$, reste $24$.
-3. Diviseurs positifs de $84$ : $1, 2, 3, 4, 6, 7, 12, 14, 21, 28, 42, 84$.
-4. Diviseurs positifs de $60$ : $1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60$.
-
-===
-
-=== Découverte - PGCD par l'algorithme d'Euclide
-Id: 1144
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-On considère les entiers $a = 84$ et $b = 60$.
-
-1. Calculer $\mathrm{PGCD}(84, 60)$ par l'algorithme d'Euclide.
-2. En déduire la liste des diviseurs positifs communs à $84$ et $60$.
-3. Un artisan veut découper une plaque rectangulaire de $84$ cm sur $60$ cm en carreaux carrés tous identiques, sans aucune chute. Le côté d'un carreau doit mesurer un nombre entier de centimètres, le plus grand possible.
-   - a) Quelle doit être la longueur du côté d'un carreau ?
-   - b) Combien de carreaux obtient-il ?
+1. Déterminer le reste de la division euclidienne par $6$ de $18$, $47$, $89$, $124$ et $203$.
+2. Déterminer le reste de la division euclidienne par $9$ de $27$, $64$, $91$ et $145$. Comparer avec la somme des chiffres de chaque nombre.
+3. Déterminer le reste de la division euclidienne par $11$ de $33$, $78$, $156$ et $234$.
+4. Dresser la table des restes modulo $6$ de $3N^2 + 2N + 1$ pour $N = 0, 1, \ldots, 5$.
+5. Dresser la table des restes modulo $8$ de $4N - 3$ pour $N = 0, 1, \ldots, 7$. Que remarque-t-on ?
+6. Dresser la table des restes modulo $5$ de $N^3 - N + 2$ pour $N = 0, 1, \ldots, 4$. Cette expression peut-elle être divisible par $5$ ?
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : $\mathrm{PGCD}(84, 60)$ par l'algorithme d'Euclide
+## Question 1 : Restes modulo $6$
 
 ::: methode
-Divisions euclidiennes successives : on divise le diviseur par le reste, jusqu'à obtenir un reste nul. Le dernier reste non nul est le PGCD.
+Écrire la division euclidienne $a = 6q + r$ avec $0 \leqslant r \lt 6$ : alors $a \equiv r \pmod{6}$.
 :::
 
-::: etape Divisions successives
+::: etape Divisions par $6$
 | Division euclidienne | Reste |
 |---|---|
-| $84 = 60 \times 1 + 24$ | $24$ |
-| $60 = 24 \times 2 + 12$ | $12$ |
-| $24 = 12 \times 2 + 0$ | $0$ |
-:::
-
-::: point Lecture géométrique
-Chaque division revient à retirer d'un rectangle le plus de carrés possible : un carré de côté $60$, puis deux carrés de côté $24$, puis deux carrés de côté $12$ qui remplissent exactement ce qui reste.
+| $18 = 6 \times 3 + 0$ | $0$ |
+| $47 = 6 \times 7 + 5$ | $5$ |
+| $89 = 6 \times 14 + 5$ | $5$ |
+| $124 = 6 \times 20 + 4$ | $4$ |
+| $203 = 6 \times 33 + 5$ | $5$ |
 :::
 
 [IMAGE_1]
 
 ::: resultat
-Le dernier reste non nul est $12$ : $\mathrm{PGCD}(84, 60) = 12$.
-:::
-
-## Question 2 : Diviseurs positifs communs à $84$ et $60$
-
-::: methode
-Les diviseurs communs à $a$ et $b$ sont exactement les diviseurs de $\mathrm{PGCD}(a, b)$ (cours, partie IV).
-:::
-
-::: etape Diviseurs de $12$
-$12 = 1 \times 12 = 2 \times 6 = 3 \times 4$ : les diviseurs positifs de $12$ sont $1, 2, 3, 4, 6, 12$.
-:::
-
-::: point Vérification
-$84 = 12 \times 7$ et $60 = 12 \times 5$ : chaque diviseur de $12$ divise donc $84$ et $60$.
-:::
-
-::: resultat
-Les diviseurs positifs communs à $84$ et $60$ sont $1, 2, 3, 4, 6$ et $12$.
-:::
-
-## Question 3 : Découpage de la plaque
-
-::: methode
-Pour qu'il n'y ait pas de chute, le côté $c$ d'un carreau doit diviser à la fois $84$ et $60$ : c'est un diviseur commun.
-:::
-
-::: etape a) Côté du carreau
-Il faut un nombre entier $c$ de carreaux le long de chaque bord, donc $c \mid 84$ et $c \mid 60$. D'après la question 2, $c \in \{1, 2, 3, 4, 6, 12\}$. Le plus grand possible est $c = 12$ : c'est le PGCD.
-:::
-
-::: etape b) Nombre de carreaux
-$84 = 12 \times 7$ : $7$ carreaux sur la longueur ; $60 = 12 \times 5$ : $5$ carreaux sur la largeur. En tout :
-$$7 \times 5 = 35$$
-:::
-
-[IMAGE_2]
-
-::: point Vérification par l'aire
-$84 \times 60 = 5\,040$ cm² et $35 \times 12^2 = 35 \times 144 = 5\,040$ cm².
-:::
-
-::: resultat
-Les carreaux ont $12$ cm de côté, et l'artisan en obtient $35$.
+Modulo $6$ : $18 \equiv 0$, $47 \equiv 5$, $89 \equiv 5$, $124 \equiv 4$ et $203 \equiv 5$.
 :::
 
 ::: attention Erreur fréquente
-Diviser l'aire de la plaque par l'aire d'un carreau ne suffit pas à trouver le côté : il faut d'abord que le côté divise **chacune** des deux dimensions.
+Donner le quotient au lieu du reste : $47 = 6 \times 7 + 5$, le reste est $5$ et non $7$.
 :::
 
-Solution:
-<!-- optitab:1 -->
-1. $84 = 60 \times 1 + 24$, $60 = 24 \times 2 + 12$, $24 = 12 \times 2 + 0$ : $\mathrm{PGCD}(84, 60) = 12$.
-2. Ce sont les diviseurs de $12$ : $1, 2, 3, 4, 6, 12$.
-3. a) $12$ cm (le PGCD de $84$ et $60$). b) $7 \times 5 = 35$ carreaux.
-
-===
-
-=== Type examen - Divisibilité, congruences et nombres premiers
-Id: 1155
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-**Partie A — Divisibilité et PGCD**
-
-**A1.** Montrer que, pour tout entier naturel $n$, $n(n+1)(n+2)$ est divisible par $6$.
-
-**A2.** Calculer $\mathrm{PGCD}(252, 180)$ par l'algorithme d'Euclide.
-
-**A3.** Déterminer une relation de Bézout pour $252$ et $180$.
-
-**Partie B — Congruences**
-
-**B1.** Déterminer le reste de la division euclidienne de $3^{2024}$ par $7$.
-
-**B2.** Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 7 \pmod{13}$.
-
-**B3.** Résoudre dans $\mathbb{Z}$ la congruence $12x \equiv 18 \pmod{30}$.
-
-**Partie C — Nombres premiers**
-
-**C1.** Décomposer $2\,024$ en produit de facteurs premiers.
-
-**C2.** Déterminer le nombre de diviseurs positifs de $2\,024$.
-
-**C3.** Montrer que si $p$ est un nombre premier avec $p \ge 5$, alors $p^2 \equiv 1 \pmod{24}$.
-
-**Partie D — Synthèse**
-
-**D1.** Montrer que, pour tout entier naturel $n$, $7^{2n} + 2 \times 7^n - 3$ est divisible par $6$.
-
-**D2.** Résoudre dans $\mathbb{Z}^2$ l'équation $8x + 15y = 1$.
-
-**D3.** Résoudre dans $\mathbb{Z}$ le système
-$$\begin{cases} x \equiv 1 \pmod{3} \\ x \equiv 2 \pmod{5} \\ x \equiv 4 \pmod{7} \end{cases}$$
-
-Étapes:
-<!-- optitab:1 -->
-## Partie A : Divisibilité et PGCD
-
-## Question A1 : Montrer que $6$ divise $n(n+1)(n+2)$
+## Question 2 : Restes modulo $9$
 
 ::: methode
-Montrer la divisibilité par $2$ et par $3$, puis utiliser que $2$ et $3$ sont premiers entre eux.
+Même méthode, puis comparaison avec la somme des chiffres : comme $10 \equiv 1 \pmod{9}$, un entier est congru modulo $9$ à la somme de ses chiffres.
 :::
 
-::: etape Divisibilité par $2$
-Parmi les deux entiers consécutifs $n$ et $n + 1$, l'un est pair : $2$ divise $N = n(n+1)(n+2)$.
-:::
-
-::: etape Divisibilité par $3$
-Disjonction des cas selon le reste de $n$ modulo $3$ :
-- si $n \equiv 0 \pmod{3}$, $3 \mid n$ ;
-- si $n \equiv 1 \pmod{3}$, $n + 2 \equiv 0 \pmod{3}$ ;
-- si $n \equiv 2 \pmod{3}$, $n + 1 \equiv 0 \pmod{3}$.
-
-Dans tous les cas, l'un des trois facteurs est multiple de $3$ : $3 \mid N$.
-:::
-
-::: etape Conclusion
-$2$ et $3$ sont premiers entre eux et divisent $N$, donc leur produit $6$ divise $N$ (corollaire du théorème de Gauss).
-:::
-
-::: resultat
-Pour tout entier naturel $n$, $6 \mid n(n+1)(n+2)$.
-:::
-
-## Question A2 : $\mathrm{PGCD}(252, 180)$
-
-::: methode
-Divisions euclidiennes successives : le dernier reste non nul est le PGCD.
-:::
-
-::: etape Algorithme d'Euclide
+::: etape Divisions par $9$
 | Division euclidienne | Reste |
 |---|---|
-| $252 = 180 \times 1 + 72$ | $72$ |
-| $180 = 72 \times 2 + 36$ | $36$ |
-| $72 = 36 \times 2 + 0$ | $0$ |
+| $27 = 9 \times 3 + 0$ | $0$ |
+| $64 = 9 \times 7 + 1$ | $1$ |
+| $91 = 9 \times 10 + 1$ | $1$ |
+| $145 = 9 \times 16 + 1$ | $1$ |
+:::
+
+::: etape Somme des chiffres
+$2 + 7 = 9 \equiv 0$, $6 + 4 = 10 \equiv 1$, $9 + 1 = 10 \equiv 1$ et $1 + 4 + 5 = 10 \equiv 1 \pmod{9}$ : on retrouve les mêmes restes.
 :::
 
 ::: resultat
-$$\mathrm{PGCD}(252, 180) = 36$$
+Modulo $9$ : $27 \equiv 0$, $64 \equiv 1$, $91 \equiv 1$ et $145 \equiv 1$ ; chaque nombre a le même reste que la somme de ses chiffres.
 :::
 
-## Question A3 : Relation de Bézout pour $252$ et $180$
+::: attention Erreur fréquente
+Utiliser la somme des chiffres modulo $6$ ou modulo $11$ : ce critère ne vaut que modulo $9$ (et modulo $3$), parce que $10 \equiv 1 \pmod{9}$.
+:::
+
+## Question 3 : Restes modulo $11$
 
 ::: methode
-Remonter l'algorithme d'Euclide en isolant les restes.
+Divisions euclidiennes par $11$ ; contrôle par la somme alternée des chiffres, car $10 \equiv -1 \pmod{11}$.
 :::
 
-::: etape Isoler les restes
-$72 = 252 - 180$ et $36 = 180 - 72 \times 2$.
+::: etape Divisions par $11$
+| Division euclidienne | Reste |
+|---|---|
+| $33 = 11 \times 3 + 0$ | $0$ |
+| $78 = 11 \times 7 + 1$ | $1$ |
+| $156 = 11 \times 14 + 2$ | $2$ |
+| $234 = 11 \times 21 + 3$ | $3$ |
 :::
 
-::: etape Remontée
-$$
-\begin{aligned}
-36 &= 180 - 2 \times (252 - 180) \\
-&= 180 \times 3 - 252 \times 2 \\
-&= 252 \times (-2) + 180 \times 3
-\end{aligned}
-$$
-Vérification : $-504 + 540 = 36$.
+::: etape Contrôle
+En partant du chiffre des unités : $3 - 3 = 0$, $8 - 7 = 1$, $6 - 5 + 1 = 2$ et $4 - 3 + 2 = 3$.
 :::
 
 ::: resultat
-$$252 \times (-2) + 180 \times 3 = 36$$
+Modulo $11$ : $33 \equiv 0$, $78 \equiv 1$, $156 \equiv 2$ et $234 \equiv 3$.
 :::
 
-## Partie B : Congruences
+::: attention Erreur fréquente
+Écrire $156 = 11 \times 15 - 9$ : un reste est toujours positif et inférieur au diviseur ; la division euclidienne est $156 = 11 \times 14 + 2$.
+:::
 
-## Question B1 : Reste de $3^{2024}$ modulo $7$
+## Question 4 : Table modulo $6$ de $3N^2 + 2N + 1$
 
 ::: methode
-Chercher la période des restes de $3^k$ modulo $7$, puis diviser l'exposant par cette période.
+Pour chaque reste $N$, calculer l’expression puis la réduire modulo $6$.
 :::
 
-::: etape Premières puissances
-$3^1 \equiv 3$, $3^2 = 9 \equiv 2$, $3^3 \equiv 2 \times 3 = 6$, $3^4 \equiv 6 \times 3 = 18 \equiv 4$, $3^5 \equiv 4 \times 3 = 12 \equiv 5$, $3^6 \equiv 5 \times 3 = 15 \equiv 1 \pmod{7}$.
-:::
-
-[IMAGE_1]
-
-::: etape Utiliser la période $6$
-$2024 = 6 \times 337 + 2$, donc
-$$
-\begin{aligned}
-3^{2024} &= \left(3^6\right)^{337} \times 3^2 \\
-&\equiv 1^{337} \times 9 \pmod{7} \\
-&\equiv 2 \pmod{7}
-\end{aligned}
-$$
+::: etape Table
+| $N$ | $3N^2 + 2N + 1$ | Reste modulo $6$ |
+|---|---|---|
+| $0$ | $1$ | $1$ |
+| $1$ | $6$ | $0$ |
+| $2$ | $17$ | $5$ |
+| $3$ | $34$ | $4$ |
+| $4$ | $57$ | $3$ |
+| $5$ | $86$ | $2$ |
 :::
 
 ::: resultat
-Le reste de la division de $3^{2024}$ par $7$ est $2$.
+Les restes modulo $6$ de $3N^2 + 2N + 1$ sont $1$, $0$, $5$, $4$, $3$, $2$ pour $N = 0, 1, \ldots, 5$.
 :::
 
-## Question B2 : Résoudre $5x \equiv 7 \pmod{13}$
+::: attention Erreur fréquente
+Oublier de réduire : $34$ n’est pas un reste modulo $6$ ; $34 = 6 \times 5 + 4$, le reste est $4$.
+:::
+
+## Question 5 : Table modulo $8$ de $4N - 3$
 
 ::: methode
-$\mathrm{PGCD}(5, 13) = 1$ : multiplier par un inverse de $5$ modulo $13$.
+Même méthode ; un résultat négatif se ramène entre $0$ et $7$ en ajoutant $8$.
 :::
 
-::: etape Inverse de $5$ modulo $13$
-Euclide : $13 = 5 \times 2 + 3$, $5 = 3 \times 1 + 2$, $3 = 2 \times 1 + 1$. En remontant :
-$$
-\begin{aligned}
-1 &= 3 - 2 = 3 - (5 - 3) = 3 \times 2 - 5 \\
-&= (13 - 5 \times 2) \times 2 - 5 \\
-&= 13 \times 2 - 5 \times 5
-\end{aligned}
-$$
-Donc $5 \times (-5) \equiv 1 \pmod{13}$, et $-5 \equiv 8$ : $8$ est un inverse de $5$ modulo $13$ ($5 \times 8 = 40 = 3 \times 13 + 1$).
+::: etape Table
+| $N$ | $4N - 3$ | Reste modulo $8$ |
+|---|---|---|
+| $0$ | $-3$ | $5$ |
+| $1$ | $1$ | $1$ |
+| $2$ | $5$ | $5$ |
+| $3$ | $9$ | $1$ |
+| $4$ | $13$ | $5$ |
+| $5$ | $17$ | $1$ |
+| $6$ | $21$ | $5$ |
+| $7$ | $25$ | $1$ |
+
+Pour $N = 0$ : $-3 = 8 \times (-1) + 5$, le reste est $5$.
 :::
 
-::: etape Résolution
-$$5x \equiv 7 \pmod{13} \iff x \equiv 8 \times 7 = 56 \equiv 4 \pmod{13}$$
-Vérification : $5 \times 4 = 20 = 13 + 7$.
+::: etape Explication
+Si $N = 2m$ est pair, $4N = 8m \equiv 0$, donc $4N - 3 \equiv -3 \equiv 5$. Si $N = 2m + 1$ est impair, $4N = 8m + 4 \equiv 4$, donc $4N - 3 \equiv 1 \pmod{8}$.
 :::
 
 ::: resultat
-Les solutions sont les entiers $x = 4 + 13k$, $k \in \mathbb{Z}$.
+Le reste de $4N - 3$ modulo $8$ vaut $5$ si $N$ est pair et $1$ si $N$ est impair.
 :::
 
-## Question B3 : Résoudre $12x \equiv 18 \pmod{30}$
+::: attention Erreur fréquente
+Donner un reste négatif : pour $N = 0$, $4N - 3 = -3$, mais un reste modulo $8$ est compris entre $0$ et $7$ ; ici c’est $5$.
+:::
+
+## Question 6 : Table modulo $5$ de $N^3 - N + 2$
 
 ::: methode
-$d = \mathrm{PGCD}(12, 30)$ ; s'il divise $18$, diviser $12$, $18$ et $30$ par $d$.
+Dresser la table, puis utiliser que tout entier est congru modulo $5$ à l’un des restes $0$, $1$, $2$, $3$, $4$.
 :::
 
-::: etape Simplifier
-$d = \mathrm{PGCD}(12, 30) = 6$ divise $18$. Comme $30 \mid 12x - 18 \iff 5 \mid 2x - 3$ :
-$$12x \equiv 18 \pmod{30} \iff 2x \equiv 3 \pmod{5}$$
+::: etape Table
+| $N$ | $N^3 - N + 2$ | Reste modulo $5$ |
+|---|---|---|
+| $0$ | $2$ | $2$ |
+| $1$ | $2$ | $2$ |
+| $2$ | $8$ | $3$ |
+| $3$ | $26$ | $1$ |
+| $4$ | $62$ | $2$ |
 :::
 
-::: etape Résoudre modulo $5$
-$2 \times 3 = 6 \equiv 1 \pmod{5}$ : $3$ est un inverse de $2$. Donc $x \equiv 3 \times 3 = 9 \equiv 4 \pmod{5}$.
-:::
-
-::: etape Revenir modulo $30$
-$x = 4 + 5k$ : modulo $30$, cela donne $4, 9, 14, 19, 24, 29$ (six solutions, autant que $d = 6$).
-:::
-
-::: resultat
-$x \equiv 4 \pmod{5}$, c'est-à-dire $x \equiv 4, 9, 14, 19, 24$ ou $29 \pmod{30}$.
-:::
-
-## Partie C : Nombres premiers
-
-## Question C1 : Décomposer $2\,024$
-
-::: methode
-Diviser par les plus petits nombres premiers possibles.
-:::
-
-::: etape Divisions successives
-$2\,024 = 2 \times 1\,012 = 2^2 \times 506 = 2^3 \times 253$, puis $253 = 11 \times 23$ ($253$ n'est divisible ni par $3$, ni par $5$, ni par $7$). $11$ et $23$ sont premiers.
+::: etape Conclusion pour tout entier
+Si $N \equiv r \pmod{5}$, alors $N^3 - N + 2 \equiv r^3 - r + 2 \pmod{5}$ (compatibilité avec les opérations). Le reste $0$ n’apparaît jamais dans la table.
 :::
 
 ::: resultat
-$$2\,024 = 2^3 \times 11 \times 23$$
+Les restes sont $2$, $2$, $3$, $1$, $2$ : $N^3 - N + 2$ n’est jamais divisible par $5$.
 :::
 
-## Question C2 : Nombre de diviseurs positifs de $2\,024$
-
-::: methode
-Si $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$, le nombre de diviseurs positifs est $(\alpha_1 + 1) \cdots (\alpha_k + 1)$.
+::: attention Erreur fréquente
+Conclure seulement pour $N$ compris entre $0$ et $4$ : grâce aux congruences, tout entier $N$ se comporte comme l’un de ces cinq cas, donc la conclusion vaut pour tous les entiers.
 :::
 
-::: etape Calcul
-Un diviseur positif s'écrit $2^{\beta_1} \times 11^{\beta_2} \times 23^{\beta_3}$ avec $0 \le \beta_1 \le 3$, $0 \le \beta_2 \le 1$, $0 \le \beta_3 \le 1$ :
-$$(3 + 1)(1 + 1)(1 + 1) = 16$$
-:::
-
-::: resultat
-$2\,024$ a $16$ diviseurs positifs.
-:::
-
-## Question C3 : $p^2 \equiv 1 \pmod{24}$ pour $p$ premier, $p \ge 5$
-
-::: methode
-$24 = 3 \times 8$ avec $3$ et $8$ premiers entre eux : montrer que $3$ et $8$ divisent $p^2 - 1$.
-:::
-
-::: etape Modulo $3$
-$p \ge 5$ est premier, donc non divisible par $3$ : $p \equiv 1$ ou $p \equiv 2 \pmod{3}$, et dans les deux cas $p^2 \equiv 1 \pmod{3}$ ($1^2 = 1$, $2^2 = 4 \equiv 1$).
-:::
-
-::: etape Modulo $8$
-$p$ est impair : $p \equiv 1, 3, 5$ ou $7 \pmod{8}$, et $1^2 = 1$, $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ sont tous congrus à $1$ modulo $8$.
-:::
-
-::: etape Conclusion
-$3$ et $8$ divisent $p^2 - 1$ et sont premiers entre eux, donc $24 \mid p^2 - 1$.
-:::
-
-::: resultat
-$$p^2 \equiv 1 \pmod{24}$$
-:::
-
-## Partie D : Synthèse
-
-## Question D1 : $6$ divise $7^{2n} + 2 \times 7^n - 3$
-
-::: methode
-Travailler modulo $6$ : $7 \equiv 1 \pmod{6}$.
-:::
-
-::: etape Réduire modulo $6$
-$7 \equiv 1 \pmod{6}$, donc $7^n \equiv 1$ et $7^{2n} \equiv 1 \pmod{6}$ (compatibilité avec les puissances). Ainsi
-$$7^{2n} + 2 \times 7^n - 3 \equiv 1 + 2 - 3 = 0 \pmod{6}$$
-:::
-
-::: remarque Autre méthode : récurrence
-Avec $E_n = 7^{2n} + 2 \times 7^n - 3$ : $E_0 = 0$ et $E_{n+1} = 49 \times 7^{2n} + 14 \times 7^n - 3 = 6\left(8 \times 7^{2n} + 2 \times 7^n\right) + E_n$.
-:::
-
-::: resultat
-Pour tout entier naturel $n$, $6 \mid 7^{2n} + 2 \times 7^n - 3$.
-:::
-
-## Question D2 : Résoudre $8x + 15y = 1$
-
-::: methode
-Solution particulière par l'algorithme d'Euclide étendu, puis théorème de Gauss, puis réciproque.
-:::
-
-::: etape Solution particulière
-$15 = 8 \times 1 + 7$ et $8 = 7 \times 1 + 1$, donc $1 = 8 - 7 = 8 - (15 - 8) = 8 \times 2 - 15$ : le couple $(2, -1)$ est solution.
-:::
-
-::: etape Solutions générales
-Si $8x + 15y = 1$, en soustrayant $8 \times 2 + 15 \times (-1) = 1$ : $8(x - 2) = -15(y + 1)$. $15$ divise $8(x - 2)$ et est premier avec $8$, donc $15 \mid x - 2$ (Gauss) : $x = 2 + 15k$ avec $k \in \mathbb{Z}$. Alors $8 \times 15k = -15(y + 1)$, d'où $y = -1 - 8k$.
-:::
-
-::: etape Réciproque
-$8(2 + 15k) + 15(-1 - 8k) = 16 + 120k - 15 - 120k = 1$.
-:::
-
-::: resultat
-Les solutions sont les couples $(2 + 15k,\ -1 - 8k)$ avec $k \in \mathbb{Z}$.
-:::
-
-## Question D3 : Résoudre le système de congruences
-
-::: methode
-Exprimer $x$ à l'aide de la première congruence, puis reporter dans les suivantes.
-:::
-
-::: etape Les deux premières congruences
-$x \equiv 1 \pmod{3}$ s'écrit $x = 3k + 1$. Alors $3k + 1 \equiv 2 \pmod{5}$, soit $3k \equiv 1 \pmod{5}$. Comme $3 \times 2 = 6 \equiv 1 \pmod{5}$, $k \equiv 2 \pmod{5}$ : $k = 5m + 2$ et $x = 15m + 7$.
-:::
-
-::: etape La troisième congruence
-$15m + 7 \equiv 4 \pmod{7}$ ; or $15 \equiv 1$ et $7 \equiv 0 \pmod{7}$, donc $m \equiv 4 \pmod{7}$ : $m = 7j + 4$ et $x = 15(7j + 4) + 7 = 105j + 67$.
-:::
-
-::: etape Vérification
-$67 = 3 \times 22 + 1 = 5 \times 13 + 2 = 7 \times 9 + 4$. Réciproquement, ajouter $105 = 3 \times 5 \times 7$ ne change aucun des trois restes.
-:::
-
-::: resultat
-Les solutions sont les entiers $x = 67 + 105j$, $j \in \mathbb{Z}$ : $x \equiv 67 \pmod{105}$.
+::: retenir
+- $a \equiv r \pmod{n}$, où $r$ est le reste de la division euclidienne de $a$ par $n$ ($0 \leqslant r \lt n$).
+- Une table de congruences étudie une expression pour **tous** les entiers : si $N \equiv r \pmod{n}$, l’expression en $N$ a le même reste que l’expression en $r$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-**Partie A.** A1 : $2$ et $3$ divisent $n(n+1)(n+2)$ et sont premiers entre eux, donc $6$ aussi. A2 : $\mathrm{PGCD}(252, 180) = 36$. A3 : $252 \times (-2) + 180 \times 3 = 36$.
-
-**Partie B.** B1 : $3^{2024} \equiv 2 \pmod{7}$. B2 : $x \equiv 4 \pmod{13}$. B3 : $x \equiv 4 \pmod{5}$, soit $x \equiv 4, 9, 14, 19, 24, 29 \pmod{30}$.
-
-**Partie C.** C1 : $2\,024 = 2^3 \times 11 \times 23$. C2 : $16$ diviseurs positifs. C3 : $3$ et $8$ divisent $p^2 - 1$, donc $24$ aussi.
-
-**Partie D.** D1 : $7 \equiv 1 \pmod{6}$ donne $7^{2n} + 2 \times 7^n - 3 \equiv 0 \pmod{6}$. D2 : $(2 + 15k,\ -1 - 8k)$, $k \in \mathbb{Z}$. D3 : $x \equiv 67 \pmod{105}$.
+1. Modulo $6$ : $0$, $5$, $5$, $4$, $5$.
+2. Modulo $9$ : $0$, $1$, $1$, $1$, comme la somme des chiffres.
+3. Modulo $11$ : $0$, $1$, $2$, $3$.
+4. $1$, $0$, $5$, $4$, $3$, $2$ pour $N = 0, \ldots, 5$.
+5. $5$ si $N$ est pair, $1$ si $N$ est impair.
+6. $2$, $2$, $3$, $1$, $2$ : jamais divisible par $5$.
 
 ===
 
-=== Entraînement - Grandes puissances et congruences linéaires
+=== Entraînement - Grandes puissances et congruences
 Id: 1147
 Difficulté: medium
 
@@ -744,8 +436,8 @@ Difficulté: medium
 Les questions sont indépendantes.
 
 1. Déterminer le reste de la division euclidienne de $2^{100}$ par $7$.
-2. Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 3 \pmod{11}$.
-3. Résoudre dans $\mathbb{Z}$ la congruence $6x \equiv 9 \pmod{15}$.
+2. Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 3 \pmod{11}$, en testant les restes possibles de $x$.
+3. Résoudre dans $\mathbb{Z}$ la congruence $6x \equiv 9 \pmod{15}$. On pourra d’abord montrer qu’elle équivaut à $2x \equiv 3 \pmod{5}$.
 4. Montrer que $n^3 - n$ est divisible par $6$ pour tout entier $n$.
 
 Étapes:
@@ -761,7 +453,7 @@ $2^1 = 2$, $2^2 = 4$, $2^3 = 8 = 7 + 1 \equiv 1 \pmod{7}$.
 :::
 
 ::: point Cycle des restes
-À chaque multiplication par $2$, on avance d'une case sur le cycle $1 \to 2 \to 4 \to 1$ : les restes se répètent tous les $3$ exposants.
+À chaque multiplication par $2$, on avance d’une case sur le cycle $1 \to 2 \to 4 \to 1$ : les restes se répètent tous les $3$ exposants.
 :::
 
 [IMAGE_1]
@@ -775,76 +467,703 @@ $$2^{100} = \left(2^3\right)^{33} \times 2 \equiv 1^{33} \times 2 = 2 \pmod{7}$$
 Le reste de la division de $2^{100}$ par $7$ est $2$.
 :::
 
+::: attention Erreur fréquente
+Diviser l’exposant $100$ par le module $7$ : on le divise par la période des restes, ici $3$.
+:::
+
 ## Question 2 : Résoudre $5x \equiv 3 \pmod{11}$
 
 ::: methode
-$\mathrm{PGCD}(5, 11) = 1$ : multiplier par un inverse de $5$ modulo $11$.
+$x$ est congru modulo $11$ à l’un des restes $0, 1, \ldots, 10$ : on calcule $5x$ modulo $11$ pour chacun.
 :::
 
-::: etape Inverse de $5$ modulo $11$
-$5 \times 9 = 45 = 4 \times 11 + 1$, donc $5 \times 9 \equiv 1 \pmod{11}$ : $9$ est un inverse de $5$.
+::: etape Table des restes
+| $x$ | $5x$ | Reste modulo $11$ |
+|---|---|---|
+| $0$ | $0$ | $0$ |
+| $1$ | $5$ | $5$ |
+| $2$ | $10$ | $10$ |
+| $3$ | $15$ | $4$ |
+| $4$ | $20$ | $9$ |
+| $5$ | $25$ | $3$ |
+| $6$ | $30$ | $8$ |
+| $7$ | $35$ | $2$ |
+| $8$ | $40$ | $7$ |
+| $9$ | $45$ | $1$ |
+| $10$ | $50$ | $6$ |
 :::
 
-::: etape Résolution
-$$5x \equiv 3 \pmod{11} \iff x \equiv 9 \times 3 = 27 \equiv 5 \pmod{11}$$
-Vérification : $5 \times 5 = 25 = 2 \times 11 + 3$.
+::: etape Lecture
+Le reste $3$ n’apparaît que pour $x \equiv 5$. Vérification : $5 \times 5 = 25 = 2 \times 11 + 3$.
 :::
 
 ::: resultat
-Les solutions sont les entiers $x = 5 + 11k$, $k \in \mathbb{Z}$.
+Les solutions sont les entiers $x \equiv 5 \pmod{11}$, c’est-à-dire $x = 5 + 11k$ avec $k \in \mathbb{Z}$.
+:::
+
+::: attention Erreur fréquente
+« Diviser par $5$ » : $\frac{3}{5}$ n’a pas de sens modulo $11$ ; on cherche $x$ parmi les restes possibles (au chapitre suivant, on multipliera par un inverse).
 :::
 
 ## Question 3 : Résoudre $6x \equiv 9 \pmod{15}$
 
 ::: methode
-$d = \mathrm{PGCD}(6, 15) = 3$ divise $9$ : diviser $6$, $9$ et $15$ par $3$.
+Simplifier par $3$ en revenant à la définition, puis tester les cinq restes possibles modulo $5$.
 :::
 
 ::: etape Simplifier
-$15 \mid 6x - 9 \iff 5 \mid 2x - 3$, donc $6x \equiv 9 \pmod{15} \iff 2x \equiv 3 \pmod{5}$.
+$6x - 9 = 3(2x - 3)$. Or $15$ divise $3m$ si et seulement si $5$ divise $m$ (car $3m = 15k \iff m = 5k$). Donc $6x \equiv 9 \pmod{15}$ équivaut à $2x \equiv 3 \pmod{5}$.
 :::
 
-::: etape Résoudre modulo $5$
-$2 \times 3 = 6 \equiv 1 \pmod{5}$ : $3$ est un inverse de $2$, et $x \equiv 3 \times 3 = 9 \equiv 4 \pmod{5}$.
+::: etape Tester modulo $5$
+Pour $x \equiv 0, 1, 2, 3, 4$, $2x$ vaut $0, 2, 4, 6, 8$, de restes $0, 2, 4, 1, 3$ : seul $x \equiv 4 \pmod{5}$ convient.
 :::
 
 ::: etape Revenir modulo $15$
-$x = 4 + 5k$ : modulo $15$, on obtient $4$, $9$ et $14$ (trois solutions, autant que $d = 3$).
+$x = 4 + 5k$ : modulo $15$, on obtient $4$, $9$ et $14$. Vérification : $6 \times 9 = 54 = 3 \times 15 + 9$.
 :::
 
 ::: resultat
-$x \equiv 4, 9$ ou $14 \pmod{15}$, c'est-à-dire $x = 4 + 5k$ avec $k \in \mathbb{Z}$.
+$x \equiv 4$, $9$ ou $14 \pmod{15}$, c’est-à-dire $x = 4 + 5k$ avec $k \in \mathbb{Z}$.
+:::
+
+::: attention Erreur fréquente
+Diviser $6$ et $9$ par $3$ sans diviser le module : $2x \equiv 3 \pmod{15}$ n’a qu’une solution modulo $15$, alors que la congruence de départ en a trois.
 :::
 
 ## Question 4 : $6$ divise $n^3 - n$
 
 ::: methode
-Factoriser pour faire apparaître trois entiers consécutifs, puis montrer la divisibilité par $2$ et par $3$.
+Factoriser pour faire apparaître trois entiers consécutifs, puis montrer la divisibilité par $3$ et la parité.
 :::
 
 ::: etape Factoriser
-$$n^3 - n = n\left(n^2 - 1\right) = (n - 1)n(n + 1)$$
-C'est le produit de trois entiers consécutifs.
+$$n^3 - n = (n - 1)n(n + 1)$$
+C’est le produit de trois entiers consécutifs.
 :::
 
-::: etape Divisibilité par $2$ et par $3$
-Parmi deux entiers consécutifs, l'un est pair. Parmi trois entiers consécutifs, les restes modulo $3$ sont $0$, $1$ et $2$ dans un certain ordre : l'un est multiple de $3$.
+::: etape Divisibilité par $3$ et parité
+Parmi trois entiers consécutifs, les restes modulo $3$ sont $0$, $1$ et $2$ : l’un est multiple de $3$. Parmi deux entiers consécutifs, l’un est pair : $n^3 - n$ est pair.
 :::
 
-::: etape Conclusion
-$2$ et $3$ sont premiers entre eux et divisent $n^3 - n$, donc $6 \mid n^3 - n$.
+::: etape De $3$ et $2$ à $6$
+On écrit $n^3 - n = 3m$. Si $m$ était impair, $3m$ serait impair ; or $n^3 - n$ est pair. Donc $m$ est pair, $m = 2m'$, et $n^3 - n = 6m'$.
 :::
 
 ::: resultat
 Pour tout entier $n$, $n^3 - n$ est divisible par $6$.
 :::
 
+::: attention Erreur fréquente
+Affirmer « divisible par $2$ et par $3$, donc par $6$ » sans justification : on écrit $n^3 - n = 3m$ et on montre que $m$ est pair.
+:::
+
+::: retenir
+- Reste de $a^k$ : chercher une puissance congrue à $1$, puis diviser l’exposant par cette période.
+- Une congruence $ax \equiv b \pmod{n}$ se résout en testant les $n$ restes possibles de $x$, après simplification éventuelle.
+- Divisible par $2$ et par $3$ : écrire $N = 3m$ et montrer que $m$ est pair.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $2^3 \equiv 1 \pmod{7}$ et $100 = 3 \times 33 + 1$ : le reste est $2$.
 2. $x \equiv 5 \pmod{11}$.
-3. $x \equiv 4, 9, 14 \pmod{15}$.
-4. $n^3 - n = (n - 1)n(n + 1)$ est divisible par $2$ et par $3$, donc par $6$.
+3. $x \equiv 4$, $9$ ou $14 \pmod{15}$.
+4. $n^3 - n = (n - 1)n(n + 1)$ est multiple de $3$ et pair, donc multiple de $6$.
+
+===
+
+=== Entraînement - Restes de grandes puissances
+Id: 1158
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On cherche les restes de divisions euclidiennes de grandes puissances.
+
+1. Déterminer le reste de la division euclidienne par $13$ de :
+   - a) $15^{20}$ ;
+   - b) $8^{15}$ ;
+   - c) $25^{18}$.
+2. Quel est le reste de la division euclidienne de $7^{2025}$ par $10$ ?
+3. Quel est le reste de la division euclidienne de $3^{1234}$ par $8$ ?
+4. Quel est le reste de la division euclidienne de $2^{2026} + 3^{2026}$ par $5$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Restes modulo $13$
+
+::: methode
+Réduire la base modulo $13$ (en pensant à $-1$), puis utiliser une puissance congrue à $1$.
+:::
+
+::: etape a) $15^{20}$
+$15 \equiv 2 \pmod{13}$. Or $2^6 = 64 = 13 \times 5 - 1$, donc $2^6 \equiv -1$ et $2^{12} = \left(2^6\right)^2 \equiv 1 \pmod{13}$. Comme $20 = 12 + 8$ :
+$$15^{20} \equiv 2^{20} = 2^{12} \times 2^{8} \equiv 2^8 = 256 \pmod{13}$$
+et $256 = 13 \times 19 + 9$, donc $15^{20} \equiv 9 \pmod{13}$.
+:::
+
+::: etape b) $8^{15}$
+$8^2 = 64 = 13 \times 5 - 1$, donc $8^2 \equiv -1$ et $8^4 \equiv 1 \pmod{13}$. Comme $15 = 4 \times 3 + 3$ :
+$$8^{15} = \left(8^4\right)^3 \times 8^2 \times 8 \equiv 1 \times (-1) \times 8 = -8 \equiv 5 \pmod{13}$$
+:::
+
+::: etape c) $25^{18}$
+$25 = 26 - 1 \equiv -1 \pmod{13}$, donc $25^{18} \equiv (-1)^{18} = 1 \pmod{13}$.
+:::
+
+::: resultat
+Les restes sont $9$ pour $15^{20}$, $5$ pour $8^{15}$ et $1$ pour $25^{18}$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant modulo $13$ : on réduit la **base** modulo $13$, mais l’exposant se réduit selon la période des restes ($12$ pour $2$ modulo $13$, car $2^{12} \equiv 1$).
+:::
+
+## Question 2 : Reste de $7^{2025}$ modulo $10$
+
+::: methode
+Chercher le cycle des restes de $7^k$ modulo $10$ (c’est le chiffre des unités).
+:::
+
+::: etape Premières puissances
+$7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \times 7 = 63 \equiv 3$, $7^4 \equiv 3 \times 7 = 21 \equiv 1 \pmod{10}$ : période $4$.
+:::
+
+[IMAGE_1]
+
+::: etape Utiliser la période
+$2025 = 4 \times 506 + 1$, donc $7^{2025} = \left(7^4\right)^{506} \times 7 \equiv 7 \pmod{10}$.
+:::
+
+::: resultat
+Le reste de la division de $7^{2025}$ par $10$ est $7$ : $7^{2025}$ se termine par $7$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant $2025$ modulo $10$ : l’exposant se réduit modulo la période $4$ des restes de $7^k$, et non modulo $10$.
+:::
+
+## Question 3 : Reste de $3^{1234}$ modulo $8$
+
+::: methode
+Trouver une petite puissance de $3$ congrue à $1$ modulo $8$.
+:::
+
+::: etape Calcul
+$3^2 = 9 \equiv 1 \pmod{8}$ et $1234 = 2 \times 617$, donc $3^{1234} = \left(3^2\right)^{617} \equiv 1 \pmod{8}$.
+:::
+
+::: resultat
+Le reste de la division de $3^{1234}$ par $8$ est $1$.
+:::
+
+::: attention Erreur fréquente
+Vouloir calculer $3^{1234}$ : le nombre est bien trop grand ; on utilise $3^2 = 9 \equiv 1 \pmod{8}$, puis $1234 = 2 \times 617$.
+:::
+
+## Question 4 : Reste de $2^{2026} + 3^{2026}$ modulo $5$
+
+::: methode
+Chercher, pour chaque base, une puissance congrue à $1$ modulo $5$, puis additionner les restes.
+:::
+
+::: etape Le terme $2^{2026}$
+$2^4 = 16 \equiv 1 \pmod{5}$ et $2026 = 4 \times 506 + 2$, donc $2^{2026} \equiv 2^2 = 4 \pmod{5}$.
+:::
+
+::: etape Le terme $3^{2026}$
+$3^4 = 81 \equiv 1 \pmod{5}$, donc $3^{2026} \equiv 3^2 = 9 \equiv 4 \pmod{5}$.
+:::
+
+::: etape Somme
+$$2^{2026} + 3^{2026} \equiv 4 + 4 = 8 \equiv 3 \pmod{5}$$
+:::
+
+::: resultat
+Le reste de $2^{2026} + 3^{2026}$ dans la division par $5$ est $3$.
+:::
+
+::: attention Erreur fréquente
+Additionner les bases : $2^{2026} + 3^{2026}$ n’est pas $5^{2026}$ (qui, lui, serait divisible par $5$) ; on réduit chaque terme séparément.
+:::
+
+::: retenir
+Repérer une base congrue à $\pm 1$ ou une petite puissance congrue à $\pm 1$ raccourcit énormément les calculs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Restes modulo $13$ :
+   - a) $15^{20} \equiv 9$ ;
+   - b) $8^{15} \equiv 5$ ;
+   - c) $25^{18} \equiv 1$.
+2. Le reste de $7^{2025}$ par $10$ est $7$.
+3. Le reste de $3^{1234}$ par $8$ est $1$.
+4. $2^{2026} + 3^{2026} \equiv 4 + 4 \equiv 3 \pmod{5}$ : le reste est $3$.
+
+===
+
+=== Entraînement - Divisibilité par 13 : récurrence ou congruences
+Id: 1159
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour tout entier naturel $n$, on pose $E_n = 4^{2n+1} + 3^{n+2}$.
+
+1. Démontrer par récurrence que $E_n$ est divisible par $13$.
+2. Retrouver ce résultat à l’aide des congruences, en remarquant que $16 \equiv 3 \pmod{13}$.
+3. Démontrer de même que, pour tout entier naturel $n$, $2^{4n+3} + 5 \times 3^n$ est divisible par $13$.
+4. Calculer le reste de $3^3$ modulo $13$. En déduire, selon le reste de $n$ dans la division par $3$, le reste de $4^{2n+1}$ dans la division par $13$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Démonstration par récurrence
+
+::: methode
+Exprimer $E_{n+1}$ comme la somme d’un multiple de $13$ et d’un multiple de $E_n$.
+:::
+
+::: etape Initialisation
+$E_0 = 4^1 + 3^2 = 4 + 9 = 13$ : $13$ divise $E_0$.
+:::
+
+::: etape Hérédité
+Supposons que $13$ divise $E_n$ pour un entier naturel $n$ fixé. Alors
+$$
+\begin{aligned}
+E_{n+1} &= 4^{2n+3} + 3^{n+3} \\
+&= 16 \times 4^{2n+1} + 3 \times 3^{n+2} \\
+&= 13 \times 4^{2n+1} + 3 \times 4^{2n+1} \\
+&\quad + 3 \times 3^{n+2} \\
+&= 13 \times 4^{2n+1} + 3E_n
+\end{aligned}
+$$
+$13 \times 4^{2n+1}$ est un multiple de $13$, et $3E_n$ aussi par hypothèse de récurrence : leur somme $E_{n+1}$ est divisible par $13$.
+:::
+
+::: etape Conclusion
+La propriété est vraie pour $n = 0$ et héréditaire : elle est vraie pour tout entier naturel $n$.
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{N}$, $13$ divise $4^{2n+1} + 3^{n+2}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $E_{n+1} = 4^{2n+2} + 3^{n+3}$ : en remplaçant $n$ par $n + 1$, l’exposant $2n + 1$ devient $2(n + 1) + 1 = 2n + 3$.
+:::
+
+## Question 2 : Démonstration par les congruences
+
+::: methode
+Écrire les deux termes à l’aide de $16^n$ et $3^n$, puis remplacer $16$ par $3$ modulo $13$.
+:::
+
+::: etape Réécrire
+$4^{2n+1} = 4 \times \left(4^2\right)^n = 4 \times 16^n$ et $3^{n+2} = 9 \times 3^n$.
+:::
+
+::: etape Réduire modulo $13$
+$16 \equiv 3 \pmod{13}$, donc $16^n \equiv 3^n \pmod{13}$, et
+$$
+\begin{aligned}
+E_n &\equiv 4 \times 3^n + 9 \times 3^n \\
+&\equiv 13 \times 3^n \equiv 0 \pmod{13}
+\end{aligned}
+$$
+:::
+
+::: resultat
+On retrouve $E_n \equiv 0 \pmod{13}$ pour tout entier naturel $n$.
+:::
+
+::: attention Erreur fréquente
+Remplacer $4$ par $3$ modulo $13$ : c’est $16 = 4^2$ qui est congru à $3$, et non $4$ ; on écrit donc d’abord $4^{2n+1} = 4 \times 16^n$.
+:::
+
+## Question 3 : $13$ divise $2^{4n+3} + 5 \times 3^n$
+
+::: methode
+Même méthode : faire apparaître $16^n = \left(2^4\right)^n$.
+:::
+
+::: etape Réécrire
+$2^{4n+3} = 2^3 \times \left(2^4\right)^n = 8 \times 16^n$.
+:::
+
+::: etape Réduire modulo $13$
+$$
+\begin{aligned}
+2^{4n+3} + 5 \times 3^n &\equiv 8 \times 3^n + 5 \times 3^n \\
+&\equiv 13 \times 3^n \equiv 0 \pmod{13}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $13$ divise $2^{4n+3} + 5 \times 3^n$.
+:::
+
+::: attention Erreur fréquente
+Confondre $3^n$ et $3n$ : $16^n$ est congru à $3^n$ (une puissance), pas au produit $3n$.
+:::
+
+## Question 4 : Reste de $4^{2n+1}$ selon $n$
+
+::: methode
+Comme $3^3 \equiv 1 \pmod{13}$, les restes de $3^n$ se répètent avec la période $3$ ; on utilise $4^{2n+1} \equiv 4 \times 3^n$ (question 2).
+:::
+
+::: etape La période
+$3^3 = 27 = 2 \times 13 + 1$, donc $3^3 \equiv 1 \pmod{13}$ : $3^{3k} \equiv 1$, $3^{3k+1} \equiv 3$ et $3^{3k+2} \equiv 9 \pmod{13}$.
+:::
+
+[IMAGE_1]
+
+::: etape Les trois cas
+| $n$ modulo $3$ | $3^n$ modulo $13$ | $4^{2n+1}$ modulo $13$ |
+|---|---|---|
+| $0$ | $1$ | $4$ |
+| $1$ | $3$ | $12$ |
+| $2$ | $9$ | $10$ |
+
+Dernière colonne : $4 \times 1 = 4$, $4 \times 3 = 12$ et $4 \times 9 = 36 = 2 \times 13 + 10$. Contrôle : $4^3 = 64 = 4 \times 13 + 12$.
+:::
+
+::: resultat
+Le reste de $4^{2n+1}$ modulo $13$ vaut $4$ si $n \equiv 0$, $12$ si $n \equiv 1$ et $10$ si $n \equiv 2 \pmod{3}$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant $2n + 1$ modulo $3$ : c’est le reste de $n$ qui compte, car $4^{2n+1} \equiv 4 \times 3^n$ et la période des puissances de $3$ est $3$.
+:::
+
+::: retenir
+- Les congruences évitent souvent la récurrence : on remplace chaque base par un entier congru plus simple, puis on factorise.
+- Une puissance congrue à $1$ donne la période des restes.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E_0 = 13$ et $E_{n+1} = 13 \times 4^{2n+1} + 3E_n$ : par récurrence, $13$ divise $E_n$ pour tout $n$.
+2. $E_n = 4 \times 16^n + 9 \times 3^n \equiv 13 \times 3^n \equiv 0 \pmod{13}$.
+3. $2^{4n+3} = 8 \times 16^n$, donc $2^{4n+3} + 5 \times 3^n \equiv 13 \times 3^n \equiv 0 \pmod{13}$.
+4. $3^3 \equiv 1$ : le reste de $4^{2n+1}$ est $4$, $12$ ou $10$ selon que $n \equiv 0$, $1$ ou $2 \pmod{3}$.
+
+===
+
+=== Entraînement - Récurrence et divisibilité par 8
+Id: 1151
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour tout entier $n \geqslant 1$, on pose $E_n = 3^{2n} + 4 \times 3^n - 5$.
+
+1. Montrer par récurrence que $E_n$ est divisible par $8$ pour tout entier $n \geqslant 1$.
+2. Vérifier ce résultat pour $n = 4$ et $n = 5$ par un calcul direct.
+3. Retrouver le résultat de la question 1 à l’aide des congruences modulo $8$, en distinguant $n$ pair et $n$ impair.
+4. Vérifier que $E_n = (3^n - 1)(3^n + 5)$, puis démontrer que $E_n$ est même divisible par $16$. Peut-on remplacer $16$ par $32$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Démonstration par récurrence
+
+::: methode
+Écrire $E_{n+1}$ comme la somme d’un multiple de $8$ et de $E_n$.
+:::
+
+::: etape Initialisation
+$E_1 = 3^2 + 4 \times 3 - 5 = 9 + 12 - 5 = 16 = 8 \times 2$ : $8$ divise $E_1$.
+:::
+
+::: etape Hérédité
+Supposons que $8$ divise $E_n$ pour un entier $n \geqslant 1$ fixé. Avec $9 = 8 + 1$ et $12 = 8 + 4$ :
+$$
+\begin{aligned}
+E_{n+1} &= 3^{2n+2} + 4 \times 3^{n+1} - 5 \\
+&= 9 \times 3^{2n} + 12 \times 3^n - 5 \\
+&= 8 \times 3^{2n} + 8 \times 3^n + E_n \\
+&= 8\left(3^{2n} + 3^n\right) + E_n
+\end{aligned}
+$$
+$8\left(3^{2n} + 3^n\right)$ est un multiple de $8$, et $E_n$ aussi par hypothèse : $E_{n+1}$ est divisible par $8$.
+:::
+
+::: etape Conclusion
+La propriété est vraie pour $n = 1$ et héréditaire : elle est vraie pour tout $n \geqslant 1$.
+:::
+
+::: resultat
+Pour tout entier $n \geqslant 1$, $8$ divise $3^{2n} + 4 \times 3^n - 5$.
+:::
+
+::: attention Erreur fréquente
+Utiliser l’hypothèse de récurrence sans faire apparaître $E_n$ : il faut découper $9 \times 3^{2n} + 12 \times 3^n - 5$ pour retrouver exactement $3^{2n} + 4 \times 3^n - 5$.
+:::
+
+## Question 2 : Vérification pour $n = 4$ et $n = 5$
+
+::: methode
+Calculer directement, puis diviser par $8$.
+:::
+
+::: etape Pour $n = 4$
+$$
+\begin{aligned}
+E_4 &= 3^8 + 4 \times 3^4 - 5 \\
+&= 6\,561 + 324 - 5 \\
+&= 6\,880 = 8 \times 860
+\end{aligned}
+$$
+:::
+
+::: etape Pour $n = 5$
+$$
+\begin{aligned}
+E_5 &= 3^{10} + 4 \times 3^5 - 5 \\
+&= 59\,049 + 972 - 5 \\
+&= 60\,016 = 8 \times 7\,502
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E_4 = 6\,880 = 8 \times 860$ et $E_5 = 60\,016 = 8 \times 7\,502$ sont bien divisibles par $8$.
+:::
+
+::: attention Erreur fréquente
+Calculer $3^{2n}$ comme $3^2 \times n$ : pour $n = 4$, $3^{2n} = 3^8 = 6\,561$, et non $9 \times 4 = 36$.
+:::
+
+## Question 3 : Démonstration par les congruences
+
+::: methode
+$3^2 = 9 \equiv 1 \pmod{8}$ : les restes des puissances de $3$ modulo $8$ alternent entre $1$ et $3$.
+:::
+
+::: etape Le terme $3^{2n}$
+$3^{2n} = \left(3^2\right)^n \equiv 1^n = 1 \pmod{8}$.
+:::
+
+::: etape Le terme $4 \times 3^n$
+Si $n$ est pair, $3^n \equiv 1$ et $4 \times 3^n \equiv 4$. Si $n$ est impair, $3^n \equiv 3$ et $4 \times 3^n \equiv 12 \equiv 4 \pmod{8}$.
+:::
+
+[IMAGE_1]
+
+::: etape Conclusion
+Dans les deux cas, $E_n \equiv 1 + 4 - 5 = 0 \pmod{8}$.
+:::
+
+::: resultat
+On retrouve que $8$ divise $E_n$ pour tout $n \geqslant 1$.
+:::
+
+::: attention Erreur fréquente
+Remplacer $3^n$ par $3$ pour tout $n$ : $3^n$ vaut $1$ ou $3$ modulo $8$ selon la parité de $n$ ; ici, les deux cas donnent heureusement le même résultat, $4 \times 3^n \equiv 4$.
+:::
+
+## Question 4 : Divisibilité par $16$
+
+::: methode
+Factoriser, puis étudier chaque facteur modulo $8$ selon la parité de $n$.
+:::
+
+::: etape Factoriser
+En posant $x = 3^n$ : $(x - 1)(x + 5) = x^2 + 4x - 5$, donc $E_n = (3^n - 1)(3^n + 5)$.
+:::
+
+::: etape Si $n$ est pair
+$3^n \equiv 1 \pmod{8}$ : $8$ divise $3^n - 1$, et $3^n + 5$ est pair. Le produit est divisible par $8 \times 2 = 16$.
+:::
+
+::: etape Si $n$ est impair
+$3^n \equiv 3 \pmod{8}$ : $3^n + 5 \equiv 8 \equiv 0$, donc $8$ divise $3^n + 5$, et $3^n - 1$ est pair. Le produit est divisible par $16$.
+:::
+
+::: etape Et $32$ ?
+$E_1 = 16$ n’est pas divisible par $32$ : on ne peut pas remplacer $16$ par $32$.
+:::
+
+::: resultat
+Pour tout $n \geqslant 1$, $16$ divise $E_n$ ; $32$ ne convient pas, car $E_1 = 16$.
+:::
+
+::: attention Erreur fréquente
+Affirmer que c’est toujours $3^n - 1$ qui est multiple de $8$ : selon la parité de $n$, c’est l’un ou l’autre facteur ; il faut traiter les deux cas.
+:::
+
+::: retenir
+- Dans l’hérédité, on « découpe » les coefficients ($9 = 8 + 1$, $12 = 8 + 4$) pour faire apparaître $E_n$.
+- Factoriser et raisonner sur chaque facteur donne souvent un résultat plus fort que la récurrence.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E_1 = 16$ et $E_{n+1} = 8\left(3^{2n} + 3^n\right) + E_n$ : par récurrence, $8$ divise $E_n$.
+2. $E_4 = 6\,880 = 8 \times 860$ et $E_5 = 60\,016 = 8 \times 7\,502$.
+3. $3^{2n} \equiv 1$ et $4 \times 3^n \equiv 4 \pmod{8}$, donc $E_n \equiv 0 \pmod{8}$.
+4. $E_n = (3^n - 1)(3^n + 5)$ : un facteur est multiple de $8$ et l’autre est pair, donc $16$ divise $E_n$ ; pas $32$, car $E_1 = 16$.
+
+===
+
+=== Entraînement - Divisibilité par disjonction des cas
+Id: 1157
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On étudie des propriétés de divisibilité à l’aide des congruences (sans le théorème de Gauss, qui sera vu au chapitre suivant).
+
+1. Montrer que, pour tout entier naturel $n$, $4n^3 + 2n$ est divisible par $6$.
+2. Montrer que si $n$ n’est pas un multiple de $5$, alors $n^4 - 1$ est un multiple de $5$.
+3. En factorisant $n^5 - n$, montrer que $n^5 - n$ est divisible par $10$ pour tout entier naturel $n$. Interpréter ce résultat à l’aide du chiffre des unités.
+4. On écrit $n^5 - n = 10k$. En raisonnant modulo $3$, montrer que $3$ divise $k$. En déduire que $n^5 - n$ est divisible par $30$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $6$ divise $4n^3 + 2n$
+
+::: methode
+Table de congruences modulo $6$ : $n$ a l’un des restes $0$, $1$, $2$, $3$, $4$ ou $5$, et l’expression a le même reste que lorsqu’on remplace $n$ par ce reste.
+:::
+
+::: etape Table
+| $n \equiv$ | $4n^3 + 2n$ | Reste modulo $6$ |
+|---|---|---|
+| $0$ | $0$ | $0$ |
+| $1$ | $6$ | $0$ |
+| $2$ | $36$ | $0$ |
+| $3$ | $114$ | $0$ |
+| $4$ | $264$ | $0$ |
+| $5$ | $510$ | $0$ |
+:::
+
+::: etape Conclusion
+Dans les six cas, $4n^3 + 2n \equiv 0 \pmod{6}$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $6$ divise $4n^3 + 2n$.
+:::
+
+::: attention Erreur fréquente
+Ne tester que quelques valeurs de $n$ ($1$, $2$, $3$) : il faut couvrir **tous** les restes possibles modulo $6$ pour conclure pour tout $n$.
+:::
+
+## Question 2 : $5$ divise $n^4 - 1$ si $5$ ne divise pas $n$
+
+::: methode
+Disjonction des cas sur le reste de $n$ modulo $5$, qui vaut $1$, $2$, $3$ ou $4$.
+:::
+
+::: etape Table de congruences
+| Reste de $n$ | $n^4$ | Reste de $n^4$ |
+|---|---|---|
+| $1$ | $1$ | $1$ |
+| $2$ | $16$ | $1$ |
+| $3$ | $81$ | $1$ |
+| $4$ | $256$ | $1$ |
+:::
+
+::: etape Conclusion
+Dans tous les cas, $n^4 \equiv 1 \pmod{5}$, donc $n^4 - 1 \equiv 0 \pmod{5}$.
+:::
+
+::: resultat
+Si $5$ ne divise pas $n$, alors $5$ divise $n^4 - 1$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’hypothèse : si $5$ divise $n$, alors $n^4 \equiv 0$ et $n^4 - 1 \equiv 4 \pmod{5}$.
+:::
+
+::: remarque
+C’est un cas particulier du petit théorème de Fermat, étudié dans un chapitre suivant.
+:::
+
+## Question 3 : $10$ divise $n^5 - n$
+
+::: methode
+Factoriser, puis montrer que $n^5 - n$ est pair et multiple de $5$ ; enfin, passer à $10$ en écrivant $n^5 - n = 5m$.
+:::
+
+::: etape Factoriser
+$$
+\begin{aligned}
+n^5 - n &= n\left(n^4 - 1\right) \\
+&= n\left(n^2 - 1\right)\left(n^2 + 1\right) \\
+&= (n - 1)n(n + 1)\left(n^2 + 1\right)
+\end{aligned}
+$$
+:::
+
+::: etape Parité
+$n$ et $n + 1$ sont consécutifs : l’un est pair, donc $n^5 - n$ est pair.
+:::
+
+::: etape Divisibilité par $5$
+Si $5$ divise $n$, il divise $n\left(n^4 - 1\right)$. Sinon, d’après la question 2, $5$ divise $n^4 - 1$, donc aussi $n\left(n^4 - 1\right)$.
+:::
+
+::: etape De $2$ et $5$ à $10$
+On écrit $n^5 - n = 5m$. Si $m$ était impair, $5m$ serait impair ; or $n^5 - n$ est pair. Donc $m = 2m'$ et $n^5 - n = 10m'$.
+:::
+
+::: etape Interprétation
+$10$ divise $n^5 - n$ : $n^5$ et $n$ ont toujours le même chiffre des unités.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout entier naturel $n$, $10$ divise $n^5 - n$ : $n^5$ se termine par le même chiffre que $n$.
+:::
+
+::: attention Erreur fréquente
+Affirmer « divisible par $2$ et par $5$, donc par $10$ » sans justification : on écrit $n^5 - n = 5m$ et on montre que $m$ est pair.
+:::
+
+## Question 4 : $30$ divise $n^5 - n$
+
+::: methode
+Montrer que $3$ divise $n^5 - n$, puis réduire $10k$ modulo $3$, sachant que $10 \equiv 1 \pmod{3}$.
+:::
+
+::: etape Divisibilité par $3$
+$(n - 1)n(n + 1)$ est un produit de trois entiers consécutifs : leurs restes modulo $3$ sont $0$, $1$ et $2$ dans un certain ordre, donc l’un d’eux est multiple de $3$, et $3$ divise $n^5 - n$.
+:::
+
+::: etape Réduire modulo $3$
+$n^5 - n = 10k \equiv k \pmod{3}$, car $10 \equiv 1$. Comme $n^5 - n \equiv 0 \pmod{3}$, on obtient $k \equiv 0 \pmod{3}$ : $k = 3k'$, donc $n^5 - n = 30k'$.
+:::
+
+::: point Vérification
+Pour $n = 2$ : $2^5 - 2 = 30$ ; pour $n = 3$ : $3^5 - 3 = 240 = 30 \times 8$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $n^5 - n$ est divisible par $30$.
+:::
+
+::: attention Erreur fréquente
+Multiplier des diviseurs sans précaution : $4$ et $6$ divisent $12$, mais $24$ ne divise pas $12$ ; ici, c’est la réduction de $10k$ modulo $3$ qui justifie le passage à $30$.
+:::
+
+::: retenir
+- Une table de congruences traite tous les cas d’un coup.
+- Pour passer de « divisible par $a$ et par $b$ » à « divisible par $ab$ » sans le théorème de Gauss, on écrit $N = ak$ et on raisonne modulo $b$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. La table modulo $6$ donne toujours le reste $0$.
+2. Pour $n \equiv 1, 2, 3, 4 \pmod{5}$, $n^4 \equiv 1 \pmod{5}$.
+3. $n^5 - n = (n - 1)n(n + 1)\left(n^2 + 1\right)$ est pair et multiple de $5$, donc de $10$ : $n^5$ et $n$ ont le même chiffre des unités.
+4. $3$ divise $n^5 - n = 10k \equiv k \pmod{3}$, donc $3$ divise $k$ et $30$ divise $n^5 - n$.
 
 ===
 
@@ -854,7 +1173,7 @@ Difficulté: medium
 
 Énoncé:
 <!-- optitab:1 -->
-Dans tout l'exercice, $n$ désigne un entier naturel et la divisibilité est entendue dans $\mathbb{Z}$.
+Dans tout l’exercice, $n$ désigne un entier naturel et la divisibilité est entendue dans $\mathbb{Z}$.
 
 1. Déterminer les entiers naturels $n$ tels que $n - 4$ divise $n^2 + 5$.
 2. Déterminer les entiers naturels $n$ tels que $n - 4$ divise $n^2 - 7$.
@@ -884,13 +1203,23 @@ $n - 4$ est un diviseur de $21$, positif ou **négatif** : $n - 4 \in \{-21, -7,
 :::
 
 ::: etape Vérification
-| $n$ | $1$ | $3$ | $5$ | $7$ | $11$ | $25$ |
-|---|---|---|---|---|---|---|
-| $n - 4$ | $-3$ | $-1$ | $1$ | $3$ | $7$ | $21$ |
-| $n^2 + 5$ | $6$ | $14$ | $30$ | $54$ | $126$ | $630$ |
+| $n$ | $n - 4$ | $n^2 + 5$ |
+|---|---|---|
+| $1$ | $-3$ | $6$ |
+| $3$ | $-1$ | $14$ |
+| $5$ | $1$ | $30$ |
+| $7$ | $3$ | $54$ |
+| $11$ | $7$ | $126$ |
+| $25$ | $21$ | $630$ |
 
 Chaque valeur de $n^2 + 5$ est bien un multiple de $n - 4$.
 :::
+
+::: point Lecture du schéma
+On écrit les diviseurs $d$ de $21$, positifs et négatifs, puis $n = d + 4$ ; les valeurs $-17$ et $-3$ sont exclues, car $n$ est un entier naturel.
+:::
+
+[IMAGE_1]
 
 ::: resultat
 $$n \in \{1, 3, 5, 7, 11, 25\}$$
@@ -916,14 +1245,21 @@ $n - 4 \in \{-9, -3, -1, 1, 3, 9\}$ et $n - 4 \ge -4$ : $n - 4 \in \{-3, -1, 1, 
 :::
 
 ::: etape Vérification
-| $n$ | $1$ | $3$ | $5$ | $7$ | $13$ |
-|---|---|---|---|---|---|
-| $n - 4$ | $-3$ | $-1$ | $1$ | $3$ | $9$ |
-| $n^2 - 7$ | $-6$ | $2$ | $18$ | $42$ | $162$ |
+| $n$ | $n - 4$ | $n^2 - 7$ |
+|---|---|---|
+| $1$ | $-3$ | $-6$ |
+| $3$ | $-1$ | $2$ |
+| $5$ | $1$ | $18$ |
+| $7$ | $3$ | $42$ |
+| $13$ | $9$ | $162$ |
 :::
 
 ::: resultat
 $$n \in \{1, 3, 5, 7, 13\}$$
+:::
+
+::: attention Erreur fréquente
+Rejeter $n = 1$ parce que $n^2 - 7 = -6$ est négatif : $-3$ divise bien $-6$ ; la divisibilité dans $\mathbb{Z}$ accepte les nombres négatifs.
 :::
 
 ## Question 3 : $n + 3$ divise $n^2 + 2$
@@ -949,6 +1285,10 @@ $n = 8$ : $n + 3 = 11$ et $n^2 + 2 = 66 = 11 \times 6$.
 $$n = 8$$
 :::
 
+::: attention Erreur fréquente
+Garder les diviseurs négatifs de $11$ : ici $n + 3 \geqslant 3$, donc seul le diviseur $11$ convient.
+:::
+
 ## Question 4 : $n - 5$ divise $n^2 + 3n - 10$
 
 ::: methode
@@ -963,8 +1303,13 @@ donc $n - 5 \mid n^2 + 3n - 10 \iff n - 5 \mid 30$.
 
 ::: etape Diviseurs de $30$
 Les diviseurs de $30$ sont $\pm 1, \pm 2, \pm 3, \pm 5, \pm 6, \pm 10, \pm 15, \pm 30$. Comme $n \ge 0$, $n - 5 \ge -5$ :
-$$n - 5 \in \{-5, -3, -2, -1, 1, 2, 3, 5, 6, 10, 15, 30\}$$
-soit $n \in \{0, 2, 3, 4, 6, 7, 8, 10, 11, 15, 20, 35\}$.
+$$
+\begin{aligned}
+n - 5 \in \{&-5, -3, -2, -1, 1, 2, \\
+&3, 5, 6, 10, 15, 30\}
+\end{aligned}
+$$
+c’est-à-dire que $n$ est l’un des entiers $0$, $2$, $3$, $4$, $6$, $7$, $8$, $10$, $11$, $15$, $20$ ou $35$.
 :::
 
 ::: etape Vérification sur deux valeurs
@@ -976,8 +1321,12 @@ soit $n \in \{0, 2, 3, 4, 6, 7, 8, 10, 11, 15, 20, 35\}$.
 $$n \in \{0, 2, 3, 4, 6, 7, 8, 10, 11, 15, 20, 35\}$$
 :::
 
+::: attention Erreur fréquente
+Se tromper dans l’identification : $(n - 5)(n + 8) = n^2 + 3n - 40$, d’où le reste $-10 + 40 = 30$, et non $-10 - 40 = -50$.
+:::
+
 ::: retenir
-Pour savoir quand $n - a$ divise un polynôme $P(n)$, on écrit $P(n) = (n - a)Q(n) + R$ : la condition devient « $n - a$ divise la constante $R$ », et l'on n'oublie pas les diviseurs négatifs.
+Pour savoir quand $n - a$ divise un polynôme $P(n)$, on écrit $P(n) = (n - a)Q(n) + R$ : la condition devient « $n - a$ divise la constante $R$ », et l’on n’oublie pas les diviseurs négatifs.
 :::
 
 Solution:
@@ -985,1178 +1334,7 @@ Solution:
 1. $n \in \{1, 3, 5, 7, 11, 25\}$ (car $n^2 + 5 = (n - 4)(n + 4) + 21$).
 2. $n \in \{1, 3, 5, 7, 13\}$ (car $n^2 - 7 = (n - 4)(n + 4) + 9$).
 3. $n = 8$ (car $n^2 + 2 = (n + 3)(n - 3) + 11$).
-4. $n \in \{0, 2, 3, 4, 6, 7, 8, 10, 11, 15, 20, 35\}$ (car $n^2 + 3n - 10 = (n - 5)(n + 8) + 30$).
-
-===
-
-=== Entraînement - Divisibilité par disjonction des cas
-Id: 1157
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On étudie des propriétés de divisibilité à l'aide des congruences.
-
-1. Montrer que, pour tout entier naturel $n$, $4n^3 + 2n$ est divisible par $6$.
-2. Montrer que si $n$ n'est pas un multiple de $5$, alors $n^4 - 1$ est un multiple de $5$.
-3. Montrer que, pour tout entier naturel $n$, $n^5 - n$ est divisible par $30$. On pourra factoriser $n^5 - n$ et utiliser la question 2.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $6$ divise $4n^3 + 2n$
-
-::: methode
-Montrer la divisibilité par $2$ et par $3$ ($6 = 2 \times 3$ avec $2$ et $3$ premiers entre eux).
-:::
-
-::: etape Divisibilité par $2$
-$4n^3 + 2n = 2\left(2n^3 + n\right)$ est pair.
-:::
-
-::: etape Divisibilité par $3$ : table de congruences
-| $n \equiv$ | $0$ | $1$ | $2$ |
-|---|---|---|---|
-| $4n^3 + 2n$ | $0$ | $6$ | $36$ |
-| Reste | $0$ | $0$ | $0$ |
-
-(On calcule $4n^3 + 2n$ avec $n$ remplacé par son reste : $4 + 2 = 6$ et $32 + 4 = 36$ ; dernière ligne : reste modulo $3$.)
-
-Dans tous les cas, $4n^3 + 2n \equiv 0 \pmod{3}$.
-:::
-
-::: etape Conclusion
-$2$ et $3$ divisent $4n^3 + 2n$ et sont premiers entre eux, donc $6$ aussi.
-:::
-
-::: resultat
-Pour tout entier naturel $n$, $6 \mid 4n^3 + 2n$.
-:::
-
-## Question 2 : $5$ divise $n^4 - 1$ si $5$ ne divise pas $n$
-
-::: methode
-Disjonction des cas sur le reste de $n$ modulo $5$, qui vaut $1$, $2$, $3$ ou $4$.
-:::
-
-::: etape Table de congruences
-| Reste de $n$ modulo $5$ | $1$ | $2$ | $3$ | $4$ |
-|---|---|---|---|---|
-| $n^4$ (avec ce reste) | $1$ | $16$ | $81$ | $256$ |
-| Reste de $n^4$ modulo $5$ | $1$ | $1$ | $1$ | $1$ |
-:::
-
-::: etape Conclusion
-Dans tous les cas, $n^4 \equiv 1 \pmod{5}$, donc $n^4 - 1 \equiv 0 \pmod{5}$.
-:::
-
-::: resultat
-Si $5$ ne divise pas $n$, alors $5 \mid n^4 - 1$.
-:::
-
-::: remarque
-C'est le petit théorème de Fermat pour $p = 5$ : $n^{5-1} \equiv 1 \pmod{5}$ dès que $5$ ne divise pas $n$.
-:::
-
-## Question 3 : $30$ divise $n^5 - n$
-
-::: methode
-$30 = 2 \times 3 \times 5$ : montrer que $2$, $3$ et $5$ divisent $n^5 - n$, puis utiliser que ces nombres sont premiers entre eux deux à deux.
-:::
-
-::: etape Factoriser
-$$
-\begin{aligned}
-n^5 - n &= n\left(n^4 - 1\right) \\
-&= n\left(n^2 - 1\right)\left(n^2 + 1\right) \\
-&= (n - 1)n(n + 1)\left(n^2 + 1\right)
-\end{aligned}
-$$
-:::
-
-::: etape Divisibilité par $2$ et par $3$
-$(n - 1)n(n + 1)$ est le produit de trois entiers consécutifs : l'un est pair et l'un est multiple de $3$ (leurs restes modulo $3$ sont $0$, $1$ et $2$). Donc $2$ et $3$ divisent $n^5 - n$.
-:::
-
-::: etape Divisibilité par $5$ : deux cas
-- Si $5$ divise $n$, alors $5$ divise $n\left(n^4 - 1\right) = n^5 - n$.
-- Sinon, d'après la question 2, $5$ divise $n^4 - 1$, donc aussi $n\left(n^4 - 1\right) = n^5 - n$.
-:::
-
-::: etape Conclusion
-$2$ et $3$ sont premiers entre eux et divisent $n^5 - n$, donc $6$ aussi. Puis $6$ et $5$ sont premiers entre eux et divisent $n^5 - n$, donc $30$ aussi.
-:::
-
-::: point Vérification
-Pour $n = 2$ : $2^5 - 2 = 30$ ; pour $n = 3$ : $3^5 - 3 = 240 = 30 \times 8$.
-:::
-
-::: resultat
-Pour tout entier naturel $n$, $n^5 - n$ est divisible par $30$.
-:::
-
-::: attention Erreur fréquente
-« $2$, $3$ et $5$ divisent $N$, donc $30$ divise $N$ » n'est vrai que parce que ces diviseurs sont premiers entre eux : $4$ et $6$ divisent $12$, mais $24$ ne divise pas $12$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $4n^3 + 2n$ est pair, et la table modulo $3$ donne toujours le reste $0$ : divisible par $6$.
-2. Pour $n \equiv 1, 2, 3, 4 \pmod{5}$, $n^4 \equiv 1 \pmod{5}$ : $5 \mid n^4 - 1$.
-3. $n^5 - n = (n - 1)n(n + 1)\left(n^2 + 1\right)$ est divisible par $2$ et $3$ ; par $5$ si $5 \mid n$, et grâce à la question 2 sinon. Donc $30 \mid n^5 - n$.
-
-===
-
-=== Entraînement - Identité de Bézout et inverses modulo n
-Id: 1148
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Les questions sont indépendantes, sauf la question 3 qui utilise la question 1.
-
-1. Trouver un couple d'entiers $(u, v)$ tel que $84u + 30v = \mathrm{PGCD}(84, 30)$.
-2. Trouver un couple d'entiers $(u, v)$ tel que $252u + 105v = \mathrm{PGCD}(252, 105)$.
-3. En déduire un couple d'entiers $(x, y)$ tel que $84x + 30y = 18$. Existe-t-il des entiers $x$ et $y$ tels que $84x + 30y = 20$ ?
-4. Déterminer un inverse de $15$ modulo $28$.
-5. Déterminer un inverse de $7$ modulo $26$ à l'aide de l'identité de Bézout.
-6. Démontrer le théorème de Gauss : si $\mathrm{PGCD}(a, b) = 1$ et $a \mid bc$, alors $a \mid c$.
-7. Trouver un couple d'entiers $(u, v)$ tel que $1071u + 462v = \mathrm{PGCD}(1071, 462)$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $84u + 30v = \mathrm{PGCD}(84, 30)$
-
-::: methode
-Algorithme d'Euclide, puis remontée des divisions.
-:::
-
-::: etape Algorithme d'Euclide
-$84 = 30 \times 2 + 24$, $30 = 24 \times 1 + 6$, $24 = 6 \times 4 + 0$ : $\mathrm{PGCD}(84, 30) = 6$.
-:::
-
-::: point Le tableau de l'algorithme
-D'une ligne à la suivante, le diviseur devient le dividende et le reste devient le diviseur. On s'arrête au reste nul : le reste précédent est le PGCD.
-:::
-
-[IMAGE_1]
-
-::: etape Remontée
-$$
-\begin{aligned}
-6 &= 30 - 24 \\
-&= 30 - (84 - 30 \times 2) \\
-&= 84 \times (-1) + 30 \times 3
-\end{aligned}
-$$
-Vérification : $-84 + 90 = 6$.
-:::
-
-::: resultat
-$(u, v) = (-1, 3)$ convient : $84 \times (-1) + 30 \times 3 = 6$.
-:::
-
-## Question 2 : $252u + 105v = \mathrm{PGCD}(252, 105)$
-
-::: methode
-Algorithme d'Euclide, puis remontée des divisions.
-:::
-
-::: etape Algorithme d'Euclide
-$252 = 105 \times 2 + 42$, $105 = 42 \times 2 + 21$, $42 = 21 \times 2 + 0$ : $\mathrm{PGCD}(252, 105) = 21$.
-:::
-
-::: etape Remontée
-$$
-\begin{aligned}
-21 &= 105 - 42 \times 2 \\
-&= 105 - (252 - 105 \times 2) \times 2 \\
-&= 252 \times (-2) + 105 \times 5
-\end{aligned}
-$$
-Vérification : $-504 + 525 = 21$.
-:::
-
-::: resultat
-$(u, v) = (-2, 5)$ convient : $252 \times (-2) + 105 \times 5 = 21$.
-:::
-
-## Question 3 : Les équations $84x + 30y = 18$ et $84x + 30y = 20$
-
-::: methode
-Multiplier la relation de Bézout de la question 1 ; pour la seconde équation, utiliser que $\mathrm{PGCD}(84, 30) = 6$ divise $84x + 30y$.
-:::
-
-::: etape Une solution de $84x + 30y = 18$
-$18 = 6 \times 3$ : on multiplie par $3$ la relation $84 \times (-1) + 30 \times 3 = 6$ :
-$$84 \times (-3) + 30 \times 9 = 18$$
-Vérification : $-252 + 270 = 18$.
-:::
-
-::: etape L'équation $84x + 30y = 20$
-$6$ divise $84$ et $30$, donc divise $84x + 30y$ pour tous entiers $x$ et $y$. Or $20 = 6 \times 3 + 2$ : $6$ ne divise pas $20$.
-:::
-
-::: resultat
-$(x, y) = (-3, 9)$ convient pour $84x + 30y = 18$ ; l'équation $84x + 30y = 20$ n'a aucune solution entière.
-:::
-
-::: retenir
-$ax + by = c$ admet des solutions entières si et seulement si $\mathrm{PGCD}(a, b)$ divise $c$.
-:::
-
-## Question 4 : Inverse de $15$ modulo $28$
-
-::: methode
-Trouver $u$ et $v$ tels que $15u + 28v = 1$ : alors $15u \equiv 1 \pmod{28}$.
-:::
-
-::: etape Algorithme d'Euclide
-$28 = 15 \times 1 + 13$, $15 = 13 \times 1 + 2$, $13 = 2 \times 6 + 1$ : $\mathrm{PGCD}(15, 28) = 1$, l'inverse existe.
-:::
-
-::: etape Remontée
-$$
-\begin{aligned}
-1 &= 13 - 2 \times 6 \\
-&= 13 - (15 - 13) \times 6 = 13 \times 7 - 15 \times 6 \\
-&= (28 - 15) \times 7 - 15 \times 6 \\
-&= 28 \times 7 + 15 \times (-13)
-\end{aligned}
-$$
-Donc $15 \times (-13) \equiv 1 \pmod{28}$, et $-13 \equiv 15 \pmod{28}$.
-:::
-
-::: etape Vérification
-$15 \times 15 = 225 = 28 \times 8 + 1$.
-:::
-
-::: resultat
-$15$ est son propre inverse modulo $28$ : $15 \times 15 \equiv 1 \pmod{28}$.
-:::
-
-## Question 5 : Inverse de $7$ modulo $26$
-
-::: methode
-Même méthode : écrire $7u + 26v = 1$.
-:::
-
-::: etape Algorithme d'Euclide
-$26 = 7 \times 3 + 5$, $7 = 5 \times 1 + 2$, $5 = 2 \times 2 + 1$.
-:::
-
-::: etape Remontée
-$$
-\begin{aligned}
-1 &= 5 - 2 \times 2 \\
-&= 5 - (7 - 5) \times 2 = 5 \times 3 - 7 \times 2 \\
-&= (26 - 7 \times 3) \times 3 - 7 \times 2 \\
-&= 26 \times 3 + 7 \times (-11)
-\end{aligned}
-$$
-Donc $7 \times (-11) \equiv 1 \pmod{26}$, et $-11 \equiv 15 \pmod{26}$.
-:::
-
-::: etape Vérification
-$7 \times 15 = 105 = 26 \times 4 + 1$.
-:::
-
-::: resultat
-$15$ est un inverse de $7$ modulo $26$.
-:::
-
-## Question 6 : Démontrer le théorème de Gauss
-
-::: methode
-Écrire une relation de Bézout, la multiplier par $c$, puis utiliser la stabilité de la divisibilité par somme.
-:::
-
-::: etape Relation de Bézout
-$\mathrm{PGCD}(a, b) = 1$, donc il existe des entiers $u$ et $v$ tels que $au + bv = 1$.
-:::
-
-::: etape Multiplier par $c$
-$$c = acu + bcv$$
-:::
-
-::: etape Conclusion
-$a$ divise $acu = a \times (cu)$. Comme $a \mid bc$, $a$ divise aussi $bcv$. Donc $a$ divise la somme $acu + bcv = c$.
-:::
-
-::: resultat
-Si $\mathrm{PGCD}(a, b) = 1$ et $a \mid bc$, alors $a \mid c$.
-:::
-
-## Question 7 : $1071u + 462v = \mathrm{PGCD}(1071, 462)$
-
-::: methode
-Algorithme d'Euclide, puis remontée des divisions.
-:::
-
-::: etape Algorithme d'Euclide
-$1\,071 = 462 \times 2 + 147$, $462 = 147 \times 3 + 21$, $147 = 21 \times 7 + 0$ : $\mathrm{PGCD}(1071, 462) = 21$.
-:::
-
-::: etape Remontée
-$$
-\begin{aligned}
-21 &= 462 - 147 \times 3 \\
-&= 462 - (1\,071 - 462 \times 2) \times 3 \\
-&= 1\,071 \times (-3) + 462 \times 7
-\end{aligned}
-$$
-Vérification : $-3\,213 + 3\,234 = 21$.
-:::
-
-::: resultat
-$(u, v) = (-3, 7)$ convient : $1\,071 \times (-3) + 462 \times 7 = 21$.
-:::
-
-::: retenir
-Un couple de Bézout n'est pas unique : $(u + 22k,\ v - 51k)$ convient aussi pour $1\,071$ et $462$. On donne celui que fournit la remontée.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $84 \times (-1) + 30 \times 3 = 6$ : $(u, v) = (-1, 3)$.
-2. $252 \times (-2) + 105 \times 5 = 21$ : $(u, v) = (-2, 5)$.
-3. $84 \times (-3) + 30 \times 9 = 18$ ; aucune solution pour $20$, car $6$ ne divise pas $20$.
-4. $15 \times 15 \equiv 1 \pmod{28}$ : $15$ est un inverse de $15$ modulo $28$.
-5. $7 \times 15 \equiv 1 \pmod{26}$ : $15$ est un inverse de $7$ modulo $26$.
-6. Bézout donne $au + bv = 1$, d'où $c = acu + bcv$, somme de deux multiples de $a$.
-7. $1\,071 \times (-3) + 462 \times 7 = 21$ : $(u, v) = (-3, 7)$.
-
-===
-
-=== Entraînement - Primalité et décomposition en facteurs premiers
-Id: 1149
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère les entiers $2\,023$ et $97$.
-
-1. Vérifier que $97$ est un nombre premier.
-2. Décomposer $2\,023$ en produit de facteurs premiers.
-3. Déterminer le nombre de diviseurs positifs de $2\,023$.
-4. Montrer que si un entier $n \ge 2$ est composé, alors $n$ admet un diviseur premier $p \le \sqrt{n}$.
-5. $2\,023$ est-il le carré d'un entier ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $97$ est premier
-
-::: methode
-Chercher un diviseur premier $p \le \sqrt{97}$ (question 4).
-:::
-
-::: etape Nombres premiers à tester
-$\sqrt{97} \approx 9{,}8$ : il suffit de tester $2$, $3$, $5$ et $7$.
-:::
-
-::: etape Tests
-- $97$ est impair : $2$ ne divise pas $97$.
-- $9 + 7 = 16$ n'est pas multiple de $3$ : $3$ ne divise pas $97$.
-- $97$ ne se termine ni par $0$ ni par $5$ : $5$ ne divise pas $97$.
-- $97 = 7 \times 13 + 6$ : $7$ ne divise pas $97$.
-:::
-
-::: resultat
-$97$ n'a aucun diviseur premier inférieur ou égal à $\sqrt{97}$ : $97$ est premier.
-:::
-
-## Question 2 : Décomposer $2\,023$
-
-::: methode
-Diviser par les nombres premiers successifs.
-:::
-
-::: etape Petits nombres premiers
-$2\,023$ est impair ; $2 + 0 + 2 + 3 = 7$ n'est pas multiple de $3$ ; il ne se termine ni par $0$ ni par $5$. En revanche $2\,023 = 7 \times 289$.
-:::
-
-::: etape Décomposer $289$
-$289 = 17^2$, et $17$ est premier.
-:::
-
-[IMAGE_1]
-
-::: resultat
-$$2\,023 = 7 \times 17^2$$
-:::
-
-## Question 3 : Nombre de diviseurs positifs de $2\,023$
-
-::: methode
-Les diviseurs positifs de $7^1 \times 17^2$ sont les $7^{\beta_1} \times 17^{\beta_2}$ avec $0 \le \beta_1 \le 1$ et $0 \le \beta_2 \le 2$.
-:::
-
-::: etape Calcul
-$(1 + 1)(2 + 1) = 6$.
-:::
-
-::: etape Liste
-$1$, $7$, $17$, $7 \times 17 = 119$, $17^2 = 289$, $7 \times 17^2 = 2\,023$.
-:::
-
-::: resultat
-$2\,023$ a $6$ diviseurs positifs.
-:::
-
-## Question 4 : Diviseur premier inférieur à $\sqrt{n}$
-
-::: methode
-Écrire $n = ab$ avec $a \le b$ et comparer $a$ à $\sqrt{n}$.
-:::
-
-::: etape Écriture de $n$
-$n$ est composé : $n = ab$ avec $2 \le a \le b \lt n$.
-:::
-
-::: etape Majorer $a$
-$a \le b$ donne $a^2 \le ab = n$, donc $a \le \sqrt{n}$.
-:::
-
-::: etape Diviseur premier
-$a \ge 2$ admet un diviseur premier $p$ (son plus petit diviseur supérieur ou égal à $2$). Alors $p \le a \le \sqrt{n}$ et $p$ divise $n$ (transitivité).
-:::
-
-::: resultat
-Tout entier composé $n$ admet un diviseur premier $p \le \sqrt{n}$.
-:::
-
-## Question 5 : $2\,023$ est-il un carré ?
-
-::: methode
-Dans la décomposition d'un carré $m^2$, tous les exposants sont pairs (on double ceux de $m$, et la décomposition est unique).
-:::
-
-::: etape Exposants
-$2\,023 = 7^1 \times 17^2$ : l'exposant de $7$ est impair.
-:::
-
-::: etape Contrôle
-$44^2 = 1\,936 \lt 2\,023 \lt 2\,025 = 45^2$.
-:::
-
-::: resultat
-$2\,023$ n'est pas le carré d'un entier.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Aucun des nombres premiers $2$, $3$, $5$, $7$ (inférieurs à $\sqrt{97}$) ne divise $97$ : $97$ est premier.
-2. $2\,023 = 7 \times 17^2$.
-3. $(1 + 1)(2 + 1) = 6$ diviseurs positifs : $1, 7, 17, 119, 289, 2\,023$.
-4. Si $n = ab$ avec $2 \le a \le b$, alors $a \le \sqrt{n}$, et un diviseur premier de $a$ convient.
-5. Non : l'exposant de $7$ dans $2\,023 = 7 \times 17^2$ est impair.
-
-===
-
-=== Entraînement - Entiers premiers entre eux
-Id: 1152
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Pour $n \in \mathbb{N}$, on considère les entiers $4n + 1$, $6n + 1$, $7n + 3$ et $5n + 2$.
-
-1. Démontrer que $\mathrm{PGCD}(4n + 1, 6n + 1) = 1$ pour tout $n \in \mathbb{N}$.
-2. Démontrer que $\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ pour tout $n \in \mathbb{N}$.
-3. Vérifier ces résultats pour $n = 0$, $1$ et $2$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $\mathrm{PGCD}(4n + 1, 6n + 1) = 1$
-
-::: methode
-Chercher une combinaison à coefficients entiers qui élimine $n$ et vaut $1$, puis appliquer le théorème de Bézout.
-:::
-
-::: etape Éliminer $n$
-Les coefficients de $n$ sont $4$ et $6$ ; leur plus petit multiple commun est $12$. On multiplie donc $4n + 1$ par $3$ et $6n + 1$ par $2$ :
-$$
-\begin{aligned}
-3(4n + 1) - 2(6n + 1) &= 12n + 3 - 12n - 2 \\
-&= 1
-\end{aligned}
-$$
-:::
-
-::: etape Conclure
-On a trouvé $u = 3$ et $v = -2$ tels que $(4n + 1)u + (6n + 1)v = 1$ : d'après le théorème de Bézout, $4n + 1$ et $6n + 1$ sont premiers entre eux.
-:::
-
-::: resultat
-Pour tout $n \in \mathbb{N}$, $\mathrm{PGCD}(4n + 1, 6n + 1) = 1$.
-:::
-
-## Question 2 : $\mathrm{PGCD}(7n + 3, 5n + 2) = 1$
-
-::: methode
-Même méthode : éliminer $n$ avec les coefficients $5$ et $7$.
-:::
-
-::: etape Éliminer $n$
-$$
-\begin{aligned}
-5(7n + 3) - 7(5n + 2) &= 35n + 15 - 35n - 14 \\
-&= 1
-\end{aligned}
-$$
-:::
-
-::: etape Conclure
-$u = 5$ et $v = -7$ donnent $(7n + 3)u + (5n + 2)v = 1$ : les deux entiers sont premiers entre eux (Bézout).
-:::
-
-::: resultat
-Pour tout $n \in \mathbb{N}$, $\mathrm{PGCD}(7n + 3, 5n + 2) = 1$.
-:::
-
-## Question 3 : Vérification pour $n = 0$, $1$, $2$
-
-::: methode
-Calculer les entiers et leur PGCD.
-:::
-
-::: etape Tableau de vérification
-| $n$ | $(4n + 1,\ 6n + 1)$ | PGCD | $(7n + 3,\ 5n + 2)$ | PGCD |
-|---|---|---|---|---|
-| $0$ | $(1, 1)$ | $1$ | $(3, 2)$ | $1$ |
-| $1$ | $(5, 7)$ | $1$ | $(10, 7)$ | $1$ |
-| $2$ | $(9, 13)$ | $1$ | $(17, 12)$ | $1$ |
-:::
-
-::: resultat
-Les six PGCD valent bien $1$.
-:::
-
-::: retenir
-Pour montrer que deux expressions en $n$ sont premières entre elles, on cherche une combinaison entière qui élimine $n$ et donne $1$ (ou un diviseur commun qui divise une constante).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $3(4n + 1) - 2(6n + 1) = 1$ : $\mathrm{PGCD}(4n + 1, 6n + 1) = 1$ (Bézout).
-2. $5(7n + 3) - 7(5n + 2) = 1$ : $\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ (Bézout).
-3. Pour $n = 0, 1, 2$ : $\mathrm{PGCD}(1, 1)$, $\mathrm{PGCD}(5, 7)$, $\mathrm{PGCD}(9, 13)$, $\mathrm{PGCD}(3, 2)$, $\mathrm{PGCD}(10, 7)$, $\mathrm{PGCD}(17, 12)$ valent tous $1$.
-
-===
-
-=== Entraînement - Divisibilité par 13 : récurrence ou congruences
-Id: 1159
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Pour tout entier naturel $n$, on pose $E_n = 4^{2n+1} + 3^{n+2}$. On veut montrer que $E_n$ est divisible par $13$.
-
-1. Le démontrer par récurrence.
-2. Retrouver ce résultat à l'aide des congruences, en remarquant que $16 \equiv 3 \pmod{13}$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Démonstration par récurrence
-
-::: methode
-Exprimer $E_{n+1}$ en fonction de $E_n$ et d'un multiple de $13$.
-:::
-
-::: etape Initialisation
-$E_0 = 4^1 + 3^2 = 4 + 9 = 13$ : $13 \mid E_0$.
-:::
-
-::: etape Hérédité
-Supposons $13 \mid E_n$ pour un entier naturel $n$ fixé. Alors
-$$
-\begin{aligned}
-E_{n+1} &= 4^{2n+3} + 3^{n+3} \\
-&= 16 \times 4^{2n+1} + 3 \times 3^{n+2} \\
-&= 13 \times 4^{2n+1} + 3 \times 4^{2n+1} + 3 \times 3^{n+2} \\
-&= 13 \times 4^{2n+1} + 3E_n
-\end{aligned}
-$$
-$13 \times 4^{2n+1}$ est un multiple de $13$, et $3E_n$ aussi par hypothèse de récurrence : leur somme $E_{n+1}$ est divisible par $13$.
-:::
-
-::: etape Conclusion
-La propriété est vraie pour $n = 0$ et héréditaire : elle est vraie pour tout entier naturel $n$.
-:::
-
-::: resultat
-Pour tout $n \in \mathbb{N}$, $13 \mid 4^{2n+1} + 3^{n+2}$.
-:::
-
-## Question 2 : Démonstration par les congruences
-
-::: methode
-Écrire les deux termes à l'aide de $16^n$ et $3^n$, puis remplacer $16$ par $3$ modulo $13$.
-:::
-
-::: etape Réécrire
-$4^{2n+1} = 4 \times \left(4^2\right)^n = 4 \times 16^n$ et $3^{n+2} = 9 \times 3^n$.
-:::
-
-::: etape Réduire modulo $13$
-$16 \equiv 3 \pmod{13}$, donc $16^n \equiv 3^n \pmod{13}$, et
-$$E_n \equiv 4 \times 3^n + 9 \times 3^n = 13 \times 3^n \equiv 0 \pmod{13}$$
-:::
-
-::: resultat
-On retrouve $E_n \equiv 0 \pmod{13}$ pour tout entier naturel $n$.
-:::
-
-::: retenir
-Les congruences évitent souvent la récurrence : on remplace chaque base par un entier congru plus simple, puis on factorise.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $E_0 = 13$ et $E_{n+1} = 13 \times 4^{2n+1} + 3E_n$ : par récurrence, $13 \mid E_n$ pour tout $n$.
-2. $E_n = 4 \times 16^n + 9 \times 3^n \equiv 4 \times 3^n + 9 \times 3^n = 13 \times 3^n \equiv 0 \pmod{13}$.
-
-===
-
-=== Entraînement - Récurrence et divisibilité par 8
-Id: 1151
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Pour tout entier $n \ge 1$, on considère la propriété $P(n)$ : « $3^{2n} + 4 \times 3^n - 5$ est divisible par $8$ ».
-
-1. Montrer par récurrence que $P(n)$ est vraie pour tout entier $n \ge 1$.
-2. Vérifier $P(4)$ et $P(5)$ par un calcul direct.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Démonstration par récurrence
-
-::: methode
-On pose $E_n = 3^{2n} + 4 \times 3^n - 5$ et on écrit $E_{n+1}$ comme la somme d'un multiple de $8$ et de $E_n$.
-:::
-
-::: etape Initialisation
-$E_1 = 3^2 + 4 \times 3 - 5 = 9 + 12 - 5 = 16 = 8 \times 2$ : $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $P(n)$ vraie pour un entier $n \ge 1$ fixé. Alors, avec $9 = 8 + 1$ et $12 = 8 + 4$ :
-$$
-\begin{aligned}
-E_{n+1} &= 3^{2n+2} + 4 \times 3^{n+1} - 5 \\
-&= 9 \times 3^{2n} + 12 \times 3^n - 5 \\
-&= 8 \times 3^{2n} + 8 \times 3^n + \left(3^{2n} + 4 \times 3^n - 5\right) \\
-&= 8\left(3^{2n} + 3^n\right) + E_n
-\end{aligned}
-$$
-$8\left(3^{2n} + 3^n\right)$ est un multiple de $8$, et $E_n$ aussi par hypothèse : $E_{n+1}$ est divisible par $8$.
-:::
-
-::: etape Conclusion
-$P(1)$ est vraie et $P$ est héréditaire : $P(n)$ est vraie pour tout $n \ge 1$.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$, $8 \mid 3^{2n} + 4 \times 3^n - 5$.
-:::
-
-## Question 2 : Vérification de $P(4)$ et $P(5)$
-
-::: methode
-Calculer directement et diviser par $8$.
-:::
-
-::: etape $P(4)$
-$$3^8 + 4 \times 3^4 - 5 = 6\,561 + 324 - 5 = 6\,880 = 8 \times 860$$
-:::
-
-::: etape $P(5)$
-$$3^{10} + 4 \times 3^5 - 5 = 59\,049 + 972 - 5 = 60\,016 = 8 \times 7\,502$$
-:::
-
-::: resultat
-$P(4)$ et $P(5)$ sont vraies : $6\,880 = 8 \times 860$ et $60\,016 = 8 \times 7\,502$.
-:::
-
-::: retenir
-Dans l'hérédité, on « découpe » les coefficients ($9 = 8 + 1$, $12 = 8 + 4$) pour faire apparaître $E_n$ plus un multiple de $8$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $E_1 = 16$ et $E_{n+1} = 8\left(3^{2n} + 3^n\right) + E_n$ : par récurrence, $8 \mid E_n$ pour tout $n \ge 1$.
-2. $P(4)$ : $6\,880 = 8 \times 860$ ; $P(5)$ : $60\,016 = 8 \times 7\,502$.
-
-===
-
-=== Entraînement - Chiffrement affine
-Id: 1153
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On associe à chaque lettre de l'alphabet son rang $x$, de $A = 0$ à $Z = 25$ :
-
-| Lettre | A | B | C | D | E | F | G |
-|---|---|---|---|---|---|---|---|
-| Rang | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-
-| Lettre | H | I | J | K | L | M | N |
-|---|---|---|---|---|---|---|---|
-| Rang | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ |
-
-| Lettre | O | P | Q | R | S | T | U |
-|---|---|---|---|---|---|---|---|
-| Rang | $14$ | $15$ | $16$ | $17$ | $18$ | $19$ | $20$ |
-
-| Lettre | V | W | X | Y | Z |
-|---|---|---|---|---|---|
-| Rang | $21$ | $22$ | $23$ | $24$ | $25$ |
-
-On chiffre la lettre de rang $x$ par la lettre de rang $y$, où $y$ est le reste de la division euclidienne de $5x + 8$ par $26$ :
-$$y \equiv 5x + 8 \pmod{26}, \qquad 0 \le y \le 25.$$
-
-1. Chiffrer le mot MATHS.
-2. Vérifier que $5 \times 21 \equiv 1 \pmod{26}$.
-3. Démontrer que, pour tous entiers $x$ et $y$, la congruence $y \equiv 5x + 8 \pmod{26}$ équivaut à $x \equiv 21y + 14 \pmod{26}$.
-4. Déchiffrer le mot NPIJA.
-5. On change de clé : $y \equiv 13x + 8 \pmod{26}$. Chiffrer les lettres A et C. Ce chiffrement est-il utilisable ? Expliquer à l'aide de $\mathrm{PGCD}(13, 26)$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Chiffrer MATHS
-
-::: methode
-Pour chaque lettre : lire son rang $x$, calculer $5x + 8$, prendre le reste $y$ de la division par $26$, puis lire la lettre de rang $y$.
-:::
-
-::: etape Exemple de la lettre M
-$M$ a pour rang $x = 12$ ; $5 \times 12 + 8 = 68 = 26 \times 2 + 16$, donc $y = 16$ : c'est la lettre $Q$.
-:::
-
-[IMAGE_1]
-
-::: etape Toutes les lettres
-| Lettre | M | A | T | H | S |
-|---|---|---|---|---|---|
-| Rang $x$ | $12$ | $0$ | $19$ | $7$ | $18$ |
-| $5x + 8$ | $68$ | $8$ | $103$ | $43$ | $98$ |
-| Rang $y$ | $16$ | $8$ | $25$ | $17$ | $20$ |
-| Lettre codée | Q | I | Z | R | U |
-
-Divisions utilisées : $103 = 26 \times 3 + 25$, $43 = 26 \times 1 + 17$, $98 = 26 \times 3 + 20$.
-:::
-
-::: resultat
-Le mot MATHS est chiffré en QIZRU.
-:::
-
-## Question 2 : $5 \times 21 \equiv 1 \pmod{26}$
-
-::: etape Division euclidienne
-$5 \times 21 = 105 = 26 \times 4 + 1$.
-:::
-
-::: resultat
-$5 \times 21 \equiv 1 \pmod{26}$ : $21$ est un inverse de $5$ modulo $26$.
-:::
-
-## Question 3 : Formule de déchiffrement
-
-::: methode
-Multiplier par l'inverse $21$ pour isoler $x$ (on ne divise jamais dans une congruence), puis vérifier l'implication réciproque.
-:::
-
-::: etape Sens direct
-Si $y \equiv 5x + 8 \pmod{26}$, on multiplie par $21$ :
-$$
-\begin{aligned}
-21y &\equiv 105x + 168 \pmod{26} \\
-21y &\equiv x + 168 \pmod{26}
-\end{aligned}
-$$
-car $105 \equiv 1 \pmod{26}$. Donc $x \equiv 21y - 168 \pmod{26}$. Or $-168 = 26 \times (-7) + 14$, donc $-168 \equiv 14 \pmod{26}$ et $x \equiv 21y + 14 \pmod{26}$.
-:::
-
-::: etape Sens réciproque
-Si $x \equiv 21y + 14 \pmod{26}$, on multiplie par $5$ :
-$$
-\begin{aligned}
-5x &\equiv 105y + 70 \pmod{26} \\
-5x &\equiv y + 18 \pmod{26}
-\end{aligned}
-$$
-car $105 \equiv 1$ et $70 = 26 \times 2 + 18$. Donc $5x + 8 \equiv y + 26 \equiv y \pmod{26}$.
-:::
-
-::: resultat
-Pour tous entiers $x$ et $y$, $y \equiv 5x + 8 \pmod{26}$ équivaut à $x \equiv 21y + 14 \pmod{26}$.
-:::
-
-## Question 4 : Déchiffrer NPIJA
-
-::: methode
-Pour chaque lettre codée de rang $y$ : calculer $21y + 14$, prendre le reste $x$ de la division par $26$, puis lire la lettre de rang $x$.
-:::
-
-::: etape Toutes les lettres
-| Lettre codée | N | P | I | J | A |
-|---|---|---|---|---|---|
-| Rang $y$ | $13$ | $15$ | $8$ | $9$ | $0$ |
-| $21y + 14$ | $287$ | $329$ | $182$ | $203$ | $14$ |
-| Rang $x$ | $1$ | $17$ | $0$ | $21$ | $14$ |
-| Lettre | B | R | A | V | O |
-
-Divisions utilisées : $287 = 26 \times 11 + 1$, $329 = 26 \times 12 + 17$, $182 = 26 \times 7$, $203 = 26 \times 7 + 21$.
-:::
-
-::: point Vérification
-On rechiffre la lettre B : $5 \times 1 + 8 = 13$, c'est bien la lettre N.
-:::
-
-::: resultat
-Le mot NPIJA se déchiffre en BRAVO.
-:::
-
-## Question 5 : La clé $y \equiv 13x + 8 \pmod{26}$
-
-::: etape Chiffrer A et C
-- $A$ : $x = 0$, $13 \times 0 + 8 = 8$, donc $y = 8$ : la lettre $I$.
-- $C$ : $x = 2$, $13 \times 2 + 8 = 34 = 26 + 8$, donc $y = 8$ : encore la lettre $I$.
-:::
-
-::: etape Conclusion
-Deux lettres différentes sont chiffrées par la même lettre : en recevant $I$, on ne peut pas savoir s'il s'agit de $A$ ou de $C$. Le chiffrement n'est pas utilisable.
-:::
-
-::: etape Explication par le PGCD
-$\mathrm{PGCD}(13, 26) = 13 \neq 1$ : $13$ n'a pas d'inverse modulo $26$ (une relation $13u + 26v = 1$ est impossible, car $13$ divise le membre de gauche mais pas $1$). Concrètement, $13 \times 2 = 26 \equiv 0 \pmod{26}$, donc $x$ et $x + 2$ ont toujours la même image.
-:::
-
-::: resultat
-A et C sont tous deux chiffrés en I : la clé $13x + 8$ ne permet pas de déchiffrer, car $\mathrm{PGCD}(13, 26) \neq 1$.
-:::
-
-::: retenir
-Le chiffrement affine $y \equiv ax + b \pmod{26}$ est utilisable si et seulement si $\mathrm{PGCD}(a, 26) = 1$ ; on déchiffre alors en multipliant par un inverse de $a$ modulo $26$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. MATHS est chiffré en QIZRU.
-2. $5 \times 21 = 105 = 26 \times 4 + 1$.
-3. On multiplie par $21$ (sens direct) ou par $5$ (réciproque), avec $105 \equiv 1$ et $-168 \equiv 14 \pmod{26}$.
-4. NPIJA se déchiffre en BRAVO.
-5. A et C donnent tous deux I : inutilisable, car $\mathrm{PGCD}(13, 26) = 13 \neq 1$.
-
-===
-
-=== Entraînement - Congruences linéaires
-Id: 1160
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On résout des congruences de la forme $ax \equiv b \pmod{n}$.
-
-1. Résoudre dans $\mathbb{Z}$ les congruences suivantes :
-   - a) $5x \equiv 8 \pmod{12}$ ;
-   - b) $6t \equiv 4 \pmod{10}$ ;
-   - c) $4y \equiv 12 \pmod{16}$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Résoudre les trois congruences
-
-::: methode
-Calculer $d = \mathrm{PGCD}(a, n)$. Si $d = 1$, multiplier par un inverse de $a$ ; si $d \gt 1$ et $d \mid b$, diviser $a$, $b$ et $n$ par $d$.
-:::
-
-::: etape a) $5x \equiv 8 \pmod{12}$
-$\mathrm{PGCD}(5, 12) = 1$. Euclide : $12 = 5 \times 2 + 2$ et $5 = 2 \times 2 + 1$, d'où
-$$
-\begin{aligned}
-1 &= 5 - 2 \times 2 \\
-&= 5 - (12 - 5 \times 2) \times 2 \\
-&= 5 \times 5 - 12 \times 2
-\end{aligned}
-$$
-$5$ est donc son propre inverse modulo $12$ ($25 = 2 \times 12 + 1$), et
-$$5x \equiv 8 \pmod{12} \iff x \equiv 5 \times 8 = 40 \equiv 4 \pmod{12}$$
-Vérification : $5 \times 4 = 20 = 12 + 8$.
-:::
-
-::: etape b) $6t \equiv 4 \pmod{10}$
-$d = \mathrm{PGCD}(6, 10) = 2$ divise $4$. Comme $10 \mid 6t - 4 \iff 5 \mid 3t - 2$, on se ramène à $3t \equiv 2 \pmod{5}$. $3 \times 2 = 6 \equiv 1 \pmod{5}$, donc $t \equiv 2 \times 2 = 4 \pmod{5}$. Modulo $10$ : $t \equiv 4$ ou $t \equiv 9$.
-
-Vérification : $6 \times 4 = 24 = 2 \times 10 + 4$ et $6 \times 9 = 54 = 5 \times 10 + 4$.
-:::
-
-::: etape c) $4y \equiv 12 \pmod{16}$
-$d = \mathrm{PGCD}(4, 16) = 4$ divise $12$. Comme $16 \mid 4y - 12 \iff 4 \mid y - 3$, on obtient $y \equiv 3 \pmod{4}$. Modulo $16$ : $y \equiv 3, 7, 11$ ou $15$.
-:::
-
-::: resultat
-- a) $x \equiv 4 \pmod{12}$.
-- b) $t \equiv 4 \pmod{5}$, c'est-à-dire $t \equiv 4$ ou $9 \pmod{10}$.
-- c) $y \equiv 3 \pmod{4}$, c'est-à-dire $y \equiv 3, 7, 11$ ou $15 \pmod{16}$.
-:::
-
-::: attention Erreur fréquente
-Diviser $6t \equiv 4 \pmod{10}$ par $2$ **sans** diviser le module : $3t \equiv 2 \pmod{10}$ est faux (il n'a d'ailleurs pas les mêmes solutions : $t = 9$ ne le vérifie pas).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Solutions :
-   - a) $x \equiv 4 \pmod{12}$ ;
-   - b) $t \equiv 4$ ou $9 \pmod{10}$ ;
-   - c) $y \equiv 3, 7, 11$ ou $15 \pmod{16}$.
-
-===
-
-=== Entraînement - Restes de grandes puissances
-Id: 1158
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On cherche les restes de divisions euclidiennes de grandes puissances.
-
-1. Déterminer le reste de la division euclidienne par $13$ de :
-   - a) $15^{20}$ ;
-   - b) $8^{15}$ ;
-   - c) $25^{18}$.
-2. Quel est le reste de la division euclidienne de $7^{2025}$ par $10$ ?
-3. Quel est le reste de la division euclidienne de $3^{1234}$ par $8$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Restes modulo $13$
-
-::: methode
-Réduire la base modulo $13$ (en pensant à $-1$), puis utiliser une puissance congrue à $1$.
-:::
-
-::: etape a) $15^{20}$
-$15 \equiv 2 \pmod{13}$. $13$ est premier et ne divise pas $2$ : le petit théorème de Fermat donne $2^{12} \equiv 1 \pmod{13}$. Comme $20 = 12 + 8$ :
-$$15^{20} \equiv 2^{20} = 2^{12} \times 2^{8} \equiv 2^8 = 256 \pmod{13}$$
-et $256 = 13 \times 19 + 9$, donc $15^{20} \equiv 9 \pmod{13}$.
-:::
-
-::: etape b) $8^{15}$
-$8^2 = 64 = 13 \times 5 - 1$, donc $8^2 \equiv -1$ et $8^4 \equiv 1 \pmod{13}$. Comme $15 = 4 \times 3 + 3$ :
-$$8^{15} = \left(8^4\right)^3 \times 8^2 \times 8 \equiv 1 \times (-1) \times 8 = -8 \equiv 5 \pmod{13}$$
-:::
-
-::: etape c) $25^{18}$
-$25 = 26 - 1 \equiv -1 \pmod{13}$, donc $25^{18} \equiv (-1)^{18} = 1 \pmod{13}$.
-:::
-
-::: resultat
-Les restes sont $9$ pour $15^{20}$, $5$ pour $8^{15}$ et $1$ pour $25^{18}$.
-:::
-
-## Question 2 : Reste de $7^{2025}$ modulo $10$
-
-::: methode
-Chercher le cycle des restes de $7^k$ modulo $10$ (c'est le chiffre des unités).
-:::
-
-::: etape Premières puissances
-$7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \times 7 = 63 \equiv 3$, $7^4 \equiv 3 \times 7 = 21 \equiv 1 \pmod{10}$ : période $4$.
-:::
-
-[IMAGE_1]
-
-::: etape Utiliser la période
-$2025 = 4 \times 506 + 1$, donc $7^{2025} = \left(7^4\right)^{506} \times 7 \equiv 7 \pmod{10}$.
-:::
-
-::: resultat
-Le reste de la division de $7^{2025}$ par $10$ est $7$ : $7^{2025}$ se termine par $7$.
-:::
-
-## Question 3 : Reste de $3^{1234}$ modulo $8$
-
-::: methode
-Trouver une petite puissance de $3$ congrue à $1$ modulo $8$.
-:::
-
-::: etape Calcul
-$3^2 = 9 \equiv 1 \pmod{8}$ et $1234 = 2 \times 617$, donc $3^{1234} = \left(3^2\right)^{617} \equiv 1 \pmod{8}$.
-:::
-
-::: resultat
-Le reste de la division de $3^{1234}$ par $8$ est $1$.
-:::
-
-::: retenir
-Repérer une base congrue à $\pm 1$ ou une petite puissance congrue à $\pm 1$ raccourcit énormément les calculs.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Restes modulo $13$ :
-   - a) $15^{20} \equiv 9$ ;
-   - b) $8^{15} \equiv 5$ ;
-   - c) $25^{18} \equiv 1$.
-2. Le reste de $7^{2025}$ par $10$ est $7$.
-3. Le reste de $3^{1234}$ par $8$ est $1$.
-
-===
-
-=== Entraînement - Synthèse : PGCD, Bézout et équation diophantienne
-Id: 1146
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère les entiers $a = 504$ et $b = 420$.
-
-1. Décomposer $a$ et $b$ en produits de facteurs premiers. En déduire $\mathrm{PGCD}(a, b)$.
-2. Retrouver ce PGCD par l'algorithme d'Euclide.
-3. Déterminer une relation de Bézout pour $a$ et $b$, c'est-à-dire deux entiers $u$ et $v$ tels que $504u + 420v = \mathrm{PGCD}(504, 420)$.
-4. On considère l'équation $(E)$ : $504x + 420y = 168$, d'inconnues entières $x$ et $y$.
-   - a) Montrer que $(E)$ équivaut à l'équation $6x + 5y = 2$.
-   - b) À l'aide de la question 3, trouver une solution particulière de $(E)$.
-   - c) Résoudre $(E)$ dans $\mathbb{Z}^2$.
-5. Existe-t-il des entiers $x$ et $y$ tels que $504x + 420y = 100$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Décompositions et PGCD
-
-::: methode
-Diviser par les nombres premiers successifs $2$, $3$, $5$, $7$… Le PGCD s'obtient en prenant les facteurs premiers **communs** avec leur **plus petit** exposant.
-:::
-
-::: etape Décomposer $504$ et $420$
-$$
-\begin{aligned}
-504 &= 2 \times 252 = 2^2 \times 126 \\
-&= 2^3 \times 63 \\
-&= 2^3 \times 3^2 \times 7
-\end{aligned}
-$$
-$$
-\begin{aligned}
-420 &= 2 \times 210 = 2^2 \times 105 \\
-&= 2^2 \times 3 \times 35 \\
-&= 2^2 \times 3 \times 5 \times 7
-\end{aligned}
-$$
-:::
-
-::: etape Facteurs communs
-Les facteurs premiers communs sont $2$, $3$ et $7$, avec les plus petits exposants $2^2$, $3^1$ et $7^1$ :
-$$\mathrm{PGCD}(504, 420) = 2^2 \times 3 \times 7 = 84$$
-:::
-
-::: resultat
-$504 = 2^3 \times 3^2 \times 7$, $420 = 2^2 \times 3 \times 5 \times 7$ et $\mathrm{PGCD}(504, 420) = 84$.
-:::
-
-## Question 2 : Algorithme d'Euclide
-
-::: etape Divisions successives
-$504 = 420 \times 1 + 84$, puis $420 = 84 \times 5 + 0$.
-:::
-
-::: resultat
-Le dernier reste non nul est $84$ : on retrouve $\mathrm{PGCD}(504, 420) = 84$.
-:::
-
-## Question 3 : Relation de Bézout
-
-::: methode
-Isoler le dernier reste non nul dans les divisions de l'algorithme d'Euclide.
-:::
-
-::: etape Isoler le reste
-La première division donne directement $84 = 504 - 420 \times 1$.
-:::
-
-::: resultat
-$$504 \times 1 + 420 \times (-1) = 84$$
-Le couple $(u, v) = (1, -1)$ convient.
-:::
-
-## Question 4 : Résoudre $(E)$ : $504x + 420y = 168$
-
-::: methode
-Diviser par le PGCD, trouver une solution particulière, puis utiliser le théorème de Gauss et vérifier la réciproque.
-:::
-
-::: etape a) Simplifier par $84$
-$504 = 84 \times 6$, $420 = 84 \times 5$ et $168 = 84 \times 2$. En divisant les deux membres par $84 \neq 0$, l'équation $504x + 420y = 168$ équivaut à
-$$6x + 5y = 2$$
-:::
-
-::: etape b) Solution particulière
-On multiplie la relation de Bézout de la question 3 par $2$ :
-$$504 \times 2 + 420 \times (-2) = 168$$
-Le couple $(2, -2)$ est solution de $(E)$. Contrôle : $6 \times 2 + 5 \times (-2) = 12 - 10 = 2$.
-:::
-
-::: etape c) Analyse : forme des solutions
-Soit $(x, y)$ une solution. En soustrayant $6 \times 2 + 5 \times (-2) = 2$ à $6x + 5y = 2$ :
-$$6(x - 2) + 5(y + 2) = 0$$
-soit
-$$6(x - 2) = -5(y + 2)$$
-Donc $5$ divise $6(x - 2)$. Comme $\mathrm{PGCD}(5, 6) = 1$, le théorème de Gauss donne $5 \mid x - 2$ : $x = 2 + 5k$ avec $k \in \mathbb{Z}$. En reportant, $6 \times 5k = -5(y + 2)$, d'où $y + 2 = -6k$ et $y = -2 - 6k$.
-:::
-
-::: etape c) Synthèse : réciproque
-Pour tout $k \in \mathbb{Z}$ :
-$$
-\begin{aligned}
-6(2 + 5k) + 5(-2 - 6k) &= 12 + 30k - 10 - 30k \\
-&= 2
-\end{aligned}
-$$
-:::
-
-::: point Lecture graphique
-Les solutions sont les points à coordonnées entières de la droite d'équation $6x + 5y = 2$ : on passe de l'un au suivant en avançant de $5$ en abscisse et en descendant de $6$ en ordonnée.
-:::
-
-[IMAGE_1]
-
-::: resultat
-Les solutions de $(E)$ sont les couples $(2 + 5k\,;\ -2 - 6k)$ avec $k \in \mathbb{Z}$.
-:::
-
-::: attention Erreur fréquente
-Oublier la réciproque : l'analyse montre seulement que toute solution est de cette forme ; il faut vérifier que chaque couple de cette forme est bien solution.
-:::
-
-## Question 5 : L'équation $504x + 420y = 100$
-
-::: methode
-$84$ divise $504$ et $420$, donc divise $504x + 420y$ pour tous entiers $x$ et $y$.
-:::
-
-::: etape Divisibilité par $84$
-Si $504x + 420y = 100$, alors $84$ divise $100$. Or $100 = 84 \times 1 + 16$ : le reste n'est pas nul.
-:::
-
-::: resultat
-Il n'existe aucun couple d'entiers $(x, y)$ tel que $504x + 420y = 100$.
-:::
-
-::: retenir
-L'équation $ax + by = c$ a des solutions entières si et seulement si $\mathrm{PGCD}(a, b)$ divise $c$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $504 = 2^3 \times 3^2 \times 7$, $420 = 2^2 \times 3 \times 5 \times 7$, $\mathrm{PGCD}(504, 420) = 2^2 \times 3 \times 7 = 84$.
-2. $504 = 420 \times 1 + 84$ et $420 = 84 \times 5 + 0$ : le PGCD est $84$.
-3. $504 \times 1 + 420 \times (-1) = 84$.
-4. a) On divise par $84$. b) $(2, -2)$. c) $(2 + 5k\,;\ -2 - 6k)$, $k \in \mathbb{Z}$.
-5. Non, car $84$ ne divise pas $100$.
+4. $n$ est l’un des entiers $0$, $2$, $3$, $4$, $6$, $7$, $8$, $10$, $11$, $15$, $20$ ou $35$ (car $n^2 + 3n - 10 = (n - 5)(n + 8) + 30$).
 
 ===
 
@@ -2166,227 +1344,396 @@ Difficulté: medium
 
 Énoncé:
 <!-- optitab:1 -->
-On étudie les restes de puissances en déterminant leur périodicité.
+On étudie les restes de puissances en déterminant leur période.
 
-1. Puissances de $3$ modulo $10$.
-   - a) Déterminer le reste de $3$, $3^2$, $3^3$, $3^4$, $3^5$ et $3^6$ dans la division euclidienne par $10$.
-   - b) En déduire le reste de $3^{4k}$, $3^{4k+1}$, $3^{4k+2}$ et $3^{4k+3}$ dans la division par $10$, pour tout entier naturel $k$.
-   - c) En déduire le reste de $3^{87}$ dans la division par $10$.
-2. Puissances de $7$ modulo $11$.
-   - a) En s'inspirant de la question 1, donner le reste de $7^n$ dans la division euclidienne par $11$ selon le reste de $n$ dans la division par $10$.
-   - b) En déduire le reste de $7^{456}$ dans la division euclidienne par $11$.
+1. Déterminer le reste de $3$, $3^2$, $3^3$, $3^4$, $3^5$ et $3^6$ dans la division euclidienne par $10$.
+2. En déduire le reste de $3^{4k}$, $3^{4k+1}$, $3^{4k+2}$ et $3^{4k+3}$ dans la division par $10$, pour tout entier naturel $k$.
+3. En déduire le chiffre des unités de $3^{87}$.
+4. Déterminer les restes de $7^r$ dans la division par $11$ pour $r = 0, 1, \ldots, 10$. En déduire le reste de $7^n$ selon le reste de $n$ dans la division par $10$.
+5. En déduire le reste de $7^{456}$ dans la division euclidienne par $11$.
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Puissances de $3$ modulo $10$
+## Question 1 : Premières puissances de $3$ modulo $10$
 
 ::: methode
-Chaque reste s'obtient en multipliant le précédent par $3$ puis en réduisant modulo $10$.
+Chaque reste s’obtient en multipliant le précédent par $3$, puis en réduisant modulo $10$.
 :::
 
-::: etape a) Premières puissances
-| $k$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-|---|---|---|---|---|---|---|
-| $3^k$ | $3$ | $9$ | $27$ | $81$ | $243$ | $729$ |
-| Reste modulo $10$ | $3$ | $9$ | $7$ | $1$ | $3$ | $9$ |
+::: etape Table
+| $k$ | $3^k$ | Reste modulo $10$ |
+|---|---|---|
+| $1$ | $3$ | $3$ |
+| $2$ | $9$ | $9$ |
+| $3$ | $27$ | $7$ |
+| $4$ | $81$ | $1$ |
+| $5$ | $243$ | $3$ |
+| $6$ | $729$ | $9$ |
 :::
 
 [IMAGE_1]
 
-::: etape b) Formule générale
-$3^4 \equiv 1 \pmod{10}$, donc $3^{4k} = \left(3^4\right)^k \equiv 1^k = 1 \pmod{10}$. En multipliant par $3$, $3^2$ et $3^3$ :
+::: resultat
+Les restes sont $3$, $9$, $7$, $1$, $3$, $9$ : ils se répètent à partir de $3^4 \equiv 1 \pmod{10}$.
+:::
+
+::: attention Erreur fréquente
+Calculer chaque puissance en entier : c’est inutile ; il suffit de multiplier le **reste** précédent par $3$ ($7 \times 3 = 21 \equiv 1$).
+:::
+
+## Question 2 : Formule générale
+
+::: methode
+Élever la congruence $3^4 \equiv 1 \pmod{10}$ à la puissance $k$, puis multiplier par $3$, $3^2$ ou $3^3$.
+:::
+
+::: etape Les quatre cas
+$3^{4k} = \left(3^4\right)^k \equiv 1^k = 1 \pmod{10}$, d’où :
 - $3^{4k} \equiv 1 \pmod{10}$ ;
 - $3^{4k+1} \equiv 3 \pmod{10}$ ;
 - $3^{4k+2} \equiv 9 \pmod{10}$ ;
-- $3^{4k+3} \equiv 7 \pmod{10}$.
-:::
-
-::: etape c) Reste de $3^{87}$
-$87 = 4 \times 21 + 3$, donc $3^{87} \equiv 3^3 \equiv 7 \pmod{10}$.
+- $3^{4k+3} \equiv 27 \equiv 7 \pmod{10}$.
 :::
 
 ::: resultat
-Les restes de $3^n$ modulo $10$ se répètent avec la période $4$ : $1, 3, 9, 7$. Le reste de $3^{87}$ est $7$.
+Les restes de $3^n$ modulo $10$ se répètent avec la période $4$ : $1$, $3$, $9$, $7$ selon que $n \equiv 0$, $1$, $2$, $3 \pmod{4}$.
 :::
 
-## Question 2 : Puissances de $7$ modulo $11$
+::: attention Erreur fréquente
+Réduire l’exposant modulo $10$ : on ne réduit pas un exposant modulo le module ; c’est la période $4$ qui permet de simplifier l’exposant.
+:::
+
+## Question 3 : Chiffre des unités de $3^{87}$
 
 ::: methode
-$11$ est premier et ne divise pas $7$ : le petit théorème de Fermat donne $7^{10} \equiv 1 \pmod{11}$.
+Le chiffre des unités est le reste modulo $10$ ; diviser l’exposant par la période $4$.
 :::
 
-::: etape a) Restes de $7^r$ pour $0 \le r \le 9$
-| $r$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Reste de $7^r$ | $1$ | $7$ | $5$ | $2$ | $3$ | $10$ | $4$ | $6$ | $9$ | $8$ |
+::: etape Division de l’exposant
+$87 = 4 \times 21 + 3$.
+:::
 
-Par exemple $7^2 = 49 = 4 \times 11 + 5$, puis $5 \times 7 = 35 \equiv 2$, $2 \times 7 = 14 \equiv 3$, etc. Le reste $1$ ne réapparaît qu'à l'exposant $10$ : la période est $10$.
+::: etape Conclusion
+$3^{87} = 3^{4 \times 21 + 3} \equiv 3^3 \equiv 7 \pmod{10}$.
+:::
+
+::: resultat
+$3^{87}$ se termine par le chiffre $7$.
+:::
+
+::: attention Erreur fréquente
+Utiliser le quotient au lieu du reste : c’est le reste $3$ de la division de $87$ par $4$ qui donne le résultat, et non le quotient $21$.
+:::
+
+## Question 4 : Puissances de $7$ modulo $11$
+
+::: methode
+Calculer les restes successifs en multipliant par $7$, jusqu’à retrouver le reste $1$.
+:::
+
+::: etape Table
+| $r$ | Reste de $7^r$ | Calcul |
+|---|---|---|
+| $0$ | $1$ | |
+| $1$ | $7$ | |
+| $2$ | $5$ | $49 = 4 \times 11 + 5$ |
+| $3$ | $2$ | $5 \times 7 = 35 \equiv 2$ |
+| $4$ | $3$ | $2 \times 7 = 14 \equiv 3$ |
+| $5$ | $10$ | $3 \times 7 = 21 \equiv 10$ |
+| $6$ | $4$ | $10 \times 7 = 70 \equiv 4$ |
+| $7$ | $6$ | $4 \times 7 = 28 \equiv 6$ |
+| $8$ | $9$ | $6 \times 7 = 42 \equiv 9$ |
+| $9$ | $8$ | $9 \times 7 = 63 \equiv 8$ |
+| $10$ | $1$ | $8 \times 7 = 56 \equiv 1$ |
 :::
 
 [IMAGE_2]
 
 ::: etape Formule générale
-Si $n = 10k + r$ avec $0 \le r \le 9$, alors $7^n = \left(7^{10}\right)^k \times 7^r \equiv 7^r \pmod{11}$ : le reste se lit dans le tableau à la colonne $r$.
+Le reste $1$ réapparaît pour la première fois à l’exposant $10$ : $7^{10} \equiv 1 \pmod{11}$. Si $n = 10k + r$ avec $0 \leqslant r \leqslant 9$, alors $7^n = \left(7^{10}\right)^k \times 7^r \equiv 7^r \pmod{11}$.
 :::
 
-::: etape b) Reste de $7^{456}$
+::: resultat
+Le reste de $7^n$ modulo $11$ ne dépend que du reste $r$ de $n$ modulo $10$ : c’est le reste de $7^r$ lu dans la table.
+:::
+
+::: attention Erreur fréquente
+Croire que la période vaut toujours $4$, comme pour $3$ modulo $10$ : elle dépend de la base et du module ; pour $7$ modulo $11$, elle vaut $10$.
+:::
+
+## Question 5 : Reste de $7^{456}$ modulo $11$
+
+::: methode
+Diviser l’exposant par la période $10$.
+:::
+
+::: etape Calcul
 $456 = 10 \times 45 + 6$, donc $7^{456} \equiv 7^6 \equiv 4 \pmod{11}$.
 :::
 
 ::: resultat
-Le reste de $7^n$ modulo $11$ ne dépend que du reste de $n$ modulo $10$ ; le reste de $7^{456}$ est $4$.
+Le reste de $7^{456}$ dans la division euclidienne par $11$ est $4$.
+:::
+
+::: attention Erreur fréquente
+Diviser $456$ par $11$ (le module) au lieu de $10$ (la période) : $456 = 11 \times 41 + 5$ donnerait le reste faux $7^5 \equiv 10$.
+:::
+
+::: retenir
+- Une puissance congrue à $1$ donne la période des restes : on divise l’exposant par cette période et on garde le reste.
+- Le chiffre des unités d’un entier est son reste modulo $10$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Puissances de $3$ :
-   - a) restes $3, 9, 7, 1, 3, 9$ ;
-   - b) $3^{4k} \equiv 1$, $3^{4k+1} \equiv 3$, $3^{4k+2} \equiv 9$, $3^{4k+3} \equiv 7 \pmod{10}$ ;
-   - c) le reste de $3^{87}$ est $7$.
-2. Puissances de $7$ :
-   - a) si $n = 10k + r$, $7^n \equiv 7^r \pmod{11}$, avec les restes $1, 7, 5, 2, 3, 10, 4, 6, 9, 8$ pour $r = 0, \ldots, 9$ ;
-   - b) le reste de $7^{456}$ est $4$.
+1. Restes $3$, $9$, $7$, $1$, $3$, $9$.
+2. $3^{4k} \equiv 1$, $3^{4k+1} \equiv 3$, $3^{4k+2} \equiv 9$, $3^{4k+3} \equiv 7 \pmod{10}$.
+3. $87 = 4 \times 21 + 3$ : $3^{87}$ se termine par $7$.
+4. Restes $1$, $7$, $5$, $2$, $3$, $10$, $4$, $6$, $9$, $8$ pour $r = 0, \ldots, 9$, puis $7^{10} \equiv 1$ : $7^n \equiv 7^r \pmod{11}$.
+5. $456 = 10 \times 45 + 6$ : le reste est $4$.
 
 ===
 
-=== Problème - Principe du chiffrement RSA
-Id: 1154
+=== DS - Congruences : chiffre des unités, sommes de carrés et divisibilité par 7
+Id: 7166
 Difficulté: hard
 
 Énoncé:
 <!-- optitab:1 -->
-On étudie un système de codage fondé sur l'arithmétique modulaire (principe du chiffrement RSA). On choisit deux nombres premiers $p = 17$ et $q = 23$.
+Ce devoir porte sur l’ensemble du chapitre. Les trois parties sont indépendantes.
 
-1. Vérifier que $p$ et $q$ sont premiers et calculer $n = pq$.
-2. Calculer $(p - 1)(q - 1)$ et $\mathrm{PGCD}(p - 1, q - 1)$.
-3. Trouver un entier $e$ tel que $1 \lt e \lt (p - 1)(q - 1)$ et $\mathrm{PGCD}\big(e, (p - 1)(q - 1)\big) = 1$.
-4. Pour la valeur de $e$ trouvée, déterminer un inverse de $e$ modulo $(p - 1)(q - 1)$ à l'aide de l'identité de Bézout.
-5. Un message $m$ est codé par le reste $c$ de $m^e$ modulo $n$. Pour $m = 100$ et $e = 3$, calculer $c$.
-6. Montrer que si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
+**Partie A — Chiffre des unités et période**
+
+1. Déterminer le reste de $7^k$ dans la division par $10$ pour $k = 1, 2, 3, 4$. En déduire le chiffre des unités de $7^{2026}$.
+2. On considère la fonction Python suivante, où $a$ et $n$ sont des entiers naturels avec $n \geqslant 2$.
+
+```python
+def periode(a, n):
+    k, r = 1, a % n
+    while r != 1:
+        r = r * a % n
+        k = k + 1
+    return k
+```
+
+Que renvoient `periode(7, 10)` et `periode(3, 13)` ? Expliquer pourquoi l’appel `periode(2, 10)` ne s’arrête jamais.
+
+**Partie B — Sommes de trois carrés**
+
+3. Dresser la table des restes de $x^2$ dans la division par $8$ pour $x = 0, 1, \ldots, 7$.
+4. En déduire qu’un entier congru à $7$ modulo $8$ n’est jamais la somme de trois carrés d’entiers. L’entier $2\,023$ est-il la somme de trois carrés ?
+
+**Partie C — Divisibilité par 7**
+
+5. Soit $N = 10a + b$, où $a$ est un entier naturel et $b$ le chiffre des unités de $N$. Démontrer que $7$ divise $N$ si et seulement si $7$ divise $a - 2b$.
+6. En appliquant deux fois de suite ce critère, déterminer si $2\,023$ et $2\,026$ sont divisibles par $7$.
+7. Démontrer, par récurrence puis à l’aide des congruences, que pour tout entier naturel $n$, $3^{2n+1} + 2^{n+2}$ est divisible par $7$.
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : $p$ et $q$ sont premiers ; calcul de $n$
+**Partie A : Chiffre des unités et période**
+
+## Question 1 : Chiffre des unités de $7^{2026}$
 
 ::: methode
-Tester les nombres premiers inférieurs ou égaux à la racine carrée.
+Le chiffre des unités est le reste modulo $10$ : on multiplie chaque reste par $7$ jusqu’à retrouver $1$, puis on divise l’exposant par la période.
 :::
 
-::: etape $17$ est premier
-$\sqrt{17} \approx 4{,}1$ : on teste $2$ et $3$. $17$ est impair et $17 = 3 \times 5 + 2$ : aucun ne divise $17$.
+::: etape Premières puissances
+$7^1 \equiv 7$, $7^2 = 49 \equiv 9$, $7^3 \equiv 9 \times 7 = 63 \equiv 3$ et $7^4 \equiv 3 \times 7 = 21 \equiv 1 \pmod{10}$.
 :::
 
-::: etape $23$ est premier
-$\sqrt{23} \approx 4{,}8$ : $23$ est impair et $23 = 3 \times 7 + 2$.
-:::
-
-::: etape Calcul de $n$
-$$n = 17 \times 23 = 391$$
+::: etape Division de l’exposant
+$2026 = 4 \times 506 + 2$, donc $7^{2026} = \left(7^4\right)^{506} \times 7^2 \equiv 9 \pmod{10}$.
 :::
 
 ::: resultat
-$17$ et $23$ sont premiers et $n = 391$.
+Les restes sont $7$, $9$, $3$, $1$ ; le chiffre des unités de $7^{2026}$ est $9$.
 :::
 
-## Question 2 : $(p - 1)(q - 1)$ et $\mathrm{PGCD}(16, 22)$
+::: attention Erreur fréquente
+Regarder le chiffre des unités de l’exposant ($6$) : c’est le reste de l’exposant dans la division par la période $4$ qui compte.
+:::
+
+## Question 2 : La fonction `periode`
 
 ::: methode
-Calcul direct, puis algorithme d'Euclide.
+Suivre la boucle : à chaque tour, `r` contient le reste de $a^k$ modulo $n$ ; la boucle s’arrête au premier $k$ tel que $a^k \equiv 1 \pmod{n}$.
 :::
 
-::: etape Produit
-$(p - 1)(q - 1) = 16 \times 22 = 352$.
+::: etape `periode(7, 10)`
+Les valeurs de `r` sont $7$, $9$, $3$, $1$ (question 1) : la boucle s’arrête pour $k = 4$, et la fonction renvoie $4$.
 :::
 
-::: etape PGCD
-$22 = 16 \times 1 + 6$, $16 = 6 \times 2 + 4$, $6 = 4 \times 1 + 2$, $4 = 2 \times 2 + 0$.
+::: etape `periode(3, 13)`
+Les valeurs de `r` sont $3$, puis $9$, puis $27 \equiv 1 \pmod{13}$ : la fonction renvoie $3$.
 :::
 
-::: resultat
-$(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
-:::
-
-## Question 3 : Choix de $e$
-
-::: methode
-$352$ est pair : tester de petits entiers impairs.
-:::
-
-::: etape Tester $e = 3$
-$352 = 3 \times 117 + 1$ puis $3 = 1 \times 3 + 0$ : $\mathrm{PGCD}(3, 352) = 1$, et $1 \lt 3 \lt 352$.
-:::
-
-::: resultat
-$e = 3$ convient.
-:::
-
-## Question 4 : Inverse de $3$ modulo $352$
-
-::: methode
-Écrire une relation de Bézout $3u + 352v = 1$.
-:::
-
-::: etape Relation de Bézout
-$352 = 3 \times 117 + 1$ donne $1 = 352 - 3 \times 117$, soit $3 \times (-117) \equiv 1 \pmod{352}$.
-:::
-
-::: etape Inverse positif
-$-117 + 352 = 235$, donc $3 \times 235 \equiv 1 \pmod{352}$. Vérification : $3 \times 235 = 705 = 2 \times 352 + 1$.
-:::
-
-::: resultat
-$d = 235$ est un inverse de $3$ modulo $352$.
-:::
-
-## Question 5 : Coder $m = 100$
-
-::: methode
-Calculer $100^3$ modulo $391$ en réduisant après chaque multiplication.
-:::
-
-::: etape Carré
-$100^2 = 10\,000 = 391 \times 25 + 225$, donc $100^2 \equiv 225 \pmod{391}$.
-:::
-
-::: etape Cube
-$100^3 \equiv 225 \times 100 = 22\,500 \pmod{391}$, et $22\,500 = 391 \times 57 + 213$.
-:::
-
-::: resultat
-$$c = 213$$
-:::
-
-## Question 6 : $m^{p-1} \equiv 1 \pmod{p}$
-
-::: methode
-Appliquer le petit théorème de Fermat.
-:::
-
-::: etape Hypothèses
-$p = 17$ est premier et $\mathrm{PGCD}(m, 17) = 1$, donc $17$ ne divise pas $m$.
-:::
-
-::: etape Petit théorème de Fermat
-Pour $p$ premier ne divisant pas $m$ : $m^{p-1} \equiv 1 \pmod{p}$, ici $m^{16} \equiv 1 \pmod{17}$.
-:::
-
-::: resultat
-Si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
-:::
-
-::: remarque Pour aller plus loin : le déchiffrement
-Grâce à ce théorème (appliqué modulo $17$ et modulo $23$), on montre que $c^{d} \equiv m \pmod{n}$ : le destinataire, qui connaît $d = 235$, retrouve le message. Ici, $213^{235} \equiv 100 \pmod{391}$ (calcul vérifiable avec `pow(213, 235, 391)` en Python).
+::: etape `periode(2, 10)`
+Pour $k \geqslant 1$, $2^k$ est pair, donc son reste modulo $10$ est pair ($2$, $4$, $8$, $6$, $2$, …) : il ne vaut jamais $1$, et la condition `r != 1` reste toujours vraie.
 :::
 
 [IMAGE_1]
 
+::: resultat
+`periode(7, 10)` renvoie `4` et `periode(3, 13)` renvoie `3` ; `periode(2, 10)` tourne sans fin, car aucune puissance de $2$ n’est congrue à $1$ modulo $10$.
+:::
+
+::: attention Erreur fréquente
+Croire qu’une puissance finit toujours par être congrue à $1$ : les restes de $2^k$ modulo $10$ se répètent ($2$, $4$, $8$, $6$), mais sans jamais passer par $1$.
+:::
+
+**Partie B : Sommes de trois carrés**
+
+## Question 3 : Carrés modulo $8$
+
+::: methode
+Calculer $x^2$ pour chaque reste $x$ de $0$ à $7$, puis réduire modulo $8$.
+:::
+
+::: etape Table
+| $x$ | $x^2$ | Reste modulo $8$ |
+|---|---|---|
+| $0$ | $0$ | $0$ |
+| $1$ | $1$ | $1$ |
+| $2$ | $4$ | $4$ |
+| $3$ | $9$ | $1$ |
+| $4$ | $16$ | $0$ |
+| $5$ | $25$ | $1$ |
+| $6$ | $36$ | $4$ |
+| $7$ | $49$ | $1$ |
+:::
+
+[IMAGE_2]
+
+::: resultat
+Un carré est toujours congru à $0$, $1$ ou $4$ modulo $8$.
+:::
+
+::: attention Erreur fréquente
+Ne tester que les restes $0$ à $3$ : il faut les huit restes ; on peut toutefois remarquer que $x$ et $8 - x$ ont le même carré modulo $8$.
+:::
+
+## Question 4 : Les entiers congrus à $7$ modulo $8$
+
+::: methode
+Additionner trois restes pris parmi $0$, $1$ et $4$, de toutes les façons possibles.
+:::
+
+::: etape Les sommes possibles
+$0 + 0 + 0 = 0$, $0 + 0 + 1 = 1$, $0 + 1 + 1 = 2$, $1 + 1 + 1 = 3$, $0 + 0 + 4 = 4$, $0 + 1 + 4 = 5$, $1 + 1 + 4 = 6$, $0 + 4 + 4 = 8 \equiv 0$, $1 + 4 + 4 = 9 \equiv 1$ et $4 + 4 + 4 = 12 \equiv 4$.
+:::
+
+::: etape Conclusion
+Le reste $7$ n’est jamais atteint : un entier congru à $7$ modulo $8$ n’est pas la somme de trois carrés.
+:::
+
+::: etape Le cas de $2\,023$
+$2\,023 = 8 \times 252 + 7$, donc $2\,023 \equiv 7 \pmod{8}$.
+:::
+
+::: resultat
+Un entier congru à $7$ modulo $8$ n’est jamais la somme de trois carrés ; en particulier, $2\,023$ ne l’est pas.
+:::
+
+::: attention Erreur fréquente
+Essayer quelques décompositions de $2\,023$ puis conclure : des essais ne prouvent rien ; c’est l’étude de **tous** les restes possibles qui démontre l’impossibilité.
+:::
+
+**Partie C : Divisibilité par 7**
+
+## Question 5 : Le critère de divisibilité par $7$
+
+::: methode
+Travailler modulo $7$ et **multiplier** (on ne divise pas) : $10 \equiv 3$, $3 \times 5 = 15 \equiv 1$ et $-2 \equiv 5 \pmod{7}$.
+:::
+
+::: etape Sens direct
+Si $7$ divise $N$, alors $10a + b \equiv 3a + b \equiv 0 \pmod{7}$. En multipliant par $5$ : $15a + 5b \equiv a + 5b \equiv 0$. Or $5b \equiv -2b \pmod{7}$, donc $a - 2b \equiv 0 \pmod{7}$.
+:::
+
+::: etape Sens réciproque
+Si $a - 2b \equiv 0 \pmod{7}$, en multipliant par $3$ : $3a - 6b \equiv 0$. Or $-6b \equiv b \pmod{7}$, donc $3a + b \equiv 0$, c’est-à-dire $N = 10a + b \equiv 0 \pmod{7}$.
+:::
+
+::: resultat
+$7$ divise $N = 10a + b$ si et seulement si $7$ divise $a - 2b$.
+:::
+
+::: attention Erreur fréquente
+« Diviser par $3$ » la congruence $3a + b \equiv 0 \pmod{7}$ : on ne divise pas ; on multiplie par $5$, car $3 \times 5 = 15 \equiv 1 \pmod{7}$.
+:::
+
+## Question 6 : Application à $2\,023$ et $2\,026$
+
+::: methode
+Appliquer le critère : on retire au nombre de dizaines $a$ le double du chiffre des unités $b$, et on recommence.
+:::
+
+::: etape L’entier $2\,023$
+$a = 202$ et $b = 3$ : $202 - 6 = 196$. Puis $a = 19$ et $b = 6$ : $19 - 12 = 7$, divisible par $7$. Donc $7$ divise $2\,023$ ; en effet, $2\,023 = 7 \times 289$.
+:::
+
+::: etape L’entier $2\,026$
+$a = 202$ et $b = 6$ : $202 - 12 = 190$. Puis $a = 19$ et $b = 0$ : $19 - 0 = 19$, non divisible par $7$. Donc $7$ ne divise pas $2\,026$ ; en effet, $2\,026 = 7 \times 289 + 3$.
+:::
+
+::: resultat
+$2\,023 = 7 \times 289$ est divisible par $7$ ; $2\,026$ ne l’est pas.
+:::
+
+::: attention Erreur fréquente
+Calculer $a + 2b$ ou $b - 2a$ : le critère porte sur $a - 2b$ (ou sur son opposé, ce qui revient au même) ; par exemple, $202 + 6 = 208$ n’est pas divisible par $7$, alors que $2\,023$ l’est.
+:::
+
+## Question 7 : $7$ divise $3^{2n+1} + 2^{n+2}$
+
+::: methode
+Récurrence : écrire $E_{n+1}$ comme un multiple de $7$ plus un multiple de $E_n$. Congruences : remarquer que $9 \equiv 2 \pmod{7}$.
+:::
+
+::: etape Récurrence : initialisation
+On pose $E_n = 3^{2n+1} + 2^{n+2}$. $E_0 = 3 + 4 = 7$ : $7$ divise $E_0$.
+:::
+
+::: etape Récurrence : hérédité
+Supposons que $7$ divise $E_n$. Alors
+$$
+\begin{aligned}
+E_{n+1} &= 9 \times 3^{2n+1} + 2 \times 2^{n+2} \\
+&= 7 \times 3^{2n+1} + 2 \times 3^{2n+1} \\
+&\quad + 2 \times 2^{n+2} \\
+&= 7 \times 3^{2n+1} + 2E_n
+\end{aligned}
+$$
+C’est une somme de deux multiples de $7$ : $7$ divise $E_{n+1}$.
+:::
+
+::: etape Avec les congruences
+$3^{2n+1} = 3 \times 9^n \equiv 3 \times 2^n$ et $2^{n+2} = 4 \times 2^n$, donc
+$$E_n \equiv 7 \times 2^n \equiv 0 \pmod{7}$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $7$ divise $3^{2n+1} + 2^{n+2}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $3^{2n+1} = 9^n + 3$ : on a $3^{2n+1} = 3 \times \left(3^2\right)^n = 3 \times 9^n$ (on multiplie, on n’ajoute pas).
+:::
+
+::: retenir
+- Le chiffre des unités d’un entier est son reste modulo $10$ ; une puissance congrue à $1$ donne la période des restes.
+- Un carré est congru à $0$, $1$ ou $4$ modulo $8$.
+- Dans une congruence, on multiplie (par un entier bien choisi), on ne divise pas.
+:::
+
 Solution:
 <!-- optitab:1 -->
-1. $17$ et $23$ sont premiers (aucun diviseur premier inférieur à leur racine carrée) ; $n = 391$.
-2. $(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
-3. $e = 3$ convient : $\mathrm{PGCD}(3, 352) = 1$.
-4. $3 \times 235 = 705 = 2 \times 352 + 1$ : $235$ est un inverse de $3$ modulo $352$.
-5. $c = 213$.
-6. Petit théorème de Fermat : $p$ premier et $p \nmid m$ donnent $m^{p-1} \equiv 1 \pmod{p}$.
-
-===
+1. Restes $7$, $9$, $3$, $1$ ; $2026 = 4 \times 506 + 2$ : le chiffre des unités de $7^{2026}$ est $9$.
+2. `periode(7, 10)` renvoie `4`, `periode(3, 13)` renvoie `3` ; les restes de $2^k$ modulo $10$ sont pairs, jamais $1$.
+3. Les carrés sont congrus à $0$, $1$ ou $4$ modulo $8$.
+4. Trois restes parmi $0$, $1$, $4$ ne donnent jamais $7$ ; $2\,023 \equiv 7 \pmod{8}$ n’est pas somme de trois carrés.
+5. $10a + b \equiv 3a + b$ ; on multiplie par $5$ ou par $3$ modulo $7$.
+6. $2\,023 = 7 \times 289$ ; $2\,026$ n’est pas divisible par $7$.
+7. $E_{n+1} = 7 \times 3^{2n+1} + 2E_n$, ou $E_n \equiv 7 \times 2^n \equiv 0 \pmod{7}$.

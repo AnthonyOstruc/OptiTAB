@@ -13,6 +13,8 @@ $$\lim_{x \to +\infty} f(x) = \ell$$
 La droite d’équation $y = \ell$ est alors **asymptote horizontale** à la courbe de $f$ en $+\infty$.
 :::
 
+[IMAGE_4]
+
 ::: definition Limite infinie en $+\infty$
 La fonction $f$ a pour limite $+\infty$ en $+\infty$ si tout intervalle $]A\,;+\infty[$ contient toutes les valeurs $f(x)$ dès que $x$ est assez grand : $f(x)$ finit par dépasser n’importe quel réel $A$. On note $\lim\limits_{x \to +\infty} f(x) = +\infty$.
 :::
@@ -57,15 +59,29 @@ Si $\lim\limits_{x \to +\infty} \big[f(x) - (ax + b)\big] = 0$, la droite d’é
 
 Pour tout entier $n \ge 1$ (« — » : fonction non définie de ce côté) :
 
-| $f(x)$ | en $-\infty$ | en $0^-$ | en $0^+$ | en $+\infty$ |
-|---|---|---|---|---|
-| $x^n$, $n$ pair | $+\infty$ | $0$ | $0$ | $+\infty$ |
-| $x^n$, $n$ impair | $-\infty$ | $0$ | $0$ | $+\infty$ |
-| $\dfrac{1}{x^n}$, $n$ pair | $0$ | $+\infty$ | $+\infty$ | $0$ |
-| $\dfrac{1}{x^n}$, $n$ impair | $0$ | $-\infty$ | $+\infty$ | $0$ |
-| $\sqrt{x}$ | — | — | $0$ | $+\infty$ |
-| $\dfrac{1}{\sqrt{x}}$ | — | — | $+\infty$ | $0$ |
-| $e^x$ | $0$ | $1$ | $1$ | $+\infty$ |
+**En l’infini**
+
+| $f(x)$ | en $-\infty$ | en $+\infty$ |
+|---|---|---|
+| $x^n$, $n$ pair | $+\infty$ | $+\infty$ |
+| $x^n$, $n$ impair | $-\infty$ | $+\infty$ |
+| $\dfrac{1}{x^n}$ | $0$ | $0$ |
+| $\sqrt{x}$ | — | $+\infty$ |
+| $\dfrac{1}{\sqrt{x}}$ | — | $0$ |
+| $e^x$ | $0$ | $+\infty$ |
+
+**En $0$**
+
+| $f(x)$ | en $0^-$ | en $0^+$ |
+|---|---|---|
+| $x^n$ | $0$ | $0$ |
+| $\dfrac{1}{x^n}$, $n$ pair | $+\infty$ | $+\infty$ |
+| $\dfrac{1}{x^n}$, $n$ impair | $-\infty$ | $+\infty$ |
+| $\sqrt{x}$ | — | $0$ |
+| $\dfrac{1}{\sqrt{x}}$ | — | $+\infty$ |
+| $e^x$ | $1$ | $1$ |
+
+[IMAGE_5]
 
 ## IV. Opérations sur les limites
 
@@ -217,11 +233,51 @@ Les croissances comparées s’appliquent à des **produits** ou des **quotients
 On établit de même, dans le chapitre sur la fonction $\ln$ : $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$ et $\lim\limits_{x \to 0^+} x\ln x = 0$. En $+\infty$, toute puissance de $x$ l’emporte sur $\ln x$.
 :::
 
+## VIII. Méthodes du bac
+
+::: methode Lire des limites et des asymptotes sur un graphique
+- Si une branche de la courbe se rapproche d’une droite horizontale d’équation $y = \ell$ quand $x$ tend vers $+\infty$ (ou $-\infty$), on conjecture $\lim f(x) = \ell$ : asymptote horizontale.
+- Si la courbe monte ou descend le long d’une droite verticale d’équation $x = a$, on conjecture une limite infinie à gauche ou à droite de $a$ : asymptote verticale.
+- Une lecture graphique donne seulement une **conjecture** : il faut ensuite la démontrer par le calcul.
+:::
+
+::: methode Mettre l’exponentielle en facteur
+En $+\infty$, une expression comme $\dfrac{3e^x + 2}{e^x + 1}$ est de la forme $\dfrac{\infty}{\infty}$. On factorise numérateur et dénominateur par $e^x$ :
+
+$$
+\begin{aligned}
+\frac{3e^x + 2}{e^x + 1} &= \frac{e^x\left(3 + 2e^{-x}\right)}{e^x\left(1 + e^{-x}\right)} \\
+&= \frac{3 + 2e^{-x}}{1 + e^{-x}}
+\end{aligned}
+$$
+
+Comme $e^{-x}$ tend vers $0$, la limite vaut $3$. En $-\infty$, il n’y a pas de forme indéterminée : $e^x$ tend vers $0$ et l’expression de départ tend vers $\dfrac{2}{1} = 2$.
+:::
+
+[IMAGE_6]
+
+::: methode Se ramener à une croissance comparée (changement de variable)
+Pour $\lim\limits_{x \to +\infty} x\,e^{-2x}$, on pose $X = 2x$, qui tend vers $+\infty$. Alors :
+
+$$x\,e^{-2x} = \frac{1}{2}\,X e^{-X}$$
+
+Par croissances comparées, $X e^{-X}$ tend vers $0$ ; par composition et produit, $\lim\limits_{x \to +\infty} x\,e^{-2x} = 0$.
+:::
+
+::: exemple Composition en un réel
+$\lim\limits_{x \to 0^-} e^{\frac{1}{x}}$ : quand $x$ tend vers $0$ par valeurs négatives, $X = \frac{1}{x}$ tend vers $-\infty$, et $e^X$ tend vers $0$. Donc $\lim\limits_{x \to 0^-} e^{\frac{1}{x}} = 0$. À droite de $0$, au contraire, $\frac{1}{x}$ tend vers $+\infty$ et $e^{\frac{1}{x}}$ tend vers $+\infty$.
+:::
+
+::: attention Vrai ou faux
+Pour montrer qu’une affirmation sur les limites est fausse, un **contre-exemple** suffit : avec $g(x) = 2x$ et $h(x) = x$, qui tendent vers $+\infty$, la différence $g(x) - h(x) = x$ ne tend pas vers $0$. Pour montrer qu’elle est vraie, il faut une démonstration générale.
+:::
+
 ::: retenir
 - Limite finie $\ell$ en $\pm\infty$ : asymptote horizontale $y = \ell$ ; limite infinie en $a$ : asymptote verticale $x = a$.
 - Formes indéterminées $\infty - \infty$, $0 \times \infty$, $\frac{\infty}{\infty}$, $\frac{0}{0}$ : factoriser par le terme dominant, simplifier par $(x - a)$, utiliser la quantité conjuguée ou un taux d’accroissement.
 - Composition, comparaison et gendarmes pour les fonctions composées ou oscillantes.
 - Croissances comparées : $\dfrac{e^x}{x^n} \to +\infty$ en $+\infty$ et $x^n e^x \to 0$ en $-\infty$.
+- Au bac : conjecturer sur le graphique, puis démontrer ; mettre $e^x$ en facteur en $+\infty$ ; poser $X = ax$ pour se ramener à une croissance comparée.
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

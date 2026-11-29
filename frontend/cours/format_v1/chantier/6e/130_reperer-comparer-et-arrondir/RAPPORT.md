@@ -49,3 +49,14 @@ Les 21 exercices en ligne étaient 7 énoncés répétés 3 fois (« Parcours 1,
 
 ## Historique
 Notion 130 — prête le 1er novembre 2026 (autre session) : cours réécrit, 21 exercices en 7 familles × 3 parcours, 4 figures. Remplacé par la refonte ci-dessus.
+
+## Reprise des schémas — 17/11 8 h 30
+- 4 schémas ajoutés : 1 dans le cours (partie V, ordre de grandeur 21 et total exact 21,43 sur une droite) et 3 dans des corrigés d'exercices qui n'en avaient pas (3217 Q1, 3215 Q2, 3214 Q3).
+- Contrôles : verif_130 143/0 ; verifier_notion OK ; controle_apercu OK (controle_pedagogie : cours 9 315 car., corrigé moyen 2 614 — antérieur, à revoir).
+- MISE EN LIGNE le 17/11 à 8 h 30 (sauvegarde avant_import_20261117-083007.json).
+
+## Reprise des schémas — 17/11 10 h 20
+Relecture question par question : 1 schéma ajouté (3213 Q4, 6,48 sur la droite de 6 à 7, à gauche du milieu 6,5 : l'arrondi en cascade de Sam est faux). verif mis à jour (les 11 exercices retirés ne sont plus en ligne). Contrôles : notion OK, aperçu OK, verif 143/143. Mis en ligne (sauvegarde avant_import_20261117-102021.json).
+
+## Reprise des schémas — 17/11 22 h 26
+rien de faux (23 calculs refaits, arrondis et encadrements vérifiés) ; égalité fausse « 47 ÷ 3 = 15,67 » d'une erreur fréquente réécrite en mots (3215) ; 7 erreurs fréquentes placées sous leur question ; schémas tous contrôlés (positions sur les droites graduées), aucun à changer

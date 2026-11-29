@@ -503,3 +503,94 @@ XLAB.update({
 # sont vides ; sans fond, elles ne laissent plus de petit carré blanc sur la grille ou une courbe.
 for _nom in XLAB:
     FIGURES[_nom] = FIGURES[_nom].replace(r"\begin{axis}[", r"\begin{axis}[xticklabel style={fill=none}, ", 1)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ln_doublements():
+    import math as _m
+    l2 = _m.log(2)
+    s = [r"\begin{tikzpicture}[x=.85cm,y=1.6cm,line cap=round]",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.2,0) -- (9.4,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-.9) -- (0,2.55) node[anchor=south,text=otMuted] {$y$};",
+         r"\draw[otNavy,line width=1.4pt,domain=.45:9,samples=100] plot (\x,{ln(\x)});"]
+    for k, x in enumerate((1, 2, 4, 8)):
+        y = k * l2
+        s.append(r"\draw[otMuted,line width=.5pt,dash pattern=on 2pt off 2pt] (%d,0) -- (%d,%.4f);" % (x, x, y))
+        s.append(r"\fill[otNavy] (%d,%.4f) circle (2.2pt);" % (x, y))
+        s.append(r"\node[anchor=%s,text=otMuted,font=\small,fill=white,inner sep=1pt] at (%s,-.05) {$%d$};" % ("north west" if x == 1 else "north", "1.05" if x == 1 else str(x), x))
+        if k:
+            yp = (k - 1) * l2
+            s.append(r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=1.8mm]}] (-.45,%.4f) -- (-.45,%.4f);" % (yp, y))
+            s.append(r"\node[anchor=east,text=otGreenDark,font=\small] at (-.5,%.4f) {$+\ln 2$};" % ((y + yp) / 2))
+            s.append(r"\draw[otMuted,line width=.4pt,dash pattern=on 1pt off 2pt] (0,%.4f) -- (%d,%.4f);" % (y, x, y))
+    s.append(r"\node[anchor=north west,text=otInk,align=left,font=\small] at (2.6,-.35) {$\times 2$ sur $x$ : $+\ln 2$ sur $y$\\$\ln 8 = \ln(2 \times 2 \times 2) = 3\ln 2$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_ln_doublements"] = ln_doublements()
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+import math as _m
+
+# 1252, partie B : g(x) = ln x + 2, u_0 = 1, limite beta (plus grande solution de ln x - x + 2 = 0)
+BETA_86 = 3.1461932206205825
+_U = [1.0]
+for _ in range(6):
+    _U.append(_m.log(_U[-1]) + 2)
+
+
+def _escalier(termes, n):
+    pts = [(termes[0], 0.0)]
+    for k in range(n):
+        pts += [(termes[k], termes[k + 1]), (termes[k + 1], termes[k + 1])]
+    return " -- ".join(f"(axis cs:{x:.4f},{y:.4f})" for x, y in pts)
+
+
+_AXE_G = r"""\begin{axis}[otWeb, width=6cm, height=6cm, xmin=-0.15, xmax=4.5, ymin=-0.15, ymax=4.5,
+  xtick={1,2,3,4}, xticklabels={}, ytick={1,2,3,4}]
+  \addplot[otMuted, line width=0.8pt, domain=0:4.3] {x};
+  \addplot[courbe, domain=0.22:4.3, samples=200] {ln(x)+2};
+  \node[anchor=west,text=otMuted,inner sep=1.5pt] at (axis cs:4.3,4.3) {$\Delta$};
+  \node[anchor=west,text=otNavy,inner sep=1.5pt] at (axis cs:4.32,3.46) {$\mathcal{C}_g$};"""
+
+FIGURES["ex1252_enonce_g"] = r"""
+\begin{tikzpicture}
+""" + _AXE_G + r"""
+  \pnt[otNavy]{1}{0}
+  \node[anchor=north,yshift=-2pt] at (axis cs:1,0) {$u_0$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["ex1252_escalier"] = r"""
+\begin{tikzpicture}
+""" + _AXE_G + "\n" + "\n".join(r"  \draw[guide] (axis cs:%.4f,%.4f) -- (axis cs:%.4f,0);" % (u, u, u) for u in _U[1:3]) + r"""
+  \draw[otGreenDark,line width=1.1pt,line join=round] """ + _escalier(_U, 5) + r""";
+  \pnt[otGreenDark]{1}{0}
+  \pnt[otGreenDark]{""" + f"{BETA_86:.4f}" + "}{" + f"{BETA_86:.4f}" + r"""}
+  \node[anchor=north,yshift=-2pt] at (axis cs:1,0) {$u_0$};
+  \node[anchor=north,yshift=-2pt] at (axis cs:2,0) {$u_1$};
+  \node[anchor=north,yshift=-2pt] at (axis cs:""" + f"{_U[2]:.4f}" + r""",0) {$u_2$};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:3.05,3.3) {$\beta$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1244 : ln et exp, courbes symétriques par rapport à la droite y = x ; ln(racine de e) = 1/2
+_S = _m.exp(0.5)
+FIGURES["ex1244_reciproques"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.2cm, height=6.2cm, xmin=-2.6, xmax=4.2, ymin=-2.6, ymax=4.2,
+  xtick={-2,-1,1,2,3,4}, ytick={-2,-1,1,2,3,4}, xticklabels={$-2$,$-1$,,,$3$,$4$}, yticklabels={$-2$,$-1$,$1$,,$3$,$4$}]
+  \addplot[otMuted, line width=0.7pt, dash pattern=on 4pt off 2.5pt, domain=-2.5:4] {x};
+  \addplot[courbe, domain=-2.5:1.4, samples=150] {exp(x)};
+  \addplot[otOrange, line width=1.3pt, domain=0.08:4, samples=200] {ln(x)};
+  \draw[otGreenDark,line width=0.6pt,dash pattern=on 2pt off 1.6pt] (axis cs:0.5,""" + f"{_S:.4f}" + r""") -- (axis cs:""" + f"{_S:.4f}" + r""",0.5);
+  \pnt[otNavy]{0.5}{""" + f"{_S:.4f}" + r"""} \pnt[otOrange!85!black]{""" + f"{_S:.4f}" + r"""}{0.5}
+  \node[anchor=east,text=otNavy,inner sep=1.5pt] at (axis cs:-0.1,""" + f"{_S:.4f}" + r""") {$\left(\frac{1}{2}\,;\sqrt{e}\right)$};
+  \node[anchor=north,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:""" + f"{_S:.4f}" + r""",-0.1) {$\left(\sqrt{e}\,;\frac{1}{2}\right)$};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:1.35,3.75) {$y=e^x$};
+  \node[anchor=north west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:3.0,0.95) {$y=\ln x$};
+  \node[anchor=south east,text=otMuted,inner sep=1.5pt] at (axis cs:4.0,4.0) {$y=x$};
+\end{axis}
+\end{tikzpicture}"""

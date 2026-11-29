@@ -3015,6 +3015,8 @@ import {
   ChartBarIcon
 } from '@heroicons/vue/24/outline'
 import katex from 'katex'
+// Clavier de maths (<math-field>) : chargé seulement avec la calculatrice.
+import 'mathlive'
 import 'katex/dist/katex.min.css'
 
 import { useSubjectsStore } from '@/stores/subjects/index'

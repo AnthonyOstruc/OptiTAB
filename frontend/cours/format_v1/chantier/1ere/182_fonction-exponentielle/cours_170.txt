@@ -12,7 +12,7 @@ Titre: Fonction exponentielle
 :::
 
 ::: prerequis
-- Dérivée d’un produit, d’un quotient et de $x \mapsto g(ax + b)$ ; lien entre signe de la dérivée et variations.
+- Dérivée d’un produit et d’un quotient ; lien entre signe de la dérivée et variations ; approximation affine.
 - Équation de la tangente : $y = f'(a)(x - a) + f(a)$.
 - Suites géométriques ; règles de calcul sur les puissances.
 :::
@@ -30,6 +30,8 @@ $$\exp' = \exp \qquad \text{et} \qquad \exp(0) = 1.$$
 On note $e = \exp(1)$. Ce nombre vaut environ $2{,}718$.
 :::
 
+[IMAGE_6]
+
 ::: propriete Elle ne s’annule jamais
 Pour tout réel $x$ :
 $$\exp(x) \times \exp(-x) = 1.$$
@@ -37,7 +39,7 @@ En particulier, $\exp(x) \neq 0$ pour tout réel $x$, et $\exp(-x) = \dfrac{1}{\
 :::
 
 ::: demonstration
-On pose $g(x) = \exp(x) \times \exp(-x)$ pour tout réel $x$. La fonction $x \mapsto \exp(-x)$ a pour dérivée $x \mapsto -\exp'(-x) = -\exp(-x)$ (dérivée de $x \mapsto u(ax + b)$ avec $a = -1$). Par la règle du produit :
+On pose $g(x) = \exp(x) \times \exp(-x)$ pour tout réel $x$. On admet que la fonction $x \mapsto \exp(-x)$ a pour dérivée $x \mapsto -\exp(-x)$ (c’est le cas $a = -1$ de la dérivée de $t \mapsto e^{at}$, vue au VI). Par la règle du produit :
 $$
 \begin{aligned}
 g'(x) &= \exp'(x)\exp(-x) \\
@@ -267,9 +269,9 @@ $$
 ## VI. Les fonctions $t \mapsto e^{kt}$ et $t \mapsto e^{-kt}$
 
 ::: propriete Dérivée
-Pour tous réels $a$ et $b$, la fonction $t \mapsto e^{at+b}$ est dérivable sur $\mathbb{R}$ et
-$$\left(e^{at+b}\right)' = a\,e^{at+b}.$$
-En particulier, pour tout réel $k$ : $\left(e^{kt}\right)' = k\,e^{kt}$.
+Pour tout réel $a$, la fonction $t \mapsto e^{at}$ est dérivable sur $\mathbb{R}$ et
+$$\left(e^{at}\right)' = a\,e^{at}.$$
+Pour $t \mapsto e^{at+b}$, on écrit $e^{at+b} = e^{b} \times e^{at}$ : $e^{b}$ est une constante, donc $\left(e^{at+b}\right)' = a\,e^{at+b}$.
 :::
 
 ::: propriete Variations (avec $k > 0$)
@@ -282,7 +284,7 @@ En particulier, pour tout réel $k$ : $\left(e^{kt}\right)' = k\,e^{kt}$.
 [IMAGE_3]
 
 ::: methode Étudier une fonction qui contient une exponentielle
-1. On dérive (produit, quotient, $e^{at+b}$).
+1. On dérive (produit, quotient, $e^{at}$).
 2. On **factorise** la dérivée par l’exponentielle.
 3. Comme l’exponentielle est strictement positive, la dérivée a le signe de l’autre facteur.
 :::
@@ -344,12 +346,34 @@ print(n)  # affiche 7
 Le taux d’évolution par unité de temps est $e^k - 1$, et non $k$ : ici $e^{-0{,}1} - 1 \approx -0{,}095$, soit $-9{,}5\,\%$ et non $-10\,\%$.
 :::
 
+## VIII. Automatismes et erreurs fréquentes
+
+::: methode Les automatismes de l’épreuve anticipée
+- Écrire un produit ou un quotient d’exponentielles sous la forme $e^{a}$ : on additionne ou on soustrait les exposants.
+- Dériver $t \mapsto e^{at}$ : $\left(e^{at}\right)' = a\,e^{at}$.
+- Donner le signe d’un produit $u(x)\,e^x$ : c’est le signe de $u(x)$.
+- Résoudre $e^{A} = e^{B}$ ou $e^{A} \lt e^{B}$ en comparant les exposants.
+- Reconnaître sur un graphique les courbes de $t \mapsto e^{kt}$ (croissante si $k \gt 0$) et de $t \mapsto e^{-kt}$ (décroissante) ; lire $k$ comme la pente de la tangente en $0$.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « $e^{2} \times e^{3} = e^{6}$ » : **faux** ; $e^2 \times e^3 = e^5$.
+- « $\left(e^{x}\right)^2 = e^{x^2}$ » : **faux** ; $\left(e^x\right)^2 = e^{2x}$.
+- « L’équation $e^{x} = 0$ a une solution » : **faux** ; une exponentielle est strictement positive.
+- « $e^{-x} = \dfrac{1}{e^{x}}$ » : **vrai**.
+- « La suite $\left(e^{0{,}3n}\right)$ est géométrique de raison $e^{0{,}3}$ » : **vrai**.
+- « Si $k \gt 0$, la fonction $t \mapsto e^{-kt}$ est croissante » : **faux** ; sa dérivée $-k\,e^{-kt}$ est négative.
+- « Pour tout réel $x$, $e^{x} \ge x + 1$ » : **vrai** ; la courbe de l’exponentielle est au-dessus de sa tangente en $0$ (on le démontre en étudiant $x \mapsto e^x - x - 1$).
+:::
+
 ::: retenir L’essentiel
 - $\exp' = \exp$, $e^0 = 1$, $e^1 = e \approx 2{,}718$.
 - $e^{a+b} = e^a \times e^b$, $e^{-a} = \dfrac{1}{e^a}$, $e^{a-b} = \dfrac{e^a}{e^b}$, $\left(e^a\right)^n = e^{na}$.
 - $e^x > 0$ ; l’exponentielle est strictement croissante ; tangente en $0$ : $y = x + 1$.
 - $e^a = e^b \iff a = b$ et $e^a < e^b \iff a < b$.
-- $\left(e^{at+b}\right)' = a\,e^{at+b}$ ; pour $k > 0$, $e^{kt}$ croît et $e^{-kt}$ décroît.
+- $\left(e^{at}\right)' = a\,e^{at}$ ; pour $k > 0$, $e^{kt}$ croît et $e^{-kt}$ décroît.
 - $\left(e^{na}\right)$ est géométrique de raison $e^a$.
 - Méthode d’Euler : $y_{k+1} = (1 + h)\,y_k$ ; $\left(1 + \dfrac{1}{n}\right)^n$ approche $e$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

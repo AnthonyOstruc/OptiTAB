@@ -1,0 +1,479 @@
+{
+ "notion": 490,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\premiere-pc\\490_forces-et-variation-de-la-vitesse",
+ "date": "2026-11-27T15:09:14",
+ "cours": [
+  {
+   "id": 492,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nConstruire un vecteur vitesse et un vecteur variation de vitesse à partir d’une chronophotographie ; utiliser la relation approchée $\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$ pour déterminer la variation de vitesse ou la somme des forces ; comprendre le rôle de la masse ; simuler un mouvement avec un programme Python.\n:::\n\n::: prerequis\n- Système, référentiel, trajectoire, vecteur vitesse (programme de Seconde).\n- Principe d’inertie ; forces usuelles : poids, réaction d’un support, tension d’un fil, frottements.\n- Somme et différence de deux vecteurs.\n:::\n\nUne balle lancée retombe, une voiture freine, un satellite tourne autour de la Terre : dans chaque cas, la vitesse change, en valeur ou en direction. En Seconde, le principe d’inertie a montré qu’un objet soumis à des forces qui se compensent garde un mouvement rectiligne uniforme. Ce chapitre va plus loin : il relie la **façon dont la vitesse varie** aux forces qui s’exercent sur le système, puis montre comment un ordinateur peut prévoir un mouvement à partir des forces.\n\n## I. Le vecteur vitesse\n\n::: definition Vecteur vitesse\nSur une chronophotographie, les positions $M_0$, $M_1$, $M_2$… du point étudié sont enregistrées à intervalles de temps égaux $\\tau$. Le vecteur vitesse au point $M_i$ est approximé par :\n$$\\vec v_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$$\nIl est tangent à la trajectoire, orienté dans le sens du mouvement, et sa valeur vaut $v_i = \\dfrac{M_{i-1}M_{i+1}}{2\\tau}$.\n:::\n\n[IMAGE_1]\n\n::: remarque Le choix du référentiel\nLe vecteur vitesse dépend du référentiel : un passager assis dans un train est immobile dans le référentiel du train, mais se déplace à grande vitesse dans le référentiel terrestre. Dans ce chapitre, sauf indication contraire, les mouvements sont étudiés dans le référentiel terrestre.\n:::\n\n::: methode Construire un vecteur vitesse\n1. **Mesurer** la distance $M_{i-1}M_{i+1}$ sur la figure et la convertir en mètres grâce à l’échelle des distances.\n2. **Calculer** $v_i = \\dfrac{M_{i-1}M_{i+1}}{2\\tau}$.\n3. **Tracer** le vecteur à partir de $M_i$, parallèle au segment $[M_{i-1}M_{i+1}]$, dans le sens du mouvement, avec l’échelle des vitesses choisie.\n:::\n\n::: exemple La balle lancée\nSur la chronophotographie ci-dessus, $\\tau = 0{,}10$ s et la distance réelle $M_2M_4$ vaut $0{,}636$ m : $v_3 = \\dfrac{0{,}636}{0{,}20} = 3{,}18\\ \\mathrm{m\\cdot s^{-1}}$. Le vecteur $\\vec v_3$ est presque horizontal : la balle approche du sommet de sa trajectoire.\n:::\n\n::: exemple Un mouvement rectiligne uniforme\nUn palet glisse sur une table à coussin d’air : ses positions sont alignées et régulièrement espacées. Tous ses vecteurs vitesse sont identiques : même direction, même sens, même valeur. C’est le mouvement prévu par le principe d’inertie quand les forces se compensent.\n:::\n\n::: attention\nErreur fréquente : utiliser la distance $M_iM_{i+1}$ divisée par $2\\tau$. On divise la distance $M_{i-1}M_{i+1}$, parcourue en $2\\tau$, par $2\\tau$ ; ou bien $M_iM_{i+1}$ par $\\tau$, mais le vecteur obtenu correspond alors plutôt au milieu de $[M_iM_{i+1}]$.\n:::\n\n## II. Le vecteur variation de vitesse\n\n::: definition Vecteur variation de vitesse\nEntre deux instants proches, le vecteur variation de vitesse est la différence des deux vecteurs vitesse. Au point $M_i$, on utilise :\n$$\\Delta \\vec v_i = \\vec v_{i+1} - \\vec v_{i-1}$$\npendant la durée $\\Delta t = 2\\tau$.\n:::\n\n::: methode Construire le vecteur $\\Delta \\vec v$\n1. **Tracer** $\\vec v_{i-1}$ et $\\vec v_{i+1}$ à partir d’un même point.\n2. **Tracer** le vecteur qui va de l’extrémité de $\\vec v_{i-1}$ à l’extrémité de $\\vec v_{i+1}$ : c’est $\\Delta \\vec v_i$.\n3. **Reporter** ce vecteur au point $M_i$ et mesurer sa longueur avec l’échelle des vitesses.\n:::\n\n[IMAGE_2]\n\n::: exemple La balle lancée (suite)\n$\\vec v_3$ a pour coordonnées $(3{,}00\\ ;\\ 1{,}06)$ et $\\vec v_5$ a pour coordonnées $(3{,}00\\ ;\\ -0{,}90)$, en $\\mathrm{m\\cdot s^{-1}}$. Donc $\\Delta \\vec v_4 = (0\\ ;\\ -1{,}96)$ : il est vertical, vers le bas, de valeur $1{,}96\\ \\mathrm{m\\cdot s^{-1}}$ pendant $\\Delta t = 0{,}20$ s.\n:::\n\n::: exemple Un freinage en ligne droite\nUne voiture roule en ligne droite et freine : $\\vec v_{i+1}$ a la même direction que $\\vec v_{i-1}$, mais il est plus court. Le vecteur $\\Delta \\vec v$ est alors de même direction que la vitesse, et de sens opposé : il pointe vers l’arrière.\n:::\n\n::: attention\nErreur fréquente : faire partir $\\Delta \\vec v$ de l’extrémité de $\\vec v_{i+1}$. Il part de l’extrémité de $\\vec v_{i-1}$, le vecteur le plus ancien, et aboutit à l’extrémité de $\\vec v_{i+1}$.\n:::\n\n::: exemple Une balle lancée verticalement\nUne balle est lancée vers le haut à $10\\ \\mathrm{m\\cdot s^{-1}}$. Pendant la montée, $\\vec v$ est dirigé vers le haut et $\\Delta \\vec v$ vers le bas : la vitesse diminue. Au sommet, la vitesse est nulle un bref instant, mais $\\Delta \\vec v$ n’est pas nul : la balle repart vers le bas, et sa vitesse augmente alors dans le sens de $\\Delta \\vec v$.\n:::\n\n::: remarque Vitesse constante en valeur\nUn vecteur vitesse peut changer sans que sa valeur change : il suffit que sa direction tourne. Dans un virage pris à vitesse constante, $\\Delta \\vec v \\neq \\vec 0$. Le vecteur variation de vitesse n’est nul que si la vitesse garde même valeur, même direction et même sens.\n:::\n\n## III. Forces et variation de vitesse\n\n::: propriete Relation approchée\nPour un système modélisé par un point matériel de masse $m$, entre deux instants proches séparés de $\\Delta t$ :\n$$\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$$\nLe vecteur $\\Delta \\vec v$ a la même direction et le même sens que la somme des forces $\\sum \\vec F$.\n:::\n\n::: propriete Conséquences\n- Si $\\sum \\vec F = \\vec 0$, alors $\\Delta \\vec v = \\vec 0$ : le mouvement est rectiligne uniforme ou le système reste immobile (principe d’inertie).\n- Une force dans le sens du mouvement augmente la vitesse ; une force de sens opposé la diminue ; une force perpendiculaire au mouvement en change la direction.\n:::\n\n[IMAGE_3]\n\n::: propriete Le rôle de la masse\nPour une même somme des forces appliquée pendant la même durée, $\\Delta v = \\dfrac{\\sum F \\times \\Delta t}{m}$ : plus la masse est grande, plus la variation de vitesse est petite. La masse mesure l’**inertie** du système, sa difficulté à changer de vitesse.\n:::\n\n::: remarque Unités\n$\\dfrac{\\Delta v}{\\Delta t}$ s’exprime en $\\mathrm{m\\cdot s^{-2}}$ : c’est la variation de vitesse, en $\\mathrm{m\\cdot s^{-1}}$, par seconde. Comme $1\\ \\mathrm{N} = 1\\ \\mathrm{kg\\cdot m\\cdot s^{-2}}$, la relation $\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$ est homogène : des kilogrammes multipliés par des $\\mathrm{m\\cdot s^{-2}}$ donnent des newtons.\n:::\n\n::: methode Faire le bilan des forces\n1. **Définir** le système et le référentiel.\n2. **Lister** les forces : actions à distance (poids) et actions de contact (support, fil, air, frottements).\n3. **Représenter** chaque force par un vecteur appliqué au système, puis construire leur somme.\n4. **Comparer** la direction et le sens de cette somme à ceux de $\\Delta \\vec v$.\n:::\n\n::: exemple La chute libre\nUne balle qui ne subit que son poids vérifie $m\\,\\dfrac{\\Delta \\vec v}{\\Delta t} = m\\,\\vec g$, donc $\\dfrac{\\Delta \\vec v}{\\Delta t} = \\vec g$ : le vecteur $\\Delta \\vec v$ est vertical, vers le bas, et la vitesse verticale augmente de $9{,}8\\ \\mathrm{m\\cdot s^{-1}}$ par seconde, quelle que soit la masse. C’est bien ce que montre la chronophotographie : $\\dfrac{1{,}96}{0{,}20} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: remarque Tous les corps tombent de la même façon\nDans le vide, une plume et une bille lâchées ensemble arrivent en même temps : la bille, plus massive, subit un poids plus grand, mais elle a aussi plus d’inertie ; les deux effets se compensent exactement, et $\\dfrac{\\Delta \\vec v}{\\Delta t} = \\vec g$ pour les deux. Dans l’air, la plume est freinée bien davantage par les frottements.\n:::\n\n::: exemple Un cycliste qui freine\nUn cycliste et son vélo ($m = 80$ kg) passent de $8{,}0$ à $2{,}0\\ \\mathrm{m\\cdot s^{-1}}$ en $3{,}0$ s en ligne droite. $\\Delta v = -6{,}0\\ \\mathrm{m\\cdot s^{-1}}$, donc la somme des forces vaut $\\sum F = 80 \\times \\dfrac{6{,}0}{3{,}0} = 1{,}6 \\times 10^{2}$ N, dirigée vers l’arrière.\n:::\n\n::: exemple Le décollage d’une fusée\nUne fusée de masse $m = 5{,}0 \\times 10^{5}$ kg subit une poussée verticale de $7{,}5 \\times 10^{6}$ N et son poids, $m g = 4{,}9 \\times 10^{6}$ N. La somme des forces vaut $2{,}6 \\times 10^{6}$ N, vers le haut : $\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{2{,}6 \\times 10^{6}}{5{,}0 \\times 10^{5}} = 5{,}2\\ \\mathrm{m\\cdot s^{-2}}$. Chaque seconde, sa vitesse verticale augmente de $5{,}2\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: exemple Deux masses, une même force\nOn pousse avec la même force de $100$ N, pendant $0{,}50$ s, un chariot vide de $25$ kg puis un chariot chargé de $50$ kg. Le premier gagne $\\dfrac{100 \\times 0{,}50}{25} = 2{,}0\\ \\mathrm{m\\cdot s^{-1}}$, le second seulement $1{,}0\\ \\mathrm{m\\cdot s^{-1}}$ : doubler la masse divise par deux la variation de vitesse.\n:::\n\n::: exemple Le mouvement circulaire uniforme\nSur un cercle parcouru à vitesse constante, le vecteur $\\Delta \\vec v$ est dirigé vers le centre : la somme des forces l’est aussi. Pour un satellite, c’est la force de gravitation exercée par la Terre ; pour une pierre tournant au bout d’une ficelle, c’est la tension de la ficelle.\n:::\n\n[IMAGE_4]\n\n::: exemple Dans un ascenseur\nUn ascenseur de $800$ kg, occupants compris, démarre vers le haut et passe de $0$ à $2{,}0\\ \\mathrm{m\\cdot s^{-1}}$ en $2{,}0$ s. La somme des forces vaut $800 \\times \\dfrac{2{,}0}{2{,}0} = 800$ N, vers le haut : la tension du câble dépasse le poids, $7{,}8 \\times 10^{3}$ N, de $800$ N. Une fois la vitesse constante atteinte, tension et poids se compensent.\n:::\n\n::: remarque Lire une variation de vitesse sur un graphique\nPour un mouvement rectiligne, le graphique de la valeur de la vitesse en fonction du temps renseigne sur la somme des forces : une portion croissante signale une force dans le sens du mouvement, une portion horizontale des forces qui se compensent, une portion décroissante une force opposée au mouvement.\n:::\n\n::: methode Exploiter la relation approchée\n1. **Construire** $\\Delta \\vec v$ à partir de la chronophotographie, ou le calculer à partir de deux vitesses.\n2. **En déduire** la somme des forces : $\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$, de même direction et de même sens que $\\Delta \\vec v$.\n3. **Ou, inversement**, prévoir la vitesse à l’instant suivant : $\\vec v(t + \\Delta t) \\approx \\vec v(t) + \\dfrac{\\sum \\vec F}{m}\\,\\Delta t$.\n:::\n\n::: attention\nErreur fréquente : penser que la force a toujours le sens de la vitesse. Pour une balle lancée vers le haut et en avant, la vitesse est oblique, mais la seule force, le poids, est verticale : c’est $\\Delta \\vec v$, et non $\\vec v$, qui a la direction de la force.\n:::\n\n::: attention\nErreur fréquente : conclure qu’un objet immobile ne subit aucune force. Un livre posé sur une table subit son poids et la réaction de la table : ces forces existent, mais leur somme est nulle, d’où $\\Delta \\vec v = \\vec 0$.\n:::\n\n## IV. Simuler un mouvement\n\n::: propriete Méthode pas à pas\nEn connaissant la vitesse et la position à un instant, la relation approchée permet de calculer la vitesse puis la position un court instant $\\Delta t$ plus tard, et ainsi de suite : c’est une **simulation**. Pour une chute verticale sans frottements, sur un axe vertical orienté vers le haut :\n- $v(t + \\Delta t) = v(t) - g\\,\\Delta t$ ;\n- $z(t + \\Delta t) = z(t) + v(t + \\Delta t)\\,\\Delta t$.\n:::\n\n::: methode Lire un programme de simulation\n1. **Repérer** les grandeurs initiales : vitesse, position, instant de départ.\n2. **Repérer** la boucle : chaque tour représente une durée $\\Delta t$ ; on y met à jour la vitesse grâce aux forces, puis la position grâce à la vitesse.\n3. **Repérer** la condition d’arrêt, ici l’arrivée au sol, et ce qui est affiché.\n:::\n\n### Simuler une chute avec Python\n\nLe programme suivant simule la chute d’une balle lâchée sans vitesse de $20$ m de hauteur, avec $\\Delta t = 0{,}1$ s, et affiche la durée de la chute et la vitesse à l’arrivée.\n\n```python\ng, dt = 9.8, 0.1\nv, z, t = 0.0, 20.0, 0.0\nwhile z > 0:\n    v = v - g * dt\n    z = z + v * dt\n    t = t + dt\nprint(round(t, 1), round(v, 1))\n```\n\n```console\n2.0 -19.6\n```\n\nLa balle met environ $2{,}0$ s pour tomber et arrive à $19{,}6\\ \\mathrm{m\\cdot s^{-1}}$ vers le bas (signe moins). La valeur exacte de la durée, $2{,}02$ s, est retrouvée de mieux en mieux quand on diminue $\\Delta t$.\n\n::: remarque Pourquoi diminuer $\\Delta t$\nLa relation $\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$ n’est qu’approchée : elle devient d’autant plus exacte que $\\Delta t$ est petit. Une simulation avec un pas plus petit demande plus de calculs, mais suit mieux le mouvement réel. Les simulations des trajectoires de satellites ou des jeux vidéo reposent sur ce principe, avec des pas de temps très courts.\n:::\n\n::: remarque Avec des frottements\nPour une chute réelle, on ajoute la force de frottement de l’air, opposée à la vitesse et d’autant plus grande que la vitesse est grande. Dans la boucle, la mise à jour de la vitesse devient $v \\leftarrow v + \\dfrac{-m g + f}{m}\\,\\Delta t$ : la vitesse finit par se stabiliser quand le frottement compense le poids.\n:::\n\n::: retenir\n- Vecteur vitesse : $\\vec v_i \\approx \\overrightarrow{M_{i-1}M_{i+1}}/(2\\tau)$, tangent à la trajectoire.\n- Vecteur variation de vitesse : $\\Delta \\vec v_i = \\vec v_{i+1} - \\vec v_{i-1}$, pendant $\\Delta t = 2\\tau$.\n- Relation approchée : $\\sum \\vec F \\approx m\\,\\Delta \\vec v / \\Delta t$ ; $\\Delta \\vec v$ a la direction et le sens de la somme des forces.\n- $\\sum \\vec F = \\vec 0$ : vitesse constante ; plus la masse est grande, plus la vitesse est difficile à modifier.\n- Chute libre : $\\Delta \\vec v / \\Delta t = \\vec g$, vertical vers le bas, $9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 430,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : vecteur vitesse et vecteur variation de vitesse sur une chronophotographie, relation approchée entre la somme des forces et la variation de vitesse, rôle de la masse, simulation d’un mouvement. Programme de Première, spécialité physique-chimie.\n:::\n\n## I. Vitesse et variation de vitesse\n\n- $\\vec v_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$ : tangent à la trajectoire, dans le sens du mouvement.\n- $\\Delta \\vec v_i = \\vec v_{i+1} - \\vec v_{i-1}$, pendant $\\Delta t = 2\\tau$ ; il va de l’extrémité de $\\vec v_{i-1}$ à celle de $\\vec v_{i+1}$.\n- Coordonnées : on soustrait les coordonnées ; valeur par le théorème de Pythagore.\n\n## II. Forces et variation de vitesse\n\n- $\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$ : $\\Delta \\vec v$ a la direction et le sens de la somme des forces.\n- $\\sum \\vec F = \\vec 0$ : vitesse constante (principe d’inertie).\n- À force égale, $\\Delta v$ est inversement proportionnel à la masse : la masse mesure l’inertie.\n\n[IMAGE_1]\n\n## III. Cas usuels\n\n- Chute libre : $\\Delta \\vec v / \\Delta t = \\vec g$, vertical vers le bas, $9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n- Freinage en ligne droite : $\\Delta \\vec v$ et $\\sum \\vec F$ opposés au mouvement.\n- Mouvement circulaire uniforme : $\\Delta \\vec v$ et $\\sum \\vec F$ dirigés vers le centre.\n- Simulation : $v \\leftarrow v + \\dfrac{\\sum F}{m}\\Delta t$, puis $z \\leftarrow z + v\\,\\Delta t$.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Diviser $M_{i-1}M_{i+1}$ par $\\tau$ au lieu de $2\\tau$.\n2. Calculer $v_2 - v_1$ au lieu du vecteur $\\vec v_2 - \\vec v_1$ quand la direction change.\n3. Donner à la force la direction de la vitesse au lieu de celle de $\\Delta \\vec v$.\n4. Conclure qu’un objet à vitesse constante ne subit aucune force : les forces se compensent.\n5. Oublier de convertir les distances en mètres et les durées en secondes.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6282,
+   "question": "<!-- optitab:1 -->\nLe quadrillage représente, à partir d’un même point $O$, les vecteurs vitesse $\\vec v_1$ et $\\vec v_2$ d’un mobile de masse $m = 2{,}0$ kg, à deux instants séparés de $\\Delta t = 0{,}50$ s. Échelle : un carreau pour $1\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Lire les coordonnées des deux vecteurs et calculer leurs valeurs.\n2. Construire le vecteur $\\Delta \\vec v = \\vec v_2 - \\vec v_1$ et donner ses coordonnées.\n3. Calculer la valeur de $\\Delta \\vec v$.\n4. Calculer la valeur de la somme des forces subies par le mobile et préciser sa direction.\n5. Comment la vitesse du mobile a-t-elle changé ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Lecture\n\n::: methode\nOn compte les carreaux horizontalement puis verticalement, de l’origine à l’extrémité de chaque vecteur.\n:::\n\n::: etape Coordonnées\n$\\vec v_1$ : $(4\\ ;\\ 0)$ ; $\\vec v_2$ : $(3\\ ;\\ 2)$, en $\\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Valeurs\n$v_1 = 4{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_2 = \\sqrt{3^2 + 2^2} = 3{,}6\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v_1 = 4{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $v_2 = 3{,}6\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les coordonnées pour obtenir la valeur, $3 + 2 = 5$. La valeur d’un vecteur se calcule avec le théorème de Pythagore.\n:::\n\n## Question 2 : Construction de $\\Delta \\vec v$\n\n::: methode\n$\\Delta \\vec v$ va de l’extrémité de $\\vec v_1$ à l’extrémité de $\\vec v_2$ ; ses coordonnées sont les différences des coordonnées.\n:::\n\n::: etape Construction\nDe l’extrémité de $\\vec v_1$, au point $(4\\ ;\\ 0)$, à l’extrémité de $\\vec v_2$, au point $(3\\ ;\\ 2)$ : un carreau vers la gauche, deux vers le haut.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v$ a pour coordonnées $(-1\\ ;\\ 2)$, en $\\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nConstruire $\\vec v_1 - \\vec v_2$ en partant de l’extrémité de $\\vec v_2$. On obtiendrait le vecteur opposé : $\\Delta \\vec v$ part toujours du vecteur le plus ancien.\n:::\n\n## Question 3 : Valeur de $\\Delta \\vec v$\n\n::: methode\nThéorème de Pythagore avec les coordonnées de $\\Delta \\vec v$.\n:::\n\n::: etape Calcul\n$\\Delta v = \\sqrt{(-1)^2 + 2^2} = \\sqrt{5} = 2{,}2\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$\\Delta v = 2{,}2\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $v_2 - v_1 = -0{,}4\\ \\mathrm{m\\cdot s^{-1}}$. La valeur du vecteur différence n’est pas la différence des valeurs, car la direction a changé.\n:::\n\n## Question 4 : Somme des forces\n\n::: methode\n$\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$, dans la direction et le sens de $\\Delta \\vec v$.\n:::\n\n::: etape Calcul\n$\\sum F = 2{,}0 \\times \\dfrac{2{,}24}{0{,}50} = 8{,}9$ N.\n:::\n\n::: resultat\nLa somme des forces vaut environ $8{,}9$ N ; elle a la direction et le sens de $\\Delta \\vec v$ : vers le haut et un peu vers l’arrière.\n:::\n\n::: attention Erreur fréquente\nDonner à la force la direction de $\\vec v_2$. C’est $\\Delta \\vec v$, et non la vitesse, qui indique la direction de la somme des forces.\n:::\n\n## Question 5 : Le changement de vitesse\n\n::: methode\nOn compare les valeurs, puis les directions des deux vecteurs vitesse.\n:::\n\n::: etape Valeur\n$v_2 < v_1$ : le mobile a un peu ralenti, car $\\Delta \\vec v$ a une composante opposée au mouvement.\n:::\n\n::: etape Direction\n$\\vec v_2$ est tourné vers le haut par rapport à $\\vec v_1$ : la trajectoire s’est incurvée vers le haut, du côté de $\\Delta \\vec v$.\n:::\n\n::: resultat\nLe mobile a légèrement ralenti et sa trajectoire a tourné vers le haut, du côté de la force.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une force ne peut que freiner ou accélérer. Une force qui n’est pas parallèle à la vitesse change aussi la direction du mouvement.\n:::\n\n::: retenir\n- $\\Delta \\vec v = \\vec v_2 - \\vec v_1$ va de l’extrémité de $\\vec v_1$ à celle de $\\vec v_2$ ; ses coordonnées sont les différences des coordonnées.\n- La somme des forces a la direction et le sens de $\\Delta \\vec v$ : $\\sum F \\approx m\\,\\Delta v / \\Delta t$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $(4\\ ;\\ 0)$ et $(3\\ ;\\ 2)$ ; $4{,}0$ et $3{,}6\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $\\Delta \\vec v$ : $(-1\\ ;\\ 2)$.\n3. $\\Delta v = 2{,}2\\ \\mathrm{m\\cdot s^{-1}}$.\n4. $\\sum F = 8{,}9$ N, dans le sens de $\\Delta \\vec v$.\n5. Il a ralenti et tourné vers le haut.",
+   "titre": "Découverte - Construire un vecteur variation de vitesse",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLe quadrillage représente, à partir d’un même point $O$, les vecteurs vitesse $\\vec v_1$ et $\\vec v_2$ d’un mobile de masse $m = 2{,}0$ kg, à deux instants séparés de $\\Delta t = 0{,}50$ s. Échelle : un carreau pour $1\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Lire les coordonnées des deux vecteurs et calculer leurs valeurs.\n2. Construire le vecteur $\\Delta \\vec v = \\vec v_2 - \\vec v_1$ et donner ses coordonnées.\n3. Calculer la valeur de $\\Delta \\vec v$.\n4. Calculer la valeur de la somme des forces subies par le mobile et préciser sa direction.\n5. Comment la vitesse du mobile a-t-elle changé ?"
+  },
+  {
+   "id": 6283,
+   "question": "<!-- optitab:1 -->\nOn lâche une bille de masse $m = 50$ g sans vitesse initiale. Une chronophotographie enregistre ses positions toutes les $\\tau = 0{,}050$ s ; l’axe $(Oz)$ est vertical, orienté vers le bas, et l’origine est la position $M_0$.\n\n[IMAGE_1]\n\n| Position | $z$ (cm) |\n|---|---|\n| $M_1$ | $1{,}2$ |\n| $M_2$ | $4{,}9$ |\n| $M_3$ | $11{,}0$ |\n| $M_4$ | $19{,}6$ |\n| $M_5$ | $30{,}6$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer la valeur de la vitesse de la bille en $M_2$.\n2. Calculer la valeur de la vitesse en $M_4$.\n3. En déduire la variation de vitesse entre ces deux instants et calculer $\\dfrac{\\Delta v}{\\Delta t}$.\n4. Calculer la somme des forces subies par la bille et la comparer à son poids.\n5. Représenter $\\vec v_2$ et $\\vec v_4$ et décrire le vecteur $\\Delta \\vec v_3$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vitesse en $M_2$\n\n::: methode\n$v_2 = \\dfrac{M_1M_3}{2\\tau} = \\dfrac{z_3 - z_1}{2\\tau}$.\n:::\n\n::: etape Calcul\n$v_2 = \\dfrac{11{,}0 - 1{,}2}{0{,}10} = 98\\ \\mathrm{cm\\cdot s^{-1}}$, soit $0{,}98\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v_2 = 0{,}98\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser $z_2$ par la durée depuis le départ. On obtiendrait une vitesse moyenne depuis le lâcher, et non la vitesse à l’instant où la bille passe en $M_2$.\n:::\n\n## Question 2 : Vitesse en $M_4$\n\n::: methode\nMême méthode : $v_4 = \\dfrac{z_5 - z_3}{2\\tau}$.\n:::\n\n::: etape Calcul\n$v_4 = \\dfrac{30{,}6 - 11{,}0}{0{,}10} = 196\\ \\mathrm{cm\\cdot s^{-1}}$, soit $1{,}96\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v_4 = 1{,}96\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nOublier de convertir les centimètres en mètres. Une vitesse de $196\\ \\mathrm{m\\cdot s^{-1}}$ pour une bille lâchée depuis $30$ cm serait absurde.\n:::\n\n## Question 3 : Variation de vitesse\n\n::: methode\n$\\Delta v = v_4 - v_2$, pendant $\\Delta t = 2\\tau$ (de l’instant $2$ à l’instant $4$).\n:::\n\n::: etape Calcul\n$\\Delta v = 1{,}96 - 0{,}98 = 0{,}98\\ \\mathrm{m\\cdot s^{-1}}$ pendant $\\Delta t = 0{,}10$ s.\n:::\n\n::: etape Quotient\n$\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{0{,}98}{0{,}10} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: resultat\nLa vitesse augmente de $0{,}98\\ \\mathrm{m\\cdot s^{-1}}$ en $0{,}10$ s : $\\dfrac{\\Delta v}{\\Delta t} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\Delta t = \\tau$. Entre les instants $2$ et $4$ s’écoulent deux intervalles.\n:::\n\n## Question 4 : Somme des forces\n\n::: methode\n$\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$, avec $m$ en kilogrammes ; poids : $P = m g$.\n:::\n\n::: etape Calcul\n$\\sum F = 0{,}050 \\times 9{,}8 = 0{,}49$ N ; $P = 0{,}050 \\times 9{,}8 = 0{,}49$ N.\n:::\n\n::: resultat\nLa somme des forces est égale au poids : la bille n’est soumise qu’à son poids, les frottements de l’air sont négligeables. C’est une chute libre.\n:::\n\n::: attention Erreur fréquente\nUtiliser $m = 50$ en grammes : on trouverait une force mille fois trop grande.\n:::\n\n## Question 5 : Les vecteurs\n\n::: methode\nLes vecteurs vitesse sont verticaux, vers le bas ; $\\Delta \\vec v_3 = \\vec v_4 - \\vec v_2$.\n:::\n\n::: etape Représentation\nAvec l’échelle $1$ cm pour $1\\ \\mathrm{m\\cdot s^{-1}}$ : $0{,}98$ cm en $M_2$ et $1{,}96$ cm en $M_4$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v_3$ est vertical, dirigé vers le bas, de valeur $0{,}98\\ \\mathrm{m\\cdot s^{-1}}$ : il a la direction et le sens du poids.\n:::\n\n::: attention Erreur fréquente\nPenser que $\\Delta \\vec v$ est nul parce que la bille va toujours dans la même direction. La direction ne change pas, mais la valeur augmente.\n:::\n\n::: retenir\n- En chute libre, la vitesse augmente de $9{,}8\\ \\mathrm{m\\cdot s^{-1}}$ par seconde : $\\Delta v / \\Delta t = g$.\n- On convertit les distances en mètres et on prend $\\Delta t = 2\\tau$ entre $M_{i-1}$ et $M_{i+1}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v_2 = 0{,}98\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $v_4 = 1{,}96\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $\\Delta v = 0{,}98\\ \\mathrm{m\\cdot s^{-1}}$ ; $\\Delta v / \\Delta t = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $\\sum F = 0{,}49$ N $= P$.\n5. $\\Delta \\vec v_3$ vertical vers le bas, $0{,}98\\ \\mathrm{m\\cdot s^{-1}}$.",
+   "titre": "Découverte - La chute d’une bille",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn lâche une bille de masse $m = 50$ g sans vitesse initiale. Une chronophotographie enregistre ses positions toutes les $\\tau = 0{,}050$ s ; l’axe $(Oz)$ est vertical, orienté vers le bas, et l’origine est la position $M_0$.\n\n[IMAGE_1]\n\n| Position | $z$ (cm) |\n|---|---|\n| $M_1$ | $1{,}2$ |\n| $M_2$ | $4{,}9$ |\n| $M_3$ | $11{,}0$ |\n| $M_4$ | $19{,}6$ |\n| $M_5$ | $30{,}6$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer la valeur de la vitesse de la bille en $M_2$.\n2. Calculer la valeur de la vitesse en $M_4$.\n3. En déduire la variation de vitesse entre ces deux instants et calculer $\\dfrac{\\Delta v}{\\Delta t}$.\n4. Calculer la somme des forces subies par la bille et la comparer à son poids.\n5. Représenter $\\vec v_2$ et $\\vec v_4$ et décrire le vecteur $\\Delta \\vec v_3$."
+  },
+  {
+   "id": 6281,
+   "question": "<!-- optitab:1 -->\nLa chronophotographie représente les positions successives d’un patineur qui glisse sur une glace très lisse, enregistrées toutes les $\\tau = 0{,}20$ s. On assimile le patineur à un point.\n\n[IMAGE_1]\n\n1. Décrire le mouvement du patineur.\n2. Calculer la valeur de sa vitesse aux points $M_2$ et $M_4$.\n3. Représenter $\\vec v_2$ et $\\vec v_4$ avec l’échelle $1$ cm pour $2\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Que vaut le vecteur variation de vitesse $\\Delta \\vec v_3 = \\vec v_4 - \\vec v_2$ ?\n5. Que peut-on en déduire sur les forces qui s’exercent sur le patineur ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nature du mouvement\n\n::: methode\nOn regarde la forme de la trajectoire, puis l’espacement des positions successives.\n:::\n\n::: etape Trajectoire\nLes points sont alignés : la trajectoire est une droite.\n:::\n\n::: etape Espacement\nLes points sont régulièrement espacés, de $0{,}50$ m, pendant des durées égales.\n:::\n\n::: resultat\nLe mouvement est rectiligne et uniforme.\n:::\n\n::: attention Erreur fréquente\nDire que le mouvement est uniforme parce que la trajectoire est une droite. « Rectiligne » décrit la trajectoire, « uniforme » la valeur constante de la vitesse.\n:::\n\n## Question 2 : Valeur de la vitesse\n\n::: methode\n$v_i = \\dfrac{M_{i-1}M_{i+1}}{2\\tau}$.\n:::\n\n::: etape En $M_2$\n$M_1M_3 = 2 \\times 0{,}50 = 1{,}00$ m, donc $v_2 = \\dfrac{1{,}00}{0{,}40} = 2{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape En $M_4$\n$M_3M_5 = 1{,}00$ m, donc $v_4 = 2{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v_2 = v_4 = 2{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser $M_1M_3$ par $\\tau$. Entre $M_1$ et $M_3$ s’écoulent deux intervalles : la durée est $2\\tau = 0{,}40$ s.\n:::\n\n## Question 3 : Représentation\n\n::: methode\nLongueur $=$ valeur divisée par l’échelle ; direction de la trajectoire, sens du mouvement.\n:::\n\n::: etape Longueur\n$\\dfrac{2{,}5}{2} = 1{,}25$ cm pour chaque vecteur.\n:::\n\n[IMAGE_2]\n\n::: resultat\nDeux flèches identiques de $1{,}25$ cm, partant de $M_2$ et de $M_4$, dirigées dans le sens du mouvement.\n:::\n\n::: attention Erreur fréquente\nFaire partir le vecteur vitesse d’un autre point que $M_i$. Le vecteur $\\vec v_i$ se dessine à partir de la position $M_i$.\n:::\n\n## Question 4 : Variation de vitesse\n\n::: methode\n$\\Delta \\vec v_3 = \\vec v_4 - \\vec v_2$ : on compare direction, sens et valeur.\n:::\n\n::: etape Comparaison\n$\\vec v_2$ et $\\vec v_4$ ont la même direction, le même sens et la même valeur : ils sont égaux.\n:::\n\n::: resultat\n$\\Delta \\vec v_3 = \\vec 0$.\n:::\n\n::: attention Erreur fréquente\nConclure que $\\Delta \\vec v = \\vec 0$ dès que les valeurs des vitesses sont égales. Il faut aussi que la direction et le sens soient les mêmes.\n:::\n\n## Question 5 : Les forces\n\n::: methode\nRelation approchée : $\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$.\n:::\n\n::: etape Somme des forces\n$\\Delta \\vec v = \\vec 0$, donc $\\sum \\vec F = \\vec 0$.\n:::\n\n::: etape Interprétation\nLe poids du patineur est compensé par la réaction de la glace, et les frottements sont négligeables sur une glace très lisse.\n:::\n\n::: resultat\nLes forces qui s’exercent sur le patineur se compensent : c’est le principe d’inertie.\n:::\n\n::: attention Erreur fréquente\nConclure que le patineur ne subit aucune force. Il subit son poids et la réaction de la glace, mais leur somme est nulle.\n:::\n\n::: retenir\n- Mouvement rectiligne uniforme : vecteurs vitesse tous égaux, $\\Delta \\vec v = \\vec 0$.\n- $\\Delta \\vec v = \\vec 0$ signifie que les forces se compensent, pas qu’il n’y en a aucune.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Rectiligne uniforme.\n2. $v_2 = v_4 = 2{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n3. Deux flèches de $1{,}25$ cm.\n4. $\\Delta \\vec v_3 = \\vec 0$.\n5. Les forces se compensent.",
+   "titre": "Découverte - Le patineur",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLa chronophotographie représente les positions successives d’un patineur qui glisse sur une glace très lisse, enregistrées toutes les $\\tau = 0{,}20$ s. On assimile le patineur à un point.\n\n[IMAGE_1]\n\n1. Décrire le mouvement du patineur.\n2. Calculer la valeur de sa vitesse aux points $M_2$ et $M_4$.\n3. Représenter $\\vec v_2$ et $\\vec v_4$ avec l’échelle $1$ cm pour $2\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Que vaut le vecteur variation de vitesse $\\Delta \\vec v_3 = \\vec v_4 - \\vec v_2$ ?\n5. Que peut-on en déduire sur les forces qui s’exercent sur le patineur ?"
+  },
+  {
+   "id": 6285,
+   "question": "<!-- optitab:1 -->\nDeux chariots, initialement immobiles, roulent sans frottement sur un sol horizontal. On exerce sur chacun la même force horizontale $F = 200$ N pendant $0{,}50$ s. Le premier a une masse de $20$ kg, le second de $40$ kg.\n\n[IMAGE_1]\n\n1. Pourquoi peut-on dire que la somme des forces subies par chaque chariot vaut $200$ N ?\n2. Calculer la variation de vitesse du premier chariot.\n3. Calculer la variation de vitesse du second chariot et comparer.\n4. Quelle force faudrait-il exercer sur le second chariot pour qu’il atteigne la même vitesse que le premier dans la même durée ?\n5. Expliquer pourquoi on dit que la masse mesure l’inertie d’un système.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Somme des forces\n\n::: methode\nOn fait l’inventaire des forces, puis on cherche celles qui se compensent.\n:::\n\n::: etape Forces verticales\nLe poids et la réaction du sol se compensent : le chariot reste au sol.\n:::\n\n::: etape Forces horizontales\nSans frottement, la seule force horizontale est la poussée de $200$ N.\n:::\n\n::: resultat\nLa somme des forces se réduit à la poussée : $\\sum F = 200$ N, horizontale, dans le sens de la poussée.\n:::\n\n::: attention Erreur fréquente\nAjouter le poids à la poussée. Le poids, vertical, est compensé par la réaction du sol : il n’intervient pas dans le mouvement horizontal.\n:::\n\n## Question 2 : Premier chariot\n\n::: methode\n$\\Delta v = \\dfrac{\\sum F \\times \\Delta t}{m}$.\n:::\n\n::: etape Calcul\n$\\Delta v_1 = \\dfrac{200 \\times 0{,}50}{20} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\nLe premier chariot atteint $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par la masse au lieu de diviser. Plus la masse est grande, plus la variation de vitesse est petite.\n:::\n\n## Question 3 : Second chariot\n\n::: methode\nMême calcul avec $m = 40$ kg.\n:::\n\n::: etape Calcul\n$\\Delta v_2 = \\dfrac{200 \\times 0{,}50}{40} = 2{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe second chariot n’atteint que $2{,}5\\ \\mathrm{m\\cdot s^{-1}}$ : deux fois plus massif, il gagne deux fois moins de vitesse.\n:::\n\n::: attention Erreur fréquente\nPenser que les deux chariots gagnent la même vitesse parce qu’ils subissent la même force. La variation de vitesse dépend aussi de la masse.\n:::\n\n## Question 4 : Force nécessaire\n\n::: methode\n$\\sum F = m\\,\\dfrac{\\Delta v}{\\Delta t}$.\n:::\n\n::: etape Calcul\n$\\sum F = 40 \\times \\dfrac{5{,}0}{0{,}50} = 400$ N.\n:::\n\n::: resultat\nIl faudrait une force de $400$ N, deux fois plus grande.\n:::\n\n::: attention Erreur fréquente\nDoubler la durée au lieu de la force et conclure que c’est équivalent. La question impose la même durée de $0{,}50$ s.\n:::\n\n## Question 5 : L’inertie\n\n::: methode\nOn relie la masse à la difficulté de modifier la vitesse.\n:::\n\n::: etape Raisonnement\nPour une même force et une même durée, $\\Delta v$ est inversement proportionnel à $m$ : un système massif change difficilement de vitesse.\n:::\n\n::: resultat\nLa masse mesure la résistance d’un système aux changements de sa vitesse : c’est son inertie.\n:::\n\n::: attention Erreur fréquente\nConfondre inertie et poids. Dans l’espace, loin de toute planète, un objet massif n’a presque plus de poids, mais il est toujours aussi difficile à mettre en mouvement.\n:::\n\n::: retenir\n- $\\Delta v = \\sum F \\times \\Delta t / m$ : à force et durée égales, doubler la masse divise la variation de vitesse par deux.\n- La masse mesure l’inertie d’un système.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Poids et réaction se compensent ; seule reste la poussée.\n2. $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $2{,}5\\ \\mathrm{m\\cdot s^{-1}}$ : deux fois moins.\n4. $400$ N.\n5. La masse mesure la difficulté à changer de vitesse.",
+   "titre": "Entraînement - Deux chariots, une même force",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDeux chariots, initialement immobiles, roulent sans frottement sur un sol horizontal. On exerce sur chacun la même force horizontale $F = 200$ N pendant $0{,}50$ s. Le premier a une masse de $20$ kg, le second de $40$ kg.\n\n[IMAGE_1]\n\n1. Pourquoi peut-on dire que la somme des forces subies par chaque chariot vaut $200$ N ?\n2. Calculer la variation de vitesse du premier chariot.\n3. Calculer la variation de vitesse du second chariot et comparer.\n4. Quelle force faudrait-il exercer sur le second chariot pour qu’il atteigne la même vitesse que le premier dans la même durée ?\n5. Expliquer pourquoi on dit que la masse mesure l’inertie d’un système."
+  },
+  {
+   "id": 6287,
+   "question": "<!-- optitab:1 -->\nLa chronophotographie représente une balle de masse $m = 0{,}20$ kg lancée vers le haut et vers l’avant. Les positions sont enregistrées toutes les $\\tau = 0{,}10$ s.\n\n[IMAGE_1]\n\n| Position | $x$ (m) | $y$ (m) |\n|---|---|---|\n| $M_2$ | $0{,}60$ | $0{,}604$ |\n| $M_3$ | $0{,}90$ | $0{,}759$ |\n| $M_4$ | $1{,}20$ | $0{,}816$ |\n| $M_5$ | $1{,}50$ | $0{,}775$ |\n| $M_6$ | $1{,}80$ | $0{,}636$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer les coordonnées du vecteur vitesse $\\vec v_3$, puis sa valeur.\n2. Calculer les coordonnées de $\\vec v_5$, puis sa valeur.\n3. En déduire les coordonnées de $\\Delta \\vec v_4 = \\vec v_5 - \\vec v_3$. Décrire ce vecteur.\n4. Calculer $\\dfrac{\\Delta v}{\\Delta t}$ puis la somme des forces. Conclure.\n5. Que peut-on dire de la vitesse horizontale de la balle ? Pourquoi ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vecteur $\\vec v_3$\n\n::: methode\n$v_{3x} = \\dfrac{x_4 - x_2}{2\\tau}$ et $v_{3y} = \\dfrac{y_4 - y_2}{2\\tau}$.\n:::\n\n::: etape Coordonnées\n$v_{3x} = \\dfrac{1{,}20 - 0{,}60}{0{,}20} = 3{,}00\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_{3y} = \\dfrac{0{,}816 - 0{,}604}{0{,}20}$, soit $1{,}06\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Valeur\n$v_3 = \\sqrt{3{,}00^2 + 1{,}06^2} = 3{,}18\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$\\vec v_3$ : $(3{,}00\\ ;\\ 1{,}06)$, de valeur $3{,}18\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nCalculer la vitesse avec les seules coordonnées de $M_3$. Le vecteur vitesse en $M_3$ se calcule avec les positions qui l’encadrent, $M_2$ et $M_4$.\n:::\n\n## Question 2 : Vecteur $\\vec v_5$\n\n::: methode\nMême méthode avec $M_4$ et $M_6$.\n:::\n\n::: etape Coordonnées\n$v_{5x} = \\dfrac{1{,}80 - 1{,}20}{0{,}20} = 3{,}00\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_{5y} = \\dfrac{0{,}636 - 0{,}816}{0{,}20}$, soit $-0{,}90\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Valeur\n$v_5 = \\sqrt{3{,}00^2 + 0{,}90^2} = 3{,}13\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$\\vec v_5$ : $(3{,}00\\ ;\\ -0{,}90)$, de valeur $3{,}13\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe moins de $v_{5y}$. La balle redescend : sa vitesse verticale est négative.\n:::\n\n## Question 3 : Vecteur $\\Delta \\vec v_4$\n\n::: methode\nOn soustrait les coordonnées : $\\Delta \\vec v_4 = \\vec v_5 - \\vec v_3$.\n:::\n\n::: etape Calcul\n$\\Delta v_x = 3{,}00 - 3{,}00 = 0$ ; $\\Delta v_y = -0{,}90 - 1{,}06 = -1{,}96\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v_4 = (0\\ ;\\ -1{,}96)$ : vertical, vers le bas, de valeur $1{,}96\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $v_5 - v_3 = 3{,}13 - 3{,}18$. La différence des valeurs ne donne pas le vecteur $\\Delta \\vec v$ : il faut soustraire les coordonnées.\n:::\n\n## Question 4 : Somme des forces\n\n::: methode\n$\\Delta t = 2\\tau$ ; $\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$.\n:::\n\n::: etape Quotient\n$\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{1{,}96}{0{,}20} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: etape Force\n$\\sum F = 0{,}20 \\times 9{,}8 = 1{,}96$ N, verticale vers le bas ; le poids vaut $m g = 1{,}96$ N.\n:::\n\n::: resultat\nLa somme des forces est égale au poids : la balle est en chute libre, les frottements de l’air sont négligeables.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une force pousse la balle vers l’avant après le lancer. Une fois lâchée, la balle ne subit plus que son poids, vertical.\n:::\n\n## Question 5 : Vitesse horizontale\n\n::: methode\nOn compare $v_{3x}$ et $v_{5x}$, puis on relie le résultat à la direction des forces.\n:::\n\n::: etape Comparaison\n$v_{3x} = v_{5x} = 3{,}00\\ \\mathrm{m\\cdot s^{-1}}$ : la vitesse horizontale ne change pas.\n:::\n\n::: resultat\nLa vitesse horizontale reste constante, car aucune force horizontale ne s’exerce sur la balle : seul le poids, vertical, agit.\n:::\n\n::: attention Erreur fréquente\nCroire que la balle ralentit horizontalement en montant. Le poids ne modifie que la vitesse verticale.\n:::\n\n::: retenir\n- On calcule $\\vec v_i$ avec $M_{i-1}$ et $M_{i+1}$, puis $\\Delta \\vec v$ par soustraction des coordonnées.\n- En chute libre, $\\Delta \\vec v$ est vertical, vers le bas, et $\\Delta v / \\Delta t = g$ ; la vitesse horizontale est constante.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $(3{,}00\\ ;\\ 1{,}06)$ ; $3{,}18\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $(3{,}00\\ ;\\ -0{,}90)$ ; $3{,}13\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $(0\\ ;\\ -1{,}96)$ : vertical vers le bas.\n4. $9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ ; $\\sum F = 1{,}96$ N $= P$.\n5. Constante : aucune force horizontale.",
+   "titre": "Entraînement - La balle lancée",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLa chronophotographie représente une balle de masse $m = 0{,}20$ kg lancée vers le haut et vers l’avant. Les positions sont enregistrées toutes les $\\tau = 0{,}10$ s.\n\n[IMAGE_1]\n\n| Position | $x$ (m) | $y$ (m) |\n|---|---|---|\n| $M_2$ | $0{,}60$ | $0{,}604$ |\n| $M_3$ | $0{,}90$ | $0{,}759$ |\n| $M_4$ | $1{,}20$ | $0{,}816$ |\n| $M_5$ | $1{,}50$ | $0{,}775$ |\n| $M_6$ | $1{,}80$ | $0{,}636$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer les coordonnées du vecteur vitesse $\\vec v_3$, puis sa valeur.\n2. Calculer les coordonnées de $\\vec v_5$, puis sa valeur.\n3. En déduire les coordonnées de $\\Delta \\vec v_4 = \\vec v_5 - \\vec v_3$. Décrire ce vecteur.\n4. Calculer $\\dfrac{\\Delta v}{\\Delta t}$ puis la somme des forces. Conclure.\n5. Que peut-on dire de la vitesse horizontale de la balle ? Pourquoi ?"
+  },
+  {
+   "id": 6284,
+   "question": "<!-- optitab:1 -->\nUne voiture de masse $m = 1\\,200$ kg roule en ligne droite. Le conducteur freine : sa vitesse passe de $25$ à $15\\ \\mathrm{m\\cdot s^{-1}}$ en $\\Delta t = 2{,}0$ s.\n\n[IMAGE_1]\n\n1. Caractériser le vecteur variation de vitesse.\n2. Calculer la valeur de la somme des forces subies par la voiture et préciser son sens.\n3. Faire l’inventaire des forces qui s’exercent sur la voiture. Lesquelles se compensent ?\n4. Un camion de $2\\,400$ kg, roulant à $25\\ \\mathrm{m\\cdot s^{-1}}$, subit la même somme des forces pendant $2{,}0$ s. Quelle est sa vitesse ensuite ?\n5. Combien de temps faudrait-il à la voiture, avec la même somme des forces, pour s’arrêter à partir de $15\\ \\mathrm{m\\cdot s^{-1}}$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vecteur variation de vitesse\n\n::: methode\n$\\Delta \\vec v = \\vec v_2 - \\vec v_1$ ; en ligne droite, les deux vecteurs ont la même direction.\n:::\n\n::: etape Valeur\n$\\Delta v = 15 - 25 = -10\\ \\mathrm{m\\cdot s^{-1}}$ : le vecteur a une valeur de $10\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v$ a la direction du mouvement, il est dirigé vers l’arrière et vaut $10\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiriger $\\Delta \\vec v$ vers l’avant parce que la voiture avance. La voiture ralentit : sa vitesse diminue, et $\\Delta \\vec v$ est opposé au mouvement.\n:::\n\n## Question 2 : Somme des forces\n\n::: methode\n$\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$, dans le sens de $\\Delta \\vec v$.\n:::\n\n::: etape Calcul\n$\\sum F = 1\\,200 \\times \\dfrac{10}{2{,}0} = 6{,}0 \\times 10^{3}$ N.\n:::\n\n::: resultat\nLa somme des forces vaut $6{,}0 \\times 10^{3}$ N, dirigée vers l’arrière.\n:::\n\n::: attention Erreur fréquente\nOublier la masse et donner $\\dfrac{\\Delta v}{\\Delta t} = 5{,}0$ comme résultat. Cette grandeur s’exprime en $\\mathrm{m\\cdot s^{-2}}$ ; il faut la multiplier par la masse pour obtenir des newtons.\n:::\n\n## Question 3 : Inventaire des forces\n\n::: methode\nOn liste les actions à distance et de contact, puis on regarde lesquelles sont verticales et lesquelles sont horizontales.\n:::\n\n::: etape Forces verticales\nLe poids et la réaction de la route, verticale : elles se compensent, car la voiture ne monte ni ne descend.\n:::\n\n::: etape Forces horizontales\nLes frottements dus aux freins et à l’air, dirigés vers l’arrière : ce sont eux qui forment la somme des forces.\n:::\n\n::: resultat\nPoids et réaction verticale de la route se compensent ; les frottements, dirigés vers l’arrière, ne sont pas compensés.\n:::\n\n::: attention Erreur fréquente\nAjouter une « force du moteur » vers l’avant pendant le freinage. Le moteur ne propulse plus la voiture : seules les forces de freinage agissent horizontalement.\n:::\n\n## Question 4 : Le camion\n\n::: methode\n$\\Delta v = \\dfrac{\\sum F \\times \\Delta t}{m}$.\n:::\n\n::: etape Calcul\n$\\Delta v = \\dfrac{6{,}0 \\times 10^{3} \\times 2{,}0}{2\\,400} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\nLe camion ne perd que $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ : sa vitesse passe à $20\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une même force freine autant une voiture et un camion. Deux fois plus massif, le camion a deux fois plus d’inertie.\n:::\n\n## Question 5 : Durée d’arrêt\n\n::: methode\nÀ force constante, la vitesse diminue de la même quantité chaque seconde : $\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{\\sum F}{m}$.\n:::\n\n::: etape Calcul\nLa vitesse diminue de $\\dfrac{6{,}0 \\times 10^{3}}{1\\,200} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ par seconde ; pour perdre $15\\ \\mathrm{m\\cdot s^{-1}}$ : $\\dfrac{15}{5{,}0} = 3{,}0$ s.\n:::\n\n::: resultat\nLa voiture s’arrêterait $3{,}0$ s plus tard.\n:::\n\n::: attention Erreur fréquente\nProlonger la relation au-delà de l’arrêt et trouver une vitesse négative. Une fois arrêtée, la voiture ne repart pas en arrière : les frottements cessent.\n:::\n\n::: retenir\n- Au freinage, $\\Delta \\vec v$ et la somme des forces sont opposés au mouvement.\n- Pour une même force, la variation de vitesse est inversement proportionnelle à la masse.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\Delta \\vec v$ vers l’arrière, $10\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $\\sum F = 6{,}0 \\times 10^{3}$ N, vers l’arrière.\n3. Poids et réaction se compensent ; frottements vers l’arrière.\n4. $20\\ \\mathrm{m\\cdot s^{-1}}$.\n5. $3{,}0$ s.",
+   "titre": "Entraînement - Une voiture qui freine",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne voiture de masse $m = 1\\,200$ kg roule en ligne droite. Le conducteur freine : sa vitesse passe de $25$ à $15\\ \\mathrm{m\\cdot s^{-1}}$ en $\\Delta t = 2{,}0$ s.\n\n[IMAGE_1]\n\n1. Caractériser le vecteur variation de vitesse.\n2. Calculer la valeur de la somme des forces subies par la voiture et préciser son sens.\n3. Faire l’inventaire des forces qui s’exercent sur la voiture. Lesquelles se compensent ?\n4. Un camion de $2\\,400$ kg, roulant à $25\\ \\mathrm{m\\cdot s^{-1}}$, subit la même somme des forces pendant $2{,}0$ s. Quelle est sa vitesse ensuite ?\n5. Combien de temps faudrait-il à la voiture, avec la même somme des forces, pour s’arrêter à partir de $15\\ \\mathrm{m\\cdot s^{-1}}$ ?"
+  },
+  {
+   "id": 6286,
+   "question": "<!-- optitab:1 -->\nUn palet de masse $m = 0{,}10$ kg, relié à un point fixe $O$ par un fil, tourne sur une table horizontale à coussin d’air, sans frottement. Ses positions sont enregistrées toutes les $\\tau = 0{,}050$ s ; le rayon du cercle vaut $R = 0{,}50$ m et douze positions successives font exactement un tour.\n\n[IMAGE_1]\n\n1. Décrire le mouvement du palet.\n2. Montrer que $M_0M_2 = R$, puis calculer la valeur de la vitesse du palet.\n3. Construire le vecteur $\\Delta \\vec v_1 = \\vec v_2 - \\vec v_0$. Quelle est sa direction ?\n4. Calculer la valeur de $\\Delta \\vec v_1$, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n5. En déduire la somme des forces subies par le palet. Quelle force la fournit ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nature du mouvement\n\n::: methode\nOn regarde la trajectoire, puis les distances parcourues pendant des durées égales.\n:::\n\n::: etape Observation\nLes positions sont sur un cercle et régulièrement espacées.\n:::\n\n::: resultat\nLe mouvement est circulaire et uniforme : la valeur de la vitesse est constante.\n:::\n\n::: attention Erreur fréquente\nEn conclure que la vitesse est constante comme vecteur. Sa direction tourne en permanence.\n:::\n\n## Question 2 : Valeur de la vitesse\n\n::: methode\n$v = \\dfrac{M_{i-1}M_{i+1}}{2\\tau}$ ; on calcule $M_0M_2$ grâce à l’angle $\\widehat{M_0OM_2}$.\n:::\n\n::: etape La distance $M_0M_2$\nDouze positions par tour : deux intervalles correspondent à $\\dfrac{2}{12} \\times 360° = 60°$. Le triangle $OM_0M_2$, isocèle avec un angle de $60°$, est équilatéral : $M_0M_2 = R = 0{,}50$ m.\n:::\n\n::: etape Calcul\n$v_1 = \\dfrac{0{,}50}{2 \\times 0{,}050} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\nLa vitesse du palet vaut $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser le périmètre du cercle par $\\tau$. En $\\tau$, le palet ne parcourt qu’un douzième de tour.\n:::\n\n## Question 3 : Construction de $\\Delta \\vec v_1$\n\n::: methode\nOn reporte $\\vec v_0$ et $\\vec v_2$ à partir d’un même point, puis on joint leurs extrémités.\n:::\n\n::: etape Construction\n$\\vec v_0$ et $\\vec v_2$ ont la même longueur et font entre eux un angle de $60°$ ; le vecteur qui va de l’extrémité de $\\vec v_0$ à celle de $\\vec v_2$, reporté en $M_1$, pointe vers $O$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v_1$ est dirigé de $M_1$ vers le centre $O$ du cercle.\n:::\n\n::: attention Erreur fréquente\nPenser que $\\Delta \\vec v$ est nul parce que la valeur de la vitesse ne change pas. Sa direction change : $\\Delta \\vec v$ n’est pas nul.\n:::\n\n## Question 4 : Valeur de $\\Delta \\vec v_1$\n\n::: methode\nLes vecteurs $\\vec v_0$, $\\vec v_2$ et $\\Delta \\vec v_1$ forment un triangle ; on utilise l’angle de $60°$.\n:::\n\n::: etape Valeur\nDeux côtés de $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et un angle de $60°$ : le triangle est équilatéral, $\\Delta v = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Quotient\n$\\Delta t = 2\\tau = 0{,}10$ s : $\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{5{,}0}{0{,}10} = 50\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: resultat\n$\\Delta v = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $\\dfrac{\\Delta v}{\\Delta t} = 50\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\Delta t = \\tau$. Les vecteurs $\\vec v_0$ et $\\vec v_2$ correspondent à deux instants séparés de $2\\tau$.\n:::\n\n## Question 5 : Somme des forces\n\n::: methode\n$\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$, de même direction et de même sens que $\\Delta \\vec v$.\n:::\n\n::: etape Calcul\n$\\sum F = 0{,}10 \\times 50 = 5{,}0$ N, dirigée vers $O$.\n:::\n\n::: etape Origine\nLe poids et la réaction de la table, verticaux, se compensent. La seule force horizontale est la tension du fil, dirigée vers $O$.\n:::\n\n::: resultat\nLa somme des forces vaut $5{,}0$ N, dirigée vers le centre : c’est la tension du fil. Si le fil casse, le palet part en ligne droite.\n:::\n\n::: attention Erreur fréquente\nImaginer une force dirigée vers l’extérieur du cercle. La seule force horizontale tire le palet vers le centre ; c’est elle qui courbe sa trajectoire.\n:::\n\n::: retenir\n- Mouvement circulaire uniforme : valeur de la vitesse constante, mais $\\Delta \\vec v$ dirigé vers le centre.\n- La somme des forces est donc dirigée vers le centre du cercle.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Circulaire uniforme.\n2. $M_0M_2 = R$ ; $v = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $\\Delta \\vec v_1$ dirigé vers $O$.\n4. $\\Delta v = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ; $50\\ \\mathrm{m\\cdot s^{-2}}$.\n5. $5{,}0$ N vers $O$ : tension du fil.",
+   "titre": "Entraînement - Un mouvement circulaire uniforme",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn palet de masse $m = 0{,}10$ kg, relié à un point fixe $O$ par un fil, tourne sur une table horizontale à coussin d’air, sans frottement. Ses positions sont enregistrées toutes les $\\tau = 0{,}050$ s ; le rayon du cercle vaut $R = 0{,}50$ m et douze positions successives font exactement un tour.\n\n[IMAGE_1]\n\n1. Décrire le mouvement du palet.\n2. Montrer que $M_0M_2 = R$, puis calculer la valeur de la vitesse du palet.\n3. Construire le vecteur $\\Delta \\vec v_1 = \\vec v_2 - \\vec v_0$. Quelle est sa direction ?\n4. Calculer la valeur de $\\Delta \\vec v_1$, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n5. En déduire la somme des forces subies par le palet. Quelle force la fournit ?"
+  },
+  {
+   "id": 6289,
+   "question": "<!-- optitab:1 -->\nUn footballeur frappe un ballon immobile de masse $m = 0{,}43$ kg. Le contact entre le pied et le ballon dure $\\Delta t = 10$ ms ; le ballon quitte le pied à $25\\ \\mathrm{m\\cdot s^{-1}}$, horizontalement.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Caractériser le vecteur variation de vitesse du ballon pendant le contact.\n2. Calculer la valeur moyenne de la force exercée par le pied sur le ballon.\n3. Comparer cette force au poids du ballon. Conclure.\n4. Avec un contact deux fois plus long et la même vitesse finale, que deviendrait la force moyenne ? Pourquoi un gardien « accompagne »-t-il le ballon en l’arrêtant ?\n5. Une fois le ballon parti, quelle est la direction de $\\Delta \\vec v$ si l’on néglige l’air ? Que devient sa trajectoire ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Variation de vitesse\n\n::: methode\n$\\Delta \\vec v = \\vec v_{\\text{après}} - \\vec v_{\\text{avant}}$, avec $\\vec v_{\\text{avant}} = \\vec 0$.\n:::\n\n::: etape Calcul\n$\\Delta \\vec v = \\vec v_{\\text{après}}$ : horizontal, dans le sens de la frappe, de valeur $25\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$\\Delta \\vec v$ est horizontal, dirigé dans le sens de la frappe, et vaut $25\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPenser que $\\Delta v$ est nul parce que le ballon partait de l’arrêt. Partir de zéro et arriver à $25\\ \\mathrm{m\\cdot s^{-1}}$ est une variation de $25\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 2 : Force moyenne\n\n::: methode\n$\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$, avec $\\Delta t$ en secondes.\n:::\n\n::: etape Calcul\n$\\Delta t = 10$ ms $= 0{,}010$ s ; $F = 0{,}43 \\times \\dfrac{25}{0{,}010} = 1{,}1 \\times 10^{3}$ N.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe pied exerce une force moyenne d’environ $1{,}1 \\times 10^{3}$ N, dans le sens de la frappe.\n:::\n\n::: attention Erreur fréquente\nLaisser $\\Delta t = 10$ en millisecondes : on trouverait une force mille fois trop petite.\n:::\n\n## Question 3 : Comparaison avec le poids\n\n::: methode\n$P = m g$, puis rapport des deux forces.\n:::\n\n::: etape Calcul\n$P = 0{,}43 \\times 9{,}8 = 4{,}2$ N ; $\\dfrac{1{,}1 \\times 10^{3}}{4{,}2} \\approx 2{,}6 \\times 10^{2}$.\n:::\n\n::: resultat\nLa force du pied est environ $260$ fois plus grande que le poids : pendant le contact, on peut négliger le poids.\n:::\n\n::: attention Erreur fréquente\nNégliger le poids sans calcul. On le néglige seulement après avoir vérifié qu’il est beaucoup plus petit que les autres forces.\n:::\n\n## Question 4 : Un contact plus long\n\n::: methode\nÀ $\\Delta v$ et $m$ fixés, $F$ est inversement proportionnelle à $\\Delta t$.\n:::\n\n::: etape Calcul\nAvec $\\Delta t = 0{,}020$ s : $F = 0{,}43 \\times \\dfrac{25}{0{,}020} = 5{,}4 \\times 10^{2}$ N, deux fois moins.\n:::\n\n::: etape Le gardien\nEn reculant les bras pendant l’arrêt, le gardien allonge la durée du contact : la force exercée par le ballon sur ses mains, de même valeur que celle des mains sur le ballon, est plus faible.\n:::\n\n::: resultat\nDoubler la durée du contact divise la force moyenne par deux ; c’est pourquoi le gardien amortit le ballon.\n:::\n\n::: attention Erreur fréquente\nPenser que le gardien réduit la variation de vitesse du ballon. Le ballon passe toujours de $25\\ \\mathrm{m\\cdot s^{-1}}$ à zéro : c’est la durée qui change.\n:::\n\n## Question 5 : Après la frappe\n\n::: methode\nSans l’air, la seule force est le poids : $\\Delta \\vec v$ a sa direction.\n:::\n\n::: etape Raisonnement\n$\\Delta \\vec v$ est vertical, vers le bas : la vitesse horizontale reste constante, la vitesse verticale devient de plus en plus négative.\n:::\n\n::: resultat\n$\\Delta \\vec v$ est vertical vers le bas : la trajectoire du ballon s’incurve vers le sol.\n:::\n\n::: attention Erreur fréquente\nImaginer que la force du pied continue d’agir après le contact. Elle cesse dès que le ballon quitte le pied.\n:::\n\n::: retenir\n- Une grande variation de vitesse en une durée très courte demande une force très grande : $F \\approx m\\,\\Delta v / \\Delta t$.\n- Allonger la durée d’un choc diminue la force subie.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Horizontal, sens de la frappe, $25\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $F \\approx 1{,}1 \\times 10^{3}$ N.\n3. Environ $260$ fois le poids : poids négligeable.\n4. $5{,}4 \\times 10^{2}$ N ; le gardien allonge la durée du contact.\n5. Vertical vers le bas : la trajectoire s’incurve.",
+   "titre": "Problème - La frappe d’un ballon",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn footballeur frappe un ballon immobile de masse $m = 0{,}43$ kg. Le contact entre le pied et le ballon dure $\\Delta t = 10$ ms ; le ballon quitte le pied à $25\\ \\mathrm{m\\cdot s^{-1}}$, horizontalement.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Caractériser le vecteur variation de vitesse du ballon pendant le contact.\n2. Calculer la valeur moyenne de la force exercée par le pied sur le ballon.\n3. Comparer cette force au poids du ballon. Conclure.\n4. Avec un contact deux fois plus long et la même vitesse finale, que deviendrait la force moyenne ? Pourquoi un gardien « accompagne »-t-il le ballon en l’arrêtant ?\n5. Une fois le ballon parti, quelle est la direction de $\\Delta \\vec v$ si l’on néglige l’air ? Que devient sa trajectoire ?"
+  },
+  {
+   "id": 6288,
+   "question": "<!-- optitab:1 -->\nUn parachutiste de masse totale $m = 80$ kg saute d’un avion. Le graphique représente la valeur de sa vitesse verticale en fonction du temps ; il ouvre son parachute à $t = 25$ s. On note $\\vec f$ la force de frottement de l’air, verticale vers le haut.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Au tout début du saut, la courbe suit la droite en pointillés. Que vaut alors $\\dfrac{\\Delta v}{\\Delta t}$ ? Que peut-on dire des frottements ?\n2. On lit $v \\approx 16\\ \\mathrm{m\\cdot s^{-1}}$ à $t = 2{,}0$ s. Calculer $\\dfrac{\\Delta v}{\\Delta t}$ entre $0$ et $2{,}0$ s, puis la valeur moyenne des frottements.\n3. Au point B, la vitesse est constante. Calculer la valeur des frottements.\n4. Au point C, après l’ouverture du parachute, comment varie la vitesse ? Comparer $f$ et le poids.\n5. Représenter qualitativement les forces aux points A, B et C.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le début du saut\n\n::: methode\n$\\dfrac{\\Delta v}{\\Delta t}$ est la pente de la courbe $v(t)$ ; on la lit sur la droite en pointillés.\n:::\n\n::: etape Lecture\nLa droite passe par l’origine et par le point ($6$ s ; $58{,}8\\ \\mathrm{m\\cdot s^{-1}}$) : sa pente vaut $\\dfrac{58{,}8}{6} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: resultat\nAu début, $\\dfrac{\\Delta v}{\\Delta t} = g$ : la somme des forces se réduit au poids, les frottements sont négligeables tant que la vitesse est faible.\n:::\n\n::: attention Erreur fréquente\nLire la pente sur l’axe des vitesses seulement. Une pente se calcule toujours comme un quotient : variation de vitesse divisée par la durée.\n:::\n\n## Question 2 : Entre 0 et 2,0 s\n\n::: methode\n$\\dfrac{\\Delta v}{\\Delta t}$, puis $\\sum F = m\\,\\dfrac{\\Delta v}{\\Delta t} = P - f$.\n:::\n\n::: etape Quotient\n$\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{16 - 0}{2{,}0} = 8{,}0\\ \\mathrm{m\\cdot s^{-2}}$, un peu moins que $g$.\n:::\n\n::: etape Frottements\n$\\sum F = 80 \\times 8{,}0 = 640$ N ; $P = 80 \\times 9{,}8 = 784$ N ; $f = 784 - 640 = 1{,}4 \\times 10^{2}$ N.\n:::\n\n::: resultat\nEn moyenne sur ces deux secondes, les frottements valent déjà environ $1{,}4 \\times 10^{2}$ N : la vitesse augmente moins vite qu’en chute libre.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sum F = P + f$. Les frottements, vers le haut, s’opposent au poids : la somme vaut $P - f$ vers le bas.\n:::\n\n## Question 3 : Au point B\n\n::: methode\nVitesse constante en ligne droite : $\\Delta \\vec v = \\vec 0$, donc $\\sum \\vec F = \\vec 0$.\n:::\n\n::: etape Calcul\n$f = P = 80 \\times 9{,}8 = 7{,}8 \\times 10^{2}$ N.\n:::\n\n::: resultat\nAu point B, les frottements compensent exactement le poids : $f = 7{,}8 \\times 10^{2}$ N. La vitesse limite vaut environ $55\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nConclure que plus aucune force n’agit quand la vitesse est constante. Le poids et les frottements sont toujours là, mais se compensent.\n:::\n\n## Question 4 : Au point C\n\n::: methode\nOn lit le sens de variation de la vitesse, puis on en déduit le sens de $\\sum \\vec F$.\n:::\n\n::: etape Lecture\nAprès l’ouverture, la vitesse diminue fortement : $\\Delta \\vec v$ est dirigé vers le haut.\n:::\n\n::: resultat\nLa somme des forces est dirigée vers le haut : les frottements, très augmentés par le parachute, sont plus grands que le poids. Ensuite, une nouvelle vitesse limite, d’environ $5\\ \\mathrm{m\\cdot s^{-1}}$, est atteinte quand $f = P$.\n:::\n\n::: attention Erreur fréquente\nPenser que le parachutiste remonte parce que la somme des forces est vers le haut. Il descend toujours, mais de moins en moins vite.\n:::\n\n## Question 5 : Représentation des forces\n\n::: methode\nOn compare, à chaque point, les longueurs des vecteurs $\\vec P$ et $\\vec f$.\n:::\n\n::: etape Les trois points\nA : $\\vec f$ beaucoup plus petit que $\\vec P$. B : $\\vec f$ égal et opposé à $\\vec P$. C : $\\vec f$ plus grand que $\\vec P$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe poids est le même aux trois points ; seule la force de frottement change, faible en A, égale au poids en B, plus grande que lui en C.\n:::\n\n::: attention Erreur fréquente\nDessiner un poids plus petit quand la vitesse diminue. Le poids $m g$ ne dépend pas de la vitesse.\n:::\n\n::: retenir\n- La pente de la courbe $v(t)$ donne $\\Delta v / \\Delta t$, donc la somme des forces.\n- Vitesse limite : frottements et poids se compensent ; un ralentissement indique des frottements supérieurs au poids.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ : frottements négligeables.\n2. $8{,}0\\ \\mathrm{m\\cdot s^{-2}}$ ; $f \\approx 1{,}4 \\times 10^{2}$ N.\n3. $f = 7{,}8 \\times 10^{2}$ N.\n4. La vitesse diminue : $f > P$.\n5. A : $f \\ll P$ ; B : $f = P$ ; C : $f > P$.",
+   "titre": "Problème - Le saut en parachute",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn parachutiste de masse totale $m = 80$ kg saute d’un avion. Le graphique représente la valeur de sa vitesse verticale en fonction du temps ; il ouvre son parachute à $t = 25$ s. On note $\\vec f$ la force de frottement de l’air, verticale vers le haut.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Au tout début du saut, la courbe suit la droite en pointillés. Que vaut alors $\\dfrac{\\Delta v}{\\Delta t}$ ? Que peut-on dire des frottements ?\n2. On lit $v \\approx 16\\ \\mathrm{m\\cdot s^{-1}}$ à $t = 2{,}0$ s. Calculer $\\dfrac{\\Delta v}{\\Delta t}$ entre $0$ et $2{,}0$ s, puis la valeur moyenne des frottements.\n3. Au point B, la vitesse est constante. Calculer la valeur des frottements.\n4. Au point C, après l’ouverture du parachute, comment varie la vitesse ? Comparer $f$ et le poids.\n5. Représenter qualitativement les forces aux points A, B et C."
+  },
+  {
+   "id": 6290,
+   "question": "<!-- optitab:1 -->\nOn lâche une balle sans vitesse initiale depuis une hauteur de $20$ m. On néglige l’air. Pour prévoir son mouvement, on utilise le programme ci-dessous, avec un axe $(Oz)$ vertical orienté vers le haut et l’origine au sol.\n\n[IMAGE_1]\n\n```python\ng, dt = 9.8, 0.01\nv, z, t = 0.0, 20.0, 0.0\nwhile z > 0:\n    v = v - g * dt\n    z = z + v * dt\n    t = t + dt\nprint(round(t, 2), round(v, 1))\n```\n\nDonnée : la durée exacte de la chute vaut $2{,}02$ s.\n\n1. Que représentent les variables `v`, `z`, `t` et `dt` ? Quelles sont leurs valeurs initiales ?\n2. Justifier la ligne `v = v - g * dt` à l’aide de la relation entre forces et variation de vitesse.\n3. Justifier la ligne `z = z + v * dt`. Quand la boucle s’arrête-t-elle ?\n4. Le programme affiche la ligne ci-dessous. Interpréter ces deux nombres et les comparer à la chute réelle.\n5. La figure du corrigé compare une simulation faite avec `dt = 0.1` à la chute exacte. Que faudrait-il changer pour simuler la chute sur la Lune, où $g = 1{,}6\\ \\mathrm{N\\cdot kg^{-1}}$ ?\n\n```console\n2.02 -19.8\n```",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les variables\n\n::: methode\nOn lit la première affectation de chaque variable et la façon dont elle est modifiée dans la boucle.\n:::\n\n::: etape Signification\n`v` : vitesse verticale, en $\\mathrm{m\\cdot s^{-1}}$ ; `z` : altitude, en m ; `t` : temps écoulé, en s ; `dt` : pas de temps, en s.\n:::\n\n::: etape Valeurs initiales\n$v = 0$ (balle lâchée sans vitesse), $z = 20$ m, $t = 0$, $\\Delta t = 0{,}01$ s.\n:::\n\n::: resultat\n`v`, `z` et `t` décrivent l’état de la balle ; `dt` est la durée d’un pas de calcul, $0{,}01$ s.\n:::\n\n::: attention Erreur fréquente\nPrendre `dt` pour la durée totale de la chute. C’est la petite durée qui sépare deux calculs successifs.\n:::\n\n## Question 2 : Mise à jour de la vitesse\n\n::: methode\n$\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$ avec $\\sum \\vec F = m \\vec g$, vertical vers le bas.\n:::\n\n::: etape Raisonnement\n$\\dfrac{\\Delta v}{\\Delta t} = -g$ sur un axe orienté vers le haut ; pendant $\\Delta t$, la vitesse varie de $\\Delta v = -g\\,\\Delta t$.\n:::\n\n::: resultat\nLa ligne `v = v - g * dt` applique la relation approchée : à chaque pas, la vitesse diminue de $g\\,\\Delta t$, car le poids est dirigé vers le bas.\n:::\n\n::: attention Erreur fréquente\nÉcrire `v = v + g * dt` avec un axe orienté vers le haut. Le poids tire la balle vers le bas : la vitesse algébrique diminue.\n:::\n\n## Question 3 : Mise à jour de la position\n\n::: methode\nPendant une durée courte, le déplacement vaut la vitesse multipliée par la durée.\n:::\n\n::: etape Raisonnement\nPendant $\\Delta t$, l’altitude varie de $v\\,\\Delta t$, négatif puisque la balle descend.\n:::\n\n::: etape Arrêt\nLa boucle `while z > 0` se répète tant que la balle est au-dessus du sol ; elle s’arrête au premier pas où $z \\leq 0$.\n:::\n\n::: resultat\n`z = z + v * dt` fait avancer la position d’un pas ; la boucle s’arrête quand la balle atteint le sol.\n:::\n\n::: attention Erreur fréquente\nCroire que la boucle s’arrête au bout d’un nombre fixé de tours. Elle dépend de la condition `z > 0`.\n:::\n\n## Question 4 : Les résultats\n\n::: methode\nOn identifie ce qui est affiché, puis on compare à la valeur exacte.\n:::\n\n::: etape Interprétation\n$2{,}02$ : durée de la chute, en s ; $-19{,}8$ : vitesse à l’arrivée, en $\\mathrm{m\\cdot s^{-1}}$, négative car dirigée vers le bas.\n:::\n\n::: etape Comparaison\nLa durée simulée, $2{,}02$ s, est égale à la durée exacte à $0{,}01$ s près ; la vitesse exacte vaut $9{,}8 \\times 2{,}02 = 19{,}8\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\nLa balle met $2{,}02$ s pour tomber et touche le sol à $19{,}8\\ \\mathrm{m\\cdot s^{-1}}$ : avec un pas de $0{,}01$ s, la simulation retrouve la chute réelle.\n:::\n\n::: attention Erreur fréquente\nLire $-19{,}8$ comme une erreur. Le signe moins indique seulement que la vitesse est dirigée vers le bas, sur un axe orienté vers le haut.\n:::\n\n## Question 5 : Pas de temps et Lune\n\n::: methode\nOn compare la simulation grossière à la courbe exacte, puis on repère le paramètre qui dépend de l’astre.\n:::\n\n::: etape Pas de temps\nAvec `dt = 0.1`, les points suivent bien la courbe, mais s’en écartent un peu ; avec `dt = 0.01`, l’écart devient négligeable.\n:::\n\n[IMAGE_2]\n\n::: etape Sur la Lune\nIl suffit de remplacer `g, dt = 9.8, 0.01` par `g, dt = 1.6, 0.01` : la chute durerait $\\sqrt{\\dfrac{2 \\times 20}{1{,}6}} = 5{,}0$ s.\n:::\n\n::: resultat\nPlus le pas est petit, plus la simulation est fidèle ; pour la Lune, on change seulement la valeur de `g`, et la chute dure environ $5{,}0$ s.\n:::\n\n::: attention Erreur fréquente\nModifier aussi la hauteur ou la vitesse initiale. Seul le champ de pesanteur change d’un astre à l’autre.\n:::\n\n::: retenir\n- Une simulation applique la relation approchée pas à pas : $v \\leftarrow v + \\dfrac{\\sum F}{m}\\Delta t$, puis $z \\leftarrow z + v\\,\\Delta t$.\n- Plus le pas $\\Delta t$ est petit, plus la simulation est proche du mouvement réel.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Vitesse, altitude, temps, pas de temps ; $0$, $20$ m, $0$, $0{,}01$ s.\n2. $\\Delta v = -g\\,\\Delta t$ : le poids est vers le bas.\n3. $\\Delta z = v\\,\\Delta t$ ; arrêt quand $z \\leq 0$.\n4. Durée $2{,}02$ s, vitesse $19{,}8\\ \\mathrm{m\\cdot s^{-1}}$ vers le bas.\n5. Pas plus petit, plus précis ; changer `g` en `1.6` : environ $5{,}0$ s.",
+   "titre": "Problème - Simuler une chute avec Python",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn lâche une balle sans vitesse initiale depuis une hauteur de $20$ m. On néglige l’air. Pour prévoir son mouvement, on utilise le programme ci-dessous, avec un axe $(Oz)$ vertical orienté vers le haut et l’origine au sol.\n\n[IMAGE_1]\n\n```python\ng, dt = 9.8, 0.01\nv, z, t = 0.0, 20.0, 0.0\nwhile z > 0:\n    v = v - g * dt\n    z = z + v * dt\n    t = t + dt\nprint(round(t, 2), round(v, 1))\n```\n\nDonnée : la durée exacte de la chute vaut $2{,}02$ s.\n\n1. Que représentent les variables `v`, `z`, `t` et `dt` ? Quelles sont leurs valeurs initiales ?\n2. Justifier la ligne `v = v - g * dt` à l’aide de la relation entre forces et variation de vitesse.\n3. Justifier la ligne `z = z + v * dt`. Quand la boucle s’arrête-t-elle ?\n4. Le programme affiche la ligne ci-dessous. Interpréter ces deux nombres et les comparer à la chute réelle.\n5. La figure du corrigé compare une simulation faite avec `dt = 0.1` à la chute exacte. Que faudrait-il changer pour simuler la chute sur la Lune, où $g = 1{,}6\\ \\mathrm{N\\cdot kg^{-1}}$ ?\n\n```console\n2.02 -19.8\n```"
+  },
+  {
+   "id": 6291,
+   "question": "<!-- optitab:1 -->\nUne joueuse tire au panier. Une vidéo permet de relever les positions du centre du ballon toutes les $\\tau = 0{,}10$ s. Masse du ballon : $m = 0{,}60$ kg.\n\n[IMAGE_1]\n\n| Position | $x$ (m) | $y$ (m) |\n|---|---|---|\n| $M_2$ | $0{,}80$ | $2{,}804$ |\n| $M_3$ | $1{,}20$ | $3{,}059$ |\n| $M_4$ | $1{,}60$ | $3{,}216$ |\n| $M_5$ | $2{,}00$ | $3{,}275$ |\n| $M_6$ | $2{,}40$ | $3{,}236$ |\n| $M_7$ | $2{,}80$ | $3{,}099$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer les coordonnées de $\\vec v_3$ et sa valeur.\n2. Calculer les coordonnées de $\\vec v_5$ et sa valeur. Que se passe-t-il au voisinage de $M_5$ ?\n3. Calculer $\\Delta \\vec v_4 = \\vec v_5 - \\vec v_3$, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n4. En déduire la somme des forces et conclure sur l’action de l’air.\n5. À l’aide de la relation approchée, prévoir les coordonnées de $\\vec v_6$, puis les vérifier avec les positions.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vecteur $\\vec v_3$\n\n::: methode\n$v_{3x} = \\dfrac{x_4 - x_2}{2\\tau}$, $v_{3y} = \\dfrac{y_4 - y_2}{2\\tau}$.\n:::\n\n::: etape Coordonnées\n$v_{3x} = \\dfrac{1{,}60 - 0{,}80}{0{,}20} = 4{,}00\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_{3y} = \\dfrac{3{,}216 - 2{,}804}{0{,}20}$, soit $2{,}06\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Valeur\n$v_3 = \\sqrt{4{,}00^2 + 2{,}06^2} = 4{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$\\vec v_3$ : $(4{,}00\\ ;\\ 2{,}06)$ ; $v_3 = 4{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $\\tau$ au lieu de $2\\tau$ : on doublerait la vitesse.\n:::\n\n## Question 2 : Vecteur $\\vec v_5$\n\n::: methode\nMême méthode avec $M_4$ et $M_6$.\n:::\n\n::: etape Coordonnées\n$v_{5x} = \\dfrac{2{,}40 - 1{,}60}{0{,}20} = 4{,}00\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_{5y} = \\dfrac{3{,}236 - 3{,}216}{0{,}20}$, soit $0{,}10\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Interprétation\n$v_{5y}$ est presque nul : le ballon est près du sommet de sa trajectoire, sa vitesse est presque horizontale.\n:::\n\n::: resultat\n$\\vec v_5$ : $(4{,}00\\ ;\\ 0{,}10)$ ; $v_5 = 4{,}00\\ \\mathrm{m\\cdot s^{-1}}$ : le ballon passe par le sommet de sa trajectoire.\n:::\n\n::: attention Erreur fréquente\nConclure que la vitesse est nulle au sommet. Seule sa composante verticale s’annule ; la composante horizontale reste de $4{,}00\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Vecteur $\\Delta \\vec v_4$\n\n::: methode\nSoustraction des coordonnées, puis division par $\\Delta t = 2\\tau$.\n:::\n\n::: etape Calcul\n$\\Delta \\vec v_4 = (4{,}00 - 4{,}00\\ ;\\ 0{,}10 - 2{,}06)$, soit $(0\\ ;\\ -1{,}96)$.\n:::\n\n::: etape Quotient\n$\\dfrac{\\Delta v}{\\Delta t} = \\dfrac{1{,}96}{0{,}20} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\Delta \\vec v_4$ est vertical, vers le bas, de valeur $1{,}96\\ \\mathrm{m\\cdot s^{-1}}$ ; $\\dfrac{\\Delta v}{\\Delta t} = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\Delta t = \\tau$ : on trouverait $19{,}6\\ \\mathrm{m\\cdot s^{-2}}$, le double de $g$, ce qui devrait alerter.\n:::\n\n## Question 4 : Somme des forces\n\n::: methode\n$\\sum \\vec F \\approx m\\,\\dfrac{\\Delta \\vec v}{\\Delta t}$, puis comparaison avec le poids.\n:::\n\n::: etape Calcul\n$\\sum F = 0{,}60 \\times 9{,}8 = 5{,}9$ N, verticale vers le bas ; $P = m g = 5{,}9$ N.\n:::\n\n::: resultat\nLa somme des forces est égale au poids : l’action de l’air sur le ballon est négligeable pendant ce tir.\n:::\n\n::: attention Erreur fréquente\nAjouter une force « de lancer » dirigée vers le panier. Une fois le ballon lâché, seule la pesanteur agit, l’air étant négligeable.\n:::\n\n## Question 5 : Prévoir $\\vec v_6$\n\n::: methode\n$\\vec v(t + \\Delta t) \\approx \\vec v(t) + \\vec g\\,\\Delta t$, avec $\\Delta t = \\tau = 0{,}10$ s entre $M_5$ et $M_6$.\n:::\n\n::: etape Prévision\n$v_{6x} = 4{,}00\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_{6y} = 0{,}10 - 9{,}8 \\times 0{,}10 = -0{,}88\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape Vérification\nAvec les positions : $v_{6x} = \\dfrac{2{,}80 - 2{,}00}{0{,}20} = 4{,}00$ et $v_{6y} = \\dfrac{3{,}099 - 3{,}275}{0{,}20}$, soit $-0{,}88\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\nLa prévision $\\vec v_6 = (4{,}00\\ ;\\ -0{,}88)$ coïncide avec la mesure : la relation approchée décrit bien le mouvement.\n:::\n\n::: attention Erreur fréquente\nModifier aussi la composante horizontale. Le poids, vertical, ne change que $v_y$.\n:::\n\n::: retenir\n- Avec un tableau de positions, on calcule les vitesses par différences, puis $\\Delta \\vec v$ et la somme des forces.\n- La relation approchée permet aussi de prévoir la vitesse suivante : $\\vec v(t + \\Delta t) \\approx \\vec v(t) + \\dfrac{\\sum \\vec F}{m}\\Delta t$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $(4{,}00\\ ;\\ 2{,}06)$ ; $4{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $(4{,}00\\ ;\\ 0{,}10)$ ; sommet de la trajectoire.\n3. $(0\\ ;\\ -1{,}96)$ ; $9{,}8\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $\\sum F = 5{,}9$ N $= P$ : air négligeable.\n5. $\\vec v_6 = (4{,}00\\ ;\\ -0{,}88)$, confirmé par les positions.",
+   "titre": "Type bac - Analyse d’un tir au basket",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne joueuse tire au panier. Une vidéo permet de relever les positions du centre du ballon toutes les $\\tau = 0{,}10$ s. Masse du ballon : $m = 0{,}60$ kg.\n\n[IMAGE_1]\n\n| Position | $x$ (m) | $y$ (m) |\n|---|---|---|\n| $M_2$ | $0{,}80$ | $2{,}804$ |\n| $M_3$ | $1{,}20$ | $3{,}059$ |\n| $M_4$ | $1{,}60$ | $3{,}216$ |\n| $M_5$ | $2{,}00$ | $3{,}275$ |\n| $M_6$ | $2{,}40$ | $3{,}236$ |\n| $M_7$ | $2{,}80$ | $3{,}099$ |\n\nDonnée : $g = 9{,}8\\ \\mathrm{N\\cdot kg^{-1}}$.\n\n1. Calculer les coordonnées de $\\vec v_3$ et sa valeur.\n2. Calculer les coordonnées de $\\vec v_5$ et sa valeur. Que se passe-t-il au voisinage de $M_5$ ?\n3. Calculer $\\Delta \\vec v_4 = \\vec v_5 - \\vec v_3$, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n4. En déduire la somme des forces et conclure sur l’action de l’air.\n5. À l’aide de la relation approchée, prévoir les coordonnées de $\\vec v_6$, puis les vérifier avec les positions."
+  },
+  {
+   "id": 6292,
+   "question": "<!-- optitab:1 -->\nAu curling, une pierre de masse $m = 19$ kg glisse en ligne droite sur la glace après avoir été lâchée. Ses positions sont enregistrées toutes les $\\tau = 0{,}50$ s.\n\n[IMAGE_1]\n\n| Position | $x$ (m) |\n|---|---|\n| $M_0$ | $0$ |\n| $M_1$ | $0{,}975$ |\n| $M_2$ | $1{,}900$ |\n| $M_3$ | $2{,}775$ |\n| $M_4$ | $3{,}600$ |\n| $M_5$ | $4{,}375$ |\n| $M_6$ | $5{,}100$ |\n\n1. Décrire le mouvement de la pierre.\n2. Calculer la valeur de la vitesse en $M_1$ et en $M_5$.\n3. Calculer la variation de vitesse entre ces deux instants, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n4. En déduire la somme des forces et identifier la force responsable.\n5. Combien de temps la pierre mettra-t-elle encore à s’arrêter après $M_5$ ? Pourquoi les joueurs balaient-ils la glace devant elle ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nature du mouvement\n\n::: methode\nOn calcule les distances parcourues pendant chaque intervalle $\\tau$.\n:::\n\n::: etape Distances\n$0{,}975$ ; $0{,}925$ ; $0{,}875$ ; $0{,}825$ ; $0{,}775$ ; $0{,}725$ m : elles diminuent régulièrement, de $0{,}050$ m à chaque intervalle.\n:::\n\n::: resultat\nLe mouvement est rectiligne et ralenti.\n:::\n\n::: attention Erreur fréquente\nJuger le mouvement uniforme parce que les écarts varient peu. Les distances diminuent à chaque intervalle : la vitesse décroît.\n:::\n\n## Question 2 : Vitesses\n\n::: methode\n$v_i = \\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$.\n:::\n\n::: etape En $M_1$\n$v_1 = \\dfrac{1{,}900 - 0}{1{,}0} = 1{,}90\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape En $M_5$\n$v_5 = \\dfrac{5{,}100 - 3{,}600}{1{,}0} = 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v_1 = 1{,}90\\ \\mathrm{m\\cdot s^{-1}}$ et $v_5 = 1{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $2\\tau = 0{,}50$ s. Ici $\\tau = 0{,}50$ s, donc $2\\tau = 1{,}0$ s.\n:::\n\n## Question 3 : Variation de vitesse\n\n::: methode\n$\\Delta v = v_5 - v_1$ ; entre $M_1$ et $M_5$ s’écoulent $4\\tau$.\n:::\n\n::: etape Calcul\n$\\Delta v = 1{,}50 - 1{,}90 = -0{,}40\\ \\mathrm{m\\cdot s^{-1}}$ pendant $\\Delta t = 4 \\times 0{,}50 = 2{,}0$ s.\n:::\n\n::: etape Quotient\n$\\dfrac{|\\Delta v|}{\\Delta t} = \\dfrac{0{,}40}{2{,}0} = 0{,}20\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa vitesse diminue de $0{,}40\\ \\mathrm{m\\cdot s^{-1}}$ en $2{,}0$ s : $\\Delta \\vec v$ est opposé au mouvement, et $\\dfrac{\\Delta v}{\\Delta t} = 0{,}20\\ \\mathrm{m\\cdot s^{-2}}$ en valeur.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\Delta t = 2\\tau$ entre $M_1$ et $M_5$. On compte les intervalles : il y en a quatre.\n:::\n\n## Question 4 : Somme des forces\n\n::: methode\n$\\sum F \\approx m\\,\\dfrac{\\Delta v}{\\Delta t}$, dans le sens de $\\Delta \\vec v$.\n:::\n\n::: etape Calcul\n$\\sum F = 19 \\times 0{,}20 = 3{,}8$ N, vers l’arrière.\n:::\n\n::: etape Identification\nLe poids et la réaction verticale de la glace se compensent ; il reste les frottements de la glace et de l’air, opposés au mouvement.\n:::\n\n::: resultat\nLa somme des forces vaut $3{,}8$ N, opposée au mouvement : ce sont les frottements, très faibles devant le poids, $1{,}9 \\times 10^{2}$ N.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une force pousse encore la pierre vers l’avant. La joueuse l’a lâchée : plus rien ne la propulse, seuls les frottements agissent horizontalement.\n:::\n\n## Question 5 : Arrêt et balayage\n\n::: methode\nÀ force constante, la vitesse diminue de la même quantité chaque seconde.\n:::\n\n::: etape Durée\nElle perd $0{,}20\\ \\mathrm{m\\cdot s^{-1}}$ par seconde : pour perdre $1{,}50\\ \\mathrm{m\\cdot s^{-1}}$, il faut $\\dfrac{1{,}50}{0{,}20} = 7{,}5$ s.\n:::\n\n::: etape Balayage\nEn balayant, les joueurs font fondre une fine pellicule de glace : les frottements diminuent, la pierre ralentit moins et va plus loin.\n:::\n\n::: resultat\nLa pierre s’arrêtera environ $7{,}5$ s après $M_5$ ; le balayage réduit les frottements et allonge sa course.\n:::\n\n::: attention Erreur fréquente\nCroire que le balayage pousse la pierre. Les balais ne la touchent pas : ils modifient seulement la glace.\n:::\n\n::: retenir\n- Un mouvement rectiligne ralenti a un $\\Delta \\vec v$ opposé à la vitesse : la somme des forces s’oppose au mouvement.\n- On compte les intervalles $\\tau$ pour obtenir la durée $\\Delta t$ entre deux positions.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Rectiligne ralenti.\n2. $1{,}90$ et $1{,}50\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $-0{,}40\\ \\mathrm{m\\cdot s^{-1}}$ en $2{,}0$ s ; $0{,}20\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $3{,}8$ N vers l’arrière : frottements.\n5. Environ $7{,}5$ s ; balayer réduit les frottements.",
+   "titre": "Type bac - La pierre de curling",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nAu curling, une pierre de masse $m = 19$ kg glisse en ligne droite sur la glace après avoir été lâchée. Ses positions sont enregistrées toutes les $\\tau = 0{,}50$ s.\n\n[IMAGE_1]\n\n| Position | $x$ (m) |\n|---|---|\n| $M_0$ | $0$ |\n| $M_1$ | $0{,}975$ |\n| $M_2$ | $1{,}900$ |\n| $M_3$ | $2{,}775$ |\n| $M_4$ | $3{,}600$ |\n| $M_5$ | $4{,}375$ |\n| $M_6$ | $5{,}100$ |\n\n1. Décrire le mouvement de la pierre.\n2. Calculer la valeur de la vitesse en $M_1$ et en $M_5$.\n3. Calculer la variation de vitesse entre ces deux instants, puis $\\dfrac{\\Delta v}{\\Delta t}$.\n4. En déduire la somme des forces et identifier la force responsable.\n5. Combien de temps la pierre mettra-t-elle encore à s’arrêter après $M_5$ ? Pourquoi les joueurs balaient-ils la glace devant elle ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 2625,
+   "proprietaire": 492,
+   "position": 1,
+   "image": "cours_images/v1_n490_co492_1_c_chrono.png",
+   "legende": null,
+   "alt_text": "Chronophotographie d’une balle lancée vers le haut et vers l’avant, positions toutes les 0,10 s, échelle 0,50 m ; vecteurs vitesse en M3 et M6, tangents à la trajectoire",
+   "title_text": "",
+   "width": 430,
+   "height": 224
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2626,
+   "proprietaire": 492,
+   "position": 2,
+   "image": "cours_images/v1_n490_co492_2_c_delta_v.png",
+   "legende": null,
+   "alt_text": "Construction : vecteurs v3 et v5 tracés depuis un même point O ; Δv4, de l’extrémité de v3 à celle de v5, vertical vers le bas",
+   "title_text": "",
+   "width": 271,
+   "height": 163
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2627,
+   "proprietaire": 492,
+   "position": 3,
+   "image": "cours_images/v1_n490_co492_3_c_effets.png",
+   "legende": null,
+   "alt_text": "Effet d’une force sur la vitesse : somme nulle, vitesse constante ; force dans le sens du mouvement, vitesse qui augmente ; force opposée, vitesse qui diminue ; force perpendiculaire, direction qui change",
+   "title_text": "",
+   "width": 457,
+   "height": 296
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2628,
+   "proprietaire": 492,
+   "position": 4,
+   "image": "cours_images/v1_n490_co492_4_c_circulaire.png",
+   "legende": null,
+   "alt_text": "Mouvement circulaire uniforme : douze positions sur un cercle de centre O ; vecteurs vitesse en M0 et M2, tangents ; Δv1 dirigé vers le centre",
+   "title_text": "",
+   "width": 336,
+   "height": 216
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 867,
+   "proprietaire": 430,
+   "position": 1,
+   "image": "synthesis_images/v1_n490_fi430_1_c_effets.png",
+   "legende": null,
+   "alt_text": "Effet d’une force sur la vitesse : somme nulle, vitesse constante ; force dans le sens du mouvement, vitesse qui augmente ; force opposée, vitesse qui diminue ; force perpendiculaire, direction qui change",
+   "title_text": "",
+   "width": 457,
+   "height": 296
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8870,
+   "proprietaire": 6282,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6282_1_en2_vecteurs.png",
+   "legende": null,
+   "alt_text": "Quadrillage : vecteurs vitesse v1 de coordonnées (4 ; 0) et v2 de coordonnées (3 ; 2), tracés depuis O",
+   "title_text": "",
+   "width": 304,
+   "height": 212
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8871,
+   "proprietaire": 6282,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6282_2_ex2_cor.png",
+   "legende": null,
+   "alt_text": "Construction de Δv = v2 − v1, de l’extrémité de v1 à celle de v2 : coordonnées (−1 ; 2)",
+   "title_text": "",
+   "width": 304,
+   "height": 212
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8872,
+   "proprietaire": 6283,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6283_1_en3_chute.png",
+   "legende": null,
+   "alt_text": "Chronophotographie verticale d’une bille lâchée, positions M0 à M5 toutes les 0,050 s, de plus en plus espacées",
+   "title_text": "",
+   "width": 290,
+   "height": 363
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8873,
+   "proprietaire": 6283,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6283_2_ex3_cor.png",
+   "legende": null,
+   "alt_text": "Chute de la bille : vecteurs vitesse verticaux vers le bas, 0,98 m/s en M2 et 1,96 m/s en M4",
+   "title_text": "",
+   "width": 290,
+   "height": 363
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8868,
+   "proprietaire": 6281,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6281_1_en1_patineur.png",
+   "legende": null,
+   "alt_text": "Positions alignées et régulièrement espacées d’un patineur, toutes les 0,20 s, échelle 0,50 m",
+   "title_text": "",
+   "width": 366,
+   "height": 90
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8869,
+   "proprietaire": 6281,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6281_2_ex1_cor.png",
+   "legende": null,
+   "alt_text": "Patineur : vecteurs vitesse identiques en M2 et M4, de 1,25 cm (1 cm pour 2 m/s) ; Δv nul",
+   "title_text": "",
+   "width": 390,
+   "height": 120
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8876,
+   "proprietaire": 6285,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6285_1_en5_chariots.png",
+   "legende": null,
+   "alt_text": "Deux chariots de 20 kg et 40 kg poussés par la même force de 200 N pendant 0,50 s",
+   "title_text": "",
+   "width": 306,
+   "height": 158
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8877,
+   "proprietaire": 6285,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6285_2_ex5_cor.png",
+   "legende": null,
+   "alt_text": "Variations de vitesse : 5,0 m/s pour le chariot de 20 kg, 2,5 m/s pour celui de 40 kg",
+   "title_text": "",
+   "width": 380,
+   "height": 158
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8880,
+   "proprietaire": 6287,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6287_1_en7_parabole.png",
+   "legende": null,
+   "alt_text": "Chronophotographie d’une balle lancée vers le haut et vers l’avant, positions toutes les 0,10 s, échelle 0,50 m",
+   "title_text": "",
+   "width": 394,
+   "height": 194
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8881,
+   "proprietaire": 6287,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6287_2_ex7_cor.png",
+   "legende": null,
+   "alt_text": "Chronophotographie d’une balle lancée vers le haut et vers l’avant, positions toutes les 0,10 s, échelle 0,50 m ; vecteurs v3 et v5, et Δv4 vertical vers le bas en M4",
+   "title_text": "",
+   "width": 430,
+   "height": 224
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8874,
+   "proprietaire": 6284,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6284_1_en4_voiture.png",
+   "legende": null,
+   "alt_text": "Voiture à deux instants séparés de 2,0 s : vecteur vitesse de 25 m/s puis de 15 m/s, échelle 1 cm pour 5 m/s",
+   "title_text": "",
+   "width": 390,
+   "height": 144
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8875,
+   "proprietaire": 6284,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6284_2_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Freinage : Δv de 10 m/s dirigé vers l’arrière, somme des forces vers l’arrière",
+   "title_text": "",
+   "width": 485,
+   "height": 166
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8878,
+   "proprietaire": 6286,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6286_1_en6_cercle.png",
+   "legende": null,
+   "alt_text": "Palet en mouvement circulaire uniforme : douze positions sur un cercle de centre O, vecteurs vitesse en M0 et M2",
+   "title_text": "",
+   "width": 218,
+   "height": 216
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8879,
+   "proprietaire": 6286,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6286_2_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Construction de Δv1 = v2 − v0 placé en M1, dirigé vers le centre O",
+   "title_text": "",
+   "width": 336,
+   "height": 216
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8884,
+   "proprietaire": 6289,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6289_1_en9_frappe.png",
+   "legende": null,
+   "alt_text": "Ballon immobile frappé par un pied, puis ballon partant à 25 m/s après un contact de 10 ms",
+   "title_text": "",
+   "width": 406,
+   "height": 90
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8885,
+   "proprietaire": 6289,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6289_2_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Force moyenne du pied sur le ballon, dans le sens de la frappe",
+   "title_text": "",
+   "width": 406,
+   "height": 92
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8882,
+   "proprietaire": 6288,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6288_1_en8_vt.png",
+   "legende": null,
+   "alt_text": "Vitesse d’un parachutiste en fonction du temps : montée rapide, palier vers 55 m/s, chute brutale à l’ouverture du parachute à 25 s puis palier vers 5 m/s ; points A, B, C",
+   "title_text": "",
+   "width": 480,
+   "height": 296
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8883,
+   "proprietaire": 6288,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6288_2_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Forces sur le parachutiste : en A, frottements faibles devant le poids ; en B, frottements égaux au poids ; en C, frottements supérieurs au poids",
+   "title_text": "",
+   "width": 460,
+   "height": 294
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8886,
+   "proprietaire": 6290,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6290_1_en10_balle.png",
+   "legende": null,
+   "alt_text": "Balle tenue à 20 m au-dessus du sol avant d’être lâchée ; axe z vertical vers le haut, origine au sol",
+   "title_text": "",
+   "width": 199,
+   "height": 205
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8887,
+   "proprietaire": 6290,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6290_2_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Altitude en fonction du temps : courbe de la chute libre exacte et points de la simulation avec un pas de 0,1 s",
+   "title_text": "",
+   "width": 437,
+   "height": 295
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8888,
+   "proprietaire": 6291,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6291_1_en11_basket.png",
+   "legende": null,
+   "alt_text": "Chronophotographie d’un tir au basket : positions du ballon toutes les 0,10 s, panier à droite",
+   "title_text": "",
+   "width": 366,
+   "height": 318
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8889,
+   "proprietaire": 6291,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6291_2_ex11_cor.png",
+   "legende": null,
+   "alt_text": "Tir au basket : vecteurs vitesse v3 et v5 et Δv4 vertical vers le bas",
+   "title_text": "",
+   "width": 431,
+   "height": 334
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8890,
+   "proprietaire": 6292,
+   "position": 1,
+   "image": "exercice_images/v1_n490_ex6292_1_en12_curling.png",
+   "legende": null,
+   "alt_text": "Positions d’une pierre de curling sur la glace, toutes les 0,50 s, de plus en plus rapprochées",
+   "title_text": "",
+   "width": 408,
+   "height": 90
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8891,
+   "proprietaire": 6292,
+   "position": 2,
+   "image": "exercice_images/v1_n490_ex6292_2_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Curling : vecteurs vitesse v1 (1,90 m/s) et v5 (1,50 m/s), et Δv de 0,40 m/s dirigé vers l’arrière",
+   "title_text": "",
+   "width": 306,
+   "height": 150
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

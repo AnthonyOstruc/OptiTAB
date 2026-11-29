@@ -980,3 +980,88 @@ FIGURES["ex3023_enonce"] = ex3023(False)
 FIGURES["ex3023_corrige"] = ex3023(True)
 
 # FIN
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ====================================================================== REPRISE DES SCHÉMAS (17/11)
+def cours_demontrer():
+    """KLMN (diagonales de même milieu I) et un trapèze isocèle (une seule paire de côtés égaux)."""
+    F = Fig(0.36)
+    I = (0.0, 0.0)
+    K, L, M, N = pol(I, 3, 200), pol(I, 5, 285), pol(I, 3, 20), pol(I, 5, 105)
+    F.fill([K, L, M, N])
+    F.poly([K, L, M, N])
+    F.seg(K, M, "diag")
+    F.seg(L, N, "diag")
+    F.tick(I, K, 1, VE)
+    F.tick(I, M, 1, VE)
+    F.tick(I, L, 2, VE)
+    F.tick(I, N, 2, VE)
+    F.pts({"K": K, "L": L, "M": M, "N": N}, None, g=I)
+    F.pt(I, "I", 152, coul=VE, d=0.17)
+    F.add(r"\node[anchor=north,text=otGreenDark,align=center] at (0,-2.2) {$I$ milieu des deux diagonales :\\parallélogramme};")
+    dx = 13.0
+    A, B, C, Dd = (dx - 4, -2.0), (dx + 4, -2.0), (dx + 2, 2.4), (dx - 2, 2.4)
+    F.fill([A, B, C, Dd], "otOrange!12")
+    F.poly([A, B, C, Dd])
+    F.tick(A, Dd, 1, OR)
+    F.tick(B, C, 1, OR)
+    F.pts({"A": A, "B": B, "C": C, "D": Dd}, {"A": 225, "B": 315, "C": 45, "D": 135})
+    F.add(r"\node[anchor=north,text=otOrange!90!black,align=center] at (%s,-2.2) {$AD = BC$ seulement :\\pas un parallélogramme};" % f(F.T((dx, 0))[0]))
+    return F.code()
+
+
+def cours_dm2():
+    u = .3
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(10 * u), f(10 * u)),
+         r"\fill[otOrange!45] (0,%s) rectangle (%s,%s);" % (f(9 * u), f(u), f(10 * u)),
+         r"\draw[otNavy!45,line width=.3pt,step=%s] (0,0) grid (%s,%s);" % (f(u), f(10 * u), f(10 * u)),
+         r"\draw[otNavy,line width=.9pt] (0,0) rectangle (%s,%s);" % (f(10 * u), f(10 * u)),
+         r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(10 * u),
+         r"\node[anchor=north,text=otInk] at (%s,-.38) {$1$ dm $= 10$ cm};" % f(5 * u),
+         r"\draw[otOrange!90!black,line width=.7pt,-{Stealth[length=2mm]}] (-.75,%s) -- (-.08,%s);" % (f(9.5 * u), f(9.5 * u)),
+         r"\node[anchor=east,text=otOrange!90!black,align=right] at (-.8,%s) {$1$ cm²};" % f(9.5 * u),
+         r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {$1$ dm² $= 10 \times 10$\\$= 100$ cm²\\[4pt]et non $10$ cm²};" % (f(10 * u + .35), f(5 * u)),
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def cours_logo():
+    F = Fig(0.8)
+    O = (2.0, 2.0)
+    F.fill([(0, 0), (4, 0), (4, 4), (0, 4)])
+    F.poly([(0, 0), (4, 0), (4, 4), (0, 4)])
+    F.add(r"\filldraw[fill=white,draw=otNavy,line width=.9pt] %s circle (%s);" % (F.P(O), f(1 * F.k)))
+    F.pt(O, None)
+    F.seg(O, (3.0, 2.0), "otNavy,line width=.8pt")
+    F.add(r"\node[lab,anchor=north] at %s {\small $1$ cm};" % F.Q((F.T(O)[0] + .3, F.T(O)[1] - .1)))
+    F.add(r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(4 * F.k))
+    F.add(r"\node[lab,anchor=north] at (%s,-.4) {$4$ cm};" % f(2 * F.k))
+    F.add(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {carré : $4 \times 4 = 16$ cm²\\trou : $\pi \times 1^2 \approx 3{,}14$ cm²\\[3pt]logo : $16 - \pi \approx 12{,}86$ cm²};" % (f(4 * F.k + .4), f(2 * F.k)))
+    return F.code()
+
+
+def ex3040_q3():
+    u = 1.2
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for i in range(2):
+        for j in range(2):
+            s.append(r"\filldraw[fill=otGreen!22,draw=otGreenDark,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (f(i * u), f(j * u), f((i + 1) * u), f((j + 1) * u)))
+            s.append(r"\node[text=otGreenDark,font=\small] at (%s,%s) {dalle};" % (f((i + .5) * u), f((j + .5) * u)))
+    s += [r"\draw[otNavy,line width=1.1pt] (0,0) rectangle (%s,%s);" % (f(2 * u), f(2 * u)),
+          r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(u),
+          r"\node[anchor=north,text=otInk] at (%s,-.38) {$50$ cm};" % f(u / 2),
+          r"\draw[cote] (%s,-.3) -- (%s,-.3);" % (f(u), f(2 * u)),
+          r"\node[anchor=north,text=otInk] at (%s,-.38) {$50$ cm};" % f(1.5 * u),
+          r"\draw[cote] (-.3,0) -- (-.3,%s);" % f(2 * u),
+          r"\node[anchor=east,text=otInk] at (-.38,%s) {$1$ m};" % f(u),
+          r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {$1$ m² $= 4$ dalles\\[3pt]$18$ m² : $18 \times 4 = 72$ dalles\\[3pt](c'est aussi $18 \div 0{,}25 = 72$)};" % (f(2 * u + .4), f(u)),
+          r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["cours_demontrer"] = cours_demontrer()
+FIGURES["cours_dm2"] = cours_dm2()
+FIGURES["cours_logo"] = cours_logo()
+FIGURES["ex3040_q3_corrige"] = ex3040_q3()

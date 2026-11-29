@@ -202,9 +202,10 @@ def nom_dessous(x, y, texte, coul=NAVY, h=.62):
 
 
 def loupe(X1, a, b, y_haut, y_bas, X2):
-    """Pointillés reliant l'intervalle [a ; b] de la droite du haut à la droite agrandie."""
-    return (r"\draw[loupe] (%s,%s) -- (%s,%s);" % (f(X1(a)), f(y_haut - .2), f(X2(a)), f(y_bas + .2)) + "\n"
-            + r"\draw[loupe] (%s,%s) -- (%s,%s);" % (f(X1(b)), f(y_haut - .2), f(X2(b)), f(y_bas + .2)))
+    """Pointillés reliant l'intervalle [a ; b] de la droite du haut à la droite agrandie.
+    Ils partent sous la ligne des nombres de la droite du haut, pour ne jamais traverser un nombre."""
+    return (r"\draw[loupe] (%s,%s) -- (%s,%s);" % (f(X1(a)), f(y_haut - .62), f(X2(a)), f(y_bas + .2)) + "\n"
+            + r"\draw[loupe] (%s,%s) -- (%s,%s);" % (f(X1(b)), f(y_haut - .62), f(X2(b)), f(y_bas + .2)))
 
 
 # ===================================================================== chiffre et « nombre de »
@@ -375,3 +376,59 @@ FIGURES["ex3177_regle_corrige"] = regle_3177(True)
 # ===================================================================== 3181 : synthèse
 FIGURES["ex3181_entiers_corrige"] = fig_tableau_entiers("2009040000", VERT)
 FIGURES["ex3181_decimal_corrige"] = fig_tableau_decimal(["", "", "3", "4", "0", "8"], VERT)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def tableau_masses(lignes, notes):
+    """lignes : (étiquette, [kg, centaines de g, dizaines de g, g], couleur)."""
+    w, h = 1.25, .62
+    tetes = [r"kg", r"$100$ g", r"$10$ g", r"$1$ g"]
+    s = [r"\begin{tikzpicture}"]
+    s.append(r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(4 * w), f(h)))
+    for j, t in enumerate(tetes):
+        s.append(r"\node[entete] at (%s,%s) {%s};" % (f((j + .5) * w), f(h / 2), t))
+    s.append(r"\node[petit,text=otMuted,anchor=south] at (%s,%s) {un gramme = un millième de kilogramme};" % (f(2 * w), f(h + .08)))
+    for i, (et, ch, c) in enumerate(lignes):
+        y = -(i + 1) * h
+        for j in range(4):
+            s.append(r"\draw[otNavy!45,line width=.5pt] (%s,%s) rectangle (%s,%s);" % (f(j * w), f(y), f((j + 1) * w), f(y + h)))
+            if ch[j] != "":
+                s.append(r"\node[text=%s,font=\large] (m%d%d) at (%s,%s) {$%s$};" % (c, i, j, f((j + .5) * w), f(y + h / 2), ch[j]))
+        s.append(r"\node[text=%s,font=\large,anchor=base west,inner sep=0pt] at ([xshift=-1pt]m%d0.base east) {$,$};" % (c, i))
+        s.append(r"\node[anchor=east,text=%s,inner sep=1pt] at (-.15,%s) {%s};" % (c, f(y + h / 2), et))
+    s.append(r"\draw[otNavy,line width=1.2pt] (%s,%s) -- (%s,%s);" % (f(w), f(-len(lignes) * h), f(w), f(h)))
+    for k, (t, c) in enumerate(notes):
+        s.append(r"\node[anchor=north,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (c, f(2 * w), f(-len(lignes) * h - .2 - .55 * k), t))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_mesures"] = tableau_masses([(r"$4$ kg $60$ g", ["4", "0", "6", "0"], VERT)],
+                                          [(r"$4$ kg $60$ g $= 4\,060$ g $= 4{,}060$ kg $= 4{,}06$ kg", VERT)])
+FIGURES["ex3169_q4_corrige"] = fig_tableau_decimal(["", "", "0", "0", "6", ""], VERT,
+                                                   (r"$\frac{6}{100} = 0{,}06$ : le $6$ va aux centièmes", VERT))
+FIGURES["ex3172_q1_corrige"] = fig_tableau_decimal(["", "", "3", "4", "0", ""], VERT,
+                                                   (r"$3{,}4 = \frac{34}{10} = \frac{340}{100} = 3 + \frac{4}{10} = 3{,}40$", VERT))
+FIGURES["ex3173_q3_corrige"] = tableau_masses([(r"$2$ kg $75$ g", ["2", "0", "7", "5"], VERT), (r"$2{,}75$ kg", ["2", "7", "5", "0"], ORANGE)],
+                                              [(r"$2$ kg $75$ g $= 2{,}075$ kg (le zéro des centaines de grammes compte)", VERT),
+                                               (r"$2{,}75$ kg $= 2$ kg $750$ g", ORANGE)])
+FIGURES["ex3174_q1_corrige"] = fig_tableau_entiers("4500000000", VERT,
+                                                   (r"$4{,}5$ milliards $= 4\,500\,000\,000$ km $= 4\,500$ millions de km", VERT))
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ex3170_q5():
+    c = .22
+    s = [r"\begin{tikzpicture}"]
+    s.append(r"\node[anchor=south west,entete,text=otInk] at (0,%s) {$0{,}6$};" % f(10 * c + .12))
+    s.append(carre(0, 0, colonnes=6, c=c, coul="otGreen!45"))
+    s.append(r"\node[anchor=north west,text=%s,inner sep=1pt,align=left] at (0,-.12) {$6$ colonnes,\\soit $60$ petits carrés\\$0{,}6 = \frac{6}{10} = \frac{60}{100}$};" % VERT)
+    x = 4.6
+    s.append(r"\node[anchor=south west,entete,text=otInk] at (%s,%s) {$0{,}06$};" % (f(x), f(10 * c + .12)))
+    s.append(carre(x, 0, colonnes=0, cases=6, c=c, coul="otOrange!55"))
+    s.append(r"\node[anchor=north west,text=otOrange!90!black,inner sep=1pt,align=left] at (%s,-.12) {$6$ petits carrés\\seulement\\$0{,}06 = \frac{6}{100}$};" % f(x))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex3170_q5_corrige"] = ex3170_q5()

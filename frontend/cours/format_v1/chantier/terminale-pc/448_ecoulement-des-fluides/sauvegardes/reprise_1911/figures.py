@@ -1,0 +1,203 @@
+# -*- coding: utf-8 -*-
+"""Figures de la notion « Écoulement des fluides » (Terminale, physique-chimie).
+
+Compilation : python outils/figures_livre.py <dossier_notion> [nom …] [--planche]
+Eau en bleu clair, forces en orange, vitesses en bleu marine ; corrigés en vert.
+"""
+
+PREAMBULE_EXTRA = r"""
+\colorlet{eau}{otNavy!12}
+\tikzset{
+  leg/.style={font=\otRegular\fontsize{9.5}{11.5}\selectfont,text=otInk,inner sep=1.4pt,align=center},
+  legV/.style={leg,text=otGreenDark},
+  legG/.style={leg,text=otMuted},
+  legN/.style={leg,text=otNavy},
+  legO/.style={leg,text=otOrange!80!black},
+  vecO/.style={otOrange!85!black,line width=1.1pt,-{Stealth[length=2.4mm]}},
+  vecN/.style={otNavy,line width=1.1pt,-{Stealth[length=2.4mm]}},
+  vecV/.style={otGreenDark,line width=1.1pt,-{Stealth[length=2.4mm]}},
+  paroi/.style={otInk!70,line width=0.9pt},
+  cote/.style={otMuted,line width=0.5pt,<->},
+}
+"""
+
+FIGURES = {}
+
+# ====================================================================== cours : poussée d'Archimède
+FIGURES["c_archimede"] = r"""\begin{tikzpicture}
+\fill[eau] (-2.6,-2.4) rectangle (2.6,0.6);
+\draw[otNavy!45,line width=0.5pt] (-2.6,0.6) -- (2.6,0.6);
+\filldraw[fill=otOrange!25,draw=otInk!70,line width=0.8pt] (-0.7,-1.6) rectangle (0.7,-0.2);
+\foreach \x in {-0.45,0,0.45}{\draw[vecO,line width=0.8pt] (\x,0.25) -- (\x,-0.18);}
+\foreach \x in {-0.45,0,0.45}{\draw[vecO,line width=0.8pt] (\x,-2.35) -- (\x,-1.62);}
+\foreach \y in {-0.5,-1.3}{\draw[vecO,line width=0.8pt] (-1.25,\y) -- (-0.72,\y); \draw[vecO,line width=0.8pt] (1.25,\y) -- (0.72,\y);}
+\node[legO,anchor=west,align=left] at (0.9,0.15) {forces faibles\\(peu profond)};
+\node[legO,anchor=west,align=left] at (0.9,-2.0) {forces intenses\\(plus profond)};
+\draw[otGreenDark,line width=1.4pt,-{Stealth[length=3mm]}] (0,-0.9) -- (0,0.9);
+\node[legV,anchor=west] at (0.1,1.05) {$\vec{\Pi}$ : résultante, vers le haut};
+\end{tikzpicture}"""
+
+
+# ====================================================================== tube à section variable
+def tube(venturi=False, colonnes=False, dh=None, vert=False, labels=True):
+    s = "\\begin{tikzpicture}\n"
+    haut = "(-3,0.8) -- (-1,0.8) -- (-0.3,0.45) -- (0.7,0.45) -- (1.4,0.8) -- (3,0.8)" if venturi else \
+        "(-3,0.8) -- (-0.6,0.8) -- (0.2,0.45) -- (3,0.45)"
+    bas = "(-3,-0.8) -- (-1,-0.8) -- (-0.3,-0.45) -- (0.7,-0.45) -- (1.4,-0.8) -- (3,-0.8)" if venturi else \
+        "(-3,-0.8) -- (-0.6,-0.8) -- (0.2,-0.45) -- (3,-0.45)"
+    s += f"\\fill[eau] {haut} -- {bas.replace('(-3,-0.8) -- ', '').split(' -- ')[-1]} -- " + " -- ".join(reversed(bas.split(" -- "))) + " -- cycle;\n" if False else ""
+    pts_h = haut.split(" -- ")
+    pts_b = bas.split(" -- ")
+    s += "\\fill[eau] " + " -- ".join(pts_h) + " -- " + " -- ".join(reversed(pts_b)) + " -- cycle;\n"
+    s += f"\\draw[paroi] {haut};\n\\draw[paroi] {bas};\n"
+    if venturi:
+        s += "\\draw[vecN] (-2.6,-0.12) -- (-1.9,-0.12) node[legN,anchor=south] {$\\vec{v}_1$};\n"
+        s += "\\draw[vecN] (-0.15,-0.12) -- (0.65,-0.12) node[legN,anchor=south east] {$\\vec{v}_2$};\n"
+        if labels:
+            s += "\\node[leg,anchor=north] at (-2.0,-0.9) {section $S_1$};\n"
+            s += "\\node[leg,anchor=north] at (0.2,-0.9) {section $S_2$};\n"
+    else:
+        s += "\\draw[vecN] (-2.6,-0.12) -- (-2.0,-0.12) node[legN,anchor=south] {$\\vec{v}_1$};\n"
+        s += "\\draw[vecN] (1.0,-0.12) -- (2.6,-0.12) node[legN,anchor=south] {$\\vec{v}_2$};\n"
+        s += "\\node[leg,anchor=north] at (-2.0,-0.9) {$S_1$ grande, $v_1$ faible};\n"
+        s += "\\node[leg,anchor=north] at (1.8,-0.55) {$S_2$ petite, $v_2$ grande};\n"
+    if colonnes:
+        h1, h2 = 2.6, 2.6 - (dh if dh else 0.9)
+        st = "otGreenDark" if vert else "otNavy"
+        for x, h, n in ((-2.0, h1, "1"), (0.2, h2, "2")):
+            s += f"\\fill[eau] ({x - 0.12},0.8) rectangle ({x + 0.12},{h});\n"
+            s += f"\\draw[paroi,line width=0.7pt] ({x - 0.15},0.8) -- ({x - 0.15},3.2) ({x + 0.15},0.8) -- ({x + 0.15},3.2);\n" if x < 0 else \
+                f"\\draw[paroi,line width=0.7pt] ({x - 0.15},0.45) -- ({x - 0.15},3.2) ({x + 0.15},0.45) -- ({x + 0.15},3.2);\n"
+            s += f"\\draw[otNavy!50,line width=0.5pt] ({x - 0.12},{h}) -- ({x + 0.12},{h});\n"
+            s += f"\\node[leg,anchor=south] at ({x},3.25) {{tube {n}}};\n"
+        if dh is not None:
+            s += f"\\draw[{st},line width=0.5pt,dash pattern=on 2pt off 1.5pt] (-1.85,{h1}) -- (1.1,{h1});\n"
+            s += f"\\draw[cote,draw={st}] (0.9,{h2}) -- (0.9,{h1});\n"
+            s += f"\\node[{'legV' if vert else 'legN'},anchor=west] at (0.95,{(h1 + h2) / 2}) {{$\\Delta h$}};\n"
+    return s + "\\end{tikzpicture}"
+
+
+FIGURES["c_debit"] = tube(venturi=False)
+FIGURES["c_venturi"] = tube(venturi=True, colonnes=True, dh=0.9)
+FIGURES["ex4_venturi"] = tube(venturi=True, colonnes=True, dh=None)
+FIGURES["ex4_cor"] = tube(venturi=True, colonnes=True, dh=0.9, vert=True)
+
+
+# ====================================================================== exercice 5 : tonneau
+FIGURES["ex5_tonneau"] = r"""\begin{tikzpicture}
+\fill[eau] (0,0) rectangle (2.4,2.6);
+\draw[otNavy!45,line width=0.5pt] (0,2.6) -- (2.4,2.6);
+\draw[paroi] (0,3.0) -- (0,0) -- (2.4,0) -- (2.4,0.42) (2.4,0.58) -- (2.4,3.0);
+\draw[otNavy,line width=1.2pt] (2.4,0.5) .. controls (3.2,0.5) and (3.7,0.1) .. (4.1,-0.6);
+\fill[otInk] (1.2,2.6) circle (1.6pt); \node[leg,anchor=south] at (1.2,2.65) {A};
+\fill[otInk] (2.4,0.5) circle (1.6pt); \node[leg,anchor=south west] at (2.45,0.55) {B};
+\draw[cote] (-0.35,0.5) -- (-0.35,2.6); \node[legG,anchor=east] at (-0.4,1.55) {$h$};
+\draw[otMuted,line width=0.4pt,dash pattern=on 2pt off 1.5pt] (-0.45,0.5) -- (0,0.5);
+\draw[otInk!60,line width=0.5pt] (-1.2,-0.6) -- (4.6,-0.6);
+\end{tikzpicture}"""
+
+
+# ====================================================================== exercice 11 : tube de Pitot
+FIGURES["ex11_pitot"] = r"""\begin{tikzpicture}
+\filldraw[fill=otRule!50,draw=otInk!70,line width=0.8pt] (0,-0.25) -- (4.0,-0.25) -- (4.0,0.25) -- (0,0.25) arc[start angle=90,end angle=270,radius=0.25] -- cycle;
+\fill[otInk] (-0.25,0) circle (1.6pt); \node[leg,anchor=south east] at (-0.3,0.05) {A};
+\draw[otInk!70,line width=0.6pt] (1.8,0.25) -- (1.8,0.4) (2.0,0.25) -- (2.0,0.4);
+\fill[otInk] (1.9,0.3) circle (1.6pt); \node[leg,anchor=south] at (1.9,0.45) {B};
+\foreach \y in {-0.8,0.85,1.3}{\draw[otNavy!60,line width=0.6pt,-{Stealth[length=2mm]}] (-2.2,\y) -- (-1.2,\y);}
+\node[legN,anchor=east] at (-2.25,1.05) {air};
+\node[legG,anchor=north] at (2.0,-0.45) {vers le capteur de pression};
+\end{tikzpicture}"""
+
+
+# ====================================================================== exercice 12 : montgolfière
+FIGURES["ex12_cor"] = r"""\begin{tikzpicture}
+\filldraw[fill=otOrange!20,draw=otOrange!80!black,line width=0.8pt] (0,2.2) circle (1.5);
+\draw[otInk!60,line width=0.6pt] (-0.9,1.0) -- (-0.35,-0.1) (0.9,1.0) -- (0.35,-0.1);
+\filldraw[fill=otRule!70,draw=otInk!70,line width=0.7pt] (-0.4,-0.6) rectangle (0.4,-0.1);
+\fill[otInk] (0,1.6) circle (1.6pt);
+\draw[vecV] (0,1.6) -- (0,3.9); \node[legV,anchor=south west] at (0.1,3.95) {$\vec{\Pi}$};
+\draw[vecV] (0.15,1.6) -- (0.15,0.1); \node[legV,anchor=west] at (1.0,0.4) {$\vec{P}$ (enveloppe, nacelle,\\[-1pt] passagers et air chaud)};
+\node[legG,anchor=north] at (0,-0.7) {$\Pi > P$ : décollage};
+\end{tikzpicture}"""
+
+
+# ====================================================================== refonte du 2026-11-11
+from math import sqrt as _sqrt
+
+
+def _f(x):
+    return f"{x:.3f}"
+
+
+# cours : objet flottant (environ 90 % immergé, comme un iceberg)
+FIGURES["c_flottaison"] = r"""\begin{tikzpicture}
+\fill[eau] (-2.4,-2.1) rectangle (2.4,0);
+\draw[otNavy!45,line width=0.5pt] (-2.4,0) -- (2.4,0);
+\filldraw[fill=white,draw=otInk!70,line width=0.8pt] (-0.8,-1.44) rectangle (0.8,0.16);
+\fill[otInk] (-0.15,-0.64) circle (1.6pt);
+\fill[otGreenDark] (0.15,-0.72) circle (1.6pt);
+\draw[vecO] (-0.15,-0.64) -- (-0.15,-1.86);
+\node[legO,anchor=east] at (-0.25,-1.72) {$\vec{P}$};
+\draw[vecV] (0.15,-0.72) -- (0.15,0.5);
+\node[legV,anchor=west] at (0.25,0.42) {$\vec{\Pi}$};
+\node[legG,anchor=south west,align=left] at (1.0,0.12) {partie émergée\\environ $10\ \%$};
+\node[legN,anchor=west,align=left] at (1.0,-0.9) {partie immergée\\environ $90\ \%$};
+\end{tikzpicture}"""
+
+
+# exercice 2 (corrigé) : couronne suspendue dans l'eau
+FIGURES["ex2_cor"] = r"""\begin{tikzpicture}
+\fill[eau] (-1.8,-1.2) rectangle (1.8,1.8);
+\draw[otNavy!45,line width=0.5pt] (-1.8,1.8) -- (1.8,1.8);
+\draw[paroi] (-1.8,2.2) -- (-1.8,-1.2) -- (1.8,-1.2) -- (1.8,2.2);
+\draw[otInk!60,line width=0.7pt] (0,1.0) -- (0,2.9);
+\node[legG,anchor=south] at (0,2.92) {vers la balance};
+\filldraw[fill=otOrange!35,draw=otOrange!80!black,line width=0.7pt] (-0.5,0.4) -- (0.5,0.4) -- (0.55,1.0) -- (0.3,0.75) -- (0,1.0) -- (-0.3,0.75) -- (-0.55,1.0) -- cycle;
+\fill[otInk] (0,0.6) circle (1.5pt);
+\draw[vecV] (-0.25,0.6) -- (-0.25,1.9);
+\node[legV,anchor=east] at (-0.35,1.55) {$\vec{T}$};
+\draw[vecV] (0.25,0.6) -- (0.25,0.98);
+\node[legV,anchor=west] at (0.62,0.9) {$\vec{\Pi}$};
+\draw[vecV] (0,0.6) -- (0,-0.8);
+\node[legV,anchor=west] at (0.1,-0.6) {$\vec{P}$};
+\node[legG,anchor=north] at (0,-1.3) {(longueurs non à l’échelle)};
+\end{tikzpicture}"""
+
+
+# exercice 6 (corrigé) : ballon-sonde au lâcher, forces à l'échelle (0,025 cm par newton)
+FIGURES["ex6_cor"] = r"""\begin{tikzpicture}
+\filldraw[fill=otNavy!10,draw=otNavy,line width=0.8pt] (0,1.6) circle (1.0);
+\draw[otInk!60,line width=0.6pt] (0,0.6) -- (0,-0.2);
+\filldraw[fill=otRule!70,draw=otInk!70,line width=0.6pt] (-0.25,-0.55) rectangle (0.25,-0.2);
+\fill[otInk] (0,1.6) circle (1.6pt);
+\draw[vecV] (-0.12,1.6) -- (-0.12,3.07);
+\node[legV,anchor=east] at (-0.22,2.9) {$\vec{\Pi}$};
+\draw[vecV] (0.12,1.6) -- (0.12,0.9);
+\node[legV,anchor=west] at (0.22,1.05) {$\vec{P}$};
+\node[legG,anchor=north] at (0,-0.65) {$\Pi \approx 2{,}1\,P$ : le ballon s’élève};
+\end{tikzpicture}"""
+
+
+# exercice 8 (corrigé) : hauteur d'eau en fonction du temps (solution exacte de Torricelli)
+def vidange():
+    T = 0.50 / 2.0e-4 * _sqrt(2 * 1.0 / 9.81)
+    ex, ey = 0.005, 3.0
+    s = "\\begin{tikzpicture}\n"
+    s += "\\draw[otMuted,line width=0.6pt,-{Stealth[length=2.2mm]}] (0,0) -- (6.35,0) node[legG,anchor=west] {$t$ (s)};\n"
+    s += "\\draw[otMuted,line width=0.6pt,-{Stealth[length=2.2mm]}] (0,0) -- (0,3.4) node[legG,anchor=south] {$h$ (m)};\n"
+    for y, txt in ((0.5, "0,5"), (1.0, "1,0")):
+        s += f"\\draw[otMuted,line width=0.5pt] (0,{_f(y * ey)}) -- (-0.08,{_f(y * ey)});\n"
+        s += f"\\node[legG,anchor=east] at (-0.1,{_f(y * ey)}) {{{txt}}};\n"
+    pts = " ".join(f"({_f(t * ex)},{_f((1 - t / T) ** 2 * ey)})" for t in [T * i / 60 for i in range(61)])
+    s += f"\\draw[otGreenDark,line width=1.2pt] plot[smooth] coordinates {{{pts}}};\n"
+    t_m = T * (1 - _sqrt(0.5))
+    s += f"\\draw[otMuted,line width=0.5pt,dash pattern=on 2pt off 1.5pt] (0,{_f(0.5 * ey)}) -- ({_f(t_m * ex)},{_f(0.5 * ey)}) -- ({_f(t_m * ex)},0);\n"
+    s += f"\\fill[otGreenDark] ({_f(t_m * ex)},{_f(0.5 * ey)}) circle (2pt);\n"
+    s += f"\\node[legV,anchor=north] at ({_f(t_m * ex)},-0.1) {{$331$}};\n"
+    s += f"\\fill[otGreenDark] ({_f(T * ex)},0) circle (2pt);\n"
+    s += f"\\node[legV,anchor=north] at ({_f(T * ex)},-0.1) {{$1\\,129$}};\n"
+    s += f"\\node[legV,anchor=south west] at ({_f(t_m * ex + 0.15)},{_f(0.5 * ey + 0.1)}) {{moitié vidée en $331$ s}};\n"
+    return s + "\\end{tikzpicture}"
+
+
+FIGURES["ex8_cor"] = vidange()

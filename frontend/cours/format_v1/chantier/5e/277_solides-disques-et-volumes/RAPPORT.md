@@ -74,3 +74,9 @@ Relecture : cours mobile intégral, fiche et exercices 5, 12, 19, 21, énoncés 
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 38
+Vérifié question par question : 9 figures au cours (chaque partie), solides, patrons et volumes illustrés dans les corrigés ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 08 h 29
+188 contrôles refaits (volumes, conversions, π, patrons vérifiés par pliage, vues de l'empilement), aucun faux ; 5 erreurs fréquentes ajoutées (3047, 3045, 3051, 3059, 3041), 10 rangées sous leur question ; schémas vérifiés (proportions contrôlées), aucun à refaire ; verif mis à jour

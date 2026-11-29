@@ -7,6 +7,7 @@ Titre: Probabilités conditionnelles et indépendance
 - Utiliser une partition de l’univers et la formule des probabilités totales.
 - Distinguer $P_A(B)$ et $P_B(A)$, notamment dans les tests (faux positifs).
 - Reconnaître deux événements indépendants ; modéliser deux épreuves indépendantes.
+- Représenter la répétition de $n \le 4$ épreuves de Bernoulli indépendantes par un arbre et calculer des probabilités.
 - Simuler une expérience aléatoire en Python et comparer fréquences et probabilités.
 :::
 
@@ -32,11 +33,7 @@ C’est la probabilité que $B$ soit réalisé **lorsque l’on sait** que $A$ e
 ::: exemple Tableau croisé d’effectifs
 Dans un lycée de $200$ élèves, on relève le sexe (fille $F$ ou garçon $G$) et l’inscription à l’atelier théâtre ($T$). On choisit un élève au hasard : tous les élèves ont la même probabilité d’être choisis.
 
-| | $T$ | $\overline{T}$ | Total |
-|---|---|---|---|
-| $F$ | $45$ | $75$ | $120$ |
-| $G$ | $30$ | $50$ | $80$ |
-| Total | $75$ | $125$ | $200$ |
+[IMAGE_10]
 
 - Parmi les filles, la proportion d’inscrites au théâtre est $P_F(T) = \dfrac{45}{120} = 0{,}375$.
 - Parmi les inscrits au théâtre, la proportion de filles est $P_T(F) = \dfrac{45}{75} = 0{,}6$.
@@ -56,6 +53,8 @@ On lit donc la ligne (ou la colonne) de $A$ **seulement**, et on divise par son 
 - $P_T(F) = 0{,}6$ : on se place **parmi les inscrits au théâtre** (on divise par $75$) ;
 - $P(F \cap T) = 0{,}225$ : on se place **parmi tous les élèves** (on divise par $200$).
 :::
+
+[IMAGE_7]
 
 ### 2. Propriétés
 
@@ -202,11 +201,7 @@ $$
 ::: remarque Le même calcul avec un tableau
 Sur $10\,000$ personnes, on attend $200$ malades et $9\,800$ personnes saines :
 
-| | $T$ | $\overline{T}$ | Total |
-|---|---|---|---|
-| $M$ | $190$ | $10$ | $200$ |
-| $\overline{M}$ | $490$ | $9\,310$ | $9\,800$ |
-| Total | $680$ | $9\,320$ | $10\,000$ |
+[IMAGE_11]
 
 Parmi les $680$ tests positifs, seuls $190$ concernent des malades : $\dfrac{190}{680} = \dfrac{19}{68} \approx 0{,}279$.
 :::
@@ -248,6 +243,8 @@ $$
 
 $F$ et $T$ sont indépendants. On le voit aussi avec $P_F(T) = 0{,}375 = P(T)$ : la proportion d’inscrits au théâtre est la même chez les filles que dans tout le lycée.
 :::
+
+[IMAGE_8]
 
 ::: exemple Avec un dé équilibré
 $A$ : « obtenir un nombre pair », $B$ : « obtenir $1$ ou $2$ », $C$ : « obtenir au plus $3$ ».
@@ -352,6 +349,65 @@ Une exécution de `freq(100000)` a renvoyé environ $0{,}284$. Le graphique mont
 Pour un petit nombre de personnes, la fréquence varie beaucoup d’une simulation à l’autre ; plus $n$ est grand, plus elle est proche de la probabilité.
 :::
 
+::: methode La méthode de Monte-Carlo
+On choisit un point $M(x\,;y)$ au hasard dans le carré de côté $1$ : `x = random()` et `y = random()`. La probabilité que $M$ tombe dans une zone du carré est égale à l’**aire** de cette zone, car le carré a pour aire $1$. En tirant $n$ points, la **fréquence** des points tombés dans la zone donne donc une valeur approchée de son aire.
+:::
+
+::: exemple Estimer le nombre $\pi$
+Le quart de disque de centre $O$ et de rayon $1$ a pour aire $\frac{\pi}{4}$. Le point $M(x\,;y)$ du carré est dans ce quart de disque lorsque $OM \le 1$, c’est-à-dire $x^2 + y^2 \le 1$.
+
+```python
+from random import random
+
+def estime_pi(n):
+    nb = 0
+    for k in range(n):
+        x = random()
+        y = random()
+        if x**2 + y**2 <= 1:
+            nb = nb + 1
+    return 4 * nb / n
+```
+
+La fréquence `nb / n` est proche de $\frac{\pi}{4}$ : on la multiplie par $4$. Sur la figure, $236$ points sur $300$ sont dans le quart de disque, d’où $\pi \approx 4 \times \frac{236}{300} \approx 3{,}15$. Avec `estime_pi(100000)`, on obtient en général $3{,}13$ ou $3{,}14$ ou $3{,}15$ : la valeur change à chaque exécution.
+:::
+
+[IMAGE_12]
+
+::: remarque Aire sous une parabole
+De même, la fréquence des points tels que $y \le x^2$ donne une valeur approchée de l’aire située sous la parabole d’équation $y = x^2$ entre $0$ et $1$ (on trouve environ $0{,}33$). Un exercice du chapitre « Algorithmes du programme de Première » met en œuvre ces deux estimations.
+:::
+
+## VIII. Répétition d’épreuves de Bernoulli
+
+::: definition Épreuve de Bernoulli
+Une **épreuve de Bernoulli** est une expérience aléatoire à deux issues : le **succès**, de probabilité $p$, et l’**échec**, de probabilité $1 - p$. Le nombre $p$ est le **paramètre** de l’épreuve.
+:::
+
+::: propriete Répétition de $n$ épreuves indépendantes ($n \le 4$)
+On répète $n$ fois, de façon indépendante, la même épreuve de Bernoulli de paramètre $p$. On représente la situation par un arbre à $n$ niveaux et $2^n$ chemins : à chaque niveau, les branches portent $p$ (succès) et $1 - p$ (échec). La probabilité d’un chemin est le produit des probabilités rencontrées ; celle d’un événement est la somme des probabilités des chemins qui le réalisent.
+:::
+
+::: exemple Trois lancers francs
+Une basketteuse réussit chaque lancer avec la probabilité $0{,}7$, indépendamment des autres ; elle tire trois fois.
+- Trois réussites : $0{,}7^3 = 0{,}343$ ; aucune réussite : $0{,}3^3 = 0{,}027$.
+- Exactement deux réussites : trois chemins ($RRE$, $RER$ et $ERR$), chacun de probabilité $0{,}7^2 \times 0{,}3 = 0{,}147$, d’où $0{,}441$.
+- Au moins une réussite : $1 - 0{,}3^3 = 0{,}973$.
+:::
+
+[IMAGE_9]
+
+::: methode « Au moins un succès »
+Pour $n$ épreuves indépendantes de paramètre $p$, l’événement contraire de « au moins un succès » est « aucun succès », de probabilité $(1 - p)^n$. Donc la probabilité d’obtenir au moins un succès vaut $1 - (1 - p)^n$.
+:::
+
+::: methode Les automatismes de l’épreuve anticipée
+- Distinguer $P(A \cap B)$, $P_A(B)$ et $P_B(A)$ dans une phrase, un tableau croisé ou un arbre.
+- Calculer $P(A \cap B) = P(A) \times P_A(B)$ et $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$.
+- Tester l’indépendance : a-t-on $P(A \cap B) = P(A) \times P(B)$ ?
+- Calculer la probabilité d’un chemin dans un arbre de répétition d’épreuves de Bernoulli.
+:::
+
 ::: retenir
 - $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ et $P(A \cap B) = P(A) \times P_A(B)$.
 - Arbre : somme $1$ à chaque nœud ; chemin $=$ produit ; événement $=$ somme des chemins.
@@ -359,6 +415,8 @@ Pour un petit nombre de personnes, la fréquence varie beaucoup d’une simulati
 - Inversion : $P_B(A) = \dfrac{P(A \cap B)}{P(B)}$, avec $P(B)$ obtenu par les probabilités totales.
 - Indépendance : $P(A \cap B) = P(A) \times P(B)$ ; alors $A$ et $\overline{B}$ sont aussi indépendants.
 - Deux épreuves indépendantes : on multiplie les probabilités des deux résultats.
+- Répétition de $n \le 4$ épreuves de Bernoulli : arbre à $2^n$ chemins ; au moins un succès : $1 - (1 - p)^n$.
+- Méthode de Monte-Carlo : la fréquence des points tirés au hasard dans une zone du carré de côté $1$ approche l’aire de la zone (par exemple $\frac{\pi}{4}$ pour le quart de disque).
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

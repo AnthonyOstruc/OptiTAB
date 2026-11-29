@@ -477,3 +477,25 @@ FIGURES.update({
 "pascal_a_completer": _pascal(7, ligne_vide=7),
 "pascal_complete": _pascal(7, ligne_verte=7, somme=(7, 3)),
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def grille_menus():
+    w, h = .95, .6
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for i in range(3):
+        for j in range(4):
+            x, y = j * w, -i * h
+            s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.6pt] (%.2f,%.2f) rectangle (%.2f,%.2f);" % (x, y, x + w, y - h))
+            s.append(r"\node[text=otInk,font=\small] at (%.2f,%.2f) {$E_%dP_%d$};" % (x + w / 2, y - h / 2, i + 1, j + 1))
+    for j in range(4):
+        s.append(r"\node[anchor=south,text=otNavy,font=\small] at (%.2f,.05) {$P_%d$};" % (j * w + w / 2, j + 1))
+    for i in range(3):
+        s.append(r"\node[anchor=east,text=otNavy,font=\small] at (-.08,%.2f) {$E_%d$};" % (-i * h - h / 2, i + 1))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,%.2f) {$3$ entrées $\times$ $4$ plats $= 12$ couples};" % (2 * w, -3 * h - .1))
+    s.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%.2f,%.2f) {chaque couple se complète\\par $2$ desserts :\\[3pt]$12 \times 2 = 24$ menus};" % (4 * w + .4, -1.5 * h))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_grille_menus"] = grille_menus()

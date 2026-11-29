@@ -1,0 +1,272 @@
+Titre: Vocabulaire ensembliste et logique
+
+<!-- optitab:1 -->
+::: objectifs
+- Utiliser les symboles $\in$, $\notin$, $\subset$ et les ensembles de nombres $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$, $\mathbb{R}$.
+- Déterminer l’intersection, la réunion et le complémentaire d’ensembles, en particulier d’intervalles.
+- Calculer le cardinal d’un ensemble fini, d’une réunion et d’un produit cartésien.
+- Écrire la négation d’une proposition avec « et », « ou », « pour tout », « il existe ».
+- Distinguer une implication, sa réciproque et sa contraposée.
+- Raisonner : contre-exemple, disjonction des cas, raisonnement par l’absurde, raisonnement par contraposée.
+:::
+
+Ce chapitre donne le vocabulaire et les règles de raisonnement utilisés dans **tous** les autres chapitres : on y revient tout au long de l’année.
+
+## I. Ensembles et appartenance
+
+::: definition Ensemble, élément
+Un **ensemble** est une collection d’objets, appelés ses **éléments**. On écrit $x \in A$ (« $x$ appartient à $A$ ») si $x$ est un élément de $A$, et $x \notin A$ sinon.
+
+- On décrit un ensemble fini **en extension**, en donnant la liste de ses éléments entre accolades : $A = \{2\,;4\,;6\}$.
+- On le décrit aussi **en compréhension**, par une propriété : $A$ est l’ensemble des entiers pairs compris entre $1$ et $7$.
+- L’**ensemble vide**, noté $\varnothing$, ne contient aucun élément.
+:::
+
+::: definition Les ensembles de nombres
+- $\mathbb{N}$ : les entiers **naturels** $0$, $1$, $2$, …
+- $\mathbb{Z}$ : les entiers **relatifs** …, $-2$, $-1$, $0$, $1$, …
+- $\mathbb{D}$ : les nombres **décimaux**, qui s’écrivent $\frac{a}{10^n}$ avec $a$ entier relatif, par exemple $-1{,}7 = \frac{-17}{10}$.
+- $\mathbb{Q}$ : les nombres **rationnels**, quotients $\frac{a}{b}$ d’un entier relatif par un entier non nul, par exemple $\frac{1}{3}$.
+- $\mathbb{R}$ : les nombres **réels**, abscisses des points d’une droite graduée ; $\sqrt{2}$ et $\pi$ sont réels mais pas rationnels.
+:::
+
+[IMAGE_1]
+
+::: definition Inclusion
+On dit que $A$ est **inclus** dans $B$, et l’on écrit $A \subset B$, si tout élément de $A$ est aussi un élément de $B$. On a ainsi $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$.
+:::
+
+::: exemple
+- $-3 \in \mathbb{Z}$ mais $-3 \notin \mathbb{N}$.
+- $\frac{1}{3} \in \mathbb{Q}$ mais $\frac{1}{3} \notin \mathbb{D}$ : son écriture décimale $0{,}333\ldots$ ne s’arrête jamais.
+- $\sqrt{9} = 3$, donc $\sqrt{9} \in \mathbb{N}$ ; en revanche $\sqrt{2} \notin \mathbb{Q}$.
+:::
+
+::: attention
+- On écrit $3 \in \mathbb{N}$ (un **élément** appartient à un ensemble) mais $\{3\} \subset \mathbb{N}$ (un **ensemble** est inclus dans un autre).
+- Un nombre écrit avec une fraction n’est pas forcément non entier : $\frac{8}{4} = 2$ est un entier naturel.
+:::
+
+## II. Intersection, réunion, complémentaire
+
+::: definition Opérations sur les ensembles
+Soient $A$ et $B$ deux parties d’un ensemble $E$.
+
+- L’**intersection** $A \cap B$ est l’ensemble des éléments qui sont dans $A$ **et** dans $B$.
+- La **réunion** $A \cup B$ est l’ensemble des éléments qui sont dans $A$ **ou** dans $B$ (éventuellement dans les deux).
+- Le **complémentaire** de $A$ dans $E$, noté $\overline{A}$, est l’ensemble des éléments de $E$ qui ne sont **pas** dans $A$.
+:::
+
+[IMAGE_2]
+
+::: exemple
+Dans $E = \{1\,;2\,;\ldots\,;10\}$, on pose $A = \{2\,;4\,;6\,;8\,;10\}$ et $B = \{1\,;2\,;3\,;4\}$.
+
+- $A \cap B = \{2\,;4\}$ et $A \cup B = \{1\,;2\,;3\,;4\,;6\,;8\,;10\}$.
+- $\overline{A} = \{1\,;3\,;5\,;7\,;9\}$ : les entiers impairs de $E$.
+:::
+
+::: methode Intersection et réunion de deux intervalles
+1. Représenter les deux intervalles sur une même droite graduée, l’un au-dessus de l’autre.
+2. L’intersection est la partie **commune** aux deux ; la réunion est la partie couverte par **au moins un** des deux.
+3. Pour chaque borne, regarder si elle appartient à l’intervalle obtenu : crochet tourné vers l’intérieur si elle y est, vers l’extérieur sinon.
+:::
+
+::: exemple
+Avec $I = [-2\,;3]$ et $J = \,]1\,;5]$ : $I \cap J = \,]1\,;3]$ et $I \cup J = [-2\,;5]$. La borne $1$ n’est pas dans $J$, donc elle n’est pas dans l’intersection.
+:::
+
+[IMAGE_3]
+
+::: exemple Avec un intervalle non borné
+$]-\infty\,;1] \cap [-3\,;4] = [-3\,;1]$ et $]-\infty\,;1] \cup [-3\,;4] = \,]-\infty\,;4]$. Du côté de $-\infty$ ou de $+\infty$, le crochet est toujours tourné vers l’extérieur : l’infini n’est pas un nombre.
+:::
+
+::: remarque
+Deux intervalles peuvent avoir une intersection vide : $[0\,;1] \cap [2\,;3] = \varnothing$. Leur réunion $[0\,;1] \cup [2\,;3]$ n’est alors pas un intervalle.
+:::
+
+## III. Cardinal et produit cartésien
+
+::: definition Cardinal
+Le **cardinal** d’un ensemble fini $A$, noté $\mathrm{Card}(A)$, est son nombre d’éléments. Par exemple, $\mathrm{Card}(\{2\,;4\,;6\}) = 3$ et $\mathrm{Card}(\varnothing) = 0$.
+:::
+
+::: propriete Cardinal d’une réunion, d’un complémentaire
+Pour deux parties finies $A$ et $B$ d’un ensemble fini $E$ :
+
+$$
+\begin{aligned}
+&\mathrm{Card}(A \cup B) \\
+&= \mathrm{Card}(A) + \mathrm{Card}(B) \\
+&\quad - \mathrm{Card}(A \cap B)
+\end{aligned}
+$$
+
+et $\mathrm{Card}(\overline{A}) = \mathrm{Card}(E) - \mathrm{Card}(A)$.
+:::
+
+::: remarque Pourquoi retrancher l’intersection ?
+En ajoutant $\mathrm{Card}(A)$ et $\mathrm{Card}(B)$, on compte **deux fois** les éléments communs : on les retire une fois. Dans l’exemple du II : $5 + 4 - 2 = 7$ éléments dans $A \cup B$.
+:::
+
+::: remarque Ordres de grandeur
+L’intersection est incluse dans chacun des deux ensembles et la réunion les contient tous les deux : $\mathrm{Card}(A \cap B) \leq \mathrm{Card}(A) \leq \mathrm{Card}(A \cup B)$. Un résultat qui ne respecte pas ces inégalités est forcément faux.
+:::
+
+::: methode Compter avec un diagramme
+1. Placer d’abord le nombre d’éléments de l’**intersection**, au centre.
+2. En déduire le nombre d’éléments qui sont seulement dans $A$, puis seulement dans $B$, par soustraction.
+3. Le reste de l’ensemble $E$ donne le nombre d’éléments qui ne sont ni dans $A$ ni dans $B$.
+:::
+
+::: exemple
+Dans une classe de $30$ élèves, $12$ font du football, $9$ de la natation et $4$ les deux. Seulement football : $12 - 4 = 8$ ; seulement natation : $9 - 4 = 5$. Au moins un des deux sports : $12 + 9 - 4 = 17$ élèves, donc $30 - 17 = 13$ élèves ne pratiquent aucun des deux.
+:::
+
+::: definition Couple, produit cartésien
+Un **couple** $(a\,;b)$ est formé de deux éléments **dans un ordre donné** : $(1\,;2) \neq (2\,;1)$. Le **produit cartésien** $A \times B$ est l’ensemble des couples $(a\,;b)$ avec $a \in A$ et $b \in B$.
+:::
+
+::: propriete Cardinal d’un produit cartésien
+Si $A$ et $B$ sont finis, $\mathrm{Card}(A \times B)$ est égal à $\mathrm{Card}(A) \times \mathrm{Card}(B)$.
+:::
+
+::: exemple
+Avec $A = \{1\,;2\,;3\}$ et $B = \{\text{P}\,;\text{F}\}$, le produit $A \times B$ contient $3 \times 2 = 6$ couples, rangés dans le tableau ci-dessous : une ligne par élément de $A$, une colonne par élément de $B$.
+:::
+
+[IMAGE_4]
+
+::: exemple Dénombrer avec un produit cartésien
+Un menu comporte une entrée parmi $3$ et un plat parmi $4$. Un menu est un couple (entrée ; plat) : il y a $3 \times 4 = 12$ menus. De même, un code formé de deux chiffres est un couple de $\{0\,;\ldots\,;9\} \times \{0\,;\ldots\,;9\}$ : il y en a $10 \times 10 = 100$.
+:::
+
+## IV. Propositions, négation, « et », « ou »
+
+::: definition Proposition
+Une **proposition** est un énoncé qui est soit vrai, soit faux. « $7$ est un entier impair » est une proposition vraie ; « $2 > 5$ » est une proposition fausse.
+:::
+
+::: definition Négation
+La **négation** d’une proposition $P$, notée « non $P$ », est vraie quand $P$ est fausse, et fausse quand $P$ est vraie. La négation de « $x > 3$ » est « $x \leq 3$ ».
+:::
+
+::: propriete Négation de « et », de « ou »
+- La négation de « $P$ **et** $Q$ » est « non $P$ **ou** non $Q$ ».
+- La négation de « $P$ **ou** $Q$ » est « non $P$ **et** non $Q$ ».
+:::
+
+::: exemple
+- La négation de « $x \geq 0$ et $x \leq 10$ », c’est-à-dire $x \in [0\,;10]$, est « $x < 0$ ou $x > 10$ ».
+- La négation de « Paul a un frère ou une sœur » est « Paul n’a ni frère ni sœur ».
+:::
+
+::: remarque Le « ou » des mathématiques
+En mathématiques, « $P$ ou $Q$ » est vraie dès qu’**au moins une** des deux propositions est vraie : le « ou » est inclusif, contrairement au « fromage ou dessert » du restaurant.
+:::
+
+::: propriete Négation de « pour tout », de « il existe »
+- La négation de « pour tout $x$, $P(x)$ » est « il existe $x$ tel que non $P(x)$ ».
+- La négation de « il existe $x$ tel que $P(x)$ » est « pour tout $x$, non $P(x)$ ».
+:::
+
+::: exemple
+La négation de « tous les élèves de la classe ont la moyenne » est « au moins un élève de la classe n’a pas la moyenne », et non « aucun élève n’a la moyenne ».
+
+La proposition « il existe un réel $x$ tel que $x^2 = -1$ » est fausse ; sa négation, « pour tout réel $x$, $x^2 \neq -1$ », est vraie, car un carré est toujours positif ou nul.
+:::
+
+## V. Implication, réciproque, contraposée
+
+::: definition Implication
+L’**implication** « si $P$, alors $Q$ », notée $P \Rightarrow Q$, est fausse dans un seul cas : $P$ est vraie et $Q$ est fausse. On dit que $Q$ est une **condition nécessaire** pour $P$, et $P$ une **condition suffisante** pour $Q$.
+:::
+
+::: definition Réciproque, contraposée, équivalence
+Pour l’implication $P \Rightarrow Q$ :
+
+- sa **réciproque** est $Q \Rightarrow P$ ;
+- sa **contraposée** est « non $Q$ $\Rightarrow$ non $P$ » ;
+- si $P \Rightarrow Q$ et sa réciproque sont vraies, $P$ et $Q$ sont **équivalentes** : on écrit $P \Leftrightarrow Q$ (« si et seulement si »).
+:::
+
+::: propriete
+Une implication et sa contraposée sont toujours **vraies ensemble ou fausses ensemble**. En revanche, la réciproque d’une implication vraie peut être fausse.
+:::
+
+::: exemple
+« Si un quadrilatère est un carré, alors c’est un rectangle » est vraie.
+
+- Sa réciproque, « si un quadrilatère est un rectangle, alors c’est un carré », est fausse : un rectangle de côtés $4$ et $1{,}5$ n’est pas un carré.
+- Sa contraposée, « si un quadrilatère n’est pas un rectangle, alors ce n’est pas un carré », est vraie.
+:::
+
+::: exemple Une implication fausse
+Pour un réel $x$, « si $x^2 > 1$, alors $x > 1$ » est fausse : pour $x = -2$, on a $x^2 = 4 > 1$, mais $-2 > 1$ est faux. L’hypothèse est vraie et la conclusion fausse : c’est exactement le cas qui rend une implication fausse.
+:::
+
+::: exemple Condition nécessaire, condition suffisante
+Pour un réel $x$, « $x = 2 \Rightarrow x^2 = 4$ » est vraie : $x = 2$ est une condition **suffisante** pour avoir $x^2 = 4$. Elle n’est pas **nécessaire** : la réciproque est fausse, car $(-2)^2 = 4$. On a l’équivalence « $x^2 = 4 \Leftrightarrow x = 2$ ou $x = -2$ ».
+:::
+
+## VI. Raisonner
+
+::: methode Le contre-exemple
+Pour montrer qu’une proposition « pour tout $x$, $P(x)$ » est **fausse**, il suffit de trouver **un** $x$ pour lequel $P(x)$ est fausse.
+
+Exemple : « pour tout réel $x$, $x^2 \geq x$ » est fausse, car pour $x = 0{,}5$ on a $x^2 = 0{,}25 < 0{,}5$.
+:::
+
+::: methode La disjonction des cas
+On découpe la situation en cas qui couvrent toutes les possibilités, et l’on démontre le résultat dans chaque cas.
+
+Exemple : pour tout entier $n$, $n(n + 1)$ est pair. Si $n = 2k$, alors $n(n + 1) = 2k(2k + 1)$ est pair ; si $n = 2k + 1$, alors $n + 1 = 2(k + 1)$ et $n(n + 1)$ est pair.
+:::
+
+::: methode Le raisonnement par contraposée
+Pour démontrer $P \Rightarrow Q$, on peut démontrer la contraposée « non $Q$ $\Rightarrow$ non $P$ », souvent plus simple.
+
+Exemple : « si $n^2$ est pair, alors $n$ est pair ». Contraposée : si $n$ est impair, $n = 2k + 1$, alors $n^2 = 4k^2 + 4k + 1$, soit $n^2 = 2(2k^2 + 2k) + 1$ : $n^2$ est impair.
+:::
+
+::: methode Le raisonnement par l’absurde
+On suppose le **contraire** de ce que l’on veut démontrer, et l’on aboutit à une contradiction : la supposition était donc fausse.
+
+Exemple : il n’existe pas de plus grand entier naturel. Supposons qu’il en existe un, $N$ ; alors $N + 1$ est un entier naturel plus grand que $N$ : c’est contradictoire.
+:::
+
+::: attention
+- Un exemple qui vérifie une propriété ne la **démontre** pas : pour « pour tout », il faut une preuve générale ; seul un contre-exemple suffit à montrer qu’elle est fausse.
+- Démontrer la réciproque ne démontre pas l’implication.
+:::
+
+## VII. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « $\frac{1}{3} \in \mathbb{D}$ » : **faux** ; $\frac{1}{3} \in \mathbb{Q}$ mais son écriture décimale est illimitée.
+- « Le cardinal de $A \cup B$ est toujours $\mathrm{Card}(A) + \mathrm{Card}(B)$ » : **faux** ; il faut retrancher $\mathrm{Card}(A \cap B)$.
+- « La négation de “$x > 3$” est “$x < 3$” » : **faux** ; c’est « $x \leq 3$ ».
+- « La négation de “tous les chats sont noirs” est “aucun chat n’est noir” » : **faux** ; c’est « au moins un chat n’est pas noir ».
+- « Si une implication est vraie, sa réciproque l’est aussi » : **faux** ; c’est la contraposée qui l’est.
+- « Un seul contre-exemple suffit à montrer qu’une propriété “pour tout” est fausse » : **vrai**.
+- « $(2\,;5)$ et $(5\,;2)$ sont le même couple » : **faux** ; dans un couple, l’ordre compte.
+- « $\mathbb{Z} \subset \mathbb{N}$ » : **faux** ; $-1 \in \mathbb{Z}$ mais $-1 \notin \mathbb{N}$. C’est l’inverse : $\mathbb{N} \subset \mathbb{Z}$.
+:::
+
+::: methode Choisir un raisonnement
+- Montrer qu’un énoncé « pour tout » est faux : un contre-exemple.
+- Plusieurs situations possibles (pair ou impair, signe d’un nombre) : disjonction des cas.
+- Conclusion difficile à atteindre directement, surtout avec une négation : contraposée ou absurde.
+:::
+
+::: retenir
+- $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$ ; $\in$ pour un élément, $\subset$ pour un ensemble.
+- $A \cap B$ : dans $A$ **et** dans $B$ ; $A \cup B$ : dans $A$ **ou** dans $B$ ; $\overline{A}$ : hors de $A$.
+- Le cardinal de $A \cup B$ vaut $\mathrm{Card}(A) + \mathrm{Card}(B)$ moins $\mathrm{Card}(A \cap B)$ ; celui de $A \times B$ vaut $\mathrm{Card}(A) \times \mathrm{Card}(B)$.
+- non ($P$ et $Q$) = non $P$ ou non $Q$ ; non ($P$ ou $Q$) = non $P$ et non $Q$ ; la négation de « pour tout » est « il existe ».
+- Une implication et sa contraposée ont la même valeur de vérité ; pas sa réciproque.
+- Contre-exemple, disjonction des cas, contraposée, absurde.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

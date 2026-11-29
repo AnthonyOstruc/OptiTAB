@@ -164,3 +164,38 @@ FIGURES["velos_2316_corrige"] = fig(P16, B16 + r"""
   \draw[lecture] (axis cs:6,22) -- (axis cs:6,0);
   \pnt[otGreenDark]{6}{22} \pnt[otGreenDark]{5.5}{22}
 """)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ------------------------------------------------------------ cours IV : droite par A(1 ; 5) et B(4 ; 11)
+PDEUX = (r"width=6.4cm, height=7.6cm, xmin=-0.9, xmax=5.4, ymin=-0.9, ymax=13.2, "
+         r"xtick={1,2,3,4,5}, xticklabels={}, ytick={1,3,5,7,9,11,13}, yticklabels={$1$,$3$,$5$,$7$,$9$,$11$,$13$}")
+FIGURES["cours_deux_points"] = fig(PDEUX, r"""
+  \addplot[courbe, domain=-0.4:4.9] {2*x+3};
+  \pnt{1}{5} \pnt{4}{11}
+  \node[etiq,text=otNavy,anchor=south east] at (axis cs:0.95,5.2) {$A$};
+  \node[etiq,text=otNavy,anchor=south east] at (axis cs:3.95,11.2) {$B$};
+  \draw[pas] (axis cs:1,5) -- (axis cs:4,5);
+  \draw[pas] (axis cs:4,5) -- (axis cs:4,11);
+  \node[note,text=otGreenDark,anchor=north] at (axis cs:2.5,4.75) {$4 - 1 = 3$};
+  \node[note,text=otGreenDark,anchor=west] at (axis cs:4.1,8) {$11 - 5 = 6$};
+  \pnt[otGreenDark]{0}{3}
+  \node[note,text=otGreenDark,anchor=west] at (axis cs:0.15,2.4) {$b = 3$};
+  \node[note,text=otGreenDark,anchor=north west,align=left] at (axis cs:2.2,3.4) {$a = \dfrac{6}{3} = 2$};
+""")
+XLAB["cours_deux_points"] = [(1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5")]
+
+# ------------------------------------------------------------ cours V : deux offres
+POFF = (r"width=7cm, height=6.6cm, xmin=0, xmax=10.8, ymin=0, ymax=66, "
+        r"xtick={2,4,6,8,10}, ytick={10,20,30,40,50,60}, xlabel={séances $n$}, ylabel={prix (€)}")
+FIGURES["cours_deux_offres"] = fig(POFF, r"""
+  \addplot[courbe, domain=0:10.3] {20+3*x};
+  \addplot[courbeB, domain=0:10.3] {8+5*x};
+  \node[etiq,text=otNavy,anchor=west] at (axis cs:9.2,44) {A};
+  \node[etiq,text=otOrange!85!black,anchor=south east] at (axis cs:9.6,58) {B};
+  \lirev{6}{38}
+  \pnt[otGreenDark]{6}{38}
+  \node[note,text=otGreenDark,anchor=south east] at (axis cs:5.8,39) {$(6\,;\,38)$};
+  \node[note,text=otOrange!85!black,anchor=north] at (axis cs:2.6,7) {B moins chère};
+  \node[note,text=otNavy,anchor=north] at (axis cs:8.6,30) {A moins chère};
+""")

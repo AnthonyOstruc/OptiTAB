@@ -362,3 +362,62 @@ def ex3229(corrige):
 
 FIGURES["ex3229_enonce"] = ex3229(False)
 FIGURES["ex3229_corrige"] = ex3229(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ordre_grandeur(a, b, U, est, exact, lab_est, lab_exact, notes):
+    c, X = droite(a, b, U, Fr(1, 2), labels=list(range(int(a), int(b) + 1)))
+    s = [r"\begin{tikzpicture}", c]
+    s.append(point(X(est), 0, NAVY))
+    s.append(r"\node[anchor=south east,text=otNavy,inner sep=1.5pt] at (%s,.17) {%s};" % (f(X(est)), lab_est))
+    s.append(point(X(exact), 0, VERT))
+    s.append(dessus_haut(X(exact), 0, lab_exact, VERT, h=.75))
+    for k, (t, col) in enumerate(notes):
+        s.append(r"\node[anchor=north,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (col, f((X(a) + X(b)) / 2), f(-.7 - .55 * k), t))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def ex3217_q1():
+    c, X = droite("30,9", "31,6", 9, Fr(1, 100), labels=[F("30,9"), 31, F("31,5")], moyens=[F("31,1"), F("31,2"), F("31,3"), F("31,4")])
+    s = [r"\begin{tikzpicture}", c]
+    for v, nom, h in [("30,98", "C", .17), ("31,05", "B", .17), ("31,4", "Z", .17), ("31,45", "H", .7), ("31,5", r"I\,=\,M", .17)]:
+        s.append(point(X(v), 0, VERT))
+        s.append(dessus_haut(X(v), 0, "$%s$" % nom, VERT, h) if h > .5 else r"\node[anchor=south west,text=otGreenDark,inner sep=1.5pt] at (%s,.17) {$%s$};" % (f(X(v) - .1), nom) if nom.startswith("I") else dessus(X(v), 0, "$%s$" % nom, VERT, h))
+    s.append(r"\node[anchor=north,text=otGreenDark,inner sep=1pt] at (%s,-.7) {$30{,}98 < 31{,}05 < 31{,}4 < 31{,}45 < 31{,}5 = 31{,}50$};" % f(X(F("31,25"))))
+    s.append(r"\node[anchor=north,petit,text=otMuted,inner sep=1pt] at (%s,-1.25) {C : Chloé ; B : Bastien ; Z : Zoé ; H : Hugo ; I et M : Inès et Malik};" % f(X(F("31,25"))))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_ordre_grandeur"] = ordre_grandeur(19, 23, 1.6, 21, F("21,43"), r"$21$ (estimation)", r"$21{,}43$ (exact)",
+                                                 [(r"$214{,}3$ € serait bien plus loin, hors du dessin : faux", ORANGE)])
+FIGURES["ex3217_q1_corrige"] = ex3217_q1()
+FIGURES["ex3215_q2_corrige"] = figure_arrondi("15,6", Fr(47, 3), lab_point=r"$47 \div 3 = 15{,}666\ldots$",
+                                              conclusion=r"au dixième : $15{,}7$ ; au centième : $15{,}67$")
+FIGURES["ex3214_q3_corrige"] = ordre_grandeur(20, 24, 1.6, 22, F("22,39"), r"$22$ (ordre de grandeur)", r"$22{,}39$ (exact)",
+                                              [(r"$2{,}239$ et $223{,}9$ sont bien trop loin de $22$ : faux", ORANGE)])
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ex3213_q4():
+    a, b, m, v = F("6"), F("7"), F("6,5"), F("6,48")
+    c, X = droite(a, b, 6.0, Fr(1, 10), labels=[a, b])
+    xv, xm = X(v), X(m)
+    s = [r"\begin{tikzpicture}", c]
+    s.append(r"\draw[otOrange,line width=.9pt,dash pattern=on 3pt off 2pt] (%s,-.15) -- (%s,1.55);" % (f(xm), f(xm)))
+    s.append(r"\node[anchor=south west,petit,text=otOrange!85!black,inner sep=1.5pt] at (%s,1.55) {milieu : $6{,}5$};" % f(xm - .2))
+    s.append(point(xv, 0, VERT, 2.9))
+    s.append(r"\node[anchor=north,text=otGreenDark,inner sep=1.5pt] at (%s,-.17) {$6{,}48$};" % f(xv))
+    s.append(r"\draw[cote,otGreenDark] (%s,.5) -- (%s,.5);" % (f(X(a)), f(xv)))
+    s.append(r"\node[anchor=south,petit,text=otGreenDark,inner sep=1.2pt] at (%s,.57) {$0{,}48$};" % f((X(a) + xv) / 2))
+    s.append(r"\draw[cote] (%s,1.05) -- (%s,1.05);" % (f(xv), f(X(b))))
+    s.append(r"\node[anchor=south,petit,text=otInk,inner sep=1.2pt] at (%s,1.12) {$0{,}52$};" % f((X(b) + xv) / 2 + .35))
+    for xx, hh in ((X(a), .62), (xv, 1.17), (X(b), 1.17)):
+        s.append(r"\draw[otMuted!70,line width=.4pt] (%s,.14) -- (%s,%s);" % (f(xx), f(xx), f(hh)))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.75) {$6{,}48$ est à gauche du milieu $6{,}5$ :\\il est plus proche de $6$, son arrondi à l'unité est $6$.};" % f(xm))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex3213_q4_corrige"] = ex3213_q4()

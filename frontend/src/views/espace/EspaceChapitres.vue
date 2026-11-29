@@ -1,8 +1,18 @@
 <template>
-  <EspaceLayout title="Mes chapitres">
-    <header class="es-page-head ec-head">
+  <EspaceLayout :title="titre" :prof="prof ? true : null" :back="prof ? { to: lienEleve, label: 'Retour au tableau de bord de l’élève' } : null">
+    <router-link v-if="prof" :to="lienEleve" class="es-link ec-back">
+      <ChevronLeftIcon aria-hidden="true" />
+      {{ eleve ? `Tableau de bord de ${eleve.first_name}` : 'Tableau de bord' }}
+    </router-link>
+
+    <p v-if="prof && !loading && !progression" class="es-empty">
+      <strong>Chapitres indisponibles</strong>
+      Cet élève est introuvable, ou l’espace professeur n’est pas ouvert sur votre compte.
+    </p>
+
+    <header v-if="!prof || loading || progression" class="es-page-head ec-head">
       <div>
-        <h1 class="es-h1">Mes chapitres</h1>
+        <h1 class="es-h1">{{ titre }}</h1>
         <p class="es-sub">
           <template v-if="classe">{{ classe }} · </template>{{ pluriel(chapitres.length, 'chapitre') }}
         </p>
@@ -31,15 +41,17 @@
         :key="m.id"
         type="button"
         role="tab"
-        :aria-selected="matiereActive === m.id"
-        :class="['ec-subject', { 'is-active': matiereActive === m.id }]"
+        :aria-selected="matiereCourante === m.id"
+        :class="['ec-subject', { 'is-active': matiereCourante === m.id }]"
         @click="matiereActive = m.id"
       >
         {{ m.nom }}
       </button>
     </div>
 
-    <div class="ec-tools">
+    <p v-if="prof && progression" class="ec-aide">Ouvrez un chapitre, cliquez sur «&nbsp;Voir&nbsp;» pour lire l’énoncé et le corrigé d’un exercice, puis sur «&nbsp;À faire&nbsp;» pour le donner.</p>
+
+    <div v-if="!prof || loading || progression" class="ec-tools">
       <div class="ec-filters" role="group" aria-label="Filtrer les chapitres">
         <button
           v-for="f in filtres"
@@ -80,8 +92,8 @@
           </div>
         </div>
         <ol class="es-card ec-list">
-          <li v-for="c in theme.chapitres" :key="c.id" class="ec-row">
-            <router-link :to="chapitreLink(c.id, c.faits ? 'exercices' : 'cours')" class="ec-row__main">
+          <li v-for="c in theme.chapitres" :key="c.id" :class="['ec-row', { 'ec-row--prof': prof, 'is-open': prof && ouvert === c.id }]">
+            <component :is="prof ? 'button' : RouterLink" v-bind="attrsLigne(c)" class="ec-row__main" @click="prof && basculerChapitre(c.id)">
               <span :class="['ec-num', `ec-num--${etatChapitre(c).cle}`]" aria-hidden="true">
                 <CheckIcon v-if="etatChapitre(c).cle === 'done'" />
                 <template v-else>{{ c.numero }}</template>
@@ -103,42 +115,58 @@
               </span>
               <LockClosedIcon v-if="estVerrouille(c)" class="ec-row__lock" aria-label="Aperçu gratuit, le reste est réservé aux abonnés" />
               <span v-else :class="['es-pill', `es-pill--${etatChapitre(c).cle}`, 'ec-row__pill']">{{ etatChapitre(c).label }}</span>
-            </router-link>
+              <ChevronDownIcon v-if="prof" :class="['ec-row__chev', { 'is-open': ouvert === c.id }]" aria-hidden="true" />
+            </component>
             <div class="ec-row__actions" :aria-label="`Ouvrir ${c.titre}`">
-              <router-link :to="chapitreLink(c.id, 'cours')" class="ec-action" title="Cours">
+              <router-link :to="chapitreLink(c.id, 'cours')" :target="cible" class="ec-action" title="Cours">
                 <BookOpenIcon aria-hidden="true" /><span>Cours</span>
               </router-link>
-              <router-link :to="chapitreLink(c.id, 'fiche')" class="ec-action" title="Fiche de synthèse">
+              <router-link :to="chapitreLink(c.id, 'fiche')" :target="cible" class="ec-action" title="Fiche de synthèse">
                 <DocumentTextIcon aria-hidden="true" /><span>Fiche</span>
               </router-link>
-              <router-link :to="chapitreLink(c.id, 'exercices')" class="ec-action" title="Exercices">
+              <router-link :to="chapitreLink(c.id, 'exercices')" :target="cible" class="ec-action" title="Exercices">
                 <PencilSquareIcon aria-hidden="true" /><span>Exercices</span>
               </router-link>
+            </div>
+            <!-- Professeur : exercices du chapitre, à donner ou à corriger -->
+            <div v-if="prof && ouvert === c.id" class="ec-row__prof">
+              <ProfChapitreExercices :key="`${c.id}-${choix.etat.version}`" :eleve-id="eleveId" :notion-id="c.id" :choisis="choix.ids.value" @change="rafraichir" @choisir="choix.basculer" @voir="apercu = $event" />
             </div>
           </li>
         </ol>
       </section>
 
-      <p v-if="!themes.length" class="es-empty">
+      <p v-if="!themes.length && (!prof || progression)" class="es-empty">
         <strong>Aucun chapitre ne correspond</strong>
-        Essaie un autre filtre ou une autre recherche.
+        {{ prof ? 'Essayez un autre filtre ou une autre recherche.' : 'Essaie un autre filtre ou une autre recherche.' }}
       </p>
     </template>
+
+    <!-- Professeur : exercices choisis, prêts à être envoyés à l'élève -->
+    <ProfEnvoi v-if="prof && eleve" :eleve-id="eleveId" :prenom="eleve.first_name" />
+    <ProfExercice v-if="prof && eleve" :eleve-id="eleveId" :exercice-id="apercu" :prenom="eleve.first_name" @close="apercu = null" />
   </EspaceLayout>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import {
   BookOpenIcon,
   CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
   DocumentTextIcon,
   LockClosedIcon,
   MagnifyingGlassIcon,
   PencilSquareIcon
 } from '@heroicons/vue/24/outline'
 import EspaceLayout from '@/components/espace/EspaceLayout.vue'
+import ProfChapitreExercices from '@/components/espace/ProfChapitreExercices.vue'
+import ProfEnvoi from '@/components/espace/ProfEnvoi.vue'
+import ProfExercice from '@/components/espace/ProfExercice.vue'
+import { getChildOverview, getChildProgression } from '@/api/progression'
+import { useChoixExercices } from '@/composables/useChoixExercices'
 import { useProgression } from '@/composables/useProgression'
 import { useUserStore } from '@/stores/user'
 import { useSubscriptionStore } from '@/stores/subscription'
@@ -146,23 +174,86 @@ import { appliquerExemple, chapitreLink, peutVoirExemple } from '@/config/espace
 import { etatChapitre, pluriel, pourcent } from '@/utils/espaceFormat'
 import { indexThemes, visuelTheme } from '@/utils/espaceTheme'
 
+// Vue professeur (/professeur/eleve/:id/chapitres) : la même page, pour les
+// chapitres d'un élève ; chaque chapitre s'ouvre sur ses exercices.
+const props = defineProps({
+  prof: { type: Boolean, default: false }
+})
+
 const route = useRoute()
 const userStore = useUserStore()
 const subscriptionStore = useSubscriptionStore()
 const { progression: progressionServeur, charger } = useProgression()
 
 const loading = ref(true)
-const exemple = computed(() => route.query.exemple === '1' && peutVoirExemple(userStore))
-const progression = computed(() => (exemple.value ? appliquerExemple(progressionServeur.value) : progressionServeur.value))
+const exemple = computed(() => !props.prof && route.query.exemple === '1' && peutVoirExemple(userStore))
+
+const eleveId = route.params.childId
+const eleve = ref(null)
+const progressionEleve = ref(null)
+const ouvert = ref(null)
+const apercu = ref(null)
+const choix = props.prof ? useChoixExercices(eleveId) : null
+const lienEleve = `/professeur/eleve/${eleveId}`
+const cible = props.prof ? '_blank' : undefined
+const titre = computed(() => {
+  if (!props.prof) return 'Mes chapitres'
+  return eleve.value ? `Chapitres de ${eleve.value.first_name}` : 'Chapitres'
+})
+const basculerChapitre = (id) => { ouvert.value = ouvert.value === id ? null : id }
+const attrsLigne = (c) => (props.prof
+  ? { type: 'button', 'aria-expanded': ouvert.value === c.id }
+  : { to: chapitreLink(c.id, c.faits ? 'exercices' : 'cours') })
+
+async function chargerEleve() {
+  const [ov, prog] = await Promise.allSettled([getChildOverview(eleveId), getChildProgression(eleveId)])
+  if (ov.status === 'fulfilled' && ov.value?.data?.data?.child) eleve.value = ov.value.data.data.child
+  if (prog.status === 'fulfilled') progressionEleve.value = prog.value?.data?.data || null
+}
+// Après une correction du professeur : barres et compteurs remis à jour.
+const rafraichir = () => chargerEleve().catch(() => {})
+
+const progression = computed(() => {
+  if (props.prof) return progressionEleve.value
+  return exemple.value ? appliquerExemple(progressionServeur.value) : progressionServeur.value
+})
 const filtre = ref('tous')
 const recherche = ref('')
 const rechercheRef = ref(null)
-const matiereActive = ref(null)
+// Dernière matière ouverte (Maths / Physique-Chimie…), gardée dans le navigateur :
+// on la retrouve après une actualisation ou un retour sur la page.
+const CLE_MATIERE = 'optitab:espace:matiere'
+const lireMatiere = () => {
+  try {
+    const v = Number(localStorage.getItem(CLE_MATIERE))
+    return Number.isFinite(v) && v > 0 ? v : null
+  } catch {
+    return null
+  }
+}
+const matiereActive = ref(lireMatiere())
+watch(matiereActive, (id) => {
+  try {
+    if (id) localStorage.setItem(CLE_MATIERE, String(id))
+  } catch {
+    /* stockage indisponible (navigation privée) : on garde juste le choix en mémoire */
+  }
+})
 
-const classe = computed(() => userStore.niveau_pays?.nom || progression.value?.niveau || '')
+const classe = computed(() => (props.prof
+  ? eleve.value?.niveau || progression.value?.niveau || ''
+  : userStore.niveau_pays?.nom || progression.value?.niveau || ''))
 
-// Numérotation continue dans l'ordre du programme.
-const tousChapitres = computed(() => (progression.value?.chapitres || []).map((c, i) => ({ ...c, numero: i + 1 })))
+// Numérotation continue dans l'ordre du programme, recommencée à 1 pour chaque matière
+// (sinon la physique-chimie continuait après les chapitres de maths : 25, 26…).
+const tousChapitres = computed(() => {
+  const compteurs = new Map()
+  return (progression.value?.chapitres || []).map((c) => {
+    const numero = (compteurs.get(c.matiere_id) || 0) + 1
+    compteurs.set(c.matiere_id, numero)
+    return { ...c, numero }
+  })
+})
 
 const matieres = computed(() => {
   const vues = new Map()
@@ -170,8 +261,17 @@ const matieres = computed(() => {
   return [...vues.values()]
 })
 
+// Par défaut : Mathématiques (sinon la première matière de la liste).
+const matiereParDefaut = computed(() => {
+  const maths = matieres.value.find((m) => /math/i.test(m.nom || ''))
+  return (maths || matieres.value[0])?.id ?? null
+})
+const matiereCourante = computed(() =>
+  matieres.value.some((m) => m.id === matiereActive.value) ? matiereActive.value : matiereParDefaut.value
+)
+
 const chapitres = computed(() => {
-  const id = matiereActive.value ?? matieres.value[0]?.id
+  const id = matiereCourante.value
   return matieres.value.length > 1 ? tousChapitres.value.filter((c) => c.matiere_id === id) : tousChapitres.value
 })
 
@@ -220,9 +320,14 @@ const aAcces = computed(() => {
   const niveauId = userStore.niveau_pays?.id
   return niveauId ? subscriptionStore.accessForLevel(niveauId) : subscriptionStore.hasAccess
 })
-const estVerrouille = (c) => Boolean(subscriptionStore.status) && !aAcces.value
+const estVerrouille = (c) => !props.prof && Boolean(subscriptionStore.status) && !aAcces.value
 
 onMounted(async () => {
+  if (props.prof) {
+    await chargerEleve().catch(() => {})
+    loading.value = false
+    return
+  }
   await charger()
   loading.value = false
   subscriptionStore.fetchStatus().catch(() => {})
@@ -237,6 +342,69 @@ onMounted(async () => {
 <style scoped>
 .ec-head {
   align-items: center;
+}
+
+/* ---------- Vue professeur ---------- */
+
+.ec-back {
+  margin-bottom: 14px;
+}
+
+.ec-aide {
+  margin: 0 0 16px !important;
+  font-size: 14px;
+  color: var(--es-muted);
+}
+
+.ec-row--prof {
+  flex-wrap: wrap;
+}
+
+.ec-row--prof.is-open {
+  background: #fbfcfe;
+}
+
+button.ec-row__main {
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.ec-row__main:focus-visible {
+  outline: 2px solid var(--es-navy);
+  outline-offset: -2px;
+}
+
+.ec-row__chev {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--es-muted);
+  transition: transform 0.2s ease;
+}
+
+.ec-row__chev.is-open {
+  transform: rotate(180deg);
+}
+
+.ec-row__prof {
+  flex-basis: 100%;
+  min-width: 0;
+  padding: 0 2px 16px 18px;
+}
+
+.ec-row__prof :deep(.pc) {
+  margin-top: 0;
+  background: #fff;
+}
+
+@media (max-width: 760px) {
+  .ec-row__prof {
+    padding: 0 12px 14px;
+  }
 }
 
 .ec-overall {
@@ -608,9 +776,12 @@ onMounted(async () => {
   .ec-filters {
     flex-wrap: nowrap;
     margin: 0 -16px;
-    padding: 0 16px 2px;
+    padding: 0 40px 2px 16px;
     overflow-x: auto;
     scrollbar-width: none;
+    /* Fondu à droite : indique que la rangée défile (le dernier filtre reste net en fin de course) */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   }
 
   .ec-filters::-webkit-scrollbar {

@@ -38,7 +38,10 @@ const TYPE_DE_ROUTE = {
 
 async function adresseCible(to) {
   const chemin = to.path
-  if (/^\/ressources-gratuites\/maths(\/|$)/.test(chemin)) return chemin.endsWith('/') ? chemin : `${chemin}/`
+  // Pages actuelles (maths, physique-chimie, formulaires, tables, bac…) : telles quelles.
+  if (to.name === 'RessourcesGratuitesPage' && chemin.length > RACINE_RESSOURCES.length) {
+    return chemin.endsWith('/') ? chemin : `${chemin}/`
+  }
   const type = TYPE_DE_ROUTE[to.name]
   if (!type) return RACINE_RESSOURCES
   const id = to.params.id || to.params.notionId || numero(to.params.slug)
@@ -46,14 +49,19 @@ async function adresseCible(to) {
   return (id && correspondances[type]?.[id]) || RACINE_RESSOURCES
 }
 
+// Premier chargement à l'adresse même de la page statique : le serveur ne l'a
+// pas trouvée. On compare aussi à l'adresse réellement demandée au serveur, car
+// le routeur retire la barre finale (sinon : rechargements sans fin).
+const dejaDemandee = (cible, to) => cible === to.path || cible === window.location.pathname
+
 // Garde des routes /ressources-gratuites… : quitte l'application vers la page
 // statique. Au premier chargement, si l'adresse est déjà la bonne, la page
-// statique n'existe pas (ex. serveur de développement sans génération) : on
-// affiche la page de secours au lieu de boucler.
+// statique n'existe pas (adresse inconnue, serveur de développement sans
+// génération) : on affiche la page de secours au lieu de boucler.
 export async function versRessources(to, from) {
   const cible = await adresseCible(to)
   const premierChargement = from === START_LOCATION
-  if (premierChargement && cible === to.path) return true
+  if (premierChargement && dejaDemandee(cible, to)) return true
   if (premierChargement) window.location.replace(cible + (to.hash || ''))
   else window.location.assign(cible + (to.hash || ''))
   // Le navigateur quitte l'application : la navigation reste en attente
@@ -69,10 +77,10 @@ export async function versBlog(to, from) {
   const chemin = to.path.endsWith('/') ? to.path : `${to.path}/`
   const cible = /^\/blog\/(categorie|tag)\//.test(chemin) ? RACINE_BLOG : chemin
   const premierChargement = from === START_LOCATION
-  if (premierChargement && cible === to.path) {
+  if (premierChargement && dejaDemandee(cible, to)) {
     // La page statique demandée n'existe pas : accueil du blog (ou page de
     // secours si l'accueil lui-même manque, ex. serveur de développement).
-    if (to.path === RACINE_BLOG) return true
+    if (cible === RACINE_BLOG) return true
     window.location.replace(RACINE_BLOG)
     return new Promise(() => {})
   }

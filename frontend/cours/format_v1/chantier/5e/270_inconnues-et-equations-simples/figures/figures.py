@@ -283,3 +283,37 @@ def programme(cases, ops, retour=None):
 FIGURES["ex2900_programme"] = programme(["nombre", "", "résultat"], [r"$\times 4$", r"$+ 7$"])
 FIGURES["ex2900_corrige"] = programme([r"$9$", r"$36$", r"$43$"], [r"$\times 4$", r"$+ 7$"],
                                       retour=([r"$9$", r"$36$", r"$43$"], [r"$\div 4$", r"$- 7$"]))
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def test_membres(lignes, titres=(r"membre de gauche", r"membre de droite")):
+    """lignes : (valeur testée, calcul gauche, calcul droite, égal ?, conclusion)."""
+    s = [r"\node[anchor=base,text=otMuted] at (-1.75,.5) {%s};" % titres[0],
+         r"\node[anchor=base,text=otMuted] at (1.75,.5) {%s};" % titres[1]]
+    for i, (val, g, d, ok, concl) in enumerate(lignes):
+        y = -i * 1.05
+        bord, fond = ("otGreenDark", "otGreen!15") if ok else ("otOrange!85!black", "otOrange!15")
+        s.append(r"\node[anchor=east,text=otNavy,font=\bfseries] at (-3.45,%s) {%s};" % (f(y), val))
+        for cx, t in ((-1.75, g), (1.75, d)):
+            s.append(r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=3pt,minimum width=3.05cm,minimum height=.62cm,text=otInk] at (%s,%s) {%s};" % (bord, fond, f(cx), f(y), t))
+        s.append(r"\node[text=%s,font=\bfseries] at (0,%s) {%s};" % (bord, f(y), r"$=$" if ok else r"$\neq$"))
+        s.append(r"\node[anchor=west,text=%s,align=left] at (3.45,%s) {%s};" % (bord, f(y), concl))
+    return figure(s)
+
+
+FIGURES["cours_tester"] = test_membres([
+    (r"$x = 4$", r"$5 \times 4 - 3 = 17$", r"$2 \times 4 + 9 = 17$", True, r"$4$ est solution"),
+    (r"$x = 2$", r"$5 \times 2 - 3 = 7$", r"$2 \times 2 + 9 = 13$", False, r"$2$ n'est pas\\solution")])
+FIGURES["ex2897_q4_corrige"] = test_membres([
+    (r"$x = 2$", r"$3 \times 2 + 4 = 10$", r"$5 \times 2 - 2 = 8$", False, r"$2$ n'est pas\\solution"),
+    (r"$x = 3$", r"$3 \times 3 + 4 = 13$", r"$5 \times 3 - 2 = 13$", True, r"$3$ est solution")])
+FIGURES["ex2908_q1_corrige"] = figure(bande(
+    [(2.6, r"$x$", "x"), (1.5, r"$15$", "n")], 1.25, total=r"$41$", sous=[(0, 0, r"$x = 41 - 15 = 26$")]))
+FIGURES["ex2908_q3_corrige"] = figure(bande(
+    [(1, r"$x$", "x")] * 5, 1.05, total=r"$3$", sous=[(0, 0, r"$x = 3 \div 5 = 0{,}6$")]))
+FIGURES["ex2908_q4_corrige"] = figure(bande(
+    [(1, r"$3$", "n")] * 4, 1.15, total=r"$x$ partagé en $4$ parts égales", sous=[(0, 3, r"$x = 4 \times 3 = 12$")]))
+FIGURES["ex2902_q4_corrige"] = figure(bande(
+    [(2.0, r"car : $18$ €", "n"), (1.7, r"entrée : $5{,}50$ €", "n")], 1.6, total=r"part de chaque élève : $23{,}50$ €")
+    + bande([(3.0, r"acompte : $20$ €", "n"), (.7, r"$r$", "x")], 1.6, y=-1.15, sous=[(1, 1, r"$r = 23{,}50 - 20 = 3{,}50$ €")]))

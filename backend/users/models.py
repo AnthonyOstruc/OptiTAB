@@ -35,7 +35,7 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     # Rôle (élève/parent) pour personnaliser l'expérience
     role = models.CharField(
         max_length=20,
-        choices=[('student', 'Étudiant'), ('parent', 'Parent')],
+        choices=[('student', 'Étudiant'), ('parent', 'Parent'), ('teacher', 'Professeur')],
         default='student',
         db_index=True
     )
@@ -287,6 +287,53 @@ class ParentChild(models.Model):
         self.save(update_fields=['status', 'responded_at', 'updated_at'] if hasattr(self, 'updated_at') else ['status', 'responded_at'])
 
 
+class Professeur(models.Model):
+    """Droit « professeur » : suivre les élèves et corriger leurs statuts d'exercices.
+
+    Les administrateurs l'ont d'office ; cette table liste les autres personnes
+    à qui un administrateur a ouvert l'espace professeur (par leur e-mail).
+    """
+    user = models.OneToOneField(
+        'CustomUser', on_delete=models.CASCADE, related_name='acces_professeur'
+    )
+    ajoute_par = models.ForeignKey(
+        'CustomUser', on_delete=models.SET_NULL, null=True, blank=True, related_name='professeurs_ajoutes'
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Professeur"
+        verbose_name_plural = "Professeurs"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Professeur : {self.user.email}"
+
+
+class ExerciceAFaire(models.Model):
+    """Exercice donné à faire à un élève par un professeur.
+
+    Il est « fait » dès que l'élève (ou le professeur) lui donne un statut
+    après la date où il a été donné : rien d'autre à enregistrer.
+    """
+    eleve = models.ForeignKey('CustomUser', on_delete=models.CASCADE, related_name='exercices_a_faire')
+    exercice = models.ForeignKey('curriculum.Exercice', on_delete=models.CASCADE, related_name='a_faire')
+    donne_par = models.ForeignKey(
+        'CustomUser', on_delete=models.SET_NULL, null=True, blank=True, related_name='exercices_donnes'
+    )
+    message = models.CharField(max_length=500, blank=True, default='')
+    donne_le = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        unique_together = ('eleve', 'exercice')
+        ordering = ['-donne_le', 'exercice_id']
+        verbose_name = "Exercice à faire"
+        verbose_name_plural = "Exercices à faire"
+
+    def __str__(self):
+        return f"À faire : {self.eleve.email} → exercice {self.exercice_id}"
+
+
 class UserNotification(models.Model):
     """Notification persistante liée à un utilisateur"""
     TYPE_CHOICES = [
@@ -297,6 +344,7 @@ class UserNotification(models.Model):
         ('achievement', 'Achievement'),
         ('parent_invite', 'Parent Invite'),
         ('parent_invite_response', 'Parent Invite Response'),
+        ('homework', 'Exercices à faire'),
     ]
 
     user = models.ForeignKey('CustomUser', on_delete=models.CASCADE, related_name='notifications')

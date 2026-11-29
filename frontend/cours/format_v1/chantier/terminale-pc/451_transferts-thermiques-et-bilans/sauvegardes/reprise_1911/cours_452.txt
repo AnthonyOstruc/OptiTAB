@@ -1,0 +1,205 @@
+Titre: Transferts thermiques et bilans
+
+<!-- optitab:1 -->
+::: objectifs
+Caractériser qualitativement les trois modes de transfert thermique : conduction, convection, rayonnement ; exploiter la relation entre flux thermique, résistance thermique et écart de température ; effectuer un bilan d’énergie pour un système incompressible échangeant de l’énergie par un transfert thermique modélisé à l’aide de la loi de Newton ; établir l’expression de la température du système en fonction du temps ; effectuer un bilan quantitatif d’énergie pour estimer la température terrestre moyenne ; discuter de l’influence de l’albédo et de l’effet de serre.
+:::
+
+::: prerequis
+- Premier principe, capacité thermique : $\Delta U = m\,c\,\Delta T$ (chapitre précédent).
+- Équations différentielles $y' = a\,y + b$ (mathématiques).
+- Puissance et énergie : $E = P\,\Delta t$ (classe de première).
+:::
+
+Un mur isolé garde la chaleur d’une maison, un café refroidit d’abord vite puis de plus en plus lentement, la Terre a une température moyenne de $15\ ^\circ\mathrm{C}$ grâce à l’effet de serre. Ce chapitre décrit **comment** l’énergie passe d’un corps chaud à un corps froid, **à quel rythme**, et comment faire le bilan qui en résulte.
+
+## I. Les trois modes de transfert thermique
+
+::: definition Conduction, convection, rayonnement
+- **Conduction** : l’énergie se propage de proche en proche dans la matière, par les chocs entre particules, **sans déplacement de matière** (manche d’une casserole, mur).
+- **Convection** : l’énergie est transportée par un **déplacement de matière** d’un fluide (air chaud qui monte au-dessus d’un radiateur, eau qui circule dans une casserole).
+- **Rayonnement** : l’énergie est transportée par des ondes électromagnétiques, **même dans le vide** (Soleil, braises, corps humain qui émet de l’infrarouge).
+:::
+
+[IMAGE_1]
+
+::: methode Reconnaître le mode de transfert
+1. Y a-t-il un **déplacement de fluide** (air, eau) qui emporte l’énergie ? Si oui : **convection**.
+2. L’énergie arrive-t-elle **à distance**, sans contact, éventuellement à travers le vide ? Si oui : **rayonnement**.
+3. Sinon, l’énergie traverse un solide ou passe par **contact** : **conduction**.
+
+Dans la réalité, les trois modes coexistent souvent : un radiateur chauffe la pièce surtout par convection, mais aussi par rayonnement.
+:::
+
+::: remarque Bons et mauvais conducteurs
+La **conductivité thermique** $\lambda$ mesure l’aptitude d’un matériau à conduire la chaleur, en $\mathrm{W\cdot m^{-1}\cdot K^{-1}}$ : cuivre $390$ ; acier $50$ ; béton $1{,}75$ ; verre $1{,}0$ ; brique $0{,}84$ ; bois $0{,}15$ ; laine de verre $0{,}040$ ; air immobile $0{,}025$. Les isolants emprisonnent de l’air dans de petites cellules, où il ne peut pas circuler : on supprime ainsi la convection, et l’air immobile conduit très mal.
+:::
+
+::: exemple Le carrelage froid
+Dans une salle de bains, le carrelage et le tapis sont à la même température, pourtant le carrelage paraît plus froid sous le pied nu. Le carrelage conduit bien la chaleur : il évacue rapidement l’énergie du pied, dont la peau se refroidit. Le tapis, isolant, l’évacue lentement. Nos sensations mesurent un **flux** d’énergie, pas une température.
+:::
+
+::: remarque Le sens des transferts
+Le transfert thermique se fait spontanément du corps le plus chaud vers le corps le plus froid ; il cesse quand les températures sont égales (équilibre thermique). Tout corps rayonne, d’autant plus qu’il est chaud : un corps à température ambiante émet dans l’infrarouge, un corps très chaud (filament, braise, Soleil) émet aussi de la lumière visible.
+:::
+
+## II. Flux thermique et résistance thermique
+
+::: definition Flux thermique
+Le **flux thermique** $\Phi$ est l’énergie transférée par unité de temps :
+$$\Phi = \frac{Q}{\Delta t}$$
+avec $\Phi$ en watts (W), $Q$ en joules et $\Delta t$ en secondes.
+:::
+
+::: propriete Résistance thermique
+À travers une paroi dont les faces sont aux températures $T_1 \gt T_2$, le flux thermique (de la face 1 vers la face 2) vaut
+$$\Phi = \frac{T_1 - T_2}{R_{\mathrm{th}}}$$
+où $R_{\mathrm{th}}$ est la **résistance thermique** de la paroi, en $\mathrm{K\cdot W^{-1}}$. Pour une paroi plane d’épaisseur $e$, de surface $S$, faite d’un matériau de conductivité thermique $\lambda$ ($\mathrm{W\cdot m^{-1}\cdot K^{-1}}$) :
+$$R_{\mathrm{th}} = \frac{e}{\lambda\,S}$$
+Les résistances thermiques de parois accolées **s’ajoutent**.
+:::
+
+[IMAGE_2]
+
+::: remarque Une analogie électrique
+La relation $T_1 - T_2 = R_{\mathrm{th}}\,\Phi$ ressemble à la loi d’Ohm $U = R\,I$ : l’écart de température joue le rôle de la tension, le flux thermique celui de l’intensité. Comme pour des résistors en série, les résistances thermiques de couches accolées s’additionnent ; et le même flux traverse toutes les couches.
+:::
+
+::: methode Calculer les pertes à travers une paroi
+1. **Convertir** l’épaisseur en mètres et la surface en $\mathrm{m^2}$.
+2. **Calculer** la résistance de chaque couche, $R_i = \dfrac{e_i}{\lambda_i\,S}$, puis la résistance totale $R = R_1 + R_2 + \ldots$
+3. **Calculer** le flux $\Phi = \dfrac{\Delta T}{R}$, puis, si besoin, l’énergie perdue $Q = \Phi\,\Delta t$.
+4. **Répartir** l’écart de température : à travers la couche $i$, $\Delta T_i = R_i\,\Phi$.
+:::
+
+::: exemple Isoler un mur
+Un mur en béton ($S = 10\ \mathrm{m^2}$, $e = 20\ \mathrm{cm}$, $\lambda = 1{,}75\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$) sépare l’intérieur à $20\ ^\circ\mathrm{C}$ de l’extérieur à $0\ ^\circ\mathrm{C}$.
+$$R_{\text{béton}} = \frac{0{,}20}{1{,}75 \times 10} \approx 0{,}011\ \mathrm{K\cdot W^{-1}}$$
+donc $\Phi = \dfrac{20}{R_{\text{béton}}} = 1\,750\ \mathrm{W}$. Avec $10\ \mathrm{cm}$ de laine de verre ($\lambda = 0{,}040$) : $R_{\text{laine}} = 0{,}25\ \mathrm{K\cdot W^{-1}}$, $R_{\text{tot}} \approx 0{,}26\ \mathrm{K\cdot W^{-1}}$ et $\Phi \approx 77\ \mathrm{W}$ : l’isolant divise les pertes par plus de $20$.
+:::
+
+::: exemple Bois ou béton ?
+Deux murs de même surface et de même épaisseur, l’un en bois ($\lambda = 0{,}15$), l’autre en béton ($\lambda = 1{,}75\ \mathrm{W\cdot m^{-1}\cdot K^{-1}}$), séparent les mêmes températures. Le flux est proportionnel à $\lambda$ : le mur en béton laisse passer $\dfrac{1{,}75}{0{,}15} \approx 12$ fois plus d’énergie. Pour isoler aussi bien qu’un mur de bois de $10\ \mathrm{cm}$, il faudrait plus d’un mètre de béton.
+:::
+
+::: remarque Régime permanent
+La relation $\Phi = \dfrac{T_1 - T_2}{R_{\mathrm{th}}}$ suppose un **régime permanent** : les températures des faces ne varient plus et le même flux traverse toute la paroi. Juste après l’allumage du chauffage, le mur commence par stocker de l’énergie (il se réchauffe) : le flux qui en sort est d’abord plus faible que celui qui y entre.
+:::
+
+::: attention
+Erreurs fréquentes : laisser l’épaisseur en centimètres (résistance cent fois trop grande) ; additionner les conductivités au lieu des résistances. Ce sont les **résistances** des couches accolées qui s’ajoutent.
+:::
+
+## III. Évolution de la température d’un système
+
+::: propriete Loi phénoménologique de Newton
+Un système de température $T$, de surface $S$, au contact d’un fluide de température constante $T_{\mathrm{ext}}$ (un **thermostat**), reçoit le flux thermique
+$$\Phi = h\,S\,(T_{\mathrm{ext}} - T)$$
+où $h$ ($\mathrm{W\cdot m^{-2}\cdot K^{-1}}$) est le coefficient d’échange. Si $T \gt T_{\mathrm{ext}}$, $\Phi$ est négatif : le système cède de l’énergie.
+:::
+
+::: methode Établir l’équation différentielle
+On applique le premier principe au système incompressible (masse $m$, capacité thermique massique $c$) entre $t$ et $t + \mathrm{d}t$ : $\mathrm{d}U = m\,c\,\mathrm{d}T = \Phi\,\mathrm{d}t$. D’où
+$$m\,c\,\frac{\mathrm{d}T}{\mathrm{d}t} = h\,S\,(T_{\mathrm{ext}} - T)$$
+soit, avec $\tau = \dfrac{m\,c}{h\,S}$ (en secondes) :
+$$\frac{\mathrm{d}T}{\mathrm{d}t} + \frac{T}{\tau} = \frac{T_{\mathrm{ext}}}{\tau}$$
+:::
+
+::: methode Résoudre l’équation différentielle
+1. **Forme** : l’équation s’écrit $T' = -\dfrac{1}{\tau}\,T + \dfrac{T_{\mathrm{ext}}}{\tau}$, du type $y' = a\,y + b$ avec $a = -\dfrac{1}{\tau}$.
+2. **Solutions** : $T(t) = K\,\mathrm{e}^{-t/\tau} + T_{\mathrm{ext}}$, où la solution constante $T_{\mathrm{ext}}$ est obtenue pour $T' = 0$.
+3. **Condition initiale** : $T(0) = K + T_{\mathrm{ext}} = T_0$, donc $K = T_0 - T_{\mathrm{ext}}$.
+:::
+
+::: theoreme Évolution de la température
+Si la température vaut $T_0$ à l’instant $t = 0$ :
+$$T(t) = T_{\mathrm{ext}} + (T_0 - T_{\mathrm{ext}})\,\mathrm{e}^{-t/\tau}$$
+La température tend vers $T_{\mathrm{ext}}$. Au bout de $\tau$, l’écart initial a diminué de $63\ \%$ ; au bout de $5\,\tau$, l’équilibre est pratiquement atteint.
+:::
+
+[IMAGE_3]
+
+::: remarque Lire et interpréter τ
+La tangente à l’origine coupe l’asymptote $T = T_{\mathrm{ext}}$ à l’instant $t = \tau$ : on lit ainsi $\tau$ sur une courbe expérimentale. Plus la masse est grande, ou plus l’échange est faible ($h\,S$ petit), plus $\tau$ est grand : le système refroidit lentement. Au bout de $\tau$, $2\,\tau$ et $3\,\tau$, il reste respectivement $37\ \%$, $14\ \%$ et $5\ \%$ de l’écart initial.
+:::
+
+::: exemple Une tasse de café
+Une tasse contient $0{,}25\ \mathrm{kg}$ de café ($c = 4\,180\ \mathrm{J\cdot kg^{-1}\cdot K^{-1}}$), avec $h\,S = 0{,}75\ \mathrm{W\cdot K^{-1}}$ : $\tau = \dfrac{0{,}25 \times 4\,180}{0{,}75} \approx 1\,390\ \mathrm{s}$, soit environ $23\ \mathrm{min}$. Servi à $80\ ^\circ\mathrm{C}$ dans une pièce à $20\ ^\circ\mathrm{C}$, il est à $20 + 60\,\mathrm{e}^{-1} \approx 42\ ^\circ\mathrm{C}$ au bout de $23\ \mathrm{min}$. Avec un couvercle, $h\,S$ diminue et $\tau$ augmente : le café reste chaud plus longtemps.
+:::
+
+### Simuler le refroidissement avec Python
+
+Un café à $80\ ^\circ\mathrm{C}$ refroidit dans une pièce à $20\ ^\circ\mathrm{C}$ avec $\tau = 15\ \mathrm{min}$. La méthode d’Euler remplace $\mathrm{d}T$ par $\dfrac{T_{\mathrm{ext}} - T}{\tau}\,\Delta t$ à chaque pas ($\Delta t = 1\ \mathrm{min}$).
+
+```python
+from math import exp
+Text, T, tau = 20, 80, 15
+dt, t = 1, 0
+while t < 30:
+    T = T + (Text - T) * dt / tau
+    t = t + dt
+print(round(T, 1))
+print(round(Text + 60*exp(-2), 1))
+```
+
+```console
+27.6
+28.1
+```
+
+Après $30\ \mathrm{min}$ ($2\,\tau$), la méthode d’Euler donne $27{,}6\ ^\circ\mathrm{C}$ et la solution exacte $28{,}1\ ^\circ\mathrm{C}$ : un pas plus petit réduirait l’écart.
+
+## IV. Bilan d’énergie de la Terre
+
+::: propriete Loi de Stefan-Boltzmann
+Un corps (assimilé à un corps noir) de surface $S$ et de température $T$ émet par rayonnement la puissance
+$$P = \sigma\,S\,T^4$$
+avec $\sigma = 5{,}67 \times 10^{-8}\ \mathrm{W\cdot m^{-2}\cdot K^{-4}}$.
+:::
+
+::: methode Exemple résolu : du Soleil à la constante solaire
+La surface du Soleil est à $5\,772\ \mathrm{K}$ ; son rayon vaut $6{,}96 \times 10^{8}\ \mathrm{m}$ ; la Terre est à $1{,}496 \times 10^{11}\ \mathrm{m}$.
+1. **Puissance émise** : $P = \sigma \times 4\pi R_{\mathrm{S}}^2 \times T^4 \approx 3{,}8 \times 10^{26}\ \mathrm{W}$.
+2. **Répartition** : à la distance $d$ de la Terre, cette puissance se répartit sur une sphère de surface $4\pi d^2 \approx 2{,}81 \times 10^{23}\ \mathrm{m^2}$.
+3. **Puissance par mètre carré** : $\dfrac{P}{4\pi d^2} \approx 1{,}36 \times 10^{3}\ \mathrm{W\cdot m^{-2}}$ : on retrouve la constante solaire.
+:::
+
+::: attention
+Erreur fréquente : utiliser des degrés Celsius dans $\sigma\,T^4$. La loi de Stefan-Boltzmann exige des kelvins ; avec la puissance quatrième, l’erreur serait énorme.
+:::
+
+::: methode Faire le bilan radiatif d’une planète
+1. **Puissance reçue** par mètre carré de surface, en moyenne : $\dfrac{\mathcal{C}}{4}$, où $\mathcal{C}$ est la constante solaire à la distance de la planète.
+2. **Puissance absorbée** : $(1 - A)\,\dfrac{\mathcal{C}}{4}$, où $A$ est l’albédo.
+3. **Puissance émise** par mètre carré : $\sigma\,T^4$ (corps noir).
+4. **Équilibre** : puissance absorbée $=$ puissance émise, d’où $T = \left(\dfrac{(1 - A)\,\mathcal{C}}{4\,\sigma}\right)^{1/4}$.
+5. **Interpréter** l’écart éventuel avec la température mesurée (effet de serre, sources internes).
+:::
+
+::: definition Albédo
+L’**albédo** $A$ d’une surface est la fraction de la puissance solaire reçue qu’elle **réfléchit** ($0 \le A \le 1$). Albédo moyen de la Terre : $A \approx 0{,}30$ ; neige fraîche : $0{,}8$ à $0{,}9$ ; océan : moins de $0{,}1$.
+:::
+
+::: exemple Température de la Terre sans effet de serre
+La Terre reçoit en moyenne $340\ \mathrm{W\cdot m^{-2}}$ du Soleil (le quart de la constante solaire, $1\,361\ \mathrm{W\cdot m^{-2}}$, car elle reçoit le rayonnement sur un disque mais l’émet sur toute sa sphère). Elle en absorbe $(1 - A) \times 340 \approx 238\ \mathrm{W\cdot m^{-2}}$. À l’équilibre, elle émet autant qu’elle absorbe :
+$$\sigma\,T^4 = 238$$
+d’où $T = \left(\dfrac{238}{5{,}67 \times 10^{-8}}\right)^{1/4} \approx 255\ \mathrm{K}$, soit $-18\ ^\circ\mathrm{C}$.
+:::
+
+[IMAGE_4]
+
+::: propriete Effet de serre
+La température moyenne réelle est d’environ $288\ \mathrm{K}$ ($15\ ^\circ\mathrm{C}$). L’atmosphère est presque transparente au rayonnement visible du Soleil mais **absorbe** une grande partie de l’infrarouge émis par le sol (vapeur d’eau, dioxyde de carbone, méthane) et en **renvoie** une partie vers le sol : c’est l’**effet de serre**, qui réchauffe la surface d’environ $33\ \mathrm{K}$. Une augmentation de la concentration en gaz à effet de serre, ou une diminution de l’albédo (fonte des glaces), fait augmenter la température moyenne.
+:::
+
+::: remarque Effet de serre naturel et renforcé
+Sans effet de serre naturel, la Terre serait gelée. Le problème actuel vient de son **renforcement** : depuis le début de l’ère industrielle, la concentration en dioxyde de carbone de l’atmosphère est passée d’environ $280$ à plus de $420$ parties par million, et la température moyenne a augmenté d’environ $1{,}2\ ^\circ\mathrm{C}$.
+:::
+
+::: retenir
+- Conduction (sans déplacement de matière), convection (avec), rayonnement (même dans le vide).
+- $\Phi = \dfrac{Q}{\Delta t}$ ; $\Phi = \dfrac{T_1 - T_2}{R_{\mathrm{th}}}$ ; $R_{\mathrm{th}} = \dfrac{e}{\lambda S}$ ; en série, les résistances s’ajoutent.
+- Loi de Newton : $T(t) = T_{\mathrm{ext}} + (T_0 - T_{\mathrm{ext}})\,\mathrm{e}^{-t/\tau}$, avec $\tau = \dfrac{mc}{hS}$.
+- Stefan-Boltzmann : $P = \sigma S T^4$ ; sans effet de serre, la Terre serait à $-18\ ^\circ\mathrm{C}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

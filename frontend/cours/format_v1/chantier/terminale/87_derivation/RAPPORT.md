@@ -100,3 +100,17 @@ Tous les résultats sont vérifiés par `verif_derivation.py` (sympy, 134 contr�
 - `verifier_notion.py --navigateur` : OK, 0 problème ; `controle_apercu.mjs` avec captures : 0 défaut sur toutes les vues (téléphone et ordinateur) — Chrome est resté bloqué à la fermeture après la dernière capture (défaut connu) : seul mon processus a été arrêté et son verrou libéré.
 - Captures téléphone regardées : nouveau-1, nouveau-2, nouveau-3 (étapes). Corrigé : 2 tableaux qui défilaient (tableau de signes à 5 valeurs supprimé, redondant avec la liste ; libellé « f(x) − y_T » remplacé par d(x)), 4 formules réduites ou coupées redécoupées (f'(x) et f''(x), développement de (x − 1)³(x + 3), inéquation exponentielle, équation de T) ; N''(t) de l'énoncé de nouveau-3 allégé (v(t) = 9e^(−0,5t) − 1).
 - À l'import : 3 exercices `nouveau-N` à relier (relier_nouveaux).
+
+## Reprise des schémas — 17/11 17 h 28
+Vérifié : parties II à VI illustrées (composée, convexité, inflexion, Lorenz) ; partie I = rappels en tableaux ; exercices 1254 et 1262 (calcul) : pas de schéma utile ; aucun ajout
+
+## Audit des types du bac — 25/11
+Consignes : 10 exercices suffisent (13 en ligne, gardés), tous complets niveau Terminale ; schémas là où ils aident.
+
+- Types du bac déjà présents : lecture graphique sur la courbe de f' (5251), deux « Type bac » (inégalité de convexité, modèle logistique et point d’inflexion).
+- 1256 : question 4 ajoutée (symétrie de la courbe en cloche par rapport à x = 1).
+- 1254 : schéma ajouté (|√(x + 2) − 1| et son point anguleux en −1), repris au cours.
+- 56 « Erreur fréquente » + encadrés titrés : une par question ; « À retenir » ajouté à 10 exercices ; blocs « point » devenus « étape » ; 5251 Q4 et 5253 Q3 : un seul bloc « résultat » (bilans intermédiaires en étapes).
+- 13 formules trop larges pour le téléphone coupées ; exercices rangés par type.
+- Cours : parties VII (points anguleux), VIII (étude complète f, f', f'' de x e^(−x), tableau), IX (position courbe/tangente, deux méthodes), X (vrai/faux) ; remarque sur le tableau de convexité ; ≥ 14 000 caractères.
+- Contrôles : `verif_87.py` 2 670 contrôles (dont l’ancien `verif_derivation.py`) : TOUT EST JUSTE ; pédagogie conforme ; MathJax 0 erreur.

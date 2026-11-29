@@ -44,3 +44,9 @@ Programme de 4e (cycle 4) : effectifs, fréquences (décimal, pourcentage) ; moy
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur.
+
+## Reprise des schémas — 17/11 13 h 28
+2 schémas : au cours, la moyenne comme équilibre des écarts (notes 11, 15, 8, 14, 12, partie II) ; corrigé 2694 Q4 (réunir deux classes : 11,98 et non 12, sur une droite graduée)
+
+## Passe finale — 18/11 09 h 03
+21 exercices, 277 contrôles justes, aucun résultat faux. Cours : phrase ambiguë sur la moyenne sans effectifs (« = 2, et non 2,04 ») réécrite. Schémas : 38 relus, tous justes (camembert 2689 vérifié agrandi).

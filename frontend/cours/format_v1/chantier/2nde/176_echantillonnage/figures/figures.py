@@ -367,3 +367,30 @@ def stabilisation_3752():
 
 FIGURES["e2009_seuil"] = seuil_2009()
 FIGURES["e3752_stabilisation"] = stabilisation_3752()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def intervalle_sondage():
+    k = 40.0   # cm par unité
+    X = lambda v: (v - 0.47) * k
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,0) -- (%.2f,0);" % X(0.675)]
+    for v in (0.50, 0.55, 0.60, 0.65):
+        s.append(r"\draw[otMuted,line width=.5pt] (%.2f,-.08) -- (%.2f,.08);" % (X(v), X(v)))
+        s.append(r"\node[anchor=north,text=otMuted,font=\small] at (%.2f,-.3) {$%s$};" % (X(v), ("%.2f" % v).replace(".", "{,}")))
+    s.append(r"\draw[otGreenDark,line width=3pt] (%.2f,0) -- (%.2f,0);" % (X(0.52), X(0.62)))
+    for v in (0.52, 0.62):
+        s.append(r"\draw[otGreenDark,line width=1.2pt] (%.2f,-.18) -- (%.2f,.18);" % (X(v), X(v)))
+        s.append(r"\node[anchor=south,text=otGreenDark,font=\small] at (%.2f,.22) {$%s$};" % (X(v), ("%.2f" % v).replace(".", "{,}")))
+    s.append(r"\fill[otNavy] (%.2f,0) circle (2.6pt);" % X(0.57))
+    s.append(r"\node[anchor=south,text=otNavy] at (%.2f,.22) {$f = 0{,}57$};" % X(0.57))
+    s.append(r"\draw[cote] (%.2f,.85) -- (%.2f,.85);" % (X(0.52), X(0.57)))
+    s.append(r"\node[anchor=south,text=otInk,font=\small] at (%.2f,.9) {$1/\sqrt{400} = 0{,}05$};" % X(0.545))
+    s.append(r"\draw[cote] (%.2f,.85) -- (%.2f,.85);" % (X(0.57), X(0.62)))
+    s.append(r"\node[anchor=south,text=otInk,font=\small] at (%.2f,.9) {$0{,}05$};" % X(0.595))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%.2f,-.75) {$p$ est dans $[0{,}52\,;0{,}62]$ pour environ $95\,\%%$ des sondages};" % X(0.57))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_intervalle_sondage"] = intervalle_sondage()

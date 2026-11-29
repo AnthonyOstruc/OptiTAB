@@ -109,3 +109,23 @@ Chaque exercice comporte un énoncé à questions numérotées et un corrigé : 
 ### Remarques pour l’orchestrateur
 - 3 exercices à créer à l’import (`nouveau-1` à `nouveau-3`), avec leurs figures déclarées dans `correspondance.json`.
 - `optitabDoc.js` a été modifié aujourd’hui (16 h 20) par une autre session. Les contrôles ci-dessus ont été faits avec cette version.
+
+## Reprise des schémas — 17/11 17 h 02
+1 schéma au cours (partie IV) : l'accumulateur s = s + x suivi pas à pas sur [12, 15, 9, 14, 10]. Parties I et VI : code et liste d'erreurs suffisent
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 22 h 30
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (verif_listes.py, 111 contrôles, conservé tel quel).
+- 10 exercices (au lieu de 12) : 1063, 1064 (tableau de suivi ramené à 3 colonnes pour le téléphone), 7243 (nouveau : questions flash « lire des listes en Python »), 1065, 1066, 1067, 5568, 4947, 5569, 5570 (ancien « Type examen », devenu le DS « Deux placements : suites et listes » ; question 6 remise dans l'ordre méthode → étapes → résultat → erreur fréquente).
+- Retirés (sauvegarde `sauvegardes/retirer_exercices_164_20261126-222905.json`) : 4946, 4948, 4949 (tableau de valeurs, sécantes et parcours par indices, déjà traités ailleurs).
+- Cours 14 081 car. : nouvelle partie VII « Lire un programme qui manipule une liste » (tableau de suivi exécuté, vrai/faux).
+- Erreur fréquente à chacune des 52 questions, « À retenir » partout.
+- Énoncés et corrigés sans schéma déclarés : listes et programmes à lire.
+- Piège : un remplacement à texte vide dans le fichier de reprise avait inséré « <<<END » ; corrigé avant publication, et contrôle fait sur tous les chapitres de Première et en base (aucun résidu).
+- Contrôles : verif_ajouts_20261126.py 18 contrôles (programmes exécutés), verif_164.py 1 713, pédagogie conforme, MathJax 1 041 formules sans erreur, base relue.
+
+## 27/11/2026 — compléments (vérification de couverture du programme 2026)
+- [x] Capacité du programme « manipuler des éléments d’une liste (ajouter, **supprimer**, etc.) » : cours II.3 « Supprimer un élément » (`remove`, `pop`, `del`, sortie console exacte, piège « supprimer pendant un parcours ») ; erreurs fréquentes, vrai / faux, À retenir, fiche.
+- [x] Exemple d’algorithme « fréquence des lettres d’un texte » : cours IV (programme exécuté, sortie console exacte) ; exercice **7246** « Fréquence des lettres d’un texte : français ou anglais ? » (5 questions, 2 schémas de corrigé, textes de référence recalculés par le verif) à la place de **4947** (lancers de deux dés, simulation déjà traitée en 161, 163 et 183).
+- [x] Retrait en base de 4947 (simulation puis application ; Exercice × 1 et ExerciceImage × 1 ; sauvegarde sauvegardes/retirer_exercices_164_20261127-090831.json).
+- [x] verif_ajouts_20261127.py (24 contrôles) ; verif_ajouts_20261126.py mis à jour (liste des retirés) ; verif_164 : 1 686 contrôles justes ; MathJax 0 erreur.
+- [x] EN LIGNE le 27/11 à 09 h 09. Id réel 7246 reporté dans le scratchpad (n164b.txt, compl164.py) et dans milieu_164.py.

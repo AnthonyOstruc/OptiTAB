@@ -229,7 +229,7 @@ FIGURES["ex1301"] = axe(base1301, "  " + c1301 + r"""
 
 # --- 1295 : quatre courbes e^{kt}
 base1295 = (r"width=5.6cm, height=5cm, xmin=-2.75, xmax=2.75, ymin=-0.35, ymax=5.4,"
-            r" xlabel={$t$}, xtick={-2,-1,1,2}, ytick={1,2,3,4,5}")
+            r" xlabel={$t$}, xtick={-2,-1,1,2}, ytick={1,2,3,4,5}, yticklabels={,$2$,$3$,$4$,$5$}")
 c1295 = r"""  \addplot[courbe, domain=-2.6:2.6] {exp(-0.5*x)};
   \addplot[courbe, domain=-2.6:1.65] {exp(x)};
   \addplot[courbe, domain=-1.65:2.6] {exp(-x)};
@@ -279,7 +279,8 @@ FIGURES["ex1296"] = axe(base1296.replace("xtick={2,6,8,10}", "xtick={0.7148,2,4.
   \pnt[otGreenDark]{2}{2.94304} \pnt[otGreenDark]{0.7148}{2} \pnt[otGreenDark]{4.3066}{2}
   \node[note,text=otGreenDark,anchor=south] at (axis cs:2,3.02) {max. $\tfrac{8}{e}\approx2{,}94$};
   \node[etiq,text=otNavy,anchor=west] at (axis cs:5.2,2.75) {$C(t)=4t\,e^{-0{,}5t}$};
-  \node[note,text=otGreenDark,anchor=north west] at (axis cs:4.9,1.25) {efficace pendant $\approx 3{,}6$ h};""")
+  \node[note,text=otGreenDark,anchor=north east] at (axis cs:10.45,1.88) {efficace pendant};
+  \node[note,text=otGreenDark,anchor=north east] at (axis cs:10.45,1.55) {$\approx 3{,}6$ h};""")
 XLAB["ex1296"] = [(0.7148, "c", "t_1"), (2, "c", "2"), (4.3066, "c", "t_2"), (6, "c", "6"), (8, "c", "8"), (10, "c", "10")]
 
 # --- nouveau-1 : A(t) = 5000 e^{-0,2 t}
@@ -299,3 +300,60 @@ FIGURES["n1_corrige"] = axe(basen1.replace("ytick={1000,2000,2500,3000,4000,5000
   \fill[otGreenDark] (axis cs:4,2246.64) circle (3pt);
   \node[etiq,text=otNavy,anchor=west] at (axis cs:5,4300) {$A(t)=5\,000\,e^{-0{,}2t}$};
   \node[note,text=otGreenDark,anchor=south west] at (axis cs:6.5,2750) {$A(4)\approx 2\,247\leqslant 2\,500$};""")
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def exp_tangentes():
+    import math as _m
+    e = _m.e
+    s = [r"\begin{tikzpicture}[x=1.15cm,y=.62cm,line cap=round]",
+         r"\draw[otRule,line width=.35pt] (-2.2,-.6) grid (1.8,5.6);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-2.2,0) -- (2.0,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-.6) -- (0,5.8) node[anchor=south,text=otMuted] {$y$};",
+         r"\begin{scope}\clip (-2.2,-.6) rectangle (1.8,5.6);",
+         r"\draw[otNavy,line width=1.4pt,domain=-2.2:1.75,samples=80] plot (\x,{exp(\x)});",
+         r"\draw[otGreenDark,line width=1pt,dash pattern=on 4pt off 2pt] (-1.6,-.6) -- (1.6,2.6);",
+         r"\draw[otOrange,line width=1pt,dash pattern=on 4pt off 2pt] (%.3f,-.6) -- (1.8,%.3f);" % (1 + (-.6 - e) / e, e + e * .8),
+         r"\end{scope}",
+         r"\fill[otGreenDark] (0,1) circle (2.4pt);",
+         r"\fill[otOrange] (1,%.4f) circle (2.4pt);" % e]
+    s.append(r"\node[anchor=south east,text=otGreenDark,font=\small] at (-.12,1.15) {$(0\,;1)$ : pente $1$};")
+    s.append(r"\node[anchor=south east,text=otOrange!85!black,font=\small] at (-.12,3.15) {$(1\,;e)$ : pente $e$};")
+    s.append(r"\node[anchor=west,text=otInk,align=left] at (2.25,3.0) {en chaque point, la pente\\de la tangente est égale\\à la valeur : $\exp' = \exp$};")
+    s.append(r"\node[anchor=north,text=otMuted,font=\small,fill=white,inner sep=1pt] at (1,-.08) {$1$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_exp_tangentes"] = exp_tangentes()
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : f(t) = e^{kt} avec k = 2, tangente en A(0 ; 1) passant par B(1 ; 3)
+def flash_ekt(corrige):
+    code = r"""\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=6.4cm, xmin=-1.7, xmax=1.7, ymin=-0.7, ymax=4.7,
+  xtick={-1,1}, ytick={2,3,4}, xlabel={$t$}]
+  \addplot[otGreenDark!80!otNavy, line width=1pt, domain=-0.8:1.5] {2*x+1};
+  \addplot[courbe, domain=-1.6:0.72, samples=80] {exp(2*x)};
+"""
+    if corrige:
+        code += r"""  \draw[otGreenDark, line width=1pt, dash pattern=on 4pt off 2pt] (axis cs:0,1) -- (axis cs:1,1) -- (axis cs:1,3);
+  \node[anchor=north, text=otGreenDark] at (axis cs:0.5,0.92) {$+1$};
+  \node[anchor=west, text=otGreenDark] at (axis cs:1.08,2) {$+2$};
+"""
+    code += r"""  \pnt{0}{1} \pnt{1}{3}
+  \node[etiq, fill=none, anchor=south east] at (axis cs:-0.08,1.08) {$A$};
+  \node[etiq, fill=none, anchor=north west] at (axis cs:1.06,2.95) {$B$};
+  \node[etiq, fill=none, text=otNavy, anchor=east] at (axis cs:0.6,4.2) {$\mathcal{C}_f$};
+  \node[etiq, fill=none, text=otGreenDark, anchor=south east] at (axis cs:1.45,3.95) {$T$};
+\end{axis}
+"""
+    if corrige:
+        code += r"""\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont] at ($(current axis.outer south west)+(0.1,-0.05)$) {pente de $T$ : $\dfrac{2}{1} = 2$, donc $f'(0) = k = 2$};
+"""
+    return code + r"\end{tikzpicture}"
+
+
+FIGURES["n182_flash_ekt"] = flash_ekt(False)
+FIGURES["n182_flash_pente"] = flash_ekt(True)

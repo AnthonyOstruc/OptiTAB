@@ -1,0 +1,869 @@
+Titre: Structures algébriques usuelles
+
+<!-- optitab:1 -->
+::: objectifs
+Reconnaître une loi de composition interne et ses propriétés (associativité, commutativité, élément neutre, inversibles, distributivité) ; reconnaître un groupe et calculer dans un groupe, commutatif ou non ; montrer qu’une partie est un sous-groupe ; étudier un morphisme de groupes (noyau, image, injectivité, isomorphisme) ; calculer dans un anneau (formule du binôme, factorisation de $a^n - b^n$) ; déterminer un groupe des inversibles ; reconnaître un anneau intègre, un corps, un sous-anneau, un morphisme d’anneaux.
+:::
+
+::: prerequis
+Applications, injections, surjections, bijections, composée et réciproque (chapitre « Raisonnement et vocabulaire ensembliste ») ; formule du binôme et factorisation de $a^n - b^n$ dans $\mathbb{R}$ (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; $\mathbb{U}$, $\mathbb{U}_n$, $\mathrm{e}^{\mathrm{i}t}$ et exponentielle complexe (chapitre « Nombres complexes ») ; irrationalité de $\sqrt{2}$, nombres décimaux (chapitre « Nombres réels et suites numériques »).
+:::
+
+Additionner des entiers, multiplier des réels non nuls, composer des bijections, multiplier des complexes de module $1$ : ces calculs se ressemblent. Dans chaque cas, on combine deux objets pour en obtenir un troisième de même nature ; on peut regrouper les calculs sans se soucier des parenthèses ; il existe un objet « qui ne fait rien » ($0$, $1$, l’identité) ; et chaque opération peut être « défaite » (opposé, inverse, réciproque).
+
+Plutôt que de redémontrer les mêmes propriétés dans chaque situation, on dégage la **structure** commune et l’on démontre les théorèmes **une fois pour toutes** : ils s’appliquent ensuite partout. Ce chapitre présente les structures les plus utiles, de la plus pauvre à la plus riche.
+
+[IMAGE_1]
+
+## I. Lois de composition interne
+
+### 1. Définition et exemples
+
+Une opération prend deux éléments d’un ensemble et en renvoie un troisième, **du même ensemble**. C’est exactement une application de $E \times E$ dans $E$.
+
+::: definition Loi de composition interne
+Une **loi de composition interne** sur un ensemble $E$ est une application
+$$E \times E \to E,\quad (x, y) \mapsto x \star y.$$
+On dit alors que $E$ est **muni** de la loi $\star$, et l’on note $(E, \star)$.
+:::
+
+::: exemple
+- L’addition et la multiplication sont des lois internes sur $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ et $\mathbb{C}$.
+- La composition $\circ$ est une loi interne sur l’ensemble $\mathcal{F}(E, E)$ des applications de $E$ dans $E$ : si $f$ et $g$ vont de $E$ dans $E$, alors $g \circ f$ aussi.
+- La réunion $\cup$ et l’intersection $\cap$ sont des lois internes sur l’ensemble $\mathcal{P}(E)$ des parties de $E$.
+:::
+
+::: attention Le résultat doit rester dans $E$
+- La soustraction est une loi interne sur $\mathbb{Z}$, mais pas sur $\mathbb{N}$ : $2 - 3 = -1 \notin \mathbb{N}$.
+- Le produit scalaire de deux vecteurs du plan est un **réel**, pas un vecteur : ce n’est pas une loi interne sur l’ensemble des vecteurs.
+- La division n’est pas une loi interne sur $\mathbb{R}$, car $\frac{x}{0}$ n’est pas défini ; c’en est une sur $\mathbb{R}^*$.
+:::
+
+### 2. Associativité, commutativité
+
+::: definition Associativité, commutativité
+Une loi $\star$ sur $E$ est :
+- **associative** si, pour tous $x$, $y$, $z$ de $E$ :
+$$(x \star y) \star z = x \star (y \star z)$$
+- **commutative** si, pour tous $x$, $y$ de $E$ : $x \star y = y \star x$.
+:::
+
+L’associativité est la propriété qui compte le plus : elle permet d’écrire $x \star y \star z$ sans parenthèses. On admet que, plus généralement, le résultat d’un calcul $x_1 \star x_2 \star \dots \star x_n$ ne dépend pas de la façon de placer les parenthèses, **à condition de ne pas changer l’ordre** des termes.
+
+::: exemple
+- $+$ et $\times$ sont associatives et commutatives sur $\mathbb{C}$ ; $\cup$ et $\cap$ le sont sur $\mathcal{P}(E)$.
+- La composition $\circ$ est associative sur $\mathcal{F}(E, E)$, mais pas commutative en général : avec $f(x) = x + 1$ et $g(x) = x^2$, on a vu au chapitre « Raisonnement et vocabulaire ensembliste » que $g \circ f \ne f \circ g$.
+- La soustraction sur $\mathbb{Z}$ n’est ni associative, ni commutative :
+$$(5 - 3) - 2 = 0 \quad\text{et}\quad 5 - (3 - 2) = 4$$
+et $5 - 3 \ne 3 - 5$.
+:::
+
+::: remarque
+Pour montrer qu’une loi **n’est pas** associative ou commutative, un seul contre-exemple numérique suffit ; pour montrer qu’elle l’est, il faut un calcul valable pour **tous** les éléments.
+:::
+
+### 3. Élément neutre
+
+::: definition Élément neutre
+Un élément $e$ de $E$ est **neutre** pour la loi $\star$ si, pour tout $x \in E$ :
+$$x \star e = e \star x = x$$
+:::
+
+::: propriete Unicité du neutre
+Si une loi possède un élément neutre, il est **unique**.
+:::
+
+::: demonstration
+Idée : faire agir deux neutres l’un sur l’autre. Soient $e$ et $e'$ deux éléments neutres. Comme $e'$ est neutre, $e \star e' = e$ ; comme $e$ est neutre, $e \star e' = e'$. Donc $e = e'$.
+:::
+
+::: exemple
+- $0$ est neutre pour l’addition et $1$ pour la multiplication dans $\mathbb{C}$.
+- $\mathrm{Id}_E$ est neutre pour la composition dans $\mathcal{F}(E, E)$.
+- Dans $\mathcal{P}(E)$, $\varnothing$ est neutre pour $\cup$ et $E$ est neutre pour $\cap$.
+:::
+
+::: attention
+La définition exige les **deux** égalités. Pour la soustraction sur $\mathbb{Z}$, on a bien $x - 0 = x$, mais $0 - x = -x \ne x$ dès que $x \ne 0$ : $0$ n’est neutre « qu’à droite », et la soustraction n’a pas d’élément neutre.
+:::
+
+### 4. Éléments inversibles
+
+Un élément est inversible quand son action peut être **défaite** : en le combinant avec un autre élément, on revient au neutre.
+
+::: definition Élément inversible, inverse
+Soit $\star$ une loi associative sur $E$, d’élément neutre $e$. Un élément $x$ de $E$ est **inversible** (ou **symétrisable**) s’il existe $y \in E$ tel que
+$$x \star y = y \star x = e.$$
+:::
+
+::: propriete Unicité de l’inverse
+Si $\star$ est associative et si $x$ est inversible, l’élément $y$ de la définition est **unique** : on l’appelle l’**inverse** de $x$ et on le note $x^{-1}$. En notation additive, on parle d’**opposé** et on le note $-x$.
+:::
+
+::: demonstration
+Idée : c’est l’associativité qui permet de comparer deux inverses. Soient $y$ et $y'$ deux éléments tels que $x \star y = y \star x = e$ et $x \star y' = y' \star x = e$. Alors
+$$
+\begin{aligned}
+y &= y \star e = y \star (x \star y') \\
+&= (y \star x) \star y' = e \star y' = y'
+\end{aligned}
+$$
+:::
+
+::: exemple
+- Dans $(\mathbb{Z}, \times)$, seuls $1$ et $-1$ sont inversibles : si $ab = 1$ avec $a$, $b$ entiers, alors $|a|\,|b| = 1$, donc $|a| = 1$.
+- Dans $(\mathbb{R}, \times)$, les inversibles sont les réels non nuls.
+- Dans $(\mathcal{F}(E, E), \circ)$, les inversibles sont exactement les **bijections**, et l’inverse de $f$ est sa réciproque $f^{-1}$ (chapitre « Raisonnement et vocabulaire ensembliste »).
+- Dans $(\mathcal{P}(E), \cup)$, seul $\varnothing$ est inversible : si $A \cup B = \varnothing$, alors $A = \varnothing$.
+:::
+
+::: theoreme Inverse d’un produit
+Soit $\star$ une loi associative sur $E$, d’élément neutre $e$, et soient $x$ et $y$ deux éléments inversibles. Alors :
+- $x^{-1}$ est inversible et $\left(x^{-1}\right)^{-1} = x$ ;
+- $x \star y$ est inversible et
+$$(x \star y)^{-1} = y^{-1} \star x^{-1}$$
+:::
+
+::: demonstration
+Idée : vérifier que le candidat convient, puis invoquer l’unicité de l’inverse.
+- Les égalités $x \star x^{-1} = x^{-1} \star x = e$ disent aussi que $x$ est un inverse de $x^{-1}$.
+- Par associativité :
+$$
+\begin{aligned}
+&(x \star y) \star \left(y^{-1} \star x^{-1}\right) \\
+&= x \star \left(y \star y^{-1}\right) \star x^{-1} \\
+&= x \star e \star x^{-1} = e
+\end{aligned}
+$$
+De même, $\left(y^{-1} \star x^{-1}\right) \star (x \star y) = e$. Par unicité, $y^{-1} \star x^{-1}$ est l’inverse de $x \star y$.
+:::
+
+::: remarque Chaussettes et chaussures
+Le matin, on enfile ses chaussettes, **puis** ses chaussures ; le soir, on retire d’abord les chaussures, puis les chaussettes. Pour défaire « $x$ puis $y$ », on défait d’abord $y$. Avec la composition, c’est la formule $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$ du chapitre « Raisonnement et vocabulaire ensembliste ».
+:::
+
+::: attention
+- Quand la loi n’est pas commutative, $(x \star y)^{-1}$ n’est **pas** $x^{-1} \star y^{-1}$ en général : l’ordre se renverse.
+- Pour la même raison, quand la loi n’est pas commutative, on n’écrit pas de « fraction » $\frac{x}{y}$ : elle ne dirait pas s’il s’agit de $x \star y^{-1}$ ou de $y^{-1} \star x$.
+:::
+
+### 5. Distributivité
+
+Lorsqu’un ensemble porte **deux** lois, on veut pouvoir développer, comme $a(b + c) = ab + ac$ dans $\mathbb{R}$.
+
+::: definition Distributivité
+Soient $\star$ et $\top$ deux lois internes sur $E$. La loi $\star$ est **distributive** sur la loi $\top$ si, pour tous $x$, $y$, $z$ de $E$ :
+$$x \star (y \top z) = (x \star y) \top (x \star z)$$
+$$(y \top z) \star x = (y \star x) \top (z \star x)$$
+:::
+
+::: exemple
+- Dans $\mathbb{C}$, la multiplication est distributive sur l’addition. En revanche, l’addition n’est pas distributive sur la multiplication :
+$$1 + 2 \times 3 = 7$$
+$$(1 + 2) \times (1 + 3) = 12$$
+- Dans $\mathcal{P}(E)$, chacune des lois $\cap$ et $\cup$ est distributive sur l’autre (chapitre « Raisonnement et vocabulaire ensembliste »).
+:::
+
+::: attention Les deux égalités sont nécessaires
+Pour les fonctions de $\mathbb{R}$ dans $\mathbb{R}$, munies de l’addition et de la composition, on a toujours $(f + g) \circ h = f \circ h + g \circ h$, car les deux membres valent $f(h(x)) + g(h(x))$ en tout réel $x$. Mais $h \circ (f + g) \ne h \circ f + h \circ g$ en général : avec $h(x) = x^2$ et $f = g = \mathrm{Id}_{\mathbb{R}}$, le premier membre vaut $(2x)^2 = 4x^2$, le second $2x^2$. La composition n’est distributive sur l’addition que d’un seul côté.
+:::
+
+### 6. Parties stables
+
+::: definition Partie stable, loi induite
+Une partie $F$ de $E$ est **stable** par la loi $\star$ si, pour tous $x$, $y$ de $F$, l’élément $x \star y$ appartient encore à $F$. La restriction de $\star$ à $F \times F$ est alors une loi interne sur $F$, appelée **loi induite**.
+:::
+
+::: exemple
+- $\mathbb{N}$ est une partie stable de $(\mathbb{Z}, +)$ et de $(\mathbb{Z}, \times)$.
+- $\mathbb{U}$ est stable par multiplication dans $\mathbb{C}$ : un produit de deux complexes de module $1$ est de module $1$.
+- L’ensemble des entiers impairs est stable par multiplication, mais pas par addition : $1 + 1 = 2$.
+- $\left]-\infty\,;0\right[$ n’est pas stable par multiplication : $(-1) \times (-1) = 1$.
+:::
+
+::: propriete Ce dont hérite une partie stable
+Si $\star$ est associative (ou commutative) sur $E$, la loi induite sur une partie stable $F$ l’est aussi : les égalités sont vraies pour tous les éléments de $E$, donc pour ceux de $F$.
+:::
+
+::: attention
+L’élément neutre et les inverses, eux, ne se transmettent pas automatiquement : ils peuvent sortir de $F$. Par exemple, $\mathbb{N}^*$ est stable par addition, mais $(\mathbb{N}^*, +)$ n’a pas d’élément neutre, car $0 \notin \mathbb{N}^*$.
+:::
+
+## II. Groupes
+
+### 1. Définition et exemples usuels
+
+Un groupe est un ensemble où l’on peut calculer « comme avec l’addition des entiers relatifs » : regrouper, partir du neutre, et **toujours** revenir en arrière.
+
+::: definition Groupe
+Un **groupe** est un ensemble $G$ muni d’une loi interne $\star$ telle que :
+- $\star$ est **associative** ;
+- $\star$ possède un **élément neutre** $e$ ;
+- **tout** élément de $G$ est **inversible**.
+
+Si de plus la loi est commutative, le groupe est dit **commutatif** (ou **abélien**).
+:::
+
+::: notation Notation multiplicative, notation additive
+Dans un groupe quelconque, on note souvent la loi comme un produit : $xy$ au lieu de $x \star y$, le neutre $e$ (ou $1$), l’inverse $x^{-1}$. La notation additive ($x + y$, neutre $0$, opposé $-x$) est réservée aux groupes **commutatifs**.
+:::
+
+::: exemple Les groupes usuels
+- **Groupes additifs** : $(\mathbb{Z}, +)$, $(\mathbb{Q}, +)$, $(\mathbb{R}, +)$, $(\mathbb{C}, +)$. Neutre $0$, opposé $-x$.
+- **Groupes multiplicatifs** : $(\mathbb{Q}^*, \times)$, $(\mathbb{Q}_+^*, \times)$, $(\mathbb{R}^*, \times)$, $(\mathbb{R}_+^*, \times)$, $(\mathbb{C}^*, \times)$. Neutre $1$, inverse $\frac{1}{x}$.
+- $(\mathbb{U}, \times)$ et $(\mathbb{U}_n, \times)$ : le chapitre « Nombres complexes » a montré qu’un produit de deux éléments de $\mathbb{U}$ et l’inverse d’un élément de $\mathbb{U}$ restent dans $\mathbb{U}$ ; l’inverse de $z \in \mathbb{U}$ est $\overline{z}$. De même, si $z^n = w^n = 1$, alors $(zw)^n = z^n w^n = 1$ et $\left(\frac{1}{z}\right)^n = 1$.
+- Pour tout ensemble $X$, l’ensemble $\mathcal{F}(X, \mathbb{R})$ des fonctions de $X$ dans $\mathbb{R}$, muni de l’addition $(f + g)(x) = f(x) + g(x)$, est un groupe commutatif : neutre la fonction nulle, opposé $-f$.
+
+Tous ces groupes sont commutatifs. Le paragraphe 4 donne des groupes qui ne le sont pas.
+:::
+
+Le tableau suivant rassemble des exemples et des contre-exemples à connaître.
+
+| Ensemble, loi | Groupe ? | Raison |
+|---|---|---|
+| $(\mathbb{Z}, +)$ | oui | neutre $0$, opposé $-n$ |
+| $(\mathbb{N}, +)$ | non | $1$ n’a pas d’opposé dans $\mathbb{N}$ |
+| $(\mathbb{Z}, \times)$ | non | $2$ n’a pas d’inverse dans $\mathbb{Z}$ |
+| $(\mathbb{R}, \times)$ | non | $0$ n’a pas d’inverse |
+| $(\mathbb{R}^*, \times)$ | oui | inverse $\frac{1}{x}$ |
+| $\left(\mathbb{R}_-^*, \times\right)$ | non | pas stable : $(-1)(-1) = 1$ |
+| $(\mathbb{U}, \times)$ | oui | inverse $\overline{z}$ |
+
+::: methode Montrer que $(G, \star)$ est un groupe
+1. Vérifier que $\star$ est **interne** : le résultat reste dans $G$.
+2. Vérifier l’associativité, puis trouver le neutre, puis l’inverse de chaque élément.
+3. Plus efficace, quand c’est possible : montrer que $G$ est un **sous-groupe** d’un groupe connu (partie III), ou l’image, ou le noyau, d’un morphisme (partie IV). L’associativité est alors acquise sans calcul.
+:::
+
+### 2. Calculer dans un groupe
+
+::: propriete Simplification, résolution d’équations
+Soit $(G, \cdot)$ un groupe, et soient $a$, $b$, $x$, $y$ des éléments de $G$.
+- **Simplification** : si $ax = ay$, alors $x = y$ ; si $xa = ya$, alors $x = y$.
+- L’équation $ax = b$, d’inconnue $x \in G$, a une **unique** solution : $x = a^{-1}b$. L’équation $xa = b$ a pour unique solution $x = ba^{-1}$.
+:::
+
+::: demonstration
+Idée : multiplier par $a^{-1}$, **du bon côté**.
+- Si $ax = ay$, alors $a^{-1}(ax) = a^{-1}(ay)$, c’est-à-dire $(a^{-1}a)x = (a^{-1}a)y$ par associativité, d’où $x = y$.
+- Si $ax = b$, alors $x = a^{-1}(ax) = a^{-1}b$ : c’est la seule solution possible. Réciproquement, $a\left(a^{-1}b\right) = \left(aa^{-1}\right)b = b$ : elle convient.
+
+Le cas $xa = b$ se traite de même, en multipliant à droite par $a^{-1}$.
+:::
+
+::: attention
+Dans un groupe non commutatif, $a^{-1}b$ et $ba^{-1}$ sont en général différents : multiplier « à gauche » et « à droite » ne donne pas le même résultat.
+:::
+
+Lorsque $G$ est fini, on décrit sa loi par sa **table** (ou table de Cayley) : à l’intersection de la ligne de $a$ et de la colonne de $b$, on écrit $ab$. La propriété précédente a une traduction frappante : dans la ligne de $a$, l’application $x \mapsto ax$ est injective (simplification) et surjective (l’équation $ax = b$ a une solution).
+
+::: propriete Table d’un groupe fini
+Dans la table d’un groupe fini, chaque élément apparaît **exactement une fois** dans chaque ligne et dans chaque colonne, comme dans une grille de sudoku.
+:::
+
+Voici la table du groupe $\mathbb{U}_4 = \{1, \mathrm{i}, -1, -\mathrm{i}\}$, chaque élément ayant sa couleur. Elle est symétrique par rapport à la diagonale, car le groupe est commutatif.
+
+[IMAGE_2]
+
+### 3. Puissances d’un élément
+
+Dans un groupe noté multiplicativement, on abrège les produits répétés, exactement comme pour les nombres.
+
+::: definition Puissances, multiples
+Soient $(G, \cdot)$ un groupe de neutre $e$ et $x \in G$. On pose $x^0 = e$ et, pour tout entier $n \ge 1$ :
+$$x^n = \underbrace{x \cdot x \cdots x}_{n \text{ facteurs}}$$
+$$x^{-n} = \left(x^{-1}\right)^n$$
+En notation additive, on écrit $nx$ au lieu de $x^n$ : $nx = x + \dots + x$ ($n$ termes) et $(-n)x = n(-x)$.
+:::
+
+::: propriete Règles de calcul
+Pour tout $x \in G$ et tous entiers relatifs $m$ et $n$ :
+$$x^m x^n = x^{m+n}$$
+$$\left(x^m\right)^n = x^{mn}$$
+$$\left(x^n\right)^{-1} = x^{-n}$$
+:::
+
+::: demonstration Idée de preuve
+Pour $m$ et $n$ positifs, il suffit de compter les facteurs $x$ (associativité). Lorsque des exposants sont négatifs, les facteurs $x$ et $x^{-1}$ se simplifient deux à deux, et il reste le bon nombre de facteurs ; on admet le détail de cette vérification. La troisième règle découle de la première : $x^n x^{-n} = x^{-n} x^n = x^0 = e$, donc $x^{-n}$ est l’inverse de $x^n$.
+:::
+
+::: attention $(xy)^n$ n’est pas $x^n y^n$ en général
+$(xy)^2 = xyxy$, qui n’est égal à $x^2y^2 = xxyy$ que si $yx = xy$ (simplifier à gauche par $x$ et à droite par $y$). Lorsque $x$ et $y$ **commutent**, on a bien $(xy)^n = x^n y^n$ pour tout $n \in \mathbb{Z}$.
+:::
+
+### 4. Le groupe des permutations d’un ensemble
+
+Les bijections d’un ensemble dans lui-même se composent et se « défont » : elles forment le modèle même d’un groupe, et le premier exemple de groupe **non commutatif**.
+
+::: theoreme Groupe des permutations
+Soit $X$ un ensemble. L’ensemble $S_X$ des **bijections** de $X$ dans $X$, muni de la composition $\circ$, est un groupe, de neutre $\mathrm{Id}_X$ ; l’inverse de $f$ est sa bijection réciproque $f^{-1}$. On l’appelle le **groupe des permutations** de $X$ ; ses éléments sont les **permutations** de $X$.
+:::
+
+::: demonstration
+Idée : tout a été démontré au chapitre « Raisonnement et vocabulaire ensembliste » ; il suffit de l’assembler.
+- La composée de deux bijections de $X$ dans $X$ est une bijection de $X$ dans $X$ : $\circ$ est une loi interne sur $S_X$.
+- La composition est associative.
+- $\mathrm{Id}_X$ est une bijection, et $f \circ \mathrm{Id}_X = \mathrm{Id}_X \circ f = f$.
+- Si $f \in S_X$, sa réciproque $f^{-1}$ est une bijection de $X$ dans $X$ et $f \circ f^{-1} = f^{-1} \circ f = \mathrm{Id}_X$.
+:::
+
+::: propriete Non-commutativité
+Si $X$ possède au moins trois éléments, le groupe $S_X$ n’est pas commutatif.
+:::
+
+::: demonstration
+Idée : composer deux « échanges » qui ont un élément en commun. Soient $a$, $b$, $c$ trois éléments distincts de $X$. Notons $\sigma$ la permutation qui échange $a$ et $b$ et fixe tous les autres éléments, et $\tau$ celle qui échange $b$ et $c$ et fixe les autres. Alors
+$$(\sigma \circ \tau)(a) = \sigma(a) = b$$
+$$(\tau \circ \sigma)(a) = \tau(b) = c$$
+Comme $b \ne c$, on a $\sigma \circ \tau \ne \tau \circ \sigma$.
+:::
+
+::: exemple Les symétries d’un triangle équilatéral
+Soit $ABC$ un triangle équilatéral, ses sommets étant nommés dans le sens direct. Notons $r$ la rotation d’un tiers de tour, dans le sens direct, autour du centre du triangle, et $s$ la symétrie d’axe la hauteur issue de $A$. Ces deux transformations envoient le triangle sur lui-même ; elles permutent les sommets :
+- $r$ envoie $A$ sur $B$, $B$ sur $C$ et $C$ sur $A$ ;
+- $s$ fixe $A$ et échange $B$ et $C$.
+
+En suivant chaque sommet, $r \circ s$ fixe $C$ et échange $A$ et $B$, tandis que $s \circ r$ fixe $B$ et échange $A$ et $C$ : ce sont deux symétries différentes.
+:::
+
+[IMAGE_3]
+
+::: remarque
+Pour $X = \{1, 2, \dots, n\}$, le groupe $S_X$ est noté $S_n$ ; il est étudié en détail dans le chapitre « Groupe symétrique et déterminants ».
+:::
+
+### 5. Groupe produit
+
+::: theoreme Groupe produit
+Soient $(G, \cdot)$ et $(G', \ast)$ deux groupes, de neutres $e$ et $e'$. Le produit cartésien $G \times G'$, muni de la loi « composante par composante »
+$$(x, x') \, (y, y') = (x \cdot y,\ x' \ast y')$$
+est un groupe, appelé **groupe produit**. Son neutre est $(e, e')$, et l’inverse de $(x, x')$ est $\left(x^{-1}, x'^{-1}\right)$.
+:::
+
+::: demonstration
+Idée : chaque vérification se fait coordonnée par coordonnée, dans $G$ puis dans $G'$. La loi est interne et associative parce que celles de $G$ et de $G'$ le sont ; $(x, x')(e, e') = (x \cdot e,\ x' \ast e') = (x, x')$, et de même à gauche ; enfin $(x, x')\left(x^{-1}, x'^{-1}\right) = (e, e')$, et de même dans l’autre ordre.
+:::
+
+::: exemple
+- $(\mathbb{R}^2, +)$, avec $(x, y) + (x', y') = (x + x', y + y')$, est le groupe produit $\mathbb{R} \times \mathbb{R}$ : c’est l’addition des vecteurs du plan.
+- $\mathbb{R}_+^* \times \mathbb{U}$, muni de $(r, u)(r', u') = (rr', uu')$, est un groupe produit. On verra au paragraphe IV.4 qu’il « est » le groupe $(\mathbb{C}^*, \times)$.
+:::
+
+## III. Sous-groupes
+
+### 1. Définition et caractérisation
+
+$\mathbb{U}$ est un groupe pour la multiplication, contenu dans le groupe $(\mathbb{C}^*, \times)$, avec la **même** loi. C’est la situation de sous-groupe. Son intérêt est pratique : l’associativité se transmet sans rien vérifier, et il ne reste que trois points faciles à contrôler.
+
+::: definition Sous-groupe
+Soit $(G, \cdot)$ un groupe. Une partie $H$ de $G$ est un **sous-groupe** de $G$ si $H$ est stable par la loi de $G$ et si $H$, muni de la loi induite, est un groupe.
+:::
+
+::: propriete
+Si $H$ est un sous-groupe de $G$, le neutre de $H$ est le neutre $e$ de $G$, et l’inverse dans $H$ d’un élément de $H$ est son inverse dans $G$.
+:::
+
+::: demonstration
+Idée : simplifier dans le grand groupe $G$. Notons $e_H$ le neutre de $H$. Dans $G$, on a $e_H e_H = e_H = e_H e$ ; en simplifiant à gauche par $e_H$, on obtient $e_H = e$. Si $y \in H$ est l’inverse dans $H$ de $x \in H$, alors $xy = e_H = e$, donc $y = x^{-1}$ (unique solution de $xy = e$ dans $G$).
+:::
+
+::: theoreme Caractérisation des sous-groupes
+Soient $(G, \cdot)$ un groupe de neutre $e$ et $H$ une partie de $G$. Les trois énoncés suivants sont équivalents :
+1. $H$ est un sous-groupe de $G$ ;
+2. $e \in H$, et pour tous $x$, $y$ de $H$ : $xy \in H$ et $x^{-1} \in H$ ;
+3. $H \ne \varnothing$, et pour tous $x$, $y$ de $H$ : $xy^{-1} \in H$.
+
+En notation additive, la condition 3 s’écrit : $H \ne \varnothing$ et, pour tous $x$, $y$ de $H$, $x - y \in H$.
+:::
+
+::: demonstration
+Idée : la condition 3 est la plus courte à vérifier ; on montre qu’elle redonne tout.
+- 1 ⇒ 2 : d’après la propriété précédente, $e \in H$ et les inverses sont ceux de $G$ ; la stabilité fait partie de la définition.
+- 2 ⇒ 3 : $H$ contient $e$, donc n’est pas vide ; si $x, y \in H$, alors $y^{-1} \in H$, puis $xy^{-1} \in H$.
+- 3 ⇒ 1 : soit $a \in H$ (il en existe). Alors $e = aa^{-1} \in H$. Pour $y \in H$ : $y^{-1} = ey^{-1} \in H$. Pour $x, y \in H$ : $y^{-1} \in H$, donc $xy = x\left(y^{-1}\right)^{-1} \in H$. Ainsi $H$ est stable ; la loi induite est associative (héritée de $G$), admet $e$ pour neutre, et tout élément de $H$ a son inverse dans $H$ : $H$ est un groupe.
+:::
+
+::: methode Montrer que $H$ est un sous-groupe de $G$
+1. Vérifier que $H \subset G$ et que $e \in H$ (donc $H \ne \varnothing$).
+2. Prendre $x$ et $y$ quelconques dans $H$ et montrer que $xy^{-1} \in H$ (ou $x - y \in H$ en notation additive).
+3. Plus rapide quand c’est possible : reconnaître $H$ comme le **noyau** ou l’**image** d’un morphisme de groupes (partie IV).
+
+Pour montrer que $H$ **n’est pas** un sous-groupe, il suffit d’un défaut : $e \notin H$, ou deux éléments de $H$ dont le produit sort de $H$, ou un élément de $H$ dont l’inverse sort de $H$.
+:::
+
+### 2. Exemples et contre-exemples
+
+::: exemple Sous-groupes
+- $\{e\}$ et $G$ sont toujours des sous-groupes de $G$.
+- Pour $n \in \mathbb{N}$, l’ensemble $n\mathbb{Z}$ des multiples de $n$ est un sous-groupe de $(\mathbb{Z}, +)$ : il contient $0$, et $na - nb = n(a - b) \in n\mathbb{Z}$.
+- Chacun des groupes additifs $\mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$ est un sous-groupe du suivant ; de même $\mathbb{Q}_+^* \subset \mathbb{R}_+^* \subset \mathbb{R}^* \subset \mathbb{C}^*$ pour la multiplication.
+- $\mathbb{U}$ est un sous-groupe de $(\mathbb{C}^*, \times)$ : $1 \in \mathbb{U}$, et pour $z$, $w$ de module $1$, $\left|zw^{-1}\right| = \frac{|z|}{|w|} = 1$.
+- $\mathbb{U}_n$ est un sous-groupe de $\mathbb{U}$. Si $d$ divise $n$, alors $\mathbb{U}_d \subset \mathbb{U}_n$ : en écrivant $n = dq$, si $z^d = 1$, alors $z^n = \left(z^d\right)^q = 1$.
+:::
+
+[IMAGE_4]
+
+::: exemple Contre-exemples
+- $\mathbb{N}$ est stable par addition et contient $0$, mais ce n’est pas un sous-groupe de $(\mathbb{Z}, +)$ : l’opposé de $1$ n’est pas dans $\mathbb{N}$.
+- L’ensemble des entiers impairs n’est pas un sous-groupe de $(\mathbb{Z}, +)$ : il ne contient pas $0$.
+- $\left[0\,;+\infty\right[$ n’est pas un sous-groupe de $(\mathbb{R}, +)$ : il contient $1$, mais pas $-1$.
+:::
+
+::: remarque
+Une partie stable qui contient le neutre n’est donc pas forcément un sous-groupe : la condition sur les inverses est indispensable.
+:::
+
+### 3. Intersection et réunion
+
+::: propriete Intersection de sous-groupes
+L’intersection de deux sous-groupes $H$ et $K$ d’un groupe $G$ est un sous-groupe de $G$. Plus généralement, l’intersection d’une famille quelconque de sous-groupes de $G$ est un sous-groupe de $G$.
+:::
+
+::: demonstration
+Idée : chaque condition, vraie dans chaque sous-groupe, est vraie dans l’intersection. Le neutre $e$ appartient à $H$ et à $K$, donc à $H \cap K$. Si $x, y \in H \cap K$, alors $xy^{-1} \in H$ (car $H$ est un sous-groupe) et $xy^{-1} \in K$ : donc $xy^{-1} \in H \cap K$. Le même raisonnement vaut pour une famille quelconque.
+:::
+
+::: attention Une réunion de sous-groupes n’est presque jamais un sous-groupe
+$2\mathbb{Z}$ et $3\mathbb{Z}$ sont des sous-groupes de $(\mathbb{Z}, +)$. Leur réunion contient $2$ et $3$, mais pas $2 + 3 = 5$, qui n’est ni pair ni multiple de $3$ : $2\mathbb{Z} \cup 3\mathbb{Z}$ n’est pas stable.
+:::
+
+[IMAGE_5]
+
+## IV. Morphismes de groupes
+
+### 1. Définition et premières propriétés
+
+Au XVIIe siècle, les tables de logarithmes ont transformé le travail des astronomes : pour multiplier deux grands nombres, on additionne leurs logarithmes, car $\ln(xy) = \ln x + \ln y$. La fonction $\ln$ **transporte** la multiplication de $\mathbb{R}_+^*$ en l’addition de $\mathbb{R}$. C’est l’idée de morphisme.
+
+::: definition Morphisme de groupes
+Soient $(G, \cdot)$ et $(G', \ast)$ deux groupes. Une application $f : G \to G'$ est un **morphisme de groupes** si, pour tous $x$, $y$ de $G$ :
+$$f(x \cdot y) = f(x) \ast f(y)$$
+Un morphisme d’un groupe dans lui-même est un **endomorphisme**.
+:::
+
+::: propriete Un morphisme respecte neutre, inverses et puissances
+Soit $f : (G, \cdot) \to (G', \ast)$ un morphisme de groupes, de neutres $e$ et $e'$. Alors :
+- $f(e) = e'$ ;
+- pour tout $x \in G$ : $f\left(x^{-1}\right) = f(x)^{-1}$ ;
+- pour tout $x \in G$ et tout $n \in \mathbb{Z}$ : $f\left(x^n\right) = f(x)^n$.
+:::
+
+::: demonstration
+Idée : appliquer $f$ à une égalité bien choisie, puis simplifier dans $G'$.
+- $f(e) = f(e \cdot e) = f(e) \ast f(e)$, et aussi $f(e) = f(e) \ast e'$ ; en simplifiant par $f(e)$ dans $G'$, on obtient $f(e) = e'$.
+- $f(x) \ast f\left(x^{-1}\right) = f\left(x \cdot x^{-1}\right)$, qui vaut $f(e) = e'$, donc $f\left(x^{-1}\right)$ est l’inverse de $f(x)$ (unique solution de l’équation $f(x) \ast y = e'$).
+- Pour $n \ge 0$, par récurrence :
+$$
+\begin{aligned}
+f\left(x^{n+1}\right) &= f\left(x^n\right) \ast f(x) \\
+&= f(x)^n \ast f(x) = f(x)^{n+1}
+\end{aligned}
+$$
+Pour $n \lt 0$, on applique ce résultat à $x^{-1}$ et à l’entier $-n$, puis le point précédent.
+:::
+
+::: exemple Morphismes à connaître
+- $\exp : (\mathbb{R}, +) \to \left(\mathbb{R}_+^*, \times\right)$, car $\mathrm{e}^{x + y} = \mathrm{e}^x\,\mathrm{e}^y$ ; et $\ln : \left(\mathbb{R}_+^*, \times\right) \to (\mathbb{R}, +)$.
+- Le module $z \mapsto |z|$, de $(\mathbb{C}^*, \times)$ dans $\left(\mathbb{R}_+^*, \times\right)$, car $|zz'| = |z|\,|z'|$.
+- $t \mapsto \mathrm{e}^{\mathrm{i}t}$, de $(\mathbb{R}, +)$ dans $(\mathbb{U}, \times)$, et $z \mapsto \mathrm{e}^z$, de $(\mathbb{C}, +)$ dans $(\mathbb{C}^*, \times)$ (chapitre « Nombres complexes »).
+- Pour $n \in \mathbb{Z}$, l’application $z \mapsto z^n$ est un endomorphisme de $(\mathbb{C}^*, \times)$, car $(zz')^n = z^n z'^n$ ($\mathbb{C}^*$ est commutatif).
+- Dans un groupe $G$, pour un élément $a$ fixé, $n \mapsto a^n$ est un morphisme de $(\mathbb{Z}, +)$ dans $G$ : c’est la règle $a^{m + n} = a^m a^n$.
+:::
+
+::: propriete Composée de morphismes
+Si $f : G \to G'$ et $g : G' \to G''$ sont des morphismes de groupes, alors $g \circ f$ est un morphisme de groupes.
+:::
+
+::: demonstration
+Pour $x$, $y$ dans $G$ :
+$$
+\begin{aligned}
+g(f(xy)) &= g\big(f(x)f(y)\big) \\
+&= g(f(x))\,g(f(y))
+\end{aligned}
+$$
+:::
+
+::: attention
+L’application $x \mapsto x + 1$ n’est pas un morphisme de $(\mathbb{R}, +)$ dans lui-même : elle n’envoie pas le neutre $0$ sur $0$. Vérifier $f(e) = e'$ est le premier réflexe pour éliminer un candidat.
+:::
+
+### 2. Image et image réciproque d’un sous-groupe ; noyau et image
+
+::: theoreme Images de sous-groupes
+Soit $f : G \to G'$ un morphisme de groupes.
+- Si $H$ est un sous-groupe de $G$, son image directe $f(H)$ est un sous-groupe de $G'$.
+- Si $H'$ est un sous-groupe de $G'$, son image réciproque $f^{-1}(H')$ est un sous-groupe de $G$.
+:::
+
+::: demonstration
+Idée : transporter la caractérisation $xy^{-1}$ à travers $f$, grâce à $f(xy^{-1}) = f(x)f(y)^{-1}$.
+- $e' = f(e) \in f(H)$. Soient $u$, $v$ dans $f(H)$ : $u = f(x)$ et $v = f(y)$ avec $x, y \in H$. Alors $uv^{-1} = f(x)f(y)^{-1} = f\left(xy^{-1}\right)$, et $xy^{-1} \in H$ : donc $uv^{-1} \in f(H)$.
+- $f(e) = e' \in H'$, donc $e \in f^{-1}(H')$. Si $x, y \in f^{-1}(H')$, alors $f(x)$ et $f(y)$ sont dans $H'$, donc $f\left(xy^{-1}\right) = f(x)f(y)^{-1} \in H'$ : $xy^{-1} \in f^{-1}(H')$.
+:::
+
+::: definition Noyau et image d’un morphisme
+Soit $f : G \to G'$ un morphisme de groupes, de neutres $e$ et $e'$.
+- Le **noyau** de $f$ est $\operatorname{Ker} f = \{x \in G \mid f(x) = e'\}$, c’est-à-dire $f^{-1}(\{e'\})$.
+- L’**image** de $f$ est $\operatorname{Im} f = f(G) = \{f(x) \mid x \in G\}$.
+
+D’après le théorème précédent, $\operatorname{Ker} f$ est un sous-groupe de $G$ et $\operatorname{Im} f$ un sous-groupe de $G'$.
+:::
+
+[IMAGE_6]
+
+::: exemple Des sous-groupes reconnus sans calcul
+- $\mathbb{U}$ est le noyau du morphisme module $z \mapsto |z|$ : c’est donc un sous-groupe de $\mathbb{C}^*$.
+- $\mathbb{U}_n$ est le noyau de l’endomorphisme $z \mapsto z^n$ de $\mathbb{C}^*$. Son image est $\mathbb{C}^*$ tout entier, car tout complexe non nul possède des racines $n$-ièmes.
+- $2\pi\mathbb{Z}$ est le noyau de $t \mapsto \mathrm{e}^{\mathrm{i}t}$, et $2\mathrm{i}\pi\mathbb{Z}$ celui de $z \mapsto \mathrm{e}^z$ (chapitre « Nombres complexes »).
+:::
+
+### 3. Noyau et injectivité
+
+Pour montrer qu’une application quelconque est injective, il faut comparer $f(x)$ et $f(y)$ pour **tous** les couples. Pour un morphisme, un seul antécédent suffit : celui du neutre.
+
+::: theoreme Condition d’injectivité
+Un morphisme de groupes $f : G \to G'$ est injectif si et seulement si $\operatorname{Ker} f = \{e\}$.
+:::
+
+::: demonstration
+Idée : $f(x) = f(y)$ équivaut à $f\left(xy^{-1}\right) = e'$, c’est-à-dire à $xy^{-1} \in \operatorname{Ker} f$.
+- Si $f$ est injectif et si $x \in \operatorname{Ker} f$, alors $f(x) = e' = f(e)$, donc $x = e$. Comme $e \in \operatorname{Ker} f$, on a $\operatorname{Ker} f = \{e\}$.
+- Réciproquement, supposons $\operatorname{Ker} f = \{e\}$, et soient $x$, $y$ tels que $f(x) = f(y)$. Alors $f\left(xy^{-1}\right) = f(x)f(y)^{-1} = e'$, donc $xy^{-1} \in \operatorname{Ker} f$, c’est-à-dire $xy^{-1} = e$, et $x = y$.
+:::
+
+Le même calcul dit plus : il décrit **tous** les antécédents d’un élément, et explique la forme des solutions de nombreuses équations déjà rencontrées.
+
+::: propriete Antécédents d’un élément
+Soit $f : G \to G'$ un morphisme de groupes, et soit $x_0 \in G$. Les éléments $x$ de $G$ tels que $f(x) = f(x_0)$ sont exactement les produits $x_0 k$, avec $k \in \operatorname{Ker} f$. En notation additive, ce sont les $x_0 + k$, avec $k \in \operatorname{Ker} f$ : « une solution particulière plus un élément du noyau ».
+:::
+
+::: demonstration
+Pour $x \in G$ :
+$$
+\begin{aligned}
+f(x) = f(x_0) &\iff f(x_0)^{-1}f(x) = e' \\
+&\iff f\left(x_0^{-1}x\right) = e'
+\end{aligned}
+$$
+ce qui signifie $k = x_0^{-1}x \in \operatorname{Ker} f$, c’est-à-dire $x = x_0 k$.
+:::
+
+::: exemple Des résultats déjà vus, expliqués
+- $\mathrm{e}^{\mathrm{i}t} = \mathrm{e}^{\mathrm{i}t_0} \iff t \in t_0 + 2\pi\mathbb{Z}$ : le noyau est $2\pi\mathbb{Z}$.
+- Les solutions de $z^n = z_0^n$ sont les $z_0\omega$ avec $\omega \in \mathbb{U}_n$ : c’est la description des racines $n$-ièmes du chapitre « Nombres complexes ».
+- Les solutions d’une équation différentielle linéaire $y' + ay = b$ sont « une solution particulière plus une solution de l’équation homogène » : l’application $y \mapsto y' + ay$ est un morphisme de groupes additifs, dont le noyau est l’ensemble des solutions de $y' + ay = 0$.
+:::
+
+[IMAGE_7]
+
+::: methode Étudier un morphisme
+1. Vérifier la relation $f(xy) = f(x)f(y)$ pour tous $x$, $y$.
+2. Calculer $\operatorname{Ker} f$ en résolvant $f(x) = e'$ : il est réduit à $\{e\}$ si et seulement si $f$ est injectif.
+3. Calculer $\operatorname{Im} f$ : $f$ est surjectif si et seulement si $\operatorname{Im} f = G'$.
+:::
+
+### 4. Isomorphismes
+
+::: definition Isomorphisme
+Un morphisme de groupes **bijectif** est un **isomorphisme**. S’il existe un isomorphisme de $G$ sur $G'$, on dit que $G$ et $G'$ sont **isomorphes**. Un isomorphisme d’un groupe sur lui-même est un **automorphisme**.
+:::
+
+::: theoreme Réciproque d’un isomorphisme
+Si $f : G \to G'$ est un isomorphisme de groupes, sa bijection réciproque $f^{-1} : G' \to G$ est aussi un morphisme de groupes, donc un isomorphisme.
+:::
+
+::: demonstration
+Idée : se ramener à $f$, qui est injective. Soient $u$, $v$ dans $G'$, et $x = f^{-1}(u)$, $y = f^{-1}(v)$. Alors $f(xy) = f(x)f(y) = uv$, ce qui signifie $f^{-1}(uv) = xy = f^{-1}(u)\,f^{-1}(v)$.
+:::
+
+Deux groupes isomorphes sont « le même groupe, avec des noms différents » : l’isomorphisme renomme les éléments en respectant la loi, et leurs tables se correspondent case par case. Toute propriété qui ne s’exprime qu’avec la loi se transmet d’un groupe à l’autre : être commutatif, avoir $n$ éléments, avoir $k$ solutions à l’équation $x^2 = e$…
+
+::: exemple La règle à calcul
+$\exp : (\mathbb{R}, +) \to \left(\mathbb{R}_+^*, \times\right)$ est un isomorphisme, de réciproque $\ln$. Sur une règle graduée en échelle logarithmique, le nombre $x$ est placé à la distance $\ln x$ de l’origine : **mettre deux longueurs bout à bout multiplie les nombres**. C’était le principe des règles à calcul, utilisées par les ingénieurs jusqu’aux années 1970.
+:::
+
+[IMAGE_8]
+
+::: exemple La forme trigonométrique, vue comme un isomorphisme
+L’application $p : \mathbb{R}_+^* \times \mathbb{U} \to \mathbb{C}^*$, $(r, u) \mapsto ru$, est un isomorphisme du groupe produit sur $(\mathbb{C}^*, \times)$.
+- **Morphisme** : $p\big((r, u)(r', u')\big) = rr'uu' = (ru)(r'u')$, car $\mathbb{C}$ est commutatif.
+- **Injectivité** : si $ru = 1$, alors $r = |ru| = 1$, puis $u = 1$ : le noyau est réduit au neutre $(1, 1)$.
+- **Surjectivité** : tout $z \in \mathbb{C}^*$ s’écrit $z = |z| \times \dfrac{z}{|z|}$, avec $\dfrac{z}{|z|} \in \mathbb{U}$.
+
+L’existence et l’unicité de l’écriture $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ ($r \gt 0$) du chapitre « Nombres complexes » sont exactement la bijectivité de $p$.
+:::
+
+::: methode Montrer que deux groupes ne sont pas isomorphes
+On cherche une propriété, exprimée uniquement avec la loi, que l’un des groupes possède et pas l’autre : commutativité, nombre d’éléments, nombre de solutions d’une équation comme $x^2 = e$, etc. Un isomorphisme transporterait cette propriété.
+:::
+
+::: exemple $(\mathbb{R}^*, \times)$ et $(\mathbb{R}, +)$ ne sont pas isomorphes
+Supposons qu’il existe un isomorphisme $f : (\mathbb{R}, +) \to (\mathbb{R}^*, \times)$, et posons $a = f^{-1}(-1)$. Alors
+$$
+\begin{aligned}
+f(2a) &= f(a + a) = f(a)^2 \\
+&= (-1)^2 = 1 = f(0)
+\end{aligned}
+$$
+Par injectivité, $2a = 0$, donc $a = 0$, et $f(0) = -1$. C’est impossible, car un morphisme envoie le neutre $0$ sur le neutre $1$. Dans $\mathbb{R}^*$, l’équation $x^2 = 1$ a deux solutions ; dans $\mathbb{R}$, l’équation $2x = 0$ n’en a qu’une. En revanche, $(\mathbb{R}_+^*, \times)$ est isomorphe à $(\mathbb{R}, +)$, par $\ln$.
+:::
+
+## V. Anneaux et corps
+
+### 1. Anneaux
+
+Dans $\mathbb{Z}$, $\mathbb{R}$, $\mathbb{C}$, mais aussi pour les fonctions, les polynômes ou les matrices, on dispose de **deux** opérations, une addition et une multiplication, reliées par la distributivité. C’est la structure d’anneau.
+
+::: definition Anneau
+Un **anneau** est un ensemble $A$ muni de deux lois internes, notées $+$ et $\times$, telles que :
+- $(A, +)$ est un groupe **commutatif**, de neutre noté $0$ (ou $0_A$) ;
+- la loi $\times$ est **associative** et possède un élément neutre, noté $1$ (ou $1_A$) ;
+- la loi $\times$ est **distributive** sur $+$, à gauche et à droite.
+
+L’anneau est dit **commutatif** si la loi $\times$ est commutative. On écrit souvent $ab$ au lieu de $a \times b$.
+:::
+
+::: remarque
+Dans ce programme, **tout anneau possède un élément neutre** pour la multiplication. Si $1 = 0$ dans $A$, alors pour tout $a$ : $a = a \times 1 = a \times 0 = 0$ (voir les règles ci-dessous), donc $A = \{0\}$ : c’est l’**anneau nul**, sans intérêt. Dans tous les autres anneaux, $1 \ne 0$.
+:::
+
+::: exemple
+- $(\mathbb{Z}, +, \times)$, $(\mathbb{Q}, +, \times)$, $(\mathbb{R}, +, \times)$, $(\mathbb{C}, +, \times)$ sont des anneaux commutatifs.
+- Pour tout ensemble $X$, $\mathcal{F}(X, \mathbb{R})$, muni de l’addition et de la multiplication des fonctions, $(fg)(x) = f(x)g(x)$, est un anneau commutatif : $0$ est la fonction nulle, $1$ la fonction constante égale à $1$. Les vérifications se font point par point, dans $\mathbb{R}$.
+- $(\mathbb{N}, +, \times)$ n’est pas un anneau : $(\mathbb{N}, +)$ n’est pas un groupe. $(2\mathbb{Z}, +, \times)$ non plus : si $u \in 2\mathbb{Z}$ vérifiait $2u = 2$, alors $u = 1$, qui n’est pas pair ; la multiplication n’a pas de neutre dans $2\mathbb{Z}$.
+:::
+
+::: exemple Un anneau non commutatif : les matrices $2 \times 2$
+On note $\mathcal{M}_2(\mathbb{R})$ l’ensemble des tableaux $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ de réels, muni de l’addition terme à terme et du produit
+$$
+\begin{aligned}
+&\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix} \\
+&= \begin{pmatrix} aa' + bc' & ab' + bd' \\ ca' + dc' & cb' + dd' \end{pmatrix}
+\end{aligned}
+$$
+On admet (chapitre « Calcul matriciel et systèmes linéaires ») que c’est un anneau, de neutre $I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$. Avec
+$$A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \quad\text{et}\quad B = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+la formule donne $AB = B$ et $BA = 0$ : l’anneau n’est pas commutatif.
+:::
+
+### 2. Règles de calcul
+
+::: propriete Règles de calcul dans un anneau
+Pour tous $a$, $b$ d’un anneau $A$ :
+- $0 \times a = a \times 0 = 0$ ;
+- $(-a)b = a(-b) = -(ab)$, et $(-a)(-b) = ab$ ;
+- pour tout $n \in \mathbb{Z}$, $(na)b = a(nb) = n(ab)$.
+
+Pour $n \in \mathbb{N}$, on note $a^n = a \times \dots \times a$ ($n$ facteurs) et $a^0 = 1$ ; on a $a^m a^n = a^{m+n}$ et $\left(a^m\right)^n = a^{mn}$.
+:::
+
+::: demonstration
+Idée : tout vient de la distributivité, suivie d’une simplification dans le **groupe** $(A, +)$.
+- $0 \times a = (0 + 0) \times a = 0 \times a + 0 \times a$ ; en ajoutant l’opposé de $0 \times a$ aux deux membres, $0 = 0 \times a$. De même pour $a \times 0$.
+- $(-a)b + ab = (-a + a)b = 0 \times b = 0$, donc $(-a)b$ est l’opposé de $ab$. De même pour $a(-b)$ ; puis $(-a)(-b) = -\big(a(-b)\big)$, qui vaut $-(-(ab)) = ab$.
+- Pour $n \in \mathbb{N}$, $(na)b = (a + \dots + a)b$, qui vaut $ab + \dots + ab = n(ab)$ ; pour $n \lt 0$, on combine avec le point précédent.
+:::
+
+Les deux grandes formules de calcul du chapitre « Compléments de calcul algébrique et de trigonométrie » restent vraies dans un anneau, **à une condition**.
+
+::: theoreme Binôme de Newton et factorisation de $a^n - b^n$
+Soient $a$ et $b$ deux éléments d’un anneau $A$ qui **commutent** : $ab = ba$. Alors, pour tout $n \in \mathbb{N}$ :
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+et, pour tout $n \ge 1$ :
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$$
+En particulier, comme $1$ commute avec tout élément, pour tout $a \in A$ et tout $n \ge 1$ :
+$$1 - a^n = (1 - a)\left(1 + a + \dots + a^{n-1}\right)$$
+:::
+
+::: demonstration
+Idée : reprendre les démonstrations faites dans $\mathbb{R}$, en repérant **le seul endroit** où l’on échange deux facteurs. Comme $ab = ba$, une récurrence immédiate donne $ba^k = a^kb$ pour tout $k \in \mathbb{N}$ : on peut faire passer $b$ à droite d’une puissance de $a$.
+
+**Factorisation.** En développant, puis en utilisant $ba^{n-1-k} = a^{n-1-k}b$ :
+$$
+\begin{aligned}
+&(a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k \\
+&= \sum_{k=0}^{n-1} a^{n-k} b^k - \sum_{k=0}^{n-1} a^{n-1-k} b^{k+1}
+\end{aligned}
+$$
+En posant $c_k = a^{n-k}b^k$, le second terme vaut $\sum_{k=0}^{n-1} c_{k+1}$ : la différence est télescopique et vaut $c_0 - c_n = a^n - b^n$.
+
+**Binôme.** Par récurrence sur $n$ ; le cas $n = 0$ donne $1 = 1$. Si la formule est vraie au rang $n$, alors
+$$
+\begin{aligned}
+&(a + b)^{n+1} = (a + b)(a + b)^n \\
+&= \sum_{k=0}^{n} \binom{n}{k} a^{k+1} b^{n-k} \\
+&\quad + \sum_{k=0}^{n} \binom{n}{k}\, b\, a^k b^{n-k}
+\end{aligned}
+$$
+Dans la seconde somme, $b\,a^k b^{n-k} = a^k b^{n+1-k}$ grâce à la commutation. On regroupe alors les termes en $a^k b^{n+1-k}$ et la formule de Pascal $\binom{n}{k-1} + \binom{n}{k} = \binom{n+1}{k}$ conclut, exactement comme dans $\mathbb{R}$.
+:::
+
+::: attention Sans commutation, le binôme est faux
+En général, $(a + b)^2 = a^2 + ab + ba + b^2$, et l’on ne peut pas regrouper $ab + ba$ en $2ab$. Avec les matrices $A$ et $B$ de l’exemple précédent ($AB = B$, $BA = 0$, $A^2 = A$, $B^2 = 0$) :
+$$(A + B)^2 = A + B$$
+alors que
+$$A^2 + 2AB + B^2 = A + 2B$$
+et ces deux matrices sont différentes, car $B \ne 0$.
+:::
+
+### 3. Groupe des inversibles
+
+::: definition Élément inversible d’un anneau
+Un élément $a$ d’un anneau $A$ est **inversible** s’il existe $b \in A$ tel que $ab = ba = 1$ ; cet élément $b$ est unique (partie I) et noté $a^{-1}$. On note $A^\times$ l’ensemble des éléments inversibles de $A$.
+:::
+
+::: theoreme Groupe des inversibles
+$(A^\times, \times)$ est un groupe, appelé **groupe des inversibles** de l’anneau $A$.
+:::
+
+::: demonstration
+Idée : tout a été démontré au paragraphe I.4. On a $1 \in A^\times$ ; si $a, b \in A^\times$, alors $ab \in A^\times$, d’inverse $b^{-1}a^{-1}$ : la multiplication est une loi interne sur $A^\times$, associative. Son neutre est $1$, et l’inverse $a^{-1}$ d’un élément $a$ de $A^\times$ est lui-même inversible (d’inverse $a$), donc appartient à $A^\times$.
+:::
+
+::: exemple
+- $\mathbb{Z}^\times = \{-1, 1\}$ (paragraphe I.4) ; $\mathbb{Q}^\times = \mathbb{Q}^*$, $\mathbb{R}^\times = \mathbb{R}^*$, $\mathbb{C}^\times = \mathbb{C}^*$.
+- Dans $\mathcal{F}(X, \mathbb{R})$, les inversibles sont les fonctions qui **ne s’annulent pas** : si $fg = 1$, alors $f(x)g(x) = 1$, donc $f(x) \ne 0$ pour tout $x$ ; réciproquement, une telle fonction a pour inverse $x \mapsto \frac{1}{f(x)}$.
+:::
+
+### 4. Anneaux intègres, corps
+
+Pour résoudre une équation dans $\mathbb{R}$, on factorise puis on utilise : « un produit est nul si et seulement si l’un des facteurs est nul ». Ce réflexe n’est pas valable dans tous les anneaux. Dans $\mathcal{F}(\mathbb{R}, \mathbb{R})$, les fonctions $f : x \mapsto \max(x, 0)$ et $g : x \mapsto \max(-x, 0)$ ne sont pas nulles, mais leur produit est la fonction nulle : en chaque réel, l’une des deux vaut $0$.
+
+[IMAGE_9]
+
+::: definition Anneau intègre
+Un anneau $A$ est **intègre** s’il est commutatif, non nul ($1 \ne 0$), et si un produit nul a toujours un facteur nul : pour tous $a$, $b$ de $A$,
+$$ab = 0 \implies a = 0 \text{ ou } b = 0.$$
+:::
+
+::: propriete Simplification dans un anneau intègre
+Si $A$ est intègre, $a \ne 0$ et $ab = ac$, alors $b = c$.
+:::
+
+::: demonstration
+$ab = ac$ s’écrit $a(b - c) = 0$ ; comme $a \ne 0$ et que $A$ est intègre, $b - c = 0$.
+:::
+
+::: attention Ne pas simplifier dans un anneau non intègre
+Avec les fonctions $f$ et $g$ ci-dessus, $fg = f \times 0$ et $f \ne 0$, mais $g \ne 0$ : on ne peut pas « simplifier par $f$ ». Avant de simplifier, on vérifie que l’anneau est intègre.
+:::
+
+::: definition Corps
+Un **corps** est un anneau **commutatif**, non nul, dans lequel **tout élément non nul est inversible** : $K^\times = K \setminus \{0\}$.
+:::
+
+::: exemple
+$\mathbb{Q}$, $\mathbb{R}$ et $\mathbb{C}$ sont des corps. $\mathbb{Z}$ est un anneau intègre, mais n’est pas un corps : $2$ n’est pas inversible dans $\mathbb{Z}$.
+:::
+
+::: theoreme Corps et intégrité
+Tout corps est un anneau intègre. La réciproque est fausse : $\mathbb{Z}$ est intègre sans être un corps.
+:::
+
+::: demonstration
+Idée : un facteur non nul est inversible, on peut donc le « faire disparaître ». Soient $a$ et $b$ dans un corps $K$ tels que $ab = 0$. Si $a \ne 0$, alors $a$ est inversible et $b = a^{-1}(ab) = a^{-1} \times 0 = 0$.
+:::
+
+### 5. Sous-anneaux
+
+::: definition Sous-anneau
+Une partie $B$ d’un anneau $A$ est un **sous-anneau** de $A$ si :
+- $1_A \in B$ ;
+- pour tous $x$, $y$ de $B$ : $x - y \in B$ et $xy \in B$.
+:::
+
+::: propriete
+Un sous-anneau $B$ de $A$, muni des lois induites, est un anneau, de mêmes neutres $0$ et $1$ que $A$. Si $A$ est commutatif (respectivement intègre), $B$ l’est aussi.
+:::
+
+::: demonstration
+Idée : comme pour les sous-groupes, tout ce qui s’écrit par des égalités se transmet. $B$ est non vide (il contient $1$) et stable par différence : c’est un sous-groupe de $(A, +)$, donc un groupe commutatif. La multiplication est interne sur $B$, associative et distributive (héritées de $A$), de neutre $1 \in B$. Un produit nul dans $B$ est un produit nul dans $A$ : si $A$ est intègre, l’un des facteurs est nul.
+:::
+
+::: methode Montrer que $B$ est un sous-anneau de $A$
+1. Vérifier que $B \subset A$ et que $1 \in B$.
+2. Prendre $x$ et $y$ quelconques dans $B$, écrire $x - y$ et $xy$ sous la forme qui définit $B$.
+:::
+
+::: exemple Les nombres décimaux
+$\mathbb{D} = \left\{\dfrac{a}{10^n} \,\middle|\, a \in \mathbb{Z},\ n \in \mathbb{N}\right\}$ est un sous-anneau de $\mathbb{Q}$ : $1 = \frac{1}{10^0} \in \mathbb{D}$, et
+$$\frac{a}{10^n} - \frac{b}{10^m} = \frac{a\,10^m - b\,10^n}{10^{n+m}}$$
+$$\frac{a}{10^n} \times \frac{b}{10^m} = \frac{ab}{10^{n+m}}$$
+C’est donc un anneau intègre. Ce n’est pas un corps : $3 \in \mathbb{D}$, mais son inverse $\frac{1}{3}$ n’est pas décimal (chapitre « Nombres réels et suites numériques »).
+:::
+
+::: exemple Les entiers de Gauss
+$\mathbb{Z}[\mathrm{i}] = \{a + \mathrm{i}b \mid a, b \in \mathbb{Z}\}$ est un sous-anneau de $\mathbb{C}$ : $1 = 1 + 0\mathrm{i}$, et pour $a$, $b$, $c$, $d$ entiers,
+$$(a + \mathrm{i}b) - (c + \mathrm{i}d) = (a - c) + \mathrm{i}(b - d)$$
+$$(a + \mathrm{i}b)(c + \mathrm{i}d) = (ac - bd) + \mathrm{i}(ad + bc)$$
+C’est un anneau intègre, comme sous-anneau du corps $\mathbb{C}$. Cherchons ses inversibles. Si $zw = 1$ avec $z$, $w$ dans $\mathbb{Z}[\mathrm{i}]$, le module (qui est multiplicatif) donne $|z|^2|w|^2 = 1$. Or $|z|^2 = a^2 + b^2$ et $|w|^2$ sont des entiers naturels : donc $a^2 + b^2 = 1$, et $z \in \{1, -1, \mathrm{i}, -\mathrm{i}\}$. Réciproquement, ces quatre éléments sont inversibles dans $\mathbb{Z}[\mathrm{i}]$ ($\mathrm{i} \times (-\mathrm{i}) = 1$). Ainsi $\mathbb{Z}[\mathrm{i}]^\times = \mathbb{U}_4$.
+:::
+
+::: exemple Un corps entre $\mathbb{Q}$ et $\mathbb{R}$
+$\mathbb{Q}[\sqrt{2}] = \{a + b\sqrt{2} \mid a, b \in \mathbb{Q}\}$ est un sous-anneau de $\mathbb{R}$ (mêmes calculs, avec $\sqrt{2}^2 = 2$). C’est un corps. Soit $z = a + b\sqrt{2} \ne 0$.
+- Le rationnel $a^2 - 2b^2$ n’est pas nul : si $b \ne 0$, l’égalité $a^2 = 2b^2$ donnerait $\sqrt{2} = \left|\frac{a}{b}\right| \in \mathbb{Q}$, ce qui est faux ; si $b = 0$, alors $a \ne 0$.
+- Comme $(a + b\sqrt{2})(a - b\sqrt{2}) = a^2 - 2b^2$, l’inverse de $z$ est
+$$\frac{1}{z} = \frac{a}{a^2 - 2b^2} - \frac{b}{a^2 - 2b^2}\sqrt{2}$$
+qui appartient bien à $\mathbb{Q}[\sqrt{2}]$.
+:::
+
+[IMAGE_10]
+
+::: attention
+$2\mathbb{Z}$ est un sous-groupe de $(\mathbb{Z}, +)$ stable par produit, mais ce n’est pas un sous-anneau de $\mathbb{Z}$ : il ne contient pas $1$.
+:::
+
+### 6. Morphismes d’anneaux
+
+::: definition Morphisme d’anneaux
+Soient $A$ et $B$ deux anneaux. Une application $f : A \to B$ est un **morphisme d’anneaux** si, pour tous $x$, $y$ de $A$ :
+$$f(x + y) = f(x) + f(y)$$
+$$f(xy) = f(x)f(y)$$
+$$f(1_A) = 1_B$$
+Un morphisme d’anneaux bijectif est un **isomorphisme d’anneaux** ; sa réciproque est encore un morphisme d’anneaux (même démonstration que pour les groupes, et $f^{-1}(1_B) = 1_A$).
+:::
+
+::: propriete Conséquences
+Soit $f : A \to B$ un morphisme d’anneaux.
+- $f$ est un morphisme du groupe $(A, +)$ dans $(B, +)$ : $f(0) = 0$, $f(-x) = -f(x)$ ; son noyau $\operatorname{Ker} f = \{x \in A \mid f(x) = 0\}$ est un sous-groupe de $(A, +)$, et $f$ est injectif si et seulement si $\operatorname{Ker} f = \{0\}$.
+- Si $x \in A^\times$, alors $f(x) \in B^\times$ et $f\left(x^{-1}\right) = f(x)^{-1}$, car $f(x)f\left(x^{-1}\right) = f(1_A) = 1_B$.
+- L’image $f(A)$ est un sous-anneau de $B$ : elle contient $f(1_A) = 1_B$, et $f(x) - f(y) = f(x - y)$, $f(x)f(y) = f(xy)$.
+:::
+
+::: exemple
+- La conjugaison $z \mapsto \overline{z}$ est un **automorphisme** de l’anneau $\mathbb{C}$ : $\overline{z + w} = \overline{z} + \overline{w}$, $\overline{zw} = \overline{z}\,\overline{w}$, $\overline{1} = 1$, et elle est bijective, puisque $\overline{\overline{z}} = z$.
+- Pour $x_0 \in X$ fixé, l’évaluation $f \mapsto f(x_0)$ est un morphisme d’anneaux de $\mathcal{F}(X, \mathbb{R})$ dans $\mathbb{R}$ : $(f + g)(x_0) = f(x_0) + g(x_0)$, $(fg)(x_0) = f(x_0)g(x_0)$, et la fonction constante $1$ vaut $1$ en $x_0$.
+- Si $B$ est un sous-anneau de $A$, l’inclusion $x \mapsto x$ de $B$ dans $A$ est un morphisme d’anneaux.
+:::
+
+::: attention La condition $f(1) = 1$ compte
+L’application $z \mapsto 2z$ est un morphisme du groupe $(\mathbb{C}, +)$, mais pas un morphisme d’anneaux : $f(1) = 2$. L’application nulle respecte l’addition et la multiplication, mais pas $f(1) = 1$ : ce n’est pas un morphisme d’anneaux. Le module $z \mapsto |z|$ respecte la multiplication, mais pas l’addition.
+:::
+
+### 7. Bilan : exemples et contre-exemples
+
+| Ensemble | Anneau ? | Intègre ? | Corps ? |
+|---|---|---|---|
+| $\mathbb{N}$ | non | — | — |
+| $2\mathbb{Z}$ | non | — | — |
+| $\mathbb{Z}$ | oui | oui | non |
+| $\mathbb{D}$ | oui | oui | non |
+| $\mathbb{Z}[\mathrm{i}]$ | oui | oui | non |
+| $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ | oui | oui | oui |
+| $\mathbb{Q}[\sqrt{2}]$ | oui | oui | oui |
+| $\mathcal{F}(\mathbb{R}, \mathbb{R})$ | oui | non | non |
+| $\mathcal{M}_2(\mathbb{R})$ | oui | non | non |
+
+$\mathcal{M}_2(\mathbb{R})$ n’est pas commutatif (donc ni intègre, ni un corps au sens du programme), et l’on y trouve des produits nuls de facteurs non nuls : $BA = 0$.
+
+::: retenir
+- Une **loi interne** reste dans l’ensemble. Le neutre est unique ; l’inverse d’un élément (loi associative) aussi ; $(xy)^{-1} = y^{-1}x^{-1}$ : l’ordre se renverse.
+- **Groupe** : associativité, neutre, inverses. Exemples : $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ pour $+$ ; $\mathbb{Q}^*$, $\mathbb{R}^*$, $\mathbb{C}^*$, $\mathbb{R}_+^*$, $\mathbb{U}$, $\mathbb{U}_n$ pour $\times$ ; $S_X$ pour $\circ$ (non commutatif si $X$ a au moins trois éléments).
+- **Sous-groupe** : $H \ne \varnothing$ et $xy^{-1} \in H$ pour tous $x$, $y$ de $H$. L’intersection de sous-groupes en est un ; la réunion, presque jamais.
+- **Morphisme** : $f(xy) = f(x)f(y)$, d’où $f(e) = e'$ et $f(x^{-1}) = f(x)^{-1}$. $\operatorname{Ker} f$ et $\operatorname{Im} f$ sont des sous-groupes ; $f$ injectif $\iff \operatorname{Ker} f = \{e\}$ ; les antécédents de $f(x_0)$ sont les $x_0k$, $k \in \operatorname{Ker} f$.
+- **Anneau** : $(A, +)$ groupe commutatif, $\times$ associative, distributive, de neutre $1$. Binôme et $a^n - b^n$ seulement si $ab = ba$. $A^\times$ est un groupe.
+- **Intègre** : $ab = 0 \Rightarrow a = 0$ ou $b = 0$. **Corps** : tout élément non nul est inversible. Tout corps est intègre ; $\mathbb{Z}$ est intègre sans être un corps.
+- **Sous-anneau** : contient $1$, stable par différence et produit. **Morphisme d’anneaux** : respecte $+$, $\times$ et envoie $1$ sur $1$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

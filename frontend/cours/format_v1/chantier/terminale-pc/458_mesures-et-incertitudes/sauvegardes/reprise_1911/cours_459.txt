@@ -1,0 +1,226 @@
+Titre: Mesures et incertitudes
+
+<!-- optitab:1 -->
+::: objectifs
+Exploiter une série de mesures indépendantes d’une grandeur : moyenne, écart-type, histogramme ; évaluer une incertitude-type par une approche statistique (type A) ou à partir d’une seule mesure (type B) ; écrire correctement le résultat d’une mesure ; évaluer une incertitude-type composée à l’aide d’une relation fournie ou d’une simulation en Python ; comparer un résultat à une valeur de référence.
+:::
+
+::: prerequis
+- Moyenne et écart-type d’une série statistique (mathématiques).
+- Chiffres significatifs, notation scientifique (classes de seconde et de première).
+:::
+
+Dix élèves qui chronomètrent la même chute n’obtiennent pas tous la même durée. Aucune mesure n’est parfaite : un résultat expérimental n’a de sens que s’il est accompagné de son **incertitude**. Ce chapitre donne les outils pour l’évaluer, écrire un résultat et décider s’il est en accord avec une valeur de référence. Il sert dans tous les chapitres de physique-chimie.
+
+## I. La variabilité de la mesure
+
+::: definition Série de mesures
+Quand on répète $n$ fois la mesure d’une grandeur $x$ dans les mêmes conditions, on obtient des valeurs $x_1, x_2, \ldots, x_n$ dispersées. On les résume par :
+- la **moyenne** $\bar{x} = \dfrac{x_1 + x_2 + \ldots + x_n}{n}$, meilleure estimation de la valeur de $x$ ;
+- l’**écart-type** expérimental $s$, qui mesure la dispersion (calculé par la calculatrice ou un tableur).
+:::
+
+[IMAGE_1]
+
+::: remarque Lire un histogramme
+Un histogramme représente le nombre de mesures dans chaque intervalle de valeurs. Plus il est étalé, plus l’écart-type est grand. Quand les causes de dispersion sont nombreuses et indépendantes, il prend une forme « en cloche », symétrique autour de la moyenne.
+:::
+
+::: remarque Erreurs aléatoires et erreurs systématiques
+- Une **erreur aléatoire** varie d’une mesure à l’autre, dans un sens ou dans l’autre (temps de réaction, lecture d’une graduation) : elle provoque la dispersion, et elle se compense en partie quand on fait la moyenne de nombreuses mesures.
+- Une **erreur systématique** décale toutes les mesures dans le même sens (chronomètre qui retarde, zéro d’une balance mal réglé, lecture toujours faite de travers) : la répétition ne la fait pas disparaître. On la repère en comparant à une valeur de référence ou en changeant de méthode.
+:::
+
+::: methode Exploiter une série de mesures
+1. **Vérifier** la série : repérer une éventuelle valeur aberrante (erreur de lecture, de saisie) et l’écarter en le justifiant.
+2. **Calculer** la moyenne $\bar{x}$ et l’écart-type $s$ avec la calculatrice ou le tableur.
+3. **Représenter** si besoin les mesures par un histogramme pour visualiser leur dispersion.
+4. **Évaluer** l’incertitude-type sur la moyenne (partie II), puis écrire le résultat (partie III).
+:::
+
+::: exemple Cinq mesures
+Cinq mesures d’une durée donnent, en secondes : $2{,}31$ ; $2{,}35$ ; $2{,}29$ ; $2{,}33$ ; $2{,}32$. La moyenne vaut $\bar{t} = \dfrac{11{,}60}{5} = 2{,}320\ \mathrm{s}$ ; la calculatrice donne l’écart-type $s \approx 0{,}022\ \mathrm{s}$.
+:::
+
+::: remarque Avec un tableur ou Python
+Au tableur, la moyenne et l’écart-type s’obtiennent avec les fonctions MOYENNE et ECARTYPE ; en Python, avec `mean` et `stdev` du module `statistics`. L’écart-type expérimental $s$ est calculé avec $n - 1$ au dénominateur : c’est ce que font ces fonctions, ainsi que la touche $s_x$ de la calculatrice.
+:::
+
+## II. L’incertitude-type
+
+::: definition Incertitude-type
+L’**incertitude-type** $u(x)$ caractérise la dispersion des valeurs que l’on peut raisonnablement attribuer à la grandeur mesurée.
+:::
+
+::: propriete Deux façons de l’évaluer
+- **Type A** (approche statistique), à partir de $n$ mesures indépendantes :
+$$u(\bar{x}) = \frac{s}{\sqrt{n}}$$
+- **Type B**, à partir d’une seule mesure : pour un appareil gradué, $u = \dfrac{\text{graduation}}{\sqrt{12}}$ ; pour un appareil dont le fabricant indique une précision $\pm a$, $u = \dfrac{a}{\sqrt{3}}$.
+:::
+
+::: methode Choisir le type d’évaluation
+1. **Mesures répétées** et indépendantes : évaluation de type A, $u = \dfrac{s}{\sqrt{n}}$.
+2. **Une seule mesure** : évaluation de type B ; on repère la graduation (lecture) ou la tolérance $\pm a$ indiquée par le fabricant.
+3. **Plusieurs sources** pour une même mesure (deux lectures, lecture et tolérance) : on les combine comme des incertitudes indépendantes.
+4. **Contrôler** : l’incertitude doit être plus petite que la grandeur mesurée et du même ordre que la précision de l’instrument.
+:::
+
+::: exemple Une règle graduée
+Une règle graduée au millimètre donne $u = \dfrac{1\ \mathrm{mm}}{\sqrt{12}} \approx 0{,}3\ \mathrm{mm}$ pour une lecture. Si l’on lit les deux extrémités d’un objet, les deux incertitudes se combinent.
+:::
+
+::: exemple Une burette graduée
+Une burette est graduée au dixième de millilitre : chaque lecture a une incertitude-type de $\dfrac{0{,}1}{\sqrt{12}} \approx 0{,}029\ \mathrm{mL}$. Le volume versé est la différence de deux lectures : $u(V) = \sqrt{0{,}029^2 + 0{,}029^2} \approx 0{,}041\ \mathrm{mL}$, arrondi par excès à $0{,}05\ \mathrm{mL}$.
+:::
+
+::: exemple Type A sur les cinq mesures
+Pour la série précédente : $u(\bar{t}) = \dfrac{0{,}022}{\sqrt{5}} \approx 0{,}010\ \mathrm{s}$. L’incertitude sur la moyenne est plus de deux fois plus petite que la dispersion d’une mesure isolée.
+:::
+
+::: remarque Quelle source domine ?
+Un chronomètre affiche le centième de seconde : son incertitude de type B vaut $\dfrac{0{,}01}{\sqrt{12}} \approx 0{,}003\ \mathrm{s}$. Mais le temps de réaction de l’expérimentateur, de l’ordre de $0{,}1\ \mathrm{s}$, est bien plus grand : c’est lui qui fixe la précision d’un chronométrage manuel. Il faut toujours identifier la source d’incertitude principale.
+:::
+
+::: attention
+Erreurs fréquentes : confondre l’écart-type $s$ (dispersion d’**une** mesure) et l’incertitude-type sur la moyenne $\dfrac{s}{\sqrt{n}}$ ; oublier la racine carrée de $n$ ; prendre comme incertitude la graduation elle-même au lieu de $\dfrac{\text{graduation}}{\sqrt{12}}$.
+:::
+
+## III. Écrire un résultat
+
+::: methode Écriture d’un résultat de mesure
+1. On garde **un ou deux chiffres significatifs** pour l’incertitude-type, arrondie par excès.
+2. On arrondit la valeur mesurée **à la même décimale** que l’incertitude.
+3. On écrit $x = \bar{x}$ avec $u(x) = \ldots$, ou $x = (\bar{x} \pm u)$ unité.
+
+L’**incertitude relative** $\dfrac{u(x)}{|x|}$ permet de comparer des précisions.
+:::
+
+::: exemple Accélération de la pesanteur
+Une série de mesures donne $\bar{g} = 9{,}7854\ \mathrm{m\cdot s^{-2}}$ et $u(g) = 0{,}0326\ \mathrm{m\cdot s^{-2}}$. On écrit $g = (9{,}79 \pm 0{,}04)\ \mathrm{m\cdot s^{-2}}$.
+:::
+
+::: exemple Un résultat avec deux chiffres significatifs
+Pour $\bar{v} = 342{,}46\ \mathrm{m\cdot s^{-1}}$ et $u = 2{,}9\ \mathrm{m\cdot s^{-1}}$, on peut garder deux chiffres pour l’incertitude : $v = (342{,}5 \pm 2{,}9)\ \mathrm{m\cdot s^{-1}}$. Avec un seul chiffre, on écrirait $v = (342 \pm 3)\ \mathrm{m\cdot s^{-1}}$. Dans les deux cas, la valeur s’arrête à la même décimale que l’incertitude.
+:::
+
+::: exemple Comparer deux précisions
+Une longueur $L = (1{,}50 \pm 0{,}01)\ \mathrm{m}$ a une incertitude relative de $\dfrac{0{,}01}{1{,}50} \approx 0{,}7\ \%$ ; un diamètre $d = (2{,}0 \pm 0{,}1)\ \mathrm{mm}$, de $\dfrac{0{,}1}{2{,}0} = 5\ \%$. Bien que son incertitude absolue soit cent fois plus petite, le diamètre est la mesure la **moins** précise.
+:::
+
+::: attention
+Erreurs fréquentes : écrire $g = (9{,}7854 \pm 0{,}04)\ \mathrm{m\cdot s^{-2}}$, avec des chiffres non significatifs ; arrondir l’incertitude par défaut ($0{,}03$ au lieu de $0{,}04$), ce qui la sous-estime ; oublier l’unité.
+:::
+
+## IV. Incertitude-type composée
+
+::: propriete Relations fournies
+Quand une grandeur est calculée à partir d’autres grandeurs mesurées indépendamment, son incertitude-type se calcule par une relation fournie. Par exemple :
+- pour $q = x + y$ ou $q = x - y$ : $u(q) = \sqrt{u(x)^2 + u(y)^2}$ ;
+- pour $q = \dfrac{x}{y}$ ou $q = x\,y$ :
+$$\frac{u(q)}{q} = \sqrt{\left(\frac{u(x)}{x}\right)^2 + \left(\frac{u(y)}{y}\right)^2}$$
+:::
+
+::: methode Évaluer une incertitude composée
+1. **Identifier** la relation entre la grandeur calculée et les grandeurs mesurées (somme, différence, produit ou quotient).
+2. **Calculer** les incertitudes absolues (somme, différence) ou relatives (produit, quotient) de chaque grandeur mesurée.
+3. **Combiner** avec la relation fournie : les carrés s’ajoutent, puis on prend la racine.
+4. **Repérer** la contribution dominante : c’est elle qu’il faut réduire pour améliorer la mesure.
+:::
+
+::: exemple Une somme de deux longueurs
+On mesure deux longueurs à la règle, $\ell_1 = 12{,}3\ \mathrm{cm}$ et $\ell_2 = 8{,}6\ \mathrm{cm}$, chacune avec $u = 0{,}03\ \mathrm{cm}$ (soit $0{,}3\ \mathrm{mm}$). Leur somme vaut $\ell = 20{,}9\ \mathrm{cm}$, avec $u(\ell) = \sqrt{0{,}03^2 + 0{,}03^2} \approx 0{,}042\ \mathrm{cm}$, arrondie par excès à $0{,}05\ \mathrm{cm}$ : $\ell = (20{,}90 \pm 0{,}05)\ \mathrm{cm}$.
+:::
+
+::: exemple Une grandeur au carré
+L’aire d’un disque vaut $A = \dfrac{\pi\,d^2}{4}$. Pour $d = 20{,}0\ \mathrm{mm}$ ($u = 0{,}1\ \mathrm{mm}$), l’incertitude relative sur $d$ vaut $0{,}5\ \%$ ; celle sur $A$ est deux fois plus grande, $\dfrac{u(A)}{A} = 2\,\dfrac{u(d)}{d} = 1{,}0\ \%$ : une grandeur élevée au carré compte double.
+:::
+
+::: attention
+Erreur fréquente : additionner directement les incertitudes ($0{,}03 + 0{,}03 = 0{,}06$). Les incertitudes indépendantes se combinent **quadratiquement** : on additionne leurs carrés, puis on prend la racine. Le résultat est plus petit que la simple somme, car les erreurs se compensent en partie.
+:::
+
+::: exemple Une vitesse
+Un mobile parcourt $d = 1{,}000\ \mathrm{m}$ ($u = 0{,}002\ \mathrm{m}$) en $t = 0{,}452\ \mathrm{s}$ ($u = 0{,}005\ \mathrm{s}$). $v = \dfrac{d}{t} \approx 2{,}212\ \mathrm{m\cdot s^{-1}}$ et
+$$
+\begin{aligned}
+\frac{u(v)}{v} &= \sqrt{0{,}002^2 + \left(\frac{0{,}005}{0{,}452}\right)^2} \\
+&\approx 0{,}011
+\end{aligned}
+$$
+soit $u(v) \approx 0{,}025\ \mathrm{m\cdot s^{-1}}$ : $v = (2{,}212 \pm 0{,}025)\ \mathrm{m\cdot s^{-1}}$. L’incertitude sur la durée domine.
+:::
+
+### Simuler l’incertitude avec Python (méthode de Monte-Carlo)
+
+On tire au hasard un grand nombre de valeurs de $d$ et de $t$, compatibles avec leurs incertitudes, et on observe la dispersion des valeurs de $v$ obtenues.
+
+```python
+import random
+from statistics import mean, stdev
+random.seed(1)
+v = []
+for k in range(100000):
+    d = random.gauss(1.000, 0.002)
+    t = random.gauss(0.452, 0.005)
+    v.append(d / t)
+m, s = mean(v), stdev(v)
+print(round(m, 3), round(s, 3))
+```
+
+```console
+2.213 0.025
+```
+
+L’écart-type des valeurs simulées, $0{,}025\ \mathrm{m\cdot s^{-1}}$, est l’incertitude-type sur $v$ : on retrouve la valeur donnée par la relation.
+
+[IMAGE_2]
+
+::: remarque Pourquoi simuler ?
+La simulation ne demande aucune formule d’incertitude : il suffit de savoir calculer la grandeur. Elle est donc précieuse quand la relation est compliquée (puissances, racines, logarithmes) ou quand aucune relation n’est fournie. Le prix à payer : un grand nombre de tirages pour que la moyenne et l’écart-type simulés soient stables.
+:::
+
+## V. Comparer à une valeur de référence
+
+::: definition Écart normalisé
+Pour comparer un résultat $x$, d’incertitude-type $u(x)$, à une valeur de référence $x_{\text{réf}}$, on calcule
+$$z = \frac{|x - x_{\text{réf}}|}{u(x)}$$
+Si $z \le 2$, le résultat est considéré comme **compatible** avec la valeur de référence. Sinon, on cherche une erreur systématique (protocole, étalonnage, modèle).
+:::
+
+[IMAGE_3]
+
+::: methode Conclure sur la compatibilité
+1. **Calculer** l’écart $|x - x_{\text{réf}}|$, dans la même unité que $u(x)$.
+2. **Diviser** par l’incertitude-type : $z$ indique combien d’incertitudes-types séparent la mesure de la référence.
+3. **Conclure** : $z \le 2$, compatible ; $z \gt 2$, non compatible.
+4. **Si non compatible** : rechercher une erreur systématique, vérifier que l’incertitude n’a pas été sous-estimée, discuter la validité du modèle.
+:::
+
+::: exemple Un résultat non compatible
+Un groupe trouve $g = (9{,}62 \pm 0{,}05)\ \mathrm{m\cdot s^{-2}}$. Avec la référence $9{,}81\ \mathrm{m\cdot s^{-2}}$ : $z = \dfrac{|9{,}62 - 9{,}81|}{0{,}05} = 3{,}8 \gt 2$. Le résultat n’est pas compatible : le groupe doit chercher, par exemple, une longueur de pendule mal mesurée ou des oscillations trop amples.
+:::
+
+::: remarque Comparer deux mesures entre elles
+Pour comparer deux résultats indépendants $x_1$ et $x_2$, on divise leur écart par l’incertitude combinée : $z = \dfrac{|x_1 - x_2|}{\sqrt{u_1^2 + u_2^2}}$ (relation fournie). Par exemple, $g_1 = (9{,}79 \pm 0{,}15)$ et $g_2 = (9{,}75 \pm 0{,}04)\ \mathrm{m\cdot s^{-2}}$ donnent $z = \dfrac{0{,}04}{0{,}155} \approx 0{,}3$ : les deux mesures sont compatibles entre elles.
+:::
+
+::: exemple Lire un intervalle
+Écrire $g = (9{,}75 \pm 0{,}04)\ \mathrm{m\cdot s^{-2}}$ et exiger $z \le 2$ revient à vérifier que la référence se trouve dans l’intervalle $[9{,}75 - 0{,}08 ; 9{,}75 + 0{,}08]$ $= [9{,}67 ; 9{,}83]$. La référence $9{,}81$ y est ; la valeur $9{,}95$ n’y est pas.
+:::
+
+::: remarque Améliorer une mesure
+Pour réduire l’incertitude, on peut répéter les mesures (l’incertitude de type A diminue comme $\dfrac{1}{\sqrt{n}}$), mesurer une grandeur plus grande (plusieurs périodes, une plus grande distance), choisir un instrument plus précis, et surtout agir sur la source d’incertitude dominante. Une erreur systématique, elle, ne se corrige qu’en modifiant le protocole ou en étalonnant l’instrument.
+:::
+
+::: attention
+Un écart normalisé $z \le 2$ ne **prouve** pas que la mesure est juste ni que le modèle est exact : il indique seulement que l’écart observé peut s’expliquer par les incertitudes. Une mesure très imprécise est compatible avec presque tout.
+:::
+
+::: retenir
+- Série de mesures : moyenne $\bar{x}$, écart-type $s$ ; type A : $u = \dfrac{s}{\sqrt{n}}$.
+- Type B : $\dfrac{\text{graduation}}{\sqrt{12}}$ ou $\dfrac{a}{\sqrt{3}}$.
+- Résultat : un ou deux chiffres significatifs pour $u$, valeur arrondie à la même décimale.
+- Incertitudes composées : relations fournies ou simulation de Monte-Carlo.
+- Compatibilité : $z = \dfrac{|x - x_{\text{réf}}|}{u(x)} \le 2$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

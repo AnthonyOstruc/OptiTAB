@@ -8,6 +8,9 @@ Titre: Modéliser le hasard, calculer des probabilités
 - Utiliser $P(\overline{A}) = 1 - P(A)$ et $P(A \cup B) + P(A \cap B) = P(A) + P(B)$.
 - Dénombrer les issues d’une expérience à deux ou trois épreuves avec un arbre ou un tableau.
 - Construire un modèle à partir de fréquences observées, en distinguant modèle et réalité.
+- Calculer une probabilité conditionnelle $P_A(B)$, notamment à partir d’un tableau croisé d’effectifs, et ne pas confondre $P_A(B)$ et $P_B(A)$.
+- Construire et utiliser un arbre pondéré ; interpréter un test de dépistage (faux positifs, sensibilité, spécificité).
+- Programme de Seconde 2026 : les probabilités conditionnelles et les arbres pondérés sont désormais étudiés dès la Seconde.
 :::
 
 ## I. Expérience aléatoire, univers, événements
@@ -82,9 +85,14 @@ On la présente souvent dans un tableau.
 ::: exemple Un dé truqué
 Un dé est truqué : la face $6$ sort avec la probabilité $0{,}5$ et chacune des cinq autres faces avec la probabilité $0{,}1$.
 
-| Issue | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-|---|---|---|---|---|---|---|
-| Probabilité | $0{,}1$ | $0{,}1$ | $0{,}1$ | $0{,}1$ | $0{,}1$ | $0{,}5$ |
+| Issue | Probabilité |
+|---|---|
+| $1$ | $0{,}1$ |
+| $2$ | $0{,}1$ |
+| $3$ | $0{,}1$ |
+| $4$ | $0{,}1$ |
+| $5$ | $0{,}1$ |
+| $6$ | $0{,}5$ |
 
 C’est bien une loi de probabilité : $5 \times 0{,}1 + 0{,}5 = 1$. Pour $A$ « obtenir un nombre pair » :
 
@@ -96,6 +104,8 @@ P(A) &= P(\{2\}) + P(\{4\}) + P(\{6\}) \\
 \end{aligned}
 $$
 :::
+
+[IMAGE_5]
 
 ::: propriete Équiprobabilité
 Lorsque toutes les issues ont la même probabilité, on parle d’**équiprobabilité**. Si $\Omega$ compte $n$ issues, chacune a la probabilité $\dfrac{1}{n}$ et, pour tout événement $A$ :
@@ -147,8 +157,10 @@ P(A \cup B) &= P(A) + P(B) - P(A \cap B) \\
 $$
 :::
 
+[IMAGE_6]
+
 ::: attention
-On n’écrit $P(A \cup B) = P(A) + P(B)$ que si $A$ et $B$ sont **incompatibles**. Sinon, les issues communes sont comptées deux fois : ici $\frac{8}{32} + \frac{12}{32} = \frac{20}{32}$ serait faux.
+On n’écrit $P(A \cup B) = P(A) + P(B)$ que si $A$ et $B$ sont **incompatibles**. Sinon, les issues communes sont comptées deux fois : ici, additionner $\frac{8}{32}$ et $\frac{12}{32}$ donnerait $\frac{20}{32}$, ce qui est faux pour $P(A \cup B)$.
 :::
 
 ## V. Expériences à deux ou trois épreuves
@@ -176,14 +188,7 @@ Pour deux épreuves (deux dés, deux tirages…), on place les résultats de la 
 ::: exemple Somme de deux dés équilibrés
 On lance un dé rouge et un dé bleu, équilibrés, et on fait la somme des deux faces.
 
-| Rouge / Bleu | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-|---|---|---|---|---|---|---|
-| $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $\mathbf{7}$ |
-| $2$ | $3$ | $4$ | $5$ | $6$ | $\mathbf{7}$ | $8$ |
-| $3$ | $4$ | $5$ | $6$ | $\mathbf{7}$ | $8$ | $9$ |
-| $4$ | $5$ | $6$ | $\mathbf{7}$ | $8$ | $9$ | $10$ |
-| $5$ | $6$ | $\mathbf{7}$ | $8$ | $9$ | $10$ | $11$ |
-| $6$ | $\mathbf{7}$ | $8$ | $9$ | $10$ | $11$ | $12$ |
+[IMAGE_9]
 
 Le tableau compte $6 \times 6 = 36$ issues équiprobables, dont $6$ donnent une somme égale à $7$ :
 
@@ -227,4 +232,111 @@ Un modèle n’est **pas** la réalité. Avec une pièce équilibrée, $P(\text{
 - $P(\overline{A}) = 1 - P(A)$ et $P(A \cup B) = P(A) + P(B) - P(A \cap B)$.
 - Un arbre ou un tableau à double entrée permet de compter les issues d’une expérience à deux ou trois épreuves.
 - Une probabilité est une valeur du modèle ; une fréquence est une observation.
+:::
+
+## VII. Probabilités conditionnelles
+
+Dans la vie courante, on raisonne souvent « parmi » une partie de la population : « parmi les fumeurs », « parmi les élèves internes », « parmi les tests positifs ». Les probabilités conditionnelles formalisent ce changement de population de référence.
+
+::: definition Probabilité conditionnelle
+Soient $A$ et $B$ deux événements, avec $P(A) \neq 0$. La **probabilité de $B$ sachant $A$**, notée $P_A(B)$, est la probabilité que $B$ soit réalisé quand on sait que $A$ est réalisé :
+
+$$P_A(B) = \frac{P(A \cap B)}{P(A)}$$
+:::
+
+::: propriete Avec un tableau croisé
+Quand on choisit au hasard un individu dans une population (équiprobabilité), on a $P_A(B) = \dfrac{\text{Card}(A \cap B)}{\text{Card}(A)}$ : on compte les individus de $A \cap B$ **parmi** ceux de $A$. C’est la **fréquence conditionnelle** de $B$ dans la sous-population $A$.
+:::
+
+::: exemple Internes et externes
+Un lycée compte $300$ élèves : $180$ filles, dont $45$ internes, et $120$ garçons, dont $30$ internes. On choisit un élève au hasard ; $F$ : « c’est une fille », $I$ : « l’élève est interne ».
+
+- $P_F(I) = \dfrac{45}{180} = 0{,}25$ : un quart des filles sont internes.
+- Il y a $45 + 30 = 75$ internes, donc $P_I(F) = \dfrac{45}{75} = 0{,}6$ : $60\,\%$ des internes sont des filles.
+- Avec la formule : $P(F \cap I) = \dfrac{45}{300} = 0{,}15$ et $P(F) = \dfrac{180}{300} = 0{,}6$, d’où $P_F(I) = \dfrac{0{,}15}{0{,}6} = 0{,}25$.
+:::
+
+::: attention Ne pas inverser le conditionnement
+En général, $P_A(B) \neq P_B(A)$ : ci-dessus, $P_F(I) = 0{,}25$ mais $P_I(F) = 0{,}6$. « La proportion d’internes parmi les filles » et « la proportion de filles parmi les internes » sont deux nombres différents.
+:::
+
+## VIII. Arbres pondérés
+
+Pour une expérience en deux étapes, un **arbre pondéré** porte sur chaque branche une probabilité.
+
+::: propriete Règles de l’arbre pondéré
+1. Au premier niveau, les branches portent les probabilités $P(A)$ et $P(\overline{A})$.
+2. Au second niveau, les branches portent des **probabilités conditionnelles** : par exemple $P_A(B)$ sur la branche qui va de $A$ à $B$.
+3. Les poids des branches issues d’un même nœud ont pour **somme $1$**.
+4. La probabilité d’un chemin est le **produit** des poids rencontrés : $P(A \cap B) = P(A) \times P_A(B)$.
+:::
+
+::: exemple Paiement par carte
+Dans un magasin, $60\,\%$ des clients paient par carte ($C$) ; parmi eux, $30\,\%$ ont une carte de fidélité ($F$). Parmi les clients qui paient autrement, $10\,\%$ ont une carte de fidélité. Alors $P(C) = 0{,}6$, $P_C(F) = 0{,}3$, $P_{\overline{C}}(F) = 0{,}1$, et la probabilité qu’un client paie par carte **et** ait une carte de fidélité vaut :
+
+$$P(C \cap F) = 0{,}6 \times 0{,}3 = 0{,}18$$
+:::
+
+[IMAGE_7]
+
+::: methode Construire un arbre pondéré à partir d’un énoncé
+1. Repérer l’événement de la première étape et sa probabilité.
+2. Repérer les phrases « parmi… », « quand… », « sachant que… » : elles donnent les poids du second niveau.
+3. Compléter chaque nœud pour que la somme des poids soit $1$.
+4. Pour un événement formé de plusieurs chemins qui ne peuvent pas se produire en même temps, additionner les probabilités de ces chemins.
+:::
+
+## IX. Tests de dépistage
+
+Un test de dépistage peut se tromper. On note $M$ « la personne est malade » et $T$ « le test est positif ».
+
+::: definition Vocabulaire des tests
+- **Sensibilité** : $P_M(T)$, proportion de tests positifs **parmi les malades**.
+- **Spécificité** : $P_{\overline{M}}(\overline{T})$, proportion de tests négatifs **parmi les non-malades**.
+- **Faux positif** : personne non malade dont le test est positif. **Faux négatif** : personne malade dont le test est négatif.
+:::
+
+::: exemple Une maladie qui touche $10\,\%$ de la population
+Sur $1\,000$ personnes, $100$ sont malades. Le test a une sensibilité de $90\,\%$ et une spécificité de $80\,\%$.
+
+- Parmi les $100$ malades : $90$ tests positifs (vrais positifs) et $10$ négatifs (faux négatifs).
+- Parmi les $900$ non-malades : $720$ tests négatifs et $180$ positifs (faux positifs).
+- Il y a $90 + 180 = 270$ tests positifs, dont $90$ chez des malades : $P_T(M) = \dfrac{90}{270} = \dfrac{1}{3}$.
+:::
+
+[IMAGE_8]
+
+::: attention
+Le test est « bon » ($90\,\%$ des malades sont détectés), et pourtant seulement un tiers des personnes testées positives sont malades : il ne faut pas confondre $P_M(T)$ et $P_T(M)$. Plus la maladie est rare, plus les faux positifs pèsent lourd.
+:::
+
+## X. Méthodes et erreurs fréquentes
+
+::: methode Calculer une probabilité conditionnelle
+1. Repérer l’événement **connu** (après « sachant que », « parmi », « quand ») : c’est la population de référence $A$.
+2. Avec des effectifs : $P_A(B) = \dfrac{\text{effectif de } A \cap B}{\text{effectif de } A}$.
+3. Avec des probabilités : $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$.
+:::
+
+::: exemple Vrai ou faux
+1. « $P_A(B) = P_B(A)$ pour tous les événements $A$ et $B$. » **Faux** : voir l’exemple des internes.
+2. « Sur un arbre pondéré, les poids des branches issues d’un même nœud ont pour somme $1$. » **Vrai**.
+3. « $P(A \cap B) = P(A) \times P_A(B)$. » **Vrai** : c’est la règle du chemin.
+4. « Un test dont la sensibilité vaut $99\,\%$ donne une personne malade dans $99\,\%$ des tests positifs. » **Faux** : la sensibilité est $P_M(T)$, pas $P_T(M)$.
+:::
+
+::: attention Erreurs fréquentes
+1. Diviser par l’effectif total au lieu de l’effectif de la sous-population (« parmi… »).
+2. Inverser le conditionnement : confondre $P_A(B)$ et $P_B(A)$.
+3. Additionner les poids le long d’un chemin au lieu de les multiplier.
+4. Écrire au second niveau d’un arbre des poids dont la somme ne vaut pas $1$.
+5. Confondre sensibilité et probabilité d’être malade quand le test est positif.
+:::
+
+::: retenir
+- $P_A(B) = \dfrac{P(A \cap B)}{P(A)}$ ; dans un tableau croisé, $P_A(B) = \dfrac{\text{Card}(A \cap B)}{\text{Card}(A)}$ ; en général $P_A(B) \neq P_B(A)$.
+- Arbre pondéré : somme $1$ à chaque nœud ; chemin : $P(A \cap B) = P(A) \times P_A(B)$.
+- Test : sensibilité $P_M(T)$, spécificité $P_{\overline{M}}(\overline{T})$ ; $P_T(M)$ peut être faible si la maladie est rare.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

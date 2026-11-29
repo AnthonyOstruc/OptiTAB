@@ -1,81 +1,90 @@
-Titre: Résumé : Les Listes en Python
+Titre: Résumé : Notion de liste
 
 <!-- optitab:1 -->
 ::: objectifs
-Retenir l’essentiel sur les listes en Python : création, indices, modification, parcours et construction. Programme de Terminale.
+L'essentiel sur les listes en Terminale : générer, manipuler, parcourir, et les utiliser pour les suites, les simulations et le dénombrement.
 :::
 
-## I. Créer une liste et lire ses éléments
+## I. Éléments et indices
 
-::: definition
-Une **liste** est une suite **ordonnée** et **modifiable** de valeurs, écrite entre crochets : `notes = [12, 15, 18, 10, 14]`. Le premier élément a l’indice $0$, le dernier l’indice `len(notes) - 1`, aussi noté `-1`.
-:::
+- `L = [3, 5, 9, 17, 33]` ; `len(L)` vaut $5$.
+- Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; `L[len(L)]` provoque une erreur `IndexError`.
+- Si `u` contient $u_0$, $u_1$, …, alors `u[n]` est $u_n$ : l'indice est le rang.
 
 [IMAGE_1]
 
-| Écriture | Valeur |
-|---|---|
-| `notes[0]` | `12` (premier élément) |
-| `notes[-1]` | `14` (dernier élément) |
-| `len(notes)` | `5` (nombre d’éléments) |
-| `notes[5]` | erreur `IndexError` |
+## II. Générer une liste
 
-## II. Modifier une liste
-
-| Instruction | Effet sur `L` |
-|---|---|
-| `L[i] = v` | remplace l’élément d’indice `i` par `v` |
-| `L.append(v)` | ajoute `v` à la fin |
-| `L.insert(i, v)` | insère `v` à l’indice `i` |
-| `L.remove(v)` | supprime la première valeur `v` |
-| `L.pop()` | retire et renvoie le dernier élément |
-| `L.sort()` | trie `L` dans l’ordre croissant |
-| `L.reverse()` | inverse l’ordre des éléments |
-
-## III. S’informer sur une liste
-
-| Écriture | Renvoie |
-|---|---|
-| `sum(L)`, `min(L)`, `max(L)` | la somme, le plus petit, le plus grand élément |
-| `x in L` | `True` si `x` est dans `L`, sinon `False` |
-| `L.index(x)` | l’indice de la première occurrence de `x` |
-| `L.count(x)` | le nombre d’occurrences de `x` |
-| `sorted(L)` | une copie triée (`L` reste inchangée) |
-
-## IV. Parcourir et construire
-
-::: methode Parcourir
-- Par valeurs, quand seules les valeurs comptent : `for x in L:`
-- Par indices, quand la position compte : `for i in range(len(L)):` puis `L[i]`
+::: methode Trois façons
+- En extension : `[2, 3, 5, 7]`.
+- Par ajouts successifs : `u = [1]` puis `u.append(2 * u[-1] + 1)` dans une boucle (suite récurrente).
+- En compréhension : `[n**2 for n in range(6)]`, avec un filtre `if`.
 :::
 
+| Dans le filtre | Ensemble obtenu |
+|---|---|
+| `and` | intersection $A \cap B$ |
+| `or` | réunion $A \cup B$ |
+| `not` | complémentaire $\overline{A}$ |
+
+## III. Ajouter et supprimer
+
+- `L.append(x)` ajoute `x` à la fin.
+- `L.pop()` retire le dernier élément, `L.pop(i)` celui d'indice `i`.
+- `L.remove(x)` supprime la première valeur `x` (tester d'abord `x in L`).
+
+## IV. Parcourir
+
+- Par les éléments : `for x in L:`.
+- Par les indices : `for i in range(len(L)):` puis `L[i]`.
+- `sum(L)`, `max(L)`, `min(L)`, `L.count(x)`.
+
+## V. En Terminale
+
+::: methode Seuil d'une suite
 ```python
-notes = [14, 12, 16, 10, 18]
-somme = 0
-for note in notes:
-    somme = somme + note
-print(somme / len(notes))
+u = [2]
+while u[-1] <= 100:
+    u.append(1.5 * u[-1])
+print(len(u) - 1)
 ```
 
 ```console
-14.0
+10
 ```
 
-::: methode Construire
-- Par ajouts successifs : `L = []`, puis `L.append(…)` dans une boucle.
-- En compréhension : `[k**2 for k in range(1, 6)]` vaut `[1, 4, 9, 16, 25]`.
-- Avec un filtre : `[x for x in L if x >= 12]` garde les éléments supérieurs ou égaux à $12$.
+Le rang du premier terme qui dépasse le seuil est `len(u) - 1`.
 :::
 
-## V. Les pièges à éviter
+- **Simulation** : liste `R` des résultats ; effectif de $k$ : `R.count(k)` ; fréquences en compréhension : `[e / N for e in E]`.
+- **Loi des grands nombres** : la liste des moyennes d'échantillons de grande taille reste proche de l'espérance.
 
-::: attention Les 4 erreurs classiques
-1. Oublier que le premier indice est $0$ : `L[len(L)]` n’existe pas.
-2. Écrire `L = L.sort()` : `sort` ne renvoie rien, `L` vaut alors `None`.
-3. Croire que `M = L` copie la liste : écrire `M = L.copy()`.
-4. Appeler `remove` ou `index` sur une valeur absente : erreur, tester d’abord `if x in L:`.
+::: methode Dénombrement
+Une liste de listes en compréhension, avec deux `for` :
+
+```python
+E = [1, 2, 3, 4]
+P = [[x, y] for x in E
+     for y in E if x < y]
+print(len(P))
+```
+
+```console
+6
+```
+
+Selon le filtre :
+- sans condition : les $n^2$ couples ;
+- avec `x != y` : les $n(n-1)$ couples d'éléments distincts ;
+- avec `x < y` : les $\dbinom{n}{2}$ parties à $2$ éléments.
 :::
 
-::: remarque Réflexe
-Besoin de la position → parcours par indices ; sinon, parcours par valeurs. Pour retirer des éléments, construire une nouvelle liste par filtrage plutôt que supprimer pendant le parcours.
+[IMAGE_2]
+
+::: attention Les pièges
+1. Le premier indice est $0$.
+2. `u = u.append(x)` perd la liste : écrire `u.append(x)` seul.
+3. À partir de `[u0]`, après $n$ ajouts, le dernier terme est $u_n$.
+4. `remove(x)` : une valeur ; `pop(i)` : un indice.
+5. `or` donne la réunion, `and` l'intersection.
 :::

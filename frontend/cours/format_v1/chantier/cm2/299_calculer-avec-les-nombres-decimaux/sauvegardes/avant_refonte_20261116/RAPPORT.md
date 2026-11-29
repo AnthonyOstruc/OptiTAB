@@ -1,0 +1,24 @@
+# CM2 — 299 Calculer avec les nombres décimaux
+
+## Refonte du 9 novembre, reprise et finition du 10 novembre 2026
+
+État : **prêt pour relecture et publication par l'orchestrateur**. Aucun import, aucune commande Django, aucune écriture en base, aucun git. Toutes les modifications sont limitées au dossier 299. Source initiale du 9 novembre et sauvegarde `sauvegardes/299_source_initiale/` conservées octet pour octet ; conversion non relancée.
+
+- Textes originaux rédigés le 9 novembre repris et contrôlés, sans nouvelle rédaction générale : cours 300, fiche 238 et dix exercices distincts. Le cours part de rubans, prix et partage de litres, explique les rangs, échanges, petite unité, quotient exact et contrôles. Formulations précisées le 10 : valeur représentée par les chiffres lors de ×10 ; décomposition explicite des unités et dixièmes de 8,6+7,8.
+- Dix identifiants conservés : **4011, 4012, 4023, 4020, 4018, 4022, 4026, 4025, 4029, 4031**. Trois découvertes, trois entraînements, trois problèmes et une synthèse. Chaque question possède méthode, étapes et résultat ; chaque exercice contient un avertissement pédagogique et une solution courte. Onze retraits motivés dans `exercices_retires.txt`, aucun nouvel identifiant.
+- Programme officiel et exemples Éduscol vérifiés : voir `COUVERTURE.md`. Produit décimal par entier à plusieurs chiffres, cinq divisions à dividende décimal et diviseur à un chiffre (dont exemple de cours), résultats exacts au centième maximum. Pas de produit de deux décimaux, de division par un décimal ni d'arrondi au dixième/centième. Moitiés des huit impairs 1–15 et toutes les procédures mentales ciblées explicitement couvertes.
+- **25 figures originales** à **25 emplacements** : une ancienne image de cours remplacée et vingt-quatre emplacements ajoutés, aucune ancienne image conservée. Style des livres : additions, échanges de soustractions, produit entier en dixièmes, cinq potences complétées et une vierge, tableaux de rangs et schémas des problèmes. Énoncés sans réponse ; éléments calculés en vert. Virgule des potences entre colonnes, pas constant des chiffres, opérations empilées, signe + devant le second produit partiel. Toutes les figures ont été vues, ainsi que les trois planches finales ; figures également relues et validées par l'orchestrateur. Aucun chevauchement restant ni tolérance ajoutée. La première compilation a signalé un point d'interrogation sur la barre de séparation des rangs : déplacé puis recompilé avec succès. Compilation finale des huit supports corrigés : 8/8, les dix-sept autres étaient déjà validés.
+- `verif_299.py` : **399 contrôles exacts réussis** avec fractions rationnelles et SymPy : résultats, intermédiaires, échanges, retenues, produits partiels, moitiés, changements de rang, coordonnées de chaque chiffre des potences, identifiants, structure pédagogique et préservation des sources.
+- `verifier_notion.py --navigateur` : **OK, zéro problème** (`299_verification.log`). Contrôle des 64 vues du cours, de la fiche et des dix exercices × trois onglets, en téléphone 390 px et ordinateur 1280 px.
+- Captures finales : **53 PNG** dans `captures_finales/`, journal `299_captures.log` : **aucun problème détecté**. Une passe finale de captures, avec `.ap-top` statique pour ne pas masquer les cartes. Cours entier en quatre vues, fiche entière (390 × 1 431 px, moins de deux écrans), énoncés et corrigés représentatifs 4011, 4023 et 4031 regardés à l'œil : formules complètes, poses lisibles, figures sans débordement.
+
+Remarque de moteur : l'aperçu affiche un badge « Entraînement » pour le titre « Synthèse » ; le titre final du fichier est bien « Synthèse - Préparer des achats et vérifier la monnaie ». Aucun fichier d'outil ou de rendu modifié.
+
+**Aucune publication réalisée par cet agent.** L'orchestrateur garde la relecture finale et la publication avec sauvegarde, simulation, import et retrait des onze exercices.
+
+
+### Publication vérifiée — 299
+
+Mis en ligne et relu le 2026-11-10 à 09 h 26 (Paris). 1 cours, 1 fiche(s), 10 exercices ; 25 figures distinctes à 25 emplacements. **144 contrôles de relecture en production réussis** : titres, textes, énoncé affiché, dimensions, textes alternatifs et empreintes des images du stockage conformes aux fichiers validés.
+
+Sauvegarde intégrale avant écriture : `299_integrale_avant_publication_20261110-091946.json` dans `sauvegardes/`. Sauvegarde automatique de l'import : voir `etat.json`. Retrait de 11 variantes, avec sauvegarde dans `format_v1/sauvegardes/`. Cascade simulée : {'curriculum.Exercice': 11}. Journaux : `299_simulation.log`, `299_publication.log`, `299_retrait.log`, `299_relecture_publication.log` et JSON de preuve.

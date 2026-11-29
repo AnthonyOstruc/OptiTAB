@@ -1,0 +1,252 @@
+Titre: Mesure et incertitudes
+
+<!-- optitab:1 -->
+::: objectifs
+Expliquer pourquoi plusieurs mesures d’une même grandeur ne donnent pas toutes le même résultat ; discuter de l’influence de l’instrument et du protocole ; exploiter une série de mesures : histogramme, moyenne et écart-type ; représenter un histogramme avec un tableur ; expliquer et calculer une incertitude-type par une approche statistique ; écrire un résultat avec un nombre adapté de chiffres significatifs ; comparer qualitativement un résultat à une valeur de référence.
+:::
+
+::: prerequis
+- Calculer une moyenne ; lire un diagramme en barres (mathématiques).
+- Écriture scientifique et conversions d’unités : $1$ s $= 1\,000$ ms.
+- Utiliser une calculatrice ou un tableur pour des calculs simples.
+:::
+
+Douze élèves chronomètrent la chute d’une même balle, lâchée toujours de la même hauteur : ils obtiennent douze durées différentes. Personne ne s’est forcément trompé : toute mesure varie un peu d’un essai à l’autre. Le travail du physicien n’est pas de faire disparaître cette variabilité, ce qui est impossible, mais de l’**évaluer**, puis d’**écrire** le résultat avec son incertitude pour savoir ce qu’il vaut. Ce chapitre sert dans toute la physique-chimie : chaque fois qu’une activité expérimentale donne une mesure.
+
+## I. Pourquoi une mesure varie
+
+::: definition Mesurer une grandeur
+**Mesurer** une grandeur (une durée, une longueur, une masse, une température…), c’est lui attribuer une valeur avec une unité. La valeur exacte est inaccessible ; on compare souvent le résultat à une **valeur de référence** : valeur donnée par une table, valeur indiquée par un fabricant ou valeur obtenue avec une méthode beaucoup plus précise.
+:::
+
+::: definition Variabilité d’une mesure
+Quand on répète la même mesure, dans les mêmes conditions et de façon indépendante, les résultats ne sont pas tous égaux : c’est la **variabilité de la mesure**. Ses causes sont nombreuses :
+- l’**expérimentateur** : temps de réaction, lecture d’une graduation, position de l’œil ;
+- l’**instrument** : un chronomètre à la main est moins précis qu’un capteur relié à un chronomètre électronique ;
+- le **protocole** : façon de lâcher l’objet, de placer la règle, de remplir la verrerie ;
+- les **conditions** : température, courants d’air, vibrations.
+:::
+
+::: exemple La chute d’une balle
+Douze élèves chronomètrent à la main la chute d’une balle lâchée de $2$ m. Ils obtiennent, en secondes : $0{,}62$ ; $0{,}66$ ; $0{,}65$ ; $0{,}68$ ; $0{,}63$ ; $0{,}64$ ; $0{,}66$ ; $0{,}70$ ; $0{,}64$ ; $0{,}65$ ; $0{,}61$ ; $0{,}66$.
+La même chute, mesurée douze fois par un capteur relié à un chronomètre électronique, donne des valeurs toutes comprises entre $0{,}638$ s et $0{,}640$ s.
+:::
+
+[IMAGE_1]
+
+::: remarque L’influence de l’instrument
+Sur le schéma, les mesures faites à la main s’étalent sur près d’un dixième de seconde, celles du capteur sur deux millièmes : le temps de réaction de l’élève, qui change à chaque essai, n’intervient plus. **Changer d’instrument change la dispersion des résultats.**
+:::
+
+::: methode Discuter de l’influence de l’instrument et du protocole
+1. **Repérer** ce qui peut changer d’une mesure à l’autre : geste de l’expérimentateur, lecture, instrument, conditions.
+2. **Se demander** si un autre instrument (capteur, vidéo, verrerie plus précise) ou un autre geste réduirait cette variation.
+3. **Comparer** les séries obtenues : la méthode la meilleure est celle dont les résultats sont les moins dispersés, à condition qu’ils ne soient pas tous décalés dans le même sens.
+:::
+
+::: exemple Améliorer le protocole
+Peser un seul grain de riz sur une balance au centigramme donne $0{,}02$ g, une valeur très imprécise. En pesant $100$ grains ensemble, on lit par exemple $2{,}21$ g, d’où une masse moyenne de $0{,}0221$ g par grain : la même balance donne un résultat bien plus précis grâce à un meilleur protocole.
+:::
+
+::: attention Des valeurs différentes ne sont pas des fautes
+Une série de mesures est toujours dispersée : c’est normal, et cette dispersion est une information utile. On ne choisit pas « la bonne valeur » parmi les mesures, on les exploite toutes ensemble.
+:::
+
+## II. Exploiter une série de mesures
+
+On note $x_1$, $x_2$, …, $x_n$ les $n$ résultats d’une série de mesures indépendantes d’une même grandeur.
+
+::: definition Étendue et dispersion
+L’**étendue** est l’écart entre la plus grande et la plus petite valeur de la série. Elle donne une première idée de la **dispersion** : plus elle est grande, plus les mesures sont étalées. Pour la chute à la main, l’étendue vaut $0{,}70 - 0{,}61 = 0{,}09$ s.
+:::
+
+::: definition Histogramme
+Pour tracer un **histogramme**, on découpe l’axe des valeurs en **classes** de même largeur, par exemple « de $0{,}60$ s à $0{,}62$ s, sans compter $0{,}62$ s ». Pour chaque classe, on trace un rectangle dont la hauteur est l’**effectif**, c’est-à-dire le nombre de mesures qui tombent dans la classe. La somme des effectifs est égale à $n$.
+:::
+
+::: exemple L’histogramme de la chute
+Avec des classes de $0{,}02$ s à partir de $0{,}60$ s, les effectifs sont $1$, $2$, $4$, $3$, $1$ et $1$ : leur somme vaut bien $12$. La classe la plus fréquente va de $0{,}64$ s à $0{,}66$ s.
+:::
+
+[IMAGE_2]
+
+::: formule Moyenne et écart-type
+$$\bar{x} = \dfrac{x_1 + x_2 + \cdots + x_n}{n}$$
+$$\sigma = \sqrt{\dfrac{\sum (x_i - \bar{x})^{2}}{n - 1}}$$
+- $\bar{x}$ (« x barre ») : moyenne de la série, meilleure estimation de la valeur mesurée.
+- $\sigma$ : **écart-type**, qui mesure la dispersion ; il a la même unité que les mesures. On le lit sur la calculatrice ou le tableur, sans faire le calcul à la main.
+:::
+
+::: exemple Moyenne et écart-type de la chute
+La somme des douze durées vaut $7{,}80$ s :
+$$\bar{t} = \dfrac{7{,}80}{12}$$
+$$\bar{t} = 0{,}650\ \text{s}$$
+La calculatrice affiche un écart-type $\sigma = 0{,}0249$ s, soit environ $0{,}025$ s.
+:::
+
+::: remarque Lire l’écart-type
+L’écart-type est l’écart « typique » d’une mesure à la moyenne. Sur l’histogramme, la bande orange va de $\bar{t} - \sigma = 0{,}625$ s à $\bar{t} + \sigma = 0{,}675$ s : elle contient $8$ mesures sur $12$, soit environ les deux tiers, ce qui est habituel. Une série peu dispersée a un petit écart-type : celui du capteur vaut seulement $0{,}0007$ s.
+:::
+
+::: methode Moyenne et écart-type à la calculatrice
+1. **Saisir** les $n$ valeurs dans une liste (menu statistiques).
+2. **Lire** la moyenne $\bar{x}$ et l’écart-type noté $s_x$ ou $\sigma_{n-1}$.
+3. **Contrôler** : la moyenne est au milieu des valeurs ; l’écart-type est nettement plus petit que l’étendue.
+:::
+
+::: methode Tracer un histogramme avec un tableur
+1. **Saisir** les mesures dans une colonne, par exemple A2 à A13, avec un titre en A1.
+2. **Calculer** la moyenne et l’écart-type avec les formules ci-dessous.
+3. **Choisir** des classes de même largeur qui couvrent toutes les valeurs, et **compter** l’effectif de chaque classe (après un tri des valeurs, ou avec la fonction NB.SI.ENS).
+4. **Insérer** un diagramme en colonnes des effectifs, colonnes collées les unes aux autres : c’est l’histogramme.
+:::
+
+```texte
+=MOYENNE(A2:A13)
+=ECARTYPE(A2:A13)
+```
+
+[IMAGE_3]
+
+::: attention Deux écarts-types sur la calculatrice
+Certaines calculatrices affichent deux écarts-types. Celui des mesures est $s_x$, ou $\sigma_{n-1}$ : on divise par $n - 1$ et non par $n$. La fonction ECARTYPE du tableur fait le même calcul.
+:::
+
+::: attention Une valeur aberrante
+Une valeur très éloignée des autres (mauvaise lecture, faux départ) déplace la moyenne et augmente l’écart-type. On ne la supprime pas sans raison : on cherche ce qui s’est passé et on refait la mesure si l’erreur est confirmée.
+:::
+
+## III. L’incertitude-type
+
+::: definition Incertitude-type
+L’**incertitude-type** $u$ (de l’anglais *uncertainty*) indique de combien la valeur annoncée peut raisonnablement s’écarter de la grandeur mesurée. Elle a la même unité que la mesure. Plus elle est petite, plus le résultat est **précis**.
+:::
+
+::: formule Incertitude-type d’une moyenne (approche statistique)
+Pour une série de $n$ mesures indépendantes d’écart-type $\sigma$, l’incertitude-type sur la moyenne vaut :
+$$u = \dfrac{\sigma}{\sqrt{n}}$$
+:::
+
+::: exemple La chute, mesurée à la main
+Avec $\sigma = 0{,}0249$ s et $n = 12$ :
+$$u = \dfrac{0{,}0249}{\sqrt{12}}$$
+$$u = 0{,}0072\ \text{s}$$
+La moyenne des douze mesures est donc connue à environ $0{,}007$ s près, alors qu’une mesure isolée s’écarte typiquement de $0{,}025$ s.
+:::
+
+[IMAGE_4]
+
+::: remarque Pourquoi diviser par la racine de n
+La moyenne de plusieurs mesures est plus fiable qu’une mesure isolée : les écarts dans un sens et dans l’autre se compensent en partie. Plus on fait de mesures, plus l’incertitude-type diminue, mais lentement : il faut **quatre fois plus** de mesures pour la diviser par $2$, car $\sqrt{4} = 2$.
+:::
+
+::: exemple La chute, mesurée par le capteur
+Avec $\sigma = 0{,}0007$ s et $n = 12$ :
+$$u = \dfrac{0{,}0007}{\sqrt{12}}$$
+$$u = 0{,}0002\ \text{s}$$
+Pour le même nombre de mesures, le capteur donne un résultat plus de trente fois plus précis.
+:::
+
+::: attention Écart-type ou incertitude-type
+L’écart-type $\sigma$ décrit la dispersion des mesures ; l’incertitude-type $u$ porte sur la moyenne. Il ne faut pas oublier de diviser par $\sqrt{n}$, ni diviser par $n$ au lieu de $\sqrt{n}$.
+:::
+
+::: attention Répéter ne corrige pas tout
+Si un élève arrête toujours le chronomètre en retard, toutes ses durées sont trop longues : faire plus de mesures diminue $u$, mais le résultat reste décalé. Une telle erreur, toujours dans le même sens, se corrige en changeant le protocole ou l’instrument.
+:::
+
+## IV. Écrire un résultat de mesure
+
+::: definition Chiffres significatifs
+Les **chiffres significatifs** d’une valeur sont tous ses chiffres, à partir du premier chiffre non nul en partant de la gauche :
+- $0{,}650$ s a $3$ chiffres significatifs : $6$, $5$ et le $0$ final ;
+- $0{,}0072$ s en a $2$ : les zéros placés devant ne comptent pas ;
+- $12{,}30$ g en a $4$ : le zéro final compte, il indique que la balance affiche le centième.
+:::
+
+::: remarque L’écriture scientifique lève le doute
+Écrire $1\,200$ m ne dit pas si les zéros sont significatifs. On écrit $1{,}2 \times 10^{3}$ m pour deux chiffres significatifs, ou $1{,}20 \times 10^{3}$ m pour trois. Une conversion ne change pas le nombre de chiffres significatifs : $0{,}0072$ s $= 7{,}2$ ms.
+:::
+
+::: methode Écrire le résultat d’une mesure
+1. **Arrondir** l’incertitude-type à **un chiffre significatif** (arrondi habituel).
+2. **Arrondir** la valeur à la **même position décimale** que ce chiffre.
+3. **Écrire** valeur $\pm$ incertitude, suivie de l’**unité**.
+:::
+
+::: exemple Écrire le résultat de la chute
+- À la main : $\bar{t} = 0{,}650$ s et $u = 0{,}0072$ s, arrondie à $0{,}007$ s, d’où $t = 0{,}650 \pm 0{,}007$ s.
+- Au capteur : $\bar{t} = 0{,}6390$ s et $u = 0{,}0002$ s, d’où $t = 0{,}6390 \pm 0{,}0002$ s : on garde le zéro final, qui est significatif.
+:::
+
+::: exemple D’autres écritures
+- Une calculatrice donne $m = 152{,}374$ g et $u = 0{,}26$ g : on arrondit $u$ à $0{,}3$ g, donc la valeur au dixième : $m = 152{,}4 \pm 0{,}3$ g.
+- Une autre donne $v = 3{,}4021$ m/s et $u = 0{,}0498$ m/s : on écrit $v = 3{,}40 \pm 0{,}05$ m/s.
+:::
+
+::: attention Trop ou trop peu de chiffres
+Écrire $t = 0{,}64917 \pm 0{,}007$ s n’a pas de sens : les chiffres après le millième sont noyés dans l’incertitude. Écrire $t = 0{,}6 \pm 0{,}007$ s jette au contraire une information utile. La valeur et l’incertitude s’arrêtent **à la même position**.
+:::
+
+## V. Comparer à une valeur de référence
+
+::: methode Comparer qualitativement un résultat à une référence
+1. **Calculer** l’écart entre le résultat et la valeur de référence, toujours positif.
+2. **Comparer** cet écart à l’incertitude-type : vaut-il une ou deux fois $u$, ou beaucoup plus ?
+3. **Conclure** : si la référence est à une ou deux incertitudes-types du résultat au plus, le résultat est **en accord** avec elle ; si elle est beaucoup plus loin, il y a **désaccord** et l’on cherche une erreur dans le protocole.
+:::
+
+::: exemple Deux élèves face au capteur
+La mesure au capteur, $0{,}639$ s, sert de référence.
+- L’élève A trouve $t = 0{,}650 \pm 0{,}007$ s. L’écart vaut $0{,}011$ s, environ une fois et demie l’incertitude-type : son résultat est en accord avec la référence.
+- L’élève B, qui arrête son chronomètre en entendant la balle toucher le sol, trouve $t = 0{,}718 \pm 0{,}004$ s. L’écart vaut $0{,}079$ s, environ vingt fois l’incertitude-type : désaccord. Son temps de réaction s’ajoute à chaque mesure, toujours dans le même sens.
+:::
+
+[IMAGE_5]
+
+::: attention Précis ne veut pas dire juste
+Le résultat de l’élève B a une petite incertitude-type, mais il est loin de la référence. Une faible dispersion ne garantit pas un bon résultat : il faut toujours le comparer à une référence quand on en a une.
+:::
+
+::: remarque Et en Première
+En Première, cette comparaison sera chiffrée avec l’écart normalisé ; en Seconde, on se contente de situer la référence par rapport au résultat et à son incertitude-type.
+:::
+
+## VI. Exploiter une série avec Python
+
+Le programme suivant calcule la moyenne, l’écart-type et l’incertitude-type des douze durées mesurées à la main.
+
+```python
+from math import sqrt
+t = [0.62, 0.66, 0.65, 0.68,
+     0.63, 0.64, 0.66, 0.70,
+     0.64, 0.65, 0.61, 0.66]
+n = len(t)
+m = sum(t) / n
+somme = 0
+for x in t:
+    somme = somme + (x - m)**2
+s = sqrt(somme / (n - 1))
+u = s / sqrt(n)
+print(round(m, 3), round(s, 3),
+      round(u, 3))
+```
+
+Le programme affiche :
+
+```console
+0.65 0.025 0.007
+```
+
+::: remarque Lire le programme
+`len(t)` donne le nombre de mesures. La boucle additionne les carrés des écarts à la moyenne ; on divise par $n - 1$, puis on prend la racine carrée : c’est l’écart-type `s`. Enfin `u` vaut `s` divisé par $\sqrt{n}$. Python écrit `0.65` sans le zéro final ; le résultat s’écrit $t = 0{,}650 \pm 0{,}007$ s.
+:::
+
+::: retenir
+- Une série de mesures est toujours dispersée : l’instrument, l’expérimentateur et le protocole en sont les causes.
+- Histogramme : classes de même largeur, hauteur = effectif ; étendue et écart-type $\sigma$ décrivent la dispersion.
+- Moyenne $\bar{x}$ : meilleure estimation ; incertitude-type $u = \dfrac{\sigma}{\sqrt{n}}$.
+- Résultat : $u$ avec un chiffre significatif, valeur arrondie à la même position, unité.
+- Accord si la référence est à une ou deux incertitudes-types du résultat au plus.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

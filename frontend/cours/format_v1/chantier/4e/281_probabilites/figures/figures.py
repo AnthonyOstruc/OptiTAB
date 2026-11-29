@@ -299,7 +299,7 @@ def roue_kermesse(verts=False):
             fond = "otGreen!35" if verts else "otYellow!45"
             sect.append({"angle": 30, "fond": fond, "txt": rf"${g}$\,€", "col": "otGreenDark" if verts else "otInk"})
         else:
-            sect.append({"angle": 30, "fond": "white" if k % 2 else "otSky"})
+            sect.append({"angle": 30, "fond": "white"})          # l'énoncé parle de secteurs blancs
     return roue(sect, R=1.9, interieur=0.7).replace(r"font=\large,", r"font=\normalsize,")
 
 
@@ -670,3 +670,76 @@ def scripts_fig(nom, pile, corrige=False):
 scripts_fig("scratch_cours", SCRIPTS["cours"])
 scripts_fig("scratch_3132", SCRIPTS["3132"])
 scripts_fig("scratch_3132_6000", SCRIPTS["3132_6000"], corrige=True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================ reprise des schémas (17/11)
+def faces_contraire():
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    c = 0.95
+    ordre = [2, 4, 6, 1, 3, 5]
+    for i, k in enumerate(ordre):
+        x = i * (c + 0.32) + (0.6 if i >= 3 else 0)
+        v = k % 2 == 0
+        fond, bord = ("otGreen!30", "otGreenDark") if v else ("otOrange!25", "otOrange!85!black")
+        L.append(rf"\draw[fill={fond},draw={bord},line width=1.2pt,rounded corners=2.5pt] ({x:.2f},0) rectangle ({x + c:.2f},{c:.2f});")
+        for a, b in PIPS[k]:
+            L.append(rf"\fill[{bord}] ({x + c / 2 + a * 0.26:.3f},{c / 2 + b * 0.26:.3f}) circle (0.085);")
+    w3 = 3 * c + 2 * 0.32
+    x2 = 3 * (c + 0.32) + 0.6
+    L.append(rf"\draw[decorate,decoration={{brace,amplitude=5pt,mirror}},otGreenDark,line width=.8pt] (0,-0.15) -- ({w3:.2f},-0.15);")
+    L.append(rf"\node[anchor=north,text=otGreenDark,align=center] at ({w3 / 2:.2f},-0.45) {{$A$ : « nombre pair »\\$3$ issues}};")
+    L.append(rf"\draw[decorate,decoration={{brace,amplitude=5pt,mirror}},otOrange!85!black,line width=.8pt] ({x2:.2f},-0.15) -- ({x2 + w3:.2f},-0.15);")
+    L.append(rf"\node[anchor=north,text=otOrange!85!black,align=center] at ({x2 + w3 / 2:.2f},-0.45) {{non $A$ : « nombre impair »\\les $3$ autres issues}};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def barre_contraire(pA, labA, labN, txtA, txtN, total="les $6$ issues : probabilité totale $1$", n=6, k=1):
+    """Barre de longueur 1 partagée entre A (k parts sur n) et non A."""
+    W, H = 7.2, .62
+    a = W * k / n
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]",
+         rf"\fill[otGreen!35] (0,0) rectangle ({a:.3f},{H});",
+         rf"\fill[otOrange!25] ({a:.3f},0) rectangle ({W},{H});"]
+    for i in range(1, n):
+        L.append(rf"\draw[otNavy!45,line width=.4pt] ({W * i / n:.3f},0) -- ({W * i / n:.3f},{H});")
+    L += [rf"\draw[otNavy,line width=.8pt] (0,0) rectangle ({W},{H});",
+          rf"\draw[otGreenDark,line width=1.1pt] ({a:.3f},0) -- ({a:.3f},{H});",
+          rf"\node[text=otGreenDark] at ({a / 2:.3f},{H / 2}) {{{labA}}};",
+          rf"\node[text=otOrange!85!black] at ({(a + W) / 2:.3f},{H / 2}) {{{labN}}};",
+          rf"\draw[decorate,decoration={{brace,amplitude=5pt}},otMuted,line width=.7pt] (0,{H + .12}) -- ({W},{H + .12});",
+          rf"\node[anchor=south,text=otInk] at ({W / 2},{H + .42}) {{{total}}};",
+          rf"\node[anchor=north,text=otGreenDark] at ({a / 2:.3f},-.12) {{{txtA}}};",
+          rf"\node[anchor=north,text=otOrange!85!black] at ({(a + W) / 2:.3f},-.12) {{{txtN}}};",
+          r"\end{tikzpicture}"]
+    return "\n".join(L)
+
+
+FIGURES["cours_faces_contraire"] = faces_contraire()
+FIGURES["cours_barre_contraire"] = barre_contraire(1 / 6, "$6$", "$1$ à $5$", r"$P(6) = \dfrac{1}{6}$",
+                                                   r"$P(\text{non } 6) = 1 - \dfrac{1}{6} = \dfrac{5}{6}$")
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def match_3130():
+    W, H = 8.0, .62
+    parts = [("gagner", 45, "otGreen!35", "otGreenDark"), ("nul", 25, "otMuted!25", "otMuted"), ("perdre", 30, "otOrange!25", "otOrange!85!black")]
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    x = 0
+    bords = [0]
+    for nom, p, fond, bord in parts:
+        w = W * p / 100
+        L.append(rf"\filldraw[fill={fond},draw={bord},line width=.8pt] ({x:.3f},0) rectangle ({x + w:.3f},{H});")
+        L.append(rf"\node[text=otInk] at ({x + w / 2:.3f},{H / 2}) {{{nom} : ${p}\ \%$}};")
+        x += w
+        bords.append(x)
+    L.append(rf"\draw[decorate,decoration={{brace,amplitude=5pt,mirror}},otGreenDark,line width=.8pt] ({bords[1]:.3f},-.15) -- ({W:.3f},-.15);")
+    L.append(rf"\node[anchor=north,text=otGreenDark,align=center] at ({(bords[1] + W) / 2:.3f},-.45) {{ne pas gagner : nul ou perdre\\$25 + 30 = 55\ \%$, soit $100 - 45$}};")
+    L.append(rf"\draw[decorate,decoration={{brace,amplitude=5pt}},otMuted,line width=.7pt] (0,{H + .12}) -- ({W},{H + .12});")
+    L.append(rf"\node[anchor=south,text=otInk] at ({W / 2},{H + .42}) {{les trois issues du match : $100\ \%$}};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["ex3130_q5_corrige"] = match_3130()

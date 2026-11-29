@@ -165,7 +165,7 @@ def repere(points, xmin=-5, xmax=5, ymin=-4, ymax=4, w=6.6, h=None, extra=""):
     for x, y, txt, anc, c in points:
         s.append(r"\fill[%s] (axis cs:%s,%s) circle (2.6pt);" % (c, f(x), f(y)))
         if txt:
-            s.append(r"\node[anchor=%s,text=%s,inner sep=2.5pt] at (axis cs:%s,%s) {%s};" % (anc, c, f(x), f(y), txt))
+            s.append(r"\node[anchor=%s,text=%s,inner sep=4.2pt] at (axis cs:%s,%s) {%s};" % (anc, c, f(x), f(y), txt))
     s.append(r"\end{axis}")
     return "\n".join(s)
 
@@ -488,7 +488,7 @@ FIGURES["ex2754_temperatures_corrige"] = temperatures_2754()
 
 def plan_2754(corrige):
     pts = [(-3, 2, r"$C$", "south east", NAVY), (2, 4, r"$T$", "south west", NAVY),
-           (4, -1, r"$R$", "south west", NAVY), (-4, -3, r"$P$", "north east", NAVY)]
+           (4, -1, r"$R$", "north west", NAVY), (-4, -3, r"$P$", "north east", NAVY)]
     if corrige:
         pts = [(-3, 2, r"$C(-3\,;\,2)$", "south", VERT), (2, 4, r"$T(2\,;\,4)$", "south west", VERT),
                (4, -1, r"$R(4\,;\,-1)$", "north", VERT), (-4, -3, r"$P(-4\,;\,-3)$", "north", VERT),
@@ -498,3 +498,22 @@ def plan_2754(corrige):
 
 FIGURES["ex2754_plan_enonce"] = plan_2754(False)
 FIGURES["ex2754_plan_corrige"] = plan_2754(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ex2751_q1():
+    s = [r"\begin{tikzpicture}"]
+    for y, a, b, p, q, txt in ((0, -5, -4, -4.7, -4.3, r"a) $-4{,}7$ est à gauche de $-4{,}3$ : $-4{,}3 > -4{,}7$"),
+                               (-1.9, -2, -1, -1.5, -1.05, r"d) $-1{,}5$ est à gauche de $-1{,}05$ : $-1{,}05 > -1{,}5$")):
+        c, X = droite(a, b, 5.0, y=y, pas=.1, labels=[a, b])
+        s.append(c)
+        s.append(point(X(p), y, ORANGE, 2.8))
+        s.append(nom_dessus(X(p), y, r"$%s$" % nb(p), "otOrange!85!black"))
+        s.append(point(X(q), y, VERT, 2.8))
+        s.append(nom_dessus(X(q), y, r"$%s$" % nb(q), "otGreenDark"))
+        s.append(r"\node[anchor=north west,text=otGreenDark,inner sep=1pt] at (0,%s) {%s};" % (f(y - .55), txt))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex2751_q1_corrige"] = ex2751_q1()

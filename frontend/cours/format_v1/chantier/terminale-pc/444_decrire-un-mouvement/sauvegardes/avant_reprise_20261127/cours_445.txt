@@ -1,0 +1,279 @@
+Titre: Décrire un mouvement
+
+<!-- optitab:1 -->
+::: objectifs
+Définir les vecteurs vitesse et accélération comme dérivées ; établir leurs coordonnées cartésiennes à partir de celles du vecteur position ; exploiter une chronophotographie ou une vidéo pour construire des vecteurs vitesse et accélération approchés ; caractériser le vecteur accélération des mouvements rectilignes et circulaires ; utiliser le repère de Frenet ; représenter des vecteurs accélération avec Python.
+:::
+
+::: prerequis
+- Vecteur position, vecteur vitesse, référentiel (classes de seconde et de première).
+- Dérivée d’une fonction ; dérivée de $t^2$, de $\cos$ et de $\sin$ (mathématiques).
+:::
+
+Un radar mesure la vitesse d’une voiture, un accéléromètre de téléphone détecte une chute, un pilote de chasse encaisse « 9 g » dans un virage : décrire un mouvement, c’est savoir où se trouve le point étudié, à quelle vitesse il va, et comment cette vitesse change. Ces trois informations sont portées par trois vecteurs : position, vitesse et accélération.
+
+## I. Le vecteur position
+
+::: definition Repérer un point
+On étudie le mouvement d’un point $M$ dans un **référentiel** (un solide de référence muni d’une horloge), auquel on associe un repère $(O\,;\vec{i},\vec{j},\vec{k})$. La position de $M$ à la date $t$ est donnée par le **vecteur position** :
+$$\overrightarrow{OM}(t) = x(t)\,\vec{i} + y(t)\,\vec{j} + z(t)\,\vec{k}$$
+L’ensemble des positions successives est la **trajectoire**. Les fonctions $x(t)$, $y(t)$, $z(t)$ sont les **équations horaires** du mouvement.
+:::
+
+::: attention
+Le mouvement dépend du référentiel : un passager assis dans un train est immobile dans le référentiel du train, mais il se déplace à $300\ \mathrm{km\cdot h^{-1}}$ dans le référentiel terrestre. On précise toujours le référentiel avant de décrire un mouvement.
+:::
+
+## II. Le vecteur vitesse
+
+::: definition Vecteur vitesse
+Le **vecteur vitesse** est la dérivée du vecteur position par rapport au temps :
+$$\vec{v}(t) = \frac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}$$
+Ses coordonnées sont les dérivées des coordonnées de position : $v_x = \dfrac{\mathrm{d}x}{\mathrm{d}t}$, $v_y = \dfrac{\mathrm{d}y}{\mathrm{d}t}$, $v_z = \dfrac{\mathrm{d}z}{\mathrm{d}t}$.
+:::
+
+::: remarque De la vitesse moyenne à la vitesse instantanée
+Entre $t$ et $t + \Delta t$, le point se déplace de $\Delta\overrightarrow{OM}$ : la vitesse moyenne vaut $\dfrac{\Delta\overrightarrow{OM}}{\Delta t}$. Quand $\Delta t$ devient très petit, ce quotient tend vers la dérivée : c’est la vitesse **instantanée**. Une chronophotographie, dont les images sont très rapprochées, donne donc une bonne approximation de la vitesse instantanée.
+:::
+
+::: propriete Caractéristiques
+$\vec{v}$ est **tangent à la trajectoire**, orienté dans le sens du mouvement ; sa norme $v = \sqrt{v_x^2 + v_y^2 + v_z^2}$ s’exprime en $\mathrm{m\cdot s^{-1}}$.
+:::
+
+::: methode Exemple résolu : vitesse à partir des équations horaires
+Un point a pour équations horaires $x(t) = 3{,}0\,t$ et $y(t) = -5{,}0\,t^2 + 4{,}0\,t$ (en mètres, $t$ en secondes). On cherche sa vitesse à $t = 0{,}50\ \mathrm{s}$.
+1. **Dériver chaque coordonnée** : $v_x = 3{,}0$ et $v_y = -10\,t + 4{,}0$.
+2. **Remplacer $t$** : à $t = 0{,}50\ \mathrm{s}$, $v_x = 3{,}0\ \mathrm{m\cdot s^{-1}}$ et $v_y = -5{,}0 + 4{,}0 = -1{,}0\ \mathrm{m\cdot s^{-1}}$.
+3. **Norme** :
+$$
+\begin{aligned}
+v &= \sqrt{3{,}0^2 + (-1{,}0)^2} \\
+&\approx 3{,}2\ \mathrm{m\cdot s^{-1}}
+\end{aligned}
+$$
+4. **Interprétation** : $v_y \lt 0$, le point est déjà en train de redescendre ; il est passé au sommet à $t = 0{,}40\ \mathrm{s}$, quand $v_y = 0$.
+:::
+
+## III. Le vecteur accélération
+
+::: definition Vecteur accélération
+Le **vecteur accélération** est la dérivée du vecteur vitesse par rapport au temps :
+$$\vec{a}(t) = \frac{\mathrm{d}\vec{v}}{\mathrm{d}t}$$
+Ses coordonnées sont $a_x = \dfrac{\mathrm{d}v_x}{\mathrm{d}t}$, $a_y = \dfrac{\mathrm{d}v_y}{\mathrm{d}t}$, $a_z = \dfrac{\mathrm{d}v_z}{\mathrm{d}t}$, en $\mathrm{m\cdot s^{-2}}$.
+:::
+
+::: exemple Exprimer une accélération en « g »
+On compare souvent une accélération à $g = 9{,}81\ \mathrm{m\cdot s^{-2}}$. Une voiture qui passe de $0$ à $100\ \mathrm{km\cdot h^{-1}}$ en $10\ \mathrm{s}$ a une accélération moyenne de $\dfrac{27{,}8}{10} \approx 2{,}8\ \mathrm{m\cdot s^{-2}}$, soit environ $0{,}28\,g$ ; un pilote de chasse en virage serré peut subir $9\,g$, soit $88\ \mathrm{m\cdot s^{-2}}$. L’accéléromètre d’un téléphone mesure ces grandeurs pour détecter une chute ou orienter l’écran.
+:::
+
+::: attention
+Dans la vie courante, « accélérer » veut dire « aller plus vite ». En physique, il y a accélération dès que le vecteur vitesse **change**, en norme **ou en direction** : une voiture qui tourne à vitesse constante accélère.
+:::
+
+::: exemple
+Pour $x(t) = 2{,}0\,t$ et $y(t) = -4{,}9\,t^2 + 3{,}0\,t$ (en mètres, $t$ en secondes) :
+- $v_x = 2{,}0\ \mathrm{m\cdot s^{-1}}$ et $v_y = -9{,}8\,t + 3{,}0$ ;
+- $a_x = 0$ et $a_y = -9{,}8\ \mathrm{m\cdot s^{-2}}$ : l’accélération est constante, verticale, vers le bas.
+:::
+
+::: methode Exploiter une chronophotographie
+Les positions $M_0, M_1, M_2\dots$ sont repérées à intervalles de temps égaux $\tau$.
+1. Vitesse en $M_i$ : $\vec{v}_i \approx \dfrac{\overrightarrow{M_{i-1}M_{i+1}}}{2\tau}$ (vecteur tangent, de norme $\dfrac{M_{i-1}M_{i+1}}{2\tau}$).
+2. Accélération en $M_i$ : $\vec{a}_i \approx \dfrac{\vec{v}_{i+1} - \vec{v}_{i-1}}{2\tau}$ ; on construit $\Delta\vec{v} = \vec{v}_{i+1} - \vec{v}_{i-1}$ au point $M_i$.
+:::
+
+[IMAGE_1]
+
+::: methode Exemple résolu : une chronophotographie chiffrée
+Un palet glisse sur une table ; ses positions sont repérées toutes les $\tau = 40\ \mathrm{ms}$. On mesure $M_1M_3 = 3{,}2\ \mathrm{cm}$ et $M_3M_5 = 4{,}8\ \mathrm{cm}$, sur une droite.
+1. **Vitesse en $M_2$** : $v_2 = \dfrac{M_1M_3}{2\tau} = \dfrac{3{,}2 \times 10^{-2}}{0{,}080}$ $= 0{,}40\ \mathrm{m\cdot s^{-1}}$.
+2. **Vitesse en $M_4$** : $v_4 = \dfrac{4{,}8 \times 10^{-2}}{0{,}080} = 0{,}60\ \mathrm{m\cdot s^{-1}}$.
+3. **Accélération en $M_3$** : les vitesses ont même direction, donc
+$$
+\begin{aligned}
+a_3 &\approx \frac{v_4 - v_2}{2\tau} = \frac{0{,}60 - 0{,}40}{0{,}080} \\
+&= 2{,}5\ \mathrm{m\cdot s^{-2}}
+\end{aligned}
+$$
+4. **Interprétation** : $\vec{a}$ est dans le sens du mouvement, qui est donc accéléré.
+:::
+
+::: methode Identifier un mouvement à partir de ses équations horaires
+1. **Trajectoire** : si une seule coordonnée varie, ou si $\vec{v}$ garde la même direction, le mouvement est rectiligne.
+2. **Vitesse** : si la norme de $\vec{v}$ est constante, le mouvement est uniforme.
+3. **Accélération** : $\vec{a} = \vec{0}$ pour un mouvement rectiligne uniforme ; $\vec{a}$ constant et colinéaire à $\vec{v}$ pour un mouvement rectiligne uniformément varié.
+:::
+
+::: remarque Accéléré ou ralenti : le signe du produit scalaire
+En dérivant $v^2 = v_x^2 + v_y^2$, on obtient $\dfrac{\mathrm{d}(v^2)}{\mathrm{d}t} = 2\,(v_x a_x + v_y a_y)$, c’est-à-dire $2\,\vec{v}\cdot\vec{a}$. Ce critère vaut pour tous les mouvements :
+- $\vec{v}\cdot\vec{a} \gt 0$ (angle aigu entre $\vec{v}$ et $\vec{a}$) : la vitesse augmente, le mouvement est **accéléré** ;
+- $\vec{v}\cdot\vec{a} \lt 0$ (angle obtus) : la vitesse diminue, le mouvement est **ralenti** ;
+- $\vec{v}\cdot\vec{a} = 0$ ($\vec{a}$ perpendiculaire à $\vec{v}$) : la valeur de la vitesse ne varie pas à cet instant, comme en mouvement circulaire uniforme.
+
+Pour le lancer étudié plus haut ($x = 2{,}0\,t$, $y = -4{,}9\,t^2 + 3{,}0\,t$), $\vec{v}\cdot\vec{a} = -9{,}8\,(-9{,}8\,t + 3{,}0)$ : ce produit est négatif tant que $t \lt 0{,}31\ \mathrm{s}$ (le point monte en ralentissant), positif ensuite (il redescend en accélérant).
+:::
+
+## IV. Mouvements rectilignes
+
+::: propriete Caractériser l’accélération
+- **Rectiligne** : $\vec{a}$ est porté par la droite du mouvement.
+- **Rectiligne uniforme** : $\vec{v}$ constant, donc $\vec{a} = \vec{0}$.
+- **Rectiligne uniformément accéléré** : $\vec{a}$ constant (non nul), colinéaire à la trajectoire.
+- Mouvement **accéléré** si $\vec{a}$ et $\vec{v}$ sont de même sens, **ralenti** s’ils sont de sens opposés.
+:::
+
+::: propriete Équations horaires du mouvement uniformément accéléré
+Sur un axe $Ox$, avec une accélération $a$ constante, une vitesse initiale $v_0$ et une position initiale $x_0$ :
+$$
+\begin{aligned}
+v(t) &= a\,t + v_0 \\
+x(t) &= \tfrac{1}{2}\,a\,t^2 + v_0\,t + x_0
+\end{aligned}
+$$
+On vérifie en dérivant : $\dfrac{\mathrm{d}x}{\mathrm{d}t} = a\,t + v_0 = v$ et $\dfrac{\mathrm{d}v}{\mathrm{d}t} = a$.
+:::
+
+[IMAGE_2]
+
+::: propriete Lire un graphique v(t)
+- La **pente** de la courbe $v(t)$ est l’accélération $a = \dfrac{\mathrm{d}v}{\mathrm{d}t}$.
+- L’**aire** sous la courbe $v(t)$, entre deux dates, est la distance parcourue (pour un mouvement dans un seul sens).
+:::
+
+Les trois graphiques d’un mouvement uniformément accéléré sont liés par la dérivation : la pente de $x(t)$ donne $v$, la pente de $v(t)$ donne $a$.
+
+[IMAGE_3]
+
+::: propriete Une relation sans le temps
+Pour un mouvement uniformément accéléré :
+$$v^2 - v_0^2 = 2\,a\,(x - x_0)$$
+:::
+
+::: demonstration
+De $v = a\,t + v_0$, on tire $t = \dfrac{v - v_0}{a}$. On remplace dans $x - x_0 = \tfrac{1}{2}\,a\,t^2 + v_0\,t$ : $x - x_0 = \dfrac{(v - v_0)^2}{2a} + \dfrac{v_0\,(v - v_0)}{a}$ $= \dfrac{(v - v_0)(v + v_0)}{2a} = \dfrac{v^2 - v_0^2}{2a}$.
+:::
+
+::: methode Exemple résolu : le freinage d’un train
+Un train roule à $v_0 = 30\ \mathrm{m\cdot s^{-1}}$ ($108\ \mathrm{km\cdot h^{-1}}$) et freine avec une accélération constante de valeur $0{,}50\ \mathrm{m\cdot s^{-2}}$.
+1. **Axe et signes** : axe orienté dans le sens du mouvement ; le mouvement est ralenti, donc $a = -0{,}50\ \mathrm{m\cdot s^{-2}}$.
+2. **Durée du freinage** : $v = 0$ quand $t = \dfrac{-v_0}{a} = \dfrac{30}{0{,}50} = 60\ \mathrm{s}$.
+3. **Distance de freinage**, avec la relation sans le temps ($v = 0$) :
+$$
+\begin{aligned}
+x - x_0 &= \frac{0 - v_0^2}{2\,a} = \frac{-900}{-1{,}0} \\
+&= 900\ \mathrm{m}
+\end{aligned}
+$$
+Il faut près d’un kilomètre pour arrêter le train : c’est pourquoi les signaux ferroviaires sont placés bien avant les points d’arrêt.
+:::
+
+Sur le graphique $v(t)$ du freinage, l’accélération est la pente de la droite et la distance de freinage est l’aire du triangle sous la droite :
+
+[IMAGE_4]
+
+## V. Mouvement circulaire : le repère de Frenet
+
+::: definition Repère de Frenet
+Pour un point $M$ qui décrit un cercle de centre $O$ et de rayon $R$, on utilise un repère mobile lié à $M$ : $\vec{u}_t$, unitaire, **tangent** à la trajectoire dans le sens du mouvement, et $\vec{u}_n$, unitaire, **normal**, dirigé vers le centre du cercle.
+:::
+
+::: propriete Vitesse et accélération dans le repère de Frenet
+$$\vec{v} = v\,\vec{u}_t \qquad \vec{a} = \frac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_t + \frac{v^2}{R}\,\vec{u}_n$$
+- La composante tangentielle $a_t = \dfrac{\mathrm{d}v}{\mathrm{d}t}$ traduit la variation de la **norme** de la vitesse.
+- La composante normale $a_n = \dfrac{v^2}{R}$, toujours positive, traduit le changement de **direction**.
+:::
+
+[IMAGE_5]
+
+::: attention
+Dans $a = \dfrac{v^2}{R}$, la vitesse doit être en $\mathrm{m\cdot s^{-1}}$ et le rayon en mètres. On convertit d’abord les $\mathrm{km\cdot h^{-1}}$ (diviser par $3{,}6$) et les kilomètres.
+:::
+
+::: propriete Mouvement circulaire uniforme
+La norme $v$ est constante : $a_t = 0$. L’accélération est **centripète** (dirigée vers le centre), de norme constante :
+$$a = \frac{v^2}{R} \qquad v = \frac{2\pi R}{T}$$
+où $T$ est la période (durée d’un tour).
+:::
+
+::: demonstration Accélération centripète, par les coordonnées
+Pour un tour en $T$, on pose $\omega = \dfrac{2\pi}{T}$ : $x = R\cos(\omega t)$ et $y = R\sin(\omega t)$.
+- En dérivant : $v_x = -R\,\omega\sin(\omega t)$ et $v_y = R\,\omega\cos(\omega t)$, donc $v = R\,\omega$, constante.
+- En dérivant encore : $a_x = -R\,\omega^2\cos(\omega t) = -\omega^2 x$ et $a_y = -\omega^2 y$, soit $\vec{a} = -\omega^2\,\overrightarrow{OM}$.
+
+$\vec{a}$ est donc dirigé de $M$ vers le centre $O$, de norme $R\,\omega^2 = \dfrac{v^2}{R}$.
+:::
+
+::: methode Exemple résolu : une voiture qui accélère dans un virage
+Une voiture aborde un virage circulaire de rayon $R = 50\ \mathrm{m}$ à $v = 10\ \mathrm{m\cdot s^{-1}}$, en accélérant : $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 1{,}5\ \mathrm{m\cdot s^{-2}}$.
+1. **Composante tangentielle** : $a_t = 1{,}5\ \mathrm{m\cdot s^{-2}}$.
+2. **Composante normale** : $a_n = \dfrac{10^2}{50} = 2{,}0\ \mathrm{m\cdot s^{-2}}$.
+3. **Norme** :
+$$
+\begin{aligned}
+a &= \sqrt{a_t^2 + a_n^2} = \sqrt{1{,}5^2 + 2{,}0^2} \\
+&= 2{,}5\ \mathrm{m\cdot s^{-2}}
+\end{aligned}
+$$
+4. **Direction** : $\vec{a}$ penche vers l’avant par rapport à la direction du centre, puisque la vitesse augmente.
+:::
+
+Selon le signe de $a_t$, le vecteur accélération penche vers l’avant, pointe exactement vers le centre ou penche vers l’arrière : c’est, pour un mouvement circulaire, le critère du signe de $\vec{v}\cdot\vec{a}$.
+
+[IMAGE_6]
+
+::: methode Exemple résolu : le mouvement de la Lune
+Dans le référentiel géocentrique, la Lune décrit un cercle de rayon $R = 3{,}84 \times 10^{8}\ \mathrm{m}$ en $T = 27{,}3$ jours.
+1. **Période en secondes** : $T = 27{,}3 \times 86\,400 \approx 2{,}36 \times 10^{6}\ \mathrm{s}$.
+2. **Vitesse** :
+$$
+\begin{aligned}
+v &= \frac{2\pi R}{T} = \frac{2\pi \times 3{,}84 \times 10^{8}}{2{,}36 \times 10^{6}} \\
+&\approx 1{,}02 \times 10^{3}\ \mathrm{m\cdot s^{-1}}
+\end{aligned}
+$$
+3. **Accélération centripète** :
+$$
+\begin{aligned}
+a &= \frac{v^2}{R} = \frac{(1{,}02 \times 10^{3})^2}{3{,}84 \times 10^{8}} \\
+&\approx 2{,}7 \times 10^{-3}\ \mathrm{m\cdot s^{-2}}
+\end{aligned}
+$$
+Cette accélération, environ $3\,600$ fois plus faible que $g$ au sol, a permis à Newton de montrer que l’attraction de la Terre diminue avec la distance.
+:::
+
+### Représenter des vecteurs accélération avec Python
+
+Le programme calcule les positions d’un point qui tourne sur un cercle ($R = 2{,}0\ \mathrm{m}$, $T = 4{,}0\ \mathrm{s}$), relevées toutes les $\tau = 0{,}25\ \mathrm{s}$, puis l’accélération approchée en chaque point : $a_x \approx \dfrac{x_{i+1} - 2x_i + x_{i-1}}{\tau^2}$ (et de même pour $a_y$). La fonction `quiver` trace une flèche à partir de chaque point.
+
+```python
+from math import cos, sin, pi
+import matplotlib.pyplot as plt
+
+R, T, tau = 2.0, 4.0, 0.25
+t = [i * tau for i in range(17)]
+x = [R * cos(2*pi*k / T) for k in t]
+y = [R * sin(2*pi*k / T) for k in t]
+plt.plot(x, y, "o")
+for i in range(1, 16):
+    d2x = x[i+1] - 2*x[i] + x[i-1]
+    d2y = y[i+1] - 2*y[i] + y[i-1]
+    ax = d2x / tau**2
+    ay = d2y / tau**2
+    plt.quiver(x[i], y[i], ax, ay)
+plt.axis("equal")
+plt.show()
+```
+
+[IMAGE_7]
+
+Tous les vecteurs accélération sont dirigés vers le centre et ont la même longueur : environ $4{,}9\ \mathrm{m\cdot s^{-2}}$, la valeur de $\dfrac{v^2}{R} = \dfrac{4\pi^2 R}{T^2}$.
+
+::: retenir
+- $\vec{v} = \dfrac{\mathrm{d}\overrightarrow{OM}}{\mathrm{d}t}$ (tangent à la trajectoire) ; $\vec{a} = \dfrac{\mathrm{d}\vec{v}}{\mathrm{d}t}$ ; coordonnées : dériver chaque coordonnée.
+- Chronophotographie : $\vec{v}_i \approx \dfrac{\overrightarrow{M_{i-1}M_{i+1}}}{2\tau}$, $\vec{a}_i \approx \dfrac{\vec{v}_{i+1} - \vec{v}_{i-1}}{2\tau}$.
+- Rectiligne uniforme : $\vec{a} = \vec{0}$ ; uniformément accéléré : $\vec{a}$ constant, $v = at + v_0$, $x = \frac{1}{2}at^2 + v_0t + x_0$, $v^2 - v_0^2 = 2a(x - x_0)$.
+- Graphique $v(t)$ : pente = accélération, aire = distance.
+- Accéléré si $\vec{v}\cdot\vec{a} \gt 0$, ralenti si $\vec{v}\cdot\vec{a} \lt 0$ ; en circulaire, $\vec{a}$ penche alors vers l’avant ou vers l’arrière.
+- Frenet : $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_t + \dfrac{v^2}{R}\,\vec{u}_n$ ; circulaire uniforme : $a = \dfrac{v^2}{R}$, vers le centre.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -78,6 +78,8 @@ La moyenne a la même espérance que chaque $X_i$, mais elle est $n$ fois moins 
 On répète $n$ fois, de façon indépendante, une épreuve de Bernoulli de paramètre $p$ ; $X_i$ vaut $1$ en cas de succès, $0$ sinon. Alors $S_n \sim \mathcal{B}(n\,;p)$ et $M_n = F_n$ est la **fréquence** des succès, avec $E(F_n) = p$ et $V(F_n) = \dfrac{p(1-p)}{n}$.
 :::
 
+[IMAGE_3]
+
 ## III. Inégalité de concentration
 
 ::: theoreme Inégalité de concentration
@@ -190,12 +192,99 @@ Un affichage possible (le résultat change à chaque exécution) :
 
 L'inégalité de concentration garantit seulement
 
-$$P\big(|F_{100} - 0{,}5| \ge 0{,}1\big) \le \frac{0{,}25}{100 \times 0{,}1^2} = 0{,}25$$
+$$
+\begin{aligned}
+&P\big(|F_{100} \\
+&\quad - 0{,}5| \ge 0{,}1\big) \le \frac{0{,}25}{100 \times 0{,}1^2} \\
+&= 0{,}25
+\end{aligned}
+$$
 
 alors que la valeur exacte, calculée avec la loi $\mathcal{B}(100\,;0{,}5)$, vaut environ $0{,}057$ : la majoration est très large.
 
 ::: attention Comparer des entiers plutôt que des décimaux
 Le test `abs(s / 100 - 0.5) >= 0.1` serait faux pour $s = 40$ et $s = 60$ : en machine, `0.6 - 0.5` vaut `0.09999999999999998`, qui est inférieur à `0.1`. Avec les entiers `s` et `50`, le calcul est exact.
+:::
+
+## VII. Méthodes du bac
+
+::: methode Appliquer l’inégalité de Bienaymé-Tchebychev
+1. Identifier la variable $X$, son espérance $\mu$ et sa variance $V(X)$ ; si l’énoncé donne l’écart type $\sigma$, on calcule $V(X) = \sigma^2$.
+2. Traduire l’événement sous la forme $|X - \mu| \ge \delta$ (pour majorer) ou $|X - \mu| \lt \delta$ (pour minorer).
+3. Conclure : $P\big(|X - \mu| \ge \delta\big) \le \dfrac{V(X)}{\delta^2}$, ou $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V(X)}{\delta^2}$.
+:::
+
+::: exemple Traduire un encadrement
+$X$ a pour espérance $20$ et pour variance $9$. Pour minorer $P(14 \lt X \lt 26)$, on remarque que $14 \lt X \lt 26$ équivaut à $|X - 20| \lt 6$. Donc
+$$P(14 \lt X \lt 26) \ge 1 - \frac{9}{36} = 0{,}75.$$
+:::
+
+::: methode Un intervalle qui n’est pas centré
+L’inégalité ne s’applique qu’à des intervalles **centrés** sur l’espérance. Pour un intervalle non centré $]a\,;b[$ contenant $\mu$, on prend le plus grand intervalle centré qu’il contient : $\delta = \min(\mu - a\,;b - \mu)$. Pour un événement « d’un seul côté », comme $X \le a$ avec $a \lt \mu$, on l’inclut dans l’événement symétrique $|X - \mu| \ge \mu - a$.
+:::
+
+::: exemple
+$X$ a pour espérance $10$ et pour variance $4$. L’événement $X \le 5$ est inclus dans $|X - 10| \ge 5$, donc
+$$P(X \le 5) \le \frac{4}{25} = 0{,}16.$$
+Le majorant obtenu vaut pour les deux côtés à la fois : il est encore plus grossier pour un seul côté.
+:::
+
+::: methode Comparer avec une loi connue
+Quand la loi est connue (par exemple binomiale), on peut calculer la probabilité exacte à la calculatrice. Elle est toujours **inférieure** au majorant de Bienaymé-Tchebychev, souvent nettement. L’inégalité reste utile parce qu’elle ne demande que l’espérance et la variance : elle s’applique même quand la loi est inconnue.
+:::
+
+::: methode Répondre à une question de taille d’échantillon
+Pour une moyenne : $n \ge \dfrac{V}{\alpha\delta^2}$ ; pour une fréquence de paramètre inconnu : $n \ge \dfrac{1}{4\alpha\delta^2}$. On arrondit $n$ à l’entier **supérieur**, et l’on rédige : « une taille de … suffit ». Une taille plus petite peut convenir, mais l’inégalité ne permet pas de le garantir.
+:::
+
+::: exemple
+Pour estimer une fréquence à $0{,}04$ près avec un risque d’au plus $0{,}1$ :
+$$n \ge \frac{1}{4 \times 0{,}1 \times 0{,}04^2} = 1\,562{,}5$$
+donc un échantillon de $1\,563$ personnes suffit. Pour un risque deux fois plus petit, $\alpha = 0{,}05$, il en faudrait deux fois plus : $3\,125$.
+:::
+
+::: remarque Lire la loi des grands nombres
+La loi des grands nombres dit que, pour tout $\delta \gt 0$, $P\big(|M_n - \mu| \ge \delta\big)$ tend vers $0$ quand $n$ tend vers $+\infty$. Elle justifie d’**estimer** une probabilité inconnue par une fréquence observée sur un grand nombre d’expériences, et une espérance inconnue par une moyenne observée.
+:::
+
+::: exemple Vrai ou faux
+1. « Si $V(X) = 1$, alors $P\big(|X - E(X)| \ge 2\big) \le 0{,}25$. » **Vrai** : $\frac{1}{2^2} = 0{,}25$.
+2. « L’inégalité de Bienaymé-Tchebychev permet de calculer $P\big(|X - \mu| \ge \delta\big)$. » **Faux** : elle donne seulement un **majorant**.
+3. « Pour une fréquence de paramètre $p$ inconnu, $V(F_n) \le \dfrac{1}{4n}$. » **Vrai** : $V(F_n) = \frac{p(1 - p)}{n}$ et $p(1 - p) \le \frac{1}{4}$.
+4. « Si $P\big(|M_n - \mu| \ge \delta\big) \le 0{,}05$, alors $M_n$ est dans $]\mu - \delta\,;\mu + \delta[$ avec une probabilité d’au moins $0{,}95$. » **Vrai** : c’est l’événement contraire.
+:::
+
+::: attention
+Les erreurs qui coûtent le plus de points : utiliser l’écart type au lieu de la variance, oublier de diviser la variance par $n$ pour une moyenne, et arrondir une taille d’échantillon à l’entier inférieur.
+:::
+
+## VIII. Un exemple de bac résolu
+
+::: exemple Contrôle de fabrication
+**Énoncé.** La longueur $X$, en millimètres, d’une pièce produite par une machine a pour espérance $50$ et pour écart type $0{,}2$. On prélève $n$ pièces au hasard, dont les longueurs forment un échantillon de la loi de $X$, de moyenne $M_n$.
+1. Majorer $P\big(|X - 50| \ge 0{,}5\big)$.
+2. Pour $n = 100$, majorer $P\big(|M_{100} - 50| \ge 0{,}05\big)$.
+3. Déterminer une taille $n$ suffisante pour que $P\big(|M_n - 50| \ge 0{,}05\big) \le 0{,}05$.
+
+**Solution.**
+1. $V(X) = 0{,}2^2 = 0{,}04$. D’après l’inégalité de Bienaymé-Tchebychev :
+$$P\big(|X - 50| \ge 0{,}5\big) \le \frac{0{,}04}{0{,}5^2} = 0{,}16.$$
+Au plus $16\,\%$ des pièces s’écartent d’au moins $0{,}5$ mm de la longueur visée.
+2. D’après l’inégalité de concentration :
+$$
+\begin{aligned}
+&P\big(|M_{100} \\
+&\quad - 50| \ge 0{,}05\big) \le \frac{0{,}04}{100 \times 0{,}05^2} \\
+&= 0{,}16.
+\end{aligned}
+$$
+3. Il suffit que $\dfrac{0{,}04}{n \times 0{,}05^2} \le 0{,}05$, c’est-à-dire
+$$n \ge \frac{0{,}04}{0{,}05 \times 0{,}05^2} = 320.$$
+On arrondit à l’entier supérieur (ici le calcul tombe juste). Un échantillon de $320$ pièces suffit : avec une probabilité d’au moins $0{,}95$, la longueur moyenne mesurée est alors à moins de $0{,}05$ mm de $50$ mm.
+:::
+
+::: remarque
+Dans la question 2, la moyenne de $100$ pièces se concentre $10$ fois plus près de $50$ qu’une pièce seule : la précision $\delta$ est divisée par $10$ pour le même majorant $0{,}16$, car $\sigma(M_{100}) = \frac{0{,}2}{\sqrt{100}} = 0{,}02$. C’est tout l’intérêt de mesurer plusieurs pièces : une seule mesure est peu fiable, alors que la moyenne de nombreuses mesures indépendantes est très proche de la valeur visée.
 :::
 
 ::: retenir
@@ -205,5 +294,5 @@ Le test `abs(s / 100 - 0.5) >= 0.1` serait faux pour $s = 40$ et $s = 60$ : en m
 - Loi des grands nombres : cette probabilité tend vers $0$ quand $n$ tend vers $+\infty$.
 - Taille d'échantillon : $n \ge \dfrac{V}{\alpha\delta^2}$ ; pour une fréquence, $n \ge \dfrac{1}{4\alpha\delta^2}$.
 
-Fiche de synthèse dans l'onglet Fiches !
+Fiche de synthèse dans l’onglet Fiches !
 :::

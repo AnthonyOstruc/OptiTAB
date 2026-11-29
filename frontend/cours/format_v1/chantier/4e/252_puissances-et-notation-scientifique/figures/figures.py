@@ -289,3 +289,70 @@ TOLERE = {
 }
 
 
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def _ff(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def echelle_puissances():
+    """2^3 → 2^-3 : chaque étape divise par 2 ; l'exposant diminue de 1."""
+    vals = [("2^3", "8"), ("2^2", "4"), ("2^1", "2"), ("2^0", "1"),
+            ("2^{-1}", r"\dfrac{1}{2}"), ("2^{-2}", r"\dfrac{1}{4}"), ("2^{-3}", r"\dfrac{1}{8}")]
+    dx = 1.45
+    s = [r"\begin{tikzpicture}"]
+    for i, (p, v) in enumerate(vals):
+        x = i * dx
+        neg = i >= 4
+        bord, fond = ("otGreenDark", "otGreen!15") if neg else ("otNavy", "otSky")
+        s.append(r"\node[draw=%s,fill=%s,rounded corners=3pt,line width=.8pt,minimum width=1.05cm,minimum height=1.05cm,align=center,text=otInk] (b%d) at (%s,0) {$%s$\\[2pt]$= %s$};" % (bord, fond, i, _ff(x), p, v))
+        if i:
+            s.append(r"\draw[otOrange!85!black,line width=.8pt,-{Stealth[length=2mm]}] (b%d.north) to[out=50,in=130] (b%d.north);" % (i - 1, i))
+            s.append(r"\node[anchor=south,text=otOrange!85!black,font=\small] at (%s,.95) {$\div 2$};" % _ff(x - dx / 2))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.8) {en continuant à diviser par $2$ : $2^{-3} = \dfrac{1}{2^3} = \dfrac{1}{8}$, un inverse (positif)};" % _ff(3 * dx))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def sauts(chiffres, depart, arrivee, haut, bas, w=.5):
+    """Chiffres en cases ; la virgule passe de la frontière « depart » à « arrivee » par sauts d'un rang."""
+    s = []
+    for i, c in enumerate(chiffres):
+        s.append(r"\draw[otNavy!40,line width=.4pt] (%s,0) rectangle (%s,.6);" % (_ff(i * w), _ff((i + 1) * w)))
+        s.append(r"\node[text=otInk] at (%s,.3) {$%s$};" % (_ff((i + .5) * w), c))
+    s.append(r"\fill[otOrange!85!black] (%s,.06) circle (2.2pt);" % _ff(depart * w))
+    s.append(r"\fill[otGreenDark] (%s,.06) circle (2.6pt);" % _ff(arrivee * w))
+    pas = 1 if arrivee > depart else -1
+    k = depart
+    while k != arrivee:
+        x1, x2 = k * w, (k + pas) * w
+        s.append(r"\draw[otGreenDark,line width=.8pt,-{Stealth[length=1.6mm]}] (%s,.7) to[out=%d,in=%d] (%s,.7);" % (_ff(x1), 60 if pas > 0 else 120, 120 if pas > 0 else 60, _ff(x2)))
+        k += pas
+    s.append(r"\node[anchor=south,text=otGreenDark] at (%s,1.05) {%s};" % (_ff((depart + arrivee) / 2 * w), haut))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.12) {%s};" % (_ff(len(chiffres) / 2 * w), bas))
+    return s
+
+
+def cours_sauts():
+    s = [r"\begin{tikzpicture}"]
+    s += sauts(["4", "5", "0", "0", "0"], 5, 1, r"$4$ rangs vers la gauche",
+               r"$45\,000 = 4{,}5 \times 10^4$\\{\small nombre supérieur à $10$ :}\\{\small exposant positif}")
+    s.append(r"\begin{scope}[xshift=5.2cm]")
+    s += sauts(["0", "0", "0", "0", "7", "2"], 1, 5, r"$4$ rangs vers la droite",
+               r"$0{,}000\,72 = 7{,}2 \times 10^{-4}$\\{\small nombre inférieur à $1$ :}\\{\small exposant négatif}")
+    s.append(r"\end{scope}")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def ex2540_q3():
+    s = [r"\begin{tikzpicture}"]
+    s += sauts(["0", "0", "3", "5"], 3, 1, r"$2$ rangs vers la gauche",
+               r"$3{,}5 \times 10^{-2} = 0{,}035$\\{\small exposant négatif : le nombre devient plus petit}")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_exposant_negatif"] = echelle_puissances()
+FIGURES["cours_sauts"] = cours_sauts()
+FIGURES["ex2540_q3_corrige"] = ex2540_q3()

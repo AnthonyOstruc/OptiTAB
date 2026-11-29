@@ -33,6 +33,14 @@ from users.views.profile_views import (
     CheckEmailExistsView,
 )
 from users.views.progression_views import MyProgressionView, ChildProgressionView, MyQuizResultView
+from users.views.professeur_views import (
+    ProfElevesView,
+    ProfChapitreView,
+    ProfExerciceView, ProfStatutExerciceView,
+    ProfAccesView,
+    ProfAccesDetailView,
+)
+from users.views.devoirs_views import MesDevoirsView, ProfDevoirsView, ProfDevoirDetailView
 from users.views.social_auth_views import GoogleLoginView, GoogleOAuthCodeExchangeView, GoogleOAuthAccessTokenView
 from rest_framework.routers import DefaultRouter
 from users.views.notifications_views import UserNotificationViewSet
@@ -90,6 +98,16 @@ urlpatterns = [
     path('check-email-exists/', CheckEmailExistsView.as_view(), name='check_email_exists'),
     path('children/<int:child_id>/overview/', ChildOverviewView.as_view(), name='child_overview'),
     path('children/<int:child_id>/progression/', ChildProgressionView.as_view(), name='child_progression'),
+    # Espace professeur
+    path('prof/eleves/', ProfElevesView.as_view(), name='prof_eleves'),
+    path('prof/eleves/<int:child_id>/chapitres/<int:notion_id>/', ProfChapitreView.as_view(), name='prof_chapitre'),
+    path('prof/eleves/<int:child_id>/exercices/<int:exercice_id>/statut/', ProfStatutExerciceView.as_view(), name='prof_statut_exercice'),
+    path('prof/exercices/<int:exercice_id>/', ProfExerciceView.as_view(), name='prof_exercice'),
+    path('prof/eleves/<int:child_id>/devoirs/', ProfDevoirsView.as_view(), name='prof_devoirs'),
+    path('prof/eleves/<int:child_id>/devoirs/<int:exercice_id>/', ProfDevoirDetailView.as_view(), name='prof_devoir_detail'),
+    path('me/devoirs/', MesDevoirsView.as_view(), name='me_devoirs'),
+    path('prof/acces/', ProfAccesView.as_view(), name='prof_acces'),
+    path('prof/acces/<int:user_id>/', ProfAccesDetailView.as_view(), name='prof_acces_detail'),
     path('me/update/', UpdateProfileView.as_view(), name='me_update'),  # pour modifier les coordonnées utilisateur
     path('me/change-password/', ChangePasswordView.as_view(), name='me_change_password'),
     path('me/niveau/', UpdateNiveauView.as_view(), name='me_niveau'),  # pour modifier le niveau utilisateur

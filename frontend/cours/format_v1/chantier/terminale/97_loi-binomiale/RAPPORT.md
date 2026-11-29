@@ -83,3 +83,14 @@
 ### Contrôles
 - `verif_loi_binomiale.py` : **tout est juste** (153 comparaisons exact + scipy ; section « FINITION » : 1112 réécrit, étiquettes de toutes les nouvelles figures, masse négligeable au-delà des fenêtres tracées, code Python du cours **exécuté** : `seuil(10, 0.25, 0.05) = 5`, `seuil(50, 0.06, 0.05) = 6`).
 - `verifier_notion.py --navigateur` : **OK, 0 problème** ; `controle_apercu.mjs` : aucun problème. Captures téléphone regardées (nouveau-1, 1112) : l’arbre complété de nouveau-1 était trop petit (883 px) → colonne « issue » retirée du corrigé (774 px).
+
+## Reprise des schémas — 17/11 17 h 42
+1 schéma au cours (partie I) : arbre d'une épreuve de Bernoulli (S : p, X = 1 ; échec : 1 − p, X = 0)
+
+## Audit des types du bac — 26/11
+
+- **1116 réécrit** (même Id ; doublon des exercices de calcul) : « Type bac - Contrôle de qualité : arbre, loi binomiale et seuil » — arbre et probabilités totales, probabilité inverse, $\mathcal{B}(20\,;0,07)$, au moins un, seuil $n = 64$ par $\ln$, boucle `while` Python ; schémas `e1116_arbre` et `e1116_b20`.
+- **1118 réécrit** (même Id) : « Type bac - Vrai ou faux sur la loi binomiale » (coefficient oublié, espérance/variance, au moins un 6, tirage sans remise, symétrie) ; schémas `e1118_sans_remise` et `e1118_sym`.
+- 1121 « Type examen » → « Type bac ». Ordre : 3 Découverte, 3 Entraînement, 3 Problème, 3 Type bac. 40 erreurs fréquentes ajoutées, 10 « À retenir ».
+- Cours : partie V « Méthodes du bac » (rédiger la justification, arbre puis binomiale, grandeur $aX + b$, encadrement, simulation Python, lire et comparer des diagrammes, vrai ou faux) → plus de 14 000 caractères.
+- Tableaux de lois transposés (outil `tableaux_etroits.py`), formules découpées (`coupe_blocs.py`, coupe aussi aux signes $=$, $\approx$, $\times$). verif_97.py : tous les contrôles justes.

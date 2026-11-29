@@ -38,3 +38,9 @@
 
 - Les rappels d'addition/soustraction (programme de 5e) sont gardés en partie I et dans 2 exercices de découverte (2464, 2468) : prérequis indispensable à la règle des signes.
 - 2479 (degrés Fahrenheit) et 2482 (démonstration avec $x$) touchent au calcul littéral de 4e ; niveau conforme.
+
+## Reprise des schémas — 17/11 12 h 48
+2 schémas : au cours, la régularité qui explique « moins par moins donne plus » (partie II) ; corrigé 2470 Q5 (écart −3 / 17 sur une droite graduée). Les exercices de pur calcul n'en ont pas besoin
+
+## Passe finale — 18/11 08 h 40 (début 4e : 08 h 34)
+21 exercices, 301 calculs refaits (sympy) + 194 contrôles, aucun résultat faux ; inégalité fausse « −7 > −4 » (2464) et égalités fausses « (−12) : 0 = 0 » (2466) réécrites en mots ; 1 erreur fréquente ajoutée (2475 Q7), 3 rangées sous leur question ; schéma 2483 : « −150 m » décollé du segment B–C ; autres schémas vérifiés (thermomètre, droites, graphiques, pyramides, carré magique)

@@ -169,7 +169,7 @@ FIGURES = {
 "ex_verif": r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=6cm, height=4.6cm, xmin=-3.2, xmax=1.75, ymin=-4.6, ymax=4.6,
-  xtick={-3,-2,-1,1}, ytick={-4,-2,2,4}]
+  xtick={-3,-2,-1,1}, ytick={-4,2,4}]
   \draw[seuil] (axis cs:-3.2,-2) -- (axis cs:1.05,-2);
   \addplot[pale, domain=-3.2:0.94] {exp(2*x)-2};
   \addplot[pale, domain=-3.2:0.47] {-exp(2*x)-2};
@@ -248,7 +248,7 @@ FIGURES = {
 "en1_famille": r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=6.6cm, height=4.6cm, xmin=-0.5, xmax=7.6, ymin=-4.2, ymax=6.8,
-  xtick={1,2,3,4,5,6,7}, ytick={-4,-2,2,4,6}]
+  xtick={1,2,3,4,5,6,7}, xticklabels={}, ytick={-4,-2,2,4,6}]
   \addplot[pale, domain=0:7.3] {2+4*exp(-0.5*x)};
   \addplot[pale, domain=0:7.3] {2+2*exp(-0.5*x)};
   \addplot[pale, domain=0:7.3] {2-2*exp(-0.5*x)};
@@ -262,7 +262,7 @@ FIGURES = {
 "en1_famille_corr": r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=6.6cm, height=4.6cm, xmin=-0.5, xmax=7.6, ymin=-4.2, ymax=6.8,
-  xtick={1,2,3,4,5,6,7}, ytick={-4,-2,2,4,6}]
+  xtick={1,2,3,4,5,6,7}, xticklabels={}, ytick={-4,-2,2,4,6}]
   \addplot[pale, domain=0:7.3] {2+4*exp(-0.5*x)};
   \addplot[pale, domain=0:7.3] {2-2*exp(-0.5*x)};
   \addplot[pale, domain=0:7.3] {2-4*exp(-0.5*x)};
@@ -295,4 +295,105 @@ FIGURES = {
 XLAB = {
     "cours_ayf": [(-2, "c", "-2"), (-1, "h", "-1"), (1, "h", "1")],
     "cours_newton": [(12.528, "c", r"12{,}5")],
+    "en1_famille": [(2, "c", "2"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5"), (6, "c", "6"), (7, "c", "7")],
+    "en1_famille_corr": [(2, "c", "2"), (3, "c", "3"), (4, "c", "4"), (5, "c", "5"), (6, "c", "6"), (7, "c", "7")],
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def famille_x2_C():
+    s = [r"\begin{tikzpicture}[x=1.0cm,y=.62cm,line cap=round]",
+         r"\draw[otRule,line width=.35pt] (-2.5,-2.5) grid (2.5,5.5);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-2.6,0) -- (2.8,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-2.6) -- (0,5.8) node[anchor=south,text=otMuted] {$y$};",
+         r"\begin{scope}\clip (-2.5,-2.5) rectangle (2.5,5.5);"]
+    couleurs = {-2: "otNavy!45", -1: "otNavy!65", 0: "otGreenDark", 1: "otNavy!65", 2: "otNavy!45"}
+    for C in (-2, -1, 0, 1, 2):
+        s.append(r"\draw[%s,line width=%s,domain=-2.6:2.6,samples=60] plot (\x,{\x*\x + %d});" % (couleurs[C], "1.5pt" if C == 0 else "1.1pt", C))
+    s.append(r"\end{scope}")
+    s.append(r"\node[anchor=north west,text=otInk,align=left] at (3.25,5.6) {solutions de $y' = 2x$ :\\$y = x^2 + C$\\[3pt]\textcolor{otGreenDark}{en vert : $C = 0$}\\les autres : $C = -2, -1, 1, 2$\\[3pt]même pente $2x$ pour une\\même abscisse : courbes\\décalées verticalement};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_famille_x2"] = famille_x2_C()
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+# 1129 réécrit : méthode d'Euler pour y' = -y + 2, y(0) = 0, pas 0,5
+FIGURES["ex1129_euler"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7cm, height=4.6cm, xmin=-0.15, xmax=3.4, ymin=-0.2, ymax=2.45,
+  xtick={0.5,1,1.5,2,2.5,3}, xticklabels={$0{,}5$,$1$,$1{,}5$,$2$,$2{,}5$,$3$}, ytick={1,2}, yticklabels={$1$,$2$}, xlabel={$x$}, ylabel={}]
+  \draw[guide] (axis cs:0,2) -- (axis cs:3.35,2);
+  \addplot[courbe, domain=0:3.3, samples=150] {2-2*exp(-x)};
+  \addplot[otOrange, line width=1.1pt] coordinates {(0,0) (0.5,1) (1,1.5) (1.5,1.75) (2,1.875) (2.5,1.9375) (3,1.96875)};
+  \pnt[otOrange]{0.5}{1} \pnt[otOrange]{1}{1.5} \pnt[otOrange]{1.5}{1.75} \pnt[otOrange]{2}{1.875} \pnt[otOrange]{2.5}{1.9375} \pnt[otOrange]{3}{1.96875}
+  \pnt[otGreenDark]{0}{0}
+  \node[anchor=south west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:0.05,2.04) {Euler, $h=0{,}5$};
+  \node[anchor=north west,text=otNavy,inner sep=1.5pt] at (axis cs:1.55,1.2) {$y=f(x)$};
+  \node[anchor=south east,text=otMuted,inner sep=1.5pt] at (axis cs:3.38,2.02) {$y=2$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1130 réécrit (vrai ou faux) : solutions de y' = -3y + 6, toutes tendent vers 2
+FIGURES["ex1130_limite"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.6cm, xmin=-0.1, xmax=2.3, ymin=-0.3, ymax=4.4,
+  xtick={0.5,1,1.5,2}, xticklabels={$0{,}5$,$1$,$1{,}5$,$2$}, ytick={1,2,3,4}, yticklabels={$1$,$2$,$3$,$4$}, xlabel={$x$}, ylabel={}]
+  \addplot[pale, domain=0:2.2, samples=120] {2*exp(-3*x)+2};
+  \addplot[pale, domain=0:2.2, samples=120] {exp(-3*x)+2};
+  \addplot[pale, domain=0:2.2, samples=120] {-exp(-3*x)+2};
+  \addplot[pale, domain=0:2.2, samples=120] {-2*exp(-3*x)+2};
+  \addplot[otGreen, line width=1.3pt, domain=0:2.2] {2};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:2.25,2.08) {$y=2$};
+  \node[anchor=west,text=otMuted,inner sep=1.5pt] at (axis cs:0.45,3.2) {$y=Ce^{-3x}+2$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1130 : la solution de y' = -y passant par A(0 ; 2) ne passe pas par B(1 ; 1)
+FIGURES["ex1130_points"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.6cm, xmin=-0.2, xmax=3.2, ymin=-0.2, ymax=2.5,
+  xtick={1,2,3}, xticklabels={$1$,$2$,$3$}, ytick={1,2}, yticklabels={$1$,$2$}, xlabel={$x$}, ylabel={}]
+  \addplot[courbe, domain=0:3.1, samples=150] {2*exp(-x)};
+  \draw[guide] (axis cs:0,0.7358) -- (axis cs:1,0.7358) -- (axis cs:1,0);
+  \draw[guide] (axis cs:0,1) -- (axis cs:1,1);
+  \pnt[otGreenDark]{0}{2}
+  \pnt[otNavy]{1}{0.7358}
+  \pnt[otOrange]{1}{1}
+  \node[anchor=north east,text=otNavy,inner sep=1.5pt] at (axis cs:0.96,0.7) {$\dfrac{2}{e}$};
+  \node[anchor=south west,text=otGreenDark,inner sep=1.5pt] at (axis cs:0.03,2.02) {$A$};
+  \node[anchor=south west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:1.04,1.02) {$B$};
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:1.75,0.5) {$y=2e^{-x}$};
+\end{axis}
+\end{tikzpicture}"""
+
+# cours VI : modèle logistique y = 1/(1 + e^{-x})
+FIGURES["cours_logistique"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7cm, height=4.2cm, xmin=-5.3, xmax=5.3, ymin=-0.15, ymax=1.3,
+  xtick={-4,-2,2,4}, xticklabels={$-4$,$-2$,$2$,$4$}, ytick={0.5,1}, yticklabels={$0{,}5$,$1$}, xlabel={$x$}, ylabel={}]
+  \draw[guide] (axis cs:-5.2,1) -- (axis cs:5.2,1);
+  \addplot[courbe, domain=-5.2:5.2, samples=200] {1/(1+exp(-x))};
+  \pnt[otGreenDark]{0}{0.5}
+  \node[anchor=west,text=otNavy,inner sep=1.5pt] at (axis cs:-5.1,0.8) {$y=\dfrac{1}{1+e^{-x}}$};
+  \node[anchor=south east,text=otMuted,inner sep=1.5pt] at (axis cs:5.2,1.02) {$y=1$};
+\end{axis}
+\end{tikzpicture}"""
+
+# cours VII : méthode d'Euler pour y' = y, y(0) = 1, pas 0,25
+FIGURES["cours_euler"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=4.8cm, xmin=-0.08, xmax=1.2, ymin=-0.15, ymax=3.1,
+  xtick={0.25,0.5,0.75,1}, xticklabels={$0{,}25$,$0{,}5$,$0{,}75$,$1$}, ytick={1,2}, yticklabels={$1$,$2$}, xlabel={$x$}, ylabel={}]
+  \addplot[courbe, domain=0:1.12, samples=120] {exp(x)};
+  \addplot[otOrange, line width=1.1pt] coordinates {(0,1) (0.25,1.25) (0.5,1.5625) (0.75,1.953125) (1,2.44140625)};
+  \pnt[otGreenDark]{0}{1}
+  \pnt[otOrange]{0.25}{1.25} \pnt[otOrange]{0.5}{1.5625} \pnt[otOrange]{0.75}{1.953125} \pnt[otOrange]{1}{2.44140625}
+  \pnt[otNavy]{1}{2.71828}
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,2.44);
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:0.97,2.75) {$y=e^x$};
+  \node[anchor=north west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:0.55,1.35) {Euler, $h=0{,}25$};
+\end{axis}
+\end{tikzpicture}"""

@@ -559,3 +559,124 @@ FIGURES["ex1312_deux_enonce"] = arbre(binaire(
 FIGURES["ex1312_deux"] = arbre(binaire(
     "D_1", _q2, bar("D_1"), 1 - _q2, "D_2", _q2, bar("D_2"), 1 - _q2, "D_2", _q2, bar("D_2"), 1 - _q2),
     "corrige", L=2.0, dy=1.0, ecarts={1: 0.4})
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def carre_theatre(mode):
+    W, H = 4.0, 3.0
+    hF = H * 120 / 200
+    wT = W * 75 / 200
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    # filles en haut, garçons en bas ; T à gauche
+    s.append(r"\fill[otGreen!35] (0,%.3f) rectangle (%.3f,%.3f);" % (H - hF, wT, H))
+    s.append(r"\fill[otGreen!15] (0,0) rectangle (%.3f,%.3f);" % (wT, H - hF))
+    s.append(r"\fill[otSky] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (wT, H - hF, W, H))
+    s.append(r"\fill[otSky!50] (%.3f,0) rectangle (%.3f,%.3f);" % (wT, W, H - hF))
+    s.append(r"\draw[otNavy,line width=.9pt] (0,0) rectangle (%.3f,%.3f);" % (W, H))
+    s.append(r"\draw[otNavy,line width=.8pt] (0,%.3f) -- (%.3f,%.3f);" % (H - hF, W, H - hF))
+    s.append(r"\draw[otGreenDark,line width=1.1pt] (%.3f,0) -- (%.3f,%.3f);" % (wT, wT, H))
+    for (x, y, t) in ((wT / 2, H - hF / 2, "$45$"), ((wT + W) / 2, H - hF / 2, "$75$"),
+                      (wT / 2, (H - hF) / 2, "$30$"), ((wT + W) / 2, (H - hF) / 2, "$50$")):
+        s.append(r"\node[text=otInk] at (%.3f,%.3f) {%s};" % (x, y, t))
+    s.append(r"\node[anchor=east,text=otNavy] at (-.12,%.3f) {$F$ ($120$)};" % (H - hF / 2))
+    s.append(r"\node[anchor=east,text=otNavy] at (-.12,%.3f) {$G$ ($80$)};" % ((H - hF) / 2))
+    s.append(r"\node[anchor=south,text=otGreenDark] at (%.3f,%.3f) {$T$};" % (wT / 2, H + .08))
+    s.append(r"\node[anchor=south,text=otNavy] at (%.3f,%.3f) {$\overline{T}$};" % ((wT + W) / 2, H + .08))
+    if mode == "cond":
+        txt = (r"$P_F(T) = \dfrac{45}{120}$ : parmi les filles (bande du haut)\\[4pt]"
+               r"$P_T(F) = \dfrac{45}{75}$ : parmi les inscrits (colonne verte)\\[4pt]"
+               r"$P(F \cap T) = \dfrac{45}{200}$ : parmi tous les élèves")
+    else:
+        txt = (r"la colonne $T$ a la même largeur chez les filles et chez les garçons :\\[3pt]"
+               r"$P_F(T) = P_G(T) = P(T) = 0{,}375$ : $F$ et $T$ sont indépendants")
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.3f,-.2) {%s};" % (W / 2 - .6, txt))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_carre_conditionnel"] = carre_theatre("cond")
+FIGURES["cours_carre_independance"] = carre_theatre("indep")
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : tableau croisé de 200 élèves (F : fille, S : pratique un sport)
+def _flash_tab(corrige):
+    return [(r"$F$", [("54", not corrige), ("36", True), ("90", not corrige)]),
+            (r"$G$", [("66", True), ("44", True), ("110", True)]),
+            ("Total", [("120", not corrige), ("80", True), ("200", True)])]
+
+
+FIGURES["n183_flash_tab_e"] = tableau([r"$S$", r"$\overline{S}$", "Total"], _flash_tab(False))
+FIGURES["n183_flash_tab_c"] = tableau([r"$S$", r"$\overline{S}$", "Total"], _flash_tab(True))
+
+
+# Répétition de trois épreuves de Bernoulli de paramètre 0,7 (lancers francs)
+def _bernoulli():
+    p, q = Fr(7, 10), Fr(3, 10)
+
+    def niveau(k):
+        if k > 3:
+            return []
+        return [N(f"R_{k}", p, *niveau(k + 1), donne=(k == 1)), N(f"E_{k}", q, *niveau(k + 1), donne=(k == 1))]
+    return niveau(1)
+
+
+FIGURES["n183_bern_e"] = arbre(_bernoulli(), "enonce", "d", L=1.9, dy=0.72)
+FIGURES["n183_bern_c"] = arbre(_bernoulli(), "corrige", "d", L=1.9, dy=0.72)
+
+
+# ---- reprise du 26/11 : tableaux croisés du cours et des énoncés en image (3 colonnes de valeurs + en-têtes,
+#      trop larges en tableau Markdown pour le téléphone)
+def _lig(*rangees):
+    return [(t, [(v, True) for v in vals]) for t, vals in rangees]
+
+
+_L = r"\ldots"
+FIGURES["c183_tab_theatre"] = tableau([r"$T$", r"$\overline{T}$", "Total"], _lig(
+    (r"$F$", ("45", "75", "120")), (r"$G$", ("30", "50", "80")), ("Total", ("75", "125", "200"))))
+FIGURES["c183_tab_depistage"] = tableau([r"$T$", r"$\overline{T}$", "Total"], _lig(
+    (r"$M$", ("190", "10", "200")), (r"$\overline{M}$", ("490", r"9\,310", r"9\,800")), ("Total", ("680", r"9\,320", r"10\,000"))),
+    l=1.6)
+FIGURES["e4943_tab"] = tableau([r"$M$", r"$\overline{M}$", "Total"], _lig(
+    (r"$A$", ("120", _L, "200")), (r"$\overline{A}$", (_L, "195", _L)), ("Total", (_L, _L, "500"))))
+FIGURES["e1303_tab"] = tableau([r"$B$", r"$\overline{B}$", "Total"], _lig(
+    (r"$A$", ("0{,}2", _L, "0{,}4")), (r"$\overline{A}$", (_L, _L, _L)), ("Total", ("0{,}5", _L, "1"))))
+FIGURES["e1305_tab"] = tableau([r"$T$", r"$\overline{T}$", "Total"], _lig(
+    (r"$M$", (_L, _L, _L)), (r"$\overline{M}$", (_L, _L, _L)), ("Total", (_L, _L, r"100\,000"))), l=1.6)
+FIGURES["e1312_tab"] = tableau([r"$B$", r"$\overline{B}$", "Total"], _lig(
+    (r"$C$", ("168", _L, "280")), (r"$\overline{C}$", (_L, _L, _L)), ("Total", ("240", _L, "400"))))
+
+
+
+# ================================================================ compléments du 27/11 (programme 2026)
+def nuage_montecarlo(n=300, graine=5, c=5.0):
+    """Cours, méthode de Monte-Carlo : n points au hasard dans le carré [0 ; 1]², graine fixe."""
+    r = random.Random(graine)
+    pts = [(r.random(), r.random()) for _ in range(n)]
+    k = sum(1 for x, y in pts if x * x + y * y <= 1)
+    freq = f"{k / n:.3f}".replace(".", "{,}")
+    pi_ = f"{4 * k / n:.2f}".replace(".", "{,}")
+    lignes = [r"\begin{tikzpicture}",
+              rf"\fill[otNavy!6] (0,0) -- ({c},0) arc[start angle=0, end angle=90, radius={c}] -- cycle;",
+              rf"\draw[otMuted, line width=0.6pt] (0,0) rectangle ({c},{c});",
+              rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.3mm]}}] (0,0) -- ({c + 0.55},0);",
+              rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.3mm]}}] (0,0) -- (0,{c + 0.55});",
+              rf"\draw[otNavy, line width=1.2pt] ({c},0) arc[start angle=0, end angle=90, radius={c}];"]
+    for x, y in pts:
+        coul = "otNavy" if x * x + y * y <= 1 else "otOrange"
+        lignes.append(rf"\fill[{coul}] ({x * c:.3f},{y * c:.3f}) circle (1.1pt);")
+    legende = (rf"${n}$ points au hasard : ${k}$ dans le quart de disque (en bleu)\\"
+               rf"fréquence $\frac{{{k}}}{{{n}}} \approx {freq}$, proche de $\frac{{\pi}}{{4}}$\\"
+               rf"$\pi \approx 4 \times \frac{{{k}}}{{{n}}} \approx {pi_}$")
+    lignes += [r"\node[text=otMuted, anchor=north east] at (-0.05,-0.05) {$O$};",
+               rf"\node[text=otMuted, anchor=north] at ({c},-0.08) {{$1$}};",
+               rf"\node[text=otMuted, anchor=east] at (-0.08,{c}) {{$1$}};",
+               rf"\node[text=otMuted, anchor=west] at ({c + 0.6},0) {{$x$}};",
+               rf"\node[text=otMuted, anchor=south] at (0,{c + 0.6}) {{$y$}};",
+               r"\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at (-0.4,-0.6) {"
+               + legende + "};",
+               r"\end{tikzpicture}"]
+    return "\n".join(lignes), k
+
+
+FIGURES["c171_montecarlo"], _K_MONTECARLO = nuage_montecarlo()

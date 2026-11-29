@@ -350,3 +350,164 @@ def syracuse(u0=6):
 
 
 FIGURES["n3_syracuse"] = syracuse(6)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cases_memoire():
+    cases = [("age", "15", "int"), ("prix", "2.5", "float"), ("nom", r'"Lina"', "str"), ("majeur", "False", "bool")]
+    s = [r"\begin{tikzpicture}"]
+    for i, (nom, val, typ) in enumerate(cases):
+        x = i * 2.15
+        s.append(r"\node[draw=otNavy,fill=otSky,line width=.9pt,rounded corners=2pt,minimum width=1.9cm,minimum height=.85cm,font=\ttfamily,text=otInk] at (%.2f,0) {%s};" % (x, val))
+        s.append(r"\node[anchor=base,text=otNavy,font=\ttfamily\bfseries] at (%.2f,.62) {%s};" % (x, nom))
+        s.append(r"\node[anchor=base,text=otGreenDark,font=\ttfamily\small] at (%.2f,-.85) {%s};" % (x, typ))
+    s.append(r"\node[anchor=base east,text=otMuted,font=\small] at (-1.2,.62) {nom};")
+    s.append(r"\node[anchor=east,text=otMuted,font=\small,align=right] at (-1.2,0) {valeur};")
+    s.append(r"\node[anchor=base east,text=otMuted,font=\small] at (-1.2,-.85) {type};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_cases_memoire"] = cases_memoire()
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : conditions
+# composées and / or / not, listes et filtres ; QCM et DS)
+def venn():
+    L = [r"\begin{tikzpicture}"]
+    cas = [("A and B", r"vraie si les deux\\sont vraies", "and"),
+           ("A or B", r"vraie si au moins\\une est vraie", "or"),
+           ("not A", r"vraie si A\\est fausse", "not")]
+    for i, (titre, leg, op) in enumerate(cas):
+        ox = i * 3.7
+        L.append(r"\begin{scope}[xshift=%.2fcm]" % ox)
+        if op == "and":
+            L.append(r"\begin{scope}\clip (-0.38,0) circle (0.75); \fill[otGreen!40] (0.38,0) circle (0.75);\end{scope}")
+        elif op == "or":
+            L.append(r"\fill[otGreen!40] (-0.38,0) circle (0.75) (0.38,0) circle (0.75);")
+        else:
+            L.append(r"\fill[otGreen!40,even odd rule] (-1.5,-1.05) rectangle (1.5,1.05) (-0.38,0) circle (0.75);")
+        L.append(r"\draw[otMuted,line width=.6pt,rounded corners=2pt] (-1.5,-1.05) rectangle (1.5,1.05);")
+        L.append(r"\draw[otNavy,line width=.9pt] (-0.38,0) circle (0.75);")
+        L.append(r"\draw[otOrange,line width=.9pt] (0.38,0) circle (0.75);")
+        L.append(r"\node[text=otNavy,inner sep=1pt] at (-0.76,0) {$A$};")
+        L.append(r"\node[text=otOrange!85!black,inner sep=1pt] at (0.76,0) {$B$};")
+        L.append(r"\node[font=\ttfamily\bfseries,text=otInk,anchor=south] at (0,1.15) {%s};" % titre)
+        L.append(r"\node[font=\otRegular\small,text=otGreenDark,anchor=north,align=center] at (0,-1.15) {%s};" % leg)
+        L.append(r"\end{scope}")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n177_venn"] = venn()
+
+
+def lignes_logiques(rows, larg=4.6):
+    """rows = [(expression, valeur, explication)] ; valeur True / False."""
+    L = [r"\begin{tikzpicture}"]
+    for k, (expr, val, expl) in enumerate(rows):
+        y = -k * 0.95
+        col = "otGreenDark" if val else "otRed!85!black"
+        L.append(r"\node[instr,anchor=east,font=\ttfamily] at (%.2f,%.2f) {%s};" % (larg, y, expr))
+        L.append(r"\draw[fleche] (%.2f,%.2f) -- (%.2f,%.2f);" % (larg + 0.15, y, larg + 0.85, y))
+        L.append(r"\node[anchor=west,font=\ttfamily\bfseries,text=%s] at (%.2f,%.2f) {%s};" % (col, larg + 0.95, y, "True" if val else "False"))
+        L.append(r"\node[anchor=west,font=\otRegular\small,text=otMuted] at (%.2f,%.2f) {%s};" % (larg + 2.2, y, expl))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+# QCM Q5-Q6 : a = 5, b = 12
+FIGURES["n177_qcm_et_ou"] = lignes_logiques([
+    ("a > 3", True, r"car $5 > 3$"),
+    ("b < 10", False, r"car $12 < 10$ est faux"),
+    ("a > 3 and b < 10", False, r"il faut les deux"),
+    ("a > 3 or b < 10", True, r"une seule suffit")], larg=4.9)
+
+
+# QCM Q7 : n = 1, 2, 4, ..., 64 (six tours)
+def doubles():
+    vals = [1, 2, 4, 8, 16, 32, 64]
+    L = [r"\begin{tikzpicture}"]
+    for k, v in enumerate(vals):
+        x = k * 1.3
+        st = "memoireNeuve" if v == 64 else "memoire"
+        L.append(r"\node[%s,minimum width=0.8cm] (n%d) at (%.2f,0) {$%d$};" % (st, k, x, v))
+        if k:
+            L.append(r"\draw[fleche] (n%d.east) -- (n%d.west);" % (k - 1, k))
+            L.append(r"\node[anchor=south,font=\otRegular\small,text=otOrange!85!black,inner sep=1pt] at (%.2f,0.5) {$\times 2$};" % (x - 0.65))
+    L.append(r"\node[nomVar,anchor=east] at (-0.55,0) {n};")
+    L.append(r"\node[anchor=north,font=\otRegular\small,text=otGreenDark,align=center] at (3.9,-0.6) {$6$ flèches : $6$ tours de boucle\\$64 < 50$ est faux : la boucle s’arrête};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n177_qcm_doubles"] = doubles()
+
+NOTES = [12, 7, 15, 9, 18, 11, 6, 14]
+
+
+def liste_cases(L, vals, pas=0.9, surligne=()):
+    for i, v in enumerate(vals):
+        st = "memoireNeuve" if i in surligne else "memoire"
+        L.append(r"\node[%s,minimum width=0.75cm,minimum height=0.7cm] (c%d) at (%.2f,0) {$%d$};" % (st, i, i * pas, v))
+        L.append(r"\node[font=\ttfamily\footnotesize,text=otMuted,anchor=south] at (%.2f,0.4) {%d};" % (i * pas, i))
+    L.append(r"\node[font=\ttfamily,text=otNavy,anchor=east] at (-0.5,0) {notes};")
+
+
+# DS Q3 à Q5 : trois filtres sur la liste
+def ds_filtres():
+    L = [r"\begin{tikzpicture}"]
+    liste_cases(L, NOTES)
+    filtres = [("n >= 10 and n <= 15", lambda n: 10 <= n <= 15),
+               ("n < 8 or n > 16", lambda n: n < 8 or n > 16),
+               ("not (n >= 10)", lambda n: not n >= 10)]
+    for r, (txt, f) in enumerate(filtres):
+        y = -1.05 - r * 1.05
+        L.append(r"\node[font=\ttfamily\small,text=otInk,anchor=west] at (-0.4,%.2f) {%s};" % (y, txt))
+        for i, v in enumerate(NOTES):
+            if f(v):
+                L.append(r"\fill[otGreenDark] (%.2f,%.2f) circle (4pt);" % (i * 0.9, y - 0.45))
+            else:
+                L.append(r"\draw[otRule,line width=.8pt] (%.2f,%.2f) circle (3.2pt);" % (i * 0.9, y - 0.45))
+        nb = sum(1 for v in NOTES if f(v))
+        L.append(r"\node[font=\otMedium\small,text=otGreenDark,anchor=west] at (6.6,%.2f) {%d notes};" % (y - 0.45, nb))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n177_ds_filtres"] = ds_filtres()
+
+
+# DS Q6 : parcours avec while jusqu’à la première note >= 15
+def ds_parcours():
+    L = [r"\begin{tikzpicture}"]
+    liste_cases(L, NOTES, surligne=(2,))
+    for i in (0, 1):
+        L.append(r"\draw[otOrange!90!black,line width=.9pt,-{Stealth[length=2mm]}] (%.2f,-0.42) .. controls (%.2f,-0.92) and (%.2f,-0.92) .. (%.2f,-0.42);" % (0.9 * i + 0.08, 0.9 * i + 0.3, 0.9 * i + 0.6, 0.9 * i + 0.82))
+        L.append(r"\node[anchor=north,font=\otRegular\footnotesize,text=otOrange!85!black,inner sep=1pt] at (%.2f,-0.88) {$+1$};" % (0.9 * i + 0.45))
+    L.append(r"\node[anchor=north west,font=\otRegular\small,text=otNavy,align=left] at (-0.45,-1.3) {$12 < 15$ puis $7 < 15$ : on avance \\ $15 < 15$ est faux : on s’arrête, \texttt{i} vaut $2$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n177_ds_parcours"] = ds_parcours()
+
+
+# 3756 Q2 : s remise à 0 dans la boucle (faux) / initialisée avant (juste)
+def trace_somme():
+    L = [r"\begin{tikzpicture}"]
+    faux, juste = [1, 2, 3, 4, 5], [1, 3, 6, 10, 15]
+    for i in range(5):
+        x = i * 1.1
+        L.append(r"\node[font=\ttfamily\small,text=otMuted,anchor=south] at (%.2f,0.45) {i = %d};" % (x, i + 1))
+        L.append(r"\node[memoire,minimum width=0.95cm,minimum height=0.7cm,draw=otRed!85!black,text=otRed!85!black] at (%.2f,0) {$%d$};" % (x, faux[i]))
+        L.append(r"\node[memoire,minimum width=0.95cm,minimum height=0.7cm,draw=otGreenDark,fill=otGreen!15,text=otGreenDark] at (%.2f,-1.05) {$%d$};" % (x, juste[i]))
+    L.append(r"\node[anchor=east,font=\otRegular\small,text=otRed!85!black,align=right] at (-0.7,0) {\texttt{s = 0} dans\\la boucle};")
+    L.append(r"\node[anchor=east,font=\otRegular\small,text=otGreenDark,align=right] at (-0.7,-1.05) {\texttt{s = 0} avant\\la boucle};")
+    L.append(r"\node[anchor=west,font=\otRegular\small,text=otRed!85!black] at (5.05,0) {affiche $5$};")
+    L.append(r"\node[anchor=west,font=\otRegular\small,text=otGreenDark] at (5.05,-1.05) {affiche $15$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n177_trace_somme"] = trace_somme()

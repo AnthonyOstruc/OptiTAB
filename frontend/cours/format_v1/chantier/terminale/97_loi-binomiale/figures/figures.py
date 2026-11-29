@@ -328,13 +328,13 @@ def e1121_seuil_n():
     return rf"""
 \begin{{tikzpicture}}
 \begin{{axis}}[{BARRES}, width=7.0cm, height=4.1cm, bar width=8pt,
-  xmin=9.3, xmax=24.7, ymin=0.75, ymax=1.0, xtick={{10,12,14,16,18,19,20,22,24}},
+  xmin=9.3, xmax=24.7, ymin=0.75, ymax=1.02, xtick={{10,12,14,16,18,19,20,22,24}},
   ytick={{0.75,0.8,0.85,0.9,0.95,1}}, xlabel={{$n$}}, ylabel={{$1-0{{,}}85^n$}}]
   \addplot[{BLEU}] coordinates {{{pts_b}}};
   \addplot[{VERT}] coordinates {{{pts_v}}};
   \draw[seuil] (axis cs:9.3,0.95) -- (axis cs:24.7,0.95);
   \node[anchor=west,inner sep=1.2pt,font=\normalsize,text=otOrange!80!black] at (axis cs:24.75,0.95) {{$0{{,}}95$}};
-  \node[anchor=south west,inner sep=1.2pt,font=\normalsize,text=otGreenDark] at (axis cs:9.6,0.955) {{dès $n=19$ : $1-0{{,}}85^{{19}}\approx{fr(1 - 0.85 ** 19)}$}};
+  \node[anchor=south west,inner sep=1.2pt,font=\normalsize,text=otGreenDark] at (axis cs:9.6,0.97) {{dès $n=19$ : $1-0{{,}}85^{{19}}\approx{fr(1 - 0.85 ** 19)}$}};
 \end{{axis}}
 \end{{tikzpicture}}"""
 
@@ -434,3 +434,74 @@ FIGURES = {
     "resistance_b30": resistance_b30(),
     "recyclage_b35": recyclage_b35(),
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+FIGURES["cours_arbre_bernoulli"] = r"""
+\begin{tikzpicture}[line cap=round]
+  \fill[otNavy] (0,0) circle (2.2pt);
+  \node[draw=otGreenDark,fill=otGreen!15,rounded corners=2pt,line width=.8pt,minimum size=.62cm,text=otGreenDark] (S) at (2.6,.85) {$S$};
+  \node[draw=otOrange!85!black,fill=otOrange!15,rounded corners=2pt,line width=.8pt,minimum size=.62cm,text=otOrange!85!black] (E) at (2.6,-.85) {$\overline{S}$};
+  \draw[otNavy,line width=.9pt] (0,0) -- (S.west) node[midway,above,sloped,text=otGreenDark] {$p$};
+  \draw[otNavy,line width=.9pt] (0,0) -- (E.west) node[midway,below,sloped,text=otOrange!85!black] {$1 - p$};
+  \node[anchor=west,text=otGreenDark] at (3.1,.85) {succès : $X = 1$};
+  \node[anchor=west,text=otOrange!85!black] at (3.1,-.85) {échec : $X = 0$};
+\end{tikzpicture}
+"""
+
+
+# ---------------------------------------------------------------- reprise 26/11
+def _arbre2(racine_haut, racine_bas, p_haut, p_bas, f1, f2, q11, q12, q21, q22, droites, verts, penche=True):
+    """Arbre à deux niveaux, dessiné à la main (style des arbres du chapitre).
+    penche=False : étiquettes horizontales (plus lisibles pour des fractions)."""
+    sl = ",sloped" if penche else ""
+    V = "draw=otGreenDark,fill=otGreen!15,text=otGreenDark"
+    N = "draw=otNavy!70,fill=white,text=otNavy"
+    def boite(st):
+        return f"[{st},rounded corners=2pt,line width=.7pt,inner sep=2.5pt,minimum width=.62cm]"
+    feuilles = [(1.95, f1, q11, 0), (0.65, f2, q12, 1), (-0.65, f1, q21, 2), (-1.95, f2, q22, 3)]
+    lignes = [r"\begin{tikzpicture}[line cap=round]", r"  \fill[otNavy] (0,0) circle (2.2pt);",
+              rf"  \node{boite(N)} (H) at (2.3,1.3) {{${racine_haut}$}};",
+              rf"  \node{boite(N)} (B) at (2.3,-1.3) {{${racine_bas}$}};",
+              rf"  \draw[otNavy,line width=.9pt] (0,0) -- (H.west) node[midway,above{sl},font=\normalsize] {{${p_haut}$}};",
+              rf"  \draw[otNavy,line width=.9pt] (0,0) -- (B.west) node[midway,below{sl},font=\normalsize] {{${p_bas}$}};"]
+    for k, (y, nom, q, i) in enumerate(feuilles):
+        st = V if i in verts else N
+        parent = "H" if i < 2 else "B"
+        cote = "above" if i % 2 == 0 else "below"
+        lignes.append(rf"  \node{boite(st)} (F{i}) at (5.0,{y}) {{${nom}$}};")
+        lignes.append(rf"  \draw[{'otGreenDark' if i in verts else 'otNavy'},line width=.9pt] ({parent}.east) -- (F{i}.west) node[midway,{cote}{sl},font=\normalsize] {{${q}$}};")
+        if droites[i]:
+            lignes.append(rf"  \node[anchor=west,text={'otGreenDark' if i in verts else 'otMuted'},font=\normalsize] at (5.45,{y}) {{${droites[i]}$}};")
+    lignes.append(r"\end{tikzpicture}")
+    return "\n".join(lignes)
+
+
+FIGURES["e1116_arbre"] = _arbre2("A", "B", "0{,}6", "0{,}4", "D", r"\overline{D}",
+                                 "0{,}05", "0{,}95", "0{,}1", "0{,}9",
+                                 [r"0{,}6 \times 0{,}05 = 0{,}03", None, r"0{,}4 \times 0{,}1 = 0{,}04", None], {0, 2})
+
+
+def e1116_b20():
+    a = somme(20, 0.07, [0])
+    notes = (legende(3.4, 0.33, LEG_ORANGE, TO, rf"$P(X=0)\approx{fr(a)}$") + "\n"
+             + legende(3.4, 0.27, LEG_VERT, TV, rf"$P(X\ge1)\approx{fr(1 - a)}$"))
+    return diagramme(20, 0.07, 7, [(ORANGE, [0]), (VERT, range(1, 8))], 0.4, "0,0.1,0.2,0.3,0.4",
+                     "0,1,2,3,4,5,6,7", notes, 10, prec=1)
+
+
+FIGURES["e1116_b20"] = e1116_b20()
+
+FIGURES["e1118_sans_remise"] = _arbre2("R_1", r"\overline{R_1}", r"\tfrac{2}{5}", r"\tfrac{3}{5}", "R_2", r"\overline{R_2}",
+                                       r"\tfrac{1}{4}", r"\tfrac{3}{4}", r"\tfrac{2}{4}", r"\tfrac{2}{4}",
+                                       [r"\text{$\tfrac{1}{4} \neq \tfrac{2}{5}$}", None, None, None], {0}, penche=False)
+
+
+def e1118_sym():
+    notes = (legende(0.2, 0.33, LEG_VERT, TV, r"$P(X=2)=P(X=6)$") + "\n"
+             + r"  \draw[seuil] (axis cs:4,0) -- (axis cs:4,0.29);")
+    return diagramme(8, 0.5, 8, [(VERT, [2, 6]), (BLEU_PALE, [0, 1, 3, 4, 5, 7, 8])], 0.36, "0,0.1,0.2,0.3",
+                     "0,1,2,3,4,5,6,7,8", notes, 10, prec=1)
+
+
+FIGURES["e1118_sym"] = e1118_sym()

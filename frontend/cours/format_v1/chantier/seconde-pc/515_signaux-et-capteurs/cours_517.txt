@@ -1,0 +1,266 @@
+Titre: Signaux et capteurs
+
+<!-- optitab:1 -->
+::: objectifs
+Mesurer une intensité et une tension ; utiliser la loi des nœuds et la loi des mailles dans un circuit d’au plus deux mailles ; tracer et exploiter la caractéristique d’un dipôle ; utiliser la loi d’Ohm ; déterminer un point de fonctionnement ; citer des capteurs de la vie quotidienne ; étalonner un capteur résistif ; comprendre le rôle d’un microcontrôleur.
+:::
+
+::: prerequis
+- Circuit électrique, générateur, récepteur, circuit en série et en dérivation (collège).
+- Proportionnalité, lecture graphique, coefficient directeur d’une droite (mathématiques).
+- Conversions : $1$ mA $= 10^{-3}$ A ; $1$ k$\Omega$ $= 10^{3}$ $\Omega$.
+:::
+
+Un thermostat qui allume le chauffage, un lampadaire qui s’éclaire à la tombée de la nuit, une balance de cuisine, un téléphone qui tourne son écran : tous ces objets **mesurent** une grandeur physique grâce à un **capteur**, qui la transforme en **signal électrique**. Pour comprendre ces capteurs, il faut savoir mesurer des tensions et des intensités, connaître les lois qui les relient dans un circuit, et savoir lire la **caractéristique** d’un dipôle.
+
+## I. Intensité, tension et mesures
+
+::: definition Intensité du courant
+L’**intensité** $I$ du courant électrique mesure le débit des charges électriques dans un fil. Elle s’exprime en **ampères** (A). Par convention, à l’extérieur du générateur, le courant circule de la borne $+$ vers la borne $-$ : c’est le **sens conventionnel** du courant, indiqué par une flèche sur un fil.
+:::
+
+::: definition Tension électrique
+La **tension** $U$ entre deux points d’un circuit s’exprime en **volts** (V). On la représente par une **flèche de tension** tracée à côté du dipôle. La tension $U_{AB}$ entre les points A et B est représentée par une flèche qui va de B vers A.
+:::
+
+::: methode Mesurer une intensité et une tension
+- **Intensité** : l’ampèremètre se branche **en série**, en ouvrant le circuit à l’endroit de la mesure ; le courant doit entrer par la borne A (ou mA) et sortir par la borne COM.
+- **Tension** : le voltmètre se branche **en dérivation**, ses deux bornes reliées aux bornes du dipôle étudié ; la borne V est du côté de la pointe de la flèche de tension, la borne COM de l’autre côté.
+- Choisir d’abord le plus grand calibre, puis le diminuer pour gagner en précision.
+:::
+
+[IMAGE_1]
+
+::: remarque Deux conventions pour les flèches de tension
+- Pour un **récepteur** (lampe, conducteur ohmique, moteur), on dessine la flèche de tension **dans le sens opposé** à celui du courant : c’est la convention récepteur.
+- Pour le **générateur**, la flèche de tension et le courant sont **dans le même sens** : la flèche pointe vers la borne $+$, par où sort le courant.
+:::
+
+::: exemple Convertir une intensité
+Un ampèremètre réglé sur le calibre $200$ mA affiche $125$ : l’intensité vaut $125$ mA, soit $0{,}125$ A. Inversement, $0{,}06$ A $= 60$ mA.
+:::
+
+::: remarque Quelques ordres de grandeur
+- Tensions : une pile ronde fournit $1{,}5$ V, une pile plate $4{,}5$ V, une batterie de voiture $12$ V, une prise de courant $230$ V.
+- Intensités : environ $20$ mA dans une diode électroluminescente, quelques centaines de milliampères dans une lampe de poche, une dizaine d’ampères dans un radiateur électrique.
+:::
+
+::: attention Jamais d’ampèremètre en dérivation
+Un ampèremètre a une résistance presque nulle : branché en dérivation aux bornes d’un dipôle, il crée un **court-circuit**, l’intensité devient très grande et l’appareil peut être détruit (son fusible fond).
+:::
+
+## II. Les lois des circuits électriques
+
+### 1. La loi des nœuds
+
+::: definition Nœud, branche, maille
+Un **nœud** est un point du circuit relié à au moins trois fils. Une **branche** est une portion de circuit entre deux nœuds. Une **maille** est un chemin fermé du circuit, qui revient à son point de départ.
+:::
+
+::: propriete Loi des nœuds
+La somme des intensités des courants qui **arrivent** à un nœud est égale à la somme des intensités des courants qui en **repartent**. Les charges électriques ne s’accumulent pas et ne disparaissent pas.
+:::
+
+::: exemple Au nœud N
+Dans le circuit ci-dessous, le courant $I = 0{,}30$ A arrive au nœud N ; il se partage entre la lampe, traversée par $I_L = 0{,}12$ A, et le conducteur ohmique $R_2$. La loi des nœuds donne $I = I_L + I_2$, donc
+$$I_2 = 0{,}30 - 0{,}12 = 0{,}18 \text{ A}$$
+Au nœud M, les deux courants se rejoignent : $I_L + I_2 = 0{,}30$ A repart vers le générateur.
+:::
+
+### 2. La loi des mailles
+
+::: propriete Loi des mailles
+Dans une maille, la **somme algébrique des tensions** est nulle. On choisit un sens de parcours de la maille ; une tension dont la flèche est dans le sens du parcours est comptée positivement, une tension dont la flèche est en sens contraire est comptée négativement.
+:::
+
+[IMAGE_2]
+
+::: methode Écrire la loi des mailles
+1. Choisir une maille et un sens de parcours (par exemple celui du courant).
+2. Faire le tour de la maille en partant d’un point quelconque.
+3. Écrire chaque tension rencontrée avec le signe $+$ si sa flèche va dans le sens du parcours, $-$ sinon.
+4. Écrire que la somme est nulle, puis isoler la tension cherchée.
+:::
+
+::: exemple Maille de gauche
+Avec $U_G = 6{,}0$ V et $U_1 = 2{,}5$ V, en tournant dans le sens du courant dans la maille formée par le générateur, $R_1$ et la lampe :
+$$U_G - U_1 - U_L = 0$$
+donc $U_L = 6{,}0 - 2{,}5 = 3{,}5$ V. Dans la maille formée par la lampe et $R_2$ : $U_L - U_2 = 0$, donc $U_2 = U_L = 3{,}5$ V.
+:::
+
+::: remarque Deux conséquences à connaître
+- **En série** : tous les dipôles sont traversés par le **même courant**, et la tension du générateur est égale à la somme des tensions des récepteurs.
+- **En dérivation** : les dipôles ont la **même tension** à leurs bornes, et l’intensité principale est la somme des intensités des branches.
+:::
+
+::: attention Le signe dans la loi des mailles
+Le signe d’une tension dépend du sens de parcours choisi, pas du dipôle. Si l’on parcourt la maille dans l’autre sens, tous les signes changent, mais on obtient la même tension : $-U_G + U_1 + U_L = 0$ donne encore $U_L = 3{,}5$ V.
+:::
+
+## III. Caractéristique d’un dipôle
+
+::: definition Caractéristique
+La **caractéristique** d’un dipôle est la courbe qui représente la tension $U$ à ses bornes en fonction de l’intensité $I$ qui le traverse, $U = f(I)$, ou l’inverse, $I = g(U)$. On l’obtient en mesurant plusieurs couples $(I ; U)$ avec un ampèremètre et un voltmètre, en faisant varier le réglage du générateur.
+:::
+
+::: methode Tracer et exploiter une caractéristique
+1. Relever les mesures dans un tableau, avec leurs unités.
+2. Placer les points dans un repère : $I$ en abscisse, $U$ en ordonnée, avec une échelle adaptée.
+3. Tracer la courbe moyenne qui passe au plus près des points, sans relier les points un à un.
+4. Reconnaître sa forme : une droite qui passe par l’origine traduit une situation de proportionnalité.
+:::
+
+### 1. Le conducteur ohmique et la loi d’Ohm
+
+::: propriete Loi d’Ohm
+La caractéristique d’un **conducteur ohmique** est une droite qui passe par l’origine : la tension est proportionnelle à l’intensité.
+$$U = R \times I$$
+$U$ en volts (V), $I$ en ampères (A), $R$ en **ohms** ($\Omega$). Le coefficient $R$ est la **résistance** du conducteur ohmique.
+:::
+
+[IMAGE_3]
+
+::: exemple Lire la résistance sur la caractéristique
+Sur la droite ci-dessus, on choisit deux points éloignés : quand $I$ augmente de $20$ mA, $U$ augmente de $4{,}4$ V. Donc
+$$R = \dfrac{4{,}4}{0{,}020} = 220\ \Omega$$
+Pour $I = 25$ mA $= 0{,}025$ A, la loi d’Ohm donne $U = 220 \times 0{,}025 = 5{,}5$ V, ce qui se lit aussi sur la droite.
+:::
+
+::: remarque Le conducteur ohmique chauffe
+Un conducteur ohmique traversé par un courant convertit l’énergie électrique reçue en énergie thermique : c’est l’**effet Joule**, utilisé dans les radiateurs, les grille-pain ou les bouilloires. Si l’intensité devient trop grande, il peut chauffer au point d’être détruit.
+:::
+
+::: attention Les unités de la loi d’Ohm
+Dans $U = R \times I$, l’intensité doit être en **ampères**. Avec $I = 25$ mA écrit $25$, on trouverait $5\,500$ V au lieu de $5{,}5$ V. Si $R$ est donnée en k$\Omega$, on la convertit aussi en $\Omega$.
+:::
+
+### 2. Des dipôles qui ne suivent pas la loi d’Ohm
+
+::: remarque Lampe et diode électroluminescente
+- La caractéristique d’une **lampe** à filament n’est pas une droite : le rapport $\dfrac{U}{I}$ augmente avec l’intensité, car le filament chauffe. Pour la lampe étudiée ci-dessous, il vaut $9{,}5$ $\Omega$ à $0{,}10$ A, mais $21{,}5$ $\Omega$ à $0{,}30$ A.
+- Une **diode électroluminescente** (DEL) ne laisse passer le courant que dans un sens, et seulement au-delà d’une tension seuil (environ $1{,}8$ V pour une DEL rouge).
+- Pour ces dipôles, la loi d’Ohm ne s’applique pas.
+:::
+
+### 3. Le point de fonctionnement
+
+::: definition Point de fonctionnement
+Lorsqu’on branche un récepteur aux bornes d’un générateur, ils ont la même tension $U$ et sont traversés par la même intensité $I$. Le couple $(I ; U)$ est donné par le **point d’intersection** de leurs deux caractéristiques, tracées dans le même repère : c’est le **point de fonctionnement**.
+:::
+
+[IMAGE_4]
+
+::: exemple Une lampe branchée sur une pile
+La caractéristique de la pile (en vert) et celle de la lampe (en bleu) se coupent au point P. On lit $I \approx 0{,}24$ A et $U \approx 4{,}0$ V : ce sont l’intensité et la tension mesurées quand la lampe est branchée sur cette pile.
+:::
+
+### 4. Modéliser une caractéristique avec Python
+
+Un élève a mesuré quatre couples $(I ; U)$ pour un conducteur ohmique. Le programme calcule le rapport $\dfrac{U}{I}$ pour chaque mesure, puis la moyenne de ces rapports, qui sert de modèle.
+
+```python
+I = [0.010, 0.020, 0.030, 0.040]
+U = [2.3, 4.4, 6.5, 8.8]
+R = []
+for k in range(len(I)):
+    R.append(U[k] / I[k])
+    print(I[k], round(R[k]))
+print("R =", round(sum(R) / len(R)))
+```
+
+Le programme affiche :
+
+```console
+0.01 230
+0.02 220
+0.03 217
+0.04 220
+R = 222
+```
+
+::: remarque Lire le programme
+Les rapports $\dfrac{U}{I}$ sont presque égaux : les mesures sont compatibles avec une situation de proportionnalité, aux erreurs de mesure près. Le modèle retenu est $U = 222 \times I$ : la résistance vaut environ $222$ $\Omega$, ce qui correspond à un conducteur ohmique marqué $220$ $\Omega$.
+:::
+
+::: remarque Tracer le nuage de points et le modèle
+On ajoute à la fin du programme quelques lignes qui tracent le **nuage de points** des mesures et la droite du modèle $U = 222 \times I$ :
+:::
+
+```python
+import matplotlib.pyplot as plt
+plt.plot(I, U, "o")
+m = sum(R) / len(R)
+plt.plot([0, 0.05], [0, m * 0.05])
+plt.xlabel("I (A)")
+plt.ylabel("U (V)")
+plt.show()
+```
+
+[IMAGE_5]
+
+Les points sont très proches de la droite qui passe par l’origine : le modèle de proportionnalité convient.
+
+## IV. Les capteurs
+
+::: definition Capteur
+Un **capteur** est un dispositif qui transforme une **grandeur physique** (température, éclairement, pression, force…) en une **grandeur électrique** (résistance, tension, intensité) que l’on peut mesurer et traiter.
+:::
+
+| Objet | Grandeur mesurée | Capteur |
+|---|---|---|
+| thermostat | température | thermistance |
+| lampadaire automatique | éclairement | photorésistance |
+| balance électronique | force (poids) | jauge de contrainte |
+| téléphone | orientation | accéléromètre |
+
+::: definition Capteur résistif
+Un **capteur résistif** est un capteur dont la **résistance** dépend de la grandeur mesurée.
+- **Thermistance CTN** (coefficient de température négatif) : sa résistance **diminue** quand la température augmente.
+- **Photorésistance** : sa résistance **diminue** quand l’éclairement augmente.
+- **Jauge de contrainte** : sa résistance varie quand on l’étire ou qu’on la comprime.
+:::
+
+::: methode Étalonner un capteur résistif
+1. Placer le capteur dans des conditions connues (par exemple des bains à $0$, $10$, $20$… °C, contrôlés par un thermomètre de référence).
+2. Mesurer sa résistance à chaque fois, avec un ohmmètre ou avec $R = \dfrac{U}{I}$.
+3. Tracer la **courbe d’étalonnage** : la résistance en fonction de la grandeur mesurée.
+4. Pour une mesure, relever la résistance du capteur, puis lire la valeur de la grandeur sur la courbe.
+:::
+
+::: remarque D’autres capteurs
+Tous les capteurs ne sont pas résistifs : certains fournissent directement une **tension**, comme le capteur de pression des pneus d’une voiture, le capteur à effet Hall d’une boussole de téléphone ou un thermocouple de four. Le principe reste le même : une courbe d’étalonnage relie la grandeur électrique à la grandeur physique.
+:::
+
+[IMAGE_6]
+
+::: exemple Lire une température
+Une thermistance CTN a la courbe d’étalonnage ci-dessus. Plongée dans un liquide, elle a une résistance de $5{,}3$ k$\Omega$. On place $5{,}3$ k$\Omega$ sur l’axe vertical, on rejoint la courbe, puis on descend sur l’axe horizontal : le liquide est à $40$ °C.
+:::
+
+::: remarque Un capteur plus ou moins sensible
+Entre $0$ et $10$ °C, la résistance de cette thermistance passe de $33{,}6$ à $20{,}2$ k$\Omega$ ; entre $50$ et $60$ °C, seulement de $3{,}6$ à $2{,}5$ k$\Omega$. Le capteur est donc beaucoup plus **sensible** aux basses températures : une petite variation de température y donne une grande variation de résistance, facile à mesurer.
+:::
+
+::: definition Microcontrôleur
+Un **microcontrôleur** est un petit ordinateur programmable, monté sur une carte. Il mesure une tension électrique sur l’une de ses entrées, la convertit en nombre, et un **programme** calcule la grandeur cherchée, l’affiche ou déclenche une action (allumer une lampe, un chauffage, une alarme).
+:::
+
+[IMAGE_7]
+
+::: exemple Un thermostat électronique
+Une thermistance placée dans une pièce est reliée à un microcontrôleur. Le programme convertit la résistance mesurée en température grâce à la courbe d’étalonnage, puis compare cette température à la consigne, par exemple $19$ °C : en dessous, il allume le radiateur ; au-dessus, il l’éteint.
+:::
+
+::: attention Grandeur mesurée et grandeur électrique
+Le capteur ne mesure pas directement la température : il fournit une résistance (ou une tension). C’est la courbe d’étalonnage, ou le programme qui l’utilise, qui permet de remonter à la grandeur physique.
+:::
+
+::: retenir
+- Ampèremètre en série, voltmètre en dérivation ; le courant sort par la borne $+$ du générateur.
+- Loi des nœuds : intensités qui arrivent = intensités qui repartent.
+- Loi des mailles : somme algébrique des tensions d’une maille nulle.
+- Loi d’Ohm : $U = R \times I$ ($U$ en V, $I$ en A, $R$ en $\Omega$) ; caractéristique = droite par l’origine.
+- Point de fonctionnement : intersection des caractéristiques du générateur et du récepteur.
+- Capteur résistif : courbe d’étalonnage pour passer de la résistance à la grandeur mesurée.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

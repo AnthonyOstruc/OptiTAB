@@ -169,7 +169,9 @@ const index = computed(() => chapitres.value.findIndex((c) => String(c.id) === S
 // Chapitre d'une autre classe (ouvert depuis l'historique, par exemple) : il
 // n'est pas dans la progression de la classe actuelle, son titre est lu au serveur.
 const horsClasse = ref(null)
-const chapitre = computed(() => (index.value >= 0 ? { ...chapitres.value[index.value], numero: index.value + 1 } : horsClasse.value))
+// Numéro dans sa matière (la physique-chimie recommence à 1 après les maths).
+const numeroDansMatiere = (i) => chapitres.value.slice(0, i + 1).filter((c) => c.matiere_id === chapitres.value[i].matiere_id).length
+const chapitre = computed(() => (index.value >= 0 ? { ...chapitres.value[index.value], numero: numeroDansMatiere(index.value) } : horsClasse.value))
 watch([notionId, () => progression.value], async ([id]) => {
   if (!progression.value || index.value >= 0) return
   if (horsClasse.value && String(horsClasse.value.id) === String(id)) return
@@ -184,8 +186,10 @@ watch([notionId, () => progression.value], async ([id]) => {
     // Titre indisponible : la page reste utilisable (onglets et contenus).
   }
 }, { immediate: true })
-const precedent = computed(() => (index.value > 0 ? chapitres.value[index.value - 1] : null))
-const suivant = computed(() => (index.value >= 0 && index.value < chapitres.value.length - 1 ? chapitres.value[index.value + 1] : null))
+// Chapitres précédent et suivant pris dans la même matière (on ne passe pas des maths à la physique).
+const memeMatiere = (c) => c && chapitres.value[index.value] && c.matiere_id === chapitres.value[index.value].matiere_id
+const precedent = computed(() => (index.value > 0 && memeMatiere(chapitres.value[index.value - 1]) ? chapitres.value[index.value - 1] : null))
+const suivant = computed(() => (index.value >= 0 && memeMatiere(chapitres.value[index.value + 1]) ? chapitres.value[index.value + 1] : null))
 const visuel = computed(() => {
   const c = chapitre.value
   return c ? visuelTheme(c.theme, indexThemes(chapitres.value).get(c.theme_id)) : visuelTheme('', 0)

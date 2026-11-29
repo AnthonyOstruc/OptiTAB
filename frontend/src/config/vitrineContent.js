@@ -1,104 +1,191 @@
-// Contenu de la nouvelle vitrine (pages hors connexion).
-// Tous les textes sont ici : les composants ne font que les mettre en page.
-// Les chiffres sont ceux de la base au 2026-11-02 (211 chapitres, 3 358 exercices).
+// Contenu de la vitrine (pages hors connexion).
+// Tous les textes sont ici : les composants ne font que les mettre en page.
+//
+// MATIÈRES — la liste `vitrineMatieres` pilote l'accueil (titre, cartes des
+// matières, chiffres), son référencement (titre de la page, description,
+// données structurées), la FAQ et le pied de page.
+// Ajouter une matière (par exemple l'informatique) = ajouter une entrée avec
+// ses classes et ses chiffres, puis relancer `node scripts/vitrine/instantanes.mjs`
+// (site local lancé) pour que la version lue par Google suive.
+// Chiffres de la base au 2026-11-27 (chapitres et exercices actifs).
+
+// `niveau` = niveau_nom en base ; `note` = examen de fin d'année, affiché en petit.
+const classe = (niveau, libelle, chapitres, exercices, extra = {}) => ({ niveau, libelle, chapitres, exercices, ...extra })
+
+export const vitrineMatieres = [
+  {
+    cle: 'maths',
+    nom: 'Mathématiques',
+    nomCourt: 'maths',
+    nomAvecArticle: 'les maths',
+    // Portée écrite pour suivre le nom : « maths du CP à la Terminale… ».
+    portee: 'du CP à la Terminale et en prépa MPSI',
+    // Version courte (bandeau du haut de l'accueil).
+    etendue: 'du CP à la prépa',
+    icone: 'maths',
+    ton: 'navy',
+    cycles: [
+      {
+        cycle: 'Primaire',
+        classes: [
+          classe('CP', 'CP', 30, 270),
+          classe('CE1', 'CE1', 32, 320),
+          classe('CE2', 'CE2', 36, 324),
+          classe('CM1', 'CM1', 21, 210),
+          classe('CM2', 'CM2', 21, 210)
+        ]
+      },
+      {
+        cycle: 'Collège',
+        classes: [
+          classe('6ème', '6e', 26, 260),
+          classe('5ème', '5e', 20, 200),
+          classe('4ème', '4e', 18, 378),
+          classe('3ème', '3e', 19, 389, { note: 'brevet' })
+        ]
+      },
+      {
+        cycle: 'Lycée',
+        classes: [
+          classe('2nde', 'Seconde', 16, 209),
+          classe('1ère', 'Première', 14, 133),
+          // Spécialité (21 chapitres) + maths expertes (8 chapitres).
+          classe('Terminale', 'Terminale', 29, 320, { note: 'bac' })
+        ]
+      },
+      {
+        cycle: 'Prépa',
+        classes: [classe('MPSI / MP2I', 'MPSI', 20, 240)]
+      }
+    ],
+    programme: 'nombres et calcul, géométrie, grandeurs et mesures, fonctions, probabilités et statistiques, algorithmique.',
+  },
+  {
+    cle: 'physique-chimie',
+    nom: 'Physique-chimie',
+    nomCourt: 'physique-chimie',
+    nomAvecArticle: 'la physique-chimie',
+    portee: 'de la 5e à la Terminale',
+    etendue: 'de la 5e à la Terminale',
+    icone: 'physique',
+    ton: 'green',
+    cycles: [
+      {
+        cycle: 'Collège',
+        classes: [
+          classe('5ème', '5e', 15, 150),
+          classe('4ème', '4e', 15, 150),
+          classe('3ème', '3e', 17, 204, { note: 'brevet' })
+        ]
+      },
+      {
+        cycle: 'Lycée',
+        classes: [
+          classe('2nde', 'Seconde', 18, 216),
+          classe('1ère', 'Première', 21, 252),
+          classe('Terminale', 'Terminale', 27, 324, { note: 'bac' })
+        ]
+      }
+    ],
+    programme: 'matière et transformations chimiques, mouvements et forces, énergie, électricité, lumière, son et ondes.',
+  }
+]
+
+// ---------- Valeurs calculées à partir des matières ----------
+
+// « maths », « maths et physique-chimie », « maths, physique-chimie et informatique ».
+export const enListe = (mots) =>
+  mots.length < 2 ? mots[0] || '' : `${mots.slice(0, -1).join(', ')} et ${mots[mots.length - 1]}`
+
+const NBSP = ' '
+const majuscule = (texte) => texte.charAt(0).toUpperCase() + texte.slice(1)
+const classesDe = (matiere) => matiere.cycles.flatMap((cycle) => cycle.classes)
+const somme = (liste, cle) => liste.reduce((total, item) => total + item[cle], 0)
+
+// Nombres à la française (espace fine insécable) ; « 4 700 » pour 4 759.
+export const nombre = (n) => n.toLocaleString('fr-FR')
+const centaines = (n) => nombre(Math.floor(n / 100) * 100)
+
+export const matieresEnTexte = enListe(vitrineMatieres.map((m) => m.nomCourt))
+const matieresAvecPortee = enListe(vitrineMatieres.map((m) => `${m.nomCourt} (${m.portee})`))
+
+export const chiffresMatiere = (matiere) => {
+  const liste = classesDe(matiere)
+  return {
+    chapitres: nombre(somme(liste, 'chapitres')),
+    exercices: `${centaines(somme(liste, 'exercices'))}+`,
+    niveaux: majuscule(matiere.portee)
+  }
+}
+
+const toutesLesClasses = vitrineMatieres.flatMap(classesDe)
+const TOTAL_CHAPITRES = somme(toutesLesClasses, 'chapitres')
+const TOTAL_EXERCICES = somme(toutesLesClasses, 'exercices')
+const NOMBRE_CLASSES = new Set(toutesLesClasses.map((c) => c.libelle)).size
+
+// ---------- Accueil ----------
 
 export const vitrineStats = [
-  { valeur: '211', libelle: 'chapitres complets', detail: 'cours + fiche de synthèse' },
-  { valeur: '3 300+', libelle: 'exercices corrigés', detail: 'expliqués étape par étape' },
-  { valeur: '10', libelle: 'classes couvertes', detail: 'du CE2 à la Terminale' },
+  { valeur: nombre(TOTAL_CHAPITRES), libelle: 'chapitres complets', detail: 'cours + fiche de synthèse' },
+  { valeur: `${centaines(TOTAL_EXERCICES)}+`, libelle: 'exercices corrigés', detail: 'expliqués étape par étape' },
+  { valeur: String(NOMBRE_CLASSES), libelle: 'classes couvertes', detail: 'du CP à la prépa' },
   { valeur: '5/5', libelle: 'sur Google', detail: 'avis d’élèves et de parents' }
 ]
 
 export const vitrineHero = {
-  eyebrow: 'Cours de maths en ligne · du CE2 à la Terminale',
-  titre: 'Les maths, enfin',
-  titreAccent: 'claires.',
+  // Première ligne du H1 : la recherche visée.
+  eyebrow: `Cours de ${matieresEnTexte} en ligne`,
+  titre: 'Tout devient',
+  titreAccent: 'clair.',
   sousTitre:
-    'Pour chaque chapitre du programme : un cours limpide, une fiche de synthèse et des exercices corrigés pas à pas. Tu avances à ton rythme, et tu sais toujours quoi faire ensuite.',
+    'Pour chaque chapitre du programme, un cours limpide, une fiche de synthèse et des exercices corrigés pas à pas. Tu avances à ton rythme, et tu sais toujours quoi faire ensuite.',
   ctaPrincipal: 'Créer mon compte gratuit',
-  ctaSecondaire: 'Essayer sans inscription',
+  ctaSecondaire: 'Voir les tarifs',
   rassurance: ['Sans carte bancaire', 'Sans engagement', 'Ordinateur, tablette et mobile']
 }
 
-// Les trois portes d'entrée : chacun sait tout de suite où cliquer.
-export const vitrineParcours = [
-  {
-    cle: 'gratuit',
-    etiquette: 'Je découvre',
-    titre: 'Essayer gratuitement',
-    texte:
-      'Tous les cours et toutes les fiches de révision, et des exercices corrigés pour chaque chapitre, en accès libre. Aucune inscription, aucune carte bancaire.',
-    points: ['Toutes les classes, du CP à la Terminale', 'Accès immédiat'],
-    cta: 'Voir les ressources gratuites',
-    lien: '/ressources-gratuites/',
-    ton: 'green'
-  },
-  {
-    cle: 'plateforme',
-    etiquette: 'Je révise sérieusement',
-    titre: 'Débloquer toute la plateforme',
-    texte:
-      'Tous les chapitres de ta classe, tous les exercices corrigés pas à pas et le suivi de ta progression.',
-    points: ['Dès 3,99 €, sans engagement', 'Un chapitre complet offert à l’inscription'],
-    cta: 'Voir les formules',
-    ancre: 'tarifs',
-    ton: 'navy',
-    miseEnAvant: true
-  },
-  {
-    cle: 'prof',
-    etiquette: 'J’ai besoin d’un prof',
-    titre: 'Prendre des cours particuliers',
-    texte:
-      'Des séances en ligne en maths, physique-chimie et informatique, du collège à la prépa, avec un professeur expérimenté.',
-    points: ['Préparation brevet, bac et concours', 'Réponse sous 24 h'],
-    cta: 'Découvrir les cours particuliers',
-    lien: '/cours-particuliers',
-    ton: 'orange'
-  }
-]
+// Section des matières : un seul abonnement pour toutes, et un seul appel à l'action.
+export const vitrineSectionMatieres = {
+  kicker: 'Les matières',
+  titre: vitrineMatieres.length > 1 ? 'Toutes les matières, un seul abonnement' : 'Tout le programme, un seul abonnement',
+  texte: `Ton abonnement ouvre tous les chapitres de ta classe, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))}${NBSP}: cours, fiches de synthèse et exercices corrigés pas à pas.`,
+  cta: 'Créer mon compte gratuit',
+  ctaSecondaire: 'Voir les tarifs',
+  rassurance: 'Aperçu gratuit de chaque chapitre, dans toutes les matières. Sans carte bancaire.'
+}
 
-// `niveau` doit correspondre exactement au niveau_nom des ressources gratuites.
-export const vitrineClasses = [
-  {
-    cycle: 'Primaire',
-    classes: [
-      { niveau: 'CE2', libelle: 'CE2', chapitres: 36 },
-      { niveau: 'CM1', libelle: 'CM1', chapitres: 21 },
-      { niveau: 'CM2', libelle: 'CM2', chapitres: 21 }
-    ]
-  },
-  {
-    cycle: 'Collège',
-    classes: [
-      { niveau: '6ème', libelle: '6e', chapitres: 26 },
-      { niveau: '5ème', libelle: '5e', chapitres: 20 },
-      { niveau: '4ème', libelle: '4e', chapitres: 18 },
-      { niveau: '3ème', libelle: '3e', chapitres: 19, note: 'Brevet' }
-    ]
-  },
-  {
-    cycle: 'Lycée',
-    classes: [
-      { niveau: '2nde', libelle: 'Seconde', chapitres: 14 },
-      { niveau: '1ère', libelle: 'Première', chapitres: 12, note: 'Spécialité' },
-      { niveau: 'Terminale', libelle: 'Terminale', chapitres: 24, note: 'Bac' }
-    ]
-  }
-]
+// Titre et description de l'accueil (onglet du navigateur, résultats Google, partages).
+// Description : 160 caractères au plus (contrôlé par scripts/vitrine/controle-accueil.mjs).
+export const vitrineSeoAccueil = {
+  titre: `Cours de ${matieresEnTexte} en ligne | OptiTAB`,
+  description: `Cours, fiches et plus de ${centaines(TOTAL_EXERCICES)} exercices corrigés pas à pas en ${matieresEnTexte}, du CP à la Terminale. Essai gratuit, sans carte bancaire.`,
+  organisation: `Cours en ligne de ${matieresAvecPortee} : cours, fiches de synthèse et exercices corrigés pas à pas, et cours particuliers.`
+}
 
-// « Un chapitre OptiTAB, c'est… » : la méthode en quatre temps.
+// Titre et description de la page Tarifs.
+export const vitrineSeoTarifs = {
+  titre: `Tarifs : ${matieresEnTexte} dès 3,99 € | OptiTAB`,
+  description: `Un seul abonnement pour toute ta classe, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))} : cours, fiches et exercices corrigés pas à pas. Dès 3,99 €, sans engagement.`
+}
+
+// Titre et description de la page À propos.
+export const vitrineSeoAbout = {
+  titre: 'À propos d’OptiTAB : notre mission et notre méthode',
+  description: `OptiTAB, plateforme française de cours de ${matieresEnTexte} en ligne : cours clairs, fiches et exercices corrigés pas à pas, écrits par des enseignants.`
+}
+
+// « Un chapitre OptiTAB, c'est… » : la méthode en quatre temps.
 export const vitrineMethode = [
   {
     numero: '1',
     titre: 'Le cours',
-    texte: 'L’essentiel du chapitre, expliqué simplement, avec des exemples et des figures soignées.',
+    texte: 'L’essentiel du chapitre, expliqué simplement, avec des exemples, des figures et des schémas soignés.',
     icone: 'cours'
   },
   {
     numero: '2',
     titre: 'La fiche de synthèse',
-    texte: 'Les définitions, propriétés et méthodes à retenir, réunies sur une seule page.',
+    texte: 'Les définitions, propriétés, lois et méthodes à retenir, réunies sur une seule page.',
     icone: 'fiche'
   },
   {
@@ -115,51 +202,42 @@ export const vitrineMethode = [
   }
 ]
 
+// Échelle des formules (accueil et page Tarifs).
 export const vitrineFormules = [
   {
     titre: 'Sans inscription',
     prix: 'Gratuit',
-    texte: 'Une partie des cours, fiches et exercices en libre accès.'
+    texte: 'Cours et fiches de maths, exercices corrigés et formulaires en libre accès.'
   },
   {
     titre: 'Compte gratuit',
     prix: 'Gratuit',
-    texte: 'Un chapitre complet débloqué pour tester la méthode.'
+    texte: 'Un aperçu de chaque chapitre (début du cours, un exercice corrigé) et le suivi de ta progression.'
   },
   {
     titre: 'Abonnement',
     prix: 'Dès 3,99 €',
-    texte: 'Toute ta classe, tous les corrigés et le suivi de progression.',
+    texte: 'Toute ta classe, dans toutes les matières : cours, fiches et tous les exercices corrigés.',
     miseEnAvant: true
   }
 ]
 
-export const vitrineProf = {
-  etiquette: 'Cours particuliers en ligne',
-  titre: 'Un vrai prof, quand tu en as besoin',
-  texte:
-    'OptiTAB a été créé par Anthony, ingénieur diplômé de l’ISAE-SUPAERO et professeur depuis plus de 15 ans. Il accompagne lui‑même les élèves en cours particuliers, du collège à la prépa.',
-  points: [
-    'Maths, physique-chimie et informatique',
-    'Préparation au brevet, au bac et aux concours',
-    'Séances en ligne, horaires adaptés à ton emploi du temps'
-  ],
-  cta: 'Découvrir les cours particuliers',
-  ctaSecondaire: 'Poser une question',
-  photo: '/images/professeurs/anthony.jpg',
-  photoAlt: 'Anthony, fondateur d’OptiTAB et professeur de mathématiques'
-}
-
+// Les questions « Quelle formule choisir ? », « Est-ce que je peux essayer
+// gratuitement ? », « Puis-je annuler à tout moment ? » et « Le paiement est-il
+// sécurisé ? » sont reprises par la page Tarifs : garder leur intitulé.
 export const vitrineFaq = [
   {
     question: 'Qu’est-ce que je trouve sur OptiTAB ?',
-    answer:
-      'Pour chaque chapitre du programme de maths, du CE2 à la Terminale : un cours, une fiche de synthèse et des exercices corrigés pas à pas. Tu as aussi un tableau de bord pour suivre ta progression et des outils de calcul.'
+    answer: `Des cours en ligne de ${matieresAvecPortee}. Pour chaque chapitre du programme officiel : un cours, une fiche de synthèse et des exercices corrigés pas à pas. Un tableau de bord suit ta progression, et des outils de calcul sont intégrés.`
+  },
+  {
+    question: 'L’abonnement comprend-il toutes les matières ?',
+    answer: `Oui. Un abonnement ouvre tous les chapitres de ta classe, dans toutes les matières proposées pour cette classe : ${matieresAvecPortee}.`
   },
   {
     question: 'Est-ce que je peux essayer gratuitement ?',
     answer:
-      'Oui, de deux façons. Sans inscription, tous les cours et fiches de révision, et des exercices corrigés pour chaque chapitre, sont en libre accès dans les ressources gratuites. Avec un compte gratuit, tu débloques en plus un chapitre complet pour tester la méthode. Aucune carte bancaire n’est demandée.'
+      'Oui. Crée ton compte gratuit : tu ouvres un aperçu de chaque chapitre, dans toutes les matières (le début du cours et un exercice corrigé), sans carte bancaire. Les cours et fiches de maths et les formulaires restent aussi en libre accès dans les ressources gratuites.'
   },
   {
     question: 'Quelle formule choisir ?',
@@ -189,36 +267,32 @@ export const vitrineFaq = [
   {
     question: 'Proposez-vous des cours particuliers ?',
     answer:
-      'Oui : des cours particuliers en ligne en maths, physique-chimie et informatique, du collège aux classes préparatoires. Tous les détails et les tarifs sont sur la page Cours particuliers.'
+      'Oui : des cours particuliers en ligne en maths, physique-chimie et informatique, du collège aux classes préparatoires, avec un professeur expérimenté.',
+    lien: { texte: 'Voir les cours particuliers et leurs tarifs', href: '/cours-particuliers' }
   },
   {
     question: 'Comment vous contacter ?',
     answer:
-      'Par WhatsApp au 07 64 04 02 51 ou par e‑mail à contact@optitab.net, 7 jours sur 7. Nous répondons sous 24 heures.'
+      'Par WhatsApp au 07 64 04 02 51 ou par e‑mail à contact@optitab.net, 7 jours sur 7. Nous répondons sous 24 heures.'
   }
 ]
 
 export const vitrineContact = {
   email: 'contact@optitab.net',
   whatsapp: '33764040251',
-  whatsappAffiche: '07 64 04 02 51',
+  whatsappAffiche: '07 64 04 02 51',
   messageWhatsapp: 'Bonjour, j’ai une question sur OptiTAB !'
 }
 
-// En-tête allégé : uniquement des ancres vers les sections de l'accueil, pour que
-// le visiteur reste sur la page jusqu'aux formules. Les autres pages sont listées
-// dans le pied de page (utile aussi pour le référencement).
-// Hors de l'accueil, un lien qui a une page dédiée (`page`) y mène directement.
+// Liens de l'en-tête (ordinateur) : uniquement de vraies pages, jamais des ancres
+// de l'accueil (elles font sauter le visiteur dans la page et Google les ignore).
+// « Cours particuliers » reste : page à part, utile aux visiteurs et aux sous-liens Google.
 export const vitrineAncres = [
-  { ancre: 'methode', texte: 'La méthode', navName: 'method' },
-  { ancre: 'tarifs', texte: 'Tarifs', navName: 'pricing', page: '/tarifs' },
-  { ancre: 'cours-particuliers', texte: 'Cours particuliers', navName: 'tutoring', page: '/cours-particuliers' },
-  { ancre: 'faq', texte: 'Questions', navName: 'faq' }
+  { texte: 'Cours particuliers', navName: 'tutoring', page: '/cours-particuliers' }
 ]
 
 export const vitrineFooter = {
-  accroche:
-    'La plateforme de maths en ligne qui accompagne chaque élève, du CE2 à la Terminale : cours, fiches de synthèse et exercices corrigés pas à pas.',
+  accroche: `La plateforme de cours en ligne en ${matieresEnTexte}, du CP à la Terminale : cours, fiches de synthèse et exercices corrigés pas à pas.`,
   colonnes: [
     {
       titre: 'Apprendre',
@@ -226,7 +300,8 @@ export const vitrineFooter = {
         { texte: 'Ressources gratuites', lien: '/ressources-gratuites/' },
         { texte: 'Maths 6e', lien: '/ressources-gratuites/maths/6e/' },
         { texte: 'Maths 3e (brevet)', lien: '/ressources-gratuites/maths/3e/' },
-        { texte: 'Maths Terminale (bac)', lien: '/ressources-gratuites/maths/terminale/' }
+        { texte: 'Maths Terminale (bac)', lien: '/ressources-gratuites/maths/terminale/' },
+        { texte: 'Formulaires de physique-chimie', lien: '/ressources-gratuites/physique-chimie/' }
       ]
     },
     {
@@ -234,6 +309,7 @@ export const vitrineFooter = {
       liens: [
         { texte: 'Tarifs', lien: '/tarifs' },
         { texte: 'Cours particuliers', lien: '/cours-particuliers' },
+        { texte: 'Diagnostic gratuit', lien: '/diagnostic-maths-gratuit' },
         { texte: 'Blog', lien: '/blog' },
         { texte: 'À propos', lien: '/about' },
         { texte: 'Contact', lien: '/contact' }

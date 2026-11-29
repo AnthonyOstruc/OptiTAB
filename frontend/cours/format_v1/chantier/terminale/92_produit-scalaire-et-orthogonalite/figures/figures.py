@@ -285,7 +285,10 @@ FIGURES = {
   \otPaveAretes
   \draw[otVecC] (A) -- (C);
   \draw[otVecC] (A) -- (G);
-  \otPaveNoms
+  \node[otSommet,anchor=north east] at (A) {$A$}; \node[otSommet,anchor=north west] at (B) {$B$};
+  \node[otSommet,anchor=west] at (C) {$C$}; \node[otSommet,anchor=north west] at (D) {$D$};
+  \node[otSommet,anchor=east] at (E) {$E$}; \node[otSommet,anchor=south east] at (F) {$F$};
+  \node[otSommet,anchor=south west] at (G) {$G$}; \node[otSommet,anchor=south east] at (H) {$H$};
 \end{tikzpicture}""",
 
 "ex1105_triangle": r"""
@@ -296,7 +299,10 @@ FIGURES = {
   \draw[otGreenDark,line width=1.2pt,dash pattern=on 3.2pt off 2pt] (A) -- (C) (A) -- (G);
   \draw[otGreenDark,line width=1.4pt] (C) -- (G);
   \draw[otGreenDark,line width=.6pt] ($(C)!0.075!(A)$) -- ($($(C)!0.075!(A)$)+(0,0,0.11)$) -- (1,1,0.11);
-  \otPaveNoms
+  \node[otSommet,anchor=north east] at (A) {$A$}; \node[otSommet,anchor=north west] at (B) {$B$};
+  \node[otSommet,anchor=west] at (C) {$C$}; \node[otSommet,anchor=north west] at (D) {$D$};
+  \node[otSommet,anchor=east] at (E) {$E$}; \node[otSommet,anchor=south east] at (F) {$F$};
+  \node[otSommet,anchor=south west] at (G) {$G$}; \node[otSommet,anchor=south east] at (H) {$H$};
 \end{tikzpicture}""",
 
 "ex1105_repere": r"""
@@ -309,7 +315,7 @@ FIGURES = {
   \node[otSommet,anchor=north east] at (A) {$A(0\,;0\,;0)$};
   \node[otSommet,anchor=north west] at (B) {$B$};
   \node[otSommet,anchor=west,text=otGreenDark] at (C) {$C(1\,;1\,;0)$};
-  \node[otSommet,anchor=south east] at (D) {$D$};
+  \node[otSommet,anchor=north west] at (D) {$D$};
   \node[otSommet,anchor=east] at (E) {$E$}; \node[otSommet,anchor=south east] at (F) {$F$};
   \node[otSommet,anchor=south west,text=otGreenDark] at (G) {$G(1\,;1\,;1)$};
   \node[otSommet,anchor=south east] at (H) {$H$};
@@ -324,7 +330,7 @@ FIGURES = {
 "ex1106_q3": tetra(r"""  \draw[otVec] (I) -- (J); \draw[otVecO] (A) -- (D);
 """, milieux="IJ"),
 "ex1106_q4": tetra(r"""  \draw[otVec] (I) -- (K); \draw[otVecO] (J) -- (K);
-""", milieux="IJK"),
+""", milieux="IJK", labels_milieux={"J": "north east"}),
 
 # ========================================================= EXERCICE 1108 (tétraèdre trirectangle)
 "ex1108_tetra": trirect(r"""  \draw[otGreenDark,line width=1.2pt] (A) -- (M);
@@ -490,7 +496,7 @@ es.pave(f, SP, leger=True, noms=False)
 f.seg(SP["A"], SP["F"], "eRep", "eRepC"); f.seg(SP["F"], SP["H"], "eRep", "eRepC"); f.seg(SP["A"], SP["H"], "eRep", "eRepC")
 pa = f.arc(SP["A"], SP["F"], SP["H"], 1.1)
 nom_pave(f, SP)
-f.label(pa, r"$\approx 60{,}1°$", n=6, style="eLblV", pref=60, r=0.1)
+f.texte((1.75, 0.5, 1.85), r"$\approx 60{,}1°$", style="eLblV", anchor="center", n=8)
 FIGURES["n974_angle"] = f.tikz()
 
 # ---------------------------------------------------------------- 981 : hauteur issue de B, pied hors de [AC]
@@ -616,3 +622,77 @@ FIGURES["ex1108_milieu"] = trirect2("abm", m=(0, 0.5, 0.5))
 
 # 1105 : repère, un peu moins large (≤ 900 px)
 FIGURES["ex1105_repere"] = FIGURES["ex1105_repere"].replace("scale=4.4", "scale=4.0")
+
+
+# ================================================================ AUDIT DES TYPES DU BAC (25/11)
+# 1107 Q4 : A est le projeté orthogonal de M sur (ABC), car AM = n
+f = es.Fig(1.0)
+cadre = [(0, 0, 0), (5.0, 0, 0), (5.0, 3.2, 0), (0, 3.2, 0)]
+es.plan(f, cadre)
+A, B, C = (1.4, 0.8, 0), (3.7, 0.9, 0), (2.5, 2.5, 0)
+f.fill([A, B, C], "ePlanV")
+f.ligne([A, B, C], "eArete", ferme=True)
+Mq = (1.4, 0.8, 2.3)
+f.ligne([A, Mq], "eDroiteO", dessus=True)
+f.angle_droit(A, B, Mq, 0.3, "eAngleV"); f.angle_droit(A, C, Mq, 0.3, "eAngleV")
+for q, nom in ((A, "A"), (B, "B"), (C, "C")):
+    f.point(q); f.label(q, f"${nom}$")
+f.point(Mq, "ptO"); f.label(Mq, "$M$", style="eLblO", pref=90)
+f.label(es.mil(A, Mq), r"$\sqrt{138}$", n=4, style="eLblO", pref=180)
+f.label((5.0, 3.2, 0), r"$(ABC)$", n=4, style="eLblN", pref=0)
+FIGURES["n1107_projete"] = f.tikz()
+
+# 1105 Q4-Q5 : (AG) orthogonale aux vecteurs BD et BE du plan (BDE), qu'elle coupe en K
+S1 = es.sommets_pave(1, 1, 1)
+f = es.Fig(4.4, uy=(0.32, 0.42))
+f.fill([S1["B"], S1["D"], S1["E"]], "ePlanV")
+es.pave(f, S1, noms=False)
+f.vec(S1["B"], S1["D"]); f.vec(S1["B"], S1["E"])
+f.ligne([S1["E"], S1["D"]], "eRepC", dessus=True)
+K1 = (1 / 3, 1 / 3, 1 / 3)
+f.ligne([S1["A"], K1], "otOrange,line width=1.1pt,dash pattern=on 3.5pt off 2pt", dessus=True)
+f.vec(K1, S1["G"], "eVecO")
+f.point(K1, "ptO")
+nom_pave(f, S1, pref={"D": 180})
+f.label(K1, "$K$", style="eLblO", pref=120, dirs=range(90, 171, 10))
+FIGURES["ex1105_bde"] = f.tikz()
+
+# cours V : volume d'un tétraèdre, hauteur MH issue de M
+f = es.Fig(1.0)
+cadre = [(0, 0, 0), (5.4, 0, 0), (5.4, 4.2, 0), (0, 4.2, 0)]
+es.plan(f, cadre)
+A, B, C = (0.9, 0.8, 0), (4.6, 0.9, 0), (0.9, 3.2, 0)
+H = (2.13, 1.63, 0)
+Mq = (2.13, 1.63, 2.6)
+f.fill([A, B, C], "ePlanV")
+f.ligne([A, B], "eArete"); f.ligne([B, C], "eArete"); f.ligne([C, A], "eArete")
+f.ligne([Mq, A], "eArete"); f.ligne([Mq, B], "eArete"); f.ligne([Mq, C], "eArete")
+f.ligne([Mq, H], "eDroiteOC", dessus=True)
+f.angle_droit(H, A, Mq, 0.25, "eAngleV")
+f.point(A); f.label(A, "$A$", dirs=range(140, 201, 10))
+f.point(B); f.label(B, "$B$", dirs=list(range(300, 360, 10)) + list(range(0, 41, 10)))
+f.point(C); f.label(C, "$C$", dirs=range(120, 211, 10))
+f.point(Mq, "ptO"); f.label(Mq, "$M$", style="eLblO", pref=90)
+f.point(H, "ptO"); f.label(H, "$H$", style="eLblO", dirs=range(-30, 31, 10))
+f.label((5.4, 4.2, 0), r"$(ABC)$", n=4, style="eLblN", pref=0)
+FIGURES["cours_volume"] = f.tikz()
+
+
+# 26/11 : exercice 982, question 7 (projeté orthogonal de O sur le plan médiateur, OH = √6/2)
+def fig_projete_O():
+    f = es.Fig(1.0)
+    plan = [(0.0, 0.0, 0.0), (4.6, 0.0, 0.0), (4.6, 3.2, 0.0), (0.0, 3.2, 0.0)]
+    f.opaque(plan)
+    f.fill(plan, "ePlanV")
+    f.ligne(plan, "eBordV", ferme=True)
+    O, H = (2.3, 1.5, 2.1), (2.3, 1.5, 0.0)
+    f.seg(O, H, "eRep", "eRepC")
+    f.angle_droit(H, O, (3.3, 1.5, 0.0), 0.22, "eAngleV")
+    f.point(O); f.point(H, "ptV")
+    f.label(O, "$O$", pref=90); f.label(H, "$H$", style="eLblV", pref=-90)
+    f.label((2.3, 1.5, 1.05), r"$\frac{\sqrt{6}}{2}$", n=2, h=0.7, style="eLblV", pref=0, dirs=[0, 10, -10])
+    f.label((4.6, 3.2, 0.0), r"$\mathcal{P}$", style="eLblV", pref=20)
+    return f.tikz()
+
+
+FIGURES["n982_projete_O"] = fig_projete_O()

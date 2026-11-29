@@ -1,0 +1,884 @@
+Titre: Espaces préhilbertiens réels
+
+<!-- optitab:1 -->
+::: objectifs
+Reconnaître un produit scalaire (sur $\mathbb{R}^n$, sur les matrices, sur des fonctions ou des polynômes) ; manier la norme associée : identités remarquables, polarisation, inégalités de Cauchy-Schwarz et triangulaire avec leurs cas d’égalité ; déterminer l’orthogonal d’une partie ; utiliser les familles orthogonales et le théorème de Pythagore ; orthonormaliser une famille libre par l’algorithme de Gram-Schmidt ; calculer en base orthonormée ; projeter orthogonalement sur un sous-espace de dimension finie et calculer une distance ; résoudre un problème de meilleure approximation (moindres carrés).
+:::
+
+::: prerequis
+Espaces vectoriels, familles libres, bases, dimension, sommes directes, projecteurs, hyperplans (chapitre « Espaces vectoriels et applications linéaires ») ; transposée d’une matrice (chapitre « Calcul matriciel et systèmes linéaires ») ; trace d’une matrice carrée (chapitre « Matrices ») ; intégrale d’une fonction continue sur un segment, positivité, fonction continue positive d’intégrale nulle (chapitre « Intégration ») ; racines d’un polynôme (chapitre « Polynômes et fractions rationnelles ») ; produit scalaire du plan et de l’espace vu au lycée.
+:::
+
+Au lycée, le produit scalaire de deux vecteurs du plan ou de l’espace sert à calculer des **longueurs**, des **angles**, à reconnaître des **droites perpendiculaires** et à trouver le **point le plus proche** d’un point sur une droite ou un plan. Ce chapitre garde les règles de calcul de ce produit scalaire et les transporte dans tout espace vectoriel réel : des matrices, des fonctions, des polynômes. L’intuition de la dimension $2$ ou $3$ devient alors un outil pour résoudre des problèmes qui n’ont, en apparence, rien de géométrique, comme trouver le polynôme de degré $1$ le plus proche d’une fonction, ou la droite qui passe « au plus près » d’un nuage de points. Le fil est le suivant :
+- un **produit scalaire** est défini par trois règles de calcul ; on en connaît trois exemples de référence ;
+- il fournit une **norme** et une **distance**, contrôlées par les inégalités de **Cauchy-Schwarz** et **triangulaire** ;
+- l’**orthogonalité** donne le théorème de **Pythagore** et l’algorithme de **Gram-Schmidt**, qui fabrique des **bases orthonormées**, dans lesquelles tout se calcule comme dans $\mathbb{R}^n$ ;
+- la **projection orthogonale** sur un sous-espace de dimension finie donne le point de ce sous-espace le plus proche d’un vecteur : c’est la clé des problèmes d’**approximation**.
+
+[IMAGE_1]
+
+Dans tout le chapitre, $E$ désigne un $\mathbb{R}$-espace vectoriel.
+
+## I. Produit scalaire
+
+### 1. Du plan à la définition
+
+Dans le plan muni d’un repère orthonormé, le produit scalaire de $\vec{u} = (x, y)$ et $\vec{v} = (x', y')$ est
+$$\vec{u} \cdot \vec{v} = xx' + yy'.$$
+On sait aussi que $\vec{u} \cdot \vec{v} = \|\vec{u}\|\,\|\vec{v}\|\cos\theta$, où $\theta$ est l’angle des deux vecteurs. Par exemple, pour $\vec{u} = (3, 1)$ et $\vec{v} = (1, 2)$ :
+$$\vec{u} \cdot \vec{v} = 3 + 2 = 5,$$
+et $\|\vec{u}\|\,\|\vec{v}\| = \sqrt{10}\,\sqrt{5} = 5\sqrt{2}$ ; donc $\cos\theta = \dfrac{1}{\sqrt{2}}$ et $\theta = \dfrac{\pi}{4}$. Le produit scalaire mesure aussi l’« ombre » de $\vec{v}$ sur la droite de $\vec{u}$ : c’est $\|\vec{u}\|$ multiplié par la mesure algébrique du projeté de $\vec{v}$ sur cette droite.
+
+[IMAGE_2]
+
+Tous les calculs du lycée reposent sur trois règles seulement : le produit scalaire est **symétrique** ($\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}$), **linéaire** par rapport à chaque vecteur, et le carré scalaire $\vec{u} \cdot \vec{u} = \|\vec{u}\|^2$ est **strictement positif** dès que $\vec{u} \ne \vec{0}$. Ce sont ces trois règles que l’on garde.
+
+::: definition Produit scalaire, espace préhilbertien, espace euclidien
+Un **produit scalaire** sur $E$ est une application $\varphi : E \times E \to \mathbb{R}$ qui est :
+- **bilinéaire** : pour tout $y \in E$, $x \mapsto \varphi(x, y)$ est linéaire, et pour tout $x \in E$, $y \mapsto \varphi(x, y)$ est linéaire ;
+- **symétrique** : $\varphi(y, x) = \varphi(x, y)$ pour tous $x, y \in E$ ;
+- **définie positive** : $\varphi(x, x) \ge 0$ pour tout $x \in E$, et $\varphi(x, x) = 0$ seulement si $x = 0_E$.
+
+On note le plus souvent $\varphi(x, y) = \langle x, y \rangle$, ou encore $(x \mid y)$, ou $x \cdot y$.
+- Un $\mathbb{R}$-espace vectoriel muni d’un produit scalaire est un **espace préhilbertien réel**.
+- Un espace préhilbertien réel **de dimension finie** est un **espace euclidien**.
+:::
+
+::: methode Montrer qu’une application est un produit scalaire
+1. **Symétrie** : vérifier que $\varphi(y, x) = \varphi(x, y)$.
+2. **Linéarité à gauche** (la linéarité à droite s’en déduit par symétrie) : vérifier l’égalité $\varphi(\lambda x + x', y) = \lambda\varphi(x, y) + \varphi(x', y)$
+3. **Positivité** : $\varphi(x, x) \ge 0$.
+4. **Caractère défini** : supposer $\varphi(x, x) = 0$ et en déduire $x = 0_E$. C’est presque toujours le seul point délicat.
+:::
+
+::: propriete Premières règles de calcul
+Pour tous $x$, $y$, $x_i$, $y_j$ de $E$ et tous réels $\lambda_i$, $\mu_j$ :
+- $\langle x, 0_E \rangle = \langle 0_E, x \rangle = 0$ ;
+- on développe comme un produit de sommes :
+$$
+\begin{aligned}
+&\Big\langle \sum_{i=1}^{p} \lambda_i x_i, \sum_{j=1}^{q} \mu_j y_j \Big\rangle \\
+&= \sum_{i=1}^{p}\sum_{j=1}^{q} \lambda_i\mu_j \langle x_i, y_j \rangle ;
+\end{aligned}
+$$
+- en particulier :
+$$
+\begin{aligned}
+&\langle x + y, x + y \rangle \\
+&= \langle x, x \rangle + 2\langle x, y \rangle + \langle y, y \rangle.
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : tout vient de la bilinéarité, comme pour une application linéaire.
+- $y \mapsto \langle x, y \rangle$ est linéaire, donc elle envoie $0_E$ sur $0$. De même à gauche.
+- On développe d’abord par linéarité à gauche, puis chaque terme par linéarité à droite.
+- Avec $p = q = 2$ et tous les coefficients égaux à $1$ :
+$$
+\begin{aligned}
+&\langle x + y, x + y \rangle \\
+&= \langle x, x \rangle + \langle x, y \rangle + \langle y, x \rangle + \langle y, y \rangle,
+\end{aligned}
+$$
+et la symétrie regroupe les deux termes du milieu.
+:::
+
+### 2. Les produits scalaires de référence
+
+::: theoreme Produit scalaire canonique de $\mathbb{R}^n$
+Pour $x = (x_1, \dots, x_n)$ et $y = (y_1, \dots, y_n)$ dans $\mathbb{R}^n$, on pose
+$$\langle x, y \rangle = \sum_{i=1}^{n} x_i y_i.$$
+C’est un produit scalaire, le **produit scalaire canonique** de $\mathbb{R}^n$. Si $X$ et $Y$ sont les colonnes des coordonnées de $x$ et $y$, alors, en identifiant une matrice $1 \times 1$ à un réel :
+$$\langle x, y \rangle = X^\top Y.$$
+:::
+
+::: demonstration
+Idée : chaque règle se vérifie coordonnée par coordonnée.
+- La symétrie vient de $x_i y_i = y_i x_i$, la linéarité à gauche de $(\lambda x_i + x'_i)y_i = \lambda x_i y_i + x'_i y_i$.
+- $\langle x, x \rangle = x_1^2 + \cdots + x_n^2 \ge 0$, et une somme de carrés de réels n’est nulle que si chaque carré l’est : $x = 0$.
+- Le produit de la ligne $X^\top$ par la colonne $Y$ est la matrice $1 \times 1$ de coefficient $x_1 y_1 + \cdots + x_n y_n$.
+:::
+
+Pour les matrices, on range les coefficients comme les coordonnées d’un vecteur. Rappelons que la **trace** d’une matrice carrée $C = (c_{i,j})$ est la somme de ses coefficients diagonaux : $\operatorname{tr}(C) = \sum_{j} c_{j,j}$ (chapitre « Matrices »).
+
+::: theoreme Produit scalaire canonique de $\mathcal{M}_{n,p}(\mathbb{R})$
+Pour $A = (a_{i,j})$ et $B = (b_{i,j})$ dans $\mathcal{M}_{n,p}(\mathbb{R})$, on pose
+$$\langle A, B \rangle = \operatorname{tr}\big(A^\top B\big).$$
+Alors $\langle A, B \rangle = \displaystyle\sum_{i=1}^{n}\sum_{j=1}^{p} a_{i,j}\,b_{i,j}$ : c’est un produit scalaire, le **produit scalaire canonique** de $\mathcal{M}_{n,p}(\mathbb{R})$.
+:::
+
+::: demonstration
+Idée : la trace de $A^\top B$ additionne les produits « coefficient par coefficient » ; on retrouve le produit scalaire canonique de $\mathbb{R}^{np}$.
+La matrice $A^\top B$ est carrée d’ordre $p$, et son coefficient diagonal d’indice $(j, j)$ est
+$$
+\begin{aligned}
+\big(A^\top B\big)_{j,j} &= \sum_{i=1}^{n} \big(A^\top\big)_{j,i}\,b_{i,j} \\
+&= \sum_{i=1}^{n} a_{i,j}\,b_{i,j}.
+\end{aligned}
+$$
+En sommant sur $j$, on obtient la formule annoncée. Si l’on range les $np$ coefficients d’une matrice en une liste, c’est exactement le produit scalaire canonique de $\mathbb{R}^{np}$ : les trois règles sont donc vérifiées.
+:::
+
+::: exemple
+Pour $A = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}$ et $B = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$ :
+$$
+\begin{aligned}
+\langle A, B \rangle &= 1 \times 2 + (-1) \times 1 \\
+&\quad + 0 \times 1 + 2 \times 1 = 3.
+\end{aligned}
+$$
+On le vérifie avec la trace : $A^\top B = \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}$, de trace $3$.
+:::
+
+Les fonctions continues sur un segment forment un espace vectoriel de dimension infinie ; une somme de produits $\sum f(t_i)g(t_i)$ « en un très grand nombre de points » devient une intégrale.
+
+::: theoreme Produit scalaire intégral
+Soient $a \lt b$ deux réels. Sur l’espace $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$ des fonctions continues sur $[a\,;b]$, à valeurs réelles,
+$$\langle f, g \rangle = \int_a^b f(t)g(t)\,\mathrm{d}t$$
+est un produit scalaire.
+:::
+
+::: demonstration
+Idée : la bilinéarité et la symétrie viennent de la linéarité de l’intégrale ; le caractère défini est le théorème « continue, positive, d’intégrale nulle ».
+- $fg = gf$ donne la symétrie, et la linéarité de l’intégrale donne $\langle \lambda f + f', g \rangle = \lambda\langle f, g \rangle + \langle f', g \rangle$.
+- $f^2$ est continue et positive, et $a \lt b$ : par positivité de l’intégrale, $\langle f, f \rangle = \int_a^b f^2 \ge 0$.
+- Si $\int_a^b f^2 = 0$, la fonction $f^2$ est continue, positive, d’intégrale nulle sur $[a\,;b]$ : elle est nulle (chapitre « Intégration »). Donc $f = 0$.
+:::
+
+::: attention Les hypothèses comptent
+- **La continuité est indispensable** pour le caractère défini. Sur l’espace des fonctions continues par morceaux sur $[0\,;1]$, la fonction $g$ qui vaut $1$ en $0$ et $0$ ailleurs n’est pas nulle, mais $\int_0^1 g^2 = 0$.
+- **Il faut $a \lt b$** : si $a \gt b$, l’intégrale $\int_a^b f^2$ d’une fonction positive est négative ou nulle, et la positivité est perdue.
+:::
+
+::: exemple Produits scalaires sur $\mathbb{R}[X]$
+- Sur $\mathbb{R}[X]$, $\langle P, Q \rangle = \displaystyle\int_0^1 P(t)Q(t)\,\mathrm{d}t$ est un produit scalaire. La bilinéarité, la symétrie et la positivité se vérifient comme ci-dessus. Si $\int_0^1 P(t)^2\,\mathrm{d}t = 0$, la fonction continue $t \mapsto P(t)^2$, positive, d’intégrale nulle, est nulle sur $[0\,;1]$ : le polynôme $P$ a une infinité de racines, donc $P = 0$.
+- Le même argument vaut sur tout segment $[a\,;b]$ avec $a \lt b$, et avec un **poids** : si $w$ est continue et strictement positive sur $[a\,;b]$, alors $\langle f, g \rangle = \int_a^b f(t)g(t)w(t)\,\mathrm{d}t$ est un produit scalaire sur $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$ et sur $\mathbb{R}[X]$.
+:::
+
+::: remarque D’où vient le mot « préhilbertien » ?
+Un espace préhilbertien qui vérifie une propriété supplémentaire de complétude (étudiée après la classe préparatoire) s’appelle un **espace de Hilbert**, du nom de David Hilbert. Les espaces euclidiens, de dimension finie, portent le nom d’Euclide : leur géométrie est celle du plan et de l’espace.
+:::
+
+## II. Norme associée à un produit scalaire
+
+### 1. Norme et distance
+
+Dans tout ce qui suit, $E$ est un espace préhilbertien réel, de produit scalaire $\langle \cdot, \cdot \rangle$.
+
+::: definition Norme associée, distance
+- La **norme** de $x \in E$ est $\|x\| = \sqrt{\langle x, x \rangle}$ ; elle est bien définie car $\langle x, x \rangle \ge 0$.
+- La **distance** de $x$ à $y$ est $d(x, y) = \|x - y\|$.
+- Un vecteur $x$ est **unitaire** si $\|x\| = 1$. Si $x \ne 0_E$, le vecteur $\dfrac{x}{\|x\|}$ est unitaire : on dit que l’on **normalise** $x$.
+:::
+
+::: propriete Séparation et homogénéité
+Pour tout $x \in E$ et tout réel $\lambda$ :
+- $\|x\| = 0$ si et seulement si $x = 0_E$ ;
+- $\|\lambda x\| = |\lambda|\,\|x\|$.
+:::
+
+::: demonstration
+Idée : on revient au carré scalaire. Le premier point est le caractère défini du produit scalaire. Pour le second, $\|\lambda x\|^2 = \langle \lambda x, \lambda x \rangle = \lambda^2\|x\|^2$, et l’on prend la racine carrée : $\sqrt{\lambda^2} = |\lambda|$.
+:::
+
+::: exemple Normes de référence
+- Dans $\mathbb{R}^n$ canonique, $\|x\| = \sqrt{x_1^2 + \cdots + x_n^2}$ : c’est la longueur usuelle, donnée par le théorème de Pythagore du lycée.
+- Dans $\mathcal{M}_{n,p}(\mathbb{R})$, $\|A\| = \sqrt{\sum_{i,j} a_{i,j}^2} = \sqrt{\operatorname{tr}\big(A^\top A\big)}$. Pour la matrice $A$ de l’exemple précédent, $\|A\|^2 = 1 + 1 + 0 + 4 = 6$.
+- Dans $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$, $\|f - g\| = \sqrt{\int_a^b (f - g)^2}$ mesure un **écart moyen** entre deux fonctions : un écart important sur un tout petit intervalle compte peu, contrairement à l’écart maximal $\max |f - g|$.
+:::
+
+### 2. Identités remarquables et polarisation
+
+::: theoreme Identités remarquables
+Pour tous $x, y \in E$ :
+$$\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2\langle x, y \rangle$$
+$$\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2\langle x, y \rangle$$
+$$\langle x + y, x - y \rangle = \|x\|^2 - \|y\|^2$$
+:::
+
+::: demonstration
+Idée : on développe par bilinéarité, puis on regroupe par symétrie. La première égalité est la dernière règle de calcul du paragraphe I.1 ; la deuxième s’en déduit en remplaçant $y$ par $-y$. Enfin
+$$
+\begin{aligned}
+&\langle x + y, x - y \rangle \\
+&= \langle x, x \rangle - \langle x, y \rangle + \langle y, x \rangle - \langle y, y \rangle \\
+&= \|x\|^2 - \|y\|^2.
+\end{aligned}
+$$
+:::
+
+Dans le plan, la deuxième identité est la formule d’Al-Kashi : dans un triangle de côtés $\|x\|$, $\|y\|$ et $\|x - y\|$, on a $\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2\|x\|\,\|y\|\cos\theta$. La troisième dit que les diagonales d’un parallélogramme dont deux côtés consécutifs ont la même longueur, c’est-à-dire d’un losange, sont perpendiculaires : $\|x\| = \|y\|$ équivaut à $\langle x + y, x - y \rangle = 0$.
+
+::: theoreme Polarisation et identité du parallélogramme
+Pour tous $x, y \in E$ :
+$$\langle x, y \rangle = \frac{1}{2}\Big(\|x + y\|^2 - \|x\|^2 - \|y\|^2\Big)$$
+$$\langle x, y \rangle = \frac{1}{4}\Big(\|x + y\|^2 - \|x - y\|^2\Big)$$
+$$\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2$$
+:::
+
+::: demonstration
+Idée : on combine les deux premières identités remarquables. La première formule est la première identité, résolue en $\langle x, y \rangle$. En soustrayant la deuxième identité de la première, on obtient $\|x + y\|^2 - \|x - y\|^2 = 4\langle x, y \rangle$ ; en les additionnant, on obtient l’identité du parallélogramme.
+:::
+
+[IMAGE_3]
+
+::: retenir À quoi servent ces formules ?
+- La **polarisation** dit que **la norme détermine le produit scalaire** : connaître toutes les longueurs, c’est connaître tous les produits scalaires, donc tous les angles. On l’utilise pour calculer un produit scalaire à partir de normes, ou pour retrouver un produit scalaire dont on ne connaît que la norme.
+- L’**identité du parallélogramme** dit que, dans un parallélogramme, la somme des carrés des diagonales est égale à la somme des carrés des quatre côtés. Une « longueur » qui ne vérifie pas cette identité ne provient d’aucun produit scalaire (exemples en exercice).
+:::
+
+### 3. L’inégalité de Cauchy-Schwarz
+
+Dans le plan, $|\vec{u} \cdot \vec{v}| = \|\vec{u}\|\,\|\vec{v}\|\,|\cos\theta| \le \|\vec{u}\|\,\|\vec{v}\|$, avec égalité si et seulement si les vecteurs sont colinéaires. Dans un espace préhilbertien quelconque, on ne dispose pas d’angle au départ : l’inégalité doit être démontrée à partir des trois règles. Elle permettra ensuite de **définir** un angle.
+
+::: theoreme Inégalité de Cauchy-Schwarz
+Pour tous $x, y \in E$ :
+$$|\langle x, y \rangle| \le \|x\|\,\|y\|,$$
+avec égalité si et seulement si la famille $(x, y)$ est liée.
+:::
+
+::: demonstration
+Idée : la fonction $t \mapsto \|x + ty\|^2$ est un trinôme du second degré qui ne prend que des valeurs positives ; son discriminant est donc négatif ou nul.
+- Si $y = 0_E$, les deux membres sont nuls, et la famille $(x, 0_E)$ est liée : l’énoncé est vrai.
+- Si $y \ne 0_E$, posons, pour $t$ réel, $T(t) = \|x + ty\|^2$. D’après les identités remarquables,
+$$T(t) = \|y\|^2 t^2 + 2\langle x, y \rangle t + \|x\|^2.$$
+C’est un trinôme du second degré, car $\|y\|^2 \gt 0$, et il est positif pour tout réel $t$. S’il avait deux racines distinctes, il serait strictement négatif entre elles : son discriminant est négatif ou nul,
+$$4\langle x, y \rangle^2 - 4\|x\|^2\|y\|^2 \le 0,$$
+d’où $\langle x, y \rangle^2 \le \|x\|^2\|y\|^2$, et l’inégalité en prenant les racines carrées.
+- **Cas d’égalité, avec $y \ne 0_E$.** Si $|\langle x, y \rangle| = \|x\|\,\|y\|$, le discriminant est nul : $T$ a une racine double $t_0$. Alors $\|x + t_0 y\|^2 = 0$, donc $x + t_0 y = 0_E$ et la famille est liée. Réciproquement, si $(x, y)$ est liée avec $y \ne 0_E$, alors $x = \lambda y$ pour un réel $\lambda$, et
+$$|\langle \lambda y, y \rangle| = |\lambda|\,\|y\|^2 = \|\lambda y\|\,\|y\|.$$
+:::
+
+[IMAGE_4]
+
+::: remarque Une seconde lecture de la preuve
+Pour $y \ne 0_E$, le trinôme $T$ atteint son minimum en $t_0 = -\dfrac{\langle x, y \rangle}{\|y\|^2}$, et un calcul direct donne
+$$T(t_0) = \|x\|^2 - \frac{\langle x, y \rangle^2}{\|y\|^2} \ge 0,$$
+ce qui redonne l’inégalité sans parler de discriminant. Géométriquement, $x + t_0 y$ est le vecteur le plus court de la droite affine $\{x + ty \mid t \in \mathbb{R}\}$ : il est orthogonal à $y$. C’est la première apparition de la **projection orthogonale** (partie V).
+:::
+
+::: definition Écart angulaire de deux vecteurs non nuls
+Si $x \ne 0_E$ et $y \ne 0_E$, l’inégalité de Cauchy-Schwarz donne $-1 \le \dfrac{\langle x, y \rangle}{\|x\|\,\|y\|} \le 1$. Il existe donc un unique $\theta \in [0\,;\pi]$ tel que
+$$\cos\theta = \frac{\langle x, y \rangle}{\|x\|\,\|y\|} ;$$
+c’est l’**écart angulaire** de $x$ et $y$.
+:::
+
+::: exemple L’angle de deux fonctions
+Dans $\mathcal{C}\big([0\,;1], \mathbb{R}\big)$ muni de $\langle f, g \rangle = \int_0^1 fg$, notons $u$ la fonction constante égale à $1$ et $v : t \mapsto t$. Alors $\|u\| = 1$,
+$$\langle u, v \rangle = \int_0^1 t\,\mathrm{d}t = \frac{1}{2}$$
+$$\|v\| = \sqrt{\int_0^1 t^2\,\mathrm{d}t} = \frac{1}{\sqrt{3}}$$
+Donc
+$$\cos\theta = \frac{1}{2} \times \sqrt{3} = \frac{\sqrt{3}}{2} :$$
+les deux fonctions font un angle de $\dfrac{\pi}{6}$.
+:::
+
+::: exemple Une inégalité, trois mondes
+- Dans $\mathbb{R}^n$ :
+$$
+\begin{aligned}
+&\Big(\sum_{k=1}^{n} a_k b_k\Big)^2 \\
+&\le \sum_{k=1}^{n} a_k^2 \times \sum_{k=1}^{n} b_k^2.
+\end{aligned}
+$$
+Avec $b = (1, \dots, 1)$ :
+$$\Big(\sum_{k=1}^{n} a_k\Big)^2 \le n\sum_{k=1}^{n} a_k^2,$$
+avec égalité si et seulement si tous les $a_k$ sont égaux : le carré de la moyenne ne dépasse pas la moyenne des carrés.
+- Dans $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$ :
+$$\Big(\int_a^b fg\Big)^2 \le \int_a^b f^2 \times \int_a^b g^2.$$
+C’est l’inégalité démontrée au chapitre « Intégration » par le même trinôme : elle est un cas particulier du théorème.
+- Dans $\mathcal{M}_{n,p}(\mathbb{R})$ :
+$$
+\begin{aligned}
+&\Big(\sum_{i,j} a_{i,j}b_{i,j}\Big)^2 \\
+&\le \sum_{i,j} a_{i,j}^2 \times \sum_{i,j} b_{i,j}^2.
+\end{aligned}
+$$
+:::
+
+::: methode Utiliser l’inégalité de Cauchy-Schwarz
+1. Reconnaître un produit scalaire dans la quantité à majorer : une somme de produits, l’intégrale d’un produit, une trace $\operatorname{tr}\big(A^\top B\big)$.
+2. Choisir les deux vecteurs pour que $\langle x, y \rangle$ soit la quantité à majorer et que $\|x\|$ et $\|y\|$ se calculent. Il est souvent utile de couper un terme en deux facteurs, comme $a_k = \big(a_k\sqrt{w_k}\big) \times \dfrac{1}{\sqrt{w_k}}$ avec $w_k \gt 0$.
+3. Pour le cas d’égalité, écrire que les deux vecteurs sont colinéaires.
+:::
+
+### 4. L’inégalité triangulaire
+
+::: theoreme Inégalité triangulaire
+Pour tous $x, y \in E$ :
+$$\|x + y\| \le \|x\| + \|y\|,$$
+avec égalité si et seulement si $x = 0_E$ ou s’il existe un réel $\lambda \ge 0$ tel que $y = \lambda x$ : les vecteurs sont **colinéaires et de même sens**.
+:::
+
+::: demonstration
+Idée : on compare les carrés des deux membres, positifs, à l’aide de l’identité remarquable et de Cauchy-Schwarz.
+$$
+\begin{aligned}
+\|x + y\|^2 &= \|x\|^2 + \|y\|^2 + 2\langle x, y \rangle \\
+&\le \|x\|^2 + \|y\|^2 + 2\|x\|\,\|y\| \\
+&= \big(\|x\| + \|y\|\big)^2,
+\end{aligned}
+$$
+car $\langle x, y \rangle \le |\langle x, y \rangle| \le \|x\|\,\|y\|$. On conclut en prenant les racines carrées de ces nombres positifs.
+
+**Cas d’égalité.** Il y a égalité si et seulement si $\langle x, y \rangle = \|x\|\,\|y\|$. Si $x = 0_E$, c’est vrai. Si $x \ne 0_E$ :
+- si $\langle x, y \rangle = \|x\|\,\|y\|$, on est dans le cas d’égalité de Cauchy-Schwarz : $y = \lambda x$ pour un réel $\lambda$, et $\langle x, \lambda x \rangle = \lambda\|x\|^2$ doit valoir $\|x\|\,\|\lambda x\| = |\lambda|\,\|x\|^2$ ; donc $\lambda = |\lambda| \ge 0$ ;
+- réciproquement, si $y = \lambda x$ avec $\lambda \ge 0$, alors $\langle x, y \rangle = \lambda\|x\|^2 = \|x\|\,\|y\|$.
+:::
+
+[IMAGE_5]
+
+::: propriete Conséquences
+Pour tous $x, y, z \in E$ :
+- $\big|\,\|x\| - \|y\|\,\big| \le \|x - y\|$ ;
+- $d(x, z) \le d(x, y) + d(y, z)$.
+
+Avec la séparation et l’homogénéité, l’inégalité triangulaire fait de $x \mapsto \|x\|$ une **norme** sur $E$ : c’est la **norme associée** au produit scalaire.
+:::
+
+::: demonstration
+Idée : on applique l’inégalité triangulaire à des vecteurs bien choisis.
+- On écrit $x = (x - y) + y$ :
+$$\|x\| \le \|x - y\| + \|y\|,$$
+donc $\|x\| - \|y\| \le \|x - y\|$ ; en échangeant $x$ et $y$, $\|y\| - \|x\| \le \|y - x\| = \|x - y\|$.
+- $x - z = (x - y) + (y - z)$, donc $\|x - z\| \le \|x - y\| + \|y - z\|$.
+:::
+
+## III. Orthogonalité
+
+### 1. Vecteurs orthogonaux, orthogonal d’une partie
+
+Dans le plan, deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul. On prend cette propriété comme définition.
+
+::: definition Vecteurs orthogonaux, orthogonal d’une partie
+- Deux vecteurs $x$ et $y$ de $E$ sont **orthogonaux** si $\langle x, y \rangle = 0$ ; on note $x \perp y$.
+- Soit $A$ une partie de $E$. L’**orthogonal** de $A$ est l’ensemble des vecteurs orthogonaux à **tous** les vecteurs de $A$ :
+$$A^\perp = \{x \in E \mid \forall a \in A,\ \langle x, a \rangle = 0\}.$$
+- Deux parties $A$ et $B$ sont **orthogonales** si tout vecteur de $A$ est orthogonal à tout vecteur de $B$, c’est-à-dire si $B \subset A^\perp$.
+:::
+
+::: exemple
+- Le vecteur nul est orthogonal à tout vecteur, et c’est le seul vecteur orthogonal à lui-même, car $\langle x, x \rangle = 0$ impose $x = 0_E$. Donc $\{0_E\}^\perp = E$ et $E^\perp = \{0_E\}$.
+- Dans $\mathcal{C}\big([-1\,;1], \mathbb{R}\big)$ muni de $\langle f, g \rangle = \int_{-1}^{1} fg$, une fonction **paire** et une fonction **impaire** sont orthogonales : leur produit est impair, donc d’intégrale nulle sur un segment centré en $0$.
+- Dans $\mathcal{C}\big([0\,;2\pi], \mathbb{R}\big)$ muni de $\langle f, g \rangle = \int_0^{2\pi} fg$, les fonctions $\cos$ et $\sin$ sont orthogonales :
+$$
+\begin{aligned}
+\int_0^{2\pi} \cos(t)\sin(t)\,\mathrm{d}t &= \frac{1}{2}\int_0^{2\pi} \sin(2t)\,\mathrm{d}t \\
+&= 0.
+\end{aligned}
+$$
+:::
+
+[IMAGE_6]
+
+::: theoreme Propriétés de l’orthogonal
+Soient $A$ et $B$ deux parties de $E$, et $F$ un sous-espace vectoriel de $E$.
+1. $A^\perp$ est un **sous-espace vectoriel** de $E$, même si $A$ n’en est pas un.
+2. Si $A \subset B$, alors $B^\perp \subset A^\perp$.
+3. $A^\perp = \operatorname{Vect}(A)^\perp$.
+4. $F \cap F^\perp = \{0_E\}$.
+5. $F \subset \big(F^\perp\big)^\perp$.
+:::
+
+::: demonstration
+Idée : être orthogonal à un vecteur $a$, c’est appartenir au noyau de la forme linéaire $\varphi_a : x \mapsto \langle x, a \rangle$.
+1. $A^\perp$ est l’intersection des noyaux $\operatorname{Ker}\varphi_a$ pour $a \in A$ (et $A^\perp = E$ si $A$ est vide) : c’est une intersection de sous-espaces, donc un sous-espace.
+2. Un vecteur orthogonal à tous les vecteurs de $B$ l’est en particulier à tous ceux de $A$.
+3. Comme $A \subset \operatorname{Vect}(A)$, le point 2 donne $\operatorname{Vect}(A)^\perp \subset A^\perp$. Réciproquement, si $x \in A^\perp$, la forme linéaire $y \mapsto \langle x, y \rangle$ s’annule sur $A$, donc sur toute combinaison linéaire de vecteurs de $A$ : $x \in \operatorname{Vect}(A)^\perp$.
+4. Un vecteur $x$ de $F \cap F^\perp$ est orthogonal à lui-même, car $x \in F$ : $x = 0_E$.
+5. Tout vecteur de $F$ est orthogonal à tout vecteur de $F^\perp$, par définition de $F^\perp$.
+:::
+
+::: methode Calculer l’orthogonal d’un sous-espace engendré
+Si $F = \operatorname{Vect}(f_1, \dots, f_p)$, alors, d’après le point 3,
+$$
+\begin{aligned}
+&x \in F^\perp \\
+&\iff \langle x, f_1 \rangle = \cdots = \langle x, f_p \rangle = 0 :
+\end{aligned}
+$$
+il suffit d’écrire **une équation par vecteur générateur** et de résoudre le système linéaire obtenu.
+:::
+
+::: exemple Une droite et un plan de $\mathbb{R}^3$
+Dans $\mathbb{R}^3$ canonique, soit $D = \operatorname{Vect}(u)$ avec $u = (1, 2, 3)$. Un vecteur $(x, y, z)$ appartient à $D^\perp$ si et seulement si
+$$x + 2y + 3z = 0 :$$
+$D^\perp$ est le plan $P$ d’équation $x + 2y + 3z = 0$, dont les coefficients sont les coordonnées de $u$. Réciproquement, $P = \operatorname{Vect}(a, b)$ avec $a = (2, -1, 0)$ et $b = (3, 0, -1)$, et $(x, y, z) \in P^\perp$ équivaut à $2x - y = 0$ et $3x - z = 0$, soit $(x, y, z) = x(1, 2, 3)$ : $P^\perp = D$.
+:::
+
+[IMAGE_7]
+
+Au chapitre « Espaces vectoriels et applications linéaires », on a montré que $\mathbb{R}^3 = P \oplus \operatorname{Vect}\big((1, 1, 1)\big)$ : la droite $\operatorname{Vect}\big((1, 1, 1)\big)$ est **un** supplémentaire de $P$ parmi une infinité. La droite $D$ est un supplémentaire très particulier : c’est le seul qui soit **orthogonal** à $P$ (partie V).
+
+### 2. Familles orthogonales et orthonormées
+
+::: definition Famille orthogonale, famille orthonormée
+Une famille $(x_i)_{i \in I}$ de vecteurs de $E$ est :
+- **orthogonale** si ses vecteurs sont deux à deux orthogonaux : $\langle x_i, x_j \rangle = 0$ pour tous $i \ne j$ ;
+- **orthonormée** (ou **orthonormale**) si elle est orthogonale et formée de vecteurs unitaires :
+$$\langle e_i, e_j \rangle = \delta_{i,j},$$
+où $\delta_{i,j}$ vaut $1$ si $i = j$ et $0$ sinon (symbole de Kronecker).
+:::
+
+::: exemple
+- La base canonique de $\mathbb{R}^n$ est orthonormée pour le produit scalaire canonique.
+- Les matrices élémentaires $E_{i,j}$ forment une base orthonormée de $\mathcal{M}_{n,p}(\mathbb{R})$ : $\langle E_{i,j}, E_{k,l} \rangle$ est la somme des produits des coefficients de même place ; elle vaut $1$ si $(i, j) = (k, l)$ et $0$ sinon.
+- Dans $\mathcal{C}\big([0\,;2\pi], \mathbb{R}\big)$ muni de $\langle f, g \rangle = \int_0^{2\pi} fg$, notons $c_k : t \mapsto \cos(kt)$ et $s_k : t \mapsto \sin(kt)$. Pour $n \ge 1$, la famille $(c_0, c_1, s_1, \dots, c_n, s_n)$ est **orthogonale**, avec $\|c_0\|^2 = 2\pi$ et $\|c_k\|^2 = \|s_k\|^2 = \pi$ pour $k \ge 1$. Par exemple, pour $k \ne l$, on linéarise :
+$$
+\begin{aligned}
+&\cos(kt)\cos(lt) \\
+&= \tfrac{1}{2}\big(\cos((k - l)t) + \cos((k + l)t)\big),
+\end{aligned}
+$$
+et l’intégrale sur $[0\,;2\pi]$ de $\cos(mt)$, pour un entier $m \ne 0$, est nulle. Les autres produits se traitent de la même façon.
+:::
+
+::: theoreme Une famille orthogonale de vecteurs non nuls est libre
+Si $(x_1, \dots, x_p)$ est une famille orthogonale de vecteurs **non nuls**, elle est libre. En particulier, une famille orthonormée est libre.
+:::
+
+::: demonstration
+Idée : on « isole » chaque coefficient en faisant le produit scalaire de la relation avec un vecteur de la famille. Supposons $\lambda_1 x_1 + \cdots + \lambda_p x_p = 0_E$. Pour $j \in \{1, \dots, p\}$, le produit scalaire avec $x_j$ donne
+$$\sum_{i=1}^{p} \lambda_i\langle x_i, x_j \rangle = \lambda_j\|x_j\|^2 = 0,$$
+car tous les autres termes sont nuls. Comme $x_j \ne 0_E$, $\|x_j\|^2 \ne 0$, donc $\lambda_j = 0$.
+:::
+
+::: retenir À quoi sert ce théorème ?
+- Il prouve la liberté **sans résoudre de système** : la famille $(c_0, c_1, s_1, \dots, c_n, s_n)$ de l’exemple précédent est libre, ce qui serait pénible à établir autrement.
+- Dans un espace euclidien de dimension $n$, une famille orthogonale de vecteurs non nuls a au plus $n$ vecteurs, et une famille orthonormée de $n$ vecteurs est une **base**.
+:::
+
+### 3. Le théorème de Pythagore
+
+::: theoreme Théorème de Pythagore
+- Pour tous $x, y \in E$ :
+$$x \perp y \iff \|x + y\|^2 = \|x\|^2 + \|y\|^2.$$
+- Si $(x_1, \dots, x_p)$ est une famille orthogonale :
+$$
+\begin{aligned}
+&\|x_1 + \cdots + x_p\|^2 \\
+&= \|x_1\|^2 + \cdots + \|x_p\|^2.
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : on développe le carré de la norme ; les « doubles produits » disparaissent exactement quand les vecteurs sont orthogonaux.
+- L’identité remarquable $\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2\langle x, y \rangle$ donne l’équivalence.
+- Pour $p$ vecteurs, on développe par bilinéarité :
+$$
+\begin{aligned}
+\Big\|\sum_{i=1}^{p} x_i\Big\|^2 &= \sum_{i=1}^{p}\sum_{j=1}^{p} \langle x_i, x_j \rangle \\
+&= \sum_{i=1}^{p} \|x_i\|^2,
+\end{aligned}
+$$
+car les termes $\langle x_i, x_j \rangle$ avec $i \ne j$ sont nuls.
+:::
+
+[IMAGE_8]
+
+::: attention Pour trois vecteurs, la réciproque est fausse
+Dans $\mathbb{R}^2$, avec $x_1 = (1, 0)$, $x_2 = (0, 1)$ et $x_3 = (1, -1)$ : $\|x_1 + x_2 + x_3\|^2 = \|(2, 0)\|^2 = 4$, et la somme des $\|x_i\|^2$ vaut aussi $1 + 1 + 2 = 4$. Pourtant, $\langle x_1, x_3 \rangle = 1$ : la famille n’est pas orthogonale. Les doubles produits se compensent sans être tous nuls.
+:::
+
+::: exemple
+Dans $\mathcal{C}\big([0\,;2\pi], \mathbb{R}\big)$, comme $\cos \perp \sin$ :
+$$
+\begin{aligned}
+\|\cos{} + \sin\|^2 &= \|\cos\|^2 + \|\sin\|^2 \\
+&= \pi + \pi = 2\pi.
+\end{aligned}
+$$
+On le vérifie directement : $(\cos t + \sin t)^2 = 1 + \sin(2t)$, dont l’intégrale sur $[0\,;2\pi]$ vaut $2\pi$.
+:::
+
+### 4. L’algorithme d’orthonormalisation de Gram-Schmidt
+
+Une famille orthonormée facilite tous les calculs (partie IV). Comment en fabriquer une à partir d’une famille libre quelconque ? Dans le plan, partons de deux vecteurs non colinéaires $v_1$ et $v_2$.
+- On garde la direction de $v_1$ et on la normalise : $e_1 = \dfrac{v_1}{\|v_1\|}$.
+- On retire de $v_2$ son « ombre » $\langle v_2, e_1 \rangle e_1$ sur la droite de $e_1$ : le vecteur $w_2 = v_2 - \langle v_2, e_1 \rangle e_1$ est orthogonal à $e_1$, car
+$$\langle w_2, e_1 \rangle = \langle v_2, e_1 \rangle - \langle v_2, e_1 \rangle\|e_1\|^2 = 0.$$
+- On normalise : $e_2 = \dfrac{w_2}{\|w_2\|}$.
+
+[IMAGE_9]
+
+Dans l’espace, on recommence avec un troisième vecteur $v_3$ : on lui retire son ombre sur le plan $\operatorname{Vect}(e_1, e_2)$, c’est-à-dire $\langle v_3, e_1 \rangle e_1 + \langle v_3, e_2 \rangle e_2$, puis on normalise.
+
+[IMAGE_10]
+
+::: theoreme Algorithme de Gram-Schmidt
+Soit $(v_1, \dots, v_p)$ une famille **libre** de $E$. Il existe une unique famille orthonormée $(e_1, \dots, e_p)$ telle que, pour tout $k \in \{1, \dots, p\}$ :
+- $\operatorname{Vect}(e_1, \dots, e_k) = \operatorname{Vect}(v_1, \dots, v_k)$ ;
+- $\langle e_k, v_k \rangle \gt 0$.
+
+Elle se construit de proche en proche : $e_k = \dfrac{w_k}{\|w_k\|}$, où
+$$w_k = v_k - \sum_{i=1}^{k-1} \langle v_k, e_i \rangle\, e_i.$$
+:::
+
+::: demonstration
+Idée : on construit les $e_k$ par récurrence ; à chaque étape, $w_k$ est orthogonal aux vecteurs déjà construits, et il n’est pas nul car $v_k$ n’est pas combinaison linéaire des vecteurs précédents.
+Notons $F_k = \operatorname{Vect}(v_1, \dots, v_k)$, et $F_0 = \{0_E\}$.
+
+**Existence.** Comme la famille est libre, $v_1 \ne 0_E$ et $e_1 = \dfrac{v_1}{\|v_1\|}$ convient. Supposons construits $e_1, \dots, e_{k-1}$, orthonormés, avec $\operatorname{Vect}(e_1, \dots, e_{k-1}) = F_{k-1}$, et définissons $w_k$ comme dans l’énoncé.
+- Pour $j \lt k$, comme $\langle e_i, e_j \rangle = \delta_{i,j}$ :
+$$
+\begin{aligned}
+\langle w_k, e_j \rangle &= \langle v_k, e_j \rangle - \sum_{i=1}^{k-1} \langle v_k, e_i \rangle\langle e_i, e_j \rangle \\
+&= \langle v_k, e_j \rangle - \langle v_k, e_j \rangle = 0.
+\end{aligned}
+$$
+- $w_k \ne 0_E$ : sinon $v_k$ appartiendrait à $\operatorname{Vect}(e_1, \dots, e_{k-1}) = F_{k-1}$, ce qui contredit la liberté de la famille $(v_1, \dots, v_k)$.
+- Le vecteur $e_k = \dfrac{w_k}{\|w_k\|}$ est donc unitaire et orthogonal à $e_1, \dots, e_{k-1}$. Il appartient à $F_k$, car $w_k$ est combinaison de $v_k$ et de vecteurs de $F_{k-1}$ ; et $v_k = w_k + \sum_{i \lt k} \langle v_k, e_i \rangle e_i$ appartient à $\operatorname{Vect}(e_1, \dots, e_k)$. Ainsi $\operatorname{Vect}(e_1, \dots, e_k) = F_k$.
+- Enfin, comme $\langle e_k, e_i \rangle = 0$ pour $i \lt k$ :
+$$
+\begin{aligned}
+\langle e_k, v_k \rangle &= \langle e_k, w_k \rangle \\
+&\quad + \sum_{i \lt k} \langle v_k, e_i \rangle\langle e_k, e_i \rangle \\
+&= \|w_k\| \gt 0.
+\end{aligned}
+$$
+
+**Unicité.** Soit $(e'_1, \dots, e'_p)$ une autre famille qui convient ; montrons par récurrence que $e'_k = e_k$. Supposons $e'_i = e_i$ pour $i \lt k$. Le vecteur $e'_k$ appartient à $F_k = F_{k-1} \oplus \operatorname{Vect}(w_k)$, donc s’écrit $e'_k = f + \lambda w_k$ avec $f \in F_{k-1}$. Il est orthogonal à $e_1, \dots, e_{k-1}$, donc à $F_{k-1}$, de même que $w_k$ : alors $f = e'_k - \lambda w_k$ appartient à $F_{k-1} \cap F_{k-1}^\perp = \{0_E\}$. Donc $e'_k = \lambda w_k$, avec $|\lambda|\,\|w_k\| = 1$ ; et $\langle e'_k, v_k \rangle = \lambda\|w_k\|^2 \gt 0$ impose $\lambda \gt 0$. Ainsi $e'_k = \dfrac{w_k}{\|w_k\|} = e_k$.
+:::
+
+::: methode Mener un calcul de Gram-Schmidt sans erreur
+- Travailler avec les vecteurs **non normalisés** $w_k$, sans racines carrées : on vérifie que
+$$w_k = v_k - \sum_{i=1}^{k-1} \frac{\langle v_k, w_i \rangle}{\|w_i\|^2}\, w_i,$$
+puisque $\langle v_k, e_i \rangle e_i = \dfrac{\langle v_k, w_i \rangle}{\|w_i\|^2}w_i$. On ne normalise qu’à la fin.
+- Vérifier chaque orthogonalité au fur et à mesure : un produit scalaire nul se contrôle en une ligne.
+- On peut multiplier un $w_k$ par un réel **strictement positif** pour chasser les fractions : cela ne change pas $e_k$.
+:::
+
+::: exemple Dans $\mathbb{R}^3$
+Orthonormalisons $v_1 = (1, 2, 2)$, $v_2 = (1, 1, 0)$ et $v_3 = (1, 0, 0)$, famille libre de $\mathbb{R}^3$ canonique.
+- $w_1 = v_1$, et $\|w_1\|^2 = 9$.
+- $\langle v_2, w_1 \rangle = 3$, donc
+$$w_2 = (1, 1, 0) - \tfrac{3}{9}(1, 2, 2) = \left(\tfrac{2}{3}, \tfrac{1}{3}, -\tfrac{2}{3}\right),$$
+de norme $1$. Contrôle : $\langle w_2, w_1 \rangle = \frac{2}{3} + \frac{2}{3} - \frac{4}{3} = 0$.
+- $\langle v_3, w_1 \rangle = 1$ et $\langle v_3, w_2 \rangle = \dfrac{2}{3}$, donc
+$$
+\begin{aligned}
+w_3 &= (1, 0, 0) - \tfrac{1}{9}(1, 2, 2) - \tfrac{2}{3}w_2 \\
+&= \left(\tfrac{4}{9}, -\tfrac{4}{9}, \tfrac{2}{9}\right),
+\end{aligned}
+$$
+de norme $\dfrac{2}{3}$. Contrôle : $\langle w_3, w_1 \rangle = \frac{4}{9} - \frac{8}{9} + \frac{4}{9} = 0$ et $\langle w_3, w_2 \rangle = \frac{8}{27} - \frac{4}{27} - \frac{4}{27} = 0$.
+
+En normalisant, on obtient la base orthonormée $(e_1, e_2, e_3)$ :
+$$e_1 = \tfrac{1}{3}(1, 2, 2)$$
+$$e_2 = \tfrac{1}{3}(2, 1, -2)$$
+$$e_3 = \tfrac{1}{3}(2, -2, 1)$$
+:::
+
+L’algorithme se programme directement. Le programme ci-dessous calcule les vecteurs $w_k$ en fractions exactes et affiche chacun d’eux avec le carré de sa norme.
+
+```python
+from fractions import Fraction
+
+def ps(u, v):
+    return sum(a * b for a, b
+               in zip(u, v))
+
+def gram_schmidt(vs):
+    ws = []
+    for v in vs:
+        w = list(map(Fraction, v))
+        for u in ws:
+            k = ps(v, u) / ps(u, u)
+            w = [a - k * b for a, b
+                 in zip(w, u)]
+        ws.append(w)
+    return ws
+
+vs = [(1, 2, 2), (1, 1, 0),
+      (1, 0, 0)]
+for w in gram_schmidt(vs):
+    print(*w, "|", ps(w, w))
+```
+
+```console
+1 2 2 | 9
+2/3 1/3 -2/3 | 1
+4/9 -4/9 2/9 | 4/9
+```
+
+## IV. Bases orthonormées
+
+### 1. Existence
+
+::: theoreme Existence de bases orthonormées
+Tout espace euclidien $E \ne \{0_E\}$ possède une base orthonormée.
+:::
+
+::: demonstration
+Idée : on orthonormalise une base. $E$ est de dimension finie $n \ge 1$, donc possède une base $(v_1, \dots, v_n)$. L’algorithme de Gram-Schmidt fournit une famille orthonormée $(e_1, \dots, e_n)$ qui engendre $\operatorname{Vect}(v_1, \dots, v_n) = E$ : c’est une base orthonormée.
+:::
+
+::: theoreme Théorème de la base orthonormée incomplète
+Dans un espace euclidien $E$ de dimension $n$, toute famille orthonormée $(e_1, \dots, e_p)$ peut être complétée en une base orthonormée $(e_1, \dots, e_p, e_{p+1}, \dots, e_n)$ de $E$.
+:::
+
+::: demonstration
+Idée : on complète d’abord en une base quelconque, puis on orthonormalise ; l’algorithme ne modifie pas les vecteurs qui sont déjà orthonormés.
+La famille $(e_1, \dots, e_p)$ est libre ; d’après le théorème de la base incomplète, on la complète en une base $(e_1, \dots, e_p, v_{p+1}, \dots, v_n)$ de $E$. Appliquons-lui l’algorithme de Gram-Schmidt. Pour $k \le p$, par récurrence, les vecteurs déjà construits sont $e_1, \dots, e_{k-1}$, et
+$$w_k = e_k - \sum_{i=1}^{k-1} \langle e_k, e_i \rangle e_i = e_k,$$
+de norme $1$ : l’algorithme renvoie $e_k$. Il fournit donc une base orthonormée de $E$ qui commence par $e_1, \dots, e_p$.
+:::
+
+### 2. Calculs dans une base orthonormée
+
+::: theoreme Coordonnées, produit scalaire et norme dans une base orthonormée
+Soit $(e_1, \dots, e_n)$ une base orthonormée de $E$. Pour tous $x, y \in E$ :
+$$x = \sum_{i=1}^{n} \langle x, e_i \rangle\, e_i.$$
+En notant $x_i = \langle x, e_i \rangle$ et $y_i = \langle y, e_i \rangle$ les coordonnées de $x$ et de $y$, et $X$, $Y$ leurs colonnes :
+$$\langle x, y \rangle = \sum_{i=1}^{n} x_i y_i = X^\top Y$$
+$$\|x\|^2 = \sum_{i=1}^{n} x_i^2$$
+:::
+
+::: demonstration
+Idée : on fait le produit scalaire de la décomposition de $x$ avec chaque vecteur de base.
+Écrivons $x = \sum_{k} \lambda_k e_k$. Alors $\langle x, e_i \rangle = \sum_{k} \lambda_k\langle e_k, e_i \rangle = \lambda_i$ : la $i$-ième coordonnée de $x$ est $\langle x, e_i \rangle$. Ensuite, par bilinéarité,
+$$\langle x, y \rangle = \sum_{i=1}^{n}\sum_{j=1}^{n} x_i y_j\langle e_i, e_j \rangle = \sum_{i=1}^{n} x_i y_i,$$
+et le cas $y = x$ donne la norme.
+:::
+
+::: retenir À quoi servent les bases orthonormées ?
+- Dans une base orthonormée, une coordonnée se calcule par **un seul produit scalaire**, sans résoudre de système.
+- Une fois une base orthonormée choisie, **tout espace euclidien de dimension $n$ calcule comme $\mathbb{R}^n$ canonique** : produits scalaires et normes s’obtiennent par les formules de $\mathbb{R}^n$ appliquées aux coordonnées.
+:::
+
+::: exemple
+Avec la base orthonormée $(e_1, e_2, e_3)$ obtenue par Gram-Schmidt au paragraphe III.4, prenons $x = (0, 3, 0)$. Ses coordonnées s’obtiennent par trois produits scalaires, sans système à résoudre :
+$$\langle x, e_1 \rangle = \frac{0 + 6 + 0}{3} = 2$$
+$$\langle x, e_2 \rangle = \frac{0 + 3 + 0}{3} = 1$$
+$$\langle x, e_3 \rangle = \frac{0 - 6 + 0}{3} = -2$$
+Donc $x = 2e_1 + e_2 - 2e_3$, ce que l’on vérifie :
+$$
+\begin{aligned}
+&\tfrac{2}{3}(1, 2, 2) + \tfrac{1}{3}(2, 1, -2) - \tfrac{2}{3}(2, -2, 1) \\
+&= \tfrac{1}{3}(0, 9, 0) = (0, 3, 0).
+\end{aligned}
+$$
+La norme se lit sur ces coordonnées : $2^2 + 1^2 + (-2)^2 = 9$, qui est bien $\|x\|^2 = 3^2$.
+:::
+
+[IMAGE_11]
+
+::: attention Seulement dans une base orthonormée
+Dans $\mathbb{R}^2$ canonique, la base $f_1 = (1, 0)$, $f_2 = (1, 1)$ n’est pas orthonormée. Le vecteur $x = f_2$ a pour coordonnées $(0, 1)$ et $y = f_1$ a pour coordonnées $(1, 0)$ : la formule $\sum x_i y_i$ donnerait $0$, alors que $\langle f_2, f_1 \rangle = 1$. De même, les coordonnées de $x$ ne sont pas $\langle x, f_1 \rangle$ et $\langle x, f_2 \rangle$.
+:::
+
+## V. Projection orthogonale sur un sous-espace de dimension finie
+
+### 1. Le supplémentaire orthogonal
+
+Dans l’espace, un plan a une infinité de supplémentaires : toutes les droites qui ne sont pas contenues dans ce plan. Mais une seule de ces droites lui est **perpendiculaire**. Ce supplémentaire privilégié existe dès que le sous-espace est de dimension finie.
+
+[IMAGE_12]
+
+::: theoreme Supplémentaire orthogonal
+Soit $F$ un sous-espace vectoriel **de dimension finie** de l’espace préhilbertien $E$. Alors
+$$E = F \oplus F^\perp,$$
+et $F^\perp$ est le seul supplémentaire de $F$ qui soit orthogonal à $F$ : on l’appelle le **supplémentaire orthogonal** de $F$. Si $(e_1, \dots, e_p)$ est une base orthonormée de $F$, la décomposition d’un vecteur $x$ est $x = f + (x - f)$, où
+$$f = \sum_{i=1}^{p} \langle x, e_i \rangle e_i \in F$$
+$$x - f \in F^\perp$$
+:::
+
+::: demonstration
+Idée : analyse-synthèse ; la composante sur $F$ est imposée par les produits scalaires avec les vecteurs d’une base orthonormée de $F$.
+- La somme est directe, car $F \cap F^\perp = \{0_E\}$.
+- Si $F = \{0_E\}$, alors $F^\perp = E$ et tout est vrai. Sinon, $F$ muni du produit scalaire de $E$ est un espace euclidien : il possède une base orthonormée $(e_1, \dots, e_p)$.
+- **Analyse.** Si $x = f + g$ avec $f \in F$ et $g \in F^\perp$, alors $\langle x, e_i \rangle = \langle f, e_i \rangle + 0$ ; comme $(e_i)$ est une base orthonormée de $F$, $f = \sum_i \langle f, e_i \rangle e_i = \sum_i \langle x, e_i \rangle e_i$.
+- **Synthèse.** Posons $f = \sum_i \langle x, e_i \rangle e_i$, qui appartient à $F$, et $g = x - f$. Pour tout $j$, $\langle g, e_j \rangle = \langle x, e_j \rangle - \langle x, e_j \rangle = 0$ : $g$ est orthogonal à $e_1, \dots, e_p$, donc à $\operatorname{Vect}(e_1, \dots, e_p) = F$. Ainsi $x = f + g$ avec $g \in F^\perp$.
+- **Unicité du supplémentaire orthogonal.** Soit $G$ un supplémentaire de $F$ orthogonal à $F$ : alors $G \subset F^\perp$. Si $x \in F^\perp$, écrivons $x = f + g$ avec $f \in F$ et $g \in G$ ; alors $f = x - g$ appartient à $F^\perp$, car $x$ et $g$ y sont, et à $F$ : $f = 0_E$, donc $x = g \in G$. Ainsi $G = F^\perp$.
+:::
+
+::: theoreme En dimension finie
+Si $E$ est euclidien de dimension $n$ et si $F$ est un sous-espace de $E$ :
+$$\dim F^\perp = n - \dim F$$
+$$\big(F^\perp\big)^\perp = F$$
+:::
+
+::: demonstration
+Idée : on compare des dimensions. Comme $E = F \oplus F^\perp$, $\dim F^\perp = n - \dim F$. Appliqué à $F^\perp$, ce résultat donne
+$$
+\begin{aligned}
+\dim\big(F^\perp\big)^\perp &= n - (n - \dim F) \\
+&= \dim F.
+\end{aligned}
+$$
+Comme $F \subset \big(F^\perp\big)^\perp$, l’inclusion et l’égalité des dimensions donnent l’égalité.
+:::
+
+::: attention L’hypothèse « $F$ de dimension finie » est indispensable
+En dimension infinie, l’orthogonal d’un sous-espace peut être trop petit pour être un supplémentaire : il existe des hyperplans $H$ de $\mathcal{C}\big([0\,;1], \mathbb{R}\big)$ tels que $H^\perp = \{0\}$. Un exercice « Approfondissement » de ce chapitre en étudie un.
+:::
+
+### 2. Vecteur normal à un hyperplan
+
+::: theoreme Hyperplans d’un espace euclidien
+Soit $E$ un espace euclidien de dimension $n \ge 1$.
+- Pour tout vecteur $u \ne 0_E$, $\operatorname{Vect}(u)^\perp = \{x \in E \mid \langle x, u \rangle = 0\}$ est un hyperplan de $E$, noté aussi $u^\perp$.
+- Réciproquement, tout hyperplan $H$ de $E$ s’écrit $H = u^\perp$, avec $u \ne 0_E$ unique à un facteur non nul près : un tel $u$ est un **vecteur normal** à $H$.
+- Si $(e_1, \dots, e_n)$ est une base orthonormée de $E$, l’hyperplan d’équation $a_1x_1 + \cdots + a_nx_n = 0$ (avec $(a_1, \dots, a_n) \ne 0$) a pour vecteur normal $u = a_1e_1 + \cdots + a_ne_n$.
+:::
+
+::: demonstration
+Idée : un hyperplan est un noyau de forme linéaire non nulle, et son orthogonal est une droite.
+- $u^\perp$ est le noyau de la forme linéaire $x \mapsto \langle x, u \rangle$, qui n’est pas nulle car elle vaut $\|u\|^2 \ne 0$ en $u$ : c’est un hyperplan.
+- Si $H$ est un hyperplan, $\dim H^\perp = n - (n - 1) = 1$ : $H^\perp = \operatorname{Vect}(u)$ avec $u \ne 0_E$, et $H = \big(H^\perp\big)^\perp = u^\perp$. Les vecteurs normaux à $H$ sont les vecteurs non nuls de $H^\perp = \operatorname{Vect}(u)$, c’est-à-dire les $\lambda u$ avec $\lambda \ne 0$.
+- Dans une base orthonormée, $\langle x, u \rangle = a_1x_1 + \cdots + a_nx_n$.
+:::
+
+Dans $\mathbb{R}^3$ canonique, on retrouve le résultat du lycée : le plan d’équation $ax + by + cz = 0$ a pour vecteur normal $(a, b, c)$. C’est ce que l’on a observé au paragraphe III.1 avec le plan $x + 2y + 3z = 0$ et le vecteur $(1, 2, 3)$.
+
+### 3. Projection orthogonale
+
+::: definition Projection orthogonale
+Soit $F$ un sous-espace de dimension finie de $E$. La **projection orthogonale** sur $F$, notée $p_F$, est le projecteur sur $F$ parallèlement à son supplémentaire orthogonal $F^\perp$. Pour $x \in E$, le vecteur $p_F(x)$ est le **projeté orthogonal** de $x$ sur $F$.
+:::
+
+::: theoreme Caractérisation et expression du projeté orthogonal
+Soit $F$ un sous-espace de dimension finie de $E$, et $x \in E$.
+1. $p_F(x)$ est l’**unique** vecteur $y$ de $F$ tel que $x - y \in F^\perp$. Si $(f_1, \dots, f_p)$ est une base de $F$, il suffit que $\langle x - y, f_i \rangle = 0$ pour tout $i$.
+2. Si $(e_1, \dots, e_p)$ est une base orthonormée de $F$ :
+$$p_F(x) = \sum_{i=1}^{p} \langle x, e_i \rangle\, e_i.$$
+Si $(f_1, \dots, f_p)$ est seulement une base orthogonale de $F$ :
+$$p_F(x) = \sum_{i=1}^{p} \frac{\langle x, f_i \rangle}{\|f_i\|^2}\, f_i.$$
+3. $p_F$ est linéaire, $p_F \circ p_F = p_F$, $\operatorname{Im} p_F = F$ et $\operatorname{Ker} p_F = F^\perp$ ; $\mathrm{id}_E - p_F$ est le projecteur sur $F^\perp$ parallèlement à $F$.
+4. $\|x\|^2 = \|p_F(x)\|^2 + \|x - p_F(x)\|^2$ ; en particulier $\|p_F(x)\| \le \|x\|$.
+:::
+
+::: demonstration
+Idée : tout se lit sur la décomposition $x = p_F(x) + \big(x - p_F(x)\big)$ de $E = F \oplus F^\perp$.
+1. Si $y \in F$ et $x - y \in F^\perp$, alors $x = y + (x - y)$ est la décomposition de $x$ sur $F \oplus F^\perp$ : par unicité, $y = p_F(x)$. Et $x - y$ est orthogonal à $F = \operatorname{Vect}(f_1, \dots, f_p)$ dès qu’il est orthogonal à chaque $f_i$.
+2. La première formule est la décomposition donnée par le théorème du supplémentaire orthogonal. Pour une base orthogonale, on l’applique à la base orthonormée $e_i = \dfrac{f_i}{\|f_i\|}$.
+3. Ce sont les propriétés d’un projecteur (chapitre « Espaces vectoriels et applications linéaires »).
+4. $p_F(x) \in F$ et $x - p_F(x) \in F^\perp$ sont orthogonaux : c’est le théorème de Pythagore.
+:::
+
+::: theoreme Projection sur une droite, sur un hyperplan
+- Soit $D = \operatorname{Vect}(u)$ une droite de $E$ ($u \ne 0_E$). Pour tout $x \in E$ :
+$$p_D(x) = \frac{\langle x, u \rangle}{\|u\|^2}\, u.$$
+- Si $E$ est euclidien et si $H = u^\perp$ est un hyperplan de vecteur normal $u$ :
+$$p_H(x) = x - \frac{\langle x, u \rangle}{\|u\|^2}\, u.$$
+:::
+
+::: demonstration
+Idée : une droite a une base orthogonale à un seul vecteur, et un hyperplan est le supplémentaire orthogonal d’une droite.
+- $(u)$ est une base orthogonale de $D$ : on applique la formule précédente.
+- $H = D^\perp$ et, en dimension finie, $H^\perp = \big(D^\perp\big)^\perp = D$. Donc $p_H$ est le projecteur sur $D^\perp$ parallèlement à $D$, c’est-à-dire $\mathrm{id}_E - p_D$.
+:::
+
+[IMAGE_13]
+
+::: methode Calculer un projeté orthogonal
+1. **Sur une droite ou sur un hyperplan** : les formules précédentes, avec un vecteur directeur ou un vecteur normal.
+2. **Si l’on connaît une base orthonormée, ou orthogonale, de $F$** : la formule du projeté. Sinon, on peut en fabriquer une par Gram-Schmidt.
+3. **Sans base orthogonale** : on cherche $y = \lambda_1 f_1 + \cdots + \lambda_p f_p$ et l’on écrit les $p$ conditions $\langle x - y, f_i \rangle = 0$ ; on obtient un système linéaire de $p$ équations à $p$ inconnues, qui a une unique solution.
+4. **Si $F^\perp$ est plus simple que $F$** (de petite dimension) : $p_F(x) = x - p_{F^\perp}(x)$, lorsque $F^\perp$ est aussi de dimension finie.
+:::
+
+::: exemple Projeter sur un plan de $\mathbb{R}^3$
+Projetons $x = (6, 0, 0)$ sur le plan $P$ d’équation $x + 2y + 3z = 0$, de vecteur normal $u = (1, 2, 3)$, avec $\|u\|^2 = 14$ et $\langle x, u \rangle = 6$ :
+$$
+\begin{aligned}
+p_P(x) &= (6, 0, 0) - \tfrac{6}{14}(1, 2, 3) \\
+&= \left(\tfrac{39}{7}, -\tfrac{6}{7}, -\tfrac{9}{7}\right).
+\end{aligned}
+$$
+Contrôle : $\frac{39}{7} - \frac{12}{7} - \frac{27}{7} = 0$, le projeté est bien dans $P$.
+
+Au chapitre « Espaces vectoriels et applications linéaires », la décomposition sur $P \oplus \operatorname{Vect}\big((1, 1, 1)\big)$ donnait $(6, 0, 0) = (5, -1, -1) + (1, 1, 1)$ : la projection **oblique** sur $P$ envoie $x$ sur $(5, -1, -1)$, à la distance $\|(1, 1, 1)\| = \sqrt{3} \approx 1{,}73$ de $x$. Le projeté orthogonal est à la distance
+$$\left\|\tfrac{3}{7}(1, 2, 3)\right\| = \tfrac{3\sqrt{14}}{7} \approx 1{,}60 :$$
+il est plus proche. Le paragraphe suivant montre que c’est toujours le cas.
+:::
+
+[IMAGE_14]
+
+### 4. Distance à un sous-espace de dimension finie
+
+::: definition Distance à une partie
+Soit $A$ une partie non vide de $E$ et $x \in E$. La **distance** de $x$ à $A$ est
+$$d(x, A) = \inf_{a \in A} \|x - a\|.$$
+Elle existe, car l’ensemble des réels $\|x - a\|$, pour $a \in A$, est non vide et minoré par $0$.
+:::
+
+::: theoreme Le projeté orthogonal réalise la distance
+Soit $F$ un sous-espace de dimension finie de $E$ et $x \in E$. Pour tout $y \in F$ :
+$$
+\begin{aligned}
+\|x - y\|^2 &= \|x - p_F(x)\|^2 \\
+&\quad + \|p_F(x) - y\|^2.
+\end{aligned}
+$$
+Par conséquent, $p_F(x)$ est l’**unique** vecteur de $F$ qui réalise la distance de $x$ à $F$ :
+$$d(x, F) = \|x - p_F(x)\|$$
+$$d(x, F)^2 = \|x\|^2 - \|p_F(x)\|^2$$
+:::
+
+::: demonstration
+Idée : le triangle formé par $x$, $p_F(x)$ et $y$ est rectangle en $p_F(x)$ ; on applique le théorème de Pythagore.
+- $x - y = \big(x - p_F(x)\big) + \big(p_F(x) - y\big)$, avec $x - p_F(x) \in F^\perp$ et $p_F(x) - y \in F$ : ces deux vecteurs sont orthogonaux, et Pythagore donne l’égalité.
+- Donc $\|x - y\| \ge \|x - p_F(x)\|$ pour tout $y \in F$, avec égalité si et seulement si $\|p_F(x) - y\| = 0$, c’est-à-dire $y = p_F(x)$. La borne inférieure est atteinte, en un seul point.
+- La dernière égalité est le point 4 du théorème précédent.
+:::
+
+[IMAGE_15]
+
+::: propriete Distance à une droite, à un hyperplan
+- Pour une droite $D = \operatorname{Vect}(u)$ :
+$$d(x, D)^2 = \|x\|^2 - \frac{\langle x, u \rangle^2}{\|u\|^2}.$$
+- Si $E$ est euclidien et $H = u^\perp$ :
+$$d(x, H) = \frac{|\langle x, u \rangle|}{\|u\|}.$$
+:::
+
+::: demonstration
+Idée : on calcule la norme du projeté, ou celle de la composante orthogonale.
+- $\|p_D(x)\|^2 = \dfrac{\langle x, u \rangle^2}{\|u\|^4}\|u\|^2 = \dfrac{\langle x, u \rangle^2}{\|u\|^2}$, et $d(x, D)^2 = \|x\|^2 - \|p_D(x)\|^2$.
+- $x - p_H(x) = \dfrac{\langle x, u \rangle}{\|u\|^2}\,u$, de norme $\dfrac{|\langle x, u \rangle|}{\|u\|}$.
+:::
+
+[IMAGE_16]
+
+::: exemple
+La distance de $x = (6, 0, 0)$ au plan $P$ d’équation $x + 2y + 3z = 0$ est $\dfrac{|6|}{\sqrt{14}} = \dfrac{3\sqrt{14}}{7}$, comme on l’a trouvé plus haut. Dans $\mathbb{R}^3$, on retrouve la formule du lycée : la distance de $(x_0, y_0, z_0)$ au plan d’équation $ax + by + cz = 0$ est $\dfrac{|ax_0 + by_0 + cz_0|}{\sqrt{a^2 + b^2 + c^2}}$.
+:::
+
+### 5. Approximation : minimiser une somme ou une intégrale de carrés
+
+Beaucoup de problèmes demandent de rendre **le plus petit possible** une somme de carrés ou l’intégrale d’un carré : trouver le polynôme de degré $1$ le plus proche d’une fonction, la droite qui passe au plus près de points de mesure… Lorsque la quantité à minimiser est le carré d’une distance à un sous-espace de dimension finie, le théorème précédent donne d’un coup l’existence, l’unicité et le calcul de la solution.
+
+::: methode Reconnaître une distance et projeter
+1. Écrire la quantité à minimiser sous la forme $\|x - y\|^2$, où $y$ parcourt un sous-espace $F$ **de dimension finie** : préciser l’espace $E$, le produit scalaire, le vecteur $x$ et le sous-espace $F$.
+2. Le minimum est $d(x, F)^2$ ; il est atteint en un seul point, $y = p_F(x)$.
+3. Calculer $p_F(x)$ par les conditions d’orthogonalité $\langle x - y, f_i \rangle = 0$, ou dans une base orthonormée de $F$.
+4. Calculer le minimum par $\|x - p_F(x)\|^2$, ou par $\|x\|^2 - \|p_F(x)\|^2$.
+:::
+
+::: exemple La constante la plus proche : la valeur moyenne
+Soit $f$ continue sur $[a\,;b]$. On cherche le réel $c$ qui minimise $\int_a^b \big(f(t) - c\big)^2\,\mathrm{d}t$. Dans $E = \mathcal{C}\big([a\,;b], \mathbb{R}\big)$ muni de $\langle g, h \rangle = \int_a^b gh$, c’est le carré de la distance de $f$ à la fonction constante $c$ : on projette $f$ sur la droite $F$ des fonctions constantes, engendrée par la fonction constante $\mathbf{1}$, avec $\|\mathbf{1}\|^2 = b - a$.
+$$c = \frac{\langle f, \mathbf{1} \rangle}{\|\mathbf{1}\|^2} = \frac{1}{b - a}\int_a^b f(t)\,\mathrm{d}t :$$
+c’est la **valeur moyenne** de $f$ sur $[a\,;b]$. Par exemple, pour $f(t) = t^2$ sur $[0\,;1]$, $c = \dfrac{1}{3}$, et le minimum vaut
+$$\|f\|^2 - \|p_F(f)\|^2 = \frac{1}{5} - \frac{1}{9} = \frac{4}{45}.$$
+:::
+
+[IMAGE_17]
+
+::: remarque Les moindres carrés
+On mesure $n$ couples de valeurs $(x_1, y_1), \dots, (x_n, y_n)$ et l’on cherche la droite d’équation $y = ax + b$ qui passe « au plus près » des points, au sens où la somme des carrés des écarts verticaux
+$$S(a, b) = \sum_{i=1}^{n} \big(y_i - ax_i - b\big)^2$$
+est minimale. Une somme de $n$ carrés est le carré d’une norme dans $\mathbb{R}^n$ : ce problème est donc une projection orthogonale dans $\mathbb{R}^n$, sur un sous-espace de dimension $2$ puisqu’il y a deux inconnues $a$ et $b$. La droite obtenue est la **droite des moindres carrés** ; un exercice « Approfondissement » de ce chapitre la détermine complètement.
+:::
+
+[IMAGE_18]
+
+::: retenir À retenir
+- Un produit scalaire est une forme **bilinéaire, symétrique, définie positive**. Références : $\sum x_i y_i = X^\top Y$ sur $\mathbb{R}^n$, $\operatorname{tr}\big(A^\top B\big)$ sur $\mathcal{M}_{n,p}(\mathbb{R})$, $\int_a^b fg$ sur $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$ et sur $\mathbb{R}[X]$.
+- $\|x + y\|^2 = \|x\|^2 + \|y\|^2 + 2\langle x, y \rangle$ ; la norme détermine le produit scalaire (polarisation).
+- **Cauchy-Schwarz** : $|\langle x, y \rangle| \le \|x\|\,\|y\|$, égalité si et seulement si $(x, y)$ est liée. **Triangulaire** : $\|x + y\| \le \|x\| + \|y\|$, égalité si et seulement si les vecteurs sont colinéaires de même sens.
+- L’orthogonal d’une partie est un sous-espace ; une famille orthogonale de vecteurs non nuls est libre ; **Pythagore** pour une famille orthogonale.
+- **Gram-Schmidt** : $w_k = v_k - \sum_{i \lt k} \langle v_k, e_i \rangle e_i$, puis $e_k = \dfrac{w_k}{\|w_k\|}$.
+- En **base orthonormée** : $x = \sum \langle x, e_i \rangle e_i$, $\langle x, y \rangle = \sum x_i y_i$, $\|x\|^2 = \sum x_i^2$.
+- $F$ de dimension finie : $E = F \oplus F^\perp$, $p_F(x) = \sum \langle x, e_i \rangle e_i$ dans une base orthonormée de $F$, et $p_F(x)$ est le **point de $F$ le plus proche** de $x$ : minimiser une somme ou une intégrale de carrés, c’est projeter.
+:::

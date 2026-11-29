@@ -1,0 +1,1562 @@
+=== Découverte - Graphe probabiliste à deux états
+Id: 5547
+Difficulté: easy
+Image: v1_n104_ex5547_1_n1_graphe.png
+
+Énoncé:
+<!-- optitab:1 -->
+Dans une région, on classe chaque journée en « beau temps » ($B$) ou « mauvais temps » ($M$). On modélise l'évolution du temps par le graphe probabiliste ci-dessous : par exemple, après une journée de beau temps, le lendemain est beau avec la probabilité $0{,}9$.
+
+[IMAGE_1]
+
+On note $\pi_n = \begin{pmatrix} b_n & m_n \end{pmatrix}$ la distribution du jour $n$, où $b_n$ et $m_n$ sont les probabilités qu'il fasse beau et mauvais ce jour-là. Le jour $0$ (un lundi), il fait beau.
+
+1. Écrire la matrice de transition $P$ (états rangés dans l'ordre $B$, $M$) et vérifier que la somme de chaque ligne vaut $1$.
+2. Donner $\pi_0$, puis calculer $\pi_1$ et $\pi_2$.
+3. Calculer $P^2$. Quelle probabilité le coefficient $(P^2)_{MB}$ représente-t-il ?
+4. Déterminer la distribution invariante $\pi = \begin{pmatrix} p & q \end{pmatrix}$.
+5. On admet que $\pi_n$ converge vers $\pi$. Interpréter ce résultat.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Matrice de transition
+
+::: methode
+Le coefficient $p_{ij}$ (ligne $i$, colonne $j$) est le poids de l'arc $i \to j$ : la ligne correspond à l'état du jour, la colonne à l'état du lendemain.
+:::
+
+::: etape Lire le graphe
+- Ligne $B$ : boucle $B \to B$ de poids $0{,}9$, arc $B \to M$ de poids $0{,}1$.
+- Ligne $M$ : arc $M \to B$ de poids $0{,}4$, boucle $M \to M$ de poids $0{,}6$.
+:::
+
+::: resultat
+$$P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}$$
+Chaque ligne a pour somme $1$ : $0{,}9 + 0{,}1 = 1$ et $0{,}4 + 0{,}6 = 1$.
+:::
+
+::: attention Erreur fréquente
+Écrire $0{,}4$ en ligne $B$ : c’est la probabilité de passer de $M$ à $B$, coefficient ligne $M$, colonne $B$.
+:::
+
+## Question 2 : $\pi_0$, $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_{n+1} = \pi_nP$, avec la distribution en ligne, à gauche de $P$.
+:::
+
+::: etape Distribution initiale
+Il fait beau le jour $0$ : $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, et $\pi_1 = \pi_0P$ est la première ligne de $P$ : $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$.
+:::
+
+::: etape Calcul de $\pi_2 = \pi_1P$
+$$
+\begin{aligned}
+b_2 &= 0{,}9 \times 0{,}9 + 0{,}1 \times 0{,}4 = 0{,}85 \\
+m_2 &= 0{,}9 \times 0{,}1 + 0{,}1 \times 0{,}6 = 0{,}15
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}85 & 0{,}15 \end{pmatrix}$ : mercredi, il fait beau avec la probabilité $0{,}85$.
+:::
+
+::: attention Erreur fréquente
+Lire $\pi_1$ dans une colonne de $P$ : en partant d’un jour de beau temps, $\pi_1$ est la **ligne** $B$ de $P$, $\begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$.
+:::
+
+## Question 3 : $P^2$ et interprétation
+
+::: methode
+$P^2 = P \times P$ se calcule ligne par colonne ; le coefficient $(P^2)_{ij}$ est la probabilité de passer de l'état $i$ à l'état $j$ en deux transitions.
+:::
+
+::: etape Calcul de $P^2 = P \times P$
+$$
+\begin{aligned}
+(P^2)_{BB} &= 0{,}9 \times 0{,}9 + 0{,}1 \times 0{,}4 = 0{,}85 \\
+(P^2)_{BM} &= 0{,}9 \times 0{,}1 + 0{,}1 \times 0{,}6 = 0{,}15 \\
+(P^2)_{MB} &= 0{,}4 \times 0{,}9 + 0{,}6 \times 0{,}4 = 0{,}6 \\
+(P^2)_{MM} &= 0{,}4 \times 0{,}1 + 0{,}6 \times 0{,}6 = 0{,}4
+\end{aligned}
+$$
+:::
+
+::: etape Interprétation
+$(P^2)_{MB}$ est la probabilité de passer de l'état $M$ à l'état $B$ en deux transitions : s'il fait mauvais un jour, il fait beau deux jours plus tard avec la probabilité $0{,}6$.
+:::
+
+::: point Vérification sur le graphe
+Deux chemins de $M$ à $B$ en deux étapes : $M \to B \to B$, de probabilité $0{,}4 \times 0{,}9 = 0{,}36$, et $M \to M \to B$, de probabilité $0{,}6 \times 0{,}4 = 0{,}24$. Total : $0{,}36 + 0{,}24 = 0{,}6$.
+:::
+
+::: resultat
+$$P^2 = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}6 & 0{,}4 \end{pmatrix}$$
+$(P^2)_{MB} = 0{,}6$ : probabilité d'un beau temps deux jours après un jour de mauvais temps.
+:::
+
+::: attention Erreur fréquente
+Lire $(P^2)_{BM}$ au lieu de $(P^2)_{MB}$ : la ligne est le jour de départ ($M$), la colonne le jour d’arrivée ($B$).
+:::
+
+## Question 4 : Distribution invariante
+
+::: methode
+Résoudre $\pi P = \pi$ avec la condition $p + q = 1$.
+:::
+
+::: etape Première équation de $\pi P = \pi$
+$$0{,}9p + 0{,}4q = p$$
+soit $0{,}4q = 0{,}1p$, c'est-à-dire $p = 4q$. La seconde équation, $0{,}1p + 0{,}6q = q$, donne la même condition.
+:::
+
+::: etape Condition $p + q = 1$
+$4q + q = 1$, donc $q = 0{,}2$ et $p = 0{,}8$.
+:::
+
+::: point Vérification
+Coefficients de $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}P$ :
+$$
+\begin{aligned}
+0{,}8 \times 0{,}9 + 0{,}2 \times 0{,}4 &= 0{,}8 \\
+0{,}8 \times 0{,}1 + 0{,}2 \times 0{,}6 &= 0{,}2
+\end{aligned}
+$$
+On retrouve bien $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la condition $p + q = 1$ : les deux équations de $\pi P = \pi$ sont équivalentes et ne suffisent pas à trouver $p$ et $q$.
+:::
+
+## Question 5 : Interprétation
+
+::: methode
+La distribution invariante est la limite de $\pi_n$ : ses coefficients donnent les probabilités à long terme.
+:::
+
+::: etape Limite de $\pi_n$
+$\pi_n = \begin{pmatrix} b_n & m_n \end{pmatrix}$ se rapproche de $\begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$ : $b_n$ tend vers $0{,}8$ et $m_n$ vers $0{,}2$.
+:::
+
+::: point Lecture du schéma
+Avec $b_n = P(X_n = B)$, on a $b_{n+1} = 0{,}9b_n + 0{,}4(1 - b_n)$, soit $0{,}5b_n + 0{,}4$, d’où $b_n = 0{,}8 + 0{,}2 \times 0{,}5^n$ : les points se rapprochent de $0{,}8$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+À long terme, la probabilité qu'il fasse beau un jour donné se rapproche de $0{,}8$ : dans ce modèle, environ $80\,\%$ des jours sont beaux, quel que soit le temps du jour $0$.
+:::
+
+::: attention Erreur fréquente
+Conclure qu’il fera beau huit jours sur dix dès la première semaine : c’est un comportement **à long terme**, donné par la limite de $b_n$.
+:::
+
+::: retenir
+- $\pi_{n+1} = \pi_nP$ ; $(P^n)_{ij}$ est la probabilité de passer de $i$ à $j$ en $n$ jours.
+- Distribution invariante : $\pi P = \pi$ et $p + q = 1$ ; elle décrit le comportement à long terme.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}4 & 0{,}6 \end{pmatrix}$.
+2. $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}85 & 0{,}15 \end{pmatrix}$.
+3. $P^2 = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}6 & 0{,}4 \end{pmatrix}$ ; $(P^2)_{MB} = 0{,}6$ : probabilité de beau temps deux jours après un jour de mauvais temps.
+4. $\pi = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$.
+5. À long terme, environ $80\,\%$ de jours de beau temps.
+
+===
+
+=== Découverte - Les journées d’un chat : construire une matrice de transition
+Id: 7167
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Un chat est, chaque heure, dans l’un des trois états $D$ (il dort), $J$ (il joue) ou $M$ (il mange). D’une heure à la suivante :
+
+- s’il dort, il dort encore avec la probabilité $0{,}6$, joue avec la probabilité $0{,}3$, sinon il mange ;
+- s’il joue, il dort avec la probabilité $0{,}5$, mange avec la probabilité $0{,}3$, sinon il continue de jouer ;
+- s’il mange, il ne mange jamais deux heures de suite : il dort avec la probabilité $0{,}7$, sinon il joue.
+
+1. Représenter la situation par un graphe probabiliste.
+2. Écrire la matrice de transition $P$ (états rangés dans l’ordre $D$, $J$, $M$) et vérifier la somme de chaque ligne.
+3. Le chat dort à $14$ h. Donner $\pi_0$, puis calculer $\pi_1$ (à $15$ h) et $\pi_2$ (à $16$ h).
+4. Retrouver la probabilité qu’il mange à $16$ h en listant les chemins de longueur $2$ de $D$ à $M$.
+5. Quelle ligne de $P^2$ peut-on lire directement dans $\pi_2$ ? Pourquoi ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Graphe probabiliste
+
+::: methode
+Un sommet par état ; un arc $i \to j$ portant la probabilité $p_{ij}$ dès qu’elle est non nulle, boucles comprises. Les probabilités « sinon » se calculent par complément à $1$.
+:::
+
+::: etape Compléments à $1$
+- Depuis $D$ : vers $M$, $1 - 0{,}6 - 0{,}3 = 0{,}1$.
+- Depuis $J$ : rester en $J$, $1 - 0{,}5 - 0{,}3 = 0{,}2$.
+- Depuis $M$ : vers $J$, $1 - 0{,}7 = 0{,}3$ ; pas de boucle en $M$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le graphe a trois sommets $D$, $J$, $M$ ; les poids des arcs qui partent de chaque sommet ont pour somme $1$, et il n’y a pas de boucle en $M$.
+:::
+
+::: attention Erreur fréquente
+Oublier les boucles : le chat qui dort peut **rester** endormi ; cette probabilité $0{,}6$ est une boucle en $D$.
+:::
+
+## Question 2 : Matrice de transition
+
+::: methode
+Ligne $i$ $=$ état de départ, colonne $j$ $=$ état d’arrivée.
+:::
+
+::: etape Matrice
+$$P = \begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \\ 0{,}5 & 0{,}2 & 0{,}3 \\ 0{,}7 & 0{,}3 & 0 \end{pmatrix}$$
+:::
+
+::: etape Sommes des lignes
+$0{,}6 + 0{,}3 + 0{,}1 = 1$, $0{,}5 + 0{,}2 + 0{,}3 = 1$ et $0{,}7 + 0{,}3 + 0 = 1$.
+:::
+
+::: resultat
+$P$ est la matrice ci-dessus ; chaque ligne a pour somme $1$.
+:::
+
+::: attention Erreur fréquente
+Écrire les probabilités de départ en colonne : la ligne $M$ est $\begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$, et c’est la **ligne** qui a pour somme $1$.
+:::
+
+## Question 3 : $\pi_0$, $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_{n+1} = \pi_nP$ : chaque coefficient de $\pi_{n+1}$ est « ligne $\pi_n$ par colonne de $P$ ».
+:::
+
+::: etape Distribution initiale
+Le chat dort à $14$ h : $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, donc $\pi_1 = \pi_0P$ est la ligne $D$ de $P$ : $\pi_1 = \begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \end{pmatrix}$.
+:::
+
+::: etape Calcul de $\pi_2$
+$$
+\begin{aligned}
+D &: 0{,}36 + 0{,}15 + 0{,}07 = 0{,}58 \\
+J &: 0{,}18 + 0{,}06 + 0{,}03 = 0{,}27 \\
+M &: 0{,}06 + 0{,}09 + 0 = 0{,}15
+\end{aligned}
+$$
+(par exemple, pour $D$ : $0{,}6 \times 0{,}6 + 0{,}3 \times 0{,}5 + 0{,}1 \times 0{,}7$).
+:::
+
+::: resultat
+$\pi_1 = \begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}58 & 0{,}27 & 0{,}15 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Calculer $P\pi_1$ : la distribution est une matrice **ligne**, placée à gauche, $\pi_2 = \pi_1P$.
+:::
+
+## Question 4 : Les chemins de $D$ à $M$
+
+::: methode
+La probabilité d’un chemin est le produit des probabilités de ses arcs ; on additionne les chemins possibles.
+:::
+
+::: etape Les trois chemins
+- $D \to D \to M$ : $0{,}6 \times 0{,}1 = 0{,}06$ ;
+- $D \to J \to M$ : $0{,}3 \times 0{,}3 = 0{,}09$ ;
+- $D \to M \to M$ : $0{,}1 \times 0 = 0$.
+:::
+
+::: resultat
+La probabilité qu’il mange à $16$ h est $0{,}06 + 0{,}09 + 0 = 0{,}15$ : on retrouve le dernier coefficient de $\pi_2$.
+:::
+
+::: attention Erreur fréquente
+Oublier le chemin qui passe par une boucle, $D \to D \to M$ : rester endormi une heure, puis manger, est un chemin de longueur $2$.
+:::
+
+## Question 5 : Lien avec $P^2$
+
+::: methode
+$\pi_2 = \pi_0P^2$, et $\pi_0$ a un $1$ en position $D$ et des $0$ ailleurs.
+:::
+
+::: etape Ligne de $P^2$
+Le produit de $\begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ par $P^2$ est la première ligne de $P^2$, c’est-à-dire la ligne $D$.
+:::
+
+::: resultat
+$\pi_2$ est la ligne $D$ de $P^2$ : $\begin{pmatrix} 0{,}58 & 0{,}27 & 0{,}15 \end{pmatrix}$ ; par exemple, $(P^2)_{DM} = 0{,}15$.
+:::
+
+::: attention Erreur fréquente
+Lire $\pi_2$ dans une colonne de $P^2$ : c’est une ligne, celle de l’état de départ.
+:::
+
+::: retenir
+- Ligne $=$ départ, colonne $=$ arrivée ; chaque ligne de $P$ a pour somme $1$.
+- $\pi_{n+1} = \pi_nP$ ; si l’on part de l’état $i$, $\pi_n$ est la ligne $i$ de $P^n$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Graphe à trois sommets, boucles en $D$ ($0{,}6$) et en $J$ ($0{,}2$), pas de boucle en $M$.
+2. $P = \begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \\ 0{,}5 & 0{,}2 & 0{,}3 \\ 0{,}7 & 0{,}3 & 0 \end{pmatrix}$.
+3. $\pi_1 = \begin{pmatrix} 0{,}6 & 0{,}3 & 0{,}1 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}58 & 0{,}27 & 0{,}15 \end{pmatrix}$.
+4. $0{,}06 + 0{,}09 + 0 = 0{,}15$.
+5. $\pi_2$ est la ligne $D$ de $P^2$.
+
+===
+
+=== Entraînement - Marche aléatoire et état stable
+Id: 1140
+Difficulté: medium
+Image: v1_n104_ex1140_1_ex1140_graphe.png,v1_n104_ex1140_2_ex1140_convergence.png
+
+Énoncé:
+<!-- optitab:1 -->
+Un randonneur passe chaque nuit dans l'un des trois refuges $A$, $B$, $C$ d'un massif ; les refuges $A$ et $C$ ne sont reliés que par l'intermédiaire de $B$. Chaque matin, il choisit sa prochaine étape ainsi :
+
+- s'il est en $A$, il y reste avec la probabilité $0{,}7$, sinon il va en $B$ ;
+- s'il est en $B$, il va en $A$ avec la probabilité $0{,}2$, reste en $B$ avec la probabilité $0{,}3$, sinon il va en $C$ ;
+- s'il est en $C$, il y reste avec la probabilité $0{,}7$, sinon il va en $B$.
+
+On note $X_n$ le refuge de la nuit $n$ et $\pi_n$ la matrice ligne $\begin{pmatrix} a_n & b_n & c_n \end{pmatrix}$, avec $a_n = P(X_n = A)$, $b_n = P(X_n = B)$ et $c_n = P(X_n = C)$. La nuit $0$, le randonneur dort en $A$.
+
+1. Représenter la situation par un graphe probabiliste, puis écrire la matrice de transition $P$ (états rangés dans l'ordre $A$, $B$, $C$).
+2. Donner $\pi_0$, puis calculer $\pi_1$ et $\pi_2$.
+3. Quelle est la probabilité que le randonneur dorme en $C$ la nuit $2$ ? Quel coefficient de $P^2$ cette probabilité représente-t-elle ?
+4. Montrer que, pour tout entier $n \geq 1$, $P(X_n = B) = 0{,}3$.
+5. Déterminer la distribution invariante $\pi = \begin{pmatrix} a & b & c \end{pmatrix}$ de cette chaîne de Markov.
+6. On admet que $\pi_n$ converge vers $\pi$. Interpréter ce résultat.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Graphe probabiliste et matrice de transition
+
+::: methode
+Un sommet par état ; un arc $i \to j$ portant la probabilité $p_{ij}$ de passer de $i$ à $j$ (une boucle pour rester sur place). La ligne $i$ de $P$ contient les probabilités des arcs qui partent de $i$.
+:::
+
+::: etape Le graphe
+Depuis $A$ : boucle $0{,}7$ et arc vers $B$ de poids $1 - 0{,}7 = 0{,}3$. Depuis $B$ : arcs vers $A$ ($0{,}2$), vers $C$ ($1 - 0{,}2 - 0{,}3 = 0{,}5$) et boucle $0{,}3$. Depuis $C$ : boucle $0{,}7$ et arc vers $B$ de poids $0{,}3$.
+:::
+
+[IMAGE_1]
+
+::: etape La matrice de transition
+$$P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$$
+Contrôle : la somme de chaque ligne vaut $1$ ($0{,}7 + 0{,}3$ ; $0{,}2 + 0{,}3 + 0{,}5$ ; $0{,}3 + 0{,}7$).
+:::
+
+::: resultat
+$$P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$$
+:::
+
+::: attention Erreur fréquente
+Oublier les boucles : le randonneur peut **rester** dans le même refuge, avec les probabilités $p_{AA} = 0{,}7$, $p_{BB} = 0{,}3$ et $p_{CC} = 0{,}7$.
+:::
+
+## Question 2 : $\pi_0$, $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_{n+1} = \pi_nP$ : la distribution est une matrice **ligne**, placée à gauche de $P$.
+:::
+
+::: etape Distribution initiale et $\pi_1$
+Le randonneur est en $A$ la nuit $0$ : $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$. Alors $\pi_1 = \pi_0P$ est la première ligne de $P$ :
+$$\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$$
+:::
+
+::: etape Calcul de $\pi_2 = \pi_1P$, coefficient par coefficient
+$$
+\begin{aligned}
+0{,}7 \times 0{,}7 + 0{,}3 \times 0{,}2 + 0 \times 0 &= 0{,}55 \\
+0{,}7 \times 0{,}3 + 0{,}3 \times 0{,}3 + 0 \times 0{,}3 &= 0{,}3 \\
+0{,}7 \times 0 + 0{,}3 \times 0{,}5 + 0 \times 0{,}7 &= 0{,}15
+\end{aligned}
+$$
+Contrôle : $0{,}55 + 0{,}3 + 0{,}15 = 1$.
+:::
+
+::: resultat
+$\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}55 & 0{,}3 & 0{,}15 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Écrire $P\pi_n$ au lieu de $\pi_nP$ : avec des lignes de $P$ correspondant aux états de départ, la distribution se multiplie **à gauche**.
+:::
+
+## Question 3 : Probabilité d'être en $C$ la nuit $2$
+
+::: methode
+On lit le troisième coefficient de $\pi_2$, puis on relie $\pi_2 = \pi_0P^2$ aux coefficients de $P^2$.
+:::
+
+::: etape Lecture de $\pi_2$
+$P(X_2 = C)$ est le troisième coefficient de $\pi_2$ : $0{,}15$.
+:::
+
+::: etape Lien avec $P^2$
+$\pi_2 = \pi_0P^2$ et $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ : $\pi_2$ est la première ligne de $P^2$. Donc $0{,}15 = (P^2)_{AC}$, la probabilité de passer de $A$ à $C$ en deux transitions.
+:::
+
+::: point Vérification sur le graphe
+Le seul chemin de longueur $2$ de $A$ à $C$ est $A \to B \to C$ (il n'y a pas d'arc $A \to C$) : sa probabilité est $0{,}3 \times 0{,}5 = 0{,}15$.
+:::
+
+::: resultat
+$P(X_2 = C) = 0{,}15$ : c'est le coefficient $(P^2)_{AC}$, ligne $A$ et colonne $C$ de $P^2$.
+:::
+
+::: attention Erreur fréquente
+Lire $(P^2)_{CA}$ : la probabilité de dormir en $C$ la nuit $2$ en partant de $A$ est le coefficient ligne $A$, colonne $C$.
+:::
+
+## Question 4 : $P(X_n = B) = 0{,}3$ pour $n \geq 1$
+
+::: methode
+Écrire le deuxième coefficient de $\pi_{n+1} = \pi_nP$ et remarquer que la colonne $B$ de $P$ est constante.
+:::
+
+::: etape Deuxième coefficient de $\pi_{n+1}$
+Avec $\pi_n = \begin{pmatrix} a_n & b_n & c_n \end{pmatrix}$ :
+$$
+\begin{aligned}
+b_{n+1} &= 0{,}3a_n + 0{,}3b_n + 0{,}3c_n \\
+&= 0{,}3\left(a_n + b_n + c_n\right)
+\end{aligned}
+$$
+:::
+
+::: etape Conclure
+$a_n + b_n + c_n = 1$ (les trois états forment une partition), donc $b_{n+1} = 0{,}3$ pour tout entier $n \geq 0$.
+:::
+
+::: resultat
+Pour tout entier $n \geq 1$, $P(X_n = B) = 0{,}3$ : quel que soit le refuge de la veille, il va en $B$ avec la probabilité $0{,}3$.
+:::
+
+::: attention Erreur fréquente
+Vérifier l’égalité pour $n = 1$ et $n = 2$ seulement : il faut un argument valable pour tout $n$ ; ici, la colonne $B$ de $P$ ne contient que des $0{,}3$.
+:::
+
+## Question 5 : Distribution invariante
+
+::: methode
+Écrire le système $\pi P = \pi$, puis ajouter la condition $a + b + c = 1$.
+:::
+
+::: etape Le système $\pi P = \pi$
+$$\begin{cases} 0{,}7a + 0{,}2b = a \\ 0{,}3a + 0{,}3b + 0{,}3c = b \\ 0{,}5b + 0{,}7c = c \end{cases}$$
+:::
+
+::: etape Résolution avec $a + b + c = 1$
+- Deuxième équation : $0{,}3(a + b + c) = b$, donc $b = 0{,}3$.
+- Première équation : $0{,}2b = 0{,}3a$, donc $a = \dfrac{0{,}2 \times 0{,}3}{0{,}3} = 0{,}2$.
+- Troisième équation : $0{,}5b = 0{,}3c$, donc $c = \dfrac{0{,}5 \times 0{,}3}{0{,}3} = 0{,}5$.
+:::
+
+::: point Vérification
+$0{,}2 + 0{,}3 + 0{,}5 = 1$. Première équation : $0{,}7 \times 0{,}2 + 0{,}2 \times 0{,}3 = 0{,}2$, c'est bien $a$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}2 & 0{,}3 & 0{,}5 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la condition $a + b + c = 1$ : les équations de $\pi P = \pi$ ne fixent que les rapports entre $a$, $b$ et $c$.
+:::
+
+## Question 6 : Interprétation
+
+::: methode
+La limite de $\pi_n$ donne les probabilités d'être dans chaque refuge après un grand nombre de nuits.
+:::
+
+::: etape État stable
+Lorsque $n$ devient grand, $P(X_n = A)$, $P(X_n = B)$ et $P(X_n = C)$ se rapprochent de $0{,}2$, $0{,}3$ et $0{,}5$ : c'est l'état stable de la marche.
+:::
+
+[IMAGE_2]
+
+::: resultat
+À long terme, le randonneur dort en $C$ une nuit sur deux en moyenne ($50\,\%$ des nuits), en $B$ $30\,\%$ des nuits et en $A$ $20\,\%$ des nuits, quel que soit son refuge de départ.
+:::
+
+::: attention Erreur fréquente
+Croire que le randonneur finit par rester en $C$ : il continue de changer de refuge ; c’est la **proportion** des nuits passées en $C$ qui se rapproche de $50\,\%$.
+:::
+
+::: retenir
+- Une colonne de $P$ dont tous les coefficients sont égaux donne une probabilité constante dès l’étape $1$.
+- La distribution invariante donne la proportion du temps passé dans chaque état.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \\ 0{,}2 & 0{,}3 & 0{,}5 \\ 0 & 0{,}3 & 0{,}7 \end{pmatrix}$ ; graphe : boucles $0{,}7$ ($A$), $0{,}3$ ($B$), $0{,}7$ ($C$) ; arcs $A \to B$ ($0{,}3$), $B \to A$ ($0{,}2$), $B \to C$ ($0{,}5$), $C \to B$ ($0{,}3$).
+2. $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, $\pi_1 = \begin{pmatrix} 0{,}7 & 0{,}3 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}55 & 0{,}3 & 0{,}15 \end{pmatrix}$.
+3. $P(X_2 = C) = 0{,}15 = (P^2)_{AC}$.
+4. $b_{n+1} = 0{,}3(a_n + b_n + c_n) = 0{,}3$.
+5. $\pi = \begin{pmatrix} 0{,}2 & 0{,}3 & 0{,}5 \end{pmatrix}$.
+6. À long terme : $20\,\%$ des nuits en $A$, $30\,\%$ en $B$, $50\,\%$ en $C$.
+
+===
+
+=== Entraînement - Chaîne à deux états : formule explicite et seuil
+Id: 7168
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Une machine est, chaque jour, soit en état de marche ($A$), soit en panne ($B$). Si elle marche un jour, elle tombe en panne le lendemain avec la probabilité $0{,}1$ ; si elle est en panne, elle est réparée le lendemain avec la probabilité $0{,}2$. Le jour $0$, elle est en panne. On note $p_n$ la probabilité qu’elle marche le jour $n$ : $p_0 = 0$.
+
+1. Écrire la matrice de transition $P$ (états rangés dans l’ordre $A$, $B$).
+2. Montrer que, pour tout entier naturel $n$, $p_{n+1} = 0{,}7p_n + 0{,}2$.
+3. On pose $u_n = p_n - \frac{2}{3}$. Montrer que la suite $(u_n)$ est géométrique, puis que $p_n = \frac{2}{3} - \frac{2}{3} \times 0{,}7^n$.
+4. Déterminer la limite de $(p_n)$, puis la distribution invariante de la chaîne. Interpréter.
+5. À partir de quel jour la probabilité que la machine marche dépasse-t-elle $0{,}6$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Matrice de transition
+
+::: methode
+Ligne $=$ état de départ ; les probabilités de rester s’obtiennent par complément à $1$.
+:::
+
+::: etape Compléments
+$A \to A$ : $1 - 0{,}1 = 0{,}9$ ; $B \to B$ : $1 - 0{,}2 = 0{,}8$.
+:::
+
+::: resultat
+$$P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}2 & 0{,}8 \end{pmatrix}$$
+:::
+
+::: attention Erreur fréquente
+Placer $0{,}2$ (réparation) en ligne $A$ : la réparation part de l’état $B$, c’est le coefficient ligne $B$, colonne $A$.
+:::
+
+## Question 2 : Relation de récurrence
+
+::: methode
+Formule des probabilités totales avec la partition « marche / panne » du jour $n$.
+:::
+
+::: etape Probabilités totales
+$$
+\begin{aligned}
+p_{n+1} &= 0{,}9p_n + 0{,}2(1 - p_n) \\
+&= 0{,}7p_n + 0{,}2
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $p_{n+1} = 0{,}7p_n + 0{,}2$.
+:::
+
+::: attention Erreur fréquente
+Oublier le terme venant de l’état $B$ : la machine peut marcher le jour $n + 1$ après avoir été **en panne** le jour $n$ (probabilité $0{,}2(1 - p_n)$).
+:::
+
+## Question 3 : Suite géométrique et formule explicite
+
+::: methode
+Calculer $u_{n+1}$ en fonction de $u_n$, en remplaçant $p_{n+1}$ par $0{,}7p_n + 0{,}2$.
+:::
+
+::: etape Raison
+$$
+\begin{aligned}
+u_{n+1} &= 0{,}7p_n + 0{,}2 - \frac{2}{3} \\
+&= 0{,}7p_n - \frac{7}{15} \\
+&= 0{,}7\left(p_n - \frac{2}{3}\right) = 0{,}7u_n
+\end{aligned}
+$$
+:::
+
+::: etape Formule
+$(u_n)$ est géométrique de raison $0{,}7$ et de premier terme $u_0 = -\frac{2}{3}$, donc $u_n = -\frac{2}{3} \times 0{,}7^n$ et $p_n = u_n + \frac{2}{3}$.
+:::
+
+::: resultat
+$$p_n = \frac{2}{3} - \frac{2}{3} \times 0{,}7^n$$
+:::
+
+::: attention Erreur fréquente
+Oublier le premier terme : $u_0 = p_0 - \frac{2}{3} = -\frac{2}{3}$, et non $p_0 = 0$.
+:::
+
+## Question 4 : Limite et distribution invariante
+
+::: methode
+$0 \lt 0{,}7 \lt 1$, donc $0{,}7^n$ tend vers $0$ ; la distribution invariante vérifie $\pi P = \pi$ avec $p + q = 1$.
+:::
+
+::: etape Limite
+$\lim 0{,}7^n = 0$, donc $\lim p_n = \frac{2}{3}$.
+:::
+
+::: etape Distribution invariante
+$0{,}9p + 0{,}2q = p$ donne $0{,}2q = 0{,}1p$, soit $p = 2q$ ; avec $p + q = 1$ : $q = \frac{1}{3}$ et $p = \frac{2}{3}$.
+:::
+
+::: resultat
+$(p_n)$ tend vers $\frac{2}{3}$, et la distribution invariante est $\begin{pmatrix} \frac{2}{3} & \frac{1}{3} \end{pmatrix}$ : à long terme, la machine marche environ deux jours sur trois.
+:::
+
+::: attention Erreur fréquente
+Oublier l’équation $p + q = 1$ : le système $\pi P = \pi$ seul a une infinité de solutions ($p = 2q$).
+:::
+
+## Question 5 : Seuil
+
+::: methode
+Résoudre $p_n \gt 0{,}6$ à l’aide du logarithme népérien (la fonction $\ln$ est strictement croissante, et $\ln 0{,}7 \lt 0$).
+:::
+
+::: etape Inéquation
+$$
+\begin{aligned}
+p_n \gt 0{,}6 &\iff \frac{2}{3} \times 0{,}7^n \lt \frac{1}{15} \\
+&\iff 0{,}7^n \lt 0{,}1 \\
+&\iff n \gt \frac{\ln 0{,}1}{\ln 0{,}7} \approx 6{,}46
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: etape Contrôle
+$p_6 \approx 0{,}588$ et $p_7 \approx 0{,}612$.
+:::
+
+::: resultat
+La probabilité que la machine marche dépasse $0{,}6$ à partir du jour $7$.
+:::
+
+::: attention Erreur fréquente
+Garder le sens de l’inégalité en divisant par $\ln 0{,}7$ : ce nombre est **négatif**, l’inégalité change de sens.
+:::
+
+::: retenir
+- Deux états : $p_{n+1} = (1 - a - b)p_n + b$, suite arithmético-géométrique.
+- On pose $u_n = p_n - \ell$ avec $\ell = (1 - a - b)\ell + b$ : $(u_n)$ est géométrique et $p_n$ tend vers $\ell$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}9 & 0{,}1 \\ 0{,}2 & 0{,}8 \end{pmatrix}$.
+2. $p_{n+1} = 0{,}9p_n + 0{,}2(1 - p_n)$, soit $0{,}7p_n + 0{,}2$.
+3. $u_{n+1} = 0{,}7u_n$, $u_0 = -\frac{2}{3}$, d’où $p_n = \frac{2}{3} - \frac{2}{3} \times 0{,}7^n$.
+4. Limite $\frac{2}{3}$ ; distribution invariante $\begin{pmatrix} \frac{2}{3} & \frac{1}{3} \end{pmatrix}$.
+5. À partir du jour $7$.
+
+===
+
+=== Entraînement - Un robot entre trois postes
+Id: 7169
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un robot circule entre trois postes $A$, $B$ et $C$. Chaque minute, il reste à son poste avec la probabilité $0{,}5$ ; sinon, il passe au poste suivant dans l’ordre $A \to B \to C \to A$. À l’instant $0$, il est au poste $A$.
+
+1. Représenter la situation par un graphe probabiliste et écrire la matrice de transition $P$ (ordre $A$, $B$, $C$).
+2. Calculer $\pi_1$, $\pi_2$ et $\pi_3$.
+3. Calculer $P^2$. Quelle est la probabilité de passer de $C$ à $A$ en deux minutes ?
+4. Montrer que $\pi = \begin{pmatrix} \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$ est une distribution invariante.
+5. On admet que $\pi_n$ converge vers $\pi$. Interpréter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Graphe et matrice
+
+::: methode
+Une boucle de poids $0{,}5$ sur chaque sommet, et un arc de poids $0{,}5$ vers le poste suivant.
+:::
+
+::: etape Matrice
+$$P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0 & 0{,}5 & 0{,}5 \\ 0{,}5 & 0 & 0{,}5 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le graphe est un cycle $A \to B \to C \to A$ avec une boucle de poids $0{,}5$ en chaque sommet ; $P$ est la matrice ci-dessus.
+:::
+
+::: attention Erreur fréquente
+Ajouter des arcs vers le poste précédent : le robot ne recule jamais, donc $p_{BA} = p_{CB} = p_{AC} = 0$.
+:::
+
+## Question 2 : $\pi_1$, $\pi_2$ et $\pi_3$
+
+::: methode
+$\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ et $\pi_{n+1} = \pi_nP$.
+:::
+
+::: etape Calculs
+- $\pi_1 = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \end{pmatrix}$ ;
+- $\pi_2 = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$ ;
+- $\pi_3 = \begin{pmatrix} 0{,}25 & 0{,}375 & 0{,}375 \end{pmatrix}$.
+
+Par exemple, la première coordonnée de $\pi_3$ est $0{,}25 \times 0{,}5 + 0{,}25 \times 0{,}5 = 0{,}25$ (rester en $A$, ou venir de $C$).
+:::
+
+::: resultat
+$\pi_1 = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$ et $\pi_3 = \begin{pmatrix} 0{,}25 & 0{,}375 & 0{,}375 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Ne pas vérifier que la somme des coefficients vaut $1$ : $0{,}25 + 0{,}375 + 0{,}375 = 1$ est un contrôle rapide.
+:::
+
+## Question 3 : $P^2$
+
+::: methode
+$P^2 = P \times P$, ligne par colonne ; $(P^2)_{CA}$ est la probabilité de passer de $C$ à $A$ en deux étapes.
+:::
+
+::: etape Calcul
+$$P^2 = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \\ 0{,}25 & 0{,}25 & 0{,}5 \\ 0{,}5 & 0{,}25 & 0{,}25 \end{pmatrix}$$
+:::
+
+::: etape Lecture
+$(P^2)_{CA} = 0{,}5$ : chemins $C \to C \to A$ ($0{,}25$) et $C \to A \to A$ ($0{,}25$).
+:::
+
+::: resultat
+La probabilité de passer de $C$ à $A$ en deux minutes est $0{,}5$.
+:::
+
+::: attention Erreur fréquente
+Lire $(P^2)_{AC}$ au lieu de $(P^2)_{CA}$ : la ligne est l’état de **départ** ($C$), la colonne l’état d’arrivée ($A$).
+:::
+
+## Question 4 : Distribution invariante
+
+::: methode
+Calculer $\pi P$ et vérifier que l’on retrouve $\pi$ ; vérifier aussi que la somme des coefficients vaut $1$.
+:::
+
+::: etape Calcul
+Chaque coefficient de $\pi P$ vaut $\frac{1}{3}$ fois la somme d’une colonne de $P$, et chaque colonne a pour somme $0{,}5 + 0{,}5 = 1$. Donc $\pi P = \begin{pmatrix} \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix} = \pi$.
+:::
+
+::: resultat
+$\pi = \begin{pmatrix} \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$ est une distribution invariante (coefficients positifs de somme $1$).
+:::
+
+::: attention Erreur fréquente
+Croire que la distribution uniforme est toujours invariante : ici c’est vrai parce que les **colonnes** de $P$ ont aussi pour somme $1$.
+:::
+
+## Question 5 : Interprétation
+
+::: methode
+La limite de $\pi_n$ donne la répartition du temps à long terme.
+:::
+
+::: etape Lecture
+À long terme, la probabilité d’être à chacun des postes est proche de $\frac{1}{3}$, quel que soit le poste de départ.
+:::
+
+::: resultat
+Sur une longue durée, le robot passe en moyenne un tiers du temps à chaque poste.
+:::
+
+::: attention Erreur fréquente
+Conclure que le robot finit par s’arrêter à un poste : la distribution se stabilise, mais le robot continue de circuler.
+:::
+
+::: retenir
+- $\pi_{n+1} = \pi_nP$ ; contrôle : la somme des coefficients de $\pi_n$ vaut toujours $1$.
+- Si les colonnes de $P$ ont aussi pour somme $1$, la distribution uniforme est invariante.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0 & 0{,}5 & 0{,}5 \\ 0{,}5 & 0 & 0{,}5 \end{pmatrix}$.
+2. $\pi_1 = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$, $\pi_3 = \begin{pmatrix} 0{,}25 & 0{,}375 & 0{,}375 \end{pmatrix}$.
+3. $(P^2)_{CA} = 0{,}5$.
+4. Les colonnes de $P$ ont pour somme $1$, donc $\pi P = \pi$.
+5. Un tiers du temps à chaque poste.
+
+===
+
+=== Entraînement - Marche aléatoire sur un graphe
+Id: 7170
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un pion se déplace sur les sommets d’un graphe non orienté de sommets $A$, $B$, $C$, $D$, dont les arêtes sont $AB$, $BC$, $CD$, $DA$ et $AC$. À chaque étape, il quitte le sommet où il se trouve pour l’un de ses voisins, choisi au hasard avec la même probabilité.
+
+1. Donner le degré de chaque sommet, puis écrire la matrice de transition $P$ (ordre $A$, $B$, $C$, $D$).
+2. Le pion part de $A$. Calculer la probabilité qu’il soit en $C$, puis en $A$, après deux déplacements.
+3. Vérifier que $\pi = \begin{pmatrix} 0{,}3 & 0{,}2 & 0{,}3 & 0{,}2 \end{pmatrix}$ est une distribution invariante.
+4. Retrouver ce résultat à l’aide des degrés, puis interpréter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Degrés et matrice de transition
+
+::: methode
+Depuis un sommet de degré $d$, chaque voisin est atteint avec la probabilité $\frac{1}{d}$.
+:::
+
+::: etape Degrés
+$A$ est relié à $B$, $C$, $D$ (degré $3$) ; $B$ à $A$, $C$ (degré $2$) ; $C$ à $A$, $B$, $D$ (degré $3$) ; $D$ à $A$, $C$ (degré $2$).
+:::
+
+::: etape Matrice
+$$P = \begin{pmatrix} 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\ \frac{1}{2} & 0 & \frac{1}{2} & 0 \\ \frac{1}{3} & \frac{1}{3} & 0 & \frac{1}{3} \\ \frac{1}{2} & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+Degrés : $3$, $2$, $3$, $2$ ; $P$ est la matrice ci-dessus (diagonale nulle, car le pion se déplace toujours).
+:::
+
+::: attention Erreur fréquente
+Mettre $\frac{1}{4}$ partout : le pion ne choisit que parmi ses **voisins**, et leur nombre dépend du sommet.
+:::
+
+## Question 2 : Deux déplacements depuis $A$
+
+::: methode
+Additionner les probabilités des chemins de longueur $2$.
+:::
+
+::: etape Vers $C$
+$A \to B \to C$ : $\frac{1}{3} \times \frac{1}{2} = \frac{1}{6}$ ; $A \to D \to C$ : $\frac{1}{6}$ ; il n’y a pas de boucle en $A$ ni en $C$. Total : $\frac{1}{3}$.
+:::
+
+::: etape Retour en $A$
+$A \to B \to A$ : $\frac{1}{6}$ ; $A \to C \to A$ : $\frac{1}{3} \times \frac{1}{3} = \frac{1}{9}$ ; $A \to D \to A$ : $\frac{1}{6}$. Total : $\frac{3}{18} + \frac{2}{18} + \frac{3}{18} = \frac{4}{9}$.
+:::
+
+::: resultat
+Après deux déplacements depuis $A$ : en $C$ avec la probabilité $\frac{1}{3}$, en $A$ avec la probabilité $\frac{4}{9}$.
+:::
+
+::: attention Erreur fréquente
+Compter le chemin $A \to C \to C$ : il n’existe pas, le pion ne reste jamais sur place.
+:::
+
+## Question 3 : Vérification
+
+::: methode
+Calculer chaque coefficient de $\pi P$ : coefficient $j$ $=$ somme des $\pi_i p_{ij}$.
+:::
+
+::: etape Calculs
+- $A$ : $0{,}2 \times \frac{1}{2} + 0{,}3 \times \frac{1}{3} + 0{,}2 \times \frac{1}{2} = 0{,}3$ ;
+- $B$ : $0{,}3 \times \frac{1}{3} + 0{,}3 \times \frac{1}{3} = 0{,}2$ ;
+- $C$ : $0{,}3 \times \frac{1}{3} + 0{,}2 \times \frac{1}{2} + 0{,}2 \times \frac{1}{2} = 0{,}3$ ;
+- $D$ : $0{,}3 \times \frac{1}{3} + 0{,}3 \times \frac{1}{3} = 0{,}2$.
+:::
+
+::: resultat
+$\pi P = \pi$ et $0{,}3 + 0{,}2 + 0{,}3 + 0{,}2 = 1$ : $\pi$ est une distribution invariante.
+:::
+
+::: attention Erreur fréquente
+Multiplier $P$ par $\pi$ écrit en colonne : on calcule $\pi P$, avec $\pi$ en ligne à gauche.
+:::
+
+## Question 4 : Lien avec les degrés
+
+::: methode
+Propriété du cours : pour une marche aléatoire sur un graphe à $m$ arêtes, $\pi_i = \frac{d_i}{2m}$ est invariante.
+:::
+
+::: etape Calcul
+Le graphe a $m = 5$ arêtes, et $2m = 10 = 3 + 2 + 3 + 2$ : on retrouve $\frac{3}{10}$, $\frac{2}{10}$, $\frac{3}{10}$, $\frac{2}{10}$.
+:::
+
+::: resultat
+La distribution invariante est proportionnelle aux degrés : à long terme, le pion passe $30\,\%$ du temps en $A$ et en $C$, $20\,\%$ en $B$ et en $D$.
+:::
+
+::: attention Erreur fréquente
+Diviser par le nombre d’arêtes $m$ au lieu de $2m$ : la somme des degrés vaut $2m = 10$.
+:::
+
+::: retenir
+- Marche aléatoire : $p_{ij} = \frac{1}{d_i}$ pour chaque voisin $j$ de $i$.
+- Loi invariante proportionnelle aux degrés : les sommets les plus reliés sont les plus visités.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Degrés $3$, $2$, $3$, $2$ ; lignes de $P$ : $\left(0, \frac{1}{3}, \frac{1}{3}, \frac{1}{3}\right)$, $\left(\frac{1}{2}, 0, \frac{1}{2}, 0\right)$, $\left(\frac{1}{3}, \frac{1}{3}, 0, \frac{1}{3}\right)$, $\left(\frac{1}{2}, 0, \frac{1}{2}, 0\right)$.
+2. En $C$ : $\frac{1}{3}$ ; en $A$ : $\frac{4}{9}$.
+3. $\pi P = \pi$ et la somme vaut $1$.
+4. $\pi_i = \frac{d_i}{10}$ : $30\,\%$ du temps en $A$ et en $C$.
+
+===
+
+=== Problème - Deux opérateurs téléphoniques
+Id: 7171
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Deux opérateurs $A$ et $B$ se partagent les clients d’une ville. Chaque mois, $15\,\%$ des clients de $A$ passent chez $B$ et $10\,\%$ des clients de $B$ passent chez $A$ ; les autres restent. Au départ, $70\,\%$ des clients sont chez $A$. On note $p_n$ la proportion de clients chez $A$ après $n$ mois : $p_0 = 0{,}7$.
+
+1. Représenter la situation par un graphe probabiliste et écrire la matrice de transition $P$ (ordre $A$, $B$).
+2. Montrer que, pour tout entier naturel $n$, $p_{n+1} = 0{,}75p_n + 0{,}1$.
+3. Déterminer la distribution invariante de la chaîne.
+4. Montrer que $p_n = 0{,}4 + 0{,}3 \times 0{,}75^n$ et déterminer la limite de $(p_n)$.
+5. On considère le programme ci-dessous. Qu’affiche-t-il ? Interpréter.
+
+```python
+p, n = 0.7, 0
+while p >= 0.45:
+    p = 0.75 * p + 0.1
+    n = n + 1
+print(n)
+```
+
+6. L’opérateur $A$ affirme : « dans un an, plus de $41\,\%$ des clients seront encore chez nous ». A-t-il raison ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Graphe et matrice
+
+::: methode
+Les pourcentages qui restent s’obtiennent par complément à $100\,\%$.
+:::
+
+::: etape Matrice
+$A \to A$ : $0{,}85$ ; $A \to B$ : $0{,}15$ ; $B \to A$ : $0{,}1$ ; $B \to B$ : $0{,}9$.
+$$P = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}1 & 0{,}9 \end{pmatrix}$$
+:::
+
+::: resultat
+$P = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}1 & 0{,}9 \end{pmatrix}$ ; le graphe a deux sommets, deux boucles ($0{,}85$ et $0{,}9$) et deux arcs ($0{,}15$ et $0{,}1$).
+:::
+
+::: attention Erreur fréquente
+Placer $0{,}1$ en ligne $A$ : ce sont les clients **de $B$** qui partent chez $A$ ; coefficient ligne $B$, colonne $A$.
+:::
+
+## Question 2 : Récurrence
+
+::: methode
+Les clients de $A$ au mois $n + 1$ sont ceux qui sont restés chez $A$ et ceux qui sont arrivés de $B$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+p_{n+1} &= 0{,}85p_n + 0{,}1(1 - p_n) \\
+&= 0{,}75p_n + 0{,}1
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $p_{n+1} = 0{,}75p_n + 0{,}1$.
+:::
+
+::: attention Erreur fréquente
+Écrire $p_{n+1} = 0{,}85p_n + 0{,}1$ : les arrivées représentent $10\,\%$ des clients **de $B$**, soit $0{,}1(1 - p_n)$, pas $10\,\%$ de tous les clients.
+:::
+
+## Question 3 : Distribution invariante
+
+::: methode
+$\pi = \begin{pmatrix} p & q \end{pmatrix}$, $\pi P = \pi$ et $p + q = 1$.
+:::
+
+::: etape Résolution
+$0{,}85p + 0{,}1q = p$ donne $0{,}1q = 0{,}15p$, soit $q = 1{,}5p$ ; avec $p + q = 1$ : $2{,}5p = 1$, donc $p = 0{,}4$ et $q = 0{,}6$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}4 & 0{,}6 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Résoudre les deux équations de $\pi P = \pi$ sans la condition $p + q = 1$ : elles sont équivalentes et ne suffisent pas.
+:::
+
+## Question 4 : Formule explicite et limite
+
+::: methode
+Poser $u_n = p_n - 0{,}4$ ($0{,}4$ est le point fixe : $0{,}4 = 0{,}75 \times 0{,}4 + 0{,}1$) et montrer que $(u_n)$ est géométrique.
+:::
+
+::: etape Suite géométrique
+$$
+\begin{aligned}
+u_{n+1} &= 0{,}75p_n + 0{,}1 - 0{,}4 \\
+&= 0{,}75(p_n - 0{,}4) = 0{,}75u_n
+\end{aligned}
+$$
+et $u_0 = 0{,}7 - 0{,}4 = 0{,}3$.
+:::
+
+::: etape Limite
+$u_n = 0{,}3 \times 0{,}75^n$, et $0 \lt 0{,}75 \lt 1$, donc $u_n$ tend vers $0$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$p_n = 0{,}4 + 0{,}3 \times 0{,}75^n$, et $(p_n)$ tend vers $0{,}4$ : la part de $A$ se rapproche de $40\,\%$.
+:::
+
+::: attention Erreur fréquente
+Prendre $u_0 = 0{,}7$ : le premier terme de la suite géométrique est $p_0 - 0{,}4 = 0{,}3$.
+:::
+
+## Question 5 : Le programme
+
+::: methode
+Suivre la boucle : elle calcule $p_1$, $p_2$, … tant que $p \geqslant 0{,}45$, et compte les mois.
+:::
+
+::: etape Valeurs
+$p_6 \approx 0{,}453$ et $p_7 \approx 0{,}440$ : la boucle s’arrête au premier $n$ tel que $p_n \lt 0{,}45$.
+:::
+
+::: resultat
+Le programme affiche `7` : la part de $A$ passe sous $45\,\%$ au bout de $7$ mois.
+:::
+
+::: attention Erreur fréquente
+Répondre $6$ en confondant la condition d’arrêt : la boucle continue tant que $p \geqslant 0{,}45$, et $p_6 \approx 0{,}453$ est encore supérieur à $0{,}45$.
+:::
+
+## Question 6 : L’affirmation de l’opérateur $A$
+
+::: methode
+Calculer $p_{12}$ avec la formule explicite.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+p_{12} &= 0{,}4 + 0{,}3 \times 0{,}75^{12} \\
+&\approx 0{,}4 + 0{,}3 \times 0{,}0317 \\
+&\approx 0{,}4095
+\end{aligned}
+$$
+:::
+
+::: resultat
+Dans un an, environ $40{,}95\,\%$ des clients seront chez $A$ : l’affirmation « plus de $41\,\%$ » est fausse.
+:::
+
+::: attention Erreur fréquente
+Arrondir trop tôt ($0{,}75^{12} \approx 0{,}03$ donne $0{,}409$) sans conclure correctement : il faut assez de décimales pour comparer à $0{,}41$.
+:::
+
+::: retenir
+- Deux états : la récurrence s’obtient par les probabilités totales, la limite est la première coordonnée de la distribution invariante.
+- Un seuil se trouve avec le logarithme ou avec une boucle `while`.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}85 & 0{,}15 \\ 0{,}1 & 0{,}9 \end{pmatrix}$.
+2. $p_{n+1} = 0{,}85p_n + 0{,}1(1 - p_n)$, soit $0{,}75p_n + 0{,}1$.
+3. $\pi = \begin{pmatrix} 0{,}4 & 0{,}6 \end{pmatrix}$.
+4. $p_n = 0{,}4 + 0{,}3 \times 0{,}75^n$, limite $0{,}4$.
+5. Le programme affiche `7`.
+6. $p_{12} \approx 0{,}4095$ : l’affirmation est fausse.
+
+===
+
+=== Problème - Le modèle des urnes d’Ehrenfest
+Id: 7172
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Ce modèle simplifié de diffusion d’un gaz a été proposé par les physiciens Paul et Tatiana Ehrenfest en 1907. Deux boules numérotées $1$ et $2$ sont réparties entre deux urnes $A$ et $B$. À chaque étape, on tire au hasard un numéro ($1$ ou $2$, avec la même probabilité) et l’on change d’urne la boule correspondante. On note $X_n$ le nombre de boules dans l’urne $A$ après $n$ étapes. Au départ, les deux boules sont dans l’urne $A$ : $X_0 = 2$.
+
+1. Justifier que $X_n$ prend les valeurs $0$, $1$ ou $2$, puis écrire la matrice de transition $P$ (états rangés dans l’ordre $0$, $1$, $2$).
+2. Calculer $\pi_1$, $\pi_2$, $\pi_3$ et $\pi_4$.
+3. Déterminer la distribution invariante $\pi$ de la chaîne.
+4. La suite $(\pi_n)$ converge-t-elle ? Justifier.
+5. Calculer la moyenne de $\pi_{2k+1}$ et $\pi_{2k+2}$ pour $k \geqslant 0$, puis comparer avec $\pi$. Interpréter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : États et matrice
+
+::: methode
+Partir de chaque état et regarder quelle boule peut être tirée.
+:::
+
+::: etape Transitions
+- État $0$ (les deux boules en $B$) : la boule tirée passe en $A$ ; on va en $1$ avec la probabilité $1$.
+- État $1$ : avec la probabilité $\frac{1}{2}$, on tire la boule de $A$ (on va en $0$), sinon celle de $B$ (on va en $2$).
+- État $2$ : la boule tirée quitte $A$ ; on va en $1$ avec la probabilité $1$.
+:::
+
+::: etape Matrice
+$$P = \begin{pmatrix} 0 & 1 & 0 \\ 0{,}5 & 0 & 0{,}5 \\ 0 & 1 & 0 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$X_n \in \{0, 1, 2\}$ et $P$ est la matrice ci-dessus ; sa diagonale est nulle, car l’état change à chaque étape.
+:::
+
+::: attention Erreur fréquente
+Mettre une boucle en $1$ : quelle que soit la boule tirée, elle change d’urne, donc le nombre de boules dans $A$ change toujours.
+:::
+
+## Question 2 : Les premières distributions
+
+::: methode
+$\pi_0 = \begin{pmatrix} 0 & 0 & 1 \end{pmatrix}$ et $\pi_{n+1} = \pi_nP$.
+:::
+
+::: etape Calculs
+$\pi_1 = \begin{pmatrix} 0 & 1 & 0 \end{pmatrix}$, $\pi_2 = \begin{pmatrix} 0{,}5 & 0 & 0{,}5 \end{pmatrix}$, $\pi_3 = \begin{pmatrix} 0 & 1 & 0 \end{pmatrix}$ et $\pi_4 = \begin{pmatrix} 0{,}5 & 0 & 0{,}5 \end{pmatrix}$.
+:::
+
+::: resultat
+Les distributions alternent : $\begin{pmatrix} 0 & 1 & 0 \end{pmatrix}$ aux étapes impaires, $\begin{pmatrix} 0{,}5 & 0 & 0{,}5 \end{pmatrix}$ aux étapes paires non nulles.
+:::
+
+::: attention Erreur fréquente
+Partir de $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ : au départ, il y a **deux** boules dans $A$, c’est l’état $2$.
+:::
+
+## Question 3 : Distribution invariante
+
+::: methode
+$\pi = \begin{pmatrix} a & b & c \end{pmatrix}$, $\pi P = \pi$ et $a + b + c = 1$.
+:::
+
+::: etape Système
+$\pi P = \begin{pmatrix} 0{,}5b & a + c & 0{,}5b \end{pmatrix}$, donc $a = 0{,}5b$, $b = a + c$ et $c = 0{,}5b$.
+:::
+
+::: etape Résolution
+Avec $a + b + c = 1$ : $0{,}5b + b + 0{,}5b = 2b = 1$, donc $b = 0{,}5$ et $a = c = 0{,}25$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $a = c = 0{,}5b$ : il faut la condition $a + b + c = 1$ pour obtenir des valeurs.
+:::
+
+## Question 4 : Convergence ?
+
+::: methode
+Regarder la parité : l’état change de parité à chaque étape.
+:::
+
+::: etape Parité
+Partant de l’état pair $2$, la chaîne est dans l’état $1$ aux étapes impaires et dans un état pair ($0$ ou $2$) aux étapes paires : $P(X_n = 1)$ vaut $1$, puis $0$, puis $1$…
+:::
+
+::: resultat
+$(\pi_n)$ ne converge pas : elle alterne entre deux distributions, alors qu’une distribution invariante existe.
+:::
+
+::: attention Erreur fréquente
+Croire que $\pi_n$ converge toujours vers la distribution invariante : c’est faux pour une chaîne « périodique » comme celle-ci.
+:::
+
+## Question 5 : Moyenne de deux étapes consécutives
+
+::: methode
+Faire la moyenne coefficient par coefficient.
+:::
+
+::: etape Calcul
+$$\frac{1}{2}\left[\begin{pmatrix} 0 & 1 & 0 \end{pmatrix} + \begin{pmatrix} 0{,}5 & 0 & 0{,}5 \end{pmatrix}\right]$$
+vaut $\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$.
+:::
+
+::: resultat
+La moyenne de deux étapes consécutives est exactement $\pi$ : sur une longue durée, la chaîne passe la moitié du temps dans l’état $1$ et un quart du temps dans chacun des états $0$ et $2$.
+:::
+
+::: attention Erreur fréquente
+Interpréter $\pi$ comme la distribution à une étape donnée : ici, $\pi$ décrit la **proportion du temps** passé dans chaque état, pas la distribution à l’étape $n$.
+:::
+
+::: retenir
+- Une distribution invariante peut exister sans que $\pi_n$ converge (chaîne périodique).
+- Elle donne alors la proportion du temps passé dans chaque état sur une longue durée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0 & 1 & 0 \\ 0{,}5 & 0 & 0{,}5 \\ 0 & 1 & 0 \end{pmatrix}$.
+2. $\pi_1 = \pi_3 = \begin{pmatrix} 0 & 1 & 0 \end{pmatrix}$ et $\pi_2 = \pi_4 = \begin{pmatrix} 0{,}5 & 0 & 0{,}5 \end{pmatrix}$.
+3. $\pi = \begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$.
+4. Non : $\pi_n$ alterne entre deux distributions.
+5. La moyenne de deux étapes consécutives vaut $\pi$.
+
+===
+
+=== DS - Une plante saine ou malade
+Id: 7173
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Chaque semaine, une plante est saine ($S$) ou malade ($M$). Une plante saine tombe malade la semaine suivante avec la probabilité $0{,}05$ ; une plante malade guérit la semaine suivante avec la probabilité $0{,}6$. La semaine $0$, la plante est saine avec la probabilité $0{,}5$. On note $p_n$ la probabilité qu’elle soit saine la semaine $n$ et $\pi_n = \begin{pmatrix} p_n & 1 - p_n \end{pmatrix}$.
+
+1. Représenter la situation par un graphe probabiliste et écrire la matrice de transition $P$ (ordre $S$, $M$).
+2. Calculer $\pi_1$ et $\pi_2$.
+3. Montrer que, pour tout entier naturel $n$, $p_{n+1} = 0{,}35p_n + 0{,}6$.
+4. Déterminer le réel $\ell$ tel que $\ell = 0{,}35\ell + 0{,}6$, puis montrer que $p_n = \frac{12}{13} - \frac{11}{26} \times 0{,}35^n$.
+5. Déterminer la limite de $(p_n)$ et la distribution invariante de la chaîne. Interpréter.
+6. Déterminer le plus petit entier $n$ tel que $p_n \gt 0{,}92$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Graphe et matrice
+
+::: methode
+Compléments à $1$ pour les boucles ; ligne $=$ état de départ.
+:::
+
+::: etape Matrice
+$$P = \begin{pmatrix} 0{,}95 & 0{,}05 \\ 0{,}6 & 0{,}4 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$P = \begin{pmatrix} 0{,}95 & 0{,}05 \\ 0{,}6 & 0{,}4 \end{pmatrix}$ ; boucles $0{,}95$ en $S$ et $0{,}4$ en $M$.
+:::
+
+::: attention Erreur fréquente
+Écrire $0{,}6$ pour la boucle en $M$ : $0{,}6$ est la probabilité de **guérir** ($M \to S$) ; la plante reste malade avec la probabilité $0{,}4$.
+:::
+
+## Question 2 : $\pi_1$ et $\pi_2$
+
+::: methode
+$\pi_0 = \begin{pmatrix} 0{,}5 & 0{,}5 \end{pmatrix}$ et $\pi_{n+1} = \pi_nP$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+p_1 &= 0{,}5 \times 0{,}95 + 0{,}5 \times 0{,}6 = 0{,}775 \\
+p_2 &= 0{,}775 \times 0{,}95 + 0{,}225 \times 0{,}6 \\
+&= 0{,}87125
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\pi_1 = \begin{pmatrix} 0{,}775 & 0{,}225 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}87125 & 0{,}12875 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la contribution des plantes malades qui guérissent : $p_1$ contient le terme $0{,}5 \times 0{,}6$.
+:::
+
+## Question 3 : Récurrence
+
+::: methode
+Formule des probabilités totales avec la partition $\{S, M\}$ de la semaine $n$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+p_{n+1} &= 0{,}95p_n + 0{,}6(1 - p_n) \\
+&= 0{,}35p_n + 0{,}6
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $p_{n+1} = 0{,}35p_n + 0{,}6$.
+:::
+
+::: attention Erreur fréquente
+Écrire $0{,}95 - 0{,}6 = 0{,}35$ sans justifier : le coefficient vient du développement $0{,}95p_n - 0{,}6p_n$.
+:::
+
+## Question 4 : Formule explicite
+
+::: methode
+Le point fixe $\ell$ vérifie $\ell = 0{,}35\ell + 0{,}6$ ; la suite $(p_n - \ell)$ est alors géométrique de raison $0{,}35$.
+:::
+
+::: etape Point fixe
+$0{,}65\ell = 0{,}6$, donc $\ell = \frac{0{,}6}{0{,}65} = \frac{12}{13}$.
+:::
+
+::: etape Suite géométrique
+$p_{n+1} - \ell = 0{,}35(p_n - \ell)$ et $p_0 - \ell = \frac{1}{2} - \frac{12}{13} = -\frac{11}{26}$, donc $p_n - \ell = -\frac{11}{26} \times 0{,}35^n$.
+:::
+
+::: resultat
+$$p_n = \frac{12}{13} - \frac{11}{26} \times 0{,}35^n$$
+:::
+
+::: attention Erreur fréquente
+Se tromper dans $p_0 - \ell$ : $\frac{1}{2} - \frac{12}{13} = \frac{13 - 24}{26} = -\frac{11}{26}$.
+:::
+
+## Question 5 : Limite et distribution invariante
+
+::: methode
+$0 \lt 0{,}35 \lt 1$, donc $0{,}35^n$ tend vers $0$ ; pour deux états, la distribution invariante est $\begin{pmatrix} \ell & 1 - \ell \end{pmatrix}$.
+:::
+
+::: etape Limite
+$\lim p_n = \frac{12}{13} \approx 0{,}923$.
+:::
+
+::: etape Vérification de l’invariance
+Avec $\pi = \begin{pmatrix} \frac{12}{13} & \frac{1}{13} \end{pmatrix}$ : $\frac{12}{13} \times 0{,}95 + \frac{1}{13} \times 0{,}6 = \frac{11{,}4 + 0{,}6}{13} = \frac{12}{13}$.
+:::
+
+::: resultat
+$(p_n)$ tend vers $\frac{12}{13}$ et la distribution invariante est $\begin{pmatrix} \frac{12}{13} & \frac{1}{13} \end{pmatrix}$ : à long terme, la plante est saine environ $92\,\%$ du temps.
+:::
+
+::: attention Erreur fréquente
+Croire que la limite dépend de la semaine $0$ : elle vaut $\frac{12}{13}$ quel que soit $p_0$ ; seul le terme $0{,}35^n$, qui tend vers $0$, dépend de $p_0$.
+:::
+
+## Question 6 : Seuil
+
+::: methode
+Résoudre l’inéquation avec le logarithme népérien, en pensant que $\ln 0{,}35 \lt 0$.
+:::
+
+::: etape Inéquation
+$$
+\begin{aligned}
+p_n \gt 0{,}92 &\iff \frac{11}{26} \times 0{,}35^n \lt \frac{12}{13} - 0{,}92 \\
+&\iff 0{,}35^n \lt \frac{2}{275} \\
+&\iff n \gt \frac{\ln \frac{2}{275}}{\ln 0{,}35} \approx 4{,}69
+\end{aligned}
+$$
+car $\frac{12}{13} - 0{,}92 = \frac{1}{325}$ et $\frac{1}{325} \times \frac{26}{11} = \frac{2}{275}$.
+:::
+
+[IMAGE_2]
+
+::: etape Contrôle
+$p_4 \approx 0{,}9167$ et $p_5 \approx 0{,}9209$.
+:::
+
+::: resultat
+Le plus petit entier cherché est $n = 5$.
+:::
+
+::: attention Erreur fréquente
+Ne pas inverser l’inégalité en divisant par $\ln 0{,}35$, qui est négatif.
+:::
+
+::: retenir
+- Deux états : récurrence arithmético-géométrique $p_{n+1} = (1 - a - b)p_n + b$, de limite $\frac{b}{a + b}$.
+- La distribution invariante ne dépend pas de la distribution initiale.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 0{,}95 & 0{,}05 \\ 0{,}6 & 0{,}4 \end{pmatrix}$.
+2. $\pi_1 = \begin{pmatrix} 0{,}775 & 0{,}225 \end{pmatrix}$ et $\pi_2 = \begin{pmatrix} 0{,}87125 & 0{,}12875 \end{pmatrix}$.
+3. $p_{n+1} = 0{,}95p_n + 0{,}6(1 - p_n)$, soit $0{,}35p_n + 0{,}6$.
+4. $\ell = \frac{12}{13}$ et $p_n = \frac{12}{13} - \frac{11}{26} \times 0{,}35^n$.
+5. Limite $\frac{12}{13}$ ; distribution invariante $\begin{pmatrix} \frac{12}{13} & \frac{1}{13} \end{pmatrix}$.
+6. $n = 5$.
+
+===
+
+=== DS - Météo à trois états et programme Python
+Id: 7174
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On modélise le temps qu’il fait chaque jour par trois états : soleil ($S$), nuages ($N$) et pluie ($P$). D’un jour au suivant :
+
+- après un jour de soleil : soleil avec la probabilité $0{,}5$, nuages avec la probabilité $0{,}4$, sinon pluie ;
+- après un jour nuageux : soleil avec la probabilité $0{,}3$, nuages avec la probabilité $0{,}4$, sinon pluie ;
+- après un jour de pluie : soleil avec la probabilité $0{,}1$, nuages avec la probabilité $0{,}4$, sinon pluie.
+
+1. Représenter la situation par un graphe probabiliste et écrire la matrice de transition $M$ (ordre $S$, $N$, $P$).
+2. Il fait soleil le jour $0$. Quelle est la probabilité qu’il pleuve le jour $2$ ?
+3. Soit $\pi = \begin{pmatrix} a & b & c \end{pmatrix}$ une distribution invariante. Montrer que $a = c$, puis déterminer $\pi$.
+4. On exécute le programme ci-dessous, qui affiche `[0.3, 0.4, 0.3]`. Expliquer ce que calcule la fonction `distrib`, puis interpréter l’affichage.
+
+```python
+def distrib(pi, M, n):
+    for _ in range(n):
+        pi = [sum(pi[i] * M[i][j]
+              for i in range(3))
+              for j in range(3)]
+    return pi
+
+M = [[0.5, 0.4, 0.1],
+     [0.3, 0.4, 0.3],
+     [0.1, 0.4, 0.5]]
+pi = distrib([1, 0, 0], M, 10)
+print([round(p, 3) for p in pi])
+```
+
+5. Sur une année de $365$ jours, combien de jours de pluie ce modèle prévoit-il en moyenne à long terme ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Graphe et matrice
+
+::: methode
+La probabilité de pluie s’obtient par complément à $1$ dans chaque ligne.
+:::
+
+::: etape Compléments
+Après soleil : pluie $1 - 0{,}5 - 0{,}4 = 0{,}1$ ; après nuages : $1 - 0{,}3 - 0{,}4 = 0{,}3$ ; après pluie : $1 - 0{,}1 - 0{,}4 = 0{,}5$.
+:::
+
+::: etape Matrice
+$$M = \begin{pmatrix} 0{,}5 & 0{,}4 & 0{,}1 \\ 0{,}3 & 0{,}4 & 0{,}3 \\ 0{,}1 & 0{,}4 & 0{,}5 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$M$ est la matrice ci-dessus ; chaque ligne a pour somme $1$, et chaque état porte une boucle.
+:::
+
+::: attention Erreur fréquente
+Confondre l’ordre des états : la matrice est écrite dans l’ordre $S$, $N$, $P$, en lignes **et** en colonnes.
+:::
+
+## Question 2 : Pluie le jour $2$
+
+::: methode
+Probabilité de passer de $S$ à $P$ en deux étapes : $(M^2)_{SP} = \sum_k m_{Sk}m_{kP}$.
+:::
+
+::: etape Chemins
+$S \to S \to P$ : $0{,}5 \times 0{,}1 = 0{,}05$ ; $S \to N \to P$ : $0{,}4 \times 0{,}3 = 0{,}12$ ; $S \to P \to P$ : $0{,}1 \times 0{,}5 = 0{,}05$.
+:::
+
+::: resultat
+La probabilité qu’il pleuve le jour $2$ est $0{,}05 + 0{,}12 + 0{,}05 = 0{,}22$.
+:::
+
+::: attention Erreur fréquente
+Répondre $0{,}1 \times 0{,}5$ en ne retenant que le chemin $S \to P \to P$ : il faut additionner **tous** les chemins de longueur $2$.
+:::
+
+## Question 3 : Distribution invariante
+
+::: methode
+Écrire $\pi M = \pi$ ; soustraire la première et la troisième équation.
+:::
+
+::: etape Système
+$$
+\begin{aligned}
+a &= 0{,}5a + 0{,}3b + 0{,}1c \\
+b &= 0{,}4a + 0{,}4b + 0{,}4c \\
+c &= 0{,}1a + 0{,}3b + 0{,}5c
+\end{aligned}
+$$
+:::
+
+::: etape $a = c$
+Par différence de la première et de la troisième équation : $a - c = 0{,}4a - 0{,}4c$, soit $0{,}6(a - c) = 0$, donc $a = c$.
+:::
+
+::: etape Résolution
+La première équation devient $0{,}5a = 0{,}3b + 0{,}1a$, soit $b = \frac{4}{3}a$. Avec $a + b + c = 1$ : $a + \frac{4}{3}a + a = \frac{10}{3}a = 1$, donc $a = c = 0{,}3$ et $b = 0{,}4$.
+:::
+
+::: resultat
+La distribution invariante est $\pi = \begin{pmatrix} 0{,}3 & 0{,}4 & 0{,}3 \end{pmatrix}$.
+:::
+
+::: attention Erreur fréquente
+Oublier la condition $a + b + c = 1$ : les trois équations de $\pi M = \pi$ ne fixent que les rapports entre $a$, $b$ et $c$.
+:::
+
+## Question 4 : Le programme
+
+::: methode
+Relire la boucle : elle applique $n$ fois la relation $\pi_{k+1} = \pi_kM$, coefficient par coefficient.
+:::
+
+::: etape Ce que calcule `distrib`
+`distrib(pi, M, n)` renvoie $\pi_n = \pi_0M^n$ ; ici, $\pi_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ (soleil le jour $0$) et $n = 10$.
+:::
+
+::: etape Interprétation
+Arrondie au millième, $\pi_{10}$ vaut $\begin{pmatrix} 0{,}3 & 0{,}4 & 0{,}3 \end{pmatrix}$ : c’est la distribution invariante de la question 3.
+:::
+
+::: resultat
+Dix jours après un jour de soleil, les probabilités de soleil, de nuages et de pluie sont déjà très proches de $0{,}3$, $0{,}4$ et $0{,}3$ : la chaîne a « oublié » le temps du jour $0$.
+:::
+
+::: attention Erreur fréquente
+Croire que le programme affiche la distribution invariante exacte : il affiche des valeurs arrondies de $\pi_{10}$, qui en sont seulement très proches.
+:::
+
+## Question 5 : Jours de pluie sur une année
+
+::: methode
+À long terme, la proportion de jours de pluie est la troisième coordonnée de $\pi$.
+:::
+
+::: etape Calcul
+$0{,}3 \times 365 = 109{,}5$.
+:::
+
+::: resultat
+Le modèle prévoit en moyenne environ $110$ jours de pluie par an.
+:::
+
+::: attention Erreur fréquente
+Utiliser la probabilité de pluie du lendemain d’un jour de soleil ($0{,}1$) : à long terme, c’est la distribution invariante qui compte.
+:::
+
+::: retenir
+- $(M^2)_{ij}$ : somme des probabilités des chemins de longueur $2$ de $i$ à $j$.
+- Distribution invariante : $\pi M = \pi$ et somme $1$ ; elle donne les proportions à long terme.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $M = \begin{pmatrix} 0{,}5 & 0{,}4 & 0{,}1 \\ 0{,}3 & 0{,}4 & 0{,}3 \\ 0{,}1 & 0{,}4 & 0{,}5 \end{pmatrix}$.
+2. $0{,}05 + 0{,}12 + 0{,}05 = 0{,}22$.
+3. $a = c$, puis $\pi = \begin{pmatrix} 0{,}3 & 0{,}4 & 0{,}3 \end{pmatrix}$.
+4. `distrib` calcule $\pi_{10} = \pi_0M^{10}$, très proche de la distribution invariante.
+5. Environ $0{,}3 \times 365 \approx 110$ jours de pluie.

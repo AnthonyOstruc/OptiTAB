@@ -1,0 +1,1027 @@
+Titre: Compléments de calcul algébrique et de trigonométrie
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer des sommes et des produits (notations $\sum$ et $\prod$, changements d’indice, télescopage, sommes de référence, sommes doubles) ; utiliser la factorielle, les coefficients binomiaux et la formule du binôme ; résoudre un petit système linéaire par l’algorithme du pivot et l’interpréter géométriquement ; manipuler inégalités, valeur absolue, majorants et partie entière ; utiliser le cercle trigonométrique, les formules de trigonométrie et les fonctions $\cos$, $\sin$, $\tan$ ; résoudre des équations et des inéquations trigonométriques.
+:::
+
+::: prerequis
+Calcul littéral et identités remarquables ; récurrence et congruence modulo un réel (chapitre « Raisonnement et vocabulaire ensembliste ») ; produit scalaire (Première) ; trigonométrie, dérivation et limites de Terminale.
+:::
+
+Ce chapitre est une **boîte à outils** : chacune de ses techniques servira toute l’année (suites, polynômes, intégrales, probabilités, nombres complexes…). L’objectif est de calculer **juste** et **vite**, en sachant toujours justifier chaque étape.
+
+## I. Sommes et produits
+
+### 1. Les notations $\sum$ et $\prod$
+
+Écrire « $1 + 2 + 3 + \dots + 100$ » avec des points de suspension est commode, mais imprécis : quels sont exactement les termes ? Les symboles $\sum$ (sigma, pour « somme ») et $\prod$ (pi, pour « produit ») donnent une écriture compacte et sans ambiguïté.
+
+::: definition Somme et produit d’une famille finie
+Soit $(a_i)_{i \in I}$ une famille de réels indexée par un ensemble fini $I$.
+- $\displaystyle\sum_{i \in I} a_i$ désigne la **somme** de tous les $a_i$, et $\displaystyle\prod_{i \in I} a_i$ leur **produit**.
+- Lorsque $I = \{p, p + 1, \dots, n\}$, avec $p \le n$ entiers, on écrit
+$$\sum_{k=p}^{n} a_k = a_p + a_{p+1} + \dots + a_n$$
+$$\prod_{k=p}^{n} a_k = a_p \times a_{p+1} \times \dots \times a_n$$
+- **Cas où $I$ est vide** : par convention, une somme vide vaut $0$ et un produit vide vaut $1$. Par exemple, $\displaystyle\sum_{k=1}^{0} a_k = 0$ et $\displaystyle\prod_{k=1}^{0} a_k = 1$.
+:::
+
+::: remarque
+- L’indice est **muet** : $\displaystyle\sum_{k=1}^{n} k^2 = \sum_{i=1}^{n} i^2$. En revanche, $n$ n’est pas muet : le résultat dépend de $n$.
+- La somme $\displaystyle\sum_{k=p}^{n} a_k$ compte $n - p + 1$ termes ; par exemple, $\displaystyle\sum_{k=p}^{n} 1 = n - p + 1$.
+- Les conventions pour $I$ vide ne sont pas arbitraires : $0$ est le nombre que l’on peut ajouter sans rien changer, $1$ celui par lequel on peut multiplier sans rien changer. Grâce à elles, la relation de Chasles ci-dessous reste vraie quand l’un des morceaux est vide.
+:::
+
+::: propriete Règles de calcul
+Pour des réels $a_k$, $b_k$, $\lambda$, $\mu$ et des entiers $p \le m \le n$ :
+- **linéarité** :
+$$\sum_{k=p}^{n} (\lambda a_k + \mu b_k) = \lambda \sum_{k=p}^{n} a_k + \mu \sum_{k=p}^{n} b_k$$
+- **relation de Chasles** :
+$$\sum_{k=p}^{n} a_k = \sum_{k=p}^{m} a_k + \sum_{k=m+1}^{n} a_k$$
+- **produits** :
+$$\prod_{k=p}^{n} (a_k b_k) = \prod_{k=p}^{n} a_k \times \prod_{k=p}^{n} b_k$$
+$$\prod_{k=p}^{n} (\lambda a_k) = \lambda^{n-p+1} \prod_{k=p}^{n} a_k$$
+:::
+
+::: attention
+- Une somme de produits n’est pas le produit des sommes : $\displaystyle\sum_{k=1}^{2} k \times k = 1 + 4 = 5$, alors que $\displaystyle\left(\sum_{k=1}^{2} k\right)\left(\sum_{k=1}^{2} k\right) = 9$.
+- Dans un produit, une constante sort **avec un exposant** : $\displaystyle\prod_{k=1}^{n} (3 a_k) = 3^n \prod_{k=1}^{n} a_k$, et non $3 \displaystyle\prod_{k=1}^{n} a_k$.
+:::
+
+### 2. Changements d’indice et regroupements de termes
+
+Une même somme peut s’écrire de plusieurs façons : on choisit celle qui rend le calcul simple.
+
+::: methode Changer d’indice
+- **Translation** : en posant $j = k + q$ ($q$ entier fixé), on obtient $\displaystyle\sum_{k=p}^{n} a_{k+q} = \sum_{j=p+q}^{n+q} a_j$ : les **bornes** suivent l’indice.
+- **Renversement** : en posant $j = n - k$, on obtient $\displaystyle\sum_{k=0}^{n} a_{n-k} = \sum_{j=0}^{n} a_j$ : ce sont les mêmes termes, parcourus dans l’ordre inverse.
+- On écrit toujours le nouvel indice, ses bornes, puis le nouveau terme général.
+:::
+
+::: exemple
+Avec $j = k - 1$ (quand $k$ va de $2$ à $n + 1$, $j$ va de $1$ à $n$) :
+$$\sum_{k=2}^{n+1} \frac{1}{k - 1} = \sum_{j=1}^{n} \frac{1}{j}$$
+:::
+
+::: methode Regrouper des termes
+On peut découper une somme en paquets (relation de Chasles), ou séparer les indices pairs ($k = 2p$) et impairs ($k = 2p - 1$), puis regrouper ce qui se simplifie.
+:::
+
+::: exemple Une somme alternée
+Les termes d’indice pair $k = 2p$ sont comptés avec le signe $+$, ceux d’indice impair $k = 2p - 1$ avec le signe $-$ ; pour $p$ de $1$ à $n$, on les regroupe deux par deux :
+$$
+\begin{aligned}
+\sum_{k=1}^{2n} (-1)^k k &= \sum_{p=1}^{n} \big(2p - (2p - 1)\big) \\
+&= \sum_{p=1}^{n} 1 = n
+\end{aligned}
+$$
+:::
+
+### 3. Télescopage
+
+Dans la somme $(a_1 - a_0) + (a_2 - a_1) + (a_3 - a_2)$, chaque terme intermédiaire apparaît une fois avec le signe $+$ et une fois avec le signe $-$ : il ne reste que $a_3 - a_0$. C’est le **télescopage**, comme une longue-vue qui se replie.
+
+[IMAGE_1]
+
+::: theoreme Sommes et produits télescopiques
+Soient $p \le n$ des entiers et $(a_k)$ une famille de réels. Alors
+$$\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$$
+Si de plus les $a_k$ sont non nuls :
+$$\prod_{k=p}^{n} \frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}$$
+:::
+
+::: demonstration
+Idée : séparer la somme en deux, puis décaler l’indice de l’une pour faire apparaître les mêmes termes. Par linéarité, puis avec $j = k + 1$ dans la première somme :
+$$
+\begin{aligned}
+\sum_{k=p}^{n} (a_{k+1} - a_k) &= \sum_{j=p+1}^{n+1} a_j - \sum_{k=p}^{n} a_k \\
+&= a_{n+1} - a_p
+\end{aligned}
+$$
+car les termes d’indices $p + 1$ à $n$ sont communs aux deux sommes. Pour le produit, le raisonnement est identique, avec des quotients à la place des différences.
+:::
+
+::: methode Reconnaître un télescopage
+On cherche à écrire le terme général sous la forme $a_{k+1} - a_k$ (ou $\frac{a_{k+1}}{a_k}$ pour un produit) : décomposer une fraction, utiliser $\ln(ab) = \ln a + \ln b$, factoriser…
+:::
+
+::: exemple Une somme et un produit
+Pour $k \ge 1$, $\dfrac{1}{k(k + 1)} = \dfrac{1}{k} - \dfrac{1}{k + 1}$ : on le vérifie en réduisant au même dénominateur. C’est la forme $a_{k+1} - a_k$ avec $a_k = -\frac{1}{k}$, donc
+$$\sum_{k=1}^{n} \frac{1}{k(k + 1)} = 1 - \frac{1}{n + 1} = \frac{n}{n + 1}$$
+De même, $1 + \frac{1}{k} = \frac{k + 1}{k}$ est de la forme $\frac{a_{k+1}}{a_k}$ avec $a_k = k$, donc
+$$\prod_{k=1}^{n} \left(1 + \frac{1}{k}\right) = \frac{n + 1}{1} = n + 1$$
+:::
+
+### 4. Sommes de référence
+
+Pour calculer $1 + 2 + \dots + n$, on raconte que Gauss, enfant, eut l’idée suivante : écrire la somme à l’endroit et à l’envers, puis additionner terme à terme. Chaque colonne vaut $n + 1$ et il y a $n$ colonnes. La figure montre ce calcul pour $n = 5$ : deux escaliers de $1 + 2 + \dots + 5$ carreaux forment un rectangle de $5 \times 6$ carreaux.
+
+[IMAGE_2]
+
+::: theoreme Sommes de référence
+Pour tout entier $n \ge 1$ :
+$$\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$$
+$$\sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}$$
+Pour tout entier $n \ge 0$ et tout réel $x \ne 1$ (somme **géométrique**) :
+$$\sum_{k=0}^{n} x^k = \frac{1 - x^{n+1}}{1 - x}$$
+Pour $x = 1$, cette somme vaut $n + 1$.
+:::
+
+::: demonstration
+- **Somme des entiers.** Idée de Gauss : le renversement $j = n + 1 - k$ donne $S = \sum_{k=1}^{n} k = \sum_{k=1}^{n} (n + 1 - k)$. En additionnant ces deux écritures terme à terme, $2S = \sum_{k=1}^{n} (n + 1) = n(n + 1)$.
+- **Somme des carrés.** Idée : un télescopage. On développe $(k + 1)^3 - k^3 = 3k^2 + 3k + 1$ et on somme pour $k$ de $1$ à $n$. À gauche, le télescopage donne $(n + 1)^3 - 1$ ; à droite, on obtient $3\sum k^2 + \frac{3n(n + 1)}{2} + n$. On isole la somme cherchée :
+$$
+\begin{aligned}
+3\sum_{k=1}^{n} k^2 &= (n + 1)^3 - (n + 1) \\
+&\quad - \frac{3n(n + 1)}{2} \\
+&= (n + 1)\left(n^2 + 2n - \frac{3n}{2}\right) \\
+&= \frac{n(n + 1)(2n + 1)}{2}
+\end{aligned}
+$$
+- **Somme géométrique.** Idée : multiplier par $1 - x$ fait apparaître un télescopage.
+$$
+\begin{aligned}
+(1 - x)\sum_{k=0}^{n} x^k &= \sum_{k=0}^{n} \left(x^k - x^{k+1}\right) \\
+&= 1 - x^{n+1}
+\end{aligned}
+$$
+On divise par $1 - x \ne 0$.
+:::
+
+::: exemple
+$$\sum_{k=0}^{n} \frac{1}{2^k} = \frac{1 - \left(\frac{1}{2}\right)^{n+1}}{1 - \frac{1}{2}} = 2 - \frac{1}{2^n}$$
+Quand $n$ grandit, cette somme s’approche de $2$ sans jamais l’atteindre.
+:::
+
+::: attention
+Une somme géométrique qui commence à $k = 0$ compte $n + 1$ termes, d’où l’exposant $n + 1$. Si elle commence à $k = p$, on factorise d’abord : $\displaystyle\sum_{k=p}^{n} x^k = x^p \sum_{j=0}^{n-p} x^j$.
+:::
+
+### 5. Factorisation de $a^n - b^n$
+
+Les identités $a^2 - b^2 = (a - b)(a + b)$ et $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ se généralisent à tout exposant. Cette factorisation sert à simplifier des quotients, à étudier des limites, à démontrer des divisibilités et des inégalités.
+
+::: theoreme Factorisation de $a^n - b^n$
+Pour tous réels $a$, $b$ et tout entier $n \ge 1$ :
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$$
+c’est-à-dire
+$$
+\begin{aligned}
+a^n - b^n = (a - b)(&a^{n-1} + a^{n-2}b \\
+&+ \dots + b^{n-1})
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : développer, puis reconnaître un télescopage. Posons $c_k = a^{n-k} b^k$. Chaque terme développé $(a - b)\,a^{n-1-k} b^k$ vaut $a^{n-k} b^k - a^{n-1-k} b^{k+1}$, c’est-à-dire $c_k - c_{k+1}$. Donc
+$$
+\begin{aligned}
+&(a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k \\
+&= \sum_{k=0}^{n-1} (c_k - c_{k+1}) \\
+&= c_0 - c_n = a^n - b^n
+\end{aligned}
+$$
+:::
+
+::: exemple
+- $x^n - 1 = (x - 1)\left(1 + x + \dots + x^{n-1}\right)$ : c’est la somme géométrique, lue à l’envers.
+- Si $a$ et $b$ sont des entiers, $a - b$ divise $a^n - b^n$. Par exemple, $5 = 7 - 2$ divise $7^n - 2^n$ pour tout entier $n \ge 1$.
+:::
+
+::: remarque
+Pour $n$ **impair**, $(-b)^n = -b^n$, donc $a^n + b^n = a^n - (-b)^n$ se factorise par $a + b$. Par exemple, $a^3 + b^3 = (a + b)\left(a^2 - ab + b^2\right)$.
+:::
+
+### 6. Sommes doubles
+
+Rangeons des nombres $a_{i,j}$ dans un tableau : $i$ numérote la ligne, $j$ la colonne. Pour additionner toutes les cases, on peut sommer ligne par ligne, ou colonne par colonne : le total est le même. C’est tout le principe des sommes doubles.
+
+::: propriete Somme double sur un rectangle
+Pour des réels $a_{i,j}$, avec $1 \le i \le n$ et $1 \le j \le p$ :
+$$
+\begin{aligned}
+\sum_{\substack{1 \le i \le n \\ 1 \le j \le p}} a_{i,j} &= \sum_{i=1}^{n} \left(\sum_{j=1}^{p} a_{i,j}\right) \\
+&= \sum_{j=1}^{p} \left(\sum_{i=1}^{n} a_{i,j}\right)
+\end{aligned}
+$$
+En particulier, un **produit de deux sommes** se développe en somme double :
+$$\left(\sum_{i=1}^{n} a_i\right)\left(\sum_{j=1}^{p} b_j\right) = \sum_{\substack{1 \le i \le n \\ 1 \le j \le p}} a_i b_j$$
+:::
+
+::: propriete Carré d’une somme
+$$\left(\sum_{k=1}^{n} a_k\right)^2 = \sum_{k=1}^{n} a_k^2 + 2\sum_{1 \le i \lt j \le n} a_i a_j$$
+Dans le tableau des produits $a_i a_j$, la diagonale ($i = j$) donne les carrés, et les cases $i \lt j$ et $i \gt j$ se correspondent deux à deux ($a_i a_j = a_j a_i$).
+:::
+
+::: propriete Sommes triangulaires
+Pour sommer sur les couples $(i, j)$ tels que $1 \le i \le j \le n$ (un triangle du tableau), on peut fixer $j$ puis faire varier $i$, ou l’inverse :
+$$
+\begin{aligned}
+\sum_{1 \le i \le j \le n} a_{i,j} &= \sum_{j=1}^{n} \sum_{i=1}^{j} a_{i,j} \\
+&= \sum_{i=1}^{n} \sum_{j=i}^{n} a_{i,j}
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: methode Intervertir les sommes d’une somme triangulaire
+1. Dessiner les couples d’indices : un triangle de cases.
+2. Décrire ce triangle « par colonnes » (pour chaque $j$, les valeurs de $i$) ou « par lignes » (pour chaque $i$, les valeurs de $j$).
+3. Choisir l’ordre dans lequel la somme intérieure se calcule facilement.
+:::
+
+::: exemple
+Pour $S = \displaystyle\sum_{1 \le i \le j \le n} j$, le terme ne dépend que de $j$ : on fixe $j$, et il y a $j$ valeurs de $i$ possibles.
+$$
+\begin{aligned}
+S &= \sum_{j=1}^{n} \sum_{i=1}^{j} j = \sum_{j=1}^{n} j^2 \\
+&= \frac{n(n + 1)(2n + 1)}{6}
+\end{aligned}
+$$
+Dans l’autre ordre, il faudrait calculer $\sum_{j=i}^{n} j$ pour chaque $i$ : c’est possible, mais plus long.
+:::
+
+::: attention
+Lors d’une interversion, ce sont les **bornes** qui demandent du soin : la somme intérieure dépend de l’indice extérieur ($i$ va de $1$ à $j$, ou $j$ va de $i$ à $n$). Le dessin des indices évite les erreurs.
+:::
+
+### 7. Factorielle et coefficients binomiaux
+
+::: definition Factorielle
+Pour $n \in \mathbb{N}$, on pose $n! = \displaystyle\prod_{k=1}^{n} k = 1 \times 2 \times \dots \times n$. En particulier $0! = 1$ (produit vide), $1! = 1$ et $(n + 1)! = (n + 1) \times n!$.
+:::
+
+::: definition Coefficients binomiaux
+Pour $n \in \mathbb{N}$ et $k \in \mathbb{Z}$, on pose
+$$\binom{n}{k} = \frac{n!}{k!\,(n - k)!} \quad \text{si } 0 \le k \le n$$
+et, **par convention**, $\dbinom{n}{k} = 0$ si $k \lt 0$ ou $k \gt n$. On lit « $k$ parmi $n$ ».
+:::
+
+::: remarque
+Vu en Terminale : $\binom{n}{k}$ est le nombre de parties à $k$ éléments d’un ensemble à $n$ éléments ; ce sera redémontré dans le chapitre « Dénombrement ». On a $\binom{n}{0} = \binom{n}{n} = 1$ et $\binom{n}{1} = n$.
+:::
+
+::: propriete Symétrie, relation de Pascal, formule du pion
+Pour tout entier $n \ge 1$ et tout $k \in \mathbb{Z}$ :
+- **symétrie** : $\dbinom{n}{k} = \dbinom{n}{n - k}$ ;
+- **relation de Pascal** : $\dbinom{n}{k} = \dbinom{n-1}{k-1} + \dbinom{n-1}{k}$ ;
+- **formule du pion** : $k\dbinom{n}{k} = n\dbinom{n-1}{k-1}$.
+:::
+
+::: demonstration
+Idée : revenir aux factorielles. La symétrie se lit sur la définition (échanger $k$ et $n - k$). Pour la relation de Pascal, les cas $k \le 0$ et $k \ge n$ se vérifient directement grâce à la convention (les deux membres valent $0$ ou $1$). Pour $1 \le k \le n - 1$, on réduit au dénominateur commun $k!\,(n - k)!$ : la première fraction est multipliée en haut et en bas par $k$, la seconde par $n - k$.
+$$
+\begin{aligned}
+&\binom{n-1}{k-1} + \binom{n-1}{k} \\
+&= \frac{(n - 1)!\,\big(k + (n - k)\big)}{k!\,(n - k)!} \\
+&= \frac{n!}{k!\,(n - k)!} = \binom{n}{k}
+\end{aligned}
+$$
+Pour la formule du pion, avec $1 \le k \le n$ (sinon les deux membres sont nuls) :
+$$
+\begin{aligned}
+k\binom{n}{k} &= \frac{n \times (n - 1)!}{(k - 1)!\,(n - k)!} \\
+&= n\binom{n-1}{k-1}
+\end{aligned}
+$$
+:::
+
+La relation de Pascal permet de construire les coefficients ligne par ligne : c’est le **triangle de Pascal**.
+
+[IMAGE_4]
+
+### 8. La formule du binôme
+
+En développant $(a + b)^n = (a + b)(a + b) \cdots (a + b)$, on choisit dans chaque facteur $a$ ou $b$. Le terme $a^k b^{n-k}$ apparaît autant de fois qu’il y a de façons de choisir les $k$ facteurs qui fournissent $a$, c’est-à-dire $\binom{n}{k}$ fois. Voici l’énoncé précis, puis une démonstration qui n’utilise que la relation de Pascal.
+
+::: theoreme Formule du binôme de Newton
+Pour tous réels $a$, $b$ et tout entier $n \in \mathbb{N}$ :
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+:::
+
+::: demonstration
+Idée : une récurrence sur $n$ ; la relation de Pascal fait passer d’une ligne du triangle à la suivante.
+
+Pour $n = 0$, les deux membres valent $1$. Soit $n \in \mathbb{N}$ tel que la formule soit vraie au rang $n$. En multipliant par $a + b$, on obtient $(a + b)^{n+1} = S_1 + S_2$, avec
+$$S_1 = \sum_{k=0}^{n} \binom{n}{k} a^{k+1} b^{n-k}$$
+$$S_2 = \sum_{k=0}^{n} \binom{n}{k} a^{k} b^{n+1-k}$$
+Dans $S_1$, on pose $j = k + 1$ :
+$$S_1 = \sum_{j=1}^{n+1} \binom{n}{j - 1} a^{j} b^{n+1-j}$$
+Grâce à la convention, on peut faire aller les deux sommes de $0$ à $n + 1$ : les termes ajoutés sont nuls, car $\binom{n}{-1} = \binom{n}{n+1} = 0$. Par la relation de Pascal :
+$$
+\begin{aligned}
+&(a + b)^{n+1} \\
+&= \sum_{j=0}^{n+1} \left[\binom{n}{j - 1} + \binom{n}{j}\right] a^j b^{n+1-j} \\
+&= \sum_{j=0}^{n+1} \binom{n + 1}{j} a^j b^{n+1-j}
+\end{aligned}
+$$
+C’est la formule au rang $n + 1$, ce qui achève la récurrence.
+:::
+
+::: exemple Deux conséquences immédiates
+Avec $a = b = 1$, puis avec $a = -1$ et $b = 1$ (pour $n \ge 1$) :
+$$\sum_{k=0}^{n} \binom{n}{k} = 2^n$$
+$$\sum_{k=0}^{n} (-1)^k \binom{n}{k} = (1 - 1)^n = 0$$
+:::
+
+::: attention
+- $(a + b)^n \ne a^n + b^n$ en général dès que $n \ge 2$ : il manque tous les termes « croisés ».
+- Pour $(a - b)^n$, on applique la formule à $a$ et $-b$ : les signes alternent.
+- La formule utilise $ab = ba$ : c’est toujours vrai pour des réels, mais pas pour des matrices (chapitre « Calcul matriciel »).
+:::
+
+## II. Petits systèmes linéaires : la méthode du pivot
+
+Résoudre un système de deux équations à deux inconnues, c’est chercher les points communs à deux droites du plan. On combine les équations pour éliminer une inconnue : l’algorithme du pivot (ou de Gauss) organise ces éliminations pour qu’elles aboutissent **toujours**, en un nombre d’étapes connu d’avance.
+
+### 1. Vocabulaire
+
+::: definition Système linéaire
+Un **système linéaire** de trois équations à trois inconnues réelles $x$, $y$, $z$ est de la forme
+$$\begin{cases} a_1 x + b_1 y + c_1 z = d_1 \\ a_2 x + b_2 y + c_2 z = d_2 \\ a_3 x + b_3 y + c_3 z = d_3 \end{cases}$$
+où les $a_i$, $b_i$, $c_i$, $d_i$ sont des réels (de même avec deux équations ou deux inconnues). On note $L_1$, $L_2$, $L_3$ ses lignes.
+- Une **solution** est un triplet $(x, y, z)$ qui vérifie toutes les équations.
+- Le système est **compatible** s’il a au moins une solution, **incompatible** sinon.
+- Deux systèmes sont **équivalents** s’ils ont le même ensemble de solutions.
+:::
+
+### 2. Les opérations élémentaires
+
+::: propriete Opérations élémentaires
+Chacune des opérations suivantes transforme un système en un système **équivalent** :
+- **échange** de deux lignes : $L_i \leftrightarrow L_j$ ;
+- **multiplication** d’une ligne par un réel **non nul** : $L_i \leftarrow \lambda L_i$, avec $\lambda \ne 0$ ;
+- **ajout** à une ligne d’un multiple d’une **autre** ligne : $L_i \leftarrow L_i + \lambda L_j$, avec $j \ne i$.
+:::
+
+::: demonstration
+Idée : chaque opération peut être annulée par une opération du même type. Toute solution du système de départ vérifie le nouveau système, puisqu’on n’a fait que combiner des égalités vraies. Réciproquement, on revient au système de départ par $L_i \leftrightarrow L_j$, par $L_i \leftarrow \frac{1}{\lambda} L_i$ (c’est là que $\lambda \ne 0$ sert) ou par $L_i \leftarrow L_i - \lambda L_j$ (la ligne $L_j$ n’a pas changé) : toute solution du nouveau système est donc solution de l’ancien.
+:::
+
+::: attention
+- $L_i \leftarrow 0 \times L_i$ est interdit : on perdrait l’équation $L_i$.
+- On effectue les opérations **l’une après l’autre**. Faire « en même temps » $L_1 \leftarrow L_1 - L_2$ et $L_2 \leftarrow L_2 - L_1$ est une faute : les deux nouvelles lignes sont opposées, et une équation a disparu.
+:::
+
+### 3. L’algorithme du pivot
+
+::: methode Algorithme du pivot de Gauss
+1. **Choisir un pivot** : une équation où le coefficient de $x$ est non nul (de préférence égal à $1$) ; la placer en première ligne, par $L_1 \leftrightarrow L_i$ si besoin.
+2. **Éliminer** $x$ des autres lignes par des opérations $L_i \leftarrow L_i + \lambda L_1$.
+3. **Recommencer** avec $y$ sur les lignes suivantes, sans plus toucher à $L_1$. On obtient un système **échelonné** (« en escalier »).
+4. **Conclure** :
+   - une ligne « $0 = c$ » avec $c \ne 0$ : le système est incompatible ;
+   - sinon, on **remonte** : la dernière équation donne la dernière inconnue, et ainsi de suite ; une inconnue sans pivot devient un **paramètre** libre (infinité de solutions).
+:::
+
+::: exemple Un système de trois équations
+$$\begin{cases} x + y + z = 6 \\ x + 2y + 3z = 14 \\ 2x + y - z = 1 \end{cases}$$
+Avec le pivot $1$ de $L_1$, les opérations $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - 2L_1$ donnent
+$$\begin{cases} x + y + z = 6 \\ y + 2z = 8 \\ -y - 3z = -11 \end{cases}$$
+Puis $L_3 \leftarrow L_3 + L_2$ donne $-z = -3$. En remontant : $z = 3$, puis $y = 8 - 2z = 2$, puis $x = 6 - y - z = 1$. L’unique solution est $(1, 2, 3)$.
+:::
+
+::: remarque Vérifier
+On vérifie toujours la solution dans le système **de départ** : $1 + 2 + 3 = 6$, $1 + 4 + 9 = 14$ et $2 + 2 - 3 = 1$.
+:::
+
+### 4. Interprétation géométrique
+
+::: propriete Dans le plan
+Si $(a, b) \ne (0, 0)$, l’ensemble des points $(x, y)$ tels que $ax + by = c$ est une **droite** du plan. Un système de deux équations à deux inconnues décrit donc deux droites, et ses solutions sont leurs points communs :
+- droites **sécantes** : une unique solution ;
+- droites **strictement parallèles** : aucune solution ;
+- droites **confondues** : une infinité de solutions (une droite).
+:::
+
+[IMAGE_5]
+
+::: propriete Dans l’espace
+Si $(a, b, c) \ne (0, 0, 0)$, l’ensemble des points $(x, y, z)$ tels que $ax + by + cz = d$ est un **plan** de l’espace. Les solutions d’un système de trois équations à trois inconnues sont les points communs à trois plans : leur ensemble est vide, un point, une droite ou un plan.
+:::
+
+[IMAGE_6]
+
+## III. Inégalités
+
+### 1. L’ordre sur $\mathbb{R}$
+
+La relation $\le$ est une relation d’ordre **total** sur $\mathbb{R}$ (chapitre précédent) : deux réels sont toujours comparables. Tout l’enjeu est de savoir quelles opérations conservent une inégalité.
+
+::: propriete Compatibilité avec les opérations
+Pour tous réels $a$, $b$, $c$, $d$ :
+- si $a \le b$ et $c \le d$, alors $a + c \le b + d$ : on **ajoute** membre à membre ;
+- si $a \le b$ et $c \ge 0$, alors $ac \le bc$ ; si $a \le b$ et $c \le 0$, alors $ac \ge bc$ : l’inégalité **change de sens** ;
+- si $0 \le a \le b$ et $0 \le c \le d$, alors $ac \le bd$ : on **multiplie** membre à membre des inégalités **entre réels positifs** ;
+- si $0 \lt a \le b$, alors $\frac{1}{b} \le \frac{1}{a}$ : passage à l’inverse **entre réels strictement positifs** ;
+- une fonction croissante conserve les inégalités, une fonction décroissante les renverse.
+:::
+
+::: demonstration
+Idée pour le produit : passer par un intermédiaire. Comme $c \ge 0$, l’inégalité $a \le b$ donne $ac \le bc$ ; comme $b \ge 0$, l’inégalité $c \le d$ donne $bc \le bd$. Donc $ac \le bd$. Pour l’inverse : $\frac{1}{a} - \frac{1}{b} = \frac{b - a}{ab} \ge 0$.
+:::
+
+::: attention
+- On ne **soustrait** pas et on ne **divise** pas des inégalités membre à membre : $3 \le 4$ et $1 \le 4$, mais $3 - 1 \le 4 - 4$ est faux. Pour majorer $a - c$, on majore $a$ et on **minore** $c$.
+- Multiplier par un réel de signe inconnu impose une disjonction de cas.
+- Le carré ne conserve l’ordre qu’entre réels positifs : $-3 \le 2$, mais $9 \gt 4$.
+:::
+
+::: definition Intervalles
+Pour des réels $a \le b$ :
+
+| Notation | Réels $x$ tels que |
+|---|---|
+| $[a\,;b]$ | $a \le x \le b$ |
+| $\left]a\,;b\right[$ | $a \lt x \lt b$ |
+| $\left[a\,;b\right[$ | $a \le x \lt b$ |
+| $\left]a\,;b\right]$ | $a \lt x \le b$ |
+| $\left[a\,;+\infty\right[$ | $x \ge a$ |
+| $\left]-\infty\,;b\right[$ | $x \lt b$ |
+
+On définit de même $\left]a\,;+\infty\right[$, $\left]-\infty\,;b\right]$, et $\left]-\infty\,;+\infty\right[ = \mathbb{R}$.
+:::
+
+### 2. Valeur absolue et inégalité triangulaire
+
+::: definition Valeur absolue
+Pour $x \in \mathbb{R}$, $|x| = x$ si $x \ge 0$ et $|x| = -x$ si $x \lt 0$ ; autrement dit, $|x| = \max(x, -x)$. Sur la droite réelle, $|x|$ est la distance de $x$ à $0$, et $|x - a|$ est la **distance** entre les réels $x$ et $a$.
+:::
+
+::: propriete Règles de calcul
+Pour tous réels $x$ et $y$ :
+- $|x| \ge 0$, et $|x| = 0 \iff x = 0$ ;
+- $|xy| = |x|\,|y|$ et, si $y \ne 0$, $\left|\frac{x}{y}\right| = \frac{|x|}{|y|}$ ;
+- $\sqrt{x^2} = |x|$ et $|x|^2 = x^2$ ;
+- $-|x| \le x \le |x|$.
+:::
+
+::: propriete Inégalités avec une valeur absolue
+Pour tous réels $x$, $a$ et tout réel $b \ge 0$ :
+$$|x - a| \le b \iff a - b \le x \le a + b$$
+Les solutions sont les réels dont la distance à $a$ est au plus $b$ : c’est l’intervalle $[a - b\,;a + b]$, de centre $a$ et de rayon $b$. De même, $|x - a| \gt b$ équivaut à « $x \lt a - b$ ou $x \gt a + b$ ».
+:::
+
+[IMAGE_7]
+
+::: demonstration
+$|x - a| \le b$ signifie $\max(x - a, a - x) \le b$, c’est-à-dire $x - a \le b$ **et** $a - x \le b$, soit $a - b \le x \le a + b$.
+:::
+
+::: theoreme Inégalité triangulaire
+Pour tous réels $x$ et $y$ :
+$$|x + y| \le |x| + |y|$$
+avec égalité si et seulement si $x$ et $y$ sont de même signe ($xy \ge 0$). On en déduit :
+$$\big||x| - |y|\big| \le |x - y|$$
+:::
+
+::: demonstration
+Idée : comparer les carrés, car ce sont des réels positifs.
+$$
+\begin{aligned}
+&(|x| + |y|)^2 - |x + y|^2 \\
+&= x^2 + 2|xy| + y^2 - (x^2 + 2xy + y^2) \\
+&= 2\big(|xy| - xy\big) \ge 0
+\end{aligned}
+$$
+Comme $|x + y|$ et $|x| + |y|$ sont positifs, on en déduit $|x + y| \le |x| + |y|$, avec égalité si et seulement si $|xy| = xy$, c’est-à-dire $xy \ge 0$.
+
+Pour la seconde inégalité, on écrit $x = (x - y) + y$ : alors $|x| \le |x - y| + |y|$, donc $|x| - |y| \le |x - y|$. En échangeant les rôles de $x$ et $y$ : $|y| - |x| \le |x - y|$. Ces deux inégalités donnent le résultat.
+:::
+
+::: remarque
+Par récurrence, $\left|\displaystyle\sum_{k=1}^{n} a_k\right| \le \displaystyle\sum_{k=1}^{n} |a_k|$ : la valeur absolue d’une somme est au plus la somme des valeurs absolues. C’est l’outil de base pour **majorer** une somme dont on ne connaît pas le signe des termes.
+:::
+
+### 3. Parties majorées, minorées, bornées
+
+::: definition Majorant, minorant, maximum, minimum
+Soit $A$ une partie de $\mathbb{R}$.
+- Un réel $M$ est un **majorant** de $A$ si $x \le M$ pour tout $x \in A$ ; $A$ est **majorée** si elle admet un majorant.
+- Un réel $m$ est un **minorant** de $A$ si $m \le x$ pour tout $x \in A$ ; $A$ est **minorée** si elle admet un minorant.
+- $A$ est **bornée** si elle est à la fois majorée et minorée.
+- Un majorant de $A$ qui **appartient** à $A$ est le **plus grand élément** (ou **maximum**) de $A$, noté $\max A$. De même, un minorant de $A$ qui appartient à $A$ est son **minimum**, noté $\min A$.
+:::
+
+::: remarque
+Un maximum, s’il existe, est unique : si $M$ et $M'$ conviennent, $M \le M'$ (car $M \in A$ et $M'$ majore $A$) et $M' \le M$. En revanche, une partie majorée a une infinité de majorants : tout réel plus grand qu’un majorant en est un.
+:::
+
+::: exemple Un intervalle sans maximum
+$A = \left[0\,;1\right[$ est bornée ($0$ la minore, $1$ la majore) et $\min A = 0$. Mais $A$ n’a pas de maximum. Raisonnons par l’absurde : si $M = \max A$, alors $0 \le M \lt 1$, et le milieu de $M$ et de $1$ vérifie
+$$M \lt \frac{M + 1}{2} \lt 1$$
+Ce réel appartient à $A$ et dépasse $M$ : c’est une contradiction.
+:::
+
+::: propriete Partie bornée
+Une partie $A$ de $\mathbb{R}$ est bornée si et seulement s’il existe un réel $K \ge 0$ tel que $|x| \le K$ pour tout $x \in A$.
+:::
+
+::: demonstration
+Si $m \le x \le M$ pour tout $x \in A$, alors $K = \max(|m|, |M|)$ convient, car $-K \le m \le x \le M \le K$. Réciproquement, $|x| \le K$ équivaut à $-K \le x \le K$ : $-K$ minore $A$ et $K$ la majore.
+:::
+
+::: remarque
+Les parties majorées sans maximum, comme $\left[0\,;1\right[$, conduisent à la notion de **borne supérieure**, étudiée dans le chapitre « Nombres réels et suites numériques ».
+:::
+
+### 4. Partie entière
+
+Arrondissons « par défaut » à l’unité : $2{,}7$ devient $2$, et $5$ reste $5$. Mais pour $-1{,}2$, l’entier immédiatement inférieur est $-2$, et non $-1$ : on descend toujours, vers la gauche de la droite réelle.
+
+::: theoreme Partie entière
+Pour tout réel $x$, il existe un **unique** entier relatif $n$ tel que
+$$n \le x \lt n + 1$$
+Cet entier est la **partie entière** de $x$, notée $\lfloor x \rfloor$ : c’est le plus grand entier inférieur ou égal à $x$.
+:::
+
+::: demonstration Unicité
+Idée : deux entiers distincts sont à distance au moins $1$. Si $n \le x \lt n + 1$ et $m \le x \lt m + 1$ avec $n, m \in \mathbb{Z}$, alors $n \le x \lt m + 1$, donc $n \lt m + 1$, soit $n \le m$ puisque ce sont des entiers ; de même $m \le n$. Donc $n = m$.
+
+L’existence, intuitive sur la droite réelle, est admise ici : elle repose sur la propriété d’Archimède, démontrée dans le chapitre « Nombres réels et suites numériques ».
+:::
+
+::: propriete
+Pour tout réel $x$ et tout entier $m \in \mathbb{Z}$ :
+- $\lfloor x \rfloor \le x \lt \lfloor x \rfloor + 1$, donc $x - 1 \lt \lfloor x \rfloor \le x$ ;
+- $\lfloor x \rfloor = x \iff x \in \mathbb{Z}$ ;
+- $\lfloor x + m \rfloor = \lfloor x \rfloor + m$ ;
+- la fonction partie entière est croissante.
+:::
+
+::: demonstration
+Pour la troisième propriété : l’entier $\lfloor x \rfloor + m$ vérifie $\lfloor x \rfloor + m \le x + m \lt (\lfloor x \rfloor + m) + 1$, donc c’est la partie entière de $x + m$, par unicité. Pour la croissance : si $x \le y$, l’entier $\lfloor x \rfloor$ vérifie $\lfloor x \rfloor \le x \le y$, donc il est inférieur ou égal au plus grand entier inférieur ou égal à $y$, qui est $\lfloor y \rfloor$.
+:::
+
+[IMAGE_8]
+
+::: methode Démontrer que $\lfloor y \rfloor = n$
+On vérifie que $n$ est un **entier** et que $n \le y \lt n + 1$ : l’unicité de la partie entière fait le reste.
+:::
+
+::: attention
+$\lfloor -1{,}2 \rfloor = -2$, et non $-1$. Et la partie entière d’une somme n’est pas toujours la somme des parties entières : $\lfloor 0{,}5 + 0{,}5 \rfloor = 1$, alors que $\lfloor 0{,}5 \rfloor + \lfloor 0{,}5 \rfloor = 0$.
+:::
+
+### 5. Majorer, minorer ; résoudre une inéquation
+
+::: methode Majorer une somme, un produit, un quotient
+- **Somme** : on majore chaque terme ; s’il y a $n$ termes tous majorés par $M$, la somme est majorée par $nM$. Si les signes sont inconnus, on passe par l’inégalité triangulaire.
+- **Produit** : on majore chaque facteur, à condition que tous les facteurs soient **positifs**.
+- **Quotient** de réels positifs : pour majorer $\frac{a}{b}$, on **majore** $a$ et on **minore** $b$ (avec $b \gt 0$).
+:::
+
+::: exemple Encadrer un quotient
+Pour $x \in [1\,;3]$ : $2 \le x^2 + 1 \le 10$ et $3 \le x + 2 \le 5$. Tous ces réels sont strictement positifs, donc
+$$\frac{2}{5} \le \frac{x^2 + 1}{x + 2} \le \frac{10}{3}$$
+Pour la minoration, on a minoré le numérateur et majoré le dénominateur ; pour la majoration, l’inverse.
+:::
+
+::: exemple Encadrer une somme
+Pour $n \ge 1$, soit $S_n = \displaystyle\sum_{k=1}^{n} \frac{n}{n^2 + k}$. Pour $1 \le k \le n$, on a $n^2 + 1 \le n^2 + k \le n^2 + n$, donc chacun des $n$ termes est compris entre $\frac{n}{n^2 + n}$ et $\frac{n}{n^2 + 1}$. En sommant ces $n$ encadrements :
+$$\frac{n^2}{n^2 + n} \le S_n \le \frac{n^2}{n^2 + 1}$$
+Les deux bornes tendent vers $1$ : par le théorème des gendarmes, $S_n$ tend vers $1$.
+:::
+
+::: methode Résoudre une inéquation
+1. Préciser l’ensemble où l’inéquation a un sens (dénominateurs non nuls, racines carrées…).
+2. Tout passer dans un membre : se ramener à « $E(x) \ge 0$ » (ou $\le$, $\gt$, $\lt$).
+3. **Factoriser** $E(x)$, après réduction au même dénominateur s’il s’agit d’un quotient.
+4. Dresser le **tableau de signes** et lire les solutions.
+:::
+
+::: exemple Résoudre $\dfrac{x}{x - 1} \ge 2$
+L’inéquation a un sens pour $x \ne 1$. On passe tout dans le premier membre :
+$$\frac{x}{x - 1} - 2 = \frac{x - 2(x - 1)}{x - 1} = \frac{2 - x}{x - 1}$$
+
+::: tableau
+x : -\infty, 1, 2, +\infty
+2 - x : , +, t, +, z, -,
+x - 1 : , -, z, +, t, +,
+\frac{2 - x}{x - 1} : , -, d, +, z, -,
+:::
+
+Les solutions sont les réels de l’intervalle $\left]1\,;2\right]$.
+:::
+
+::: attention
+On ne multiplie jamais les deux membres par $x - 1$ sans connaître son signe : on obtiendrait $x \ge 2(x - 1)$, soit $x \le 2$, et l’on garderait à tort tous les réels $x \lt 1$.
+:::
+
+## IV. Trigonométrie
+
+### 1. Le cercle trigonométrique
+
+Imaginons la droite réelle enroulée autour d’un cercle de rayon $1$, en partant du point $I(1, 0)$ et en tournant dans le sens inverse des aiguilles d’une montre pour les réels positifs. Chaque réel $t$ vient se poser sur un point $M(t)$ du cercle ; comme le cercle a pour longueur $2\pi$, les réels $t$, $t + 2\pi$, $t - 2\pi$… tombent sur le même point.
+
+::: definition Cercle trigonométrique, cosinus et sinus
+Le plan est muni d’un repère orthonormé direct $(O, I, J)$. Le **cercle trigonométrique** est le cercle $\mathcal{C}$ de centre $O$ et de rayon $1$, orienté dans le sens direct. À tout réel $t$ est associé un point $M(t)$ de $\mathcal{C}$ (l’arc orienté de $I$ à $M(t)$ mesure $t$) ; ses coordonnées sont, par définition,
+$$M(t) = (\cos t, \sin t)$$
+L’application $t \mapsto (\cos t, \sin t)$ est une **paramétrisation** du cercle : quand $t$ décrit $\mathbb{R}$, le point $M(t)$ décrit tout le cercle.
+:::
+
+[IMAGE_9]
+
+::: propriete
+Pour tout réel $t$, comme $M(t)$ est sur le cercle de centre $O$ et de rayon $1$ :
+$$\cos^2 t + \sin^2 t = 1$$
+En particulier, $-1 \le \cos t \le 1$ et $-1 \le \sin t \le 1$.
+:::
+
+::: definition Congruence modulo $2\pi$
+Deux réels $a$ et $b$ sont **congrus modulo $2\pi$**, ce que l’on note $a \equiv b\ [2\pi]$, s’il existe $k \in \mathbb{Z}$ tel que $a - b = 2k\pi$. C’est une relation d’équivalence sur $\mathbb{R}$ (chapitre précédent).
+:::
+
+::: propriete
+Pour tous réels $a$ et $b$ : $M(a) = M(b) \iff a \equiv b\ [2\pi]$. En particulier, les fonctions $\cos$ et $\sin$ sont $2\pi$-périodiques.
+:::
+
+::: exemple
+$\frac{17\pi}{3} = 6\pi - \frac{\pi}{3}$, donc $\frac{17\pi}{3} \equiv -\frac{\pi}{3}\ [2\pi]$ et $\cos\frac{17\pi}{3} = \cos\left(-\frac{\pi}{3}\right) = \frac{1}{2}$. Le réel $-\frac{\pi}{3}$ est l’unique réel de $\left]-\pi\,;\pi\right]$ congru à $\frac{17\pi}{3}$ modulo $2\pi$ : on l’appelle la **mesure principale** de $\frac{17\pi}{3}$.
+:::
+
+### 2. Angles associés et valeurs usuelles
+
+Les symétries du cercle relient les points $M(-x)$, $M(\pi - x)$, $M(\pi + x)$, $M\left(\frac{\pi}{2} - x\right)$ et $M\left(\frac{\pi}{2} + x\right)$ au point $M(x)$ : on lit leurs coordonnées sur une figure, sans rien apprendre par cœur.
+
+[IMAGE_10]
+
+[IMAGE_11]
+
+::: propriete Angles associés
+Pour tout réel $x$ :
+
+| Angle | Cosinus | Sinus |
+|---|---|---|
+| $-x$ | $\cos x$ | $-\sin x$ |
+| $\pi - x$ | $-\cos x$ | $\sin x$ |
+| $\pi + x$ | $-\cos x$ | $-\sin x$ |
+| $\dfrac{\pi}{2} - x$ | $\sin x$ | $\cos x$ |
+| $\dfrac{\pi}{2} + x$ | $-\sin x$ | $\cos x$ |
+:::
+
+::: demonstration Idée : lire les symétries
+- $M(-x)$ est le symétrique de $M(x)$ par rapport à l’axe des abscisses : l’ordonnée change de signe.
+- $M(\pi - x)$ est son symétrique par rapport à l’axe des ordonnées : l’abscisse change de signe.
+- $M(\pi + x)$ est son symétrique par rapport à $O$ : les deux coordonnées changent de signe.
+- La symétrie par rapport à la droite $y = x$ échange les coordonnées et envoie $M(x)$ sur $M\left(\frac{\pi}{2} - x\right)$.
+- Enfin, $\frac{\pi}{2} + x = \pi - \left(\frac{\pi}{2} - x\right)$ : on combine les deux lignes précédentes. Géométriquement, $M\left(\frac{\pi}{2} + x\right)$ est l’image de $M(x)$ par le quart de tour direct de centre $O$.
+:::
+
+::: propriete Valeurs usuelles
+| $t$ | $\cos t$ | $\sin t$ |
+|---|---|---|
+| $0$ | $1$ | $0$ |
+| $\dfrac{\pi}{6}$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{1}{2}$ |
+| $\dfrac{\pi}{4}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{2}}{2}$ |
+| $\dfrac{\pi}{3}$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{3}}{2}$ |
+| $\dfrac{\pi}{2}$ | $0$ | $1$ |
+:::
+
+[IMAGE_12]
+
+Pour retrouver ces valeurs : en $\frac{\pi}{4}$, le point est sur la droite $y = x$, donc $\cos = \sin$ et $2\cos^2\frac{\pi}{4} = 1$ ; en $\frac{\pi}{3}$, le triangle $OIM$ est équilatéral, donc l’abscisse de $M$ est $\frac{1}{2}$, et son ordonnée $\sqrt{1 - \frac{1}{4}} = \frac{\sqrt{3}}{2}$ ; enfin $\frac{\pi}{6} = \frac{\pi}{2} - \frac{\pi}{3}$ échange les deux valeurs.
+
+::: methode Calculer le cosinus et le sinus d’un angle « usuel »
+1. Se ramener à la mesure principale, dans $\left]-\pi\,;\pi\right]$.
+2. Repérer le point sur le cercle et l’angle du premier quadrant qui lui est associé.
+3. Lire les signes sur le cercle et conclure avec la table.
+
+Par exemple, $\frac{5\pi}{6} = \pi - \frac{\pi}{6}$, donc $\cos\frac{5\pi}{6} = -\frac{\sqrt{3}}{2}$ et $\sin\frac{5\pi}{6} = \frac{1}{2}$.
+:::
+
+### 3. Formules d’addition et de duplication
+
+Peut-on calculer $\cos(a + b)$ à partir de $\cos a$, $\sin a$, $\cos b$ et $\sin b$ ? Certainement pas en écrivant $\cos a + \cos b$ : pour $a = b = \frac{\pi}{2}$, on a $\cos \pi = -1$, alors que $\cos\frac{\pi}{2} + \cos\frac{\pi}{2} = 0$. La bonne formule s’obtient géométriquement, grâce au produit scalaire.
+
+::: theoreme Formules d’addition
+Pour tous réels $a$ et $b$ :
+$$\cos(a - b) = \cos a \cos b + \sin a \sin b$$
+$$\cos(a + b) = \cos a \cos b - \sin a \sin b$$
+$$\sin(a + b) = \sin a \cos b + \cos a \sin b$$
+$$\sin(a - b) = \sin a \cos b - \cos a \sin b$$
+:::
+
+[IMAGE_13]
+
+::: demonstration Justification géométrique
+Idée : calculer de deux façons le produit scalaire de deux vecteurs unitaires.
+
+Soient $\vec{u} = \overrightarrow{OM(a)}$ et $\vec{v} = \overrightarrow{OM(b)}$. Dans la base orthonormée $\left(\overrightarrow{OI}, \overrightarrow{OJ}\right)$, ils ont pour coordonnées $(\cos a, \sin a)$ et $(\cos b, \sin b)$ ; ils sont de norme $1$, et l’angle orienté $(\vec{v}, \vec{u})$ a pour mesure $a - b$.
+- Avec les coordonnées : $\vec{u} \cdot \vec{v} = \cos a \cos b + \sin a \sin b$.
+- Avec l’angle : $\vec{u} \cdot \vec{v} = \|\vec{u}\|\,\|\vec{v}\| \cos(a - b)$, c’est-à-dire $\cos(a - b)$, car les deux vecteurs sont de norme $1$.
+
+D’où la première formule. On en déduit les trois autres. En remplaçant $b$ par $-b$, avec $\cos(-b) = \cos b$ et $\sin(-b) = -\sin b$, on obtient $\cos(a + b)$. Ensuite, on écrit
+$$
+\begin{aligned}
+\sin(a + b) &= \cos\left(\frac{\pi}{2} - (a + b)\right) \\
+&= \cos\left(\left(\frac{\pi}{2} - a\right) - b\right)
+\end{aligned}
+$$
+et l’on applique la première formule, avec $\cos\left(\frac{\pi}{2} - a\right) = \sin a$ et $\sin\left(\frac{\pi}{2} - a\right) = \cos a$. On remplace enfin $b$ par $-b$ dans $\sin(a + b)$.
+:::
+
+::: propriete Formules de duplication et de linéarisation
+Pour tout réel $a$ (cas $b = a$) :
+$$\sin(2a) = 2 \sin a \cos a$$
+$$
+\begin{aligned}
+\cos(2a) &= \cos^2 a - \sin^2 a \\
+&= 2\cos^2 a - 1 \\
+&= 1 - 2\sin^2 a
+\end{aligned}
+$$
+On en déduit les formules de **linéarisation** :
+$$\cos^2 a = \frac{1 + \cos(2a)}{2}$$
+$$\sin^2 a = \frac{1 - \cos(2a)}{2}$$
+:::
+
+::: exemple Calculer $\cos\dfrac{\pi}{12}$
+Comme $\frac{\pi}{12} = \frac{\pi}{3} - \frac{\pi}{4}$ :
+$$
+\begin{aligned}
+\cos\frac{\pi}{12} &= \cos\frac{\pi}{3}\cos\frac{\pi}{4} + \sin\frac{\pi}{3}\sin\frac{\pi}{4} \\
+&= \frac{1}{2} \times \frac{\sqrt{2}}{2} + \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} \\
+&= \frac{\sqrt{2} + \sqrt{6}}{4}
+\end{aligned}
+$$
+:::
+
+::: attention
+$\cos(a + b) \ne \cos a + \cos b$ et $\sin(2a) \ne 2\sin a$ en général : les fonctions $\cos$ et $\sin$ ne sont pas linéaires.
+:::
+
+### 4. Transformer un produit en somme
+
+En additionnant ou en soustrayant deux formules d’addition, on transforme un **produit** de deux lignes trigonométriques en une **somme**. C’est utile pour simplifier une expression, calculer une somme ou, plus tard, une intégrale. Inutile d’apprendre ces formules : on les retrouve en quelques secondes.
+
+::: propriete Produits en sommes
+Pour tous réels $a$ et $b$ :
+$$2\cos a \cos b = \cos(a - b) + \cos(a + b)$$
+$$2\sin a \sin b = \cos(a - b) - \cos(a + b)$$
+$$2\sin a \cos b = \sin(a + b) + \sin(a - b)$$
+:::
+
+::: demonstration
+Idée : faire la somme ou la différence de deux formules d’addition, pour qu’un des deux produits disparaisse.
+- En ajoutant les développements de $\cos(a - b)$ et de $\cos(a + b)$, les termes en $\sin a \sin b$ s’annulent : il reste $2\cos a \cos b$.
+- En les soustrayant, ce sont les termes en $\cos a \cos b$ qui s’annulent : il reste $2\sin a \sin b$.
+- En ajoutant les développements de $\sin(a + b)$ et de $\sin(a - b)$, il reste $2\sin a \cos b$.
+:::
+
+::: exemple
+$$\sin(3x)\cos x = \frac{1}{2}\big(\sin(4x) + \sin(2x)\big)$$
+:::
+
+::: remarque Lecture inverse
+En posant $p = a + b$ et $q = a - b$, la première formule se lit
+$$\cos p + \cos q = 2\cos\frac{p + q}{2}\cos\frac{p - q}{2}$$
+Elle transforme une somme en produit, ce qui sert à **factoriser**, par exemple pour résoudre une équation.
+:::
+
+### 5. Les fonctions cosinus et sinus
+
+::: propriete
+Les fonctions $\cos$ et $\sin$ sont définies sur $\mathbb{R}$, à valeurs dans $[-1\,;1]$ et $2\pi$-périodiques ; $\cos$ est **paire** et $\sin$ est **impaire**.
+:::
+
+[IMAGE_14]
+
+Pour étudier ces fonctions (limites, dérivées), une inégalité géométrique est essentielle.
+
+::: theoreme Une inégalité fondamentale
+Pour tout $x \in \left[0\,;\frac{\pi}{2}\right[$ :
+$$\sin x \le x \le \frac{\sin x}{\cos x}$$
+Pour tout réel $x$ :
+$$|\sin x| \le |x|$$
+:::
+
+[IMAGE_15]
+
+::: demonstration
+Idée : comparer trois aires emboîtées. Le cas $x = 0$ est évident. Soient $x \in \left]0\,;\frac{\pi}{2}\right[$, $M = M(x)$, et $T$ le point d’intersection de la droite $(OM)$ avec la tangente au cercle en $I$ (la droite verticale passant par $I$). Par le théorème de Thalès, $T$ a pour coordonnées $\left(1, \frac{\sin x}{\cos x}\right)$. Le triangle $OIM$ est contenu dans le secteur angulaire $OIM$, lui-même contenu dans le triangle $OIT$. Calculons les trois aires :
+- le triangle $OIM$ a pour base $OI = 1$ et pour hauteur $HM = \sin x$, où $H$ est le projeté de $M$ sur l’axe des abscisses : son aire vaut $\frac{\sin x}{2}$ ;
+- l’aire d’un secteur d’angle $x$ d’un disque de rayon $1$ est proportionnelle à l’angle ; le disque entier, d’angle $2\pi$, a pour aire $\pi$, donc le secteur a pour aire $\frac{x}{2}$ ;
+- le triangle $OIT$, rectangle en $I$, a pour aire $\frac{1}{2} \times OI \times IT = \frac{1}{2} \times \frac{\sin x}{\cos x}$.
+
+En comparant ces aires :
+$$\frac{\sin x}{2} \le \frac{x}{2} \le \frac{1}{2} \times \frac{\sin x}{\cos x}$$
+Pour la seconde inégalité, on distingue trois cas :
+- si $|x| \gt 1$, alors $|\sin x| \le 1 \lt |x|$ ;
+- si $0 \le x \le 1$, comme $1 \lt \frac{\pi}{2}$, on a $\sin x \ge 0$ et $|\sin x| = \sin x \le x$ ;
+- si $-1 \le x \lt 0$, par imparité : $|\sin x| = \sin(-x) \le -x = |x|$.
+:::
+
+::: propriete Deux limites
+$$\lim_{x \to 0} \frac{\sin x}{x} = 1$$
+$$\lim_{x \to 0} \frac{\cos x - 1}{x} = 0$$
+:::
+
+::: demonstration
+Idée : encadrer, puis appliquer le théorème des gendarmes.
+- Par duplication, puis avec $|\sin u| \le |u|$ :
+$$
+\begin{aligned}
+0 \le 1 - \cos x &= 2\sin^2\frac{x}{2} \\
+&\le 2\left(\frac{x}{2}\right)^2 = \frac{x^2}{2}
+\end{aligned}
+$$
+Donc $\cos x$ tend vers $1$, et $\left|\frac{\cos x - 1}{x}\right| \le \frac{|x|}{2}$ tend vers $0$.
+- Pour $x \in \left]0\,;\frac{\pi}{2}\right[$, l’inégalité fondamentale donne $\frac{\sin x}{x} \le 1$ et, en multipliant $x \le \frac{\sin x}{\cos x}$ par $\frac{\cos x}{x} \gt 0$, $\cos x \le \frac{\sin x}{x}$. Comme $\cos x$ tend vers $1$, $\frac{\sin x}{x}$ tend vers $1$ quand $x$ tend vers $0$ par valeurs supérieures ; la fonction $x \mapsto \frac{\sin x}{x}$ étant paire, il en va de même à gauche.
+:::
+
+::: theoreme Dérivées de sinus et de cosinus
+Les fonctions $\sin$ et $\cos$ sont dérivables sur $\mathbb{R}$, et
+$$\sin' = \cos$$
+$$\cos' = -\sin$$
+:::
+
+::: demonstration
+Idée : écrire le taux d’accroissement et utiliser les formules d’addition pour faire apparaître les deux limites précédentes. Soient $x$ un réel et $h \ne 0$ :
+$$
+\begin{aligned}
+&\frac{\sin(x + h) - \sin x}{h} \\
+&= \frac{\sin x \cos h + \cos x \sin h - \sin x}{h} \\
+&= \sin x \times \frac{\cos h - 1}{h} + \cos x \times \frac{\sin h}{h}
+\end{aligned}
+$$
+Quand $h$ tend vers $0$, ce taux tend vers $\sin x \times 0 + \cos x \times 1 = \cos x$. De même,
+$$
+\begin{aligned}
+&\frac{\cos(x + h) - \cos x}{h} \\
+&= \cos x \times \frac{\cos h - 1}{h} - \sin x \times \frac{\sin h}{h}
+\end{aligned}
+$$
+tend vers $-\sin x$.
+:::
+
+::: propriete Variations sur $[0\,;2\pi]$
+Le signe de $\sin' = \cos$ donne les variations de $\sin$ :
+
+::: tableau
+x : 0, \frac{\pi}{2}, \frac{3\pi}{2}, 2\pi
+\cos x : , +, z, -, z, +,
+\sin x : -/0, +/1, -/-1, +/0
+:::
+
+Le signe de $\cos' = -\sin$ donne les variations de $\cos$ :
+
+::: tableau
+x : 0, \pi, 2\pi
+-\sin x : , -, z, +,
+\cos x : +/1, -/-1, +/1
+:::
+:::
+
+### 6. La fonction tangente
+
+::: definition Tangente
+Pour $x \ne \frac{\pi}{2} + k\pi$ ($k \in \mathbb{Z}$), c’est-à-dire pour $\cos x \ne 0$, on pose
+$$\tan x = \frac{\sin x}{\cos x}$$
+:::
+
+::: propriete Interprétation sur le cercle
+Soient $M = M(x)$, avec $\cos x \ne 0$, et $T$ le point d’intersection de la droite $(OM)$ avec la tangente au cercle en $I$. Alors $T$ a pour coordonnées $(1, \tan x)$ : la tangente se lit sur cette droite, appelée « axe des tangentes ».
+:::
+
+[IMAGE_16]
+
+En effet, le point $T(1, y)$ est aligné avec $O$ et $M(\cos x, \sin x)$ si et seulement si $y \cos x = \sin x$, c’est-à-dire $y = \tan x$. L’inégalité fondamentale du paragraphe précédent s’écrit donc $\sin x \le x \le \tan x$ pour $x \in \left[0\,;\frac{\pi}{2}\right[$.
+
+::: propriete Propriétés de la tangente
+- $\tan$ est **impaire** et **$\pi$-périodique** : $\tan(-x) = -\tan x$ et $\tan(x + \pi) = \tan x$.
+- Pour tout réel $x$ où les deux membres sont définis : $\tan(\pi - x) = -\tan x$ et $\tan(\pi + x) = \tan x$.
+- Valeurs usuelles : $\tan 0 = 0$, $\tan\frac{\pi}{6} = \frac{\sqrt{3}}{3}$, $\tan\frac{\pi}{4} = 1$ et $\tan\frac{\pi}{3} = \sqrt{3}$.
+:::
+
+::: demonstration
+Avec les angles associés : $\tan(\pi + x) = \frac{-\sin x}{-\cos x} = \tan x$ et $\tan(\pi - x) = \frac{\sin x}{-\cos x} = -\tan x$. Les valeurs se déduisent de la table : par exemple, $\tan\frac{\pi}{6} = \frac{1/2}{\sqrt{3}/2} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$.
+:::
+
+::: theoreme Dérivée et variations
+La fonction $\tan$ est dérivable sur son ensemble de définition, et
+$$\tan' = 1 + \tan^2 = \frac{1}{\cos^2}$$
+Elle est strictement croissante sur chaque intervalle $\left]-\frac{\pi}{2} + k\pi\,;\frac{\pi}{2} + k\pi\right[$ ($k \in \mathbb{Z}$), et
+$$\lim_{x \to \frac{\pi}{2}^{-}} \tan x = +\infty$$
+$$\lim_{x \to -\frac{\pi}{2}^{+}} \tan x = -\infty$$
+:::
+
+::: demonstration
+Par la formule de dérivation d’un quotient :
+$$
+\begin{aligned}
+\tan' &= \frac{\cos \times \cos - \sin \times (-\sin)}{\cos^2} \\
+&= \frac{\cos^2 + \sin^2}{\cos^2}
+\end{aligned}
+$$
+Ce quotient vaut $\frac{1}{\cos^2}$, ou encore $1 + \frac{\sin^2}{\cos^2} = 1 + \tan^2$. La dérivée est strictement positive, d’où la stricte croissance sur chaque intervalle. Quand $x$ tend vers $\frac{\pi}{2}$ par valeurs inférieures, $\sin x$ tend vers $1$ et $\cos x$ tend vers $0$ en restant strictement positif, donc $\tan x$ tend vers $+\infty$ ; la limite en $-\frac{\pi}{2}$ s’en déduit par imparité.
+:::
+
+::: tableau
+x : -\frac{\pi}{2}, 0, \frac{\pi}{4}, \frac{\pi}{2}
+\tan'(x) : d, +, t, +, t, +, d
+\tan x : D-/-\infty, =/0, =/1, +D/+\infty
+:::
+
+[IMAGE_17]
+
+::: theoreme Formules d’addition pour la tangente
+Pour tous réels $a$ et $b$ tels que $\tan a$, $\tan b$ et $\tan(a + b)$ soient définis :
+$$\tan(a + b) = \frac{\tan a + \tan b}{1 - \tan a \tan b}$$
+De même, lorsque $\tan a$, $\tan b$ et $\tan(a - b)$ sont définis :
+$$\tan(a - b) = \frac{\tan a - \tan b}{1 + \tan a \tan b}$$
+En particulier, lorsque tout est défini : $\tan(2a) = \dfrac{2\tan a}{1 - \tan^2 a}$.
+:::
+
+::: demonstration
+Idée : écrire $\tan(a + b) = \frac{\sin(a + b)}{\cos(a + b)}$, développer, puis diviser le numérateur et le dénominateur par $\cos a \cos b$, qui n’est pas nul :
+$$
+\begin{aligned}
+\tan(a + b) &= \frac{\sin a \cos b + \cos a \sin b}{\cos a \cos b - \sin a \sin b} \\
+&= \frac{\tan a + \tan b}{1 - \tan a \tan b}
+\end{aligned}
+$$
+Le dénominateur $1 - \tan a \tan b = \frac{\cos(a + b)}{\cos a \cos b}$ n’est pas nul. La formule pour $a - b$ s’obtient en remplaçant $b$ par $-b$, puisque $\tan$ est impaire.
+:::
+
+::: propriete Expression à l’aide de $\tan\dfrac{t}{2}$
+Soient $t$ un réel tel que $t \not\equiv \pi\ [2\pi]$ et $u = \tan\frac{t}{2}$. Alors
+$$\cos t = \frac{1 - u^2}{1 + u^2}$$
+$$\sin t = \frac{2u}{1 + u^2}$$
+et, si de plus $u^2 \ne 1$ : $\tan t = \dfrac{2u}{1 - u^2}$.
+:::
+
+::: demonstration
+Idée : tout écrire à l’aide de l’angle moitié $\frac{t}{2}$, puis faire apparaître $u = \frac{\sin(t/2)}{\cos(t/2)}$. Comme $\frac{t}{2} \not\equiv \frac{\pi}{2}\ [\pi]$, $c = \cos\frac{t}{2}$ n’est pas nul ; notons $s = \sin\frac{t}{2}$, de sorte que $s = uc$. Par duplication :
+- $\cos t = c^2 - s^2 = c^2\left(1 - u^2\right)$ ;
+- $\sin t = 2sc = 2u\,c^2$ ;
+- $1 = c^2 + s^2 = c^2\left(1 + u^2\right)$, donc $c^2 = \frac{1}{1 + u^2}$.
+
+On remplace $c^2$ dans les deux premières égalités ; leur quotient donne $\tan t$.
+:::
+
+::: remarque
+Ces formules expriment $\cos t$ et $\sin t$ comme des **fractions rationnelles** en $u$ ; il faut savoir les retrouver rapidement. Elles serviront notamment à calculer certaines primitives.
+:::
+
+### 7. Équations et inéquations trigonométriques
+
+::: theoreme Équations fondamentales
+Pour tous réels $x$ et $a$ :
+- $\cos x = \cos a \iff x \equiv a\ [2\pi]$ ou $x \equiv -a\ [2\pi]$ ;
+- $\sin x = \sin a \iff x \equiv a\ [2\pi]$ ou $x \equiv \pi - a\ [2\pi]$ ;
+- lorsque $\tan x$ et $\tan a$ sont définis : $\tan x = \tan a \iff x \equiv a\ [\pi]$.
+:::
+
+[IMAGE_18]
+
+::: demonstration Idée : lire sur le cercle
+$\cos x = \cos a$ signifie que $M(x)$ et $M(a)$ ont la même abscisse : $M(x)$ est sur la droite verticale passant par $M(a)$, qui coupe le cercle en $M(a)$ et en son symétrique $M(-a)$ par rapport à l’axe des abscisses. Donc $M(x) = M(a)$ ou $M(x) = M(-a)$, ce qui donne les deux congruences. Pour le sinus, la droite horizontale passant par $M(a)$ coupe le cercle en $M(a)$ et en $M(\pi - a)$. Pour la tangente, $\tan x = \tan a$ signifie que $M(x)$ est sur la droite $(OM(a))$, qui coupe le cercle en $M(a)$ et en $M(a + \pi)$.
+:::
+
+::: methode Résoudre une équation trigonométrique
+1. Se ramener à l’une des formes $\cos X = \cos A$, $\sin X = \sin A$ ou $\tan X = \tan A$ (valeurs usuelles, angles associés, $\cos X = \sin\left(\frac{\pi}{2} - X\right)$…).
+2. Écrire les **deux** familles de solutions avec des congruences.
+3. Isoler $x$. Si l’on divise par un entier $q \ge 1$, le module est divisé aussi : $qx \equiv b\ [2\pi] \iff x \equiv \frac{b}{q}\ \left[\frac{2\pi}{q}\right]$.
+4. Si l’on demande les solutions dans un intervalle, donner à $k$ les valeurs entières qui conviennent.
+:::
+
+::: exemple Résoudre $\cos\left(2x - \dfrac{\pi}{3}\right) = \cos x$
+D’après le théorème, l’équation équivaut à
+- $2x - \frac{\pi}{3} \equiv x\ [2\pi]$, c’est-à-dire $x \equiv \frac{\pi}{3}\ [2\pi]$ ;
+- ou $2x - \frac{\pi}{3} \equiv -x\ [2\pi]$, c’est-à-dire $3x \equiv \frac{\pi}{3}\ [2\pi]$, soit $x \equiv \frac{\pi}{9}\ \left[\frac{2\pi}{3}\right]$.
+
+Dans $\left[0\,;2\pi\right[$, les solutions sont $\frac{\pi}{9}$, $\frac{\pi}{3}$, $\frac{7\pi}{9}$ et $\frac{13\pi}{9}$.
+:::
+
+::: methode Résoudre une inéquation trigonométrique
+1. Résoudre l’équation associée sur un intervalle de longueur $2\pi$.
+2. Sur le cercle, colorier l’**arc** formé des points qui conviennent : à droite d’une verticale pour $\cos x \ge c$, au-dessus d’une horizontale pour $\sin x \ge c$…
+3. Traduire l’arc en intervalle(s), en le parcourant dans le sens direct, puis ajouter $2k\pi$ si l’on travaille sur $\mathbb{R}$.
+:::
+
+::: exemple Résoudre $\sin x \ge \dfrac{1}{2}$
+Sur le cercle, les points d’ordonnée au moins $\frac{1}{2}$ forment l’arc qui va de $M\left(\frac{\pi}{6}\right)$ à $M\left(\frac{5\pi}{6}\right)$ dans le sens direct. Dans $\left[0\,;2\pi\right[$, l’ensemble des solutions est $\left[\frac{\pi}{6}\,;\frac{5\pi}{6}\right]$ ; dans $\mathbb{R}$, c’est la réunion des intervalles $\left[\frac{\pi}{6} + 2k\pi\,;\frac{5\pi}{6} + 2k\pi\right]$, pour $k \in \mathbb{Z}$.
+:::
+
+[IMAGE_19]
+
+::: attention
+- Ne pas oublier les « $+ 2k\pi$ », ni la **seconde** famille de solutions.
+- Après une division par $q$, le module devient $\frac{2\pi}{q}$ : $3x \equiv \frac{\pi}{3}\ [2\pi]$ donne trois points sur le cercle, et non un seul.
+- Un arc qui passe par le point $I = M(0)$ se traduit, dans $\left[0\,;2\pi\right[$, par une **réunion** de deux intervalles.
+:::
+
+::: retenir
+- Sommes de référence : $\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$, $\sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}$, $\sum_{k=0}^{n} x^k = \frac{1 - x^{n+1}}{1 - x}$ pour $x \ne 1$ ; somme vide $= 0$, produit vide $= 1$.
+- Télescopage : $\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$. Dans un changement d’indice, les bornes suivent.
+- $a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$ ; somme triangulaire : dessiner les indices avant d’intervertir.
+- Binôme : $(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$ ; Pascal : $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$.
+- Pivot : $L_i \leftrightarrow L_j$, $L_i \leftarrow \lambda L_i$ avec $\lambda \ne 0$, $L_i \leftarrow L_i + \lambda L_j$, une opération à la fois.
+- $|x - a| \le b \iff a - b \le x \le a + b$ ; $|x + y| \le |x| + |y|$ ; $\lfloor x \rfloor \le x \lt \lfloor x \rfloor + 1$.
+- $\cos(a + b) = \cos a \cos b - \sin a \sin b$ et $\sin(a + b) = \sin a \cos b + \cos a \sin b$ ; $\sin' = \cos$, $\cos' = -\sin$, $\tan' = 1 + \tan^2$ ; $|\sin x| \le |x|$.
+- $\cos x = \cos a \iff x \equiv \pm a\ [2\pi]$ ; $\sin x = \sin a \iff x \equiv a$ ou $x \equiv \pi - a\ [2\pi]$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

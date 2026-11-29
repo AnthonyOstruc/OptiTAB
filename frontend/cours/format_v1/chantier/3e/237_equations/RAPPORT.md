@@ -32,3 +32,12 @@ Programme du cycle 4 (attendus de fin de 3e) : tester une solution, équations d
 
 ## Remarques pour l'orchestrateur
 - Appliquer les nouveaux titres du cours et de la fiche (`titres_docs.py`).
+
+## Reprise des schémas — 17/11 14 h 30
+1 schéma au cours (partie IV) : les deux tarifs en barres (5x = 3x + 12, donc 2x = 12 et x = 6), en complément du graphique de la partie V (nom de figure distinct, l'ancienne figure est conservée)
+
+## Passe finale — 18/11 09 h 48
+3 erreurs fréquentes réécrites (2206 : « −1² = −1 » est juste, 2211, 2219) ; 2 erreurs fréquentes ajoutées (2205, 2212) ; méthode + étape (2209 Q5 avec résultat, 2210 Q1, 2211 Q3) ; schémas : graduation −2 coupée par la courbe (2214 ×2), accolades qui touchaient « 7 ans / 5 ans » (2221 ×2) ; calculs tous justes
+
+## Transition texte → images — 29/11 18 h 18
+Dosage 3e atteint : 0,31 image par question (19 schémas ajoutés aux corrigés : résolutions en colonne avec l'opération faite des deux côtés, tests d'une solution, branches du produit nul, courbe de la fonction carré, machine phrase → équation, barres et tableaux), 60 % des énoncés illustrés (5 ajoutés), 8 figures au cours (tester une solution, étapes de résolution, x² = a sur la parabole, les 5 étapes d'un problème). Méthode, étapes et erreur fréquente à chaque question (464 caractères par question) ; 8 « À retenir ». Retiré car en double : 2218 (= 2220). 20 exercices. Programme vérifié : tester une solution, premier degré, produit nul, x² = a, mise en équation, lecture graphique.

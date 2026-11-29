@@ -591,3 +591,15 @@ def thales(corrige):
 
 FIGURES["ex2400_enonce"] = thales(False)
 FIGURES["ex2400_corrige"] = thales(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# cours III et IV : les trois exemples (B à droite, A à l'angle droit, C en haut)
+_c35, _s35 = 10 * math.cos(math.radians(35)), 10 * math.sin(math.radians(35))
+FIGURES["cours_sinus_35"] = figure(tri("BAC", _c35, _s35, .5, ang=r"$35^\circ$", miroir=True, roles=True,
+                                       cotes={"hyp": "10 cm", "opp": r"$\approx 5{,}7$ cm"}, vert=("opp",), traits=("opp",)))
+FIGURES["cours_cosinus_50"] = figure(tri("BAC", 7, 7 * math.tan(math.radians(50)), .45, ang=r"$50^\circ$", miroir=True,
+                                         roles=True, cotes={"adj": "7 cm", "hyp": r"$\approx 10{,}9$ cm"},
+                                         vert=("hyp",), traits=("hyp",)))
+FIGURES["cours_angle_53"] = figure(tri("BAC", 6, 8, .45, ang=r"$\approx 53{,}1^\circ$", ang_vert=True, miroir=True,
+                                       roles=True, cotes={"adj": "6 cm", "hyp": "10 cm"}))

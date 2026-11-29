@@ -37,7 +37,7 @@ def egal(a, b, tol=1e-12):
 
 
 x, t, C = sp.symbols("x t C", real=True)
-TXT = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TXT = next(b for b in (ICI / "exercices.txt").read_text(encoding="utf-8").split("\n===\n") if "Id: 4956" in b)  # sujet 01 seul (02 à 06 : verif_sujets.py)
 COURS = (ICI / "cours_370.txt").read_text(encoding="utf-8")
 FICHE = (ICI / "fiche_308.txt").read_text(encoding="utf-8")
 

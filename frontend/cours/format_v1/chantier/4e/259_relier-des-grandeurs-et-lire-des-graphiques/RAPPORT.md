@@ -44,3 +44,9 @@ Programme de 4e (cycle 4) : exprimer une grandeur en fonction d'une autre (formu
 
 - 2675 et 2683 utilisent des formules du second degré, seulement pour **calculer** des valeurs (substitution, priorités) et lire la courbe : au programme de 4e (calcul littéral), sans résolution.
 - 2679 : la courbe de refroidissement est exponentielle (moitié de l'écart tous les 15 min) ; l'élève ne fait que lire et comparer.
+
+## Reprise des schémas — 17/11 13 h 23
+1 schéma au cours (partie VI) : courbe annotée (monte lentement, monte vite, palier, sommet, creux). Parties I et II : formules et tableaux déjà en tableau ; tous les exercices avaient leurs graphiques
+
+## Passe finale — 18/11 09 h 00
+21 exercices, 280 contrôles justes, aucun résultat faux. Méthode + étape ajoutées là où il n'y avait que le résultat (2673 Q4, 2678 Q2). Schémas (51 relus) : 2666 corrigé, étiquette « 15 cm : 5 min et 34 min » coupée par un pointillé → sur deux lignes entre les pointillés ; 2681, axe « objets » → « nombre de bols ».

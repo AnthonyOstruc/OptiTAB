@@ -1,0 +1,39 @@
+Titre: Résumé : Chaînes de Markov
+
+<!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : matrice de transition et graphe probabiliste, distribution après $n$ étapes, distribution invariante, comportement à long terme. Programme de Terminale, option Mathématiques expertes.
+:::
+
+## I. Matrice de transition
+
+[IMAGE_1]
+
+1. $p_{ij} = P_{(X_n = i)}(X_{n+1} = j)$ : ligne $=$ départ, colonne $=$ arrivée.
+2. Coefficients positifs ou nuls ; chaque **ligne** a pour somme $1$ (boucles comprises sur le graphe).
+
+## II. Distributions
+
+::: formule
+$\pi_{n+1} = \pi_nP$ et $\pi_n = \pi_0P^n$
+:::
+
+1. $\pi_n$ est une matrice **ligne**, placée à gauche de $P$.
+2. $(P^n)_{ij}$ : probabilité de passer de $i$ à $j$ en $n$ étapes ; en deux étapes, $\sum_k p_{ik}p_{kj}$.
+
+## III. Long terme
+
+1. Distribution invariante : $\pi P = \pi$, coefficients positifs de somme $1$.
+2. Deux états, $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$ : $p_{n+1} = (1 - a - b)p_n + b$ et $p_n$ tend vers $\frac{b}{a + b}$.
+3. Marche aléatoire sur un graphe : loi invariante proportionnelle aux degrés.
+
+[IMAGE_2]
+
+## IV. Les pièges à éviter
+
+::: attention
+- Écrire $P\pi_n$ au lieu de $\pi_nP$.
+- Oublier la condition « somme $= 1$ » dans $\pi P = \pi$.
+- Oublier une boucle (probabilité de rester sur place).
+- Confondre la ligne d’arrivée et celle de départ.
+:::

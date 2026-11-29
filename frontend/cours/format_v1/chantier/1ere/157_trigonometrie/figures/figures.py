@@ -275,7 +275,7 @@ EX1390 = cercle(
            r"\draw[seuil] (-0.4,-1.12) -- (-0.4,1.12);" "\n"
            r"\draw[guide] " + _pt(A_1390) + " -- (0," + _n(math.sin(A_1390)) + ");" "\n"
            r"\node[anchor=north east,inner sep=1.5pt,text=otOrange!80!black] at (-0.42,-0.02) {$-\dfrac{2}{5}$};" "\n"
-           r"\node[anchor=west,inner sep=1.5pt,text=otGreenDark] at (0.03," + _n(math.sin(A_1390)) + r") {$\sin x$};" "\n"
+           r"\node[anchor=south west,inner sep=1.5pt,text=otGreenDark] at (0.03," + _n(math.sin(A_1390) + 0.04) + r") {$\sin x$};" "\n"
            r"\draw[otNavy,fill=white,line width=0.9pt] " + _pt(PI - math.acos(0.4)) + " circle (2.2pt);"),
     points=[(A_1390, r"$M(x)$", V, "north east", 0.05)],
 )
@@ -420,12 +420,12 @@ def _pi6():
     return cercle(R=2.4, points=pts, avant=av)
 
 
-def _droite_cos(a, t1, t2, lab_a, l1, l2, R=2.3, cote_a="north west"):
+def _droite_cos(a, t1, t2, lab_a, l1, l2, R=2.3, cote_a="north west", bout=1.0):
     """Droite verticale d'abscisse a et ses deux points d'intersection avec le cercle."""
     dx = 0.02 if "west" in cote_a else -0.02
     return cercle(
         R=R,
-        avant=(r"\draw[seuil] (" + _n(a) + ",-1.0) -- (" + _n(a) + ",1.0);" "\n"
+        avant=(r"\draw[seuil] (" + _n(a) + "," + _n(-bout) + ") -- (" + _n(a) + "," + _n(bout) + ");" "\n"
                r"\node[anchor=" + cote_a + ",inner sep=1.5pt,text=otOrange!80!black] at (" + _n(a + dx) + ",-0.02) {" + lab_a + "};"),
         points=[(t1, l1, V), (t2, l2, V)],
     )
@@ -498,7 +498,7 @@ ROUE_CORRIGE = (
     r"\draw[cote] (16.5,0) -- (16.5,21) node[midway,coteTexte] {$21$ m};" "\n"
     r"\draw[otMuted!70,line width=.4pt] (14.6,21) -- (17.2,21);" "\n"
     r"\fill[otNavy] (0,15) circle (2pt);" "\n"
-    r"\node[anchor=north east,inner sep=1.5pt,text=otInk] at (-0.3,14.6) {$C$};" "\n"
+    r"\node[anchor=east,inner sep=1.5pt,text=otInk] at (-1.1,14.5) {$C$};" "\n"
     r"\fill[otNavy] (0,3) circle (2pt);" "\n"
     r"\node[anchor=north west,inner sep=1.5pt,text=otInk] at (0.3,2.8) {$B$};" "\n"
     r"\fill[otGreenDark] (" + _n(X21) + ",21) circle (2.6pt);" "\n"
@@ -580,7 +580,8 @@ FIGURES.update({
     "ex1385_pi6": _pi6(),
     "ex1386_points": ex1386_points(),
     "ex1387_moins_demi": _droite_cos(-0.5, 2 * PI / 3, -2 * PI / 3, r"$-\dfrac{1}{2}$",
-                                     F(r"2\pi", "3"), F(r"2\pi", "3", "-"), cote_a="north east"),
+                                     F(r"2\pi", "3"), F(r"2\pi", "3", "-"), cote_a="north east",
+                                     bout=math.sqrt(3) / 2),
     "ex1392_vierge": cercle(R=2.6, ticks=TICKS),
     "ex1390_sin": _droite_sin(math.sqrt(3) / 2, PI / 3, 2 * PI / 3, r"$\dfrac{\sqrt{3}}{2}$",
                               F(r"\pi", "3"), F(r"2\pi", "3")),
@@ -604,3 +605,27 @@ XLAB = {
     "ex1389_courbe": [(-3.1416, "c", r"-\pi"), (3.1416, "h", r"\pi"),
                       (6.2832, "c", r"2\pi"), (9.4248, "h", r"3\pi")],
 }
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : point M image de 2π/3 à lire sur le cercle gradué
+FIGURES["n157_flash_point"] = cercle(R=2.6, ticks=PI6, points=[(2 * PI / 3, "$M$", "otNavy")])
+
+_C23, _S23 = math.cos(2 * PI / 3), math.sin(2 * PI / 3)
+FIGURES["n157_flash_lecture"] = cercle(
+    R=2.6, ticks=PI6,
+    points=[(2 * PI / 3, "$M$", "otNavy")],
+    avant=(r"\draw[otGreenDark,line width=0.8pt,dash pattern=on 2.4pt off 1.8pt] " + _pt(2 * PI / 3) + " -- (" + _n(_C23) + ",0);" "\n"
+           r"\draw[otGreenDark,line width=0.8pt,dash pattern=on 2.4pt off 1.8pt] " + _pt(2 * PI / 3) + " -- (0," + _n(_S23) + ");" "\n"
+           r"\draw[otOrange!85!black,line width=0.9pt,-{Stealth[length=1.8mm]}] (0.26,0) arc[start angle=0,end angle=120,radius=0.26];" "\n"),
+    apres=(r"\node[anchor=north,inner sep=1.5pt,text=otGreenDark] at (" + _n(_C23) + ",-0.03) {$-\dfrac{1}{2}$};" "\n"
+           r"\node[anchor=north east,inner sep=1.5pt,text=otGreenDark] at (-0.03," + _n(_S23 - 0.03) + ") {$\dfrac{\sqrt{3}}{2}$};" "\n"
+           r"\node[inner sep=1pt,text=otOrange!85!black] at " + _pt(PI / 3, 0.45) + r" {$\frac{2\pi}{3}$};" "\n"))
+
+# DS 1390, partie C : M image de 2π/3, M' image de 2π/3 + π, [MM'] diamètre
+FIGURES["n157_ds_diametre"] = cercle(
+    R=2.6, ticks=TICKS,
+    points=[(2 * PI / 3, "$M$", "otGreenDark"), (5 * PI / 3, "$M'$", "otGreenDark")],
+    avant=r"\draw[otGreenDark,line width=0.8pt,dash pattern=on 3pt off 2pt] " + _pt(2 * PI / 3) + " -- " + _pt(5 * PI / 3) + ";" "\n",
+    apres=(r"\node[anchor=north,align=center,text=otInk,font=\otRegular\fontsize{8.5}{10}\selectfont] at (0,-1.36) "
+           r"{$M\left(-\frac{1}{2}\,;\frac{\sqrt{3}}{2}\right)$ et $M'\left(\frac{1}{2}\,;-\frac{\sqrt{3}}{2}\right)$\\$O$ est le milieu de $[MM']$ : $MM' = 2$};" "\n"))

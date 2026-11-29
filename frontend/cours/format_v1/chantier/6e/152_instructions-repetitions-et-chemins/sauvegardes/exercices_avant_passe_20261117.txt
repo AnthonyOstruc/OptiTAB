@@ -1,0 +1,1245 @@
+=== Découverte - Reconnaître des instructions et les mettre dans l'ordre
+Id: 3608
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Lina écrit les étapes pour préparer une tartine de confiture, dans le désordre :
+- a. étaler la confiture sur le pain ;
+- b. prendre une tranche de pain ;
+- c. fais quelque chose de bon ;
+- d. ouvrir le pot de confiture ;
+- e. refermer le pot de confiture.
+
+1. Laquelle de ces phrases n'est pas une instruction précise ? Pourquoi ?
+2. Remettre les quatre autres instructions dans un ordre qui convient.
+3. Peut-on échanger les instructions b et d ? Et les instructions a et d ?
+4. Combien d'instructions contient la séquence obtenue ? Quelle est la première, quelle est la dernière ?
+5. Écrire une instruction à ajouter si Lina veut aussi une tartine au beurre avant la confiture, et dire où la placer.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La phrase qui n'est pas une instruction
+
+::: methode
+Une instruction est un ordre simple et précis, que l'on peut exécuter sans hésiter.
+:::
+
+::: etape L'examen des phrases
+« Prendre une tranche de pain », « ouvrir le pot », « étaler la confiture », « refermer le pot » disent exactement quoi faire. « Fais quelque chose de bon » ne dit pas quoi faire : on ne sait ni quelle action, ni avec quoi.
+:::
+
+::: resultat
+La phrase c n'est pas une instruction précise : elle laisse le choix de l'action.
+:::
+
+::: attention Erreur fréquente
+Croire qu'une phrase est une instruction dès qu'elle commence par un verbe. Il faut aussi qu'elle soit **précise** : une machine ne peut pas deviner ce que l'on veut dire.
+:::
+
+::: point Une instruction pour une machine
+Pour une machine, même « prendre une tranche de pain » serait encore trop vague : il faudrait dire où est le pain, comment le saisir… Plus le « robot » est simple, plus les instructions doivent être détaillées.
+:::
+
+## Question 2 : L'ordre des instructions
+
+::: methode
+On imagine que l'on prépare vraiment la tartine : chaque instruction doit être possible au moment où on l'exécute.
+:::
+
+::: etape L'ordre logique
+Il faut le pain et le pot ouvert avant d'étaler ; on referme le pot à la fin.
+
+[IMAGE_1]
+:::
+
+::: resultat
+Un ordre qui convient : b (prendre le pain), d (ouvrir le pot), a (étaler la confiture), e (refermer le pot).
+:::
+
+::: attention Erreur fréquente
+Garder la phrase c dans la séquence « pour faire joli ». Une séquence d'instructions ne doit contenir que des ordres exécutables : une phrase vague bloquerait la machine.
+:::
+
+## Question 3 : Échanger des instructions
+
+::: methode
+On regarde si l'échange rend une instruction impossible au moment où elle est exécutée.
+:::
+
+::: etape b et d
+Ouvrir le pot avant de prendre le pain ne pose aucun problème : l'ordre d, b, a, e convient aussi.
+:::
+
+::: etape a et d
+Étaler la confiture avant d'ouvrir le pot est impossible : on ne peut pas échanger a et d.
+:::
+
+::: resultat
+On peut échanger b et d, mais pas a et d : certaines instructions doivent venir avant d'autres.
+:::
+
+::: retenir
+L'**ordre** des instructions d'une séquence compte : certaines peuvent être échangées sans changer le résultat, d'autres non.
+:::
+
+## Question 4 : La séquence obtenue
+
+::: methode
+On compte les instructions gardées et on lit la première et la dernière de la séquence.
+:::
+
+::: etape Le décompte
+La séquence b, d, a, e contient $4$ instructions.
+:::
+
+::: resultat
+$4$ instructions ; la première est « prendre une tranche de pain », la dernière « refermer le pot de confiture ».
+:::
+
+::: point Compter les instructions
+Le nombre d'instructions d'une séquence est une première mesure de sa longueur. Plus loin dans le chapitre, on verra comment une répétition permet d'écrire des séquences longues avec peu d'instructions.
+:::
+
+## Question 5 : Ajouter le beurre
+
+::: methode
+On écrit une instruction précise, puis on cherche sa place pour qu'elle soit exécutable et donne le bon résultat.
+:::
+
+::: etape L'instruction
+« Étaler le beurre sur le pain. »
+:::
+
+::: etape Sa place
+Le beurre doit être étalé avant la confiture : on place l'instruction après b et avant a, par exemple b, étaler le beurre, d, a, e.
+:::
+
+::: resultat
+On ajoute « étaler le beurre sur le pain », juste après « prendre une tranche de pain » et avant « étaler la confiture ».
+:::
+
+::: point Un programme, c'est pareil
+Un programme informatique est une séquence d'instructions de ce type, mais écrites pour une machine : chaque instruction doit être encore plus précise, car la machine n'a aucun bon sens pour deviner ce qui manque.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. La phrase c : elle n'est pas précise.
+2. b, d, a, e.
+3. b et d : oui ; a et d : non.
+4. $4$ instructions ; première b, dernière e.
+5. « Étaler le beurre sur le pain », entre b et a.
+
+===
+
+=== Découverte - Coder un chemin sur un quadrillage
+Id: 3611
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Un robot se déplace case par case sur le quadrillage ci-dessous, avec les instructions $\rightarrow$, $\leftarrow$, $\uparrow$ et $\downarrow$. Il part de la case D et doit atteindre la case A. Il ne peut pas passer sur les cases grises.
+
+[IMAGE_1]
+
+1. Pourquoi le robot ne peut-il pas aller tout droit vers la droite ?
+2. Écrire un programme qui conduit le robot de D à A.
+3. Combien d'instructions contient ce programme ? L'écrire en version courte.
+4. Exécuter le programme à la main pour vérifier qu'il évite les cases grises.
+5. Est-il possible d'atteindre A en moins de $11$ instructions ? Justifier.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le mur
+
+::: methode
+On observe les cases grises entre D et A.
+:::
+
+::: etape L'observation
+Les cases grises forment un mur vertical de $3$ cases, en partant du bas, dans la quatrième colonne. En allant tout droit vers la droite depuis D, le robot heurterait ce mur.
+:::
+
+::: resultat
+Un mur de $3$ cases bloque le passage en bas : le robot doit passer **au-dessus**.
+:::
+
+::: point Repérer les cases
+On peut repérer chaque case par sa colonne et sa ligne, en comptant à partir de D. La case A est à $6$ colonnes à droite de D et à $1$ ligne au-dessus. Ce repérage aide à vérifier un programme sans erreur.
+:::
+
+## Question 2 : Un programme
+
+::: methode
+On trace d'abord un chemin au crayon, puis on le traduit en flèches.
+:::
+
+::: etape Le chemin
+Monter de $3$ cases pour dépasser le haut du mur, aller de $6$ cases vers la droite jusqu'à la colonne de A, puis descendre de $2$ cases.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\uparrow\uparrow\uparrow\rightarrow\rightarrow\rightarrow\rightarrow\rightarrow\rightarrow\downarrow\downarrow$.
+:::
+
+::: attention Erreur fréquente
+Monter seulement de $2$ cases : le robot serait encore à la hauteur du haut du mur et le heurterait en allant à droite. On vérifie la hauteur exacte de l'obstacle.
+:::
+
+## Question 3 : Le nombre d'instructions
+
+::: methode
+On compte les flèches, puis on regroupe les flèches identiques qui se suivent.
+:::
+
+::: etape Le décompte
+$3 + 6 + 2 = 11$ instructions.
+:::
+
+::: resultat
+$11$ instructions ; en version courte : $3\uparrow\ 6\rightarrow\ 2\downarrow$.
+:::
+
+::: point Pourquoi une version courte
+La version courte $3\uparrow\ 6\rightarrow\ 2\downarrow$ se lit d'un coup d'œil : on voit immédiatement le chemin en trois morceaux. Elle évite aussi les erreurs de comptage quand il y a beaucoup de flèches identiques à la suite.
+:::
+
+## Question 4 : L'exécution à la main
+
+::: methode
+On suit le chemin case par case avec le doigt, en vérifiant à chaque flèche que la case atteinte n'est pas grise.
+:::
+
+::: etape Le suivi
+Les $3$ flèches $\uparrow$ mènent au-dessus du mur ; les $6$ flèches $\rightarrow$ passent au-dessus des cases grises ; les $2$ flèches $\downarrow$ descendent jusqu'à A.
+:::
+
+::: resultat
+Le robot arrive en A sans jamais passer sur une case grise : le programme est correct.
+:::
+
+::: attention Erreur fréquente
+Vérifier le programme « de tête » sans suivre le chemin case par case. Une seule flèche oubliée ou en trop décale toute la suite du trajet : on suit avec le doigt.
+:::
+
+## Question 5 : Moins de $11$ instructions ?
+
+::: methode
+On compte le minimum de déplacements nécessaires dans chaque direction.
+:::
+
+::: etape Le raisonnement
+Pour aller de la colonne de D à celle de A, il faut au moins $6$ déplacements vers la droite. Pour franchir le mur, il faut monter d'au moins $3$ cases, puis redescendre jusqu'à la ligne de A, qui est $1$ case au-dessus de D : au moins $2$ descentes.
+:::
+
+::: resultat
+Non : il faut au moins $6 + 3 + 2 = 11$ instructions ; notre programme est donc l'un des plus courts.
+:::
+
+::: retenir
+Pour programmer un chemin : tracer le chemin, le traduire en flèches, puis l'**exécuter à la main** pour le vérifier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Un mur de $3$ cases bloque le passage en bas.
+2. $\uparrow\uparrow\uparrow\rightarrow\rightarrow\rightarrow\rightarrow\rightarrow\rightarrow\downarrow\downarrow$.
+3. $11$ instructions ; $3\uparrow\ 6\rightarrow\ 2\downarrow$.
+4. Le robot arrive en A sans toucher le mur.
+5. Non : il faut au moins $11$ instructions.
+
+===
+
+=== Découverte - Entrée et sortie d'un programme Scratch
+Id: 3609
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Voici un programme écrit avec Scratch.
+
+[IMAGE_1]
+
+1. Quelle est l'entrée de ce programme ? Quelle est sa sortie ?
+2. Que dit le lutin si l'on répond $5$ ? Détailler les valeurs de la variable r.
+3. Que dit le lutin si l'on répond $0$ ? si l'on répond $2{,}5$ ?
+4. Écrire ce programme sous la forme d'un programme de calcul en phrases.
+5. Quel nombre faut-il répondre pour que le lutin dise $31$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Entrée et sortie
+
+::: methode
+L'entrée est la donnée fournie au programme ; la sortie est ce qu'il affiche à la fin.
+:::
+
+::: etape L'entrée
+Le bloc « demander … et attendre » attend que l'on tape un nombre : c'est l'entrée, rangée dans « réponse ».
+:::
+
+::: etape La sortie
+Le dernier bloc, « dire r », affiche la valeur de r : c'est la sortie.
+:::
+
+::: resultat
+Entrée : le nombre tapé en réponse à la question. Sortie : la valeur de r, dite par le lutin.
+:::
+
+::: point La variable « réponse »
+Dans Scratch, la valeur tapée au clavier est rangée automatiquement dans le bloc « réponse ». Le programme peut ensuite l'utiliser dans un calcul, comme ici « réponse $\times 3$ ».
+:::
+
+## Question 2 : Avec l'entrée $5$
+
+::: methode
+On suit les instructions une à une, en notant la valeur de r après chacune.
+:::
+
+::: etape Les valeurs de r
+« mettre r à réponse $\times 3$ » : r vaut $5 \times 3 = 15$. « ajouter $4$ à r » : r vaut $15 + 4 = 19$.
+:::
+
+::: resultat
+Le lutin dit $19$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $4$ à la réponse ($5 + 4 = 9$) au lieu de l'ajouter à r. L'instruction « ajouter $4$ à r » modifie la variable r, qui vaut déjà $15$.
+:::
+
+## Question 3 : Avec $0$ et avec $2{,}5$
+
+::: methode
+Même méthode pour chaque entrée.
+:::
+
+::: etape Entrée $0$
+r vaut $0 \times 3 = 0$, puis $0 + 4 = 4$.
+:::
+
+::: etape Entrée $2{,}5$
+r vaut $2{,}5 \times 3 = 7{,}5$, puis $7{,}5 + 4 = 11{,}5$.
+:::
+
+::: resultat
+Avec $0$, le lutin dit $4$ ; avec $2{,}5$, il dit $11{,}5$.
+:::
+
+::: point Tester plusieurs entrées
+Tester le programme avec $5$, $0$ et $2{,}5$ permet de vérifier qu'il fonctionne avec un nombre entier, avec zéro et avec un nombre décimal. On repère ainsi plus facilement une erreur de programmation.
+:::
+
+## Question 4 : En phrases
+
+::: methode
+On traduit chaque bloc par une étape de programme de calcul.
+:::
+
+::: etape La traduction
+Choisir un nombre ; le multiplier par $3$ ; ajouter $4$ ; donner le résultat.
+:::
+
+::: resultat
+« Choisir un nombre, le multiplier par $3$, puis ajouter $4$. »
+:::
+
+::: attention Erreur fréquente
+Écrire « ajouter $4$, puis multiplier par $3$ » en lisant les blocs dans le désordre. On lit toujours un script de haut en bas : c'est l'ordre d'exécution.
+:::
+
+## Question 5 : Obtenir $31$
+
+::: methode
+On remonte le programme : on part de la sortie et on applique les opérations inverses, de la dernière à la première.
+:::
+
+::: etape En remontant
+$31 - 4 = 27$ ; $27 \div 3 = 9$.
+:::
+
+::: etape La vérification
+Avec l'entrée $9$ : r vaut $27$, puis $31$.
+
+[IMAGE_2]
+:::
+
+::: resultat
+Il faut répondre $9$ pour que le lutin dise $31$.
+:::
+
+::: retenir
+Un programme reçoit une **entrée**, la transforme par des instructions, et produit une **sortie** ; on peut le remonter pour retrouver l'entrée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Entrée : le nombre tapé ; sortie : la valeur de r.
+2. r vaut $15$, puis $19$ : le lutin dit $19$.
+3. $4$ ; $11{,}5$.
+4. Multiplier par $3$, puis ajouter $4$.
+5. $9$.
+
+===
+
+=== Entraînement - Avancer et tourner : suivre le lutin
+Id: 3613
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Le lutin de Scratch exécute le programme ci-dessous. Au départ, il est orienté à $90$, c'est-à-dire vers la droite.
+
+[IMAGE_1]
+
+1. Où est le lutin, et dans quelle direction regarde-t-il, après les instructions « aller à x : $20$ y : $40$ » et « s'orienter à $90$ » ?
+2. Où arrive-t-il après la première instruction « avancer de $60$ pas » ?
+3. Que font les instructions « tourner de $90$ degrés » vers la droite ? Où arrive le lutin à la fin ?
+4. Dessiner le tracé obtenu et calculer sa longueur totale.
+5. Quelles instructions faut-il ajouter à la fin pour fermer la figure en un rectangle ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le point de départ
+
+::: methode
+« aller à x : … y : … » place le lutin ; « s'orienter à $90$ » le tourne vers la droite.
+:::
+
+::: etape La position
+Le lutin est au point $(20 ; 40)$ et regarde vers la droite.
+:::
+
+::: resultat
+Départ : $(20 ; 40)$, orienté vers la droite.
+:::
+
+## Question 2 : La première avancée
+
+::: methode
+Vers la droite, avancer de $60$ pas ajoute $60$ à l'abscisse $x$.
+:::
+
+::: etape Le calcul
+$x$ : $20 + 60 = 80$ ; $y$ ne change pas.
+:::
+
+::: resultat
+Le lutin arrive en $(80 ; 40)$.
+:::
+
+::: point Repérer les directions
+Vers la droite : $x$ augmente. Vers la gauche : $x$ diminue. Vers le haut : $y$ augmente. Vers le bas : $y$ diminue. Ce repérage permet de calculer chaque nouvelle position sans dessin.
+:::
+
+## Question 3 : Les deux virages
+
+::: methode
+« tourner de $90$ degrés vers la droite » change seulement la direction : de la droite vers le bas, puis du bas vers la gauche.
+:::
+
+::: etape Après le premier virage
+Le lutin regarde vers le bas ; il avance de $30$ : $y$ passe de $40$ à $10$. Il est en $(80 ; 10)$.
+:::
+
+::: etape Après le second virage
+Il regarde vers la gauche ; il avance de $60$ : $x$ passe de $80$ à $20$. Il est en $(20 ; 10)$.
+:::
+
+::: resultat
+À la fin, le lutin est en $(20 ; 10)$ et regarde vers la gauche (orientation $-90$).
+:::
+
+::: attention Erreur fréquente
+Penser que « tourner » fait avancer le lutin. Un virage ne change que la direction ; seuls les blocs « avancer » le déplacent.
+:::
+
+## Question 4 : Le tracé et sa longueur
+
+::: methode
+Le stylo est en position d'écriture : chaque « avancer » trace un segment. On additionne les longueurs.
+:::
+
+::: etape Le tracé
+Trois segments : $60$ vers la droite, $30$ vers le bas, $60$ vers la gauche. La figure ressemble à un rectangle ouvert sur la gauche.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Longueur totale : $60 + 30 + 60 = 150$ pas.
+:::
+
+::: point Une vérification
+Le tracé part de $(20 ; 40)$ et finit en $(20 ; 10)$ : le point d'arrivée est juste en dessous du point de départ, à $30$ pas. C'est cohérent avec la figure : il manque exactement un côté de $30$ pas pour fermer le rectangle.
+:::
+
+## Question 5 : Fermer le rectangle
+
+::: methode
+Il manque le côté gauche, de $(20 ; 10)$ à $(20 ; 40)$ : le lutin doit monter de $30$.
+:::
+
+::: etape Les instructions
+Le lutin regarde vers la gauche : il faut tourner de $90$ degrés vers la droite pour regarder vers le haut, puis avancer de $30$ pas.
+:::
+
+::: resultat
+Ajouter « tourner de $90$ degrés » vers la droite, puis « avancer de $30$ pas ».
+:::
+
+::: retenir
+Pour suivre le lutin, on note après chaque instruction sa **position** et sa **direction** : « avancer » change la position, « tourner » change la direction.
+:::
+
+::: point Vérification
+Avec ces deux instructions ajoutées, le lutin revient en $(20 ; 40)$, son point de départ, et le tracé forme un rectangle de $60$ pas sur $30$ pas, de périmètre $2 \times (60 + 30) = 180$ pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(20 ; 40)$, vers la droite.
+2. $(80 ; 40)$.
+3. $(80 ; 10)$ puis $(20 ; 10)$, regard vers la gauche.
+4. $150$ pas.
+5. Tourner de $90$ degrés à droite, avancer de $30$ pas.
+
+===
+
+=== Entraînement - Un carré avec une répétition
+Id: 3615
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Voici un programme Scratch qui utilise une répétition.
+
+[IMAGE_1]
+
+1. Quelles instructions sont répétées ? Combien de fois ?
+2. Quelle figure le lutin trace-t-il ? Quelle est la longueur d'un côté, et la longueur totale du tracé ?
+3. Combien d'instructions de mouvement faudrait-il écrire sans le bloc « répéter » ?
+4. Où est le lutin à la fin, et dans quelle direction regarde-t-il ?
+5. Modifier le programme pour qu'il trace un rectangle de $80$ pas sur $40$ pas.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les instructions répétées
+
+::: methode
+Les instructions répétées sont celles qui sont **à l'intérieur** du bloc orange « répéter ».
+:::
+
+::: etape La lecture
+Le bloc contient « avancer de $50$ pas » et « tourner de $90$ degrés » ; il indique « $4$ fois ».
+:::
+
+::: resultat
+Les instructions « avancer de $50$ pas, tourner de $90$ degrés » sont répétées $4$ fois.
+:::
+
+## Question 2 : La figure tracée
+
+::: methode
+On exécute la répétition à la main : à chaque tour, un côté puis un virage d'un quart de tour.
+:::
+
+::: etape L'exécution
+Quatre côtés de $50$ pas, séparés par des quarts de tour dans le même sens : le lutin revient à son point de départ.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin trace un carré de côté $50$ pas ; longueur totale : $4 \times 50 = 200$ pas.
+:::
+
+::: attention Erreur fréquente
+Compter $5$ côtés parce que le lutin « revient » au point de départ. Il ne trace que $4$ segments : le dernier le ramène au départ, sans en tracer un cinquième.
+:::
+
+## Question 3 : Sans répétition
+
+::: methode
+Sans le bloc « répéter », il faut écrire les deux instructions autant de fois que de répétitions.
+:::
+
+::: etape Le décompte
+$2$ instructions $\times 4$ répétitions $= 8$ instructions.
+:::
+
+::: resultat
+Il faudrait $8$ instructions de mouvement au lieu de $2$ dans un bloc « répéter ».
+:::
+
+::: point L'intérêt de la répétition
+Avec la répétition, pour changer la taille du carré, on modifie **un seul** nombre ($50$). Sans répétition, il faudrait en modifier quatre, avec le risque d'en oublier un.
+:::
+
+## Question 4 : La position finale
+
+::: methode
+Après quatre quarts de tour dans le même sens, le lutin a fait un tour complet.
+:::
+
+::: etape La conclusion
+Il est revenu au point $(0 ; 0)$ et regarde de nouveau vers la droite.
+:::
+
+::: resultat
+Le lutin est en $(0 ; 0)$, orienté à $90$ (vers la droite), comme au départ.
+:::
+
+::: point Pourquoi revenir au départ est utile
+Comme le lutin finit au même endroit et dans la même direction qu'au début, on peut enchaîner un autre dessin à partir du même point, ou relancer le programme : il tracera exactement le même carré.
+:::
+
+## Question 5 : Un rectangle
+
+::: methode
+Un rectangle n'a pas quatre côtés égaux : on répète deux fois le groupe « une longueur, un virage, une largeur, un virage ».
+:::
+
+::: etape Le programme
+« répéter $2$ fois : avancer de $80$ pas, tourner de $90$ degrés, avancer de $40$ pas, tourner de $90$ degrés ».
+:::
+
+[IMAGE_3]
+
+::: etape La vérification
+On exécute le programme : le lutin trace bien un rectangle de $80$ sur $40$ et revient au départ.
+:::
+
+[IMAGE_4]
+
+::: resultat
+On répète $2$ fois : avancer de $80$, tourner de $90$ degrés, avancer de $40$, tourner de $90$ degrés.
+:::
+
+::: attention Erreur fréquente
+Garder « répéter $4$ fois » avec « avancer de $80$ » : le lutin tracerait un carré de côté $80$, et non un rectangle.
+:::
+
+::: retenir
+Le bloc « répéter » rend un programme plus court et plus facile à modifier ; il faut bien choisir **ce qui se répète**.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. « avancer de $50$, tourner de $90$ degrés », $4$ fois.
+2. Un carré de $50$ pas ; $200$ pas en tout.
+3. $8$ instructions.
+4. En $(0 ; 0)$, vers la droite.
+5. Répéter $2$ fois : avancer $80$, tourner $90$, avancer $40$, tourner $90$.
+
+===
+
+=== Entraînement - Déboguer un carré qui reste ouvert
+Id: 3616
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Tom voulait tracer un carré de côté $40$ pas. Voici son programme et le tracé obtenu.
+
+[IMAGE_1]
+
+[IMAGE_2]
+
+1. Combien de côtés le lutin a-t-il tracés ? Combien en faudrait-il ?
+2. Exécuter le programme à la main en notant la position du lutin après chaque côté.
+3. Quelle instruction faut-il corriger ? Proposer la correction.
+4. Ninon propose plutôt d'ajouter « avancer de $40$ pas » après le bloc « répéter ». Le carré est-il fermé ? Le lutin est-il dans la même situation qu'avec la correction de la question 3 ?
+5. Avec la bonne correction, où est le lutin à la fin et dans quelle direction regarde-t-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les côtés tracés
+
+::: methode
+On compare le tracé obtenu avec la figure voulue.
+:::
+
+::: etape L'observation
+Le tracé comporte $3$ segments : le bas, le côté droit et le haut. Le côté gauche manque.
+:::
+
+::: resultat
+Le lutin a tracé $3$ côtés ; il en faudrait $4$ pour un carré.
+:::
+
+## Question 2 : L'exécution à la main
+
+::: methode
+On part de $(20 ; 20)$, orienté vers la droite, et on exécute chaque tour de la répétition.
+:::
+
+::: etape Les trois tours
+Tour $1$ : avancer de $40$, arrivée en $(60 ; 20)$, puis tourner vers le haut. Tour $2$ : arrivée en $(60 ; 60)$, puis tourner vers la gauche. Tour $3$ : arrivée en $(20 ; 60)$, puis tourner vers le bas.
+:::
+
+::: resultat
+Après $3$ tours, le lutin est en $(20 ; 60)$, orienté vers le bas : il n'a pas tracé le côté qui le ramènerait au départ.
+:::
+
+::: point Pourquoi exécuter à la main
+L'exécution à la main montre précisément **où** le programme s'écarte de ce que l'on voulait : ici, il s'arrête après le troisième tour, alors qu'il faudrait un quatrième côté. Le tracé seul montre l'erreur, l'exécution en montre la cause.
+:::
+
+## Question 3 : La correction
+
+::: methode
+On cherche l'instruction responsable : ici, le nombre de répétitions.
+:::
+
+::: etape Le défaut
+Un carré a $4$ côtés, mais la répétition n'est faite que $3$ fois.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Il faut remplacer « répéter $3$ fois » par « répéter $4$ fois ».
+:::
+
+::: attention Erreur fréquente
+Modifier plusieurs choses à la fois (le nombre de répétitions **et** l'angle, par exemple) : on ne sait plus quelle modification a corrigé le défaut, et l'on risque d'en créer un autre.
+:::
+
+## Question 4 : La proposition de Ninon
+
+::: methode
+On exécute la nouvelle fin du programme à partir de la situation obtenue à la question 2.
+:::
+
+::: etape Le tracé
+Après les $3$ tours, le lutin est en $(20 ; 60)$ et regarde vers le bas : « avancer de $40$ pas » trace le côté gauche et le ramène en $(20 ; 20)$. Le carré est fermé.
+:::
+
+::: etape La direction finale
+Mais le lutin n'a pas fait le dernier quart de tour : il regarde vers le bas, et non vers la droite comme au départ.
+:::
+
+::: resultat
+Le carré est fermé, mais le lutin ne finit pas orienté comme au départ ; la correction de la question 3 est plus simple et plus régulière.
+:::
+
+## Question 5 : La situation finale corrigée
+
+::: methode
+Avec $4$ tours, le lutin fait quatre quarts de tour, soit un tour complet.
+:::
+
+::: etape La conclusion
+Il revient en $(20 ; 20)$ et regarde de nouveau vers la droite.
+:::
+
+::: resultat
+Le lutin est en $(20 ; 20)$, orienté vers la droite, comme au départ.
+:::
+
+::: retenir
+Pour corriger un programme : l'exécuter, comparer avec ce que l'on voulait, repérer l'instruction responsable, puis changer **une seule chose** et tester de nouveau.
+:::
+
+::: point Toujours retester
+Après une correction, on exécute de nouveau le programme pour vérifier que le défaut a disparu et qu'aucun autre n'est apparu. C'est une habitude essentielle en programmation.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $3$ côtés au lieu de $4$.
+2. $(60 ; 20)$, $(60 ; 60)$, $(20 ; 60)$.
+3. « répéter $4$ fois » au lieu de « répéter $3$ fois ».
+4. Le carré est fermé, mais le lutin regarde vers le bas.
+5. En $(20 ; 20)$, vers la droite.
+
+===
+
+=== Entraînement - Répéter une addition avec une variable
+Id: 3612
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Voici un programme Scratch.
+
+[IMAGE_1]
+
+1. Quelle est la valeur de x avant la répétition ?
+2. Exécuter le programme à la main : donner la valeur de x après chaque tour de la répétition.
+3. Que dit le lutin à la fin ? Quel calcul ce programme effectue-t-il ?
+4. Comment modifier le programme pour que le lutin dise $7 \times 4$ ?
+5. Les valeurs successives de x forment une suite. Quelle serait la $20$e valeur si l'on répétait $20$ fois ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Avant la répétition
+
+::: methode
+On lit les instructions placées avant le bloc « répéter ».
+:::
+
+::: etape La lecture
+« mettre x à $0$ » donne à x la valeur $0$.
+:::
+
+::: resultat
+Avant la répétition, x vaut $0$.
+:::
+
+## Question 2 : Les tours de la répétition
+
+::: methode
+À chaque tour, on exécute « ajouter $5$ à x » sur la valeur obtenue au tour précédent. On présente les valeurs dans un tableau.
+:::
+
+::: etape Le tableau
+| Tour | Valeur de x |
+|---|---|
+| $1$ | $5$ |
+| $2$ | $10$ |
+| $3$ | $15$ |
+| $4$ | $20$ |
+| $5$ | $25$ |
+| $6$ | $30$ |
+
+[IMAGE_2]
+:::
+
+::: resultat
+x vaut successivement $5$, $10$, $15$, $20$, $25$ et $30$.
+:::
+
+::: attention Erreur fréquente
+Recommencer à $0$ à chaque tour. L'instruction « mettre x à $0$ » est **avant** la répétition : elle n'est exécutée qu'une fois.
+:::
+
+## Question 3 : Ce que dit le lutin
+
+::: methode
+Le bloc « dire x » est après la répétition : il affiche la valeur finale de x.
+:::
+
+::: etape Le calcul effectué
+Ajouter $6$ fois le nombre $5$ à partir de $0$, c'est calculer $6 \times 5$.
+:::
+
+::: resultat
+Le lutin dit $30$ : le programme calcule $6 \times 5$ par additions répétées.
+:::
+
+::: point Ce que l'on observe
+La multiplication $6 \times 5$ se calcule ici comme une addition répétée : $5 + 5 + 5 + 5 + 5 + 5$. Un ordinateur fait des milliers de répétitions de ce type chaque seconde.
+:::
+
+## Question 4 : Calculer $7 \times 4$
+
+::: methode
+On répète $7$ fois l'addition de $4$ (ou $4$ fois l'addition de $7$).
+:::
+
+::: etape La modification
+On remplace « répéter $6$ fois » par « répéter $7$ fois », et « ajouter $5$ à x » par « ajouter $4$ à x ».
+:::
+
+::: resultat
+Avec « répéter $7$ fois : ajouter $4$ à x », le lutin dit $28$.
+:::
+
+::: attention Erreur fréquente
+Modifier seulement le nombre de répétitions ($7$) en gardant « ajouter $5$ » : on obtiendrait $7 \times 5 = 35$ et non $28$. Il faut modifier **les deux** nombres.
+:::
+
+## Question 5 : La $20$e valeur
+
+::: methode
+Les valeurs de x sont les multiples de $5$ : au tour $n$, x vaut $5 \times n$.
+:::
+
+::: etape Le calcul
+Au tour $20$ : $5 \times 20 = 100$.
+:::
+
+::: resultat
+La $20$e valeur serait $100$.
+:::
+
+::: retenir
+Dans une répétition, une variable peut **accumuler** une valeur : chaque tour part de la valeur laissée par le tour précédent.
+:::
+
+::: point Avec un tableur
+Dans un tableur, on peut écrire $0$ dans une cellule, puis, dans la cellule du dessous, « la cellule du dessus $+ 5$ », et recopier vers le bas : on obtient la même suite $5$, $10$, $15$… C'est une autre façon de répéter une instruction.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $0$.
+2. $5$ ; $10$ ; $15$ ; $20$ ; $25$ ; $30$.
+3. $30$ : le programme calcule $6 \times 5$.
+4. Répéter $7$ fois : ajouter $4$ à x.
+5. $100$.
+
+===
+
+=== Problème - Un escalier régulier
+Id: 3617
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le lutin exécute le programme ci-dessous, en partant du point $(0 ; 0)$.
+
+[IMAGE_1]
+
+1. Exécuter à la main le premier tour de la répétition : où est le lutin et dans quelle direction regarde-t-il à la fin de ce tour ?
+2. Quelle figure obtient-on après les $4$ tours ? Où arrive le lutin ?
+3. Quelle est la longueur totale du tracé ?
+4. Comment modifier le programme pour obtenir $6$ marches de même taille ? Où arrivera le lutin ?
+5. Comment obtenir des marches de $30$ pas de haut et $20$ pas de large ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le premier tour
+
+::: methode
+On suit les quatre instructions du tour, en notant la position et la direction après chacune.
+:::
+
+::: etape Les instructions du tour
+« avancer de $20$ » : $(20 ; 0)$. « tourner de $90$ degrés vers la gauche » : le lutin regarde vers le haut. « avancer de $20$ » : $(20 ; 20)$. « tourner de $90$ degrés vers la droite » : il regarde de nouveau vers la droite.
+:::
+
+::: resultat
+Après le premier tour, le lutin est en $(20 ; 20)$ et regarde vers la droite.
+:::
+
+## Question 2 : Après les $4$ tours
+
+::: methode
+Chaque tour recommence dans la même situation (regard vers la droite) et ajoute $20$ à $x$ et $20$ à $y$.
+:::
+
+::: etape La suite des positions
+$(20 ; 20)$, $(40 ; 40)$, $(60 ; 60)$, $(80 ; 80)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+On obtient un escalier de $4$ marches ; le lutin arrive en $(80 ; 80)$, regard vers la droite.
+:::
+
+::: attention Erreur fréquente
+Tourner deux fois vers la gauche : le lutin finirait chaque tour en regardant vers la gauche et tracerait un tout autre chemin. Le second virage, vers la **droite**, remet le lutin dans sa direction de départ.
+:::
+
+::: point Ce qui se répète
+Un tour de la répétition trace une marche : un segment horizontal puis un segment vertical. Comme chaque tour finit dans la même direction qu'au départ, les marches s'enchaînent régulièrement.
+:::
+
+## Question 3 : La longueur du tracé
+
+::: methode
+Chaque tour trace deux segments de $20$ pas.
+:::
+
+::: etape Le calcul
+$4$ tours $\times 2$ segments $\times 20$ pas $= 160$ pas.
+:::
+
+::: resultat
+La longueur totale du tracé est $160$ pas.
+:::
+
+::: point Une autre façon de compter
+Le lutin va de $(0 ; 0)$ à $(80 ; 80)$ en ne se déplaçant que vers la droite et vers le haut : il parcourt $80$ pas vers la droite et $80$ pas vers le haut, soit $160$ pas en tout.
+:::
+
+## Question 4 : Six marches
+
+::: methode
+Une marche correspond à un tour de la répétition.
+:::
+
+::: etape La modification
+On remplace « répéter $4$ fois » par « répéter $6$ fois ».
+:::
+
+::: resultat
+Avec « répéter $6$ fois », on obtient $6$ marches et le lutin arrive en $(120 ; 120)$.
+:::
+
+::: attention Erreur fréquente
+Écrire « répéter $6$ fois » et « avancer de $30$ pas » pour avoir un escalier plus grand. Le nombre de marches dépend seulement du nombre de répétitions ; la taille des marches dépend des nombres dans les blocs « avancer ».
+:::
+
+## Question 5 : Des marches de $30$ de haut et $20$ de large
+
+::: methode
+Le premier « avancer » (vers la droite) donne la largeur de la marche, le second (vers le haut) donne sa hauteur.
+:::
+
+::: etape La modification
+On garde « avancer de $20$ pas » pour le premier, et l'on remplace le second par « avancer de $30$ pas ».
+:::
+
+::: resultat
+Avancer de $20$, tourner à gauche, avancer de $30$, tourner à droite, le tout répété : les marches font $20$ pas de large et $30$ pas de haut.
+:::
+
+::: retenir
+Dans une répétition, chaque tour doit **remettre le lutin dans la même direction** pour que le motif se répète à l'identique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. En $(20 ; 20)$, regard vers la droite.
+2. Un escalier de $4$ marches ; arrivée en $(80 ; 80)$.
+3. $160$ pas.
+4. Répéter $6$ fois ; arrivée en $(120 ; 120)$.
+5. Second « avancer » de $30$ pas.
+
+===
+
+=== Problème - Un détour autour des obstacles
+Id: 3623
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Sur le quadrillage ci-dessous, le robot part de D et doit atteindre A sans passer sur les cases grises.
+
+[IMAGE_1]
+
+Sami propose le programme : « répéter $4$ fois : $\rightarrow\ \rightarrow\ \uparrow$ ».
+
+1. Combien d'instructions de déplacement le robot exécute-t-il en tout ? Où arriverait-il s'il n'y avait pas d'obstacle ?
+2. Exécuter le programme de Sami à la main. Le robot rencontre-t-il un obstacle ? Si oui, à quel moment ?
+3. Proposer un autre programme, avec une répétition, qui conduit le robot de D à A sans obstacle.
+4. Vérifier ce programme en l'exécutant à la main.
+5. Écrire ce programme sans répétition. Combien d'instructions faut-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Sans obstacle
+
+::: methode
+Un tour de la répétition contient $3$ instructions : $2$ vers la droite, $1$ vers le haut.
+:::
+
+::: etape Le décompte
+$4 \times 3 = 12$ instructions : $4 \times 2 = 8$ vers la droite et $4$ vers le haut.
+:::
+
+::: resultat
+$12$ instructions ; sans obstacle, le robot arriverait $8$ cases à droite et $4$ cases plus haut que D, exactement sur la case A.
+:::
+
+## Question 2 : Le programme de Sami
+
+::: methode
+On suit le robot case par case, tour après tour.
+:::
+
+::: etape Les trois premiers tours
+Tour $1$ : deux cases à droite, une en haut. Tour $2$ : de même, le robot est $4$ cases à droite et $2$ cases plus haut que D. Tour $3$ : la première flèche le mène $5$ cases à droite ; la seconde l'enverrait sur une case grise.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Oui : pendant le troisième tour, à la deuxième flèche $\rightarrow$, le robot tomberait sur une case grise. Le programme ne convient pas.
+:::
+
+::: attention Erreur fréquente
+Vérifier seulement que le robot arrive au bon endroit. Un programme de chemin doit aussi éviter **chaque** obstacle, à chaque instruction.
+:::
+
+## Question 3 : Un autre programme
+
+::: methode
+On change l'ordre des flèches à l'intérieur de la répétition, pour passer à côté de l'obstacle tout en arrivant au même endroit.
+:::
+
+::: etape La proposition
+« répéter $4$ fois : $\rightarrow\ \uparrow\ \rightarrow$ ». Chaque tour fait toujours $2$ cases à droite et $1$ en haut, mais dans un autre ordre.
+:::
+
+::: resultat
+Le programme « répéter $4$ fois : $\rightarrow\ \uparrow\ \rightarrow$ » convient.
+:::
+
+::: point Plusieurs solutions
+D'autres programmes conviennent, par exemple $\uparrow\uparrow\uparrow\uparrow$ suivi de huit flèches $\rightarrow$ si aucune case grise ne se trouve sur ce trajet. Ce qui compte : arriver en A sans traverser de case grise. La répétition rend le programme plus court à écrire.
+:::
+
+## Question 4 : La vérification
+
+::: methode
+On exécute le nouveau programme case par case.
+:::
+
+::: etape Le passage délicat
+Au troisième tour, le robot va d'une case à droite, puis monte, puis va à droite : il passe **au-dessus** de la case grise au lieu de la traverser.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le robot arrive en A sans passer sur une case grise.
+:::
+
+## Question 5 : Sans répétition
+
+::: methode
+On écrit $4$ fois les $3$ instructions du bloc.
+:::
+
+::: etape L'écriture
+$\rightarrow\uparrow\rightarrow\ \rightarrow\uparrow\rightarrow\ \rightarrow\uparrow\rightarrow\ \rightarrow\uparrow\rightarrow$.
+:::
+
+::: resultat
+Sans répétition, il faut écrire $12$ instructions, contre $3$ dans le bloc « répéter ».
+:::
+
+::: retenir
+Changer l'**ordre** des instructions à l'intérieur d'une répétition peut changer le chemin suivi, même si le point d'arrivée reste le même.
+:::
+
+::: attention Erreur fréquente
+Compter $4 + 3 = 7$ instructions en additionnant au lieu de multiplier. Le bloc de $3$ instructions est répété $4$ fois : $4 \times 3 = 12$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $12$ instructions ; sur la case A.
+2. Oui, au troisième tour : la deuxième flèche $\rightarrow$ mène sur une case grise.
+3. « répéter $4$ fois : $\rightarrow\ \uparrow\ \rightarrow$ ».
+4. Le robot passe au-dessus de l'obstacle et arrive en A.
+5. $12$ instructions.
+
+===
+
+=== Synthèse - Une frise de carrés
+Id: 3628
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Voici un programme Scratch qui contient une répétition à l'intérieur d'une autre répétition.
+
+[IMAGE_1]
+
+1. Que trace la répétition intérieure (« répéter $4$ fois ») ? Où est le lutin quand elle se termine ?
+2. Que fait ensuite l'instruction « avancer de $40$ pas » ?
+3. Combien de carrés le lutin trace-t-il en tout ? Où arrive-t-il à la fin ?
+4. Combien de fois l'instruction « avancer de $30$ pas » est-elle exécutée ? Quelle longueur le lutin parcourt-il en tout ?
+5. Comment modifier le programme pour tracer $5$ carrés de côté $20$, séparés comme ceux-ci ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La répétition intérieure
+
+::: methode
+On exécute à la main le bloc « répéter $4$ fois : avancer de $30$, tourner de $90$ degrés ».
+:::
+
+::: etape Le tracé
+Quatre côtés de $30$ pas et quatre quarts de tour dans le même sens : c'est un carré de côté $30$.
+:::
+
+::: resultat
+La répétition intérieure trace un carré de côté $30$ ; le lutin revient à son point de départ, orienté vers la droite.
+:::
+
+## Question 2 : L'instruction « avancer de $40$ pas »
+
+::: methode
+Cette instruction est dans la répétition extérieure, mais **après** la répétition intérieure.
+:::
+
+::: etape Le déplacement
+Le lutin, orienté vers la droite, avance de $40$ pas : il se place $40$ pas plus loin, prêt à tracer le carré suivant.
+:::
+
+::: resultat
+Elle déplace le lutin de $40$ pas vers la droite, vers le départ du carré suivant (le stylo trace ce déplacement le long du bas des carrés).
+:::
+
+::: attention Erreur fréquente
+Penser que « avancer de $40$ pas » est répété $4$ fois, avec les côtés du carré. Elle n'est pas dans le bloc intérieur : elle est exécutée **une fois par carré**.
+:::
+
+## Question 3 : Le nombre de carrés
+
+::: methode
+La répétition extérieure est faite $3$ fois : chaque tour trace un carré puis avance de $40$.
+:::
+
+::: etape Les positions de départ
+Les carrés commencent en $x = 0$, $x = 40$ et $x = 80$. Après le troisième carré, le lutin avance jusqu'à $x = 120$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin trace $3$ carrés et arrive en $(120 ; 0)$.
+:::
+
+::: point Lire le tracé
+Sur le tracé, on voit trois carrés posés sur une même ligne horizontale, avec un petit trait de $10$ pas entre deux carrés : c'est le morceau de chaque avancée de $40$ pas qui dépasse le carré de $30$ pas.
+:::
+
+## Question 4 : Les instructions exécutées et la longueur parcourue
+
+::: methode
+L'instruction intérieure est exécutée $4$ fois par tour extérieur, et il y a $3$ tours extérieurs.
+:::
+
+::: etape Le nombre d'exécutions
+$3 \times 4 = 12$ fois « avancer de $30$ pas ».
+:::
+
+::: etape La longueur parcourue
+Par tour : $4 \times 30 + 40 = 160$ pas. En tout : $3 \times 160 = 480$ pas.
+:::
+
+::: resultat
+« avancer de $30$ pas » est exécutée $12$ fois ; le lutin parcourt $480$ pas en tout.
+:::
+
+::: attention Erreur fréquente
+Compter $3 + 4 = 7$ exécutions de « avancer de $30$ pas ». La répétition intérieure s'exécute **entièrement** à chaque tour extérieur : $3 \times 4 = 12$.
+:::
+
+## Question 5 : Cinq carrés de côté $20$
+
+::: methode
+On change le nombre de répétitions extérieures et la longueur du côté, et l'on garde le même écart entre les carrés.
+:::
+
+::: etape L'écart
+Ici, les carrés de côté $30$ sont séparés de $40 - 30 = 10$ pas. Pour des carrés de côté $20$ séparés de $10$ pas, le lutin doit avancer de $20 + 10 = 30$ pas entre deux carrés.
+:::
+
+::: resultat
+« répéter $5$ fois : (répéter $4$ fois : avancer de $20$, tourner de $90$ degrés), avancer de $30$ pas ».
+:::
+
+::: retenir
+Une répétition peut en contenir une autre : la répétition intérieure s'exécute **entièrement** à chaque tour de la répétition extérieure.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Un carré de côté $30$ ; retour au départ.
+2. Elle déplace le lutin de $40$ pas vers la droite.
+3. $3$ carrés ; arrivée en $(120 ; 0)$.
+4. $12$ fois ; $480$ pas.
+5. Répéter $5$ fois : (répéter $4$ fois : avancer $20$, tourner $90$), avancer $30$.

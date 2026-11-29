@@ -83,3 +83,9 @@ Défaut d’outil Windows déjà établi : le nettoyage du profil temporaire Chr
 Contrôle complémentaire : les 65 panneaux de la notion ont aussi été inspectés après composition MathJax avec les sélecteurs `mjx-merror`, `.mjx-merror`, `[data-mjx-error]` et `.MathJax_Error`, ainsi que le message « Math input error » : zéro anomalie (`controle_mathjax_etendu.json`). Les caractères de contrôle interdits ont été recherchés dans les trois fichiers finaux : aucun trouvé.
 
 Aucun import, aucune écriture en base, aucune modification des sources en ligne. Programme de Cinquième rentrée 2026, BO du 5 mars 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 10 h 39
+Reprise des schémas : 1 schéma de cours (partie II, les étapes de priorité de A = 18 − 6 ÷ 3 + 2 × 4 avec accolades) et 1 schéma de corrigé (2717 Q6, rectangle 46 × 100 moins une bande de 46 : 4 600 − 46). Partie I (vocabulaire) : le tableau suffit. 2723 (tarifs) : le tableau du corrigé suffit. Contrôles : notion OK, aperçu OK, verif 242/242 ; pédagogie : 5 « à retenir » (min 6), comme avant. Mis en ligne (sauvegarde avant_import_20261117-103901.json).
+
+## Passe finale — 18/11 07 h 49 (18/11, début 5e 07 h 41)
+calculs refaits, aucun résultat faux ; fiche : égalité fausse « 13 × 99 = 13 × 100 − 1 » réécrite en mots ; 1 erreur fréquente ajoutée (2707, il n'y en avait aucune) ; 16 schémas vérifiés, aucun à refaire

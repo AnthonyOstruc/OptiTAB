@@ -70,3 +70,15 @@ Vérifié et couvert : vecteur normal, équation cartésienne $ax + by + c = 0$ 
 
 **Remarques pour l’orchestrateur.**
 - nouveau-1 est **déjà en ligne** (Id 4932, sauvegarde d’import) : avant réimport, nouvel export et remplacement de `Id: nouveau-1` et de la clé `"nouveau-1"` de `correspondance.json`, sinon doublon.
+
+## Reprise des schémas — 17/11 16 h 53
+Vérifié : figure dans chaque partie et chaque exercice ; aucun ajout
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 21 h 57
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (verif_geometrie.py, 189 contrôles, conservé tel quel).
+- La parabole (axe, sommet) sort de la géométrie repérée en 2026 (elle reste au second degré par la forme canonique) : retirés 1411, 1415, 1418, 4932, 1423 et 1421 (partie parabole) ; partie D du DS 1422 remplacée par la tangente au cercle circonscrit en A et la position d'un point E (schéma ajouté) ; partie IV du cours remplacée par « Méthodes et configurations » (médiatrice, hauteur, cercle de diamètre [AB], triangle rectangle, position droite / cercle, intersection, projetés, distance pas à pas, reconnaître un cercle, choisir un repère, automatismes, vrai/faux) avec la parabole en « pour aller plus loin » ; fiche IV « Automatismes ».
+- Retirés aussi (doublons) : 1406, 1408, 1412, 1416. Sauvegarde du retrait : `sauvegardes/retirer_exercices_159_20261126-215614.json`.
+- 10 exercices : 1407 (+ question 4 : médiatrice), 1409, 1410 (+ question 4 : position de deux points), 7238 (nouveau : questions flash, dont la lecture d'un projeté orthogonal sur la droite y = x), 1413, 1414, 1417, 1420, 1419, 1422 (DS renuméroté 1 → 9).
+- Erreur fréquente à chacune des 53 questions, « À retenir » partout ; cours 14 031 car.
+- Schémas : 3 nouveaux (énoncé et corrigé de 7238, tangente du DS). Énoncés sans schéma : 1407, 1410, 1414 (calculs à partir d'équations). Tous les corrigés ont un schéma.
+- Contrôles : verif_ajouts_20261126.py 43 contrôles, verif_159.py 1 743, pédagogie conforme, MathJax 1 452 formules sans erreur, base relue.

@@ -41,3 +41,9 @@ Programme de 4e (cycle 4) : théorème de Thalès dans la configuration des tria
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur. Détail utile pour les autres agents : `figures_livre.py` refuse une cote horizontale dont le texte est écrit en vert (`\textcolor` dans le nœud de cote), alors qu'il l'accepte sur une cote oblique ; contournement : texte vert écrit sous la flèche.
+
+## Reprise des schémas — 17/11 13 h 38
+1 schéma au cours : la figure de l'exemple du III (AM = 4, AB = 6, AC = 9, BC = 7,5 ; AN = 6 et MN = 5 en vert). Partie VI (rédaction) : pas de schéma utile ; exercices déjà tous illustrés
+
+## Passe finale — 18/11 09 h 15
+21 exercices, 423 contrôles justes, aucun résultat faux. 6 erreurs fréquentes écrites en égalités fausses réécrites en mots (3630, 3636, 3643, 3645, 3647, 3649). 3629 Q5 : méthode et étape ajoutées. Schéma 3646 (corrigé) : « 5 cm » touchait [AB] et « x = 3 » était coupé par [NC] → déplacés. 49 schémas relus.

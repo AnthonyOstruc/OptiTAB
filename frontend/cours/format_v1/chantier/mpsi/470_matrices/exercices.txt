@@ -1,0 +1,2271 @@
+=== Découverte - Matrices d’une application linéaire : colonnes, couple de bases et composée
+Id: 5754
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On note $\mathcal{B} = (e_1, e_2, e_3)$ la base canonique de $\mathbb{R}^3$ et $\mathcal{C}$ celle de $\mathbb{R}^2$. Soit $u : \mathbb{R}^3 \to \mathbb{R}^2$ l’application linéaire définie par
+$$u(x, y, z) = (x + y - z,\ 2x - y + z)$$
+
+1. Écrire la matrice $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$. Calculer, à l’aide de $A$, les coordonnées de $u(1, -1, 2)$.
+2. Déterminer $\operatorname{Ker} u$, et en donner un vecteur directeur $k$. Montrer que $\mathcal{B}' = (e_1, e_2, k)$ est une base de $\mathbb{R}^3$ et que $\mathcal{C}' = \big(u(e_1), u(e_2)\big)$ est une base de $\mathbb{R}^2$.
+3. Écrire directement, colonne par colonne, la matrice $A' = \operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u)$. Que remarque-t-on ?
+4. Écrire les matrices de passage $P = P_{\mathcal{B} \to \mathcal{B}'}$ et $Q = P_{\mathcal{C} \to \mathcal{C}'}$, et retrouver $A'$ par la formule de changement de bases.
+5. Soit $c$ l’endomorphisme de $\mathbb{R}^3$ défini par $c(x, y, z) = (z, x, y)$.
+   - a) Écrire sa matrice $C$ dans la base $\mathcal{B}$, calculer $C^2$ et $C^3$, et interpréter.
+   - b) Écrire la matrice de $u \circ c$ dans les bases $\mathcal{B}$ et $\mathcal{C}$. L’application $c \circ u$ a-t-elle un sens ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La matrice de $u$ et les coordonnées d’une image
+
+::: methode
+La colonne $j$ de $A$ contient les coordonnées de $u(e_j)$ dans la base d’arrivée. On peut aussi lire $A$ ligne par ligne sur les deux coordonnées de $u(x, y, z)$, qui sont des combinaisons linéaires de $x$, $y$, $z$. Les coordonnées d’une image s’obtiennent ensuite par le produit $AX$.
+:::
+
+::: etape Les images des vecteurs de la base
+$$u(e_1) = u(1, 0, 0) = (1, 2)$$
+$$u(e_2) = u(0, 1, 0) = (1, -1)$$
+$$u(e_3) = u(0, 0, 1) = (-1, 1)$$
+On range ces coordonnées en colonnes :
+$$A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & -1 & 1 \end{pmatrix}$$
+Contrôles : $2$ lignes (la dimension de l’arrivée), $3$ colonnes (celle du départ) ; et la première ligne, $(1, 1, -1)$, est formée des coefficients de $x + y - z$.
+:::
+
+::: etape Les coordonnées de $u(1, -1, 2)$
+$$
+\begin{aligned}
+A\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix} &= \begin{pmatrix} 1 - 1 - 2 \\ 2 + 1 + 2 \end{pmatrix} \\
+&= \begin{pmatrix} -2 \\ 5 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & -1 & 1 \end{pmatrix}$$
+et $u(1, -1, 2) = (-2, 5)$.
+:::
+
+::: attention
+On écrit les coordonnées de $u(e_j)$ **en colonne**. Les écrire en ligne donnerait la transposée $A^\top$, de taille $3 \times 2$ : une taille fausse est le premier signal d’alerte.
+:::
+
+## Question 2 : Le noyau, et deux nouvelles bases
+
+::: methode
+Le noyau est l’ensemble des solutions du système homogène dont les équations sont les lignes de $A$. Pour les bases, on utilise la dimension : trois vecteurs libres de $\mathbb{R}^3$, ou deux vecteurs non colinéaires de $\mathbb{R}^2$, forment une base.
+:::
+
+::: etape Le noyau
+On résout
+$$
+\begin{cases}
+x + y - z = 0 \\
+2x - y + z = 0
+\end{cases}
+$$
+En ajoutant les deux équations : $3x = 0$, donc $x = 0$ ; la première donne alors $z = y$. Ainsi $\operatorname{Ker} u = \operatorname{Vect}(k)$, avec $k = (0, 1, 1)$. Contrôle par le théorème du rang : $\operatorname{rg} u = 3 - 1 = 2$.
+:::
+
+::: etape La base $\mathcal{B}'$
+Si $\alpha e_1 + \beta e_2 + \gamma k = 0$, alors $(\alpha,\ \beta + \gamma,\ \gamma) = (0, 0, 0)$, donc $\alpha = 0$, $\gamma = 0$, puis $\beta = 0$. La famille $\mathcal{B}'$ est libre et formée de $3$ vecteurs de $\mathbb{R}^3$, espace de dimension $3$ : c’est une base.
+:::
+
+::: etape La base $\mathcal{C}'$
+Les vecteurs $u(e_1) = (1, 2)$ et $u(e_2) = (1, -1)$ ne sont pas colinéaires, car
+$$1 \times (-1) - 2 \times 1 = -3 \ne 0$$
+Ce sont deux vecteurs libres de $\mathbb{R}^2$ : ils forment une base.
+:::
+
+::: resultat
+$\operatorname{Ker} u = \operatorname{Vect}(k)$, avec $k = (0, 1, 1)$ ; $\mathcal{B}' = (e_1, e_2, k)$ est une base de $\mathbb{R}^3$, et $\mathcal{C}' = \big((1, 2), (1, -1)\big)$ est une base de $\mathbb{R}^2$.
+:::
+
+## Question 3 : La matrice dans les nouvelles bases
+
+::: methode
+On applique la définition : on calcule l’image de chaque vecteur de $\mathcal{B}'$ et on la décompose dans $\mathcal{C}'$. Les bases ont été choisies pour que ces décompositions soient immédiates.
+:::
+
+::: etape Les trois colonnes
+- $u(e_1) = 1 \cdot u(e_1) + 0 \cdot u(e_2)$ : la première colonne est $(1, 0)^\top$.
+- $u(e_2) = 0 \cdot u(e_1) + 1 \cdot u(e_2)$ : la deuxième colonne est $(0, 1)^\top$.
+- $u(k) = 0$, car $k \in \operatorname{Ker} u$ : la troisième colonne est nulle.
+:::
+
+::: resultat
+$$A' = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$$
+C’est la matrice $J_2$ de $\mathcal{M}_{2,3}(\mathbb{R})$ : dans des bases bien choisies, la matrice de $u$ ne garde que son rang, $2$.
+:::
+
+::: retenir
+Une même application linéaire a des matrices très différentes selon les bases. En terminant la base de départ par une base du noyau, et en commençant la base d’arrivée par les images des autres vecteurs, on obtient la forme $J_r$ : c’est exactement l’idée de la démonstration du théorème de la forme normale.
+:::
+
+## Question 4 : Retrouver $A'$ par la formule
+
+::: methode
+Les colonnes d’une matrice de passage sont les coordonnées des nouveaux vecteurs dans l’ancienne base. Pour $u \in \mathcal{L}(E, F)$, la formule de changement de bases est $A' = Q^{-1}AP$, avec $P$ au départ et $Q$ à l’arrivée.
+:::
+
+::: etape Les matrices de passage
+$$P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$Q = \begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}$$
+La troisième colonne de $P$ est $k = (0, 1, 1)$ ; les colonnes de $Q$ sont $u(e_1)$ et $u(e_2)$, c’est-à-dire les deux premières colonnes de $A$.
+:::
+
+::: etape L’inverse de $Q$
+Le nombre $ad - bc$ associé à $Q$ vaut $-1 - 2 = -3$, d’où
+$$
+\begin{aligned}
+Q^{-1} &= -\frac{1}{3}\begin{pmatrix} -1 & -1 \\ -2 & 1 \end{pmatrix} \\
+&= \frac{1}{3}\begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}
+\end{aligned}
+$$
+Contrôle : $Q^{-1} = \dfrac{1}{3}Q$, et en effet $Q^2 = 3I_2$.
+:::
+
+::: etape Le produit
+La troisième colonne de $AP$ est $Ak = 0$ :
+$$AP = \begin{pmatrix} 1 & 1 & 0 \\ 2 & -1 & 0 \end{pmatrix}$$
+puis
+$$
+\begin{aligned}
+&Q^{-1}(AP) \\
+&= \frac{1}{3}\begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}\begin{pmatrix} 1 & 1 & 0 \\ 2 & -1 & 0 \end{pmatrix} \\
+&= \frac{1}{3}\begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$Q^{-1}AP = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} = A'$$
+La formule redonne bien la matrice obtenue directement.
+:::
+
+::: attention
+La matrice $Q$ de l’**arrivée** apparaît inversée, à **gauche** ; la matrice $P$ du **départ** apparaît telle quelle, à **droite**. Écrire $P^{-1}AQ$ n’aurait même pas de sens : $P$ est d’ordre $3$ et $Q$ d’ordre $2$.
+:::
+
+## Question 5 : Un endomorphisme, et une composée
+
+::: methode
+La matrice d’un endomorphisme se lit dans une seule base. La composée $u \circ c$ (« $c$, puis $u$ ») a pour matrice le produit $AC$, dans cet ordre ; une composée n’a de sens que si l’espace d’arrivée de la première application est l’espace de départ de la seconde.
+:::
+
+::: etape a) La matrice de $c$ et ses puissances
+$c(e_1) = (0, 1, 0) = e_2$, $c(e_2) = e_3$ et $c(e_3) = e_1$ :
+$$C = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$$
+Plutôt que de multiplier, on suit les vecteurs de base : $c^2$ envoie $e_1$ sur $e_3$, $e_2$ sur $e_1$ et $e_3$ sur $e_2$ ; $c^3$ envoie chaque $e_j$ sur lui-même. Donc
+$$C^2 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 0 \end{pmatrix}$$
+et $C^3 = I_3$. Interprétation : $c$ permute circulairement les coordonnées, et trois permutations successives ramènent au point de départ. En particulier, $c$ est bijective et $c^{-1} = c^2$.
+:::
+
+::: etape b) La composée $u \circ c$
+Sa matrice est $AC$. La colonne $j$ de $AC$ est $A$ fois la colonne $j$ de $C$ : on obtient les colonnes $2$, $3$ et $1$ de $A$, dans cet ordre :
+$$AC = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 1 & 2 \end{pmatrix}$$
+Contrôle direct : $u\big(c(x, y, z)\big) = u(z, x, y)$, c’est-à-dire $(z + x - y,\ 2z - x + y)$, dont les coefficients, ligne par ligne, redonnent $AC$.
+:::
+
+::: etape b) La composée $c \circ u$
+$u$ arrive dans $\mathbb{R}^2$, alors que $c$ part de $\mathbb{R}^3$ : $c \circ u$ n’a **pas** de sens. Du côté des matrices, le produit $CA$ d’une matrice $3 \times 3$ par une matrice $2 \times 3$ n’est pas défini.
+:::
+
+::: resultat
+$C^3 = I_3$, donc $c^3 = \mathrm{id}_{\mathbb{R}^3}$ ; la matrice de $u \circ c$ est
+$$AC = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 1 & 2 \end{pmatrix}$$
+et $c \circ u$ n’est pas définie.
+:::
+
+::: retenir
+Composer, c’est multiplier **dans le même ordre** : $u \circ c$ a pour matrice $AC$. Les tailles des matrices contrôlent automatiquement que la composée a un sens.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A = \begin{pmatrix} 1 & 1 & -1 \\ 2 & -1 & 1 \end{pmatrix}$ ; $u(1, -1, 2) = (-2, 5)$.
+2. $\operatorname{Ker} u = \operatorname{Vect}(k)$, $k = (0, 1, 1)$ ; $\mathcal{B}'$ et $\mathcal{C}'$ sont des bases.
+3. $A' = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} = J_2$.
+4. $P$ a pour colonnes $e_1$, $e_2$, $k$ ; $Q$ a pour colonnes $u(e_1)$, $u(e_2)$ ; $Q^{-1}AP = J_2$.
+5. $C^3 = I_3$ (et $c^{-1} = c^2$) ; $\operatorname{Mat}(u \circ c) = AC = \begin{pmatrix} 1 & -1 & 1 \\ -1 & 1 & 2 \end{pmatrix}$ ; $c \circ u$ n’a pas de sens.
+
+===
+
+=== Découverte - Changement de base dans le plan : une dilatation vue dans deux bases
+Id: 5755
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans $\mathbb{R}^2$, muni de sa base canonique $\mathcal{B}$, on considère les vecteurs $v_1 = (1, 1)$ et $v_2 = (1, 2)$, les droites $D_1 = \operatorname{Vect}(v_1)$ et $D_2 = \operatorname{Vect}(v_2)$, et l’endomorphisme $f$ de $\mathbb{R}^2$ qui laisse fixes les vecteurs de $D_1$ et multiplie par $3$ les vecteurs de $D_2$ :
+$$f(v_1) = v_1$$
+$$f(v_2) = 3v_2$$
+
+[IMAGE_1]
+
+1. Montrer que $\mathcal{B}' = (v_1, v_2)$ est une base de $\mathbb{R}^2$. Écrire la matrice de passage $P = P_{\mathcal{B} \to \mathcal{B}'}$ et calculer $P^{-1}$.
+2. Déterminer les coordonnées du vecteur $x = (3, 4)$ dans la base $\mathcal{B}'$, et les contrôler sur la figure.
+3. Écrire la matrice $D$ de $f$ dans la base $\mathcal{B}'$, puis en déduire la matrice $A$ de $f$ dans la base canonique. Vérifier le résultat sur $v_1$ et $v_2$.
+4. Calculer $f(3, 4)$ de deux façons : avec $A$, puis avec $D$ et les coordonnées trouvées à la question 2.
+5. Montrer que $f$ est bijective et calculer $A^{-1}$. Plus généralement, calculer $A^k$ pour tout entier relatif $k$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La base $\mathcal{B}'$ et la matrice de passage
+
+::: methode
+Deux vecteurs non colinéaires du plan forment une base. Les colonnes de la matrice de passage sont les coordonnées des **nouveaux** vecteurs dans l’**ancienne** base.
+:::
+
+::: etape La base
+$1 \times 2 - 1 \times 1 = 1 \ne 0$ : $v_1$ et $v_2$ ne sont pas colinéaires. Ce sont deux vecteurs libres de $\mathbb{R}^2$, de dimension $2$ : ils forment une base.
+:::
+
+::: etape La matrice de passage et son inverse
+$$P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$$
+Son nombre $ad - bc$ vaut $1$, d’où
+$$P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$$
+Contrôle : le produit $PP^{-1}$ a pour coefficients $2 - 1 = 1$, $-1 + 1 = 0$, $2 - 2 = 0$ et $-1 + 2 = 1$ : c’est $I_2$.
+:::
+
+::: resultat
+$\mathcal{B}'$ est une base de $\mathbb{R}^2$, et
+$$P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$$
+$$P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$$
+:::
+
+## Question 2 : Les nouvelles coordonnées de $x$
+
+::: methode
+La formule $X = PX'$ donne les anciennes coordonnées à partir des nouvelles ; pour obtenir les nouvelles, on inverse : $X' = P^{-1}X$.
+:::
+
+::: etape Le calcul
+$$
+\begin{aligned}
+X' = P^{-1}\begin{pmatrix} 3 \\ 4 \end{pmatrix} &= \begin{pmatrix} 6 - 4 \\ -3 + 4 \end{pmatrix} \\
+&= \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: etape Le contrôle
+$2v_1 + v_2 = (2, 2) + (1, 2) = (3, 4)$. Sur la figure, on atteint $x$ en partant de $O$, en avançant de $2v_1$ le long de $D_1$, puis de $v_2$ parallèlement à $D_2$ : $x$ est sur le quadrillage oblique, au nœud de coordonnées $(2, 1)$.
+:::
+
+::: resultat
+Dans la base $\mathcal{B}'$, $x$ a pour coordonnées $(2, 1)$ : $x = 2v_1 + v_2$.
+:::
+
+::: attention
+L’erreur classique est de calculer $PX = (7, 11)$ en croyant obtenir les nouvelles coordonnées. Or $P$ fait l’inverse : elle transforme les nouvelles coordonnées en anciennes. Le contrôle $2v_1 + v_2 = x$ détecte immédiatement l’erreur.
+:::
+
+## Question 3 : La matrice de $f$ dans les deux bases
+
+::: methode
+Dans la base adaptée $\mathcal{B}'$, la matrice se lit sans calcul sur la définition de $f$. On revient à la base canonique en défaisant le changement de base : de $D = P^{-1}AP$, on tire $A = PDP^{-1}$.
+:::
+
+::: etape Dans la base $\mathcal{B}'$
+$f(v_1) = 1 \cdot v_1 + 0 \cdot v_2$ et $f(v_2) = 0 \cdot v_1 + 3 \cdot v_2$ :
+$$D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$$
+:::
+
+::: etape Dans la base canonique
+Multiplier $P$ à droite par la matrice diagonale $D$ multiplie sa deuxième colonne par $3$ :
+$$PD = \begin{pmatrix} 1 & 3 \\ 1 & 6 \end{pmatrix}$$
+puis
+$$
+\begin{aligned}
+A &= (PD)P^{-1} \\
+&= \begin{pmatrix} 1 & 3 \\ 1 & 6 \end{pmatrix}\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} -1 & 2 \\ -4 & 5 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: etape Vérification
+$$A\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
+$$A\begin{pmatrix} 1 \\ 2 \end{pmatrix} = \begin{pmatrix} 3 \\ 6 \end{pmatrix}$$
+On retrouve $f(v_1) = v_1$ et $f(v_2) = 3v_2$.
+:::
+
+::: resultat
+$$D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$$
+$$A = \begin{pmatrix} -1 & 2 \\ -4 & 5 \end{pmatrix}$$
+:::
+
+::: attention
+Écrire $A = P^{-1}DP$ est l’erreur la plus fréquente. Ici, elle donnerait $\begin{pmatrix} -1 & -4 \\ 2 & 5 \end{pmatrix}$, qui envoie $v_1$ sur $(-5, 7)$ au lieu de $v_1$ : la vérification sur $v_1$ et $v_2$ est indispensable.
+:::
+
+## Question 4 : $f(3, 4)$ de deux façons
+
+::: methode
+Dans la base canonique, on multiplie par $A$. Dans la base $\mathcal{B}'$, on multiplie les nouvelles coordonnées par $D$, ce qui est immédiat, puis on revient au vecteur.
+:::
+
+::: etape Avec $A$
+$$
+\begin{aligned}
+A\begin{pmatrix} 3 \\ 4 \end{pmatrix} &= \begin{pmatrix} -3 + 8 \\ -12 + 20 \end{pmatrix} \\
+&= \begin{pmatrix} 5 \\ 8 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: etape Avec $D$
+Les nouvelles coordonnées de $x$ sont $(2, 1)$ ; celles de $f(x)$ sont donc $D(2, 1)^\top = (2, 3)^\top$. Ainsi
+$$
+\begin{aligned}
+f(x) &= 2v_1 + 3v_2 \\
+&= (2, 2) + (3, 6) = (5, 8)
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f(3, 4) = (5, 8)$, par les deux méthodes.
+:::
+
+::: retenir
+Dans la base adaptée, $f$ agit coordonnée par coordonnée : elle garde la première et triple la seconde. Toute la difficulté du calcul dans la base canonique vient de ce que cette base n’est pas adaptée à $f$.
+:::
+
+## Question 5 : Bijectivité, inverse et puissances
+
+::: methode
+$D$ est diagonale : ses puissances et son inverse se calculent immédiatement. L’égalité $A = PDP^{-1}$ se transmet aux puissances, car les produits $P^{-1}P$ intermédiaires se simplifient.
+:::
+
+::: etape Bijectivité et inverse
+$D$ est diagonale à coefficients diagonaux non nuls : elle est inversible, et $D^{-1} = \operatorname{diag}\big(1, \frac{1}{3}\big)$. Donc $A = PDP^{-1}$ est inversible, comme produit de matrices inversibles, et $f$ est bijective, avec
+$$A^{-1} = \left(PDP^{-1}\right)^{-1} = PD^{-1}P^{-1}$$
+On calcule
+$$PD^{-1} = \begin{pmatrix} 1 & \frac{1}{3} \\ 1 & \frac{2}{3} \end{pmatrix}$$
+$$A^{-1} = \frac{1}{3}\begin{pmatrix} 5 & -2 \\ 4 & -1 \end{pmatrix}$$
+Contrôle : le produit $A \times \begin{pmatrix} 5 & -2 \\ 4 & -1 \end{pmatrix}$ a pour coefficients $-5 + 8 = 3$, $2 - 2 = 0$, $-20 + 20 = 0$ et $8 - 5 = 3$ : c’est $3I_2$.
+:::
+
+::: etape Les puissances
+Pour $k \in \mathbb{N}$, une récurrence donne $A^k = PD^kP^{-1}$, car
+$$
+\begin{aligned}
+A^{k+1} &= PD^kP^{-1}\,PDP^{-1} \\
+&= PD^{k+1}P^{-1}
+\end{aligned}
+$$
+Pour $k \lt 0$, on applique ce résultat à $A^{-1} = PD^{-1}P^{-1}$ et à l’exposant $-k$ : on obtient encore $A^k = PD^kP^{-1}$. Avec $D^k = \operatorname{diag}(1, 3^k)$ :
+$$PD^k = \begin{pmatrix} 1 & 3^k \\ 1 & 2 \cdot 3^k \end{pmatrix}$$
+$$A^k = \begin{pmatrix} 2 - 3^k & 3^k - 1 \\ 2 - 2 \cdot 3^k & 2 \cdot 3^k - 1 \end{pmatrix}$$
+Contrôles : pour $k = 0$, on retrouve $I_2$ ; pour $k = 1$, la matrice $A$ ; pour $k = -1$, la matrice $A^{-1}$.
+:::
+
+::: resultat
+$f$ est bijective, et pour tout $k \in \mathbb{Z}$ :
+$$A^k = \begin{pmatrix} 2 - 3^k & 3^k - 1 \\ 2 - 2 \cdot 3^k & 2 \cdot 3^k - 1 \end{pmatrix}$$
+En particulier,
+$$A^{-1} = \frac{1}{3}\begin{pmatrix} 5 & -2 \\ 4 & -1 \end{pmatrix}$$
+:::
+
+::: retenir
+Géométriquement, $f^{-1}$ fixe $D_1$ et divise par $3$ les vecteurs de $D_2$, et $f^k$ les multiplie par $3^k$ : la formule de $A^k$ n’est que la traduction de cette évidence dans la base canonique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ et $P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$.
+2. $X' = (2, 1)$ : $x = 2v_1 + v_2$.
+3. $D = \operatorname{diag}(1, 3)$ ; $A = PDP^{-1} = \begin{pmatrix} -1 & 2 \\ -4 & 5 \end{pmatrix}$.
+4. $f(3, 4) = (5, 8) = 2v_1 + 3v_2$.
+5. $A^{-1} = \frac{1}{3}\begin{pmatrix} 5 & -2 \\ 4 & -1 \end{pmatrix}$ ; pour $k \in \mathbb{Z}$, $A^k = \begin{pmatrix} 2 - 3^k & 3^k - 1 \\ 2 - 2 \cdot 3^k & 2 \cdot 3^k - 1 \end{pmatrix}$.
+
+===
+
+=== Découverte - Produit vectoriel par un vecteur fixe : noyau, image et compatibilité
+Id: 5756
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On fixe $a = (1, 2, 2)$ dans $\mathbb{R}^3$, et l’on considère l’application $u : \mathbb{R}^3 \to \mathbb{R}^3$ définie par
+$$
+\begin{aligned}
+u(x, y, z) = (&2z - 2y, \\
+&2x - z, \\
+&y - 2x)
+\end{aligned}
+$$
+C’est le **produit vectoriel** $u(w) = a \wedge w$, bien connu en physique ; on n’utilisera ici que la formule ci-dessus. On identifie $\mathbb{R}^3$ et $\mathcal{M}_{3,1}(\mathbb{R})$.
+
+1. Écrire la matrice $A$ de $u$ dans la base canonique, et justifier que $u$ est linéaire. Que remarque-t-on sur $A^\top$ ?
+2. Déterminer $\operatorname{Ker} A$ et le rang de $A$.
+3. Déterminer une base et une équation de $\operatorname{Im} A$, et vérifier le théorème du rang.
+4. Pour $b \in \mathbb{R}^3$, on considère l’équation $a \wedge w = b$, d’inconnue $w \in \mathbb{R}^3$.
+   - a) Donner une condition nécessaire et suffisante sur $b$ pour qu’elle ait des solutions.
+   - b) La résoudre pour $b = (2, 0, -1)$, puis pour $b = (1, 0, 0)$.
+5. Calculer $A^2$, puis montrer que $A^3 = -9A$. En déduire que, si $b \in \operatorname{Im} A$, la colonne $w_0 = -\dfrac{1}{9}Ab$ est une solution de $Aw = b$, et la calculer pour $b = (2, 0, -1)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La matrice, la linéarité, la transposée
+
+::: methode
+Chaque coordonnée de $u(x, y, z)$ est une combinaison linéaire de $x$, $y$, $z$ : on lit la matrice ligne par ligne. L’application $u$ est alors l’application canoniquement associée à cette matrice, donc linéaire.
+:::
+
+::: etape La matrice
+Les coefficients de $2z - 2y$, de $2x - z$ et de $y - 2x$, rangés selon $x$, $y$, $z$, donnent les trois lignes :
+$$A = \begin{pmatrix} 0 & -2 & 2 \\ 2 & 0 & -1 \\ -2 & 1 & 0 \end{pmatrix}$$
+Ainsi $u(w) = Aw$ pour toute colonne $w$ : $u$ est l’application linéaire canoniquement associée à $A$, et elle est donc linéaire.
+:::
+
+::: etape La transposée
+La diagonale de $A$ est nulle, et deux coefficients symétriques par rapport à la diagonale sont opposés : $A^\top = -A$. La matrice $A$ est antisymétrique.
+:::
+
+::: resultat
+$u$ est linéaire, de matrice
+$$A = \begin{pmatrix} 0 & -2 & 2 \\ 2 & 0 & -1 \\ -2 & 1 & 0 \end{pmatrix}$$
+dans la base canonique, et $A^\top = -A$.
+:::
+
+::: retenir
+Si chaque coordonnée de $u(w)$ est une combinaison linéaire des coordonnées de $w$, alors $u$ est linéaire, et sa matrice se lit **ligne par ligne** sur les formules.
+:::
+
+## Question 2 : Le noyau et le rang
+
+::: methode
+Les lignes de $A$ donnent un système d’équations du noyau ; le théorème du rang donne ensuite le rang.
+:::
+
+::: etape Le système
+$$
+\begin{cases}
+-2y + 2z = 0 \\
+2x - z = 0 \\
+-2x + y = 0
+\end{cases}
+$$
+La deuxième équation donne $z = 2x$, la troisième $y = 2x$ ; la première, $-4x + 4x = 0$, est alors vérifiée. Les solutions sont les $(x, 2x, 2x) = x(1, 2, 2)$, avec $x$ réel.
+:::
+
+::: resultat
+$\operatorname{Ker} A = \operatorname{Vect}(a)$ est la droite dirigée par $a = (1, 2, 2)$, et $\operatorname{rg} A = 3 - 1 = 2$.
+:::
+
+::: remarque
+C’est cohérent avec la physique : $a \wedge w = 0$ exactement quand $w$ est colinéaire à $a$.
+:::
+
+## Question 3 : L’image
+
+::: methode
+Les colonnes engendrent l’image, et le vecteur du noyau fournit une relation entre colonnes, qui permet d’en retirer une. Pour l’équation, on cherche une relation entre les lignes : elle se transmet à tout vecteur de l’image.
+:::
+
+::: etape Une base
+Les colonnes de $A$ sont $C_1 = (0, 2, -2)$, $C_2 = (-2, 0, 1)$ et $C_3 = (2, -1, 0)$. Le vecteur $a$ du noyau donne $Aa = 0$, c’est-à-dire
+$$C_1 + 2C_2 + 2C_3 = 0$$
+Donc $C_1 = -2C_2 - 2C_3$, et $\operatorname{Im} A = \operatorname{Vect}(C_2, C_3)$. Comme $C_2$ et $C_3$ ne sont pas colinéaires, $(C_2, C_3)$ est une base de $\operatorname{Im} A$.
+:::
+
+::: etape Une équation
+Les lignes de $A$ vérifient $L_1 + 2L_2 + 2L_3 = 0$ :
+$$
+\begin{aligned}
+&(0, -2, 2) + (4, 0, -2) + (-4, 2, 0) \\
+&= (0, 0, 0)
+\end{aligned}
+$$
+Pour tout $Y = Aw$, on a donc $y_1 + 2y_2 + 2y_3 = 0$. Le plan d’équation $y_1 + 2y_2 + 2y_3 = 0$ contient $\operatorname{Im} A$ et a la même dimension, $2$ : c’est $\operatorname{Im} A$.
+:::
+
+::: etape Le théorème du rang
+$\dim \operatorname{Ker} A + \operatorname{rg} A = 1 + 2 = 3$ : c’est bien la dimension de l’espace de départ.
+:::
+
+::: resultat
+$\operatorname{Im} A = \operatorname{Vect}\big((-2, 0, 1), (2, -1, 0)\big)$ ; c’est le plan d’équation $y_1 + 2y_2 + 2y_3 = 0$.
+:::
+
+::: attention Erreur fréquente
+Prendre les trois colonnes de $A$ comme base de l’image : elles sont liées ($C_1 + 2C_2 + 2C_3 = 0$, lu sur le vecteur $a$ du noyau) ; on en retire une avant de conclure.
+:::
+
+::: remarque
+L’équation de l’image fait intervenir les coordonnées de $a$ : elle traduit le fait, connu en physique, que $a \wedge w$ est toujours orthogonal à $a$. Ce n’est pas un hasard : comme $A^\top = -A$, les relations entre les lignes de $A$ sont les mêmes que les relations entre ses colonnes.
+:::
+
+## Question 4 : L’équation $a \wedge w = b$
+
+::: methode
+Le système $Aw = b$ est compatible si et seulement si $b \in \operatorname{Im} A$ ; ses solutions sont alors une solution particulière plus les vecteurs du noyau.
+:::
+
+::: etape a) La condition de compatibilité
+D’après la question 3, l’équation a des solutions si et seulement si $b \in \operatorname{Im} A$, c’est-à-dire $b_1 + 2b_2 + 2b_3 = 0$.
+:::
+
+::: etape b) Le cas $b = (2, 0, -1)$
+$2 + 0 - 2 = 0$ : l’équation a des solutions. Elle s’écrit
+$$
+\begin{cases}
+-2y + 2z = 2 \\
+2x - z = 0 \\
+-2x + y = -1
+\end{cases}
+$$
+Les deux dernières équations donnent $z = 2x$ et $y = 2x - 1$ ; la première devient $-4x + 2 + 4x = 2$, vraie pour tout $x$. Les solutions sont les
+$$
+\begin{aligned}
+&(x, 2x - 1, 2x) \\
+&= (0, -1, 0) + x(1, 2, 2)
+\end{aligned}
+$$
+:::
+
+::: etape b) Le cas $b = (1, 0, 0)$
+$1 + 0 + 0 \ne 0$ : $b \notin \operatorname{Im} A$, et l’équation n’a aucune solution.
+:::
+
+[IMAGE_1]
+
+::: resultat
+L’équation $a \wedge w = b$ a des solutions si et seulement si $b_1 + 2b_2 + 2b_3 = 0$. Pour $b = (2, 0, -1)$, les solutions forment la droite $(0, -1, 0) + \operatorname{Vect}(a)$, parallèle à $a$ ; pour $b = (1, 0, 0)$, il n’y en a aucune.
+:::
+
+::: attention
+Le système $Aw = b$ a trois équations et trois inconnues, mais $A$ n’est pas inversible : ce n’est pas un système de Cramer. Selon $b$, il n’a aucune solution, ou il en a une infinité (une droite) ; jamais une seule.
+:::
+
+## Question 5 : Une solution particulière sans résoudre
+
+::: methode
+Si $b = Aw$, alors $A^2b = A^3w$, que la relation $A^3 = -9A$ ramène à $-9b$ : la matrice $-\frac{1}{9}A$ « inverse » $A$ sur son image.
+:::
+
+::: etape Le calcul de $A^2$
+$$A^2 = \begin{pmatrix} -8 & 2 & 2 \\ 2 & -5 & 4 \\ 2 & 4 & -5 \end{pmatrix}$$
+Par exemple, le coefficient d’indice $(1, 1)$ est $0 - 4 - 4 = -8$. On remarque que $A^2 = aa^\top - 9I_3$, où $a$ est vu comme une colonne : la matrice $aa^\top$ a pour coefficients les produits $a_ia_j$, ici $1$, $2$, $2$, $4$…
+:::
+
+::: etape La relation $A^3 = -9A$
+Comme $Aa = 0$ (question 2) :
+$$
+\begin{aligned}
+A^3 = A \cdot A^2 &= (Aa)a^\top - 9A \\
+&= -9A
+\end{aligned}
+$$
+:::
+
+::: etape La solution particulière
+Soit $b \in \operatorname{Im} A$ : il existe une colonne $w$ telle que $b = Aw$. Alors
+$$
+\begin{aligned}
+Aw_0 = -\frac{1}{9}A^2b &= -\frac{1}{9}A^3w \\
+&= -\frac{1}{9}(-9Aw) = b
+\end{aligned}
+$$
+Pour $b = (2, 0, -1)$ : $Ab = (-2, 5, -4)$, donc
+$$w_0 = \frac{1}{9}(2, -5, 4)$$
+:::
+
+::: etape Le contrôle
+$$w_0 - (0, -1, 0) = \frac{1}{9}(2, 4, 4) = \frac{2}{9}a$$
+$w_0$ appartient bien à la droite des solutions trouvée à la question 4.
+:::
+
+::: resultat
+$A^3 = -9A$ ; pour tout $b \in \operatorname{Im} A$, $w_0 = -\dfrac{1}{9}Ab$ est une solution de $a \wedge w = b$ ; pour $b = (2, 0, -1)$, $w_0 = \dfrac{1}{9}(2, -5, 4)$.
+:::
+
+::: retenir
+Une relation polynomiale vérifiée par une matrice ($A^3 + 9A = 0$) donne des informations sans aucun pivot. En physique, la solution obtenue s’écrit $w_0 = \dfrac{b \wedge a}{\|a\|^2}$, avec $\|a\|^2 = 9$ ; toutes les solutions s’en déduisent en ajoutant un vecteur colinéaire à $a$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A = \begin{pmatrix} 0 & -2 & 2 \\ 2 & 0 & -1 \\ -2 & 1 & 0 \end{pmatrix}$ ; $u$ est linéaire ; $A^\top = -A$.
+2. $\operatorname{Ker} A = \operatorname{Vect}(a)$ et $\operatorname{rg} A = 2$.
+3. $\operatorname{Im} A = \operatorname{Vect}\big((-2, 0, 1), (2, -1, 0)\big)$, plan d’équation $y_1 + 2y_2 + 2y_3 = 0$ ; $1 + 2 = 3$.
+4. Solutions si et seulement si $b_1 + 2b_2 + 2b_3 = 0$ ; pour $b = (2, 0, -1)$ : $(0, -1, 0) + \operatorname{Vect}(a)$ ; pour $b = (1, 0, 0)$ : aucune.
+5. $A^3 = -9A$ ; $w_0 = -\frac{1}{9}Ab = \frac{1}{9}(2, -5, 4)$.
+
+===
+
+=== Découverte - Inversible ou non : choisir la bonne caractérisation
+Id: 5757
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans chaque question, on choisira la caractérisation de l’inversibilité la mieux adaptée : noyau, rang, colonnes, matrice triangulaire, inverse d’un seul côté.
+
+1. Montrer, sans calcul de pivot, que la matrice
+   $$A = \begin{pmatrix} 2 & 1 & 4 \\ 1 & 3 & 7 \\ 0 & 1 & 2 \end{pmatrix}$$
+   n’est pas inversible, en cherchant une relation entre ses colonnes. Préciser son noyau et son rang.
+2. La famille $\mathcal{F} = (1 + X^2,\ X - X^2,\ 1 + X + X^2)$ est-elle une base de $\mathbb{R}_2[X]$ ? On étudiera la matrice $M$ de cette famille dans la base canonique $(1, X, X^2)$.
+3. La matrice
+   $$T = \begin{pmatrix} 2 & 1 & 3 \\ 0 & 0 & 5 \\ 0 & 0 & 1 \end{pmatrix}$$
+   est-elle inversible ? Justifier à l’aide de ses colonnes, puis donner un vecteur non nul de son noyau.
+4. Soit
+   $$B = \begin{pmatrix} 1 & 2 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}$$
+   Calculer $B^2 - B$. En déduire, sans autre produit, que $B$ est inversible, et donner $B^{-1}$.
+5. Soient $U \in \mathcal{M}_{3,2}(\mathbb{R})$ et $V \in \mathcal{M}_{2,3}(\mathbb{R})$. Montrer que $UV$ n’est jamais inversible. Donner un exemple où $VU$ est inversible.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une relation entre les colonnes
+
+::: methode
+Une relation de liaison entre les colonnes est un vecteur non nul du noyau, et une matrice carrée de noyau non nul n’est pas inversible. On teste donc des combinaisons simples des colonnes.
+:::
+
+::: etape La relation
+Avec $C_1 = (2, 1, 0)$, $C_2 = (1, 3, 1)$ et $C_3 = (4, 7, 2)$ :
+$$C_1 + 2C_2 = (4, 7, 2) = C_3$$
+Donc $C_1 + 2C_2 - C_3 = 0$, c’est-à-dire $AX = 0$ pour $X = (1, 2, -1)^\top$.
+:::
+
+::: etape Le noyau et le rang
+$C_1$ et $C_2$ ne sont pas colinéaires : si l’on avait $C_1 = \lambda C_2$, la troisième coordonnée donnerait $0 = \lambda$, donc $C_1 = 0$, ce qui est faux. Ainsi
+$$
+\begin{aligned}
+\operatorname{rg} A &= \operatorname{rg}(C_1, C_2, C_3) \\
+&= \operatorname{rg}(C_1, C_2) = 2
+\end{aligned}
+$$
+Par le théorème du rang, $\dim \operatorname{Ker} A = 3 - 2 = 1$ : le noyau est la droite engendrée par $(1, 2, -1)$.
+:::
+
+::: resultat
+$A$ n’est pas inversible : $\operatorname{Ker} A = \operatorname{Vect}\big((1, 2, -1)\big)$ et $\operatorname{rg} A = 2$.
+:::
+
+::: retenir
+Pour montrer qu’une matrice n’est **pas** inversible, un seul vecteur non nul du noyau suffit, et il se lit sur une relation entre les colonnes.
+:::
+
+## Question 2 : Une famille de polynômes
+
+::: methode
+Une famille de $3$ vecteurs de $\mathbb{R}_2[X]$, espace de dimension $3$, est une base si et seulement si les colonnes de sa matrice dans une base forment une base de $\mathbb{R}^3$, c’est-à-dire si et seulement si cette matrice est inversible.
+:::
+
+::: etape La matrice de la famille
+On écrit en colonnes les coordonnées des trois polynômes dans $(1, X, X^2)$ :
+$$M = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \\ 1 & -1 & 1 \end{pmatrix}$$
+:::
+
+::: etape Le noyau
+$M(a, b, c)^\top = 0$ s’écrit $a + c = 0$, $b + c = 0$ et $a - b + c = 0$. Les deux premières équations donnent $a = b = -c$, et la troisième devient $-c + c + c = 0$, soit $c = 0$. Donc $a = b = c = 0$ : $\operatorname{Ker} M = \{0\}$.
+:::
+
+::: resultat
+$M$ est inversible, donc $\mathcal{F}$ est une base de $\mathbb{R}_2[X]$.
+:::
+
+::: retenir
+Les coordonnées transforment une question sur des polynômes en une question sur des colonnes de $\mathbb{R}^3$, que l’on traite par le noyau ou par le rang.
+:::
+
+## Question 3 : Une matrice triangulaire
+
+::: methode
+Une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls. Si l’un d’eux est nul, les colonnes situées avant lui, avec la sienne, sont trop nombreuses pour le sous-espace qui les contient.
+:::
+
+::: etape Les colonnes
+Le coefficient diagonal d’indice $(2, 2)$ est nul. Les deux premières colonnes, $C_1 = (2, 0, 0)$ et $C_2 = (1, 0, 0)$, appartiennent toutes deux à la droite $\operatorname{Vect}(E_1)$ : elles sont liées, et précisément $C_1 = 2C_2$.
+:::
+
+::: etape Un vecteur du noyau
+La relation $C_1 - 2C_2 = 0$ donne $TX = 0$ pour $X = (1, -2, 0)^\top$. Contrôle : la première ligne donne $2 - 2 + 0 = 0$, et les deux autres lignes sont nulles en ce point.
+:::
+
+::: resultat
+$T$ n’est pas inversible ; $(1, -2, 0)$ est un vecteur non nul de son noyau.
+:::
+
+::: attention
+Le critère « coefficients diagonaux non nuls » ne vaut que pour les matrices **triangulaires**. Pour une matrice quelconque, une diagonale sans zéro ne prouve rien : la matrice $A$ de la question 1 a pour diagonale $2$, $3$, $2$, et elle n’est pas inversible.
+:::
+
+## Question 4 : Une relation polynomiale
+
+::: methode
+Pour une matrice carrée, un inverse d’un seul côté suffit : si l’on trouve une matrice $C$ telle que $BC = I_3$, alors $B$ est inversible et $B^{-1} = C$. Une relation entre $B^2$, $B$ et $I_3$ fournit une telle matrice $C$.
+:::
+
+::: etape Le calcul de $B^2 - B$
+$$B^2 = \begin{pmatrix} 3 & 2 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 4 \end{pmatrix}$$
+donc
+$$B^2 - B = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix} = 2I_3$$
+:::
+
+::: etape L’inverse
+On factorise : $B(B - I_3) = 2I_3$, c’est-à-dire
+$$B \times \frac{1}{2}(B - I_3) = I_3$$
+Donc $B$ est inversible, et
+$$
+\begin{aligned}
+B^{-1} &= \frac{1}{2}(B - I_3) \\
+&= \frac{1}{2}\begin{pmatrix} 0 & 2 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$B^2 - B = 2I_3$ ; donc $B$ est inversible et $B^{-1} = \dfrac{1}{2}(B - I_3)$.
+:::
+
+::: retenir
+Le seul produit calculé, $B^2$, suffit : grâce au théorème « un inverse d’un seul côté suffit », il est inutile de vérifier aussi que $\frac{1}{2}(B - I_3)B = I_3$ (c’est d’ailleurs vrai, car $B$ commute avec $B - I_3$).
+:::
+
+## Question 5 : Un produit de matrices rectangulaires
+
+::: methode
+On compare les rangs : l’image d’un produit $UV$ est contenue dans l’image de $U$, et l’image d’une matrice à $2$ colonnes est de dimension au plus $2$.
+:::
+
+::: etape $UV$ n’est jamais inversible
+Pour toute colonne $X$, $UVX = U(VX)$ appartient à $\operatorname{Im} U$ : ainsi $\operatorname{Im}(UV) \subset \operatorname{Im} U$. Or $\operatorname{Im} U$ est engendrée par les $2$ colonnes de $U$, donc de dimension au plus $2$. Ainsi $\operatorname{rg}(UV) \le 2 \lt 3$, et la matrice $UV$, carrée d’ordre $3$, n’est pas inversible.
+:::
+
+::: etape Un exemple où $VU$ est inversible
+Avec
+$$U = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+$$V = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$$
+on obtient $VU = I_2$, inversible, alors que $UV = \operatorname{diag}(1, 1, 0)$ ne l’est pas.
+:::
+
+::: resultat
+$\operatorname{rg}(UV) \le 2$, donc $UV$ n’est jamais inversible ; en revanche $VU$ peut l’être : par exemple $VU = I_2$.
+:::
+
+::: attention
+« Un inverse d’un seul côté suffit » n’est vrai que pour des matrices **carrées** : dans l’exemple, $VU = I_2$, mais $UV \ne I_3$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $C_3 = C_1 + 2C_2$ : $A$ n’est pas inversible ; $\operatorname{Ker} A = \operatorname{Vect}\big((1, 2, -1)\big)$ et $\operatorname{rg} A = 2$.
+2. $\operatorname{Ker} M = \{0\}$ : $M$ est inversible, et $\mathcal{F}$ est une base.
+3. Coefficient diagonal nul et $C_1 = 2C_2$ : $T$ n’est pas inversible ; $(1, -2, 0) \in \operatorname{Ker} T$.
+4. $B^2 - B = 2I_3$ ; $B^{-1} = \frac{1}{2}(B - I_3)$.
+5. $\operatorname{rg}(UV) \le 2 \lt 3$ ; exemple : $VU = I_2$.
+
+===
+
+=== Entraînement - La symétrie P ↦ P(1 − X) : base adaptée, matrice diagonale et trace
+Id: 5758
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $n \in \mathbb{N}^*$, on note $u_n$ l’application définie sur $\mathbb{R}_n[X]$ par $u_n(P) = P(1 - X)$, et l’on pose $u = u_2$. La figure montre le graphe d’un polynôme $P$ et celui de $u(P)$.
+
+[IMAGE_1]
+
+1. Montrer que $u$ est un endomorphisme de $\mathbb{R}_2[X]$, et écrire sa matrice $A$ dans la base canonique $\mathcal{B} = (1, X, X^2)$. Calculer $A^2$ : que peut-on en déduire pour $u$ ? Donner $A^{-1}$.
+2. On note $F = \operatorname{Ker}(u - \mathrm{id})$ et $G = \operatorname{Ker}(u + \mathrm{id})$. Déterminer une base de $F$ et une base de $G$, et interpréter graphiquement les polynômes de $F$ et ceux de $G$.
+3. Montrer que $\mathcal{B}' = (1,\ X - X^2,\ 1 - 2X)$ est une base de $\mathbb{R}_2[X]$, écrire sans calcul la matrice $A'$ de $u$ dans $\mathcal{B}'$, et vérifier la relation $AP = PA'$, où $P = P_{\mathcal{B} \to \mathcal{B}'}$.
+4. Calculer la trace de $u$ de deux façons. Soit $p = \frac{1}{2}(\mathrm{id} + u)$ : montrer que $p$ est un projecteur, écrire sa matrice dans $\mathcal{B}$ et dans $\mathcal{B}'$, et retrouver son rang grâce à sa trace.
+5. Pour $n \in \mathbb{N}^*$ quelconque, calculer la trace de $u_n$, puis les dimensions de $\operatorname{Ker}(u_n - \mathrm{id})$ et de $\operatorname{Ker}(u_n + \mathrm{id})$. On pourra utiliser la base $\big((X - \frac{1}{2})^k\big)_{0 \le k \le n}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La matrice de $u$, et son carré
+
+::: methode
+On vérifie la linéarité et la stabilité de $\mathbb{R}_2[X]$, puis on calcule les images des vecteurs de la base canonique. Comme $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$ est un isomorphisme d’anneaux, une relation entre les puissances de $A$ est une relation entre les puissances de $u$.
+:::
+
+::: etape Un endomorphisme
+Pour $P$, $Q$ dans $\mathbb{R}_2[X]$ et $\lambda$ réel,
+$$
+\begin{aligned}
+&(\lambda P + Q)(1 - X) \\
+&= \lambda P(1 - X) + Q(1 - X)
+\end{aligned}
+$$
+donc $u$ est linéaire. Remplacer $X$ par $1 - X$, de degré $1$, n’augmente pas le degré : $u(P) \in \mathbb{R}_2[X]$.
+:::
+
+::: etape La matrice
+$u(1) = 1$, $u(X) = 1 - X$ et $u(X^2) = (1 - X)^2 = 1 - 2X + X^2$. En colonnes :
+$$A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+::: etape Le carré
+$$A^2 = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I_3$$
+Par exemple, le coefficient d’indice $(1, 3)$ vaut $1 \times 1 + 1 \times (-2) + 1 \times 1 = 0$. Donc $u \circ u = \mathrm{id}$ : $u$ est une **symétrie** ; elle est bijective, et $u^{-1} = u$. On le voit aussi directement : $u\big(u(P)\big) = P\big(1 - (1 - X)\big) = P$.
+:::
+
+::: resultat
+$$A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$$
+$A^2 = I_3$ : $u$ est une symétrie, et $A^{-1} = A$.
+:::
+
+## Question 2 : Les sous-espaces $F$ et $G$
+
+::: methode
+On écrit $P = a + bX + cX^2$ et l’on traduit $u(P) = P$, puis $u(P) = -P$, par des égalités de coefficients : ce sont les noyaux de $A - I_3$ et de $A + I_3$.
+:::
+
+::: etape Le sous-espace $F$
+D’après la question 1,
+$$
+\begin{aligned}
+u(P) = {} &(a + b + c) \\
+&- (b + 2c)X + cX^2
+\end{aligned}
+$$
+L’égalité $u(P) = P$ équivaut à $a + b + c = a$, $-(b + 2c) = b$ et $c = c$, c’est-à-dire à $b + c = 0$ (les deux premières équations se réduisent à celle-là). Donc $P = a + b(X - X^2)$, et
+$$F = \operatorname{Vect}(1,\ X - X^2)$$
+de dimension $2$, car $1$ et $X - X^2$ sont de degrés différents.
+:::
+
+::: etape Le sous-espace $G$
+L’égalité $u(P) = -P$ équivaut à $a + b + c = -a$, $-(b + 2c) = -b$ et $c = -c$, soit $c = 0$ et $b = -2a$ : $P = a(1 - 2X)$.
+$$G = \operatorname{Vect}(1 - 2X)$$
+:::
+
+::: etape L’interprétation graphique
+Les réels $x$ et $1 - x$ sont symétriques par rapport à $\frac{1}{2}$ : le graphe de $u(P)$ est le symétrique de celui de $P$ par rapport à la droite verticale d’équation $x = \frac{1}{2}$. Les polynômes de $F$ ont donc un graphe **symétrique par rapport à cette droite**, et ceux de $G$ un graphe **symétrique par rapport au point** $\left(\frac{1}{2}, 0\right)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$F = \operatorname{Vect}(1, X - X^2)$, de dimension $2$ ; $G = \operatorname{Vect}(1 - 2X)$, de dimension $1$.
+:::
+
+## Question 3 : La matrice dans une base adaptée
+
+::: methode
+Une base formée d’une base de $F$ suivie d’une base de $G$ est adaptée à la symétrie : la matrice s’y lit sans calcul. Pour vérifier sans calculer d’inverse, on contrôle $AP = PA'$, qui équivaut à $A' = P^{-1}AP$.
+:::
+
+::: etape La base $\mathcal{B}'$
+Les polynômes $1$, $X - X^2$ et $1 - 2X$ sont de degrés $0$, $2$ et $1$, deux à deux distincts : la famille est libre. Elle est formée de $3$ vecteurs de $\mathbb{R}_2[X]$, espace de dimension $3$ : c’est une base.
+:::
+
+::: etape La matrice $A'$
+Les deux premiers vecteurs sont dans $F$, donc fixés par $u$ ; le troisième est dans $G$, donc changé en son opposé :
+$$A' = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -1 \end{pmatrix}$$
+:::
+
+::: etape La vérification
+$$P = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & -2 \\ 0 & -1 & 0 \end{pmatrix}$$
+Les colonnes de $AP$ sont $A$ fois celles de $P$ :
+$$AP = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \\ 0 & -1 & 0 \end{pmatrix}$$
+Les colonnes de $PA'$ sont celles de $P$, la troisième étant changée de signe : on obtient la même matrice, donc $AP = PA'$.
+:::
+
+::: resultat
+$\mathcal{B}'$ est une base adaptée à la décomposition $\mathbb{R}_2[X] = F \oplus G$, et
+$$A' = P^{-1}AP = \operatorname{diag}(1, 1, -1)$$
+:::
+
+::: attention
+La formule est $A' = P^{-1}AP$, dans cet ordre. Le contrôle $AP = PA'$ évite de calculer $P^{-1}$ et détecte une erreur d’ordre : la formule fausse $A' = PAP^{-1}$ équivaudrait à $PA = A'P$, ce qui est faux ici (la première ligne de $PA$ est $(1, 1, 2)$, celle de $A'P$ est $(1, 0, 1)$).
+:::
+
+## Question 4 : La trace, et un projecteur
+
+::: methode
+La trace d’un endomorphisme se calcule dans n’importe quelle base : c’est la trace de $A$, ou celle de $A'$. Pour $p$, on développe $p^2$ en utilisant $u^2 = \mathrm{id}$ ; puis on utilise que la trace d’un projecteur est son rang.
+:::
+
+::: etape La trace de $u$
+$$\operatorname{tr}(A) = 1 - 1 + 1 = 1$$
+$$\operatorname{tr}(A') = 1 + 1 - 1 = 1$$
+On retrouve la formule de la trace d’une symétrie : $\operatorname{tr}(u) = \dim F - \dim G = 2 - 1$.
+:::
+
+::: etape $p$ est un projecteur
+Comme $u^2 = \mathrm{id}$ :
+$$
+\begin{aligned}
+p^2 &= \frac{1}{4}\left(\mathrm{id} + 2u + u^2\right) \\
+&= \frac{1}{4}(2\,\mathrm{id} + 2u) = p
+\end{aligned}
+$$
+:::
+
+::: etape Ses matrices
+$$
+\begin{aligned}
+\operatorname{Mat}_{\mathcal{B}}(p) &= \frac{1}{2}(I_3 + A) \\
+&= \begin{pmatrix} 1 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & -1 \\ 0 & 0 & 1 \end{pmatrix}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\operatorname{Mat}_{\mathcal{B}'}(p) &= \frac{1}{2}(I_3 + A') \\
+&= \operatorname{diag}(1, 1, 0)
+\end{aligned}
+$$
+La seconde montre que $p$ est le projecteur sur $F$ parallèlement à $G$.
+:::
+
+::: etape Le rang par la trace
+$\operatorname{tr}(p) = 1 + 0 + 1 = 2$, donc $\operatorname{rg}(p) = 2$, qui est bien $\dim F$.
+:::
+
+::: resultat
+$\operatorname{tr}(u) = 1$ ; $p$ est le projecteur sur $F$ parallèlement à $G$, de matrices écrites ci-dessus, et $\operatorname{rg}(p) = \operatorname{tr}(p) = 2$.
+:::
+
+::: retenir
+Les matrices de $u$ dans $\mathcal{B}$ et dans $\mathcal{B}'$ ne se ressemblent pas, mais elles ont la même trace : la trace est un invariant de similitude, qui ne dépend que de l’endomorphisme.
+:::
+
+## Question 5 : Le cas général
+
+::: methode
+On choisit une base sur laquelle $u_n$ agit simplement : les puissances de $X - \frac{1}{2}$, car remplacer $X$ par $1 - X$ change $X - \frac{1}{2}$ en $\frac{1}{2} - X$, son opposé.
+:::
+
+::: etape Une base où la matrice est diagonale
+La famille $\big((X - \frac{1}{2})^k\big)_{0 \le k \le n}$ est formée de polynômes de degrés $0, 1, \dots, n$ : c’est une base de $\mathbb{R}_n[X]$. Et
+$$
+\begin{aligned}
+u_n\Big(\big(X - \tfrac{1}{2}\big)^k\Big) &= \big(\tfrac{1}{2} - X\big)^k \\
+&= (-1)^k\big(X - \tfrac{1}{2}\big)^k
+\end{aligned}
+$$
+Dans cette base, la matrice de $u_n$ est diagonale, de coefficients diagonaux $1, -1, 1, \dots, (-1)^n$.
+:::
+
+::: etape La trace
+$$\operatorname{tr}(u_n) = \sum_{k=0}^{n} (-1)^k$$
+qui vaut $1$ si $n$ est pair, et $0$ si $n$ est impair. Contrôle dans la base canonique : le coefficient de $X^k$ dans $u_n(X^k) = (1 - X)^k$ est $(-1)^k$, ce qui donne la même somme.
+:::
+
+::: etape Les dimensions
+Notons $x_0, \dots, x_n$ les coordonnées de $P$ dans cette base. L’égalité $u_n(P) = P$ s’écrit $(-1)^kx_k = x_k$ pour tout $k$, c’est-à-dire $x_k = 0$ pour $k$ impair : les $(X - \frac{1}{2})^k$ d’indice pair forment une base de $\operatorname{Ker}(u_n - \mathrm{id})$. De même, ceux d’indice impair forment une base de $\operatorname{Ker}(u_n + \mathrm{id})$. Il y a $\lfloor \frac{n}{2} \rfloor + 1$ entiers pairs et $\lfloor \frac{n+1}{2} \rfloor$ entiers impairs entre $0$ et $n$.
+:::
+
+::: resultat
+$\operatorname{tr}(u_n) = 1$ si $n$ est pair, $0$ si $n$ est impair ; $\dim \operatorname{Ker}(u_n - \mathrm{id}) = \lfloor \frac{n}{2} \rfloor + 1$ et $\dim \operatorname{Ker}(u_n + \mathrm{id}) = \lfloor \frac{n+1}{2} \rfloor$.
+:::
+
+::: retenir
+Pour une symétrie $s$ de $E$, on a $\operatorname{tr}(s) = \dim F - \dim G$ et $\dim F + \dim G = \dim E$ : la trace donne les deux dimensions. Ici, la différence $\big(\lfloor \frac{n}{2} \rfloor + 1\big) - \lfloor \frac{n+1}{2} \rfloor$ vaut bien $\operatorname{tr}(u_n)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$ ; $A^2 = I_3$ : $u$ est une symétrie, et $A^{-1} = A$.
+2. $F = \operatorname{Vect}(1, X - X^2)$ (graphes symétriques par rapport à la droite $x = \frac{1}{2}$) ; $G = \operatorname{Vect}(1 - 2X)$ (graphes symétriques par rapport au point $(\frac{1}{2}, 0)$).
+3. $A' = \operatorname{diag}(1, 1, -1)$, et $AP = PA'$.
+4. $\operatorname{tr}(u) = 1$ ; $p$ est le projecteur sur $F$ parallèlement à $G$, et $\operatorname{rg}(p) = \operatorname{tr}(p) = 2$.
+5. $\operatorname{tr}(u_n) = 1$ si $n$ est pair, $0$ sinon ; dimensions $\lfloor \frac{n}{2} \rfloor + 1$ et $\lfloor \frac{n+1}{2} \rfloor$.
+
+===
+
+=== Entraînement - Rang de matrices définies par une formule : colonnes, opérations élémentaires, matrices extraites
+Id: 5759
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. On définit trois matrices de $\mathcal{M}_n(\mathbb{R})$ par leurs coefficients, pour $1 \le i \le n$ et $1 \le j \le n$ :
+$$[A_n]_{i,j} = i + j$$
+$$[B_n]_{i,j} = \min(i, j)$$
+$$[K_n]_{i,j} = \cos(i + j)$$
+On note $(E_1, \dots, E_n)$ la base canonique de $\mathbb{R}^n$, $U$ la colonne dont tous les coefficients valent $1$, et $W$ la colonne de coefficients $1, 2, \dots, n$.
+
+1. Exprimer la colonne $j$ de $A_n$ à l’aide de $U$ et de $W$. En déduire que $\operatorname{Im} A_n$ est l’ensemble des colonnes dont les coefficients sont en progression arithmétique, puis le rang de $A_n$, que l’on confirmera par une matrice extraite.
+2. Montrer que les colonnes $Z_j = E_j - 2E_{j+1} + E_{j+2}$, pour $1 \le j \le n - 2$, forment une base de $\operatorname{Ker} A_n$.
+3. Écrire $B_4$. Pour $n$ quelconque, on effectue successivement les opérations $L_n \leftarrow L_n - L_{n-1}$, puis $L_{n-1} \leftarrow L_{n-1} - L_{n-2}$, et ainsi de suite jusqu’à $L_2 \leftarrow L_2 - L_1$. Quelle matrice obtient-on ? En déduire le rang de $B_n$.
+4. Montrer que $\operatorname{rg} K_n = 2$.
+5. On prend $n = 3$. Par des opérations sur les lignes, puis sur les colonnes, déterminer des matrices inversibles $Q$ et $P$ telles que $QA_3P = J_2$. Quelle information sur $\operatorname{Ker} A_3$ la matrice $QA_3$, obtenue par les seules opérations sur les lignes, donne-t-elle ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les colonnes de $A_n$, son image et son rang
+
+::: methode
+On écrit chaque colonne comme combinaison linéaire de deux colonnes fixes : toutes les colonnes sont alors dans un même plan, ce qui majore le rang. Une matrice extraite inversible de taille $2$ donne la minoration.
+:::
+
+::: etape Les colonnes
+Le coefficient d’indice $i$ de la colonne $j$ est $i + j$, c’est-à-dire le coefficient d’indice $i$ de $W + jU$ :
+$$C_j = W + jU$$
+:::
+
+::: etape L’image
+Les colonnes engendrent l’image, et elles sont toutes dans $\operatorname{Vect}(U, W)$. Réciproquement, $U = C_2 - C_1$ et $W = 2C_1 - C_2$ sont dans l’image. Donc
+$$\operatorname{Im} A_n = \operatorname{Vect}(U, W)$$
+Une colonne $Y$ appartient à cet espace si et seulement s’il existe des réels $\alpha$ et $\beta$ tels que $y_i = \alpha + \beta i$ pour tout $i$ : ce sont exactement les colonnes dont les coefficients sont en progression arithmétique.
+:::
+
+::: etape Le rang
+$U$ et $W$ ne sont pas colinéaires, car $n \ge 2$ : $\operatorname{rg} A_n = 2$. On le confirme par la matrice extraite des lignes $1$, $2$ et des colonnes $1$, $2$ :
+$$\begin{pmatrix} 2 & 3 \\ 3 & 4 \end{pmatrix}$$
+dont le nombre $ad - bc$ vaut $8 - 9 = -1 \ne 0$ : elle est inversible, donc $\operatorname{rg} A_n \ge 2$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$C_j = W + jU$ ; $\operatorname{Im} A_n = \operatorname{Vect}(U, W)$ est l’ensemble des colonnes en progression arithmétique, et $\operatorname{rg} A_n = 2$.
+:::
+
+::: retenir
+Pour **majorer** un rang, on montre que toutes les colonnes sont dans un même petit sous-espace ; pour le **minorer**, on exhibe une matrice extraite inversible.
+:::
+
+## Question 2 : Une base du noyau
+
+::: methode
+Un vecteur du noyau est une relation entre les colonnes. Trois colonnes consécutives $W + jU$ sont en progression arithmétique, d’où une relation ; on conclut par le théorème du rang, qui donne la dimension du noyau.
+:::
+
+::: etape Les $Z_j$ sont dans le noyau
+$$A_nZ_j = C_j - 2C_{j+1} + C_{j+2}$$
+Dans cette combinaison des $W + kU$, le coefficient de $W$ est $1 - 2 + 1 = 0$, et celui de $U$ est $j - 2(j + 1) + (j + 2) = 0$. Donc $A_nZ_j = 0$.
+:::
+
+::: etape Les $Z_j$ forment une famille libre
+Supposons $\lambda_1Z_1 + \cdots + \lambda_{n-2}Z_{n-2} = 0$. Le coefficient d’indice $1$ n’apparaît que dans $Z_1$, avec la valeur $1$ : $\lambda_1 = 0$. Le coefficient d’indice $2$ ne fait intervenir que $Z_1$ et $Z_2$ : il vaut alors $\lambda_2$, donc $\lambda_2 = 0$. De proche en proche, le coefficient d’indice $j$ ne fait intervenir que $Z_{j-2}$, $Z_{j-1}$, déjà affectés de coefficients nuls, et $Z_j$ : $\lambda_j = 0$.
+:::
+
+::: etape Conclusion par la dimension
+D’après le théorème du rang, $\dim \operatorname{Ker} A_n = n - \operatorname{rg} A_n = n - 2$. Les $Z_j$ forment une famille libre de $n - 2$ vecteurs de $\operatorname{Ker} A_n$ : c’en est une base.
+:::
+
+::: resultat
+$(Z_1, \dots, Z_{n-2})$ est une base de $\operatorname{Ker} A_n$, qui est de dimension $n - 2$.
+:::
+
+::: remarque
+Pour $n = 2$, il n’y a aucun $Z_j$ : la famille est vide, ce qui est cohérent avec $\operatorname{Ker} A_2 = \{0\}$ ($A_2$ est inversible, de rang $2$).
+:::
+
+## Question 3 : La matrice $B_n$, par opérations élémentaires
+
+::: methode
+Les opérations élémentaires conservent le rang. On les choisit pour faire apparaître une matrice triangulaire, dont le rang se lit sur la diagonale. L’ordre compte : en partant du bas, chaque ligne est diminuée de la ligne précédente **d’origine**, qui n’a pas encore été modifiée.
+:::
+
+::: etape La matrice $B_4$
+$$B_4 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 2 & 2 \\ 1 & 2 & 3 & 3 \\ 1 & 2 & 3 & 4 \end{pmatrix}$$
+:::
+
+::: etape L’effet des opérations
+Pour $i \ge 2$, la nouvelle ligne $i$ a pour coefficient d’indice $j$
+$$\min(i, j) - \min(i - 1, j)$$
+Il vaut $0$ si $j \le i - 1$ (les deux minimums valent $j$), et $1$ si $j \ge i$ (ils valent $i$ et $i - 1$). La première ligne, inchangée, ne contient que des $1$. On obtient la matrice triangulaire supérieure $T_n$ dont tous les coefficients situés sur la diagonale ou au-dessus valent $1$ ; par exemple
+$$T_4 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+::: etape Le rang
+$T_n$ est triangulaire et ses coefficients diagonaux valent tous $1$ : elle est inversible, de rang $n$. Les opérations élémentaires conservent le rang, donc $\operatorname{rg} B_n = n$.
+:::
+
+::: resultat
+On obtient $T_n$, triangulaire supérieure à coefficients diagonaux égaux à $1$ ; donc $\operatorname{rg} B_n = n$, et $B_n$ est inversible.
+:::
+
+::: attention
+Si l’on effectuait les opérations de haut en bas ($L_2 \leftarrow L_2 - L_1$ d’abord, puis $L_3 \leftarrow L_3 - L_2$ avec la **nouvelle** ligne $2$, et ainsi de suite), on ne retrancherait plus la ligne d’origine : le résultat serait différent. Dans une suite d’opérations, l’ordre compte.
+:::
+
+## Question 4 : Le rang de $K_n$
+
+::: methode
+Même stratégie qu’à la question 1 : la formule d’addition $\cos(i + j) = \cos i\cos j - \sin i\sin j$ écrit chaque colonne comme combinaison de deux colonnes fixes ; une matrice extraite inversible de taille $2$ donne la minoration.
+:::
+
+::: etape La majoration
+Notons $\Gamma$ et $\Sigma$ les colonnes de coefficients $\cos i$ et $\sin i$, pour $1 \le i \le n$. D’après la formule d’addition, la colonne $j$ de $K_n$ est
+$$\cos(j)\,\Gamma - \sin(j)\,\Sigma$$
+Toutes les colonnes sont dans $\operatorname{Vect}(\Gamma, \Sigma)$ : $\operatorname{rg} K_n \le 2$.
+:::
+
+::: etape La minoration
+La matrice extraite des lignes $1$, $2$ et des colonnes $1$, $2$ est
+$$\begin{pmatrix} \cos 2 & \cos 3 \\ \cos 3 & \cos 4 \end{pmatrix}$$
+D’après la formule
+$$
+\begin{aligned}
+&\cos a\cos b \\
+&= \frac{\cos(a + b) + \cos(a - b)}{2}
+\end{aligned}
+$$
+son nombre $ad - bc$ vaut
+$$
+\begin{aligned}
+&\cos 2\cos 4 - \cos^2 3 \\
+&= \frac{\cos 6 + \cos 2}{2} - \frac{1 + \cos 6}{2} \\
+&= \frac{\cos 2 - 1}{2}
+\end{aligned}
+$$
+Comme $2$ n’est pas un multiple de $2\pi$, $\cos 2 \ne 1$ : cette matrice extraite est inversible, et $\operatorname{rg} K_n \ge 2$.
+:::
+
+::: resultat
+$\operatorname{rg} K_n = 2$ pour tout $n \ge 2$.
+:::
+
+## Question 5 : La forme $J_2$ pour $n = 3$
+
+::: methode
+On échelonne $A_3$ par des opérations sur les lignes, en effectuant les mêmes opérations sur $I_3$ pour obtenir $Q$. Puis on annule les coefficients restants par des opérations sur les colonnes, effectuées aussi sur $I_3$ pour obtenir $P$. Comme les opérations sur les lignes conservent le noyau, la forme intermédiaire donne $\operatorname{Ker} A_3$.
+:::
+
+::: etape Les opérations sur les lignes
+$$A_3 = \begin{pmatrix} 2 & 3 & 4 \\ 3 & 4 & 5 \\ 4 & 5 & 6 \end{pmatrix}$$
+- $L_3 \leftarrow L_3 - L_2$, puis $L_2 \leftarrow L_2 - L_1$ : les deux dernières lignes deviennent $(1, 1, 1)$.
+- $L_3 \leftarrow L_3 - L_2$ : la troisième ligne devient nulle.
+- $L_1 \leftarrow L_1 - 2L_2$ : la première ligne devient $(0, 1, 2)$.
+- $L_1 \leftrightarrow L_2$.
+
+On obtient
+$$QA_3 = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 0 \end{pmatrix}$$
+:::
+
+::: etape La matrice $Q$
+Les mêmes opérations, appliquées à $I_3$, donnent
+$$Q = \begin{pmatrix} -1 & 1 & 0 \\ 3 & -2 & 0 \\ 1 & -2 & 1 \end{pmatrix}$$
+Contrôle sur la première ligne de $QA_3$ : la ligne $(-1, 1, 0)$ de $Q$, multipliée par les colonnes de $A_3$, donne $-2 + 3 = 1$, $-3 + 4 = 1$ et $-4 + 5 = 1$.
+:::
+
+::: etape Les opérations sur les colonnes
+$C_2 \leftarrow C_2 - C_1$ et $C_3 \leftarrow C_3 - C_1$ annulent les deux derniers coefficients de la première ligne ; puis $C_3 \leftarrow C_3 - 2C_2$ annule le coefficient d’indice $(2, 3)$. On obtient $J_2$. Les mêmes opérations, appliquées à $I_3$, donnent
+$$P = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+::: etape Le noyau
+Les opérations sur les lignes conservent le noyau : $\operatorname{Ker} A_3 = \operatorname{Ker}(QA_3)$, d’équations $x + y + z = 0$ et $y + 2z = 0$. Donc $y = -2z$ et $x = z$ : $\operatorname{Ker} A_3 = \operatorname{Vect}\big((1, -2, 1)\big)$. On retrouve $Z_1$.
+:::
+
+::: resultat
+Avec $Q$ et $P$ ci-dessus, inversibles comme produits de matrices d’opérations élémentaires, $QA_3P = J_2$. La matrice $QA_3$ donne $\operatorname{Ker} A_3 = \operatorname{Vect}(Z_1)$.
+:::
+
+::: attention
+On ne lit le noyau que sur la forme obtenue par des opérations sur les **lignes** : les opérations sur les colonnes changent le noyau. Par exemple, $J_2$ a pour noyau $\operatorname{Vect}(E_3)$, qui n’est pas $\operatorname{Ker} A_3$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $C_j = W + jU$ ; $\operatorname{Im} A_n = \operatorname{Vect}(U, W)$ (colonnes en progression arithmétique) ; $\operatorname{rg} A_n = 2$ (extraite $\begin{pmatrix} 2 & 3 \\ 3 & 4 \end{pmatrix}$ inversible).
+2. $A_nZ_j = 0$, et les $Z_j$ forment une famille libre de $n - 2 = \dim \operatorname{Ker} A_n$ vecteurs : c’est une base.
+3. On obtient la matrice triangulaire supérieure de coefficients $1$ sur et au-dessus de la diagonale : $\operatorname{rg} B_n = n$.
+4. Les colonnes sont dans $\operatorname{Vect}(\Gamma, \Sigma)$ et une extraite $2 \times 2$ est inversible : $\operatorname{rg} K_n = 2$.
+5. $Q = \begin{pmatrix} -1 & 1 & 0 \\ 3 & -2 & 0 \\ 1 & -2 & 1 \end{pmatrix}$ et $P = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$ ; $\operatorname{Ker} A_3 = \operatorname{Vect}\big((1, -2, 1)\big)$.
+
+===
+
+=== Entraînement - Semblables ou non : invariants de similitude et construction d’une base
+Id: 5760
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère les matrices de $\mathcal{M}_3(\mathbb{R})$
+$$A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$B = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$C = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 1 & 2 \end{pmatrix}$$
+$$M = \begin{pmatrix} 3 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+On note $(e_1, e_2, e_3)$ la base canonique de $\mathbb{R}^3$, identifié à $\mathcal{M}_{3,1}(\mathbb{R})$.
+
+1. Soient $X$ et $Y$ deux matrices semblables de $\mathcal{M}_n(\mathbb{K})$. Montrer que, pour tout $\lambda \in \mathbb{K}$, les matrices $X - \lambda I_n$ et $Y - \lambda I_n$ sont semblables, donc de même rang, et que $X$ et $Y$ ont la même trace.
+2. Comparer les traces et les rangs de $A$ et de $B$. Ces deux matrices sont-elles semblables ?
+3. Comparer $\operatorname{tr}(M)$, $\operatorname{rg}(M - 2I_3)$ et $\operatorname{rg}(M - I_3)$ avec les quantités analogues pour $B$. Construire une base $(f_1, f_2, f_3)$ de $\mathbb{R}^3$ telle que $Mf_1 = 2f_1$, $Mf_2 = f_1 + 2f_2$ et $Mf_3 = f_3$, et conclure.
+4. En réordonnant la base canonique, montrer que $C$ et $B$ sont semblables, puis que $B$ et $B^\top$ sont semblables.
+5. Montrer que $B$ n’est semblable à aucune matrice diagonale.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les invariants utilisés
+
+::: methode
+Si $Y = P^{-1}XP$, on fait apparaître $P^{-1}(X - \lambda I_n)P$ en écrivant $\lambda I_n = P^{-1}(\lambda I_n)P$. Deux matrices semblables sont équivalentes, donc de même rang ; pour la trace, on utilise $\operatorname{tr}(RS) = \operatorname{tr}(SR)$.
+:::
+
+::: etape Les matrices $X - \lambda I_n$
+Soit $P$ inversible telle que $Y = P^{-1}XP$. Comme $P^{-1}(\lambda I_n)P = \lambda P^{-1}P = \lambda I_n$ :
+$$
+\begin{aligned}
+Y - \lambda I_n &= P^{-1}XP - P^{-1}(\lambda I_n)P \\
+&= P^{-1}(X - \lambda I_n)P
+\end{aligned}
+$$
+Les matrices $X - \lambda I_n$ et $Y - \lambda I_n$ sont semblables, donc équivalentes, donc de même rang.
+:::
+
+::: etape La trace
+En appliquant $\operatorname{tr}(RS) = \operatorname{tr}(SR)$ à $R = P^{-1}X$ et $S = P$ :
+$$\operatorname{tr}(Y) = \operatorname{tr}\big(PP^{-1}X\big) = \operatorname{tr}(X)$$
+:::
+
+::: resultat
+Pour tout $\lambda$, $\operatorname{rg}(X - \lambda I_n) = \operatorname{rg}(Y - \lambda I_n)$, et $\operatorname{tr}(X) = \operatorname{tr}(Y)$ : ce sont des **invariants de similitude**.
+:::
+
+## Question 2 : $A$ et $B$
+
+::: methode
+On compare d’abord les invariants les plus simples, la trace et le rang. S’ils coïncident, on compare $\operatorname{rg}(\cdot - \lambda I_3)$ pour les valeurs de $\lambda$ qui apparaissent sur la diagonale.
+:::
+
+::: etape Trace et rang
+$\operatorname{tr}(A) = \operatorname{tr}(B) = 5$. Les matrices $A$ et $B$ sont triangulaires à coefficients diagonaux non nuls : elles sont inversibles, de rang $3$. Ces deux invariants ne permettent pas de conclure.
+:::
+
+::: etape Le rang de la matrice moins $2I_3$
+$$A - 2I_3 = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$$
+$$B - 2I_3 = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$$
+La première est de rang $1$ ; la seconde a deux colonnes non nulles et non colinéaires, elle est de rang $2$.
+:::
+
+::: resultat
+$A$ et $B$ ont la même trace et le même rang, mais $\operatorname{rg}(A - 2I_3) = 1$ et $\operatorname{rg}(B - 2I_3) = 2$ : elles ne sont **pas** semblables.
+:::
+
+::: attention
+En général, même trace et même rang ne suffisent pas pour conclure que deux matrices sont semblables. Il faut, soit un invariant qui diffère (pour répondre non), soit une base explicite (pour répondre oui).
+:::
+
+## Question 3 : $M$ et $B$
+
+::: methode
+Les invariants coïncident ; on cherche donc une base dans laquelle l’endomorphisme $u_M$ a pour matrice $B$. La forme de $B$ dit exactement quoi chercher : un vecteur $f_1$ tel que $(M - 2I_3)f_1 = 0$, un vecteur $f_2$ tel que $(M - 2I_3)f_2 = f_1$, et un vecteur fixe $f_3$.
+:::
+
+::: etape Les invariants
+$\operatorname{tr}(M) = 3 + 1 + 1 = 5 = \operatorname{tr}(B)$. Ensuite
+$$M - 2I_3 = \begin{pmatrix} 1 & 1 & 0 \\ -1 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}$$
+Ses deux premières lignes sont opposées, et la troisième n’est pas colinéaire à la première : son rang est $2$, comme celui de $B - 2I_3$. De même,
+$$M - I_3 = \begin{pmatrix} 2 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$$
+est de rang $2$, comme $B - I_3$. Aucun de ces invariants ne sépare $M$ et $B$.
+:::
+
+::: etape La construction de la base
+- $f_3 = e_3$ convient, car $Me_3 = e_3$.
+- Pour $w = (x, y, z)^\top$, la colonne $(M - 2I_3)w$ a pour coefficients $x + y$, $-x - y$ et $-z$ : elle est nulle si et seulement si $z = 0$ et $y = -x$. On prend $f_1 = (1, -1, 0)$.
+- $(M - 2I_3)f_2 = f_1$ s’écrit $x + y = 1$ et $z = 0$ : on prend $f_2 = (1, 0, 0)$.
+:::
+
+::: etape La matrice dans cette base
+$$P = \begin{pmatrix} 1 & 1 & 0 \\ -1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+Les colonnes de $P$ sont libres : si $\alpha f_1 + \beta f_2 + \gamma f_3 = 0$, la deuxième coordonnée donne $\alpha = 0$, puis la première $\beta = 0$, et la troisième $\gamma = 0$. Dans la base $(f_1, f_2, f_3)$ :
+$$Mf_1 = 2f_1$$
+$$Mf_2 = f_1 + 2f_2$$
+$$Mf_3 = f_3$$
+La matrice de $u_M$ dans cette base a donc pour colonnes $(2, 0, 0)$, $(1, 2, 0)$ et $(0, 0, 1)$ : c’est $B$. Contrôle sans inverse : $MP$ et $PB$ ont les mêmes colonnes, $(2, -2, 0)$, $(3, -1, 0)$ et $(0, 0, 1)$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$P^{-1}MP = B$ : les matrices $M$ et $B$ sont semblables.
+:::
+
+::: attention Erreur fréquente
+Conclure que $M$ et $B$ sont semblables parce que leurs invariants coïncident : ces invariants ne permettent que de répondre **non** ; pour répondre oui, il faut construire la base $(f_1, f_2, f_3)$.
+:::
+
+::: retenir
+Pour montrer que deux matrices sont semblables, on lit sur la matrice « simple » ce que doivent vérifier les vecteurs de la base cherchée, puis on construit ces vecteurs en résolvant des systèmes.
+:::
+
+## Question 4 : Réordonner la base
+
+::: methode
+Changer l’ordre des vecteurs d’une base est un changement de base ; la matrice de passage est une matrice de permutation. On lit l’action de $u_B$ sur $e_1$, $e_2$, $e_3$, puis on l’écrit dans la base réordonnée.
+:::
+
+::: etape L’action de $u_B$
+Les colonnes de $B$ donnent
+$$Be_1 = 2e_1$$
+$$Be_2 = e_1 + 2e_2$$
+$$Be_3 = e_3$$
+:::
+
+::: etape $C$ et $B$
+Dans la base $(e_3, e_2, e_1)$ : $Be_3 = e_3$ donne la colonne $(1, 0, 0)$ ; $Be_2 = 2e_2 + e_1$ donne $(0, 2, 1)$ ; $Be_1 = 2e_1$ donne $(0, 0, 2)$. C’est la matrice $C$. Donc $C = P_1^{-1}BP_1$, avec
+$$P_1 = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{pmatrix}$$
+:::
+
+::: etape $B$ et $B^\top$
+Dans la base $(e_2, e_1, e_3)$ : $Be_2 = 2e_2 + e_1$ donne la colonne $(2, 1, 0)$ ; $Be_1 = 2e_1$ donne $(0, 2, 0)$ ; $Be_3 = e_3$ donne $(0, 0, 1)$. On obtient
+$$\begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix} = B^\top$$
+:::
+
+::: resultat
+$C$ et $B$ sont semblables, grâce à la base $(e_3, e_2, e_1)$ ; $B$ et $B^\top$ sont semblables, grâce à la base $(e_2, e_1, e_3)$.
+:::
+
+::: remarque
+On montre en deuxième année que toute matrice carrée est semblable à sa transposée ; ici, un simple réordonnement de la base suffit.
+:::
+
+## Question 5 : $B$ n’est semblable à aucune matrice diagonale
+
+::: methode
+On raisonne par l’absurde avec les invariants $\operatorname{rg}(\cdot - \lambda I_3)$ : pour une matrice diagonale, ce rang est le nombre de coefficients diagonaux différents de $\lambda$.
+:::
+
+::: etape Les coefficients diagonaux possibles
+Supposons $B$ semblable à $\Delta = \operatorname{diag}(d_1, d_2, d_3)$. Pour $\lambda \notin \{1, 2\}$, la matrice $B - \lambda I_3$ est triangulaire à coefficients diagonaux non nuls, donc de rang $3$. Or $\Delta - d_1I_3$ a un coefficient diagonal nul, donc un rang au plus $2$ : nécessairement $d_1 \in \{1, 2\}$, et de même $d_2$, $d_3 \in \{1, 2\}$.
+:::
+
+::: etape La contradiction
+$\operatorname{rg}(\Delta - 2I_3)$ est le nombre de $d_i$ différents de $2$ ; il vaut $\operatorname{rg}(B - 2I_3) = 2$ : exactement un des $d_i$ vaut $2$. De même, $\operatorname{rg}(\Delta - I_3) = \operatorname{rg}(B - I_3) = 2$ : exactement un des $d_i$ vaut $1$. Comme les trois coefficients valent $1$ ou $2$, c’est impossible.
+:::
+
+::: resultat
+$B$ n’est semblable à aucune matrice diagonale.
+:::
+
+::: retenir
+Contrairement à $A$, la matrice $B$ ne peut pas être rendue diagonale : il n’existe pas de base de $\mathbb{R}^3$ formée de vecteurs $x$ tels que $Bx$ soit colinéaire à $x$. Sa forme triangulaire est la plus simple possible.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $Y - \lambda I_n = P^{-1}(X - \lambda I_n)P$ : même rang ; et $\operatorname{tr}(Y) = \operatorname{tr}(X)$.
+2. Même trace ($5$), même rang ($3$), mais $\operatorname{rg}(A - 2I_3) = 1 \ne 2 = \operatorname{rg}(B - 2I_3)$ : non semblables.
+3. Mêmes invariants ; $f_1 = (1, -1, 0)$, $f_2 = (1, 0, 0)$, $f_3 = e_3$ donnent $P^{-1}MP = B$ : semblables.
+4. Base $(e_3, e_2, e_1)$ : $C$ et $B$ semblables ; base $(e_2, e_1, e_3)$ : $B^\top$ et $B$ semblables.
+5. Les $d_i$ seraient dans $\{1, 2\}$, avec exactement un $2$ et exactement un $1$ : impossible.
+
+===
+
+=== Entraînement - Sous-espaces d’endomorphismes décrits par leurs matrices : bases adaptées et dimensions
+Id: 5761
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension $n \ge 2$, $F$ un sous-espace de $E$ de dimension $p$, avec $1 \le p \le n - 1$, et $\mathcal{B} = (e_1, \dots, e_n)$ une base de $E$ **adaptée** à $F$ : $(e_1, \dots, e_p)$ est une base de $F$. On considère
+$$\mathcal{K} = \{u \in \mathcal{L}(E) \mid F \subset \operatorname{Ker} u\}$$
+$$\mathcal{I} = \{u \in \mathcal{L}(E) \mid \operatorname{Im} u \subset F\}$$
+$$\mathcal{S} = \{u \in \mathcal{L}(E) \mid u(F) \subset F\}$$
+
+1. Montrer que $u \in \mathcal{K}$ si et seulement si les $p$ premières colonnes de $\operatorname{Mat}_{\mathcal{B}}(u)$ sont nulles. En déduire que $\mathcal{K}$ est un sous-espace vectoriel de $\mathcal{L}(E)$, et donner sa dimension.
+2. Décrire de même les matrices des éléments de $\mathcal{I}$, puis de $\mathcal{S}$, et en déduire leurs dimensions.
+3. Montrer que $\mathcal{S}$ contient $\mathrm{id}_E$ et est stable par composition. Montrer que la composée de deux éléments de $\mathcal{K} \cap \mathcal{I}$ est nulle.
+4. Exemple : $E = \mathbb{R}_3[X]$, muni de la base canonique $(1, X, X^2, X^3)$, et $F = \mathbb{R}_1[X]$. On considère la dérivation $D$, l’application $T : P \mapsto X^2P''$ et l’application $R : P \mapsto P(0) + P'(0)X$. Écrire leurs matrices, et dire auxquels des ensembles $\mathcal{K}$, $\mathcal{I}$, $\mathcal{S}$ elles appartiennent.
+5. Soit $G$ un sous-espace de $E$ de dimension $q$. En utilisant une base de départ adaptée à $F$ et une base d’arrivée adaptée à $G$, déterminer la dimension de $\{u \in \mathcal{L}(E) \mid u(F) \subset G\}$, et retrouver les dimensions de $\mathcal{K}$ et de $\mathcal{S}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les matrices des éléments de $\mathcal{K}$
+
+::: methode
+Une application linéaire est nulle sur $F = \operatorname{Vect}(e_1, \dots, e_p)$ si et seulement si elle est nulle sur $e_1, \dots, e_p$. L’isomorphisme $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$ transporte ensuite la question dans $\mathcal{M}_n(\mathbb{K})$, où l’on compte des coefficients.
+:::
+
+::: etape La caractérisation
+Si $F \subset \operatorname{Ker} u$, alors $u(e_j) = 0$ pour $j \le p$. Réciproquement, si $u(e_1) = \cdots = u(e_p) = 0$, tout vecteur $x = \sum_{j \le p} x_je_j$ de $F$ vérifie $u(x) = \sum_{j \le p} x_ju(e_j) = 0$. Enfin, $u(e_j) = 0$ signifie que la colonne $j$ de $\operatorname{Mat}_{\mathcal{B}}(u)$ est nulle.
+:::
+
+::: etape Sous-espace et dimension
+L’ensemble $\mathcal{V}$ des matrices dont les $p$ premières colonnes sont nulles est le sous-espace de $\mathcal{M}_n(\mathbb{K})$ engendré par les matrices élémentaires $E_{i,j}$ avec $j \gt p$ ; elles forment une famille libre, donc $\dim \mathcal{V} = n(n - p)$. Comme $\mathcal{K}$ est l’image réciproque de $\mathcal{V}$ par l’isomorphisme $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$, c’est un sous-espace de $\mathcal{L}(E)$, de même dimension.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$u \in \mathcal{K}$ si et seulement si les $p$ premières colonnes de sa matrice sont nulles ; $\mathcal{K}$ est un sous-espace de $\mathcal{L}(E)$, de dimension $n(n - p)$.
+:::
+
+## Question 2 : Les matrices des éléments de $\mathcal{I}$ et de $\mathcal{S}$
+
+::: methode
+Un vecteur appartient à $F$ si et seulement si ses coordonnées sur $e_{p+1}, \dots, e_n$ sont nulles. On traduit donc chaque condition par des coefficients nuls de la matrice, puis on compte les coefficients restés libres.
+:::
+
+::: etape L’ensemble $\mathcal{I}$
+$\operatorname{Im} u$ est engendrée par $u(e_1), \dots, u(e_n)$ : $\operatorname{Im} u \subset F$ si et seulement si chaque $u(e_j)$ appartient à $F$, c’est-à-dire si et seulement si les $n - p$ **dernières lignes** de la matrice sont nulles. Il reste $p$ lignes de $n$ coefficients libres : $\dim \mathcal{I} = pn$.
+:::
+
+::: etape L’ensemble $\mathcal{S}$
+Comme à la question 1, $u(F) \subset F$ si et seulement si $u(e_j) \in F$ pour $j \le p$, c’est-à-dire si et seulement si le **bloc** formé des lignes $p + 1$ à $n$ et des colonnes $1$ à $p$ est nul. Ce bloc contient $(n - p)p$ coefficients : $\dim \mathcal{S} = n^2 - p(n - p)$.
+:::
+
+::: resultat
+Les matrices des éléments de $\mathcal{I}$ sont celles dont les $n - p$ dernières lignes sont nulles : $\dim \mathcal{I} = np$. Celles des éléments de $\mathcal{S}$ ont un bloc nul en bas à gauche, de taille $(n - p) \times p$ : $\dim \mathcal{S} = n^2 - p(n - p)$.
+:::
+
+::: attention Erreur fréquente
+Pour $\mathcal{S}$, imposer aussi des zéros dans les colonnes $p + 1$ à $n$ : seules les images des vecteurs de $F$ sont contraintes ; les autres colonnes restent libres.
+:::
+
+::: attention
+Pour $\mathcal{S}$, on n’impose rien aux colonnes $p + 1$ à $n$ : les images des vecteurs qui ne sont pas dans $F$ sont quelconques. Seules les images des vecteurs de $F$ doivent rester dans $F$.
+:::
+
+## Question 3 : Composer
+
+::: methode
+On raisonne directement sur les applications, sans matrices : c’est ici beaucoup plus simple. C’est tout l’intérêt de pouvoir passer d’un point de vue à l’autre.
+:::
+
+::: etape $\mathcal{S}$ est stable par composition
+Si $u$ et $v$ sont dans $\mathcal{S}$, alors
+$$(v \circ u)(F) = v\big(u(F)\big) \subset v(F) \subset F$$
+Et $\mathrm{id}_E(F) = F$ : $\mathrm{id}_E \in \mathcal{S}$.
+:::
+
+::: etape Composées dans $\mathcal{K} \cap \mathcal{I}$
+Si $u$ et $v$ sont dans $\mathcal{K} \cap \mathcal{I}$, alors pour tout $x \in E$ : $u(x) \in \operatorname{Im} u \subset F \subset \operatorname{Ker} v$, donc $v\big(u(x)\big) = 0$.
+:::
+
+::: resultat
+$\mathcal{S}$ contient $\mathrm{id}_E$ et est stable par composition ; la composée de deux éléments de $\mathcal{K} \cap \mathcal{I}$ est nulle.
+:::
+
+::: retenir
+Les éléments de $\mathcal{K} \cap \mathcal{I}$ ont pour matrices celles dont seul le bloc en haut à droite (lignes $1$ à $p$, colonnes $p + 1$ à $n$) peut être non nul ; ce sous-espace est de dimension $p(n - p)$. On vient de montrer, sans aucun calcul, que le produit de deux telles matrices est nul.
+:::
+
+## Question 4 : Un exemple dans $\mathbb{R}_3[X]$
+
+::: methode
+On écrit les matrices dans la base canonique $(1, X, X^2, X^3)$, adaptée à $F = \mathbb{R}_1[X]$ (ici $n = 4$ et $p = 2$), puis on lit les blocs nuls trouvés aux questions 1 et 2.
+:::
+
+::: etape La dérivation $D$
+$D(1) = 0$, $D(X) = 1$, $D(X^2) = 2X$ et $D(X^3) = 3X^2$ :
+$$\operatorname{Mat}(D) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}$$
+Le bloc « lignes $3$, $4$ ; colonnes $1$, $2$ » est nul : $D \in \mathcal{S}$. La colonne $2$ n’est pas nulle : $D \notin \mathcal{K}$. La ligne $3$ n’est pas nulle : $D \notin \mathcal{I}$.
+:::
+
+::: etape L’application $T$
+$T(1) = T(X) = 0$, $T(X^2) = X^2 \times 2 = 2X^2$ et $T(X^3) = X^2 \times 6X = 6X^3$ :
+$$\operatorname{Mat}(T) = \operatorname{diag}(0, 0, 2, 6)$$
+Les deux premières colonnes sont nulles : $T \in \mathcal{K}$, et aussi $T \in \mathcal{S}$. La ligne $3$ n’est pas nulle : $T \notin \mathcal{I}$.
+:::
+
+::: etape L’application $R$
+$R(1) = 1$, $R(X) = X$ et $R(X^2) = R(X^3) = 0$ :
+$$\operatorname{Mat}(R) = \operatorname{diag}(1, 1, 0, 0)$$
+Les deux dernières lignes sont nulles : $R \in \mathcal{I}$, et aussi $R \in \mathcal{S}$. La colonne $1$ n’est pas nulle : $R \notin \mathcal{K}$.
+:::
+
+::: resultat
+$D$ appartient à $\mathcal{S}$ seulement ; $T$ appartient à $\mathcal{K}$ et à $\mathcal{S}$ ; $R$ appartient à $\mathcal{I}$ et à $\mathcal{S}$. ($R$ est le projecteur sur $\mathbb{R}_1[X]$ parallèlement à $\operatorname{Vect}(X^2, X^3)$.)
+:::
+
+::: remarque
+On a toujours $\mathcal{K} \subset \mathcal{S}$ et $\mathcal{I} \subset \mathcal{S}$ : si $u(F) = \{0\}$, ou si $u(E) \subset F$, alors $u(F) \subset F$.
+:::
+
+## Question 5 : Le cas général $u(F) \subset G$
+
+::: methode
+L’isomorphisme $u \mapsto \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ fonctionne avec **deux bases différentes**, même pour un endomorphisme. On prend au départ une base adaptée à $F$ et à l’arrivée une base adaptée à $G$ : la condition $u(F) \subset G$ devient un bloc de zéros.
+:::
+
+::: etape La traduction matricielle
+Soit $\mathcal{C} = (f_1, \dots, f_n)$ une base de $E$ adaptée à $G$ : $(f_1, \dots, f_q)$ est une base de $G$. Alors $u(F) \subset G$ si et seulement si $u(e_j) \in G$ pour $j \le p$, c’est-à-dire si et seulement si, dans $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$, les coefficients situés dans les lignes $q + 1$ à $n$ et les colonnes $1$ à $p$ sont nuls.
+:::
+
+::: etape La dimension
+Ce bloc contient $(n - q)p$ coefficients. L’ensemble cherché est l’image réciproque, par l’isomorphisme $u \mapsto \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$, du sous-espace des matrices dont ce bloc est nul, de dimension $n^2 - p(n - q)$.
+:::
+
+::: etape Les cas particuliers
+- $G = \{0\}$ (donc $q = 0$) : $u(F) \subset \{0\}$ signifie $F \subset \operatorname{Ker} u$, et l’on retrouve $\dim \mathcal{K} = n^2 - pn = n(n - p)$.
+- $G = F$ (donc $q = p$) : on retrouve $\dim \mathcal{S} = n^2 - p(n - p)$.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+&\dim\{u \in \mathcal{L}(E) \mid u(F) \subset G\} \\
+&= n^2 - p(n - q)
+\end{aligned}
+$$
+:::
+
+::: retenir
+Pour calculer la dimension d’un sous-espace d’applications linéaires défini par des conditions, on choisit des bases adaptées aux conditions, au départ et à l’arrivée, éventuellement différentes : les conditions deviennent des coefficients nuls, qu’il suffit de compter.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les $p$ premières colonnes sont nulles ; $\mathcal{K}$ est un sous-espace, de dimension $n(n - p)$.
+2. $\mathcal{I}$ : les $n - p$ dernières lignes sont nulles, $\dim \mathcal{I} = np$ ; $\mathcal{S}$ : bloc nul en bas à gauche, $\dim \mathcal{S} = n^2 - p(n - p)$.
+3. $(v \circ u)(F) \subset v(F) \subset F$ ; et $\operatorname{Im} u \subset F \subset \operatorname{Ker} v$ donne $v \circ u = 0$.
+4. $D \in \mathcal{S}$ seulement ; $T \in \mathcal{K} \cap \mathcal{S}$ ; $R \in \mathcal{I} \cap \mathcal{S}$.
+5. $\dim\{u \mid u(F) \subset G\} = n^2 - p(n - q)$.
+
+===
+
+=== Approfondissement - La trace des endomorphismes de l’espace des matrices carrées
+Id: 5762
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. On munit $\mathcal{M}_n(\mathbb{K})$ de sa base canonique $(E_{i,j})_{1 \le i, j \le n}$, formée des matrices élémentaires ; on rappelle que $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$, et l’on note $[M]_{i,j}$ le coefficient d’indice $(i, j)$ d’une matrice $M$. Pour $A$, $B \in \mathcal{M}_n(\mathbb{K})$, on définit les endomorphismes de $\mathcal{M}_n(\mathbb{K})$
+$$L_A : M \mapsto AM$$
+$$R_B : M \mapsto MB$$
+$$T : M \mapsto M^\top$$
+
+1. Soit $\varphi$ un endomorphisme de $\mathcal{M}_n(\mathbb{K})$. Justifier que $\operatorname{tr}(\varphi)$ est la somme, pour tous $i$ et $j$, des coefficients $[\varphi(E_{i,j})]_{i,j}$.
+2. Pour $n = 2$, écrire la matrice de $L_A$ dans la base $(E_{1,1}, E_{1,2}, E_{2,1}, E_{2,2})$, et vérifier que $\operatorname{tr}(L_A) = 2\operatorname{tr}(A)$. Pour $n$ quelconque, montrer que $\operatorname{tr}(L_A) = n\operatorname{tr}(A)$ et que $\operatorname{tr}(R_B) = n\operatorname{tr}(B)$.
+3. Montrer que l’endomorphisme $M \mapsto AMB$ a pour trace $\operatorname{tr}(A)\operatorname{tr}(B)$. Quelle est la trace de $M \mapsto AM - MA$ ?
+4. Calculer $\operatorname{tr}(T)$. Justifier que $T$ est la symétrie par rapport à $\mathcal{S}_n(\mathbb{K})$ parallèlement à $\mathcal{A}_n(\mathbb{K})$, et en déduire, sans exhiber de base, les dimensions de $\mathcal{S}_n(\mathbb{K})$ et de $\mathcal{A}_n(\mathbb{K})$.
+5. Soit $f$ une forme linéaire sur $\mathcal{M}_n(\mathbb{K})$ telle que $f(MN) = f(NM)$ pour toutes matrices $M$ et $N$. Montrer que $f(E_{i,j}) = 0$ pour $i \ne j$, puis que $f(E_{i,i}) = f(E_{1,1})$ pour tout $i$. En déduire qu’il existe $c \in \mathbb{K}$ tel que $f = c\operatorname{tr}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La trace lue sur les images des matrices élémentaires
+
+::: methode
+La trace d’un endomorphisme est la trace de sa matrice dans n’importe quelle base. Dans la base $(E_{i,j})$, les coordonnées d’une matrice sont ses coefficients : le coefficient diagonal associé à $E_{i,j}$ est la coordonnée de $\varphi(E_{i,j})$ sur $E_{i,j}$ lui-même.
+:::
+
+::: etape Le coefficient diagonal associé à $E_{i,j}$
+Rangeons les $n^2$ matrices $E_{i,j}$ dans un ordre quelconque pour former une base. La colonne de $\operatorname{Mat}(\varphi)$ associée à $E_{i,j}$ contient les coordonnées de $\varphi(E_{i,j})$, c’est-à-dire ses coefficients. Son coefficient situé sur la diagonale est la coordonnée sur $E_{i,j}$, c’est-à-dire $[\varphi(E_{i,j})]_{i,j}$.
+:::
+
+::: resultat
+$$\operatorname{tr}(\varphi) = \sum_{i=1}^{n}\sum_{j=1}^{n} \big[\varphi(E_{i,j})\big]_{i,j}$$
+quel que soit l’ordre choisi pour ranger la base.
+:::
+
+::: retenir
+Pour calculer la trace d’un endomorphisme, il n’est pas nécessaire d’écrire toute sa matrice : il suffit de connaître, pour chaque vecteur de la base, sa propre coordonnée dans son image.
+:::
+
+## Question 2 : Les traces de $L_A$ et de $R_B$
+
+::: methode
+On calcule $AE_{i,j}$ en écrivant $A = \sum_{k,l} a_{k,l}E_{k,l}$ et en appliquant la règle $E_{k,l}E_{i,j} = \delta_{l,i}E_{k,j}$ ; puis on lit le coefficient d’indice $(i, j)$, comme à la question 1.
+:::
+
+::: etape Le cas $n = 2$
+$AE_{1,1}$ a pour première colonne celle de $A$, et une seconde colonne nulle : $AE_{1,1} = a_{1,1}E_{1,1} + a_{2,1}E_{2,1}$. De même :
+$$AE_{1,2} = a_{1,1}E_{1,2} + a_{2,1}E_{2,2}$$
+$$AE_{2,1} = a_{1,2}E_{1,1} + a_{2,2}E_{2,1}$$
+$$AE_{2,2} = a_{1,2}E_{1,2} + a_{2,2}E_{2,2}$$
+En écrivant ces coordonnées en colonnes, dans la base $(E_{1,1}, E_{1,2}, E_{2,1}, E_{2,2})$ :
+$$\begin{pmatrix} a_{1,1} & 0 & a_{1,2} & 0 \\ 0 & a_{1,1} & 0 & a_{1,2} \\ a_{2,1} & 0 & a_{2,2} & 0 \\ 0 & a_{2,1} & 0 & a_{2,2} \end{pmatrix}$$
+Sa diagonale est formée de $a_{1,1}$, $a_{1,1}$, $a_{2,2}$ et $a_{2,2}$ : chaque coefficient diagonal de $A$ y apparaît deux fois, une fois pour chaque colonne de $M$. Sa trace est donc $2\operatorname{tr}(A)$.
+:::
+
+::: etape Le cas général pour $L_A$
+$$
+\begin{aligned}
+AE_{i,j} &= \sum_{k,l} a_{k,l}E_{k,l}E_{i,j} \\
+&= \sum_{k=1}^{n} a_{k,i}E_{k,j}
+\end{aligned}
+$$
+car $E_{k,l}E_{i,j}$ est nul sauf si $l = i$. Le coefficient d’indice $(i, j)$ de $AE_{i,j}$ correspond au terme $k = i$ : c’est $a_{i,i}$. D’après la question 1,
+$$\operatorname{tr}(L_A) = \sum_{i,j} a_{i,i} = n\operatorname{tr}(A)$$
+:::
+
+::: etape Le cas général pour $R_B$
+De même, $E_{i,j}B = \sum_{l} b_{j,l}E_{i,l}$, dont le coefficient d’indice $(i, j)$ est $b_{j,j}$ :
+$$\operatorname{tr}(R_B) = \sum_{i,j} b_{j,j} = n\operatorname{tr}(B)$$
+:::
+
+::: resultat
+Pour $n = 2$, la matrice de $L_A$ est écrite ci-dessus, de trace $2\operatorname{tr}(A)$. En général, $\operatorname{tr}(L_A) = n\operatorname{tr}(A)$ et $\operatorname{tr}(R_B) = n\operatorname{tr}(B)$.
+:::
+
+::: attention Erreur fréquente
+Répondre $\operatorname{tr}(L_A) = \operatorname{tr}(A)$ : $L_A$ agit sur un espace de dimension $n^2$, et chaque coefficient diagonal $a_{i,i}$ apparaît $n$ fois dans sa trace.
+:::
+
+::: attention
+Il ne faut pas confondre $\operatorname{tr}(L_A)$, trace d’un endomorphisme de $\mathcal{M}_n(\mathbb{K})$, espace de dimension $n^2$, et $\operatorname{tr}(A)$, trace d’une matrice d’ordre $n$. Le facteur $n$ vient de ce que chaque $a_{i,i}$ apparaît $n$ fois, une fois pour chaque valeur de $j$.
+:::
+
+## Question 3 : La trace de $M \mapsto AMB$
+
+::: methode
+Même méthode : on développe $AE_{i,j}B$ et l’on ne garde que le coefficient d’indice $(i, j)$.
+:::
+
+::: etape Le coefficient diagonal
+D’après la question 2,
+$$
+\begin{aligned}
+AE_{i,j}B &= \Big(\sum_k a_{k,i}E_{k,j}\Big)B \\
+&= \sum_{k,l} a_{k,i}b_{j,l}E_{k,l}
+\end{aligned}
+$$
+Le coefficient d’indice $(i, j)$ correspond à $k = i$ et $l = j$ : c’est $a_{i,i}b_{j,j}$.
+:::
+
+::: etape La trace
+$$
+\begin{aligned}
+\sum_{i,j} a_{i,i}b_{j,j} &= \Big(\sum_i a_{i,i}\Big)\Big(\sum_j b_{j,j}\Big) \\
+&= \operatorname{tr}(A)\operatorname{tr}(B)
+\end{aligned}
+$$
+:::
+
+::: etape Le cas de $M \mapsto AM - MA$
+C’est $L_A - R_A$. Par linéarité de la trace, sa trace vaut $n\operatorname{tr}(A) - n\operatorname{tr}(A) = 0$.
+:::
+
+::: resultat
+La trace de $M \mapsto AMB$ est $\operatorname{tr}(A)\operatorname{tr}(B)$ ; celle de $M \mapsto AM - MA$ est nulle.
+:::
+
+::: remarque
+Avec $B = I_n$, on retrouve $\operatorname{tr}(L_A) = n\operatorname{tr}(A)$, puisque $\operatorname{tr}(I_n) = n$.
+:::
+
+## Question 4 : La transposition
+
+::: methode
+Comme $T(E_{i,j}) = E_{j,i}$, la trace se lit immédiatement grâce à la question 1. Comme $T \circ T = \mathrm{id}$, $T$ est une symétrie, dont la trace est la différence des dimensions de ses deux sous-espaces : cela donne une seconde relation entre ces dimensions.
+:::
+
+::: etape La trace
+Le coefficient d’indice $(i, j)$ de $E_{j,i}$ vaut $1$ si $i = j$, et $0$ sinon. Donc $\operatorname{tr}(T) = n$ : un terme égal à $1$ pour chaque $E_{i,i}$.
+:::
+
+::: etape $T$ est une symétrie
+$T \circ T = \mathrm{id}$, car $(M^\top)^\top = M$. D’après la caractérisation des symétries, $T$ est la symétrie par rapport à $\operatorname{Ker}(T - \mathrm{id})$ parallèlement à $\operatorname{Ker}(T + \mathrm{id})$. Les matrices fixées par $T$ sont les matrices symétriques, celles changées en leur opposée sont les antisymétriques : ces deux sous-espaces sont $\mathcal{S}_n(\mathbb{K})$ et $\mathcal{A}_n(\mathbb{K})$.
+:::
+
+::: etape Les dimensions
+La trace d’une symétrie est la différence des dimensions, et $\mathcal{M}_n(\mathbb{K}) = \mathcal{S}_n(\mathbb{K}) \oplus \mathcal{A}_n(\mathbb{K})$ :
+$$\dim \mathcal{S}_n(\mathbb{K}) - \dim \mathcal{A}_n(\mathbb{K}) = n$$
+$$\dim \mathcal{S}_n(\mathbb{K}) + \dim \mathcal{A}_n(\mathbb{K}) = n^2$$
+En ajoutant puis en soustrayant ces deux égalités, on obtient les deux dimensions.
+:::
+
+::: resultat
+$\operatorname{tr}(T) = n$, et
+$$\dim \mathcal{S}_n(\mathbb{K}) = \frac{n(n + 1)}{2}$$
+$$\dim \mathcal{A}_n(\mathbb{K}) = \frac{n(n - 1)}{2}$$
+:::
+
+::: retenir
+La trace d’une symétrie donne la **différence** des dimensions de ses deux sous-espaces ; avec leur **somme**, qui est la dimension de l’espace, on obtient les deux dimensions sans exhiber aucune base.
+:::
+
+## Question 5 : Les formes linéaires qui ne voient pas l’ordre d’un produit
+
+::: methode
+Il suffit de connaître $f$ sur la base $(E_{i,j})$. On choisit des produits de deux matrices élémentaires qui valent $E_{i,j}$ dans un ordre et autre chose dans l’autre ordre ; la règle $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$ fait les calculs.
+:::
+
+::: etape Les matrices hors de la diagonale
+Soit $i \ne j$. On a $E_{i,i}E_{i,j} = E_{i,j}$, alors que $E_{i,j}E_{i,i} = \delta_{j,i}E_{i,i} = 0$. Donc
+$$
+\begin{aligned}
+f(E_{i,j}) &= f(E_{i,i}E_{i,j}) \\
+&= f(E_{i,j}E_{i,i}) = f(0) = 0
+\end{aligned}
+$$
+:::
+
+::: etape Les matrices diagonales
+Pour tous $i$ et $j$ : $E_{i,j}E_{j,i} = E_{i,i}$ et $E_{j,i}E_{i,j} = E_{j,j}$. Donc $f(E_{i,i}) = f(E_{j,j})$ ; en particulier, $f(E_{i,i}) = f(E_{1,1})$ pour tout $i$.
+:::
+
+::: etape La conclusion
+Posons $c = f(E_{1,1})$. Pour $M = \sum_{i,j} m_{i,j}E_{i,j}$, par linéarité :
+$$
+\begin{aligned}
+f(M) &= \sum_{i,j} m_{i,j}f(E_{i,j}) \\
+&= \sum_{i} m_{i,i}\,c = c\operatorname{tr}(M)
+\end{aligned}
+$$
+Réciproquement, toute forme $c\operatorname{tr}$ convient, puisque $\operatorname{tr}(MN) = \operatorname{tr}(NM)$.
+:::
+
+::: resultat
+Les formes linéaires $f$ sur $\mathcal{M}_n(\mathbb{K})$ telles que $f(MN) = f(NM)$ pour toutes $M$, $N$ sont exactement les $c\operatorname{tr}$, avec $c \in \mathbb{K}$.
+:::
+
+::: retenir
+La relation $\operatorname{tr}(MN) = \operatorname{tr}(NM)$ **caractérise** la trace, à un facteur près. C’est pourquoi la trace apparaît dès qu’on cherche une quantité qui ne dépend pas de l’ordre des facteurs d’un produit, ou de la base choisie.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{tr}(\varphi) = \sum_{i,j} [\varphi(E_{i,j})]_{i,j}$ : coefficients diagonaux de la matrice de $\varphi$ dans la base $(E_{i,j})$.
+2. Pour $n = 2$, la matrice de $L_A$ est écrite dans les étapes ; $\operatorname{tr}(L_A) = n\operatorname{tr}(A)$ et $\operatorname{tr}(R_B) = n\operatorname{tr}(B)$.
+3. $\operatorname{tr}(M \mapsto AMB) = \operatorname{tr}(A)\operatorname{tr}(B)$ ; la trace de $M \mapsto AM - MA$ est nulle.
+4. $\operatorname{tr}(T) = n$ ; $\dim \mathcal{S}_n(\mathbb{K}) = \frac{n(n + 1)}{2}$ et $\dim \mathcal{A}_n(\mathbb{K}) = \frac{n(n - 1)}{2}$.
+5. $f(E_{i,j}) = 0$ pour $i \ne j$, $f(E_{i,i}) = f(E_{1,1})$ : $f = f(E_{1,1})\operatorname{tr}$.
+
+===
+
+=== Approfondissement - La forme normale au travail : inverse généralisé, diviseurs de zéro, inversible fois projecteur
+Id: 5763
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$ de rang $r \ge 1$. D’après le cours, il existe $Q \in \mathrm{GL}_n(\mathbb{K})$ et $P \in \mathrm{GL}_p(\mathbb{K})$ telles que $A = QJ_rP$, où $J_r \in \mathcal{M}_{n,p}(\mathbb{K})$. On note $J'_r = J_r^\top$ : c’est la matrice de $\mathcal{M}_{p,n}(\mathbb{K})$ dont tous les coefficients sont nuls, sauf les $r$ premiers coefficients diagonaux, égaux à $1$.
+
+1. Montrer que $J_rJ'_r$ et $J'_rJ_r$ sont les matrices diagonales de $\mathcal{M}_n(\mathbb{K})$ et de $\mathcal{M}_p(\mathbb{K})$ dont les $r$ premiers coefficients diagonaux valent $1$ et les autres $0$, puis que $J_rJ'_rJ_r = J_r$. En déduire que la matrice $G = P^{-1}J'_rQ^{-1}$ vérifie $AGA = A$ et $GAG = G$.
+2. Montrer que $AG$ et $GA$ sont des matrices de projecteurs, et que $\operatorname{tr}(AG) = \operatorname{tr}(GA) = r$.
+3. On suppose $n = p$. Montrer que $A$ n’est pas inversible si et seulement s’il existe une matrice $N \ne 0$ telle que $AN = NA = 0$.
+4. On suppose encore $n = p$. Montrer que $A$ est le produit d’une matrice inversible et d’une matrice $\Pi$ telle que $\Pi^2 = \Pi$.
+5. Exemple : $n = p = 2$ et
+   $$A = \begin{pmatrix} 1 & 2 \\ -1 & -2 \end{pmatrix}$$
+   Vérifier que $A = QJ_1P$ avec $Q = \begin{pmatrix} 1 & 0 \\ -1 & 1 \end{pmatrix}$ et $P = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, puis expliciter $G$, $AG$, une matrice $N$ comme à la question 3, et une factorisation comme à la question 4.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un inverse généralisé
+
+::: methode
+On calcule d’abord avec les matrices « modèles » $J_r$ et $J'_r$, où tout se voit sur les matrices élémentaires ; puis on transporte le résultat à $A = QJ_rP$ : les facteurs $PP^{-1}$ et $Q^{-1}Q$ se simplifient.
+:::
+
+::: etape Les produits des matrices modèles
+Notons $E_{i,i}$ les matrices élémentaires, de la taille voulue : $J_r = \sum_{i=1}^{r} E_{i,i}$ dans $\mathcal{M}_{n,p}(\mathbb{K})$, et $J'_r = \sum_{k=1}^{r} E_{k,k}$ dans $\mathcal{M}_{p,n}(\mathbb{K})$. La règle $E_{i,i}E_{k,k} = \delta_{i,k}E_{i,i}$ donne
+$$
+\begin{aligned}
+J_rJ'_r &= \sum_{i=1}^{r}\sum_{k=1}^{r} E_{i,i}E_{k,k} \\
+&= \sum_{i=1}^{r} E_{i,i}
+\end{aligned}
+$$
+dans $\mathcal{M}_n(\mathbb{K})$ : c’est la matrice diagonale annoncée. Le même calcul vaut pour $J'_rJ_r$, dans $\mathcal{M}_p(\mathbb{K})$. Enfin, $(J_rJ'_r)J_r = \sum_{i \le r} E_{i,i}\sum_{k \le r} E_{k,k}$, qui vaut encore $J_r$.
+:::
+
+[IMAGE_1]
+
+::: etape L’égalité $AGA = A$
+$$
+\begin{aligned}
+AG &= QJ_rPP^{-1}J'_rQ^{-1} \\
+&= Q(J_rJ'_r)Q^{-1}
+\end{aligned}
+$$
+puis
+$$
+\begin{aligned}
+AGA &= Q(J_rJ'_r)Q^{-1}QJ_rP \\
+&= Q(J_rJ'_rJ_r)P = QJ_rP = A
+\end{aligned}
+$$
+:::
+
+::: etape L’égalité $GAG = G$
+En transposant $J_rJ'_rJ_r = J_r$, on obtient $J'_rJ_rJ'_r = J'_r$. Alors
+$$
+\begin{aligned}
+GA &= P^{-1}J'_rQ^{-1}QJ_rP \\
+&= P^{-1}(J'_rJ_r)P
+\end{aligned}
+$$
+$$
+\begin{aligned}
+GAG &= P^{-1}(J'_rJ_r)PP^{-1}J'_rQ^{-1} \\
+&= P^{-1}(J'_rJ_rJ'_r)Q^{-1} = G
+\end{aligned}
+$$
+:::
+
+::: resultat
+$J_rJ'_r$ et $J'_rJ_r$ sont les matrices diagonales annoncées, $J_rJ'_rJ_r = J_r$, et $G = P^{-1}J'_rQ^{-1}$ vérifie $AGA = A$ et $GAG = G$.
+:::
+
+::: remarque
+Si $A$ est carrée et inversible, alors $r = n = p$, $J_r = I_n$ et $G = P^{-1}Q^{-1} = A^{-1}$ : la matrice $G$ généralise l’inverse. On l’appelle un **inverse généralisé** de $A$.
+:::
+
+## Question 2 : Deux projecteurs
+
+::: methode
+Une matrice $\Pi$ est la matrice d’un projecteur si et seulement si $\Pi^2 = \Pi$ ; les égalités de la question 1 le donnent en une ligne. Pour la trace, on se ramène aux matrices modèles par similitude.
+:::
+
+::: etape $AG$ et $GA$ sont des matrices de projecteurs
+$$(AG)^2 = (AGA)G = AG$$
+$$(GA)^2 = G(AGA) = GA$$
+:::
+
+::: etape Leurs traces
+D’après la question 1, $AG = Q(J_rJ'_r)Q^{-1}$ est semblable à $J_rJ'_r$, dont la trace vaut $r$ : donc $\operatorname{tr}(AG) = r$. Puis $\operatorname{tr}(GA) = \operatorname{tr}(AG) = r$, puisque $\operatorname{tr}(XY) = \operatorname{tr}(YX)$.
+:::
+
+::: resultat
+$AG$ et $GA$ sont des matrices de projecteurs, de trace $r$, donc de rang $r = \operatorname{rg} A$.
+:::
+
+::: retenir
+La trace d’un projecteur est son rang : elle montre ici, sans aucun calcul d’image, que les projecteurs $AG$ et $GA$ ont le même rang que $A$.
+:::
+
+## Question 3 : Les diviseurs de zéro de $\mathcal{M}_n(\mathbb{K})$
+
+::: methode
+Un sens est immédiat : si $A$ est inversible, on simplifie par $A$. Pour l’autre, on construit $N$ sur le modèle de $J_r$ : quand $r \lt n$, la matrice $E_{n,n}$ annule $J_r$ des deux côtés, et on la transporte par $P$ et $Q$.
+:::
+
+::: etape Si $A$ est inversible
+Si $AN = 0$, alors $N = A^{-1}AN = 0$ : aucune matrice non nulle $N$ ne vérifie $AN = 0$.
+:::
+
+::: etape Si $A$ n’est pas inversible
+Alors $r \lt n$. Posons $N = P^{-1}E_{n,n}Q^{-1}$. Elle est non nulle : sinon, $E_{n,n} = PNQ$ serait nulle. Comme $r \lt n$, on a $J_rE_{n,n} = \sum_{i \le r} E_{i,i}E_{n,n} = 0$, et de même $E_{n,n}J_r = 0$. Donc
+$$
+\begin{aligned}
+AN &= QJ_rPP^{-1}E_{n,n}Q^{-1} \\
+&= Q(J_rE_{n,n})Q^{-1} = 0
+\end{aligned}
+$$
+$$
+\begin{aligned}
+NA &= P^{-1}E_{n,n}Q^{-1}QJ_rP \\
+&= P^{-1}(E_{n,n}J_r)P = 0
+\end{aligned}
+$$
+:::
+
+::: resultat
+$A$ n’est pas inversible si et seulement s’il existe $N \ne 0$ telle que $AN = NA = 0$.
+:::
+
+::: attention Erreur fréquente
+Prendre $N = E_{n,n}$ directement : il annule $J_r$, mais pas $A$ en général ; il faut le transporter par les matrices de changement de bases, $N = P^{-1}E_{n,n}Q^{-1}$.
+:::
+
+::: attention
+La matrice $N$ doit être **non nulle** : c’est pour cela qu’on la construit comme produit de matrices inversibles et d’une matrice non nulle. Le cas $A = 0$, exclu ici par l’hypothèse $r \ge 1$, est évident : $N = I_n$ convient.
+:::
+
+## Question 4 : Inversible fois projecteur
+
+::: methode
+On insère $PP^{-1} = I_n$ dans l’écriture $A = QJ_rP$, pour faire apparaître une matrice semblable à $J_r$, qui vérifie $J_r^2 = J_r$.
+:::
+
+::: etape La factorisation
+Pour $n = p$, $J_r$ est carrée, $J'_r = J_r$, et la question 1 donne $J_r^2 = J_r$. Alors
+$$A = QJ_rP = (QP)(P^{-1}J_rP)$$
+où $QP$ est inversible, et où $\Pi = P^{-1}J_rP$ vérifie
+$$\Pi^2 = P^{-1}J_r^2P = P^{-1}J_rP = \Pi$$
+:::
+
+::: resultat
+$A = (QP)\,\Pi$, avec $QP \in \mathrm{GL}_n(\mathbb{K})$ et $\Pi = P^{-1}J_rP$, qui vérifie $\Pi^2 = \Pi$.
+:::
+
+::: retenir
+Géométriquement : tout endomorphisme est la composée d’un projecteur, qui écrase le noyau, et d’un automorphisme, qui place le reste au bon endroit. La forme $J_r$ fournit les deux facteurs.
+:::
+
+## Question 5 : Un exemple
+
+::: methode
+On vérifie le produit $QJ_1P$, puis on applique les formules générales. Un produit $UE_{i,i}V$ se calcule sans effort : c’est la colonne $i$ de $U$ multipliée par la ligne $i$ de $V$.
+:::
+
+::: etape La vérification
+$QJ_1P = QE_{1,1}P$ est la colonne $1$ de $Q$, $(1, -1)^\top$, multipliée par la ligne $1$ de $P$, $(1, 2)$ :
+$$QJ_1P = \begin{pmatrix} 1 & 2 \\ -1 & -2 \end{pmatrix} = A$$
+:::
+
+::: etape L’inverse généralisé
+$$P^{-1} = \begin{pmatrix} 1 & -2 \\ 0 & 1 \end{pmatrix}$$
+$$Q^{-1} = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$$
+$G = P^{-1}E_{1,1}Q^{-1}$ est la colonne $1$ de $P^{-1}$, $(1, 0)^\top$, multipliée par la ligne $1$ de $Q^{-1}$, $(1, 0)$ : $G = E_{1,1}$. Alors
+$$AG = \begin{pmatrix} 1 & 0 \\ -1 & 0 \end{pmatrix}$$
+On vérifie : $(AG)^2 = AG$, $\operatorname{tr}(AG) = 1$, et $AGA = AE_{1,1}A$ est la colonne $1$ de $A$ multipliée par la ligne $1$ de $A$, c’est-à-dire $A$.
+:::
+
+::: etape Une matrice $N$
+$N = P^{-1}E_{2,2}Q^{-1}$ est la colonne $2$ de $P^{-1}$, $(-2, 1)^\top$, multipliée par la ligne $2$ de $Q^{-1}$, $(1, 1)$ :
+$$N = \begin{pmatrix} -2 & -2 \\ 1 & 1 \end{pmatrix}$$
+Contrôle : les colonnes de $N$ sont proportionnelles à $(-2, 1)^\top$, que $A$ annule ($-2 + 2 = 0$), donc $AN = 0$ ; les lignes de $N$ sont proportionnelles à $(1, 1)$, et $(1, 1)A = (0, 0)$, donc $NA = 0$.
+:::
+
+::: etape La factorisation
+$$QP = \begin{pmatrix} 1 & 2 \\ -1 & -1 \end{pmatrix}$$
+$$\Pi = P^{-1}E_{1,1}P = \begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$$
+($\Pi$ est la colonne $1$ de $P^{-1}$ multipliée par la ligne $1$ de $P$.) On vérifie $\Pi^2 = \Pi$ et $(QP)\Pi = A$.
+:::
+
+::: resultat
+$G = E_{1,1}$, $N = \begin{pmatrix} -2 & -2 \\ 1 & 1 \end{pmatrix}$, et
+$$A = \begin{pmatrix} 1 & 2 \\ -1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$$
+:::
+
+::: remarque
+L’inverse généralisé n’est pas unique : on vérifie de même que $G' = -\frac{1}{2}E_{2,2}$ vérifie aussi $AG'A = A$ et $G'AG' = G'$. Il dépend du choix de $Q$ et de $P$, qui ne sont pas uniques non plus.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $J_rJ'_r$ et $J'_rJ_r$ ont $r$ coefficients diagonaux égaux à $1$, et $J_rJ'_rJ_r = J_r$ ; d’où $AGA = A$ et $GAG = G$.
+2. $(AG)^2 = AG$, $(GA)^2 = GA$, et $\operatorname{tr}(AG) = \operatorname{tr}(GA) = r$.
+3. Si $A$ est inversible, $AN = 0$ impose $N = 0$ ; sinon, $N = P^{-1}E_{n,n}Q^{-1}$ convient.
+4. $A = (QP)(P^{-1}J_rP)$, avec $(P^{-1}J_rP)^2 = P^{-1}J_rP$.
+5. $G = E_{1,1}$, $AG = \begin{pmatrix} 1 & 0 \\ -1 & 0 \end{pmatrix}$, $N = \begin{pmatrix} -2 & -2 \\ 1 & 1 \end{pmatrix}$, et $A = \begin{pmatrix} 1 & 2 \\ -1 & -1 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$.
+
+===
+
+=== Type concours - Matrices à diagonale strictement dominante : inversibilité, systèmes et disques de Gershgorin
+Id: 5764
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. Une matrice $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{C})$ est dite **à diagonale strictement dominante** si, pour tout $i$, en notant $R_i = \sum_{j \ne i} |a_{i,j}|$ :
+$$|a_{i,i}| \gt R_i$$
+
+1. On suppose $A$ à diagonale strictement dominante. Soit $X \in \operatorname{Ker} A$, de coefficients $x_1, \dots, x_n$, et soit $i$ un indice tel que $|x_i| = \max_k |x_k|$. En écrivant la ligne $i$ de l’égalité $AX = 0$, montrer que $x_i = 0$. En déduire que $A$ est inversible : c’est le **lemme d’Hadamard**.
+2. Montrer, à l’aide d’exemples d’ordre $2$, que l’inégalité stricte ne peut pas être remplacée par une inégalité large, et que la condition n’est pas nécessaire pour qu’une matrice soit inversible.
+3. Soient $b_1, \dots, b_n$ des réels. On convient que $x_0 = x_{n+1} = 0$.
+   - a) Montrer que le système $-x_{k-1} + 3x_k - x_{k+1} = b_k$ ($1 \le k \le n$), d’inconnues $x_1, \dots, x_n$, a une unique solution.
+   - b) Même question pour le système $-x_{k-1} + 2x_k - x_{k+1} = b_k$ ($1 \le k \le n$), auquel le lemme d’Hadamard ne s’applique pas. On montrera que le système homogène n’a que la solution nulle, en remarquant que la suite $(x_0, \dots, x_{n+1})$ est alors arithmétique.
+4. Soient $A \in \mathcal{M}_n(\mathbb{C})$ quelconque et $\lambda \in \mathbb{C}$ tel que $A - \lambda I_n$ ne soit pas inversible. Montrer qu’il existe $i$ tel que $|\lambda - a_{i,i}| \le R_i$ : $\lambda$ appartient à l’un des **disques de Gershgorin** $\mathcal{D}_i$, de centre $a_{i,i}$ et de rayon $R_i$. Application : pour
+   $$M = \begin{pmatrix} 4 & 1 & -1 \\ 1 & -3 & 1 \\ 0 & 1 & 5 \end{pmatrix}$$
+   dessiner les trois disques, et montrer que $M - \lambda I_3$ est inversible pour tout complexe $\lambda$ tel que $|\lambda| \lt 1$.
+5. On suppose maintenant que $|a_{j,j}| \gt \sum_{i \ne j} |a_{i,j}|$ pour tout $j$ (dominance par colonnes). Montrer que $A$ est inversible. Application à
+   $$N = \begin{pmatrix} 3 & 2 & 0 \\ 1 & 4 & 3 \\ 1 & 1 & 4 \end{pmatrix}$$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le lemme d’Hadamard
+
+::: methode
+Pour montrer qu’une matrice carrée est inversible, il suffit de montrer que son noyau est nul. On regarde l’équation qui correspond à la coordonnée de plus grand module de $X$ : son terme diagonal y domine tous les autres.
+:::
+
+::: etape La ligne $i$
+Soit $X \in \operatorname{Ker} A$ et $i$ tel que $|x_i| = \max_k |x_k|$. La ligne $i$ de $AX = 0$ s’écrit
+$$a_{i,i}x_i = -\sum_{j \ne i} a_{i,j}x_j$$
+D’après l’inégalité triangulaire, et comme $|x_j| \le |x_i|$ pour tout $j$ :
+$$
+\begin{aligned}
+|a_{i,i}|\,|x_i| &\le \sum_{j \ne i} |a_{i,j}|\,|x_j| \\
+&\le R_i\,|x_i|
+\end{aligned}
+$$
+:::
+
+::: etape La conclusion
+On obtient $\big(|a_{i,i}| - R_i\big)\,|x_i| \le 0$, avec $|a_{i,i}| - R_i \gt 0$ : donc $|x_i| = 0$. Comme $|x_i|$ est le plus grand des $|x_k|$, toutes les coordonnées de $X$ sont nulles : $X = 0$.
+:::
+
+::: resultat
+$\operatorname{Ker} A = \{0\}$ : toute matrice à diagonale strictement dominante est inversible.
+:::
+
+::: retenir
+L’idée clé est de choisir la coordonnée de plus grand module : c’est elle qui permet de majorer chaque $|x_j|$ par $|x_i|$.
+:::
+
+## Question 2 : Deux exemples d’ordre $2$
+
+::: methode
+Pour montrer qu’une hypothèse ne peut pas être affaiblie, on exhibe une matrice qui vérifie l’hypothèse affaiblie mais pas la conclusion ; pour montrer qu’une condition n’est pas nécessaire, une matrice qui vérifie la conclusion mais pas la condition.
+:::
+
+::: etape L’inégalité large ne suffit pas
+$$\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$$
+vérifie $|a_{i,i}| = 1 \ge 1 = R_i$ pour chaque ligne, mais elle n’est pas inversible : ses deux colonnes sont égales, et $(1, -1)$ est dans son noyau.
+:::
+
+::: etape La condition n’est pas nécessaire
+$$\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$$
+est triangulaire à coefficients diagonaux non nuls, donc inversible ; pourtant, sur la première ligne, $|a_{1,1}| = 1 \lt 2 = R_1$.
+:::
+
+::: resultat
+L’inégalité stricte est indispensable, et la condition n’est que suffisante.
+:::
+
+## Question 3 : Deux systèmes tridiagonaux
+
+::: methode
+Un système carré a une unique solution pour tout second membre si et seulement si sa matrice est inversible (système de Cramer), c’est-à-dire si et seulement si le système homogène n’a que la solution nulle.
+:::
+
+::: etape a) Le premier système
+Avec la convention $x_0 = x_{n+1} = 0$, la ligne $k$ de la matrice contient $3$ sur la diagonale et au plus deux coefficients égaux à $-1$ (un seul pour $k = 1$ et pour $k = n$). On a toujours $3 \gt 2 \ge R_k$ : la matrice est à diagonale strictement dominante, donc inversible d’après la question 1. Le système est de Cramer.
+:::
+
+::: etape b) Le lemme d’Hadamard ne s’applique pas
+Pour $2 \le k \le n - 1$, la ligne $k$ contient $2$ sur la diagonale et deux coefficients égaux à $-1$ : $|a_{k,k}| = 2 = R_k$, l’inégalité n’est pas stricte.
+:::
+
+::: etape b) Le système homogène
+Si $-x_{k-1} + 2x_k - x_{k+1} = 0$ pour $1 \le k \le n$, alors
+$$x_{k+1} - x_k = x_k - x_{k-1}$$
+Les écarts successifs de la suite $(x_0, x_1, \dots, x_{n+1})$ sont tous égaux : c’est une suite arithmétique de premier terme $x_0 = 0$, donc $x_k = kd$ pour un réel $d$. Et $x_{n+1} = (n + 1)d = 0$ impose $d = 0$ : tous les $x_k$ sont nuls.
+:::
+
+::: resultat
+Les deux systèmes ont une unique solution pour tout second membre : le premier par le lemme d’Hadamard, le second parce que son système homogène n’a que la solution nulle.
+:::
+
+::: remarque
+Le second système est une version discrète de l’équation différentielle $-y'' = f$ avec $y(0) = y(1) = 0$ : on le rencontre dès qu’on calcule une solution approchée d’une telle équation avec un ordinateur.
+:::
+
+## Question 4 : Les disques de Gershgorin
+
+::: methode
+On raisonne par contraposition à l’aide de la question 1 : si $\lambda$ n’appartient à aucun disque, la matrice $A - \lambda I_n$ est à diagonale strictement dominante, donc inversible.
+:::
+
+::: etape Le résultat général
+La matrice $A - \lambda I_n$ a les mêmes coefficients que $A$ hors de la diagonale, donc les mêmes $R_i$, et ses coefficients diagonaux sont les $a_{i,i} - \lambda$. Si l’on avait $|\lambda - a_{i,i}| \gt R_i$ pour tout $i$, elle serait à diagonale strictement dominante, donc inversible. Par contraposition, si $A - \lambda I_n$ n’est pas inversible, il existe $i$ tel que $|\lambda - a_{i,i}| \le R_i$.
+:::
+
+::: etape Les disques de $M$
+- $\mathcal{D}_1$ : centre $4$, rayon $|1| + |-1| = 2$ ;
+- $\mathcal{D}_2$ : centre $-3$, rayon $|1| + |1| = 2$ ;
+- $\mathcal{D}_3$ : centre $5$, rayon $|0| + |1| = 1$.
+:::
+
+[IMAGE_1]
+
+::: etape Le disque $|\lambda| \lt 1$
+Soit $\lambda$ tel que $|\lambda| \lt 1$. D’après l’inégalité triangulaire,
+$$|\lambda - 4| \ge 4 - |\lambda| \gt 3$$
+$$|\lambda + 3| \ge 3 - |\lambda| \gt 2$$
+$$|\lambda - 5| \ge 5 - |\lambda| \gt 4$$
+Ces distances dépassent les rayons $2$, $2$ et $1$ : $\lambda$ n’appartient à aucun des trois disques, et $M - \lambda I_3$ est inversible.
+:::
+
+::: resultat
+Si $A - \lambda I_n$ n’est pas inversible, $\lambda$ appartient à l’un des disques $\mathcal{D}_i$. Pour $M$, aucun disque ne rencontre le disque ouvert $|\lambda| \lt 1$ : $M - \lambda I_3$ est inversible dès que $|\lambda| \lt 1$ ; en particulier, $M$ est inversible.
+:::
+
+::: attention
+Le théorème donne une condition **nécessaire** : un complexe $\lambda$ situé dans un disque n’est pas pour autant tel que $A - \lambda I_n$ soit non inversible. Par exemple, $4$ est le centre de $\mathcal{D}_1$, et pourtant $M - 4I_3$ est inversible.
+:::
+
+## Question 5 : La dominance par colonnes
+
+::: methode
+Les colonnes de $A$ sont les lignes de $A^\top$, et $A$ est inversible si et seulement si $A^\top$ l’est, par invariance du rang par transposition.
+:::
+
+::: etape Le passage à la transposée
+L’hypothèse dit exactement que $A^\top$ est à diagonale strictement dominante. D’après la question 1, $A^\top$ est inversible, de rang $n$. Donc $\operatorname{rg} A = \operatorname{rg} A^\top = n$, et $A$ est inversible.
+:::
+
+::: etape L’application
+Pour $N$, la dominance par **lignes** échoue sur la deuxième ligne : $|4| = 4 = |1| + |3|$. Par **colonnes**, en revanche :
+- colonne $1$ : $3 \gt 1 + 1$ ;
+- colonne $2$ : $4 \gt 2 + 1$ ;
+- colonne $3$ : $4 \gt 0 + 3$.
+:::
+
+::: resultat
+Une matrice à diagonale strictement dominante par colonnes est inversible ; en particulier, $N$ est inversible.
+:::
+
+::: retenir
+Quand un critère porte sur les lignes, on obtient gratuitement le critère analogue sur les colonnes en passant à la transposée : le rang, donc l’inversibilité, ne change pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Si $AX = 0$ et $|x_i|$ est maximal : $\big(|a_{i,i}| - R_i\big)|x_i| \le 0$, donc $X = 0$ ; $A$ est inversible.
+2. $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$ : égalité, non inversible ; $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ : inversible, non dominante.
+3. a) Diagonale strictement dominante : unique solution. b) Une solution homogène est arithmétique et nulle aux deux bouts, donc nulle : unique solution.
+4. $|\lambda - a_{i,i}| \le R_i$ pour un $i$ ; disques de centres $4$, $-3$, $5$ et de rayons $2$, $2$, $1$ ; $M - \lambda I_3$ est inversible pour $|\lambda| \lt 1$.
+5. $A^\top$ est à diagonale strictement dominante, donc $A$ est inversible ; $N$ est inversible.
+
+===
+
+=== Type concours - Une matrice et sa transposée : rang, compatibilité et système normal
+Id: 5765
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $n$, $p \ge 1$ et $A \in \mathcal{M}_{n,p}(\mathbb{R})$. Pour une colonne réelle $Y$ de coefficients $y_1, \dots, y_m$, on rappelle que $Y^\top Y = y_1^2 + \cdots + y_m^2$ (matrice $1 \times 1$ identifiée à un réel).
+
+1. Montrer que $\operatorname{Ker}(A^\top A) = \operatorname{Ker} A$. En déduire que $\operatorname{rg}(A^\top A) = \operatorname{rg} A$.
+2. En déduire que $\operatorname{rg}(AA^\top) = \operatorname{rg} A$, et que $A^\top A$ est inversible si et seulement si les colonnes de $A$ forment une famille libre.
+3. Montrer que $\operatorname{Im}(A^\top A) = \operatorname{Im}(A^\top)$. En déduire que, pour toute colonne $B \in \mathcal{M}_{n,1}(\mathbb{R})$, le système $A^\top AX = A^\top B$, appelé **système normal**, est compatible.
+4. Montrer, à l’aide de la matrice $A = (1, \mathrm{i})^\top \in \mathcal{M}_{2,1}(\mathbb{C})$, que le résultat de la question 1 est faux pour des matrices complexes.
+5. Montrer que, pour $B \in \mathcal{M}_{n,1}(\mathbb{R})$, le système $AX = B$ est compatible si et seulement si $Y^\top B = 0$ pour toute colonne $Y \in \operatorname{Ker}(A^\top)$.
+6. Application. On cherche une droite d’équation $y = \alpha + \beta x$ passant par les points $(0, 1)$, $(1, 2)$ et $(2, 4)$.
+   - a) Écrire le problème sous la forme d’un système $AX = B$, d’inconnue $X = (\alpha, \beta)^\top$, et montrer grâce à la question 5 qu’il n’a pas de solution.
+   - b) Résoudre le système normal associé, et placer la droite obtenue sur la figure.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le noyau de $A^\top A$
+
+::: methode
+Une inclusion est immédiate. Pour l’autre, on multiplie à gauche par $X^\top$ pour faire apparaître une somme de carrés, qui n’est nulle que si tous ses termes le sont : c’est là qu’intervient le fait que les coefficients sont **réels**.
+:::
+
+::: etape L’inclusion $\operatorname{Ker} A \subset \operatorname{Ker}(A^\top A)$
+Si $AX = 0$, alors $A^\top AX = A^\top 0 = 0$.
+:::
+
+::: etape L’inclusion réciproque
+Si $A^\top AX = 0$, alors $X^\top A^\top AX = 0$. Or $X^\top A^\top = (AX)^\top$ : en notant $Y = AX$, de coefficients réels $y_1, \dots, y_n$,
+$$X^\top A^\top AX = Y^\top Y = y_1^2 + \cdots + y_n^2$$
+Une somme de carrés de réels n’est nulle que si chacun d’eux est nul : $Y = AX = 0$.
+:::
+
+::: etape Les rangs
+$A^\top A \in \mathcal{M}_p(\mathbb{R})$ et $A$ ont toutes deux $p$ colonnes, et le même noyau. D’après le théorème du rang, $\operatorname{rg}(A^\top A) = p - \dim \operatorname{Ker} A = \operatorname{rg} A$.
+:::
+
+::: resultat
+$\operatorname{Ker}(A^\top A) = \operatorname{Ker} A$, donc $\operatorname{rg}(A^\top A) = \operatorname{rg} A$.
+:::
+
+## Question 2 : Le rang de $AA^\top$ et l’inversibilité de $A^\top A$
+
+::: methode
+On applique la question 1 à la matrice $A^\top$, puis on utilise l’invariance du rang par transposition.
+:::
+
+::: etape Le rang de $AA^\top$
+La question 1, appliquée à $A^\top \in \mathcal{M}_{p,n}(\mathbb{R})$, donne $\operatorname{rg}\big((A^\top)^\top A^\top\big) = \operatorname{rg}(A^\top)$, c’est-à-dire
+$$\operatorname{rg}(AA^\top) = \operatorname{rg}(A^\top) = \operatorname{rg} A$$
+:::
+
+::: etape L’inversibilité de $A^\top A$
+$A^\top A$ est carrée d’ordre $p$ : elle est inversible si et seulement si son noyau est nul, c’est-à-dire si et seulement si $\operatorname{Ker} A = \{0\}$. Or $AX = x_1C_1 + \cdots + x_pC_p$ : la condition $\operatorname{Ker} A = \{0\}$ signifie exactement que les colonnes $C_1, \dots, C_p$ de $A$ forment une famille libre.
+:::
+
+::: resultat
+$\operatorname{rg}(AA^\top) = \operatorname{rg} A$ ; et $A^\top A$ est inversible si et seulement si les colonnes de $A$ forment une famille libre.
+:::
+
+## Question 3 : L’image de $A^\top A$ et le système normal
+
+::: methode
+Une inclusion est évidente ; on conclut par l’égalité des dimensions, qui découle des questions 1 et 2.
+:::
+
+::: etape L’inclusion
+Tout vecteur $A^\top AX = A^\top(AX)$ appartient à $\operatorname{Im}(A^\top)$ : $\operatorname{Im}(A^\top A) \subset \operatorname{Im}(A^\top)$.
+:::
+
+::: etape L’égalité des dimensions
+$\dim \operatorname{Im}(A^\top A) = \operatorname{rg}(A^\top A) = \operatorname{rg} A$ et $\dim \operatorname{Im}(A^\top) = \operatorname{rg}(A^\top) = \operatorname{rg} A$. Un sous-espace contenu dans un autre de même dimension finie lui est égal.
+:::
+
+::: etape Le système normal
+Pour toute colonne $B$, $A^\top B$ appartient à $\operatorname{Im}(A^\top) = \operatorname{Im}(A^\top A)$ : le système $A^\top AX = A^\top B$ est compatible.
+:::
+
+::: resultat
+$\operatorname{Im}(A^\top A) = \operatorname{Im}(A^\top)$ ; le système normal $A^\top AX = A^\top B$ a toujours au moins une solution, et une seule si les colonnes de $A$ sont libres.
+:::
+
+::: retenir
+Le système $AX = B$ peut n’avoir aucune solution ; le système normal, lui, en a toujours. Au chapitre « Espaces préhilbertiens réels », on verra que ses solutions sont celles qui rendent la somme des carrés des coefficients de $AX - B$ la plus petite possible : c’est la **méthode des moindres carrés**.
+:::
+
+## Question 4 : Le cas complexe
+
+::: methode
+L’argument de la question 1 repose sur le fait qu’une somme nulle de carrés de réels a tous ses termes nuls. Dans $\mathbb{C}$, $1^2 + \mathrm{i}^2 = 0$ : on construit le contre-exemple sur cette égalité.
+:::
+
+::: etape Le calcul
+Pour $A = (1, \mathrm{i})^\top$ :
+$$A^\top A = 1 \times 1 + \mathrm{i} \times \mathrm{i} = 1 - 1 = 0$$
+Donc $\operatorname{Ker}(A^\top A) = \mathbb{C}$ tout entier, alors que $\operatorname{Ker} A = \{0\}$, car la seule colonne de $A$ n’est pas nulle.
+:::
+
+::: resultat
+Pour $A = (1, \mathrm{i})^\top$, on a $\operatorname{Ker}(A^\top A) \ne \operatorname{Ker} A$ et $\operatorname{rg}(A^\top A) = 0 \ne 1 = \operatorname{rg} A$ : le résultat est faux sur $\mathbb{C}$.
+:::
+
+::: attention
+Le résultat de la question 1 est propre aux matrices **réelles** : l’argument « une somme de carrés nulle a tous ses termes nuls » est faux dans $\mathbb{C}$.
+:::
+
+## Question 5 : La compatibilité lue sur le noyau de la transposée
+
+::: methode
+Une implication vient de l’égalité $Y^\top AX = (A^\top Y)^\top X$. Pour la réciproque, on compare des dimensions : l’ensemble des $B$ qui vérifient la condition est le noyau d’une matrice dont on connaît le rang, grâce à l’invariance du rang par transposition.
+:::
+
+::: etape La condition est nécessaire
+Si $B = AX$ et $Y \in \operatorname{Ker}(A^\top)$, alors
+$$Y^\top B = Y^\top AX = (A^\top Y)^\top X = 0$$
+:::
+
+::: etape La condition est suffisante
+Soit $r = \operatorname{rg} A$. D’après le théorème du rang appliqué à $A^\top$, qui a $n$ colonnes, $\operatorname{Ker}(A^\top)$ est de dimension $m = n - \operatorname{rg}(A^\top) = n - r$. Si $m = 0$, alors $r = n$, $\operatorname{Im} A = \mathbb{R}^n$, et il n’y a rien à démontrer. Sinon, soit $(Y_1, \dots, Y_m)$ une base de $\operatorname{Ker}(A^\top)$. Une colonne $B$ vérifie la condition si et seulement si $Y_k^\top B = 0$ pour tout $k$ : c’est le noyau de la matrice $K \in \mathcal{M}_{m,n}(\mathbb{R})$ dont les lignes sont $Y_1^\top, \dots, Y_m^\top$. Ces lignes sont libres, donc $\operatorname{rg} K = m$, et ce noyau est de dimension $n - m = r$. Il contient $\operatorname{Im} A$, de dimension $r$ : il lui est égal.
+:::
+
+::: resultat
+$AX = B$ est compatible si et seulement si $Y^\top B = 0$ pour tout $Y \in \operatorname{Ker}(A^\top)$.
+:::
+
+::: retenir
+Un vecteur $Y$ de $\operatorname{Ker}(A^\top)$ est une relation $y_1L_1 + \cdots + y_nL_n = 0$ entre les **lignes** de $A$ ; chacune de ces relations donne une équation de $\operatorname{Im} A$, donc une condition de compatibilité.
+:::
+
+## Question 6 : Une droite par trois points
+
+::: methode
+Écrire que la droite passe par chaque point donne une équation linéaire en $(\alpha, \beta)$. Le critère de la question 5 dit si le système est compatible ; s’il ne l’est pas, le système normal fournit une droite « au plus près », obtenue en résolvant un système $2 \times 2$.
+:::
+
+::: etape a) La mise en équation
+La droite passe par le point $(x_k, y_k)$ si et seulement si $\alpha + \beta x_k = y_k$. Avec les trois points :
+$$A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$$
+$$B = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix}$$
+:::
+
+::: etape a) Le noyau de $A^\top$
+$A^\top Y = 0$ s’écrit $y_1 + y_2 + y_3 = 0$ et $y_2 + 2y_3 = 0$, d’où $y_2 = -2y_3$, puis $y_1 = y_3$ :
+$$\operatorname{Ker}(A^\top) = \operatorname{Vect}\big((1, -2, 1)\big)$$
+:::
+
+::: etape a) La compatibilité
+D’après la question 5, le système est compatible si et seulement si $b_1 - 2b_2 + b_3 = 0$. Ici $1 - 4 + 4 = 1 \ne 0$ : aucune droite ne passe par les trois points.
+:::
+
+::: etape b) Le système normal
+$$A^\top A = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$$
+$$A^\top B = \begin{pmatrix} 7 \\ 10 \end{pmatrix}$$
+Le système $3\alpha + 3\beta = 7$, $3\alpha + 5\beta = 10$ donne, par différence, $2\beta = 3$, donc $\beta = \frac{3}{2}$ ; puis $3\alpha = 7 - \frac{9}{2} = \frac{5}{2}$, donc $\alpha = \frac{5}{6}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le système $AX = B$ n’a pas de solution ; le système normal a pour unique solution $\alpha = \frac{5}{6}$ et $\beta = \frac{3}{2}$ : c’est la droite d’équation $y = \frac{5}{6} + \frac{3}{2}x$.
+:::
+
+::: attention Erreur fréquente
+Conclure qu’il n’y a aucune droite « utile » parce que $AX = B$ est incompatible : le système normal, lui, a toujours une solution, la droite des moindres carrés.
+:::
+
+::: remarque
+La condition $b_1 - 2b_2 + b_3 = 0$ dit que les trois ordonnées sont en progression arithmétique : c’est bien la condition pour que trois points d’abscisses $0$, $1$, $2$ soient alignés. Les écarts entre les ordonnées des points et celles de la droite valent $\frac{1}{6}$, $-\frac{1}{3}$ et $\frac{1}{6}$ : leur somme est nulle, ce que dit la première équation du système normal.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Ker}(A^\top A) = \operatorname{Ker} A$ (une somme de carrés nulle), d’où $\operatorname{rg}(A^\top A) = \operatorname{rg} A$.
+2. $\operatorname{rg}(AA^\top) = \operatorname{rg} A$ ; $A^\top A$ est inversible si et seulement si les colonnes de $A$ sont libres.
+3. $\operatorname{Im}(A^\top A) = \operatorname{Im}(A^\top)$ (inclusion et dimensions) ; le système normal est toujours compatible.
+4. Pour $A = (1, \mathrm{i})^\top$ : $A^\top A = 0$, alors que $\operatorname{Ker} A = \{0\}$.
+5. $AX = B$ est compatible si et seulement si $Y^\top B = 0$ pour tout $Y \in \operatorname{Ker}(A^\top)$.
+6. a) $\operatorname{Ker}(A^\top) = \operatorname{Vect}\big((1, -2, 1)\big)$ et $1 - 4 + 4 \ne 0$ : pas de solution. b) $\alpha = \frac{5}{6}$, $\beta = \frac{3}{2}$ : droite $y = \frac{5}{6} + \frac{3}{2}x$.

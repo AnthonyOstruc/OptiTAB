@@ -551,8 +551,20 @@ def cercle_circonscrit(A, B, C, k, noms="ABC", arcs=None, d3_tir=False, extra=No
         u = pol(O, 1, d)
         # segment de la médiatrice : de part et d'autre de O, jusqu'au cercle + marge
         t = [((m[0] - O[0]) * math.cos(math.radians(d)) + (m[1] - O[1]) * math.sin(math.radians(d)))]
-        e1 = pol(O, L, d)
-        e2 = pol(O, -L, d)
+        L1, L2 = L, L
+        # la médiatrice doit aller jusqu'aux croisements d'arcs qui servent à la construire
+        for (p2, q2, r2) in (arcs or []):
+            if {p2, q2} != {p, q}:
+                continue
+            h2 = math.sqrt(r2 * r2 - (dist(p, q) / 2) ** 2)
+            for P_ in (pol(m, h2, d), pol(m, -h2, d)):
+                s = (P_[0] - O[0]) * math.cos(math.radians(d)) + (P_[1] - O[1]) * math.sin(math.radians(d))
+                if s > 0:
+                    L1 = max(L1, s + 0.3 / k)
+                else:
+                    L2 = max(L2, -s + 0.3 / k)
+        e1 = pol(O, L1, d)
+        e2 = pol(O, -L2, d)
         sty = "repTir" if (d3_tir and nm == "CA") else "rep"
         F.seg(e1, e2, sty + ",line width=.8pt")
     for (p, q, nm) in ((A, B, "AB"), (B, C, "BC"), (C, A, "CA")):
@@ -1189,10 +1201,11 @@ def ex3160(corr):
     B, C, D = (0.0, 0.0), (40.0, 0.0), (80.0, 0.0)
     A, E = (0.0, -28.0), (80.0, 28.0)
     DONNEES["ex3160"] = {"A": A, "B": B, "C": C, "D": D, "E": E}
-    F.fill([(-10, 0), (92, 0), (92, -40), (-10, -40)], "otSky")
+    # la rivière va de la rive de B (y = 0) à l'autre rive, où se trouve l'arbre A (y = -28)
+    F.fill([(-10, 0), (92, 0), (92, -28), (-10, -28)], "otSky")
     F.seg((-10, 0), (92, 0), "otMuted,line width=.6pt")
-    F.seg((-10, -40), (92, -40), "otMuted,line width=.6pt")
-    F.texte((70, -27), "rivière", "center", "txt", NA)
+    F.seg((-10, -28), (92, -28), "otMuted,line width=.6pt")
+    F.texte((70, -17), "rivière", "center", "txt", NA)
     if corr:
         F.fill([A, B, C], "otNavy!12")
         F.fill([E, D, C], "otGreen!18")

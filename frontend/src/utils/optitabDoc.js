@@ -739,6 +739,9 @@ function renderList(node, ctx) {
 
 function renderHeading(node, ctx) {
   const text = node.text
+  // Les étapes sont numérotées question par question, même quand la question
+  // est un sous-titre (### Question … dans un sujet de brevet ou de bac).
+  if (/^Question\s/i.test(text)) ctx.stepCounter = 0
   if (node.level === 2) {
     ctx.stepCounter = 0
     const q = text.match(/^Question\s+([A-Z]?\d+[a-z]?)\s*[:.)-]?\s*(.*)$/i)

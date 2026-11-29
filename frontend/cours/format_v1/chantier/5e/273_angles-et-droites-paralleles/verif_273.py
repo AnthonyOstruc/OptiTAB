@@ -272,7 +272,7 @@ retires = [int(l.split("#")[0]) for l in (ICI / "exercices_retires.txt").read_te
            if l.strip() and not l.startswith("#")]
 src = (ICI / "source_en_ligne" / "exercices.txt").read_text(encoding="utf-8")
 ids_src = [int(x) for x in re.findall(r"^Id: (\d+)", src, re.M)]
-check(sorted(ids + retires) == sorted(ids_src) and len(ids_src) == 21, "Id gardés + retirés ≠ Id en ligne")
+check(sorted(ids) == sorted(ids_src) and not set(retires) & set(ids_src), "Id gardés ≠ Id en ligne, ou retiré encore en ligne")
 types = [re.search(r"^=== (\w+)", b.strip(), re.M).group(1) for b in blocs]
 check(types == ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 3 + ["Synthèse"],
       f"progression : {types}")

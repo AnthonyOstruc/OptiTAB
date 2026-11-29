@@ -203,6 +203,77 @@ En économie, la courbe de Lorenz associe à la proportion $x$ de la population 
 $L$ est convexe et passe par $(0\,;0)$ et $(1\,;1)$ : sa courbe est donc en dessous de la sécante $y = x$, appelée droite d’égalité. Plus la courbe est « creusée » sous cette droite, plus la répartition est inégalitaire. Par exemple, $L(0{,}5) = 0{,}25$ : la moitié la plus pauvre de la population possède $25\,\%$ des richesses.
 :::
 
+## VII. Dérivabilité : les points anguleux
+
+::: propriete
+Une fonction continue n’est pas toujours dérivable. En un point où les deux « demi-tangentes » (à gauche et à droite) n’ont pas la même pente, la courbe présente un **point anguleux** : la fonction n’y est pas dérivable.
+:::
+
+::: exemple
+$k(x) = \left|\sqrt{x + 2} - 1\right|$ s’annule en $x = -1$. À droite de $-1$, $k(x) = \sqrt{x + 2} - 1$, de pente $\frac{1}{2}$ en $-1$ ; à gauche, $k(x) = 1 - \sqrt{x + 2}$, de pente $-\frac{1}{2}$. Les deux pentes sont différentes : $k$ n’est pas dérivable en $-1$.
+:::
+
+[IMAGE_7]
+
+::: attention
+Une valeur absolue ou une racine carrée peut empêcher la dérivabilité : $x \mapsto |x|$ a un point anguleux en $0$, et $x \mapsto \sqrt{x}$ a une tangente verticale en $0$. On précise donc toujours l’ensemble sur lequel on dérive.
+:::
+
+## VIII. Étude complète avec $f$, $f'$ et $f''$
+
+::: methode
+1. Calculer $f'(x)$, la factoriser, étudier son signe : **variations** de $f$.
+2. Calculer $f''(x)$, étudier son signe : **convexité** de $f$, points d’inflexion.
+3. Calculer les limites aux bornes et rassembler tout dans un tableau.
+:::
+
+::: exemple Étude de $f(x) = x\,e^{-x}$ sur $\mathbb{R}$
+- $f'(x) = e^{-x} - x\,e^{-x} = (1 - x)e^{-x}$ : $f$ croît sur $]-\infty\,;1]$ et décroît sur $[1\,;+\infty[$, maximum $f(1) = \dfrac{1}{e}$.
+- $f''(x) = -e^{-x} - (1 - x)e^{-x}$, soit $f''(x) = (x - 2)e^{-x}$ : $f$ est concave sur $]-\infty\,;2]$ et convexe sur $[2\,;+\infty[$ ; le point d’abscisse $2$, d’ordonnée $\dfrac{2}{e^2}$, est un point d’inflexion.
+- Limites : $-\infty$ en $-\infty$ (produit) et $0$ en $+\infty$ (croissance comparée).
+
+::: tableau Variations et convexité de $f$
+x : -\infty, 1, 2, +\infty
+f''(x) : , -, , -, z, +,
+f(x) : -/-\infty, +/\frac{1}{e}, =/\frac{2}{e^2}, -/0
+:::
+:::
+
+::: remarque Construire un tableau de convexité
+On le construit comme un tableau de signes : une ligne pour le signe de $f''(x)$, une ligne « convexité » où l’on écrit « concave » ou « convexe » sur chaque intervalle ; les points d’inflexion se placent aux valeurs où $f''$ change de signe.
+:::
+
+## IX. Position d’une courbe et de sa tangente
+
+::: methode Deux façons de faire
+- **Par la convexité** : sur un intervalle où $f$ est convexe, la courbe est au-dessus de toutes ses tangentes ; là où elle est concave, au-dessous.
+- **Par une différence** : on étudie le signe de $d(x) = f(x) - \big(f'(a)(x - a) + f(a)\big)$.
+:::
+
+::: exemple
+Pour $f(x) = x^3$, la tangente en $1$ a pour équation $y = 3x - 2$. On factorise la différence :
+
+$$
+\begin{aligned}
+f(x) - (3x - 2) &= x^3 - 3x + 2 \\
+&= (x - 1)^2(x + 2)
+\end{aligned}
+$$
+
+Ce produit est positif pour $x \ge -2$ : la courbe est au-dessus de sa tangente sur $[-2\,;+\infty[$ et au-dessous sur $]-\infty\,;-2]$. Le facteur $(x - 1)^2$ traduit le contact en $1$ : la différence s’annule en $1$ sans changer de signe, comme toujours au point de contact d’une tangente.
+:::
+
+## X. Au bac : vrai ou faux
+
+::: methode Affirmations classiques
+- « Si $f''(a) = 0$, alors la courbe a un point d’inflexion d’abscisse $a$ » : **faux**, contre-exemple $x \mapsto x^4$ en $0$.
+- « Une fonction convexe est croissante » : **faux**, $x \mapsto x^2$ est convexe et décroissante sur $]-\infty\,;0]$.
+- « Si $f$ est convexe sur $I$, alors $f'$ est croissante sur $I$ » : **vrai**, c’est la définition par la dérivée.
+- « Si $f'(a) = 0$, alors $f$ admet un extremum en $a$ » : **faux**, contre-exemple $x \mapsto x^3$ en $0$ : la dérivée s’annule sans changer de signe et la fonction reste croissante.
+- « Si $f$ est dérivable sur $I$, alors $f$ est continue sur $I$ » : **vrai** ; la réciproque est fausse ($x \mapsto |x|$ est continue en $0$ sans y être dérivable).
+- « La composée de deux fonctions croissantes est croissante » : **vrai**, car si $a \le b$, alors $u(a) \le u(b)$, puis $v\big(u(a)\big) \le v\big(u(b)\big)$.
+:::
+
 ::: retenir
 - $(v \circ u)'(x) = v'\big(u(x)\big) \times u'(x)$ ; d’où $(e^u)' = u'e^u$, $(u^n)' = n\,u'\,u^{n-1}$, $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$.
 - $f$ convexe $\iff$ courbe sous ses sécantes $\iff$ courbe au-dessus de ses tangentes $\iff$ $f'$ croissante $\iff$ $f'' \ge 0$.

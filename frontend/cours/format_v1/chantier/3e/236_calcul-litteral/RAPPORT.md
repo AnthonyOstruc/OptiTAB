@@ -32,3 +32,12 @@
 
 - Programme : seule l'identité $(a + b)(a - b) = a^2 - b^2$ est explicitement exigible en cycle 4 ; $(a + b)^2$ et $(a - b)^2$ sont présentées comme conséquences de la double distributivité (démonstration dans le cours). La factorisation par $a^2 + 2ab + b^2$ (2173, questions 4–5) est guidée dans l'énoncé.
 - L'équation produit nul (2179) relève aussi de la notion 237 « Équations » : gardée car classique au brevet.
+
+## Reprise des schémas — 17/11 14 h 25
+1 schéma au cours (partie III) : factoriser avec le modèle des aires (6x² − 9x = 3x(2x − 3)). Partie I et exercices de calcul : pas de schéma utile
+
+## Passe finale — 18/11 09 h 44
+3 erreurs fréquentes écrites en fausses égalités réécrites (2160, 2167, 2177) ; méthode + étape ajoutées (2174 Q2, 2176 Q2, 2178 Q2) ; schéma du cours « factoriser » refait (il montrait une somme pour 6x² − 9x) ; schéma ajouté : différence de deux carrés (2177) ; calculs tous justes
+
+## Transition texte → images — 29/11 18 h 08
+Dosage 3e atteint : 0,31 image par question (23 schémas ajoutés aux corrigés : rectangles d'aires, étiquettes colorées par type de terme, arbres de calcul, flèches de la double distributivité, différence de deux carrés découpée et recollée, tours de cubes), 63 % des énoncés illustrés (9 ajoutés), 8 figures au cours, 2 à la fiche. Méthode, étapes et erreur fréquente à chaque question, formulations courtes (426 caractères par question) ; 7 « À retenir ». Retirés car en double : 2177 (= 2175), 2173 (= 2164, 2167, 2170). 19 exercices. Programme vérifié : valeur d'une expression, réduire, développer (simple et double distributivité, identités), factoriser (facteur commun, a² − b²), démontrer avec le calcul littéral.

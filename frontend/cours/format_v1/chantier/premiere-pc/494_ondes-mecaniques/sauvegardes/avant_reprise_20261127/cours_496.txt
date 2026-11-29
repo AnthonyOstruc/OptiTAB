@@ -1,0 +1,218 @@
+Titre: Ondes mécaniques
+
+<!-- optitab:1 -->
+::: objectifs
+Décrire la propagation d’une perturbation mécanique dans un milieu ; exploiter la relation entre distance, durée de propagation et célérité, notamment pour localiser une source ; distinguer périodicité temporelle et périodicité spatiale d’une onde sinusoïdale ; exploiter la relation $\lambda = v T$ ; représenter et simuler une onde périodique avec Python.
+:::
+
+::: prerequis
+- Vitesse moyenne : distance parcourue divisée par la durée.
+- Signaux sonores : fréquence, période, domaine audible (programme de Seconde).
+- Lecture de graphiques ; fonctions sinus et cosinus.
+:::
+
+Une pierre tombe dans l’eau et des rides s’éloignent en cercles ; un tremblement de terre secoue des villes situées à des centaines de kilomètres ; le son d’une guitare traverse une salle de concert. Dans tous ces cas, une **perturbation** se propage de proche en proche dans un milieu matériel. Pourtant, la feuille posée sur l’eau ne part pas avec les rides : elle monte et descend sur place. C’est la propriété essentielle des ondes : elles transportent de l’énergie, sans transporter de matière.
+
+## I. Onde mécanique progressive
+
+### 1. Définition
+
+::: definition Onde mécanique progressive
+Une **onde mécanique progressive** est le phénomène de propagation d’une perturbation dans un milieu matériel, sans transport de matière, mais avec transport d’énergie. Chaque point du milieu reproduit le mouvement de la source, avec un **retard** qui augmente avec la distance.
+:::
+
+[IMAGE_1]
+
+::: remarque Un modèle qualitatif
+On peut se représenter le milieu comme une chaîne de petites masses reliées par des ressorts : quand la première est déplacée, elle tire ou pousse sa voisine, qui entraîne la suivante, et ainsi de suite. La perturbation avance, mais chaque masse revient à sa position initiale après le passage de l’onde.
+:::
+
+::: propriete Ondes transversales et longitudinales
+- Une onde est **transversale** si les points du milieu se déplacent perpendiculairement à la direction de propagation : onde le long d’une corde, ondulation à la surface de l’eau.
+- Une onde est **longitudinale** si les points du milieu se déplacent parallèlement à la direction de propagation : son dans l’air (suite de compressions et de dilatations), compression d’un ressort.
+:::
+
+::: exemple La « ola » dans un stade
+Les spectateurs se lèvent puis se rassoient chacun à leur tour : la vague fait le tour du stade, mais chaque spectateur reste à sa place. C’est une image fidèle d’une onde transversale : la perturbation se propage, la matière ne se déplace pas.
+:::
+
+::: exemple Le son, une onde longitudinale
+La membrane d’un haut-parleur avance puis recule : elle comprime puis détend la couche d’air voisine, qui comprime à son tour la suivante. Une succession de compressions et de dilatations se propage jusqu’à l’oreille, alors que chaque « tranche » d’air ne fait qu’osciller de quelques micromètres autour de sa position.
+:::
+
+::: remarque Pas d’onde mécanique dans le vide
+Une onde mécanique a besoin d’un milieu matériel pour se propager. Le son ne traverse pas le vide : dans l’espace, aucune explosion ne s’entend. La lumière, au contraire, se propage dans le vide : ce n’est pas une onde mécanique.
+:::
+
+::: remarque Une onde transporte de l’énergie
+Une onde peut transporter beaucoup d’énergie sans déplacer la matière sur de grandes distances : un tsunami, né d’un séisme sous-marin, traverse un océan entier et libère sur les côtes une énergie considérable, alors que l’eau du large ne fait qu’osciller sur place au passage de l’onde.
+:::
+
+::: attention
+Erreur fréquente : penser qu’une onde transporte la matière du milieu. Un bouchon sur l’eau monte et descend au passage des vagues, mais il n’avance pas avec elles ; c’est l’énergie qui se propage.
+:::
+
+## II. Célérité et retard
+
+::: definition Célérité
+La **célérité** $v$ d’une onde est la vitesse de propagation de la perturbation. Si la perturbation parcourt la distance $d$ pendant la durée $\Delta t$ :
+$$v = \dfrac{d}{\Delta t}$$
+avec $v$ en $\mathrm{m \cdot s^{-1}}$, $d$ en mètres et $\Delta t$ en secondes.
+:::
+
+::: propriete Retard
+Un point $N$ situé à la distance $d$ d’un point $M$, dans le sens de propagation, reproduit le mouvement de $M$ avec le retard :
+$$\tau = \dfrac{d}{v}$$
+:::
+
+[IMAGE_2]
+
+::: remarque Quelques célérités
+La célérité dépend du milieu, pas de la forme de la perturbation. Son dans l’air à $20\ °\mathrm{C}$ : environ $340\ \mathrm{m \cdot s^{-1}}$ ; son dans l’eau : environ $1\,500\ \mathrm{m \cdot s^{-1}}$ ; son dans l’acier : environ $5\,000\ \mathrm{m \cdot s^{-1}}$ ; ondes sismiques : de $3$ à $8\ \mathrm{km \cdot s^{-1}}$ ; vagues en haute mer : quelques mètres à quelques dizaines de mètres par seconde.
+:::
+
+::: exemple Une perturbation le long d’une corde
+Sur deux photographies prises à $0{,}40$ s d’intervalle, le sommet d’une bosse qui se propage le long d’une corde s’est déplacé de $1{,}2$ m. Sa célérité vaut $v = \dfrac{1{,}2}{0{,}40} = 3{,}0\ \mathrm{m \cdot s^{-1}}$. Un point de la corde situé $0{,}60$ m plus loin reproduira le mouvement d’un point donné avec un retard $\tau = \dfrac{0{,}60}{3{,}0} = 0{,}20$ s.
+:::
+
+::: remarque De quoi dépend la célérité ?
+Pour une corde, la célérité est d’autant plus grande que la corde est tendue et légère : c’est en tendant ses cordes qu’on accorde une guitare. Pour le son dans l’air, la célérité augmente avec la température : environ $331\ \mathrm{m \cdot s^{-1}}$ à $0\ °\mathrm{C}$ et $343\ \mathrm{m \cdot s^{-1}}$ à $20\ °\mathrm{C}$. En revanche, elle ne dépend ni de l’amplitude ni de la forme de la perturbation.
+:::
+
+::: methode Mesurer une célérité ou une distance
+1. **Repérer** deux instants correspondant au même point de la perturbation (début, sommet…) en deux endroits, ou à l’émission et à la réception.
+2. **Mesurer** la distance $d$ entre ces deux endroits et le retard $\tau$ entre ces deux instants.
+3. **Calculer** $v = \dfrac{d}{\tau}$, ou bien $d = v \times \tau$ si la célérité est connue.
+:::
+
+::: exemple Localiser un orage
+On voit un éclair, puis on entend le tonnerre $6{,}0$ s plus tard. La lumière arrive pratiquement instantanément ; le son a donc mis $6{,}0$ s pour parcourir la distance $d = 340 \times 6{,}0 \approx 2{,}0 \times 10^{3}$ m. L’orage est à environ $2$ km : environ $1$ km tous les $3$ secondes.
+:::
+
+::: exemple Mesurer la célérité du son au laboratoire
+Deux microphones sont placés à $1{,}02$ m l’un de l’autre, alignés avec un haut-parleur qui émet un bref claquement. Un système d’acquisition enregistre les deux signaux : le second arrive avec un retard de $3{,}0$ ms. La célérité vaut $v = \dfrac{1{,}02}{3{,}0 \times 10^{-3}} = 340\ \mathrm{m \cdot s^{-1}}$.
+:::
+
+::: exemple Le sondeur d’un bateau
+Un sondeur émet une brève impulsion ultrasonore vers le fond ; l’écho revient $0{,}040$ s plus tard. Le son a fait l’aller et le retour, à $1\,500\ \mathrm{m \cdot s^{-1}}$ dans l’eau :
+$$2 d = 1\,500 \times 0{,}040 = 60\ \mathrm{m}$$
+La profondeur vaut donc $d = 30$ m.
+:::
+
+::: exemple Les ondes sismiques
+Un séisme émet des ondes P, à $6{,}0\ \mathrm{km \cdot s^{-1}}$, et des ondes S, à $3{,}5\ \mathrm{km \cdot s^{-1}}$. Une station située à $210$ km reçoit les ondes P après $35$ s et les ondes S après $60$ s : l’écart de $25$ s entre les deux arrivées permet aux sismologues d’estimer la distance du foyer.
+:::
+
+::: remarque L’écholocation
+Les chauves-souris et les dauphins émettent des ultrasons et analysent les échos renvoyés par leur environnement : la durée de l’aller-retour leur donne la distance d’un obstacle ou d’une proie. Les sonars des navires, les radars de recul des voitures et l’échographie médicale reposent sur le même principe.
+:::
+
+::: attention
+Erreur fréquente : confondre la célérité de l’onde et la vitesse des points du milieu. Les points d’une corde montent et descendent avec une vitesse qui varie sans cesse ; c’est la perturbation qui avance à la célérité $v$, constante dans un milieu donné.
+:::
+
+::: attention
+Erreur fréquente : oublier l’aller-retour dans une mesure par écho. La durée mesurée correspond à deux fois la distance cherchée.
+:::
+
+## III. Ondes périodiques sinusoïdales
+
+### 1. Périodicité temporelle
+
+::: definition Onde périodique
+Une onde est **périodique** si la source reproduit le même mouvement à intervalles de temps égaux. La **période** $T$ est la plus petite durée au bout de laquelle le mouvement d’un point se reproduit identique ; la **fréquence** vaut $f = \dfrac{1}{T}$, en hertz (Hz). Une onde **sinusoïdale** est une onde périodique dont l’élongation varie comme une fonction sinus du temps.
+:::
+
+[IMAGE_3]
+
+::: exemple Mesurer une période sur un enregistrement
+Sur l’enregistrement d’un son, on compte $4$ périodes complètes sur une durée de $10$ ms. La période vaut $T = \dfrac{10}{4} = 2{,}5$ ms, et la fréquence $f = \dfrac{1}{2{,}5 \times 10^{-3}} = 400$ Hz. Mesurer plusieurs périodes d’un coup rend la mesure plus précise.
+:::
+
+### 2. Périodicité spatiale
+
+::: definition Longueur d’onde
+À un instant donné, l’aspect du milieu se répète dans l’espace. La **longueur d’onde** $\lambda$ est la plus petite distance séparant deux points du milieu qui vibrent en phase, c’est-à-dire qui ont, à chaque instant, le même mouvement. C’est aussi la distance parcourue par l’onde pendant une période.
+:::
+
+[IMAGE_4]
+
+::: propriete Relation entre longueur d’onde, période et célérité
+$$\lambda = v \times T = \dfrac{v}{f}$$
+avec $\lambda$ en mètres, $v$ en $\mathrm{m \cdot s^{-1}}$, $T$ en secondes et $f$ en hertz.
+:::
+
+::: methode Exploiter les deux représentations d’une onde
+1. **Sur le graphique en fonction du temps** (un point, tous les instants) : mesurer la période $T$, en lisant plusieurs périodes pour plus de précision.
+2. **Sur le graphique en fonction de la position** (tous les points, un instant) : mesurer la longueur d’onde $\lambda$, de la même façon.
+3. **Relier** les deux par $\lambda = v T$ pour obtenir la célérité, ou la grandeur manquante.
+:::
+
+::: exemple La houle
+Au large, des crêtes de vagues successives sont séparées de $\lambda = 80$ m et un bateau à l’ancre monte et descend avec une période $T = 8{,}0$ s. La célérité de la houle vaut :
+$$v = \dfrac{\lambda}{T} = \dfrac{80}{8{,}0} = 10\ \mathrm{m \cdot s^{-1}}$$
+:::
+
+::: exemple Une corde agitée par un vibreur
+L’extrémité d’une longue corde est fixée à un vibreur de fréquence $50$ Hz. Sur une photographie, on mesure $1{,}20$ m pour trois longueurs d’onde, donc $\lambda = 0{,}40$ m. La célérité de l’onde vaut $v = \lambda f = 0{,}40 \times 50 = 20\ \mathrm{m \cdot s^{-1}}$.
+:::
+
+::: exemple Le la du diapason
+Un diapason émet un son de fréquence $f = 440$ Hz. Dans l’air, sa longueur d’onde vaut $\lambda = \dfrac{340}{440} \approx 0{,}77$ m. Dans l’eau, où le son va plus vite, la même fréquence donnerait $\lambda = \dfrac{1\,500}{440} \approx 3{,}4$ m : la fréquence est fixée par la source, la longueur d’onde dépend du milieu.
+:::
+
+::: exemple Les ultrasons d’un radar de recul
+Le capteur d’un radar de recul émet des ultrasons de fréquence $40$ kHz, inaudibles. Dans l’air, leur longueur d’onde vaut $\lambda = \dfrac{340}{40 \times 10^{3}} = 8{,}5 \times 10^{-3}$ m, soit $8{,}5$ mm. Une longueur d’onde aussi courte permet de détecter des obstacles de petite taille.
+:::
+
+::: remarque Le rôle de l’amplitude
+L’amplitude d’une onde sinusoïdale est la valeur maximale de l’élongation. Elle traduit l’énergie transportée (un son fort, une vague haute), mais elle ne change ni la période, ni la longueur d’onde, ni la célérité : sur les graphiques, elle modifie seulement la hauteur des courbes.
+:::
+
+::: remarque Deux points qui vibrent en phase ou en opposition de phase
+Deux points distants d’un nombre entier de longueurs d’onde vibrent en phase. Deux points distants d’une demi-longueur d’onde (ou de $1{,}5\lambda$, $2{,}5\lambda$…) vibrent en **opposition de phase** : quand l’un est au plus haut, l’autre est au plus bas.
+:::
+
+::: exemple Deux points de la corde
+Sur la corde agitée à $50$ Hz, où $\lambda = 0{,}40$ m, deux points distants de $0{,}80$ m vibrent en phase ($0{,}80 = 2\lambda$), alors que deux points distants de $0{,}20$ m vibrent en opposition de phase ($0{,}20 = \lambda / 2$).
+:::
+
+::: attention
+Erreur fréquente : confondre la période $T$, lue sur un graphique en fonction du temps, et la longueur d’onde $\lambda$, lue sur un graphique en fonction de la position. Il faut toujours regarder la grandeur portée en abscisse.
+:::
+
+## IV. Ondes et programmation
+
+::: methode Lire un programme de calcul de longueurs d’onde
+1. **Repérer** la donnée commune : la célérité du son dans l’air.
+2. **Repérer** la boucle : pour chaque fréquence, le programme calcule $\lambda = \dfrac{v}{f}$.
+3. **Lire** l’affichage : la fréquence en hertz, puis la longueur d’onde en mètres, arrondie.
+:::
+
+Le programme suivant calcule la longueur d’onde dans l’air des sons situés aux limites et au milieu du domaine audible par l’être humain.
+
+```python
+v = 340
+for f in [20, 440, 20000]:
+    lam = v / f
+    print(f, round(lam, 3))
+```
+
+```console
+20 17.0
+440 0.773
+20000 0.017
+```
+
+Les sons audibles ont des longueurs d’onde comprises entre $1{,}7$ cm et $17$ m environ : du même ordre que les objets qui nous entourent, ce qui explique que le son contourne facilement les obstacles.
+
+::: remarque Simuler une onde sinusoïdale
+Pour une onde sinusoïdale qui se propage dans le sens de l’axe $(Ox)$, l’élongation d’un point d’abscisse $x$ à l’instant $t$ peut s’écrire $y = A \sin\left(2\pi\left(\dfrac{t}{T} - \dfrac{x}{\lambda}\right)\right)$. En faisant calculer cette expression pour de nombreuses valeurs de $x$, à des instants successifs, un programme peut afficher l’aspect de la corde qui se déplace : c’est ainsi que l’on anime la propagation d’une onde à l’écran.
+:::
+
+::: retenir
+- Onde mécanique progressive : propagation d’une perturbation dans un milieu matériel, avec transport d’énergie mais sans transport de matière.
+- Célérité $v = d / \Delta t$ ; retard $\tau = d / v$ ; écho : la durée correspond à l’aller-retour.
+- Onde sinusoïdale : période $T$ (dans le temps), longueur d’onde $\lambda$ (dans l’espace), $\lambda = v T = v / f$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

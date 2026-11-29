@@ -1,0 +1,591 @@
+{
+ "notion": 183,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\1ere\\183_probabilites-conditionnelles-et-independance",
+ "date": "2026-11-26T22:07:57",
+ "cours": [
+  {
+   "id": 171,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Calculer une probabilité conditionnelle $P_A(B)$ à partir d’un tableau croisé ou d’un arbre.\n- Construire un arbre pondéré à partir d’un texte et en utiliser les règles.\n- Utiliser une partition de l’univers et la formule des probabilités totales.\n- Distinguer $P_A(B)$ et $P_B(A)$, notamment dans les tests (faux positifs).\n- Reconnaître deux événements indépendants ; modéliser deux épreuves indépendantes.\n- Simuler une expérience aléatoire en Python et comparer fréquences et probabilités.\n:::\n\n::: prerequis\n- Événements $A \\cap B$ (« $A$ et $B$ »), $A \\cup B$ (« $A$ ou $B$ »), contraire $\\overline{A}$.\n- $P(\\overline{A}) = 1 - P(A)$ ;\n- $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$\n- Situation d’équiprobabilité : $P(A) = \\dfrac{\\text{nombre d’issues de } A}{\\text{nombre total d’issues}}$.\n:::\n\n## I. Probabilité conditionnelle\n\n### 1. Définition\n\n::: definition Probabilité de $B$ sachant $A$\nSoit $A$ un événement de probabilité non nulle et $B$ un événement. La **probabilité de $B$ sachant $A$** est le nombre\n\n$$P_A(B) = \\frac{P(A \\cap B)}{P(A)}$$\n\nC’est la probabilité que $B$ soit réalisé **lorsque l’on sait** que $A$ est réalisé : l’univers est « réduit » à $A$.\n:::\n\n::: exemple Tableau croisé d’effectifs\nDans un lycée de $200$ élèves, on relève le sexe (fille $F$ ou garçon $G$) et l’inscription à l’atelier théâtre ($T$). On choisit un élève au hasard : tous les élèves ont la même probabilité d’être choisis.\n\n| | $T$ | $\\overline{T}$ | Total |\n|---|---|---|---|\n| $F$ | $45$ | $75$ | $120$ |\n| $G$ | $30$ | $50$ | $80$ |\n| Total | $75$ | $125$ | $200$ |\n\n- Parmi les filles, la proportion d’inscrites au théâtre est $P_F(T) = \\dfrac{45}{120} = 0{,}375$.\n- Parmi les inscrits au théâtre, la proportion de filles est $P_T(F) = \\dfrac{45}{75} = 0{,}6$.\n- La probabilité que l’élève soit une fille inscrite au théâtre est $P(F \\cap T) = \\dfrac{45}{200} = 0{,}225$.\n:::\n\n::: methode Probabilité conditionnelle et tableau croisé\nDans une situation d’équiprobabilité, $P_A(B)$ est la proportion des individus de $A$ qui sont aussi dans $B$ :\n\n$$P_A(B) = \\frac{\\text{effectif de } A \\cap B}{\\text{effectif de } A}$$\n\nOn lit donc la ligne (ou la colonne) de $A$ **seulement**, et on divise par son total.\n:::\n\n::: attention Trois probabilités à ne pas confondre\n- $P_F(T) = 0{,}375$ : on se place **parmi les filles** (on divise par $120$) ;\n- $P_T(F) = 0{,}6$ : on se place **parmi les inscrits au théâtre** (on divise par $75$) ;\n- $P(F \\cap T) = 0{,}225$ : on se place **parmi tous les élèves** (on divise par $200$).\n:::\n\n[IMAGE_7]\n\n### 2. Propriétés\n\n::: propriete Probabilités composées\nSi $P(A) \\neq 0$ :\n\n$$P(A \\cap B) = P(A) \\times P_A(B)$$\n\nDe plus, $P_A$ est une probabilité : $0 \\leqslant P_A(B) \\leqslant 1$ et $P_A(\\overline{B}) = 1 - P_A(B)$.\n:::\n\n::: exemple\nAvec le tableau précédent : $P_F(\\overline{T}) = 1 - 0{,}375 = 0{,}625$, et l’on retrouve bien $\\dfrac{75}{120} = 0{,}625$.\n:::\n\n### 3. Traduire un énoncé\n\n::: methode Passer du texte aux notations\n| Phrase de l’énoncé | Notation |\n|---|---|\n| « $30\\,\\%$ des clients sont des jeunes » | $P(J) = 0{,}3$ |\n| « **parmi** les jeunes, $60\\,\\%$ achètent » | $P_J(A) = 0{,}6$ |\n| « $18\\,\\%$ des clients sont des jeunes **qui** achètent » | $P(J \\cap A) = 0{,}18$ |\n| « **sachant** qu’il achète, le client est jeune » | $P_A(J)$ |\n\nLes mots « parmi », « sachant que », « lorsque », « si » signalent une probabilité **conditionnelle** ; « et », « qui » signalent une **intersection**.\n:::\n\n## II. Arbres pondérés\n\nUne expérience en deux étapes se représente par un **arbre pondéré** : les branches du premier niveau portent $P(A)$ et $P(\\overline{A})$, celles du second niveau portent des probabilités **conditionnelles**.\n\n[IMAGE_1]\n\n::: propriete Règles des arbres pondérés\n1. La somme des probabilités des branches issues d’un même nœud vaut $1$.\n2. La probabilité d’un **chemin** est le **produit** des probabilités de ses branches : c’est la formule $P(A \\cap B) = P(A) \\times P_A(B)$.\n3. La probabilité d’un événement est la **somme** des probabilités des chemins qui y mènent.\n:::\n\n::: exemple Le bus de Léa\nIl pleut un jour sur trois environ : on note $A$ : « il pleut », avec $P(A) = 0{,}3$. S’il pleut, Léa prend le bus ($B$) avec la probabilité $0{,}8$ ; s’il ne pleut pas, avec la probabilité $0{,}1$. Ainsi $P_A(B) = 0{,}8$ et $P_{\\overline{A}}(B) = 0{,}1$.\n:::\n\n[IMAGE_2]\n\n- Règle 1 : $P(\\overline{A}) = 1 - 0{,}3 = 0{,}7$, $P_A(\\overline{B}) = 0{,}2$ et $P_{\\overline{A}}(\\overline{B}) = 0{,}9$.\n- Règle 2 : $P(A \\cap B) = 0{,}3 \\times 0{,}8 = 0{,}24$ : il pleut **et** Léa prend le bus.\n- Contrôle : la somme des quatre chemins vaut $0{,}24 + 0{,}06 + 0{,}07 + 0{,}63 = 1$.\n\n::: attention\nSur une branche du second niveau, on lit $P_A(B)$, et non $P(B)$ ni $P(A \\cap B)$. Ici $0{,}8$ n’est **pas** la probabilité que Léa prenne le bus.\n:::\n\n## III. Partition et probabilités totales\n\n::: definition Partition de l’univers\nDes événements $A_1, A_2, \\ldots, A_n$ de probabilités non nulles forment une **partition** de l’univers $\\Omega$ s’ils sont deux à deux incompatibles et si leur réunion est $\\Omega$ : chaque issue est dans un et un seul $A_i$.\n\nExemple : $A$ et $\\overline{A}$ forment toujours une partition de $\\Omega$.\n:::\n\n[IMAGE_3]\n\n::: theoreme Formule des probabilités totales\nSi $A_1, A_2, \\ldots, A_n$ forment une partition de l’univers, alors pour tout événement $B$ :\n\n$$\n\\begin{aligned}\nP(B) &= P(A_1 \\cap B) + \\cdots + P(A_n \\cap B) \\\\\n&= P(A_1) P_{A_1}(B) + \\cdots \\\\\n&\\quad + P(A_n) P_{A_n}(B)\n\\end{aligned}\n$$\n\nEn particulier, avec la partition $\\{A, \\overline{A}\\}$ :\n\n$$P(B) = P(A) P_A(B) + P(\\overline{A}) P_{\\overline{A}}(B)$$\n:::\n\nDans l’arbre, c’est la règle 3 : on ajoute les chemins qui mènent à $B$ (en vert dans l’arbre du bus).\n\n::: exemple Le bus de Léa (suite)\n$$\n\\begin{aligned}\nP(B) &= P(A \\cap B) + P(\\overline{A} \\cap B) \\\\\n&= 0{,}3 \\times 0{,}8 + 0{,}7 \\times 0{,}1 \\\\\n&= 0{,}24 + 0{,}07 \\\\\n&= 0{,}31\n\\end{aligned}\n$$\n\nLéa prend le bus environ un jour sur trois.\n:::\n\n## IV. Inverser un conditionnement : les tests\n\n::: methode Calculer $P_B(A)$ quand l’énoncé donne $P_A(B)$\n1. On construit l’arbre pondéré (premier niveau : $A$, $\\overline{A}$).\n2. On calcule $P(A \\cap B)$ avec un chemin.\n3. On calcule $P(B)$ avec la formule des probabilités totales.\n4. On conclut : $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)}$.\n:::\n\n::: exemple Le bus de Léa (fin)\nSachant que Léa a pris le bus, la probabilité qu’il ait plu est\n\n$$\n\\begin{aligned}\nP_B(A) &= \\frac{P(A \\cap B)}{P(B)} = \\frac{0{,}24}{0{,}31} \\\\\n&= \\frac{24}{31} \\approx 0{,}774\n\\end{aligned}\n$$\n:::\n\n::: exemple Test de dépistage\nUne maladie touche $2\\,\\%$ de la population. Un test est positif chez $95\\,\\%$ des malades ; il est aussi positif chez $5\\,\\%$ des personnes saines : ce sont les **faux positifs**. On choisit une personne au hasard ; $M$ : « la personne est malade », $T$ : « le test est positif ».\n\nDonnées : $P(M) = 0{,}02$, $P_M(T) = 0{,}95$ et $P_{\\overline{M}}(T) = 0{,}05$.\n:::\n\n[IMAGE_4]\n\nProbabilités totales (chemins verts) :\n\n$$\n\\begin{aligned}\nP(T) &= P(M \\cap T) + P(\\overline{M} \\cap T) \\\\\n&= 0{,}02 \\times 0{,}95 + 0{,}98 \\times 0{,}05 \\\\\n&= 0{,}019 + 0{,}049 \\\\\n&= 0{,}068\n\\end{aligned}\n$$\n\nInversion du conditionnement :\n\n$$\n\\begin{aligned}\nP_T(M) &= \\frac{P(M \\cap T)}{P(T)} = \\frac{0{,}019}{0{,}068} \\\\\n&= \\frac{19}{68} \\approx 0{,}279\n\\end{aligned}\n$$\n\n::: remarque Le même calcul avec un tableau\nSur $10\\,000$ personnes, on attend $200$ malades et $9\\,800$ personnes saines :\n\n| | $T$ | $\\overline{T}$ | Total |\n|---|---|---|---|\n| $M$ | $190$ | $10$ | $200$ |\n| $\\overline{M}$ | $490$ | $9\\,310$ | $9\\,800$ |\n| Total | $680$ | $9\\,320$ | $10\\,000$ |\n\nParmi les $680$ tests positifs, seuls $190$ concernent des malades : $\\dfrac{190}{680} = \\dfrac{19}{68} \\approx 0{,}279$.\n:::\n\n::: retenir Interprétation\nLe test est fiable chez les malades ($P_M(T) = 0{,}95$), et pourtant, avec un test positif, la probabilité d’être malade n’est que d’environ $28\\,\\%$ : la maladie est rare, donc la plupart des positifs sont des faux positifs ($490$ sur $680$). On confirme un résultat positif par un second examen.\n:::\n\n::: attention\n$P_M(T)$ et $P_T(M)$ sont deux nombres différents. Les confondre est l’erreur la plus fréquente du chapitre (on parle d’« inversion du conditionnement »).\n:::\n\n## V. Indépendance de deux événements\n\n::: definition Événements indépendants\nDeux événements $A$ et $B$ sont **indépendants** si\n\n$$P(A \\cap B) = P(A) \\times P(B)$$\n\nLorsque $P(A) \\neq 0$, cela équivaut à $P_A(B) = P(B)$ : savoir que $A$ est réalisé ne change pas la probabilité de $B$.\n:::\n\n::: exemple Le tableau du théâtre\n$$\n\\begin{aligned}\nP(F) &= \\frac{120}{200} = 0{,}6 \\\\\nP(T) &= \\frac{75}{200} = 0{,}375\n\\end{aligned}\n$$\n\ndonc\n\n$$\n\\begin{aligned}\nP(F) \\times P(T) &= 0{,}6 \\times 0{,}375 \\\\\n&= 0{,}225 = P(F \\cap T)\n\\end{aligned}\n$$\n\n$F$ et $T$ sont indépendants. On le voit aussi avec $P_F(T) = 0{,}375 = P(T)$ : la proportion d’inscrits au théâtre est la même chez les filles que dans tout le lycée.\n:::\n\n[IMAGE_8]\n\n::: exemple Avec un dé équilibré\n$A$ : « obtenir un nombre pair », $B$ : « obtenir $1$ ou $2$ », $C$ : « obtenir au plus $3$ ».\n\n- $P(A \\cap B) = P(\\{2\\}) = \\dfrac{1}{6}$ et $P(A) \\times P(B) = \\dfrac{1}{2} \\times \\dfrac{1}{3} = \\dfrac{1}{6}$ : $A$ et $B$ sont indépendants.\n- $P(A \\cap C) = P(\\{2\\}) = \\dfrac{1}{6}$ et $P(A) \\times P(C) = \\dfrac{1}{2} \\times \\dfrac{1}{2} = \\dfrac{1}{4}$ : $A$ et $C$ ne sont pas indépendants.\n:::\n\n::: propriete Indépendance et événement contraire\nSi $A$ et $B$ sont indépendants, alors $A$ et $\\overline{B}$ sont indépendants.\n:::\n\n::: demonstration\n$A$ est la réunion des deux événements incompatibles $A \\cap B$ et $A \\cap \\overline{B}$, donc $P(A) = P(A \\cap B) + P(A \\cap \\overline{B})$. Ainsi :\n\n$$\n\\begin{aligned}\nP(A \\cap \\overline{B}) &= P(A) - P(A \\cap B) \\\\\n&= P(A) - P(A) \\times P(B) \\\\\n&= P(A) \\times \\big(1 - P(B)\\big) \\\\\n&= P(A) \\times P(\\overline{B})\n\\end{aligned}\n$$\n\ndonc $A$ et $\\overline{B}$ sont indépendants.\n:::\n\nEn appliquant deux fois cette propriété, $\\overline{A}$ et $\\overline{B}$ sont aussi indépendants.\n\n::: attention Indépendants ou incompatibles ?\nCe sont deux notions différentes. **Incompatibles** signifie $A \\cap B = \\varnothing$, donc $P(A \\cap B) = 0$. Deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants, puisque $P(A) \\times P(B) \\neq 0$.\n\nExemple : « obtenir un nombre pair » et « obtenir $3$ » sont incompatibles, donc pas indépendants.\n:::\n\n## VI. Succession de deux épreuves indépendantes\n\n::: propriete\nDeux épreuves sont **indépendantes** lorsque le résultat de la première ne modifie pas les probabilités des résultats de la seconde (lancers successifs, tirages **avec remise**…). La probabilité d’un couple de résultats $(x, y)$ est alors le produit :\n\n$$P\\big((x\\,;y)\\big) = P(x) \\times P(y)$$\n\nDans l’arbre, les branches du second niveau portent les **mêmes** probabilités, quelle que soit la branche du premier niveau.\n:::\n\n::: exemple Deux tirages avec remise\nUne urne contient $3$ boules rouges et $2$ boules bleues. On tire une boule, on note sa couleur, on la **remet**, puis on tire une seconde boule. On note $R_1$ : « la première boule est rouge », $R_2$ : « la seconde est rouge », de même $B_1$ et $B_2$.\n:::\n\n[IMAGE_5]\n\nOn peut aussi présenter les quatre issues dans un tableau à double entrée (produits des probabilités) :\n\n| 1er / 2e | $R_2$ : $\\dfrac{3}{5}$ | $B_2$ : $\\dfrac{2}{5}$ |\n|---|---|---|\n| $R_1$ : $\\dfrac{3}{5}$ | $\\dfrac{9}{25}$ | $\\dfrac{6}{25}$ |\n| $B_1$ : $\\dfrac{2}{5}$ | $\\dfrac{6}{25}$ | $\\dfrac{4}{25}$ |\n\nLa probabilité d’obtenir deux boules de même couleur (chemins verts) est\n\n$$P = \\frac{9}{25} + \\frac{4}{25} = \\frac{13}{25}$$\n\n::: attention Tirages sans remise\nSans remise, la composition de l’urne change après le premier tirage : les deux épreuves ne sont **pas** indépendantes, et les probabilités du second niveau changent d’une branche à l’autre.\n:::\n\n## VII. Simulation en Python\n\n`random()` renvoie un nombre aléatoire de $[0\\,;1[$ ; le test `random() < p` est vrai avec la probabilité $p$. On simule ainsi le test de dépistage du IV :\n\n```python\nfrom random import random\n\ndef personne():\n    m = random() < 0.02\n    if m:\n        t = random() < 0.95\n    else:\n        t = random() < 0.05\n    return m, t\n\ndef freq(n):\n    nb_t = 0\n    nb_mt = 0\n    for k in range(n):\n        m, t = personne()\n        if t:\n            nb_t = nb_t + 1\n            if m:\n                nb_mt = nb_mt + 1\n    return nb_mt / nb_t\n```\n\n- `personne()` suit l’arbre : on tire d’abord $M$, puis $T$ avec la probabilité **conditionnelle** qui convient.\n- `freq(n)` simule $n$ personnes et renvoie la **fréquence** des malades parmi les testés positifs.\n\nUne exécution de `freq(100000)` a renvoyé environ $0{,}284$. Le graphique montre la fréquence des malades parmi les positifs au fil des $100\\,000$ personnes simulées : elle se stabilise près de $P_T(M) \\approx 0{,}279$.\n\n[IMAGE_6]\n\n::: remarque\nPour un petit nombre de personnes, la fréquence varie beaucoup d’une simulation à l’autre ; plus $n$ est grand, plus elle est proche de la probabilité.\n:::\n\n::: retenir\n- $P_A(B) = \\dfrac{P(A \\cap B)}{P(A)}$ et $P(A \\cap B) = P(A) \\times P_A(B)$.\n- Arbre : somme $1$ à chaque nœud ; chemin $=$ produit ; événement $=$ somme des chemins.\n- Probabilités totales : $P(B) = P(A)P_A(B) + P(\\overline{A})P_{\\overline{A}}(B)$.\n- Inversion : $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)}$, avec $P(B)$ obtenu par les probabilités totales.\n- Indépendance : $P(A \\cap B) = P(A) \\times P(B)$ ; alors $A$ et $\\overline{B}$ sont aussi indépendants.\n- Deux épreuves indépendantes : on multiplie les probabilités des deux résultats.\n\nFiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 83,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nL’essentiel du chapitre : probabilité conditionnelle, tableau croisé, arbre pondéré, probabilités totales, tests et faux positifs, indépendance, deux épreuves indépendantes, simulation. Programme de Première spécialité.\n:::\n\n## I. Probabilité conditionnelle\n\n::: formule\n$$\n\\begin{gathered}\nP_A(B) = \\frac{P(A \\cap B)}{P(A)} \\quad (P(A) \\neq 0) \\\\\nP(A \\cap B) = P(A) \\times P_A(B) \\\\\nP_A(\\overline{B}) = 1 - P_A(B)\n\\end{gathered}\n$$\n:::\n\n- $P_A(B)$ se lit « probabilité de $B$ sachant $A$ ».\n- Tableau croisé d’effectifs : $P_A(B) = \\dfrac{\\text{effectif de } A \\cap B}{\\text{effectif de } A}$ (on ne lit que la ligne ou la colonne de $A$).\n- « parmi », « sachant que », « si » $\\to$ conditionnelle ; « et », « qui » $\\to$ intersection.\n\n## II. Arbre pondéré\n\n[IMAGE_1]\n\n1. Branches issues d’un même nœud : somme $1$.\n2. Chemin : **produit** des probabilités (c’est $P(A \\cap B)$).\n3. Événement : **somme** des chemins qui y mènent.\n\n## III. Probabilités totales et inversion\n\nPartition $A_1, \\ldots, A_n$ : événements deux à deux incompatibles, de réunion $\\Omega$.\n\n[IMAGE_2]\n\n::: formule\n$$\n\\begin{aligned}\nP(B) &= P(A_1 \\cap B) + \\cdots + P(A_n \\cap B) \\\\\nP(B) &= P(A)P_A(B) + P(\\overline{A})P_{\\overline{A}}(B)\n\\end{aligned}\n$$\n:::\n\n::: methode Inverser un conditionnement\nL’arbre donne $P_A(B)$ ; pour $P_B(A)$ : chemin $P(A \\cap B)$, puis $P(B)$ par les probabilités totales, puis $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)}$.\n:::\n\nExemple (test, $2\\,\\%$ de malades, $5\\,\\%$ de faux positifs) : $P(T) = 0{,}068$ et $P_T(M) = \\dfrac{0{,}019}{0{,}068} \\approx 0{,}279$, bien loin de $P_M(T) = 0{,}95$.\n\n[IMAGE_3]\n\n## IV. Indépendance\n\n$A$ et $B$ sont **indépendants** lorsque :\n\n::: formule\n$$P(A \\cap B) = P(A) \\times P(B)$$\n:::\n\n- Si $P(A) \\neq 0$ : indépendants $\\iff P_A(B) = P(B)$.\n- Si $A$ et $B$ sont indépendants, $A$ et $\\overline{B}$ le sont aussi. Démonstration au programme :\n\n$$\n\\begin{aligned}\nP(A \\cap \\overline{B}) &= P(A) - P(A)P(B) \\\\\n&= P(A)P(\\overline{B})\n\\end{aligned}\n$$\n\n- **Deux épreuves indépendantes** (lancers, tirages avec remise) : $P\\big((x\\,;y)\\big) = P(x) \\times P(y)$ ; dans l’arbre, le second niveau est identique sur chaque branche.\n\n[IMAGE_4]\n\n## V. Simulation\n\n- `random() < p` est vrai avec la probabilité $p$ ; une fonction suit l’arbre (première épreuve, puis seconde avec la probabilité conditionnelle qui convient).\n- Pour $n$ grand, la fréquence observée se rapproche de la probabilité (par exemple d’une probabilité conditionnelle : fréquence de $M$ parmi les positifs).\n\n## VI. Les pièges à éviter\n\n::: attention Les erreurs classiques\n1. Confondre $P_A(B)$, $P_B(A)$ et $P(A \\cap B)$.\n2. Lire $P(B)$ sur une branche du second niveau : c’est $P_A(B)$.\n3. Oublier un chemin dans la formule des probabilités totales.\n4. Confondre **incompatibles** ($A \\cap B = \\varnothing$) et **indépendants** ($P(A \\cap B) = P(A)P(B)$).\n5. Multiplier les probabilités de deux tirages **sans remise** comme s’ils étaient indépendants.\n:::\n\n::: remarque Réflexe\nTraduire chaque donnée de l’énoncé en $P(\\ldots)$ ou $P_{\\ldots}(\\ldots)$ **avant** de dessiner l’arbre.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 4944,
+   "question": "<!-- optitab:1 -->\nDans un lycée, $35\\,\\%$ des élèves sont internes. Parmi les internes, $60\\,\\%$ pratiquent un sport à l’association sportive ; parmi les autres élèves, $30\\,\\%$. On choisit un élève au hasard ; on note $I$ : « l’élève est interne » et $S$ : « l’élève pratique un sport à l’association sportive ».\n\n1. Traduire les nombres $0{,}35$, $0{,}6$ et $0{,}3$ avec des notations de probabilités.\n2. Compléter l’arbre pondéré ci-dessous.\n3. Calculer $P(I \\cap S)$ et traduire ce résultat par une phrase.\n4. Montrer que $P(S) = 0{,}405$.\n5. L’élève choisi pratique un sport à l’association sportive. Quelle est la probabilité qu’il soit interne ? Arrondir au millième.\n6. Traduire $P_{\\overline{S}}(I)$ par une phrase, puis la calculer (arrondir au millième).\n7. Les événements $I$ et $S$ sont-ils indépendants ?\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Traduire les données\n\n::: methode\n« $x\\,\\%$ des élèves » donne une probabilité simple ; « parmi les internes, $x\\,\\%$ » donne une probabilité conditionnelle.\n:::\n\n::: etape Traduction\n- « $35\\,\\%$ des élèves sont internes » : $P(I) = 0{,}35$ ;\n- « **parmi les internes**, $60\\,\\%$ » : $P_I(S) = 0{,}6$ ;\n- « **parmi les autres élèves**, $30\\,\\%$ » : $P_{\\overline{I}}(S) = 0{,}3$.\n:::\n\n::: resultat\n$P(I) = 0{,}35$, $P_I(S) = 0{,}6$, $P_{\\overline{I}}(S) = 0{,}3$.\n:::\n\n## Question 2 : Compléter l’arbre\n\n::: methode\nLa somme des branches issues d’un même nœud vaut $1$.\n:::\n\n::: etape Compléments\n$P(\\overline{I}) = 0{,}65$, $P_I(\\overline{S}) = 0{,}4$, $P_{\\overline{I}}(\\overline{S}) = 0{,}7$.\n\n[IMAGE_2]\n:::\n\n::: resultat\n$0{,}65$ ; $0{,}4$ ; $0{,}7$.\n:::\n\n## Question 3 : Un chemin\n\n::: methode\n$I \\cap S$ correspond à un chemin de l’arbre : on multiplie les probabilités de ses branches.\n:::\n\n::: etape Produit des branches\n$$P(I \\cap S) = 0{,}35 \\times 0{,}6 = 0{,}21$$\n:::\n\n::: resultat\n$P(I \\cap S) = 0{,}21$ : $21\\,\\%$ des élèves sont internes **et** pratiquent un sport à l’association sportive.\n:::\n\n## Question 4 : Probabilités totales\n\n::: methode\nFormule des probabilités totales : on ajoute les deux chemins qui mènent à $S$.\n:::\n\n::: etape Deux chemins mènent à $S$\n$$\n\\begin{aligned}\nP(S) &= 0{,}35 \\times 0{,}6 + 0{,}65 \\times 0{,}3 \\\\\n&= 0{,}21 + 0{,}195 \\\\\n&= 0{,}405\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(S) = 0{,}405$.\n:::\n\n## Question 5 : Interne sachant sportif\n\n::: methode\nOn inverse le conditionnement : $P_S(I) = \\frac{P(I \\cap S)}{P(S)}$.\n:::\n\n::: etape Inversion\n$$\n\\begin{aligned}\nP_S(I) &= \\frac{P(I \\cap S)}{P(S)} = \\frac{0{,}21}{0{,}405} \\\\\n&= \\frac{14}{27} \\approx 0{,}519\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P_S(I) \\approx 0{,}519$.\n:::\n\n::: attention Erreur fréquente\nConfondre $P_S(I)$ et $P_I(S)$ : l’énoncé donne $P_I(S) = 0{,}6$, alors qu’on cherche la probabilité d’être interne **parmi** les sportifs.\n:::\n\n## Question 6 : Traduire et calculer $P_{\\overline{S}}(I)$\n\n::: methode\nLa condition se place en indice : on se place parmi les élèves sans sport, puis $P_{\\overline{S}}(I) = \\frac{P(I \\cap \\overline{S})}{P(\\overline{S})}$.\n:::\n\n::: etape Traduction\n$P_{\\overline{S}}(I)$ est la probabilité qu’un élève qui ne pratique pas de sport à l’association sportive soit interne.\n:::\n\n::: etape Calcul\n$P(\\overline{S}) = 1 - 0{,}405 = 0{,}595$ et $P(I \\cap \\overline{S}) = 0{,}35 \\times 0{,}4 = 0{,}14$.\n\n$$P_{\\overline{S}}(I) = \\frac{0{,}14}{0{,}595} = \\frac{4}{17} \\approx 0{,}235$$\n:::\n\n::: resultat\n$P_{\\overline{S}}(I) \\approx 0{,}235$.\n:::\n\n## Question 7 : Indépendance\n\n::: methode\nDeux événements sont indépendants si la condition ne change pas la probabilité : on compare $P_I(S)$ et $P(S)$.\n:::\n\n::: etape Comparaison\n$P_I(S) = 0{,}6$ alors que $P(S) = 0{,}405$ : savoir que l’élève est interne augmente la probabilité qu’il pratique un sport.\n:::\n\n::: resultat\n$I$ et $S$ ne sont pas indépendants.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $P(I) = 0{,}35$ ; $P_I(S) = 0{,}6$ ; $P_{\\overline{I}}(S) = 0{,}3$.\n2. $P(\\overline{I}) = 0{,}65$ ; $P_I(\\overline{S}) = 0{,}4$ ; $P_{\\overline{I}}(\\overline{S}) = 0{,}7$.\n3. $P(I \\cap S) = 0{,}21$.\n4. $P(S) = 0{,}21 + 0{,}195 = 0{,}405$.\n5. $P_S(I) = \\frac{14}{27} \\approx 0{,}519$.\n6. $P_{\\overline{S}}(I) = \\frac{4}{17} \\approx 0{,}235$.\n7. $P_I(S) = 0{,}6 \\neq P(S)$ : pas indépendants.",
+   "titre": "Découverte - Lire et compléter un arbre pondéré",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDans un lycée, $35\\,\\%$ des élèves sont internes. Parmi les internes, $60\\,\\%$ pratiquent un sport à l’association sportive ; parmi les autres élèves, $30\\,\\%$. On choisit un élève au hasard ; on note $I$ : « l’élève est interne » et $S$ : « l’élève pratique un sport à l’association sportive ».\n\n1. Traduire les nombres $0{,}35$, $0{,}6$ et $0{,}3$ avec des notations de probabilités.\n2. Compléter l’arbre pondéré ci-dessous.\n3. Calculer $P(I \\cap S)$ et traduire ce résultat par une phrase.\n4. Montrer que $P(S) = 0{,}405$.\n5. L’élève choisi pratique un sport à l’association sportive. Quelle est la probabilité qu’il soit interne ? Arrondir au millième.\n6. Traduire $P_{\\overline{S}}(I)$ par une phrase, puis la calculer (arrondir au millième).\n7. Les événements $I$ et $S$ sont-ils indépendants ?\n\n[IMAGE_1]"
+  },
+  {
+   "id": 4943,
+   "question": "<!-- optitab:1 -->\nUne salle de sport compte $500$ adhérents. On note $A$ : « l’adhérent a un abonnement annuel » et $M$ : « l’adhérent pratique la musculation ». On choisit un adhérent au hasard. Le tableau ci-dessous est incomplet.\n\n| | $M$ | $\\overline{M}$ | Total |\n|---|---|---|---|\n| $A$ | $120$ | $\\ldots$ | $200$ |\n| $\\overline{A}$ | $\\ldots$ | $195$ | $\\ldots$ |\n| Total | $\\ldots$ | $\\ldots$ | $500$ |\n\n1. Compléter le tableau.\n2. Calculer $P(A)$, $P(M)$ et $P(A \\cap M)$.\n3. Calculer $P_A(M)$ et $P_M(A)$, puis traduire chacune par une phrase.\n4. Écrire avec une notation, puis calculer :\n   - a) la probabilité qu’un adhérent sans abonnement annuel pratique la musculation ;\n   - b) la probabilité qu’un adhérent qui ne pratique pas la musculation n’ait pas d’abonnement annuel (arrondir au millième).\n5. Les événements $A$ et $M$ sont-ils indépendants ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Compléter le tableau\n\n::: methode\nChaque ligne et chaque colonne a pour somme son total ; on commence par les lignes ou colonnes où il ne manque qu’une case.\n:::\n\n::: etape Calculs\n- Ligne $A$ : $200 - 120 = 80$.\n- Total de $\\overline{A}$ : $500 - 200 = 300$.\n- Ligne $\\overline{A}$ : $300 - 195 = 105$.\n- Colonnes : $120 + 105 = 225$ et $80 + 195 = 275$ ; contrôle $225 + 275 = 500$.\n:::\n\n::: etape Tableau complété\nLes cases trouvées sont en vert.\n\n[IMAGE_1]\n:::\n\n::: resultat\n$A \\cap \\overline{M}$ : $80$ ; $\\overline{A} \\cap M$ : $105$ ; totaux $300$, $225$ et $275$.\n:::\n\n## Question 2 : Trois probabilités « simples »\n\n::: methode\nOn divise par l’effectif total $500$.\n:::\n\n::: etape Calculs\n$$\n\\begin{aligned}\nP(A) &= \\frac{200}{500} = 0{,}4 \\\\\nP(M) &= \\frac{225}{500} = 0{,}45 \\\\\nP(A \\cap M) &= \\frac{120}{500} = 0{,}24\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(A) = 0{,}4$, $P(M) = 0{,}45$, $P(A \\cap M) = 0{,}24$.\n:::\n\n## Question 3 : Deux probabilités conditionnelles\n\n::: methode\n$P_A(M)$ : on se place **parmi les abonnés annuels** (ligne $A$) ; $P_M(A)$ : on se place **parmi les pratiquants de musculation** (colonne $M$).\n:::\n\n::: etape $P_A(M)$\n$$P_A(M) = \\frac{120}{200} = 0{,}6$$\n\nParmi les adhérents ayant un abonnement annuel, $60\\,\\%$ pratiquent la musculation.\n:::\n\n::: etape $P_M(A)$\n$$P_M(A) = \\frac{120}{225} = \\frac{8}{15} \\approx 0{,}533$$\n\nParmi les adhérents qui pratiquent la musculation, environ $53\\,\\%$ ont un abonnement annuel.\n:::\n\n::: resultat\n$P_A(M) = 0{,}6$ et $P_M(A) = \\dfrac{8}{15} \\approx 0{,}533$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le total général $500$ : pour $P_A(M)$, on divise par l’effectif de la condition $A$, c’est-à-dire $200$.\n:::\n\n## Question 4 : Du texte aux notations\n\n::: methode\n« Un adhérent **sans** abonnement annuel » est la condition : elle se place en indice.\n:::\n\n::: etape a) Musculation sachant $\\overline{A}$\nC’est $P_{\\overline{A}}(M)$ : parmi les $300$ adhérents sans abonnement annuel, $105$ pratiquent la musculation.\n\n$$P_{\\overline{A}}(M) = \\frac{105}{300} = 0{,}35$$\n:::\n\n::: etape b) $\\overline{A}$ sachant $\\overline{M}$\nC’est $P_{\\overline{M}}(\\overline{A})$ : parmi les $275$ adhérents qui ne pratiquent pas la musculation, $195$ n’ont pas d’abonnement annuel.\n\n$$P_{\\overline{M}}(\\overline{A}) = \\frac{195}{275} = \\frac{39}{55} \\approx 0{,}709$$\n:::\n\n::: resultat\n$P_{\\overline{A}}(M) = 0{,}35$ et $P_{\\overline{M}}(\\overline{A}) \\approx 0{,}709$.\n:::\n\n## Question 5 : Indépendance\n\n::: methode\n$A$ et $M$ sont indépendants si et seulement si $P(A \\cap M) = P(A) \\times P(M)$ ; on peut aussi comparer $P_A(M)$ et $P(M)$.\n:::\n\n::: etape Comparaison\n$P(A) \\times P(M) = 0{,}4 \\times 0{,}45 = 0{,}18$, alors que $P(A \\cap M) = 0{,}24$.\n\nAutre façon : $P_A(M) = 0{,}6$ alors que $P(M) = 0{,}45$.\n:::\n\n::: resultat\n$A$ et $M$ ne sont pas indépendants : les abonnés annuels pratiquent plus souvent la musculation.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $80$ ; $105$ ; totaux $300$, $225$, $275$.\n2. $P(A) = 0{,}4$ ; $P(M) = 0{,}45$ ; $P(A \\cap M) = 0{,}24$.\n3. $P_A(M) = 0{,}6$ ; $P_M(A) = \\frac{8}{15} \\approx 0{,}533$.\n4. a) $P_{\\overline{A}}(M) = 0{,}35$. b) $P_{\\overline{M}}(\\overline{A}) = \\frac{39}{55} \\approx 0{,}709$.\n5. $0{,}18 \\neq 0{,}24$ : pas indépendants.",
+   "titre": "Découverte - Tableau croisé et traduction d'un énoncé",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne salle de sport compte $500$ adhérents. On note $A$ : « l’adhérent a un abonnement annuel » et $M$ : « l’adhérent pratique la musculation ». On choisit un adhérent au hasard. Le tableau ci-dessous est incomplet.\n\n| | $M$ | $\\overline{M}$ | Total |\n|---|---|---|---|\n| $A$ | $120$ | $\\ldots$ | $200$ |\n| $\\overline{A}$ | $\\ldots$ | $195$ | $\\ldots$ |\n| Total | $\\ldots$ | $\\ldots$ | $500$ |\n\n1. Compléter le tableau.\n2. Calculer $P(A)$, $P(M)$ et $P(A \\cap M)$.\n3. Calculer $P_A(M)$ et $P_M(A)$, puis traduire chacune par une phrase.\n4. Écrire avec une notation, puis calculer :\n   - a) la probabilité qu’un adhérent sans abonnement annuel pratique la musculation ;\n   - b) la probabilité qu’un adhérent qui ne pratique pas la musculation n’ait pas d’abonnement annuel (arrondir au millième).\n5. Les événements $A$ et $M$ sont-ils indépendants ?"
+  },
+  {
+   "id": 1312,
+   "question": "<!-- optitab:1 -->\nDevoir surveillé sur l’ensemble du chapitre. Les résultats non exacts sont arrondis au millième.\n\n**Partie A — Tableau croisé**\n\nUn lycée compte $400$ élèves. On note $C$ : « l’élève mange à la cantine » et $B$ : « l’élève vient en bus ». On choisit un élève au hasard.\n\n| | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $C$ | $168$ | $\\ldots$ | $280$ |\n| $\\overline{C}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $240$ | $\\ldots$ | $400$ |\n\n**A1.** Compléter le tableau.\n\n**A2.** Calculer $P_C(B)$ et $P_B(C)$, puis traduire chacune par une phrase.\n\n**A3.** Les événements $C$ et $B$ sont-ils indépendants ?\n\n**A4.** En déduire, sans calcul, la valeur de $P_{\\overline{C}}(B)$, puis la vérifier avec le tableau.\n\n**Partie B — Arbre et inversion du conditionnement**\n\nUne usine fabrique des pièces sur deux machines : la machine $M_1$ produit $60\\,\\%$ des pièces, la machine $M_2$ le reste. $1\\,\\%$ des pièces de $M_1$ et $3\\,\\%$ des pièces de $M_2$ sont défectueuses. On prélève une pièce au hasard ; $D$ : « la pièce est défectueuse ».\n\n**B1.** Compléter l’arbre pondéré ci-dessous.\n\n[IMAGE_1]\n\n**B2.** Calculer $P(M_1 \\cap D)$, puis montrer que $P(D) = 0{,}018$.\n\n**B3.** La pièce prélevée est défectueuse. Quelle est la probabilité qu’elle provienne de $M_2$ ?\n\n**B4.** La pièce prélevée n’est pas défectueuse. Quelle est la probabilité qu’elle provienne de $M_1$ ?\n\n**Partie C — Deux épreuves indépendantes**\n\nOn prélève deux pièces au hasard. La production est assez importante pour que les deux prélèvements soient considérés comme **indépendants**. On note $D_1$ : « la première pièce est défectueuse » et $D_2$ : « la seconde pièce est défectueuse ».\n\n**C1.** Compléter l’arbre ci-dessous.\n\n[IMAGE_2]\n\n**C2.** Calculer la probabilité que les deux pièces soient défectueuses.\n\n**C3.** Calculer la probabilité qu’au moins une des deux pièces soit défectueuse.",
+   "etapes": "<!-- optitab:1 -->\n## Partie A : Tableau croisé\n\n## Question A1 : Compléter le tableau\n\n::: methode\nDans chaque ligne et chaque colonne, la somme des cases est égale au total.\n:::\n\n::: etape Cases déduites des totaux\n- Ligne $C$ : $280 - 168 = 112$ élèves dans $C \\cap \\overline{B}$.\n- Colonne $B$ : $240 - 168 = 72$ élèves dans $\\overline{C} \\cap B$.\n- Total de $\\overline{C}$ : $400 - 280 = 120$ ; total de $\\overline{B}$ : $400 - 240 = 160$.\n- Dernière case : $120 - 72 = 48$ élèves dans $\\overline{C} \\cap \\overline{B}$.\n\nContrôle par la colonne $\\overline{B}$ : $112 + 48 = 160$.\n:::\n\n::: etape Tableau complété\nLes cases trouvées sont en vert.\n\n[IMAGE_3]\n:::\n\n::: resultat\n$C \\cap \\overline{B}$ : $112$ ; $\\overline{C} \\cap B$ : $72$ ; $\\overline{C} \\cap \\overline{B}$ : $48$ ; totaux $120$ et $160$.\n:::\n\n## Question A2 : Calculer $P_C(B)$ et $P_B(C)$\n\n::: methode\nL’élève est choisi au hasard : $P_C(B) = \\dfrac{\\text{effectif de } C \\cap B}{\\text{effectif de } C}$. On divise par le total de la **condition**.\n:::\n\n::: etape $P_C(B)$ : on se place parmi les $280$ élèves de la cantine\n$$P_C(B) = \\frac{168}{280} = 0{,}6$$\n\nParmi les élèves qui mangent à la cantine, $60\\,\\%$ viennent en bus.\n:::\n\n::: etape $P_B(C)$ : on se place parmi les $240$ élèves qui viennent en bus\n$$P_B(C) = \\frac{168}{240} = 0{,}7$$\n\nParmi les élèves qui viennent en bus, $70\\,\\%$ mangent à la cantine.\n:::\n\n::: attention\nMême numérateur $168$, mais pas le même dénominateur : $P_C(B) \\neq P_B(C)$.\n:::\n\n::: resultat\n$P_C(B) = 0{,}6$ et $P_B(C) = 0{,}7$.\n:::\n\n## Question A3 : Indépendance de $C$ et $B$\n\n::: methode\nOn compare $P(C \\cap B)$ et $P(C) \\times P(B)$.\n:::\n\n::: etape Les trois probabilités\n$$\n\\begin{aligned}\nP(C) &= \\frac{280}{400} = 0{,}7 \\\\\nP(B) &= \\frac{240}{400} = 0{,}6 \\\\\nP(C \\cap B) &= \\frac{168}{400} = 0{,}42\n\\end{aligned}\n$$\n:::\n\n::: etape Comparaison\n$$\n\\begin{aligned}\nP(C) \\times P(B) &= 0{,}7 \\times 0{,}6 \\\\\n&= 0{,}42 = P(C \\cap B)\n\\end{aligned}\n$$\n\nOn le voit aussi avec $P_C(B) = 0{,}6 = P(B)$.\n:::\n\n::: resultat\n$C$ et $B$ sont indépendants.\n:::\n\n## Question A4 : En déduire $P_{\\overline{C}}(B)$\n\n::: methode\nPropriété du cours : si deux événements sont indépendants, l’un est indépendant du contraire de l’autre.\n:::\n\n::: etape Déduction\n$B$ et $C$ sont indépendants, donc $B$ et $\\overline{C}$ aussi. Ainsi $P(\\overline{C} \\cap B) = P(\\overline{C}) \\times P(B)$, d’où\n\n$$P_{\\overline{C}}(B) = \\frac{P(\\overline{C} \\cap B)}{P(\\overline{C})} = P(B) = 0{,}6$$\n:::\n\n::: etape Vérification avec le tableau\nParmi les $120$ élèves qui ne mangent pas à la cantine, $72$ viennent en bus : $\\dfrac{72}{120} = 0{,}6$.\n:::\n\n::: resultat\n$P_{\\overline{C}}(B) = 0{,}6$.\n:::\n\n## Partie B : Arbre et inversion du conditionnement\n\n## Question B1 : Compléter l’arbre\n\n::: methode\nOn traduit les données : $P(M_1) = 0{,}6$, $P_{M_1}(D) = 0{,}01$, $P_{M_2}(D) = 0{,}03$. Puis à chaque nœud, la somme des branches vaut $1$.\n:::\n\n::: etape Probabilités manquantes\n- $P(M_2) = 1 - 0{,}6 = 0{,}4$ ;\n- $P_{M_1}(\\overline{D}) = 1 - 0{,}01 = 0{,}99$ ;\n- $P_{M_2}(\\overline{D}) = 1 - 0{,}03 = 0{,}97$.\n:::\n\n::: etape Arbre complété\nValeurs trouvées et probabilités des chemins en vert :\n\n[IMAGE_4]\n:::\n\n::: resultat\n$P(M_2) = 0{,}4$, $P_{M_1}(\\overline{D}) = 0{,}99$, $P_{M_2}(\\overline{D}) = 0{,}97$.\n:::\n\n## Question B2 : $P(M_1 \\cap D)$ et $P(D)$\n\n::: methode\nUn chemin : produit des branches. $P(D)$ : formule des probabilités totales avec la partition $\\{M_1, M_2\\}$.\n:::\n\n::: etape Chemins qui mènent à $D$\n$$\n\\begin{aligned}\nP(M_1 \\cap D) &= 0{,}6 \\times 0{,}01 = 0{,}006 \\\\\nP(M_2 \\cap D) &= 0{,}4 \\times 0{,}03 = 0{,}012\n\\end{aligned}\n$$\n:::\n\n::: etape Probabilités totales\n$$\n\\begin{aligned}\nP(D) &= P(M_1 \\cap D) + P(M_2 \\cap D) \\\\\n&= 0{,}006 + 0{,}012 \\\\\n&= 0{,}018\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(M_1 \\cap D) = 0{,}006$ et $P(D) = 0{,}018$.\n:::\n\n## Question B3 : Probabilité de $M_2$ sachant $D$\n\n::: methode\nOn cherche $P_D(M_2)$ alors que l’arbre donne $P_{M_2}(D)$ : on inverse le conditionnement.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP_D(M_2) &= \\frac{P(M_2 \\cap D)}{P(D)} = \\frac{0{,}012}{0{,}018} \\\\\n&= \\frac{2}{3} \\approx 0{,}667\n\\end{aligned}\n$$\n:::\n\n::: remarque\n$M_2$ ne fabrique que $40\\,\\%$ des pièces, mais deux pièces défectueuses sur trois en proviennent.\n:::\n\n::: resultat\n$P_D(M_2) = \\dfrac{2}{3} \\approx 0{,}667$.\n:::\n\n## Question B4 : Probabilité de $M_1$ sachant $\\overline{D}$\n\n::: methode\nOn inverse le conditionnement : $P_{\\overline{D}}(M_1) = \\frac{P(M_1 \\cap \\overline{D})}{P(\\overline{D})}$, avec $P(\\overline{D}) = 1 - P(D)$.\n:::\n\n::: etape Probabilité de $\\overline{D}$\n$P(\\overline{D}) = 1 - 0{,}018 = 0{,}982$ et $P(M_1 \\cap \\overline{D}) = 0{,}6 \\times 0{,}99 = 0{,}594$.\n:::\n\n::: etape Inversion\n$$P_{\\overline{D}}(M_1) = \\frac{0{,}594}{0{,}982} \\approx 0{,}605$$\n:::\n\n::: resultat\n$P_{\\overline{D}}(M_1) \\approx 0{,}605$.\n:::\n\n## Partie C : Deux épreuves indépendantes\n\n## Question C1 : Compléter l’arbre\n\n::: methode\nLes prélèvements sont indépendants : au second niveau, on retrouve les **mêmes** probabilités sur les deux branches, $P(D) = 0{,}018$ et $P(\\overline{D}) = 0{,}982$.\n:::\n\n::: etape Arbre complété\n[IMAGE_5]\n:::\n\n::: resultat\nToutes les branches $D$ portent $0{,}018$, toutes les branches $\\overline{D}$ portent $0{,}982$.\n:::\n\n## Question C2 : Deux pièces défectueuses\n\n::: methode\nLes prélèvements sont indépendants : la probabilité de l’intersection est le produit des probabilités.\n:::\n\n::: etape Produit des probabilités\n$$P(D_1 \\cap D_2) = 0{,}018 \\times 0{,}018 = 0{,}000324$$\n:::\n\n::: resultat\n$P(D_1 \\cap D_2) = 0{,}000324$.\n:::\n\n## Question C3 : Au moins une pièce défectueuse\n\n::: methode\n« Au moins une » est le contraire de « aucune » : on calcule $1 - P(\\overline{D_1} \\cap \\overline{D_2})$.\n:::\n\n::: etape Aucune pièce défectueuse\n$$P(\\overline{D_1} \\cap \\overline{D_2}) = 0{,}982^2 = 0{,}964324$$\n:::\n\n::: etape Événement contraire\n$$1 - 0{,}964324 = 0{,}035676 \\approx 0{,}036$$\n:::\n\n::: attention\nÉcrire $0{,}018 + 0{,}018$ est faux : les chemins $D_1 \\cap D_2$, $D_1 \\cap \\overline{D_2}$ et $\\overline{D_1} \\cap D_2$ sont trois chemins différents, qu’il faudrait tous ajouter.\n:::\n\n::: resultat\nLa probabilité qu’au moins une pièce soit défectueuse est environ $0{,}036$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. A1 : $112$ ; $72$ ; $48$ ; totaux $120$ et $160$.\n2. A2 : $P_C(B) = 0{,}6$ ; $P_B(C) = 0{,}7$.\n3. A3 : $P(C)P(B) = 0{,}42 = P(C \\cap B)$ : indépendants.\n4. A4 : $P_{\\overline{C}}(B) = P(B) = 0{,}6$, et $\\frac{72}{120} = 0{,}6$.\n5. B1 : $0{,}4$ ; $0{,}99$ ; $0{,}97$.\n6. B2 : $P(M_1 \\cap D) = 0{,}006$ ; $P(D) = 0{,}018$.\n7. B3 : $P_D(M_2) = \\frac{2}{3} \\approx 0{,}667$.\n8. B4 : $P_{\\overline{D}}(M_1) \\approx 0{,}605$.\n9. C1 : $0{,}018$ et $0{,}982$ à chaque niveau.\n10. C2 : $0{,}000324$.\n11. C3 : $1 - 0{,}982^2 \\approx 0{,}036$.",
+   "titre": "DS - Devoir surveillé complet",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDevoir surveillé sur l’ensemble du chapitre. Les résultats non exacts sont arrondis au millième.\n\n**Partie A — Tableau croisé**\n\nUn lycée compte $400$ élèves. On note $C$ : « l’élève mange à la cantine » et $B$ : « l’élève vient en bus ». On choisit un élève au hasard.\n\n| | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $C$ | $168$ | $\\ldots$ | $280$ |\n| $\\overline{C}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $240$ | $\\ldots$ | $400$ |\n\n**A1.** Compléter le tableau.\n\n**A2.** Calculer $P_C(B)$ et $P_B(C)$, puis traduire chacune par une phrase.\n\n**A3.** Les événements $C$ et $B$ sont-ils indépendants ?\n\n**A4.** En déduire, sans calcul, la valeur de $P_{\\overline{C}}(B)$, puis la vérifier avec le tableau.\n\n**Partie B — Arbre et inversion du conditionnement**\n\nUne usine fabrique des pièces sur deux machines : la machine $M_1$ produit $60\\,\\%$ des pièces, la machine $M_2$ le reste. $1\\,\\%$ des pièces de $M_1$ et $3\\,\\%$ des pièces de $M_2$ sont défectueuses. On prélève une pièce au hasard ; $D$ : « la pièce est défectueuse ».\n\n**B1.** Compléter l’arbre pondéré ci-dessous.\n\n[IMAGE_1]\n\n**B2.** Calculer $P(M_1 \\cap D)$, puis montrer que $P(D) = 0{,}018$.\n\n**B3.** La pièce prélevée est défectueuse. Quelle est la probabilité qu’elle provienne de $M_2$ ?\n\n**B4.** La pièce prélevée n’est pas défectueuse. Quelle est la probabilité qu’elle provienne de $M_1$ ?\n\n**Partie C — Deux épreuves indépendantes**\n\nOn prélève deux pièces au hasard. La production est assez importante pour que les deux prélèvements soient considérés comme **indépendants**. On note $D_1$ : « la première pièce est défectueuse » et $D_2$ : « la seconde pièce est défectueuse ».\n\n**C1.** Compléter l’arbre ci-dessous.\n\n[IMAGE_2]\n\n**C2.** Calculer la probabilité que les deux pièces soient défectueuses.\n\n**C3.** Calculer la probabilité qu’au moins une des deux pièces soit défectueuse."
+  },
+  {
+   "id": 1309,
+   "question": "<!-- optitab:1 -->\nSur un site de vente en ligne, $40\\,\\%$ des commandes sont passées depuis un téléphone, les autres depuis un ordinateur. $15\\,\\%$ des commandes passées depuis un téléphone sont retournées, contre $5\\,\\%$ des commandes passées depuis un ordinateur.\n\nOn choisit une commande au hasard ; on note $T$ : « la commande est passée depuis un téléphone » et $R$ : « la commande est retournée ».\n\n1. Traduire les trois données de l’énoncé par des probabilités.\n2. Compléter l’arbre pondéré ci-dessous.\n3. Calculer $P(T \\cap R)$ et interpréter ce nombre par une phrase.\n4. Montrer que $P(R) = 0{,}09$.\n5. Une commande a été retournée. Quelle est la probabilité qu’elle ait été passée depuis un téléphone ?\n6. Une commande n’a pas été retournée. Quelle est la probabilité qu’elle ait été passée depuis un ordinateur ? Arrondir au millième.\n7. Les événements $T$ et $R$ sont-ils indépendants ?\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Traduire les données\n\n::: methode\n« $x\\,\\%$ des commandes » donne une probabilité simple ; « $x\\,\\%$ des commandes passées depuis… » donne une probabilité **conditionnelle**.\n:::\n\n::: etape Traduction\n- « $40\\,\\%$ des commandes sont passées depuis un téléphone » : $P(T) = 0{,}4$ ;\n- « $15\\,\\%$ des commandes **passées depuis un téléphone** sont retournées » : $P_T(R) = 0{,}15$ ;\n- « $5\\,\\%$ des commandes **passées depuis un ordinateur** » : $P_{\\overline{T}}(R) = 0{,}05$.\n:::\n\n::: resultat\n$P(T) = 0{,}4$, $P_T(R) = 0{,}15$, $P_{\\overline{T}}(R) = 0{,}05$.\n:::\n\n## Question 2 : Compléter l’arbre\n\n::: methode\nÀ chaque nœud, la somme des probabilités des branches vaut $1$.\n:::\n\n::: etape Probabilités manquantes\n$$\n\\begin{aligned}\nP(\\overline{T}) &= 1 - 0{,}4 = 0{,}6 \\\\\nP_T(\\overline{R}) &= 1 - 0{,}15 = 0{,}85 \\\\\nP_{\\overline{T}}(\\overline{R}) &= 1 - 0{,}05 = 0{,}95\n\\end{aligned}\n$$\n:::\n\n::: etape Arbre complété\nValeurs trouvées et probabilités des chemins en vert :\n\n[IMAGE_2]\n:::\n\n::: resultat\n$P(\\overline{T}) = 0{,}6$, $P_T(\\overline{R}) = 0{,}85$, $P_{\\overline{T}}(\\overline{R}) = 0{,}95$.\n:::\n\n## Question 3 : Calculer $P(T \\cap R)$\n\n::: methode\n$T \\cap R$ correspond à un chemin : on multiplie les probabilités de ses branches.\n:::\n\n::: etape Produit\n$$\n\\begin{aligned}\nP(T \\cap R) &= P(T) \\times P_T(R) \\\\\n&= 0{,}4 \\times 0{,}15 = 0{,}06\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(T \\cap R) = 0{,}06$ : $6\\,\\%$ des commandes sont passées depuis un téléphone **et** retournées.\n:::\n\n## Question 4 : Montrer que $P(R) = 0{,}09$\n\n::: methode\nFormule des probabilités totales : on ajoute les deux chemins qui mènent à $R$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP(R) &= P(T \\cap R) + P(\\overline{T} \\cap R) \\\\\n&= 0{,}4 \\times 0{,}15 + 0{,}6 \\times 0{,}05 \\\\\n&= 0{,}06 + 0{,}03 \\\\\n&= 0{,}09\n\\end{aligned}\n$$\n:::\n\n::: attention\n$0{,}15$ et $0{,}05$ ne s’additionnent pas directement : ce sont des proportions de deux groupes de tailles différentes.\n:::\n\n::: resultat\n$P(R) = 0{,}09$.\n:::\n\n## Question 5 : Probabilité de $T$ sachant $R$\n\n::: methode\nOn cherche $P_R(T)$ : on inverse le conditionnement avec $P(T \\cap R)$ et $P(R)$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP_R(T) &= \\frac{P(T \\cap R)}{P(R)} = \\frac{0{,}06}{0{,}09} \\\\\n&= \\frac{2}{3} \\approx 0{,}667\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P_R(T) = \\dfrac{2}{3}$ : deux commandes retournées sur trois ont été passées depuis un téléphone.\n:::\n\n## Question 6 : Probabilité de $\\overline{T}$ sachant $\\overline{R}$\n\n::: methode\nOn inverse le conditionnement : $P_{\\overline{R}}(\\overline{T}) = \\frac{P(\\overline{T} \\cap \\overline{R})}{P(\\overline{R})}$.\n:::\n\n::: etape Les deux probabilités utiles\n$$\n\\begin{aligned}\nP(\\overline{R}) &= 1 - 0{,}09 = 0{,}91 \\\\\nP(\\overline{T} \\cap \\overline{R}) &= 0{,}6 \\times 0{,}95 = 0{,}57\n\\end{aligned}\n$$\n:::\n\n::: etape Inversion\n$$P_{\\overline{R}}(\\overline{T}) = \\frac{0{,}57}{0{,}91} \\approx 0{,}626$$\n:::\n\n::: resultat\n$P_{\\overline{R}}(\\overline{T}) \\approx 0{,}626$.\n:::\n\n## Question 7 : Indépendance de $T$ et $R$\n\n::: methode\n$T$ et $R$ sont indépendants si et seulement si $P(T \\cap R) = P(T) \\times P(R)$.\n:::\n\n::: etape Comparaison\n$P(T) \\times P(R) = 0{,}4 \\times 0{,}09 = 0{,}036$, alors que $P(T \\cap R) = 0{,}06$.\n:::\n\n::: resultat\n$0{,}036 \\neq 0{,}06$ : $T$ et $R$ ne sont pas indépendants (une commande passée depuis un téléphone est plus souvent retournée).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $P(T) = 0{,}4$ ; $P_T(R) = 0{,}15$ ; $P_{\\overline{T}}(R) = 0{,}05$.\n2. $P(\\overline{T}) = 0{,}6$ ; $P_T(\\overline{R}) = 0{,}85$ ; $P_{\\overline{T}}(\\overline{R}) = 0{,}95$.\n3. $P(T \\cap R) = 0{,}06$.\n4. $P(R) = 0{,}06 + 0{,}03 = 0{,}09$.\n5. $P_R(T) = \\frac{2}{3} \\approx 0{,}667$.\n6. $P_{\\overline{R}}(\\overline{T}) = \\frac{0{,}57}{0{,}91} \\approx 0{,}626$.\n7. $P(T)P(R) = 0{,}036 \\neq 0{,}06$ : pas indépendants.",
+   "titre": "Entraînement - Arbres pondérés et applications",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nSur un site de vente en ligne, $40\\,\\%$ des commandes sont passées depuis un téléphone, les autres depuis un ordinateur. $15\\,\\%$ des commandes passées depuis un téléphone sont retournées, contre $5\\,\\%$ des commandes passées depuis un ordinateur.\n\nOn choisit une commande au hasard ; on note $T$ : « la commande est passée depuis un téléphone » et $R$ : « la commande est retournée ».\n\n1. Traduire les trois données de l’énoncé par des probabilités.\n2. Compléter l’arbre pondéré ci-dessous.\n3. Calculer $P(T \\cap R)$ et interpréter ce nombre par une phrase.\n4. Montrer que $P(R) = 0{,}09$.\n5. Une commande a été retournée. Quelle est la probabilité qu’elle ait été passée depuis un téléphone ?\n6. Une commande n’a pas été retournée. Quelle est la probabilité qu’elle ait été passée depuis un ordinateur ? Arrondir au millième.\n7. Les événements $T$ et $R$ sont-ils indépendants ?\n\n[IMAGE_1]"
+  },
+  {
+   "id": 1303,
+   "question": "<!-- optitab:1 -->\n1. On donne $P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}2$.\n   - a) Les événements $A$ et $B$ sont-ils indépendants ?\n   - b) Compléter le tableau de probabilités ci-dessous.\n   - c) Vérifier que $A$ et $\\overline{B}$, puis $\\overline{A}$ et $\\overline{B}$, sont indépendants.\n2. On donne $P(A) = 0{,}3$, $P(B) = 0{,}6$ et $P(A \\cap B) = 0{,}15$. Les événements $A$ et $B$ sont-ils indépendants ? Calculer $P_A(B)$ et interpréter.\n3. On lance un dé équilibré. $A$ : « obtenir un nombre pair », $B$ : « obtenir $1$ ou $2$ », $C$ : « obtenir $3$ ».\n   - a) $A$ et $B$ sont-ils indépendants ?\n   - b) $A$ et $C$ sont-ils incompatibles ? indépendants ?\n4. **Démonstration.** Soit $A$ et $B$ deux événements indépendants.\n   - a) Justifier que $P(A) = P(A \\cap B) + P(A \\cap \\overline{B})$.\n   - b) En déduire que $A$ et $\\overline{B}$ sont indépendants.\n5. $A$ et $B$ sont indépendants, avec $P(A) = 0{,}5$ et $P(B) = 0{,}4$.\n   - a) Compléter l’arbre ci-dessous.\n   - b) Calculer $P(A \\cap \\overline{B})$ et $P(A \\cup B)$.\n   - c) Retrouver $P(A \\cup B)$ à l’aide de l’événement contraire.\n\nTableau de la question 1 :\n\n| | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | $0{,}2$ | $\\ldots$ | $0{,}4$ |\n| $\\overline{A}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $0{,}5$ | $\\ldots$ | $1$ |\n\nArbre de la question 5 :\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Un tableau de probabilités\n\n::: methode\n$A$ et $B$ sont indépendants lorsque $P(A \\cap B) = P(A) \\times P(B)$. Dans un tableau de probabilités, chaque ligne et chaque colonne a pour somme son total.\n:::\n\n::: etape a) Test d’indépendance\n$$\n\\begin{aligned}\nP(A) \\times P(B) &= 0{,}4 \\times 0{,}5 \\\\\n&= 0{,}2 = P(A \\cap B)\n\\end{aligned}\n$$\n\n$A$ et $B$ sont indépendants.\n:::\n\n::: etape b) Tableau complété\n- $P(A \\cap \\overline{B}) = 0{,}4 - 0{,}2 = 0{,}2$ ;\n- $P(\\overline{A} \\cap B) = 0{,}5 - 0{,}2 = 0{,}3$ ;\n- $P(\\overline{A}) = 1 - 0{,}4 = 0{,}6$ et $P(\\overline{B}) = 1 - 0{,}5 = 0{,}5$ ;\n- $P(\\overline{A} \\cap \\overline{B}) = 0{,}6 - 0{,}3 = 0{,}3$.\n\n[IMAGE_2]\n:::\n\n::: etape c) Vérifications\n$$\n\\begin{aligned}\nP(A) \\times P(\\overline{B}) &= 0{,}4 \\times 0{,}5 = 0{,}2 \\\\\nP(\\overline{A}) \\times P(\\overline{B}) &= 0{,}6 \\times 0{,}5 = 0{,}3\n\\end{aligned}\n$$\n\nOn retrouve $P(A \\cap \\overline{B}) = 0{,}2$ et $P(\\overline{A} \\cap \\overline{B}) = 0{,}3$.\n:::\n\n::: resultat\n$A$ et $B$ sont indépendants ; $A$ et $\\overline{B}$, puis $\\overline{A}$ et $\\overline{B}$, le sont aussi.\n:::\n\n## Question 2 : Un cas de non-indépendance\n\n::: methode\nComparer $P(A \\cap B)$ et $P(A) \\times P(B)$ ; puis $P_A(B) = \\frac{P(A \\cap B)}{P(A)}$, à comparer à $P(B)$.\n:::\n\n::: etape Comparaison\n$P(A) \\times P(B) = 0{,}3 \\times 0{,}6 = 0{,}18$, alors que $P(A \\cap B) = 0{,}15$.\n:::\n\n::: etape Probabilité conditionnelle\n$$P_A(B) = \\frac{0{,}15}{0{,}3} = 0{,}5$$\n\nOr $P(B) = 0{,}6$ : savoir que $A$ est réalisé fait baisser la probabilité de $B$.\n:::\n\n::: resultat\n$0{,}18 \\neq 0{,}15$ : $A$ et $B$ ne sont pas indépendants ; $P_A(B) = 0{,}5 \\neq P(B)$.\n:::\n\n## Question 3 : Avec un dé\n\n::: methode\nLes $6$ faces sont équiprobables : on écrit chaque événement comme un ensemble d’issues.\n:::\n\n::: etape a) $A = \\{2\\,;4\\,;6\\}$ et $B = \\{1\\,;2\\}$\n$A \\cap B = \\{2\\}$, donc $P(A \\cap B) = \\dfrac{1}{6}$, et\n\n$$P(A) \\times P(B) = \\frac{1}{2} \\times \\frac{1}{3} = \\frac{1}{6}$$\n\n$A$ et $B$ sont indépendants.\n:::\n\n::: etape b) $C = \\{3\\}$\n$A \\cap C = \\varnothing$ : $A$ et $C$ sont **incompatibles**. Alors $P(A \\cap C) = 0$, mais $P(A) \\times P(C) = \\dfrac{1}{2} \\times \\dfrac{1}{6} = \\dfrac{1}{12} \\neq 0$.\n:::\n\n::: attention\nIncompatibles ne veut pas dire indépendants : ici, savoir que $A$ est réalisé rend $C$ impossible, ce qui change complètement sa probabilité.\n:::\n\n::: resultat\n$A$ et $B$ sont indépendants ; $A$ et $C$ sont incompatibles, donc pas indépendants.\n:::\n\n## Question 4 : Démonstration\n\n::: methode\nDécouper $A$ selon que $B$ est réalisé ou non, puis utiliser $P(A \\cap B) = P(A) \\times P(B)$.\n:::\n\n::: etape a) Découpage de $A$\nUne issue de $A$ est soit dans $B$, soit dans $\\overline{B}$, jamais dans les deux. $A$ est donc la réunion des événements **incompatibles** $A \\cap B$ et $A \\cap \\overline{B}$ :\n\n$$P(A) = P(A \\cap B) + P(A \\cap \\overline{B})$$\n:::\n\n::: etape b) Calcul de $P(A \\cap \\overline{B})$\n$$\n\\begin{aligned}\nP(A \\cap \\overline{B}) &= P(A) - P(A \\cap B) \\\\\n&= P(A) - P(A) \\times P(B) \\\\\n&= P(A) \\times \\big(1 - P(B)\\big) \\\\\n&= P(A) \\times P(\\overline{B})\n\\end{aligned}\n$$\n\nLa deuxième ligne utilise l’indépendance de $A$ et $B$.\n:::\n\n::: resultat\n$P(A \\cap \\overline{B}) = P(A) \\times P(\\overline{B})$ : $A$ et $\\overline{B}$ sont indépendants.\n:::\n\n## Question 5 : Utiliser l’indépendance\n\n::: methode\nPar indépendance, le second niveau de l’arbre porte les mêmes probabilités sur les deux branches ; pour la réunion, $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.\n:::\n\n::: etape a) Arbre complété\nPar indépendance, $P_A(B) = P_{\\overline{A}}(B) = P(B) = 0{,}4$ : le second niveau porte $0{,}4$ et $0{,}6$ sur chaque branche.\n\n[IMAGE_3]\n:::\n\n::: etape b) $P(A \\cap \\overline{B})$ et $P(A \\cup B)$\n$$\n\\begin{aligned}\nP(A \\cap \\overline{B}) &= 0{,}5 \\times 0{,}6 = 0{,}3 \\\\\nP(A \\cap B) &= 0{,}5 \\times 0{,}4 = 0{,}2 \\\\\nP(A \\cup B) &= 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7\n\\end{aligned}\n$$\n:::\n\n::: etape c) Par l’événement contraire\nLe contraire de $A \\cup B$ est $\\overline{A} \\cap \\overline{B}$ ; ces deux événements sont indépendants, donc\n\n$$\n\\begin{aligned}\nP(A \\cup B) &= 1 - 0{,}5 \\times 0{,}6 \\\\\n&= 1 - 0{,}3 = 0{,}7\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(A \\cap \\overline{B}) = 0{,}3$ et $P(A \\cup B) = 0{,}7$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. a) $0{,}4 \\times 0{,}5 = 0{,}2$ : indépendants. b) $0{,}2$ ; $0{,}3$ ; $0{,}3$ ; totaux $0{,}6$ et $0{,}5$. c) $0{,}4 \\times 0{,}5 = 0{,}2$ et $0{,}6 \\times 0{,}5 = 0{,}3$.\n2. $0{,}18 \\neq 0{,}15$ : pas indépendants ; $P_A(B) = 0{,}5$.\n3. a) Indépendants ($\\frac{1}{6} = \\frac{1}{2} \\times \\frac{1}{3}$). b) Incompatibles, donc pas indépendants.\n4. $P(A \\cap \\overline{B}) = P(A) \\times P(\\overline{B})$ : voir la démonstration.\n5. b) $P(A \\cap \\overline{B}) = 0{,}3$ ; $P(A \\cup B) = 0{,}7$. c) $1 - 0{,}5 \\times 0{,}6 = 0{,}7$.",
+   "titre": "Entraînement - Indépendance de deux événements",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n1. On donne $P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}2$.\n   - a) Les événements $A$ et $B$ sont-ils indépendants ?\n   - b) Compléter le tableau de probabilités ci-dessous.\n   - c) Vérifier que $A$ et $\\overline{B}$, puis $\\overline{A}$ et $\\overline{B}$, sont indépendants.\n2. On donne $P(A) = 0{,}3$, $P(B) = 0{,}6$ et $P(A \\cap B) = 0{,}15$. Les événements $A$ et $B$ sont-ils indépendants ? Calculer $P_A(B)$ et interpréter.\n3. On lance un dé équilibré. $A$ : « obtenir un nombre pair », $B$ : « obtenir $1$ ou $2$ », $C$ : « obtenir $3$ ».\n   - a) $A$ et $B$ sont-ils indépendants ?\n   - b) $A$ et $C$ sont-ils incompatibles ? indépendants ?\n4. **Démonstration.** Soit $A$ et $B$ deux événements indépendants.\n   - a) Justifier que $P(A) = P(A \\cap B) + P(A \\cap \\overline{B})$.\n   - b) En déduire que $A$ et $\\overline{B}$ sont indépendants.\n5. $A$ et $B$ sont indépendants, avec $P(A) = 0{,}5$ et $P(B) = 0{,}4$.\n   - a) Compléter l’arbre ci-dessous.\n   - b) Calculer $P(A \\cap \\overline{B})$ et $P(A \\cup B)$.\n   - c) Retrouver $P(A \\cup B)$ à l’aide de l’événement contraire.\n\nTableau de la question 1 :\n\n| | $B$ | $\\overline{B}$ | Total |\n|---|---|---|---|\n| $A$ | $0{,}2$ | $\\ldots$ | $0{,}4$ |\n| $\\overline{A}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $0{,}5$ | $\\ldots$ | $1$ |\n\nArbre de la question 5 :\n\n[IMAGE_1]"
+  },
+  {
+   "id": 4945,
+   "question": "<!-- optitab:1 -->\nUne basketteuse tire deux lancers francs. Elle réussit le premier avec la probabilité $0{,}7$. Si elle l’a réussi, elle réussit le second avec la probabilité $0{,}8$ ; sinon, avec la probabilité $0{,}6$. On note $R_1$ et $R_2$ les événements « le premier (le second) lancer est réussi ».\n\nOn simule cette situation en Python :\n\n```python\nfrom random import random\n\ndef deux_lancers():\n    r1 = random() < 0.7\n    if r1:\n        r2 = random() < 0.8\n    else:\n        r2 = random() < 0.6\n    return r1, r2\n\ndef simulation(n):\n    nb_r2 = 0\n    nb_r1r2 = 0\n    for k in range(n):\n        r1, r2 = deux_lancers()\n        if r2:\n            nb_r2 = nb_r2 + 1\n            if r1:\n                nb_r1r2 = nb_r1r2 + 1\n    return nb_r2 / n, nb_r1r2 / nb_r2\n```\n\n1. `random()` renvoie un nombre aléatoire de $[0\\,;1[$. Expliquer pourquoi `random() < 0.7` vaut `True` avec la probabilité $0{,}7$, puis pourquoi `deux_lancers()` simule bien les deux lancers.\n2. Compléter l’arbre ci-dessous, puis calculer $P(R_2)$ et $P_{R_2}(R_1)$ (arrondir au millième).\n3. Que représentent les deux nombres renvoyés par `simulation(n)` ?\n4. Une exécution a donné l’affichage suivant. Comparer avec la question 2.\n\n```console\n>>> simulation(10000)\n(0.7409, 0.7562424078823053)\n```\n\n5. Le graphique ci-dessous montre, pour une simulation, la fréquence des seconds lancers réussis après $n$ séries de deux lancers. Décrire son évolution.\n6. Les événements $R_1$ et $R_2$ sont-ils indépendants ?\n7. Modifier la fonction `deux_lancers` pour simuler une joueuse dont les deux lancers sont **indépendants**, chacun réussi avec la probabilité $0{,}7$. Calculer alors $P(R_1 \\cap R_2)$ et $P(R_2)$.\n\nArbre de la question 2 :\n\n[IMAGE_1]\n\nGraphique de la question 5 :\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Simuler un événement de probabilité donnée\n\n::: methode\n`random()` est « uniforme » sur $[0\\,;1[$ : la probabilité de tomber dans un intervalle $[0\\,;p[$ est sa longueur $p$.\n:::\n\n::: etape Le test de comparaison\nLe test `random() < 0.7` est vrai lorsque le nombre tombe dans $[0\\,;0{,}7[$, intervalle de longueur $0{,}7$ : il vaut `True` avec la probabilité $0{,}7$.\n:::\n\n::: etape La fonction de simulation\n- `r1` vaut `True` avec la probabilité $0{,}7$ : c’est $R_1$.\n- Si `r1` est vrai, `r2` est tiré avec $0{,}8$ : c’est $P_{R_1}(R_2)$ ; sinon avec $0{,}6$ : c’est $P_{\\overline{R_1}}(R_2)$.\n\nLa fonction suit exactement l’arbre de la situation.\n:::\n\n::: resultat\n`deux_lancers()` renvoie le couple (premier réussi ?, second réussi ?) avec les bonnes probabilités.\n:::\n\n## Question 2 : Arbre et calculs exacts\n\n::: methode\nÀ chaque nœud, la somme des branches vaut $1$ ; puis probabilités totales pour $P(R_2)$ et inversion du conditionnement pour $P_{R_2}(R_1)$.\n:::\n\n::: etape Arbre complété\n$P(\\overline{R_1}) = 0{,}3$, $P_{R_1}(\\overline{R_2}) = 0{,}2$, $P_{\\overline{R_1}}(\\overline{R_2}) = 0{,}4$.\n\n[IMAGE_3]\n:::\n\n::: etape $P(R_2)$ : probabilités totales\n$$\n\\begin{aligned}\nP(R_2) &= 0{,}7 \\times 0{,}8 + 0{,}3 \\times 0{,}6 \\\\\n&= 0{,}56 + 0{,}18 \\\\\n&= 0{,}74\n\\end{aligned}\n$$\n:::\n\n::: etape $P_{R_2}(R_1)$ : inversion\n$$P_{R_2}(R_1) = \\frac{0{,}56}{0{,}74} = \\frac{28}{37} \\approx 0{,}757$$\n:::\n\n::: resultat\n$P(R_2) = 0{,}74$ et $P_{R_2}(R_1) \\approx 0{,}757$.\n:::\n\n## Question 3 : Les deux nombres renvoyés\n\n::: methode\nSuivre les compteurs : repérer ce que chacun compte, puis par quoi il est divisé.\n:::\n\n::: etape Lecture du programme\n- `nb_r2` compte les séries où le second lancer est réussi : `nb_r2 / n` est la **fréquence** de $R_2$.\n- `nb_r1r2` compte, parmi elles, celles où le premier est aussi réussi : `nb_r1r2 / nb_r2` est la fréquence de $R_1$ **parmi** les séries où $R_2$ est réalisé.\n:::\n\n::: resultat\nLe premier nombre estime $P(R_2)$, le second estime $P_{R_2}(R_1)$.\n:::\n\n::: attention Erreur fréquente\nCroire que le second nombre estime $P(R_1)$ : on divise par `nb_r2`, on se place donc parmi les séries où le second lancer est réussi.\n:::\n\n## Question 4 : Comparer\n\n::: methode\nCalculer l’écart entre chaque fréquence observée et la probabilité correspondante.\n:::\n\n::: etape Écarts\n- $0{,}7409$ contre $P(R_2) = 0{,}74$ : écart d’environ $0{,}001$ ;\n- $0{,}7562$ contre $P_{R_2}(R_1) \\approx 0{,}757$ : écart d’environ $0{,}001$.\n:::\n\n::: resultat\nPour $n = 10\\,000$, les fréquences observées sont très proches des probabilités calculées.\n:::\n\n## Question 5 : Lire le graphique\n\n::: methode\nObserver les variations de la fréquence pour les petites valeurs de $n$, puis pour les grandes.\n:::\n\n::: etape Évolution de la fréquence\nPour les petites valeurs de $n$, la fréquence varie beaucoup ; quand $n$ augmente, elle se stabilise autour de $0{,}74$ (droite verte).\n\n[IMAGE_4]\n:::\n\n::: resultat\nLa fréquence de $R_2$ se rapproche de $P(R_2) = 0{,}74$ quand $n$ devient grand.\n:::\n\n## Question 6 : Indépendance\n\n::: methode\nComparer $P(R_1 \\cap R_2)$ et $P(R_1) \\times P(R_2)$, ou bien $P_{R_1}(R_2)$ et $P(R_2)$.\n:::\n\n::: etape Comparaison\n$$P(R_1) \\times P(R_2) = 0{,}7 \\times 0{,}74 = 0{,}518$$\n\nalors que $P(R_1 \\cap R_2) = 0{,}56$.\n\nAutre façon : $P_{R_1}(R_2) = 0{,}8 \\neq P(R_2) = 0{,}74$.\n:::\n\n::: resultat\n$R_1$ et $R_2$ ne sont pas indépendants : réussir le premier lancer donne confiance pour le second.\n:::\n\n## Question 7 : Deux lancers indépendants\n\n::: methode\nSi les lancers sont indépendants, le second ne dépend pas du premier : plus besoin de `if`.\n:::\n\n::: etape Nouvelle fonction\n```python\ndef deux_lancers():\n    r1 = random() < 0.7\n    r2 = random() < 0.7\n    return r1, r2\n```\n:::\n\n::: etape Calculs\n$$\n\\begin{aligned}\nP(R_1 \\cap R_2) &= 0{,}7 \\times 0{,}7 = 0{,}49 \\\\\nP(R_2) &= 0{,}49 + 0{,}3 \\times 0{,}7 = 0{,}7\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(R_1 \\cap R_2) = 0{,}49$ et $P(R_2) = 0{,}7$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. `random()` tombe dans $[0\\,;0{,}7[$ avec la probabilité $0{,}7$ ; la fonction suit l’arbre.\n2. $P(R_2) = 0{,}74$ ; $P_{R_2}(R_1) = \\frac{28}{37} \\approx 0{,}757$.\n3. Fréquence de $R_2$ ; fréquence de $R_1$ parmi les séries où $R_2$ est réalisé.\n4. $0{,}7409 \\approx 0{,}74$ et $0{,}7562 \\approx 0{,}757$.\n5. La fréquence se stabilise autour de $0{,}74$.\n6. $0{,}518 \\neq 0{,}56$ : pas indépendants.\n7. `r2 = random() < 0.7` sans condition ; $P(R_1 \\cap R_2) = 0{,}49$ ; $P(R_2) = 0{,}7$.",
+   "titre": "Entraînement - Simuler deux épreuves en Python",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne basketteuse tire deux lancers francs. Elle réussit le premier avec la probabilité $0{,}7$. Si elle l’a réussi, elle réussit le second avec la probabilité $0{,}8$ ; sinon, avec la probabilité $0{,}6$. On note $R_1$ et $R_2$ les événements « le premier (le second) lancer est réussi ».\n\nOn simule cette situation en Python :\n\n```python\nfrom random import random\n\ndef deux_lancers():\n    r1 = random() < 0.7\n    if r1:\n        r2 = random() < 0.8\n    else:\n        r2 = random() < 0.6\n    return r1, r2\n\ndef simulation(n):\n    nb_r2 = 0\n    nb_r1r2 = 0\n    for k in range(n):\n        r1, r2 = deux_lancers()\n        if r2:\n            nb_r2 = nb_r2 + 1\n            if r1:\n                nb_r1r2 = nb_r1r2 + 1\n    return nb_r2 / n, nb_r1r2 / nb_r2\n```\n\n1. `random()` renvoie un nombre aléatoire de $[0\\,;1[$. Expliquer pourquoi `random() < 0.7` vaut `True` avec la probabilité $0{,}7$, puis pourquoi `deux_lancers()` simule bien les deux lancers.\n2. Compléter l’arbre ci-dessous, puis calculer $P(R_2)$ et $P_{R_2}(R_1)$ (arrondir au millième).\n3. Que représentent les deux nombres renvoyés par `simulation(n)` ?\n4. Une exécution a donné l’affichage suivant. Comparer avec la question 2.\n\n```console\n>>> simulation(10000)\n(0.7409, 0.7562424078823053)\n```\n\n5. Le graphique ci-dessous montre, pour une simulation, la fréquence des seconds lancers réussis après $n$ séries de deux lancers. Décrire son évolution.\n6. Les événements $R_1$ et $R_2$ sont-ils indépendants ?\n7. Modifier la fonction `deux_lancers` pour simuler une joueuse dont les deux lancers sont **indépendants**, chacun réussi avec la probabilité $0{,}7$. Calculer alors $P(R_1 \\cap R_2)$ et $P(R_2)$.\n\nArbre de la question 2 :\n\n[IMAGE_1]\n\nGraphique de la question 5 :\n\n[IMAGE_2]"
+  },
+  {
+   "id": 1307,
+   "question": "<!-- optitab:1 -->\nUn sac contient $4$ jetons numérotés $1$, $2$, $3$, $4$. On tire un jeton, on note son numéro, on le **remet** dans le sac, puis on tire un second jeton.\n\n1. Expliquer pourquoi les deux tirages sont des épreuves indépendantes, et pourquoi chacune des $16$ issues a la probabilité $\\dfrac{1}{16}$. Compléter le tableau des sommes ci-dessous.\n2. Calculer la probabilité d’obtenir deux numéros identiques.\n3. Calculer la probabilité que la somme des deux numéros soit égale à $5$.\n4. À l’aide de l’événement contraire, calculer la probabilité que le produit des deux numéros soit pair.\n5. On note $A$ : « le premier numéro est pair », $B$ : « le second numéro est pair » et $S$ : « la somme est paire ». Compléter l’arbre ci-dessous, puis calculer $P(S)$.\n6. Sachant que la somme est paire, quelle est la probabilité que les deux numéros soient pairs ?\n7. Les événements $A$ et $S$ sont-ils indépendants ?\n\nTableau des sommes (ligne : premier jeton ; colonne : second jeton) :\n\n[IMAGE_1]\n\nArbre de la question 5 :\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux épreuves indépendantes\n\n::: methode\nAvec remise, le sac est identique aux deux tirages : le premier résultat ne modifie pas les probabilités du second.\n:::\n\n::: etape Probabilité d’une issue\nChaque numéro sort avec la probabilité $\\dfrac{1}{4}$ à chaque tirage. Les épreuves sont indépendantes, donc une issue $(a\\,;b)$ a la probabilité\n\n$$\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$$\n:::\n\n::: etape Tableau des sommes\nCases de somme $5$ en vert, numéros identiques encadrés :\n\n[IMAGE_3]\n:::\n\n::: resultat\nLes $16$ issues sont équiprobables, de probabilité $\\dfrac{1}{16}$.\n:::\n\n## Question 2 : Numéros identiques\n\n::: methode\nLes $16$ issues sont équiprobables : on compte les cases du tableau où les deux numéros sont égaux.\n:::\n\n::: etape Dénombrement\nLes issues $(1\\,;1)$, $(2\\,;2)$, $(3\\,;3)$, $(4\\,;4)$ : $4$ cases (encadrées).\n\n$$P = \\frac{4}{16} = \\frac{1}{4}$$\n:::\n\n::: resultat\n$P(\\text{identiques}) = \\dfrac{1}{4}$.\n:::\n\n## Question 3 : Somme égale à 5\n\n::: methode\nOn compte les cases du tableau dont la somme vaut $5$, puis on divise par $16$.\n:::\n\n::: etape Dénombrement\n$(1\\,;4)$, $(2\\,;3)$, $(3\\,;2)$, $(4\\,;1)$ : $4$ cases (vertes).\n\n$$P = \\frac{4}{16} = \\frac{1}{4}$$\n:::\n\n::: resultat\n$P(\\text{somme} = 5) = \\dfrac{1}{4}$.\n:::\n\n## Question 4 : Produit pair\n\n::: methode\nUn produit est impair seulement si les **deux** numéros sont impairs. On passe par l’événement contraire.\n:::\n\n::: etape Produit impair\nChaque tirage donne un impair ($1$ ou $3$) avec la probabilité $\\dfrac{1}{2}$ ; les tirages sont indépendants :\n\n$$P(\\text{produit impair}) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$$\n:::\n\n::: etape Événement contraire\n$$P(\\text{produit pair}) = 1 - \\frac{1}{4} = \\frac{3}{4}$$\n:::\n\n::: resultat\n$P(\\text{produit pair}) = \\dfrac{3}{4}$.\n:::\n\n## Question 5 : Arbre de parité et $P(S)$\n\n::: methode\nLa somme est paire quand les deux numéros ont la même parité ; on ajoute les chemins correspondants de l’arbre.\n:::\n\n::: etape Arbre complété\n$P(A) = \\dfrac{2}{4} = \\dfrac{1}{2}$ et, par indépendance, chaque branche du second niveau porte $\\dfrac{1}{2}$.\n\n[IMAGE_4]\n:::\n\n::: etape Somme paire\nLa somme est paire lorsque les deux numéros ont la même parité : chemins $A \\cap B$ et $\\overline{A} \\cap \\overline{B}$.\n\n$$P(S) = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$$\n:::\n\n::: resultat\n$P(S) = \\dfrac{1}{2}$.\n:::\n\n## Question 6 : Deux pairs sachant somme paire\n\n::: methode\n$A \\cap B$ est inclus dans $S$ : $P_S(A \\cap B) = \\frac{P(A \\cap B)}{P(S)}$.\n:::\n\n::: etape Inversion\n$A \\cap B$ est inclus dans $S$ :\n\n$$P_S(A \\cap B) = \\frac{P(A \\cap B)}{P(S)} = \\frac{1/4}{1/2} = \\frac{1}{2}$$\n:::\n\n::: resultat\n$P_S(A \\cap B) = \\dfrac{1}{2}$.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $P(S)$ : on se place parmi les issues de somme paire, donc la probabilité est rapportée à $P(S) = \\frac{1}{2}$.\n:::\n\n## Question 7 : $A$ et $S$ indépendants ?\n\n::: methode\nDécrire l’événement $A \\cap S$, puis comparer $P(A \\cap S)$ et $P(A) \\times P(S)$.\n:::\n\n::: etape Comparaison\n$A \\cap S$ : le premier est pair **et** la somme est paire, donc le second est pair aussi : $A \\cap S = A \\cap B$, de probabilité $\\dfrac{1}{4}$.\n\n$$P(A) \\times P(S) = \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4} = P(A \\cap S)$$\n:::\n\n::: remarque\nLe résultat peut surprendre : savoir que le premier numéro est pair ne change pas la probabilité que la somme soit paire, car tout dépend alors du second tirage, qui donne un pair une fois sur deux.\n:::\n\n::: resultat\n$A$ et $S$ sont indépendants.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Avec remise : épreuves indépendantes ; chaque issue a la probabilité $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$.\n2. $\\frac{4}{16} = \\frac{1}{4}$.\n3. $\\frac{4}{16} = \\frac{1}{4}$.\n4. $1 - \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4}$.\n5. Toutes les branches portent $\\frac{1}{2}$ ; $P(S) = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$.\n6. $P_S(A \\cap B) = \\frac{1}{2}$.\n7. $P(A)P(S) = \\frac{1}{4} = P(A \\cap S)$ : indépendants.",
+   "titre": "Problème - Synthèse 2 : deux tirages avec remise",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn sac contient $4$ jetons numérotés $1$, $2$, $3$, $4$. On tire un jeton, on note son numéro, on le **remet** dans le sac, puis on tire un second jeton.\n\n1. Expliquer pourquoi les deux tirages sont des épreuves indépendantes, et pourquoi chacune des $16$ issues a la probabilité $\\dfrac{1}{16}$. Compléter le tableau des sommes ci-dessous.\n2. Calculer la probabilité d’obtenir deux numéros identiques.\n3. Calculer la probabilité que la somme des deux numéros soit égale à $5$.\n4. À l’aide de l’événement contraire, calculer la probabilité que le produit des deux numéros soit pair.\n5. On note $A$ : « le premier numéro est pair », $B$ : « le second numéro est pair » et $S$ : « la somme est paire ». Compléter l’arbre ci-dessous, puis calculer $P(S)$.\n6. Sachant que la somme est paire, quelle est la probabilité que les deux numéros soient pairs ?\n7. Les événements $A$ et $S$ sont-ils indépendants ?\n\nTableau des sommes (ligne : premier jeton ; colonne : second jeton) :\n\n[IMAGE_1]\n\nArbre de la question 5 :\n\n[IMAGE_2]"
+  },
+  {
+   "id": 1305,
+   "question": "<!-- optitab:1 -->\nUne maladie touche $1\\,\\%$ de la population. Un test de dépistage est positif chez $98\\,\\%$ des personnes malades ; il est négatif chez $97\\,\\%$ des personnes saines. On choisit une personne au hasard ; on note $M$ : « la personne est malade » et $T$ : « le test est positif ».\n\n**Partie A — Avec un arbre**\n\n**A1.** Traduire les données par des probabilités, puis compléter l’arbre ci-dessous.\n\n[IMAGE_1]\n\n**A2.** Calculer $P(T)$.\n\n**A3.** Le test d’une personne est positif. Quelle est la probabilité qu’elle soit malade ? Arrondir au millième, puis commenter.\n\n**A4.** Quelle est la proportion de faux positifs parmi les tests positifs ?\n\n**A5.** Calculer $P_{\\overline{T}}(\\overline{M})$, arrondie au dix-millième. Que peut-on dire d’un test négatif ?\n\n**Partie B — Avec un tableau**\n\nOn considère une population de $100\\,000$ personnes qui suit exactement ces proportions.\n\n| | $T$ | $\\overline{T}$ | Total |\n|---|---|---|---|\n| $M$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| $\\overline{M}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $\\ldots$ | $\\ldots$ | $100\\,000$ |\n\n**B1.** Compléter le tableau.\n\n**B2.** Retrouver le résultat de la question A3.\n\n**Partie C — Dans une population à risque**\n\nDans un groupe à risque, $20\\,\\%$ des personnes sont malades ; le test garde les mêmes caractéristiques.\n\n**C1.** Compléter l’arbre ci-dessous.\n\n[IMAGE_2]\n\n**C2.** Calculer la probabilité qu’une personne de ce groupe soit malade sachant que son test est positif. Conclure.",
+   "etapes": "<!-- optitab:1 -->\n## Partie A : Avec un arbre\n\n## Question A1 : Traduire et compléter l’arbre\n\n::: methode\n« Positif chez $98\\,\\%$ des malades » : on se place parmi les malades, c’est donc $P_M(T)$.\n:::\n\n::: etape Traduction\n$P(M) = 0{,}01$, $P_M(T) = 0{,}98$ et $P_{\\overline{M}}(\\overline{T}) = 0{,}97$.\n:::\n\n::: etape Compléments à 1\n$P(\\overline{M}) = 0{,}99$, $P_M(\\overline{T}) = 0{,}02$ et $P_{\\overline{M}}(T) = 0{,}03$ (les faux positifs).\n\n[IMAGE_3]\n:::\n\n::: resultat\n$P(\\overline{M}) = 0{,}99$ ; $P_M(\\overline{T}) = 0{,}02$ ; $P_{\\overline{M}}(T) = 0{,}03$.\n:::\n\n## Question A2 : Probabilité d’un test positif\n\n::: methode\nFormule des probabilités totales : deux chemins mènent à $T$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP(T) &= P(M \\cap T) + P(\\overline{M} \\cap T) \\\\\n&= 0{,}01 \\times 0{,}98 + 0{,}99 \\times 0{,}03 \\\\\n&= 0{,}0098 + 0{,}0297 \\\\\n&= 0{,}0395\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$P(T) = 0{,}0395$.\n:::\n\n## Question A3 : Malade sachant positif\n\n::: methode\nOn cherche $P_T(M)$ alors que l’énoncé donne $P_M(T)$ : on inverse le conditionnement.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nP_T(M) &= \\frac{P(M \\cap T)}{P(T)} = \\frac{0{,}0098}{0{,}0395} \\\\\n&= \\frac{98}{395} \\approx 0{,}248\n\\end{aligned}\n$$\n:::\n\n::: retenir Commentaire\nLe test détecte $98\\,\\%$ des malades, et pourtant une personne positive n’a qu’environ une chance sur quatre d’être malade. La maladie est rare : les $3\\,\\%$ de faux positifs, pris parmi $99\\,\\%$ de personnes saines, sont plus nombreux que les vrais positifs.\n:::\n\n::: attention\nNe pas confondre $P_M(T) = 0{,}98$ et $P_T(M) \\approx 0{,}248$.\n:::\n\n::: resultat\n$P_T(M) \\approx 0{,}248$.\n:::\n\n## Question A4 : Faux positifs parmi les positifs\n\n::: methode\nLa proportion de faux positifs parmi les tests positifs est $P_T(\\overline{M}) = 1 - P_T(M)$.\n:::\n\n::: etape Probabilité contraire\n$$P_T(\\overline{M}) = 1 - P_T(M) = \\frac{297}{395} \\approx 0{,}752$$\n:::\n\n::: resultat\nEnviron $75\\,\\%$ des tests positifs sont des faux positifs.\n:::\n\n## Question A5 : Valeur d’un test négatif\n\n::: methode\nOn inverse le conditionnement : $P_{\\overline{T}}(\\overline{M}) = \\frac{P(\\overline{M} \\cap \\overline{T})}{P(\\overline{T})}$.\n:::\n\n::: etape Les deux probabilités utiles\n$$\n\\begin{aligned}\nP(\\overline{T}) &= 1 - 0{,}0395 = 0{,}9605 \\\\\nP(\\overline{M} \\cap \\overline{T}) &= 0{,}99 \\times 0{,}97 = 0{,}9603\n\\end{aligned}\n$$\n:::\n\n::: etape Inversion\n$$P_{\\overline{T}}(\\overline{M}) = \\frac{0{,}9603}{0{,}9605} \\approx 0{,}9998$$\n:::\n\n::: resultat\n$P_{\\overline{T}}(\\overline{M}) \\approx 0{,}9998$ : un test négatif est très rassurant.\n:::\n\n## Partie B : Avec un tableau\n\n## Question B1 : Compléter le tableau\n\n::: methode\nOn calcule d’abord les totaux des lignes ($1\\,\\%$ de malades), puis on répartit chaque ligne avec les pourcentages du test.\n:::\n\n::: etape Ligne des malades\n$100\\,000 \\times 0{,}01 = 1\\,000$ malades, dont $1\\,000 \\times 0{,}98 = 980$ positifs et $20$ négatifs.\n:::\n\n::: etape Ligne des personnes saines\n$99\\,000$ personnes saines, dont $99\\,000 \\times 0{,}03 = 2\\,970$ positives et $96\\,030$ négatives.\n:::\n\n::: etape Tableau complété\nColonne $T$ : $980 + 2\\,970 = 3\\,950$ ; colonne $\\overline{T}$ : $20 + 96\\,030 = 96\\,050$.\n\n[IMAGE_4]\n:::\n\n::: resultat\n$3\\,950$ tests positifs, dont seulement $980$ chez des malades.\n:::\n\n## Question B2 : Retrouver $P_T(M)$\n\n::: methode\nDans un tableau d’effectifs, $P_T(M)$ est l’effectif de $M \\cap T$ divisé par l’effectif de la colonne $T$.\n:::\n\n::: etape Lecture de la colonne $T$\nOn se place parmi les $3\\,950$ positifs :\n\n$$P_T(M) = \\frac{980}{3\\,950} = \\frac{98}{395} \\approx 0{,}248$$\n:::\n\n::: resultat\nOn retrouve $P_T(M) \\approx 0{,}248$.\n:::\n\n## Partie C : Dans une population à risque\n\n## Question C1 : Nouvel arbre\n\n::: methode\nSeule la proportion de malades change : le premier niveau devient $0{,}2$ et $0{,}8$, le second niveau (les caractéristiques du test) ne change pas.\n:::\n\n::: etape Arbre complété\nSeul le premier niveau change : $P(M) = 0{,}2$ et $P(\\overline{M}) = 0{,}8$.\n\n[IMAGE_5]\n:::\n\n::: resultat\nPremier niveau : $0{,}2$ et $0{,}8$ ; second niveau inchangé.\n:::\n\n## Question C2 : Malade sachant positif\n\n::: methode\nMême démarche qu’aux questions A2 et A3 : probabilités totales, puis inversion du conditionnement.\n:::\n\n::: etape Probabilités totales\n$$\n\\begin{aligned}\nP(T) &= 0{,}2 \\times 0{,}98 + 0{,}8 \\times 0{,}03 \\\\\n&= 0{,}196 + 0{,}024 \\\\\n&= 0{,}22\n\\end{aligned}\n$$\n:::\n\n::: etape Inversion\n$$P_T(M) = \\frac{0{,}196}{0{,}22} = \\frac{49}{55} \\approx 0{,}891$$\n:::\n\n::: retenir Conclusion\nAvec le même test, la probabilité d’être malade quand le test est positif passe de $0{,}248$ à $0{,}891$. Elle dépend fortement de la proportion de malades dans la population testée.\n:::\n\n::: resultat\n$P_T(M) \\approx 0{,}891$ dans le groupe à risque.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. A1 : $P(M) = 0{,}01$, $P_M(T) = 0{,}98$, $P_{\\overline{M}}(\\overline{T}) = 0{,}97$ ; compléments $0{,}99$, $0{,}02$, $0{,}03$.\n2. A2 : $P(T) = 0{,}0395$.\n3. A3 : $P_T(M) = \\frac{98}{395} \\approx 0{,}248$.\n4. A4 : $P_T(\\overline{M}) \\approx 0{,}752$.\n5. A5 : $P_{\\overline{T}}(\\overline{M}) \\approx 0{,}9998$.\n6. B1 : $980$ ; $20$ ; $1\\,000$ ; $2\\,970$ ; $96\\,030$ ; $99\\,000$ ; $3\\,950$ ; $96\\,050$.\n7. B2 : $\\frac{980}{3\\,950} \\approx 0{,}248$.\n8. C : $P(T) = 0{,}22$ ; $P_T(M) = \\frac{49}{55} \\approx 0{,}891$.",
+   "titre": "Problème - Tests de dépistage et faux positifs",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne maladie touche $1\\,\\%$ de la population. Un test de dépistage est positif chez $98\\,\\%$ des personnes malades ; il est négatif chez $97\\,\\%$ des personnes saines. On choisit une personne au hasard ; on note $M$ : « la personne est malade » et $T$ : « le test est positif ».\n\n**Partie A — Avec un arbre**\n\n**A1.** Traduire les données par des probabilités, puis compléter l’arbre ci-dessous.\n\n[IMAGE_1]\n\n**A2.** Calculer $P(T)$.\n\n**A3.** Le test d’une personne est positif. Quelle est la probabilité qu’elle soit malade ? Arrondir au millième, puis commenter.\n\n**A4.** Quelle est la proportion de faux positifs parmi les tests positifs ?\n\n**A5.** Calculer $P_{\\overline{T}}(\\overline{M})$, arrondie au dix-millième. Que peut-on dire d’un test négatif ?\n\n**Partie B — Avec un tableau**\n\nOn considère une population de $100\\,000$ personnes qui suit exactement ces proportions.\n\n| | $T$ | $\\overline{T}$ | Total |\n|---|---|---|---|\n| $M$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| $\\overline{M}$ | $\\ldots$ | $\\ldots$ | $\\ldots$ |\n| Total | $\\ldots$ | $\\ldots$ | $100\\,000$ |\n\n**B1.** Compléter le tableau.\n\n**B2.** Retrouver le résultat de la question A3.\n\n**Partie C — Dans une population à risque**\n\nDans un groupe à risque, $20\\,\\%$ des personnes sont malades ; le test garde les mêmes caractéristiques.\n\n**C1.** Compléter l’arbre ci-dessous.\n\n[IMAGE_2]\n\n**C2.** Calculer la probabilité qu’une personne de ce groupe soit malade sachant que son test est positif. Conclure."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 734,
+   "proprietaire": 171,
+   "position": 1,
+   "image": "cours_images/v1_n183_co171_1_cours_arbre_general.png",
+   "legende": null,
+   "alt_text": "Arbre pondéré général : branches P(A) et P(Ā) vers A et Ā, puis probabilités conditionnelles P_A(B), P_A(B̄), P_Ā(B), P_Ā(B̄) ; au bout des chemins, P(A∩B), P(A∩B̄), P(Ā∩B), P(Ā∩B̄)",
+   "title_text": "",
+   "width": 307,
+   "height": 210
+  },
+  {
+   "modele": "CoursImage",
+   "id": 735,
+   "proprietaire": 171,
+   "position": 2,
+   "image": "cours_images/v1_n183_co171_2_cours_arbre_bus.png",
+   "legende": null,
+   "alt_text": "Arbre du bus de Léa : pluie A 0,3 et Ā 0,7, puis bus B 0,8 et 0,2 après A, 0,1 et 0,9 après Ā ; les chemins menant à B sont en vert, P(A∩B) = 0,24 et P(Ā∩B) = 0,07",
+   "title_text": "",
+   "width": 330,
+   "height": 201
+  },
+  {
+   "modele": "CoursImage",
+   "id": 989,
+   "proprietaire": 171,
+   "position": 3,
+   "image": "cours_images/v1_n183_co171_3_cours_partition.png",
+   "legende": null,
+   "alt_text": "Univers Ω découpé en trois parties A1, A2, A3 ; l’événement B, en vert, est coupé en A1∩B, A2∩B et A3∩B",
+   "title_text": "",
+   "width": 418,
+   "height": 198
+  },
+  {
+   "modele": "CoursImage",
+   "id": 990,
+   "proprietaire": 171,
+   "position": 4,
+   "image": "cours_images/v1_n183_co171_4_cours_depistage.png",
+   "legende": null,
+   "alt_text": "Arbre du test de dépistage : M 0,02 et M̄ 0,98, puis T 0,95 et T̄ 0,05 après M, T 0,05 et T̄ 0,95 après M̄ ; chemins verts vers T : P(M∩T) = 0,019 et P(M̄∩T) = 0,049",
+   "title_text": "",
+   "width": 340,
+   "height": 202
+  },
+  {
+   "modele": "CoursImage",
+   "id": 991,
+   "proprietaire": 171,
+   "position": 5,
+   "image": "cours_images/v1_n183_co171_5_cours_remise.png",
+   "legende": null,
+   "alt_text": "Arbre de deux tirages avec remise (3 rouges, 2 bleues) : 3/5 et 2/5 aux deux niveaux ; chemins verts R1R2 = 9/25 et B1B2 = 4/25, les autres valent 6/25",
+   "title_text": "",
+   "width": 336,
+   "height": 252
+  },
+  {
+   "modele": "CoursImage",
+   "id": 992,
+   "proprietaire": 171,
+   "position": 6,
+   "image": "cours_images/v1_n183_co171_6_cours_simulation.png",
+   "legende": null,
+   "alt_text": "Fréquence des malades parmi les testés positifs au fil de 100 000 personnes simulées : elle oscille au début puis se stabilise près de la droite verte P_T(M) ≈ 0,279",
+   "title_text": "",
+   "width": 344,
+   "height": 280
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2340,
+   "proprietaire": 171,
+   "position": 7,
+   "image": "cours_images/v1_n183_co171_7_cours_carre_conditionnel.png",
+   "legende": null,
+   "alt_text": "Carré des 200 élèves partagé en filles (120) et garçons (80), puis en inscrits au théâtre T et non inscrits : 45, 75, 30, 50 ; on lit P_F(T), P_T(F) et P(F ∩ T)",
+   "title_text": "",
+   "width": 344,
+   "height": 324
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2341,
+   "proprietaire": 171,
+   "position": 8,
+   "image": "cours_images/v1_n183_co171_8_cours_carre_independance.png",
+   "legende": null,
+   "alt_text": "Même carré : la colonne T a la même largeur chez les filles et chez les garçons, 0,375 : F et T sont indépendants",
+   "title_text": "",
+   "width": 473,
+   "height": 252
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 322,
+   "proprietaire": 83,
+   "position": 1,
+   "image": "synthesis_images/v1_n183_fi83_1_cours_arbre_general.png",
+   "legende": null,
+   "alt_text": "Arbre pondéré général avec P(A), P(Ā), les probabilités conditionnelles P_A(B), P_Ā(B) et leurs contraires, et les probabilités des quatre chemins",
+   "title_text": "",
+   "width": 307,
+   "height": 210
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 323,
+   "proprietaire": 83,
+   "position": 2,
+   "image": "synthesis_images/v1_n183_fi83_2_cours_partition.png",
+   "legende": null,
+   "alt_text": "Partition de Ω en A1, A2, A3 ; l’événement B est découpé en A1∩B, A2∩B et A3∩B",
+   "title_text": "",
+   "width": 418,
+   "height": 198
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 395,
+   "proprietaire": 83,
+   "position": 3,
+   "image": "synthesis_images/v1_n183_fi83_3_cours_depistage.png",
+   "legende": null,
+   "alt_text": "Arbre du test de dépistage : P(M) = 0,02, P_M(T) = 0,95, P_M̄(T) = 0,05 ; chemins vers T en vert, 0,019 et 0,049",
+   "title_text": "",
+   "width": 340,
+   "height": 202
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 396,
+   "proprietaire": 83,
+   "position": 4,
+   "image": "synthesis_images/v1_n183_fi83_4_cours_remise.png",
+   "legende": null,
+   "alt_text": "Arbre de deux tirages avec remise : le second niveau porte les mêmes probabilités 3/5 et 2/5 sur chaque branche",
+   "title_text": "",
+   "width": 336,
+   "height": 252
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3401,
+   "proprietaire": 4944,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex4944_1_n3_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter : I avec 0,35, S avec 0,6 après I et 0,3 après Ī ; les autres probabilités sont remplacées par des points de suspension",
+   "title_text": "",
+   "width": 239,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3402,
+   "proprietaire": 4944,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex4944_2_n3_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété : I 0,35 et Ī 0,65, S 0,6 et S̄ 0,4 après I, S 0,3 et S̄ 0,7 après Ī ; chemins 0,21, 0,14, 0,195 et 0,455 en vert",
+   "title_text": "",
+   "width": 286,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3400,
+   "proprietaire": 4943,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex4943_1_n1_tableau.png",
+   "legende": null,
+   "alt_text": "Tableau croisé complété des 500 adhérents : A∩M 120, A∩M̄ 80, total A 200 ; Ā∩M 105, Ā∩M̄ 195, total Ā 300 ; totaux M 225 et M̄ 275 ; cases trouvées en vert",
+   "title_text": "",
+   "width": 288,
+   "height": 173
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3407,
+   "proprietaire": 1312,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex1312_1_ex1312_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter : M1 avec 0,6 et M2 avec des points de suspension, puis D avec 0,01 après M1 et 0,03 après M2 ; les branches D̄ sont à compléter",
+   "title_text": "",
+   "width": 241,
+   "height": 201
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3408,
+   "proprietaire": 1312,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex1312_2_ex1312_deux_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter de deux prélèvements : D1 et D̄1, puis D2 et D̄2, toutes les probabilités remplacées par des points de suspension",
+   "title_text": "",
+   "width": 226,
+   "height": 204
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3409,
+   "proprietaire": 1312,
+   "position": 3,
+   "image": "exercice_images/v1_n183_ex1312_3_ex1312_tableau.png",
+   "legende": null,
+   "alt_text": "Tableau croisé complété : C∩B 168, C∩B̄ 112, total C 280 ; C̄∩B 72, C̄∩B̄ 48, total C̄ 120 ; totaux B 240, B̄ 160, 400 ; cases trouvées en vert",
+   "title_text": "",
+   "width": 288,
+   "height": 173
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3410,
+   "proprietaire": 1312,
+   "position": 4,
+   "image": "exercice_images/v1_n183_ex1312_4_ex1312_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété : M1 0,6, M2 0,4 en vert ; D 0,01, D̄ 0,99 après M1 ; D 0,03, D̄ 0,97 après M2 ; chemins 0,006, 0,594, 0,012 et 0,388 en vert",
+   "title_text": "",
+   "width": 288,
+   "height": 201
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3411,
+   "proprietaire": 1312,
+   "position": 5,
+   "image": "exercice_images/v1_n183_ex1312_5_ex1312_deux.png",
+   "legende": null,
+   "alt_text": "Arbre complété de deux prélèvements indépendants : 0,018 et 0,982 à chaque niveau ; chemins 0,000324, 0,017676, 0,017676 et 0,964324 en vert",
+   "title_text": "",
+   "width": 296,
+   "height": 204
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3412,
+   "proprietaire": 1309,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex1309_1_ex1309_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter : T avec 0,4 et T̄ à compléter, puis R avec 0,15 après T et 0,05 après T̄ ; les branches R̄ sont à compléter",
+   "title_text": "",
+   "width": 240,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3413,
+   "proprietaire": 1309,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex1309_2_ex1309_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété : T 0,4, T̄ 0,6 ; R 0,15, R̄ 0,85 après T ; R 0,05, R̄ 0,95 après T̄ ; chemins 0,06, 0,34, 0,03 et 0,57 en vert",
+   "title_text": "",
+   "width": 280,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3418,
+   "proprietaire": 1303,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex1303_1_ex1303_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter : A avec 0,5 et Ā à compléter, puis B et B̄ sur chaque branche, probabilités à compléter",
+   "title_text": "",
+   "width": 240,
+   "height": 201
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3419,
+   "proprietaire": 1303,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex1303_2_ex1303_tableau.png",
+   "legende": null,
+   "alt_text": "Tableau de probabilités complété : A∩B 0,2, A∩B̄ 0,2, P(A) 0,4 ; Ā∩B 0,3, Ā∩B̄ 0,3, P(Ā) 0,6 ; P(B) 0,5, P(B̄) 0,5, total 1 ; cases trouvées en vert",
+   "title_text": "",
+   "width": 288,
+   "height": 173
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3420,
+   "proprietaire": 1303,
+   "position": 3,
+   "image": "exercice_images/v1_n183_ex1303_3_ex1303_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété d’événements indépendants : A 0,5 et Ā 0,5, puis B 0,4 et B̄ 0,6 sur chaque branche ; chemins 0,2, 0,3, 0,2 et 0,3 en vert",
+   "title_text": "",
+   "width": 272,
+   "height": 201
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3403,
+   "proprietaire": 4945,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex4945_1_n2_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter des deux lancers francs : R1 avec 0,7, R2 avec 0,8 après R1 et 0,6 après R̄1 ; les autres probabilités sont à compléter",
+   "title_text": "",
+   "width": 244,
+   "height": 205
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3404,
+   "proprietaire": 4945,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex4945_2_n2_frequence_enonce.png",
+   "legende": null,
+   "alt_text": "Fréquence des seconds lancers réussis au fil de 10 000 séries simulées : forte variation au début, puis stabilisation vers 0,74",
+   "title_text": "",
+   "width": 359,
+   "height": 280
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3405,
+   "proprietaire": 4945,
+   "position": 3,
+   "image": "exercice_images/v1_n183_ex4945_3_n2_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété des deux lancers : R1 0,7 et R̄1 0,3, R2 0,8 et R̄2 0,2 après R1, R2 0,6 et R̄2 0,4 après R̄1 ; chemins 0,56, 0,14, 0,18 et 0,12 en vert",
+   "title_text": "",
+   "width": 282,
+   "height": 205
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3406,
+   "proprietaire": 4945,
+   "position": 4,
+   "image": "exercice_images/v1_n183_ex4945_4_n2_frequence.png",
+   "legende": null,
+   "alt_text": "Fréquence des seconds lancers réussis au fil de 10 000 séries simulées, avec la droite verte P(R2) = 0,74 autour de laquelle elle se stabilise",
+   "title_text": "",
+   "width": 359,
+   "height": 280
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3431,
+   "proprietaire": 1307,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex1307_1_ex1307_somme_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau à double entrée vide, premier jeton de 1 à 4 en ligne et second jeton de 1 à 4 en colonne, à compléter par les sommes",
+   "title_text": "",
+   "width": 232,
+   "height": 232
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3432,
+   "proprietaire": 1307,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex1307_2_ex1307_parite_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter : A (premier pair) et Ā, puis B (second pair) et B̄ sur chaque branche, probabilités à compléter",
+   "title_text": "",
+   "width": 240,
+   "height": 232
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3433,
+   "proprietaire": 1307,
+   "position": 3,
+   "image": "exercice_images/v1_n183_ex1307_3_ex1307_somme.png",
+   "legende": null,
+   "alt_text": "Tableau des 16 sommes en vert : les cases de somme 5 sont sur fond vert, les 4 cases de numéros identiques (diagonale) sont encadrées",
+   "title_text": "",
+   "width": 334,
+   "height": 278
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3434,
+   "proprietaire": 1307,
+   "position": 4,
+   "image": "exercice_images/v1_n183_ex1307_4_ex1307_parite.png",
+   "legende": null,
+   "alt_text": "Arbre complété de parité : 1/2 sur toutes les branches ; les quatre chemins valent 1/4, en vert",
+   "title_text": "",
+   "width": 264,
+   "height": 252
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 413,
+   "proprietaire": 1305,
+   "position": 1,
+   "image": "exercice_images/v1_n183_ex1305_1_ex1305_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter du test : M avec 0,01, T avec 0,98 après M, T̄ avec 0,97 après M̄ ; les autres probabilités sont à compléter",
+   "title_text": "",
+   "width": 240,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 414,
+   "proprietaire": 1305,
+   "position": 2,
+   "image": "exercice_images/v1_n183_ex1305_2_ex1305_arbre_c_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre à compléter du test dans le groupe à risque : M avec 0,2, T avec 0,98 après M, T̄ avec 0,97 après M̄ ; les autres probabilités sont à compléter",
+   "title_text": "",
+   "width": 240,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 415,
+   "proprietaire": 1305,
+   "position": 3,
+   "image": "exercice_images/v1_n183_ex1305_3_ex1305_arbre.png",
+   "legende": null,
+   "alt_text": "Arbre complété du test : M̄ 0,99, T̄ 0,02 après M, T 0,03 après M̄ en vert ; chemins 0,0098, 0,0002, 0,0297 et 0,9603 en vert",
+   "title_text": "",
+   "width": 294,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 416,
+   "proprietaire": 1305,
+   "position": 4,
+   "image": "exercice_images/v1_n183_ex1305_4_ex1305_tableau.png",
+   "legende": null,
+   "alt_text": "Tableau complété sur 100 000 personnes : malades 980 positifs et 20 négatifs (1 000) ; saines 2 970 positives et 96 030 négatives (99 000) ; totaux 3 950 et 96 050, en vert",
+   "title_text": "",
+   "width": 331,
+   "height": 173
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3427,
+   "proprietaire": 1305,
+   "position": 5,
+   "image": "exercice_images/v1_n183_ex1305_5_ex1305_arbre_c.png",
+   "legende": null,
+   "alt_text": "Arbre complété du groupe à risque : M 0,2 et M̄ 0,8 ; chemins M∩T 0,196, M∩T̄ 0,004, M̄∩T 0,024 et M̄∩T̄ 0,776 en vert",
+   "title_text": "",
+   "width": 287,
+   "height": 202
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 3411
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3412
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3413
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12952
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12953
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12954
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12955
+  }
+ ],
+ "exercices_crees": [
+  {
+   "cle": "nouveau-1",
+   "id": 7239,
+   "titre": "Entraînement - Questions flash d’automatismes : probabilités (réponses courtes, sans calculatrice)"
+  },
+  {
+   "cle": "nouveau-2",
+   "id": 7240,
+   "titre": "Entraînement - Répétition d’épreuves de Bernoulli avec un arbre"
+  }
+ ]
+}

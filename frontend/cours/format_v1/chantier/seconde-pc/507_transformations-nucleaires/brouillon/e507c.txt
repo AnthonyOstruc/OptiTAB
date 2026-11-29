@@ -1,0 +1,621 @@
+=== Problème - Compléter une équation avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+L’uranium 238 se désintègre spontanément en thorium 234 en émettant une particule inconnue, représentée par un point d’interrogation sur le schéma.
+
+[IMAGE_1]
+
+Le programme suivant détermine la particule émise. Chaque noyau est noté $(A, Z)$.
+
+```python
+avant = [(238, 92)]
+apres = [(234, 90)]
+A = Z = 0
+for a, z in avant:
+    A, Z = A + a, Z + z
+for a, z in apres:
+    A, Z = A - a, Z - z
+part = {(4, 2): "hélium",
+        (0, -1): "électron",
+        (0, 1): "positon",
+        (1, 0): "neutron"}
+print(A, Z, part[(A, Z)])
+```
+
+1. Que contiennent les listes `avant` et `apres` ?
+2. Que calculent les deux boucles ? Donner les valeurs finales de `A` et de `Z`.
+3. Qu’affiche le programme ? Écrire l’équation complète.
+4. On modifie les listes pour le carbone 14, qui se transforme en azote 14 : `avant = [(14, 6)]` et `apres = [(14, 7)]`. Qu’affiche le programme ?
+5. Avec `apres = [(236, 92)]`, le programme s’arrête sur une erreur. Pourquoi ? Que faudrait-il ajouter ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les listes
+
+::: methode
+Chaque élément d’une liste est un couple $(A, Z)$ : nombre de masse, puis nombre de charge.
+:::
+
+::: etape Liste `avant`
+Elle contient le noyau de départ, l’uranium 238 : $(238, 92)$.
+:::
+
+::: etape Liste `apres`
+Elle contient le noyau formé connu, le thorium 234 : $(234, 90)$. La particule inconnue n’y figure pas.
+:::
+
+::: resultat
+`avant` contient le noyau d’uranium 238 ; `apres` le noyau de thorium 234 connu.
+:::
+
+::: attention Erreur fréquente
+Inverser $A$ et $Z$ dans un couple : le programme compterait des protons à la place des nucléons.
+:::
+
+## Question 2 : Les deux boucles
+
+::: methode
+On suit l’évolution de `A` et de `Z`, qui partent de $0$.
+:::
+
+::: etape Première boucle
+Elle ajoute les nombres de l’uranium : `A` $= 238$ et `Z` $= 92$.
+:::
+
+::: etape Seconde boucle
+Elle retire ceux du thorium : `A` $= 238 - 234 = 4$ et `Z` $= 92 - 90 = 2$.
+:::
+
+::: resultat
+Les boucles calculent ce qui manque après la flèche : `A` $= 4$ et `Z` $= 2$.
+:::
+
+::: attention Erreur fréquente
+Croire que `A = Z = 0` donne à `A` et à `Z` des valeurs liées : ce sont deux variables distinctes, qui valent toutes deux $0$ au départ.
+:::
+
+## Question 3 : L’affichage
+
+::: methode
+Le dictionnaire `part` associe chaque couple $(A, Z)$ au nom de la particule.
+:::
+
+::: etape Affichage
+```console
+4 2 hélium
+```
+:::
+
+[IMAGE_2]
+
+::: etape Équation
+$${}^{238}_{92}\text{U} \rightarrow {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$$
+:::
+
+::: resultat
+Le programme affiche `4 2 hélium` : la particule émise est un noyau d’hélium ${}^{4}_{2}\text{He}$.
+:::
+
+::: attention Erreur fréquente
+Écrire « hydrogène 4 » : avec $Z = 2$, l’élément est l’hélium.
+:::
+
+## Question 4 : Le carbone 14
+
+::: methode
+On refait les deux boucles avec les nouvelles listes.
+:::
+
+::: etape Calcul
+`A` $= 14 - 14 = 0$ et `Z` $= 6 - 7 = -1$.
+:::
+
+::: etape Affichage
+```console
+0 -1 électron
+```
+:::
+
+::: resultat
+Le programme affiche `0 -1 électron` : le carbone 14 émet un électron ${}^{0}_{-1}\text{e}$.
+:::
+
+::: attention Erreur fréquente
+Penser que `Z` ne peut pas être négatif : l’électron a une charge négative, son nombre de charge vaut $-1$.
+:::
+
+## Question 5 : Une erreur
+
+::: methode
+On calcule le couple obtenu, puis on cherche s’il est une clé du dictionnaire.
+:::
+
+::: etape Le couple obtenu
+`A` $= 238 - 236 = 2$ et `Z` $= 92 - 92 = 0$ : le couple $(2, 0)$ n’est pas une clé de `part`, d’où l’erreur.
+:::
+
+::: etape Amélioration
+$(2, 0)$ correspond à deux neutrons, pas à une seule particule. On peut tester avant d’afficher : `if (A, Z) in part:` puis afficher le nom, sinon afficher un message comme « particule inconnue ».
+:::
+
+::: resultat
+Le couple $(2, 0)$ n’est pas dans le dictionnaire ; il faut tester sa présence avant de l’utiliser.
+:::
+
+::: attention Erreur fréquente
+Ajouter au dictionnaire une particule $(2, 0)$ : aucune particule simple n’a ces nombres, il s’agit de deux neutrons.
+:::
+
+::: retenir
+- La particule manquante a pour $A$ et $Z$ la différence des sommes avant et après.
+- Un dictionnaire associe une clé, ici un couple $(A, Z)$, à une valeur.
+- Tester la présence d’une clé évite qu’un programme s’arrête sur une erreur.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les couples $(A, Z)$ des noyaux avant et après.
+2. `A` $= 4$ et `Z` $= 2$.
+3. `4 2 hélium` ; ${}^{238}_{92}\text{U} \rightarrow {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$.
+4. `0 -1 électron`.
+5. $(2, 0)$ n’est pas une clé ; tester avec `if (A, Z) in part:`.
+
+===
+
+=== Problème - Le fluor 18 en médecine
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour repérer certaines tumeurs, on injecte au patient une molécule voisine du glucose, dans laquelle on a placé un atome de fluor 18, radioactif. Le fluor naturel est le fluor 19. Le schéma représente les deux noyaux, nucléon par nucléon.
+
+[IMAGE_1]
+
+Le fluor 18 se désintègre en émettant un positon ${}^{0}_{1}\text{e}$. Données : nombres de charge : oxygène $8$ ; fluor $9$ ; néon $10$.
+
+1. Donner la composition des deux noyaux.
+2. Ces deux noyaux sont-ils des isotopes ? Écrire leurs écritures symboliques.
+3. Écrire l’équation de la désintégration du fluor 18 et identifier le noyau formé.
+4. Pourquoi la molécule contenant du fluor 18 se comporte-t-elle, dans l’organisme, comme la même molécule contenant du fluor 19 ?
+5. Pourquoi la désintégration du fluor 18 est-elle une transformation nucléaire et non chimique ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Composition
+
+::: methode
+On compte les boules rouges (protons) et grises (neutrons) de chaque noyau.
+:::
+
+::: etape Fluor 18
+$9$ protons et $9$ neutrons, soit $18$ nucléons.
+:::
+
+::: etape Fluor 19
+$9$ protons et $10$ neutrons, soit $19$ nucléons.
+:::
+
+::: resultat
+Fluor 18 : $9$ protons et $9$ neutrons ; fluor 19 : $9$ protons et $10$ neutrons.
+:::
+
+::: attention Erreur fréquente
+Prendre le nombre du nom (« fluor 18 ») pour le nombre de neutrons : c’est le nombre de nucléons $A$.
+:::
+
+## Question 2 : Des isotopes
+
+::: methode
+Même $Z$ et $A$ différents : isotopes.
+:::
+
+::: etape Comparaison
+Les deux noyaux ont $9$ protons ($Z = 9$, l’élément fluor) et des nombres de neutrons différents.
+:::
+
+::: etape Écritures
+${}^{18}_{9}\text{F}$ et ${}^{19}_{9}\text{F}$.
+:::
+
+::: resultat
+Ce sont deux isotopes du fluor : ${}^{18}_{9}\text{F}$ et ${}^{19}_{9}\text{F}$.
+:::
+
+::: attention Erreur fréquente
+Écrire ${}^{18}_{9}\text{O}$ pour le fluor 18 : c’est $Z = 9$ qui fixe l’élément, ici le fluor.
+:::
+
+## Question 3 : L’équation
+
+::: methode
+On écrit l’équation avec un noyau inconnu ${}^{A}_{Z}\text{X}$, puis on applique les deux conservations.
+:::
+
+::: etape Conservations
+$A$ : $18 = A + 0$, donc $A = 18$. $Z$ : $9 = Z + 1$, donc $Z = 8$ : c’est l’oxygène.
+:::
+
+::: etape Équation
+$${}^{18}_{9}\text{F} \rightarrow {}^{18}_{8}\text{O} + {}^{0}_{1}\text{e}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le fluor 18 se transforme en oxygène 18 ${}^{18}_{8}\text{O}$ en émettant un positon.
+:::
+
+::: attention Erreur fréquente
+Trouver $Z = 10$ (néon) en ajoutant la charge du positon au lieu de la retrancher : $9 = Z + 1$ donne $Z = 8$.
+:::
+
+## Question 4 : Le comportement chimique
+
+::: methode
+Les propriétés chimiques dépendent des électrons, donc du nombre de protons.
+:::
+
+::: etape Même nombre d’électrons
+Un atome de fluor 18 et un atome de fluor 19 ont $9$ électrons, répartis de la même façon.
+:::
+
+::: etape Conséquence
+Ils forment les mêmes liaisons : la molécule marquée est transportée et utilisée par l’organisme comme la molécule ordinaire. Le fluor 18 sert de « balise » détectable.
+:::
+
+::: resultat
+Isotopes, le fluor 18 et le fluor 19 ont les mêmes propriétés chimiques : la molécule marquée suit le même chemin dans l’organisme.
+:::
+
+::: attention Erreur fréquente
+Penser que la radioactivité change la chimie de l’atome : tant que le noyau ne s’est pas désintégré, l’atome se comporte comme un atome de fluor ordinaire.
+:::
+
+## Question 5 : Nature de la transformation
+
+::: methode
+On regarde si les éléments sont conservés.
+:::
+
+::: etape Élément de départ et élément final
+Un noyau de fluor ($Z = 9$) devient un noyau d’oxygène ($Z = 8$) : un nouvel élément apparaît.
+:::
+
+::: etape Conclusion
+Une transformation chimique conserve toujours les éléments ; ici le noyau lui-même est modifié.
+:::
+
+::: resultat
+Le noyau change et un nouvel élément apparaît : c’est une transformation nucléaire.
+:::
+
+::: attention Erreur fréquente
+Conclure « chimique » parce que la désintégration se produit dans une molécule : ce qui compte est la modification du noyau.
+:::
+
+::: retenir
+- Les isotopes d’un élément ont les mêmes propriétés chimiques.
+- Émettre un positon diminue $Z$ d’une unité et conserve $A$.
+- Une transformation qui change l’élément est nucléaire.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $9$ p et $9$ n ; $9$ p et $10$ n.
+2. Oui : ${}^{18}_{9}\text{F}$ et ${}^{19}_{9}\text{F}$.
+3. ${}^{18}_{9}\text{F} \rightarrow {}^{18}_{8}\text{O} + {}^{0}_{1}\text{e}$ : oxygène 18.
+4. Isotopes : mêmes propriétés chimiques.
+5. Le fluor devient de l’oxygène : nucléaire.
+
+===
+
+=== Type examen - Le Soleil, une centrale à fusion
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document 1.** Au cœur du Soleil, des noyaux d’hydrogène fusionnent en noyaux d’hélium. Le schéma représente le bilan de ces réactions ; chaque réaction de ce bilan libère $4{,}3 \times 10^{-12}$ J.
+
+[IMAGE_1]
+
+**Document 2.** Chaque seconde, le Soleil rayonne une énergie de $3{,}8 \times 10^{26}$ J. Sa masse vaut $2{,}0 \times 10^{30}$ kg.
+
+Données : masse d’un noyau d’hydrogène : $1{,}67 \times 10^{-27}$ kg ; une année dure environ $3{,}15 \times 10^{7}$ s.
+
+1. Écrire l’équation du bilan et vérifier la conservation du nombre de masse et du nombre de charge.
+2. Combien de réactions de ce bilan se produisent chaque seconde dans le Soleil ?
+3. Quelle masse d’hydrogène le Soleil consomme-t-il chaque seconde ?
+4. Exprimer cette masse en tonnes. Comparer à la masse du Soleil.
+5. Le Soleil pourra consommer ainsi environ $10$ % de sa masse. Pendant combien d’années peut-il briller à ce rythme ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’équation
+
+::: methode
+On écrit chaque noyau et chaque particule du schéma, puis on additionne $A$ et $Z$ de chaque côté.
+:::
+
+::: etape Équation
+$$4\,{}^{1}_{1}\text{H} \rightarrow {}^{4}_{2}\text{He} + 2\,{}^{0}_{1}\text{e}$$
+:::
+
+[IMAGE_2]
+
+::: etape Conservations
+$A$ : $4 \times 1 = 4$ et $4 + 2 \times 0 = 4$. $Z$ : $4 \times 1 = 4$ et $2 + 2 \times 1 = 4$.
+:::
+
+::: resultat
+Le nombre de masse et le nombre de charge valent $4$ de chaque côté : ils sont conservés.
+:::
+
+::: attention Erreur fréquente
+Écrire les positons avec $Z = -1$ : c’est l’électron qui a $Z = -1$ ; le positon a $Z = +1$.
+:::
+
+## Question 2 : Réactions par seconde
+
+::: methode
+Le nombre de réactions est l’énergie rayonnée en une seconde divisée par l’énergie d’une réaction.
+:::
+
+::: etape Calcul
+$$N = \dfrac{3{,}8 \times 10^{26}}{4{,}3 \times 10^{-12}}$$
+$$N \approx 8{,}8 \times 10^{37}$$
+:::
+
+::: etape Ordre de grandeur
+Près de $10^{38}$ réactions chaque seconde : un nombre gigantesque.
+:::
+
+::: resultat
+Environ $8{,}8 \times 10^{37}$ réactions de ce bilan se produisent chaque seconde.
+:::
+
+::: attention Erreur fréquente
+Mal gérer la puissance négative : diviser par $10^{-12}$ revient à multiplier par $10^{12}$, d’où $10^{26 + 12} = 10^{38}$.
+:::
+
+## Question 3 : Masse d’hydrogène consommée
+
+::: methode
+Chaque réaction consomme $4$ noyaux d’hydrogène : on multiplie le nombre de réactions par la masse de $4$ noyaux.
+:::
+
+::: etape Masse de 4 noyaux
+$4 \times 1{,}67 \times 10^{-27} = 6{,}68 \times 10^{-27}$ kg.
+:::
+
+::: etape Masse par seconde
+$$m = 8{,}8 \times 10^{37} \times 6{,}68 \times 10^{-27}$$
+$$m \approx 5{,}9 \times 10^{11} \text{ kg}$$
+:::
+
+::: resultat
+Le Soleil consomme environ $5{,}9 \times 10^{11}$ kg d’hydrogène chaque seconde.
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $4$ : chaque réaction du bilan consomme quatre noyaux d’hydrogène, pas un seul.
+:::
+
+## Question 4 : En tonnes
+
+::: methode
+$1$ t $= 10^{3}$ kg ; on compare ensuite par un quotient.
+:::
+
+::: etape Conversion
+$5{,}9 \times 10^{11}$ kg $= 5{,}9 \times 10^{8}$ t, soit environ $600$ millions de tonnes par seconde.
+:::
+
+::: etape Comparaison
+$$\dfrac{5{,}9 \times 10^{11}}{2{,}0 \times 10^{30}} \approx 3 \times 10^{-19}$$
+:::
+
+::: resultat
+Environ $600$ millions de tonnes par seconde, mais une fraction minuscule ($3 \times 10^{-19}$) de la masse du Soleil.
+:::
+
+::: attention Erreur fréquente
+Diviser par $10^{3}$ dans le mauvais sens : un nombre de tonnes est toujours plus petit que le nombre de kilogrammes correspondant.
+:::
+
+## Question 5 : Durée de vie
+
+::: methode
+On calcule la masse disponible, la durée en secondes, puis on convertit en années.
+:::
+
+::: etape Durée en secondes
+Masse utilisable : $0{,}10 \times 2{,}0 \times 10^{30} = 2{,}0 \times 10^{29}$ kg.
+$$t = \dfrac{2{,}0 \times 10^{29}}{5{,}9 \times 10^{11}} \approx 3{,}4 \times 10^{17} \text{ s}$$
+:::
+
+::: etape Durée en années
+$$\dfrac{3{,}4 \times 10^{17}}{3{,}15 \times 10^{7}} \approx 1{,}1 \times 10^{10}$$
+:::
+
+::: resultat
+Le Soleil peut briller à ce rythme environ $11$ milliards d’années au total.
+:::
+
+::: attention Erreur fréquente
+Prendre toute la masse du Soleil : seule une partie de l’hydrogène, celle du cœur, peut fusionner.
+:::
+
+::: retenir
+- Le Soleil tire son énergie de la fusion de l’hydrogène en hélium.
+- Nombre de réactions par seconde : énergie rayonnée par seconde divisée par l’énergie d’une réaction.
+- Les calculs en puissances de 10 se mènent étape par étape, avec les unités.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $4\,{}^{1}_{1}\text{H} \rightarrow {}^{4}_{2}\text{He} + 2\,{}^{0}_{1}\text{e}$ ; $4 = 4$ et $4 = 4$.
+2. Environ $8{,}8 \times 10^{37}$.
+3. Environ $5{,}9 \times 10^{11}$ kg.
+4. Environ $600$ millions de tonnes ; $3 \times 10^{-19}$ de sa masse.
+5. Environ $11$ milliards d’années.
+
+===
+
+=== Type examen - Maîtriser la réaction en chaîne
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document 1.** Une fission de l’uranium 235 libère trois neutrons, qui peuvent provoquer trois nouvelles fissions.
+
+[IMAGE_1]
+
+**Document 2.** Une des fissions possibles s’écrit :
+$${}^{235}_{92}\text{U} + {}^{1}_{0}\text{n} \rightarrow$$
+$${}^{144}_{56}\text{Ba} + {}^{89}_{36}\text{Kr} + x\,{}^{1}_{0}\text{n}$$
+
+**Document 3.** Une fission libère $3{,}2 \times 10^{-11}$ J. La masse d’un noyau d’uranium 235 vaut $3{,}90 \times 10^{-25}$ kg. Le réacteur étudié libère $3{,}9 \times 10^{9}$ J chaque seconde ; une journée dure $86\,400$ s.
+
+1. Déterminer $x$ en justifiant.
+2. Sans contrôle, chaque fission en provoque trois autres. Combien de fissions se produisent à la $4^{e}$ étape ? À la $10^{e}$ étape ?
+3. Quel est le rôle des barres de contrôle ? Combien de neutrons sur trois doivent-elles absorber, en moyenne, pour que la puissance reste constante ?
+4. Combien de fissions se produisent chaque seconde dans le réacteur ?
+5. Quelle masse d’uranium 235 le réacteur consomme-t-il chaque seconde ? Et chaque jour ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le nombre de neutrons
+
+::: methode
+On applique la conservation du nombre de masse, puis on vérifie celle du nombre de charge.
+:::
+
+::: etape Nombre de masse
+Avant : $235 + 1 = 236$. Après : $144 + 89 + x = 233 + x$. Donc $x = 236 - 233 = 3$.
+:::
+
+::: etape Nombre de charge
+Avant : $92 + 0 = 92$. Après : $56 + 36 + 3 \times 0 = 92$ : la conservation est vérifiée.
+:::
+
+::: resultat
+$x = 3$ : la fission libère trois neutrons.
+:::
+
+::: attention Erreur fréquente
+Utiliser le nombre de charge pour trouver $x$ : les neutrons ont $Z = 0$, seul le nombre de masse permet de les compter.
+:::
+
+## Question 2 : Une réaction qui s’emballe
+
+::: methode
+À chaque étape, le nombre de fissions est multiplié par $3$.
+:::
+
+::: etape Les premières étapes
+Étapes 1, 2, 3, 4 : $1$, $3$, $9$, puis $27$ fissions.
+:::
+
+::: etape Dixième étape
+À la $n^{e}$ étape, il y a $3^{n-1}$ fissions : $3^{9} = 19\,683$ fissions à la dixième étape, soit environ $2 \times 10^{4}$.
+:::
+
+::: resultat
+$27$ fissions à la quatrième étape, $19\,683$ à la dixième : le nombre de fissions explose.
+:::
+
+::: attention Erreur fréquente
+Calculer $3 \times 10 = 30$ : le nombre est multiplié par $3$ à chaque étape, il ne s’ajoute pas.
+:::
+
+## Question 3 : Les barres de contrôle
+
+::: methode
+Pour que la puissance reste constante, chaque fission doit en provoquer exactement une autre.
+:::
+
+::: etape Rôle
+Les barres de contrôle, placées entre les éléments de combustible, absorbent des neutrons sans fissionner.
+:::
+
+::: etape Nombre absorbé
+Sur trois neutrons libérés, un seul doit provoquer une nouvelle fission : les barres (et les autres matériaux) doivent en absorber deux en moyenne.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les barres absorbent en moyenne $2$ neutrons sur $3$ : chaque fission n’en provoque qu’une, la réaction est maîtrisée.
+:::
+
+::: attention Erreur fréquente
+Penser qu’il faut absorber les trois neutrons : la réaction s’arrêterait et le réacteur ne produirait plus d’énergie.
+:::
+
+## Question 4 : Fissions par seconde
+
+::: methode
+On divise l’énergie libérée en une seconde par l’énergie d’une fission.
+:::
+
+::: etape Calcul
+$$N = \dfrac{3{,}9 \times 10^{9}}{3{,}2 \times 10^{-11}}$$
+$$N \approx 1{,}2 \times 10^{20}$$
+:::
+
+::: etape Interprétation
+Plus de cent milliards de milliards de fissions chaque seconde.
+:::
+
+::: resultat
+Environ $1{,}2 \times 10^{20}$ fissions se produisent chaque seconde.
+:::
+
+::: attention Erreur fréquente
+Multiplier au lieu de diviser : on obtiendrait une énergie, pas un nombre de fissions.
+:::
+
+## Question 5 : Masse d’uranium consommée
+
+::: methode
+Chaque fission consomme un noyau d’uranium 235 : on multiplie le nombre de fissions par la masse d’un noyau.
+:::
+
+::: etape Par seconde
+$$m = 1{,}2 \times 10^{20} \times 3{,}90 \times 10^{-25}$$
+$$m \approx 4{,}8 \times 10^{-5} \text{ kg}$$
+:::
+
+::: etape Par jour
+$4{,}8 \times 10^{-5} \times 86\,400 \approx 4{,}1$ kg (calcul mené avec les valeurs non arrondies).
+:::
+
+::: resultat
+Le réacteur consomme environ $4{,}8 \times 10^{-5}$ kg d’uranium 235 par seconde, soit environ $4$ kg par jour.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir la journée en secondes : il faut multiplier par $86\,400$, et non par $24$.
+:::
+
+::: retenir
+- La conservation du nombre de masse donne le nombre de neutrons libérés.
+- Sans contrôle, la réaction en chaîne s’emballe ; les barres de contrôle la maîtrisent.
+- Quelques kilogrammes d’uranium 235 par jour suffisent à un réacteur de forte puissance.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $x = 3$.
+2. $27$ et $19\,683$ fissions.
+3. Absorber des neutrons : $2$ sur $3$ en moyenne.
+4. Environ $1{,}2 \times 10^{20}$ fissions par seconde.
+5. Environ $4{,}8 \times 10^{-5}$ kg par seconde, environ $4$ kg par jour.
+
+===

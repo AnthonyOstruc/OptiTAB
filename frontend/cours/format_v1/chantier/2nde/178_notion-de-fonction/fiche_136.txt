@@ -17,6 +17,7 @@ def f(x):
 - `def nom(arguments):` puis un bloc indenté de quatre espaces.
 - `return` renvoie le résultat **et arrête** la fonction ; `print` ne fait qu’afficher.
 - Appel : `nom(valeurs)`, valeurs dans **l’ordre** des arguments.
+- Variables **locales** ; une fonction peut contenir des tests et des boucles, et appeler d’autres fonctions.
 
 ## II. Simuler le hasard
 
@@ -40,11 +41,16 @@ def frequence_six(n):
 
 - Compteur `k` à $0$ **avant** la boucle ; fréquence = `k / n`.
 - Quand $n$ est grand, la fréquence se rapproche de la probabilité (ici $\frac{1}{6}$).
-- Moyenne et écart type sans liste : accumuler `s` (somme) et `s2` (somme des carrés), puis $m = \frac{s}{n}$, $V = \frac{s_2}{n} - m^2$, $\sigma = \sqrt{V}$.
+- Pour aller plus loin, moyenne et écart type sans liste : accumuler `s` (somme) et `s2` (somme des carrés), puis $m = \frac{s}{n}$, $V = \frac{s_2}{n} - m^2$, $\sigma = \sqrt{V}$.
 
 [IMAGE_2]
 
-## IV. Les pièges à éviter
+## IV. Tableau de valeurs et balayage
+
+- Tableau de valeurs : `for x in range(-2, 3):` puis `print(x, g(x))`.
+- Balayage au pas $\frac{1}{n}$ : on avance tant que le signe ne change pas ; on obtient un encadrement d’amplitude $\frac{1}{n}$.
+
+## V. Les pièges à éviter
 
 ::: attention Les 4 erreurs classiques
 1. `print` au lieu de `return` : le résultat n’est pas réutilisable.

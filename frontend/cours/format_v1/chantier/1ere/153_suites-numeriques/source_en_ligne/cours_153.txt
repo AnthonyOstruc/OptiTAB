@@ -1,8 +1,8 @@
-Titre: Suites numériques
+Titre: Suites numériques, modèles discrets
 
 <!-- optitab:1 -->
 ::: objectifs
-Générer une suite (forme explicite, relation de récurrence, algorithme, motif), la représenter, étudier son sens de variation, maîtriser les suites arithmétiques et géométriques (terme général, sommes, variations, modélisation) et conjecturer le comportement des termes quand $n$ devient grand.
+Générer une suite (forme explicite, relation de récurrence, algorithme, motif), la représenter, étudier son sens de variation, maîtriser les suites arithmétiques et géométriques (terme général, sommes, variations, modélisation) et conjecturer le comportement des termes quand $n$ devient grand (limite finie, infinie, ou absence de limite) ; traiter des évolutions successives et des taux réciproques ; écrire en Python la liste des premiers termes, une somme, un seuil, une factorielle.
 :::
 
 ## I. Généralités
@@ -45,7 +45,8 @@ $u_{n+1}$ (le terme qui suit $u_n$) n’est pas $u_n + 1$ (le terme augmenté de
 Pour $u_n = n^2 - 4n$ :
 $$
 \begin{aligned}
-u_{n+1} - u_n &= (n + 1)^2 - 4(n + 1) - (n^2 - 4n) \\
+u_{n+1} - u_n &= (n + 1)^2 \\
+&\quad - 4(n + 1) - (n^2 - 4n) \\
 &= n^2 + 2n + 1 - 4n - 4 - n^2 + 4n \\
 &= 2n - 3
 \end{aligned}
@@ -144,6 +145,13 @@ Une quantité qui augmente de $t\,\%$ à chaque période est multipliée à chaq
 Un capital de $1\,000$ € placé à $3\,\%$ par an (intérêts composés) vaut $u_n = 1\,000 \times 1{,}03^n$ euros après $n$ années : au bout de $10$ ans, $u_{10} \approx 1\,343{,}92$ €.
 :::
 
+::: methode Évolutions successives et taux réciproque
+- Une hausse de $t\,\%$ multiplie par $1 + \frac{t}{100}$, une baisse de $t\,\%$ par $1 - \frac{t}{100}$.
+- **Évolutions successives** : on multiplie les coefficients. Une hausse de $10\,\%$ puis une baisse de $10\,\%$ donnent $1{,}1 \times 0{,}9 = 0{,}99$, soit une baisse de $1\,\%$.
+- **Taux réciproque** : pour revenir à la valeur de départ après une évolution de coefficient $k$, on multiplie par $\frac{1}{k}$. Après une baisse de $20\,\%$ ($k = 0{,}8$), il faut une hausse de $25\,\%$, car $\frac{1}{0{,}8} = 1{,}25$.
+- $n$ évolutions identiques de coefficient $k$ multiplient par $k^n$ : c’est une suite géométrique de raison $k$.
+:::
+
 ::: methode Montrer qu’une suite est géométrique
 Exprimer $u_{n+1}$ en fonction de $u_n$ et obtenir $u_{n+1} = q \times u_n$ avec un nombre $q$ **qui ne dépend pas de $n$**. Si les termes sont non nuls, cela revient à montrer que le quotient $\dfrac{u_{n+1}}{u_n}$ est constant.
 :::
@@ -165,7 +173,7 @@ Comme $q \neq 1$, on divise par $1 - q \neq 0$.
 :::
 
 ::: exemple
-$1 + 2 + 4 + \cdots + 2^9 = \dfrac{1 - 2^{10}}{1 - 2} = \dfrac{-1\,023}{-1} = 1\,023$. Pour une suite géométrique de raison $q \neq 1$ : $u_0 + u_1 + \cdots + u_n = u_0 \times \dfrac{1 - q^{n+1}}{1 - q}$.
+$1 + 2 + 4 + \cdots + 2^9 = \dfrac{1 - 2^{10}}{1 - 2} = \dfrac{-1\,023}{-1}$, soit $1\,023$. Pour une suite géométrique de raison $q \neq 1$ : $u_0 + u_1 + \cdots + u_n = u_0 \times \dfrac{1 - q^{n+1}}{1 - q}$.
 :::
 
 ::: attention
@@ -217,12 +225,80 @@ def seuil(A):
     return n
 ```
 
-`terme(2)` renvoie $14$ et `seuil(2000)` renvoie $24$ : en effet $1\,000 \times 1{,}03^{23} \approx 1\,973{,}59$ et $1\,000 \times 1{,}03^{24} \approx 2\,032{,}79$.
+`terme(2)` renvoie $14$ et `seuil(2000)` renvoie $24$ : en effet $1\,000 \times 1{,}03^{23} \approx 1\,973{,}59$ et $1\,000 \times 1{,}03^{24} \approx 2\,032{,}79$. Sur le nuage de points, $24$ est le premier rang dont le point dépasse la droite du seuil.
+
+[IMAGE_6]
+
+::: exemple La liste des premiers termes
+Une **liste** Python permet de garder tous les termes calculés :
+
+```python
+def liste_termes(n):
+    u = 2
+    L = [u]
+    for k in range(n):
+        u = 3 * u - 1
+        L.append(u)
+    return L
+```
+
+`liste_termes(3)` renvoie `[2, 5, 14, 41]` : ce sont $u_0$, $u_1$, $u_2$, $u_3$ pour $u_0 = 2$ et $u_{n+1} = 3u_n - 1$.
+:::
+
+::: exemple Factorielle
+Le produit $n! = 1 \times 2 \times \cdots \times n$ se calcule avec une boucle et un accumulateur initialisé à $1$ :
+
+```python
+def fact(n):
+    p = 1
+    for k in range(1, n + 1):
+        p = p * k
+    return p
+```
+
+`fact(5)` renvoie $120$. La suite $(n!)$ vérifie $u_{n+1} = (n + 1) \times u_n$ : elle n’est ni arithmétique ni géométrique.
+:::
+
+## VI. Méthodes et erreurs fréquentes
+
+::: methode Reconnaître le bon modèle dans un énoncé
+- « augmente de $500$ chaque année », « $3$ places de plus par rang » : accroissement **constant** → suite **arithmétique**, croissance linéaire.
+- « augmente de $4\,\%$ par an », « perd $20\,\%$ chaque jour » : taux **constant** → suite **géométrique**, croissance ou décroissance exponentielle.
+- « perd $20\,\%$ puis on ajoute $40$ » : ni l’une ni l’autre ; on calcule les termes, on conjecture, et l’énoncé guide l’étude (suite auxiliaire, valeur d’équilibre).
+:::
+
+::: methode Choisir une méthode pour le sens de variation
+- Cas général : signe de $u_{n+1} - u_n$.
+- Termes strictement positifs : comparer $\frac{u_{n+1}}{u_n}$ à $1$ (pratique pour une suite géométrique).
+- Suite définie par $u_n = f(n)$ : les variations de $f$ sur $[0\,;+\infty[$ donnent celles de la suite.
+- Arithmétique : signe de la raison ; géométrique à termes positifs : position de $q$ par rapport à $1$.
+:::
+
+::: exemple Une suite qui n’est pas monotone
+$u_n = n^2 - 6n + 5$ vérifie $u_{n+1} - u_n = 2n - 5$, négatif pour $n \leq 2$ et positif pour $n \geq 3$ : la suite décroît puis croît, son plus petit terme est $u_3 = -4$.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Si $u_{n+1} = u_n + 3$, la suite est géométrique » : **faux** ; elle est arithmétique de raison $3$.
+- « $u_{n+1}$ et $u_n + 1$ désignent le même nombre » : **faux** ; $u_{n+1}$ est le terme suivant, $u_n + 1$ est le terme augmenté de $1$.
+- « La somme $u_0 + u_1 + \cdots + u_{10}$ compte $10$ termes » : **faux** ; elle en compte $11$.
+- « Une suite géométrique de raison $q = 0{,}9$ et de premier terme positif est décroissante » : **vrai**.
+- « Une hausse de $20\,\%$ puis une baisse de $20\,\%$ ramènent à la valeur de départ » : **faux** ; $1{,}2 \times 0{,}8 = 0{,}96$.
+- « Toute suite dont les termes restent entre $-1$ et $1$ a une limite » : **faux** ; $(-1)^n$ n’en a pas.
+- « Un tableau de valeurs suffit à démontrer qu’une suite se rapproche de $2$ » : **faux** ; il permet seulement de le conjecturer.
+:::
+
+::: attention Les erreurs de calcul les plus fréquentes
+- Écrire $u_n = u_0 + (n - 1)r$ alors que le premier terme est $u_0$ : la formule $u_n = u_0 + nr$ s’utilise avec $u_0$, et $u_n = u_1 + (n - 1)r$ avec $u_1$.
+- Oublier que $1 = q^0$ dans $1 + q + \cdots + q^n$, qui compte $n + 1$ termes.
+- Confondre le rang $n$ et l’année : si $u_0$ correspond à $2025$, le rang $n$ correspond à l’année $2025 + n$.
+:::
 
 ::: retenir
-- Arithmétique : $u_{n+1} = u_n + r$, $u_n = u_0 + nr$, $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$.
-- Géométrique : $u_{n+1} = q u_n$, $u_n = u_0 q^n$, $1 + q + \cdots + q^n = \frac{1 - q^{n+1}}{1 - q}$ pour $q \neq 1$.
-- Variations : signe de $u_{n+1} - u_n$ ; seuil : boucle `while`.
+- Arithmétique : $u_{n+1} = u_n + r$, $u_n = u_0 + nr$, $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ; croissance linéaire.
+- Géométrique : $u_{n+1} = q u_n$, $u_n = u_0 q^n$, $1 + q + \cdots + q^n = \frac{1 - q^{n+1}}{1 - q}$ pour $q \neq 1$ ; évolution à taux constant.
+- Variations : signe de $u_{n+1} - u_n$ ; seuil : boucle `while` ; liste des termes : `append`.
+- Quand $n$ devient grand, les termes peuvent se rapprocher d’un nombre, devenir aussi grands que l’on veut, ou n’avoir aucune limite.
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

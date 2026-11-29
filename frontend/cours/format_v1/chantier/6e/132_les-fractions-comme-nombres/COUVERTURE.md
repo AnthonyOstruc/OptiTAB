@@ -1,37 +1,19 @@
-# Couverture pédagogique — les fractions comme nombres
+# Couverture du programme — Les fractions comme nombres (6e)
 
-Référence : [programme officiel de mathématiques du cycle 3](https://www.education.gouv.fr/sites/default/files/ensel620_annexe2-v2.pdf), applicable en 6e depuis la rentrée 2025 ; [exemples de mise en œuvre](https://eduscol.education.fr/document/64878/download). Références vérifiées par l’orchestrateur.
+Référence : programme de mathématiques du cycle 3, arrêté du 10 avril 2025 (BO n° 16 du 17 avril 2025), rubrique « Les fractions » de la classe de 6e. Comparer, ranger et calculer avec des fractions : notion 284.
 
-| Compétence travaillée | Supports |
-|---|---|
-| Fraction comme quotient et nombre qui complète une multiplication | Cours, fiche et exercices corrigés |
-| Parts égales, unité et placement sur une demi-droite | Cours, fiche et exercices corrigés |
-| Comparaison à 1, encadrement et décomposition | Cours, fiche et exercices corrigés |
-| Entier, décimal, fraction exacte et approximation | Cours, fiche et exercices corrigés |
-| Partage d’un segment avec le guide-âne | Cours, fiche et exercices corrigés |
+| Attendu officiel | Cours | Exercices |
+|---|---|---|
+| Reconnaître une fraction sur des représentations variées (partage en parts égales) | I | 3272 |
+| Relations entre 1/4, 1/2, 3/4 et 1 (automatismes) | I | 3272 (q. 4) |
+| Relier une fraction au résultat exact de la division ; définition du quotient | II | 3274, 3275 |
+| Compléter des égalités à trous multiplicatives | II | 3275 |
+| Placer une fraction sur une demi-droite graduée, lire une abscisse | III | 3273, 3285, 3291 |
+| Graduer un segment de longueur donnée (guide-âne) | III | 3280 |
+| Fraction supérieure à 1 : nombre mixte, encadrement entre deux entiers | IV | 3274, 3285, 3291 |
+| Établir des égalités de fractions (simplification simple) | V | 3279, 3275 |
+| Fraction entière, décimale ou non décimale ; écritures décimales usuelles ; valeur approchée | VI | 3278, 3274, 3280, 3291 |
+| Appliquer une fraction à un nombre entier, fraction d'une quantité ou d'une grandeur | II, VII | 3286, 3291, 3275 (q. 6) |
+| Résoudre des problèmes mettant en jeu des fractions | — | 3280, 3286, 3291 |
 
-Les corrections distinguent méthode, étapes et résultat. Les unités, le tout de référence, les approximations et les décisions entières sont explicités.
-
-Exercices finaux :
-
-- 3272 : Découverte - Les fractions comme nombres - 1. Partager des tartes sans en perdre
-- 3273 : Découverte - Fractions - Lire des quarts sur une demi-droite
-- 3274 : Découverte - Les fractions comme nombres - 3. Partager des tartes sans en perdre
-- 3275 : Découverte - Fractions - Compléter des multiplications
-- 3276 : Découverte - Les fractions comme nombres - 5. Partager des tartes sans en perdre
-- 3277 : Découverte - Les fractions comme nombres - 6. Partager des tartes sans en perdre
-- 3278 : Découverte - Fractions - Entier, décimal ou non décimal ?
-- 3279 : Entraînement - Fractions - Comparer des longueurs en huitièmes
-- 3280 : Entraînement - Fractions - Partager un segment avec un guide-âne
-- 3281 : Entraînement - Les fractions comme nombres - 10. Partager des tartes sans en perdre
-- 3282 : Entraînement - Les fractions comme nombres - 11. Partager des tartes sans en perdre
-- 3283 : Entraînement - Les fractions comme nombres - 12. Partager des tartes sans en perdre
-- 3284 : Entraînement - Les fractions comme nombres - 13. Partager des tartes sans en perdre
-- 3285 : Entraînement - Fractions - Encadrer un quotient sans division
-- 3286 : Entraînement - Fractions - Retrouver le ruban entier
-- 3287 : Entraînement - Fractions - Changer de tout de référence
-- 3288 : Entraînement - Les fractions comme nombres - 17. Partager des tartes sans en perdre
-- 3289 : Entraînement - Les fractions comme nombres - 18. Partager des tartes sans en perdre
-- 3290 : Entraînement - Les fractions comme nombres - 19. Partager des tartes sans en perdre
-- 3291 : Problème - Fractions - Deux partages, une même longueur
-- 3292 : Entraînement - Fractions - Vérifier une graduation décimale
+Exercices finaux : 3272, 3274, 3273 (Découverte) ; 3275, 3285, 3279, 3278 (Entraînement) ; 3280, 3286 (Problème) ; 3291 (Synthèse).

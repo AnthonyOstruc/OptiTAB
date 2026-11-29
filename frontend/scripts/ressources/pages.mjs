@@ -34,7 +34,7 @@ const ICONES = {
   prof: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
   imprimer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
-  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  compte: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.7a6.8 6.8 0 0 1 11.6 0"/>',
   // Rubriques de l'accueil des ressources
   formule: '<path d="M18 4H6l6 8-6 8h12"/>',
   table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/>',
@@ -45,24 +45,19 @@ const ICONES = {
 const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[nom]}</svg>`
 
 // ---------- En-tête et pied de page ----------
-function entete(actif = RACINE) {
-  const liens = [
-    ['/#methode', 'La méthode', 'method'],
-    [RACINE, 'Ressources gratuites', 'free_resources'],
-    ['/cours-particuliers', 'Cours particuliers', 'tutoring'],
-    ['/tarifs', 'Tarifs', 'pricing']
-  ]
+// Même en-tête que les pages du site (components/vitrine/VitrineHeader.vue) :
+// le logo, « Cours particuliers », « Se connecter » et « S’abonner ». Les autres
+// pages sont dans le pied de page. Sous 1024 px : le logo et les deux boutons.
+function entete() {
   return `<header class="rg-header">
   <div class="rg-wrap rg-header__inner">
-    <a href="/" class="rg-brand" aria-label="OptiTAB, cours de maths en ligne — accueil" data-track="nav" data-nav-name="home" data-nav-location="header_ressources"><img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43"></a>
-    <nav class="rg-nav" id="rg-nav" aria-label="Navigation principale">
-      ${liens.map(([href, texte, nom]) => `<a href="${href}"${href === actif ? ' class="is-active"' : ''} data-track="nav" data-nav-name="${nom}" data-nav-location="header_ressources">${texte}</a>`).join('\n      ')}
-      <a href="/?compte=connexion" class="rg-nav__login" data-cta-name="login" data-cta-location="header_ressources">Se connecter</a>
+    <a href="/" class="rg-brand" aria-label="OptiTAB, cours en ligne — accueil" data-track="nav" data-nav-name="home" data-nav-location="header_ressources"><img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43"></a>
+    <nav class="rg-nav" aria-label="Navigation principale">
+      <a href="/cours-particuliers" data-track="nav" data-nav-name="tutoring" data-nav-location="header_ressources">Cours particuliers</a>
     </nav>
     <div class="rg-header__actions">
-      <a href="/?compte=connexion" class="rg-login" data-cta-name="login" data-cta-location="header_ressources">Se connecter</a>
-      <a href="/tarifs" class="rg-btn rg-btn--primary rg-btn--sm" data-cta-name="pricing" data-cta-location="header_ressources">S’abonner</a>
-      <button type="button" class="rg-menu" aria-expanded="false" aria-controls="rg-nav" aria-label="Ouvrir le menu">${icone('menu')}</button>
+      <a href="/?compte=connexion" class="rg-login" aria-label="Se connecter" data-cta-name="login" data-cta-location="header_ressources">${icone('compte', 'rg-login__ico')}<span class="rg-login__texte">Se connecter</span></a>
+      <a href="/tarifs" class="rg-btn rg-btn--primary rg-btn--sm rg-header__cta" data-cta-name="pricing" data-cta-location="header_ressources">S’abonner</a>
     </div>
   </div>
 </header>`
@@ -91,6 +86,7 @@ function pied(catalogue) {
       <li><a href="${RACINE}formulaires/">Formulaires de maths</a></li>
       <li><a href="${RACINE}tables/">Tables de maths</a></li>
       <li><a href="${RACINE}physique-chimie/">Physique-chimie</a></li>
+      <li><a href="${RACINE}bac/">Sujets de bac corrigés</a></li>
       <li><a href="/about">À propos</a></li>
       <li><a href="/blog">Blog</a></li>
       <li><a href="/contact">Contact</a></li>
@@ -104,7 +100,7 @@ function pied(catalogue) {
 }
 
 // ---------- Squelette ----------
-export function gabarit({ titre, description, chemin, contenu, catalogue, ctx, jsonld = [], image, type = 'website', markdown, motsCles, actif = RACINE, meta = '' }) {
+export function gabarit({ titre, description, chemin, contenu, catalogue, ctx, jsonld = [], image, type = 'website', markdown, motsCles, meta = '' }) {
   const canonique = absolu(chemin)
   const titrePage = titreDePage(titre)
   // Image de partage 1200 × 630 (la même que la vitrine) quand la page n'en a pas.
@@ -144,7 +140,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).repl
 <body class="rg">
 ${ctx.suiviCorps || ''}
 <a class="rg-skip" href="#contenu">Aller au contenu</a>
-${entete(actif)}
+${entete()}
 <main id="contenu">
 ${contenu}
 </main>
@@ -187,8 +183,8 @@ b.querySelector('[data-cookies="tout"]').addEventListener('click',function(){enr
 b.querySelector('[data-cookies="rien"]').addEventListener('click',function(){enregistrer(false,false)});
 perso.addEventListener('click',function(){if(choix.hidden){choix.hidden=false;perso.textContent='Enregistrer'}else{enregistrer(b.querySelector('[data-consent="analytics"]').checked,b.querySelector('[data-consent="marketing"]').checked)}})})();`
 
-// Menu sur téléphone, impression avec les corrections ouvertes.
-const SCRIPT = `(function(){var b=document.querySelector('.rg-menu'),n=document.getElementById('rg-nav');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')})}var p=document.querySelector('[data-imprimer]');if(p){p.addEventListener('click',function(){window.print()})}window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('data-ferme',d.open?'':'1');d.open=true})});window.addEventListener('afterprint',function(){document.querySelectorAll('details[data-ferme="1"]').forEach(function(d){d.open=false})})})();`
+// Impression avec les corrections ouvertes.
+const SCRIPT = `(function(){var p=document.querySelector('[data-imprimer]');if(p){p.addEventListener('click',function(){window.print()})}window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('data-ferme',d.open?'':'1');d.open=true})});window.addEventListener('afterprint',function(){document.querySelectorAll('details[data-ferme="1"]').forEach(function(d){d.open=false})})})();`
 
 // ---------- Recherche (accueil des ressources) ----------
 // L'index (recherche.json : chapitres, formulaires, tables, méthodes…) n'est
@@ -304,7 +300,7 @@ export function appelsAction(classe, ch, lieu) {
   const prof = avecProf(classe)
   return `<section class="rg-ctas${prof ? '' : ' rg-ctas--seul'}" aria-label="Aller plus loin">
   <div class="rg-cta rg-cta--plateforme">
-    <p class="rg-cta__kicker">Plateforme OptiTAB</p>
+    <p class="rg-cta__kicker">Plateforme <span class="marque">OptiTAB</span></p>
     <h2 class="rg-cta__title">S’entraîner jusqu’à maîtriser${classe ? ` le programme de ${e(classe.court)}` : ''}</h2>
     <p>${totalChapitre}</p>
     <a class="rg-btn rg-btn--primary" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement ${icone('fleche')}</a>
@@ -450,6 +446,7 @@ const OUTIL = {
   physique: ['physique-chimie/', 'physique', 'Physique-chimie', 'Formules, tableau périodique et unités, du collège à la prépa'],
   mecanique: ['physique-chimie/formules-de-mecanique/', 'physique', 'Formules de mécanique', 'Vitesse, forces, lois de Newton, chute libre'],
   periodique: ['physique-chimie/tableau-periodique/', 'physique', 'Tableau périodique', 'Interactif et à imprimer'],
+  bacMaths: ['bac/sujet-bac-maths-corrige/', 'prof', 'Sujet de bac corrigé', 'Un sujet complet de maths, barème et corrigé détaillé'],
   tables: ['tables/', 'table', 'Tables de maths', 'Carrés, puissances de 10, fractions, trigonométrie']
 }
 const OUTILS_PAR_CLASSE = {
@@ -464,7 +461,7 @@ const OUTILS_PAR_CLASSE = {
   '3e': ['brevet', 'formulaires', 'physiqueBrevet', 'methodes'],
   seconde: ['formulaires', 'mecanique', 'periodique', 'convertisseur'],
   premiere: ['formulaires', 'mecanique', 'periodique', 'tables'],
-  terminale: ['formulaires', 'mecanique', 'physique', 'tables']
+  terminale: ['bacMaths', 'formulaires', 'mecanique', 'physique']
 }
 
 function outilsClasse(classe) {

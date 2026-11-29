@@ -1,0 +1,605 @@
+=== Entraînement - Protéger une DEL
+Id: nouveau-5
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Une DEL rouge doit être alimentée par une pile de $9{,}0$ V. Quand elle éclaire, la tension à ses bornes vaut $2{,}0$ V, et l’intensité qui la traverse ne doit pas dépasser $20$ mA. On place donc une résistance de protection $R$ en série avec elle.
+
+[IMAGE_1]
+
+On dispose de trois résistances : $100$ $\Omega$, $330$ $\Omega$ et $470$ $\Omega$.
+
+1. Calculer la tension aux bornes de la résistance quand la DEL éclaire. Nommer la loi utilisée.
+2. Calculer la valeur minimale de $R$ pour que l’intensité ne dépasse pas $20$ mA.
+3. Parmi les trois résistances disponibles, laquelle faut-il choisir ? Calculer alors l’intensité du courant.
+4. Que se passerait-il avec la résistance de $100$ $\Omega$ ?
+5. Quelles conversions d’énergie ont lieu dans la résistance et dans la DEL ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La tension de la résistance
+
+::: methode
+Dans un circuit en série, la tension du générateur est la somme des tensions des autres dipôles (additivité des tensions).
+:::
+
+::: etape La loi
+$$U_G = U_R + U_{DEL}$$
+:::
+
+::: etape Le calcul
+$$U_R = 9{,}0 - 2{,}0 = 7{,}0 \text{ V}$$
+:::
+
+::: resultat
+$U_R = 7{,}0$ V, d’après la loi d’additivité des tensions.
+:::
+
+::: attention Erreur fréquente
+Prendre $U_R = 9{,}0$ V : une partie de la tension de la pile se trouve aux bornes de la DEL.
+:::
+
+## Question 2 : La résistance minimale
+
+::: methode
+On applique la loi d’Ohm à la résistance, avec l’intensité maximale en ampères.
+:::
+
+::: etape La conversion
+$20$ mA $= 0{,}020$ A.
+:::
+
+::: etape Le calcul
+$$R = \dfrac{U_R}{I} = \dfrac{7{,}0}{0{,}020} = 350 \ \Omega$$
+:::
+
+::: etape Interprétation
+Avec une résistance plus petite, l’intensité dépasserait $20$ mA ; avec une plus grande, elle resterait en dessous.
+:::
+
+::: resultat
+La résistance doit valoir au moins $350$ $\Omega$.
+:::
+
+::: attention Erreur fréquente
+Utiliser la tension de la pile ($9{,}0$ V) au lieu de celle de la résistance : on trouverait $450$ $\Omega$, ce qui ne correspond à rien.
+:::
+
+## Question 3 : Le choix de la résistance
+
+::: methode
+On retient la résistance disponible au moins égale à $350$ $\Omega$, puis on calcule l’intensité avec $I = \dfrac{U_R}{R}$.
+:::
+
+::: etape Le tri
+$100$ $\Omega$ et $330$ $\Omega$ sont inférieures à $350$ $\Omega$ : elles laisseraient passer plus de $20$ mA (avec $330$ $\Omega$, environ $21$ mA). Il reste $470$ $\Omega$.
+:::
+
+::: etape L’intensité
+$$I = \dfrac{7{,}0}{470} \approx 0{,}015 \text{ A}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+On choisit $470$ $\Omega$ : l’intensité vaut alors environ $0{,}015$ A, soit $15$ mA, sous la limite de $20$ mA.
+:::
+
+::: attention Erreur fréquente
+Choisir $330$ $\Omega$ parce qu’elle est « la plus proche » de $350$ $\Omega$ : elle est plus petite, donc l’intensité dépasserait la limite.
+:::
+
+## Question 4 : Avec 100 Ω
+
+::: methode
+On calcule l’intensité qu’on obtiendrait avec cette résistance.
+:::
+
+::: etape Le calcul
+$$I = \dfrac{7{,}0}{100} = 0{,}070 \text{ A}$$
+:::
+
+::: etape La comparaison
+$70$ mA, c’est plus de trois fois l’intensité maximale de la DEL.
+:::
+
+::: resultat
+Avec $100$ $\Omega$, l’intensité atteindrait $70$ mA : la DEL chaufferait trop et grillerait rapidement.
+:::
+
+::: attention Erreur fréquente
+Penser qu’une DEL plus « alimentée » éclaire simplement plus fort sans danger : au-delà de son intensité maximale, elle se détruit.
+:::
+
+## Question 5 : Les conversions d’énergie
+
+::: methode
+On identifie l’énergie reçue et les énergies cédées par chaque dipôle.
+:::
+
+::: etape La résistance
+Énergie électrique → résistance → énergie thermique : c’est l’effet Joule, la résistance tiédit.
+:::
+
+::: etape La DEL
+Énergie électrique → DEL → énergie lumineuse (utile) + énergie thermique (perdue).
+:::
+
+::: resultat
+La résistance convertit l’énergie électrique en énergie thermique (effet Joule) ; la DEL la convertit en énergie lumineuse et un peu d’énergie thermique.
+:::
+
+::: attention Erreur fréquente
+Dire que la résistance « stocke » l’énergie : elle la convertit aussitôt en énergie thermique.
+:::
+
+::: retenir
+- Résistance de protection : $R = \dfrac{U_G - U_{DEL}}{I_{\max}}$.
+- On choisit une résistance au moins égale à la valeur calculée.
+- Une résistance convertit l’énergie électrique en énergie thermique (effet Joule).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $U_R = 7{,}0$ V, d’après la loi d’additivité des tensions.
+2. La résistance doit valoir au moins $350$ $\Omega$.
+3. On choisit $470$ $\Omega$ : l’intensité vaut alors environ $0{,}015$ A, soit $15$ mA, sous la limite de $20$ mA.
+4. Avec $100$ $\Omega$, l’intensité atteindrait $70$ mA : la DEL chaufferait trop et grillerait rapidement.
+5. La résistance convertit l’énergie électrique en énergie thermique (effet Joule) ; la DEL la convertit en énergie lumineuse et un peu d’énergie thermique.
+
+===
+
+=== Entraînement - Lire une caractéristique
+Id: nouveau-6
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Le graphique représente la caractéristique d’une résistance de $47$ $\Omega$ : la tension $U$ à ses bornes en fonction de l’intensité $I$ du courant qui la traverse.
+
+[IMAGE_1]
+
+1. Quelle est la forme de cette caractéristique ? Que traduit-elle ?
+2. Lire la tension aux bornes de la résistance quand elle est traversée par un courant de $0{,}19$ A.
+3. Vérifier ce résultat par le calcul.
+4. Lire, puis calculer, l’intensité du courant quand la tension vaut $4{,}7$ V.
+5. Comment serait la caractéristique d’une résistance de $94$ $\Omega$ ? Quelle tension aurait-on pour $0{,}19$ A ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La forme
+
+::: methode
+On regarde si la courbe est une droite et si elle passe par l’origine.
+:::
+
+::: etape Observation
+La caractéristique est une droite qui passe par l’origine du repère.
+:::
+
+::: etape Interprétation
+La tension est proportionnelle à l’intensité : $U = R \times I$, avec $R = 47$ $\Omega$.
+:::
+
+::: resultat
+C’est une droite passant par l’origine : la tension est proportionnelle à l’intensité, c’est la loi d’Ohm.
+:::
+
+::: attention Erreur fréquente
+Dire seulement « c’est une droite » : il faut préciser qu’elle passe par l’origine pour conclure à la proportionnalité.
+:::
+
+## Question 2 : La lecture pour 0,19 A
+
+::: methode
+On part de $0{,}19$ A sur l’axe horizontal, on monte jusqu’à la droite, puis on lit la tension sur l’axe vertical.
+:::
+
+::: etape Le repérage
+$0{,}19$ A se trouve un peu avant la graduation $0{,}20$ A.
+:::
+
+[IMAGE_2]
+
+::: etape La lecture
+On lit une tension d’environ $8{,}9$ V, juste en dessous de la graduation $9$ V.
+:::
+
+::: resultat
+$U \approx 8{,}9$ V.
+:::
+
+::: attention Erreur fréquente
+Chercher $0{,}19$ sur l’axe vertical : l’intensité est en abscisse, la tension en ordonnée.
+:::
+
+## Question 3 : La vérification
+
+::: methode
+On applique la loi d’Ohm, avec l’intensité en ampères.
+:::
+
+::: etape Le calcul
+$$U = 47 \times 0{,}19 = 8{,}93 \text{ V}$$
+:::
+
+::: etape La comparaison
+$8{,}93$ V arrondi au dixième donne $8{,}9$ V : la lecture était juste.
+:::
+
+::: resultat
+$U = 47 \times 0{,}19 \approx 8{,}9$ V : le calcul confirme la lecture.
+:::
+
+::: attention Erreur fréquente
+Diviser $47$ par $0{,}19$ : pour la tension, on multiplie la résistance par l’intensité.
+:::
+
+## Question 4 : L’intensité pour 4,7 V
+
+::: methode
+On lit l’abscisse du point d’ordonnée $4{,}7$ V, puis on calcule $I = \dfrac{U}{R}$.
+:::
+
+::: etape La lecture
+Pour $U = 4{,}7$ V, on lit $I \approx 0{,}10$ A.
+:::
+
+::: etape Le calcul
+$$I = \dfrac{4{,}7}{47} = 0{,}10 \text{ A}$$
+:::
+
+::: resultat
+$I = 0{,}10$ A, par lecture comme par le calcul.
+:::
+
+::: attention Erreur fréquente
+Calculer $47 \div 4{,}7 = 10$ et répondre « $10$ A » : on divise la tension par la résistance.
+:::
+
+## Question 5 : Une résistance de 94 Ω
+
+::: methode
+On applique la loi d’Ohm avec la nouvelle résistance et on compare les pentes des deux droites.
+:::
+
+::: etape La tension pour 0,19 A
+$$U = 94 \times 0{,}19 \approx 17{,}9 \text{ V}$$
+:::
+
+::: etape La caractéristique
+C’est encore une droite passant par l’origine, mais deux fois plus pentue : pour une même intensité, la tension est deux fois plus grande.
+:::
+
+::: resultat
+Une droite passant par l’origine, deux fois plus pentue ; pour $0{,}19$ A, $U \approx 17{,}9$ V.
+:::
+
+::: attention Erreur fréquente
+Penser que la droite ne passe plus par l’origine : pour $I = 0$, la tension est toujours nulle, quelle que soit la résistance.
+:::
+
+::: retenir
+- Intensité en abscisse, tension en ordonnée.
+- La caractéristique d’une résistance est une droite passant par l’origine.
+- Plus la résistance est grande, plus la droite est pentue.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. C’est une droite passant par l’origine : la tension est proportionnelle à l’intensité, c’est la loi d’Ohm.
+2. $U \approx 8{,}9$ V.
+3. $U = 47 \times 0{,}19 \approx 8{,}9$ V : le calcul confirme la lecture.
+4. $I = 0{,}10$ A, par lecture comme par le calcul.
+5. Une droite passant par l’origine, deux fois plus pentue ; pour $0{,}19$ A, $U \approx 17{,}9$ V.
+
+===
+
+=== Entraînement - Le variateur de lumière d’un jouet
+Id: nouveau-7
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans un jouet, une pile de $6{,}0$ V alimente une lampe $L$ en série avec une résistance variable, qui permet de régler la luminosité. On mesure l’intensité pour plusieurs valeurs de la résistance.
+
+[IMAGE_1]
+
+| $R$ ($\Omega$) | $I$ (A) |
+|---|---|
+| $0$ | $0{,}30$ |
+| $10$ | $0{,}22$ |
+| $20$ | $0{,}17$ |
+| $40$ | $0{,}11$ |
+
+1. Comment l’intensité varie-t-elle quand la résistance augmente ?
+2. Comment évolue l’éclat de la lampe quand on augmente la résistance ? Justifier.
+3. Pour $R = 20$ $\Omega$, calculer la tension aux bornes de la résistance variable.
+4. En déduire la tension aux bornes de la lampe. Nommer la loi utilisée.
+5. Calculer le rapport $\dfrac{U}{I}$ pour la lampe quand $R = 0$ $\Omega$, puis quand $R = 20$ $\Omega$. La lampe est-elle un conducteur ohmique ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le sens de variation
+
+::: methode
+On compare les intensités du tableau quand la résistance augmente.
+:::
+
+::: etape Lecture du tableau
+De $0$ à $40$ $\Omega$, l’intensité passe de $0{,}30$ A à $0{,}11$ A.
+:::
+
+[IMAGE_2]
+
+::: etape Interprétation
+Une résistance plus grande s’oppose davantage au passage du courant.
+:::
+
+::: resultat
+Quand la résistance augmente, l’intensité diminue.
+:::
+
+::: attention Erreur fréquente
+Conclure à la proportionnalité inverse ($R$ doublée, $I$ divisée par $2$) : de $10$ à $20$ $\Omega$, $I$ passe de $0{,}22$ à $0{,}17$ A seulement.
+:::
+
+## Question 2 : L’éclat de la lampe
+
+::: methode
+L’éclat d’une lampe augmente avec l’intensité qui la traverse.
+:::
+
+::: etape Le lien
+En série, la lampe est traversée par la même intensité que la résistance variable.
+:::
+
+::: etape Conséquence
+Plus la résistance est grande, plus l’intensité est faible, et moins la lampe brille.
+:::
+
+::: resultat
+La lampe brille de moins en moins quand on augmente la résistance : c’est ainsi qu’on règle sa luminosité.
+:::
+
+::: attention Erreur fréquente
+Penser que la résistance « prend » la lumière de la lampe : elle diminue l’intensité dans toute la boucle.
+:::
+
+## Question 3 : La tension de la résistance variable
+
+::: methode
+On applique la loi d’Ohm à la résistance variable.
+:::
+
+::: etape Les données
+$R = 20$ $\Omega$ et $I = 0{,}17$ A.
+:::
+
+::: etape Le calcul
+$$U_R = 20 \times 0{,}17 = 3{,}4 \text{ V}$$
+:::
+
+::: resultat
+$U_R = 3{,}4$ V.
+:::
+
+::: attention Erreur fréquente
+Utiliser l’intensité mesurée sans résistance ($0{,}30$ A) : il faut celle qui correspond au réglage $R = 20$ $\Omega$.
+:::
+
+## Question 4 : La tension de la lampe
+
+::: methode
+On applique la loi d’additivité des tensions dans ce circuit en série.
+:::
+
+::: etape La loi
+$$U_G = U_R + U_L$$
+:::
+
+::: etape Le calcul
+$$U_L = 6{,}0 - 3{,}4 = 2{,}6 \text{ V}$$
+:::
+
+::: resultat
+$U_L = 2{,}6$ V (loi d’additivité des tensions).
+:::
+
+::: attention Erreur fréquente
+Appliquer la loi d’Ohm à la lampe avec $R = 20$ $\Omega$ : cette résistance est celle du rhéostat, pas celle de la lampe.
+:::
+
+## Question 5 : La lampe est-elle ohmique ?
+
+::: methode
+Pour un conducteur ohmique, le rapport $\dfrac{U}{I}$ est constant : on le calcule pour deux réglages.
+:::
+
+::: etape Sans résistance
+La lampe reçoit toute la tension : $\dfrac{6{,}0}{0{,}30} = 20$ $\Omega$.
+:::
+
+::: etape Avec 20 Ω
+$$\dfrac{2{,}6}{0{,}17} \approx 15 \ \Omega$$
+:::
+
+::: etape Conclusion
+Le rapport n’est pas constant : il est plus grand quand le filament est plus chaud.
+:::
+
+::: resultat
+Le rapport vaut $20$ $\Omega$ puis environ $15$ $\Omega$ : il n’est pas constant, la lampe n’est pas un conducteur ohmique.
+:::
+
+::: attention Erreur fréquente
+Appliquer la loi d’Ohm à une lampe avec une résistance fixe : sa résistance change avec la température du filament.
+:::
+
+::: retenir
+- Une résistance plus grande diminue l’intensité dans la boucle.
+- Loi d’Ohm pour la résistance, additivité des tensions pour la boucle.
+- Une lampe n’est pas un conducteur ohmique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Quand la résistance augmente, l’intensité diminue.
+2. La lampe brille de moins en moins quand on augmente la résistance : c’est ainsi qu’on règle sa luminosité.
+3. $U_R = 3{,}4$ V.
+4. $U_L = 2{,}6$ V (loi d’additivité des tensions).
+5. Le rapport vaut $20$ $\Omega$ puis environ $15$ $\Omega$ : il n’est pas constant, la lampe n’est pas un conducteur ohmique.
+
+===
+
+=== Problème - Le câble trop long
+Id: nouveau-8
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans un jardin, une batterie de $12$ V alimente une pompe de fontaine placée à $30$ m, grâce à un câble à deux fils (un fil aller et un fil retour). Chaque fil du câble a une résistance de $0{,}4$ $\Omega$. La pompe est traversée par un courant de $4{,}0$ A, que l’on supposera constant ; elle a besoin d’au moins $10{,}5$ V pour bien fonctionner.
+
+[IMAGE_1]
+
+1. Les deux fils du câble et la pompe sont-ils en série ou en dérivation ? Quelle est l’intensité dans chaque fil ?
+2. Calculer la tension aux bornes du fil aller, puis aux bornes de l’ensemble des deux fils.
+3. En déduire la tension aux bornes de la pompe.
+4. La pompe fonctionne-t-elle correctement ?
+5. On remplace le câble par un câble plus gros, dont chaque fil a une résistance de $0{,}1$ $\Omega$. Calculer la nouvelle tension aux bornes de la pompe et conclure. Pourquoi un câble trop fin chauffe-t-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le montage et l’intensité
+
+::: methode
+On suit le trajet du courant de la borne $+$ à la borne $-$ de la batterie.
+:::
+
+::: etape Le trajet
+Le courant traverse le fil aller, la pompe, puis le fil retour : il n’y a qu’une seule boucle.
+:::
+
+::: etape L’intensité
+En série, l’intensité est la même partout : $4{,}0$ A dans chaque fil.
+:::
+
+::: resultat
+Les fils et la pompe sont en série ; chaque fil est traversé par $4{,}0$ A.
+:::
+
+::: attention Erreur fréquente
+Penser que les deux fils sont en dérivation parce qu’ils sont dans le même câble : le courant passe par l’un puis par l’autre.
+:::
+
+## Question 2 : La tension perdue dans le câble
+
+::: methode
+Chaque fil se comporte comme une résistance : on applique la loi d’Ohm.
+:::
+
+::: etape Le fil aller
+$$U_{fil} = 0{,}4 \times 4{,}0 = 1{,}6 \text{ V}$$
+:::
+
+::: etape Les deux fils
+Le fil retour a la même résistance et la même intensité : $1{,}6$ V aussi, soit $3{,}2$ V pour l’ensemble du câble.
+:::
+
+::: resultat
+$1{,}6$ V aux bornes du fil aller et $3{,}2$ V aux bornes des deux fils.
+:::
+
+::: attention Erreur fréquente
+Oublier le fil retour : le courant parcourt les $30$ m à l’aller et les $30$ m au retour.
+:::
+
+## Question 3 : La tension de la pompe
+
+::: methode
+On applique l’additivité des tensions dans ce circuit en série.
+:::
+
+::: etape La loi
+$$U_G = U_{aller} + U_{pompe} + U_{retour}$$
+:::
+
+::: etape Le calcul
+$$U_{pompe} = 12 - 3{,}2 = 8{,}8 \text{ V}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+La pompe ne reçoit que $8{,}8$ V.
+:::
+
+::: attention Erreur fréquente
+Considérer que la pompe reçoit les $12$ V de la batterie : une partie de la tension est « perdue » dans les fils.
+:::
+
+## Question 4 : Le fonctionnement de la pompe
+
+::: methode
+On compare la tension reçue à la tension nécessaire.
+:::
+
+::: etape La comparaison
+$8{,}8$ V $< 10{,}5$ V.
+:::
+
+::: etape Conséquence
+La pompe ne reçoit pas assez de tension : elle tourne mal, le jet d’eau est faible.
+:::
+
+::: resultat
+Non : avec $8{,}8$ V au lieu d’au moins $10{,}5$ V, la pompe fonctionne mal.
+:::
+
+::: attention Erreur fréquente
+Accuser la batterie : elle délivre bien $12$ V, c’est le câble trop résistant qui fait chuter la tension.
+:::
+
+## Question 5 : Le câble plus gros
+
+::: methode
+On refait les calculs avec $0{,}1$ $\Omega$ par fil, puis on relie la chaleur des fils à l’effet Joule.
+:::
+
+::: etape La tension perdue
+$$U_{câble} = 2 \times 0{,}1 \times 4{,}0 = 0{,}8 \text{ V}$$
+:::
+
+::: etape La pompe
+$$U_{pompe} = 12 - 0{,}8 = 11{,}2 \text{ V}$$
+$11{,}2$ V $> 10{,}5$ V : la pompe fonctionne bien.
+:::
+
+::: etape L’effet Joule
+Un fil parcouru par un courant convertit une partie de l’énergie électrique en énergie thermique ; plus sa résistance est grande, plus il en convertit et plus il chauffe.
+:::
+
+::: resultat
+Avec le gros câble, la pompe reçoit $11{,}2$ V et fonctionne correctement ; un câble trop fin chauffe par effet Joule et gaspille de l’énergie.
+:::
+
+::: attention Erreur fréquente
+Penser qu’un câble plus long ou plus fin n’a aucune influence : sa résistance augmente avec la longueur et diminue avec l’épaisseur.
+:::
+
+::: retenir
+- Les fils d’un câble ont une résistance : une partie de la tension s’y perd.
+- Loi d’Ohm pour chaque fil, additivité des tensions pour la boucle.
+- Un câble trop fin chauffe par effet Joule.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les fils et la pompe sont en série ; chaque fil est traversé par $4{,}0$ A.
+2. $1{,}6$ V aux bornes du fil aller et $3{,}2$ V aux bornes des deux fils.
+3. La pompe ne reçoit que $8{,}8$ V.
+4. Non : avec $8{,}8$ V au lieu d’au moins $10{,}5$ V, la pompe fonctionne mal.
+5. Avec le gros câble, la pompe reçoit $11{,}2$ V et fonctionne correctement ; un câble trop fin chauffe par effet Joule et gaspille de l’énergie.
+
+===

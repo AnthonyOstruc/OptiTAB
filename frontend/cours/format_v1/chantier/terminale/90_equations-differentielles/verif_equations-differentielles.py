@@ -135,18 +135,45 @@ t100 = sp.solve(sp.Eq(N, 100), t)[0]
 verifie("t(100) = 50 ln 10", t100, 50 * sp.log(10))
 verifie("t(100) (approché)", t100, 115.129, 0.001)
 
-print("-- 1129 Uranium 238")
-lam = sp.Rational(49, 10) * sp.Integer(10)**-18
-an = sp.Rational(3156, 1000) * 10**7
-tt = 10**9 * an
-verifie("t = 3,156e16 s", tt, sp.Rational(3156, 1000) * 10**16)
-verifie("lambda t", lam * tt, 0.154644, 0.000001)
-verifie("proportion restante", sp.exp(-lam * tt), 0.85672, 0.00001)
-Tu = sp.log(2) / lam
-verifie("demi-vie en s", Tu, 1.41459e17, 0.0001e17)
-verifie("demi-vie en milliards d'années", Tu / an / 10**9, 4.4822, 0.0001)
-ecart = (Tu / an / 10**9 - sp.Rational(447, 100)) / sp.Rational(447, 100) * 100
-verifie("écart relatif avec 4,47 (en %)", ecart, 0.27, 0.01)
+print("-- 1129 Méthode d'Euler (réécrit le 25/11)")
+f1129 = resout(lambda Y, X: -Y + 2, {y(0): 0})
+verifie("f(x) = 2 - 2e^{-x}", f1129, 2 - 2 * sp.exp(-x))
+verifie("f'' = -2e^{-x} < 0", f1129.diff(x, 2), -2 * sp.exp(-x))
+ys = [sp.Integer(0)]
+for _ in range(6):
+    ys.append(ys[-1] + sp.Rational(1, 2) * (-ys[-1] + 2))
+verifie("y1 = 1", ys[1], 1)
+verifie("y2 = 1,5", ys[2], sp.Rational(3, 2))
+verifie("y3 = 1,75", ys[3], sp.Rational(7, 4))
+for k_, v_ in zip((4, 5, 6), (sp.Rational(15, 8), sp.Rational(31, 16), sp.Rational(63, 32))):
+    verifie(f"figure y{k_}", ys[k_], v_)
+for xv, val in ((sp.Rational(1, 2), 0.787), (1, 1.264), (sp.Rational(3, 2), 1.554)):
+    verifie(f"f({xv})", f1129.subs(x, xv), val, 0.0005)
+    assert ys[int(2 * xv)] > f1129.subs(x, xv), "Euler doit surestimer"
+code = """
+def euler(h, n):
+    y = 0
+    for k in range(n):
+        y = y + h * (-y + 2)
+    return y
+"""
+ns = {}
+exec(code, ns)
+verifie("euler(0.5, 3)", ns["euler"](0.5, 3), 1.75, 1e-12)
+verifie("euler(0.1, 10) = v10", ns["euler"](0.1, 10), 2 - 2 * 0.9 ** 10, 1e-12)
+for hh in (sp.Rational(1, 2), sp.Rational(1, 10), sp.Rational(1, 3)):
+    v = sp.Integer(0)
+    for n in range(12):
+        assert v == 2 - 2 * (1 - hh) ** n, f"y_n formule fausse h={hh} n={n}"
+        v = v + hh * (-v + 2)
+print("  ok  y_n = 2 - 2(1 - h)^n (h = 1/2, 1/10, 1/3 ; n < 12)")
+verifie("v10 ≈ 1,303", 2 - 2 * sp.Rational(9, 10) ** 10, 1.303, 0.0005)
+verifie("erreur h = 0,5 ≈ 0,24", sp.Rational(3, 2) - f1129.subs(x, 1), 0.24, 0.005)
+verifie("erreur h = 0,1 ≈ 0,04", 2 - 2 * sp.Rational(9, 10) ** 10 - f1129.subs(x, 1), 0.04, 0.005)
+nn = sp.Symbol("n", positive=True, integer=True)
+verifie("lim v_n = f(1)", sp.limit(2 - 2 * (1 - 1 / nn) ** nn, nn, sp.oo), 2 - 2 / sp.E)
+uu = sp.Symbol("u")
+verifie("lim ln(1+u)/u = 1", sp.limit(sp.log(1 + uu) / uu, uu, 0), 1)
 
 print("-- 1124 Mélange")
 Q = resout(lambda Y, X: 1 - Y / 50, {y(0): 0}, t)
@@ -163,14 +190,24 @@ t25 = sp.solve(sp.Eq(T, 25), t)[0]
 verifie("t(25) = 10 ln 12", t25, 10 * sp.log(12))
 verifie("t(25) (approché)", t25, 24.849, 0.001)
 
-print("-- 1130 Température")
-T = resout(lambda Y, X: -(Y - 25) / 50, {y(0): 100}, t)
-verifie("T(t)", T, 25 + 75 * sp.exp(-t / 50))
-verifie("forme y'=ay+b : b = 0,5", sp.expand(-(y(t) - 25) / 50).coeff(y(t), 0), sp.Rational(1, 2))
-verifie("T(60)", T.subs(t, 60), 47.590, 0.001)
-t30 = sp.solve(sp.Eq(T, 30), t)[0]
-verifie("t(30) = 50 ln 15", t30, 50 * sp.log(15))
-verifie("t(30) (approché)", t30, 135.40, 0.01)
+print("-- 1130 Vrai ou faux (réécrit le 25/11)")
+Cs = sp.Symbol("C")
+verifie("A1 : C e^{2x} solution de y' = 2y", (Cs * sp.exp(2 * x)).diff(x) - 2 * Cs * sp.exp(2 * x), 0)
+verifie("A1 : e^{2x} est une autre solution", sp.exp(2 * x).diff(x) - 2 * sp.exp(2 * x), 0)
+s2 = Cs * sp.exp(-3 * x) + 2
+verifie("A2 : Ce^{-3x} + 2 solution de y' + 3y = 6", s2.diff(x) + 3 * s2, 6)
+verifie("A2 : limite 2", sp.limit(s2, x, sp.oo), 2)
+verifie("A2 : solution générale (dsolve)", resout(lambda Y, X: -3 * Y + 6, {y(0): 5}), 3 * sp.exp(-3 * x) + 2)
+g = sp.exp(x) + x
+verifie("A3 : g' = g - x + 1", g.diff(x) - (g - x + 1), 0)
+f4 = resout(lambda Y, X: 2 * Y + 1, {y(0): 0})
+verifie("A4 : f(x) = (e^{2x} - 1)/2", f4, (sp.exp(2 * x) - 1) / 2)
+verifie("A4 : f(1)", f4.subs(x, 1), (sp.E ** 2 - 1) / 2)
+f5 = resout(lambda Y, X: -Y, {y(0): 2})
+verifie("A5 : solution par A", f5, 2 * sp.exp(-x))
+verifie("A5 : f(1) = 2/e ≈ 0,74", f5.subs(x, 1), 0.74, 0.005)
+assert f5.subs(x, 1) != 1
+verifie("figure 2/e = 0,7358", 2 / sp.E, 0.7358, 0.00005)
 
 print("-- 1131 Croissance logistique")
 Pf = sp.Function("P")
@@ -206,14 +243,6 @@ verifie("P(10) = 6749,3", (5000 * sp.exp(sp.Rational(3, 100) * t)).subs(t, 10), 
 verifie("doublement ln2/0,03", sp.log(2) / sp.Rational(3, 100), 23.105, 0.001)
 verifie("1127 P(5)", (3500 * sp.exp(t / 50) - 2500).subs(t, 5), 1368.1, 0.05)
 verifie("1127 t(2000)", 50 * sp.log(sp.Rational(9, 7)), 12.566, 0.001)
-lam = sp.Rational(49, 10) * sp.Rational(1, 10)**18
-an = sp.Rational(3156, 1000) * 10**7
-k_gan = lam * an * 10**9          # λ exprimé par milliard d'années
-verifie("1129 λ par milliard d'années", k_gan, 0.154644, 1e-6)
-verifie("1129 85,67 %", 100 * sp.exp(-k_gan), 85.67, 0.005)
-verifie("1129 demi-vie 4,4823", sp.log(2) / k_gan, 4.4823, 0.0001)
-verifie("1130 T(60)", (25 + 75 * sp.exp(-t / 50)).subs(t, 60), 47.59, 0.005)
-verifie("1130 t(30)", 50 * sp.log(15), 135.4, 0.05)
 
 print("-- nouveau-1 : y' = -0,5y + 1")
 E1 = lambda Y, X: -Y / 2 + 1
@@ -245,4 +274,49 @@ verifie("f(1/2) ≈ 1,21", f2.subs(x, sp.Rational(1, 2)), 1.2131, 0.0001)
 verifie("f(0) = 1", f2.subs(x, 0), 1)
 verifie("limite +oo", sp.limit(f2, x, sp.oo), 0)
 verifie("x e^{-x} -> 0", sp.limit(x * sp.exp(-x), x, sp.oo), 0)
+
+print("== REPRISE 25/11 : 1123 Q4, cours VI à VIII, erreurs fréquentes")
+verifie("1123 Q4 e^{0,03} ≈ 1,0305", sp.exp(sp.Rational(3, 100)), 1.03045, 0.000005)
+verifie("1123 Q4 hausse 3,05 %", 100 * (sp.exp(sp.Rational(3, 100)) - 1), 3.05, 0.005)
+yl = 1 / (1 + sp.exp(-x))
+verifie("cours VI : y' = y(1 - y)", yl.diff(x) - yl * (1 - yl), 0)
+verifie("cours VI : y(0) = 1/2", yl.subs(x, 0), sp.Rational(1, 2))
+zl = 1 / yl
+verifie("cours VI : z' = -z + 1", zl.diff(x) - (-zl + 1), 0)
+verifie("cours VII : 1,25^4 ≈ 2,44", sp.Rational(5, 4) ** 4, 2.44, 0.005)
+verifie("cours VII : 1,1^10 ≈ 2,59", sp.Rational(11, 10) ** 10, 2.59, 0.005)
+verifie("cours VII : 1,1^10 ≈ 2,5937", sp.Rational(11, 10) ** 10, 2.5937, 0.00005)
+verifie("cours VII : 1,01^100 ≈ 2,70", sp.Rational(101, 100) ** 100, 2.70, 0.005)
+code2 = """
+def euler(a, b, y0, h, n):
+    y = y0
+    for k in range(n):
+        y = y + h * (a * y + b)
+    return y
+"""
+ns2 = {}
+exec(code2, ns2)
+verifie("cours VII : euler(1, 0, 1, 0.1, 10)", ns2["euler"](1, 0, 1, 0.1, 10), 2.5937, 0.00005)
+for k_, v_ in enumerate((1, sp.Rational(5, 4), sp.Rational(25, 16), sp.Rational(125, 64), sp.Rational(625, 256))):
+    verifie(f"cours VII : figure y{k_}", sp.Rational(5, 4) ** k_, v_)
+    assert sp.Rational(5, 4) ** k_ <= sp.exp(sp.Rational(k_, 4)), "Euler sous exp"
+verifie("cours VIII : 3y' - 6y = 12, constante -2", resout(lambda Y, X: (6 * Y + 12) / 3, {y(0): -2}), -2)
+verifie("cours VIII : Ce^{-2x} + 3 solution de y' = -2y + 6", (Cs * sp.exp(-2 * x) + 3).diff(x) - (-2 * (Cs * sp.exp(-2 * x) + 3) + 6), 0)
+verifie("cours VIII : y' = y, y(1) = 3", resout(lambda Y, X: Y, {y(1): 3}), 3 * sp.exp(x - 1))
+aa, bb = sp.symbols("aa bb")
+sab = sp.solve([bb + 3 * aa, aa + bb - 4], [aa, bb])
+verifie("cours VIII : a = -2", sab[aa], -2)
+verifie("cours VIII : b = 6", sab[bb], 6)
+verifie("cours VIII : y' = -2y + 6, y(0) = 1 donne y'(0) = 4", -2 * 1 + 6, 4)
+verifie("cours VIII vrai/faux : -1/2 solution de y' = 2y + 1", 2 * sp.Rational(-1, 2) + 1, 0)
+assert 2 * (-1) + 1 != 0
+verifie("cours VIII vrai/faux : constante de y' = 0,5y + 1", -1 / sp.Rational(1, 2), -2)
+verifie("EF 1128 : 5(1 - e^{-2})", 5 * (1 - sp.exp(-2)), 4.32, 0.005)
+verifie("EF 1126 : 50 ln 10", 50 * sp.log(10), 115.13, 0.005)
+verifie("EF 1124 : 50(1 - e^{-0,6})", 50 * (1 - sp.exp(-sp.Rational(3, 5))), 22.56, 0.005)
+verifie("EF 1125 : 20 + 60/e", 20 + 60 / sp.E, 42.07, 0.005)
+verifie("EF 1131 : 1000/(1 + 9e^{-2})", 1000 / (1 + 9 * sp.exp(-2)), 451, 0.5)
+f59 = (2 * x + 1) * sp.exp(-x)
+verifie("EF 5259 : f' = (1 - 2x)e^{-x}", f59.diff(x), (1 - 2 * x) * sp.exp(-x))
+verifie("EF 5259 : u' = 2e^{-x} - 2xe^{-x}", (2 * x * sp.exp(-x)).diff(x), 2 * sp.exp(-x) - 2 * x * sp.exp(-x))
 print("\nTout est juste.")

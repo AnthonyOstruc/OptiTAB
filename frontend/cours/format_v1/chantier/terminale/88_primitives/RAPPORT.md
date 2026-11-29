@@ -58,3 +58,16 @@ Vérification : `verif_primitives.py` (sympy, gardé dans le dossier) dérive ch
 - `verif_primitives.py` : TOUT EST JUSTE (100 contrôles, dont nouveaux exercices et valeurs des figures).
 - `verifier_notion.py --navigateur` : OK, 0 problème ; `controle_apercu.mjs` avec captures : 0 défaut sur toutes les vues (téléphone et ordinateur) — Chrome est resté bloqué à la fermeture après la dernière capture (défaut connu) : seul mon processus a été arrêté et son verrou libéré.
 - À l'import : 2 exercices `nouveau-N` à relier (relier_nouveaux) ; le titre du cours change (« Primitives »).
+
+## Reprise des schémas — 17/11 17 h 29
+1 schéma au cours (partie I) : dériver F donne f, primitiver f redonne F à une constante près. Parties III à V (tableaux de primitives, formes composées) et exercices de calcul : pas de schéma utile
+
+## Audit des types du bac — 25/11
+Consignes : 10 exercices suffisent (12 en ligne, gardés), tous complets niveau Terminale ; schémas là où ils aident.
+
+- 1230 (« Choisir la bonne méthode », révision de calculs déjà faits) réécrit en « Type bac - Vérifier une primitive et vrai ou faux » : vérifier F' = f (x e^x, x ln x − x), primitive avec condition initiale, 4 affirmations vrai/faux ; schéma : sin² x et −cos² x, deux primitives décalées de 1.
+- 41 « Erreur fréquente » + encadrés titrés : une par question ; « À retenir » ajouté à 10 exercices ; blocs « point » sans étape devenus « étape ».
+- Corrigés sans schéma (listes de calculs de primitives, aucun schéma n’aide) : 1222, 1228, 1226, 1227, 1229, 1225.
+- Téléphone : 15 vérifications « F'(x) = … = f(x) » passées en formules centrées alignées ; 6 autres formules coupées.
+- Cours : parties VII (vérifier une primitive, rédaction attendue), VIII (primitive et sens de variation), IX (primitives et mouvements, coût marginal), X (vrai/faux), XI (lien avec y' = f), XII (tableau des formes composées, ajuster un coefficient) ; ≥ 14 000 caractères.
+- Contrôles : `verif_88.py` 2 352 contrôles (dont l’ancien `verif_primitives.py`) : TOUT EST JUSTE ; pédagogie conforme ; MathJax 0 erreur.

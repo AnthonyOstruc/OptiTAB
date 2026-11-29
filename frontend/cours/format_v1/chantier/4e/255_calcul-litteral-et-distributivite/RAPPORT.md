@@ -41,3 +41,9 @@
 
 - Programme : identités remarquables non exigées ; elles n'apparaissent qu'en découverte par le calcul (double distributivité). Les petites équations ($3n + 1 = 61$, $6x + 6 = 42$) sont résolues en « remontant les calculs », sans technique d'équation (notion 256).
 - Le titre de la notion côté cours / fiche est inchangé (rien à renommer en base).
+
+## Reprise des schémas — 17/11 13 h 06
+4 schémas : au cours, factoriser avec le modèle des aires (6x + 21 = 3(2x + 7), partie IV) ; corrigés 2585 Q1 ((x + 3)² en quatre morceaux), 2592 Q2 (trois entiers consécutifs en barres) et Q6 (n(n + 1) + (n + 1) = (n + 1)²)
+
+## Passe finale — 18/11 08 h 48
+21 exercices, 245 calculs refaits (sympy) + 185 contrôles, aucun résultat faux ; 8 égalités fausses des erreurs fréquentes (2580, 2583, 2584, 2586, 2591, 2595, 2596, 2598) et la liste de la fiche (5 égalités « … (faux : …) ») réécrites en mots ; méthode ajoutée (2591 Q5) ; corrigé complété (2594 Q4 : les 9 nombres) ; schémas vérifiés, aucun à refaire

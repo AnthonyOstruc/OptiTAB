@@ -1,0 +1,2117 @@
+=== Découverte - Quantificateurs : traduire, nier, comparer
+Id: 5574
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $f : \mathbb{R} \to \mathbb{R}$ une fonction et $(u_n)_{n \in \mathbb{N}}$ une suite réelle.
+
+1. Écrire avec des quantificateurs les énoncés suivants :
+   - a) $f$ est bornée ;
+   - b) $f$ est croissante ;
+   - c) $f$ est périodique ;
+   - d) la suite $(u_n)$ est constante à partir d’un certain rang.
+2. Écrire la négation de chacun des quatre énoncés de la question 1, sans laisser de négation devant un quantificateur.
+3. On admet que « la suite $(u_n)$ converge vers $0$ » s’écrit
+$$\forall \varepsilon \gt 0,\ \exists N \in \mathbb{N},\ \forall n \ge N,\ |u_n| \le \varepsilon.$$
+Écrire la négation de cet énoncé.
+4. Écrire avec des quantificateurs l’énoncé « $f$ n’est pas monotone ».
+5. Les propositions suivantes sont-elles vraies ou fausses ? Justifier.
+   - a) $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y^2 = x$
+   - b) $\forall x \in \left[0\,;+\infty\right[,\ \exists y \in \mathbb{R},\ y^2 = x$
+   - c) $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ xy = x$
+   - d) $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ xy = 1$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Traduire avec des quantificateurs
+
+::: methode
+Revenir à la définition et repérer ce qui est « pour tout » et ce qui est « il existe », dans l’ordre où on le dit.
+:::
+
+::: etape a) Bornée
+$f$ est bornée s’il existe un réel $M$ qui majore $|f(x)|$ pour **tous** les $x$ : le même $M$ pour tous, donc $\exists M$ vient en premier.
+:::
+
+::: etape b) Croissante
+Pour tous réels $x$ et $y$ tels que $x \le y$, on a $f(x) \le f(y)$ : la condition $x \le y$ devient l’hypothèse d’une implication.
+:::
+
+::: etape c) Périodique
+Il existe une période $T$ strictement positive, la même pour tous les $x$.
+:::
+
+::: etape d) Constante à partir d’un certain rang
+Il existe un rang $N$ à partir duquel tous les termes sont égaux à $u_N$.
+:::
+
+::: resultat
+- a) $\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ |f(x)| \le M$
+- b) $\forall (x, y) \in \mathbb{R}^2,\ x \le y \Rightarrow f(x) \le f(y)$
+- c) $\exists T \gt 0,\ \forall x \in \mathbb{R},\ f(x + T) = f(x)$
+- d) $\exists N \in \mathbb{N},\ \forall n \ge N,\ u_n = u_N$
+:::
+
+## Question 2 : Écrire les négations
+
+::: methode
+On échange $\forall$ et $\exists$ sans toucher aux ensembles, puis on nie la propriété finale ; la négation de « $P \Rightarrow Q$ » est « $P$ et $\text{non}(Q)$ ».
+:::
+
+::: etape Application aux quatre énoncés
+- a) La négation de $|f(x)| \le M$ est $|f(x)| \gt M$.
+- b) La négation de « $x \le y \Rightarrow f(x) \le f(y)$ » est « $x \le y$ et $f(x) \gt f(y)$ ».
+- c) La condition $T \gt 0$ indique l’ensemble où varie $T$ : elle n’est pas niée.
+- d) La négation de $u_n = u_N$ est $u_n \ne u_N$.
+:::
+
+::: resultat
+- a) $\forall M \in \mathbb{R},\ \exists x \in \mathbb{R},\ |f(x)| \gt M$
+- b) $\exists (x, y) \in \mathbb{R}^2,\ x \le y \text{ et } f(x) \gt f(y)$
+- c) $\forall T \gt 0,\ \exists x \in \mathbb{R},\ f(x + T) \ne f(x)$
+- d) $\forall N \in \mathbb{N},\ \exists n \ge N,\ u_n \ne u_N$
+:::
+
+::: attention
+La négation de « $f$ est croissante » n’est **pas** « $f$ est décroissante » : une fonction peut n’être ni croissante ni décroissante. De même, nier « $T \gt 0$ » en « $T \le 0$ » est une faute : on ne nie pas l’ensemble dans lequel varie la variable quantifiée.
+:::
+
+## Question 3 : Négation de la convergence vers $0$
+
+::: methode
+Même règle, appliquée aux trois quantificateurs successifs ; « $\forall n \ge N$ » signifie « pour tout entier $n$ supérieur ou égal à $N$ ».
+:::
+
+::: etape Échange des quantificateurs
+$\forall \varepsilon \gt 0$ devient $\exists \varepsilon \gt 0$, $\exists N \in \mathbb{N}$ devient $\forall N \in \mathbb{N}$, $\forall n \ge N$ devient $\exists n \ge N$, et $|u_n| \le \varepsilon$ devient $|u_n| \gt \varepsilon$.
+:::
+
+::: resultat
+$$\exists \varepsilon \gt 0,\ \forall N \in \mathbb{N},\ \exists n \ge N,\ |u_n| \gt \varepsilon$$
+Il existe un seuil $\varepsilon$ que la suite dépasse (en valeur absolue) au-delà de n’importe quel rang.
+:::
+
+## Question 4 : « $f$ n’est pas monotone »
+
+::: methode
+« $f$ est monotone » signifie « $f$ est croissante **ou** $f$ est décroissante » : on nie une disjonction.
+:::
+
+::: etape Négation d’un « ou »
+$\text{non}(P \text{ ou } Q)$ équivaut à « $\text{non}(P)$ et $\text{non}(Q)$ » : $f$ n’est pas monotone si et seulement si $f$ n’est pas croissante **et** $f$ n’est pas décroissante.
+:::
+
+::: etape Chaque négation
+- $f$ n’est pas croissante : $\exists (x, y) \in \mathbb{R}^2,\ x \le y \text{ et } f(x) \gt f(y)$ (question 2).
+- $f$ n’est pas décroissante : $\exists (x', y') \in \mathbb{R}^2,\ x' \le y' \text{ et } f(x') \lt f(y')$.
+:::
+
+::: resultat
+$f$ n’est pas monotone si et seulement si
+$$
+\begin{aligned}
+&\exists (x, y) \in \mathbb{R}^2,\ x \le y \text{ et } f(x) \gt f(y), \\
+\text{et } &\exists (x', y') \in \mathbb{R}^2,\ x' \le y' \text{ et } f(x') \lt f(y').
+\end{aligned}
+$$
+:::
+
+::: attention
+Les deux couples sont **différents** en général. Écrire « $\exists (x, y),\ x \le y,\ f(x) \gt f(y) \text{ et } f(x) \lt f(y)$ » donnerait une proposition toujours fausse.
+:::
+
+## Question 5 : Vrai ou faux ?
+
+::: methode
+Pour un « pour tout » faux, un contre-exemple suffit ; pour un « il existe » vrai, on exhibe l’objet.
+:::
+
+::: etape a) Fausse
+Pour $x = -1$, aucun réel $y$ ne vérifie $y^2 = -1$, car un carré est positif ou nul.
+:::
+
+::: etape b) Vraie
+Soit $x \ge 0$. Le réel $y = \sqrt{x}$ vérifie $y^2 = x$. Ce $y$ dépend de $x$, ce qui est permis.
+:::
+
+::: etape c) Vraie
+Le réel $y = 1$ convient pour tous les $x$ : $x \times 1 = x$. Ici, le même $y$ marche pour tous les $x$.
+:::
+
+::: etape d) Fausse
+Pour $x = 0$, on a $0 \times y = 0 \ne 1$ pour tout réel $y$.
+:::
+
+::: resultat
+a) fausse ; b) vraie ; c) vraie ; d) fausse.
+:::
+
+::: retenir
+Dans « $\forall x,\ \exists y$ », l’objet $y$ peut dépendre de $x$ (cas b) ; dans « $\exists y,\ \forall x$ », un **même** $y$ doit convenir pour tous les $x$ (cas c).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ |f(x)| \le M$ ; b) $\forall (x, y) \in \mathbb{R}^2,\ x \le y \Rightarrow f(x) \le f(y)$ ; c) $\exists T \gt 0,\ \forall x \in \mathbb{R},\ f(x + T) = f(x)$ ; d) $\exists N \in \mathbb{N},\ \forall n \ge N,\ u_n = u_N$.
+2. a) $\forall M,\ \exists x,\ |f(x)| \gt M$ ; b) $\exists (x, y),\ x \le y$ et $f(x) \gt f(y)$ ; c) $\forall T \gt 0,\ \exists x,\ f(x + T) \ne f(x)$ ; d) $\forall N,\ \exists n \ge N,\ u_n \ne u_N$.
+3. $\exists \varepsilon \gt 0,\ \forall N \in \mathbb{N},\ \exists n \ge N,\ |u_n| \gt \varepsilon$.
+4. Il existe $x \le y$ avec $f(x) \gt f(y)$, et il existe $x' \le y'$ avec $f(x') \lt f(y')$.
+5. a) fausse ($x = -1$) ; b) vraie ($y = \sqrt{x}$) ; c) vraie ($y = 1$) ; d) fausse ($x = 0$).
+
+===
+
+=== Découverte - Connecteurs, contraposée, conditions nécessaires et suffisantes
+Id: 5575
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $P$, $Q$ et $R$ sont des propositions, $x$ un réel et $n$ un entier naturel.
+
+1. À l’aide d’une table de vérité, montrer que les propositions « $(P \text{ et } Q) \Rightarrow R$ » et « $P \Rightarrow (Q \Rightarrow R)$ » sont équivalentes. Retrouver ce résultat par un calcul, sans table.
+2. Les propositions « $(P \Rightarrow Q) \Rightarrow R$ » et « $P \Rightarrow (Q \Rightarrow R)$ » sont-elles équivalentes ?
+3. On considère l’implication $(\mathrm{I})$ : « si $n$ est multiple de $6$, alors $n$ est pair ». Énoncer sa réciproque et sa contraposée. Lesquelles de ces trois implications sont vraies ?
+4. Compléter chaque phrase par « nécessaire », « suffisante », « nécessaire et suffisante » ou « ni nécessaire ni suffisante », en justifiant.
+   - a) « $x^2 = x$ » est une condition … pour que « $x = 1$ ».
+   - b) « $x \gt 0$ » est une condition … pour que « $x^2 \gt 0$ ».
+   - c) « $n$ est divisible par $2$ et par $3$ » est une condition … pour que « $n$ est divisible par $6$ ».
+   - d) « $x \ge 1$ » est une condition … pour que « $x^2 \ge 2x$ ».
+   - e) Pour $f : \mathbb{R} \to \mathbb{R}$, « $f(0) = 0$ » est une condition … pour que « $f$ est impaire ».
+5. Écrire avec des quantificateurs l’affirmation « tout nombre premier est impair », puis sa négation. L’affirmation est-elle vraie ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une équivalence classique
+
+::: methode
+Deux propositions sont équivalentes lorsqu’elles ont la même valeur de vérité dans chacun des $2^3 = 8$ cas possibles.
+:::
+
+::: etape Table de vérité
+On note $A$ la proposition « $(P \text{ et } Q) \Rightarrow R$ » et $B$ la proposition « $P \Rightarrow (Q \Rightarrow R)$ ».
+
+| $P$ | $Q$ | $R$ | $P$ et $Q$ | $A$ | $Q \Rightarrow R$ | $B$ |
+|---|---|---|---|---|---|---|
+| V | V | V | V | V | V | V |
+| V | V | F | V | F | F | F |
+| V | F | V | F | V | V | V |
+| V | F | F | F | V | V | V |
+| F | V | V | F | V | V | V |
+| F | V | F | F | V | F | V |
+| F | F | V | F | V | V | V |
+| F | F | F | F | V | V | V |
+
+Les colonnes de $A$ et de $B$ sont identiques.
+:::
+
+::: etape Par le calcul
+On utilise « $U \Rightarrow V$ équivaut à $\text{non}(U)$ ou $V$ » et la loi de De Morgan :
+$$
+\begin{aligned}
+A &\iff \text{non}(P \text{ et } Q) \text{ ou } R \\
+&\iff \text{non}(P) \text{ ou } \text{non}(Q) \text{ ou } R \\
+B &\iff \text{non}(P) \text{ ou } \big(\text{non}(Q) \text{ ou } R\big)
+\end{aligned}
+$$
+Le « ou » étant associatif, $A$ et $B$ sont équivalentes.
+:::
+
+::: resultat
+$$\big((P \text{ et } Q) \Rightarrow R\big) \iff \big(P \Rightarrow (Q \Rightarrow R)\big)$$
+:::
+
+::: retenir
+Pour démontrer « si $P$ et $Q$, alors $R$ », on peut supposer $P$, puis supposer $Q$, et en déduire $R$ : c’est ce que l’on fait en écrivant « Soit $x$ tel que… Supposons de plus que… ».
+:::
+
+## Question 2 : L’implication n’est pas associative
+
+::: methode
+Pour montrer que deux propositions ne sont pas équivalentes, il suffit d’un cas où leurs valeurs de vérité diffèrent.
+:::
+
+::: etape Un cas qui les sépare
+Prenons $P$, $Q$ et $R$ fausses.
+- $P \Rightarrow Q$ est vraie ($P$ est fausse), donc $(P \Rightarrow Q) \Rightarrow R$ est « vrai $\Rightarrow$ faux » : elle est **fausse**.
+- $P \Rightarrow (Q \Rightarrow R)$ a une hypothèse $P$ fausse : elle est **vraie**.
+:::
+
+::: resultat
+Non : les deux propositions ne sont pas équivalentes (elles diffèrent quand $P$, $Q$ et $R$ sont fausses). On ne peut donc pas écrire « $P \Rightarrow Q \Rightarrow R$ » sans parenthèses.
+:::
+
+## Question 3 : Réciproque et contraposée
+
+::: methode
+La contraposée a toujours la même valeur de vérité que l’implication ; la réciproque doit être étudiée à part.
+:::
+
+::: etape L’implication $(\mathrm{I})$
+Si $n = 6k$ avec $k \in \mathbb{N}$, alors $n = 2 \times 3k$ est pair : $(\mathrm{I})$ est vraie.
+:::
+
+::: etape Réciproque
+« Si $n$ est pair, alors $n$ est multiple de $6$ » : fausse, car $n = 2$ est pair sans être multiple de $6$.
+:::
+
+::: etape Contraposée
+« Si $n$ est impair, alors $n$ n’est pas multiple de $6$ » : vraie, car elle est équivalente à $(\mathrm{I})$.
+:::
+
+::: resultat
+$(\mathrm{I})$ et sa contraposée sont vraies ; sa réciproque est fausse.
+:::
+
+## Question 4 : Nécessaire ou suffisante ?
+
+::: methode
+« $P$ est une condition suffisante pour $Q$ » signifie $P \Rightarrow Q$ ; « nécessaire » signifie $Q \Rightarrow P$. On étudie les deux implications.
+:::
+
+::: etape a) $x^2 = x$ et $x = 1$
+Si $x = 1$, alors $x^2 = 1 = x$ : la condition est **nécessaire**. Elle n’est pas suffisante : $x = 0$ vérifie $x^2 = x$ sans que $x = 1$.
+:::
+
+::: etape b) $x \gt 0$ et $x^2 \gt 0$
+Si $x \gt 0$, alors $x^2 = x \times x \gt 0$ : la condition est **suffisante**. Elle n’est pas nécessaire : $x = -1$ vérifie $x^2 \gt 0$ sans que $x \gt 0$.
+:::
+
+::: etape c) Divisible par $2$ et par $3$
+- Si $n = 6k$, alors $n = 2 \times 3k = 3 \times 2k$ est divisible par $2$ et par $3$.
+- Réciproquement, si $n = 3b$ ($b \in \mathbb{N}$) est pair, alors $b$ est pair : sinon $b$ et $3$ seraient impairs, et leur produit $n$ aussi. Donc $b = 2c$ et $n = 6c$.
+
+La condition est **nécessaire et suffisante**.
+:::
+
+::: etape d) $x \ge 1$ et $x^2 \ge 2x$
+$$
+\begin{aligned}
+x^2 \ge 2x &\iff x(x - 2) \ge 0 \\
+&\iff x \le 0 \text{ ou } x \ge 2
+\end{aligned}
+$$
+- Pas suffisante : $x = 1$ vérifie $x \ge 1$, mais $1^2 = 1 \lt 2$.
+- Pas nécessaire : $x = 0$ vérifie $x^2 \ge 2x$ ($0 \ge 0$), mais pas $x \ge 1$.
+:::
+
+::: etape e) $f(0) = 0$ et $f$ impaire
+Si $f$ est impaire, $f(-0) = -f(0)$, c’est-à-dire $f(0) = -f(0)$, donc $f(0) = 0$ : la condition est **nécessaire**. Elle n’est pas suffisante : $x \mapsto x^2$ s’annule en $0$ sans être impaire ($f(-1) = 1 \ne -f(1)$).
+:::
+
+::: resultat
+a) nécessaire ; b) suffisante ; c) nécessaire et suffisante ; d) ni nécessaire ni suffisante ; e) nécessaire.
+:::
+
+::: attention
+« Il faut » correspond à une condition nécessaire, « il suffit » à une condition suffisante. Inverser les deux mots revient à confondre une implication et sa réciproque.
+:::
+
+## Question 5 : « Tout nombre premier est impair »
+
+::: methode
+« Tout objet qui vérifie $A$ vérifie $B$ » s’écrit « $\forall n,\ A(n) \Rightarrow B(n)$ » ; sa négation est « $\exists n,\ A(n) \text{ et } \text{non}\big(B(n)\big)$ ».
+:::
+
+::: etape Écriture et négation
+- Affirmation : $\forall n \in \mathbb{N},\ \big(n \text{ premier} \Rightarrow n \text{ impair}\big)$.
+- Négation : $\exists n \in \mathbb{N},\ \big(n \text{ premier et } n \text{ pair}\big)$.
+:::
+
+::: etape Valeur de vérité
+La négation est vraie : $n = 2$ est premier et pair.
+:::
+
+::: resultat
+L’affirmation est **fausse** : $2$ est un contre-exemple.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les deux propositions ont la même table de vérité (fausses seulement si $P$, $Q$ vraies et $R$ fausse) ; par le calcul, toutes deux équivalent à « $\text{non}(P)$ ou $\text{non}(Q)$ ou $R$ ».
+2. Non : elles diffèrent quand $P$, $Q$, $R$ sont fausses.
+3. Réciproque (fausse, $n = 2$) : « si $n$ est pair, $n$ est multiple de $6$ ». Contraposée (vraie) : « si $n$ est impair, $n$ n’est pas multiple de $6$ ». $(\mathrm{I})$ est vraie.
+4. a) nécessaire ; b) suffisante ; c) nécessaire et suffisante ; d) ni l’une ni l’autre ; e) nécessaire.
+5. $\forall n \in \mathbb{N},\ (n \text{ premier} \Rightarrow n \text{ impair})$ ; négation : $\exists n \in \mathbb{N},\ n$ premier et pair. Fausse ($n = 2$).
+
+===
+
+=== Découverte - Ensemble des parties et produit cartésien
+Id: 5576
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans les questions 3 à 5, $A$, $B$, $C$ et $D$ sont des ensembles quelconques.
+
+1. Écrire en extension $\mathcal{P}(\varnothing)$, $\mathcal{P}\big(\mathcal{P}(\varnothing)\big)$ et $\mathcal{P}\big(\{a, b\}\big)$, où $a \ne b$.
+2. Soit $E = \big\{1, 2, \{1, 2\}\big\}$, ensemble à trois éléments. Les affirmations suivantes sont-elles vraies ou fausses ?
+   - a) $\{1, 2\} \in E$
+   - b) $\{1, 2\} \subset E$
+   - c) $\big\{\{1, 2\}\big\} \subset E$
+   - d) $\varnothing \in E$
+   - e) $\varnothing \subset E$
+   - f) $\{\varnothing\} \subset \mathcal{P}(E)$
+
+   Combien $\mathcal{P}(E)$ a-t-il d’éléments ?
+3. Montrer que $(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$.
+4. Montrer que $(A \times B) \cup (C \times D) \subset (A \cup C) \times (B \cup D)$. On prend ensuite $A = B = [0\,;2]$ et $C = D = [1\,;3]$ (figure ci-dessous) : montrer que l’inclusion est stricte, et déterminer $(A \times B) \cap (C \times D)$.
+5. Montrer que $A \times B = \varnothing$ si et seulement si $A = \varnothing$ ou $B = \varnothing$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Écrire des ensembles de parties
+
+::: methode
+On liste toutes les parties, de la plus petite ($\varnothing$, toujours présente) à l’ensemble entier.
+:::
+
+::: etape $\mathcal{P}(\varnothing)$
+La seule partie de $\varnothing$ est $\varnothing$ lui-même : $\mathcal{P}(\varnothing) = \{\varnothing\}$, ensemble à **un** élément (ce n’est pas l’ensemble vide).
+:::
+
+::: etape $\mathcal{P}\big(\mathcal{P}(\varnothing)\big)$
+$\mathcal{P}(\varnothing) = \{\varnothing\}$ a un seul élément, noté $\varnothing$ ; ses parties sont $\varnothing$ et $\{\varnothing\}$.
+:::
+
+::: etape $\mathcal{P}\big(\{a, b\}\big)$
+Parties à $0$, $1$ et $2$ éléments : $\varnothing$, $\{a\}$, $\{b\}$, $\{a, b\}$.
+:::
+
+::: resultat
+$$\mathcal{P}(\varnothing) = \{\varnothing\} \qquad \mathcal{P}\big(\mathcal{P}(\varnothing)\big) = \big\{\varnothing, \{\varnothing\}\big\}$$
+$$\mathcal{P}\big(\{a, b\}\big) = \big\{\varnothing, \{a\}, \{b\}, \{a, b\}\big\}$$
+:::
+
+::: attention
+$\varnothing$ et $\{\varnothing\}$ sont différents : le premier n’a aucun élément, le second en a un.
+:::
+
+## Question 2 : Appartenance ou inclusion ?
+
+::: methode
+$X \in E$ : $X$ est l’un des trois éléments $1$, $2$, $\{1, 2\}$. $X \subset E$ : **chaque** élément de $X$ est l’un de ces trois éléments.
+:::
+
+::: etape Les six affirmations
+- a) Vraie : $\{1, 2\}$ est le troisième élément de $E$.
+- b) Vraie : ses éléments $1$ et $2$ appartiennent à $E$.
+- c) Vraie : son unique élément, $\{1, 2\}$, appartient à $E$.
+- d) Fausse : aucun des trois éléments de $E$ n’est l’ensemble vide.
+- e) Vraie : l’ensemble vide est inclus dans tout ensemble.
+- f) Vraie : son unique élément, $\varnothing$, appartient à $\mathcal{P}(E)$, car $\varnothing \subset E$.
+:::
+
+::: etape Nombre de parties
+$E$ a trois éléments ; chaque partie est déterminée par le choix, pour chacun d’eux, d’être dedans ou non : $2 \times 2 \times 2$ possibilités.
+:::
+
+::: resultat
+a) V ; b) V ; c) V ; d) F ; e) V ; f) V. L’ensemble $\mathcal{P}(E)$ a $2^3 = 8$ éléments.
+:::
+
+::: attention
+Ici, $\{1, 2\}$ est à la fois un **élément** et une **partie** de $E$ : les deux notions ne s’excluent pas, mais elles ne se confondent pas.
+:::
+
+## Question 3 : Intersection de deux produits
+
+::: methode
+On raisonne par équivalences sur un couple $(x, y)$ quelconque.
+:::
+
+::: etape Chaîne d’équivalences
+Soit $(x, y)$ un couple. L’appartenance $(x, y) \in (A \times B) \cap (C \times D)$ signifie
+$$(x \in A \text{ et } y \in B) \text{ et } (x \in C \text{ et } y \in D).$$
+En réordonnant ces « et », ce qui est permis, cela équivaut à
+$$x \in A \cap C \text{ et } y \in B \cap D,$$
+c’est-à-dire à $(x, y) \in (A \cap C) \times (B \cap D)$.
+:::
+
+::: resultat
+$$(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$$
+:::
+
+## Question 4 : Réunion de deux produits
+
+::: methode
+Inclusion : on part d’un couple de la réunion. Inclusion stricte : on exhibe un couple de $(A \cup C) \times (B \cup D)$ qui n’est dans aucun des deux produits.
+:::
+
+::: etape L’inclusion
+Soit $(x, y) \in (A \times B) \cup (C \times D)$.
+- Si $(x, y) \in A \times B$ : $x \in A \subset A \cup C$ et $y \in B \subset B \cup D$.
+- Si $(x, y) \in C \times D$ : $x \in C \subset A \cup C$ et $y \in D \subset B \cup D$.
+
+Dans les deux cas, $(x, y) \in (A \cup C) \times (B \cup D)$.
+:::
+
+::: etape Un couple de trop
+Avec $A = B = [0\,;2]$ et $C = D = [1\,;3]$ : $A \cup C = B \cup D = [0\,;3]$. Le couple $(0, 3)$ est dans $[0\,;3]^2$. Mais $(0, 3) \notin A \times B$ car $3 \notin [0\,;2]$, et $(0, 3) \notin C \times D$ car $0 \notin [1\,;3]$.
+:::
+
+::: etape L’intersection
+D’après la question 3, avec $A \cap C = B \cap D = [1\,;2]$ :
+$$(A \times B) \cap (C \times D) = [1\,;2] \times [1\,;2].$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+- $(A \times B) \cup (C \times D) \subset (A \cup C) \times (B \cup D)$, avec inclusion stricte dans l’exemple : $(0, 3)$ appartient au second ensemble mais pas au premier.
+- $(A \times B) \cap (C \times D) = [1\,;2]^2$.
+:::
+
+::: retenir
+Sur la figure, la réunion des deux carrés ne remplit pas le grand carré $[0\,;3]^2$ (en pointillés) : le produit cartésien se comporte bien avec $\cap$, pas avec $\cup$.
+:::
+
+## Question 5 : Un produit vide
+
+::: methode
+Le sens « si » est direct ; le sens « seulement si » se démontre par contraposée.
+:::
+
+::: etape Sens $\Leftarrow$
+Si $A = \varnothing$, aucun couple $(x, y)$ ne peut avoir $x \in A$ : $A \times B = \varnothing$. De même si $B = \varnothing$.
+:::
+
+::: etape Sens $\Rightarrow$ par contraposée
+Supposons $A \ne \varnothing$ et $B \ne \varnothing$ : il existe $a \in A$ et $b \in B$, et alors $(a, b) \in A \times B$, donc $A \times B \ne \varnothing$.
+:::
+
+::: resultat
+$$A \times B = \varnothing \iff \big(A = \varnothing \text{ ou } B = \varnothing\big)$$
+:::
+
+::: attention
+La contraposée de « $A \times B = \varnothing \Rightarrow (A = \varnothing \text{ ou } B = \varnothing)$ » est « $(A \ne \varnothing \text{ et } B \ne \varnothing) \Rightarrow A \times B \ne \varnothing$ » : le « ou » devient un « et » (loi de De Morgan).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\mathcal{P}(\varnothing) = \{\varnothing\}$ ; $\mathcal{P}\big(\mathcal{P}(\varnothing)\big) = \big\{\varnothing, \{\varnothing\}\big\}$ ; $\mathcal{P}\big(\{a, b\}\big) = \big\{\varnothing, \{a\}, \{b\}, \{a, b\}\big\}$.
+2. a) V ; b) V ; c) V ; d) F ; e) V ; f) V ; $\mathcal{P}(E)$ a $8$ éléments.
+3. Par équivalences sur un couple $(x, y)$.
+4. Inclusion par disjonction de cas ; stricte car $(0, 3)$ est dans $[0\,;3]^2$ mais dans aucun des deux carrés ; intersection $[1\,;2]^2$.
+5. Sens direct par contraposée : si $a \in A$ et $b \in B$, alors $(a, b) \in A \times B$.
+
+===
+
+=== Découverte - Images directes, images réciproques et premiers diagnostics
+Id: 5577
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+## Partie A : une application entre ensembles finis
+
+On pose $E = \{1, 2, 3, 4, 5\}$, $F = \{a, b, c, d\}$ et on considère l’application $f : E \to F$ représentée ci-dessous : $f(1) = f(3) = a$, $f(2) = f(5) = b$ et $f(4) = c$.
+
+[IMAGE_1]
+
+1. Déterminer $f\big(\{1, 2\}\big)$, $f\big(\{1, 3\}\big)$ et $f(E)$.
+2. Déterminer $f^{-1}\big(\{a\}\big)$, $f^{-1}\big(\{a, c\}\big)$ et $f^{-1}\big(\{d\}\big)$.
+3. L’application $f$ est-elle injective ? surjective ?
+4. Comparer $f^{-1}\Big(f\big(\{1\}\big)\Big)$ avec $\{1\}$, puis $f\Big(f^{-1}\big(\{a, d\}\big)\Big)$ avec $\{a, d\}$.
+
+## Partie B : la fonction sinus
+
+On considère l’application $\sin : \mathbb{R} \to \mathbb{R}$.
+
+5. Déterminer $\sin\left(\left[0\,;\frac{\pi}{2}\right]\right)$, $\sin\left(\left[0\,;\frac{7\pi}{6}\right]\right)$ et $\sin(\mathbb{R})$.
+6. Déterminer $\sin^{-1}\big(\{0\}\big)$, $\sin^{-1}\big([2\,;3]\big)$ et $\sin^{-1}\big([0\,;1]\big)$.
+7. L’application $\sin : \mathbb{R} \to \mathbb{R}$ est-elle injective ? surjective ? Montrer que l’application $s : \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right] \to [-1\,;1]$, $x \mapsto \sin x$, est bijective.
+
+Étapes:
+<!-- optitab:1 -->
+## Partie A : une application entre ensembles finis
+
+## Question 1 : Images directes
+
+::: methode
+$f(A)$ est l’ensemble des images des éléments de $A$ : on suit les flèches qui partent de $A$, sans répéter une image déjà obtenue.
+:::
+
+::: etape Lecture du diagramme
+- $f(1) = a$ et $f(2) = b$, donc $f\big(\{1, 2\}\big) = \{a, b\}$.
+- $f(1) = f(3) = a$, donc $f\big(\{1, 3\}\big) = \{a\}$.
+- Les images de $1, 2, 3, 4, 5$ sont $a, b, a, c, b$, donc $f(E) = \{a, b, c\}$.
+:::
+
+::: resultat
+- $f\big(\{1, 2\}\big) = \{a, b\}$
+- $f\big(\{1, 3\}\big) = \{a\}$
+- $f(E) = \{a, b, c\}$
+:::
+
+## Question 2 : Images réciproques
+
+::: methode
+$f^{-1}(B)$ est l’ensemble des éléments de $E$ dont l’image est dans $B$ : on remonte les flèches qui arrivent dans $B$.
+:::
+
+::: etape Lecture du diagramme
+- Les flèches qui arrivent en $a$ partent de $1$ et de $3$ : $f^{-1}\big(\{a\}\big) = \{1, 3\}$.
+- On ajoute les antécédents de $c$, c’est-à-dire $4$ : $f^{-1}\big(\{a, c\}\big) = \{1, 3, 4\}$.
+- Aucune flèche n’arrive en $d$ : $f^{-1}\big(\{d\}\big) = \varnothing$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+- $f^{-1}\big(\{a\}\big) = \{1, 3\}$
+- $f^{-1}\big(\{a, c\}\big) = \{1, 3, 4\}$
+- $f^{-1}\big(\{d\}\big) = \varnothing$
+:::
+
+::: attention
+$f^{-1}\big(\{d\}\big) = \varnothing$ est une réponse correcte : une image réciproque peut être vide. Et la notation $f^{-1}$ est employée alors que $f$ n’est pas bijective.
+:::
+
+## Question 3 : Injective ? Surjective ?
+
+::: methode
+Pour répondre « non », on donne un contre-exemple explicite.
+:::
+
+::: etape Injectivité
+$f(1) = f(3) = a$ avec $1 \ne 3$ : l’élément $a$ a deux antécédents.
+:::
+
+::: etape Surjectivité
+$d$ n’a pas d’antécédent : $f(E) = \{a, b, c\} \ne F$.
+:::
+
+::: resultat
+$f$ n’est ni injective ($f(1) = f(3)$), ni surjective ($d \notin f(E)$).
+:::
+
+## Question 4 : Aller-retour
+
+::: methode
+On calcule de l’intérieur vers l’extérieur, en réutilisant les questions 1 et 2.
+:::
+
+::: etape Image puis image réciproque
+$f\big(\{1\}\big) = \{a\}$, puis $f^{-1}\big(\{a\}\big) = \{1, 3\}$.
+:::
+
+::: etape Image réciproque puis image
+$f^{-1}\big(\{a, d\}\big) = \{1, 3\}$, puis $f\big(\{1, 3\}\big) = \{a\}$.
+:::
+
+::: resultat
+$$f^{-1}\Big(f\big(\{1\}\big)\Big) = \{1, 3\} \supsetneq \{1\}$$
+$$f\Big(f^{-1}\big(\{a, d\}\big)\Big) = \{a\} \subsetneq \{a, d\}$$
+:::
+
+::: retenir
+Les deux inclusions $A \subset f^{-1}\big(f(A)\big)$ et $f\big(f^{-1}(B)\big) \subset B$ sont toujours vraies. Ici, elles sont strictes parce que $f$ n’est pas injective (pour la première) et pas surjective (pour la seconde).
+:::
+
+## Partie B : la fonction sinus
+
+## Question 5 : Images directes par $\sin$
+
+::: methode
+Sur un intervalle, on utilise les variations de $\sin$ (continue) : l’image est l’intervalle compris entre le minimum et le maximum atteints.
+:::
+
+::: etape Sur $\left[0\,;\frac{\pi}{2}\right]$
+$\sin$ est continue et croissante sur cet intervalle, de $\sin 0 = 0$ à $\sin\frac{\pi}{2} = 1$ : elle prend toutes les valeurs de $[0\,;1]$, et seulement celles-là.
+:::
+
+::: etape Sur $\left[0\,;\frac{7\pi}{6}\right]$
+$\sin$ croît de $0$ à $1$ sur $\left[0\,;\frac{\pi}{2}\right]$, puis décroît de $1$ à $\sin\frac{7\pi}{6} = -\frac{1}{2}$ sur $\left[\frac{\pi}{2}\,;\frac{7\pi}{6}\right]$. Le maximum est $1$, le minimum $-\frac{1}{2}$, et toutes les valeurs intermédiaires sont atteintes.
+:::
+
+::: etape Sur $\mathbb{R}$
+Pour tout réel $x$, $-1 \le \sin x \le 1$, et $\sin$ prend toutes les valeurs de $[-1\,;1]$ sur $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$\sin\left(\left[0\,;\tfrac{\pi}{2}\right]\right) = [0\,;1]$$
+$$\sin\left(\left[0\,;\tfrac{7\pi}{6}\right]\right) = \left[-\tfrac{1}{2}\,;1\right]$$
+$$\sin(\mathbb{R}) = [-1\,;1]$$
+:::
+
+::: attention
+L’image d’un intervalle n’est pas l’intervalle des images des bornes : $\sin 0 = 0$ et $\sin \frac{7\pi}{6} = -\frac{1}{2}$, mais l’image de $\left[0\,;\frac{7\pi}{6}\right]$ est $\left[-\frac{1}{2}\,;1\right]$, pas $\left[-\frac{1}{2}\,;0\right]$.
+:::
+
+## Question 6 : Images réciproques par $\sin$
+
+::: methode
+$x \in \sin^{-1}(B) \iff \sin x \in B$ : on résout une équation ou une inéquation trigonométrique sur $\mathbb{R}$.
+:::
+
+::: etape $\sin^{-1}\big(\{0\}\big)$
+$\sin x = 0 \iff x \equiv 0\ [\pi]$, c’est-à-dire $x = k\pi$ avec $k \in \mathbb{Z}$.
+:::
+
+::: etape $\sin^{-1}\big([2\,;3]\big)$
+Pour tout réel $x$, $\sin x \le 1 \lt 2$ : aucun réel ne convient.
+:::
+
+::: etape $\sin^{-1}\big([0\,;1]\big)$
+Sur $[0\,;2\pi[$, $\sin x \ge 0 \iff x \in [0\,;\pi]$. Par $2\pi$-périodicité, $\sin x \ge 0$ si et seulement si $x$ appartient à l’un des intervalles $[2k\pi\,;2k\pi + \pi]$, $k \in \mathbb{Z}$.
+:::
+
+::: resultat
+$$\sin^{-1}\big(\{0\}\big) = \{k\pi \mid k \in \mathbb{Z}\}$$
+$$\sin^{-1}\big([2\,;3]\big) = \varnothing$$
+$$\sin^{-1}\big([0\,;1]\big) = \bigcup_{k \in \mathbb{Z}} [2k\pi\,;2k\pi + \pi]$$
+:::
+
+## Question 7 : Injectivité, surjectivité, restriction bijective
+
+::: methode
+Contre-exemples pour les réponses négatives ; pour la restriction, on montre que chaque $y \in [-1\,;1]$ a exactement un antécédent dans $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$.
+:::
+
+::: etape $\sin : \mathbb{R} \to \mathbb{R}$
+- Non injective : $\sin 0 = \sin \pi = 0$ avec $0 \ne \pi$.
+- Non surjective : $2$ n’a pas d’antécédent (question 6).
+:::
+
+::: etape La restriction $s$
+- $s$ est bien à valeurs dans $[-1\,;1]$.
+- $s$ est continue et strictement croissante sur $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ : sa dérivée $\cos$ est strictement positive sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$.
+- $s\left(-\frac{\pi}{2}\right) = -1$ et $s\left(\frac{\pi}{2}\right) = 1$.
+
+Soit $y \in [-1\,;1]$. Par le théorème des valeurs intermédiaires, l’équation $\sin x = y$ a au moins une solution dans $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ ; par stricte croissance, elle en a au plus une.
+:::
+
+::: resultat
+$\sin$ n’est ni injective ni surjective de $\mathbb{R}$ dans $\mathbb{R}$, mais sa restriction $s : \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right] \to [-1\,;1]$ est **bijective**.
+:::
+
+::: retenir
+Injectivité et surjectivité dépendent des ensembles de départ et d’arrivée : en restreignant le départ (ici à $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$) et l’arrivée (à $[-1\,;1]$), on obtient une bijection. Sa réciproque est la fonction $\arcsin$, étudiée dans le chapitre des fonctions usuelles.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f\big(\{1, 2\}\big) = \{a, b\}$ ; $f\big(\{1, 3\}\big) = \{a\}$ ; $f(E) = \{a, b, c\}$.
+2. $f^{-1}\big(\{a\}\big) = \{1, 3\}$ ; $f^{-1}\big(\{a, c\}\big) = \{1, 3, 4\}$ ; $f^{-1}\big(\{d\}\big) = \varnothing$.
+3. Ni injective ($f(1) = f(3)$) ni surjective ($d$ sans antécédent).
+4. $f^{-1}\big(f(\{1\})\big) = \{1, 3\} \supsetneq \{1\}$ ; $f\big(f^{-1}(\{a, d\})\big) = \{a\} \subsetneq \{a, d\}$.
+5. $[0\,;1]$ ; $\left[-\frac{1}{2}\,;1\right]$ ; $[-1\,;1]$.
+6. $\{k\pi \mid k \in \mathbb{Z}\}$ ; $\varnothing$ ; réunion des $[2k\pi\,;2k\pi + \pi]$, $k \in \mathbb{Z}$.
+7. Ni injective ni surjective sur $\mathbb{R}$ ; $s$ est bijective (continue, strictement croissante, $s\left(\pm\frac{\pi}{2}\right) = \pm 1$).
+
+===
+
+=== Entraînement - Contraposée, absurde et disjonction de cas
+Id: 5578
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque question, on indique le raisonnement à employer.
+
+1. **Contraposée.** Soit $a$ un réel. Montrer que si $|a| \le \varepsilon$ pour tout réel $\varepsilon \gt 0$, alors $a = 0$.
+2. **Contraposée.** Soit $n$ un entier naturel. Montrer que si $n^2 - 1$ n’est pas divisible par $8$, alors $n$ est pair.
+3. **Absurde.** Montrer que le réel $\dfrac{\ln 2}{\ln 3}$ est irrationnel.
+4. **Absurde.** Soient $n \ge 1$ un entier et $x_1, \dots, x_n$ des réels de moyenne $m = \dfrac{x_1 + \dots + x_n}{n}$. Montrer que l’un au moins des $x_i$ est supérieur ou égal à $m$.
+5. **Disjonction de cas.** Montrer que le carré d’un entier a pour reste $0$ ou $1$ dans la division euclidienne par $4$. En déduire qu’aucun entier de la forme $4k + 3$ ($k \in \mathbb{N}$) n’est la somme de deux carrés d’entiers.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un réel plus petit que tout $\varepsilon \gt 0$
+
+::: methode
+On démontre la contraposée : si $a \ne 0$, alors il existe un $\varepsilon \gt 0$ tel que $|a| \gt \varepsilon$.
+:::
+
+::: etape Écrire la contraposée
+L’hypothèse est « $\forall \varepsilon \gt 0,\ |a| \le \varepsilon$ » ; sa négation est « $\exists \varepsilon \gt 0,\ |a| \gt \varepsilon$ ». La contraposée s’écrit donc :
+$$a \ne 0 \Rightarrow \exists \varepsilon \gt 0,\ |a| \gt \varepsilon.$$
+:::
+
+::: etape Exhiber $\varepsilon$
+Supposons $a \ne 0$. Alors $|a| \gt 0$, et $\varepsilon = \dfrac{|a|}{2}$ est strictement positif et vérifie $|a| \gt \dfrac{|a|}{2} = \varepsilon$.
+:::
+
+::: resultat
+Par contraposition : si $|a| \le \varepsilon$ pour tout $\varepsilon \gt 0$, alors $a = 0$.
+:::
+
+::: retenir
+Ce résultat sert sans cesse en analyse : pour montrer que deux réels $x$ et $y$ sont égaux, il suffit de montrer que $|x - y| \le \varepsilon$ pour tout $\varepsilon \gt 0$.
+:::
+
+## Question 2 : Une divisibilité par $8$
+
+::: methode
+Contraposée : si $n$ est impair, alors $8$ divise $n^2 - 1$.
+:::
+
+::: etape Factoriser
+Soit $n = 2k + 1$ impair, avec $k \in \mathbb{N}$. Alors
+$$
+\begin{aligned}
+n^2 - 1 &= 4k^2 + 4k \\
+&= 4k(k + 1)
+\end{aligned}
+$$
+:::
+
+::: etape Parité de $k(k + 1)$ (disjonction de cas)
+Si $k$ est pair, $k(k + 1)$ est pair ; si $k$ est impair, $k + 1$ est pair, donc $k(k + 1)$ est pair. Écrivons $k(k + 1) = 2j$ : alors $n^2 - 1 = 8j$.
+:::
+
+::: resultat
+Si $n$ est impair, $8$ divise $n^2 - 1$. Par contraposition : si $n^2 - 1$ n’est pas divisible par $8$, alors $n$ est pair.
+:::
+
+::: retenir
+Ici, la réciproque est vraie aussi : si $n$ est pair, $n^2 - 1$ est impair, donc non divisible par $8$. On a ainsi l’équivalence : $8$ divise $n^2 - 1$ si et seulement si $n$ est impair. Mais une réciproque se démontre **toujours** à part : la contraposée, elle, ne demande aucun travail supplémentaire.
+:::
+
+## Question 3 : $\dfrac{\ln 2}{\ln 3}$ est irrationnel
+
+::: methode
+On suppose que ce réel est une fraction $\frac{p}{q}$ et on aboutit à une égalité entre un entier pair et un entier impair.
+:::
+
+::: etape Hypothèse absurde
+On a $\ln 2 \gt 0$ et $\ln 3 \gt 0$, donc $\dfrac{\ln 2}{\ln 3} \gt 0$. Supposons $\dfrac{\ln 2}{\ln 3} = \dfrac{p}{q}$ avec $p$ et $q$ entiers naturels non nuls.
+:::
+
+::: etape Se ramener à des entiers
+$$
+\begin{aligned}
+q \ln 2 = p \ln 3 &\iff \ln\left(2^q\right) = \ln\left(3^p\right) \\
+&\iff 2^q = 3^p
+\end{aligned}
+$$
+car $\ln$ est injective sur $\left]0\,;+\infty\right[$.
+:::
+
+::: etape Contradiction
+Comme $q \ge 1$, $2^q$ est pair ; $3^p$ est impair, produit d’entiers impairs. Un entier ne peut pas être à la fois pair et impair.
+:::
+
+::: resultat
+$\dfrac{\ln 2}{\ln 3} \notin \mathbb{Q}$.
+:::
+
+## Question 4 : Un terme au moins égal à la moyenne
+
+::: methode
+On suppose que tous les $x_i$ sont strictement inférieurs à $m$, et on somme.
+:::
+
+::: etape Hypothèse absurde
+Supposons que $x_i \lt m$ pour tout $i \in \{1, \dots, n\}$.
+:::
+
+::: etape Somme des inégalités
+En additionnant ces $n$ inégalités strictes :
+$$x_1 + \dots + x_n \lt nm.$$
+Or, par définition de la moyenne, $x_1 + \dots + x_n = nm$. On obtient $nm \lt nm$ : contradiction.
+:::
+
+::: resultat
+L’un au moins des réels $x_i$ vérifie $x_i \ge m$.
+:::
+
+::: retenir
+La négation de « il existe $i$ tel que $x_i \ge m$ » est « pour tout $i$, $x_i \lt m$ » : bien écrire la négation est la première étape de tout raisonnement par l’absurde.
+:::
+
+## Question 5 : Sommes de deux carrés
+
+::: methode
+Disjonction de cas selon la parité de l’entier, puis selon la parité de chacun des deux entiers.
+:::
+
+::: etape Carré d’un entier
+Soit $n \in \mathbb{Z}$.
+- Si $n = 2j$ est pair : $n^2 = 4j^2$, de reste $0$.
+- Si $n = 2j + 1$ est impair : $n^2 = 4\left(j^2 + j\right) + 1$, de reste $1$.
+:::
+
+::: etape Somme de deux carrés
+Soient $a, b \in \mathbb{Z}$. D’après l’étape précédente :
+
+| $a$ | $b$ | reste de $a^2 + b^2$ |
+|---|---|---|
+| pair | pair | $0 + 0 = 0$ |
+| pair | impair | $0 + 1 = 1$ |
+| impair | pair | $1 + 0 = 1$ |
+| impair | impair | $1 + 1 = 2$ |
+
+Dans tous les cas, $a^2 + b^2 = 4K + r$ avec $K \in \mathbb{N}$ et $r \in \{0, 1, 2\}$.
+:::
+
+::: etape Conclusion par l’absurde
+Si $4k + 3 = a^2 + b^2 = 4K + r$, l’unicité du reste dans la division euclidienne par $4$ donnerait $r = 3$, ce qui est exclu.
+:::
+
+::: resultat
+Le carré d’un entier a pour reste $0$ ou $1$ modulo $4$, et aucun entier de la forme $4k + 3$ n’est somme de deux carrés.
+:::
+
+::: retenir
+$3$, $7$, $11$, $15$… ne sont pas sommes de deux carrés. Une disjonction de cas sur les restes est l’outil de base de l’arithmétique : elle sera systématisée avec les congruences.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Contraposée : si $a \ne 0$, $\varepsilon = \frac{|a|}{2} \gt 0$ vérifie $|a| \gt \varepsilon$.
+2. Contraposée : si $n = 2k + 1$, $n^2 - 1 = 4k(k + 1)$ et $k(k + 1)$ est pair, donc $8 \mid n^2 - 1$.
+3. Sinon $2^q = 3^p$ avec $p, q \ge 1$ : pair $=$ impair, absurde.
+4. Sinon $x_1 + \dots + x_n \lt nm = x_1 + \dots + x_n$, absurde.
+5. $n^2$ a pour reste $0$ ($n$ pair) ou $1$ ($n$ impair) ; $a^2 + b^2$ a pour reste $0$, $1$ ou $2$, jamais $3$.
+
+===
+
+=== Entraînement - Raisonner par analyse-synthèse
+Id: 5579
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Résoudre dans $\mathbb{R}$ l’équation $\sqrt{x + 2} = x$ en séparant clairement l’analyse et la synthèse.
+2. Montrer que toute fonction $f : \mathbb{R} \to \mathbb{R}$ s’écrit de manière unique $f = g + h$, où $g$ est une fonction affine ($g(x) = ax + b$ avec $a, b \in \mathbb{R}$) et $h$ une fonction qui s’annule en $0$ et en $1$.
+3. Déterminer toutes les fonctions $f : \mathbb{R} \to \mathbb{R}$ telles que :
+$$\forall (x, y) \in \mathbb{R}^2,\quad f(x)\,f(y) - f(xy) = x + y.$$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Résoudre $\sqrt{x + 2} = x$
+
+::: methode
+Analyse : si $x$ est solution, on en déduit des conditions nécessaires (ici en élevant au carré). Synthèse : on teste les candidats, car l’élévation au carré peut ajouter des solutions.
+:::
+
+::: etape Analyse
+Soit $x$ une solution. Alors $x + 2 \ge 0$ et, une racine carrée étant positive, $x = \sqrt{x + 2} \ge 0$. En élevant au carré :
+$$
+\begin{aligned}
+x + 2 = x^2 &\iff x^2 - x - 2 = 0 \\
+&\iff (x - 2)(x + 1) = 0
+\end{aligned}
+$$
+donc $x = 2$ ou $x = -1$. Comme $x \ge 0$, il reste un seul candidat : $x = 2$.
+:::
+
+::: etape Synthèse
+Pour $x = 2$ : $\sqrt{2 + 2} = \sqrt{4} = 2$. Le candidat convient.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$S = \{2\}$$
+:::
+
+::: attention
+Sans la condition $x \ge 0$, on garderait $x = -1$ : or $\sqrt{-1 + 2} = 1 \ne -1$. Le réel $-1$ est solution de $-\sqrt{x + 2} = x$, équation qui a le même carré : en orange sur la figure. Élever au carré ne donne qu’une **implication**, pas une équivalence.
+:::
+
+## Question 2 : Partie affine et reste nul en $0$ et en $1$
+
+::: methode
+Analyse : on suppose l’écriture obtenue et on calcule $a$ et $b$ en évaluant en $0$ et en $1$ (d’où l’unicité). Synthèse : on vérifie que les fonctions trouvées conviennent (d’où l’existence).
+:::
+
+::: etape Analyse
+Supposons $f = g + h$, avec $g(x) = ax + b$, $h(0) = 0$ et $h(1) = 0$.
+- En $0$ : $f(0) = g(0) + h(0) = b$.
+- En $1$ : $f(1) = g(1) + h(1) = a + b$, donc $a = f(1) - f(0)$.
+
+Ainsi $g$ est entièrement déterminée par $f$, puis $h = f - g$ aussi : il y a **au plus une** écriture.
+:::
+
+::: etape Synthèse
+Posons, pour tout réel $x$,
+$$
+\begin{aligned}
+g(x) &= \big(f(1) - f(0)\big)x + f(0) \\
+h(x) &= f(x) - g(x)
+\end{aligned}
+$$
+Alors $g$ est affine et $f = g + h$. De plus, $h(0) = f(0) - f(0) = 0$ et $h(1) = f(1) - \big(f(1) - f(0) + f(0)\big) = 0$.
+:::
+
+::: resultat
+Toute fonction $f : \mathbb{R} \to \mathbb{R}$ s’écrit de manière unique $f = g + h$, avec
+$$g(x) = \big(f(1) - f(0)\big)x + f(0)$$
+et $h = f - g$, qui s’annule en $0$ et en $1$.
+:::
+
+::: retenir
+Graphiquement, $g$ est la fonction affine dont la droite passe par les points de la courbe de $f$ d’abscisses $0$ et $1$. L’analyse donne l’**unicité**, la synthèse l’**existence**.
+:::
+
+## Question 3 : Une équation fonctionnelle
+
+::: methode
+Analyse : on choisit des valeurs particulières de $x$ et $y$ (souvent $0$ ou $1$) pour obtenir des conditions nécessaires. Synthèse : on vérifie la ou les fonctions trouvées.
+:::
+
+::: etape Analyse : valeur de $f(0)$
+Soit $f$ une solution. Avec $x = y = 0$ :
+$$f(0)^2 - f(0) = 0,$$
+soit $f(0)\big(f(0) - 1\big) = 0$, donc $f(0) = 0$ ou $f(0) = 1$.
+:::
+
+::: etape Analyse : on écarte $f(0) = 0$ par l’absurde
+Avec $y = 0$, pour tout réel $x$ : $f(x)\,f(0) - f(0) = x$. Si $f(0) = 0$, on obtient $0 = x$ pour tout $x$, ce qui est faux pour $x = 1$. Donc $f(0) = 1$.
+:::
+
+::: etape Analyse : expression de $f$
+Toujours avec $y = 0$ et maintenant $f(0) = 1$ : $f(x) - 1 = x$, donc $f(x) = x + 1$ pour tout réel $x$. Seule la fonction $x \mapsto x + 1$ peut convenir.
+:::
+
+::: etape Synthèse
+Pour $f(x) = x + 1$ et tous réels $x$, $y$ : $f(x)\,f(y) = (x + 1)(y + 1)$, soit $xy + x + y + 1$, et $f(xy) = xy + 1$, donc
+$$f(x)\,f(y) - f(xy) = x + y.$$
+La fonction convient.
+:::
+
+::: resultat
+L’unique solution est la fonction $f : x \mapsto x + 1$.
+:::
+
+::: attention
+Remplacer $x$ et $y$ par des valeurs particulières ne fournit que des conditions **nécessaires** : sans la synthèse, rien ne prouve que $x \mapsto x + 1$ vérifie l’équation pour **tous** les couples $(x, y)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Analyse : $x \ge 0$ et $x^2 - x - 2 = 0$, donc $x = 2$ ; synthèse : $\sqrt{4} = 2$. $S = \{2\}$.
+2. Nécessairement $b = f(0)$ et $a = f(1) - f(0)$ (unicité), et ce choix convient (existence).
+3. $f(0) \in \{0, 1\}$, $f(0) = 0$ est absurde, puis $y = 0$ donne $f(x) = x + 1$, qui convient. Unique solution : $x \mapsto x + 1$.
+
+===
+
+=== Entraînement - Récurrences simple, double et forte
+Id: 5580
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Récurrence simple (inégalité de Bernoulli).** Soit $x$ un réel tel que $x \ge -1$. Montrer que, pour tout entier naturel $n$ :
+$$(1 + x)^n \ge 1 + nx.$$
+2. **Récurrence double.** La suite de Fibonacci est définie par $F_0 = 0$, $F_1 = 1$ et $F_{n+2} = F_{n+1} + F_n$ pour tout $n \in \mathbb{N}$. Montrer que, pour tout $n \in \mathbb{N}$, $F_n \le \left(\dfrac{7}{4}\right)^n$.
+3. **Récurrence forte.** Montrer que tout entier $n \ge 1$ est une somme de puissances de $2$ deux à deux distinctes (par exemple $13 = 2^0 + 2^2 + 2^3$). Que renvoie l’appel `decomposition(100)` de la fonction Python ci-dessous ? Expliquer pourquoi cette fonction se termine et donne une réponse correcte.
+
+```python
+def decomposition(n):
+    # exposants p distincts tels que
+    # n = somme des 2**p  (n >= 1)
+    if n == 1:
+        return [0]
+    if n % 2 == 0:
+        m = decomposition(n // 2)
+        return [p + 1 for p in m]
+    m = decomposition((n - 1) // 2)
+    return [0] + [p + 1 for p in m]
+```
+
+4. **Où est l’erreur ?** On « démontre » par récurrence la propriété $P(n)$ : « dans tout groupe de $n$ chevaux, tous les chevaux ont la même couleur », pour $n \ge 1$.
+   - Initialisation : un groupe d’un seul cheval est unicolore.
+   - Hérédité : soit $n \ge 1$ tel que $P(n)$ soit vraie, et soit un groupe de $n + 1$ chevaux. Les $n$ premiers ont la même couleur, les $n$ derniers aussi ; les deux groupes ont des chevaux en commun (figure), donc les $n + 1$ chevaux ont la même couleur.
+
+   Où le raisonnement est-il faux ?
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Inégalité de Bernoulli
+
+::: methode
+Récurrence simple sur $n$, à $x \ge -1$ fixé. Dans l’hérédité, on multiplie l’inégalité par $1 + x$ : il faut vérifier que ce facteur est **positif**.
+:::
+
+::: etape Initialisation
+Pour $n = 0$ : $(1 + x)^0 = 1$ et $1 + 0 \times x = 1$, donc $(1 + x)^0 \ge 1 + 0 \times x$.
+:::
+
+::: etape Hérédité
+Soit $n \in \mathbb{N}$ tel que $(1 + x)^n \ge 1 + nx$. Comme $x \ge -1$, on a $1 + x \ge 0$, et multiplier par un réel positif conserve l’inégalité :
+$$
+\begin{aligned}
+(1 + x)^{n+1} &= (1 + x)(1 + x)^n \\
+&\ge (1 + x)(1 + nx) \\
+&= 1 + (n + 1)x + nx^2 \\
+&\ge 1 + (n + 1)x
+\end{aligned}
+$$
+car $nx^2 \ge 0$. C’est la propriété au rang $n + 1$.
+:::
+
+::: resultat
+Pour tout réel $x \ge -1$ et tout $n \in \mathbb{N}$ : $(1 + x)^n \ge 1 + nx$.
+:::
+
+::: attention
+L’hypothèse $x \ge -1$ sert exactement à cet endroit : sans elle, multiplier par $1 + x \lt 0$ renverserait l’inégalité. D’ailleurs, pour $x = -4$ et $n = 3$ : $(-3)^3 = -27 \lt 1 - 12 = -11$.
+:::
+
+## Question 2 : Une majoration de la suite de Fibonacci
+
+::: methode
+$F_{n+2}$ dépend des **deux** termes précédents : récurrence double, avec deux initialisations.
+:::
+
+::: etape Initialisation (deux rangs)
+$F_0 = 0 \le 1 = \left(\frac{7}{4}\right)^0$ et $F_1 = 1 \le \frac{7}{4}$.
+:::
+
+::: etape Hérédité
+Soit $n \in \mathbb{N}$ tel que $F_n \le \left(\frac{7}{4}\right)^n$ et $F_{n+1} \le \left(\frac{7}{4}\right)^{n+1}$. Alors
+$$
+\begin{aligned}
+F_{n+2} &= F_{n+1} + F_n \\
+&\le \left(\tfrac{7}{4}\right)^{n+1} + \left(\tfrac{7}{4}\right)^n \\
+&= \left(\tfrac{7}{4}\right)^n \times \frac{11}{4}
+\end{aligned}
+$$
+:::
+
+::: etape Comparer $\frac{11}{4}$ et $\left(\frac{7}{4}\right)^2$
+$\left(\frac{7}{4}\right)^2 = \frac{49}{16}$ et $\frac{11}{4} = \frac{44}{16}$, donc $\frac{11}{4} \le \left(\frac{7}{4}\right)^2$. Ainsi $F_{n+2} \le \left(\frac{7}{4}\right)^{n+2}$.
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{N}$ : $F_n \le \left(\dfrac{7}{4}\right)^n$.
+:::
+
+::: retenir
+La constante $\frac{7}{4}$ marche parce que $q = \frac{7}{4}$ vérifie $q + 1 \le q^2$. La meilleure constante possible est le nombre d’or $\frac{1 + \sqrt{5}}{2} \approx 1{,}618$, racine de $q^2 = q + 1$.
+:::
+
+## Question 3 : Écriture comme somme de puissances de $2$ distinctes
+
+::: methode
+Pour traiter $n + 1$, on se ramène à un entier $m$ environ deux fois plus petit, pas à $n$ : il faut supposer la propriété vraie pour **tous** les entiers de $1$ à $n$ (récurrence forte).
+:::
+
+::: etape Énoncé et initialisation
+Pour $n \ge 1$, soit $P(n)$ : « $n$ est une somme de puissances de $2$ deux à deux distinctes ». $P(1)$ est vraie : $1 = 2^0$.
+:::
+
+::: etape Hérédité forte, cas $n + 1$ pair
+Soit $n \ge 1$ tel que $P(1), \dots, P(n)$ soient vraies. Si $n + 1 = 2m$ est pair, alors $1 \le m \le n$. Par hypothèse, $m = 2^{p_1} + \dots + 2^{p_r}$ avec des exposants $p_1, \dots, p_r$ distincts, donc
+$$n + 1 = 2^{p_1 + 1} + \dots + 2^{p_r + 1},$$
+avec des exposants encore distincts.
+:::
+
+::: etape Hérédité forte, cas $n + 1$ impair
+Si $n + 1$ est impair, alors $n + 1 \ge 3$ et $n + 1 = 1 + 2m$ avec $1 \le m \le n$. Avec la décomposition de $m$ :
+$$n + 1 = 2^0 + 2^{p_1 + 1} + \dots + 2^{p_r + 1}.$$
+Les exposants $p_i + 1$ sont distincts et non nuls, donc distincts de $0$.
+:::
+
+::: etape Le programme
+La fonction suit exactement cette démonstration : cas $n = 1$ (initialisation), cas pair, cas impair. Chaque appel se fait sur un entier plus petit et au moins égal à $1$ : la suite des appels finit par atteindre $1$, donc la fonction se termine. Pour $100$, les appels successifs portent sur :
+
+[IMAGE_2]
+
+```python
+print(decomposition(100))
+```
+
+```console
+[2, 5, 6]
+```
+:::
+
+::: resultat
+Tout entier $n \ge 1$ est somme de puissances de $2$ distinctes. L’appel `decomposition(100)` renvoie `[2, 5, 6]` : $100 = 2^2 + 2^5 + 2^6 = 4 + 32 + 64$.
+:::
+
+::: retenir
+Cette écriture (qui est en fait unique) est l’écriture de $n$ en **base $2$** : $100$ s’écrit $1100100$ en binaire. Une fonction récursive qui s’appelle sur des entiers plus petits se prouve par récurrence forte.
+:::
+
+## Question 4 : Le paradoxe des chevaux
+
+::: methode
+On teste l’hérédité sur les premiers rangs : une hérédité doit être valable pour **tout** $n \ge 1$, y compris le plus petit.
+:::
+
+::: etape L’argument pour $n = 1$
+Pour passer de $P(1)$ à $P(2)$, on prend deux chevaux. Le « groupe des $n$ premiers » est le cheval $1$, le « groupe des $n$ derniers » est le cheval $2$ : ces deux groupes sont **disjoints**. On ne peut rien conclure sur les couleurs.
+:::
+
+[IMAGE_3]
+
+::: etape Bilan
+L’argument d’hérédité n’est valable que pour $n \ge 2$ (les deux groupes ont alors au moins un cheval commun). L’implication $P(1) \Rightarrow P(2)$ n’est pas démontrée, et elle est fausse : deux chevaux peuvent avoir des couleurs différentes.
+:::
+
+::: resultat
+L’erreur est dans l’hérédité pour $n = 1$ : les deux groupes de $n = 1$ cheval n’ont aucun cheval en commun. L’hérédité ne vaut que pour $n \ge 2$, et la récurrence ne démarre jamais.
+:::
+
+::: attention
+Une hérédité « presque toujours vraie » ne suffit pas : elle doit être démontrée pour **tout** $n \ge n_0$, et l’initialisation doit se raccorder au premier rang où elle fonctionne.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Hérédité : comme $1 + x \ge 0$, $(1 + x)^{n+1} \ge (1 + x)(1 + nx)$, qui vaut $1 + (n + 1)x + nx^2 \ge 1 + (n + 1)x$.
+2. Récurrence double : $F_{n+2} \le \left(\frac{7}{4}\right)^n \times \frac{11}{4} \le \left(\frac{7}{4}\right)^{n+2}$, car $\frac{11}{4} \le \frac{49}{16}$.
+3. Récurrence forte (cas $n + 1 = 2m$ et $n + 1 = 2m + 1$) ; `decomposition(100)` renvoie `[2, 5, 6]`.
+4. L’hérédité échoue de $n = 1$ à $n = 2$ : les deux groupes sont disjoints.
+
+===
+
+=== Entraînement - Calcul ensembliste, différence symétrique et indicatrices
+Id: 5581
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $E$ un ensemble et $A$, $B$, $C$ trois parties de $E$. La **différence symétrique** de $A$ et $B$ est
+$$A \,\Delta\, B = (A \setminus B) \cup (B \setminus A).$$
+Pour une partie $X$ de $E$, $\mathbf{1}_X$ désigne sa fonction indicatrice ; on rappelle que $X = Y \iff \mathbf{1}_X = \mathbf{1}_Y$.
+
+1. Montrer que $A \cup B = A \cap B \iff A = B$.
+2. Montrer que si $A \cap B = A \cap C$ et $A \cup B = A \cup C$, alors $B = C$.
+3. Montrer que $\mathbf{1}_{A \cap B} = \mathbf{1}_A \mathbf{1}_B$, $\mathbf{1}_{\overline{A}} = 1 - \mathbf{1}_A$, puis que
+$$\mathbf{1}_{A \cup B} = \mathbf{1}_A + \mathbf{1}_B - \mathbf{1}_A \mathbf{1}_B.$$
+4. Montrer que $A \,\Delta\, B = (A \cup B) \setminus (A \cap B)$ et que $\mathbf{1}_{A \Delta B} = \mathbf{1}_A + \mathbf{1}_B - 2\,\mathbf{1}_A \mathbf{1}_B$. Colorier $A \,\Delta\, B$ sur le diagramme ci-dessous.
+5. En déduire que la différence symétrique est associative : $(A \,\Delta\, B) \,\Delta\, C = A \,\Delta\, (B \,\Delta\, C)$. Quels éléments de $E$ cet ensemble contient-il ?
+6. Calculer $A \,\Delta\, \varnothing$ et $A \,\Delta\, A$, puis résoudre l’équation $A \,\Delta\, X = B$, d’inconnue $X \in \mathcal{P}(E)$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $A \cup B = A \cap B \iff A = B$
+
+::: methode
+Le sens « $\Leftarrow$ » est immédiat ; pour « $\Rightarrow$ », on démontre $A = B$ par double inclusion.
+:::
+
+::: etape Sens $\Leftarrow$
+Si $A = B$, alors $A \cup B = A = A \cap B$.
+:::
+
+::: etape Sens $\Rightarrow$
+Supposons $A \cup B = A \cap B$. Soit $x \in A$. Alors $x \in A \cup B = A \cap B$, donc $x \in B$ : ainsi $A \subset B$. Les rôles de $A$ et $B$ étant symétriques, $B \subset A$.
+:::
+
+::: resultat
+$$A \cup B = A \cap B \iff A = B$$
+:::
+
+## Question 2 : Une règle de simplification
+
+::: methode
+Double inclusion, avec une disjonction de cas selon que l’élément appartient à $A$ ou non.
+:::
+
+::: etape $B \subset C$
+Soit $x \in B$.
+- Si $x \in A$ : $x \in A \cap B = A \cap C$, donc $x \in C$.
+- Si $x \notin A$ : $x \in A \cup B = A \cup C$ et $x \notin A$, donc $x \in C$.
+:::
+
+::: etape $C \subset B$
+Les hypothèses sont symétriques en $B$ et $C$ : le même raisonnement donne $C \subset B$.
+:::
+
+::: resultat
+Si $A \cap B = A \cap C$ et $A \cup B = A \cup C$, alors $B = C$.
+:::
+
+::: attention
+Une seule des deux hypothèses ne suffit pas. Avec $A = E$, on a toujours $A \cup B = A \cup C = E$, même si $B \ne C$ ; avec $A = \varnothing$, toujours $A \cap B = A \cap C = \varnothing$.
+:::
+
+## Question 3 : Indicatrices de l’intersection, du complémentaire, de la réunion
+
+::: methode
+Deux fonctions à valeurs dans $\{0, 1\}$ sont égales si elles prennent la valeur $1$ aux mêmes points. Pour la réunion, on passe par le complémentaire.
+:::
+
+::: etape Intersection
+Soit $x \in E$. $\mathbf{1}_A(x)\,\mathbf{1}_B(x)$ vaut $1$ si et seulement si $\mathbf{1}_A(x) = \mathbf{1}_B(x) = 1$, c’est-à-dire si $x \in A$ et $x \in B$, c’est-à-dire si $x \in A \cap B$. Sinon, il vaut $0$.
+:::
+
+::: etape Complémentaire
+$1 - \mathbf{1}_A(x)$ vaut $1$ si et seulement si $\mathbf{1}_A(x) = 0$, c’est-à-dire si $x \notin A$.
+:::
+
+::: etape Réunion
+Par De Morgan, $A \cup B = \overline{\overline{A} \cap \overline{B}}$, donc
+$$
+\begin{aligned}
+\mathbf{1}_{A \cup B} &= 1 - \mathbf{1}_{\overline{A}}\,\mathbf{1}_{\overline{B}} \\
+&= 1 - (1 - \mathbf{1}_A)(1 - \mathbf{1}_B) \\
+&= \mathbf{1}_A + \mathbf{1}_B - \mathbf{1}_A \mathbf{1}_B
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\mathbf{1}_{A \cap B} = \mathbf{1}_A \mathbf{1}_B \qquad \mathbf{1}_{\overline{A}} = 1 - \mathbf{1}_A$$
+$$\mathbf{1}_{A \cup B} = \mathbf{1}_A + \mathbf{1}_B - \mathbf{1}_A \mathbf{1}_B$$
+:::
+
+## Question 4 : Deux expressions de $A \,\Delta\, B$
+
+::: methode
+Par équivalences sur un élément $x$ ; puis on traduit en indicatrices une différence $X \setminus Y$ avec $Y \subset X$.
+:::
+
+::: etape Égalité d’ensembles
+$x \in (A \cup B) \setminus (A \cap B)$ signifie : $x$ est dans $A$ ou dans $B$, mais pas dans les deux. Cela revient à : ($x \in A$ et $x \notin B$) ou ($x \in B$ et $x \notin A$), c’est-à-dire $x \in (A \setminus B) \cup (B \setminus A)$.
+:::
+
+[IMAGE_2]
+
+::: etape Indicatrice
+Si $Y \subset X$, alors $\mathbf{1}_{X \setminus Y} = \mathbf{1}_X - \mathbf{1}_Y$ (on retire $1$ exactement sur $Y$). Avec $X = A \cup B$ et $Y = A \cap B$ :
+$$
+\begin{aligned}
+\mathbf{1}_{A \Delta B} &= \mathbf{1}_{A \cup B} - \mathbf{1}_{A \cap B} \\
+&= \mathbf{1}_A + \mathbf{1}_B - 2\,\mathbf{1}_A \mathbf{1}_B
+\end{aligned}
+$$
+:::
+
+::: resultat
+$A \,\Delta\, B = (A \cup B) \setminus (A \cap B)$ : les éléments qui sont dans **exactement un** des deux ensembles. Et $\mathbf{1}_{A \Delta B} = \mathbf{1}_A + \mathbf{1}_B - 2\,\mathbf{1}_A \mathbf{1}_B$.
+:::
+
+## Question 5 : Associativité de $\Delta$
+
+::: methode
+On calcule l’indicatrice de chaque membre avec la formule de la question 4, en notant $a = \mathbf{1}_A$, $b = \mathbf{1}_B$, $c = \mathbf{1}_C$.
+:::
+
+::: etape Membre de gauche
+Avec $u = \mathbf{1}_{A \Delta B} = a + b - 2ab$ :
+$$
+\begin{aligned}
+\mathbf{1}_{(A \Delta B) \Delta C} &= u + c - 2uc \\
+&= a + b + c \\
+&\quad - 2(ab + bc + ca) + 4abc
+\end{aligned}
+$$
+:::
+
+::: etape Membre de droite
+Avec $v = \mathbf{1}_{B \Delta C} = b + c - 2bc$ :
+$$
+\begin{aligned}
+\mathbf{1}_{A \Delta (B \Delta C)} &= a + v - 2av \\
+&= a + b + c \\
+&\quad - 2(ab + bc + ca) + 4abc
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion et interprétation
+Les deux indicatrices sont égales, donc les deux ensembles aussi. Pour un élément $x$ appartenant à exactement $k$ des trois ensembles, cette expression vaut $1$ pour $k = 1$ ($1$) et $k = 3$ ($3 - 6 + 4 = 1$), et $0$ pour $k = 0$ et $k = 2$ ($2 - 2 = 0$).
+:::
+
+[IMAGE_3]
+
+::: resultat
+$(A \,\Delta\, B) \,\Delta\, C = A \,\Delta\, (B \,\Delta\, C)$ : c’est l’ensemble des éléments qui appartiennent à **un nombre impair** des ensembles $A$, $B$, $C$ (un seul, ou les trois).
+:::
+
+## Question 6 : L’équation $A \,\Delta\, X = B$
+
+::: methode
+Analyse-synthèse : on « fait $\Delta$ par $A$ » des deux côtés, grâce à l’associativité.
+:::
+
+::: etape Deux calculs préliminaires
+$\mathbf{1}_{A \Delta \varnothing} = a + 0 - 0 = a$, donc $A \,\Delta\, \varnothing = A$. Comme $a^2 = a$ (car $a$ ne prend que les valeurs $0$ et $1$), $\mathbf{1}_{A \Delta A} = 2a - 2a^2 = 0$, donc $A \,\Delta\, A = \varnothing$.
+:::
+
+::: etape Analyse
+Si $A \,\Delta\, X = B$, alors $A \,\Delta\, (A \,\Delta\, X) = A \,\Delta\, B$. Or, par associativité,
+$$
+\begin{aligned}
+A \,\Delta\, (A \,\Delta\, X) &= (A \,\Delta\, A) \,\Delta\, X \\
+&= \varnothing \,\Delta\, X = X
+\end{aligned}
+$$
+Donc nécessairement $X = A \,\Delta\, B$.
+:::
+
+::: etape Synthèse
+$A \,\Delta\, (A \,\Delta\, B) = (A \,\Delta\, A) \,\Delta\, B = \varnothing \,\Delta\, B = B$ : ce $X$ convient.
+:::
+
+::: resultat
+$A \,\Delta\, \varnothing = A$, $A \,\Delta\, A = \varnothing$, et l’équation $A \,\Delta\, X = B$ a une **unique** solution : $X = A \,\Delta\, B$.
+:::
+
+::: retenir
+Les indicatrices transforment les calculs sur les ensembles en calculs sur des fonctions à valeurs dans $\{0, 1\}$, où l’on dispose de toutes les règles de l’algèbre (et de $a^2 = a$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Si $A \cup B = A \cap B$ : $A \subset A \cup B = A \cap B \subset B$, et de même $B \subset A$.
+2. Pour $x \in B$ : si $x \in A$, $x \in A \cap C$ ; sinon $x \in A \cup C$ hors de $A$. Donc $B \subset C$, et symétriquement.
+3. Valeurs $0$ ou $1$ comparées point par point ; réunion par De Morgan.
+4. $A \,\Delta\, B$ : les éléments d’exactement un des deux ensembles ; $\mathbf{1}_{A \Delta B} = \mathbf{1}_A + \mathbf{1}_B - 2\,\mathbf{1}_A \mathbf{1}_B$.
+5. Les deux membres ont pour indicatrice $a + b + c - 2(ab + bc + ca) + 4abc$ : éléments d’un nombre impair des trois ensembles.
+6. $A \,\Delta\, \varnothing = A$, $A \,\Delta\, A = \varnothing$ ; unique solution $X = A \,\Delta\, B$.
+
+===
+
+=== Approfondissement - Images directes et réciproques : propriétés et caractérisations
+Id: 5582
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $f : E \to F$ une application, $A$ et $A'$ deux parties de $E$, $B$ et $B'$ deux parties de $F$.
+
+1. Montrer que $f(A \cup A') = f(A) \cup f(A')$ et que $f(A \cap A') \subset f(A) \cap f(A')$. Donner un exemple où cette dernière inclusion est stricte.
+2. Montrer que $f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B')$ et que $f^{-1}(F \setminus B) = E \setminus f^{-1}(B)$.
+3. Montrer que $A \subset f^{-1}\big(f(A)\big)$ et que $f\big(f^{-1}(B)\big) \subset B$.
+4. Montrer que $f$ est injective si et seulement si $f^{-1}\big(f(X)\big) = X$ pour toute partie $X$ de $E$.
+5. Montrer que $f$ est surjective si et seulement si $f\big(f^{-1}(Y)\big) = Y$ pour toute partie $Y$ de $F$.
+6. Montrer que $f$ est injective si et seulement si $f(X \cap X') = f(X) \cap f(X')$ pour toutes parties $X$, $X'$ de $E$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Image directe d’une réunion, d’une intersection
+
+::: methode
+On revient à la définition : $y \in f(A) \iff \exists x \in A,\ y = f(x)$.
+:::
+
+::: etape Réunion
+$y \in f(A \cup A')$ signifie : il existe $x \in A \cup A'$ tel que $y = f(x)$. Un tel $x$ est dans $A$ ou dans $A'$, donc cela équivaut à
+$$
+\begin{aligned}
+&\big(\exists x \in A,\ y = f(x)\big) \\
+\text{ou } &\big(\exists x \in A',\ y = f(x)\big),
+\end{aligned}
+$$
+c’est-à-dire à $y \in f(A) \cup f(A')$ : un « il existe » se distribue sur un « ou ».
+:::
+
+::: etape Intersection
+Soit $y \in f(A \cap A')$ : $y = f(x)$ avec $x \in A \cap A'$. Comme $x \in A$, $y \in f(A)$ ; comme $x \in A'$, $y \in f(A')$. Donc $y \in f(A) \cap f(A')$.
+:::
+
+::: etape Un exemple d’inclusion stricte
+Prenons $E = \{1, 2\}$, $F = \{a\}$, $f(1) = f(2) = a$, $A = \{1\}$ et $A' = \{2\}$. Alors $A \cap A' = \varnothing$, donc $f(A \cap A') = \varnothing$, alors que $f(A) \cap f(A') = \{a\} \cap \{a\} = \{a\}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f(A \cup A') = f(A) \cup f(A')$ et $f(A \cap A') \subset f(A) \cap f(A')$, l’inclusion pouvant être stricte : dans l’exemple, $\varnothing \subsetneq \{a\}$.
+:::
+
+::: attention
+« $\exists x$ » ne se distribue pas sur un « et » : $y$ peut avoir un antécédent dans $A$ et un **autre** dans $A'$, sans en avoir dans $A \cap A'$.
+:::
+
+## Question 2 : Image réciproque d’une intersection, d’un complémentaire
+
+::: methode
+L’image réciproque se calcule par équivalences, sans quantificateur : $x \in f^{-1}(B) \iff f(x) \in B$.
+:::
+
+::: etape Intersection
+Pour $x \in E$ : $x \in f^{-1}(B \cap B')$ signifie $f(x) \in B \cap B'$, c’est-à-dire « $f(x) \in B$ et $f(x) \in B'$ », c’est-à-dire « $x \in f^{-1}(B)$ et $x \in f^{-1}(B')$ ». Ainsi :
+$$f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B').$$
+:::
+
+::: etape Complémentaire
+$$
+\begin{aligned}
+x \in f^{-1}(F \setminus B) &\iff f(x) \notin B \\
+&\iff x \notin f^{-1}(B) \\
+&\iff x \in E \setminus f^{-1}(B)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$f^{-1}(B \cap B') = f^{-1}(B) \cap f^{-1}(B')$$
+$$f^{-1}(F \setminus B) = E \setminus f^{-1}(B)$$
+:::
+
+::: retenir
+L’image réciproque respecte **toutes** les opérations ($\cup$, $\cap$, complémentaire) ; l’image directe ne respecte que la réunion.
+:::
+
+## Question 3 : Deux inclusions toujours vraies
+
+::: methode
+On part d’un élément et on applique les définitions.
+:::
+
+::: etape $A \subset f^{-1}\big(f(A)\big)$
+Soit $x \in A$. Alors $f(x) \in f(A)$, ce qui signifie $x \in f^{-1}\big(f(A)\big)$.
+:::
+
+::: etape $f\big(f^{-1}(B)\big) \subset B$
+Soit $y \in f\big(f^{-1}(B)\big)$ : $y = f(x)$ avec $x \in f^{-1}(B)$, c’est-à-dire $f(x) \in B$. Donc $y \in B$.
+:::
+
+::: resultat
+$$A \subset f^{-1}\big(f(A)\big) \qquad f\big(f^{-1}(B)\big) \subset B$$
+:::
+
+L’inclusion $A \subset f^{-1}\big(f(A)\big)$ est stricte dès qu’un élément $x'$ hors de $A$ a la même image qu’un élément de $A$ (ce qui est impossible si $f$ est injective) :
+
+[IMAGE_2]
+
+## Question 4 : Caractérisation de l’injectivité par $f^{-1} \circ f$
+
+::: methode
+Sens direct : on prouve l’inclusion manquante. Réciproque : on applique l’hypothèse à un singleton.
+:::
+
+::: etape Sens $\Rightarrow$
+Supposons $f$ injective et soit $X \subset E$. Soit $x \in f^{-1}\big(f(X)\big)$ : $f(x) \in f(X)$, donc $f(x) = f(x')$ avec $x' \in X$. Par injectivité, $x = x' \in X$. Ainsi $f^{-1}\big(f(X)\big) \subset X$, et l’autre inclusion vient de la question 3.
+:::
+
+::: etape Sens $\Leftarrow$
+Supposons $f^{-1}\big(f(X)\big) = X$ pour toute partie $X$. Soient $x, x' \in E$ tels que $f(x) = f(x')$. Avec $X = \{x'\}$ : $f(x) = f(x') \in f\big(\{x'\}\big)$, donc
+$$x \in f^{-1}\Big(f\big(\{x'\}\big)\Big) = \{x'\},$$
+c’est-à-dire $x = x'$.
+:::
+
+::: resultat
+$f$ est injective si et seulement si $f^{-1}\big(f(X)\big) = X$ pour toute partie $X$ de $E$.
+:::
+
+## Question 5 : Caractérisation de la surjectivité par $f \circ f^{-1}$
+
+::: methode
+Sens direct : on prouve l’inclusion manquante. Réciproque : on applique l’hypothèse à $Y = F$.
+:::
+
+::: etape Sens $\Rightarrow$
+Supposons $f$ surjective et soit $Y \subset F$. Soit $y \in Y$ : il existe $x \in E$ tel que $f(x) = y$. Alors $f(x) \in Y$, donc $x \in f^{-1}(Y)$, et $y = f(x) \in f\big(f^{-1}(Y)\big)$. L’autre inclusion vient de la question 3.
+:::
+
+::: etape Sens $\Leftarrow$
+Avec $Y = F$ : $f^{-1}(F) = E$, donc $f(E) = f\big(f^{-1}(F)\big) = F$ : $f$ est surjective.
+:::
+
+::: resultat
+$f$ est surjective si et seulement si $f\big(f^{-1}(Y)\big) = Y$ pour toute partie $Y$ de $F$.
+:::
+
+## Question 6 : Caractérisation de l’injectivité par les intersections
+
+::: methode
+Sens direct : on prouve l’inclusion manquante de la question 1. Réciproque : par contraposée, avec deux singletons.
+:::
+
+::: etape Sens $\Rightarrow$
+Supposons $f$ injective. Soit $y \in f(X) \cap f(X')$ : $y = f(x)$ avec $x \in X$ et $y = f(x')$ avec $x' \in X'$. Par injectivité, $x = x'$, qui est donc dans $X \cap X'$ ; ainsi $y \in f(X \cap X')$. Avec la question 1, on a l’égalité.
+:::
+
+::: etape Sens $\Leftarrow$ par contraposée
+Supposons $f$ non injective : il existe $x \ne x'$ avec $f(x) = f(x')$. Pour $X = \{x\}$ et $X' = \{x'\}$ :
+$$f(X \cap X') = f(\varnothing) = \varnothing$$
+$$f(X) \cap f(X') = \{f(x)\}$$
+L’égalité est donc fausse pour ces deux parties.
+:::
+
+::: resultat
+$f$ est injective si et seulement si $f(X \cap X') = f(X) \cap f(X')$ pour toutes parties $X$, $X'$ de $E$.
+:::
+
+::: retenir
+L’exemple de la question 1 n’est pas un hasard : c’est **exactement** le défaut d’injectivité (deux éléments de même image) qui empêche l’égalité.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Par la définition de $f(A)$ ; inclusion stricte pour $f$ constante sur $\{1, 2\}$, $A = \{1\}$, $A' = \{2\}$ : $\varnothing \subsetneq \{a\}$.
+2. Par équivalences sur $f(x)$.
+3. $x \in A \Rightarrow f(x) \in f(A)$ ; $y = f(x)$ avec $f(x) \in B$.
+4. $\Rightarrow$ : $f(x) = f(x')$ avec $x' \in X$ donne $x \in X$ ; $\Leftarrow$ : prendre $X = \{x'\}$.
+5. $\Rightarrow$ : un antécédent de $y \in Y$ est dans $f^{-1}(Y)$ ; $\Leftarrow$ : prendre $Y = F$.
+6. $\Rightarrow$ : par injectivité, un antécédent commun ; $\Leftarrow$ : contraposée avec $X = \{x\}$, $X' = \{x'\}$.
+
+===
+
+=== Approfondissement - Composition, injections, surjections et bijections
+Id: 5583
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $E$, $F$, $G$ trois ensembles, $f : E \to F$ et $g : F \to G$ deux applications.
+
+1. Montrer que si $g \circ f$ est injective, alors $f$ est injective, et que si $g \circ f$ est surjective, alors $g$ est surjective.
+2. Construire un exemple où $g \circ f$ est bijective, alors que $f$ n’est pas surjective et $g$ n’est pas injective.
+3. Soit $u : E \to E$ une application telle que $u \circ u \circ u = u$. Montrer que $u$ est injective si et seulement si elle est surjective. Que vaut alors $u^{-1}$ ?
+4. Soit $\varphi : \mathbb{R} \setminus \{1\} \to \mathbb{R} \setminus \{1\}$, $x \mapsto \dfrac{x + 1}{x - 1}$. Vérifier que $\varphi$ est bien définie, calculer $\varphi \circ \varphi$, puis en déduire que $\varphi$ est bijective et déterminer $\varphi^{-1}$.
+5. Montrer que l’application $h : \mathbb{R} \to \left]-1\,;1\right[$, $x \mapsto \dfrac{x}{1 + |x|}$, est bien définie et bijective, et expliciter $h^{-1}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Ce que l’on peut déduire de $g \circ f$
+
+::: methode
+On revient aux définitions, en retenant que $f$ agit **en premier** : l’injectivité de $g \circ f$ renseigne sur $f$, sa surjectivité sur $g$.
+:::
+
+::: etape Injectivité de $f$
+Supposons $g \circ f$ injective. Soient $x, x' \in E$ tels que $f(x) = f(x')$. En appliquant $g$ : $g\big(f(x)\big) = g\big(f(x')\big)$, c’est-à-dire $(g \circ f)(x) = (g \circ f)(x')$. Par injectivité de $g \circ f$, $x = x'$.
+:::
+
+::: etape Surjectivité de $g$
+Supposons $g \circ f$ surjective. Soit $z \in G$ : il existe $x \in E$ tel que $g\big(f(x)\big) = z$. Alors $y = f(x)$ est un élément de $F$ tel que $g(y) = z$.
+:::
+
+::: resultat
+$g \circ f$ injective $\Rightarrow$ $f$ injective ; $g \circ f$ surjective $\Rightarrow$ $g$ surjective.
+:::
+
+## Question 2 : Un contre-exemple
+
+::: methode
+On cherche le plus petit exemple : un ensemble intermédiaire $F$ avec un élément « de trop », que $f$ n’atteint pas et que $g$ envoie au même endroit qu’un autre.
+:::
+
+::: etape Construction
+Soient $E = \{a\}$, $F = \{b, c\}$, $G = \{d\}$, $f(a) = b$ et $g(b) = g(c) = d$.
+- $g \circ f : E \to G$ envoie $a$ sur $d$ : c’est une bijection entre deux ensembles à un élément.
+- $f$ n’est pas surjective : $c$ n’a pas d’antécédent.
+- $g$ n’est pas injective : $g(b) = g(c)$ avec $b \ne c$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Avec $E = \{a\}$, $F = \{b, c\}$, $G = \{d\}$, $f(a) = b$ et $g(b) = g(c) = d$ : $g \circ f$ est bijective, $f$ n’est pas surjective, $g$ n’est pas injective.
+:::
+
+::: attention
+La question 1 ne dit **rien** de $g$ quand $g \circ f$ est injective, ni de $f$ quand $g \circ f$ est surjective : cet exemple le prouve.
+:::
+
+## Question 3 : Une application telle que $u \circ u \circ u = u$
+
+::: methode
+Dans les deux sens, on montre en fait que $u \circ u = \mathrm{Id}_E$, ce qui donne à la fois l’injectivité et la surjectivité.
+:::
+
+::: etape Si $u$ est injective
+Soit $x \in E$. L’hypothèse donne $u\Big(u\big(u(x)\big)\Big) = u(x)$, c’est-à-dire $u(y) = u(x)$ avec $y = u\big(u(x)\big)$ ; par injectivité, $y = x$, soit $u\big(u(x)\big) = x$. Ainsi $x = u\big(u(x)\big)$ admet l’antécédent $u(x)$ : $u$ est surjective.
+:::
+
+::: etape Si $u$ est surjective
+Soit $x \in E$ : il existe $a \in E$ tel que $x = u(a)$. Alors
+$$
+\begin{aligned}
+u\big(u(x)\big) &= u\Big(u\big(u(a)\big)\Big) \\
+&= u(a) = x
+\end{aligned}
+$$
+Donc $u \circ u = \mathrm{Id}_E$. Si $u(x) = u(x')$, alors $x = u\big(u(x)\big) = u\big(u(x')\big) = x'$ : $u$ est injective.
+:::
+
+::: resultat
+$u$ est injective si et seulement si elle est surjective ; elle est alors bijective, avec $u \circ u = \mathrm{Id}_E$, donc $u^{-1} = u$.
+:::
+
+## Question 4 : Une involution homographique
+
+::: methode
+Si $\varphi \circ \varphi = \mathrm{Id}$, le théorème de la bijection réciproque s’applique avec $g = \varphi$ : $\varphi$ est bijective et $\varphi^{-1} = \varphi$.
+:::
+
+::: etape $\varphi$ est bien définie
+Pour $x \ne 1$, le quotient existe. De plus, $\varphi(x) = 1$ équivaudrait à $x + 1 = x - 1$, soit $1 = -1$ : impossible. Donc $\varphi(x) \in \mathbb{R} \setminus \{1\}$.
+:::
+
+::: etape Calcul de $\varphi \circ \varphi$
+Pour $x \ne 1$ :
+$$
+\begin{aligned}
+\varphi(x) + 1 &= \frac{x + 1 + x - 1}{x - 1} = \frac{2x}{x - 1} \\
+\varphi(x) - 1 &= \frac{x + 1 - x + 1}{x - 1} = \frac{2}{x - 1}
+\end{aligned}
+$$
+donc
+$$
+\begin{aligned}
+\varphi\big(\varphi(x)\big) &= \frac{\varphi(x) + 1}{\varphi(x) - 1} \\
+&= \frac{2x}{x - 1} \times \frac{x - 1}{2} = x
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\varphi \circ \varphi = \mathrm{Id}_{\mathbb{R} \setminus \{1\}}$ : $\varphi$ est bijective et $\varphi^{-1} = \varphi$.
+:::
+
+## Question 5 : Une bijection de $\mathbb{R}$ sur $\left]-1\,;1\right[$
+
+::: methode
+On résout $h(x) = y$ pour $y \in \left]-1\,;1\right[$ ; la valeur absolue impose une disjonction de cas selon le signe, que l’on lit sur $y$ car $h(x)$ a le signe de $x$.
+:::
+
+::: etape $h$ est bien définie
+Pour tout réel $x$, $1 + |x| \gt 0$ et
+$$|h(x)| = \frac{|x|}{1 + |x|} \lt 1.$$
+Donc $h(x) \in \left]-1\,;1\right[$. De plus, $h(x)$ est du signe de $x$.
+:::
+
+::: etape Cas $y \ge 0$
+Un antécédent $x$ de $y$ est alors positif (sinon $h(x) \lt 0$), et
+$$
+\begin{aligned}
+\frac{x}{1 + x} = y &\iff x = y + xy \\
+&\iff x(1 - y) = y \\
+&\iff x = \frac{y}{1 - y}
+\end{aligned}
+$$
+ce qui a un sens car $y \lt 1$. Ce réel est bien positif : $y$ a un unique antécédent.
+:::
+
+::: etape Cas $y \lt 0$
+Un antécédent $x$ est alors strictement négatif, et
+$$
+\begin{aligned}
+\frac{x}{1 - x} = y &\iff x = y - xy \\
+&\iff x(1 + y) = y \\
+&\iff x = \frac{y}{1 + y}
+\end{aligned}
+$$
+ce qui a un sens car $y \gt -1$. Ce réel est bien strictement négatif : $y$ a un unique antécédent.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$h$ est bijective, et pour tout $y \in \left]-1\,;1\right[$ :
+$$h^{-1}(y) = \frac{y}{1 - |y|}.$$
+:::
+
+::: retenir
+Pour montrer qu’une application est bijective, résoudre $h(x) = y$ fait d’une pierre deux coups : l’existence de la solution donne la surjectivité, son unicité l’injectivité, et sa formule la réciproque.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Si $f(x) = f(x')$, alors $(g \circ f)(x) = (g \circ f)(x')$, donc $x = x'$ ; un antécédent $x$ de $z$ par $g \circ f$ donne l’antécédent $f(x)$ par $g$.
+2. $E = \{a\}$, $F = \{b, c\}$, $G = \{d\}$, $f(a) = b$, $g(b) = g(c) = d$.
+3. Dans les deux cas, $u \circ u = \mathrm{Id}_E$ ; $u$ est bijective et $u^{-1} = u$.
+4. $\varphi(x) \ne 1$ ; $\varphi \circ \varphi = \mathrm{Id}$, donc $\varphi$ est bijective et $\varphi^{-1} = \varphi$.
+5. $|h(x)| \lt 1$ ; unique antécédent $\frac{y}{1 - y}$ si $y \ge 0$, $\frac{y}{1 + y}$ si $y \lt 0$ : $h^{-1}(y) = \frac{y}{1 - |y|}$.
+
+===
+
+=== Type concours - Relations d’équivalence et relations d’ordre
+Id: 5584
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+## Partie A : relations d’équivalence
+
+1. On considère la relation $\mathcal{R}$ sur $E = \{1, 2, 3, 4, 5\}$ représentée par son graphe ci-dessous : une flèche de $x$ vers $y$ signifie $x\,\mathcal{R}\,y$ (une boucle en $x$ signifie $x\,\mathcal{R}\,x$, un trait à deux pointes une flèche dans chaque sens). Montrer que $\mathcal{R}$ est une relation d’équivalence et donner ses classes.
+
+[IMAGE_1]
+
+2. Soit $f : E \to F$ une application quelconque. On définit sur $E$ la relation $\mathcal{R}_f$ par $x\,\mathcal{R}_f\,y \iff f(x) = f(y)$. Montrer que $\mathcal{R}_f$ est une relation d’équivalence et que la classe de $x$ est $f^{-1}\big(\{f(x)\}\big)$.
+3. Sur $\mathbb{R}^2$, on pose $(x, y) \sim (x', y') \iff x^2 + y^2 = x'^2 + y'^2$. Montrer que $\sim$ est une relation d’équivalence et décrire géométriquement ses classes.
+4. Soit $c \gt 0$. Montrer que la congruence modulo $c$ ($x \equiv y\ [c] \iff \exists k \in \mathbb{Z},\ x - y = kc$) est une relation d’équivalence sur $\mathbb{R}$. On admet que tout réel $t$ possède une partie entière $\lfloor t \rfloor \in \mathbb{Z}$, telle que $\lfloor t \rfloor \le t \lt \lfloor t \rfloor + 1$. Montrer que chaque classe contient un et un seul élément de $\left[0\,;c\right[$.
+5. La relation $\mathcal{S}$ définie sur $\mathbb{R}$ par $x\,\mathcal{S}\,y \iff |x - y| \le 1$ est-elle une relation d’équivalence ?
+
+## Partie B : relations d’ordre
+
+6. Sur $\mathbb{N}^*$, on note $a \mid b$ lorsqu’il existe $k \in \mathbb{N}^*$ tel que $b = ka$.
+   - a) Montrer que $\mid$ est une relation d’ordre sur $\mathbb{N}^*$. Est-elle totale ?
+   - b) Représenter l’ordre sur l’ensemble $D_{12}$ des diviseurs de $12$ par un diagramme (de Hasse) : chaque nombre est placé au-dessus de ses diviseurs, et l’on relie $a$ à $b$ lorsque $a \mid b$, $a \ne b$, sans intermédiaire entre les deux.
+   - c) Montrer que $1$ est le plus petit élément de $(\mathbb{N}^*, \mid)$.
+   - d) Sur $\mathbb{Z}$, avec $k \in \mathbb{Z}$ dans la définition, la divisibilité est-elle une relation d’ordre ?
+7. Sur $\mathbb{R}^2$, on définit l’**ordre produit** par $(x, y) \preccurlyeq (x', y') \iff \big(x \le x' \text{ et } y \le y'\big)$. Montrer que c’est une relation d’ordre. Est-elle totale ?
+
+Étapes:
+<!-- optitab:1 -->
+## Partie A : relations d’équivalence
+
+## Question 1 : Lire un graphe de relation
+
+::: methode
+Sur le graphe : réflexive $\iff$ une boucle en chaque point ; symétrique $\iff$ chaque flèche a sa flèche retour ; transitive $\iff$ un chemin $x \to y \to z$ est toujours « raccourci » par une flèche $x \to z$.
+:::
+
+::: etape Réflexivité et symétrie
+Chacun des cinq éléments porte une boucle : $\mathcal{R}$ est réflexive. Tous les traits ont deux pointes : $\mathcal{R}$ est symétrique.
+:::
+
+::: etape Transitivité
+Les éléments $1$, $3$, $5$ sont reliés deux à deux, de même que $2$ et $4$, et aucun trait ne relie $\{1, 3, 5\}$ à $\{2, 4\}$. Si $x\,\mathcal{R}\,y$ et $y\,\mathcal{R}\,z$, alors $x$, $y$, $z$ sont dans le même groupe, donc $x\,\mathcal{R}\,z$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\mathcal{R}$ est une relation d’équivalence, de classes $\{1, 3, 5\}$ et $\{2, 4\}$ : c’est la relation « avoir la même parité ».
+:::
+
+## Question 2 : La relation « avoir la même image »
+
+::: methode
+Chaque propriété de $\mathcal{R}_f$ découle de la propriété correspondante de l’égalité dans $F$.
+:::
+
+::: etape Les trois propriétés
+- Réflexive : $f(x) = f(x)$.
+- Symétrique : si $f(x) = f(y)$, alors $f(y) = f(x)$.
+- Transitive : si $f(x) = f(y)$ et $f(y) = f(z)$, alors $f(x) = f(z)$.
+:::
+
+::: etape La classe de $x$
+$$
+\begin{aligned}
+y \in \mathrm{cl}(x) &\iff f(y) = f(x) \\
+&\iff f(y) \in \{f(x)\} \\
+&\iff y \in f^{-1}\big(\{f(x)\}\big)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathcal{R}_f$ est une relation d’équivalence et $\mathrm{cl}(x) = f^{-1}\big(\{f(x)\}\big)$ : les classes sont les ensembles d’antécédents des éléments de $f(E)$.
+:::
+
+::: retenir
+C’est le modèle de toutes les relations d’équivalence : « $x$ et $y$ ont la même valeur pour une certaine quantité » (même parité, même reste, même norme…).
+:::
+
+## Question 3 : Classes de $\sim$ dans le plan
+
+::: methode
+On reconnaît la relation de la question 2 pour une application bien choisie.
+:::
+
+::: etape Relation d’équivalence
+Avec $N : \mathbb{R}^2 \to \mathbb{R}$, $(x, y) \mapsto x^2 + y^2$, on a $(x, y) \sim (x', y') \iff N(x, y) = N(x', y')$ : c’est la relation $\mathcal{R}_N$, donc une relation d’équivalence.
+:::
+
+::: etape Description des classes
+Soit $M = (x, y)$ et $r = \sqrt{x^2 + y^2}$ sa distance à l’origine $O$. La classe de $M$ est l’ensemble des points $(x', y')$ tels que $x'^2 + y'^2 = r^2$ :
+- si $r \gt 0$, c’est le cercle de centre $O$ et de rayon $r$ ;
+- si $r = 0$, c’est le singleton $\{O\}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Les classes de $\sim$ sont les cercles de centre $O$ et de rayon $r \gt 0$, et le singleton $\{O\}$ : elles forment une partition du plan.
+:::
+
+## Question 4 : Congruence modulo $c$
+
+::: methode
+Les trois propriétés se vérifient en calculant les entiers $k$ ; pour l’existence d’un représentant dans $\left[0\,;c\right[$, on retranche à $x$ le bon multiple de $c$ ; pour l’unicité, on encadre la différence de deux représentants.
+:::
+
+::: etape Relation d’équivalence
+- Réflexive : $x - x = 0 \times c$.
+- Symétrique : si $x - y = kc$, alors $y - x = (-k)c$, avec $-k \in \mathbb{Z}$.
+- Transitive : si $x - y = kc$ et $y - z = \ell c$, alors $x - z = (k + \ell)c$, avec $k + \ell \in \mathbb{Z}$.
+:::
+
+::: etape Existence d’un représentant
+Soit $x \in \mathbb{R}$ et $q = \left\lfloor \frac{x}{c} \right\rfloor$. Posons $r = x - qc$. Comme $q \le \frac{x}{c} \lt q + 1$ et $c \gt 0$ : $qc \le x \lt qc + c$, donc $0 \le r \lt c$. Et $x - r = qc$ : $r \equiv x\ [c]$.
+:::
+
+::: etape Unicité
+Si $r$ et $r'$ sont dans $\left[0\,;c\right[$ et dans la même classe, alors $r - r' = kc$ avec $k \in \mathbb{Z}$, et $-c \lt r - r' \lt c$. Donc $-1 \lt k \lt 1$, d’où $k = 0$ et $r = r'$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+La congruence modulo $c$ est une relation d’équivalence ; la classe de $x$, $\{x + kc \mid k \in \mathbb{Z}\}$, contient un unique élément de $\left[0\,;c\right[$, à savoir $x - c\left\lfloor \frac{x}{c} \right\rfloor$.
+:::
+
+::: retenir
+Pour $c = 2\pi$ : tout réel a un unique représentant dans $\left[0\,;2\pi\right[$ modulo $2\pi$. C’est ce qui permet de repérer un point du cercle trigonométrique par un seul angle de $\left[0\,;2\pi\right[$.
+:::
+
+## Question 5 : « Être proche » n’est pas une équivalence
+
+::: methode
+Pour réfuter une propriété universelle, un contre-exemple explicite suffit.
+:::
+
+::: etape Ce qui marche
+$\mathcal{S}$ est réflexive ($|x - x| = 0 \le 1$) et symétrique ($|y - x| = |x - y|$).
+:::
+
+::: etape Ce qui ne marche pas
+$0\,\mathcal{S}\,1$ et $1\,\mathcal{S}\,2$, mais $|0 - 2| = 2 \gt 1$ : on n’a pas $0\,\mathcal{S}\,2$.
+:::
+
+::: resultat
+$\mathcal{S}$ n’est pas une relation d’équivalence : elle n’est pas transitive.
+:::
+
+## Partie B : relations d’ordre
+
+## Question 6 : La divisibilité
+
+::: methode
+Vérifier réflexivité, antisymétrie et transitivité sur la définition $b = ka$ ; pour l’antisymétrie, un produit d’entiers naturels non nuls égal à $1$ force chaque facteur à valoir $1$.
+:::
+
+::: etape a) Relation d’ordre partiel
+- Réflexive : $a = 1 \times a$.
+- Antisymétrique : si $b = ka$ et $a = \ell b$, alors $a = k\ell a$, donc $k\ell = 1$ (car $a \ne 0$), et comme $k, \ell \ge 1$, $k = \ell = 1$ : $a = b$.
+- Transitive : si $b = ka$ et $c = \ell b$, alors $c = (k\ell)a$.
+
+Elle n’est pas totale : $2$ ne divise pas $3$ et $3$ ne divise pas $2$.
+:::
+
+::: etape b) Diagramme de Hasse de $D_{12}$
+$D_{12} = \{1, 2, 3, 4, 6, 12\}$. On relie $1$–$2$, $1$–$3$, $2$–$4$, $2$–$6$, $3$–$6$, $4$–$12$ et $6$–$12$ ; par exemple, on ne relie pas $1$ à $4$, car $2$ s’intercale ($1 \mid 2 \mid 4$).
+:::
+
+[IMAGE_5]
+
+::: etape c) Plus petit élément
+Pour tout $n \in \mathbb{N}^*$, $n = n \times 1$, donc $1 \mid n$ : $1$ est le plus petit élément.
+:::
+
+::: etape d) Sur $\mathbb{Z}$
+$2 = (-1) \times (-2)$ et $-2 = (-1) \times 2$ : $-2 \mid 2$ et $2 \mid -2$, mais $2 \ne -2$. L’antisymétrie est en défaut.
+:::
+
+::: resultat
+La divisibilité est un ordre **partiel** sur $\mathbb{N}^*$, de plus petit élément $1$. Sur $\mathbb{Z}$, elle n’est pas antisymétrique : ce n’est pas une relation d’ordre.
+:::
+
+::: attention
+Dans le diagramme de Hasse, $4$ et $6$ ne sont pas reliés : ils ne sont pas comparables ($4 \nmid 6$ et $6 \nmid 4$). Un ordre partiel se voit à ces « branches » parallèles.
+:::
+
+## Question 7 : L’ordre produit sur $\mathbb{R}^2$
+
+::: methode
+Chaque propriété se déduit de la propriété correspondante de $\le$ sur chaque coordonnée.
+:::
+
+::: etape Relation d’ordre
+- Réflexive : $x \le x$ et $y \le y$.
+- Antisymétrique : si $x \le x'$, $y \le y'$, $x' \le x$ et $y' \le y$, alors $x = x'$ et $y = y'$.
+- Transitive : si $x \le x' \le x''$ et $y \le y' \le y''$, alors $x \le x''$ et $y \le y''$.
+:::
+
+::: etape Ordre non total
+$(0, 1)$ et $(1, 0)$ ne sont pas comparables : $(0, 1) \preccurlyeq (1, 0)$ exigerait $1 \le 0$, et $(1, 0) \preccurlyeq (0, 1)$ exigerait $1 \le 0$.
+:::
+
+[IMAGE_6]
+
+::: resultat
+L’ordre produit est une relation d’ordre partiel sur $\mathbb{R}^2$ : un point $(a, b)$ n’est comparable qu’aux points des quarts de plan « au-dessus à droite » et « au-dessous à gauche ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Boucles partout, traits à double sens, deux groupes reliés en interne : équivalence de classes $\{1, 3, 5\}$ et $\{2, 4\}$.
+2. Propriétés de l’égalité ; $\mathrm{cl}(x) = f^{-1}\big(\{f(x)\}\big)$.
+3. $\sim$ est $\mathcal{R}_N$ avec $N(x, y) = x^2 + y^2$ ; classes : cercles de centre $O$ et $\{O\}$.
+4. $k$ entiers ; représentant $x - c\left\lfloor \frac{x}{c} \right\rfloor$, unique car $|r - r'| \lt c$.
+5. Non : $0\,\mathcal{S}\,1$, $1\,\mathcal{S}\,2$ mais pas $0\,\mathcal{S}\,2$.
+6. Ordre partiel ($2$ et $3$ incomparables) ; Hasse : $1$–$2$, $1$–$3$, $2$–$4$, $2$–$6$, $3$–$6$, $4$–$12$, $6$–$12$ ; plus petit élément $1$ ; sur $\mathbb{Z}$, non ($2 \mid -2$, $-2 \mid 2$).
+7. Ordre (coordonnée par coordonnée), partiel : $(0, 1)$ et $(1, 0)$ incomparables.
+
+===
+
+=== Type concours - Bijections entre ensembles infinis et théorème de Cantor
+Id: 5585
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Ce problème montre que $\mathbb{N}$, $\mathbb{Z}$ et $\mathbb{N}^2$ peuvent être mis en bijection, mais qu’aucun ensemble n’est en bijection avec l’ensemble de ses parties.
+
+## Partie A : des bijections explicites
+
+1. On définit $f : \mathbb{N} \to \mathbb{Z}$ par $f(n) = \dfrac{n}{2}$ si $n$ est pair et $f(n) = -\dfrac{n + 1}{2}$ si $n$ est impair. Calculer $f(0), \dots, f(5)$, puis montrer que $f$ est bijective et expliciter $f^{-1}$.
+2. a) Montrer, par récurrence forte, que tout entier $n \ge 1$ s’écrit $n = 2^p(2q + 1)$ avec $(p, q) \in \mathbb{N}^2$.
+   b) Montrer que cette écriture est unique.
+   c) En déduire que $g : \mathbb{N}^2 \to \mathbb{N}$, $(p, q) \mapsto 2^p(2q + 1) - 1$, est bijective.
+
+## Partie B : le théorème de Cantor
+
+3. On pose $E = \{1, 2, 3\}$ et on considère l’application $\varphi : E \to \mathcal{P}(E)$ représentée ci-dessous : $\varphi(1) = \{1, 2\}$, $\varphi(2) = \varnothing$ et $\varphi(3) = \{1, 3\}$. On pose $D = \{x \in E \mid x \notin \varphi(x)\}$. Déterminer $D$ et vérifier que $D$ n’a pas d’antécédent par $\varphi$.
+
+[IMAGE_1]
+
+4. Soient maintenant $E$ un ensemble quelconque et $\varphi : E \to \mathcal{P}(E)$ une application. On pose encore $D = \{x \in E \mid x \notin \varphi(x)\}$. Montrer par l’absurde que $D$ n’a pas d’antécédent par $\varphi$. Énoncer le théorème obtenu.
+5. Montrer que $x \mapsto \{x\}$ est une injection de $E$ dans $\mathcal{P}(E)$. Conclure : $\mathbb{N}$ est-il en bijection avec $\mathbb{Z}$ ? avec $\mathbb{N}^2$ ? avec $\mathcal{P}(\mathbb{N})$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Partie A : des bijections explicites
+
+## Question 1 : Une bijection de $\mathbb{N}$ sur $\mathbb{Z}$
+
+::: methode
+Pour montrer que $f$ est bijective, on cherche, pour chaque $m \in \mathbb{Z}$, tous ses antécédents, en distinguant $n$ pair et $n$ impair.
+:::
+
+::: etape Premières valeurs
+$f(0) = 0$, $f(1) = -1$, $f(2) = 1$, $f(3) = -2$, $f(4) = 2$, $f(5) = -3$ : $f$ parcourt $\mathbb{Z}$ en zigzag.
+:::
+
+[IMAGE_2]
+
+::: etape Antécédents d’un entier $m$
+- Un entier pair $n = 2j$ ($j \in \mathbb{N}$) a pour image $j \ge 0$ : il est antécédent de $m$ si et seulement si $m \ge 0$ et $n = 2m$.
+- Un entier impair $n = 2j + 1$ ($j \in \mathbb{N}$) a pour image $-(j + 1) \le -1$ : il est antécédent de $m$ si et seulement si $m \le -1$ et $j = -m - 1$, c’est-à-dire $n = -2m - 1$.
+
+Ainsi, tout $m \in \mathbb{Z}$ a exactement un antécédent : $2m$ si $m \ge 0$, $-2m - 1$ si $m \le -1$.
+:::
+
+::: resultat
+$f$ est bijective, de réciproque
+$$f^{-1}(m) = \begin{cases} 2m & \text{si } m \ge 0 \\ -2m - 1 & \text{si } m \le -1 \end{cases}$$
+:::
+
+## Question 2 : L’écriture $n = 2^p(2q + 1)$
+
+::: methode
+Existence par récurrence forte (on divise par $2$ tant que c’est possible) ; unicité par parité ; la bijectivité de $g$ découle de l’existence et de l’unicité, appliquées à $n + 1$.
+:::
+
+::: etape a) Existence
+Pour $n \ge 1$, soit $P(n)$ : « il existe $(p, q) \in \mathbb{N}^2$ tel que $n = 2^p(2q + 1)$ ».
+- Initialisation : $1 = 2^0(2 \times 0 + 1)$.
+- Hérédité forte : soit $n \ge 1$ tel que $P(1), \dots, P(n)$ soient vraies. Si $n + 1$ est impair, $n + 1 = 2^0(2q + 1)$ avec $q = \frac{n}{2}$. Si $n + 1 = 2m$ est pair, alors $1 \le m \le n$, donc $m = 2^p(2q + 1)$, et $n + 1 = 2^{p+1}(2q + 1)$.
+:::
+
+::: etape b) Unicité
+Supposons $2^p(2q + 1) = 2^{p'}(2q' + 1)$ avec, par exemple, $p \lt p'$. En divisant par $2^p$ :
+$$2q + 1 = 2^{p' - p}(2q' + 1),$$
+un entier impair égal à un entier pair (car $p' - p \ge 1$) : c’est absurde. Donc $p = p'$, puis $2q + 1 = 2q' + 1$ et $q = q'$.
+:::
+
+::: etape c) Bijectivité de $g$
+Soit $n \in \mathbb{N}$. Résoudre $g(p, q) = n$ revient à résoudre $2^p(2q + 1) = n + 1$, avec $n + 1 \ge 1$ : d’après a) et b), cette équation a une solution $(p, q) \in \mathbb{N}^2$, et une seule. Quelques valeurs de $g(p, q)$ :
+
+| $g(p, q)$ | $q = 0$ | $q = 1$ | $q = 2$ |
+|---|---|---|---|
+| $p = 0$ | $0$ | $2$ | $4$ |
+| $p = 1$ | $1$ | $5$ | $9$ |
+| $p = 2$ | $3$ | $11$ | $19$ |
+| $p = 3$ | $7$ | $23$ | $39$ |
+
+La ligne $p = 0$ contient les entiers pairs, la ligne $p = 1$ les entiers de reste $1$ modulo $4$, etc. : chaque entier naturel apparaît une fois et une seule dans le tableau infini.
+:::
+
+::: resultat
+Tout entier $n \ge 1$ s’écrit de façon unique $2^p(2q + 1)$, et $g : (p, q) \mapsto 2^p(2q + 1) - 1$ est une bijection de $\mathbb{N}^2$ sur $\mathbb{N}$.
+:::
+
+::: attention
+Dans l’hérédité, on applique l’hypothèse à $m = \frac{n + 1}{2}$, et non à $n$ : c’est pour cela qu’une récurrence **forte** est nécessaire.
+:::
+
+## Partie B : le théorème de Cantor
+
+## Question 3 : Le cas d’un ensemble à trois éléments
+
+::: methode
+On teste, pour chaque $x \in E$, si $x$ appartient à sa propre image $\varphi(x)$.
+:::
+
+::: etape Calcul de $D$
+- $1 \in \varphi(1) = \{1, 2\}$, donc $1 \notin D$.
+- $2 \notin \varphi(2) = \varnothing$, donc $2 \in D$.
+- $3 \in \varphi(3) = \{1, 3\}$, donc $3 \notin D$.
+:::
+
+::: etape $D$ n’a pas d’antécédent
+$D = \{2\}$ n’est égal à aucune des trois images $\{1, 2\}$, $\varnothing$, $\{1, 3\}$. Plus précisément, $D$ diffère de chaque $\varphi(x)$ « en $x$ » : $D$ contient $x$ si et seulement si $\varphi(x)$ ne le contient pas.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$D = \{2\}$, qui n’a pas d’antécédent par $\varphi$ : $\varphi$ n’est pas surjective.
+:::
+
+## Question 4 : Le cas général
+
+::: methode
+On suppose qu’un élément $a$ vérifie $\varphi(a) = D$, puis on se demande si $a$ appartient à $D$ : les deux réponses mènent à une contradiction (disjonction de cas dans un raisonnement par l’absurde).
+:::
+
+::: etape Hypothèse absurde
+Supposons qu’il existe $a \in E$ tel que $\varphi(a) = D$.
+:::
+
+::: etape Premier cas : $a \in D$
+Par définition de $D$, $a \notin \varphi(a)$. Or $\varphi(a) = D$ : $a \notin D$. Contradiction.
+:::
+
+::: etape Second cas : $a \notin D$
+Alors $a \notin \varphi(a)$ (puisque $\varphi(a) = D$) ; par définition de $D$, cela signifie $a \in D$. Contradiction.
+:::
+
+::: resultat
+$D$ n’a pas d’antécédent par $\varphi$. **Théorème de Cantor** : pour tout ensemble $E$, il n’existe aucune surjection (donc aucune bijection) de $E$ sur $\mathcal{P}(E)$.
+:::
+
+::: retenir
+L’ensemble $D$ est construit pour « contredire » chaque $\varphi(x)$ sur l’élément $x$ lui-même : c’est l’**argument diagonal** de Cantor (1891).
+:::
+
+## Question 5 : Comparer les infinis
+
+::: methode
+L’injectivité se vérifie sur la définition ; pour les bijections, on rassemble les résultats des deux parties.
+:::
+
+::: etape Une injection de $E$ dans $\mathcal{P}(E)$
+Si $\{x\} = \{x'\}$, alors $x \in \{x'\}$, donc $x = x'$ : l’application $x \mapsto \{x\}$ est injective.
+:::
+
+::: etape Bilan pour $\mathbb{N}$
+- $\mathbb{N}$ est en bijection avec $\mathbb{Z}$ (question 1) et avec $\mathbb{N}^2$ (question 2, par $g^{-1}$).
+- $\mathbb{N}$ n’est pas en bijection avec $\mathcal{P}(\mathbb{N})$ (question 4 avec $E = \mathbb{N}$), alors qu’il s’injecte dans $\mathcal{P}(\mathbb{N})$.
+:::
+
+::: resultat
+$\mathbb{N}$ est en bijection avec $\mathbb{Z}$ et avec $\mathbb{N}^2$, mais pas avec $\mathcal{P}(\mathbb{N})$ : l’ensemble des parties de $\mathbb{N}$ est « strictement plus gros » que $\mathbb{N}$.
+:::
+
+::: attention
+Pour un ensemble infini, « avoir une partie stricte en bijection avec lui » est possible : $\mathbb{N}$ et l’ensemble des entiers pairs sont en bijection par $n \mapsto 2n$. L’intuition des ensembles finis ne s’applique pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $0, -1, 1, -2, 2, -3$ ; $f$ est bijective, $f^{-1}(m) = 2m$ si $m \ge 0$, $-2m - 1$ si $m \le -1$.
+2. a) Récurrence forte (cas $n + 1$ impair, ou $n + 1 = 2m$ avec $m \le n$) ; b) si $p \lt p'$, impair $=$ pair ; c) $g(p, q) = n \iff 2^p(2q + 1) = n + 1$ : une unique solution.
+3. $D = \{2\}$, différent de $\{1, 2\}$, $\varnothing$, $\{1, 3\}$.
+4. $a \in D \Rightarrow a \notin D$ et $a \notin D \Rightarrow a \in D$ : aucune surjection de $E$ sur $\mathcal{P}(E)$ (théorème de Cantor).
+5. $x \mapsto \{x\}$ est injective ; $\mathbb{N}$ est en bijection avec $\mathbb{Z}$ et $\mathbb{N}^2$, pas avec $\mathcal{P}(\mathbb{N})$.
+
+===
+

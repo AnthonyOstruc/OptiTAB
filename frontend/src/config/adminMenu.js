@@ -19,12 +19,20 @@ import {
   Squares2X2Icon,
   TagIcon,
   TicketIcon,
-  UserGroupIcon
+  UserGroupIcon,
+  UsersIcon
 } from '@heroicons/vue/24/outline'
 
 export const ADMIN_ACCUEIL = '/admin'
 
 export const ADMIN_SECTIONS = [
+  {
+    titre: 'Élèves',
+    items: [
+      { label: 'Suivi des élèves', description: 'Voir le travail d’un élève et corriger ses exercices.', to: '/professeur', icon: UsersIcon },
+      { label: 'Professeurs', description: 'Ouvrir l’espace professeur à une autre personne.', to: '/admin/professeurs', icon: AcademicCapIcon }
+    ]
+  },
   {
     titre: 'Contenus',
     items: [

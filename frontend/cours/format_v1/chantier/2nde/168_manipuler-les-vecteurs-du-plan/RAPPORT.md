@@ -93,3 +93,15 @@
 ### Contrôles
 - `verif_168.py` : 195 contrôles OK (aucun calcul modifié).
 - `verifier_notion.py --navigateur` : **OK, 0 problème**. `controle_apercu.mjs` avec captures : aucun problème ; capture téléphone de 1966 (étapes, nouvelle figure) regardée.
+
+## Reprise des schémas — 17/11 15 h 25
+Vérifié : une figure dans chaque partie du cours et dans chaque exercice ; aucun ajout
+
+## Passe finale — 18/11 11 h 07
+Tous les calculs refaits (coordonnées, normes, Chasles, déterminants, parallélogrammes, milieux) : aucun résultat faux. 4 erreurs fréquentes ajoutées (1957, 1960, 1961, 1965). 2 figures reprises : étiquette u+v collée au pointillé (1966), D collé à [BC] (1958). 31 figures relues.
+
+## Audit programme de Seconde 2026 — 26/11 17 h 04 → 17 h 16 (10 exercices au plus)
+- Cours (cours_224, 14 066 car., 7 figures) : vecteur déplacement / position, représentants (translation signalée hors programme 2026) ; somme à partir d’une même origine (règle du parallélogramme) ; autres caractérisations du milieu ; **combinaison de deux vecteurs non colinéaires** (propriété, exemple w = 2u + v, figure n168_combinaison) ; **proportionnalité des coordonnées** ; partie VI « Méthodes et erreurs fréquentes » (vrai/faux, choisir une méthode) ; À retenir mis à jour. Fiche_138 mise à jour.
+- Exercices : 10 (2 Découverte, 5 Entraînement, 2 Problème, 1 DS). Nouveaux : **7203** QCM automatismes (7 questions, figure n168_qcm_colineaires), **7204** DS (carré ABCD, milieu, alignement, figure n168_ds). Une erreur fréquente par question, un À retenir par exercice ; EF déplacées dans 1965 et 1957.
+- Retirés de la base (règle des 10 exercices) : 1956, 1967, 1963, 1961, 1960, 1959 — sauvegarde sauvegardes/retirer_exercices_168_20261126-171355.json.
+- Contrôles : verif_168 1 516 contrôles (dont verif_vecteurs.py et verif_ajouts_20261126.py, 30 contrôles), controle_pedagogie conforme, MathJax 1 245 formules 0 erreur, aperçu téléphone propre, controle_base OK (10 exercices, cours 224 : 7 images). Import 2026-11-26T17:15:08.

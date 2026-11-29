@@ -302,7 +302,7 @@ def lieu(u, xr, yr, gx, gy, A, B, cercles, noms=None, O=True):
         f.cercle(O, r, st)
         if lb:
             P = (O[0] + r * math.cos(math.radians(ang)), O[1] + r * math.sin(math.radians(ang)))
-            f.lab(P, lb, ang, 0.1, "otGreenDark" if "Green" in st else "otNavy")
+            f.lab(P, lb, ang, 0.1, "otGreenDark" if "Green" in st else ("otOrange!85!black" if "Orange" in st else "otNavy"))
     f.seg(A, B, "geoTrait")
     noms = noms or ("$A$", "$B$", "$I$")
     for p in (A, B):
@@ -752,3 +752,123 @@ for nom, corrige in (("n2_triangle", False), ("n2_corrige", True)):
     f.pt(I, col); f.lab(I, "$I$", 37, 0.15, col)
     f.cote_seg(A, B, "$6$", -1); f.cote_seg(A, C, "$4$", 1)
     FIGURES[nom] = f.tikz()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+import math as _m158
+
+
+def _q158(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def signe_produit_scalaire():
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    cas = [(50, r"angle aigu", r"$\vec{u} \cdot \vec{v} > 0$", "otGreenDark"),
+           (90, r"angle droit", r"$\vec{u} \cdot \vec{v} = 0$", "otNavy"),
+           (135, r"angle obtus", r"$\vec{u} \cdot \vec{v} < 0$", "otOrange!85!black")]
+    for i, (ang, nom, sig, c) in enumerate(cas):
+        ox = i * 3.4
+        L = 1.6
+        vx, vy = L * _m158.cos(_m158.radians(ang)), L * _m158.sin(_m158.radians(ang))
+        s.append(r"\draw[otNavy,line width=1.2pt,-{Stealth[length=2.6mm]}] (%s,0) -- (%s,0);" % (_q158(ox), _q158(ox + L)))
+        s.append(r"\draw[otOrange!85!black,line width=1.2pt,-{Stealth[length=2.6mm]}] (%s,0) -- (%s,%s);" % (_q158(ox), _q158(ox + vx), _q158(vy)))
+        s.append(r"\node[anchor=north,text=otNavy] at (%s,-.08) {$\vec{u}$};" % _q158(ox + L * .75))
+        s.append(r"\node[anchor=%s,text=otOrange!85!black] at (%s,%s) {$\vec{v}$};" % ("south west" if ang < 90 else ("west" if ang == 90 else "south east"), _q158(ox + vx * 1.02), _q158(vy * 1.02)))
+        if ang == 90:
+            s.append(r"\draw[otNavy,line width=.6pt] (%s,0) -- (%s,.22) -- (%s,.22);" % (_q158(ox + .22), _q158(ox + .22), _q158(ox)))
+        else:
+            s.append(r"\draw[%s,line width=.8pt] (%s,0) arc[start angle=0,end angle=%d,radius=.45];" % (c, _q158(ox + .45), ang))
+        s.append(r"\node[anchor=north,text=otInk,font=\small] at (%s,-.55) {%s};" % (_q158(ox + .6), nom))
+        s.append(r"\node[anchor=north,text=%s] at (%s,-.95) {%s};" % (c, _q158(ox + .6), sig))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def ortho_grille(u, v, extra):
+    ux = .5
+    xs = [0, u[0], v[0]]
+    ys = [0, u[1], v[1]]
+    x0, x1 = min(xs) - 1, max(xs) + 1
+    y0, y1 = min(ys) - 1, max(ys) + 1
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round]" % (ux, ux),
+         r"\draw[otRule,line width=.35pt] (%d,%d) grid (%d,%d);" % (x0, y0, x1, y1),
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (%d,0) -- (%s,0);" % (x0, _q158(x1 + .4)),
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,%d) -- (0,%s);" % (y0, _q158(y1 + .4)),
+         r"\draw[otNavy,line width=1.3pt,-{Stealth[length=2.6mm]}] (0,0) -- (%d,%d);" % u,
+         r"\draw[otOrange,line width=1.3pt,-{Stealth[length=2.6mm]}] (0,0) -- (%d,%d);" % v]
+    nu, nv = _m158.hypot(*u), _m158.hypot(*v)
+    a = .55 / ux * .5
+    p1 = (a * u[0] / nu, a * u[1] / nu)
+    p2 = (a * v[0] / nv, a * v[1] / nv)
+    s.append(r"\draw[otGreenDark,line width=.8pt] (%s,%s) -- (%s,%s) -- (%s,%s);" % tuple(_q158(t) for t in (p1[0], p1[1], p1[0] + p2[0], p1[1] + p2[1], p2[0], p2[1])))
+    s += extra
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_signe_scalaire"] = signe_produit_scalaire()
+FIGURES["cours_ortho_repere"] = ortho_grille((2, -1), (3, 6), [
+    r"\node[anchor=north,text=otNavy,fill=white,inner sep=1pt] at (2.2,-1.15) {$\vec{u}\,(2\,;-1)$};",
+    r"\node[anchor=west,text=otOrange!85!black,fill=white,inner sep=1pt] at (3.2,6) {$\vec{v}\,(3\,;6)$};",
+    r"\node[anchor=west,text=otGreenDark,align=left] at (4.6,2.5) {$2 \times 3 + (-1) \times 6 = 0$\\vecteurs orthogonaux};"])
+FIGURES["ex1394_q1_corrige"] = ortho_grille((3, 4), (-4, 3), [
+    r"\node[anchor=west,text=otNavy,fill=white,inner sep=1pt] at (3.2,4) {$\vec{u}\,(3\,;4)$};",
+    r"\node[anchor=east,text=otOrange!85!black,fill=white,inner sep=1pt] at (-4.2,3) {$\vec{v}\,(-4\,;3)$};",
+    r"\node[anchor=north,text=otGreenDark,align=center] at (0,-1.4) {$3 \times (-4) + 4 \times 3 = 0$ : orthogonaux};"])
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : carré ABCD de côté 4, vecteurs AB et AC (énoncé), projection de C sur (AB) (corrigé)
+for nom, corrige in (("n158_flash_carre", False), ("n158_flash_proj", True)):
+    f = Fig(0.75)
+    A, B, C, D = (0, 0), (4, 0), (4, 4), (0, 4)
+    f.poly([A, B, C, D])
+    if corrige:
+        f.seg(A, B, "otGreenDark,line width=2.4pt,line cap=butt")
+        f.droit(B, C, A, "otMuted", 0.26)
+    f.vect(A, B, "otNavy")
+    f.vect(A, C, "otOrange!85!black")
+    for p in (A, B, C, D):
+        f.pt(p)
+    f.lab(A, "$A$", 225); f.lab(B, "$B$", -45); f.lab(C, "$C$", 45); f.lab(D, "$D$", 135)
+    f.cote_seg(D, C, "$4$", 1, 0.16)
+    if corrige:
+        f.note((2, -0.75), r"projeté de $C$ sur $(AB)$ : $B$, donc $\overrightarrow{AB} \cdot \overrightarrow{AC} = AB^2 = 16$", "north")
+    FIGURES[nom] = f.tikz()
+
+# Corrigé 1395, question 1 : ‖u‖ = 5, ‖v‖ = 3, angle π/3 ; projection de v sur la direction de u
+f = Fig(0.8)
+O, U = (0, 0), (5, 0)
+V = (1.5, 1.5 * RAC(3))
+H = (1.5, 0)
+f.seg(O, H, "otGreenDark,line width=2.4pt,line cap=butt")
+f.seg(V, H, "guide")
+f.droit(H, V, U, "otMuted", 0.22)
+f.vect(O, U, "otNavy")
+f.vect(O, V, "otOrange!85!black")
+f.arc(O, U, V, 0.75, "otGreenDark", r"$\frac{\pi}{3}$", 0.36)
+f.pt(O); f.pt(H, "otGreenDark")
+f.lab(O, "$O$", 225); f.lab(H, "$H$", -90, 0.17, "otGreenDark")
+f.lab(U, r"$\vec{u}$", -40, 0.16, "otNavy")
+f.lab(V, r"$\vec{v}$", 70, 0.14, "otOrange!85!black")
+f.note((2.5, -0.85), r"$OH = 3 \cos\frac{\pi}{3} = 1{,}5$ et $\vec{u} \cdot \vec{v} = 5 \times 1{,}5 = 7{,}5$", "north")
+FIGURES["n158_c1395"] = f.tikz()
+
+# Corrigé 1396, question 5 : parallélogramme construit sur u et v, diagonales u + v et u − v
+f = Fig(0.72)
+O, A, C = (0, 0), (4, 0), (1.2, 3)
+B = (5.2, 3)
+f.poly([O, A, B, C], "otMuted,line width=.6pt")
+f.vect(O, A, "otNavy")
+f.vect(O, C, "otOrange!85!black")
+f.vect(O, B, "otGreenDark")
+f.vect(C, A, "otRed")
+for p in (O, A, B, C):
+    f.pt(p)
+f.lab((2, 0), r"$\vec{u}$", -90, 0.14, "otNavy")
+f.lab((0.6, 1.5), r"$\vec{v}$", 160, 0.14, "otOrange!85!black")
+f.lab(B, r"$\vec{u} + \vec{v}$", 0, 0.15, "otGreenDark")
+f.texte((2.15, 2.2), r"$\vec{u} - \vec{v}$", "south west", "otRed")
+f.note((2.6, -0.75), r"$\|\vec{u} + \vec{v}\|^2 + \|\vec{u} - \vec{v}\|^2 = 2\left(\|\vec{u}\|^2 + \|\vec{v}\|^2\right)$", "north")
+FIGURES["n158_c1396"] = f.tikz()

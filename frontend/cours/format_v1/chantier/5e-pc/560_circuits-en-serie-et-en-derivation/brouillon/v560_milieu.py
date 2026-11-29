@@ -1,0 +1,80 @@
+TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2
+import importlib.util
+import json as js_
+
+spec_ = importlib.util.spec_from_file_location("fig560", ICI / "figures" / "figures.py")
+FM = importlib.util.module_from_spec(spec_)
+spec_.loader.exec_module(FM)
+PLAN_ = js_.loads((ICI / "figures" / "plan.json").read_text(encoding="utf-8"))
+F_ = FM.FIGURES
+
+# ---------------------------------------------------------------- consignes 5e
+ok(9000 <= len(COURS) <= 12500, f"cours de 5e : 9 000 à 12 500 caractères ({len(COURS)})")
+ok(COURS.count("[IMAGE_") >= 8, "cours : au moins 8 figures")
+BLOCS_ = [b for b in EXOS.split("\n===\n") if "Id: " in b]
+ok(len(BLOCS_) == 10, "10 exercices")
+ENONCES_ = [b.split("Énoncé:")[1].split("Étapes:")[0] for b in BLOCS_]
+CORRIGES_ = [b.split("Étapes:")[1] for b in BLOCS_]
+for k_, bloc_ in enumerate(BLOCS_):
+    id_ = re.search(r"Id: (\S+)", bloc_).group(1)
+    ok(len(re.findall(r"\[IMAGE_\d+\]", CORRIGES_[k_])) >= 2, f"{id_} : au moins deux images dans le corrigé")
+    ok(len(list(PLAN_["exercices"].values())[k_]) == len(set(re.findall(r"\[IMAGE_\d+\]", bloc_))), f"{id_} : plan et images alignés")
+ok(all(n in F_ and F_[n] for v in PLAN_["exercices"].values() for n in v), "toutes les figures du plan existent")
+ok(all(n in PLAN_["alt"] for v in list(PLAN_["exercices"].values()) + list(PLAN_["cours"].values()) + list(PLAN_["fiches"].values()) for n in v), "textes de remplacement")
+ok(len(PLAN_["cours"]["562"]) == COURS.count("[IMAGE_"), "cours : plan et images alignés")
+ok(len(PLAN_["fiches"]["500"]) == FICHE.count("[IMAGE_"), "fiche : plan et images alignés")
+
+# niveau 5e : observations qualitatives, sans grandeurs ni lois (4e)
+for mot_ in (r"intensité", r"\btensions?\b", r"\bampères?\b", r"ampèremètre", r"voltmètre", r"\bohms?\b", r"\bloi\b", r"\blois\b", r"additivité",
+             r"unicité", r"électrons?", r"\batomes?\b", r"Type brevet", r"\bforces?\b", r"chimique", r"\bvolts?\b"):
+    ok(re.search(mot_, TOUT) is None, f"niveau 5e : pas de « {mot_} »")
+for nom_, fig_ in F_.items():
+    ok(re.search(r"intensité|ampère|tension|\$I\b|\$U\b", fig_) is None, f"{nom_} : aucune grandeur de 4e dans la figure")
+
+# ---------------------------------------------------------------- modèle (lampes identiques, même pile)
+ok(FM.eclats_serie(1) == [2] and FM.eclats_serie(2) == [1, 1] and FM.eclats_serie(6) == [1] * 6, "série : normal seule, faible à plusieurs")
+ok(FM.eclats_serie(2, grillee=0) == [0, 0] and FM.eclats_serie(6, grillee=2) == [0] * 6, "série : une lampe grillée éteint tout")
+ok(FM.eclats_serie(2, ferme=False) == [0, 0], "série : boucle ouverte, tout éteint")
+ok(FM.eclats_deriv([True, True]) == [2, 2] and FM.eclats_deriv([True, True], grillees=(0,)) == [0, 2], "dérivation : normal ; la lampe grillée seule éteinte")
+ok(FM.eclats_deriv([True, True], principal=False) == [0, 0], "dérivation : interrupteur principal ouvert, tout éteint")
+attendu5_ = {("K1",): [0, 0], ("K2",): [0, 2], ("K3",): [2, 0], ("K2", "K3"): [0, 0]}
+ok({c: FM.etats5(c) for c in FM.CAS5} == attendu5_, "ex5 : états des lampes pour chaque interrupteur ouvert")
+ok("$L_1$ et $L_2$ s’éteignent." in CORRIGES_[4] and "$L_1$ s’éteint, $L_2$ reste allumée." in CORRIGES_[4]
+   and "$L_2$ s’éteint, $L_1$ reste allumée." in CORRIGES_[4] and "Les deux lampes sont éteintes." in CORRIGES_[4], "ex5 : corrigé conforme au modèle")
+ok(F_["ex5_cor"].count("{allumée}") == 2 and F_["ex5_cor"].count("{éteinte}") == 6, "ex5 : tableau (2 allumées, 6 éteintes)")
+
+# ---------------------------------------------------------------- éclats dessinés = éclats du modèle
+R1_, R2_ = FM.RAY1, FM.RAY2
+ATT_ = {"c_serie_deriv": (8, 8), "c_grillee": (0, 4), "c_guirlande": (0, 0), "c_eclat": (8, 12), "c_ordre": (8, 0), "c_interrupteur": (0, 4), "c_maison": (0, 4),
+        "ex1_cor": (12, 12), "ex3_cor": (0, 0), "ex3_cor2": (0, 4), "ex4_cor": (8, 12), "ex5_cor2": (0, 4), "ex6_cor": (4, 0), "ex6_cor2": (0, 4),
+        "ex6_cor3": (0, 4), "ex7_cor": (0, 0), "ex7_cor2": (0, 20), "ex8_cor": (0, 4), "ex8_cor2": (0, 0), "ex9_cor": (0, 4), "ex9_cor2": (0, 4),
+        "ex10_cor": (0, 8), "ex10_cor2": (8, 0)}
+for nom_, (r1_, r2_) in ATT_.items():
+    ok((F_[nom_].count(R1_), F_[nom_].count(R2_)) == (r1_, r2_), f"{nom_} : {r1_ // 4} lampe(s) faible(s), {r2_ // 4} normale(s)")
+for nom_ in [n for n in F_ if n.startswith("en")]:
+    ok(F_[nom_].count(R1_) + F_[nom_].count(R2_) == 0 and "grillée" not in F_[nom_], f"{nom_} : aucun état ni panne dans l’énoncé")
+ok(sum(FM.eclats_serie(FM.N_GUIRL)) == FM.N_GUIRL and F_["ex7_cor2"].count(R2_) == 4 * (FM.N_GUIRL - 1), "ex7 : 5 lampes sur 6 allumées en dérivation")
+
+# ---------------------------------------------------------------- nœuds : seulement dans les montages en dérivation
+NOEUD_ = "circle (0.07)"
+for nom_, n_ in (("c_serie_deriv", 2), ("en1_circuits", 4), ("ex1_cor", 4), ("en3_grillee", 2), ("ex3_cor", 0), ("ex3_cor2", 2), ("en9_jouet", 0),
+                 ("ex9_cor", 2), ("ex10_cor", 2), ("ex10_cor2", 0), ("ex6_cor", 0), ("ex6_cor2", 2), ("ex6_cor3", 2), ("c_guirlande", 0)):
+    ok(F_[nom_].count(NOEUD_) == n_, f"{nom_} : {n_} nœud(s)")
+for n_ in FM.NOEUDS2:
+    x_, y_ = FM.PTS2[n_]
+    ok(f"({x_:.3f},{y_:.3f}) circle (0.07)" in F_["en2_noeuds"], f"ex2 : {n_} est bien un nœud du schéma")
+for n_ in set(FM.PTS2) - set(FM.NOEUDS2):
+    x_, y_ = FM.PTS2[n_]
+    ok(f"({x_:.3f},{y_:.3f}) circle (0.07)" not in F_["en2_noeuds"], f"ex2 : {n_} n’est pas un nœud")
+ok("Les nœuds sont B et D." in CORRIGES_[1], "ex2 : corrigé des nœuds")
+ok({n: m for n, (m, _) in FM.CIRC1.items()} == {"A": "serie", "B": "deriv", "C": "serie", "D": "deriv"} and "A : une boucle, montage en série." in CORRIGES_[0]
+   and "D : deux boucles, montage en dérivation." in CORRIGES_[0], "ex1 : montages")
+
+# ---------------------------------------------------------------- textes cohérents
+ok("$L_2$ s’éteint aussi." in CORRIGES_[2] and "$L_2$ reste allumée, avec le même éclat." in CORRIGES_[2], "ex3 : lampe grillée")
+ok("Les lampes de a et de c brillent autant (normalement) ; celles de b brillent moins (faiblement)." in CORRIGES_[3], "ex4 : classement")
+ok("Elles brillent faiblement, toutes avec le même éclat." in CORRIGES_[6], "ex7 : six lampes en série, éclat faible")
+ok("Boîte 1 : les lampes sont en dérivation." in CORRIGES_[9] and "Boîte 2 : les lampes sont en série." in CORRIGES_[9], "ex10 : boîtes")
+ok(all(m not in F_["en10_boites"] for m in ("série", "dérivation")) and F_["en10_boites"].count("{?}") == 2, "ex10 : montages cachés dans l’énoncé")
+ok(all(m not in F_["en1_circuits"] for m in ("série", "dérivation")) and "boucle" not in F_["en1_circuits"], "ex1 : réponses absentes de l’énoncé")
+ok("nœud" not in F_["en2_noeuds"] and "branche" not in F_["en2_noeuds"], "ex2 : réponses absentes de l’énoncé")

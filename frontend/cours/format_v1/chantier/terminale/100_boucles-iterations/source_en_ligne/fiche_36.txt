@@ -1,109 +1,90 @@
-Titre: Résumé : Boucles et Itérations en Python
+Titre: Résumé : Algorithmes du programme de Terminale
 
 <!-- optitab:1 -->
 ::: objectifs
-Retenir l'essentiel : la fonction `range`, les boucles `for` et `while`, les accumulateurs, l'algorithme de seuil, `break` et `continue`, les boucles imbriquées. Programme de Terminale.
+L'essentiel des algorithmes du programme de Terminale : suites, dichotomie, Newton, rectangles, seuils, simulations, dénombrement.
 :::
 
-## I. La fonction `range`
+## I. Suites : terme, somme, seuil
 
-`range(a, b)` produit les entiers de $a$ à $b-1$ : la borne $b$ est **exclue** et il y a $b-a$ valeurs.
-
-| Instruction | Valeurs produites |
+| Objectif | Structure |
 |---|---|
-| `range(5)` | $0$, $1$, $2$, $3$, $4$ |
-| `range(2, 6)` | $2$, $3$, $4$, $5$ |
-| `range(1, 10, 3)` | $1$, $4$, $7$ |
-| `range(10, 0, -2)` | $10$, $8$, $6$, $4$, $2$ |
-
-## II. Les deux boucles
-
-::: definition Boucle bornée `for`
-Le bloc indenté est répété pour chaque valeur de `range` : le nombre de tours est connu.
+| terme $u_n$ | `for` : $n$ applications de la récurrence |
+| somme $u_0 + \dots + u_n$ | `for` de $n + 1$ tours, accumulateur à $0$ |
+| plus petit $n$ tel que $u_n \gt A$ | `while u <= A:` et un compteur |
 
 ```python
-for i in range(1, 4):
-    print(i, i**2)
+def seuil(A):
+    n = 0
+    u = 1
+    while u <= A:
+        u = 0.8 * u + 2
+        n = n + 1
+    return n
+
+print(seuil(9))
 ```
 
 ```console
-1 1
-2 4
-3 9
+10
 ```
+
+[IMAGE_1]
+
+::: attention Suite majorée
+Ici $u_n \lt 10$ pour tout $n$ (récurrence) : `seuil(10)` ne s'arrête jamais. On vérifie toujours que le seuil sera dépassé.
 :::
 
-::: definition Boucle non bornée `while`
-Le bloc est répété **tant que** la condition est vraie ; la condition est testée avant chaque tour.
+## II. Résoudre $f(x) = 0$
 
-```python
-n = 1
-while n < 100:
-    n = 2 * n
-print(n)
-```
-
-```console
-128
-```
+::: methode Dichotomie
+Tant que $b - a \gt e$ : $m = \dfrac{a + b}{2}$ ; si $f(a) \times f(m) \le 0$, alors $b \leftarrow m$, sinon $a \leftarrow m$. Après $n$ tours, l'amplitude est $\dfrac{b - a}{2^n}$.
 :::
 
-## III. Accumulateur et seuil
-
-::: methode Accumulateur
-1. Initialiser avant la boucle : $0$ pour une somme, $1$ pour un produit.
-2. Mettre à jour à chaque tour.
-3. Utiliser après la boucle.
-
-```python
-s = 0
-for k in range(1, 11):
-    s = s + k
-print(s)
-```
-
-```console
-55
-```
+::: formule
+$$\text{Newton :}\quad x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
 :::
 
-::: methode Algorithme de seuil
-Plus petit $n$ tel que $1{,}5^n \gt 100$ : on répète **tant que** $u \le 100$, en comptant les tours.
+Newton converge beaucoup plus vite, à condition de partir près de la solution et que $f'(x_n) \neq 0$.
 
-```python
-u = 1
-n = 0
-while u <= 100:
-    u = 1.5 * u
-    n = n + 1
-print(n)
-```
+## III. Intégrale : méthode des rectangles
 
-```console
-12
-```
+Avec $h = \dfrac{b - a}{n}$ et $x_k = a + kh$ :
 
-Vérification : $n \gt \dfrac{\ln(100)}{\ln(1{,}5)} \approx 11{,}36$, donc $n = 12$.
-:::
+$$
+\begin{aligned}
+S &= h \sum_{k=0}^{n-1} f(x_k) \quad \text{(à gauche)} \\
+s &= h \sum_{k=1}^{n} f(x_k) \quad \text{(à droite)}
+\end{aligned}
+$$
 
-## IV. Contrôler et imbriquer
+[IMAGE_2]
 
-| Instruction | Effet |
-|---|---|
-| `break` | sort immédiatement de la boucle |
-| `continue` | passe directement au tour suivant |
-| boucles imbriquées | $n$ tours à l'extérieur, $p$ à l'intérieur : bloc intérieur exécuté $n \times p$ fois |
+Si $f$ est décroissante : $s \le \displaystyle\int_a^b f(x)\,\mathrm{d}x \le S$ ; inversé si $f$ est croissante.
 
-## V. Les pièges à éviter
+## IV. Seuils : algorithme puis logarithme
 
-::: attention Les 5 erreurs classiques
-1. Écrire `range(1, n)` pour aller jusqu'à $n$ : il faut `range(1, n + 1)`.
-2. Initialiser l'accumulateur dans la boucle : il est remis à zéro à chaque tour.
-3. Se tromper d'indentation : seul le bloc indenté est répété.
-4. Oublier les deux-points `:` après `for …` ou `while …`.
-5. Écrire une condition de `while` qui reste toujours vraie : boucle infinie.
-:::
+- L'algorithme donne le plus petit entier qui convient ; le calcul le démontre.
+- $q^n \lt \varepsilon$ avec $0 \lt q \lt 1$ : $n \gt \dfrac{\ln(\varepsilon)}{\ln(q)}$ (le sens change, car $\ln(q) \lt 0$).
 
-::: remarque Réflexe
-Nombre de tours connu → `for`. Sinon → `while`, en vérifiant que la condition finira par devenir fausse.
+## V. Probabilités
+
+- Succès de probabilité $p$ : le test `random() < p`.
+- Loi $\mathcal{B}(n\,;p)$ : somme de $n$ épreuves de Bernoulli indépendantes.
+- $P(X = k) = \dbinom{n}{k}\,p^k\,(1 - p)^{n-k}$, avec `comb(n, k)` pour $\dbinom{n}{k}$.
+- Fréquence : un compteur divisé par le nombre $N$ d'expériences.
+- `seed(2026)` fixe la graine : la simulation donne toujours le même résultat.
+- Loi des grands nombres : la fréquence d'un échantillon se rapproche de $p$ quand sa taille augmente.
+
+## VI. Dénombrement
+
+- Triangle de Pascal : chaque ligne commence et finit par $1$ ; les autres nombres sont `L[k] + L[k + 1]`, la somme de deux voisins de la ligne précédente.
+- Parties à $2$ éléments : deux boucles, `j` allant de `i + 1` à `len(E) - 1` ; il y en a $\dbinom{n}{2}$.
+
+::: attention Les pièges
+1. Condition du `while` : le **contraire** de la condition cherchée.
+2. Diviser par $\ln(q) \lt 0$ change le sens de l'inégalité.
+3. Dichotomie : on garde la moitié où $f$ change de signe.
+4. Rectangles : `range(n)` à gauche, `range(1, n + 1)` à droite.
+5. Sans `seed`, une simulation change à chaque exécution.
 :::

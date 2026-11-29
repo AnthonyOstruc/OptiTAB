@@ -22,3 +22,12 @@
 
 ## Remarques pour l’orchestrateur
 - Type « Type brevet » : 1 exercice (2115, Id conservé, type changé dans le titre) pour suivre la progression demandée dans FILE_3E.
+
+## Reprise des schémas — 17/11 14 h 13
+1 schéma au cours (partie III) : 3/2 ÷ 1/4 = 6 (on range six quarts dans trois demis). Exercices de calcul (étages, priorités, simplifications) : pas de schéma utile
+
+## Passe finale — 18/11 09 h 34
+21 exercices, tous les calculs refaits (58 contrôles + recalcul manuel), aucun résultat faux. 1 égalité fausse d'erreur fréquente réécrite en mots (2107 « D = (2/3 − 1/4) × 8/3 »). Schéma 2114 : fraction 3/5 collée à « 15 voix » → espacée. 23 schémas relus.
+
+## Transition texte → images — 29/11 17 h 42
+Dosage 3e atteint : 0,31 image par question, 60 % des énoncés illustrés, 8 figures au cours. Méthode, étapes et erreur fréquente à chaque question ; 4 « À retenir ». Retiré car en double : 2113 (même méthode que 2112). 20 exercices. Contrôles : 58 + 111.

@@ -419,3 +419,52 @@ if __name__ == "__main__":
     for g, t in zip(GRAINES, _TRAJ):
         print(g, min(f for _, f in t), max(f for _, f in t),
               sum(abs(f - 0.5) >= 1 / sqrt(0.2 * n) for n, f in t if n >= 80), t[-1])
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def concentration_fn():
+    from math import comb
+    W, Hmax = 7.0, 1.7
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for j, n in enumerate((10, 100)):
+        oy = -j * 2.6
+        dens = [comb(n, k) * 0.5 ** n * n for k in range(n + 1)]
+        top = 8.0
+        larg = W / n * (.7 if n == 10 else .85)
+        for k, d in enumerate(dens):
+            if d < 1e-3:
+                continue
+            x = W * k / n
+            fond, bord = ("otGreen!50", "otGreenDark") if abs(k / n - .5) < .051 else ("otNavy!35", "otNavy")
+            s.append(r"\fill[%s] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (fond, x - larg / 2, oy, x + larg / 2, oy + d / top * Hmax))
+        s.append(r"\draw[otMuted,line width=.6pt] (0,%.2f) -- (%.2f,%.2f);" % (oy, W, oy))
+        for t in (0, .25, .5, .75, 1):
+            s.append(r"\draw[otMuted,line width=.5pt] (%.3f,%.2f) -- (%.3f,%.2f);" % (W * t, oy - .07, W * t, oy + .07))
+            s.append(r"\node[anchor=north,text=otMuted,font=\small] at (%.3f,%.2f) {$%s$};" % (W * t, oy - .08, ("%g" % t).replace(".", "{,}")))
+        s.append(r"\node[anchor=west,text=otNavy] at (%.2f,%.2f) {$n = %d$ lancers};" % (W + .25, oy + .8, n))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,-3.25) {loi de la fréquence $F_n$ de « pile » : en vert, les valeurs à moins de $0{,}05$ de $0{,}5$\\plus $n$ est grand, plus $F_n$ se concentre autour de $0{,}5$};" % (W / 2 + .7))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_concentration_fn"] = concentration_fn()
+
+
+# ---------------------------------------------------------------- reprise 26/11 : 823 (vrai ou faux), affirmation 4
+FIGURES["ex823_divise4"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, axis lines=left, width=7.3cm, height=4.6cm, xmin=0, xmax=560, ymin=0, ymax=0.33,
+  xtick={100,200,300,400,500}, xticklabels={$100$,$200$,$300$,$400$,$500$},
+  ytick={0.0625,0.25}, yticklabels={$0{,}0625$,$0{,}25$},
+  xlabel={$n$},
+  every axis x label/.style={at={(rel axis cs:1,0)},anchor=west,font=\normalsize,text=otMuted},
+  xticklabel style={anchor=north,yshift=-2.5pt}]
+  \addplot[otNavy,line width=1pt,domain=80:540,samples=120] {25/x};
+  \draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] (axis cs:0,0.25) -- (axis cs:100,0.25) -- (axis cs:100,0);
+  \draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] (axis cs:0,0.0625) -- (axis cs:400,0.0625) -- (axis cs:400,0);
+  \fill[otOrange] (axis cs:100,0.25) circle (2.3pt);
+  \fill[otGreenDark] (axis cs:400,0.0625) circle (2.3pt);
+  \node[anchor=west,text=otNavy] at (axis cs:190,0.2) {$y=\dfrac{25}{n}$};
+  \node[anchor=west,text=otGreenDark] at (axis cs:300,0.135) {$n\times4$ : majorant $\div 4$};
+\end{axis}
+\end{tikzpicture}"""

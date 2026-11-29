@@ -995,7 +995,7 @@ def ex2987_corrige2():
     F.cercle(O, 2.5, "otGreenDark,line width=.95pt")
     for (p, q) in ((R_, S_), (R_, T_)):
         m = lerp(p, q, 0.5)
-        d = direc(p, q) + 90
+        d = direc(m, O)  # vers le centre O
         F.seg(pol(m, -0.6, d), pol(m, dist(m, O) + 1.0, d), "rep,line width=.8pt")
         F.tick(p, m, 1 if p == R_ and q == S_ else 2, NA)
         F.tick(m, q, 1 if p == R_ and q == S_ else 2, NA)
@@ -1004,7 +1004,7 @@ def ex2987_corrige2():
     F.tick(S_, O, 3, VE)
     F.tick(O, T_, 3, VE)
     F.pts({"R": R_, "S": S_, "T": T_}, {"R": 225, "S": 300, "T": 135})
-    F.pt(O, "O", 30, coul=VE, d=0.2)
+    F.pt(O, "O", 45, coul=VE, d=0.32)
     DONNEES["ex2987_RST"] = {"R": R_, "S": S_, "T": T_, "O": O}
     return F.code()
 
@@ -1071,7 +1071,7 @@ def ex2982_mediane():
     F.lcote(B, M, "45 m", A, t=0.62)
     F.lcote(M, C, "45 m", A)
     F.pts({"A": A, "B": B, "C": C}, {"A": 90, "B": 200, "C": 340})
-    F.pt(H, "H", 120, d=0.16)
+    F.pt(H, "H", 135, d=0.3)
     F.pt(M, "M", 290, coul=VE, d=0.16)
     return F.code()
 

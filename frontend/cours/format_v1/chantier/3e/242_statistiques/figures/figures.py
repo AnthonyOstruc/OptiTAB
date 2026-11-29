@@ -365,3 +365,21 @@ def joueurs():
 
 
 FIGURES["ex2337_corrige"] = figure(joueurs())
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cumul_cours():
+    w0, w, h = 2.1, .95, .8
+    s = tableau([("Note", ["$6$", "$8$", "$10$", "$12$", "$16$"]),
+                 ("Effectif", ["$2$", "$3$", "$6$", "$5$", "$4$"]),
+                 (r"Effectif\\cumulé", ["$2$", "$5$", "$11$", "$16$", "$20$"])],
+                w0=w0, w=w, h=h, fs=11, vert_lignes=(2,))
+    for k, e in enumerate([3, 6, 5, 4]):
+        x1, x2 = w0 + (k + .5) * w, w0 + (k + 1.5) * w
+        s.append(r"\draw[otGreenDark,line width=.7pt,-{Stealth[length=1.6mm]}] (%.3f,%.3f) to[out=-50,in=-130] (%.3f,%.3f);" % (x1 + .1, -3 * h - .08, x2 - .1, -3 * h - .08))
+        s.append(r"\node[text=otGreenDark,font=\small,anchor=north] at (%.3f,%.3f) {$+%d$};" % ((x1 + x2) / 2, -3 * h - .3, e))
+    s.append(r"\node[txt,text=otGreenDark,anchor=north west,align=left] at (0,%.3f) {on ajoute l'effectif suivant ; le dernier effectif cumulé\\est l'effectif total : $20$ élèves};" % (-3 * h - .75))
+    return figure(s)
+
+
+FIGURES["cours_cumul"] = cumul_cours()

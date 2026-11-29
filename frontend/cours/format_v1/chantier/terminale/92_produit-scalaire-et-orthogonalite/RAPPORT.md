@@ -68,3 +68,19 @@ Les 7 exercices signalés « rappels de Première en géométrie plane » ne tra
 
 ### Pour l’orchestrateur
 - La notion s’appelle encore « Produit scalaire et orthogonalité » en base : intitulé officiel « Orthogonalité et distances dans l’espace » (déjà celui du cours) — à renommer en base.
+
+## Reprise des schémas — 17/11 17 h 34
+Vérifié : figure dans chaque partie et chaque exercice ; aucun ajout
+
+## Audit des types du bac — 25/11
+
+- 1107 (vecteur normal) : 2 → **4 questions** — Q3 appartenance d’un point au plan, Q4 projeté orthogonal de $M(9;-4;7)$ (c’est $A$, car $\overrightarrow{AM} = \vec n$) et distance $\sqrt{138}$ + schéma `n1107_projete`.
+- 1105 (cube) : 2 → **5 questions** — Q3 angle $\widehat{CAG} \approx 35,3°$, Q4 $(AG) \perp (BDE)$, Q5 volume de $ABDE$ ($\frac16$) puis distance de $A$ au plan $(BDE)$ par les volumes ($\frac{\sqrt3}{3}$) + schéma `ex1105_bde`.
+- 982 (plan médiateur) : « Problème » → **« Type bac »** ; ordre : 5 Découverte, 2 Entraînement, 2 Problème, 2 Type bac. 1108 : parties 1, 2, 3 titrées (numérotation lisible par le contrôle).
+- 38 erreurs fréquentes ajoutées, 5 attentions renommées, 8 « À retenir » ajoutés (11/11).
+- Cours : partie V « Méthodes du bac » (volume d’un tétraèdre + schéma `cours_volume`, exemple volume → distance → aire, aire par le sinus, vrai ou faux) → 14 350 caractères.
+- 10 formules trop larges découpées (distance $AB$ en bloc, développement de 1105, vecteurs de 1108). verif_produit_scalaire.py complété (182 égalités) ; verif_92.py : 2 045 contrôles.
+
+## Renfort du 26/11 (10 h 31)
+- 982 complété : titre « Type bac - Plan médiateur, projeté orthogonal et distance », questions 7 (projeté de O sur le plan, OH = √6/2, figure n982_projete_O) et 8 (MA² − MB² = 4(x + 2y − z − 3), côté du plan médiateur), « À retenir » enrichi ; verif_92 : 2 145 contrôles.
+- 1108 : « \theta » abîmé par une tabulation (en ligne aussi) réparé avec outils/reparer_tabulations.py (sauvegarde outils/sauvegarde_tabulations_20261126-101453.json ; mêmes réparations dans les cours 139 et 284 de 6e).

@@ -90,3 +90,25 @@ Modèles : les notions de 3e finies (`chantier/3e/`), en particulier 244 Pythago
 - 11 h 20 : 286 IMPORTÉ → 16/18 ; plus rien à lancer (289, 290 en cours).
 - 11 h 35 : 290 IMPORTÉ → 17/18 ; reste 289 en cours.
 - **FIN 4e — 2026-11-04, 11 h 54 : 18/18 notions en v1 en production.** Aucun agent ne tourne. Suite : 5e sur GO (max 10 exercices/chapitre).
+
+## Reprise des schémas (consigne du 17/11 : schémas partout où c’est nécessaire, cours et corrigés)
+- 17/11 12 h 48 : **249 Calculer avec les nombres relatifs — reprise des schémas en ligne** (4e 1/18). Suivant : 251.
+- 17/11 12 h 52 : **251 Fractions et nombres premiers — reprise des schémas en ligne** (4e 2/18). Suivant : 252.
+- 17/11 12 h 57 : **252 Puissances et notation scientifique — reprise des schémas en ligne** (4e 3/18). Suivant : 254.
+- 17/11 13 h 02 : **254 Carrés et racines carrées — reprise des schémas en ligne** (4e 4/18). Suivant : 255.
+- 17/11 13 h 06 : **255 Calcul littéral et distributivité — reprise des schémas en ligne** (4e 5/18). Suivant : 256.
+- 17/11 13 h 10 : **256 Équations et résolution de problèmes — reprise des schémas en ligne** (4e 6/18). Suivant : 257.
+- 17/11 13 h 14 : **257 Proportionnalité et pourcentages — reprise des schémas en ligne** (4e 7/18). Suivant : 258.
+- 17/11 13 h 19 : **258 Grandeurs composées et unités — reprise des schémas en ligne** (4e 8/18). Suivant : 259.
+- 17/11 13 h 23 : **259 Relier des grandeurs et lire des graphiques — reprise des schémas en ligne** (4e 9/18). Suivant : 260.
+- 17/11 13 h 28 : **260 Statistiques et diagrammes — reprise des schémas en ligne** (4e 10/18). Suivant : 281.
+- 17/11 13 h 33 : **281 Probabilités — reprise des schémas en ligne** (4e 11/18). Suivant : 282.
+- 17/11 13 h 35 : **282 Construire et comparer des triangles — reprise des schémas en ligne** (4e 12/18). Suivant : 283.
+- 17/11 13 h 35 : **283 Théorème de Pythagore — reprise des schémas en ligne** (4e 13/18). Suivant : 286.
+- 17/11 13 h 38 : **286 Théorème de Thalès (triangles emboîtés) — reprise des schémas en ligne** (4e 14/18). Suivant : 287.
+- 17/11 13 h 42 : **287 Cosinus dans le triangle rectangle — reprise des schémas en ligne** (4e 15/18). Suivant : 288.
+- 17/11 13 h 46 : **288 Translations, agrandissements et réductions — reprise des schémas en ligne** (4e 16/18). Suivant : 289.
+- 17/11 13 h 48 : **289 Pyramides, cônes et volumes — reprise des schémas en ligne** (4e 17/18). Suivant : 290.
+- 17/11 13 h 48 : **290 Algorithmique et programmation — reprise des schémas en ligne** (4e 18/18). Suivant : 3e.
+
+**REPRISE DES SCHÉMAS DE LA 4e TERMINÉE (17/11 13 h 48)** : 18/18 vérifiés question par question ; ajouts en ligne dans 249, 251, 252, 254 à 260, 281, 286, 287, 288 ; 282, 283, 289, 290 déjà complets.

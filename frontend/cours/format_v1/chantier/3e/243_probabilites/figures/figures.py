@@ -264,11 +264,16 @@ FIGURES["urne_10"] = urne([("otRed", 5, "$5$ boules rouges"), ("otNavy", 3, "$3$
 def roue(n, R=1.7, verts=()):
     import math
     L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    # décalage d'un demi-secteur : la flèche désigne le milieu d'un secteur, jamais une limite
+    # (toutes les couleurs d'abord, puis tous les rayons : aucun rayon à moitié recouvert)
     for k in range(n):
-        a = 90 - k * 360 / n
+        a = 90 + 180 / n - k * 360 / n
         b = a - 360 / n
         fond = "otGreen!30" if (k + 1) in verts else ("otSky" if k % 2 == 0 else "white")
         L.append(r"\fill[%s] (0,0) -- (%.2f:%.2f) arc[start angle=%.2f,end angle=%.2f,radius=%.2f] -- cycle;" % (fond, a, R, a, b, R))
+    for k in range(n):
+        a = 90 + 180 / n - k * 360 / n
+        b = a - 360 / n
         L.append(r"\draw[otNavy,line width=.8pt] (0,0) -- (%.2f:%.2f);" % (a, R))
         m = (a + b) / 2
         col = "otGreenDark" if (k + 1) in verts else "otNavy"
@@ -319,3 +324,33 @@ FIGURES["frequences_piece"] = courbe_frequence(simulation(0.5, 2000, 11), 0.5, r
 FIGURES["frequences_tiers"] = courbe_frequence(simulation(1 / 3, 2000, 5), 1 / 3, r"probabilité $1/3$", 2000,
                                                [(0.2, "0{,}2"), (0.3, "0{,}3"), (0.4, "0{,}4"), (0.5, "0{,}5")],
                                                0.15, 0.55, "fréquence du succès")
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+_PIPS_DE = {1: [(0, 0)], 2: [(-1, 1), (1, -1)], 3: [(-1, 1), (0, 0), (1, -1)],
+            4: [(-1, 1), (1, 1), (-1, -1), (1, -1)], 5: [(-1, 1), (1, 1), (0, 0), (-1, -1), (1, -1)],
+            6: [(-1, 1), (1, 1), (-1, 0), (1, 0), (-1, -1), (1, -1)]}
+
+
+def de_contraire():
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    c = 0.9
+    ordre = [2, 4, 6, 1, 3, 5]
+    for i, k in enumerate(ordre):
+        x = i * (c + 0.28) + (0.6 if i >= 3 else 0)
+        fond, bord = ("otGreen!30", "otGreenDark") if k % 2 == 0 else ("otOrange!25", "otOrange!85!black")
+        L.append(r"\draw[fill=%s,draw=%s,line width=1.2pt,rounded corners=2.5pt] (%.2f,0) rectangle (%.2f,%.2f);" % (fond, bord, x, x + c, c))
+        for a, b in _PIPS_DE[k]:
+            L.append(r"\fill[%s] (%.3f,%.3f) circle (0.08);" % (bord, x + c / 2 + a * 0.24, c / 2 + b * 0.24))
+    w3 = 3 * c + 2 * 0.28
+    x2 = 3 * (c + 0.28) + 0.6
+    L.append(r"\draw[decorate,decoration={brace,amplitude=5pt,mirror},otGreenDark,line width=.8pt] (0,-0.15) -- (%.2f,-0.15);" % w3)
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%.2f,-0.45) {$A$ : « pair »};" % (w3 / 2))
+    L.append(r"\draw[decorate,decoration={brace,amplitude=5pt,mirror},otOrange!85!black,line width=.8pt] (%.2f,-0.15) -- (%.2f,-0.15);" % (x2, x2 + w3))
+    L.append(r"\node[anchor=north,text=otOrange!85!black,align=center] at (%.2f,-0.45) {non $A$ : « impair »};" % (x2 + w3 / 2))
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,-1.05) {« obtenir $1$ » est dans non $A$ : il est incompatible avec $A$ ;\\« obtenir $2$ » est dans $A$ : il n'est pas incompatible avec $A$};" % ((x2 + w3) / 2))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["cours_de_contraire"] = de_contraire()

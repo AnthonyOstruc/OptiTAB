@@ -470,7 +470,7 @@ def droite_param(points, hors=None, s=1.0):
     for t, nom, txt, st in points:
         f.point(P(t), st)
         f.label(P(t), nom, n=len(nom) // 3 + 1, pref=110)
-        f.label(P(t), txt, n=len(txt) // 2, style="eNote", h=0.36, pref=-70)
+        f.label(P(t), txt, n=len(txt) // 2 + 2, style="eNote", h=0.4, pref=-65, r=0.14)
     if hors:
         q = (P(1.55)[0] - 0.25, P(1.55)[1] + 1.0)
         f.point(q, "ptO")
@@ -621,3 +621,106 @@ def fig_985(avec_delta):
 
 FIGURES["n985_confondues"] = fig_985(False)
 FIGURES["n985_paralleles"] = fig_985(True)
+
+
+# ================================================================ AUDIT DES TYPES DU BAC (25/11)
+# cours VII : le plan x + z = 3/2 coupe le cube suivant un rectangle ; il coupe l'arête [EF] en son milieu M
+# (t = 1/2), mais la droite (AB) en N (t = 3/2), hors de l'arête [AB]
+S1 = es.sommets_pave(1, 1, 1)
+f = es.Fig(3.6)
+rect = [(0.5, 0, 1), (0.5, 1, 1), (1, 1, 0.5), (1, 0, 0.5)]
+f.fill(rect, "eSection")
+es.pave(f, S1, leger=True)
+for a, b, sty in ((0, 1, "eRep"), (1, 2, "eRepC"), (2, 3, "eRep"), (3, 0, "eRep")):
+    f.ligne([rect[a], rect[b]], sty, dessus=True)
+Nq = (1.5, 0, 0)
+f.ligne([S1["B"], Nq], "eDroiteO", dessus=True)
+f.point(Nq, "ptO"); f.label(Nq, "$N$", style="eLblO", pref=-60)
+Mq = (0.5, 0, 1)
+f.point(Mq, "ptV"); f.label(Mq, "$M$", style="eLblV", pref=110)
+FIGURES["cours_section_param"] = f.tikz()
+
+
+# ================================================================ FIGURES D'ÉNONCÉ (26/11) : les données seules
+def fig_donnees(points=(), vecteurs=(), s=0.62, marge=0.8):
+    """Repère (O ; x, y, z), points repérés par leurs chemins de coordonnées (pointillés), vecteurs donnés."""
+    f = es.Fig(s)
+    tout = [q for _, q in points] + [o for _, o, _ in vecteurs] + [es.add(o, c) for _, o, c in vecteurs] + [(0, 0, 0)]
+    mins = [min(q[i] for q in tout) for i in range(3)]
+    maxs = [max(q[i] for q in tout) for i in range(3)]
+    for i, nom in enumerate("xyz"):
+        a = [0, 0, 0]; b = [0, 0, 0]
+        a[i] = min(mins[i], 0) - (0.4 if mins[i] < 0 else 0)
+        b[i] = max(maxs[i], 0) + marge
+        f.vec(tuple(a), tuple(b), "eAxe")
+        f.label(tuple(b), f"${nom}$", style="eLblM", pref={"x": 0, "y": 30, "z": 90}[nom], r=0.04)
+    f.point((0, 0, 0), "ptM")
+    f.label((0, 0, 0), "$O$", style="eLblM", pref=200)
+    for nom, (x, y, z) in points:
+        f.ligne([(x, 0, 0), (x, y, 0)], "eGuide")
+        f.ligne([(0, y, 0), (x, y, 0)], "eGuide")
+        if z:
+            f.ligne([(x, y, 0), (x, y, z)], "eGuide")
+        f.point((x, y, z))
+        f.label((x, y, z), f"${nom}$", pref=60)
+    for nom, o, c in vecteurs:
+        f.vec(o, es.add(o, c), "eVecV")
+        f.label(es.add(o, c), nom, n=2, h=0.5, style="eLblV", pref=60, r=0.06)
+    return f.tikz()
+
+
+FIGURES["e984_enonce"] = fig_donnees(points=[("A", (1, 2, -3))], vecteurs=[(r"$\vec{u}$", (1, 2, -3), (2, -1, 4))], s=0.6)
+FIGURES["e992_enonce"] = fig_donnees(points=[("A", (1, 0, 2)), ("B", (3, 1, 0)), ("C", (2, -1, 3))], s=0.8)
+
+# 986 : plan P passant par A, de vecteur normal n (schéma, sans échelle)
+f = es.Fig(1.0)
+plan_horizontal(f, 5.0, 3.0)
+A_, N_ = (2.0, 1.3, 0), (2.0, 1.3, 1.8)
+f.vec(A_, N_, "eVecV")
+f.angle_droit(A_, (3.0, 1.3, 0), N_, 0.3, "eAngleV")
+f.point(A_)
+f.label(A_, r"$A(1\,;2\,;-1)$", n=8, pref=-30)
+f.label(N_, r"$\vec{n}\begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}$", n=3, h=1.1, style="eLblV", pref=0)
+FIGURES["e986_enonce"] = f.tikz()
+
+# 983 : droite du plan passant par A(3 ; -2), de vecteur directeur u(1 ; 2)
+FIGURES["e983_enonce"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=5.6cm, height=5.6cm, xmin=-0.8, xmax=6.2, ymin=-3.6, ymax=3.6,
+  xtick={1,2,3,4,5}, ytick={-3,-2,-1,1,2,3}, xlabel={$x$}, ylabel={$y$}]
+  \draw[otGreenDark,line width=1.3pt,-{Stealth[length=2.7mm,width=2.1mm]}] (axis cs:3,-2) -- (axis cs:4,0);
+  \fill[otNavy] (axis cs:3,-2) circle (2.3pt);
+  \node[anchor=north east,text=otNavy,inner sep=1.5pt] at (axis cs:2.95,-2.05) {$A$};
+  \node[anchor=east,text=otGreenDark,inner sep=1.5pt] at (axis cs:3.4,-0.75) {$\vec{u}$};
+\end{axis}
+\end{tikzpicture}"""
+
+
+# 26/11 : exercice 992, question 6 (plans (ABC) et Q sécants selon la droite (AC))
+def fig_992_deux_plans():
+    sc = Scene(kx=0.45, kz=0.36)
+    X, Y = 4.3, 3.0
+    x0, pente = 2.0, 0.42
+    P1 = [(0, 0, 0), (X, 0, 0), (X, Y, 0), (0, Y, 0)]
+    zb, zh = -1.25, 1.85
+    P2 = [(x0 + pente * zb, 0, zb), (x0 + pente * zb, Y, zb), (x0 + pente * zh, Y, zh), (x0 + pente * zh, 0, zh)]
+    P2bas = [P2[0], P2[1], (x0, Y, 0), (x0, 0, 0)]
+    P2haut = [(x0, 0, 0), (x0, Y, 0), P2[2], P2[3]]
+    sc.opaque(P1, P2)
+    sc.remplir(P2bas, "otOrange!13")
+    sc.remplir(P1, "otSky")
+    sc.remplir(P2haut, "otOrange!13")
+    sc.polygone(P1, "planBord", "planBordCache")
+    sc.polygone(P2, "plan2Bord", "plan2BordCache")
+    sc.segment((x0, 0, 0), (x0, Y, 0), "repVue", "repCachee")
+    A, C = (x0, 1.05, 0), (x0, 2.35, 0)
+    sc.point(A, "otGreenDark", 2.0); sc.point(C, "otGreenDark", 2.0)
+    sc.etiquette(A, r"$A$", "north west", "labV", "xshift=3pt,yshift=-2pt")
+    sc.etiquette(C, r"$C$", "east", "labV", "xshift=-5pt,yshift=3pt")
+    sc.etiquette((X, 0, 0), r"$(ABC)$", "south east", "labN", "xshift=-2pt,yshift=1pt")
+    sc.etiquette(P2[2], r"$\mathcal{Q}$", "west", "labO", "xshift=2pt")
+    sc.etiquette((x0, Y, 0), r"$(AC)$", "west", "labV", "xshift=8pt,yshift=6pt")
+    return sc.code()
+
+
+FIGURES["n992_deux_plans"] = fig_992_deux_plans()

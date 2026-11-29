@@ -1,0 +1,2044 @@
+=== Découverte - Division euclidienne, divisibilité et entiers associés
+Id: 5646
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier.
+
+1. Effectuer la division euclidienne de $2\,026$ par $9$, puis celle de $-2\,026$ par $9$. Plus généralement, si $a = bq + r$ est la division euclidienne de $a$ par $b$, avec $0 \lt r \lt b$, quelle est la division euclidienne de $-a$ par $b$ ?
+2. Déterminer tous les entiers naturels $a$ dont le quotient et le reste dans la division euclidienne par $23$ sont égaux.
+3. Pour $n \in \mathbb{N}$, déterminer le quotient et le reste de la division euclidienne de $n^2 + 5n + 9$ par $n + 2$. On fera attention aux petites valeurs de $n$.
+4. Déterminer les entiers $n \in \mathbb{Z}$ tels que $n + 2$ divise $n^2 + 5n + 9$.
+5. Déterminer les entiers $a \in \mathbb{Z}$ tels que $a$ et $2a + 3$ se divisent l’un l’autre.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Division euclidienne d’un entier négatif
+
+::: methode
+On encadre le dividende entre deux multiples consécutifs de $9$ : le reste doit appartenir à $\{0, 1, \dots, 8\}$, y compris pour un dividende négatif.
+:::
+
+::: etape Division de $2\,026$ par $9$
+On a $9 \times 225 = 2\,025$ et $9 \times 226 = 2\,034$, donc $9 \times 225 \le 2\,026 \lt 9 \times 226$. Ainsi
+$$2\,026 = 9 \times 225 + 1,$$
+avec $0 \le 1 \lt 9$ : le quotient est $225$, le reste $1$.
+:::
+
+::: etape Division de $-2\,026$ par $9$
+Changer de signe renverse l’encadrement : $-2\,034 \lt -2\,026 \lt -2\,025$. Le multiple de $9$ immédiatement inférieur à $-2\,026$ est $9 \times (-226) = -2\,034$, d’où
+$$-2\,026 = 9 \times (-226) + 8,$$
+avec $0 \le 8 \lt 9$ : le quotient est $-226$, le reste $8$.
+:::
+
+[IMAGE_1]
+
+::: etape Cas général
+De $a = bq + r$, on tire
+$$
+\begin{aligned}
+-a &= -bq - r \\
+&= b(-q - 1) + (b - r).
+\end{aligned}
+$$
+Comme $0 \lt r \lt b$, on a $0 \lt b - r \lt b$ : par unicité de la division euclidienne, le quotient de $-a$ par $b$ est $-q - 1$ et son reste est $b - r$.
+:::
+
+::: resultat
+- $2\,026 = 9 \times 225 + 1$ et $-2\,026 = 9 \times (-226) + 8$.
+- Si $a = bq + r$ avec $0 \lt r \lt b$, alors $-a = b(-q - 1) + (b - r)$ : quotient $-q - 1$, reste $b - r$.
+:::
+
+::: attention
+L’égalité $-2\,026 = 9 \times (-225) - 1$ est vraie, mais ce n’est **pas** la division euclidienne : le « reste » $-1$ est négatif. Si $r = 0$, en revanche, $-a = b(-q)$ a pour reste $0$.
+:::
+
+## Question 2 : Quotient égal au reste
+
+::: methode
+On écrit la division avec un quotient égal au reste, puis on exploite la seule contrainte qui définit le reste : $0 \le r \lt 23$.
+:::
+
+::: etape Analyse
+Si le quotient et le reste de la division de $a$ par $23$ valent tous deux $q$, alors
+$$a = 23q + q = 24q, \quad 0 \le q \le 22.$$
+:::
+
+::: etape Synthèse
+Réciproquement, si $a = 24q$ avec $q \in \{0, 1, \dots, 22\}$, alors $a = 23q + q$ avec $0 \le q \lt 23$ : par unicité, c’est la division euclidienne de $a$ par $23$, et le quotient et le reste valent $q$.
+:::
+
+::: resultat
+Les entiers cherchés sont les $24q$ pour $0 \le q \le 22$ : $0$, $24$, $48$, …, $528$. Il y en a $23$.
+:::
+
+::: attention
+La borne $q \le 22$ est indispensable : $552 = 24 \times 23$ s’écrit $23 \times 24 + 0$, de quotient $24$ et de reste $0$.
+:::
+
+## Question 3 : Division de $n^2 + 5n + 9$ par $n + 2$
+
+::: methode
+On cherche une égalité $n^2 + 5n + 9 = (n + 2)\,Q + R$, puis on vérifie la condition $0 \le R \lt n + 2$ : c’est elle qui dit si $Q$ et $R$ sont le quotient et le reste.
+:::
+
+::: etape Une égalité valable pour tout $n$
+On a $(n + 2)(n + 3) = n^2 + 5n + 6$, donc
+$$n^2 + 5n + 9 = (n + 2)(n + 3) + 3.$$
+:::
+
+::: etape Cas $n \ge 2$
+Alors $n + 2 \ge 4 \gt 3$, donc $0 \le 3 \lt n + 2$ : par unicité, le quotient est $n + 3$ et le reste est $3$.
+:::
+
+::: etape Cas $n = 0$ et $n = 1$
+- Pour $n = 0$ : $9 = 2 \times 4 + 1$, quotient $4$ et reste $1$.
+- Pour $n = 1$ : $15 = 3 \times 5 + 0$, quotient $5$ et reste $0$.
+:::
+
+::: resultat
+- Pour $n \ge 2$ : quotient $n + 3$, reste $3$.
+- Pour $n = 0$ : quotient $4$, reste $1$. Pour $n = 1$ : quotient $5$, reste $0$.
+:::
+
+::: attention
+Affirmer que « le reste vaut $3$ » pour tout $n$ est faux : pour $n = 0$, le diviseur $2$ est plus petit que $3$.
+:::
+
+## Question 4 : Les entiers $n$ tels que $n + 2$ divise $n^2 + 5n + 9$
+
+::: methode
+On fait apparaître une constante : l’égalité de la question 3, vraie pour tout $n \in \mathbb{Z}$, montre que $n^2 + 5n + 9$ diffère de $3$ par un multiple de $n + 2$.
+:::
+
+::: etape Réduction à un diviseur de $3$
+L’entier $n + 2$ divise $(n + 2)(n + 3)$. Comme $n^2 + 5n + 9 = (n + 2)(n + 3) + 3$, il divise $n^2 + 5n + 9$ si et seulement s’il divise $3$ (par différence dans un sens, par somme dans l’autre).
+:::
+
+::: etape Les diviseurs de $3$
+$n + 2 \in \{-3, -1, 1, 3\}$, c’est-à-dire $n \in \{-5, -3, -1, 1\}$.
+:::
+
+::: etape Vérification
+- $n = -5$ : $n + 2 = -3$ et $n^2 + 5n + 9 = 9$.
+- $n = -3$ : $n + 2 = -1$ et $n^2 + 5n + 9 = 3$.
+- $n = -1$ : $n + 2 = 1$ et $n^2 + 5n + 9 = 5$.
+- $n = 1$ : $n + 2 = 3$ et $n^2 + 5n + 9 = 15$.
+:::
+
+::: resultat
+$n + 2$ divise $n^2 + 5n + 9$ si et seulement si $n \in \{-5, -3, -1, 1\}$.
+:::
+
+::: retenir
+C’est cohérent avec la question 3 : parmi les entiers naturels, seul $n = 1$ donne un reste nul ; pour $n \ge 2$, le reste vaut $3$.
+:::
+
+## Question 5 : $a$ et $2a + 3$ se divisent l’un l’autre
+
+::: methode
+Deux entiers qui se divisent mutuellement sont **associés** : ils sont égaux ou opposés.
+:::
+
+::: etape Traduction
+$a \mid 2a + 3$ et $2a + 3 \mid a$ si et seulement si $|2a + 3| = |a|$, c’est-à-dire $2a + 3 = a$ ou $2a + 3 = -a$.
+:::
+
+::: etape Résolution
+- $2a + 3 = a$ si et seulement si $a = -3$.
+- $2a + 3 = -a$ si et seulement si $3a = -3$, soit $a = -1$.
+:::
+
+::: etape Vérification
+- $a = -3$ : $2a + 3 = -3 = a$.
+- $a = -1$ : $2a + 3 = 1$, et $-1$ divise $1$, $1$ divise $-1$.
+:::
+
+::: resultat
+$a \in \{-3, -1\}$.
+:::
+
+::: attention
+Écrire seulement $2a + 3 = a$ fait perdre la solution $a = -1$ : dans $\mathbb{Z}$, deux entiers qui se divisent mutuellement ne sont égaux qu’**au signe près**.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2\,026 = 9 \times 225 + 1$ ; $-2\,026 = 9 \times (-226) + 8$ ; en général, $-a = b(-q - 1) + (b - r)$.
+2. Les $24q$ avec $0 \le q \le 22$ : $0$, $24$, …, $528$.
+3. $n \ge 2$ : quotient $n + 3$, reste $3$ ; $n = 0$ : quotient $4$, reste $1$ ; $n = 1$ : quotient $5$, reste $0$.
+4. $n \in \{-5, -3, -1, 1\}$.
+5. $a \in \{-3, -1\}$.
+
+===
+
+=== Découverte - Algorithme d’Euclide étendu, PPCM et PGCD de trois entiers
+Id: 5647
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On pose $a = 1\,560$ et $b = 559$.
+
+1. Calculer $a \wedge b$ par l’algorithme d’Euclide, en détaillant les divisions.
+2. Compléter le tableau de l’algorithme d’Euclide étendu ci-dessous. Chaque ligne $i$ vérifie $r_i = a u_i + b v_i$, et $q_i$ est le quotient de $r_{i-1}$ par $r_i$. En déduire un couple $(u, v) \in \mathbb{Z}^2$ tel que $au + bv = a \wedge b$.
+
+[IMAGE_1]
+
+3. Conséquences :
+   - a) en déduire $a \vee b$, puis la forme irréductible de la fraction $\dfrac{559}{1\,560}$ ;
+   - b) sans nouvel algorithme, calculer $46\,800 \wedge 16\,770$.
+4. On pose $c = 86$.
+   - a) Calculer $a \wedge c$ et $b \wedge c$. Les entiers $a$, $b$, $c$ sont-ils premiers entre eux deux à deux ? Dans leur ensemble ?
+   - b) Déterminer des entiers $x$, $y$, $z$ tels que $ax + by + cz = 1$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’algorithme d’Euclide
+
+::: methode
+On divise $a$ par $b$, puis chaque diviseur par le reste obtenu ; d’après le lemme clé, chaque division conserve les diviseurs communs, et le PGCD est le dernier reste non nul.
+:::
+
+::: etape Les divisions successives
+$$
+\begin{aligned}
+1\,560 &= 2 \times 559 + 442 \\
+559 &= 1 \times 442 + 117 \\
+442 &= 3 \times 117 + 91 \\
+117 &= 1 \times 91 + 26 \\
+91 &= 3 \times 26 + 13 \\
+26 &= 2 \times 13 + 0
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le dernier reste non nul est $13$ : $1\,560 \wedge 559 = 13$.
+:::
+
+::: retenir
+Contrôle : $1\,560 = 13 \times 120$ et $559 = 13 \times 43$, et $120$ et $43$ n’ont aucun diviseur commun autre que $1$ ($43$ est premier et ne divise pas $120$).
+:::
+
+## Question 2 : Le tableau d’Euclide étendu
+
+::: methode
+On reporte les quotients de la question 1, puis on calcule chaque nouvelle ligne par $L_{i+1} = L_{i-1} - q_i\,L_i$, colonne par colonne : la relation $r = au + bv$ se transmet de ligne en ligne.
+:::
+
+::: etape Les premières lignes
+- Lignes $0$ et $1$ : $(1\,560,\ 1,\ 0)$ et $(559,\ 0,\ 1)$, car $1\,560 = a \times 1 + b \times 0$ et $559 = a \times 0 + b \times 1$.
+- Ligne $2$, avec $q_1 = 2$ : $u_2 = 1 - 2 \times 0 = 1$ et $v_2 = 0 - 2 \times 1 = -2$.
+- Ligne $3$, avec $q_2 = 1$ : $u_3 = 0 - 1 \times 1 = -1$ et $v_3 = 1 - 1 \times (-2) = 3$.
+:::
+
+::: etape Les lignes suivantes
+- Ligne $4$, avec $q_3 = 3$ : $u_4 = 1 - 3 \times (-1) = 4$ et $v_4 = -2 - 3 \times 3 = -11$.
+- Ligne $5$, avec $q_4 = 1$ : $u_5 = -1 - 4 = -5$ et $v_5 = 3 - (-11) = 14$.
+- Ligne $6$, avec $q_5 = 3$ : $u_6 = 4 - 3 \times (-5) = 19$ et $v_6 = -11 - 3 \times 14 = -53$.
+:::
+
+[IMAGE_2]
+
+::: etape Vérification
+$1\,560 \times 19 = 29\,640$ et $559 \times 53 = 29\,627$, donc $1\,560 \times 19 - 559 \times 53 = 13$.
+:::
+
+::: resultat
+$$1\,560 \times 19 + 559 \times (-53) = 13$$
+Le couple $(u, v) = (19, -53)$ convient.
+:::
+
+::: attention
+On contrôle toujours une ligne au hasard : par exemple, à la ligne $4$, $1\,560 \times 4 = 6\,240$ et $559 \times 11 = 6\,149$, dont la différence est bien $r_4 = 91$. Une erreur de signe se propage à toutes les lignes suivantes.
+:::
+
+## Question 3 : PPCM, forme irréductible, facteur commun
+
+::: methode
+On utilise $(a \wedge b)(a \vee b) = ab$, puis l’écriture $a = 13a'$, $b = 13b'$ avec $a' \wedge b' = 1$ ; enfin, $(ka) \wedge (kb) = k\,(a \wedge b)$.
+:::
+
+::: etape a) PPCM et fraction irréductible
+$$
+\begin{aligned}
+a \vee b &= \frac{1\,560 \times 559}{13} \\
+&= 120 \times 559 = 67\,080.
+\end{aligned}
+$$
+De plus, $559 = 13 \times 43$ et $1\,560 = 13 \times 120$, avec $43 \wedge 120 = 1$ (quotients par le PGCD). Donc
+$$\frac{559}{1\,560} = \frac{43}{120},$$
+et cette fraction est irréductible.
+:::
+
+::: etape b) Un facteur commun
+$46\,800 = 30 \times 1\,560$ et $16\,770 = 30 \times 559$. Donc
+$$
+\begin{aligned}
+&46\,800 \wedge 16\,770 \\
+&= 30 \times (1\,560 \wedge 559) \\
+&= 30 \times 13 = 390.
+\end{aligned}
+$$
+:::
+
+::: resultat
+- a) $a \vee b = 67\,080$ et $\dfrac{559}{1\,560} = \dfrac{43}{120}$, sous forme irréductible.
+- b) $46\,800 \wedge 16\,770 = 390$.
+:::
+
+## Question 4 : Trois entiers
+
+::: methode
+Le PGCD de trois entiers se calcule de proche en proche : $a \wedge b \wedge c = (a \wedge b) \wedge c$. Pour la relation de Bézout, on combine deux relations à deux entiers.
+:::
+
+::: etape a) Les PGCD deux à deux
+- $a \wedge b = 13$ (question 1).
+- $1\,560 = 18 \times 86 + 12$, $86 = 7 \times 12 + 2$, $12 = 6 \times 2$ : $a \wedge c = 2$.
+- $559 = 6 \times 86 + 43$, $86 = 2 \times 43$ : $b \wedge c = 43$.
+
+Aucun des trois couples n’est formé d’entiers premiers entre eux.
+:::
+
+::: etape a) Le PGCD des trois
+$a \wedge b \wedge c = 13 \wedge 86$. Or $86 = 6 \times 13 + 8$, puis $13 \wedge 8 = 1$ ($13$ est premier et ne divise pas $8$). Donc $a \wedge b \wedge c = 1$ : les trois entiers sont premiers entre eux dans leur ensemble.
+:::
+
+::: etape b) Une relation entre $13$ et $86$
+On cherche un multiple de $86$ qui dépasse de $1$ un multiple de $13$. Les restes de $86$, $2 \times 86$, $3 \times 86$, $4 \times 86$, $5 \times 86$ dans la division par $13$ sont $8$, $3$, $11$, $6$, $1$ :
+$$5 \times 86 = 430 = 33 \times 13 + 1.$$
+Ainsi $1 = 5 \times 86 - 33 \times 13$.
+:::
+
+::: etape b) Retour à $a$, $b$, $c$
+On remplace $13$ par $19a - 53b$ (question 2) :
+$$
+\begin{aligned}
+1 &= 5c - 33\,(19a - 53b) \\
+&= -627\,a + 1\,749\,b + 5c.
+\end{aligned}
+$$
+Vérification : $-627 \times 1\,560 = -978\,120$ et $1\,749 \times 559 = 977\,691$, dont la somme vaut $-429$ ; enfin, $-429 + 5 \times 86 = 1$.
+:::
+
+::: resultat
+- a) $a \wedge c = 2$ et $b \wedge c = 43$ : $a$, $b$, $c$ ne sont pas premiers entre eux deux à deux, mais ils le sont dans leur ensemble.
+- b) $(x, y, z) = (-627,\ 1\,749,\ 5)$ convient.
+:::
+
+::: retenir
+Trois entiers peuvent être premiers entre eux dans leur ensemble sans qu’aucun couple ne le soit : ici, chacun partage un facteur avec chacun des deux autres ($13$, $2$ ou $43$), mais aucun facteur n’est commun aux trois.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1\,560 \wedge 559 = 13$ (six divisions, dernier reste non nul $13$).
+2. Lignes $(r, u, v)$ : $(442, 1, -2)$, $(117, -1, 3)$, $(91, 4, -11)$, $(26, -5, 14)$, $(13, 19, -53)$ ; $1\,560 \times 19 + 559 \times (-53) = 13$.
+3. a) $a \vee b = 67\,080$ et $\frac{559}{1\,560} = \frac{43}{120}$ ; b) $46\,800 \wedge 16\,770 = 390$.
+4. a) $a \wedge c = 2$, $b \wedge c = 43$ : pas deux à deux, mais premiers entre eux dans leur ensemble ; b) $(x, y, z) = (-627,\ 1\,749,\ 5)$.
+
+===
+
+=== Découverte - Décomposition en facteurs premiers, valuations et nombre de diviseurs
+Id: 5648
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On pose $a = 2\,700$ et $b = 3\,150$.
+
+1. Décomposer $a$ et $b$ en produit de facteurs premiers, puis donner $v_p(a)$ et $v_p(b)$ pour $p \in \{2, 3, 5, 7\}$.
+2. En déduire $a \wedge b$ et $a \vee b$, puis vérifier que $(a \wedge b)(a \vee b) = ab$.
+3. Dénombrer :
+   - a) les diviseurs positifs de $a$ ;
+   - b) les diviseurs positifs communs à $a$ et $b$ ;
+   - c) les diviseurs positifs de $a$ qui sont des carrés d’entiers.
+4. Déterminer le plus petit entier $k \ge 1$ tel que $ka$ soit le carré d’un entier, puis le plus petit entier $\ell \ge 1$ tel que $\ell a$ soit le cube d’un entier.
+5. L’entier $a$ divise-t-il $b^2$ ? L’entier $b$ divise-t-il $a^2$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Décompositions et valuations
+
+::: methode
+On divise par les nombres premiers successifs $2$, $3$, $5$, $7$… tant que c’est possible ; on s’arrête quand le quotient vaut $1$.
+:::
+
+::: etape Décomposition de $a$
+$$
+\begin{aligned}
+2\,700 &= 2 \times 1\,350 = 2^2 \times 675 \\
+&= 2^2 \times 3^3 \times 25 \\
+&= 2^2 \times 3^3 \times 5^2.
+\end{aligned}
+$$
+:::
+
+::: etape Décomposition de $b$
+$$
+\begin{aligned}
+3\,150 &= 2 \times 1\,575 = 2 \times 3^2 \times 175 \\
+&= 2 \times 3^2 \times 5^2 \times 7.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$a = 2^2 \times 3^3 \times 5^2$ et $b = 2 \times 3^2 \times 5^2 \times 7$.
+
+| $p$ | $2$ | $3$ | $5$ | $7$ |
+|---|---|---|---|---|
+| $v_p(a)$ | $2$ | $3$ | $2$ | $0$ |
+| $v_p(b)$ | $1$ | $2$ | $2$ | $1$ |
+:::
+
+## Question 2 : PGCD et PPCM par les valuations
+
+::: methode
+Pour chaque nombre premier, le PGCD prend le **plus petit** des deux exposants et le PPCM le **plus grand**.
+:::
+
+::: etape Exposants minimaux et maximaux
+- Minimums : $\min(2, 1) = 1$, $\min(3, 2) = 2$, $\min(2, 2) = 2$, $\min(0, 1) = 0$.
+- Maximums : $\max(2, 1) = 2$, $\max(3, 2) = 3$, $\max(2, 2) = 2$, $\max(0, 1) = 1$.
+:::
+
+[IMAGE_1]
+
+::: etape Calcul
+$$a \wedge b = 2 \times 3^2 \times 5^2 = 450$$
+$$a \vee b = 2^2 \times 3^3 \times 5^2 \times 7 = 18\,900$$
+:::
+
+::: etape Vérification
+$450 \times 18\,900 = 8\,505\,000$ et $2\,700 \times 3\,150 = 8\,505\,000$. C’est l’égalité $\min(x, y) + \max(x, y) = x + y$, appliquée à chaque exposant.
+:::
+
+::: resultat
+$a \wedge b = 450$, $a \vee b = 18\,900$ et $(a \wedge b)(a \vee b) = ab = 8\,505\,000$.
+:::
+
+## Question 3 : Dénombrer des diviseurs
+
+::: methode
+Un diviseur positif de $2^{\alpha} 3^{\beta} 5^{\gamma}$ s’écrit $2^{x} 3^{y} 5^{z}$ avec $0 \le x \le \alpha$, $0 \le y \le \beta$, $0 \le z \le \gamma$ (caractérisation de la divisibilité par les valuations) ; on compte les choix d’exposants.
+:::
+
+::: etape a) Diviseurs de $a$
+$x \in \{0, 1, 2\}$, $y \in \{0, 1, 2, 3\}$, $z \in \{0, 1, 2\}$ : $3 \times 4 \times 3 = 36$ diviseurs positifs.
+:::
+
+::: etape b) Diviseurs communs
+Les diviseurs communs à $a$ et $b$ sont les diviseurs de $a \wedge b = 2 \times 3^2 \times 5^2$ : il y en a $2 \times 3 \times 3 = 18$.
+:::
+
+::: etape c) Diviseurs carrés
+Par unicité de la décomposition, $d = m^2$ a des valuations toutes paires : $v_p(d) = 2\,v_p(m)$. Réciproquement, si $d = 2^{2x'} 3^{2y'} 5^{2z'}$, alors $d = \left(2^{x'} 3^{y'} 5^{z'}\right)^2$. Les exposants possibles sont donc $x, y, z \in \{0, 2\}$ : $2 \times 2 \times 2 = 8$ diviseurs carrés, à savoir $1$, $4$, $9$, $25$, $36$, $100$, $225$ et $900$.
+:::
+
+::: resultat
+- a) $36$ diviseurs positifs.
+- b) $18$ diviseurs positifs communs.
+- c) $8$ diviseurs carrés.
+:::
+
+::: attention Erreur fréquente
+Compter $2 \times 3 \times 2$ diviseurs pour $2^2 \times 3^3 \times 5^2$ : chaque exposant $\alpha$ offre $\alpha + 1$ choix, de $0$ à $\alpha$ ; on n’oublie pas l’exposant $0$.
+:::
+
+## Question 4 : Compléter en un carré, en un cube
+
+::: methode
+Un entier $N \ge 1$ est un carré (respectivement un cube) si et seulement si toutes ses valuations sont multiples de $2$ (respectivement de $3$). Comme $v_p(ka) = v_p(k) + v_p(a)$, on complète chaque exposant de $a$ par le plus petit exposant possible.
+:::
+
+::: etape Le carré
+Les exposants de $a$ sont $2$, $3$, $2$ : seul l’exposant $3$ de $3$ est impair. Il faut donc $v_3(k)$ impair, en particulier $v_3(k) \ge 1$ ; les autres valuations de $k$ doivent être paires, et peuvent donc être nulles. Le plus petit $k$ est $3$, et on obtient
+$$3 \times 2\,700 = 8\,100 = 90^2.$$
+:::
+
+::: etape Le cube
+Il faut que $2 + v_2(\ell)$, $3 + v_3(\ell)$ et $2 + v_5(\ell)$ soient multiples de $3$ : au minimum $v_2(\ell) = 1$, $v_3(\ell) = 0$, $v_5(\ell) = 1$. Le plus petit $\ell$ est $2 \times 5 = 10$, et
+$$10 \times 2\,700 = 27\,000 = 30^3.$$
+:::
+
+::: resultat
+$k = 3$ (on obtient $90^2$) et $\ell = 10$ (on obtient $30^3$).
+:::
+
+## Question 5 : Divisibilité par les valuations
+
+::: methode
+$a \mid N$ si et seulement si $v_p(a) \le v_p(N)$ pour **tout** nombre premier $p$ ; et $v_p(N^2) = 2\,v_p(N)$.
+:::
+
+::: etape $a$ divise-t-il $b^2$ ?
+$b^2 = 2^2 \times 3^4 \times 5^4 \times 7^2$. On compare : $2 \le 2$, $3 \le 4$, $2 \le 4$, et $v_p(a) = 0$ pour les autres $p$. Donc $a \mid b^2$.
+:::
+
+::: etape $b$ divise-t-il $a^2$ ?
+$v_7(b) = 1$ alors que $v_7(a^2) = 0$ : la condition échoue pour $p = 7$, donc $b \nmid a^2$.
+:::
+
+::: resultat
+$a$ divise $b^2$, mais $b$ ne divise pas $a^2$.
+:::
+
+::: attention
+Il faut tester **tous** les nombres premiers qui figurent dans la décomposition du diviseur : un seul exposant trop grand (ici celui de $7$) suffit à empêcher la divisibilité.
+:::
+
+::: retenir
+Une fois les décompositions écrites, tout se lit sur les exposants : le PGCD prend les minimums, le PPCM les maximums, un diviseur a des exposants plus petits, un carré (un cube) a des exposants multiples de $2$ (de $3$). Le nombre de diviseurs positifs de $p_1^{\alpha_1} \cdots p_r^{\alpha_r}$ est $(\alpha_1 + 1) \cdots (\alpha_r + 1)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a = 2^2 \times 3^3 \times 5^2$, $b = 2 \times 3^2 \times 5^2 \times 7$.
+2. $a \wedge b = 450$, $a \vee b = 18\,900$, et $450 \times 18\,900 = 8\,505\,000 = ab$.
+3. a) $36$ ; b) $18$ ; c) $8$.
+4. $k = 3$ ($8\,100 = 90^2$) ; $\ell = 10$ ($27\,000 = 30^3$).
+5. $a \mid b^2$ ; $b \nmid a^2$ (à cause du facteur $7$).
+
+===
+
+=== Découverte - Congruences : grandes puissances, critères de divisibilité et sommes de trois carrés
+Id: 5649
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Déterminer les deux derniers chiffres de l’écriture décimale de $7^{2026}$. On pourra calculer $7^4$.
+2. Montrer que, pour tout $n \in \mathbb{N}$, l’entier $3^{2n+1} + 2^{n+2}$ est divisible par $7$.
+3. Un critère commun à $7$, $11$ et $13$.
+   - a) Vérifier que $1\,001 = 7 \times 11 \times 13$. En déduire que $1\,000 \equiv -1$ modulo $7$, modulo $11$ et modulo $13$.
+   - b) On découpe l’écriture décimale d’un entier $N$ en tranches de trois chiffres à partir de la droite : $N = B_0 + 1\,000\,B_1 + 1\,000^2 B_2 + \cdots$, avec $0 \le B_k \le 999$. Montrer que, pour $m \in \{7, 11, 13\}$, on a $N \equiv B_0 - B_1 + B_2 - \cdots\ [m]$.
+   - c) L’entier $314\,159\,265$, formé des neuf premiers chiffres de $\pi$, est-il divisible par $7$ ? par $11$ ? par $13$ ?
+4. Sommes de trois carrés.
+   - a) Déterminer les restes possibles du carré d’un entier dans la division par $8$.
+   - b) Montrer qu’un entier congru à $7$ modulo $8$ n’est jamais la somme de trois carrés d’entiers. Exemple : $2\,023$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les deux derniers chiffres de $7^{2026}$
+
+::: methode
+Les deux derniers chiffres d’un entier forment son reste modulo $100$. On cherche une petite puissance $7^m$ congrue à $1$ modulo $100$, puis on effectue la division euclidienne de l’exposant $2026$ par $m$.
+:::
+
+::: etape Une puissance congrue à $1$
+$7^2 = 49$ et $7^4 = 49^2 = 2\,401 = 24 \times 100 + 1$, donc $7^4 \equiv 1\ [100]$.
+:::
+
+::: etape Réduction de l’exposant
+$2026 = 4 \times 506 + 2$, donc, par compatibilité avec le produit et les puissances,
+$$
+\begin{aligned}
+7^{2026} &= \left(7^4\right)^{506} \times 7^2 \\
+&\equiv 1^{506} \times 49 \\
+&\equiv 49\ [100].
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les deux derniers chiffres de $7^{2026}$ sont $4$ et $9$ : l’écriture décimale de $7^{2026}$ se termine par $49$.
+:::
+
+## Question 2 : $7$ divise $3^{2n+1} + 2^{n+2}$
+
+::: methode
+On écrit les deux termes avec la même puissance $n$ : $3^{2n+1} = 3 \times 9^n$ et $2^{n+2} = 4 \times 2^n$. Or $9 \equiv 2\ [7]$ : les deux termes deviennent des multiples de $2^n$.
+:::
+
+::: etape Réduction modulo $7$
+Comme $9 \equiv 2\ [7]$, on a $9^n \equiv 2^n\ [7]$. Donc
+$$
+\begin{aligned}
+3^{2n+1} + 2^{n+2} &= 3 \times 9^n + 4 \times 2^n \\
+&\equiv 3 \times 2^n + 4 \times 2^n \\
+&\equiv 7 \times 2^n \equiv 0\ [7].
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{N}$, $7$ divise $3^{2n+1} + 2^{n+2}$.
+:::
+
+::: retenir
+Une récurrence est possible, mais les congruences évitent tout calcul : on remplace chaque base par un entier plus simple qui lui est congru.
+:::
+
+## Question 3 : Un critère de divisibilité par $7$, $11$ et $13$
+
+::: methode
+Comme $1\,000 \equiv -1$, chaque tranche $B_k$, multipliée par $1\,000^k \equiv (-1)^k$, compte avec un signe alterné.
+:::
+
+::: etape a) La factorisation de $1\,001$
+$7 \times 11 = 77$ et $77 \times 13 = 1\,001$. Donc $7$, $11$ et $13$ divisent $1\,001 = 1\,000 - (-1)$, c’est-à-dire $1\,000 \equiv -1$ modulo chacun d’eux.
+:::
+
+::: etape b) Le critère
+Soit $m \in \{7, 11, 13\}$. Comme $1\,000 \equiv -1\ [m]$, on a $1\,000^k \equiv (-1)^k\ [m]$ pour tout $k$. En additionnant les congruences $1\,000^k B_k \equiv (-1)^k B_k\ [m]$ :
+$$N \equiv B_0 - B_1 + B_2 - \cdots\ [m].$$
+:::
+
+::: etape c) Application à $314\,159\,265$
+Les tranches sont $B_0 = 265$, $B_1 = 159$ et $B_2 = 314$, d’où
+$$265 - 159 + 314 = 420.$$
+Donc $N \equiv 420$ modulo $7$, $11$ et $13$. Or $420 = 7 \times 60$, $420 = 11 \times 38 + 2$ et $420 = 13 \times 32 + 4$.
+:::
+
+::: resultat
+$314\,159\,265 \equiv 0\ [7]$, $\equiv 2\ [11]$ et $\equiv 4\ [13]$ : il est divisible par $7$, mais ni par $11$ ni par $13$.
+:::
+
+::: attention Erreur fréquente
+Additionner les tranches au lieu d’alterner les signes : c’est $1\,000 \equiv -1$ qui impose $B_0 - B_1 + B_2$, et non $B_0 + B_1 + B_2$.
+:::
+
+## Question 4 : Sommes de trois carrés
+
+::: methode
+Modulo $8$, il suffit de connaître le carré des huit restes possibles ; on étudie ensuite toutes les sommes de trois carrés modulo $8$.
+:::
+
+::: etape a) Les carrés modulo $8$
+Tout entier $x$ est congru modulo $8$ à son reste $r \in \{0, 1, \dots, 7\}$, et alors $x^2 \equiv r^2\ [8]$ : il suffit de calculer les huit carrés $r^2$.
+
+| reste $r$ | $r^2$ | reste de $r^2$ |
+|---|---|---|
+| $0$ | $0$ | $0$ |
+| $1$ | $1$ | $1$ |
+| $2$ | $4$ | $4$ |
+| $3$ | $9$ | $1$ |
+| $4$ | $16$ | $0$ |
+| $5$ | $25$ | $1$ |
+| $6$ | $36$ | $4$ |
+| $7$ | $49$ | $1$ |
+:::
+
+::: etape b) Les sommes de trois carrés
+Chacun des trois carrés est congru à $0$, $1$ ou $4$ modulo $8$. En additionnant trois de ces valeurs, on obtient les sommes
+$$0,\ 1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 8,\ 9,\ 12,$$
+qui sont congrues à $0$, $1$, $2$, $3$, $4$, $5$ ou $6$ modulo $8$, jamais à $7$. Un entier congru à $7$ modulo $8$ n’est donc pas somme de trois carrés.
+:::
+
+::: etape Exemple
+$2\,023 = 8 \times 252 + 7$ : il n’est pas la somme de trois carrés d’entiers.
+:::
+
+::: resultat
+- a) Un carré est congru à $0$, $1$ ou $4$ modulo $8$.
+- b) Une somme de trois carrés n’est jamais congrue à $7$ modulo $8$ ; c’est le cas de $2\,023$.
+:::
+
+::: attention
+Le tableau doit contenir les **huit** restes : se limiter aux restes $0, 1, 2, 3$ serait une erreur de raisonnement. Ici, la symétrie $(-r)^2 = r^2$, avec $8 - r \equiv -r\ [8]$, explique pourquoi les lignes $r$ et $8 - r$ donnent le même résultat.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $7^4 \equiv 1\ [100]$ et $2026 = 4 \times 506 + 2$ : $7^{2026} \equiv 49\ [100]$, il se termine par $49$.
+2. $3^{2n+1} + 2^{n+2} = 3 \times 9^n + 4 \times 2^n$, qui est congru à $7 \times 2^n \equiv 0$ modulo $7$.
+3. a) $1\,001 = 7 \times 11 \times 13$ ; b) $1\,000^k \equiv (-1)^k$ ; c) $265 - 159 + 314 = 420$ : divisible par $7$, pas par $11$ (reste $2$) ni par $13$ (reste $4$).
+4. a) $0$, $1$ ou $4$ ; b) les sommes de trois carrés ne sont jamais congrues à $7$ modulo $8$ ; exemple : $2\,023$.
+
+===
+
+=== Entraînement - Équation diophantienne et points à coordonnées entières d’une droite
+Id: 5650
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère l’équation $(E)$ d’inconnue $(x, y) \in \mathbb{Z}^2$ :
+$$323x - 391y = 612.$$
+Dans un repère du plan, on note $D$ la droite d’équation $323x - 391y = 612$ (figure).
+
+1. Calculer $323 \wedge 391$ par l’algorithme d’Euclide. En déduire que $(E)$ possède des solutions et qu’elle équivaut à l’équation $19x - 23y = 36$.
+2. Déterminer un couple $(u, v) \in \mathbb{Z}^2$ tel que $19u - 23v = 1$, puis une solution particulière de $(E)$.
+3. Résoudre $(E)$.
+4. Déterminer les points de $D$ à coordonnées entières situés dans le carré $[0\,;100] \times [0\,;100]$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Existence de solutions et simplification
+
+::: methode
+Une équation $ax + by = c$ a des solutions si et seulement si $a \wedge b$ divise $c$ : on calcule donc le PGCD des coefficients, puis on divise toute l’équation par ce PGCD.
+:::
+
+::: etape L’algorithme d’Euclide
+$$
+\begin{aligned}
+391 &= 1 \times 323 + 68 \\
+323 &= 4 \times 68 + 51 \\
+68 &= 1 \times 51 + 17 \\
+51 &= 3 \times 17 + 0
+\end{aligned}
+$$
+Donc $323 \wedge 391 = 17$ ; le signe de $-391$ ne change rien, car $323 \wedge (-391) = 323 \wedge 391$.
+:::
+
+::: etape Simplification
+$323 = 17 \times 19$, $391 = 17 \times 23$ et $612 = 17 \times 36$. Comme $17$ divise $612$, on peut diviser les deux membres par $17$ :
+$$(E) \iff 19x - 23y = 36.$$
+Les coefficients $19$ et $23$ sont premiers entre eux (quotients par le PGCD).
+:::
+
+::: resultat
+$323 \wedge 391 = 17$ divise $612$ : l’équation $(E)$ équivaut à $19x - 23y = 36$, avec $19 \wedge 23 = 1$.
+:::
+
+## Question 2 : Une solution particulière
+
+::: methode
+On remonte l’algorithme d’Euclide appliqué à $23$ et $19$ pour écrire $1$ comme combinaison de $19$ et $23$, puis on multiplie par $36$.
+:::
+
+::: etape Euclide pour $23$ et $19$
+$23 = 1 \times 19 + 4$, $19 = 4 \times 4 + 3$, $4 = 1 \times 3 + 1$. En remontant :
+$$
+\begin{aligned}
+1 &= 4 - 3 \\
+&= 4 - (19 - 4 \times 4) = 5 \times 4 - 19 \\
+&= 5 \times (23 - 19) - 19 \\
+&= 5 \times 23 - 6 \times 19.
+\end{aligned}
+$$
+Ainsi $19 \times (-6) - 23 \times (-5) = 1$ : le couple $(u, v) = (-6, -5)$ convient.
+:::
+
+::: etape Multiplication par $36$
+$19 \times (-216) - 23 \times (-180) = 36$ : le couple $(-216, -180)$ est une solution particulière de $(E)$.
+:::
+
+::: resultat
+$(u, v) = (-6, -5)$, et $(x_0, y_0) = (-216, -180)$ est solution de $(E)$.
+:::
+
+## Question 3 : Toutes les solutions
+
+::: methode
+On soustrait l’égalité vérifiée par la solution particulière, puis on applique le lemme de Gauss, possible car $19 \wedge 23 = 1$.
+:::
+
+::: etape Une simplification utile
+On peut remplacer $(-216, -180)$ par une solution plus petite : ajouter $23$ à $x$ et $19$ à $y$ ne change pas $19x - 23y$. En le faisant dix fois, on obtient $(14, 10)$. Vérification : $19 \times 14 = 266$ et $23 \times 10 = 230$, dont la différence est bien $36$.
+:::
+
+::: etape Analyse
+Soit $(x, y)$ une solution. Alors $19x - 23y = 19 \times 14 - 23 \times 10$, d’où
+$$19(x - 14) = 23(y - 10).$$
+Ainsi $23$ divise $19(x - 14)$, et $23 \wedge 19 = 1$ : par le lemme de Gauss, $23$ divise $x - 14$. On écrit $x = 14 + 23k$ avec $k \in \mathbb{Z}$ ; alors $19 \times 23k = 23(y - 10)$, donc $y = 10 + 19k$.
+:::
+
+::: etape Synthèse
+Pour tout $k \in \mathbb{Z}$ :
+$$
+\begin{aligned}
+&19(14 + 23k) - 23(10 + 19k) \\
+&= 266 + 437k - 230 - 437k \\
+&= 36.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions de $(E)$ sont les couples
+$$(14 + 23k,\ 10 + 19k), \quad k \in \mathbb{Z}.$$
+:::
+
+::: attention
+Oublier de diviser par le PGCD donne un résultat faux : avec $323(x - x_0) = 391(y - y_0)$, on ne peut pas appliquer Gauss à $391$ et $323$, qui ne sont pas premiers entre eux, et on « trouverait » seulement les solutions $x = x_0 + 391k$, une sur dix-sept.
+:::
+
+## Question 4 : Les points entiers dans le carré
+
+::: methode
+Les points de $D$ à coordonnées entières sont les points $(14 + 23k,\ 10 + 19k)$ : on cherche les entiers $k$ pour lesquels les deux coordonnées sont entre $0$ et $100$.
+:::
+
+::: etape Condition sur $x$
+$0 \le 14 + 23k \le 100$ équivaut à $-\frac{14}{23} \le k \le \frac{86}{23}$. Comme $\frac{86}{23} \approx 3{,}7$, cela donne $k \in \{0, 1, 2, 3\}$.
+:::
+
+::: etape Condition sur $y$
+$0 \le 10 + 19k \le 100$ équivaut à $-\frac{10}{19} \le k \le \frac{90}{19}$. Comme $\frac{90}{19} \approx 4{,}7$, cela donne $k \in \{0, 1, 2, 3, 4\}$.
+:::
+
+::: etape Les points
+Les deux conditions ensemble donnent $k \in \{0, 1, 2, 3\}$, soit quatre points.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les points de $D$ à coordonnées entières du carré sont $(14, 10)$, $(37, 29)$, $(60, 48)$ et $(83, 67)$.
+:::
+
+::: attention Erreur fréquente
+Ne garder que la condition sur $x$, ou que celle sur $y$ : les deux coordonnées doivent être dans $[0\,;100]$ ; ici, c’est la condition sur $x$ qui exclut $k = 4$.
+:::
+
+::: retenir
+Sur la droite $ax + by = c$ (avec $a \wedge b = 1$), les points à coordonnées entières sont régulièrement espacés : on passe de l’un au suivant par le vecteur $(b, -a)$ ou par son opposé ; ici, par $(23, 19)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $323 \wedge 391 = 17$, qui divise $612$ : $(E) \iff 19x - 23y = 36$.
+2. $(u, v) = (-6, -5)$ ; solution particulière $(-216, -180)$, ou plus simplement $(14, 10)$.
+3. $\mathcal{S} = \{(14 + 23k,\ 10 + 19k),\ k \in \mathbb{Z}\}$.
+4. $(14, 10)$, $(37, 29)$, $(60, 48)$ et $(83, 67)$.
+
+===
+
+=== Entraînement - Premiers entre eux : PGCD dépendant d’un paramètre, lemme de Gauss et racines rationnelles
+Id: 5651
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Pour $n \in \mathbb{N}$, on pose $d_n = (2n + 3) \wedge (n + 4)$. Montrer que $d_n$ vaut $1$ ou $5$, et que $d_n = 5$ si et seulement si $n \equiv 1\ [5]$. Pour quels $n$ la fraction $\dfrac{2n + 3}{n + 4}$ est-elle irréductible ?
+2. Soient $a$ et $b$ deux entiers premiers entre eux. Montrer que $a + b$ et $ab$ sont premiers entre eux.
+3. Soit $P(x) = a_d x^d + \cdots + a_1 x + a_0$ un polynôme de degré $d \ge 1$ à coefficients **entiers**, avec $a_d \ne 0$ et $a_0 \ne 0$. Soit $r = \dfrac{p}{q}$ un rationnel écrit sous forme irréductible ($p \in \mathbb{Z}$, $q \in \mathbb{N}^*$, $p \wedge q = 1$). Montrer que si $P(r) = 0$, alors $p$ divise $a_0$ et $q$ divise $a_d$.
+4. Déterminer les racines rationnelles de $P(x) = 3x^3 + x^2 + x - 2$, puis factoriser $P(x)$.
+5. Soit $n \in \mathbb{N}$. Montrer que si $\sqrt{n}$ est rationnel, alors $n$ est le carré d’un entier. En déduire que $\sqrt{12}$ et $\sqrt[3]{2}$ sont irrationnels.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un PGCD qui dépend de $n$
+
+::: methode
+Un diviseur commun divise toute combinaison : on élimine $n$ pour obtenir une constante, qui majore le PGCD au sens de la divisibilité.
+:::
+
+::: etape Élimination de $n$
+$$(2n + 3) - 2(n + 4) = -5.$$
+Le PGCD $d_n$ divise $2n + 3$ et $n + 4$, donc il divise $-5$ : $d_n \in \{1, 5\}$.
+:::
+
+::: etape Quand vaut-il $5$ ?
+- Si $d_n = 5$, alors $5 \mid n + 4$, c’est-à-dire $n \equiv -4 \equiv 1\ [5]$.
+- Réciproquement, si $n \equiv 1\ [5]$, alors $5 \mid n + 4$, et $5$ divise aussi $2n + 3 = 2(n + 4) - 5$. Ainsi $5$ est un diviseur commun, et $d_n = 5$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$d_n = 5$ si $n \equiv 1\ [5]$, et $d_n = 1$ sinon. La fraction $\dfrac{2n + 3}{n + 4}$ est irréductible si et seulement si $n \not\equiv 1\ [5]$.
+:::
+
+::: attention
+Trouver une combinaison égale à $-5$ ne prouve pas que $d_n = 5$ : seulement que $d_n$ divise $5$. Il faut ensuite déterminer **quand** $5$ est effectivement un diviseur commun (par exemple, $d_0 = 3 \wedge 4 = 1$).
+:::
+
+## Question 2 : $a + b$ et $ab$
+
+::: methode
+D’après la conséquence 2 du lemme de Gauss, il suffit de montrer que $a + b$ est premier avec $a$ et premier avec $b$ : il sera alors premier avec le produit $ab$.
+:::
+
+::: etape $a + b$ est premier avec $a$
+Un diviseur commun à $a + b$ et $a$ divise $(a + b) - a = b$ ; c’est donc un diviseur commun à $a$ et $b$, c’est-à-dire $\pm 1$. Ainsi $(a + b) \wedge a = 1$. De même, $(a + b) \wedge b = 1$.
+:::
+
+::: etape Conclusion
+$a + b$ est premier avec $a$ et avec $b$ : il est premier avec $ab$.
+:::
+
+::: resultat
+Si $a \wedge b = 1$, alors $(a + b) \wedge ab = 1$.
+:::
+
+## Question 3 : Racines rationnelles d’un polynôme à coefficients entiers
+
+::: methode
+On chasse les dénominateurs en multipliant $P\left(\frac{p}{q}\right) = 0$ par $q^d$ ; on isole ensuite le seul terme qui ne contient pas $p$ (ou pas $q$) et on applique le lemme de Gauss.
+:::
+
+::: etape Chasser les dénominateurs
+En multipliant $P\left(\frac{p}{q}\right) = 0$ par $q^d$ :
+$$
+\begin{aligned}
+&a_d p^d + a_{d-1} p^{d-1} q + \cdots \\
+&\quad + a_1 p\, q^{d-1} + a_0 q^d = 0.
+\end{aligned}
+$$
+:::
+
+::: etape $p$ divise $a_0$
+Tous les termes sauf le dernier sont multiples de $p$, donc $p$ divise $a_0 q^d$. Comme $p \wedge q = 1$, la conséquence 2 du lemme de Gauss, appliquée $d - 1$ fois, donne $p \wedge q^d = 1$. Par le lemme de Gauss, $p \mid a_0$.
+:::
+
+::: etape $q$ divise $a_d$
+De même, tous les termes sauf le premier sont multiples de $q$, donc $q \mid a_d p^d$. Comme $q \wedge p^d = 1$, le lemme de Gauss donne $q \mid a_d$.
+:::
+
+::: resultat
+Si $\dfrac{p}{q}$ est une racine irréductible de $P$, alors $p \mid a_0$ et $q \mid a_d$.
+:::
+
+::: attention
+L’hypothèse « forme irréductible » est indispensable : $\frac{2}{3} = \frac{4}{6}$ est racine de $3x - 2$, mais $4$ ne divise pas $-2$.
+:::
+
+## Question 4 : Les racines rationnelles de $3x^3 + x^2 + x - 2$
+
+::: methode
+La question 3 ne laisse qu’un nombre fini de candidats : on les teste tous.
+:::
+
+::: etape Les candidats
+Si $\frac{p}{q}$ est une racine irréductible, $p$ divise $-2$ et $q$ divise $3$ : $p \in \{\pm 1, \pm 2\}$ et $q \in \{1, 3\}$. Les candidats sont
+$$\pm 1,\ \pm 2,\ \pm \frac{1}{3},\ \pm \frac{2}{3}.$$
+:::
+
+::: etape Le test
+On calcule $P(r)$ pour chaque candidat $r$ :
+
+| $r$ | $P(r)$ |
+|---|---|
+| $1$ | $3$ |
+| $-1$ | $-5$ |
+| $2$ | $28$ |
+| $-2$ | $-24$ |
+| $\dfrac{1}{3}$ | $-\dfrac{13}{9}$ |
+| $-\dfrac{1}{3}$ | $-\dfrac{7}{3}$ |
+| $\dfrac{2}{3}$ | $0$ |
+| $-\dfrac{2}{3}$ | $-\dfrac{28}{9}$ |
+
+Par exemple, $P\left(\dfrac{2}{3}\right) = \dfrac{8}{9} + \dfrac{4}{9} + \dfrac{6}{9} - \dfrac{18}{9} = 0$.
+:::
+
+::: etape Factorisation
+On cherche $P(x) = (3x - 2)(\alpha x^2 + \beta x + \gamma)$ ; par identification des coefficients de $x^3$, puis du terme constant, puis de $x^2$ : $\alpha = 1$, $\gamma = 1$, $\beta = 1$. On vérifie :
+$$
+\begin{aligned}
+&(3x - 2)(x^2 + x + 1) \\
+&= 3x^3 + 3x^2 + 3x - 2x^2 - 2x - 2 \\
+&= 3x^3 + x^2 + x - 2.
+\end{aligned}
+$$
+Le trinôme $x^2 + x + 1$ a pour discriminant $-3 \lt 0$ : il n’a pas de racine réelle.
+:::
+
+::: resultat
+La seule racine rationnelle de $P$ est $\dfrac{2}{3}$, et $P(x) = (3x - 2)(x^2 + x + 1)$.
+:::
+
+## Question 5 : Racines carrées et cubiques irrationnelles
+
+::: methode
+$\sqrt{n}$ est une racine du polynôme $x^2 - n$, de coefficient dominant $1$ : la question 3 force le dénominateur à valoir $1$.
+:::
+
+::: etape Le cas de $\sqrt{n}$
+Si $n = 0$, c’est le carré de $0$. Sinon, supposons $\sqrt{n} = \frac{p}{q}$ sous forme irréductible. C’est une racine de $x^2 - n$, de coefficients $a_2 = 1$ et $a_0 = -n \ne 0$. D’après la question 3, $q$ divise $1$, donc $q = 1$ : $\sqrt{n} = p$ est un entier, et $n = p^2$.
+:::
+
+::: etape $\sqrt{12}$
+$3^2 = 9 \lt 12 \lt 16 = 4^2$ : $12$ n’est pas le carré d’un entier, donc $\sqrt{12}$ est irrationnel.
+:::
+
+::: etape $\sqrt[3]{2}$
+C’est une racine de $x^3 - 2$. Une racine rationnelle serait un entier divisant $-2$, donc $\pm 1$ ou $\pm 2$, dont les cubes $\pm 1$ et $\pm 8$ diffèrent de $2$. Donc $\sqrt[3]{2}$ est irrationnel.
+:::
+
+::: resultat
+Si $\sqrt{n} \in \mathbb{Q}$, alors $n$ est un carré parfait ; $\sqrt{12}$ et $\sqrt[3]{2}$ sont irrationnels.
+:::
+
+::: retenir
+Une seule idée (forme irréductible + lemme de Gauss) démontre d’un coup l’irrationalité de $\sqrt{2}$, de $\sqrt{12}$, de $\sqrt[3]{2}$, et plus généralement de toute racine $k$-ième d’un entier qui n’est pas une puissance $k$-ième.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $d_n$ divise $(2n + 3) - 2(n + 4) = -5$ ; $d_n = 5$ si $n \equiv 1\ [5]$, $d_n = 1$ sinon ; fraction irréductible si et seulement si $n \not\equiv 1\ [5]$.
+2. $a + b$ est premier avec $a$ et avec $b$, donc avec $ab$.
+3. $p \mid a_0 q^d$ et $q \mid a_d p^d$, puis Gauss.
+4. Seule racine rationnelle : $\frac{2}{3}$ ; $P(x) = (3x - 2)(x^2 + x + 1)$.
+5. $q \mid 1$ donc $\sqrt{n}$ est entier ; $\sqrt{12}$ et $\sqrt[3]{2}$ sont irrationnels.
+
+===
+
+=== Entraînement - Inverse modulo n : congruences linéaires et partage d’un trésor
+Id: 5652
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Quels entiers $a \in \{1, 2, \dots, 11\}$ possèdent un inverse modulo $12$ ? Déterminer ces inverses. Pourquoi $4$ n’en a-t-il pas ?
+2. Résoudre la congruence $11x \equiv 7\ [30]$.
+3. Résoudre les congruences :
+   - a) $12x \equiv 18\ [30]$ ;
+   - b) $12x \equiv 20\ [30]$.
+4. Des pirates se partagent un trésor de $N$ pièces d’or, avec $N \lt 300$. S’ils sont $9$ à partager équitablement, il reste $4$ pièces ; s’ils sont $14$, il en reste $6$.
+   - a) Déterminer les valeurs possibles de $N$.
+   - b) Partagé équitablement entre $5$ pirates, le trésor laisse $2$ pièces. Combien de pièces contient-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les inversibles modulo $12$
+
+::: methode
+D’après le cours, $a$ possède un inverse modulo $12$ si et seulement si $a \wedge 12 = 1$. Comme $12 = 2^2 \times 3$, il s’agit des entiers divisibles ni par $2$ ni par $3$.
+:::
+
+::: etape Les entiers premiers avec $12$
+Dans $\{1, \dots, 11\}$, les entiers divisibles ni par $2$ ni par $3$ sont $1$, $5$, $7$ et $11$.
+:::
+
+::: etape Les inverses
+$$
+\begin{aligned}
+5 \times 5 &= 25 = 2 \times 12 + 1 \\
+7 \times 7 &= 49 = 4 \times 12 + 1 \\
+11 \times 11 &= 121 = 10 \times 12 + 1
+\end{aligned}
+$$
+Chacun des entiers $1$, $5$, $7$, $11$ est son propre inverse modulo $12$.
+:::
+
+::: etape Le cas de $4$
+Si $4u \equiv 1\ [12]$, il existe $v$ tel que $4u - 1 = 12v$, d’où $4(u - 3v) = 1$ : $4$ diviserait $1$, c’est absurde. C’est le cas $4 \wedge 12 = 4 \ne 1$ du théorème.
+:::
+
+::: resultat
+Les inversibles modulo $12$ sont $1$, $5$, $7$ et $11$ ; chacun est son propre inverse. L’entier $4$ n’a pas d’inverse, car $4 \wedge 12 = 4$.
+:::
+
+## Question 2 : Résoudre $11x \equiv 7\ [30]$
+
+::: methode
+Comme $11 \wedge 30 = 1$, on multiplie par un inverse de $11$ modulo $30$ : la congruence devient $x \equiv \dots$, sans aucune division.
+:::
+
+::: etape Un inverse de $11$
+$11^2 = 121 = 4 \times 30 + 1$, donc $11 \times 11 \equiv 1\ [30]$ : $11$ est son propre inverse modulo $30$.
+:::
+
+::: etape Multiplication par l’inverse
+En multipliant par $11$ les deux membres, et comme $11 \times 11 \equiv 1\ [30]$ :
+$$
+\begin{aligned}
+&11x \equiv 7\ [30] \\
+\iff\ &11 \times 11x \equiv 11 \times 7\ [30] \\
+\iff\ &x \equiv 77 \equiv 17\ [30].
+\end{aligned}
+$$
+L’équivalence vient de ce qu’on revient en arrière en multipliant à nouveau par $11$.
+:::
+
+::: resultat
+Les solutions sont les entiers $x \equiv 17\ [30]$, c’est-à-dire $x = 17 + 30k$, $k \in \mathbb{Z}$. Vérification : $11 \times 17 = 187 = 6 \times 30 + 7$.
+:::
+
+## Question 3 : Lorsque le coefficient n’est pas premier avec le module
+
+::: methode
+Ici $12 \wedge 30 = 6$ : $12$ n’a pas d’inverse modulo $30$. On revient à la définition $30 \mid 12x - b$ : il faut que $6$ divise $b$, et dans ce cas on divise tout par $6$.
+:::
+
+::: etape a) Réduction
+$12x \equiv 18\ [30]$ signifie qu’il existe $k$ tel que $12x - 18 = 30k$, c’est-à-dire, en divisant par $6$, $2x - 3 = 5k$. Donc
+$$12x \equiv 18\ [30] \iff 2x \equiv 3\ [5].$$
+:::
+
+::: etape a) Résolution modulo $5$
+$2 \times 3 = 6 \equiv 1\ [5]$ : $3$ est un inverse de $2$ modulo $5$. Donc $2x \equiv 3\ [5] \iff x \equiv 9 \equiv 4\ [5]$.
+:::
+
+::: etape a) Retour modulo $30$
+Les solutions sont les $x = 4 + 5k$. Modulo $30$, elles forment six classes : $x \equiv 4$, $9$, $14$, $19$, $24$ ou $29$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Aucune solution
+Si $12x - 20 = 30k$, alors $20 = 12x - 30k = 6(2x - 5k)$ serait divisible par $6$ : c’est faux. La congruence $12x \equiv 20\ [30]$ n’a pas de solution.
+:::
+
+::: resultat
+- a) $12x \equiv 18\ [30] \iff x \equiv 4\ [5]$, soit $x \equiv 4, 9, 14, 19, 24$ ou $29\ [30]$.
+- b) $12x \equiv 20\ [30]$ n’a aucune solution, car $6 \nmid 20$.
+:::
+
+::: attention
+« Simplifier par $12$ » n’a aucun sens modulo $30$ ; et diviser seulement le premier membre par $6$ serait faux. On divise **les trois** nombres $12$, $18$ et $30$ par $6$, ce qui est légitime parce qu’on repasse par l’égalité $12x - 18 = 30k$.
+:::
+
+## Question 4 : Le trésor des pirates
+
+::: methode
+On paramètre les solutions de la première congruence, puis on résout la seconde à l’aide d’un inverse modulo $14$.
+:::
+
+::: etape a) Mise en équations
+« Il reste $4$ pièces sur $9$ parts » et « il reste $6$ pièces sur $14$ parts » signifient
+$$N \equiv 4\ [9] \quad \text{et} \quad N \equiv 6\ [14].$$
+:::
+
+::: etape a) Première congruence
+$N \equiv 4\ [9]$ s’écrit $N = 4 + 9k$, avec $k \in \mathbb{Z}$.
+:::
+
+::: etape a) Seconde congruence
+$4 + 9k \equiv 6\ [14] \iff 9k \equiv 2\ [14]$. Or $9 \times 11 = 99 = 7 \times 14 + 1$ : $11$ est un inverse de $9$ modulo $14$. Donc
+$$9k \equiv 2\ [14] \iff k \equiv 22 \equiv 8\ [14].$$
+On écrit $k = 8 + 14j$, d’où $N = 4 + 9(8 + 14j) = 76 + 126j$.
+:::
+
+::: etape a) Les valeurs possibles
+Réciproquement, $76 = 8 \times 9 + 4 = 5 \times 14 + 6$ et $126 = 9 \times 14$ est multiple de $9$ et de $14$ : tous les entiers $76 + 126j$ conviennent. Avec $0 \le N \lt 300$ : $N = 76$ ou $N = 202$.
+:::
+
+::: etape b) Le troisième partage
+$76 = 15 \times 5 + 1$ laisse $1$ pièce, tandis que $202 = 40 \times 5 + 2$ en laisse $2$.
+:::
+
+::: resultat
+- a) $N \equiv 76\ [126]$, donc $N = 76$ ou $N = 202$.
+- b) Le trésor contient $202$ pièces.
+:::
+
+::: attention Erreur fréquente
+Ajouter les deux restes ou multiplier $9$ par $14$ sans résoudre : il faut résoudre $9k \equiv 2\ [14]$, avec l’inverse $11$ de $9$ modulo $14$.
+:::
+
+::: retenir
+Les solutions forment une seule classe modulo $9 \times 14 = 126$ : si $N$ et $N'$ sont solutions, $9$ et $14$ divisent $N - N'$, et comme $9 \wedge 14 = 1$, leur produit $126$ divise $N - N'$ (conséquence du lemme de Gauss).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1$, $5$, $7$, $11$, chacun étant son propre inverse ; $4 \wedge 12 = 4 \ne 1$.
+2. $x \equiv 17\ [30]$.
+3. a) $x \equiv 4\ [5]$, soit $x \equiv 4, 9, 14, 19, 24, 29\ [30]$ ; b) aucune solution.
+4. a) $N \equiv 76\ [126]$ : $N \in \{76, 202\}$ ; b) $N = 202$.
+
+===
+
+=== Entraînement - Petit théorème de Fermat : restes, divisibilité universelle et inverses
+Id: 5653
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Déterminer le reste de la division euclidienne de $3^{2026}$ par $17$.
+2. Montrer que, pour tout $n \in \mathbb{Z}$, l’entier $n^{13} - n$ est divisible par $2\,730$.
+3. Montrer que $7$ divise $2\,222^{5\,555} + 5\,555^{2\,222}$.
+4. Soient $p$ un nombre premier et $a$ un entier non divisible par $p$.
+   - a) Montrer que $a^{p-2}$ est un inverse de $a$ modulo $p$.
+   - b) Application : calculer le reste de $5^{21}$ modulo $23$ par élévations au carré successives, puis résoudre $5x \equiv 3\ [23]$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Reste de $3^{2026}$ modulo $17$
+
+::: methode
+$17$ est premier et ne divise pas $3$ : le petit théorème de Fermat donne $3^{16} \equiv 1\ [17]$, et on réduit l’exposant modulo $16$.
+:::
+
+::: etape Réduction de l’exposant
+$2026 = 16 \times 126 + 10$, donc
+$$3^{2026} = \left(3^{16}\right)^{126} \times 3^{10} \equiv 3^{10}\ [17].$$
+:::
+
+::: etape Calcul de $3^{10}$ modulo $17$
+On élève au carré en réduisant à chaque étape :
+$$
+\begin{aligned}
+3^2 &= 9 \\
+3^4 &= 81 = 4 \times 17 + 13 \equiv -4 \\
+3^8 &\equiv (-4)^2 = 16 \equiv -1 \\
+3^{10} &= 3^8 \times 3^2 \equiv -9 \equiv 8\ [17].
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le reste de la division de $3^{2026}$ par $17$ est $8$.
+:::
+
+::: attention Erreur fréquente
+Réduire l’exposant modulo $17$ au lieu de $16$ : c’est $3^{16} \equiv 1\ [17]$ que donne Fermat, donc on divise $2\,026$ par $p - 1 = 16$.
+:::
+
+::: retenir
+La figure montre que les puissances de $3$ parcourent les seize restes non nuls avant de revenir à $1$ : ici, aucune puissance plus petite que $3^{16}$ ne vaut $1$, et le théorème de Fermat est vraiment nécessaire.
+:::
+
+## Question 2 : $2\,730$ divise $n^{13} - n$
+
+::: methode
+On décompose $2\,730$ en nombres premiers distincts, on prouve la divisibilité par chacun d’eux avec Fermat, puis on recolle : des entiers premiers entre eux deux à deux qui divisent un même entier divisent leur produit.
+:::
+
+::: etape Décomposition
+$2\,730 = 2 \times 3 \times 5 \times 7 \times 13$, et pour ces cinq nombres premiers, $p - 1$ vaut $1$, $2$, $4$, $6$ ou $12$ : il **divise** $12$.
+:::
+
+::: etape Divisibilité par chaque $p$
+Soit $p \in \{2, 3, 5, 7, 13\}$ et $n \in \mathbb{Z}$.
+- Si $p \nmid n$ : $n^{p-1} \equiv 1\ [p]$ (Fermat). Comme $p - 1$ divise $12$, on a $n^{12} = \left(n^{p-1}\right)^{12/(p-1)} \equiv 1\ [p]$, puis $n^{13} \equiv n\ [p]$.
+- Si $p \mid n$ : $n^{13}$ et $n$ sont tous deux divisibles par $p$.
+
+Dans les deux cas, $p$ divise $n^{13} - n$.
+:::
+
+::: etape Recollement
+Les nombres premiers $2$, $3$, $5$, $7$, $13$ sont distincts, donc premiers entre eux deux à deux, et ils divisent tous $n^{13} - n$ : leur produit $2\,730$ divise $n^{13} - n$.
+:::
+
+::: resultat
+Pour tout $n \in \mathbb{Z}$, $2\,730$ divise $n^{13} - n$.
+:::
+
+::: attention
+Fermat ne donne pas directement l’exposant $13$ pour $p = 7$ : il faut remarquer que $p - 1 = 6$ divise $12$. Pour $p = 11$, en revanche, $10$ ne divise pas $12$ : par exemple, $2^{13} - 2 = 8\,190$ n’est pas divisible par $11$.
+:::
+
+## Question 3 : $7$ divise $2\,222^{5\,555} + 5\,555^{2\,222}$
+
+::: methode
+On remplace chaque base par son reste modulo $7$, puis on réduit chaque exposant modulo $6$ grâce au théorème de Fermat.
+:::
+
+::: etape Les bases
+$2\,222 = 7 \times 317 + 3$ et $5\,555 = 7 \times 793 + 4$ : $2\,222 \equiv 3$ et $5\,555 \equiv 4\ [7]$.
+:::
+
+::: etape Le premier terme
+$7$ est premier et ne divise pas $3$ : $3^6 \equiv 1\ [7]$. Comme $5\,555 = 6 \times 925 + 5$ :
+$$2\,222^{5\,555} \equiv 3^{5} = 243 \equiv 5\ [7],$$
+car $243 = 7 \times 34 + 5$.
+:::
+
+::: etape Le second terme
+De même, $4^6 \equiv 1\ [7]$ et $2\,222 = 6 \times 370 + 2$ :
+$$5\,555^{2\,222} \equiv 4^{2} = 16 \equiv 2\ [7].$$
+:::
+
+::: resultat
+La somme $2\,222^{5\,555} + 5\,555^{2\,222}$ est congrue à $5 + 2 = 7 \equiv 0$ modulo $7$ : elle est divisible par $7$.
+:::
+
+## Question 4 : L’inverse par Fermat
+
+::: methode
+Fermat dit exactement que $a \times a^{p-2} = a^{p-1} \equiv 1\ [p]$ ; pour calculer $a^{p-2}$, on utilise l’exponentiation rapide.
+:::
+
+::: etape a) L’inverse
+$p$ est premier et ne divise pas $a$ : $a \times a^{p-2} = a^{p-1} \equiv 1\ [p]$. Donc $a^{p-2}$ est un inverse de $a$ modulo $p$.
+:::
+
+::: etape b) Calcul de $5^{21}$ modulo $23$
+On écrit $21 = 16 + 4 + 1$ et on élève au carré :
+$$
+\begin{aligned}
+5^2 &= 25 \equiv 2 \\
+5^4 &\equiv 2^2 = 4 \\
+5^8 &\equiv 4^2 = 16 \\
+5^{16} &\equiv 16^2 = 256 \equiv 3\ [23],
+\end{aligned}
+$$
+car $256 = 11 \times 23 + 3$. Donc
+$$
+\begin{aligned}
+5^{21} &= 5^{16} \times 5^4 \times 5 \\
+&\equiv 3 \times 4 \times 5 = 60 \\
+&\equiv 14\ [23].
+\end{aligned}
+$$
+:::
+
+::: etape b) Résolution de $5x \equiv 3\ [23]$
+D’après a), $14$ est un inverse de $5$ modulo $23$ (contrôle : $5 \times 14 = 70 = 3 \times 23 + 1$). En multipliant par $14$ :
+$$5x \equiv 3\ [23] \iff x \equiv 42 \equiv 19\ [23].$$
+Vérification : $5 \times 19 = 95 = 4 \times 23 + 3$.
+:::
+
+::: resultat
+- a) $a^{p-2}$ est un inverse de $a$ modulo $p$.
+- b) $5^{21} \equiv 14\ [23]$, et $5x \equiv 3\ [23] \iff x \equiv 19\ [23]$.
+:::
+
+::: retenir
+Modulo un nombre premier, on a deux façons de calculer un inverse : l’algorithme d’Euclide étendu, ou la puissance $a^{p-2}$ par exponentiation rapide. La seconde est celle qu’utilisent souvent les programmes.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $3^{2026} \equiv 3^{10} \equiv 8\ [17]$ : le reste est $8$.
+2. $2\,730 = 2 \times 3 \times 5 \times 7 \times 13$ et $p - 1 \mid 12$ pour chacun : $p \mid n^{13} - n$, puis le produit divise.
+3. $3^{5\,555} + 4^{2\,222} \equiv 3^5 + 4^2 \equiv 5 + 2 \equiv 0\ [7]$.
+4. a) $a \times a^{p-2} = a^{p-1} \equiv 1\ [p]$ ; b) $5^{21} \equiv 14\ [23]$ et $x \equiv 19\ [23]$.
+
+===
+
+=== Approfondissement - Formule de Legendre : valuations de n! et du coefficient binomial central
+Id: 5654
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $p$ est un nombre premier et $n \in \mathbb{N}^*$ ; $\lfloor x \rfloor$ désigne la partie entière du réel $x$.
+
+1. Soit $m \in \mathbb{N}^*$. Montrer que le nombre de multiples de $m$ dans $\{1, 2, \dots, n\}$ est $\left\lfloor \dfrac{n}{m} \right\rfloor$.
+2. **Formule de Legendre.** Justifier que $v_p(n!) = \displaystyle\sum_{k=1}^{n} v_p(k)$, puis, en comptant de deux façons les points de la figure (pour $n = 20$ et $p = 2$, la colonne $k$ porte $v_2(k)$ points), démontrer que
+   $$v_p(n!) = \sum_{j \ge 1} \left\lfloor \frac{n}{p^j} \right\rfloor,$$
+   somme dont seuls un nombre fini de termes sont non nuls.
+
+[IMAGE_1]
+
+3. Calculer $v_2(20!)$ et $v_5(2\,026!)$. Par combien de zéros se termine l’écriture décimale de $2\,026!$ ?
+4. Le coefficient binomial central. On note $c_n = \dbinom{2n}{n}$.
+   - a) Montrer que, pour tout réel $x$, $\lfloor 2x \rfloor - 2\lfloor x \rfloor \in \{0, 1\}$.
+   - b) En déduire une expression de $v_p(c_n)$ comme somme de termes égaux à $0$ ou à $1$, puis que $p^{v_p(c_n)} \le 2n$.
+5. Pour chaque nombre premier $p \le 2n$, on note $e_p$ le plus grand entier tel que $p^{e_p} \le 2n$, et on pose $L_n = \prod_{p \le 2n} p^{e_p}$.
+   - a) Montrer que chacun des entiers $1, 2, \dots, 2n$ divise $L_n$.
+   - b) Montrer que $c_n$ divise $L_n$. Vérifier sur l’exemple $n = 5$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Compter les multiples de $m$
+
+::: methode
+Les multiples de $m$ dans $\{1, \dots, n\}$ sont $m, 2m, \dots, qm$ : il suffit de trouver le plus grand $q$, qui est le quotient de $n$ par $m$.
+:::
+
+::: etape Les multiples
+Les multiples de $m$ compris entre $1$ et $n$ sont les $jm$ avec $j \ge 1$ et $jm \le n$, c’est-à-dire $1 \le j \le n/m$. Pour un entier $j$, l’inégalité $j \le n/m$ équivaut à $j \le \lfloor n/m \rfloor$, car $\lfloor n/m \rfloor$ est le plus grand entier inférieur ou égal à $n/m$. Ce sont donc les entiers $j$ de $1$ à $\lfloor n/m \rfloor$.
+:::
+
+::: resultat
+Il y a exactement $\left\lfloor \dfrac{n}{m} \right\rfloor$ multiples de $m$ dans $\{1, \dots, n\}$ : c’est le quotient de la division euclidienne de $n$ par $m$.
+:::
+
+## Question 2 : La formule de Legendre
+
+::: methode
+On compte les facteurs $p$ de $n!$ « colonne par colonne » (entier par entier), puis « ligne par ligne » : la ligne $j$ contient un point pour chaque multiple de $p^j$.
+:::
+
+::: etape Valuation d’un produit
+Comme $n! = 1 \times 2 \times \cdots \times n$ et $v_p(ab) = v_p(a) + v_p(b)$, une récurrence immédiate donne
+$$v_p(n!) = \sum_{k=1}^{n} v_p(k).$$
+:::
+
+::: etape Chaque $v_p(k)$ est un nombre de puissances de $p$
+Pour $j \ge 1$, $p^j$ divise $k$ si et seulement si $j \le v_p(k)$. Donc $v_p(k)$ est le nombre d’entiers $j \ge 1$ tels que $p^j \mid k$ : c’est la hauteur de la colonne $k$ de la figure.
+:::
+
+::: etape Comptage ligne par ligne
+On compte les couples $(k, j)$ avec $1 \le k \le n$, $j \ge 1$ et $p^j \mid k$ de deux façons :
+- par colonnes : la colonne $k$ contient $v_p(k)$ points, d’où le total $\sum_{k=1}^{n} v_p(k) = v_p(n!)$ ;
+- par lignes : la ligne $j$ contient un point par multiple de $p^j$ dans $\{1, \dots, n\}$, soit $\lfloor n/p^j \rfloor$ points (question 1).
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$v_p(n!) = \sum_{j \ge 1} \left\lfloor \frac{n}{p^j} \right\rfloor$$
+Les termes sont nuls dès que $p^j \gt n$ : la somme est finie.
+:::
+
+## Question 3 : Applications numériques
+
+::: methode
+On applique la formule de Legendre ; pour les zéros, on remarque que $10^t$ divise un entier $N$ si et seulement si $t \le v_2(N)$ et $t \le v_5(N)$ (caractérisation de la divisibilité par les valuations).
+:::
+
+::: etape $v_2(20!)$
+$$v_2(20!) = 10 + 5 + 2 + 1 = 18,$$
+car $\lfloor 20/2 \rfloor = 10$, $\lfloor 20/4 \rfloor = 5$, $\lfloor 20/8 \rfloor = 2$, $\lfloor 20/16 \rfloor = 1$, et $32 \gt 20$. Ce sont les quatre lignes de la figure.
+:::
+
+::: etape $v_5(2\,026!)$
+$$
+\begin{aligned}
+v_5(2\,026!) &= 405 + 81 + 16 + 3 \\
+&= 505,
+\end{aligned}
+$$
+car $\lfloor 2026/5 \rfloor = 405$, $\lfloor 2026/25 \rfloor = 81$, $\lfloor 2026/125 \rfloor = 16$, $\lfloor 2026/625 \rfloor = 3$, et $5^5 = 3\,125 \gt 2\,026$.
+:::
+
+::: etape Les zéros finaux
+Le nombre de zéros finaux de $N = 2\,026!$ est le plus grand $t$ tel que $10^t = 2^t 5^t$ divise $N$, c’est-à-dire $\min\big(v_2(N), v_5(N)\big)$. Or $v_2(N) \ge \lfloor 2026/2 \rfloor = 1\,013 \gt 505$ : le minimum est $v_5(N) = 505$.
+:::
+
+::: resultat
+$v_2(20!) = 18$, $v_5(2\,026!) = 505$, et l’écriture décimale de $2\,026!$ se termine par $505$ zéros.
+:::
+
+::: attention
+Compter seulement les multiples de $5$ ($405$) est faux : $25$, $125$ et $625$ apportent plusieurs facteurs $5$ chacun. C’est tout l’intérêt des lignes successives de la formule.
+:::
+
+## Question 4 : Valuations de $c_n = \binom{2n}{n}$
+
+::: methode
+On encadre $2x$ à l’aide de $\lfloor x \rfloor$, puis on applique la formule de Legendre à $(2n)!$ et à $n!$, puisque $(2n)! = c_n\,(n!)^2$.
+:::
+
+::: etape a) L’encadrement
+Par définition, $\lfloor x \rfloor \le x \lt \lfloor x \rfloor + 1$, donc
+$$2\lfloor x \rfloor \le 2x \lt 2\lfloor x \rfloor + 2.$$
+L’entier $2\lfloor x \rfloor$ est inférieur ou égal à $2x$, donc à $\lfloor 2x \rfloor$ ; et $\lfloor 2x \rfloor \le 2x \lt 2\lfloor x \rfloor + 2$ impose $\lfloor 2x \rfloor \le 2\lfloor x \rfloor + 1$. Ainsi $\lfloor 2x \rfloor - 2\lfloor x \rfloor \in \{0, 1\}$.
+:::
+
+::: etape b) La valuation
+De $(2n)! = c_n\,(n!)^2$ et de la valuation d’un produit, on tire
+$$v_p(c_n) = v_p\big((2n)!\big) - 2\,v_p(n!).$$
+Avec la formule de Legendre :
+$$v_p(c_n) = \sum_{j \ge 1} \Big( \big\lfloor 2n/p^j \big\rfloor - 2\big\lfloor n/p^j \big\rfloor \Big).$$
+D’après a) avec $x = n/p^j$, chaque terme vaut $0$ ou $1$.
+:::
+
+::: etape b) La majoration
+Si $p^j \gt 2n$, les deux parties entières sont nulles : seuls les $j$ tels que $p^j \le 2n$ peuvent contribuer. Notons $e$ le plus grand entier tel que $p^e \le 2n$ ($e = 0$ si $p \gt 2n$) : il y a $e$ tels indices, donc $v_p(c_n) \le e$ et
+$$p^{v_p(c_n)} \le p^{e} \le 2n.$$
+:::
+
+::: resultat
+$v_p(c_n)$ est une somme de termes égaux à $0$ ou $1$, et $p^{v_p(c_n)} \le 2n$.
+:::
+
+## Question 5 : Un multiple commun de $1, 2, \dots, 2n$
+
+::: methode
+On compare les valuations : $a \mid b$ si et seulement si $v_p(a) \le v_p(b)$ pour tout nombre premier $p$. Par construction, $v_p(L_n) = e_p$ pour $p \le 2n$, et $v_p(L_n) = 0$ pour $p \gt 2n$.
+:::
+
+::: etape a) Chaque $k \le 2n$ divise $L_n$
+Soient $k \in \{1, \dots, 2n\}$ et $p$ un nombre premier qui divise $k$. Alors $p \le k \le 2n$ et $p^{v_p(k)} \le k \le 2n$, donc $v_p(k) \le e_p = v_p(L_n)$. Pour les nombres premiers qui ne divisent pas $k$, $v_p(k) = 0$. Donc $k \mid L_n$.
+:::
+
+::: etape b) $c_n$ divise $L_n$
+Un facteur premier $p$ de $c_n$ divise $(2n)! = 1 \times 2 \times \cdots \times 2n$, donc l’un des facteurs (lemme d’Euclide) : $p \le 2n$. D’après la question 4, $p^{v_p(c_n)} \le 2n$, donc $v_p(c_n) \le e_p$. Pour un nombre premier qui ne divise pas $c_n$, la valuation est nulle et l’inégalité est évidente. La caractérisation par les valuations donne $c_n \mid L_n$.
+:::
+
+::: etape b) L’exemple $n = 5$
+$2n = 10$ : $e_2 = 3$ ($8 \le 10 \lt 16$), $e_3 = 2$ ($9 \le 10$), $e_5 = e_7 = 1$. Donc
+$$L_5 = 2^3 \times 3^2 \times 5 \times 7 = 2\,520,$$
+et $c_5 = \dbinom{10}{5} = 252$ divise bien $2\,520 = 10 \times 252$.
+:::
+
+::: resultat
+Les entiers $1, \dots, 2n$ divisent $L_n$, et $c_n$ divise $L_n$ ; pour $n = 5$ : $252 \mid 2\,520$.
+:::
+
+::: retenir
+$L_n$ est en fait le PPCM de $1, 2, \dots, 2n$ (pour chaque $p$, l’exposant maximal parmi ces entiers est atteint en $p^{e_p}$). Le résultat montre que ce PPCM est au moins $c_n = \binom{2n}{n}$, qui croît comme $4^n$ à un facteur polynomial près : c’est le point de départ des estimations de Tchebychev sur la répartition des nombres premiers.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les multiples sont $jm$ pour $1 \le j \le \left\lfloor \frac{n}{m} \right\rfloor$.
+2. $v_p(n!) = \sum_k v_p(k)$, et la ligne $j$ contient $\lfloor n/p^j \rfloor$ points : $v_p(n!) = \sum_{j \ge 1} \lfloor n/p^j \rfloor$.
+3. $v_2(20!) = 18$ ; $v_5(2\,026!) = 505$ ; $505$ zéros finaux.
+4. a) $2\lfloor x \rfloor \le \lfloor 2x \rfloor \le 2\lfloor x \rfloor + 1$ ; b) $v_p(c_n)$ est la somme des $\lfloor 2n/p^j \rfloor - 2\lfloor n/p^j \rfloor$, termes égaux à $0$ ou $1$ et nuls si $p^j \gt 2n$ ; d’où $p^{v_p(c_n)} \le 2n$.
+5. a) $v_p(k) \le e_p$ pour tout $p$ ; b) $v_p(c_n) \le e_p$ ; $L_5 = 2\,520 = 10 \times 252$.
+
+===
+
+=== Approfondissement - Nombres premiers : forme 4k + 3, nombres de Fermat et grands écarts
+Id: 5655
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $N \in \mathbb{N}^*$ tel que $N \equiv 3\ [4]$.
+   - a) Montrer que tout diviseur premier de $N$ est congru à $1$ ou à $3$ modulo $4$.
+   - b) Montrer que $N$ possède au moins un diviseur premier congru à $3$ modulo $4$.
+2. En déduire qu’il existe une infinité de nombres premiers congrus à $3$ modulo $4$. On pourra raisonner par l’absurde et considérer $N = 4q_1 q_2 \cdots q_r - 1$.
+3. Pour $n \in \mathbb{N}$, on pose $F_n = 2^{2^n} + 1$ (nombres de Fermat : $F_0 = 3$, $F_1 = 5$, $F_2 = 17$…).
+   - a) Montrer que, pour tout $n \ge 1$, $F_0 F_1 \cdots F_{n-1} = F_n - 2$.
+   - b) En déduire que les nombres de Fermat sont premiers entre eux deux à deux.
+   - c) En déduire une nouvelle démonstration de l’infinité des nombres premiers.
+4. Soit $n \ge 2$. Montrer que les $n - 1$ entiers consécutifs $n! + 2$, $n! + 3$, …, $n! + n$ sont tous composés. Qu’en déduit-on sur les écarts entre deux nombres premiers consécutifs ? Illustrer avec $n = 6$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les diviseurs premiers d’un entier congru à $3$ modulo $4$
+
+::: methode
+On raisonne sur les restes modulo $4$ : le produit d’entiers congrus à $1$ modulo $4$ est encore congru à $1$, donc il ne peut pas valoir $N \equiv 3$.
+:::
+
+::: etape a) Diviseurs premiers impairs
+$N = 4k + 3$ est impair, donc $2$ ne le divise pas : ses diviseurs premiers sont impairs. Un entier impair est congru à $1$ ou à $3$ modulo $4$ (les restes $0$ et $2$ correspondent aux entiers pairs).
+:::
+
+::: etape b) Par l’absurde
+Écrivons $N = p_1 p_2 \cdots p_s$ comme produit de nombres premiers ($s \ge 1$, car $N \ge 3$). Si tous les $p_i$ étaient congrus à $1$ modulo $4$, la compatibilité avec le produit donnerait
+$$N \equiv 1 \times 1 \times \cdots \times 1 = 1\ [4],$$
+ce qui contredit $N \equiv 3\ [4]$. L’un des $p_i$ est donc congru à $3$ modulo $4$.
+:::
+
+::: resultat
+Tout entier $N \equiv 3\ [4]$ possède un diviseur premier congru à $3$ modulo $4$.
+:::
+
+## Question 2 : Infinité des nombres premiers de la forme $4k + 3$
+
+::: methode
+On adapte la démonstration d’Euclide : l’entier $N = 4q_1 \cdots q_r - 1$ est construit pour être congru à $3$ modulo $4$ et pour n’être divisible par aucun des $q_i$.
+:::
+
+::: etape Hypothèse absurde
+Supposons qu’il n’y ait qu’un nombre fini de nombres premiers congrus à $3$ modulo $4$ : $q_1 = 3$, $q_2$, …, $q_r$. Posons $N = 4q_1 \cdots q_r - 1 \ge 11$. Alors $N \equiv -1 \equiv 3\ [4]$.
+:::
+
+::: etape Contradiction
+D’après la question 1, $N$ a un diviseur premier $q \equiv 3\ [4]$, donc $q$ est l’un des $q_i$. Alors $q$ divise $N$ et $4q_1 \cdots q_r$, donc leur différence, $1$ : c’est absurde.
+:::
+
+::: resultat
+Il existe une infinité de nombres premiers congrus à $3$ modulo $4$.
+:::
+
+::: attention
+Le même argument ne marche pas pour la forme $4k + 1$ : un entier congru à $1$ modulo $4$ peut n’avoir aucun diviseur premier de cette forme, comme $21 = 3 \times 7$. Le résultat reste vrai, mais sa démonstration demande d’autres outils.
+:::
+
+## Question 3 : Les nombres de Fermat
+
+::: methode
+L’identité $(x - 1)(x + 1) = x^2 - 1$, avec $x = 2^{2^n}$, donne $(F_n - 2)\,F_n = F_{n+1} - 2$ : on raisonne par récurrence. Un diviseur commun à $F_m$ et $F_n$ divisera alors $2$.
+:::
+
+::: etape a) Initialisation
+Pour $n = 1$ : $F_0 = 3$ et $F_1 - 2 = 5 - 2 = 3$.
+:::
+
+::: etape a) Hérédité
+Soit $n \ge 1$ tel que $F_0 \cdots F_{n-1} = F_n - 2 = 2^{2^n} - 1$. Alors
+$$
+\begin{aligned}
+&F_0 \cdots F_{n-1} F_n \\
+&= \left(2^{2^n} - 1\right)\left(2^{2^n} + 1\right) \\
+&= \left(2^{2^n}\right)^2 - 1 = 2^{2^{n+1}} - 1 \\
+&= F_{n+1} - 2.
+\end{aligned}
+$$
+Par récurrence, l’égalité est vraie pour tout $n \ge 1$.
+:::
+
+::: etape b) Premiers entre eux deux à deux
+Soient $m \lt n$ et $d = F_m \wedge F_n$. Comme $F_m$ est l’un des facteurs du produit $F_0 \cdots F_{n-1} = F_n - 2$, l’entier $d$ divise $F_n - 2$ ; il divise aussi $F_n$, donc il divise $2$. Or $F_n$ est impair : $d = 1$.
+:::
+
+::: etape c) Infinité des nombres premiers
+Chaque $F_n \ge 3$ possède un diviseur premier $p_n$. Si $m \ne n$, alors $p_m \ne p_n$ : sinon ce nombre premier diviserait $F_m \wedge F_n = 1$. Les nombres premiers $p_0$, $p_1$, $p_2$, … sont donc deux à deux distincts : il y en a une infinité.
+:::
+
+::: resultat
+$F_0 \cdots F_{n-1} = F_n - 2$ ; les $F_n$ sont premiers entre eux deux à deux ; leurs diviseurs premiers forment une famille infinie de nombres premiers distincts.
+:::
+
+::: retenir
+$F_0$ à $F_4$ ($3$, $5$, $17$, $257$, $65\,537$) sont premiers, mais $F_5 = 4\,294\,967\,297 = 641 \times 6\,700\,417$ ne l’est pas (Euler) : la démonstration n’utilise pas la primalité des $F_n$, seulement le fait qu’ils sont premiers entre eux deux à deux.
+:::
+
+## Question 4 : Des intervalles sans nombre premier
+
+::: methode
+L’entier $n! + k$ est construit pour être divisible par $k$ : on ajoute à $n!$, multiple de $k$, l’entier $k$ lui-même.
+:::
+
+::: etape Chaque $n! + k$ est composé
+Soit $k \in \{2, \dots, n\}$. L’entier $k$ est l’un des facteurs de $n! = 1 \times 2 \times \cdots \times n$, donc $k \mid n!$, puis $k \mid n! + k$. Comme $2 \le k \lt n! + k$, l’entier $n! + k$ a un diviseur autre que $1$ et lui-même : il est composé.
+:::
+
+::: etape Conséquence sur les écarts
+On obtient $n - 1$ entiers consécutifs composés. Si $p$ est le plus grand nombre premier inférieur à $n! + 2$ et $p'$ le plus petit nombre premier supérieur à $n! + n$, alors $p' - p \ge n$. Comme $n$ est arbitraire, les écarts entre nombres premiers consécutifs ne sont pas bornés.
+:::
+
+::: etape L’exemple $n = 6$
+$6! = 720$ : les entiers $722$, $723$, $724$, $725$, $726$ sont divisibles respectivement par $2$, $3$, $4$, $5$, $6$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les entiers $n! + 2, \dots, n! + n$ sont composés : il existe des intervalles d’entiers consécutifs sans nombre premier aussi longs que l’on veut. Pour $n = 6$ : $722, \dots, 726$.
+:::
+
+::: attention
+Ces intervalles ne sont pas forcément les premiers de cette longueur : entre $719$ et $727$, tous deux premiers, les sept entiers $720$ à $726$ sont composés, et des écarts au moins aussi grands apparaissent bien avant : $113$ et $127$ sont deux nombres premiers consécutifs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $N$ est impair ; b) si tous ses facteurs premiers étaient $\equiv 1\ [4]$, on aurait $N \equiv 1\ [4]$.
+2. Avec $N = 4q_1 \cdots q_r - 1 \equiv 3\ [4]$, un facteur premier $q \equiv 3\ [4]$ diviserait $1$ : absurde.
+3. a) Récurrence avec $\left(2^{2^n} - 1\right)\left(2^{2^n} + 1\right) = 2^{2^{n+1}} - 1$ ; b) $F_m \wedge F_n$ divise $2$ et les $F_n$ sont impairs ; c) des diviseurs premiers deux à deux distincts.
+4. $k \mid n! + k$ pour $2 \le k \le n$ ; écarts non bornés ; pour $n = 6$ : $722$ à $726$.
+
+===
+
+=== Type concours - Théorème de Sylvester : les montants réalisables avec deux pièces
+Id: 5656
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $a$ et $b$ deux entiers supérieurs ou égaux à $2$, **premiers entre eux**. Un entier naturel $n$ est dit **réalisable** s’il existe $x, y \in \mathbb{N}$ tels que $n = ax + by$ : c’est un montant que l’on peut payer exactement avec des pièces de valeurs $a$ et $b$.
+
+**Partie A : un exemple.** On prend $a = 5$ et $b = 8$.
+
+1. La figure range les entiers de $0$ à $39$ en huit colonnes, selon leur reste modulo $8$. Montrer que si $n$ est réalisable, alors $n + 8$ l’est aussi, puis déterminer, colonne par colonne, les entiers réalisables. Quel est le plus grand entier non réalisable ? Combien y a-t-il d’entiers naturels non réalisables ?
+
+[IMAGE_1]
+
+**Partie B : le cas général.**
+
+2. Montrer que tout entier $n \in \mathbb{Z}$ s’écrit de manière **unique** $n = ax + by$ avec $x \in \{0, 1, \dots, b - 1\}$ et $y \in \mathbb{Z}$. On appellera cette écriture l’**écriture réduite** de $n$.
+3. Montrer qu’un entier naturel $n$ est réalisable si et seulement si, dans son écriture réduite, $y \ge 0$.
+4. On pose $g = ab - a - b$. Montrer que $g$ n’est pas réalisable, mais que tout entier $n \gt g$ l’est.
+5. Montrer que, pour tout $n \in \{0, 1, \dots, g\}$, exactement un des deux entiers $n$ et $g - n$ est réalisable. En déduire qu’il y a exactement $\dfrac{(a - 1)(b - 1)}{2}$ entiers naturels non réalisables. Vérifier ces résultats sur la partie A, puis expliquer ce que contrôle le programme suivant et ce qu’il affiche.
+
+```python
+def non_realisables(a, b):
+    # n < a*b est réalisable ssi
+    # n = a*x + b*y, x < b, y < a
+    ok = [False] * (a * b)
+    for x in range(b):
+        for y in range(a):
+            n = a * x + b * y
+            if n < a * b:
+                ok[n] = True
+    return [n for n in range(a * b)
+            if not ok[n]]
+
+L = non_realisables(5, 8)
+print(len(L), max(L))
+L = non_realisables(7, 11)
+print(len(L), max(L))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’exemple des pièces de $5$ et de $8$
+
+::: methode
+Dans une colonne, on passe d’une case à la suivante en ajoutant $8$ : dès qu’un entier de la colonne est réalisable, tous ceux qui sont en dessous le sont. Il suffit donc de trouver, dans chaque colonne, le plus petit entier réalisable.
+:::
+
+::: etape Ajouter $8$
+Si $n = 5x + 8y$ avec $x, y \in \mathbb{N}$, alors $n + 8 = 5x + 8(y + 1)$ est réalisable.
+:::
+
+::: etape Le premier entier réalisable de chaque colonne
+Le plus petit entier réalisable d’une colonne s’obtient sans pièce de $8$ (sinon, en en retirant une, on trouverait un entier réalisable plus petit dans la même colonne) : c’est un multiple de $5$. Les multiples $0$, $5$, $10$, …, $35$ ont pour restes modulo $8$ :
+
+| multiple de $5$ | reste modulo $8$ |
+|---|---|
+| $0$ | $0$ |
+| $5$ | $5$ |
+| $10$ | $2$ |
+| $15$ | $7$ |
+| $20$ | $4$ |
+| $25$ | $1$ |
+| $30$ | $6$ |
+| $35$ | $3$ |
+
+Les huit restes sont distincts : chaque colonne reçoit exactement un de ces multiples, qui est son premier entier réalisable.
+:::
+
+::: etape Les entiers non réalisables
+Dans chaque colonne, les entiers situés **au-dessus** de ce premier multiple de $5$ ne sont pas réalisables :
+- colonne $1$ : $1$, $9$, $17$ ; colonne $2$ : $2$ ;
+- colonne $3$ : $3$, $11$, $19$, $27$ ; colonne $4$ : $4$, $12$ ;
+- colonne $6$ : $6$, $14$, $22$ ; colonne $7$ : $7$.
+
+Les colonnes $0$ et $5$ commencent par $0$ et $5$ : tous leurs entiers sont réalisables.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les entiers naturels non réalisables sont $1, 2, 3, 4, 6, 7, 9, 11, 12, 14, 17, 19, 22, 27$ : il y en a $14$, et le plus grand est $27$. Tout entier $n \ge 28$ est réalisable : on le lit sur la figure jusqu’à $39$, puis on ajoute des pièces de $8$.
+:::
+
+::: attention Erreur fréquente
+Chercher le premier entier réalisable d’une colonne parmi des sommes qui contiennent des pièces de $8$ : il n’en contient aucune, c’est un multiple de $5$.
+:::
+
+## Question 2 : L’écriture réduite
+
+::: methode
+L’existence vient de Bézout (on écrit $n$ comme combinaison de $a$ et $b$), puis d’une division euclidienne pour ramener $x$ entre $0$ et $b - 1$ ; l’unicité vient du lemme de Gauss.
+:::
+
+::: etape Existence
+Comme $a \wedge b = 1$, il existe $u, v \in \mathbb{Z}$ tels que $au + bv = 1$, donc $n = a(nu) + b(nv)$. Divisons $nu$ par $b$ : $nu = bq + x$ avec $0 \le x \le b - 1$. Alors
+$$
+\begin{aligned}
+n &= a(bq + x) + b(nv) \\
+&= ax + b(aq + nv),
+\end{aligned}
+$$
+et $y = aq + nv$ est un entier.
+:::
+
+::: etape Unicité
+Si $ax + by = ax' + by'$ avec $x, x' \in \{0, \dots, b - 1\}$, alors $a(x - x') = b(y' - y)$. Ainsi $b$ divise $a(x - x')$ et $b \wedge a = 1$ : par le lemme de Gauss, $b \mid x - x'$. Or $|x - x'| \le b - 1$, donc $x = x'$, puis $by = by'$ et $y = y'$.
+:::
+
+::: resultat
+Tout entier $n$ s’écrit de manière unique $n = ax + by$ avec $0 \le x \le b - 1$ et $y \in \mathbb{Z}$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’unicité : sans la condition $0 \le x \le b - 1$, un entier a une infinité d’écritures $ax + by$, et le signe de $y$ ne voudrait plus rien dire.
+:::
+
+## Question 3 : Réalisable si et seulement si $y \ge 0$
+
+::: methode
+Une écriture $n = ax' + by'$ avec $x', y' \ge 0$ peut toujours être « réduite » : on retire des paquets de $b$ pièces de valeur $a$, qu’on échange contre $a$ pièces de valeur $b$, ce qui ne fait qu’augmenter $y'$.
+:::
+
+::: etape Le sens direct
+Supposons $n = ax' + by'$ avec $x', y' \in \mathbb{N}$. Divisons $x'$ par $b$ : $x' = bq + x$ avec $0 \le x \le b - 1$, et $q \ge 0$ car $x' \ge 0$. Alors
+$$n = ax + b(y' + aq).$$
+Par unicité, c’est l’écriture réduite de $n$, et son $y = y' + aq$ est positif ou nul.
+:::
+
+::: etape La réciproque
+Si l’écriture réduite $n = ax + by$ a $y \ge 0$, alors $x \ge 0$ et $y \ge 0$ : $n$ est réalisable.
+:::
+
+::: resultat
+Un entier naturel $n$ est réalisable si et seulement si son écriture réduite $n = ax + by$ vérifie $y \ge 0$.
+:::
+
+## Question 4 : Le plus grand montant non réalisable
+
+::: methode
+On lit l’écriture réduite de $g$ ; pour $n \gt g$, on minore $by = n - ax$ en utilisant $x \le b - 1$.
+:::
+
+::: etape $g$ n’est pas réalisable
+$$
+\begin{aligned}
+g &= ab - a - b \\
+&= a(b - 1) + b \times (-1),
+\end{aligned}
+$$
+avec $0 \le b - 1 \le b - 1$ : c’est l’écriture réduite de $g$, et $y = -1 \lt 0$. D’après la question 3, $g$ n’est pas réalisable.
+:::
+
+::: etape Tout $n \gt g$ est réalisable
+Soit $n \gt g$ et $n = ax + by$ son écriture réduite. Comme $x \le b - 1$ :
+$$
+\begin{aligned}
+by &= n - ax \ge n - a(b - 1) \\
+&\gt g - ab + a = -b.
+\end{aligned}
+$$
+Donc $y \gt -1$, c’est-à-dire $y \ge 0$ : $n$ est réalisable.
+:::
+
+::: resultat
+$g = ab - a - b$ est le plus grand entier non réalisable.
+:::
+
+::: attention Erreur fréquente
+Croire que $g = ab - a - b$ est réalisable parce qu’il s’écrit $a(b - 1) - b$ : cette écriture a $y = -1 \lt 0$, et c’est l’écriture réduite, donc la seule à examiner.
+:::
+
+## Question 5 : Compter les montants non réalisables
+
+::: methode
+On associe à chaque $n$ de $\{0, \dots, g\}$ son « symétrique » $g - n$ : leurs écritures réduites ont des $y$ de signes opposés, donc cette symétrie échange réalisables et non réalisables.
+:::
+
+::: etape L’écriture réduite de $g - n$
+Soit $n \in \{0, \dots, g\}$, d’écriture réduite $n = ax + by$. Alors
+$$
+\begin{aligned}
+g - n &= a(b - 1) - b - ax - by \\
+&= a(b - 1 - x) + b(-1 - y),
+\end{aligned}
+$$
+et $0 \le b - 1 - x \le b - 1$ : c’est l’écriture réduite de $g - n$, avec $y' = -1 - y$.
+:::
+
+::: etape Exactement un des deux est réalisable
+$y \ge 0$ si et seulement si $y' = -1 - y \le -1$, c’est-à-dire $y' \lt 0$. D’après la question 3, $n$ est réalisable si et seulement si $g - n$ ne l’est pas.
+:::
+
+::: etape Le décompte
+L’application $n \mapsto g - n$ est une bijection de $\{0, \dots, g\}$ sur lui-même qui échange réalisables et non réalisables : ces deux catégories ont le même nombre d’éléments, la moitié des $g + 1$ entiers. Or
+$$
+\begin{aligned}
+g + 1 &= ab - a - b + 1 \\
+&= (a - 1)(b - 1).
+\end{aligned}
+$$
+Comme tout entier $n \gt g$ est réalisable, il y a exactement $\dfrac{(a - 1)(b - 1)}{2}$ entiers naturels non réalisables.
+:::
+
+::: etape Retour à la partie A
+Pour $a = 5$ et $b = 8$ : $g = 40 - 13 = 27$ et $\dfrac{4 \times 7}{2} = 14$, comme à la question 1. Sur la figure, les entiers $n$ et $27 - n$ (par exemple $1$ et $26$, $6$ et $21$) ont toujours des couleurs différentes.
+:::
+
+::: etape Le programme
+Si $n \lt ab$ est réalisable, $n = ax + by$ avec $x, y \ge 0$ : alors $ax \le n \lt ab$ et $by \le n \lt ab$, donc $x \lt b$ et $y \lt a$. Le programme essaie donc tous les couples utiles et marque les entiers réalisables inférieurs à $ab$ ; les non réalisables sont tous inférieurs à $g + 1 \lt ab$. Il affiche le nombre et le plus grand des entiers non réalisables, pour $(5, 8)$ puis pour $(7, 11)$ :
+
+```console
+14 27
+30 59
+```
+
+Pour $(7, 11)$, la formule donne bien $\dfrac{6 \times 10}{2} = 30$ et $77 - 7 - 11 = 59$.
+:::
+
+::: resultat
+Exactement un entier de chaque paire $\{n, g - n\}$ est réalisable ; il y a $\dfrac{(a - 1)(b - 1)}{2}$ entiers naturels non réalisables, et $g = ab - a - b$ est le plus grand. Le programme confirme $14$ et $27$ pour $(5, 8)$, $30$ et $59$ pour $(7, 11)$.
+:::
+
+::: retenir
+L’hypothèse $a \wedge b = 1$ est indispensable : si $d = a \wedge b \gt 1$, seuls des multiples de $d$ sont réalisables, et il y a une infinité d’entiers non réalisables.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Non réalisables : $1, 2, 3, 4, 6, 7, 9, 11, 12, 14, 17, 19, 22, 27$ ; le plus grand est $27$ ; il y en a $14$.
+2. Existence par Bézout puis division de $nu$ par $b$ ; unicité par Gauss.
+3. Réduire $x' = bq + x$ donne l’écriture réduite avec $y = y' + aq \ge 0$.
+4. $g = a(b - 1) + b(-1)$ a $y = -1$ ; si $n \gt g$, $by \gt -b$ donc $y \ge 0$.
+5. $g - n = a(b - 1 - x) + b(-1 - y)$ ; $\dfrac{(a - 1)(b - 1)}{2}$ non réalisables ; le programme affiche `14 27`, puis `30 59`.
+
+===
+
+=== Type concours - Le chiffrement RSA : pourquoi il fonctionne, pourquoi il est sûr
+Id: 5657
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le système RSA (Rivest, Shamir, Adleman, 1977) protège une grande partie des échanges sur Internet. Bob choisit deux nombres premiers distincts $p$ et $q$, qu’il garde secrets, et calcule
+$$n = pq \quad \text{et} \quad \varphi = (p - 1)(q - 1).$$
+Il choisit un entier $e \ge 2$ premier avec $\varphi$, et publie la **clé publique** $(n, e)$. Pour envoyer un message $m \in \{0, \dots, n - 1\}$, Alice calcule le reste $c$ de $m^e$ modulo $n$ et l’envoie. Bob déchiffre avec sa **clé privée** $d$, un entier $d \ge 1$ tel que $ed \equiv 1\ [\varphi]$, en calculant le reste de $c^d$ modulo $n$.
+
+[IMAGE_1]
+
+**Partie A : pourquoi le déchiffrement fonctionne.**
+
+1. Justifier l’existence d’une clé privée $d$.
+2. Soit $a$ un entier premier avec $n$. Montrer que $a^{\varphi} \equiv 1$ modulo $p$ et modulo $q$, puis que $a^{\varphi} \equiv 1\ [n]$.
+3. Montrer que, pour **tout** entier $m$, $m^{ed} \equiv m\ [n]$. En déduire que Bob retrouve le message $m$.
+
+**Partie B : un exemple.** On prend $p = 47$, $q = 59$ et $e = 17$.
+
+4. Calculer $n$ et $\varphi$, vérifier que $e \wedge \varphi = 1$, et montrer que $d = 157$ est l’unique clé privée de $\{1, \dots, \varphi\}$.
+5. Alice envoie $m = 2$. Calculer $c$ à la main, sachant que $2^{16} = 65\,536 = 23 \times 2\,773 + 1\,757$. Le programme ci-dessous déchiffre $c$ : qu’affiche-t-il ?
+
+```python
+n, d = 2773, 157
+c = pow(2, 17, n)
+print(c)
+print(pow(c, d, n))
+```
+
+**Partie C : pourquoi le système est sûr.**
+
+6. Un espion connaît $n$. Montrer que s’il connaissait aussi $\varphi$, il obtiendrait $p$ et $q$ comme racines d’un trinôme du second degré. Faire le calcul avec $n = 2\,773$ et $\varphi = 2\,668$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Existence de la clé privée
+
+::: methode
+Une clé privée est exactement un inverse de $e$ modulo $\varphi$ : il existe dès que $e \wedge \varphi = 1$.
+:::
+
+::: etape Inverse modulo $\varphi$
+Comme $e \wedge \varphi = 1$, l’entier $e$ possède un inverse $u$ modulo $\varphi$ (théorème de Bézout). En ajoutant à $u$ un multiple de $\varphi$, on obtient un représentant $d \in \{1, \dots, \varphi\}$, qui vérifie encore $ed \equiv 1\ [\varphi]$.
+:::
+
+::: resultat
+Une clé privée $d \ge 1$ existe, et l’algorithme d’Euclide étendu la calcule.
+:::
+
+## Question 2 : $a^{\varphi} \equiv 1\ [n]$
+
+::: methode
+On applique le petit théorème de Fermat séparément modulo $p$ et modulo $q$, puis on recolle : $p$ et $q$ sont premiers entre eux et divisent tous deux $a^{\varphi} - 1$.
+:::
+
+::: etape Modulo $p$
+Comme $a \wedge n = 1$ et $p \mid n$, l’entier $p$ ne divise pas $a$. Par Fermat, $a^{p-1} \equiv 1\ [p]$, donc
+$$a^{\varphi} = \left(a^{p-1}\right)^{q-1} \equiv 1\ [p].$$
+:::
+
+::: etape Modulo $q$
+De même, $a^{q-1} \equiv 1\ [q]$, donc $a^{\varphi} = \left(a^{q-1}\right)^{p-1} \equiv 1\ [q]$.
+:::
+
+::: etape Recollement
+$p$ et $q$ sont deux nombres premiers distincts, donc premiers entre eux, et ils divisent tous deux $a^{\varphi} - 1$ : leur produit $n$ divise $a^{\varphi} - 1$.
+:::
+
+::: resultat
+Pour tout entier $a$ premier avec $n$ : $a^{\varphi} \equiv 1\ [n]$.
+:::
+
+## Question 3 : $m^{ed} \equiv m\ [n]$ pour tout $m$
+
+::: methode
+On ne peut pas appliquer la question 2 si $m$ n’est pas premier avec $n$ : on travaille donc modulo $p$ et modulo $q$ séparément, en distinguant le cas où $p$ divise $m$.
+:::
+
+::: etape L’exposant
+Comme $ed \equiv 1\ [\varphi]$ et $ed \ge 1$, on peut écrire $ed = 1 + k\varphi$ avec $k \in \mathbb{N}$.
+:::
+
+::: etape Modulo $p$
+- Si $p \nmid m$ : $m^{ed} = m \times \left(m^{p-1}\right)^{k(q-1)} \equiv m\ [p]$, par Fermat.
+- Si $p \mid m$ : $m^{ed}$ et $m$ sont tous deux divisibles par $p$.
+
+Dans les deux cas, $p$ divise $m^{ed} - m$.
+:::
+
+::: etape Modulo $q$, puis modulo $n$
+Le même raisonnement montre que $q$ divise $m^{ed} - m$. Comme $p \wedge q = 1$, le produit $n = pq$ divise $m^{ed} - m$.
+:::
+
+::: etape Le déchiffrement
+Bob calcule $c^d \equiv (m^e)^d = m^{ed} \equiv m\ [n]$. Comme $0 \le m \le n - 1$, le reste de $c^d$ modulo $n$ est exactement $m$.
+:::
+
+::: resultat
+Pour tout entier $m$, $m^{ed} \equiv m\ [n]$ : Bob retrouve le message $m$.
+:::
+
+::: attention
+La question 2 ne suffit pas : un message $m$ multiple de $p$ (rare, mais possible) n’est pas premier avec $n$. C’est pourquoi on raisonne modulo $p$ et modulo $q$, où le cas $p \mid m$ est immédiat.
+:::
+
+## Question 4 : Les clés de l’exemple
+
+::: methode
+L’algorithme d’Euclide appliqué à $\varphi$ et $e$ donne à la fois le PGCD et, en remontant, l’inverse de $e$.
+:::
+
+::: etape $n$ et $\varphi$
+$n = 47 \times 59 = 2\,773$ et $\varphi = 46 \times 58 = 2\,668$.
+:::
+
+::: etape Euclide
+$2\,668 = 156 \times 17 + 16$, puis $17 = 1 \times 16 + 1$ : $e \wedge \varphi = 1$. En remontant :
+$$
+\begin{aligned}
+1 &= 17 - 16 \\
+&= 17 - (2\,668 - 156 \times 17) \\
+&= 157 \times 17 - 2\,668.
+\end{aligned}
+$$
+:::
+
+::: etape Unicité dans $\{1, \dots, \varphi\}$
+Ainsi $17 \times 157 = 2\,669 \equiv 1\ [2\,668]$. L’inverse de $17$ est unique modulo $\varphi$, et deux éléments distincts de $\{1, \dots, \varphi\}$ ne sont pas congrus modulo $\varphi$ : $d = 157$ est la seule clé privée de cet ensemble.
+:::
+
+::: resultat
+$n = 2\,773$, $\varphi = 2\,668$, $e \wedge \varphi = 1$ et $d = 157$.
+:::
+
+## Question 5 : Chiffrement et déchiffrement de $m = 2$
+
+::: methode
+L’exposant $17 = 16 + 1$ : on part de $2^{16}$, connu modulo $n$, et on multiplie par $2$.
+:::
+
+::: etape Chiffrement
+$2^{16} \equiv 1\,757\ [2\,773]$, donc
+$$
+\begin{aligned}
+2^{17} &\equiv 2 \times 1\,757 = 3\,514 \\
+&\equiv 741\ [2\,773],
+\end{aligned}
+$$
+car $3\,514 - 2\,773 = 741$. Alice envoie $c = 741$.
+:::
+
+::: etape Déchiffrement
+Le programme recalcule $c$, puis le reste de $c^{157}$ modulo $2\,773$ avec `pow`, qui utilise l’exponentiation rapide. D’après la question 3, ce reste est le message :
+
+```console
+741
+2
+```
+:::
+
+::: resultat
+$c = 741$, et le déchiffrement redonne $m = 2$ : le programme affiche $741$, puis $2$.
+:::
+
+## Question 6 : Connaître $\varphi$, c’est factoriser $n$
+
+::: methode
+On connaît le produit $pq = n$ ; si l’on connaît aussi la somme $p + q$, alors $p$ et $q$ sont les racines de $X^2 - (p + q)X + pq$.
+:::
+
+::: etape La somme $p + q$
+$$
+\begin{aligned}
+\varphi &= pq - p - q + 1 \\
+&= n - (p + q) + 1,
+\end{aligned}
+$$
+donc $p + q = n - \varphi + 1$. Ainsi $p$ et $q$ sont les racines de
+$$X^2 - (n - \varphi + 1)X + n.$$
+:::
+
+::: etape Le calcul
+$p + q = 2\,773 - 2\,668 + 1 = 106$. Le trinôme $X^2 - 106X + 2\,773$ a pour discriminant
+$$
+\begin{aligned}
+\Delta &= 106^2 - 4 \times 2\,773 \\
+&= 11\,236 - 11\,092 \\
+&= 144 = 12^2,
+\end{aligned}
+$$
+d’où les racines $\dfrac{106 + 12}{2} = 59$ et $\dfrac{106 - 12}{2} = 47$.
+:::
+
+::: resultat
+$p$ et $q$ sont les racines de $X^2 - (n - \varphi + 1)X + n$ ; ici, on retrouve $47$ et $59$.
+:::
+
+::: retenir
+Calculer $\varphi$ à partir de $n$ est donc aussi difficile que factoriser $n$. Avec des nombres premiers de plusieurs centaines de chiffres, on ne sait pas factoriser $n$ en un temps raisonnable : c’est sur cette difficulté que repose la sécurité de RSA, tandis que le chiffrement et le déchiffrement restent rapides grâce à l’exponentiation rapide.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $e \wedge \varphi = 1$ : $e$ a un inverse modulo $\varphi$, qu’on choisit dans $\{1, \dots, \varphi\}$.
+2. Fermat modulo $p$ et modulo $q$, puis $p \wedge q = 1$ : $n \mid a^{\varphi} - 1$.
+3. $ed = 1 + k\varphi$ ; $p$ et $q$ divisent $m^{ed} - m$ (cas $p \mid m$ à part), donc $n$ aussi.
+4. $n = 2\,773$, $\varphi = 2\,668$, $17 \times 157 = 2\,669 \equiv 1\ [\varphi]$ : $d = 157$.
+5. $c = 741$ ; le programme affiche $741$, puis $2$.
+6. $p + q = n - \varphi + 1 = 106$ : racines de $X^2 - 106X + 2\,773$, soit $47$ et $59$.
+
+===

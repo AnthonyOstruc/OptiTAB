@@ -308,3 +308,72 @@ FIGURES = {
                        resultat=r"120 = 2^3 \times 3 \times 5"),
     "guirlandes": frise(),
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def bouquet_42():
+    L = [r"\begin{tikzpicture}[line cap=round]"]
+    fleurs = [(-.45, "otRed!70", "otRed!85!black"), (-.15, "otRed!70", "otRed!85!black"),
+              (.15, "otOrange!60", "otOrange!85!black"), (.45, "otOrange!60", "otOrange!85!black"), (.75, "otOrange!60", "otOrange!85!black")]
+    for i, (x, fond, bord) in enumerate(fleurs):
+        h = 1.25 + (.18 if i % 2 else 0)
+        L.append(r"\draw[otGreenDark,line width=1pt] (%.2f,0) -- (%.2f,%.2f);" % (.15, x, h))
+        L.append(r"\filldraw[fill=%s,draw=%s,line width=.7pt] (%.2f,%.2f) circle (.14);" % (fond, bord, x, h + .12))
+    L.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (-.1,-.05) -- (.4,-.05) -- (.3,.35) -- (0,.35) -- cycle;")
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (.15,-.15) {un bouquet :\\\textcolor{otRed!85!black}{$2$ roses}, \textcolor{otOrange!85!black}{$3$ tulipes}};")
+    L.append(r"\node[anchor=west,text=otGreenDark,align=left] at (1.5,.9) {$\times 42$ bouquets :\\$42 \times 2 = 84$ roses\\$42 \times 3 = 126$ tulipes\\[3pt]$2$ et $3$ n'ont plus de facteur commun :\\impossible de faire plus de $42$ bouquets};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["cours_bouquets"] = bouquet_42()
+
+
+# ================================================================ reprise du 26/11 (programme 2026 ; QCM et DS)
+def division_47():
+    """QCM Q1 : 47 = 6 x 7 + 5 ; 7 colonnes de 6 points, puis 5 points restants."""
+    L = [r"\begin{tikzpicture}"]
+    dx, dy = 0.42, 0.3
+    for c in range(7):
+        x0 = c * (dx * 1.0) + (c // 1) * 0.12
+        L.append(r"\draw[otNavy!60,line width=.6pt,rounded corners=2pt] (%s,-0.17) rectangle (%s,%s);" % (f(x0 - 0.17), f(x0 + 0.17), f(5 * dy + 0.17)))
+        for r in range(6):
+            L.append(r"\fill[otNavy] (%s,%s) circle (2.3pt);" % (f(x0), f(r * dy)))
+    xr = 7 * (dx + 0.12) + 0.35
+    for r in range(5):
+        L.append(r"\fill[otOrange!90!black] (%s,%s) circle (2.3pt);" % (f(xr), f(r * dy)))
+    L.append(r"\node[anchor=north,text=otNavy] at (%s,-0.3) {$7$ paquets de $6$};" % f(3 * (dx + 0.12)))
+    L.append(r"\node[anchor=north,text=otOrange!85!black] at (%s,-0.3) {reste $5$};" % f(xr))
+    L.append(r"\node[anchor=north,text=otInk] at (%s,-0.85) {$47 = 6 \times 7 + 5$ avec $0 \le 5 < 6$};" % f(3.6 * (dx + 0.12)))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def frise_deux(a, b, T, s, marques, titre_a, titre_b, rdv):
+    """Deux phénomènes périodiques (périodes a et b) sur une frise ; rendez-vous à rdv."""
+    L = [r"\begin{tikzpicture}"]
+    yA, yB = 1.0, 0.5
+    for t in (0, rdv):
+        L.append(rf"\draw[otGreenDark,line width=.8pt,dash pattern=on 2.5pt off 1.8pt] ({f(t*s)},0) -- ({f(t*s)},{f(yA+0.3)});")
+    L.append(rf"\draw[otMuted,line width=.7pt,-{{Stealth[length=2.3mm]}}] (0,0) -- ({f(T*s+0.3)},0);")
+    L.append(rf"\node[anchor=west,text=otMuted] at ({f(T*s+0.35)},0) {{$t$ (s)}};")
+    for t in marques:
+        coul = "otGreenDark" if t in (0, rdv) else "otMuted"
+        L.append(rf"\draw[{coul},line width=.6pt] ({f(t*s)},-0.08) -- ({f(t*s)},0.08);")
+        L.append(rf"\node[anchor=north,text={coul},font=\otMedium\fontsize{{9}}{{11}}\selectfont] at ({f(t*s)},-0.14) {{{t}}};")
+    for t in range(0, T + 1, a):
+        L.append(rf"\fill[otNavy] ({f(t*s)},{f(yA)}) circle (2.6pt);")
+    for t in range(0, T + 1, b):
+        L.append(rf"\fill[otOrange] ({f(t*s)},{f(yB)}) circle (2.6pt);")
+    L.append(r"\fill[otNavy] (0.1,2.35) circle (2.6pt);")
+    L.append(r"\node[anchor=west,text=otInk] at (0.25,2.35) {%s};" % titre_a)
+    L.append(r"\fill[otOrange] (0.1,1.85) circle (2.6pt);")
+    L.append(r"\node[anchor=west,text=otInk] at (0.25,1.85) {%s};" % titre_b)
+    L.append(rf"\node[anchor=south,text=otGreenDark] at ({f(rdv*s)},{f(yA+0.35)}) {{ensemble à ${rdv}$ s}};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n166_division"] = division_47()
+FIGURES["n166_phares"] = frise_deux(8, 14, 60, 0.12, [0, 8, 16, 24, 32, 40, 48, 56],
+                                    r"phare 1 : toutes les $8$ s", r"phare 2 : toutes les $14$ s", 56)

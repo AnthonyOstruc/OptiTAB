@@ -351,3 +351,55 @@ def boite(corrige):
 
 FIGURES["ex2597_enonce"] = boite(False)
 FIGURES["ex2597_corrige"] = boite(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def factoriser_cours():
+    L = aires([(3.4, "$2x$"), (1.9, "$7$")], [(1.5, "$3$")], [["$6x$", "$21$"]], DEUX,
+              col_txt=[VERT, VERT], row_txt=[VERT])
+    L.append(r"\node[anchor=north west,text=otInk,align=left] at (-.6,-.2) {on connaît les aires $6x$ et $21$, on cherche la hauteur commune $3$\\et les largeurs : \textcolor{otGreenDark}{$6x + 21 = 3(2x + 7)$}};")
+    return tikz(L)
+
+
+def carre_somme_x():
+    L = aires([(2.6, "$x$"), (1.3, "$3$")], [(2.6, "$x$"), (1.3, "$3$")],
+              [["$x^2$", "$3x$"], ["$3x$", "$9$"]], QUATRE, cell_col="otInk")
+    L.append(r"\node[anchor=west,text=otInk,align=left] at (4.3,1.95) {$(x + 3)^2$ : carré de côté $x + 3$\\[3pt]$= x^2 + 3x + 3x + 9$\\$= x^2 + 6x + 9$\\[3pt]\textcolor{otOrange!85!black}{$x^2 + 9$ oublie les deux rectangles $3x$}};")
+    return tikz(L)
+
+
+def consecutifs():
+    u = .55
+    L = []
+    rows = [("$n$", 0), ("$n + 1$", 1), ("$n + 2$", 2)]
+    for i, (lab, k) in enumerate(rows):
+        y = -i * .8
+        L.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (0,%s) rectangle (%s,%s);" % (f(y), f(4 * u), f(y + .5)))
+        L.append(r"\node[text=otInk] at (%s,%s) {$n$};" % (f(2 * u), f(y + .25)))
+        for j in range(k):
+            x = 4 * u + j * u
+            fond = "otOrange!35" if (i == 2 and j == 1) else "otGreen!30"
+            bord = "otOrange!85!black" if (i == 2 and j == 1) else "otGreenDark"
+            L.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (fond, bord, f(x), f(y), f(x + u), f(y + .5)))
+            L.append(r"\node[text=otInk] at (%s,%s) {$1$};" % (f(x + u / 2), f(y + .25)))
+        L.append(r"\node[anchor=east,text=otNavy] at (-.15,%s) {%s};" % (f(y + .25), lab))
+    L.append(r"\draw[otOrange!85!black,dashed,line width=.8pt] (%s,.05) rectangle (%s,.45);" % (f(4 * u + .03), f(5 * u - .03)))
+    L.append(r"\draw[otOrange!85!black,line width=.8pt,-{Stealth[length=2mm]}] (%s,-1.35) to[out=20,in=-20] (%s,.0);" % (f(6 * u + .1), f(5 * u + .05)))
+    L.append(r"\node[anchor=west,text=otOrange!85!black] at (%s,-.65) {on déplace ce $1$};" % f(6 * u + .45))
+    L.append(r"\node[anchor=north west,text=otGreenDark,align=left] at (-1.2,-1.85) {chaque ligne devient $n + 1$ : la somme vaut $3(n + 1)$,\\un multiple de $3$};")
+    return tikz(L)
+
+
+def carre_n1():
+    L = aires([(2.8, "$n$"), (.9, "$1$")], [(2.8, "$n$"), (.9, "$1$")],
+              [["$n^2$", "$n$"], ["$n$", "$1$"]],
+              [[FILL["bleu"], FILL["bleu"]], [FILL["orange"], FILL["orange"]]], cell_col="otInk")
+    L.append(r"\node[anchor=west,text=otInk,align=left] at (4.1,1.85) {\textcolor{otNavy}{en bleu : $n$ lignes de $n + 1$, soit $n(n + 1)$}\\[3pt]\textcolor{otOrange!85!black}{en orange : une ligne de $n + 1$}\\[3pt]\textcolor{otGreenDark}{ensemble : le carré de côté $n + 1$}\\\textcolor{otGreenDark}{$n(n + 1) + (n + 1) = (n + 1)^2$}};")
+    return tikz(L)
+
+
+FIGURES["cours_factoriser"] = factoriser_cours()
+FIGURES["ex2585_q1_corrige"] = carre_somme_x()
+FIGURES["ex2592_q2_corrige"] = consecutifs()
+FIGURES["ex2592_q6_corrige"] = carre_n1()

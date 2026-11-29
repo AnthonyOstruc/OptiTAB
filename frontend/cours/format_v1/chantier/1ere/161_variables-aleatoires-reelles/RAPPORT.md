@@ -79,3 +79,24 @@ Aucune loi de Bernoulli ni loi binomiale nommée, aucun E(X + Y).
 
 - Linéarité E(aX + b) et V(aX + b) : traitées comme au programme de Première, selon la consigne du propriétaire. Le texte officiel de 2019 les place plutôt avec les sommes de variables en Terminale ; c’est à confirmer si besoin.
 - La loi des grands nombres est présentée comme un **constat de simulation**, conformément aux « expérimentations » du programme de Première. Aucun énoncé formel n’est donné.
+
+## Reprise des schémas — 17/11 16 h 55
+1 schéma au cours (partie I) : X envoie chaque face du dé sur son gain (−2, 1, 5). Parties III et V (formules d'espérance, transformation affine) : calculs, pas de schéma utile
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 22 h 18
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (verif_variables_aleatoires.py, 254 contrôles, conservé tel quel).
+- 10 exercices (au lieu de 16) : 4933, 7241 (nouveau : questions flash, dont la lecture d'une loi sur un diagramme en bâtons et la linéarité), 1332 (+ question 4 : loi à reconstituer), 1333 (+ question 4 : linéarité E(2X − 3)), 4934, 4935, 4937, 1334 (renuméroté 1 → 8, schéma des tickets A et C ajouté au corrigé), 4936, 1336 (seul DS, renuméroté 1 → 11).
+- Retirés (sauvegarde `sauvegardes/retirer_exercices_161_20261126-221712.json`) : 1331, 1335, 1339, 1337, 1338, 1340, 1341 (DS et « Type examen » en double).
+- Titres explicites (fin des « Variables Aléatoires - Type 1… ») : 1332, 1333, 1334, 1336.
+- Programme 2026 : linéarité de l'espérance (cours, 1333 Q4, flash, DS), König-Huygens (déjà au cours, flash Q5), simulation au tableur (nouvelle méthode du cours) ; encadré « automatismes » ; renvoi à la fiche à la fin du cours.
+- Largeurs téléphone : lois transposées en deux colonnes (outil tableaux_etroits) ; tableaux des écarts (1332) et des produits (1333) de deux dés en image.
+- Erreur fréquente à chacune des 59 questions, « À retenir » partout ; cours 16 058 car.
+- Schémas : énoncé et corrigé de 7241, tickets de 1334, deux tableaux de dés. Énoncés sans schéma : 4933, 4934, 4935, 1334 ; corrigés sans schéma : 4933 (tombola), 4934 (algorithme).
+- Contrôles : verif_ajouts_20261126.py 27 contrôles, verif_161.py 2 061, pédagogie conforme, MathJax 1 482 formules sans erreur, base relue.
+
+## 27/11/2026 — compléments (vérification de couverture du programme 2026)
+- [x] Exercice 4935 : question 6 « Simulation au tableur » (ALEA.ENTRE.BORNES, SI emboîtés, MOYENNE, fluctuation ± 2σ/√n) ; schéma d’énoncé n161_e4935_tableur et schéma de corrigé n161_c4935_tableur ; 4935 retiré de SANS_FIGURE_ENONCE.
+- [x] Cours : remarque « fréquence des lettres d’un texte » (exemple d’algorithme du programme, renvoi au chapitre Listes).
+- [x] Piège mobile : une formule de tableur en code en ligne de plus de ~25 caractères déborde sur téléphone → bloc ```texte (sans étiquette).
+- [x] verif_ajouts_20261127.py (10 contrôles) ajouté ; verif_161 : 2 085 contrôles justes ; MathJax 0 erreur.
+- [x] EN LIGNE le 27/11 à 08 h 47 (aucun exercice retiré).

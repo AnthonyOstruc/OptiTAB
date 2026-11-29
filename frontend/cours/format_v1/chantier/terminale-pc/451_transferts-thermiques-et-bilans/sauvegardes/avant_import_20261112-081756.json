@@ -1,0 +1,299 @@
+{
+ "notion": 451,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\451_transferts-thermiques-et-bilans",
+ "date": "2026-11-12T08:17:55",
+ "cours": [
+  {
+   "id": 452,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nCaractériser qualitativement les trois modes de transfert thermique : conduction, convection, rayonnement ; exploiter la relation entre flux thermique, résistance thermique et écart de température ; effectuer un bilan d’énergie pour un système incompressible échangeant de l’énergie par un transfert thermique modélisé à l’aide de la loi de Newton ; établir l’expression de la température du système en fonction du temps ; effectuer un bilan quantitatif d’énergie pour estimer la température terrestre moyenne ; discuter de l’influence de l’albédo et de l’effet de serre.\n:::\n\n::: prerequis\n- Premier principe, capacité thermique : $\\Delta U = m\\,c\\,\\Delta T$ (chapitre précédent).\n- Équations différentielles $y' = a\\,y + b$ (mathématiques).\n- Puissance et énergie : $E = P\\,\\Delta t$ (classe de première).\n:::\n\nUn mur isolé garde la chaleur d’une maison, un café refroidit d’abord vite puis de plus en plus lentement, la Terre a une température moyenne de $15\\ ^\\circ\\mathrm{C}$ grâce à l’effet de serre. Ce chapitre décrit **comment** l’énergie passe d’un corps chaud à un corps froid, **à quel rythme**, et comment faire le bilan qui en résulte.\n\n## I. Les trois modes de transfert thermique\n\n::: definition Conduction, convection, rayonnement\n- **Conduction** : l’énergie se propage de proche en proche dans la matière, par les chocs entre particules, **sans déplacement de matière** (manche d’une casserole, mur).\n- **Convection** : l’énergie est transportée par un **déplacement de matière** d’un fluide (air chaud qui monte au-dessus d’un radiateur, eau qui circule dans une casserole).\n- **Rayonnement** : l’énergie est transportée par des ondes électromagnétiques, **même dans le vide** (Soleil, braises, corps humain qui émet de l’infrarouge).\n:::\n\n[IMAGE_1]\n\n::: remarque\nLe transfert thermique se fait spontanément du corps le plus chaud vers le corps le plus froid ; il cesse quand les températures sont égales (équilibre thermique).\n:::\n\n## II. Flux thermique et résistance thermique\n\n::: definition Flux thermique\nLe **flux thermique** $\\Phi$ est l’énergie transférée par unité de temps :\n$$\\Phi = \\frac{Q}{\\Delta t}$$\navec $\\Phi$ en watts (W), $Q$ en joules et $\\Delta t$ en secondes.\n:::\n\n::: propriete Résistance thermique\nÀ travers une paroi dont les faces sont aux températures $T_1 \\gt T_2$, le flux thermique (de la face 1 vers la face 2) vaut\n$$\\Phi = \\frac{T_1 - T_2}{R_{\\mathrm{th}}}$$\noù $R_{\\mathrm{th}}$ est la **résistance thermique** de la paroi, en $\\mathrm{K\\cdot W^{-1}}$. Pour une paroi plane d’épaisseur $e$, de surface $S$, faite d’un matériau de conductivité thermique $\\lambda$ ($\\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$) :\n$$R_{\\mathrm{th}} = \\frac{e}{\\lambda\\,S}$$\nLes résistances thermiques de parois accolées **s’ajoutent**.\n:::\n\n[IMAGE_2]\n\n::: exemple Isoler un mur\nUn mur en béton ($S = 10\\ \\mathrm{m^2}$, $e = 20\\ \\mathrm{cm}$, $\\lambda = 1{,}75\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$) sépare l’intérieur à $20\\ ^\\circ\\mathrm{C}$ de l’extérieur à $0\\ ^\\circ\\mathrm{C}$.\n$$R_{\\text{béton}} = \\frac{0{,}20}{1{,}75 \\times 10} \\approx 0{,}011\\ \\mathrm{K\\cdot W^{-1}}$$\ndonc $\\Phi = \\dfrac{20}{R_{\\text{béton}}} = 1\\,750\\ \\mathrm{W}$. Avec $10\\ \\mathrm{cm}$ de laine de verre ($\\lambda = 0{,}040$) : $R_{\\text{laine}} = 0{,}25\\ \\mathrm{K\\cdot W^{-1}}$, $R_{\\text{tot}} \\approx 0{,}26\\ \\mathrm{K\\cdot W^{-1}}$ et $\\Phi \\approx 77\\ \\mathrm{W}$ : l’isolant divise les pertes par plus de $20$.\n:::\n\n## III. Évolution de la température d’un système\n\n::: propriete Loi phénoménologique de Newton\nUn système de température $T$, de surface $S$, au contact d’un fluide de température constante $T_{\\mathrm{ext}}$ (un **thermostat**), reçoit le flux thermique\n$$\\Phi = h\\,S\\,(T_{\\mathrm{ext}} - T)$$\noù $h$ ($\\mathrm{W\\cdot m^{-2}\\cdot K^{-1}}$) est le coefficient d’échange. Si $T \\gt T_{\\mathrm{ext}}$, $\\Phi$ est négatif : le système cède de l’énergie.\n:::\n\n::: methode Établir l’équation différentielle\nOn applique le premier principe au système incompressible (masse $m$, capacité thermique massique $c$) entre $t$ et $t + \\mathrm{d}t$ : $\\mathrm{d}U = m\\,c\\,\\mathrm{d}T = \\Phi\\,\\mathrm{d}t$. D’où\n$$m\\,c\\,\\frac{\\mathrm{d}T}{\\mathrm{d}t} = h\\,S\\,(T_{\\mathrm{ext}} - T)$$\nsoit, avec $\\tau = \\dfrac{m\\,c}{h\\,S}$ (en secondes) :\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}t} + \\frac{T}{\\tau} = \\frac{T_{\\mathrm{ext}}}{\\tau}$$\n:::\n\n::: theoreme Évolution de la température\nSi la température vaut $T_0$ à l’instant $t = 0$ :\n$$T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$$\nLa température tend vers $T_{\\mathrm{ext}}$. Au bout de $\\tau$, l’écart initial a diminué de $63\\ \\%$ ; au bout de $5\\,\\tau$, l’équilibre est pratiquement atteint.\n:::\n\n[IMAGE_3]\n\n::: remarque\nLa tangente à l’origine coupe l’asymptote $T = T_{\\mathrm{ext}}$ à l’instant $t = \\tau$ : on lit ainsi $\\tau$ sur une courbe expérimentale. Plus la masse est grande, ou plus l’échange est faible ($h\\,S$ petit), plus $\\tau$ est grand : le système refroidit lentement.\n:::\n\n### Simuler le refroidissement avec Python\n\nUn café à $80\\ ^\\circ\\mathrm{C}$ refroidit dans une pièce à $20\\ ^\\circ\\mathrm{C}$ avec $\\tau = 15\\ \\mathrm{min}$. La méthode d’Euler remplace $\\mathrm{d}T$ par $\\dfrac{T_{\\mathrm{ext}} - T}{\\tau}\\,\\Delta t$ à chaque pas ($\\Delta t = 1\\ \\mathrm{min}$).\n\n```python\nfrom math import exp\nText, T, tau = 20, 80, 15\ndt, t = 1, 0\nwhile t < 30:\n    T = T + (Text - T) * dt / tau\n    t = t + dt\nprint(round(T, 1))\nprint(round(Text + 60*exp(-2), 1))\n```\n\n```console\n27.6\n28.1\n```\n\nAprès $30\\ \\mathrm{min}$ ($2\\,\\tau$), la méthode d’Euler donne $27{,}6\\ ^\\circ\\mathrm{C}$ et la solution exacte $28{,}1\\ ^\\circ\\mathrm{C}$ : un pas plus petit réduirait l’écart.\n\n## IV. Bilan d’énergie de la Terre\n\n::: propriete Loi de Stefan-Boltzmann\nUn corps (assimilé à un corps noir) de surface $S$ et de température $T$ émet par rayonnement la puissance\n$$P = \\sigma\\,S\\,T^4$$\navec $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n:::\n\n::: definition Albédo\nL’**albédo** $A$ d’une surface est la fraction de la puissance solaire reçue qu’elle **réfléchit** ($0 \\le A \\le 1$). Albédo moyen de la Terre : $A \\approx 0{,}30$ ; neige fraîche : $0{,}8$ à $0{,}9$ ; océan : moins de $0{,}1$.\n:::\n\n::: exemple Température de la Terre sans effet de serre\nLa Terre reçoit en moyenne $340\\ \\mathrm{W\\cdot m^{-2}}$ du Soleil (le quart de la constante solaire, $1\\,361\\ \\mathrm{W\\cdot m^{-2}}$, car elle reçoit le rayonnement sur un disque mais l’émet sur toute sa sphère). Elle en absorbe $(1 - A) \\times 340 \\approx 238\\ \\mathrm{W\\cdot m^{-2}}$. À l’équilibre, elle émet autant qu’elle absorbe :\n$$\\sigma\\,T^4 = 238$$\nd’où $T = \\left(\\dfrac{238}{5{,}67 \\times 10^{-8}}\\right)^{1/4} \\approx 255\\ \\mathrm{K}$, soit $-18\\ ^\\circ\\mathrm{C}$.\n:::\n\n[IMAGE_4]\n\n::: propriete Effet de serre\nLa température moyenne réelle est d’environ $288\\ \\mathrm{K}$ ($15\\ ^\\circ\\mathrm{C}$). L’atmosphère est presque transparente au rayonnement visible du Soleil mais **absorbe** une grande partie de l’infrarouge émis par le sol (vapeur d’eau, dioxyde de carbone, méthane) et en **renvoie** une partie vers le sol : c’est l’**effet de serre**, qui réchauffe la surface d’environ $33\\ \\mathrm{K}$. Une augmentation de la concentration en gaz à effet de serre, ou une diminution de l’albédo (fonte des glaces), fait augmenter la température moyenne.\n:::\n\n::: retenir\n- Conduction (sans déplacement de matière), convection (avec), rayonnement (même dans le vide).\n- $\\Phi = \\dfrac{Q}{\\Delta t}$ ; $\\Phi = \\dfrac{T_1 - T_2}{R_{\\mathrm{th}}}$ ; $R_{\\mathrm{th}} = \\dfrac{e}{\\lambda S}$ ; en série, les résistances s’ajoutent.\n- Loi de Newton : $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$, avec $\\tau = \\dfrac{mc}{hS}$.\n- Stefan-Boltzmann : $P = \\sigma S T^4$ ; sans effet de serre, la Terre serait à $-18\\ ^\\circ\\mathrm{C}$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 390,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : modes de transfert thermique, flux et résistance thermiques, loi de Newton et évolution de la température, bilan radiatif de la Terre, albédo et effet de serre. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Modes de transfert\n\n1. **Conduction** : de proche en proche, sans déplacement de matière.\n2. **Convection** : transport par un fluide en mouvement.\n3. **Rayonnement** : ondes électromagnétiques, même dans le vide.\n\n## II. Flux et résistance thermiques\n\n::: formule\n$$\\Phi = \\frac{T_1 - T_2}{R_{\\mathrm{th}}}$$\n:::\n\n- $\\Phi = \\dfrac{Q}{\\Delta t}$ en W ; $R_{\\mathrm{th}}$ en $\\mathrm{K\\cdot W^{-1}}$.\n- Paroi plane : $R_{\\mathrm{th}} = \\dfrac{e}{\\lambda\\,S}$ ; parois accolées : les résistances s’ajoutent.\n\n## III. Loi de Newton\n\n[IMAGE_1]\n\n- Flux reçu : $\\Phi = h\\,S\\,(T_{\\mathrm{ext}} - T)$.\n- Équation : $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t} + \\dfrac{T}{\\tau} = \\dfrac{T_{\\mathrm{ext}}}{\\tau}$, avec $\\tau = \\dfrac{m\\,c}{h\\,S}$.\n\n::: formule\n$$T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$$\n:::\n\n- Tangente à l’origine : elle coupe $T = T_{\\mathrm{ext}}$ en $t = \\tau$ ; équilibre atteint vers $5\\,\\tau$.\n\n## IV. Bilan de la Terre\n\n- Stefan-Boltzmann : $P = \\sigma\\,S\\,T^4$, $\\sigma = 5{,}67 \\times 10^{-8}$ SI.\n- Puissance absorbée : $(1 - A) \\times 340\\ \\mathrm{W\\cdot m^{-2}}$, albédo $A \\approx 0{,}30$.\n- Sans effet de serre : $T \\approx 255\\ \\mathrm{K}$ ; en réalité $288\\ \\mathrm{K}$ grâce à l’effet de serre.\n\n## V. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Confondre convection (déplacement de matière) et conduction.\n2. Oublier de convertir l’épaisseur en mètres dans $R_{\\mathrm{th}} = \\dfrac{e}{\\lambda S}$.\n3. Additionner des conductivités au lieu des résistances.\n4. Se tromper de signe dans la loi de Newton : $\\Phi$ est négatif quand le système refroidit.\n5. Mettre la température en degrés Celsius dans $\\sigma\\,T^4$.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6042,
+   "question": "<!-- optitab:1 -->\n1. Une pièce perd $3{,}6 \\times 10^{6}\\ \\mathrm{J}$ par transfert thermique en une heure. Calculer le flux thermique moyen.\n2. Un radiateur électrique de $1\\,500\\ \\mathrm{W}$ fonctionne pendant $2\\ \\mathrm{h}$. Calculer l’énergie transférée à la pièce, en joules puis en kilowattheures ($1\\ \\mathrm{kWh} = 3{,}6 \\times 10^{6}\\ \\mathrm{J}$).\n3. Si la pièce perd $1\\,000\\ \\mathrm{W}$ en permanence et que le radiateur fournit $1\\,500\\ \\mathrm{W}$, que se passe-t-il pour la température de la pièce ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Flux\n\n::: resultat\n$\\Phi = \\dfrac{Q}{\\Delta t} = \\dfrac{3{,}6 \\times 10^{6}}{3\\,600} = 1\\,000\\ \\mathrm{W}$.\n:::\n\n## Question 2 : Énergie\n\n::: resultat\n$Q = \\Phi\\,\\Delta t = 1\\,500 \\times 7\\,200 = 1{,}08 \\times 10^{7}\\ \\mathrm{J}$, soit $\\dfrac{1{,}08 \\times 10^{7}}{3{,}6 \\times 10^{6}} = 3{,}0\\ \\mathrm{kWh}$.\n:::\n\n## Question 3 : Bilan\n\n::: resultat\nLa pièce reçoit plus qu’elle ne perd : chaque seconde, son énergie interne augmente de $500\\ \\mathrm{J}$, sa température monte (jusqu’à ce que les pertes, qui augmentent avec l’écart de température, compensent l’apport).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\Phi = 1\\,000\\ \\mathrm{W}$.\n2. $1{,}08 \\times 10^{7}\\ \\mathrm{J}$, soit $3{,}0\\ \\mathrm{kWh}$.\n3. La température augmente.",
+   "titre": "Découverte - Flux thermique et énergie",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n1. Une pièce perd $3{,}6 \\times 10^{6}\\ \\mathrm{J}$ par transfert thermique en une heure. Calculer le flux thermique moyen.\n2. Un radiateur électrique de $1\\,500\\ \\mathrm{W}$ fonctionne pendant $2\\ \\mathrm{h}$. Calculer l’énergie transférée à la pièce, en joules puis en kilowattheures ($1\\ \\mathrm{kWh} = 3{,}6 \\times 10^{6}\\ \\mathrm{J}$).\n3. Si la pièce perd $1\\,000\\ \\mathrm{W}$ en permanence et que le radiateur fournit $1\\,500\\ \\mathrm{W}$, que se passe-t-il pour la température de la pièce ?"
+  },
+  {
+   "id": 6043,
+   "question": "<!-- optitab:1 -->\nUn mur en briques de surface $S = 12\\ \\mathrm{m^2}$ et d’épaisseur $e = 20\\ \\mathrm{cm}$ a une conductivité thermique $\\lambda = 0{,}84\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$. Sa face intérieure est à $18\\ ^\\circ\\mathrm{C}$, sa face extérieure à $6\\ ^\\circ\\mathrm{C}$.\n\n1. Dans quel sens se fait le transfert thermique ?\n2. Calculer la résistance thermique du mur. On donne $R_{\\mathrm{th}} = \\dfrac{e}{\\lambda S}$.\n3. Calculer le flux thermique à travers le mur.\n4. Calculer l’énergie perdue en une journée, en kilowattheures.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Sens\n\n::: resultat\nDe la face la plus chaude (intérieur) vers la plus froide (extérieur), par conduction.\n:::\n\n## Question 2 : Résistance thermique\n\n::: resultat\n$$\n\\begin{aligned}\nR_{\\mathrm{th}} &= \\frac{e}{\\lambda\\,S} \\\\\n&= \\frac{0{,}20}{0{,}84 \\times 12} \\\\\n&\\approx 0{,}019\\,8\\ \\mathrm{K\\cdot W^{-1}}\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Flux\n\n::: resultat\n$\\Phi = \\dfrac{18 - 6}{R_{\\mathrm{th}}} \\approx 605\\ \\mathrm{W}$.\n:::\n\n## Question 4 : Énergie en une journée\n\n::: resultat\n$Q = \\Phi\\,\\Delta t = 605 \\times 86\\,400 \\approx 5{,}2 \\times 10^{7}\\ \\mathrm{J}$, soit environ $14{,}5\\ \\mathrm{kWh}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. De l’intérieur vers l’extérieur.\n2. $R_{\\mathrm{th}} \\approx 0{,}019\\,8\\ \\mathrm{K\\cdot W^{-1}}$.\n3. $\\Phi \\approx 605\\ \\mathrm{W}$.\n4. Environ $14{,}5\\ \\mathrm{kWh}$.",
+   "titre": "Découverte - Les pertes d’un mur en briques",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn mur en briques de surface $S = 12\\ \\mathrm{m^2}$ et d’épaisseur $e = 20\\ \\mathrm{cm}$ a une conductivité thermique $\\lambda = 0{,}84\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$. Sa face intérieure est à $18\\ ^\\circ\\mathrm{C}$, sa face extérieure à $6\\ ^\\circ\\mathrm{C}$.\n\n1. Dans quel sens se fait le transfert thermique ?\n2. Calculer la résistance thermique du mur. On donne $R_{\\mathrm{th}} = \\dfrac{e}{\\lambda S}$.\n3. Calculer le flux thermique à travers le mur.\n4. Calculer l’énergie perdue en une journée, en kilowattheures."
+  },
+  {
+   "id": 6041,
+   "question": "<!-- optitab:1 -->\nPour chaque situation, indiquer le mode de transfert thermique principal : conduction, convection ou rayonnement.\n\n1. Le manche métallique d’une casserole posée sur le feu devient chaud.\n2. L’air chaud au-dessus d’un radiateur monte vers le plafond.\n3. On sent la chaleur d’un feu de cheminée sur son visage, à deux mètres.\n4. L’énergie du Soleil arrive sur la Terre.\n5. Dans une casserole d’eau chauffée par le fond, l’eau chaude monte et l’eau froide descend.\n6. On se brûle en touchant un plat sortant du four.",
+   "etapes": "<!-- optitab:1 -->\n## Méthode\n\n::: methode\nY a-t-il déplacement de matière ? Si oui : convection. Le transfert peut-il se faire dans le vide ou à distance, sans contact ? Si oui : rayonnement. Sinon (contact, propagation de proche en proche dans un solide) : conduction.\n:::\n\n[IMAGE_1]\n\n## Les six situations\n\n::: resultat\n1. Conduction dans le métal.\n2. Convection (l’air se déplace).\n3. Rayonnement (infrarouge émis par les braises).\n4. Rayonnement (traverse le vide spatial).\n5. Convection (mouvement de l’eau).\n6. Conduction (contact).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Conduction.\n2. Convection.\n3. Rayonnement.\n4. Rayonnement.\n5. Convection.\n6. Conduction.",
+   "titre": "Découverte - Reconnaître les modes de transfert",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nPour chaque situation, indiquer le mode de transfert thermique principal : conduction, convection ou rayonnement.\n\n1. Le manche métallique d’une casserole posée sur le feu devient chaud.\n2. L’air chaud au-dessus d’un radiateur monte vers le plafond.\n3. On sent la chaleur d’un feu de cheminée sur son visage, à deux mètres.\n4. L’énergie du Soleil arrive sur la Terre.\n5. Dans une casserole d’eau chauffée par le fond, l’eau chaude monte et l’eau froide descend.\n6. On se brûle en touchant un plat sortant du four."
+  },
+  {
+   "id": 6044,
+   "question": "<!-- optitab:1 -->\nOn double le mur en briques de l’exercice précédent ($R_1 = 0{,}019\\,8\\ \\mathrm{K\\cdot W^{-1}}$) par une couche de polystyrène de $12\\ \\mathrm{cm}$, de conductivité $\\lambda_2 = 0{,}035\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$, de même surface $S = 12\\ \\mathrm{m^2}$. On suppose que l’écart de température entre les deux faces extrêmes reste de $12\\ \\mathrm{K}$.\n\n[IMAGE_1]\n\n1. Calculer la résistance thermique $R_2$ de la couche de polystyrène.\n2. Calculer la résistance thermique totale de la paroi.\n3. Calculer le nouveau flux thermique. Par combien les pertes sont-elles divisées ?\n4. Le flux est le même à travers les deux couches. Calculer l’écart de température aux bornes de la brique. Où se fait l’essentiel de la chute de température ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Polystyrène\n\n::: resultat\n$$R_2 = \\frac{0{,}12}{0{,}035 \\times 12} \\approx 0{,}286\\ \\mathrm{K\\cdot W^{-1}}$$\n:::\n\n## Question 2 : Résistance totale\n\n::: resultat\nLes couches sont accolées :\n$$R = R_1 + R_2 \\approx 0{,}019\\,8 + 0{,}286$$\nsoit $R \\approx 0{,}306\\ \\mathrm{K\\cdot W^{-1}}$.\n:::\n\n## Question 3 : Nouveau flux\n\n::: resultat\n$\\Phi = \\dfrac{12}{0{,}306} \\approx 39\\ \\mathrm{W}$, contre $605\\ \\mathrm{W}$ : les pertes sont divisées par environ $15$.\n:::\n\n## Question 4 : Répartition\n\n::: resultat\n$\\Delta T_1 = R_1\\,\\Phi \\approx 0{,}019\\,8 \\times 39{,}3 \\approx 0{,}8\\ \\mathrm{K}$. Les $11{,}2\\ \\mathrm{K}$ restants se font dans le polystyrène : c’est l’isolant qui « porte » presque tout l’écart de température.\n:::\n\n[IMAGE_2]",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $R_2 \\approx 0{,}286\\ \\mathrm{K\\cdot W^{-1}}$.\n2. $R \\approx 0{,}306\\ \\mathrm{K\\cdot W^{-1}}$.\n3. $\\Phi \\approx 39\\ \\mathrm{W}$ : pertes divisées par $15$.\n4. $\\Delta T_1 \\approx 0{,}8\\ \\mathrm{K}$ : l’essentiel dans l’isolant.",
+   "titre": "Entraînement - Isoler le mur",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn double le mur en briques de l’exercice précédent ($R_1 = 0{,}019\\,8\\ \\mathrm{K\\cdot W^{-1}}$) par une couche de polystyrène de $12\\ \\mathrm{cm}$, de conductivité $\\lambda_2 = 0{,}035\\ \\mathrm{W\\cdot m^{-1}\\cdot K^{-1}}$, de même surface $S = 12\\ \\mathrm{m^2}$. On suppose que l’écart de température entre les deux faces extrêmes reste de $12\\ \\mathrm{K}$.\n\n[IMAGE_1]\n\n1. Calculer la résistance thermique $R_2$ de la couche de polystyrène.\n2. Calculer la résistance thermique totale de la paroi.\n3. Calculer le nouveau flux thermique. Par combien les pertes sont-elles divisées ?\n4. Le flux est le même à travers les deux couches. Calculer l’écart de température aux bornes de la brique. Où se fait l’essentiel de la chute de température ?"
+  },
+  {
+   "id": 6047,
+   "question": "<!-- optitab:1 -->\nUne personne dévêtue, de surface corporelle $S = 1{,}8\\ \\mathrm{m^2}$, a une température de peau de $33\\ ^\\circ\\mathrm{C}$. Elle se trouve dans une pièce dont les murs sont à $20\\ ^\\circ\\mathrm{C}$. On assimile la peau et les murs à des corps noirs ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n1. Calculer la puissance rayonnée par la personne. Attention aux unités de température.\n2. La personne reçoit aussi le rayonnement des murs, de puissance $\\sigma\\,S\\,T_{\\text{murs}}^4$. Calculer cette puissance.\n3. En déduire la puissance perdue par rayonnement. Comparer à la puissance produite par l’organisme au repos (environ $100\\ \\mathrm{W}$).\n4. Dans quel domaine du spectre se fait ce rayonnement ? Citer une application.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Puissance émise\n\n::: resultat\n$T = 33 + 273 = 306\\ \\mathrm{K}$ :\n$$P_{\\text{émise}} = 5{,}67 \\times 10^{-8} \\times 1{,}8 \\times 306^4$$\nsoit $P_{\\text{émise}} \\approx 895\\ \\mathrm{W}$.\n:::\n\n## Question 2 : Puissance reçue\n\n::: resultat\n$T_{\\text{murs}} = 293\\ \\mathrm{K}$ :\n$$P_{\\text{reçue}} = 5{,}67 \\times 10^{-8} \\times 1{,}8 \\times 293^4$$\nsoit $P_{\\text{reçue}} \\approx 752\\ \\mathrm{W}$.\n:::\n\n## Question 3 : Bilan\n\n::: resultat\n$P_{\\text{perdue}} = 895 - 752 \\approx 143\\ \\mathrm{W}$, plus que les $100\\ \\mathrm{W}$ produits : sans vêtements, la personne se refroidit. Les vêtements réduisent ces pertes.\n:::\n\n## Question 4 : Domaine\n\n::: resultat\nL’infrarouge. Application : les caméras thermiques, qui « voient » les corps chauds dans l’obscurité.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $P_{\\text{émise}} \\approx 895\\ \\mathrm{W}$.\n2. $P_{\\text{reçue}} \\approx 752\\ \\mathrm{W}$.\n3. $P_{\\text{perdue}} \\approx 143\\ \\mathrm{W}$ : plus que les $100\\ \\mathrm{W}$ produits.\n4. Infrarouge ; caméras thermiques.",
+   "titre": "Entraînement - Le rayonnement du corps humain",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne personne dévêtue, de surface corporelle $S = 1{,}8\\ \\mathrm{m^2}$, a une température de peau de $33\\ ^\\circ\\mathrm{C}$. Elle se trouve dans une pièce dont les murs sont à $20\\ ^\\circ\\mathrm{C}$. On assimile la peau et les murs à des corps noirs ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n1. Calculer la puissance rayonnée par la personne. Attention aux unités de température.\n2. La personne reçoit aussi le rayonnement des murs, de puissance $\\sigma\\,S\\,T_{\\text{murs}}^4$. Calculer cette puissance.\n3. En déduire la puissance perdue par rayonnement. Comparer à la puissance produite par l’organisme au repos (environ $100\\ \\mathrm{W}$).\n4. Dans quel domaine du spectre se fait ce rayonnement ? Citer une application."
+  },
+  {
+   "id": 6045,
+   "question": "<!-- optitab:1 -->\nUne tasse contient $m = 0{,}20\\ \\mathrm{kg}$ de thé ($c = 4\\,180\\ \\mathrm{J\\cdot kg^{-1}\\cdot K^{-1}}$) à $T_0 = 80\\ ^\\circ\\mathrm{C}$, dans une pièce à $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$. On modélise les échanges par la loi de Newton : le thé reçoit le flux $\\Phi = h\\,S\\,(T_{\\mathrm{ext}} - T)$, avec $h\\,S = 0{,}50\\ \\mathrm{W\\cdot K^{-1}}$. On néglige la capacité thermique de la tasse.\n\n1. Appliquer le premier principe au thé entre $t$ et $t + \\mathrm{d}t$ et établir l’équation différentielle vérifiée par $T$.\n2. Calculer la constante de temps $\\tau = \\dfrac{m\\,c}{h\\,S}$.\n3. Vérifier que $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$ est solution et respecte la condition initiale.\n4. Calculer la température du thé au bout de $20\\ \\mathrm{min}$.\n5. Au bout de combien de temps le thé est-il à $40\\ ^\\circ\\mathrm{C}$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Équation\n\n::: resultat\n$$\\begin{aligned}\\mathrm{d}U &= m\\,c\\,\\mathrm{d}T = \\Phi\\,\\mathrm{d}t \\\\ &= h\\,S\\,(T_{\\mathrm{ext}} - T)\\,\\mathrm{d}t\\end{aligned}$$\ndonc\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}t} + \\frac{h\\,S}{m\\,c}\\,T = \\frac{h\\,S}{m\\,c}\\,T_{\\mathrm{ext}}$$\n:::\n\n## Question 2 : Constante de temps\n\n::: resultat\n$\\tau = \\dfrac{0{,}20 \\times 4\\,180}{0{,}50} = 1\\,672\\ \\mathrm{s}$, soit environ $28\\ \\mathrm{min}$.\n:::\n\n## Question 3 : Vérification\n\n::: resultat\n$$\\frac{\\mathrm{d}T}{\\mathrm{d}t} = -\\frac{T_0 - T_{\\mathrm{ext}}}{\\tau}\\,\\mathrm{e}^{-t/\\tau}$$\net\n$$\\frac{T}{\\tau} = \\frac{T_{\\mathrm{ext}}}{\\tau} + \\frac{T_0 - T_{\\mathrm{ext}}}{\\tau}\\,\\mathrm{e}^{-t/\\tau}$$\nLa somme des deux vaut bien $\\dfrac{T_{\\mathrm{ext}}}{\\tau}$. En $t = 0$ : $\\mathrm{e}^{0} = 1$, donc $T(0) = T_0$.\n:::\n\n## Question 4 : Après 20 min\n\n::: resultat\n$$T = 20 + 60\\,\\mathrm{e}^{-1\\,200/1\\,672} \\approx 49{,}3\\ ^\\circ\\mathrm{C}$$\n:::\n\n## Question 5 : Atteindre 40 °C\n\n::: resultat\n$20 + 60\\,\\mathrm{e}^{-t/\\tau} = 40$ donne $\\mathrm{e}^{-t/\\tau} = \\dfrac{1}{3}$, d’où $t = \\tau \\ln 3 \\approx 1\\,837\\ \\mathrm{s}$, soit environ $31\\ \\mathrm{min}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t} + \\dfrac{T}{\\tau} = \\dfrac{T_{\\mathrm{ext}}}{\\tau}$.\n2. $\\tau = 1\\,672\\ \\mathrm{s} \\approx 28\\ \\mathrm{min}$.\n3. Elle vérifie l’équation et $T(0) = T_0$.\n4. $T \\approx 49{,}3\\ ^\\circ\\mathrm{C}$.\n5. $t = \\tau \\ln 3 \\approx 31\\ \\mathrm{min}$.",
+   "titre": "Entraînement - Le thé refroidit",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne tasse contient $m = 0{,}20\\ \\mathrm{kg}$ de thé ($c = 4\\,180\\ \\mathrm{J\\cdot kg^{-1}\\cdot K^{-1}}$) à $T_0 = 80\\ ^\\circ\\mathrm{C}$, dans une pièce à $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$. On modélise les échanges par la loi de Newton : le thé reçoit le flux $\\Phi = h\\,S\\,(T_{\\mathrm{ext}} - T)$, avec $h\\,S = 0{,}50\\ \\mathrm{W\\cdot K^{-1}}$. On néglige la capacité thermique de la tasse.\n\n1. Appliquer le premier principe au thé entre $t$ et $t + \\mathrm{d}t$ et établir l’équation différentielle vérifiée par $T$.\n2. Calculer la constante de temps $\\tau = \\dfrac{m\\,c}{h\\,S}$.\n3. Vérifier que $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$ est solution et respecte la condition initiale.\n4. Calculer la température du thé au bout de $20\\ \\mathrm{min}$.\n5. Au bout de combien de temps le thé est-il à $40\\ ^\\circ\\mathrm{C}$ ?"
+  },
+  {
+   "id": 6046,
+   "question": "<!-- optitab:1 -->\nOn a enregistré la température d’une boisson chaude posée dans une pièce. La courbe obtenue est modélisée par $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$.\n\n[IMAGE_1]\n\n1. Lire $T_0$ et $T_{\\mathrm{ext}}$.\n2. Déterminer $\\tau$ à l’aide de la tangente à l’origine.\n3. Vérifier la valeur de $\\tau$ en calculant la température atteinte à $t = \\tau$.\n4. Calculer la température à $t = 30\\ \\mathrm{min}$. La boisson est-elle à l’équilibre ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Lectures\n\n::: resultat\n$T_0 = 90\\ ^\\circ\\mathrm{C}$ (valeur à $t = 0$) et $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$ (asymptote horizontale).\n:::\n\n## Question 2 : Tangente à l’origine\n\n[IMAGE_2]\n\n::: resultat\nLa tangente à l’origine coupe l’asymptote $T = 20\\ ^\\circ\\mathrm{C}$ en $t = 10\\ \\mathrm{min}$ : $\\tau = 10\\ \\mathrm{min}$.\n:::\n\n## Question 3 : Vérification\n\n::: resultat\n$T(\\tau) = 20 + 70\\,\\mathrm{e}^{-1} \\approx 45{,}8\\ ^\\circ\\mathrm{C}$ : c’est bien la valeur lue sur la courbe à $10\\ \\mathrm{min}$. L’écart initial ($70\\ ^\\circ\\mathrm{C}$) a diminué de $63\\ \\%$.\n:::\n\n## Question 4 : À 30 min\n\n::: resultat\n$T = 20 + 70\\,\\mathrm{e}^{-3} \\approx 23{,}5\\ ^\\circ\\mathrm{C}$ : la boisson est presque à la température de la pièce, mais l’équilibre n’est pratiquement atteint que vers $5\\,\\tau = 50\\ \\mathrm{min}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $T_0 = 90\\ ^\\circ\\mathrm{C}$ ; $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$.\n2. $\\tau = 10\\ \\mathrm{min}$.\n3. $T(\\tau) \\approx 45{,}8\\ ^\\circ\\mathrm{C}$.\n4. $T \\approx 23{,}5\\ ^\\circ\\mathrm{C}$ ; équilibre vers $50\\ \\mathrm{min}$.",
+   "titre": "Entraînement - Lire une courbe de refroidissement",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn a enregistré la température d’une boisson chaude posée dans une pièce. La courbe obtenue est modélisée par $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$.\n\n[IMAGE_1]\n\n1. Lire $T_0$ et $T_{\\mathrm{ext}}$.\n2. Déterminer $\\tau$ à l’aide de la tangente à l’origine.\n3. Vérifier la valeur de $\\tau$ en calculant la température atteinte à $t = \\tau$.\n4. Calculer la température à $t = 30\\ \\mathrm{min}$. La boisson est-elle à l’équilibre ?"
+  },
+  {
+   "id": 6049,
+   "question": "<!-- optitab:1 -->\n**Données.** Constante solaire (puissance reçue par $1\\ \\mathrm{m^2}$ perpendiculaire aux rayons, au-dessus de l’atmosphère) : $1\\,361\\ \\mathrm{W\\cdot m^{-2}}$ ; rayon de la Terre $R_{\\mathrm{T}}$ ; albédo moyen $A = 0{,}30$ ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n[IMAGE_1]\n\n1. La Terre intercepte le rayonnement solaire sur un disque de rayon $R_{\\mathrm{T}}$. Exprimer la puissance reçue.\n2. Elle émet sur toute sa surface $4\\pi R_{\\mathrm{T}}^2$. Montrer que la puissance moyenne reçue par mètre carré de surface terrestre vaut $340\\ \\mathrm{W\\cdot m^{-2}}$.\n3. Calculer la puissance absorbée par mètre carré.\n4. En l’absence d’atmosphère, la Terre rayonne comme un corps noir. Écrire l’équilibre et calculer sa température.\n5. La température moyenne mesurée est $288\\ \\mathrm{K}$. Interpréter l’écart.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Puissance interceptée\n\n::: resultat\n$P_{\\text{reçue}} = 1\\,361 \\times \\pi R_{\\mathrm{T}}^2$.\n:::\n\n## Question 2 : Moyenne par mètre carré\n\n::: resultat\n$$\\frac{1\\,361 \\times \\pi R_{\\mathrm{T}}^2}{4\\pi R_{\\mathrm{T}}^2} = \\frac{1\\,361}{4} \\approx 340\\ \\mathrm{W\\cdot m^{-2}}$$\n:::\n\n## Question 3 : Puissance absorbée\n\n::: resultat\n$30\\ \\%$ est réfléchi : $(1 - 0{,}30) \\times 340 = 238\\ \\mathrm{W\\cdot m^{-2}}$.\n:::\n\n## Question 4 : Équilibre\n\n::: resultat\nÀ l’équilibre, la Terre émet autant qu’elle absorbe : $\\sigma\\,T^4 = 238$.\n$$T = \\left(\\frac{238}{5{,}67 \\times 10^{-8}}\\right)^{1/4} \\approx 255\\ \\mathrm{K}$$\nsoit $-18\\ ^\\circ\\mathrm{C}$.\n:::\n\n[IMAGE_2]\n\n## Question 5 : Écart\n\n::: resultat\n$288 - 255 = 33\\ \\mathrm{K}$ : c’est l’effet de serre. L’atmosphère absorbe une grande partie de l’infrarouge émis par le sol et en renvoie une partie vers lui : le sol reçoit plus que le seul rayonnement solaire et se réchauffe.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1\\,361\\,\\pi R_{\\mathrm{T}}^2$.\n2. $\\dfrac{1\\,361}{4} \\approx 340\\ \\mathrm{W\\cdot m^{-2}}$.\n3. $238\\ \\mathrm{W\\cdot m^{-2}}$.\n4. $T \\approx 255\\ \\mathrm{K}$ ($-18\\ ^\\circ\\mathrm{C}$).\n5. Effet de serre : $+33\\ \\mathrm{K}$.",
+   "titre": "Problème - La température de la Terre",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Données.** Constante solaire (puissance reçue par $1\\ \\mathrm{m^2}$ perpendiculaire aux rayons, au-dessus de l’atmosphère) : $1\\,361\\ \\mathrm{W\\cdot m^{-2}}$ ; rayon de la Terre $R_{\\mathrm{T}}$ ; albédo moyen $A = 0{,}30$ ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n[IMAGE_1]\n\n1. La Terre intercepte le rayonnement solaire sur un disque de rayon $R_{\\mathrm{T}}$. Exprimer la puissance reçue.\n2. Elle émet sur toute sa surface $4\\pi R_{\\mathrm{T}}^2$. Montrer que la puissance moyenne reçue par mètre carré de surface terrestre vaut $340\\ \\mathrm{W\\cdot m^{-2}}$.\n3. Calculer la puissance absorbée par mètre carré.\n4. En l’absence d’atmosphère, la Terre rayonne comme un corps noir. Écrire l’équilibre et calculer sa température.\n5. La température moyenne mesurée est $288\\ \\mathrm{K}$. Interpréter l’écart."
+  },
+  {
+   "id": 6050,
+   "question": "<!-- optitab:1 -->\nLes parois d’une maison (murs, toit, fenêtres, sol) ont une résistance thermique globale $R_{\\mathrm{th}} = 6{,}7 \\times 10^{-3}\\ \\mathrm{K\\cdot W^{-1}}$ : la maison perd $150\\ \\mathrm{W}$ par kelvin d’écart entre l’intérieur et l’extérieur. Il fait $5\\ ^\\circ\\mathrm{C}$ dehors et le thermostat est réglé sur $19\\ ^\\circ\\mathrm{C}$.\n\n1. Vérifier que $\\dfrac{1}{R_{\\mathrm{th}}} \\approx 150\\ \\mathrm{W\\cdot K^{-1}}$ et calculer le flux thermique perdu.\n2. La température intérieure reste constante. Appliquer le premier principe à la maison (air et murs) : quelle puissance le chauffage doit-il fournir ?\n3. Calculer l’énergie consommée en une journée, en kilowattheures, et son coût à $0{,}25$ € le kilowattheure.\n4. On baisse le thermostat à $18\\ ^\\circ\\mathrm{C}$. Quelle économie relative réalise-t-on ?\n5. Proposer deux façons d’augmenter $R_{\\mathrm{th}}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Flux perdu\n\n::: resultat\n$\\dfrac{1}{6{,}7 \\times 10^{-3}} \\approx 149 \\approx 150\\ \\mathrm{W\\cdot K^{-1}}$. Donc $\\Phi = 150 \\times (19 - 5) = 2\\,100\\ \\mathrm{W}$.\n:::\n\n## Question 2 : Premier principe\n\n::: resultat\nTempérature constante : $\\Delta U = 0$, donc $W + Q = 0$. Le chauffage doit compenser exactement les pertes : $P = 2\\,100\\ \\mathrm{W}$.\n:::\n\n## Question 3 : Énergie et coût\n\n::: resultat\n$2{,}1\\ \\mathrm{kW} \\times 24\\ \\mathrm{h} = 50{,}4\\ \\mathrm{kWh}$ ; coût : $50{,}4 \\times 0{,}25 = 12{,}60$ € par jour.\n:::\n\n## Question 4 : Un degré de moins\n\n::: resultat\n$\\Phi' = 150 \\times 13 = 1\\,950\\ \\mathrm{W}$ : économie de $\\dfrac{150}{2\\,100} \\approx 7\\ \\%$. Chaque degré de moins fait économiser environ $7\\ \\%$ ici.\n:::\n\n## Question 5 : Mieux isoler\n\n::: resultat\nAjouter un isolant (laine de verre, polystyrène) dans les murs et la toiture ; poser des fenêtres à double vitrage. Chaque couche ajoute sa résistance thermique.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\Phi = 2\\,100\\ \\mathrm{W}$.\n2. $P = 2\\,100\\ \\mathrm{W}$.\n3. $50{,}4\\ \\mathrm{kWh}$, soit $12{,}60$ €.\n4. Environ $7\\ \\%$.\n5. Isolant, double vitrage.",
+   "titre": "Problème - Le chauffage d’une maison",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLes parois d’une maison (murs, toit, fenêtres, sol) ont une résistance thermique globale $R_{\\mathrm{th}} = 6{,}7 \\times 10^{-3}\\ \\mathrm{K\\cdot W^{-1}}$ : la maison perd $150\\ \\mathrm{W}$ par kelvin d’écart entre l’intérieur et l’extérieur. Il fait $5\\ ^\\circ\\mathrm{C}$ dehors et le thermostat est réglé sur $19\\ ^\\circ\\mathrm{C}$.\n\n1. Vérifier que $\\dfrac{1}{R_{\\mathrm{th}}} \\approx 150\\ \\mathrm{W\\cdot K^{-1}}$ et calculer le flux thermique perdu.\n2. La température intérieure reste constante. Appliquer le premier principe à la maison (air et murs) : quelle puissance le chauffage doit-il fournir ?\n3. Calculer l’énergie consommée en une journée, en kilowattheures, et son coût à $0{,}25$ € le kilowattheure.\n4. On baisse le thermostat à $18\\ ^\\circ\\mathrm{C}$. Quelle économie relative réalise-t-on ?\n5. Proposer deux façons d’augmenter $R_{\\mathrm{th}}$."
+  },
+  {
+   "id": 6048,
+   "question": "<!-- optitab:1 -->\nOn reprend le thé de l’exercice « Le thé refroidit » : $T_0 = 80\\ ^\\circ\\mathrm{C}$, $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$, $\\tau = 28\\ \\mathrm{min}$. On cherche, par la méthode d’Euler, l’instant où le thé atteint $40\\ ^\\circ\\mathrm{C}$. Les durées sont en minutes.\n\n```python\nText, T, tau = 20, 80, 28\ndt, t = 0.1, 0\nwhile T > 40:\n    T = ...\n    t = t + dt\nprint(round(t))\n```\n\n1. Montrer qu’entre $t$ et $t + \\Delta t$, la variation de température vaut approximativement $\\Delta T = \\dfrac{T_{\\mathrm{ext}} - T}{\\tau}\\,\\Delta t$.\n2. Compléter la ligne 4.\n3. Le programme affiche `31`. Comparer à la valeur exacte $\\tau \\ln 3$.\n4. Que donnerait un pas `dt = 30` dès le premier pas ? Pourquoi faut-il un pas petit devant $\\tau$ ?\n5. Comment modifier le programme pour obtenir l’instant où le thé est à $25\\ ^\\circ\\mathrm{C}$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Approximation\n\n::: resultat\nL’équation différentielle s’écrit $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t} = \\dfrac{T_{\\mathrm{ext}} - T}{\\tau}$. Pour un petit pas $\\Delta t$, on remplace la dérivée par le taux d’accroissement $\\dfrac{\\Delta T}{\\Delta t}$.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    T = T + (Text - T) * dt / tau\n```\n:::\n\n## Question 3 : Comparaison\n\n::: resultat\n$\\tau \\ln 3 = 28 \\times 1{,}099 \\approx 30{,}8\\ \\mathrm{min}$ : arrondi à la minute, on trouve bien $31\\ \\mathrm{min}$. La méthode d’Euler est très précise avec ce pas.\n:::\n\n## Question 4 : Pas trop grand\n\n::: resultat\nAvec `dt = 30`, le premier pas donne\n$$T = 80 + (20 - 80) \\times \\frac{30}{28} \\approx 15{,}7\\ ^\\circ\\mathrm{C}$$\nplus froid que la pièce : c’est absurde. La méthode suppose la pente constante pendant tout le pas ; elle n’est valable que si le pas est petit devant $\\tau$, pour que la pente varie peu pendant un pas.\n:::\n\n## Question 5 : Autre seuil\n\n::: resultat\nRemplacer la condition par `while T > 25:`.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. On remplace $\\dfrac{\\mathrm{d}T}{\\mathrm{d}t}$ par $\\dfrac{\\Delta T}{\\Delta t}$.\n2. `T = T + (Text - T) * dt / tau`.\n3. $\\tau \\ln 3 \\approx 30{,}8\\ \\mathrm{min}$ : accord.\n4. $T \\approx 15{,}7\\ ^\\circ\\mathrm{C}$, absurde : pas trop grand devant $\\tau$.\n5. `while T > 25:`.",
+   "titre": "Problème - Méthode d’Euler en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn reprend le thé de l’exercice « Le thé refroidit » : $T_0 = 80\\ ^\\circ\\mathrm{C}$, $T_{\\mathrm{ext}} = 20\\ ^\\circ\\mathrm{C}$, $\\tau = 28\\ \\mathrm{min}$. On cherche, par la méthode d’Euler, l’instant où le thé atteint $40\\ ^\\circ\\mathrm{C}$. Les durées sont en minutes.\n\n```python\nText, T, tau = 20, 80, 28\ndt, t = 0.1, 0\nwhile T > 40:\n    T = ...\n    t = t + dt\nprint(round(t))\n```\n\n1. Montrer qu’entre $t$ et $t + \\Delta t$, la variation de température vaut approximativement $\\Delta T = \\dfrac{T_{\\mathrm{ext}} - T}{\\tau}\\,\\Delta t$.\n2. Compléter la ligne 4.\n3. Le programme affiche `31`. Comparer à la valeur exacte $\\tau \\ln 3$.\n4. Que donnerait un pas `dt = 30` dès le premier pas ? Pourquoi faut-il un pas petit devant $\\tau$ ?\n5. Comment modifier le programme pour obtenir l’instant où le thé est à $25\\ ^\\circ\\mathrm{C}$ ?"
+  },
+  {
+   "id": 6051,
+   "question": "<!-- optitab:1 -->\n**Document 1.** L’albédo moyen de la Terre vaut $0{,}30$. Les glaces de mer ont un albédo d’environ $0{,}6$, l’océan libre d’environ $0{,}06$. Avec le réchauffement, la banquise arctique fond en été.\n\n**Document 2.** Modèle simple de l’atmosphère : une couche qui laisse passer tout le rayonnement solaire et absorbe **tout** l’infrarouge émis par le sol ; elle rayonne autant vers le haut que vers le bas. Dans ce modèle, la température du sol vaut $T_{\\text{sol}} = 2^{1/4}\\,T_{\\mathrm{e}}$, où $T_{\\mathrm{e}}$ est la température sans atmosphère.\n\nDonnées : puissance solaire moyenne reçue $340\\ \\mathrm{W\\cdot m^{-2}}$ ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n1. Calculer $T_{\\mathrm{e}}$ pour un albédo de $0{,}30$, puis de $0{,}28$.\n2. Expliquer pourquoi la fonte de la banquise fait diminuer l’albédo, et pourquoi on parle de « rétroaction positive ».\n3. Calculer $T_{\\text{sol}}$ dans le modèle du document 2, avec $A = 0{,}30$.\n4. La température moyenne réelle est $288\\ \\mathrm{K}$. Le modèle du document 2 surestime-t-il ou sous-estime-t-il l’effet de serre ? Quelle hypothèse est trop forte ?\n5. Quel est l’effet d’une hausse de la concentration en dioxyde de carbone ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux albédos\n\n::: resultat\n- $A = 0{,}30$ : $\\sigma T_{\\mathrm{e}}^4 = 0{,}70 \\times 340 = 238$, $T_{\\mathrm{e}} \\approx 255\\ \\mathrm{K}$.\n- $A = 0{,}28$ :$\\sigma T_{\\mathrm{e}}^4 = 0{,}72 \\times 340 \\approx 245$, $T_{\\mathrm{e}} \\approx 256{,}3\\ \\mathrm{K}$, soit environ $1{,}8\\ \\mathrm{K}$ de plus.\n:::\n\n## Question 2 : Rétroaction\n\n::: resultat\nLa glace (albédo $0{,}6$) est remplacée par l’océan (albédo $0{,}06$), qui absorbe beaucoup plus de rayonnement solaire. La Terre se réchauffe davantage, ce qui fait fondre encore plus de glace : la conséquence amplifie la cause, c’est une rétroaction positive.\n:::\n\n## Question 3 : Modèle à une couche\n\n::: resultat\n$$T_{\\text{sol}} = 2^{1/4} \\times 254{,}5 \\approx 303\\ \\mathrm{K}$$\nsoit $30\\ ^\\circ\\mathrm{C}$ ($2^{1/4} \\approx 1{,}19$).\n:::\n\n## Question 4 : Critique\n\n::: resultat\n$303\\ \\mathrm{K} \\gt 288\\ \\mathrm{K}$ : le modèle **surestime** l’effet de serre. L’atmosphère réelle n’absorbe pas **tout** l’infrarouge (il existe une « fenêtre » de longueurs d’onde où elle est transparente), et une partie de l’énergie quitte le sol par convection et évaporation.\n:::\n\n## Question 5 : Dioxyde de carbone\n\n::: resultat\nLe dioxyde de carbone absorbe l’infrarouge : plus sa concentration est grande, plus l’atmosphère absorbe et renvoie de rayonnement vers le sol, et plus la température moyenne augmente.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $255\\ \\mathrm{K}$ ; $256{,}3\\ \\mathrm{K}$ ($+1{,}8\\ \\mathrm{K}$).\n2. L’océan absorbe plus que la glace ; le réchauffement s’amplifie.\n3. $T_{\\text{sol}} \\approx 303\\ \\mathrm{K}$.\n4. Il surestime : l’atmosphère n’absorbe pas tout l’infrarouge.\n5. La température moyenne augmente.",
+   "titre": "Type bac - Albédo et effet de serre",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** L’albédo moyen de la Terre vaut $0{,}30$. Les glaces de mer ont un albédo d’environ $0{,}6$, l’océan libre d’environ $0{,}06$. Avec le réchauffement, la banquise arctique fond en été.\n\n**Document 2.** Modèle simple de l’atmosphère : une couche qui laisse passer tout le rayonnement solaire et absorbe **tout** l’infrarouge émis par le sol ; elle rayonne autant vers le haut que vers le bas. Dans ce modèle, la température du sol vaut $T_{\\text{sol}} = 2^{1/4}\\,T_{\\mathrm{e}}$, où $T_{\\mathrm{e}}$ est la température sans atmosphère.\n\nDonnées : puissance solaire moyenne reçue $340\\ \\mathrm{W\\cdot m^{-2}}$ ; $\\sigma = 5{,}67 \\times 10^{-8}\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-4}}$.\n\n1. Calculer $T_{\\mathrm{e}}$ pour un albédo de $0{,}30$, puis de $0{,}28$.\n2. Expliquer pourquoi la fonte de la banquise fait diminuer l’albédo, et pourquoi on parle de « rétroaction positive ».\n3. Calculer $T_{\\text{sol}}$ dans le modèle du document 2, avec $A = 0{,}30$.\n4. La température moyenne réelle est $288\\ \\mathrm{K}$. Le modèle du document 2 surestime-t-il ou sous-estime-t-il l’effet de serre ? Quelle hypothèse est trop forte ?\n5. Quel est l’effet d’une hausse de la concentration en dioxyde de carbone ?"
+  },
+  {
+   "id": 6052,
+   "question": "<!-- optitab:1 -->\n**Document 1 : structure d’une bouteille isotherme.** Deux parois de verre séparées par du vide ; les faces en regard sont argentées (elles réfléchissent l’infrarouge) ; un bouchon isolant ferme le col.\n\n[IMAGE_1]\n\n**Document 2 : mesure.** On remplit la bouteille de $1{,}0\\ \\mathrm{kg}$ de thé à $90\\ ^\\circ\\mathrm{C}$, dans une pièce à $20\\ ^\\circ\\mathrm{C}$. Six heures plus tard, le thé est à $75\\ ^\\circ\\mathrm{C}$. On admet que la loi de Newton s’applique : $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$.\n\n$c = 4\\,180\\ \\mathrm{J\\cdot kg^{-1}\\cdot K^{-1}}$.\n\n1. Expliquer le rôle de chaque élément du document 1 vis-à-vis des trois modes de transfert.\n2. Montrer que $\\tau = \\dfrac{t}{\\ln\\left(\\frac{T_0 - T_{\\mathrm{ext}}}{T - T_{\\mathrm{ext}}}\\right)}$ et calculer $\\tau$, en heures.\n3. En déduire le produit $h\\,S = \\dfrac{m\\,c}{\\tau}$, puis la résistance thermique équivalente $R_{\\mathrm{th}} = \\dfrac{1}{h\\,S}$.\n4. Quelle sera la température du thé au bout de $24\\ \\mathrm{h}$ ?\n5. Pour un mug ordinaire, $\\tau \\approx 0{,}5\\ \\mathrm{h}$. Commenter.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rôle des éléments\n\n::: resultat\n- Le **vide** entre les parois supprime la conduction et la convection (il n’y a pas de matière).\n- Les faces **argentées** réfléchissent le rayonnement infrarouge : elles limitent le rayonnement.\n- Le **bouchon** limite la convection et la conduction par le col.\n:::\n\n## Question 2 : Constante de temps\n\n::: resultat\n$$\\mathrm{e}^{-t/\\tau} = \\frac{T - T_{\\mathrm{ext}}}{T_0 - T_{\\mathrm{ext}}}$$\ndonc\n$$\\frac{t}{\\tau} = \\ln\\frac{T_0 - T_{\\mathrm{ext}}}{T - T_{\\mathrm{ext}}}$$\nOn obtient l’expression demandée :\n$$\\tau = \\frac{6}{\\ln(70/55)} \\approx 24{,}9\\ \\mathrm{h}$$\n:::\n\n## Question 3 : Échanges\n\n::: resultat\n$\\tau \\approx 24{,}9 \\times 3\\,600 \\approx 8{,}96 \\times 10^{4}\\ \\mathrm{s}$ :\n$$\n\\begin{aligned}\nh\\,S &= \\frac{1{,}0 \\times 4\\,180}{8{,}96 \\times 10^{4}} \\\\\n&\\approx 0{,}047\\ \\mathrm{W\\cdot K^{-1}}\n\\end{aligned}\n$$\net $R_{\\mathrm{th}} = \\dfrac{1}{h\\,S} \\approx 21\\ \\mathrm{K\\cdot W^{-1}}$.\n:::\n\n## Question 4 : Après 24 h\n\n::: resultat\n$T = 20 + 70\\,\\mathrm{e}^{-24/24{,}9} \\approx 46{,}7\\ ^\\circ\\mathrm{C}$.\n:::\n\n[IMAGE_2]\n\n## Question 5 : Comparaison\n\n::: resultat\nLa constante de temps est environ $50$ fois plus grande que celle d’un mug : la bouteille isotherme réduit les échanges d’un facteur $50$. Le thé reste chaud une journée au lieu de quelques dizaines de minutes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Vide : ni conduction ni convection ; argenture : rayonnement réfléchi ; bouchon : col fermé.\n2. $\\tau \\approx 24{,}9\\ \\mathrm{h}$.\n3. $h\\,S \\approx 0{,}047\\ \\mathrm{W\\cdot K^{-1}}$ ; $R_{\\mathrm{th}} \\approx 21\\ \\mathrm{K\\cdot W^{-1}}$.\n4. $T \\approx 46{,}7\\ ^\\circ\\mathrm{C}$.\n5. Échanges environ $50$ fois plus faibles.",
+   "titre": "Type bac - La bouteille isotherme",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1 : structure d’une bouteille isotherme.** Deux parois de verre séparées par du vide ; les faces en regard sont argentées (elles réfléchissent l’infrarouge) ; un bouchon isolant ferme le col.\n\n[IMAGE_1]\n\n**Document 2 : mesure.** On remplit la bouteille de $1{,}0\\ \\mathrm{kg}$ de thé à $90\\ ^\\circ\\mathrm{C}$, dans une pièce à $20\\ ^\\circ\\mathrm{C}$. Six heures plus tard, le thé est à $75\\ ^\\circ\\mathrm{C}$. On admet que la loi de Newton s’applique : $T(t) = T_{\\mathrm{ext}} + (T_0 - T_{\\mathrm{ext}})\\,\\mathrm{e}^{-t/\\tau}$.\n\n$c = 4\\,180\\ \\mathrm{J\\cdot kg^{-1}\\cdot K^{-1}}$.\n\n1. Expliquer le rôle de chaque élément du document 1 vis-à-vis des trois modes de transfert.\n2. Montrer que $\\tau = \\dfrac{t}{\\ln\\left(\\frac{T_0 - T_{\\mathrm{ext}}}{T - T_{\\mathrm{ext}}}\\right)}$ et calculer $\\tau$, en heures.\n3. En déduire le produit $h\\,S = \\dfrac{m\\,c}{\\tau}$, puis la résistance thermique équivalente $R_{\\mathrm{th}} = \\dfrac{1}{h\\,S}$.\n4. Quelle sera la température du thé au bout de $24\\ \\mathrm{h}$ ?\n5. Pour un mug ordinaire, $\\tau \\approx 0{,}5\\ \\mathrm{h}$. Commenter."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1855,
+   "proprietaire": 452,
+   "position": 1,
+   "image": "cours_images/v1_n451_co452_1_c_modes.png",
+   "legende": null,
+   "alt_text": "Casserole d'eau sur des flammes : l'eau tourne en boucles dans la casserole (convection), le manche métallique chauffe de proche en proche (conduction), la flamme émet un rayonnement vers l'extérieur (rayonnement)",
+   "title_text": "",
+   "width": 414,
+   "height": 196
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1856,
+   "proprietaire": 452,
+   "position": 2,
+   "image": "cours_images/v1_n451_co452_2_c_paroi.png",
+   "legende": null,
+   "alt_text": "Paroi formée d'une couche de béton de conductivité lambda 1 accolée à une couche d'isolant de conductivité lambda 2 ; à gauche l'intérieur à la température T1, à droite l'extérieur à T2 plus petite ; une flèche montre le flux thermique Phi de l'intérieur ",
+   "title_text": "",
+   "width": 333,
+   "height": 199
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1857,
+   "proprietaire": 452,
+   "position": 3,
+   "image": "cours_images/v1_n451_co452_3_c_newton.png",
+   "legende": null,
+   "alt_text": "Courbe de refroidissement de la température T en fonction du temps en minutes : elle part de 80 degrés Celsius et décroît vers l'asymptote horizontale T ext égale 20 degrés ; la tangente à l'origine coupe l'asymptote à l'instant tau égal 15 minutes",
+   "title_text": "",
+   "width": 404,
+   "height": 292
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1858,
+   "proprietaire": 452,
+   "position": 4,
+   "image": "cours_images/v1_n451_co452_4_c_terre.png",
+   "legende": null,
+   "alt_text": "Bilan de la surface terrestre sans atmosphère, en watts par mètre carré : 340 reçus du Soleil, 102 réfléchis soit 30 pour cent, 238 absorbés, et 238 émis vers l'espace sous forme d'infrarouge",
+   "title_text": "",
+   "width": 368,
+   "height": 233
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 647,
+   "proprietaire": 390,
+   "position": 1,
+   "image": "synthesis_images/v1_n451_fi390_1_c_newton.png",
+   "legende": null,
+   "alt_text": "Courbe de refroidissement exponentielle vers T ext ; la tangente à l'origine coupe l'asymptote en t égal tau",
+   "title_text": "",
+   "width": 404,
+   "height": 292
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6672,
+   "proprietaire": 6041,
+   "position": 1,
+   "image": "exercice_images/v1_n451_ex6041_1_c_modes.png",
+   "legende": null,
+   "alt_text": "Casserole sur des flammes : convection dans l'eau, conduction dans le manche, rayonnement de la flamme",
+   "title_text": "",
+   "width": 414,
+   "height": 196
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6673,
+   "proprietaire": 6044,
+   "position": 1,
+   "image": "exercice_images/v1_n451_ex6044_1_ex4_paroi.png",
+   "legende": null,
+   "alt_text": "Paroi formée de 20 centimètres de brique à l'intérieur et de 12 centimètres de polystyrène à l'extérieur ; intérieur à 18 degrés Celsius, extérieur à 6 degrés ; flux thermique vers l'extérieur",
+   "title_text": "",
+   "width": 333,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6674,
+   "proprietaire": 6044,
+   "position": 2,
+   "image": "exercice_images/v1_n451_ex6044_2_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Profil de température dans la paroi : la température baisse à peine dans la brique, d'environ 0,8 kelvin, et presque entièrement dans le polystyrène, d'environ 11,2 kelvins",
+   "title_text": "",
+   "width": 333,
+   "height": 237
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6675,
+   "proprietaire": 6046,
+   "position": 1,
+   "image": "exercice_images/v1_n451_ex6046_1_ex6_courbe.png",
+   "legende": null,
+   "alt_text": "Courbe de refroidissement d'une boisson, température en degrés Celsius en fonction du temps en minutes, sur quadrillage : elle part de 90 degrés et tend vers 20 degrés",
+   "title_text": "",
+   "width": 421,
+   "height": 284
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6676,
+   "proprietaire": 6046,
+   "position": 2,
+   "image": "exercice_images/v1_n451_ex6046_2_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Même courbe avec la tangente à l'origine, qui coupe l'asymptote 20 degrés en t égal 10 minutes ; à 10 minutes, la température vaut environ 45,8 degrés Celsius",
+   "title_text": "",
+   "width": 421,
+   "height": 284
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6677,
+   "proprietaire": 6049,
+   "position": 1,
+   "image": "exercice_images/v1_n451_ex6049_1_ex9_disque.png",
+   "legende": null,
+   "alt_text": "Rayons solaires parallèles arrivant sur la Terre : ils sont interceptés par un disque de surface pi R T au carré, tandis que la Terre émet par toute sa sphère de surface 4 pi R T au carré",
+   "title_text": "",
+   "width": 320,
+   "height": 180
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6678,
+   "proprietaire": 6049,
+   "position": 2,
+   "image": "exercice_images/v1_n451_ex6049_2_c_terre.png",
+   "legende": null,
+   "alt_text": "Bilan sans atmosphère en watts par mètre carré : 340 reçus, 102 réfléchis, 238 absorbés et 238 émis en infrarouge",
+   "title_text": "",
+   "width": 368,
+   "height": 233
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6679,
+   "proprietaire": 6052,
+   "position": 1,
+   "image": "exercice_images/v1_n451_ex6052_1_ex12_thermos.png",
+   "legende": null,
+   "alt_text": "Coupe d'une bouteille isotherme : deux parois séparées par du vide, faces argentées, bouchon isolant, thé à l'intérieur",
+   "title_text": "",
+   "width": 354,
+   "height": 208
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6680,
+   "proprietaire": 6052,
+   "position": 2,
+   "image": "exercice_images/v1_n451_ex6052_2_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Température du thé en fonction du temps en heures : dans la bouteille isotherme, la courbe descend lentement de 90 degrés et passe par 75 degrés à 6 heures et 46,7 degrés à 24 heures ; dans un mug, la courbe en pointillés tombe à 20 degrés en environ 2 he",
+   "title_text": "",
+   "width": 404,
+   "height": 274
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

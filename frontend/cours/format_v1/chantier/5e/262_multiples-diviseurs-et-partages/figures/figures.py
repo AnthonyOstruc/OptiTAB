@@ -366,3 +366,25 @@ FIGURES = {
                             cadre=VERT, fond="otGreen!12"),
     "navettes_corrige": navettes(),
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cours_criteres():
+    d, w, h = .72, .6, .72
+    s = [r"\begin{tikzpicture}"]
+    for i, c in enumerate("1548"):
+        x = i * d
+        s.append(r"\draw[otNavy!60,line width=.6pt,fill=otSky] (%s,0) rectangle (%s,%s);" % (f(x), f(x + w), f(h)))
+        s.append(r"\node[text=otInk,font=\Large] at (%s,%s) {$%s$};" % (f(x + w / 2), f(h / 2), c))
+    x3 = 3 * d
+    s.append(r"\draw[otGreenDark,line width=1.4pt] (%s,-.06) rectangle (%s,%s);" % (f(x3 - .06), f(x3 + w + .06), f(h + .06)))
+    s.append(r"\draw[otOrange!85!black,line width=.7pt,decorate,decoration={brace,amplitude=5pt}] (0,%s) -- (%s,%s);" % (f(h + .18), f(x3 + w), f(h + .18)))
+    s.append(r"\node[anchor=south west,text=otOrange!85!black,inner sep=1pt] at (-.1,%s) {somme des chiffres : $1 + 5 + 4 + 8 = 18$, divisible par $3$ et par $9$};" % f(h + .45))
+    s.append(r"\draw[otNavy,line width=.7pt,decorate,decoration={brace,amplitude=5pt,mirror}] (%s,-.18) -- (%s,-.18);" % (f(2 * d), f(x3 + w)))
+    s.append(r"\node[anchor=north west,text=otNavy,inner sep=1pt] at (%s,-.45) {deux derniers chiffres : $48 = 4 \times 12$, divisible par $4$};" % f(2 * d - .2))
+    s.append(r"\node[anchor=west,text=otGreenDark,align=left,inner sep=1pt] at (%s,%s) {chiffre des unités : $8$\\divisible par $2$, pas par $5$ ni par $10$};" % (f(x3 + w + .3), f(h / 2)))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_criteres"] = cours_criteres()

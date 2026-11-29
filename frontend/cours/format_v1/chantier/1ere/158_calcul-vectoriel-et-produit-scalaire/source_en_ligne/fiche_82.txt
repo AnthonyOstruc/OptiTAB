@@ -1,44 +1,75 @@
 Titre: Résumé : Calcul vectoriel et produit scalaire
 
-<div style="background:#f9f9f9; padding:20px; border-radius:12px; font-family:Arial, sans-serif; line-height:1.6;">
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel du produit scalaire dans le plan : quatre façons de le calculer, l’orthogonalité, Al-Kashi, la médiane et le cercle de diamètre $[AB]$.
+:::
 
-<div style="background:#e8f4fd; border:2px solid #3498db; border-radius:8px; padding:15px; margin-bottom:20px;">
-<p style="margin:0; font-size:1.05em; color:#2c3e50;"><strong>📚 Objectif pédagogique :</strong> retenir l’essentiel : trois façons de calculer un produit scalaire, orthogonalité, Al-Kashi. Programme de Première.</p>
-</div>
+## I. Calculer un produit scalaire
 
-<h2 style="color:#2c3e50; border-bottom:2px solid #3498db; padding-bottom:8px;">I. Calculer un produit scalaire</h2>
+::: formule
+$$\vec{u} \cdot \vec{v} = \|\vec{u}\| \times \|\vec{v}\| \times \cos(\vec{u}, \vec{v})$$
+:::
 
-<div style="background:#ffffff; border:1px solid #e1e8ed; padding:15px; margin:15px 0; border-radius:6px;">
-<div style="background:#e8f4fd; border:3px solid #3498db; border-radius:8px; padding:12px; margin:12px auto; text-align:center; max-width:460px;">
-<p style="margin:0; font-weight:bold;">$\displaystyle \vec{u} \cdot \vec{v} = \|\vec{u}\|\|\vec{v}\|\cos(\vec{u}, \vec{v}) = xx' + yy'$</p>
-</div>
+| Données | Formule |
+|---|---|
+| Normes et angle | $\lVert\vec{u}\rVert \times \lVert\vec{v}\rVert \times \cos(\vec{u}, \vec{v})$ |
+| Projeté $H$ de $C$ sur $(AB)$ | $\overrightarrow{AB} \cdot \overrightarrow{AC} = \pm AB \times AH$ |
+| Trois longueurs | $\frac{1}{2}\left(AB^2 + AC^2 - BC^2\right)$ |
+| Coordonnées (repère orthonormé) | $xx' + yy'$ |
+
 [IMAGE_1]
-<p style="margin:0;">1️⃣ Projection : $\displaystyle \overrightarrow{AB} \cdot \overrightarrow{AC} = AB \times AH$ (même sens) ou $\displaystyle -AB \times AH$.</p>
-<p style="margin:6px 0 0 0;">2️⃣ $\displaystyle \vec{u} \cdot \vec{u} = \|\vec{u}\|^2$ ; $\displaystyle \vec{u} \cdot \vec{v} = 0 \iff \vec{u} \perp \vec{v}$.</p>
-<p style="margin:6px 0 0 0;">3️⃣ $\displaystyle \|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$.</p>
-</div>
 
-<h2 style="color:#2c3e50; border-bottom:2px solid #3498db; padding-bottom:8px;">II. Applications</h2>
+- Signe « $+$ » si $H$ est du côté de $B$ (angle aigu), « $-$ » sinon (angle obtus).
+- $\vec{u} \cdot \vec{u} = \|\vec{u}\|^2$ et $\|\vec{u}\| = \sqrt{x^2 + y^2}$.
 
-<div style="background:#ffffff; border:1px solid #e1e8ed; padding:15px; margin:15px 0; border-radius:6px;">
+## II. Règles de calcul et orthogonalité
+
+- Symétrie et bilinéarité : on développe comme avec des nombres.
+- $\|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\,\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$
+- $\|\vec{u} - \vec{v}\|^2 = \|\vec{u}\|^2 - 2\,\vec{u} \cdot \vec{v} + \|\vec{v}\|^2$
+- $(\vec{u} + \vec{v}) \cdot (\vec{u} - \vec{v}) = \|\vec{u}\|^2 - \|\vec{v}\|^2$
+
+::: theoreme Orthogonalité
+$\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0 \iff xx' + yy' = 0$
+:::
+
+::: methode Calculer un angle
+$$\cos(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \times \|\vec{v}\|}$$
+
+puis valeur remarquable ou touche $\cos^{-1}$ de la calculatrice.
+:::
+
+## III. Triangle et cercle
+
 [IMAGE_2]
-<p style="margin:0;">1️⃣ Al-Kashi : $\displaystyle a^2 = b^2 + c^2 - 2bc\cos\hat{A}$ (longueur ou angle d’un triangle quelconque).</p>
-<p style="margin:6px 0 0 0;">2️⃣ Angle entre deux vecteurs : $\displaystyle \cos(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\|\|\vec{v}\|}$.</p>
-<p style="margin:6px 0 0 0;">3️⃣ $\displaystyle \overrightarrow{MA} \cdot \overrightarrow{MB} = 0 \iff M$ sur le cercle de diamètre $\displaystyle [AB]$.</p>
-</div>
 
-<h2 style="color:#2c3e50; border-bottom:2px solid #3498db; padding-bottom:8px;">III. Les pièges à éviter</h2>
+::: theoreme Al-Kashi
+$$a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$$
+:::
 
-<div style="background:#fff8dc; border-radius:6px; border-left:6px solid #ffa500; padding:15px; margin:12px 0;">
-<p style="margin:0;"><strong>⚠️ Les 4 erreurs classiques :</strong></p>
-<p style="margin:6px 0 0 0;">1️⃣ Écrire un produit scalaire comme un vecteur : c’est un nombre.</p>
-<p style="margin:6px 0 0 0;">2️⃣ Oublier le signe moins quand le projeté est « de l’autre côté » (angle obtus).</p>
-<p style="margin:6px 0 0 0;">3️⃣ Utiliser $\displaystyle xx' + yy'$ dans un repère qui n’est pas orthonormé.</p>
-<p style="margin:6px 0 0 0;">4️⃣ Oublier le facteur $\displaystyle 2$ dans $\displaystyle \|\vec{u} + \vec{v}\|^2$ ou dans Al-Kashi.</p>
-</div>
+::: propriete Médiane ($I$ milieu de $[AB]$)
+$$\overrightarrow{MA} \cdot \overrightarrow{MB} = MI^2 - \frac{AB^2}{4}$$
 
-<div style="background:#ecfdf5; border:2px solid #10b981; border-radius:8px; padding:15px; margin:20px 0 0 0;">
-<p style="margin:0; font-size:1.05em; color:#2c3e50;"><strong>🏆 Réflexe :</strong> pour prouver un angle droit, je calcule un produit scalaire et je montre qu’il est nul.</p>
-</div>
+$$MA^2 + MB^2 = 2MI^2 + \frac{AB^2}{2}$$
+:::
 
-</div>
+- $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0 \iff M$ est sur le cercle de diamètre $[AB]$.
+
+[IMAGE_3]
+
+- $\overrightarrow{MA} \cdot \overrightarrow{MB} = k \iff MI^2 = k + \frac{AB^2}{4}$ : cercle de centre $I$, point $I$ ou ensemble vide.
+
+## IV. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Écrire un produit scalaire comme un vecteur : c’est un **nombre**.
+2. Oublier le signe moins quand le projeté est de l’autre côté de $A$ (angle obtus).
+3. Utiliser $xx' + yy'$ dans un repère qui n’est pas orthonormé.
+4. Oublier le facteur $2$ du double produit dans $\|\vec{u} + \vec{v}\|^2$ ou dans Al-Kashi.
+5. Donner un angle arrondi sans indiquer la précision demandée.
+:::
+
+::: conseil Réflexe
+Pour prouver un angle droit, je calcule un produit scalaire et je montre qu’il est nul.
+:::

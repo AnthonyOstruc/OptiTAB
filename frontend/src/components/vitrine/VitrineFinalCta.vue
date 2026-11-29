@@ -7,6 +7,10 @@
         <div class="fc__actions">
           <slot />
         </div>
+        <!-- Facultatif : une ligne sous les boutons (ex. « Déjà un compte ? »). -->
+        <div v-if="$slots.apres" class="fc__after">
+          <slot name="apres" />
+        </div>
       </div>
     </div>
   </section>
@@ -71,6 +75,32 @@ defineProps({
   justify-content: center;
   gap: 12px;
   margin-top: 32px;
+}
+
+.fc__after {
+  position: relative;
+  margin-top: 22px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fc__after :deep(button) {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.fc__after :deep(button:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 @media (max-width: 640px) {

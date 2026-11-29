@@ -84,3 +84,16 @@ et résolues **par lecture du cercle** (capacité « lecture du cercle »).
 - nouveau-1 et nouveau-2 sont **déjà en ligne** (Id 4606 et 4607, sauvegarde d’import) : avant réimport, nouvel export et remplacement des `Id: nouveau-N` et des clés de `correspondance.json`, sinon doublons.
 - Moteur : un point qui suit une formule passe parfois seul en début de ligne sur téléphone (1388 Q3 c, « … = −1/2 » puis « . Dans [0 ; 2π] ») ; la typographie automatique ne colle pas toujours la ponctuation à la formule.
 - `controle_apercu.mjs` bloqué à la fermeture de Chrome : mon processus arrêté, mon verrou supprimé.
+
+## Reprise des schémas — 17/11 16 h 49
+Vérifié : cercle trigonométrique et figures dans chaque partie et chaque exercice ; aucun ajout
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 21 h 37
+- Notion, cours et fiche RENOMMÉS « Trigonométrie » (programme 2026), sauvegarde `sauvegardes/renommer_notion_157_20261126-213538.json`. Ancienne adresse de la page gratuite figée : `157: 'fonctions-trigonometriques'` ajouté à SLUGS_FIGES (frontend/scripts/ressources/catalogue.mjs), modification LOCALE à pousser avec l'accord du propriétaire.
+- Les fonctions cosinus et sinus (parité, périodicité, courbes) ne sont plus au programme : retirés 4607 et 1389 (sauvegarde `sauvegardes/retirer_exercices_157_20261126-213551.json`) ; partie C du DS 1390 (étude de 3 sin x + 2) remplacée par radians, longueur d'arc et points images (schéma du diamètre [MM']) ; partie V du cours remplacée par « Méthodes et automatismes » (conversions, se ramener à un tour, triangle rectangle, lecture d'un point, valeurs exactes pas à pas, algorithme d'Archimède, vrai/faux) avec les fonctions en « pour aller plus loin » ; fiche IV « Automatismes ».
+- 10 exercices : 1384, 1385, 7236 (nouveau : questions flash, dont la lecture d'un point du cercle gradué en π/6), 1386, 1387, 1392, 1391 et 1388 (anciens « Type examen », devenus Problème), 4606 (Archimède), 1390 (DS).
+- Questions 4 ajoutées : 1384 (même point image), 1386 (expression exacte), 1387 (2 sin x − 1 = 0), 1392 (symétrique par rapport à l'axe des ordonnées), 1388 (distance parcourue par la nacelle).
+- Schémas d'énoncé ajoutés : cercle gradué pour 1387 et la partie B du DS (résolution « par lecture du cercle »). Énoncés sans schéma : 1386, 1391 (calculs de valeurs exactes). Tous les corrigés ont un schéma.
+- Largeurs téléphone : tableau des angles associés de la fiche ramené à 3 colonnes, formules de B(x) (1391) et de la fiche coupées.
+- Erreur fréquente à chacune des 48 questions, « À retenir » partout ; cours 14 053 car.
+- Contrôles : verif_ajouts_20261126.py 43 contrôles, verif_157.py 1 965, pédagogie conforme, MathJax 1 614 formules sans erreur, base relue (titres compris).

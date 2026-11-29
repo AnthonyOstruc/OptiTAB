@@ -374,3 +374,34 @@ FIGURES["ex2952_corrige"] = G(P52, B52 + r"""
   \node[vert,anchor=south] at (axis cs:5,1870) {sommet : $1\,850$ m};
   \node[vert,anchor=north] at (axis cs:8.5,1480) {plat};
 """, "distance (km)", "altitude (m)", zero=False)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def ressorts():
+    k = .13          # cm de dessin par cm réel
+    L = [r"\fill[pattern=north east lines,pattern color=otMuted] (-.9,0) rectangle (7.6,.22);",
+         r"\draw[otMuted,line width=1pt] (-.9,0) -- (7.6,0);"]
+    for i, m in enumerate((0, 1, 2)):
+        x = .9 + i * 2.6
+        lg = 12 + 3 * m
+        y1 = -lg * k
+        n, a, bout = 12, .2, .18
+        pts = ["(%s,0)" % f(x), "(%s,%s)" % (f(x), f(-bout))]
+        pas = (lg * k - 2 * bout) / n
+        for j in range(1, n):
+            pts.append("(%s,%s)" % (f(x + (a if j % 2 else -a)), f(-bout - j * pas)))
+        pts += ["(%s,%s)" % (f(x), f(y1 + bout)), "(%s,%s)" % (f(x), f(y1))]
+        L.append(r"\draw[otNavy,line width=1pt,line join=round] %s;" % " -- ".join(pts))
+        if m:
+            L.append(r"\filldraw[fill=otOrange!35,draw=otOrange!85!black,line width=.8pt,rounded corners=2pt] (%s,%s) rectangle (%s,%s);" % (f(x - .42), f(y1), f(x + .42), f(y1 - .55)))
+            L.append(r"\node[text=otInk] at (%s,%s) {$%d$ kg};" % (f(x), f(y1 - .275), m))
+        else:
+            L.append(r"\node[anchor=north,text=otMuted] at (%s,%s) {sans masse};" % (f(x), f(y1 - .1)))
+        L.append(r"\draw[cote] (%s,-.04) -- (%s,%s);" % (f(x - .55), f(x - .55), f(y1 + .04)))
+        L.append(r"\node[anchor=east,text=otGreenDark] at (%s,%s) {$%d$ cm};" % (f(x - .62), f(y1 / 2), lg))
+    L.append(r"\node[anchor=north west,text=otGreenDark] at (-.9,-3.35) {chaque kilogramme allonge le ressort de $3$ cm : $L = 12 + 3m$};")
+    return tikz(L)
+
+
+FIGURES["cours_ressorts"] = ressorts()

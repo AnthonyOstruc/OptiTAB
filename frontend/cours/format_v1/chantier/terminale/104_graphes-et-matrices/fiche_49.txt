@@ -2,7 +2,7 @@ Titre: Résumé : Graphes et matrices
 
 <!-- optitab:1 -->
 ::: objectifs
-Retenir l’essentiel de « Graphes et matrices » : calcul matriciel, systèmes, suites, graphes et chaînes de Markov. Programme de Mathématiques expertes.
+Retenir l’essentiel de « Graphes et matrices » : calcul matriciel, systèmes, suites de matrices et graphes. Programme de Terminale, option Mathématiques expertes.
 :::
 
 ## I. Calcul matriciel
@@ -35,24 +35,16 @@ $(AB)_{ij} = \displaystyle\sum_{k} a_{ik}\,b_{kj}$ : ligne $i$ de $A$ par colonn
 $(M^n)_{ij}$ est le nombre de chemins (de chaînes) de longueur $n$ qui vont du sommet $i$ au sommet $j$.
 :::
 
-## IV. Chaînes de Markov
-
-[IMAGE_2]
-
-1. $p_{ij}$ : probabilité de passer de l’état $i$ à l’état $j$ ; chaque ligne de $P$ a pour somme $1$.
-2. $\pi_{n+1} = \pi_nP$ et $\pi_n = \pi_0P^n$ ; $(P^n)_{ij}$ est la probabilité d’aller de $i$ à $j$ en $n$ étapes.
-3. Distribution invariante : $\pi P = \pi$, coefficients positifs de somme $1$. Pour $P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}3 & 0{,}7 \end{pmatrix}$, on trouve $\pi = \begin{pmatrix} 0{,}6 & 0{,}4 \end{pmatrix}$.
-
-## V. Les pièges à éviter
+## IV. Les pièges à éviter
 
 ::: attention Les 5 erreurs classiques
 1. Calculer $BA$ au lieu de $AB$, ou un produit de tailles incompatibles.
 2. « Diviser » par une matrice : on multiplie par $A^{-1}$, du bon côté.
 3. Calculer $A^n$ coefficient par coefficient (juste seulement pour une matrice diagonale).
 4. Confondre lignes et colonnes : ligne $=$ départ, colonne $=$ arrivée.
-5. Écrire $P\pi_n$ au lieu de $\pi_nP$.
+5. Oublier $L$ dans $U_n = A^n(U_0 - L) + L$.
 :::
 
 ::: remarque Réflexe
-Graphe → matrice d’adjacence → puissances pour compter les chemins. Chaîne de Markov → matrice de transition → $\pi_0P^n$ et $\pi P = \pi$.
+Graphe → matrice d’adjacence → puissances pour compter les chemins. Suite $U_{n+1} = AU_n + C$ → état stable $L$, puis $V_n = U_n - L$.
 :::

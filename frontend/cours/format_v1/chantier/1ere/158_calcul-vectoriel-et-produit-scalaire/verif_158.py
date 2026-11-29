@@ -1,223 +1,212 @@
 # -*- coding: utf-8 -*-
-"""Vérification de tous les résultats de la notion 158 (produit scalaire, Première)."""
-import math
-import sympy as sp
+"""Début commun des scripts verif_<id>.py (assemblés par creer_verif.py).
 
-N = 0
+Charge le cours, la fiche et les exercices du dossier de la notion, et fournit :
+  ok(condition, message)          contrôle (arrêt au premier échec, avec le message)
+  r(x, d)                         arrondi « demi vers le haut » à d décimales
+  egal(x, attendu, d, message)    x arrondi à d décimales doit valoir attendu
+  sci(x, mantisse, ch, message)   x en écriture scientifique : mantisse à ch chiffres significatifs
+  bilan("2 H2 + O2 -> 2 H2O")     équation chimique équilibrée (éléments et charges)
+Le milieu (propre à la notion) recalcule TOUTES les valeurs du texte ; la fin (verif_pied.py)
+contrôle la structure et la largeur des formules, puis affiche « TOUT EST JUSTE : n contrôles. »
+"""
+import contextlib
+import io
+import re
+from collections import Counter
+from pathlib import Path
 
-
-def ok(cond, msg):
-    global N
-    N += 1
-    if not cond:
-        raise SystemExit("FAUX : " + msg)
-
-
-def eq(a, b, msg):
-    ok(sp.simplify(sp.nsimplify(a) - sp.nsimplify(b)) == 0, f"{msg} : {a} != {b}")
-
-
-def V(a, b):
-    return sp.Matrix([a, b])
-
-
-def dot(u, v):
-    return sp.expand(u[0] * v[0] + u[1] * v[1])
-
-
-def norm(u):
-    return sp.sqrt(dot(u, u))
+ICI = Path(__file__).resolve().parent
+COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
+FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
+EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TOUT = COURS + FICHE + EXOS
+TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
+OK = [0]
 
 
-def P(x, y):
-    return sp.Matrix([x, y])
+def ok(c, m):
+    if not c:
+        raise AssertionError(m)
+    OK[0] += 1
 
 
-def vec(A, B):
-    return B - A
+def r(x, d):
+    return float(f"{x + 1e-12:.{d}f}")
 
 
-def deg(c):
-    return math.degrees(math.acos(float(c)))
+def egal(x, attendu, d, m=""):
+    ok(r(x, d) == attendu, f"{m} : {x} -> {r(x, d)} ≠ {attendu}")
 
 
-def arr(x, n=1):
-    return round(x + 1e-12, n)
+def sci(x, mant, ch=2, m=""):
+    ex = int(f"{x:e}".split("e")[1])
+    ok(r(x / 10 ** ex, ch - 1) == mant, f"{m} : {x:.4e} ≠ {mant}e{ex}")
 
 
-cos = lambda d: sp.cos(sp.pi * sp.Rational(d, 180))
+# ---------------------------------------------------------------- équations chimiques (mhchem)
+def espece(t):
+    """'Cr2O7^2-' -> (Counter des atomes, charge)."""
+    if t == "e-":
+        return Counter(), -1
+    if "^" in t:
+        corps, c = t.split("^")
+        q = int(c[:-1] or 1) * (1 if c[-1] == "+" else -1)
+    elif t[-1] in "+-":
+        corps, q = t[:-1], (1 if t[-1] == "+" else -1)
+    else:
+        corps, q = t, 0
+    at = re.findall(r"([A-Z][a-z]?)(\d*)", corps)
+    ok("".join(a + n for a, n in at) == corps, f"formule illisible : {t}")
+    cpt = Counter()
+    for a, n in at:
+        cpt[a] += int(n or 1)
+    return cpt, q
 
-# ------------------------------------------------------------------ cours
-eq(4 * 4 * cos(60), 8, "cours équilatéral")
-eq(3 * 3, dot(V(3, 0), V(3, 3)), "cours carré AB.AC")
-eq((36 - 9 - 16) / sp.Integer(2), sp.Rational(11, 2), "cours polarisation")
-eq(dot(V(2, -1), V(3, 6)), 0, "cours orthogonaux")
-u, v = V(1, 2), V(3, 1)
-eq(dot(u, v) / (norm(u) * norm(v)), sp.sqrt(2) / 2, "cours angle 45")
-eq(sp.sqrt(25 + 64 - 2 * 5 * 8 * cos(60)), 7, "cours Al-Kashi 7")
-# Al-Kashi angle (cours) : côtés 7, 8, 13 -> angle 120° en face de 13
-eq((49 + 64 - 169) / sp.Integer(2 * 7 * 8), -sp.Rational(1, 2), "cours angle 120")
-# médiane : MA²+MB² = 2MI² + AB²/2, exemple MA=5, MB=7, AB=6
-eq(sp.sqrt((25 + 49 - sp.Rational(36, 2)) / 2), sp.sqrt(28), "cours médiane")
-# MA.MB = MI² - AB²/4 (symbolique)
-x, y, a, b, c, d = sp.symbols("x y a b c d", real=True)
-M, A, B = P(x, y), P(a, b), P(c, d)
-I = (A + B) / 2
-eq(dot(A - M, B - M), dot(I - M, I - M) - dot(B - A, B - A) / 4, "MA.MB = MI² - AB²/4")
-eq(dot(A - M, A - M) + dot(B - M, B - M), 2 * dot(I - M, I - M) + dot(B - A, B - A) / 2, "médiane")
-# exemple cours : AB = 6, MA.MB = 7 -> MI = 4
-eq(sp.sqrt(7 + 9), 4, "cours MA.MB=7")
 
-# ------------------------------------------------------------------ 1393
-u, v, w = V(3, 4), V(2, -1), V(-2, 5)
-eq(dot(u, v), 2, "1393 q1"); eq(norm(u), 5, "1393 q2"); eq(dot(u, u), 25, "1393 q3")
-eq(dot(2 * u, v), 4, "1393 q4")
-eq(dot(u + v, w), 5, "1393 q6"); eq(dot(u, w), 14, "1393 q6b"); eq(dot(v, w), -9, "1393 q6c")
+def membre(s):
+    cpt, q = Counter(), 0
+    for terme in s.split(" + "):
+        terme = terme.strip()
+        m = re.fullmatch(r"(\d+)\s+(\S+)", terme)
+        k, sp = (int(m.group(1)), m.group(2)) if m else (1, terme)
+        c, qq = espece(sp)
+        for a in c:
+            cpt[a] += k * c[a]
+        q += k * qq
+    return cpt, q
 
-# ------------------------------------------------------------------ 1394
-eq(dot(V(3, 4), V(-4, 3)), 0, "1394 q1")
-m = sp.symbols("m")
-ok(sp.solve(dot(V(2, 3), V(m, -4)), m) == [6], "1394 q2")
-eq(dot(V(5, 2), V(2, -5)), 0, "1394 q3")
-eq(dot(V(1, 2), V(4, -1)), 2, "1394 q4")
-ok(sp.solve(dot(V(m, 3), V(2, -1)), m) == [sp.Rational(3, 2)], "1394 q5")
-ok(sorted(sp.solve(dot(V(m, 2), V(m, -8)), m)) == [-4, 4], "1394 q6")
 
-# ------------------------------------------------------------------ 1395
-eq(5 * 3 * cos(60), sp.Rational(15, 2), "1395 q1")
-eq(4 * 6 * cos(180), -24, "1395 q2")
-eq(sp.Rational(6, 12), cos(60), "1395 q3")
-eq(sp.sqrt(25 + 4), sp.sqrt(29), "1395 q4")
-eq(6 * 4 * cos(120), -12, "1395 q5")
+def bilan(eq):
+    g, d = re.split(r" -> | = ", eq)
+    return membre(g) == membre(d)
 
-# ------------------------------------------------------------------ 1396
-eq(9 + 2 * 5 + 16, 35, "1396 q1"); eq(25 - 12 + 4, 17, "1396 q2"); eq(16 - 9, 7, "1396 q3")
-eq(sp.Rational(64 - 36 - 16, 2), 6, "1396 q4")
-U, W = V(a, b), V(c, d)
-eq(dot(U + W, U + W) + dot(U - W, U - W), 2 * (dot(U, U) + dot(W, W)), "1396 q5")
 
-# ------------------------------------------------------------------ 1397
-A, B, C = P(1, 2), P(4, 6), P(2, 5)
-ok([dot(vec(A, B), vec(A, C)), dot(vec(B, A), vec(B, C)), dot(vec(C, A), vec(C, B))] == [15, 10, -5], "1397 q1")
-eq(dot(vec(P(1, 3), P(5, 7)), vec(P(0, 4), P(3, 1))), 0, "1397 q2")
-A, B, C = P(0, 0), P(3, 4), P(1, 5)
-eq(dot(vec(A, B), vec(A, C)), 23, "1397 q3 ps"); eq(norm(vec(A, C)), sp.sqrt(26), "1397 q3 AC")
-ok(arr(deg(23 / (5 * math.sqrt(26)))) == 25.6, "1397 q3 angle")
-A, B, C = P(2, 1), P(5, 3), P(0, 4)
-eq(dot(vec(A, B), vec(A, C)), 0, "1397 q4")
-A, B, C = P(1, 2), P(4, 6), P(2, 8)
-I = (B + C) / 2
-ok(I == P(3, 7), "1397 q5 I"); eq(norm(vec(A, I)), sp.sqrt(29), "1397 q5")
+def lance(code):
+    """Exécute un programme Python du texte et renvoie ce qu'il affiche."""
+    with contextlib.redirect_stdout(io.StringIO()) as s_:
+        exec(code, {})
+    return s_.getvalue().strip()
 
-# ------------------------------------------------------------------ 1398
-eq(sp.sqrt(25 + 49 - 2 * 5 * 7 * cos(60)), sp.sqrt(39), "1398 q1")
-eq(sp.Rational(36 + 64 - 100, 2 * 6 * 8), 0, "1398 q2")
-eq(sp.Rational(16 + 25 - 36, 40), sp.Rational(1, 8), "1398 q3"); ok(arr(deg(1 / 8)) == 82.8, "1398 q3 angle")
-eq(sp.Rational(16 + 36 - 64, 48), -sp.Rational(1, 4), "1398 q5"); ok(arr(deg(-1 / 4)) == 104.5, "1398 q5 angle")
 
-# ------------------------------------------------------------------ 1399
-eq(dot(P(0, 0) - P(x, y), P(4, 0) - P(x, y)), (x - 2) ** 2 + y ** 2 - 4, "1399 q2")
-eq(dot(P(-1, 0) - P(x, y), P(1, 0) - P(x, y)), x ** 2 + y ** 2 - 1, "1399 q3")
-A, B = P(2, 1), P(6, 3)
-ok((A + B) / 2 == P(4, 2), "1399 q4 I"); eq(norm(vec(A, B)) / 2, sp.sqrt(5), "1399 q4 r")
-eq(sp.sqrt(9 + 9), 3 * sp.sqrt(2), "1399 q5")
+BLOCS_PYTHON = re.findall(r"```python\n(.*?)```", TOUT, re.S)
 
-# ------------------------------------------------------------------ 1400
-A, B, C = P(1, 2), P(5, 4), P(3, 6)
-ok([dot(vec(A, B), vec(A, C)), dot(vec(B, A), vec(B, C)), dot(vec(C, A), vec(C, B))] == [16, 4, 4], "1400 q1")
-eq(norm(vec(A, B)), 2 * sp.sqrt(5), "1400 AB"); eq(norm(vec(B, C)), 2 * sp.sqrt(2), "1400 BC")
-ok(arr(deg(0.8)) == 36.9 and arr(deg(4 / math.sqrt(160))) == 71.6, "1400 q1c")
-eq(sp.sqrt(16 + 12 + 9), sp.sqrt(37), "1400 q2a"); eq(sp.sqrt(16 - 12 + 9), sp.sqrt(13), "1400 q2b")
-ok(arr(deg(0.2)) == 78.5 and arr(deg(38 / 70)) == 57.1 and arr(deg(60 / 84)) == 44.4, "1400 q3")
-ok(abs(deg(0.2) + deg(38 / 70) + deg(60 / 84) - 180) < 1e-9, "1400 q3 somme")
-eq(sp.sqrt(12 + 16), 2 * sp.sqrt(7), "1400 q4")
 
-# ------------------------------------------------------------------ 1401 (remplacé)
-A, B, C, D = P(0, 0), P(6, 0), P(6, 4), P(0, 4)
-eq(dot(vec(A, B), vec(A, C)), 36, "1401 A1")
-eq(dot(vec(A, B), vec(A, D)), 0, "1401 A2a"); eq(dot(vec(A, D), vec(A, C)), 16, "1401 A2b")
-eq(dot(vec(A, B), vec(C, D)), -36, "1401 A3")
-eq(dot(vec(A, C), vec(A, C)), 52, "1401 A4"); eq(norm(vec(A, C)), 2 * sp.sqrt(13), "1401 A4b")
-I = (C + D) / 2
-eq(dot(vec(A, B), vec(A, I)), 18, "1401 A5")
-eq(dot(vec(B, A), vec(B, I)), 18, "1401 A5b")
-A, B, C, D = P(0, 0), P(4, 0), P(4, 4), P(0, 4)
-I, J = (A + B) / 2, (B + C) / 2
-eq(dot(vec(D, A), vec(B, J)), -8, "1401 B1a"); eq(dot(vec(A, I), vec(A, B)), 8, "1401 B1b")
-eq(dot(vec(D, A), vec(A, B)), 0, "1401 B1c"); eq(dot(vec(A, I), vec(B, J)), 0, "1401 B1d")
-eq(dot(vec(D, I), vec(A, J)), 0, "1401 B3/B4")
+# ================================================================ contrôles propres à la notion 158
+# Notion 158 « Calcul vectoriel et produit scalaire » (Première) — reprise du 26/11 (programme 2026,
+# 10 exercices au plus) : 2 Découverte, 5 Entraînement, 2 Problème, 1 DS.
+TYPES_ATTENDUS = ["Découverte"] * 2 + ["Entraînement"] * 5 + ["Problème"] * 2 + ["DS"] * 1
+# énoncés avec figure : questions flash (carré), 1398, 4938, 1400, 4940, 1401 ;
+# 1393, 1394, 1395, 1396 : calculs en coordonnées ou avec des normes ; corrigé de 1393 sans schéma (calculs en coordonnées).
+SANS_FIGURE_ENONCE = {"1393", "1394", "1395", "1396"}
+SANS_FIGURE_CORRIGE = {"1393"}
 
-# ------------------------------------------------------------------ 1402
-u, v = V(4, 3), V(-1, 2)
-eq(dot(u, v), 2, "1402 ex1"); ok(arr(deg(2 / (5 * math.sqrt(5)))) == 79.7, "1402 ex1 angle")
-A, B, C = P(0, 0), P(6, 0), P(3, 4)
-eq(norm(vec(A, C)), 5, "1402 AC"); eq(norm(vec(B, C)), 5, "1402 BC")
-ok([dot(vec(A, B), vec(A, C)), dot(vec(B, A), vec(B, C)), dot(vec(C, A), vec(C, B))] == [18, 18, 7], "1402 ps")
-ok(arr(deg(0.6)) == 53.1 and arr(deg(7 / 25)) == 73.7, "1402 angles")
-ok(abs(2 * deg(0.6) + deg(7 / 25) - 180) < 1e-9, "1402 somme")
-eq(sp.Rational(2 * 12, 5), sp.Rational(24, 5), "1402 hauteur")
-eq(sp.sqrt(4 + 4), 2 * sp.sqrt(2), "1402 ex3")
+import json
+import subprocess
+import sys
 
-# ------------------------------------------------------------------ 1403
-u, v = V(3, 4), V(-2, 1)
-eq(dot(u, v), -2, "1403 q1"); eq(norm(v), sp.sqrt(5), "1403 q2")
-ok(round(math.acos(-2 / (5 * math.sqrt(5))), 2) == 1.75, "1403 q4"); eq(norm(u + v), sp.sqrt(26), "1403 q5")
-A, B, C = P(2, 1), P(6, 5), P(4, 7)
-eq(dot(vec(A, B), vec(A, C)), 32, "1403 ex2"); eq(dot(vec(B, A), vec(B, C)), 0, "1403 rect B")
-eq(norm(vec(A, B)), 4 * sp.sqrt(2), "1403 AB"); eq(norm(vec(A, C)), 2 * sp.sqrt(10), "1403 AC"); eq(norm(vec(B, C)), 2 * sp.sqrt(2), "1403 BC")
-ok(arr(deg(32 / (4 * math.sqrt(2) * 2 * math.sqrt(10)))) == 26.6, "1403 angle")
-eq(norm(vec(A, (B + C) / 2)), sp.sqrt(34), "1403 médiane")
-eq(sp.sqrt(49 + 25 - 2 * 7 * 5 * cos(120)), sp.sqrt(109), "1403 ex3 q1"); eq(sp.sqrt(74), sp.sqrt(49 + 25), "1403 ex3 q2")
+for script, marque in (("verif_produit_scalaire.py", "tout est juste"), ("verif_ajouts_20261126.py", "TOUT EST JUSTE")):
+    res = subprocess.run([sys.executable, str(ICI / script)], capture_output=True, text=True, encoding="utf-8")
+    ok(res.returncode == 0 and marque in res.stdout, f"{script} : " + res.stdout[-600:] + res.stderr[-600:])
 
-# ------------------------------------------------------------------ 1404
-A, B, C = P(-1, 2), P(3, 4), P(1, 8)
-eq(dot(vec(A, B), vec(A, C)), 20, "1404 ps"); eq(norm(vec(A, B)), 2 * sp.sqrt(5), "1404 AB"); eq(norm(vec(A, C)), 2 * sp.sqrt(10), "1404 AC")
-eq(20 / (norm(vec(A, B)) * norm(vec(A, C))), sp.sqrt(2) / 2, "1404 cos 45")
-eq(dot(vec(B, A), vec(B, C)), 0, "1404 rect B"); eq(norm(vec(B, C)), 2 * sp.sqrt(5), "1404 BC")
-eq(sp.sqrt(9 + 9), 3 * sp.sqrt(2), "1404 ex3")
+corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
+for b_ in EXOS.split("\n===\n"):
+    if "Id: " not in b_:
+        continue
+    cle = re.search(r"^Id: (\S+)$", b_, re.M).group(1)
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", b_)})
+    ok(sorted(int(p) for p in corr["exercices"].get(cle, {})) == nums, f"{cle} : images du texte {nums} ≠ correspondance")
+    for p, v in corr["exercices"].get(cle, {}).items():
+        ok((ICI / "figures" / "images" / v["fichier"]).exists(), f"{cle} : image absente {v['fichier']}")
+for genre, txt in (("cours", COURS), ("fiches", FICHE)):
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", txt)})
+    ok(sorted(int(p) for v in corr[genre].values() for p in v) == nums, f"{genre} : images {nums}")
+ok(TITRE == "Calcul vectoriel et produit scalaire", f"titre {TITRE}")
+ok(len(COURS) >= 14000, f"cours : {len(COURS)} caractères")
 
-# ------------------------------------------------------------------ 1405
-A, B, C = P(0, 0), P(8, 0), P(4, 6)
-ok([dot(vec(A, B), vec(A, C)), dot(vec(B, A), vec(B, C)), dot(vec(C, A), vec(C, B))] == [32, 32, 20], "1405 ps")
-eq(norm(vec(A, C)), 2 * sp.sqrt(13), "1405 AC")
-ok(arr(deg(32 / (8 * math.sqrt(52)))) == 56.3 and arr(deg(20 / 52)) == 67.4, "1405 angles")
-eq(sp.Rational(8 * 6, 2), 24, "1405 aire")
-eq(sp.sqrt(-12 + 16), 2, "1405 C2"); eq(sp.sqrt(20 + 16), 6, "1405 C3")
-eq(sp.sqrt(100 + 64 - 2 * 10 * 8 * cos(60)), 2 * sp.sqrt(21), "1405 EF")
-cE = (100 + 84 - 64) / (2 * 10 * math.sqrt(84)); cF = (64 + 84 - 100) / (2 * 8 * math.sqrt(84))
-ok(arr(deg(cE)) == 49.1 and arr(deg(cF)) == 70.9, "1405 E F")
-eq(sp.Rational(120, 20) / sp.sqrt(84), 3 / sp.sqrt(21), "1405 cos E exact")
-eq(sp.Rational(48, 16) / sp.sqrt(84), 3 / (2 * sp.sqrt(21)), "1405 cos F exact")
 
-# ------------------------------------------------------------------ nouveau-1 (projection, quadrillage)
-A, B = P(0, 0), P(4, 0)
-for nom, Q, val in [("C", P(3, 2), 12), ("D", P(-2, 3), -8), ("E", P(2, -3), 8), ("F", P(0, 3), 0)]:
-    eq(dot(vec(A, B), vec(A, Q)), val, "nouveau-1 " + nom)
-eq(6 * 3, 6 * 6 * cos(60), "nouveau-1 équilatéral")
+# ================================================================ fin commune (outils/chaine/verif_pied.py)
+# Nombre et types d'exercices attendus : à adapter en tête du milieu si besoin, par exemple
+#   TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2   (5e → CP, 10 exercices)
+try:
+    TYPES_ATTENDUS
+except NameError:
+    TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 4 + ["Problème"] * 3 + ["Type bac"] * 2
 
-# ------------------------------------------------------------------ nouveau-2 (normes, médiane)
-eq(sp.Rational(36 + 16 - 25, 2), sp.Rational(27, 2), "nouveau-2 q1")
-eq(sp.Rational(27, 2) / 24, sp.Rational(9, 16), "nouveau-2 cos"); ok(arr(deg(9 / 16)) == 55.8, "nouveau-2 angle")
-eq((36 + 16 - sp.Rational(25, 2)) / 2, sp.Rational(79, 4), "nouveau-2 médiane²")
-eq(sp.Rational(1, 4) * (36 + 2 * sp.Rational(27, 2) + 16), sp.Rational(79, 4), "nouveau-2 vérif")
-ok(arr(math.sqrt(79) / 2, 2) == 4.44, "nouveau-2 AI")
-# contrôle numérique : triangle de côtés 6, 4, 5
-cA = 9 / 16
-Bp = (6.0, 0.0); Cp = (4 * cA, 4 * math.sqrt(1 - cA ** 2))
-ok(abs(math.dist(Bp, Cp) - 5) < 1e-12, "nouveau-2 BC")
-Ip = ((Bp[0] + Cp[0]) / 2, (Bp[1] + Cp[1]) / 2)
-ok(abs(math.hypot(*Ip) - math.sqrt(79) / 2) < 1e-12, "nouveau-2 AI num")
+# ---------------------------------------------------------------- structure
+titres = [t_ for t_ in re.findall(r"^=== (.+)$", EXOS, re.M) if t_.strip()]
+n_exos = len(TYPES_ATTENDUS)
+ok(len(titres) == n_exos and len(set(titres)) == n_exos, f"{n_exos} titres uniques attendus, {len(titres)} trouvés")
+types = [t_.split(" - ")[0] for t_ in titres]
+ok(types == TYPES_ATTENDUS, f"types : {types}")
+ok(len(re.findall(r"^Id: ", EXOS, re.M)) == n_exos, "un Id par exercice")
+ok(f"Titre: Résumé : {TITRE}" in FICHE, "titre de la fiche = « Résumé : » + titre du cours")
+ok("Fiche de synthèse dans l’onglet Fiches !" in COURS, "renvoi à la fiche à la fin du cours")
+ok("SWEELCO" not in TOUT.upper(), "jamais le nom SWEELCO")
+ok("Erreur fréquente\nErreur fréquente" not in EXOS and "::: attention\nErreur fréquente :" not in EXOS,
+   "format des erreurs fréquentes : « ::: attention Erreur fréquente »")
+for bloc in EXOS.split("\n===\n"):
+    nums = sorted({int(n) for n in re.findall(r"\[IMAGE_(\d+)\]", bloc)})
+    ok(nums == list(range(1, len(nums) + 1)), f"images non continues : {nums}")
+    if "Id: " not in bloc:
+        continue
+    ident = re.search(r"Id: (\S+)", bloc).group(1)
+    enonce = bloc.split("Énoncé:")[1].split("Étapes:")[0]
+    etapes = bloc.split("Étapes:")[1].split("Solution:")[0]
+    sol = bloc.split("Solution:")[1]
+    ok(("[IMAGE_" in enonce) != (ident in SANS_FIGURE_ENONCE), f"{ident} : figure de l'énoncé (liste SANS_FIGURE_ENONCE)")
+    ok("[IMAGE_" in etapes or ident in globals().get("SANS_FIGURE_CORRIGE", set()), f"{ident} : corrigé sans schéma")
+    nq = len(re.findall(r"^\d+\. ", enonce, re.M))
+    sections = re.split(r"^## Question \d+ : ", etapes, flags=re.M)[1:]
+    ok(nq == len(sections) == len(re.findall(r"^\d+\. ", sol, re.M)), f"{ident} : {nq} questions, corrigé et solution alignés")
+    for k, sec in enumerate(sections, 1):
+        ok(sec.count("::: methode") >= 1 and sec.count("::: etape") >= 1 and sec.count("::: resultat") == 1,
+           f"{ident} Q{k} incomplète (méthode, étape, résultat)")
+        ok(sec.index("::: methode") < sec.index("::: etape") < sec.index("::: resultat"), f"{ident} Q{k} ordre")
+        ok("::: attention Erreur fréquente" in sec, f"{ident} Q{k} sans erreur fréquente")
+    ok("::: retenir" in etapes, f"{ident} : pas de « retenir » à la fin des étapes")
+for t_ in (COURS, FICHE, EXOS):
+    for ligne in t_.splitlines():
+        if ligne.startswith("|"):
+            ok(ligne.count("|") <= 4, f"tableau trop large pour le téléphone : {ligne}")
 
-# ------------------------------------------------------------------ nouveau-3 (randonneur)
-eq(sp.sqrt(9 + 25 - 2 * 3 * 5 * cos(120)), 7, "nouveau-3 BC")
-eq(sp.Rational(9 + 49 - 25, 42), sp.Rational(11, 14), "nouveau-3 cos B"); ok(arr(deg(11 / 14)) == 38.2, "nouveau-3 B")
-eq(sp.Rational(25 + 49 - 9, 70), sp.Rational(13, 14), "nouveau-3 cos C"); ok(arr(deg(13 / 14)) == 21.8, "nouveau-3 C")
-ok(abs(120 + deg(11 / 14) + deg(13 / 14) - 180) < 1e-9, "nouveau-3 somme")
-eq(3 * 5 * cos(120), -sp.Rational(15, 2), "nouveau-3 AB.AC")
-eq(sp.Rational(15, 2) / 5, sp.Rational(3, 2), "nouveau-3 AH")
-eq(sp.sqrt(9 - sp.Rational(9, 4)), 3 * sp.sqrt(3) / 2, "nouveau-3 BH"); ok(arr(1.5 * math.sqrt(3), 1) == 2.6, "nouveau-3 BH ~")
-# contrôle par coordonnées : A(0;0), C(5;0), B = 3(cos120 ; sin120)
-Bn = (3 * math.cos(2 * math.pi / 3), 3 * math.sin(2 * math.pi / 3))
-ok(abs(math.dist(Bn, (5, 0)) - 7) < 1e-12 and abs(Bn[0] + 1.5) < 1e-12, "nouveau-3 coord")
 
-print(f"{N} vérifications : tout est juste.")
+# ---------------------------------------------------------------- largeur des formules et du code (téléphone)
+def visible(s):
+    # Une matrice s’affiche ligne sous ligne : sa largeur est celle de sa ligne la plus large, entre parenthèses
+    # (correctif du 26/11 : avant, toutes les lignes étaient comptées bout à bout, plus le mot « pmatrix »).
+    s = re.sub(r"\\begin\{([pbvBV]?matrix)\}(.*?)\\end\{\1\}",
+               lambda m: "(" + max(m.group(2).split("\\\\"), key=lambda l: len(re.sub(r"\s|&", "", l))).replace("&", " ") + ")", s, flags=re.S)
+    s = re.sub(r"\\(begin|end)\{[a-zA-Z*]+\}", "", s)
+    s = re.sub(r"\\(mathrm|text|ce|operatorname)\{([^{}]*)\}", r"\2", s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                   lambda m: m.group(1) if len(m.group(1)) > len(m.group(2)) else m.group(2), s)
+    s = re.sub(r"\\(times|cdot|approx|leq|geq|le|ge|lt|gt|quad|qquad|longrightarrow|rightarrow|to|iff)\b", " x ", s)
+    s = re.sub(r"\\(eta|Delta|rho|tau|lambda|sigma|mu|pi|theta|omega|alpha|beta|gamma|varphi|phi|Pi|varepsilon|ell)\b", "x", s)
+    s = re.sub(r"\\(sin|cos|tan|log|ln|exp|sum)\b", "fff", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{,}", ",").replace("->", ">")
+    s = re.sub(r"[{}&^_\\]", "", s)
+    return len(s.replace(" ", ""))
+
+
+larges = []
+for nom, t_ in (("cours", COURS), ("fiche", FICHE), ("exercices", EXOS)):
+    for m in re.finditer(r"\$\$(.*?)\$\$", t_, re.S):
+        for ligne in m.group(1).split("\\\\"):
+            ligne = ligne.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "")
+            if visible(ligne) > 30:
+                larges.append(f"{nom} ({visible(ligne)}) : {ligne.strip()[:110]}")
+            OK[0] += 1
+    sans = re.sub(r"```.*?```", "", re.sub(r"\$\$.*?\$\$", "", t_, flags=re.S), flags=re.S)
+    for m in re.finditer(r"\$([^$\n]+)\$", sans):
+        if visible(m.group(1)) > 28:
+            larges.append(f"{nom} en ligne ({visible(m.group(1))}) : {m.group(1)[:110]}")
+        OK[0] += 1
+ok(not larges, "formules trop larges pour le téléphone :\n" + "\n".join(larges))
+for code in BLOCS_PYTHON:
+    for ligne in code.splitlines():
+        ok(len(ligne) <= 36, f"ligne de code trop longue (> 36) : {ligne!r}")
+
+print(f"TOUT EST JUSTE : {OK[0]} contrôles.")

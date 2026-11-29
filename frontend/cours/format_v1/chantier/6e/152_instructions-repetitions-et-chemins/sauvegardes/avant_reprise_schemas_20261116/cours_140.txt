@@ -1,0 +1,222 @@
+Titre: Instructions, répétitions et chemins
+
+<!-- optitab:1 -->
+::: objectifs
+- Identifier une instruction et une séquence d'instructions, et comprendre que leur ordre compte.
+- Produire et exécuter une séquence d'instructions, à la main ou avec un logiciel de programmation par blocs comme Scratch.
+- Reconnaître l'entrée (la donnée fournie) et la sortie (le résultat affiché) d'un programme.
+- Utiliser une répétition pour raccourcir un programme, et l'exécuter à la main.
+- Programmer un chemin simple sur un quadrillage ou avec le lutin de Scratch, et corriger un programme qui ne fait pas ce qu'on attend.
+:::
+
+::: prerequis
+Au cours moyen, tu as codé des déplacements sur un quadrillage (avec des flèches) et appliqué des programmes de calcul. En 6e, tu découvres le vocabulaire de l'informatique : instruction, séquence, entrée, sortie, répétition.
+:::
+
+## I. Instructions et séquences
+
+::: definition Instruction et séquence
+- Une **instruction** est un ordre simple, précis, que l'on peut exécuter sans réfléchir : « avance d'une case », « ajoute $2$ », « tourne à droite ».
+- Une **séquence d'instructions** est une suite d'instructions exécutées **les unes après les autres, dans l'ordre**.
+- Un **programme** est une séquence d'instructions écrite pour qu'une machine (ou une personne) l'exécute.
+:::
+
+::: exemple Une instruction ou pas ?
+« Avance de $3$ cases » est une instruction : elle est précise. « Va vers la sortie » n'en est pas une pour un robot : il ne sait pas où est la sortie ni par où passer. « Dessine un joli carré » n'est pas une instruction précise non plus : quelle taille ? où ? Une instruction ne doit laisser **aucune hésitation**.
+:::
+
+::: attention L'ordre des instructions compte
+« Mettre ses chaussettes, puis ses chaussures » ne donne pas le même résultat que « mettre ses chaussures, puis ses chaussettes ». En programmation aussi, changer l'ordre de deux instructions change en général le résultat.
+:::
+
+[IMAGE_6]
+
+::: methode Exécuter une séquence à la main
+1. Lire la première instruction et l'exécuter, en notant l'état obtenu (une position, une valeur…).
+2. Passer à l'instruction suivante, et l'appliquer à l'état obtenu à l'étape précédente.
+3. Continuer jusqu'à la dernière instruction, sans en sauter aucune.
+4. Écrire le résultat final.
+:::
+
+::: exemple Des algorithmes dans la vie courante
+Une recette de cuisine, la notice de montage d'un meuble, l'itinéraire donné par un GPS (« dans $200$ m, tournez à droite ») sont des suites d'instructions à exécuter dans l'ordre. On les appelle des **algorithmes**. Un programme est un algorithme écrit dans un langage qu'une machine comprend.
+:::
+
+::: remarque Sans machine
+On peut faire de l'informatique **sans ordinateur** : exécuter un programme à la main, sur papier ou en se déplaçant dans la cour, aide à comprendre ce que fera la machine. C'est ce que l'on fait en « jouant au robot » : un élève lit les instructions, un autre les exécute exactement, sans rien ajouter.
+:::
+
+## II. Programmer un chemin sur un quadrillage
+
+Pour guider un robot sur un quadrillage, on utilise quatre instructions : $\rightarrow$ (une case vers la droite), $\leftarrow$ (vers la gauche), $\uparrow$ (vers le haut), $\downarrow$ (vers le bas).
+
+[IMAGE_1]
+
+::: exemple Contourner un obstacle
+Sur le quadrillage, le robot part de D et doit atteindre A sans passer sur les cases grises. Le programme $\uparrow\uparrow\rightarrow\rightarrow\rightarrow\rightarrow\rightarrow\uparrow$ convient : le robot monte de $2$ cases pour passer au-dessus de l'obstacle, va $5$ cases à droite, puis monte d'une case pour arriver en A.
+:::
+
+::: methode Programmer un chemin
+1. Repérer la case de départ, la case d'arrivée et les obstacles.
+2. Tracer au crayon un chemin possible, en évitant les obstacles.
+3. Traduire le chemin en flèches, case par case.
+4. Vérifier en exécutant le programme à la main, flèche par flèche, avec le doigt sur le quadrillage.
+:::
+
+::: remarque Écrire plus court
+On peut écrire $3\rightarrow$ au lieu de $\rightarrow\rightarrow\rightarrow$. Le programme de l'exemple s'écrit alors $2\uparrow\ 5\rightarrow\ 1\uparrow$ : c'est plus court et plus facile à relire.
+:::
+
+::: attention Plusieurs chemins possibles
+Il existe souvent plusieurs programmes corrects pour aller de D à A. Ce qui compte, c'est que le robot arrive en A sans passer par un obstacle. On peut ensuite chercher le chemin **le plus court** : celui qui utilise le moins d'instructions de déplacement.
+:::
+
+::: exemple Exécuter un chemin à la main
+Le programme $2\rightarrow\ 3\uparrow\ 1\leftarrow$ part d'une case D. Le robot va de $2$ cases vers la droite, monte de $3$ cases, puis revient d'une case vers la gauche : il arrive $1$ case à droite et $3$ cases au-dessus de D. En écrivant la position après chaque groupe de flèches, on évite les erreurs de comptage.
+:::
+
+## III. Entrée, calculs, sortie
+
+Un programme de calcul peut lui aussi être écrit avec des instructions. Avec Scratch, on l'écrit en **blocs** que l'on emboîte.
+
+::: definition Entrée et sortie
+- L'**entrée** est la donnée que l'on fournit au programme : par exemple le nombre choisi, tapé au clavier en réponse à une question.
+- La **sortie** est le résultat que le programme affiche ou donne à la fin.
+:::
+
+[IMAGE_2]
+
+::: exemple Un programme de calcul en Scratch
+Le programme demande un nombre (c'est l'**entrée**), le range dans la case « réponse », lui ajoute $2$, multiplie le résultat par $4$, retire $3$, puis le lutin **dit** le résultat (c'est la **sortie**). Avec l'entrée $5$ : $5 + 2 = 7$, $7 \times 4 = 28$, $28 - 3 = 25$. Le lutin dit $25$.
+:::
+
+::: definition Variable
+Une **variable** est une case mémoire qui porte un nom (par exemple « r ») et qui contient une valeur. L'instruction « mettre r à … » remplace la valeur contenue dans r ; l'instruction « ajouter $4$ à r » augmente la valeur de r de $4$.
+:::
+
+::: methode Exécuter à la main un programme avec une variable
+Faire un tableau avec une colonne par variable, et écrire la nouvelle valeur après chaque instruction. Pour le programme ci-dessus, avec l'entrée $5$ : r vaut $7$, puis $28$, puis $25$.
+:::
+
+::: attention Une variable ne change pas toute seule
+Une variable garde sa valeur tant qu'aucune instruction ne la modifie. Si l'on oublie l'instruction « mettre r à r $\times 4$ », la valeur de r ne sera jamais multipliée, même si on l'a prévu « dans sa tête ».
+:::
+
+::: remarque Le bloc de départ
+Un script Scratch commence par un bloc « événement », par exemple « quand le drapeau vert est cliqué ». Les blocs placés en dessous ne s'exécutent que lorsque cet événement se produit. Sans ce bloc, le script ne démarre pas.
+:::
+
+::: exemple Deux programmes de calcul à comparer
+Le programme A dit « réponse $\times 2 + 6$ » et le programme B « (réponse $+ 3$) $\times 2$ ». Avec l'entrée $4$ : A donne $8 + 6 = 14$, B donne $7 \times 2 = 14$. Avec l'entrée $10$ : A donne $26$, B donne $26$. Les deux programmes semblent toujours donner la même sortie : en effet, ajouter $3$ puis doubler revient à doubler puis ajouter $6$. Tester plusieurs entrées permet de le constater ; un schéma en barres permet de l'expliquer.
+:::
+
+::: remarque Pourquoi « attendre » la réponse
+Le bloc « demander … et attendre » arrête le programme jusqu'à ce que l'utilisateur ait tapé sa réponse. Sans cette attente, le programme continuerait avec une réponse vide et donnerait un résultat faux.
+:::
+
+## IV. Le lutin de Scratch et ses déplacements
+
+Dans Scratch, le **lutin** se déplace sur une scène repérée par deux nombres $x$ (de gauche à droite) et $y$ (de bas en haut). Avec le stylo en position d'écriture, il trace son chemin.
+
+::: definition Les blocs de mouvement
+- « aller à x : … y : … » place le lutin en un point de la scène.
+- « s'orienter à $90$ » le tourne vers la droite ($0$ : vers le haut ; $180$ : vers le bas ; $-90$ : vers la gauche).
+- « avancer de $40$ pas » le fait avancer de $40$ dans la direction où il regarde.
+- « tourner de $90$ degrés » (vers la gauche ou vers la droite) change seulement sa direction : il ne bouge pas.
+:::
+
+::: attention Tourner n'est pas avancer
+L'instruction « tourner de $90$ degrés » ne déplace pas le lutin : elle change seulement la direction dans laquelle il avancera ensuite. C'est pourquoi un carré nécessite à la fois des instructions « avancer » et des instructions « tourner ».
+:::
+
+[IMAGE_3]
+
+::: exemple Un carré, instruction par instruction
+Pour tracer un carré de côté $40$, le lutin avance de $40$, tourne de $90$ degrés vers la gauche, et recommence quatre fois. Le programme contient alors $8$ instructions de mouvement : « avancer, tourner » écrit quatre fois.
+:::
+
+::: remarque La scène de Scratch
+La scène est un rectangle repéré par $x$ (de $-240$ à gauche à $240$ à droite) et par $y$ (de $-180$ en bas à $180$ en haut). Le centre de la scène est le point $(0 ; 0)$. Les « pas » du lutin sont l'unité de longueur de ce repère.
+:::
+
+::: methode Suivre le lutin à la main
+Faire un tableau avec trois colonnes : $x$, $y$ et la direction. Après chaque instruction, écrire la nouvelle ligne : « avancer » change $x$ ou $y$ selon la direction, « tourner » change seulement la direction. Dessiner le tracé au fur et à mesure sur du papier quadrillé.
+:::
+
+## V. Répéter une séquence
+
+Quand une même séquence d'instructions revient plusieurs fois, on peut l'écrire **une seule fois** dans un bloc « répéter ».
+
+::: definition Répétition
+Le bloc « répéter $n$ fois » exécute $n$ fois de suite les instructions qu'il contient, dans l'ordre, puis passe à la suite du programme.
+:::
+
+[IMAGE_4]
+
+[IMAGE_5]
+
+::: exemple Le carré avec une répétition
+« répéter $4$ fois : avancer de $40$, tourner de $90$ degrés » trace le même carré que le programme de $8$ instructions, mais il est plus court, plus lisible, et plus facile à modifier : pour un carré de côté $60$, il suffit de changer **un seul** nombre.
+:::
+
+::: methode Exécuter une répétition à la main
+1. Repérer les instructions **à l'intérieur** du bloc « répéter » et le nombre de répétitions.
+2. Exécuter toutes les instructions de l'intérieur, une première fois, en notant l'état obtenu.
+3. Recommencer autant de fois que demandé, en partant chaque fois de l'état précédent.
+4. Exécuter ensuite les instructions situées **après** le bloc.
+:::
+
+::: exemple Une répétition avec une variable
+« mettre x à $0$ ; répéter $5$ fois : ajouter $3$ à x ; dire x ». Les valeurs de x sont $0$, puis $3$, $6$, $9$, $12$, $15$ : le lutin dit $15$. C'est une façon de calculer $5 \times 3$ par des additions répétées.
+:::
+
+::: attention Une répétition avec le mauvais nombre
+Si l'on écrit « répéter $5$ fois » pour un carré, le lutin trace un cinquième côté par-dessus le premier : le dessin semble correct, mais le lutin ne finit pas dans la même direction qu'au départ. Le nombre de répétitions doit correspondre exactement à ce que l'on veut tracer.
+:::
+
+::: remarque Un polygone régulier
+Pour tracer un triangle équilatéral, le lutin doit tourner de $120$ degrés à chaque sommet (et non de $60$) : « répéter $3$ fois : avancer de $60$, tourner de $120$ degrés ». Pour un polygone régulier à $n$ côtés, il tourne à chaque fois de $360 \div n$ degrés : il a fait un tour complet quand il revient au départ.
+:::
+
+::: remarque Répéter dans un tableur
+Un tableur peut aussi répéter une instruction : on écrit une première valeur dans une cellule, puis, dans la cellule suivante, une formule qui calcule à partir de la précédente (par exemple « ajouter $3$ »), et on la recopie vers le bas. On obtient une suite de nombres, comme les valeurs successives d'une variable dans une répétition.
+:::
+
+::: exemple Une répétition dans une répétition
+« répéter $2$ fois : (répéter $4$ fois : avancer de $20$, tourner de $90$ degrés), avancer de $30$ pas » trace deux carrés de côté $20$. La répétition intérieure s'exécute entièrement ($4$ fois) à chaque tour de la répétition extérieure : l'instruction « avancer de $20$ » est exécutée $2 \times 4 = 8$ fois.
+:::
+
+## VI. Tester et corriger un programme
+
+::: methode Corriger (déboguer) un programme
+1. Exécuter le programme à la main, ou avec la machine, et observer ce qu'il produit.
+2. Comparer avec ce que l'on voulait obtenir : où est la différence ?
+3. Repérer l'instruction responsable (un nombre faux, une instruction manquante, un mauvais ordre, une mauvaise direction).
+4. Modifier une seule chose à la fois, puis tester de nouveau.
+:::
+
+::: exemple Un carré qui reste ouvert
+« répéter $3$ fois : avancer de $40$, tourner de $90$ degrés » ne trace que trois côtés : il manque une répétition. En remplaçant $3$ par $4$, le carré se ferme.
+:::
+
+::: exemple Un triangle raté
+Pour un triangle équilatéral, Léa écrit « répéter $3$ fois : avancer de $60$, tourner de $60$ degrés ». Le lutin ne revient pas au départ : les trois virages de $60$ degrés ne font qu'un demi-tour. En exécutant le programme, on voit l'erreur ; il faut tourner de $120$ degrés à chaque sommet, pour faire un tour complet en trois virages.
+:::
+
+[IMAGE_7]
+
+::: attention Tester plusieurs entrées
+Un programme de calcul qui donne le bon résultat pour une entrée peut se tromper pour une autre. On le teste avec plusieurs entrées bien choisies : un petit nombre, un grand nombre, $0$, un nombre décimal.
+:::
+
+::: methode Comparer deux programmes
+Deux programmes différents peuvent produire le même résultat (un carré avec ou sans répétition). Pour choisir, on préfère celui qui est le plus **court**, le plus **lisible** et le plus facile à **modifier**. Pour vérifier qu'ils sont équivalents, on les exécute et on compare leurs résultats.
+:::
+
+::: retenir L'essentiel
+- Une instruction est un ordre précis ; une séquence d'instructions s'exécute dans l'ordre.
+- Un programme reçoit une **entrée**, effectue des calculs, et produit une **sortie**.
+- Une **variable** est une case mémoire nommée dont la valeur change seulement quand une instruction la modifie.
+- Le bloc « répéter $n$ fois » exécute $n$ fois les instructions qu'il contient : il rend le programme plus court et plus facile à modifier.
+- Pour corriger un programme, on l'exécute, on compare avec ce qu'on voulait, on change une chose à la fois.
+:::

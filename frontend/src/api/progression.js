@@ -11,3 +11,6 @@ export const getChildProgression = (childId) => apiClient.get(`/api/users/childr
 export const enregistrerNoteQuiz = (resultat) => apiClient.post('/api/users/me/quiz-resultats/', resultat)
 
 export const getChildOverview =(childId) => apiClient.get(`/api/users/children/${childId}/overview/`)
+
+// Exercices donnés à faire par le professeur (élève connecté).
+export const getMesDevoirs = () => apiClient.get('/api/users/me/devoirs/')

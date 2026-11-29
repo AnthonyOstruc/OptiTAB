@@ -40,3 +40,9 @@
 
 - La propriété « deux nombres positifs sont rangés dans le même ordre que leurs carrés » est énoncée et utilisée (comparer, encadrer), sans démonstration (niveau 4e).
 - Le cours et 2 exercices (2562, 2575) préparent Pythagore par les aires sans énoncer le théorème (notion 283).
+
+## Reprise des schémas — 17/11 13 h 02
+3 schémas : au cours, x² = 49 a deux solutions (−7 et 7 sur une droite graduée, partie IV) ; corrigés 2562 Q3 (3 + 4 = 7 contre √25 = 5 dans le triangle 3-4-5) et 2564 Q1 ((3 + 4)² = 49 contre 3² + 4² = 25 en carreaux)
+
+## Passe finale — 18/11 08 h 46
+21 exercices, 428 calculs refaits (sympy) + 161 contrôles, aucun résultat faux ; phrase fausse corrigée (2566 : c'est le carré, pas le rectangle, qui demande le moins de clôture) ; « √20 = 4,47 » (cours, fiche) et 3 égalités fausses des erreurs fréquentes (2564 ×2, 2575) réécrites en mots ; 1 erreur fréquente ajoutée (2571 Q2), 5 rangées ; schémas vérifiés (carré de Socrate, allée, mosaïques, Pythagore), aucun à refaire

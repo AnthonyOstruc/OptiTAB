@@ -1,0 +1,615 @@
+=== Entraînement - Primalité et décomposition en facteurs premiers
+Id: 1149
+Difficulté: medium
+Image: v1_n103_ex1149_1_ex1149_arbre.png
+
+Énoncé: <!-- optitab:1 -->
+On considère les entiers $2\,023$ et $97$.
+
+1. Vérifier que $97$ est un nombre premier.
+2. Décomposer $2\,023$ en produit de facteurs premiers.
+3. Déterminer le nombre de diviseurs positifs de $2\,023$.
+4. Montrer que si un entier $n \ge 2$ est composé, alors $n$ admet un diviseur premier $p \le \sqrt{n}$.
+5. $2\,023$ est-il le carré d'un entier ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $97$ est premier
+
+::: methode
+Chercher un diviseur premier $p \le \sqrt{97}$ (question 4).
+:::
+
+::: etape Nombres premiers à tester
+$\sqrt{97} \approx 9{,}8$ : il suffit de tester $2$, $3$, $5$ et $7$.
+:::
+
+::: etape Tests
+- $97$ est impair : $2$ ne divise pas $97$.
+- $9 + 7 = 16$ n'est pas multiple de $3$ : $3$ ne divise pas $97$.
+- $97$ ne se termine ni par $0$ ni par $5$ : $5$ ne divise pas $97$.
+- $97 = 7 \times 13 + 6$ : $7$ ne divise pas $97$.
+:::
+
+::: resultat
+$97$ n'a aucun diviseur premier inférieur ou égal à $\sqrt{97}$ : $97$ est premier.
+:::
+
+::: attention Erreur fréquente
+S'arrêter trop tôt dans les tests : il faut essayer **tous** les nombres premiers inférieurs ou égaux à $\sqrt{97} \approx 9{,}8$, donc $2$, $3$, $5$ et $7$ ; oublier $7$ rendrait la preuve incomplète.
+:::
+
+## Question 2 : Décomposer $2\,023$
+
+::: methode
+Diviser par les nombres premiers successifs.
+:::
+
+::: etape Petits nombres premiers
+$2\,023$ est impair ; $2 + 0 + 2 + 3 = 7$ n'est pas multiple de $3$ ; il ne se termine ni par $0$ ni par $5$. En revanche $2\,023 = 7 \times 289$.
+:::
+
+::: etape Décomposer $289$
+$289 = 17^2$, et $17$ est premier.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$2\,023 = 7 \times 17^2$$
+:::
+
+## Question 3 : Nombre de diviseurs positifs de $2\,023$
+
+::: methode
+Les diviseurs positifs de $7^1 \times 17^2$ sont les $7^{\beta_1} \times 17^{\beta_2}$ avec $0 \le \beta_1 \le 1$ et $0 \le \beta_2 \le 2$.
+:::
+
+::: etape Calcul
+$(1 + 1)(2 + 1) = 6$.
+:::
+
+::: etape Liste
+$1$, $7$, $17$, $7 \times 17 = 119$, $17^2 = 289$, $7 \times 17^2 = 2\,023$.
+:::
+
+::: resultat
+$2\,023$ a $6$ diviseurs positifs.
+:::
+
+::: attention Erreur fréquente
+Additionner les exposants au lieu de multiplier : le nombre de diviseurs est le produit $(1 + 1)(2 + 1) = 6$.
+:::
+
+## Question 4 : Diviseur premier inférieur à $\sqrt{n}$
+
+::: methode
+Écrire $n = ab$ avec $a \le b$ et comparer $a$ à $\sqrt{n}$.
+:::
+
+::: etape Écriture de $n$
+$n$ est composé : $n = ab$ avec $2 \le a \le b \lt n$.
+:::
+
+::: etape Majorer $a$
+$a \le b$ donne $a^2 \le ab = n$, donc $a \le \sqrt{n}$.
+:::
+
+::: etape Diviseur premier
+$a \ge 2$ admet un diviseur premier $p$ (son plus petit diviseur supérieur ou égal à $2$). Alors $p \le a \le \sqrt{n}$ et $p$ divise $n$ (transitivité).
+:::
+
+::: resultat
+Tout entier composé $n$ admet un diviseur premier $p \le \sqrt{n}$.
+:::
+
+## Question 5 : $2\,023$ est-il un carré ?
+
+::: methode
+Dans la décomposition d'un carré $m^2$, tous les exposants sont pairs (on double ceux de $m$, et la décomposition est unique).
+:::
+
+::: etape Exposants
+$2\,023 = 7^1 \times 17^2$ : l'exposant de $7$ est impair.
+:::
+
+::: etape Contrôle
+$44^2 = 1\,936 \lt 2\,023 \lt 2\,025 = 45^2$.
+:::
+
+::: resultat
+$2\,023$ n'est pas le carré d'un entier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Aucun des nombres premiers $2$, $3$, $5$, $7$ (inférieurs à $\sqrt{97}$) ne divise $97$ : $97$ est premier.
+2. $2\,023 = 7 \times 17^2$.
+3. $(1 + 1)(2 + 1) = 6$ diviseurs positifs : $1, 7, 17, 119, 289, 2\,023$.
+4. Si $n = ab$ avec $2 \le a \le b$, alors $a \le \sqrt{n}$, et un diviseur premier de $a$ convient.
+5. Non : l'exposant de $7$ dans $2\,023 = 7 \times 17^2$ est impair.
+
+===
+
+=== Problème - Principe du chiffrement RSA
+Id: 1154
+Difficulté: hard
+Image: v1_n103_ex1154_1_ex1154_rsa.png
+
+Énoncé: <!-- optitab:1 -->
+On étudie un système de codage fondé sur l'arithmétique modulaire (principe du chiffrement RSA). On choisit deux nombres premiers $p = 17$ et $q = 23$.
+
+1. Vérifier que $p$ et $q$ sont premiers et calculer $n = pq$.
+2. Calculer $(p - 1)(q - 1)$ et $\mathrm{PGCD}(p - 1, q - 1)$.
+3. Trouver un entier $e$ tel que $1 \lt e \lt (p - 1)(q - 1)$ et $\mathrm{PGCD}\big(e, (p - 1)(q - 1)\big) = 1$.
+4. Pour la valeur de $e$ trouvée, déterminer un inverse de $e$ modulo $(p - 1)(q - 1)$ à l'aide de l'identité de Bézout.
+5. Un message $m$ est codé par le reste $c$ de $m^e$ modulo $n$. Pour $m = 100$ et $e = 3$, calculer $c$.
+6. Montrer que si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $p$ et $q$ sont premiers ; calcul de $n$
+
+::: methode
+Tester les nombres premiers inférieurs ou égaux à la racine carrée.
+:::
+
+::: etape $17$ est premier
+$\sqrt{17} \approx 4{,}1$ : on teste $2$ et $3$. $17$ est impair et $17 = 3 \times 5 + 2$ : aucun ne divise $17$.
+:::
+
+::: etape $23$ est premier
+$\sqrt{23} \approx 4{,}8$ : $23$ est impair et $23 = 3 \times 7 + 2$.
+:::
+
+::: etape Calcul de $n$
+$$n = 17 \times 23 = 391$$
+:::
+
+::: resultat
+$17$ et $23$ sont premiers et $n = 391$.
+:::
+
+## Question 2 : $(p - 1)(q - 1)$ et $\mathrm{PGCD}(16, 22)$
+
+::: methode
+Calcul direct, puis algorithme d'Euclide.
+:::
+
+::: etape Produit
+$(p - 1)(q - 1) = 16 \times 22 = 352$.
+:::
+
+::: etape PGCD
+$22 = 16 \times 1 + 6$, $16 = 6 \times 2 + 4$, $6 = 4 \times 1 + 2$, $4 = 2 \times 2 + 0$.
+:::
+
+::: resultat
+$(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
+:::
+
+## Question 3 : Choix de $e$
+
+::: methode
+$352$ est pair : tester de petits entiers impairs.
+:::
+
+::: etape Tester $e = 3$
+$352 = 3 \times 117 + 1$ puis $3 = 1 \times 3 + 0$ : $\mathrm{PGCD}(3, 352) = 1$, et $1 \lt 3 \lt 352$.
+:::
+
+::: resultat
+$e = 3$ convient.
+:::
+
+::: attention Erreur fréquente
+Choisir $e = 2$ ou un autre nombre pair : $352$ est pair, donc $\mathrm{PGCD}(e, 352)$ vaudrait au moins $2$.
+:::
+
+## Question 4 : Inverse de $3$ modulo $352$
+
+::: methode
+Écrire une relation de Bézout $3u + 352v = 1$.
+:::
+
+::: etape Relation de Bézout
+$352 = 3 \times 117 + 1$ donne $1 = 352 - 3 \times 117$, soit $3 \times (-117) \equiv 1 \pmod{352}$.
+:::
+
+::: etape Inverse positif
+$-117 + 352 = 235$, donc $3 \times 235 \equiv 1 \pmod{352}$. Vérification : $3 \times 235 = 705 = 2 \times 352 + 1$.
+:::
+
+::: resultat
+$d = 235$ est un inverse de $3$ modulo $352$.
+:::
+
+## Question 5 : Coder $m = 100$
+
+::: methode
+Calculer $100^3$ modulo $391$ en réduisant après chaque multiplication.
+:::
+
+::: etape Carré
+$100^2 = 10\,000 = 391 \times 25 + 225$, donc $100^2 \equiv 225 \pmod{391}$.
+:::
+
+::: etape Cube
+$100^3 \equiv 225 \times 100 = 22\,500 \pmod{391}$, et $22\,500 = 391 \times 57 + 213$.
+:::
+
+::: resultat
+$$c = 213$$
+:::
+
+## Question 6 : $m^{p-1} \equiv 1 \pmod{p}$
+
+::: methode
+Appliquer le petit théorème de Fermat.
+:::
+
+::: etape Hypothèses
+$p = 17$ est premier et $\mathrm{PGCD}(m, 17) = 1$, donc $17$ ne divise pas $m$.
+:::
+
+::: etape Petit théorème de Fermat
+Pour $p$ premier ne divisant pas $m$ : $m^{p-1} \equiv 1 \pmod{p}$, ici $m^{16} \equiv 1 \pmod{17}$.
+:::
+
+::: resultat
+Si $\mathrm{PGCD}(m, p) = 1$, alors $m^{p-1} \equiv 1 \pmod{p}$.
+:::
+
+::: attention Erreur fréquente
+Appliquer le petit théorème de Fermat sans vérifier que $p$ ne divise pas $m$ : pour $m = 17$, $m^{16}$ est un multiple de $17$, donc congru à $0$ modulo $17$.
+:::
+
+::: remarque Pour aller plus loin : le déchiffrement
+Grâce à ce théorème (appliqué modulo $17$ et modulo $23$), on montre que $c^{d} \equiv m \pmod{n}$ : le destinataire, qui connaît $d = 235$, retrouve le message. Ici, $213^{235} \equiv 100 \pmod{391}$ (calcul vérifiable avec `pow(213, 235, 391)` en Python).
+:::
+
+[IMAGE_1]
+
+Solution:
+<!-- optitab:1 -->
+1. $17$ et $23$ sont premiers (aucun diviseur premier inférieur à leur racine carrée) ; $n = 391$.
+2. $(p - 1)(q - 1) = 352$ et $\mathrm{PGCD}(16, 22) = 2$.
+3. $e = 3$ convient : $\mathrm{PGCD}(3, 352) = 1$.
+4. $3 \times 235 = 705 = 2 \times 352 + 1$ : $235$ est un inverse de $3$ modulo $352$.
+5. $c = 213$.
+6. Petit théorème de Fermat : $p$ premier et $p \nmid m$ donnent $m^{p-1} \equiv 1 \pmod{p}$.
+
+===
+
+=== Type examen - Divisibilité, congruences et nombres premiers
+Id: 1155
+Difficulté: hard
+Image: v1_n103_ex1155_1_cycle_3_mod7.png
+
+Énoncé: <!-- optitab:1 -->
+**Partie A — Divisibilité et PGCD**
+
+**A1.** Montrer que, pour tout entier naturel $n$, $n(n+1)(n+2)$ est divisible par $6$.
+
+**A2.** Calculer $\mathrm{PGCD}(252, 180)$ par l'algorithme d'Euclide.
+
+**A3.** Déterminer une relation de Bézout pour $252$ et $180$.
+
+**Partie B — Congruences**
+
+**B1.** Déterminer le reste de la division euclidienne de $3^{2024}$ par $7$.
+
+**B2.** Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 7 \pmod{13}$.
+
+**B3.** Résoudre dans $\mathbb{Z}$ la congruence $12x \equiv 18 \pmod{30}$.
+
+**Partie C — Nombres premiers**
+
+**C1.** Décomposer $2\,024$ en produit de facteurs premiers.
+
+**C2.** Déterminer le nombre de diviseurs positifs de $2\,024$.
+
+**C3.** Montrer que si $p$ est un nombre premier avec $p \ge 5$, alors $p^2 \equiv 1 \pmod{24}$.
+
+**Partie D — Synthèse**
+
+**D1.** Montrer que, pour tout entier naturel $n$, $7^{2n} + 2 \times 7^n - 3$ est divisible par $6$.
+
+**D2.** Résoudre dans $\mathbb{Z}^2$ l'équation $8x + 15y = 1$.
+
+**D3.** Résoudre dans $\mathbb{Z}$ le système
+$$\begin{cases} x \equiv 1 \pmod{3} \\ x \equiv 2 \pmod{5} \\ x \equiv 4 \pmod{7} \end{cases}$$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : Divisibilité et PGCD
+
+## Question A1 : Montrer que $6$ divise $n(n+1)(n+2)$
+
+::: methode
+Montrer la divisibilité par $2$ et par $3$, puis utiliser que $2$ et $3$ sont premiers entre eux.
+:::
+
+::: etape Divisibilité par $2$
+Parmi les deux entiers consécutifs $n$ et $n + 1$, l'un est pair : $2$ divise $N = n(n+1)(n+2)$.
+:::
+
+::: etape Divisibilité par $3$
+Disjonction des cas selon le reste de $n$ modulo $3$ :
+- si $n \equiv 0 \pmod{3}$, $3 \mid n$ ;
+- si $n \equiv 1 \pmod{3}$, $n + 2 \equiv 0 \pmod{3}$ ;
+- si $n \equiv 2 \pmod{3}$, $n + 1 \equiv 0 \pmod{3}$.
+
+Dans tous les cas, l'un des trois facteurs est multiple de $3$ : $3 \mid N$.
+:::
+
+::: etape Conclusion
+$2$ et $3$ sont premiers entre eux et divisent $N$, donc leur produit $6$ divise $N$ (corollaire du théorème de Gauss).
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $6 \mid n(n+1)(n+2)$.
+:::
+
+## Question A2 : $\mathrm{PGCD}(252, 180)$
+
+::: methode
+Divisions euclidiennes successives : le dernier reste non nul est le PGCD.
+:::
+
+::: etape Algorithme d'Euclide
+| Division euclidienne | Reste |
+|---|---|
+| $252 = 180 \times 1 + 72$ | $72$ |
+| $180 = 72 \times 2 + 36$ | $36$ |
+| $72 = 36 \times 2 + 0$ | $0$ |
+:::
+
+::: resultat
+$$\mathrm{PGCD}(252, 180) = 36$$
+:::
+
+## Question A3 : Relation de Bézout pour $252$ et $180$
+
+::: methode
+Remonter l'algorithme d'Euclide en isolant les restes.
+:::
+
+::: etape Isoler les restes
+$72 = 252 - 180$ et $36 = 180 - 72 \times 2$.
+:::
+
+::: etape Remontée
+$$
+\begin{aligned}
+36 &= 180 - 2 \times (252 - 180) \\
+&= 180 \times 3 - 252 \times 2 \\
+&= 252 \times (-2) + 180 \times 3
+\end{aligned}
+$$
+Vérification : $-504 + 540 = 36$.
+:::
+
+::: resultat
+$$252 \times (-2) + 180 \times 3 = 36$$
+:::
+
+## Partie B : Congruences
+
+## Question B1 : Reste de $3^{2024}$ modulo $7$
+
+::: methode
+Chercher la période des restes de $3^k$ modulo $7$, puis diviser l'exposant par cette période.
+:::
+
+::: etape Premières puissances
+$3^1 \equiv 3$, $3^2 = 9 \equiv 2$, $3^3 \equiv 2 \times 3 = 6$, $3^4 \equiv 6 \times 3 = 18 \equiv 4$, $3^5 \equiv 4 \times 3 = 12 \equiv 5$, $3^6 \equiv 5 \times 3 = 15 \equiv 1 \pmod{7}$.
+:::
+
+[IMAGE_1]
+
+::: etape Utiliser la période $6$
+$2024 = 6 \times 337 + 2$, donc
+$$
+\begin{aligned}
+3^{2024} &= \left(3^6\right)^{337} \times 3^2 \\
+&\equiv 1^{337} \times 9 \pmod{7} \\
+&\equiv 2 \pmod{7}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le reste de la division de $3^{2024}$ par $7$ est $2$.
+:::
+
+## Question B2 : Résoudre $5x \equiv 7 \pmod{13}$
+
+::: methode
+$\mathrm{PGCD}(5, 13) = 1$ : multiplier par un inverse de $5$ modulo $13$.
+:::
+
+::: etape Inverse de $5$ modulo $13$
+Euclide : $13 = 5 \times 2 + 3$, $5 = 3 \times 1 + 2$, $3 = 2 \times 1 + 1$. En remontant :
+$$
+\begin{aligned}
+1 &= 3 - 2 = 3 - (5 - 3) = 3 \times 2 - 5 \\
+&= (13 - 5 \times 2) \times 2 - 5 \\
+&= 13 \times 2 - 5 \times 5
+\end{aligned}
+$$
+Donc $5 \times (-5) \equiv 1 \pmod{13}$, et $-5 \equiv 8$ : $8$ est un inverse de $5$ modulo $13$ ($5 \times 8 = 40 = 3 \times 13 + 1$).
+:::
+
+::: etape Résolution
+$$5x \equiv 7 \pmod{13} \iff x \equiv 8 \times 7 = 56 \equiv 4 \pmod{13}$$
+Vérification : $5 \times 4 = 20 = 13 + 7$.
+:::
+
+::: resultat
+Les solutions sont les entiers $x = 4 + 13k$, $k \in \mathbb{Z}$.
+:::
+
+## Question B3 : Résoudre $12x \equiv 18 \pmod{30}$
+
+::: methode
+$d = \mathrm{PGCD}(12, 30)$ ; s'il divise $18$, diviser $12$, $18$ et $30$ par $d$.
+:::
+
+::: etape Simplifier
+$d = \mathrm{PGCD}(12, 30) = 6$ divise $18$. Comme $30 \mid 12x - 18 \iff 5 \mid 2x - 3$ :
+$$12x \equiv 18 \pmod{30} \iff 2x \equiv 3 \pmod{5}$$
+:::
+
+::: etape Résoudre modulo $5$
+$2 \times 3 = 6 \equiv 1 \pmod{5}$ : $3$ est un inverse de $2$. Donc $x \equiv 3 \times 3 = 9 \equiv 4 \pmod{5}$.
+:::
+
+::: etape Revenir modulo $30$
+$x = 4 + 5k$ : modulo $30$, cela donne $4, 9, 14, 19, 24, 29$ (six solutions, autant que $d = 6$).
+:::
+
+::: resultat
+$x \equiv 4 \pmod{5}$, c'est-à-dire $x \equiv 4, 9, 14, 19, 24$ ou $29 \pmod{30}$.
+:::
+
+::: attention Erreur fréquente
+Diviser $12$ et $18$ par $6$ sans diviser le module : on obtiendrait une congruence modulo $30$ qui n'a pas les mêmes solutions ; il faut aussi diviser $30$ par $6$.
+:::
+
+## Partie C : Nombres premiers
+
+## Question C1 : Décomposer $2\,024$
+
+::: methode
+Diviser par les plus petits nombres premiers possibles.
+:::
+
+::: etape Divisions successives
+$2\,024 = 2 \times 1\,012 = 2^2 \times 506 = 2^3 \times 253$, puis $253 = 11 \times 23$ ($253$ n'est divisible ni par $3$, ni par $5$, ni par $7$). $11$ et $23$ sont premiers.
+:::
+
+::: resultat
+$$2\,024 = 2^3 \times 11 \times 23$$
+:::
+
+## Question C2 : Nombre de diviseurs positifs de $2\,024$
+
+::: methode
+Si $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$, le nombre de diviseurs positifs est $(\alpha_1 + 1) \cdots (\alpha_k + 1)$.
+:::
+
+::: etape Calcul
+Un diviseur positif s'écrit $2^{\beta_1} \times 11^{\beta_2} \times 23^{\beta_3}$ avec $0 \le \beta_1 \le 3$, $0 \le \beta_2 \le 1$, $0 \le \beta_3 \le 1$ :
+$$(3 + 1)(1 + 1)(1 + 1) = 16$$
+:::
+
+::: resultat
+$2\,024$ a $16$ diviseurs positifs.
+:::
+
+## Question C3 : $p^2 \equiv 1 \pmod{24}$ pour $p$ premier, $p \ge 5$
+
+::: methode
+$24 = 3 \times 8$ avec $3$ et $8$ premiers entre eux : montrer que $3$ et $8$ divisent $p^2 - 1$.
+:::
+
+::: etape Modulo $3$
+$p \ge 5$ est premier, donc non divisible par $3$ : $p \equiv 1$ ou $p \equiv 2 \pmod{3}$, et dans les deux cas $p^2 \equiv 1 \pmod{3}$ ($1^2 = 1$, $2^2 = 4 \equiv 1$).
+:::
+
+::: etape Modulo $8$
+$p$ est impair : $p \equiv 1, 3, 5$ ou $7 \pmod{8}$, et $1^2 = 1$, $3^2 = 9$, $5^2 = 25$, $7^2 = 49$ sont tous congrus à $1$ modulo $8$.
+:::
+
+::: etape Conclusion
+$3$ et $8$ divisent $p^2 - 1$ et sont premiers entre eux, donc $24 \mid p^2 - 1$.
+:::
+
+::: resultat
+$$p^2 \equiv 1 \pmod{24}$$
+:::
+
+::: attention Erreur fréquente
+Oublier l'hypothèse $p \ge 5$ : pour $p = 2$ ou $p = 3$, $p^2 - 1$ vaut $3$ ou $8$, qui ne sont pas divisibles par $24$.
+:::
+
+## Partie D : Synthèse
+
+## Question D1 : $6$ divise $7^{2n} + 2 \times 7^n - 3$
+
+::: methode
+Travailler modulo $6$ : $7 \equiv 1 \pmod{6}$.
+:::
+
+::: etape Réduire modulo $6$
+$7 \equiv 1 \pmod{6}$, donc $7^n \equiv 1$ et $7^{2n} \equiv 1 \pmod{6}$ (compatibilité avec les puissances). Ainsi
+$$7^{2n} + 2 \times 7^n - 3 \equiv 1 + 2 - 3 = 0 \pmod{6}$$
+:::
+
+::: remarque Autre méthode : récurrence
+Avec $E_n = 7^{2n} + 2 \times 7^n - 3$ : $E_0 = 0$ et $E_{n+1} = 49 \times 7^{2n} + 14 \times 7^n - 3 = 6\left(8 \times 7^{2n} + 2 \times 7^n\right) + E_n$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $6 \mid 7^{2n} + 2 \times 7^n - 3$.
+:::
+
+## Question D2 : Résoudre $8x + 15y = 1$
+
+::: methode
+Solution particulière par l'algorithme d'Euclide étendu, puis théorème de Gauss, puis réciproque.
+:::
+
+::: etape Solution particulière
+$15 = 8 \times 1 + 7$ et $8 = 7 \times 1 + 1$, donc $1 = 8 - 7 = 8 - (15 - 8) = 8 \times 2 - 15$ : le couple $(2, -1)$ est solution.
+:::
+
+::: etape Solutions générales
+Si $8x + 15y = 1$, en soustrayant $8 \times 2 + 15 \times (-1) = 1$ : $8(x - 2) = -15(y + 1)$. $15$ divise $8(x - 2)$ et est premier avec $8$, donc $15 \mid x - 2$ (Gauss) : $x = 2 + 15k$ avec $k \in \mathbb{Z}$. Alors $8 \times 15k = -15(y + 1)$, d'où $y = -1 - 8k$.
+:::
+
+::: etape Réciproque
+$8(2 + 15k) + 15(-1 - 8k) = 16 + 120k - 15 - 120k = 1$.
+:::
+
+::: resultat
+Les solutions sont les couples $(2 + 15k,\ -1 - 8k)$ avec $k \in \mathbb{Z}$.
+:::
+
+## Question D3 : Résoudre le système de congruences
+
+::: methode
+Exprimer $x$ à l'aide de la première congruence, puis reporter dans les suivantes.
+:::
+
+::: etape Les deux premières congruences
+$x \equiv 1 \pmod{3}$ s'écrit $x = 3k + 1$. Alors $3k + 1 \equiv 2 \pmod{5}$, soit $3k \equiv 1 \pmod{5}$. Comme $3 \times 2 = 6 \equiv 1 \pmod{5}$, $k \equiv 2 \pmod{5}$ : $k = 5m + 2$ et $x = 15m + 7$.
+:::
+
+::: etape La troisième congruence
+$15m + 7 \equiv 4 \pmod{7}$ ; or $15 \equiv 1$ et $7 \equiv 0 \pmod{7}$, donc $m \equiv 4 \pmod{7}$ : $m = 7j + 4$ et $x = 15(7j + 4) + 7 = 105j + 67$.
+:::
+
+::: etape Vérification
+$67 = 3 \times 22 + 1 = 5 \times 13 + 2 = 7 \times 9 + 4$. Réciproquement, ajouter $105 = 3 \times 5 \times 7$ ne change aucun des trois restes.
+:::
+
+::: resultat
+Les solutions sont les entiers $x = 67 + 105j$, $j \in \mathbb{Z}$ : $x \equiv 67 \pmod{105}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+**Partie A.** A1 : $2$ et $3$ divisent $n(n+1)(n+2)$ et sont premiers entre eux, donc $6$ aussi. A2 : $\mathrm{PGCD}(252, 180) = 36$. A3 : $252 \times (-2) + 180 \times 3 = 36$.
+
+**Partie B.** B1 : $3^{2024} \equiv 2 \pmod{7}$. B2 : $x \equiv 4 \pmod{13}$. B3 : $x \equiv 4 \pmod{5}$, soit $x \equiv 4, 9, 14, 19, 24, 29 \pmod{30}$.
+
+**Partie C.** C1 : $2\,024 = 2^3 \times 11 \times 23$. C2 : $16$ diviseurs positifs. C3 : $3$ et $8$ divisent $p^2 - 1$, donc $24$ aussi.
+
+**Partie D.** D1 : $7 \equiv 1 \pmod{6}$ donne $7^{2n} + 2 \times 7^n - 3 \equiv 0 \pmod{6}$. D2 : $(2 + 15k,\ -1 - 8k)$, $k \in \mathbb{Z}$. D3 : $x \equiv 67 \pmod{105}$.
+
+===

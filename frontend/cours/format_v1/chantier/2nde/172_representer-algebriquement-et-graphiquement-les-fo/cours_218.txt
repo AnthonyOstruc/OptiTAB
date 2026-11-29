@@ -2,7 +2,7 @@ Titre: Représenter algébriquement et graphiquement les fonctions
 
 <!-- optitab:1 -->
 ::: objectifs
-Calculer et lire des images et des antécédents, reconnaître les points d’une courbe, résoudre graphiquement des équations et inéquations du type $f(x) = k$, $f(x) \lt k$, $f(x) = g(x)$, $f(x) \lt g(x)$, reconnaître une fonction paire ou impaire, et résoudre une inéquation produit ou quotient avec un tableau de signes.
+Calculer et lire des images et des antécédents, déterminer un ensemble de définition, reconnaître les points d’une courbe, résoudre graphiquement des équations et inéquations du type $f(x) = k$, $f(x) \lt k$, $f(x) = g(x)$, $f(x) \lt g(x)$, résoudre une équation quotient, résoudre une inéquation produit ou quotient avec un tableau de signes et modéliser une situation par une fonction. Pour aller plus loin : fonctions paires et impaires.
 :::
 
 ## I. Image, antécédent, ensemble de définition
@@ -20,11 +20,30 @@ Soit $f(x) = x^2 - 2x - 3$.
 - Antécédents de $-3$ : on résout $x^2 - 2x - 3 = -3$, soit $x^2 - 2x = 0$, c’est-à-dire $x(x - 2) = 0$. Les antécédents de $-3$ sont $0$ et $2$.
 :::
 
-::: remarque Ensemble de définition
-On exclut les valeurs interdites :
+::: definition Ensemble de définition
+L’**ensemble de définition** d’une fonction $f$ est l’ensemble des réels $x$ pour lesquels on peut calculer $f(x)$. Pour une fonction donnée par une formule, on exclut les **valeurs interdites** :
+- un dénominateur ne doit pas s’annuler ;
+- on ne prend pas la racine carrée d’un nombre négatif.
+:::
 
-- $x \mapsto \frac{1}{x - 2}$ est définie sur $\mathbb{R} \setminus \{2\}$ (pas de division par $0$) ;
-- $x \mapsto \sqrt{x + 1}$ est définie sur $[-1\,;+\infty[$ (pas de racine carrée d’un nombre négatif).
+::: methode Déterminer un ensemble de définition
+1. Repérer les dénominateurs (et les racines carrées) de l’expression.
+2. Résoudre « dénominateur $= 0$ » : les solutions sont les valeurs interdites.
+3. Écrire l’ensemble de définition, par exemple $\mathbb{R} \setminus \{2\}$, qui se lit « $\mathbb{R}$ privé de $2$ ».
+:::
+
+::: exemple
+- $x \mapsto \dfrac{1}{x - 2}$ : $x - 2 = 0 \iff x = 2$, donc elle est définie sur $\mathbb{R} \setminus \{2\}$.
+- $x \mapsto \dfrac{3x}{(x + 1)(x - 4)}$ : le dénominateur s’annule en $-1$ et en $4$, donc elle est définie sur $\mathbb{R} \setminus \{-1\,;4\}$.
+- $x \mapsto \sqrt{x + 1}$ : il faut $x + 1 \ge 0$, soit $x \ge -1$ ; elle est définie sur $[-1\,;+\infty[$.
+:::
+
+Sur la courbe de $x \mapsto \dfrac{1}{x - 2}$, la valeur interdite se voit : la courbe n’a aucun point d’abscisse $2$, elle est formée de deux branches, de part et d’autre de la droite d’équation $x = 2$.
+
+[IMAGE_5]
+
+::: remarque Domaine d’étude imposé par la situation
+Quand une fonction modélise une situation, le contexte peut restreindre l’ensemble de définition : une longueur, une durée ou un nombre d’objets sont positifs. Par exemple, l’aire $A(x) = x(10 - x)$ d’un rectangle de périmètre $20$ m n’a de sens que pour $0 \lt x \lt 10$.
 :::
 
 ::: attention
@@ -46,6 +65,20 @@ Avec $f(x) = x^2 - 2x - 3$ :
 
 - $A(-2\,;5)$ : $f(-2) = 4 + 4 - 3 = 5$, donc $A \in \mathcal{C}_f$ ;
 - $B(1\,;0)$ : $f(1) = 1 - 2 - 3 = -4 \neq 0$, donc $B \notin \mathcal{C}_f$.
+:::
+
+::: methode Tracer la courbe d’une fonction
+1. Dresser un tableau de valeurs avec un pas régulier, à la main, à la calculatrice ou au tableur.
+2. Placer les points $(x\,;f(x))$ dans un repère.
+3. Les relier par une courbe **régulière**, sans segments, en respectant l’allure : une parabole, par exemple, est arrondie.
+:::
+
+::: exemple
+Pour $f(x) = x^2 - 2x - 3$ : $f(-2) = 5$, $f(-1) = 0$, $f(0) = -3$, $f(1) = -4$, $f(2) = -3$, $f(3) = 0$ et $f(4) = 5$. Les points sont symétriques deux à deux par rapport à la droite d’équation $x = 1$, sur laquelle se trouve le point le plus bas, $(1\,;-4)$.
+:::
+
+::: attention
+Un point dont l’abscisse n’appartient pas à l’ensemble de définition n’est jamais sur la courbe, quelle que soit son ordonnée.
 :::
 
 ::: methode Lire une image, des antécédents
@@ -95,7 +128,27 @@ $$
 Donc $x = -1$ ou $x = 4$ : la lecture graphique est confirmée.
 :::
 
-## IV. Fonctions paires et impaires
+::: methode Résoudre avec un outil numérique
+Quand le calcul exact est difficile, on obtient une valeur approchée avec la calculatrice (table de valeurs, intersection de deux courbes), un tableur ou un programme Python. Par **balayage**, on avance de $0{,}1$ en $0{,}1$ tant que la condition cherchée n’est pas atteinte.
+:::
+
+```python
+def f(x):
+    return x**2 - 2*x - 3
+
+k = 30
+while f(k / 10) < 5:
+    k = k + 1
+print(k / 10)
+```
+
+Le programme affiche `4.0` : en partant de $3$, la première valeur de $x$ au dixième telle que $f(x) \ge 5$ est $4$, et en effet $f(4) = 16 - 8 - 3 = 5$. On compte avec l’entier `k` pour éviter les erreurs d’arrondi de Python sur les nombres décimaux.
+
+## IV. Pour aller plus loin : fonctions paires et impaires
+
+::: remarque Programme de Seconde 2026
+Depuis la rentrée 2026, la parité des fonctions ne figure plus au programme de Seconde : cette partie est un approfondissement.
+:::
 
 ::: definition
 Soit $f$ définie sur un ensemble $D$ symétrique par rapport à $0$ (si $x \in D$, alors $-x \in D$).
@@ -158,14 +211,118 @@ $$(x + 1)(x - 3) \le 0 \iff x \in [-1\,;3]$$
 Ce que confirme la courbe : la parabole est sous l’axe des abscisses entre $-1$ et $3$.
 :::
 
+[IMAGE_4]
+
 ::: attention
 Pour un quotient comme $\frac{x + 1}{x - 3}$, la valeur $3$ est **interdite** (double barre dans le tableau) : elle est toujours exclue de l’ensemble des solutions, même pour une inégalité large.
 :::
 
+## VI. Équations et inéquations quotients
+
+::: propriete Équation quotient
+Un quotient est nul si et seulement si son numérateur est nul **et** son dénominateur n’est pas nul :
+
+$$\frac{A(x)}{B(x)} = 0 \iff A(x) = 0 \text{ et } B(x) \neq 0$$
+:::
+
+::: methode Résoudre $\dfrac{A(x)}{B(x)} = k$
+1. Chercher les valeurs interdites : les solutions de $B(x) = 0$.
+2. Si $k \neq 0$, se ramener à $A(x) = k \times B(x)$, en multipliant les deux membres par $B(x)$, qui n’est pas nul.
+3. Résoudre, puis **éliminer** les solutions qui sont des valeurs interdites.
+:::
+
+::: exemple
+Résoudre $\dfrac{x^2 - 4}{x + 2} = 0$. La valeur interdite est $-2$. Le numérateur $x^2 - 4 = (x - 2)(x + 2)$ s’annule en $2$ et en $-2$ ; on élimine $-2$. Donc $S = \{2\}$.
+:::
+
+::: exemple
+Résoudre $\dfrac{2x + 1}{x - 3} = 1$. La valeur interdite est $3$. Pour $x \neq 3$ :
+
+$$
+\begin{aligned}
+2x + 1 &= x - 3 \\
+x &= -4
+\end{aligned}
+$$
+
+Comme $-4 \neq 3$, $S = \{-4\}$. Contrôle : $\dfrac{-8 + 1}{-4 - 3} = \dfrac{-7}{-7} = 1$.
+:::
+
+::: remarque Équation produit nul
+Un produit est nul si et seulement si l’un de ses facteurs est nul : $A(x) \times B(x) = 0 \iff A(x) = 0$ ou $B(x) = 0$. Par exemple, $(x - 1)(2x + 5) = 0 \iff x = 1$ ou $x = -\dfrac{5}{2}$. Pour un quotient, au contraire, seul le numérateur peut annuler l’expression.
+:::
+
+::: methode Inéquation quotient
+Comme pour un produit : signe du numérateur, signe du dénominateur, règle des signes, puis lecture. La valeur interdite reçoit une **double barre** et n’est jamais solution.
+:::
+
+::: exemple
+Résoudre $\dfrac{x + 1}{x - 3} \ge 0$. Le numérateur s’annule en $-1$, le dénominateur en $3$ (valeur interdite).
+:::
+
+::: tableau
+x : -\infty, -1, 3, +\infty
+x+1 : , -, z, +, t, +,
+x-3 : , -, t, -, z, +,
+Quotient : , +, z, -, d, +,
+:::
+
+Donc $S = {]{-\infty}\,;-1]} \cup {]3\,;+\infty[}$ : $-1$ est inclus (le quotient y vaut $0$), $3$ est exclu (valeur interdite).
+
+## VII. Modéliser une situation par une fonction
+
+::: methode Modéliser
+1. Choisir la variable $x$ (avec son unité) et le **domaine d’étude** imposé par la situation.
+2. Exprimer la grandeur étudiée en fonction de $x$.
+3. Traduire la question par une équation ou une inéquation, la résoudre (graphiquement, puis par le calcul) et conclure **en contexte**.
+:::
+
+::: exemple
+Une salle de sport propose la séance à $8$ €, ou un abonnement de $30$ € par mois plus $3$ € la séance. Pour $x$ séances dans le mois ($x$ entier positif), on paie $f(x) = 8x$ sans abonnement et $g(x) = 3x + 30$ avec. L’abonnement est avantageux lorsque $g(x) \lt f(x)$ :
+
+$$
+\begin{aligned}
+3x + 30 &\lt 8x \\
+30 &\lt 5x \\
+6 &\lt x
+\end{aligned}
+$$
+
+L’abonnement est donc avantageux à partir de $7$ séances dans le mois ; pour $6$ séances, les deux formules coûtent $48$ €.
+:::
+
+::: attention
+- On donne la réponse dans le contexte : unités, valeurs entières si l’on compte des objets.
+- Une lecture graphique reste approchée : on la confirme par le calcul.
+- La formule peut donner des valeurs hors du domaine d’étude (temps négatif, hauteur négative) : elles n’ont pas de sens dans la situation et on les écarte.
+:::
+
+## VIII. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Un nombre peut avoir deux images par une fonction » : **faux**, l’image est unique ; ce sont les antécédents qui peuvent être plusieurs.
+- « Si $f(2) = 5$, alors $2$ est un antécédent de $5$ » : **vrai**, c’est la même information lue dans l’autre sens.
+- « Les solutions de $f(x) = 3$ se lisent sur l’axe des ordonnées » : **faux**, on lit des **abscisses**.
+- « $\dfrac{x - 5}{x + 1} = 0 \iff x = -1$ » : **faux** ; $-1$ est la valeur interdite, la solution est $5$.
+- « $f(x) \le g(x)$ correspond aux points où $\mathcal{C}_f$ est au-dessus de $\mathcal{C}_g$ » : **faux**, c’est au-dessous (ou sur).
+- « Pour une inégalité large, on ferme toujours les crochets » : **faux** en une valeur interdite, toujours exclue.
+:::
+
+::: methode Choisir une méthode de résolution
+- Une courbe est donnée : lecture graphique (droite $y = k$ ou seconde courbe), solutions souvent approchées.
+- Une formule simple : calcul exact (isoler $x$, factoriser, tableau de signes).
+- Une formule compliquée : valeur approchée avec un outil numérique (calculatrice, tableur, Python).
+- Dans tous les cas : ensemble de définition d’abord, vérification à la fin.
+:::
+
 ::: retenir
 - Une image est unique ; un nombre peut avoir aucun, un ou plusieurs antécédents.
+- Ensemble de définition : on exclut les valeurs interdites (dénominateur nul) et l’on tient compte du contexte.
 - $M(a\,;b) \in \mathcal{C}_f \iff b = f(a)$.
 - $f(x) = k$, $f(x) \lt k$, $f(x) = g(x)$, $f(x) \lt g(x)$ : les solutions se lisent sur l’axe des abscisses.
-- Paire : $f(-x) = f(x)$ (symétrie d’axe des ordonnées) ; impaire : $f(-x) = -f(x)$ (symétrie de centre $O$).
+- $\dfrac{A(x)}{B(x)} = 0 \iff A(x) = 0$ et $B(x) \neq 0$ ; une valeur interdite n’est jamais solution.
 - Inéquation : comparer à $0$, factoriser, tableau de signes.
+- Pour aller plus loin : $f$ est paire si $f(-x) = f(x)$, impaire si $f(-x) = -f(x)$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

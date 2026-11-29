@@ -44,3 +44,9 @@ Chaque corrigé : méthode, étapes détaillées (rédaction « On sait que… O
 - Les en-têtes `Image:` des blocs d'exercices sont laissés tels quels (non utilisés par l'import).
 - Le contenu de l'ancien 2505 (preuve de Pythagore par les aires) est passé dans le bloc 2499, pour que les deux « Type brevet » soient en fin de liste (ordre d'affichage = ordre des blocs).
 - Le format de l'épreuve du brevet (20 min sans calculatrice…) a été retiré du cours : il relève de la notion 253 « Sujets type brevet ».
+
+## Reprise des schémas — 17/11 15 h 17
+2 schémas : corrigés 2493 Q3 (trois entiers consécutifs en barres, somme 3(n + 1)) et 2494 Q1 ((x + 3)² en quatre morceaux). Le cours avait déjà ses figures
+
+## Passe finale — 18/11 10 h 22
+erreur fréquente ajoutée (2488) ; méthode + étape (2491 Q5, 2492 Q2, 2495 Q2 et Q4, 2501 Q2, 2503 Q2) ; 169 calculs refaits, tous justes ; 35 schémas conformes

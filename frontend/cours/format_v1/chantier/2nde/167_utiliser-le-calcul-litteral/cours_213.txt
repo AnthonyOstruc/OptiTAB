@@ -2,7 +2,7 @@ Titre: Utiliser le calcul littéral
 
 <!-- optitab:1 -->
 ::: objectifs
-Calculer avec des puissances, des racines carrées et des fractions ; développer et factoriser à l’aide des identités remarquables ; choisir la forme adaptée d’une expression ; résoudre des équations et des inéquations, en particulier à l’aide d’un tableau de signes ; comparer deux quantités.
+Calculer avec des puissances, des racines carrées et des fractions ; développer et factoriser ; exprimer une variable en fonction des autres ; choisir la forme adaptée d’une expression ; résoudre des équations (produit nul, $x^2 = a$) et des inéquations, en particulier à l’aide d’un tableau de signes ; comparer deux quantités par leur différence ou par leur rapport.
 :::
 
 ## I. Puissances entières relatives
@@ -34,6 +34,28 @@ De même, $10^3 \times 10^{-5} = 10^{-2} = 0{,}01$.
 
 ::: attention
 $(-3)^2 = 9$ mais $-3^2 = -9$ : l’exposant ne porte que sur ce qui est juste avant lui. Et $2^3 + 2^4 \neq 2^7$ : les règles concernent les **produits**, jamais les sommes.
+:::
+
+::: exemple Écriture scientifique
+Un nombre décimal non nul s’écrit $a \times 10^n$ avec $1 \le a \lt 10$ et $n$ entier : $0{,}000\,45 = 4{,}5 \times 10^{-4}$ et $382\,000 = 3{,}82 \times 10^5$. Pour calculer, on regroupe les puissances de $10$ : $(3 \times 10^5) \times (2 \times 10^{-3}) = 6 \times 10^{5 - 3}$, soit $6 \times 10^2 = 600$.
+:::
+
+::: methode Première puissance qui dépasse une valeur (algorithme)
+Pour trouver le plus petit entier $n$ tel que $a^n \gt M$ (avec $a \gt 1$), on multiplie par $a$ tant que la puissance ne dépasse pas $M$ :
+:::
+
+```python
+def premiere_puissance(a, M):
+    n = 0
+    p = 1
+    while p <= M:
+        n = n + 1
+        p = p * a
+    return n
+```
+
+::: exemple
+`premiere_puissance(1.05, 2)` renvoie `15` : $1{,}05^{14} \approx 1{,}98 \le 2$ et $1{,}05^{15} \approx 2{,}08 \gt 2$. Un capital placé à $5\,\%$ par an double donc au bout de $15$ ans.
 :::
 
 ## II. Racines carrées
@@ -73,6 +95,8 @@ car $2\sqrt{a}\sqrt{b} \gt 0$. Or deux nombres positifs sont rangés dans le mê
 $\sqrt{9 + 16} = \sqrt{25} = 5$ alors que $\sqrt{9} + \sqrt{16} = 7$ : la racine d’une somme n’est pas la somme des racines.
 :::
 
+[IMAGE_5]
+
 ## III. Fractions et expressions fractionnaires
 
 ::: propriete Règles de calcul
@@ -96,6 +120,24 @@ $$
 &= \frac{3x + 1}{x(x + 1)}
 \end{aligned}
 $$
+:::
+
+::: exemple Somme d’expressions fractionnaires
+Pour $x \neq 0$ et $x \neq -1$, on réduit au même dénominateur $x(x + 1)$ :
+$$
+\begin{aligned}
+\frac{1}{x} + \frac{2}{x + 1} &= \frac{x + 1 + 2x}{x(x + 1)} \\
+&= \frac{3x + 1}{x(x + 1)}
+\end{aligned}
+$$
+:::
+
+::: exemple Facteur commun
+Dans $x(x - 4) + 3(x - 4)$, le facteur $(x - 4)$ est commun aux deux termes : $x(x - 4) + 3(x - 4) = (x - 4)(x + 3)$. L’équation $x(x - 4) + 3(x - 4) = 0$ a donc pour solutions $4$ et $-3$.
+:::
+
+::: remarque Dénominateur sans racine carrée
+On multiplie le numérateur et le dénominateur par la racine : $\dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{\sqrt{2} \times \sqrt{2}} = \dfrac{\sqrt{2}}{2}$. Les deux écritures sont égales ; la seconde est plus facile à estimer, environ $0{,}707$.
 :::
 
 ## IV. Développer, factoriser, choisir la forme
@@ -157,6 +199,10 @@ On isole la variable en appliquant aux deux membres les opérations inverses. Pa
 - avec $3x + 5y = 20$ : $5y = 20 - 3x$, donc $y = \dfrac{20 - 3x}{5}$.
 :::
 
+::: exemple Isoler une variable sous un carré
+Avec l’énergie cinétique $E = \dfrac{1}{2}mv^2$ (pour $m \gt 0$ et $v \gt 0$) : $v^2 = \dfrac{2E}{m}$, donc $v = \sqrt{\dfrac{2E}{m}}$. Avec le volume d’un cylindre $V = \pi r^2 h$ (pour $r \gt 0$) : $h = \dfrac{V}{\pi r^2}$.
+:::
+
 ::: theoreme Équation produit nul
 Un produit est nul si et seulement si l’un au moins de ses facteurs est nul :
 $$A \times B = 0 \iff A = 0 \text{ ou } B = 0$$
@@ -196,6 +242,34 @@ $\dfrac{A}{B} = 0 \iff A = 0$ et $B \neq 0$.
 - On peut ajouter ou soustraire un même nombre aux deux membres d’une inégalité.
 - On peut multiplier ou diviser les deux membres par un même nombre **positif** non nul : le sens est conservé.
 - Si l’on multiplie ou divise par un nombre **négatif** non nul, on **change le sens** de l’inégalité.
+:::
+
+::: propriete Somme d’inégalités
+Si $a \le b$ et $c \le d$, alors $a + c \le b + d$ : on peut additionner membre à membre deux inégalités de même sens.
+:::
+
+::: exemple
+Si $2 \le x \le 3$ et $5 \le y \le 7$, alors $7 \le x + y \le 10$. En revanche, on ne soustrait pas membre à membre : $x - y$ est compris entre $2 - 7 = -5$ et $3 - 5 = -2$.
+:::
+
+::: exemple Encadrer un périmètre
+Un rectangle mesure entre $3{,}1$ et $3{,}2$ m de long et entre $1{,}9$ et $2$ m de large. En additionnant les encadrements, $5 \le L + \ell \le 5{,}2$, puis en multipliant par $2 \gt 0$ : le périmètre est compris entre $10$ m et $10{,}4$ m.
+:::
+
+::: methode Modéliser un problème par une inéquation
+Une location de voiture coûte $30$ € plus $0{,}20$ € par kilomètre (formule A) ou $0{,}50$ € par kilomètre (formule B). Pour $x$ kilomètres, la formule B est la moins chère lorsque
+$$
+\begin{aligned}
+0{,}5x &\le 30 + 0{,}2x \\
+0{,}3x &\le 30 \\
+x &\le 100
+\end{aligned}
+$$
+On conclut en contexte : la formule B est avantageuse jusqu’à $100$ km, la formule A au-delà.
+:::
+
+::: remarque Lien avec les fonctions affines
+Multiplier par $k \gt 0$ conserve l’ordre, car la fonction $x \mapsto kx$ est croissante ; multiplier par $k \lt 0$ inverse l’ordre, car $x \mapsto kx$ est alors décroissante.
 :::
 
 ::: exemple
@@ -246,12 +320,45 @@ $$
 La différence est strictement positive, donc $(x + 3)^2 \gt (x + 2)(x + 4)$.
 :::
 
+::: methode Interpréter une comparaison : variation additive ou multiplicative
+- La **différence** $B - A$ donne une variation **additive** : « $B$ dépasse $A$ de … ».
+- Le **rapport** (ou ratio) $\dfrac{B}{A}$, pour des quantités positives, donne une variation **multiplicative** : « $B$ vaut … fois $A$ », soit une évolution de $\left(\dfrac{B}{A} - 1\right) \times 100\,\%$.
+:::
+
+::: exemple
+Un abonnement passe de $40$ € à $50$ €. Différence : $50 - 40 = 10$, il coûte $10$ € de plus. Rapport : $\dfrac{50}{40} = 1{,}25$, il coûte $1{,}25$ fois plus, soit $25\,\%$ de plus. S’il repasse de $50$ € à $40$ €, le rapport vaut $0{,}8$, soit $20\,\%$ de moins : le même écart de $10$ € ne représente pas le même pourcentage.
+:::
+
+::: exemple Comparer deux nombres positifs par leur rapport
+$A = 2^{10} = 1\,024$ et $B = 10^3 = 1\,000$ : $\dfrac{A}{B} = 1{,}024 \gt 1$, donc $A \gt B$. Le rapport indique aussi que $A$ dépasse $B$ de $2{,}4\,\%$.
+:::
+
+## VII. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « $(a + b)^2 = a^2 + b^2$ » : **faux** ; $(1 + 1)^2 = 4$ et non $2$.
+- « $\sqrt{9 + 16} = \sqrt{9} + \sqrt{16}$ » : **faux** ; $5 \neq 7$.
+- « $2^{-3}$ est un nombre négatif » : **faux** ; $2^{-3} = \dfrac{1}{8} \gt 0$.
+- « Si $x \le 3$, alors $-2x \le -6$ » : **faux** ; le sens change, $-2x \ge -6$.
+- « $x^2 = 9 \iff x = 3$ » : **faux** ; $x = -3$ convient aussi.
+- « Si $A - B \gt 0$, alors $A \gt B$ » : **vrai**, c’est la définition de la comparaison par différence.
+- « $\dfrac{1}{3} + \dfrac{1}{6} = \dfrac{2}{9}$ » : **faux** ; on réduit au même dénominateur, $\dfrac{2}{6} + \dfrac{1}{6} = \dfrac{1}{2}$.
+- « $(2x)^3 = 2x^3$ » : **faux** ; $(2x)^3 = 8x^3$, le facteur $2$ est aussi élevé au cube.
+:::
+
+::: methode Choisir la bonne forme d’une expression
+- Forme développée : calculer des images, additionner des expressions.
+- Forme factorisée : résoudre $f(x) = 0$, étudier un signe.
+- Forme $(x - a)^2 + k$ : trouver un minimum ou un maximum.
+:::
+
 ::: retenir
-- $a^n \times a^m = a^{n+m}$, $a^{-n} = \dfrac{1}{a^n}$ ; $\sqrt{ab} = \sqrt{a}\sqrt{b}$ mais $\sqrt{a + b} \lt \sqrt{a} + \sqrt{b}$ ; $\sqrt{a^2} = \lvert a \rvert$.
+- $a^n \times a^m = a^{n+m}$, $a^{-n} = \dfrac{1}{a^n}$ ; $\sqrt{ab} = \sqrt{a}\sqrt{b}$ mais $\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$ ; $\sqrt{a^2} = \lvert a \rvert$.
 - $(a \pm b)^2 = a^2 \pm 2ab + b^2$ et $(a + b)(a - b) = a^2 - b^2$.
 - Produit nul : l’un des facteurs est nul ; $x^2 = a$ a deux solutions si $a \gt 0$.
-- Multiplier ou diviser par un négatif change le sens d’une inégalité.
+- Multiplier ou diviser par un négatif change le sens d’une inégalité ; on additionne des inégalités de même sens.
 - Signe d’un produit ou d’un quotient : tableau de signes (valeur interdite exclue).
+- Comparer : différence (variation additive) ou rapport (variation multiplicative).
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

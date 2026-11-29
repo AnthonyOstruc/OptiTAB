@@ -431,3 +431,30 @@ def marche(corrige):
 
 FIGURES["marche_enonce"] = marche(False)
 FIGURES["marche_corrige"] = marche(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def differences_voisins():
+    u = [1, 3, 7, 15, 31, 63]
+    L = [r"\begin{tikzpicture}[x=1.15cm,y=10mm]"]
+    for i, v in enumerate(u):
+        L.append(rf"\draw[caseL] ({i},0) rectangle ++(1,0.8);")
+        L.append(rf"\node[val] at ({i}+0.5,0.4) {{{v}}};")
+        L.append(rf"\node[idx] at ({i}+0.5,1.12) {{{i}}};")
+    for i in range(len(u) - 1):
+        x = i + 1
+        L.append(rf"\draw[otGreenDark,line width=.6pt] ({i}+0.5,-0.06) -- ({x},-0.9);")
+        L.append(rf"\draw[otGreenDark,line width=.6pt] ({i}+1.5,-0.06) -- ({x},-0.9);")
+        L.append(rf"\draw[caseV] ({x}-0.4,-1.7) rectangle ({x}+0.4,-0.9);")
+        L.append(rf"\node[val] at ({x},-1.3) {{{u[i + 1] - u[i]}}};")
+        L.append(rf"\node[idxV] at ({x},-2.0) {{{i}}};")
+    L.append(r"\node[nomvar,anchor=east] at (-0.12,0.4) {u =};")
+    L.append(r"\node[lib,anchor=east] at (-0.12,1.12) {indice};")
+    L.append(r"\node[nomvar,anchor=east] at (0.45,-1.3) {d =};")
+    L.append(r"\node[lib,anchor=east] at (0.45,-2.0) {indice $i$};")
+    L.append(r"\node[lib,anchor=north,align=center] at (3,-2.35) {\texttt{d[i] = u[i+1] - u[i]} : $6$ termes donnent $5$ différences,\\donc \texttt{i} parcourt \texttt{range(len(u) - 1)}, de $0$ à $4$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["cours_differences"] = differences_voisins()

@@ -1,0 +1,211 @@
+Titre: Forces et variation de la vitesse
+
+<!-- optitab:1 -->
+::: objectifs
+Construire un vecteur vitesse et un vecteur variation de vitesse à partir d’une chronophotographie ; utiliser la relation approchée $\sum \vec F \approx m\,\dfrac{\Delta \vec v}{\Delta t}$ pour déterminer la variation de vitesse ou la somme des forces ; comprendre le rôle de la masse ; simuler un mouvement avec un programme Python.
+:::
+
+::: prerequis
+- Système, référentiel, trajectoire, vecteur vitesse (programme de Seconde).
+- Principe d’inertie ; forces usuelles : poids, réaction d’un support, tension d’un fil, frottements.
+- Somme et différence de deux vecteurs.
+:::
+
+Une balle lancée retombe, une voiture freine, un satellite tourne autour de la Terre : dans chaque cas, la vitesse change, en valeur ou en direction. En Seconde, le principe d’inertie a montré qu’un objet soumis à des forces qui se compensent garde un mouvement rectiligne uniforme. Ce chapitre va plus loin : il relie la **façon dont la vitesse varie** aux forces qui s’exercent sur le système, puis montre comment un ordinateur peut prévoir un mouvement à partir des forces.
+
+## I. Le vecteur vitesse
+
+::: definition Vecteur vitesse
+Sur une chronophotographie, les positions $M_0$, $M_1$, $M_2$… du point étudié sont enregistrées à intervalles de temps égaux $\tau$. Le vecteur vitesse au point $M_i$ est approximé par :
+$$\vec v_i \approx \dfrac{\overrightarrow{M_{i-1}M_{i+1}}}{2\tau}$$
+Il est tangent à la trajectoire, orienté dans le sens du mouvement, et sa valeur vaut $v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$.
+:::
+
+[IMAGE_1]
+
+::: remarque Le choix du référentiel
+Le vecteur vitesse dépend du référentiel : un passager assis dans un train est immobile dans le référentiel du train, mais se déplace à grande vitesse dans le référentiel terrestre. Dans ce chapitre, sauf indication contraire, les mouvements sont étudiés dans le référentiel terrestre.
+:::
+
+::: methode Construire un vecteur vitesse
+1. **Mesurer** la distance $M_{i-1}M_{i+1}$ sur la figure et la convertir en mètres grâce à l’échelle des distances.
+2. **Calculer** $v_i = \dfrac{M_{i-1}M_{i+1}}{2\tau}$.
+3. **Tracer** le vecteur à partir de $M_i$, parallèle au segment $[M_{i-1}M_{i+1}]$, dans le sens du mouvement, avec l’échelle des vitesses choisie.
+:::
+
+::: exemple La balle lancée
+Sur la chronophotographie ci-dessus, $\tau = 0{,}10$ s et la distance réelle $M_2M_4$ vaut $0{,}636$ m : $v_3 = \dfrac{0{,}636}{0{,}20} = 3{,}18\ \mathrm{m\cdot s^{-1}}$. Le vecteur $\vec v_3$ est presque horizontal : la balle approche du sommet de sa trajectoire.
+:::
+
+::: exemple Un mouvement rectiligne uniforme
+Un palet glisse sur une table à coussin d’air : ses positions sont alignées et régulièrement espacées. Tous ses vecteurs vitesse sont identiques : même direction, même sens, même valeur. C’est le mouvement prévu par le principe d’inertie quand les forces se compensent.
+:::
+
+::: attention
+Erreur fréquente : utiliser la distance $M_iM_{i+1}$ divisée par $2\tau$. On divise la distance $M_{i-1}M_{i+1}$, parcourue en $2\tau$, par $2\tau$ ; ou bien $M_iM_{i+1}$ par $\tau$, mais le vecteur obtenu correspond alors plutôt au milieu de $[M_iM_{i+1}]$.
+:::
+
+## II. Le vecteur variation de vitesse
+
+::: definition Vecteur variation de vitesse
+Entre deux instants proches, le vecteur variation de vitesse est la différence des deux vecteurs vitesse. Au point $M_i$, on utilise :
+$$\Delta \vec v_i = \vec v_{i+1} - \vec v_{i-1}$$
+pendant la durée $\Delta t = 2\tau$.
+:::
+
+::: methode Construire le vecteur $\Delta \vec v$
+1. **Tracer** $\vec v_{i-1}$ et $\vec v_{i+1}$ à partir d’un même point.
+2. **Tracer** le vecteur qui va de l’extrémité de $\vec v_{i-1}$ à l’extrémité de $\vec v_{i+1}$ : c’est $\Delta \vec v_i$.
+3. **Reporter** ce vecteur au point $M_i$ et mesurer sa longueur avec l’échelle des vitesses.
+:::
+
+[IMAGE_2]
+
+::: exemple La balle lancée (suite)
+$\vec v_3$ a pour coordonnées $(3{,}00\ ;\ 1{,}06)$ et $\vec v_5$ a pour coordonnées $(3{,}00\ ;\ -0{,}90)$, en $\mathrm{m\cdot s^{-1}}$. Donc $\Delta \vec v_4 = (0\ ;\ -1{,}96)$ : il est vertical, vers le bas, de valeur $1{,}96\ \mathrm{m\cdot s^{-1}}$ pendant $\Delta t = 0{,}20$ s.
+:::
+
+::: exemple Un freinage en ligne droite
+Une voiture roule en ligne droite et freine : $\vec v_{i+1}$ a la même direction que $\vec v_{i-1}$, mais il est plus court. Le vecteur $\Delta \vec v$ est alors de même direction que la vitesse, et de sens opposé : il pointe vers l’arrière.
+:::
+
+::: attention
+Erreur fréquente : faire partir $\Delta \vec v$ de l’extrémité de $\vec v_{i+1}$. Il part de l’extrémité de $\vec v_{i-1}$, le vecteur le plus ancien, et aboutit à l’extrémité de $\vec v_{i+1}$.
+:::
+
+::: exemple Une balle lancée verticalement
+Une balle est lancée vers le haut à $10\ \mathrm{m\cdot s^{-1}}$. Pendant la montée, $\vec v$ est dirigé vers le haut et $\Delta \vec v$ vers le bas : la vitesse diminue. Au sommet, la vitesse est nulle un bref instant, mais $\Delta \vec v$ n’est pas nul : la balle repart vers le bas, et sa vitesse augmente alors dans le sens de $\Delta \vec v$.
+:::
+
+::: remarque Vitesse constante en valeur
+Un vecteur vitesse peut changer sans que sa valeur change : il suffit que sa direction tourne. Dans un virage pris à vitesse constante, $\Delta \vec v \neq \vec 0$. Le vecteur variation de vitesse n’est nul que si la vitesse garde même valeur, même direction et même sens.
+:::
+
+## III. Forces et variation de vitesse
+
+::: propriete Relation approchée
+Pour un système modélisé par un point matériel de masse $m$, entre deux instants proches séparés de $\Delta t$ :
+$$\sum \vec F \approx m\,\dfrac{\Delta \vec v}{\Delta t}$$
+Le vecteur $\Delta \vec v$ a la même direction et le même sens que la somme des forces $\sum \vec F$.
+:::
+
+::: propriete Conséquences
+- Si $\sum \vec F = \vec 0$, alors $\Delta \vec v = \vec 0$ : le mouvement est rectiligne uniforme ou le système reste immobile (principe d’inertie).
+- Une force dans le sens du mouvement augmente la vitesse ; une force de sens opposé la diminue ; une force perpendiculaire au mouvement en change la direction.
+:::
+
+[IMAGE_3]
+
+::: propriete Le rôle de la masse
+Pour une même somme des forces appliquée pendant la même durée, $\Delta v = \dfrac{\sum F \times \Delta t}{m}$ : plus la masse est grande, plus la variation de vitesse est petite. La masse mesure l’**inertie** du système, sa difficulté à changer de vitesse.
+:::
+
+::: remarque Unités
+$\dfrac{\Delta v}{\Delta t}$ s’exprime en $\mathrm{m\cdot s^{-2}}$ : c’est la variation de vitesse, en $\mathrm{m\cdot s^{-1}}$, par seconde. Comme $1\ \mathrm{N} = 1\ \mathrm{kg\cdot m\cdot s^{-2}}$, la relation $\sum F \approx m\,\dfrac{\Delta v}{\Delta t}$ est homogène : des kilogrammes multipliés par des $\mathrm{m\cdot s^{-2}}$ donnent des newtons.
+:::
+
+::: methode Faire le bilan des forces
+1. **Définir** le système et le référentiel.
+2. **Lister** les forces : actions à distance (poids) et actions de contact (support, fil, air, frottements).
+3. **Représenter** chaque force par un vecteur appliqué au système, puis construire leur somme.
+4. **Comparer** la direction et le sens de cette somme à ceux de $\Delta \vec v$.
+:::
+
+::: exemple La chute libre
+Une balle qui ne subit que son poids vérifie $m\,\dfrac{\Delta \vec v}{\Delta t} = m\,\vec g$, donc $\dfrac{\Delta \vec v}{\Delta t} = \vec g$ : le vecteur $\Delta \vec v$ est vertical, vers le bas, et la vitesse verticale augmente de $9{,}8\ \mathrm{m\cdot s^{-1}}$ par seconde, quelle que soit la masse. C’est bien ce que montre la chronophotographie : $\dfrac{1{,}96}{0{,}20} = 9{,}8\ \mathrm{m\cdot s^{-2}}$.
+:::
+
+::: remarque Tous les corps tombent de la même façon
+Dans le vide, une plume et une bille lâchées ensemble arrivent en même temps : la bille, plus massive, subit un poids plus grand, mais elle a aussi plus d’inertie ; les deux effets se compensent exactement, et $\dfrac{\Delta \vec v}{\Delta t} = \vec g$ pour les deux. Dans l’air, la plume est freinée bien davantage par les frottements.
+:::
+
+::: exemple Un cycliste qui freine
+Un cycliste et son vélo ($m = 80$ kg) passent de $8{,}0$ à $2{,}0\ \mathrm{m\cdot s^{-1}}$ en $3{,}0$ s en ligne droite. $\Delta v = -6{,}0\ \mathrm{m\cdot s^{-1}}$, donc la somme des forces vaut $\sum F = 80 \times \dfrac{6{,}0}{3{,}0} = 1{,}6 \times 10^{2}$ N, dirigée vers l’arrière.
+:::
+
+::: exemple Le décollage d’une fusée
+Une fusée de masse $m = 5{,}0 \times 10^{5}$ kg subit une poussée verticale de $7{,}5 \times 10^{6}$ N et son poids, $m g = 4{,}9 \times 10^{6}$ N. La somme des forces vaut $2{,}6 \times 10^{6}$ N, vers le haut : $\dfrac{\Delta v}{\Delta t} = \dfrac{2{,}6 \times 10^{6}}{5{,}0 \times 10^{5}} = 5{,}2\ \mathrm{m\cdot s^{-2}}$. Chaque seconde, sa vitesse verticale augmente de $5{,}2\ \mathrm{m\cdot s^{-1}}$.
+:::
+
+::: exemple Deux masses, une même force
+On pousse avec la même force de $100$ N, pendant $0{,}50$ s, un chariot vide de $25$ kg puis un chariot chargé de $50$ kg. Le premier gagne $\dfrac{100 \times 0{,}50}{25} = 2{,}0\ \mathrm{m\cdot s^{-1}}$, le second seulement $1{,}0\ \mathrm{m\cdot s^{-1}}$ : doubler la masse divise par deux la variation de vitesse.
+:::
+
+::: exemple Le mouvement circulaire uniforme
+Sur un cercle parcouru à vitesse constante, le vecteur $\Delta \vec v$ est dirigé vers le centre : la somme des forces l’est aussi. Pour un satellite, c’est la force de gravitation exercée par la Terre ; pour une pierre tournant au bout d’une ficelle, c’est la tension de la ficelle.
+:::
+
+[IMAGE_4]
+
+::: exemple Dans un ascenseur
+Un ascenseur de $800$ kg, occupants compris, démarre vers le haut et passe de $0$ à $2{,}0\ \mathrm{m\cdot s^{-1}}$ en $2{,}0$ s. La somme des forces vaut $800 \times \dfrac{2{,}0}{2{,}0} = 800$ N, vers le haut : la tension du câble dépasse le poids, $7{,}8 \times 10^{3}$ N, de $800$ N. Une fois la vitesse constante atteinte, tension et poids se compensent.
+:::
+
+::: remarque Lire une variation de vitesse sur un graphique
+Pour un mouvement rectiligne, le graphique de la valeur de la vitesse en fonction du temps renseigne sur la somme des forces : une portion croissante signale une force dans le sens du mouvement, une portion horizontale des forces qui se compensent, une portion décroissante une force opposée au mouvement.
+:::
+
+::: methode Exploiter la relation approchée
+1. **Construire** $\Delta \vec v$ à partir de la chronophotographie, ou le calculer à partir de deux vitesses.
+2. **En déduire** la somme des forces : $\sum \vec F \approx m\,\dfrac{\Delta \vec v}{\Delta t}$, de même direction et de même sens que $\Delta \vec v$.
+3. **Ou, inversement**, prévoir la vitesse à l’instant suivant : $\vec v(t + \Delta t) \approx \vec v(t) + \dfrac{\sum \vec F}{m}\,\Delta t$.
+:::
+
+::: attention
+Erreur fréquente : penser que la force a toujours le sens de la vitesse. Pour une balle lancée vers le haut et en avant, la vitesse est oblique, mais la seule force, le poids, est verticale : c’est $\Delta \vec v$, et non $\vec v$, qui a la direction de la force.
+:::
+
+::: attention
+Erreur fréquente : conclure qu’un objet immobile ne subit aucune force. Un livre posé sur une table subit son poids et la réaction de la table : ces forces existent, mais leur somme est nulle, d’où $\Delta \vec v = \vec 0$.
+:::
+
+## IV. Simuler un mouvement
+
+::: propriete Méthode pas à pas
+En connaissant la vitesse et la position à un instant, la relation approchée permet de calculer la vitesse puis la position un court instant $\Delta t$ plus tard, et ainsi de suite : c’est une **simulation**. Pour une chute verticale sans frottements, sur un axe vertical orienté vers le haut :
+- $v(t + \Delta t) = v(t) - g\,\Delta t$ ;
+- $z(t + \Delta t) = z(t) + v(t + \Delta t)\,\Delta t$.
+:::
+
+::: methode Lire un programme de simulation
+1. **Repérer** les grandeurs initiales : vitesse, position, instant de départ.
+2. **Repérer** la boucle : chaque tour représente une durée $\Delta t$ ; on y met à jour la vitesse grâce aux forces, puis la position grâce à la vitesse.
+3. **Repérer** la condition d’arrêt, ici l’arrivée au sol, et ce qui est affiché.
+:::
+
+### Simuler une chute avec Python
+
+Le programme suivant simule la chute d’une balle lâchée sans vitesse de $20$ m de hauteur, avec $\Delta t = 0{,}1$ s, et affiche la durée de la chute et la vitesse à l’arrivée.
+
+```python
+g, dt = 9.8, 0.1
+v, z, t = 0.0, 20.0, 0.0
+while z > 0:
+    v = v - g * dt
+    z = z + v * dt
+    t = t + dt
+print(round(t, 1), round(v, 1))
+```
+
+```console
+2.0 -19.6
+```
+
+La balle met environ $2{,}0$ s pour tomber et arrive à $19{,}6\ \mathrm{m\cdot s^{-1}}$ vers le bas (signe moins). La valeur exacte de la durée, $2{,}02$ s, est retrouvée de mieux en mieux quand on diminue $\Delta t$.
+
+::: remarque Pourquoi diminuer $\Delta t$
+La relation $\sum \vec F \approx m\,\dfrac{\Delta \vec v}{\Delta t}$ n’est qu’approchée : elle devient d’autant plus exacte que $\Delta t$ est petit. Une simulation avec un pas plus petit demande plus de calculs, mais suit mieux le mouvement réel. Les simulations des trajectoires de satellites ou des jeux vidéo reposent sur ce principe, avec des pas de temps très courts.
+:::
+
+::: remarque Avec des frottements
+Pour une chute réelle, on ajoute la force de frottement de l’air, opposée à la vitesse et d’autant plus grande que la vitesse est grande. Dans la boucle, la mise à jour de la vitesse devient $v \leftarrow v + \dfrac{-m g + f}{m}\,\Delta t$ : la vitesse finit par se stabiliser quand le frottement compense le poids.
+:::
+
+::: retenir
+- Vecteur vitesse : $\vec v_i \approx \overrightarrow{M_{i-1}M_{i+1}}/(2\tau)$, tangent à la trajectoire.
+- Vecteur variation de vitesse : $\Delta \vec v_i = \vec v_{i+1} - \vec v_{i-1}$, pendant $\Delta t = 2\tau$.
+- Relation approchée : $\sum \vec F \approx m\,\Delta \vec v / \Delta t$ ; $\Delta \vec v$ a la direction et le sens de la somme des forces.
+- $\sum \vec F = \vec 0$ : vitesse constante ; plus la masse est grande, plus la vitesse est difficile à modifier.
+- Chute libre : $\Delta \vec v / \Delta t = \vec g$, vertical vers le bas, $9{,}8\ \mathrm{m\cdot s^{-2}}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

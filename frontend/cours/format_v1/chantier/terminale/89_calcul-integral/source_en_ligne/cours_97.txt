@@ -1,8 +1,8 @@
-Titre: Le calcul intégral
+Titre: Calcul intégral
 
 <!-- optitab:1 -->
 ::: objectifs
-Interpréter une intégrale comme une aire, la calculer à l’aide d’une primitive, utiliser ses propriétés (linéarité, Chasles, positivité, croissance), calculer une aire entre deux courbes et une valeur moyenne, intégrer par parties, encadrer une intégrale et l’approcher par la méthode des rectangles.
+Interpréter une intégrale comme une aire, la calculer à l’aide d’une primitive, utiliser ses propriétés (linéarité, Chasles, positivité, croissance), calculer une aire entre deux courbes et une valeur moyenne, intégrer par parties, encadrer une intégrale, étudier une suite d’intégrales et approcher une intégrale par la méthode des rectangles.
 :::
 
 ::: prerequis
@@ -65,7 +65,7 @@ On calcule $F(b) - F(a)$, dans cet ordre : la borne du haut moins la borne du ba
 ::: propriete
 Soit $f$ et $g$ continues sur un intervalle $I$, $a$, $b$, $c$ des réels de $I$ et $\lambda$ un réel.
 - **Linéarité :** $\displaystyle\int_a^b \big(f(x) + g(x)\big)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_a^b g(x)\,\mathrm{d}x$ et $\displaystyle\int_a^b \lambda f(x)\,\mathrm{d}x = \lambda\int_a^b f(x)\,\mathrm{d}x$.
-- **Relation de Chasles :** $\displaystyle\int_a^c f(x)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_b^c f(x)\,\mathrm{d}x$ ; en particulier $\displaystyle\int_a^a f(x)\,\mathrm{d}x = 0$ et $\displaystyle\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$.
+- **Relation de Chasles :** $\displaystyle\int_a^c f(x)\,\mathrm{d}x = \int_a^b f(x)\,\mathrm{d}x + \int_b^c f(x)\,\mathrm{d}x$. En particulier, $\displaystyle\int_a^a f(x)\,\mathrm{d}x = 0$ et $\displaystyle\int_b^a f(x)\,\mathrm{d}x = -\int_a^b f(x)\,\mathrm{d}x$.
 - **Positivité :** si $a \le b$ et $f \ge 0$ sur $[a\,;b]$, alors $\displaystyle\int_a^b f(x)\,\mathrm{d}x \ge 0$.
 - **Croissance :** si $a \le b$ et $f \le g$ sur $[a\,;b]$, alors $\displaystyle\int_a^b f(x)\,\mathrm{d}x \le \int_a^b g(x)\,\mathrm{d}x$.
 :::
@@ -76,11 +76,31 @@ $$1 - x^2 \le e^{-x^2} \le 1$$
 Par croissance de l’intégrale ($0 \le 1$) :
 $$\int_0^1 (1 - x^2)\,\mathrm{d}x \le \int_0^1 e^{-x^2}\,\mathrm{d}x \le \int_0^1 1\,\mathrm{d}x$$
 d’où $\displaystyle\frac{2}{3} \le \int_0^1 e^{-x^2}\,\mathrm{d}x \le 1$.
+
+Sur la figure, l’aire colorée sous la courbe de $x \mapsto e^{-x^2}$ est comprise entre l’aire sous la parabole $y = 1 - x^2$ et celle du carré de côté $1$.
 :::
+
+[IMAGE_3]
 
 ::: attention
 On n’intègre une inégalité que si les bornes sont dans l’ordre croissant ($a \le b$).
 :::
+
+::: methode Étudier une suite d’intégrales
+Pour une suite définie par $I_n = \displaystyle\int_a^b f_n(x)\,\mathrm{d}x$ (avec $a \le b$) :
+1. **Sens de variation :** comparer $f_{n+1}(x)$ et $f_n(x)$ sur $[a\,;b]$, puis intégrer l’inégalité (croissance de l’intégrale).
+2. **Limite :** encadrer $f_n(x)$ par deux fonctions dont on sait calculer l’intégrale, intégrer, puis conclure avec le théorème des gendarmes.
+:::
+
+::: exemple
+Pour tout entier $n \ge 1$, on pose $I_n = \displaystyle\int_0^1 \frac{x^n}{1 + x}\,\mathrm{d}x$.
+- Pour $x$ dans $[0\,;1]$, $x^{n+1} \le x^n$ et $1 + x \gt 0$, donc $\dfrac{x^{n+1}}{1 + x} \le \dfrac{x^n}{1 + x}$ : en intégrant, $I_{n+1} \le I_n$. La suite $(I_n)$ est décroissante.
+- Pour $x$ dans $[0\,;1]$, $1 + x \ge 1$, donc $0 \le \dfrac{x^n}{1 + x} \le x^n$. En intégrant :
+$$0 \le I_n \le \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}$$
+Comme $\dfrac{1}{n + 1}$ tend vers $0$, le théorème des gendarmes donne $\lim\limits_{n \to +\infty} I_n = 0$.
+:::
+
+[IMAGE_4]
 
 ## IV. Aires
 
@@ -88,10 +108,11 @@ On n’intègre une inégalité que si les bornes sont dans l’ordre croissant 
 L’intégrale est une **aire algébrique** : les parties du domaine situées au-dessus de l’axe des abscisses comptent positivement, celles situées en dessous comptent négativement. Si $f \le 0$ sur $[a\,;b]$, l’aire du domaine vaut $\displaystyle -\int_a^b f(x)\,\mathrm{d}x$ u.a.
 :::
 
-[IMAGE_3]
+[IMAGE_5]
 
 ::: exemple
-$\displaystyle\int_0^{2\pi} \sin x\,\mathrm{d}x = \big[-\cos x\big]_0^{2\pi} = -1 + 1 = 0$, alors que l’aire colorée vaut $2 + 2 = 4$ u.a. : les deux arches se compensent dans l’intégrale.
+$$\int_0^{2\pi} \sin x\,\mathrm{d}x = \big[-\cos x\big]_0^{2\pi} = -1 + 1 = 0$$
+alors que l’aire colorée vaut $2 + 2 = 4$ u.a. : les deux arches se compensent dans l’intégrale.
 :::
 
 ::: propriete Aire entre deux courbes
@@ -99,7 +120,7 @@ Si $f$ et $g$ sont continues et $g \le f$ sur $[a\,;b]$, l’aire du domaine com
 $$\int_a^b \big(f(x) - g(x)\big)\,\mathrm{d}x \text{ u.a.}$$
 :::
 
-[IMAGE_4]
+[IMAGE_6]
 
 ::: exemple
 Sur $[0\,;1]$, $x - x^2 = x(1 - x) \ge 0$, donc la droite $y = x$ est au-dessus de la parabole $y = x^2$ :
@@ -126,7 +147,7 @@ $$\mu = \frac{1}{b - a}\int_a^b f(x)\,\mathrm{d}x$$
 Si $f$ est positive, le rectangle de base $[a\,;b]$ et de hauteur $\mu$ a la même aire que le domaine situé sous la courbe.
 :::
 
-[IMAGE_5]
+[IMAGE_7]
 
 ::: exemple
 Pour $f(x) = x^2$ sur $[0\,;3]$ :
@@ -165,6 +186,19 @@ $$
 $$
 :::
 
+::: remarque Interprétation graphique
+Avec $u(x) = \ln x$ et $v'(x) = 1$ ($v(x) = x$) sur $[1\,;e]$, la formule s’écrit
+$$
+\begin{aligned}
+\int_1^e \ln x\,\mathrm{d}x &= \big[x\ln x\big]_1^e - \int_1^e \frac{1}{x} \times x\,\mathrm{d}x \\
+&= e - (e - 1) = 1
+\end{aligned}
+$$
+Sur la figure, le rectangle de largeur $e$ et de hauteur $1$ a pour aire $e = \big[x\ln x\big]_1^e$. La courbe de $\ln$ le partage en deux domaines : $\mathcal{A}_1$, sous la courbe, est l’intégrale cherchée ; $\mathcal{A}_2$, à gauche de la courbe, est le symétrique par rapport à la droite $y = x$ du domaine situé sous la courbe de $\exp$ entre $0$ et $1$, donc $\mathcal{A}_2 = \displaystyle\int_0^1 e^x\,\mathrm{d}x = e - 1$. On retrouve $\mathcal{A}_1 = e - (e - 1) = 1$ : le terme retranché dans la formule est l’aire $\mathcal{A}_2$.
+:::
+
+[IMAGE_8]
+
 ::: attention
 Ne pas oublier le crochet $\big[u(x)\,v(x)\big]_a^b$, ni le signe « $-$ » devant la seconde intégrale.
 :::
@@ -173,7 +207,7 @@ Ne pas oublier le crochet $\big[u(x)\,v(x)\big]_a^b$, ni le signe « $-$ » deva
 
 On partage $[a\,;b]$ en $n$ intervalles de même largeur $h = \frac{b - a}{n}$ et on additionne les aires des rectangles construits sur chacun d’eux. Si $f$ est croissante, les rectangles dont la hauteur est la valeur de $f$ à **gauche** de chaque intervalle donnent une valeur approchée **par défaut** de l’intégrale ; ceux dont la hauteur est la valeur à **droite** donnent une valeur approchée **par excès**. L’encadrement se resserre quand $n$ augmente.
 
-[IMAGE_6]
+[IMAGE_9]
 
 ::: exemple
 Pour $f(x) = x^2$ sur $[0\,;2]$ avec $n = 8$ ($h = 0{,}25$) :
@@ -195,7 +229,7 @@ Avec $f(x) = x^2$, $a = 0$, $b = 2$ et $n = 100$, elle renvoie $2{,}6268$, proch
 
 ::: retenir
 - $\displaystyle\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$ pour toute primitive $F$ de $f$ ; $x \mapsto \int_a^x f(t)\,\mathrm{d}t$ est la primitive de $f$ qui s’annule en $a$.
-- Linéarité, relation de Chasles, positivité et croissance (bornes dans l’ordre croissant).
+- Linéarité, relation de Chasles, positivité et croissance (bornes dans l’ordre croissant) : elles servent à encadrer une intégrale et à étudier une suite d’intégrales.
 - Une intégrale est une aire algébrique ; une aire se calcule après l’étude du signe de $f$ (ou de $f - g$).
 - Valeur moyenne : $\displaystyle\mu = \frac{1}{b - a}\int_a^b f(x)\,\mathrm{d}x$.
 - Intégration par parties : $\displaystyle\int_a^b uv' = \big[uv\big]_a^b - \int_a^b u'v$.

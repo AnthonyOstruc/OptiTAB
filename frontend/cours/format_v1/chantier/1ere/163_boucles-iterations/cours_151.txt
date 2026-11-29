@@ -2,7 +2,7 @@ Titre: Algorithmes du programme de Première
 
 <!-- optitab:1 -->
 ::: objectifs
-Écrire, lire et utiliser en Python les algorithmes du programme de Première : terme, somme et seuil d'une suite ; tableau de valeurs et balayage ; coefficients directeurs de sécantes ; méthode d'Euler et valeur approchée de $e$ ; approximation de $\pi$ ; simulation d'expériences aléatoires, fréquence et moyenne d'un échantillon.
+Écrire, lire et utiliser en Python les algorithmes du programme de Première : terme, somme et seuil d'une suite ; tableau de valeurs et balayage ; coefficients directeurs de sécantes, méthode de Newton ; méthode d'Euler et valeur approchée de $e$ ; approximation de $\pi$ ; simulation d'expériences aléatoires, fréquence et moyenne d'un échantillon, méthode de Monte-Carlo.
 :::
 
 ::: prerequis
@@ -250,6 +250,8 @@ La fonction `round(x, 6)` arrondit à $10^{-6}$ : elle efface les erreurs d'arro
 **Vérification :** le discriminant de $x^2 - 4x + 1$ vaut $\Delta = 12$, d'où la solution $x_1 = 2 - \sqrt{3} \approx 0{,}2679$, qui appartient bien à $[0{,}267\,;0{,}268]$.
 :::
 
+[IMAGE_7]
+
 ## IV. Dérivation : coefficients directeurs des sécantes
 
 Le coefficient directeur de la sécante qui passe par les points de la courbe d'abscisses $x$ et $x + h$ est le taux de variation
@@ -284,6 +286,37 @@ $$\frac{(x + h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h$$
 
 Chaque valeur dépasse $f'(x) = 2x$ de $h = 0{,}1$ : plus le pas est petit, plus la liste est proche des nombres dérivés.
 :::
+
+[IMAGE_8]
+
+::: methode Méthode de Newton (cas favorables)
+Pour approcher une solution $\alpha$ de $f(x) = 0$, on part d’une valeur $x_0$ proche de $\alpha$ et l’on remplace la courbe par sa tangente : elle coupe l’axe des abscisses au point d’abscisse $x_0 - \dfrac{f(x_0)}{f'(x_0)}$ (chapitre « Dérivation »). On répète l’opération : à chaque tour, `x` devient `x - f(x) / fp(x)`, où `fp` est la dérivée. Dans les cas favorables (pas de tangente horizontale près de $\alpha$), quelques tours suffisent pour obtenir de nombreuses décimales.
+:::
+
+::: exemple Approcher $\sqrt{2}$
+Avec $f(x) = x^2 - 2$ et $f'(x) = 2x$, en partant de $x_0 = 3$ :
+
+```python
+def newton(x, n):
+    for k in range(n):
+        x = x - (x**2 - 2) / (2*x)
+    return x
+
+for n in range(1, 5):
+    print(n, newton(3, n))
+```
+
+```console
+1 1.8333333333333333
+2 1.4621212121212122
+3 1.4149984298948028
+4 1.4142137800471977
+```
+
+Après $4$ tours, on a déjà $\sqrt{2} \approx 1{,}414214$. Un balayage au pas de $0{,}01$ à partir de $1$ demande une quarantaine de calculs pour obtenir seulement $1{,}41 \lt \sqrt{2} \lt 1{,}42$.
+:::
+
+[IMAGE_9]
 
 ## V. Fonction exponentielle
 
@@ -576,6 +609,33 @@ print(c / N)
 La fréquence observée est proche de la probabilité $0{,}4$.
 :::
 
+### 5. Méthode de Monte-Carlo
+
+::: methode Estimer une aire avec des points au hasard
+On tire $n$ points $M(x\,;y)$ au hasard dans le carré de côté $1$ : `x = random()` et `y = random()`. La probabilité que $M$ tombe dans une zone du carré est égale à l’aire de cette zone : la **fréquence** des points tombés dans la zone en donne une valeur approchée, d’autant meilleure que $n$ est grand.
+:::
+
+::: exemple Estimer le nombre $\pi$
+$M$ est dans le quart de disque de centre $O$ et de rayon $1$, d’aire $\frac{\pi}{4}$, lorsque $x^2 + y^2 \le 1$. On multiplie donc la fréquence par $4$.
+
+```python
+from random import random
+
+def estime_pi(n):
+    nb = 0
+    for k in range(n):
+        x = random()
+        y = random()
+        if x**2 + y**2 <= 1:
+            nb = nb + 1
+    return 4 * nb / n
+```
+
+`estime_pi(100000)` renvoie une valeur proche de $3{,}14$, un peu différente à chaque exécution. De la même façon, la condition `y <= x**2` permet d’estimer l’aire sous la parabole $y = x^2$ (environ $0{,}33$).
+:::
+
+[IMAGE_10]
+
 ## VIII. Bilan
 
 | Partie du programme | Algorithme | Structure |
@@ -584,9 +644,11 @@ La fréquence observée est proche de la probabilité $0{,}4$.
 | Suites | seuil | `while` (condition contraire) |
 | Second degré, fonctions | tableau de valeurs, balayage | `for`, `while` |
 | Dérivation | coefficients directeurs des sécantes | `for` |
+| Dérivation | méthode de Newton | `for` |
 | Exponentielle | méthode d'Euler, valeur approchée de $e$ | `for` |
 | Trigonométrie | approximation de $\pi$ (Archimède) | `for` |
 | Probabilités | fréquence, moyenne, deux épreuves | `for` et `random` |
+| Probabilités | méthode de Monte-Carlo (aire, $\pi$) | `for` et `random` |
 
 ::: attention Pièges fréquents
 - `range(n)` va de $0$ à $n-1$ : la somme $u_0 + \dots + u_n$ demande `range(n + 1)`.
@@ -604,6 +666,7 @@ La fréquence observée est proche de la probabilité $0{,}4$.
 - Sécantes : $\dfrac{f(x + h) - f(x)}{h}$ tend vers $f'(x)$ quand $h$ tend vers $0$.
 - Euler : $y \leftarrow y + h\,y$ ; $\left(1 + \dfrac{1}{n}\right)^n$ tend vers $e$.
 - Simulation : `random() < p` réalise un événement de probabilité $p$ ; fréquence $= \dfrac{c}{N}$.
+- Newton : `x = x - f(x) / fp(x)` à chaque tour ; Monte-Carlo : la fréquence des points tombés dans une zone du carré de côté $1$ approche l’aire de la zone.
 
-Fiche de synthèse dans l'onglet Fiches !
+Fiche de synthèse dans l’onglet Fiches !
 :::

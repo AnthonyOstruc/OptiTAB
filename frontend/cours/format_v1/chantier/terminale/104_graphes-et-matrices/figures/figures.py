@@ -465,3 +465,94 @@ FIGURES["n3_convergence"] = r"""
   \node[note,anchor=north west,text=otGreenDark] at (axis cs:9,16.2) {$b_n$ (Lille)};
 \end{axis}
 \end{tikzpicture}"""
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def coefficient_aij():
+    A = [[1, 2, 3], [4, 5, 6]]
+    w, h = 1.0, .8
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    s.append(r"\fill[otNavy!10] (0,%.2f) rectangle (%.2f,%.2f);" % (-2 * h, 3 * w, -h))
+    s.append(r"\fill[otOrange!14] (%.2f,%.2f) rectangle (%.2f,0);" % (2 * w, -2 * h, 3 * w))
+    s.append(r"\fill[otGreen!35] (%.2f,%.2f) rectangle (%.2f,%.2f);" % (2 * w, -2 * h, 3 * w, -h))
+    for i in range(2):
+        for j in range(3):
+            v = A[i][j]
+            c = "otGreenDark" if (i, j) == (1, 2) else "otInk"
+            s.append(r"\node[text=%s] at (%.2f,%.2f) {$%d$};" % (c, (j + .5) * w, -(i + .5) * h, v))
+    s.append(r"\draw[otMuted,line width=.9pt] (.12,.08) -- (-.05,.08) -- (-.05,%.2f) -- (.12,%.2f);" % (-2 * h - .08, -2 * h - .08))
+    s.append(r"\draw[otMuted,line width=.9pt] (%.2f,.08) -- (%.2f,.08) -- (%.2f,%.2f) -- (%.2f,%.2f);" % (3 * w - .12, 3 * w + .05, 3 * w + .05, -2 * h - .08, 3 * w - .12, -2 * h - .08))
+    s.append(r"\node[anchor=east,text=otNavy] at (-.35,%.2f) {ligne $1$};" % (-.5 * h))
+    s.append(r"\node[anchor=east,text=otNavy] at (-.35,%.2f) {ligne $i = 2$};" % (-1.5 * h))
+    for j in range(3):
+        lab = r"$j = 3$" if j == 2 else r"$%d$" % (j + 1)
+        c = "otOrange!85!black" if j == 2 else "otMuted"
+        s.append(r"\node[anchor=south,text=%s] at (%.2f,.2) {%s};" % (c, (j + .5) * w, lab))
+    s.append(r"\node[anchor=south east,text=otMuted] at (-.35,.2) {colonne};")
+    s.append(r"\draw[-{Stealth[length=2mm]},otGreenDark,line width=.8pt] (%.2f,%.2f) -- (%.2f,%.2f);" % (3 * w + .3, -1.5 * h, 3 * w + .95, -1.5 * h))
+    s.append(r"\node[anchor=west,text=otGreenDark] at (%.2f,%.2f) {$a_{23} = 6$};" % (3 * w + 1.0, -1.5 * h))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,%.2f) {$A$ est de taille $2 \times 3$ : $2$ lignes, $3$ colonnes\\$a_{ij}$ : d'abord la ligne $i$, puis la colonne $j$};" % (1.5 * w, -2 * h - .35))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def chaine_un():
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    noms = [r"U_0", r"U_1", r"U_2", r"U_3", r"\cdots", r"U_n"]
+    for k, n in enumerate(noms):
+        x = 1.62 * k
+        if n == r"\cdots":
+            s.append(r"\node[text=otNavy] at (%.2f,0) {$\cdots$};" % x)
+        else:
+            fond = "otGreen!15" if k in (0, 5) else "otNavy!8"
+            bord = "otGreenDark" if k in (0, 5) else "otNavy"
+            s.append(r"\node[draw=%s,fill=%s,text=%s,line width=.8pt,rounded corners=3pt,minimum width=.95cm,minimum height=.7cm] at (%.2f,0) {$%s$};" % (bord, fond, bord, x, n))
+        if k < 5:
+            s.append(r"\draw[-{Stealth[length=2.2mm]},otOrange!85!black,line width=.8pt] (%.2f,0) -- (%.2f,0);" % (x + .56, x + 1.06))
+            s.append(r"\node[anchor=south,text=otOrange!85!black] at (%.2f,.12) {$\times A$};" % (x + .81))
+    s.append(r"\draw[-{Stealth[length=2.4mm]},otGreenDark,line width=.9pt] (0,-.42) to[out=-25,in=-155] node[midway,below,text=otGreenDark] {$n$ fois $\times A$ : $U_n = A^n U_0$} (%.2f,-.42);" % (1.62 * 5))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_coefficient_aij"] = coefficient_aij()
+FIGURES["cours_chaine_un"] = chaine_un()
+
+
+# ------------------------------------------------------------------ 26/11 : figures nouvelles f104_* (corrigés sans schéma)
+def determinants():
+    """Déterminants de A = (3 2 ; 1 4) et C = (2 1 ; 4 2) : produit des diagonales."""
+    assert 3 * 4 - 2 * 1 == 10 and 2 * 2 - 1 * 4 == 0
+    s = [r"\begin{tikzpicture}"]
+    for k, (nom, (a, b, c, d), res, coul) in enumerate((("A", (3, 2, 1, 4), r"10 \neq 0", "otGreenDark"), ("C", (2, 1, 4, 2), "0", "otOrange!90!black"))):
+        x0 = 4.6 * k
+        s.append(rf"  \node[anchor=east] at ({x0 - 0.35},0) {{${nom} =$}};")
+        s.append(rf"  \matrix ({nom}) [matrix of math nodes, nodes={{coef}}, left delimiter=(, right delimiter=), anchor=west] at ({x0},0) "
+                 rf"{{|[text=otGreenDark]| {a} & |[text=otOrange!90!black]| {b}\\ |[text=otOrange!90!black]| {c} & |[text=otGreenDark]| {d}\\}};")
+        s.append(rf"  \node[anchor=north,text=otInk] at ({x0 + 0.65},-0.75) {{$\det({nom}) = \textcolor{{otGreenDark}}{{{a} \times {d}}} - \textcolor{{otOrange!90!black}}{{{b} \times {c}}}$}};")
+        s.append(rf"  \node[anchor=north,text={coul}] at ({x0 + 0.65},-1.3) {{$= {res}$}};")
+    s.append(r"  \node[anchor=north,text=otInk,align=center] at (2.95,-2.0) {\textcolor{otGreenDark}{diagonale principale} moins \textcolor{otOrange!90!black}{autre diagonale}\\$A$ est inversible, $C$ ne l’est pas};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def motif_puissances(a, b, d, formule):
+    """A^1 … A^4 pour A = (a b ; 0 d) : diagonale en vert, coefficient en haut à droite en orange."""
+    s = [r"\begin{tikzpicture}"]
+    M = [[a, b], [0, d]]
+    P = [[1, 0], [0, 1]]
+    for k in range(1, 5):
+        P = [[sum(P[i][t] * M[t][j] for t in range(2)) for j in range(2)] for i in range(2)]
+        x0 = 2.45 * (k - 1)
+        s.append(rf"  \node[anchor=south,text=otMuted] at ({x0 + 0.65},0.75) {{$A^{k}$}};")
+        s.append(rf"  \matrix (P{k}) [matrix of math nodes, nodes={{coef}}, left delimiter=(, right delimiter=), anchor=west] at ({x0},0) "
+                 rf"{{|[text=otGreenDark]| {P[0][0]} & |[text=otOrange!90!black]| {P[0][1]}\\ 0 & |[text=otGreenDark]| {P[1][1]}\\}};")
+    s.append(rf"  \node[anchor=north,text=otInk,align=center] at (4.2,-0.85) {{{formule}}};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["f104_determinants"] = determinants()
+FIGURES["f104_triangulaire"] = motif_puissances(3, 1, 2, r"\textcolor{otGreenDark}{diagonale : $3^n$ et $2^n$} ; \textcolor{otOrange!90!black}{en haut à droite : $3^n - 2^n$}\\($1$, $5$, $19$, $65$ $=$ $3 - 2$, $9 - 4$, $27 - 8$, $81 - 16$)")
+FIGURES["f104_puissances_2"] = motif_puissances(2, 1, 2, r"\textcolor{otGreenDark}{diagonale : $2^n$} ; \textcolor{otOrange!90!black}{en haut à droite : $n \times 2^{n-1}$}\\($1$, $4$, $12$, $32$ $=$ $1 \times 1$, $2 \times 2$, $3 \times 4$, $4 \times 8$)")
+

@@ -211,8 +211,10 @@ EX1198_Q5 = cercle(
 # =============================================================== 1200 équations
 EX1200_Q1 = cercle(
     R=2.4,
-    avant=seuil_h(0.5) + "\n" + lab(-0.03, 0.53, F("1", "2"), "south east"),
-    points=[(PI / 6, F(r"\pi", "6"), V), (5 * PI / 6, F(r"5\pi", "6"), V)],
+    avant=(seuil_h(0.5, -1.0, 1.0) + "\n" + lab(-0.03, 0.53, F("1", "2"), "south east") + "\n"
+           + lab(0.93, 0.56, F(r"\pi", "6"), "south west", V) + "\n"
+           + lab(-0.93, 0.56, F(r"5\pi", "6"), "south east", V)),
+    points=[(PI / 6, "", V), (5 * PI / 6, "", V)],
 )
 EX1200_Q2 = cercle(
     R=2.4,
@@ -229,9 +231,11 @@ EX1200_Q3 = cercle(
 )
 EX1200_Q4 = cercle(
     R=2.4,
-    avant=(seuil_h(0.5) + "\n" + seuil_h(1, -0.75, 0.75) + "\n"
-           + lab(-0.03, 0.53, F("1", "2"), "south east")),
-    points=[(PI / 6, F(r"\pi", "6"), V), (5 * PI / 6, F(r"5\pi", "6"), V),
+    avant=(seuil_h(0.5, -1.0, 1.0) + "\n" + seuil_h(1, -0.75, 0.75) + "\n"
+           + lab(-0.03, 0.53, F("1", "2"), "south east") + "\n"
+           + lab(0.93, 0.56, F(r"\pi", "6"), "south west", V) + "\n"
+           + lab(-0.93, 0.56, F(r"5\pi", "6"), "south east", V)),
+    points=[(PI / 6, "", V), (5 * PI / 6, "", V),
             (PI / 2, F(r"\pi", "2"), V, "south west", 0.04)],
     J=False,
 )
@@ -611,3 +615,184 @@ XLAB = {
 # sont vides ; sans fond, elles ne laissent plus de petit carré blanc sur la grille ou une courbe.
 for _nom in XLAB:
     FIGURES[_nom] = FIGURES[_nom].replace(r"\begin{axis}[", r"\begin{axis}[xticklabel style={fill=none}, ", 1)
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11) : cours, parties VI et VII
+FIGURES["cours_periodes"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.4cm, height=4cm, xmin=-0.3, xmax=6.9, ymin=-1.35, ymax=1.45,
+  xtick={1.5708,3.1416,4.7124,6.2832}, xticklabels={}, ytick={-1,1}]
+""" + "\n".join(r"  \node[anchor=north,font=\otRegular\fontsize{9}{10}\selectfont,text=otMuted,inner sep=1.3pt] at (axis cs:%s,-1.35) {%s};" % (v, t)
+                for v, t in ((1.5708, r"$\frac{\pi}{2}$"), (3.1416, r"$\pi$"), (4.7124, r"$\frac{3\pi}{2}$"), (6.2832, r"$2\pi$"))) + r"""
+  \addplot[otMuted, line width=1.1pt, domain=0:6.2832, samples=200] {sin(x)};
+  \addplot[courbe, domain=0:6.2832, samples=300] {sin(2*x)};
+  \draw[otGreenDark,line width=0.9pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (axis cs:0,1.25) -- (axis cs:3.1416,1.25);
+  \node[anchor=south,text=otGreenDark,inner sep=1.5pt] at (axis cs:1.5708,1.25) {période $\pi$};
+  \node[anchor=west,text=otNavy,inner sep=1.5pt] at (axis cs:6.35,0.35) {$\sin(2x)$};
+  \node[anchor=west,text=otMuted,inner sep=1.5pt] at (axis cs:6.35,-0.35) {$\sin x$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["cours_sin_inegalite"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=6.4cm, height=4.6cm, xmin=-0.2, xmax=3.6, ymin=-0.25, ymax=3.4,
+  xtick={1,2,3}, ytick={1,2,3}]
+  \addplot[otGreen, line width=1.2pt, domain=0:3.3] {x};
+  \addplot[courbe, domain=0:3.3, samples=200] {sin(x)};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:2.55,2.7) {$y=x$};
+  \node[anchor=north west,text=otNavy,inner sep=1.5pt] at (axis cs:0.95,0.55) {$y=\sin x$};
+\end{axis}
+\end{tikzpicture}"""
+
+
+# ------------------------------------------------------------------ audit du 25/11 : schémas ajoutés aux corrigés
+def _xlab_bas(valeurs, y):
+    """Graduations de l'axe des abscisses posées sous le graphique (les courbes passent des deux côtés de l'axe)."""
+    return "\n".join(r"  \node[anchor=north,font=\otRegular\fontsize{9}{10}\selectfont,text=otMuted,inner sep=1.3pt] at (axis cs:%.4f,%s) {$%s$};"
+                     % (v, y, t) for v, t in valeurs)
+
+
+# 1198 Q1 : 2pi/3 symétrique de pi/3 par rapport à l'axe des ordonnées
+FIGURES["ex1198_q1"] = cercle(
+    R=2.5, ticks=TICKS,
+    avant=(r"\draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] " + _pt(PI / 3) + " -- " + _pt(2 * PI / 3) + ";" "\n"
+           + guides(2 * PI / 3) + "\n"
+           + lab(-0.5, -0.03, F("1", "2", "-"), "north", "otGreenDark") + "\n"
+           + lab(0.03, S3, F(r"\sqrt{3}", "2"), "south west", "otGreenDark")),
+    points=[(PI / 3, F(r"\pi", "3"), N), (2 * PI / 3, F(r"2\pi", "3"), V)],
+    I=False, J=False,
+)
+
+# 1198 Q2 : -pi/4 symétrique de pi/4 par rapport à l'axe des abscisses
+FIGURES["ex1198_q2"] = cercle(
+    R=2.5, ticks=TICKS,
+    avant=(r"\draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] " + _pt(PI / 4) + " -- " + _pt(-PI / 4) + ";" "\n"
+           + guides(-PI / 4) + "\n"
+           + lab(-0.03, -S2, F(r"\sqrt{2}", "2", "-"), "east", "otGreenDark") + "\n"
+           + lab(S2 - 0.04, 0.03, F(r"\sqrt{2}", "2"), "south east", "otGreenDark")),
+    points=[(PI / 4, F(r"\pi", "4"), N), (-PI / 4, F(r"\pi", "4", "-"), V)],
+    I=False, J=False,
+)
+
+# 1198 Q4 : 13pi/3 = pi/3 + 2 tours
+FIGURES["ex1198_q4"] = cercle(
+    R=2.5, ticks=TICKS,
+    avant=(r"\draw[otNavy,line width=0.9pt] (0,0) -- " + _pt(PI / 3) + ";" "\n" + guides(PI / 3) + "\n"
+           + lab(0.5, -0.03, F("1", "2"), "north", "otGreenDark") + "\n"
+           + r"\draw[otGreenDark,line width=0.7pt,-{Stealth[length=1.6mm]}] (0.2,0) arc (0:60:0.2);" "\n"
+           + lab(0.55, -0.98, r"$\dfrac{13\pi}{3} = \dfrac{\pi}{3} + 2 \times 2\pi$", "north west", "otGreenDark")),
+    points=[(PI / 3, r"$M\left(\frac{13\pi}{3}\right) = M\left(\frac{\pi}{3}\right)$", V, "south west", 0.06)],
+    I=False, J=False,
+)
+
+# 1201 Q2 : f(pi - x) = f(x), symétrie par rapport à la droite x = pi/2
+_X0 = 0.35
+_FX0 = math.cos(_X0) ** 2 + math.sin(_X0)
+FIGURES["ex1201_symetrie"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.4cm, height=4cm, xmin=-0.25, xmax=3.5, ymin=-0.3, ymax=1.7,
+  xtick={0.35,1.5708,2.7916,3.1416}, xticklabels={}, ytick={1}]
+""" + _xlab_bas([(_X0, "x"), (PI / 2, r"\frac{\pi}{2}"), (PI - _X0, r"\pi - x")], -0.3) + r"""
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 5pt off 2pt on 1pt off 2pt] (axis cs:1.5708,-0.25) -- (axis cs:1.5708,1.6);
+  \addplot[courbe, domain=0:3.1416, samples=200] {cos(x)^2+sin(x)};
+  \draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] (axis cs:""" + _n(_X0) + "," + _n(_FX0) + r""") -- (axis cs:""" + _n(PI - _X0) + "," + _n(_FX0) + r""");
+  \draw[guide] (axis cs:""" + _n(_X0) + ",0) -- (axis cs:" + _n(_X0) + "," + _n(_FX0) + r""");
+  \draw[guide] (axis cs:""" + _n(PI - _X0) + ",0) -- (axis cs:" + _n(PI - _X0) + "," + _n(_FX0) + r""");
+  \pnt[otGreenDark]{""" + _n(_X0) + "}{" + _n(_FX0) + r"""} \pnt[otGreenDark]{""" + _n(PI - _X0) + "}{" + _n(_FX0) + r"""}
+  \node[anchor=south west,text=otGreenDark,inner sep=1.5pt] at (axis cs:1.62,1.42) {axe $x=\frac{\pi}{2}$};
+  \node[anchor=north,text=otNavy,inner sep=1.5pt] at (axis cs:0.75,0.55) {$\mathcal{C}_f$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1201 Q6 : extremums sur R (motif répété tous les 2 pi)
+FIGURES["ex1201_periodique"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.8cm, height=3.8cm, xmin=-6.6, xmax=12.9, ymin=-1.45, ymax=1.75,
+  xtick={-6.2832,6.2832,12.5664}, xticklabels={}, ytick={-1,1.25}, yticklabels={$-1$,$\frac{5}{4}$}]
+""" + _xlab_bas([(-2 * PI, r"-2\pi"), (2 * PI, r"2\pi"), (4 * PI, r"4\pi")], -1.45) + r"""
+  \draw[otGreenDark,line width=0.8pt,dash pattern=on 4pt off 2.5pt] (axis cs:-6.4,1.25) -- (axis cs:12.7,1.25);
+  \draw[otGreenDark,line width=0.8pt,dash pattern=on 4pt off 2.5pt] (axis cs:-6.4,-1) -- (axis cs:12.7,-1);
+  \addplot[courbe, domain=-6.2832:12.5664, samples=500] {cos(x)^2+sin(x)};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:12.7,1.28) {maximum $\frac{5}{4}$};
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:12.7,-1.03) {minimum $-1$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1202 Q1 : longueurs du trapèze
+def _trapeze_longueurs(theta=1.0):
+    R = 3.0
+    c, s = math.cos(theta), math.sin(theta)
+    L = [r"\begin{tikzpicture}[x=" + str(R) + "cm,y=" + str(R) + "cm,line cap=round,line join=round]",
+         r"\coordinate (O) at (0,0); \coordinate (A) at (-1,0); \coordinate (B) at (1,0);",
+         r"\coordinate (C) at (" + _n(c) + "," + _n(s) + r"); \coordinate (D) at (" + _n(-c) + "," + _n(s) + ");",
+         r"\coordinate (H) at (" + _n(c) + ",0);",
+         r"\fill[otSky] (A) -- (B) -- (C) -- (D) -- cycle;",
+         r"\draw[otMuted,line width=0.6pt] (1,0) arc (0:180:1);",
+         r"\draw[geoTrait] (A) -- (B) -- (C) -- (D) -- cycle;",
+         r"\draw[otGreenDark,line width=1.4pt] (D) -- (C);",
+         r"\draw[otOrange!85!black,line width=1.4pt] (C) -- (H);",
+         r"\angledroit[0.12]{C}{H}{B}",
+         r"\node[anchor=north,inner sep=2pt,text=otGreenDark] at (0," + _n(s - 0.03) + r") {$CD = 2\cos\theta$};",
+         r"\node[anchor=east,inner sep=2pt,text=otOrange!85!black] at (" + _n(c - 0.03) + "," + _n(s / 2) + r") {$CH = \sin\theta$};",
+         r"\node[anchor=north,inner sep=2pt,text=otInk] at (-0.5,-0.04) {$AB = 2$};",
+         r"\node[anchor=north,inner sep=2pt,text=otMuted] at (" + _n(c / 2 + 0.04) + r",-0.2) {$OH = \cos\theta$};"]
+    for nom, anc in (("A", "north east"), ("B", "north west"), ("O", "north"), ("C", "south west"), ("D", "south east"), ("H", "north")):
+        if nom != "H":
+            L.append(r"\fill[otNavy] (" + nom + ") circle (1.8pt);")
+        L.append(r"\node[anchor=" + anc + ",inner sep=2.5pt,text=otInk] at (" + nom + ") {$" + nom + "$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["ex1202_longueurs"] = _trapeze_longueurs()
+
+# 1204 Q1 : cos(3x), période 2pi/3
+FIGURES["ex1204_q1"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.4cm, height=3.8cm, xmin=-0.25, xmax=6.7, ymin=-1.4, ymax=1.6,
+  xtick={2.0944,4.1888,6.2832}, xticklabels={}, ytick={-1,1}]
+""" + _xlab_bas([(2 * PI / 3, r"\frac{2\pi}{3}"), (4 * PI / 3, r"\frac{4\pi}{3}"), (2 * PI, r"2\pi")], -1.4) + r"""
+  \addplot[courbe, domain=0:6.2832, samples=300] {cos(3*x)};
+  \draw[otGreenDark,line width=0.9pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (axis cs:0,1.3) -- (axis cs:2.0944,1.3);
+  \node[anchor=south,text=otGreenDark,inner sep=1.5pt] at (axis cs:1.0472,1.3) {période $\frac{2\pi}{3}$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1204 Q2 : g(x) = x sin x, paire ; h(x) = x + cos x, ni paire ni impaire
+FIGURES["ex1204_g"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.4cm, height=4.4cm, xmin=-7, xmax=7, ymin=-5.4, ymax=4.3,
+  xtick={-6.2832,-3.1416,3.1416,6.2832}, xticklabels={}, ytick={-4,-2,2}]
+""" + _xlab_bas([(-2 * PI, r"-2\pi"), (-PI, r"-\pi"), (PI, r"\pi"), (2 * PI, r"2\pi")], -5.4) + r"""
+  \addplot[courbe, domain=-6.8:6.8, samples=400] {x*sin(x)};
+  \draw[otMuted,line width=0.6pt,dash pattern=on 3pt off 2pt] (axis cs:-1.5708,1.5708) -- (axis cs:1.5708,1.5708);
+  \pnt[otGreenDark]{-1.5708}{1.5708} \pnt[otGreenDark]{1.5708}{1.5708}
+  \node[anchor=north,text=otNavy,inner sep=1.5pt] at (axis cs:0,-1.9) {$y = x\sin x$};
+  \node[anchor=west,text=otGreenDark,inner sep=1.5pt] at (axis cs:0.25,3.3) {axe de symétrie};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["ex1204_h"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otTrig, width=7.4cm, height=4.2cm, xmin=-4.2, xmax=4.4, ymin=-4.6, ymax=4.2,
+  xtick={-3.1416,3.1416}, xticklabels={}, ytick={-4,-2,2,4}]
+""" + _xlab_bas([(-PI, r"-\pi"), (PI, r"\pi")], -4.6) + r"""
+  \addplot[courbe, domain=-4:4, samples=300] {x+cos(x)};
+  \pnt[otOrange!85!black]{3.1416}{2.1416} \pnt[otOrange!85!black]{-3.1416}{-4.1416}
+  \node[anchor=north east,align=right,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:4.3,-1.9)
+    {$h(\pi) = \pi - 1 \approx 2{,}14$\\[2pt]$h(-\pi) = -\pi - 1 \approx -4{,}14$};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:-0.3,2.6) {$y = x + \cos x$};
+\end{axis}
+\end{tikzpicture}"""
+
+# 1206 Q1 : M(pi / 2^n) se rapproche de I, donc u_n = cos(pi / 2^n) tend vers 1
+_ANG = [PI / 2 ** k for k in range(5)]
+FIGURES["ex1206_q1"] = cercle(
+    R=2.5, ticks=(),
+    avant=("\n".join(r"\draw[guide] " + _pt(t) + " -- (" + _n(math.cos(t)) + ",0);" for t in _ANG[1:4])
+           + "\n" + r"\draw[otGreenDark,line width=0.9pt,-{Stealth[length=2mm]}] " + _pt(PI * 0.92, 0.82) + " arc (" + f"{165.6:.1f}:{20:.1f}" + ":0.82);"
+           + "\n" + lab(1.0, -0.06, r"$1$", "north west", "otGreenDark")),
+    points=[(PI, r"$u_0 = -1$", N, "south east", 0.04), (PI / 2, r"$M\left(\frac{\pi}{2}\right)$", N, "south west", 0.05),
+            (PI / 4, r"$M\left(\frac{\pi}{4}\right)$", N), (PI / 8, "", N), (PI / 16, "", V)],
+    I=False, J=False,
+)

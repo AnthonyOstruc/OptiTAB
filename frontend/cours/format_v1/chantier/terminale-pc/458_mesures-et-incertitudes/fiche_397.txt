@@ -1,0 +1,46 @@
+Titre: Résumé : Mesures et incertitudes
+
+<!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : moyenne et écart-type, incertitudes-types de type A et B, écriture d’un résultat, incertitudes composées, comparaison à une valeur de référence. Programme de Terminale, spécialité physique-chimie.
+:::
+
+## I. Série de mesures
+
+1. Moyenne $\bar{x}$ : meilleure estimation.
+2. Écart-type $s$ : dispersion (calculatrice, tableur).
+3. Histogramme : répartition des valeurs.
+4. Erreurs aléatoires (dispersion, réduite en moyennant) et erreur systématique (décalage, non corrigé par la répétition).
+
+## II. Incertitude-type
+
+::: formule
+$$u(\bar{x}) = \frac{s}{\sqrt{n}}$$
+:::
+
+- Type A : $n$ mesures indépendantes (formule ci-dessus).
+- Type B : $\dfrac{\text{graduation}}{\sqrt{12}}$ ; précision constructeur $\pm a$ : $\dfrac{a}{\sqrt{3}}$.
+
+## III. Écriture et calculs
+
+- $u$ avec un ou deux chiffres significatifs ; valeur arrondie à la même décimale.
+- Somme ou différence : $u(q) = \sqrt{u(x)^2 + u(y)^2}$.
+- Produit ou quotient : $\dfrac{u(q)}{q} = \sqrt{\left(\dfrac{u(x)}{x}\right)^2 + \left(\dfrac{u(y)}{y}\right)^2}$.
+- Simulation de Monte-Carlo en Python : écart-type des valeurs simulées.
+
+## IV. Comparaison
+
+[IMAGE_1]
+
+- $z = \dfrac{|x - x_{\text{réf}}|}{u(x)}$ ; compatible si $z \le 2$.
+- Deux valeurs incertaines : $z = \dfrac{|x_1 - x_2|}{\sqrt{u_1^2 + u_2^2}}$ (relation fournie).
+
+## V. Les pièges à éviter
+
+::: attention Les 5 erreurs classiques
+1. Garder trop de chiffres : $g = 9{,}7854 \pm 0{,}0326$ s’écrit $9{,}79 \pm 0{,}04$.
+2. Oublier de diviser par $\sqrt{n}$ pour l’incertitude sur une moyenne.
+3. Additionner les incertitudes au lieu de leurs carrés.
+4. Conclure « faux » dès que $x \ne x_{\text{réf}}$ : il faut calculer $z$.
+5. Mesurer une petite différence entre deux grandes valeurs : l’incertitude relative explose.
+:::

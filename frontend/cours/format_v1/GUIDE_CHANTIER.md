@@ -6,7 +6,10 @@ livres**. Demande du propriétaire du site (non technicien, francophone) :
 « ultra propre, impeccable, professionnel ». Le chapitre pilote
 (`pilote_trigo_terminale/`) a été validé par lui : c'est le **modèle de qualité**.
 
-Lire d'abord : `FORMAT.md` (syntaxe), puis le pilote :
+**Manuel complet à jour (à lire en premier) : `MANUEL_CODEX.md`** ; outils de
+la chaîne : `outils/chaine/`.
+
+Lire ensuite : `FORMAT.md` (syntaxe), puis le pilote :
 `pilote_trigo_terminale/cours.txt`, `fiche.txt`, `exercices.txt`,
 `figures/figures.py` et quelques `figures/images/*.png`.
 
@@ -21,7 +24,8 @@ fini = son dossier complet (cours, fiche, exercices, `figures/figures.py`,
   hors programme, faux ou faible → réécrit (« même si nécessaire de refaire de zéro ») ;
   ce qui ne sert à rien est supprimé (décision de l'orchestrateur) ;
 - exercices COMPLETS et pédagogiques : énoncé + questions numérotées ; corrigé
-  (`Étapes:`) = méthode, étapes détaillées, résultat encadré, erreur fréquente ;
+  (`Étapes:`) = méthode, étapes détaillées, résultat encadré, erreur fréquente
+  À CHAQUE QUESTION (liste de contrôle complète : **§ 5 bis**) ;
   progression Découverte → Entraînement → Problème → Type examen/brevet/bac ;
   au moins 10 exercices par notion (sinon en ajouter, `Id: nouveau-N`) ;
   titres « Type - Sujet » sans le nom du chapitre ;
@@ -146,8 +150,9 @@ définitions / formules clés, méthodes, erreurs classiques, tableaux.
   `a)` en liste) ; données lisibles (tableaux en `| … |`, pas en image) ;
 - `Étapes:` pour chaque question `## Question N : …` puis `::: methode`
   (une ligne : l'idée), `::: etape Titre` (raisonnement détaillé, calculs
-  alignés), `::: resultat` (conclusion encadrée) ; quand c'est utile :
-  `::: attention` (erreur fréquente) ou `::: retenir` ;
+  alignés), `::: resultat` (conclusion encadrée), puis TOUJOURS
+  `::: attention Erreur fréquente` ; un `::: retenir` à la fin des étapes
+  de chaque exercice (détail : § 5 bis) ;
 - `Solution:` réponses courtes numérotées, cohérentes avec les étapes ;
 - pédagogie : un élève seul doit pouvoir suivre ; pas de saut de calcul ;
 - exercices avec « Partie A / Question A1 » en gras dans la conversion :
@@ -226,6 +231,80 @@ refais des figures et schémas impeccables », « aucun débordement »,
   Étapes et Solution.
 - `alt` : phrase descriptive précise (≥ 15 caractères, ce que montre la figure).
 
+## 5 bis. Exigences en vigueur (novembre 2026) : liste de contrôle d'un chapitre
+
+Consignes du propriétaire réunies en un seul endroit. Un chapitre qui ne les
+respecte pas TOUTES n'est pas fini. Modèles conformes : `chantier/premiere-pc/480`
+à `498` (et `478`, `479` remis au niveau le 2026-11-20).
+
+**Exercices : nombre et types**
+- Lycée, prépa, physique-chimie : **12 exercices** = 3 Découverte, 4 Entraînement,
+  3 Problème, 2 Type bac (ou Type concours), **5 questions chacun** (60 questions).
+- 5e → CP : **10 exercices au plus** ; jamais « Type brevet » avant la 3e (le
+  dernier type s'appelle « Synthèse ») ; tout le programme officiel de la classe couvert.
+- Chaque exercice au niveau réel de la classe en France (programme officiel en vigueur).
+
+**Chaque question du corrigé** (`## Question N : …`), dans cet ordre :
+1. `::: methode` : l'idée ou la formule à utiliser, en une ou deux phrases ;
+2. au moins deux `::: etape Titre` : raisonnement détaillé, conversions, calculs posés, unités ;
+3. `::: resultat` : la réponse, avec son unité et le bon nombre de chiffres ;
+4. `::: attention Erreur fréquente` : **OBLIGATOIRE à chaque question**, rédigée
+   en mots : l'erreur réelle d'un élève et pourquoi elle est fausse.
+
+À la fin des `Étapes:` de chaque exercice : un `::: retenir` (2 ou 3 puces).
+
+**Profondeur** (contrôlée par `python outils/controle_pedagogie.py <dossier>`,
+qui doit afficher « profondeur pédagogique conforme ») :
+- cours d'au moins **14 000 caractères**, avec méthodes, exemples chiffrés,
+  remarques, erreurs à éviter et au moins **3 figures** (4 de préférence) ;
+- corrigé moyen d'au moins **3 000 caractères** par exercice ;
+- fiche : l'essentiel, 1 figure, « Les 5 erreurs classiques » en fin de fiche ;
+- le cours se termine par `::: retenir` avec la ligne « Fiche de synthèse dans l’onglet Fiches ! ».
+
+**Schémas** (consignes du 2026-11-02, du 2026-11-19 et du 2026-11-20 :
+« toujours les schémas dont j'ai besoin, surtout dans les exercices et les
+énoncés », « plus rigoureux sur les schémas ») :
+- au moins **un schéma dans CHAQUE énoncé** (`[IMAGE_1]`, qui ne donne pas la
+  réponse) et **un dans CHAQUE corrigé** (`[IMAGE_2]`, complété : valeurs,
+  lectures, constructions en vert) ; davantage si cela aide ;
+- un schéma est **calculé à partir des mêmes données que le texte** : séries,
+  niveaux d'énergie, positions, valeurs sont définis une seule fois dans
+  `figures.py` et relus par `verif_<id>.py` ; jamais de valeur placée « à vue » ;
+- **rigueur physique** : une force part de son point d'application (le poids
+  en G), une couleur par grandeur, échelle respectée ou signalée (« sans
+  échelle », axe interrompu dessiné) ; une longueur se cote là où elle est
+  vraie (pendule : L le long du fil au repos, pas la hauteur d'un fil
+  incliné) ; liquide au trait de jauge dans une fiole ; rayons, ombres et
+  images construits géométriquement ; raies placées à leur longueur d'onde
+  exacte ; un schéma d'énoncé ne contient pas la réponse ;
+- **regarder chaque image agrandie en physicien** (outil Read) : le compilateur
+  ne voit pas les erreurs de physique ni tous les chevauchements ;
+- **lisibilité** : aucun texte sur un trait NI sur un aplat de couleur foncée
+  (le détecteur traite tout gris < 200 comme un trait) → étiquette hors de la
+  couleur reliée par un trait de rappel, ou pastille de couleur + nom écrit à
+  côté ; aucune étiquette qui en touche une autre ; largeur ≤ 900 px conseillée,
+  refus au-delà de 1 100 px ; légende longue sur deux lignes.
+
+**Largeurs pour le téléphone** (contrôlées par `verif_<id>.py`) :
+formule en ligne ≤ 28 caractères visibles ; chaque ligne d'une formule centrée
+`$$…$$` ≤ 30 ; ligne de code Python ≤ 36 caractères ; pas de code en ligne de
+plus de 30 caractères dans un énoncé ; tableaux de 3 colonnes au plus (un
+tableau de 6 colonnes ou plus est transposé en vertical).
+
+**Calculs** : `verif_<id>.py` recalcule TOUTES les valeurs du cours, de la
+fiche et des corrigés (arrondi seulement à la fin, valeur intermédiaire gardée
+avec un chiffre de plus et dite comme telle) ; il exécute chaque programme
+Python et compare sa sortie au bloc `console`, ainsi que les versions modifiées
+demandées par les questions ; il vérifie la structure (12 titres, types,
+méthode/étape/résultat/erreur fréquente, schémas d'énoncé et de corrigé). Il
+doit finir par « TOUT EST JUSTE ». Rien n'est publié sans « TOUT EST JUSTE »
+ET « conforme ».
+
+**Pièges de fabrication** : dans `figures.py`, une chaîne qui n'est pas une
+f-string ne doit pas contenir `}}` (accolade en trop → erreur TikZ
+« Undefined control sequence ») ; lignes d'étiquettes de tableau alignées avec
+`\strut` ; jamais de LaTeX écrit par heredoc ou `sed` (règle 4).
+
 ## 6. Pièges connus
 
 - `*texte*` = italique : un produit s'écrit `\times` ; une étoile seule `$\ast$`.
@@ -265,6 +344,11 @@ points d'attention).
   `titres_docs.py` (titres de cours/fiche), `synchro_contenu.py` (la page des
   exercices lit le champ `contenu` avant `question` : ils doivent être égaux).
   Le .ps1 doit rester en UTF-8 AVEC BOM (PowerShell 5.1).
+- **Avant toute publication** : `verif_<id>.py` → « TOUT EST JUSTE » et
+  `controle_pedagogie.py` → « conforme » (§ 5 bis), sinon on ne publie pas.
+  Si `verifier_notion.py` signale « Id d'exercice inconnu en ligne », la copie
+  `source_en_ligne/` est périmée : relancer `exporter.py <id>` (lecture seule)
+  puis republier.
 - **Autres outils** : `renommer_programme.py` (titres de notions/thèmes),
   `supprimer_notion.py` (suppression avec sauvegarde), `creer_sujets_bac.py`.
 - `backend/.env` = PRODUCTION : toute écriture est en ligne immédiatement ;

@@ -43,3 +43,9 @@ Programme de 4e (cycle 4) : hypoténuse et côté adjacent à un angle aigu ; co
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur.
+
+## Reprise des schémas — 17/11 13 h 42
+1 schéma au cours (partie III) : touche cos (35° → 0,819) et touche cos⁻¹ (0,6 → 53,1°), le chemin inverse ; exercices déjà tous illustrés
+
+## Passe finale — 18/11 09 h 18
+21 exercices, 229 contrôles justes ; tous les cosinus, angles et longueurs recalculés par script : justes. 5 erreurs fréquentes écrites en égalités fausses réécrites en mots (3653, 3659, 3661, 3663, 3669). 3654 Q6 : méthode et étape ajoutées. Schéma 3659 (énoncé) : « 12 cm » collé sous le point H → ligne de cote séparée. 62 schémas relus.

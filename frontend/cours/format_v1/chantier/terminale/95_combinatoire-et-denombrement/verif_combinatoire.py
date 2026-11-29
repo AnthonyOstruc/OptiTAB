@@ -334,4 +334,30 @@ for n in range(30):
     assert espace["ligne"](n) == [comb(n, k) for k in range(n + 1)]
 ok("n2 ligne(n) = coefficients binomiaux pour n < 30", True, True)
 
+# ---------------------------------------------------------------- reprise 26/11 : cours VI et erreurs fréquentes
+from fractions import Fraction
+ok("cours VI : C(10,3)", comb(10, 3), 120)
+ok("cours VI : 2 rouges", comb(4, 2) * comb(6, 1), 36)
+ok("cours VI : 36/120 = 0,3", Fraction(36, 120), Fraction(3, 10))
+ok("cours VI : aucune rouge", comb(6, 3), 20)
+ok("cours VI : au moins une rouge", 1 - Fraction(20, 120), Fraction(5, 6))
+ok("cours VI VF1 ABBA", f(4) // (f(2) * f(2)), 6)
+ok("cours VI VF2", comb(10, 3) == comb(10, 7) == 120, True)
+ok("cours VI VF3", perm(10, 4), 5040)
+ok("cours VI VF5", 2 ** 5, 32)
+ok("EF 26^6", 26 ** 6, 308915776)
+ok("EF 1265 Q5", perm(15, 3), 2730)
+ok("EF 1264 Q4", f(8) // f(6), 56)
+ok("EF 1268 Q2", 5 ** 4, 625)
+ok("EF 1268 Q4", [n for n in range(-20, 21) if n * (n - 1) == 90], [-9, 10])
+ok("EF 1267 Q4", comb(10, 5) // 2, 126)
+ok("EF 1270 Q3", perm(26, 3) * 1000, 15600000)
+ok("EF 1270 Q4", comb(16, 4), 1820)
+ok("EF 1271 Q2", perm(30, 4), 657720)
+ok("EF 1271 Q4", comb(20, 10), 184756)
+ok("EF 1269 Q3", perm(20, 3), 6840)
+ok("EF 5260 Q1", comb(20, 3), 1140)
+ok("EF 5260 Q4", 20 ** 3, 8000)
+ok("EF 1272 Q10", comb(8, 2) * comb(6, 2) * comb(4, 2) // f(4), 105)
+
 print(f"\n{N_OK} résultats vérifiés : tout est juste.")

@@ -1,0 +1,13 @@
+# Notion 572 — Épreuve anticipée : sujets types (Première, épreuve de juin 2027)
+
+Chapitre créé le 27/11 (décision du propriétaire du 26/11) : thème 162 « Préparation à l’épreuve anticipée », notion 572, cours 574, fiche 512, créés inactifs par outils/creer_1ere_2026.py (contexte 44).
+
+Sources : note de service du 11/09/2026 (BO spécial n° 4 du 17/09/2026, MENE2622640N : 2 h, sans calculatrice, première partie sur 6 points en questions à réponses courtes, seconde partie sur 14 points en deux ou trois exercices, 2 points de maîtrise de la langue) ; sujet 0 de spécialité (Eduscol, 12 questions d’automatismes, exercice de géométrie repérée, exercice second degré + suite + dérivée), lu dans le scratchpad (dl_eam).
+
+## Écrit de zéro — 27/11 10 h 20 → 10 h 39, EN LIGNE et ACTIF
+- [x] Cours 574 (14 133 car., 3 figures : barème, frise des 2 heures, suite et seuil) : l’épreuve en bref, organiser ses deux heures, réviser en quatre semaines, calculer sans calculatrice, réussir les questions à réponses courtes, mots de la consigne, rédiger (maîtrise de la langue), questions types et méthodes par chapitre avec un exemple chacun, exemple de rédaction, erreurs fréquentes. **Aucun exemple du cours ne reprend les données d’un sujet** (contrôlé par le verif). Fiche 512.
+- [x] 3 sujets « Type examen » (étiquette prévue pour la Première) : 7267 (automatismes ; géométrie repérée ; second degré et dérivation), 7268 (automatismes ; probabilités conditionnelles et variable aléatoire ; suite arithmético-géométrique et Python), 7269 (automatismes ; fonction exponentielle ; produit scalaire dans un carré). Chacun : consignes, tableau du barème (6 + 6 + 6 + 2), 12 questions à réponses courtes à 0,5 point, deux exercices de 6 points ; 67 questions corrigées (méthode, étapes, résultat, erreur fréquente, barème) ; un « À retenir » par partie ; aides au calcul quand un calcul l’exige.
+- [x] 21 figures (3 cours, 1 fiche, 18 sujets dont 5 d’énoncé) : textes jamais posés sur les aplats de couleur (refus du détecteur).
+- [x] Contrôles : verif_572 1 701 contrôles (verif_ajouts_20261127.py : 91 contrôles, barème additionné, programme de seuil exécuté), pédagogie conforme, MathJax 1 346 formules 0 erreur, aperçu téléphone propre, base relue (7267 : 7 images, 22 erreurs fréquentes ; 7268 : 5, 23 ; 7269 : 6, 22 ; cours 3 images).
+- [x] Import 2026-11-27T10:38:46 ; notion 572 et thème 162 activés (sauvegardes activer_notion_572_20261127-103924.json, activer_theme_162_20261127-103930.json).
+- Sources de travail : scratchpad exp/sujet01.txt, sujet02.txt, sujet03.txt, fig572.py, assemble_fig572.py, assemble572.py, retouche574.py (Id réels reportés).

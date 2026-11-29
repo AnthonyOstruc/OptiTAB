@@ -535,8 +535,12 @@ def profil(corrige):
         xm, ym = (x1 + x2) / 2, (y1 + y2) / 2
         monte = y2 > y1
         anc = "south east" if monte else "south west"
+        lx, ly = (xm - .08 if monte else xm + .08), ym + .1
+        if i == 1:
+            # descente A -> B, dans le creux : l'étiquette touchait le segment B -> C, on la décale vers la gauche et vers le haut
+            anc, lx, ly = "south west", xm - .15, ym + .28
         s.append(r"\node[anchor=%s,text=otOrange!85!black,inner sep=1.5pt] at (%s,%s) {$%s$ m};"
-                 % (anc, f(xm - .08 if monte else xm + .08), f(ym + .1), nb(int(v)) if v.startswith("-") else v))
+                 % (anc, f(lx), f(ly), nb(int(v)) if v.startswith("-") else v))
     if corrige:
         offs = {0: ("below", "D"), 1: ("above", "A"), 2: ("below", "B"), 3: ("above", "C"), 4: ("above right", "E"), 5: ("below", "F")}
         for i, ((x, y), a) in enumerate(zip(P, alts)):
@@ -578,3 +582,52 @@ def fuseaux(corrige):
 
 FIGURES["ex_fuseaux_enonce"] = fuseaux(False)
 FIGURES["ex_fuseaux_corrige"] = fuseaux(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ===================================================================== reprise des schémas (17/11)
+def regularite():
+    """Colonne de produits a × (−3) : quand a diminue de 1, le produit augmente de 3."""
+    s = [r"\begin{tikzpicture}"]
+    lignes = [(2, -6), (1, -3), (0, 0), (-1, 3), (-2, 6)]
+    dy = .62
+    for i, (a, p) in enumerate(lignes):
+        y = -i * dy
+        coul = "otGreenDark" if a < 0 else "otInk"
+        fa = ("(%s)" % nb(a)) if a < 0 else nb(a)
+        s.append(r"\node[anchor=east,text=%s] at (2.05,%s) {$%s \times (-3)$};" % (coul, f(y), fa))
+        s.append(r"\node[anchor=west,text=%s] at (2.15,%s) {$= %s$};" % (coul, f(y), nb(p)))
+        if i:
+            yp = -(i - 1) * dy
+            s.append(r"\draw[deplV] (3.25,%s) to[out=-20,in=20] (3.25,%s);" % (f(yp - .08), f(y + .08)))
+            s.append(r"\node[anchor=west,text=otGreenDark,font=\small] at (3.5,%s) {$+3$};" % f((y + yp) / 2))
+            s.append(r"\draw[deplO] (-.15,%s) to[out=200,in=160] (-.15,%s);" % (f(yp - .08), f(y + .08)))
+            s.append(r"\node[anchor=east,text=otOrange!85!black,font=\small] at (-.4,%s) {$-1$};" % f((y + yp) / 2))
+    s.append(r"\draw[otMuted,line width=.5pt,dash pattern=on 2pt off 2pt] (.1,%s) -- (3.1,%s);" % (f(-2.5 * dy), f(-2.5 * dy)))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (1.9,%s) {sous le pointillé, on continue la régularité :\\$(-) \times (-)$ donne un produit positif};" % f(-4 * dy - .3))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_regularite"] = regularite()
+
+
+def ecart_scores():
+    s = [r"\begin{tikzpicture}"]
+    c, X = droite(-5, 20, .3, labels=[-5, -3, 0, 5, 10, 15, 17, 20])
+    s.append(c)
+    s.append(point(X(-3), 0, "otOrange!85!black", 2.8))
+    s.append(point(X(17), 0, VERT, 2.8))
+    s.append(r"\node[anchor=south,text=otOrange!85!black] at (%s,.15) {Tom};" % f(X(-3)))
+    s.append(r"\node[anchor=south,text=otGreenDark] at (%s,.15) {Léa};" % f(X(17)))
+    s.append(r"\draw[cote] (%s,.85) -- (%s,.85);" % (f(X(-3)), f(X(0))))
+    s.append(r"\node[anchor=south,text=otInk] at (%s,.92) {$3$};" % f((X(-3) + X(0)) / 2))
+    s.append(r"\draw[cote] (%s,.85) -- (%s,.85);" % (f(X(0)), f(X(17))))
+    s.append(r"\node[anchor=south,text=otInk] at (%s,.92) {$17$};" % f((X(0) + X(17)) / 2))
+    s.append(r"\draw[otGreenDark,line width=.8pt,{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}] (%s,-.75) -- (%s,-.75);" % (f(X(-3)), f(X(17))))
+    s.append(r"\node[anchor=north,text=otGreenDark] at (%s,-.82) {écart : $17 - (-3) = 17 + 3 = 20$ points};" % f((X(-3) + X(17)) / 2))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex2470_q5_corrige"] = ecart_scores()

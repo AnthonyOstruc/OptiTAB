@@ -94,3 +94,13 @@ Chaque exercice : énoncé avec contexte et questions numérotées ; corrigé `m
 - `controle_apercu.mjs` avec captures : 70 vues, aucun problème (débordement 0, formule en erreur 0). Captures téléphone des 6 nouveaux corrigés regardées : formules réduites découpées sur plusieurs lignes (≈ 30 chaînes de calcul), chaîne d'équivalences de nouveau-2 4c et somme P(D ≤ 2) passées en formules centrées, E(K + 6D) qui défilait découpée.
 - Chrome est resté bloqué à la fermeture de `controle_apercu.mjs` (captures déjà écrites) : seul mon processus node (lancé sur cette notion) a été arrêté.
 - Point mineur : au téléphone, le texte de `n5_arbre_corrige` et des étiquettes de `n4_moyennes_corrige` est petit mais lisible.
+
+## Reprise des schémas — 17/11 17 h 40
+2 schémas au cours : loi de la somme de deux dés, symétrique autour de 7 (partie II) ; X somme de 10 épreuves de Bernoulli (partie IV). Partie III (formules de variance) : pas de schéma utile
+
+## Audit des types du bac — 26/11
+
+- 1288 « DS - Devoir surveillé complet » → **« Type bac - Synthèse : sommes de variables aléatoires »** (11 questions numérotées A1…E1 → 1…11, solution renumérotée). 5250 « Type examen » → **« Type bac »** (8 questions numérotées). Intertitres « Partie » des étapes mis en gras.
+- Ordre : 4 Découverte, 3 Entraînement, 2 Problème, 2 Type bac. 53 erreurs fréquentes ajoutées (4 attentions explicatives devenues remarques), 6 « À retenir » ajoutés (11/11).
+- Cours : de 5 973 à plus de 14 000 caractères — VI « Méthodes du bac » (décomposer en somme, grandeur affine, taille d’échantillon $n \ge (\sigma/\varepsilon)^2$, mutualisation), VII exemple de bac résolu (jeu de dé répété, deux méthodes), VIII simulation Python et vrai ou faux, IX loi d’une somme, récapitulatif, deux jeux de même espérance.
+- 7 tableaux transposés, formules découpées. verif_sommes-de-variables-aleatoires.py complété ; verif_96.py : 2 247 contrôles.

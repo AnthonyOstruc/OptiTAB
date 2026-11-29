@@ -1,0 +1,258 @@
+Titre: Nombres premiers et petit théorème de Fermat
+
+<!-- optitab:1 -->
+::: objectifs
+Reconnaître un nombre premier ; démontrer qu’il existe une infinité de nombres premiers ; décomposer un entier en produit de facteurs premiers et en déduire ses diviseurs ; énoncer, démontrer et utiliser le petit théorème de Fermat ; comprendre le principe du chiffrement RSA. Programme de Terminale, option Mathématiques expertes (arithmétique).
+:::
+
+::: prerequis
+Divisibilité et congruences, PGCD, théorèmes de Bézout et de Gauss (chapitres précédents), raisonnement par l’absurde et par récurrence.
+:::
+
+## I. Nombres premiers
+
+::: definition Nombre premier
+Un **nombre premier** est un entier naturel $p \ge 2$ dont les seuls diviseurs positifs sont $1$ et $p$. Un entier $n \ge 2$ non premier est dit **composé**. L’entier $1$ n’est pas premier.
+:::
+
+::: propriete
+1. Tout entier $n \ge 2$ admet au moins un diviseur premier : son plus petit diviseur $d \ge 2$.
+2. Si $n \ge 2$ est composé, il admet un diviseur premier $p$ tel que $p \le \sqrt{n}$.
+3. Si $p$ est premier et ne divise pas $a$, alors $a$ et $p$ sont premiers entre eux.
+:::
+
+::: demonstration
+1. Si le plus petit diviseur $d \ge 2$ de $n$ était composé, il aurait un diviseur $d'$ avec $1 \lt d' \lt d$, qui diviserait aussi $n$ : contradiction.
+2. Si $n = ab$ avec $2 \le a \le b$, alors $a^2 \le ab = n$, donc $a \le \sqrt{n}$, et un diviseur premier de $a$ convient.
+3. Les diviseurs positifs de $p$ sont $1$ et $p$ ; $p$ ne divise pas $a$, donc le seul diviseur commun positif est $1$.
+:::
+
+::: methode Étudier la primalité d’un entier $n$
+Chercher un diviseur parmi les nombres premiers $p \le \sqrt{n}$. S’il n’y en a aucun, $n$ est premier.
+:::
+
+::: exemple
+$\sqrt{211} \approx 14{,}5$. Aucun des nombres premiers $2$, $3$, $5$, $7$, $11$, $13$ ne divise $211$ (restes $1$, $1$, $1$, $1$, $2$, $3$) : $211$ est premier.
+:::
+
+::: theoreme L’ensemble des nombres premiers est infini
+Il existe une infinité de nombres premiers.
+:::
+
+::: demonstration (au programme)
+Raisonnons par l’absurde : supposons qu’il n’existe qu’un nombre fini de nombres premiers $p_1, p_2, \ldots, p_k$. Posons
+
+$$N = p_1 \times p_2 \times \cdots \times p_k + 1.$$
+
+$N \ge 2$ admet un diviseur premier $p$, qui est l’un des $p_i$. Alors $p$ divise $N$ et le produit $p_1 \times \cdots \times p_k$, donc leur différence $1$ : impossible. Il existe donc une infinité de nombres premiers.
+:::
+
+::: remarque
+$N$ n’est pas forcément premier : $2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1 = 30\,031$, soit $59 \times 509$. Mais ses diviseurs premiers ne sont pas dans la liste de départ.
+:::
+
+### Crible d’Ératosthène
+
+Pour obtenir les nombres premiers jusqu’à $n$ : on écrit les entiers de $2$ à $n$ ; le premier entier non barré est premier, on barre tous ses multiples à partir de son carré ; on recommence tant que le carré du nombre retenu est inférieur ou égal à $n$. Jusqu’à $100$, il suffit de barrer les multiples de $2$, $3$, $5$ et $7$ (car $11^2 \gt 100$) : il reste les $25$ nombres premiers inférieurs à $100$.
+
+[IMAGE_1]
+
+```python
+def crible(n):
+    est_p = [True] * (n + 1)
+    est_p[0] = est_p[1] = False
+    p = 2
+    while p * p <= n:
+        if est_p[p]:
+            k = p * p
+            while k <= n:
+                est_p[k] = False
+                k += p
+        p += 1
+    return [k for k in range(n+1)
+            if est_p[k]]
+```
+
+## II. Décomposition en produit de facteurs premiers
+
+::: propriete Un premier qui divise un produit
+Si un nombre premier $p$ divise un produit $ab$, alors $p$ divise $a$ ou $p$ divise $b$.
+:::
+
+::: demonstration
+Si $p$ ne divise pas $a$, alors $a$ et $p$ sont premiers entre eux ; comme $p \mid ab$, le théorème de Gauss donne $p \mid b$.
+:::
+
+::: theoreme Décomposition en facteurs premiers
+Tout entier $n \ge 2$ s’écrit comme produit de nombres premiers :
+
+$$n = p_1^{\alpha_1} \times p_2^{\alpha_2} \times \cdots \times p_k^{\alpha_k},$$
+
+où $p_1 \lt p_2 \lt \cdots \lt p_k$ sont premiers et les exposants $\alpha_i$ des entiers naturels non nuls. Cette écriture est **unique**.
+:::
+
+::: demonstration Idée
+**Existence**, par récurrence forte : si $n$ est premier, c’est fini ; sinon $n = ab$ avec $2 \le a, b \lt n$, et on décompose $a$ et $b$. **Unicité** : si deux décompositions de $n$ existaient, un premier de la première divise le produit de la seconde, donc l’un de ses facteurs (propriété précédente) ; on simplifie par ce premier et on recommence.
+:::
+
+::: exemple
+On divise successivement par les plus petits nombres premiers possibles : $360 = 2 \times 180 = 2^2 \times 90 = 2^3 \times 45$, soit $2^3 \times 3^2 \times 5$.
+:::
+
+[IMAGE_2]
+
+::: propriete Diviseurs d’un entier décomposé
+Les diviseurs positifs de $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$ sont les entiers $p_1^{\beta_1} \times \cdots \times p_k^{\beta_k}$ avec $0 \le \beta_i \le \alpha_i$. Leur nombre est $(\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)$.
+:::
+
+::: exemple
+$360 = 2^3 \times 3^2 \times 5$ a $(3 + 1)(2 + 1)(1 + 1) = 24$ diviseurs positifs. Avec $84 = 2^2 \times 3 \times 7$, on lit $\mathrm{PGCD}(360, 84) = 2^2 \times 3 = 12$ (plus petits exposants communs).
+:::
+
+::: remarque Pour aller plus loin : le PPCM
+Le plus petit multiple commun strictement positif de $a$ et $b$ s’obtient avec les plus grands exposants : $\mathrm{PPCM}(360, 84) = 2^3 \times 3^2 \times 5 \times 7 = 2\,520$. Pour $a, b \gt 0$, on a $\mathrm{PGCD}(a, b) \times \mathrm{PPCM}(a, b) = ab$ : ici $12 \times 2\,520 = 360 \times 84 = 30\,240$.
+:::
+
+Pour $n \ge 2$, `facteurs(360)` renvoie `[2, 2, 2, 3, 3, 5]` :
+
+```python
+def facteurs(n):
+    res, d = [], 2
+    while d * d <= n:
+        while n % d == 0:
+            res.append(d)
+            n //= d
+        d += 1
+    if n > 1:
+        res.append(n)
+    return res
+```
+
+## III. Petit théorème de Fermat
+
+::: theoreme Petit théorème de Fermat
+Soit $p$ un nombre premier.
+
+- Si $a$ est un entier non divisible par $p$, alors $a^{p-1} \equiv 1 \pmod{p}$.
+- Pour tout entier $a$, $a^{p} \equiv a \pmod{p}$.
+:::
+
+::: demonstration Pour aller plus loin
+Soit $a$ non divisible par $p$. Les entiers $a, 2a, \ldots, (p - 1)a$ ne sont pas divisibles par $p$ (propriété du I), et ils ont des restes deux à deux distincts modulo $p$ : si $ia \equiv ja \pmod{p}$, alors $p \mid (i - j)a$, donc $p \mid i - j$ (Gauss), avec $|i - j| \lt p$, d’où $i = j$. Leurs restes sont donc $1, 2, \ldots, p - 1$ dans un certain ordre. En multipliant :
+
+$$(p - 1)! \times a^{p-1} \equiv (p - 1)! \pmod{p}.$$
+
+$p$ divise $(p - 1)!\,\left(a^{p-1} - 1\right)$ et est premier avec $(p - 1)!$, donc $p \mid a^{p-1} - 1$. Enfin, $a^p \equiv a$ s’obtient en multipliant par $a$ (et est évident si $p \mid a$).
+:::
+
+[IMAGE_3]
+
+::: exemple Reste de $2^{100}$ dans la division par $13$
+$13$ est premier et ne divise pas $2$ : $2^{12} \equiv 1 \pmod{13}$. Comme $100 = 12 \times 8 + 4$, $2^{100} = \left(2^{12}\right)^8 \times 2^4 \equiv 16 \equiv 3 \pmod{13}$.
+:::
+
+::: attention La réciproque est fausse
+$2^{340} \equiv 1 \pmod{341}$ alors que $341 = 11 \times 31$ n’est pas premier. En revanche, si $a^{n-1} \not\equiv 1 \pmod{n}$ pour un entier $a$ premier avec $n$, alors $n$ est sûrement composé : c’est le principe des tests de primalité.
+:::
+
+::: methode Reste d’une grande puissance avec Fermat
+1. Vérifier que $p$ est premier et ne divise pas $a$ : alors $a^{p-1} \equiv 1 \pmod{p}$.
+2. Écrire la division euclidienne de l’exposant $N$ par $p - 1$ : $N = (p - 1)q + r$.
+3. Conclure : $a^N = \left(a^{p-1}\right)^q \times a^r \equiv a^r \pmod{p}$.
+:::
+
+::: exemple Reste de $5^{2025}$ dans la division par $7$
+$7$ est premier et ne divise pas $5$ : $5^{6} \equiv 1 \pmod{7}$. Comme $2025 = 6 \times 337 + 3$, on obtient $5^{2025} \equiv 5^3 = 125 \pmod{7}$, et $125 = 7 \times 17 + 6$ : le reste est $6$.
+:::
+
+::: remarque Fermat donne un multiple de la période
+Les restes de $a^k$ modulo $p$ se répètent avec une période qui peut être plus petite que $p - 1$ (c’est toujours un diviseur de $p - 1$). Modulo $7$ : $2^3 = 8 \equiv 1$, la période de $2$ est $3$, un diviseur de $6$. Fermat reste juste ($2^6 \equiv 1$), mais une période plus courte simplifie les calculs.
+:::
+
+::: exemple Une divisibilité pour tout entier
+Pour tout entier $n$, $n^3 - n$ est divisible par $6$. Fermat avec $p = 3$ donne $n^3 \equiv n \pmod{3}$. Avec $p = 2$ : $n^2 \equiv n \pmod{2}$, donc $n^3 = n^2 \times n \equiv n \times n = n^2 \equiv n \pmod{2}$. Ainsi $2$ et $3$ divisent $n^3 - n$ ; comme ils sont premiers entre eux, $6$ divise $n^3 - n$ (corollaire du théorème de Gauss).
+:::
+
+::: exemple Le test de Fermat
+Pour savoir si $91$ est premier, on calcule le reste de $2^{90}$ modulo $91$ : en Python, `pow(2, 90, 91)` renvoie `64`. Comme $2^{90} \not\equiv 1 \pmod{91}$, le petit théorème de Fermat montre que $91$ n’est pas premier, sans avoir cherché le moindre diviseur ; en effet, $91 = 7 \times 13$. Ce test, très rapide sur ordinateur, sert à écarter des nombres composés ; s’il donne $1$, on ne peut rien conclure (voir l’exemple de $341$).
+:::
+
+## IV. Application : le chiffrement RSA
+
+Le chiffrement RSA (Rivest, Shamir et Adleman, 1977) protège aujourd’hui les paiements et les échanges sur internet. Il repose sur un fait simple : multiplier deux grands nombres premiers est facile, mais retrouver ces deux facteurs à partir de leur produit est extrêmement long.
+
+::: definition Les clés
+1. On choisit deux nombres premiers distincts $p$ et $q$, et on pose $n = pq$.
+2. On choisit un entier $e$ premier avec $(p - 1)(q - 1)$ : le couple $(n\,;e)$ est la **clé publique**, connue de tous.
+3. On calcule un inverse $d$ de $e$ modulo $(p - 1)(q - 1)$ grâce à une relation de Bézout : $d$ est la **clé secrète**.
+:::
+
+::: propriete Chiffrer et déchiffrer
+Un message est un entier $m$ tel que $0 \leqslant m \lt n$. On le chiffre par le reste $c$ de $m^e$ modulo $n$ ; on le déchiffre en calculant le reste de $c^d$ modulo $n$, qui redonne $m$.
+:::
+
+::: demonstration Pourquoi on retrouve $m$
+Comme $ed \equiv 1 \pmod{(p - 1)(q - 1)}$, on peut écrire $ed = 1 + k(p - 1)(q - 1)$ avec $k$ entier naturel.
+
+- Si $p$ ne divise pas $m$, le petit théorème de Fermat donne $m^{p-1} \equiv 1 \pmod{p}$, donc $m^{ed} = m \times \left(m^{p-1}\right)^{k(q-1)} \equiv m \pmod{p}$.
+- Si $p$ divise $m$, les deux nombres $m^{ed}$ et $m$ sont divisibles par $p$ : $m^{ed} \equiv m \pmod{p}$.
+
+De même, $m^{ed} \equiv m \pmod{q}$. Ainsi $p$ et $q$, nombres premiers distincts donc premiers entre eux, divisent $m^{ed} - m$ : leur produit $n$ le divise aussi (corollaire du théorème de Gauss). Comme $c^d \equiv m^{ed} \pmod{n}$, le reste de $c^d$ modulo $n$ est bien $m$.
+:::
+
+::: exemple Un exemple à la main : $n = 33$
+On prend $p = 3$ et $q = 11$ : $n = 33$ et $(p - 1)(q - 1) = 20$. On choisit $e = 3$, premier avec $20$ ; comme $3 \times 7 = 21 \equiv 1 \pmod{20}$, la clé secrète est $d = 7$.
+
+- Chiffrement de $m = 4$ : $4^3 = 64 = 33 + 31$, donc $c = 31$.
+- Déchiffrement : $31 \equiv -2 \pmod{33}$, donc $31^7 \equiv (-2)^7 = -128 \pmod{33}$, et $-128 + 4 \times 33 = 4$ : on retrouve $m = 4$.
+:::
+
+[IMAGE_4]
+
+::: remarque En Python
+`pow(m, e, n)` calcule le reste de $m^e$ modulo $n$ sans former le nombre $m^e$ : `pow(4, 3, 33)` renvoie `31` et `pow(31, 7, 33)` renvoie `4`. Avec des nombres premiers de plusieurs centaines de chiffres, retrouver $p$ et $q$ à partir de $n$ est hors de portée des ordinateurs actuels : c’est ce qui rend le système sûr.
+:::
+
+## V. Méthodes pour les devoirs
+
+::: methode Montrer qu’un entier est composé
+Exhiber un diviseur (critères de divisibilité), ou une factorisation en deux facteurs au moins égaux à $2$ : $n^2 - 1 = (n - 1)(n + 1)$, $a^2 - b^2 = (a - b)(a + b)$. On peut aussi utiliser la contraposée de Fermat : si $a^{n-1} \not\equiv 1 \pmod{n}$ pour un entier $a$ premier avec $n$, alors $n$ n’est pas premier.
+:::
+
+::: methode Reconnaître un carré parfait
+Un entier $n \geqslant 2$ est le carré d’un entier si et seulement si tous les exposants de sa décomposition en facteurs premiers sont pairs : $144 = 2^4 \times 3^2 = 12^2$ est un carré, $72 = 2^3 \times 3^2$ n’en est pas un.
+:::
+
+::: methode Montrer qu’un produit de premiers divise une expression
+Pour montrer que $N = p_1 p_2 \cdots p_k$ (premiers distincts) divise $E$, on montre que chaque $p_i$ divise $E$ (souvent avec Fermat), puis on applique le corollaire du théorème de Gauss.
+:::
+
+::: exemple Vrai ou faux
+1. « $1$ est un nombre premier. » **Faux** : un nombre premier a exactement deux diviseurs positifs.
+2. « $n^2 + n + 1$ est premier pour tout entier naturel $n$. » **Faux** : pour $n = 4$, on obtient $21 = 3 \times 7$.
+3. « Si un nombre premier $p$ divise $ab$, alors $p$ divise $a$ ou $p$ divise $b$. » **Vrai** (théorème de Gauss).
+4. « $91$ est premier. » **Faux** : $91 = 7 \times 13$.
+5. « Pour tout entier $a$, $a^6 \equiv 1 \pmod{7}$. » **Faux** : pour $a = 7$, $a^6 \equiv 0 \pmod{7}$ ; il faut que $7$ ne divise pas $a$.
+6. « Pour tout nombre premier $p \geqslant 3$, $p$ divise $2^{p-1} - 1$. » **Vrai** : $p$ est impair, donc il ne divise pas $2$, et le petit théorème de Fermat s’applique.
+:::
+
+## VI. Erreurs fréquentes
+
+::: attention
+1. Considérer $1$ comme un nombre premier.
+2. Tester des diviseurs au-delà de $\sqrt{n}$ (inutile), ou oublier un nombre premier inférieur à $\sqrt{n}$ (preuve incomplète).
+3. Additionner les exposants pour compter les diviseurs : on multiplie les $(\alpha_i + 1)$.
+4. Appliquer $a^{p-1} \equiv 1 \pmod{p}$ sans vérifier que $p$ est premier et ne divise pas $a$.
+5. Croire la réciproque du petit théorème de Fermat : $2^{340} \equiv 1 \pmod{341}$, et pourtant $341 = 11 \times 31$.
+6. Confondre PGCD (facteurs communs, plus petits exposants) et PPCM (tous les facteurs, plus grands exposants).
+:::
+
+::: retenir
+- Un entier $n \geqslant 2$ composé a un diviseur premier $p \leqslant \sqrt{n}$ ; il existe une infinité de nombres premiers.
+- Décomposition unique $n = p_1^{\alpha_1} \times \cdots \times p_k^{\alpha_k}$ ; nombre de diviseurs positifs : $(\alpha_1 + 1) \cdots (\alpha_k + 1)$.
+- Si un nombre premier $p$ divise $ab$, alors $p$ divise $a$ ou $p$ divise $b$.
+- Fermat : $a^{p-1} \equiv 1 \pmod{p}$ si $p$ ne divise pas $a$ ; $a^p \equiv a \pmod{p}$ pour tout entier $a$.
+- RSA : $c \equiv m^e$ et $m \equiv c^d \pmod{n}$, avec $ed \equiv 1 \pmod{(p - 1)(q - 1)}$.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

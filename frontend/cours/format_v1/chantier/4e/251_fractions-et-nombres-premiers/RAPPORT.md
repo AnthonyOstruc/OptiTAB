@@ -37,3 +37,9 @@
 
 - « Plus grand diviseur commun » et « plus petit multiple commun » sont écrits en toutes lettres comme outils de résolution (2523, 2526), sans notation PGCD / PPCM.
 - Puissances ($2^3$) utilisées dans les décompositions, en plus de l'écriture développée (puissances au programme de 4e, notion 252).
+
+## Reprise des schémas — 17/11 12 h 52
+2 schémas : au cours, fractions égales en bandes (2/3 = 4/6 = 8/12, partie III) ; corrigé 2519 Q4 (1/3 − 1/4 = 1/12 en douzièmes). Exercices de décomposition et de calcul : pas de schéma utile
+
+## Passe finale — 18/11 08 h 42
+21 exercices, 553 calculs refaits (sympy) + 213 contrôles, aucun résultat faux ; inégalité fausse « −5/6 > −7/9 » (2518) et égalité fausse « 1/3 + 1/4 = 2/7 » (2519) réécrites en mots ; 4 erreurs fréquentes ajoutées (2507 Q6, 2511 ×2, 2526 ×2), 18 rangées sous leur question ; schémas vérifiés (arbre, crible, réservoir, gâteau, jardin, phares), aucun à refaire

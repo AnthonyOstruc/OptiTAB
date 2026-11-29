@@ -1,0 +1,1951 @@
+=== Approfondissement - Produit de Cauchy : puissances de 1/(1 − x) et un contre-exemple
+Id: 5786
+Difficulté: hard
+Image: v1_n476_ex5786_1_e9_diagonales.png,v1_n476_ex5786_2_e9_cn.png
+
+Énoncé: <!-- optitab:1 -->
+Dans les questions 1 à 3, $x$ est un réel tel que $|x| \lt 1$.
+
+1. Former le produit de Cauchy de la série $\sum x^n$ par elle-même. En déduire que $\sum (n + 1)x^n$ converge et que
+   $$\sum_{n=0}^{+\infty} (n + 1)x^n = \frac{1}{(1 - x)^2}$$
+2. Soit $p \in \mathbb{N}$.
+   - a) Montrer que, pour tout $n \in \mathbb{N}$, $\sum\limits_{k=0}^{n} \dbinom{k + p}{p} = \dbinom{n + p + 1}{p + 1}$.
+   - b) Montrer par récurrence sur $p$ que la série $\sum \dbinom{n + p}{p}x^n$ converge absolument et que sa somme vaut $\dfrac{1}{(1 - x)^{p+1}}$.
+3. Écrire $n^2$ à l’aide de $\dbinom{n + 2}{2}$, $\dbinom{n + 1}{1}$ et $\dbinom{n}{0}$. En déduire $\sum\limits_{n=0}^{+\infty} n^2x^n$, puis $\sum\limits_{n=0}^{+\infty} \dfrac{n^2}{2^n}$.
+4. On pose $a_n = \dfrac{(-1)^n}{\sqrt{n + 1}}$ pour $n \in \mathbb{N}$, et l’on note $\sum c_n$ le produit de Cauchy de $\sum a_n$ par elle-même.
+   - a) Montrer que $\sum a_n$ converge, mais pas absolument.
+   - b) Montrer que $c_n = (-1)^n\sum\limits_{k=0}^{n} \dfrac{1}{\sqrt{(k + 1)(n - k + 1)}}$, puis que $|c_n| \ge \dfrac{2(n + 1)}{n + 2}$.
+   - c) Conclure. Quelle hypothèse du théorème sur le produit de Cauchy manque ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le carré de la série géométrique
+
+::: methode
+Les deux séries sont absolument convergentes : le théorème sur le produit de Cauchy s’applique. Sur chaque diagonale $k + \ell = n$ du tableau des produits, tous les termes valent $x^n$.
+:::
+
+::: etape Le terme $c_n$
+$$
+\begin{aligned}
+c_n &= \sum_{k=0}^{n} x^k\,x^{n-k} \\
+&= \sum_{k=0}^{n} x^n = (n + 1)x^n
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: etape La somme
+La série $\sum x^n$ converge absolument, de somme $\frac{1}{1 - x}$, car $|x| \lt 1$. Par le théorème sur le produit de Cauchy, $\sum (n + 1)x^n$ converge absolument, et sa somme vaut $\frac{1}{1 - x} \times \frac{1}{1 - x}$.
+:::
+
+::: resultat
+$$\sum_{n=0}^{+\infty} (n + 1)x^n = \frac{1}{(1 - x)^2}$$
+:::
+
+## Question 2 : Toutes les puissances de $\frac{1}{1 - x}$
+
+::: methode
+a) La formule de Pascal transforme $\binom{k + p}{p}$ en différence de deux termes consécutifs : télescopage. b) Multiplier par $\frac{1}{1 - x}$, c’est faire le produit de Cauchy avec $\sum x^n$, qui remplace chaque coefficient par la somme des précédents.
+:::
+
+::: etape a) Pascal et télescopage
+La formule de Pascal donne $\binom{k + p + 1}{p + 1} = \binom{k + p}{p + 1} + \binom{k + p}{p}$, donc
+$$
+\begin{aligned}
+\binom{k + p}{p} &= \binom{k + p + 1}{p + 1} \\
+&\quad - \binom{k + p}{p + 1}
+\end{aligned}
+$$
+En sommant de $k = 0$ à $n$, tout se télescope, et $\binom{p}{p + 1} = 0$ :
+$$\sum_{k=0}^{n} \binom{k + p}{p} = \binom{n + p + 1}{p + 1}$$
+:::
+
+::: etape b) Initialisation
+Pour $p = 0$, $\binom{n}{0} = 1$ : c’est la série géométrique, absolument convergente, de somme $\frac{1}{1 - x}$.
+:::
+
+::: etape b) Hérédité
+Supposons le résultat vrai au rang $p$. Les séries $\sum \binom{n + p}{p}x^n$ et $\sum x^n$ convergent absolument : leur produit de Cauchy converge absolument, et son terme général vaut, d’après a),
+$$
+\begin{aligned}
+c_n &= \sum_{k=0}^{n} \binom{k + p}{p}x^k\,x^{n-k} \\
+&= \binom{n + p + 1}{p + 1}x^n
+\end{aligned}
+$$
+Sa somme est le produit des sommes : $\frac{1}{(1 - x)^{p+1}} \times \frac{1}{1 - x} = \frac{1}{(1 - x)^{p+2}}$. C’est le résultat au rang $p + 1$.
+:::
+
+::: resultat
+Pour tout $p \in \mathbb{N}$ et $|x| \lt 1$ :
+$$\sum_{n=0}^{+\infty} \binom{n + p}{p}x^n = \frac{1}{(1 - x)^{p+1}}$$
+:::
+
+## Question 3 : La somme des $n^2x^n$
+
+::: methode
+Les séries de la question 2 forment une « base » : on écrit $n^2$ comme combinaison des polynômes $\binom{n + 2}{2}$, $\binom{n + 1}{1}$, $\binom{n}{0}$, puis on conclut par linéarité, les trois séries étant convergentes.
+:::
+
+::: etape La décomposition
+$2\binom{n + 2}{2} = (n + 2)(n + 1)$, soit $n^2 + 3n + 2$, et $3\binom{n + 1}{1} = 3n + 3$, donc
+$$
+\begin{aligned}
+n^2 &= 2\binom{n + 2}{2} - 3\binom{n + 1}{1} \\
+&\quad + \binom{n}{0}
+\end{aligned}
+$$
+:::
+
+::: etape La somme
+Par linéarité :
+$$
+\begin{aligned}
+&\sum_{n=0}^{+\infty} n^2x^n \\
+&= \frac{2}{(1 - x)^3} - \frac{3}{(1 - x)^2} + \frac{1}{1 - x} \\
+&= \frac{2 - 3(1 - x) + (1 - x)^2}{(1 - x)^3} \\
+&= \frac{x(1 + x)}{(1 - x)^3}
+\end{aligned}
+$$
+Avec $x = \frac{1}{2}$ : $\frac{\frac{1}{2} \times \frac{3}{2}}{\frac{1}{8}} = 6$.
+:::
+
+::: resultat
+$$\sum_{n=0}^{+\infty} n^2x^n = \frac{x(1 + x)}{(1 - x)^3}$$
+$$\sum_{n=0}^{+\infty} \frac{n^2}{2^n} = 6$$
+:::
+
+## Question 4 : Sans convergence absolue, le produit peut diverger
+
+::: methode
+On minore $|c_n|$ terme à terme : chaque produit $(k + 1)(n - k + 1)$ a une somme de facteurs fixe, $n + 2$, et l’inégalité arithmético-géométrique majore un produit dont la somme est fixée.
+:::
+
+::: etape a) La série $\sum a_n$
+La suite $\left(\frac{1}{\sqrt{n + 1}}\right)$ décroît vers $0$ : la série converge par le théorème des séries alternées. Mais $|a_n| = \frac{1}{\sqrt{n + 1}} \ge \frac{1}{n + 1}$ : la série des valeurs absolues diverge.
+:::
+
+::: etape b) Le terme $c_n$
+$$
+\begin{aligned}
+&c_n \\
+&= \sum_{k=0}^{n} \frac{(-1)^k}{\sqrt{k + 1}}\,\frac{(-1)^{n-k}}{\sqrt{n - k + 1}} \\
+&= (-1)^n\sum_{k=0}^{n} \frac{1}{\sqrt{(k + 1)(n - k + 1)}}
+\end{aligned}
+$$
+Pour des réels positifs $s$ et $t$, $st \le \left(\frac{s + t}{2}\right)^2$, car la différence vaut $\left(\frac{s - t}{2}\right)^2$. Avec $s = k + 1$ et $t = n - k + 1$, dont la somme vaut $n + 2$ :
+$$\frac{1}{\sqrt{(k + 1)(n - k + 1)}} \ge \frac{2}{n + 2}$$
+En sommant les $n + 1$ termes : $|c_n| \ge \frac{2(n + 1)}{n + 2}$.
+:::
+
+::: etape c) Conclusion
+$\frac{2(n + 1)}{n + 2} \ge 1$ équivaut à $2n + 2 \ge n + 2$, vrai pour tout $n \ge 0$. Donc $|c_n| \ge 1$ : $(c_n)$ ne tend pas vers $0$, et $\sum c_n$ diverge grossièrement.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\sum a_n$ est semi-convergente, et son produit de Cauchy par elle-même diverge grossièrement, car $|c_n| \ge 1$. Il manque l’hypothèse de **convergence absolue**.
+:::
+
+::: retenir
+Le produit de Cauchy est une sommation par paquets (les diagonales) de la famille $(a_kb_\ell)$ : il n’est justifié que si cette famille est sommable, c’est-à-dire si les deux séries convergent absolument.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $c_n = (n + 1)x^n$ ; $\sum\limits_{n=0}^{+\infty} (n + 1)x^n = \dfrac{1}{(1 - x)^2}$.
+2. a) Pascal et télescopage ; b) produit de Cauchy avec $\sum x^n$ : somme $\dfrac{1}{(1 - x)^{p+1}}$.
+3. $n^2 = 2\binom{n + 2}{2} - 3\binom{n + 1}{1} + \binom{n}{0}$ ; $\dfrac{x(1 + x)}{(1 - x)^3}$ ; $6$.
+4. a) Semi-convergente ; b) inégalité $st \le \left(\frac{s + t}{2}\right)^2$ ; c) $|c_n| \ge 1$ : divergence grossière, faute de convergence absolue.
+
+===
+
+=== Approfondissement - Réarranger une série semi-convergente : la somme change
+Id: 5787
+Difficulté: hard
+Image: v1_n476_ex5787_1_e10_rearrangement.png
+
+Énoncé: <!-- optitab:1 -->
+On note $H_n = \sum\limits_{k=1}^{n} \dfrac{1}{k}$ et l’on admet le développement $H_n = \ln n + \gamma + o(1)$ (chapitre « Analyse asymptotique »). On étudie la série harmonique alternée
+$$1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \dots$$
+puis la même série dont on a **changé l’ordre** des termes :
+$$1 + \frac{1}{3} - \frac{1}{2} + \frac{1}{5} + \frac{1}{7} - \frac{1}{4} + \dots$$
+où l’on prend, à tour de rôle, deux termes positifs (les inverses des impairs, dans l’ordre) puis un terme négatif (l’opposé de l’inverse d’un pair, dans l’ordre).
+
+1. On note $S_N = \sum\limits_{n=1}^{N} \dfrac{(-1)^{n-1}}{n}$. Montrer que $S_{2N} = H_{2N} - H_N$, et retrouver que la série converge, de somme $\ln 2$.
+2. On note $T_m$ la somme des $m$ premiers termes de la série réordonnée. Montrer que
+   $$T_{3N} = H_{4N} - \frac{1}{2}H_{2N} - \frac{1}{2}H_N$$
+   et en déduire la limite de $(T_{3N})$.
+3. Montrer que la série réordonnée converge, et donner sa somme. Justifier que chaque terme de la série de départ y apparaît exactement une fois.
+4. Plus généralement, on prend à tour de rôle $p$ termes positifs puis $q$ termes négatifs ($p, q \ge 1$). Montrer que la somme vaut $\ln 2 + \dfrac{1}{2}\ln\dfrac{p}{q}$. Comment ranger les termes pour obtenir une somme nulle ?
+5. Pourquoi un tel phénomène est-il impossible pour une série absolument convergente ? D’où vient-il ici ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La série de départ
+
+::: methode
+On sépare les termes d’indices impairs (positifs) et pairs (négatifs) : la somme des inverses des pairs jusqu’à $2N$ vaut $\frac{1}{2}H_N$. Le développement de $H_n$ donne alors la limite.
+:::
+
+::: etape La somme partielle d’indice pair
+Les inverses des pairs $2, 4, \dots, 2N$ ont pour somme $\sum\limits_{k=1}^{N} \frac{1}{2k} = \frac{1}{2}H_N$. On l’enlève deux fois à $H_{2N}$ : une fois pour retirer ces termes, une fois pour les compter négativement.
+$$S_{2N} = H_{2N} - 2 \times \frac{1}{2}H_N$$
+c’est-à-dire $S_{2N} = H_{2N} - H_N$.
+:::
+
+::: etape La limite
+$$
+\begin{aligned}
+S_{2N} &= \ln(2N) + \gamma \\
+&\quad - \ln N - \gamma + o(1) \\
+&= \ln 2 + o(1)
+\end{aligned}
+$$
+Et $S_{2N+1} = S_{2N} + \frac{1}{2N + 1}$ tend aussi vers $\ln 2$. Les deux suites extraites ont la même limite : $S_N \longrightarrow \ln 2$.
+:::
+
+::: resultat
+$S_{2N} = H_{2N} - H_N$, et la série harmonique alternée converge vers $\ln 2$.
+:::
+
+## Question 2 : Deux positifs, un négatif
+
+::: methode
+On écrit $T_{3N}$ comme somme de $N$ blocs et l’on identifie les termes utilisés : les $2N$ premiers inverses d’impairs et les $N$ premiers inverses de pairs. Les sommes d’inverses d’impairs s’expriment avec les nombres harmoniques, comme à la question 1.
+:::
+
+::: etape Les termes utilisés
+Le bloc numéro $k$ ($1 \le k \le N$) est $\frac{1}{4k - 3} + \frac{1}{4k - 1} - \frac{1}{2k}$. Les $N$ premiers blocs utilisent les inverses des impairs de $1$ à $4N - 1$ et les inverses des pairs de $2$ à $2N$.
+:::
+
+::: etape Les nombres harmoniques
+Les impairs de $1$ à $4N - 1$ s’obtiennent en retirant de $1, \dots, 4N$ les pairs $2, \dots, 4N$ :
+$$\sum_{j=1}^{2N} \frac{1}{2j - 1} = H_{4N} - \frac{1}{2}H_{2N}$$
+Les pairs de $2$ à $2N$ donnent $\frac{1}{2}H_N$. Donc
+$$T_{3N} = H_{4N} - \frac{1}{2}H_{2N} - \frac{1}{2}H_N$$
+:::
+
+::: etape La limite
+Les constantes $\gamma$ s’éliminent, car $1 - \frac{1}{2} - \frac{1}{2} = 0$ :
+$$
+\begin{aligned}
+T_{3N} &= \ln(4N) - \frac{1}{2}\ln(2N) \\
+&\quad - \frac{1}{2}\ln N + o(1) \\
+&= 2\ln 2 - \frac{1}{2}\ln 2 + o(1)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$T_{3N} \longrightarrow \frac{3}{2}\ln 2$$
+:::
+
+## Question 3 : La série réordonnée converge
+
+::: methode
+On connaît la limite des sommes partielles de rang multiple de $3$ ; les autres n’en diffèrent que d’un ou deux termes, qui tendent vers $0$.
+:::
+
+::: etape Les autres sommes partielles
+$T_{3N+1} = T_{3N} + \frac{1}{4N + 1}$ et $T_{3N+2} = T_{3N} + \frac{1}{4N + 1} + \frac{1}{4N + 3}$. Ces deux suites tendent aussi vers $\frac{3}{2}\ln 2$. Les trois suites extraites $(T_{3N})$, $(T_{3N+1})$, $(T_{3N+2})$ recouvrent tous les rangs et ont la même limite : $T_m \longrightarrow \frac{3}{2}\ln 2$.
+:::
+
+::: etape C’est bien un réarrangement
+L’inverse de l’impair $2j - 1$ apparaît dans le bloc numéro $\left\lceil \frac{j}{2}\right\rceil$, et l’opposé de l’inverse du pair $2k$ dans le bloc numéro $k$, chacun une seule fois. La nouvelle série s’écrit donc $\sum u_{\sigma(m)}$, avec $u_n = \frac{(-1)^{n-1}}{n}$ et $\sigma$ une bijection de $\mathbb{N}^*$ sur $\mathbb{N}^*$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La série réordonnée converge, et sa somme vaut $\dfrac{3}{2}\ln 2 \approx 1{,}040$, alors que celle de la série de départ vaut $\ln 2 \approx 0{,}693$.
+:::
+
+## Question 4 : On peut obtenir d’autres sommes
+
+::: methode
+Même calcul qu’à la question 2, avec des blocs de $p$ termes positifs et $q$ termes négatifs : après $N$ blocs, on a utilisé $pN$ inverses d’impairs et $qN$ inverses de pairs.
+:::
+
+::: etape Après $N$ blocs
+Les impairs utilisés vont de $1$ à $2pN - 1$, les pairs de $2$ à $2qN$ :
+$$
+\begin{aligned}
+&T_{(p+q)N} \\
+&= H_{2pN} - \frac{1}{2}H_{pN} - \frac{1}{2}H_{qN} \\
+&= \ln(2pN) - \frac{1}{2}\ln(pN) \\
+&\quad - \frac{1}{2}\ln(qN) + o(1) \\
+&= \ln 2 + \frac{1}{2}\ln\frac{p}{q} + o(1)
+\end{aligned}
+$$
+Comme à la question 3, les sommes partielles intermédiaires diffèrent de $T_{(p+q)N}$ d’au plus $p + q$ termes de valeur absolue au plus $\frac{1}{N}$ : elles ont la même limite.
+:::
+
+::: etape Une somme nulle
+$\ln 2 + \frac{1}{2}\ln\frac{p}{q} = 0$ si et seulement si $\frac{p}{q} = \frac{1}{4}$ : par exemple, un terme positif puis quatre termes négatifs.
+:::
+
+::: resultat
+La somme vaut $\ln 2 + \dfrac{1}{2}\ln\dfrac{p}{q}$ ; avec $p = 1$ et $q = 4$, elle est nulle.
+:::
+
+## Question 5 : Pourquoi ?
+
+::: methode
+On compare à la théorie des familles sommables : une série absolument convergente est une famille sommable, dont la somme ne dépend pas de l’ordre.
+:::
+
+::: etape Le cas absolument convergent
+Si $\sum u_n$ converge absolument, la famille $(u_n)$ est sommable ; sa somme est invariante par permutation, et c’est la somme de la série. Toute série réordonnée $\sum u_{\sigma(n)}$ converge alors absolument, vers la même somme.
+:::
+
+::: etape D’où vient le phénomène
+Ici, $\sum \frac{1}{n}$ diverge : la série n’est que semi-convergente. Plus précisément, la série des termes positifs, $\sum \frac{1}{2j - 1}$, et celle des termes négatifs, $\sum \frac{1}{2k}$, divergent toutes les deux. La somme $\ln 2$ résulte d’un **équilibre** entre deux réservoirs infinis : en puisant plus vite dans l’un que dans l’autre, on déplace cet équilibre.
+:::
+
+::: resultat
+Une série absolument convergente se somme dans n’importe quel ordre. Une série semi-convergente non : sa somme dépend de l’ordre des termes.
+:::
+
+::: retenir
+On peut même obtenir **n’importe quel** réel en réordonnant une série semi-convergente (théorème de réarrangement de Riemann, hors programme). La sommabilité, c’est-à-dire la convergence absolue, est exactement ce qui rend l’ordre indifférent.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S_{2N} = H_{2N} - H_N \longrightarrow \ln 2$.
+2. $T_{3N} = H_{4N} - \frac{1}{2}H_{2N} - \frac{1}{2}H_N \longrightarrow \frac{3}{2}\ln 2$.
+3. $T_{3N+1}$ et $T_{3N+2}$ ont la même limite : somme $\frac{3}{2}\ln 2$ ; chaque terme apparaît une fois.
+4. $\ln 2 + \frac{1}{2}\ln\frac{p}{q}$ ; somme nulle pour $p = 1$, $q = 4$.
+5. Sommabilité et invariance par permutation ; ici, les termes positifs et les termes négatifs forment deux séries divergentes.
+
+===
+
+=== Découverte - Familles positives : la somme des ζ(n) − 1 par le théorème de Fubini
+Id: 5781
+Difficulté: easy
+Image: v1_n476_ex5781_1_e4_tableau.png,v1_n476_ex5781_2_e4_tableau_corr.png
+
+Énoncé: <!-- optitab:1 -->
+Pour tout réel $s \gt 1$, on note $\zeta(s) = \sum\limits_{k=1}^{+\infty} \dfrac{1}{k^s}$ (série de Riemann convergente). On ne connaît pas de formule simple pour $\zeta(3)$, $\zeta(5)$… et pourtant on va calculer exactement la somme des nombres $\zeta(n) - 1$. On range les nombres $\dfrac{1}{k^n}$, pour $n \ge 2$ et $k \ge 2$, dans un tableau : la ligne $n$ a pour somme $\zeta(n) - 1$.
+
+[IMAGE_1]
+
+1. Pour $k \ge 2$ fixé, calculer la somme de la colonne $k$, c’est-à-dire $\sum\limits_{n=2}^{+\infty} \dfrac{1}{k^n}$.
+2. En déduire que $\sum\limits_{n=2}^{+\infty} \big(\zeta(n) - 1\big) = 1$. Quel théorème justifie le calcul ? Pourquoi n’a-t-on rien d’autre à vérifier ?
+3. De même, montrer que $\sum\limits_{n=1}^{+\infty} \big(\zeta(2n) - 1\big) = \dfrac{3}{4}$.
+4. En déduire $\sum\limits_{n=1}^{+\infty} \big(\zeta(2n + 1) - 1\big)$.
+5. Calculer $\sum\limits_{n=2}^{+\infty} (-1)^n\big(\zeta(n) - 1\big)$ de deux façons : avec les questions 3 et 4, puis par le théorème de Fubini appliqué à une famille dont il faudra justifier la sommabilité.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La somme d’une colonne
+
+::: methode
+À $k$ fixé, les nombres $\frac{1}{k^n}$ forment une suite géométrique de raison $\frac{1}{k}$, de module strictement inférieur à $1$ : chaque colonne se somme exactement.
+:::
+
+::: etape Une série géométrique
+Pour $k \ge 2$, $0 \lt \frac{1}{k} \lt 1$, et la série géométrique commençant à $n = 2$ donne
+$$
+\begin{aligned}
+\sum_{n=2}^{+\infty} \frac{1}{k^n} &= \frac{\left(\frac{1}{k}\right)^2}{1 - \frac{1}{k}} \\
+&= \frac{1}{k^2 - k} = \frac{1}{k(k - 1)}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\sum_{n=2}^{+\infty} \frac{1}{k^n} = \frac{1}{k(k - 1)}$$
+:::
+
+## Question 2 : Intervertir lignes et colonnes
+
+::: methode
+La famille $\left(\frac{1}{k^n}\right)_{(n,k)}$, indexée par l’ensemble des couples d’entiers $n \ge 2$, $k \ge 2$, est formée de réels **positifs** : le théorème de Fubini positif permet de sommer par lignes ou par colonnes, avec le même résultat dans $[0\,;+\infty]$. On choisit l’ordre où le calcul est possible : les colonnes.
+:::
+
+::: etape Par lignes, puis par colonnes
+Par lignes, la somme de la famille vaut $\sum\limits_{n=2}^{+\infty}\left(\sum\limits_{k=2}^{+\infty} \frac{1}{k^n}\right) = \sum\limits_{n=2}^{+\infty} \big(\zeta(n) - 1\big)$. Par colonnes, avec la question 1 :
+$$
+\begin{aligned}
+\sum_{k=2}^{+\infty} \frac{1}{k(k - 1)} &= \sum_{k=2}^{+\infty} \left(\frac{1}{k - 1} - \frac{1}{k}\right) \\
+&= 1
+\end{aligned}
+$$
+par télescopage, car $\frac{1}{k} \longrightarrow 0$ (lien suite-série).
+:::
+
+[IMAGE_2]
+
+::: etape Pourquoi rien d’autre à vérifier
+Pour une famille de réels positifs, le théorème de Fubini positif est une égalité dans $[0\,;+\infty]$, **sans hypothèse** : le calcul par colonnes donne la somme de la famille, et comme elle est finie, la série $\sum (\zeta(n) - 1)$ converge du même coup.
+:::
+
+::: resultat
+$$\sum_{n=2}^{+\infty} \big(\zeta(n) - 1\big) = 1$$
+par le théorème de Fubini positif ; la positivité suffit à tout justifier.
+:::
+
+## Question 3 : Les exposants pairs
+
+::: methode
+Même tableau, en ne gardant que les lignes d’indice pair : la famille $\left(\frac{1}{k^{2n}}\right)$ est encore positive, et ses colonnes sont encore géométriques, de raison $\frac{1}{k^2}$.
+:::
+
+::: etape Les colonnes
+Pour $k \ge 2$ :
+$$\sum_{n=1}^{+\infty} \frac{1}{k^{2n}} = \frac{\frac{1}{k^2}}{1 - \frac{1}{k^2}} = \frac{1}{k^2 - 1}$$
+:::
+
+::: etape La somme des colonnes
+Par éléments simples, $\frac{1}{k^2 - 1} = \frac{1}{2}\left(\frac{1}{k - 1} - \frac{1}{k + 1}\right)$. Pour $K \ge 2$, le télescopage à pas $2$ laisse deux termes à chaque bout :
+$$
+\begin{aligned}
+&\sum_{k=2}^{K} \frac{1}{k^2 - 1} \\
+&= \frac{1}{2}\left(1 + \frac{1}{2} - \frac{1}{K} - \frac{1}{K + 1}\right)
+\end{aligned}
+$$
+qui tend vers $\frac{1}{2} \times \frac{3}{2} = \frac{3}{4}$. Par Fubini positif, c’est la somme cherchée.
+:::
+
+::: resultat
+$$\sum_{n=1}^{+\infty} \big(\zeta(2n) - 1\big) = \frac{3}{4}$$
+:::
+
+## Question 4 : Les exposants impairs
+
+::: methode
+Les indices $n \ge 2$ se partagent en deux paquets disjoints, les pairs et les impairs : pour une famille positive, la sommation par paquets est toujours licite.
+:::
+
+::: etape Paquets
+Les entiers $n \ge 2$ sont les $2m$ ($m \ge 1$) et les $2m + 1$ ($m \ge 1$). Par sommation par paquets dans $[0\,;+\infty]$, la somme $1$ de la question 2 est la somme du paquet des indices pairs, qui vaut $\frac{3}{4}$ (question 3), et du paquet des indices impairs :
+$$1 = \frac{3}{4} + \sum_{m=1}^{+\infty} \big(\zeta(2m + 1) - 1\big)$$
+:::
+
+::: resultat
+$$\sum_{n=1}^{+\infty} \big(\zeta(2n + 1) - 1\big) = \frac{1}{4}$$
+:::
+
+## Question 5 : Avec des signes
+
+::: methode
+Les termes $(-1)^n\left(\zeta(n) - 1\right)$ changent de signe : avant d’intervertir, il faut la **sommabilité** de la famille $\left(\frac{(-1)^n}{k^n}\right)$. Sa famille des valeurs absolues est celle de la question 2, dont on a calculé la somme.
+:::
+
+::: etape Première façon : les paquets pairs et impairs
+La série $\sum (\zeta(n) - 1)$ converge et ses termes sont positifs : la suite $\left((-1)^n(\zeta(n) - 1)\right)$ est sommable. Par sommation par paquets (pairs, impairs), sa somme vaut
+$$\frac{3}{4} - \frac{1}{4} = \frac{1}{2}$$
+:::
+
+::: etape Seconde façon : Fubini
+La famille $\left(\frac{(-1)^n}{k^n}\right)_{n \ge 2,\, k \ge 2}$ a pour valeurs absolues les $\frac{1}{k^n}$, de somme $1$ (question 2) : elle est **sommable**. Le théorème de Fubini permet donc de sommer par colonnes. À $k \ge 2$ fixé, c’est une série géométrique de raison $-\frac{1}{k}$ :
+$$
+\begin{aligned}
+\sum_{n=2}^{+\infty} \left(-\frac{1}{k}\right)^n &= \frac{\frac{1}{k^2}}{1 + \frac{1}{k}} \\
+&= \frac{1}{k(k + 1)}
+\end{aligned}
+$$
+Puis, par télescopage :
+$$
+\begin{aligned}
+\sum_{k=2}^{+\infty} \frac{1}{k(k + 1)} &= \sum_{k=2}^{+\infty} \left(\frac{1}{k} - \frac{1}{k + 1}\right) \\
+&= \frac{1}{2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\sum_{n=2}^{+\infty} (-1)^n\big(\zeta(n) - 1\big) = \frac{1}{2}$$
+Les deux méthodes concordent.
+:::
+
+::: retenir
+Famille **positive** : on intervertit sans rien vérifier, et le résultat dit si la famille est sommable. Famille de **signe quelconque** : on vérifie d’abord la sommabilité, en calculant la somme des valeurs absolues… avec Fubini positif.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dfrac{1}{k(k - 1)}$.
+2. Fubini positif (famille positive) : la somme vaut $\sum\limits_{k \ge 2} \frac{1}{k(k - 1)} = 1$.
+3. Colonnes $\dfrac{1}{k^2 - 1}$, de somme $\dfrac{3}{4}$.
+4. $\dfrac{1}{4}$.
+5. $\dfrac{1}{2}$, par paquets ou par Fubini (famille sommable, colonnes $\frac{1}{k(k + 1)}$).
+
+===
+
+=== Découverte - Séries alternées : critère, signe de la somme et majoration du reste
+Id: 5780
+Difficulté: easy
+Image: v1_n476_ex5780_1_e3_contre.png
+
+Énoncé: <!-- optitab:1 -->
+1. Montrer que les séries suivantes convergent, mais ne convergent pas absolument.
+   - a) $\sum\limits_{n \ge 2} \dfrac{(-1)^n}{\ln n}$ ;
+   - b) $\sum\limits_{n \ge 1} \dfrac{(-1)^n\ln n}{n}$.
+2. On note $T = \sum\limits_{n=1}^{+\infty} \dfrac{(-1)^{n-1}}{\sqrt{n}}$. Sans calculer $T$, montrer que $1 - \dfrac{1}{\sqrt{2}} \le T \le 1 - \dfrac{1}{\sqrt{2}} + \dfrac{1}{\sqrt{3}}$, et en déduire le signe de $T$.
+3. On note $S = \sum\limits_{n=1}^{+\infty} \dfrac{(-1)^{n-1}}{n^3}$ et $S_N$ ses sommes partielles.
+   - a) Justifier que la série converge absolument.
+   - b) À l’aide du théorème des séries alternées, déterminer le plus petit entier $N$ pour lequel $|S - S_N| \le 10^{-4}$ est garanti.
+   - c) Donner le signe des restes $R_{21}$ et $R_{22}$, puis un encadrement de $S$ à l’aide du programme ci-dessous.
+```python
+S = 0
+for n in range(1, 23):
+    S += (-1)**(n - 1) / n**3
+    if n >= 21:
+        print(n, round(S, 7))
+```
+
+```console
+21 0.9015928
+22 0.9014989
+```
+
+4. Pour $n \ge 1$, on pose $a_n = \dfrac{1}{n}$ si $n$ est impair et $a_n = \dfrac{1}{n^2}$ si $n$ est pair. Montrer que $(a_n)$ est positive et tend vers $0$, mais que la série $\sum (-1)^n a_n$ diverge. Quelle hypothèse du théorème des séries alternées est en défaut ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Convergence sans convergence absolue
+
+::: methode
+Les termes changent de signe : on cherche une série $\sum (-1)^n u_n$ avec $(u_n)$ **décroissante de limite nulle**, ce qui donne la convergence. Pour la convergence absolue, on étudie la série à termes positifs $\sum u_n$ par comparaison.
+:::
+
+::: etape a) $\frac{(-1)^n}{\ln n}$
+La fonction $\ln$ est croissante et tend vers $+\infty$ : la suite $\left(\frac{1}{\ln n}\right)_{n \ge 2}$ est décroissante et tend vers $0$. Par le théorème des séries alternées, la série converge. Pour $n \ge 2$, $0 \lt \ln n \lt n$, donc $\frac{1}{\ln n} \gt \frac{1}{n}$ : la série $\sum \frac{1}{\ln n}$ diverge par comparaison avec la série harmonique.
+:::
+
+::: etape b) $\frac{(-1)^n\ln n}{n}$
+Soit $g(x) = \frac{\ln x}{x}$ sur $\left[1\,;+\infty\right[$. Alors $g'(x) = \frac{1 - \ln x}{x^2}$, négatif pour $x \ge \mathrm{e}$ : $g$ décroît sur $\left[\mathrm{e}\,;+\infty\right[$, donc la suite $\left(\frac{\ln n}{n}\right)_{n \ge 3}$ est décroissante ; elle tend vers $0$ par croissances comparées. Le théorème des séries alternées s’applique à $\sum\limits_{n \ge 3}$ : la série converge (les deux premiers termes ne changent pas la nature). Pour $n \ge 3$, $\ln n \ge 1$, donc $\frac{\ln n}{n} \ge \frac{1}{n}$ : pas de convergence absolue.
+:::
+
+::: resultat
+Les deux séries sont **semi-convergentes** : elles convergent par le théorème des séries alternées, et les séries des valeurs absolues divergent par comparaison avec la série harmonique.
+:::
+
+::: attention
+La décroissance n’est souvent vraie qu’à partir d’un certain rang : ici, $\frac{\ln 2}{2} \approx 0{,}35 \lt \frac{\ln 3}{3} \approx 0{,}37$. On le dit, puis on applique le théorème à partir de ce rang.
+:::
+
+## Question 2 : Encadrer une somme inconnue
+
+::: methode
+Le théorème des séries alternées place la somme **entre deux sommes partielles consécutives**. On l’applique avec deux puis trois termes.
+:::
+
+::: etape Le théorème s’applique
+La suite $\left(\frac{1}{\sqrt{n}}\right)_{n \ge 1}$ décroît vers $0$, et la série commence par un terme positif. Ses sommes partielles $S_N = \sum\limits_{n=1}^{N} \frac{(-1)^{n-1}}{\sqrt{n}}$ d’indice pair forment une suite croissante, celles d’indice impair une suite décroissante, et $T$ est compris entre deux sommes partielles consécutives.
+:::
+
+::: etape L’encadrement
+Avec $S_2 = 1 - \frac{1}{\sqrt{2}}$ et $S_3 = 1 - \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{3}}$, on obtient $S_2 \le T \le S_3$. Numériquement, $S_2 \approx 0{,}293$ et $S_3 \approx 0{,}870$. En particulier $T \ge S_2 \gt 0$.
+:::
+
+::: resultat
+$$1 - \frac{1}{\sqrt{2}} \le T \le 1 - \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{3}}$$
+et $T \gt 0$ : la somme a le signe de son premier terme.
+:::
+
+## Question 3 : Une valeur approchée garantie
+
+::: methode
+La convergence absolue suffit pour la convergence ; mais c’est le théorème des séries alternées qui **chiffre l’erreur** : $|R_N| \le u_{N+1}$, avec un reste du signe de son premier terme.
+:::
+
+::: etape a) Convergence absolue
+$\left|\frac{(-1)^{n-1}}{n^3}\right| = \frac{1}{n^3}$, terme d’une série de Riemann convergente ($\alpha = 3 \gt 1$).
+:::
+
+::: etape b) Le nombre de termes
+La suite $\left(\frac{1}{n^3}\right)$ décroît vers $0$, donc $|S - S_N| = |R_N| \le \frac{1}{(N + 1)^3}$. On veut $\frac{1}{(N + 1)^3} \le 10^{-4}$, c’est-à-dire $(N + 1)^3 \ge 10\,000$. Or $21^3 = 9\,261$ et $22^3 = 10\,648$ : il faut $N + 1 \ge 22$.
+:::
+
+::: etape c) Signes des restes et encadrement
+Le reste $R_N$ a le signe de son premier terme $\frac{(-1)^N}{(N + 1)^3}$ :
+- $R_{21}$ a le signe de $(-1)^{21}$ : $R_{21} \lt 0$, donc $S \lt S_{21}$ ;
+- $R_{22}$ a le signe de $(-1)^{22}$ : $R_{22} \gt 0$, donc $S \gt S_{22}$.
+
+Le programme donne $S_{21} \approx 0{,}9015928$ et $S_{22} \approx 0{,}9014989$, d’où
+$$0{,}90149 \lt S \lt 0{,}90160$$
+:::
+
+::: resultat
+Convergence absolue ; $N = 21$ ; $R_{21} \lt 0 \lt R_{22}$, donc $S_{22} \lt S \lt S_{21}$, soit $0{,}90149 \lt S \lt 0{,}90160$.
+:::
+
+::: retenir
+Pour une série alternée, deux sommes partielles consécutives **encadrent** la somme : on obtient une valeur approchée garantie, sans connaître la somme. Ici, on peut montrer que $S = \frac{3}{4}\zeta(3) \approx 0{,}901543$.
+:::
+
+## Question 4 : La décroissance est indispensable
+
+::: methode
+On sépare les termes d’indices pairs, positifs et petits, de ceux d’indices impairs, négatifs et plus gros : la somme partielle d’indice $2N$ se coupe en deux sommes finies que l’on sait étudier.
+:::
+
+::: etape La suite $(a_n)$
+Pour tout $n \ge 1$, $0 \lt a_n \le \frac{1}{n}$, donc $a_n \longrightarrow 0$. Mais $(a_n)$ n’est pas décroissante : $a_2 = \frac{1}{4} \lt a_3 = \frac{1}{3}$.
+:::
+
+::: etape Les sommes partielles d’indice pair
+Les indices pairs $n = 2p$ donnent $+\frac{1}{4p^2}$, les indices impairs $n = 2p - 1$ donnent $-\frac{1}{2p - 1}$. Pour $N \ge 1$ :
+$$S_{2N} = \sum_{p=1}^{N} \frac{1}{4p^2} - \sum_{p=1}^{N} \frac{1}{2p - 1}$$
+La première somme est majorée par $\frac{1}{4}\zeta(2)$. Dans la seconde, $\frac{1}{2p - 1} \ge \frac{1}{2p}$, donc elle est au moins $\frac{1}{2}H_N$, qui tend vers $+\infty$. Ainsi $S_{2N} \longrightarrow -\infty$ : la série diverge.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$(a_n)$ est positive de limite nulle, mais $S_{2N} \longrightarrow -\infty$ : la série diverge. L’hypothèse en défaut est la **décroissance** de $(a_n)$.
+:::
+
+::: attention
+« Le terme général alterne et tend vers $0$, donc la série converge » est faux. Sans décroissance, les termes négatifs peuvent l’emporter durablement sur les positifs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Semi-convergentes : séries alternées, et $\dfrac{1}{\ln n} \gt \dfrac{1}{n}$, $\dfrac{\ln n}{n} \ge \dfrac{1}{n}$ pour $n \ge 3$.
+2. $S_2 \le T \le S_3$, donc $T \gt 0$.
+3. a) $\left|u_n\right| = \frac{1}{n^3}$ ; b) $N = 21$ ; c) $R_{21} \lt 0 \lt R_{22}$, $0{,}90149 \lt S \lt 0{,}90160$.
+4. $S_{2N} \longrightarrow -\infty$ : la décroissance manque.
+
+===
+
+=== Découverte - Séries à termes positifs : équivalents, règle n^α u_n et pièges
+Id: 5779
+Difficulté: easy
+Image: v1_n476_ex5779_1_c_methode.png
+
+Énoncé: <!-- optitab:1 -->
+Déterminer la nature des séries suivantes. On justifiera chaque fois que les termes sont de signe constant.
+
+1. Par des équivalents :
+   - a) $\sum\limits_{n \ge 1} \left(\sqrt{n^2 + 1} - n\right)$ ;
+   - b) $\sum\limits_{n \ge 1} \left(1 - \cos\dfrac{\pi}{n}\right)$ ;
+   - c) $\sum\limits_{n \ge 0} \dfrac{2^n + n}{3^n + 1}$.
+2. Quand aucun équivalent simple n’apparaît :
+   - a) $\sum\limits_{n \ge 1} \dfrac{\ln n}{n^2}$ ;
+   - b) $\sum\limits_{n \ge 3} \dfrac{1}{(\ln n)^{\ln n}}$.
+3. Un piège : $\sum\limits_{n \ge 1} \dfrac{1}{n^{1 + 1/n}}$.
+4. Selon la valeur du réel $a \gt 0$ : $\sum\limits_{n \ge 1} \left(a^{1/n} - 1\right)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Avec des équivalents
+
+::: methode
+Pour une série à termes positifs, on remplace le terme général par un équivalent **simple** (développements limités, termes dominants), puis on compare à une série de référence : Riemann ou géométrique. Le schéma ci-dessous rappelle l’ordre des questions à se poser.
+:::
+
+[IMAGE_1]
+
+::: etape a) Une quantité conjuguée
+$\sqrt{n^2 + 1} - n = \frac{(n^2 + 1) - n^2}{\sqrt{n^2 + 1} + n} = \frac{1}{\sqrt{n^2 + 1} + n}$, qui est positif. Comme $\sqrt{n^2 + 1} \sim n$, le dénominateur est équivalent à $2n$, donc
+$$\sqrt{n^2 + 1} - n \sim \frac{1}{2n}$$
+La série $\sum \frac{1}{2n}$ diverge (harmonique) : la série a) diverge.
+:::
+
+::: etape b) Un développement limité
+$1 - \cos x \sim \frac{x^2}{2}$ en $0$, et $\frac{\pi}{n} \longrightarrow 0$, donc
+$$1 - \cos\frac{\pi}{n} \sim \frac{\pi^2}{2n^2}$$
+Le terme est positif, et $\sum \frac{1}{n^2}$ converge (Riemann, $\alpha = 2$) : la série b) converge.
+:::
+
+::: etape c) Les termes dominants
+On factorise les termes dominants :
+$$\frac{2^n + n}{3^n + 1} = \left(\frac{2}{3}\right)^n \times \frac{1 + n\,2^{-n}}{1 + 3^{-n}}$$
+Le dernier quotient tend vers $1$, car $n\,2^{-n} \longrightarrow 0$ (croissances comparées). Le terme, positif, est donc équivalent à $\left(\frac{2}{3}\right)^n$, terme d’une série géométrique convergente : la série c) converge.
+:::
+
+::: resultat
+a) diverge ; b) converge ; c) converge.
+:::
+
+## Question 2 : La règle $n^\alpha u_n$
+
+::: methode
+Quand le terme général mélange des puissances et des logarithmes, on cherche $\alpha \gt 1$ tel que $n^\alpha u_n \longrightarrow 0$ : alors $u_n = o\left(\frac{1}{n^\alpha}\right)$, et la série converge par domination.
+:::
+
+::: etape a) $\frac{\ln n}{n^2}$
+On « sacrifie » une partie de la puissance $n^2$ pour absorber le logarithme : avec $\alpha = \frac{3}{2}$,
+$$n^{3/2} \times \frac{\ln n}{n^2} = \frac{\ln n}{\sqrt{n}} \longrightarrow 0$$
+par croissances comparées. Donc $\frac{\ln n}{n^2} = o\left(\frac{1}{n^{3/2}}\right)$, et la série converge.
+:::
+
+::: etape b) $\frac{1}{(\ln n)^{\ln n}}$
+Pour $n \ge 3$, $\ln n \gt 1$ et l’on écrit
+$$(\ln n)^{\ln n} = \mathrm{e}^{\ln n \times \ln(\ln n)} = n^{\ln(\ln n)}$$
+Donc $n^2 u_n = n^{2 - \ln(\ln n)}$. L’exposant $2 - \ln(\ln n)$ tend vers $-\infty$ ; il est négatif dès que $\ln(\ln n) \ge 2$, c’est-à-dire dès que $n \ge \mathrm{e}^{\mathrm{e}^2} \approx 1618{,}2$. Ainsi $0 \le u_n \le \frac{1}{n^2}$ pour $n \ge 1619$, et la série converge par comparaison.
+:::
+
+::: resultat
+Les deux séries convergent : $\dfrac{\ln n}{n^2} = o\left(\dfrac{1}{n^{3/2}}\right)$ et $\dfrac{1}{(\ln n)^{\ln n}} \le \dfrac{1}{n^2}$ pour $n \ge 1619$.
+:::
+
+## Question 3 : Un exposant qui n’est pas fixe
+
+::: methode
+Le critère de Riemann porte sur $\frac{1}{n^\alpha}$ avec un exposant $\alpha$ **constant**. Si l’exposant dépend de $n$, on revient à un équivalent.
+:::
+
+::: etape Équivalent
+$n^{1 + 1/n} = n \times n^{1/n}$ et $n^{1/n} = \mathrm{e}^{\frac{\ln n}{n}} \longrightarrow \mathrm{e}^0 = 1$, car $\frac{\ln n}{n} \longrightarrow 0$. Donc
+$$\frac{1}{n^{1 + 1/n}} \sim \frac{1}{n}$$
+Le terme est positif et la série harmonique diverge : la série diverge.
+:::
+
+::: resultat
+La série $\sum \dfrac{1}{n^{1 + 1/n}}$ diverge.
+:::
+
+::: attention
+« L’exposant $1 + \frac{1}{n}$ est strictement supérieur à $1$, donc la série converge » est faux : il tend vers $1$, et c’est la limite de $n\,u_n$, ici $1$, qui compte.
+:::
+
+## Question 4 : Un paramètre et un signe
+
+::: methode
+On cherche un équivalent du terme général, puis on regarde son **signe** : le critère des équivalents s’applique aussi à des termes tous négatifs, en changeant $u_n$ en $-u_n$.
+:::
+
+::: etape Le cas $a = 1$
+Tous les termes sont nuls : la série converge, de somme $0$.
+:::
+
+::: etape Le cas $a \ne 1$
+$a^{1/n} - 1 = \mathrm{e}^{\frac{\ln a}{n}} - 1$, et $\mathrm{e}^t - 1 \sim t$ en $0$, donc
+$$a^{1/n} - 1 \sim \frac{\ln a}{n}$$
+avec $\ln a \ne 0$. Si $a \gt 1$, les termes sont positifs et équivalents à $\frac{\ln a}{n}$ : la série diverge. Si $0 \lt a \lt 1$, les termes $1 - a^{1/n}$ sont positifs et équivalents à $\frac{-\ln a}{n}$ : la série $\sum \left(1 - a^{1/n}\right)$ diverge, donc $\sum \left(a^{1/n} - 1\right)$ aussi.
+:::
+
+::: resultat
+$\sum \left(a^{1/n} - 1\right)$ converge si et seulement si $a = 1$.
+:::
+
+::: retenir
+Le critère des équivalents exige un **signe constant**, pas forcément positif. Une série dont tous les termes sont négatifs a la nature de la série des opposés.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) Diverge ($\sim \frac{1}{2n}$) ; b) converge ($\sim \frac{\pi^2}{2n^2}$) ; c) converge ($\sim \left(\frac{2}{3}\right)^n$).
+2. a) Converge ($n^{3/2}u_n \to 0$) ; b) converge ($u_n \le \frac{1}{n^2}$ pour $n \ge 1619$).
+3. Diverge : $\dfrac{1}{n^{1 + 1/n}} \sim \dfrac{1}{n}$.
+4. Converge si et seulement si $a = 1$ (sinon $u_n \sim \frac{\ln a}{n}$).
+
+===
+
+=== Découverte - Sommes partielles, restes et divergence grossière
+Id: 5778
+Difficulté: easy
+Image: v1_n476_ex5778_1_e1_spirale.png
+
+Énoncé: <!-- optitab:1 -->
+Cet exercice revient sur les définitions : calculer des sommes partielles, en déduire une somme et un reste, repérer une divergence grossière, se méfier des raisonnements trop rapides.
+
+1. Pour $n \in \mathbb{N}$, on pose $u_n = \operatorname{Arctan}\dfrac{1}{n^2 + n + 1}$.
+   - a) Montrer que $u_n = \operatorname{Arctan}(n + 1) - \operatorname{Arctan} n$.
+   - b) Calculer les sommes partielles $S_N = \sum\limits_{n=0}^{N} u_n$. En déduire que la série $\sum u_n$ converge et donner sa somme.
+   - c) Exprimer le reste $R_N$ à l’aide de la fonction $\operatorname{Arctan}$, puis en donner un équivalent simple.
+2. On pose $z = \dfrac{1 + \mathrm{i}}{2}$.
+   - a) Justifier la convergence de la série $\sum z^n$ et calculer sa somme.
+   - b) Écrire $z$ sous forme exponentielle. En déduire la convergence et la somme des séries $\sum \dfrac{\cos\frac{n\pi}{4}}{2^{n/2}}$ et $\sum \dfrac{\sin\frac{n\pi}{4}}{2^{n/2}}$.
+3. Montrer que les séries suivantes divergent grossièrement.
+   - a) $\sum\limits_{n \ge 1} \left(1 - \dfrac{1}{n}\right)^n$.
+   - b) $\sum \cos n$. On pourra raisonner par l’absurde et utiliser $\cos(2n)$.
+4. Vrai ou faux ? Justifier chaque réponse par une démonstration ou par un contre-exemple.
+   - a) Si $\sum u_n$ converge, alors $\sum u_n^2$ converge.
+   - b) Si $\sum (u_n + u_{n+1})$ converge, alors $\sum u_n$ converge.
+   - c) Si $\sum u_n$ converge, alors $\sum u_{2n}$ converge.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une série télescopique
+
+::: methode
+Le terme général est un $\operatorname{Arctan}$ : une formule d’addition de la tangente peut le transformer en **différence** $a_{n+1} - a_n$. Le lien suite-série donne alors la nature et la somme d’un seul coup, et le reste est ce qui sépare $S_N$ de la somme.
+:::
+
+::: etape a) La différence de deux arctangentes
+Posons $a = \operatorname{Arctan}(n + 1)$ et $b = \operatorname{Arctan} n$. Ces deux réels sont dans $\left[0\,;\frac{\pi}{2}\right[$, donc $a - b \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, et la formule d’addition donne
+$$
+\begin{aligned}
+\tan(a - b) &= \frac{\tan a - \tan b}{1 + \tan a\tan b} \\
+&= \frac{(n + 1) - n}{1 + n(n + 1)} \\
+&= \frac{1}{n^2 + n + 1}
+\end{aligned}
+$$
+Comme $a - b$ est dans $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, intervalle sur lequel $\operatorname{Arctan}$ est la réciproque de $\tan$, on obtient $a - b = \operatorname{Arctan}\frac{1}{n^2 + n + 1} = u_n$.
+:::
+
+::: etape b) Sommes partielles et somme
+Posons $a_n = \operatorname{Arctan} n$ : d’après a), $u_n = a_{n+1} - a_n$. Par télescopage, avec $a_0 = 0$ :
+$$S_N = a_{N+1} - a_0 = \operatorname{Arctan}(N + 1)$$
+Quand $N \to +\infty$, $\operatorname{Arctan}(N + 1) \longrightarrow \frac{\pi}{2}$ : la série converge et sa somme vaut $\frac{\pi}{2}$.
+:::
+
+::: etape c) Le reste
+$R_N = \frac{\pi}{2} - S_N$, c’est-à-dire $R_N = \frac{\pi}{2} - \operatorname{Arctan}(N + 1)$. Pour $x \gt 0$, on sait que $\operatorname{Arctan} x + \operatorname{Arctan}\frac{1}{x} = \frac{\pi}{2}$, donc
+$$R_N = \operatorname{Arctan}\frac{1}{N + 1}$$
+Comme $\operatorname{Arctan} t \sim t$ en $0$ et $\frac{1}{N + 1} \longrightarrow 0$, on a $R_N \sim \frac{1}{N + 1} \sim \frac{1}{N}$.
+:::
+
+::: resultat
+$S_N = \operatorname{Arctan}(N + 1)$ ; la série converge et
+$$\sum_{n=0}^{+\infty} \operatorname{Arctan}\frac{1}{n^2 + n + 1} = \frac{\pi}{2}$$
+Le reste vaut $R_N = \operatorname{Arctan}\dfrac{1}{N + 1}$, et $R_N \sim \dfrac{1}{N}$.
+:::
+
+::: retenir
+Le lien suite-série dit que $\sum (a_{n+1} - a_n)$ et $(a_n)$ ont la même nature. Ici, la suite $(\operatorname{Arctan} n)$ converge vers $\frac{\pi}{2}$ : c’est toute l’étude de la série.
+:::
+
+## Question 2 : Une série géométrique complexe
+
+::: methode
+Une série géométrique complexe converge si et seulement si le **module** de sa raison est strictement inférieur à $1$. Les parties réelle et imaginaire des sommes partielles sont les sommes partielles des séries réelles cherchées : il suffit de séparer à la fin.
+:::
+
+::: etape a) Convergence et somme
+$|z| = \frac{|1 + \mathrm{i}|}{2} = \frac{\sqrt{2}}{2} \lt 1$ : la série $\sum z^n$ converge, et
+$$
+\begin{aligned}
+\sum_{n=0}^{+\infty} z^n &= \frac{1}{1 - z} = \frac{2}{1 - \mathrm{i}} \\
+&= \frac{2(1 + \mathrm{i})}{(1 - \mathrm{i})(1 + \mathrm{i})} = 1 + \mathrm{i}
+\end{aligned}
+$$
+:::
+
+::: etape b) Parties réelle et imaginaire
+On a $1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\pi/4}$, donc $z = \frac{1}{\sqrt{2}}\,\mathrm{e}^{\mathrm{i}\pi/4}$ et, par la formule de Moivre,
+$$z^n = \frac{\cos\frac{n\pi}{4}}{2^{n/2}} + \mathrm{i}\,\frac{\sin\frac{n\pi}{4}}{2^{n/2}}$$
+La partie réelle de $\sum\limits_{n=0}^{N} z^n$ est la somme partielle de la série des cosinus, sa partie imaginaire celle de la série des sinus. Comme $\sum\limits_{n=0}^{N} z^n \longrightarrow 1 + \mathrm{i}$, ses parties réelle et imaginaire tendent vers $1$ et $1$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$\sum_{n=0}^{+\infty} \left(\frac{1 + \mathrm{i}}{2}\right)^n = 1 + \mathrm{i}$$
+d’où
+$$\sum_{n=0}^{+\infty} \frac{\cos\frac{n\pi}{4}}{2^{n/2}} = 1$$
+$$\sum_{n=0}^{+\infty} \frac{\sin\frac{n\pi}{4}}{2^{n/2}} = 1$$
+:::
+
+::: attention
+On ne peut pas appliquer directement le théorème des séries géométriques aux séries réelles : $\frac{\cos(n\pi/4)}{2^{n/2}}$ n’est pas de la forme $q^n$. C’est le passage par $\mathbb{C}$ qui fait le calcul.
+:::
+
+## Question 3 : Deux divergences grossières
+
+::: methode
+Pour montrer une divergence grossière, il suffit de montrer que le terme général **ne tend pas vers $0$** : soit en calculant sa limite, soit, s’il n’en a pas, par l’absurde.
+:::
+
+::: etape a) $\left(1 - \frac{1}{n}\right)^n$
+Pour $n \ge 2$, on écrit $\left(1 - \frac{1}{n}\right)^n = \exp\left(n\ln\left(1 - \frac{1}{n}\right)\right)$. Comme $\ln(1 + t) \sim t$ en $0$, on a $n\ln\left(1 - \frac{1}{n}\right) \sim n \times \left(-\frac{1}{n}\right) = -1$, donc l’exposant tend vers $-1$ et, par continuité de l’exponentielle,
+$$\left(1 - \frac{1}{n}\right)^n \longrightarrow \mathrm{e}^{-1} \ne 0$$
+:::
+
+::: etape b) $\cos n$
+Supposons que $\cos n \longrightarrow 0$. La suite $(\cos(2n))$ est extraite de $(\cos n)$, donc elle tend aussi vers $0$. Mais $\cos(2n) = 2\cos^2 n - 1$, qui tend alors vers $2 \times 0 - 1 = -1$. Une suite ne peut pas avoir deux limites : c’est absurde. Donc $(\cos n)$ ne tend pas vers $0$.
+:::
+
+::: resultat
+Les deux séries divergent grossièrement : $\left(1 - \frac{1}{n}\right)^n \longrightarrow \frac{1}{\mathrm{e}}$, et $(\cos n)$ ne tend pas vers $0$.
+:::
+
+::: attention
+« $1 - \frac{1}{n}$ tend vers $1$, donc sa puissance $n$-ième aussi » est faux : c’est une forme indéterminée $1^\infty$. On passe toujours par $\exp(n\ln(\cdot))$.
+:::
+
+## Question 4 : Vrai ou faux
+
+::: methode
+Pour réfuter une affirmation, un seul contre-exemple suffit ; les séries alternées en fournissent beaucoup, car elles convergent sans converger absolument.
+:::
+
+::: etape a) Faux
+Prenons $u_n = \frac{(-1)^n}{\sqrt{n + 1}}$. La suite $\left(\frac{1}{\sqrt{n + 1}}\right)$ décroît vers $0$ : la série $\sum u_n$ converge par le théorème des séries alternées. Mais $u_n^2 = \frac{1}{n + 1}$, et la série harmonique diverge.
+
+L’affirmation devient vraie si $u_n \ge 0$ : comme $u_n \longrightarrow 0$, on a $0 \le u_n \le 1$ à partir d’un rang, donc $u_n^2 \le u_n$, et l’on conclut par comparaison.
+:::
+
+::: etape b) Faux
+Prenons $u_n = (-1)^n$. Alors $u_n + u_{n+1} = 0$ pour tout $n$ : la série $\sum (u_n + u_{n+1})$ converge, alors que $\sum (-1)^n$ diverge grossièrement.
+:::
+
+::: etape c) Faux
+Prenons $u_n = \frac{(-1)^n}{n + 1}$ : la série converge (séries alternées). Mais $u_{2n} = \frac{1}{2n + 1} \ge \frac{1}{2(n + 1)}$, terme d’une série divergente (moitié de la série harmonique) : par comparaison, $\sum u_{2n}$ diverge.
+:::
+
+::: resultat
+Les trois affirmations sont fausses. Contre-exemples : $u_n = \dfrac{(-1)^n}{\sqrt{n + 1}}$ pour a), $u_n = (-1)^n$ pour b), $u_n = \dfrac{(-1)^n}{n + 1}$ pour c).
+:::
+
+::: retenir
+Une série convergente peut tenir grâce à des **compensations** entre termes de signes opposés. Élever au carré, ne garder que les termes pairs : ces opérations détruisent les compensations. Pour des termes positifs, les affirmations a) et c) deviennent vraies.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_n = \operatorname{Arctan}(n + 1) - \operatorname{Arctan} n$ ; $S_N = \operatorname{Arctan}(N + 1)$, somme $\dfrac{\pi}{2}$ ; $R_N = \operatorname{Arctan}\dfrac{1}{N + 1} \sim \dfrac{1}{N}$.
+2. $|z| = \dfrac{\sqrt{2}}{2} \lt 1$, somme $1 + \mathrm{i}$ ; les deux séries réelles ont pour somme $1$.
+3. $\left(1 - \frac{1}{n}\right)^n \longrightarrow \frac{1}{\mathrm{e}}$ ; si $\cos n \longrightarrow 0$, alors $\cos(2n) \longrightarrow -1$ : absurde.
+4. Faux, faux, faux : $\dfrac{(-1)^n}{\sqrt{n + 1}}$, $(-1)^n$, $\dfrac{(-1)^n}{n + 1}$.
+
+===
+
+=== Entraînement - Comparaison série-intégrale : les séries de Bertrand
+Id: 5782
+Difficulté: medium
+Image: v1_n476_ex5782_1_e5_bertrand_rect.png,v1_n476_ex5782_2_e5_carte.png
+
+Énoncé: <!-- optitab:1 -->
+Pour des réels $\alpha$ et $\beta$, on étudie la **série de Bertrand**
+$$\sum_{n \ge 2} \frac{1}{n^\alpha(\ln n)^\beta}$$
+Elle généralise les séries de Riemann (cas $\beta = 0$) : le logarithme peut-il faire basculer la nature ?
+
+1. On suppose $\alpha \gt 1$. Montrer que la série converge, en choisissant un réel $\gamma$ tel que $1 \lt \gamma \lt \alpha$.
+2. On suppose $\alpha \lt 1$. Montrer que la série diverge.
+3. On suppose $\alpha = 1$. Montrer que la série converge si et seulement si $\beta \gt 1$. On distinguera $\beta \le 0$ et $\beta \gt 0$, et l’on comparera à une intégrale.
+4. Pour $n \ge 2$, on note $T_n = \sum\limits_{k=2}^{n} \dfrac{1}{k\ln k}$. Montrer que $T_n \sim \ln(\ln n)$. Combien de termes faut-il pour que $T_n$ dépasse $10$ ?
+5. Pour $n \ge 2$, on note $R_n = \sum\limits_{k=n+1}^{+\infty} \dfrac{1}{k(\ln k)^2}$. Montrer que $R_n \sim \dfrac{1}{\ln n}$. Que penser du calcul approché de la somme de cette série ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le cas $\alpha \gt 1$
+
+::: methode
+Le logarithme est négligeable devant toute puissance de $n$ : on « sacrifie » une petite partie de l’exposant $\alpha$ pour l’absorber, et l’on se compare à une série de Riemann d’exposant $\gamma \gt 1$.
+:::
+
+::: etape La règle $n^\gamma u_n$
+Soit $\gamma = \frac{1 + \alpha}{2}$, de sorte que $1 \lt \gamma \lt \alpha$. Alors
+$$n^\gamma u_n = \frac{1}{n^{\alpha - \gamma}(\ln n)^\beta}$$
+avec $\alpha - \gamma \gt 0$. Par croissances comparées, $\frac{(\ln n)^{|\beta|}}{n^{\alpha - \gamma}} \longrightarrow 0$, donc $n^\gamma u_n \longrightarrow 0$, quel que soit le signe de $\beta$.
+:::
+
+::: resultat
+$u_n = o\left(\dfrac{1}{n^\gamma}\right)$ avec $\gamma \gt 1$ et $u_n \gt 0$ : la série converge pour tout $\beta$.
+:::
+
+## Question 2 : Le cas $\alpha \lt 1$
+
+::: methode
+Cette fois, on montre que $n\,u_n \longrightarrow +\infty$ : le terme général finit par dépasser $\frac{1}{n}$.
+:::
+
+::: etape Comparaison à la série harmonique
+$n\,u_n = \frac{n^{1 - \alpha}}{(\ln n)^\beta}$, avec $1 - \alpha \gt 0$ : par croissances comparées, $n\,u_n \longrightarrow +\infty$. À partir d’un certain rang, $n\,u_n \ge 1$, c’est-à-dire $u_n \ge \frac{1}{n}$ : la série diverge par comparaison avec la série harmonique.
+:::
+
+::: resultat
+Pour $\alpha \lt 1$, la série diverge pour tout $\beta$.
+:::
+
+## Question 3 : Le cas frontière $\alpha = 1$
+
+::: methode
+Ici, aucune puissance de $n$ ne peut être sacrifiée : c’est le logarithme qui décide. Le terme est $f(n)$ avec $f(t) = \frac{1}{t(\ln t)^\beta}$, dont on connaît une primitive : on compare à une intégrale.
+:::
+
+::: etape Si $\beta \le 0$
+Pour $n \ge 3$, $\ln n \ge 1$ et $-\beta \ge 0$, donc $(\ln n)^{-\beta} \ge 1$ et $u_n = \frac{(\ln n)^{-\beta}}{n} \ge \frac{1}{n}$ : la série diverge.
+:::
+
+::: etape Si $\beta \gt 0$ : la fonction
+Sur $\left[2\,;+\infty\right[$, $f$ est continue et positive ; elle est décroissante, comme produit des fonctions positives décroissantes $t \mapsto \frac{1}{t}$ et $t \mapsto (\ln t)^{-\beta}$. Une primitive s’obtient avec $u = \ln t$, $u' = \frac{1}{t}$ :
+- si $\beta \ne 1$ : $F(t) = \dfrac{(\ln t)^{1 - \beta}}{1 - \beta}$ ;
+- si $\beta = 1$ : $F(t) = \ln(\ln t)$.
+:::
+
+::: etape Si $\beta \gt 0$ : la conclusion
+Les sommes partielles de la série et les intégrales $\int_2^N f(t)\,\mathrm{d}t = F(N) - F(2)$ sont majorées en même temps (comparaison série-intégrale).
+- Si $\beta \gt 1$ : $F(t) = -\dfrac{(\ln t)^{1 - \beta}}{\beta - 1}$ est négative, donc $F(N) - F(2) \le -F(2)$, avec $-F(2) = \dfrac{(\ln 2)^{1 - \beta}}{\beta - 1}$ : majorée, la série converge.
+- Si $0 \lt \beta \lt 1$ : $(\ln N)^{1 - \beta} \longrightarrow +\infty$ ; si $\beta = 1$ : $\ln(\ln N) \longrightarrow +\infty$. La série diverge.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour $\alpha = 1$, la série converge si et seulement si $\beta \gt 1$. En résumé, la série de Bertrand converge si et seulement si $\alpha \gt 1$, ou $\alpha = 1$ et $\beta \gt 1$.
+:::
+
+[IMAGE_2]
+
+::: retenir
+Le logarithme ne change la nature qu’à la **frontière** $\alpha = 1$ : ailleurs, la puissance de $n$ décide seule.
+:::
+
+## Question 4 : Une divergence d’une lenteur extrême
+
+::: methode
+La série diverge ($\beta = 1$) : la comparaison série-intégrale encadre alors les sommes partielles par des intégrales qui tendent vers $+\infty$ à la même vitesse.
+:::
+
+::: etape L’encadrement
+Avec $f(t) = \frac{1}{t\ln t}$, décroissante sur $\left[2\,;+\infty\right[$ : pour $k \ge 2$, $f(k) \ge \int_k^{k+1} f$, et pour $k \ge 3$, $f(k) \le \int_{k-1}^{k} f$. En sommant :
+$$
+\begin{aligned}
+T_n &\ge \int_2^{n+1} f \\
+&= \ln(\ln(n + 1)) - \ln(\ln 2)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+T_n &\le f(2) + \int_2^{n} f \\
+&= \frac{1}{2\ln 2} + \ln(\ln n) - \ln(\ln 2)
+\end{aligned}
+$$
+:::
+
+::: etape L’équivalent
+On a $\ln(n + 1) = \ln n + \ln\left(1 + \frac{1}{n}\right)$, donc $\frac{\ln(n + 1)}{\ln n} \longrightarrow 1$ et
+$$
+\begin{aligned}
+&\ln(\ln(n + 1)) - \ln(\ln n) \\
+&= \ln\frac{\ln(n + 1)}{\ln n} \longrightarrow 0
+\end{aligned}
+$$
+Après division par $\ln(\ln n)$, qui tend vers $+\infty$, les deux bornes tendent vers $1$ : par encadrement, $T_n \sim \ln(\ln n)$.
+:::
+
+::: etape Le nombre de termes
+D’après la majoration, $T_n \le 1{,}1 + \ln(\ln n)$, car $\frac{1}{2\ln 2} - \ln(\ln 2) \approx 1{,}09$. Pour que $T_n \gt 10$, il faut donc $\ln(\ln n) \gt 8{,}9$, soit $n \gt \mathrm{e}^{\mathrm{e}^{8{,}9}}$, nombre supérieur à $10^{3\,000}$.
+:::
+
+::: resultat
+$T_n \sim \ln(\ln n)$ ; il faut plus de $10^{3\,000}$ termes pour que $T_n$ dépasse $10$.
+:::
+
+::: attention
+Une série peut diverger alors que ses sommes partielles semblent stagner sur ordinateur : aucune expérience numérique ne remplace la démonstration.
+:::
+
+## Question 5 : Un reste qui tend très lentement vers $0$
+
+::: methode
+La série converge ($\beta = 2$) ; on encadre son reste par des intégrales de $N + 1$ à $M$, puis on fait tendre $M$ vers $+\infty$, comme pour le reste d’une série de Riemann.
+:::
+
+::: etape L’encadrement
+Ici $f(t) = \frac{1}{t(\ln t)^2}$, de primitive $-\frac{1}{\ln t}$. Pour $M \gt n \ge 2$ :
+$$\int_{n+1}^{M+1} f \le \sum_{k=n+1}^{M} f(k) \le \int_n^M f$$
+avec $\int_n^M f = \frac{1}{\ln n} - \frac{1}{\ln M}$. En faisant tendre $M$ vers $+\infty$ :
+$$\frac{1}{\ln(n + 1)} \le R_n \le \frac{1}{\ln n}$$
+:::
+
+::: etape L’équivalent
+Le quotient des deux bornes vaut $\frac{\ln n}{\ln(n + 1)} \longrightarrow 1$ : par encadrement, $R_n \sim \frac{1}{\ln n}$.
+:::
+
+::: resultat
+$$R_n \sim \frac{1}{\ln n}$$
+Pour garantir $R_n \le 10^{-2}$ avec la seule somme partielle, il faut $\ln(n + 1) \ge 100$, soit plus de $10^{43}$ termes : la série converge, mais sa somme ne se calcule pas ainsi.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Avec $\gamma = \frac{1 + \alpha}{2}$, $n^\gamma u_n \longrightarrow 0$ : convergence.
+2. $n\,u_n \longrightarrow +\infty$ : divergence.
+3. $\beta \le 0$ : $u_n \ge \frac{1}{n}$ ; $\beta \gt 0$ : primitive $\frac{(\ln t)^{1 - \beta}}{1 - \beta}$ ou $\ln(\ln t)$ ; convergence si et seulement si $\beta \gt 1$.
+4. $T_n \sim \ln(\ln n)$ ; plus de $10^{3\,000}$ termes.
+5. $\dfrac{1}{\ln(n + 1)} \le R_n \le \dfrac{1}{\ln n}$, donc $R_n \sim \dfrac{1}{\ln n}$.
+
+===
+
+=== Entraînement - Développement décimal d’un réel : existence, unicité, périodicité
+Id: 5783
+Difficulté: medium
+Image: v1_n476_ex5783_1_e6_zoom.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $x \in \left[0\,;1\right[$. Pour $n \ge 1$, on pose
+$$d_n = \lfloor 10^n x\rfloor - 10\lfloor 10^{n-1}x\rfloor$$
+et $D_n = \sum\limits_{k=1}^{n} \dfrac{d_k}{10^k}$. Une **suite de chiffres** est une suite d’entiers $(c_k)_{k \ge 1}$ à valeurs dans $\{0, 1, \dots, 9\}$.
+
+1. Montrer que $(d_n)$ est une suite de chiffres et que $D_n = \dfrac{\lfloor 10^n x\rfloor}{10^n}$. En déduire que la série $\sum \dfrac{d_k}{10^k}$ converge, de somme $x$ : c’est le **développement décimal** de $x$.
+2. Soit $(c_k)$ une suite de chiffres. Montrer que la série $\sum \dfrac{c_k}{10^k}$ converge et que son reste vérifie $0 \le R_n \le \dfrac{1}{10^n}$, avec égalité si et seulement si $c_k = 9$ pour tout $k \gt n$. Que vaut $0{,}999\dots$ ?
+3. Soit $(c_k)$ une suite de chiffres qui n’est pas égale à $9$ à partir d’un certain rang, telle que $\sum\limits_{k=1}^{+\infty} \dfrac{c_k}{10^k} = x$. Montrer que $c_k = d_k$ pour tout $k$.
+4. Montrer que si la suite $(d_n)$ est périodique à partir d’un certain rang, alors $x$ est rationnel. Exemple : $x = 0{,}3181818\dots$
+5. On suppose $x = \dfrac{a}{b}$ avec $a, b$ entiers, $0 \le a \lt b$. On note $r_0 = a$ et, pour $n \ge 1$, $r_n$ le reste de la division euclidienne de $10^n a$ par $b$. Montrer que $10\,r_{n-1} = b\,d_n + r_n$ avec $0 \le r_n \lt b$, puis que $(d_n)$ est périodique à partir d’un certain rang, de période au plus $b$. Le programme ci-dessous applique cet algorithme : commenter.
+
+```python
+def chiffres(a, b, n):
+    r, s = a, ""
+    for _ in range(n):
+        q, r = divmod(10 * r, b)
+        s += str(q)
+    return s
+
+print(chiffres(1, 7, 18))
+print(chiffres(7, 22, 18))
+```
+
+```console
+142857142857142857
+318181818181818181
+```
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Existence du développement
+
+::: methode
+La définition de $d_n$ est faite pour **télescoper** : $\frac{d_k}{10^k}$ est la différence de deux termes consécutifs de la suite $\left(\frac{\lfloor 10^k x\rfloor}{10^k}\right)$. La partie entière encadre ensuite $x$ à $10^{-n}$ près.
+:::
+
+::: etape $d_n$ est un chiffre
+Posons $y = 10^{n-1}x$ et écrivons $y = \lfloor y\rfloor + t$ avec $t \in \left[0\,;1\right[$. Alors $10y = 10\lfloor y\rfloor + 10t$, et $10\lfloor y\rfloor$ est entier, donc $\lfloor 10y\rfloor = 10\lfloor y\rfloor + \lfloor 10t\rfloor$. Ainsi $d_n = \lfloor 10t\rfloor$, entier compris entre $0$ et $9$ puisque $0 \le 10t \lt 10$.
+:::
+
+::: etape Télescopage
+$\frac{d_k}{10^k} = \frac{\lfloor 10^k x\rfloor}{10^k} - \frac{\lfloor 10^{k-1}x\rfloor}{10^{k-1}}$. En sommant de $k = 1$ à $n$, avec $\lfloor x\rfloor = 0$ :
+$$D_n = \frac{\lfloor 10^n x\rfloor}{10^n}$$
+:::
+
+::: etape Convergence
+Par définition de la partie entière, $10^n x - 1 \lt \lfloor 10^n x\rfloor \le 10^n x$, donc
+$$x - \frac{1}{10^n} \lt D_n \le x$$
+Par encadrement, $D_n \longrightarrow x$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$(d_n)$ est une suite de chiffres, $D_n = \dfrac{\lfloor 10^n x\rfloor}{10^n}$, et
+$$x = \sum_{k=1}^{+\infty} \frac{d_k}{10^k}$$
+:::
+
+## Question 2 : Toute suite de chiffres définit un réel
+
+::: methode
+Les termes sont positifs et majorés par ceux d’une série géométrique, $\frac{9}{10^k}$ : comparaison. Pour le cas d’égalité, une somme de termes positifs n’est nulle que si tous ses termes sont nuls.
+:::
+
+::: etape Convergence et majoration du reste
+$0 \le \frac{c_k}{10^k} \le \frac{9}{10^k}$ : la série converge par comparaison avec une série géométrique de raison $\frac{1}{10}$. Pour le reste :
+$$
+\begin{aligned}
+0 \le R_n &\le \sum_{k=n+1}^{+\infty} \frac{9}{10^k} \\
+&= 9 \times \frac{10^{-(n+1)}}{1 - \frac{1}{10}} = \frac{1}{10^n}
+\end{aligned}
+$$
+:::
+
+::: etape Le cas d’égalité
+$\frac{1}{10^n} - R_n = \sum\limits_{k=n+1}^{+\infty} \frac{9 - c_k}{10^k}$ est la somme d’une série à termes positifs : elle est nulle si et seulement si tous ses termes sont nuls, c’est-à-dire si $c_k = 9$ pour tout $k \gt n$. Avec $c_k = 9$ pour tout $k$ et $n = 0$ : $0{,}999\dots = \sum\limits_{k=1}^{+\infty} \frac{9}{10^k} = 1$.
+:::
+
+::: resultat
+La série converge, $0 \le R_n \le 10^{-n}$, avec égalité si et seulement si les chiffres valent $9$ après le rang $n$. Et $0{,}999\dots = 1$.
+:::
+
+## Question 3 : Unicité du développement propre
+
+::: methode
+Si les chiffres ne finissent pas par des $9$, le reste est **strictement** inférieur à $10^{-n}$ : on peut alors lire la somme partielle comme une partie entière, et retrouver les chiffres un à un.
+:::
+
+::: etape Le reste est strict
+Pour tout $n$, il existe $k \gt n$ tel que $c_k \ne 9$ : d’après la question 2, $0 \le R_n \lt \frac{1}{10^n}$.
+:::
+
+::: etape Lecture d’une partie entière
+Posons $N_n = \sum\limits_{k=1}^{n} c_k\,10^{n-k}$, entier. Alors $10^n x = N_n + 10^n R_n$ avec $0 \le 10^n R_n \lt 1$ : par unicité de la partie entière, $N_n = \lfloor 10^n x\rfloor$. Comme $N_n = 10N_{n-1} + c_n$ :
+$$c_n = \lfloor 10^n x\rfloor - 10\lfloor 10^{n-1}x\rfloor = d_n$$
+:::
+
+::: resultat
+Le développement décimal **propre** (qui ne se termine pas par une infinité de $9$) est unique. Un nombre décimal, comme $0{,}25 = 0{,}24999\dots$, a exactement deux développements.
+:::
+
+## Question 4 : Périodique implique rationnel
+
+::: methode
+Un bloc qui se répète, c’est une série **géométrique** de raison $10^{-p}$ : sa somme est une fraction.
+:::
+
+::: etape Cas général
+Supposons $d_{k+p} = d_k$ pour tout $k \gt m$, avec $p \ge 1$. Notons $B = \sum\limits_{j=1}^{p} d_{m+j}\,10^{p-j}$ l’entier formé par le bloc. Par sommation par paquets de $p$ termes (termes positifs) :
+$$
+\begin{aligned}
+x &= D_m + \sum_{q=0}^{+\infty} \frac{B}{10^{m + p(q + 1)}} \\
+&= D_m + \frac{B}{10^m(10^p - 1)}
+\end{aligned}
+$$
+C’est un nombre rationnel.
+:::
+
+::: etape L’exemple
+Avec $m = 1$, $p = 2$, $B = 18$ :
+$$
+\begin{aligned}
+x &= \frac{3}{10} + \frac{18}{10 \times 99} \\
+&= \frac{3}{10} + \frac{1}{55} = \frac{7}{22}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Un développement périodique à partir d’un rang définit un rationnel ; $0{,}3181818\dots = \dfrac{7}{22}$.
+:::
+
+## Question 5 : Rationnel implique périodique
+
+::: methode
+Les chiffres de $\frac{a}{b}$ sont ceux de la **division posée** : chaque étape ne dépend que du reste précédent, et il n’y a que $b$ restes possibles. Dès qu’un reste revient, tout recommence.
+:::
+
+::: etape La relation de récurrence
+Par définition, $10^n a = b\lfloor 10^n x\rfloor + r_n$ avec $0 \le r_n \lt b$, car $\lfloor 10^n x\rfloor$ est le quotient de $10^n a$ par $b$. Avec $d_n = \lfloor 10^n x\rfloor - 10\lfloor 10^{n-1}x\rfloor$ :
+$$
+\begin{aligned}
+10\,r_{n-1} &= 10^n a - 10\,b\lfloor 10^{n-1}x\rfloor \\
+&= b\lfloor 10^n x\rfloor + r_n \\
+&\quad - 10\,b\lfloor 10^{n-1}x\rfloor \\
+&= b\,d_n + r_n
+\end{aligned}
+$$
+Comme $0 \le r_n \lt b$, $d_n$ et $r_n$ sont le quotient et le reste de la division euclidienne de $10\,r_{n-1}$ par $b$.
+:::
+
+::: etape Le principe des tiroirs
+Les $b + 1$ restes $r_0, \dots, r_b$ prennent leurs valeurs dans $\{0, \dots, b - 1\}$ : deux d’entre eux sont égaux, $r_m = r_{m+p}$ avec $1 \le p \le b$. Comme $(d_{n+1}, r_{n+1})$ ne dépend que de $r_n$, une récurrence donne $r_{n+p} = r_n$ et $d_{n+1+p} = d_{n+1}$ pour tout $n \ge m$ : les chiffres sont périodiques à partir du rang $m + 1$, de période $p \le b$.
+:::
+
+::: etape Le programme
+La fonction `chiffres` effectue exactement cette récurrence : `divmod(10 * r, b)` renvoie $(d_n, r_n)$. Pour $\frac{1}{7}$, la période $142857$ a $6$ chiffres, le maximum possible $b - 1 = 6$, puisque le reste $0$ n’apparaît pas. Pour $\frac{7}{22}$, on retrouve $0{,}3\overline{18}$ de la question 4.
+:::
+
+::: resultat
+$10\,r_{n-1} = b\,d_n + r_n$ : les chiffres sont périodiques à partir d’un rang, de période au plus $b$. Un réel est rationnel si et seulement si son développement décimal est périodique à partir d’un certain rang.
+:::
+
+::: retenir
+Les séries géométriques transforment un développement périodique en fraction ; la division euclidienne et le principe des tiroirs font le chemin inverse.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $d_n = \lfloor 10t\rfloor$ avec $t \in \left[0\,;1\right[$ ; télescopage ; $x - 10^{-n} \lt D_n \le x$.
+2. Comparaison géométrique ; $0 \le R_n \le 10^{-n}$, égalité si et seulement si $c_k = 9$ pour $k \gt n$ ; $0{,}999\dots = 1$.
+3. $N_n = \lfloor 10^n x\rfloor$, donc $c_n = d_n$.
+4. $x = D_m + \dfrac{B}{10^m(10^p - 1)}$ ; $0{,}3\overline{18} = \dfrac{7}{22}$.
+5. Division euclidienne de $10\,r_{n-1}$ par $b$ ; tiroirs : période au plus $b$ ; $\frac{1}{7} = 0{,}\overline{142857}$.
+
+===
+
+=== Entraînement - Règle de d’Alembert : démonstration, cas douteux et paramètre
+Id: 5784
+Difficulté: medium
+Image: v1_n476_ex5784_1_e7_quotients.png
+
+Énoncé: <!-- optitab:1 -->
+La règle de d’Alembert n’est pas au programme de première année : on la démontre ici, et on la redémontre chaque fois qu’on s’en sert. Soit $(u_n)$ une suite de réels **strictement positifs** telle que
+$$\frac{u_{n+1}}{u_n} \longrightarrow \ell$$
+avec $\ell$ réel positif ou $\ell = +\infty$.
+
+1. On suppose $\ell \lt 1$ et l’on pose $q = \dfrac{1 + \ell}{2}$. Montrer qu’il existe un rang $N$ tel que $u_n \le u_N\,q^{n-N}$ pour tout $n \ge N$, et en déduire que $\sum u_n$ converge.
+2. On suppose $\ell \gt 1$. Montrer que $\sum u_n$ diverge grossièrement.
+3. Montrer, avec $u_n = \dfrac{1}{n}$ et $u_n = \dfrac{1}{n^2}$, que l’on ne peut rien conclure si $\ell = 1$.
+4. Déterminer la nature des séries $\sum \dfrac{1}{5^n}\dbinom{2n}{n}$ et $\sum \dfrac{n^{100}}{1{,}01^n}$.
+5. Soit $a \gt 0$. Déterminer, selon $a$, la nature de la série $\sum\limits_{n \ge 1} \dfrac{a^n\,n!}{n^n}$. On traitera avec soin le cas $a = \mathrm{e}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le cas $\ell \lt 1$
+
+::: methode
+Si le quotient de deux termes consécutifs finit par rester sous un nombre $q \lt 1$, les termes décroissent **au moins aussi vite qu’une suite géométrique** de raison $q$ : on compare à une série géométrique. Le nombre $q$ doit être strictement compris entre $\ell$ et $1$.
+:::
+
+::: etape Le choix de $q$
+Comme $\ell \lt 1$, on a $\ell \lt q = \frac{1 + \ell}{2} \lt 1$. Puisque $\frac{u_{n+1}}{u_n} \longrightarrow \ell \lt q$, il existe un rang $N$ tel que $\frac{u_{n+1}}{u_n} \le q$ pour tout $n \ge N$ (définition de la limite avec $\varepsilon = q - \ell$).
+:::
+
+::: etape Une récurrence
+Pour $n \ge N$, en multipliant les inégalités $u_{k+1} \le q\,u_k$ pour $k = N, \dots, n - 1$ (tous les termes sont positifs) :
+$$u_n \le u_N\,q^{n-N} = \frac{u_N}{q^N}\,q^n$$
+:::
+
+::: resultat
+À partir du rang $N$, $0 \lt u_n \le C\,q^n$ avec $C = \dfrac{u_N}{q^N}$ et $0 \le q \lt 1$ : la série $\sum u_n$ converge par comparaison avec une série géométrique.
+:::
+
+## Question 2 : Le cas $\ell \gt 1$
+
+::: methode
+Si le quotient finit par dépasser $1$, la suite finit par **croître** : elle ne peut pas tendre vers $0$.
+:::
+
+::: etape
+Comme $\ell \gt 1$ (ou $\ell = +\infty$), il existe un rang $N$ tel que $\frac{u_{n+1}}{u_n} \ge 1$ pour $n \ge N$. La suite $(u_n)_{n \ge N}$ est alors croissante, donc $u_n \ge u_N \gt 0$ pour $n \ge N$ : $(u_n)$ ne tend pas vers $0$.
+:::
+
+::: resultat
+Si $\ell \gt 1$, la série $\sum u_n$ diverge grossièrement.
+:::
+
+## Question 3 : Le cas douteux $\ell = 1$
+
+::: methode
+Pour montrer qu’une règle ne permet pas de conclure, on exhibe deux séries qui vérifient sa condition, l’une convergente et l’autre divergente.
+:::
+
+::: etape Deux exemples
+- $u_n = \frac{1}{n}$ : $\frac{u_{n+1}}{u_n} = \frac{n}{n + 1} \longrightarrow 1$, et la série diverge.
+- $u_n = \frac{1}{n^2}$ : $\frac{u_{n+1}}{u_n} = \frac{n^2}{(n + 1)^2} \longrightarrow 1$, et la série converge.
+:::
+
+::: resultat
+Si $\ell = 1$, la règle ne dit rien : la série peut converger ou diverger.
+:::
+
+::: attention
+Les séries de Riemann ont toutes un quotient qui tend vers $1$ : la règle de d’Alembert est faite pour les termes qui contiennent des factorielles ou des puissances $a^n$, pas pour les fractions rationnelles.
+:::
+
+## Question 4 : Deux applications
+
+::: methode
+Les factorielles et les puissances $a^n$ se simplifient dans le quotient $\frac{u_{n+1}}{u_n}$ : c’est exactement la situation où la règle de d’Alembert est efficace.
+:::
+
+::: etape a) Le coefficient binomial central
+Avec $u_n = \frac{1}{5^n}\binom{2n}{n} = \frac{(2n)!}{5^n(n!)^2}$ :
+$$
+\begin{aligned}
+\frac{u_{n+1}}{u_n} &= \frac{(2n + 2)(2n + 1)}{5(n + 1)^2} \\
+&= \frac{2(2n + 1)}{5(n + 1)} \longrightarrow \frac{4}{5}
+\end{aligned}
+$$
+Comme $\frac{4}{5} \lt 1$, la série converge.
+:::
+
+::: etape b) Une puissance contre une exponentielle
+Avec $u_n = \frac{n^{100}}{1{,}01^n}$ :
+$$\frac{u_{n+1}}{u_n} = \frac{1}{1{,}01}\left(1 + \frac{1}{n}\right)^{100}$$
+qui tend vers $\frac{1}{1{,}01}$, strictement inférieur à $1$ : la série converge, alors que ses premiers termes sont énormes ($u_{100} \gt 10^{199}$).
+:::
+
+::: resultat
+Les deux séries convergent : les quotients tendent vers $\dfrac{4}{5}$ et $\dfrac{1}{1{,}01}$.
+:::
+
+## Question 5 : Un paramètre et un cas limite
+
+::: methode
+On calcule le quotient, qui fait apparaître $\left(1 + \frac{1}{n}\right)^n$, de limite $\mathrm{e}$. La règle tranche si $a \ne \mathrm{e}$ ; pour $a = \mathrm{e}$, le quotient tend vers $1$ et il faut un argument plus fin : sa **position** par rapport à $1$.
+:::
+
+::: etape Le quotient
+Avec $u_n = \frac{a^n\,n!}{n^n}$ et $(n + 1)! = (n + 1)\,n!$ :
+$$
+\begin{aligned}
+\frac{u_{n+1}}{u_n} &= \frac{a\,(n + 1)\,n^n}{(n + 1)^{n+1}} \\
+&= \frac{a}{\left(1 + \frac{1}{n}\right)^n} \longrightarrow \frac{a}{\mathrm{e}}
+\end{aligned}
+$$
+car $\left(1 + \frac{1}{n}\right)^n = \exp\left(n\ln\left(1 + \frac{1}{n}\right)\right)$ et $n\ln\left(1 + \frac{1}{n}\right) \longrightarrow 1$.
+:::
+
+::: etape Les cas $a \ne \mathrm{e}$
+Si $a \lt \mathrm{e}$, la limite $\frac{a}{\mathrm{e}}$ est strictement inférieure à $1$ : la série converge. Si $a \gt \mathrm{e}$, elle est strictement supérieure à $1$ : la série diverge grossièrement.
+:::
+
+::: etape Le cas $a = \mathrm{e}$
+Pour $t \gt 0$, $\ln(1 + t) \lt t$ (concavité du logarithme). Avec $t = \frac{1}{n}$ : $n\ln\left(1 + \frac{1}{n}\right) \lt 1$, donc $\left(1 + \frac{1}{n}\right)^n \lt \mathrm{e}$ et
+$$\frac{u_{n+1}}{u_n} = \frac{\mathrm{e}}{\left(1 + \frac{1}{n}\right)^n} \gt 1$$
+La suite $(u_n)$ est croissante : $u_n \ge u_1 = \mathrm{e}$ pour tout $n \ge 1$. Elle ne tend pas vers $0$ : la série diverge grossièrement.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La série $\sum \dfrac{a^n\,n!}{n^n}$ converge si et seulement si $a \lt \mathrm{e}$ ; pour $a \ge \mathrm{e}$, elle diverge grossièrement.
+:::
+
+::: retenir
+Dans le cas douteux $\ell = 1$, la règle ne conclut pas, mais le **sens** dans lequel le quotient tend vers $1$ peut suffire : un quotient toujours supérieur à $1$ interdit la convergence vers $0$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\frac{u_{k+1}}{u_k} \le q$ pour $k \ge N$, donc $u_n \le u_N q^{n-N}$ : comparaison géométrique.
+2. $(u_n)$ croissante à partir d’un rang : divergence grossière.
+3. $\frac{1}{n}$ (divergente) et $\frac{1}{n^2}$ (convergente) ont un quotient de limite $1$.
+4. Quotients de limites $\frac{4}{5}$ et $\frac{1}{1{,}01}$ : les deux séries convergent.
+5. Converge si et seulement si $a \lt \mathrm{e}$ ; pour $a = \mathrm{e}$, $(u_n)$ est croissante.
+
+===
+
+=== Entraînement - Terme général de signe non constant : nature selon un paramètre
+Id: 5785
+Difficulté: medium
+Image: v1_n476_ex5785_1_e8_carte.png,v1_n476_ex5785_2_e8_sommes.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $\alpha \gt 0$. Pour $n \ge 2$, on pose
+$$u_n = \frac{(-1)^n}{n^\alpha + (-1)^n}$$
+On cherche la nature de $\sum\limits_{n \ge 2} u_n$ selon $\alpha$.
+
+1. Justifier que $u_n$ est défini. Montrer que $|u_n| \sim \dfrac{1}{n^\alpha}$ et en déduire pour quelles valeurs de $\alpha$ la série converge absolument.
+2. Montrer que $u_n \sim \dfrac{(-1)^n}{n^\alpha}$ et que la série $\sum \dfrac{(-1)^n}{n^\alpha}$ converge pour tout $\alpha \gt 0$. Peut-on en déduire la nature de $\sum u_n$ ?
+3. Montrer que $u_n = \dfrac{(-1)^n}{n^\alpha} - v_n$ avec $v_n = \dfrac{1}{n^\alpha\left(n^\alpha + (-1)^n\right)}$. Donner le signe de $v_n$ et un équivalent simple.
+4. En déduire la nature de $\sum u_n$ selon $\alpha$.
+5. On prend $\alpha = \dfrac{1}{2}$ et l’on note $S_N = \sum\limits_{n=2}^{N} u_n$. Montrer que $v_n - \dfrac{1}{n} = O\left(\dfrac{1}{n^{3/2}}\right)$, puis que $S_N + \ln N$ a une limite finie. On admettra que $H_N = \sum\limits_{n=1}^{N} \dfrac{1}{n} = \ln N + \gamma + o(1)$ (chapitre « Analyse asymptotique »).
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La convergence absolue
+
+::: methode
+Pour la convergence absolue, on étudie la série à termes positifs $\sum |u_n|$ : un équivalent et les séries de Riemann suffisent.
+:::
+
+::: etape Définition et équivalent
+Pour $n \ge 2$, $n^\alpha \ge 2^\alpha \gt 1$, donc $n^\alpha + (-1)^n \ge n^\alpha - 1 \gt 0$ : le dénominateur ne s’annule pas. De plus $|u_n| = \frac{1}{n^\alpha + (-1)^n}$ et $n^\alpha + (-1)^n \sim n^\alpha$, car $n^\alpha \longrightarrow +\infty$. Donc
+$$|u_n| \sim \frac{1}{n^\alpha}$$
+:::
+
+::: resultat
+$|u_n| \sim \dfrac{1}{n^\alpha}$ : la série converge absolument si et seulement si $\alpha \gt 1$ (Riemann).
+:::
+
+## Question 2 : Un équivalent qui ne suffit pas
+
+::: methode
+L’équivalent s’obtient en une ligne ; la série équivalente relève du théorème des séries alternées. Mais le critère des équivalents exige un **signe constant**.
+:::
+
+::: etape L’équivalent
+$\frac{u_n}{(-1)^n/n^\alpha} = \frac{n^\alpha}{n^\alpha + (-1)^n} \longrightarrow 1$, donc $u_n \sim \frac{(-1)^n}{n^\alpha}$.
+:::
+
+::: etape La série équivalente
+Pour $\alpha \gt 0$, la suite $\left(\frac{1}{n^\alpha}\right)$ décroît vers $0$ : $\sum \frac{(-1)^n}{n^\alpha}$ converge par le théorème des séries alternées.
+:::
+
+::: resultat
+$u_n \sim \dfrac{(-1)^n}{n^\alpha}$ et $\sum \dfrac{(-1)^n}{n^\alpha}$ converge, mais on ne peut **rien** en déduire : les termes changent de signe.
+:::
+
+::: attention
+C’est l’erreur classique : « $u_n \sim w_n$ et $\sum w_n$ converge, donc $\sum u_n$ converge ». Pour des termes de signe variable, c’est faux ; la question 4 montre que la conclusion est fausse pour $\alpha \le \frac{1}{2}$.
+:::
+
+## Question 3 : Une décomposition exacte
+
+::: methode
+On mesure exactement l’écart entre $u_n$ et le terme alterné : on réduit au même dénominateur. L’écart obtenu est de **signe constant**, ce qui permet d’utiliser les équivalents sur lui.
+:::
+
+::: etape Le calcul
+Au dénominateur commun $n^\alpha\left(n^\alpha + (-1)^n\right)$, le numérateur de $\frac{(-1)^n}{n^\alpha} - u_n$ vaut $(-1)^n\left(n^\alpha + (-1)^n\right) - (-1)^n n^\alpha$, c’est-à-dire $(-1)^n \times (-1)^n = 1$. Donc
+$$
+\begin{aligned}
+&\frac{(-1)^n}{n^\alpha} - u_n \\
+&= \frac{1}{n^\alpha\left(n^\alpha + (-1)^n\right)} = v_n
+\end{aligned}
+$$
+:::
+
+::: etape Signe et équivalent
+D’après la question 1, $n^\alpha + (-1)^n \gt 0$, donc $v_n \gt 0$. Comme $n^\alpha + (-1)^n \sim n^\alpha$ :
+$$v_n \sim \frac{1}{n^{2\alpha}}$$
+:::
+
+::: resultat
+$u_n = \dfrac{(-1)^n}{n^\alpha} - v_n$, avec $v_n \gt 0$ et $v_n \sim \dfrac{1}{n^{2\alpha}}$.
+:::
+
+## Question 4 : La conclusion selon $\alpha$
+
+::: methode
+On conclut par linéarité : la série alternée converge toujours ; tout dépend donc de la série positive $\sum v_n$.
+:::
+
+::: etape Selon la série $\sum v_n$
+- Si $\alpha \gt \frac{1}{2}$ : $2\alpha \gt 1$, donc $\sum v_n$ converge (Riemann) ; $\sum u_n$ converge comme différence de deux séries convergentes.
+- Si $0 \lt \alpha \le \frac{1}{2}$ : $2\alpha \le 1$, donc $\sum v_n$ diverge ; $\sum u_n$ diverge, comme somme d’une série convergente et d’une série divergente.
+:::
+
+[IMAGE_1]
+
+::: resultat
+- $\alpha \gt 1$ : convergence absolue ;
+- $\frac{1}{2} \lt \alpha \le 1$ : semi-convergence ;
+- $0 \lt \alpha \le \frac{1}{2}$ : divergence.
+:::
+
+::: retenir
+Pour un terme de signe non constant, on cherche une décomposition « alterné $+$ signe constant $+$ absolument convergent ». Ici, la décomposition exacte a évité tout développement limité.
+:::
+
+## Question 5 : Le cas $\alpha = \frac{1}{2}$ : à quelle vitesse ?
+
+::: methode
+On compare $v_n$ à $\frac{1}{n}$, dont on connaît les sommes partielles : l’écart est le terme d’une série absolument convergente, il ne contribue que par une constante.
+:::
+
+::: etape L’écart $v_n - \frac{1}{n}$
+Pour $\alpha = \frac{1}{2}$, $v_n = \frac{1}{n + (-1)^n\sqrt{n}}$, donc
+$$
+\begin{aligned}
+v_n - \frac{1}{n} &= \frac{n - n - (-1)^n\sqrt{n}}{n\left(n + (-1)^n\sqrt{n}\right)} \\
+&= \frac{-(-1)^n\sqrt{n}}{n\left(n + (-1)^n\sqrt{n}\right)}
+\end{aligned}
+$$
+dont la valeur absolue est équivalente à $\frac{\sqrt{n}}{n^2} = \frac{1}{n^{3/2}}$ : c’est un $O\left(\frac{1}{n^{3/2}}\right)$, et la série $\sum \left(v_n - \frac{1}{n}\right)$ converge absolument. Notons $B$ sa somme.
+:::
+
+::: etape Les sommes partielles
+Notons $A$ la somme de $\sum\limits_{n \ge 2} \frac{(-1)^n}{\sqrt{n}}$. D’une part, avec $H_N = \ln N + \gamma + o(1)$ :
+$$
+\begin{aligned}
+&\sum_{n=2}^{N} v_n \\
+&= \sum_{n=2}^{N} \left(v_n - \frac{1}{n}\right) + H_N - 1 \\
+&= B + \ln N + \gamma - 1 + o(1)
+\end{aligned}
+$$
+D’autre part, $S_N = \sum\limits_{n=2}^{N} \frac{(-1)^n}{\sqrt{n}} - \sum\limits_{n=2}^{N} v_n$. Donc
+$$
+\begin{aligned}
+S_N &= A - B - \ln N - \gamma + 1 + o(1) \\
+&= -\ln N + (A - B + 1 - \gamma) \\
+&\quad + o(1)
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$S_N + \ln N \longrightarrow A - B + 1 - \gamma$ : les sommes partielles tendent vers $-\infty$ comme $-\ln N$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $n^\alpha + (-1)^n \gt 0$ ; $|u_n| \sim \frac{1}{n^\alpha}$ : convergence absolue si et seulement si $\alpha \gt 1$.
+2. Oui pour l’équivalent, mais on ne peut pas conclure : signe non constant.
+3. $v_n \gt 0$ et $v_n \sim \dfrac{1}{n^{2\alpha}}$.
+4. Converge si et seulement si $\alpha \gt \frac{1}{2}$ ; absolument si et seulement si $\alpha \gt 1$.
+5. $v_n - \frac{1}{n} = O\left(\frac{1}{n^{3/2}}\right)$ ; $S_N = -\ln N + C + o(1)$.
+
+===
+
+=== Type concours - Le problème de Bâle : ζ(2) = π²/6 par les cotangentes
+Id: 5788
+Difficulté: hard
+Image: v1_n476_ex5788_1_e11_cotan.png
+
+Énoncé: <!-- optitab:1 -->
+Posé en 1644 par Pietro Mengoli et résolu par Euler en 1735, le **problème de Bâle** demande la valeur exacte de
+$$\zeta(2) = \sum_{k=1}^{+\infty} \frac{1}{k^2}$$
+On en donne une démonstration qui n’utilise que des outils de première année. Soit $m \in \mathbb{N}^*$. On note $\operatorname{cotan}\theta = \dfrac{\cos\theta}{\sin\theta}$ pour $\theta \in \left]0\,;\frac{\pi}{2}\right[$.
+
+**Partie A : une identité polynomiale**
+
+1. À l’aide de la formule de Moivre et de la formule du binôme, montrer que, pour tout réel $\theta$ :
+   $$
+   \begin{aligned}
+   &\sin\big((2m + 1)\theta\big) \\
+   &= \sum_{k=0}^{m} (-1)^k\binom{2m + 1}{2k + 1} \\
+   &\qquad \times \cos^{2m-2k}\theta\,\sin^{2k+1}\theta
+   \end{aligned}
+   $$
+2. On pose $P_m = \sum\limits_{k=0}^{m} (-1)^k\dbinom{2m + 1}{2k + 1}X^{m-k}$. Montrer que, pour $\theta \in \left]0\,;\frac{\pi}{2}\right[$, $\dfrac{\sin\big((2m + 1)\theta\big)}{\sin^{2m+1}\theta} = P_m\left(\operatorname{cotan}^2\theta\right)$.
+3. Pour $1 \le r \le m$, on pose $\theta_r = \dfrac{r\pi}{2m + 1}$ et $x_r = \operatorname{cotan}^2\theta_r$. Montrer que $x_1, \dots, x_m$ sont toutes les racines de $P_m$, puis que $\sum\limits_{r=1}^{m} x_r = \dfrac{m(2m - 1)}{3}$.
+
+**Partie B : l’encadrement**
+
+4. Montrer que $\sin\theta \lt \theta \lt \tan\theta$ pour $\theta \in \left]0\,;\frac{\pi}{2}\right[$, et en déduire $\operatorname{cotan}^2\theta \lt \dfrac{1}{\theta^2} \lt 1 + \operatorname{cotan}^2\theta$.
+5. En sommant ces inégalités pour $\theta = \theta_1, \dots, \theta_m$, montrer que
+   $$
+   \begin{aligned}
+   \frac{m(2m - 1)}{3} &\lt \frac{(2m + 1)^2}{\pi^2}\sum_{r=1}^{m} \frac{1}{r^2} \\
+   &\lt \frac{2m(m + 1)}{3}
+   \end{aligned}
+   $$
+   puis que $\zeta(2) = \dfrac{\pi^2}{6}$.
+
+**Partie C : deux conséquences**
+
+6. En déduire $\sum\limits_{k=0}^{+\infty} \dfrac{1}{(2k + 1)^2} = \dfrac{\pi^2}{8}$ et $\sum\limits_{n=1}^{+\infty} \dfrac{(-1)^{n-1}}{n^2} = \dfrac{\pi^2}{12}$, en justifiant les regroupements de termes.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Moivre et le binôme
+
+::: methode
+$\sin\big((2m + 1)\theta\big)$ est la partie imaginaire de $\left(\cos\theta + \mathrm{i}\sin\theta\right)^{2m+1}$ ; on développe par le binôme et l’on garde les termes imaginaires, ceux qui contiennent une puissance **impaire** de $\mathrm{i}$.
+:::
+
+::: etape Le développement
+Notons $c = \cos\theta$ et $s = \sin\theta$. Par Moivre puis par le binôme :
+$$
+\begin{aligned}
+&\cos\big((2m + 1)\theta\big) + \mathrm{i}\sin\big((2m + 1)\theta\big) \\
+&= (c + \mathrm{i}s)^{2m+1} \\
+&= \sum_{j=0}^{2m+1} \binom{2m + 1}{j}c^{2m+1-j}\,\mathrm{i}^j s^j
+\end{aligned}
+$$
+:::
+
+::: etape La partie imaginaire
+$\mathrm{i}^j$ est imaginaire pur exactement quand $j$ est impair, $j = 2k + 1$ avec $0 \le k \le m$, et alors $\mathrm{i}^{2k+1} = (-1)^k\mathrm{i}$. Comme $c$ et $s$ sont réels, la partie imaginaire est
+$$\sum_{k=0}^{m} (-1)^k\binom{2m + 1}{2k + 1}c^{2m-2k}s^{2k+1}$$
+:::
+
+::: resultat
+On obtient la formule annoncée pour $\sin\big((2m + 1)\theta\big)$.
+:::
+
+## Question 2 : Apparition de la cotangente
+
+::: methode
+On divise par $\sin^{2m+1}\theta$, non nul : chaque terme devient une puissance de $\frac{\cos^2\theta}{\sin^2\theta}$.
+:::
+
+::: etape La division
+Pour $\theta \in \left]0\,;\frac{\pi}{2}\right[$, $\sin\theta \gt 0$, et
+$$
+\begin{aligned}
+&\frac{\cos^{2m-2k}\theta\,\sin^{2k+1}\theta}{\sin^{2m+1}\theta} \\
+&= \left(\frac{\cos^2\theta}{\sin^2\theta}\right)^{m-k}
+\end{aligned}
+$$
+Notons $y = \operatorname{cotan}^2\theta$. Avec la question 1 :
+$$
+\begin{aligned}
+&\frac{\sin\big((2m + 1)\theta\big)}{\sin^{2m+1}\theta} \\
+&= \sum_{k=0}^{m} (-1)^k\binom{2m + 1}{2k + 1}y^{m-k} \\
+&= P_m(y)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\frac{\sin\big((2m + 1)\theta\big)}{\sin^{2m+1}\theta} = P_m\left(\operatorname{cotan}^2\theta\right)$$
+:::
+
+## Question 3 : Les racines et leur somme
+
+::: methode
+On trouve $m$ racines **distinctes** d’un polynôme de degré $m$ : ce sont toutes ses racines, et la relation entre coefficients et racines donne leur somme sans les calculer.
+:::
+
+::: etape Ce sont des racines
+Pour $1 \le r \le m$, $0 \lt \theta_r \lt \frac{\pi}{2}$, car $2r \lt 2m + 1$. Et $\sin\big((2m + 1)\theta_r\big) = \sin(r\pi) = 0$ : d’après la question 2, $P_m(x_r) = 0$.
+:::
+
+::: etape Ce sont toutes les racines
+La fonction $\operatorname{cotan}$ est strictement décroissante et positive sur $\left]0\,;\frac{\pi}{2}\right[$, donc $\operatorname{cotan}^2$ y est strictement décroissante : les $x_r$ sont deux à deux distincts. Le polynôme $P_m$ est de degré $m$, de coefficient dominant $\binom{2m + 1}{1} = 2m + 1 \ne 0$ : il a au plus $m$ racines, donc $x_1, \dots, x_m$ sont toutes ses racines, et $P_m = (2m + 1)\prod\limits_{r=1}^{m}(X - x_r)$.
+:::
+
+::: etape La somme
+Le coefficient de $X^{m-1}$ ($k = 1$) vaut $-\binom{2m + 1}{3}$. La somme des racines est l’opposé de ce coefficient divisé par le coefficient dominant :
+$$
+\begin{aligned}
+\sum_{r=1}^{m} x_r &= \frac{1}{2m + 1}\binom{2m + 1}{3} \\
+&= \frac{2m(2m - 1)}{6} \\
+&= \frac{m(2m - 1)}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$x_1, \dots, x_m$ sont les $m$ racines de $P_m$, et
+$$\sum_{r=1}^{m} \operatorname{cotan}^2\frac{r\pi}{2m + 1} = \frac{m(2m - 1)}{3}$$
+:::
+
+::: remarque
+Le même résultat a été obtenu par une autre méthode dans un exercice du chapitre « Polynômes et fractions rationnelles ».
+:::
+
+## Question 4 : Un encadrement de $\frac{1}{\theta^2}$
+
+::: methode
+Deux études de fonctions donnent $\sin\theta \lt \theta \lt \tan\theta$ ; on passe ensuite à l’inverse des carrés, ce qui renverse les inégalités entre nombres positifs.
+:::
+
+::: etape $\sin\theta \lt \theta \lt \tan\theta$
+Sur $\left[0\,;\frac{\pi}{2}\right[$, la fonction $g : \theta \mapsto \theta - \sin\theta$ a pour dérivée $1 - \cos\theta$, strictement positive sur $\left]0\,;\frac{\pi}{2}\right[$, et $g(0) = 0$ : donc $g(\theta) \gt 0$ pour $\theta \gt 0$. De même, $h : \theta \mapsto \tan\theta - \theta$ a pour dérivée $\tan^2\theta \gt 0$ et $h(0) = 0$.
+:::
+
+::: etape Inverses des carrés
+Les trois nombres $\sin\theta$, $\theta$, $\tan\theta$ sont strictement positifs ; en passant aux inverses des carrés :
+$$\frac{1}{\tan^2\theta} \lt \frac{1}{\theta^2} \lt \frac{1}{\sin^2\theta}$$
+avec $\frac{1}{\tan^2\theta} = \operatorname{cotan}^2\theta$ et $\frac{1}{\sin^2\theta} = \frac{\cos^2\theta + \sin^2\theta}{\sin^2\theta} = 1 + \operatorname{cotan}^2\theta$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$\operatorname{cotan}^2\theta \lt \frac{1}{\theta^2} \lt 1 + \operatorname{cotan}^2\theta$$
+:::
+
+## Question 5 : Le passage à la limite
+
+::: methode
+L’encadrement, sommé aux $m$ points $\theta_r$, coince $\sum \frac{1}{r^2}$ entre deux sommes de cotangentes connues exactement. Les deux bornes ont la même limite : c’est le théorème des gendarmes.
+:::
+
+::: etape La somme
+Avec $\frac{1}{\theta_r^2} = \frac{(2m + 1)^2}{\pi^2r^2}$, la somme des encadrements pour $r = 1, \dots, m$ donne, d’après la question 3, en notant $\Sigma_m = \sum\limits_{r=1}^{m} \frac{1}{r^2}$ :
+$$
+\begin{aligned}
+&\frac{m(2m - 1)}{3} \\
+&\lt \frac{(2m + 1)^2}{\pi^2}\,\Sigma_m \\
+&\lt m + \frac{m(2m - 1)}{3} = \frac{2m(m + 1)}{3}
+\end{aligned}
+$$
+:::
+
+::: etape La limite
+On multiplie par $\frac{\pi^2}{(2m + 1)^2}$. Quand $m \to +\infty$ :
+$$\frac{\pi^2\,m(2m - 1)}{3(2m + 1)^2} \longrightarrow \frac{2\pi^2}{12} = \frac{\pi^2}{6}$$
+et de même $\frac{2\pi^2\,m(m + 1)}{3(2m + 1)^2} \longrightarrow \frac{\pi^2}{6}$. Par encadrement, la somme partielle $\sum\limits_{r=1}^{m} \frac{1}{r^2}$ tend vers $\frac{\pi^2}{6}$.
+:::
+
+::: resultat
+$$\zeta(2) = \sum_{k=1}^{+\infty} \frac{1}{k^2} = \frac{\pi^2}{6}$$
+:::
+
+## Question 6 : Impairs et série alternée
+
+::: methode
+On regroupe les termes en deux paquets : indices pairs et impairs. Pour la série $\sum \frac{1}{n^2}$, la positivité suffit ; pour la série alternée, la famille est **sommable**, puisque ses valeurs absolues sont les $\frac{1}{n^2}$ : la sommation par paquets est licite.
+:::
+
+::: etape Les impairs
+Par sommation par paquets dans $[0\,;+\infty]$, $\zeta(2)$ est la somme des termes pairs et des termes impairs. Les pairs donnent $\sum\limits_{k=1}^{+\infty} \frac{1}{4k^2} = \frac{\zeta(2)}{4}$. Donc
+$$\sum_{k=0}^{+\infty} \frac{1}{(2k + 1)^2} = \frac{3}{4}\zeta(2) = \frac{\pi^2}{8}$$
+:::
+
+::: etape La série alternée
+La famille $\left(\frac{(-1)^{n-1}}{n^2}\right)_{n \ge 1}$ est sommable. Par sommation par paquets, sa somme est celle des impairs moins celle des pairs :
+$$\frac{\pi^2}{8} - \frac{\pi^2}{24} = \frac{\pi^2}{12}$$
+:::
+
+::: resultat
+$$\sum_{k=0}^{+\infty} \frac{1}{(2k + 1)^2} = \frac{\pi^2}{8}$$
+$$\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$$
+:::
+
+::: retenir
+Pour séparer une série en termes pairs et impairs, il faut une **justification** : la positivité, ou la sommabilité. Pour la série harmonique alternée, ce découpage est interdit : les deux paquets ont une somme infinie.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Partie imaginaire de $(\cos\theta + \mathrm{i}\sin\theta)^{2m+1}$ : indices $j = 2k + 1$, $\mathrm{i}^{2k+1} = (-1)^k\mathrm{i}$.
+2. Division par $\sin^{2m+1}\theta$.
+3. $\sin(r\pi) = 0$, $x_r$ distincts, $\deg P_m = m$ ; $\sum x_r = \dfrac{m(2m - 1)}{3}$.
+4. Études de $\theta - \sin\theta$ et $\tan\theta - \theta$ ; inverses des carrés.
+5. Encadrement, puis limite : $\zeta(2) = \dfrac{\pi^2}{6}$.
+6. Paquets : $\dfrac{\pi^2}{8}$ et $\dfrac{\pi^2}{12}$.
+
+===
+
+=== Type concours - Séries doubles : sommabilité selon un paramètre et ordre de sommation
+Id: 5789
+Difficulté: hard
+Image: v1_n476_ex5789_1_e12_grille.png,v1_n476_ex5789_2_e12_grille_corr.png,v1_n476_ex5789_3_e12_signes.png
+
+Énoncé: <!-- optitab:1 -->
+On note $\mathbb{N}^* = \{1, 2, 3, \dots\}$. Pour un réel $s \gt 1$, on note $\zeta(s) = \sum\limits_{n=1}^{+\infty} \dfrac{1}{n^s}$.
+
+**Partie A : deux familles positives**
+
+1. Soit $s \gt 0$. On considère la famille $\left(\dfrac{1}{(p + q)^s}\right)_{(p,q) \in (\mathbb{N}^*)^2}$. En la sommant par paquets $I_n = \{(p, q) \in (\mathbb{N}^*)^2,\ p + q = n\}$, montrer qu’elle est sommable si et seulement si $s \gt 2$, et qu’alors sa somme vaut $\zeta(s - 1) - \zeta(s)$.
+
+[IMAGE_1]
+
+2. Soit $\alpha \gt 0$. Montrer que $\dfrac{(p + q)^2}{2} \le p^2 + q^2 \le (p + q)^2$ pour $p, q \ge 1$, puis que la famille $\left(\dfrac{1}{(p^2 + q^2)^\alpha}\right)_{(p,q) \in (\mathbb{N}^*)^2}$ est sommable si et seulement si $\alpha \gt 1$.
+
+**Partie B : une famille où l’ordre compte**
+
+Pour $p, q \in \mathbb{N}^*$, on pose $a_{p,q} = \dfrac{1}{q^2 - p^2}$ si $p \ne q$, et $a_{p,p} = 0$.
+
+3. Soit $p \in \mathbb{N}^*$. Montrer que la série $\sum\limits_{q \ge 1} a_{p,q}$ converge et que sa somme vaut $\dfrac{3}{4p^2}$. On pourra décomposer $\dfrac{1}{q^2 - p^2}$ en éléments simples et calculer les sommes partielles d’indice $M \ge 2p$ à l’aide des nombres $H_n = \sum\limits_{k=1}^{n} \dfrac{1}{k}$.
+4. En déduire les valeurs de $\sum\limits_{p=1}^{+\infty}\left(\sum\limits_{q=1}^{+\infty} a_{p,q}\right)$ et de $\sum\limits_{q=1}^{+\infty}\left(\sum\limits_{p=1}^{+\infty} a_{p,q}\right)$.
+5. La famille $(a_{p,q})$ est-elle sommable ? Expliquer pourquoi le résultat de la question 4 ne contredit pas le théorème de Fubini, puis le vérifier directement.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Sommer par diagonales
+
+::: methode
+Le terme $\frac{1}{(p + q)^s}$ ne dépend que de $p + q$ : il est constant sur chaque diagonale $I_n$. La famille est positive, donc la sommation par paquets est licite **sans condition**, et son résultat, fini ou non, décide de la sommabilité.
+:::
+
+::: etape Les paquets
+Les ensembles $I_n$, pour $n \ge 2$, sont deux à deux disjoints et leur réunion est $(\mathbb{N}^*)^2$. Le paquet $I_n$ contient les couples $(1, n - 1), (2, n - 2), \dots, (n - 1, 1)$ : il a $n - 1$ éléments, tous de valeur $\frac{1}{n^s}$.
+:::
+
+[IMAGE_2]
+
+::: etape La somme dans $[0\,;+\infty]$
+Par sommation par paquets :
+$$\sum_{(p,q)} \frac{1}{(p + q)^s} = \sum_{n=2}^{+\infty} \frac{n - 1}{n^s}$$
+Le terme $\frac{n - 1}{n^s}$ est positif et équivalent à $\frac{1}{n^{s-1}}$ : la série converge si et seulement si $s - 1 \gt 1$, c’est-à-dire $s \gt 2$.
+:::
+
+::: etape La valeur
+Pour $s \gt 2$, les séries $\sum \frac{1}{n^{s-1}}$ et $\sum \frac{1}{n^s}$ convergent, et par linéarité :
+$$
+\begin{aligned}
+&\sum_{n=2}^{+\infty} \frac{n - 1}{n^s} \\
+&= \sum_{n=2}^{+\infty} \frac{1}{n^{s-1}} - \sum_{n=2}^{+\infty} \frac{1}{n^s} \\
+&= \big(\zeta(s - 1) - 1\big) - \big(\zeta(s) - 1\big)
+\end{aligned}
+$$
+:::
+
+::: resultat
+La famille est sommable si et seulement si $s \gt 2$, et alors
+$$\sum_{(p,q) \in (\mathbb{N}^*)^2} \frac{1}{(p + q)^s} = \zeta(s - 1) - \zeta(s)$$
+:::
+
+## Question 2 : Comparer à la famille précédente
+
+::: methode
+On encadre $p^2 + q^2$ par des multiples de $(p + q)^2$ : la famille se compare alors, dans les deux sens, à celle de la question 1 avec $s = 2\alpha$.
+:::
+
+::: etape L’encadrement
+$(p + q)^2 = p^2 + q^2 + 2pq \ge p^2 + q^2$, et $2(p^2 + q^2) - (p + q)^2 = (p - q)^2 \ge 0$. Donc, en passant aux puissances $-\alpha$ :
+$$
+\begin{aligned}
+\frac{1}{(p + q)^{2\alpha}} &\le \frac{1}{(p^2 + q^2)^\alpha} \\
+&\le \frac{2^\alpha}{(p + q)^{2\alpha}}
+\end{aligned}
+$$
+:::
+
+::: etape La conclusion
+Par croissance de la somme dans $[0\,;+\infty]$ : si $2\alpha \gt 2$, la majoration montre que la famille est sommable ; si $2\alpha \le 2$, la minoration montre que sa somme est infinie.
+:::
+
+::: resultat
+La famille $\left(\dfrac{1}{(p^2 + q^2)^\alpha}\right)$ est sommable si et seulement si $\alpha \gt 1$.
+:::
+
+::: retenir
+Pour une somme double positive, on se ramène à une somme simple en groupant les termes de même « taille » : ici, les diagonales $p + q = n$, qui contiennent environ $n$ termes de taille $\frac{1}{n^{2\alpha}}$.
+:::
+
+## Question 3 : La somme d’une ligne
+
+::: methode
+Les éléments simples transforment chaque terme en différence ; la somme partielle s’écrit alors avec des nombres harmoniques, dont les écarts se calculent exactement.
+:::
+
+::: etape Éléments simples
+Pour $q \ne p$ :
+$$\frac{1}{q^2 - p^2} = \frac{1}{2p}\left(\frac{1}{q - p} - \frac{1}{q + p}\right)$$
+:::
+
+::: etape Les deux sommes
+Soit $M \ge 2p$. Quand $q$ parcourt $\{1, \dots, M\} \setminus \{p\}$ :
+- $q - p$ parcourt $\{1 - p, \dots, -1\} \cup \{1, \dots, M - p\}$, donc $\sum \frac{1}{q - p} = -H_{p-1} + H_{M-p}$ ;
+- $q + p$ parcourt $\{p + 1, \dots, M + p\} \setminus \{2p\}$, donc $\sum \frac{1}{q + p} = H_{M+p} - H_p - \frac{1}{2p}$.
+:::
+
+::: etape La somme partielle
+Avec $H_p - H_{p-1} = \frac{1}{p}$ :
+$$
+\begin{aligned}
+&\sum_{q=1}^{M} a_{p,q} \\
+&= \frac{1}{2p}\left(\frac{3}{2p} - \left(H_{M+p} - H_{M-p}\right)\right)
+\end{aligned}
+$$
+Or $H_{M+p} - H_{M-p}$ est une somme de $2p$ termes au plus égaux à $\frac{1}{M - p + 1}$ : il tend vers $0$ quand $M \to +\infty$.
+:::
+
+::: resultat
+La série $\sum\limits_{q \ge 1} a_{p,q}$ converge, et
+$$\sum_{q=1}^{+\infty} a_{p,q} = \frac{3}{4p^2}$$
+:::
+
+## Question 4 : Lignes d’abord, colonnes d’abord
+
+::: methode
+La famille est **antisymétrique** : $a_{q,p} = -a_{p,q}$. La somme d’une colonne est donc l’opposée de la somme de la ligne de même numéro.
+:::
+
+[IMAGE_3]
+
+::: etape Lignes d’abord
+$$\sum_{p=1}^{+\infty} \frac{3}{4p^2} = \frac{3}{4}\zeta(2)$$
+:::
+
+::: etape Colonnes d’abord
+Pour $q$ fixé, $a_{p,q} = -a_{q,p}$, donc, par la question 3 (les rôles de $p$ et $q$ échangés) :
+$$\sum_{p=1}^{+\infty} a_{p,q} = -\sum_{p=1}^{+\infty} a_{q,p} = -\frac{3}{4q^2}$$
+et la somme des colonnes vaut $-\frac{3}{4}\zeta(2)$.
+:::
+
+::: resultat
+$$\sum_{p=1}^{+\infty}\sum_{q=1}^{+\infty} a_{p,q} = \frac{3}{4}\zeta(2)$$
+$$\sum_{q=1}^{+\infty}\sum_{p=1}^{+\infty} a_{p,q} = -\frac{3}{4}\zeta(2)$$
+Ces deux nombres sont différents, car $\zeta(2) \gt 0$.
+:::
+
+## Question 5 : Pas de sommabilité, pas de Fubini
+
+::: methode
+Si la famille était sommable, le théorème de Fubini imposerait l’égalité des deux sommes itérées : elle ne l’est donc pas. On le vérifie en exhibant une sous-famille de valeurs absolues de somme infinie.
+:::
+
+::: etape Par l’absurde
+Si $(a_{p,q})$ était sommable, le théorème de Fubini donnerait $\frac{3}{4}\zeta(2) = -\frac{3}{4}\zeta(2)$, donc $\zeta(2) = 0$ : c’est faux. La famille n’est pas sommable, et le théorème de Fubini ne s’applique pas : il n’y a pas de contradiction.
+:::
+
+::: etape Directement
+Par croissance de la somme dans $[0\,;+\infty]$, en ne gardant que les couples $(p, p + 1)$ :
+$$
+\begin{aligned}
+\sum_{(p,q)} |a_{p,q}| &\ge \sum_{p=1}^{+\infty} \frac{1}{(p + 1)^2 - p^2} \\
+&= \sum_{p=1}^{+\infty} \frac{1}{2p + 1} = +\infty
+\end{aligned}
+$$
+car $\frac{1}{2p + 1} \ge \frac{1}{3p}$, terme d’une série divergente.
+:::
+
+::: resultat
+La famille $(a_{p,q})$ n’est pas sommable : les deux ordres de sommation donnent $\frac{3}{4}\zeta(2)$ et $-\frac{3}{4}\zeta(2)$, sans contredire le théorème de Fubini, qui exige la sommabilité.
+:::
+
+::: retenir
+Chaque ligne et chaque colonne converge, et pourtant l’interversion échoue. Avant d’intervertir deux sommes de signe quelconque, on vérifie la **sommabilité** : c’est un calcul sur les valeurs absolues, avec Fubini positif.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|I_n| = n - 1$ ; somme $\sum\limits_{n \ge 2} \frac{n - 1}{n^s}$ : sommable si et seulement si $s \gt 2$, de somme $\zeta(s - 1) - \zeta(s)$.
+2. $(p - q)^2 \ge 0$ et $2pq \ge 0$ ; sommable si et seulement si $\alpha \gt 1$.
+3. $\frac{1}{q^2 - p^2} = \frac{1}{2p}\left(\frac{1}{q - p} - \frac{1}{q + p}\right)$ ; somme $\dfrac{3}{4p^2}$.
+4. $\dfrac{3}{4}\zeta(2)$ par lignes, $-\dfrac{3}{4}\zeta(2)$ par colonnes.
+5. Non sommable : $\sum |a_{p,q}| \ge \sum \frac{1}{2p + 1} = +\infty$.
+
+===

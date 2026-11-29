@@ -1,0 +1,604 @@
+=== Problème - Comparer fusion et vaporisation avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On veut comparer l’énergie nécessaire pour faire fondre $0{,}50$ kg de glace et pour vaporiser $0{,}50$ kg d’eau. Les énergies massiques sont en J/kg. On écrit le programme suivant.
+
+[IMAGE_1]
+
+```python
+m = 0.50
+L = {"fusion": 3.34e5,
+     "vaporisation": 2.26e6}
+for nom in L:
+    Q = m * L[nom]
+    kJ = round(Q / 1000)
+    print(nom, kJ, "kJ")
+r = L["vaporisation"] / L["fusion"]
+print(round(r, 1))
+```
+
+1. Que contient le dictionnaire `L` ? Dans quelle unité ?
+2. Que calcule la boucle ? Pourquoi divise-t-on `Q` par $1\,000$ ?
+3. Qu’affiche le programme ?
+4. Interpréter le dernier nombre affiché.
+5. Qu’affiche le programme si l’on remplace `m = 0.50` par `m = 2.0` ? Le dernier nombre change-t-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le dictionnaire
+
+::: methode
+Un dictionnaire associe une valeur à chaque clé.
+:::
+
+::: etape Clés
+Les clés sont les noms des deux changements d’état : `"fusion"` et `"vaporisation"`.
+:::
+
+::: etape Valeurs
+Les valeurs sont les énergies massiques de l’eau, en J/kg : $3{,}34 \times 10^{5}$ et $2{,}26 \times 10^{6}$.
+:::
+
+::: resultat
+`L` associe à chaque changement d’état de l’eau son énergie massique, en J/kg.
+:::
+
+::: attention Erreur fréquente
+Lire `3.34e5` comme $3{,}34 \times 5$ : la notation `e5` signifie « fois $10^{5}$ ».
+:::
+
+## Question 2 : La boucle
+
+::: methode
+On suit la boucle : `nom` prend la valeur `"fusion"`, puis `"vaporisation"`.
+:::
+
+::: etape Calcul
+À chaque tour, `Q = m * L[nom]` applique la relation $Q = m \times L$ : on obtient l’énergie en joules.
+:::
+
+::: etape Conversion
+Diviser par $1\,000$ convertit les joules en kilojoules ; `round` arrondit à l’unité.
+:::
+
+::: resultat
+La boucle calcule l’énergie de chaque changement d’état pour $0{,}50$ kg, en kJ.
+:::
+
+::: attention Erreur fréquente
+Penser que `kJ` est une unité reconnue par Python : c’est un simple nom de variable ; l’unité est écrite par le texte `"kJ"`.
+:::
+
+## Question 3 : L’affichage
+
+::: methode
+On calcule à la main chaque ligne affichée.
+:::
+
+::: etape Calculs
+$0{,}50 \times 3{,}34 \times 10^{5} = 167\,000$ J ; $0{,}50 \times 2{,}26 \times 10^{6} = 1\,130\,000$ J ; rapport $\dfrac{2{,}26 \times 10^{6}}{3{,}34 \times 10^{5}} \approx 6{,}77$.
+:::
+
+::: etape Affichage
+```console
+fusion 167 kJ
+vaporisation 1130 kJ
+6.8
+```
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le programme affiche `fusion 167 kJ`, `vaporisation 1130 kJ`, puis `6.8`.
+:::
+
+::: attention Erreur fréquente
+Oublier que `round(r, 1)` garde une décimale : le programme affiche `6.8`, et non `7`.
+:::
+
+## Question 4 : Le dernier nombre
+
+::: methode
+`r` est le quotient des deux énergies massiques.
+:::
+
+::: etape Interprétation
+Vaporiser une masse d’eau demande $6{,}8$ fois plus d’énergie que la faire fondre.
+:::
+
+::: etape Explication
+Pour passer à l’état gazeux, les molécules doivent être complètement séparées les unes des autres, ce qui demande beaucoup plus d’énergie.
+:::
+
+::: resultat
+La vaporisation demande environ $7$ fois plus d’énergie que la fusion, pour la même masse.
+:::
+
+::: attention Erreur fréquente
+Croire que ce rapport est une énergie : c’est un quotient de deux grandeurs de même unité, sans unité.
+:::
+
+## Question 5 : Avec $2{,}0$ kg
+
+::: methode
+Les énergies sont proportionnelles à la masse ; le rapport n’en dépend pas.
+:::
+
+::: etape Nouvel affichage
+$2{,}0 \times 3{,}34 \times 10^{5} = 668\,000$ J et $2{,}0 \times 2{,}26 \times 10^{6} = 4\,520\,000$ J.
+```console
+fusion 668 kJ
+vaporisation 4520 kJ
+6.8
+```
+:::
+
+::: etape Le rapport
+`r` ne fait intervenir que les énergies massiques : il reste égal à $6{,}8$.
+:::
+
+::: resultat
+Le programme affiche `fusion 668 kJ`, `vaporisation 4520 kJ` et toujours `6.8`.
+:::
+
+::: attention Erreur fréquente
+Penser que le rapport est multiplié par $4$ comme les énergies : les deux énergies sont multipliées par $4$, leur quotient ne change pas.
+:::
+
+::: retenir
+- $Q = m \times L$ : l’énergie est proportionnelle à la masse.
+- Pour l’eau, la vaporisation demande environ $7$ fois plus d’énergie que la fusion.
+- En Python, `3.34e5` signifie $3{,}34 \times 10^{5}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les énergies massiques de fusion et de vaporisation de l’eau, en J/kg.
+2. L’énergie de chaque changement d’état, convertie en kJ.
+3. `fusion 167 kJ`, `vaporisation 1130 kJ`, `6.8`.
+4. La vaporisation demande $6{,}8$ fois plus d’énergie.
+5. `fusion 668 kJ`, `vaporisation 4520 kJ`, `6.8` : le rapport ne change pas.
+
+===
+
+=== Problème - La neige carbonique
+Id: nouveau-10
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour transporter des produits surgelés, on place dans une glacière $200$ g de neige carbonique : du dioxyde de carbone solide, à $-78$ °C, qui passe directement à l’état gazeux. Données : énergie massique de sublimation du dioxyde de carbone $L_{\text{sub}} = 5{,}7 \times 10^{5}$ J/kg ; énergie massique de fusion de la glace $L_{\text{fus}} = 3{,}34 \times 10^{5}$ J/kg.
+
+[IMAGE_1]
+
+1. Nommer le changement d’état de la neige carbonique et écrire son équation.
+2. Calculer l’énergie reçue par la neige carbonique quand elle se sublime entièrement.
+3. D’où vient cette énergie ? Quel est l’effet sur les produits transportés ?
+4. Pourquoi la neige carbonique est-elle plus pratique que des glaçons pour ce transport ?
+5. Comparer l’énergie prélevée par $1$ kg de neige carbonique et par $1$ kg de glace qui fond.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Changement d’état
+
+::: methode
+On repère l’état initial et l’état final du dioxyde de carbone.
+:::
+
+::: etape Nom
+Le dioxyde de carbone passe de l’état solide à l’état gazeux sans être liquide : c’est une sublimation.
+:::
+
+::: etape Équation
+$\mathrm{CO_2(s) \rightarrow CO_2(g)}$.
+:::
+
+::: resultat
+Sublimation : $\mathrm{CO_2(s) \rightarrow CO_2(g)}$.
+:::
+
+::: attention Erreur fréquente
+Parler de fusion : la neige carbonique ne devient jamais liquide à la pression atmosphérique.
+:::
+
+## Question 2 : Énergie reçue
+
+::: methode
+$Q = m \times L_{\text{sub}}$, avec $m$ en kg.
+:::
+
+::: etape Calcul
+$Q = 0{,}200 \times 5{,}7 \times 10^{5} = 1{,}14 \times 10^{5}$ J.
+:::
+
+[IMAGE_2]
+
+::: etape Arrondi
+$L_{\text{sub}}$ a deux chiffres significatifs : $Q = 1{,}1 \times 10^{5}$ J.
+:::
+
+::: resultat
+La neige carbonique reçoit environ $1{,}1 \times 10^{5}$ J.
+:::
+
+::: attention Erreur fréquente
+Prendre $m = 200$ : la masse doit être convertie en kilogrammes.
+:::
+
+## Question 3 : Origine de l’énergie
+
+::: methode
+La sublimation est endothermique : l’énergie est prise à l’entourage.
+:::
+
+::: etape Origine
+L’énergie vient de l’air de la glacière et des produits transportés.
+:::
+
+::: etape Effet
+En cédant de l’énergie, les produits restent très froids : ils ne dégèlent pas.
+:::
+
+::: resultat
+L’énergie est prise aux produits et à l’air de la glacière, qui restent froids.
+:::
+
+::: attention Erreur fréquente
+Dire que la neige carbonique « produit du froid » : elle prélève de l’énergie à son entourage.
+:::
+
+## Question 4 : Avantage sur la glace
+
+::: methode
+On compare ce que deviennent la glace et la neige carbonique en recevant de l’énergie.
+:::
+
+::: etape Pas de liquide
+La glace fond en eau liquide qui mouille les produits ; la neige carbonique devient un gaz, qui s’échappe.
+:::
+
+::: etape Température
+À $-78$ °C, la neige carbonique est bien plus froide que la glace à $0$ °C : elle garde les produits surgelés.
+:::
+
+::: resultat
+La neige carbonique ne laisse pas de liquide et maintient une température bien plus basse.
+:::
+
+::: attention Erreur fréquente
+Penser que le dioxyde de carbone gazeux produit reste dans la glacière : il s’en échappe, la glacière ne doit donc pas être fermée hermétiquement.
+:::
+
+## Question 5 : Comparaison
+
+::: methode
+Pour $1$ kg, l’énergie échangée est égale à l’énergie massique.
+:::
+
+::: etape Valeurs
+Neige carbonique : $5{,}7 \times 10^{5}$ J ; glace : $3{,}34 \times 10^{5}$ J.
+:::
+
+::: etape Rapport
+$\dfrac{5{,}7 \times 10^{5}}{3{,}34 \times 10^{5}} = 1{,}7$.
+:::
+
+::: resultat
+À masse égale, la neige carbonique prélève environ $1{,}7$ fois plus d’énergie que la glace.
+:::
+
+::: attention Erreur fréquente
+Comparer les températures ($-78$ °C et $0$ °C) au lieu des énergies : la question porte sur l’énergie prélevée.
+:::
+
+::: retenir
+- Sublimation : solide → gaz, endothermique.
+- $Q = m \times L_{\text{sub}}$, avec $m$ en kg.
+- Un corps qui reçoit de l’énergie la prend à son entourage, qui se refroidit.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Sublimation : $\mathrm{CO_2(s) \rightarrow CO_2(g)}$.
+2. $1{,}1 \times 10^{5}$ J.
+3. Des produits et de l’air de la glacière, qui restent froids.
+4. Pas de liquide et une température de $-78$ °C.
+5. Environ $1{,}7$ fois plus.
+
+===
+
+=== Type examen - Fabriquer des glaçons
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On place au congélateur un bac contenant $200$ g d’eau liquide déjà refroidie à $0$ °C. Le congélateur retire à l’eau une puissance de $80$ W. Données : énergie massique de fusion de la glace $L_{\text{fus}} = 3{,}34 \times 10^{5}$ J/kg ; masse volumique de l’eau liquide $1{,}00$ g/mL ; masse volumique de la glace $0{,}92$ g/mL.
+
+[IMAGE_1]
+
+1. Nommer le changement d’état et écrire son équation.
+2. Cette transformation est-elle endothermique ou exothermique ?
+3. Calculer l’énergie que l’eau doit céder pour geler entièrement.
+4. Combien de temps faut-il au congélateur pour transformer toute cette eau en glace ?
+5. Calculer le volume d’eau liquide et le volume de glace obtenue. Pourquoi ne faut-il pas remplir le bac à ras bord ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Changement d’état
+
+::: methode
+L’eau passe de l’état liquide à l’état solide.
+:::
+
+::: etape Nom
+C’est une solidification.
+:::
+
+::: etape Équation
+$\mathrm{H_2O(l) \rightarrow H_2O(s)}$.
+:::
+
+::: resultat
+Solidification : $\mathrm{H_2O(l) \rightarrow H_2O(s)}$.
+:::
+
+::: attention Erreur fréquente
+Appeler ce changement « condensation » : la condensation est le passage du gaz au solide.
+:::
+
+## Question 2 : Sens de l’échange
+
+::: methode
+La solidification est la transformation inverse de la fusion, qui est endothermique.
+:::
+
+::: etape Conclusion
+La solidification est exothermique : l’eau cède de l’énergie.
+:::
+
+::: etape Rôle du congélateur
+C’est le congélateur qui retire cette énergie à l’eau.
+:::
+
+::: resultat
+La transformation est exothermique : l’eau cède de l’énergie, retirée par le congélateur.
+:::
+
+::: attention Erreur fréquente
+Penser qu’il faut « donner du froid » à l’eau : pour geler, l’eau doit perdre de l’énergie.
+:::
+
+## Question 3 : Énergie cédée
+
+::: methode
+$Q = m \times L_{\text{fus}}$, la même énergie que pour la fusion, mais cédée.
+:::
+
+::: etape Calcul
+$Q = 0{,}200 \times 3{,}34 \times 10^{5}$
+:::
+
+[IMAGE_2]
+
+::: etape Valeur
+$Q = 6{,}68 \times 10^{4}$ J.
+:::
+
+::: resultat
+L’eau doit céder $6{,}68 \times 10^{4}$ J.
+:::
+
+::: attention Erreur fréquente
+Chercher une « énergie massique de solidification » différente : c’est la même valeur que pour la fusion.
+:::
+
+## Question 4 : Durée
+
+::: methode
+$Q = P \times t$, donc $t = \dfrac{Q}{P}$.
+:::
+
+::: etape Calcul
+$t = \dfrac{6{,}68 \times 10^{4}}{80} = 835$ s.
+:::
+
+::: etape Conversion
+$835$ s, soit environ $14$ minutes.
+:::
+
+::: resultat
+Il faut environ $8{,}4 \times 10^{2}$ s, soit $14$ minutes.
+:::
+
+::: attention Erreur fréquente
+Oublier qu’un watt vaut un joule par seconde : en divisant des joules par des watts, on obtient des secondes.
+:::
+
+## Question 5 : Volumes
+
+::: methode
+$V = \dfrac{m}{\rho}$ ; la masse se conserve lors du changement d’état.
+:::
+
+::: etape Calculs
+Eau liquide : $V = \dfrac{200}{1{,}00} = 200$ mL. Glace : $V = \dfrac{200}{0{,}92} = 217$ mL.
+:::
+
+::: etape Conséquence
+La glace occupe environ $17$ mL de plus : un bac plein à ras bord déborderait.
+:::
+
+::: resultat
+$200$ mL d’eau donnent $217$ mL de glace : il faut laisser de la place pour l’augmentation de volume.
+:::
+
+::: attention Erreur fréquente
+Penser que la masse augmente avec le volume : elle reste égale à $200$ g, seule la masse volumique change.
+:::
+
+::: retenir
+- La solidification est exothermique et met en jeu la même énergie que la fusion.
+- $Q = m \times L$ et $t = \dfrac{Q}{P}$.
+- L’eau augmente de volume en gelant, à masse constante.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Solidification : $\mathrm{H_2O(l) \rightarrow H_2O(s)}$.
+2. Exothermique.
+3. $6{,}68 \times 10^{4}$ J.
+4. Environ $14$ minutes.
+5. $200$ mL d’eau, $217$ mL de glace : la glace prend plus de place.
+
+===
+
+=== Type examen - L’ébullition en montagne
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le schéma donne la température d’ébullition de l’eau pure en fonction de l’altitude : la pression de l’air diminue quand on monte. Données : altitude du mont Blanc $4\,810$ m ; énergie massique de vaporisation de l’eau vers $84$ °C : $L_{\text{vap}} \approx 2{,}3 \times 10^{6}$ J/kg.
+
+[IMAGE_1]
+
+1. Lire la température d’ébullition de l’eau au niveau de la mer et au sommet de l’Everest ($8\,849$ m).
+2. Déterminer la température d’ébullition de l’eau au sommet du mont Blanc.
+3. Pourquoi les pâtes cuisent-elles plus lentement en haute montagne ?
+4. Un alpiniste laisse s’évaporer $0{,}10$ kg d’eau en faisant bouillir son eau trop longtemps. Quelle énergie a-t-il dépensée inutilement ?
+5. Dans un autocuiseur, la pression est plus élevée que la pression atmosphérique. Comment évolue la température d’ébullition ? Quel est l’intérêt ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Lectures
+
+::: methode
+On lit l’ordonnée des points d’altitude $0$ m et $8\,849$ m.
+:::
+
+::: etape Niveau de la mer
+À $0$ m, l’eau bout à $100$ °C.
+:::
+
+::: etape Everest
+À $8\,849$ m, l’eau bout à environ $71$ °C.
+:::
+
+::: resultat
+$100$ °C au niveau de la mer ; environ $71$ °C au sommet de l’Everest.
+:::
+
+::: attention Erreur fréquente
+Croire que l’eau bout toujours à $100$ °C : cette valeur n’est valable que sous la pression atmosphérique normale.
+:::
+
+## Question 2 : Mont Blanc
+
+::: methode
+On place l’altitude $4\,810$ m sur l’axe horizontal, on rejoint la courbe, puis on lit la température.
+:::
+
+::: etape Lecture
+Entre $4\,000$ m ($86{,}7$ °C) et $6\,000$ m ($80{,}1$ °C), la courbe donne environ $84$ °C pour $4\,810$ m.
+:::
+
+[IMAGE_2]
+
+::: etape Vérification
+La température baisse d’environ $3{,}3$ °C par kilomètre : $86{,}7 - 3{,}3 \times 0{,}81 \approx 84$ °C.
+:::
+
+::: resultat
+Au sommet du mont Blanc, l’eau bout à environ $84$ °C.
+:::
+
+::: attention Erreur fréquente
+Lire la température à $4\,000$ m ou à $6\,000$ m sans tenir compte de la position exacte de $4\,810$ m sur l’axe.
+:::
+
+## Question 3 : Cuisson des pâtes
+
+::: methode
+On relie la température de l’eau bouillante à la vitesse de cuisson.
+:::
+
+::: etape Température limitée
+L’eau ne peut pas dépasser sa température d’ébullition : en altitude, elle reste vers $84$ °C au lieu de $100$ °C.
+:::
+
+::: etape Conséquence
+À plus basse température, la cuisson des aliments est plus lente.
+:::
+
+::: resultat
+L’eau bout à une température plus basse : les pâtes cuisent plus lentement.
+:::
+
+::: attention Erreur fréquente
+Penser qu’il suffit de chauffer plus fort : cela accélère l’ébullition, mais n’élève pas la température de l’eau.
+:::
+
+## Question 4 : Énergie gaspillée
+
+::: methode
+$Q = m \times L_{\text{vap}}$.
+:::
+
+::: etape Calcul
+$Q = 0{,}10 \times 2{,}3 \times 10^{6}$
+:::
+
+::: etape Valeur
+$Q = 2{,}3 \times 10^{5}$ J.
+:::
+
+::: resultat
+L’alpiniste a dépensé inutilement $2{,}3 \times 10^{5}$ J, perdus avec la vapeur.
+:::
+
+::: attention Erreur fréquente
+Utiliser l’énergie massique de fusion : il s’agit ici d’une vaporisation.
+:::
+
+## Question 5 : L’autocuiseur
+
+::: methode
+La courbe montre que la température d’ébullition diminue quand la pression diminue ; inversement, elle augmente quand la pression augmente.
+:::
+
+::: etape Température
+Dans un autocuiseur, la pression étant plus élevée, l’eau bout au-dessus de $100$ °C (vers $120$ °C).
+:::
+
+::: etape Intérêt
+Les aliments cuisent à plus haute température, donc plus vite.
+:::
+
+::: resultat
+La température d’ébullition augmente : la cuisson est plus rapide.
+:::
+
+::: attention Erreur fréquente
+Penser que l’autocuiseur chauffe plus fort : il augmente la pression, ce qui élève la température d’ébullition.
+:::
+
+::: retenir
+- La température de changement d’état dépend de la pression.
+- En altitude, l’eau bout en dessous de $100$ °C.
+- $Q = m \times L_{\text{vap}}$ pour une vaporisation.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $100$ °C ; environ $71$ °C.
+2. Environ $84$ °C.
+3. L’eau bout à plus basse température.
+4. $2{,}3 \times 10^{5}$ J.
+5. Elle augmente (vers $120$ °C) : cuisson plus rapide.
+
+===

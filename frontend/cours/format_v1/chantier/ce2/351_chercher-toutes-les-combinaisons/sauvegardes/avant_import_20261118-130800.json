@@ -1,0 +1,437 @@
+{
+ "notion": 351,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\ce2\\351_chercher-toutes-les-combinaisons",
+ "date": "2026-11-18T13:07:59",
+ "cours": [
+  {
+   "id": 352,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Former un choix complet avec un élément de chaque catégorie.\n- Organiser les couples dans un tableau.\n- Lire et compléter un arbre pour trois catégories.\n- Compter sans oubli et sans doublon.\n:::\n\n## I. Qu’est-ce qu’un choix complet ?\n\nOn prépare un sandwich avec un pain rond ou long, et une garniture : fromage, œuf ou tomate. Chaque sandwich contient exactement un pain et une garniture. « Pain rond et fromage » est un choix complet ; « pain rond » seul ne suffit pas.\n\n::: definition Une combinaison\nUne combinaison réunit les choix demandés, un dans chaque catégorie. Deux combinaisons sont différentes si au moins un de leurs choix change.\n:::\n\n## II. Organiser deux catégories dans un tableau\n\nOn code les pains R et L ; les garnitures F, O et T. R‑F signifie « pain rond, fromage ». Garder d’abord le pain rond et l’associer à chacune des garnitures ; recommencer ensuite avec le pain long.\n\n[IMAGE_1]\n\n::: methode Une case, un couple\nLes lignes indiquent les pains ; les colonnes indiquent les garnitures. À leur croisement, écrire le couple correspondant. Chaque case donne un sandwich différent.\n:::\n\n[IMAGE_2]\n\n::: exemple Compter après avoir organisé\nAvec R : R‑F, R‑O, R‑T. Avec L : L‑F, L‑O, L‑T. Il y a 3 choix pour chacun des 2 pains : 2 × 3 = 6 sandwichs.\n:::\n\n::: attention Ne pas additionner les catégories\n2 pains et 3 garnitures ne donnent pas 5 sandwichs. On ne compte pas les aliments séparément : on forme tous les couples pain-garniture.\n:::\n\n## III. Organiser trois catégories dans un arbre\n\nPour un costume, on choisit un chapeau : casquette C ou feutre F ; un haut : rouge R ou bleu B ; un pantalon : gris G ou noir N. Chaque costume contient un choix de chaque catégorie.\n\n[IMAGE_3]\n\n::: methode Un chemin, un choix complet\nPartir du départ. Choisir un chapeau, puis un haut, puis un pantalon. À chaque nouveau choix, dessiner toutes les possibilités de la catégorie suivante. Écrire le code du costume au bout du chemin.\n:::\n\n[IMAGE_4]\n\n::: exemple Lire et compter les chemins\nC‑R‑G décrit la casquette, le haut rouge et le pantalon gris. Pour un chapeau, les deux hauts permettent chacun deux pantalons : 2 × 2 = 4 costumes. Avec les deux chapeaux : 2 × 4 = 8 costumes.\n:::\n\n::: attention Garder le même ordre\nUn code sans pantalon décrit un costume incomplet. Un code avec deux pantalons ne respecte pas la règle. Dans chaque code, garder l’ordre chapeau, haut, pantalon.\n:::\n\n## IV. Vérifier que la recherche est complète\n\n::: retenir\nFixer un premier choix. Parcourir tous les choix suivants dans le même ordre. Recommencer avec le premier choix suivant. Vérifier chaque case du tableau ou chaque chemin de l’arbre : aucun choix complet ne manque et aucun ne figure deux fois.\n:::\n\n::: conseil Quand on ajoute une option\nNe pas recommencer au hasard. Chercher les nouveaux couples ou chemins que cette option permet, en gardant toutes les possibilités des autres catégories.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 290,
+   "summary": "<!-- optitab:1 -->\n::: retenir Un choix dans chaque catégorie\nUn couple réunit deux choix. Avec trois catégories, un chemin complet de l’arbre contient trois choix. Toujours garder le même ordre dans les codes.\n:::\n\nPains : rond R ou long L. Garnitures : fromage F, œuf O ou tomate T.\n\n[IMAGE_1]\n\n::: methode Tableau ou arbre\nDeux catégories : une ligne et une colonne se rencontrent dans une case. Trois catégories : suivre un chemin depuis le départ jusqu’au dernier choix. Fixer le premier choix et parcourir tous les suivants avant de changer le premier.\n:::\n\n::: exemple\nDeux pains et trois garnitures donnent 2 × 3 = 6 sandwichs complets. On compte les couples, pas les aliments séparés.\n:::\n\n::: attention Vérifier\nUn choix de chaque catégorie, pas d’oubli, pas de doublon. Un total correct ne suffit pas si la liste contient deux fois le même choix et en oublie un autre.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 4770,
+   "question": "<!-- optitab:1 -->\nOn choisit une lettre parmi A, B et C, puis un nombre parmi 1 et 2. Le code commence toujours par la lettre : A1, par exemple.\n\n[IMAGE_1]\n\n1. Garder la lettre A et écrire tous les codes possibles avec cette lettre.\n2. Compléter les codes pour B et C, puis donner la liste complète.\n3. Compter les codes et expliquer pourquoi la liste est complète.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Fixer une lettre\n\n::: methode\nParcourir les deux nombres sans changer A.\n:::\n\n::: etape Raisonnement\nOn associe A au nombre 1, puis au nombre 2. On obtient A1 et A2.\n:::\n\n::: resultat\nAvec A : A1 et A2.\n:::\n\n## Question 2 : Parcourir les autres lignes\n\n::: methode\nRecommencer le même parcours avec B, puis C.\n:::\n\n::: etape Raisonnement\nAvec B : B1, B2. Avec C : C1, C2. Chaque ligne du tableau contient tous les nombres.\n\n[IMAGE_2]\n:::\n\n::: resultat\nListe complète : A1, A2, B1, B2, C1, C2.\n:::\n\n## Question 3 : Contrôler les couples\n\n::: methode\nUne case du tableau correspond à un seul code.\n:::\n\n::: etape Raisonnement\nIl y a 2 codes pour chacune des 3 lettres : 3 × 2 = 6. On a parcouru chaque lettre et les deux nombres, sans écrire deux fois le même code.\n:::\n\n::: resultat\nIl y a 6 codes différents.\n:::\n\n::: attention Erreur fréquente\nChanger de lettre avant d’avoir utilisé tous les nombres peut faire oublier un couple.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. A1, A2.\n2. A1, A2, B1, B2, C1, C2.\n3. 3 × 2 = 6 codes.",
+   "titre": "Découverte - Associer une lettre et un nombre",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn choisit une lettre parmi A, B et C, puis un nombre parmi 1 et 2. Le code commence toujours par la lettre : A1, par exemple.\n\n[IMAGE_1]\n\n1. Garder la lettre A et écrire tous les codes possibles avec cette lettre.\n2. Compléter les codes pour B et C, puis donner la liste complète.\n3. Compter les codes et expliquer pourquoi la liste est complète."
+  },
+  {
+   "id": 4771,
+   "question": "<!-- optitab:1 -->\nUn dessert contient un yaourt et un fruit. Les yaourts sont vanille V, fraise F, chocolat C ou nature N. Les fruits sont pomme P ou banane B. On code d’abord le yaourt, puis le fruit.\n\n[IMAGE_1]\n\n1. Écrire les desserts possibles avec le yaourt vanille, puis expliquer comment compléter le tableau.\n2. Trouver le nombre de desserts différents proposés au départ.\n3. On ajoute le kiwi K aux fruits possibles. Quels nouveaux desserts apparaissent ? Combien y en a-t-il maintenant ?",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Fixer le yaourt\n\n::: methode\nAssocier chaque fruit au même yaourt.\n:::\n\n::: etape Raisonnement\nAvec la vanille : V‑P et V‑B. Pour chaque autre yaourt, on recommence avec P, puis B.\n:::\n\n::: resultat\nDeux desserts avec la vanille ; même parcours pour chaque yaourt.\n:::\n\n## Question 2 : Compter les desserts de départ\n\n::: methode\nChaque yaourt peut accompagner chacun des deux fruits.\n:::\n\n::: etape Raisonnement\nLes lignes donnent V‑P, V‑B ; F‑P, F‑B ; C‑P, C‑B ; N‑P, N‑B. Donc 4 × 2 = 8 desserts.\n\n[IMAGE_2]\n:::\n\n::: resultat\nAu départ, il y a 8 desserts différents.\n:::\n\n## Question 3 : Compter seulement les nouveautés\n\n::: methode\nAssocier le kiwi aux quatre yaourts.\n:::\n\n::: etape Raisonnement\nLes nouveaux codes sont V‑K, F‑K, C‑K et N‑K. Il y a 4 nouveaux desserts : 8 + 4 = 12. Vérification : 4 yaourts avec 3 fruits donnent 4 × 3 = 12 desserts.\n:::\n\n::: resultat\nAvec le kiwi, il y a 12 desserts différents.\n:::\n\n::: attention Erreur fréquente\nLe nouveau fruit ne donne pas un seul dessert : il peut accompagner chacun des yaourts.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. V‑P et V‑B, puis les autres yaourts avec les deux fruits.\n2. 4 × 2 = 8 desserts.\n3. V‑K, F‑K, C‑K, N‑K ; 12 desserts en tout.",
+   "titre": "Entraînement - Ajouter un fruit au choix",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn dessert contient un yaourt et un fruit. Les yaourts sont vanille V, fraise F, chocolat C ou nature N. Les fruits sont pomme P ou banane B. On code d’abord le yaourt, puis le fruit.\n\n[IMAGE_1]\n\n1. Écrire les desserts possibles avec le yaourt vanille, puis expliquer comment compléter le tableau.\n2. Trouver le nombre de desserts différents proposés au départ.\n3. On ajoute le kiwi K aux fruits possibles. Quels nouveaux desserts apparaissent ? Combien y en a-t-il maintenant ?"
+  },
+  {
+   "id": 4773,
+   "question": "<!-- optitab:1 -->\nUn drapeau utilise une couleur de fond, rouge R ou bleu B, et un symbole : cercle C, triangle T, lune L, losange D ou étoile E. On garde l’ordre couleur-symbole dans les codes.\n\n[IMAGE_1]\n\n1. Expliquer ce que signifie le code B‑L. Quelles catégories donnent les lignes et les colonnes du tableau ?\n2. Compléter tous les drapeaux en associant un symbole à chaque fond.\n3. Compter les drapeaux et vérifier que chaque symbole apparaît avec chaque couleur.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Lire une case\n\n::: methode\nUtiliser un choix de chaque catégorie.\n:::\n\n::: etape Raisonnement\nB‑L signifie fond bleu et lune. Les lignes correspondent aux couleurs ; les colonnes correspondent aux symboles.\n:::\n\n::: resultat\nB‑L : un drapeau bleu avec une lune.\n:::\n\n## Question 2 : Construire tous les couples\n\n::: methode\nFixer le fond avant de changer de symbole.\n:::\n\n::: etape Raisonnement\nAvec R : R‑C, R‑T, R‑L, R‑D, R‑E. Avec B : B‑C, B‑T, B‑L, B‑D, B‑E.\n\n[IMAGE_2]\n:::\n\n::: resultat\nChaque fond est associé aux cinq symboles.\n:::\n\n## Question 3 : Compter les possibilités\n\n::: methode\nVérifier par lignes puis par colonnes.\n:::\n\n::: etape Raisonnement\nDeux couleurs avec cinq symboles donnent 2 × 5 = 10 drapeaux. Par colonnes, chaque symbole a deux fonds : 5 × 2 = 10. Les deux comptages sont cohérents.\n:::\n\n::: resultat\nIl y a 10 drapeaux différents.\n:::\n\n::: attention Erreur fréquente\nUn drapeau avec deux symboles ne respecte pas la règle d’un seul choix dans chaque catégorie.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Lignes : couleurs ; colonnes : symboles.\n2. Les cinq symboles avec R, puis les cinq avec B.\n3. 2 × 5 = 10 drapeaux.",
+   "titre": "Entraînement - Fabriquer tous les drapeaux",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn drapeau utilise une couleur de fond, rouge R ou bleu B, et un symbole : cercle C, triangle T, lune L, losange D ou étoile E. On garde l’ordre couleur-symbole dans les codes.\n\n[IMAGE_1]\n\n1. Expliquer ce que signifie le code B‑L. Quelles catégories donnent les lignes et les colonnes du tableau ?\n2. Compléter tous les drapeaux en associant un symbole à chaque fond.\n3. Compter les drapeaux et vérifier que chaque symbole apparaît avec chaque couleur."
+  },
+  {
+   "id": 4772,
+   "question": "<!-- optitab:1 -->\nPour une tenue, on choisit un tee-shirt rouge R, bleu B ou vert V, et un short noir N, gris G, blanc C ou marron M. Lina écrit cette liste, en commençant par le tee-shirt : R‑N, R‑G, R‑C, R‑M, B‑N, B‑G, B‑C, B‑M, V‑N, V‑G, V‑C, R‑N.\n\n[IMAGE_1]\n\n1. Repérer le code écrit deux fois. Que représente-t-il ?\n2. Utiliser le tableau pour retrouver le code manquant et écrire la liste correcte.\n3. Compter les tenues différentes. Pourquoi le nombre de codes écrits par Lina ne suffisait-il pas à vérifier sa liste ?",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Chercher une répétition\n\n::: methode\nComparer les codes à l’intérieur de chaque groupe de tee-shirts.\n:::\n\n::: etape Raisonnement\nR‑N apparaît au début et à la fin. Il décrit le tee-shirt rouge avec le short noir. Cette tenue ne doit compter qu’une fois.\n:::\n\n::: resultat\nLe doublon est R‑N.\n:::\n\n## Question 2 : Remplir chaque case une fois\n\n::: methode\nParcourir les quatre shorts pour chaque tee-shirt.\n:::\n\n::: etape Raisonnement\nLa ligne verte doit contenir V‑N, V‑G, V‑C et V‑M. Le code V‑M manque. On remplace le dernier R‑N par V‑M.\n\n[IMAGE_2]\n:::\n\n::: resultat\nListe correcte : R‑N, R‑G, R‑C, R‑M ; B‑N, B‑G, B‑C, B‑M ; V‑N, V‑G, V‑C, V‑M.\n:::\n\n## Question 3 : Vérifier la liste et son total\n\n::: methode\nCompter les choix distincts, pas seulement les écritures.\n:::\n\n::: etape Raisonnement\nChaque tee-shirt donne 4 tenues : 3 × 4 = 12. La liste de Lina avait 12 écritures, mais une répétition : elle ne contenait que 11 tenues différentes et en oubliait une.\n:::\n\n::: resultat\nIl y a 12 tenues différentes dans la liste corrigée.\n:::\n\n::: attention Erreur fréquente\nUn doublon peut masquer un oubli même lorsque le nombre d’écritures semble correct.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. R‑N : tee-shirt rouge et short noir.\n2. Remplacer le dernier R‑N par V‑M.\n3. 3 × 4 = 12 ; 12 écritures ne garantissent pas 12 choix distincts.",
+   "titre": "Entraînement - Repérer un doublon et un oubli",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour une tenue, on choisit un tee-shirt rouge R, bleu B ou vert V, et un short noir N, gris G, blanc C ou marron M. Lina écrit cette liste, en commençant par le tee-shirt : R‑N, R‑G, R‑C, R‑M, B‑N, B‑G, B‑C, B‑M, V‑N, V‑G, V‑C, R‑N.\n\n[IMAGE_1]\n\n1. Repérer le code écrit deux fois. Que représente-t-il ?\n2. Utiliser le tableau pour retrouver le code manquant et écrire la liste correcte.\n3. Compter les tenues différentes. Pourquoi le nombre de codes écrits par Lina ne suffisait-il pas à vérifier sa liste ?"
+  },
+  {
+   "id": 4774,
+   "question": "<!-- optitab:1 -->\nUn menu comporte une entrée, un plat et un dessert. Entrées : soupe S ou salade T. Plats : pâtes P, riz R ou omelette O. Desserts : fruit F ou yaourt Y. Le code garde cet ordre : entrée, plat, dessert.\n\n[IMAGE_1]\n\n1. Décrire le menu S‑P‑Y. Pourquoi un code S‑P ne décrit-il pas un menu complet ?\n2. Compléter l’arbre en indiquant les desserts et les codes complets de tous les menus.\n3. Compter les menus pour une entrée, puis pour les deux entrées. Vérifier qu’aucun chemin ne s’arrête trop tôt.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Lire un chemin complet\n\n::: methode\nPrendre une option dans chacune des trois catégories.\n:::\n\n::: etape Raisonnement\nS‑P‑Y signifie soupe, pâtes et yaourt. S‑P indique l’entrée et le plat, mais il manque le dessert.\n:::\n\n::: resultat\nUn menu complet a trois choix.\n:::\n\n## Question 2 : Terminer toutes les branches\n\n::: methode\nAprès chaque plat, proposer les deux desserts.\n:::\n\n::: etape Raisonnement\nAvec S : S‑P‑F, S‑P‑Y, S‑R‑F, S‑R‑Y, S‑O‑F, S‑O‑Y. Avec T : T‑P‑F, T‑P‑Y, T‑R‑F, T‑R‑Y, T‑O‑F, T‑O‑Y.\n\n[IMAGE_2]\n:::\n\n::: resultat\nChaque chemin se termine par un dessert et un code complet.\n:::\n\n## Question 3 : Compter les menus\n\n::: methode\nCompter d’abord les choix après une entrée fixée.\n:::\n\n::: etape Raisonnement\nPour une entrée, chaque plat donne deux desserts : 3 × 2 = 6 menus. Pour deux entrées : 2 × 6 = 12 menus. On vérifie que chaque plat a bien ses deux branches de desserts.\n:::\n\n::: resultat\nIl y a 12 menus complets.\n:::\n\n::: attention Erreur fréquente\nCompter les branches d’un seul niveau ne compte pas les chemins complets de l’arbre.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. S‑P‑Y : soupe, pâtes, yaourt ; S‑P est incomplet.\n2. Six codes commençant par S et six commençant par T.\n3. 3 × 2 = 6 ; 2 × 6 = 12 menus.",
+   "titre": "Entraînement - Suivre les trois choix d’un menu",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn menu comporte une entrée, un plat et un dessert. Entrées : soupe S ou salade T. Plats : pâtes P, riz R ou omelette O. Desserts : fruit F ou yaourt Y. Le code garde cet ordre : entrée, plat, dessert.\n\n[IMAGE_1]\n\n1. Décrire le menu S‑P‑Y. Pourquoi un code S‑P ne décrit-il pas un menu complet ?\n2. Compléter l’arbre en indiquant les desserts et les codes complets de tous les menus.\n3. Compter les menus pour une entrée, puis pour les deux entrées. Vérifier qu’aucun chemin ne s’arrête trop tôt."
+  },
+  {
+   "id": 4775,
+   "question": "<!-- optitab:1 -->\nLe robot choisit un chapeau rouge R ou bleu B, un haut blanc C ou vert V, puis un pantalon gris G ou noir N. Le code suit cet ordre. On propose trois codes : R‑C‑G ; R‑C ; R‑C‑G‑N.\n\n[IMAGE_1]\n\n1. Lequel des trois codes respecte exactement les trois catégories ? Expliquer ce qui manque ou ce qui est en trop dans les autres.\n2. Compléter les codes de tous les costumes possibles et les compter.\n3. On ajoute un chapeau jaune J. Écrire les nouveaux codes et trouver le nouveau nombre de costumes.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Vérifier un code\n\n::: methode\nChercher un seul choix dans chacune des trois positions.\n:::\n\n::: etape Raisonnement\nR‑C‑G décrit un chapeau rouge, un haut blanc et un pantalon gris. R‑C n’a pas de pantalon. R‑C‑G‑N demande deux pantalons : il ne respecte pas la règle.\n:::\n\n::: resultat\nSeul R‑C‑G est un costume complet autorisé.\n:::\n\n## Question 2 : Énumérer les costumes valides\n\n::: methode\nAprès chaque chapeau, parcourir les deux hauts et les deux pantalons.\n:::\n\n::: etape Raisonnement\nAvec R : R‑C‑G, R‑C‑N, R‑V‑G, R‑V‑N. Avec B : B‑C‑G, B‑C‑N, B‑V‑G, B‑V‑N. Pour un chapeau : 2 × 2 = 4 costumes. Pour deux chapeaux : 2 × 4 = 8.\n\n[IMAGE_2]\n:::\n\n::: resultat\nIl y a 8 costumes complets au départ.\n:::\n\n## Question 3 : Ajouter un premier choix\n\n::: methode\nLe nouveau chapeau garde tous les choix des catégories suivantes.\n:::\n\n::: etape Raisonnement\nLes nouveautés sont J‑C‑G, J‑C‑N, J‑V‑G et J‑V‑N : 4 costumes. Donc 8 + 4 = 12 costumes. On retrouve 3 chapeaux avec 4 possibilités pour chacun : 3 × 4 = 12.\n:::\n\n::: resultat\nAvec le chapeau jaune, il y a 12 costumes.\n:::\n\n::: attention Erreur fréquente\nUn code n’est pas valide simplement parce qu’il utilise des lettres connues : chaque catégorie doit apparaître exactement une fois.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. R‑C‑G convient ; R‑C est incomplet ; R‑C‑G‑N a deux pantalons.\n2. Quatre costumes avec R, quatre avec B : 8 en tout.\n3. Quatre nouveaux codes commençant par J ; 12 costumes en tout.",
+   "titre": "Entraînement - Vérifier les costumes complets du robot",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe robot choisit un chapeau rouge R ou bleu B, un haut blanc C ou vert V, puis un pantalon gris G ou noir N. Le code suit cet ordre. On propose trois codes : R‑C‑G ; R‑C ; R‑C‑G‑N.\n\n[IMAGE_1]\n\n1. Lequel des trois codes respecte exactement les trois catégories ? Expliquer ce qui manque ou ce qui est en trop dans les autres.\n2. Compléter les codes de tous les costumes possibles et les compter.\n3. On ajoute un chapeau jaune J. Écrire les nouveaux codes et trouver le nouveau nombre de costumes."
+  },
+  {
+   "id": 4776,
+   "question": "<!-- optitab:1 -->\nUn sandwich contient un pain : rond R, long L ou complet C ; et une garniture : fromage F, œuf O, tomate T ou jambon J. Noé annonce : « Trois pains et quatre garnitures font sept sandwichs différents. »\n\n[IMAGE_1]\n\n1. Expliquer ce que compte l’addition de Noé et pourquoi elle ne compte pas les sandwichs.\n2. Organiser tous les sandwichs dans le tableau et trouver leur nombre.\n3. Vérifier le résultat en fixant d’abord la garniture au lieu du pain.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Distinguer options et couples\n\n::: methode\nUn sandwich réunit deux options, ce n’est pas une option isolée.\n:::\n\n::: etape Raisonnement\n3 + 4 = 7 compte les sortes de pains et de garnitures séparément. Mais chaque pain peut être associé à chacune des quatre garnitures.\n:::\n\n::: resultat\nIl faut compter les couples pain-garniture.\n:::\n\n## Question 2 : Former tous les sandwichs\n\n::: methode\nParcourir les quatre garnitures pour chacun des trois pains.\n:::\n\n::: etape Raisonnement\nAvec R : R‑F, R‑O, R‑T, R‑J. Avec L : L‑F, L‑O, L‑T, L‑J. Avec C : C‑F, C‑O, C‑T, C‑J. Donc 3 × 4 = 12 sandwichs.\n\n[IMAGE_2]\n:::\n\n::: resultat\nIl y a 12 sandwichs différents.\n:::\n\n## Question 3 : Compter par colonnes\n\n::: methode\nFixer une garniture et parcourir les trois pains.\n:::\n\n::: etape Raisonnement\nChaque garniture donne 3 sandwichs : les trois pains avec F, puis avec O, T et J. Cela donne 4 × 3 = 12. Les deux parcours retrouvent exactement les mêmes couples.\n:::\n\n::: resultat\nLe comptage par garniture confirme 12 sandwichs.\n:::\n\n::: attention Erreur fréquente\nAdditionner les nombres de choix ne donne pas le nombre de couples possibles.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Sept compte les options séparées, pas leurs associations.\n2. 3 × 4 = 12 sandwichs.\n3. 4 × 3 = 12, comme le comptage par pain.",
+   "titre": "Problème - Corriger l’addition des catégories",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn sandwich contient un pain : rond R, long L ou complet C ; et une garniture : fromage F, œuf O, tomate T ou jambon J. Noé annonce : « Trois pains et quatre garnitures font sept sandwichs différents. »\n\n[IMAGE_1]\n\n1. Expliquer ce que compte l’addition de Noé et pourquoi elle ne compte pas les sandwichs.\n2. Organiser tous les sandwichs dans le tableau et trouver leur nombre.\n3. Vérifier le résultat en fixant d’abord la garniture au lieu du pain."
+  },
+  {
+   "id": 4777,
+   "question": "<!-- optitab:1 -->\nUne roue indique A, B ou C ; une autre indique 1, 2 ou 3. On note un résultat par la lettre suivie du nombre, par exemple A1. On cherche seulement les résultats différents que les deux roues peuvent afficher ensemble.\n\n[IMAGE_1]\n\n1. Fixer le nombre 2 et écrire les résultats possibles avec ce nombre.\n2. Organiser et compter tous les résultats lettre-nombre.\n3. Lina voudrait compter A1 et 1A comme deux résultats différents. Expliquer pourquoi cela ne respecte pas le codage choisi.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Changer de parcours\n\n::: methode\nFixer le nombre et parcourir les lettres.\n:::\n\n::: etape Raisonnement\nAvec le nombre 2, les lettres donnent A2, B2 et C2. On peut commencer par le nombre pour chercher, tout en écrivant la lettre en premier dans chaque code.\n:::\n\n::: resultat\nAvec 2 : A2, B2, C2.\n:::\n\n## Question 2 : Remplir le tableau\n\n::: methode\nChaque lettre peut accompagner chacun des trois nombres.\n:::\n\n::: etape Raisonnement\nAvec A : A1, A2, A3. Avec B : B1, B2, B3. Avec C : C1, C2, C3. Donc 3 × 3 = 9 résultats différents.\n\n[IMAGE_2]\n:::\n\n::: resultat\nIl y a 9 résultats différents.\n:::\n\n## Question 3 : Éviter un faux doublon de notation\n\n::: methode\nUn résultat décrit les deux roues, pas l’ordre des lettres sur le papier.\n:::\n\n::: etape Raisonnement\nA1 signifie A sur la roue des lettres et 1 sur la roue des nombres. Écrire 1A pour ces mêmes choix ne crée pas un nouveau résultat ; en plus, notre règle impose la lettre d’abord.\n:::\n\n::: resultat\nOn garde A1 et on ne recompte pas les mêmes choix avec une autre écriture.\n:::\n\n::: attention Erreur fréquente\nChanger la façon d’écrire un même choix ne crée pas une nouvelle combinaison.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. A2, B2 et C2.\n2. 3 × 3 = 9 résultats.\n3. A1 et 1A décriraient les mêmes choix ; le code autorisé est A1.",
+   "titre": "Problème - Garder un seul codage pour les deux roues",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne roue indique A, B ou C ; une autre indique 1, 2 ou 3. On note un résultat par la lettre suivie du nombre, par exemple A1. On cherche seulement les résultats différents que les deux roues peuvent afficher ensemble.\n\n[IMAGE_1]\n\n1. Fixer le nombre 2 et écrire les résultats possibles avec ce nombre.\n2. Organiser et compter tous les résultats lettre-nombre.\n3. Lina voudrait compter A1 et 1A comme deux résultats différents. Expliquer pourquoi cela ne respecte pas le codage choisi."
+  },
+  {
+   "id": 4778,
+   "question": "<!-- optitab:1 -->\nOn souhaite inventer une situation avec deux catégories. On choisira exactement une option de chaque catégorie, et l’on veut obtenir 12 couples différents. On peut utiliser des couleurs, formes, vêtements ou accessoires.\n\n[IMAGE_1]\n\n1. Proposer deux organisations différentes en donnant le nombre d’options de chaque catégorie et des noms pour ces options.\n2. Pour la première organisation, organiser les couples dans un tableau et vérifier qu’ils sont tous différents.\n3. Vérifier les deux organisations et expliquer comment éviter un oubli ou un doublon.",
+   "etapes": "<!-- optitab:1 -->\n\n## Question 1 : Construire deux situations\n\n::: methode\nChercher deux façons de former des groupes égaux donnant douze.\n:::\n\n::: etape Raisonnement\nExemples : 3 couleurs, rouge R, bleu B et vert V, avec 4 formes, cercle C, triangle T, lune L et étoile E ; ou 2 chapeaux, casquette A et feutre B, avec 6 foulards numérotés de 1 à 6. D’autres choix conviennent si toutes les associations sont autorisées.\n:::\n\n::: resultat\nDeux organisations possibles : 3 avec 4 ; 2 avec 6.\n:::\n\n## Question 2 : Énumérer les couples de la première situation\n\n::: methode\nFixer une couleur avant de parcourir les quatre formes.\n:::\n\n::: etape Raisonnement\nAvec R : R‑C, R‑T, R‑L, R‑E. Avec B : B‑C, B‑T, B‑L, B‑E. Avec V : V‑C, V‑T, V‑L, V‑E. Chaque case correspond à une association différente.\n\n[IMAGE_2]\n:::\n\n::: resultat\nLes douze couples sont écrits une seule fois.\n:::\n\n## Question 3 : Vérifier la recherche complète\n\n::: methode\nCompter et contrôler chaque premier choix.\n:::\n\n::: etape Raisonnement\nPour les couleurs et formes : 3 × 4 = 12. Pour les chapeaux et foulards : 2 × 6 = 12. Dans chaque situation, on fixe un premier choix et on parcourt tous les seconds. On coche chaque case une seule fois.\n:::\n\n::: resultat\nLes deux organisations donnent bien 12 couples sans oubli ni doublon.\n:::\n\n::: attention Erreur fréquente\nPour compter toutes les associations avec une multiplication, chaque option de la première catégorie doit pouvoir accompagner chaque option de la seconde.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Exemples : 3 couleurs et 4 formes ; 2 chapeaux et 6 foulards.\n2. Les quatre formes avec R, puis B, puis V.\n3. 3 × 4 = 12 et 2 × 6 = 12 ; parcourir chaque case une seule fois.",
+   "titre": "Synthèse - Inventer un choix qui donne douze couples",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn souhaite inventer une situation avec deux catégories. On choisira exactement une option de chaque catégorie, et l’on veut obtenir 12 couples différents. On peut utiliser des couleurs, formes, vêtements ou accessoires.\n\n[IMAGE_1]\n\n1. Proposer deux organisations différentes en donnant le nombre d’options de chaque catégorie et des noms pour ces options.\n2. Pour la première organisation, organiser les couples dans un tableau et vérifier qu’ils sont tous différents.\n3. Vérifier les deux organisations et expliquer comment éviter un oubli ou un doublon."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 961,
+   "proprietaire": 352,
+   "position": 1,
+   "image": "cours_images/v1_n351_co352_1_cours_tableau_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau à compléter pour les deux pains et les trois garnitures.",
+   "title_text": "",
+   "width": 310,
+   "height": 278
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2012,
+   "proprietaire": 352,
+   "position": 2,
+   "image": "cours_images/v1_n351_co352_2_cours_tableau_corrige.png",
+   "legende": null,
+   "alt_text": "Les six couples pain-garniture écrits une fois chacun en vert.",
+   "title_text": "",
+   "width": 310,
+   "height": 337
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2013,
+   "proprietaire": 352,
+   "position": 3,
+   "image": "cours_images/v1_n351_co352_3_cours_arbre_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre des chapeaux et hauts à compléter par les pantalons et les codes.",
+   "title_text": "",
+   "width": 441,
+   "height": 484
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2014,
+   "proprietaire": 352,
+   "position": 4,
+   "image": "cours_images/v1_n351_co352_4_cours_arbre_corrige.png",
+   "legende": null,
+   "alt_text": "Les huit chemins chapeau-haut-pantalon complétés et codés en vert.",
+   "title_text": "",
+   "width": 451,
+   "height": 592
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 671,
+   "proprietaire": 290,
+   "position": 1,
+   "image": "synthesis_images/v1_n351_fi290_1_fiche_tableau.png",
+   "legende": null,
+   "alt_text": "Deux pains et trois garnitures, six couples répartis dans six cases.",
+   "title_text": "",
+   "width": 316,
+   "height": 337
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7291,
+   "proprietaire": 4770,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4770_1_ex4770_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau des trois lettres et des deux nombres. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 308,
+   "height": 330
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7292,
+   "proprietaire": 4770,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4770_2_ex4770_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des trois lettres et des deux nombres. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 308,
+   "height": 389
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7293,
+   "proprietaire": 4771,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4771_1_ex4771_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau des quatre yaourts et des deux fruits de départ. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 330,
+   "height": 387
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7294,
+   "proprietaire": 4771,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4771_2_ex4771_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des quatre yaourts et des deux fruits de départ. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 330,
+   "height": 446
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7297,
+   "proprietaire": 4773,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4773_1_ex4773_enonce.png",
+   "legende": null,
+   "alt_text": "Grille des deux couleurs et des cinq symboles de drapeaux. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 397,
+   "height": 326
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7298,
+   "proprietaire": 4773,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4773_2_ex4773_corrige.png",
+   "legende": null,
+   "alt_text": "Grille des deux couleurs et des cinq symboles de drapeaux. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 397,
+   "height": 385
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7295,
+   "proprietaire": 4772,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4772_1_ex4772_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau des trois tee-shirts et des quatre shorts pour repérer chaque tenue. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 383,
+   "height": 330
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7296,
+   "proprietaire": 4772,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4772_2_ex4772_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des trois tee-shirts et des quatre shorts pour repérer chaque tenue. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 383,
+   "height": 389
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 3290,
+   "proprietaire": 4774,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4774_1_ex4774_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre des deux entrées, trois plats et deux desserts. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 441,
+   "height": 654
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7299,
+   "proprietaire": 4774,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4774_2_ex4774_corrige.png",
+   "legende": null,
+   "alt_text": "Arbre des deux entrées, trois plats et deux desserts. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 448,
+   "height": 762
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7300,
+   "proprietaire": 4775,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4775_1_ex4775_enonce.png",
+   "legende": null,
+   "alt_text": "Arbre des chapeaux, hauts et pantalons du robot. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 441,
+   "height": 481
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7301,
+   "proprietaire": 4775,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4775_2_ex4775_corrige.png",
+   "legende": null,
+   "alt_text": "Arbre des chapeaux, hauts et pantalons du robot. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 451,
+   "height": 588
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7302,
+   "proprietaire": 4776,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4776_1_ex4776_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau des trois pains et des quatre garnitures. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 383,
+   "height": 332
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7303,
+   "proprietaire": 4776,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4776_2_ex4776_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des trois pains et des quatre garnitures. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 383,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7304,
+   "proprietaire": 4777,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4777_1_ex4777_enonce.png",
+   "legende": null,
+   "alt_text": "Tableau des trois lettres et des trois nombres des deux roues. Recherche à compléter, sans total écrit.",
+   "title_text": "",
+   "width": 314,
+   "height": 330
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7305,
+   "proprietaire": 4777,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4777_2_ex4777_corrige.png",
+   "legende": null,
+   "alt_text": "Tableau des trois lettres et des trois nombres des deux roues. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 314,
+   "height": 389
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7306,
+   "proprietaire": 4778,
+   "position": 1,
+   "image": "exercice_images/v1_n351_ex4778_1_ex4778_enonce.png",
+   "legende": null,
+   "alt_text": "Deux catégories à choisir pour former douze couples différents. Douze est l’objectif donné.",
+   "title_text": "",
+   "width": 382,
+   "height": 388
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 7307,
+   "proprietaire": 4778,
+   "position": 2,
+   "image": "exercice_images/v1_n351_ex4778_2_ex4778_corrige.png",
+   "legende": null,
+   "alt_text": "Deux catégories à choisir pour former douze couples différents. Exemples complétés en vert.",
+   "title_text": "",
+   "width": 402,
+   "height": 954
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 2421
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2422
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2423
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 802
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 803
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8372
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8373
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8374
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8375
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8376
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8377
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8378
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8379
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8380
+  }
+ ],
+ "exercices_crees": []
+}

@@ -43,3 +43,9 @@ Programme de 4e (cycle 4) : pyramide et cône de révolution (vocabulaire, persp
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur (une compilation LuaTeX « sans texte » a échoué une fois au démarrage, erreur passagère du cache partagé ; recompilée sans problème).
+
+## Reprise des schémas — 17/11 13 h 48
+Vérifié question par question : solides, patrons et volumes déjà illustrés dans chaque exercice et chaque partie du cours ; aucun ajout nécessaire
+
+## Passe finale — 18/11 09 h 25
+21 exercices, 222 contrôles justes ; volumes, π, Pythagore et cosinus recalculés : tous justes. 2 erreurs fréquentes reformulées (3696 « SB = 6 cm », 3705 coordonnées). Schéma 3696 (énoncé et corrigé) : « 6 cm » de la hauteur [SA] posé sur l'arête [SB] → descendu contre [SA]. 55 schémas relus.

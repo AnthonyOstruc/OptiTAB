@@ -724,7 +724,8 @@ def tetra(corrige):
           nd(so.p("S"), "$S$", 90),
           txt(lerp(so.p("A"), so.p("B"), 0.5), r"$4$ cm", "north", OR, ",yshift=-2pt"),
           milieu(so.p("A"), so.p("C"), r"$3$ cm", -1, 0.08, OR),
-          nd(lerp(so.p("A"), so.p("S"), 0.62), r"$6$ cm", 180, 0.1, OR)]
+          # « 6 cm » plus bas sur [SA] : plus haut, il chevauchait l'arête [SB]
+          nd(lerp(so.p("A"), so.p("S"), 0.3), r"$6$ cm", 180, 0.1, OR)]
     if corrige:
         L.append(milieu(so.p("B"), so.p("S"), r"$SB \approx 7{,}21$ cm", 1, 0.1, VE))
     return tikz(L)

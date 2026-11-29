@@ -61,9 +61,10 @@
 // Notifications de la barre du haut (espace élève et parent).
 // Mêmes données et mêmes actions que l'ancien centre de notifications.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   BellIcon,
+  ClipboardDocumentCheckIcon,
   CheckCircleIcon,
   LockOpenIcon,
   SparklesIcon,
@@ -76,6 +77,7 @@ import { deleteNotification, deleteAllNotifications } from '@/api/users'
 
 const store = useNotificationStore()
 const route = useRoute()
+const router = useRouter()
 
 const ouvert = ref(false)
 const racine = ref(null)
@@ -89,7 +91,8 @@ const APPARENCES = {
   level_up: { icon: TrophyIcon, ton: 'navy' },
   exercise_unlocked: { icon: LockOpenIcon, ton: 'green' },
   chapter_completed: { icon: CheckCircleIcon, ton: 'green' },
-  achievement: { icon: StarIcon, ton: 'orange' }
+  achievement: { icon: StarIcon, ton: 'orange' },
+  homework: { icon: ClipboardDocumentCheckIcon, ton: 'navy' }
 }
 const apparence = (type) => APPARENCES[type] || { icon: BellIcon, ton: 'navy' }
 
@@ -126,6 +129,11 @@ function fermer(rendreLeFocus = false) {
 
 async function lire(n) {
   if (!n.read) await store.markAsRead(n.id)
+  // Exercices donnés par le professeur : on va droit à la liste « À faire ».
+  if (n.type === 'homework' && n.data?.lien) {
+    fermer()
+    router.push(n.data.lien).catch(() => {})
+  }
 }
 
 function toutLire() {

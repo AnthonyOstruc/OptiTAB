@@ -44,3 +44,9 @@ Programme du cycle 4 (thème « Algorithmique et programmation », programmation
 
 ## Remarques pour l'orchestrateur
 - Le module `scratch.py` peut servir à la notion 253 (sujets type brevet) : copier `figures/scratch.py` dans son dossier `figures/` et `from scratch import *`.
+
+## Reprise des schémas — 17/11 15 h 14
+Vérifié question par question : scripts Scratch et tracés présents dans chaque partie et chaque exercice ; aucun ajout nécessaire
+
+## Passe finale — 18/11 10 h 20
+10 erreurs fréquentes ajoutées (2444, 2446, 2451, 2452, 2454, 2455, 2457, 2459, 2460, 2461) ; méthode + étape (2455 Q2, 2456 Q5, 2457 Q3, 2461 Q1) ; 44 scripts exécutés : résultats justes ; 55 schémas (scripts, tracés) conformes

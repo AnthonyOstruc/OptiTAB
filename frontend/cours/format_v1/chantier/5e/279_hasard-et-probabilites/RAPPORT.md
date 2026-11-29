@@ -54,3 +54,9 @@ Progression 3 Découverte / 3 Entraînement / 2 Problème / 2 Synthèse. Les 10 
 ## Historique : révision du 30 octobre 2026
 
 21 blocs et leurs identifiants conservés, 114 questions corrigées, 6 exercices remplacés ; audit exact (370 assertions), 4 figures, 65 vues mobiles et 65 vues ordinateur sans anomalie. Le détail complet est dans `sauvegardes/avant_refonte_20261104/RAPPORT.md`.
+
+## Reprise des schémas — 17/11 12 h 43
+Vérifié question par question : 6 figures au cours (chaque partie), urnes, roues, échelles et graphiques de fréquences dans les corrigés ; aucun ajout nécessaire
+
+## Passe finale — 18/11 08 h 32
+247 contrôles refaits (issues, probabilités, fréquences, urnes, roues et sacs recomptés sur les figures), aucun faux ; erreurs fréquentes déjà rangées sous leur question ; schémas vérifiés, aucun à refaire ; rien à republier (contenu inchangé) ; verif mis à jour

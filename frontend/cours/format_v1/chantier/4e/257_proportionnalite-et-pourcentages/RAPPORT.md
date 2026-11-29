@@ -39,3 +39,9 @@ Programme de 4e (cycle 4) : reconnaître la proportionnalité (tableau, graphiqu
 
 - Les vitesses sont traitées comme grandeur proportionnelle à la durée (programme de 4e) ; la notion 258 « Grandeurs composées » reprendra les conversions km/h ↔ m/s.
 - 2639 (mélange) utilise une équation du premier degré (notion 256 de 4e).
+
+## Reprise des schémas — 17/11 13 h 14
+1 schéma : corrigé 2632 Q4 (augmentation de 6 € comparée au prix de départ 40 €). Le cours avait déjà une figure par partie ; les autres exercices sont illustrés ou de calcul direct
+
+## Passe finale — 18/11 08 h 54
+21 exercices, 193 contrôles justes, aucun résultat faux. 4 égalités fausses d'erreurs fréquentes réécrites en mots (2622, 2623, 2627, 2632) + 1 dans la fiche (2 h 20 min). Schéma 2624 (corrigé) : étiquette G2 qui touchait le pointillé 9,6 € remontée.

@@ -76,3 +76,17 @@ Retiré : l’ancienne figure « loi des sinus » (cercle circonscrit, hors prog
 ## Remarques pour l’orchestrateur
 
 - Le titre de l’Id 1401 change (exercice remplacé).
+
+## Reprise des schémas — 17/11 16 h 52
+3 schémas : au cours, le signe du produit scalaire selon l'angle (partie I), u(2 ; −1) ⟂ v(3 ; 6) dans un repère (partie IV) ; corrigé 1394 Q1 (u(3 ; 4) ⟂ v(−4 ; 3)). Partie III (règles) et exercices de calcul : pas de schéma utile
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 21 h 46
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` ; ancienne vérification conservée sous `verif_produit_scalaire.py` (138 contrôles).
+- 10 exercices (au lieu de 16) : 1393, 1394, 7237 (nouveau : questions flash, dont un produit scalaire par projection dans un carré avec figure), 1395 (+ question 6 : coordonnées par produits scalaires), 1396, 1398, 4938, 1400, 4940, 1401 (seul DS, renuméroté 1 → 8).
+- Retirés en base (sauvegarde `sauvegardes/retirer_exercices_158_20261126-214522.json`) : 1397, 1399, 1402, 1403, 1404, 1405, 4939 (DS et « Type examen » en double, MA · MB = k et médiane hors capacités attendues).
+- Titres explicites (fin des « Produit Scalaire - Type 1… ») : 1393, 1394, 1395, 1396, 1398, 1400.
+- Programme 2026 : coordonnées dans une base orthonormée par produits scalaires (cours IV, fiche, 1395 Q6, flash Q6) ; ‖u − v‖² (cours, 1396, flash Q5). Cours 15 144 car. avec partie VI « Automatismes et erreurs fréquentes ».
+- Schémas : 4 nouveaux (énoncé et corrigé de 7237, corrigés de 1395 et 1396). Énoncés sans schéma : 1393, 1394, 1395, 1396 (calculs en coordonnées ou avec des normes) ; corrigé sans schéma : 1393.
+- Erreur fréquente à chacune des 59 questions, « À retenir » partout.
+- Piège rencontré : coupe_blocs.py avait coupé une ligne au milieu d'un \left( … \right) (démonstration de l'expression analytique) → MathJax « Misplaced & », publication bloquée ; ligne réécrite à la main avec \Big( … \Big).
+- Contrôles : verif_ajouts_20261126.py 29 contrôles, verif_158.py 1 605, pédagogie conforme, MathJax 1 276 formules sans erreur, base relue.

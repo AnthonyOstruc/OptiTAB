@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""Figures cotées et lectures de mesures, CM2 301."""
+from pathlib import Path
+import math,json
+FIGURES={}
+def tikz(L):return '\\begin{tikzpicture}\n'+'\n'.join(L)+'\n\\end{tikzpicture}'
+def node(x,y,s,c='otInk',style=''):
+ return rf'\node[text={c}{","+style if style else ""}] at ({x},{y}) {{{s}}};'
+def ruler(a,b,corr=False):
+ L=[];step=.077
+ L.append(r'\draw[otNavy,line width=.7pt] (0,0)--(5.775,0);')
+ for i in range(76):
+  h=.35 if i%10==0 else .23 if i%5==0 else .14
+  L.append(rf'\draw[otNavy,line width=.4pt] ({i*step},0)--({i*step},{-h});')
+  if i%10==0:L.append(node(i*step,-.65,f'${i}$',style=r'font=\small'))
+ L.append(node(5.8,-1.16,'mm','otMuted'))
+ col='otGreenDark' if corr else 'otNavy'
+ L.append(rf'\draw[{col},line width=1.7pt] ({a*step},1)--({b*step},1);')
+ for v,name in [(a,'A'),(b,'B')]:
+  L.append(rf'\draw[otMuted,dashed,line width=.5pt] ({v*step},.05)--({v*step},.9);')
+  L.append(rf'\fill[{col}] ({v*step},1) circle (1.6pt);')
+  L.append(node(v*step,1.48,f'${v}$ mm' if corr else f'${name}$',col))
+ if corr:L.append(node(2.9,2.18,f'${b}-{a}={b-a}$ mm','otGreenDark'))
+ return tikz(L)
+LCOURSE=[(0,0),(7,0),(7,2),(3,2),(3,5),(0,5)]
+LEX=[(0,0),(8,0),(8,3),(3,3),(3,6),(0,6)]
+def polygon(points,lengths,scale=.6,corr=False,interior=None,title='',result=''):
+ L=[];col='otGreenDark' if corr else 'otNavy';p=[(x*scale,y*scale) for x,y in points]
+ path='--'.join(f'({x},{y})' for x,y in p)
+ L.append(rf'\draw[{col},line width=1.2pt,fill={col}!5] {path}--cycle;')
+ # Cotation dans l'espace extérieur, à distance du milieu de chaque côté.
+ for (x1,y1),(x2,y2),length in zip(p,p[1:]+p[:1],lengths):
+  dx=x2-x1;dy=y2-y1;norm=math.hypot(dx,dy);off=.45
+  x=(x1+x2)/2+off*dy/norm;y=(y1+y2)/2-off*dx/norm
+  L.append(node(round(x,4),round(y,4),f'${length}$ cm',col))
+ if interior:
+  u,v=interior
+  L.append(rf'\draw[otMuted,dashed,line width=.65pt] ({u[0]*scale},{u[1]*scale})--({v[0]*scale},{v[1]*scale});')
+  L.append(node((u[0]+v[0])*scale/2+.2,u[1]*scale-.45,'trait intérieur','otMuted',r'font=\small'))
+ maxy=max(y for x,y in p);maxx=max(x for x,y in p)
+ if title:L.append(node(maxx/2,maxy+.85,title))
+ if corr and result:L.append(node(maxx/2,-1.2,result,'otGreenDark'))
+ return L
+def contours(corr=False):
+ # Triangle 4-5-6 : coordonnées exactes, triangle fermé.
+ p=[(0,0),(6,0),(2.25,math.sqrt(16-2.25**2))]
+ L=polygon(p,[6,5,4],.68,corr,title='Triangle',result=r'$4+5+6=15$ cm')
+ L.append(r'\begin{scope}[shift={(0,-6.1)}]')
+ L+=polygon(LEX,[8,3,5,3,3,6],.6,corr,((0,3),(3,3)),title='Figure en L',result=r'Périmètre : $28$ cm')
+ L.append(r'\end{scope}')
+ return tikz(L)
+def rectangle():
+ L=polygon([(0,0),(6,0),(6,4),(0,4)],[6,4,6,4],.72,True,result=r'$6+4+6+4=20$ cm')
+ for x,y,sx,sy in [(0,0,1,1),(4.32,0,-1,1),(4.32,2.88,-1,-1),(0,2.88,1,-1)]:
+  L.append(rf'\draw[otMuted] ({x+sx*.18},{y})--({x+sx*.18},{y+sy*.18})--({x},{y+sy*.18});')
+ return tikz(L)
+def jug(corr=False):
+ L=[];col='otGreenDark' if corr else 'otNavy'
+ L.append(r'\fill[otSky] (0,0) rectangle (1.9,2.4);')
+ L.append(r'\draw[otNavy,line width=1pt] (0,3.3)--(0,0)--(1.9,0)--(1.9,3.3);')
+ L.append(r'\draw[otNavy,line width=.8pt] (1.9,.8)--(2.4,.8)--(2.4,2.6)--(1.9,2.6);')
+ for i in range(11):
+  L.append(rf'\draw[otMuted] (.1,{i*.3})--(.42,{i*.3});')
+  if i%5==0:L.append(node(-.5,i*.3,f'${i}$','otInk'))
+ L.append(node(-.5,3.55,'dL','otMuted'))
+ L.append(rf'\draw[{col},line width=1.3pt] (.02,2.4)--(1.88,2.4);')
+ if corr:
+  L.append(node(3.05,2.4,'$8$ dL','otGreenDark'))
+  L.append(node(1,-.65,r'$8$ dL $=0{,}8$ L $=800$ mL','otGreenDark'))
+ return tikz(L)
+def ribbon(corr=False):
+ L=[];col='otGreenDark' if corr else 'otNavy';edge=1.25;last=6
+ L.append(r'\draw[otNavy,line width=.8pt] (0,0) rectangle (6,.65);')
+ L.append(r'\fill[otOrange!18] (.01,.01) rectangle (1.24,.64);')
+ L.append(r'\fill[otSky] (1.26,.01) rectangle (5.99,.64);')
+ for x in [edge+i*.95 for i in range(5)]:L.append(rf'\draw[otNavy,line width=.8pt] ({x},0)--({x},.65);')
+ L.append(node(.625,1.12,'$75$ cm'))
+ L.append(node(3,1.9,r'Ruban initial : $3{,}6$ m'))
+ L.append(node(3.625,-.55,'$5$ morceaux égaux',col))
+ if corr:
+  L.append(node(3,-1.3,r'Reste : $285$ cm ; chacun : $57$ cm','otGreenDark'))
+ else:L.append(node(3.625,.325,'$?$ cm'))
+ return tikz(L)
+def boxes(lines,corr=False):
+ col='otGreenDark' if corr else 'otNavy';L=[]
+ for i,t in enumerate(lines):
+  y=-i*1.5
+  L.append(rf'\node[draw={col},rounded corners=3pt,fill={col}!5,minimum width=5.8cm,minimum height=.85cm,text={col}] (b{i}) at (2.9,{y}) {{{t}}};')
+  if i:L.append(rf'\draw[otMuted,-{{Stealth}}] (b{i-1}.south)--(b{i}.north);')
+ return tikz(L)
+def drinks(corr=False):
+ L=[];col='otGreenDark' if corr else 'otNavy'
+ for i in range(4):
+  x=i*1.4
+  L.append(rf'\draw[otNavy,fill=otSky,line width=.7pt] ({x},0)--({x},1.2)--({x+.24},1.5)--({x+.24},1.85)--({x+.66},1.85)--({x+.66},1.5)--({x+.9},1.2)--({x+.9},0)--cycle;')
+  L.append(node(x+.45,-.4,r'$1{,}5$ L'))
+ L.append(node(2.55,2.45,r'Total : $6$ L $=600$ cL' if corr else '$4$ bouteilles',col))
+ for x,t in [(1.2,r'Adultes : $80$ cL'),(4.1,r'Enfants : $520$ cL' if corr else r'Enfants : $?$')]:
+  L.append(node(x,-1.3,t,col))
+ if corr:L.append(node(2.55,-2.05,r'$25$ verres servis ; reste $20$ cL','otGreenDark'))
+ return tikz(L)
+def garden(corr=False):
+ L=[];col='otGreenDark' if corr else 'otNavy';s=.42;w=12.5*s;h=8*s;a=5*s;b=7.5*s
+ L.append(rf'\draw[{col},line width=1.3pt] ({a},0)--(0,0)--(0,{h})--({w},{h})--({w},0)--({b},0);')
+ L.append(rf'\draw[otOrange,dashed,line width=1pt] ({a},0)--({b},0);')
+ L.append(node(w/2,h+.55,r'$12{,}5$ m'))
+ L.append(node(-.65,h/2,'$8$ m'))
+ L.append(node((a+b)/2,-.6,r'Portail : $2{,}5$ m' if corr else r'Portail : $250$ cm',col))
+ if corr:L.append(node(w/2,-1.4,r'Clôture : $41-2{,}5=38{,}5$ m','otGreenDark'))
+ return tikz(L)
+def crates(corr=False):
+ L=[];col='otGreenDark' if corr else 'otNavy'
+ def crate(x,y,full):
+  # Les fruits émergent au-dessus d'une caisse à trois planches.
+  if full:
+   for dx,dy in [(.32,1.1),(.8,1.17),(1.28,1.1),(1.7,1.17)]:
+    L.append(rf'\filldraw[draw=otNavy,fill=otOrange!40,line width=.5pt] ({x+dx},{y+dy}) circle (.22);')
+    L.append(rf'\draw[otGreenDark,line width=.7pt] ({x+dx},{y+dy+.19})--({x+dx+.06},{y+dy+.32});' if corr else rf'\draw[otNavy,line width=.6pt] ({x+dx},{y+dy+.19})--({x+dx+.06},{y+dy+.32});')
+  else:
+   L.append(rf'\draw[otNavy,fill=white,line width=.7pt] ({x}, {y+.95})--({x+.18},{y+1.2})--({x+2.18},{y+1.2})--({x+2},{y+.95})--cycle;')
+  L.append(rf'\draw[otNavy,fill=otSky,line width=.9pt] ({x},{y}) rectangle ({x+2},{y+.95});')
+  for dy in [.32,.64]:L.append(rf'\draw[otNavy,line width=.45pt] ({x},{y+dy})--({x+2},{y+dy});')
+  for dx in [.2,1.8]:L.append(rf'\draw[otNavy,line width=.6pt] ({x+dx},{y+.03})--({x+dx},{y+.92});')
+ crate(0,0,True);crate(3.5,0,False)
+ L.append(node(1,2.05,r'Pleine : $4{,}8$ kg'))
+ L.append(node(4.5,2.05,r'Vide : $650$ g'))
+ L.append(node(2.75,-.55,r'Fruits seuls : $4{,}15$ kg' if corr else r'Fruits seuls : $?$ g',col))
+ L.append(node(2.75,-1.4,r'Chariot : limite $9$ kg'))
+ crate(.3,-3.6,True);crate(2.9,-3.6,True)
+ L.append(r'\draw[otNavy,line width=1.4pt] (0,-3.8)--(5.5,-3.8)--(5.5,-2.3)--(5.9,-2.3);')
+ for x in [1,4.5]:L.append(rf'\draw[otNavy,fill=white,line width=1pt] ({x},-4.08) circle (.22);')
+ if corr:
+  L.append(node(2.75,-4.85,r'Pleines : $9{,}6$ kg ; trop lourd','otGreenDark'))
+  L.append(node(2.75,-5.55,r'Après retrait : $8{,}8$ kg','otGreenDark'))
+  L.append(node(2.75,-6.25,r'Marge : $200$ g','otGreenDark'))
+ return tikz(L)
+FIGURES['301_cours_regle']=ruler(12,57,True)
+FIGURES['301_cours_rectangle']=rectangle()
+FIGURES['301_cours_L']=tikz(polygon(LCOURSE,[7,2,4,3,3,5],.7,True,((0,2),(3,2)),result=r'Périmètre : $24$ cm'))
+for key,fun in [('regle',lambda c:ruler(17,69,c)),('contours',contours),('recipient',jug),('ruban',ribbon),('boisson',drinks),('jardin',garden),('caisses',crates)]:
+ FIGURES['301_'+key+'_enonce']=fun(False)
+ FIGURES['301_'+key+'_corrige']=fun(True)
+C={'cours':{'302':{}},'fiches':{},'exercices':{}}
+def put(cat,eid,names,alts):C[cat][str(eid)]={str(i):{'fichier':name+'.png','alt':alt} for i,(name,alt) in enumerate(zip(names,alts),1)}
+put('cours',302,['301_cours_regle','301_cours_rectangle','301_cours_L'],['Règle millimétrée, segment de 12 à 57 mm, longueur 45 mm en vert','Rectangle de 6 cm sur 4 cm, contour vert et périmètre 20 cm','Contour en L de côtés 7, 2, 4, 3, 3 et 5 cm, trait intérieur pointillé exclu, périmètre 24 cm'])
+for eid,key,alts in [
+ (4054,'regle',['Règle millimétrée de zéro à 75, segment dont les positions des extrémités sont à lire','Positions 17 et 69 millimètres repérées, différence 52 millimètres en vert']),
+ (4058,'contours',['Triangle de côtés 4, 5 et 6 cm et figure en L cotée, trait intérieur pointillé, sans périmètres calculés','Contours complétés en vert : triangle 15 cm et L 28 cm, sans compter le trait intérieur']),
+ (4064,'recipient',['Récipient gradué en décilitres de zéro à dix, niveau à lire sans réponse écrite','Niveau repéré à huit décilitres, équivalences 0,8 litre et 800 millilitres en vert']),
+ (4069,'ruban',['Ruban de 3,6 mètres, découpe de 75 cm puis cinq morceaux égaux sans longueur calculée','Reste de 285 cm partagé en cinq morceaux de 57 cm, réponse en vert']),
+ (4070,'caisses',['Masse de la caisse pleine et vide, deux caisses et limite du chariot, sans réponses calculées','Fruits seuls 4,15 kg, deux caisses pleines 9,6 kg puis 8,8 kg allégées et marge 200 g']),
+ (4071,'boisson',['Quatre bouteilles de 1,5 litre et réserve de 80 centilitres, quantité destinée aux enfants inconnue','Six litres au total, réserve 80 cL, enfants 520 cL puis reste 20 cL après service']),
+ (4073,'jardin',['Jardin rectangulaire de 12,5 mètres sur huit, ouverture du portail de 250 centimètres proportionnée aux côtés','Contour à clôturer en vert, portail 2,5 mètres, clôture 38,5 mètres'])]:put('exercices',eid,['301_'+key+'_enonce','301_'+key+'_corrige'],alts)
+if __name__=='__main__':
+ (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+ print(len(FIGURES),'figures et correspondance écrites.')

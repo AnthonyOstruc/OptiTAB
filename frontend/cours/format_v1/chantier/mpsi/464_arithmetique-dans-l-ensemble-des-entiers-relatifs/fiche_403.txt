@@ -1,0 +1,111 @@
+Titre: Arithmétique dans l'ensemble des entiers relatifs
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : divisibilité, division euclidienne, PGCD, Bézout, Gauss, nombres premiers, valuations, congruences et petit théorème de Fermat. Programme de MPSI / MP2I.
+:::
+
+## I. Divisibilité et division euclidienne
+
+1. $a \mid b$ s’il existe $k \in \mathbb{Z}$ tel que $b = ka$. Tout entier divise $0$ ; $0$ ne divise que $0$.
+2. Si $d \mid a$ et $d \mid b$, alors $d \mid au + bv$ pour tous $u, v \in \mathbb{Z}$.
+3. Si $a \mid b$ et $b \ne 0$, alors $|a| \le |b|$.
+4. **Associés** : $a \mid b$ et $b \mid a$ $\iff$ $b = \pm a$.
+
+::: formule Division euclidienne ($a \in \mathbb{Z}$, $b \in \mathbb{N}^*$)
+Il existe un unique couple $(q, r)$ tel que
+$$a = bq + r, \quad 0 \le r \lt b.$$
+:::
+
+Exemple : $-17 = 5 \times (-4) + 3$. Le reste est toujours positif.
+
+## II. PGCD, algorithme d’Euclide, Bézout
+
+| Notion | À savoir |
+|---|---|
+| $a \wedge b$ | plus grand diviseur commun positif |
+| Euclide | $a \wedge b = b \wedge r$ ; PGCD = dernier reste non nul |
+| Divisibilité | diviseurs communs = diviseurs de $a \wedge b$ |
+| Facteur commun | $(ka) \wedge (kb) = k\,(a \wedge b)$ |
+| Dans $\mathbb{Z}$ | $a \wedge b = \lvert a\rvert \wedge \lvert b\rvert$ |
+| $a \vee b$ | plus petit multiple commun $\gt 0$ |
+| Multiples | multiples communs = multiples de $a \vee b$ |
+
+::: formule Relation de Bézout
+Il existe $u, v \in \mathbb{Z}$ tels que
+$$au + bv = a \wedge b.$$
+:::
+
+**Euclide étendu** : lignes $L_0 = (a, 1, 0)$ et $L_1 = (b, 0, 1)$, puis $L_{i+1} = L_{i-1} - q_i L_i$, où $q_i$ est le quotient de $r_{i-1}$ par $r_i$ ; chaque ligne $(r, u, v)$ vérifie $r = au + bv$.
+
+[IMAGE_1]
+
+## III. Premiers entre eux, Gauss
+
+::: theoreme Les trois théorèmes clés
+- **Bézout** : $a \wedge b = 1 \iff \exists (u, v),\ au + bv = 1$.
+- **Gauss** : $a \mid bc$ et $a \wedge b = 1$ $\Rightarrow$ $a \mid c$.
+- **Euclide** : $p$ premier et $p \mid ab$ $\Rightarrow$ $p \mid a$ ou $p \mid b$.
+:::
+
+1. $a \mid n$, $b \mid n$, $a \wedge b = 1$ $\Rightarrow$ $ab \mid n$.
+2. $a \wedge n = 1$ et $b \wedge n = 1$ $\Rightarrow$ $ab \wedge n = 1$.
+3. $a = da'$, $b = db'$ avec $d = a \wedge b$ : $a' \wedge b' = 1$.
+4. Forme irréductible unique $\dfrac{p}{q}$, avec $q \ge 1$ et $p \wedge q = 1$.
+5. $(a \wedge b)(a \vee b) = |ab|$.
+6. Plusieurs entiers : $a_1 \wedge \cdots \wedge a_n$ se calcule de proche en proche ; Bézout $\sum a_i u_i = a_1 \wedge \cdots \wedge a_n$. Deux à deux $\Rightarrow$ dans leur ensemble, pas l’inverse ($10$, $14$, $35$).
+
+::: methode Équation $ax + by = c$
+1. $d = a \wedge b$ ; aucune solution si $d \nmid c$, sinon diviser par $d$.
+2. Solution particulière $(x_0, y_0)$ (Bézout ou évidente).
+3. Gauss : $x = x_0 + b'k$, $y = y_0 - a'k$, $k \in \mathbb{Z}$.
+:::
+
+[IMAGE_2]
+
+## IV. Nombres premiers
+
+1. Un entier $p \ge 2$ est premier si ses seuls diviseurs positifs sont $1$ et $p$ ; l’entier $1$ n’est pas premier.
+2. Le plus petit diviseur $d \ge 2$ de $n$ est premier ; si $n$ est composé, $d \le \sqrt{n}$.
+3. **Crible d’Ératosthène** : rayer les multiples de chaque $p$ à partir de $p^2$, tant que $p^2 \le N$.
+4. Infinité (Euclide) : $p_1 \cdots p_r + 1$ a un facteur premier hors de la liste.
+5. Décomposition unique : $n = p_1^{\alpha_1} \cdots p_r^{\alpha_r}$.
+
+::: formule Valuations $p$-adiques
+$$v_p(ab) = v_p(a) + v_p(b)$$
+$$a \mid b \iff \forall p,\ v_p(a) \le v_p(b)$$
+PGCD : exposants $\min$ ; PPCM : exposants $\max$. Nombre de diviseurs : $(\alpha_1 + 1) \cdots (\alpha_r + 1)$.
+:::
+
+[IMAGE_3]
+
+## V. Congruences
+
+1. $a \equiv b\ [n]$ $\iff$ $n \mid a - b$ $\iff$ même reste modulo $n$.
+2. On peut **additionner**, **multiplier**, élever à une puissance $k \in \mathbb{N}$.
+3. On ne divise **pas** : $12 \equiv 2\ [10]$ mais $6 \not\equiv 1\ [10]$.
+4. **Inverse** : $\exists u,\ au \equiv 1\ [n]$ $\iff$ $a \wedge n = 1$ ; il se calcule par Euclide étendu.
+5. Si $a \wedge n = 1$ : $ax \equiv b\ [n] \iff x \equiv ub\ [n]$.
+6. Si $a \wedge n = d \gt 1$ : aucune solution si $d \nmid b$ ; sinon diviser $a$, $b$, $n$ par $d$.
+
+::: formule Petit théorème de Fermat ($p$ premier)
+$$p \nmid a \Rightarrow a^{p-1} \equiv 1\ [p]$$
+$$\forall a \in \mathbb{Z},\ a^p \equiv a\ [p]$$
+:::
+
+**Grandes puissances** : chercher $a^k \equiv \pm 1$ ou utiliser Fermat, puis diviser l’exposant ($k$ modulo $p - 1$).
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Donner un reste négatif : le reste de $-17$ par $5$ est $3$, pas $-2$.
+2. Conclure $a \wedge b = d$ de $au + bv = d$ : ce n’est vrai que pour $d = 1$.
+3. Appliquer Gauss sans vérifier $a \wedge b = 1$ : $6 \mid 4 \times 9$, mais $6 \nmid 4$ et $6 \nmid 9$.
+4. Écrire $ab \mid n$ dès que $a \mid n$ et $b \mid n$ : faux pour $4$, $6$ et $12$.
+5. Simplifier une congruence par un entier non premier avec le module.
+6. Utiliser Fermat avec un module non premier, ou croire que $a^{n-1} \equiv 1\ [n]$ prouve que $n$ est premier ($341$).
+:::
+
+::: remarque Réflexe
+Un PGCD ? Euclide (ou les valuations). Une combinaison égale au PGCD ? Euclide étendu. « $a$ divise un produit » ? Gauss ou Euclide. Un reste de grande puissance ? Une petite puissance $\equiv \pm 1$, ou Fermat.
+:::

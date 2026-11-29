@@ -1,0 +1,264 @@
+{
+ "notion": 454,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\454_effet-doppler",
+ "date": "2026-11-12T11:08:56",
+ "cours": [
+  {
+   "id": 455,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nDécrire qualitativement l’influence d’un déplacement relatif de l’émetteur et du récepteur sur la fréquence perçue ; établir l’expression du décalage Doppler dans le cas d’un observateur fixe et d’un émetteur mobile, à une dimension ; exploiter l’expression du décalage Doppler dans des situations variées, avec des ondes sonores ou électromagnétiques ; déterminer une vitesse à partir d’un décalage Doppler.\n:::\n\n::: prerequis\n- Onde progressive périodique : $\\lambda = v\\,T = \\dfrac{v}{f}$ (classe de première).\n- Hauteur d’un son : liée à sa fréquence (classe de seconde).\n:::\n\nQuand une ambulance passe devant nous, le son de sa sirène paraît plus aigu pendant qu’elle approche, puis plus grave quand elle s’éloigne. Ce changement de fréquence, l’**effet Doppler**, est aujourd’hui utilisé pour mesurer la vitesse des voitures, celle du sang dans les artères ou celle des galaxies.\n\n## I. Le constat\n\n::: definition Effet Doppler\nL’**effet Doppler** est le décalage entre la fréquence $f_{\\mathrm{E}}$ d’une onde émise et la fréquence $f_{\\mathrm{R}}$ perçue par un récepteur, lorsque l’émetteur et le récepteur sont en mouvement l’un par rapport à l’autre. Le **décalage Doppler** est $\\Delta f = f_{\\mathrm{R}} - f_{\\mathrm{E}}$.\n:::\n\n::: propriete Sens du décalage\n- Émetteur et récepteur se **rapprochent** : $f_{\\mathrm{R}} \\gt f_{\\mathrm{E}}$, le son paraît plus aigu.\n- Émetteur et récepteur s’**éloignent** : $f_{\\mathrm{R}} \\lt f_{\\mathrm{E}}$, le son paraît plus grave.\n:::\n\n[IMAGE_1]\n\n## II. Établir l’expression du décalage\n\n::: methode Émetteur mobile, récepteur fixe, à une dimension\nUn émetteur se déplace à la vitesse $v_{\\mathrm{E}}$ vers un récepteur fixe ; l’onde se propage à la vitesse $v$ (avec $v_{\\mathrm{E}} \\lt v$). Il émet une crête, puis la suivante une période $T_{\\mathrm{E}}$ plus tard.\n- Pendant $T_{\\mathrm{E}}$, la première crête parcourt $v\\,T_{\\mathrm{E}}$ ;\n- pendant ce temps, l’émetteur avance de $v_{\\mathrm{E}}\\,T_{\\mathrm{E}}$ dans le même sens.\n\nDeux crêtes successives sont donc séparées de\n$$\\lambda_{\\mathrm{R}} = (v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$$\net le récepteur perçoit la fréquence $f_{\\mathrm{R}} = \\dfrac{v}{\\lambda_{\\mathrm{R}}}$.\n:::\n\n::: theoreme Fréquence perçue\nPour un récepteur fixe et un émetteur mobile de vitesse $v_{\\mathrm{E}}$ :\n- émetteur qui **s’approche** : $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v - v_{\\mathrm{E}}}$ ;\n- émetteur qui **s’éloigne** : $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v + v_{\\mathrm{E}}}$.\n:::\n\n::: exemple L’ambulance\nUne sirène émet un son de $440\\ \\mathrm{Hz}$ ; l’ambulance roule à $90\\ \\mathrm{km\\cdot h^{-1}}$, soit $25\\ \\mathrm{m\\cdot s^{-1}}$ ; $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n- Quand elle approche : $f_{\\mathrm{R}} = 440 \\times \\dfrac{340}{315} \\approx 475\\ \\mathrm{Hz}$.\n- Quand elle s’éloigne : $f_{\\mathrm{R}} = 440 \\times \\dfrac{340}{365} \\approx 410\\ \\mathrm{Hz}$.\n\nAu passage, la fréquence chute d’environ $65\\ \\mathrm{Hz}$ : l’oreille l’entend nettement.\n:::\n\n::: remarque\nQuand $v_{\\mathrm{E}}$ est très petite devant $v$, le décalage est approximativement $|\\Delta f| \\approx f_{\\mathrm{E}}\\,\\dfrac{v_{\\mathrm{E}}}{v}$ : il est proportionnel à la vitesse.\n:::\n\n### Calculer les fréquences perçues avec Python\n\n```python\nfE, v = 440, 340\nfor vE in [0, 10, 20, 30]:\n    fa = fE * v / (v - vE)\n    fe = fE * v / (v + vE)\n    print(vE, round(fa), round(fe))\n```\n\n```console\n0 440 440\n10 453 427\n20 468 416\n30 483 404\n```\n\nPlus l’émetteur va vite, plus les fréquences perçues à l’approche (`fa`) et à l’éloignement (`fe`) s’écartent de $440\\ \\mathrm{Hz}$.\n\n## III. Des applications variées\n\n::: propriete Ondes électromagnétiques\nL’effet Doppler existe aussi pour la lumière et les ondes radio, qui se propagent à $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n- **Radar routier** : l’onde émise est réfléchie par la voiture ; le décalage vaut $\\Delta f = \\dfrac{2\\,f_{\\mathrm{E}}\\,v}{c}$ (expression fournie), où $v$ est la vitesse du véhicule.\n- **Astrophysique** : la lumière d’une galaxie qui s’éloigne est décalée vers les grandes longueurs d’onde (« décalage vers le rouge ») : $\\dfrac{\\Delta\\lambda}{\\lambda} \\approx \\dfrac{v}{c}$ pour $v \\ll c$.\n- **Médecine** : l’échographie Doppler mesure la vitesse du sang à partir du décalage des ultrasons réfléchis par les globules rouges.\n:::\n\n[IMAGE_2]\n\n::: attention\nLes expressions ne s’appliquent que si la vitesse de l’émetteur est inférieure à la vitesse de l’onde. Pour un avion qui dépasse la vitesse du son, les fronts d’onde s’accumulent : c’est le « bang » supersonique.\n:::\n\n::: retenir\n- Rapprochement : $f_{\\mathrm{R}} \\gt f_{\\mathrm{E}}$ ; éloignement : $f_{\\mathrm{R}} \\lt f_{\\mathrm{E}}$.\n- Émetteur mobile, récepteur fixe : $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v \\mp v_{\\mathrm{E}}}$ ($-$ s’il approche, $+$ s’il s’éloigne).\n- Applications : radar, échographie, vitesse des galaxies.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 393,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : sens du décalage Doppler, expression pour un émetteur mobile et un récepteur fixe, applications aux ondes sonores et électromagnétiques. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Le décalage Doppler\n\n1. $\\Delta f = f_{\\mathrm{R}} - f_{\\mathrm{E}}$.\n2. Rapprochement : son plus aigu ($f_{\\mathrm{R}} \\gt f_{\\mathrm{E}}$).\n3. Éloignement : son plus grave ($f_{\\mathrm{R}} \\lt f_{\\mathrm{E}}$).\n\n[IMAGE_1]\n\n## II. Émetteur mobile, récepteur fixe\n\n- Longueur d’onde perçue à l’avant : $\\lambda_{\\mathrm{R}} = (v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$.\n\n::: formule\n$$f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\frac{v}{v - v_{\\mathrm{E}}}$$\n:::\n\n- Émetteur qui s’éloigne : remplacer $v - v_{\\mathrm{E}}$ par $v + v_{\\mathrm{E}}$.\n- Si $v_{\\mathrm{E}} \\ll v$ : $|\\Delta f| \\approx f_{\\mathrm{E}}\\,\\dfrac{v_{\\mathrm{E}}}{v}$.\n\n## III. Applications\n\n- Radar routier : $\\Delta f = \\dfrac{2 f_{\\mathrm{E}} v}{c}$ (fournie).\n- Galaxies : $\\dfrac{\\Delta\\lambda}{\\lambda} \\approx \\dfrac{v}{c}$ ; décalage vers le rouge si elles s’éloignent.\n- Échographie Doppler : vitesse du sang.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Inverser les signes : à l’approche, on divise par $v - v_{\\mathrm{E}}$ (fréquence plus grande).\n2. Oublier de convertir la vitesse en $\\mathrm{m\\cdot s^{-1}}$.\n3. Confondre la vitesse de l’onde $v$ et celle de l’émetteur $v_{\\mathrm{E}}$.\n4. Oublier le facteur $2$ du radar (aller et retour de l’onde).\n5. Appliquer la formule à un avion supersonique ($v_{\\mathrm{E}} \\ge v$).\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6077,
+   "question": "<!-- optitab:1 -->\nUn camion de pompiers, sirène allumée, passe devant un piéton immobile.\n\n1. Comment le piéton perçoit-il le son quand le camion s’approche ? Quand il s’éloigne ?\n2. Comparer, dans chaque cas, la fréquence perçue $f_{\\mathrm{R}}$ à la fréquence émise $f_{\\mathrm{E}}$.\n3. Le conducteur du camion entend-il un effet Doppler ? Justifier.\n4. Un cycliste roule derrière le camion, à la même vitesse. Quelle fréquence perçoit-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Questions 1 et 2 : Approche et éloignement\n\n[IMAGE_1]\n\n::: resultat\n- À l’approche, les crêtes sont plus rapprochées devant le camion : le son paraît plus aigu, $f_{\\mathrm{R}} \\gt f_{\\mathrm{E}}$.\n- À l’éloignement, les crêtes sont plus espacées derrière le camion : le son paraît plus grave, $f_{\\mathrm{R}} \\lt f_{\\mathrm{E}}$.\n:::\n\n## Question 3 : Le conducteur\n\n::: resultat\nNon : il se déplace avec la sirène, il n’y a pas de mouvement relatif entre l’émetteur et lui.\n:::\n\n## Question 4 : Le cycliste\n\n::: resultat\nIl n’est pas en mouvement par rapport au camion : il perçoit $f_{\\mathrm{E}}$, sans décalage.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Plus aigu à l’approche, plus grave à l’éloignement.\n2. $f_{\\mathrm{R}} \\gt f_{\\mathrm{E}}$ puis $f_{\\mathrm{R}} \\lt f_{\\mathrm{E}}$.\n3. Non : pas de mouvement relatif.\n4. $f_{\\mathrm{E}}$.",
+   "titre": "Découverte - Aigu ou grave ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn camion de pompiers, sirène allumée, passe devant un piéton immobile.\n\n1. Comment le piéton perçoit-il le son quand le camion s’approche ? Quand il s’éloigne ?\n2. Comparer, dans chaque cas, la fréquence perçue $f_{\\mathrm{R}}$ à la fréquence émise $f_{\\mathrm{E}}$.\n3. Le conducteur du camion entend-il un effet Doppler ? Justifier.\n4. Un cycliste roule derrière le camion, à la même vitesse. Quelle fréquence perçoit-il ?"
+  },
+  {
+   "id": 6079,
+   "question": "<!-- optitab:1 -->\nUn émetteur se déplace en ligne droite à la vitesse $v_{\\mathrm{E}}$ vers un récepteur immobile. Il émet une onde de période $T_{\\mathrm{E}}$ qui se propage à la vitesse $v$.\n\n1. À $t = 0$, l’émetteur émet une crête. Quelle distance cette crête parcourt-elle pendant $T_{\\mathrm{E}}$ ?\n2. Quelle distance l’émetteur parcourt-il pendant ce temps ?\n3. En déduire la distance $\\lambda_{\\mathrm{R}}$ entre cette crête et la suivante, émise à $t = T_{\\mathrm{E}}$.\n4. Établir l’expression de la fréquence perçue $f_{\\mathrm{R}}$ en fonction de $f_{\\mathrm{E}}$, $v$ et $v_{\\mathrm{E}}$.\n5. Comment l’expression change-t-elle si l’émetteur s’éloigne ?",
+   "etapes": "<!-- optitab:1 -->\n## Questions 1 et 2 : Deux distances\n\n[IMAGE_1]\n\n::: resultat\nLa crête parcourt $v\\,T_{\\mathrm{E}}$ ; l’émetteur parcourt $v_{\\mathrm{E}}\\,T_{\\mathrm{E}}$ dans le même sens.\n:::\n\n## Question 3 : Longueur d’onde perçue\n\n::: resultat\n$\\lambda_{\\mathrm{R}} = v\\,T_{\\mathrm{E}} - v_{\\mathrm{E}}\\,T_{\\mathrm{E}} = (v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$.\n:::\n\n## Question 4 : Fréquence perçue\n\n::: resultat\nLes crêtes arrivent à la vitesse $v$, séparées de $\\lambda_{\\mathrm{R}}$ :\n$$f_{\\mathrm{R}} = \\frac{v}{\\lambda_{\\mathrm{R}}} = \\frac{v}{(v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}} = f_{\\mathrm{E}}\\,\\frac{v}{v - v_{\\mathrm{E}}}$$\n:::\n\n## Question 5 : Éloignement\n\n::: resultat\nL’émetteur s’éloigne des crêtes qu’il a émises vers le récepteur : $\\lambda_{\\mathrm{R}} = (v + v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$ et $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v + v_{\\mathrm{E}}}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v\\,T_{\\mathrm{E}}$.\n2. $v_{\\mathrm{E}}\\,T_{\\mathrm{E}}$.\n3. $\\lambda_{\\mathrm{R}} = (v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$.\n4. $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v - v_{\\mathrm{E}}}$.\n5. $f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v + v_{\\mathrm{E}}}$.",
+   "titre": "Découverte - D’où vient la formule ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn émetteur se déplace en ligne droite à la vitesse $v_{\\mathrm{E}}$ vers un récepteur immobile. Il émet une onde de période $T_{\\mathrm{E}}$ qui se propage à la vitesse $v$.\n\n1. À $t = 0$, l’émetteur émet une crête. Quelle distance cette crête parcourt-elle pendant $T_{\\mathrm{E}}$ ?\n2. Quelle distance l’émetteur parcourt-il pendant ce temps ?\n3. En déduire la distance $\\lambda_{\\mathrm{R}}$ entre cette crête et la suivante, émise à $t = T_{\\mathrm{E}}$.\n4. Établir l’expression de la fréquence perçue $f_{\\mathrm{R}}$ en fonction de $f_{\\mathrm{E}}$, $v$ et $v_{\\mathrm{E}}$.\n5. Comment l’expression change-t-elle si l’émetteur s’éloigne ?"
+  },
+  {
+   "id": 6078,
+   "question": "<!-- optitab:1 -->\nUne moto roule à $v_{\\mathrm{E}} = 30\\ \\mathrm{m\\cdot s^{-1}}$ sur une ligne droite ; son moteur émet un son de fréquence $f_{\\mathrm{E}} = 200\\ \\mathrm{Hz}$. Un spectateur immobile se trouve au bord de la piste. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Convertir la vitesse de la moto en $\\mathrm{km\\cdot h^{-1}}$.\n2. Calculer la fréquence perçue quand la moto s’approche.\n3. Calculer la fréquence perçue quand elle s’éloigne.\n4. Calculer les décalages Doppler correspondants.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Conversion\n\n::: resultat\n$30 \\times 3{,}6 = 108\\ \\mathrm{km\\cdot h^{-1}}$.\n:::\n\n## Question 2 : Approche\n\n::: resultat\n$$f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\frac{v}{v - v_{\\mathrm{E}}} = 200 \\times \\frac{340}{310} \\approx 219\\ \\mathrm{Hz}$$\n:::\n\n## Question 3 : Éloignement\n\n::: resultat\n$$f_{\\mathrm{R}} = 200 \\times \\frac{340}{370} \\approx 184\\ \\mathrm{Hz}$$\n:::\n\n## Question 4 : Décalages\n\n::: resultat\n$\\Delta f \\approx +19\\ \\mathrm{Hz}$ à l’approche et $\\Delta f \\approx -16\\ \\mathrm{Hz}$ à l’éloignement : les deux décalages ne sont pas tout à fait égaux.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $108\\ \\mathrm{km\\cdot h^{-1}}$.\n2. Environ $219\\ \\mathrm{Hz}$.\n3. Environ $184\\ \\mathrm{Hz}$.\n4. $+19\\ \\mathrm{Hz}$ et $-16\\ \\mathrm{Hz}$.",
+   "titre": "Découverte - Le bruit d’une moto",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne moto roule à $v_{\\mathrm{E}} = 30\\ \\mathrm{m\\cdot s^{-1}}$ sur une ligne droite ; son moteur émet un son de fréquence $f_{\\mathrm{E}} = 200\\ \\mathrm{Hz}$. Un spectateur immobile se trouve au bord de la piste. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Convertir la vitesse de la moto en $\\mathrm{km\\cdot h^{-1}}$.\n2. Calculer la fréquence perçue quand la moto s’approche.\n3. Calculer la fréquence perçue quand elle s’éloigne.\n4. Calculer les décalages Doppler correspondants."
+  },
+  {
+   "id": 6080,
+   "question": "<!-- optitab:1 -->\nUne voiture klaxonne en continu en passant devant un micro fixe. L’analyse du son donne $f_{\\mathrm{a}} = 476\\ \\mathrm{Hz}$ à l’approche et $f_{\\mathrm{e}} = 410\\ \\mathrm{Hz}$ à l’éloignement. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$. On ne connaît ni la vitesse $v_{\\mathrm{E}}$ de la voiture ni la fréquence $f_{\\mathrm{E}}$ du klaxon.\n\n1. Écrire les deux expressions de $f_{\\mathrm{a}}$ et $f_{\\mathrm{e}}$.\n2. En éliminant $f_{\\mathrm{E}}$, montrer que $v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{a}} - f_{\\mathrm{e}}}{f_{\\mathrm{a}} + f_{\\mathrm{e}}}$.\n3. Calculer $v_{\\mathrm{E}}$ en $\\mathrm{m\\cdot s^{-1}}$ puis en $\\mathrm{km\\cdot h^{-1}}$.\n4. Calculer la fréquence du klaxon.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux expressions\n\n::: resultat\n$f_{\\mathrm{a}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v - v_{\\mathrm{E}}}$ et $f_{\\mathrm{e}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v + v_{\\mathrm{E}}}$.\n:::\n\n## Question 2 : Éliminer la fréquence émise\n\n::: resultat\n$f_{\\mathrm{E}}\\,v = f_{\\mathrm{a}}(v - v_{\\mathrm{E}}) = f_{\\mathrm{e}}(v + v_{\\mathrm{E}})$, donc $v\\,(f_{\\mathrm{a}} - f_{\\mathrm{e}}) = v_{\\mathrm{E}}\\,(f_{\\mathrm{a}} + f_{\\mathrm{e}})$, d’où l’expression demandée.\n:::\n\n## Question 3 : Vitesse\n\n::: resultat\n$$v_{\\mathrm{E}} = 340 \\times \\frac{476 - 410}{476 + 410} \\approx 25{,}3\\ \\mathrm{m\\cdot s^{-1}}$$\nsoit environ $91\\ \\mathrm{km\\cdot h^{-1}}$.\n:::\n\n## Question 4 : Fréquence du klaxon\n\n::: resultat\n$$f_{\\mathrm{E}} = f_{\\mathrm{a}}\\,\\frac{v - v_{\\mathrm{E}}}{v} = 476 \\times \\frac{314{,}7}{340}$$\nsoit $f_{\\mathrm{E}} \\approx 441\\ \\mathrm{Hz}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $f_{\\mathrm{a}} = f_{\\mathrm{E}}\\frac{v}{v - v_{\\mathrm{E}}}$ ; $f_{\\mathrm{e}} = f_{\\mathrm{E}}\\frac{v}{v + v_{\\mathrm{E}}}$.\n2. $v(f_{\\mathrm{a}} - f_{\\mathrm{e}}) = v_{\\mathrm{E}}(f_{\\mathrm{a}} + f_{\\mathrm{e}})$.\n3. $v_{\\mathrm{E}} \\approx 25{,}3\\ \\mathrm{m\\cdot s^{-1}}$, soit $91\\ \\mathrm{km\\cdot h^{-1}}$.\n4. $f_{\\mathrm{E}} \\approx 441\\ \\mathrm{Hz}$.",
+   "titre": "Entraînement - La vitesse d’une voiture au klaxon",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne voiture klaxonne en continu en passant devant un micro fixe. L’analyse du son donne $f_{\\mathrm{a}} = 476\\ \\mathrm{Hz}$ à l’approche et $f_{\\mathrm{e}} = 410\\ \\mathrm{Hz}$ à l’éloignement. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$. On ne connaît ni la vitesse $v_{\\mathrm{E}}$ de la voiture ni la fréquence $f_{\\mathrm{E}}$ du klaxon.\n\n1. Écrire les deux expressions de $f_{\\mathrm{a}}$ et $f_{\\mathrm{e}}$.\n2. En éliminant $f_{\\mathrm{E}}$, montrer que $v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{a}} - f_{\\mathrm{e}}}{f_{\\mathrm{a}} + f_{\\mathrm{e}}}$.\n3. Calculer $v_{\\mathrm{E}}$ en $\\mathrm{m\\cdot s^{-1}}$ puis en $\\mathrm{km\\cdot h^{-1}}$.\n4. Calculer la fréquence du klaxon."
+  },
+  {
+   "id": 6082,
+   "question": "<!-- optitab:1 -->\nPour mesurer la vitesse du sang dans une artère, une sonde émet des ultrasons de fréquence $f_{\\mathrm{E}} = 5{,}0\\ \\mathrm{MHz}$, qui se propagent dans les tissus à $v = 1\\,540\\ \\mathrm{m\\cdot s^{-1}}$. Les globules rouges réfléchissent les ultrasons. Le décalage mesuré vaut\n$$\\Delta f = \\frac{2\\,f_{\\mathrm{E}}\\,v_{\\mathrm{s}}\\cos\\alpha}{v}$$\noù $v_{\\mathrm{s}}$ est la vitesse du sang et $\\alpha = 60^\\circ$ l’angle entre le faisceau et l’artère.\n\n[IMAGE_1]\n\n1. Les ultrasons sont-ils audibles ? Justifier.\n2. On mesure $\\Delta f = 1{,}3\\ \\mathrm{kHz}$. Calculer la vitesse du sang.\n3. Pourquoi l’angle $\\alpha = 90^\\circ$ ne convient-il pas ?\n4. Un rétrécissement de l’artère fait passer la vitesse du sang à $1{,}2\\ \\mathrm{m\\cdot s^{-1}}$. Quel décalage mesure-t-on ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Ultrasons\n\n::: resultat\nNon : $5{,}0\\ \\mathrm{MHz}$ est bien au-delà de $20\\ \\mathrm{kHz}$, limite supérieure de l’audition humaine.\n:::\n\n## Question 2 : Vitesse du sang\n\n::: resultat\n$$\n\\begin{aligned}\nv_{\\mathrm{s}} &= \\frac{\\Delta f\\,v}{2\\,f_{\\mathrm{E}}\\cos\\alpha} \\\\\n&= \\frac{1{,}3 \\times 10^{3} \\times 1\\,540}{5{,}0 \\times 10^{6}}\n\\end{aligned}\n$$\nsoit $v_{\\mathrm{s}} \\approx 0{,}40\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Angle droit\n\n::: resultat\n$\\cos 90^\\circ = 0$ : le décalage serait nul quelle que soit la vitesse. Le sang ne se rapproche ni ne s’éloigne de la sonde.\n:::\n\n## Question 4 : Rétrécissement\n\n::: resultat\n$\\Delta f$ est proportionnel à $v_{\\mathrm{s}}$ : la vitesse est multipliée par $3$, donc $\\Delta f \\approx 3 \\times 1{,}3 = 3{,}9\\ \\mathrm{kHz}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Non : $f \\gt 20\\ \\mathrm{kHz}$.\n2. $v_{\\mathrm{s}} \\approx 0{,}40\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $\\cos 90^\\circ = 0$ : décalage nul.\n4. Environ $3{,}9\\ \\mathrm{kHz}$.",
+   "titre": "Entraînement - L’échographie Doppler",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour mesurer la vitesse du sang dans une artère, une sonde émet des ultrasons de fréquence $f_{\\mathrm{E}} = 5{,}0\\ \\mathrm{MHz}$, qui se propagent dans les tissus à $v = 1\\,540\\ \\mathrm{m\\cdot s^{-1}}$. Les globules rouges réfléchissent les ultrasons. Le décalage mesuré vaut\n$$\\Delta f = \\frac{2\\,f_{\\mathrm{E}}\\,v_{\\mathrm{s}}\\cos\\alpha}{v}$$\noù $v_{\\mathrm{s}}$ est la vitesse du sang et $\\alpha = 60^\\circ$ l’angle entre le faisceau et l’artère.\n\n[IMAGE_1]\n\n1. Les ultrasons sont-ils audibles ? Justifier.\n2. On mesure $\\Delta f = 1{,}3\\ \\mathrm{kHz}$. Calculer la vitesse du sang.\n3. Pourquoi l’angle $\\alpha = 90^\\circ$ ne convient-il pas ?\n4. Un rétrécissement de l’artère fait passer la vitesse du sang à $1{,}2\\ \\mathrm{m\\cdot s^{-1}}$. Quel décalage mesure-t-on ?"
+  },
+  {
+   "id": 6081,
+   "question": "<!-- optitab:1 -->\nUn radar fixe émet une onde électromagnétique de fréquence $f_{\\mathrm{E}} = 24{,}125\\ \\mathrm{GHz}$ vers une voiture qui s’approche. L’onde réfléchie par la voiture revient au radar avec un décalage $\\Delta f = \\dfrac{2\\,f_{\\mathrm{E}}\\,v}{c}$, où $v$ est la vitesse de la voiture et $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. L’onde réfléchie a-t-elle une fréquence plus grande ou plus petite que l’onde émise ?\n2. Le radar mesure $\\Delta f = 4{,}0\\ \\mathrm{kHz}$. Calculer la vitesse de la voiture en $\\mathrm{km\\cdot h^{-1}}$.\n3. La vitesse est limitée à $80\\ \\mathrm{km\\cdot h^{-1}}$ ; on retire $5\\ \\mathrm{km\\cdot h^{-1}}$ à la vitesse mesurée (marge technique). Le conducteur est-il en infraction ?\n4. Pourquoi la formule contient-elle un facteur $2$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Sens du décalage\n\n::: resultat\nLa voiture se rapproche : la fréquence de l’onde réfléchie est plus grande que celle de l’onde émise.\n:::\n\n## Question 2 : Vitesse\n\n::: resultat\n$$\n\\begin{aligned}\nv &= \\frac{\\Delta f\\,c}{2\\,f_{\\mathrm{E}}} \\\\\n&= \\frac{1{,}2 \\times 10^{12}}{4{,}825 \\times 10^{10}}\n\\end{aligned}\n$$\nsoit $v \\approx 24{,}9\\ \\mathrm{m\\cdot s^{-1}}$, environ $90\\ \\mathrm{km\\cdot h^{-1}}$.\n:::\n\n## Question 3 : Infraction ?\n\n::: resultat\nVitesse retenue : $90 - 5 = 85\\ \\mathrm{km\\cdot h^{-1}} \\gt 80\\ \\mathrm{km\\cdot h^{-1}}$ : le conducteur est en infraction.\n:::\n\n## Question 4 : Le facteur 2\n\n::: resultat\nL’effet Doppler intervient deux fois : la voiture reçoit l’onde en se déplaçant (récepteur mobile), puis la renvoie en se déplaçant (émetteur mobile).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Plus grande.\n2. Environ $90\\ \\mathrm{km\\cdot h^{-1}}$.\n3. Oui : $85\\ \\mathrm{km\\cdot h^{-1}}$ retenus.\n4. Double effet : réception puis réémission par la voiture.",
+   "titre": "Entraînement - Le radar routier",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn radar fixe émet une onde électromagnétique de fréquence $f_{\\mathrm{E}} = 24{,}125\\ \\mathrm{GHz}$ vers une voiture qui s’approche. L’onde réfléchie par la voiture revient au radar avec un décalage $\\Delta f = \\dfrac{2\\,f_{\\mathrm{E}}\\,v}{c}$, où $v$ est la vitesse de la voiture et $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. L’onde réfléchie a-t-elle une fréquence plus grande ou plus petite que l’onde émise ?\n2. Le radar mesure $\\Delta f = 4{,}0\\ \\mathrm{kHz}$. Calculer la vitesse de la voiture en $\\mathrm{km\\cdot h^{-1}}$.\n3. La vitesse est limitée à $80\\ \\mathrm{km\\cdot h^{-1}}$ ; on retire $5\\ \\mathrm{km\\cdot h^{-1}}$ à la vitesse mesurée (marge technique). Le conducteur est-il en infraction ?\n4. Pourquoi la formule contient-elle un facteur $2$ ?"
+  },
+  {
+   "id": 6083,
+   "question": "<!-- optitab:1 -->\nAu laboratoire, la raie $\\mathrm{H\\alpha}$ de l’hydrogène a une longueur d’onde $\\lambda_0 = 656{,}3\\ \\mathrm{nm}$. Dans le spectre d’une galaxie, on la mesure à $\\lambda = 662{,}9\\ \\mathrm{nm}$. Pour $v \\ll c$ : $\\dfrac{\\lambda - \\lambda_0}{\\lambda_0} = \\dfrac{v}{c}$, avec $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. La raie est-elle décalée vers le rouge ou vers le bleu ? La galaxie s’approche-t-elle ou s’éloigne-t-elle ?\n2. Calculer la vitesse de la galaxie.\n3. D’après la loi de Hubble, $v = H_0\\,d$ avec $H_0 = 70\\ \\mathrm{km\\cdot s^{-1}\\cdot Mpc^{-1}}$. Estimer la distance de la galaxie en mégaparsecs.\n4. La relation $\\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{v}{c}$ est-elle justifiée ici ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Sens\n\n::: resultat\n$\\lambda \\gt \\lambda_0$ : décalage vers le rouge (grandes longueurs d’onde). La fréquence perçue est plus faible : la galaxie s’éloigne.\n:::\n\n## Question 2 : Vitesse\n\n::: resultat\n$$v = c\\,\\frac{\\Delta\\lambda}{\\lambda_0} = 3{,}00 \\times 10^{8} \\times \\frac{6{,}6}{656{,}3}$$\nsoit $v \\approx 3{,}0 \\times 10^{6}\\ \\mathrm{m\\cdot s^{-1}}$, environ $3\\,000\\ \\mathrm{km\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Distance\n\n::: resultat\n$d = \\dfrac{v}{H_0} = \\dfrac{3\\,017}{70} \\approx 43\\ \\mathrm{Mpc}$, soit environ $140$ millions d’années-lumière.\n:::\n\n## Question 4 : Validité\n\n::: resultat\n$\\dfrac{v}{c} \\approx 0{,}01$ : la vitesse est très petite devant $c$, la relation approchée convient.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Vers le rouge : elle s’éloigne.\n2. $v \\approx 3{,}0 \\times 10^{6}\\ \\mathrm{m\\cdot s^{-1}}$.\n3. Environ $43\\ \\mathrm{Mpc}$.\n4. Oui : $v \\approx 0{,}01\\,c$.",
+   "titre": "Entraînement - Une galaxie qui s’éloigne",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nAu laboratoire, la raie $\\mathrm{H\\alpha}$ de l’hydrogène a une longueur d’onde $\\lambda_0 = 656{,}3\\ \\mathrm{nm}$. Dans le spectre d’une galaxie, on la mesure à $\\lambda = 662{,}9\\ \\mathrm{nm}$. Pour $v \\ll c$ : $\\dfrac{\\lambda - \\lambda_0}{\\lambda_0} = \\dfrac{v}{c}$, avec $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. La raie est-elle décalée vers le rouge ou vers le bleu ? La galaxie s’approche-t-elle ou s’éloigne-t-elle ?\n2. Calculer la vitesse de la galaxie.\n3. D’après la loi de Hubble, $v = H_0\\,d$ avec $H_0 = 70\\ \\mathrm{km\\cdot s^{-1}\\cdot Mpc^{-1}}$. Estimer la distance de la galaxie en mégaparsecs.\n4. La relation $\\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{v}{c}$ est-elle justifiée ici ?"
+  },
+  {
+   "id": 6084,
+   "question": "<!-- optitab:1 -->\nUn micro enregistre le klaxon de plusieurs véhicules qui passent devant lui. Pour chacun, on relève la fréquence à l’approche $f_{\\mathrm{a}}$ et à l’éloignement $f_{\\mathrm{e}}$. On admet que $v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{a}} - f_{\\mathrm{e}}}{f_{\\mathrm{a}} + f_{\\mathrm{e}}}$.\n\n```python\nv = 340\nmesures = [(476, 410), (453, 427),\n           (500, 388)]\nfor fa, fe in mesures:\n    vE = ...\n    print(round(vE, 1))\n```\n\n1. Que contient la liste `mesures` ?\n2. Compléter la ligne 5.\n3. Le programme affiche `25.3`, `10.0` et `42.9`. Convertir ces vitesses en $\\mathrm{km\\cdot h^{-1}}$. Quel véhicule pourrait être un vélo ? Lequel roule sur autoroute ?\n4. Modifier le programme pour qu’il affiche directement la vitesse en $\\mathrm{km\\cdot h^{-1}}$.\n5. Pour le deuxième véhicule, une erreur de $1\\ \\mathrm{Hz}$ sur chaque fréquence modifie-t-elle beaucoup le résultat ? Calculer $v_{\\mathrm{E}}$ pour $(454, 426)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La liste\n\n::: resultat\nDes couples (fréquence à l’approche, fréquence à l’éloignement), en hertz, un par véhicule.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    vE = v * (fa - fe) / (fa + fe)\n```\n:::\n\n## Question 3 : Conversions\n\n::: resultat\n$25{,}3 \\times 3{,}6 \\approx 91\\ \\mathrm{km\\cdot h^{-1}}$ ; $10{,}0 \\times 3{,}6 = 36\\ \\mathrm{km\\cdot h^{-1}}$ ; $42{,}9 \\times 3{,}6 \\approx 154\\ \\mathrm{km\\cdot h^{-1}}$. Un vélo rapide pourrait rouler à $36\\ \\mathrm{km\\cdot h^{-1}}$ ; le troisième véhicule roule vite, sur autoroute.\n:::\n\n## Question 4 : En km/h\n\n::: resultat\n```python\n    print(round(vE * 3.6))\n```\n:::\n\n## Question 5 : Sensibilité\n\n::: resultat\n$v_{\\mathrm{E}} = 340 \\times \\dfrac{28}{880} \\approx 10{,}8\\ \\mathrm{m\\cdot s^{-1}}$ au lieu de $10{,}0$ : une erreur de $1\\ \\mathrm{Hz}$ sur chaque fréquence change la vitesse de $8\\ \\%$. Aux faibles vitesses, le décalage est petit et la mesure doit être très précise.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Les couples $(f_{\\mathrm{a}}, f_{\\mathrm{e}})$.\n2. `vE = v * (fa - fe) / (fa + fe)`.\n3. $91$, $36$ et $154\\ \\mathrm{km\\cdot h^{-1}}$.\n4. `print(round(vE * 3.6))`.\n5. $10{,}8\\ \\mathrm{m\\cdot s^{-1}}$ : écart de $8\\ \\%$.",
+   "titre": "Problème - Calculer des vitesses en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn micro enregistre le klaxon de plusieurs véhicules qui passent devant lui. Pour chacun, on relève la fréquence à l’approche $f_{\\mathrm{a}}$ et à l’éloignement $f_{\\mathrm{e}}$. On admet que $v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{a}} - f_{\\mathrm{e}}}{f_{\\mathrm{a}} + f_{\\mathrm{e}}}$.\n\n```python\nv = 340\nmesures = [(476, 410), (453, 427),\n           (500, 388)]\nfor fa, fe in mesures:\n    vE = ...\n    print(round(vE, 1))\n```\n\n1. Que contient la liste `mesures` ?\n2. Compléter la ligne 5.\n3. Le programme affiche `25.3`, `10.0` et `42.9`. Convertir ces vitesses en $\\mathrm{km\\cdot h^{-1}}$. Quel véhicule pourrait être un vélo ? Lequel roule sur autoroute ?\n4. Modifier le programme pour qu’il affiche directement la vitesse en $\\mathrm{km\\cdot h^{-1}}$.\n5. Pour le deuxième véhicule, une erreur de $1\\ \\mathrm{Hz}$ sur chaque fréquence modifie-t-elle beaucoup le résultat ? Calculer $v_{\\mathrm{E}}$ pour $(454, 426)$."
+  },
+  {
+   "id": 6086,
+   "question": "<!-- optitab:1 -->\nEn TP, on fixe un buzzer de fréquence $f_{\\mathrm{E}} = 2\\,500\\ \\mathrm{Hz}$ sur un train miniature qui roule à vitesse constante vers un micro fixe. Un logiciel donne $f_{\\mathrm{R}} = 2\\,537\\ \\mathrm{Hz}$ (au hertz près). La température de la salle donne $v = 343\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Montrer que $v_{\\mathrm{E}} = v\\left(1 - \\dfrac{f_{\\mathrm{E}}}{f_{\\mathrm{R}}}\\right)$.\n2. Calculer la vitesse du train.\n3. Une chronophotographie montre que le train parcourt $2{,}0\\ \\mathrm{m}$ en $0{,}40\\ \\mathrm{s}$. Les deux mesures sont-elles en accord ?\n4. Une erreur de $1\\ \\mathrm{Hz}$ sur $f_{\\mathrm{R}}$ change $v_{\\mathrm{E}}$ d’environ $\\dfrac{v}{f_{\\mathrm{R}}}$. Calculer cette variation.\n5. Pourquoi faut-il un buzzer de fréquence élevée pour mesurer une vitesse faible ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$f_{\\mathrm{R}} = f_{\\mathrm{E}}\\,\\dfrac{v}{v - v_{\\mathrm{E}}}$ donne $v - v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{E}}}{f_{\\mathrm{R}}}$, d’où $v_{\\mathrm{E}} = v\\left(1 - \\dfrac{f_{\\mathrm{E}}}{f_{\\mathrm{R}}}\\right)$.\n:::\n\n## Question 2 : Vitesse\n\n::: resultat\n$$v_{\\mathrm{E}} = 343 \\times \\left(1 - \\frac{2\\,500}{2\\,537}\\right) \\approx 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$$\n:::\n\n## Question 3 : Comparaison\n\n::: resultat\n$\\dfrac{2{,}0}{0{,}40} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ : les deux méthodes sont en accord.\n:::\n\n## Question 4 : Sensibilité\n\n::: resultat\n$\\dfrac{343}{2\\,537} \\approx 0{,}14\\ \\mathrm{m\\cdot s^{-1}}$ par hertz : la vitesse est connue à environ $0{,}1\\ \\mathrm{m\\cdot s^{-1}}$ près.\n:::\n\n## Question 5 : Fréquence élevée\n\n::: resultat\nLe décalage $|\\Delta f| \\approx f_{\\mathrm{E}}\\,\\dfrac{v_{\\mathrm{E}}}{v}$ est proportionnel à $f_{\\mathrm{E}}$ : avec une fréquence élevée, il est plus grand et donc mesuré avec une meilleure précision relative.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v - v_{\\mathrm{E}} = v\\,\\dfrac{f_{\\mathrm{E}}}{f_{\\mathrm{R}}}$.\n2. $v_{\\mathrm{E}} \\approx 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n3. Accord : $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Environ $0{,}14\\ \\mathrm{m\\cdot s^{-1}}$.\n5. Le décalage est proportionnel à $f_{\\mathrm{E}}$.",
+   "titre": "Problème - Mesurer la vitesse d’un train miniature",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nEn TP, on fixe un buzzer de fréquence $f_{\\mathrm{E}} = 2\\,500\\ \\mathrm{Hz}$ sur un train miniature qui roule à vitesse constante vers un micro fixe. Un logiciel donne $f_{\\mathrm{R}} = 2\\,537\\ \\mathrm{Hz}$ (au hertz près). La température de la salle donne $v = 343\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Montrer que $v_{\\mathrm{E}} = v\\left(1 - \\dfrac{f_{\\mathrm{E}}}{f_{\\mathrm{R}}}\\right)$.\n2. Calculer la vitesse du train.\n3. Une chronophotographie montre que le train parcourt $2{,}0\\ \\mathrm{m}$ en $0{,}40\\ \\mathrm{s}$. Les deux mesures sont-elles en accord ?\n4. Une erreur de $1\\ \\mathrm{Hz}$ sur $f_{\\mathrm{R}}$ change $v_{\\mathrm{E}}$ d’environ $\\dfrac{v}{f_{\\mathrm{R}}}$. Calculer cette variation.\n5. Pourquoi faut-il un buzzer de fréquence élevée pour mesurer une vitesse faible ?"
+  },
+  {
+   "id": 6085,
+   "question": "<!-- optitab:1 -->\nUn avion émet un son de fréquence $f_{\\mathrm{E}} = 440\\ \\mathrm{Hz}$ et s’approche d’un observateur au sol, en ligne droite. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer la fréquence perçue pour $v_{\\mathrm{E}} = 170\\ \\mathrm{m\\cdot s^{-1}}$, puis $300\\ \\mathrm{m\\cdot s^{-1}}$, puis $330\\ \\mathrm{m\\cdot s^{-1}}$.\n2. Que devient $f_{\\mathrm{R}}$ quand $v_{\\mathrm{E}}$ se rapproche de $v$ ? Interpréter avec la longueur d’onde perçue.\n3. Que se passe-t-il quand l’avion vole exactement à la vitesse du son ?\n4. Pourquoi la formule ne s’applique-t-elle plus au-delà ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Trois vitesses\n\n::: resultat\n- $v_{\\mathrm{E}} = 170\\ \\mathrm{m\\cdot s^{-1}}$ : $f_{\\mathrm{R}} = 440 \\times \\dfrac{340}{170} = 880\\ \\mathrm{Hz}$.\n- $v_{\\mathrm{E}} = 300\\ \\mathrm{m\\cdot s^{-1}}$ : $f_{\\mathrm{R}} = 440 \\times \\dfrac{340}{40} = 3\\,740\\ \\mathrm{Hz}$.\n- $v_{\\mathrm{E}} = 330\\ \\mathrm{m\\cdot s^{-1}}$ : $f_{\\mathrm{R}} = 440 \\times \\dfrac{340}{10} = 14\\,960\\ \\mathrm{Hz}$.\n:::\n\n## Question 2 : Limite\n\n::: resultat\n$f_{\\mathrm{R}}$ augmente sans limite : la longueur d’onde perçue $\\lambda_{\\mathrm{R}} = (v - v_{\\mathrm{E}})\\,T_{\\mathrm{E}}$ tend vers $0$, les crêtes sont de plus en plus serrées devant l’avion.\n:::\n\n## Question 3 : À la vitesse du son\n\n[IMAGE_1]\n\n::: resultat\nL’avion avance aussi vite que les crêtes qu’il émet : elles s’accumulent toutes devant lui et forment une onde de choc, de très forte amplitude (le « mur du son »).\n:::\n\n## Question 4 : Au-delà\n\n::: resultat\nPour $v_{\\mathrm{E}} \\gt v$, l’avion dépasse ses propres crêtes : le son arrive après lui, et la formule donnerait une fréquence négative, sans signification. Les crêtes forment un cône derrière l’avion ; on entend un « bang » quand ce cône nous atteint.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $880\\ \\mathrm{Hz}$ ; $3\\,740\\ \\mathrm{Hz}$ ; $14\\,960\\ \\mathrm{Hz}$.\n2. Elle tend vers l’infini : $\\lambda_{\\mathrm{R}} \\to 0$.\n3. Les crêtes s’accumulent : onde de choc.\n4. L’avion dépasse ses crêtes : cône et « bang ».",
+   "titre": "Problème - Vers le mur du son",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn avion émet un son de fréquence $f_{\\mathrm{E}} = 440\\ \\mathrm{Hz}$ et s’approche d’un observateur au sol, en ligne droite. $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer la fréquence perçue pour $v_{\\mathrm{E}} = 170\\ \\mathrm{m\\cdot s^{-1}}$, puis $300\\ \\mathrm{m\\cdot s^{-1}}$, puis $330\\ \\mathrm{m\\cdot s^{-1}}$.\n2. Que devient $f_{\\mathrm{R}}$ quand $v_{\\mathrm{E}}$ se rapproche de $v$ ? Interpréter avec la longueur d’onde perçue.\n3. Que se passe-t-il quand l’avion vole exactement à la vitesse du son ?\n4. Pourquoi la formule ne s’applique-t-elle plus au-delà ?"
+  },
+  {
+   "id": 6088,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Une planète qui tourne autour d’une étoile fait légèrement osciller cette étoile : l’étoile s’approche puis s’éloigne de nous périodiquement. Ses raies spectrales sont alors décalées alternativement vers le bleu et vers le rouge.\n\n**Document 2.** Vitesse radiale de l’étoile 51 Pegasi (positive quand elle s’éloigne), mesurée en 1995 par Michel Mayor et Didier Queloz :\n\n[IMAGE_1]\n\nDonnées : $\\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{v_{\\mathrm{r}}}{c}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; raie du sodium : $\\lambda_0 = 589{,}0\\ \\mathrm{nm}$.\n\n1. Lire la vitesse radiale maximale et la période d’oscillation de l’étoile.\n2. Calculer le décalage maximal $\\Delta\\lambda$ de la raie du sodium. Commenter sa valeur.\n3. À quels instants la raie est-elle décalée vers le bleu ?\n4. Que représente la période lue en question 1 pour la planète ?\n5. Pourquoi cette méthode détecte-t-elle surtout des planètes massives et proches de leur étoile ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Lectures\n\n::: resultat\nVitesse radiale maximale : environ $56\\ \\mathrm{m\\cdot s^{-1}}$ ; période : environ $4{,}2$ jours.\n:::\n\n## Question 2 : Décalage\n\n::: resultat\n$$\\Delta\\lambda = \\lambda_0\\,\\frac{v_{\\mathrm{r}}}{c} = 589{,}0 \\times \\frac{56}{3{,}00 \\times 10^{8}}$$\nsoit $\\Delta\\lambda \\approx 1{,}1 \\times 10^{-4}\\ \\mathrm{nm}$ : un décalage minuscule, qui demande un spectrographe d’une précision exceptionnelle.\n:::\n\n## Question 3 : Vers le bleu\n\n::: resultat\nQuand l’étoile s’approche, c’est-à-dire quand $v_{\\mathrm{r}} \\lt 0$ : pendant la moitié de chaque période.\n:::\n\n[IMAGE_2]\n\n## Question 4 : Période\n\n::: resultat\nC’est la période de révolution de la planète autour de l’étoile : un « an » de $4{,}2$ jours seulement.\n:::\n\n## Question 5 : Planètes massives et proches\n\n::: resultat\nUne planète massive et proche fait osciller davantage son étoile : la vitesse radiale, donc le décalage Doppler, est plus grand et plus facile à mesurer.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Environ $56\\ \\mathrm{m\\cdot s^{-1}}$ ; $4{,}2$ jours.\n2. $\\Delta\\lambda \\approx 1{,}1 \\times 10^{-4}\\ \\mathrm{nm}$.\n3. Quand $v_{\\mathrm{r}} \\lt 0$ (l’étoile s’approche).\n4. La période de révolution de la planète.\n5. Leur effet sur l’étoile est plus grand.",
+   "titre": "Type bac - À la recherche d’exoplanètes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Une planète qui tourne autour d’une étoile fait légèrement osciller cette étoile : l’étoile s’approche puis s’éloigne de nous périodiquement. Ses raies spectrales sont alors décalées alternativement vers le bleu et vers le rouge.\n\n**Document 2.** Vitesse radiale de l’étoile 51 Pegasi (positive quand elle s’éloigne), mesurée en 1995 par Michel Mayor et Didier Queloz :\n\n[IMAGE_1]\n\nDonnées : $\\dfrac{\\Delta\\lambda}{\\lambda_0} = \\dfrac{v_{\\mathrm{r}}}{c}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; raie du sodium : $\\lambda_0 = 589{,}0\\ \\mathrm{nm}$.\n\n1. Lire la vitesse radiale maximale et la période d’oscillation de l’étoile.\n2. Calculer le décalage maximal $\\Delta\\lambda$ de la raie du sodium. Commenter sa valeur.\n3. À quels instants la raie est-elle décalée vers le bleu ?\n4. Que représente la période lue en question 1 pour la planète ?\n5. Pourquoi cette méthode détecte-t-elle surtout des planètes massives et proches de leur étoile ?"
+  },
+  {
+   "id": 6087,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Un radar météorologique émet des ondes de fréquence $f_{\\mathrm{E}} = 2{,}8\\ \\mathrm{GHz}$, réfléchies par les gouttes de pluie. Le décalage de fréquence de l’onde réfléchie vaut $\\Delta f = \\dfrac{2\\,f_{\\mathrm{E}}\\,v_{\\mathrm{r}}}{c}$, où $v_{\\mathrm{r}}$ est la vitesse des gouttes vers le radar (comptée positivement si elles s’approchent). $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n**Document 2.** Une tornade se repère par deux zones voisines où le vent souffle en sens opposés : l’une vers le radar, l’autre en s’éloignant.\n\n1. Calculer la longueur d’onde des ondes émises.\n2. Le vent pousse la pluie vers le radar à $20\\ \\mathrm{m\\cdot s^{-1}}$. Calculer le décalage mesuré.\n3. Dans deux zones voisines, on mesure $\\Delta f_1 = +560\\ \\mathrm{Hz}$ et $\\Delta f_2 = -560\\ \\mathrm{Hz}$. Calculer les vitesses correspondantes et interpréter.\n4. Pourquoi le décalage, de quelques centaines de hertz, est-il difficile à mesurer ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$\\lambda = \\dfrac{c}{f_{\\mathrm{E}}} = \\dfrac{3{,}00 \\times 10^{8}}{2{,}8 \\times 10^{9}} \\approx 0{,}11\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Pluie poussée par le vent\n\n::: resultat\n$$\\Delta f = \\frac{2 \\times 2{,}8 \\times 10^{9} \\times 20}{3{,}00 \\times 10^{8}} \\approx 373\\ \\mathrm{Hz}$$\n:::\n\n## Question 3 : Tornade\n\n[IMAGE_1]\n\n::: resultat\n$$\\begin{aligned}v_{\\mathrm{r}} &= \\frac{\\Delta f\\,c}{2\\,f_{\\mathrm{E}}} \\\\ &= \\frac{560 \\times 3{,}00 \\times 10^{8}}{5{,}6 \\times 10^{9}} \\\\ &= 30\\ \\mathrm{m\\cdot s^{-1}}\\end{aligned}$$\nOn trouve $+30\\ \\mathrm{m\\cdot s^{-1}}$ (vers le radar) dans la zone 1 et $-30\\ \\mathrm{m\\cdot s^{-1}}$ (s’éloignant) dans la zone 2. L’air tourne : signature d’une tornade.\n:::\n\n## Question 4 : Difficulté\n\n::: resultat\nLe décalage relatif vaut $\\dfrac{560}{2{,}8 \\times 10^{9}} \\approx 2 \\times 10^{-7}$ : il faut mesurer la fréquence avec une précision extrême.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda \\approx 0{,}11\\ \\mathrm{m}$.\n2. $\\Delta f \\approx 373\\ \\mathrm{Hz}$.\n3. $\\pm 30\\ \\mathrm{m\\cdot s^{-1}}$ : rotation, tornade.\n4. Décalage relatif de $2 \\times 10^{-7}$.",
+   "titre": "Type bac - Le radar météorologique",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Un radar météorologique émet des ondes de fréquence $f_{\\mathrm{E}} = 2{,}8\\ \\mathrm{GHz}$, réfléchies par les gouttes de pluie. Le décalage de fréquence de l’onde réfléchie vaut $\\Delta f = \\dfrac{2\\,f_{\\mathrm{E}}\\,v_{\\mathrm{r}}}{c}$, où $v_{\\mathrm{r}}$ est la vitesse des gouttes vers le radar (comptée positivement si elles s’approchent). $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n**Document 2.** Une tornade se repère par deux zones voisines où le vent souffle en sens opposés : l’une vers le radar, l’autre en s’éloignant.\n\n1. Calculer la longueur d’onde des ondes émises.\n2. Le vent pousse la pluie vers le radar à $20\\ \\mathrm{m\\cdot s^{-1}}$. Calculer le décalage mesuré.\n3. Dans deux zones voisines, on mesure $\\Delta f_1 = +560\\ \\mathrm{Hz}$ et $\\Delta f_2 = -560\\ \\mathrm{Hz}$. Calculer les vitesses correspondantes et interpréter.\n4. Pourquoi le décalage, de quelques centaines de hertz, est-il difficile à mesurer ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1865,
+   "proprietaire": 455,
+   "position": 1,
+   "image": "cours_images/v1_n454_co455_1_c_fronts.png",
+   "legende": null,
+   "alt_text": "Fronts d'onde circulaires émis par un émetteur qui se déplace vers la droite : devant lui les crêtes sont serrées et le son est plus aigu, derrière lui les crêtes sont espacées et le son est plus grave",
+   "title_text": "",
+   "width": 422,
+   "height": 300
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1866,
+   "proprietaire": 455,
+   "position": 2,
+   "image": "cours_images/v1_n454_co455_2_c_spectre.png",
+   "legende": null,
+   "alt_text": "Deux spectres colorés du violet au rouge avec trois raies sombres : dans le spectre d'une galaxie qui s'éloigne, les raies sont décalées vers le rouge par rapport au spectre de laboratoire",
+   "title_text": "",
+   "width": 364,
+   "height": 158
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 650,
+   "proprietaire": 393,
+   "position": 1,
+   "image": "synthesis_images/v1_n454_fi393_1_c_fronts.png",
+   "legende": null,
+   "alt_text": "Émetteur en mouvement : crêtes serrées devant lui (son plus aigu), espacées derrière (son plus grave)",
+   "title_text": "",
+   "width": 422,
+   "height": 300
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6699,
+   "proprietaire": 6077,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6077_1_c_fronts.png",
+   "legende": null,
+   "alt_text": "Crêtes serrées devant l'émetteur en mouvement (son plus aigu) et espacées derrière (son plus grave)",
+   "title_text": "",
+   "width": 422,
+   "height": 300
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6700,
+   "proprietaire": 6079,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6079_1_ex3_cor.png",
+   "legende": null,
+   "alt_text": "Sur un axe : l'émetteur E part de l'origine à t égal 0 et a parcouru vE TE à t égal TE ; la première crête a parcouru v TE ; la distance entre la première crête et la deuxième, émise à TE, vaut lambda R égale v moins vE fois TE",
+   "title_text": "",
+   "width": 356,
+   "height": 172
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6701,
+   "proprietaire": 6082,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6082_1_ex6_echo.png",
+   "legende": null,
+   "alt_text": "Sonde d'échographie posée sur la peau, inclinée ; le faisceau d'ultrasons atteint une artère où le sang circule horizontalement ; l'angle alpha est formé entre le faisceau et l'artère",
+   "title_text": "",
+   "width": 298,
+   "height": 172
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6702,
+   "proprietaire": 6085,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6085_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Fronts d'onde d'un émetteur qui avance à la vitesse du son : tous les cercles sont tangents en un même point devant l'émetteur, les crêtes s'accumulent",
+   "title_text": "",
+   "width": 376,
+   "height": 329
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6704,
+   "proprietaire": 6088,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6088_1_ex12_vr.png",
+   "legende": null,
+   "alt_text": "Vitesse radiale de l'étoile 51 Pegasi en mètres par seconde en fonction du temps en jours, sur quadrillage : une sinusoïde d'amplitude environ 56 m/s et de période environ 4,2 jours",
+   "title_text": "",
+   "width": 432,
+   "height": 256
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6705,
+   "proprietaire": 6088,
+   "position": 2,
+   "image": "exercice_images/v1_n454_ex6088_2_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Même sinusoïde avec la période de 4,2 jours repérée, et les intervalles où la vitesse radiale est négative coloriés en bleu : la raie est alors décalée vers le bleu",
+   "title_text": "",
+   "width": 432,
+   "height": 256
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6703,
+   "proprietaire": 6087,
+   "position": 1,
+   "image": "exercice_images/v1_n454_ex6087_1_ex11_cor.png",
+   "legende": null,
+   "alt_text": "Le radar vise deux zones voisines : dans la zone 1 le vent va vers le radar à plus 30 m/s, dans la zone 2 il s'en éloigne à moins 30 m/s ; l'air tourne, c'est une tornade",
+   "title_text": "",
+   "width": 416,
+   "height": 122
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1897
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1898
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6778
+  }
+ ],
+ "exercices_crees": []
+}

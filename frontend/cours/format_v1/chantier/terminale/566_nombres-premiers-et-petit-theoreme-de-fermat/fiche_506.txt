@@ -1,0 +1,46 @@
+Titre: Résumé : Nombres premiers et petit théorème de Fermat
+
+<!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : primalité, infinité des nombres premiers, décomposition en facteurs premiers, petit théorème de Fermat, chiffrement RSA. Programme de Terminale, option Mathématiques expertes.
+:::
+
+## I. Nombres premiers
+
+[IMAGE_1]
+
+1. $p \geqslant 2$ est premier si ses seuls diviseurs positifs sont $1$ et $p$ ; $1$ n’est pas premier.
+2. Un entier $n \geqslant 2$ composé a un diviseur premier $p \leqslant \sqrt{n}$ : pour tester $n$, on essaie les premiers jusqu’à $\sqrt{n}$.
+3. Il existe une infinité de nombres premiers (preuve d’Euclide avec $p_1 \times \cdots \times p_k + 1$).
+
+## II. Décomposition
+
+::: formule
+$n = p_1^{\alpha_1} \times p_2^{\alpha_2} \times \cdots \times p_k^{\alpha_k}$, écriture unique
+:::
+
+1. Nombre de diviseurs positifs : $(\alpha_1 + 1)(\alpha_2 + 1) \cdots (\alpha_k + 1)$.
+2. PGCD : facteurs communs, plus petits exposants ; PPCM : tous les facteurs, plus grands exposants.
+3. Carré parfait : tous les exposants sont pairs.
+4. Si $p$ premier divise $ab$, alors $p \mid a$ ou $p \mid b$.
+
+## III. Petit théorème de Fermat
+
+::: formule
+$p$ premier, $p \nmid a$ : $a^{p-1} \equiv 1 \pmod{p}$ ; pour tout $a$ : $a^p \equiv a \pmod{p}$
+:::
+
+[IMAGE_2]
+
+1. Reste de $a^N$ : diviser $N$ par $p - 1$, $a^N \equiv a^r \pmod{p}$.
+2. La réciproque est fausse : $341 = 11 \times 31$ et $2^{340} \equiv 1 \pmod{341}$.
+3. RSA : $n = pq$, $ed \equiv 1 \pmod{(p - 1)(q - 1)}$, $c \equiv m^e$, $m \equiv c^d \pmod{n}$.
+
+## IV. Les pièges à éviter
+
+::: attention
+- $1$ n’est pas premier.
+- Fermat exige $p$ premier **et** $p \nmid a$ pour la forme $a^{p-1} \equiv 1$.
+- On réduit l’exposant modulo $p - 1$, pas modulo $p$.
+- Nombre de diviseurs : on multiplie les $(\alpha_i + 1)$.
+:::

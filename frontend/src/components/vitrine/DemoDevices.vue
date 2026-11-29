@@ -13,12 +13,12 @@
             preload="none"
             disablepictureinpicture
             :poster="DEMOS.ordinateur.poster"
-            width="1536"
-            height="960"
+            width="1280"
+            height="800"
             aria-hidden="true"
           >
-            <source :src="DEMOS.ordinateur.webm" type="video/webm" />
             <source :src="DEMOS.ordinateur.mp4" type="video/mp4" />
+            <source :src="DEMOS.ordinateur.webm" type="video/webm" />
           </video>
           <button type="button" class="dv-zoom" :aria-label="`Voir en grand : ${DEMOS.ordinateur.label}`" @click="openZoom('ordinateur')">
             <span class="dv-zoom__pill"><ArrowsPointingOutIcon aria-hidden="true" />Voir en grand</span>
@@ -49,12 +49,12 @@
             preload="none"
             disablepictureinpicture
             :poster="DEMOS.telephone.poster"
-            width="780"
-            height="1688"
+            width="390"
+            height="844"
             aria-hidden="true"
           >
-            <source :src="DEMOS.telephone.webm" type="video/webm" />
             <source :src="DEMOS.telephone.mp4" type="video/mp4" />
+            <source :src="DEMOS.telephone.webm" type="video/webm" />
           </video>
           <button type="button" class="dv-zoom" :aria-label="`Voir en grand : ${DEMOS.telephone.label}`" @click="openZoom('telephone')">
             <span class="dv-zoom__pill"><ArrowsPointingOutIcon aria-hidden="true" />Voir en grand</span>
@@ -88,8 +88,8 @@
             disablepictureinpicture
             :poster="DEMOS[zoom].poster"
           >
-            <source :src="DEMOS[zoom].webm" type="video/webm" />
             <source :src="DEMOS[zoom].mp4" type="video/mp4" />
+            <source :src="DEMOS[zoom].webm" type="video/webm" />
           </video>
         </div>
         <p class="dv-lb__caption">{{ DEMOS[zoom].caption }}</p>
@@ -104,18 +104,18 @@ import { ArrowsPointingOutIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 
 const DEMOS = {
   ordinateur: {
-    webm: '/video/optitab-demo-ordinateur.webm',
-    mp4: '/video/optitab-demo-ordinateur.mp4',
-    poster: '/video/optitab-demo-ordinateur-poster.jpg',
+    webm: '/video/optitab-demo-maths-physique-ordinateur.webm',
+    mp4: '/video/optitab-demo-maths-physique-ordinateur.mp4',
+    poster: '/video/optitab-demo-maths-physique-ordinateur-poster.jpg',
     label: 'démonstration sur ordinateur',
-    caption: 'Sur ordinateur · Terminale, chapitre « Calcul intégral »'
+    caption: 'Sur ordinateur · Maths et physique-chimie en Terminale'
   },
   telephone: {
-    webm: '/video/optitab-demo-telephone.webm',
-    mp4: '/video/optitab-demo-telephone.mp4',
-    poster: '/video/optitab-demo-telephone-poster.jpg',
+    webm: '/video/optitab-demo-maths-physique-telephone.webm',
+    mp4: '/video/optitab-demo-maths-physique-telephone.mp4',
+    poster: '/video/optitab-demo-maths-physique-telephone-poster.jpg',
     label: 'démonstration sur téléphone',
-    caption: 'Sur téléphone · Terminale, chapitre « Probabilités conditionnelles »'
+    caption: 'Sur téléphone · Maths et physique-chimie en Terminale'
   }
 }
 

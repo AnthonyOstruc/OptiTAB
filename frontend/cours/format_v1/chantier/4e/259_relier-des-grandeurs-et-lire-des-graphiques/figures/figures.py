@@ -181,7 +181,7 @@ FIGURES["baignoire_corrige"] = G(P66, B66 + r"""
   \lirex{5}{15} \lirex{34}{15} \pv{5}{15} \pv{34}{15}
   \node[vert,anchor=south] at (axis cs:18,38.6) {bain : $12$ min};
   \node[vert,anchor=east] at (axis cs:11.4,34) {$+8$ cm};
-  \node[vert,anchor=north] at (axis cs:20,13.8) {$15$ cm : $5$ min et $34$ min};
+  \node[vert,anchor=north,align=center] at (axis cs:22,13.4) {$15$ cm :\\$5$ min et $34$ min};
 """, "temps (min)", "hauteur d'eau (cm)")
 
 # =============================================================== 2667 taxi
@@ -480,13 +480,13 @@ B81 = r"""
   \node[bleu,anchor=south east] at (axis cs:28,345) {coût};
   \node[orange,anchor=north west] at (axis cs:30,240) {recette};
 """
-FIGURES["rentabilite_enonce"] = G(P81, B81, "objets", "montant (€)")
+FIGURES["rentabilite_enonce"] = G(P81, B81, "nombre de bols", "montant (€)")
 FIGURES["rentabilite_corrige"] = G(P81, B81 + r"""
   \lirev{50}{450} \pv{50}{450}
   \draw[otGreenDark,line width=1pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (axis cs:90,650) -- (axis cs:90,810);
   \node[vert,anchor=west] at (axis cs:91.5,745) {bénéfice};
   \node[vert,anchor=north west] at (axis cs:52,430) {$(50\ ;\ 450)$};
-""", "objets", "montant (€)")
+""", "nombre de bols", "montant (€)")
 
 # =============================================================== 2682 cardiaque
 DONNEES["cardiaque"] = [(0, 70), (5, 72), (10, 150), (30, 158), (35, 180), (40, 120), (45, 90)]
@@ -522,3 +522,29 @@ FIGURES["basket_corrige"] = G(P83, B83 + r"""
   \node[orange,anchor=west] at (axis cs:1.15,1.3) {bras : $3$ m};
   \node[vert,anchor=north west] at (axis cs:1.15,3.25) {$3{,}4$ m};
 """, "distance (m)", "hauteur (m)")
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def allure():
+    P = [(0, .5), (1.6, 1.3), (2.4, 3.0), (3.6, 3.0), (4.6, 3.6), (5.8, 1.0), (6.7, 1.9)]
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2.2mm]}] (0,0) -- (7.3,0);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2.2mm]}] (0,0) -- (0,4.4);",
+         r"\node[anchor=north east,text=otMuted,font=\small] at (7.3,-.08) {grandeur de départ};",
+         r"\node[anchor=south west,text=otMuted,font=\small] at (.05,4.4) {grandeur obtenue};",
+         r"\draw[otNavy,line width=1.4pt,line join=round] %s;" % " -- ".join("(%s,%s)" % (x, y) for x, y in P)]
+    notes = [((0.8, 0.9), (1.25, .35), "north", r"monte lentement", "otNavy"),
+             ((2.0, 2.15), (2.45, 1.95), "west", r"monte vite (raide)", "otNavy"),
+             ((3.0, 3.0), (2.7, 3.6), "south", r"palier : ne change pas", "otOrange!85!black"),
+             ((4.6, 3.6), (4.6, 4.1), "south", r"sommet : maximum", "otGreenDark"),
+             ((5.8, 1.0), (5.8, .35), "north", r"creux : minimum", "otGreenDark")]
+    for (px, py), (tx, ty), anc, txt, coul in notes:
+        s.append(r"\fill[%s] (%s,%s) circle (1.8pt);" % (coul, px, py))
+        s.append(r"\draw[%s,line width=.5pt] (%s,%s) -- (%s,%s);" % (coul, px, py, tx, ty))
+        s.append(r"\node[anchor=%s,text=%s,font=\small,inner sep=2pt] at (%s,%s) {%s};" % (anc, coul, tx, ty, txt))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_allure"] = allure()

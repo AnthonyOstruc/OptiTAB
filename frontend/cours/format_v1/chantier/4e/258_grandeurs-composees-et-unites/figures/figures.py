@@ -465,3 +465,26 @@ def iceberg(corrige):
 
 FIGURES["ex2661_iceberg"] = iceberg(False)
 FIGURES["ex2661_iceberg_corrige"] = iceberg(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def energie():
+    u = 1.15
+    L = [r"\fill[otOrange!25] (0,0) rectangle (%s,%s);" % (f(3 * u), f(2 * u))]
+    for i in range(3):
+        for j in range(2):
+            L.append(r"\node[text=otInk,font=\small] at (%s,%s) {$1$ kWh};" % (f((i + .5) * u), f((j + .5) * u)))
+    L.append(r"\draw[otOrange!85!black,line width=.4pt,step=%s] (0,0) grid (%s,%s);" % (f(u), f(3 * u), f(2 * u)))
+    L.append(r"\draw[otNavy,line width=.9pt] (0,0) rectangle (%s,%s);" % (f(3 * u), f(2 * u)))
+    L.append(r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(3 * u))
+    L.append(r"\node[anchor=north,text=otInk] at (%s,-.38) {durée : $3$ h};" % f(1.5 * u))
+    L.append(r"\draw[cote] (-.3,0) -- (-.3,%s);" % f(2 * u))
+    L.append(r"\node[anchor=east,text=otInk,align=right] at (-.38,%s) {puissance :\\$2$ kW};" % f(u))
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.95) {une case par kW et par heure :\\$E = 2 \times 3 = 6$ kWh};" % f(1.5 * u))
+    return tikz(L)
+
+
+FIGURES["cours_energie"] = energie()
+FIGURES["ex2643_q2_corrige"] = trajet(r"$1$ h $30$ min $= 1{,}5$ h", r"$36$ km", vert(r"$v = \dfrac{36}{1{,}5} = 24$ km/h"),
+                                      reponse=r"$30$ min, c'est une demi-heure : $0{,}5$ h, et non $0{,}30$ h")

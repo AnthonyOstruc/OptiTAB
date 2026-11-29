@@ -71,3 +71,14 @@ Le chantier n'avait pas d'`etat.json` au départ ; je l'ai créé.
 - `verifier_notion.py` : 0 problème de contenu ; seuls signalés : les Id 3752 et 3753, créés en base le 29/10 mais absents de `source_en_ligne/` (export du 29/10 antérieur à leur création) → **ré-export nécessaire avant import** (outil réservé à l’orchestrateur).
 - Contrôle navigateur (`controle_apercu.mjs`, téléphone + ordinateur) : 64 vues, aucun problème détecté. Chrome restant parfois bloqué à la fermeture (défaut connu), seul mon processus a été arrêté et son verrou libéré.
 - Captures téléphone regardées : cours, fiche et exercices à nouvelles figures.
+
+## Reprise des schémas — 17/11 15 h 49
+1 schéma au cours (partie IV) : intervalle [0,52 ; 0,62] autour de f = 0,57 sur une droite graduée. Parties I et V (définitions, Python) : pas de schéma utile
+
+## Passe finale — 18/11 11 h 25
+Tous les calculs refaits (fréquences, intervalles 1/√n, arrondis vers l’extérieur, tailles d’échantillon, simulations Python) : aucun résultat faux. 5 erreurs fréquentes ajoutées, 1 étape ajoutée (3752 Q3). 13 figures relues (nuage de 50 échantillons vérifié : 3 points hors bande).
+
+## Audit programme de Seconde 2026 — 26/11 20 h 04 → 20 h 09 (hors programme : approfondissement)
+- Partie supprimée du programme 2026 : chapitre GARDÉ en approfondissement (remarque en tête du cours). Cours 216 : 6 736 → 14 043 car. (méthode « calculer une fréquence », fluctuation entre deux échantillons, punaise, écart qui diminue lentement, pièce équilibrée ?, méthode « intervalle d’estimation » avec exemple, lire un programme de simulation, nouvelle partie **VI. Choisir la taille d’un échantillon** (n ≥ 1/e², prix de la précision, sondage serré), nouvelle partie **VII. Méthodes et erreurs fréquentes** (rédiger une conclusion, fluctuation ou estimation ?, nuage de fréquences, vrai/faux, pièges) ; À retenir avec la phrase de la fiche). Fiche 146 : remarque approfondissement.
+- Exercices : les 10 gardés, réordonnés par type (2004, 3752 | 2009, 2010, 2007, 2006, 2005, 3753 | 2008, 2011) ; une erreur fréquente par question (EF déplacées dans 2004, 2010, 3753), un À retenir partout ; tableaux et formules trop larges recoupés à la main (tableau de suivi de 2009 en 3 colonnes, bornes de 2007, intervalles de 2006 et 3753).
+- Contrôles : verif_176 1 443 contrôles (verif_echantillonnage.py + verif_ajouts_20261126.py, 22 contrôles), pédagogie conforme, MathJax 1 089 formules 0 erreur, aperçu propre, base relue. Import 2026-11-26T20:09:02.

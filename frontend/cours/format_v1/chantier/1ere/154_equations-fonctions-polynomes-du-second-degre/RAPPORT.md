@@ -100,3 +100,15 @@ Tous les résultats sont vérifiés par `verif_154.py` (sympy) : **156 vérifica
 ### Remarque pour l'orchestrateur
 - Les exercices `nouveau-1`, `nouveau-2`, `nouveau-3` existent déjà en production (Id **4284**, **4285**, **4286**, voir `sauvegardes/avant_import_20261102-082125.json`) mais le fichier garde `Id: nouveau-N` : ré-exporter la notion (ou remplacer les clés par les vrais Id dans `exercices.txt` et `correspondance.json`) **avant** le prochain import, sinon ils seront créés une seconde fois.
 - Dans 1325 et 1322, la numérotation `[IMAGE_N]` ne suit pas l'ordre du texte (positions ajoutées après coup) : sans effet sur l'affichage.
+
+## Reprise des schémas — 17/11 16 h 44
+1 schéma au cours (partie III) : famille de paraboles a(x − 1)(x − 3) pour a = 1, 2, −1, mêmes racines. Exercices sans figure : calculs de discriminant et de factorisation. Contrôle navigateur : 68 pages × 2 sans erreur (fermeture du navigateur lente)
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 20 h 51
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` ; ancienne vérification conservée sous `verif_second_degre.py` (189 contrôles).
+- 10 exercices (au lieu de 22) : 1313, 4284, 7232 (nouveau : questions flash à réponses courtes, sans calculatrice, comme la 1re partie de l'épreuve anticipée), 1316, 1318, 1317, 1319, 1320, 1323, 1324 (DS, numérotation continue 1 → 11, solution en liste).
+- Retirés en base (sauvegarde `sauvegardes/retirer_exercices_154_20261126-204957.json`) : 1314, 1315, 1321, 1322, 1325, 1326, 1327, 1328, 1329, 1330, 1426, 4285, 4286 (anciens « Type examen » et doublons). Aucun exercice de démonstration ni suivi d'élève concerné.
+- Erreur fréquente à chacune des 61 questions, « À retenir » dans chaque exercice.
+- Cours (14 446 car.) : remarque sur la complétion du carré, partie VI « Automatismes et méthodes rapides » (produit nul, signe d'une expression factorisée, racines évidentes, lecture d'un trinôme sur sa parabole, trinôme connaissant ses racines, paramètre), partie VII « Méthodes et erreurs fréquentes » (mise en équation, problème d'aire 2 + 2√2, vrai/faux, erreurs de calcul). Fiche : encadré « Automatismes ».
+- Schémas : énoncé de la question flash 8 (courbe à lire), corrigés de 7232, 1313 (racine double), 1316 (Δ < 0), 1319 (famille a(x − 2)(x + 3)). Tous les corrigés ont un schéma ; énoncés sans schéma = calculs purs (1313, 1316, 1317, 1318, 1319), où un schéma donnerait la réponse.
+- Contrôles : verif_ajouts_20261126.py 46 contrôles, verif_154.py 1 810 contrôles, pédagogie conforme, MathJax 1 481 formules sans erreur, base relue (images et erreurs fréquentes).

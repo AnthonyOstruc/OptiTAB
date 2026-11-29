@@ -60,3 +60,14 @@
 - `verif_combinatoire.py` : **178 résultats vérifiés, tout est juste** (section « FINITION » : énumérations itertools des nombres, chemins, anagrammes, prélèvements ; code Python de nouveau-2 **exécuté** et comparé à `math.comb` pour n < 30).
 - `verifier_notion.py --navigateur` : **OK, 0 problème** (un code en ligne trop large au téléphone dans nouveau-2 — la liste affichée par `print` — remplacé par du texte).
 - `controle_apercu.mjs` : aucun problème ; captures téléphone regardées (nouveau-1, nouveau-2, 1271). Après lecture : tableau d’exécution de nouveau-2 (qui défilait) resserré à 3 colonnes courtes.
+
+## Reprise des schémas — 17/11 17 h 36
+1 schéma au cours (partie I) : quadrillage 3 entrées × 4 plats = 12 couples, × 2 desserts = 24 menus (principe multiplicatif)
+
+## Audit des types du bac — 26/11
+
+- 1272 « DS - Devoir surveillé complet » → **« Type bac - Synthèse : dénombrer dans des situations variées »** : 10 questions numérotées (A1…E2 → 1…10), sections « Question N », méthode ajoutée à la question 10, solution renumérotée.
+- 5260 « Type examen » → **« Type bac »**. Ordre : 4 Découverte, 2 Entraînement, 4 Problème, 2 Type bac.
+- 52 erreurs fréquentes ajoutées, attentions renommées (2 devenues remarques), 7 « À retenir » ajoutés (12/12) ; blocs « point » sans étape convertis (1271 Q1, 5261 Q2, Q4, 1272 Q10).
+- Cours : partie VI « Méthodes du bac » (dénombrer pour une probabilité + exemple d’urne, « au moins / exactement », rédaction, vrai ou faux en 5 affirmations) → plus de 14 000 caractères.
+- Tableaux ramenés à 3 colonnes (fiche, 1271 Q3) ; 10 formules trop larges découpées. verif_combinatoire.py : 201 résultats ; verif_95.py : 1 848 contrôles.

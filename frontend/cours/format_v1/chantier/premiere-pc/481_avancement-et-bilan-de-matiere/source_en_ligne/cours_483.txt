@@ -1,0 +1,224 @@
+Titre: Avancement et bilan de matière
+
+<!-- optitab:1 -->
+::: objectifs
+Décrire l’évolution des quantités de matière au cours d’une transformation ; établir un tableau d’avancement à partir de l’équation de la réaction et des quantités de matière initiales ; déterminer l’avancement maximal et le réactif limitant ; déterminer la composition de l’état final d’une transformation totale ; reconnaître un mélange stœchiométrique ; déterminer l’avancement final à partir d’une mesure et le comparer à l’avancement maximal ; prévoir l’état final à l’aide d’un programme Python.
+:::
+
+::: prerequis
+- Quantité de matière, masse molaire, concentration et volume molaire (chapitre « Composition d’un système chimique »).
+- Écriture et ajustement d’une équation de réaction (classe de seconde et chapitre « Réactions d’oxydoréduction »).
+:::
+
+Une recette de cuisine impose des proportions : pour une pâte à crêpes, deux œufs pour cent grammes de farine. Avec six œufs et deux cents grammes de farine, on ne fera que deux fois la recette, et il restera deux œufs. En chimie, l’**équation de la réaction** joue le rôle de la recette : elle fixe les proportions dans lesquelles les réactifs sont consommés. L’**avancement** permet de suivre ces quantités et de prévoir l’état final.
+
+## I. Décrire l’évolution d’un système
+
+::: definition Système, état initial, état final
+- Le **système chimique** est l’ensemble des espèces chimiques étudiées.
+- L’**état initial** décrit le système avant la transformation : espèces présentes et quantités de matière. L’**état final** le décrit quand la transformation est terminée.
+- Au cours de la transformation, les **réactifs** sont consommés et les **produits** sont formés ; les espèces qui ne réagissent pas sont dites **spectatrices**.
+:::
+
+::: propriete Proportions stœchiométriques
+Les nombres stœchiométriques de l’équation indiquent les proportions dans lesquelles les réactifs disparaissent et les produits apparaissent. Pour la combustion du méthane,
+$$\ce{CH4 + 2 O2 -> CO2 + 2 H2O}$$
+quand une mole de méthane est consommée, deux moles de dioxygène le sont aussi, et il se forme une mole de dioxyde de carbone et deux moles d’eau.
+:::
+
+::: exemple À l’échelle des molécules
+Un système initial contient $2$ molécules de méthane et $5$ molécules de dioxygène. Chaque molécule de méthane consomme deux molécules de dioxygène : les $2$ molécules de méthane en consomment $4$. À la fin, il ne reste plus de méthane, il reste $1$ molécule de dioxygène, et il s’est formé $2$ molécules de dioxyde de carbone et $4$ molécules d’eau.
+:::
+
+[IMAGE_1]
+
+::: remarque Les atomes se conservent
+Sur le schéma, on compte $2$ atomes de carbone, $8$ atomes d’hydrogène et $10$ atomes d’oxygène avant comme après : une transformation chimique réarrange les atomes, elle n’en crée ni n’en détruit aucun. C’est pourquoi la masse totale du système se conserve.
+:::
+
+::: attention
+Erreur fréquente : croire que les réactifs disparaissent « un pour un ». Ce sont les nombres stœchiométriques qui fixent les proportions : ici, le dioxygène disparaît deux fois plus vite que le méthane.
+:::
+
+## II. L’avancement d’une réaction
+
+::: definition Avancement
+L’**avancement** $x$, exprimé en moles, mesure la progression de la réaction. Pour une réaction d’équation $a\,\mathrm{A} + b\,\mathrm{B} \longrightarrow c\,\mathrm{C} + d\,\mathrm{D}$, quand l’avancement vaut $x$ :
+- il a disparu $a\,x$ mole de $\mathrm{A}$ et $b\,x$ mole de $\mathrm{B}$ ;
+- il s’est formé $c\,x$ mole de $\mathrm{C}$ et $d\,x$ mole de $\mathrm{D}$.
+
+Au début de la transformation, $x = 0$.
+:::
+
+::: propriete Quantités de matière en cours de transformation
+Pour un réactif $\mathrm{A}$ et un produit $\mathrm{C}$ :
+$$n(\mathrm{A}) = n_0(\mathrm{A}) - a\,x$$
+$$n(\mathrm{C}) = n_0(\mathrm{C}) + c\,x$$
+Le plus souvent, aucun produit n’est présent au départ : $n_0(\mathrm{C}) = 0$.
+:::
+
+::: methode Établir un tableau d’avancement
+1. **Écrire** l’équation ajustée de la réaction.
+2. **Calculer** les quantités de matière initiales de chaque réactif (et des produits s’ils sont déjà présents).
+3. **Exprimer** chaque quantité en cours de transformation : on retire $a\,x$ pour un réactif de nombre stœchiométrique $a$, on ajoute $c\,x$ pour un produit de nombre stœchiométrique $c$.
+4. **Présenter** les résultats dans un tableau : une ligne par espèce, une colonne par état.
+:::
+
+::: exemple Combustion du méthane
+On brûle $n_0(\ce{CH4}) = 0{,}50\ \mathrm{mol}$ de méthane avec $n_0(\ce{O2}) = 1{,}6\ \mathrm{mol}$ de dioxygène ; aucun produit n’est présent au départ.
+:::
+
+| Espèce | état initial (mol) | en cours (mol) |
+|---|---|---|
+| $\ce{CH4}$ | $0{,}50$ | $0{,}50 - x$ |
+| $\ce{O2}$ | $1{,}6$ | $1{,}6 - 2x$ |
+| $\ce{CO2}$ | $0$ | $x$ |
+| $\ce{H2O}$ | $0$ | $2x$ |
+
+::: remarque Travailler en millimoles
+En solution, les quantités de matière sont souvent de l’ordre de $10^{-3}\ \mathrm{mol}$. On peut alors remplir le tableau en millimoles : avec $c$ en $\mathrm{mol\cdot L^{-1}}$ et $V$ en $\mathrm{mL}$, le produit $c \times V$ donne directement $n$ en $\mathrm{mmol}$.
+:::
+
+::: attention
+Erreur fréquente : oublier le nombre stœchiométrique devant $x$. Pour le dioxygène, de nombre stœchiométrique $2$, la quantité restante est $1{,}6 - 2x$, et non $1{,}6 - x$.
+:::
+
+## III. Avancement maximal et réactif limitant
+
+::: definition Réactif limitant, avancement maximal
+Lors d’une transformation **totale**, la réaction s’arrête quand un réactif a entièrement disparu : c’est le **réactif limitant**. L’avancement atteint alors sa plus grande valeur possible, l’**avancement maximal** $x_{\max}$. Les autres réactifs sont **en excès**.
+:::
+
+::: methode Déterminer l’avancement maximal
+1. **Écrire**, pour chaque réactif, que sa quantité s’annule : $n_0(\mathrm{A}) - a\,x = 0$, soit $x = \dfrac{n_0(\mathrm{A})}{a}$.
+2. **Comparer** les valeurs obtenues : l’avancement maximal est la **plus petite** d’entre elles.
+3. **Conclure** : le réactif qui donne cette plus petite valeur est le réactif limitant.
+:::
+
+::: exemple Combustion du méthane (suite)
+- Si le méthane est limitant : $0{,}50 - x = 0$, donc $x = 0{,}50\ \mathrm{mol}$.
+- Si le dioxygène est limitant : $1{,}6 - 2x = 0$, donc $x = 0{,}80\ \mathrm{mol}$.
+
+La plus petite valeur est $x_{\max} = 0{,}50\ \mathrm{mol}$ : le méthane est le réactif limitant, le dioxygène est en excès. Au-delà de $0{,}50\ \mathrm{mol}$, la quantité de méthane deviendrait négative, ce qui est impossible.
+:::
+
+[IMAGE_2]
+
+::: propriete Composition de l’état final
+Pour une transformation totale, on obtient l’état final en remplaçant $x$ par $x_{\max}$ dans chaque expression du tableau d’avancement.
+:::
+
+| Espèce | expression | état final (mol) |
+|---|---|---|
+| $\ce{CH4}$ | $0{,}50 - x_{\max}$ | $0$ |
+| $\ce{O2}$ | $1{,}6 - 2x_{\max}$ | $0{,}60$ |
+| $\ce{CO2}$ | $x_{\max}$ | $0{,}50$ |
+| $\ce{H2O}$ | $2x_{\max}$ | $1{,}0$ |
+
+Dans les manuels, le tableau d’avancement est souvent présenté en une seule grille, une colonne par espèce : les informations sont les mêmes.
+
+[IMAGE_3]
+
+::: attention
+Erreur fréquente : désigner comme limitant le réactif introduit en plus petite quantité. Il faut comparer les rapports $\dfrac{n_0}{a}$, et non les quantités $n_0$ : avec $1{,}0\ \mathrm{mol}$ de méthane et $1{,}6\ \mathrm{mol}$ de dioxygène, c’est le dioxygène, pourtant plus abondant, qui serait limitant ($\dfrac{1{,}6}{2} = 0{,}80 \lt 1{,}0$).
+:::
+
+::: definition Mélange stœchiométrique
+Les réactifs sont introduits dans les **proportions stœchiométriques** quand ils disparaissent tous en même temps :
+$$\frac{n_0(\mathrm{A})}{a} = \frac{n_0(\mathrm{B})}{b}$$
+Il n’y a alors aucun réactif en excès dans l’état final.
+:::
+
+::: exemple Un mélange stœchiométrique
+Pour brûler entièrement $0{,}50\ \mathrm{mol}$ de méthane sans excès de dioxygène, il faut $n_0(\ce{O2}) = 2 \times 0{,}50 = 1{,}0\ \mathrm{mol}$ de dioxygène. Dans l’état final, il n’y a plus que du dioxyde de carbone et de l’eau.
+:::
+
+::: exemple Partir d’une masse et d’un volume
+On fait brûler $m = 2{,}43\ \mathrm{g}$ de magnésium dans un flacon contenant $V = 0{,}60\ \mathrm{L}$ de dioxygène : $\ce{2 Mg + O2 -> 2 MgO}$. Données : $M(\ce{Mg}) = 24{,}3\ \mathrm{g\cdot mol^{-1}}$, $M(\ce{MgO}) = 40{,}3\ \mathrm{g\cdot mol^{-1}}$, $V_{\mathrm{m}} = 24{,}0\ \mathrm{L\cdot mol^{-1}}$.
+1. Quantités initiales : $n_0(\ce{Mg}) = \dfrac{2{,}43}{24{,}3} = 0{,}100\ \mathrm{mol}$ et $n_0(\ce{O2}) = \dfrac{0{,}60}{24{,}0} = 0{,}025\ \mathrm{mol}$.
+2. Hypothèses : $0{,}100 - 2x = 0$ donne $x = 0{,}050\ \mathrm{mol}$ ; $0{,}025 - x = 0$ donne $x = 0{,}025\ \mathrm{mol}$.
+3. Donc $x_{\max} = 0{,}025\ \mathrm{mol}$ : le dioxygène est le réactif limitant.
+4. État final : il reste $0{,}100 - 2 \times 0{,}025 = 0{,}050\ \mathrm{mol}$ de magnésium, soit environ $1{,}2\ \mathrm{g}$, et il s’est formé $2 \times 0{,}025 = 0{,}050\ \mathrm{mol}$ d’oxyde de magnésium, soit environ $2{,}0\ \mathrm{g}$.
+:::
+
+::: exemple Une réaction en solution, en millimoles
+On verse $V_2 = 20{,}0\ \mathrm{mL}$ de soude ($\ce{HO-}$ à $0{,}12\ \mathrm{mol\cdot L^{-1}}$) dans $V_1 = 10{,}0\ \mathrm{mL}$ d’une solution d’ions fer(III) à $0{,}10\ \mathrm{mol\cdot L^{-1}}$. Il se forme un précipité rouille d’hydroxyde de fer(III) :
+$$\ce{Fe^3+ + 3 HO- -> Fe(OH)3}$$
+1. Quantités initiales : $n_0(\ce{Fe^3+}) = 0{,}10 \times 10{,}0 = 1{,}0\ \mathrm{mmol}$ et $n_0(\ce{HO-}) = 0{,}12 \times 20{,}0 = 2{,}4\ \mathrm{mmol}$.
+2. Hypothèses : $1{,}0 - x = 0$ donne $x = 1{,}0\ \mathrm{mmol}$ ; $2{,}4 - 3x = 0$ donne $x = 0{,}80\ \mathrm{mmol}$.
+3. $x_{\max} = 0{,}80\ \mathrm{mmol}$ : les ions hydroxyde, pourtant plus abondants, sont limitants. Il reste $1{,}0 - 0{,}80 = 0{,}20\ \mathrm{mmol}$ d’ions fer(III) et il s’est formé $0{,}80\ \mathrm{mmol}$ d’hydroxyde de fer(III).
+:::
+
+## IV. Avancement final : transformation totale ou non totale
+
+::: definition Avancement final
+L’**avancement final** $x_{\mathrm{f}}$ est la valeur de l’avancement quand le système n’évolue plus. On le détermine à partir d’une mesure faite dans l’état final.
+- Si $x_{\mathrm{f}} = x_{\max}$, la transformation est **totale** : le réactif limitant a entièrement disparu.
+- Si $x_{\mathrm{f}} \lt x_{\max}$, la transformation est **non totale** : tous les réactifs sont encore présents dans l’état final.
+:::
+
+::: methode Déterminer l’avancement final à partir d’une mesure
+1. **Mesurer** une grandeur dans l’état final : masse d’un solide, volume d’un gaz, absorbance d’une solution…
+2. **Calculer** la quantité de matière de l’espèce correspondante.
+3. **Relier** cette quantité à $x_{\mathrm{f}}$ grâce au tableau d’avancement, par exemple $n_{\mathrm{f}}(\mathrm{C}) = c\,x_{\mathrm{f}}$ pour un produit.
+4. **Comparer** $x_{\mathrm{f}}$ à $x_{\max}$ et conclure.
+:::
+
+::: exemple Le magnésium dans l’acide chlorhydrique
+On plonge $n_0(\ce{Mg}) = 2{,}0 \times 10^{-3}\ \mathrm{mol}$ de magnésium dans de l’acide chlorhydrique en excès : $\ce{Mg + 2 H+ -> Mg^2+ + H2}$. Le magnésium est limitant : $x_{\max} = 2{,}0 \times 10^{-3}\ \mathrm{mol}$. On recueille $V = 48\ \mathrm{mL}$ de dihydrogène ; avec $V_{\mathrm{m}} = 24{,}0\ \mathrm{L\cdot mol^{-1}}$, $n(\ce{H2}) = \dfrac{0{,}048}{24{,}0} = 2{,}0 \times 10^{-3}\ \mathrm{mol}$. Comme $n_{\mathrm{f}}(\ce{H2}) = x_{\mathrm{f}}$, on trouve $x_{\mathrm{f}} = x_{\max}$ : la transformation est totale.
+:::
+
+[IMAGE_4]
+
+::: exemple Une transformation non totale
+On mélange $1{,}0\ \mathrm{mol}$ d’acide éthanoïque et $1{,}0\ \mathrm{mol}$ d’éthanol ; ils réagissent pour former de l’éthanoate d’éthyle et de l’eau :
+$$\ce{CH3COOH + C2H5OH -> CH3COOC2H5 + H2O}$$
+Si la transformation était totale, on aurait $x_{\max} = 1{,}0\ \mathrm{mol}$. Or, dans l’état final, il reste $0{,}33\ \mathrm{mol}$ d’acide : $x_{\mathrm{f}} = 1{,}0 - 0{,}33 = 0{,}67\ \mathrm{mol}$. Comme $x_{\mathrm{f}} \lt x_{\max}$, la transformation est non totale : acide, éthanol, ester et eau coexistent dans l’état final.
+:::
+
+::: remarque Pourquoi une transformation peut-elle être non totale ?
+Dans une transformation non totale, la réaction inverse se produit aussi : l’ester et l’eau réagissent pour redonner l’acide et l’alcool. Le système atteint un état où les deux réactions se compensent ; cet état d’équilibre sera étudié en classe de terminale.
+:::
+
+::: attention
+Erreur fréquente : supposer que toute transformation est totale. Seule une mesure dans l’état final permet de conclure : si tous les réactifs sont encore présents, la transformation n’est pas totale.
+:::
+
+## V. Prévoir l’état final avec Python
+
+Le programme suivant reprend la combustion du méthane. Les variables `nA` et `nB` contiennent les quantités initiales de méthane et de dioxygène, `a` et `b` leurs nombres stœchiométriques ; la fonction `min` renvoie la plus petite des valeurs qu’on lui donne.
+
+```python
+nA, nB = 0.50, 1.6   # CH4, O2
+a, b = 1, 2
+xmax = min(nA / a, nB / b)
+print("xmax =", xmax)
+print("CH4 :", nA - a * xmax)
+reste = round(nB - b * xmax, 2)
+print("O2 :", reste)
+print("CO2 :", xmax)
+print("H2O :", 2 * xmax)
+```
+
+```console
+xmax = 0.5
+CH4 : 0.0
+O2 : 0.6
+CO2 : 0.5
+H2O : 1.0
+```
+
+On retrouve l’état final du paragraphe III. La fonction `round(…, 2)` arrondit à deux décimales : elle évite d’afficher une valeur comme `0.6000000000000001`, due à la façon dont l’ordinateur stocke les nombres décimaux. En changeant seulement `nA` et `nB`, le programme prévoit l’état final pour n’importe quelles quantités initiales : avec `nA = 1.0`, il afficherait `xmax = 0.8`, le dioxygène devenant limitant.
+
+::: attention
+Erreur fréquente : utiliser `max` au lieu de `min`. L’avancement maximal est la plus petite des valeurs $\dfrac{n_0}{a}$ : c’est le premier réactif épuisé qui arrête la réaction.
+:::
+
+::: retenir
+- Avancement $x$ (en mol) : il disparaît $a\,x$ du réactif $\mathrm{A}$ et il se forme $c\,x$ du produit $\mathrm{C}$.
+- Tableau d’avancement : $n = n_0 - a\,x$ pour un réactif, $n = n_0 + c\,x$ pour un produit.
+- $x_{\max}$ est la plus petite des valeurs $\dfrac{n_0}{a}$ ; le réactif correspondant est limitant.
+- Mélange stœchiométrique : tous les réactifs disparaissent en même temps.
+- $x_{\mathrm{f}} = x_{\max}$ : transformation totale ; $x_{\mathrm{f}} \lt x_{\max}$ : non totale.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

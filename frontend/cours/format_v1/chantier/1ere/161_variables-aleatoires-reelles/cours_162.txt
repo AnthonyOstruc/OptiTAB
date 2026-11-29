@@ -20,12 +20,19 @@ Elle modélise un résultat **numérique** de l’expérience : un gain, un nomb
 ::: exemple Jeu de dé (exemple suivi dans tout le chapitre)
 On lance un dé équilibré à six faces. Le joueur gagne $5$ € s’il obtient $6$, gagne $1$ € s’il obtient $2$ ou $4$, et perd $2$ € s’il obtient un nombre impair. On note $X$ le gain algébrique du joueur (une perte est un gain négatif).
 
-| Issue | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
-|---|---|---|---|---|---|---|
-| Valeur de $X$ | $-2$ | $1$ | $-2$ | $1$ | $-2$ | $5$ |
+| Issue | Valeur de $X$ |
+|---|---|
+| $1$ | $-2$ |
+| $2$ | $1$ |
+| $3$ | $-2$ |
+| $4$ | $1$ |
+| $5$ | $-2$ |
+| $6$ | $5$ |
 
 $X$ prend les trois valeurs $-2$, $1$ et $5$.
 :::
+
+[IMAGE_6]
 
 ::: notation Événements définis par une variable aléatoire
 Pour un réel $a$ :
@@ -47,9 +54,12 @@ Dans le jeu de dé :
 ::: definition Loi d’une variable aléatoire
 Soit $X$ une variable aléatoire qui prend les valeurs $x_1, x_2, \ldots, x_n$. La **loi de probabilité** de $X$ est la donnée de chaque valeur $x_i$ et de sa probabilité $p_i = P(X = x_i)$. On la présente dans un tableau :
 
-| $x_i$ | $x_1$ | $x_2$ | $\cdots$ | $x_n$ |
-|---|---|---|---|---|
-| $P(X = x_i)$ | $p_1$ | $p_2$ | $\cdots$ | $p_n$ |
+| $x_i$ | $P(X = x_i)$ |
+|---|---|
+| $x_1$ | $p_1$ |
+| $x_2$ | $p_2$ |
+| $\cdots$ | $\cdots$ |
+| $x_n$ | $p_n$ |
 :::
 
 ::: propriete
@@ -66,9 +76,11 @@ $$p_1 + p_2 + \cdots + p_n = 1$$
 ::: exemple Loi du gain dans le jeu de dé
 $\{X = -2\} = \{1\,;3\,;5\}$, $\{X = 1\} = \{2\,;4\}$ et $\{X = 5\} = \{6\}$. Le dé est équilibré, d’où :
 
-| $x_i$ | $-2$ | $1$ | $5$ |
-|---|---|---|---|
-| $P(X = x_i)$ | $\dfrac{3}{6} = \dfrac{1}{2}$ | $\dfrac{2}{6} = \dfrac{1}{3}$ | $\dfrac{1}{6}$ |
+| $x_i$ | $P(X = x_i)$ |
+|---|---|
+| $-2$ | $\dfrac{3}{6} = \dfrac{1}{2}$ |
+| $1$ | $\dfrac{2}{6} = \dfrac{1}{3}$ |
+| $5$ | $\dfrac{1}{6}$ |
 
 Contrôle : $\dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{6} = \dfrac{3 + 2 + 1}{6} = 1$.
 
@@ -100,9 +112,11 @@ P(X = 2) &= P(R_1R_2) = \frac{3}{5} \times \frac{2}{4} = \frac{3}{10}
 \end{aligned}
 $$
 
-| $x_i$ | $0$ | $1$ | $2$ |
-|---|---|---|---|
-| $P(X = x_i)$ | $\dfrac{1}{10}$ | $\dfrac{3}{5}$ | $\dfrac{3}{10}$ |
+| $x_i$ | $P(X = x_i)$ |
+|---|---|
+| $0$ | $\dfrac{1}{10}$ |
+| $1$ | $\dfrac{3}{5}$ |
+| $2$ | $\dfrac{3}{10}$ |
 
 Contrôle : $\dfrac{1}{10} + \dfrac{6}{10} + \dfrac{3}{10} = 1$.
 :::
@@ -235,6 +249,10 @@ print(indicateurs(x, p))
 ```
 
 Le programme affiche environ $(0{,}1667\,;6{,}4722\,;2{,}5441)$, c’est-à-dire $E(X)$, $V(X)$ et $\sigma(X)$.
+:::
+
+::: remarque Autre exemple d’algorithme : la fréquence des lettres d’un texte
+Un programme peut compter combien de fois chaque lettre apparaît dans un texte. Les fréquences obtenues forment la **loi** de la variable aléatoire « lettre tirée au hasard dans le texte ». En français comme en anglais, la lettre e est la plus fréquente, mais la répartition des autres lettres change d’une langue à l’autre : on peut ainsi reconnaître la langue d’un texte. Le programme est étudié dans le chapitre « Notion de liste ».
 :::
 
 ## V. Transformation affine et jeu équitable
@@ -372,10 +390,25 @@ def proportion(N, n):
     return c / N
 ```
 
+::: methode Simuler avec un tableur
+- La formule `=ALEA()` renvoie un nombre au hasard dans $[0\,;1[$, et `=ALEA.ENTRE.BORNES(1;6)` un entier au hasard entre $1$ et $6$ (un lancer de dé).
+- Pour un jeu où l’on gagne $5$ € avec un $6$ et où l’on perd $1$ € sinon : un lancer dans la colonne `A`, le gain `=SI(A1=6;5;-1)` dans la colonne `B`, puis on recopie vers le bas sur $1\,000$ lignes.
+- La moyenne de la colonne `B` est proche de l’espérance $E(X) = 5 \times \frac{1}{6} - 1 \times \frac{5}{6} = 0$ : on observe la fluctuation d’une simulation à l’autre en appuyant sur F9.
+:::
+
+::: methode Les automatismes de l’épreuve anticipée
+- Compléter une loi (probabilités de somme $1$) et calculer $P(X \geqslant a)$.
+- Calculer une espérance et l’interpréter : jeu favorable, défavorable ou équitable.
+- Utiliser la linéarité : $E(aX + b) = aE(X) + b$ et $V(aX + b) = a^2V(X)$.
+- Calculer une variance avec la formule de König-Huygens : $V(X) = E(X^2) - \big(E(X)\big)^2$.
+:::
+
 ::: retenir
 - Une variable aléatoire $X$ associe un réel à chaque issue ; sa loi donne les $P(X = x_i)$, positifs et de somme $1$.
 - $E(X) = \sum p_ix_i$ : valeur moyenne sur un grand nombre de répétitions ; jeu équitable si $E(\text{gain net}) = 0$.
 - $V(X) = \sum p_i\big(x_i - E(X)\big)^2$, que l’on calcule aussi par $V(X) = E(X^2) - \big(E(X)\big)^2$, et $\sigma(X) = \sqrt{V(X)}$ : dispersion, risque.
 - $E(aX + b) = aE(X) + b$, $V(aX + b) = a^2V(X)$, $\sigma(aX + b) = |a|\,\sigma(X)$.
 - La moyenne d’un échantillon simulé de grande taille est proche de $E(X)$ ; l’écart $|m - \mu|$ est le plus souvent inférieur à $\dfrac{2\sigma}{\sqrt{n}}$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

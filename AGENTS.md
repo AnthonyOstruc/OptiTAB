@@ -12,10 +12,18 @@ professionnel » et des comptes rendus courts en français.
 - Ne jamais copier de livre, PDF ou audio sur le Bureau.
 
 ## Refaire ou améliorer un chapitre du site (cours, fiche, exercices, schémas)
+**À lire en premier : `frontend/cours/format_v1/MANUEL_CODEX.md`** — le manuel
+complet en un seul fichier (règles, structure exacte d'un chapitre, schémas et
+leur rigueur, vérification, publication, pièges, liste de contrôle). Les outils
+de la chaîne de travail sont dans `frontend/cours/format_v1/outils/chaine/`.
 Tout est documenté dans `frontend/cours/format_v1/` :
 1. `GUIDE_CHANTIER.md` — méthode complète : consignes du propriétaire (pédagogie,
    structure des exercices et des corrigés, où mettre les schémas, style des
    figures), règles, déroulé, contrôles, orchestration (§ 8).
+   **§ 5 bis = liste de contrôle obligatoire** : nombre d'exercices, méthode +
+   étapes + résultat + erreur fréquente à CHAQUE question, un schéma dans chaque
+   énoncé et dans chaque corrigé, rigueur physique des schémas, profondeur
+   (cours ≥ 14 000 caractères), largeurs pour le téléphone, `verif_<id>.py`.
 2. `FORMAT.md` — syntaxe du format OptiTAB v1 (encadrés, tableaux, code, images).
 3. Chapitres modèles déjà en ligne : voir le début de `GUIDE_CHANTIER.md`.
 4. `FILE_3E.md` / `FILE_FINITION.md` — ce qui est fait, ce qui reste, dans quel ordre.
@@ -31,3 +39,8 @@ et reprises par les IA. Avant d'en créer ou d'en modifier une, lire
 descriptions, données structurées, images, indexation), rédaction, téléphone,
 contrôles obligatoires, mise en ligne sans embarquer le travail des autres
 sessions, pièges connus et liste de ce qui reste à faire.
+
+## Blog (articles et conseils de maths)
+Avant de créer ou modifier un article du blog, lire
+`frontend/contenu/GUIDE-BLOG.md` : modèle commun, articles existants, recherche
+de sujets, rédaction, référencement, boutons et contrôles avant livraison.

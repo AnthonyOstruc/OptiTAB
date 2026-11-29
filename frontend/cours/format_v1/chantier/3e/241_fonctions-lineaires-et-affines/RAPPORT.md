@@ -35,3 +35,9 @@
 ## Remarques pour l'orchestrateur
 
 - 2312 (agrandissement) touche aussi la notion « Grandeurs et mesures » : gardé car il illustre « linéaire / non linéaire ».
+
+## Reprise des schémas — 17/11 14 h 48
+2 schémas au cours : droite par A(1 ; 5) et B(4 ; 11) avec les accroissements 3 et 6 (a = 2, b = 3, partie IV), droites des deux offres qui se coupent en (6 ; 38) (partie V). Parties I et II : définitions, pas de schéma utile
+
+## Passe finale — 18/11 09 h 57
+cours + 3 erreurs fréquentes reformulées (2304, 2307, 2311) ; résultat manquant (2299 Q3) ; 2311 Q5 complété (25,7 min) ; méthode + étape ajoutées à 13 questions (figures 2301, 2308 replacées avant le résultat) ; schémas conformes ; calculs tous justes

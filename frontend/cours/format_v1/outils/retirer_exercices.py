@@ -11,7 +11,8 @@ Les Id gardés sont les lignes « Id: <nombre> » de <dossier>/exercices.txt (le
 (meta.json de source_en_ligne) sont supprimés, avec TOUT ce qui part en cascade
 (images, suivis d'élèves…) sauvegardé au format du sérialiseur Django dans
 format_v1/sauvegardes/. Restauration : manage.py loaddata <sauvegarde>.json
-Refus si exercices.txt garde moins de 1 exercice ou plus de 10.
+Refus si exercices.txt garde moins de 1 exercice ou plus de 10 (option --max=N pour un autre plafond,
+ex. --max=21 en 3e lors du retrait des doublons, consigne du 2026-11-29).
 """
 import datetime
 import json
@@ -30,6 +31,7 @@ SORTIE = Path(r"c:\Users\SWEELCO-AT\Desktop\SWINDER\OptiTABV2\frontend\cours\for
 MAX = 10
 
 args = sys.argv[1:]
+MAX = next((int(a.split("=", 1)[1]) for a in args if a.startswith("--max=")), MAX)
 dossier = Path(next(a for a in args if not a.startswith("--"))).resolve()
 texte = (dossier / "exercices.txt").read_text(encoding="utf-8")
 blocs = re.findall(r"^Id:\s*(\S+)\s*$", texte, flags=re.M)

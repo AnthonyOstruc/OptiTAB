@@ -1,0 +1,243 @@
+Titre: Mouvement dans un champ uniforme
+
+<!-- optitab:1 -->
+::: objectifs
+Montrer que le mouvement dans un champ uniforme est plan ; établir et exploiter les équations horaires et l’équation de la trajectoire ; discuter de l’influence de la tension et de la distance sur le champ d’un condensateur plan ; décrire le principe d’un accélérateur linéaire ; exploiter la conservation de l’énergie mécanique et le théorème de l’énergie cinétique ; représenter l’évolution des énergies avec Python.
+:::
+
+::: prerequis
+- Deuxième loi de Newton (chapitre « Deuxième loi de Newton »).
+- Vecteurs vitesse et accélération, équations horaires (chapitre « Décrire un mouvement »).
+- Énergies cinétique, potentielle et mécanique, travail d’une force (classe de première) ; primitive d’une fonction (mathématiques).
+:::
+
+Un ballon de basket, un boulet de canon, un jet d’eau : tous décrivent la même courbe, une parabole. Un électron dans un ancien écran de télévision ou dans un accélérateur suit les mêmes lois, mais à cause d’une force électrique. Le point commun : une force **constante**, créée par un **champ uniforme**. Ce chapitre établit les équations de ces mouvements, puis montre comment l’énergie permet souvent d’aller plus vite.
+
+## I. Mouvement dans un champ de pesanteur uniforme
+
+::: propriete Accélération
+Un projectile de masse $m$, soumis à son seul poids (frottements négligés), a une accélération égale au champ de pesanteur : la deuxième loi de Newton donne $m\,\vec{a} = m\,\vec{g}$, soit
+$$\vec{a} = \vec{g}$$
+L’accélération est verticale, vers le bas, de valeur $g = 9{,}81\ \mathrm{m\cdot s^{-2}}$, quelle que soit la masse.
+:::
+
+On lance le projectile depuis le point de coordonnées $(0\,;h)$, avec une vitesse $\vec{v}_0$ qui fait un angle $\alpha$ avec l’horizontale. On choisit l’axe $Ox$ horizontal, dans le plan vertical qui contient $\vec{v}_0$, et l’axe $Oz$ vertical vers le haut.
+
+[IMAGE_1]
+
+::: propriete Le mouvement est plan
+Selon l’axe $Oy$, perpendiculaire à ce plan : $a_y = 0$, $v_{0y} = 0$ et $y_0 = 0$, donc $y(t) = 0$ à chaque instant. Le mouvement a lieu dans le plan vertical $(Oxz)$ qui contient $\vec{v}_0$.
+:::
+
+::: methode Établir les équations horaires
+1. **Coordonnées de l’accélération** : $a_x = 0$ et $a_z = -g$ (l’axe $Oz$ est orienté vers le haut).
+2. **Vitesse** : on prend une primitive de chaque coordonnée et on fixe la constante avec la vitesse initiale, $v_{0x} = v_0\cos\alpha$ et $v_{0z} = v_0\sin\alpha$ :
+$$
+\begin{aligned}
+v_x(t) &= v_0\cos\alpha \\
+v_z(t) &= -g\,t + v_0\sin\alpha
+\end{aligned}
+$$
+3. **Position** : on prend une primitive de chaque coordonnée de la vitesse, avec $x(0) = 0$ et $z(0) = h$ :
+$$
+\begin{aligned}
+x(t) &= (v_0\cos\alpha)\,t \\
+z(t) &= -\tfrac{1}{2}\,g\,t^2 + (v_0\sin\alpha)\,t + h
+\end{aligned}
+$$
+:::
+
+::: attention
+Erreur fréquente : oublier une condition initiale. La constante d’intégration de $v_z$ est $v_0\sin\alpha$ (et non $0$), celle de $z$ est la hauteur de départ $h$. On vérifie toujours en remplaçant $t$ par $0$ dans les équations obtenues.
+:::
+
+::: propriete Équation de la trajectoire
+On élimine le temps : $t = \dfrac{x}{v_0\cos\alpha}$, puis on remplace dans $z$ :
+$$
+\begin{aligned}
+z = &-\frac{g}{2\,v_0^2\cos^2\alpha}\,x^2 \\
+&+ x\tan\alpha + h
+\end{aligned}
+$$
+La trajectoire est une **parabole**. Au sommet, $v_z = 0$ ; le projectile retombe au sol quand $z = 0$.
+:::
+
+::: methode Exemple résolu : un ballon lancé
+Un ballon est lancé depuis $h = 1{,}5\ \mathrm{m}$ avec $v_0 = 8{,}0\ \mathrm{m\cdot s^{-1}}$ et $\alpha = 50^\circ$ (figure ci-dessus) ; $g = 9{,}81\ \mathrm{m\cdot s^{-2}}$.
+1. **Vitesse initiale** : $v_{0x} = 8{,}0\cos 50^\circ \approx 5{,}14\ \mathrm{m\cdot s^{-1}}$ et $v_{0z} = 8{,}0\sin 50^\circ \approx 6{,}13\ \mathrm{m\cdot s^{-1}}$.
+2. **Sommet** : $v_z = 0$ pour $t_{\mathrm{S}} = \dfrac{6{,}13}{9{,}81} \approx 0{,}62\ \mathrm{s}$ ; alors
+$$
+\begin{aligned}
+z_{\mathrm{S}} &= h + \frac{v_{0z}^2}{2g} \\
+&= 1{,}5 + \frac{6{,}13^2}{19{,}62} \approx 3{,}4\ \mathrm{m}
+\end{aligned}
+$$
+3. **Retour au sol** : on résout $-4{,}905\,t^2 + 6{,}13\,t + 1{,}5 = 0$ ; la seule solution positive est $t \approx 1{,}46\ \mathrm{s}$.
+4. **Portée** : $x = 5{,}14 \times 1{,}46 \approx 7{,}5\ \mathrm{m}$.
+:::
+
+::: attention
+Le mouvement horizontal est uniforme ($v_x$ constant) et le mouvement vertical uniformément accéléré : ils sont **indépendants**. Une balle lâchée et une balle lancée horizontalement de la même hauteur touchent le sol en même temps ; seule la seconde avance pendant la chute.
+:::
+
+::: exemple Quel angle pour aller le plus loin ?
+Depuis le sol ($h = 0$), le projectile retombe quand $z = 0$, soit pour $x = \dfrac{2\,v_0^2\sin\alpha\cos\alpha}{g}$. Comme $2\sin\alpha\cos\alpha = \sin 2\alpha$, la portée vaut
+$$x_{\mathrm{P}} = \frac{v_0^2\,\sin 2\alpha}{g}$$
+Elle est maximale pour $\sin 2\alpha = 1$, c’est-à-dire $\alpha = 45^\circ$. Pour $v_0 = 10\ \mathrm{m\cdot s^{-1}}$ : $10{,}2\ \mathrm{m}$ à $45^\circ$ ; $8{,}8\ \mathrm{m}$ à $30^\circ$ comme à $60^\circ$, deux angles complémentaires qui donnent la même portée.
+:::
+
+[IMAGE_2]
+
+::: remarque Dans la réalité
+Les frottements de l’air raccourcissent la trajectoire, qui n’est plus tout à fait une parabole. Quand le point de départ est au-dessus du sol (lancer du poids, javelot), l’angle optimal est un peu inférieur à $45^\circ$.
+:::
+
+## II. Le champ électrique d’un condensateur plan
+
+::: definition Condensateur plan
+Deux plaques métalliques parallèles, distantes de $d$, soumises à une tension $U$, forment un **condensateur plan**. Entre les plaques, le champ électrique $\vec{E}$ est **uniforme** : perpendiculaire aux plaques, dirigé de la plaque positive vers la plaque négative, de valeur
+$$E = \frac{U}{d}$$
+avec $E$ en $\mathrm{V\cdot m^{-1}}$, $U$ en volts et $d$ en mètres.
+:::
+
+[IMAGE_3]
+
+::: propriete Influence des grandeurs
+Le champ est d’autant plus intense que la tension est grande et que les plaques sont proches : doubler $U$ double $E$ ; doubler $d$ divise $E$ par deux.
+:::
+
+::: propriete Force électrique
+Une particule de charge $q$ placée dans ce champ subit la force $\vec{F} = q\,\vec{E}$, dans le sens de $\vec{E}$ si $q \gt 0$ et en sens opposé si $q \lt 0$. Pour un électron ou un proton, le poids est totalement négligeable devant cette force.
+:::
+
+::: exemple Ordres de grandeur
+Plaques distantes de $2{,}0\ \mathrm{cm}$, tension $500\ \mathrm{V}$ : $E = \dfrac{500}{0{,}020} = 2{,}5 \times 10^{4}\ \mathrm{V\cdot m^{-1}}$. Un électron y subit une force $F = e\,E = 1{,}6 \times 10^{-19} \times 2{,}5 \times 10^{4}$ $= 4{,}0 \times 10^{-15}\ \mathrm{N}$, dirigée vers la plaque positive. Son poids, $m\,g \approx 8{,}9 \times 10^{-30}\ \mathrm{N}$, est plus de $10^{14}$ fois plus faible : on le néglige toujours.
+:::
+
+::: attention
+Erreur fréquente : oublier de convertir $d$ en mètres. Avec $d$ en centimètres, on trouve un champ cent fois trop faible.
+:::
+
+## III. Particule chargée dans un champ électrique uniforme
+
+::: propriete Accélération
+La deuxième loi de Newton donne $m\,\vec{a} = q\,\vec{E}$, soit $\vec{a} = \dfrac{q}{m}\,\vec{E}$ : vecteur constant. On retrouve les mêmes mouvements que dans le champ de pesanteur, avec $\dfrac{q\vec{E}}{m}$ à la place de $\vec{g}$ :
+- vitesse initiale parallèle à $\vec{E}$ : mouvement rectiligne uniformément accéléré (ou ralenti) ;
+- vitesse initiale perpendiculaire à $\vec{E}$ : trajectoire parabolique, la particule est **déviée**.
+:::
+
+::: methode Étudier un mouvement dans un champ uniforme
+1. **Système, référentiel** (terrestre, galiléen) et **bilan des forces** : poids seul, ou force électrique seule (le poids d’une particule est négligeable).
+2. **Deuxième loi de Newton** : $\vec{a} = \vec{g}$ ou $\vec{a} = \dfrac{q\,\vec{E}}{m}$.
+3. **Repère** : un axe selon la vitesse initiale (ou horizontal), l’autre selon le champ ; on écrit les coordonnées de $\vec{a}$, de $\vec{v}_0$ et de la position initiale.
+4. **Équations horaires** par deux primitives successives, puis **trajectoire** en éliminant $t$.
+5. **Exploitation** : sommet ($v_z = 0$), impact ($z = 0$), sortie des plaques ($x = L$), passage par un point donné.
+:::
+
+::: attention
+Erreur fréquente : oublier le signe de la charge. Pour un électron, $q = -e$ : l’accélération est **opposée** au champ, donc dirigée vers la plaque positive.
+:::
+
+::: methode Exemple résolu : accélérer un électron
+Un électron part sans vitesse de la plaque négative d’un condensateur ($E = 1{,}0 \times 10^{5}\ \mathrm{V\cdot m^{-1}}$, $d = 2{,}0\ \mathrm{cm}$) ; $m = 9{,}11 \times 10^{-31}\ \mathrm{kg}$.
+1. **Accélération** : vers la plaque positive, de valeur
+$$a = \frac{e\,E}{m} \approx 1{,}76 \times 10^{16}\ \mathrm{m\cdot s^{-2}}$$
+2. **Équations horaires** (axe dirigé vers la plaque positive) : $v = a\,t$ et $x = \tfrac{1}{2}\,a\,t^2$.
+3. **Durée du trajet** : $x = d$ pour $t = \sqrt{\dfrac{2d}{a}} \approx 1{,}5 \times 10^{-9}\ \mathrm{s}$.
+4. **Vitesse finale** : $v = a\,t \approx 2{,}7 \times 10^{7}\ \mathrm{m\cdot s^{-1}}$, environ $9\ \%$ de la vitesse de la lumière, en une nanoseconde et demie.
+:::
+
+::: methode Exemple résolu : dévier un électron
+Un électron entre en $O$ entre deux plaques horizontales avec une vitesse horizontale $v_0$ ; le champ $\vec{E}$ est vertical, vers le bas. Axe $Ox$ selon $\vec{v}_0$, axe $Oy$ vers le haut.
+1. **Accélération** : $\vec{a} = \dfrac{-e\,\vec{E}}{m}$ est verticale, vers le **haut**, de valeur $a = \dfrac{e\,E}{m}$.
+2. **Équations horaires** : $x = v_0\,t$ et $y = \tfrac{1}{2}\,a\,t^2$.
+3. **Trajectoire** : $t = \dfrac{x}{v_0}$ donne $y = \dfrac{e\,E}{2\,m\,v_0^2}\,x^2$, une parabole tournée vers la plaque positive.
+4. **Application** : pour $v_0 = 3{,}0 \times 10^{7}\ \mathrm{m\cdot s^{-1}}$, $E = 1{,}5 \times 10^{4}\ \mathrm{V\cdot m^{-1}}$ et des plaques de $4{,}0\ \mathrm{cm}$, la traversée dure $\dfrac{0{,}040}{3{,}0 \times 10^{7}} \approx 1{,}3\ \mathrm{ns}$ et l’électron est dévié de $y \approx 2{,}3\ \mathrm{mm}$.
+:::
+
+[IMAGE_4]
+
+::: definition Accélérateur linéaire de particules
+Des particules chargées traversent une succession d’électrodes en forme de tubes. Entre deux tubes, une tension $U$ les accélère : à chaque passage, leur énergie cinétique augmente de $|q|\,U$. La tension alterne pour que le champ soit toujours dans le bon sens au moment du passage ; comme les particules vont de plus en plus vite, les tubes sont de plus en plus longs. On obtient ainsi des faisceaux de très grande énergie (radiothérapie, recherche).
+:::
+
+[IMAGE_5]
+
+::: remarque Gain d’énergie et vitesse
+Après $n$ intervalles, partie d’une vitesse négligeable, la particule a l’énergie cinétique $E_{\mathrm{c}} = n\,|q|\,U$. Sa vitesse, $v = \sqrt{\dfrac{2\,n\,|q|\,U}{m}}$, est proportionnelle à $\sqrt{n}$ : il faut quatre fois plus d’intervalles pour doubler la vitesse.
+:::
+
+## IV. Aspects énergétiques
+
+::: propriete Théorème de l’énergie cinétique
+Dans un référentiel galiléen, la variation d’énergie cinétique d’un système entre deux positions A et B est égale à la somme des travaux des forces qu’il subit :
+$$\Delta E_{\mathrm{c}} = \sum W_{\mathrm{A}\to\mathrm{B}}(\vec{F})$$
+Le travail du poids vaut $m\,g\,(z_{\mathrm{A}} - z_{\mathrm{B}})$ ; celui de la force électrique, entre deux points A et B, vaut $q\,U_{\mathrm{AB}}$, où $U_{\mathrm{AB}}$ est la tension entre A et B.
+:::
+
+::: exemple Accélérer un électron par l’énergie
+Un électron, parti du repos, est accéléré par une tension $U$ : le théorème de l’énergie cinétique donne $\tfrac{1}{2}\,m\,v^2 = e\,U$, d’où
+$$v = \sqrt{\frac{2\,e\,U}{m}}$$
+Pour $U = 2{,}0\ \mathrm{kV}$ : $v \approx 2{,}7 \times 10^{7}\ \mathrm{m\cdot s^{-1}}$. On retrouve le résultat de l’exemple résolu du III, sans calculer ni l’accélération ni la durée.
+:::
+
+::: propriete Conservation de l’énergie mécanique
+Si seul le poids travaille (frottements négligés), l’énergie mécanique se conserve :
+$$E_{\mathrm{m}} = \tfrac{1}{2}\,m\,v^2 + m\,g\,z = \text{constante}$$
+Si des frottements interviennent, $E_{\mathrm{m}}$ diminue : sa variation est égale au travail (négatif) des frottements.
+:::
+
+::: methode Choisir entre énergie et équations horaires
+- On cherche une **vitesse à une altitude donnée** (ou après une tension donnée) : l’énergie suffit, sans passer par le temps.
+- On cherche une **date**, une **position à un instant donné**, la **forme de la trajectoire** ou la **direction** de la vitesse : il faut les équations horaires.
+- On cherche le **travail des frottements** : on calcule la variation d’énergie mécanique entre deux positions.
+:::
+
+::: exemple Vitesse du ballon au sol
+Pour le ballon de l’exemple résolu du I, la conservation de l’énergie mécanique entre le lancer ($z = h$) et le sol ($z = 0$) donne $\tfrac{1}{2}\,m\,v^2 = \tfrac{1}{2}\,m\,v_0^2 + m\,g\,h$, d’où
+$$
+\begin{aligned}
+v &= \sqrt{v_0^2 + 2\,g\,h} \\
+&= \sqrt{64 + 29{,}4} \approx 9{,}7\ \mathrm{m\cdot s^{-1}}
+\end{aligned}
+$$
+Les équations horaires donnent la même valeur, mais avec bien plus de calculs ($v_x$ et $v_z$ à la date $1{,}46\ \mathrm{s}$).
+:::
+
+### Calculer les énergies avec Python
+
+Pour un ballon de $0{,}50\ \mathrm{kg}$ lancé depuis $h = 1{,}0\ \mathrm{m}$ avec $v_{0x} = 6{,}0\ \mathrm{m\cdot s^{-1}}$ et $v_{0z} = 8{,}0\ \mathrm{m\cdot s^{-1}}$, le programme utilise les équations horaires pour calculer les énergies à plusieurs dates.
+
+```python
+m, g = 0.50, 9.81
+vx, v0z, h = 6.0, 8.0, 1.0
+
+def r(x):
+    return round(x, 1)
+
+for t in [0, 0.4, 0.8, 1.2]:
+    vz = v0z - g * t
+    z = h + v0z * t - g * t**2 / 2
+    Ec = m * (vx**2 + vz**2) / 2
+    Ep = m * g * z
+    Em = Ec + Ep
+    print(t, r(Ec), r(Ep), r(Em))
+```
+
+```console
+0 25.0 4.9 29.9
+0.4 13.2 16.8 29.9
+0.8 9.0 20.9 29.9
+1.2 12.6 17.3 29.9
+```
+
+L’énergie cinétique diminue pendant la montée et augmente à la descente ; l’énergie potentielle fait l’inverse ; leur somme reste égale à $29{,}9\ \mathrm{J}$. L’énergie cinétique ne s’annule jamais : au sommet (vers $t = 0{,}82\ \mathrm{s}$), il reste la part due à la vitesse horizontale, $\tfrac{1}{2} \times 0{,}50 \times 6{,}0^2 = 9{,}0\ \mathrm{J}$.
+
+::: retenir
+- Champ uniforme : force constante, accélération constante ($\vec{g}$, ou $\dfrac{q\vec{E}}{m}$), mouvement plan.
+- Équations horaires : $x = (v_0\cos\alpha)\,t$ ; $z = -\tfrac{1}{2}gt^2 + (v_0\sin\alpha)\,t + h$ ; trajectoire parabolique.
+- Condensateur plan : $E = \dfrac{U}{d}$, de la plaque $+$ vers la plaque $-$ ; $\vec{F} = q\vec{E}$.
+- Accélérateur linéaire : gain de $|q|\,U$ d’énergie cinétique à chaque intervalle.
+- $\Delta E_{\mathrm{c}} = \sum W$ ; sans frottement, $E_{\mathrm{m}}$ constante.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

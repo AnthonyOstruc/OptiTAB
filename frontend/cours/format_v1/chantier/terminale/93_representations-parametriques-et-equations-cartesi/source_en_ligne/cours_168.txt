@@ -66,6 +66,8 @@ $$ax + by + cz + d = 0$$
 Réciproquement, si $(a\,;b\,;c) \neq (0\,;0\,;0)$, l’ensemble des points $M(x\,;y\,;z)$ tels que $ax + by + cz + d = 0$ est un plan de vecteur normal $\vec{n}\,(a\,;b\,;c)$.
 :::
 
+[IMAGE_6]
+
 ::: methode Équation d’un plan de point et de vecteur normal donnés
 On écrit $ax + by + cz + d = 0$ avec les coordonnées de $\vec{n}$, puis on calcule $d$ en écrivant que le point donné vérifie l’équation.
 :::
@@ -93,9 +95,11 @@ Soit $\Delta$ la droite passant par $A(x_A\,;y_A\,;z_A)$, dirigée par $\vec{u}\
 
 $$
 \begin{aligned}
-a(x_A + \alpha t) + b(y_A + \beta t) + c(z_A + \gamma t) + d &= 0 \\
-(a\alpha + b\beta + c\gamma)\,t + (a x_A + b y_A + c z_A + d) &= 0 \\
-(\vec{u} \cdot \vec{n})\,t + e &= 0
+&a(x_A + \alpha t) + b(y_A + \beta t) \\
+&\quad + c(z_A + \gamma t) + d = 0 \\
+&(a\alpha + b\beta + c\gamma)\,t \\
+&\quad + (a x_A + b y_A + c z_A + d) = 0 \\
+&(\vec{u} \cdot \vec{n})\,t + e = 0
 \end{aligned}
 $$
 
@@ -158,7 +162,7 @@ t &= 1 + s &&(L_2) \\
 \end{aligned}\right.
 $$
 
-En reportant $(L_2)$ dans $(L_1)$ : $2 + s = 3 + 2s$, donc $s = -1$ puis $t = 0$. Mais $(L_3)$ donnerait $2 = -1$ : impossible. Les droites $d_1$ et $d_2$ sont non coplanaires.
+En reportant $(L_2)$ dans $(L_1)$ : $2 + s = 3 + 2s$, donc $s = -1$ puis $t = 0$. Mais $(L_3)$ n’est pas vérifiée : $2 - t$ vaut $2$, alors que $s$ vaut $-1$. Il n’y a donc aucun point commun : les droites $d_1$ et $d_2$ sont non coplanaires.
 :::
 
 ::: attention
@@ -230,6 +234,61 @@ $$
 $$
 
 Cette quantité est nulle pour $t = 1$ : $H(1\,;2\,;3)$, et $MH = \sqrt{(-8)^2 + 2^2 + 2^2} = \sqrt{72} = 6\sqrt{2}$.
+:::
+
+## VII. Méthodes du bac
+
+::: methode Montrer qu’un plan a pour équation une équation donnée
+Quand l’énoncé fournit l’équation, il est inutile de la chercher :
+1. vérifier que les trois points ne sont pas alignés (deux vecteurs non colinéaires) ;
+2. vérifier que les coordonnées de chacun des trois points satisfont l’équation.
+
+Trois points non alignés définissent un unique plan : l’équation est donc bien celle de ce plan.
+:::
+
+::: exemple
+Montrer que le plan $(ABC)$, avec $A(1\,;0\,;0)$, $B(0\,;2\,;0)$ et $C(0\,;0\,;3)$, a pour équation $6x + 3y + 2z - 6 = 0$.
+- $\overrightarrow{AB}(-1\,;2\,;0)$ et $\overrightarrow{AC}(-1\,;0\,;3)$ ne sont pas colinéaires (la cote du premier est nulle, pas celle du second) : $A$, $B$ et $C$ ne sont pas alignés.
+- Pour $A$ : $6 + 0 + 0 - 6 = 0$ ; pour $B$ : $0 + 6 + 0 - 6 = 0$ ; pour $C$ : $0 + 0 + 6 - 6 = 0$.
+
+Les trois points vérifient l’équation : c’est bien une équation du plan $(ABC)$.
+:::
+
+::: methode Segment, demi-droite et intersection avec une arête
+Si le point $M$ est défini par $\overrightarrow{AM} = t\overrightarrow{AB}$ :
+- $M$ décrit la droite $(AB)$ quand $t$ décrit $\mathbb{R}$ ;
+- $M$ décrit le segment $[AB]$ quand $t$ décrit $[0\,;1]$ ;
+- $M$ décrit la demi-droite $[AB)$ quand $t$ décrit $[0\,;+\infty[$.
+
+Pour savoir si un plan coupe une **arête** $[AB]$ d’un solide, on calcule le paramètre $t$ du point d’intersection de la droite $(AB)$ et du plan : ce point est sur l’arête si et seulement si $0 \le t \le 1$.
+:::
+
+::: exemple
+Dans le cube $ABCDEFGH$ muni du repère $(A\,;\overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})$, on considère le plan $\mathcal{P} : x + z - \frac{3}{2} = 0$.
+- Arête $[EF]$ : ses points sont $M(t\,;0\,;1)$, et $t + 1 - \frac{3}{2} = 0$ donne $t = \frac{1}{2}$ : le plan coupe l’arête $[EF]$ en son milieu.
+- Arête $[AB]$ : ses points sont $M(t\,;0\,;0)$, et $t - \frac{3}{2} = 0$ donne $t = \frac{3}{2} \gt 1$ : le plan coupe la droite $(AB)$ au point $N$, situé hors de l’arête $[AB]$.
+
+Le plan coupe aussi $[HG]$, $[CG]$ et $[BF]$ en leur milieu : la section du cube est un rectangle.
+:::
+
+[IMAGE_7]
+
+::: methode Reconnaître une même droite
+Deux représentations paramétriques décrivent la même droite si leurs vecteurs directeurs sont colinéaires **et** si un point de l’une appartient à l’autre. Changer de point de départ, ou multiplier le vecteur directeur par un réel non nul, ne change pas la droite.
+:::
+
+::: exemple QCM
+On considère la droite $(d) : x = 1 + 2t$, $y = -t$, $z = 3 + t$ ($t \in \mathbb{R}$). Une autre représentation paramétrique de $(d)$ est :
+- a) $x = 2 + s$, $y = -1 - s$, $z = 3 + s$ ;
+- b) $x = 3 - 4s$, $y = -1 + 2s$, $z = 4 - 2s$ ;
+- c) $x = 1 + 2s$, $y = s$, $z = 3 + s$ ;
+- d) $x = 3 + 2s$, $y = 1 - s$, $z = 4 + s$.
+
+**Réponse b)** : le vecteur $(-4\,;2\,;-2)$ vaut $-2 \times (2\,;-1\,;1)$, et le point $(3\,;-1\,;4)$, obtenu pour $s = 0$, est sur $(d)$ (pour $t = 1$). Dans a) et c), le vecteur n’est pas colinéaire à $(2\,;-1\,;1)$ ; dans d), le vecteur convient, mais le point $(3\,;1\,;4)$ n’est pas sur $(d)$.
+:::
+
+::: attention
+Dans un QCM, on justifie toujours : on élimine chaque mauvaise réponse par un calcul précis (vecteur non colinéaire, point qui ne vérifie pas une équation).
 :::
 
 ::: retenir

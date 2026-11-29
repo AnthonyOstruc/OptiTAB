@@ -29,6 +29,7 @@
           <h2 class="es-h2">{{ enfant.first_name }} {{ enfant.last_name }}</h2>
           <p>
             <span v-if="enfant.niveau" class="es-pill es-pill--progress es-pill--plain">{{ enfant.niveau }}</span>
+            <span v-if="enfant.has_access" class="es-pill es-pill--done">Abonnement actif</span>
             <span class="ap-child__last">{{ derniereActivite(enfant) }}</span>
           </p>
         </div>
@@ -37,6 +38,9 @@
           <ChevronRightIcon aria-hidden="true" />
         </router-link>
       </header>
+
+      <!-- Pas d'abonnement : le parent l'offre en un clic (il paie, la facture est à son nom) -->
+      <OffrirAbonnement v-if="!exemple && enfant.has_access === false" :enfant="enfant" class="ap-offrir" />
 
       <p :class="['ap-insight', `ap-insight--${synthese(enfant).ton}`]">
         <component :is="synthese(enfant).icone" aria-hidden="true" />
@@ -108,6 +112,13 @@
           <p v-else class="ap-muted">Rien à revoir : tous les exercices faits sont compris.</p>
         </section>
       </div>
+
+      <footer v-if="!exemple" class="ap-remove">
+        <button type="button" class="ap-remove__btn" @click="ouvrirRetrait(enfant)">
+          <TrashIcon aria-hidden="true" />
+          Supprimer {{ enfant.first_name }} de mon espace
+        </button>
+      </footer>
     </article>
 
     <!-- Invitations en attente / refusées -->
@@ -166,6 +177,25 @@
       <p v-if="messageAjout" :class="['ap-add__msg', { 'is-error': erreurAjout }]" role="status">{{ messageAjout }}</p>
     </section>
 
+    <!-- Confirmation avant de retirer un enfant -->
+    <Modal
+      :is-open="Boolean(aRetirer)"
+      :title="`Supprimer ${aRetirer?.first_name || 'cet élève'} de votre espace ?`"
+      subtitle="Vous ne verrez plus son travail. Son compte et ses progrès sont conservés. Vous pourrez lui renvoyer une demande de suivi plus tard."
+      :icon="UserMinusIcon"
+      :can-close="!retraitEnfant"
+      size="small"
+      @close="fermerRetrait"
+    >
+      <p v-if="erreurRetrait" class="om-alert om-alert--error">{{ erreurRetrait }}</p>
+      <template #footer>
+        <button type="button" class="om-btn om-btn--ghost" :disabled="retraitEnfant" @click="fermerRetrait">Annuler</button>
+        <button type="button" class="om-btn om-btn--danger" :disabled="retraitEnfant" @click="retirerEnfant">
+          {{ retraitEnfant ? 'Suppression…' : 'Oui, supprimer' }}
+        </button>
+      </template>
+    </Modal>
+
     <section class="es-card ap-help">
       <AcademicCapIcon class="ap-help__icon" aria-hidden="true" />
       <div>
@@ -187,11 +217,15 @@ import {
   ExclamationTriangleIcon,
   LightBulbIcon,
   SparklesIcon,
+  TrashIcon,
+  UserMinusIcon,
   UserPlusIcon,
   XCircleIcon
 } from '@heroicons/vue/24/outline'
 import ProgressRing from './ProgressRing.vue'
 import WeekBars from './WeekBars.vue'
+import OffrirAbonnement from './OffrirAbonnement.vue'
+import Modal from '@/components/common/Modal.vue'
 import { getChildOverview, getChildProgression, getMyProgression } from '@/api/progression'
 import { addChild, createChildAccount, fetchMyChildren, removeChild } from '@/api/users'
 import { useUserStore } from '@/stores/user'
@@ -299,6 +333,34 @@ async function annuler(inv) {
   }
 }
 
+// Supprimer un enfant de l'espace parent : toujours après confirmation.
+// Seul le suivi est retiré ; le compte de l'élève n'est pas touché.
+const aRetirer = ref(null)
+const retraitEnfant = ref(false)
+const erreurRetrait = ref('')
+function ouvrirRetrait(enfant) {
+  erreurRetrait.value = ''
+  aRetirer.value = enfant
+}
+function fermerRetrait() {
+  if (!retraitEnfant.value) aRetirer.value = null
+}
+async function retirerEnfant() {
+  const enfant = aRetirer.value
+  if (!enfant) return
+  retraitEnfant.value = true
+  erreurRetrait.value = ''
+  try {
+    await removeChild(enfant.id)
+    aRetirer.value = null
+    await charger()
+  } catch {
+    erreurRetrait.value = 'Impossible de supprimer cet élève pour le moment. Réessayez dans un instant.'
+  } finally {
+    retraitEnfant.value = false
+  }
+}
+
 async function ouvrirAjout() {
   ajoutRef.value?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   await nextTick()
@@ -397,6 +459,46 @@ onMounted(async () => {
 .ap-child__last {
   font-size: 14px;
   color: var(--es-muted);
+}
+
+.ap-remove {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--es-line);
+}
+
+.ap-remove__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: 600 14px var(--es-font);
+  color: var(--es-red-700);
+  cursor: pointer;
+}
+
+.ap-remove__btn:hover {
+  background: #fef3f2;
+}
+
+.ap-remove__btn:focus-visible {
+  outline: 2px solid var(--es-red-700);
+  outline-offset: 1px;
+}
+
+.ap-remove__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ap-offrir {
+  margin-top: 18px;
 }
 
 .ap-insight {

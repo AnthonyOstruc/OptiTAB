@@ -1,0 +1,2204 @@
+=== Approfondissement - Lemme de Riemann-Lebesgue, puis une intégrale de Dirichlet
+Id: 5738
+Difficulté: hard
+Image: v1_n472_ex5738_1_e9_oscillation.png,v1_n472_ex5738_2_e9_dirichlet.png
+
+Énoncé: <!-- optitab:1 -->
+Pour $f$ continue par morceaux sur $[a\,;b]$, à valeurs complexes, et $n \in \mathbb{N}^*$, on pose
+$$I_n(f) = \int_a^b f(t)\,\mathrm{e}^{\mathrm{i}nt}\,\mathrm{d}t$$
+Quand $n$ est grand, $\mathrm{e}^{\mathrm{i}nt}$ oscille très vite, et les contributions positives et négatives se compensent presque : la figure le montre pour la partie imaginaire, avec $f(t) = 1 + \frac{t}{2}$ et $n = 12$. On veut démontrer que $I_n(f) \longrightarrow 0$ : c’est le **lemme de Riemann-Lebesgue**.
+
+[IMAGE_1]
+
+**Partie A : le lemme**
+1. **Cas $\mathcal{C}^1$.** On suppose $f$ de classe $\mathcal{C}^1$ et l’on pose $C = |f(a)| + |f(b)| + \int_a^b |f'|$. Montrer, par une intégration par parties, que $|I_n(f)| \le \dfrac{C}{n}$, et conclure.
+2. **Cas en escalier.**
+   - a) Soient $a \le \alpha \lt \beta \le b$ et $\chi$ la fonction égale à $1$ sur $[\alpha\,;\beta]$ et à $0$ ailleurs sur $[a\,;b]$. Montrer que $|I_n(\chi)| \le \frac{2}{n}$.
+   - b) En déduire que $I_n(\varphi) \longrightarrow 0$ pour toute fonction $\varphi$ en escalier sur $[a\,;b]$.
+3. **Cas général.** Soient $f$ continue par morceaux et $\varepsilon \gt 0$. À l’aide du théorème d’approximation du cours, montrer qu’il existe $\varphi$ en escalier telle que $|I_n(f)| \le 2\varepsilon(b - a) + |I_n(\varphi)|$ pour tout $n$, puis conclure.
+
+**Partie B : une application**
+
+Pour $n \in \mathbb{N}$ et $t \in \left]0\,;\frac{\pi}{2}\right]$, on pose $D_n(t) = \dfrac{\sin\big((2n + 1)t\big)}{\sin t}$.
+
+4. Montrer que $D_n(t) = 1 + 2\displaystyle\sum_{k=1}^{n} \cos(2kt)$. En déduire que $D_n$ se prolonge par continuité en $0$, et que $\displaystyle\int_0^{\pi/2} D_n(t)\,\mathrm{d}t = \frac{\pi}{2}$.
+5. Soit $\psi(t) = \dfrac{1}{\sin t} - \dfrac{1}{t}$ pour $t \in \left]0\,;\frac{\pi}{2}\right]$, et $\psi(0) = 0$. Montrer que $\psi$ est de classe $\mathcal{C}^1$ sur $\left[0\,;\frac{\pi}{2}\right]$.
+6. En déduire que
+   $$\int_0^{\pi/2} \frac{\sin\big((2n + 1)t\big)}{t}\,\mathrm{d}t \xrightarrow[n \to +\infty]{} \frac{\pi}{2}$$
+   puis que $\displaystyle\int_0^{(2n+1)\pi/2} \frac{\sin u}{u}\,\mathrm{d}u \longrightarrow \frac{\pi}{2}$. Les fonctions intégrées sont prolongées par continuité en $0$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : le lemme de Riemann-Lebesgue
+
+## Question 1 : Le cas $\mathcal{C}^1$
+
+::: methode
+On intègre le facteur qui oscille, $t \mapsto \mathrm{e}^{\mathrm{i}nt}$, dont une primitive $\frac{\mathrm{e}^{\mathrm{i}nt}}{\mathrm{i}n}$ contient le facteur $\frac{1}{n}$, et l’on dérive $f$.
+:::
+
+::: etape Intégration par parties
+Avec $u(t) = \frac{\mathrm{e}^{\mathrm{i}nt}}{\mathrm{i}n}$ et $v = f$, toutes deux de classe $\mathcal{C}^1$ :
+$$
+\begin{aligned}
+I_n(f) &= \left[\frac{f(t)\,\mathrm{e}^{\mathrm{i}nt}}{\mathrm{i}n}\right]_a^b \\
+&\quad - \frac{1}{\mathrm{i}n}\int_a^b f'(t)\,\mathrm{e}^{\mathrm{i}nt}\,\mathrm{d}t
+\end{aligned}
+$$
+:::
+
+::: etape Majoration
+Comme $\left|\mathrm{e}^{\mathrm{i}nt}\right| = 1$ et $|\mathrm{i}n| = n$, l’inégalité triangulaire (pour les nombres complexes, puis pour l’intégrale) donne
+$$
+\begin{aligned}
+|I_n(f)| &\le \frac{|f(b)| + |f(a)|}{n} \\
+&\quad + \frac{1}{n}\int_a^b |f'| = \frac{C}{n}
+\end{aligned}
+$$
+Le majorant est une constante divisée par $n$ : il tend vers $0$.
+:::
+
+::: resultat
+Pour $f$ de classe $\mathcal{C}^1$, $|I_n(f)| \le \dfrac{C}{n}$, donc $I_n(f) \longrightarrow 0$.
+:::
+
+## Question 2 : Le cas en escalier
+
+::: methode
+Sur un intervalle, $\mathrm{e}^{\mathrm{i}nt}$ s’intègre explicitement ; une fonction en escalier est une combinaison linéaire de fonctions $\chi$, à des valeurs près en un nombre fini de points, qui ne changent pas les intégrales.
+:::
+
+::: etape a) Une fonction indicatrice
+$\chi$ est nulle en dehors de $[\alpha\,;\beta]$, donc, par Chasles :
+$$
+\begin{aligned}
+I_n(\chi) &= \int_\alpha^\beta \mathrm{e}^{\mathrm{i}nt}\,\mathrm{d}t \\
+&= \frac{\mathrm{e}^{\mathrm{i}n\beta} - \mathrm{e}^{\mathrm{i}n\alpha}}{\mathrm{i}n}
+\end{aligned}
+$$
+Le numérateur a un module au plus $2$ : $|I_n(\chi)| \le \frac{2}{n}$.
+:::
+
+::: etape b) Combinaison linéaire
+Soit $\varphi$ en escalier, de subdivision adaptée $(x_0, \dots, x_p)$, de valeur $c_k$ sur $\left]x_k\,;x_{k+1}\right[$, et $\chi_k$ la fonction égale à $1$ sur $[x_k\,;x_{k+1}]$ et à $0$ ailleurs. Les fonctions $\varphi$ et $\sum_k c_k\chi_k$ ne diffèrent qu’aux points $x_k$ : elles ont la même intégrale contre $\mathrm{e}^{\mathrm{i}nt}$. Par linéarité :
+$$
+\begin{aligned}
+|I_n(\varphi)| &\le \sum_{k=0}^{p-1} |c_k|\,|I_n(\chi_k)| \\
+&\le \frac{2}{n}\sum_{k=0}^{p-1} |c_k|
+\end{aligned}
+$$
+qui tend vers $0$.
+:::
+
+::: resultat
+Pour toute fonction $\varphi$ en escalier, $I_n(\varphi) \longrightarrow 0$.
+:::
+
+## Question 3 : Le cas général
+
+::: methode
+On approche $f$ par une fonction en escalier $\varphi$ à $2\varepsilon$ près : l’erreur commise sur l’intégrale est au plus $2\varepsilon(b - a)$, quel que soit $n$, et $I_n(\varphi)$ tend vers $0$. C’est le découpage « en $\varepsilon$ » habituel.
+:::
+
+::: etape Approximation
+D’après le théorème d’approximation (cas complexe), il existe $\varphi$ en escalier telle que $|f - \varphi| \le 2\varepsilon$ sur $[a\,;b]$. Par linéarité et inégalité triangulaire :
+$$
+\begin{aligned}
+|I_n(f)| &\le |I_n(f - \varphi)| + |I_n(\varphi)| \\
+&\le \int_a^b |f - \varphi| + |I_n(\varphi)| \\
+&\le 2\varepsilon(b - a) + |I_n(\varphi)|
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+D’après la question 2, il existe un rang $N$ tel que $|I_n(\varphi)| \le \varepsilon$ pour $n \ge N$. Alors, pour $n \ge N$, $|I_n(f)| \le \varepsilon\,(2(b - a) + 1)$. Comme $\varepsilon$ est arbitraire, $I_n(f) \longrightarrow 0$.
+:::
+
+::: resultat
+Pour toute $f$ continue par morceaux sur $[a\,;b]$ : $\int_a^b f(t)\,\mathrm{e}^{\mathrm{i}nt}\,\mathrm{d}t \longrightarrow 0$. Si $f$ est réelle, en prenant parties réelle et imaginaire : $\int_a^b f(t)\cos(nt)\,\mathrm{d}t \longrightarrow 0$ et $\int_a^b f(t)\sin(nt)\,\mathrm{d}t \longrightarrow 0$.
+:::
+
+::: retenir
+Démarche typique : démontrer un résultat pour les fonctions en escalier, où tout se calcule, puis l’étendre aux fonctions continues par morceaux par approximation. Le cas $\mathcal{C}^1$, plus simple, donne en plus une **vitesse** : $O\left(\frac{1}{n}\right)$.
+:::
+
+## Partie B : l’intégrale de Dirichlet
+
+## Question 4 : Le noyau $D_n$
+
+::: methode
+On transforme les produits $\sin t\cos(2kt)$ en différences de sinus : la somme devient télescopique.
+:::
+
+::: etape Somme télescopique
+Pour tout $k \ge 1$, la formule $2\sin a\cos b = \sin(a + b) + \sin(a - b)$ donne
+$$
+\begin{aligned}
+&2\sin t\cos(2kt) \\
+&= \sin\big((2k + 1)t\big) - \sin\big((2k - 1)t\big)
+\end{aligned}
+$$
+En sommant pour $k$ de $1$ à $n$, tout se simplifie sauf deux termes :
+$$
+\begin{aligned}
+&2\sin t\sum_{k=1}^{n} \cos(2kt) \\
+&= \sin\big((2n + 1)t\big) - \sin t
+\end{aligned}
+$$
+On divise par $\sin t \gt 0$ : $\sum_{k=1}^{n} \cos(2kt) = \frac{D_n(t) - 1}{2}$.
+:::
+
+::: etape Prolongement et intégrale
+La fonction $t \mapsto 1 + 2\sum_{k=1}^{n} \cos(2kt)$ est continue sur $\left[0\,;\frac{\pi}{2}\right]$ et vaut $2n + 1$ en $0$ : $D_n$ se prolonge par continuité en posant $D_n(0) = 2n + 1$. Pour $k \ge 1$ :
+$$
+\begin{aligned}
+\int_0^{\pi/2} \cos(2kt)\,\mathrm{d}t &= \left[\frac{\sin(2kt)}{2k}\right]_0^{\pi/2} \\
+&= \frac{\sin(k\pi)}{2k} = 0
+\end{aligned}
+$$
+donc $\int_0^{\pi/2} D_n = \frac{\pi}{2}$.
+:::
+
+::: resultat
+$D_n(t) = 1 + 2\sum_{k=1}^{n} \cos(2kt)$ et $\displaystyle\int_0^{\pi/2} D_n(t)\,\mathrm{d}t = \frac{\pi}{2}$, pour tout $n$.
+:::
+
+## Question 5 : La fonction $\psi$
+
+::: methode
+Les développements limités en $0$ (chapitre « Analyse asymptotique ») donnent la limite de $\psi$ et celle de $\psi'$ ; le théorème de la limite de la dérivée conclut.
+:::
+
+::: etape Continuité en $0$
+$\psi(t) = \frac{t - \sin t}{t\sin t}$. En $0$, $t - \sin t \sim \frac{t^3}{6}$ et $t\sin t \sim t^2$, donc $\psi(t) \sim \frac{t}{6} \longrightarrow 0 = \psi(0)$ : $\psi$ est continue en $0$, et de classe $\mathcal{C}^1$ sur $\left]0\,;\frac{\pi}{2}\right]$ par opérations.
+:::
+
+::: etape Limite de la dérivée
+Pour $t \in \left]0\,;\frac{\pi}{2}\right]$, $\psi'(t) = \frac{1}{t^2} - \frac{\cos t}{\sin^2 t}$. En $0$, $\sin^2 t = t^2\left(1 - \frac{t^2}{3} + o\left(t^2\right)\right)$, donc $\frac{t^2}{\sin^2 t} = 1 + \frac{t^2}{3} + o\left(t^2\right)$ ; et $\cos t = 1 - \frac{t^2}{2} + o\left(t^2\right)$. Le produit vaut
+$$
+\begin{aligned}
+&\frac{t^2\cos t}{\sin^2 t} \\
+&= \left(1 - \frac{t^2}{2}\right)\left(1 + \frac{t^2}{3}\right) + o\left(t^2\right) \\
+&= 1 - \frac{t^2}{6} + o\left(t^2\right)
+\end{aligned}
+$$
+On divise par $t^2$ :
+$$\frac{\cos t}{\sin^2 t} = \frac{1}{t^2} - \frac{1}{6} + o(1)$$
+donc $\psi'(t) \longrightarrow \frac{1}{6}$. D’après le théorème de la limite de la dérivée, $\psi$ est dérivable en $0$, avec $\psi'(0) = \frac{1}{6}$, et $\psi'$ est continue en $0$.
+:::
+
+::: resultat
+$\psi$ est de classe $\mathcal{C}^1$ sur $\left[0\,;\frac{\pi}{2}\right]$, avec $\psi(0) = 0$ et $\psi'(0) = \frac{1}{6}$.
+:::
+
+## Question 6 : L’intégrale de Dirichlet
+
+::: methode
+On écrit $\frac{1}{t} = \frac{1}{\sin t} - \psi(t)$ : l’intégrale cherchée est celle de $D_n$, connue, moins un terme de Riemann-Lebesgue, qui tend vers $0$.
+:::
+
+::: etape Décomposition
+Pour $t \in \left]0\,;\frac{\pi}{2}\right]$, on pose $m = 2n + 1$ :
+$$\frac{\sin(mt)}{t} = D_n(t) - \psi(t)\sin(mt)$$
+Les deux membres se prolongent par continuité en $0$, avec la valeur $m$. En intégrant sur $\left[0\,;\frac{\pi}{2}\right]$ :
+$$
+\begin{aligned}
+&\int_0^{\pi/2} \frac{\sin(mt)}{t}\,\mathrm{d}t \\
+&= \frac{\pi}{2} - \int_0^{\pi/2} \psi(t)\sin(mt)\,\mathrm{d}t
+\end{aligned}
+$$
+:::
+
+::: etape Riemann-Lebesgue
+$\psi$ est de classe $\mathcal{C}^1$ et réelle : la dernière intégrale est la partie imaginaire de $I_m(\psi)$, qui tend vers $0$ (question 1) quand $m = 2n + 1 \to +\infty$.
+:::
+
+::: etape Changement de variable
+Avec $u = mt$, $\mathrm{d}u = m\,\mathrm{d}t$, et $\frac{\mathrm{d}t}{t} = \frac{\mathrm{d}u}{u}$ :
+$$
+\begin{aligned}
+&\int_0^{\pi/2} \frac{\sin(mt)}{t}\,\mathrm{d}t \\
+&= \int_0^{m\pi/2} \frac{\sin u}{u}\,\mathrm{d}u
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\int_0^{(2n+1)\pi/2} \frac{\sin u}{u}\,\mathrm{d}u \xrightarrow[n \to +\infty]{} \frac{\pi}{2}$$
+:::
+
+::: retenir
+C’est la célèbre **intégrale de Dirichlet** : on écrira en deuxième année $\int_0^{+\infty} \frac{\sin u}{u}\,\mathrm{d}u = \frac{\pi}{2}$, avec la notion d’intégrale sur un intervalle non borné. La figure montre que $x \mapsto \int_0^x \frac{\sin u}{u}\,\mathrm{d}u$ oscille autour de $\frac{\pi}{2}$, de moins en moins.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Intégration par parties : $|I_n(f)| \le \frac{C}{n} \to 0$.
+2. a) $I_n(\chi) = \frac{\mathrm{e}^{\mathrm{i}n\beta} - \mathrm{e}^{\mathrm{i}n\alpha}}{\mathrm{i}n}$. b) Linéarité : $|I_n(\varphi)| \le \frac{2}{n}\sum|c_k|$.
+3. $|I_n(f)| \le 2\varepsilon(b - a) + |I_n(\varphi)|$, puis $\varepsilon$ arbitraire.
+4. Somme télescopique ; $D_n(0) = 2n + 1$ ; $\int_0^{\pi/2} D_n = \frac{\pi}{2}$.
+5. $\psi(t) \sim \frac{t}{6}$ et $\psi'(t) \to \frac{1}{6}$ : $\psi$ est de classe $\mathcal{C}^1$.
+6. Avec $\frac{1}{t} = \frac{1}{\sin t} - \psi(t)$ : l’intégrale vaut $\frac{\pi}{2}$ moins un terme de Riemann-Lebesgue, qui tend vers $0$ ; puis $u = (2n + 1)t$.
+
+===
+
+=== Approfondissement - Rectangles contre trapèzes : majorations d’erreur et programme
+Id: 5739
+Difficulté: hard
+Image: v1_n472_ex5739_1_e10_trapezes.png,v1_n472_ex5739_2_e10_erreur.png
+
+Énoncé: <!-- optitab:1 -->
+Soient $f$ de classe $\mathcal{C}^2$ sur $[a\,;b]$, $M_2 = \sup|f''|$, $n \ge 1$, $h = \frac{b - a}{n}$ et $x_k = a + kh$ pour $0 \le k \le n$. On note
+$$R_n = h\sum_{k=0}^{n-1} f(x_k)$$
+(méthode des rectangles, points à gauche) et
+$$T_n = \frac{h}{2}\sum_{k=0}^{n-1} \big(f(x_k) + f(x_{k+1})\big)$$
+(méthode des trapèzes). La figure illustre la méthode des trapèzes pour $x \mapsto \frac{4}{1 + x^2}$ sur $[0\,;1]$, avec $n = 4$.
+
+[IMAGE_1]
+
+1. Expliquer pourquoi $T_n$ est une somme d’aires de trapèzes, et montrer que $T_n = R_n + \dfrac{h}{2}\big(f(b) - f(a)\big)$.
+2. **Erreur sur un trapèze.** Soient $\alpha \lt \beta$, $g$ de classe $\mathcal{C}^2$ sur $[\alpha\,;\beta]$, $w(t) = \frac{1}{2}(t - \alpha)(\beta - t)$, et $\tau = \frac{\beta - \alpha}{2}\big(g(\alpha) + g(\beta)\big)$ l’aire du trapèze construit sur $[\alpha\,;\beta]$.
+   - a) Montrer, par deux intégrations par parties, que $\int_\alpha^\beta w\,g'' = \tau - \int_\alpha^\beta g$.
+   - b) En déduire que $\left|\int_\alpha^\beta g - \tau\right| \le M\,\dfrac{(\beta - \alpha)^3}{12}$, où $M = \sup_{[\alpha;\beta]} |g''|$.
+3. En déduire que $\left|\int_a^b f - T_n\right| \le \dfrac{M_2(b - a)^3}{12n^2}$.
+4. Montrer que $n\left(\int_a^b f - R_n\right) \longrightarrow \frac{(b - a)\big(f(b) - f(a)\big)}{2}$. Que peut-on en conclure sur la méthode des rectangles lorsque $f(a) \ne f(b)$ ?
+5. Le programme ci-dessous applique les deux méthodes à $\int_0^1 \frac{4}{1 + x^2}\,\mathrm{d}x = \pi$ et affiche, pour trois valeurs de $n$, les erreurs $R_n - \pi$ et $T_n - \pi$. Expliquer les résultats à l’aide des questions 3 et 4.
+
+```python
+from math import pi
+
+def g(x):
+    return 4 / (1 + x * x)
+
+for n in (10, 100, 1000):
+    h = 1 / n
+    R = 0
+    for k in range(n):
+        R += h * g(k * h)
+    T = R + h * (g(1) - g(0)) / 2
+    eR = f"{R - pi:.2e}"
+    eT = f"{T - pi:.2e}"
+    print(n, eR, eT)
+```
+
+```console
+10 9.83e-02 -1.67e-03
+100 9.98e-03 -1.67e-05
+1000 1.00e-03 -1.67e-07
+```
+
+6. On admet que $|g''| \le 8$ sur $[0\,;1]$. Combien d’intervalles suffisent pour **garantir** une erreur au plus $10^{-8}$ avec les trapèzes ? Combien en faut-il environ avec les rectangles ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Trapèzes et rectangles
+
+::: methode
+Sur $[x_k\,;x_{k+1}]$, le trapèze de sommets $(x_k, 0)$, $(x_{k+1}, 0)$, $\big(x_{k+1}, f(x_{k+1})\big)$, $\big(x_k, f(x_k)\big)$ a pour aire (algébrique) la largeur multipliée par la moyenne des deux hauteurs. On réindexe ensuite la somme.
+:::
+
+::: etape Aire d’un trapèze
+Le trapèze construit sur $[x_k\,;x_{k+1}]$, sous la corde qui joint les deux points de la courbe, a pour aire $h \times \frac{f(x_k) + f(x_{k+1})}{2}$ : $T_n$ est la somme de ces $n$ aires.
+:::
+
+::: etape Lien avec $R_n$
+On sépare les deux sommes et l’on décale l’indice dans la seconde :
+$$
+\begin{aligned}
+T_n &= \frac{h}{2}\sum_{k=0}^{n-1} f(x_k) \\
+&\quad + \frac{h}{2}\sum_{k=1}^{n} f(x_k) \\
+&= \frac{R_n}{2} + \frac{R_n - h\,f(x_0)}{2} \\
+&\quad + \frac{h\,f(x_n)}{2}
+\end{aligned}
+$$
+Avec $x_0 = a$ et $x_n = b$, on obtient la formule.
+:::
+
+::: resultat
+$$T_n = \frac{R_n + R'_n}{2}$$
+$$T_n = R_n + \frac{h}{2}\big(f(b) - f(a)\big)$$
+:::
+
+## Question 2 : L’erreur sur un trapèze
+
+::: methode
+La fonction $w$ est un polynôme du second degré, nul en $\alpha$ et en $\beta$, de dérivée seconde $-1$ : deux intégrations par parties transfèrent les deux dérivées de $g''$ sur $w$, et le crochet nul en $\alpha$ et $\beta$ simplifie tout.
+:::
+
+::: etape a) Première intégration par parties
+$w(\alpha) = w(\beta) = 0$ et $w'(t) = \frac{\alpha + \beta - 2t}{2}$. Le crochet $\big[w\,g'\big]_\alpha^\beta$ est nul, donc
+$$\int_\alpha^\beta w\,g'' = -\int_\alpha^\beta w'\,g'$$
+:::
+
+::: etape a) Seconde intégration par parties
+$w'(\beta) = -\frac{\beta - \alpha}{2}$, $w'(\alpha) = \frac{\beta - \alpha}{2}$ et $w'' = -1$. Le crochet vaut
+$$
+\begin{aligned}
+\big[w'\,g\big]_\alpha^\beta &= -\frac{\beta - \alpha}{2}\big(g(\beta) + g(\alpha)\big) \\
+&= -\tau
+\end{aligned}
+$$
+donc
+$$
+\begin{aligned}
+-\int_\alpha^\beta w'\,g' &= -\big[w'\,g\big]_\alpha^\beta + \int_\alpha^\beta w''\,g \\
+&= \tau - \int_\alpha^\beta g
+\end{aligned}
+$$
+:::
+
+::: etape b) Majoration
+D’après a), l’erreur vaut $E = \int_\alpha^\beta g - \tau = -\int_\alpha^\beta w\,g''$. Comme $w \ge 0$ sur $[\alpha\,;\beta]$ :
+$$
+\begin{aligned}
+|E| &\le M\int_\alpha^\beta \frac{(t - \alpha)(\beta - t)}{2}\,\mathrm{d}t \\
+&= M\,\frac{(\beta - \alpha)^3}{12}
+\end{aligned}
+$$
+car, avec $s = t - \alpha$ et $\ell = \beta - \alpha$ : $\int_0^\ell s(\ell - s)\,\mathrm{d}s = \frac{\ell^3}{2} - \frac{\ell^3}{3} = \frac{\ell^3}{6}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\left|\int_\alpha^\beta g - \tau\right| \le M\,\frac{(\beta - \alpha)^3}{12}$$
+:::
+
+## Question 3 : Erreur totale des trapèzes
+
+::: methode
+Par Chasles, l’erreur totale est la somme des erreurs sur les $n$ morceaux ; on applique la question 2 à chacun, avec $\beta - \alpha = h$ et $M \le M_2$.
+:::
+
+::: etape Sommation
+Notons $e_k = \int_{x_k}^{x_{k+1}} f - \frac{h}{2}\big(f(x_k) + f(x_{k+1})\big)$ l’erreur sur le $k$-ième morceau. D’après la question 2, $|e_k| \le \frac{M_2h^3}{12}$. Par Chasles, $\int_a^b f - T_n = \sum_{k=0}^{n-1} e_k$, donc
+$$
+\begin{aligned}
+\left|\int_a^b f - T_n\right| &\le n \times \frac{M_2h^3}{12} \\
+&= \frac{M_2(b - a)^3}{12n^2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\left|\int_a^b f - T_n\right| \le \frac{M_2(b - a)^3}{12n^2}$$
+La méthode des trapèzes est d’ordre $2$.
+:::
+
+## Question 4 : L’ordre exact des rectangles
+
+::: methode
+On fait apparaître $T_n$, dont l’erreur est un $O\left(\frac{1}{n^2}\right)$ : l’erreur des rectangles est essentiellement l’écart $T_n - R_n$, connu par la question 1.
+:::
+
+::: etape Décomposition
+Notons $E_n = \int_a^b f - T_n$ l’erreur des trapèzes. D’après la question 1 :
+$$
+\begin{aligned}
+&\int_a^b f - R_n \\
+&= E_n + (T_n - R_n) \\
+&= E_n + \frac{b - a}{2n}\big(f(b) - f(a)\big)
+\end{aligned}
+$$
+:::
+
+::: etape Limite
+D’après la question 3, $n|E_n| \le \frac{M_2(b - a)^3}{12n} \longrightarrow 0$. En multipliant la décomposition par $n$ :
+$$
+\begin{aligned}
+&n\left(\int_a^b f - R_n\right) \\
+&\longrightarrow \frac{(b - a)\big(f(b) - f(a)\big)}{2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Si $f(a) \ne f(b)$, l’erreur des rectangles est équivalente à $\frac{(b - a)\big(f(b) - f(a)\big)}{2n}$ : elle est exactement d’ordre $1$, et ne peut pas être meilleure.
+:::
+
+## Question 5 : Le programme
+
+::: methode
+On confronte les valeurs affichées aux deux prévisions : erreur des rectangles voisine de $\frac{(b - a)\big(g(b) - g(a)\big)}{2n}$, erreur des trapèzes en $\frac{1}{n^2}$.
+:::
+
+::: etape Les rectangles
+Ici $a = 0$, $b = 1$, $g(0) = 4$ et $g(1) = 2$. D’après la question 4, $n\left(\pi - R_n\right) \longrightarrow \frac{2 - 4}{2} = -1$, donc $R_n - \pi \approx \frac{1}{n}$ : c’est ce qu’on lit, environ $10^{-1}$, $10^{-2}$ puis $10^{-3}$.
+:::
+
+::: etape Les trapèzes
+L’erreur est divisée par $100$ quand $n$ est multiplié par $10$ : c’est l’ordre $2$ de la question 3. Elle vaut environ $-\frac{1}{6n^2}$ (par exemple $-1{,}67 \times 10^{-3}$ pour $n = 10$), en dessous de la majoration $\frac{8}{12n^2} = \frac{2}{3n^2}$.
+:::
+
+::: resultat
+$R_n - \pi \approx \frac{1}{n}$ (ordre $1$) et $|T_n - \pi| \approx \frac{1}{6n^2}$ (ordre $2$), conformément aux questions 3 et 4.
+:::
+
+## Question 6 : Combien d’intervalles ?
+
+::: methode
+Pour une **garantie**, on utilise la majoration de la question 3 ; pour les rectangles, l’équivalent de la question 4 donne l’ordre de grandeur.
+:::
+
+::: etape Trapèzes
+Avec $M_2 \le 8$ et $b - a = 1$, il suffit que $\frac{8}{12n^2} = \frac{2}{3n^2} \le 10^{-8}$, c’est-à-dire $n^2 \ge \frac{2}{3} \times 10^8$, soit $n \ge 8\,165$.
+:::
+
+::: etape Rectangles
+L’erreur est voisine de $\frac{1}{n}$ : il faut environ $n = 10^8$ intervalles, plus de dix mille fois plus.
+:::
+
+::: resultat
+$8\,165$ trapèzes suffisent pour garantir une erreur au plus $10^{-8}$ ; il faudrait environ $10^8$ rectangles.
+:::
+
+::: retenir
+À coût égal, la méthode des trapèzes (ordre $2$) est bien plus précise que celle des rectangles (ordre $1$). Elle ne coûte pourtant presque rien de plus : d’après la question 1, il suffit de corriger $R_n$ par $\frac{h}{2}\big(f(b) - f(a)\big)$.
+:::
+
+::: attention
+Une majoration d’erreur suppose ses hypothèses : celle des trapèzes demande $f$ de classe $\mathcal{C}^2$ et utilise $M_2 = \sup|f''|$ ; celle des rectangles, une constante de Lipschitz.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Aire du trapèze : $h\,\frac{f(x_k) + f(x_{k+1})}{2}$ ; $T_n = R_n + \frac{h}{2}\big(f(b) - f(a)\big)$.
+2. a) Deux intégrations par parties : le crochet $\big[w\,g'\big]$ est nul et $\big[w'\,g\big] = -\tau$. b) $|E| \le M\int_\alpha^\beta w = M\frac{(\beta - \alpha)^3}{12}$.
+3. Somme des $n$ erreurs : $\frac{M_2(b - a)^3}{12n^2}$.
+4. L’écart $\int_a^b f - R_n$ est la somme de l’erreur $E_n$ des trapèzes, en $O\left(\frac{1}{n^2}\right)$, et de $\frac{b - a}{2n}\big(f(b) - f(a)\big)$ : ordre exactement $1$ si $f(a) \ne f(b)$.
+5. $R_n - \pi \approx \frac{1}{n}$ (ordre $1$) ; $T_n - \pi \approx -\frac{1}{6n^2}$ (ordre $2$).
+6. $n \ge 8\,165$ trapèzes ; environ $10^8$ rectangles.
+
+===
+
+=== Découverte - Fonctions en escalier et continues par morceaux : reconnaître, découper, intégrer
+Id: 5730
+Difficulté: easy
+Image: v1_n472_ex5730_1_e1_parabole.png,v1_n472_ex5730_2_e1_scie.png,v1_n472_ex5730_3_e1_partie_entiere.png
+
+Énoncé: <!-- optitab:1 -->
+On note $\lfloor x \rfloor$ la partie entière du réel $x$.
+
+1. Pour chacune des fonctions suivantes, définies sur $[0\,;1]$, dire si elle est en escalier, continue par morceaux sans être en escalier, ou ni l’un ni l’autre. Justifier.
+   - a) $g_1(x) = \lfloor 3x \rfloor$ ;
+   - b) $g_2(x) = 3x - \lfloor 3x \rfloor$ ;
+   - c) $g_3(x) = \left\lfloor \dfrac{1}{x} \right\rfloor$ si $x \gt 0$, et $g_3(0) = 0$ ;
+   - d) $g_4(x) = \sin\dfrac{1}{x}$ si $x \gt 0$, et $g_4(0) = 0$ ;
+   - e) $g_5(x) = x\sin\dfrac{1}{x}$ si $x \gt 0$, et $g_5(0) = 0$.
+2. Opérations.
+   - a) Calculer $g_1 + g_2$. Que remarque-t-on ?
+   - b) Soit $u$ définie sur $[0\,;1]$ par $u(x) = \sqrt{x}$ si $x \gt 0$, et $u(0) = 1$. Montrer que $u$ est continue par morceaux et ne s’annule pas, mais que $\dfrac{1}{u}$ n’est pas continue par morceaux.
+3. Calculer $\int_0^1 g_1$ et $\int_0^1 g_2$.
+4. On considère la fonction $h : x \mapsto \lfloor x^2 \rfloor$ sur $[0\,;2]$. La figure montre la parabole d’équation $y = x^2$ et les droites d’équations $y = 1$, $y = 2$ et $y = 3$.
+   - a) Montrer que $h$ est en escalier et donner une subdivision adaptée.
+   - b) Calculer $\int_0^2 \lfloor x^2 \rfloor\,\mathrm{d}x$, puis $\int_0^2 \left(x^2 - \lfloor x^2 \rfloor\right)\mathrm{d}x$.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Classer les fonctions
+
+::: methode
+Une fonction continue par morceaux demande un découpage **fini** sur les morceaux duquel elle est continue, avec des limites **finies** aux bornes ; une fonction en escalier est de plus constante sur chaque morceau. Pour montrer qu’une fonction ne l’est pas, on trouve un défaut qui subsiste **quelle que soit** la subdivision.
+:::
+
+::: etape a) $g_1$ est en escalier
+Si $0 \le x \lt \frac{1}{3}$, alors $0 \le 3x \lt 1$ et $g_1(x) = 0$. De même, $g_1 = 1$ sur $\left[\frac{1}{3}\,;\frac{2}{3}\right[$, $g_1 = 2$ sur $\left[\frac{2}{3}\,;1\right[$, et $g_1(1) = 3$. La subdivision $\left(0, \frac{1}{3}, \frac{2}{3}, 1\right)$ est adaptée : $g_1$ est constante sur chacun de ses intervalles ouverts.
+:::
+
+::: etape b) $g_2$ est continue par morceaux, pas en escalier
+Sur $\left]\frac{k}{3}\,;\frac{k+1}{3}\right[$, pour $k \in \{0, 1, 2\}$, on a $g_2(x) = 3x - k$ : c’est une fonction affine, continue, de limite $0$ à droite en $\frac{k}{3}$ et $1$ à gauche en $\frac{k+1}{3}$. Donc $g_2$ est continue par morceaux. Elle n’est pas en escalier : quelle que soit la subdivision $(x_0, \dots, x_p)$, sur $]0\,;x_1[$ elle vaut $3x$ près de $0$, et n’y est pas constante.
+:::
+
+::: etape c) $g_3$ n’est pas continue par morceaux
+Pour $k \ge 1$ et $x \in \left]\frac{1}{k+1}\,;\frac{1}{k}\right]$, on a $k \le \frac{1}{x} \lt k + 1$, donc $g_3(x) = k$. Ainsi $g_3$ vaut $k$ juste à gauche de $\frac{1}{k}$ et $k - 1$ juste à droite (pour $k \ge 2$) : elle est discontinue en chacun des points $\frac{1}{k}$, qui sont en nombre **infini**. Or une fonction continue par morceaux ne peut être discontinue qu’aux points d’une subdivision, qui sont en nombre fini.
+:::
+
+::: etape d) $g_4$ n’est pas continue par morceaux
+$g_4$ est continue sur $]0\,;1]$ : le seul problème est en $0$. Pour toute subdivision, il faudrait une limite finie à droite en $0$. Or, avec $a_n = \frac{1}{\pi/2 + 2n\pi}$ et $b_n = \frac{1}{2n\pi}$, qui tendent vers $0^+$, on a $g_4(a_n) = 1$ et $g_4(b_n) = 0$ : pas de limite en $0^+$.
+:::
+
+::: etape e) $g_5$ est continue, donc continue par morceaux
+Pour $x \gt 0$, $|g_5(x)| \le x$, donc $g_5(x) \longrightarrow 0 = g_5(0)$ quand $x \to 0^+$ : $g_5$ est continue en $0$, et sur $]0\,;1]$ par opérations. Étant continue sur $[0\,;1]$, elle est continue par morceaux (subdivision $(0, 1)$). Elle n’est pas en escalier : près de $0$, elle s’annule aux points $\frac{1}{k\pi}$ et ne s’annule pas en $\frac{2}{(4k + 1)\pi}$.
+:::
+
+::: resultat
+a) En escalier. b) Continue par morceaux, pas en escalier. c) Ni l’un ni l’autre : une infinité de discontinuités. d) Ni l’un ni l’autre : pas de limite à droite en $0$. e) Continue, donc continue par morceaux, pas en escalier.
+:::
+
+::: attention
+« Continue sauf en un point » ne suffit pas (cas d) : en ce point, la fonction doit avoir des limites finies de chaque côté. Et des sauts finis ne suffisent pas s’ils sont en nombre infini (cas c).
+:::
+
+## Question 2 : Opérations
+
+::: methode
+On calcule $g_1 + g_2$ directement à partir des définitions ; pour $\frac{1}{u}$, on examine la limite à droite en $0$.
+:::
+
+::: etape a) Une somme continue
+Pour tout $x \in [0\,;1]$ :
+$$
+\begin{aligned}
+g_1(x) + g_2(x) &= \lfloor 3x \rfloor + 3x - \lfloor 3x \rfloor \\
+&= 3x
+\end{aligned}
+$$
+La somme de deux fonctions discontinues est ici continue : en $\frac{1}{3}$ et en $\frac{2}{3}$, $g_1$ saute de $+1$ et $g_2$ de $-1$, et les sauts se compensent.
+:::
+
+::: etape b) Un inverse qui n’est pas continu par morceaux
+$u$ est continue sur $]0\,;1]$ et tend vers $0$, limite finie, en $0^+$ : elle est continue par morceaux, de subdivision adaptée $(0, 1)$, la valeur en $0$ étant quelconque. Elle ne s’annule pas : $u(0) = 1$ et $\sqrt{x} \gt 0$ pour $x \gt 0$. Mais $\frac{1}{u(x)} = \frac{1}{\sqrt{x}} \longrightarrow +\infty$ quand $x \to 0^+$ : pas de limite finie, donc $\frac{1}{u}$ n’est pas continue par morceaux.
+:::
+
+::: resultat
+a) $g_1 + g_2 = (x \mapsto 3x)$, continue. b) $u$ est continue par morceaux, sans zéro, mais $\frac{1}{u}$ ne l’est pas.
+:::
+
+::: retenir
+$\mathcal{CM}([a\,;b], \mathbb{K})$ est stable par somme, produit et multiplication par un scalaire : c’est un sous-espace vectoriel et un sous-anneau. Il n’est pas stable par passage à l’inverse : la fonction $u$, qui ne s’annule pas, n’est pas inversible dans cet anneau.
+:::
+
+## Question 3 : Intégrales de $g_1$ et de $g_2$
+
+::: methode
+Pour la fonction en escalier $g_1$ : somme des longueurs multipliées par les valeurs. Pour $g_2$ : la question 2 donne $g_2(x) = 3x - g_1(x)$, et l’on utilise la linéarité.
+:::
+
+::: etape Intégrale de $g_1$
+Avec la subdivision $\left(0, \frac{1}{3}, \frac{2}{3}, 1\right)$ :
+$$
+\begin{aligned}
+\int_0^1 g_1 &= \frac{1}{3} \times 0 + \frac{1}{3} \times 1 + \frac{1}{3} \times 2 \\
+&= 1
+\end{aligned}
+$$
+La valeur $g_1(1) = 3$ n’intervient pas.
+:::
+
+::: etape Intégrale de $g_2$
+Par linéarité :
+$$
+\begin{aligned}
+\int_0^1 g_2 &= \int_0^1 3x\,\mathrm{d}x - \int_0^1 g_1 \\
+&= \frac{3}{2} - 1 = \frac{1}{2}
+\end{aligned}
+$$
+Contrôle géométrique : le domaine sous la courbe de $g_2$ est formé de trois triangles de base $\frac{1}{3}$ et de hauteur $1$, d’aire totale $3 \times \frac{1}{6} = \frac{1}{2}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\int_0^1 g_1 = 1$$
+$$\int_0^1 g_2 = \frac{1}{2}$$
+:::
+
+## Question 4 : La fonction $x \mapsto \lfloor x^2 \rfloor$
+
+::: methode
+On repère où $x^2$ franchit les entiers $1$, $2$ et $3$ : entre deux de ces points, $\lfloor x^2 \rfloor$ ne change pas de valeur.
+:::
+
+::: etape a) Une subdivision adaptée
+Pour $x \in [0\,;2]$, $x^2 \in [0\,;4]$, et la fonction carré est croissante sur $[0\,;2]$. Donc $h = 0$ sur $[0\,;1[$, $h = 1$ sur $\left[1\,;\sqrt{2}\right[$, $h = 2$ sur $\left[\sqrt{2}\,;\sqrt{3}\right[$, $h = 3$ sur $\left[\sqrt{3}\,;2\right[$ et $h(2) = 4$. La fonction $h$ est en escalier, de subdivision adaptée $\left(0, 1, \sqrt{2}, \sqrt{3}, 2\right)$.
+:::
+
+::: etape b) L’intégrale de $h$
+Le premier palier, de hauteur $0$, ne compte pas :
+$$
+\begin{aligned}
+\int_0^2 h &= 1 \times \left(\sqrt{2} - 1\right) \\
+&\quad + 2\left(\sqrt{3} - \sqrt{2}\right) \\
+&\quad + 3\left(2 - \sqrt{3}\right) \\
+&= 5 - \sqrt{2} - \sqrt{3}
+\end{aligned}
+$$
+soit environ $1{,}854$.
+:::
+
+::: etape b) La partie fractionnaire de $x^2$
+La fonction $x \mapsto x^2$ est continue, de primitive $x \mapsto \frac{x^3}{3}$, donc $\int_0^2 x^2\,\mathrm{d}x = \frac{8}{3}$. Par linéarité :
+$$
+\begin{aligned}
+&\int_0^2 \left(x^2 - \lfloor x^2 \rfloor\right)\mathrm{d}x \\
+&= \frac{8}{3} - 5 + \sqrt{2} + \sqrt{3} \\
+&= \sqrt{2} + \sqrt{3} - \frac{7}{3}
+\end{aligned}
+$$
+soit environ $0{,}813$. Contrôle : $0 \le x^2 - \lfloor x^2 \rfloor \lt 1$, donc l’intégrale est comprise entre $0$ et $2$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$\int_0^2 \lfloor x^2 \rfloor\,\mathrm{d}x = 5 - \sqrt{2} - \sqrt{3}$$
+$$\int_0^2 \left(x^2 - \lfloor x^2 \rfloor\right)\mathrm{d}x = \sqrt{2} + \sqrt{3} - \frac{7}{3}$$
+:::
+
+::: retenir
+Pour intégrer une fonction en escalier : trouver une subdivision adaptée (les points où la valeur change), puis additionner les produits « longueur $\times$ valeur ». Les valeurs aux points de la subdivision ne comptent pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) En escalier, subdivision $\left(0, \frac{1}{3}, \frac{2}{3}, 1\right)$. b) Continue par morceaux, pas en escalier. c) Ni l’un ni l’autre (discontinue en tous les $\frac{1}{k}$). d) Ni l’un ni l’autre (pas de limite en $0^+$). e) Continue, donc continue par morceaux.
+2. a) $g_1 + g_2 = (x \mapsto 3x)$ : les sauts se compensent. b) $\frac{1}{u(x)} = \frac{1}{\sqrt{x}} \to +\infty$ en $0^+$.
+3. $\int_0^1 g_1 = 1$ et $\int_0^1 g_2 = \frac{1}{2}$.
+4. a) Subdivision $\left(0, 1, \sqrt{2}, \sqrt{3}, 2\right)$. b) $5 - \sqrt{2} - \sqrt{3} \approx 1{,}854$, puis $\sqrt{2} + \sqrt{3} - \frac{7}{3} \approx 0{,}813$.
+
+===
+
+=== Découverte - Propriétés de l’intégrale : vrai ou faux, encadrement et point fixe
+Id: 5731
+Difficulté: easy
+Image: v1_n472_ex5731_1_e2_encadrement.png,v1_n472_ex5731_2_e2_point_fixe.png
+
+Énoncé: <!-- optitab:1 -->
+1. Vrai ou faux ? Ici $f$ et $g$ sont continues sur $\mathbb{R}$, à valeurs réelles, et $a$, $b$ sont deux réels **quelconques**. Justifier par une démonstration ou un contre-exemple.
+   - a) Si $f \le g$ sur $\mathbb{R}$, alors $\int_a^b f \le \int_a^b g$.
+   - b) $\left|\int_a^b f\right| \le \int_a^b |f|$.
+   - c) Si $\int_0^1 f = 0$, alors $f$ est nulle sur $[0\,;1]$.
+   - d) Si $f$ est positive sur $[0\,;1]$ et si $f\left(\frac{1}{2}\right) = 1$, alors $\int_0^1 f \gt 0$.
+   - e) $\int_0^1 fg = \int_0^1 f \times \int_0^1 g$.
+2. On pose $I = \int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ ; on ne connaît pas de primitive usuelle de $x \mapsto \mathrm{e}^{-x^2}$.
+   - a) Montrer que, pour tout $x \in [0\,;1]$, $\mathrm{e}^{-x} \le \mathrm{e}^{-x^2} \le \dfrac{1}{1 + x^2}$.
+   - b) En déduire un encadrement de $I$, et montrer que les inégalités obtenues sont strictes.
+3. Soit $f$ continue sur $[0\,;1]$ telle que $\int_0^1 f(t)\,\mathrm{d}t = \frac{1}{2}$.
+   - a) Montrer que $f$ admet un point fixe : il existe $c \in [0\,;1]$ tel que $f(c) = c$.
+   - b) Vérifier le résultat sur $f(x) = x^2 + \frac{1}{6}$, puis montrer par un exemple que la continuité est indispensable.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Vrai ou faux
+
+::: methode
+La croissance et l’inégalité triangulaire supposent les bornes dans l’ordre croissant : on teste donc des bornes $b \lt a$. Pour une affirmation vraie, on cite le théorème ; pour une affirmation fausse, on donne le contre-exemple le plus simple possible.
+:::
+
+::: etape a) Faux
+Avec $f = 0$, $g = 1$, $a = 1$ et $b = 0$ : $\int_1^0 f = 0$, alors que $\int_1^0 g = -\int_0^1 1 = -1$. L’affirmation est vraie si $a \le b$ (croissance).
+:::
+
+::: etape b) Faux
+Avec $f = 1$, $a = 1$ et $b = 0$ : $\left|\int_1^0 1\right| = 1$, alors que $\int_1^0 |1| = -1$. Elle est vraie si $a \le b$ ; dans tous les cas, $\left|\int_a^b f\right| \le \left|\int_a^b |f|\right|$.
+:::
+
+::: etape c) Faux
+Avec $f(x) = 2x - 1$ : $\int_0^1 (2x - 1)\,\mathrm{d}x = \left[x^2 - x\right]_0^1 = 0$, et pourtant $f$ n’est pas nulle. Il manque l’hypothèse de **positivité**.
+:::
+
+::: etape d) Vrai
+$f$ est continue, positive, et non identiquement nulle sur $[0\,;1]$ puisque $f\left(\frac{1}{2}\right) = 1$. D’après le cours, son intégrale n’est pas nulle ; elle est positive, donc strictement positive.
+:::
+
+::: etape e) Faux
+Avec $f(x) = g(x) = x$ : $\int_0^1 x^2\,\mathrm{d}x = \frac{1}{3}$, alors que $\left(\int_0^1 x\,\mathrm{d}x\right)^2 = \frac{1}{4}$.
+:::
+
+::: resultat
+a) Faux (vrai si $a \le b$). b) Faux (vrai si $a \le b$). c) Faux. d) Vrai. e) Faux.
+:::
+
+::: attention
+L’intégrale est **linéaire**, pas multiplicative : l’intégrale d’un produit n’est pas le produit des intégrales. Et toute inégalité entre intégrales se vérifie d’abord sur l’ordre des bornes.
+:::
+
+## Question 2 : Encadrer une intégrale sans primitive
+
+::: methode
+On encadre la fonction intégrée par deux fonctions dont on connaît une primitive, puis on intègre l’encadrement (croissance, avec les bornes $0 \le 1$). Pour des inégalités strictes, on utilise le théorème sur les fonctions continues positives d’intégrale nulle.
+:::
+
+::: etape a) Minoration
+Pour $x \in [0\,;1]$, $x - x^2 = x(1 - x) \ge 0$, donc $-x^2 \ge -x$. L’exponentielle étant croissante, $\mathrm{e}^{-x^2} \ge \mathrm{e}^{-x}$.
+:::
+
+::: etape a) Majoration
+Pour tout réel $u$, $\mathrm{e}^u \ge 1 + u$ (chapitre « Techniques fondamentales… »). Avec $u = x^2$ : $\mathrm{e}^{x^2} \ge 1 + x^2 \gt 0$, donc, en passant aux inverses, $\mathrm{e}^{-x^2} \le \frac{1}{1 + x^2}$.
+:::
+
+::: etape b) Intégration de l’encadrement
+On calcule les deux intégrales extrêmes :
+$$
+\begin{aligned}
+\int_0^1 \mathrm{e}^{-x}\,\mathrm{d}x &= \left[-\mathrm{e}^{-x}\right]_0^1 \\
+&= 1 - \frac{1}{\mathrm{e}}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\int_0^1 \frac{\mathrm{d}x}{1 + x^2} &= \big[\operatorname{Arctan} x\big]_0^1 \\
+&= \frac{\pi}{4}
+\end{aligned}
+$$
+Par croissance de l’intégrale, $1 - \frac{1}{\mathrm{e}} \le I \le \frac{\pi}{4}$.
+:::
+
+::: etape b) Inégalités strictes
+Les trois fonctions sont continues sur $[0\,;1]$. La première et la deuxième diffèrent en $x = \frac{1}{2}$, car $\mathrm{e}^{-1/2} \ne \mathrm{e}^{-1/4}$ ; la deuxième et la troisième diffèrent en $x = 1$, car $\frac{1}{\mathrm{e}} \approx 0{,}368 \lt \frac{1}{2}$. D’après la stricte croissance (fonctions continues, comparables, non égales), les deux inégalités sont strictes.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$1 - \frac{1}{\mathrm{e}} \lt I \lt \frac{\pi}{4}$$
+soit $0{,}632 \lt I \lt 0{,}786$. Une valeur approchée plus précise est $I \approx 0{,}746\,8$.
+:::
+
+::: retenir
+Quand on ne connaît pas de primitive, on encadre la fonction intégrée par des fonctions que l’on sait intégrer. Pour une valeur approchée aussi précise que l’on veut, on utilise ensuite les sommes de Riemann ou la méthode des trapèzes.
+:::
+
+## Question 3 : Un point fixe
+
+::: methode
+Un point fixe de $f$ est un zéro de $g : x \mapsto f(x) - x$. On calcule $\int_0^1 g = 0$ : une fonction continue d’intégrale nulle ne peut pas garder un signe strict constant, donc elle s’annule.
+:::
+
+::: etape a) L’intégrale de $g$
+La fonction $g$ est continue sur $[0\,;1]$, et par linéarité :
+$$
+\begin{aligned}
+\int_0^1 g &= \int_0^1 f(t)\,\mathrm{d}t - \int_0^1 t\,\mathrm{d}t \\
+&= \frac{1}{2} - \frac{1}{2} = 0
+\end{aligned}
+$$
+:::
+
+::: etape a) $g$ s’annule
+Supposons que $g$ ne s’annule pas sur $[0\,;1]$. Par le théorème des valeurs intermédiaires, $g$, continue sur un intervalle, garde alors un signe strict constant, par exemple $g \gt 0$. Mais une fonction continue, positive et non nulle a une intégrale strictement positive : contradiction avec $\int_0^1 g = 0$. Le cas $g \lt 0$ se traite en appliquant le même argument à $-g$. Donc $g(c) = 0$ pour un $c \in [0\,;1]$, c’est-à-dire $f(c) = c$.
+
+Variante : par la formule de la moyenne, il existe $c$ tel que $g(c)$ soit égal à la valeur moyenne de $g$, qui est nulle.
+:::
+
+::: etape b) L’exemple
+$\int_0^1 \left(x^2 + \frac{1}{6}\right)\mathrm{d}x = \frac{1}{3} + \frac{1}{6} = \frac{1}{2}$. Les points fixes sont les solutions de $x^2 - x + \frac{1}{6} = 0$, de discriminant $1 - \frac{2}{3} = \frac{1}{3}$ :
+$$c = \frac{1}{2} \pm \frac{\sqrt{3}}{6}$$
+soit environ $0{,}211$ et $0{,}789$, qui sont bien dans $[0\,;1]$.
+:::
+
+::: etape b) La continuité est indispensable
+Soit $f$ égale à $1$ sur $\left[0\,;\frac{1}{2}\right[$ et à $0$ sur $\left[\frac{1}{2}\,;1\right]$ : elle est en escalier et $\int_0^1 f = \frac{1}{2}$. Si $c \lt \frac{1}{2}$, $f(c) = 1 \ne c$ ; si $c \ge \frac{1}{2}$, $f(c) = 0 \ne c$. Cette fonction n’a pas de point fixe.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Il existe $c \in [0\,;1]$ tel que $f(c) = c$. Pour $f(x) = x^2 + \frac{1}{6}$ : $c = \frac{1}{2} \pm \frac{\sqrt{3}}{6}$.
+:::
+
+::: attention
+On ne peut pas conclure « $\int_0^1 g = 0$, donc $g = 0$ » : $g$ n’est pas positive. On obtient seulement que $g$ **s’annule**.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) Faux ($f = 0$, $g = 1$, $a = 1$, $b = 0$). b) Faux ($f = 1$, $a = 1$, $b = 0$). c) Faux ($f(x) = 2x - 1$). d) Vrai. e) Faux ($f = g = x$ : $\frac{1}{3} \ne \frac{1}{4}$).
+2. a) $x^2 \le x$ sur $[0\,;1]$ et $\mathrm{e}^{x^2} \ge 1 + x^2$. b) $1 - \frac{1}{\mathrm{e}} \lt I \lt \frac{\pi}{4}$.
+3. a) $g = f - \mathrm{Id}$ est continue d’intégrale nulle, donc s’annule. b) $c = \frac{1}{2} \pm \frac{\sqrt{3}}{6}$ ; contre-exemple : $f = 1$ sur $\left[0\,;\frac{1}{2}\right[$, $0$ ensuite.
+
+===
+
+=== Découverte - Sommes de Riemann : limites de sommes et d’un produit
+Id: 5732
+Difficulté: easy
+Image: v1_n472_ex5732_1_e3_rectangles.png
+
+Énoncé: <!-- optitab:1 -->
+Déterminer la limite, quand $n \to +\infty$, de chacune des suites suivantes, définies pour $n \ge 1$.
+
+1. $u_n = \displaystyle\sum_{k=1}^{n} \frac{n}{n^2 + k^2}$.
+2. $v_n = \displaystyle\sum_{k=1}^{n} \frac{1}{\sqrt{n^2 + 2kn}}$.
+3. $w_n = \dfrac{1}{n}\left(\dfrac{(2n)!}{n!}\right)^{1/n}$. On remarquera que $\dfrac{(2n)!}{n!} = (n + 1)(n + 2)\cdots(2n)$.
+4. $x_n = \displaystyle\sum_{k=1}^{n} \frac{1}{\sqrt{n^2 + k}}$. Pourquoi la méthode des questions précédentes ne s’applique-t-elle pas directement ?
+5. Interpréter $u_n$ à l’aide de rectangles, et dire si $u_n$ est plus grand ou plus petit que sa limite.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La somme $u_n$
+
+::: methode
+On met $\frac{1}{n}$ en facteur et l’on cherche à écrire chaque terme comme une fonction de $\frac{k}{n}$ : en divisant numérateur et dénominateur par $n^2$.
+:::
+
+::: etape Mise en forme
+Pour $1 \le k \le n$ :
+$$\frac{n}{n^2 + k^2} = \frac{1}{n} \times \frac{1}{1 + \left(\frac{k}{n}\right)^2}$$
+Donc $u_n = \frac{1}{n}\sum_{k=1}^{n} f\left(\frac{k}{n}\right)$, avec $f(t) = \frac{1}{1 + t^2}$, continue sur $[0\,;1]$ : c’est une somme de Riemann de $f$ sur $[0\,;1]$, points à droite.
+:::
+
+::: etape Limite
+$$
+\begin{aligned}
+u_n &\xrightarrow[n \to +\infty]{} \int_0^1 \frac{\mathrm{d}t}{1 + t^2} \\
+&= \operatorname{Arctan} 1 = \frac{\pi}{4}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} u_n = \frac{\pi}{4}$$
+:::
+
+## Question 2 : La somme $v_n$
+
+::: methode
+On fait sortir $n$ de la racine pour faire apparaître $\frac{k}{n}$.
+:::
+
+::: etape Mise en forme
+$\sqrt{n^2 + 2kn} = n\sqrt{1 + 2\frac{k}{n}}$, donc
+$$v_n = \frac{1}{n}\sum_{k=1}^{n} \frac{1}{\sqrt{1 + 2\frac{k}{n}}}$$
+C’est une somme de Riemann de $f : t \mapsto (1 + 2t)^{-1/2}$, continue sur $[0\,;1]$.
+:::
+
+::: etape Limite
+Une primitive de $f$ est $t \mapsto \sqrt{1 + 2t}$, donc
+$$
+\begin{aligned}
+v_n &\longrightarrow \left[\sqrt{1 + 2t}\right]_0^1 \\
+&= \sqrt{3} - 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} v_n = \sqrt{3} - 1 \approx 0{,}732$$
+:::
+
+## Question 3 : Un produit
+
+::: methode
+Un produit devient une somme en passant au logarithme ; on revient ensuite par l’exponentielle, qui est continue.
+:::
+
+::: etape Passage au logarithme
+$w_n \gt 0$, et avec la remarque de l’énoncé :
+$$\ln w_n = -\ln n + \frac{1}{n}\sum_{k=1}^{n} \ln(n + k)$$
+Comme $\ln n = \frac{1}{n}\sum_{k=1}^{n} \ln n$, on regroupe :
+$$
+\begin{aligned}
+\ln w_n &= \frac{1}{n}\sum_{k=1}^{n} \big(\ln(n + k) - \ln n\big) \\
+&= \frac{1}{n}\sum_{k=1}^{n} \ln\left(1 + \frac{k}{n}\right)
+\end{aligned}
+$$
+:::
+
+::: etape Somme de Riemann
+La fonction $t \mapsto \ln(1 + t)$ est continue sur $[0\,;1]$, et $t \mapsto (1 + t)\ln(1 + t) - t$ en est une primitive (on le vérifie en dérivant). Donc
+$$
+\begin{aligned}
+\ln w_n &\longrightarrow \int_0^1 \ln(1 + t)\,\mathrm{d}t \\
+&= 2\ln 2 - 1
+\end{aligned}
+$$
+:::
+
+::: etape Retour à $w_n$
+Par continuité de l’exponentielle :
+$$w_n = \mathrm{e}^{\ln w_n} \longrightarrow \mathrm{e}^{2\ln 2 - 1} = \frac{4}{\mathrm{e}}$$
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} w_n = \frac{4}{\mathrm{e}} \approx 1{,}47$$
+:::
+
+::: retenir
+Pour un produit de $n$ facteurs, on passe au logarithme pour obtenir une somme de Riemann, puis on revient par l’exponentielle.
+:::
+
+## Question 4 : Une somme qui n’est pas de Riemann
+
+::: methode
+Ici $k$ n’est pas multiplié par $n$ sous la racine : en factorisant par $n^2$, on obtient $\frac{1}{n} \times \frac{1}{\sqrt{1 + k/n^2}}$, qui fait intervenir $\frac{k}{n^2}$ et non $\frac{k}{n}$. Il n’y a pas de fonction fixe $f$. Comme tous les termes sont presque égaux, on **encadre**.
+:::
+
+::: etape Encadrement
+Pour $1 \le k \le n$, $n^2 \lt n^2 + k \le n^2 + n$, donc
+$$\frac{1}{\sqrt{n^2 + n}} \le \frac{1}{\sqrt{n^2 + k}} \lt \frac{1}{n}$$
+En sommant ces $n$ inégalités :
+$$\frac{n}{\sqrt{n^2 + n}} \le x_n \lt 1$$
+:::
+
+::: etape Limite
+$\frac{n}{\sqrt{n^2 + n}} = \frac{1}{\sqrt{1 + \frac{1}{n}}} \longrightarrow 1$. Par encadrement, $x_n \longrightarrow 1$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} x_n = 1$$
+:::
+
+::: attention
+Avant d’appliquer le théorème des sommes de Riemann, on vérifie que la somme s’écrit $\frac{1}{n}\sum f\left(\frac{k}{n}\right)$ avec une fonction $f$ **qui ne dépend pas de $n$**. Sinon, on encadre.
+:::
+
+## Question 5 : Interprétation géométrique
+
+::: methode
+$u_n$ est la somme des aires de $n$ rectangles de largeur $\frac{1}{n}$, de hauteurs $f\left(\frac{k}{n}\right)$, prises aux bords droits. Comme $f$ est décroissante sur $[0\,;1]$, ces rectangles sont sous la courbe.
+:::
+
+::: etape Comparaison
+Sur $\left[\frac{k-1}{n}\,;\frac{k}{n}\right]$, $f$ est décroissante, donc $f(t) \ge f\left(\frac{k}{n}\right)$. La fonction $t \mapsto f(t) - f\left(\frac{k}{n}\right)$ est continue, positive, et non nulle (elle vaut $f\left(\frac{k-1}{n}\right) - f\left(\frac{k}{n}\right) \gt 0$ au bord gauche, car $f$ est strictement décroissante) : son intégrale est strictement positive. Donc
+$$\frac{1}{n}f\left(\frac{k}{n}\right) \lt \int_{(k-1)/n}^{k/n} f(t)\,\mathrm{d}t$$
+En sommant pour $k$ de $1$ à $n$ (Chasles) : $u_n \lt \int_0^1 f = \frac{\pi}{4}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout $n \ge 1$, $u_n \lt \frac{\pi}{4}$ : les rectangles sont sous la courbe, et $u_n$ tend vers $\frac{\pi}{4}$ par valeurs inférieures.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_n = \frac{1}{n}\sum \frac{1}{1 + (k/n)^2} \to \frac{\pi}{4}$.
+2. $v_n = \frac{1}{n}\sum \frac{1}{\sqrt{1 + 2k/n}} \to \sqrt{3} - 1$.
+3. $\ln w_n = \frac{1}{n}\sum \ln\left(1 + \frac{k}{n}\right) \to 2\ln 2 - 1$, donc $w_n \to \frac{4}{\mathrm{e}}$.
+4. $\frac{n}{\sqrt{n^2 + n}} \le x_n \lt 1$, donc $x_n \to 1$ (ce n’est pas une somme de Riemann).
+5. Rectangles sous la courbe de $t \mapsto \frac{1}{1 + t^2}$, décroissante : $u_n \lt \frac{\pi}{4}$.
+
+===
+
+=== Découverte - Taylor avec reste intégral : la série exponentielle, réelle puis complexe
+Id: 5733
+Difficulté: easy
+Image: v1_n472_ex5733_1_e4_alternee.png
+
+Énoncé: <!-- optitab:1 -->
+Pour $n \in \mathbb{N}$ et $x$ réel, on note
+$$S_n(x) = \sum_{k=0}^{n} \frac{x^k}{k!}$$
+On rappelle que, pour tout réel $x$ fixé, $\frac{x^n}{n!} \longrightarrow 0$ quand $n \to +\infty$ (croissances comparées des suites).
+
+1. Écrire la formule de Taylor avec reste intégral pour la fonction exponentielle, entre $0$ et $x$, à l’ordre $n$. On note $R_n(x) = \mathrm{e}^x - S_n(x)$.
+2. **Cas $x \ge 0$.** Montrer que $0 \le R_n(x) \le \mathrm{e}^x\dfrac{x^{n+1}}{(n + 1)!}$, et en déduire que $S_n(x) \longrightarrow \mathrm{e}^x$.
+3. **Cas $x \lt 0$.**
+   - a) Montrer que $|R_n(x)| \le \dfrac{|x|^{n+1}}{(n + 1)!}$, et que $R_n(x)$ est non nul, du signe de $(-1)^{n+1}$.
+   - b) En déduire que, pour tout $m \in \mathbb{N}$, $S_{2m+1}(-1) \lt \dfrac{1}{\mathrm{e}} \lt S_{2m}(-1)$. Calculer $S_7(-1)$ et majorer l’erreur commise en approchant $\frac{1}{\mathrm{e}}$ par ce nombre.
+4. **Cas complexe.** On considère $\varphi : t \mapsto \mathrm{e}^{\mathrm{i}t}$, définie sur $\mathbb{R}$ et à valeurs complexes, et l’on veut montrer que, pour tout réel $x$ et tout $n \in \mathbb{N}$ :
+   $$\left|\mathrm{e}^{\mathrm{i}x} - \sum_{k=0}^{n} \frac{(\mathrm{i}x)^k}{k!}\right| \le \frac{|x|^{n+1}}{(n + 1)!}$$
+   - a) Calculer les dérivées successives de $\varphi$, puis démontrer cette inégalité.
+   - b) En déduire que, pour tout réel $x$, $C_m(x) = \displaystyle\sum_{j=0}^{m} \frac{(-1)^j x^{2j}}{(2j)!}$ tend vers $\cos x$ quand $m \to +\infty$.
+   - c) Donner une valeur approchée de $\cos 1$ à l’aide de $C_3(1)$, avec une majoration de l’erreur.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La formule
+
+::: methode
+La fonction exponentielle est de classe $\mathcal{C}^\infty$ et égale à toutes ses dérivées : toutes les dérivées valent $1$ en $0$.
+:::
+
+::: etape Application de la formule
+Avec $a = 0$, $b = x$ et $\exp^{(k)}(0) = 1$ :
+$$
+\begin{aligned}
+\mathrm{e}^x &= \sum_{k=0}^{n} \frac{x^k}{k!} + \int_0^x \frac{(x - t)^n}{n!}\,\mathrm{e}^t\,\mathrm{d}t
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$R_n(x) = \int_0^x \frac{(x - t)^n}{n!}\,\mathrm{e}^t\,\mathrm{d}t$$
+valable pour tout réel $x$ et tout $n \in \mathbb{N}$.
+:::
+
+## Question 2 : Le cas $x \ge 0$
+
+::: methode
+Les bornes sont dans l’ordre croissant : on encadre la fonction intégrée, puis on intègre.
+:::
+
+::: etape Signe et majoration
+Pour $t \in [0\,;x]$ : $(x - t)^n \ge 0$ et $0 \lt \mathrm{e}^t \le \mathrm{e}^x$. Donc
+$$0 \le \frac{(x - t)^n}{n!}\,\mathrm{e}^t \le \mathrm{e}^x\,\frac{(x - t)^n}{n!}$$
+Par positivité et croissance :
+$$
+\begin{aligned}
+0 \le R_n(x) &\le \mathrm{e}^x\int_0^x \frac{(x - t)^n}{n!}\,\mathrm{d}t \\
+&= \mathrm{e}^x\left[-\frac{(x - t)^{n+1}}{(n + 1)!}\right]_0^x \\
+&= \mathrm{e}^x\,\frac{x^{n+1}}{(n + 1)!}
+\end{aligned}
+$$
+:::
+
+::: etape Convergence
+$x$ étant fixé, $\frac{x^{n+1}}{(n + 1)!} \longrightarrow 0$. Par encadrement, $R_n(x) \longrightarrow 0$, c’est-à-dire $S_n(x) \longrightarrow \mathrm{e}^x$.
+:::
+
+::: resultat
+Pour $x \ge 0$ : $0 \le \mathrm{e}^x - S_n(x) \le \mathrm{e}^x\,\dfrac{x^{n+1}}{(n + 1)!}$, et $S_n(x) \longrightarrow \mathrm{e}^x$.
+:::
+
+## Question 3 : Le cas $x \lt 0$
+
+::: methode
+Pour la majoration, l’inégalité de Taylor-Lagrange suffit : sur $[x\,;0]$, la dérivée $(n + 1)$-ième $\mathrm{e}^t$ est majorée par $1$. Pour le signe, on remet les bornes dans l’ordre croissant et l’on étudie le signe de $(x - t)^n$.
+:::
+
+::: etape a) Majoration
+Sur $[x\,;0]$, $\left|\exp^{(n+1)}(t)\right| = \mathrm{e}^t \le 1$. L’inégalité de Taylor-Lagrange, avec $M = 1$, donne
+$$|R_n(x)| \le \frac{|x|^{n+1}}{(n + 1)!}$$
+:::
+
+::: etape a) Signe
+On remet les bornes dans l’ordre : $R_n(x) = -\int_x^0 \frac{(x - t)^n}{n!}\,\mathrm{e}^t\,\mathrm{d}t$. Pour $t \in [x\,;0]$, $x - t \le 0$, donc $(x - t)^n = (-1)^n (t - x)^n$, avec $(t - x)^n \ge 0$. Ainsi
+$$R_n(x) = (-1)^{n+1}J$$
+où $J = \int_x^0 \frac{(t - x)^n}{n!}\,\mathrm{e}^t\,\mathrm{d}t$. La fonction intégrée dans $J$ est continue, positive et non nulle sur $[x\,;0]$ (elle vaut $\frac{(-x)^n}{n!} \gt 0$ en $t = 0$), donc $J \gt 0$.
+:::
+
+::: etape b) Encadrement de $\frac{1}{\mathrm{e}}$
+Avec $x = -1$ : si $n = 2m$ est pair, $R_n(-1) \lt 0$, donc $\frac{1}{\mathrm{e}} \lt S_{2m}(-1)$ ; si $n = 2m + 1$ est impair, $R_n(-1) \gt 0$, donc $\frac{1}{\mathrm{e}} \gt S_{2m+1}(-1)$.
+:::
+
+::: etape b) Calcul de $S_7(-1)$
+Les termes d’indices $0$ et $1$ se compensent, et sur le dénominateur commun $5\,040 = 7!$ :
+$$
+\begin{aligned}
+S_7(-1) &= \frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120} \\
+&\quad + \frac{1}{720} - \frac{1}{5\,040} \\
+&= \frac{1\,854}{5\,040} = \frac{103}{280}
+\end{aligned}
+$$
+soit environ $0{,}367\,857$. L’erreur est au plus $\frac{1}{8!} = \frac{1}{40\,320} \approx 2{,}5 \times 10^{-5}$. Avec $S_6(-1) = \frac{53}{144} \approx 0{,}368\,056$, on obtient $0{,}367\,857 \lt \frac{1}{\mathrm{e}} \lt 0{,}368\,056$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$|R_n(x)| \le \dfrac{|x|^{n+1}}{(n + 1)!}$, de signe $(-1)^{n+1}$. Les sommes $S_n(-1)$ encadrent $\frac{1}{\mathrm{e}}$ alternativement, et $\frac{1}{\mathrm{e}} \approx \frac{103}{280}$ à $2{,}5 \times 10^{-5}$ près.
+:::
+
+::: retenir
+Le reste intégral donne plus que Taylor-Lagrange : son **signe**. Ici, il montre que les sommes $S_n(-1)$ sont alternativement au-dessus et au-dessous de $\frac{1}{\mathrm{e}}$.
+:::
+
+## Question 4 : Le cas complexe
+
+::: methode
+L’inégalité de Taylor-Lagrange vaut pour les fonctions à valeurs complexes (elle vient du reste intégral et de l’inégalité triangulaire). On l’applique à $\varphi$, dont toutes les dérivées sont de module $1$, puis on prend la partie réelle.
+:::
+
+::: etape a) Dérivées et inégalité
+$\varphi$ est de classe $\mathcal{C}^\infty$, avec $\varphi' = \mathrm{i}\varphi$, donc par récurrence $\varphi^{(k)}(t) = \mathrm{i}^k\mathrm{e}^{\mathrm{i}t}$. En particulier $\varphi^{(k)}(0) = \mathrm{i}^k$ et $\left|\varphi^{(n+1)}(t)\right| = 1$ pour tout $t$. L’inégalité de Taylor-Lagrange entre $0$ et $x$, avec $M = 1$, donne l’inégalité demandée, car $\frac{\mathrm{i}^k x^k}{k!} = \frac{(\mathrm{i}x)^k}{k!}$.
+:::
+
+::: etape b) Partie réelle
+Dans $\sum_{k=0}^{n} \frac{(\mathrm{i}x)^k}{k!}$, les termes d’indice impair sont imaginaires purs, et pour $k = 2j$, $\mathrm{i}^{2j} = (-1)^j$. Prenons $n = 2m + 1$ : la partie réelle de la somme est exactement $C_m(x)$. Comme $|\operatorname{Re} z| \le |z|$ :
+$$|\cos x - C_m(x)| \le \frac{|x|^{2m+2}}{(2m + 2)!}$$
+Le majorant tend vers $0$ quand $m \to +\infty$ : $C_m(x) \longrightarrow \cos x$.
+:::
+
+::: etape c) Valeur approchée de $\cos 1$
+$$
+\begin{aligned}
+C_3(1) &= 1 - \frac{1}{2} + \frac{1}{24} - \frac{1}{720} \\
+&= \frac{389}{720} \approx 0{,}540\,278
+\end{aligned}
+$$
+D’après b) avec $m = 3$, l’erreur est au plus $\frac{1}{8!} \approx 2{,}5 \times 10^{-5}$. (On a en fait $\cos 1 \approx 0{,}540\,302$ : l’erreur vaut environ $2{,}45 \times 10^{-5}$, très proche de la majoration.)
+:::
+
+::: resultat
+$$\cos x = \lim_{m \to +\infty} \sum_{j=0}^{m} \frac{(-1)^j x^{2j}}{(2j)!}$$
+et $\cos 1 \approx \frac{389}{720}$ à $2{,}5 \times 10^{-5}$ près.
+:::
+
+::: retenir
+- L’inégalité de Taylor-Lagrange s’applique aux fonctions **à valeurs complexes** ; l’égalité de Taylor-Lagrange, elle, est hors programme et fausse dans ce cas.
+- En appliquant l’inégalité à l’ordre $2m + 1$ plutôt que $2m$, on gagne un ordre gratuitement, car le terme d’indice $2m + 1$ n’a pas de partie réelle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\mathrm{e}^x = S_n(x) + \int_0^x \frac{(x - t)^n}{n!}\,\mathrm{e}^t\,\mathrm{d}t$.
+2. $0 \le R_n(x) \le \mathrm{e}^x\frac{x^{n+1}}{(n + 1)!} \to 0$.
+3. a) Taylor-Lagrange avec $M = 1$ ; $R_n(x) = (-1)^{n+1}J$ avec $J \gt 0$. b) $S_7(-1) = \frac{103}{280} \approx 0{,}367\,857$, erreur au plus $\frac{1}{8!} \approx 2{,}5 \times 10^{-5}$.
+4. a) $\varphi^{(k)}(t) = \mathrm{i}^k\mathrm{e}^{\mathrm{i}t}$, de module $1$. b) Partie réelle à l’ordre $2m + 1$ : $|\cos x - C_m(x)| \le \frac{|x|^{2m+2}}{(2m + 2)!}$. c) $\cos 1 \approx \frac{389}{720} \approx 0{,}540\,28$, erreur au plus $2{,}5 \times 10^{-5}$.
+
+===
+
+=== Entraînement - Continuité uniforme : racine carrée, oscillations et croissance au plus affine
+Id: 5734
+Difficulté: medium
+Image: v1_n472_ex5734_1_e5_sinx2.png
+
+Énoncé: <!-- optitab:1 -->
+1. **La racine carrée.**
+   - a) Montrer que, pour tous réels $x, y \ge 0$, $\left|\sqrt{x} - \sqrt{y}\right| \le \sqrt{|x - y|}$.
+   - b) En déduire que la racine carrée est uniformément continue sur $\left[0\,;+\infty\right[$.
+   - c) Montrer qu’elle n’est pas lipschitzienne sur $[0\,;1]$.
+2. Montrer que $x \mapsto \sin\left(x^2\right)$ n’est pas uniformément continue sur $\mathbb{R}$, bien qu’elle soit continue et bornée.
+3. Soit $f : \mathbb{R} \to \mathbb{R}$ uniformément continue.
+   - a) Montrer qu’il existe $\delta \gt 0$ tel que $|f(x) - f(y)| \le 1$ dès que $|x - y| \le \delta$.
+   - b) Soient $x \gt 0$ et $N = \left\lfloor \frac{x}{\delta} \right\rfloor$. En écrivant $f(x) - f(0)$ comme une somme de $N + 1$ accroissements, montrer que $|f(x) - f(0)| \le \frac{x}{\delta} + 1$. En déduire qu’il existe des réels $A, B \ge 0$ tels que $|f(x)| \le A|x| + B$ pour tout réel $x$.
+   - c) En déduire que l’exponentielle et $x \mapsto x^3$ ne sont pas uniformément continues sur $\mathbb{R}$. La réciproque du résultat de b) est-elle vraie ?
+4. Montrer que $x \mapsto \sin\frac{1}{x}$ est uniformément continue sur $[a\,;1]$ pour tout $a \in \left]0\,;1\right[$, mais pas sur $\left]0\,;1\right]$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La racine carrée
+
+::: methode
+Pour a), on compare les carrés. Pour b), l’inégalité de a) fournit un $\delta$ explicite, qui ne dépend que de $\varepsilon$. Pour c), on montre que les pentes des cordes issues de l’origine ne sont pas bornées.
+:::
+
+::: etape a) L’inégalité
+Par symétrie, on peut supposer $x \ge y \ge 0$. Alors $0 \le \sqrt{x} - \sqrt{y} \le \sqrt{x} + \sqrt{y}$, donc
+$$
+\begin{aligned}
+&\left(\sqrt{x} - \sqrt{y}\right)^2 \\
+&\le \left(\sqrt{x} - \sqrt{y}\right)\left(\sqrt{x} + \sqrt{y}\right) \\
+&= x - y
+\end{aligned}
+$$
+En prenant la racine carrée de ces deux nombres positifs : $\sqrt{x} - \sqrt{y} \le \sqrt{x - y}$.
+:::
+
+::: etape b) Continuité uniforme
+Soit $\varepsilon \gt 0$ et $\delta = \varepsilon^2$. Pour $x, y \ge 0$ tels que $|x - y| \le \delta$, a) donne $\left|\sqrt{x} - \sqrt{y}\right| \le \sqrt{\delta} = \varepsilon$. Le réel $\delta$ ne dépend que de $\varepsilon$ : la racine carrée est uniformément continue sur $\left[0\,;+\infty\right[$.
+:::
+
+::: etape c) Pas lipschitzienne
+Supposons $\left|\sqrt{x} - \sqrt{y}\right| \le K|x - y|$ pour tous $x, y \in [0\,;1]$. Avec $y = 0$ et $x \in \left]0\,;1\right]$ : $\sqrt{x} \le Kx$, soit $\frac{1}{\sqrt{x}} \le K$. C’est faux pour $x \lt \frac{1}{K^2}$ (et pour tout $x$ si $K = 0$) : contradiction.
+:::
+
+::: resultat
+La racine carrée est uniformément continue sur $\left[0\,;+\infty\right[$ (avec $\delta = \varepsilon^2$), mais pas lipschitzienne sur $[0\,;1]$.
+:::
+
+::: retenir
+La continuité uniforme est **strictement plus faible** que la condition de Lipschitz. La racine carrée a une tangente verticale en $0$, mais elle varie d’au plus $\sqrt{\delta}$ sur tout intervalle de longueur $\delta$.
+:::
+
+## Question 2 : Le sinus de $x^2$
+
+::: methode
+On cherche deux suites de points de plus en plus proches dont les images restent éloignées. On choisit $x_n^2 = n\pi$, où le sinus vaut $0$, et $y_n^2 = n\pi + \frac{\pi}{2}$, où il vaut $\pm 1$ : comme la racine carrée croît lentement, $x_n$ et $y_n$ se rapprochent.
+:::
+
+::: etape Les deux suites
+Pour $n \ge 1$, posons $x_n = \sqrt{n\pi}$ et $y_n = \sqrt{n\pi + \frac{\pi}{2}}$. Avec la quantité conjuguée :
+$$
+\begin{aligned}
+y_n - x_n &= \frac{y_n^2 - x_n^2}{y_n + x_n} \\
+&= \frac{\pi/2}{y_n + x_n} \longrightarrow 0
+\end{aligned}
+$$
+:::
+
+::: etape Les images
+$$
+\begin{aligned}
+&\left|\sin\left(y_n^2\right) - \sin\left(x_n^2\right)\right| \\
+&= \left|\sin\left(n\pi + \frac{\pi}{2}\right) - \sin(n\pi)\right| \\
+&= |\cos(n\pi)| = 1
+\end{aligned}
+$$
+La caractérisation séquentielle, avec $\varepsilon = 1$, montre que la fonction n’est pas uniformément continue sur $\mathbb{R}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$x \mapsto \sin\left(x^2\right)$ n’est pas uniformément continue sur $\mathbb{R}$.
+:::
+
+::: attention
+Être bornée ne suffit pas. Ce qui empêche la continuité uniforme, c’est que la fonction oscille de plus en plus vite : sa dérivée $2x\cos\left(x^2\right)$ n’est pas bornée.
+:::
+
+## Question 3 : Croissance au plus affine
+
+::: methode
+Idée : on va de $0$ à $x$ par petits pas de longueur au plus $\delta$. Chaque pas fait varier $f$ d’au plus $1$, et il y a environ $\frac{x}{\delta}$ pas : $f$ croît au plus comme une fonction affine.
+:::
+
+::: etape a) Le réel $\delta$
+C’est la définition de la continuité uniforme, appliquée avec $\varepsilon = 1$.
+:::
+
+::: etape b) Somme d’accroissements
+Comme $N = \left\lfloor \frac{x}{\delta} \right\rfloor$, on a $N\delta \le x \lt (N + 1)\delta$. Posons $t_j = j\delta$ pour $0 \le j \le N$. Par télescopage :
+$$
+\begin{aligned}
+f(x) - f(0) = &\sum_{j=0}^{N-1} \big(f(t_{j+1}) - f(t_j)\big) \\
+&+ \big(f(x) - f(N\delta)\big)
+\end{aligned}
+$$
+Chacun des $N + 1$ termes compare deux points distants d’au plus $\delta$, donc est majoré par $1$ en valeur absolue. Ainsi
+$$|f(x) - f(0)| \le N + 1 \le \frac{x}{\delta} + 1$$
+:::
+
+::: etape b) Majoration sur $\mathbb{R}$
+Pour $x \lt 0$, le même raisonnement avec les points $-j\delta$ donne $|f(x) - f(0)| \le \frac{|x|}{\delta} + 1$. Pour tout réel $x$ :
+$$
+\begin{aligned}
+|f(x)| &\le |f(0)| + |f(x) - f(0)| \\
+&\le \frac{|x|}{\delta} + |f(0)| + 1
+\end{aligned}
+$$
+On peut prendre $A = \frac{1}{\delta}$ et $B = |f(0)| + 1$.
+:::
+
+::: etape c) Deux fonctions qui croissent trop vite
+Si l’exponentielle était uniformément continue, on aurait $0 \lt \mathrm{e}^x \le Ax + B$ pour tout $x \ge 0$. Alors $Ax + B \gt 0$, et le quotient $\frac{\mathrm{e}^x}{Ax + B}$ resterait au plus égal à $1$, ce qui contredit $\frac{\mathrm{e}^x}{Ax + B} \longrightarrow +\infty$ (croissances comparées). De même, $x^3 \le Ax + B$ pour tout $x \ge 0$ contredirait $\frac{x^3}{Ax + B} \longrightarrow +\infty$. La réciproque de b) est fausse : $x \mapsto \sin\left(x^2\right)$ est bornée (donc vérifie b) avec $A = 0$, $B = 1$) sans être uniformément continue (question 2).
+:::
+
+::: resultat
+Une fonction uniformément continue sur $\mathbb{R}$ vérifie $|f(x)| \le A|x| + B$. Donc $\exp$ et $x \mapsto x^3$ ne sont pas uniformément continues sur $\mathbb{R}$ ; la réciproque est fausse.
+:::
+
+## Question 4 : Le sinus de $\frac{1}{x}$
+
+::: methode
+Sur un segment, le théorème de Heine s’applique directement. Sur $\left]0\,;1\right]$, on cherche deux suites qui tendent vers $0$, le point où les oscillations s’accumulent.
+:::
+
+::: etape Sur $[a\,;1]$
+La fonction $x \mapsto \sin\frac{1}{x}$ est continue sur le **segment** $[a\,;1]$, car $a \gt 0$ : d’après le théorème de Heine, elle y est uniformément continue. (Elle y est même lipschitzienne : sa dérivée $-\frac{1}{x^2}\cos\frac{1}{x}$ est bornée par $\frac{1}{a^2}$.)
+:::
+
+::: etape Sur $\left]0\,;1\right]$
+Posons $x_n = \frac{1}{2n\pi}$ et $y_n = \frac{1}{2n\pi + \pi/2}$ pour $n \ge 1$ : ce sont des points de $\left]0\,;1\right]$, et $x_n - y_n \longrightarrow 0$. Mais $\sin\frac{1}{x_n} = 0$ et $\sin\frac{1}{y_n} = 1$ : la caractérisation séquentielle, avec $\varepsilon = 1$, montre que la fonction n’est pas uniformément continue sur $\left]0\,;1\right]$.
+:::
+
+::: resultat
+Uniformément continue sur chaque $[a\,;1]$, $a \gt 0$ ; pas sur $\left]0\,;1\right]$.
+:::
+
+::: attention
+Le théorème de Heine exige un **segment**. Ici l’intervalle $\left]0\,;1\right]$ est borné mais pas fermé : les oscillations s’accumulent en $0$, point qui n’appartient pas à l’intervalle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\left(\sqrt{x} - \sqrt{y}\right)^2 \le x - y$ pour $x \ge y \ge 0$. b) $\delta = \varepsilon^2$ convient partout. c) $\frac{\sqrt{x}}{x} = \frac{1}{\sqrt{x}}$ n’est pas borné sur $\left]0\,;1\right]$.
+2. $x_n = \sqrt{n\pi}$, $y_n = \sqrt{n\pi + \pi/2}$ : $y_n - x_n \to 0$ et l’écart des images vaut $1$.
+3. a) Définition avec $\varepsilon = 1$. b) $|f(x)| \le \frac{|x|}{\delta} + |f(0)| + 1$. c) $\frac{\mathrm{e}^x}{Ax + B} \to +\infty$ et $\frac{x^3}{Ax + B} \to +\infty$ ; réciproque fausse : $\sin\left(x^2\right)$.
+4. Heine sur $[a\,;1]$ ; $x_n = \frac{1}{2n\pi}$, $y_n = \frac{1}{2n\pi + \pi/2}$ sur $\left]0\,;1\right]$.
+
+===
+
+=== Entraînement - Fonctions périodiques : intégrale sur une période, moyenne à l’infini et primitives
+Id: 5737
+Difficulté: medium
+Image: v1_n472_ex5737_1_e8_abs_sin.png,v1_n472_ex5737_2_e8_moyenne.png,v1_n472_ex5737_3_e8_primitive.png
+
+Énoncé: <!-- optitab:1 -->
+La figure représente la fonction $t \mapsto |\sin t|$.
+
+[IMAGE_1]
+
+1. Calculer $\int_0^{\pi} |\sin t|\,\mathrm{d}t$, puis $\int_0^{n\pi} |\sin t|\,\mathrm{d}t$ pour $n \in \mathbb{N}$.
+2. Pour $x \gt 0$, on pose $M(x) = \dfrac{1}{x}\displaystyle\int_0^x |\sin t|\,\mathrm{d}t$. Montrer que $M(x) \longrightarrow \frac{2}{\pi}$ quand $x \to +\infty$. Interpréter.
+3. **Généralisation.** Soient $T \gt 0$ et $f : \mathbb{R} \to \mathbb{R}$ continue et $T$-périodique ; on note $\mu = \frac{1}{T}\int_0^T f$ sa valeur moyenne sur une période. Montrer que $\frac{1}{x}\int_0^x f(t)\,\mathrm{d}t \longrightarrow \mu$ quand $x \to +\infty$.
+4. **Primitives.** On garde $f$, $T$, $\mu$, et l’on pose $F(x) = \int_0^x f(t)\,\mathrm{d}t$.
+   - a) Montrer que $F(x + T) - F(x) = T\mu$ pour tout réel $x$. En déduire que $F$ est $T$-périodique si et seulement si $\mu = 0$, et que, dans tous les cas, $x \mapsto F(x) - \mu x$ est $T$-périodique.
+   - b) Montrer, sans calculer de primitive, que les primitives de $t \mapsto \dfrac{\sin t}{2 + \cos t}$ sont $2\pi$-périodiques. Vérifier avec une primitive explicite.
+   - c) Décrire, à l’aide de a), l’allure de la courbe de $x \mapsto \int_0^x |\sin t|\,\mathrm{d}t$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Intégrales sur des périodes
+
+::: methode
+Sur $[0\,;\pi]$, le sinus est positif, donc $|\sin t| = \sin t$. Ensuite, $|\sin|$ est $\pi$-périodique : la relation de Chasles et l’invariance de l’intégrale sur une période ramènent tout à $[0\,;\pi]$.
+:::
+
+::: etape Sur une période
+$$\int_0^{\pi} |\sin t|\,\mathrm{d}t = \big[-\cos t\big]_0^{\pi} = 2$$
+:::
+
+::: etape Sur $n$ périodes
+$|\sin(t + \pi)| = |-\sin t| = |\sin t|$ : la fonction $|\sin|$ est continue et $\pi$-périodique. Par Chasles, puis invariance de l’intégrale sur une période :
+$$
+\begin{aligned}
+&\int_0^{n\pi} |\sin t|\,\mathrm{d}t \\
+&= \sum_{k=0}^{n-1} \int_{k\pi}^{(k+1)\pi} |\sin t|\,\mathrm{d}t \\
+&= \sum_{k=0}^{n-1} 2 = 2n
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\int_0^{\pi} |\sin t|\,\mathrm{d}t = 2$ et $\int_0^{n\pi} |\sin t|\,\mathrm{d}t = 2n$.
+:::
+
+## Question 2 : Moyenne sur un long intervalle
+
+::: methode
+On coince $x$ entre deux multiples consécutifs de la période, $n\pi \le x \lt (n + 1)\pi$ avec $n = \left\lfloor \frac{x}{\pi} \right\rfloor$, et l’on encadre numérateur et dénominateur de $M(x)$.
+:::
+
+::: etape Encadrement
+Soit $x \ge \pi$ et $n = \left\lfloor \frac{x}{\pi} \right\rfloor \ge 1$. La fonction intégrée étant positive, $x \mapsto \int_0^x |\sin t|\,\mathrm{d}t$ est croissante, donc, d’après la question 1 :
+$$2n \le \int_0^x |\sin t|\,\mathrm{d}t \le 2(n + 1)$$
+Comme $n\pi \le x \lt (n + 1)\pi$, on a $\frac{1}{(n + 1)\pi} \lt \frac{1}{x} \le \frac{1}{n\pi}$, d’où
+$$\frac{2n}{(n + 1)\pi} \le M(x) \le \frac{2(n + 1)}{n\pi}$$
+:::
+
+::: etape Limite
+Quand $x \to +\infty$, $n \to +\infty$, et les deux bornes tendent vers $\frac{2}{\pi}$. Par encadrement, $M(x) \longrightarrow \frac{2}{\pi}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$M(x) \longrightarrow \dfrac{2}{\pi} \approx 0{,}64$ : sur un long intervalle, la moyenne de $|\sin|$ est sa moyenne sur une période. En électricité, c’est la valeur moyenne d’une tension sinusoïdale d’amplitude $1$ après redressement.
+:::
+
+## Question 3 : Le cas général
+
+::: methode
+Même idée : $\int_0^x f$ vaut $n$ fois l’intégrale sur une période, plus un reste borné. On divise par $x$.
+:::
+
+::: etape Découpage
+$f$ est continue sur le segment $[0\,;T]$, donc bornée : $|f| \le K$ sur $[0\,;T]$, donc sur $\mathbb{R}$ par périodicité. Pour $x \ge T$, soit $n = \left\lfloor \frac{x}{T} \right\rfloor$. Comme à la question 1, $\int_0^{nT} f = n\int_0^T f = nT\mu$, et
+$$\left|\int_{nT}^{x} f\right| \le (x - nT)K \le TK$$
+:::
+
+::: etape Passage à la limite
+$$\frac{1}{x}\int_0^x f = \frac{nT}{x}\,\mu + \frac{1}{x}\int_{nT}^{x} f$$
+Comme $x - T \lt nT \le x$, on a $\frac{nT}{x} \longrightarrow 1$ ; et le second terme est majoré en valeur absolue par $\frac{TK}{x} \longrightarrow 0$.
+:::
+
+::: resultat
+$$\frac{1}{x}\int_0^x f(t)\,\mathrm{d}t \xrightarrow[x \to +\infty]{} \frac{1}{T}\int_0^T f$$
+:::
+
+## Question 4 : Primitives d’une fonction périodique
+
+::: methode
+L’accroissement de $F$ sur une période est l’intégrale de $f$ sur une période : il ne dépend pas de $x$. Une primitive est donc « une droite de pente $\mu$, plus une fonction périodique ».
+:::
+
+::: etape a) Accroissement sur une période
+Par Chasles, puis invariance de l’intégrale sur une période :
+$$
+\begin{aligned}
+F(x + T) - F(x) &= \int_x^{x+T} f \\
+&= \int_0^T f = T\mu
+\end{aligned}
+$$
+Donc $F$ est $T$-périodique si et seulement si $\mu = 0$. Pour $P(x) = F(x) - \mu x$ :
+$$
+\begin{aligned}
+P(x + T) - P(x) &= T\mu - \mu T = 0
+\end{aligned}
+$$
+:::
+
+::: etape b) Une primitive périodique sans calcul
+La fonction $g : t \mapsto \frac{\sin t}{2 + \cos t}$ est continue ($2 + \cos t \ge 1$), $2\pi$-périodique et impaire. Par périodicité, puis imparité :
+$$\int_0^{2\pi} g = \int_{-\pi}^{\pi} g = 0$$
+Sa valeur moyenne est nulle : d’après a), $x \mapsto \int_0^x g$ est $2\pi$-périodique, ainsi que toutes les primitives de $g$, qui en diffèrent d’une constante. Vérification : $g = -\frac{u'}{u}$ avec $u = 2 + \cos$, donc $x \mapsto -\ln(2 + \cos x)$ est une primitive, visiblement $2\pi$-périodique.
+:::
+
+::: etape c) La primitive de $|\sin|$
+Ici $T = \pi$ et $\mu = \frac{2}{\pi}$. D’après a), $\int_0^x |\sin t|\,\mathrm{d}t = \frac{2x}{\pi} + P(x)$, où $P$ est continue et $\pi$-périodique, donc bornée : la courbe ondule autour de la droite d’équation $y = \frac{2x}{\pi}$, en restant à distance bornée. Sur $[0\,;\pi]$, $P(x) = 1 - \cos x - \frac{2x}{\pi}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$F(x + T) - F(x) = T\mu$ ; $F$ est périodique si et seulement si $\mu = 0$ ; $F(x) - \mu x$ est toujours $T$-périodique.
+:::
+
+::: retenir
+Une primitive d’une fonction $T$-périodique est la somme d’une fonction linéaire, de pente la valeur moyenne $\mu$, et d’une fonction $T$-périodique. Elle n’est périodique que si $\mu = 0$, ce qui arrive en particulier pour une fonction impaire.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2$, puis $2n$.
+2. $\frac{2n}{(n + 1)\pi} \le M(x) \le \frac{2(n + 1)}{n\pi}$ avec $n = \lfloor x/\pi \rfloor$ : $M(x) \to \frac{2}{\pi}$.
+3. $\int_0^x f = nT\mu + \int_{nT}^{x} f$, reste borné par $TK$ : la moyenne tend vers $\mu$.
+4. a) $F(x + T) - F(x) = T\mu$. b) $g$ impaire et $2\pi$-périodique : $\mu = 0$ ; primitive $-\ln(2 + \cos x)$. c) $\int_0^x |\sin| = \frac{2x}{\pi} + P(x)$, $P$ $\pi$-périodique.
+
+===
+
+=== Entraînement - Inégalité de Cauchy-Schwarz intégrale : trinôme, cas d’égalité, applications
+Id: 5735
+Difficulté: medium
+Image: v1_n472_ex5735_1_e6_trinome.png
+
+Énoncé: <!-- optitab:1 -->
+Soient $a \lt b$ deux réels et $f$, $g$ deux fonctions **continues** sur $[a\,;b]$, à valeurs réelles.
+
+1. Pour $\lambda$ réel, on pose $P(\lambda) = \int_a^b (f + \lambda g)^2$.
+   - a) Développer $P(\lambda)$ et montrer que $P(\lambda) \ge 0$ pour tout réel $\lambda$.
+   - b) En déduire l’**inégalité de Cauchy-Schwarz** : $\left(\int_a^b fg\right)^2 \le \int_a^b f^2 \times \int_a^b g^2$. On distinguera les cas $\int_a^b g^2 = 0$ et $\int_a^b g^2 \gt 0$.
+2. **Cas d’égalité.** Montrer qu’il y a égalité si et seulement si $f$ et $g$ sont **colinéaires**, c’est-à-dire s’il existe deux réels $\alpha$ et $\beta$, non tous deux nuls, tels que $\alpha f + \beta g = 0$.
+3. Soit $h$ continue sur $[a\,;b]$, à valeurs strictement positives. Montrer que
+   $$\int_a^b h \times \int_a^b \frac{1}{h} \ge (b - a)^2$$
+   avec égalité si et seulement si $h$ est constante. Vérifier sur $h(t) = t$, avec $[a\,;b] = [1\,;2]$.
+4. Soit $f$ de classe $\mathcal{C}^1$ sur $[0\,;1]$ telle que $f(0) = 0$.
+   - a) Montrer que, pour tout $x \in [0\,;1]$, $f(x)^2 \le x\int_0^1 f'^2$.
+   - b) En déduire que $\int_0^1 f^2 \le \frac{1}{2}\int_0^1 f'^2$. Vérifier sur $f(x) = x$ et sur $f(x) = \sin\frac{\pi x}{2}$, puis montrer que l’hypothèse $f(0) = 0$ est indispensable.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L’inégalité de Cauchy-Schwarz
+
+::: methode
+L’intégrale d’un carré est positive ; en la développant, on obtient un polynôme de degré au plus $2$ en $\lambda$ qui ne prend que des valeurs positives. Un trinôme de signe constant n’a pas deux racines distinctes : son discriminant est négatif ou nul.
+:::
+
+::: etape a) Développement
+On note $A = \int_a^b f^2$, $B = \int_a^b fg$ et $C = \int_a^b g^2$. Comme $(f + \lambda g)^2 = f^2 + 2\lambda fg + \lambda^2 g^2$, la linéarité donne
+$$P(\lambda) = A + 2\lambda B + \lambda^2 C$$
+La fonction $(f + \lambda g)^2$ est continue et positive, et $a \lt b$ : par positivité, $P(\lambda) \ge 0$.
+:::
+
+::: etape b) Cas $C = 0$
+$g^2$ est continue, positive, d’intégrale nulle : d’après le cours, $g = 0$. Alors $B = 0$, et l’inégalité s’écrit $0 \le A \times 0$ : elle est vraie.
+:::
+
+::: etape b) Cas $C \gt 0$
+$P$ est un trinôme du second degré qui ne prend que des valeurs positives. S’il avait deux racines réelles distinctes, il serait strictement négatif entre elles : son discriminant est donc négatif ou nul,
+$$4B^2 - 4AC \le 0$$
+c’est-à-dire $B^2 \le AC$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$\left(\int_a^b fg\right)^2 \le \int_a^b f^2 \times \int_a^b g^2$$
+:::
+
+## Question 2 : Le cas d’égalité
+
+::: methode
+L’égalité correspond à un discriminant nul, donc à une racine double $\lambda_0$ du trinôme : $P(\lambda_0) = \int_a^b (f + \lambda_0 g)^2 = 0$, et la continuité force $f + \lambda_0 g = 0$.
+:::
+
+::: etape Si $f$ et $g$ sont colinéaires
+Soit $\alpha f + \beta g = 0$, avec $(\alpha, \beta) \ne (0, 0)$. Si $\beta \ne 0$, alors $g = \mu f$ avec $\mu = -\frac{\alpha}{\beta}$, donc $B = \mu A$ et $C = \mu^2 A$, d’où $B^2 = \mu^2A^2 = AC$. Si $\beta = 0$, alors $\alpha \ne 0$ et $f = 0$, donc $A = B = 0$ : égalité aussi.
+:::
+
+::: etape Si l’égalité a lieu
+- Si $C = 0$, alors $g = 0$ (question 1) : $0 \times f + 1 \times g = 0$, et $f$, $g$ sont colinéaires.
+- Si $C \gt 0$, le discriminant est nul : $P$ a une racine double $\lambda_0 = -\frac{B}{C}$, et $\int_a^b (f + \lambda_0 g)^2 = P(\lambda_0) = 0$. La fonction $(f + \lambda_0 g)^2$ est continue, positive, d’intégrale nulle : elle est nulle, donc $1 \times f + \lambda_0 g = 0$.
+:::
+
+::: resultat
+Égalité si et seulement si $f$ et $g$ sont colinéaires.
+:::
+
+::: attention
+La continuité est indispensable pour le cas d’égalité : pour des fonctions seulement continues par morceaux, $f + \lambda_0 g$ pourrait être non nulle en un nombre fini de points.
+:::
+
+## Question 3 : Une inégalité entre $\int h$ et $\int \frac{1}{h}$
+
+::: methode
+On choisit $f$ et $g$ de sorte que le produit $fg$ soit constant : $f = \sqrt{h}$ et $g = \frac{1}{\sqrt{h}}$, continues car $h \gt 0$.
+:::
+
+::: etape L’inégalité
+Avec $f = \sqrt{h}$ et $g = \frac{1}{\sqrt{h}}$ : $fg = 1$, $f^2 = h$, $g^2 = \frac{1}{h}$. L’inégalité de Cauchy-Schwarz donne
+$$
+\begin{aligned}
+(b - a)^2 &= \left(\int_a^b 1\right)^2 \\
+&\le \int_a^b h \times \int_a^b \frac{1}{h}
+\end{aligned}
+$$
+:::
+
+::: etape Le cas d’égalité
+D’après la question 2, il y a égalité si et seulement si $\alpha\sqrt{h} + \frac{\beta}{\sqrt{h}} = 0$ pour des réels $\alpha$, $\beta$ non tous deux nuls, c’est-à-dire $\alpha h + \beta = 0$. Si $\alpha = 0$, alors $\beta = 0$ : impossible. Donc $\alpha \ne 0$ et $h = -\frac{\beta}{\alpha}$ est constante. Réciproquement, si $h = c \gt 0$ est constante, le produit vaut $c(b - a) \times \frac{b - a}{c} = (b - a)^2$.
+:::
+
+::: etape Vérification
+Pour $h(t) = t$ sur $[1\,;2]$ :
+$$
+\begin{aligned}
+\int_1^2 t\,\mathrm{d}t \times \int_1^2 \frac{\mathrm{d}t}{t} &= \frac{3}{2}\ln 2 \\
+&\approx 1{,}040 \gt 1
+\end{aligned}
+$$
+L’inégalité est stricte, car $h$ n’est pas constante.
+:::
+
+::: resultat
+$\int_a^b h \times \int_a^b \frac{1}{h} \ge (b - a)^2$, avec égalité si et seulement si $h$ est constante.
+:::
+
+## Question 4 : Contrôler $f$ par sa dérivée
+
+::: methode
+Comme $f(0) = 0$, le théorème fondamental donne $f(x) = \int_0^x f'(t)\,\mathrm{d}t$. On applique Cauchy-Schwarz sur $[0\,;x]$ aux fonctions $1$ et $f'$, puis on intègre l’inégalité obtenue.
+:::
+
+::: etape a) Majoration de $f(x)^2$
+Pour $x = 0$, l’inégalité s’écrit $0 \le 0$. Pour $x \in \left]0\,;1\right]$, $f$ étant de classe $\mathcal{C}^1$ :
+$$
+\begin{aligned}
+f(x) &= f(0) + \int_0^x f'(t)\,\mathrm{d}t \\
+&= \int_0^x 1 \times f'(t)\,\mathrm{d}t
+\end{aligned}
+$$
+Par Cauchy-Schwarz sur $[0\,;x]$, puis positivité de $\int_x^1 f'^2$ :
+$$
+\begin{aligned}
+f(x)^2 &\le \int_0^x 1^2 \times \int_0^x f'^2 \\
+&= x\int_0^x f'^2 \le x\int_0^1 f'^2
+\end{aligned}
+$$
+:::
+
+::: etape b) Intégration
+On intègre l’inégalité de a) sur $[0\,;1]$ (croissance) :
+$$
+\begin{aligned}
+\int_0^1 f(x)^2\,\mathrm{d}x &\le \int_0^1 x\,\mathrm{d}x \times \int_0^1 f'^2 \\
+&= \frac{1}{2}\int_0^1 f'^2
+\end{aligned}
+$$
+:::
+
+::: etape b) Vérifications
+- Pour $f(x) = x$ : $\int_0^1 x^2\,\mathrm{d}x = \frac{1}{3}$ et $\frac{1}{2}\int_0^1 1 = \frac{1}{2}$.
+- Pour $f(x) = \sin\frac{\pi x}{2}$ : $\int_0^1 \sin^2\frac{\pi x}{2}\,\mathrm{d}x = \frac{1}{2}$, et $f'(x) = \frac{\pi}{2}\cos\frac{\pi x}{2}$ donne $\frac{1}{2}\int_0^1 f'^2 = \frac{\pi^2}{16} \approx 0{,}617$.
+- Sans l’hypothèse $f(0) = 0$, c’est faux : pour $f = 1$, $\int_0^1 f^2 = 1$ alors que $\int_0^1 f'^2 = 0$.
+:::
+
+::: resultat
+$$\int_0^1 f^2 \le \frac{1}{2}\int_0^1 f'^2$$
+pour toute $f$ de classe $\mathcal{C}^1$ sur $[0\,;1]$ telle que $f(0) = 0$.
+:::
+
+::: retenir
+L’inégalité de Cauchy-Schwarz est l’outil pour majorer l’intégrale d’un produit. Elle sera généralisée à tout produit scalaire dans le chapitre « Espaces préhilbertiens réels » ; la preuve par le trinôme y sera la même.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $P(\lambda) = A + 2\lambda B + \lambda^2C \ge 0$. b) Si $C = 0$, $g = 0$ ; sinon discriminant $4B^2 - 4AC \le 0$.
+2. Égalité si et seulement si $f$ et $g$ sont colinéaires (racine double $\lambda_0$ et $f + \lambda_0 g = 0$).
+3. Cauchy-Schwarz avec $\sqrt{h}$ et $\frac{1}{\sqrt{h}}$ ; égalité si et seulement si $h$ est constante ; $\frac{3}{2}\ln 2 \approx 1{,}040 \ge 1$.
+4. a) $f(x)^2 = \left(\int_0^x f'\right)^2 \le x\int_0^1 f'^2$. b) On intègre : $\int_0^1 f^2 \le \frac{1}{2}\int_0^1 f'^2$ ; contre-exemple $f = 1$ sans $f(0) = 0$.
+
+===
+
+=== Entraînement - Une fonction définie par une intégrale à bornes variables, sans primitive explicite
+Id: 5736
+Difficulté: medium
+Image: v1_n472_ex5736_1_e7_integrande.png,v1_n472_ex5736_2_e7_G.png
+
+Énoncé: <!-- optitab:1 -->
+On pose, lorsque cela a un sens,
+$$G(x) = \int_x^{x^2} \frac{\mathrm{d}t}{\ln t}$$
+La figure représente la fonction $t \mapsto \frac{1}{\ln t}$ ; on ne connaît pas de primitive usuelle de cette fonction.
+
+[IMAGE_1]
+
+1. Montrer que $G$ est définie sur $D = \left]0\,;1\right[ \cup \left]1\,;+\infty\right[$.
+2. Justifier que $G$ est dérivable sur $D$, avec $G'(x) = \dfrac{x - 1}{\ln x}$. En déduire les variations de $G$ sur chacun des deux intervalles.
+3. **Limite en $1$.**
+   - a) En écrivant $\dfrac{1}{\ln t} = t \times \dfrac{1}{t\ln t}$, montrer que $x\ln 2 \le G(x) \le x^2\ln 2$ pour $x \gt 1$, et que $x^2\ln 2 \le G(x) \le x\ln 2$ pour $0 \lt x \lt 1$.
+   - b) En déduire que $G$ se prolonge par continuité en $1$, et préciser la valeur $G(1)$.
+4. Montrer que la fonction ainsi prolongée est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$ et donner $G'(1)$.
+5. Étudier les limites de $G$ en $0^+$ et en $+\infty$, puis celle de $\frac{G(x)}{x}$ en $+\infty$. Interpréter.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Ensemble de définition
+
+::: methode
+La fonction $t \mapsto \frac{1}{\ln t}$ est continue sur $\left]0\,;1\right[$ et sur $\left]1\,;+\infty\right[$, mais n’est définie ni en $1$, ni pour $t \le 0$. Il faut donc que **tout** le segment d’extrémités $x$ et $x^2$ soit inclus dans l’un de ces deux intervalles.
+:::
+
+::: etape Les deux cas favorables
+- Si $x \gt 1$, alors $x^2 \gt x \gt 1$ : le segment $\left[x\,;x^2\right]$ est inclus dans $\left]1\,;+\infty\right[$.
+- Si $0 \lt x \lt 1$, alors $0 \lt x^2 \lt x \lt 1$ : le segment $\left[x^2\,;x\right]$ est inclus dans $\left]0\,;1\right[$. Les bornes de l’intégrale sont alors dans l’ordre décroissant.
+:::
+
+::: etape Les autres valeurs
+Si $x \le 0$, la borne $x$ n’est pas dans le domaine du logarithme ; si $x = 1$, le segment est réduit au point $1$, où $\frac{1}{\ln t}$ n’est pas définie.
+:::
+
+::: resultat
+$G$ est définie sur $D = \left]0\,;1\right[ \cup \left]1\,;+\infty\right[$.
+:::
+
+## Question 2 : Dérivée et variations
+
+::: methode
+On ne connaît pas de primitive explicite, mais il en **existe** une sur chaque intervalle, car la fonction est continue : on écrit $G(x) = F(x^2) - F(x)$ et l’on dérive la composée.
+:::
+
+::: etape Dérivée
+Soit $J$ l’un des intervalles $\left]0\,;1\right[$ ou $\left]1\,;+\infty\right[$, et $F$ une primitive de $t \mapsto \frac{1}{\ln t}$ sur $J$ (théorème fondamental). Pour $x \in J$, on a aussi $x^2 \in J$, et $G(x) = F(x^2) - F(x)$. Donc $G$ est dérivable sur $J$, et
+$$
+\begin{aligned}
+G'(x) &= 2x\,F'(x^2) - F'(x) \\
+&= \frac{2x}{\ln(x^2)} - \frac{1}{\ln x} \\
+&= \frac{2x}{2\ln x} - \frac{1}{\ln x} = \frac{x - 1}{\ln x}
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Pour $x \gt 1$, $x - 1 \gt 0$ et $\ln x \gt 0$ ; pour $0 \lt x \lt 1$, les deux sont négatifs. Dans les deux cas, $G'(x) \gt 0$.
+:::
+
+::: resultat
+$G'(x) = \dfrac{x - 1}{\ln x} \gt 0$ : $G$ est strictement croissante sur $\left]0\,;1\right[$ et sur $\left]1\,;+\infty\right[$.
+:::
+
+## Question 3 : Limite en $1$
+
+::: methode
+La fonction $t \mapsto \frac{1}{t\ln t}$ a une primitive explicite, $t \mapsto \ln|\ln t|$ ; le facteur restant $t$ est encadré par $x$ et $x^2$. Attention à l’ordre des bornes quand $x \lt 1$.
+:::
+
+::: etape a) Une intégrale explicite
+Sur $\left]0\,;1\right[$ et sur $\left]1\,;+\infty\right[$, $\left(\ln|\ln t|\right)' = \frac{1/t}{\ln t} = \frac{1}{t\ln t}$. Donc, pour $x \in D$ :
+$$
+\begin{aligned}
+\int_x^{x^2} \frac{\mathrm{d}t}{t\ln t} &= \ln|2\ln x| - \ln|\ln x| \\
+&= \ln 2
+\end{aligned}
+$$
+:::
+
+::: etape a) Cas $x \gt 1$
+Sur $\left[x\,;x^2\right]$, $\frac{1}{t\ln t} \gt 0$ et $x \le t \le x^2$, donc $\frac{x}{t\ln t} \le \frac{t}{t\ln t} \le \frac{x^2}{t\ln t}$. Les bornes sont dans l’ordre croissant : par croissance de l’intégrale,
+$$x\ln 2 \le G(x) \le x^2\ln 2$$
+:::
+
+::: etape a) Cas $0 \lt x \lt 1$
+On remet les bornes dans l’ordre : $G(x) = \int_{x^2}^{x} t \times \left(-\frac{1}{t\ln t}\right)\mathrm{d}t$, où $-\frac{1}{t\ln t} \gt 0$ sur $\left[x^2\,;x\right]$, et $x^2 \le t \le x$. De plus, $\int_{x^2}^{x} \left(-\frac{1}{t\ln t}\right)\mathrm{d}t = \int_x^{x^2} \frac{\mathrm{d}t}{t\ln t} = \ln 2$. Par croissance :
+$$x^2\ln 2 \le G(x) \le x\ln 2$$
+:::
+
+::: etape b) Prolongement
+Quand $x \to 1$, les deux bornes $x\ln 2$ et $x^2\ln 2$ tendent vers $\ln 2$, d’un côté comme de l’autre. Par encadrement, $G(x) \longrightarrow \ln 2$ : on prolonge $G$ par continuité en posant $G(1) = \ln 2$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$G$ se prolonge par continuité en $1$, avec $G(1) = \ln 2$.
+:::
+
+::: attention
+Pour $0 \lt x \lt 1$, on a $x^2 \lt x$ : l’intégrale $\int_x^{x^2}$ a ses bornes dans l’ordre décroissant. Encadrer sans les remettre dans l’ordre donnerait des inégalités fausses.
+:::
+
+## Question 4 : Classe $\mathcal{C}^1$
+
+::: methode
+Théorème de la limite de la dérivée (chapitre « Fonctions d’une variable réelle… ») : $G$ est continue en $1$, de classe $\mathcal{C}^1$ de part et d’autre, et $G'$ a une limite en $1$.
+:::
+
+::: etape Limite de la dérivée
+Le taux d’accroissement $\frac{\ln x - \ln 1}{x - 1}$ tend vers $\ln'(1) = 1$ quand $x \to 1$ ; son inverse $G'(x) = \frac{x - 1}{\ln x}$ tend donc vers $1$. Comme $G$ est continue sur $\left]0\,;+\infty\right[$ et de classe $\mathcal{C}^1$ sur $\left]0\,;1\right[$ et $\left]1\,;+\infty\right[$, $G$ est dérivable en $1$, avec $G'(1) = 1$, et $G'$ est continue en $1$.
+:::
+
+::: resultat
+$G$ prolongée est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$, et $G'(1) = 1$.
+:::
+
+## Question 5 : Comportement aux bornes
+
+::: methode
+Les encadrements de la question 3 donnent directement les limites. Pour $\frac{G(x)}{x}$, on minore plus finement la fonction intégrée sur $\left[x\,;x^2\right]$.
+:::
+
+::: etape En $0^+$
+Pour $0 \lt x \lt 1$, $0 \lt x^2\ln 2 \le G(x) \le x\ln 2$ : $G(x) \longrightarrow 0$.
+:::
+
+::: etape En $+\infty$
+Pour $x \gt 1$, $G(x) \ge x\ln 2$ : $G(x) \longrightarrow +\infty$.
+:::
+
+::: etape Le quotient $\frac{G(x)}{x}$
+Pour $x \gt 1$ et $t \in \left[x\,;x^2\right]$, $0 \lt \ln t \le \ln(x^2) = 2\ln x$, donc $\frac{1}{\ln t} \ge \frac{1}{2\ln x}$. Par croissance :
+$$G(x) \ge \frac{x^2 - x}{2\ln x}$$
+donc $\frac{G(x)}{x} \ge \frac{x - 1}{2\ln x} \longrightarrow +\infty$ (croissances comparées).
+:::
+
+::: resultat
+$G(x) \longrightarrow 0$ en $0^+$ ; $G(x) \longrightarrow +\infty$ et $\frac{G(x)}{x} \longrightarrow +\infty$ en $+\infty$ : la courbe a une branche parabolique de direction l’axe des ordonnées.
+:::
+
+::: retenir
+Pour étudier une fonction définie par une intégrale à bornes variables, on ne calcule pas l’intégrale : la dérivée vient du théorème fondamental, les limites d’un **encadrement** de la fonction intégrée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Pour $x \gt 1$, $\left[x\,;x^2\right] \subset \left]1\,;+\infty\right[$ ; pour $0 \lt x \lt 1$, $\left[x^2\,;x\right] \subset \left]0\,;1\right[$.
+2. $G(x) = F(x^2) - F(x)$, $G'(x) = \frac{x - 1}{\ln x} \gt 0$ : $G$ croissante sur chaque intervalle.
+3. a) $\int_x^{x^2} \frac{\mathrm{d}t}{t\ln t} = \ln 2$ et $t$ entre $x$ et $x^2$. b) $G(1) = \ln 2$.
+4. $G'(x) \to 1$ en $1$ : $G$ est de classe $\mathcal{C}^1$ et $G'(1) = 1$.
+5. $G \to 0$ en $0^+$ ; $G \to +\infty$ et $\frac{G(x)}{x} \ge \frac{x - 1}{2\ln x} \to +\infty$ en $+\infty$.
+
+===
+
+=== Type concours - Inégalité de Landau-Kolmogorov : contrôler f′ par f et f″
+Id: 5740
+Difficulté: hard
+Image: v1_n472_ex5740_1_e11_tangente.png,v1_n472_ex5740_2_e11_paraboles.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $f : \mathbb{R} \to \mathbb{R}$ de classe $\mathcal{C}^2$, **bornée**, dont la dérivée seconde est **bornée**. On note $M_0 = \sup_{\mathbb{R}} |f|$ et $M_2 = \sup_{\mathbb{R}} |f''|$. La figure montre une telle fonction, sa tangente au point d’abscisse $x$ et les points d’abscisses $x - h$ et $x + h$.
+
+[IMAGE_1]
+
+**Partie A : l’inégalité**
+1. Soient $x \in \mathbb{R}$ et $h \gt 0$. À l’aide de l’inégalité de Taylor-Lagrange, montrer que
+   $$\left|f(x + h) - f(x) - h f'(x)\right| \le \frac{M_2h^2}{2}$$
+   et énoncer l’inégalité analogue entre $x$ et $x - h$.
+2. En déduire que, pour tout $h \gt 0$ :
+   $$|f'(x)| \le \frac{M_0}{h} + \frac{M_2h}{2}$$
+3. On suppose $M_2 \gt 0$. En choisissant $h$ au mieux, montrer que $f'$ est bornée et que $M_1 = \sup_{\mathbb{R}} |f'|$ vérifie $M_1 \le \sqrt{2M_0M_2}$. Que dire si $M_2 = 0$ ?
+4. Vérifier l’inégalité sur $f(x) = \sin(\omega x)$, avec $\omega \gt 0$.
+
+**Partie B : une application**
+
+Soit $g : \left[0\,;+\infty\right[ \to \mathbb{R}$ de classe $\mathcal{C}^2$, telle que $g(x) \longrightarrow 0$ quand $x \to +\infty$, et $M \gt 0$ tel que $|g''| \le M$ sur $\left[0\,;+\infty\right[$.
+
+5. Justifier que $g$ est bornée. Pour $A \ge 0$, on note $\eta_A = \sup_{t \ge A} |g(t)|$. Montrer que, pour $x \ge A$ et $h \gt 0$ :
+   $$|g'(x)| \le \frac{2\eta_A}{h} + \frac{Mh}{2}$$
+6. En déduire que $g'(x) \longrightarrow 0$ quand $x \to +\infty$.
+7. À l’aide de $\chi(x) = \dfrac{\sin\left(x^2\right)}{1 + x}$, montrer que l’hypothèse « $g''$ bornée » ne peut pas être supprimée.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : l’inégalité de Landau-Kolmogorov
+
+## Question 1 : Deux développements globaux
+
+::: methode
+Taylor-Young ne donnerait qu’un $o(h)$, inutilisable pour un $h$ fixé. Il faut une majoration valable pour **tout** $h$ : c’est l’inégalité de Taylor-Lagrange à l’ordre $1$, avec $|f''| \le M_2$ partout.
+:::
+
+::: etape Entre $x$ et $x + h$
+$f$ est de classe $\mathcal{C}^2$ et $|f''| \le M_2$ sur $[x\,;x + h]$. L’inégalité de Taylor-Lagrange à l’ordre $1$, avec $a = x$ et $b = x + h$, donne
+$$
+\begin{aligned}
+&\left|f(x + h) - f(x) - h f'(x)\right| \\
+&\le M_2\,\frac{h^2}{2}
+\end{aligned}
+$$
+:::
+
+::: etape Entre $x$ et $x - h$
+De même, avec $a = x$ et $b = x - h$, donc $b - a = -h$ :
+$$
+\begin{aligned}
+&\left|f(x - h) - f(x) + h f'(x)\right| \\
+&\le M_2\,\frac{h^2}{2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les deux inégalités sont valables pour tout réel $x$ et tout $h \gt 0$.
+:::
+
+[IMAGE_2]
+
+## Question 2 : Majoration de $f'(x)$
+
+::: methode
+On soustrait les deux développements : les termes $f(x)$ disparaissent, et il reste $2h\,f'(x)$, à côté de valeurs de $f$ (majorées par $M_0$) et des restes (majorés par $M_2$).
+:::
+
+::: etape Soustraction
+Notons $A = f(x + h) - f(x) - h f'(x)$ et $B = f(x - h) - f(x) + h f'(x)$. Alors
+$$
+\begin{aligned}
+2h\,f'(x) &= f(x + h) - f(x - h) \\
+&\quad - A + B
+\end{aligned}
+$$
+Par l’inégalité triangulaire :
+$$
+\begin{aligned}
+2h\,|f'(x)| &\le |f(x + h)| + |f(x - h)| \\
+&\quad + |A| + |B| \\
+&\le 2M_0 + M_2h^2
+\end{aligned}
+$$
+On divise par $2h \gt 0$.
+:::
+
+::: resultat
+$$|f'(x)| \le \frac{M_0}{h} + \frac{M_2h}{2}$$
+pour tout réel $x$ et tout $h \gt 0$.
+:::
+
+## Question 3 : Le meilleur choix de $h$
+
+::: methode
+Le majorant est la somme d’un terme qui décroît avec $h$ et d’un terme qui croît : on minimise $\phi(h) = \frac{M_0}{h} + \frac{M_2h}{2}$ sur $\left]0\,;+\infty\right[$.
+:::
+
+::: etape Minimisation
+Comme $M_2 \gt 0$, $f''$ n’est pas nulle, donc $f$ non plus : $M_0 \gt 0$. La dérivée $\phi'(h) = -\frac{M_0}{h^2} + \frac{M_2}{2}$ s’annule en $h_0 = \sqrt{\frac{2M_0}{M_2}}$ ; $\phi$ décroît avant $h_0$ et croît après. En $h_0$ :
+$$
+\begin{aligned}
+\phi(h_0) &= M_0\sqrt{\frac{M_2}{2M_0}} + \frac{M_2}{2}\sqrt{\frac{2M_0}{M_2}} \\
+&= \sqrt{\frac{M_0M_2}{2}} + \sqrt{\frac{M_0M_2}{2}} \\
+&= \sqrt{2M_0M_2}
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+Pour tout $x$, $|f'(x)| \le \sqrt{2M_0M_2}$ : $f'$ est bornée et $M_1 \le \sqrt{2M_0M_2}$.
+:::
+
+::: etape Le cas $M_2 = 0$
+Alors $|f'(x)| \le \frac{M_0}{h}$ pour tout $h \gt 0$ : en faisant tendre $h$ vers $+\infty$, $f'(x) = 0$. C’est cohérent : $f'' = 0$, donc $f$ est affine, et bornée, donc constante.
+:::
+
+::: resultat
+$$M_1 \le \sqrt{2M_0M_2}$$
+:::
+
+## Question 4 : Vérification
+
+::: etape Avec $\sin(\omega x)$
+$f(x) = \sin(\omega x)$ : $M_0 = 1$, $f'(x) = \omega\cos(\omega x)$, $f''(x) = -\omega^2\sin(\omega x)$, donc $M_1 = \omega$ et $M_2 = \omega^2$. L’inégalité s’écrit $\omega \le \sqrt{2}\,\omega$ : elle est vraie, et l’écart ne dépend pas de $\omega$.
+:::
+
+::: retenir
+On admettra que la constante $\sqrt{2}$ est la meilleure possible sur $\mathbb{R}$ ; sur $\left[0\,;+\infty\right[$, on obtient de même $M_1 \le 2\sqrt{M_0M_2}$, avec un seul développement (Partie B).
+:::
+
+## Partie B : application
+
+## Question 5 : La majoration sur une demi-droite
+
+::: methode
+Sur $\left[0\,;+\infty\right[$, on ne peut pas aller vers $x - h$ pour tout $x$ : on n’utilise que le développement entre $x$ et $x + h$, ce qui coûte un facteur $2$.
+:::
+
+::: etape $g$ est bornée
+Comme $g(x) \longrightarrow 0$, il existe $A_0$ tel que $|g(t)| \le 1$ pour $t \ge A_0$ ; sur le segment $[0\,;A_0]$, $g$ est continue, donc bornée. Ainsi $g$ est bornée, et $\eta_A$ existe pour tout $A \ge 0$.
+:::
+
+::: etape La majoration
+Soient $x \ge A$ et $h \gt 0$ ; alors $x + h \ge A$. Par Taylor-Lagrange entre $x$ et $x + h$ :
+$$
+\begin{aligned}
+&|g(x + h) - g(x) - h\,g'(x)| \\
+&\le \frac{Mh^2}{2}
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+h\,|g'(x)| &\le |g(x + h)| + |g(x)| \\
+&\quad + \frac{Mh^2}{2} \\
+&\le 2\eta_A + \frac{Mh^2}{2}
+\end{aligned}
+$$
+et l’on divise par $h$.
+:::
+
+::: resultat
+$$|g'(x)| \le \frac{2\eta_A}{h} + \frac{Mh}{2}$$
+pour tous $x \ge A$ et $h \gt 0$.
+:::
+
+## Question 6 : La dérivée tend vers $0$
+
+::: methode
+On choisit d’abord $h$ pour rendre le second terme petit, puis $A$ pour rendre le premier petit, $h$ étant fixé.
+:::
+
+::: etape Le choix de $h$ et de $A$
+Soit $\varepsilon \gt 0$ et $h = \frac{\varepsilon}{M}$, de sorte que $\frac{Mh}{2} = \frac{\varepsilon}{2}$. Comme $g \longrightarrow 0$, il existe $A$ tel que $|g(t)| \le \frac{\varepsilon h}{4}$ pour tout $t \ge A$, c’est-à-dire $\eta_A \le \frac{\varepsilon h}{4}$. Alors, pour $x \ge A$ :
+$$|g'(x)| \le \frac{2}{h} \times \frac{\varepsilon h}{4} + \frac{\varepsilon}{2} = \varepsilon$$
+:::
+
+::: resultat
+$g'(x) \longrightarrow 0$ quand $x \to +\infty$.
+:::
+
+## Question 7 : Un contre-exemple
+
+::: methode
+On cherche une fonction qui tend vers $0$ en oscillant de plus en plus vite : sa dérivée ne tend pas vers $0$. D’après la question 6, sa dérivée seconde ne peut alors pas être bornée.
+:::
+
+::: etape La fonction $\chi$
+$\chi$ est de classe $\mathcal{C}^2$ sur $\left[0\,;+\infty\right[$ et $|\chi(x)| \le \frac{1}{1 + x} \longrightarrow 0$. Sa dérivée vaut
+$$\chi'(x) = \frac{2x\cos\left(x^2\right)}{1 + x} - \frac{\sin\left(x^2\right)}{(1 + x)^2}$$
+Pour $x_k = \sqrt{2k\pi}$, $\cos\left(x_k^2\right) = 1$ et $\sin\left(x_k^2\right) = 0$, donc $\chi'(x_k) = \frac{2x_k}{1 + x_k} \longrightarrow 2$ : $\chi'$ ne tend pas vers $0$.
+:::
+
+::: resultat
+$\chi \longrightarrow 0$ mais $\chi'$ ne tend pas vers $0$ : d’après la question 6, $\chi''$ n’est pas bornée. L’hypothèse « $g''$ bornée » est indispensable.
+:::
+
+::: attention
+« $g$ tend vers $0$ » n’entraîne pas « $g'$ tend vers $0$ » : une fonction peut s’aplatir tout en oscillant de plus en plus vite. C’est le contrôle de $g''$, par Taylor-Lagrange, qui l’interdit.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Taylor-Lagrange à l’ordre $1$ entre $x$ et $x \pm h$, avec $|f''| \le M_2$.
+2. On soustrait les deux inégalités : $|f'(x)| \le \frac{M_0}{h} + \frac{M_2h}{2}$.
+3. Minimum en $h_0 = \sqrt{2M_0/M_2}$ : $M_1 \le \sqrt{2M_0M_2}$. Si $M_2 = 0$ : $f' = 0$.
+4. $\omega \le \sqrt{2}\,\omega$.
+5. Taylor-Lagrange entre $x$ et $x + h$ : $|g'(x)| \le \frac{2\eta_A}{h} + \frac{Mh}{2}$.
+6. $h = \frac{\varepsilon}{M}$, puis $A$ tel que $\eta_A \le \frac{\varepsilon h}{4}$ : $|g'(x)| \le \varepsilon$ pour $x \ge A$.
+7. $\chi'\left(\sqrt{2k\pi}\right) \to 2$ : $\chi \to 0$, $\chi'$ ne tend pas vers $0$, donc $\chi''$ n’est pas bornée.
+
+===
+
+=== Type concours - L’intégrale de Poisson, calculée par des sommes de Riemann
+Id: 5741
+Difficulté: hard
+Image: v1_n472_ex5741_1_e12_cercle.png,v1_n472_ex5741_2_e12_I.png
+
+Énoncé: <!-- optitab:1 -->
+Pour $x$ réel tel que $|x| \ne 1$, on pose
+$$I(x) = \int_0^{\pi} \ln\left(x^2 - 2x\cos t + 1\right)\mathrm{d}t$$
+On ne connaît pas de primitive de la fonction intégrée : on va calculer $I(x)$ comme limite de sommes de Riemann, grâce aux racines de l’unité.
+
+1. Montrer que, pour tout réel $t$, $x^2 - 2x\cos t + 1 = \left|x - \mathrm{e}^{\mathrm{i}t}\right|^2$, et que cette quantité est au moins égale à $(|x| - 1)^2$. En déduire que $I(x)$ est bien définie. Interpréter géométriquement $x^2 - 2x\cos t + 1$.
+2. Montrer que $I(-x) = I(x)$ et, pour $x \ne 0$, que $I(x) = 2\pi\ln|x| + I\left(\frac{1}{x}\right)$.
+3. Soient $n \ge 2$, $\omega = \mathrm{e}^{\mathrm{i}\pi/n}$ et, pour $0 \le k \le n - 1$, $Q_k(X) = X^2 - 2X\cos\frac{k\pi}{n} + 1$. La figure montre, pour $n = 6$, les points d’affixes $\omega^k$, $0 \le k \le 2n - 1$, et un point d’affixe réelle $x$.
+   - a) Rappeler la factorisation de $X^{2n} - 1$ dans $\mathbb{C}[X]$.
+   - b) En regroupant les racines conjuguées, montrer que $X^{2n} - 1 = \left(X^2 - 1\right)\displaystyle\prod_{k=1}^{n-1} Q_k(X)$.
+
+[IMAGE_1]
+
+4. On pose $S_n(x) = \dfrac{\pi}{n}\displaystyle\sum_{k=0}^{n-1} \ln Q_k(x)$ et $L_n(x) = \ln\dfrac{x^{2n} - 1}{x^2 - 1}$.
+   - a) Montrer que $S_n(x) = \dfrac{\pi}{n}\big(2\ln|x - 1| + L_n(x)\big)$.
+   - b) Justifier que $S_n(x) \longrightarrow I(x)$ quand $n \to +\infty$.
+5. Calculer $I(x)$ pour $|x| \lt 1$, puis pour $|x| \gt 1$. Vérifier la cohérence avec la question 2.
+6. Le programme ci-dessous calcule $S_{1000}\left(\frac{1}{2}\right)$, $S_{1000}(2)$, puis $2\pi\ln 2$. Commenter.
+
+```python
+from math import cos, log, pi
+
+def S(x, n):
+    s = 0
+    for k in range(n):
+        c = cos(k * pi / n)
+        s += log(x*x - 2*x*c + 1)
+    return pi / n * s
+
+for x in (0.5, 2):
+    print(x, round(S(x, 1000), 6))
+print(round(2 * pi * log(2), 6))
+```
+
+```console
+0.5 -0.003451
+2 4.351721
+4.355172
+```
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La fonction intégrée
+
+::: methode
+Pour $x$ réel, $\left|x - \mathrm{e}^{\mathrm{i}t}\right|^2$ se calcule avec le conjugué ; l’inégalité triangulaire « à l’envers » minore ce module.
+:::
+
+::: etape Le module
+$$
+\begin{aligned}
+\left|x - \mathrm{e}^{\mathrm{i}t}\right|^2 &= \left(x - \mathrm{e}^{\mathrm{i}t}\right)\left(x - \mathrm{e}^{-\mathrm{i}t}\right) \\
+&= x^2 - x\left(\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}\right) + 1 \\
+&= x^2 - 2x\cos t + 1
+\end{aligned}
+$$
+:::
+
+::: etape La minoration
+Par l’inégalité triangulaire, $\left|x - \mathrm{e}^{\mathrm{i}t}\right| \ge \big||x| - \left|\mathrm{e}^{\mathrm{i}t}\right|\big| = \big||x| - 1\big|$, donc $x^2 - 2x\cos t + 1 \ge (|x| - 1)^2 \gt 0$ puisque $|x| \ne 1$. La fonction $t \mapsto \ln\left(x^2 - 2x\cos t + 1\right)$ est donc continue sur $[0\,;\pi]$ : son intégrale est définie.
+:::
+
+::: etape Interprétation
+$x^2 - 2x\cos t + 1$ est le carré de la distance entre le point d’affixe $x$, sur l’axe réel, et le point d’affixe $\mathrm{e}^{\mathrm{i}t}$, sur le cercle unité : c’est la formule d’Al-Kashi.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+x^2 - 2x\cos t + 1 &= \left|x - \mathrm{e}^{\mathrm{i}t}\right|^2 \\
+&\ge (|x| - 1)^2 \gt 0
+\end{aligned}
+$$
+donc $I(x)$ est bien définie.
+:::
+
+## Question 2 : Deux symétries
+
+::: methode
+Changement de variable $t = \pi - u$ pour la parité ; mise en facteur de $x^2$ pour la relation entre $x$ et $\frac{1}{x}$.
+:::
+
+::: etape Parité
+$I(-x) = \int_0^{\pi} \ln\left(x^2 + 2x\cos t + 1\right)\mathrm{d}t$. Avec le changement de variable $t = \pi - u$, qui échange les bornes $0$ et $\pi$, et $\cos(\pi - u) = -\cos u$, la fonction intégrée devient $u \mapsto \ln\left(x^2 - 2x\cos u + 1\right)$ : on retrouve exactement $I(x)$.
+:::
+
+::: etape Inversion
+Pour $x \ne 0$ :
+$$
+\begin{aligned}
+&x^2 - 2x\cos t + 1 \\
+&= x^2\left(\frac{1}{x^2} - \frac{2}{x}\cos t + 1\right)
+\end{aligned}
+$$
+Le logarithme d’un produit étant la somme des logarithmes, en intégrant sur $[0\,;\pi]$ :
+$$I(x) = 2\pi\ln|x| + I\left(\frac{1}{x}\right)$$
+:::
+
+::: resultat
+$I$ est paire, et $I(x) = 2\pi\ln|x| + I\left(\frac{1}{x}\right)$ pour $x \ne 0$, $|x| \ne 1$.
+:::
+
+## Question 3 : Une factorisation
+
+::: methode
+Les $2n$ racines $2n$-ièmes de l’unité sont les $\omega^k$ ; en dehors de $1$ et $-1$, elles vont par paires de conjuguées, et chaque paire donne un trinôme réel.
+:::
+
+::: etape a) Dans $\mathbb{C}[X]$
+Le polynôme unitaire $X^{2n} - 1$, de degré $2n$, a pour racines les $2n$ nombres distincts $\omega^k = \mathrm{e}^{\mathrm{i}k\pi/n}$, $0 \le k \le 2n - 1$ (chapitre « Nombres complexes ») :
+$$X^{2n} - 1 = \prod_{k=0}^{2n-1} \left(X - \omega^k\right)$$
+:::
+
+::: etape b) Regroupement des conjuguées
+$\omega^0 = 1$ et $\omega^n = -1$. Pour $1 \le k \le n - 1$, $\omega^{2n-k} = \mathrm{e}^{-\mathrm{i}k\pi/n} = \overline{\omega^k}$, et
+$$
+\begin{aligned}
+&\left(X - \omega^k\right)\left(X - \overline{\omega^k}\right) \\
+&= X^2 - 2\operatorname{Re}\left(\omega^k\right)X + \left|\omega^k\right|^2 \\
+&= X^2 - 2X\cos\frac{k\pi}{n} + 1 = Q_k(X)
+\end{aligned}
+$$
+Les indices $k$ et $2n - k$, pour $1 \le k \le n - 1$, décrivent tous les indices autres que $0$ et $n$. Avec $(X - 1)(X + 1) = X^2 - 1$, on obtient la formule.
+:::
+
+::: resultat
+$$X^{2n} - 1 = \left(X^2 - 1\right)\prod_{k=1}^{n-1} Q_k(X)$$
+:::
+
+## Question 4 : La somme de Riemann
+
+::: methode
+Le logarithme transforme le produit de la question 3 en somme. Il ne reste que le terme $k = 0$, à traiter à part.
+:::
+
+::: etape a) Calcul de $S_n(x)$
+On évalue la factorisation en $x$, avec $x^2 \ne 1$ : chaque $Q_k(x) = \left|x - \omega^k\right|^2$ est strictement positif (question 1), et
+$$\prod_{k=1}^{n-1} Q_k(x) = \frac{x^{2n} - 1}{x^2 - 1}$$
+En passant au logarithme, $\sum_{k=1}^{n-1} \ln Q_k(x) = L_n(x)$. Le terme $k = 0$ vaut $\ln Q_0(x)$, avec $Q_0(x) = (x - 1)^2$, soit $2\ln|x - 1|$. Donc
+$$S_n(x) = \frac{\pi}{n}\big(2\ln|x - 1| + L_n(x)\big)$$
+:::
+
+::: etape b) Convergence
+La fonction $t \mapsto \ln\left(x^2 - 2x\cos t + 1\right)$ est continue sur $[0\,;\pi]$, et $S_n(x)$ est sa somme de Riemann (points à gauche) pour la subdivision régulière de $[0\,;\pi]$ en $n$ intervalles, de pas $\frac{\pi}{n}$. D’après le théorème des sommes de Riemann, $S_n(x) \longrightarrow I(x)$.
+:::
+
+::: resultat
+$$S_n(x) = \frac{\pi}{n}\big(2\ln|x - 1| + L_n(x)\big)$$
+et $S_n(x) \longrightarrow I(x)$.
+:::
+
+## Question 5 : La valeur de $I(x)$
+
+::: methode
+Tout dépend du comportement de $x^{2n}$ : il tend vers $0$ si $|x| \lt 1$, et domine si $|x| \gt 1$, auquel cas on le met en facteur.
+:::
+
+::: etape Cas $|x| \lt 1$
+$x^{2n} \longrightarrow 0$, donc $\frac{x^{2n} - 1}{x^2 - 1} \longrightarrow \frac{1}{1 - x^2}$, et $L_n(x)$ a une limite finie. Multipliés par $\frac{\pi}{n}$, les deux termes tendent vers $0$ : $I(x) = 0$.
+:::
+
+::: etape Cas $|x| \gt 1$
+On met $x^{2n}$ en facteur :
+$$
+\begin{aligned}
+L_n(x) &= 2n\ln|x| \\
+&\quad + \ln\left(1 - x^{-2n}\right) \\
+&\quad - \ln\left(x^2 - 1\right)
+\end{aligned}
+$$
+Après multiplication par $\frac{\pi}{n}$, le premier terme donne $2\pi\ln|x|$ et les autres tendent vers $0$, car $x^{-2n} \longrightarrow 0$. Donc $I(x) = 2\pi\ln|x|$.
+:::
+
+::: etape Cohérence
+Pour $|x| \gt 1$, on a $\left|\frac{1}{x}\right| \lt 1$, donc $I\left(\frac{1}{x}\right) = 0$, et la question 2 redonne $I(x) = 2\pi\ln|x|$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$I(x) = 0 \text{ si } |x| \lt 1$$
+$$I(x) = 2\pi\ln|x| \text{ si } |x| \gt 1$$
+:::
+
+## Question 6 : Vérification numérique
+
+::: methode
+On compare les valeurs affichées aux limites $I\left(\frac{1}{2}\right) = 0$ et $I(2) = 2\pi\ln 2$, et l’on évalue l’écart avec la formule de la question 4.
+:::
+
+::: etape Lecture
+$S_{1000}\left(\frac{1}{2}\right) \approx -0{,}003\,45$ est proche de $I\left(\frac{1}{2}\right) = 0$, et $S_{1000}(2) \approx 4{,}351\,72$ est proche de $I(2) = 2\pi\ln 2 \approx 4{,}355\,17$.
+:::
+
+::: etape L’écart
+D’après la question 4, en négligeant $\left(\frac{1}{2}\right)^{2000}$ :
+$$
+\begin{aligned}
+S_n\left(\frac{1}{2}\right) &\approx \frac{\pi}{n}\left(2\ln\frac{1}{2} + \ln\frac{4}{3}\right) \\
+&= -\frac{\pi\ln 3}{n}
+\end{aligned}
+$$
+soit $-0{,}003\,45$ pour $n = 1\,000$. Et $S_n(2) - 2\pi\ln 2 \approx -\frac{\pi\ln 3}{n}$ aussi : c’est la relation de la question 2, vraie déjà pour les sommes de Riemann.
+:::
+
+::: resultat
+Les valeurs affichées confirment $I\left(\frac{1}{2}\right) = 0$ et $I(2) = 2\pi\ln 2$, avec un écart d’environ $\frac{\pi\ln 3}{n}$, d’ordre $1$ comme prévu pour une méthode des rectangles.
+:::
+
+::: retenir
+Les sommes de Riemann ne servent pas seulement à calculer des limites de sommes : ici, on a calculé une **intégrale** dont on ne connaît pas de primitive, en reconnaissant dans ses sommes de Riemann un produit que l’algèbre sait calculer.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $x^2 - 2x\cos t + 1 = \left|x - \mathrm{e}^{\mathrm{i}t}\right|^2$, carré de la distance du point $x$ au point $\mathrm{e}^{\mathrm{i}t}$, au moins égal à $(|x| - 1)^2 \gt 0$.
+2. $t = \pi - u$ ; mise en facteur de $x^2$.
+3. a) $X^{2n} - 1 = \prod_{k=0}^{2n-1} \left(X - \omega^k\right)$. b) Paires $\omega^k$, $\overline{\omega^k}$ : trinômes $Q_k(X)$.
+4. a) Logarithme du produit, plus le terme $k = 0$. b) Somme de Riemann d’une fonction continue sur $[0\,;\pi]$.
+5. $I(x) = 0$ si $|x| \lt 1$ ; $I(x) = 2\pi\ln|x|$ si $|x| \gt 1$.
+6. Écarts d’environ $-\frac{\pi\ln 3}{n} \approx -0{,}003\,45$.
+
+===

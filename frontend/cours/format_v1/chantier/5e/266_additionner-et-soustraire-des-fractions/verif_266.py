@@ -265,7 +265,7 @@ retires = [int(m) for m in re.findall(r"^(\d+)", (ICI / "exercices_retires.txt")
 meta = json.loads((ICI / "source_en_ligne" / "meta.json").read_text(encoding="utf-8"))
 en_ligne = {e["id"] for e in meta["exercices"]}
 ok(len(ids) == 10 and len(retires) == 11 and not set(ids) & set(retires), "10 gardés, 11 retirés, disjoints")
-ok(set(ids) | set(retires) == en_ligne and len(en_ligne) == 21, "10 + 11 = les 21 exercices en ligne")
+ok(set(ids) == en_ligne and not set(retires) & en_ligne, "les 10 exercices gardés sont en ligne, aucun retiré en ligne")
 
 # chaque exercice : méthode, étape, résultat, attention ou retenir, solution
 blocs = re.split(r"^===\s*$", ex, flags=re.M)

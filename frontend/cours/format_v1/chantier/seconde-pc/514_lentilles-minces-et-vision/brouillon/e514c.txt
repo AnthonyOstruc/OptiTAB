@@ -1,0 +1,593 @@
+=== Problème - Des tailles d’images avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Avec une lentille convergente de distance focale $6{,}0$ cm, un élève place un objet de $4{,}0$ cm de haut à quatre positions différentes et relève chaque fois la position de l’image nette sur l’écran. Il traite ses mesures avec un programme (positions en cm, comptées algébriquement à partir de O).
+
+[IMAGE_1]
+
+```python
+OA = [-9, -12, -18, -30]
+OA2 = [18, 12, 9, 7.5]
+AB = 4.0
+for i in range(len(OA)):
+    g = OA2[i] / OA[i]
+    print(OA[i], g, g * AB)
+```
+
+1. Que représentent les listes `OA` et `OA2` ? Pourquoi les valeurs de `OA` sont-elles négatives ?
+2. Que calcule la variable `g` ? Qu’affiche le programme pour la première position ?
+3. Écrire les quatre lignes affichées.
+4. Comment évoluent la position et la taille de l’image quand l’objet s’éloigne de la lentille ?
+5. Pour quelle position l’image a-t-elle la même taille que l’objet ? Vérifier avec la distance focale.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les listes
+
+::: methode
+Les distances sont algébriques : on les compte à partir de O, positivement dans le sens de propagation de la lumière (vers la droite) et négativement dans l’autre sens.
+:::
+
+::: etape Le contenu
+`OA` contient les quatre positions de l’objet, `OA2` les quatre positions correspondantes de l’image nette ; le nom `OA2` remplace $\overline{OA'}$, car le signe $'$ est interdit dans un nom de variable.
+:::
+
+::: etape Le signe
+L’objet est placé avant la lentille, du côté d’où vient la lumière : ses positions sont comptées négativement. L’image réelle se forme après la lentille : ses positions sont positives.
+:::
+
+[IMAGE_2]
+
+::: resultat
+`OA` : positions de l’objet (négatives, avant la lentille) ; `OA2` : positions de l’image (positives, après la lentille).
+:::
+
+::: attention Erreur fréquente
+Écrire les positions de l’objet en positif : le grandissement calculé serait positif, ce qui ferait croire à une image droite.
+:::
+
+## Question 2 : Le grandissement
+
+::: methode
+La ligne `g = OA2[i] / OA[i]` applique la relation $\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$ ; la taille algébrique de l’image vaut ensuite $\gamma \times \overline{AB}$.
+:::
+
+::: etape Première position
+Pour $i = 0$, `OA[0]` vaut $-9$ et `OA2[0]` vaut $18$ : $g = \dfrac{18}{-9} = -2{,}0$.
+:::
+
+::: etape Taille de l’image
+$g \times AB = -2{,}0 \times 4{,}0 = -8{,}0$ cm : l’image mesure $8{,}0$ cm et elle est renversée.
+:::
+
+::: resultat
+`g` est le grandissement ; la première ligne affichée est `-9 -2.0 -8.0`.
+:::
+
+::: attention Erreur fréquente
+Lire `-8.0` comme une taille négative absurde : le signe moins indique seulement que l’image est renversée.
+:::
+
+## Question 3 : Les quatre lignes
+
+::: methode
+La boucle `for` répète le même calcul pour chacune des quatre positions, dans l’ordre des listes.
+:::
+
+::: etape Grandissements
+$\dfrac{18}{-9} = -2{,}0$ ; $\dfrac{12}{-12} = -1{,}0$ ; $\dfrac{9}{-18} = -0{,}5$ ; $\dfrac{7{,}5}{-30} = -0{,}25$.
+:::
+
+::: etape Tailles
+En multipliant par $4{,}0$ cm : $-8{,}0$ cm ; $-4{,}0$ cm ; $-2{,}0$ cm ; $-1{,}0$ cm. Le schéma ci-dessous place les quatre images à l’échelle.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le programme affiche `-9 -2.0 -8.0`, puis `-12 -1.0 -4.0`, `-18 -0.5 -2.0` et `-30 -0.25 -1.0`.
+:::
+
+::: attention Erreur fréquente
+Écrire les résultats avec une virgule : Python affiche les nombres décimaux avec un point.
+:::
+
+## Question 4 : L’objet s’éloigne
+
+::: methode
+On lit les listes dans l’ordre : l’objet est de plus en plus loin de la lentille.
+:::
+
+::: etape Position de l’image
+L’objet passe de $9$ cm à $12$, $18$ puis $30$ cm de la lentille ; l’image passe de $18$ cm à $12$, $9$ puis $7{,}5$ cm : elle se rapproche du foyer image, situé à $6{,}0$ cm.
+:::
+
+::: etape Taille
+La valeur absolue du grandissement diminue de $2$ à $0{,}25$ : l’image passe de $8{,}0$ cm à $1{,}0$ cm, elle rapetisse.
+:::
+
+::: resultat
+Plus l’objet s’éloigne, plus l’image se rapproche du foyer image et plus elle est petite ; elle reste renversée.
+:::
+
+::: attention Erreur fréquente
+Penser que l’image s’éloigne avec l’objet : elle se rapproche au contraire du foyer image.
+:::
+
+## Question 5 : Même taille
+
+::: methode
+Image de même taille que l’objet : $|\gamma| = 1$ ; une image réelle étant renversée, on cherche $\gamma = -1$.
+:::
+
+::: etape La ligne
+La deuxième ligne donne $\gamma = -1{,}0$ : l’objet est à $12$ cm avant la lentille, l’image à $12$ cm après.
+:::
+
+::: etape Vérification
+$12$ cm $= 2 \times 6{,}0$ cm $= 2f'$ : on retrouve le cas du cours, objet et image à $2f'$ de part et d’autre de la lentille.
+:::
+
+::: resultat
+Pour l’objet à $12$ cm ($2f'$), l’image est à $12$ cm, de même taille et renversée.
+:::
+
+::: attention Erreur fréquente
+Chercher $\gamma = +1$ : une image réelle étant renversée, la même taille correspond à $\gamma = -1$.
+:::
+
+::: retenir
+- Distances algébriques : objet avant la lentille, $\overline{OA} < 0$.
+- $\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$ ; taille de l’image $= \gamma \times \overline{AB}$.
+- Objet à $2f'$ : image de même taille, à $2f'$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Positions de l’objet et de l’image ; l’objet est avant la lentille.
+2. Le grandissement ; `-9 -2.0 -8.0`.
+3. `-9 -2.0 -8.0`, `-12 -1.0 -4.0`, `-18 -0.5 -2.0`, `-30 -0.25 -1.0`.
+4. L’image se rapproche du foyer et rapetisse.
+5. $\overline{OA} = -12$ cm ($2f'$).
+
+===
+=== Problème - L’image de même taille
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour mesurer la distance focale d’une lentille inconnue, on cherche la position où l’image d’un objet de $2{,}0$ cm a exactement la même taille que l’objet. On la trouve avec l’objet à $24$ cm de la lentille et l’écran à $24$ cm de l’autre côté. Le schéma est à l’échelle $1$ cm pour $6$ cm.
+
+[IMAGE_1]
+
+1. L’image est renversée. Quel est le grandissement ?
+2. Vérifier ce grandissement avec les positions.
+3. Le rayon issu de B parallèle à l’axe ressort par F$'$ et atteint B$'$, situé à $2{,}0$ cm sous l’axe. Montrer que F$'$ est au milieu de OA$'$ et en déduire $f'$.
+4. Quelle est la distance entre l’objet et l’écran ? L’exprimer en fonction de $f'$.
+5. Avec une lentille de distance focale $8{,}0$ cm, où faudrait-il placer l’objet et l’écran pour obtenir une image de même taille ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le grandissement
+
+::: methode
+Même taille et image renversée : $\overline{A'B'} = -\overline{AB}$.
+:::
+
+::: etape Les valeurs
+$\overline{AB} = 2{,}0$ cm ; $\overline{A'B'} = -2{,}0$ cm.
+:::
+
+::: etape Calcul
+$\gamma = \dfrac{-2{,}0}{2{,}0} = -1$.
+:::
+
+::: resultat
+$\gamma = -1$.
+:::
+
+::: attention Erreur fréquente
+Répondre $\gamma = 1$ en oubliant que l’image est renversée.
+:::
+
+## Question 2 : Avec les positions
+
+::: methode
+$\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$.
+:::
+
+::: etape Valeurs
+$\overline{OA} = -24$ cm ; $\overline{OA'} = 24$ cm.
+:::
+
+::: etape Calcul
+$\gamma = \dfrac{24}{-24} = -1$.
+:::
+
+::: resultat
+$\gamma = -1$, cohérent avec la question 1.
+:::
+
+::: attention Erreur fréquente
+Prendre les deux distances positives et trouver $+1$.
+:::
+
+## Question 3 : La distance focale
+
+::: methode
+Le rayon parallèle à l’axe part de la lentille à la hauteur de B ($+2{,}0$ cm) et atteint B$'$ ($-2{,}0$ cm) : il coupe l’axe à mi-chemin.
+:::
+
+::: etape Le milieu
+Entre la lentille (hauteur $+2{,}0$ cm) et l’écran (hauteur $-2{,}0$ cm), le rayon descend régulièrement : il coupe l’axe exactement à mi-distance, à $12$ cm de O.
+:::
+
+::: etape Le foyer
+Ce point d’intersection avec l’axe est F$'$ : $OF' = 12$ cm.
+:::
+
+[IMAGE_2]
+
+::: resultat
+F$'$ est au milieu de OA$'$ : $f' = \dfrac{24}{2} = 12$ cm.
+:::
+
+::: attention Erreur fréquente
+Prendre $f' = 24$ cm : la distance lentille-écran vaut $2f'$ dans ce cas particulier.
+:::
+
+## Question 4 : La distance objet-écran
+
+::: methode
+On additionne les deux distances.
+:::
+
+::: etape Calcul
+$24 + 24 = 48$ cm.
+:::
+
+::: etape En fonction de $f'$
+$48 = 4 \times 12$ : la distance vaut $4f'$.
+:::
+
+::: resultat
+L’objet et l’écran sont séparés de $48$ cm, soit $4f'$.
+:::
+
+::: attention Erreur fréquente
+Penser que cette relation vaut pour toutes les positions : elle ne vaut que lorsque l’image a la même taille que l’objet.
+:::
+
+## Question 5 : Une autre lentille
+
+::: methode
+Image de même taille : objet et écran à $2f'$ de part et d’autre.
+:::
+
+::: etape Positions
+$2f' = 2 \times 8{,}0 = 16$ cm.
+:::
+
+::: etape Distance totale
+Objet à $16$ cm avant la lentille, écran à $16$ cm après : $32$ cm entre eux.
+:::
+
+::: resultat
+Objet à $16$ cm de la lentille et écran à $16$ cm de l’autre côté.
+:::
+
+::: attention Erreur fréquente
+Placer l’objet au foyer ($8{,}0$ cm) : il n’y aurait pas d’image sur l’écran.
+:::
+
+::: retenir
+- Image de même taille : $\gamma = -1$, objet et image à $2f'$.
+- Méthode de mesure : $f' = \dfrac{\text{distance objet-écran}}{4}$.
+- Le rayon parallèle à l’axe coupe l’axe en F$'$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\gamma = -1$.
+2. $\dfrac{24}{-24} = -1$.
+3. $f' = 12$ cm.
+4. $48$ cm $= 4f'$.
+5. Objet et écran à $16$ cm de part et d’autre.
+
+===
+=== Type examen - L’œil qui lit
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Un élève lit un livre placé à $25$ cm de ses yeux. Les lettres mesurent $3{,}0$ mm de haut. On modélise son œil par l’œil réduit : la rétine est à $17$ mm de la lentille. Au repos (regard au loin), la distance focale de l’œil vaut $17$ mm ; pendant la lecture, elle vaut $15{,}9$ mm.
+
+[IMAGE_1]
+
+1. Rappeler le modèle de l’œil réduit.
+2. Calculer la taille de l’image d’une lettre sur la rétine.
+3. Pourquoi la distance focale de l’œil doit-elle diminuer pour lire ? Comment s’appelle ce phénomène ?
+4. Comment le cristallin fait-il pour devenir plus convergent ?
+5. Avec l’âge, le cristallin devient moins souple. Quelle difficulté apparaît ? Quel type de lentille de lunettes peut aider ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le modèle
+
+::: methode
+On cite les trois éléments du modèle et ce qu’ils représentent.
+:::
+
+::: etape Les éléments
+Un diaphragme (l’iris), une lentille mince convergente (cornée et cristallin), un écran (la rétine).
+:::
+
+::: etape La distance
+L’écran est à $17$ mm de la lentille.
+:::
+
+::: resultat
+Œil réduit : diaphragme, lentille convergente, écran à $17$ mm.
+:::
+
+::: attention Erreur fréquente
+Oublier le diaphragme : il règle la quantité de lumière qui entre.
+:::
+
+## Question 2 : L’image d’une lettre
+
+::: methode
+Rayon par le centre optique non dévié : $\dfrac{A'B'}{AB} = \dfrac{OA'}{OA}$.
+:::
+
+::: etape Unités
+$AB = 3{,}0$ mm ; $OA = 25$ cm $= 250$ mm ; $OA' = 17$ mm.
+:::
+
+::: etape Calcul
+$$A'B' = 3{,}0 \times \dfrac{17}{250} \approx 0{,}20 \text{ mm}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+L’image d’une lettre mesure environ $0{,}20$ mm sur la rétine, renversée.
+:::
+
+::: attention Erreur fréquente
+Laisser $25$ en centimètres avec $17$ en millimètres : le résultat serait dix fois trop grand.
+:::
+
+## Question 3 : L’accommodation
+
+::: methode
+La rétine est à distance fixe : l’image doit toujours s’y former.
+:::
+
+::: etape Le problème
+Avec $f' = 17$ mm, seule l’image d’un objet très lointain se forme sur la rétine ; celle du livre se formerait derrière, et serait floue.
+:::
+
+::: etape La solution
+En diminuant sa distance focale à $15{,}9$ mm, l’œil ramène l’image du livre sur la rétine.
+:::
+
+[IMAGE_3]
+
+::: resultat
+La distance focale diminue pour que l’image des objets proches reste sur la rétine : c’est l’accommodation.
+:::
+
+::: attention Erreur fréquente
+Penser que la rétine avance ou recule : c’est le cristallin qui change de forme.
+:::
+
+## Question 4 : Un cristallin plus bombé
+
+::: methode
+Plus une lentille est bombée, plus sa distance focale est courte.
+:::
+
+::: etape Les muscles
+Des muscles autour du cristallin modifient sa forme.
+:::
+
+::: etape La forme
+Le cristallin s’arrondit, se bombe : il devient plus convergent.
+:::
+
+::: resultat
+Le cristallin se bombe sous l’action de petits muscles : sa distance focale diminue.
+:::
+
+::: attention Erreur fréquente
+Penser que la pupille règle la netteté : elle règle seulement la quantité de lumière.
+:::
+
+## Question 5 : Avec l’âge
+
+::: methode
+On cherche quelle capacité de l’œil diminue quand le cristallin durcit.
+:::
+
+::: etape La difficulté
+Le cristallin se bombe moins bien : l’œil n’accommode plus assez pour les objets proches, la lecture devient floue (presbytie).
+:::
+
+::: etape La correction
+Des lunettes à lentilles convergentes ajoutent de la convergence à celle de l’œil.
+:::
+
+::: resultat
+La vision de près devient floue ; des lunettes à verres convergents aident à lire.
+:::
+
+::: attention Erreur fréquente
+Proposer des verres divergents : ils diminueraient encore la convergence de l’œil.
+:::
+
+::: retenir
+- Taille d’une image sur la rétine : Thalès, avec des unités cohérentes.
+- Accommodation : le cristallin se bombe, sa distance focale diminue.
+- Presbytie : accommodation insuffisante, corrigée par des verres convergents.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Diaphragme, lentille convergente, écran à $17$ mm.
+2. Environ $0{,}20$ mm.
+3. Pour garder l’image sur la rétine : accommodation.
+4. Il se bombe.
+5. Vision de près floue ; verres convergents.
+
+===
+=== Type examen - L’objectif d’un smartphone
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** L’objectif d’un smartphone est une lentille convergente de distance focale $f' = 4{,}0$ mm ; son capteur mesure $3{,}6$ mm de haut. On photographie une personne de $1{,}70$ m située à $3{,}4$ m. Pour un sujet aussi éloigné, on admet que le capteur est pratiquement au foyer : $OA' \approx 4{,}0$ mm.
+
+[IMAGE_1]
+
+1. Pourquoi le capteur est-il pratiquement au foyer image ?
+2. Calculer le grandissement.
+3. Calculer la taille de l’image de la personne sur le capteur.
+4. La personne entre-t-elle entièrement dans la photo ?
+5. La personne s’approche à $0{,}50$ m. En gardant $OA' \approx 4{,}0$ mm, calculer la taille de son image. Que faut-il faire pour la photographier en entier ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le capteur au foyer
+
+::: methode
+On compare la distance de l’objet à la distance focale.
+:::
+
+::: etape Comparaison
+$3{,}4$ m $= 3\,400$ mm, près de $850$ fois la distance focale.
+:::
+
+::: etape Conséquence
+Les rayons venant de la personne arrivent presque parallèles : l’image se forme pratiquement au foyer image.
+:::
+
+::: resultat
+Le sujet est très éloigné par rapport à $f'$ : son image se forme presque au foyer, à $4{,}0$ mm.
+:::
+
+::: attention Erreur fréquente
+Penser que le capteur doit être à $3{,}4$ m : l’image d’un objet lointain se forme tout près du foyer.
+:::
+
+## Question 2 : Le grandissement
+
+::: methode
+$\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$ avec la même unité.
+:::
+
+::: etape Valeurs
+$\overline{OA'} = 4{,}0$ mm ; $\overline{OA} = -3\,400$ mm.
+:::
+
+::: etape Calcul
+$\gamma = \dfrac{4{,}0}{-3\,400} \approx -1{,}18 \times 10^{-3}$.
+:::
+
+::: resultat
+$\gamma \approx -1{,}18 \times 10^{-3}$ : image renversée, environ $850$ fois plus petite.
+:::
+
+::: attention Erreur fréquente
+Diviser $4{,}0$ mm par $3{,}4$ m sans conversion : on trouverait $1{,}2$, une image plus grande que la personne.
+:::
+
+## Question 3 : La taille de l’image
+
+::: methode
+Taille de l’image $= |\gamma| \times$ taille de l’objet.
+:::
+
+::: etape Calcul
+$1{,}18 \times 10^{-3} \times 1\,700$ mm $\approx 2{,}0$ mm.
+:::
+
+::: etape Sens
+L’image est renversée ; le logiciel du téléphone la remet à l’endroit.
+:::
+
+[IMAGE_2]
+
+::: resultat
+L’image de la personne mesure environ $2{,}0$ mm.
+:::
+
+::: attention Erreur fréquente
+Garder $1{,}70$ m au lieu de $1\,700$ mm et trouver $0{,}002$ mm.
+:::
+
+## Question 4 : Dans le cadre ?
+
+::: methode
+On compare la taille de l’image à la hauteur du capteur.
+:::
+
+::: etape Comparaison
+$2{,}0$ mm $< 3{,}6$ mm.
+:::
+
+::: etape Conclusion
+L’image tient sur le capteur, avec de la marge.
+:::
+
+::: resultat
+Oui, la personne entre entièrement dans la photo.
+:::
+
+::: attention Erreur fréquente
+Comparer à la taille réelle de la personne : on compare deux longueurs sur le capteur.
+:::
+
+## Question 5 : Le sujet s’approche
+
+::: methode
+Même méthode avec $\overline{OA} = -500$ mm.
+:::
+
+::: etape Le grandissement
+$\gamma \approx \dfrac{4{,}0}{-500} = -8{,}0 \times 10^{-3}$.
+:::
+
+::: etape La taille
+$8{,}0 \times 10^{-3} \times 1\,700 \approx 13{,}6$ mm, bien plus que $3{,}6$ mm.
+:::
+
+::: resultat
+L’image mesurerait $13{,}6$ mm : la personne ne tient plus dans le cadre ; il faut reculer (ou photographier seulement le visage).
+:::
+
+::: attention Erreur fréquente
+Penser que rapprocher le sujet donne une image plus petite : plus le sujet est proche, plus son image est grande.
+:::
+
+::: retenir
+- Objet lointain : image au voisinage du foyer.
+- $\gamma = \dfrac{\overline{OA'}}{\overline{OA}}$ : plus l’objet est loin, plus l’image est petite.
+- Comparer la taille de l’image à celle du capteur.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Le sujet est très loin par rapport à $f'$.
+2. $\gamma \approx -1{,}18 \times 10^{-3}$.
+3. Environ $2{,}0$ mm.
+4. Oui ($2{,}0 < 3{,}6$ mm).
+5. $13{,}6$ mm : il faut reculer.
+
+===

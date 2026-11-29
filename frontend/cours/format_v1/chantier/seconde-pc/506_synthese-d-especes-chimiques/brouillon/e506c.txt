@@ -1,0 +1,624 @@
+=== Problème - Identifier un arôme avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour identifier l’arôme d’un dessert, on réalise la chromatographie d’un extrait X. On mesure, depuis la ligne de dépôt, $D = 6{,}0$ cm et $d = 2{,}7$ cm.
+
+[IMAGE_1]
+
+Le programme suivant compare le rapport frontal de la tache à des valeurs de référence mesurées dans les mêmes conditions.
+
+```python
+D = 6.0
+d = 2.7
+Rf = round(d / D, 2)
+ref = {"coumarine": 0.70,
+       "vanilline": 0.45,
+       "éthylvanilline": 0.55}
+for nom in ref:
+    if abs(ref[nom] - Rf) < 0.03:
+        print(nom, Rf)
+```
+
+1. Que représentent `D` et `d` ? Calculer le rapport frontal à la main.
+2. Que contient le dictionnaire `ref` ? Que fait la boucle ?
+3. Qu’affiche le programme ? Conclure.
+4. Pourquoi accepte-t-on un écart inférieur à $0{,}03$ au lieu d’exiger l’égalité ?
+5. Qu’affiche le programme avec `d = 4.2` ? Et avec `d = 3.0` ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les distances et le calcul
+
+::: methode
+$R_f = \dfrac{d}{D}$, les deux distances étant mesurées depuis la ligne de dépôt.
+:::
+
+::: etape Les variables
+`D` est la distance parcourue par l’éluant ($6{,}0$ cm) ; `d` celle parcourue par la tache ($2{,}7$ cm).
+:::
+
+::: etape Calcul
+$$R_f = \dfrac{2{,}7}{6{,}0} = 0{,}45$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+`D` : distance de l’éluant ; `d` : distance de la tache ; $R_f = 0{,}45$.
+:::
+
+::: attention Erreur fréquente
+Inverser les deux distances : $\dfrac{6{,}0}{2{,}7} \approx 2{,}2$ est supérieur à $1$, ce qui est impossible pour un rapport frontal.
+:::
+
+## Question 2 : Le dictionnaire et la boucle
+
+::: methode
+Un dictionnaire associe une clé (ici un nom) à une valeur (ici un rapport frontal).
+:::
+
+::: etape Le dictionnaire
+`ref` associe à trois espèces leur rapport frontal de référence : coumarine $0{,}70$, vanilline $0{,}45$, éthylvanilline $0{,}55$.
+:::
+
+::: etape La boucle
+Pour chaque nom, le test calcule l’écart entre la valeur de référence et `Rf` ; si cet écart est inférieur à $0{,}03$, le programme affiche le nom et `Rf`.
+:::
+
+::: resultat
+`ref` contient les rapports frontaux de référence ; la boucle affiche chaque espèce dont la valeur est proche de celle mesurée.
+:::
+
+::: attention Erreur fréquente
+Penser que `abs` arrondit : `abs` donne la valeur absolue, c’est-à-dire l’écart sans tenir compte du signe.
+:::
+
+## Question 3 : L’affichage
+
+::: methode
+On calcule l’écart pour chacune des trois espèces.
+:::
+
+::: etape Écarts
+Coumarine : $0{,}25$ ; vanilline : $0$ ; éthylvanilline : $0{,}10$. Seul l’écart de la vanilline est inférieur à $0{,}03$.
+:::
+
+::: etape Affichage
+```console
+vanilline 0.45
+```
+:::
+
+::: resultat
+Le programme affiche `vanilline 0.45` : l’arôme de l’extrait est probablement de la vanilline.
+:::
+
+::: attention Erreur fréquente
+Croire que le programme affiche les trois noms : il n’affiche que ceux qui passent le test.
+:::
+
+## Question 4 : La tolérance
+
+::: methode
+On pense à la précision des mesures à la règle.
+:::
+
+::: etape Précision des mesures
+On mesure $d$ et $D$ au millimètre près : $d$ peut valoir $2{,}6$ ou $2{,}8$ cm, ce qui donne $0{,}43$ ou $0{,}47$.
+:::
+
+::: etape Conséquence
+Exiger l’égalité exacte ferait rater l’identification au moindre écart de mesure ; la tolérance de $0{,}03$ en tient compte, tout en restant inférieure à l’écart entre deux références ($0{,}10$ au minimum).
+:::
+
+::: resultat
+Les distances sont mesurées avec une incertitude : on accepte un petit écart, plus petit que l’écart entre deux références.
+:::
+
+::: attention Erreur fréquente
+Choisir une tolérance trop grande, comme $0{,}2$ : deux espèces différentes pourraient alors être reconnues pour la même tache.
+:::
+
+## Question 5 : Deux autres mesures
+
+::: methode
+On refait le calcul de `Rf` puis le test pour chaque espèce.
+:::
+
+::: etape Avec `d = 4.2`
+$R_f = \dfrac{4{,}2}{6{,}0} = 0{,}70$ : l’écart avec la coumarine est nul. Le programme affiche :
+```console
+coumarine 0.7
+```
+:::
+
+::: etape Avec `d = 3.0`
+$R_f = \dfrac{3{,}0}{6{,}0} = 0{,}50$ : l’écart vaut $0{,}05$ avec la vanilline et avec l’éthylvanilline, plus que $0{,}03$. Le programme n’affiche rien.
+:::
+
+::: resultat
+Avec `d = 4.2`, il affiche `coumarine 0.7` ; avec `d = 3.0`, il n’affiche rien : la tache ne correspond à aucune référence.
+:::
+
+::: attention Erreur fréquente
+Penser que Python écrit `0.70` : il n’affiche pas le zéro final d’un nombre décimal.
+:::
+
+::: retenir
+- $R_f = \dfrac{d}{D}$ se compare à des références mesurées dans les mêmes conditions.
+- Une tolérance tient compte de la précision des mesures.
+- Aucun affichage : la tache ne correspond à aucune espèce connue.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `D` : distance de l’éluant ; `d` : de la tache ; $R_f = 0{,}45$.
+2. Les $R_f$ de référence ; la boucle affiche les espèces proches de la mesure.
+3. `vanilline 0.45` : c’est probablement de la vanilline.
+4. Les mesures ont une incertitude.
+5. `coumarine 0.7` ; rien avec `d = 3.0`.
+
+===
+
+=== Problème - La synthèse de l’aspirine
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+L’aspirine, ou acide acétylsalicylique $\mathrm{C_9H_8O_4}$, se synthétise à partir d’acide salicylique $\mathrm{C_7H_6O_3}$ et d’anhydride acétique $\mathrm{C_4H_6O_3}$ ; il se forme aussi de l’acide éthanoïque $\mathrm{C_2H_4O_2}$. Voici les étapes du protocole, dans le désordre :
+- a. filtrer sous vide les cristaux d’aspirine ;
+- b. chauffer le mélange à reflux pendant $20$ minutes ;
+- c. mesurer la température de fusion et réaliser une CCM ;
+- d. refroidir le ballon dans un bain d’eau glacée : l’aspirine cristallise ;
+- e. rincer les cristaux à l’eau glacée, puis les sécher à l’étuve ;
+- f. introduire les réactifs dans le ballon.
+
+La filtration se fait avec le montage ci-dessous.
+
+[IMAGE_1]
+
+Données : température de fusion de l’aspirine : $135$ °C ; l’aspirine est peu soluble dans l’eau froide, plus soluble dans l’eau chaude.
+
+1. Remettre les étapes dans l’ordre et associer chacune à la transformation, à l’isolement, à la purification ou à l’identification.
+2. Écrire l’équation de la synthèse et vérifier qu’elle est ajustée.
+3. Nommer les éléments numérotés du montage de filtration.
+4. Pourquoi rince-t-on les cristaux à l’eau glacée et non à l’eau tiède ?
+5. Les cristaux secs fondent à $135$ °C et donnent une seule tache, à la hauteur d’une aspirine du commerce. Conclure. L’aspirine est-elle une espèce naturelle ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’ordre des étapes
+
+::: methode
+On suit les quatre étapes d’une synthèse : transformation, isolement, purification, identification.
+:::
+
+::: etape Transformation et isolement
+Transformation : f (introduire les réactifs), puis b (chauffer à reflux). Isolement : d (faire cristalliser l’aspirine), puis a (filtrer).
+:::
+
+::: etape Purification et identification
+Purification : e (rincer et sécher). Identification : c (température de fusion et CCM).
+:::
+
+::: resultat
+Ordre : f, b, d, a, e, c.
+:::
+
+::: attention Erreur fréquente
+Filtrer avant de refroidir : à chaud, l’aspirine est en partie dissoute et passerait dans le filtrat.
+:::
+
+## Question 2 : L’équation
+
+::: methode
+On écrit les réactifs à gauche, les produits à droite, puis on compte les atomes de chaque élément.
+:::
+
+::: etape Équation
+$$\mathrm{C_7H_6O_3 + C_4H_6O_3 \rightarrow}$$
+$$\mathrm{C_9H_8O_4 + C_2H_4O_2}$$
+:::
+
+::: etape Vérification
+Carbone : $7 + 4 = 11$ et $9 + 2 = 11$. Hydrogène : $6 + 6 = 12$ et $8 + 4 = 12$. Oxygène : $3 + 3 = 6$ et $4 + 2 = 6$.
+:::
+
+::: resultat
+L’équation est ajustée : tous les nombres stœchiométriques valent $1$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’acide éthanoïque : sans ce second produit, aucun élément n’est conservé.
+:::
+
+## Question 3 : La filtration sous vide
+
+::: methode
+On reconnaît les pièces du montage de haut en bas.
+:::
+
+::: etape Le haut du montage
+1 : entonnoir Büchner ; 2 : papier filtre ; 3 : cristaux d’aspirine retenus sur le filtre.
+:::
+
+::: etape Le bas du montage
+4 : fiole à vide ; 5 : filtrat ; 6 : tuyau relié à la trompe à eau, qui aspire l’air et accélère la filtration.
+:::
+
+[IMAGE_2]
+
+::: resultat
+1 : Büchner ; 2 : papier filtre ; 3 : cristaux ; 4 : fiole à vide ; 5 : filtrat ; 6 : vers la trompe à eau.
+:::
+
+::: attention Erreur fréquente
+Confondre le filtrat et le produit : ici, le produit est le solide resté sur le filtre ; le filtrat est le liquide recueilli dans la fiole.
+:::
+
+## Question 4 : L’eau glacée
+
+::: methode
+On utilise la donnée sur la solubilité de l’aspirine.
+:::
+
+::: etape Rôle du rinçage
+Le rinçage entraîne les impuretés solubles (acide éthanoïque, reste d’anhydride) collées aux cristaux.
+:::
+
+::: etape Choix de l’eau glacée
+L’aspirine est peu soluble dans l’eau froide : on perd très peu de produit. À l’eau tiède, une partie des cristaux se dissoudrait.
+:::
+
+::: resultat
+On rince à l’eau glacée pour éliminer les impuretés sans dissoudre l’aspirine.
+:::
+
+::: attention Erreur fréquente
+Rincer abondamment « pour bien nettoyer » : même froide, l’eau dissout un peu d’aspirine ; on rince avec peu d’eau.
+:::
+
+## Question 5 : Conclusion
+
+::: methode
+On combine les deux mesures : température de fusion et CCM.
+:::
+
+::: etape Identité et pureté
+$135$ °C est la température de fusion de l’aspirine pure ; une seule tache, à la hauteur de l’aspirine du commerce : le produit est de l’aspirine pure.
+:::
+
+::: etape Origine
+L’aspirine n’existe pas dans la nature : l’écorce de saule contient des espèces voisines, mais pas l’acide acétylsalicylique.
+:::
+
+::: resultat
+Les cristaux sont de l’aspirine pure ; l’aspirine est une espèce synthétique artificielle, pas une espèce naturelle.
+:::
+
+::: attention Erreur fréquente
+Croire que l’aspirine est extraite du saule : on en tirait autrefois des espèces voisines, mais l’aspirine elle-même est fabriquée.
+:::
+
+::: retenir
+- Ordre d’une synthèse : transformation, isolement, purification, identification.
+- Filtration sous vide : le produit reste sur le filtre, le filtrat passe dans la fiole.
+- On rince un solide avec un liquide froid dans lequel il est peu soluble.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. f, b (transformation) ; d, a (isolement) ; e (purification) ; c (identification).
+2. Équation ajustée, nombres stœchiométriques égaux à $1$.
+3. Büchner, papier filtre, cristaux, fiole à vide, filtrat, vers la trompe à eau.
+4. L’aspirine est peu soluble dans l’eau glacée : on en perd très peu.
+5. Aspirine pure ; espèce synthétique artificielle.
+
+===
+
+=== Type examen - La vanilline : extraite ou synthétisée ?
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document 1.** La vanille naturelle provient des gousses d’une orchidée tropicale. Son extrait contient de la vanilline et des centaines d’autres espèces. La vanilline extraite des gousses coûte souvent plus de $1\,000$ € le kilogramme ; la vanilline fabriquée en usine, de l’ordre de $15$ € le kilogramme.
+
+**Document 2.** Au laboratoire, un élève synthétise de la vanilline. Il réalise une CCM avec trois dépôts : G (extrait de gousse), S (son produit) et V (vanilline pure du commerce). Depuis la ligne de dépôt, le front est à $6{,}0$ cm ; les taches sont à $1{,}2$ cm, $2{,}7$ cm et $4{,}4$ cm pour G, à $2{,}7$ cm pour S et pour V.
+
+[IMAGE_1]
+
+**Document 3.** Au banc Kofler, le produit S fond à $82$ °C. La vanilline pure fond à $82$ °C.
+
+1. La vanilline fabriquée en usine est-elle naturelle, synthétique identique à une espèce naturelle, ou artificielle ?
+2. Combien d’espèces l’extrait G contient-il au moins ? Contient-il de la vanilline ?
+3. Le produit S est-il de la vanilline ? Est-il pur ? Utiliser les documents 2 et 3.
+4. Calculer le rapport frontal de la vanilline.
+5. Combien de fois la vanilline extraite est-elle plus chère, au moins ? Pourquoi un arôme d’extrait de vanille n’a-t-il pas exactement le goût de la vanilline pure ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’origine de la vanilline d’usine
+
+::: methode
+On se demande si l’espèce est fabriquée, puis si elle existe aussi dans la nature.
+:::
+
+::: etape Fabriquée
+La vanilline d’usine est obtenue par une transformation chimique : elle est synthétique.
+:::
+
+::: etape Existe aussi dans la nature
+La vanilline existe dans les gousses de vanille : la vanilline d’usine est la même espèce.
+:::
+
+::: resultat
+La vanilline d’usine est synthétique, identique à la vanilline naturelle.
+:::
+
+::: attention Erreur fréquente
+La qualifier d’artificielle : une espèce artificielle n’existe pas dans la nature, ce qui n’est pas le cas de la vanilline.
+:::
+
+## Question 2 : L’extrait de gousse
+
+::: methode
+On compte les taches du dépôt G et on les compare à la référence V.
+:::
+
+::: etape Nombre d’espèces
+Le dépôt G présente trois taches : au moins trois espèces séparées par la chromatographie.
+:::
+
+::: etape Vanilline
+La tache de G à $2{,}7$ cm est à la hauteur de la tache de V, la vanilline pure.
+:::
+
+::: resultat
+L’extrait G contient au moins trois espèces, dont la vanilline.
+:::
+
+::: attention Erreur fréquente
+Dire que G contient exactement trois espèces : le document 1 parle de centaines d’espèces ; beaucoup ne sont pas séparées ou pas révélées.
+:::
+
+## Question 3 : Le produit S
+
+::: methode
+On rassemble deux preuves indépendantes : la CCM et la température de fusion.
+:::
+
+::: etape La CCM
+S ne donne qu’une seule tache, à $2{,}7$ cm comme la référence V : S contient de la vanilline et une seule espèce visible.
+:::
+
+[IMAGE_2]
+
+::: etape Le banc Kofler
+S fond à $82$ °C, comme la vanilline pure ; un produit impur fondrait plus bas.
+:::
+
+::: resultat
+Le produit S est de la vanilline pure.
+:::
+
+::: attention Erreur fréquente
+S’appuyer sur une seule mesure : c’est l’accord de la CCM et de la température de fusion qui rend la conclusion solide.
+:::
+
+## Question 4 : Le rapport frontal
+
+::: methode
+$R_f = \dfrac{d}{D}$ avec $d$ la distance de la tache et $D$ celle du front.
+:::
+
+::: etape Valeurs
+$d = 2{,}7$ cm ; $D = 6{,}0$ cm.
+:::
+
+::: etape Calcul
+$$R_f = \dfrac{2{,}7}{6{,}0} = 0{,}45$$
+:::
+
+::: resultat
+Dans ces conditions, le rapport frontal de la vanilline vaut $0{,}45$.
+:::
+
+::: attention Erreur fréquente
+Mesurer la tache depuis le bas de la plaque : on doit partir de la ligne de dépôt, comme pour le front.
+:::
+
+## Question 5 : Prix et goût
+
+::: methode
+On compare les prix par un quotient, puis on compare la composition des deux arômes.
+:::
+
+::: etape Le prix
+$$\dfrac{1\,000}{15} \approx 67$$
+La vanilline extraite est au moins $67$ fois plus chère.
+:::
+
+::: etape Le goût
+L’extrait de vanille est un mélange : il contient la vanilline et des centaines d’autres espèces qui modifient le goût. La vanilline pure, qu’elle soit extraite ou synthétisée, a toujours le même goût.
+:::
+
+::: resultat
+La vanilline extraite coûte au moins $67$ fois plus ; l’extrait a un goût plus riche car c’est un mélange, pas parce que sa vanilline serait différente.
+:::
+
+::: attention Erreur fréquente
+Croire que la vanilline extraite et la vanilline synthétique ont des goûts différents : seule la présence des autres espèces de l’extrait fait la différence.
+:::
+
+::: retenir
+- Une espèce synthétique peut être identique à une espèce naturelle.
+- La CCM et la température de fusion permettent d’identifier une espèce et de contrôler sa pureté.
+- Un extrait naturel est un mélange ; une espèce pure a les mêmes propriétés quelle que soit son origine.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Synthétique, identique à la vanilline naturelle.
+2. Au moins trois espèces, dont la vanilline.
+3. Oui : une seule tache à la hauteur de V et fusion à $82$ °C ; S est pure.
+4. $R_f = 0{,}45$.
+5. Au moins $67$ fois ; l’extrait contient d’autres espèces qui modifient le goût.
+
+===
+
+=== Type examen - Le parfum de jasmin
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+L’éthanoate de benzyle $\mathrm{C_9H_{10}O_2}$, à l’odeur de jasmin, est présent dans la fleur de jasmin. On le synthétise à partir d’acide éthanoïque $\mathrm{C_2H_4O_2}$ et d’alcool benzylique $\mathrm{C_7H_8O}$ ; il se forme aussi de l’eau. Un élève introduit $0{,}40$ mol d’acide et $0{,}15$ mol d’alcool dans un ballon et propose le montage ci-dessous.
+
+[IMAGE_1]
+
+Après la transformation, il verse le mélange refroidi dans une ampoule à décanter contenant de l’eau salée.
+
+Données : densités : éthanoate de benzyle $1{,}05$ ; eau salée saturée $1{,}20$ ; eau pure $1{,}00$. L’ester est très peu soluble dans l’eau salée.
+
+1. Le montage comporte trois erreurs. Les relever et les corriger.
+2. Quel élément manque dans le ballon ? À quoi sert-il ?
+3. Écrire l’équation de la réaction. Déterminer le réactif limitant et la quantité maximale d’ester.
+4. Dans l’ampoule, l’ester est-il dans la phase supérieure ou inférieure ? Et si l’on avait utilisé de l’eau pure ?
+5. Comment vérifier que l’ester obtenu est identique à celui du jasmin ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les trois erreurs
+
+::: methode
+On compare le montage aux règles du montage à reflux : sens de l’eau, haut ouvert, remplissage du ballon.
+:::
+
+::: etape Le circuit d’eau
+L’eau froide arrive par la tubulure du haut et repart par le bas : le manchon ne se remplit pas. Il faut faire entrer l’eau par le bas et la faire sortir par le haut.
+:::
+
+::: etape Le bouchon et le remplissage
+Le haut du réfrigérant est bouché : en chauffant, la surpression pourrait faire éclater le montage ; on retire le bouchon. Le ballon est rempli aux trois quarts : on le remplit au plus à moitié, pour limiter les débordements à l’ébullition.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Erreurs : eau entrant par le haut, réfrigérant bouché, ballon trop rempli. Corrections : eau entrant en bas, haut ouvert, ballon rempli au plus à moitié.
+:::
+
+::: attention Erreur fréquente
+Proposer de boucher le réfrigérant « avec du coton » ou « avec un bouchon percé » pour retenir les odeurs : c’est le réfrigérant qui retient les vapeurs, le haut doit rester libre.
+:::
+
+## Question 2 : L’élément manquant
+
+::: methode
+On cherche, dans le ballon, ce qui assure une ébullition régulière.
+:::
+
+::: etape Observation
+Le ballon ne contient que le mélange réactionnel : il n’y a pas de grains de pierre ponce.
+:::
+
+::: etape Rôle
+La pierre ponce régularise l’ébullition : sans elle, de grosses bulles peuvent se former brusquement et projeter du liquide chaud dans le réfrigérant.
+:::
+
+::: resultat
+Il manque la pierre ponce, qui régularise l’ébullition et évite les projections.
+:::
+
+::: attention Erreur fréquente
+Ajouter la pierre ponce dans un liquide déjà bouillant : l’ébullition peut alors devenir brutale ; on la met avant de chauffer.
+:::
+
+## Question 3 : Équation et réactif limitant
+
+::: methode
+On écrit l’équation ajustée, puis on compare les quantités divisées par les nombres stœchiométriques.
+:::
+
+::: etape Équation
+$$\mathrm{C_2H_4O_2 + C_7H_8O \rightarrow}$$
+$$\mathrm{C_9H_{10}O_2 + H_2O}$$
+Carbone : $2 + 7 = 9$ ; hydrogène : $4 + 8 = 12 = 10 + 2$ ; oxygène : $2 + 1 = 3 = 2 + 1$.
+:::
+
+::: etape Réactif limitant
+Les nombres stœchiométriques valent $1$ : on compare $0{,}40$ mol d’acide et $0{,}15$ mol d’alcool. L’alcool est limitant ; il peut se former au plus $0{,}15$ mol d’ester, et il reste au moins $0{,}25$ mol d’acide.
+:::
+
+::: resultat
+L’alcool benzylique est limitant : on obtient au plus $0{,}15$ mol d’éthanoate de benzyle.
+:::
+
+::: attention Erreur fréquente
+Prendre l’acide comme réactif limitant parce que sa quantité est « la plus grande » : c’est le réactif en plus petite proportion qui limite.
+:::
+
+## Question 4 : La position de l’ester
+
+::: methode
+Le liquide le moins dense se place au-dessus.
+:::
+
+::: etape Avec l’eau salée
+Ester : $1{,}05$ ; eau salée : $1{,}20$. Comme $1{,}05 < 1{,}20$, l’ester forme la phase supérieure.
+:::
+
+::: etape Avec l’eau pure
+Comme $1{,}05 > 1{,}00$, l’ester serait plus dense que l’eau : il formerait la phase inférieure. De plus, il serait un peu plus soluble dans l’eau pure.
+:::
+
+::: resultat
+Avec l’eau salée, l’ester est au-dessus ; avec de l’eau pure, il serait au-dessous.
+:::
+
+::: attention Erreur fréquente
+Affirmer que « la phase organique est toujours au-dessus » : sa position dépend des densités comparées, et ici elle change avec le liquide utilisé.
+:::
+
+## Question 5 : Identifier l’ester
+
+::: methode
+On compare le produit à une référence et à l’extrait naturel, dans les mêmes conditions.
+:::
+
+::: etape La chromatographie
+On dépose sur une même plaque le produit, un extrait de jasmin et de l’éthanoate de benzyle pur : si le produit et l’extrait présentent une tache à la hauteur de la référence, ils contiennent la même espèce.
+:::
+
+::: etape Une autre grandeur
+L’ester est liquide à température ambiante : on peut mesurer sa densité ou sa température d’ébullition et les comparer aux valeurs des tables.
+:::
+
+::: resultat
+On compare par CCM le produit, l’extrait de jasmin et une référence pure, et l’on mesure une grandeur caractéristique comme la densité.
+:::
+
+::: attention Erreur fréquente
+Comparer l’odeur : le nez n’est pas un instrument de mesure, et sentir un produit de synthèse au-dessus du flacon est dangereux.
+:::
+
+::: retenir
+- Montage à reflux : eau entrant en bas, haut ouvert, ballon rempli au plus à moitié, pierre ponce.
+- Le réactif limitant fixe la quantité maximale de produit.
+- La position des phases se déduit des densités, cas par cas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Eau entrant par le haut, réfrigérant bouché, ballon trop rempli.
+2. La pierre ponce : elle régularise l’ébullition.
+3. L’alcool benzylique ; au plus $0{,}15$ mol d’ester.
+4. Au-dessus avec l’eau salée ; au-dessous avec l’eau pure.
+5. CCM avec l’extrait de jasmin et une référence ; mesure de la densité.
+
+===

@@ -1,5 +1,429 @@
 Titre: Titrages pH-métriques et conductimétriques
 
 <!-- optitab:1 -->
+::: objectifs
+Préparer une solution de concentration donnée à partir d’une solution commerciale (titre massique, densité), établir la composition du système au cours d’un titrage, mettre en œuvre et exploiter un titrage avec suivi pH-métrique ou conductimétrique, repérer l’équivalence (tangentes parallèles, dérivée, intersection de deux droites, indicateur coloré), justifier les pentes d’une courbe conductimétrique, programmer l’évolution des quantités de matière et écrire un résultat avec son incertitude.
+:::
 
-En préparation.
+::: prerequis
+Couples acide-base et réactions acide-base (chapitre « Transformations acide-base ») ; conductivité et loi de Kohlrausch (chapitre « Méthodes physiques d’analyse ») ; titrage avec suivi colorimétrique, équivalence et tableau d’avancement (classe de première).
+:::
+
+Un vinaigre affiche « 6 % d’acidité », un déboucheur « hydroxyde de sodium : 15 % », un sérum physiologique « chlorure de sodium : 9 g par litre ». Comment un laboratoire de contrôle vérifie-t-il ces indications ? On ne peut pas compter les entités dissoutes : on les fait **réagir** avec une espèce dont on connaît exactement la quantité ajoutée, et on repère le moment où elles ont toutes réagi. C’est le principe du **titrage**. En première, la fin de la réaction était repérée par un changement de couleur ; ici, on suit la transformation avec un **pH-mètre** ou un **conductimètre**, ce qui fonctionne aussi avec des solutions incolores et donne une courbe que l’on peut exploiter.
+
+## I. Préparer une solution à partir d’une solution commerciale
+
+Les produits du laboratoire sont souvent achetés concentrés. Leur étiquette n’indique pas une concentration en $\mathrm{mol\cdot L^{-1}}$, mais un **pourcentage en masse** et une **densité**. Il faut savoir passer de ces indications à la concentration, puis diluer.
+
+::: definition Titre massique et densité
+- Le **titre massique** $t$ d’une solution en un soluté est le quotient de la masse de soluté par la masse de solution :
+$$t = \frac{m_\text{soluté}}{m_\text{solution}}$$
+Il est sans unité et souvent exprimé en pourcentage : $t = 28\ \%$ signifie $28\ \mathrm{g}$ de soluté dans $100\ \mathrm{g}$ de solution.
+- La **densité** $d$ d’une solution est le quotient de sa masse volumique par celle de l’eau :
+$$d = \frac{\rho_\text{solution}}{\rho_\text{eau}}$$
+avec $\rho_\text{eau} = 1{,}00\ \mathrm{kg\cdot L^{-1}}$, soit $1{,}00 \times 10^{3}\ \mathrm{g\cdot L^{-1}}$. La densité est sans unité.
+:::
+
+::: propriete Concentration en soluté apporté
+La concentration en quantité de matière de soluté apporté d’une solution de titre massique $t$ et de densité $d$ vaut
+$$c = \frac{t \times \rho_\text{solution}}{M} = \frac{t \times d \times \rho_\text{eau}}{M}$$
+où $M$ est la masse molaire du soluté. Avec $\rho_\text{eau}$ en $\mathrm{g\cdot L^{-1}}$ et $M$ en $\mathrm{g\cdot mol^{-1}}$, $c$ est en $\mathrm{mol\cdot L^{-1}}$.
+:::
+
+::: demonstration
+On raisonne sur un volume $V$ de solution. Sa masse vaut
+$$m_\text{solution} = \rho_\text{solution} \times V = d \times \rho_\text{eau} \times V$$
+Elle contient la masse de soluté $m_\text{soluté} = t \times m_\text{solution}$, soit la quantité de matière $n = \dfrac{m_\text{soluté}}{M}$. Donc :
+$$
+\begin{aligned}
+c = \frac{n}{V} &= \frac{t \times d \times \rho_\text{eau} \times V}{M \times V} \\
+&= \frac{t \times d \times \rho_\text{eau}}{M}
+\end{aligned}
+$$
+Le volume choisi se simplifie : le résultat n’en dépend pas.
+:::
+
+::: exemple Ammoniaque commerciale
+Étiquette : ammoniac $\ce{NH3}$ à $28\ \%$ en masse, densité $0{,}90$ ; $M(\ce{NH3}) = 17{,}0\ \mathrm{g\cdot mol^{-1}}$.
+$$
+\begin{aligned}
+c &= \frac{t \times d \times \rho_\text{eau}}{M} \\
+&= \frac{0{,}28 \times 0{,}90 \times 1{,}00 \times 10^{3}\ \mathrm{g\cdot L^{-1}}}{17{,}0\ \mathrm{g\cdot mol^{-1}}} \\
+&\approx 15\ \mathrm{mol\cdot L^{-1}}
+\end{aligned}
+$$
+Le titre et la densité ont deux chiffres significatifs : on en garde deux.
+:::
+
+::: attention
+Le titre s’écrit en nombre décimal dans le calcul : $28\ \% = 0{,}28$. Et $\rho_\text{eau}$ doit être exprimée en $\mathrm{g\cdot L^{-1}}$ (et non en $\mathrm{kg\cdot L^{-1}}$) pour obtenir $c$ en $\mathrm{mol\cdot L^{-1}}$ avec $M$ en $\mathrm{g\cdot mol^{-1}}$.
+:::
+
+Une solution aussi concentrée est inutilisable telle quelle pour un titrage : on la **dilue**. Au cours d’une dilution, la quantité de soluté prélevée se retrouve entière dans la solution fille : $c_0 \times V_0 = c_1 \times V_1$.
+
+::: methode Préparer une solution de concentration donnée par dilution
+1. Calculer le **facteur de dilution** $F = \dfrac{c_0}{c_1} = \dfrac{V_1}{V_0}$, puis le volume à prélever $V_0 = \dfrac{c_1 \times V_1}{c_0}$.
+2. Prélever $V_0$ de solution mère avec une **pipette jaugée** (ou une pipette graduée si $V_0$ ne correspond à aucune pipette jaugée), à partir d’un bécher contenant la solution mère.
+3. Verser dans une **fiole jaugée** de volume $V_1$ contenant déjà un peu d’eau distillée.
+4. Compléter avec de l’eau distillée jusqu’au trait de jauge, boucher et agiter pour homogénéiser.
+:::
+
+[IMAGE_1]
+
+::: exemple
+Pour préparer $V_1 = 500{,}0\ \mathrm{mL}$ d’ammoniaque à $c_1 = 0{,}15\ \mathrm{mol\cdot L^{-1}}$ à partir de la solution commerciale ($c_0 \approx 15\ \mathrm{mol\cdot L^{-1}}$) : $F = \dfrac{15}{0{,}15} = 100$ et $V_0 = \dfrac{500{,}0\ \mathrm{mL}}{100} = 5{,}0\ \mathrm{mL}$. On utilise une pipette jaugée de $5{,}0\ \mathrm{mL}$ et une fiole jaugée de $500{,}0\ \mathrm{mL}$.
+:::
+
+::: attention Sécurité
+Les solutions commerciales concentrées d’acide chlorhydrique, d’ammoniaque ou d’hydroxyde de sodium sont **corrosives** et parfois irritantes par leurs vapeurs : blouse, gants, lunettes, manipulation sous hotte. On verse toujours la solution concentrée **dans l’eau**, jamais l’inverse : la dilution dégage de la chaleur et pourrait provoquer des projections. C’est pourquoi la fiole jaugée contient déjà de l’eau.
+:::
+
+## II. Principe d’un titrage
+
+::: definition Titrage, réaction support
+**Titrer** une espèce chimique dissoute, c’est déterminer sa quantité de matière dans un volume connu de solution (la **prise d’essai**). On la fait réagir avec une **espèce titrante**, de concentration connue, versée progressivement à la burette graduée. La transformation qui se produit est la **réaction support** du titrage : elle doit être **totale**, **rapide** et **unique** (l’espèce titrante ne réagit qu’avec l’espèce titrée).
+:::
+
+En première, les réactions support étaient des réactions d’oxydo-réduction. En terminale, on utilise surtout des **réactions acide-base** entre l’espèce titrée et un acide fort ou une base forte, qui sont totales :
+- acide chlorhydrique titré par la soude :
+$$\ce{H3O+ + HO- -> 2 H2O}$$
+- acide éthanoïque titré par la soude :
+$$\ce{CH3COOH + HO- -> CH3COO- + H2O}$$
+- ammoniac titré par l’acide chlorhydrique :
+$$\ce{NH3 + H3O+ -> NH4+ + H2O}$$
+
+On écrit une simple flèche : ces réactions sont considérées comme totales (le chapitre « Force des acides et des bases » le justifiera). La solution titrée est placée dans un bécher, sous la burette ; un agitateur magnétique homogénéise le mélange et une sonde mesure une grandeur (pH ou conductivité) après chaque ajout.
+
+[IMAGE_2]
+
+::: definition Équivalence
+L’**équivalence** est atteinte lorsque les réactifs ont été introduits dans les **proportions stœchiométriques** de la réaction support : l’espèce titrée et l’espèce titrante versée sont alors entièrement consommées. Il y a **changement de réactif limitant** : avant l’équivalence, l’espèce titrante versée est le réactif limitant ; après l’équivalence, c’est l’espèce titrée. Le volume de solution titrante versé à l’équivalence est noté $V_\mathrm{E}$.
+:::
+
+::: propriete Relation à l’équivalence
+Si la réaction support s’écrit
+$$a\ \text{titrée} + b\ \text{titrante} \longrightarrow \ldots$$
+alors, à l’équivalence :
+$$\frac{n_0(\text{titrée})}{a} = \frac{n_\mathrm{E}(\text{titrante})}{b}$$
+où $n_0(\text{titrée}) = c \times V$ est la quantité d’espèce titrée dans la prise d’essai (concentration $c$, volume $V$) et $n_\mathrm{E}(\text{titrante}) = c' \times V_\mathrm{E}$ la quantité d’espèce titrante versée à l’équivalence (concentration $c'$) :
+$$\frac{c \times V}{a} = \frac{c' \times V_\mathrm{E}}{b}$$
+:::
+
+::: demonstration
+On note $x_\mathrm{E}$ l’avancement à l’équivalence. La réaction étant totale et les deux réactifs entièrement consommés :
+- espèce titrée : $n_0(\text{titrée}) - a\,x_\mathrm{E} = 0$, donc $x_\mathrm{E} = \dfrac{n_0(\text{titrée})}{a}$ ;
+- espèce titrante : $n_\mathrm{E}(\text{titrante}) - b\,x_\mathrm{E} = 0$, donc $x_\mathrm{E} = \dfrac{n_\mathrm{E}(\text{titrante})}{b}$.
+
+En égalant les deux expressions de $x_\mathrm{E}$, on obtient la relation.
+:::
+
+::: exemple
+On titre $V_\mathrm{A} = 20{,}0\ \mathrm{mL}$ d’acide chlorhydrique par la soude de concentration $c_\mathrm{B} = 0{,}100\ \mathrm{mol\cdot L^{-1}}$ ; $V_\mathrm{E} = 12{,}6\ \mathrm{mL}$. La réaction $\ce{H3O+ + HO- -> 2 H2O}$ a pour coefficients $a = b = 1$ :
+$$
+\begin{aligned}
+c_\mathrm{A} \times V_\mathrm{A} &= c_\mathrm{B} \times V_\mathrm{E} \\
+c_\mathrm{A} &= \frac{c_\mathrm{B} \times V_\mathrm{E}}{V_\mathrm{A}} = \frac{0{,}100 \times 12{,}6}{20{,}0} \\
+&= 6{,}30 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}
+\end{aligned}
+$$
+Les volumes étant dans la même unité, inutile de les convertir : leur quotient est sans unité.
+:::
+
+::: attention Équivalence ou équilibre ?
+L’indice « E » désigne l’**équivalence** (un instant du titrage, fixé par la quantité d’espèce titrée) ; l’indice « éq » désigne l’**état d’équilibre** d’un système. Ne pas les confondre. De plus, ajouter de l’eau distillée dans le bécher (par exemple pour immerger la sonde) ne change pas la quantité d’espèce titrée : $V_\mathrm{E}$ ne change pas.
+:::
+
+::: attention
+À l’équivalence, les réactifs ne sont pas « en quantités égales » : ils sont dans les proportions **stœchiométriques**. Les deux énoncés ne coïncident que si $a = b$.
+:::
+
+## III. Composition du système au cours du titrage
+
+Pour comprendre les courbes de titrage, il faut savoir ce que contient le bécher après chaque ajout. Comme la réaction support est totale, la réponse se lit sur un tableau d’avancement dont l’avancement final est l’avancement maximal.
+
+::: propriete Avant et après l’équivalence
+- **Avant l’équivalence**, l’espèce titrante versée est entièrement consommée : l’espèce titrée est en excès et les produits s’accumulent.
+- **Après l’équivalence**, l’espèce titrée a entièrement disparu : l’espèce titrante versée s’accumule.
+- Les **ions spectateurs** ($\ce{Na+}$, $\ce{Cl-}$…) ne réagissent pas : leur quantité ne dépend que de ce qui a été introduit.
+:::
+
+::: methode Établir la composition après l’ajout d’un volume $V$
+1. Calculer les quantités introduites : $n_0$ (espèce titrée) et $n = c' \times V$ (espèce titrante versée).
+2. Repérer le réactif limitant en comparant $V$ et $V_\mathrm{E}$ (ou les quotients $\frac{n_0}{a}$ et $\frac{n}{b}$).
+3. Calculer l’avancement final $x_\mathrm{f} = x_\text{max}$ et en déduire toutes les quantités, sans oublier les ions spectateurs.
+:::
+
+::: exemple Acide chlorhydrique titré par la soude
+Le bécher contient $n_0 = 0{,}200\ \mathrm{mmol}$ d’ions $\ce{H3O+}$ (et autant d’ions $\ce{Cl-}$) ; on verse de la soude ($\ce{Na+}$, $\ce{HO-}$) à $c_\mathrm{B} = 0{,}100\ \mathrm{mol\cdot L^{-1}}$, donc $V_\mathrm{E} = 2{,}00\ \mathrm{mL}$. Comme $1\ \mathrm{mL} \times 1\ \mathrm{mol\cdot L^{-1}} = 1\ \mathrm{mmol}$, on peut calculer directement en $\mathrm{mmol}$.
+
+Pour $V_\mathrm{B} = 1{,}00\ \mathrm{mL}$ (avant l’équivalence) : $0{,}100\ \mathrm{mmol}$ d’ions $\ce{HO-}$ versés, tous consommés.
+- $n(\ce{H3O+}) = 0{,}200 - 0{,}100 = 0{,}100\ \mathrm{mmol}$
+- $n(\ce{HO-}) \approx 0$
+- $n(\ce{Na+}) = 0{,}100\ \mathrm{mmol}$
+- $n(\ce{Cl-}) = 0{,}200\ \mathrm{mmol}$
+
+Pour $V_\mathrm{B} = 3{,}00\ \mathrm{mL}$ (après l’équivalence) : $0{,}300\ \mathrm{mmol}$ d’ions $\ce{HO-}$ versés, dont $0{,}200\ \mathrm{mmol}$ consommés.
+- $n(\ce{H3O+}) \approx 0$
+- $n(\ce{HO-}) = 0{,}300 - 0{,}200 = 0{,}100\ \mathrm{mmol}$
+- $n(\ce{Na+}) = 0{,}300\ \mathrm{mmol}$
+- $n(\ce{Cl-}) = 0{,}200\ \mathrm{mmol}$
+:::
+
+::: methode Représenter l’évolution des quantités avec Python
+On calcule les quantités pour une liste de volumes versés. Avant l’équivalence, il reste $n_0 - n$ ions $\ce{H3O+}$ ; après, il y a $n - n_0$ ions $\ce{HO-}$ en excès. La fonction `max(…, 0)` traite les deux cas d’un coup : elle renvoie $0$ quand la différence est négative.
+:::
+
+Dans le programme, `n0` est la quantité initiale d’ions $\ce{H3O+}$ (en $\mathrm{mmol}$), `cB` la concentration de la soude (en $\mathrm{mol\cdot L^{-1}}$, soit en $\mathrm{mmol\cdot mL^{-1}}$) et `V` la liste des volumes versés, de $0$ à $5{,}0\ \mathrm{mL}$.
+
+```python
+import matplotlib.pyplot as plt
+
+n0 = 0.200   # H3O+ initial (mmol)
+cB = 0.100   # soude (mmol/mL)
+V = [k * 0.1 for k in range(51)]
+
+nH3O, nHO, nNa, nCl = [], [], [], []
+for v in V:
+    n = cB * v   # HO- versés (mmol)
+    nH3O.append(max(n0 - n, 0))
+    nHO.append(max(n - n0, 0))
+    nNa.append(n)    # spectateurs
+    nCl.append(n0)   # spectateurs
+
+plt.plot(V, nH3O, label="H3O+")
+plt.plot(V, nHO, label="HO-")
+plt.plot(V, nNa, label="Na+")
+plt.plot(V, nCl, "--", label="Cl-")
+plt.xlabel("V soude (mL)")
+plt.ylabel("n (mmol)")
+plt.legend()
+plt.show()
+```
+
+[IMAGE_3]
+
+Les courbes de $\ce{H3O+}$ et de $\ce{HO-}$ changent de pente à l’équivalence ($V_\mathrm{B} = 2{,}00\ \mathrm{mL}$) : c’est ce changement que les suivis pH-métrique et conductimétrique vont rendre visible.
+
+::: retenir
+Avant l’équivalence, le réactif titrant versé disparaît ; après, il s’accumule. Les ions spectateurs ne réagissent jamais.
+:::
+
+## IV. Titrage avec suivi pH-métrique
+
+### 1. Mettre en œuvre le titrage
+
+::: methode Protocole d’un titrage pH-métrique
+1. **Étalonner** le pH-mètre avec deux solutions tampons (par exemple de pH $7{,}0$ et $4{,}0$), en rinçant la sonde à l’eau distillée entre deux mesures.
+2. Prélever la prise d’essai à la **pipette jaugée** et la verser dans un bécher ; ajouter si besoin de l’eau distillée pour immerger la sonde, puis un barreau aimanté.
+3. **Rincer la burette** avec un peu de solution titrante (et non avec de l’eau, qui la diluerait), la remplir, chasser la bulle d’air sous le robinet et ajuster le zéro.
+4. Verser la solution titrante millilitre par millilitre en relevant le pH après stabilisation, puis **resserrer les ajouts** (par $0{,}2\ \mathrm{mL}$) au voisinage du saut de pH, où le pH varie vite.
+5. Poursuivre quelques millilitres après le saut pour bien voir la fin de la courbe.
+:::
+
+### 2. Allure de la courbe
+
+La courbe $\mathrm{pH} = f(V)$ comporte trois parties : une zone où le pH varie lentement (l’espèce titrée est en excès), un **saut de pH** brutal au voisinage de l’équivalence, puis une nouvelle zone de variation lente (l’espèce titrante est en excès). Ci-dessous, $20{,}0\ \mathrm{mL}$ d’acide à $5{,}00 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ sont titrés par la soude à $0{,}100\ \mathrm{mol\cdot L^{-1}}$ : $V_\mathrm{E} = 10{,}0\ \mathrm{mL}$ dans les deux cas.
+
+[IMAGE_4]
+
+::: propriete pH à l’équivalence
+À l’équivalence, le bécher contient les produits de la réaction support et les ions spectateurs. Leur nature fixe $\mathrm{pH_E}$ :
+- acide chlorhydrique titré par la soude : solution de chlorure de sodium, **neutre**, $\mathrm{pH_E} = 7{,}0$ à $25\ ^\circ\mathrm{C}$ ;
+- acide éthanoïque titré par la soude : solution d’ions éthanoate (une base), $\mathrm{pH_E} \gt 7$ ;
+- ammoniac titré par l’acide chlorhydrique : solution d’ions ammonium (un acide), $\mathrm{pH_E} \lt 7$.
+:::
+
+::: attention
+Le volume à l’équivalence ne dépend que des quantités introduites : les deux acides de la figure, de même concentration, donnent le même $V_\mathrm{E}$. C’est $\mathrm{pH_E}$ (et la hauteur du saut) qui diffère.
+:::
+
+### 3. Repérer l’équivalence
+
+Le point d’équivalence $E$ est au milieu du saut de pH, là où la courbe est la plus raide. Deux méthodes permettent de le placer précisément.
+
+::: methode Méthode des tangentes parallèles
+1. Tracer une tangente $T_1$ à la courbe juste avant le saut de pH, dans la partie où elle s’incurve.
+2. Tracer la tangente $T_2$ **parallèle** à $T_1$, de l’autre côté du saut.
+3. Tracer la droite $D$ parallèle à $T_1$ et $T_2$, à égale distance des deux.
+4. Le point d’intersection de $D$ et de la courbe est le point d’équivalence $E$ : son abscisse est $V_\mathrm{E}$, son ordonnée $\mathrm{pH_E}$.
+:::
+
+[IMAGE_5]
+
+::: methode Méthode de la dérivée
+Un logiciel (ou un programme) calcule $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V}$, la pente de la courbe. Elle est maximale (en valeur absolue) là où la courbe est la plus raide : **l’abscisse de l’extremum de la dérivée est $V_\mathrm{E}$**. À la main, on calcule les quotients $\dfrac{\Delta \mathrm{pH}}{\Delta V}$ entre deux mesures successives et l’on repère le plus grand.
+:::
+
+[IMAGE_6]
+
+::: remarque Quelle méthode choisir ?
+La méthode des tangentes se fait sur papier, avec une courbe tracée soigneusement. La méthode de la dérivée est plus précise quand on dispose de nombreux points resserrés autour du saut (acquisition par ordinateur) ; elle reste utilisable quand le saut est peu marqué. Pour un titrage d’acide faible par la soude, le pH à la **demi-équivalence** ($V = \frac{V_\mathrm{E}}{2}$) est égal au $\mathrm{p}K_\mathrm{A}$ du couple : ici $\mathrm{pH} \approx 4{,}8$ pour $V_\mathrm{B} = 5{,}0\ \mathrm{mL}$ (voir le chapitre « Force des acides et des bases »).
+:::
+
+### 4. Titrage colorimétrique : choisir un indicateur coloré
+
+Sans pH-mètre, on peut repérer l’équivalence par le changement de couleur d’un **indicateur coloré** acide-base, ajouté en quelques gouttes. Sa couleur change dans un domaine de pH appelé **zone de virage**.
+
+- hélianthine : rouge, puis orange de $3{,}1$ à $4{,}4$, puis jaune ;
+- rouge de méthyle : rouge, puis orange de $4{,}2$ à $6{,}2$, puis jaune ;
+- bleu de bromothymol (BBT) : jaune, puis vert de $6{,}0$ à $7{,}6$, puis bleu ;
+- phénolphtaléine : incolore, puis rose pâle de $8{,}2$ à $10{,}0$, puis rose.
+
+::: methode Choisir un indicateur coloré
+On choisit un indicateur dont la **zone de virage contient le pH à l’équivalence** (et qui est donc comprise dans le saut de pH) : la couleur change alors brutalement, pour une goutte de solution titrante, au moment de l’équivalence.
+:::
+
+[IMAGE_7]
+
+::: exemple
+Pour le titrage de l’acide éthanoïque par la soude ($\mathrm{pH_E} \approx 8{,}6$), la **phénolphtaléine** convient : sa zone de virage $[8{,}2\,;10{,}0]$ contient $\mathrm{pH_E}$. Avec l’hélianthine, la couleur changerait progressivement pendant les trois premiers millilitres (le pH passe de $3{,}0$ à $4{,}4$), bien avant l’équivalence : le résultat serait faux.
+:::
+
+## V. Titrage avec suivi conductimétrique
+
+Le pH-mètre ne détecte que les réactions qui font varier la concentration en ions $\ce{H3O+}$. Or au cours de presque tous les titrages, des ions apparaissent ou disparaissent : la **conductivité** de la solution change, et sa mesure permet aussi de repérer l’équivalence.
+
+::: rappel Loi de Kohlrausch
+Pour une solution diluée contenant les ions $X_i$, la conductivité vaut
+$$\sigma = \sum_i \lambda_i\,[X_i]$$
+avec $\sigma$ en $\mathrm{S\cdot m^{-1}}$, $\lambda_i$ conductivité molaire ionique en $\mathrm{S\cdot m^2\cdot mol^{-1}}$ et $[X_i]$ en $\mathrm{mol\cdot m^{-3}}$ ($1\ \mathrm{mmol\cdot L^{-1}} = 1\ \mathrm{mol\cdot m^{-3}}$).
+:::
+
+| Ion | $\lambda$ à $25\ ^\circ\mathrm{C}$ ($\mathrm{mS\cdot m^2\cdot mol^{-1}}$) |
+|---|---|
+| $\ce{H3O+}$ | $35{,}0$ |
+| $\ce{HO-}$ | $19{,}9$ |
+| $\ce{Cl-}$ | $7{,}63$ |
+| $\ce{NH4+}$ | $7{,}35$ |
+| $\ce{NO3-}$ | $7{,}14$ |
+| $\ce{Ag+}$ | $6{,}19$ |
+| $\ce{Na+}$ | $5{,}01$ |
+| $\ce{CH3COO-}$ | $4{,}09$ |
+
+Les ions $\ce{H3O+}$ et $\ce{HO-}$ conduisent beaucoup mieux le courant que les autres ions : leur apparition ou leur disparition se voit nettement.
+
+### 1. Mettre en œuvre le titrage
+
+Le montage est le même, la sonde de pH étant remplacée par une **cellule de conductimétrie** reliée à un **conductimètre** (étalonné avec une solution de conductivité connue).
+
+[IMAGE_8]
+
+::: methode Protocole d’un titrage conductimétrique
+1. Prélever la prise d’essai à la pipette jaugée et ajouter un **grand volume d’eau distillée** (environ $200\ \mathrm{mL}$ au total).
+2. Verser la solution titrante millilitre par millilitre en relevant $\sigma$ après chaque ajout ; il est inutile de resserrer les ajouts près de l’équivalence.
+3. Continuer nettement après l’équivalence pour disposer de plusieurs points de part et d’autre.
+:::
+
+::: remarque Pourquoi tant d’eau ?
+Si le volume du mélange reste presque constant (quelques millilitres versés pour $200\ \mathrm{mL}$), les concentrations sont proportionnelles aux quantités de matière, qui varient de façon affine avec le volume versé : la conductivité aussi. La dilution étant négligeable, les points s’alignent sur deux **droites**. L’eau ajoutée ne modifie pas $V_\mathrm{E}$.
+:::
+
+### 2. Exploiter la courbe
+
+::: propriete Courbe de titrage conductimétrique
+La courbe $\sigma = f(V)$ est formée de deux segments de droite de pentes différentes. Le volume à l’équivalence $V_\mathrm{E}$ est l’**abscisse du point d’intersection des deux droites** tracées au plus près des points.
+:::
+
+[IMAGE_9]
+
+Ce titrage est celui de la partie III : $20{,}0\ \mathrm{mL}$ d’acide chlorhydrique à $1{,}00 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ ($0{,}200\ \mathrm{mmol}$ d’ions $\ce{H3O+}$) additionnés de $180\ \mathrm{mL}$ d’eau, titrés par la soude à $0{,}100\ \mathrm{mol\cdot L^{-1}}$. On retrouve $V_\mathrm{E} = 2{,}0\ \mathrm{mL}$.
+
+::: methode Justifier les pentes à l’aide des conductivités molaires ioniques
+1. Écrire l’équation de la réaction support et lister les ions présents (sans oublier les ions spectateurs).
+2. **Avant l’équivalence** : pour chaque ion titrant versé, quels ions apparaissent dans le bécher, lesquels disparaissent ?
+3. **Après l’équivalence** : quels ions s’accumulent ?
+4. Comparer les conductivités molaires ioniques : un ion remplacé par un ion moins conducteur fait **diminuer** $\sigma$ ; des ions qui s’ajoutent sans que rien ne disparaisse font **augmenter** $\sigma$.
+:::
+
+::: exemple Acide chlorhydrique titré par la soude
+- **Avant l’équivalence** : chaque ion $\ce{HO-}$ versé consomme un ion $\ce{H3O+}$ ; l’ion $\ce{Na+}$ qui l’accompagne reste. Tout se passe comme si un ion $\ce{H3O+}$ ($\lambda = 35{,}0$) était **remplacé** par un ion $\ce{Na+}$ ($\lambda = 5{,}01$) : $\sigma$ **diminue**.
+- **Après l’équivalence** : les ions $\ce{Na+}$ et $\ce{HO-}$ ($\lambda = 19{,}9$) versés s’**ajoutent** sans réagir : $\sigma$ **augmente**.
+:::
+
+::: exemple Acide éthanoïque titré par la soude
+Réaction support :
+$$\ce{CH3COOH + HO- -> CH3COO- + H2O}$$
+- **Avant l’équivalence** : l’acide éthanoïque, très peu dissocié, est surtout sous forme de molécules, qui ne conduisent pas le courant. Chaque ajout fait **apparaître** un ion $\ce{CH3COO-}$ et un ion $\ce{Na+}$ : $\sigma$ augmente lentement.
+- **Après l’équivalence** : des ions $\ce{Na+}$ et $\ce{HO-}$ s’ajoutent ; comme $\lambda(\ce{HO-}) \gt \lambda(\ce{CH3COO-})$, $\sigma$ augmente **plus vite** : la pente devient plus forte.
+:::
+
+::: exemple Ions chlorure titrés par les ions argent
+Réaction support (précipitation, le solide formé ne conduit pas le courant) :
+$$\ce{Ag+ + Cl- -> AgCl(s)}$$
+- **Avant l’équivalence** : chaque ion $\ce{Ag+}$ versé précipite avec un ion $\ce{Cl-}$ ; l’ion $\ce{NO3-}$ qui l’accompagne reste en solution. Un ion $\ce{Cl-}$ ($\lambda = 7{,}63$) est remplacé par un ion $\ce{NO3-}$ ($\lambda = 7{,}14$) : $\sigma$ diminue **très légèrement**.
+- **Après l’équivalence** : les ions $\ce{Ag+}$ ($\lambda = 6{,}19$) et $\ce{NO3-}$ versés s’ajoutent : $\sigma$ augmente.
+:::
+
+[IMAGE_10]
+
+::: remarque Comparer les deux suivis
+- Le suivi conductimétrique convient aussi aux réactions qui ne sont pas acide-base, par exemple la précipitation $\ce{Ag+ + Cl- -> AgCl(s)}$ utilisée pour titrer les ions chlorure.
+- Il n’exige pas de points au voisinage de l’équivalence : les droites se tracent avec des points éloignés.
+- Le suivi pH-métrique, lui, donne en plus le pH à l’équivalence, utile pour choisir un indicateur coloré.
+:::
+
+## VI. Exploiter un titrage et évaluer l’incertitude
+
+::: methode Exploiter un titrage
+1. Écrire l’équation de la réaction support et la **relation à l’équivalence**, avec ses notations.
+2. Déterminer $V_\mathrm{E}$ en précisant la méthode (tangentes, dérivée, intersection de droites, virage).
+3. Calculer la quantité, puis la concentration de l’espèce titrée **dans la prise d’essai**.
+4. Remonter à la solution étudiée : multiplier par le **facteur de dilution** s’il y a eu dilution.
+5. Convertir si besoin : masse $m = n \times M$, concentration en masse $c_m = c \times M$, titre massique $t = \dfrac{c \times M}{d \times \rho_\text{eau}}$.
+6. Conclure par une phrase qui répond à la question, en comparant à la valeur attendue.
+:::
+
+::: exemple Exemple résolu : l’acidité d’un lait
+Un lait frais contient moins de $1{,}8\ \mathrm{g\cdot L^{-1}}$ d’acide lactique $\ce{C3H6O3}$ ($M = 90{,}1\ \mathrm{g\cdot mol^{-1}}$), un acide noté $\ce{AH}$ qui ne cède qu’un seul ion $\ce{H+}$. On titre $V = 20{,}0\ \mathrm{mL}$ de lait par la soude à $c_\mathrm{B} = 5{,}00 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ ; la méthode de la dérivée donne $V_\mathrm{E} = 7{,}6\ \mathrm{mL}$.
+1. Réaction support : $\ce{AH + HO- -> A- + H2O}$ ; à l’équivalence, $c \times V = c_\mathrm{B} \times V_\mathrm{E}$.
+2. $c = \dfrac{c_\mathrm{B} \times V_\mathrm{E}}{V} = \dfrac{5{,}00 \times 10^{-2} \times 7{,}6}{20{,}0} = 1{,}9 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$ (deux chiffres significatifs, comme $V_\mathrm{E}$).
+3. Le lait n’a pas été dilué : c’est sa concentration.
+4. $c_m = c \times M = 1{,}9 \times 10^{-2} \times 90{,}1 \approx 1{,}7\ \mathrm{g\cdot L^{-1}}$.
+5. Conclusion : $1{,}7\ \mathrm{g\cdot L^{-1}}$ est inférieur à $1{,}8\ \mathrm{g\cdot L^{-1}}$ : le lait est frais.
+:::
+
+::: propriete Incertitude-type composée
+Pour une concentration obtenue par $c_\mathrm{A} = \dfrac{c_\mathrm{B} \times V_\mathrm{E}}{V_\mathrm{A}}$, l’incertitude-type se calcule avec la formule (fournie par l’énoncé) :
+$$
+\begin{aligned}
+\left(\frac{u(c_\mathrm{A})}{c_\mathrm{A}}\right)^2 &= \left(\frac{u(c_\mathrm{B})}{c_\mathrm{B}}\right)^2 + \left(\frac{u(V_\mathrm{E})}{V_\mathrm{E}}\right)^2 \\
+&\quad + \left(\frac{u(V_\mathrm{A})}{V_\mathrm{A}}\right)^2
+\end{aligned}
+$$
+Le quotient $\dfrac{u(c_\mathrm{A})}{c_\mathrm{A}}$ est l’**incertitude relative** : on l’obtient en prenant la racine carrée. Les sources d’incertitude sont la concentration de la solution titrante, la lecture de la burette et le repérage de l’équivalence (qui pèsent dans $u(V_\mathrm{E})$) et le volume de la pipette jaugée.
+:::
+
+::: exemple
+Pour l’exemple de la partie II ($c_\mathrm{A} = 6{,}30 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$), avec $u(c_\mathrm{B}) = 0{,}001\ \mathrm{mol\cdot L^{-1}}$, $u(V_\mathrm{E}) = 0{,}1\ \mathrm{mL}$ et $u(V_\mathrm{A}) = 0{,}05\ \mathrm{mL}$ :
+$$
+\begin{aligned}
+\left(\frac{u(c_\mathrm{A})}{c_\mathrm{A}}\right)^2 &= \left(\frac{0{,}001}{0{,}100}\right)^2 + \left(\frac{0{,}1}{12{,}6}\right)^2 \\
+&\quad + \left(\frac{0{,}05}{20{,}0}\right)^2 \\
+&\approx 1{,}7 \times 10^{-4}
+\end{aligned}
+$$
+donc :
+$$\frac{u(c_\mathrm{A})}{c_\mathrm{A}} \approx \sqrt{1{,}7 \times 10^{-4}} \approx 1{,}3 \times 10^{-2}$$
+puis :
+$$
+\begin{aligned}
+u(c_\mathrm{A}) &\approx 1{,}3 \times 10^{-2} \times 6{,}30 \times 10^{-2} \\
+&\approx 0{,}08 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}
+\end{aligned}
+$$
+On écrit le résultat avec un chiffre significatif pour l’incertitude et le dernier chiffre de la valeur au même rang :
+$$c_\mathrm{A} = 6{,}30 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$$
+$$u(c_\mathrm{A}) = 0{,}08 \times 10^{-2}\ \mathrm{mol\cdot L^{-1}}$$
+:::
+
+::: methode Comparer à une valeur de référence
+On calcule le quotient $z = \dfrac{|c_\text{mes} - c_\text{réf}|}{u(c)}$. Si $z \le 2$, le résultat est **compatible** avec la valeur de référence ; sinon, on cherche une erreur (protocole, lecture, valeur annoncée fausse…).
+:::
+
+::: retenir
+- Relation à l’équivalence : $\dfrac{n_0(\text{titrée})}{a} = \dfrac{n_\mathrm{E}(\text{titrante})}{b}$ ; « E » pour équivalence, « éq » pour équilibre.
+- Suivi pH-métrique : saut de pH, $V_\mathrm{E}$ par les tangentes parallèles ou par l’extremum de $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V}$ ; indicateur coloré dont la zone de virage contient $\mathrm{pH_E}$.
+- Suivi conductimétrique : grand volume d’eau, deux droites, $V_\mathrm{E}$ à leur intersection ; pentes justifiées par les ions qui apparaissent ou disparaissent et leurs $\lambda$.
+- Résultat : valeur, unité, chiffres significatifs adaptés, incertitude-type et comparaison à la valeur attendue.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

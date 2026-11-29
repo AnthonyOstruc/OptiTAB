@@ -567,3 +567,38 @@ def brevet(corrige):
 
 FIGURES["ex2232_enonce"] = brevet(False)
 FIGURES["ex2232_corrige"] = brevet(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+FIGURES["cours_calcul_emboitee"] = emboitee(.6, {"AM": "3 cm", "AB": "5 cm", "AN": "4,2 cm", "AC": "7 cm"}, vert=("AN",), petit=True)
+FIGURES["cours_calcul_papillon"] = papillon(.5, {"AM": "2 cm", "AB": "6 cm", "AN": "3 cm", "AC": "9 cm"}, vert=("AN",), petit=True)
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+FIGURES["tr2087_q3"] = emboitee(.45, {"MN": "$[MN]$", "BC": "$[BC]$"}, vert=("MN", "BC"), petit=True)
+FIGURES["tr2090_q1"] = emboitee(.6, {"AM": "3 cm", "MB": "2 cm", "AB": "5 cm"}, vert=("AB",))
+FIGURES["tr2222_q1"] = emboitee(.4, {"AM": "6 cm", "AB": "$AB$", "AN": "4 cm", "AC": "10 cm"}, vert=("AB",))
+FIGURES["tr2096_q1"] = emboitee(3 / 8, {"AM": "3 cm", "AB": "8 cm", "AN": "$AN$", "AC": "16 cm"}, vert=("AN",), petit=True)
+FIGURES["tr2095_q1"] = emboitee(2 / 3, {"AM": "4 cm", "MB": "$x$", "AB": "$4 + x$", "AN": "6 cm", "NC": "3 cm",
+                                        "AC": "9 cm"}, vert=("AB", "AC"))
+FIGURES["tr2228_q1"] = papillon(.6, {"AM": "2,4 cm", "AB": "4 cm", "AN": "3 cm", "AC": "5 cm"},
+                                vert=("AM", "AB", "AN", "AC"), petit=True)
+
+
+def cours_non_par():
+    """Exemple du cours : AM = 2, AB = 5, AN = 3, AC = 7 ; 2/5 ≠ 3/7 ; la parallèle passerait par N' (AN' = 2,8)."""
+    A, B, C = (1.9, 4.4), (0, 0), (6.2, 0)
+    M, N = lerp(A, B, 2 / 5), lerp(A, C, 3 / 7)
+    s = coord(A=A, B=B, C=C, M=M, N=N)
+    s += [r"\fill[otSky] (A) -- (B) -- (C) -- cycle;", r"\draw[geoTrait] (A) -- (B) -- (C) -- cycle;",
+          r"\draw[otOrange!90!black,line width=1.1pt] (M) -- (N);"]
+    s += [r"\cote[.42]{M}{A}{$2$}", r"\cote[1.05]{B}{A}{$5$}", r"\cote[.42]{A}{N}{$3$}", r"\cote[1.05]{A}{C}{$7$}"]
+    N2 = lerp(A, C, 2 / 5)
+    s += [r"\draw[geoReponse,dash pattern=on 3.5pt off 2pt] (M) -- %s;" % P(N2)]
+    s += pt(N2, "N'", 262, "otGreenDark", d=.2)
+    s += [r"\node[txt,text=otOrange!90!black,anchor=north] at (3.1,-.75) {$\dfrac{2}{5} \neq \dfrac{3}{7}$ : $(MN)$ n’est pas parallèle à $(BC)$};"]
+    s += pt(A, "A", 90) + pt(B, "B", 200) + pt(C, "C", 340) + pt(M, "M", 180) + pt(N, "N", 0)
+    return figure(s)
+
+
+FIGURES["tr_cours_non_paralleles"] = cours_non_par()

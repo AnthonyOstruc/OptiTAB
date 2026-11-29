@@ -100,3 +100,18 @@ Le titre du cours et celui de la fiche étaient déjà conformes.
 - une étiquette collée à une tangente.
 
 La relecture à l'œil reste indispensable.
+
+## Reprise des schémas — 17/11 17 h 20
+2 schémas au cours : bande autour de ℓ dès que x est assez grand (partie I), allures de x², x³, 1/x², 1/x (partie III). Parties IV et V (tableaux d'opérations, composition) : pas de schéma utile
+
+## Audit des types du bac — 25/11
+Consigne du propriétaire : 10 exercices suffisent (on n’ajoute que si une notion manque), tous complets niveau Terminale ; figures là où elles servent.
+
+**Exercices réécrits sous le même Id (11 exercices, aucun ajout).**
+- 1197 : l’ancien « DS » (18 calculs qui doublaient les autres exercices) devient un vrai « Type bac » : f(x) = (2eˣ + 1)/(eˣ − 1), lecture graphique (figure dans l’énoncé), limites en ±∞ et en 0, trois asymptotes, position par rapport à y = 2, partie C « Vrai ou faux » (composition, forme ∞ − ∞, croissances comparées). 2 figures au corrigé.
+- 1192 : les limites avec sinus (déjà traitées au chapitre « Fonctions sinus et cosinus ») sont remplacées par un problème « Concentration d’un médicament » : lecture graphique, changement de variable X = 0,5t et croissances comparées, asymptote y = 0, seuil 0,1 mg/L en Python (15 h). 2 figures au corrigé.
+- 34 « Erreur fréquente » ajoutées (une par question), 8 encadrés « attention » titrés, « À retenir » ajouté à 1188, 867, 1195, 1191.
+
+**Cours** : partie VIII « Méthodes du bac » (lecture graphique, exponentielle en facteur avec figure, changement de variable, composition en un réel, vrai/faux) ; tableau des limites de référence coupé en deux tableaux de 3 colonnes (téléphone) ; 14 369 caractères. **Fiche** : exponentielle en facteur, changement de variable, réflexes du bac.
+
+**Contrôles** : `verif_82.py` 2 154 contrôles (dont l’ancien `verif_limites.py`, 164 contrôles) : TOUT EST JUSTE ; pédagogie conforme ; MathJax 0 erreur ; 3 formules trop larges coupées.

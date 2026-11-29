@@ -82,3 +82,9 @@ Figures : 1 PNG actifs, sources TikZ et productions précédentes conservées. C
 Rendu final : 65 vues mobiles à 390 px et les mêmes 65 vues à 1 280 px, zéro anomalie restante. Journaux : revision_validation.log et revision_navigateur.log.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Aucun accès ou import en base.
+
+## Reprise des schémas — 17/11 12 h 27
+3 schémas : au cours, tableau de linéarité (× 3 et somme de colonnes) ; corrigés 2915 Q6 (erreur de Tom, 18 + 9 = 27) et 2927 Q4 (hausse puis baisse de 12 % en barres)
+
+## Passe finale — 18/11 08 h 13
+297 calculs refaits, aucun faux ; 3 erreurs fréquentes ajoutées (2921 Q5, 2917 Q4, 2931 Q5), 4 rangées sous leur question ; schémas vérifiés (proportions des plans et cartes contrôlées), aucun à refaire

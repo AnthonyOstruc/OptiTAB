@@ -1,0 +1,1020 @@
+Titre: Nombres réels et suites numériques
+
+<!-- optitab:1 -->
+::: objectifs
+Situer un nombre dans les ensembles usuels et le comparer à ses approximations décimales ; utiliser la propriété de la borne supérieure et la droite achevée ; démontrer la densité de $\mathbb{Q}$ et de $\mathbb{R} \setminus \mathbb{Q}$ ; manier la définition de la limite d’une suite et les théorèmes qui en découlent (opérations, inégalités, encadrement) ; utiliser la limite monotone, les suites adjacentes, les suites extraites et le théorème de Bolzano-Weierstrass ; étudier les suites arithmético-géométriques, les récurrences linéaires d’ordre 2 et les suites définies par $u_{n+1} = f(u_n)$.
+:::
+
+::: prerequis
+Quantificateurs, raisonnement par l’absurde, récurrence (chapitre « Raisonnement et vocabulaire ensembliste ») ; inégalités, valeur absolue, majorant, maximum, partie entière, sommes (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; module et forme exponentielle d’un nombre complexe ; suites et limites de Terminale.
+:::
+
+En Terminale, une suite « tend vers $\ell$ » lorsque ses termes « se rapprochent » de $\ell$. Ce chapitre donne à cette idée une définition précise et **démontre** tous les résultats utilisés jusqu’ici. Tout repose sur une propriété de $\mathbb{R}$ qui le distingue de $\mathbb{Q}$ : la **propriété de la borne supérieure**.
+
+Pour étudier une suite, on distinguera deux sortes de questions :
+- les questions **qualitatives** : la suite est-elle monotone ? converge-t-elle ? vers quelle limite ?
+- les questions **quantitatives** : à quelle vitesse converge-t-elle ? avec quelle précision un terme approche-t-il la limite ?
+
+## I. Les nombres réels
+
+### 1. Les ensembles de nombres usuels
+
+::: definition Ensembles de nombres
+- $\mathbb{N} = \{0, 1, 2, \dots\}$ est l’ensemble des **entiers naturels**, $\mathbb{Z}$ celui des **entiers relatifs**.
+- Un **nombre décimal** est un réel de la forme $\dfrac{a}{10^n}$, avec $a \in \mathbb{Z}$ et $n \in \mathbb{N}$ ; leur ensemble est noté $\mathbb{D}$.
+- Un **nombre rationnel** est un réel de la forme $\dfrac{p}{q}$, avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$ ; leur ensemble est noté $\mathbb{Q}$.
+- Un réel qui n’est pas rationnel est dit **irrationnel** ; l’ensemble des irrationnels est $\mathbb{R} \setminus \mathbb{Q}$.
+
+On a les inclusions
+$$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$$
+:::
+
+[IMAGE_1]
+
+::: exemple Chaque inclusion est stricte
+- $-1 \in \mathbb{Z}$, mais $-1 \notin \mathbb{N}$ ; $\ 2{,}5 = \frac{25}{10} \in \mathbb{D}$, mais $2{,}5 \notin \mathbb{Z}$.
+- $\frac{1}{3} \in \mathbb{Q}$, mais $\frac{1}{3} \notin \mathbb{D}$. En effet, si $\frac{1}{3} = \frac{a}{10^n}$, alors $10^n = 3a$ serait divisible par $3$ ; or la somme des chiffres de $10^n$ vaut $1$, donc $10^n$ n’est pas divisible par $3$.
+- $\sqrt{2} \in \mathbb{R}$, mais $\sqrt{2} \notin \mathbb{Q}$ (démontré par l’absurde dans le chapitre « Raisonnement et vocabulaire ensembliste »). De même, $\pi$ et $\mathrm{e}$ sont irrationnels (résultats admis ; l’irrationalité de $\mathrm{e}$ fait l’objet d’un exercice).
+:::
+
+::: propriete Rationnels et irrationnels
+La somme, le produit de deux rationnels sont rationnels, ainsi que l’inverse d’un rationnel non nul. En revanche, si $r \in \mathbb{Q}$ et $x \in \mathbb{R} \setminus \mathbb{Q}$, alors $r + x$ est irrationnel ; si de plus $r \ne 0$, alors $rx$ est irrationnel.
+:::
+
+::: demonstration
+Les calculs $\frac{p}{q} + \frac{p'}{q'} = \frac{pq' + p'q}{qq'}$ et $\frac{p}{q} \times \frac{p'}{q'} = \frac{pp'}{qq'}$ donnent la première phrase. Pour la seconde, raisonnons par l’absurde : si $r + x$ était rationnel, alors $x = (r + x) - r$ serait rationnel, comme différence de deux rationnels. De même, si $rx$ était rationnel, $x = \frac{1}{r} \times rx$ le serait.
+:::
+
+::: attention
+La somme ou le produit de deux irrationnels peut être rationnel : $\sqrt{2} + (-\sqrt{2}) = 0$ et $\sqrt{2} \times \sqrt{2} = 2$.
+:::
+
+::: remarque
+Les **constructions** de ces ensembles, en particulier celle de $\mathbb{R}$, sont hors programme. On admet que $\mathbb{R}$ est muni d’une addition, d’une multiplication et d’une relation d’ordre total $\le$ qui vérifient les règles de calcul habituelles, et qu’il possède la propriété de la borne supérieure (partie II).
+:::
+
+### 2. La droite achevée
+
+Pour énoncer d’un seul coup les résultats sur les limites, finies ou infinies, on ajoute à $\mathbb{R}$ deux éléments.
+
+::: definition Droite achevée
+La **droite achevée** est l’ensemble $\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$. On y prolonge l’ordre de $\mathbb{R}$ en posant, pour tout réel $x$,
+$$-\infty \lt x \lt +\infty$$
+:::
+
+::: remarque
+$-\infty$ et $+\infty$ ne sont pas des réels : on ne calcule pas avec eux comme avec des nombres. Les règles de calcul utiles (par exemple $x + (+\infty) = +\infty$ pour $x$ réel) sont les règles d’opérations sur les limites, données dans la partie V.
+:::
+
+## II. La propriété de la borne supérieure
+
+### 1. Borne supérieure, borne inférieure
+
+L’intervalle $\left[0\,;1\right[$ est majoré, mais n’a pas de plus grand élément (chapitre « Compléments de calcul algébrique et de trigonométrie »). Le réel $1$ y joue pourtant un rôle particulier : c’est un majorant, et aucun réel plus petit n’en est un. C’est le **plus petit des majorants**.
+
+::: definition Borne supérieure, borne inférieure
+Soit $X$ une partie de $\mathbb{R}$.
+- Si l’ensemble des majorants de $X$ admet un plus petit élément, celui-ci est appelé **borne supérieure** de $X$ et noté $\sup X$.
+- Si l’ensemble des minorants de $X$ admet un plus grand élément, celui-ci est appelé **borne inférieure** de $X$ et noté $\inf X$.
+:::
+
+::: propriete Borne supérieure et maximum
+- Si elle existe, la borne supérieure est unique (c’est un plus petit élément).
+- Si $X$ admet un maximum, alors $\sup X$ existe et $\sup X = \max X$.
+- Réciproquement, si $\sup X$ existe et appartient à $X$, alors $X$ admet un maximum, égal à $\sup X$.
+:::
+
+::: demonstration
+Si $X$ a un maximum $m$, c’est un majorant de $X$ ; et tout majorant $M$ de $X$ vérifie $m \le M$, puisque $m \in X$. Donc $m$ est le plus petit des majorants. Réciproquement, $\sup X$ est un majorant de $X$ ; s’il appartient à $X$, c’est par définition le maximum.
+:::
+
+::: exemple Une borne supérieure non atteinte
+Soit $A = \left\{1 - \frac{1}{n},\ n \in \mathbb{N}^*\right\}$. Tout élément de $A$ est strictement inférieur à $1$ : le réel $1$ est un majorant de $A$, qui n’appartient pas à $A$.
+
+Montrons qu’aucun réel $M \lt 1$ ne majore $A$. Si $M \lt 1$, choisissons un entier $n \ge 1$ tel que $n \gt \frac{1}{1 - M}$ (propriété d’Archimède, ci-dessous) : alors $\frac{1}{n} \lt 1 - M$, c’est-à-dire $1 - \frac{1}{n} \gt M$. Ainsi $M$ n’est pas un majorant.
+
+Donc $\sup A = 1$, et $A$ n’a pas de maximum ; en revanche, $\inf A = \min A = 0$, obtenu pour $n = 1$.
+:::
+
+[IMAGE_2]
+
+Toute la question est de savoir **quand** une borne supérieure existe. La réponse est l’axiome fondamental de $\mathbb{R}$.
+
+::: theoreme Propriété de la borne supérieure
+Toute partie de $\mathbb{R}$ **non vide et majorée** admet une borne supérieure.
+
+Toute partie de $\mathbb{R}$ **non vide et minorée** admet une borne inférieure.
+:::
+
+::: demonstration
+La première phrase est admise : c’est la propriété qui caractérise $\mathbb{R}$ (sa démonstration relève de la construction de $\mathbb{R}$, hors programme).
+
+Pour la seconde, l’idée est de changer de signe. Si $X$ est non vide et minorée, l’ensemble $-X = \{-x,\ x \in X\}$ est non vide et majoré, car $m \le x$ équivaut à $-x \le -m$. Un réel $m$ minore $X$ si et seulement si $-m$ majore $-X$. Le plus petit des majorants de $-X$ est $\sup(-X)$ ; donc le plus grand des minorants de $X$ est $-\sup(-X)$ :
+$$\inf X = -\sup(-X)$$
+:::
+
+::: remarque Pourquoi cette propriété est fondamentale
+Elle est fausse dans $\mathbb{Q}$ : l’ensemble des rationnels positifs de carré strictement inférieur à $2$ est non vide et majoré par $2$, mais aucun **rationnel** n’est le plus petit de ses majorants (le seul candidat, $\sqrt{2}$, est irrationnel). La « droite rationnelle » a des trous ; la droite réelle n’en a pas. Tous les grands théorèmes de ce chapitre (limite monotone, suites adjacentes, Bolzano-Weierstrass) en découlent.
+:::
+
+::: notation Dans la droite achevée
+Si $X$ est une partie non vide de $\mathbb{R}$ **non majorée**, on écrit $\sup X = +\infty$ ; si elle n’est pas minorée, $\inf X = -\infty$. Ainsi, toute partie non vide de $\mathbb{R}$ a une borne supérieure et une borne inférieure dans $\overline{\mathbb{R}}$.
+:::
+
+### 2. Caractériser une borne supérieure
+
+Pour démontrer que $M$ est la borne supérieure de $X$, on vérifie deux choses : $M$ est un majorant, et aucun réel plus petit n’en est un. La seconde condition s’écrit avec un « $\varepsilon$ ».
+
+::: theoreme Caractérisation de la borne supérieure
+Soient $X$ une partie non vide de $\mathbb{R}$ et $M$ un réel. On a $M = \sup X$ si et seulement si :
+1. pour tout $x \in X$, $x \le M$ ($M$ est un majorant) ;
+2. pour tout $\varepsilon \gt 0$, il existe $x \in X$ tel que $M - \varepsilon \lt x$.
+:::
+
+[IMAGE_3]
+
+::: demonstration
+La condition 2 dit que, pour tout $\varepsilon \gt 0$, le réel $M - \varepsilon$ n’est pas un majorant de $X$. Comme tout réel $M' \lt M$ s’écrit $M - \varepsilon$ avec $\varepsilon = M - M' \gt 0$, les conditions 1 et 2 disent exactement : « $M$ est un majorant, et aucun réel strictement plus petit n’en est un ». C’est la définition du plus petit des majorants.
+:::
+
+::: propriete Caractérisation de la borne inférieure
+$m = \inf X$ si et seulement si $m$ minore $X$ et, pour tout $\varepsilon \gt 0$, il existe $x \in X$ tel que $x \lt m + \varepsilon$.
+:::
+
+::: attention
+- $\sup X$ n’appartient pas forcément à $X$ : ne pas confondre borne supérieure et plus grand élément.
+- Montrer que $M$ majore $X$ et que $M \notin X$ ne prouve **pas** que $M = \sup X$ : il faut encore la condition 2.
+:::
+
+### 3. Propriété d’Archimède et partie entière
+
+Voici une première conséquence de la propriété de la borne supérieure, intuitive mais indispensable : les entiers finissent par dépasser n’importe quel réel.
+
+::: theoreme Propriété d’Archimède
+Pour tout réel $x$, il existe un entier naturel $n$ tel que $n \gt x$. Plus généralement, si $a \gt 0$ et $b \in \mathbb{R}$, il existe $n \in \mathbb{N}$ tel que $na \gt b$.
+:::
+
+::: demonstration
+Idée : si les entiers étaient bloqués sous un plafond, le plus bas des plafonds conduirait à une contradiction.
+
+Supposons par l’absurde que $\mathbb{N}$ soit majoré. Il est non vide : il admet une borne supérieure $M$. Le réel $M - 1$ n’est pas un majorant de $\mathbb{N}$ : il existe $n \in \mathbb{N}$ tel que $n \gt M - 1$. Alors $n + 1 \gt M$, avec $n + 1 \in \mathbb{N}$ : c’est contraire au fait que $M$ majore $\mathbb{N}$. Donc $\mathbb{N}$ n’est pas majoré, ce qui est la première affirmation. Pour la seconde, on applique la première au réel $\frac{b}{a}$.
+:::
+
+Le chapitre « Compléments de calcul algébrique et de trigonométrie » a démontré l’**unicité** de la partie entière ; voici son **existence**.
+
+::: theoreme Existence de la partie entière
+Pour tout réel $x$, il existe un entier relatif $n$ tel que $n \le x \lt n + 1$.
+:::
+
+::: demonstration
+Idée : la partie entière est le plus grand entier inférieur ou égal à $x$ ; on la construit comme une borne supérieure.
+
+Soit $S = \{k \in \mathbb{Z},\ k \le x\}$. Par la propriété d’Archimède, il existe $m \in \mathbb{N}$ tel que $m \gt -x$, donc $-m \in S$ : $S$ est non vide. Il est majoré par $x$. Notons $s = \sup S$. Le réel $s - 1$ ne majore pas $S$ : il existe $n \in S$ tel que $n \gt s - 1$. Alors :
+- $n \le x$, car $n \in S$ ;
+- $n + 1 \gt s$, donc $n + 1$ dépasse tous les éléments de $S$ : l’entier $n + 1$ n’est pas dans $S$, c’est-à-dire $n + 1 \gt x$.
+:::
+
+### 4. Caractérisation des intervalles
+
+Un intervalle est une partie de $\mathbb{R}$ « sans trou » : dès qu’il contient deux réels, il contient tous les réels situés entre eux. Ce critère caractérise les intervalles.
+
+::: theoreme Caractérisation des intervalles
+Une partie $X$ de $\mathbb{R}$ est un intervalle si et seulement si, pour tous $a, b \in X$ tels que $a \le b$, on a $[a\,;b] \subset X$.
+:::
+
+[IMAGE_4]
+
+::: demonstration
+Idée : la réciproque se démontre en montrant que $X$ est « l’intervalle compris entre $\inf X$ et $\sup X$ ».
+
+Un intervalle vérifie la condition : si $a$ et $b$ satisfont les inégalités qui définissent l’intervalle, tout réel compris entre $a$ et $b$ les satisfait aussi.
+
+Réciproquement, soit $X$ une partie non vide qui vérifie la condition (la partie vide est un intervalle, par exemple $\left]0\,;0\right[$). Posons $\alpha = \inf X$ et $\beta = \sup X$, dans $\overline{\mathbb{R}}$. Tout élément de $X$ est compris entre $\alpha$ et $\beta$. Soit $x$ un réel tel que $\alpha \lt x \lt \beta$.
+- Comme $x \gt \alpha$, $x$ ne minore pas $X$ : il existe $a \in X$ tel que $a \lt x$.
+- Comme $x \lt \beta$, $x$ ne majore pas $X$ : il existe $b \in X$ tel que $x \lt b$.
+
+Alors $x \in [a\,;b] \subset X$. Ainsi $X$ contient tous les réels strictement compris entre $\alpha$ et $\beta$, et aucun réel extérieur à $[\alpha\,;\beta]$ : c’est l’intervalle d’extrémités $\alpha$ et $\beta$, ouvert ou fermé de chaque côté selon que $\alpha$ et $\beta$ appartiennent ou non à $X$.
+:::
+
+::: exemple
+$X = [0\,;1] \cup [2\,;3]$ n’est pas un intervalle : $1 \in X$ et $2 \in X$, mais $\frac{3}{2} \in [1\,;2]$ et $\frac{3}{2} \notin X$. De même, $\mathbb{Z}$ et $\mathbb{Q}$ ne sont pas des intervalles.
+:::
+
+## III. Approximations décimales et densité
+
+### 1. Valeurs décimales approchées
+
+On sait que $\frac{2}{7} = 0{,}285\,714\dots$ : les décimaux $0{,}285$ et $0{,}286$ encadrent $\frac{2}{7}$ à $10^{-3}$ près. La partie entière permet de fabriquer ces encadrements pour n’importe quel réel.
+
+::: propriete Valeurs décimales approchées
+Soient $x \in \mathbb{R}$ et $n \in \mathbb{N}$. Le décimal $d_n = \dfrac{\lfloor 10^n x \rfloor}{10^n}$ vérifie
+$$d_n \le x \lt d_n + 10^{-n}$$
+On dit que $d_n$ est la **valeur décimale approchée** de $x$ à $10^{-n}$ près **par défaut**, et $d_n + 10^{-n}$ celle **par excès**.
+:::
+
+::: demonstration
+Par définition de la partie entière, $\lfloor 10^n x \rfloor \le 10^n x \lt \lfloor 10^n x \rfloor + 1$. On divise par $10^n \gt 0$.
+:::
+
+::: exemple
+Pour $x = \frac{2}{7}$ et $n = 3$ : $10^3 x = \frac{2000}{7} = 285 + \frac{5}{7}$, donc $\lfloor 10^3 x \rfloor = 285$ et
+$$0{,}285 \le \frac{2}{7} \lt 0{,}286$$
+:::
+
+### 2. Densité de $\mathbb{Q}$ et de $\mathbb{R} \setminus \mathbb{Q}$
+
+Entre deux réels distincts, aussi proches soient-ils, il y a toujours des rationnels et des irrationnels. L’idée : une grille de pas $10^{-n}$, avec un pas plus petit que la longueur de l’intervalle, a forcément un point dans l’intervalle.
+
+::: definition Partie dense
+Une partie $A$ de $\mathbb{R}$ est **dense** dans $\mathbb{R}$ si elle rencontre tout intervalle ouvert non vide : pour tous réels $a \lt b$, il existe $x \in A$ tel que $a \lt x \lt b$.
+:::
+
+::: theoreme Densité des décimaux, des rationnels et des irrationnels
+Tout intervalle ouvert non vide de $\mathbb{R}$ contient au moins un décimal, un rationnel et un irrationnel : $\mathbb{D}$, $\mathbb{Q}$ et $\mathbb{R} \setminus \mathbb{Q}$ sont denses dans $\mathbb{R}$.
+:::
+
+[IMAGE_5]
+
+::: demonstration
+Soient $a \lt b$ deux réels.
+
+**Un décimal.** Par la propriété d’Archimède, il existe un entier $n$ tel que $n \gt \frac{1}{b - a}$ ; comme $10^n = (1 + 9)^n \ge 1 + 9n \gt n$ (inégalité de Bernoulli), on a $10^{-n} \lt b - a$. Posons $d = \dfrac{\lfloor 10^n a \rfloor + 1}{10^n}$, la valeur approchée de $a$ par excès. D’après le paragraphe précédent, $a \lt d \le a + 10^{-n}$, et $a + 10^{-n} \lt b$. Donc $d \in \left]a\,;b\right[$.
+
+**Un rationnel.** Un décimal est rationnel.
+
+**Un irrationnel.** On applique ce qui précède à l’intervalle $\left]a - \sqrt{2}\,;b - \sqrt{2}\right[$ : il contient un rationnel $r$. Alors $a \lt r + \sqrt{2} \lt b$, et $r + \sqrt{2}$ est irrationnel (rationnel plus irrationnel).
+:::
+
+::: remarque
+Ce théorème est **qualitatif** : il affirme l’existence d’un rationnel dans $\left]a\,;b\right[$. La démonstration est en plus **constructive** : elle fournit un décimal explicite, avec un nombre de chiffres $n$ adapté à la longueur $b - a$.
+:::
+
+## IV. Suites réelles : généralités
+
+### 1. Vocabulaire
+
+::: definition Suite réelle
+Une **suite réelle** est une application $u : \mathbb{N} \to \mathbb{R}$ ; on la note $(u_n)_{n \in \mathbb{N}}$, ou simplement $(u_n)$. Le réel $u_n$ est le **terme d’indice $n$**. Une suite peut n’être définie qu’à partir d’un certain rang $n_0$ : on la note $(u_n)_{n \ge n_0}$.
+:::
+
+::: attention
+$(u_n)$ désigne la suite tout entière, $u_n$ un seul de ses termes, qui est un réel. Écrire « $u_n$ est croissante » est un abus à éviter.
+:::
+
+::: definition Suites majorées, minorées, bornées
+La suite $(u_n)$ est :
+- **majorée** s’il existe un réel $M$ tel que $u_n \le M$ pour tout $n$ ;
+- **minorée** s’il existe un réel $m$ tel que $m \le u_n$ pour tout $n$ ;
+- **bornée** si elle est majorée et minorée.
+:::
+
+::: propriete Suite bornée
+La suite $(u_n)$ est bornée si et seulement si la suite $(|u_n|)$ est majorée, c’est-à-dire s’il existe un réel $K \ge 0$ tel que $|u_n| \le K$ pour tout $n$.
+:::
+
+::: demonstration
+Si $m \le u_n \le M$ pour tout $n$, alors $K = \max(|m|, |M|)$ convient, car $-K \le m \le u_n \le M \le K$. Réciproquement, $|u_n| \le K$ équivaut à $-K \le u_n \le K$.
+:::
+
+::: exemple
+La suite définie par $u_n = (-1)^n \dfrac{3n}{n + 2}$ est bornée : $|u_n| = \dfrac{3n}{n + 2} \le \dfrac{3n + 6}{n + 2} = 3$.
+:::
+
+::: definition Suites monotones, stationnaires
+La suite $(u_n)$ est :
+- **croissante** si $u_n \le u_{n+1}$ pour tout $n$, **strictement croissante** si $u_n \lt u_{n+1}$ pour tout $n$ ;
+- **décroissante** (strictement) si $u_n \ge u_{n+1}$ ($u_n \gt u_{n+1}$) pour tout $n$ ;
+- **monotone** si elle est croissante ou décroissante ;
+- **stationnaire** si elle est constante à partir d’un certain rang : il existe $N$ tel que $u_n = u_N$ pour tout $n \ge N$.
+:::
+
+::: methode Étudier la monotonie d’une suite
+- Étudier le **signe** de $u_{n+1} - u_n$.
+- Si tous les termes sont **strictement positifs**, comparer le quotient $\frac{u_{n+1}}{u_n}$ à $1$.
+- Si $u_n = f(n)$ avec $f$ monotone sur $\left[0\,;+\infty\right[$, la suite a la même monotonie que $f$.
+:::
+
+::: exemple
+Pour $u_n = \dfrac{n}{2^n}$ et $n \ge 1$, les termes sont strictement positifs et
+$$\frac{u_{n+1}}{u_n} = \frac{n + 1}{2n} \le 1$$
+car $n + 1 \le 2n$. La suite $(u_n)_{n \ge 1}$ est décroissante.
+:::
+
+### 2. Trois façons de définir une suite
+
+::: definition Modes de définition
+Une suite peut être définie :
+- **explicitement**, par une formule $u_n = f(n)$ : par exemple $u_n = \frac{n}{2^n}$ ;
+- **par récurrence**, par son premier terme et une relation $u_{n+1} = f(u_n)$ (ou $u_{n+2} = f(u_n, u_{n+1})$, avec deux premiers termes) ;
+- **implicitement** : $u_n$ est l’unique solution d’une équation qui dépend de $n$.
+:::
+
+::: exemple Une suite définie implicitement
+Pour $n \in \mathbb{N}^*$, l’équation $x^2 + nx - 1 = 0$ a deux racines réelles dont le produit vaut $-1$ : elles sont de signes contraires. Notons $u_n$ la racine **positive**. Sans la calculer, l’équation donne $u_n(u_n + n) = 1$, donc
+$$u_n = \frac{1}{n + u_n}$$
+Comme $u_n \gt 0$, on obtient $0 \lt u_n \lt \frac{1}{n}$ : l’équation renseigne sur $u_n$ sans formule explicite.
+:::
+
+## V. Limite d’une suite réelle
+
+### 1. Limite finie
+
+Dire que $u_n$ tend vers $\ell$, c’est dire : quelle que soit la précision $\varepsilon \gt 0$ exigée, **tous** les termes, à partir d’un certain rang, sont à distance au plus $\varepsilon$ de $\ell$. Le rang dépend de $\varepsilon$ : plus la précision est exigeante, plus il faut aller loin.
+
+::: definition Suite convergente
+Soit $\ell \in \mathbb{R}$. La suite $(u_n)$ **converge vers $\ell$**, ou **tend vers $\ell$**, si
+$$
+\begin{aligned}
+&\forall \varepsilon \gt 0,\ \exists N \in \mathbb{N}, \\
+&\forall n \ge N,\ |u_n - \ell| \le \varepsilon
+\end{aligned}
+$$
+On note $u_n \longrightarrow \ell$, ou $u_n \xrightarrow[n \to +\infty]{} \ell$. Une suite est **convergente** si elle converge vers un réel, **divergente** sinon.
+:::
+
+[IMAGE_6]
+
+::: remarque
+- $|u_n - \ell| \le \varepsilon$ équivaut à $\ell - \varepsilon \le u_n \le \ell + \varepsilon$ : à partir du rang $N$, les points $(n, u_n)$ restent dans la bande horizontale de la figure.
+- On pourrait écrire $|u_n - \ell| \lt \varepsilon$ : la définition serait équivalente (appliquer l’une avec $\frac{\varepsilon}{2}$ pour obtenir l’autre). Le programme utilise les inégalités larges.
+- $u_n \longrightarrow \ell$ équivaut à $u_n - \ell \longrightarrow 0$, et à $|u_n - \ell| \longrightarrow 0$.
+:::
+
+::: exemple Trouver un rang explicite
+Montrons que $u_n = \dfrac{2n + 1}{n + 3}$ tend vers $2$. On calcule l’écart puis on le majore simplement : pour $n \ge 1$,
+$$|u_n - 2| = \frac{5}{n + 3} \le \frac{5}{n}$$
+Soit $\varepsilon \gt 0$. Posons $N = \left\lfloor \frac{5}{\varepsilon} \right\rfloor + 1$ : c’est un entier tel que $N \gt \frac{5}{\varepsilon}$. Pour $n \ge N$, on a $\frac{5}{n} \le \frac{5}{N} \lt \varepsilon$, donc $|u_n - 2| \le \varepsilon$. Pour $\varepsilon = 10^{-2}$, le rang $N = 501$ convient.
+:::
+
+::: methode Démontrer une convergence avec la définition
+1. Calculer l’écart $|u_n - \ell|$ et le **majorer** par une expression simple, qui tend vers $0$ (par exemple $\frac{C}{n}$).
+2. Pour $\varepsilon \gt 0$ donné, trouver un rang $N$ à partir duquel cette expression est au plus $\varepsilon$.
+
+On ne cherche pas le plus petit rang $N$ possible : n’importe quel rang qui convient suffit.
+:::
+
+### 2. Unicité de la limite
+
+::: theoreme Unicité de la limite
+Si $(u_n)$ converge vers $\ell$ et vers $\ell'$, alors $\ell = \ell'$. On note alors $\ell = \lim u_n$, ou $\ell = \lim\limits_{n \to +\infty} u_n$.
+:::
+
+::: demonstration
+Idée : deux bandes assez étroites autour de $\ell$ et de $\ell'$ ne se rencontrent pas, et $u_n$ ne peut pas être dans les deux.
+
+Supposons $\ell \ne \ell'$ et posons $\varepsilon = \frac{|\ell - \ell'|}{3} \gt 0$. Il existe des rangs $N_1$ et $N_2$ tels que $|u_n - \ell| \le \varepsilon$ pour $n \ge N_1$ et $|u_n - \ell'| \le \varepsilon$ pour $n \ge N_2$. Pour $n = \max(N_1, N_2)$, l’inégalité triangulaire donne
+$$
+\begin{aligned}
+|\ell - \ell'| &\le |\ell - u_n| + |u_n - \ell'| \\
+&\le 2\varepsilon = \frac{2}{3}|\ell - \ell'|
+\end{aligned}
+$$
+ce qui est impossible puisque $|\ell - \ell'| \gt 0$.
+:::
+
+### 3. Limite infinie
+
+::: definition Suite de limite infinie
+La suite $(u_n)$ **tend vers $+\infty$** si
+$$
+\begin{aligned}
+&\forall A \in \mathbb{R},\ \exists N \in \mathbb{N}, \\
+&\forall n \ge N,\ u_n \ge A
+\end{aligned}
+$$
+Elle **tend vers $-\infty$** si, pour tout réel $A$, il existe $N$ tel que $u_n \le A$ pour tout $n \ge N$.
+:::
+
+[IMAGE_7]
+
+::: exemple
+Montrons que $\sqrt{n} \longrightarrow +\infty$. Soit $A \in \mathbb{R}$. Si $A \le 0$, tout rang convient, car $\sqrt{n} \ge 0 \ge A$. Si $A \gt 0$, posons $N = \lfloor A^2 \rfloor + 1$, entier tel que $N \gt A^2$. Pour $n \ge N$, on a $n \gt A^2$, donc $\sqrt{n} \gt A$, car la racine carrée est strictement croissante sur $\left[0\,;+\infty\right[$.
+:::
+
+::: remarque Vocabulaire
+- Une suite qui tend vers $\pm\infty$ est **divergente** : elle ne converge pas vers un réel.
+- Une suite divergente peut aussi n’avoir **aucune** limite, ni finie ni infinie : c’est le cas de $\left((-1)^n\right)$ (partie VII).
+- Si $(u_n)$ a une limite $\lambda \in \overline{\mathbb{R}}$, finie ou infinie, celle-ci est unique ; on la note encore $\lim u_n$.
+:::
+
+### 4. Premières propriétés
+
+::: theoreme Suites convergentes et suites bornées
+Toute suite convergente est bornée.
+:::
+
+::: demonstration
+Idée : à partir d’un rang, les termes sont dans une bande ; avant ce rang, il n’y en a qu’un nombre fini.
+
+Soit $(u_n)$ convergeant vers $\ell$. Avec $\varepsilon = 1$, il existe $N$ tel que $|u_n - \ell| \le 1$ pour $n \ge N$ ; alors $|u_n| \le |u_n - \ell| + |\ell| \le 1 + |\ell|$. Le réel
+$$K = \max\big(|u_0|, \dots, |u_{N-1}|, 1 + |\ell|\big)$$
+vérifie $|u_n| \le K$ pour tout $n$.
+:::
+
+::: attention
+La réciproque est fausse : la suite $\left((-1)^n\right)$ est bornée, mais elle diverge (partie VII). En revanche, par contraposée, une suite **non bornée** diverge.
+:::
+
+::: theoreme Signe d’une suite de limite non nulle
+Si $u_n \longrightarrow \ell$ avec $\ell \gt 0$, alors $u_n \ge \frac{\ell}{2} \gt 0$ à partir d’un certain rang. Plus généralement, si $\ell \ne 0$, alors $|u_n| \ge \frac{|\ell|}{2}$ à partir d’un certain rang : en particulier, $u_n \ne 0$ et $u_n$ a le signe de $\ell$.
+:::
+
+::: demonstration
+Avec $\varepsilon = \frac{|\ell|}{2} \gt 0$, il existe $N$ tel que $|u_n - \ell| \le \frac{|\ell|}{2}$ pour $n \ge N$. Alors $u_n$ est dans l’intervalle $\left[\ell - \frac{|\ell|}{2}\,;\ell + \frac{|\ell|}{2}\right]$, qui ne contient pas $0$ et dont tous les éléments ont une valeur absolue au moins égale à $\frac{|\ell|}{2}$.
+:::
+
+### 5. Deux outils : majorer l’écart, multiplier par une suite bornée
+
+::: theoreme Majoration de l’écart
+Soient $\ell \in \mathbb{R}$ et $(v_n)$ une suite qui tend vers $0$. Si $|u_n - \ell| \le v_n$ à partir d’un certain rang, alors $u_n \longrightarrow \ell$.
+:::
+
+::: demonstration
+Supposons $|u_n - \ell| \le v_n$ pour $n \ge n_0$. Soit $\varepsilon \gt 0$ : il existe $N_1$ tel que $v_n = |v_n - 0| \le \varepsilon$ pour $n \ge N_1$. Pour $n \ge \max(n_0, N_1)$, on a $|u_n - \ell| \le v_n \le \varepsilon$.
+:::
+
+::: exemple
+Pour $u_n = \dfrac{n^2 + \cos n}{n^2}$ et $n \ge 1$ : $|u_n - 1| = \dfrac{|\cos n|}{n^2} \le \dfrac{1}{n^2}$, qui tend vers $0$. Donc $u_n \longrightarrow 1$.
+:::
+
+::: theoreme Suites de limite nulle
+- Si $v_n \longrightarrow 0$ et $w_n \longrightarrow 0$, alors $v_n + w_n \longrightarrow 0$.
+- Si $(a_n)$ est **bornée** et si $v_n \longrightarrow 0$, alors $a_n v_n \longrightarrow 0$.
+:::
+
+::: demonstration
+Pour la somme, idée : partager la tolérance en deux. Soit $\varepsilon \gt 0$ ; il existe $N_1$, $N_2$ tels que $|v_n| \le \frac{\varepsilon}{2}$ pour $n \ge N_1$ et $|w_n| \le \frac{\varepsilon}{2}$ pour $n \ge N_2$. Pour $n \ge \max(N_1, N_2)$ :
+$$|v_n + w_n| \le |v_n| + |w_n| \le \varepsilon$$
+Pour le produit : soit $K \gt 0$ tel que $|a_n| \le K$ pour tout $n$. Alors $|a_n v_n| \le K |v_n|$. Pour $\varepsilon \gt 0$, il existe $N$ tel que $|v_n| \le \frac{\varepsilon}{K}$ pour $n \ge N$, et donc $|a_n v_n| \le \varepsilon$.
+:::
+
+::: exemple
+$\dfrac{\sin n}{\sqrt{n}} = \sin n \times \dfrac{1}{\sqrt{n}} \longrightarrow 0$ : la suite $(\sin n)$ est bornée et $\frac{1}{\sqrt{n}} \longrightarrow 0$. Il est inutile, et d’ailleurs impossible, de connaître la limite de $\sin n$ (elle n’existe pas).
+:::
+
+### 6. Opérations sur les limites
+
+::: theoreme Opérations sur les limites finies
+Soient $(u_n)$ et $(v_n)$ deux suites qui convergent vers $\ell$ et $\ell'$, et $\lambda$, $\mu$ deux réels.
+- **Combinaison linéaire** : $\lambda u_n + \mu v_n \longrightarrow \lambda \ell + \mu \ell'$.
+- **Produit** : $u_n v_n \longrightarrow \ell \ell'$.
+- **Quotient** : si $\ell' \ne 0$, alors $v_n \ne 0$ à partir d’un certain rang, et $\dfrac{u_n}{v_n} \longrightarrow \dfrac{\ell}{\ell'}$.
+:::
+
+::: demonstration
+Idée : écrire l’écart à la limite comme une combinaison de suites de limite nulle, puis appliquer les deux outils précédents.
+- Combinaison linéaire : c’est une somme de deux produits « constante × suite de limite nulle », car
+$$
+\begin{aligned}
+&(\lambda u_n + \mu v_n) - (\lambda \ell + \mu \ell') \\
+&= \lambda(u_n - \ell) + \mu(v_n - \ell')
+\end{aligned}
+$$
+- Produit : la suite $(u_n)$ est bornée, car convergente, et $v_n - \ell' \longrightarrow 0$, dans
+$$
+\begin{aligned}
+&u_n v_n - \ell \ell' \\
+&= u_n(v_n - \ell') + \ell'(u_n - \ell)
+\end{aligned}
+$$
+- À partir d’un certain rang, $|v_n| \ge \frac{|\ell'|}{2}$ (signe d’une suite de limite non nulle). Alors
+$$\left|\frac{1}{v_n} - \frac{1}{\ell'}\right| = \frac{|\ell' - v_n|}{|v_n|\,|\ell'|} \le \frac{2}{\ell'^2}\,|v_n - \ell'|$$
+qui tend vers $0$ : donc $\frac{1}{v_n} \longrightarrow \frac{1}{\ell'}$, et l’on conclut avec le produit $u_n \times \frac{1}{v_n}$.
+:::
+
+Les cas de limites infinies se démontrent de la même façon ; on les résume dans les tableaux suivants ($\ell$ et $\ell'$ sont des réels). Les cases « FI » sont des **formes indéterminées** : on ne peut pas conclure sans étudier la suite de plus près.
+
+| $u_n \to$ | $v_n \to$ | $u_n + v_n \to$ |
+|---|---|---|
+| $\ell$ | $\pm\infty$ | $\pm\infty$ |
+| $+\infty$ | $+\infty$ | $+\infty$ |
+| $+\infty$ | $-\infty$ | FI |
+
+| $u_n \to$ | $v_n \to$ | $u_n v_n \to$ |
+|---|---|---|
+| $\ell \gt 0$ | $+\infty$ | $+\infty$ |
+| $\ell \lt 0$ | $+\infty$ | $-\infty$ |
+| $+\infty$ | $\pm\infty$ | $\pm\infty$ |
+| $0$ | $\pm\infty$ | FI |
+
+| $u_n \to$ | $v_n \to$ | $\dfrac{u_n}{v_n} \to$ |
+|---|---|---|
+| $\ell$ | $\pm\infty$ | $0$ |
+| $\ell \gt 0$ ou $+\infty$ | $0$, avec $v_n \gt 0$ | $+\infty$ |
+| $0$ | $0$ | FI |
+| $\pm\infty$ | $\pm\infty$ | FI |
+
+Les autres cas s’en déduisent par la règle des signes : par exemple, si $u_n \longrightarrow \ell \lt 0$ et si $v_n \longrightarrow 0$ avec $v_n \gt 0$, alors $\frac{u_n}{v_n} \longrightarrow -\infty$.
+
+::: methode Lever une forme indéterminée
+- **Factoriser par le terme dominant** (plus haute puissance de $n$, exponentielle de plus grande base…).
+- Multiplier par la **quantité conjuguée** quand une différence de racines carrées apparaît.
+- Écrire $a_n^{b_n} = \exp(b_n \ln a_n)$ pour une puissance dont l’exposant varie.
+:::
+
+::: exemple
+$$
+\begin{aligned}
+\frac{n^2 + 1}{2n^2 - n} &= \frac{n^2\left(1 + \frac{1}{n^2}\right)}{n^2\left(2 - \frac{1}{n}\right)} \\
+&= \frac{1 + \frac{1}{n^2}}{2 - \frac{1}{n}} \longrightarrow \frac{1}{2}
+\end{aligned}
+$$
+:::
+
+### 7. Limites et inégalités
+
+::: theoreme Passage à la limite dans une inégalité large
+Si $u_n \le v_n$ à partir d’un certain rang, et si $u_n \longrightarrow \ell$ et $v_n \longrightarrow \ell'$, alors $\ell \le \ell'$. En particulier, si $u_n \le M$ à partir d’un certain rang, alors $\ell \le M$.
+:::
+
+::: demonstration
+Par l’absurde : si $\ell \gt \ell'$, la suite $(u_n - v_n)$ tend vers $\ell - \ell' \gt 0$, donc elle est strictement positive à partir d’un certain rang. C’est contraire à $u_n \le v_n$.
+:::
+
+::: attention
+- Les inégalités **strictes** deviennent **larges** par passage à la limite : $\frac{1}{n} \gt 0$ pour tout $n \ge 1$, mais $\lim \frac{1}{n} = 0$.
+- Ce théorème suppose que les limites **existent** : il ne prouve pas la convergence. Pour cela, on dispose des théorèmes suivants.
+:::
+
+::: theoreme Théorème d’encadrement
+Si $a_n \le u_n \le b_n$ à partir d’un certain rang, et si $(a_n)$ et $(b_n)$ convergent vers la **même** limite $\ell$, alors $(u_n)$ converge, et $u_n \longrightarrow \ell$.
+:::
+
+[IMAGE_8]
+
+::: demonstration
+Idée : l’écart $u_n - \ell$ est coincé entre deux écarts qui tendent vers $0$. À partir d’un certain rang, $a_n - \ell \le u_n - \ell \le b_n - \ell$, donc
+$$|u_n - \ell| \le |a_n - \ell| + |b_n - \ell|$$
+Le second membre tend vers $0$ : on conclut par la majoration de l’écart.
+:::
+
+::: theoreme Minoration, majoration
+- Si $u_n \ge a_n$ à partir d’un certain rang et si $a_n \longrightarrow +\infty$, alors $u_n \longrightarrow +\infty$.
+- Si $u_n \le b_n$ à partir d’un certain rang et si $b_n \longrightarrow -\infty$, alors $u_n \longrightarrow -\infty$.
+:::
+
+::: demonstration
+Soit $A \in \mathbb{R}$. Il existe un rang à partir duquel $a_n \ge A$, et un rang à partir duquel $u_n \ge a_n$ ; à partir du plus grand des deux, $u_n \ge A$. Le second point est analogue.
+:::
+
+::: exemple Encadrement
+Pour $n \ge 1$, $u_n = \dfrac{n!}{n^n} = \dfrac{1}{n} \times \dfrac{2}{n} \times \dots \times \dfrac{n}{n}$. Chaque facteur $\frac{k}{n}$, pour $k \ge 2$, est compris entre $0$ et $1$ ; donc
+$$0 \lt u_n \le \frac{1}{n}$$
+Par encadrement, $u_n \longrightarrow 0$.
+:::
+
+::: exemple Retour à la suite implicite
+La racine positive $u_n$ de $x^2 + nx - 1 = 0$ vérifie $0 \lt u_n \lt \frac{1}{n}$ : par encadrement, $u_n \longrightarrow 0$. On peut alors aller plus loin : $n u_n = \dfrac{n}{n + u_n} = \dfrac{1}{1 + \frac{u_n}{n}} \longrightarrow 1$. Cette information **quantitative** dit que $u_n$ est proche de $\frac{1}{n}$.
+:::
+
+::: theoreme Limite d’une suite géométrique
+Soit $q \in \mathbb{R}$.
+- Si $q \gt 1$, alors $q^n \longrightarrow +\infty$.
+- Si $q = 1$, alors $q^n = 1 \longrightarrow 1$.
+- Si $|q| \lt 1$, alors $q^n \longrightarrow 0$.
+- Si $q \le -1$, la suite $(q^n)$ n’a pas de limite (partie VII).
+:::
+
+::: demonstration
+Idée : une minoration grâce à l’inégalité de Bernoulli, $(1 + h)^n \ge 1 + nh$ pour $h \ge 0$ (chapitre « Raisonnement et vocabulaire ensembliste »).
+- Si $q \gt 1$, on écrit $q = 1 + h$ avec $h \gt 0$ : $q^n \ge 1 + nh$, et $1 + nh \longrightarrow +\infty$. On conclut par minoration.
+- Si $0 \lt |q| \lt 1$, alors $\frac{1}{|q|} \gt 1$, donc $\left(\frac{1}{|q|}\right)^n \longrightarrow +\infty$ et $|q^n| = \dfrac{1}{\left(\frac{1}{|q|}\right)^n} \longrightarrow 0$, c’est-à-dire $q^n \longrightarrow 0$. Le cas $q = 0$ est immédiat.
+:::
+
+## VI. Suites monotones
+
+### 1. Le théorème de la limite monotone
+
+Une suite croissante ne peut pas osciller. Ou bien un plafond l’arrête, et ses termes s’accumulent sous le plus bas des plafonds ; ou bien rien ne l’arrête, et elle tend vers $+\infty$. Le « plus bas des plafonds » est une borne supérieure : c’est ici que sert la propriété fondamentale de $\mathbb{R}$.
+
+::: theoreme Théorème de la limite monotone
+Soit $(u_n)$ une suite **croissante**.
+- Si $(u_n)$ est majorée, elle converge, et $\lim u_n = \sup\{u_n,\ n \in \mathbb{N}\}$ ; de plus $u_n \le \lim u_n$ pour tout $n$.
+- Si $(u_n)$ n’est pas majorée, elle tend vers $+\infty$.
+
+De même, une suite décroissante minorée converge vers la borne inférieure de ses termes, et une suite décroissante non minorée tend vers $-\infty$. Une suite monotone a donc toujours une limite dans $\overline{\mathbb{R}}$.
+:::
+
+[IMAGE_9]
+
+::: demonstration
+Idée : le candidat à la limite est la borne supérieure des termes ; la croissance « bloque » tous les termes après un terme proche de cette borne.
+
+Si $(u_n)$ est majorée, l’ensemble $X = \{u_n,\ n \in \mathbb{N}\}$ est non vide et majoré : notons $\ell = \sup X$. Soit $\varepsilon \gt 0$. Le réel $\ell - \varepsilon$ ne majore pas $X$ : il existe $N$ tel que $u_N \gt \ell - \varepsilon$. Pour $n \ge N$, la croissance et la définition de $\ell$ donnent
+$$\ell - \varepsilon \lt u_N \le u_n \le \ell$$
+donc $|u_n - \ell| \le \varepsilon$.
+
+Si $(u_n)$ n’est pas majorée, soit $A \in \mathbb{R}$ : $A$ n’est pas un majorant, donc il existe $N$ tel que $u_N \gt A$, et alors $u_n \ge u_N \gt A$ pour tout $n \ge N$.
+:::
+
+::: exemple
+Soit $u_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k^2}$, pour $n \ge 1$. La suite est croissante, car $u_{n+1} - u_n = \frac{1}{(n + 1)^2} \gt 0$. Pour la majorer, on compare chaque terme à un terme télescopique : pour $k \ge 2$,
+$$\frac{1}{k^2} \le \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}$$
+En sommant de $k = 2$ à $n$ : $u_n \le 1 + \left(1 - \frac{1}{n}\right) \le 2$. Croissante et majorée, la suite converge, et sa limite est au plus $2$.
+:::
+
+::: attention
+Le théorème est **qualitatif** : il affirme la convergence, sans donner la valeur de la limite. Ici, la limite vaut $\frac{\pi^2}{6} \approx 1{,}645$ (résultat d’Euler, admis) : ce n’est pas le majorant $2$ trouvé.
+:::
+
+### 2. Suites adjacentes
+
+Deux suites, l’une croissante, l’autre décroissante, dont l’écart fond vers $0$ : elles enserrent un unique réel, comme les mâchoires d’un étau.
+
+::: definition Suites adjacentes
+Deux suites réelles $(a_n)$ et $(b_n)$ sont **adjacentes** si $(a_n)$ est croissante, $(b_n)$ est décroissante et $b_n - a_n \longrightarrow 0$.
+:::
+
+::: theoreme Théorème des suites adjacentes
+Deux suites adjacentes convergent vers une **même** limite $\ell$, et, pour tout $n$,
+$$a_n \le \ell \le b_n$$
+:::
+
+[IMAGE_10]
+
+::: demonstration
+Idée : montrer d’abord que $a_n \le b_n$, puis appliquer deux fois la limite monotone.
+- La suite $(b_n - a_n)$ est décroissante, car $b_{n+1} \le b_n$ et $-a_{n+1} \le -a_n$. Pour $p \ge n$, on a donc $b_p - a_p \le b_n - a_n$ ; en faisant tendre $p$ vers $+\infty$, on obtient $0 \le b_n - a_n$.
+- Ainsi $a_0 \le a_n \le b_n \le b_0$ : $(a_n)$ est croissante et majorée par $b_0$, $(b_n)$ décroissante et minorée par $a_0$. Elles convergent vers $\ell$ et $\ell'$, et $\ell' - \ell = \lim (b_n - a_n) = 0$.
+- Enfin $a_n \le \ell$ et $\ell \le b_n$, d’après la limite monotone.
+:::
+
+::: exemple Les approximations décimales forment des suites adjacentes
+Soit $x \in \mathbb{R}$, et $d_n = \frac{\lfloor 10^n x \rfloor}{10^n}$, $e_n = d_n + 10^{-n}$ ses valeurs approchées par défaut et par excès.
+- $(d_n)$ est croissante : $10 \lfloor 10^n x \rfloor$ est un entier inférieur ou égal à $10^{n+1} x$, donc au plus égal au plus grand d’entre eux, $\lfloor 10^{n+1} x \rfloor$. En divisant par $10^{n+1}$ : $d_n \le d_{n+1}$.
+- $(e_n)$ est décroissante : $10 \lfloor 10^n x \rfloor + 10$ est un entier strictement supérieur à $10^{n+1} x$, donc au moins égal au plus petit d’entre eux, $\lfloor 10^{n+1} x \rfloor + 1$. En divisant : $e_{n+1} \le e_n$.
+- $e_n - d_n = 10^{-n} \longrightarrow 0$.
+
+Les suites $(d_n)$ et $(e_n)$ sont adjacentes. Leur limite commune est $x$, car $x - 10^{-n} \lt d_n \le x$ (encadrement).
+:::
+
+::: remarque
+Le théorème des suites adjacentes est à la fois **qualitatif** (les deux suites convergent) et **quantitatif** : $a_n$ et $b_n$ encadrent la limite à $b_n - a_n$ près.
+:::
+
+## VII. Suites extraites
+
+### 1. Définition
+
+Extraire une suite, c’est ne garder que certains termes, dans l’ordre : les termes d’indice pair, ceux d’indice impair, un terme sur trois…
+
+::: definition Suite extraite
+Une **suite extraite** (ou sous-suite) de $(u_n)$ est une suite de la forme $\left(u_{\varphi(n)}\right)_{n \in \mathbb{N}}$, où $\varphi : \mathbb{N} \to \mathbb{N}$ est **strictement croissante**. On dit que $\varphi$ est une **extractrice**.
+:::
+
+::: exemple
+Avec $\varphi(n) = 2n$, $\varphi(n) = 2n + 1$, $\varphi(n) = n + 1$ ou $\varphi(n) = n^2$, on obtient les suites $(u_{2n})$, $(u_{2n+1})$, $(u_{n+1})$, $(u_{n^2})$.
+:::
+
+[IMAGE_11]
+
+::: propriete
+Si $\varphi : \mathbb{N} \to \mathbb{N}$ est strictement croissante, alors $\varphi(n) \ge n$ pour tout $n \in \mathbb{N}$.
+:::
+
+::: demonstration
+Par récurrence : $\varphi(0) \ge 0$ ; si $\varphi(n) \ge n$, alors $\varphi(n + 1) \gt \varphi(n) \ge n$, donc $\varphi(n + 1) \ge n + 1$, car ce sont des entiers.
+:::
+
+### 2. Limite d’une suite extraite
+
+::: theoreme Suites extraites d’une suite qui a une limite
+Si $(u_n)$ a une limite $\lambda \in \overline{\mathbb{R}}$, finie ou infinie, alors toutes ses suites extraites ont la même limite $\lambda$.
+:::
+
+::: demonstration
+Pour $\lambda = \ell$ réel : soit $\varepsilon \gt 0$ et $N$ tel que $|u_n - \ell| \le \varepsilon$ pour $n \ge N$. Pour $n \ge N$, on a $\varphi(n) \ge n \ge N$, donc $\left|u_{\varphi(n)} - \ell\right| \le \varepsilon$. Le cas d’une limite infinie est identique.
+:::
+
+Ce théorème sert surtout « à l’envers », pour prouver qu’une suite **n’a pas** de limite.
+
+::: methode Montrer qu’une suite n’a pas de limite
+Exhiber **deux suites extraites** qui ont des limites différentes, ou une suite extraite qui n’a pas de limite.
+:::
+
+::: exemple
+- La suite $\left((-1)^n\right)$ n’a pas de limite : $(-1)^{2n} = 1 \longrightarrow 1$ et $(-1)^{2n+1} = -1 \longrightarrow -1$.
+- Pour $q \lt -1$ : $q^{2n} = (q^2)^n \longrightarrow +\infty$ et $q^{2n+1} = q \times q^{2n} \longrightarrow -\infty$. Avec le cas $q = -1$, on achève l’étude de $(q^n)$ : pour $q \le -1$, elle n’a pas de limite.
+:::
+
+::: exemple La suite harmonique diverge
+Soit $H_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k}$. Pour $n \ge 1$, la somme $H_{2n} - H_n$ compte $n$ termes, d’indices $k$ allant de $n + 1$ à $2n$, chacun au moins égal à $\frac{1}{2n}$ :
+$$H_{2n} - H_n = \sum_{k=n+1}^{2n} \frac{1}{k} \ge n \times \frac{1}{2n} = \frac{1}{2}$$
+Si $(H_n)$ convergeait vers $\ell$, sa suite extraite $(H_{2n})$ tendrait aussi vers $\ell$, et $H_{2n} - H_n$ vers $0$ : en passant à la limite dans l’inégalité $H_{2n} - H_n \ge \frac{1}{2}$, la limite nulle serait supérieure ou égale à $\frac{1}{2}$, ce qui est absurde. La suite $(H_n)$ est croissante et ne converge pas : par la limite monotone, $H_n \longrightarrow +\infty$.
+:::
+
+### 3. Recoller les termes pairs et impairs
+
+::: theoreme Termes d’indices pairs et impairs
+Si $(u_{2n})$ et $(u_{2n+1})$ ont la **même** limite $\ell$, alors $(u_n)$ tend vers $\ell$.
+:::
+
+::: demonstration
+Idée : tout indice est pair ou impair ; il suffit d’attendre que les deux suites extraites soient dans la bande.
+
+Soit $\varepsilon \gt 0$. Il existe $N_1$ tel que $|u_{2p} - \ell| \le \varepsilon$ pour $p \ge N_1$, et $N_2$ tel que $|u_{2p+1} - \ell| \le \varepsilon$ pour $p \ge N_2$. Posons $N = \max(2N_1, 2N_2 + 1)$ et soit $n \ge N$. Si $n = 2p$, alors $p \ge N_1$ ; si $n = 2p + 1$, alors $p \ge N_2$. Dans les deux cas, $|u_n - \ell| \le \varepsilon$. (Même démonstration pour une limite infinie.)
+:::
+
+::: attention
+- Les deux limites doivent être **égales** : sinon, la suite n’a pas de limite.
+- Les deux suites extraites doivent **recouvrir** tous les indices : $(u_{2n})$ et $(u_{4n+1})$ ne suffisent pas.
+:::
+
+### 4. Le théorème de Bolzano-Weierstrass
+
+Une suite bornée peut ne pas converger, comme $\left((-1)^n\right)$. Mais une infinité de termes enfermés dans un segment doivent bien s’accumuler quelque part.
+
+::: theoreme Théorème de Bolzano-Weierstrass
+De toute suite réelle **bornée**, on peut extraire une suite convergente.
+:::
+
+::: demonstration Principe : la dichotomie
+Idée : couper le segment en deux, garder une moitié qui contient encore des termes d’indices aussi grands qu’on veut, et recommencer ; les segments emboîtés se resserrent sur un réel $\ell$.
+
+Soit $(u_n)$ telle que $m \le u_n \le M$ pour tout $n$. On construit par récurrence des segments $[a_k\,;b_k]$ tels que l’ensemble $I_k$ des indices $n$ vérifiant $u_n \in [a_k\,;b_k]$ soit **infini**.
+- $[a_0\,;b_0] = [m\,;M]$ : $I_0 = \mathbb{N}$ est infini.
+- Si $I_k$ est infini, posons $c = \frac{a_k + b_k}{2}$. Tout indice de $I_k$ est l’indice d’un terme de $[a_k\,;c]$ ou de $[c\,;b_k]$ ; l’un de ces deux ensembles d’indices est donc infini. On choisit la moitié correspondante pour $[a_{k+1}\,;b_{k+1}]$.
+
+La suite $(a_k)$ est croissante, $(b_k)$ décroissante, et $b_k - a_k = \frac{M - m}{2^k} \longrightarrow 0$ : elles sont adjacentes, de limite commune $\ell$.
+
+On choisit ensuite les indices : $\varphi(0) = 0$, puis, $\varphi(k)$ étant choisi, $\varphi(k + 1)$ est un indice de $I_{k+1}$ strictement supérieur à $\varphi(k)$ (il en existe, puisque $I_{k+1}$ est infini). Ainsi $\varphi$ est strictement croissante et $a_k \le u_{\varphi(k)} \le b_k$ : par encadrement, $u_{\varphi(k)} \longrightarrow \ell$.
+:::
+
+[IMAGE_12]
+
+::: remarque
+Le théorème est **qualitatif** : il ne dit ni quelle est la limite, ni quels termes extraire, et une suite bornée peut avoir des suites extraites de limites différentes (pour $\left((-1)^n\right)$ : $1$ et $-1$).
+:::
+
+## VIII. Traduction séquentielle
+
+### 1. Densité et suites
+
+::: theoreme Caractérisation séquentielle de la densité
+Une partie $A$ de $\mathbb{R}$ est dense dans $\mathbb{R}$ si et seulement si tout réel est limite d’une suite d’éléments de $A$.
+:::
+
+::: demonstration
+Si $A$ est dense et $x \in \mathbb{R}$ : pour tout $n \ge 1$, l’intervalle $\left]x - \frac{1}{n}\,;x + \frac{1}{n}\right[$ contient un élément $a_n$ de $A$. Alors $|a_n - x| \le \frac{1}{n}$, donc $a_n \longrightarrow x$.
+
+Réciproquement, soit $\left]a\,;b\right[$ un intervalle non vide et $x = \frac{a + b}{2}$ son milieu. Si $a_n \longrightarrow x$ avec $a_n \in A$, il existe un rang $N$ tel que $|a_N - x| \le \frac{b - a}{4}$ ; alors $a_N \in \left]a\,;b\right[$.
+:::
+
+::: exemple
+Pour tout réel $x$, la suite des valeurs approchées $d_n = \frac{\lfloor 10^n x \rfloor}{10^n}$ est une suite de **décimaux** qui tend vers $x$ ; et $d_n + \frac{\sqrt{2}}{10^n}$ est une suite d’**irrationnels** qui tend vers $x$. On retrouve la densité de $\mathbb{D}$, de $\mathbb{Q}$ et de $\mathbb{R} \setminus \mathbb{Q}$.
+:::
+
+### 2. Borne supérieure et suites
+
+::: theoreme Suite qui tend vers la borne supérieure
+Soit $X$ une partie non vide de $\mathbb{R}$.
+- Si $X$ est majorée, il existe une suite d’éléments de $X$ qui tend vers $\sup X$.
+- Si $X$ n’est pas majorée, il existe une suite d’éléments de $X$ qui tend vers $+\infty$.
+
+Réciproquement, si $M$ majore $X$ et s’il existe une suite d’éléments de $X$ qui tend vers $M$, alors $M = \sup X$.
+:::
+
+::: demonstration
+- Pour tout $n$, $\sup X - \frac{1}{n + 1}$ ne majore pas $X$ : il existe $x_n \in X$ tel que $\sup X - \frac{1}{n + 1} \lt x_n \le \sup X$. Par encadrement, $x_n \longrightarrow \sup X$.
+- Si $X$ n’est pas majorée, l’entier $n$ ne la majore pas : il existe $x_n \in X$ tel que $x_n \gt n$, et $x_n \longrightarrow +\infty$ par minoration.
+- Réciproque : soit $M'$ un majorant de $X$. On a $x_n \le M'$ pour tout $n$, donc $M \le M'$ par passage à la limite. Ainsi $M$ est le plus petit des majorants.
+:::
+
+::: methode Démontrer que $M = \sup X$ avec une suite
+1. Montrer que $M$ majore $X$.
+2. Exhiber une suite d’éléments de $X$ qui tend vers $M$.
+:::
+
+::: exemple
+Pour $A = \left\{1 - \frac{1}{n},\ n \in \mathbb{N}^*\right\}$ : $1$ majore $A$, et la suite $\left(1 - \frac{1}{n}\right)$, formée d’éléments de $A$, tend vers $1$. On retrouve $\sup A = 1$ sans manipuler de $\varepsilon$.
+:::
+
+Résultats analogues pour la borne inférieure : il existe une suite d’éléments de $X$ qui tend vers $\inf X$ (ou vers $-\infty$ si $X$ n’est pas minorée).
+
+## IX. Suites complexes
+
+Les définitions qui n’utilisent que la valeur absolue s’étendent mot pour mot aux suites complexes : il suffit de la remplacer par le **module**.
+
+::: definition Suite complexe bornée, convergente
+Soit $(z_n)$ une suite de nombres complexes.
+- $(z_n)$ est **bornée** s’il existe un réel $K$ tel que $|z_n| \le K$ pour tout $n$.
+- $(z_n)$ **converge** vers $\ell \in \mathbb{C}$ si, pour tout $\varepsilon \gt 0$, il existe $N$ tel que $|z_n - \ell| \le \varepsilon$ pour tout $n \ge N$.
+:::
+
+::: theoreme Parties réelle et imaginaire
+$(z_n)$ converge vers $\ell$ si et seulement si $\left(\mathrm{Re}(z_n)\right)$ converge vers $\mathrm{Re}(\ell)$ et $\left(\mathrm{Im}(z_n)\right)$ converge vers $\mathrm{Im}(\ell)$.
+:::
+
+::: demonstration
+Idée : comparer le module aux valeurs absolues des parties réelle et imaginaire.
+$$|\mathrm{Re}(z_n - \ell)| \le |z_n - \ell|$$
+$$|\mathrm{Im}(z_n - \ell)| \le |z_n - \ell|$$
+donnent le sens direct, par majoration de l’écart. Réciproquement, l’inégalité triangulaire donne
+$$|z_n - \ell| \le |\mathrm{Re}(z_n - \ell)| + |\mathrm{Im}(z_n - \ell)|$$
+qui tend vers $0$.
+:::
+
+::: propriete Ce qui reste vrai, ce qui n’a plus de sens
+Restent vrais, avec les mêmes démonstrations : l’unicité de la limite, le fait qu’une suite convergente est bornée, les opérations (combinaison linéaire, produit, quotient), la majoration de l’écart, le produit d’une suite bornée par une suite de limite nulle, les suites extraites. N’ont **plus de sens** : les inégalités entre complexes, donc la monotonie, la limite monotone, les suites adjacentes, l’encadrement et les limites infinies.
+:::
+
+::: exemple Suites géométriques complexes
+Soit $z \in \mathbb{C}$.
+- Si $|z| \lt 1$, alors $|z^n - 0| = |z|^n \longrightarrow 0$ : $z^n \longrightarrow 0$.
+- Si $|z| \gt 1$, alors $|z^n| = |z|^n \longrightarrow +\infty$ : la suite n’est pas bornée, donc elle diverge.
+- Si $|z| = 1$ et $z \ne 1$, elle diverge : sinon, $z^{n+1} - z^n$ tendrait vers $0$, alors que son module vaut $|z^n|\,|z - 1| = |z - 1| \gt 0$.
+:::
+
+[IMAGE_15]
+
+::: theoreme Théorème de Bolzano-Weierstrass pour les suites complexes
+De toute suite complexe bornée, on peut extraire une suite convergente.
+:::
+
+::: demonstration
+Idée : extraire deux fois, d’abord pour la partie réelle, puis pour la partie imaginaire.
+
+Si $|z_n| \le K$, les suites $(\mathrm{Re}(z_n))$ et $(\mathrm{Im}(z_n))$ sont bornées par $K$. Par le théorème réel, il existe une extractrice $\varphi$ telle que $\mathrm{Re}(z_{\varphi(n)}) \longrightarrow a$. La suite $(\mathrm{Im}(z_{\varphi(n)}))$ est bornée : il existe une extractrice $\psi$ telle que $\mathrm{Im}(z_{\varphi(\psi(n))}) \longrightarrow b$. La suite $(\mathrm{Re}(z_{\varphi(\psi(n))}))$, extraite d’une suite qui tend vers $a$, tend encore vers $a$. Comme $\varphi \circ \psi$ est strictement croissante, $(z_{\varphi(\psi(n))})$ est extraite de $(z_n)$, et elle tend vers $a + \mathrm{i} b$.
+:::
+
+## X. Suites particulières
+
+### 1. Suites arithmétiques et géométriques
+
+::: rappel
+- **Arithmétique** de raison $r$ : $u_{n+1} = u_n + r$, donc $u_n = u_0 + nr$. Si $r \gt 0$, $u_n \longrightarrow +\infty$ ; si $r \lt 0$, $u_n \longrightarrow -\infty$.
+- **Géométrique** de raison $q$ (réelle ou complexe) : $u_{n+1} = q u_n$, donc $u_n = u_0 q^n$. Son comportement est celui de $(q^n)$ (parties V et IX).
+- Sommes : $\displaystyle\sum_{k=0}^{n} (u_0 + kr) = \frac{(n + 1)(u_0 + u_n)}{2}$ et, pour $q \ne 1$, $\displaystyle\sum_{k=0}^{n} q^k = \frac{1 - q^{n+1}}{1 - q}$.
+:::
+
+### 2. Suites arithmético-géométriques
+
+La relation $u_{n+1} = a u_n + b$ n’est ni arithmétique, ni géométrique. Idée : chercher une suite **constante** qui la vérifie, puis regarder l’écart à cette constante.
+
+::: theoreme Suites arithmético-géométriques
+Soient $a \in \mathbb{C} \setminus \{1\}$, $b \in \mathbb{C}$ et $(u_n)$ telle que $u_{n+1} = a u_n + b$ pour tout $n$. Le complexe
+$$\omega = \frac{b}{1 - a}$$
+est l’unique solution de $\omega = a\omega + b$ (la suite constante égale à $\omega$ vérifie la relation), et pour tout $n$ :
+$$u_n = \omega + a^n (u_0 - \omega)$$
+:::
+
+::: demonstration
+L’équation $\omega = a\omega + b$ équivaut à $(1 - a)\omega = b$, d’où $\omega$, puisque $a \ne 1$. En soustrayant membre à membre $u_{n+1} = a u_n + b$ et $\omega = a\omega + b$ :
+$$u_{n+1} - \omega = a(u_n - \omega)$$
+La suite $(u_n - \omega)$ est géométrique de raison $a$ : $u_n - \omega = a^n (u_0 - \omega)$.
+:::
+
+::: methode Étudier $u_{n+1} = a u_n + b$
+1. Résoudre $\omega = a\omega + b$.
+2. Montrer que $v_n = u_n - \omega$ définit une suite géométrique de raison $a$.
+3. En déduire $u_n$, puis la limite : si $|a| \lt 1$, $u_n \longrightarrow \omega$ ; si $|a| \ge 1$ et $u_0 \ne \omega$, la suite diverge.
+:::
+
+::: exemple
+$u_0 = 0$ et $u_{n+1} = -\frac{1}{2} u_n + 3$. On trouve $\omega = 2$, donc
+$$u_n = 2 - 2\left(-\frac{1}{2}\right)^n \longrightarrow 2$$
+Les termes sont alternativement au-dessous et au-dessus de $2$.
+:::
+
+### 3. Récurrences linéaires d’ordre 2
+
+Pour la relation $u_{n+2} = a u_{n+1} + b u_n$, cherchons des solutions géométriques $u_n = r^n$, avec $r \ne 0$ : la relation devient $r^{n+2} = a r^{n+1} + b r^n$, c’est-à-dire $r^2 = ar + b$.
+
+::: definition Équation caractéristique
+Soient $a$, $b$ des complexes, avec $b \ne 0$. L’**équation caractéristique** de la relation $u_{n+2} = a u_{n+1} + b u_n$ est
+$$r^2 - ar - b = 0$$
+:::
+
+::: theoreme Cas complexe
+Soient $a, b \in \mathbb{C}$, $b \ne 0$, et $(u_n)$ une suite complexe telle que $u_{n+2} = a u_{n+1} + b u_n$ pour tout $n$.
+- Si l’équation caractéristique a deux racines distinctes $r_1$ et $r_2$, il existe un unique couple $(\lambda, \mu) \in \mathbb{C}^2$ tel que, pour tout $n$, $u_n = \lambda r_1^n + \mu r_2^n$.
+- Si elle a une racine double $r_0$, il existe un unique couple $(\lambda, \mu) \in \mathbb{C}^2$ tel que, pour tout $n$, $u_n = (\lambda + \mu n) r_0^n$.
+:::
+
+::: theoreme Cas réel
+Soient $a, b \in \mathbb{R}$, $b \ne 0$, $\Delta = a^2 + 4b$, et $(u_n)$ une suite **réelle** telle que $u_{n+2} = a u_{n+1} + b u_n$. Il existe un unique couple de **réels** $(\lambda, \mu)$ tel que, pour tout $n$ :
+- si $\Delta \gt 0$, $u_n = \lambda r_1^n + \mu r_2^n$, où $r_1$, $r_2$ sont les racines réelles ;
+- si $\Delta = 0$, $u_n = (\lambda + \mu n) r_0^n$, où $r_0 = \frac{a}{2}$ est la racine double ;
+- si $\Delta \lt 0$, en écrivant les racines $\rho\,\mathrm{e}^{\pm \mathrm{i}\theta}$ avec $\rho \gt 0$ et $\theta \in \left]0\,;\pi\right[$ :
+$$u_n = \rho^n\big(\lambda \cos(n\theta) + \mu \sin(n\theta)\big)$$
+:::
+
+::: demonstration
+Idée : la formule annoncée vérifie la relation, et l’on ajuste $\lambda$ et $\mu$ pour retrouver $u_0$ et $u_1$ ; une suite qui vérifie la relation est entièrement déterminée par ses deux premiers termes.
+- **Unicité.** Si deux suites vérifient la relation et ont les mêmes deux premiers termes, elles sont égales : par récurrence double, si elles coïncident aux rangs $n$ et $n + 1$, la relation les fait coïncider au rang $n + 2$.
+- **Linéarité.** Si $(x_n)$ et $(y_n)$ vérifient la relation, $(\lambda x_n + \mu y_n)$ la vérifie aussi.
+- **Deux racines distinctes.** Les suites $(r_1^n)$ et $(r_2^n)$ vérifient la relation. On cherche $\lambda$, $\mu$ tels que $\lambda + \mu = u_0$ et $\lambda r_1 + \mu r_2 = u_1$ : ce système a une unique solution, car $r_2 - r_1 \ne 0$, à savoir $\mu = \frac{u_1 - r_1 u_0}{r_2 - r_1}$ et $\lambda = u_0 - \mu$. La suite $(\lambda r_1^n + \mu r_2^n)$ et la suite $(u_n)$ ont les mêmes deux premiers termes : elles sont égales.
+- **Racine double.** Alors $r_0 = \frac{a}{2}$, et $r_0 \ne 0$ car $r_0^2 = -b \ne 0$. La suite $(n r_0^n)$ vérifie la relation :
+$$
+\begin{aligned}
+&(n + 2) r_0^{n+2} - a(n + 1) r_0^{n+1} \\
+&\quad - b n r_0^n \\
+&= r_0^n \big[n(r_0^2 - a r_0 - b) \\
+&\quad + r_0(2r_0 - a)\big] = 0
+\end{aligned}
+$$
+On ajuste ensuite $\lambda = u_0$ et $\mu = \frac{u_1}{r_0} - u_0$.
+- **Cas réel, $\Delta \lt 0$.** Avec $r = \rho\,\mathrm{e}^{\mathrm{i}\theta}$, les suites $\rho^n \cos(n\theta) = \frac{r^n + \overline{r}^n}{2}$ et $\rho^n \sin(n\theta) = \frac{r^n - \overline{r}^n}{2\mathrm{i}}$ vérifient la relation, par linéarité. On ajuste $\lambda = u_0$ et $\mu = \frac{u_1 - \rho u_0 \cos\theta}{\rho \sin\theta}$, réels car $\sin\theta \ne 0$. Dans les cas $\Delta \ge 0$, les formules ci-dessus donnent $\lambda$ et $\mu$ réels.
+:::
+
+::: methode Résoudre une récurrence linéaire d’ordre 2
+1. Écrire et résoudre l’équation caractéristique.
+2. Écrire la forme générale du terme $u_n$, selon le cas.
+3. Déterminer $\lambda$ et $\mu$ avec $u_0$ et $u_1$.
+4. Contrôler avec $u_2$.
+:::
+
+::: exemple Deux racines réelles
+$u_0 = 0$, $u_1 = 3$ et $u_{n+2} = u_{n+1} + 2u_n$. L’équation $r^2 - r - 2 = 0$ a pour racines $2$ et $-1$, donc $u_n = \lambda 2^n + \mu(-1)^n$. Les conditions $\lambda + \mu = 0$ et $2\lambda - \mu = 3$ donnent $\lambda = 1$ et $\mu = -1$ :
+$$u_n = 2^n - (-1)^n$$
+Contrôle : $u_2 = u_1 + 2u_0 = 3$, et $2^2 - 1 = 3$.
+:::
+
+::: exemple Deux racines complexes conjuguées
+$u_0 = 1$, $u_1 = 2$ et $u_{n+2} = 2u_{n+1} - 2u_n$. L’équation $r^2 - 2r + 2 = 0$ a pour racines $1 \pm \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\pm \mathrm{i}\pi/4}$, donc
+$$u_n = 2^{n/2}\left(\lambda \cos\frac{n\pi}{4} + \mu \sin\frac{n\pi}{4}\right)$$
+Avec $u_0 = 1$ : $\lambda = 1$. Avec $u_1 = 2$ : $\sqrt{2}\left(\frac{\sqrt{2}}{2} + \mu\frac{\sqrt{2}}{2}\right) = 1 + \mu = 2$, donc $\mu = 1$. Contrôle : $u_2 = 2 \times 2 - 2 \times 1 = 2$, et $2\left(\cos\frac{\pi}{2} + \sin\frac{\pi}{2}\right) = 2$.
+:::
+
+::: attention
+- Les constantes $\lambda$ et $\mu$ se déterminent **à la fin**, avec les deux premiers termes, jamais avant.
+- Pour une racine double, ne pas oublier le facteur $n$ dans $(\lambda + \mu n) r_0^n$.
+:::
+
+### 4. Suites définies par $u_{n+1} = f(u_n)$
+
+Soit $f$ une fonction définie sur une partie $D$ de $\mathbb{R}$. Pour que la relation $u_{n+1} = f(u_n)$ définisse bien une suite, il faut que chaque terme reste dans $D$.
+
+::: definition Intervalle stable
+Un intervalle $I$ est **stable** par $f$ si $f(I) \subset I$, c’est-à-dire si $f(x) \in I$ pour tout $x \in I$.
+:::
+
+::: propriete
+Si $I \subset D$ est stable par $f$ et si $u_0 \in I$, la suite $(u_n)$ est bien définie et $u_n \in I$ pour tout $n$.
+:::
+
+::: demonstration
+Par récurrence : $u_0 \in I$, et si $u_n \in I$, alors $u_{n+1} = f(u_n) \in f(I) \subset I$.
+:::
+
+**Représentation graphique.** On trace la courbe de $f$ et la droite d’équation $y = x$. Partant de $u_0$ sur l’axe des abscisses, on monte jusqu’à la courbe (ordonnée $u_1 = f(u_0)$), puis on rejoint horizontalement la droite $y = x$ : le point obtenu a pour abscisse $u_1$. On recommence. Lorsque $f$ est croissante, on obtient un **escalier** ; lorsqu’elle est décroissante, un **escargot**.
+
+[IMAGE_13]
+
+::: theoreme Limite et point fixe
+Si $u_n \longrightarrow \ell$ et si $f$ est **continue** en $\ell$, alors $f(\ell) = \ell$.
+:::
+
+::: demonstration
+Idée : passer à la limite des deux côtés de $u_{n+1} = f(u_n)$. La suite $(u_{n+1})$ est extraite de $(u_n)$ : elle tend vers $\ell$. D’autre part, puisque $f$ est continue en $\ell$ et que $u_n \longrightarrow \ell$, on a $f(u_n) \longrightarrow f(\ell)$ : c’est la caractérisation séquentielle de la continuité, admise ici et démontrée dans le chapitre « Fonctions d’une variable réelle : limites et continuité, dérivabilité, convexité ». Par unicité de la limite, $f(\ell) = \ell$.
+:::
+
+::: attention
+- L’équation $f(\ell) = \ell$ donne seulement les limites **possibles** : il faut **d’abord** démontrer que la suite converge.
+- Si $a \le u_n \le b$ pour tout $n$, la limite vérifie $a \le \ell \le b$ (passage à la limite) : c’est dans $[a\,;b]$ qu’on cherche les points fixes, même si l’intervalle stable est ouvert.
+:::
+
+::: propriete Monotonie de $(u_n)$
+Soit $I$ un intervalle stable par $f$, contenant $u_0$.
+1. Si $f(x) - x \ge 0$ pour tout $x \in I$, la suite $(u_n)$ est croissante ; si $f(x) - x \le 0$ sur $I$, elle est décroissante.
+2. Si $f$ est **croissante** sur $I$, la suite $(u_n)$ est monotone : croissante si $u_0 \le u_1$, décroissante si $u_0 \ge u_1$.
+3. Si $f$ est **décroissante** sur $I$, les suites $(u_{2n})$ et $(u_{2n+1})$ sont monotones, de sens contraires.
+:::
+
+::: demonstration
+1. $u_{n+1} - u_n = f(u_n) - u_n$, et $u_n \in I$.
+2. Si $u_0 \le u_1$, montrons par récurrence que $u_n \le u_{n+1}$ : si c’est vrai au rang $n$, la croissance de $f$ donne $f(u_n) \le f(u_{n+1})$, c’est-à-dire $u_{n+1} \le u_{n+2}$. De même si $u_0 \ge u_1$.
+3. La fonction $g = f \circ f$ est croissante sur $I$, et $u_{2n+2} = g(u_{2n})$, $u_{2n+3} = g(u_{2n+1})$ : d’après 2., les deux suites sont monotones. Si $(u_{2n})$ est croissante, $u_{2n} \le u_{2n+2}$ donne, par décroissance de $f$, $u_{2n+1} \ge u_{2n+3}$ : $(u_{2n+1})$ est décroissante.
+:::
+
+::: methode Étudier une suite $u_{n+1} = f(u_n)$
+1. **Intervalle stable** : trouver un intervalle $I$ stable par $f$ et contenant $u_0$ (la suite est bien définie, et bornée si $I$ l’est).
+2. **Points fixes** : résoudre $f(x) = x$ sur $I$ et étudier le signe de $f(x) - x$.
+3. **Monotonie** : par le signe de $f(x) - x$, ou par la croissance de $f$.
+4. **Convergence** : limite monotone, puis identification de la limite parmi les points fixes.
+5. **Vitesse** (aspect quantitatif) : majorer $|u_{n+1} - \ell|$ par $k\,|u_n - \ell|$ avec $0 \le k \lt 1$, d’où $|u_n - \ell| \le k^n |u_0 - \ell|$.
+:::
+
+::: exemple Un escalier : $u_0 = 0$ et $u_{n+1} = \sqrt{2 + u_n}$
+Ici $f(x) = \sqrt{2 + x}$, croissante sur $\left[-2\,;+\infty\right[$.
+- $I = [0\,;2]$ est stable : si $0 \le x \le 2$, alors $\sqrt{2} \le f(x) \le 2$.
+- Pour $x \in [0\,;2]$, les réels $f(x)$ et $x$ sont positifs, donc $f(x) \ge x$ équivaut à $2 + x \ge x^2$, soit $(x - 2)(x + 1) \le 0$ : c’est vrai sur $[0\,;2]$.
+- La suite est donc croissante et majorée par $2$ : elle converge vers un réel $\ell \in [0\,;2]$, et $f$ est continue en $\ell$, donc $\sqrt{2 + \ell} = \ell$. Ainsi $\ell^2 - \ell - 2 = 0$ avec $\ell \ge 0$ : $\ell = 2$.
+- Vitesse : $u_{n+1} - 2 = \dfrac{u_n - 2}{\sqrt{2 + u_n} + 2}$ et le dénominateur dépasse $3$, donc $|u_{n+1} - 2| \le \frac{1}{3}|u_n - 2|$ et, par récurrence, $|u_n - 2| \le \dfrac{2}{3^n}$.
+:::
+
+Lorsque $f$ est décroissante, les termes sautent d’un côté à l’autre du point fixe : la figure ci-dessous montre l’escargot de $u_0 = 0$ et $u_{n+1} = \dfrac{2}{1 + u_n}$, dont les termes encadrent alternativement le point fixe $1$.
+
+[IMAGE_14]
+
+::: retenir
+- $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$ ; $d_n = \frac{\lfloor 10^n x \rfloor}{10^n} \le x \lt d_n + 10^{-n}$ ; $\mathbb{D}$, $\mathbb{Q}$ et $\mathbb{R} \setminus \mathbb{Q}$ sont denses.
+- Toute partie non vide majorée a une borne supérieure, le plus petit des majorants : $M = \sup X$ si $M$ majore $X$ et si, pour tout $\varepsilon \gt 0$, il existe $x \in X$ tel que $x \gt M - \varepsilon$ (ou une suite de $X$ qui tend vers $M$).
+- $u_n \longrightarrow \ell$ : pour tout $\varepsilon \gt 0$, il existe $N$ tel que $|u_n - \ell| \le \varepsilon$ pour tout $n \ge N$. Convergente $\Rightarrow$ bornée.
+- Pour prouver une convergence : opérations, majoration $|u_n - \ell| \le v_n$ avec $v_n \longrightarrow 0$, bornée $\times$ limite nulle, encadrement, minoration.
+- Limite monotone ; suites adjacentes : même limite, et $a_n \le \ell \le b_n$.
+- Deux suites extraites de limites différentes : pas de limite. $(u_{2n})$ et $(u_{2n+1})$ de même limite $\ell$ : $u_n \longrightarrow \ell$. Bolzano-Weierstrass : toute suite bornée (réelle ou complexe) a une suite extraite convergente.
+- $u_{n+1} = au_n + b$ : point fixe $\omega$, puis $u_n = \omega + a^n(u_0 - \omega)$. $u_{n+2} = au_{n+1} + bu_n$ : équation caractéristique $r^2 = ar + b$.
+- $u_{n+1} = f(u_n)$ : intervalle stable, signe de $f(x) - x$, croissance de $f$, limite monotone, $f(\ell) = \ell$ si $f$ est continue en $\ell$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

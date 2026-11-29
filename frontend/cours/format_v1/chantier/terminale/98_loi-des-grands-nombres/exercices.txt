@@ -37,6 +37,10 @@ L'écart avec la probabilité théorique est $|0{,}47 - 0{,}5| = 0{,}03$. Sur se
 $f = 0{,}47$, soit un écart de $0{,}03$ avec $p = 0{,}5$.
 :::
 
+::: attention Erreur fréquente
+Confondre fréquence et effectif : la fréquence est le nombre de « pile » divisé par le nombre de lancers, ici $\frac{47}{100}$.
+:::
+
 ## Question 2 : Moyenne de $600$ lancers d'un dé
 
 ::: methode
@@ -57,6 +61,10 @@ La moyenne $M_{600}$ des $600$ résultats a pour espérance $E(M_{600}) = 3{,}5$
 La moyenne des résultats devrait être proche de $3{,}5$.
 :::
 
+::: attention Erreur fréquente
+Attendre exactement $3{,}5$ : la moyenne observée est seulement **proche** de l’espérance, avec une marge qui diminue quand $n$ augmente.
+:::
+
 ## Question 3 : $520$ « pile » sur $1\,000$ lancers
 
 ::: methode
@@ -66,7 +74,8 @@ On applique l'inégalité de concentration à la fréquence $F$, avec $p = 0{,}5
 ::: etape Inégalité de concentration
 $$
 \begin{aligned}
-P\big(|F - 0{,}5| \ge 0{,}05\big) &\le \frac{0{,}25}{1\,000 \times 0{,}05^2} \\
+&P\big(|F - 0{,}5| \ge 0{,}05\big) \\
+&\le \frac{0{,}25}{1\,000 \times 0{,}05^2} \\
 &= \frac{0{,}25}{2{,}5} = 0{,}1
 \end{aligned}
 $$
@@ -80,6 +89,10 @@ La fréquence observée $\dfrac{520}{1\,000} = 0{,}52$ s'écarte de $0{,}5$ de s
 
 ::: resultat
 Oui : $f = 0{,}52$ est compatible avec une pièce équilibrée.
+:::
+
+::: attention Erreur fréquente
+Conclure que la pièce est truquée parce que $f \neq 0{,}5$ : un écart de $0{,}02$ sur $1\,000$ lancers est tout à fait courant.
 :::
 
 ## Question 4 : Une simulation de $1\,000$ lancers
@@ -110,7 +123,7 @@ Donc $P\big(|F_{1\,000} - 0{,}5| \ge 0{,}1\big) \le 0{,}025$. Sur $1\,000$ lance
 Sur la figure, $f_n$ sort de la bande $]0{,}4\,;0{,}6[$ au début de la simulation, puis n'en sort plus : c'est cohérent avec un majorant qui passe de $0{,}5$ à $0{,}025$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Une simulation ne démontre rien : elle illustre la loi des grands nombres. Une autre simulation donnerait une autre courbe, mais elle aussi resterait le plus souvent proche de $0{,}5$ pour $n$ grand.
 :::
 
@@ -136,6 +149,14 @@ La fréquence reste aléatoire : elle n'est pas égale à $p$. Par exemple, $F_n
 La loi des grands nombres garantit un rapprochement de la fréquence vers $p$ (en probabilité), pas une égalité.
 :::
 
+::: attention Erreur fréquente
+Croire que la fréquence finit par valoir exactement $p$ : la loi des grands nombres parle d’une probabilité d’écart qui tend vers $0$.
+:::
+
+::: retenir
+La fréquence observée fluctue autour de $p$ et s’en rapproche quand $n$ augmente ; une simulation illustre ce phénomène, elle ne le démontre pas.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $f = 0{,}47$ : écart de $0{,}03$ avec $p = 0{,}5$, courant sur $100$ lancers.
@@ -143,659 +164,6 @@ Solution:
 3. $P\big(|F - 0{,}5| \ge 0{,}05\big) \le 0{,}1$ ; $f = 0{,}52$ est dans $]0{,}45\,;0{,}55[$ : résultat compatible avec une pièce équilibrée.
 4. a) $f_n$ fluctue beaucoup au début puis se stabilise autour de $0{,}5$. b) Majorants $0{,}5$ ($n = 50$) et $0{,}025$ ($n = 1\,000$) : cohérents avec la figure.
 5. La loi porte sur la probabilité d'un écart, qui tend vers $0$ ; la fréquence reste aléatoire et n'est pas égale à $p$.
-
-===
-
-=== Entraînement - Inégalité de Bienaymé-Tchebychev
-Id: 822
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Appliquer l'inégalité de Bienaymé-Tchebychev pour majorer ou minorer des probabilités.
-
-1. Une variable aléatoire $X$ a pour espérance $\mu = 10$ et pour variance $V = 4$. Majorer $P\big(|X - 10| \ge 4\big)$.
-2. La note $X$ d'un élève choisi au hasard a pour espérance $12$ et pour écart type $3$. Majorer la probabilité que la note s'écarte d'au moins $6$ points de $12$.
-3. Une usine produit des boulons dont la longueur $L$ (en cm) a pour espérance $5$ et pour écart type $0{,}2$. Majorer la probabilité qu'un boulon mesure moins de $4{,}5$ cm ou plus de $5{,}5$ cm (zones orange ci-dessous).
-
-[IMAGE_1]
-
-4. Soit $X$ une variable aléatoire d'espérance $50$ et de variance $25$. Minorer $P\big(|X - 50| \lt 10\big)$.
-5. Le temps de production $T$ d'une pièce (en minutes) a pour espérance $8$ et pour écart type $1{,}5$. Majorer la probabilité que $T$ s'écarte d'au moins $3$ minutes de $8$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Majorer $P\big(|X - 10| \ge 4\big)$
-
-::: methode
-Inégalité de Bienaymé-Tchebychev : $P\big(|X - \mu| \ge \delta\big) \le \dfrac{V}{\delta^2}$.
-:::
-
-::: etape Paramètres
-$\mu = 10$, $V = 4$ et $\delta = 4$.
-:::
-
-::: etape Calcul
-$$P\big(|X - 10| \ge 4\big) \le \frac{4}{4^2} = \frac{4}{16} = 0{,}25$$
-:::
-
-::: resultat
-$$P\big(|X - 10| \ge 4\big) \le 0{,}25$$
-:::
-
-## Question 2 : Note d'un élève
-
-::: methode
-On traduit « s'écarter d'au moins $6$ points » par $|X - 12| \ge 6$, puis on applique l'inégalité avec $V = \sigma^2$.
-:::
-
-::: etape Paramètres
-$\mu = 12$, $\sigma = 3$ donc $V = 3^2 = 9$, et $\delta = 6$.
-:::
-
-::: etape Calcul
-$$P\big(|X - 12| \ge 6\big) \le \frac{9}{6^2} = \frac{9}{36} = 0{,}25$$
-:::
-
-::: attention
-L'énoncé donne l'**écart type** : il faut l'élever au carré pour obtenir la variance.
-:::
-
-::: resultat
-La probabilité d'une note inférieure ou égale à $6$ ou supérieure ou égale à $18$ est au plus $0{,}25$.
-:::
-
-## Question 3 : Longueur des boulons
-
-::: methode
-On écrit l'événement sous la forme d'un écart à l'espérance.
-:::
-
-::: etape Traduction
-Les bornes $4{,}5$ et $5{,}5$ sont à la même distance $\delta = 0{,}5$ de l'espérance $\mu = 5$ : l'intervalle est centré.
-
-[IMAGE_2]
-
-« $L \lt 4{,}5$ ou $L \gt 5{,}5$ » signifie donc $|L - 5| \gt 0{,}5$. Cet événement est inclus dans $\big(|L - 5| \ge 0{,}5\big)$, donc
-
-$$P\big(|L - 5| \gt 0{,}5\big) \le P\big(|L - 5| \ge 0{,}5\big)$$
-:::
-
-::: etape Calcul
-$V = 0{,}2^2 = 0{,}04$ et $\delta = 0{,}5$ :
-
-$$P\big(|L - 5| \ge 0{,}5\big) \le \frac{0{,}04}{0{,}5^2} = \frac{0{,}04}{0{,}25} = 0{,}16$$
-:::
-
-::: resultat
-La probabilité qu'un boulon mesure moins de $4{,}5$ cm ou plus de $5{,}5$ cm est au plus $0{,}16$.
-:::
-
-## Question 4 : Minorer $P\big(|X - 50| \lt 10\big)$
-
-::: methode
-Forme équivalente de l'inégalité (événement contraire) : $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{\delta^2}$.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-P\big(|X - 50| \lt 10\big) &\ge 1 - \frac{25}{10^2} \\
-&= 1 - 0{,}25 \\
-&= 0{,}75
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P\big(|X - 50| \lt 10\big) \ge 0{,}75$ : $X$ est strictement entre $40$ et $60$ avec une probabilité d'au moins $0{,}75$.
-:::
-
-## Question 5 : Temps de production
-
-::: methode
-Écart d'au moins $3$ minutes : $|T - 8| \ge 3$ ; variance $V = 1{,}5^2$.
-:::
-
-::: etape Calcul
-$$P\big(|T - 8| \ge 3\big) \le \frac{1{,}5^2}{3^2} = \frac{2{,}25}{9} = 0{,}25$$
-:::
-
-::: retenir
-Ici $\delta = 2\sigma$ : on retrouve la majoration universelle $\dfrac{1}{2^2} = \dfrac{1}{4}$ d'un écart d'au moins deux écarts types (de même aux questions 1 et 2).
-:::
-
-::: resultat
-La probabilité que le temps soit au plus $5$ minutes ou au moins $11$ minutes est au plus $0{,}25$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $P\big(|X - 10| \ge 4\big) \le \dfrac{4}{16} = 0{,}25$.
-2. $P\big(|X - 12| \ge 6\big) \le \dfrac{9}{36} = 0{,}25$.
-3. $P\big(|L - 5| \ge 0{,}5\big) \le \dfrac{0{,}04}{0{,}25} = 0{,}16$.
-4. $P\big(|X - 50| \lt 10\big) \ge 1 - \dfrac{25}{100} = 0{,}75$.
-5. $P\big(|T - 8| \ge 3\big) \le \dfrac{2{,}25}{9} = 0{,}25$.
-
-===
-
-=== Entraînement - Encadrer une moyenne ou une proportion inconnue
-Id: 825
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Encadrer une espérance ou une proportion inconnue à l'aide de l'inégalité de concentration. Dans chaque question, l'écart type donné est supposé être celui de la loi étudiée (et non une estimation).
-
-1. Une variable aléatoire a une espérance inconnue $\mu$ et une variance $V = 16$. Sur un échantillon de taille $400$, on observe la moyenne $m = 25$. Déterminer un intervalle centré en $m$ qui contient $\mu$ au niveau de confiance d'au moins $0{,}95$.
-2. Le temps d'attente dans une file a un écart type de $2$ minutes. Sur $250$ clients, le temps moyen observé est $8{,}5$ minutes. Donner un intervalle contenant le temps moyen réel $\mu$ au niveau de confiance d'au moins $0{,}9$.
-3. Le poids d'une pomme a un écart type de $20$ g et une espérance inconnue $\mu$. On pèse $1\,000$ pommes. Minorer la probabilité que leur poids moyen $M$ soit à moins de $2$ g de $\mu$. On observe un poids moyen de $150$ g : interpréter.
-4. Dans un sondage auprès de $2\,500$ personnes, $60\,\%$ répondent « oui ». En utilisant $p(1-p) \le \dfrac{1}{4}$ (voir la courbe de $p \mapsto p(1-p)$ ci-dessous), construire un intervalle contenant la vraie proportion $p$ au niveau de confiance d'au moins $0{,}96$.
-
-[IMAGE_1]
-
-5. Une expérience répétée $200$ fois donne une moyenne de $45{,}2$ ; l'écart type de la mesure est $3$. Quelle largeur d'intervalle centré en $45{,}2$ l'inégalité de concentration permet-elle de garantir au niveau de confiance $0{,}99$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Intervalle pour $\mu$ au niveau $0{,}95$
-
-::: methode
-On choisit $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}05$ : alors $P\big(|M_n - \mu| \ge \delta\big) \le 0{,}05$, et l'intervalle $[m - \delta\,;m + \delta]$ convient.
-:::
-
-::: etape Condition sur $\delta$
-$$
-\begin{aligned}
-&\frac{16}{400\,\delta^2} \le 0{,}05 \\
-\iff\ &\delta^2 \ge \frac{16}{400 \times 0{,}05} = 0{,}8 \\
-\iff\ &\delta \ge \sqrt{0{,}8} \approx 0{,}894
-\end{aligned}
-$$
-:::
-
-::: etape Intervalle
-On prend $\delta = 0{,}9$ (valeur arrondie **par excès**, pour garder la garantie) :
-
-$$[25 - 0{,}9\,;25 + 0{,}9] = [24{,}1\,;25{,}9]$$
-:::
-
-::: attention
-Arrondir $\delta$ par défaut (par exemple $0{,}89$) donnerait un intervalle trop étroit, pour lequel la garantie de $0{,}95$ n'est plus assurée.
-:::
-
-::: resultat
-$[24{,}1\,;25{,}9]$ contient $\mu$ au niveau de confiance d'au moins $0{,}95$.
-:::
-
-## Question 2 : Temps d'attente
-
-::: methode
-Même démarche avec $V = 2^2 = 4$, $n = 250$ et un risque $\alpha = 0{,}1$.
-:::
-
-::: etape Condition sur $\delta$
-$$
-\begin{aligned}
-&\frac{4}{250\,\delta^2} \le 0{,}1 \\
-\iff\ &\delta^2 \ge \frac{4}{25} = 0{,}16 \\
-\iff\ &\delta \ge 0{,}4
-\end{aligned}
-$$
-:::
-
-::: etape Intervalle
-$$[8{,}5 - 0{,}4\,;8{,}5 + 0{,}4] = [8{,}1\,;8{,}9]$$
-:::
-
-::: resultat
-$[8{,}1\,;8{,}9]$ (en minutes) contient le temps moyen réel au niveau de confiance d'au moins $0{,}9$.
-:::
-
-## Question 3 : Poids moyen des pommes
-
-::: methode
-On applique la forme équivalente de l'inégalité de concentration : $P\big(|M - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{n\delta^2}$.
-:::
-
-::: etape Calcul
-$V = 20^2 = 400$, $n = 1\,000$ et $\delta = 2$ :
-
-$$
-\begin{aligned}
-P\big(|M - \mu| \lt 2\big) &\ge 1 - \frac{400}{1\,000 \times 2^2} \\
-&= 1 - 0{,}1 = 0{,}9
-\end{aligned}
-$$
-:::
-
-::: etape Interprétation
-Avec une probabilité d'au moins $0{,}9$, le poids moyen d'un échantillon de $1\,000$ pommes est à moins de $2$ g de $\mu$. Ayant observé $150$ g, on obtient l'intervalle $]148\,;152[$ (en grammes) pour $\mu$, au niveau de confiance d'au moins $0{,}9$.
-:::
-
-::: resultat
-$P\big(|M - \mu| \lt 2\big) \ge 0{,}9$ ; $\mu$ est dans $]148\,;152[$ au niveau de confiance d'au moins $0{,}9$.
-:::
-
-## Question 4 : Sondage
-
-::: methode
-La fréquence $F$ des « oui » a pour variance $\dfrac{p(1-p)}{n} \le \dfrac{1}{4n}$, même si $p$ est inconnue.
-:::
-
-::: etape Pourquoi $p(1-p) \le \dfrac{1}{4}$
-Pour tout réel $p$ :
-
-$$p(1-p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2 \le \frac{1}{4}$$
-
-avec égalité seulement pour $p = \dfrac{1}{2}$ : c'est le sommet de la parabole.
-
-[IMAGE_2]
-:::
-
-::: etape Condition sur $\delta$
-On veut $\dfrac{1}{4n\delta^2} \le 0{,}04$ avec $n = 2\,500$ :
-
-$$
-\begin{aligned}
-&\delta^2 \ge \frac{1}{4 \times 2\,500 \times 0{,}04} = \frac{1}{400} \\
-\iff\ &\delta \ge \frac{1}{20} = 0{,}05
-\end{aligned}
-$$
-:::
-
-::: etape Intervalle
-$$[0{,}6 - 0{,}05\,;0{,}6 + 0{,}05] = [0{,}55\,;0{,}65]$$
-:::
-
-::: attention
-On ne remplace pas $p$ par la fréquence observée $0{,}6$ dans la variance : la majoration $p(1-p) \le \dfrac{1}{4}$ est rigoureuse et vaut pour toute valeur de $p$.
-:::
-
-::: resultat
-$[0{,}55\,;0{,}65]$ contient $p$ au niveau de confiance d'au moins $0{,}96$ (entre $55\,\%$ et $65\,\%$).
-:::
-
-## Question 5 : Largeur garantie au niveau $0{,}99$
-
-::: methode
-On cherche le plus petit $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}01$, puis la largeur $2\delta$.
-:::
-
-::: etape Condition sur $\delta$
-$V = 3^2 = 9$ et $n = 200$ :
-
-$$
-\begin{aligned}
-&\frac{9}{200\,\delta^2} \le 0{,}01 \\
-\iff\ &\delta^2 \ge \frac{9}{2} = 4{,}5 \\
-\iff\ &\delta \ge \frac{3\sqrt{2}}{2} \approx 2{,}12
-\end{aligned}
-$$
-:::
-
-::: etape Largeur et intervalle
-La plus petite largeur garantie par l'inégalité est $2\delta = 3\sqrt{2} \approx 4{,}24$. En arrondissant les bornes vers l'extérieur :
-
-$$
-\begin{aligned}
-&[45{,}2 - 2{,}122\,;45{,}2 + 2{,}122] \\
-\subset\ &[43{,}07\,;47{,}33]
-\end{aligned}
-$$
-:::
-
-::: resultat
-Largeur $3\sqrt{2} \approx 4{,}24$ ; intervalle $[43{,}07\,;47{,}33]$ au niveau de confiance d'au moins $0{,}99$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $\delta \ge \sqrt{0{,}8} \approx 0{,}894$ : $[24{,}1\,;25{,}9]$.
-2. $\delta = 0{,}4$ : $[8{,}1\,;8{,}9]$ minutes.
-3. $P\big(|M - \mu| \lt 2\big) \ge 0{,}9$ ; $\mu \in\, ]148\,;152[$ au niveau de confiance d'au moins $0{,}9$.
-4. $\delta = 0{,}05$ : $[0{,}55\,;0{,}65]$.
-5. Largeur $3\sqrt{2} \approx 4{,}24$ : $[43{,}07\,;47{,}33]$.
-
-===
-
-=== Entraînement - Taille d'échantillon suffisante
-Id: 823
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Déterminer, à l'aide de l'inégalité de concentration, une taille d'échantillon suffisante pour une précision $\delta$ et un risque $\alpha$ donnés. On note $S_n$ la somme et $\dfrac{S_n}{n}$ la moyenne de l'échantillon.
-
-1. On lance $n$ fois une pièce équilibrée. Combien de lancers suffisent pour que la fréquence de « pile » s'écarte de $0{,}5$ d'au moins $0{,}1$ avec une probabilité au plus égale à $0{,}05$ ? Contrôler le résultat sur la figure, qui donne la courbe de $n \mapsto \dfrac{25}{n}$ et la droite d'équation $y = 0{,}05$.
-
-[IMAGE_1]
-
-2. Un sondage porte sur une proportion $p = 0{,}4$. Combien de personnes suffit-il d'interroger pour que la fréquence observée s'écarte de $p$ d'au moins $0{,}02$ avec une probabilité au plus égale à $0{,}05$ ?
-3. On lance $n$ fois un dé équilibré. Déterminer $n$ pour que $P\left(\left|\dfrac{S_n}{n} - 3{,}5\right| \ge 0{,}5\right) \le 0{,}1$.
-4. Pour des épreuves de Bernoulli de paramètre $p = 0{,}5$, déterminer $n$ pour que $P\left(\left|\dfrac{S_n}{n} - 0{,}5\right| \ge 0{,}05\right) \le 0{,}01$.
-5. Un institut veut estimer une proportion $p = 0{,}3$ à $0{,}03$ près, avec un risque au plus égal à $0{,}1$. Quelle taille d'échantillon suffit ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Pièce équilibrée
-
-::: methode
-Condition suffisante : $\dfrac{V}{n\delta^2} \le \alpha$, avec $V = p(1-p)$ pour une fréquence.
-:::
-
-::: etape Paramètres
-$p = 0{,}5$ donc $V = 0{,}25$ ; $\delta = 0{,}1$ ; $\alpha = 0{,}05$.
-:::
-
-::: etape Résolution
-$$
-\begin{aligned}
-&\frac{0{,}25}{n \times 0{,}1^2} \le 0{,}05 \\
-\iff\ &\frac{25}{n} \le 0{,}05 \\
-\iff\ &n \ge \frac{25}{0{,}05} = 500
-\end{aligned}
-$$
-:::
-
-::: etape Contrôle graphique
-Le majorant $\dfrac{25}{n}$ est inférieur ou égal à $0{,}05$ exactement quand la courbe est sous la droite d'équation $y = 0{,}05$ : la courbe coupe la droite au point $(500\,;0{,}05)$ et reste en dessous pour $n \ge 500$.
-
-[IMAGE_2]
-:::
-
-::: resultat
-$500$ lancers suffisent.
-:::
-
-## Question 2 : Sondage avec $p = 0{,}4$
-
-::: methode
-Même condition, avec $V = 0{,}4 \times 0{,}6 = 0{,}24$.
-:::
-
-::: etape Résolution
-$$
-\begin{aligned}
-&\frac{0{,}24}{n \times 0{,}02^2} \le 0{,}05 \\
-\iff\ &\frac{600}{n} \le 0{,}05 \\
-\iff\ &n \ge \frac{600}{0{,}05} = 12\,000
-\end{aligned}
-$$
-:::
-
-::: resultat
-Il suffit d'interroger $12\,000$ personnes.
-:::
-
-## Question 3 : Lancers d'un dé
-
-::: methode
-On calcule la variance d'un lancer avec $V(X) = E(X^2) - E(X)^2$, puis on résout la condition.
-:::
-
-::: etape Variance d'un lancer
-On a $E(X) = 3{,}5$ et
-
-$$E(X^2) = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6}$$
-
-Donc
-
-$$
-\begin{aligned}
-V(X) &= \frac{91}{6} - \left(\frac{7}{2}\right)^2 \\
-&= \frac{182 - 147}{12} = \frac{35}{12} \approx 2{,}92
-\end{aligned}
-$$
-:::
-
-::: etape Résolution
-$$
-\begin{aligned}
-&\frac{35/12}{n \times 0{,}5^2} \le 0{,}1 \\
-\iff\ &n \ge \frac{35}{12 \times 0{,}25 \times 0{,}1} \\
-\iff\ &n \ge \frac{350}{3} \approx 116{,}7
-\end{aligned}
-$$
-:::
-
-::: attention
-$n$ est un entier : on arrondit **par excès**. Avec $n = 116$, la condition n'est pas satisfaite.
-:::
-
-::: resultat
-$n \ge 117$ : $117$ lancers suffisent.
-:::
-
-## Question 4 : Bernoulli de paramètre $0{,}5$
-
-::: methode
-Condition suffisante avec $V = 0{,}25$, $\delta = 0{,}05$ et $\alpha = 0{,}01$.
-:::
-
-::: etape Résolution
-$$
-\begin{aligned}
-&\frac{0{,}25}{n \times 0{,}05^2} \le 0{,}01 \\
-\iff\ &\frac{100}{n} \le 0{,}01 \\
-\iff\ &n \ge 10\,000
-\end{aligned}
-$$
-:::
-
-::: resultat
-$10\,000$ épreuves suffisent.
-:::
-
-## Question 5 : Proportion $p = 0{,}3$
-
-::: methode
-Condition suffisante avec $V = 0{,}3 \times 0{,}7 = 0{,}21$, $\delta = 0{,}03$ et $\alpha = 0{,}1$.
-:::
-
-::: etape Résolution
-$$
-\begin{aligned}
-&\frac{0{,}21}{n \times 0{,}03^2} \le 0{,}1 \\
-\iff\ &n \ge \frac{0{,}21}{0{,}000\,9 \times 0{,}1} \\
-\iff\ &n \ge \frac{7\,000}{3} \approx 2\,333{,}3
-\end{aligned}
-$$
-:::
-
-::: resultat
-Il suffit d'interroger $2\,334$ personnes.
-:::
-
-::: remarque Vitesse de convergence
-La taille suffisante $n \ge \dfrac{V}{\alpha\delta^2}$ est proportionnelle à $\dfrac{1}{\delta^2}$ : diviser la précision $\delta$ par $10$ oblige à multiplier $n$ par $100$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $n \ge 500$.
-2. $n \ge 12\,000$.
-3. $V = \dfrac{35}{12}$ et $n \ge \dfrac{350}{3} \approx 116{,}7$ : $n \ge 117$.
-4. $n \ge 10\,000$.
-5. $n \ge \dfrac{7\,000}{3} \approx 2\,333{,}3$ : $n \ge 2\,334$.
-
-===
-
-=== Problème - Production, roulette et mesures
-Id: 824
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Résoudre des problèmes concrets à l'aide des inégalités de Bienaymé-Tchebychev et de concentration.
-
-1. Une usine produit des vis dont la longueur a pour espérance $10$ cm et pour écart type $0{,}3$ cm. On mesure $100$ vis et l'on calcule leur longueur moyenne $M$. Majorer la probabilité que $M$ s'écarte de $10$ cm d'au moins $0{,}1$ cm.
-2. À la roulette ($37$ numéros équiprobables), on note $F$ la fréquence d'apparition du numéro $17$ sur $10\,000$ parties indépendantes. L'inégalité de concentration permet-elle de garantir que $F$ est comprise entre $0{,}024$ et $0{,}031$ avec une probabilité d'au moins $0{,}9$ ?
-3. Un lot est accepté si, sur $1\,000$ pièces testées, la fréquence $F$ des pièces défectueuses est strictement inférieure à $0{,}08$. Le taux réel de défauts est $p = 0{,}05$. Majorer la probabilité de rejeter ce lot à tort.
-4. Le temps passé sur un site web a un écart type de $5$ minutes. Combien d'utilisateurs suffit-il d'observer pour que le temps moyen observé s'écarte du temps moyen réel d'au moins $0{,}5$ minute avec une probabilité au plus égale à $0{,}05$ ?
-5. Un laboratoire mesure une constante physique : sur $500$ mesures, la moyenne est $9{,}82$ ; l'écart type d'une mesure est $0{,}4$. Déterminer un intervalle contenant la vraie valeur au niveau de confiance d'au moins $0{,}96$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Longueur moyenne des vis
-
-::: methode
-Inégalité de concentration : $P\big(|M_n - \mu| \ge \delta\big) \le \dfrac{V}{n\delta^2}$.
-:::
-
-::: etape Paramètres
-$\mu = 10$, $V = 0{,}3^2 = 0{,}09$, $n = 100$ et $\delta = 0{,}1$.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-P\big(|M - 10| \ge 0{,}1\big) &\le \frac{0{,}09}{100 \times 0{,}1^2} \\
-&= \frac{0{,}09}{1} = 0{,}09
-\end{aligned}
-$$
-:::
-
-::: resultat
-$P\big(|M - 10| \ge 0{,}1\big) \le 0{,}09$.
-:::
-
-## Question 2 : Roulette
-
-::: methode
-L'inégalité porte sur un intervalle **centré** en $p$. Or $[0{,}024\,;0{,}031]$ n'est pas centré en $p = \dfrac{1}{37}$ : on utilise le plus grand intervalle centré en $p$ qu'il contient.
-:::
-
-::: etape Le plus grand intervalle centré
-$p = \dfrac{1}{37} \approx 0{,}027\,03$ est à environ $0{,}003\,03$ de $0{,}024$ et à environ $0{,}003\,97$ de $0{,}031$. On prend la plus petite distance :
-
-$$\delta = \frac{1}{37} - 0{,}024 \approx 0{,}003\,03$$
-
-L'intervalle $]p - \delta\,;p + \delta[$ est contenu dans $[0{,}024\,;0{,}031]$.
-:::
-
-[IMAGE_1]
-
-::: etape Inégalité de concentration
-$V = p(1-p) = \dfrac{1}{37} \times \dfrac{36}{37} \approx 0{,}026\,30$ et $n = 10\,000$ :
-
-$$
-\begin{aligned}
-P\big(|F - p| \ge \delta\big) &\le \frac{0{,}026\,30}{10\,000 \times 0{,}003\,03^2} \\
-&\approx 0{,}287
-\end{aligned}
-$$
-
-donc
-
-$$
-\begin{aligned}
-P(0{,}024 \le F \le 0{,}031) &\ge P\big(|F - p| \lt \delta\big) \\
-&\ge 1 - 0{,}287 = 0{,}713
-\end{aligned}
-$$
-:::
-
-::: attention
-Prendre $\delta = 0{,}004$ serait faux : l'intervalle $]p - 0{,}004\,;p + 0{,}004[$ déborde de $[0{,}024\,;0{,}031]$ à gauche.
-:::
-
-::: etape Conclusion
-L'inégalité garantit seulement une probabilité d'au moins $0{,}713$, inférieure à $0{,}9$ : elle **ne permet pas** de conclure. (Le calcul exact avec la loi $\mathcal{B}(10\,000\,;\frac{1}{37})$ donne environ $0{,}965$ : l'inégalité est une majoration grossière.)
-:::
-
-::: resultat
-Non : l'inégalité de concentration garantit seulement $P(0{,}024 \le F \le 0{,}031) \ge 0{,}713$.
-:::
-
-## Question 3 : Contrôle qualité
-
-::: methode
-On rejette à tort si $F \ge 0{,}08$ alors que $p = 0{,}05$ : c'est un écart d'au moins $0{,}03$ au-dessus de $p$.
-:::
-
-::: etape Inclusion d'événements
-$F \ge 0{,}08 \iff F - 0{,}05 \ge 0{,}03$, ce qui entraîne $|F - 0{,}05| \ge 0{,}03$. Donc
-
-$$P(F \ge 0{,}08) \le P\big(|F - 0{,}05| \ge 0{,}03\big)$$
-:::
-
-::: etape Calcul
-$V = 0{,}05 \times 0{,}95 = 0{,}047\,5$ et $n = 1\,000$ :
-
-$$
-\begin{aligned}
-P\big(|F - 0{,}05| \ge 0{,}03\big) &\le \frac{0{,}047\,5}{1\,000 \times 0{,}03^2} \\
-&= \frac{0{,}047\,5}{0{,}9} \approx 0{,}053
-\end{aligned}
-$$
-:::
-
-::: resultat
-La probabilité de rejeter le lot à tort est au plus d'environ $0{,}053$.
-:::
-
-## Question 4 : Temps passé sur le site
-
-::: methode
-Condition suffisante : $\dfrac{V}{n\delta^2} \le \alpha$.
-:::
-
-::: etape Résolution
-$V = 5^2 = 25$, $\delta = 0{,}5$ et $\alpha = 0{,}05$ :
-
-$$
-\begin{aligned}
-&\frac{25}{n \times 0{,}5^2} \le 0{,}05 \\
-\iff\ &\frac{100}{n} \le 0{,}05 \\
-\iff\ &n \ge 2\,000
-\end{aligned}
-$$
-:::
-
-::: resultat
-Il suffit d'observer $2\,000$ utilisateurs.
-:::
-
-## Question 5 : Constante physique
-
-::: methode
-On cherche $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}04$ : l'intervalle $[m - \delta\,;m + \delta]$ convient.
-:::
-
-::: etape Condition sur $\delta$
-$V = 0{,}4^2 = 0{,}16$ et $n = 500$ :
-
-$$
-\begin{aligned}
-&\delta^2 \ge \frac{0{,}16}{500 \times 0{,}04} = 0{,}008 \\
-\iff\ &\delta \ge \sqrt{0{,}008} \approx 0{,}089\,4
-\end{aligned}
-$$
-:::
-
-::: etape Intervalle
-En arrondissant les bornes vers l'extérieur :
-
-$$
-\begin{aligned}
-&[9{,}82 - 0{,}089\,5\,;9{,}82 + 0{,}089\,5] \\
-\subset\ &[9{,}73\,;9{,}91]
-\end{aligned}
-$$
-:::
-
-::: resultat
-$[9{,}73\,;9{,}91]$ contient la vraie valeur au niveau de confiance d'au moins $0{,}96$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $P\big(|M - 10| \ge 0{,}1\big) \le 0{,}09$.
-2. Non : avec $\delta = \dfrac{1}{37} - 0{,}024 \approx 0{,}003\,03$, l'inégalité ne garantit que $P(0{,}024 \le F \le 0{,}031) \ge 0{,}713$.
-3. $P(F \ge 0{,}08) \le \dfrac{0{,}047\,5}{0{,}9} \approx 0{,}053$.
-4. $n \ge 2\,000$.
-5. $[9{,}73\,;9{,}91]$.
 
 ===
 
@@ -873,6 +241,10 @@ $$\sigma(X) = \sqrt{2{,}1} \approx 1{,}45$$
 $E(X) = 3$, $V(X) = 2{,}1$ et $\sigma(X) \approx 1{,}45$.
 :::
 
+::: attention Erreur fréquente
+Oublier les probabilités dans la variance : chaque carré d’écart $(x - 3)^2$ est multiplié par sa probabilité.
+:::
+
 ## Question 2 : Écart d'au moins $2$
 
 ::: methode
@@ -906,6 +278,10 @@ $$
 $P\big(|X - 3| \ge 2\big) \le 0{,}525$ ; la valeur exacte est $0{,}3$, bien inférieure au majorant.
 :::
 
+::: attention Erreur fréquente
+Prendre le majorant pour la valeur exacte : l’inégalité ne donne qu’une borne ($0{,}525$) ; la vraie probabilité ($0{,}3$) peut être bien plus petite.
+:::
+
 ## Question 3 : Écart d'au moins $3$
 
 ::: methode
@@ -928,6 +304,10 @@ $$P\big(|X - 3| \ge 3\big) = 0{,}05 + 0{,}05 = 0{,}1$$
 
 ::: resultat
 $P\big(|X - 3| \ge 3\big) \le \frac{7}{30} \approx 0{,}233$ ; la valeur exacte est $0{,}1$.
+:::
+
+::: attention Erreur fréquente
+Croire que le majorant est la valeur exacte : $\frac{2{,}1}{9} \approx 0{,}233$ majore seulement la vraie valeur, $0{,}1$.
 :::
 
 ## Question 4 : Minorer $P(1 \lt X \lt 5)$
@@ -971,6 +351,10 @@ $$
 $P(1 \lt X \lt 5) \ge 0{,}475$ ; la valeur exacte est $0{,}7$.
 :::
 
+::: attention Erreur fréquente
+Mal traduire l’événement : $1 \lt X \lt 5$ équivaut à $|X - 3| \lt 2$, dont la probabilité est au moins $1 - \frac{2{,}1}{4}$.
+:::
+
 ## Question 5 : Le cas $\delta = 1$
 
 ::: methode
@@ -989,6 +373,10 @@ Le majorant $2{,}1$ est supérieur à $1$ : l'inégalité n'apprend rien ici. El
 L'inégalité donne $P\big(|X - 3| \ge 1\big) \le 2{,}1$ : aucune information, car $\delta = 1$ est inférieur à l'écart type.
 :::
 
+::: attention Erreur fréquente
+Écrire une probabilité supérieure à $1$ comme résultat : un majorant égal à $2{,}1$ n’apporte simplement aucune information.
+:::
+
 ::: retenir
 L'inégalité de Bienaymé-Tchebychev est valable pour **toute** loi, mais elle est souvent grossière : ici, les majorants $0{,}525$ et $0{,}233$ sont nettement plus grands que les valeurs exactes $0{,}3$ et $0{,}1$.
 :::
@@ -1003,6 +391,362 @@ Solution:
 
 ===
 
+=== Entraînement - Inégalité de Bienaymé-Tchebychev
+Id: 822
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Appliquer l'inégalité de Bienaymé-Tchebychev pour majorer ou minorer des probabilités.
+
+1. Une variable aléatoire $X$ a pour espérance $\mu = 10$ et pour variance $V = 4$. Majorer $P\big(|X - 10| \ge 4\big)$.
+2. La note $X$ d'un élève choisi au hasard a pour espérance $12$ et pour écart type $3$. Majorer la probabilité que la note s'écarte d'au moins $6$ points de $12$.
+3. Une usine produit des boulons dont la longueur $L$ (en cm) a pour espérance $5$ et pour écart type $0{,}2$. Majorer la probabilité qu'un boulon mesure moins de $4{,}5$ cm ou plus de $5{,}5$ cm (zones orange ci-dessous).
+
+[IMAGE_1]
+
+4. Soit $X$ une variable aléatoire d'espérance $50$ et de variance $25$. Minorer $P\big(|X - 50| \lt 10\big)$.
+5. Le temps de production $T$ d'une pièce (en minutes) a pour espérance $8$ et pour écart type $1{,}5$. Majorer la probabilité que $T$ s'écarte d'au moins $3$ minutes de $8$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Majorer $P\big(|X - 10| \ge 4\big)$
+
+::: methode
+Inégalité de Bienaymé-Tchebychev : $P\big(|X - \mu| \ge \delta\big) \le \dfrac{V}{\delta^2}$.
+:::
+
+::: etape Paramètres
+$\mu = 10$, $V = 4$ et $\delta = 4$.
+:::
+
+::: etape Calcul
+$$P\big(|X - 10| \ge 4\big) \le \frac{4}{4^2} = \frac{4}{16} = 0{,}25$$
+:::
+
+::: resultat
+$$P\big(|X - 10| \ge 4\big) \le 0{,}25$$
+:::
+
+::: attention Erreur fréquente
+Diviser la variance par $\delta$ au lieu de $\delta^2$ : le majorant de Bienaymé-Tchebychev est $\frac{V(X)}{\delta^2}$.
+:::
+
+## Question 2 : Note d'un élève
+
+::: methode
+On traduit « s'écarter d'au moins $6$ points » par $|X - 12| \ge 6$, puis on applique l'inégalité avec $V = \sigma^2$.
+:::
+
+::: etape Paramètres
+$\mu = 12$, $\sigma = 3$ donc $V = 3^2 = 9$, et $\delta = 6$.
+:::
+
+::: etape Calcul
+$$P\big(|X - 12| \ge 6\big) \le \frac{9}{6^2} = \frac{9}{36} = 0{,}25$$
+:::
+
+::: attention Erreur fréquente
+L'énoncé donne l'**écart type** : il faut l'élever au carré pour obtenir la variance.
+:::
+
+::: resultat
+La probabilité d'une note inférieure ou égale à $6$ ou supérieure ou égale à $18$ est au plus $0{,}25$.
+:::
+
+## Question 3 : Longueur des boulons
+
+::: methode
+On écrit l'événement sous la forme d'un écart à l'espérance.
+:::
+
+::: etape Traduction
+Les bornes $4{,}5$ et $5{,}5$ sont à la même distance $\delta = 0{,}5$ de l'espérance $\mu = 5$ : l'intervalle est centré.
+
+[IMAGE_2]
+
+« $L \lt 4{,}5$ ou $L \gt 5{,}5$ » signifie donc $|L - 5| \gt 0{,}5$. Cet événement est inclus dans $\big(|L - 5| \ge 0{,}5\big)$, donc
+
+$$P\big(|L - 5| \gt 0{,}5\big) \le P\big(|L - 5| \ge 0{,}5\big)$$
+:::
+
+::: etape Calcul
+$V = 0{,}2^2 = 0{,}04$ et $\delta = 0{,}5$ :
+
+$$
+\begin{aligned}
+&P\big(|L - 5| \ge 0{,}5\big) \le \frac{0{,}04}{0{,}5^2} \\
+&= \frac{0{,}04}{0{,}25} \\
+&= 0{,}16
+\end{aligned}
+$$
+:::
+
+::: resultat
+La probabilité qu'un boulon mesure moins de $4{,}5$ cm ou plus de $5{,}5$ cm est au plus $0{,}16$.
+:::
+
+::: attention Erreur fréquente
+Oublier de traduire l’événement : « moins de $4{,}5$ ou plus de $5{,}5$ » s’écrit $|L - 5| \gt 0{,}5$, contenu dans $|L - 5| \ge 0{,}5$.
+:::
+
+## Question 4 : Minorer $P\big(|X - 50| \lt 10\big)$
+
+::: methode
+Forme équivalente de l'inégalité (événement contraire) : $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{\delta^2}$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P\big(|X - 50| \lt 10\big) &\ge 1 - \frac{25}{10^2} \\
+&= 1 - 0{,}25 \\
+&= 0{,}75
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P\big(|X - 50| \lt 10\big) \ge 0{,}75$ : $X$ est strictement entre $40$ et $60$ avec une probabilité d'au moins $0{,}75$.
+:::
+
+::: attention Erreur fréquente
+Majorer au lieu de minorer : on passe à l’événement contraire, $P\big(|X - 50| \lt 10\big) \ge 1 - \frac{25}{100}$.
+:::
+
+## Question 5 : Temps de production
+
+::: methode
+Écart d'au moins $3$ minutes : $|T - 8| \ge 3$ ; variance $V = 1{,}5^2$.
+:::
+
+::: etape Calcul
+$$P\big(|T - 8| \ge 3\big) \le \frac{1{,}5^2}{3^2} = \frac{2{,}25}{9} = 0{,}25$$
+:::
+
+::: retenir
+Ici $\delta = 2\sigma$ : on retrouve la majoration universelle $\dfrac{1}{2^2} = \dfrac{1}{4}$ d'un écart d'au moins deux écarts types (de même aux questions 1 et 2).
+:::
+
+::: resultat
+La probabilité que le temps soit au plus $5$ minutes ou au moins $11$ minutes est au plus $0{,}25$.
+:::
+
+::: attention Erreur fréquente
+Utiliser l’écart type comme variance : $V(T) = 1{,}5^2 = 2{,}25$, d’où le majorant $\frac{2{,}25}{9} = 0{,}25$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P\big(|X - 10| \ge 4\big) \le \dfrac{4}{16} = 0{,}25$.
+2. $P\big(|X - 12| \ge 6\big) \le \dfrac{9}{36} = 0{,}25$.
+3. $P\big(|L - 5| \ge 0{,}5\big) \le \dfrac{0{,}04}{0{,}25} = 0{,}16$.
+4. $P\big(|X - 50| \lt 10\big) \ge 1 - \dfrac{25}{100} = 0{,}75$.
+5. $P\big(|T - 8| \ge 3\big) \le \dfrac{2{,}25}{9} = 0{,}25$.
+
+===
+
+=== Entraînement - Encadrer une moyenne ou une proportion inconnue
+Id: 825
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Encadrer une espérance ou une proportion inconnue à l'aide de l'inégalité de concentration. Dans chaque question, l'écart type donné est supposé être celui de la loi étudiée (et non une estimation).
+
+1. Une variable aléatoire a une espérance inconnue $\mu$ et une variance $V = 16$. Sur un échantillon de taille $400$, on observe la moyenne $m = 25$. Déterminer un intervalle centré en $m$ qui contient $\mu$ au niveau de confiance d'au moins $0{,}95$.
+2. Le temps d'attente dans une file a un écart type de $2$ minutes. Sur $250$ clients, le temps moyen observé est $8{,}5$ minutes. Donner un intervalle contenant le temps moyen réel $\mu$ au niveau de confiance d'au moins $0{,}9$.
+3. Le poids d'une pomme a un écart type de $20$ g et une espérance inconnue $\mu$. On pèse $1\,000$ pommes. Minorer la probabilité que leur poids moyen $M$ soit à moins de $2$ g de $\mu$. On observe un poids moyen de $150$ g : interpréter.
+4. Dans un sondage auprès de $2\,500$ personnes, $60\,\%$ répondent « oui ». En utilisant $p(1-p) \le \dfrac{1}{4}$ (voir la courbe de $p \mapsto p(1-p)$ ci-dessous), construire un intervalle contenant la vraie proportion $p$ au niveau de confiance d'au moins $0{,}96$.
+
+[IMAGE_1]
+
+5. Une expérience répétée $200$ fois donne une moyenne de $45{,}2$ ; l'écart type de la mesure est $3$. Quelle largeur d'intervalle centré en $45{,}2$ l'inégalité de concentration permet-elle de garantir au niveau de confiance $0{,}99$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Intervalle pour $\mu$ au niveau $0{,}95$
+
+::: methode
+On choisit $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}05$ : alors $P\big(|M_n - \mu| \ge \delta\big) \le 0{,}05$, et l'intervalle $[m - \delta\,;m + \delta]$ convient.
+:::
+
+::: etape Condition sur $\delta$
+$$
+\begin{aligned}
+&\frac{16}{400\,\delta^2} \le 0{,}05 \\
+\iff\ &\delta^2 \ge \frac{16}{400 \times 0{,}05} = 0{,}8 \\
+\iff\ &\delta \ge \sqrt{0{,}8} \approx 0{,}894
+\end{aligned}
+$$
+:::
+
+::: etape Intervalle
+On prend $\delta = 0{,}9$ (valeur arrondie **par excès**, pour garder la garantie) :
+
+$$[25 - 0{,}9\,;25 + 0{,}9] = [24{,}1\,;25{,}9]$$
+:::
+
+::: attention Erreur fréquente
+Arrondir $\delta$ par défaut (par exemple $0{,}89$) donnerait un intervalle trop étroit, pour lequel la garantie de $0{,}95$ n'est plus assurée.
+:::
+
+::: resultat
+$[24{,}1\,;25{,}9]$ contient $\mu$ au niveau de confiance d'au moins $0{,}95$.
+:::
+
+## Question 2 : Temps d'attente
+
+::: methode
+Même démarche avec $V = 2^2 = 4$, $n = 250$ et un risque $\alpha = 0{,}1$.
+:::
+
+::: etape Condition sur $\delta$
+$$
+\begin{aligned}
+&\frac{4}{250\,\delta^2} \le 0{,}1 \\
+\iff\ &\delta^2 \ge \frac{4}{25} = 0{,}16 \\
+\iff\ &\delta \ge 0{,}4
+\end{aligned}
+$$
+:::
+
+::: etape Intervalle
+$$[8{,}5 - 0{,}4\,;8{,}5 + 0{,}4] = [8{,}1\,;8{,}9]$$
+:::
+
+::: resultat
+$[8{,}1\,;8{,}9]$ (en minutes) contient le temps moyen réel au niveau de confiance d'au moins $0{,}9$.
+:::
+
+::: attention Erreur fréquente
+Arrondir $\delta$ par défaut : on arrondit par excès, sinon l’intervalle obtenu serait trop étroit pour garantir le niveau annoncé.
+:::
+
+## Question 3 : Poids moyen des pommes
+
+::: methode
+On applique la forme équivalente de l'inégalité de concentration : $P\big(|M - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{n\delta^2}$.
+:::
+
+::: etape Calcul
+$V = 20^2 = 400$, $n = 1\,000$ et $\delta = 2$ :
+
+$$
+\begin{aligned}
+P\big(|M - \mu| \lt 2\big) &\ge 1 - \frac{400}{1\,000 \times 2^2} \\
+&= 1 - 0{,}1 = 0{,}9
+\end{aligned}
+$$
+:::
+
+::: etape Interprétation
+Avec une probabilité d'au moins $0{,}9$, le poids moyen d'un échantillon de $1\,000$ pommes est à moins de $2$ g de $\mu$. Ayant observé $150$ g, on obtient l'intervalle $]148\,;152[$ (en grammes) pour $\mu$, au niveau de confiance d'au moins $0{,}9$.
+:::
+
+::: resultat
+$P\big(|M - \mu| \lt 2\big) \ge 0{,}9$ ; $\mu$ est dans $]148\,;152[$ au niveau de confiance d'au moins $0{,}9$.
+:::
+
+::: attention Erreur fréquente
+Inverser le sens : l’inégalité de concentration donne une **minoration** de $P\big(|M - \mu| \lt \delta\big)$, égale à $1$ moins le majorant.
+:::
+
+## Question 4 : Sondage
+
+::: methode
+La fréquence $F$ des « oui » a pour variance $\dfrac{p(1-p)}{n} \le \dfrac{1}{4n}$, même si $p$ est inconnue.
+:::
+
+::: etape Pourquoi $p(1-p) \le \dfrac{1}{4}$
+Pour tout réel $p$ :
+
+$$p(1-p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2 \le \frac{1}{4}$$
+
+avec égalité seulement pour $p = \dfrac{1}{2}$ : c'est le sommet de la parabole.
+
+[IMAGE_2]
+:::
+
+::: etape Condition sur $\delta$
+On veut $\dfrac{1}{4n\delta^2} \le 0{,}04$ avec $n = 2\,500$ :
+
+$$
+\begin{aligned}
+&\delta^2 \ge \frac{1}{4 \times 2\,500 \times 0{,}04} = \frac{1}{400} \\
+\iff\ &\delta \ge \frac{1}{20} = 0{,}05
+\end{aligned}
+$$
+:::
+
+::: etape Intervalle
+$$
+\begin{aligned}
+&[0{,}6 - 0{,}05\,;0{,}6 + 0{,}05] \\
+&= [0{,}55\,;0{,}65]
+\end{aligned}
+$$
+:::
+
+::: attention Erreur fréquente
+On ne remplace pas $p$ par la fréquence observée $0{,}6$ dans la variance : la majoration $p(1-p) \le \dfrac{1}{4}$ est rigoureuse et vaut pour toute valeur de $p$.
+:::
+
+::: resultat
+$[0{,}55\,;0{,}65]$ contient $p$ au niveau de confiance d'au moins $0{,}96$ (entre $55\,\%$ et $65\,\%$).
+:::
+
+## Question 5 : Largeur garantie au niveau $0{,}99$
+
+::: methode
+On cherche le plus petit $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}01$, puis la largeur $2\delta$.
+:::
+
+::: etape Condition sur $\delta$
+$V = 3^2 = 9$ et $n = 200$ :
+
+$$
+\begin{aligned}
+&\frac{9}{200\,\delta^2} \le 0{,}01 \\
+\iff\ &\delta^2 \ge \frac{9}{2} = 4{,}5 \\
+\iff\ &\delta \ge \frac{3\sqrt{2}}{2} \approx 2{,}12
+\end{aligned}
+$$
+:::
+
+::: etape Largeur et intervalle
+La plus petite largeur garantie par l'inégalité est $2\delta = 3\sqrt{2} \approx 4{,}24$. En arrondissant les bornes vers l'extérieur :
+
+$$
+\begin{aligned}
+&[45{,}2 - 2{,}122\,;45{,}2 + 2{,}122] \\
+\subset\ &[43{,}07\,;47{,}33]
+\end{aligned}
+$$
+:::
+
+::: resultat
+Largeur $3\sqrt{2} \approx 4{,}24$ ; intervalle $[43{,}07\,;47{,}33]$ au niveau de confiance d'au moins $0{,}99$.
+:::
+
+::: attention Erreur fréquente
+Confondre largeur et demi-largeur : l’intervalle $[m - \delta\,;m + \delta]$ a pour largeur $2\delta$.
+:::
+
+::: retenir
+Intervalle au niveau $1 - \alpha$ : on prend $\delta = \sqrt{\frac{V}{n\alpha}}$, arrondi par excès ; $[m - \delta\,;m + \delta]$ contient $\mu$ avec une probabilité d’au moins $1 - \alpha$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\delta \ge \sqrt{0{,}8} \approx 0{,}894$ : $[24{,}1\,;25{,}9]$.
+2. $\delta = 0{,}4$ : $[8{,}1\,;8{,}9]$ minutes.
+3. $P\big(|M - \mu| \lt 2\big) \ge 0{,}9$ ; $\mu \in\, ]148\,;152[$ au niveau de confiance d'au moins $0{,}9$.
+4. $\delta = 0{,}05$ : $[0{,}55\,;0{,}65]$.
+5. Largeur $3\sqrt{2} \approx 4{,}24$ : $[43{,}07\,;47{,}33]$.
+
+===
+
 === Entraînement - Inégalité de concentration pour un gain moyen
 Id: 5557
 Difficulté: medium
@@ -1011,9 +755,11 @@ Difficulté: medium
 <!-- optitab:1 -->
 Chaque jour, un placement rapporte un gain $Y$ (en euros, négatif en cas de perte) dont la loi est donnée ci-dessous. On admet que les gains des différents jours sont indépendants et suivent tous cette loi.
 
-| $y$ | $-1$ | $0$ | $4$ |
-|---|---|---|---|
-| $P(Y = y)$ | $0{,}5$ | $0{,}3$ | $0{,}2$ |
+| $y$ | $P(Y = y)$ |
+|---|---|
+| $-1$ | $0{,}5$ |
+| $0$ | $0{,}3$ |
+| $4$ | $0{,}2$ |
 
 [IMAGE_1]
 
@@ -1064,6 +810,10 @@ $$\sigma(Y) = \sqrt{3{,}61} = 1{,}9$$
 $E(Y) = 0{,}3$ euro, $V(Y) = 3{,}61$ et $\sigma(Y) = 1{,}9$ euro.
 :::
 
+::: attention Erreur fréquente
+Confondre variance et écart type : $V(Y) = 3{,}61$ et $\sigma(Y) = \sqrt{3{,}61} = 1{,}9$.
+:::
+
 ## Question 2 : Espérance et variance de $M_n$
 
 ::: methode
@@ -1083,6 +833,10 @@ $$
 $E(M_n) = 0{,}3$ et $V(M_n) = \dfrac{3{,}61}{n}$.
 :::
 
+::: attention Erreur fréquente
+Écrire $V(M_n) = 3{,}61$ : la variance de la moyenne est divisée par $n$.
+:::
+
 ## Question 3 : Inégalité de concentration
 
 ::: methode
@@ -1092,7 +846,8 @@ $P\big(|M_n - \mu| \ge \delta\big) \le \dfrac{V}{n\delta^2}$, avec $V = 3{,}61$ 
 ::: etape Pour $n = 100$
 $$
 \begin{aligned}
-P\big(|M_{100} - 0{,}3| \ge 0{,}3\big) &\le \frac{3{,}61}{100 \times 0{,}09} \\
+&P\big(|M_{100} - 0{,}3| \ge 0{,}3\big) \\
+&\le \frac{3{,}61}{100 \times 0{,}09} \\
 &= \frac{3{,}61}{9} \approx 0{,}401
 \end{aligned}
 $$
@@ -1101,7 +856,8 @@ $$
 ::: etape Pour $n = 1\,000$
 $$
 \begin{aligned}
-P\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big) &\le \frac{3{,}61}{1\,000 \times 0{,}09} \\
+&P\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big) \\
+&\le \frac{3{,}61}{1\,000 \times 0{,}09} \\
 &= \frac{3{,}61}{90} \approx 0{,}040
 \end{aligned}
 $$
@@ -1109,6 +865,10 @@ $$
 
 ::: resultat
 Majorants : environ $0{,}401$ pour $n = 100$ et $0{,}040$ pour $n = 1\,000$. Multiplier $n$ par $10$ divise le majorant par $10$.
+:::
+
+::: attention Erreur fréquente
+Croire que le majorant est divisé par $\sqrt{10}$ : il est inversement proportionnel à $n$, donc divisé par $10$.
 :::
 
 ## Question 4 : Gain moyen négatif ou nul
@@ -1121,7 +881,8 @@ On montre que l'événement $(M_{1\,000} \le 0)$ est **inclus** dans l'événeme
 Si $M_{1\,000} \le 0$, alors $M_{1\,000} - 0{,}3 \le -0{,}3$, donc $|M_{1\,000} - 0{,}3| \ge 0{,}3$. Par conséquent,
 $$
 \begin{aligned}
-P(M_{1\,000} \le 0) &\le P\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big) \\
+P(M_{1\,000} \le 0) &\le P\big(|M_{1\,000} \\
+&\quad - 0{,}3| \ge 0{,}3\big) \\
 &\le \frac{3{,}61}{90} \approx 0{,}040
 \end{aligned}
 $$
@@ -1131,7 +892,7 @@ $$
 La probabilité que le gain moyen sur $1\,000$ jours soit négatif ou nul est au plus $\dfrac{3{,}61}{90} \approx 0{,}040$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 L'événement $(M_{1\,000} \le 0)$ ne correspond qu'à **un seul côté** de l'écart : on ne peut pas l'écrire comme une égalité avec $\big(|M_{1\,000} - 0{,}3| \ge 0{,}3\big)$, seulement comme une inclusion, d'où une inégalité.
 :::
 
@@ -1166,6 +927,14 @@ $$30 \lt S \lt 570$$
 
 ::: resultat
 $\delta = 0{,}27$ ; avec une probabilité d'au moins $0{,}95$, le gain total sur $1\,000$ jours est strictement compris entre $30$ et $570$ euros.
+:::
+
+::: attention Erreur fréquente
+Confondre gain moyen et gain total : l’intervalle trouvé pour $M_{1\,000}$ se multiplie par $1\,000$ pour le gain total.
+:::
+
+::: retenir
+Un événement « d’un seul côté » ($M_n \le 0$) est inclus dans un événement symétrique ($|M_n - \mu| \ge \mu$), que l’on majore.
 :::
 
 Solution:
@@ -1246,6 +1015,10 @@ $$
 $S_n \sim \mathcal{B}(n\,;0{,}2)$, $E(F_n) = 0{,}2$ et $V(F_n) = \dfrac{0{,}16}{n}$.
 :::
 
+::: attention Erreur fréquente
+Écrire $V(F_n) = 0{,}16$ : la variance de la fréquence est $\frac{p(1 - p)}{n} = \frac{0{,}16}{n}$.
+:::
+
 ## Question 2 : Traduction du test
 
 ::: methode
@@ -1270,6 +1043,10 @@ $$
 Le test `abs(20 * s - 4 * n) >= n` équivaut à $|F_n - 0{,}2| \ge 0{,}05$, sans erreur d'arrondi.
 :::
 
+::: attention Erreur fréquente
+Croire qu’on peut comparer des décimaux sans risque : multiplier par $20n$ remplace le test par une comparaison d’entiers, exacte en Python.
+:::
+
 ## Question 3 : Rôle de `ecarts(n, 1000)`
 
 ::: methode
@@ -1282,6 +1059,10 @@ La fonction simule $N = 1\,000$ échantillons de $n$ lancers, compte ceux dont l
 
 ::: resultat
 `ecarts(n, 1000)` est la proportion d'échantillons, sur $1\,000$, pour lesquels $|F_n - 0{,}2| \ge 0{,}05$ : c'est une estimation de $P\big(|F_n - 0{,}2| \ge 0{,}05\big)$.
+:::
+
+::: attention Erreur fréquente
+Confondre la proportion d’échantillons et la probabilité : la proportion observée n’est qu’une **estimation** de la probabilité.
 :::
 
 ## Question 4 : Comparaison avec l'inégalité de concentration
@@ -1318,6 +1099,10 @@ $$
 Majorants : $1{,}28$ ; $0{,}64$ ; $0{,}32$ ; $0{,}128$ ; $0{,}064$. La simulation reste sous le majorant, qui est très large.
 :::
 
+::: attention Erreur fréquente
+S’étonner que le majorant dépasse $1$ pour les petites valeurs de $n$ : il ne donne alors aucune information.
+:::
+
 ## Question 5 : Loi des grands nombres
 
 ::: methode
@@ -1332,7 +1117,7 @@ Quand $n$ augmente, la proportion d'échantillons dont la fréquence s'écarte d
 C'est la loi faible des grands nombres : pour tout $\delta \gt 0$, $\lim\limits_{n \to +\infty} P\big(|F_n - 0{,}2| \ge \delta\big) = 0$. La fréquence de « rouge » se rapproche de la probabilité $0{,}2$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Une simulation illustre la loi des grands nombres, elle ne la démontre pas : une autre exécution donnerait d'autres résultats, proches de ceux-ci.
 :::
 
@@ -1361,6 +1146,14 @@ $$P\big(|F_{1\,000} - 0{,}2| \ge 0{,}05\big) \le 0{,}064$$
 Un tel écart aurait une probabilité au plus égale à $0{,}064$ avec une roue équilibrée : le résultat est surprenant, et l'on peut soupçonner que la roue est truquée (sans en avoir la preuve).
 :::
 
+::: attention Erreur fréquente
+Conclure qu’une roue est forcément truquée : une probabilité au plus égale à $0{,}064$ rend l’écart surprenant, pas impossible.
+:::
+
+::: retenir
+En Python, on simule de nombreux échantillons et l’on compte la proportion de ceux qui s’écartent de plus de $\delta$ : elle reste sous le majorant de concentration.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $S_n \sim \mathcal{B}(n\,;0{,}2)$ ; $E(F_n) = 0{,}2$ et $V(F_n) = \frac{0{,}16}{n}$.
@@ -1369,6 +1162,206 @@ Solution:
 4. Majorants $\frac{64}{n}$ : $1{,}28$ ; $0{,}64$ ; $0{,}32$ ; $0{,}128$ ; $0{,}064$, toujours supérieurs aux résultats simulés.
 5. La loi faible des grands nombres.
 6. $|0{,}254 - 0{,}2| = 0{,}054 \ge 0{,}05$, probabilité au plus $0{,}064$ pour une roue équilibrée : la roue est suspecte.
+
+===
+
+=== Problème - Production, roulette et mesures
+Id: 824
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Résoudre des problèmes concrets à l'aide des inégalités de Bienaymé-Tchebychev et de concentration.
+
+1. Une usine produit des vis dont la longueur a pour espérance $10$ cm et pour écart type $0{,}3$ cm. On mesure $100$ vis et l'on calcule leur longueur moyenne $M$. Majorer la probabilité que $M$ s'écarte de $10$ cm d'au moins $0{,}1$ cm.
+2. À la roulette ($37$ numéros équiprobables), on note $F$ la fréquence d'apparition du numéro $17$ sur $10\,000$ parties indépendantes. L'inégalité de concentration permet-elle de garantir que $F$ est comprise entre $0{,}024$ et $0{,}031$ avec une probabilité d'au moins $0{,}9$ ?
+3. Un lot est accepté si, sur $1\,000$ pièces testées, la fréquence $F$ des pièces défectueuses est strictement inférieure à $0{,}08$. Le taux réel de défauts est $p = 0{,}05$. Majorer la probabilité de rejeter ce lot à tort.
+4. Le temps passé sur un site web a un écart type de $5$ minutes. Combien d'utilisateurs suffit-il d'observer pour que le temps moyen observé s'écarte du temps moyen réel d'au moins $0{,}5$ minute avec une probabilité au plus égale à $0{,}05$ ?
+5. Un laboratoire mesure une constante physique : sur $500$ mesures, la moyenne est $9{,}82$ ; l'écart type d'une mesure est $0{,}4$. Déterminer un intervalle contenant la vraie valeur au niveau de confiance d'au moins $0{,}96$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Longueur moyenne des vis
+
+::: methode
+Inégalité de concentration : $P\big(|M_n - \mu| \ge \delta\big) \le \dfrac{V}{n\delta^2}$.
+:::
+
+::: etape Paramètres
+$\mu = 10$, $V = 0{,}3^2 = 0{,}09$, $n = 100$ et $\delta = 0{,}1$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+P\big(|M - 10| \ge 0{,}1\big) &\le \frac{0{,}09}{100 \times 0{,}1^2} \\
+&= \frac{0{,}09}{1} = 0{,}09
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P\big(|M - 10| \ge 0{,}1\big) \le 0{,}09$.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser la variance par $n$ : la moyenne $M$ de l’échantillon a pour variance $\frac{V}{n}$.
+:::
+
+## Question 2 : Roulette
+
+::: methode
+L'inégalité porte sur un intervalle **centré** en $p$. Or $[0{,}024\,;0{,}031]$ n'est pas centré en $p = \dfrac{1}{37}$ : on utilise le plus grand intervalle centré en $p$ qu'il contient.
+:::
+
+::: etape Le plus grand intervalle centré
+$p = \dfrac{1}{37} \approx 0{,}027\,03$ est à environ $0{,}003\,03$ de $0{,}024$ et à environ $0{,}003\,97$ de $0{,}031$. On prend la plus petite distance :
+
+$$\delta = \frac{1}{37} - 0{,}024 \approx 0{,}003\,03$$
+
+L'intervalle $]p - \delta\,;p + \delta[$ est contenu dans $[0{,}024\,;0{,}031]$.
+:::
+
+[IMAGE_1]
+
+::: etape Inégalité de concentration
+$V = p(1-p) = \dfrac{1}{37} \times \dfrac{36}{37} \approx 0{,}026\,30$ et $n = 10\,000$ :
+
+$$
+\begin{aligned}
+&P\big(|F - p| \ge \delta\big) \\
+&\le \frac{0{,}026\,30}{10\,000 \times 0{,}003\,03^2} \\
+&\approx 0{,}287
+\end{aligned}
+$$
+
+donc
+
+$$
+\begin{aligned}
+P(0{,}024 \le F \le 0{,}031) &\ge P\big(|F - p| \lt \delta\big) \\
+&\ge 1 - 0{,}287 = 0{,}713
+\end{aligned}
+$$
+:::
+
+::: attention Erreur fréquente
+Prendre $\delta = 0{,}004$ serait faux : l'intervalle $]p - 0{,}004\,;p + 0{,}004[$ déborde de $[0{,}024\,;0{,}031]$ à gauche.
+:::
+
+::: etape Conclusion
+L'inégalité garantit seulement une probabilité d'au moins $0{,}713$, inférieure à $0{,}9$ : elle **ne permet pas** de conclure. (Le calcul exact avec la loi $\mathcal{B}(10\,000\,;\frac{1}{37})$ donne environ $0{,}965$ : l'inégalité est une majoration grossière.)
+:::
+
+::: resultat
+Non : l'inégalité de concentration garantit seulement $P(0{,}024 \le F \le 0{,}031) \ge 0{,}713$.
+:::
+
+## Question 3 : Contrôle qualité
+
+::: methode
+On rejette à tort si $F \ge 0{,}08$ alors que $p = 0{,}05$ : c'est un écart d'au moins $0{,}03$ au-dessus de $p$.
+:::
+
+::: etape Inclusion d'événements
+$F \ge 0{,}08 \iff F - 0{,}05 \ge 0{,}03$, ce qui entraîne $|F - 0{,}05| \ge 0{,}03$. Donc
+
+$$P(F \ge 0{,}08) \le P\big(|F - 0{,}05| \ge 0{,}03\big)$$
+:::
+
+::: etape Calcul
+$V = 0{,}05 \times 0{,}95 = 0{,}047\,5$ et $n = 1\,000$ :
+
+$$
+\begin{aligned}
+&P\big(|F - 0{,}05| \ge 0{,}03\big) \\
+&\le \frac{0{,}047\,5}{1\,000 \times 0{,}03^2} \\
+&= \frac{0{,}047\,5}{0{,}9} \approx 0{,}053
+\end{aligned}
+$$
+:::
+
+::: resultat
+La probabilité de rejeter le lot à tort est au plus d'environ $0{,}053$.
+:::
+
+::: attention Erreur fréquente
+Majorer la probabilité d’accepter au lieu de celle de rejeter : on écrit d’abord l’événement « rejeter à tort » sous la forme $|F - p| \ge \delta$.
+:::
+
+## Question 4 : Temps passé sur le site
+
+::: methode
+Condition suffisante : $\dfrac{V}{n\delta^2} \le \alpha$.
+:::
+
+::: etape Résolution
+$V = 5^2 = 25$, $\delta = 0{,}5$ et $\alpha = 0{,}05$ :
+
+$$
+\begin{aligned}
+&\frac{25}{n \times 0{,}5^2} \le 0{,}05 \\
+\iff\ &\frac{100}{n} \le 0{,}05 \\
+\iff\ &n \ge 2\,000
+\end{aligned}
+$$
+:::
+
+::: resultat
+Il suffit d'observer $2\,000$ utilisateurs.
+:::
+
+::: attention Erreur fréquente
+Inverser l’inégalité : la condition $\frac{V}{n\delta^2} \le \alpha$ donne $n \ge \frac{V}{\alpha\delta^2}$, et non $n \le$.
+:::
+
+## Question 5 : Constante physique
+
+::: methode
+On cherche $\delta$ tel que $\dfrac{V}{n\delta^2} \le 0{,}04$ : l'intervalle $[m - \delta\,;m + \delta]$ convient.
+:::
+
+::: etape Condition sur $\delta$
+$V = 0{,}4^2 = 0{,}16$ et $n = 500$ :
+
+$$
+\begin{aligned}
+&\delta^2 \ge \frac{0{,}16}{500 \times 0{,}04} = 0{,}008 \\
+\iff\ &\delta \ge \sqrt{0{,}008} \approx 0{,}089\,4
+\end{aligned}
+$$
+:::
+
+::: etape Intervalle
+En arrondissant les bornes vers l'extérieur :
+
+$$
+\begin{aligned}
+&[9{,}82 - 0{,}089\,5\,;9{,}82 + 0{,}089\,5] \\
+\subset\ &[9{,}73\,;9{,}91]
+\end{aligned}
+$$
+:::
+
+::: resultat
+$[9{,}73\,;9{,}91]$ contient la vraie valeur au niveau de confiance d'au moins $0{,}96$.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par $n$ dans la variance de la moyenne des mesures : $\delta = \sqrt{\frac{V}{n\alpha}}$.
+:::
+
+::: retenir
+Inégalité de concentration : $P\big(|M_n - \mu| \ge \delta\big) \le \frac{V}{n\delta^2}$ ; pour un intervalle non centré, on prend le plus grand intervalle centré qu’il contient.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P\big(|M - 10| \ge 0{,}1\big) \le 0{,}09$.
+2. Non : avec $\delta = \dfrac{1}{37} - 0{,}024 \approx 0{,}003\,03$, l'inégalité ne garantit que $P(0{,}024 \le F \le 0{,}031) \ge 0{,}713$.
+3. $P(F \ge 0{,}08) \le \dfrac{0{,}047\,5}{0{,}9} \approx 0{,}053$.
+4. $n \ge 2\,000$.
+5. $[9{,}73\,;9{,}91]$.
 
 ===
 
@@ -1432,6 +1425,10 @@ $$
 $E(F_n) = p$, $V(F_n) = \dfrac{p(1 - p)}{n}$ et $P\big(|F_n - p| \ge \delta\big) \le \dfrac{1}{4n\delta^2}$, quelle que soit la valeur inconnue de $p$.
 :::
 
+::: attention Erreur fréquente
+Majorer $p(1 - p)$ par $1$ : le maximum de $p(1 - p)$ sur $[0\,;1]$ vaut $\frac{1}{4}$, atteint pour $p = \frac{1}{2}$.
+:::
+
 ## Question 2 : Précision $0{,}05$
 
 ::: methode
@@ -1455,6 +1452,10 @@ $2\,000 \times 3 = 6\,000$ euros.
 $2\,000$ entretiens suffisent, pour un coût de $6\,000$ euros.
 :::
 
+::: attention Erreur fréquente
+Oublier de calculer le coût : la taille trouvée se multiplie par le prix d’un entretien, $3$ euros.
+:::
+
 ## Question 3 : Précision $0{,}025$
 
 ::: methode
@@ -1476,6 +1477,10 @@ $8\,000 \times 3 = 24\,000$ euros. Diviser la précision $\delta$ par $2$ oblige
 
 ::: resultat
 $8\,000$ entretiens, soit $24\,000$ euros : une précision deux fois meilleure coûte quatre fois plus cher.
+:::
+
+::: attention Erreur fréquente
+Croire que diviser la précision par $2$ double la taille : $n$ est proportionnel à $\frac{1}{\delta^2}$, la taille est multipliée par $4$.
 :::
 
 ## Question 4 : Budget de $4\,500$ euros
@@ -1502,7 +1507,7 @@ $$
 Avec $1\,500$ entretiens, on peut garantir une précision $\delta = 0{,}058$ avec un risque d'au plus $0{,}05$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 On arrondit $\delta$ **par excès** : avec $\delta = 0{,}057$, on aurait $\delta^2 \lt \frac{1}{300}$, et la garantie ne serait plus assurée.
 :::
 
@@ -1539,6 +1544,14 @@ $$
 
 ::: resultat
 $p(1 - p) \le 0{,}09$ ; $4\,500$ entretiens suffisent ($13\,500$ euros) au lieu de $12\,500$ ($37\,500$ euros) sans l'information $p \le 0{,}1$.
+:::
+
+::: attention Erreur fréquente
+Oublier que la nouvelle majoration $0{,}09$ remplace $\frac{1}{4}$ : la taille suffisante diminue nettement.
+:::
+
+::: retenir
+Pour une fréquence : $p(1 - p) \le \frac{1}{4}$, donc $n \ge \frac{1}{4\alpha\delta^2}$ suffit ; diviser $\delta$ par $2$ multiplie la taille par $4$.
 :::
 
 Solution:
@@ -1594,6 +1607,10 @@ $$
 $X \sim \mathcal{B}(50\,;0{,}2)$, $E(X) = 10$ et $V(X) = 8$.
 :::
 
+::: attention Erreur fréquente
+Prendre $V(X) = np = 10$ : la variance vaut $np(1 - p) = 50 \times 0{,}2 \times 0{,}8 = 8$.
+:::
+
 ## Question 2 : Majorant de Bienaymé-Tchebychev
 
 ::: methode
@@ -1608,6 +1625,10 @@ $$
 
 ::: resultat
 $P\big(|X - 10| \ge 5\big) \le 0{,}32$.
+:::
+
+::: attention Erreur fréquente
+Diviser la variance par $\delta$ au lieu de $\delta^2$ : le majorant de Bienaymé-Tchebychev est $\frac{V(X)}{\delta^2}$.
 :::
 
 ## Question 3 : Valeur exacte
@@ -1641,7 +1662,7 @@ $$
 $P\big(|X - 10| \ge 5\big) \approx 0{,}109$ : environ trois fois moins que le majorant $0{,}32$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 $P(X \ge 15) = 1 - P(X \le 14)$, et non $1 - P(X \le 15)$ : on retire tous les entiers **strictement** inférieurs à $15$.
 :::
 
@@ -1671,6 +1692,10 @@ $P\big(|X - 10| \ge 6\big) \approx 0{,}049 \le 0{,}05$, alors que $P\big(|X - 10
 Bienaymé-Tchebychev garantit $0 \le X \le 22$ (au moins $95\,\%$) ; la loi binomiale donne $5 \le X \le 15$ (environ $95\,\%$) : un intervalle deux fois plus court.
 :::
 
+::: attention Erreur fréquente
+Choisir $\delta$ par lecture du diagramme : avec Bienaymé-Tchebychev, on résout $\frac{8}{\delta^2} \le 0{,}05$, soit $\delta \ge \sqrt{160} \approx 12{,}6$.
+:::
+
 ## Question 5 : Intérêt de l'inégalité
 
 ::: methode
@@ -1685,6 +1710,14 @@ Le calcul exact demande de connaître **la loi** de $X$. L'inégalité de Bienay
 Elle est grossière, mais universelle et simple : c'est un outil de démonstration et une garantie valable sans connaître la loi.
 :::
 
+::: attention Erreur fréquente
+Croire que l’inégalité est inutile parce qu’elle est grossière : elle vaut pour **toute** loi, même inconnue, ce qui fait sa force.
+:::
+
+::: retenir
+Bienaymé-Tchebychev est grossière mais universelle ; quand la loi est connue (binomiale), le calcul exact donne une meilleure précision.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $X \sim \mathcal{B}(50\,;0{,}2)$, $E(X) = 10$, $V(X) = 8$.
@@ -1695,7 +1728,7 @@ Solution:
 
 ===
 
-=== Type examen - Jeu en ligne : binomiale et concentration
+=== Type bac - Jeu en ligne : binomiale et concentration
 Id: 5561
 Difficulté: hard
 
@@ -1705,39 +1738,39 @@ Un jeu en ligne propose deux niveaux. À chaque partie, le joueur choisit le niv
 
 **Partie A : une partie**
 
-**A1.** Construire un arbre pondéré décrivant la situation.
+1. Construire un arbre pondéré décrivant la situation.
 
-**A2.** Montrer que $P(G) = 0{,}3$.
+2. Montrer que $P(G) = 0{,}3$.
 
-**A3.** Le joueur a gagné la partie. Quelle est la probabilité qu'il ait choisi le niveau facile ?
+3. Le joueur a gagné la partie. Quelle est la probabilité qu'il ait choisi le niveau facile ?
 
 **Partie B : vingt parties**
 
 Le joueur joue $20$ parties, indépendantes les unes des autres. On note $X$ le nombre de parties gagnées.
 
-**B1.** Justifier que $X$ suit une loi binomiale dont on précisera les paramètres.
+4. Justifier que $X$ suit une loi binomiale dont on précisera les paramètres.
 
-**B2.** Calculer $P(X = 6)$ et $P(X \ge 10)$, arrondies au millième.
+5. Calculer $P(X = 6)$ et $P(X \ge 10)$, arrondies au millième.
 
-**B3.** Calculer $E(X)$ et $V(X)$.
+6. Calculer $E(X)$ et $V(X)$.
 
-**B4.** À l'aide de l'inégalité de Bienaymé-Tchebychev, minorer $P(3 \le X \le 9)$. Comparer à la valeur exacte $P(3 \le X \le 9) \approx 0{,}917$.
+7. À l'aide de l'inégalité de Bienaymé-Tchebychev, minorer $P(3 \le X \le 9)$. Comparer à la valeur exacte $P(3 \le X \le 9) \approx 0{,}917$.
 
-**B5.** Une partie gagnée rapporte $5$ points, une partie perdue en retire $1$. Exprimer le total $T$ de points sur les $20$ parties en fonction de $X$, puis calculer $E(T)$ et $P(T \gt 0)$.
+8. Une partie gagnée rapporte $5$ points, une partie perdue en retire $1$. Exprimer le total $T$ de points sur les $20$ parties en fonction de $X$, puis calculer $E(T)$ et $P(T \gt 0)$.
 
 **Partie C : beaucoup de parties**
 
 On note $Y$ le nombre de points obtenus lors d'une partie ($5$ ou $-1$) et $M_n$ la moyenne des points obtenus sur $n$ parties indépendantes.
 
-**C1.** Calculer $E(Y)$ et $V(Y)$.
+9. Calculer $E(Y)$ et $V(Y)$.
 
-**C2.** À l'aide de l'inégalité de concentration, déterminer un nombre $n$ de parties qui garantit $P(M_n \le 0) \le 0{,}05$.
+10. À l'aide de l'inégalité de concentration, déterminer un nombre $n$ de parties qui garantit $P(M_n \le 0) \le 0{,}05$.
 
 Étapes:
 <!-- optitab:1 -->
-## Partie A : une partie
+**Partie A : une partie**
 
-## Question A1 : Arbre pondéré
+## Question 1 : Arbre pondéré
 
 ::: methode
 Premier niveau : le choix du niveau ($F$ ou $\overline{F}$) ; second niveau : le résultat ($G$ ou $\overline{G}$), avec les probabilités conditionnelles. Les branches issues d'un même nœud ont une somme égale à $1$.
@@ -1755,7 +1788,11 @@ Premier niveau : le choix du niveau ($F$ ou $\overline{F}$) ; second niveau : le
 L'arbre est donné ci-dessus ; en vert, les probabilités des chemins menant à $G$.
 :::
 
-## Question A2 : Probabilité de gagner
+::: attention Erreur fréquente
+Oublier des branches : chaque nœud doit porter des probabilités de somme $1$ ($0{,}6$ et $0{,}4$, puis $0{,}4$ et $0{,}6$, $0{,}15$ et $0{,}85$).
+:::
+
+## Question 2 : Probabilité de gagner
 
 ::: methode
 Formule des probabilités totales : $F$ et $\overline{F}$ forment une partition de l'univers.
@@ -1775,7 +1812,11 @@ $$
 $P(G) = 0{,}3$.
 :::
 
-## Question A3 : Probabilité conditionnelle
+::: attention Erreur fréquente
+Additionner $0{,}4 + 0{,}15$ : chaque probabilité conditionnelle est pondérée, $0{,}6 \times 0{,}4 + 0{,}4 \times 0{,}15$.
+:::
+
+## Question 3 : Probabilité conditionnelle
 
 ::: methode
 On cherche $P_G(F) = \dfrac{P(F \cap G)}{P(G)}$ (le joueur **a gagné** : on conditionne par $G$).
@@ -1789,13 +1830,13 @@ $$P_G(F) = \frac{0{,}24}{0{,}3} = 0{,}8$$
 Sachant que le joueur a gagné, il a choisi le niveau facile avec la probabilité $0{,}8$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Ne pas confondre $P_G(F) = 0{,}8$ et $P_F(G) = 0{,}4$ : la condition est l'événement placé en indice.
 :::
 
-## Partie B : vingt parties
+**Partie B : vingt parties**
 
-## Question B1 : Loi de $X$
+## Question 4 : Loi de $X$
 
 ::: methode
 On vérifie les conditions d'un schéma de Bernoulli.
@@ -1809,7 +1850,11 @@ Chaque partie est une épreuve à deux issues : succès « gagner », de probabi
 $X$ suit la loi binomiale $\mathcal{B}(20\,;0{,}3)$.
 :::
 
-## Question B2 : Probabilités
+::: attention Erreur fréquente
+Oublier l’indépendance des parties ou le paramètre : $p = P(G) = 0{,}3$, trouvé à la question 2.
+:::
+
+## Question 5 : Probabilités
 
 ::: methode
 $P(X = k) = \dbinom{20}{k}\,0{,}3^k\,0{,}7^{20 - k}$ ; pour $P(X \ge 10)$, on passe par l'événement contraire $(X \le 9)$.
@@ -1837,7 +1882,11 @@ $$
 $P(X = 6) \approx 0{,}192$ et $P(X \ge 10) \approx 0{,}048$.
 :::
 
-## Question B3 : Espérance et variance
+::: attention Erreur fréquente
+Calculer $1 - P(X \le 10)$ : « au moins $10$ » s’écrit $1 - P(X \le 9)$.
+:::
+
+## Question 6 : Espérance et variance
 
 ::: methode
 Pour $X \sim \mathcal{B}(n\,;p)$ : $E(X) = np$ et $V(X) = np(1 - p)$.
@@ -1856,7 +1905,11 @@ $$
 $E(X) = 6$ et $V(X) = 4{,}2$.
 :::
 
-## Question B4 : Minoration de $P(3 \le X \le 9)$
+::: attention Erreur fréquente
+Prendre $V(X) = np$ : la variance vaut $20 \times 0{,}3 \times 0{,}7 = 4{,}2$.
+:::
+
+## Question 7 : Minoration de $P(3 \le X \le 9)$
 
 ::: methode
 On écrit l'événement sous la forme $|X - 6| \lt \delta$, puis on utilise $P\big(|X - \mu| \lt \delta\big) \ge 1 - \dfrac{V}{\delta^2}$.
@@ -1887,7 +1940,11 @@ $$
 $P(3 \le X \le 9) \ge 0{,}737\,5$, alors que la valeur exacte est environ $0{,}917$ : la minoration est correcte mais grossière.
 :::
 
-## Question B5 : Total de points
+::: attention Erreur fréquente
+Utiliser $\delta = 3$ sans vérifier : $3 \le X \le 9$ équivaut à $|X - 6| \lt 4$ (valeurs entières), d’où $1 - \frac{4{,}2}{16}$.
+:::
+
+## Question 8 : Total de points
 
 ::: methode
 $X$ parties gagnées et $20 - X$ parties perdues ; on utilise la linéarité de l'espérance.
@@ -1931,9 +1988,13 @@ $$
 $T = 6X - 20$, $E(T) = 16$ points et $P(T \gt 0) \approx 0{,}893$.
 :::
 
-## Partie C : beaucoup de parties
+::: attention Erreur fréquente
+Oublier les parties perdues : $T = 5X - (20 - X) = 6X - 20$.
+:::
 
-## Question C1 : Espérance et variance de $Y$
+**Partie C : beaucoup de parties**
+
+## Question 9 : Espérance et variance de $Y$
 
 ::: methode
 $Y$ vaut $5$ avec la probabilité $0{,}3$ et $-1$ avec la probabilité $0{,}7$ ; on applique les définitions.
@@ -1963,7 +2024,11 @@ $$
 $E(Y) = 0{,}8$ et $V(Y) = 7{,}56$.
 :::
 
-## Question C2 : Nombre de parties
+::: attention Erreur fréquente
+Calculer $V(Y)$ sans le carré des écarts : $V(Y)$ est la moyenne des carrés des écarts à $E(Y)$.
+:::
+
+## Question 10 : Nombre de parties
 
 ::: methode
 $(M_n \le 0)$ est inclus dans $\big(|M_n - 0{,}8| \ge 0{,}8\big)$ ; on rend le majorant de concentration inférieur ou égal à $0{,}05$.
@@ -1993,16 +2058,158 @@ $$
 Avec $n = 237$ parties (ou plus), la probabilité que la moyenne des points soit négative ou nulle est au plus $0{,}05$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 $n$ est un entier : on arrondit $236{,}25$ **par excès**. Avec $n = 236$, la condition n'est pas satisfaite.
+:::
+
+::: retenir
+Sujet complet : arbre, probabilités totales, loi binomiale, puis inégalités de Bienaymé-Tchebychev et de concentration pour une moyenne de points.
 :::
 
 Solution:
 <!-- optitab:1 -->
-**Partie A.** A1 : arbre $P(F) = 0{,}6$, $P_F(G) = 0{,}4$, $P_{\overline{F}}(G) = 0{,}15$. A2 : $P(G) = 0{,}24 + 0{,}06 = 0{,}3$. A3 : $P_G(F) = \frac{0{,}24}{0{,}3} = 0{,}8$.
+1. Arbre $P(F) = 0{,}6$, $P_F(G) = 0{,}4$, $P_{\overline{F}}(G) = 0{,}15$.
+2. $P(G) = 0{,}24 + 0{,}06 = 0{,}3$.
+3. $P_G(F) = \frac{0{,}24}{0{,}3} = 0{,}8$.
+4. $X \sim \mathcal{B}(20\,;0{,}3)$.
+5. $P(X = 6) \approx 0{,}192$, $P(X \ge 10) \approx 0{,}048$.
+6. $E(X) = 6$, $V(X) = 4{,}2$.
+7. $P(3 \le X \le 9) \ge 0{,}737\,5$ (valeur exacte $\approx 0{,}917$).
+8. $T = 6X - 20$, $E(T) = 16$, $P(T \gt 0) = P(X \ge 4) \approx 0{,}893$.
+9. $E(Y) = 0{,}8$, $V(Y) = 7{,}56$.
+10. $n \ge 236{,}25$, soit $n = 237$.
 
-**Partie B.** B1 : $X \sim \mathcal{B}(20\,;0{,}3)$. B2 : $P(X = 6) \approx 0{,}192$, $P(X \ge 10) \approx 0{,}048$. B3 : $E(X) = 6$, $V(X) = 4{,}2$. B4 : $P(3 \le X \le 9) \ge 0{,}737\,5$ (valeur exacte $\approx 0{,}917$). B5 : $T = 6X - 20$, $E(T) = 16$, $P(T \gt 0) = P(X \ge 4) \approx 0{,}893$.
+===
 
-**Partie C.** C1 : $E(Y) = 0{,}8$, $V(Y) = 7{,}56$. C2 : $n \ge 236{,}25$, soit $n = 237$.
+=== Type bac - Vrai ou faux : concentration et loi des grands nombres
+Id: 823
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chacune des affirmations suivantes, indiquer si elle est vraie ou fausse, en justifiant la réponse. Une réponse non justifiée ne rapporte aucun point.
+
+1. **Affirmation 1 :** « Si $X$ a pour espérance $10$ et pour variance $4$, alors $P\big(|X - 10| \ge 4\big) \le 0{,}25$. »
+2. **Affirmation 2 :** « Pour toute variable aléatoire $X$ d’écart type $\sigma \gt 0$, l’inégalité de Bienaymé-Tchebychev appliquée avec $\delta = \sigma$ n’apporte aucune information. »
+3. **Affirmation 3 :** « Si $M_n$ est la moyenne d’un échantillon de taille $n$ d’une loi d’espérance $\mu$ et de variance $V$, alors, pour tout $\delta \gt 0$, $P\big(|M_n - \mu| \ge \delta\big) \le \dfrac{V}{n\delta^2}$. »
+4. **Affirmation 4 :** « Quand on multiplie par $4$ la taille $n$ de l’échantillon, le majorant $\dfrac{V}{n\delta^2}$ de l’inégalité de concentration est divisé par $2$. »
+5. **Affirmation 5 :** « On a obtenu $10$ fois « pile » de suite avec une pièce équilibrée. D’après la loi des grands nombres, la probabilité d’obtenir « face » au lancer suivant est supérieure à $\frac{1}{2}$. »
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Affirmation 1
+
+::: methode
+On applique l’inégalité de Bienaymé-Tchebychev : $P\big(|X - \mu| \ge \delta\big) \le \dfrac{V(X)}{\delta^2}$, avec $\mu = 10$, $V(X) = 4$ et $\delta = 4$.
+:::
+
+::: etape Calcul du majorant
+$$\frac{V(X)}{\delta^2} = \frac{4}{4^2} = \frac{4}{16} = 0{,}25$$
+:::
+
+::: resultat
+**Vrai** : $P\big(|X - 10| \ge 4\big) \le 0{,}25$.
+:::
+
+::: attention Erreur fréquente
+Diviser par $\delta$ au lieu de $\delta^2$ : le majorant est $\frac{V(X)}{\delta^2}$, et l’on aurait trouvé à tort $\frac{4}{4} = 1$.
+:::
+
+## Question 2 : Affirmation 2
+
+::: methode
+On calcule le majorant pour $\delta = \sigma$, puis on le compare à $1$ : une probabilité est toujours au plus égale à $1$.
+:::
+
+::: etape Calcul
+Avec $\delta = \sigma$ : $\dfrac{V(X)}{\delta^2} = \dfrac{\sigma^2}{\sigma^2} = 1$. L’inégalité donne $P\big(|X - \mu| \ge \sigma\big) \le 1$, ce que l’on savait déjà.
+:::
+
+::: resultat
+**Vrai** : pour $\delta = \sigma$ (et a fortiori pour $\delta \lt \sigma$), l’inégalité ne donne aucune information. Elle n’est utile que pour $\delta \gt \sigma$.
+:::
+
+::: attention Erreur fréquente
+Croire que l’inégalité donne toujours une information utile : un majorant supérieur ou égal à $1$ ne dit rien sur une probabilité.
+:::
+
+## Question 3 : Affirmation 3
+
+::: methode
+On applique l’inégalité de Bienaymé-Tchebychev à la variable $M_n$, dont on connaît l’espérance et la variance.
+:::
+
+::: etape Espérance et variance de $M_n$
+Pour un échantillon de taille $n$ : $E(M_n) = \mu$ et $V(M_n) = \dfrac{V}{n}$.
+:::
+
+::: etape Inégalité
+Bienaymé-Tchebychev appliquée à $M_n$ donne
+$$P\big(|M_n - \mu| \ge \delta\big) \le \frac{V(M_n)}{\delta^2} = \frac{V}{n\delta^2}$$
+C’est l’inégalité de concentration.
+:::
+
+::: resultat
+**Vrai** : c’est l’inégalité de concentration, conséquence de l’inégalité de Bienaymé-Tchebychev appliquée à $M_n$.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser la variance par $n$ : la variance de la moyenne est $\frac{V}{n}$, et non $V$.
+:::
+
+## Question 4 : Affirmation 4
+
+::: methode
+On compare le majorant pour la taille $n$ et pour la taille $4n$.
+:::
+
+::: etape Comparaison
+$$\frac{V}{(4n)\delta^2} = \frac{1}{4} \times \frac{V}{n\delta^2}$$
+Le majorant est divisé par $4$. C’est l’**écart type** de $M_n$, égal à $\frac{\sigma}{\sqrt{n}}$, qui est divisé par $2$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+**Faux** : le majorant est divisé par $4$, pas par $2$. Par exemple, avec $\frac{V}{\delta^2} = 25$, il passe de $0{,}25$ pour $n = 100$ à $0{,}0625$ pour $n = 400$.
+:::
+
+::: attention Erreur fréquente
+Confondre le majorant $\frac{V}{n\delta^2}$, inversement proportionnel à $n$, et l’écart type $\frac{\sigma}{\sqrt{n}}$, inversement proportionnel à $\sqrt{n}$.
+:::
+
+## Question 5 : Affirmation 5
+
+::: methode
+On se demande si les lancers sont indépendants, puis ce que dit vraiment la loi des grands nombres.
+:::
+
+::: etape Indépendance
+Les lancers d’une pièce sont indépendants : la probabilité d’obtenir « face » au $11$e lancer vaut $\frac{1}{2}$, quels que soient les résultats précédents.
+:::
+
+::: etape Ce que dit la loi des grands nombres
+Elle affirme que la **fréquence** de « face » sur $n$ lancers se rapproche de $\frac{1}{2}$ quand $n$ devient grand. Elle ne dit rien d’un lancer isolé : la pièce n’a pas de « mémoire » qui compenserait les « pile ».
+:::
+
+::: resultat
+**Faux** : la probabilité d’obtenir « face » au lancer suivant reste égale à $\frac{1}{2}$.
+:::
+
+::: attention Erreur fréquente
+Croire à une « compensation » : la loi des grands nombres porte sur une fréquence calculée sur un très grand nombre d’épreuves, pas sur le résultat de la prochaine épreuve.
+:::
+
+::: retenir
+Inégalité de Bienaymé-Tchebychev : $P\big(|X - \mu| \ge \delta\big) \le \frac{V(X)}{\delta^2}$, utile seulement si $\delta \gt \sigma$. Inégalité de concentration : $P\big(|M_n - \mu| \ge \delta\big) \le \frac{V}{n\delta^2}$. La loi des grands nombres concerne la moyenne d’un grand échantillon, jamais une épreuve isolée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Vrai : $\dfrac{4}{4^2} = 0{,}25$.
+2. Vrai : pour $\delta = \sigma$, le majorant vaut $1$.
+3. Vrai : c’est l’inégalité de concentration, avec $V(M_n) = \dfrac{V}{n}$.
+4. Faux : le majorant est divisé par $4$ (c’est l’écart type de $M_n$ qui est divisé par $2$).
+5. Faux : les lancers sont indépendants, la probabilité reste $\dfrac{1}{2}$.
 
 ===

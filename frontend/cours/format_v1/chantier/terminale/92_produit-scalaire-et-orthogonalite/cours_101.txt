@@ -31,9 +31,14 @@ Pour tous vecteurs $\vec{u}$, $\vec{v}$, $\vec{w}$ et tout réel $k$ :
 ::: propriete En repère orthonormé
 Une base $(\vec{i}, \vec{j}, \vec{k})$ est **orthonormée** si ses trois vecteurs sont deux à deux orthogonaux et de norme $1$. Dans une telle base, si $\vec{u}\,(x\,;y\,;z)$ et $\vec{v}\,(x'\,;y'\,;z')$ :
 
-$$\vec{u} \cdot \vec{v} = xx' + yy' + zz' \qquad \text{et} \qquad \|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$$
+$$\vec{u} \cdot \vec{v} = xx' + yy' + zz'$$
 
-Dans un repère orthonormé : $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$.
+et
+
+$$\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2}$$
+
+Dans un repère orthonormé :
+$$AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$$
 :::
 
 ::: exemple
@@ -180,7 +185,14 @@ Dans le cube d’arête $1$, projeté $K$ de $A(0\,;0\,;0)$ sur le plan $(BDE) :
 ::: exemple Projeté sur une droite
 Soit $d$ la droite passant par $B(0\,;1\,;1)$ et dirigée par $\vec{u}\,(1\,;2\,;2)$, et $M(3\,;1\,;4)$. Avec $\overrightarrow{BH} = t\,\vec{u}$, on a $H(t\,;1 + 2t\,;1 + 2t)$, donc $\overrightarrow{MH}\,(t - 3\,;2t\,;2t - 3)$, et
 
-$$\overrightarrow{MH} \cdot \vec{u} = (t - 3) + 4t + (4t - 6) = 9t - 9 = 0 \iff t = 1$$
+$$
+\begin{aligned}
+\overrightarrow{MH} \cdot \vec{u} &= (t - 3) + 4t + (4t - 6) \\
+&= 9t - 9
+\end{aligned}
+$$
+
+et $9t - 9 = 0$ donne $t = 1$.
 
 Le projeté est $H(1\,;3\,;3)$ et la distance de $M$ à $d$ vaut $MH = \sqrt{(-2)^2 + 2^2 + (-1)^2} = 3$.
 
@@ -194,6 +206,38 @@ Le projeté est $H(1\,;3\,;3)$ et la distance de $M$ à $d$ vaut $MH = \sqrt{(-2
 - Un plan a une infinité d’équations cartésiennes, toutes proportionnelles.
 :::
 
+## V. Méthodes du bac
+
+::: methode Calculer le volume d’un tétraèdre
+Le volume d’un tétraèdre est $V = \dfrac{1}{3} \times \mathcal{B} \times h$, où $\mathcal{B}$ est l’aire d’une face prise pour base et $h$ la hauteur correspondante. Si la base est le triangle $ABC$, la hauteur est la distance $MH$ du quatrième sommet $M$ au plan $(ABC)$ : on la calcule avec le projeté orthogonal $H$.
+:::
+
+[IMAGE_8]
+
+::: exemple Volume, distance et aire
+Soit $O(0\,;0\,;0)$, $A(2\,;0\,;0)$, $B(0\,;4\,;0)$ et $C(0\,;0\,;4)$.
+- **Volume avec la base $OAB$ :** le triangle $OAB$ est rectangle en $O$, d’aire $\frac{1}{2} \times 2 \times 4 = 4$, et la hauteur issue de $C$ est $OC = 4$. Donc $V = \frac{1}{3} \times 4 \times 4 = \frac{16}{3}$.
+- **Distance de $O$ au plan $(ABC)$ :** ce plan a pour équation $2x + y + z - 4 = 0$ (on vérifie avec $A$, $B$ et $C$), de vecteur normal $\vec{n}(2\,;1\,;1)$. Le projeté de $O$ est $H(2t\,;t\,;t)$ avec $6t - 4 = 0$, soit $t = \frac{2}{3}$, et $OH = \frac{2}{3}\sqrt{6}$.
+- **Aire du triangle $ABC$ sans calculer d’angle :** avec la base $ABC$, $V = \frac{1}{3} \times \mathcal{A}_{ABC} \times OH$, donc $\mathcal{A}_{ABC} = \dfrac{3V}{OH}$, soit $\mathcal{A}_{ABC} = 4\sqrt{6} \approx 9{,}80$.
+:::
+
+::: methode Calculer l’aire d’un triangle
+1. Calculer $\cos\widehat{BAC} = \dfrac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{AB \times AC}$.
+2. En déduire $\sin\widehat{BAC} = \sqrt{1 - \cos^2\widehat{BAC}}$ : le sinus est positif, car l’angle est compris entre $0$ et $\pi$.
+3. L’aire vaut $\dfrac{1}{2} \times AB \times AC \times \sin\widehat{BAC}$. On peut aussi utiliser une hauteur, obtenue avec un projeté orthogonal.
+:::
+
+::: exemple Vrai ou faux
+1. « Deux droites orthogonales de l’espace sont sécantes. » **Faux** : dans le cube $ABCDEFGH$, les droites $(AE)$ et $(BD)$ sont orthogonales, mais elles n’ont aucun point commun.
+2. « Le vecteur $\vec{n}(1\,;-2\,;3)$ est normal au plan d’équation $x - 2y + 3z + 5 = 0$. » **Vrai** : les coefficients de $x$, $y$ et $z$ donnent un vecteur normal.
+3. « Le vecteur $\vec{n}(2\,;-1\,;0)$ est normal au plan passant par $O$ et dirigé par $\vec{u}(1\,;2\,;0)$ et $\vec{v}(0\,;0\,;1)$. » **Vrai** : $\vec{n} \cdot \vec{u} = 2 - 2 = 0$ et $\vec{n} \cdot \vec{v} = 0$, avec $\vec{u}$ et $\vec{v}$ non colinéaires.
+4. « La distance du point $A(1\,;2\,;3)$ au plan d’équation $x + y + z = 0$ vaut $6$. » **Faux** : le projeté est $H(1 + t\,;2 + t\,;3 + t)$ avec $6 + 3t = 0$, soit $t = -2$ ; la distance vaut $|t| \times \sqrt{3} = 2\sqrt{3} \approx 3{,}46$.
+:::
+
+::: attention
+La distance d’un point à un plan n’est pas la valeur du membre de gauche de l’équation en ce point : il faut passer par le projeté orthogonal, et ne pas oublier le facteur $\|\vec{n}\|$.
+:::
+
 ::: retenir
-$\vec{u} \cdot \vec{v} = xx' + yy' + zz'$ en repère orthonormé ; $\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$ ; droite orthogonale à un plan $\iff$ orthogonale à deux droites sécantes du plan ; plan de vecteur normal $\vec{n}\,(a\,;b\,;c)$ : $ax + by + cz + d = 0$ ; projeté orthogonal $H$ de $M$ : $H \in \mathcal{P}$ et $\overrightarrow{MH}$ colinéaire à $\vec{n}$ ; distance de $M$ au plan $= MH$. Fiche de synthèse dans l’onglet Fiches !
+$\vec{u} \cdot \vec{v} = xx' + yy' + zz'$ en repère orthonormé ; $\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$ ; droite orthogonale à un plan $\iff$ orthogonale à deux droites sécantes du plan ; plan de vecteur normal $\vec{n}\,(a\,;b\,;c)$ : $ax + by + cz + d = 0$ ; projeté orthogonal $H$ de $M$ : $H \in \mathcal{P}$ et $\overrightarrow{MH}$ colinéaire à $\vec{n}$ ; distance de $M$ au plan $= MH$ ; volume d’un tétraèdre $= \frac{1}{3} \times$ aire de la base $\times$ hauteur. Fiche de synthèse dans l’onglet Fiches !
 :::

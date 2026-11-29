@@ -1,0 +1,67 @@
+Titre: Chercher toutes les combinaisons
+
+<!-- optitab:1 -->
+::: objectifs
+- Former un choix complet avec un élément de chaque catégorie.
+- Organiser les couples dans un tableau.
+- Lire et compléter un arbre pour trois catégories.
+- Compter sans oubli et sans doublon.
+:::
+
+## I. Qu’est-ce qu’un choix complet ?
+
+On prépare un sandwich avec un pain rond ou long, et une garniture : fromage, œuf ou tomate. Chaque sandwich contient exactement un pain et une garniture. « Pain rond et fromage » est un choix complet ; « pain rond » seul ne suffit pas.
+
+::: definition Une combinaison
+Une combinaison réunit les choix demandés, un dans chaque catégorie. Deux combinaisons sont différentes si au moins un de leurs choix change.
+:::
+
+## II. Organiser deux catégories dans un tableau
+
+On code les pains R et L ; les garnitures F, O et T. R‑F signifie « pain rond, fromage ». Garder d’abord le pain rond et l’associer à chacune des garnitures ; recommencer ensuite avec le pain long.
+
+[IMAGE_1]
+
+::: methode Une case, un couple
+Les lignes indiquent les pains ; les colonnes indiquent les garnitures. À leur croisement, écrire le couple correspondant. Chaque case donne un sandwich différent.
+:::
+
+[IMAGE_2]
+
+::: exemple Compter après avoir organisé
+Avec R : R‑F, R‑O, R‑T. Avec L : L‑F, L‑O, L‑T. Il y a 3 choix pour chacun des 2 pains : 2 × 3 = 6 sandwichs.
+:::
+
+::: attention Ne pas additionner les catégories
+2 pains et 3 garnitures ne donnent pas 5 sandwichs. On ne compte pas les aliments séparément : on forme tous les couples pain-garniture.
+:::
+
+## III. Organiser trois catégories dans un arbre
+
+Pour un costume, on choisit un chapeau : casquette C ou feutre F ; un haut : rouge R ou bleu B ; un pantalon : gris G ou noir N. Chaque costume contient un choix de chaque catégorie.
+
+[IMAGE_3]
+
+::: methode Un chemin, un choix complet
+Partir du départ. Choisir un chapeau, puis un haut, puis un pantalon. À chaque nouveau choix, dessiner toutes les possibilités de la catégorie suivante. Écrire le code du costume au bout du chemin.
+:::
+
+[IMAGE_4]
+
+::: exemple Lire et compter les chemins
+C‑R‑G décrit la casquette, le haut rouge et le pantalon gris. Pour un chapeau, les deux hauts permettent chacun deux pantalons : 2 × 2 = 4 costumes. Avec les deux chapeaux : 2 × 4 = 8 costumes.
+:::
+
+::: attention Garder le même ordre
+Un code sans pantalon décrit un costume incomplet. Un code avec deux pantalons ne respecte pas la règle. Dans chaque code, garder l’ordre chapeau, haut, pantalon.
+:::
+
+## IV. Vérifier que la recherche est complète
+
+::: retenir
+Fixer un premier choix. Parcourir tous les choix suivants dans le même ordre. Recommencer avec le premier choix suivant. Vérifier chaque case du tableau ou chaque chemin de l’arbre : aucun choix complet ne manque et aucun ne figure deux fois.
+:::
+
+::: conseil Quand on ajoute une option
+Ne pas recommencer au hasard. Chercher les nouveaux couples ou chemins que cette option permet, en gardant toutes les possibilités des autres catégories.
+:::

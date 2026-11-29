@@ -413,3 +413,152 @@ FIGURES["n3_entonnoir"] = _entonnoir(
 FIGURES["ex1340_simulation"] = _entonnoir(
     0.5, math.sqrt(7.75), [(10, 1.6), (100, 0.64), (10000, 0.5036)], -1.5, 2.4,
     [(-1, "-1"), (0, "0"), (0.5, "0{,}5"), (1, "1"), (2, "2")], r"$E(G) = 0{,}5$")
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def va_fleches():
+    valeurs = {1: -2, 2: 1, 3: -2, 4: 1, 5: -2, 6: 5}
+    ys = {-2: 1.9, 1: .45, 5: -1.0}
+    coul = {-2: "otOrange!85!black", 1: "otNavy", 5: "otGreenDark"}
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\draw[otNavy!60,line width=.8pt,rounded corners=10pt] (-.6,-2.25) rectangle (.6,3.05);",
+         r"\node[anchor=south,text=otNavy] at (0,3.1) {issues ($\Omega$)};",
+         r"\draw[otGreenDark!60,line width=.8pt,rounded corners=10pt] (3.6,-1.55) rectangle (4.8,2.45);",
+         r"\node[anchor=south,text=otGreenDark] at (4.2,2.5) {valeurs de $X$};"]
+    for i in range(1, 7):
+        y = 2.65 - (i - 1) * .9
+        v = valeurs[i]
+        s.append(r"\node[draw=otNavy,fill=otSky,rounded corners=2pt,minimum size=.5cm,inner sep=1pt] (o%d) at (0,%.2f) {$%d$};" % (i, y, i))
+        s.append(r"\draw[%s,line width=.8pt,-{Stealth[length=2mm]}] (o%d.east) -- (3.85,%.2f);" % (coul[v], i, ys[v]))
+    for v, y in ys.items():
+        s.append(r"\node[text=%s,fill=white,inner sep=2pt] at (4.2,%.2f) {$%d$};" % (coul[v], y, v))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (2.1,-2.35) {$X$ associe un nombre (le gain) à chaque issue :\\$\{X = -2\} = \{1\,;3\,;5\}$, $\{X = 1\} = \{2\,;4\}$, $\{X = 5\} = \{6\}$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_va_fleches"] = va_fleches()
+
+
+# ================================================================ reprise du 26/11 (programme 2026)
+# Questions flash, question 8 : loi de X lue sur un diagramme en bâtons ; E(X) = 1,1
+_FL = [(-1, Fraction(2, 10)), (0, Fraction(3, 10)), (2, Fraction(4, 10)), (5, Fraction(1, 10))]
+_FL_Y = [(0.1, "0{,}1"), (0.2, "0{,}2"), (0.3, "0{,}3"), (0.4, "0{,}4")]
+FIGURES["n161_flash_loi_e"] = batons(_FL, xmin=-2, xmax=6, ymax=0.6, largeur=7.0, xticks=list(range(-1, 6)), yticks=_FL_Y)
+FIGURES["n161_flash_loi_c"] = batons(
+    _FL, xmin=-2, xmax=6, ymax=0.6, largeur=7.0, xticks=list(range(-1, 6)), yticks=_FL_Y,
+    etiquettes={-1: "0{,}2", 0: "0{,}3", 2: "0{,}4", 5: "0{,}1"},
+    extra=r"""\draw[otGreenDark, line width=0.9pt, dash pattern=on 4pt off 2.5pt] (axis cs:1.1,0) -- (axis cs:1.1,0.5);
+\node[anchor=south, legendeV] at (axis cs:1.1,0.5) {$E(X) = 1{,}1$};""")
+
+
+# Corrigé 1334, partie B : lois des gains nets des tickets A et C, espérance et écart type (risque)
+def _ticket(nom, pts, decal, xmin, xmax, e, sigma_tex, s_val):
+    coords = " ".join(f"({x},{p})" for x, p, _ in pts)
+    # étiquette calée à gauche du bâton quand le pointillé de l'espérance passe juste à sa droite
+    noeuds = "\n".join(rf"\node[anchor={'south east' if x < e else 'south'}, font=\normalsize, inner sep=1.5pt, yshift=1pt, xshift={'4pt' if x < e else '0pt'}] at (axis cs:{x},{p}) {{${t}$}};"
+                       for x, p, t in pts)
+    return rf"""\begin{{axis}}[otLoi, at={{({decal}cm,0)}}, width=3.3cm, height=3.9cm, xmin={xmin}, xmax={xmax}, ymax=1.5,
+  xtick={{{",".join(str(x) for x, _, _ in pts)}}}, ytick={{0.5}}, yticklabels={{{{$0{{,}}5$}}}},
+  xlabel={{$n_i$}}, ylabel={{$P(N_{nom} = n_i)$}}]
+\addplot[ycomb, line width=8pt, otNavy!60] coordinates {{{coords}}};
+{noeuds}
+\draw[otGreenDark, line width=0.9pt, dash pattern=on 4pt off 2.5pt] (axis cs:{e},0) -- (axis cs:{e},1.2);
+\draw[otGreenDark, line width=0.9pt, {{Stealth[length=2mm]}}-{{Stealth[length=2mm]}}] (axis cs:{e - s_val:.4f},1.27) -- (axis cs:{e + s_val:.4f},1.27);
+\node[anchor=south, legendeV, yshift=1pt] at (axis cs:{e},1.27) {{{sigma_tex}}};
+\node[anchor=north, legende, yshift=-18pt] at (axis cs:{(xmin + xmax) / 2:.2f},0) {{Ticket ${nom}$}};
+\end{{axis}}"""
+
+
+FIGURES["n161_c1334_tickets"] = ("\\begin{tikzpicture}\n"
+    + _ticket("A", [(-2, 0.9, "0{,}9"), (8, 0.1, "0{,}1")], 0, -6, 11, -1, r"$\sigma = 3$", 3) + "\n"
+    + _ticket("C", [(-5, 0.85, "0{,}85"), (25, 0.15, "0{,}15")], 4.6, -14, 29, -0.5, r"$\sigma \approx 10{,}71$", 10.71)
+    + "\n\\end{tikzpicture}")
+
+
+# ---- reprise du 26/11 : tableaux à double entrée de deux dés en image (7 ou 8 colonnes, trop larges en Markdown)
+def _grille_des(f, somme=False, c=0.62, h=0.5):
+    """Tableau 6 × 6 : en-têtes « Dé 1 » (lignes) et « Dé 2 » (colonnes), valeurs f(i, j) ; colonne Somme facultative."""
+    cs = 1.4 if somme else 0          # colonne « Somme » plus large que les autres
+    s = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    l0 = 1.6
+    larg = l0 + 6 * c + cs
+    haut = 7 * h
+    s.append(rf"\fill[otSky!45] (0,{haut - h:.3f}) rectangle ({larg:.3f},{haut:.3f});")
+    s.append(rf"\fill[otSky!45] (0,0) rectangle ({l0:.3f},{haut - h:.3f});")
+    for i in range(8):
+        y = i * h
+        s.append(rf"\draw[{'otNavy, line width=0.8pt' if i in (0, 6, 7) else 'otRule, line width=0.4pt'}] (0,{y:.3f}) -- ({larg:.3f},{y:.3f});")
+    s.append(rf"\draw[otNavy, line width=0.8pt] ({l0:.3f},0) -- ({l0:.3f},{haut:.3f});")
+    if somme:
+        s.append(rf"\draw[otNavy, line width=0.8pt] ({l0 + 6 * c:.3f},0) -- ({l0 + 6 * c:.3f},{haut:.3f});")
+    s.append(rf"\node[font=\otRegular\fontsize{{8}}{{9}}\selectfont, text=otInk] at ({l0 / 2:.3f},{haut - h / 2:.3f}) {{Dé 1 / Dé 2}};")
+    for j in range(6):
+        s.append(rf"\node[text=otNavy] at ({l0 + (j + 0.5) * c:.3f},{haut - h / 2:.3f}) {{${j + 1}$}};")
+    if somme:
+        s.append(rf"\node[font=\otRegular\fontsize{{8}}{{9}}\selectfont, text=otNavy] at ({l0 + 6 * c + cs / 2:.3f},{haut - h / 2:.3f}) {{Somme}};")
+    for i in range(6):
+        y = haut - (i + 1.5) * h
+        s.append(rf"\node[text=otNavy] at ({l0 / 2:.3f},{y:.3f}) {{${i + 1}$}};")
+        for j in range(6):
+            s.append(rf"\node[text=otInk] at ({l0 + (j + 0.5) * c:.3f},{y:.3f}) {{${f(i + 1, j + 1)}$}};")
+        if somme:
+            s.append(rf"\node[text=otGreenDark] at ({l0 + 6 * c + cs / 2:.3f},{y:.3f}) {{${sum(f(i + 1, j) for j in range(1, 7))}$}};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["c1332_ecarts"] = _grille_des(lambda a, b: abs(a - b))
+FIGURES["c1333_produits"] = _grille_des(lambda a, b: a * b, somme=True)
+
+
+
+# ================================================================ compléments du 27/11 (programme 2026)
+# Exercice 4935, question 6 : le jeu simulé au tableur (A : tirage, B : gain, D1 : moyenne des 1 000 gains)
+def feuille_tableur(corrige):
+    cols = [("", 0.0, 1.0), ("A", 1.0, 2.5), ("B", 2.5, 4.0), ("C", 4.0, 5.0), ("D", 5.0, 6.6)]
+    lignes = ["1", "2", "3", "4", r"$\vdots$", "1000"]
+    tirages = ["$7$", "$2$", "$4$", "$10$", r"$\vdots$", "$3$"]
+    gains = ["-1", "4", "1", "-1", r"$\vdots$", "1"]
+    haut = 4.4
+    h = 0.55
+    o = [r"\begin{tikzpicture}[font=\otRegular\fontsize{9}{10}\selectfont]"]
+    # barre de formule
+    formule = r"B1 : =SI(A1<=2;4;SI(A1<=5;1;-1))" if corrige else r"A1 : =ALEA.ENTRE.BORNES(1;10)"
+    o.append(rf"\draw[otMuted, line width=0.5pt, fill=otRule!25] (0,{haut + h + 0.25}) rectangle (6.6,{haut + 2 * h + 0.25});")
+    o.append(rf"\node[anchor=west, text=otInk] at (0.1,{haut + 1.5 * h + 0.25}) {{\ttfamily {formule.replace('<', '{<}')}}};")
+    # en-têtes de colonnes
+    for nom, x0, x1 in cols:
+        o.append(rf"\draw[otMuted, line width=0.5pt, fill=otRule!45] ({x0},{haut}) rectangle ({x1},{haut + h});")
+        if nom:
+            o.append(rf"\node[text=otMuted] at ({(x0 + x1) / 2},{haut + h / 2}) {{{nom}}};")
+    for i, nl in enumerate(lignes):
+        y1 = haut - i * h
+        y0 = y1 - h
+        for k, (nom, x0, x1) in enumerate(cols):
+            fond = "otRule!45" if k == 0 else "white"
+            o.append(rf"\draw[otMuted, line width=0.5pt, fill={fond}] ({x0},{y0}) rectangle ({x1},{y1});")
+        ym = (y0 + y1) / 2
+        o.append(rf"\node[text=otMuted] at (0.5,{ym}) {{{nl}}};")
+        o.append(rf"\node[text=otInk] at (1.75,{ym}) {{{tirages[i]}}};")
+        if corrige:
+            o.append(rf"\node[text=otInk] at (3.25,{ym}) {{{gains[i] if gains[i].startswith('$') else '$' + gains[i] + '$'}}};")
+        elif i == 0:
+            o.append(rf"\node[text=otOrange] at (3.25,{ym}) {{?}};")
+    ym1 = haut - h / 2
+    o.append(rf"\node[text={'otInk' if corrige else 'otOrange'}] at (5.8,{ym1}) {{{'$0{,}61$' if corrige else '?'}}};")
+    sel = (2.5, 4.0) if corrige else (1.0, 2.5)
+    o.append(rf"\draw[otGreenDark, line width=1.3pt] ({sel[0]},{haut - h}) rectangle ({sel[1]},{haut});")
+    bas = haut - len(lignes) * h
+    if corrige:
+        leg = (r"en B1, le gain ; D1 : {\ttfamily =MOYENNE(B1:B1000)}\\"
+               r"F9 refait les tirages : D1 change, mais reste proche de $0{,}6$")
+    else:
+        leg = r"colonne A : nombre tiré ; colonne B : gain\\D1 : moyenne des $1\,000$ gains"
+    o.append(rf"\node[anchor=north west, text=otInk, font=\otRegular\fontsize{{8.5}}{{10}}\selectfont, align=left] at (0,{bas - 0.12}) {{{leg}}};")
+    o.append(r"\end{tikzpicture}")
+    return "\n".join(o)
+
+
+FIGURES["n161_e4935_tableur"] = feuille_tableur(False)
+FIGURES["n161_c4935_tableur"] = feuille_tableur(True)

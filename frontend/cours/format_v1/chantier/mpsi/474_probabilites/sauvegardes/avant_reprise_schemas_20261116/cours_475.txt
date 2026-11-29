@@ -1,0 +1,1020 @@
+Titre: Probabilités
+
+<!-- optitab:1 -->
+::: objectifs
+Modéliser une expérience aléatoire par un univers fini et des variables aléatoires ; calculer des probabilités (probabilité uniforme, règles de calcul) ; conditionner avec méthode : probabilités composées, probabilités totales, formule de Bayes ; reconnaître et utiliser les lois usuelles (uniforme, Bernoulli, binomiale), les lois conjointes, marginales et conditionnelles ; exploiter l’indépendance d’événements et de variables aléatoires (lemme des coalitions) ; calculer espérances, variances et covariances ; contrôler l’écart à l’espérance (inégalités de Markov et de Bienaymé-Tchebychev) et comprendre la loi faible des grands nombres.
+:::
+
+::: prerequis
+Ensembles, parties, applications, indicatrices (chapitre « Raisonnement et vocabulaire ensembliste ») ; sommes finies et coefficients binomiaux (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; cardinaux, listes et combinaisons (chapitre « Dénombrement »).
+:::
+
+Le hasard intervient partout : jeux, sondages, tests médicaux, algorithmes, physique. Ce chapitre donne un cadre rigoureux pour en parler lorsque le nombre de résultats possibles est fini. Le fil est le suivant :
+- on décrit une expérience par un univers fini $\Omega$ et, surtout, par des **variables aléatoires**, c’est-à-dire des quantités qui dépendent du hasard (un résultat, un nombre de succès, un gain) ;
+- une **probabilité** attribue un poids à chaque événement ; le **conditionnement** met ces poids à jour lorsque l’on reçoit une information ;
+- la **loi** d’une variable aléatoire résume tout ce qu’il faut savoir d’elle ; l’**indépendance** permet de construire des modèles à partir de briques simples ;
+- l’**espérance** et la **variance** résument une loi par deux nombres : sa position et sa dispersion ;
+- enfin, les **inégalités de concentration** montrent que la moyenne de nombreuses expériences indépendantes est presque certaine : c’est la **loi faible des grands nombres**, qui justifie l’idée « une probabilité est une fréquence à long terme ».
+
+Dans tout le chapitre, les univers sont **finis**.
+
+## I. Univers, événements, variables aléatoires
+
+### 1. Modéliser une expérience aléatoire
+
+On lance trois fois une pièce. Un résultat de l’expérience est un triplet comme $(P, F, P)$ (pile, puis face, puis pile). L’ensemble de tous les résultats possibles est $\Omega = \{P, F\}^3$, qui a $2^3 = 8$ éléments.
+
+::: definition Univers, issue, événement
+On modélise une expérience aléatoire par un ensemble fini non vide $\Omega$, appelé **univers** ; ses éléments $\omega$ sont les **issues** (les résultats possibles). Un **événement** est une partie de $\Omega$ ; il est **réalisé** lorsque l’issue obtenue lui appartient. Un **événement élémentaire** est un singleton $\{\omega\}$.
+:::
+
+Le vocabulaire des ensembles se traduit directement :
+
+| Ensembles | Événements |
+|---|---|
+| $\Omega$ | événement certain |
+| $\varnothing$ | événement impossible |
+| $A \cup B$ | « $A$ ou $B$ » |
+| $A \cap B$ | « $A$ et $B$ » |
+| $\overline{A} = \Omega \setminus A$ | contraire de $A$ |
+| $A \subset B$ | $A$ implique $B$ |
+| $A \cap B = \varnothing$ | $A$ et $B$ incompatibles |
+
+Deux événements incompatibles sont aussi dits **disjoints** : ils ne peuvent pas être réalisés en même temps.
+
+::: definition Système complet d’événements
+Une famille $(A_1, \dots, A_n)$ d’événements est un **système complet d’événements** si ces événements sont deux à deux incompatibles et si leur réunion est $\Omega$ : toute issue réalise un et un seul des $A_i$. Par exemple, pour tout événement $A$, la famille $\big(A, \overline{A}\big)$ est un système complet.
+:::
+
+### 2. Variables aléatoires
+
+Dans l’exemple des trois lancers, on s’intéresse rarement au triplet lui-même, mais plutôt à un nombre qui en dépend, par exemple le nombre $S$ de piles obtenus. À chaque issue $\omega$, on associe un nombre $S(\omega)$ : $S$ est une **fonction** de l’issue.
+
+::: definition Variable aléatoire
+Une **variable aléatoire** sur $\Omega$, à valeurs dans un ensemble $E$, est une application $X : \Omega \to E$. Elle est dite **réelle** si $E \subset \mathbb{R}$. Pour une partie $A$ de $E$, on note
+$$(X \in A) = \{\omega \in \Omega \mid X(\omega) \in A\} :$$
+c’est l’image réciproque $X^{-1}(A)$, notée aussi $\{X \in A\}$. Pour $x \in E$, on note $(X = x)$ l’événement $(X \in \{x\})$ et, si $X$ est réelle, $(X \le x)$ l’événement « $X(\omega) \le x$ ».
+:::
+
+[IMAGE_1]
+
+::: exemple Trois lancers d’une pièce
+Notons $X_1$, $X_2$, $X_3$ les variables qui valent $1$ si le lancer correspondant donne pile et $0$ sinon, et $S = X_1 + X_2 + X_3$. L’événement « au moins deux piles » s’écrit $(S \ge 2)$ ; c’est la partie
+$$
+\begin{aligned}
+\{&(P, P, F), (P, F, P), \\
+&(F, P, P), (P, P, P)\}.
+\end{aligned}
+$$
+L’événement « le premier lancer donne pile et le nombre total de piles est impair » s’écrit $(X_1 = 1) \cap (S \in \{1, 3\})$.
+:::
+
+::: remarque L’univers, source d’aléa
+En pratique, on décrit une expérience par une famille de variables aléatoires $(X_1, \dots, X_n)$ (ici, les trois lancers), puis on écrit chaque événement utile à l’aide de ces variables. L’univers $\Omega$ sert seulement de réservoir de hasard, assez riche pour porter ces variables : son choix précis importe peu, et sa construction n’est pas un objectif du programme. C’est ce point de vue que l’on adopte dans tout le chapitre.
+:::
+
+::: methode Traduire un énoncé en événements
+Je nomme les variables aléatoires naturelles de l’expérience (les résultats successifs, un nombre de succès, un rang…), puis j’écris chaque phrase de l’énoncé comme un événement de la forme $(X \in A)$, en traduisant « et », « ou », « non » par l’intersection, la réunion et le contraire.
+:::
+
+## II. Espaces probabilisés finis
+
+### 1. Probabilité
+
+Une probabilité attribue à chaque événement un nombre entre $0$ et $1$ qui mesure ses chances de se réaliser, comme une fréquence idéale. Elle suit la même règle que les fréquences : si deux événements ne peuvent pas se produire ensemble, la fréquence de « l’un ou l’autre » est la somme de leurs fréquences.
+
+::: definition Probabilité, espace probabilisé fini
+Une **probabilité** sur $\Omega$ est une application $P : \mathcal{P}(\Omega) \to [0, 1]$ telle que :
+- $P(\Omega) = 1$ ;
+- pour tous événements $A$ et $B$ incompatibles, $P(A \cup B) = P(A) + P(B)$ (**additivité**).
+
+Le couple $(\Omega, P)$ est alors appelé un **espace probabilisé fini**.
+:::
+
+Par récurrence sur $n$, l’additivité s’étend à $n$ événements $A_1, \dots, A_n$ deux à deux incompatibles :
+$$P(A_1 \cup \cdots \cup A_n) = \sum_{i=1}^{n} P(A_i).$$
+En particulier, si $(A_1, \dots, A_n)$ est un système complet d’événements, alors $P(A_1) + \cdots + P(A_n) = 1$.
+
+::: propriete Règles de calcul
+Pour tous événements $A$ et $B$ :
+1. $P\big(\overline{A}\big) = 1 - P(A)$, et $P(\varnothing) = 0$ ;
+2. $P(A \setminus B) = P(A) - P(A \cap B)$ ;
+3. $P(A \cup B)$ vaut $P(A) + P(B) - P(A \cap B)$ ;
+4. **croissance** : si $A \subset B$, alors $P(A) \le P(B)$.
+:::
+
+::: demonstration
+Idée : découper en événements incompatibles, puis appliquer l’additivité, exactement comme pour les cardinaux au chapitre « Dénombrement ».
+1. $A$ et $\overline{A}$ sont incompatibles, de réunion $\Omega$ : $P(A) + P\big(\overline{A}\big) = P(\Omega) = 1$. Avec $A = \Omega$, on obtient $P(\varnothing) = 1 - 1 = 0$.
+2. $A$ est la réunion des événements incompatibles $A \setminus B$ et $A \cap B$, donc $P(A) = P(A \setminus B) + P(A \cap B)$.
+3. $A \cup B$ est la réunion des événements incompatibles $A$ et $B \setminus A$, donc $P(A \cup B) = P(A) + P(B \setminus A)$, et l’on conclut avec le point 2 appliqué à $B \setminus A$.
+4. Si $A \subset B$, alors $B \cap A = A$, et le point 2 donne $P(B) - P(A) = P(B \setminus A) \ge 0$.
+:::
+
+::: remarque
+La formule analogue pour la réunion de trois événements ou plus (formule du crible) est **hors programme** : on découpe en événements incompatibles, ou l’on passe au contraire.
+:::
+
+::: methode « Au moins un » : passer au contraire
+Le contraire de « au moins un… » est « aucun… », souvent bien plus simple à calculer :
+$$P(\text{au moins un}) = 1 - P(\text{aucun}).$$
+:::
+
+### 2. Distribution de probabilités
+
+Sur un univers fini, il suffit de connaître la probabilité de chaque issue : celle d’un événement s’obtient en additionnant les probabilités de ses issues.
+
+::: definition Distribution de probabilités
+Une **distribution de probabilités** sur un ensemble fini $E$ est une famille $(p_x)_{x \in E}$ de réels positifs de somme $1$.
+:::
+
+::: theoreme Une probabilité est déterminée par les événements élémentaires
+1. Si $P$ est une probabilité sur $\Omega$, la famille $\big(P(\{\omega\})\big)_{\omega \in \Omega}$ est une distribution de probabilités et, pour tout événement $A$,
+$$P(A) = \sum_{\omega \in A} P(\{\omega\}).$$
+2. Réciproquement, pour toute distribution de probabilités $(p_\omega)_{\omega \in \Omega}$, il existe une unique probabilité $P$ sur $\Omega$ telle que $P(\{\omega\}) = p_\omega$ pour tout $\omega \in \Omega$.
+:::
+
+À quoi sert ce théorème ? Pour définir une probabilité, il suffit de donner la probabilité de chaque issue, positive, avec une somme égale à $1$.
+
+::: demonstration
+Idée : un événement est la réunion disjointe de ses singletons.
+1. $A$ est la réunion des singletons $\{\omega\}$, $\omega \in A$, deux à deux incompatibles : l’additivité donne la formule. Ces nombres sont positifs et, pour $A = \Omega$, leur somme vaut $P(\Omega) = 1$.
+2. **Unicité** : d’après le point 1, une telle probabilité vérifie nécessairement $P(A) = \sum_{\omega \in A} p_\omega$ pour tout $A$. **Existence** : posons $P(A) = \sum_{\omega \in A} p_\omega$. C’est un réel de $[0, 1]$, car c’est une somme de réels positifs majorée par la somme totale, qui vaut $1$. On a $P(\Omega) = 1$ et, si $A \cap B = \varnothing$, la somme sur $A \cup B$ se coupe en une somme sur $A$ et une somme sur $B$ : $P$ est additive.
+:::
+
+::: exemple Un dé truqué
+On veut un dé dont chaque face $k \in \{1, \dots, 6\}$ sorte avec une probabilité proportionnelle à $k$ : $p_k = ck$. La condition $p_1 + \cdots + p_6 = 1$ s’écrit $21c = 1$, donc $p_k = \dfrac{k}{21}$. La probabilité d’obtenir un nombre pair vaut
+$$P(\{2, 4, 6\}) = \frac{2 + 4 + 6}{21} = \frac{4}{7}.$$
+:::
+
+### 3. Probabilité uniforme
+
+::: definition Probabilité uniforme
+La **probabilité uniforme** sur $\Omega$ donne la même probabilité $\dfrac{1}{|\Omega|}$ à chaque issue. Pour tout événement $A$, elle vaut
+$$P(A) = \sum_{\omega \in A} \frac{1}{|\Omega|} = \frac{|A|}{|\Omega|},$$
+c’est-à-dire « nombre de cas favorables sur nombre de cas possibles ».
+:::
+
+Les techniques du chapitre « Dénombrement » deviennent ainsi des techniques de calcul de probabilités. Pour trois lancers d’une pièce équilibrée, la probabilité uniforme sur $\{P, F\}^3$ est le modèle naturel, et $P(S \ge 2) = \dfrac{4}{8} = \dfrac{1}{2}$.
+
+::: attention Choisir un univers dont les issues sont équiprobables
+On étudie les familles de deux enfants, en supposant que chaque naissance donne une fille ou un garçon avec la probabilité $\dfrac{1}{2}$. Les trois compositions « deux filles », « deux garçons », « une fille et un garçon » ne sont **pas** équiprobables. Le bon modèle est l’univers $\{F, G\}^2$ des couples (aîné, cadet), muni de la probabilité uniforme : la composition « une fille et un garçon » correspond aux deux issues $(F, G)$ et $(G, F)$ ; sa probabilité est $\dfrac{1}{2}$, et non $\dfrac{1}{3}$.
+:::
+
+## III. Probabilités conditionnelles
+
+### 1. Définition
+
+Reprenons les trois lancers d’une pièce équilibrée. On apprend que le premier lancer a donné pile : il ne reste que $4$ issues possibles, $(P, P, P)$, $(P, P, F)$, $(P, F, P)$ et $(P, F, F)$, et trois d’entre elles réalisent « au moins deux piles ». Sachant que le premier lancer donne pile, la probabilité d’obtenir au moins deux piles est donc $\dfrac{3}{4}$, c’est-à-dire
+$$\frac{P\big((S \ge 2) \cap (X_1 = 1)\big)}{P(X_1 = 1)} = \frac{3/8}{1/2}.$$
+
+::: definition Probabilité conditionnelle
+Soit $B$ un événement tel que $P(B) \gt 0$. La **probabilité de $A$ sachant $B$** est
+$$P(A \mid B) = P_B(A) = \frac{P(A \cap B)}{P(B)}.$$
+:::
+
+::: theoreme $P_B$ est une probabilité
+Si $P(B) \gt 0$, l’application $P_B : A \mapsto P(A \mid B)$ est une probabilité sur $\Omega$.
+:::
+
+À quoi sert ce théorème ? Toutes les règles de calcul s’appliquent aux probabilités conditionnelles : par exemple, $P\big(\overline{A} \mid B\big) = 1 - P(A \mid B)$.
+
+::: demonstration
+Pour tout événement $A$, on a $A \cap B \subset B$, donc $0 \le P(A \cap B) \le P(B)$ par croissance, et $P_B(A) \in [0, 1]$. Ensuite, $P_B(\Omega) = \dfrac{P(B)}{P(B)} = 1$. Enfin, si $A$ et $A'$ sont incompatibles, $A \cap B$ et $A' \cap B$ le sont aussi, et $(A \cup A') \cap B$ est leur réunion : l’additivité de $P$ donne $P_B(A \cup A') = P_B(A) + P_B(A')$.
+:::
+
+En multipliant par $P(B)$, on obtient $P(A \cap B) = P(A \mid B)\,P(B)$. Lorsque $P(B) = 0$, $P(A \mid B)$ n’est pas défini, mais on **convient** que $P(A \mid B)\,P(B) = 0$. Avec cette convention, l’égalité $P(A \cap B) = P(A \mid B)\,P(B)$ reste vraie, puisque $0 \le P(A \cap B) \le P(B) = 0$.
+
+::: attention Ne pas inverser le conditionnement
+$P(A \mid B)$ et $P(B \mid A)$ sont deux nombres différents. La probabilité qu’un basketteur professionnel mesure plus de $1{,}90$ m est grande ; la probabilité qu’une personne de plus de $1{,}90$ m soit un basketteur professionnel est minuscule.
+:::
+
+### 2. Formule des probabilités composées
+
+Un concours comporte trois épreuves éliminatoires successives. On note $E_k$ l’événement « le candidat réussit l’épreuve $k$ ». Un candidat réussit la première épreuve avec la probabilité $0{,}8$ ; s’il l’a réussie, il réussit la deuxième avec la probabilité $0{,}6$ ; s’il a réussi les deux premières, il réussit la troisième avec la probabilité $0{,}9$. Être admis, c’est réussir les trois épreuves :
+$$
+\begin{aligned}
+P(E_1 \cap E_2 \cap E_3) &= 0{,}8 \times 0{,}6 \times 0{,}9 \\
+&= 0{,}432.
+\end{aligned}
+$$
+
+[IMAGE_2]
+
+::: theoreme Formule des probabilités composées
+Soient $A_1, \dots, A_n$ des événements ($n \ge 2$) tels que $P(A_1 \cap \cdots \cap A_{n-1}) \gt 0$. Alors
+$$
+\begin{aligned}
+&P(A_1 \cap A_2 \cap \cdots \cap A_n) \\
+&= P(A_1)\,P(A_2 \mid A_1) \times \cdots \\
+&\quad \times P(A_n \mid A_1 \cap \cdots \cap A_{n-1}).
+\end{aligned}
+$$
+Pour trois événements :
+$$
+\begin{aligned}
+&P(A_1 \cap A_2 \cap A_3) \\
+&= P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2).
+\end{aligned}
+$$
+:::
+
+À quoi sert cette formule ? À calculer la probabilité qu’une **suite d’étapes** se réalise entièrement, lorsque l’on connaît la probabilité de chaque étape **sachant les précédentes**.
+
+::: demonstration
+Idée : écrire chaque intersection comme « la précédente, et une étape de plus ». Notons $B_k = A_1 \cap \cdots \cap A_k$. Par croissance, $P(B_k) \ge P(B_{n-1}) \gt 0$ pour tout $k \le n - 1$ : les probabilités conditionnelles de la formule sont bien définies. Pour $2 \le k \le n$, on a $B_k = A_k \cap B_{k-1}$, donc
+$$P(B_k) = P(A_k \mid B_{k-1})\,P(B_{k-1}).$$
+On applique cette égalité pour $k = n$, puis on remplace $P(B_{n-1})$ grâce à la même égalité pour $k = n - 1$, et ainsi de suite jusqu’à $k = 2$ (c’est une récurrence sur $n$). On obtient
+$$P(B_n) = P(B_1) \prod_{k=2}^{n} P(A_k \mid B_{k-1}),$$
+avec $P(B_1) = P(A_1)$ : c’est la formule annoncée.
+:::
+
+Sur un **arbre pondéré**, chaque branche porte la probabilité de l’événement qu’elle atteint, sachant tout ce qui précède sur le chemin : la formule des probabilités composées dit qu’**on multiplie le long d’un chemin**.
+
+### 3. Formule des probabilités totales
+
+Une maladie touche $1\,\%$ d’une population. Un test de dépistage est positif chez $99\,\%$ des malades, mais aussi chez $2\,\%$ des personnes saines (ce sont les « faux positifs »). On choisit une personne au hasard ; on note $M$ l’événement « elle est malade » et $T$ l’événement « son test est positif ». Un test positif peut provenir de deux causes, la maladie ou un faux positif : on additionne les deux chemins de l’arbre qui mènent à $T$.
+
+[IMAGE_3]
+
+::: theoreme Formule des probabilités totales
+Soit $(A_1, \dots, A_n)$ un système complet d’événements. Pour tout événement $B$,
+$$P(B) = \sum_{i=1}^{n} P(B \mid A_i)\,P(A_i),$$
+avec la convention $P(B \mid A_i)\,P(A_i) = 0$ si $P(A_i) = 0$. En particulier :
+$$
+\begin{aligned}
+P(B) &= P(B \mid A)\,P(A) \\
+&\quad + P\big(B \mid \overline{A}\big)\,P\big(\overline{A}\big).
+\end{aligned}
+$$
+:::
+
+À quoi sert cette formule ? À calculer la probabilité d’un événement qui peut se produire **de plusieurs façons**, en distinguant les cas selon un système complet.
+
+::: demonstration
+Idée : couper $B$ selon les cas. Les événements $B \cap A_1, \dots, B \cap A_n$ sont deux à deux incompatibles, et leur réunion est $B \cap \Omega = B$. Par additivité,
+$$
+\begin{aligned}
+P(B) &= \sum_{i=1}^{n} P(B \cap A_i) \\
+&= \sum_{i=1}^{n} P(B \mid A_i)\,P(A_i).
+\end{aligned}
+$$
+:::
+
+Pour le dépistage, avec le système complet $\big(M, \overline{M}\big)$ :
+$$
+\begin{aligned}
+P(T) &= 0{,}99 \times 0{,}01 + 0{,}02 \times 0{,}99 \\
+&= 0{,}0099 + 0{,}0198 \\
+&= 0{,}0297.
+\end{aligned}
+$$
+
+### 4. Formule de Bayes
+
+Une personne a un test positif : quelle est la probabilité qu’elle soit malade ? L’énoncé donne $P(T \mid M)$, mais on demande $P(M \mid T)$ : il faut « remonter » du résultat observé (le test) à sa cause possible (la maladie).
+
+::: theoreme Formule de Bayes
+1. Si $P(A) \gt 0$ et $P(B) \gt 0$, alors
+$$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}.$$
+2. Si $(A_1, \dots, A_n)$ est un système complet d’événements et si $P(B) \gt 0$, alors, pour tout $j$,
+$$P(A_j \mid B) = \frac{P(B \mid A_j)\,P(A_j)}{\displaystyle\sum_{i=1}^{n} P(B \mid A_i)\,P(A_i)}.$$
+:::
+
+::: demonstration
+On écrit $P(A \cap B)$ de deux façons : c’est $P(A \mid B)\,P(B)$, et c’est aussi $P(B \mid A)\,P(A)$. On égale ces deux expressions, puis on divise par $P(B)$. Pour le point 2, on applique le point 1 à $A = A_j$ (si $P(A_j) = 0$, les deux membres sont nuls), et l’on écrit le dénominateur avec la formule des probabilités totales.
+:::
+
+Pour le dépistage :
+$$P(M \mid T) = \frac{0{,}0099}{0{,}0297} = \frac{1}{3}.$$
+Seul un test positif sur trois correspond à une personne malade ! La maladie est rare : les personnes saines sont $99$ fois plus nombreuses que les malades, et leurs faux positifs ($0{,}0198$) sont deux fois plus fréquents que les vrais positifs ($0{,}0099$).
+
+::: attention
+Confondre $P(M \mid T) = \dfrac{1}{3}$ et $P(T \mid M) = 0{,}99$ est l’erreur classique. Un test très fiable peut donner beaucoup de faux positifs lorsque la maladie est rare.
+:::
+
+### 5. Composées, totales ou Bayes : choisir la bonne formule
+
+[IMAGE_4]
+
+::: methode Choisir la bonne formule
+1. Je nomme les événements et je repère l’**ordre** des étapes de l’expérience ; je dessine l’arbre pondéré : chaque branche porte une probabilité conditionnelle sachant tout ce qui précède.
+2. On demande que **plusieurs étapes se réalisent toutes** (une intersection) : **probabilités composées** ; je multiplie le long du chemin.
+3. On demande la probabilité d’un **résultat final** qui peut se produire de plusieurs façons : **probabilités totales**, avec le système complet formé par les étapes intermédiaires ; j’additionne les chemins qui mènent à ce résultat.
+4. On demande la probabilité d’une **étape antérieure sachant le résultat observé** (dans l’ordre inverse de l’arbre) : **formule de Bayes** ; je divise le chemin qui m’intéresse par la somme des chemins qui mènent au résultat observé.
+:::
+
+## IV. Loi d’une variable aléatoire
+
+### 1. Loi
+
+Pour étudier le nombre $S$ de piles en trois lancers d’une pièce équilibrée, on n’a pas besoin des $8$ issues : il suffit de connaître les nombres $P(S = 0) = \dfrac{1}{8}$, $P(S = 1) = \dfrac{3}{8}$, $P(S = 2) = \dfrac{3}{8}$ et $P(S = 3) = \dfrac{1}{8}$. Ces nombres forment la **loi** de $S$.
+
+::: definition Loi d’une variable aléatoire
+Soit $X : \Omega \to E$ une variable aléatoire. L’application $P_X : A \mapsto P(X \in A)$, définie sur l’ensemble des parties de $X(\Omega)$, est une probabilité sur $X(\Omega)$, appelée la **loi** de $X$. Elle est déterminée par la distribution de probabilités $\big(P(X = x)\big)_{x \in X(\Omega)}$ : **donner la loi de $X$, c’est donner $X(\Omega)$ et les probabilités $P(X = x)$**.
+:::
+
+::: demonstration
+On a $P_X\big(X(\Omega)\big) = P(\Omega) = 1$. Si $A$ et $B$ sont des parties disjointes de $X(\Omega)$, les événements $(X \in A)$ et $(X \in B)$ sont incompatibles, de réunion $(X \in A \cup B)$ : $P_X$ est additive. Les événements $(X = x)$, pour $x \in X(\Omega)$, forment un système complet d’événements, donc $\displaystyle\sum_{x \in X(\Omega)} P(X = x) = 1$ et $P(X \in A) = \displaystyle\sum_{x \in A} P(X = x)$.
+:::
+
+::: definition Même loi
+Deux variables aléatoires $X$ et $Y$ à valeurs dans un même ensemble $E$ ont **la même loi**, ce que l’on note $X \sim Y$, si $P_X = P_Y$, c’est-à-dire si $P(X = x) = P(Y = x)$ pour tout $x \in E$.
+:::
+
+::: exemple Même loi, mais variables différentes
+Dans les trois lancers d’une pièce équilibrée, le nombre de faces $F = 3 - S$ a la même loi que $S$ : par symétrie entre pile et face, $P(F = k) = P(S = k)$ pour tout $k$. Pourtant $F \ne S$ : on a même $F(\omega) \ne S(\omega)$ pour toute issue, puisque $F + S = 3$ est impair. Avoir la même loi ne signifie pas être égales.
+:::
+
+### 2. La variable $f(X)$
+
+Si $X$ est une variable aléatoire à valeurs dans $E$ et $f$ une application définie sur $E$, la composée $f \circ X$ est une variable aléatoire, notée $f(X)$ : par exemple $X^2$, $|X|$ ou $\max(X, 2)$.
+
+::: propriete Loi de $f(X)$
+Pour tout $y \in f\big(X(\Omega)\big)$ :
+$$P\big(f(X) = y\big) = \sum_{\substack{x \in X(\Omega) \\ f(x) = y}} P(X = x).$$
+La loi de $f(X)$ ne dépend donc que de la loi de $X$ : **si $X \sim Y$, alors $f(X) \sim f(Y)$**.
+:::
+
+::: demonstration
+L’événement $\big(f(X) = y\big)$ est la réunion des événements $(X = x)$, pour les $x \in X(\Omega)$ tels que $f(x) = y$, et ces événements sont deux à deux incompatibles.
+:::
+
+::: exemple
+Si $X$ suit la loi uniforme sur $\{-2, -1, 0, 1, 2\}$, la variable $X^2$ prend les valeurs $0$, $1$ et $4$, avec $P(X^2 = 0) = \dfrac{1}{5}$, $P(X^2 = 1)$, qui vaut $P(X = -1) + P(X = 1) = \dfrac{2}{5}$, et $P(X^2 = 4) = \dfrac{2}{5}$.
+:::
+
+### 3. Lois usuelles
+
+::: definition Loi uniforme
+Soit $E$ un ensemble fini non vide. Une variable aléatoire $X$ suit la **loi uniforme** sur $E$, ce que l’on note $X \sim \mathcal{U}(E)$, si
+$$P(X = x) = \frac{1}{|E|} \quad \text{pour tout } x \in E.$$
+:::
+
+Le résultat d’un dé équilibré suit la loi uniforme sur $\{1, \dots, 6\}$.
+
+::: definition Loi de Bernoulli
+Soit $p \in [0, 1]$. Une variable aléatoire $X$ suit la **loi de Bernoulli** de paramètre $p$, ce que l’on note $X \sim \mathcal{B}(p)$, si $X$ est à valeurs dans $\{0, 1\}$, avec $P(X = 1) = p$ et $P(X = 0) = 1 - p$.
+:::
+
+On interprète $X = 1$ comme le **succès** d’une expérience, et $X = 0$ comme son échec. Pour tout événement $A$, l’indicatrice $\mathbf{1}_A$ suit la loi de Bernoulli de paramètre $P(A)$ : toute expérience à deux résultats se code par une variable de Bernoulli.
+
+::: definition Loi binomiale
+Soient $n \in \mathbb{N}$ et $p \in [0, 1]$. Une variable aléatoire $X$ suit la **loi binomiale** de paramètres $n$ et $p$, ce que l’on note $X \sim \mathcal{B}(n, p)$, si $X$ est à valeurs dans $\{0, \dots, n\}$, avec
+$$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$$
+pour tout $k \in \{0, \dots, n\}$.
+:::
+
+C’est bien une distribution de probabilités : les termes sont positifs et, d’après la formule du binôme, leur somme vaut $\big(p + (1 - p)\big)^n = 1$. On verra (partie V) que c’est la loi du **nombre de succès** lors de $n$ expériences indépendantes ayant chacune la probabilité $p$ de succès. Par exemple, le nombre $S$ de piles en trois lancers d’une pièce équilibrée suit la loi $\mathcal{B}\left(3, \dfrac{1}{2}\right)$.
+
+[IMAGE_5]
+
+### 4. Loi conditionnelle
+
+::: definition Loi conditionnelle sachant un événement
+Soient $X$ une variable aléatoire et $A$ un événement tel que $P(A) \gt 0$. La **loi conditionnelle de $X$ sachant $A$** est la loi de $X$ pour la probabilité $P_A$ : elle est donnée par les nombres $P(X = x \mid A)$, pour $x \in X(\Omega)$.
+:::
+
+::: exemple
+Pour trois lancers d’une pièce équilibrée, cherchons la loi de $S$ sachant $(X_1 = 1)$. Comme $P(X_1 = 1) = \dfrac{1}{2}$ :
+- $P(S = 1 \mid X_1 = 1) = \dfrac{1/8}{1/2} = \dfrac{1}{4}$, car seule l’issue $(P, F, F)$ convient ;
+- $P(S = 2 \mid X_1 = 1) = \dfrac{2/8}{1/2} = \dfrac{1}{2}$ ;
+- $P(S = 3 \mid X_1 = 1) = \dfrac{1}{4}$, et $P(S = 0 \mid X_1 = 1) = 0$.
+
+Sachant que le premier lancer donne pile, $S - 1$ compte les piles des deux autres lancers.
+:::
+
+### 5. Couples de variables aléatoires
+
+Pour étudier deux variables aléatoires ensemble (deux résultats successifs, la taille et la masse d’une personne…), on considère le **couple** $(X, Y)$ : c’est la variable aléatoire $\omega \mapsto \big(X(\omega), Y(\omega)\big)$, à valeurs dans un produit cartésien.
+
+::: definition Loi conjointe, lois marginales
+Soient $X$ et $Y$ deux variables aléatoires sur $\Omega$. La **loi conjointe** de $X$ et $Y$ est la loi du couple $(X, Y)$ ; elle est donnée par les nombres
+$$
+\begin{aligned}
+&P(X = x, Y = y) \\
+&= P\big((X = x) \cap (Y = y)\big),
+\end{aligned}
+$$
+pour $x \in X(\Omega)$ et $y \in Y(\Omega)$. Les lois de $X$ et de $Y$ sont appelées les **lois marginales** du couple.
+:::
+
+::: propriete Des lois conjointes aux lois marginales
+Pour tout $x \in X(\Omega)$ :
+$$P(X = x) = \sum_{y \in Y(\Omega)} P(X = x, Y = y),$$
+et de même, pour tout $y \in Y(\Omega)$, $P(Y = y)$ est la somme des $P(X = x, Y = y)$ pour $x \in X(\Omega)$.
+:::
+
+::: demonstration
+Les événements $(Y = y)$, pour $y \in Y(\Omega)$, forment un système complet d’événements ; on applique l’additivité (ou la formule des probabilités totales) à l’événement $(X = x)$.
+:::
+
+::: exemple Un tableau de loi conjointe
+On lance deux fois une pièce équilibrée ; $X$ est le nombre de piles, et $Y$ vaut $1$ si les deux lancers donnent le même côté, $0$ sinon. Les quatre issues sont équiprobables : $(F, F)$ donne $X = 0$ et $Y = 1$ ; $(P, F)$ et $(F, P)$ donnent $X = 1$ et $Y = 0$ ; $(P, P)$ donne $X = 2$ et $Y = 1$. On range la loi conjointe dans un tableau ; les lois marginales s’obtiennent en sommant les lignes et les colonnes.
+:::
+
+[IMAGE_6]
+
+::: attention Les lois marginales ne déterminent pas la loi conjointe
+Avec deux lancers d’une pièce équilibrée, notons $X_1$ et $X_2$ les indicatrices de pile au premier et au second lancer. Les couples $(X_1, X_2)$ et $(X_1, X_1)$ ont les mêmes lois marginales (toutes de Bernoulli de paramètre $\dfrac{1}{2}$), mais pas la même loi conjointe : $P(X_1 = 1, X_2 = 0) = \dfrac{1}{4}$, alors que $P(X_1 = 1, X_1 = 0) = 0$. La loi conjointe contient plus d’information : elle dit **comment les variables sont liées**.
+:::
+
+Plus généralement, la loi d’un $n$-uplet $(X_1, \dots, X_n)$ de variables aléatoires est donnée par les nombres $P(X_1 = x_1, \dots, X_n = x_n)$ ; on en déduit la loi de chaque $X_i$ en sommant sur les valeurs des autres variables.
+
+## V. Indépendance
+
+### 1. Deux événements indépendants
+
+Dans les trois lancers d’une pièce équilibrée, savoir que le premier lancer donne pile ne change pas la probabilité que le deuxième donne pile :
+$$
+\begin{aligned}
+P(X_2 = 1 \mid X_1 = 1) &= \frac{2/8}{4/8} = \frac{1}{2} \\
+&= P(X_2 = 1).
+\end{aligned}
+$$
+L’information « $X_1 = 1$ » n’apprend rien sur $X_2$.
+
+::: definition Événements indépendants
+Deux événements $A$ et $B$ sont **indépendants** si $P(A \cap B) = P(A)\,P(B)$. Lorsque $P(B) \gt 0$, cela équivaut à $P(A \mid B) = P(A)$ : savoir que $B$ est réalisé ne change pas la probabilité de $A$.
+:::
+
+::: propriete Indépendance et contraire
+Si $A$ et $B$ sont indépendants, alors $A$ et $\overline{B}$ le sont aussi ; il en est donc de même de $\overline{A}$ et $B$, et de $\overline{A}$ et $\overline{B}$.
+:::
+
+::: demonstration
+$$
+\begin{aligned}
+P\big(A \cap \overline{B}\big) &= P(A) - P(A \cap B) \\
+&= P(A) - P(A)\,P(B) \\
+&= P(A)\big(1 - P(B)\big) \\
+&= P(A)\,P\big(\overline{B}\big).
+\end{aligned}
+$$
+On applique ensuite ce résultat en échangeant les rôles de $A$ et $B$.
+:::
+
+::: attention Indépendants n’est pas incompatibles
+Deux événements incompatibles de probabilités non nulles ne sont **jamais** indépendants : $P(A \cap B) = 0$, alors que $P(A)\,P(B) \gt 0$. Savoir que $A$ est réalisé apprend même que $B$ ne l’est pas ! L’indépendance dépend de la probabilité $P$ : elle se vérifie par le calcul.
+:::
+
+### 2. Famille d’événements indépendants
+
+::: definition Indépendance mutuelle, indépendance deux à deux
+Des événements $A_1, \dots, A_n$ sont **(mutuellement) indépendants** si, pour toute partie $I$ de $\{1, \dots, n\}$ ayant au moins deux éléments,
+$$P\Big(\bigcap_{i \in I} A_i\Big) = \prod_{i \in I} P(A_i).$$
+Ils sont **deux à deux indépendants** si $A_i$ et $A_j$ sont indépendants pour tous $i \ne j$.
+:::
+
+L’indépendance mutuelle entraîne l’indépendance deux à deux (on prend $I = \{i, j\}$). La réciproque est fausse.
+
+::: exemple Indépendants deux à deux, mais pas mutuellement
+On lance deux fois une pièce équilibrée : $\Omega = \{P, F\}^2$, muni de la probabilité uniforme. Soient $A$ « le premier lancer donne pile », $B$ « le second lancer donne pile » et $C$ « les deux lancers donnent le même côté ». Alors $P(A) = P(B) = P(C) = \dfrac{1}{2}$, et chacune des intersections $A \cap B$, $A \cap C$, $B \cap C$ est l’événement $\{(P, P)\}$, de probabilité $\dfrac{1}{4} = \dfrac{1}{2} \times \dfrac{1}{2}$ : les trois événements sont deux à deux indépendants. Mais
+$$
+\begin{aligned}
+P(A \cap B \cap C) &= \frac{1}{4}, \\
+P(A)\,P(B)\,P(C) &= \frac{1}{8} :
+\end{aligned}
+$$
+ils ne sont pas mutuellement indépendants. Savoir que $A$ et $B$ sont réalisés rend $C$ certain.
+:::
+
+[IMAGE_7]
+
+::: propriete Contraires dans une famille indépendante
+Si $A_1, \dots, A_n$ sont indépendants, la famille obtenue en remplaçant certains des $A_i$ par leurs contraires est encore une famille d’événements indépendants.
+:::
+
+::: demonstration
+Idée : remplacer un seul événement, puis recommencer. Remplaçons $A_1$ par $\overline{A_1}$. Soit $I$ une partie de $\{1, \dots, n\}$ contenant $1$ et au moins un autre indice, et $B$ l’intersection des $A_i$ pour $i \in I \setminus \{1\}$. Comme dans la propriété précédente,
+$$
+\begin{aligned}
+P\big(\overline{A_1} \cap B\big) &= P(B) - P(A_1 \cap B) \\
+&= \big(1 - P(A_1)\big) P(B) \\
+&= P\big(\overline{A_1}\big) \prod_{i \in I \setminus \{1\}} P(A_i),
+\end{aligned}
+$$
+car $P(B)$ et $P(A_1 \cap B)$ sont des produits, par indépendance. Les intersections qui ne contiennent pas l’indice $1$ sont inchangées. On remplace ensuite les autres événements un par un.
+:::
+
+### 3. Variables aléatoires indépendantes
+
+::: definition Deux variables aléatoires indépendantes
+Deux variables aléatoires $X$ et $Y$ sur $\Omega$ sont **indépendantes**, ce que l’on note $X \perp\!\!\!\perp Y$, si, pour toute partie $A$ de $X(\Omega)$ et toute partie $B$ de $Y(\Omega)$, les événements $(X \in A)$ et $(Y \in B)$ sont indépendants :
+$$
+\begin{aligned}
+&P(X \in A, Y \in B) \\
+&= P(X \in A)\,P(Y \in B).
+\end{aligned}
+$$
+:::
+
+::: theoreme Indépendance et loi conjointe
+$X \perp\!\!\!\perp Y$ si et seulement si, pour tous $x \in X(\Omega)$ et $y \in Y(\Omega)$,
+$$
+\begin{aligned}
+&P(X = x, Y = y) \\
+&= P(X = x)\,P(Y = y).
+\end{aligned}
+$$
+:::
+
+À quoi sert ce théorème ? Pour prouver l’indépendance, il suffit de vérifier la formule sur les **valeurs** ; dans le tableau de la loi conjointe, chaque case doit être le produit de sa marge de ligne et de sa marge de colonne.
+
+::: demonstration
+Le sens direct s’obtient avec $A = \{x\}$ et $B = \{y\}$. Réciproquement, l’événement $(X \in A) \cap (Y \in B)$ est la réunion des événements deux à deux incompatibles $(X = x) \cap (Y = y)$, pour $x \in A$ et $y \in B$ ; donc
+$$
+\begin{aligned}
+&P(X \in A, Y \in B) \\
+&= \sum_{x \in A} \sum_{y \in B} P(X = x)\,P(Y = y) \\
+&= \sum_{x \in A} P(X = x) \sum_{y \in B} P(Y = y) \\
+&= P(X \in A)\,P(Y \in B).
+\end{aligned}
+$$
+:::
+
+Dans le tableau de l’exemple des deux lancers (partie IV), $X$ et $Y$ ne sont pas indépendantes : $P(X = 0, Y = 0) = 0$, alors que $P(X = 0)\,P(Y = 0) = \dfrac{1}{8}$.
+
+::: definition Famille de variables aléatoires indépendantes
+Des variables aléatoires $X_1, \dots, X_n$ sont **(mutuellement) indépendantes** si, pour toutes parties $A_1 \subset X_1(\Omega), \dots, A_n \subset X_n(\Omega)$, les événements $(X_1 \in A_1), \dots, (X_n \in A_n)$ sont mutuellement indépendants. Comme pour deux variables, cela équivaut à : pour tous $x_1, \dots, x_n$,
+$$
+\begin{aligned}
+&P(X_1 = x_1, \dots, X_n = x_n) \\
+&= P(X_1 = x_1) \cdots P(X_n = x_n).
+\end{aligned}
+$$
+:::
+
+::: remarque Modéliser $n$ expériences indépendantes
+Pour $n$ expériences qui n’ont aucune influence les unes sur les autres (lancers successifs, personnes interrogées indépendamment…), on utilise des variables $X_1, \dots, X_n$ indépendantes, $X_i$ décrivant le résultat de la $i$-ième expérience. Pour trois lancers d’une pièce équilibrée, $X_1$, $X_2$, $X_3$ sont indépendantes : chaque issue a la probabilité $\dfrac{1}{8} = \left(\dfrac{1}{2}\right)^3$.
+:::
+
+### 4. Le lemme des coalitions
+
+::: propriete Fonctions de variables indépendantes
+Si $X \perp\!\!\!\perp Y$, alors $f(X) \perp\!\!\!\perp g(Y)$ pour toutes fonctions $f$ et $g$.
+:::
+
+::: demonstration
+Pour toute partie $A$ des valeurs de $f(X)$, l’événement $\big(f(X) \in A\big)$ s’écrit $(X \in A')$, où $A'$ est l’ensemble des $x \in X(\Omega)$ tels que $f(x) \in A$ ; de même, $\big(g(Y) \in B\big) = (Y \in B')$. Ces deux événements sont indépendants, car $X \perp\!\!\!\perp Y$.
+:::
+
+::: theoreme Lemme des coalitions
+Soient $X_1, \dots, X_n$ des variables aléatoires indépendantes et $1 \le m \lt n$. Pour toutes fonctions $f$ et $g$, les variables $f(X_1, \dots, X_m)$ et $g(X_{m+1}, \dots, X_n)$ sont indépendantes. Plus généralement, des fonctions de **paquets disjoints** de variables indépendantes sont indépendantes.
+:::
+
+À quoi sert ce lemme ? À obtenir l’indépendance de variables **construites** à partir de variables indépendantes, sans aucun calcul : il suffit qu’elles n’utilisent pas les mêmes variables.
+
+::: demonstration Idée
+Notons $U = (X_1, \dots, X_m)$ et $V = (X_{m+1}, \dots, X_n)$. Pour $u = (x_1, \dots, x_m)$ et $v = (x_{m+1}, \dots, x_n)$, l’indépendance donne $P(U = u, V = v) = \prod_{i=1}^{n} P(X_i = x_i)$, et aussi $P(U = u) = \prod_{i=1}^{m} P(X_i = x_i)$ (sous-famille des $m$ premiers événements), de même pour $V$. Donc $P(U = u, V = v)$ est le produit de $P(U = u)$ et de $P(V = v)$ : $U \perp\!\!\!\perp V$, et l’on applique la propriété précédente à $f(U)$ et $g(V)$. Le cas de plus de deux paquets se traite de la même façon (admis).
+:::
+
+::: exemple
+Dans trois lancers indépendants, $X_1 + X_2$ et $X_3$ sont indépendantes, de même que $\max(X_1, X_2)$ et $X_3$. En revanche, $X_1 + X_2$ et $X_2 + X_3$ ne le sont pas : elles partagent $X_2$, et
+$$P(X_1 + X_2 = 2, X_2 + X_3 = 0) = 0,$$
+alors que le produit $P(X_1 + X_2 = 2)\,P(X_2 + X_3 = 0)$ vaut $\dfrac{1}{4} \times \dfrac{1}{4}$.
+:::
+
+### 5. La loi binomiale, loi d’une somme de variables de Bernoulli
+
+::: theoreme Somme de variables de Bernoulli indépendantes
+Si $X_1, \dots, X_n$ sont indépendantes, de même loi $\mathcal{B}(p)$, alors
+$$X_1 + \cdots + X_n \sim \mathcal{B}(n, p).$$
+:::
+
+::: demonstration
+Idée : classer les issues selon l’ensemble des expériences réussies. Notons $S = X_1 + \cdots + X_n$ et soit $k \in \{0, \dots, n\}$. Pour une partie $I$ de $\{1, \dots, n\}$ à $k$ éléments, notons $C_I$ l’événement « $X_i = 1$ pour $i \in I$ et $X_i = 0$ pour $i \notin I$ ». Par indépendance, $P(C_I) = p^k (1 - p)^{n - k}$. L’événement $(S = k)$ est la réunion des $C_I$, pour les $\dbinom{n}{k}$ parties $I$ à $k$ éléments, et ces événements sont deux à deux incompatibles. Donc
+$$P(S = k) = \binom{n}{k} p^k (1 - p)^{n - k}.$$
+:::
+
+Interprétation : **le nombre de succès lors de $n$ répétitions indépendantes d’une expérience qui réussit avec la probabilité $p$ suit la loi $\mathcal{B}(n, p)$**. Pour reconnaître une loi binomiale, on vérifie ces quatre points : on compte des succès, il y a $n$ répétitions, elles sont indépendantes, et la probabilité de succès est la même à chaque fois.
+
+::: attention
+Sans indépendance, ou si la probabilité de succès varie d’une répétition à l’autre, le nombre de succès ne suit pas une loi binomiale. Par exemple, le nombre de boules rouges obtenues en tirant successivement des boules d’une urne **sans remise** ne suit pas une loi binomiale : chaque tirage modifie la composition de l’urne.
+:::
+
+## VI. Espérance
+
+### 1. Définition
+
+Un ticket de grattage coûte $2$ € ; il rapporte $20$ € avec la probabilité $\dfrac{1}{20}$, $5$ € avec la probabilité $\dfrac{1}{10}$, et rien sinon. Le gain net $G$ vaut donc $18$, $3$ ou $-2$, avec les probabilités $\dfrac{1}{20}$, $\dfrac{1}{10}$ et $\dfrac{17}{20}$. Sur un grand nombre de tickets, on s’attend à un gain net moyen de
+$$18 \times \frac{1}{20} + 3 \times \frac{1}{10} - 2 \times \frac{17}{20} = -0{,}5$$
+euro par ticket : c’est l’**espérance** de $G$.
+
+::: definition Espérance
+L’**espérance** d’une variable aléatoire $X$ réelle ou complexe est
+$$\mathrm{E}(X) = \sum_{x \in X(\Omega)} x\,P(X = x).$$
+C’est la moyenne des valeurs de $X$, pondérée par leurs probabilités : un **indicateur de position**. On dit que $X$ est **centrée** si $\mathrm{E}(X) = 0$.
+:::
+
+::: propriete Espérance par les issues
+$$\mathrm{E}(X) = \sum_{\omega \in \Omega} X(\omega)\,P(\{\omega\}).$$
+:::
+
+::: demonstration
+Idée : regrouper les issues selon la valeur prise par $X$. Les événements $(X = x)$, pour $x \in X(\Omega)$, forment un système complet d’événements, donc
+$$
+\begin{aligned}
+&\sum_{\omega \in \Omega} X(\omega)\,P(\{\omega\}) \\
+&= \sum_{x \in X(\Omega)} \sum_{\omega \in (X = x)} x\,P(\{\omega\}) \\
+&= \sum_{x \in X(\Omega)} x\,P(X = x).
+\end{aligned}
+$$
+:::
+
+::: exemple Espérances de référence
+- Une variable constante égale à $c$ a pour espérance $c$.
+- Pour tout événement $A$, $\mathbf{1}_A$ vaut $1$ avec la probabilité $P(A)$ et $0$ sinon, donc $\mathrm{E}(\mathbf{1}_A) = P(A)$ : **une probabilité est une espérance**.
+- Si $X \sim \mathcal{B}(p)$, alors $\mathrm{E}(X) = p$.
+- Si $X \sim \mathcal{U}(\{1, \dots, n\})$, alors $\mathrm{E}(X) = \dfrac{1}{n} \displaystyle\sum_{k=1}^{n} k = \dfrac{n + 1}{2}$.
+:::
+
+### 2. Propriétés de l’espérance
+
+On note $X \le Y$ lorsque $X(\omega) \le Y(\omega)$ pour toute issue $\omega$, et $X \ge 0$ lorsque $X(\omega) \ge 0$ pour toute issue $\omega$.
+
+::: theoreme Propriétés de l’espérance
+Soient $X$ et $Y$ deux variables aléatoires sur $\Omega$, et $\lambda$, $\mu$ deux scalaires.
+1. **Linéarité** : $\mathrm{E}(\lambda X + \mu Y) = \lambda\,\mathrm{E}(X) + \mu\,\mathrm{E}(Y)$.
+2. **Positivité** : si $X$ est réelle et $X \ge 0$, alors $\mathrm{E}(X) \ge 0$.
+3. **Croissance** : si $X$ et $Y$ sont réelles et $X \le Y$, alors $\mathrm{E}(X) \le \mathrm{E}(Y)$.
+4. **Inégalité triangulaire** : $|\mathrm{E}(X)| \le \mathrm{E}(|X|)$.
+:::
+
+::: demonstration
+Idée : avec la formule par les issues, ce sont des propriétés des sommes finies.
+1. $\displaystyle\sum_{\omega} \big(\lambda X(\omega) + \mu Y(\omega)\big) P(\{\omega\})$ se coupe en $\lambda\,\mathrm{E}(X) + \mu\,\mathrm{E}(Y)$.
+2. Si $X \ge 0$, $\mathrm{E}(X)$ est une somme de termes positifs.
+3. On applique 2 à $Y - X \ge 0$, puis 1 : $\mathrm{E}(Y) - \mathrm{E}(X) = \mathrm{E}(Y - X) \ge 0$.
+4. Par l’inégalité triangulaire pour une somme finie de nombres complexes :
+$$
+\begin{aligned}
+|\mathrm{E}(X)| &= \Big|\sum_{\omega} X(\omega)\,P(\{\omega\})\Big| \\
+&\le \sum_{\omega} |X(\omega)|\,P(\{\omega\}) = \mathrm{E}(|X|).
+\end{aligned}
+$$
+:::
+
+::: theoreme Espérance d’une variable binomiale
+Si $X \sim \mathcal{B}(n, p)$, alors $\mathrm{E}(X) = np$.
+:::
+
+::: demonstration
+Idée : utiliser $k \dbinom{n}{k} = n \dbinom{n-1}{k-1}$ pour $1 \le k \le n$ (chapitre « Compléments de calcul algébrique et de trigonométrie »). Le terme $k = 0$ est nul ; avec $j = k - 1$ :
+$$
+\begin{aligned}
+\mathrm{E}(X) &= \sum_{k=1}^{n} k \binom{n}{k} p^k (1 - p)^{n - k} \\
+&= np \sum_{j=0}^{n-1} \binom{n-1}{j} p^{j} (1 - p)^{n - 1 - j} \\
+&= np\,\big(p + (1 - p)\big)^{n-1} = np.
+\end{aligned}
+$$
+:::
+
+Lorsque $X$ est le nombre de succès de $n$ expériences indépendantes, on retrouve ce résultat sans calcul : $X = X_1 + \cdots + X_n$, où $X_i$ est l’indicatrice du succès de la $i$-ième expérience, et la linéarité donne $\mathrm{E}(X) = p + \cdots + p = np$.
+
+::: methode Calculer une espérance par linéarité : découper en indicatrices
+Pour une variable qui **compte** quelque chose (des succès, des objets ayant une propriété…), on l’écrit comme une somme d’indicatrices, $X = \mathbf{1}_{A_1} + \cdots + \mathbf{1}_{A_n}$, puis
+$$\mathrm{E}(X) = P(A_1) + \cdots + P(A_n).$$
+**Aucune indépendance n’est nécessaire** : c’est la grande force de la linéarité.
+:::
+
+::: exemple Valeurs distinctes en six lancers
+On lance $6$ fois un dé équilibré ; soit $D$ le nombre de valeurs distinctes obtenues. Pour $v \in \{1, \dots, 6\}$, soit $A_v$ l’événement « la valeur $v$ apparaît au moins une fois ». Alors $D = \mathbf{1}_{A_1} + \cdots + \mathbf{1}_{A_6}$. Le contraire de $A_v$ est « $v$ n’apparaît à aucun des $6$ lancers indépendants », de probabilité $\left(\dfrac{5}{6}\right)^6$, donc
+$$\mathrm{E}(D) = 6\left(1 - \left(\frac{5}{6}\right)^6\right) \approx 3{,}99.$$
+Les événements $A_v$ ne sont pas indépendants, mais la linéarité n’en a pas besoin.
+:::
+
+### 3. Formule de transfert
+
+Pour calculer $\mathrm{E}(X^2)$, faut-il d’abord déterminer la loi de $X^2$ ? Non : on pondère directement chaque valeur $x^2$ par la probabilité $P(X = x)$.
+
+::: theoreme Formule de transfert
+Soient $X : \Omega \to E$ une variable aléatoire et $f$ une fonction définie sur $E$, à valeurs réelles ou complexes. Alors
+$$\mathrm{E}\big(f(X)\big) = \sum_{x \in X(\Omega)} f(x)\,P(X = x).$$
+:::
+
+::: demonstration
+On regroupe les issues selon la valeur de $X$, comme pour la formule par les issues :
+$$
+\begin{aligned}
+\mathrm{E}\big(f(X)\big) &= \sum_{\omega \in \Omega} f\big(X(\omega)\big)\,P(\{\omega\}) \\
+&= \sum_{x \in X(\Omega)} f(x) \sum_{\omega \in (X = x)} P(\{\omega\}) \\
+&= \sum_{x \in X(\Omega)} f(x)\,P(X = x).
+\end{aligned}
+$$
+:::
+
+La formule s’applique en particulier aux **couples** et aux $n$-uplets : pour une fonction $f$ de deux variables,
+$$
+\begin{aligned}
+&\mathrm{E}\big(f(X, Y)\big) \\
+&= \sum_{(x, y)} f(x, y)\,P(X = x, Y = y),
+\end{aligned}
+$$
+la somme portant sur les couples $(x, y)$ de valeurs de $(X, Y)$.
+
+::: exemple
+Si $X$ suit la loi uniforme sur $\{-2, -1, 0, 1, 2\}$,
+$$\mathrm{E}(X^2) = \frac{4 + 1 + 0 + 1 + 4}{5} = 2,$$
+sans passer par la loi de $X^2$ (on retrouve $0 \times \dfrac{1}{5} + 1 \times \dfrac{2}{5} + 4 \times \dfrac{2}{5} = 2$).
+:::
+
+::: attention
+En général, $\mathrm{E}\big(f(X)\big) \ne f\big(\mathrm{E}(X)\big)$ : dans l’exemple, $\mathrm{E}(X^2) = 2$, alors que $\mathrm{E}(X)^2 = 0$.
+:::
+
+### 4. Espérance d’un produit de variables indépendantes
+
+::: theoreme Espérance d’un produit
+Si $X$ et $Y$ sont deux variables aléatoires réelles indépendantes, alors $\mathrm{E}(XY) = \mathrm{E}(X)\,\mathrm{E}(Y)$. Plus généralement, si $X_1, \dots, X_n$ sont indépendantes, $\mathrm{E}(X_1 \cdots X_n) = \mathrm{E}(X_1) \cdots \mathrm{E}(X_n)$.
+:::
+
+::: demonstration
+Idée : la formule de transfert pour le couple $(X, Y)$, avec $f(x, y) = xy$, puis la loi conjointe écrite comme un produit :
+$$
+\begin{aligned}
+\mathrm{E}(XY) &= \sum_{(x, y)} xy\,P(X = x)\,P(Y = y) \\
+&= \sum_{x} x\,P(X = x) \\
+&\quad \times \sum_{y} y\,P(Y = y) \\
+&= \mathrm{E}(X)\,\mathrm{E}(Y).
+\end{aligned}
+$$
+Pour $n$ variables, on raisonne par récurrence : $X_1 \cdots X_{n-1}$ et $X_n$ sont indépendantes d’après le lemme des coalitions.
+:::
+
+::: attention
+Sans indépendance, l’égalité est fausse en général : si $X \sim \mathcal{B}\left(\dfrac{1}{2}\right)$, alors $X^2 = X$, donc $\mathrm{E}(X \cdot X) = \dfrac{1}{2}$, alors que $\mathrm{E}(X)^2 = \dfrac{1}{4}$.
+:::
+
+## VII. Variance, écart type, covariance
+
+### 1. Variance et écart type
+
+Deux jeux de même espérance peuvent être très différents : gagner $0$ € à coup sûr, ou bien gagner $100$ € ou perdre $100$ € avec la probabilité $\dfrac{1}{2}$ chacun. Pour les distinguer, on mesure l’écart à l’espérance, en moyenne, au carré.
+
+::: definition Variance, écart type
+Soit $X$ une variable aléatoire réelle. Sa **variance** est le réel positif
+$$\mathrm{V}(X) = \mathrm{E}\Big(\big(X - \mathrm{E}(X)\big)^2\Big),$$
+et son **écart type** est $\sigma(X) = \sqrt{\mathrm{V}(X)}$. Ce sont des **indicateurs de dispersion** ; l’écart type s’exprime dans la même unité que $X$.
+:::
+
+::: theoreme Formule de König-Huygens, transformation affine
+1. $\mathrm{V}(X) = \mathrm{E}(X^2) - \mathrm{E}(X)^2$.
+2. Pour tous réels $a$ et $b$, $\mathrm{V}(aX + b) = a^2\,\mathrm{V}(X)$, donc $\sigma(aX + b) = |a|\,\sigma(X)$.
+:::
+
+À quoi sert ce théorème ? Le point 1 est presque toujours la façon la plus rapide de calculer une variance ; le point 2 dit qu’une translation ne change pas la dispersion, et qu’un changement d’échelle la multiplie.
+
+::: demonstration
+1. Notons $m = \mathrm{E}(X)$. On développe $(X - m)^2 = X^2 - 2mX + m^2$ et l’on utilise la linéarité :
+$$
+\begin{aligned}
+\mathrm{V}(X) &= \mathrm{E}(X^2) - 2m^2 + m^2 \\
+&= \mathrm{E}(X^2) - m^2.
+\end{aligned}
+$$
+2. Par linéarité, $\mathrm{E}(aX + b) = am + b$, donc $aX + b - \mathrm{E}(aX + b) = a(X - m)$, et
+$$
+\begin{aligned}
+\mathrm{V}(aX + b) &= \mathrm{E}\big(a^2 (X - m)^2\big) \\
+&= a^2\,\mathrm{V}(X).
+\end{aligned}
+$$
+:::
+
+::: remarque
+$\mathrm{V}(X) = \displaystyle\sum_{x} (x - m)^2\,P(X = x)$ est une somme de termes positifs : elle est nulle si et seulement si $X$ prend la valeur $m$ avec la probabilité $1$.
+:::
+
+::: definition Variable centrée réduite
+Une variable aléatoire $X$ est **réduite** si $\sigma(X) = 1$. Si $\sigma(X) \gt 0$, la variable
+$$X^* = \frac{X - \mathrm{E}(X)}{\sigma(X)}$$
+est **centrée réduite** : $\mathrm{E}(X^*) = 0$ par linéarité, et $\mathrm{V}(X^*) = \dfrac{\mathrm{V}(X)}{\sigma(X)^2} = 1$.
+:::
+
+::: exemple Le ticket de grattage
+Par transfert,
+$$
+\begin{aligned}
+\mathrm{E}(G^2) &= 324 \times \frac{1}{20} + 9 \times \frac{1}{10} + 4 \times \frac{17}{20} \\
+&= 20{,}5,
+\end{aligned}
+$$
+donc $\mathrm{V}(G) = 20{,}5 - 0{,}25 = 20{,}25$ et $\sigma(G) = 4{,}5$ € : une dispersion bien plus grande que la perte moyenne de $0{,}50$ €.
+:::
+
+::: theoreme Variances de référence
+1. Si $X \sim \mathcal{B}(p)$, alors $\mathrm{V}(X) = p(1 - p)$.
+2. Si $X \sim \mathcal{B}(n, p)$, alors $\mathrm{V}(X) = np(1 - p)$.
+:::
+
+::: demonstration
+1. Comme $X$ ne prend que les valeurs $0$ et $1$, $X^2 = X$, donc $\mathrm{E}(X^2) = p$ et $\mathrm{V}(X) = p - p^2$.
+2. Idée : calculer d’abord $\mathrm{E}\big(X(X - 1)\big)$, avec $k(k - 1) \dbinom{n}{k} = n(n - 1) \dbinom{n-2}{k-2}$ pour $2 \le k \le n$. Par transfert, puis en posant $j = k - 2$ (pour $n \ge 2$ ; le cas $n \le 1$ est direct) :
+$$
+\begin{aligned}
+&\mathrm{E}\big(X(X - 1)\big) \\
+&= \sum_{k=2}^{n} k(k - 1) \binom{n}{k} p^k (1 - p)^{n - k} \\
+&= n(n - 1) p^2 \\
+&\quad \times \sum_{j=0}^{n-2} \binom{n-2}{j} p^{j} (1 - p)^{n-2-j} \\
+&= n(n - 1) p^2.
+\end{aligned}
+$$
+Donc $\mathrm{E}(X^2) = n(n - 1)p^2 + np$, et
+$$
+\begin{aligned}
+\mathrm{V}(X) &= n(n - 1)p^2 + np - n^2 p^2 \\
+&= np(1 - p).
+\end{aligned}
+$$
+:::
+
+### 2. Covariance
+
+Quand $X$ est plus grand que son espérance, $Y$ a-t-il tendance à l’être aussi ? Le signe du produit $\big(X - \mathrm{E}(X)\big)\big(Y - \mathrm{E}(Y)\big)$ répond, en moyenne.
+
+::: definition Covariance
+La **covariance** de deux variables aléatoires réelles $X$ et $Y$ est
+$$
+\begin{aligned}
+&\operatorname{Cov}(X, Y) \\
+&= \mathrm{E}\Big(\big(X - \mathrm{E}(X)\big)\big(Y - \mathrm{E}(Y)\big)\Big).
+\end{aligned}
+$$
+On a $\operatorname{Cov}(X, X) = \mathrm{V}(X)$. Deux variables de covariance nulle sont dites **décorrélées**.
+:::
+
+::: theoreme Calcul de la covariance
+1. $\operatorname{Cov}(X, Y) = \mathrm{E}(XY) - \mathrm{E}(X)\,\mathrm{E}(Y)$.
+2. Si $X$ et $Y$ sont indépendantes, alors $\operatorname{Cov}(X, Y) = 0$ : deux variables indépendantes sont décorrélées.
+3. La covariance est symétrique et bilinéaire ; par exemple :
+$$
+\begin{aligned}
+&\operatorname{Cov}(aX + bX', Y) \\
+&= a \operatorname{Cov}(X, Y) + b \operatorname{Cov}(X', Y).
+\end{aligned}
+$$
+:::
+
+::: demonstration
+1. On développe le produit et l’on utilise la linéarité, comme pour la formule de König-Huygens.
+2. Si $X \perp\!\!\!\perp Y$, alors $\mathrm{E}(XY) = \mathrm{E}(X)\,\mathrm{E}(Y)$.
+3. La symétrie vient de la définition, car le produit de deux réels est commutatif ; la linéarité par rapport à $X$ découle du point 1 et de la linéarité de l’espérance.
+:::
+
+::: attention Décorrélées n’entraîne pas indépendantes
+Soient $X$ une variable de loi uniforme sur $\{-1, 0, 1\}$ et $Y = X^2$. Alors $\mathrm{E}(X) = 0$ et $\mathrm{E}(XY) = \mathrm{E}(X^3) = 0$, donc $\operatorname{Cov}(X, Y) = 0$. Pourtant $X$ et $Y$ ne sont pas indépendantes : $P(X = 0, Y = 1) = 0$, alors que $P(X = 0)\,P(Y = 1) = \dfrac{1}{3} \times \dfrac{2}{3}$. Ici, $Y$ est même une fonction de $X$ !
+:::
+
+### 3. Variance d’une somme
+
+::: theoreme Variance d’une somme
+1. $\mathrm{V}(X + Y)$ est égale à $\mathrm{V}(X) + \mathrm{V}(Y) + 2 \operatorname{Cov}(X, Y)$.
+2. Plus généralement :
+$$
+\begin{aligned}
+&\mathrm{V}(X_1 + \cdots + X_n) \\
+&= \sum_{i=1}^{n} \mathrm{V}(X_i) + 2 \sum_{1 \le i \lt j \le n} \operatorname{Cov}(X_i, X_j).
+\end{aligned}
+$$
+3. Si $X_1, \dots, X_n$ sont deux à deux décorrélées, en particulier si elles sont indépendantes,
+$$
+\begin{aligned}
+&\mathrm{V}(X_1 + \cdots + X_n) \\
+&= \mathrm{V}(X_1) + \cdots + \mathrm{V}(X_n).
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : $\mathrm{V}(S) = \operatorname{Cov}(S, S)$ et la bilinéarité. Avec $S = X_1 + \cdots + X_n$,
+$$\mathrm{V}(S) = \sum_{i=1}^{n} \sum_{j=1}^{n} \operatorname{Cov}(X_i, X_j).$$
+Les termes $i = j$ donnent les variances ; les termes $i \ne j$ vont par paires égales, $\operatorname{Cov}(X_i, X_j) = \operatorname{Cov}(X_j, X_i)$, d’où le facteur $2$. Le point 3 en découle, et le point 1 est le cas $n = 2$.
+:::
+
+On **retrouve la variance d’une variable binomiale** : si $S = X_1 + \cdots + X_n$, avec des $X_i$ indépendantes de loi $\mathcal{B}(p)$, alors $\mathrm{V}(S) = np(1 - p)$, sans aucun calcul de somme.
+
+::: attention
+- En général, $\mathrm{V}(X + Y) \ne \mathrm{V}(X) + \mathrm{V}(Y)$ : par exemple, $\mathrm{V}(2X) = 4\,\mathrm{V}(X)$, et non $2\,\mathrm{V}(X)$.
+- Pour des variables indépendantes, $\mathrm{V}(X - Y) = \mathrm{V}(X) + \mathrm{V}(Y)$ : les variances s’ajoutent, même pour une différence.
+:::
+
+## VIII. Inégalités de concentration et loi faible des grands nombres
+
+### 1. Inégalité de Markov
+
+Si le temps d’attente moyen à un guichet est de $4$ minutes, la probabilité d’attendre au moins $20$ minutes ne peut pas dépasser $\dfrac{1}{5}$ : sinon, ces seules longues attentes donneraient déjà une moyenne supérieure à $\dfrac{1}{5} \times 20 = 4$ minutes.
+
+::: theoreme Inégalité de Markov
+Soit $X$ une variable aléatoire réelle **positive**. Pour tout réel $a \gt 0$,
+$$P(X \ge a) \le \frac{\mathrm{E}(X)}{a}.$$
+:::
+
+À quoi sert cette inégalité ? À majorer la probabilité qu’une variable positive soit grande, en ne connaissant que son espérance.
+
+::: demonstration
+Idée : comparer $X$ à la variable $a\,\mathbf{1}_{(X \ge a)}$, qui vaut $a$ lorsque $X \ge a$ et $0$ sinon. Pour toute issue $\omega$ : si $X(\omega) \ge a$, alors $a\,\mathbf{1}_{(X \ge a)}(\omega) = a \le X(\omega)$ ; sinon, $a\,\mathbf{1}_{(X \ge a)}(\omega) = 0 \le X(\omega)$, car $X$ est positive. Donc $a\,\mathbf{1}_{(X \ge a)} \le X$. Par croissance et linéarité de l’espérance, avec $\mathrm{E}\big(\mathbf{1}_{(X \ge a)}\big) = P(X \ge a)$, on obtient $a\,P(X \ge a) \le \mathrm{E}(X)$.
+:::
+
+[IMAGE_8]
+
+### 2. Inégalité de Bienaymé-Tchebychev
+
+::: theoreme Inégalité de Bienaymé-Tchebychev
+Soit $X$ une variable aléatoire réelle. Pour tout réel $\varepsilon \gt 0$,
+$$P\big(|X - \mathrm{E}(X)| \ge \varepsilon\big) \le \frac{\mathrm{V}(X)}{\varepsilon^2}.$$
+:::
+
+À quoi sert cette inégalité ? À contrôler l’**écart à l’espérance** en ne connaissant que la variance : c’est une **inégalité de concentration**.
+
+::: demonstration
+Idée : appliquer l’inégalité de Markov à la variable positive $\big(X - \mathrm{E}(X)\big)^2$, dont l’espérance est $\mathrm{V}(X)$. Comme les deux membres sont positifs, $|X - \mathrm{E}(X)| \ge \varepsilon$ équivaut à $\big(X - \mathrm{E}(X)\big)^2 \ge \varepsilon^2$, donc
+$$
+\begin{aligned}
+&P\big(|X - \mathrm{E}(X)| \ge \varepsilon\big) \\
+&= P\Big(\big(X - \mathrm{E}(X)\big)^2 \ge \varepsilon^2\Big) \\
+&\le \frac{\mathrm{V}(X)}{\varepsilon^2}.
+\end{aligned}
+$$
+:::
+
+Avec $\varepsilon = k\,\sigma(X)$, où $k \gt 0$ :
+$$P\big(|X - \mathrm{E}(X)| \ge k\,\sigma(X)\big) \le \frac{1}{k^2}.$$
+Quelle que soit sa loi, une variable aléatoire s’écarte de son espérance d’au moins deux écarts types avec une probabilité au plus $\dfrac{1}{4}$, et d’au moins trois écarts types avec une probabilité au plus $\dfrac{1}{9}$. Par passage au contraire, $P\big(|X - \mathrm{E}(X)| \lt \varepsilon\big) \ge 1 - \dfrac{\mathrm{V}(X)}{\varepsilon^2}$.
+
+::: exemple
+Une machine remplit des paquets de $500$ g en moyenne, avec un écart type de $2$ g. Sans rien savoir d’autre sur la loi de la masse $X$ d’un paquet, on sait que $P(|X - 500| \ge 6) \le \dfrac{4}{36} = \dfrac{1}{9}$.
+:::
+
+L’inégalité est universelle, mais souvent large. Pour $X \sim \mathcal{B}\left(20, \dfrac{1}{2}\right)$, d’espérance $10$ et de variance $5$, elle donne $P(|X - 10| \ge 5) \le \dfrac{5}{25} = \dfrac{1}{5}$, alors que la valeur exacte est environ $0{,}041$.
+
+[IMAGE_9]
+
+### 3. Loi faible des grands nombres
+
+On lance un dé équilibré un grand nombre de fois. On s’attend à ce que la fréquence d’apparition du $6$ se rapproche de $\dfrac{1}{6}$ : c’est l’idée fréquentiste des probabilités. La loi faible des grands nombres la démontre, et elle fournit même, pour chaque nombre $n$ de lancers, une majoration explicite de la probabilité de se tromper.
+
+::: theoreme Loi faible des grands nombres
+Soient $X_1, \dots, X_n$ des variables aléatoires réelles indépendantes, de même loi, d’espérance $m$ et de variance $\sigma^2$. On note
+$$M_n = \frac{X_1 + \cdots + X_n}{n}$$
+leur moyenne. Alors $\mathrm{E}(M_n) = m$, $\mathrm{V}(M_n) = \dfrac{\sigma^2}{n}$ et, pour tout $\varepsilon \gt 0$,
+$$P\big(|M_n - m| \ge \varepsilon\big) \le \frac{\sigma^2}{n\,\varepsilon^2}.$$
+:::
+
+À quoi sert ce théorème ? Il dit que la **moyenne de $n$ observations indépendantes se concentre autour de l’espérance** : le majorant $\dfrac{\sigma^2}{n\varepsilon^2}$ tend vers $0$ quand $n$ tend vers $+\infty$, et il dit combien de répétitions suffisent pour une précision $\varepsilon$ donnée.
+
+::: demonstration
+Par linéarité, $\mathrm{E}(M_n) = \dfrac{1}{n} \times nm = m$. Les $X_i$ étant indépendantes, leurs variances s’ajoutent : $\mathrm{V}(X_1 + \cdots + X_n) = n\sigma^2$, donc $\mathrm{V}(M_n) = \dfrac{1}{n^2} \times n\sigma^2 = \dfrac{\sigma^2}{n}$. On conclut par l’inégalité de Bienaymé-Tchebychev appliquée à $M_n$.
+:::
+
+::: remarque Interprétation fréquentiste
+On répète $n$ fois, de façon indépendante, une expérience dans laquelle un événement $A$ a la probabilité $p$. Avec $X_i = 1$ si $A$ est réalisé à la $i$-ième répétition et $X_i = 0$ sinon, les $X_i$ sont indépendantes de loi $\mathcal{B}(p)$, et $M_n$ est la **fréquence** de réalisation de $A$. La loi faible des grands nombres donne
+$$P\big(|M_n - p| \ge \varepsilon\big) \le \frac{p(1 - p)}{n\,\varepsilon^2}.$$
+La fréquence observée est donc proche de $p$ avec une probabilité aussi proche de $1$ que l’on veut, dès que $n$ est assez grand : c’est ce qui justifie d’estimer une probabilité par une fréquence.
+:::
+
+[IMAGE_10]
+
+Une simulation illustre ce résultat. Le programme suivant lance un dé $n$ fois, pour $n = 10, 100, \dots, 100\,000$, et affiche la fréquence des $6$ ; la graine fixée rend l’expérience reproductible.
+
+```python
+import random
+random.seed(2026)
+n = 10
+while n <= 10**5:
+    c = 0
+    for _ in range(n):
+        d = random.randint(1, 6)
+        c += (d == 6)
+    print(n, c / n)
+    n = 10 * n
+```
+
+Il affiche :
+
+```console
+10 0.1
+100 0.19
+1000 0.169
+10000 0.1662
+100000 0.16542
+```
+
+Les fréquences se rapprochent de $\dfrac{1}{6} \approx 0{,}1667$. Pour $n = 100\,000$ et $\varepsilon = 0{,}01$, avec $\sigma^2 = \dfrac{1}{6} \times \dfrac{5}{6} = \dfrac{5}{36}$, la loi faible des grands nombres garantit que
+$$
+\begin{aligned}
+P\left(\left|M_n - \frac{1}{6}\right| \ge 0{,}01\right) &\le \frac{5/36}{10^5 \times 10^{-4}} \\
+&\approx 0{,}014.
+\end{aligned}
+$$
+
+::: retenir
+- Une expérience se décrit par des variables aléatoires ; un événement s’écrit $(X \in A)$. Sur un univers fini, une probabilité est déterminée par les probabilités des issues ; probabilité uniforme : $P(A) = \dfrac{|A|}{|\Omega|}$.
+- Composées : on multiplie le long d’un chemin. Totales : on additionne les chemins qui mènent au résultat. Bayes : un chemin divisé par la somme des chemins.
+- Lois usuelles : $\mathcal{U}(E)$, $\mathcal{B}(p)$, $\mathcal{B}(n, p)$ ; la somme de $n$ variables indépendantes de loi $\mathcal{B}(p)$ suit la loi $\mathcal{B}(n, p)$.
+- Indépendance : formule produit pour **toutes** les sous-familles ; deux à deux ne suffit pas. Des fonctions de paquets disjoints de variables indépendantes sont indépendantes (lemme des coalitions).
+- Espérance linéaire, même sans indépendance ; $\mathrm{E}(\mathbf{1}_A) = P(A)$ ; transfert : $\mathrm{E}\big(f(X)\big) = \sum f(x)\,P(X = x)$ ; $\mathrm{E}(XY) = \mathrm{E}(X)\,\mathrm{E}(Y)$ si $X \perp\!\!\!\perp Y$.
+- $\mathrm{V}(X) = \mathrm{E}(X^2) - \mathrm{E}(X)^2$ ; $\mathrm{V}(aX + b) = a^2\,\mathrm{V}(X)$ ; la variance de $X + Y$ vaut $\mathrm{V}(X) + \mathrm{V}(Y) + 2\operatorname{Cov}(X, Y)$.
+- Markov : $P(X \ge a) \le \dfrac{\mathrm{E}(X)}{a}$ ; Bienaymé-Tchebychev : $P(|X - \mathrm{E}(X)| \ge \varepsilon) \le \dfrac{\mathrm{V}(X)}{\varepsilon^2}$ ; la moyenne de $n$ variables indépendantes de même loi se concentre autour de l’espérance.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

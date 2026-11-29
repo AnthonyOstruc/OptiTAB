@@ -1,0 +1,2198 @@
+=== Approfondissement - Erreur d’interpolation : majorer l’erreur, puis bien choisir les points
+Id: 5679
+Difficulté: hard
+Image: v1_n467_ex5679_1_n10_omega.png,v1_n467_ex5679_2_n10_erreurs.png
+
+Énoncé: <!-- optitab:1 -->
+On utilise le théorème du cours : si $f$ est de classe $\mathcal{C}^n$ sur $[a\,;b]$ et si $P$ interpole $f$ en $n$ points distincts $x_1, \dots, x_n$ de $[a\,;b]$, alors pour tout $x \in [a\,;b]$,
+$$|f(x) - P(x)| \le \frac{M_n}{n!}\prod_{i=1}^{n} |x - x_i|,$$
+avec $M_n = \max_{[a\,;b]} \left|f^{(n)}\right|$.
+
+1. Interpolation linéaire. Soient $a \lt b$.
+   - a) Montrer que le maximum de $|(x - a)(x - b)|$ sur $[a\,;b]$ vaut $\dfrac{(b - a)^2}{4}$.
+   - b) En déduire que si $f$ est de classe $\mathcal{C}^2$ et si $P$ interpole $f$ en $a$ et $b$, alors $|f(x) - P(x)| \le \dfrac{M_2(b - a)^2}{8}$ sur $[a\,;b]$.
+   - c) Une table donne $\ln$ sur $[1\,;2]$ avec un pas $h = 10^{-2}$, et l’on interpole linéairement entre deux valeurs consécutives. Montrer que l’erreur commise est au plus $1{,}25 \times 10^{-5}$. Comparer avec l’erreur réelle en $1{,}005$, sachant que $\ln(1{,}005) \approx 0{,}004\,987\,54$ et $\ln(1{,}01) \approx 0{,}009\,950\,33$.
+2. Trois points symétriques. Pour $a \in \left]0\,;1\right]$, on interpole sur $[-1\,;1]$ aux points $-a$, $0$, $a$, et l’on pose $\omega_a(x) = x(x^2 - a^2)$.
+   - a) Montrer que
+      $$\max_{[-1\,;1]} |\omega_a| = \max\left(\frac{2a^3}{3\sqrt{3}},\ 1 - a^2\right).$$
+   - b) Déterminer la valeur de $a$ qui rend ce maximum le plus petit possible. Comparer avec les points équirépartis $-1$, $0$, $1$.
+3. Application à $f = \sin$ sur $[-1\,;1]$.
+   - a) Montrer que le polynôme qui interpole $\sin$ aux points $-a$, $0$, $a$ est $P_a(x) = \dfrac{\sin a}{a}\,x$.
+   - b) Majorer l’erreur pour $a = 1$, puis pour la valeur de $a$ trouvée en 2. b). Comparer aux erreurs maximales réelles, qui valent environ $0{,}060$ et $0{,}040$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Interpolation linéaire et table de logarithmes
+
+::: methode
+Avec deux points, la majoration fait intervenir $|(x - a)(x - b)|$ : c’est une parabole, dont on calcule le maximum. On l’applique ensuite à chaque intervalle de la table.
+:::
+
+::: etape a) Maximum de $|(x - a)(x - b)|$
+Sur $[a\,;b]$, $(x - a)(x - b) \le 0$, donc $|(x - a)(x - b)| = (x - a)(b - x)$. C’est un trinôme de racines $a$ et $b$, maximal au milieu $\dfrac{a + b}{2}$, où il vaut
+$$\frac{b - a}{2} \times \frac{b - a}{2} = \frac{(b - a)^2}{4}.$$
+:::
+
+::: etape b) La majoration
+Avec $n = 2$ points, la majoration du cours donne
+$$|f(x) - P(x)| \le \frac{M_2}{2!} \times \frac{(b - a)^2}{4}.$$
+:::
+
+::: etape c) La table de logarithmes
+Sur un intervalle $[x_j\,;x_j + h]$ inclus dans $[1\,;2]$, $f = \ln$ vérifie $f''(x) = -\dfrac{1}{x^2}$, donc $M_2 \le 1$, et
+$$
+\begin{aligned}
+|\ln x - P(x)| &\le \frac{h^2}{8} = \frac{10^{-4}}{8} \\
+&= 1{,}25 \times 10^{-5}.
+\end{aligned}
+$$
+:::
+
+::: etape c) L’erreur réelle en $1{,}005$
+$1{,}005$ est le milieu de $[1\,;1{,}01]$ : $P(1{,}005)$ est la moyenne de $\ln 1 = 0$ et de $\ln(1{,}01)$, soit environ $0{,}004\,975\,17$. L’erreur vaut donc environ
+$$
+\begin{aligned}
+&0{,}004\,987\,54 - 0{,}004\,975\,17 \\
+&\approx 1{,}24 \times 10^{-5}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+- a) Le maximum vaut $\dfrac{(b - a)^2}{4}$, atteint au milieu.
+- b) $|f(x) - P(x)| \le \dfrac{M_2(b - a)^2}{8}$.
+- c) L’erreur est au plus $1{,}25 \times 10^{-5}$ ; en $1{,}005$, elle vaut environ $1{,}24 \times 10^{-5}$.
+:::
+
+::: retenir
+La majoration est presque atteinte : au voisinage de $1$, $|f''|$ vaut presque $1$, et le milieu de l’intervalle est le point où $|(x - a)(x - b)|$ est maximal. Une majoration fine n’est pas qu’une précaution : elle mesure vraiment l’erreur.
+:::
+
+## Question 2 : Le meilleur choix de trois points symétriques
+
+::: methode
+$\omega_a$ est impaire : on l’étudie sur $[0\,;1]$. Son maximum en valeur absolue est le plus grand de deux nombres, l’un croissant et l’autre décroissant en $a$ ; le plus petit maximum est atteint quand ils sont égaux.
+:::
+
+::: etape a) Étude sur $[0\,;1]$
+$\omega_a'(x) = 3x^2 - a^2$ s’annule en $x_0 = \dfrac{a}{\sqrt{3}}$, qui appartient à $[0\,;a]$.
+- Sur $[0\,;x_0]$, $\omega_a$ décroît de $0$ à $\omega_a(x_0)$, avec
+  $$
+  \begin{aligned}
+  \omega_a(x_0) &= \frac{a}{\sqrt{3}}\left(\frac{a^2}{3} - a^2\right) \\
+  &= -\frac{2a^3}{3\sqrt{3}}.
+  \end{aligned}
+  $$
+- Sur $[x_0\,;1]$, $\omega_a$ croît jusqu’à $\omega_a(1) = 1 - a^2 \ge 0$.
+
+Donc, sur $[0\,;1]$,
+$$\max|\omega_a| = \max\left(\frac{2a^3}{3\sqrt{3}},\ 1 - a^2\right),$$
+et, $\omega_a$ étant impaire, c’est aussi le maximum sur $[-1\,;1]$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Le minimum du maximum
+Posons $g(a) = \dfrac{2a^3}{3\sqrt{3}}$, strictement croissante, et $h(a) = 1 - a^2$, strictement décroissante sur $\left]0\,;1\right]$. La fonction $g - h$ est strictement croissante, donc s’annule au plus une fois. Pour $a^* = \dfrac{\sqrt{3}}{2}$ :
+$$
+\begin{aligned}
+g(a^*) &= \frac{2}{3\sqrt{3}} \times \frac{3\sqrt{3}}{8} \\
+&= \frac{1}{4} = h(a^*).
+\end{aligned}
+$$
+Si $a \lt a^*$, le maximum vaut au moins $h(a) \gt \dfrac{1}{4}$ ; si $a \gt a^*$, au moins $g(a) \gt \dfrac{1}{4}$.
+:::
+
+::: etape b) Comparaison
+Pour les points équirépartis ($a = 1$), le maximum vaut $\dfrac{2}{3\sqrt{3}} \approx 0{,}385$, contre $\dfrac{1}{4} = 0{,}25$ pour $a^*$.
+:::
+
+::: resultat
+Le meilleur choix est $a^* = \dfrac{\sqrt{3}}{2}$ : $\max|\omega_{a^*}| = \dfrac{1}{4}$, contre environ $0{,}385$ pour les points $-1$, $0$, $1$, soit un gain d’environ $35\ \%$.
+:::
+
+::: retenir
+Les points $-\dfrac{\sqrt{3}}{2}$, $0$, $\dfrac{\sqrt{3}}{2}$ sont les nombres $\cos\dfrac{5\pi}{6}$, $\cos\dfrac{\pi}{2}$, $\cos\dfrac{\pi}{6}$ : ils sont **plus serrés vers les bords** que des points équirépartis. C’est le remède au phénomène de Runge.
+:::
+
+## Question 3 : Interpoler le sinus
+
+::: methode
+On devine le polynôme interpolateur grâce à l’imparité de $\sin$, puis l’unicité de l’interpolation confirme le résultat. La majoration demande $M_3 = \max|\sin'''|$.
+:::
+
+::: etape a) Le polynôme interpolateur
+$Q(x) = \dfrac{\sin a}{a}x$ est de degré $\le 2$ et vérifie
+$$Q(-a) = -\sin a = \sin(-a),$$
+ainsi que $Q(0) = 0 = \sin 0$ et $Q(a) = \sin a$. Par unicité du polynôme interpolateur de degré $\le 2$, $P_a = Q$.
+:::
+
+::: etape b) Les majorations
+$\sin''' = -\cos$, donc $M_3 = 1$ sur $[-1\,;1]$, et $|\sin x - P_a(x)| \le \dfrac{1}{6}\max|\omega_a|$.
+- Pour $a = 1$ : $\dfrac{1}{6} \times \dfrac{2}{3\sqrt{3}} = \dfrac{\sqrt{3}}{27} \approx 0{,}064$.
+- Pour $a = \dfrac{\sqrt{3}}{2}$ : $\dfrac{1}{6} \times \dfrac{1}{4} = \dfrac{1}{24} \approx 0{,}042$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les majorations $0{,}064$ et $0{,}042$ encadrent de près les erreurs réelles $0{,}060$ et $0{,}040$ : le bon choix des points réduit l’erreur d’environ un tiers.
+:::
+
+::: attention
+La majoration $\dfrac{M_n}{n!}\prod|x - x_i|$ ne garantit la convergence que si $\dfrac{M_n}{n!}$ reste contrôlé : ajouter des points n’améliore pas toujours l’approximation (phénomène de Runge, vu en cours).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\dfrac{(b - a)^2}{4}$, au milieu ; b) $\dfrac{M_2(b - a)^2}{8}$ ; c) $\dfrac{h^2}{8} = 1{,}25 \times 10^{-5}$, erreur réelle $\approx 1{,}24 \times 10^{-5}$.
+2. a) Étude de $\omega_a$ sur $[0\,;1]$ ; b) $a^* = \dfrac{\sqrt{3}}{2}$, maximum $\dfrac{1}{4}$ contre $\dfrac{2}{3\sqrt{3}} \approx 0{,}385$.
+3. a) $P_a(x) = \dfrac{\sin a}{a}x$ ; b) $\dfrac{\sqrt{3}}{27} \approx 0{,}064$ et $\dfrac{1}{24} \approx 0{,}042$.
+
+===
+
+=== Approfondissement - Localiser les racines : le théorème d’Eneström-Kakeya
+Id: 5678
+Difficulté: hard
+Image: v1_n467_ex5678_1_n9_couronne.png
+
+Énoncé: <!-- optitab:1 -->
+Soient $n \ge 1$ et $a_0, a_1, \dots, a_n$ des réels **strictement positifs**. On pose
+$$P = a_0 + a_1X + \cdots + a_nX^n.$$
+
+1. On suppose $a_0 \le a_1 \le \cdots \le a_n$.
+   - a) Développer $(1 - X)P$.
+   - b) Soit $z \in \mathbb{C}$ tel que $|z| \gt 1$. Montrer que
+      $$\left|a_0 + \sum_{k=1}^{n} (a_k - a_{k-1})z^k\right| \lt a_n|z|^n,$$
+      puis que $P(z) \ne 0$. Conclure : toutes les racines de $P$ sont dans le disque fermé de centre $0$ et de rayon $1$.
+2. On suppose $a_0 \ge a_1 \ge \cdots \ge a_n$. Montrer que toute racine $z$ de $P$ vérifie $|z| \ge 1$. On pourra introduire le polynôme $P^* = a_n + a_{n-1}X + \cdots + a_0X^n$.
+3. Cas général. On pose
+   $$\alpha = \min_{0 \le k \le n-1} \frac{a_k}{a_{k+1}},$$
+   $$\beta = \max_{0 \le k \le n-1} \frac{a_k}{a_{k+1}}.$$
+   Montrer que toute racine $z$ de $P$ vérifie $\alpha \le |z| \le \beta$.
+4. Applications.
+   - a) Localiser les racines de $X^4 + 2X^3 + 3X^2 + 4X + 6$, et comparer avec le disque de Cauchy du cours.
+   - b) Que donne la question 3 pour $1 + X + \cdots + X^n$ ? Le vérifier directement.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Coefficients croissants
+
+::: methode
+Multiplier par $1 - X$ fait apparaître les différences $a_k - a_{k-1}$, qui sont **positives** : l’inégalité triangulaire devient alors très efficace, et le terme $-a_nz^{n+1}$ l’emporte sur tous les autres dès que $|z| \gt 1$.
+:::
+
+::: etape a) Le produit $(1 - X)P$
+En décalant l’indice, $XP = \sum_{k=1}^{n+1} a_{k-1}X^k$. Donc
+$$
+\begin{aligned}
+&(1 - X)P \\
+&= a_0 + \sum_{k=1}^{n} (a_k - a_{k-1})X^k \\
+&\quad - a_nX^{n+1}.
+\end{aligned}
+$$
+:::
+
+::: etape b) Majoration
+Notons $S(z) = a_0 + \sum_{k=1}^{n} (a_k - a_{k-1})z^k$. Les nombres $a_0$ et $a_k - a_{k-1}$ sont positifs, et $|z|^k \le |z|^n$ pour $k \le n$, car $|z| \gt 1$. Par l’inégalité triangulaire :
+$$
+\begin{aligned}
+&|S(z)| \\
+&\le a_0 + \sum_{k=1}^{n} (a_k - a_{k-1})|z|^k \\
+&\lt a_0|z|^n + \sum_{k=1}^{n} (a_k - a_{k-1})|z|^n \\
+&= a_n|z|^n.
+\end{aligned}
+$$
+L’inégalité stricte vient du premier terme : $a_0 \gt 0$ et $1 \lt |z|^n$. La dernière égalité est un télescopage.
+:::
+
+::: etape b) $P(z) \ne 0$
+D’après a), $(1 - z)P(z) = S(z) - a_nz^{n+1}$. Donc
+$$
+\begin{aligned}
+&|(1 - z)P(z)| \\
+&\ge a_n|z|^{n+1} - |S(z)| \\
+&\gt a_n|z|^n\big(|z| - 1\big) \gt 0,
+\end{aligned}
+$$
+puisque $|z| \gt 1$. Ainsi $P(z) \ne 0$.
+:::
+
+::: resultat
+Si $0 \lt a_0 \le a_1 \le \cdots \le a_n$, toute racine $z$ de $P$ vérifie $|z| \le 1$.
+:::
+
+## Question 2 : Coefficients décroissants
+
+::: methode
+Le polynôme « renversé » $P^*$ a les coefficients de $P$ dans l’ordre inverse, donc croissants, et ses racines sont les **inverses** de celles de $P$ : la question 1 s’applique à $P^*$.
+:::
+
+::: etape Le polynôme renversé
+Pour $z \ne 0$ :
+$$
+\begin{aligned}
+z^nP\left(\frac{1}{z}\right) &= \sum_{k=0}^{n} a_kz^{n-k} \\
+&= P^*(z).
+\end{aligned}
+$$
+:::
+
+::: etape Les racines de $P$
+$0$ n’est pas racine de $P$, car $P(0) = a_0 \gt 0$. Si $P(z) = 0$, alors $P^*\left(\dfrac{1}{z}\right) = \dfrac{1}{z^n}P(z) = 0$. Les coefficients $a_n \le a_{n-1} \le \cdots \le a_0$ de $P^*$ sont strictement positifs et croissants : d’après la question 1, $\left|\dfrac{1}{z}\right| \le 1$.
+:::
+
+::: resultat
+Si $a_0 \ge a_1 \ge \cdots \ge a_n \gt 0$, toute racine $z$ de $P$ vérifie $|z| \ge 1$.
+:::
+
+## Question 3 : La couronne $\alpha \le |z| \le \beta$
+
+::: methode
+Un changement d’échelle $X \mapsto \beta X$ multiplie le coefficient d’indice $k$ par $\beta^k$ ; le choix de $\beta$ rend la suite des coefficients croissante, et la question 1 s’applique. Même idée avec $\alpha$ et la question 2.
+:::
+
+::: etape Majoration par $\beta$
+Posons $Q(X) = P(\beta X) = \sum_{k} a_k\beta^kX^k$. Ses coefficients $b_k = a_k\beta^k$ sont strictement positifs et
+$$\frac{b_{k+1}}{b_k} = \frac{\beta a_{k+1}}{a_k} \ge 1,$$
+car $\dfrac{a_k}{a_{k+1}} \le \beta$. D’après la question 1, les racines de $Q$ sont de module $\le 1$. Si $P(z) = 0$, alors $Q\left(\dfrac{z}{\beta}\right) = 0$, donc $\left|\dfrac{z}{\beta}\right| \le 1$.
+:::
+
+::: etape Minoration par $\alpha$
+Posons $R(X) = P(\alpha X)$, de coefficients $c_k = a_k\alpha^k$. Cette fois,
+$$\frac{c_{k+1}}{c_k} = \frac{\alpha a_{k+1}}{a_k} \le 1,$$
+car $\dfrac{a_k}{a_{k+1}} \ge \alpha$. D’après la question 2, les racines de $R$ sont de module $\ge 1$. Si $P(z) = 0$, alors $R\left(\dfrac{z}{\alpha}\right) = 0$, donc $\left|\dfrac{z}{\alpha}\right| \ge 1$.
+:::
+
+::: resultat
+Toutes les racines de $P$ sont dans la couronne $\alpha \le |z| \le \beta$.
+:::
+
+## Question 4 : Deux applications
+
+::: methode
+On calcule les quotients de deux coefficients consécutifs, puis on lit $\alpha$ et $\beta$.
+:::
+
+::: etape a) Les quotients
+Ici $(a_0, a_1, a_2, a_3, a_4) = (6, 4, 3, 2, 1)$, et
+$$
+\begin{aligned}
+&\frac{a_0}{a_1} = \frac{3}{2}, \quad \frac{a_1}{a_2} = \frac{4}{3}, \\
+&\frac{a_2}{a_3} = \frac{3}{2}, \quad \frac{a_3}{a_4} = 2.
+\end{aligned}
+$$
+Donc $\alpha = \dfrac{4}{3}$ et $\beta = 2$ : toutes les racines vérifient $\dfrac{4}{3} \le |z| \le 2$.
+:::
+
+::: etape a) Comparaison avec le disque de Cauchy
+Le polynôme est unitaire et le plus grand module de ses autres coefficients vaut $6$ : le disque de Cauchy donne seulement $|z| \le 7$. Un calcul numérique situe les quatre racines (deux paires conjuguées) aux modules $1{,}48$ et $1{,}65$ environ, bien dans la couronne.
+:::
+
+[IMAGE_1]
+
+::: etape b) Le cas $1 + X + \cdots + X^n$
+Tous les coefficients valent $1$, donc $\alpha = \beta = 1$ : toutes les racines sont de module $1$. Directement : $(X - 1)(1 + X + \cdots + X^n)$ vaut $X^{n+1} - 1$, donc les racines sont les racines $(n + 1)$-ièmes de l’unité autres que $1$, toutes de module $1$.
+:::
+
+::: resultat
+- a) Les racines de $X^4 + 2X^3 + 3X^2 + 4X + 6$ sont dans la couronne $\dfrac{4}{3} \le |z| \le 2$, alors que le disque de Cauchy donne seulement $|z| \le 7$.
+- b) $\alpha = \beta = 1$ : les racines sont sur le cercle unité, ce sont les racines $(n + 1)$-ièmes de l’unité différentes de $1$.
+:::
+
+::: retenir
+Pour localiser les racines dans $\mathbb{C}$, on cherche un terme qui **domine** tous les autres sur une région : là, le polynôme ne peut pas s’annuler. Le choix d’un bon multiplicateur (ici $1 - X$) ou d’un changement d’échelle (ici $X \mapsto \beta X$) transforme une inégalité grossière en un résultat précis.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Multiplier par $1 - X$ fait apparaître les $a_k - a_{k-1} \ge 0$ ; pour $|z| \gt 1$, $|(1 - z)P(z)| \gt 0$ : les racines vérifient $|z| \le 1$.
+2. Les racines de $P^*$ sont les inverses de celles de $P$ : $|z| \ge 1$.
+3. Questions 1 et 2 appliquées à $P(\beta X)$ et à $P(\alpha X)$ : $\alpha \le |z| \le \beta$.
+4. a) $\dfrac{4}{3} \le |z| \le 2$ (Cauchy : $|z| \le 7$) ; b) $|z| = 1$.
+
+===
+
+=== Découverte - Degré, coefficient dominant et équations polynomiales
+Id: 5670
+Difficulté: easy
+
+Énoncé: <!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier naturel non nul et $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$.
+
+1. Déterminer le degré et le coefficient dominant de $A_n = (X + 1)^n - (X - 1)^n$.
+2. Soit $P \in \mathbb{K}[X]$ de degré $d \ge 1$. Montrer que $P(X + 1) - P(X)$ est de degré $d - 1$. En déduire les polynômes $P$ tels que $P(X + 1) = P(X)$.
+3. Soient $P, Q \in \mathbb{C}[X]$ tels que $P^2 = XQ^2$. Montrer que $P = Q = 0$.
+4. Déterminer les polynômes $P \in \mathbb{K}[X]$ tels que $P \circ P = P$.
+5. Déterminer les polynômes $P \in \mathbb{K}[X]$ tels que $P(X^2) = (X^2 + 1)P(X)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Degré de $(X + 1)^n - (X - 1)^n$
+
+::: methode
+Les deux termes dominants $X^n$ se compensent : le degré **chute**. On développe par la formule du binôme pour trouver le premier coefficient qui ne s’annule pas.
+:::
+
+::: etape Développement
+Par la formule du binôme :
+$$A_n = \sum_{k=0}^{n} \binom{n}{k}\left(1 - (-1)^{n-k}\right)X^k.$$
+- Pour $k = n$ : $1 - (-1)^0 = 0$, le terme en $X^n$ disparaît.
+- Pour $k = n - 1$ : $\binom{n}{n-1}\left(1 - (-1)^1\right) = 2n$.
+:::
+
+::: resultat
+$\deg A_n = n - 1$, et le coefficient dominant de $A_n$ vaut $2n$.
+:::
+
+::: attention
+La règle $\deg(P + Q) \le \max(\deg P, \deg Q)$ n’est qu’une **inégalité** : ici, deux polynômes de degré $n$ ont une différence de degré $n - 1$.
+:::
+
+## Question 2 : Degré de $P(X + 1) - P(X)$
+
+::: methode
+On applique la question 1 monôme par monôme : $(X + 1)^k - X^k$ est de degré $k - 1$. Le terme de plus haut degré vient donc du monôme dominant de $P$.
+:::
+
+::: etape Chaque monôme perd un degré
+Écrivons $P = \sum_{k=0}^{d} a_k X^k$ avec $a_d \ne 0$. Alors
+$$
+\begin{aligned}
+&P(X + 1) - P(X) \\
+&= \sum_{k=1}^{d} a_k\left((X + 1)^k - X^k\right).
+\end{aligned}
+$$
+Pour $k \ge 1$, la formule du binôme donne
+$$(X + 1)^k - X^k = kX^{k-1} + R_k,$$
+avec $\deg R_k \lt k - 1$.
+:::
+
+::: etape Le terme dominant
+Le terme $k = d$ apporte $d\,a_d X^{d-1}$, avec $d\,a_d \ne 0$ ; les termes $k \lt d$ sont de degré $\le d - 2$. Donc $P(X + 1) - P(X)$ est de degré $d - 1$, de coefficient dominant $d\,a_d$.
+:::
+
+::: etape Les polynômes tels que $P(X + 1) = P(X)$
+- Si $P$ n’était pas constant ($d \ge 1$), le polynôme $P(X + 1) - P(X)$ serait de degré $d - 1 \ge 0$, donc non nul : contradiction.
+- Réciproquement, un polynôme constant vérifie $P(X + 1) = P(X)$.
+:::
+
+::: resultat
+$\deg\big(P(X + 1) - P(X)\big) = d - 1$, et $P(X + 1) = P(X)$ si et seulement si $P$ est constant.
+:::
+
+::: retenir
+Un polynôme étant déterminé par sa fonction polynomiale, on a aussi : une fonction polynomiale $1$-périodique sur $\mathbb{R}$ est constante. On peut le retrouver autrement : $P - P(0)$ s’annule en tous les entiers, donc a une infinité de racines.
+:::
+
+## Question 3 : L’équation $P^2 = XQ^2$
+
+::: methode
+On compare les **parités** des degrés : $\deg(P^2)$ est pair, $\deg(XQ^2)$ est impair dès que $Q \ne 0$.
+:::
+
+::: etape Si $Q \ne 0$
+Alors $XQ^2 \ne 0$ (intégrité), donc $P \ne 0$, et
+$$2\deg P = 1 + 2\deg Q.$$
+Un entier pair serait égal à un entier impair : c’est impossible.
+:::
+
+::: etape Conclusion
+Donc $Q = 0$, puis $P^2 = 0$, et $P = 0$ car $\mathbb{C}[X]$ est intègre.
+:::
+
+::: resultat
+Si $P^2 = XQ^2$, alors $P = Q = 0$.
+:::
+
+::: attention
+Sans la règle $\deg(PQ) = \deg P + \deg Q$, on serait tenté d’écrire « $P = \sqrt{X}\,Q$ », ce qui n’a aucun sens : $\sqrt{X}$ n’est pas un polynôme.
+:::
+
+## Question 4 : L’équation $P \circ P = P$
+
+::: methode
+Si $\deg P = d \ge 1$, le degré de $P \circ P$ vaut $d^2$ : l’égalité des degrés impose $d$, puis l’identification des coefficients conclut. Les polynômes constants se traitent à part, car la formule $\deg(P \circ Q) = \deg P \times \deg Q$ suppose $\deg Q \ge 1$.
+:::
+
+::: etape Polynômes constants
+Si $P = c$ (y compris $c = 0$), alors $P \circ P = P(c) = c = P$ : tous conviennent.
+:::
+
+::: etape Le degré si $P$ n’est pas constant
+Si $\deg P = d \ge 1$, alors $\deg(P \circ P) = d \times d = d^2$. L’égalité $d^2 = d$ avec $d \ge 1$ impose $d = 1$.
+:::
+
+::: etape Identification
+Écrivons $P = aX + b$ avec $a \ne 0$. Alors
+$$
+\begin{aligned}
+P \circ P &= a(aX + b) + b \\
+&= a^2X + ab + b.
+\end{aligned}
+$$
+L’égalité avec $aX + b$ donne $a^2 = a$, donc $a = 1$ (car $a \ne 0$), puis $ab + b = b$, donc $b = 0$ : $P = X$, qui convient.
+:::
+
+::: resultat
+Les solutions sont les polynômes constants et le polynôme $X$.
+:::
+
+## Question 5 : L’équation $P(X^2) = (X^2 + 1)P(X)$
+
+::: methode
+Le degré fixe d’abord la forme de $P$ (degré $2$), puis l’identification des coefficients détermine $P$.
+:::
+
+::: etape Le degré
+Le polynôme nul convient. Si $P \ne 0$, notons $d = \deg P$. Comme $\deg X^2 = 2 \ge 1$, $\deg P(X^2) = 2d$, tandis que $\deg\big((X^2 + 1)P\big) = 2 + d$. Donc $2d = d + 2$, soit $d = 2$.
+:::
+
+::: etape Identification
+Écrivons $P = aX^2 + bX + c$. D’un côté, $P(X^2) = aX^4 + bX^2 + c$. De l’autre :
+$$
+\begin{aligned}
+&(X^2 + 1)(aX^2 + bX + c) \\
+&= aX^4 + bX^3 + (a + c)X^2 \\
+&\quad + bX + c.
+\end{aligned}
+$$
+On identifie : coefficient de $X^3$ : $b = 0$ ; de $X^2$ : $b = a + c$, donc $c = -a$ ; les autres coefficients sont alors égaux.
+:::
+
+::: etape Vérification
+Pour $P = a(X^2 - 1)$ :
+$$
+\begin{aligned}
+P(X^2) &= a(X^4 - 1) \\
+&= (X^2 + 1)\,a(X^2 - 1).
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions sont les polynômes $a(X^2 - 1)$, avec $a \in \mathbb{K}$ (le cas $a = 0$ donnant le polynôme nul).
+:::
+
+::: retenir
+Dans une équation polynomiale, on commence presque toujours par le **degré** : il réduit le problème à un nombre fini de coefficients inconnus. On n’oublie pas le polynôme nul, de degré $-\infty$, qu’il faut traiter à part.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\deg A_n = n - 1$, coefficient dominant $2n$.
+2. $P(X + 1) - P(X)$ est de degré $d - 1$ (coefficient dominant $d\,a_d$) ; $P(X + 1) = P(X)$ si et seulement si $P$ est constant.
+3. Si $Q \ne 0$, $2\deg P = 1 + 2\deg Q$ est impossible ; donc $Q = 0$, puis $P = 0$.
+4. Les constantes et $X$.
+5. $P = a(X^2 - 1)$, $a \in \mathbb{K}$.
+
+===
+
+=== Découverte - Division euclidienne posée, schéma de Horner et restes
+Id: 5671
+Difficulté: easy
+Image: v1_n467_ex5671_1_n2_horner.png,v1_n467_ex5671_2_n2_division.png,v1_n467_ex5671_3_n2_horner_corrige.png,v1_n467_ex5671_4_n2_taylor.png
+
+Énoncé: <!-- optitab:1 -->
+1. Poser la division euclidienne de $A = 4X^4 + 2X^3 + X^2 - X + 3$ par $B = 2X^2 - X + 1$.
+2. On pose $P = X^4 - 2X^3 - 3X^2 + 4X + 5$. Compléter le schéma de Horner ci-dessous pour calculer $P(3)$, puis en déduire le quotient et le reste de la division euclidienne de $P$ par $X - 3$.
+
+[IMAGE_1]
+
+3. En répétant la méthode de Horner sur les quotients successifs, écrire $P$ selon les puissances de $X - 3$. Contrôler le résultat à l’aide de la formule de Taylor, puis à l’aide du programme Python suivant :
+
+```python
+def taylor(c, a):
+    # c = [a_n, ..., a_1, a_0]
+    c = list(c)
+    res = []
+    while c:
+        b = [c[0]]
+        for x in c[1:]:
+            b.append(a * b[-1] + x)
+        res.append(b.pop())
+        c = b
+    return res
+
+print(taylor([1, -2, -3, 4, 5], 3))
+```
+
+4. Pour $n \in \mathbb{N}$, déterminer, sans poser de division, le reste de la division euclidienne de $X^n$ par $X^2 - 3X + 2$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une division posée par un diviseur non unitaire
+
+::: methode
+À chaque étape, on divise le terme dominant du reste partiel par celui de $B$, à savoir $2X^2$. Le coefficient dominant de $B$ n’étant pas $1$, des fractions peuvent apparaître : c’est normal, on travaille dans un corps.
+:::
+
+::: etape Première étape
+$\dfrac{4X^4}{2X^2} = 2X^2$. On retranche $2X^2 B = 4X^4 - 2X^3 + 2X^2$ :
+$$A - 2X^2B = 4X^3 - X^2 - X + 3.$$
+:::
+
+::: etape Deuxième étape
+$\dfrac{4X^3}{2X^2} = 2X$. On retranche $2XB = 4X^3 - 2X^2 + 2X$ au reste partiel $4X^3 - X^2 - X + 3$ ; il reste
+$$X^2 - 3X + 3.$$
+:::
+
+::: etape Troisième étape
+$\dfrac{X^2}{2X^2} = \dfrac{1}{2}$. On retranche $\dfrac{1}{2}B = X^2 - \dfrac{1}{2}X + \dfrac{1}{2}$ :
+$$X^2 - 3X + 3 - \frac{1}{2}B = -\frac{5}{2}X + \frac{5}{2}.$$
+Ce reste est de degré $1 \lt 2$ : on s’arrête.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$Q = 2X^2 + 2X + \frac{1}{2},$$
+$$R = -\frac{5}{2}X + \frac{5}{2}.$$
+:::
+
+::: attention
+On ne s’arrête pas au reste $X^2 - 3X + 3$ : son degré est encore égal à $\deg B = 2$. La condition d’arrêt est $\deg R \lt \deg B$, strictement.
+:::
+
+## Question 2 : Le schéma de Horner en $3$
+
+::: methode
+On descend les coefficients de gauche à droite : chaque case vaut « $3 \times$ la case précédente $+$ le coefficient au-dessus ». La dernière case est $P(3)$, les autres sont les coefficients du quotient par $X - 3$.
+:::
+
+::: etape Les calculs
+$$
+\begin{aligned}
+b_4 &= 1 \\
+b_3 &= 3 \times 1 - 2 = 1 \\
+b_2 &= 3 \times 1 - 3 = 0 \\
+b_1 &= 3 \times 0 + 4 = 4 \\
+b_0 &= 3 \times 4 + 5 = 17
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: etape Contrôle direct
+$P(3) = 81 - 54 - 27 + 12 + 5 = 17$.
+:::
+
+::: resultat
+$P(3) = 17$, et $P = (X - 3)(X^3 + X^2 + 4) + 17$ : le quotient est $X^3 + X^2 + 4$, le reste $17$.
+:::
+
+::: retenir
+Le schéma de Horner fait **deux choses à la fois** : il évalue $P$ en $3$ avec $4$ multiplications seulement, et il donne le quotient de $P$ par $X - 3$.
+:::
+
+## Question 3 : $P$ selon les puissances de $X - 3$
+
+::: methode
+Si $P = (X - 3)Q_1 + r_0$, puis $Q_1 = (X - 3)Q_2 + r_1$, et ainsi de suite, alors
+$$
+\begin{aligned}
+P &= r_0 + r_1(X - 3) \\
+&\quad + r_2(X - 3)^2 + \cdots
+\end{aligned}
+$$
+Chaque reste $r_k$ s’obtient par un nouveau schéma de Horner, appliqué au quotient précédent.
+:::
+
+::: etape Les schémas successifs
+- $P$ : coefficients $1, -2, -3, 4, 5$ ; on obtient $1, 1, 0, 4$ et le reste $r_0 = 17$.
+- $Q_1 = X^3 + X^2 + 4$ : on obtient $1, 4, 12$ et $r_1 = 40$.
+- $Q_2 = X^2 + 4X + 12$ : on obtient $1, 7$ et $r_2 = 33$.
+- $Q_3 = X + 7$ : on obtient $1$ et $r_3 = 10$ ; enfin $r_4 = 1$.
+:::
+
+[IMAGE_4]
+
+::: etape Contrôle par la formule de Taylor
+Le coefficient de $(X - 3)^k$ doit valoir $\dfrac{P^{(k)}(3)}{k!}$.
+- $P' = 4X^3 - 6X^2 - 6X + 4$, donc $P'(3) = 108 - 54 - 18 + 4 = 40$.
+- $P'' = 12X^2 - 12X - 6$, donc $\dfrac{P''(3)}{2} = \dfrac{108 - 36 - 6}{2} = 33$.
+- $P''' = 24X - 12$, donc $\dfrac{P'''(3)}{6} = \dfrac{60}{6} = 10$ ; et $\dfrac{P^{(4)}(3)}{24} = 1$.
+:::
+
+::: etape Contrôle par le programme
+La fonction `taylor` répète le schéma de Horner : la liste `b` reçoit les coefficients du quotient, son dernier élément (le reste) est ajouté à `res`, puis on recommence avec le quotient. Le programme affiche :
+
+```console
+[17, 40, 33, 10, 1]
+```
+:::
+
+::: resultat
+$$
+\begin{aligned}
+P &= 17 + 40(X - 3) + 33(X - 3)^2 \\
+&\quad + 10(X - 3)^3 + (X - 3)^4.
+\end{aligned}
+$$
+:::
+
+::: retenir
+Les coefficients de la formule de Taylor en $a$ s’obtiennent sans aucune dérivation, par des schémas de Horner successifs. C’est la méthode la plus rapide pour « recentrer » un polynôme en $a$.
+:::
+
+## Question 4 : Reste de $X^n$ par $X^2 - 3X + 2$
+
+::: methode
+Le reste est de degré au plus $1$ : $R = \alpha X + \beta$. Les racines du diviseur, $1$ et $2$, annulent le terme $BQ$ : en évaluant l’égalité de division en $1$ et en $2$, on obtient deux équations qui déterminent $\alpha$ et $\beta$.
+:::
+
+::: etape Évaluation aux racines du diviseur
+$X^2 - 3X + 2 = (X - 1)(X - 2)$. Écrivons $X^n = (X - 1)(X - 2)Q + \alpha X + \beta$. En $1$, puis en $2$ :
+$$\alpha + \beta = 1, \qquad 2\alpha + \beta = 2^n.$$
+:::
+
+::: etape Résolution
+Par différence, $\alpha = 2^n - 1$, puis $\beta = 1 - \alpha = 2 - 2^n$.
+:::
+
+::: resultat
+Le reste est $R = (2^n - 1)X + 2 - 2^n$.
+:::
+
+::: attention
+Cette méthode suppose que l’on connaisse les racines du diviseur et qu’elles soient **simples**. Pour un diviseur comme $(X - 1)^2$, une seule équation est obtenue en $1$ : il faut alors ajouter une condition sur les dérivées.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $Q = 2X^2 + 2X + \dfrac{1}{2}$ et $R = -\dfrac{5}{2}X + \dfrac{5}{2}$.
+2. $P(3) = 17$ ; quotient $X^3 + X^2 + 4$, reste $17$.
+3. Coefficients de $P$ selon les puissances de $X - 3$ : $17$, $40$, $33$, $10$, $1$.
+4. $R = (2^n - 1)X + 2 - 2^n$.
+
+===
+
+=== Découverte - Factorisation dans ℂ[X] et ℝ[X] : racines complexes et polygones réguliers
+Id: 5673
+Difficulté: easy
+Image: v1_n467_ex5673_1_n4_hexagone.png,v1_n467_ex5673_2_n4_x4plus4.png,v1_n467_ex5673_3_n4_cordes.png
+
+Énoncé: <!-- optitab:1 -->
+1. Factoriser $X^4 + 4$ en produit de polynômes irréductibles dans $\mathbb{C}[X]$, puis dans $\mathbb{R}[X]$.
+2. Soit $n \in \mathbb{N}^*$. Montrer que $X^2 + X + 1$ divise $X^{2n} + X^n + 1$ si et seulement si $n$ n’est pas multiple de $3$. Le polynôme $X^{2n} + X^n + 1$ est-il parfois divisible par $(X^2 + X + 1)^2$ ?
+3. Soient $n \ge 2$ et $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$.
+   - a) Montrer que $1 + X + \cdots + X^{n-1}$ est égal à $\prod_{k=1}^{n-1} (X - \omega^k)$.
+   - b) En déduire $\prod_{k=1}^{n-1} (1 - \omega^k) = n$, puis la valeur de $\prod_{k=1}^{n-1} \sin\dfrac{k\pi}{n}$.
+   - c) Interpréter pour $n = 6$ sur la figure : $A_0, \dots, A_5$ sont les points d’affixes $1, \omega, \dots, \omega^5$.
+
+[IMAGE_1]
+
+4. Déterminer le polynôme unitaire $P \in \mathbb{R}[X]$ de plus petit degré qui admet $1 + \mathrm{i}$ pour racine double et $2$ pour racine simple. Donner sa décomposition en facteurs irréductibles dans $\mathbb{R}[X]$, puis le développer.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Factorisation de $X^4 + 4$
+
+::: methode
+On cherche les racines complexes ($z^4 = -4$), puis on regroupe les racines conjuguées. Un contrôle algébrique est possible : en ajoutant et retranchant $4X^2$, on fait apparaître une différence de deux carrés.
+:::
+
+::: etape Les racines complexes
+$-4 = 4\mathrm{e}^{\mathrm{i}\pi}$ ; les solutions de $z^4 = -4$ sont les $\sqrt{2}\,\mathrm{e}^{\mathrm{i}(\pi/4 + k\pi/2)}$, $k \in \{0, 1, 2, 3\}$ :
+$$1 + \mathrm{i}, \quad -1 + \mathrm{i}, \quad -1 - \mathrm{i}, \quad 1 - \mathrm{i}.$$
+:::
+
+::: etape Dans $\mathbb{C}[X]$, puis dans $\mathbb{R}[X]$
+Dans $\mathbb{C}[X]$, $X^4 + 4$ est le produit des quatre facteurs $X - z$. On regroupe les paires conjuguées :
+$$
+\begin{aligned}
+&(X - 1 - \mathrm{i})(X - 1 + \mathrm{i}) \\
+&= X^2 - 2X + 2,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&(X + 1 - \mathrm{i})(X + 1 + \mathrm{i}) \\
+&= X^2 + 2X + 2.
+\end{aligned}
+$$
+Ces deux facteurs ont un discriminant $-4 \lt 0$ : ils sont irréductibles dans $\mathbb{R}[X]$.
+:::
+
+[IMAGE_2]
+
+::: etape Contrôle algébrique
+$$
+\begin{aligned}
+X^4 + 4 &= (X^2 + 2)^2 - 4X^2 \\
+&= (X^2 + 2 - 2X) \\
+&\quad \times (X^2 + 2 + 2X).
+\end{aligned}
+$$
+:::
+
+::: resultat
+- Dans $\mathbb{C}[X]$ : $X^4 + 4$ est le produit des quatre facteurs $X - z$, pour $z \in \{1 \pm \mathrm{i},\ -1 \pm \mathrm{i}\}$.
+- Dans $\mathbb{R}[X]$ :
+$$
+\begin{aligned}
+X^4 + 4 &= (X^2 - 2X + 2) \\
+&\quad \times (X^2 + 2X + 2).
+\end{aligned}
+$$
+:::
+
+::: attention
+$X^4 + 4$ n’a aucune racine réelle, et pourtant il n’est pas irréductible dans $\mathbb{R}[X]$ : le critère « pas de racine $\iff$ irréductible » ne vaut qu’en degré $2$ ou $3$.
+:::
+
+## Question 2 : Divisibilité par $X^2 + X + 1$
+
+::: methode
+Dans $\mathbb{C}[X]$, la divisibilité se lit sur les racines : $X^2 + X + 1 = (X - \mathrm{j})(X - \mathrm{j}^2)$ a deux racines simples, donc il divise $P_n = X^{2n} + X^n + 1$ si et seulement si $P_n(\mathrm{j}) = P_n(\mathrm{j}^2) = 0$. Pour le carré, il faut des racines **doubles** : on regarde la dérivée.
+:::
+
+::: etape Calcul de $P_n(\mathrm{j})$
+Comme $\mathrm{j}^3 = 1$, $\mathrm{j}^n$ ne dépend que du reste de $n$ modulo $3$, et $1 + \mathrm{j} + \mathrm{j}^2 = 0$.
+- Si $n = 3q$ : $\mathrm{j}^n = 1$ et $P_n(\mathrm{j}) = 3$.
+- Si $n = 3q + 1$ : $P_n(\mathrm{j}) = \mathrm{j}^2 + \mathrm{j} + 1 = 0$.
+- Si $n = 3q + 2$ : $P_n(\mathrm{j}) = \mathrm{j}^4 + \mathrm{j}^2 + 1$, qui vaut $\mathrm{j} + \mathrm{j}^2 + 1 = 0$.
+:::
+
+::: etape La racine conjuguée
+$P_n$ est à coefficients réels et $\mathrm{j}^2 = \overline{\mathrm{j}}$, donc $P_n(\mathrm{j}^2) = \overline{P_n(\mathrm{j})}$ : il s’annule en même temps que $P_n(\mathrm{j})$.
+:::
+
+::: etape Divisibilité par le carré
+Si $3 \nmid n$, $\mathrm{j}$ est racine de $P_n$ ; elle serait double si $P_n'(\mathrm{j}) = 0$. Or
+$$P_n'(\mathrm{j}) = n\,\mathrm{j}^{n-1}(2\mathrm{j}^n + 1).$$
+Comme $|2\mathrm{j}^n| = 2 \ne 1$, on a $2\mathrm{j}^n + 1 \ne 0$, donc $P_n'(\mathrm{j}) \ne 0$ : $\mathrm{j}$ est racine simple.
+:::
+
+::: resultat
+$X^2 + X + 1$ divise $X^{2n} + X^n + 1$ si et seulement si $3 \nmid n$, et $(X^2 + X + 1)^2$ ne le divise jamais.
+:::
+
+## Question 3 : Produit des $1 - \omega^k$ et produit de sinus
+
+::: methode
+On part de la factorisation de $X^n - 1$ et on simplifie par $X - 1$ ; l’évaluation en $1$ donne le produit. Le passage aux sinus utilise l’angle moitié pour calculer le module de $1 - \omega^k$.
+:::
+
+::: etape a) Simplification par $X - 1$
+$X^n - 1 = \prod_{k=0}^{n-1}(X - \omega^k)$, et le facteur $k = 0$ est $X - 1$. D’autre part,
+$$
+\begin{aligned}
+X^n - 1 &= (X - 1) \\
+&\quad \times (1 + X + \cdots + X^{n-1}).
+\end{aligned}
+$$
+Par intégrité de $\mathbb{C}[X]$, on simplifie par $X - 1 \ne 0$ :
+$$
+\begin{aligned}
+&1 + X + \cdots + X^{n-1} \\
+&= \prod_{k=1}^{n-1}(X - \omega^k).
+\end{aligned}
+$$
+:::
+
+::: etape b) Évaluation en $1$
+En $X = 1$, le membre de gauche vaut $n$ : $\prod_{k=1}^{n-1}(1 - \omega^k) = n$.
+:::
+
+::: etape b) Module de $1 - \omega^k$
+Par l’angle moitié, avec $\theta = \dfrac{k\pi}{n}$ :
+$$
+\begin{aligned}
+1 - \mathrm{e}^{2\mathrm{i}\theta} &= \mathrm{e}^{\mathrm{i}\theta}\left(\mathrm{e}^{-\mathrm{i}\theta} - \mathrm{e}^{\mathrm{i}\theta}\right) \\
+&= -2\mathrm{i}\sin\theta\,\mathrm{e}^{\mathrm{i}\theta}.
+\end{aligned}
+$$
+Pour $1 \le k \le n - 1$, $\theta \in \left]0\,;\pi\right[$, donc $\sin\theta \gt 0$ et $|1 - \omega^k| = 2\sin\dfrac{k\pi}{n}$.
+:::
+
+::: etape b) Le produit des sinus
+En prenant les modules dans le produit :
+$$2^{n-1}\prod_{k=1}^{n-1}\sin\frac{k\pi}{n} = n.$$
+:::
+
+::: etape c) Interprétation géométrique
+$|1 - \omega^k| = A_0A_k$ : le produit des longueurs des cordes issues d’un sommet du polygone régulier inscrit dans le cercle unité vaut $n$. Pour $n = 6$ : $1 \times \sqrt{3} \times 2 \times \sqrt{3} \times 1 = 6$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$\prod_{k=1}^{n-1}(1 - \omega^k) = n,$$
+$$\prod_{k=1}^{n-1}\sin\frac{k\pi}{n} = \frac{n}{2^{n-1}}.$$
+:::
+
+::: retenir
+Pour $n = 3$ : $\sin\dfrac{\pi}{3}\sin\dfrac{2\pi}{3} = \dfrac{3}{4}$, ce que l’on vérifie directement. Évaluer une factorisation en un point bien choisi est une source inépuisable d’identités.
+:::
+
+## Question 4 : Un polynôme réel de racines prescrites
+
+::: methode
+Un polynôme **réel** qui admet $1 + \mathrm{i}$ comme racine double admet aussi $1 - \mathrm{i}$ comme racine double. On en déduit un diviseur obligatoire, par la caractérisation de la divisibilité par les racines dans $\mathbb{C}[X]$.
+:::
+
+::: etape Les racines imposées
+Si $P \in \mathbb{R}[X]$ convient, $1 - \mathrm{i} = \overline{1 + \mathrm{i}}$ est racine de $P$ de même multiplicité, au moins $2$. Les racines $1 + \mathrm{i}$, $1 - \mathrm{i}$ (au moins doubles) et $2$ (au moins simple) font que
+$$
+\begin{aligned}
+D &= (X - 1 - \mathrm{i})^2(X - 1 + \mathrm{i})^2 \\
+&\quad \times (X - 2)
+\end{aligned}
+$$
+divise $P$. Donc $\deg P \ge 5$.
+:::
+
+::: etape Le polynôme minimal
+$D$ est unitaire de degré $5$ et convient : $1 + \mathrm{i}$ y est exactement double et $2$ simple. En regroupant les facteurs conjugués :
+$$D = (X^2 - 2X + 2)^2(X - 2).$$
+C’est un polynôme réel ; c’est le seul unitaire de degré $5$ multiple de $D$.
+:::
+
+::: etape Développement
+On développe d’abord le carré :
+$$
+\begin{aligned}
+&(X^2 - 2X + 2)^2 \\
+&= X^4 - 4X^3 + 8X^2 - 8X + 4,
+\end{aligned}
+$$
+puis, en multipliant par $X - 2$ :
+$$
+\begin{aligned}
+P &= X^5 - 6X^4 + 16X^3 \\
+&\quad - 24X^2 + 20X - 8.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P = (X^2 - 2X + 2)^2(X - 2)$, de degré $5$, avec $X^2 - 2X + 2$ ($\Delta = -4 \lt 0$) et $X - 2$ irréductibles dans $\mathbb{R}[X]$.
+:::
+
+::: attention
+Le polynôme $(X - 1 - \mathrm{i})^2(X - 2)$, de degré $3$, a bien les racines demandées, mais il n’est pas réel. La contrainte « coefficients réels » double le facteur complexe.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Dans $\mathbb{R}[X]$, $X^4 + 4$ est le produit de $X^2 - 2X + 2$ et de $X^2 + 2X + 2$ ; dans $\mathbb{C}[X]$, racines $\pm 1 \pm \mathrm{i}$.
+2. Divisible si et seulement si $3 \nmid n$ ; jamais par $(X^2 + X + 1)^2$.
+3. $\prod (1 - \omega^k) = n$ et $\prod \sin\dfrac{k\pi}{n} = \dfrac{n}{2^{n-1}}$.
+4. $P = (X^2 - 2X + 2)^2(X - 2)$, de degré $5$.
+
+===
+
+=== Découverte - Formules de Viète : sommes de puissances des racines et système symétrique
+Id: 5672
+Difficulté: easy
+Image: v1_n467_ex5672_1_n3_racines.png,v1_n467_ex5672_2_n3_courbes.png
+
+Énoncé: <!-- optitab:1 -->
+1. On note $a$, $b$, $c$ les racines complexes, comptées avec multiplicité, de $P = X^3 - X - 1$.
+   - a) Justifier leur existence, puis calculer $a + b + c$, $ab + bc + ca$ et $abc$.
+   - b) En déduire $a^2 + b^2 + c^2$, puis $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c}$, puis $a^3 + b^3 + c^3$.
+2. Déterminer le polynôme unitaire de degré $3$ dont les racines sont $a^2$, $b^2$ et $c^2$.
+3. Résoudre dans $\mathbb{C}^3$ le système
+   $$\left\{\begin{aligned} x + y + z &= 2 \\ x^2 + y^2 + z^2 &= 6 \\ x^3 + y^3 + z^3 &= 8 \end{aligned}\right.$$
+4. Déterminer les réels $\lambda$ pour lesquels l’une des racines de $X^3 - 7X + \lambda$ est le double d’une autre, et factoriser le polynôme dans chaque cas.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Fonctions symétriques des racines de $X^3 - X - 1$
+
+::: methode
+On ne connaît pas les racines, mais les formules de Viète donnent les **fonctions symétriques élémentaires** $\sigma_1$, $\sigma_2$, $\sigma_3$ ; toute expression symétrique des racines s’écrit à l’aide de celles-ci.
+:::
+
+::: etape a) Existence et formules de Viète
+D’après le théorème de d’Alembert-Gauss, $P$ est scindé sur $\mathbb{C}$ : $P = (X - a)(X - b)(X - c)$. Les coefficients de $P$ sont, de $X^3$ à la constante, $1$, $0$, $-1$ et $-1$. Les formules de Viète donnent donc
+$$
+\begin{aligned}
+\sigma_1 &= a + b + c = -0 = 0, \\
+\sigma_2 &= ab + bc + ca = -1, \\
+\sigma_3 &= abc = -(-1) = 1.
+\end{aligned}
+$$
+:::
+
+::: etape b) Somme des carrés et des inverses
+$$
+\begin{aligned}
+a^2 + b^2 + c^2 &= \sigma_1^2 - 2\sigma_2 \\
+&= 0 + 2 = 2.
+\end{aligned}
+$$
+Comme $abc = 1 \ne 0$, aucune racine n’est nulle, et
+$$
+\begin{aligned}
+\frac{1}{a} + \frac{1}{b} + \frac{1}{c} &= \frac{bc + ca + ab}{abc} \\
+&= -1.
+\end{aligned}
+$$
+:::
+
+::: etape b) Somme des cubes
+Chaque racine vérifie $x^3 = x + 1$. En sommant ces trois égalités :
+$$
+\begin{aligned}
+a^3 + b^3 + c^3 &= (a + b + c) + 3 \\
+&= 3.
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+- $a + b + c = 0$, $ab + bc + ca = -1$, $abc = 1$.
+- $a^2 + b^2 + c^2 = 2$, $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} = -1$ et $a^3 + b^3 + c^3 = 3$.
+:::
+
+::: attention
+$P$ n’a qu’**une** racine réelle (environ $1{,}32$) : les deux autres sont complexes conjuguées. Les formules de Viète portent sur les trois racines complexes ; on ne peut pas les appliquer « dans $\mathbb{R}$ ».
+:::
+
+## Question 2 : Le polynôme de racines $a^2$, $b^2$, $c^2$
+
+::: methode
+Un polynôme unitaire de degré $3$ est déterminé par les fonctions symétriques de ses racines : on calcule donc la somme, la somme des produits deux à deux et le produit des nombres $a^2$, $b^2$, $c^2$.
+:::
+
+::: etape Somme et produit
+D’après la question 1, $a^2 + b^2 + c^2 = 2$, et $a^2b^2c^2 = (abc)^2 = 1$.
+:::
+
+::: etape Somme des produits deux à deux
+On applique l’identité « somme des carrés » aux trois nombres $ab$, $bc$, $ca$. Leur somme vaut $\sigma_2$ ; la somme de leurs produits deux à deux vaut
+$$ab^2c + abc^2 + a^2bc = \sigma_3\sigma_1.$$
+Donc
+$$
+\begin{aligned}
+a^2b^2 + b^2c^2 + c^2a^2 &= \sigma_2^2 - 2\sigma_1\sigma_3 \\
+&= 1 - 0 = 1.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le polynôme cherché est $Q = X^3 - 2X^2 + X - 1$.
+:::
+
+::: retenir
+Contrôle astucieux : $Q(x^2) = -P(x)P(-x)$. En effet, $-P(x)P(-x)$ est le produit $(x^3 - x - 1)(x^3 - x + 1)$, qui vaut $(x^3 - x)^2 - 1$, soit $x^6 - 2x^4 + x^2 - 1$.
+:::
+
+## Question 3 : Un système symétrique
+
+::: methode
+Les trois équations donnent les sommes de puissances $p_1$, $p_2$, $p_3$ de $x$, $y$, $z$. On en déduit $\sigma_1$, $\sigma_2$, $\sigma_3$, puis $x$, $y$, $z$ sont les racines du polynôme $T^3 - \sigma_1T^2 + \sigma_2T - \sigma_3$ (formules de Viète lues à l’envers).
+:::
+
+::: etape $\sigma_1$ et $\sigma_2$
+$\sigma_1 = 2$, puis $p_2 = \sigma_1^2 - 2\sigma_2$ donne $6 = 4 - 2\sigma_2$, soit $\sigma_2 = -1$.
+:::
+
+::: etape $\sigma_3$
+Chacun des nombres $t \in \{x, y, z\}$ est racine de $T^3 - \sigma_1T^2 + \sigma_2T - \sigma_3$, donc
+$$t^3 = \sigma_1 t^2 - \sigma_2 t + \sigma_3.$$
+En sommant ces trois égalités : $p_3 = \sigma_1 p_2 - \sigma_2 p_1 + 3\sigma_3$, soit
+$$8 = 2 \times 6 + 1 \times 2 + 3\sigma_3,$$
+d’où $\sigma_3 = -2$.
+:::
+
+::: etape Le polynôme et ses racines
+$x$, $y$, $z$ sont les racines de
+$$
+\begin{aligned}
+&T^3 - 2T^2 - T + 2 \\
+&= (T - 2)(T^2 - 1) \\
+&= (T - 2)(T - 1)(T + 1).
+\end{aligned}
+$$
+Réciproquement, tout triplet formé de $2$, $1$, $-1$ dans un ordre quelconque vérifie le système : $2 + 1 - 1 = 2$, $4 + 1 + 1 = 6$, $8 + 1 - 1 = 8$.
+:::
+
+::: resultat
+Les solutions sont les $6$ triplets obtenus en permutant $(2, 1, -1)$.
+:::
+
+::: attention
+Un système symétrique se résout « à l’ordre près » : si $(2, 1, -1)$ est solution, toutes ses permutations le sont. Ne pas en oublier, ni en annoncer une seule.
+:::
+
+## Question 4 : Une racine double d’une autre
+
+::: methode
+On traduit l’hypothèse sur les racines : elles s’écrivent $\alpha$, $2\alpha$ et $\beta$. Les trois formules de Viète donnent trois équations en $\alpha$, $\beta$ et $\lambda$.
+:::
+
+::: etape Mise en équations
+Notons $\alpha$, $2\alpha$, $\beta$ les racines de $X^3 - 7X + \lambda$. Les formules de Viète donnent
+$$
+\begin{aligned}
+3\alpha + \beta &= 0, \\
+2\alpha^2 + 3\alpha\beta &= -7, \\
+2\alpha^2\beta &= -\lambda.
+\end{aligned}
+$$
+:::
+
+::: etape Résolution
+La première donne $\beta = -3\alpha$. La deuxième devient $2\alpha^2 - 9\alpha^2 = -7$, soit $\alpha^2 = 1$. Enfin $\lambda = -2\alpha^2\beta = 6\alpha^3$.
+- $\alpha = 1$ : racines $1$, $2$, $-3$ et $\lambda = 6$.
+- $\alpha = -1$ : racines $-1$, $-2$, $3$ et $\lambda = -6$.
+:::
+
+::: etape Vérification
+Le produit $(X - 1)(X - 2)(X + 3)$ vaut $(X^2 - 3X + 2)(X + 3)$, soit $X^3 - 7X + 6$ ; de même, le produit $(X + 1)(X + 2)(X - 3)$ vaut $X^3 - 7X - 6$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour $\lambda = 6$ :
+$$
+\begin{aligned}
+&X^3 - 7X + 6 \\
+&= (X - 1)(X - 2)(X + 3).
+\end{aligned}
+$$
+Pour $\lambda = -6$ :
+$$
+\begin{aligned}
+&X^3 - 7X - 6 \\
+&= (X + 1)(X + 2)(X - 3).
+\end{aligned}
+$$
+:::
+
+::: retenir
+Une condition sur les racines (« l’une est le double d’une autre », « elles sont en progression arithmétique »…) se traite en **paramétrant** les racines, puis en écrivant les formules de Viète.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\sigma_1 = 0$, $\sigma_2 = -1$, $\sigma_3 = 1$ ; $a^2 + b^2 + c^2 = 2$, $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} = -1$, $a^3 + b^3 + c^3 = 3$.
+2. $X^3 - 2X^2 + X - 1$.
+3. Les permutations de $(2, 1, -1)$.
+4. $\lambda = 6$ : $(X - 1)(X - 2)(X + 3)$ ; $\lambda = -6$ : $(X + 1)(X + 2)(X - 3)$.
+
+===
+
+=== Entraînement - Fractions rationnelles : forme irréductible, éléments simples et primitives
+Id: 5677
+Difficulté: medium
+Image: v1_n467_ex5677_1_n8_courbe.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fraction rationnelle
+$$F = \frac{X^5 + X}{X^4 - X^2}.$$
+
+1. Mettre $F$ sous forme irréductible. Préciser son degré, ainsi que ses zéros et ses pôles dans $\mathbb{C}$, avec leurs multiplicités.
+2. Déterminer la partie entière de $F$, puis décomposer $F$ en éléments simples sur $\mathbb{R}$. En déduire les asymptotes de la courbe de la fonction $x \mapsto F(x)$.
+3. En déduire une primitive de $x \mapsto F(x)$ sur $\left]1\,;+\infty\right[$.
+4. Décomposer $H = \dfrac{1}{X(X^2 + 1)}$ en éléments simples sur $\mathbb{C}$, puis sur $\mathbb{R}$. En déduire une primitive de $x \mapsto \dfrac{1}{x(x^2 + 1)}$ sur $\left]0\,;+\infty\right[$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Forme irréductible, zéros et pôles
+
+::: methode
+On factorise numérateur et dénominateur pour simplifier par leur PGCD. Zéros et pôles se lisent **seulement** sur la forme irréductible.
+:::
+
+::: etape Factorisation
+$X^5 + X = X(X^4 + 1)$ et $X^4 - X^2 = X^2(X - 1)(X + 1)$. Après simplification par $X$ :
+$$
+\begin{aligned}
+F &= \frac{X^4 + 1}{X(X - 1)(X + 1)} \\
+&= \frac{X^4 + 1}{X^3 - X}.
+\end{aligned}
+$$
+:::
+
+::: etape Irréductibilité
+Les racines de $X^4 + 1$ sont les solutions de $z^4 = -1$, de module $1$ et non réelles : $\mathrm{e}^{\pm\mathrm{i}\pi/4}$ et $\mathrm{e}^{\pm 3\mathrm{i}\pi/4}$. Aucune n’est racine de $X^3 - X$ (racines $0$, $1$, $-1$) : les deux polynômes sont premiers entre eux, et le dénominateur est unitaire.
+:::
+
+::: resultat
+- Forme irréductible : $F = \dfrac{X^4 + 1}{X^3 - X}$, de degré $4 - 3 = 1$.
+- Zéros : $\mathrm{e}^{\mathrm{i}\pi/4}$, $\mathrm{e}^{-\mathrm{i}\pi/4}$, $\mathrm{e}^{3\mathrm{i}\pi/4}$, $\mathrm{e}^{-3\mathrm{i}\pi/4}$, tous simples (aucun zéro réel).
+- Pôles : $0$, $1$ et $-1$, tous simples.
+:::
+
+::: attention
+$0$ est racine **double** de $X^4 - X^2$, mais c’est un pôle **simple** de $F$ : un facteur $X$ s’est simplifié. Lire les pôles sur l’écriture de départ donnerait une multiplicité fausse.
+:::
+
+## Question 2 : Partie entière, décomposition, asymptotes
+
+::: methode
+La partie entière est le quotient de la division euclidienne du numérateur par le dénominateur. Les trois pôles étant simples, chaque coefficient est donné par la formule $\dfrac{R(\lambda)}{Q'(\lambda)}$.
+:::
+
+::: etape Partie entière
+$X^4 + 1 = X(X^3 - X) + X^2 + 1$, donc
+$$F = X + \frac{X^2 + 1}{X^3 - X}.$$
+:::
+
+::: etape Coefficients des pôles simples
+On écrit
+$$
+\begin{aligned}
+\frac{X^2 + 1}{X^3 - X} &= \frac{a}{X} + \frac{b}{X - 1} \\
+&\quad + \frac{c}{X + 1}.
+\end{aligned}
+$$
+Avec $R = X^2 + 1$ et $Q' = 3X^2 - 1$ :
+$$a = \frac{R(0)}{Q'(0)} = \frac{1}{-1} = -1,$$
+$$b = \frac{R(1)}{Q'(1)} = \frac{2}{2} = 1,$$
+$$c = \frac{R(-1)}{Q'(-1)} = \frac{2}{2} = 1.$$
+:::
+
+::: etape Contrôle par la limite
+$x \times \dfrac{x^2 + 1}{x^3 - x} \to 1$ en $+\infty$, et cette limite vaut $a + b + c = -1 + 1 + 1 = 1$.
+:::
+
+::: etape Asymptotes
+- Les pôles réels donnent trois asymptotes verticales : $x = -1$, $x = 0$ et $x = 1$.
+- $F(x) - x = \dfrac{x^2 + 1}{x^3 - x} \to 0$ en $\pm\infty$ : la droite $y = x$ est asymptote. La courbe est au-dessus de cette droite quand $x^3 - x \gt 0$, c’est-à-dire sur $\left]-1\,;0\right[$ et $\left]1\,;+\infty\right[$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Partie entière : $X$.
+$$F = X - \frac{1}{X} + \frac{1}{X - 1} + \frac{1}{X + 1}.$$
+Asymptotes : $x = -1$, $x = 0$, $x = 1$ et $y = x$.
+:::
+
+## Question 3 : Une primitive sur $\left]1\,;+\infty\right[$
+
+::: methode
+Chaque élément simple a une primitive explicite. Sur $\left]1\,;+\infty\right[$, $x$, $x - 1$ et $x + 1$ sont strictement positifs : on peut écrire $\ln$ sans valeur absolue.
+:::
+
+::: etape Primitive terme à terme
+$$
+\begin{aligned}
+G(x) &= \frac{x^2}{2} - \ln x + \ln(x - 1) \\
+&\quad + \ln(x + 1).
+\end{aligned}
+$$
+:::
+
+::: resultat
+Une primitive de $F$ sur $\left]1\,;+\infty\right[$ est
+$$G(x) = \frac{x^2}{2} + \ln\frac{x^2 - 1}{x}.$$
+:::
+
+::: attention
+Sur un autre intervalle sans pôle, par exemple $\left]0\,;1\right[$, il faut écrire $\ln|x - 1| = \ln(1 - x)$ : la primitive dépend de l’intervalle choisi.
+:::
+
+## Question 4 : Décomposition sur $\mathbb{C}$, puis sur $\mathbb{R}$
+
+::: methode
+Sur $\mathbb{C}$, le dénominateur $X(X - \mathrm{i})(X + \mathrm{i})$ n’a que des pôles simples : la formule $\dfrac{P(\lambda)}{Q'(\lambda)}$ suffit. Sur $\mathbb{R}$, on regroupe les deux termes conjugués.
+:::
+
+::: etape Sur $\mathbb{C}$
+Avec $Q = X^3 + X$, $Q' = 3X^2 + 1$ :
+$$\frac{1}{Q'(0)} = 1,$$
+$$\frac{1}{Q'(\pm\mathrm{i})} = \frac{1}{-3 + 1} = -\frac{1}{2}.$$
+Donc
+$$H = \frac{1}{X} - \frac{1/2}{X - \mathrm{i}} - \frac{1/2}{X + \mathrm{i}}.$$
+:::
+
+::: etape Sur $\mathbb{R}$
+$$
+\begin{aligned}
+\frac{1/2}{X - \mathrm{i}} + \frac{1/2}{X + \mathrm{i}} &= \frac{1}{2} \times \frac{2X}{X^2 + 1} \\
+&= \frac{X}{X^2 + 1}.
+\end{aligned}
+$$
+:::
+
+::: etape La primitive
+Sur $\left]0\,;+\infty\right[$, la fonction
+$$\frac{x}{x^2 + 1} = \frac{1}{2} \times \frac{2x}{x^2 + 1}$$
+a pour primitive $\dfrac{1}{2}\ln(x^2 + 1)$.
+:::
+
+::: resultat
+- Sur $\mathbb{C}$ : $H = \dfrac{1}{X} - \dfrac{1/2}{X - \mathrm{i}} - \dfrac{1/2}{X + \mathrm{i}}$.
+- Sur $\mathbb{R}$ : $H = \dfrac{1}{X} - \dfrac{X}{X^2 + 1}$.
+- Une primitive sur $\left]0\,;+\infty\right[$ : $x \mapsto \ln x - \dfrac{1}{2}\ln(x^2 + 1)$, soit $\ln\dfrac{x}{\sqrt{x^2 + 1}}$.
+:::
+
+::: retenir
+Les coefficients complexes de deux pôles conjugués sont conjugués : c’est ce qui permet de regrouper les termes en un élément simple **réel** $\dfrac{bX + c}{X^2 + pX + q}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $F = \dfrac{X^4 + 1}{X^3 - X}$, de degré $1$ ; zéros : les quatre racines de $X^4 + 1$ ; pôles simples : $0$, $1$, $-1$.
+2. $F = X - \dfrac{1}{X} + \dfrac{1}{X - 1} + \dfrac{1}{X + 1}$ ; asymptotes $x = -1$, $x = 0$, $x = 1$, $y = x$.
+3. $G(x) = \dfrac{x^2}{2} + \ln\dfrac{x^2 - 1}{x}$.
+4. $H = \dfrac{1}{X} - \dfrac{X}{X^2 + 1}$ ; primitive $\ln x - \dfrac{1}{2}\ln(x^2 + 1)$.
+
+===
+
+=== Entraînement - Interpolation de Lagrange : l’unicité au service du calcul
+Id: 5676
+Difficulté: medium
+Image: v1_n467_ex5676_1_n7_points.png,v1_n467_ex5676_2_n7_courbe.png,v1_n467_ex5676_3_n7_puissances.png
+
+Énoncé: <!-- optitab:1 -->
+1. Déterminer, à l’aide des polynômes de Lagrange, l’unique polynôme $P \in \mathbb{R}_3[X]$ tel que
+   $$
+   \begin{aligned}
+   &P(-1) = 0, \quad P(0) = 1, \\
+   &P(1) = 0, \quad P(2) = 3.
+   \end{aligned}
+   $$
+
+[IMAGE_1]
+
+2. Déterminer tous les polynômes $Q \in \mathbb{R}[X]$ qui prennent ces mêmes valeurs en $-1$, $0$, $1$ et $2$. Lequel est unitaire de degré $4$ ?
+3. Soient $n \ge 2$, $x_1, \dots, x_n$ des réels deux à deux distincts et $L_1, \dots, L_n$ les polynômes de Lagrange associés.
+   - a) Montrer que $\sum_{i=1}^{n} L_i = 1$ et $\sum_{i=1}^{n} x_iL_i = X$.
+   - b) En déduire que $L_1, \dots, L_n$ sont premiers entre eux dans leur ensemble. Le sont-ils deux à deux ?
+4. Soient $n \in \mathbb{N}$ et $P \in \mathbb{R}_n[X]$ tel que $P(k) = 2^k$ pour tout $k \in \{0, 1, \dots, n\}$. On pose $B_0 = 1$ et, pour $k \ge 1$,
+   $$B_k = \frac{X(X - 1)\cdots(X - k + 1)}{k!}.$$
+   - a) Calculer $B_k(m)$ pour tous entiers naturels $k$ et $m$.
+   - b) En déduire que $P = \sum_{k=0}^{n} B_k$, puis la valeur de $P(n + 1)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le polynôme interpolateur
+
+::: methode
+On écrit $P = \sum y_i L_i$ : les valeurs nulles en $-1$ et en $1$ font disparaître deux termes sur quatre, il ne reste que deux polynômes de Lagrange à calculer.
+:::
+
+::: etape Les deux polynômes utiles
+Les points sont $-1$, $0$, $1$, $2$. Les polynômes associés à $0$ et à $2$ sont
+$$
+\begin{aligned}
+L_0 &= \frac{(X + 1)(X - 1)(X - 2)}{1 \times (-1) \times (-2)}, \\
+L_2 &= \frac{(X + 1)X(X - 1)}{3 \times 2 \times 1}.
+\end{aligned}
+$$
+:::
+
+::: etape Le calcul
+$$
+\begin{aligned}
+P &= 1 \times L_0 + 3 \times L_2 \\
+&= \frac{(X^2 - 1)(X - 2)}{2} \\
+&\quad + \frac{(X^2 - 1)X}{2} \\
+&= (X^2 - 1)\,\frac{2X - 2}{2} \\
+&= (X - 1)^2(X + 1).
+\end{aligned}
+$$
+:::
+
+::: etape Vérification
+$P(-1) = 0$, $P(0) = 1$, $P(1) = 0$ et $P(2) = 1 \times 3 = 3$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P = (X - 1)^2(X + 1)$, c’est-à-dire $X^3 - X^2 - X + 1$.
+:::
+
+::: remarque
+La courbe est tangente à l’axe des abscisses en $1$ : le polynôme interpolateur a une racine double en $1$, ce que les quatre valeurs imposées ne laissaient pas deviner.
+:::
+
+## Question 2 : Tous les polynômes interpolateurs
+
+::: methode
+Deux polynômes qui prennent les mêmes valeurs aux points $-1$, $0$, $1$, $2$ diffèrent d’un polynôme qui s’annule en ces quatre points distincts, donc d’un multiple de $N = (X + 1)X(X - 1)(X - 2)$.
+:::
+
+::: etape Description
+$Q$ prend les mêmes valeurs que $P$ en $-1$, $0$, $1$ et $2$ si et seulement si $Q - P$ admet ces quatre racines distinctes, c’est-à-dire $N \mid Q - P$. Les solutions sont donc les $Q = P + NR$, $R \in \mathbb{R}[X]$.
+:::
+
+::: etape Le polynôme unitaire de degré $4$
+$\deg(NR) = 4 + \deg R$. Pour que $Q$ soit de degré $4$, il faut $R = \lambda$ constant non nul ; le coefficient dominant de $Q$ est alors $\lambda$, donc $\lambda = 1$ :
+$$
+\begin{aligned}
+Q &= (X - 1)^2(X + 1) \\
+&\quad + (X + 1)X(X - 1)(X - 2) \\
+&= (X^2 - 1)\big(X - 1 + X(X - 2)\big) \\
+&= (X^2 - 1)(X^2 - X - 1).
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions sont les $P + (X + 1)X(X - 1)(X - 2)R$, $R \in \mathbb{R}[X]$. La seule unitaire de degré $4$ est $(X^2 - 1)(X^2 - X - 1)$.
+:::
+
+## Question 3 : Deux identités et une conséquence arithmétique
+
+::: methode
+Pour prouver une égalité entre polynômes de degré $\le n - 1$, il suffit de vérifier qu’ils prennent les mêmes valeurs aux $n$ points $x_i$ : c’est l’unicité de l’interpolation.
+:::
+
+::: etape a) $\sum L_i = 1$
+$\sum_{i} L_i$ est le polynôme interpolateur des valeurs $y_i = 1$. Le polynôme constant $1$ appartient à $\mathbb{R}_{n-1}[X]$ et prend aussi ces valeurs : par unicité, $\sum_{i} L_i = 1$.
+:::
+
+::: etape a) $\sum x_iL_i = X$
+De même, $\sum_{i} x_iL_i$ interpole les valeurs $y_i = x_i$, tout comme $X$, qui appartient à $\mathbb{R}_{n-1}[X]$ car $n \ge 2$. Donc $\sum_{i} x_iL_i = X$.
+:::
+
+::: etape b) Premiers entre eux dans leur ensemble
+L’égalité $\sum_{i} 1 \times L_i = 1$ est une relation de Bézout : un diviseur commun aux $L_i$ divise $1$, c’est une constante. Les $L_i$ sont premiers entre eux dans leur ensemble.
+:::
+
+::: etape b) Deux à deux ?
+- Si $n = 2$ : $L_1$ et $L_2$ sont de degré $1$, de racines distinctes $x_2$ et $x_1$ : ils sont premiers entre eux.
+- Si $n \ge 3$ : $L_1$ et $L_2$ sont tous deux divisibles par $X - x_3$, donc ne sont pas premiers entre eux.
+:::
+
+::: resultat
+$\sum L_i = 1$ et $\sum x_iL_i = X$. Les $L_i$ sont premiers entre eux dans leur ensemble, mais deux à deux seulement si $n = 2$.
+:::
+
+## Question 4 : Les valeurs $2^k$
+
+::: methode
+On devine un polynôme de degré $\le n$ qui prend les bonnes valeurs aux points $0, 1, \dots, n$ : l’unicité de l’interpolation garantit qu’il est égal à $P$. Les polynômes $B_k$ sont faits pour cela : ils interpolent les coefficients binomiaux.
+:::
+
+::: etape a) Les valeurs $B_k(m)$
+Si $k \le m$, alors
+$$
+\begin{aligned}
+&B_k(m) \\
+&= \frac{m(m - 1)\cdots(m - k + 1)}{k!} \\
+&= \binom{m}{k}.
+\end{aligned}
+$$
+Si $k \gt m$, le produit contient le facteur $m - m = 0$, donc $B_k(m) = 0$.
+:::
+
+::: etape b) Le polynôme $\sum B_k$
+$S = \sum_{k=0}^{n} B_k$ est de degré $\le n$. Pour $0 \le m \le n$, les termes d’indice $k \gt m$ sont nuls, et la formule du binôme donne
+$$S(m) = \sum_{k=0}^{m} \binom{m}{k} = 2^m.$$
+$S$ et $P$ appartiennent à $\mathbb{R}_n[X]$ et coïncident en $n + 1$ points distincts : $P = S$.
+:::
+
+::: etape b) La valeur en $n + 1$
+$$
+\begin{aligned}
+P(n + 1) &= \sum_{k=0}^{n} \binom{n + 1}{k} \\
+&= 2^{n+1} - \binom{n + 1}{n + 1} \\
+&= 2^{n+1} - 1.
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+$P = \sum_{k=0}^{n} B_k$ et $P(n + 1) = 2^{n+1} - 1$.
+:::
+
+::: attention
+Le polynôme $P$ « suit » $2^x$ aux points $0, \dots, n$, mais il ne lui est pas égal : au point suivant, il manque exactement $1$. Une fonction n’est pas déterminée par ses valeurs en un nombre fini de points ; un polynôme de degré $\le n$, si.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = (X - 1)^2(X + 1)$.
+2. $Q = P + (X + 1)X(X - 1)(X - 2)R$, $R \in \mathbb{R}[X]$ ; unitaire de degré $4$ : $(X^2 - 1)(X^2 - X - 1)$.
+3. Unicité de l’interpolation ; premiers entre eux dans leur ensemble, deux à deux seulement si $n = 2$.
+4. $P = \sum_{k=0}^{n} B_k$ et $P(n + 1) = 2^{n+1} - 1$.
+
+===
+
+=== Entraînement - PGCD, algorithme d’Euclide étendu et lemme de Gauss
+Id: 5675
+Difficulté: medium
+Image: v1_n467_ex5675_1_n6_tableau.png,v1_n467_ex5675_2_n6_tableau_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+On considère, dans $\mathbb{R}[X]$,
+$$A = X^5 + 2X^3 + X^2 + X + 1,$$
+$$B = X^4 - X^3 + 2X^2 - X + 1.$$
+
+1. Calculer $D = A \wedge B$ par l’algorithme d’Euclide.
+2. Compléter le tableau de l’algorithme d’Euclide étendu ci-dessous, où chaque ligne vérifie $R_i = AU_i + BV_i$ et où $Q_i$ est le quotient de $R_{i-1}$ par $R_i$. En déduire $U_0, V_0 \in \mathbb{R}[X]$ tels que $AU_0 + BV_0 = D$.
+
+[IMAGE_1]
+
+3. On écrit $A = DA_1$ et $B = DB_1$.
+   - a) Montrer à l’aide des racines complexes que $A_1$ et $B_1$ sont premiers entre eux, puis retrouver ce résultat grâce à la question 2.
+   - b) En déduire $A \vee B$.
+4. Déterminer tous les couples $(U, V) \in \mathbb{R}[X]^2$ tels que $A_1U + B_1V = 1$. Montrer qu’un seul de ces couples vérifie $\deg U \lt 2$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L’algorithme d’Euclide
+
+::: methode
+On divise $A$ par $B$, puis chaque diviseur par le reste obtenu : chaque division conserve les diviseurs communs (lemme clé), et le PGCD est le dernier reste non nul, **normalisé**.
+:::
+
+::: etape Les divisions successives
+$$
+\begin{aligned}
+A &= (X + 1)B + X^3 + X \\
+B &= (X - 1)(X^3 + X) \\
+&\quad + X^2 + 1 \\
+X^3 + X &= X(X^2 + 1) + 0
+\end{aligned}
+$$
+:::
+
+::: etape Contrôle de la deuxième division
+Le produit $(X - 1)(X^3 + X)$ vaut $X^4 - X^3 + X^2 - X$ ; en ajoutant $X^2 + 1$, on retrouve $B$.
+:::
+
+::: resultat
+Le dernier reste non nul est $X^2 + 1$, déjà unitaire : $D = A \wedge B = X^2 + 1$.
+:::
+
+## Question 2 : Le tableau d’Euclide étendu
+
+::: methode
+On reporte les quotients $Q_1 = X + 1$ et $Q_2 = X - 1$, puis on calcule chaque ligne par $L_{i+1} = L_{i-1} - Q_i L_i$, colonne par colonne : la relation $R = AU + BV$ se transmet de ligne en ligne.
+:::
+
+::: etape Lignes $2$ et $3$
+- Ligne $2$ : $U_2 = 1 - (X + 1) \times 0 = 1$ et $V_2 = 0 - (X + 1) \times 1 = -X - 1$.
+- Ligne $3$ : $U_3 = 0 - (X - 1) \times 1 = 1 - X$ et
+$$
+\begin{aligned}
+V_3 &= 1 - (X - 1)(-X - 1) \\
+&= 1 + (X^2 - 1) = X^2.
+\end{aligned}
+$$
+:::
+
+::: etape La ligne du reste nul
+Avec $Q_3 = X$ : $U_4 = 1 - X(1 - X) = X^2 - X + 1$ et $V_4 = -X - 1 - X^3$. Cette ligne donne $AU_4 + BV_4 = 0$.
+:::
+
+[IMAGE_2]
+
+::: etape Vérification
+$(1 - X)A$ vaut $-X^6 + X^5 - 2X^4 + X^3 + 1$, et $X^2B$ vaut $X^6 - X^5 + 2X^4 - X^3 + X^2$ : la somme est bien $X^2 + 1$.
+:::
+
+::: resultat
+$(U_0, V_0) = (1 - X,\ X^2)$ convient :
+$$(1 - X)A + X^2B = X^2 + 1.$$
+:::
+
+## Question 3 : Premiers entre eux, PPCM
+
+::: methode
+Dans $\mathbb{C}[X]$, deux polynômes sont premiers entre eux si et seulement s’ils n’ont aucune racine commune. Le PGCD calculé par l’algorithme d’Euclide est le même dans $\mathbb{R}[X]$ et dans $\mathbb{C}[X]$ (les divisions sont les mêmes) : on peut donc raisonner sur les racines complexes.
+:::
+
+::: etape a) Les quotients
+Les divisions par $X^2 + 1$ donnent
+$$A_1 = X^3 + X + 1,$$
+$$B_1 = X^2 - X + 1.$$
+:::
+
+::: etape a) Pas de racine commune
+Comme $(X + 1)B_1 = X^3 + 1$, les racines de $B_1$ sont les racines de $X^3 = -1$ autres que $-1$ : ce sont $\omega = \mathrm{e}^{\mathrm{i}\pi/3}$ et $\overline{\omega}$. Puisque $\omega^3 = -1$,
+$$A_1(\omega) = \omega^3 + \omega + 1 = \omega \ne 0,$$
+et de même $A_1(\overline{\omega}) = \overline{\omega} \ne 0$. Donc $A_1 \wedge B_1 = 1$.
+:::
+
+::: etape a) Par la relation de Bézout
+En simplifiant la relation de la question 2 par $X^2 + 1$ (intégrité) :
+$$(1 - X)A_1 + X^2B_1 = 1.$$
+Le théorème de Bézout donne à nouveau $A_1 \wedge B_1 = 1$.
+:::
+
+::: etape b) Le PPCM
+$A$ et $B$ sont unitaires, donc $(A \wedge B)(A \vee B) = AB$, et
+$$
+\begin{aligned}
+A \vee B &= \frac{AB}{X^2 + 1} \\
+&= (X^2 + 1)A_1B_1.
+\end{aligned}
+$$
+:::
+
+::: resultat
+- a) $A_1 = X^3 + X + 1$ et $B_1 = X^2 - X + 1$ sont premiers entre eux.
+- b) Le PPCM est
+$$
+\begin{aligned}
+A \vee B &= (X^2 + 1)(X^3 + X + 1) \\
+&\quad \times (X^2 - X + 1).
+\end{aligned}
+$$
+:::
+
+## Question 4 : Toutes les solutions de $A_1U + B_1V = 1$
+
+::: methode
+Comme pour l’équation $ax + by = c$ dans $\mathbb{Z}$ : on soustrait la solution particulière $(1 - X, X^2)$, puis le lemme de Gauss montre que $U - U_0$ est un multiple de $B_1$.
+:::
+
+::: etape Analyse
+Si $A_1U + B_1V = 1 = A_1U_0 + B_1V_0$, alors
+$$A_1(U - U_0) = -B_1(V - V_0).$$
+$B_1$ divise $A_1(U - U_0)$ et $B_1 \wedge A_1 = 1$ : par le lemme de Gauss, $B_1 \mid U - U_0$. On écrit $U = U_0 + KB_1$ avec $K \in \mathbb{R}[X]$ ; alors $A_1KB_1 = -B_1(V - V_0)$, et en simplifiant par $B_1 \ne 0$, $V = V_0 - KA_1$.
+:::
+
+::: etape Synthèse
+Pour tout $K$ :
+$$
+\begin{aligned}
+&A_1(U_0 + KB_1) + B_1(V_0 - KA_1) \\
+&= A_1U_0 + B_1V_0 = 1.
+\end{aligned}
+$$
+:::
+
+::: etape La solution de degré minimal
+Si $K \ne 0$, alors $\deg(KB_1) \ge 2 \gt \deg U_0 = 1$, donc $\deg U \ge 2$. La condition $\deg U \lt 2$ impose donc $K = 0$.
+:::
+
+::: resultat
+Les solutions sont les couples $(U, V)$ tels que
+$$U = 1 - X + K(X^2 - X + 1),$$
+$$V = X^2 - K(X^3 + X + 1),$$
+avec $K \in \mathbb{R}[X]$. Le seul couple vérifiant $\deg U \lt 2$ est $(1 - X,\ X^2)$.
+:::
+
+::: retenir
+La dernière ligne du tableau, $(0,\ B_1,\ -A_1)$, donne la « direction » de toutes les solutions : $AU + BV$ ne change pas quand on ajoute $(KB_1, -KA_1)$ à $(U, V)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A \wedge B = X^2 + 1$.
+2. $(1 - X)A + X^2B = X^2 + 1$.
+3. a) $A_1 = X^3 + X + 1$ et $B_1 = X^2 - X + 1$ n’ont pas de racine commune ; b) $A \vee B = (X^2 + 1)A_1B_1$.
+4. $(U, V) = (1 - X + KB_1,\ X^2 - KA_1)$, $K \in \mathbb{R}[X]$ ; seul $(1 - X, X^2)$ vérifie $\deg U \lt 2$.
+
+===
+
+=== Entraînement - Racines multiples : dérivées successives et formule de Taylor
+Id: 5674
+Difficulté: medium
+Image: v1_n467_ex5674_1_n5_contacts.png
+
+Énoncé: <!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier naturel non nul.
+
+1. On pose $P_n = nX^{n+1} - (n + 1)X^n + 1$.
+   - a) Montrer que $1$ est racine double de $P_n$ (et non d’ordre supérieur).
+   - b) Montrer que $P_n = (X - 1)^2 Q_n$, où $Q_n = \sum_{k=0}^{n-1} (k + 1)X^k$, et contrôler la valeur de $Q_n(1)$ à l’aide de la formule de Taylor.
+2. Déterminer les polynômes $P \in \mathbb{R}_3[X]$ tels que $(X - 1)^2$ divise $P + 1$ et $(X + 1)^2$ divise $P - 1$. Interpréter graphiquement.
+3. On pose $E_n = \sum_{k=0}^{n} \dfrac{X^k}{k!}$. Montrer que $E_n$ possède $n$ racines complexes deux à deux distinctes.
+4. Déterminer les polynômes $P \in \mathbb{C}[X]$ non constants tels que $P'$ divise $P$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La racine $1$ de $P_n$
+
+::: methode
+La multiplicité se lit sur les dérivées successives en $1$ : la première qui ne s’annule pas donne l’ordre. Pour le quotient, on calcule directement $(X - 1)Q_n$, qui se télescope.
+:::
+
+::: etape a) Dérivées successives en $1$
+On a $P_n(1) = n - (n + 1) + 1 = 0$. Ensuite, $P_n' = n(n + 1)(X^n - X^{n-1})$, donc $P_n'(1) = 0$. Enfin
+$$
+\begin{aligned}
+P_n'' &= n(n + 1)\big(nX^{n-1} \\
+&\quad - (n - 1)X^{n-2}\big),
+\end{aligned}
+$$
+donc $P_n''(1) = n(n + 1)\big(n - (n - 1)\big)$, c’est-à-dire $P_n''(1) = n(n + 1) \ne 0$.
+:::
+
+::: etape b) Le produit $(X - 1)Q_n$
+En décalant l’indice dans la première somme :
+$$
+\begin{aligned}
+(X - 1)Q_n &= \sum_{k=1}^{n} kX^k \\
+&\quad - \sum_{k=0}^{n-1} (k + 1)X^k \\
+&= nX^n - \sum_{k=0}^{n-1} X^k,
+\end{aligned}
+$$
+car, pour $1 \le k \le n - 1$, le coefficient de $X^k$ vaut $k - (k + 1) = -1$.
+:::
+
+::: etape b) Multiplication par $X - 1$
+Comme $(X - 1)\sum_{k=0}^{n-1} X^k = X^n - 1$ :
+$$
+\begin{aligned}
+&(X - 1)^2 Q_n \\
+&= nX^{n+1} - nX^n - (X^n - 1) \\
+&= P_n.
+\end{aligned}
+$$
+:::
+
+::: etape b) Contrôle par Taylor
+D’après la formule de Taylor en $1$, avec $P_n(1) = P_n'(1) = 0$ :
+$$P_n = \frac{P_n''(1)}{2}(X - 1)^2 + (X - 1)^3 S$$
+pour un certain polynôme $S$. En simplifiant par $(X - 1)^2$, on obtient $Q_n(1) = \dfrac{P_n''(1)}{2} = \dfrac{n(n + 1)}{2}$. Or directement, $Q_n(1) = 1 + 2 + \cdots + n$, qui vaut bien $\dfrac{n(n + 1)}{2}$.
+:::
+
+::: resultat
+$1$ est racine double de $P_n$, et $P_n = (X - 1)^2\sum_{k=0}^{n-1}(k + 1)X^k$, avec $Q_n(1) = \dfrac{n(n + 1)}{2} \ne 0$.
+:::
+
+## Question 2 : Deux contacts imposés
+
+::: methode
+« $(X - 1)^2$ divise $P + 1$ » signifie que $1$ est racine au moins double de $P + 1$, c’est-à-dire $P(1) = -1$ et $P'(1) = 0$. Les quatre conditions portent sur $P$ et $P'$ : on cherche d’abord $P'$, qui a deux racines connues.
+:::
+
+::: etape Traduction par les dérivées
+Les conditions équivalent à
+$$
+\begin{aligned}
+&P(1) = -1, \quad P'(1) = 0, \\
+&P(-1) = 1, \quad P'(-1) = 0.
+\end{aligned}
+$$
+:::
+
+::: etape Le polynôme dérivé
+$P' \in \mathbb{R}_2[X]$ s’annule en $1$ et $-1$, donc $(X - 1)(X + 1)$ divise $P'$ : $P' = \lambda(X^2 - 1)$ avec $\lambda \in \mathbb{R}$. Par suite,
+$$P = \lambda\left(\frac{X^3}{3} - X\right) + \mu, \quad \mu \in \mathbb{R}.$$
+:::
+
+::: etape Les valeurs en $\pm 1$
+$$
+\begin{aligned}
+P(1) &= -\frac{2\lambda}{3} + \mu = -1, \\
+P(-1) &= \frac{2\lambda}{3} + \mu = 1.
+\end{aligned}
+$$
+Par somme, $\mu = 0$ ; par différence, $\lambda = \dfrac{3}{2}$. Donc $P = \dfrac{1}{2}(X^3 - 3X)$.
+:::
+
+::: etape Vérification
+$$
+\begin{aligned}
+P + 1 &= \tfrac{1}{2}(X - 1)^2(X + 2), \\
+P - 1 &= \tfrac{1}{2}(X + 1)^2(X - 2).
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+L’unique solution est $P = \dfrac{X^3 - 3X}{2}$. Sa courbe est tangente à la droite $y = -1$ au point d’abscisse $1$, et à la droite $y = 1$ au point d’abscisse $-1$.
+:::
+
+::: retenir
+Une racine au moins double, c’est un **contact** : la courbe de $P$ est tangente à la droite horizontale correspondante. La multiplicité traduit l’ordre de contact.
+:::
+
+## Question 3 : Les racines de $E_n$ sont simples
+
+::: methode
+Une racine multiple est une racine commune à $E_n$ et $E_n'$. Or $E_n'$ ressemble beaucoup à $E_n$ : leur différence est un seul monôme, ce qui rend une racine commune impossible.
+:::
+
+::: etape Le polynôme dérivé
+$$
+\begin{aligned}
+E_n' &= \sum_{k=1}^{n} \frac{kX^{k-1}}{k!} \\
+&= \sum_{k=0}^{n-1} \frac{X^k}{k!} = E_{n-1},
+\end{aligned}
+$$
+donc $E_n - E_n' = \dfrac{X^n}{n!}$.
+:::
+
+::: etape Une racine multiple est impossible
+Si $a$ était racine multiple de $E_n$, on aurait $E_n(a) = E_n'(a) = 0$, donc $\dfrac{a^n}{n!} = 0$, soit $a = 0$. Mais $E_n(0) = 1 \ne 0$ : contradiction.
+:::
+
+::: etape Le nombre de racines
+D’après le théorème de d’Alembert-Gauss, $E_n$, de degré $n$, a $n$ racines complexes comptées avec multiplicité. Elles sont toutes simples, donc deux à deux distinctes.
+:::
+
+::: resultat
+$E_n$ possède $n$ racines complexes distinctes ; autrement dit, $E_n \wedge E_n' = 1$.
+:::
+
+::: attention
+Il ne s’agit pas de racines **réelles** : $E_2 = 1 + X + \dfrac{X^2}{2}$ a pour discriminant $-1 \lt 0$, et ses deux racines distinctes sont complexes.
+:::
+
+## Question 4 : Les polynômes $P$ tels que $P'$ divise $P$
+
+::: methode
+Les degrés imposent un quotient de degré $1$, ce qui fournit une relation $nP = (X - a)P'$. En la dérivant $k$ fois (formule de Leibniz) puis en évaluant en $a$, on montre que toutes les dérivées de $P$ en $a$ sont nulles sauf la dernière : la formule de Taylor conclut.
+:::
+
+::: etape Le quotient
+Soit $P$ de degré $n \ge 1$, de coefficient dominant $c$, et $P = SP'$. Alors $\deg S = n - (n - 1) = 1$. Le coefficient dominant de $SP'$ est $s \times nc$, où $s$ est celui de $S$ ; il vaut $c$, donc $s = \dfrac{1}{n}$. On peut écrire $S = \dfrac{1}{n}(X - a)$ avec $a \in \mathbb{C}$, d’où
+$$nP = (X - a)P'.$$
+:::
+
+::: etape Dérivation par Leibniz
+Les dérivées de $X - a$ d’ordre $\ge 2$ sont nulles, donc, pour $k \in \mathbb{N}$ :
+$$
+\begin{aligned}
+&\left((X - a)P'\right)^{(k)} \\
+&= (X - a)P^{(k+1)} + kP^{(k)}.
+\end{aligned}
+$$
+En dérivant $k$ fois la relation, puis en évaluant en $a$ :
+$$nP^{(k)}(a) = kP^{(k)}(a).$$
+:::
+
+::: etape Conclusion par Taylor
+Pour $0 \le k \le n - 1$, $n - k \ne 0$, donc $P^{(k)}(a) = 0$. La formule de Taylor en $a$ se réduit à
+$$
+\begin{aligned}
+P &= \frac{P^{(n)}(a)}{n!}(X - a)^n \\
+&= c(X - a)^n.
+\end{aligned}
+$$
+:::
+
+::: etape Réciproque
+Si $P = c(X - a)^n$ avec $c \ne 0$ et $n \ge 1$, alors $P' = nc(X - a)^{n-1}$ divise $P = \dfrac{1}{n}(X - a)P'$.
+:::
+
+::: resultat
+Les polynômes non constants tels que $P' \mid P$ sont les $c(X - a)^n$, avec $c \in \mathbb{C}^*$, $a \in \mathbb{C}$ et $n \ge 1$.
+:::
+
+::: retenir
+Autre lecture : $a$ est racine de multiplicité $n = \deg P$, donc $P$ n’a qu’une seule racine. La formule de Taylor transforme des conditions sur les dérivées en une factorisation.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P_n(1) = P_n'(1) = 0$ et $P_n''(1) = n(n + 1) \ne 0$ ; $P_n = (X - 1)^2\sum_{k=0}^{n-1}(k + 1)X^k$.
+2. $P = \dfrac{1}{2}(X^3 - 3X)$.
+3. $E_n - E_n' = \dfrac{X^n}{n!}$ : une racine multiple serait nulle, or $E_n(0) = 1$.
+4. $P = c(X - a)^n$, avec $c \ne 0$, $a \in \mathbb{C}$, $n \ge 1$.
+
+===
+
+=== Type concours - Dérivées successives de 1/(1 + x²) : éléments simples sur ℂ et zéros
+Id: 5681
+Difficulté: hard
+Image: v1_n467_ex5681_1_n12_cotan.png,v1_n467_ex5681_2_n12_derivee.png
+
+Énoncé: <!-- optitab:1 -->
+On considère $f : \mathbb{R} \to \mathbb{R}$, $f(x) = \dfrac{1}{1 + x^2}$. Pour $\theta \in \left]0\,;\pi\right[$, on note $\operatorname{cotan}\theta = \dfrac{\cos\theta}{\sin\theta}$ ; on admet que $\operatorname{cotan}$ est une bijection strictement décroissante de $\left]0\,;\pi\right[$ sur $\mathbb{R}$. Dans tout l’exercice, $n \in \mathbb{N}$.
+
+1. Décomposer $\dfrac{1}{X^2 + 1}$ en éléments simples sur $\mathbb{C}$. En déduire que, pour tout réel $x$,
+   $$f^{(n)}(x) = (-1)^n\,n!\,\operatorname{Im}\left(\frac{1}{(x - \mathrm{i})^{n+1}}\right).$$
+2. Pour $\theta \in \left]0\,;\pi\right[$, écrire $\operatorname{cotan}\theta - \mathrm{i}$ sous forme exponentielle, et en déduire
+   $$
+   \begin{aligned}
+   &f^{(n)}(\operatorname{cotan}\theta) \\
+   &= (-1)^n\,n!\,\sin^{n+1}\theta\,\sin\big((n + 1)\theta\big).
+   \end{aligned}
+   $$
+3. En déduire les zéros de $f^{(n)}$, ainsi que l’inégalité $|f^{(n)}(x)| \le n!$ pour tout réel $x$.
+4. Montrer que $f^{(n)}(x) = \dfrac{P_n(x)}{(1 + x^2)^{n+1}}$, où
+   $$
+   \begin{aligned}
+   P_n &= (-1)^n\,n! \\
+   &\quad \times \sum_{p=0}^{\lfloor n/2 \rfloor} (-1)^p\binom{n + 1}{2p + 1}X^{n-2p}.
+   \end{aligned}
+   $$
+   Donner le degré et le coefficient dominant de $P_n$, puis, pour $n \ge 2$, son coefficient de $X^{n-2}$.
+5. En déduire la factorisation de $P_n$ dans $\mathbb{R}[X]$.
+6. En déduire, pour $n \ge 2$ :
+   $$\sum_{k=1}^{n} \operatorname{cotan}\frac{k\pi}{n + 1} = 0,$$
+   $$\sum_{k=1}^{n} \operatorname{cotan}^2\frac{k\pi}{n + 1} = \frac{n(n - 1)}{3}.$$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Éléments simples sur $\mathbb{C}$ et dérivées $n$-ièmes
+
+::: methode
+Dériver $n$ fois un quotient est inextricable, mais dériver $n$ fois $\dfrac{1}{x - a}$ est immédiat. La décomposition en éléments simples sur $\mathbb{C}$ (les pôles sont $\pm\mathrm{i}$) ramène $f$ à deux tels termes.
+:::
+
+::: etape La décomposition
+Les pôles $\mathrm{i}$ et $-\mathrm{i}$ sont simples ; avec $Q = X^2 + 1$ et $Q' = 2X$, les coefficients valent $\dfrac{1}{2\mathrm{i}}$ et $-\dfrac{1}{2\mathrm{i}}$ :
+$$\frac{1}{X^2 + 1} = \frac{1}{2\mathrm{i}}\left(\frac{1}{X - \mathrm{i}} - \frac{1}{X + \mathrm{i}}\right).$$
+:::
+
+::: etape Dérivées de $x \mapsto \dfrac{1}{x - a}$
+Pour $a \in \mathbb{C} \setminus \mathbb{R}$, la fonction $g_a : x \mapsto \dfrac{1}{x - a}$ est définie et indéfiniment dérivable sur $\mathbb{R}$ ; les règles de dérivation restent valables pour les fonctions à valeurs complexes. Par récurrence sur $n$ :
+$$g_a^{(n)}(x) = \frac{(-1)^n\,n!}{(x - a)^{n+1}}.$$
+:::
+
+::: etape Conclusion
+Par linéarité :
+$$f^{(n)}(x) = \frac{(-1)^n n!}{2\mathrm{i}}\left(u - \overline{u}\right),$$
+avec $u = \dfrac{1}{(x - \mathrm{i})^{n+1}}$ ; en effet, $x$ étant réel, $\dfrac{1}{(x + \mathrm{i})^{n+1}} = \overline{u}$. Enfin, $u - \overline{u} = 2\mathrm{i}\operatorname{Im}u$.
+:::
+
+::: resultat
+$$\frac{1}{X^2 + 1} = \frac{1}{2\mathrm{i}}\left(\frac{1}{X - \mathrm{i}} - \frac{1}{X + \mathrm{i}}\right)$$
+$$f^{(n)}(x) = (-1)^n\,n!\,\operatorname{Im}\frac{1}{(x - \mathrm{i})^{n+1}}$$
+:::
+
+## Question 2 : Le changement de variable $x = \operatorname{cotan}\theta$
+
+::: methode
+Le nombre $x - \mathrm{i}$ a un argument simple quand $x = \operatorname{cotan}\theta$ : sa puissance $(n + 1)$-ième se calcule alors par la formule de Moivre.
+:::
+
+::: etape Forme exponentielle
+Pour $\theta \in \left]0\,;\pi\right[$, $\sin\theta \gt 0$ et
+$$
+\begin{aligned}
+\operatorname{cotan}\theta - \mathrm{i} &= \frac{\cos\theta - \mathrm{i}\sin\theta}{\sin\theta} \\
+&= \frac{\mathrm{e}^{-\mathrm{i}\theta}}{\sin\theta}.
+\end{aligned}
+$$
+:::
+
+::: etape La puissance
+$$
+\begin{aligned}
+&\frac{1}{(\operatorname{cotan}\theta - \mathrm{i})^{n+1}} \\
+&= \sin^{n+1}\theta\;\mathrm{e}^{\mathrm{i}(n+1)\theta},
+\end{aligned}
+$$
+dont la partie imaginaire est $\sin^{n+1}\theta\,\sin\big((n + 1)\theta\big)$, puisque $\sin^{n+1}\theta$ est réel.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+&f^{(n)}(\operatorname{cotan}\theta) \\
+&= (-1)^n\,n!\,\sin^{n+1}\theta\,\sin\big((n + 1)\theta\big).
+\end{aligned}
+$$
+:::
+
+## Question 3 : Les zéros de $f^{(n)}$ et une majoration
+
+::: methode
+Tout réel s’écrit $\operatorname{cotan}\theta$ pour un unique $\theta \in \left]0\,;\pi\right[$ : chercher les zéros de $f^{(n)}$, c’est chercher les $\theta$ qui annulent la formule de la question 2.
+:::
+
+::: etape Les zéros
+Comme $\sin\theta \ne 0$, $f^{(n)}(\operatorname{cotan}\theta) = 0$ si et seulement si $\sin\big((n + 1)\theta\big) = 0$, c’est-à-dire $(n + 1)\theta \in \pi\mathbb{Z}$. Avec $\theta \in \left]0\,;\pi\right[$, cela donne
+$$\theta = \frac{k\pi}{n + 1}, \quad k \in \{1, \dots, n\}.$$
+:::
+
+::: etape Ils sont distincts
+$\operatorname{cotan}$ étant strictement décroissante, les réels $x_k = \operatorname{cotan}\dfrac{k\pi}{n + 1}$ sont deux à deux distincts.
+:::
+
+[IMAGE_1]
+
+::: etape La majoration
+$|\sin^{n+1}\theta| \le 1$ et $|\sin((n + 1)\theta)| \le 1$, donc $|f^{(n)}(x)| \le n!$ pour tout réel $x$.
+:::
+
+::: resultat
+$f^{(n)}$ s’annule exactement en $n$ réels distincts, les $x_k = \operatorname{cotan}\dfrac{k\pi}{n + 1}$, $1 \le k \le n$, et $|f^{(n)}| \le n!$.
+:::
+
+## Question 4 : Le polynôme $P_n$
+
+::: methode
+On fait disparaître le dénominateur complexe en multipliant par le conjugué : $\dfrac{1}{x - \mathrm{i}} = \dfrac{x + \mathrm{i}}{x^2 + 1}$. Il reste à développer $(x + \mathrm{i})^{n+1}$ par la formule du binôme et à garder la partie imaginaire.
+:::
+
+::: etape Le dénominateur réel
+$$\frac{1}{(x - \mathrm{i})^{n+1}} = \frac{(x + \mathrm{i})^{n+1}}{(1 + x^2)^{n+1}}.$$
+:::
+
+::: etape La partie imaginaire de $(x + \mathrm{i})^{n+1}$
+$$(x + \mathrm{i})^{n+1} = \sum_{j=0}^{n+1} \binom{n + 1}{j}\mathrm{i}^jx^{n+1-j}.$$
+Les termes $j$ pairs sont réels ; pour $j = 2p + 1$, $\mathrm{i}^{2p+1} = (-1)^p\mathrm{i}$. Donc
+$$
+\begin{aligned}
+&\operatorname{Im}(x + \mathrm{i})^{n+1} \\
+&= \sum_{p} (-1)^p\binom{n + 1}{2p + 1}x^{n-2p},
+\end{aligned}
+$$
+où $p$ va de $0$ à $\lfloor n/2 \rfloor$. Avec la question 1, on obtient bien $f^{(n)}(x) = \dfrac{P_n(x)}{(1 + x^2)^{n+1}}$.
+:::
+
+::: etape Degré et coefficients
+- Le terme $p = 0$ donne le degré $n$ et le coefficient dominant $(-1)^n\,n!\,(n + 1) = (-1)^n(n + 1)!$.
+- $P_n$ ne contient que les puissances $X^{n-2p}$ : son coefficient de $X^{n-1}$ est nul.
+- Pour $n \ge 2$, le terme $p = 1$ donne le coefficient de $X^{n-2}$ : $(-1)^{n+1}\,n!\dbinom{n + 1}{3}$.
+:::
+
+::: resultat
+$\deg P_n = n$, de coefficient dominant $(-1)^n(n + 1)!$ ; coefficient de $X^{n-1}$ : $0$ ; coefficient de $X^{n-2}$ : $(-1)^{n+1}\,n!\dbinom{n + 1}{3}$.
+:::
+
+## Question 5 : La factorisation de $P_n$
+
+::: methode
+On connaît $n$ racines réelles distinctes de $P_n$ (question 3), et $P_n$ est de degré $n$ : il est scindé sur $\mathbb{R}$, à racines simples.
+:::
+
+::: etape Les racines de $P_n$
+Pour $1 \le k \le n$, $f^{(n)}(x_k) = 0$ et $(1 + x_k^2)^{n+1} \ne 0$, donc $P_n(x_k) = 0$. Les $x_k$ étant $n$ réels distincts, $\prod_{k=1}^{n}(X - x_k)$ divise $P_n$ ; les deux polynômes ont le même degré, donc le quotient est le coefficient dominant de $P_n$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$
+\begin{aligned}
+P_n &= (-1)^n(n + 1)! \\
+&\quad \times \prod_{k=1}^{n}\left(X - \operatorname{cotan}\frac{k\pi}{n + 1}\right).
+\end{aligned}
+$$
+Par exemple, $P_3 = -24X^3 + 24X$, soit $-24X(X - 1)(X + 1)$, et ses racines $1$, $0$, $-1$ sont les cotangentes de $\dfrac{\pi}{4}$, $\dfrac{\pi}{2}$, $\dfrac{3\pi}{4}$.
+:::
+
+## Question 6 : Deux sommes de cotangentes
+
+::: methode
+Les $x_k$ sont les racines du polynôme scindé $P_n$ : leur somme et la somme de leurs carrés s’obtiennent par les formules de Viète, à partir des trois premiers coefficients calculés en question 4.
+:::
+
+::: etape La somme
+Le coefficient de $X^{n-1}$ est nul, donc $\sigma_1 = \sum_{k} x_k = 0$.
+:::
+
+::: etape Le produit deux à deux
+$$
+\begin{aligned}
+\sigma_2 &= \frac{(-1)^{n+1}\,n!\binom{n+1}{3}}{(-1)^n(n + 1)!} \\
+&= -\frac{1}{n + 1}\binom{n + 1}{3} \\
+&= -\frac{n(n - 1)}{6}.
+\end{aligned}
+$$
+:::
+
+::: etape La somme des carrés
+$$\sum_{k=1}^{n} x_k^2 = \sigma_1^2 - 2\sigma_2 = \frac{n(n - 1)}{3}.$$
+:::
+
+::: resultat
+$$\sum_{k=1}^{n}\operatorname{cotan}\frac{k\pi}{n + 1} = 0$$
+$$\sum_{k=1}^{n}\operatorname{cotan}^2\frac{k\pi}{n + 1} = \frac{n(n - 1)}{3}$$
+Contrôle pour $n = 3$ : $1 + 0 + 1 = 2 = \dfrac{3 \times 2}{3}$.
+:::
+
+::: retenir
+- Avec $n = 2m$, la symétrie $\operatorname{cotan}(\pi - \theta) = -\operatorname{cotan}\theta$ donne $\sum_{k=1}^{m}\operatorname{cotan}^2\dfrac{k\pi}{2m + 1} = \dfrac{m(2m - 1)}{3}$ : c’est la clé d’une célèbre démonstration de $\sum_{k \ge 1}\dfrac{1}{k^2} = \dfrac{\pi^2}{6}$.
+- Pour $n$ pair, $|f^{(n)}(0)| = n!$ : la majoration de la question 3 est atteinte. Le quotient $\dfrac{M_n}{n!}$ de l’erreur d’interpolation ne tend donc pas vers $0$ : c’est l’une des raisons du phénomène de Runge pour cette fonction.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dfrac{1}{X^2 + 1} = \dfrac{1}{2\mathrm{i}}\left(\dfrac{1}{X - \mathrm{i}} - \dfrac{1}{X + \mathrm{i}}\right)$ et $f^{(n)}(x) = (-1)^n n!\operatorname{Im}\dfrac{1}{(x - \mathrm{i})^{n+1}}$.
+2. $\operatorname{cotan}\theta - \mathrm{i} = \dfrac{\mathrm{e}^{-\mathrm{i}\theta}}{\sin\theta}$.
+3. Zéros : $\operatorname{cotan}\dfrac{k\pi}{n + 1}$, $1 \le k \le n$ ; $|f^{(n)}| \le n!$.
+4. $\deg P_n = n$, coefficient dominant $(-1)^n(n + 1)!$, coefficient de $X^{n-2}$ : $(-1)^{n+1}n!\binom{n + 1}{3}$.
+5. $P_n = (-1)^n(n + 1)!\prod_{k=1}^{n}(X - x_k)$, avec $x_k = \operatorname{cotan}\dfrac{k\pi}{n + 1}$.
+6. $\sum \operatorname{cotan}\dfrac{k\pi}{n + 1} = 0$ et $\sum \operatorname{cotan}^2\dfrac{k\pi}{n + 1} = \dfrac{n(n - 1)}{3}$.
+
+===
+
+=== Type concours - Le théorème de Gauss-Lucas : où se trouvent les racines du polynôme dérivé ?
+Id: 5680
+Difficulté: hard
+Image: v1_n467_ex5680_1_n11_triangle.png,v1_n467_ex5680_2_n11_triangle_corrige.png,v1_n467_ex5680_3_n11_rolle.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $P \in \mathbb{C}[X]$ de degré $n \ge 2$, dont les racines distinctes $a_1, \dots, a_p$ ont pour multiplicités $m_1, \dots, m_p$. On identifie $\mathbb{C}$ au plan. Un nombre de la forme $\sum_{k=1}^{p} \theta_ka_k$, avec $\theta_k \ge 0$ et $\sum_{k} \theta_k = 1$, est appelé **barycentre à coefficients positifs** des $a_k$ : pour trois points non alignés, ce sont exactement les points du triangle plein qu’ils forment.
+
+1. Soit $z$ une racine de $P'$ qui n’est pas racine de $P$. Montrer que
+   $$\sum_{k=1}^{p} m_k\,\frac{z - a_k}{|z - a_k|^2} = 0.$$
+2. En déduire le **théorème de Gauss-Lucas** : toute racine de $P'$ est un barycentre à coefficients positifs des racines de $P$.
+3. Exemple : $P = X(X - 2)(X - 2\mathrm{i})$. Calculer les racines de $P'$, vérifier qu’elles sont dans le triangle de sommets $0$, $2$, $2\mathrm{i}$, et les écrire comme barycentres de ces trois points.
+
+[IMAGE_1]
+
+4. Cas réel. On suppose $P \in \mathbb{R}[X]$ scindé sur $\mathbb{R}$, avec $a_1 \lt a_2 \lt \cdots \lt a_p$. Montrer que $P'$ est scindé sur $\mathbb{R}$ et que toutes ses racines sont dans $[a_1\,;a_p]$.
+5. Montrer que la moyenne des racines de $P'$ (comptées avec multiplicité) est égale à la moyenne des racines de $P$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La relation des racines de $P'$
+
+::: methode
+La décomposition de $\dfrac{P'}{P}$ en éléments simples relie les racines de $P'$ à celles de $P$ : en une racine $z$ de $P'$, la somme des $\dfrac{m_k}{z - a_k}$ s’annule. La conjugaison fait ensuite apparaître les vecteurs $z - a_k$.
+:::
+
+::: etape Évaluation de $\dfrac{P'}{P}$ en $z$
+D’après le cours, $\dfrac{P'}{P} = \sum_{k=1}^{p} \dfrac{m_k}{X - a_k}$. Comme $z$ n’est pas un pôle ($P(z) \ne 0$), on peut évaluer cette égalité en $z$ :
+$$\sum_{k=1}^{p} \frac{m_k}{z - a_k} = \frac{P'(z)}{P(z)} = 0.$$
+:::
+
+::: etape Conjugaison
+Les $m_k$ sont réels ; en conjuguant :
+$$\sum_{k=1}^{p} \frac{m_k}{\overline{z} - \overline{a_k}} = 0.$$
+Or, pour $w \ne 0$, $\dfrac{1}{\overline{w}} = \dfrac{w}{w\overline{w}} = \dfrac{w}{|w|^2}$. Avec $w = z - a_k$, on obtient la relation demandée.
+:::
+
+::: resultat
+$$\sum_{k=1}^{p} m_k\,\frac{z - a_k}{|z - a_k|^2} = 0.$$
+:::
+
+## Question 2 : Le théorème de Gauss-Lucas
+
+::: methode
+La relation de la question 1 est une combinaison des $z - a_k$ à coefficients **strictement positifs** : on isole $z$ et l’on normalise les coefficients pour que leur somme vaille $1$.
+:::
+
+::: etape Isoler $z$
+Posons $\mu_k = \dfrac{m_k}{|z - a_k|^2} \gt 0$ et $\mu = \sum_{k} \mu_k \gt 0$. La relation s’écrit $\sum_{k} \mu_k(z - a_k) = 0$, soit $\mu z = \sum_{k} \mu_ka_k$, d’où
+$$z = \sum_{k=1}^{p} \theta_ka_k, \qquad \theta_k = \frac{\mu_k}{\mu}.$$
+Les $\theta_k$ sont positifs et de somme $1$.
+:::
+
+::: etape Le cas d’une racine commune
+Si la racine $z$ de $P'$ est aussi racine de $P$, alors $z = a_j$ pour un certain $j$, et $z$ est le barycentre avec $\theta_j = 1$, les autres coefficients nuls.
+:::
+
+::: resultat
+Toute racine de $P'$ est un barycentre à coefficients positifs des racines de $P$ : elle est dans l’« enveloppe » du nuage des racines.
+:::
+
+## Question 3 : Un exemple
+
+::: methode
+On développe $P$, on dérive, et l’on résout l’équation du second degré dans $\mathbb{C}$. Pour lire les coefficients barycentriques, on utilise la forme particulière du triangle : ses sommets sont $0$, $2$ et $2\mathrm{i}$.
+:::
+
+::: etape Le polynôme dérivé
+$P = X^3 - (2 + 2\mathrm{i})X^2 + 4\mathrm{i}X$, donc
+$$P' = 3X^2 - (4 + 4\mathrm{i})X + 4\mathrm{i}.$$
+:::
+
+::: etape Le discriminant
+$$
+\begin{aligned}
+\Delta &= (4 + 4\mathrm{i})^2 - 48\mathrm{i} \\
+&= 32\mathrm{i} - 48\mathrm{i} = -16\mathrm{i}.
+\end{aligned}
+$$
+Une racine carrée de $\Delta$ est $\delta = 2\sqrt{2}(1 - \mathrm{i})$, car $(1 - \mathrm{i})^2 = -2\mathrm{i}$ et $8 \times (-2\mathrm{i}) = -16\mathrm{i}$.
+:::
+
+::: etape Les racines
+$$z = \frac{4 + 4\mathrm{i} \pm 2\sqrt{2}(1 - \mathrm{i})}{6},$$
+c’est-à-dire
+$$z_1 = \frac{2 + \sqrt{2}}{3} + \frac{2 - \sqrt{2}}{3}\,\mathrm{i},$$
+$$z_2 = \frac{2 - \sqrt{2}}{3} + \frac{2 + \sqrt{2}}{3}\,\mathrm{i}.$$
+:::
+
+::: etape Dans le triangle
+Le triangle plein de sommets $0$, $2$, $2\mathrm{i}$ est l’ensemble des points $x + \mathrm{i}y$ tels que $x \ge 0$, $y \ge 0$ et $x + y \le 2$. Pour $z_1$ et $z_2$, les parties réelle et imaginaire sont strictement positives, et leur somme vaut $\dfrac{4}{3} \lt 2$.
+:::
+
+::: etape Coefficients barycentriques
+Si $z = \theta_1 \times 0 + \theta_2 \times 2 + \theta_3 \times 2\mathrm{i}$, alors $\theta_2 = \dfrac{\operatorname{Re} z}{2}$, $\theta_3 = \dfrac{\operatorname{Im} z}{2}$ et $\theta_1 = 1 - \theta_2 - \theta_3 = \dfrac{1}{3}$ :
+$$
+\begin{aligned}
+z_1 &= \frac{1}{3} \times 0 + \frac{2 + \sqrt{2}}{6} \times 2 \\
+&\quad + \frac{2 - \sqrt{2}}{6} \times 2\mathrm{i},
+\end{aligned}
+$$
+et pour $z_2$, on échange les coefficients de $2$ et de $2\mathrm{i}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les racines de $P'$ sont $z_1$ et $z_2$, symétriques par rapport à la droite $y = x$ ; elles sont à l’intérieur du triangle, avec les coefficients $\left(\dfrac{1}{3}, \dfrac{2 + \sqrt{2}}{6}, \dfrac{2 - \sqrt{2}}{6}\right)$ et $\left(\dfrac{1}{3}, \dfrac{2 - \sqrt{2}}{6}, \dfrac{2 + \sqrt{2}}{6}\right)$.
+:::
+
+## Question 4 : Le cas réel, par le théorème de Rolle
+
+::: methode
+On compte les racines réelles de $P'$ : les racines multiples de $P$ en fournissent (multiplicité diminuée de $1$), et le théorème de Rolle en fournit une entre deux racines consécutives. Si l’on en trouve $n - 1 = \deg P'$, le polynôme $P'$ est scindé.
+:::
+
+::: etape Les racines multiples de $P$
+Chaque $a_k$ est racine de $P'$ de multiplicité $m_k - 1$ (cours ; si $m_k = 1$, ce n’est pas une racine de $P'$).
+:::
+
+::: etape Le théorème de Rolle
+Pour $1 \le k \le p - 1$, la fonction polynomiale $P$ est dérivable sur $\mathbb{R}$ et $P(a_k) = P(a_{k+1}) = 0$ : il existe $c_k \in \left]a_k\,;a_{k+1}\right[$ tel que $P'(c_k) = 0$. Les $c_k$ sont distincts entre eux et distincts des $a_j$.
+:::
+
+::: etape Le décompte
+Les racines réelles trouvées, comptées avec multiplicité, sont au moins au nombre de
+$$\sum_{k=1}^{p}(m_k - 1) + (p - 1) = n - 1,$$
+car $\sum_{k} m_k = n$ ($P$ est scindé). Le produit des facteurs $X - r$ correspondants divise donc $P'$ ; il est de degré $n - 1 = \deg P'$, donc le quotient est une constante. Ainsi $P'$ est scindé sur $\mathbb{R}$, et toutes ses racines sont dans $[a_1\,;a_p]$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Si $P$ est scindé sur $\mathbb{R}$, $P'$ l’est aussi, ses racines étant les $a_k$ multiples (multiplicité diminuée de $1$) et un réel de chaque intervalle $\left]a_k\,;a_{k+1}\right[$.
+:::
+
+## Question 5 : Même centre de gravité
+
+::: methode
+La somme des racines d’un polynôme scindé est donnée par la formule de Viète : on l’applique à $P$ (scindé sur $\mathbb{C}$) et à $P'$ (scindé sur $\mathbb{C}$ lui aussi, par le théorème de d’Alembert-Gauss).
+:::
+
+::: etape Les deux sommes
+Écrivons $P = c_nX^n + c_{n-1}X^{n-1} + \cdots$, avec $c_n \ne 0$. Alors
+$$
+\begin{aligned}
+P' &= nc_nX^{n-1} \\
+&\quad + (n - 1)c_{n-1}X^{n-2} + \cdots
+\end{aligned}
+$$
+- Somme des $n$ racines de $P$ : $-\dfrac{c_{n-1}}{c_n}$.
+- Somme des $n - 1$ racines de $P'$ : $-\dfrac{(n - 1)c_{n-1}}{nc_n}$.
+:::
+
+::: etape Les moyennes
+En divisant par $n$, puis par $n - 1$, les deux moyennes valent $-\dfrac{c_{n-1}}{nc_n}$.
+:::
+
+::: resultat
+Les racines de $P$ et celles de $P'$ ont le même centre de gravité. Dans l’exemple, $\dfrac{z_1 + z_2}{2} = \dfrac{2 + 2\mathrm{i}}{3}$, qui est bien le centre de gravité du triangle $0$, $2$, $2\mathrm{i}$.
+:::
+
+::: retenir
+En dérivant, on « contracte » le nuage des racines sans déplacer son centre de gravité. En itérant, les racines de $P^{(n-1)}$ (une seule) se réduisent à ce centre : $P^{(n-1)}$ s’annule en $-\dfrac{c_{n-1}}{nc_n}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dfrac{P'(z)}{P(z)} = \sum \dfrac{m_k}{z - a_k} = 0$, puis conjugaison : $\dfrac{1}{\overline{w}} = \dfrac{w}{|w|^2}$.
+2. $z = \sum \theta_ka_k$ avec $\theta_k = \dfrac{\mu_k}{\sum \mu_j}$, $\mu_k = \dfrac{m_k}{|z - a_k|^2}$.
+3. $z_{1,2} = \dfrac{2 \pm \sqrt{2}}{3} + \dfrac{2 \mp \sqrt{2}}{3}\mathrm{i}$, coefficients $\left(\dfrac{1}{3}, \dfrac{2 \pm \sqrt{2}}{6}, \dfrac{2 \mp \sqrt{2}}{6}\right)$.
+4. Multiplicités $m_k - 1$ et Rolle : $n - 1$ racines réelles dans $[a_1\,;a_p]$.
+5. Les deux moyennes valent $-\dfrac{c_{n-1}}{nc_n}$.
+
+===

@@ -1,0 +1,8 @@
+# Notion 568 — Vocabulaire ensembliste et logique (Seconde, programme 2026)
+
+Chapitre créé le 26/11 (programme de Seconde du BO du 2/04/2026) : thème 158 « Vocabulaire ensembliste et logique », cours 570, fiche 508, créés inactifs par outils/creer_2nde_2026.py.
+
+## Écrit de zéro — 26/11 19 h 20 → 19 h 38, EN LIGNE et ACTIF
+- Cours 570 (14 399 car., 4 figures) : ensembles et appartenance, ensembles de nombres emboîtés, inclusion ; intersection, réunion, complémentaire (diagrammes), intervalles (méthode, bornes, infini, intersection vide) ; cardinal, cardinal d’une réunion et d’un complémentaire, compter avec un diagramme, couples et produit cartésien ; propositions, négation de « et », « ou », « pour tout », « il existe » ; implication, réciproque, contraposée, équivalence, conditions nécessaire et suffisante ; raisonnements (contre-exemple, disjonction des cas, contraposée, absurde) ; méthodes et erreurs fréquentes (vrai/faux). Fiche 508.
+- 10 exercices 7211 → 7220 (2 Découverte, 5 Entraînement dont le QCM 7217, 2 Problème, 1 DS 7220) ; une erreur fréquente par question, un À retenir par exercice ; 11 figures de corrigé + 1 figure d’énoncé (diagramme de E = {1 ; … ; 12}).
+- Contrôles : verif_568 1 446 contrôles (verif_ajouts_20261126.py : 59 contrôles, intervalles et propositions testés sur une grille de réels, dénombrements par énumération), pédagogie conforme, MathJax 1 190 formules 0 erreur, aperçu téléphone propre, base relue. Import 2026-11-26T19:36:20 ; notion 568 et thème 158 activés (sauvegardes activer_notion_568_20261126-193725.json, activer_theme_158_20261126-193730.json).

@@ -1,0 +1,250 @@
+Titre: Chercher toutes les combinaisons
+
+<!-- optitab:1 -->
+::: objectifs
+- Former un choix complet avec un élément de chaque catégorie.
+- Organiser les couples dans un tableau.
+- Lire et compléter un arbre pour trois catégories.
+- Compter sans oubli et sans doublon.
+:::
+
+::: prerequis
+Connaître les tables de multiplication. Savoir lire un tableau à double entrée : une ligne et une colonne se croisent dans une case. Savoir suivre un chemin dans un dessin, de la gauche vers la droite.
+:::
+
+::: remarque Le vocabulaire du chapitre
+Une catégorie, c'est une famille d'options : les pains, les garnitures, les couleurs. Une option, c'est un élément d'une catégorie : le pain rond, le fromage. Une combinaison, c'est un choix complet, avec une option de chaque catégorie.
+:::
+
+## I. Qu’est-ce qu’un choix complet ?
+
+On prépare un sandwich avec un pain rond ou long, et une garniture : fromage, œuf ou tomate. Chaque sandwich contient exactement un pain et une garniture. « Pain rond et fromage » est un choix complet ; « pain rond » seul ne suffit pas.
+
+::: definition Une combinaison
+Une combinaison réunit les choix demandés, un dans chaque catégorie. Deux combinaisons sont différentes si au moins un de leurs choix change.
+:::
+
+::: exemple Dans la vie de tous les jours
+Au restaurant scolaire, on choisit une entrée et un dessert ; le matin, on choisit un pantalon et un pull ; pour un code de cadenas, on choisit plusieurs chiffres. Chaque fois, un choix complet réunit une option de chaque catégorie. Ce chapitre apprend à trouver toutes les possibilités sans en oublier.
+:::
+
+::: remarque Pourquoi des lettres ?
+Écrire « pain rond et fromage » prend du temps. On remplace chaque option par une lettre : R pour rond, F pour fromage. Le code R‑F dit la même chose, plus vite. On garde toujours le même ordre : d'abord le pain, puis la garniture.
+:::
+
+::: attention Un seul choix par catégorie
+Un sandwich avec deux pains, ou sans garniture, ne respecte pas la règle. Chaque choix complet contient exactement une option de chaque catégorie, ni plus ni moins.
+:::
+
+::: exemple Deux combinaisons différentes
+« Pain rond et fromage » et « pain rond et œuf » sont deux sandwichs différents : le pain est le même, mais la garniture change. « Pain rond et fromage » et « pain long et fromage » sont aussi différents : cette fois, c'est le pain qui change. Il suffit qu'un seul choix change pour obtenir une autre combinaison.
+:::
+
+::: methode Lister au hasard ou avec ordre ?
+Si l'on écrit les sandwichs au hasard, on risque d'en oublier ou d'en écrire deux fois le même. En gardant d'abord le pain rond pour toutes les garnitures, puis le pain long pour toutes les garnitures, on est sûr de tout trouver. L'ordre est la clé d'une recherche complète.
+:::
+
+::: remarque Un choix complet, pas un aliment
+On compte des sandwichs, pas des aliments : un sandwich réunit toujours exactement un pain et une garniture.
+:::
+
+## II. Organiser deux catégories dans un tableau
+
+On code les pains R et L ; les garnitures F, O et T. R‑F signifie « pain rond, fromage ». Garder d’abord le pain rond et l’associer à chacune des garnitures ; recommencer ensuite avec le pain long.
+
+[IMAGE_1]
+
+::: methode Une case, un couple
+Les lignes indiquent les pains ; les colonnes indiquent les garnitures. À leur croisement, écrire le couple correspondant. Chaque case donne un sandwich différent.
+:::
+
+[IMAGE_2]
+
+::: exemple Compter après avoir organisé
+Avec R : R‑F, R‑O, R‑T. Avec L : L‑F, L‑O, L‑T. Il y a 3 choix pour chacun des 2 pains : 2 × 3 = 6 sandwichs.
+:::
+
+::: attention Ne pas additionner les catégories
+2 pains et 3 garnitures ne donnent pas 5 sandwichs. On ne compte pas les aliments séparément : on forme tous les couples pain-garniture.
+:::
+
+::: methode Fixer, puis parcourir
+1. Fixer le premier choix, par exemple le pain rond.
+2. Parcourir toutes les options de l'autre catégorie : fromage, œuf, tomate.
+3. Changer de premier choix seulement quand toutes les options ont été utilisées.
+4. Recommencer jusqu'au dernier premier choix.
+Cette façon de faire évite les oublis et les doublons.
+:::
+
+::: exemple Avec un troisième pain
+Si l'on ajoute un pain complet C, on obtient une troisième ligne dans le tableau : C‑F, C‑O, C‑T. Il y a maintenant trois lignes de trois cases : neuf sandwichs. On a ajouté trois sandwichs, un par garniture.
+:::
+
+[IMAGE_5]
+
+::: remarque Lire un tableau dans les deux sens
+On peut lire le tableau par lignes : pour chaque pain, les trois garnitures. On peut aussi le lire par colonnes : pour chaque garniture, les deux pains. On trouve deux fois trois ou trois fois deux, c'est-à-dire six sandwichs dans les deux cas.
+:::
+
+::: attention Les cases vides
+Une case vide dans le tableau est une combinaison oubliée. Avant de compter, on vérifie que toutes les cases sont remplies, chacune avec un code différent.
+:::
+
+::: exemple Des drapeaux
+Un drapeau a un fond rouge ou bleu, et un symbole parmi cinq : cercle, triangle, lune, losange, étoile. Dans un tableau, on met les fonds en lignes et les symboles en colonnes. Chaque case contient un drapeau. Deux lignes de cinq cases : dix drapeaux. Si l'on ajoute un fond vert, on ajoute une ligne : cinq drapeaux de plus.
+:::
+
+::: remarque Écrire les codes dans les cases
+Dans chaque case, on écrit le code complet, par exemple R‑C pour « fond rouge, cercle ». Ainsi, on peut relire chaque case sans regarder la ligne et la colonne, et repérer facilement un doublon.
+:::
+
+## III. Organiser trois catégories dans un arbre
+
+Pour un costume, on choisit un chapeau : casquette C ou feutre F ; un haut : rouge R ou bleu B ; un pantalon : gris G ou noir N. Chaque costume contient un choix de chaque catégorie.
+
+[IMAGE_3]
+
+::: methode Un chemin, un choix complet
+Partir du départ. Choisir un chapeau, puis un haut, puis un pantalon. À chaque nouveau choix, dessiner toutes les possibilités de la catégorie suivante. Écrire le code du costume au bout du chemin.
+:::
+
+[IMAGE_4]
+
+::: exemple Lire et compter les chemins
+C‑R‑G décrit la casquette, le haut rouge et le pantalon gris. Pour un chapeau, les deux hauts permettent chacun deux pantalons : 2 × 2 = 4 costumes. Avec les deux chapeaux : 2 × 4 = 8 costumes.
+:::
+
+::: attention Garder le même ordre
+Un code sans pantalon décrit un costume incomplet. Un code avec deux pantalons ne respecte pas la règle. Dans chaque code, garder l’ordre chapeau, haut, pantalon.
+:::
+
+::: remarque Le tableau et l'arbre
+Le tableau convient très bien pour deux catégories : une catégorie en lignes, l'autre en colonnes. Pour trois catégories, le tableau ne suffit plus : l'arbre permet d'ajouter un niveau de branches pour chaque catégorie.
+:::
+
+::: exemple Des codes à trois signes
+On forme un code avec une lettre, A ou B, puis un chiffre, 1 ou 2, puis un symbole, X ou Y. L'arbre part du départ, se divise en deux pour la lettre, puis en deux pour le chiffre, puis en deux pour le symbole. On compte huit chemins : A‑1‑X, A‑1‑Y, A‑2‑X, A‑2‑Y, et les quatre mêmes avec B.
+:::
+
+[IMAGE_7]
+
+::: methode Construire un arbre
+1. Écrire « Départ » à gauche.
+2. Tracer une branche pour chaque option de la première catégorie.
+3. Au bout de chaque branche, tracer une branche pour chaque option de la deuxième catégorie.
+4. Recommencer pour la troisième catégorie.
+5. Au bout de chaque chemin, écrire le code complet.
+:::
+
+::: exemple Compter les chemins sans tout écrire
+Pour deux chapeaux, deux hauts et deux pantalons, chaque chapeau a deux hauts, et chaque haut a deux pantalons : deux fois deux, quatre chemins par chapeau. Avec deux chapeaux, deux fois quatre, huit chemins. Cette multiplication permet de vérifier le dessin.
+:::
+
+::: attention Un chemin incomplet
+Dans un arbre, chaque chemin doit aller jusqu'au bout, jusqu'à la dernière catégorie. Un chemin qui s'arrête au deuxième niveau décrit un choix incomplet : un costume sans pantalon, un menu sans dessert. On ne le compte pas.
+:::
+
+::: exemple Un arbre avec une seule option
+Si une catégorie n'a qu'une seule option, l'arbre ne se divise pas à ce niveau : chaque branche continue tout droit. Avec trois chapeaux, un seul haut et deux pantalons, on obtient trois fois deux, six costumes.
+:::
+
+## IV. Vérifier que la recherche est complète
+
+::: retenir
+Fixer un premier choix. Parcourir tous les choix suivants dans le même ordre. Recommencer avec le premier choix suivant. Vérifier chaque case du tableau ou chaque chemin de l’arbre : aucun choix complet ne manque et aucun ne figure deux fois.
+:::
+
+::: conseil Quand on ajoute une option
+Ne pas recommencer au hasard. Chercher les nouveaux couples ou chemins que cette option permet, en gardant toutes les possibilités des autres catégories.
+:::
+
+::: exemple Ajouter une option dans un arbre
+Si le robot reçoit un troisième chapeau, on ajoute une grande branche au départ. Cette branche se divise comme les autres : deux hauts, puis deux pantalons. On obtient quatre nouveaux chemins, et douze costumes en tout. On n'a pas besoin de redessiner tout l'arbre : on ajoute seulement la nouvelle branche.
+:::
+
+::: attention Retirer une option
+Si une option disparaît, par exemple la salade dans un menu, on retire toutes les combinaisons qui la contiennent. Dans l'arbre, on efface la grande branche de la salade avec tous ses chemins. Il reste seulement les menus qui commencent par la soupe.
+:::
+
+::: remarque Le nombre de combinaisons grandit vite
+Avec deux options dans chacune de trois catégories, on obtient huit combinaisons ; avec trois options dans chacune, vingt-sept. Chaque option ajoutée multiplie les possibilités. C'est pour cela qu'il faut une méthode bien organisée.
+:::
+
+::: exemple Une écriture différente, la même combinaison
+Pour deux roues, l'une avec des lettres, l'autre avec des nombres, A1 et 1A décrivent les mêmes positions : la lettre A et le nombre 1. Ce n'est pas un nouveau résultat. On choisit une règle d'écriture, par exemple la lettre d'abord, et l'on s'y tient pour ne pas compter deux fois la même chose.
+:::
+
+::: remarque Vérifier par l'autre sens
+Pour s'assurer qu'une liste est complète, on peut recompter en fixant l'autre catégorie : d'abord la garniture, puis les pains. Si l'on retrouve le même nombre et les mêmes codes, la liste est sûre.
+:::
+
+## V. Les combinaisons dans les problèmes
+
+Dans un problème de combinaisons, on lit d'abord les catégories, puis les options de chaque catégorie. On organise ensuite la recherche dans un tableau ou dans un arbre.
+
+::: exemple Des glaces
+Un glacier propose quatre parfums, vanille V, chocolat C, fraise F et pistache P, servis dans un cornet O ou dans un gobelet G. Chaque parfum peut être servi des deux façons : quatre lignes de deux cases, huit glaces différentes.
+:::
+
+[IMAGE_6]
+
+::: methode Résoudre un problème de combinaisons
+1. Nommer les catégories et coder chaque option par une lettre.
+2. Choisir l'outil : un tableau pour deux catégories, un arbre pour trois.
+3. Remplir le tableau ou l'arbre en fixant d'abord un premier choix.
+4. Compter les cases ou les chemins, et vérifier par une multiplication.
+5. Répondre par une phrase.
+:::
+
+::: attention Les pièges des combinaisons
+- Additionner les nombres d'options au lieu de former tous les couples.
+- Oublier une case ou un chemin.
+- Écrire deux fois la même combinaison avec une notation différente.
+- Arrêter un chemin de l'arbre avant la dernière catégorie.
+:::
+
+::: exemple Une erreur classique
+Noé dit : « trois pains et quatre garnitures font sept sandwichs ». Il a additionné les options. Mais chaque pain peut aller avec chacune des quatre garnitures : il y a trois lignes de quatre cases, donc douze sandwichs. Pour compter des combinaisons, on ne fait jamais la somme des options.
+:::
+
+::: methode Choisir le tableau ou l'arbre
+- Deux catégories : un tableau, plus rapide à remplir.
+- Trois catégories : un arbre, avec un niveau de branches par catégorie.
+- Beaucoup d'options : on commence le dessin, puis on vérifie le nombre total par une multiplication.
+:::
+
+::: remarque Coder pour gagner du temps
+Les lettres choisies doivent être différentes dans une même catégorie : si deux options commencent par la même lettre, on en choisit une autre pour l'une d'elles, comme D pour le losange.
+:::
+
+## VI. Les bons réflexes
+
+::: methode Vérifier une liste
+- Chaque code a-t-il un choix de chaque catégorie, dans le bon ordre ?
+- Chaque premier choix est-il associé à toutes les options suivantes ?
+- Aucun code n'apparaît-il deux fois ?
+- Le nombre de codes correspond-il à la multiplication des nombres d'options ?
+:::
+
+::: exemple Ajouter une option
+Si un menu passe de deux desserts à trois desserts, chaque couple entrée-plat gagne un nouveau dessert. On n'ajoute pas un seul menu : on ajoute autant de menus qu'il y avait de couples entrée-plat.
+:::
+
+::: retenir Ce qu'il faut savoir faire
+- Former un choix complet avec une option de chaque catégorie.
+- Organiser deux catégories dans un tableau, trois dans un arbre.
+- Fixer un premier choix et parcourir toutes les options suivantes.
+- Compter sans oubli ni doublon, et vérifier par une multiplication.
+:::
+
+::: exemple Une liste à corriger
+Lina écrit la liste des tenues avec trois tee-shirts et quatre shorts, et trouve douze codes. Mais un code est écrit deux fois et un autre manque. Le nombre douze est juste, mais la liste est fausse. Pour vérifier une liste, il ne suffit pas de compter : il faut aussi chercher les doublons et les oublis, ligne par ligne.
+:::
+
+::: remarque Les combinaisons au quotidien
+Les combinaisons servent à choisir un menu, à composer une tenue, à former un code ou un mot de passe, à organiser des équipes. Plus il y a d'options dans chaque catégorie, plus le nombre de combinaisons grandit vite : c'est pour cela que les codes secrets ont plusieurs chiffres.
+:::
+
+::: exemple Inventer une situation
+On peut inventer soi-même une situation avec douze combinaisons : trois couleurs et quatre formes, ou deux chapeaux et six foulards. Il suffit que la multiplication des nombres d'options donne douze et que chaque option puisse aller avec chaque autre.
+:::

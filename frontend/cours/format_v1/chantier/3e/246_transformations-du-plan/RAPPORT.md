@@ -38,3 +38,9 @@ Programme du cycle 4, attendus de fin de 3e : symétrie axiale, symétrie centra
 ## Remarques pour l'orchestrateur
 - Titres du cours et de la fiche changés (intitulé de la notion) : `titres_docs.py` à l'import.
 - Les 21 titres d'exercices changent (format « Type - Sujet ») ; 2420 et 2421 sont en « Type brevet ».
+
+## Reprise des schémas — 17/11 15 h 08
+1 schéma : corrigé 2407 Q5 (position de A' sur la droite (OA) selon k = 4 ; 0,5 ; −2 ; −0,25 ; −1). Le cours avait déjà une figure par transformation ; parties I et VI : définitions et méthode, pas de schéma utile
+
+## Passe finale — 18/11 10 h 11
+schéma 2402 refait (le tracé de [CC'] se confondait avec le côté [CB] : B déplacé, texte ajusté) ; 2 erreurs fréquentes réécrites (2409, 2411) ; méthode + étape ajoutées à 12 questions ; 43 schémas vérifiés au carreau près ; calculs tous justes

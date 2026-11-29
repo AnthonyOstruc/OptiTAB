@@ -1,0 +1,210 @@
+# -*- coding: utf-8 -*-
+"""Quantités, parts, grandeurs et répétitions : figures originales style livre."""
+from pathlib import Path
+import json
+FIGURES={}
+def tikz(L):return '\\begin{tikzpicture}\n'+'\n'.join(L)+'\n\\end{tikzpicture}'
+def node(x,y,s,col='otInk',anchor='center'):
+    return rf'\node[anchor={anchor},text={col}] at ({x},{y}) {{{s}}};'
+def parts(L,n,k=0,y=0,w=5.7,h=.58,vert=False):
+    col='otGreenDark' if vert else 'otNavy'
+    for i in range(k):L.append(rf'\fill[{col}!25] ({i*w/n},{y}) rectangle ({(i+1)*w/n},{y+h});')
+    L.append(rf'\draw[otNavy,line width=.7pt] (0,{y}) rectangle ({w},{y+h});')
+    for i in range(1,n):L.append(rf'\draw[otNavy,line width=.6pt] ({i*w/n},{y})--({i*w/n},{y+h});')
+
+def collection24(corrige=False):
+    L=[]
+    if not corrige:
+        for j in range(4):
+            for i in range(6):L.append(rf'\filldraw[fill=otSky,draw=otNavy,line width=.65pt] ({i*.67},{-j*.6}) circle (.16);')
+        L.append(node(1.675,.7,'Tout : $24$ jetons'))
+    else:
+        for g in range(3):
+            x=g*1.95;col='otGreenDark' if g<2 else 'otNavy'
+            L.append(rf'\draw[{col},line width=.7pt,rounded corners=3pt] ({x-.25},-.9) rectangle ({x+1.5},.42);')
+            for j in range(2):
+                for i in range(4):L.append(rf'\filldraw[fill={col}!22,draw={col},line width=.65pt] ({x+i*.4},{-j*.5}) circle (.115);')
+            L.append(node(x+.6,-1.28,'$8$ jetons',col))
+        L.append(node(2.5,.95,'Deux groupes pris ; un groupe restant','otGreenDark'))
+        L.append(node(2.5,-2,r'$16$ pris $+,8$ restants $=24$','otGreenDark'))
+    return tikz(L)
+FIGURES['295_jetons_enonce']=collection24()
+FIGURES['295_jetons_corrige']=collection24(True)
+
+def quantite(n,k,total,unite='jetons',corrige=False,titre=None):
+    L=[];part=total//n;col='otGreenDark' if corrige else 'otNavy'
+    parts(L,n,k,vert=corrige)
+    L.append(node(2.85,1.05,titre or f'Tout : ${total}$ {unite}'))
+    if corrige:
+        for i in range(n):L.append(node((i+.5)*5.7/n,.29,f'${part}$',col))
+        L.append(node(2.85,-.62,rf'${k}$ parts : ${part}\times{k}={part*k}$ {unite}',col))
+    return tikz(L)
+FIGURES['295_cours_quantite']=quantite(5,3,40,corrige=True)
+FIGURES['295_allee_enonce']=quantite(4,0,100,'m',titre='Allée entière : $100$ m')
+FIGURES['295_allee_corrige']=quantite(4,3,100,'m',True,titre='Allée entière : $100$ m')
+
+# Répétitions : la fraction indique la longueur de CHAQUE bande.
+REPETITIONS={'cours':(3,2,5),'bandes':(3,5,4),'rubans':(7,3,4)}
+def repetition(cle,corrige=False):
+    nb,num,den=REPETITIONS[cle];L=[]
+    if not corrige:
+        step=.47 if cle!='rubans' else .43
+        # Référence d'un mètre, séparée des bandes à assembler.
+        parts(L,den,0,y=.4,w=den*step,h=.38)
+        L.append(node(den*step/2,1.25,'Référence : $1$ m'))
+        if cle=='rubans':
+            for g in range(nb):
+                x=(g%3)*1.9;y=-1.2-(g//3)*1.25
+                L.append(rf'\begin{{scope}}[shift={{({x},{y})}}]')
+                parts(L,num,num,w=num*step,h=.4)
+                L.append(node(num*step/2,-.4,rf'${g+1}$ : $\dfrac{{{num}}}{{{den}}}$ m'))
+                L.append(r'\end{scope}')
+        else:
+            for g in range(nb):
+                y=-1.2-g*1.3
+                parts(L,num,num,y,w=num*step,h=.4)
+                L.append(node(num*step+.2,y+.2,rf'$\dfrac{{{num}}}{{{den}}}$ m',anchor='west'))
+    else:
+        total=nb*num;entier,reste=divmod(total,den)
+        maxunits=(total+den-1)//den
+        # Un rectangle prolongé jusqu'au mètre entier suivant.
+        w=5.7;n=maxunits*den
+        parts(L,n,total,w=w,vert=True)
+        for k in range(maxunits+1):
+            x=k*w/maxunits
+            L.append(rf'\draw[otNavy,line width=1pt] ({x},-.08)--({x},.66);')
+            L.append(node(x,-.37,f'${k}$',anchor='north'))
+        L.append(node(2.85,1.2,'Longueur assemblée ; repères en mètres'))
+        L.append(node(2.85,-1.12,rf'${nb}\times\dfrac{{{num}}}{{{den}}}=\dfrac{{{total}}}{{{den}}}$','otGreenDark'))
+        L.append(node(2.85,-1.84,rf'Longueur : $\left({entier}+\dfrac{{{reste}}}{{{den}}}\right)$ m','otGreenDark'))
+    return tikz(L)
+FIGURES['295_cours_repetition']=repetition('cours',True)
+FIGURES['295_bandes_enonce']=repetition('bandes')
+FIGURES['295_bandes_corrige']=repetition('bandes',True)
+FIGURES['295_rubans_enonce']=repetition('rubans')
+
+def demi(n,corrige=False):
+    L=[];w=5.7
+    parts(L,2*n if corrige else n,n if corrige else 0,w=w,vert=corrige)
+    L.append(node(w/2,1.05,f'Longueur entière : ${n}$ m'))
+    if corrige:
+        # Traits épais aux mètres ; ligne médiane déjà dans les demi-unités.
+        for k in range(n+1):
+            x=k*w/n
+            L.append(rf'\draw[otNavy,line width=.85pt] ({x},0)--({x},.58);')
+        q=(n-1)//2
+        for x in [w/4,3*w/4]:L.append(node(x,-.64,rf'$\left({q}+\dfrac12\right)$ m','otGreenDark'))
+        L.append(node(w/2,-1.4,r'Deux demi-mètres font un mètre','otGreenDark'))
+    return tikz(L)
+FIGURES['295_cours_demi']=demi(9,True)
+FIGURES['295_impair_enonce']=demi(15)
+FIGURES['295_impair_corrige']=demi(15,True)
+
+def touts(corrige=False):
+    L=[]
+    for y,n,k,total,w,nom in [(0,2,1,18,2.85,'Malo'),(-1.9,3,1,36,5.7,'Aya')]:
+        parts(L,n,k,y,w=w,vert=corrige)
+        L.append(node(w/2,y+1.0,rf'{nom} : tout de ${total}$ cartes'))
+        if corrige:
+            v=total//n
+            for i in range(n):L.append(node((i+.5)*w/n,y+.29,f'${v}$','otGreenDark'))
+            L.append(node(w/2,y-.55,f'${v}$ cartes prises','otGreenDark'))
+    return tikz(L)
+FIGURES['295_touts_enonce']=touts()
+FIGURES['295_touts_corrige']=touts(True)
+
+RECONSTITUTIONS={'cours':(7,2,18,'L'),'cartes':(5,3,27,'cartes')}
+def retrouver(cle,corrige=False):
+    n,k,known,unit=RECONSTITUTIONS[cle];L=[];col='otGreenDark' if corrige else 'otNavy'
+    parts(L,n,k,vert=corrige)
+    L.append(node(2.85,1.05,f'Tout : ${known//k*n}$ {unit}' if corrige else 'Tout inconnu'))
+    # Donnée collective séparée de la valeur individuelle des parts.
+    x=k*5.7/n
+    L.append(rf'\draw[{col},line width=.7pt] (0,-.12)--(0,-.28)--({x},-.28)--({x},-.12);')
+    L.append(node(x/2,-.67,rf'${k}$ parts : ${known}$ {unit}',col))
+    if corrige:
+        for i in range(n):L.append(node((i+.5)*5.7/n,.29,f'${known//k}$',col))
+        L.append(node(2.85,-1.45,rf'Une part : ${known}\div{k}={known//k}$ {unit}',col))
+    return tikz(L)
+FIGURES['295_cours_retrouver']=retrouver('cours',True)
+FIGURES['295_retrouver_enonce']=retrouver('cartes')
+FIGURES['295_retrouver_corrige']=retrouver('cartes',True)
+
+def cuve(corrige=False):
+    L=[];parts(L,12,7,vert=corrige)
+    L.append(node(2.85,1.1,'Capacité entière : $72$ L'))
+    if corrige:
+        L.append(node(2.85,-.7,r'Présent : $7\times6=42$ L','otGreenDark'))
+        L.append(node(2.85,-1.4,r'À ajouter : $5\times6=30$ L','otGreenDark'))
+    else:L.append(node(2.85,-.7,r'$7$ parts pleines sur $12$ parts égales'))
+    return tikz(L)
+FIGURES['295_cuve_enonce']=cuve()
+FIGURES['295_cuve_corrige']=cuve(True)
+
+def livraisons(corrige=False):
+    L=[]
+    texts=[r'Stock initial : $80$ livres',r'Reste à midi : $50$ livres' if corrige else r'Reste à midi : $?$ livres',r'Stock final : $30$ livres' if corrige else r'Stock final : $?$ livres']
+    fleches=[r'Matin : $30$ livres livrés' if corrige else r'Matin : $\dfrac38$ du stock initial',r'Après-midi : $20$ livres livrés' if corrige else r'Après-midi : $\dfrac25$ du reste']
+    for j,t in enumerate(texts):
+        y=-j*2.05;col='otGreenDark' if corrige and j else 'otNavy'
+        L.append(rf'\node[draw={col},fill={col}!5,line width=.7pt,rounded corners=3pt,minimum width=5.7cm,minimum height=.68cm,text={col}] (b{j}) at (2.85,{y}) {{{t}}};')
+        if j:
+            L.append(rf'\draw[otMuted,line width=.7pt,-{{Stealth[length=1.7mm]}}] (b{j-1}.south)--(b{j}.north);')
+            L.append(node(3.03,y+1.0,fleches[j-1],'otGreenDark' if corrige else 'otInk','west'))
+    return tikz(L)
+FIGURES['295_livraisons_enonce']=livraisons()
+FIGURES['295_livraisons_corrige']=livraisons(True)
+
+def ficelle():
+    L=[];parts(L,24,21,vert=True)
+    L.append(node(2.85,1.05,'Ficelle entière : $6$ m'))
+    for k in range(7):
+        x=k*5.7/6
+        L.append(rf'\draw[otNavy,line width=.9pt] ({x},-.08)--({x},.66);')
+        L.append(node(x,-.35,f'${k}$',anchor='north'))
+    L.append(node(2.85,-1.12,r'$21$ quarts recouverts ; $3$ quarts libres','otGreenDark'))
+    L.append(node(2.85,-1.85,r'$\dfrac{21}{4}+\dfrac34=\dfrac{24}{4}=6$','otGreenDark'))
+    return tikz(L)
+FIGURES['295_rubans_corrige']=ficelle()
+
+def reserve(corrige=False):
+    L=[]
+    if not corrige:
+        parts(L,5,3)
+        L.append(node(2.85,1.05,'Stock initial : $120$ feuilles'))
+        L.append(node(2.85,-.72,r'$3$ parts réservées sur $5$ parts égales'))
+        L.append(node(2.85,-1.42,r'L’atelier utilisera $68$ feuilles de la réserve'))
+    else:
+        # La réserve reste une donnée de rangement, distincte de la consommation.
+        parts(L,5,3,vert=True)
+        L.append(node(2.85,1.05,r'$120$ feuilles au départ'))
+        L.append(node(2.85,-.7,r'$72$ réservées ; $48$ non réservées','otGreenDark'))
+        L.append(node(2.85,-1.5,r'$72-68=4$ réservées non utilisées','otGreenDark'))
+        # Deux parties du stock restant, à la même échelle : 48 et 4 feuilles.
+        L.append(r'\fill[otGreen!22] (0,-3) rectangle (5.2,-2.42);')
+        L.append(r'\draw[otNavy,line width=.7pt] (0,-3) rectangle (5.2,-2.42);')
+        L.append(r'\draw[otNavy,line width=.7pt] (4.8,-3)--(4.8,-2.42);')
+        L.append(node(2.4,-3.48,r'$48$','otGreenDark'))
+        L.append(node(5,-3.48,r'$4$','otGreenDark'))
+        L.append(node(2.6,-4.2,r'Stock final : $48+4=52$ feuilles','otGreenDark'))
+    return tikz(L)
+FIGURES['295_reserve_enonce']=reserve()
+FIGURES['295_reserve_corrige']=reserve(True)
+
+def item(n,a):return {'fichier':n+'.png','alt':a}
+C={'cours':{'296':{}},'fiches':{'234':{}},'exercices':{}}
+for i,(n,a) in enumerate([
+ ('295_cours_quantite','Quarante jetons répartis en cinq groupes de huit, trois groupes représentent vingt-quatre jetons'),
+ ('295_cours_repetition','Trois longueurs de deux cinquièmes de mètre donnent six cinquièmes de mètre'),
+ ('295_cours_demi','Neuf mètres partagés en deux longueurs de quatre mètres et un demi-mètre'),
+ ('295_cours_retrouver','Deux des sept parts valent dix-huit litres, chaque part vaut neuf litres et le tout soixante-trois litres')],1):C['cours']['296'][str(i)]=item(n,a)
+for eid,noms in {
+ 3927:['jetons_enonce','jetons_corrige'],3928:['allee_enonce','allee_corrige'],
+ 3931:['bandes_enonce','bandes_corrige'],3937:['touts_enonce','touts_corrige'],
+ 3935:['impair_enonce','impair_corrige'],3939:['retrouver_enonce','retrouver_corrige'],
+ 3942:['cuve_enonce','cuve_corrige'],3943:['livraisons_enonce','livraisons_corrige'],
+ 3945:['rubans_enonce','rubans_corrige'],3947:['reserve_enonce','reserve_corrige']}.items():
+    C['exercices'][str(eid)]={str(i):item('295_'+n,'Fraction d’une quantité ou répétition de longueurs : '+n.replace('_',' ')+' ; données et parts égales représentées') for i,n in enumerate(noms,1)}
+if __name__=='__main__':
+    (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+    print(f'{len(FIGURES)} figures originales, correspondances écrites.')

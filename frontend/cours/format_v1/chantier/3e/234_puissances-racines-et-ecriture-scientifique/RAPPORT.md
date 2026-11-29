@@ -24,3 +24,12 @@
 
 ## Remarques pour l’orchestrateur
 - 1 exercice « Type brevet » (2133, Id conservé, type changé dans le titre).
+
+## Reprise des schémas — 17/11 14 h 17
+2 schémas au cours : 3⁴ × 3² = 3⁶ en comptant les facteurs (partie I), la virgule qui saute (7,4 × 10⁷ et 5,6 × 10⁻⁵, partie III). Exercices de calcul : pas de schéma utile
+
+## Passe finale — 18/11 09 h 36
+2 erreurs fréquentes réécrites en mots (2121, 2124) ; méthode + étape ajoutées (2132 Q5, 2137 Q3) ; calculs tous justes ; schémas conformes
+
+## Transition texte → images — 29/11 17 h 42
+Dosage 3e atteint : 0,32 image par question (25 schémas ajoutés aux corrigés), 61 % des énoncés illustrés (9 ajoutés), 8 figures au cours (signes des puissances, échelle des préfixes, racine d'une somme). Méthode, étapes et erreur fréquente à chaque question ; 7 « À retenir ». Retirés car en double : 2189 (même test que 2124), 2135 (même calcul que 2131 et 2138), 2137 (même doublement que 2132). 18 exercices. Programme vérifié : puissances, puissances de 10, préfixes, notation scientifique, racine carrée, ordres de grandeur. Contrôles : 58 + 113.

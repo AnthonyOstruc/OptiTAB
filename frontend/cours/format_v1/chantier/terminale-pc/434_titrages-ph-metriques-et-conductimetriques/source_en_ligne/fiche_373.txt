@@ -1,5 +1,86 @@
-Titre: Titrages pH-métriques et conductimétriques
+Titre: Résumé : Titrages pH-métriques et conductimétriques
 
 <!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : solution commerciale et dilution, relation à l’équivalence, composition du système, suivis pH-métrique et conductimétrique, indicateur coloré, résultat et incertitude. Programme de Terminale, spécialité physique-chimie.
+:::
 
-En préparation.
+## I. Solution commerciale et dilution
+
+::: formule
+$$c = \frac{t \times d \times \rho_\text{eau}}{M}$$
+:::
+
+- $t$ : titre massique (en décimal : $37\ \% = 0{,}37$) ; $d$ : densité ; $\rho_\text{eau} = 1{,}00 \times 10^{3}\ \mathrm{g\cdot L^{-1}}$ ; $M$ en $\mathrm{g\cdot mol^{-1}}$.
+- Dilution : $c_0 \times V_0 = c_1 \times V_1$, facteur $F = \dfrac{c_0}{c_1} = \dfrac{V_1}{V_0}$ ; pipette jaugée, puis fiole jaugée contenant un peu d’eau.
+- Sécurité : gants, lunettes, hotte ; toujours verser le concentré **dans l’eau**.
+
+## II. Titrage et équivalence
+
+- Réaction support **totale, rapide, unique**. Exemples :
+  - $\ce{H3O+ + HO- -> 2 H2O}$
+  - $\ce{CH3COOH + HO- -> CH3COO- + H2O}$
+  - $\ce{NH3 + H3O+ -> NH4+ + H2O}$
+- **Équivalence** : réactifs introduits dans les proportions stœchiométriques ; changement de réactif limitant.
+
+::: formule
+$$\frac{n_0(\text{titrée})}{a} = \frac{n_\mathrm{E}(\text{titrante})}{b}$$
+:::
+
+- Soit $\dfrac{c \times V}{a} = \dfrac{c' \times V_\mathrm{E}}{b}$ : $c$ et $V$ pour la prise d’essai, $c'$ pour la solution titrante.
+
+- « E » = équivalence, « éq » = équilibre. L’eau ajoutée dans le bécher ne change pas $V_\mathrm{E}$.
+
+## III. Composition du système
+
+- **Avant** l’équivalence : le titrant versé est entièrement consommé ; l’espèce titrée est en excès.
+- **Après** : l’espèce titrée a disparu ; le titrant s’accumule.
+- Ions spectateurs ($\ce{Na+}$, $\ce{Cl-}$) : quantité = quantité introduite.
+- Python : `max(n0 - n, 0)` (réactif titré restant), `max(n - n0, 0)` (titrant en excès).
+
+## IV. Suivi pH-métrique
+
+- pH-mètre étalonné ; ajouts resserrés près du **saut de pH**.
+- $\mathrm{pH_E} = 7$ (acide fort et base forte), $\gt 7$ (acide faible titré par la soude), $\lt 7$ (base faible titrée par un acide fort).
+- **Tangentes parallèles** $T_1$ et $T_2$, droite $D$ équidistante : $E = D \cap$ courbe.
+
+[IMAGE_1]
+
+- **Dérivée** : $V_\mathrm{E}$ = abscisse de l’extremum de $\dfrac{\mathrm{d}\,\mathrm{pH}}{\mathrm{d}V}$ (à la main : le plus grand $\dfrac{\Delta \mathrm{pH}}{\Delta V}$).
+- **Indicateur coloré** : zone de virage contenant $\mathrm{pH_E}$. Hélianthine $3{,}1$ à $4{,}4$ ; rouge de méthyle $4{,}2$ à $6{,}2$ ; BBT $6{,}0$ à $7{,}6$ ; phénolphtaléine $8{,}2$ à $10{,}0$.
+
+## V. Suivi conductimétrique
+
+- Loi de Kohlrausch : $\sigma = \sum_i \lambda_i [X_i]$. Les plus conducteurs : $\lambda(\ce{H3O+}) = 35{,}0$ et $\lambda(\ce{HO-}) = 19{,}9\ \mathrm{mS\cdot m^2\cdot mol^{-1}}$.
+- Grand volume d’eau ajouté : dilution négligeable, **deux droites** ; $V_\mathrm{E}$ = abscisse de leur intersection.
+
+[IMAGE_2]
+
+- **Pentes** : bilan des ions pour chaque ion titrant versé. Ion remplacé par un ion moins conducteur : $\sigma$ diminue ; ions ajoutés sans disparition : $\sigma$ augmente.
+- Convient aussi aux précipitations ($\ce{Ag+ + Cl- -> AgCl(s)}$).
+- Allures à connaître : acide fort + soude, $\sigma$ diminue puis augmente ; acide éthanoïque + soude, $\sigma$ augmente lentement puis plus vite ; $\ce{Cl-}$ + $\ce{Ag+}$, $\sigma$ presque constante puis augmente.
+
+## VI. Résultat et incertitude
+
+- Chaîne : $V_\mathrm{E}$ → $n_\mathrm{E}$ (titrant) → $n_0$ (titrée) → $c$ (prise d’essai) → $\times F$ (dilution) → masse, $c_m = c \times M$, titre $t$.
+
+::: formule
+$$
+\begin{aligned}
+\left(\frac{u(c_\mathrm{A})}{c_\mathrm{A}}\right)^2 &= \left(\frac{u(c_\mathrm{B})}{c_\mathrm{B}}\right)^2 + \left(\frac{u(V_\mathrm{E})}{V_\mathrm{E}}\right)^2 \\
+&\quad + \left(\frac{u(V_\mathrm{A})}{V_\mathrm{A}}\right)^2
+\end{aligned}
+$$
+:::
+
+- Formule fournie par l’énoncé ; on prend la racine carrée pour obtenir l’incertitude relative $\dfrac{u(c_\mathrm{A})}{c_\mathrm{A}}$.
+
+- Compatibilité : $z = \dfrac{|c_\text{mes} - c_\text{réf}|}{u(c)} \le 2$.
+
+::: attention Erreurs classiques
+- Écrire « les réactifs sont en quantités égales » au lieu de « dans les proportions stœchiométriques ».
+- Oublier les coefficients $a$ et $b$ dans la relation à l’équivalence.
+- Oublier le facteur de dilution pour remonter à la solution de départ.
+- Rincer la burette à l’eau distillée avant de la remplir : la solution titrante serait diluée.
+- Lire $V_\mathrm{E}$ au pied ou en haut du saut de pH, au lieu de son milieu.
+:::

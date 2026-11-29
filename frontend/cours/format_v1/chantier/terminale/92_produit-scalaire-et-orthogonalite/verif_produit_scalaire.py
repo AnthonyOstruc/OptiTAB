@@ -190,6 +190,18 @@ egal(I82 - D82, V([2, 1, 4]), "982 DI"); egal(norme(I82 - D82), sp.sqrt(21), "98
 egal(ps(I82 - D82, B82 - A82), 0, "982 DI ⟂ AB"); egal(norme(B82 - A82), 2 * sp.sqrt(6), "982 AB")
 egal(norme(B82 - A82) * norme(I82 - D82) / 2, 3 * sp.sqrt(14), "982 aire")
 egal(sp.sqrt(126), 3 * sp.sqrt(14), "982 racine"); assert abs(float(3 * sp.sqrt(14)) - 11.22) < 0.005
+# 982 questions 7 et 8 (26/11)
+n82 = V([1, 2, -1]); t82 = sp.symbols("t82")
+s82 = sp.solve(ps(t82 * n82, n82) - 3, t82)
+egal(s82[0], sp.Rational(1, 2), "982 Q7 t")
+H82 = n82 / 2; egal(H82, V([sp.Rational(1, 2), 1, sp.Rational(-1, 2)]), "982 Q7 H")
+egal(H82[0] + 2 * H82[1] - H82[2] - 3, 0, "982 Q7 H dans P"); egal(norme(H82), sp.sqrt(6) / 2, "982 Q7 OH")
+assert abs(float(sp.sqrt(6) / 2) - 1.22) < 0.005
+egal(sp.expand(ps(X82 - A82, X82 - A82) - ps(X82 - B82, X82 - B82)), sp.expand(4 * (X82[0] + 2 * X82[1] - X82[2] - 3)), "982 Q8 MA² - MB²")
+egal(sp.expand(ps(X82 - A82, X82 - A82)), sp.expand(X82[0]**2 + X82[1]**2 + X82[2]**2 - 2 * X82[0] + 2 * X82[1] - 4 * X82[2] + 6), "982 Q8 MA²")
+egal(sp.expand(ps(X82 - B82, X82 - B82)), sp.expand(X82[0]**2 + X82[1]**2 + X82[2]**2 - 6 * X82[0] - 6 * X82[1] + 18), "982 Q8 MB²")
+egal(norme(A82), sp.sqrt(6), "982 Q8 OA"); egal(norme(B82), 3 * sp.sqrt(2), "982 Q8 OB")
+egal(ps(A82, A82) - ps(B82, B82), -12, "982 Q8 OA² - OB²")
 
 # 1105 (cube)
 egal(ps(C - A, G - A), 2, "1105 AC.AG"); egal(norme(C - A) ** 2, 2, "1105 AC²")
@@ -236,5 +248,72 @@ import numpy as np
 xx = np.linspace(0, 1, 2001)
 thx = np.degrees(np.arccos(np.sqrt((2 * xx ** 2 - 2 * xx + 1) / (2 * xx ** 2 - 2 * xx + 2))))
 assert abs(xx[thx.argmax()] - 0.5) < 1e-9 and abs(thx.max() - 54.7356) < 1e-3 and abs(thx[0] - 45) < 1e-9
+
+# ====================================================================== REPRISE 25/11
+# 1107 Q3-Q4
+A7, B7, C7, n7 = V([2, 1, -1]), V([0, 3, 2]), V([-1, 0, 1]), V([7, -5, 8])
+pl7 = lambda P: 7 * P[0] - 5 * P[1] + 8 * P[2] - 1
+for P_ in (A7, B7, C7):
+    egal(pl7(P_), 0, "1107 plan (ABC)")
+egal(ps(n7, B7 - A7), 0, "1107 n.AB"); egal(ps(n7, C7 - A7), 0, "1107 n.AC")
+egal(pl7(V([1, 2, 0])), -4, "1107 Q3 D hors du plan")
+M7 = V([9, -4, 7])
+egal(M7 - A7, n7, "1107 Q4 AM = n")
+egal(norme(n7), sp.sqrt(138), "1107 Q4 distance √138")
+assert abs(float(sp.sqrt(138)) - 11.75) < 0.005
+# 1105 Q3-Q5 (cube d'arête 1)
+A, B, C, D = V([0, 0, 0]), V([1, 0, 0]), V([1, 1, 0]), V([0, 1, 0])
+E, F, G, H = V([0, 0, 1]), V([1, 0, 1]), V([1, 1, 1]), V([0, 1, 1])
+AG, BD, BE = G - A, D - B, E - B
+AC5, AG5 = C - A, G - A
+egal(ps(AC5, AG5), 2, "1105 AC.AG")
+egal(ps(AC5, AG5) / (norme(AC5) * norme(AG5)), sp.sqrt(6) / 3, "1105 Q3 cos")
+assert abs(deg(sp.acos(sp.sqrt(6) / 3)) - 35.3) < 0.05 and abs(float(sp.sqrt(6) / 3) - 0.816) < 0.0005
+egal(BD, V([-1, 1, 0]), "1105 Q4 BD"); egal(BE, V([-1, 0, 1]), "1105 Q4 BE")
+egal(ps(AG, BD), 0, "1105 Q4 AG.BD"); egal(ps(AG, BE), 0, "1105 Q4 AG.BE")
+assert BD.cross(BE) != sp.zeros(3, 1)
+V5 = sp.Rational(1, 3) * sp.Rational(1, 2) * 1
+egal(V5, sp.Rational(1, 6), "1105 Q5 volume")
+egal(norme(D - B), sp.sqrt(2), "1105 BD"); egal(norme(E - D), sp.sqrt(2), "1105 DE"); egal(norme(B - E), sp.sqrt(2), "1105 EB")
+aire_bde = sp.sqrt(3) / 4 * 2
+egal(aire_bde, sp.sqrt(3) / 2, "1105 aire BDE")
+d5 = 3 * V5 / aire_bde
+egal(d5, sp.sqrt(3) / 3, "1105 Q5 distance")
+K5 = V([sp.Rational(1, 3)] * 3)
+egal(norme(K5 - A), d5, "1105 Q5 = AK")
+assert abs(float(d5) - 0.58) < 0.005
+# cours V : O, A(2;0;0), B(0;4;0), C(0;0;4)
+Oc, Ac, Bc, Cc = V([0, 0, 0]), V([2, 0, 0]), V([0, 4, 0]), V([0, 0, 4])
+Vc = sp.Rational(1, 3) * (sp.Rational(1, 2) * 2 * 4) * 4
+egal(Vc, sp.Rational(16, 3), "cours V volume")
+plc = lambda P: 2 * P[0] + P[1] + P[2] - 4
+for P_ in (Ac, Bc, Cc):
+    egal(plc(P_), 0, "cours V plan (ABC)")
+tc = sp.solve(plc(t * V([2, 1, 1])), t)[0]
+egal(tc, sp.Rational(2, 3), "cours V t")
+OHc = tc * norme(V([2, 1, 1]))
+egal(OHc, 2 * sp.sqrt(6) / 3, "cours V OH")
+egal(3 * Vc / OHc, 4 * sp.sqrt(6), "cours V aire ABC")
+ABc, ACc = Bc - Ac, Cc - Ac
+cosc = ps(ABc, ACc) / (norme(ABc) * norme(ACc))
+egal(sp.Rational(1, 2) * norme(ABc) * norme(ACc) * sp.sqrt(1 - cosc ** 2), 4 * sp.sqrt(6), "cours V aire par le sinus")
+assert abs(float(4 * sp.sqrt(6)) - 9.80) < 0.005
+# cours V vrai ou faux
+egal(ps(V([2, -1, 0]), V([1, 2, 0])), 0, "VF3 n.u"); egal(ps(V([2, -1, 0]), V([0, 0, 1])), 0, "VF3 n.v")
+tv = sp.solve((1 + t) + (2 + t) + (3 + t), t)[0]
+egal(tv, -2, "VF4 t"); egal(sp.Abs(tv) * sp.sqrt(3), 2 * sp.sqrt(3), "VF4 distance")
+assert abs(float(2 * sp.sqrt(3)) - 3.46) < 0.005
+# erreurs fréquentes chiffrées
+egal(ps(V([4, 0, 3]), V([0, 2, 3])), 9, "EF 974 Q2")
+assert abs(float(sp.acos(sp.Rational(9) / (5 * sp.sqrt(13)))) - 1.05) < 0.005
+egal(V([4, 3, -1]) - V([1, 0, 2]), V([3, 3, -3]), "EF 978 Q1 BA")
+egal(sp.expand((t - 3) + 2 * (2 * t - 3) + 2 * (2 * t + 3)), 9 * t - 3, "EF 978 Q3")
+egal(9 + 4 - 2 * (-2), 17, "EF 981 Q1")
+egal(sp.Rational(1, 4) * (9 + 2 * (-2) + 4), sp.Rational(9, 4), "EF 981 Q3")
+egal(ps(V([1, 4, 1]), V([2, -1, 2])), 0, "EF 976 Q1")
+egal(sp.expand(ps(V([4 + 2 * t, 1 - t, 7 + 2 * t]), V([2, -1, 2]))), 21 + 9 * t, "EF 976 Q3")
+egal(ps(V([1, 2, -2]), V([2, 1, 2])), 0, "EF 975 Q1")
+egal(ps(V([1, 2, -2]), V([1, 0, 1])), -1, "EF 975 Q2")
+egal(sp.solve(3 * k - k + 2, k)[0], -1, "EF 975 Q3")
 
 print(f"OK : {ok} égalités vérifiées, toutes les assertions passent.")

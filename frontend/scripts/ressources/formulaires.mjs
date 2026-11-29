@@ -197,6 +197,29 @@ RUBRIQUES.physique = {
   appel: 'physique',
   accueil: 'section'
 }
+// Bac de maths : sujets complets au format de l'épreuve (session 2027), avec
+// corrigé détaillé et barème. Texte produit par contenu/bac/<slug>/generer.py à
+// partir du sujet de la notion 369 (chantier/terminale/369_sujets-type-bac).
+RUBRIQUES.bac = {
+  dossier: 'bac',
+  racine: `${RACINE}bac/`,
+  court: 'Bac de maths',
+  titre: 'Sujets de bac de maths corrigés',
+  kicker: 'Bac de maths',
+  lead: 'Des sujets complets de bac de mathématiques (spécialité, Terminale), au format de l’épreuve : quatre exercices, barème sur 20, corrigé détaillé question par question avec la méthode, le calcul, le résultat et l’erreur fréquente à éviter.',
+  accroche: 'Un sujet complet au format de l’épreuve, avec le corrigé détaillé et le barème.',
+  titreSeo: 'Sujets de bac maths corrigés : spécialité Terminale',
+  description: 'Sujets de bac de maths corrigés gratuits, spécialité Terminale : sujet complet au format de l’épreuve, barème sur 20 et corrigé détaillé question par question.',
+  typeRessource: ['Sujet d’examen', 'Exercices corrigés'],
+  autres: 'Les autres sujets de bac',
+  imprimer: 'Imprimer le sujet',
+  lies: 'Revoir le cours de Terminale',
+  article: 'Le sujet',
+  lieu: 'bac',
+  libelleTexte: 'Sujet de bac de maths corrigé gratuit',
+  voir: 'Voir le sujet corrigé',
+  accueil: 'section'
+}
 
 const rubrique = (f) => RUBRIQUES[f.categorie || 'formulaire']
 
@@ -472,7 +495,7 @@ function vedette(f) {
         <h3 class="fm-vedette__titre">${e(typo(f.titre))}</h3>
         ${f.chapo ? `<span class="fm-vedette__texte">${e(f.chapo)}</span>` : ''}
         ${f.resume ? `<span class="fm-vedette__resume">${e(f.resume)}</span>` : ''}
-        <span class="fm-vedette__lien">Voir le formulaire ${icone('fleche')}</span>
+        <span class="fm-vedette__lien">${e(rubrique(f).voir || 'Voir le formulaire')} ${icone('fleche')}</span>
       </span>
     </a>`
 }
@@ -529,7 +552,7 @@ function appelFinal(r, lieu) {
   if (r.appel === 'physique') {
     return `<section class="rg-ctas" aria-label="Aller plus loin">
   <div class="rg-cta rg-cta--plateforme">
-    <p class="rg-cta__kicker">Plateforme OptiTAB</p>
+    <p class="rg-cta__kicker">Plateforme <span class="marque">OptiTAB</span></p>
     <h2 class="rg-cta__title">S’entraîner jusqu’à maîtriser</h2>
     <p>Les cours de physique-chimie et de maths, des exercices corrigés pas à pas, le suivi de tes progrès et des révisions guidées.</p>
     <a class="rg-btn rg-btn--primary" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement ${icone('fleche')}</a>
@@ -686,7 +709,8 @@ const RUBRIQUES_ACCUEIL = [
   ['methode', 'calcul', (n) => `${pluriel(n, 'méthode', 'méthodes')} et calculateurs`],
   ['operation', 'operation', (n) => pluriel(n, 'opération expliquée', 'opérations expliquées')],
   ['fiche', 'imprimer', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.telechargements || []).length, 0), 'fiche PDF', 'fiches PDF')],
-  ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches')]
+  ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches')],
+  ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés')]
 ]
 
 export function donneesAccueil(pages) {

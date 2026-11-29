@@ -1,0 +1,2068 @@
+=== Découverte - Domaine ouvert, lignes de niveau, coupes et plus grand disque : la fonction ln(y − x²)
+Id: 5790
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction $f$ définie par $f(x, y) = \ln\big(y - x^2\big)$, et l’on note $\mathcal{P}$ la parabole d’équation $y = x^2$.
+
+1. Déterminer l’ensemble de définition $U$ de $f$ et montrer que c’est un ouvert de $\mathbb{R}^2$. Les points $(0, 1)$ et $(2, 3)$ appartiennent-ils à $U$ ?
+2. Pour tout réel $c$, déterminer la ligne de niveau $L_c$ de $f$. Laquelle passe par le point $(1, 2)$ ? Comment les lignes de niveau se déduisent-elles les unes des autres ?
+3. Étudier les fonctions partielles $y \mapsto f(0, y)$ et $x \mapsto f(x, 1)$. En déduire l’allure de la surface d’équation $z = f(x, y)$ : au-dessus de quels points est-elle la plus haute dans chaque coupe $y = y_0$ ? Que se passe-t-il près de $\mathcal{P}$ ?
+4. Soit $a = (0, 1)$. Montrer que la boule ouverte $B\left(a, \frac{\sqrt{3}}{2}\right)$ est incluse dans $U$, puis qu’aucune boule ouverte de centre $a$ et de rayon $r \gt \frac{\sqrt{3}}{2}$ ne l’est. On pourra remarquer que, si $y \le x^2$, alors $x^2 + (y - 1)^2 \ge y + (y - 1)^2$. La figure montre la parabole $\mathcal{P}$ et le point $a$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’ensemble de définition est un ouvert
+
+::: methode
+Le logarithme n’est défini que sur $\left]0\,;+\infty\right[$. L’ensemble de définition s’écrit donc $\{g \gt 0\}$ avec $g(x, y) = y - x^2$, et le cours affirme qu’un tel ensemble est ouvert dès que $g$ est continue.
+:::
+
+::: etape L’ensemble de définition
+$f(x, y)$ existe si et seulement si $y - x^2 \gt 0$. Donc
+$$U = \big\{(x, y) \in \mathbb{R}^2 \mid y \gt x^2\big\} :$$
+c’est la région située **strictement au-dessus** de la parabole $\mathcal{P}$.
+:::
+
+::: etape $U$ est un ouvert
+La fonction $g : (x, y) \mapsto y - x^2$ est polynomiale, donc continue sur $\mathbb{R}^2$, et $U = \{g \gt 0\}$. D’après la propriété du cours « une inégalité stricte définit un ouvert », $U$ est un ouvert.
+:::
+
+::: etape Les deux points
+- Pour $(0, 1)$ : $1 - 0^2 = 1 \gt 0$, donc $(0, 1) \in U$.
+- Pour $(2, 3)$ : $3 - 2^2 = -1 \lt 0$, donc $(2, 3) \notin U$.
+:::
+
+::: resultat
+$U = \{(x, y) \mid y \gt x^2\}$ est un ouvert ; $(0, 1) \in U$ et $(2, 3) \notin U$.
+:::
+
+::: attention
+Le bord $\mathcal{P}$ n’appartient pas à $U$, car $\ln 0$ n’existe pas. C’est ce qui rend $U$ ouvert. Pour la fonction $(x, y) \mapsto \sqrt{y - x^2}$, l’ensemble de définition $\{y \ge x^2\}$ contiendrait $\mathcal{P}$ et ne serait pas ouvert.
+:::
+
+## Question 2 : Les lignes de niveau
+
+::: methode
+On résout l’équation $f(x, y) = c$. Comme $\ln$ est une bijection de $\left]0\,;+\infty\right[$ sur $\mathbb{R}$, l’égalité $\ln\big(y - x^2\big) = c$ équivaut à $y - x^2 = \mathrm{e}^c$.
+:::
+
+::: etape L’équation de $L_c$
+Soit $c \in \mathbb{R}$. Pour $(x, y) \in U$ :
+$$f(x, y) = c \iff y = x^2 + \mathrm{e}^c.$$
+Réciproquement, tout point de cette parabole est dans $U$, car $\mathrm{e}^c \gt 0$. La ligne de niveau $L_c$ est donc la parabole d’équation $y = x^2 + \mathrm{e}^c$, image de $\mathcal{P}$ par la translation de vecteur $(0, \mathrm{e}^c)$.
+:::
+
+::: etape La ligne qui passe par $(1, 2)$
+$f(1, 2) = \ln(2 - 1) = \ln 1 = 0$ : c’est la ligne $L_0$, d’équation $y = x^2 + 1$.
+:::
+
+::: etape L’écartement des lignes
+Sur l’axe des ordonnées, les lignes $L_{-1}$, $L_0$, $L_1$, $L_2$ passent aux hauteurs $\mathrm{e}^{-1} \approx 0{,}37$, puis $1$, $\mathrm{e} \approx 2{,}72$ et $\mathrm{e}^2 \approx 7{,}39$. Elles s’écartent de plus en plus quand on monte : $f$ croît de plus en plus lentement. À l’inverse, elles se serrent près de $\mathcal{P}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour tout réel $c$, $L_c$ est la parabole d’équation $y = x^2 + \mathrm{e}^c$, translatée de $\mathcal{P}$ verticalement. La ligne $L_0$, d’équation $y = x^2 + 1$, passe par $(1, 2)$.
+:::
+
+::: retenir
+Deux lignes de niveau distinctes ne se coupent jamais : un point n’a qu’une seule « altitude ». Ici, toutes les valeurs réelles sont des niveaux, car $\ln$ prend toutes les valeurs réelles.
+:::
+
+## Question 3 : Les coupes et l’allure de la surface
+
+::: methode
+Les fonctions partielles sont des fonctions d’une variable : on les étudie comme d’habitude. Leurs courbes sont les coupes de la surface par les plans verticaux $x = 0$ et $y = 1$.
+:::
+
+::: etape La coupe $x = 0$
+$f(0, y) = \ln y$ pour $y \gt 0$ : cette fonction est strictement croissante, tend vers $-\infty$ quand $y \to 0^+$ et vers $+\infty$ quand $y \to +\infty$.
+:::
+
+::: etape La coupe $y = 1$
+$\psi(x) = f(x, 1) = \ln\big(1 - x^2\big)$ est définie pour $x \in \left]-1\,;1\right[$, et
+$$\psi'(x) = \frac{-2x}{1 - x^2},$$
+du signe de $-x$ sur $\left]-1\,;1\right[$.
+:::
+
+::: tableau
+x : -1, 0, 1
+\psi'(x) : , +, z, -,
+\psi(x) : -/-\infty, +/0, -/-\infty
+:::
+
+::: etape Le maximum dans chaque coupe
+Plus généralement, pour $y_0 \gt 0$ fixé et $x^2 \lt y_0$ :
+$$
+\begin{aligned}
+f(x, y_0) &= \ln\big(y_0 - x^2\big) \\
+&\le \ln y_0 = f(0, y_0),
+\end{aligned}
+$$
+avec égalité seulement pour $x = 0$, car $\ln$ est strictement croissante. Dans chaque coupe $y = y_0$, la surface est la plus haute au-dessus de l’axe des ordonnées.
+:::
+
+::: resultat
+La surface présente une **ligne de crête** au-dessus de l’axe des ordonnées, qui monte lentement, comme $\ln y$. De part et d’autre de cette crête, elle descend, et elle plonge vers $-\infty$ quand on s’approche de la parabole $\mathcal{P}$ : une falaise infinie borde le domaine.
+:::
+
+::: retenir
+La carte le confirme : les lignes de niveau sont très serrées près de $\mathcal{P}$, où la pente est forte, et très espacées en haut, où le terrain est presque plat.
+:::
+
+## Question 4 : Le plus grand disque de centre $a$ inclus dans $U$
+
+::: methode
+Pour montrer que $B(a, r) \subset U$, on montre la contraposée : tout point **hors** de $U$ est à une distance au moins $\frac{\sqrt{3}}{2}$ de $a$. Pour montrer qu’on ne peut pas faire mieux, on exhibe un point du bord $\mathcal{P}$ à la distance exacte $\frac{\sqrt{3}}{2}$.
+:::
+
+::: etape Les points hors de $U$ sont loin de $a$
+Soit $m = (x, y) \notin U$, c’est-à-dire $y \le x^2$. Alors $x^2 \ge y$, et
+$$
+\begin{aligned}
+\|m - a\|^2 &= x^2 + (y - 1)^2 \\
+&\ge y + (y - 1)^2 \\
+&= y^2 - y + 1 \\
+&= \left(y - \frac{1}{2}\right)^2 + \frac{3}{4} \ge \frac{3}{4}.
+\end{aligned}
+$$
+Donc $\|m - a\| \ge \frac{\sqrt{3}}{2}$.
+:::
+
+::: etape L’inclusion
+Si $m \in B\left(a, \frac{\sqrt{3}}{2}\right)$, alors $\|m - a\| \lt \frac{\sqrt{3}}{2}$ : d’après l’étape précédente, $m$ ne peut pas être hors de $U$. Donc $B\left(a, \frac{\sqrt{3}}{2}\right) \subset U$.
+:::
+
+::: etape On ne peut pas faire mieux
+Le point $p = \left(\frac{1}{\sqrt{2}}, \frac{1}{2}\right)$ vérifie $\left(\frac{1}{\sqrt{2}}\right)^2 = \frac{1}{2}$ : il est sur $\mathcal{P}$, donc $p \notin U$. Et
+$$\|p - a\|^2 = \frac{1}{2} + \frac{1}{4} = \frac{3}{4}.$$
+Si $r \gt \frac{\sqrt{3}}{2}$, alors $p \in B(a, r)$ mais $p \notin U$ : $B(a, r) \not\subset U$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+La plus grande boule ouverte de centre $a = (0, 1)$ incluse dans $U$ a pour rayon $\dfrac{\sqrt{3}}{2}$ : c’est la distance de $a$ à la parabole $\mathcal{P}$, atteinte aux points $\left(\pm\frac{1}{\sqrt{2}}, \frac{1}{2}\right)$.
+:::
+
+::: retenir
+Le cas d’égalité de l’inégalité ($y = \frac{1}{2}$ et $x^2 = y$) désigne exactement les points de $\mathcal{P}$ les plus proches de $a$. Le rayon d’une boule incluse dans un ouvert ne peut pas dépasser la distance du centre au bord.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $U = \{(x, y) \mid y \gt x^2\} = \{g \gt 0\}$ avec $g(x, y) = y - x^2$ continue : $U$ est ouvert ; $(0, 1) \in U$, $(2, 3) \notin U$.
+2. $L_c$ : parabole $y = x^2 + \mathrm{e}^c$ (translatée de $\mathcal{P}$) ; $L_0 : y = x^2 + 1$ passe par $(1, 2)$.
+3. $f(0, y) = \ln y$ croissante ; $f(x, 1) = \ln\big(1 - x^2\big)$, maximum $0$ en $0$, limite $-\infty$ en $\pm 1$ : crête au-dessus de l’axe des ordonnées, falaise près de $\mathcal{P}$.
+4. Si $y \le x^2$, $\|m - a\|^2 \ge \left(y - \frac{1}{2}\right)^2 + \frac{3}{4}$ : $B\left(a, \frac{\sqrt{3}}{2}\right) \subset U$ ; le point $\left(\frac{1}{\sqrt{2}}, \frac{1}{2}\right)$ de $\mathcal{P}$ est à la distance $\frac{\sqrt{3}}{2}$ : rayon maximal $\frac{\sqrt{3}}{2}$.
+
+===
+
+=== Découverte - Une demi-sphère : dérivées partielles, plan tangent et valeur approchée
+Id: 5791
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f(x, y) = \sqrt{9 - x^2 - y^2}$. La surface $\Sigma$ d’équation $z = f(x, y)$ est la demi-sphère supérieure de centre $O$ et de rayon $3$ : un point $(x, y, z)$ tel que $z \ge 0$ est sur $\Sigma$ si et seulement si $x^2 + y^2 + z^2 = 9$.
+
+[IMAGE_1]
+
+1. Déterminer l’ensemble de définition $D$ de $f$. Montrer que $f$ est de classe $\mathcal{C}^1$ sur le disque ouvert $U = B(O, 3)$ et calculer ses dérivées partielles. Que se passe-t-il au point $(3, 0)$ ?
+2. Soit $M = (1, 2, 2)$. Vérifier que $M \in \Sigma$, puis déterminer une équation du plan tangent $\Pi$ à $\Sigma$ en $M$. Montrer que ce plan est orthogonal au rayon $[OM]$.
+3. Montrer que $\Sigma$ est entièrement située sous le plan $\Pi$, et qu’elle ne le touche qu’au point $M$. On pourra utiliser l’inégalité de Cauchy-Schwarz dans $\mathbb{R}^3$.
+4. Écrire le développement limité à l’ordre 1 de $f$ en $(1, 2)$. En déduire une valeur approchée de $\sqrt{9 - 1{,}1^2 - 1{,}9^2}$, la comparer avec la valeur donnée par la calculatrice, et expliquer le sens de l’erreur.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Domaine, classe $\mathcal{C}^1$ et dérivées partielles
+
+::: methode
+La racine carrée est définie sur $[0\,;+\infty[$, mais elle n’est de classe $\mathcal{C}^1$ que sur $\left]0\,;+\infty\right[$. On applique donc la règle de composition du cours sur l’ouvert où $9 - x^2 - y^2 \gt 0$.
+:::
+
+::: etape L’ensemble de définition
+$f(x, y)$ existe si et seulement si $x^2 + y^2 \le 9$ : $D = \overline{B}(O, 3)$ est le disque fermé de centre $O$ et de rayon $3$. Ce n’est pas un ouvert.
+:::
+
+::: etape Classe $\mathcal{C}^1$ sur le disque ouvert
+Sur $U = B(O, 3)$, la fonction $g(x, y) = 9 - x^2 - y^2$ est polynomiale, donc de classe $\mathcal{C}^1$, et à valeurs dans $\left]0\,;+\infty\right[$. Comme la racine carrée est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$, la composée $f = \sqrt{g}$ est de classe $\mathcal{C}^1$ sur $U$.
+:::
+
+::: etape Les dérivées partielles
+Avec $\big(\sqrt{g}\big)' = \dfrac{g'}{2\sqrt{g}}$, à $y$ fixé puis à $x$ fixé :
+$$
+\begin{aligned}
+\frac{\partial f}{\partial x}(x, y) &= \frac{-2x}{2\sqrt{9 - x^2 - y^2}} \\
+&= -\frac{x}{f(x, y)}
+\end{aligned}
+$$
+$$\frac{\partial f}{\partial y}(x, y) = -\frac{y}{f(x, y)}$$
+:::
+
+::: etape Au point $(3, 0)$
+Ce point est sur le bord de $D$ : $f(3, 0) = 0$. Pour $h \gt 0$, le point $(3 + h, 0)$ n’est pas dans $D$, et le taux d’accroissement n’a de sens que pour $h \lt 0$. Pour $-6 \lt h \lt 0$ :
+$$
+\begin{aligned}
+&\frac{f(3 + h, 0) - f(3, 0)}{h} \\
+&= \frac{\sqrt{-h(6 + h)}}{h} = -\sqrt{\frac{6 + h}{-h}},
+\end{aligned}
+$$
+qui tend vers $-\infty$ quand $h \to 0^-$.
+:::
+
+::: resultat
+$D = \overline{B}(O, 3)$ ; $f$ est de classe $\mathcal{C}^1$ sur $U = B(O, 3)$, avec
+$$\frac{\partial f}{\partial x} = -\frac{x}{f}$$
+$$\frac{\partial f}{\partial y} = -\frac{y}{f}$$
+En $(3, 0)$, il n’y a pas de dérivée partielle : la pente tend vers $-\infty$, la demi-sphère a une tangente verticale le long de son bord.
+:::
+
+::: attention
+$f$ est définie sur $D$, mais le calcul différentiel se fait sur l’**ouvert** $U$ : en un point du bord, on ne peut pas partir dans toutes les directions, et la pente peut même devenir infinie.
+:::
+
+## Question 2 : Le plan tangent en $M$
+
+::: methode
+On applique la formule du plan tangent en $a = (1, 2)$, avec $z_0 = f(1, 2)$, puis on compare un vecteur normal du plan avec le vecteur $\overrightarrow{OM}$.
+:::
+
+::: etape $M$ est sur la demi-sphère
+$1^2 + 2^2 + 2^2 = 9$ et $2 \ge 0$ : $M \in \Sigma$. Autrement dit, $f(1, 2) = \sqrt{9 - 1 - 4} = 2$.
+:::
+
+::: etape Les dérivées partielles en $(1, 2)$
+$$\frac{\partial f}{\partial x}(1, 2) = -\frac{1}{2}$$
+$$\frac{\partial f}{\partial y}(1, 2) = -\frac{2}{2} = -1$$
+:::
+
+::: etape L’équation du plan tangent
+$$z - 2 = -\frac{1}{2}(x - 1) - (y - 2).$$
+En multipliant par $2$ : $2z - 4 = -x + 1 - 2y + 4$, c’est-à-dire
+$$x + 2y + 2z = 9.$$
+:::
+
+::: etape Orthogonalité au rayon
+Un vecteur normal à $\Pi$ est $n = (1, 2, 2)$, qui est exactement $\overrightarrow{OM}$. Le plan $\Pi$ passe par $M$ et il est orthogonal au rayon $[OM]$ : comme dans le plan, où la tangente à un cercle est perpendiculaire au rayon.
+:::
+
+::: resultat
+$\Pi : x + 2y + 2z = 9$, de vecteur normal $\overrightarrow{OM} = (1, 2, 2)$ : le plan tangent est orthogonal au rayon $[OM]$.
+:::
+
+::: retenir
+C’est vrai en tout point $(x_0, y_0, z_0)$ de $\Sigma$ avec $z_0 \gt 0$ : le vecteur normal $\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, -1\right) = -\frac{1}{z_0}(x_0, y_0, z_0)$ est colinéaire au rayon.
+:::
+
+## Question 3 : La demi-sphère est sous son plan tangent
+
+::: methode
+« Être sous $\Pi$ » s’écrit $x + 2y + 2z \le 9$. Le membre de gauche est le produit scalaire de $n = (1, 2, 2)$ avec le point $P = (x, y, z)$ de $\Sigma$ : l’inégalité de Cauchy-Schwarz le majore par $\|n\|\,\|P\|$.
+:::
+
+::: etape Traduire la position
+Le point $(x, y, z)$ est sous $\Pi$, au sens où sa cote est inférieure à celle du point de $\Pi$ de mêmes $x$ et $y$, si et seulement si $2z \le 9 - x - 2y$, c’est-à-dire $x + 2y + 2z \le 9$.
+:::
+
+::: etape Cauchy-Schwarz
+Soit $P = (x, y, z) \in \Sigma$ : $\|P\| = 3$ et $\|n\| = \sqrt{1 + 4 + 4} = 3$. Donc
+$$
+\begin{aligned}
+x + 2y + 2z &= \langle n, P \rangle \\
+&\le \|n\|\,\|P\| = 9.
+\end{aligned}
+$$
+:::
+
+::: etape Le cas d’égalité
+$\langle n, P \rangle = \|n\|\,\|P\|$ si et seulement si $P = \lambda n$ avec $\lambda \ge 0$ (vecteurs colinéaires et de même sens). Comme $\|P\| = \|n\| = 3$, cela impose $\lambda = 1$, donc $P = n = M$.
+:::
+
+::: resultat
+Tout point de $\Sigma$ vérifie $x + 2y + 2z \le 9$ : la demi-sphère est sous son plan tangent $\Pi$, et elle ne le touche qu’en $M$.
+:::
+
+::: retenir
+Le développement limité à l’ordre 1 dit seulement que la surface est proche de $\Pi$ près de $M$ ; la position par rapport au plan tangent demande un autre argument, ici géométrique.
+:::
+
+## Question 4 : Développement limité et valeur approchée
+
+::: methode
+On écrit le développement limité en $(1, 2)$ avec les dérivées partielles de la question 2, puis on l’applique avec $h = 0{,}1$ et $k = -0{,}1$.
+:::
+
+::: etape Le développement limité
+Quand $(h, k) \to (0, 0)$ :
+$$
+\begin{aligned}
+&f(1 + h, 2 + k) \\
+&= 2 - \frac{1}{2}h - k + o\big(\|(h, k)\|\big).
+\end{aligned}
+$$
+:::
+
+::: etape La valeur approchée
+$\sqrt{9 - 1{,}1^2 - 1{,}9^2} = f(1{,}1\,;1{,}9)$, avec $h = 0{,}1$ et $k = -0{,}1$ :
+$$f(1{,}1\,;1{,}9) \approx 2 - 0{,}05 + 0{,}1 = 2{,}05.$$
+:::
+
+::: etape Comparaison
+La valeur exacte est $\sqrt{9 - 1{,}21 - 3{,}61} = \sqrt{4{,}18} \approx 2{,}0445$. L’erreur, environ $0{,}0055$, est petite devant $\|(h, k)\| = 0{,}1\sqrt{2} \approx 0{,}141$.
+:::
+
+::: etape Le sens de l’erreur
+La valeur approchée $2{,}05$ est la cote du point de $\Pi$ situé au-dessus de $(1{,}1\,;1{,}9)$. D’après la question 3, la demi-sphère est sous $\Pi$ : l’approximation affine donne une valeur **par excès**.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$
+\begin{aligned}
+&f(1 + h, 2 + k) \\
+&= 2 - \frac{1}{2}h - k + o\big(\|(h, k)\|\big)
+\end{aligned}
+$$
+La valeur approchée $2{,}05$ dépasse la valeur exacte $2{,}0445\ldots$, car la surface est sous son plan tangent.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $D = \overline{B}(O, 3)$ ; $f$ est $\mathcal{C}^1$ sur $B(O, 3)$, avec $\frac{\partial f}{\partial x} = -\frac{x}{f}$ et $\frac{\partial f}{\partial y} = -\frac{y}{f}$ ; en $(3, 0)$, le taux tend vers $-\infty$ : pas de dérivée partielle.
+2. $\Pi : x + 2y + 2z = 9$, de vecteur normal $(1, 2, 2) = \overrightarrow{OM}$.
+3. Cauchy-Schwarz : $x + 2y + 2z \le 3 \times 3 = 9$ sur $\Sigma$, avec égalité seulement en $M$.
+4. Partie affine $2 - \frac{h}{2} - k$ ; $2{,}05$ contre $2{,}0445\ldots$ : valeur par excès.
+
+===
+
+=== Découverte - Sur une carte de randonnée : pente dans une direction, plus forte pente et chemin de plus forte montée
+Id: 5792
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Une colline est modélisée par l’altitude $h(x, y) = 6 - \dfrac{x^2}{2} - y^2$, en hectomètres, où $x$ et $y$ sont les coordonnées, en kilomètres, d’un point de la carte. Le sommet est $S = (0, 0)$. Un randonneur se trouve au point $A = (2, 1)$.
+
+[IMAGE_1]
+
+1. Calculer l’altitude de $A$ et décrire la ligne de niveau qui passe par $A$. Calculer $\nabla h(A)$.
+2. Calculer la pente $D_u h(A)$ lorsque le randonneur part :
+   - a) vers l’est, c’est-à-dire avec $u = (1, 0)$ ;
+   - b) en ligne droite vers le sommet $S$.
+3. Dans quelle direction la pente est-elle la plus forte ? Quelle est cette pente ? Le randonneur doit-il viser le sommet pour monter le plus vite ? Dans quelles directions la pente est-elle nulle ?
+4. Le randonneur suit à chaque instant la direction de plus forte pente. On cherche un chemin $\gamma(t) = \big(x(t), y(t)\big)$ tel que $\gamma(0) = A$ et $\gamma'(t) = \nabla h\big(\gamma(t)\big)$ pour tout $t \ge 0$.
+   - a) Déterminer $x(t)$ et $y(t)$, puis montrer que ce chemin est tracé sur la parabole d’équation $y = \dfrac{x^2}{4}$.
+   - b) Calculer $\dfrac{\mathrm{d}}{\mathrm{d}t}h\big(\gamma(t)\big)$ par la règle de la chaîne et vérifier que l’altitude augmente. Le randonneur atteint-il le sommet ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Altitude, ligne de niveau et gradient
+
+::: methode
+La ligne de niveau qui passe par $A$ est l’ensemble des points de même altitude que $A$ ; le gradient s’obtient en calculant les deux dérivées partielles.
+:::
+
+::: etape L’altitude et la ligne de niveau
+$h(A) = 6 - 2 - 1 = 3$ : le randonneur est à $300$ m. La ligne de niveau $3$ a pour équation $\dfrac{x^2}{2} + y^2 = 3$, c’est-à-dire
+$$\frac{x^2}{6} + \frac{y^2}{3} = 1 :$$
+c’est l’ellipse de centre $S$, de demi-axes $\sqrt{6} \approx 2{,}45$ selon $x$ et $\sqrt{3} \approx 1{,}73$ selon $y$.
+:::
+
+::: etape Le gradient
+$\dfrac{\partial h}{\partial x}(x, y) = -x$ et $\dfrac{\partial h}{\partial y}(x, y) = -2y$, donc
+$$\nabla h(A) = (-2, -2).$$
+:::
+
+::: resultat
+$h(A) = 3$ ; la ligne de niveau de $A$ est l’ellipse $\frac{x^2}{6} + \frac{y^2}{3} = 1$ ; $\nabla h(A) = (-2, -2)$.
+:::
+
+## Question 2 : La pente dans deux directions
+
+::: methode
+$h$ est polynomiale, donc de classe $\mathcal{C}^1$ : pour un vecteur **unitaire** $u$, la pente dans la direction $u$ est $D_u h(A) = \langle \nabla h(A), u \rangle$.
+:::
+
+::: etape a) Vers l’est
+$$
+\begin{aligned}
+D_{(1, 0)}h(A) &= \langle (-2, -2), (1, 0) \rangle \\
+&= -2.
+\end{aligned}
+$$
+Le randonneur descend, avec une pente de $2$ hm par km.
+:::
+
+::: etape b) Vers le sommet
+Le vecteur $\overrightarrow{AS} = (-2, -1)$ a pour norme $\sqrt{5}$ ; la direction unitaire est $u_S = \frac{1}{\sqrt{5}}(-2, -1)$, et
+$$D_{u_S}h(A) = \frac{4 + 2}{\sqrt{5}} = \frac{6}{\sqrt{5}} \approx 2{,}68.$$
+:::
+
+::: resultat
+- a) Vers l’est : $-2$ ; on descend.
+- b) Vers le sommet : $\frac{6}{\sqrt{5}} \approx 2{,}68$ hm par km.
+:::
+
+::: attention
+La pente se calcule avec un vecteur **unitaire**. Avec $v = (-2, -1)$, on trouverait $\langle \nabla h(A), v \rangle = 6$, qui est $\sqrt{5}$ fois trop grand.
+:::
+
+## Question 3 : La plus forte pente
+
+::: methode
+D’après le cours, la pente $D_u h(A)$ est maximale pour $u = \dfrac{\nabla h(A)}{\|\nabla h(A)\|}$, et ce maximum vaut $\|\nabla h(A)\|$ ; elle est nulle pour $u$ orthogonal à $\nabla h(A)$.
+:::
+
+::: etape La direction et la valeur
+$\|\nabla h(A)\| = 2\sqrt{2}$. La plus forte pente est obtenue pour $u^\ast = \frac{1}{\sqrt{2}}(-1, -1)$, vers le sud-ouest, et vaut $2\sqrt{2} \approx 2{,}83$ hm par km.
+:::
+
+::: etape Viser le sommet n’est pas le plus rapide
+$u^\ast \ne u_S$, et la pente vers le sommet, $2{,}68$, est plus faible. L’angle entre ces deux directions vérifie
+$$\cos\theta = \langle u^\ast, u_S \rangle = \frac{2 + 1}{\sqrt{10}} \approx 0{,}949,$$
+soit $\theta \approx 18^\circ$. La colline est allongée (ses lignes de niveau sont des ellipses) : la pente la plus forte ne vise pas le sommet.
+:::
+
+::: etape Les directions de pente nulle
+$D_u h(A) = 0$ si et seulement si $u \perp (-1, -1)$, c’est-à-dire $u = \pm\frac{1}{\sqrt{2}}(1, -1)$. Ce sont les directions de la tangente en $A$ à l’ellipse de niveau $3$, d’équation $x + y = 3$ : le gradient est orthogonal à la ligne de niveau.
+:::
+
+[IMAGE_2]
+
+::: resultat
+La pente maximale, $2\sqrt{2} \approx 2{,}83$, est obtenue dans la direction $\frac{1}{\sqrt{2}}(-1, -1)$, qui ne vise pas le sommet. La pente est nulle dans les directions $\pm\frac{1}{\sqrt{2}}(1, -1)$, tangentes à la ligne de niveau.
+:::
+
+::: retenir
+Le gradient est perpendiculaire à la ligne de niveau ; il ne pointe vers le sommet que si les lignes de niveau sont des cercles centrés au sommet.
+:::
+
+## Question 4 : Le chemin de plus forte montée
+
+::: methode
+L’équation $\gamma'(t) = \nabla h\big(\gamma(t)\big)$ se sépare en deux équations différentielles linéaires du premier ordre, $x' = -x$ et $y' = -2y$, que l’on sait résoudre (chapitre « Techniques fondamentales de calcul différentiel et intégral »).
+:::
+
+::: etape a) Les équations du chemin
+Comme $\nabla h(x, y) = (-x, -2y)$, le chemin vérifie $x'(t) = -x(t)$ avec $x(0) = 2$, et $y'(t) = -2y(t)$ avec $y(0) = 1$. Donc
+$$x(t) = 2\,\mathrm{e}^{-t}$$
+$$y(t) = \mathrm{e}^{-2t}$$
+:::
+
+::: etape a) La parabole
+Pour tout $t \ge 0$, $\dfrac{x(t)^2}{4} = \dfrac{4\,\mathrm{e}^{-2t}}{4} = \mathrm{e}^{-2t} = y(t)$ : le point $\gamma(t)$ est sur la parabole $y = \frac{x^2}{4}$. Comme $x(t)$ décroît de $2$ vers $0$, le randonneur parcourt l’arc de cette parabole qui va de $A$ vers $S$.
+:::
+
+::: etape b) L’altitude le long du chemin
+Par la règle de la chaîne, puis avec $\gamma'(t) = \nabla h\big(\gamma(t)\big)$ :
+$$
+\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}h\big(\gamma(t)\big) &= \big\langle \nabla h\big(\gamma(t)\big), \gamma'(t) \big\rangle \\
+&= \big\|\nabla h\big(\gamma(t)\big)\big\|^2 \\
+&= 4\,\mathrm{e}^{-2t} + 4\,\mathrm{e}^{-4t} \gt 0.
+\end{aligned}
+$$
+L’altitude est strictement croissante.
+:::
+
+::: etape b) Le sommet
+$\gamma(t) \to (0, 0) = S$ quand $t \to +\infty$, et $h\big(\gamma(t)\big) = 6 - 2\,\mathrm{e}^{-2t} - \mathrm{e}^{-4t} \to 6$. Mais $\gamma(t) \ne S$ pour tout $t$ : le randonneur s’approche du sommet sans l’atteindre en un temps fini, car sa vitesse, égale au gradient, tend vers $0$ près du sommet, où le terrain devient plat.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$x(t) = 2\,\mathrm{e}^{-t}$ et $y(t) = \mathrm{e}^{-2t}$ : le chemin suit la parabole $y = \frac{x^2}{4}$. L’altitude croît, avec $\frac{\mathrm{d}}{\mathrm{d}t}h\big(\gamma(t)\big) = 4\,\mathrm{e}^{-2t} + 4\,\mathrm{e}^{-4t}$, et tend vers $6$ : le chemin tend vers le sommet sans l’atteindre.
+:::
+
+::: retenir
+Une courbe de plus forte pente coupe toutes les lignes de niveau à angle droit, puisque sa tangente est dirigée par le gradient.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $h(A) = 3$ ; ligne de niveau : l’ellipse $\frac{x^2}{6} + \frac{y^2}{3} = 1$ ; $\nabla h(A) = (-2, -2)$.
+2. a) $-2$ ; b) $\frac{6}{\sqrt{5}} \approx 2{,}68$.
+3. Direction $\frac{1}{\sqrt{2}}(-1, -1)$, pente $2\sqrt{2} \approx 2{,}83$, pas vers le sommet ; pente nulle selon $\pm\frac{1}{\sqrt{2}}(1, -1)$.
+4. a) $x = 2\,\mathrm{e}^{-t}$, $y = \mathrm{e}^{-2t}$, sur $y = \frac{x^2}{4}$. b) Dérivée $4\,\mathrm{e}^{-2t} + 4\,\mathrm{e}^{-4t} \gt 0$ ; $\gamma(t) \to S$ sans l’atteindre.
+
+===
+
+=== Découverte - Points critiques : un minimum local qui n’est pas global, et un col
+Id: 5793
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f$ la fonction définie sur $\mathbb{R}^2$ par $f(x, y) = x^3 - 3x + y^2 - 2y$.
+
+1. Montrer que $f$ admet exactement deux points critiques, $a = (1, 1)$ et $b = (-1, 1)$.
+2. Calculer $f(1 + h, 1 + k) - f(1, 1)$ pour $(h, k) \in \mathbb{R}^2$. En déduire que $f$ admet en $a$ un minimum local. Ce minimum est-il global ?
+3. Calculer $f(-1 + h, 1 + k) - f(-1, 1)$. Montrer que $f$ n’admet pas d’extremum en $b$.
+4. Vérifier que, pour tout $(x, y) \in \mathbb{R}^2$ :
+   $$
+   \begin{aligned}
+   &f(x, y) + 3 \\
+   &= (x - 1)^2(x + 2) + (y - 1)^2.
+   \end{aligned}
+   $$
+   En déduire que, sur le demi-plan ouvert $\Pi = \{(x, y) \mid x \gt -2\}$, $f$ admet en $a$ un minimum global.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les points critiques
+
+::: methode
+$f$ est polynomiale, donc de classe $\mathcal{C}^1$ sur l’ouvert $\mathbb{R}^2$ : ses extremums locaux sont à chercher parmi les solutions de $\nabla f = 0$.
+:::
+
+::: etape Le système
+$$\frac{\partial f}{\partial x}(x, y) = 3x^2 - 3$$
+$$\frac{\partial f}{\partial y}(x, y) = 2y - 2$$
+$\nabla f(x, y) = 0$ équivaut à $x^2 = 1$ et $y = 1$, c’est-à-dire $(x, y) = (1, 1)$ ou $(x, y) = (-1, 1)$.
+:::
+
+::: resultat
+Les points critiques de $f$ sont $a = (1, 1)$ et $b = (-1, 1)$.
+:::
+
+## Question 2 : Un minimum local en $a$, qui n’est pas global
+
+::: methode
+Un point critique n’est qu’un candidat : on étudie le signe de $\Delta(h, k) = f(1 + h, 1 + k) - f(1, 1)$ pour $(h, k)$ proche de $(0, 0)$.
+:::
+
+::: etape Le calcul de la différence
+On développe chaque morceau :
+$$
+\begin{aligned}
+&(1 + h)^3 - 3(1 + h) \\
+&= -2 + 3h^2 + h^3
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&(1 + k)^2 - 2(1 + k) \\
+&= -1 + k^2
+\end{aligned}
+$$
+Comme $f(1, 1) = -3$ :
+$$\Delta(h, k) = h^2(3 + h) + k^2.$$
+:::
+
+::: etape Le signe près de $(0, 0)$
+Si $\|(h, k)\| \lt 3$, alors $|h| \lt 3$, donc $3 + h \gt 0$ et $\Delta(h, k) \ge 0$. Ainsi $f(m) \ge f(a)$ pour tout $m$ de la boule $B(a, 3)$, avec égalité seulement si $h = k = 0$ : c’est un minimum local strict, égal à $-3$.
+:::
+
+::: etape Le minimum n’est pas global
+$f(x, 1) = x^3 - 3x - 1 \longrightarrow -\infty$ quand $x \to -\infty$. Par exemple, $f(-3, 1) = -27 + 9 - 1 = -19 \lt -3$.
+:::
+
+::: resultat
+$\Delta(h, k) = h^2(3 + h) + k^2$ : $f$ admet en $a$ un minimum local strict, égal à $-3$, qui n’est pas global.
+:::
+
+::: attention
+Un minimum local n’est pas forcément global : « le point le plus bas des environs » n’est pas « le point le plus bas de tout le terrain ».
+:::
+
+## Question 3 : Pas d’extremum en $b$
+
+::: methode
+On calcule la différence de la même façon. Si l’on trouve, dans toute boule centrée en $b$, des points où elle est positive et d’autres où elle est négative, il n’y a pas d’extremum.
+:::
+
+::: etape Le calcul de la différence
+$$
+\begin{aligned}
+&(-1 + h)^3 - 3(-1 + h) \\
+&= 2 - 3h^2 + h^3
+\end{aligned}
+$$
+Comme $f(-1, 1) = 1$ :
+$$
+\begin{aligned}
+&f(-1 + h, 1 + k) - f(-1, 1) \\
+&= h^2(h - 3) + k^2.
+\end{aligned}
+$$
+:::
+
+::: etape Deux directions de signes contraires
+- Le long de l’horizontale ($k = 0$), pour $0 \lt |h| \lt 3$ : la différence vaut $h^2(h - 3) \lt 0$.
+- Le long de la verticale ($h = 0$), pour $k \ne 0$ : elle vaut $k^2 \gt 0$.
+
+Ces points existent dans toute boule centrée en $b$ : $f(b)$ n’est ni un maximum ni un minimum local.
+:::
+
+::: resultat
+$b$ est un point critique où $f$ n’a pas d’extremum : c’est un **col**. En partant de $b$, la surface monte dans la direction de l’axe des ordonnées et descend dans celle de l’axe des abscisses.
+:::
+
+::: attention
+Un point critique n’est pas forcément un extremum : il faut toujours étudier le signe de la différence.
+:::
+
+## Question 4 : Un minimum global sur le demi-plan $\Pi$
+
+::: methode
+La factorisation fait apparaître le signe de $f + 3$ d’un seul coup : $(x - 1)^2$ et $(y - 1)^2$ sont positifs, et $x + 2 \gt 0$ sur $\Pi$.
+:::
+
+::: etape Vérification de l’identité
+$$
+\begin{aligned}
+&(x - 1)^2(x + 2) \\
+&= \big(x^2 - 2x + 1\big)(x + 2) \\
+&= x^3 - 3x + 2
+\end{aligned}
+$$
+et $(y - 1)^2 = y^2 - 2y + 1$. La somme vaut $x^3 - 3x + y^2 - 2y + 3 = f(x, y) + 3$.
+:::
+
+::: etape La minoration sur $\Pi$
+Si $x \gt -2$, les deux termes sont positifs, donc $f(x, y) + 3 \ge 0$, soit $f(x, y) \ge -3 = f(1, 1)$. L’égalité impose $(x - 1)^2(x + 2) = 0$ et $(y - 1)^2 = 0$, donc $x = 1$ (car $x \ne -2$) et $y = 1$.
+:::
+
+::: etape Pourquoi la frontière $x = -2$ ?
+En $(-2, 1)$, le facteur $x + 2$ s’annule : $f(-2, 1) = -8 + 6 + 1 - 2 = -3$. Le niveau $-3$ est de nouveau atteint au bord de $\Pi$ ; au-delà, pour $x \lt -2$, $f$ passe en dessous de $-3$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout $(x, y) \in \Pi$, $f(x, y) \ge -3$, avec égalité seulement en $(1, 1)$ : sur $\Pi$, $f$ admet en $a$ un minimum global strict, égal à $-3$.
+:::
+
+::: retenir
+Le caractère global d’un extremum dépend du domaine : le même point $a$ est un minimum global sur $\Pi$, mais pas sur $\mathbb{R}^2$. La carte montre les deux points critiques : la cuvette autour de $a$ et le col en $b$, où la ligne de niveau $1$ se croise elle-même.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\nabla f(x, y) = \big(3x^2 - 3, 2y - 2\big)$ : points critiques $(1, 1)$ et $(-1, 1)$.
+2. $\Delta = h^2(3 + h) + k^2 \ge 0$ pour $|h| \lt 3$ : minimum local strict $-3$ ; pas global, car $f(x, 1) \to -\infty$.
+3. Différence $h^2(h - 3) + k^2$ : négative si $k = 0$, positive si $h = 0$ : col, pas d’extremum.
+4. $f + 3 = (x - 1)^2(x + 2) + (y - 1)^2 \ge 0$ sur $\Pi$ : minimum global $-3$ sur $\Pi$, atteint seulement en $(1, 1)$.
+
+===
+
+=== Entraînement - Une fonction prolongée en (0, 0) : classe C¹ et plan tangent traversé
+Id: 5794
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On définit $f$ sur $\mathbb{R}^2$ par $f(0, 0) = 0$ et, pour $(x, y) \ne (0, 0)$ :
+$$f(x, y) = \frac{xy\big(x^2 - y^2\big)}{x^2 + y^2}.$$
+On note $U = \mathbb{R}^2 \setminus \{(0, 0)\}$.
+
+1. Montrer que $f$ est continue sur $\mathbb{R}^2$.
+2. Justifier que $f$ est de classe $\mathcal{C}^1$ sur $U$ et calculer ses dérivées partielles sur $U$.
+3. Calculer $\dfrac{\partial f}{\partial x}(0, 0)$ et $\dfrac{\partial f}{\partial y}(0, 0)$.
+4. Montrer que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+5. Exprimer $f(r\cos\theta, r\sin\theta)$ pour $r \gt 0$ et $\theta \in \mathbb{R}$. Déterminer le plan tangent à la surface $z = f(x, y)$ au point $(0, 0, 0)$, puis étudier la position de la surface par rapport à ce plan près de l’origine. Le point $(0, 0)$ est-il un extremum de $f$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Continuité
+
+::: methode
+Hors de l’origine, $f$ est un quotient de fonctions polynomiales dont le dénominateur ne s’annule pas. En $(0, 0)$, on majore $|f(x, y)|$ par une quantité qui ne dépend que de $\|(x, y)\|$ et qui tend vers $0$.
+:::
+
+::: etape Sur $U$
+$f$ est le quotient de deux fonctions polynomiales, et $x^2 + y^2 \gt 0$ sur $U$ : $f$ est continue sur $U$.
+:::
+
+::: etape En $(0, 0)$
+Pour $(x, y) \ne (0, 0)$, on a $\big|x^2 - y^2\big| \le x^2 + y^2$, donc $|f(x, y)| \le |xy|$. De plus, $\big(|x| - |y|\big)^2 \ge 0$ donne $2|xy| \le x^2 + y^2$. Ainsi
+$$
+\begin{aligned}
+&|f(x, y) - f(0, 0)| \\
+&\le \frac{x^2 + y^2}{2} = \frac{\|(x, y)\|^2}{2},
+\end{aligned}
+$$
+qui tend vers $0$ quand $(x, y) \to (0, 0)$.
+:::
+
+::: resultat
+$f$ est continue sur $\mathbb{R}^2$.
+:::
+
+## Question 2 : Les dérivées partielles sur $U$
+
+::: methode
+Sur $U$, $f = \dfrac{N}{D}$ avec $N(x, y) = x^3y - xy^3$ et $D(x, y) = x^2 + y^2$, fonctions polynomiales, $D$ ne s’annulant pas : $f$ est de classe $\mathcal{C}^1$, et l’on dérive le quotient par rapport à $x$ (à $y$ fixé), puis par rapport à $y$.
+:::
+
+::: etape Par rapport à $x$
+$\dfrac{\partial N}{\partial x} = 3x^2y - y^3$ et $\dfrac{\partial D}{\partial x} = 2x$. Le numérateur de la dérivée vaut
+$$
+\begin{aligned}
+&\big(3x^2y - y^3\big)\big(x^2 + y^2\big) \\
+&\quad - 2x\big(x^3y - xy^3\big) \\
+&= 3x^4y + 2x^2y^3 - y^5 \\
+&\quad - 2x^4y + 2x^2y^3 \\
+&= y\big(x^4 + 4x^2y^2 - y^4\big).
+\end{aligned}
+$$
+:::
+
+::: etape Par rapport à $y$
+$\dfrac{\partial N}{\partial y} = x^3 - 3xy^2$ et $\dfrac{\partial D}{\partial y} = 2y$. Le numérateur vaut
+$$
+\begin{aligned}
+&\big(x^3 - 3xy^2\big)\big(x^2 + y^2\big) \\
+&\quad - 2y\big(x^3y - xy^3\big) \\
+&= x^5 - 2x^3y^2 - 3xy^4 \\
+&\quad - 2x^3y^2 + 2xy^4 \\
+&= x\big(x^4 - 4x^2y^2 - y^4\big).
+\end{aligned}
+$$
+:::
+
+::: resultat
+$f$ est de classe $\mathcal{C}^1$ sur $U$ et, pour $(x, y) \ne (0, 0)$ :
+$$\frac{\partial f}{\partial x}(x, y) = \frac{y\big(x^4 + 4x^2y^2 - y^4\big)}{\big(x^2 + y^2\big)^2}$$
+$$\frac{\partial f}{\partial y}(x, y) = \frac{x\big(x^4 - 4x^2y^2 - y^4\big)}{\big(x^2 + y^2\big)^2}$$
+:::
+
+## Question 3 : Les dérivées partielles en $(0, 0)$
+
+::: methode
+Les formules de la question 2 n’ont pas de sens en $(0, 0)$ : on revient à la définition, avec les taux d’accroissement des fonctions partielles.
+:::
+
+::: etape Les deux taux d’accroissement
+Pour $h \ne 0$, $f(h, 0) = 0$, donc $\dfrac{f(h, 0) - f(0, 0)}{h} = 0$, qui tend vers $0$. De même, $f(0, k) = 0$ pour $k \ne 0$.
+:::
+
+::: resultat
+$\dfrac{\partial f}{\partial x}(0, 0) = \dfrac{\partial f}{\partial y}(0, 0) = 0$.
+:::
+
+::: attention
+En un point où la formule ne s’applique pas, on ne « remplace » pas $x$ et $y$ par $0$ dans une expression qui n’y est pas définie : on revient toujours à la définition.
+:::
+
+## Question 4 : Classe $\mathcal{C}^1$ sur $\mathbb{R}^2$
+
+::: methode
+Les dérivées partielles existent partout (questions 2 et 3) et sont continues sur $U$. Il reste à montrer qu’elles sont continues en $(0, 0)$, c’est-à-dire qu’elles tendent vers $0$ : on les majore par une fonction de $r = \|(x, y)\|$.
+:::
+
+::: etape Une majoration commune
+Pour $(x, y) \ne (0, 0)$, notons $r = \sqrt{x^2 + y^2}$. D’une part $x^2y^2 \le \frac{r^4}{4}$, d’autre part $x^4 + y^4 + 2x^2y^2 = r^4$. Donc
+$$
+\begin{aligned}
+&\big|x^4 \pm 4x^2y^2 - y^4\big| \\
+&\le x^4 + 4x^2y^2 + y^4 \\
+&= r^4 + 2x^2y^2 \le \frac{3}{2}\,r^4.
+\end{aligned}
+$$
+:::
+
+::: etape Continuité en $(0, 0)$
+Avec $|y| \le r$ et $|x| \le r$ :
+$$\left|\frac{\partial f}{\partial x}(x, y)\right| \le \frac{|y| \times \frac{3}{2}r^4}{r^4} \le \frac{3}{2}\,r$$
+$$\left|\frac{\partial f}{\partial y}(x, y)\right| \le \frac{3}{2}\,r$$
+Ces majorants tendent vers $0$ : les deux dérivées partielles tendent vers $0$, leur valeur en $(0, 0)$.
+:::
+
+::: resultat
+Les dérivées partielles de $f$ existent sur $\mathbb{R}^2$ et y sont continues : $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+:::
+
+::: retenir
+La méthode type pour une fonction définie à part en un point : dérivées partielles par les formules hors du point, par la définition au point, puis continuité au point par une majoration en $r = \|(x, y)\|$.
+:::
+
+## Question 5 : Coordonnées polaires et plan tangent traversé
+
+::: methode
+Le plan tangent se lit sur le gradient en $(0, 0)$, calculé à la question 3. Les coordonnées polaires font apparaître le signe de $f$ autour de l’origine.
+:::
+
+::: etape En coordonnées polaires
+Avec $x = r\cos\theta$ et $y = r\sin\theta$ :
+$$xy = r^2\cos\theta\sin\theta = \frac{r^2}{2}\sin 2\theta$$
+$$\frac{x^2 - y^2}{x^2 + y^2} = \cos^2\theta - \sin^2\theta = \cos 2\theta$$
+donc
+$$
+\begin{aligned}
+&f(r\cos\theta, r\sin\theta) \\
+&= \frac{r^2}{2}\sin 2\theta\cos 2\theta = \frac{r^2}{4}\sin 4\theta.
+\end{aligned}
+$$
+:::
+
+::: etape Le plan tangent
+$f(0, 0) = 0$ et $\nabla f(0, 0) = (0, 0)$ : le plan tangent en $(0, 0, 0)$ est le plan horizontal $z = 0$, et $(0, 0)$ est un point critique de $f$.
+:::
+
+::: etape La position de la surface
+Le signe de $f$ est celui de $\sin 4\theta$ : positif pour $\theta \in \left]0\,;\frac{\pi}{4}\right[$, négatif pour $\theta \in \left]\frac{\pi}{4}\,;\frac{\pi}{2}\right[$, et ainsi de suite. Autour de l’origine, huit secteurs d’angle $\frac{\pi}{4}$ alternent : quatre où la surface est au-dessus du plan, quatre où elle est en dessous. Par exemple, pour tout $r \gt 0$ :
+$$
+\begin{aligned}
+f\left(r\cos\tfrac{\pi}{8}, r\sin\tfrac{\pi}{8}\right) &= \frac{r^2}{4} \gt 0 \\
+f\left(r\cos\tfrac{3\pi}{8}, r\sin\tfrac{3\pi}{8}\right) &= -\frac{r^2}{4} \lt 0
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f(r\cos\theta, r\sin\theta) = \frac{r^2}{4}\sin 4\theta$. Le plan tangent en $(0, 0, 0)$ est $z = 0$ ; la surface le traverse, puisque $f$ prend les deux signes dans toute boule centrée en $(0, 0)$. Le point critique $(0, 0)$ n’est donc pas un extremum.
+:::
+
+::: retenir
+Ce point critique est un col d’un genre nouveau : quatre « montées » et quatre « descentes » autour de l’origine, au lieu de deux et deux pour $x^2 - y^2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|f(x, y)| \le |xy| \le \frac{x^2 + y^2}{2}$ : $f$ est continue en $(0, 0)$, et sur $U$ comme quotient de polynômes.
+2. $\frac{\partial f}{\partial x} = \frac{y(x^4 + 4x^2y^2 - y^4)}{(x^2 + y^2)^2}$ et $\frac{\partial f}{\partial y} = \frac{x(x^4 - 4x^2y^2 - y^4)}{(x^2 + y^2)^2}$ sur $U$.
+3. $f(h, 0) = f(0, k) = 0$ : les deux dérivées partielles en $(0, 0)$ sont nulles.
+4. $\left|\frac{\partial f}{\partial x}\right| \le \frac{3}{2}r$ et $\left|\frac{\partial f}{\partial y}\right| \le \frac{3}{2}r$ : continuité en $(0, 0)$, $f$ est $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+5. $f = \frac{r^2}{4}\sin 4\theta$ ; plan tangent $z = 0$, traversé (huit secteurs de signes alternés) : $(0, 0)$ est critique mais n’est pas un extremum.
+
+===
+
+=== Entraînement - Le folium de Descartes : une ligne de niveau, ses tangentes et son point double
+Id: 5795
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f(x, y) = x^3 + y^3 - 3xy$, et $\mathcal{C}$ la ligne de niveau $0$ de $f$ : c’est le **folium de Descartes**. Pour $t \ne -1$, on pose
+$$\gamma(t) = \left(\frac{3t}{1 + t^3}, \frac{3t^2}{1 + t^3}\right).$$
+
+[IMAGE_1]
+
+1. Montrer que $\gamma(t) \in \mathcal{C}$ pour tout $t \ne -1$. Réciproquement, montrer que tout point de $\mathcal{C}$ est de la forme $\gamma(t)$. On pourra poser $t = \frac{y}{x}$ lorsque $x \ne 0$.
+2. Sans calculer $\gamma'(t)$, montrer que $\big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle = 0$ pour tout $t \ne -1$. Vérifier ce résultat en $t = 1$ en calculant $\gamma(1)$, $\nabla f\big(\gamma(1)\big)$ et $\gamma'(1)$, puis donner une équation de la tangente à $\mathcal{C}$ au point $\gamma(1)$.
+3. Déterminer les points de $\mathcal{C}$, autres que l’origine, où la tangente est horizontale, puis ceux où elle est verticale.
+4. Calculer $\nabla f(0, 0)$. Montrer que $\mathcal{C}$ passe deux fois par l’origine, avec deux tangentes différentes, et que $f$ n’admet pas d’extremum en $(0, 0)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un paramétrage de la ligne de niveau
+
+::: methode
+On remplace $x$ et $y$ par les coordonnées de $\gamma(t)$ dans $f$. Pour la réciproque, poser $y = tx$ ramène l’équation de degré $3$ à une équation de degré $1$ en $x$.
+:::
+
+::: etape $\gamma(t)$ est sur $\mathcal{C}$
+Notons $D = 1 + t^3 \ne 0$. Alors
+$$
+\begin{aligned}
+x^3 + y^3 &= \frac{27t^3 + 27t^6}{D^3} = \frac{27t^3}{D^2} \\
+3xy &= 3 \times \frac{3t \times 3t^2}{D^2} = \frac{27t^3}{D^2}
+\end{aligned}
+$$
+Donc $f\big(\gamma(t)\big) = 0$.
+:::
+
+::: etape La réciproque
+Soit $(x, y) \in \mathcal{C}$.
+- Si $x = 0$, l’équation donne $y^3 = 0$ : c’est l’origine, qui vaut $\gamma(0)$.
+- Si $x \ne 0$, posons $t = \frac{y}{x}$, de sorte que $y = tx$. L’équation devient $x^3 + t^3x^3 - 3tx^2 = 0$, soit $x^2\big(x(1 + t^3) - 3t\big) = 0$, donc $x\big(1 + t^3\big) = 3t$. Le cas $t = -1$ est impossible : le membre de gauche $x\big(1 + t^3\big)$ serait nul, alors que le membre de droite $3t$ vaudrait $-3$. Donc $t \ne -1$, puis $x = \frac{3t}{1 + t^3}$ et $y = tx = \frac{3t^2}{1 + t^3}$.
+:::
+
+::: resultat
+$\mathcal{C} = \big\{\gamma(t) \mid t \in \mathbb{R} \setminus \{-1\}\big\}$.
+:::
+
+## Question 2 : Le gradient est orthogonal à la courbe
+
+::: methode
+$f \circ \gamma$ est constante, nulle : sa dérivée est nulle, et la règle de la chaîne l’écrit comme un produit scalaire. On travaille sur chacun des intervalles $\left]-\infty\,;-1\right[$ et $\left]-1\,;+\infty\right[$.
+:::
+
+::: etape Sans calcul
+$f$ est polynomiale, donc de classe $\mathcal{C}^1$, et $\gamma$ est de classe $\mathcal{C}^1$ sur chacun des deux intervalles. Comme $f\big(\gamma(t)\big) = 0$ pour tout $t$, la règle de la chaîne donne
+$$0 = (f \circ \gamma)'(t) = \big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle.$$
+:::
+
+::: etape Vérification en $t = 1$
+$\gamma(1) = \left(\frac{3}{2}, \frac{3}{2}\right)$, et $\nabla f(x, y) = \big(3x^2 - 3y, 3y^2 - 3x\big)$. En $\left(\frac{3}{2}, \frac{3}{2}\right)$, les deux coordonnées du gradient sont égales, et
+$$3 \times \frac{9}{4} - 3 \times \frac{3}{2} = \frac{27}{4} - \frac{18}{4} = \frac{9}{4},$$
+d’où $\nabla f\left(\frac{3}{2}, \frac{3}{2}\right) = \left(\frac{9}{4}, \frac{9}{4}\right)$.
+Par ailleurs,
+$$x'(t) = \frac{3\big(1 - 2t^3\big)}{\big(1 + t^3\big)^2}$$
+$$y'(t) = \frac{3t\big(2 - t^3\big)}{\big(1 + t^3\big)^2}$$
+donc $\gamma'(1) = \left(-\frac{3}{4}, \frac{3}{4}\right)$, et le produit scalaire vaut $\frac{9}{4} \times \left(-\frac{3}{4}\right) + \frac{9}{4} \times \frac{3}{4} = 0$.
+:::
+
+::: etape La tangente en $\gamma(1)$
+Elle passe par $\left(\frac{3}{2}, \frac{3}{2}\right)$ et est orthogonale à $\left(\frac{9}{4}, \frac{9}{4}\right)$, donc à $(1, 1)$ : $\left(x - \frac{3}{2}\right) + \left(y - \frac{3}{2}\right) = 0$.
+:::
+
+::: resultat
+$\big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle = 0$ pour tout $t \ne -1$. La tangente à $\mathcal{C}$ en $\left(\frac{3}{2}, \frac{3}{2}\right)$ a pour équation $x + y = 3$.
+:::
+
+::: retenir
+$f(y, x) = f(x, y)$ : la courbe $\mathcal{C}$ est symétrique par rapport à la droite $y = x$, et sa tangente au point situé sur cet axe lui est perpendiculaire.
+:::
+
+## Question 3 : Tangentes horizontales et verticales
+
+::: methode
+En un point $a$ de $\mathcal{C}$ où $\nabla f(a) \ne 0$, la tangente est orthogonale au gradient. Elle est donc horizontale si et seulement si le gradient est vertical : $\frac{\partial f}{\partial x}(a) = 0$ et $\frac{\partial f}{\partial y}(a) \ne 0$.
+:::
+
+::: etape Tangente horizontale
+$\frac{\partial f}{\partial x} = 3x^2 - 3y$ s’annule si et seulement si $y = x^2$. En reportant dans l’équation de $\mathcal{C}$ :
+$$x^3 + x^6 - 3x^3 = x^3\big(x^3 - 2\big) = 0.$$
+On écarte $x = 0$ (l’origine) : $x = \sqrt[3]{2}$, puis $y = x^2 = \sqrt[3]{4}$. En ce point, $\frac{\partial f}{\partial y} = 3\sqrt[3]{16} - 3\sqrt[3]{2} = 3\sqrt[3]{2} \ne 0$.
+:::
+
+::: etape Contrôle avec le paramétrage
+Ce point est $\gamma(t)$ pour $t = \frac{y}{x} = \sqrt[3]{2}$, c’est-à-dire $t^3 = 2$. Alors $x'(t) = \frac{3(1 - 4)}{9} = -1$ et $y'(t) = 0$ : la vitesse $(-1, 0)$ est non nulle et horizontale.
+:::
+
+::: etape Tangente verticale
+La symétrie $(x, y) \mapsto (y, x)$ conserve $\mathcal{C}$ et échange les deux directions : la tangente est verticale au point $\big(\sqrt[3]{4}, \sqrt[3]{2}\big)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+La tangente est horizontale au point $\big(\sqrt[3]{2}, \sqrt[3]{4}\big)$ (droite $y = \sqrt[3]{4}$) et verticale au point $\big(\sqrt[3]{4}, \sqrt[3]{2}\big)$ (droite $x = \sqrt[3]{4}$).
+:::
+
+## Question 4 : Le point double de l’origine
+
+::: methode
+En $(0, 0)$, le gradient est nul et le théorème du cours ne dit rien. On étudie donc directement le paramétrage près de $t = 0$ et quand $t \to \pm\infty$, puis le signe de $f$ autour de l’origine.
+:::
+
+::: etape Le gradient
+$\nabla f(0, 0) = (0, 0)$ : l’origine est un point critique de $f$.
+:::
+
+::: etape Deux passages par l’origine
+$\gamma(0) = (0, 0)$. Par ailleurs, quand $t \to +\infty$ ou $t \to -\infty$, les deux coordonnées de $\gamma(t)$ tendent vers $0$ (numérateur de degré $1$ ou $2$, dénominateur de degré $3$) : la courbe revient vers l’origine par ses deux extrémités.
+:::
+
+::: etape Deux tangentes
+La droite qui joint l’origine à $\gamma(t)$, pour $t \ne 0$, a pour pente $\frac{y}{x} = t$.
+- Quand $t \to 0$, cette pente tend vers $0$ : la branche arrive tangente à l’axe des abscisses.
+- Quand $t \to \pm\infty$, la pente tend vers l’infini : la branche arrive tangente à l’axe des ordonnées.
+
+Les deux branches se croisent à angle droit en l’origine.
+:::
+
+::: etape Pas d’extremum en l’origine
+$f(t, t) = 2t^3 - 3t^2 = t^2(2t - 3) \lt 0$ pour $0 \lt |t| \lt \frac{3}{2}$, et $f(t, -t) = 3t^2 \gt 0$ pour $t \ne 0$ : $f$ prend les deux signes près de l’origine.
+:::
+
+::: resultat
+$\nabla f(0, 0) = (0, 0)$ ; $\mathcal{C}$ passe deux fois par l’origine, avec pour tangentes les deux axes ; $f$ n’a pas d’extremum en $(0, 0)$ : c’est un col, et la ligne de niveau de ce col se croise elle-même.
+:::
+
+::: attention
+Là où le gradient s’annule, une ligne de niveau peut ne pas avoir de tangente unique : c’est le cas ici, comme pour la ligne $x^2 - y^2 = 0$ au col de $x^2 - y^2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f\big(\gamma(t)\big) = \frac{27t^3}{(1 + t^3)^2} - \frac{27t^3}{(1 + t^3)^2} = 0$ ; réciproque avec $t = \frac{y}{x}$, l’origine étant $\gamma(0)$.
+2. $(f \circ \gamma)' = 0 = \big\langle \nabla f(\gamma), \gamma' \big\rangle$ ; en $t = 1$ : $\nabla f = \left(\frac{9}{4}, \frac{9}{4}\right)$, $\gamma'(1) = \left(-\frac{3}{4}, \frac{3}{4}\right)$ ; tangente $x + y = 3$.
+3. Horizontale en $\big(\sqrt[3]{2}, \sqrt[3]{4}\big)$ ; verticale en $\big(\sqrt[3]{4}, \sqrt[3]{2}\big)$.
+4. $\nabla f(0, 0) = 0$ ; deux branches ($t \to 0$ et $t \to \pm\infty$), tangentes aux deux axes ; $f(t, -t) = 3t^2 \gt 0$ et $f(t, t) \lt 0$ : pas d’extremum.
+
+===
+
+=== Entraînement - Équations aux dérivées partielles : le changement de variables u = x + y, v = x − y
+Id: 5796
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On cherche des fonctions $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ qui vérifient une équation aux dérivées partielles. On note $\Phi(x, y) = (x + y, x - y)$.
+
+1. Montrer que $\Phi$ est une bijection de $\mathbb{R}^2$ sur $\mathbb{R}^2$ et déterminer sa réciproque. Pour $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$, on pose
+   $$g(u, v) = f\left(\frac{u + v}{2}, \frac{u - v}{2}\right).$$
+   Justifier que $g$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ et que $f(x, y) = g(x + y, x - y)$, puis exprimer $\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ à l’aide des dérivées partielles de $g$.
+2. Déterminer les fonctions $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ telles que $\dfrac{\partial f}{\partial x} + \dfrac{\partial f}{\partial y} = 0$. On note $(E_1)$ cette équation.
+3. Déterminer la solution de $(E_1)$ telle que $f(x, 0) = \dfrac{1}{1 + x^2}$ pour tout réel $x$. On interprète $y$ comme un temps : que devient le profil $x \mapsto f(x, y)$ quand $y$ augmente ?
+4. Déterminer les fonctions $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ telles que $\dfrac{\partial f}{\partial x} + \dfrac{\partial f}{\partial y} = f$. On note $(E_2)$ cette équation.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le changement de variables
+
+::: methode
+Le changement de variables est linéaire et inversible : on résout un système $2 \times 2$. Puis $f(x, y) = g(x + y, x - y)$ est une composée, que l’on dérive avec le théorème du cours : chaque variable intermédiaire, $u = x + y$ et $v = x - y$, transmet sa dérivée.
+:::
+
+::: etape $\Phi$ est une bijection
+Pour $(u, v) \in \mathbb{R}^2$, le système $x + y = u$, $x - y = v$ a une unique solution, obtenue en ajoutant puis en retranchant les deux équations :
+$$x = \frac{u + v}{2}$$
+$$y = \frac{u - v}{2}$$
+Donc $\Phi$ est bijective, et $\Phi^{-1}(u, v) = \left(\frac{u + v}{2}, \frac{u - v}{2}\right)$.
+:::
+
+::: etape $g$ est de classe $\mathcal{C}^1$
+Les fonctions $(u, v) \mapsto \frac{u + v}{2}$ et $(u, v) \mapsto \frac{u - v}{2}$ sont polynomiales, donc de classe $\mathcal{C}^1$, et $f$ est de classe $\mathcal{C}^1$ : par le théorème de composition, $g$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$. De plus, $\Phi^{-1}\big(\Phi(x, y)\big) = (x, y)$, donc $g(x + y, x - y) = f(x, y)$.
+:::
+
+::: etape Les dérivées partielles de $f$
+$f(x, y) = g\big(\varphi(x, y), \psi(x, y)\big)$ avec $\varphi(x, y) = x + y$ et $\psi(x, y) = x - y$. Les dérivées partielles de $g$ étant prises au point $(x + y, x - y)$ :
+$$
+\begin{aligned}
+\frac{\partial f}{\partial x} &= \frac{\partial g}{\partial u} \times 1 + \frac{\partial g}{\partial v} \times 1 \\
+\frac{\partial f}{\partial y} &= \frac{\partial g}{\partial u} \times 1 + \frac{\partial g}{\partial v} \times (-1)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\Phi^{-1}(u, v) = \left(\frac{u + v}{2}, \frac{u - v}{2}\right)$ ; $g$ est de classe $\mathcal{C}^1$, $f(x, y) = g(x + y, x - y)$, et
+$$\frac{\partial f}{\partial x} = \frac{\partial g}{\partial u} + \frac{\partial g}{\partial v}$$
+$$\frac{\partial f}{\partial y} = \frac{\partial g}{\partial u} - \frac{\partial g}{\partial v}$$
+les dérivées de $g$ étant prises en $(x + y, x - y)$.
+:::
+
+::: attention
+Les dérivées partielles de $g$ s’évaluent au point $(x + y, x - y)$, et non au point $(x, y)$ : c’est l’erreur la plus fréquente dans ce type de calcul.
+:::
+
+## Question 2 : L’équation $(E_1)$
+
+::: methode
+Avec la question 1, l’équation devient $2\dfrac{\partial g}{\partial u} = 0$ : c’est le cas de base du cours, les rôles de $x$ et $y$ étant tenus par $u$ et $v$.
+:::
+
+::: etape L’équation en $(u, v)$
+D’après la question 1 :
+$$
+\begin{aligned}
+&\frac{\partial f}{\partial x}(x, y) + \frac{\partial f}{\partial y}(x, y) \\
+&= 2\,\frac{\partial g}{\partial u}(x + y, x - y).
+\end{aligned}
+$$
+Comme $\Phi$ est une bijection, quand $(x, y)$ décrit $\mathbb{R}^2$, le point $(x + y, x - y)$ décrit tout $\mathbb{R}^2$. Donc $f$ vérifie $(E_1)$ si et seulement si $\dfrac{\partial g}{\partial u} = 0$ sur $\mathbb{R}^2$.
+:::
+
+::: etape Résolution
+À $v$ fixé, $u \mapsto g(u, v)$ a une dérivée nulle sur l’intervalle $\mathbb{R}$ : elle est constante, et $g(u, v) = g(0, v)$. En posant $\varphi(v) = g(0, v)$, fonction de classe $\mathcal{C}^1$, on obtient $g(u, v) = \varphi(v)$, puis $f(x, y) = \varphi(x - y)$.
+:::
+
+::: etape Réciproque
+Si $f(x, y) = \varphi(x - y)$ avec $\varphi$ de classe $\mathcal{C}^1$, alors
+$$\frac{\partial f}{\partial x} = \varphi'(x - y)$$
+$$\frac{\partial f}{\partial y} = -\varphi'(x - y)$$
+et leur somme est nulle.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les solutions de $(E_1)$ sont les fonctions $(x, y) \mapsto \varphi(x - y)$, où $\varphi$ est une fonction de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+:::
+
+::: retenir
+Le sens géométrique : $\dfrac{\partial f}{\partial x} + \dfrac{\partial f}{\partial y} = \langle \nabla f, (1, 1) \rangle$ est la dérivée de $f$ selon le vecteur $(1, 1)$. L’équation dit que $f$ est constante sur chaque droite de direction $(1, 1)$, c’est-à-dire sur chaque droite $x - y = c$.
+:::
+
+## Question 3 : Une condition initiale et une onde qui se déplace
+
+::: methode
+On écrit la condition imposée avec la forme générale des solutions : elle détermine la fonction $\varphi$.
+:::
+
+::: etape La fonction $\varphi$
+La condition s’écrit $f(x, 0) = \varphi(x)$ ; elle impose donc, pour tout réel $s$ :
+$$\varphi(s) = \frac{1}{1 + s^2},$$
+et
+$$f(x, y) = \frac{1}{1 + (x - y)^2}.$$
+:::
+
+::: etape Interprétation
+À l’instant $y$, le profil $x \mapsto f(x, y)$ est la courbe de $x \mapsto \frac{1}{1 + x^2}$ translatée de $y$ vers la droite : la bosse avance à la vitesse $1$, sans se déformer. C’est l’**équation de transport**, qui décrit par exemple un polluant emporté par le courant d’une rivière.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f(x, y) = \dfrac{1}{1 + (x - y)^2}$ : le profil initial se translate vers la droite à la vitesse $1$.
+:::
+
+## Question 4 : L’équation $(E_2)$
+
+::: methode
+Avec la question 1, l’équation devient $2\dfrac{\partial g}{\partial u} = g$ : à $v$ fixé, c’est une équation différentielle linéaire du premier ordre en la variable $u$.
+:::
+
+::: etape L’équation en $(u, v)$
+Comme à la question 2, $f$ vérifie $(E_2)$ si et seulement si, pour tout $(u, v) \in \mathbb{R}^2$ :
+$$2\,\frac{\partial g}{\partial u}(u, v) = g(u, v).$$
+:::
+
+::: etape Résolution à $v$ fixé
+La fonction $u \mapsto g(u, v)$ est solution de l’équation $z' = \frac{1}{2}z$ sur $\mathbb{R}$ : il existe un réel $C(v)$ tel que $g(u, v) = C(v)\,\mathrm{e}^{u/2}$ pour tout $u$. En $u = 0$, on trouve $C(v) = g(0, v)$ : la fonction $C$ est de classe $\mathcal{C}^1$, comme fonction partielle de $g$.
+:::
+
+::: etape Retour à $f$ et réciproque
+$$
+\begin{aligned}
+f(x, y) &= g(x + y, x - y) \\
+&= C(x - y)\,\mathrm{e}^{(x + y)/2}.
+\end{aligned}
+$$
+Réciproquement, pour une telle fonction :
+$$
+\begin{aligned}
+\frac{\partial f}{\partial x} &= C'(x - y)\,\mathrm{e}^{\frac{x + y}{2}} + \frac{1}{2}f \\
+\frac{\partial f}{\partial y} &= -C'(x - y)\,\mathrm{e}^{\frac{x + y}{2}} + \frac{1}{2}f
+\end{aligned}
+$$
+et la somme vaut bien $f$.
+:::
+
+::: resultat
+Les solutions de $(E_2)$ sont les fonctions $(x, y) \mapsto C(x - y)\,\mathrm{e}^{(x + y)/2}$, où $C$ est une fonction de classe $\mathcal{C}^1$ sur $\mathbb{R}$.
+:::
+
+::: attention
+La « constante » d’intégration dépend de l’autre variable : c’est une fonction $C(v)$, et non un nombre. Oublier cette dépendance ferait perdre presque toutes les solutions.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\Phi^{-1}(u, v) = \left(\frac{u + v}{2}, \frac{u - v}{2}\right)$ ; $\frac{\partial f}{\partial x} = \frac{\partial g}{\partial u} + \frac{\partial g}{\partial v}$, $\frac{\partial f}{\partial y} = \frac{\partial g}{\partial u} - \frac{\partial g}{\partial v}$, prises en $(x + y, x - y)$.
+2. $f(x, y) = \varphi(x - y)$, $\varphi$ de classe $\mathcal{C}^1$.
+3. $f(x, y) = \frac{1}{1 + (x - y)^2}$ : le profil avance à la vitesse $1$.
+4. $f(x, y) = C(x - y)\,\mathrm{e}^{(x + y)/2}$, $C$ de classe $\mathcal{C}^1$.
+
+===
+
+=== Entraînement - Température d’une plaque circulaire : extremums sur un disque fermé
+Id: 5797
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Une plaque a la forme du disque fermé $D$ de centre $O$ et de rayon $1$. La température au point $(x, y)$ de la plaque est
+$$T(x, y) = x^2 + 2y^2 - x.$$
+On cherche les points les plus chauds et les plus froids de la plaque.
+
+[IMAGE_1]
+
+1. Justifier que $T$ admet un maximum et un minimum sur $D$.
+2. Déterminer les points critiques de $T$ situés dans le disque ouvert $B(O, 1)$, et la valeur de $T$ en ces points.
+3. Étudier $T$ sur le cercle $\mathcal{C}$ de centre $O$ et de rayon $1$ : on posera $\varphi(t) = T(\cos t, \sin t)$ et on l’exprimera à l’aide de $\cos t$ seulement.
+4. En déduire le maximum et le minimum de $T$ sur $D$, ainsi que les points où ils sont atteints.
+5. Retrouver ces résultats par des inégalités directes : montrer que $T(x, y) \ge -\frac{1}{4}$ pour tout $(x, y) \in \mathbb{R}^2$, et que $T(x, y) \le \frac{9}{4}$ pour tout $(x, y) \in D$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’existence des extremums
+
+::: methode
+On applique le théorème des bornes atteintes du cours, admis : une fonction continue sur un disque fermé, bord compris, y atteint son maximum et son minimum.
+:::
+
+::: etape Application
+$T$ est polynomiale, donc continue sur $\mathbb{R}^2$, et en particulier sur le disque fermé $D$.
+:::
+
+::: resultat
+$T$ admet sur $D$ un maximum et un minimum.
+:::
+
+## Question 2 : Les points critiques intérieurs
+
+::: methode
+Un extremum atteint en un point du disque **ouvert** est un extremum local sur un ouvert : c’est un point critique. On résout $\nabla T = 0$.
+:::
+
+::: etape Le système
+$$\frac{\partial T}{\partial x} = 2x - 1$$
+$$\frac{\partial T}{\partial y} = 4y$$
+$\nabla T = 0$ donne $(x, y) = \left(\frac{1}{2}, 0\right)$, qui est bien dans $B(O, 1)$ car sa norme vaut $\frac{1}{2} \lt 1$.
+:::
+
+::: etape La valeur
+$$T\left(\tfrac{1}{2}, 0\right) = \frac{1}{4} - \frac{1}{2} = -\frac{1}{4}.$$
+:::
+
+::: resultat
+Le seul point critique de $T$ dans le disque ouvert est $\left(\frac{1}{2}, 0\right)$, où $T$ vaut $-\frac{1}{4}$.
+:::
+
+## Question 3 : La température sur le bord
+
+::: methode
+On paramètre le cercle par $t \mapsto (\cos t, \sin t)$, $t \in [0\,;2\pi]$ : on obtient une fonction d’une variable, que l’on étudie en posant $c = \cos t$.
+:::
+
+::: etape L’expression de $\varphi$
+Avec $\sin^2 t = 1 - \cos^2 t$ :
+$$
+\begin{aligned}
+\varphi(t) &= \cos^2 t + 2\sin^2 t - \cos t \\
+&= 2 - \cos^2 t - \cos t.
+\end{aligned}
+$$
+:::
+
+::: etape Étude en $c = \cos t$
+Quand $t$ décrit $[0\,;2\pi]$, $c = \cos t$ décrit $[-1\,;1]$. Posons $P(c) = 2 - c - c^2$ : $P'(c) = -1 - 2c$ s’annule en $c = -\frac{1}{2}$.
+:::
+
+::: tableau
+c : -1, -\frac{1}{2}, 1
+P'(c) : , +, z, -,
+P(c) : -/2, +/\frac{9}{4}, -/0
+:::
+
+::: etape Les points correspondants
+- Le maximum $\frac{9}{4}$ est atteint pour $\cos t = -\frac{1}{2}$, c’est-à-dire aux points $\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$ et $\left(-\frac{1}{2}, -\frac{\sqrt{3}}{2}\right)$.
+- Le minimum $0$ est atteint pour $\cos t = 1$, au point $(1, 0)$.
+:::
+
+::: resultat
+Sur le cercle, $T = 2 - \cos^2 t - \cos t$ varie entre $0$, atteint en $(1, 0)$, et $\frac{9}{4}$, atteint en $\left(-\frac{1}{2}, \pm\frac{\sqrt{3}}{2}\right)$.
+:::
+
+## Question 4 : Le maximum et le minimum sur $D$
+
+::: methode
+On compare les candidats : le point critique intérieur et les valeurs extrêmes sur le bord. Le théorème de la question 1 garantit que le maximum et le minimum existent, donc qu’ils sont parmi ces candidats.
+:::
+
+::: etape Le maximum
+Le maximum $M$ de $T$ sur $D$ vérifie $M \ge \frac{9}{4}$, valeur prise sur le bord. S’il était atteint à l’intérieur, ce serait au point critique $\left(\frac{1}{2}, 0\right)$, où $T = -\frac{1}{4} \lt \frac{9}{4}$ : impossible. Il est donc atteint sur le cercle, où la plus grande valeur est $\frac{9}{4}$.
+:::
+
+::: etape Le minimum
+Le minimum $m$ vérifie $m \le -\frac{1}{4}$. Sur le cercle, $T \ge 0 \gt -\frac{1}{4}$ : il n’y est pas atteint. Il l’est donc à l’intérieur, en un point critique : c’est $\left(\frac{1}{2}, 0\right)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le point le plus chaud de la plaque est sur le bord : $\max_D T = \frac{9}{4}$, atteint en $\left(-\frac{1}{2}, \pm\frac{\sqrt{3}}{2}\right)$. Le plus froid est à l’intérieur : $\min_D T = -\frac{1}{4}$, atteint en $\left(\frac{1}{2}, 0\right)$.
+:::
+
+::: attention
+Le maximum est atteint en un point où le gradient n’est pas nul : $\nabla T\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right) = \big(-2, 2\sqrt{3}\big)$. Se limiter aux points critiques ferait manquer le maximum : sur un domaine fermé, il faut toujours étudier le bord.
+:::
+
+## Question 5 : Les mêmes résultats par des inégalités
+
+::: methode
+Pour le minimum, on met $T$ sous forme canonique. Pour le maximum, on utilise la contrainte $x^2 + y^2 \le 1$ pour éliminer $y$.
+:::
+
+::: etape La minoration
+$$
+\begin{aligned}
+T(x, y) &= \left(x - \frac{1}{2}\right)^2 + 2y^2 - \frac{1}{4} \\
+&\ge -\frac{1}{4},
+\end{aligned}
+$$
+avec égalité si et seulement si $(x, y) = \left(\frac{1}{2}, 0\right)$.
+:::
+
+::: etape La majoration sur $D$
+Si $x^2 + y^2 \le 1$, alors $2y^2 \le 2 - 2x^2$, donc
+$$
+\begin{aligned}
+T(x, y) &\le x^2 + 2 - 2x^2 - x \\
+&= \frac{9}{4} - \left(x + \frac{1}{2}\right)^2 \le \frac{9}{4},
+\end{aligned}
+$$
+avec égalité si et seulement si $x = -\frac{1}{2}$ et $x^2 + y^2 = 1$, c’est-à-dire $y = \pm\frac{\sqrt{3}}{2}$.
+:::
+
+::: resultat
+$-\frac{1}{4} \le T \le \frac{9}{4}$ sur $D$, avec égalité exactement aux points trouvés à la question 4.
+:::
+
+::: retenir
+Au point le plus chaud, $\nabla T = \big(-2, 2\sqrt{3}\big) = 4\left(-\frac{1}{2}, \frac{\sqrt{3}}{2}\right)$ est colinéaire au rayon : le gradient est orthogonal au cercle et pointe vers l’extérieur. La température voudrait encore monter, mais seulement en sortant de la plaque.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $T$ est continue sur le disque fermé $D$ : théorème des bornes atteintes.
+2. Seul point critique intérieur : $\left(\frac{1}{2}, 0\right)$, où $T = -\frac{1}{4}$.
+3. $\varphi(t) = 2 - \cos^2 t - \cos t$ : sur le cercle, maximum $\frac{9}{4}$ en $\left(-\frac{1}{2}, \pm\frac{\sqrt{3}}{2}\right)$, minimum $0$ en $(1, 0)$.
+4. $\max_D T = \frac{9}{4}$ en $\left(-\frac{1}{2}, \pm\frac{\sqrt{3}}{2}\right)$ (sur le bord) ; $\min_D T = -\frac{1}{4}$ en $\left(\frac{1}{2}, 0\right)$.
+5. $T = \left(x - \frac{1}{2}\right)^2 + 2y^2 - \frac{1}{4} \ge -\frac{1}{4}$ ; sur $D$, $T \le \frac{9}{4} - \left(x + \frac{1}{2}\right)^2 \le \frac{9}{4}$.
+
+===
+
+=== Approfondissement - Dérivable selon tout vecteur, mais pas continue : pourquoi il faut la classe C¹
+Id: 5798
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On définit $f$ sur $\mathbb{R}^2$ par $f(0, 0) = 0$ et, pour $(x, y) \ne (0, 0)$ :
+$$f(x, y) = \frac{x^2y}{x^4 + y^2}.$$
+
+1. Montrer que $f$ admet en $(0, 0)$ une dérivée selon tout vecteur $v = (v_1, v_2)$, et la calculer. En déduire $\dfrac{\partial f}{\partial x}(0, 0)$ et $\dfrac{\partial f}{\partial y}(0, 0)$.
+2. Montrer que, pour tout vecteur $v \ne 0$, $f(tv) \to 0$ quand $t \to 0$ : $f$ tend vers $0$ le long de toute droite passant par l’origine. Calculer $f(x, x^2)$ pour $x \ne 0$ ; $f$ est-elle continue en $(0, 0)$ ?
+3. Comparer $D_v f(0, 0)$ et $\big\langle \nabla f(0, 0), v \big\rangle$ pour $v = (1, 1)$. Pourquoi cela ne contredit-il pas le cours ? Que peut-on en déduire sur $f$ ?
+4. Calculer $\dfrac{\partial f}{\partial x}$ sur $\mathbb{R}^2 \setminus \{(0, 0)\}$, puis montrer que cette dérivée partielle n’est bornée sur aucune boule centrée en $(0, 0)$. On pourra l’évaluer aux points $\big(x, 2x^2\big)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les dérivées selon tous les vecteurs
+
+::: methode
+On revient à la définition : on calcule le taux $\dfrac{f(tv) - f(0, 0)}{t}$ et sa limite quand $t \to 0$, en distinguant $v_2 \ne 0$ et $v_2 = 0$.
+:::
+
+::: etape Le taux d’accroissement
+Soit $v = (v_1, v_2) \ne 0$ et $t \ne 0$. Alors $tv \ne 0$ et
+$$f(tv) = \frac{t^3v_1^2v_2}{t^4v_1^4 + t^2v_2^2} = \frac{t\,v_1^2v_2}{t^2v_1^4 + v_2^2},$$
+donc
+$$\frac{f(tv) - f(0, 0)}{t} = \frac{v_1^2v_2}{t^2v_1^4 + v_2^2}.$$
+:::
+
+::: etape La limite
+- Si $v_2 \ne 0$, le dénominateur tend vers $v_2^2 \ne 0$, et le taux tend vers $\dfrac{v_1^2v_2}{v_2^2} = \dfrac{v_1^2}{v_2}$.
+- Si $v_2 = 0$ (et donc $v_1 \ne 0$), le taux est nul.
+- Pour $v = 0$, le taux est nul.
+:::
+
+::: resultat
+$f$ admet en $(0, 0)$ une dérivée selon tout vecteur :
+$$
+D_v f(0, 0) = \begin{cases} \dfrac{v_1^2}{v_2} & \text{si } v_2 \ne 0 \\ 0 & \text{si } v_2 = 0 \end{cases}
+$$
+En particulier, $\dfrac{\partial f}{\partial x}(0, 0) = D_{(1, 0)}f(0, 0) = 0$ et $\dfrac{\partial f}{\partial y}(0, 0) = D_{(0, 1)}f(0, 0) = 0$.
+:::
+
+## Question 2 : Des limites nulles sur les droites, mais pas de continuité
+
+::: methode
+La question 1 donne déjà $f(tv)$. Pour la continuité, on cherche un chemin vers l’origine le long duquel $f$ ne tend pas vers $0$ : les droites ne suffisent pas, on essaie des paraboles.
+:::
+
+::: etape Le long des droites
+Pour $v \ne 0$, $f(tv) = \dfrac{t\,v_1^2v_2}{t^2v_1^4 + v_2^2}$. Si $v_2 \ne 0$, le numérateur tend vers $0$ et le dénominateur vers $v_2^2$ ; si $v_2 = 0$, $f(tv) = 0$. Dans tous les cas, $f(tv) \to 0$ quand $t \to 0$.
+:::
+
+::: etape Le long de la parabole $y = x^2$
+Pour $x \ne 0$ :
+$$f\big(x, x^2\big) = \frac{x^4}{x^4 + x^4} = \frac{1}{2}.$$
+Quand $x \to 0$, le point $\big(x, x^2\big)$ tend vers l’origine, mais $f\big(x, x^2\big)$ ne tend pas vers $f(0, 0) = 0$.
+:::
+
+::: etape Les lignes de niveau
+Plus généralement, pour $m \in \mathbb{R}$ et $x \ne 0$, $f\big(x, mx^2\big) = \dfrac{m}{1 + m^2}$ : $f$ est constante sur chaque parabole $y = mx^2$ privée de l’origine. Toutes ces paraboles passent par l’origine, tangentes à l’axe des abscisses, avec des valeurs différentes.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f$ tend vers $0$ le long de toute droite passant par l’origine, mais $f\big(x, x^2\big) = \frac{1}{2}$ : $f$ n’est pas continue en $(0, 0)$.
+:::
+
+::: attention
+Vérifier la limite le long de toutes les droites ne prouve pas la continuité : il faut contrôler $f(m)$ quelle que soit la façon dont $m$ s’approche du point.
+:::
+
+## Question 3 : La formule $D_v f = \langle \nabla f, v \rangle$ tombe en défaut
+
+::: methode
+On compare les deux nombres, puis on relit les hypothèses du théorème du cours : $f$ doit être de classe $\mathcal{C}^1$ sur un ouvert contenant le point.
+:::
+
+::: etape La comparaison
+Pour $v = (1, 1)$ : $D_v f(0, 0) = \dfrac{1^2}{1} = 1$, alors que $\big\langle \nabla f(0, 0), v \big\rangle = \big\langle (0, 0), (1, 1) \big\rangle = 0$.
+:::
+
+::: etape Pourquoi le cours n’est pas contredit
+Le théorème « $D_v f(a) = \langle \nabla f(a), v \rangle$ » suppose $f$ de classe $\mathcal{C}^1$ sur un ouvert contenant $a$. Ici, $f$ n’est de classe $\mathcal{C}^1$ sur aucun ouvert contenant $(0, 0)$ : sinon la formule serait vraie. On le voit aussi autrement : une fonction de classe $\mathcal{C}^1$ est continue, et $f$ ne l’est pas en $(0, 0)$.
+:::
+
+::: etape Une application qui n’est pas linéaire
+Pour une fonction de classe $\mathcal{C}^1$, $v \mapsto D_v f(a)$ est linéaire. Ici, $D_{(1, 1)}f(0, 0) = 1$, alors que $D_{(1, 0)}f(0, 0) + D_{(0, 1)}f(0, 0) = 0$.
+:::
+
+::: resultat
+$D_{(1, 1)}f(0, 0) = 1$, alors que $\big\langle \nabla f(0, 0), (1, 1) \big\rangle = 0$ : $f$ n’est de classe $\mathcal{C}^1$ sur aucun ouvert contenant l’origine.
+:::
+
+::: retenir
+La hiérarchie : la classe $\mathcal{C}^1$ entraîne la continuité, le développement limité à l’ordre 1 et la formule $D_v f = \langle \nabla f, v \rangle$. L’existence des dérivées partielles, et même de toutes les dérivées selon un vecteur, n’entraîne rien de tout cela.
+:::
+
+## Question 4 : Une dérivée partielle non bornée
+
+::: methode
+On dérive le quotient par rapport à $x$ hors de l’origine, puis on évalue sur une parabole bien choisie, où l’expression se simplifie.
+:::
+
+::: etape Le calcul
+Pour $(x, y) \ne (0, 0)$, à $y$ fixé :
+$$
+\begin{aligned}
+&\frac{\partial f}{\partial x}(x, y) \\
+&= \frac{2xy\big(x^4 + y^2\big) - x^2y \times 4x^3}{\big(x^4 + y^2\big)^2} \\
+&= \frac{2xy\big(y^2 - x^4\big)}{\big(x^4 + y^2\big)^2}.
+\end{aligned}
+$$
+:::
+
+::: etape Sur la parabole $y = 2x^2$
+Pour $x \ne 0$ :
+$$
+\begin{aligned}
+\frac{\partial f}{\partial x}\big(x, 2x^2\big) &= \frac{2x \times 2x^2 \times 3x^4}{\big(5x^4\big)^2} \\
+&= \frac{12}{25x}.
+\end{aligned}
+$$
+Toute boule centrée en $(0, 0)$ contient les points $\big(x, 2x^2\big)$ pour $x$ assez petit, et $\left|\frac{12}{25x}\right|$ tend vers $+\infty$ quand $x \to 0$.
+:::
+
+::: resultat
+La dérivée partielle $\dfrac{\partial f}{\partial x}$ n’est bornée sur aucune boule centrée en l’origine, puisque
+$$\frac{\partial f}{\partial x}\big(x, 2x^2\big) = \frac{12}{25x} :$$
+a fortiori, elle n’est pas continue en $(0, 0)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $D_v f(0, 0) = \frac{v_1^2}{v_2}$ si $v_2 \ne 0$, et $0$ si $v_2 = 0$ ; les deux dérivées partielles en $(0, 0)$ sont nulles.
+2. $f(tv) \to 0$ sur toute droite, mais $f\big(x, x^2\big) = \frac{1}{2}$ : $f$ n’est pas continue en $(0, 0)$.
+3. $D_{(1, 1)}f(0, 0) = 1 \ne 0$ : la formule exige la classe $\mathcal{C}^1$, que $f$ n’a sur aucun ouvert contenant l’origine.
+4. $\frac{\partial f}{\partial x}\big(x, 2x^2\big) = \frac{12}{25x}$ : non bornée près de l’origine.
+
+===
+
+=== Approfondissement - Fonctions homogènes : la relation d’Euler et sa réciproque
+Id: 5799
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $\alpha \in \mathbb{R}$ et $U = \mathbb{R}^2 \setminus \{(0, 0)\}$. Une fonction $f : U \to \mathbb{R}$ est dite **homogène de degré $\alpha$** si, pour tout $(x, y) \in U$ et tout réel $t \gt 0$ :
+$$f(tx, ty) = t^\alpha f(x, y).$$
+
+1. Vérifier que $f_1(x, y) = \dfrac{x^3}{x^2 + y^2}$ et $f_2(x, y) = \dfrac{x^2 - y^2}{x^2 + y^2}$ sont homogènes sur $U$, de degrés à préciser. Que peut-on dire des lignes de niveau d’une fonction homogène de degré $0$, puis de degré $1$ ?
+2. Soit $f$ de classe $\mathcal{C}^1$ sur $U$, homogène de degré $\alpha$. En dérivant $t \mapsto f(tx, ty)$, établir la **relation d’Euler** : pour tout $(x, y) \in U$,
+   $$x\,\frac{\partial f}{\partial x}(x, y) + y\,\frac{\partial f}{\partial y}(x, y) = \alpha f(x, y).$$
+   La vérifier sur $f_1$.
+3. Réciproquement, soit $f$ de classe $\mathcal{C}^1$ sur $U$ vérifiant la relation d’Euler. Montrer que $f$ est homogène de degré $\alpha$. On pourra étudier, pour $(x, y) \in U$ fixé, la fonction $\varphi : t \mapsto t^{-\alpha}f(tx, ty)$ sur $\left]0\,;+\infty\right[$.
+4. Soit $f$ de classe $\mathcal{C}^1$ sur $U$, homogène de degré $\alpha$. Montrer que $\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ sont homogènes de degré $\alpha - 1$.
+5. Soit $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ tout entier, telle que $f(tx, ty) = t f(x, y)$ pour tout $(x, y) \in \mathbb{R}^2$ et tout $t \gt 0$. Montrer qu’il existe deux réels $a$ et $b$ tels que $f(x, y) = ax + by$ pour tout $(x, y)$. Application : la fonction $g$ égale à $f_1$ sur $U$ et telle que $g(0, 0) = 0$ est-elle de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux exemples et leurs lignes de niveau
+
+::: methode
+On remplace $(x, y)$ par $(tx, ty)$ et l’on met en facteur la puissance de $t$.
+:::
+
+::: etape Les degrés
+Pour $t \gt 0$ et $(x, y) \in U$ :
+$$
+\begin{aligned}
+f_1(tx, ty) &= \frac{t^3x^3}{t^2\big(x^2 + y^2\big)} \\
+&= t\,f_1(x, y)
+\end{aligned}
+$$
+$$f_2(tx, ty) = \frac{t^2\big(x^2 - y^2\big)}{t^2\big(x^2 + y^2\big)} = f_2(x, y)$$
+:::
+
+::: etape Les lignes de niveau
+- **Degré $0$** : $f(tx, ty) = f(x, y)$ ; $f$ est constante sur chaque demi-droite ouverte issue de l’origine. Ses lignes de niveau sont des réunions de telles demi-droites.
+- **Degré $1$** : si $f(x, y) = c$, alors $f(tx, ty) = tc$ ; la ligne de niveau $tc$ est l’image de la ligne de niveau $c$ par l’homothétie de centre $O$ et de rapport $t$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f_1$ est homogène de degré $1$ et $f_2$ de degré $0$. Les lignes de niveau d’une fonction homogène de degré $0$ sont faites de demi-droites issues de l’origine ; celles d’une fonction homogène de degré $1$ se déduisent les unes des autres par des homothéties de centre $O$.
+:::
+
+## Question 2 : La relation d’Euler
+
+::: methode
+À $(x, y)$ fixé, on dérive par rapport à $t$ les deux membres de $f(tx, ty) = t^\alpha f(x, y)$ : la règle de la chaîne s’applique au membre de gauche, puis on prend $t = 1$.
+:::
+
+::: etape Dérivation par rapport à $t$
+Fixons $(x, y) \in U$. Le chemin $t \mapsto (tx, ty)$ est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$, à valeurs dans $U$, de vitesse $(x, y)$. La règle de la chaîne donne
+$$
+\begin{aligned}
+&\frac{\mathrm{d}}{\mathrm{d}t}f(tx, ty) \\
+&= x\,\frac{\partial f}{\partial x}(tx, ty) + y\,\frac{\partial f}{\partial y}(tx, ty).
+\end{aligned}
+$$
+Le membre de droite a pour dérivée $\alpha\,t^{\alpha - 1}f(x, y)$.
+:::
+
+::: etape En $t = 1$
+Les deux dérivées sont égales pour tout $t \gt 0$ ; en $t = 1$, on obtient la relation d’Euler.
+:::
+
+::: etape Vérification sur $f_1$
+$$
+\begin{aligned}
+\frac{\partial f_1}{\partial x} &= \frac{3x^2\big(x^2 + y^2\big) - 2x^4}{\big(x^2 + y^2\big)^2} \\
+&= \frac{x^4 + 3x^2y^2}{\big(x^2 + y^2\big)^2}
+\end{aligned}
+$$
+$$\frac{\partial f_1}{\partial y} = \frac{-2x^3y}{\big(x^2 + y^2\big)^2}$$
+Donc
+$$
+\begin{aligned}
+&x\,\frac{\partial f_1}{\partial x} + y\,\frac{\partial f_1}{\partial y} \\
+&= \frac{x^5 + 3x^3y^2 - 2x^3y^2}{\big(x^2 + y^2\big)^2} \\
+&= \frac{x^3\big(x^2 + y^2\big)}{\big(x^2 + y^2\big)^2} = f_1(x, y).
+\end{aligned}
+$$
+:::
+
+::: resultat
+Si $f$ est homogène de degré $\alpha$ : $x\,\dfrac{\partial f}{\partial x} + y\,\dfrac{\partial f}{\partial y} = \alpha f$ sur $U$. Pour $f_1$, de degré $1$, on trouve bien $f_1$.
+:::
+
+::: attention Erreur fréquente
+Oublier les facteurs $x$ et $y$ en dérivant $t \mapsto f(tx, ty)$ : la vitesse du chemin $t \mapsto (tx, ty)$ est $(x, y)$, et les dérivées partielles se prennent au point $(tx, ty)$, pas au point $(x, y)$.
+:::
+
+::: retenir
+$x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} = \big\langle \nabla f(m), m \big\rangle$ est la dérivée de $f$ dans la direction radiale, multipliée par $\|m\|$ : pour une fonction homogène, elle est proportionnelle à $f$.
+:::
+
+## Question 3 : La réciproque
+
+::: methode
+Une fonction homogène vérifie $t^{-\alpha}f(tx, ty) = f(x, y)$ : on montre que $\varphi$ est constante en prouvant que sa dérivée est nulle, grâce à la relation d’Euler écrite au point $(tx, ty)$.
+:::
+
+::: etape La dérivée de $\varphi$
+$\varphi$ est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$ (produit et règle de la chaîne), et
+$$
+\begin{aligned}
+\varphi'(t) &= -\alpha\,t^{-\alpha - 1}f(tx, ty) \\
+&\quad + t^{-\alpha}\,x\,\frac{\partial f}{\partial x}(tx, ty) \\
+&\quad + t^{-\alpha}\,y\,\frac{\partial f}{\partial y}(tx, ty).
+\end{aligned}
+$$
+:::
+
+::: etape La relation d’Euler au point $(tx, ty)$
+Au point $(tx, ty)$ de $U$, la relation d’Euler s’écrit
+$$
+\begin{aligned}
+&tx\,\frac{\partial f}{\partial x}(tx, ty) + ty\,\frac{\partial f}{\partial y}(tx, ty) \\
+&= \alpha f(tx, ty).
+\end{aligned}
+$$
+En multipliant par $t^{-\alpha - 1}$, on voit que les deux derniers termes de $\varphi'(t)$ ont pour somme $\alpha\,t^{-\alpha - 1}f(tx, ty)$ : ils compensent exactement le premier terme, donc $\varphi'(t) = 0$.
+:::
+
+::: etape Conclusion
+$\varphi$ a une dérivée nulle sur l’intervalle $\left]0\,;+\infty\right[$ : elle est constante, égale à $\varphi(1) = f(x, y)$. Donc $f(tx, ty) = t^\alpha f(x, y)$.
+:::
+
+::: resultat
+Pour une fonction de classe $\mathcal{C}^1$ sur $U$ : $f$ est homogène de degré $\alpha$ si et seulement si elle vérifie la relation d’Euler.
+:::
+
+## Question 4 : Les dérivées partielles sont homogènes de degré $\alpha - 1$
+
+::: methode
+Cette fois, on fixe $t$ et l’on dérive l’identité $f(tx, ty) = t^\alpha f(x, y)$ par rapport à $x$ : le membre de gauche est une composée $(x, y) \mapsto f\big(\varphi(x, y), \psi(x, y)\big)$, avec $\varphi(x, y) = tx$ et $\psi(x, y) = ty$.
+:::
+
+::: etape Dérivation par rapport à $x$
+Par le théorème de dérivation des composées, avec $\frac{\partial \varphi}{\partial x} = t$ et $\frac{\partial \psi}{\partial x} = 0$ :
+$$t\,\frac{\partial f}{\partial x}(tx, ty) = t^\alpha\,\frac{\partial f}{\partial x}(x, y).$$
+En divisant par $t \gt 0$ : $\frac{\partial f}{\partial x}(tx, ty) = t^{\alpha - 1}\frac{\partial f}{\partial x}(x, y)$. De même par rapport à $y$.
+:::
+
+::: resultat
+$\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ sont homogènes de degré $\alpha - 1$.
+:::
+
+## Question 5 : Homogène de degré $1$ et de classe $\mathcal{C}^1$ jusqu’en l’origine
+
+::: methode
+D’après la question 4, les dérivées partielles sont homogènes de degré $0$ : constantes sur chaque demi-droite issue de l’origine. En faisant tendre $t$ vers $0$, la continuité en $(0, 0)$ les rend constantes partout. La relation d’Euler donne alors $f$.
+:::
+
+::: etape Les dérivées partielles sont constantes
+La restriction de $f$ à $U$ est de classe $\mathcal{C}^1$ et homogène de degré $1$. D’après la question 4, pour tout $(x, y) \in U$ et tout $t \gt 0$ :
+$$\frac{\partial f}{\partial x}(tx, ty) = \frac{\partial f}{\partial x}(x, y).$$
+Quand $t \to 0^+$, $(tx, ty) \to (0, 0)$ ; comme $\frac{\partial f}{\partial x}$ est continue en $(0, 0)$, le membre de gauche tend vers $a = \frac{\partial f}{\partial x}(0, 0)$. Le membre de droite ne dépend pas de $t$ : il vaut donc $a$. De même, $\frac{\partial f}{\partial y} = b = \frac{\partial f}{\partial y}(0, 0)$ sur $U$.
+:::
+
+::: etape La relation d’Euler conclut
+Avec $\alpha = 1$, pour tout $(x, y) \in U$ :
+$$
+\begin{aligned}
+f(x, y) &= x\,\frac{\partial f}{\partial x}(x, y) \\
+&\quad + y\,\frac{\partial f}{\partial y}(x, y) \\
+&= ax + by.
+\end{aligned}
+$$
+En l’origine, $f(0, 0) = f(t \cdot 0, t \cdot 0) = t f(0, 0)$ pour tout $t \gt 0$, donc $f(0, 0) = 0 = a \times 0 + b \times 0$.
+:::
+
+::: etape Application à $g$
+$g(tx, ty) = t\,g(x, y)$ pour tout $(x, y) \in \mathbb{R}^2$ et tout $t \gt 0$ (en l’origine, les deux membres sont nuls). La fonction $g$ est continue en $(0, 0)$, car $\frac{x^2}{x^2 + y^2} \le 1$ donne $|g(x, y)| \le |x|$. Ses dérivées partielles en $(0, 0)$ existent : pour $h \ne 0$,
+$$\frac{g(h, 0) - g(0, 0)}{h} = \frac{h^3}{h^2 \times h} = 1,$$
+et $g(0, k) = 0$ pour tout $k$, donc $\frac{\partial g}{\partial x}(0, 0) = 1$ et $\frac{\partial g}{\partial y}(0, 0) = 0$. Si $g$ était de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$, on aurait $g(x, y) = x$ partout ; or $g(1, 1) = \frac{1}{2} \ne 1$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Une fonction de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$ et homogène de degré $1$ est linéaire : $f(x, y) = ax + by$, avec $a = \frac{\partial f}{\partial x}(0, 0)$ et $b = \frac{\partial f}{\partial y}(0, 0)$. La fonction $g$, continue et possédant des dérivées partielles en $(0, 0)$, n’est pas de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+:::
+
+::: attention Erreur fréquente
+Croire que toute fonction homogène de degré $1$ est linéaire : il faut la classe $\mathcal{C}^1$ jusqu’en l’origine ; $g$ est homogène de degré $1$, continue, a des dérivées partielles en $(0, 0)$, et n’est pas linéaire.
+:::
+
+::: retenir
+Une fonction homogène de degré $1$ non linéaire, comme $g$, ou comme $\sqrt{x^2 + y^2}$ dont la surface est un cône, ne peut pas être de classe $\mathcal{C}^1$ en l’origine : sa surface y présente une « pointe » ou une « arête ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f_1$ est homogène de degré $1$, $f_2$ de degré $0$ ; degré $0$ : constante sur les demi-droites issues de $O$ ; degré $1$ : lignes de niveau homothétiques.
+2. Dériver $f(tx, ty) = t^\alpha f(x, y)$ en $t = 1$ : $x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} = \alpha f$ ; pour $f_1$ : $\frac{x^5 + x^3y^2}{(x^2 + y^2)^2} = f_1$.
+3. $\varphi'(t) = 0$, donc $f(tx, ty) = t^\alpha f(x, y)$.
+4. $t\,\frac{\partial f}{\partial x}(tx, ty) = t^\alpha\frac{\partial f}{\partial x}(x, y)$ : degré $\alpha - 1$.
+5. Dérivées partielles constantes ($t \to 0^+$), puis Euler : $f(x, y) = ax + by$. $g$ n’est pas $\mathcal{C}^1$ : sinon $g(x, y) = x$, or $g(1, 1) = \frac{1}{2}$.
+
+===
+
+=== Type concours - Coordonnées polaires : gradient, fonctions radiales et une équation sans solution
+Id: 5800
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $U = \mathbb{R}^2 \setminus \{(0, 0)\}$ et $f$ une fonction de classe $\mathcal{C}^1$ sur $U$. Pour $r \gt 0$ et $\theta \in \mathbb{R}$, on pose
+$$g(r, \theta) = f(r\cos\theta, r\sin\theta),$$
+puis $u_r = (\cos\theta, \sin\theta)$ et $u_\theta = (-\sin\theta, \cos\theta)$. On note $M = (r\cos\theta, r\sin\theta)$ ; on rappelle les formules du cours :
+$$\frac{\partial g}{\partial r} = \cos\theta\,\frac{\partial f}{\partial x} + \sin\theta\,\frac{\partial f}{\partial y}$$
+$$\frac{\partial g}{\partial \theta} = -r\sin\theta\,\frac{\partial f}{\partial x} + r\cos\theta\,\frac{\partial f}{\partial y}$$
+les dérivées partielles de $f$ étant prises au point $M$.
+
+1. Justifier que $g$ est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[ \times \mathbb{R}$ et $2\pi$-périodique par rapport à $\theta$. Exprimer $\dfrac{\partial f}{\partial x}(M)$ et $\dfrac{\partial f}{\partial y}(M)$ en fonction de $\dfrac{\partial g}{\partial r}(r, \theta)$ et $\dfrac{\partial g}{\partial \theta}(r, \theta)$. En déduire que
+   $$\nabla f(M) = \frac{\partial g}{\partial r}\,u_r + \frac{1}{r}\,\frac{\partial g}{\partial \theta}\,u_\theta,$$
+   puis calculer $\|\nabla f(M)\|^2$.
+2. Montrer qu’au point $M = (x, y)$ :
+   $$x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} = r\,\frac{\partial g}{\partial r}$$
+   $$x\,\frac{\partial f}{\partial y} - y\,\frac{\partial f}{\partial x} = \frac{\partial g}{\partial \theta}$$
+3. Montrer que $f$ vérifie $x\,\dfrac{\partial f}{\partial y} - y\,\dfrac{\partial f}{\partial x} = 0$ sur $U$ si et seulement si $f$ est **radiale** : il existe une fonction $h$ de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$ telle que $f(x, y) = h\big(\sqrt{x^2 + y^2}\big)$ pour tout $(x, y) \in U$.
+4. On considère l’équation $(E)$ : $x\,\dfrac{\partial f}{\partial y} - y\,\dfrac{\partial f}{\partial x} = x^2 + y^2$.
+   - a) Montrer que $(E)$ n’a aucune solution de classe $\mathcal{C}^1$ sur $U$.
+   - b) Soit $P = \{(x, y) \mid x \gt 0\}$. Vérifier que $F(x, y) = \big(x^2 + y^2\big)\operatorname{Arctan}\dfrac{y}{x}$ est solution de $(E)$ sur $P$, puis déterminer toutes les solutions de $(E)$ de classe $\mathcal{C}^1$ sur $P$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le gradient dans la base polaire
+
+::: methode
+Les formules du cours disent que $\dfrac{\partial g}{\partial r}$ et $\dfrac{1}{r}\dfrac{\partial g}{\partial \theta}$ sont les produits scalaires de $\nabla f(M)$ avec $u_r$ et $u_\theta$. Comme $(u_r, u_\theta)$ est une base orthonormée de $\mathbb{R}^2$, un vecteur s’écrit à l’aide de ses produits scalaires avec les vecteurs de la base (chapitre « Espaces préhilbertiens réels »).
+:::
+
+::: etape Classe $\mathcal{C}^1$ et périodicité
+Les fonctions $(r, \theta) \mapsto r\cos\theta$ et $(r, \theta) \mapsto r\sin\theta$ sont de classe $\mathcal{C}^1$, et le point $M$ est dans $U$ puisque $\|M\| = r \gt 0$ : par le théorème de composition, $g$ est de classe $\mathcal{C}^1$ sur l’ouvert $\left]0\,;+\infty\right[ \times \mathbb{R}$. Comme $\cos$ et $\sin$ sont $2\pi$-périodiques, $g(r, \theta + 2\pi) = g(r, \theta)$.
+:::
+
+::: etape Les produits scalaires
+Notons $A = \frac{\partial f}{\partial x}(M)$ et $B = \frac{\partial f}{\partial y}(M)$, de sorte que $\nabla f(M) = (A, B)$. Les formules du cours s’écrivent
+$$
+\begin{aligned}
+\frac{\partial g}{\partial r} &= A\cos\theta + B\sin\theta \\
+&= \big\langle \nabla f(M), u_r \big\rangle
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\frac{1}{r}\,\frac{\partial g}{\partial \theta} &= -A\sin\theta + B\cos\theta \\
+&= \big\langle \nabla f(M), u_\theta \big\rangle
+\end{aligned}
+$$
+:::
+
+::: etape La décomposition
+$(u_r, u_\theta)$ est une base orthonormée : $\|u_r\| = \|u_\theta\| = 1$ et $\langle u_r, u_\theta \rangle = 0$. Donc
+$$
+\begin{aligned}
+\nabla f(M) &= \big\langle \nabla f(M), u_r \big\rangle\,u_r \\
+&\quad + \big\langle \nabla f(M), u_\theta \big\rangle\,u_\theta \\
+&= \frac{\partial g}{\partial r}\,u_r + \frac{1}{r}\,\frac{\partial g}{\partial \theta}\,u_\theta.
+\end{aligned}
+$$
+En lisant les coordonnées :
+$$\frac{\partial f}{\partial x}(M) = \cos\theta\,\frac{\partial g}{\partial r} - \frac{\sin\theta}{r}\,\frac{\partial g}{\partial \theta}$$
+$$\frac{\partial f}{\partial y}(M) = \sin\theta\,\frac{\partial g}{\partial r} + \frac{\cos\theta}{r}\,\frac{\partial g}{\partial \theta}$$
+:::
+
+::: etape La norme
+Par le théorème de Pythagore dans la base orthonormée $(u_r, u_\theta)$ :
+$$
+\begin{aligned}
+&\|\nabla f(M)\|^2 \\
+&= \left(\frac{\partial g}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial g}{\partial \theta}\right)^2.
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$\nabla f(M) = \frac{\partial g}{\partial r}\,u_r + \frac{1}{r}\,\frac{\partial g}{\partial \theta}\,u_\theta$$
+$$
+\begin{aligned}
+&\|\nabla f(M)\|^2 \\
+&= \left(\frac{\partial g}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial g}{\partial \theta}\right)^2
+\end{aligned}
+$$
+:::
+
+::: retenir
+On aurait aussi pu résoudre le système de deux équations d’inconnues $A$ et $B$ ; l’orthonormalité de $(u_r, u_\theta)$ donne la solution sans calcul.
+:::
+
+## Question 2 : Deux combinaisons remarquables
+
+::: methode
+On écrit les deux combinaisons comme des produits scalaires : $(x, y) = r\,u_r$ et $(-y, x) = r\,u_\theta$.
+:::
+
+::: etape La combinaison radiale
+$$
+\begin{aligned}
+&x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} \\
+&= \big\langle \nabla f(M), (x, y) \big\rangle \\
+&= r\,\big\langle \nabla f(M), u_r \big\rangle = r\,\frac{\partial g}{\partial r}
+\end{aligned}
+$$
+:::
+
+::: etape La combinaison angulaire
+$$
+\begin{aligned}
+&x\,\frac{\partial f}{\partial y} - y\,\frac{\partial f}{\partial x} \\
+&= \big\langle \nabla f(M), (-y, x) \big\rangle \\
+&= r\,\big\langle \nabla f(M), u_\theta \big\rangle = \frac{\partial g}{\partial \theta}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Au point $M$ :
+$$x\,\frac{\partial f}{\partial x} + y\,\frac{\partial f}{\partial y} = r\,\frac{\partial g}{\partial r}$$
+$$x\,\frac{\partial f}{\partial y} - y\,\frac{\partial f}{\partial x} = \frac{\partial g}{\partial \theta}$$
+:::
+
+## Question 3 : Les fonctions radiales
+
+::: methode
+D’après la question 2, l’équation s’écrit $\dfrac{\partial g}{\partial \theta} = 0$ : à $r$ fixé, $\theta \mapsto g(r, \theta)$ a une dérivée nulle sur l’intervalle $\mathbb{R}$.
+:::
+
+::: etape Si $f$ est radiale
+Si $f(x, y) = h(\rho)$ avec $\rho = \sqrt{x^2 + y^2}$, alors $\frac{\partial f}{\partial x} = h'(\rho)\frac{x}{\rho}$ et $\frac{\partial f}{\partial y} = h'(\rho)\frac{y}{\rho}$, donc
+$$
+\begin{aligned}
+&x\,\frac{\partial f}{\partial y} - y\,\frac{\partial f}{\partial x} \\
+&= \frac{h'(\rho)}{\rho}\,(xy - yx) = 0.
+\end{aligned}
+$$
+:::
+
+::: etape Si $f$ vérifie l’équation
+Alors $\frac{\partial g}{\partial \theta}(r, \theta) = 0$ pour tout $r \gt 0$ et tout $\theta$. À $r$ fixé, la fonction $\theta \mapsto g(r, \theta)$ est constante sur $\mathbb{R}$ : $g(r, \theta) = g(r, 0) = f(r, 0)$. Posons $h(r) = f(r, 0)$, de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$ comme fonction partielle de $f$. Tout point $(x, y)$ de $U$ s’écrit $(r\cos\theta, r\sin\theta)$ avec $r = \sqrt{x^2 + y^2}$, donc $f(x, y) = g(r, \theta) = h\big(\sqrt{x^2 + y^2}\big)$.
+:::
+
+::: resultat
+$x\,\dfrac{\partial f}{\partial y} - y\,\dfrac{\partial f}{\partial x} = 0$ sur $U$ si et seulement si $f(x, y) = h\big(\sqrt{x^2 + y^2}\big)$ avec $h$ de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$.
+:::
+
+::: retenir
+Une fonction radiale est constante sur chaque cercle de centre $O$ : son gradient est radial, et sa dérivée dans la direction $u_\theta$, tangente aux cercles, est nulle.
+:::
+
+## Question 4 : Une équation sans solution sur $U$, mais pas sur $P$
+
+::: methode
+En polaires, $(E)$ devient $\dfrac{\partial g}{\partial \theta} = r^2$ : on intègre en $\theta$ et l’on confronte le résultat à la périodicité de $g$. Sur $P$, l’angle varie dans un intervalle de longueur $\pi$, et la périodicité ne joue plus.
+:::
+
+::: etape a) L’équation en polaires
+Si $f$ est solution de $(E)$ sur $U$, la question 2 et $x^2 + y^2 = r^2$ donnent $\frac{\partial g}{\partial \theta}(r, \theta) = r^2$. À $r$ fixé, la fonction $\theta \mapsto g(r, \theta) - r^2\theta$ a une dérivée nulle sur $\mathbb{R}$, donc
+$$g(r, \theta) = r^2\theta + g(r, 0).$$
+:::
+
+::: etape a) La contradiction
+En $\theta = 2\pi$ : $g(r, 2\pi) = 2\pi r^2 + g(r, 0) \ne g(r, 0)$, puisque $r \gt 0$. Or $g(r, 2\pi) = f(r, 0) = g(r, 0)$ : c’est le même point du plan. Contradiction.
+:::
+
+[IMAGE_2]
+
+::: etape b) $F$ est solution sur $P$
+Sur $P$, avec la dérivée de $\operatorname{Arctan}$ :
+$$
+\begin{aligned}
+\frac{\partial}{\partial x}\operatorname{Arctan}\frac{y}{x} &= \frac{-y/x^2}{1 + y^2/x^2} \\
+&= \frac{-y}{x^2 + y^2}
+\end{aligned}
+$$
+$$\frac{\partial}{\partial y}\operatorname{Arctan}\frac{y}{x} = \frac{x}{x^2 + y^2}$$
+En notant $\Theta = \operatorname{Arctan}\dfrac{y}{x}$, la dérivée d’un produit donne :
+$$\frac{\partial F}{\partial x} = 2x\,\Theta - y$$
+$$\frac{\partial F}{\partial y} = 2y\,\Theta + x$$
+donc
+$$
+\begin{aligned}
+&x\,\frac{\partial F}{\partial y} - y\,\frac{\partial F}{\partial x} \\
+&= 2xy\,\Theta + x^2 - 2xy\,\Theta + y^2 \\
+&= x^2 + y^2.
+\end{aligned}
+$$
+:::
+
+::: etape b) Toutes les solutions sur $P$
+Par linéarité, $f$ est solution de $(E)$ sur $P$ si et seulement si $H = f - F$ vérifie, sur $P$ :
+$$x\,\frac{\partial H}{\partial y} - y\,\frac{\partial H}{\partial x} = 0.$$
+Les points de $P$ s’écrivent $(r\cos\theta, r\sin\theta)$ avec $r \gt 0$ et $\theta \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$. Posons $G(r, \theta) = H(r\cos\theta, r\sin\theta)$ sur l’ouvert $\left]0\,;+\infty\right[ \times \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ : la question 2 donne $\dfrac{\partial G}{\partial \theta} = 0$. À $r$ fixé, sur l’**intervalle** $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, $G(r, \theta) = G(r, 0) = k(r)$, avec $k(r) = H(r, 0)$ de classe $\mathcal{C}^1$. Donc $H(x, y) = k\big(\sqrt{x^2 + y^2}\big)$. Réciproquement, une telle fonction convient, comme à la question 3.
+:::
+
+::: resultat
+a) $(E)$ n’a pas de solution sur $U$, car $g(r, \theta) = r^2\theta + g(r, 0)$ n’est pas $2\pi$-périodique.
+
+b) Sur $P$, les solutions sont les fonctions
+$$
+\begin{aligned}
+f(x, y) &= \big(x^2 + y^2\big)\operatorname{Arctan}\frac{y}{x} \\
+&\quad + k\big(\sqrt{x^2 + y^2}\big),
+\end{aligned}
+$$
+où $k$ est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$.
+:::
+
+::: attention
+L’obstacle sur $U$ n’est pas un problème de calcul : quand on fait le tour de l’origine, l’angle augmente de $2\pi$. Il n’existe aucune « fonction angle » continue sur $U$ tout entier, alors que sur le demi-plan $P$, la fonction $\operatorname{Arctan}\frac{y}{x}$ en est une.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\nabla f(M) = \frac{\partial g}{\partial r}u_r + \frac{1}{r}\frac{\partial g}{\partial \theta}u_\theta$ ; $\frac{\partial f}{\partial x} = \cos\theta\,\frac{\partial g}{\partial r} - \frac{\sin\theta}{r}\frac{\partial g}{\partial \theta}$, $\frac{\partial f}{\partial y} = \sin\theta\,\frac{\partial g}{\partial r} + \frac{\cos\theta}{r}\frac{\partial g}{\partial \theta}$ ; $\|\nabla f\|^2 = \left(\frac{\partial g}{\partial r}\right)^2 + \frac{1}{r^2}\left(\frac{\partial g}{\partial \theta}\right)^2$.
+2. $(x, y) = r\,u_r$ et $(-y, x) = r\,u_\theta$ donnent $r\,\frac{\partial g}{\partial r}$ et $\frac{\partial g}{\partial \theta}$.
+3. $\frac{\partial g}{\partial \theta} = 0 \iff g(r, \theta) = h(r) \iff f$ radiale.
+4. a) $g(r, \theta) = r^2\theta + g(r, 0)$ contredit la $2\pi$-périodicité. b) $f = \big(x^2 + y^2\big)\operatorname{Arctan}\frac{y}{x} + k\big(\sqrt{x^2 + y^2}\big)$.
+
+===
+
+=== Type concours - Le point de Fermat : minimiser la somme des distances à trois points
+Id: 5801
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On munit $\mathbb{R}^2$ de sa norme euclidienne. Soient $A$, $B$, $C$ trois points non alignés. Pour tout point $M$ du plan, on pose
+$$f(M) = MA + MB + MC,$$
+où $MA = \|M - A\|$. On cherche le point $M$ qui rend $f$ minimale : où relier trois villes par un réseau de routes de longueur totale minimale ? La question a été posée par Fermat à Torricelli au XVIIᵉ siècle.
+
+[IMAGE_1]
+
+1. Pour un point $P$ fixé, on pose $d_P(M) = \|M - P\|$. Montrer que $d_P$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2 \setminus \{P\}$, de gradient
+   $$\nabla d_P(M) = \frac{M - P}{\|M - P\|}.$$
+   Quelle est la norme de ce vecteur ?
+2. Justifier que $f$ est de classe $\mathcal{C}^1$ sur $U = \mathbb{R}^2 \setminus \{A, B, C\}$, et qu’un point $M$ de $U$ est un point critique de $f$ si et seulement si $u_A + u_B + u_C = 0$, où $u_P = \dfrac{M - P}{\|M - P\|}$.
+3. Soient $u$, $v$, $w$ trois vecteurs unitaires tels que $u + v + w = 0$. Montrer que $\langle u, v \rangle = \langle v, w \rangle = \langle w, u \rangle = -\frac{1}{2}$. En déduire qu’en un point critique $M$, les angles $\widehat{AMB}$, $\widehat{BMC}$ et $\widehat{CMA}$ mesurent $\frac{2\pi}{3}$.
+4. Soit $F \in U$ un point critique de $f$. On note $e_P = \dfrac{F - P}{\|F - P\|}$ pour $P \in \{A, B, C\}$ et, pour tout point $M$ :
+   $$S(M) = \sum_{P \in \{A, B, C\}} \langle M - P, e_P \rangle.$$
+   - a) Montrer que $f(M) \ge S(M)$ pour tout point $M$.
+   - b) En déduire que $f(M) \ge f(F)$ pour tout $M$, puis que $F$ est le seul point où $f$ atteint son minimum.
+5. On prend $A = (-1, 0)$, $B = (1, 0)$ et $C = (0, 2)$. Vérifier que $F = \left(0, \frac{1}{\sqrt{3}}\right)$ est un point critique de $f$, et calculer le minimum de $f$. Soit $C' = \big(0, -\sqrt{3}\big)$ : vérifier que le triangle $ABC'$ est équilatéral, que $F \in [CC']$ et que $f(F) = CC'$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le gradient d’une distance
+
+::: methode
+$d_P$ est la racine carrée d’une fonction polynomiale, strictement positive hors de $P$ : on applique la règle de composition sur l’ouvert $\mathbb{R}^2 \setminus \{P\}$, puis on dérive.
+:::
+
+::: etape Classe $\mathcal{C}^1$
+Notons $P = (p_1, p_2)$. Alors $d_P(x, y) = \sqrt{q(x, y)}$, avec $q(x, y) = (x - p_1)^2 + (y - p_2)^2$ polynomiale et strictement positive sur l’ouvert $\mathbb{R}^2 \setminus \{P\}$. Comme la racine carrée est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$, $d_P$ est de classe $\mathcal{C}^1$ sur cet ouvert.
+:::
+
+::: etape Le gradient
+$$\frac{\partial d_P}{\partial x} = \frac{2(x - p_1)}{2\sqrt{q}} = \frac{x - p_1}{d_P}$$
+$$\frac{\partial d_P}{\partial y} = \frac{y - p_2}{d_P}$$
+Donc $\nabla d_P(M) = \dfrac{M - P}{\|M - P\|}$, de norme $1$.
+:::
+
+::: resultat
+$d_P$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2 \setminus \{P\}$, et $\nabla d_P(M) = \dfrac{M - P}{\|M - P\|}$ est le vecteur **unitaire** dirigé de $P$ vers $M$.
+:::
+
+::: retenir
+La distance à $P$ croît le plus vite quand on s’éloigne de $P$ en ligne droite, avec une pente égale à $1$ ; ses lignes de niveau sont les cercles de centre $P$, bien orthogonaux à ce gradient radial.
+:::
+
+## Question 2 : Les points critiques de $f$
+
+::: methode
+$f$ est la somme des trois fonctions $d_A$, $d_B$, $d_C$, et le gradient d’une somme est la somme des gradients.
+:::
+
+::: etape Classe $\mathcal{C}^1$
+$U$ est l’intersection des trois ouverts $\mathbb{R}^2 \setminus \{A\}$, $\mathbb{R}^2 \setminus \{B\}$ et $\mathbb{R}^2 \setminus \{C\}$ : c’est un ouvert. Sur $U$, les trois fonctions $d_A$, $d_B$, $d_C$ sont de classe $\mathcal{C}^1$, donc leur somme $f$ aussi.
+:::
+
+::: etape Le gradient
+D’après la question 1, pour $M \in U$ :
+$$\nabla f(M) = u_A + u_B + u_C.$$
+:::
+
+::: resultat
+$f$ est de classe $\mathcal{C}^1$ sur $U$, et $M \in U$ est un point critique si et seulement si $u_A + u_B + u_C = 0$ : les trois vecteurs unitaires dirigés de $A$, $B$, $C$ vers $M$ s’équilibrent.
+:::
+
+## Question 3 : Trois vecteurs unitaires de somme nulle
+
+::: methode
+On calcule $\|u + v\|^2$ de deux façons : par l’identité remarquable, et en remarquant que $u + v = -w$ est unitaire.
+:::
+
+::: etape Le produit scalaire
+$u + v = -w$, donc $\|u + v\|^2 = \|w\|^2 = 1$. Par ailleurs
+$$
+\begin{aligned}
+\|u + v\|^2 &= \|u\|^2 + \|v\|^2 + 2\langle u, v \rangle \\
+&= 2 + 2\langle u, v \rangle.
+\end{aligned}
+$$
+Donc $\langle u, v \rangle = -\frac{1}{2}$ ; de même pour les deux autres couples, par symétrie des rôles.
+:::
+
+::: etape Les angles en un point critique
+L’angle de deux vecteurs unitaires de produit scalaire $-\frac{1}{2}$ mesure $\frac{2\pi}{3}$. En un point critique $M$, on applique ce résultat à $u_A$, $u_B$, $u_C$. L’angle $\widehat{AMB}$ est celui des vecteurs $A - M = -\|M - A\|\,u_A$ et $B - M = -\|M - B\|\,u_B$, c’est-à-dire celui de $-u_A$ et $-u_B$, qui est le même que celui de $u_A$ et $u_B$, puisque $\langle -u_A, -u_B \rangle = \langle u_A, u_B \rangle$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\langle u, v \rangle = \langle v, w \rangle = \langle w, u \rangle = -\frac{1}{2}$. En un point critique, les trois côtés du triangle sont vus sous des angles de $\frac{2\pi}{3}$, soit $120^\circ$.
+:::
+
+::: attention Erreur fréquente
+Prendre l’angle $\widehat{AMB}$ comme celui de $u_A$ et $-u_B$ : $u_A$ va de $A$ vers $M$ ; l’angle $\widehat{AMB}$ est celui de $-u_A$ et $-u_B$, qui est aussi celui de $u_A$ et $u_B$.
+:::
+
+## Question 4 : Un point critique est le minimum
+
+::: methode
+Chaque distance $\|M - P\|$ majore la projection de $M - P$ sur le vecteur unitaire $e_P$ : c’est Cauchy-Schwarz. La somme des projections ne dépend pas de $M$, car $e_A + e_B + e_C = \nabla f(F) = 0$ : elle vaut donc sa valeur en $F$, qui est $f(F)$.
+:::
+
+::: etape a) Trois inégalités de Cauchy-Schwarz
+Pour $P \in \{A, B, C\}$, comme $\|e_P\| = 1$ :
+$$
+\begin{aligned}
+\langle M - P, e_P \rangle &\le \|M - P\|\,\|e_P\| \\
+&= \|M - P\|.
+\end{aligned}
+$$
+En additionnant les trois inégalités, on obtient $f(M) \ge S(M)$.
+:::
+
+::: etape b) La minoration ne dépend pas de $M$
+Par linéarité :
+$$
+\begin{aligned}
+S(M) &= \langle M, e_A + e_B + e_C \rangle \\
+&\quad - \langle A, e_A \rangle - \langle B, e_B \rangle \\
+&\quad - \langle C, e_C \rangle.
+\end{aligned}
+$$
+Comme $F$ est critique, $e_A + e_B + e_C = 0$ : $S(M)$ est une constante. En $M = F$, comme $e_P$ est le vecteur unitaire de $F - P$, on a $\langle F - P, e_P \rangle = \|F - P\|$, donc $S(F) = f(F)$. Ainsi $f(M) \ge S(M) = f(F)$ pour tout $M$.
+:::
+
+::: etape b) Le minimum n’est atteint qu’en $F$
+Si $f(M) = f(F)$, les trois inégalités de Cauchy-Schwarz sont des égalités : pour chaque $P$, $\langle M - P, e_P \rangle = \|M - P\|$, ce qui équivaut à $M - P = \lambda_P\,e_P$ avec $\lambda_P \ge 0$. Le point $M$ est donc sur la demi-droite $[AF)$, issue de $A$ et passant par $F$, et sur la demi-droite $[BF)$. Si l’on avait $M \ne F$, les droites $(AF)$ et $(BF)$ passeraient toutes deux par $M$ et $F$, donc seraient égales : $A$, $F$, $B$ seraient alignés et l’angle $\widehat{AFB}$ vaudrait $0$ ou $\pi$, et non $\frac{2\pi}{3}$. Donc $M = F$.
+:::
+
+::: resultat
+Pour tout point $M$, $f(M) \ge f(F)$, avec égalité seulement si $M = F$ : le point critique $F$ est l’unique point où $f$ atteint son minimum.
+:::
+
+::: attention Erreur fréquente
+S’arrêter au point critique : un point critique n’est qu’un candidat ; sans l’inégalité de Cauchy-Schwarz, rien ne dit que $F$ est un minimum, encore moins le minimum global.
+:::
+
+::: retenir
+Un point critique n’est d’ordinaire qu’un candidat. Ici, une inégalité géométrique (Cauchy-Schwarz) prouve qu’il est le minimum global ; l’étude au voisinage ne suffirait pas à le dire.
+:::
+
+## Question 5 : Un exemple, et la construction du point $F$
+
+::: methode
+On calcule les trois vecteurs unitaires en $F$ et l’on vérifie que leur somme est nulle ; la question 4 donne alors le minimum, $f(F)$.
+:::
+
+::: etape $F$ est critique
+$F \notin \{A, B, C\}$, donc $F \in U$.
+- $F - A = \left(1, \frac{1}{\sqrt{3}}\right)$, de norme $\sqrt{1 + \frac{1}{3}} = \frac{2}{\sqrt{3}}$ : $u_A = \left(\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$.
+- Par symétrie, $u_B = \left(-\frac{\sqrt{3}}{2}, \frac{1}{2}\right)$.
+- $F - C = \left(0, \frac{1}{\sqrt{3}} - 2\right)$, de norme $2 - \frac{1}{\sqrt{3}}$ : $u_C = (0, -1)$.
+
+La somme vaut $\left(0, \frac{1}{2} + \frac{1}{2} - 1\right) = (0, 0)$.
+:::
+
+::: etape Le minimum
+$$
+\begin{aligned}
+f(F) &= 2 \times \frac{2}{\sqrt{3}} + 2 - \frac{1}{\sqrt{3}} \\
+&= \frac{3}{\sqrt{3}} + 2 = 2 + \sqrt{3} \approx 3{,}73.
+\end{aligned}
+$$
+:::
+
+::: etape Le triangle équilatéral $ABC'$
+$AB = 2$, et $AC' = BC' = \sqrt{1 + 3} = 2$ : le triangle $ABC'$ est équilatéral, construit sur $[AB]$ à l’extérieur du triangle $ABC$. Les points $C' = \big(0, -\sqrt{3}\big)$, $F$ et $C = (0, 2)$ sont sur l’axe des ordonnées, avec $-\sqrt{3} \lt \frac{1}{\sqrt{3}} \lt 2$ : $F \in [CC']$, et $CC' = 2 + \sqrt{3} = f(F)$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$F = \left(0, \frac{1}{\sqrt{3}}\right)$ est critique, et le minimum de $f$ vaut $2 + \sqrt{3}$. Le point $F$ est sur le segment $[CC']$, et la longueur minimale du réseau est $CC'$.
+:::
+
+::: remarque
+Ce résultat suppose qu’il existe un point critique : c’est le cas dès que tous les angles du triangle sont strictement inférieurs à $\frac{2\pi}{3}$. Si un angle vaut $\frac{2\pi}{3}$ ou plus, $f$ n’a pas de point critique dans $U$, et le minimum est atteint au sommet de cet angle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $d_P = \sqrt{(x - p_1)^2 + (y - p_2)^2}$ est $\mathcal{C}^1$ hors de $P$, et $\nabla d_P(M) = \frac{M - P}{\|M - P\|}$, de norme $1$.
+2. $\nabla f(M) = u_A + u_B + u_C$ : $M$ est critique si et seulement si cette somme est nulle.
+3. $1 = \|u + v\|^2 = 2 + 2\langle u, v \rangle$ : $\langle u, v \rangle = -\frac{1}{2}$ ; angles de $\frac{2\pi}{3}$.
+4. a) Cauchy-Schwarz : $\langle M - P, e_P \rangle \le \|M - P\|$. b) La somme vaut $f(F)$ pour tout $M$, car $e_A + e_B + e_C = 0$ ; égalité seulement en $F$.
+5. $u_A + u_B + u_C = 0$ en $F$ ; minimum $2 + \sqrt{3} = CC'$, avec $F \in [CC']$.

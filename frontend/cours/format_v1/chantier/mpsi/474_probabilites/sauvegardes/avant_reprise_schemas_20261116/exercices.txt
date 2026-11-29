@@ -1,0 +1,2272 @@
+=== Découverte - Univers et variables aléatoires : deux dés à quatre faces
+Id: 5742
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On lance deux dés équilibrés à quatre faces, numérotées de $1$ à $4$ : un dé rouge et un dé bleu. On note $X_1$ le résultat du dé rouge, $X_2$ celui du dé bleu, $S = X_1 + X_2$ et $D = X_1 - X_2$. On modélise l’expérience par l’univers $\Omega = \{1, 2, 3, 4\}^2$, muni de la probabilité uniforme : l’issue $(a, b)$ signifie que le dé rouge donne $a$ et le dé bleu $b$, de sorte que $X_1(a, b) = a$ et $X_2(a, b) = b$.
+
+[IMAGE_1]
+
+1. Écrire à l’aide des variables $X_1$, $X_2$, $S$ les événements $A$ « la somme vaut $5$ », $B$ « les deux dés donnent le même résultat » et $C$ « au moins un des deux dés donne $4$ ». Décrire $A$ et $B$ comme des parties de $\Omega$, puis calculer $P(A)$, $P(B)$ et $P(C)$.
+2. Les événements $A$ et $B$ sont-ils incompatibles ? Calculer $P(A \cup B)$, $P(A \cap C)$ et $P(C \setminus A)$.
+3. Déterminer la loi de $S$. Les événements $(S \le 4)$, $(S = 5)$, $(S \ge 6)$ forment-ils un système complet d’événements ? Et les événements $(X_1 = 1)$, $(X_2 = 1)$, $(S \ge 5)$ ?
+4. Soit $\varphi$ une bijection de $\Omega$ sur $\Omega$.
+   - a) Montrer que le couple $\varphi(X_1, X_2)$ a la même loi que le couple $(X_1, X_2)$.
+   - b) Avec $\varphi(a, b) = (a, 5 - b)$, montrer que $D + 5$ a la même loi que $S$, puis en déduire la loi de $D$ sans nouveau calcul.
+   - c) Avec $\varphi(a, b) = (5 - a, 5 - b)$, montrer que $10 - S$ a la même loi que $S$. Que signifie cette propriété pour le diagramme en bâtons de la loi de $S$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Événements et probabilités
+
+::: methode
+Chaque phrase de l’énoncé devient un événement écrit avec les variables. Comme la probabilité est uniforme sur $\Omega$, qui a $16$ issues, il suffit ensuite de compter les issues : $P(E) = \dfrac{|E|}{16}$. Pour « au moins un », on passe à l’événement contraire.
+:::
+
+::: etape Traduction
+- $A = (S = 5)$ ;
+- $B = (X_1 = X_2)$ ;
+- $C = (X_1 = 4) \cup (X_2 = 4)$.
+:::
+
+::: etape Description
+$$A = \{(1, 4), (2, 3), (3, 2), (4, 1)\},$$
+$$B = \{(1, 1), (2, 2), (3, 3), (4, 4)\}.$$
+:::
+
+::: etape Probabilités
+On a $|\Omega| = 4^2 = 16$, donc $P(A) = \dfrac{4}{16} = \dfrac{1}{4}$ et $P(B) = \dfrac{1}{4}$. Le contraire de $C$ est « aucun dé ne donne $4$ », c’est-à-dire $(X_1 \le 3) \cap (X_2 \le 3) = \{1, 2, 3\}^2$, qui a $9$ issues. Donc
+$$P(C) = 1 - \frac{9}{16} = \frac{7}{16}.$$
+:::
+
+::: resultat
+$P(A) = \dfrac{1}{4}$, $P(B) = \dfrac{1}{4}$ et $P(C) = \dfrac{7}{16}$.
+:::
+
+::: attention
+Écrire $P(C) = P(X_1 = 4) + P(X_2 = 4) = \dfrac{1}{2}$ est faux : les deux événements ne sont pas incompatibles, et l’issue $(4, 4)$ est comptée deux fois. La formule de la réunion corrige : $\dfrac{1}{4} + \dfrac{1}{4} - \dfrac{1}{16} = \dfrac{7}{16}$.
+:::
+
+## Question 2 : Incompatibilité, réunion, intersection, différence
+
+::: methode
+Deux événements sont incompatibles si aucune issue ne les réalise tous les deux. On applique ensuite les règles de calcul : additivité pour une réunion d’événements incompatibles, formule de la différence $P(C \setminus A) = P(C) - P(C \cap A)$.
+:::
+
+::: etape $A$ et $B$
+Une issue $(a, b)$ de $A \cap B$ vérifierait $a + b = 5$ et $a = b$, donc $2a = 5$ : c’est impossible pour un entier $a$. Ainsi $A \cap B = \varnothing$ : $A$ et $B$ sont incompatibles, et
+$$P(A \cup B) = P(A) + P(B) = \frac{1}{2}.$$
+:::
+
+::: etape $A \cap C$
+Les issues de $A$ qui comportent un $4$ sont $(1, 4)$ et $(4, 1)$ : $P(A \cap C) = \dfrac{2}{16} = \dfrac{1}{8}$.
+:::
+
+::: etape $C \setminus A$
+$$
+\begin{aligned}
+P(C \setminus A) &= P(C) - P(C \cap A) \\
+&= \frac{7}{16} - \frac{2}{16} = \frac{5}{16}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$A$ et $B$ sont incompatibles ; $P(A \cup B) = \dfrac{1}{2}$, $P(A \cap C) = \dfrac{1}{8}$ et $P(C \setminus A) = \dfrac{5}{16}$.
+:::
+
+## Question 3 : La loi de $S$
+
+::: methode
+Donner la loi de $S$, c’est donner l’ensemble $S(\Omega)$ de ses valeurs et les probabilités $P(S = s)$. On compte les issues de chaque événement $(S = s)$ : ce sont les « diagonales » de la grille. Un système complet doit être formé d’événements deux à deux incompatibles dont la réunion est $\Omega$.
+:::
+
+::: etape Les valeurs et leurs probabilités
+$S$ prend les valeurs $2, 3, \dots, 8$. Pour $2 \le s \le 5$, les issues de $(S = s)$ sont les $(a, s - a)$ avec $1 \le a \le s - 1$ : il y en a $s - 1$. Pour $5 \le s \le 8$, ce sont les $(a, s - a)$ avec $s - 4 \le a \le 4$ : il y en a $9 - s$. Dans les deux cas, il y en a $4 - |s - 5|$, d’où
+$$P(S = s) = \frac{4 - |s - 5|}{16}.$$
+
+| $s$ | $P(S = s)$ |
+|---|---|
+| $2$ ou $8$ | $\dfrac{1}{16}$ |
+| $3$ ou $7$ | $\dfrac{2}{16}$ |
+| $4$ ou $6$ | $\dfrac{3}{16}$ |
+| $5$ | $\dfrac{4}{16}$ |
+
+Contrôle : $\dfrac{1 + 2 + 3 + 4 + 3 + 2 + 1}{16} = 1$.
+:::
+
+::: etape Les systèmes complets
+- Toute issue vérifie une et une seule des conditions $S \le 4$, $S = 5$, $S \ge 6$ : la famille $\big((S \le 4), (S = 5), (S \ge 6)\big)$ est un système complet. Contrôle : $\dfrac{6}{16} + \dfrac{4}{16} + \dfrac{6}{16} = 1$.
+- L’issue $(1, 1)$ réalise à la fois $(X_1 = 1)$ et $(X_2 = 1)$ : ces événements ne sont pas incompatibles. De plus, l’issue $(2, 2)$ n’en réalise aucun des trois. Ce n’est donc pas un système complet.
+:::
+
+::: resultat
+$P(S = s) = \dfrac{4 - |s - 5|}{16}$ pour $2 \le s \le 8$. La première famille est un système complet, la seconde non.
+:::
+
+## Question 4 : Bijections de $\Omega$ et égalités de lois
+
+::: methode
+Sous la probabilité uniforme, une bijection de $\Omega$ envoie chaque issue sur une issue de même probabilité : le couple transformé a la même loi. Ensuite, la propriété « si $X \sim Y$, alors $f(X) \sim f(Y)$ » transporte cette égalité à toute fonction du couple, sans aucun calcul.
+:::
+
+::: etape a) Le couple transformé
+Le couple $(X_1, X_2)$ associe à chaque issue $\omega = (a, b)$ le couple $(a, b)$ lui-même : $(X_1, X_2)(\omega) = \omega$. Donc, pour tout $c \in \Omega$, $P\big((X_1, X_2) = c\big) = P(\{c\}) = \dfrac{1}{16}$. Notons $Y = \varphi(X_1, X_2)$. Comme $\varphi$ est bijective, pour tout $c \in \Omega$,
+$$\big(Y = c\big) = \big((X_1, X_2) = \varphi^{-1}(c)\big),$$
+qui a la probabilité $\dfrac{1}{16}$. Les deux couples prennent leurs valeurs dans $\Omega$, chacune avec la probabilité $\dfrac{1}{16}$ : ils ont la même loi.
+:::
+
+::: etape b) La loi de $D$
+L’application $(a, b) \mapsto (a, 5 - b)$ est une bijection de $\Omega$ sur $\Omega$ : elle envoie $\{1, \dots, 4\}^2$ dans lui-même et elle est sa propre réciproque. D’après a), $(X_1, 5 - X_2) \sim (X_1, X_2)$. Avec la fonction $f(u, v) = u + v$, on obtient $f(X_1, 5 - X_2) \sim f(X_1, X_2)$, c’est-à-dire $X_1 - X_2 + 5 \sim S$, soit $D + 5 \sim S$. Donc, pour $-3 \le d \le 3$,
+$$
+\begin{aligned}
+P(D = d) &= P(D + 5 = d + 5) \\
+&= P(S = d + 5) \\
+&= \frac{4 - |d|}{16}.
+\end{aligned}
+$$
+:::
+
+::: etape c) La symétrie de la loi de $S$
+L’application $(a, b) \mapsto (5 - a, 5 - b)$ est aussi une bijection de $\Omega$, sa propre réciproque. Donc $(5 - X_1, 5 - X_2) \sim (X_1, X_2)$ et, avec la même fonction $f$, $10 - S \sim S$. Pour tout $s$ :
+$$
+\begin{aligned}
+P(S = s) &= P(10 - S = s) \\
+&= P(S = 10 - s).
+\end{aligned}
+$$
+Les valeurs $s$ et $10 - s$ ont la même probabilité : le diagramme en bâtons de la loi de $S$ est symétrique par rapport à $s = 5$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le couple $\varphi(X_1, X_2)$ a la même loi que $(X_1, X_2)$ ; $D + 5 \sim S$, d’où $P(D = d) = \dfrac{4 - |d|}{16}$ pour $-3 \le d \le 3$ ; $10 - S \sim S$ : le diagramme de la loi de $S$ est symétrique par rapport à $5$.
+:::
+
+::: retenir
+Une symétrie du modèle (ici, une bijection de $\Omega$ qui respecte la probabilité uniforme) donne une égalité de lois, puis, par « si $X \sim Y$, alors $f(X) \sim f(Y)$ », des égalités de lois pour toutes les variables qui s’en déduisent. Attention : $D + 5$ et $S$ ont la même loi, mais ce ne sont pas les mêmes variables ; pour l’issue $(1, 1)$, $D + 5 = 5$ alors que $S = 2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A = (S = 5)$, $B = (X_1 = X_2)$, $C = (X_1 = 4) \cup (X_2 = 4)$ ;
+   - $P(A) = P(B) = \dfrac{1}{4}$ ;
+   - $P(C) = \dfrac{7}{16}$.
+2. $A$ et $B$ sont incompatibles ;
+   - $P(A \cup B) = \dfrac{1}{2}$ ;
+   - $P(A \cap C) = \dfrac{1}{8}$ ;
+   - $P(C \setminus A) = \dfrac{5}{16}$.
+3. $P(S = s) = \dfrac{4 - |s - 5|}{16}$ pour $2 \le s \le 8$ ; oui ; non.
+4. Même loi ; $P(D = d) = \dfrac{4 - |d|}{16}$ pour $-3 \le d \le 3$ ; diagramme de $S$ symétrique par rapport à $5$.
+
+===
+
+=== Découverte - Probabilités composées : l’urne de Pólya
+Id: 5743
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Une urne contient au départ une boule rouge et une boule bleue. On effectue des tirages successifs selon la règle suivante : on tire une boule au hasard, on note sa couleur, puis on la remet dans l’urne **avec une boule supplémentaire de la même couleur**. À chaque tirage, toutes les boules présentes dans l’urne ont la même probabilité d’être tirées.
+
+Pour $k \ge 1$, on note $R_k$ l’événement « la $k$-ième boule tirée est rouge », $B_k = \overline{R_k}$ son contraire, et $N_n$ le nombre de boules rouges obtenues lors des $n$ premiers tirages. L’arbre ci-dessous décrit les trois premiers tirages.
+
+[IMAGE_1]
+
+1. Si les deux premières boules tirées sont rouges, quelle est la composition de l’urne avant le troisième tirage ? Calculer $P(R_1 \cap R_2 \cap R_3)$.
+2. Calculer $P(R_1 \cap R_2 \cap B_3)$, $P(R_1 \cap B_2 \cap R_3)$ et $P(B_1 \cap R_2 \cap R_3)$. En déduire $P(N_3 = 2)$, puis la loi de $N_3$.
+3. Soient $n \ge 1$ et $k \in \{0, \dots, n\}$. Montrer que toute suite de $n$ tirages comportant $k$ boules rouges et $n - k$ boules bleues, dans un ordre fixé, a pour probabilité
+   $$\frac{k!\,(n - k)!}{(n + 1)!}.$$
+4. En déduire la loi de $N_n$, puis $\mathrm{E}(N_n)$. Comparer avec des tirages avec remise, sans ajout de boule, dans une urne contenant une boule rouge et une boule bleue.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Trois boules rouges
+
+::: methode
+Les tirages ont lieu l’un après l’autre, et la composition de l’urne dépend des tirages précédents : on connaît la probabilité de chaque tirage **sachant les précédents**. C’est exactement la situation de la formule des probabilités composées : on multiplie le long du chemin.
+:::
+
+::: etape La composition de l’urne
+Au départ, l’urne contient $1$ rouge et $1$ bleue. Après une première rouge, elle contient $2$ rouges et $1$ bleue ; après une deuxième rouge, $3$ rouges et $1$ bleue. Avant le troisième tirage, il y a donc $3$ boules rouges et $1$ boule bleue.
+:::
+
+::: etape Les probabilités composées
+$P(R_1) = \dfrac{1}{2}$ ; sachant $R_1$, l’urne contient $2$ rouges sur $3$ boules, donc $P(R_2 \mid R_1) = \dfrac{2}{3}$ ; sachant $R_1 \cap R_2$, elle contient $3$ rouges sur $4$ boules, donc $P(R_3 \mid R_1 \cap R_2) = \dfrac{3}{4}$. Ainsi
+$$
+\begin{aligned}
+P(R_1 \cap R_2 \cap R_3) &= \frac{1}{2} \times \frac{2}{3} \times \frac{3}{4} \\
+&= \frac{1}{4}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Avant le troisième tirage : $3$ rouges et $1$ bleue. $P(R_1 \cap R_2 \cap R_3) = \dfrac{1}{4}$.
+:::
+
+## Question 2 : Deux rouges et une bleue
+
+::: methode
+Même méthode pour chacun des trois ordres : on suit l’évolution de l’urne le long du chemin et l’on multiplie. Puis l’événement $(N_3 = 2)$ est la réunion de ces trois chemins, deux à deux incompatibles.
+:::
+
+::: etape Les trois chemins
+- Rouge, rouge, bleue : avant le troisième tirage, $3$ rouges et $1$ bleue, d’où $\dfrac{1}{2} \times \dfrac{2}{3} \times \dfrac{1}{4} = \dfrac{1}{12}$.
+- Rouge, bleue, rouge : après la rouge, $2$ rouges et $1$ bleue ; après la bleue, $2$ rouges et $2$ bleues, d’où $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4} = \dfrac{1}{12}$.
+- Bleue, rouge, rouge : de même, $\dfrac{1}{2} \times \dfrac{1}{3} \times \dfrac{2}{4} = \dfrac{1}{12}$.
+:::
+
+[IMAGE_2]
+
+::: etape La loi de $N_3$
+Par additivité, $P(N_3 = 2) = 3 \times \dfrac{1}{12} = \dfrac{1}{4}$. Le calcul de la question 1, couleurs échangées, donne $P(B_1 \cap B_2 \cap B_3) = \dfrac{1}{4}$, c’est-à-dire $P(N_3 = 0) = \dfrac{1}{4}$ ; et l’on a vu que $P(N_3 = 3) = \dfrac{1}{4}$. Enfin
+$$P(N_3 = 1) = 1 - 3 \times \frac{1}{4} = \frac{1}{4}.$$
+:::
+
+::: resultat
+Chacune des trois probabilités vaut $\dfrac{1}{12}$ ; $P(N_3 = 2) = \dfrac{1}{4}$, et $N_3$ suit la loi uniforme sur $\{0, 1, 2, 3\}$.
+:::
+
+::: attention
+Les tirages ne sont pas indépendants : $P(R_2 \mid R_1) = \dfrac{2}{3}$, alors que, par la formule des probabilités totales, $P(R_2) = \dfrac{1}{2} \times \dfrac{2}{3} + \dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{2}$. Tirer une boule rouge augmente les chances d’en tirer une autre.
+:::
+
+## Question 3 : Une suite quelconque de tirages
+
+::: methode
+On applique la formule des probabilités composées à la suite fixée. Il suffit de connaître, avant chaque tirage, le nombre total de boules dans l’urne (le dénominateur) et le nombre de boules de la couleur tirée (le numérateur).
+:::
+
+::: etape Les dénominateurs
+Chaque tirage ajoute une boule : avant le $j$-ième tirage, l’urne contient $2 + (j - 1) = j + 1$ boules. Les dénominateurs successifs sont $2, 3, \dots, n + 1$, de produit $\dfrac{(n + 1)!}{1} = (n + 1)!$.
+:::
+
+::: etape Les numérateurs
+Lorsque l’on tire la $i$-ième boule rouge de la suite ($1 \le i \le k$), $i - 1$ boules rouges ont déjà été tirées, donc l’urne contient $1 + (i - 1) = i$ boules rouges. Les numérateurs des tirages rouges sont donc $1, 2, \dots, k$, de produit $k!$. De même, ceux des tirages bleus sont $1, 2, \dots, n - k$, de produit $(n - k)!$.
+:::
+
+::: etape Conclusion
+Chaque facteur est strictement positif, donc les probabilités conditionnelles sont bien définies, et la formule des probabilités composées donne, pour la suite fixée,
+$$\frac{k!\,(n - k)!}{(n + 1)!}.$$
+:::
+
+::: resultat
+Toute suite de $n$ tirages comportant $k$ rouges, dans un ordre fixé, a pour probabilité $\dfrac{k!\,(n - k)!}{(n + 1)!}$.
+:::
+
+::: retenir
+La probabilité d’une suite de tirages ne dépend que du nombre de rouges, pas de leur ordre : on dit que les tirages de l’urne de Pólya sont **échangeables**, bien qu’ils ne soient pas indépendants.
+:::
+
+## Question 4 : La loi de $N_n$
+
+::: methode
+L’événement $(N_n = k)$ est la réunion des suites comportant exactement $k$ rouges ; elles sont deux à deux incompatibles et ont toutes la même probabilité (question 3). Il reste à les compter.
+:::
+
+::: etape Compter les suites
+Une suite de $n$ tirages comportant $k$ rouges est déterminée par l’ensemble des rangs des tirages rouges, partie à $k$ éléments de $\{1, \dots, n\}$ : il y a $\dbinom{n}{k}$ telles suites.
+:::
+
+::: etape La loi et l’espérance
+$$
+\begin{aligned}
+P(N_n = k) &= \binom{n}{k} \frac{k!\,(n - k)!}{(n + 1)!} \\
+&= \frac{n!}{(n + 1)!} = \frac{1}{n + 1}.
+\end{aligned}
+$$
+Ainsi $N_n$ suit la loi uniforme sur $\{0, \dots, n\}$, et
+$$\mathrm{E}(N_n) = \frac{0 + 1 + \cdots + n}{n + 1} = \frac{n}{2}.$$
+:::
+
+::: etape Comparaison
+Avec remise et sans ajout, l’urne garde toujours $1$ rouge et $1$ bleue : les tirages sont indépendants, chacun rouge avec la probabilité $\dfrac{1}{2}$, et le nombre de rouges suit la loi $\mathcal{B}\left(n, \dfrac{1}{2}\right)$. Son espérance est aussi $\dfrac{n}{2}$, mais cette loi se concentre autour de $\dfrac{n}{2}$, alors que pour l’urne de Pólya toutes les valeurs de $0$ à $n$ sont également probables.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$N_n$ suit la loi uniforme sur $\{0, \dots, n\}$ et $\mathrm{E}(N_n) = \dfrac{n}{2}$. Avec remise, sans ajout, on obtiendrait la loi $\mathcal{B}\left(n, \dfrac{1}{2}\right)$ : même espérance, mais une loi concentrée autour de $\dfrac{n}{2}$.
+:::
+
+::: retenir
+Deux lois peuvent avoir la même espérance et être très différentes : l’espérance est un indicateur de position, elle ne dit rien de la dispersion.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $3$ rouges et $1$ bleue ; $P(R_1 \cap R_2 \cap R_3) = \dfrac{1}{4}$.
+2. Chacune vaut $\dfrac{1}{12}$ ; $P(N_3 = 2) = \dfrac{1}{4}$ ; $N_3$ suit la loi uniforme sur $\{0, 1, 2, 3\}$.
+3. $\dfrac{k!\,(n - k)!}{(n + 1)!}$, par la formule des probabilités composées.
+4. $N_n$ suit la loi uniforme sur $\{0, \dots, n\}$, $\mathrm{E}(N_n) = \dfrac{n}{2}$ ; avec remise : $\mathcal{B}\left(n, \dfrac{1}{2}\right)$, même espérance mais loi concentrée.
+
+===
+
+=== Découverte - Formule de Bayes : le jeu des trois portes
+Id: 5744
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans un jeu télévisé, une voiture est cachée au hasard derrière l’une de trois portes numérotées $1$, $2$, $3$ ; les deux autres cachent une chèvre. Le candidat désigne la porte $1$. L’animateur, qui sait où se trouve la voiture, ouvre alors l’une des portes $2$ ou $3$ derrière laquelle se trouve une chèvre ; si la voiture est derrière la porte $1$, il choisit la porte à ouvrir au hasard, avec la probabilité $\dfrac{1}{2}$ pour chacune. Le candidat peut ensuite garder la porte $1$ ou changer pour l’autre porte fermée.
+
+On note $V$ le numéro de la porte qui cache la voiture, de loi uniforme sur $\{1, 2, 3\}$, et $H$ le numéro de la porte ouverte par l’animateur.
+
+1. Représenter l’expérience par un arbre pondéré (position de la voiture, puis porte ouverte). Calculer $P(H = 3)$.
+2. L’animateur ouvre la porte $3$. Calculer $P(V = 1 \mid H = 3)$ et $P(V = 2 \mid H = 3)$. Le candidat a-t-il intérêt à changer de porte ?
+3. On suppose maintenant que, lorsque la voiture est derrière la porte $1$, l’animateur ouvre la porte $3$ avec une probabilité $q \in [0, 1]$, et la porte $2$ avec la probabilité $1 - q$. Calculer $P(V = 1 \mid H = 3)$ en fonction de $q$. Le candidat a-t-il toujours intérêt à changer ?
+4. Autre variante : l’animateur ne sait pas où est la voiture. Il ouvre la porte $2$ ou la porte $3$ au hasard (probabilité $\dfrac{1}{2}$ chacune), indépendamment de la position de la voiture. Il ouvre la porte $3$, qui cache une chèvre. Quelle est alors la probabilité que la voiture soit derrière la porte $1$ ? Commenter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’arbre et la probabilité de $(H = 3)$
+
+::: methode
+L’expérience se déroule en deux étapes : la voiture est placée (valeur de $V$), puis l’animateur ouvre une porte (valeur de $H$), en fonction de $V$. L’arbre porte $P(V = v)$, puis $P(H = h \mid V = v)$. On obtient $P(H = 3)$ par la formule des probabilités totales, avec le système complet $\big((V = 1), (V = 2), (V = 3)\big)$.
+:::
+
+::: etape Les probabilités conditionnelles
+- Si $V = 1$, les portes $2$ et $3$ cachent des chèvres et l’animateur choisit au hasard : $P(H = 2 \mid V = 1) = \dfrac{1}{2}$ et $P(H = 3 \mid V = 1) = \dfrac{1}{2}$.
+- Si $V = 2$, il ne peut ouvrir que la porte $3$ : $P(H = 3 \mid V = 2) = 1$.
+- Si $V = 3$, il ne peut ouvrir que la porte $2$ : $P(H = 2 \mid V = 3) = 1$.
+:::
+
+[IMAGE_1]
+
+::: etape La formule des probabilités totales
+$$
+\begin{aligned}
+P(H = 3) &= \frac{1}{2} \times \frac{1}{3} + 1 \times \frac{1}{3} \\
+&\quad + 0 \times \frac{1}{3} \\
+&= \frac{1}{6} + \frac{1}{3} = \frac{1}{2}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$P(H = 3) = \dfrac{1}{2}$ (et de même $P(H = 2) = \dfrac{1}{2}$).
+:::
+
+## Question 2 : Garder ou changer ?
+
+::: methode
+On observe le résultat $(H = 3)$ et l’on cherche la probabilité d’une étape antérieure, la position de la voiture : c’est la formule de Bayes, un chemin divisé par la somme des chemins qui mènent à $(H = 3)$.
+:::
+
+::: etape La formule de Bayes
+$$
+\begin{aligned}
+&P(V = 1 \mid H = 3) \\
+&= \frac{P(H = 3 \mid V = 1)\,P(V = 1)}{P(H = 3)} \\
+&= \frac{1/6}{1/2} = \frac{1}{3},
+\end{aligned}
+$$
+$$P(V = 2 \mid H = 3) = \frac{1 \times 1/3}{1/2} = \frac{2}{3}.$$
+Enfin $P(V = 3 \mid H = 3) = 0$ : la porte ouverte ne cache jamais la voiture.
+:::
+
+::: resultat
+$P(V = 1 \mid H = 3) = \dfrac{1}{3}$ et $P(V = 2 \mid H = 3) = \dfrac{2}{3}$ : en changeant de porte, le candidat double ses chances de gagner.
+:::
+
+::: retenir
+L’ouverture d’une porte par l’animateur n’est pas neutre. Si la voiture est derrière la porte $2$, il est **obligé** d’ouvrir la porte $3$ ; si elle est derrière la porte $1$, il ne l’ouvre qu’une fois sur deux. Observer $H = 3$ rend donc $V = 2$ deux fois plus vraisemblable que $V = 1$.
+:::
+
+## Question 3 : Un animateur qui a une préférence
+
+::: methode
+Seule la branche $V = 1$ change : $P(H = 3 \mid V = 1) = q$. On refait le calcul de Bayes avec le paramètre $q$, puis on compare le résultat à $\dfrac{1}{2}$.
+:::
+
+::: etape Le calcul de Bayes
+Par la formule des probabilités totales, $P(H = 3) = \dfrac{q}{3} + \dfrac{1}{3} = \dfrac{1 + q}{3} \gt 0$. Donc
+$$
+\begin{aligned}
+P(V = 1 \mid H = 3) &= \frac{q/3}{(1 + q)/3} \\
+&= \frac{q}{1 + q},
+\end{aligned}
+$$
+$$
+\begin{aligned}
+P(V = 2 \mid H = 3) &= \frac{1/3}{(1 + q)/3} \\
+&= \frac{1}{1 + q}.
+\end{aligned}
+$$
+:::
+
+::: etape La comparaison
+$\dfrac{q}{1 + q} \le \dfrac{1}{2}$ équivaut à $2q \le 1 + q$, c’est-à-dire à $q \le 1$ : c’est toujours vrai, avec égalité seulement pour $q = 1$. De même, si l’animateur ouvre la porte $2$, $P(V = 1 \mid H = 2) = \dfrac{1 - q}{2 - q} \le \dfrac{1}{2}$.
+:::
+
+::: resultat
+$P(V = 1 \mid H = 3) = \dfrac{q}{1 + q} \le \dfrac{1}{2}$ : changer de porte n’est jamais défavorable, et c’est strictement favorable, sauf si $q = 1$.
+:::
+
+::: attention
+Pour $q = 1$ et $H = 3$, les deux portes fermées sont équiprobables. La réponse dépend donc du comportement de l’animateur, qu’il faut modéliser ; mais, dans tous les cas, changer ne fait jamais perdre de chances.
+:::
+
+## Question 4 : Un animateur qui ne sait rien
+
+::: methode
+Le modèle change : $H$ est maintenant choisi au hasard, indépendamment de $V$. L’information observée est « la porte $3$ est ouverte **et** elle cache une chèvre », c’est-à-dire l’événement $O = (H = 3) \cap (V \ne 3)$. On conditionne par cet événement.
+:::
+
+::: etape Les chemins
+Par indépendance, $P(V = v, H = 3) = \dfrac{1}{3} \times \dfrac{1}{2} = \dfrac{1}{6}$ pour $v = 1, 2, 3$. Donc
+$$
+\begin{aligned}
+P(O) &= P(V = 1, H = 3) \\
+&\quad + P(V = 2, H = 3) = \frac{1}{3}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: etape La probabilité conditionnelle
+$$
+\begin{aligned}
+P(V = 1 \mid O) &= \frac{P(V = 1, H = 3)}{P(O)} \\
+&= \frac{1/6}{1/3} = \frac{1}{2},
+\end{aligned}
+$$
+et de même $P(V = 2 \mid O) = \dfrac{1}{2}$.
+:::
+
+::: resultat
+La probabilité que la voiture soit derrière la porte $1$ vaut $\dfrac{1}{2}$ : garder ou changer, c’est pareil.
+:::
+
+::: retenir
+Les deux situations semblent identiques (« la porte $3$ est ouverte et cache une chèvre »), mais l’information n’est pas la même : un animateur qui sait évite la voiture à coup sûr, un animateur qui ne sait pas a eu de la chance. Une probabilité conditionnelle dépend de la façon dont l’information a été obtenue.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P(H = 3) = \dfrac{1}{6} + \dfrac{1}{3} = \dfrac{1}{2}$.
+2. Il faut changer de porte :
+   - $P(V = 1 \mid H = 3) = \dfrac{1}{3}$ ;
+   - $P(V = 2 \mid H = 3) = \dfrac{2}{3}$.
+3. $P(V = 1 \mid H = 3) = \dfrac{q}{1 + q} \le \dfrac{1}{2}$ : changer n’est jamais défavorable.
+4. $\dfrac{1}{2}$ : l’information est différente.
+
+===
+
+=== Découverte - Loi binomiale : la surréservation d’un vol
+Id: 5745
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Un avion compte $50$ places. Comme certains passagers ne se présentent pas à l’embarquement, la compagnie vend plus de billets que de places. On suppose que chaque passager ayant acheté un billet se présente avec la probabilité $p = 0{,}9$, indépendamment des autres.
+
+1. La compagnie vend $52$ billets. On note $X_i$ la variable qui vaut $1$ si le $i$-ième passager se présente et $0$ sinon, et $X = X_1 + \cdots + X_{52}$. Justifier que $X$ suit une loi binomiale dont on précisera les paramètres. Calculer $\mathrm{E}(X)$ et $\sigma(X)$.
+2. Il y a surréservation si plus de $50$ passagers se présentent. Calculer la probabilité de surréservation, sous forme exacte, puis à $10^{-4}$ près.
+3. Pour $0 \le k \le 51$, calculer le quotient $\dfrac{P(X = k + 1)}{P(X = k)}$. En déduire la valeur de $k$ pour laquelle $P(X = k)$ est maximale.
+4. On note $s_n$ la probabilité de surréservation lorsque la compagnie vend $n \ge 51$ billets.
+   - a) Montrer que la suite $(s_n)$ est croissante. On pourra considérer $n + 1$ passagers et comparer le nombre de ceux qui se présentent parmi les $n$ premiers et parmi tous.
+   - b) Calculer $s_{53}$. Combien de billets la compagnie peut-elle vendre au plus pour que la probabilité de surréservation reste inférieure à $5\,\%$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La loi de $X$
+
+::: methode
+Pour reconnaître une loi binomiale, on vérifie les quatre points du cours : on compte des succès (un passager qui se présente), il y a $52$ répétitions, elles sont indépendantes, et la probabilité de succès est la même pour toutes.
+:::
+
+::: etape La loi
+Chaque $X_i$ suit la loi de Bernoulli $\mathcal{B}(0{,}9)$, et les $X_i$ sont indépendantes par hypothèse. D’après le cours, leur somme $X$ suit la loi binomiale $\mathcal{B}(52\,;\,0{,}9)$.
+:::
+
+::: etape Espérance et écart type
+$$\mathrm{E}(X) = 52 \times 0{,}9 = 46{,}8,$$
+$$\mathrm{V}(X) = 52 \times 0{,}9 \times 0{,}1 = 4{,}68,$$
+donc $\sigma(X) = \sqrt{4{,}68} \approx 2{,}16$.
+:::
+
+::: resultat
+$X \sim \mathcal{B}(52\,;\,0{,}9)$, $\mathrm{E}(X) = 46{,}8$ et $\sigma(X) = \sqrt{4{,}68} \approx 2{,}16$.
+:::
+
+## Question 2 : La probabilité de surréservation
+
+::: methode
+« Plus de $50$ passagers » se traduit par $(X \ge 51)$, réunion des deux événements incompatibles $(X = 51)$ et $(X = 52)$. On applique la formule de la loi binomiale à chacun.
+:::
+
+::: etape Le calcul
+Avec $\dbinom{52}{51} = 52$ :
+$$
+\begin{aligned}
+&P(X \ge 51) \\
+&= 52 \times 0{,}9^{51} \times 0{,}1 + 0{,}9^{52} \\
+&= 0{,}9^{51}\,(5{,}2 + 0{,}9) \\
+&= 6{,}1 \times 0{,}9^{51} \approx 0{,}0283.
+\end{aligned}
+$$
+:::
+
+::: resultat
+La probabilité de surréservation vaut $6{,}1 \times 0{,}9^{51} \approx 0{,}0283$, soit environ $2{,}8\,\%$.
+:::
+
+::: attention
+« Plus de $50$ » signifie « au moins $51$ ». Calculer $P(X \ge 50)$ ajouterait les vols exactement complets, qui ne posent aucun problème.
+:::
+
+## Question 3 : La valeur la plus probable
+
+::: methode
+Pour savoir où la suite des $P(X = k)$ croît ou décroît, on compare deux termes consécutifs par leur quotient : les factorielles des coefficients binomiaux se simplifient.
+:::
+
+::: etape Le quotient
+Comme $\dbinom{52}{k+1} = \dbinom{52}{k} \times \dfrac{52 - k}{k + 1}$ :
+$$
+\begin{aligned}
+\frac{P(X = k + 1)}{P(X = k)} &= \frac{52 - k}{k + 1} \times \frac{0{,}9}{0{,}1} \\
+&= \frac{9\,(52 - k)}{k + 1}.
+\end{aligned}
+$$
+:::
+
+::: etape Le sens de variation
+Le quotient est strictement supérieur à $1$ si et seulement si $9(52 - k) \gt k + 1$, c’est-à-dire $10k \lt 467$, soit $k \le 46$ ; il n’est jamais égal à $1$, car $10k = 467$ n’a pas de solution entière. Donc $P(X = k) \lt P(X = k + 1)$ pour $k \le 46$, et $P(X = k) \gt P(X = k + 1)$ pour $k \ge 47$ : la suite $\big(P(X = k)\big)$ croît strictement jusqu’à $k = 47$, puis décroît strictement.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\dfrac{P(X = k + 1)}{P(X = k)} = \dfrac{9(52 - k)}{k + 1}$ ; la probabilité $P(X = k)$ est maximale pour $k = 47$ (elle vaut environ $0{,}184$).
+:::
+
+::: retenir
+Pour $X \sim \mathcal{B}(n, p)$, le même calcul donne un quotient égal à $\dfrac{(n - k)\,p}{(k + 1)(1 - p)}$ : la valeur la plus probable est proche de l’espérance $np$. Ici, $47$ est voisin de $46{,}8$.
+:::
+
+## Question 4 : Combien de billets vendre ?
+
+::: methode
+Pour comparer $s_n$ et $s_{n+1}$ sans calcul, on place les deux situations dans un même modèle : $n + 1$ passagers, dont on regarde soit les $n$ premiers, soit tous. La croissance de la probabilité conclut. Ensuite, un seul calcul, celui de $s_{53}$, suffit.
+:::
+
+::: etape a) Croissance
+Soient $X_1, \dots, X_{n+1}$ indépendantes de loi $\mathcal{B}(0{,}9)$, $Y = X_1 + \cdots + X_n$ et $Y' = Y + X_{n+1}$. Alors $Y \sim \mathcal{B}(n\,;\,0{,}9)$ et $Y' \sim \mathcal{B}(n + 1\,;\,0{,}9)$, donc $s_n = P(Y \ge 51)$ et $s_{n+1} = P(Y' \ge 51)$, car ces probabilités ne dépendent que des lois. Comme $Y' \ge Y$, on a l’inclusion $(Y \ge 51) \subset (Y' \ge 51)$, et la croissance de $P$ donne $s_n \le s_{n+1}$.
+:::
+
+::: etape b) Le calcul de $s_{53}$
+Pour $X \sim \mathcal{B}(53\,;\,0{,}9)$, avec $\dbinom{53}{51} = 1378$ et $\dbinom{53}{52} = 53$ :
+$$
+\begin{aligned}
+s_{53} &= 1378 \times 0{,}9^{51} \times 0{,}1^2 \\
+&\quad + 53 \times 0{,}9^{52} \times 0{,}1 + 0{,}9^{53} \\
+&= 0{,}9^{51}\,(13{,}78 + 4{,}77 + 0{,}81) \\
+&= 19{,}36 \times 0{,}9^{51} \approx 0{,}0898.
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+$s_{52} \approx 2{,}8\,\% \le 5\,\%$, mais $s_{53} \approx 9{,}0\,\% \gt 5\,\%$ et, par croissance, $s_n \gt 5\,\%$ pour tout $n \ge 53$.
+:::
+
+::: resultat
+$(s_n)$ est croissante ; $s_{53} = 19{,}36 \times 0{,}9^{51} \approx 0{,}0898$ ; la compagnie peut vendre au plus $52$ billets.
+:::
+
+::: attention
+L’indépendance des passagers est une hypothèse du modèle. Une famille qui voyage ensemble la met en défaut : les présences sont alors liées, et la probabilité de surréservation peut être bien plus grande.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X \sim \mathcal{B}(52\,;\,0{,}9)$ ; $\mathrm{E}(X) = 46{,}8$ et $\sigma(X) = \sqrt{4{,}68} \approx 2{,}16$.
+2. $6{,}1 \times 0{,}9^{51} \approx 0{,}0283$.
+3. Quotient $\dfrac{9(52 - k)}{k + 1}$ ; maximum pour $k = 47$.
+4. $(s_n)$ croissante ; $s_{53} \approx 0{,}0898$ ; au plus $52$ billets.
+
+===
+
+=== Entraînement - Événements indépendants : la fiabilité d’un réseau
+Id: 5746
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un réseau relie une entrée $E$ à une sortie $S$ par des liaisons $L_1, L_2, \dots$ Chaque liaison fonctionne avec la probabilité $p \in \left]0, 1\right[$ ; on note $F_i$ l’événement « la liaison $L_i$ fonctionne » et $q = 1 - p$. Les événements $F_1, F_2, \dots$ sont mutuellement indépendants. Un montage fonctionne s’il existe un chemin de $E$ à $S$ formé de liaisons qui fonctionnent.
+
+[IMAGE_1]
+
+1. Calculer la probabilité de fonctionnement $r_a$ du montage (a) (les liaisons $L_1$ et $L_2$ en série), puis $r_b$ celle du montage (b) (les mêmes liaisons en parallèle). Les événements « (a) fonctionne » et « (b) fonctionne » sont-ils indépendants ?
+2. Le montage (c) est formé de deux branches en parallèle : $L_1$ puis $L_2$ d’une part, $L_3$ puis $L_4$ d’autre part. Justifier que les événements $F_1 \cap F_2$ et $F_3 \cap F_4$ sont indépendants, puis calculer la probabilité de fonctionnement $r_c$ de ce montage.
+
+[IMAGE_2]
+
+3. On ajoute au montage (c) une liaison $L_5$ entre les milieux $M_1$ et $M_2$ des deux branches : c’est le montage en pont (d). En distinguant selon que $L_5$ fonctionne ou non, montrer que sa probabilité de fonctionnement vaut
+   $$r_d = 2p^2 + 2p^3 - 5p^4 + 2p^5.$$
+4. Calculer $r_c$ et $r_d$ pour $p = 0{,}9$, puis pour $p = \dfrac{1}{2}$. Montrer que $r_d - r_c = 2p^3 (1 - p)^2$ et commenter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Série et parallèle
+
+::: methode
+En série, il faut que les deux liaisons fonctionnent : c’est une intersection. En parallèle, il suffit qu’au moins une fonctionne : c’est une réunion, que l’on calcule par l’événement contraire. L’indépendance transforme les intersections en produits.
+:::
+
+::: etape Le montage en série
+$$
+\begin{aligned}
+r_a &= P(F_1 \cap F_2) \\
+&= P(F_1)\,P(F_2) = p^2.
+\end{aligned}
+$$
+:::
+
+::: etape Le montage en parallèle
+Le montage (b) est en panne si et seulement si les deux liaisons sont en panne : $\overline{F_1} \cap \overline{F_2}$. Les événements $\overline{F_1}$ et $\overline{F_2}$ sont indépendants (contraires d’événements indépendants), donc
+$$
+\begin{aligned}
+r_b &= 1 - q^2 = 1 - (1 - p)^2 \\
+&= 2p - p^2.
+\end{aligned}
+$$
+:::
+
+::: etape L’indépendance
+Si (a) fonctionne, (b) fonctionne aussi : l’événement « (a) fonctionne » est inclus dans « (b) fonctionne ». Donc
+$$P\big((a) \cap (b)\big) = P\big((a)\big) = p^2,$$
+alors que $P\big((a)\big)\,P\big((b)\big) = p^2 (1 - q^2) \lt p^2$, car $q \gt 0$.
+:::
+
+::: resultat
+$r_a = p^2$, $r_b = 2p - p^2$ ; les deux événements ne sont pas indépendants.
+:::
+
+::: attention
+Si $A \subset B$, avec $P(A) \gt 0$ et $P(B) \lt 1$, alors $A$ et $B$ ne sont jamais indépendants : $P(B \mid A) = 1 \ne P(B)$. Savoir que (a) fonctionne rend certain le fonctionnement de (b).
+:::
+
+## Question 2 : Deux branches en parallèle
+
+::: methode
+Les deux branches utilisent des liaisons différentes : le lemme des coalitions donne l’indépendance des événements « la branche du haut fonctionne » et « la branche du bas fonctionne ». On est alors ramené à deux « liaisons » en parallèle, chacune de probabilité $p^2$.
+:::
+
+::: etape Les indicatrices sont indépendantes
+Pour des parties $A_i$ de $\{0, 1\}$, chaque événement $(\mathbf{1}_{F_i} \in A_i)$ est $\varnothing$, $F_i$, $\overline{F_i}$ ou $\Omega$. Or une famille d’événements indépendants le reste si l’on remplace certains d’entre eux par leurs contraires, et ajouter $\varnothing$ ou $\Omega$ ne change pas les formules produits. Donc les variables $\mathbf{1}_{F_1}, \dots, \mathbf{1}_{F_4}$ sont indépendantes.
+:::
+
+::: etape Le lemme des coalitions
+$\mathbf{1}_{F_1 \cap F_2} = \mathbf{1}_{F_1}\mathbf{1}_{F_2}$ est une fonction de $(\mathbf{1}_{F_1}, \mathbf{1}_{F_2})$, et $\mathbf{1}_{F_3 \cap F_4}$ une fonction de $(\mathbf{1}_{F_3}, \mathbf{1}_{F_4})$ : ces paquets sont disjoints, donc ces deux variables sont indépendantes, et les événements $F_1 \cap F_2$ et $F_3 \cap F_4$ aussi.
+:::
+
+::: etape Le calcul
+Le montage (c) est en panne si et seulement si les deux branches sont en panne. Ces deux pannes sont des contraires d’événements indépendants, de probabilité $1 - p^2$ chacune :
+$$r_c = 1 - (1 - p^2)^2 = 2p^2 - p^4.$$
+:::
+
+::: resultat
+$F_1 \cap F_2$ et $F_3 \cap F_4$ sont indépendants, et $r_c = 2p^2 - p^4$.
+:::
+
+## Question 3 : Le pont
+
+::: methode
+Le pont n’est ni un montage en série ni un montage en parallèle. Mais, dès que l’on sait si $L_5$ fonctionne, il se simplifie : on conditionne par le système complet $\big(F_5, \overline{F_5}\big)$ et l’on applique la formule des probabilités totales.
+:::
+
+::: etape Si $L_5$ fonctionne
+Les points $M_1$ et $M_2$ sont alors reliés : le pont fonctionne si et seulement si ($L_1$ ou $L_3$) fonctionne, et ($L_2$ ou $L_4$) fonctionne. Notons $G = (F_1 \cup F_3) \cap (F_2 \cup F_4)$ ; l’événement « le pont fonctionne et $L_5$ fonctionne » est $G \cap F_5$. L’événement $G$ ne dépend que de $L_1, \dots, L_4$ : il est indépendant de $F_5$ (lemme des coalitions), donc la probabilité que le pont fonctionne sachant $F_5$ vaut
+$$\frac{P(G \cap F_5)}{P(F_5)} = P(G) = (2p - p^2)^2,$$
+car $F_1 \cup F_3$ et $F_2 \cup F_4$ sont indépendants, de probabilité $2p - p^2$ chacun (question 1).
+:::
+
+::: etape Si $L_5$ est en panne
+Le pont se réduit au montage (c) : de même, la probabilité qu’il fonctionne sachant $\overline{F_5}$ vaut $r_c = 2p^2 - p^4$.
+:::
+
+[IMAGE_3]
+
+::: etape La formule des probabilités totales
+$$
+\begin{aligned}
+r_d &= p\,(2p - p^2)^2 + q\,(2p^2 - p^4) \\
+&= p^3 (2 - p)^2 \\
+&\quad + (1 - p)(2p^2 - p^4).
+\end{aligned}
+$$
+On développe chaque terme :
+$$
+\begin{aligned}
+&p^3 (2 - p)^2 = 4p^3 - 4p^4 + p^5, \\
+&(1 - p)(2p^2 - p^4) \\
+&\quad = 2p^2 - 2p^3 - p^4 + p^5.
+\end{aligned}
+$$
+En additionnant :
+$$r_d = 2p^2 + 2p^3 - 5p^4 + 2p^5.$$
+:::
+
+::: resultat
+$r_d = 2p^2 + 2p^3 - 5p^4 + 2p^5$.
+:::
+
+::: retenir
+Conditionner par l’état d’un élément bien choisi (ici, la liaison centrale) ramène une structure compliquée à des structures simples : la formule des probabilités totales se met au service de l’indépendance.
+:::
+
+## Question 4 : Valeurs numériques et apport de la liaison $L_5$
+
+::: methode
+On remplace $p$ par sa valeur ; pour comparer $r_c$ et $r_d$ en général, on factorise leur différence.
+:::
+
+::: etape $p = 0{,}9$
+$r_c = 2 \times 0{,}81 - 0{,}6561 = 0{,}9639$ et
+$$
+\begin{aligned}
+r_d &= 1{,}62 + 1{,}458 \\
+&\quad - 3{,}2805 + 1{,}18098 \\
+&= 0{,}97848.
+\end{aligned}
+$$
+:::
+
+::: etape $p = \dfrac{1}{2}$
+$r_c = \dfrac{2}{4} - \dfrac{1}{16} = \dfrac{7}{16}$ et $r_d = \dfrac{2}{4} + \dfrac{2}{8} - \dfrac{5}{16} + \dfrac{2}{32} = \dfrac{1}{2}$.
+:::
+
+::: etape La différence
+D’après la question 3,
+$$
+\begin{aligned}
+r_d - r_c &= p\,(2p - p^2)^2 - p\,r_c \\
+&= p\big((2p - p^2)^2 - r_c\big),
+\end{aligned}
+$$
+et
+$$
+\begin{aligned}
+&(2p - p^2)^2 - r_c \\
+&= 4p^2 - 4p^3 + p^4 - 2p^2 + p^4 \\
+&= 2p^2 (1 - p)^2.
+\end{aligned}
+$$
+Donc $r_d - r_c = 2p^3 (1 - p)^2 \gt 0$.
+:::
+
+::: resultat
+Pour $p = 0{,}9$ : $r_c = 0{,}9639$ et $r_d = 0{,}97848$ ; pour $p = \dfrac{1}{2}$ : $r_c = \dfrac{7}{16}$ et $r_d = \dfrac{1}{2}$. Comme $r_d - r_c = 2p^3 (1 - p)^2 \gt 0$, la liaison $L_5$ améliore toujours la fiabilité.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $r_a = p^2$, $r_b = 2p - p^2$ ; non, car « (a) fonctionne » est inclus dans « (b) fonctionne ».
+2. Indépendants par le lemme des coalitions ; $r_c = 2p^2 - p^4$.
+3. Probabilités totales selon l’état de $L_5$ : $r_d = 2p^2 + 2p^3 - 5p^4 + 2p^5$.
+4. $r_d - r_c = 2p^3(1 - p)^2 \gt 0$ : $L_5$ améliore toujours la fiabilité ;
+   - $p = 0{,}9$ : $r_c = 0{,}9639$ et $r_d = 0{,}97848$ ;
+   - $p = \dfrac{1}{2}$ : $r_c = \dfrac{7}{16}$ et $r_d = \dfrac{1}{2}$.
+
+===
+
+=== Entraînement - Couple de variables aléatoires : un entier, puis un entier plus petit
+Id: 5747
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On choisit un entier $X$ au hasard dans $\{1, 2, 3, 4\}$ (loi uniforme), puis, $X = i$ étant obtenu, un entier $Y$ au hasard dans $\{1, \dots, i\}$. Autrement dit, $P(X = i) = \dfrac{1}{4}$ pour $1 \le i \le 4$ et, pour $1 \le j \le i \le 4$,
+$$P(Y = j \mid X = i) = \frac{1}{i}.$$
+
+[IMAGE_1]
+
+1. Déterminer la loi conjointe du couple $(X, Y)$ et la présenter dans le tableau ci-dessus.
+2. En déduire la loi de $Y$. Quelle est la valeur de $Y$ la plus probable ?
+3. Déterminer la loi conditionnelle de $X$ sachant $(Y = 3)$, puis sachant $(Y = 1)$. Interpréter.
+4. Les variables $X$ et $Y$ sont-elles indépendantes ?
+5. Calculer $\mathrm{E}(X)$, puis $\mathrm{E}(Y)$ et $\mathrm{E}(XY)$ à l’aide de la formule de transfert appliquée au couple. En déduire $\operatorname{Cov}(X, Y)$ et interpréter son signe.
+6. On choisit maintenant $X$ uniformément dans $\{1, \dots, n\}$, où $n \ge 1$, puis $Y$ uniformément dans $\{1, \dots, X\}$. Montrer que $\mathrm{E}(Y) = \dfrac{n + 3}{4}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La loi conjointe
+
+::: methode
+Le couple est construit en deux étapes : $X$, puis $Y$ sachant $X$. Chaque case du tableau s’obtient en multipliant $P(X = i)$ par $P(Y = j \mid X = i)$ : c’est la formule des probabilités composées.
+:::
+
+::: etape Les cases
+- Pour $1 \le j \le i \le 4$ : $P(X = i, Y = j) = \dfrac{1}{i} \times \dfrac{1}{4} = \dfrac{1}{4i}$.
+- Pour $j \gt i$ : $Y \le X$ toujours, donc $P(X = i, Y = j) = 0$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P(X = i, Y = j) = \dfrac{1}{4i}$ si $j \le i$, et $0$ si $j \gt i$ : la ligne $X = i$ contient $i$ fois la valeur $\dfrac{1}{4i}$.
+:::
+
+## Question 2 : La loi de $Y$
+
+::: methode
+La loi marginale de $Y$ s’obtient en sommant chaque colonne du tableau : c’est la formule des probabilités totales avec le système complet $\big((X = 1), \dots, (X = 4)\big)$.
+:::
+
+::: etape Les sommes des colonnes
+$$P(Y = j) = \sum_{i=j}^{4} \frac{1}{4i}.$$
+- $1 + \dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{4} = \dfrac{25}{12}$, donc $P(Y = 1) = \dfrac{25}{48}$ ;
+- $\dfrac{1}{2} + \dfrac{1}{3} + \dfrac{1}{4} = \dfrac{13}{12}$, donc $P(Y = 2) = \dfrac{13}{48}$ ;
+- $\dfrac{1}{3} + \dfrac{1}{4} = \dfrac{7}{12}$, donc $P(Y = 3) = \dfrac{7}{48}$ ;
+- $P(Y = 4) = \dfrac{1}{16} = \dfrac{3}{48}$.
+
+Contrôle : $25 + 13 + 7 + 3 = 48$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$
+\begin{aligned}
+P(Y = 1) &= \frac{25}{48}, \\
+P(Y = 2) &= \frac{13}{48}, \\
+P(Y = 3) &= \frac{7}{48}, \\
+P(Y = 4) &= \frac{3}{48} :
+\end{aligned}
+$$
+la valeur la plus probable est $1$.
+:::
+
+## Question 3 : Lois conditionnelles de $X$
+
+::: methode
+Sachant $(Y = j)$, on divise chaque case de la colonne $j$ par le total de cette colonne, $P(Y = j)$ : c’est la définition de la probabilité conditionnelle. On « remonte » de $Y$ à $X$, comme dans la formule de Bayes.
+:::
+
+::: etape Sachant $(Y = 3)$
+Seules les valeurs $X = 3$ et $X = 4$ sont possibles :
+$$P(X = 3 \mid Y = 3) = \frac{1/12}{7/48} = \frac{4}{7},$$
+$$P(X = 4 \mid Y = 3) = \frac{1/16}{7/48} = \frac{3}{7}.$$
+:::
+
+::: etape Sachant $(Y = 1)$
+Pour $1 \le i \le 4$ :
+$$
+\begin{aligned}
+P(X = i \mid Y = 1) &= \frac{1/(4i)}{25/48} \\
+&= \frac{12}{25\,i},
+\end{aligned}
+$$
+soit $\dfrac{12}{25}$, $\dfrac{6}{25}$, $\dfrac{4}{25}$ et $\dfrac{3}{25}$.
+:::
+
+::: etape Interprétation
+Observer $Y = 3$ impose $X \ge 3$. Observer $Y = 1$ rend les petites valeurs de $X$ plus probables : $P(X = 1 \mid Y = 1) = \dfrac{12}{25}$, contre $\dfrac{1}{4}$ a priori, car si $X = 1$, alors $Y = 1$ à coup sûr, alors que si $X = 4$, $Y = 1$ n’a qu’une chance sur quatre.
+:::
+
+::: resultat
+Sachant $(Y = 3)$ : $X = 3$ avec la probabilité $\dfrac{4}{7}$, $X = 4$ avec la probabilité $\dfrac{3}{7}$. Sachant $(Y = 1)$ : $P(X = i \mid Y = 1) = \dfrac{12}{25\,i}$.
+:::
+
+::: attention
+Pour une loi conditionnelle sachant $(Y = j)$, on divise par $P(Y = j)$, et non par $P(X = i)$ : les probabilités obtenues doivent avoir pour somme $1$, par exemple $\dfrac{4}{7} + \dfrac{3}{7} = 1$.
+:::
+
+## Question 4 : Indépendance
+
+::: methode
+Pour montrer que deux variables ne sont pas indépendantes, il suffit de trouver une case du tableau qui n’est pas le produit de sa marge de ligne et de sa marge de colonne.
+:::
+
+::: etape Une case qui ne convient pas
+$P(X = 1, Y = 2) = 0$, alors que $P(X = 1)\,P(Y = 2) = \dfrac{1}{4} \times \dfrac{13}{48} \ne 0$.
+:::
+
+::: resultat
+$X$ et $Y$ ne sont pas indépendantes.
+:::
+
+## Question 5 : Espérances et covariance
+
+::: methode
+La formule de transfert appliquée au couple évite de chercher la loi de $XY$ : on pondère chaque case du tableau par la valeur de la fonction. Pour une somme double, on calcule d’abord la somme intérieure en $j$. On conclut avec $\operatorname{Cov}(X, Y) = \mathrm{E}(XY) - \mathrm{E}(X)\,\mathrm{E}(Y)$.
+:::
+
+::: etape $\mathrm{E}(X)$
+$X$ suit la loi uniforme sur $\{1, 2, 3, 4\}$ : $\mathrm{E}(X) = \dfrac{1 + 2 + 3 + 4}{4} = \dfrac{5}{2}$.
+:::
+
+::: etape $\mathrm{E}(Y)$
+Avec $\displaystyle\sum_{j=1}^{i} j = \dfrac{i(i + 1)}{2}$ :
+$$
+\begin{aligned}
+\mathrm{E}(Y) &= \sum_{i=1}^{4} \sum_{j=1}^{i} j \times \frac{1}{4i} \\
+&= \sum_{i=1}^{4} \frac{i + 1}{8} \\
+&= \frac{2 + 3 + 4 + 5}{8} = \frac{7}{4}.
+\end{aligned}
+$$
+Contrôle avec la loi de $Y$ :
+$$\frac{25 + 2 \times 13 + 3 \times 7 + 4 \times 3}{48} = \frac{7}{4}.$$
+:::
+
+::: etape $\mathrm{E}(XY)$
+$$
+\begin{aligned}
+\mathrm{E}(XY) &= \sum_{i=1}^{4} \sum_{j=1}^{i} \frac{ij}{4i} \\
+&= \sum_{i=1}^{4} \frac{i(i + 1)}{8} \\
+&= \frac{2 + 6 + 12 + 20}{8} = 5.
+\end{aligned}
+$$
+:::
+
+::: etape La covariance
+$$
+\begin{aligned}
+\operatorname{Cov}(X, Y) &= 5 - \frac{5}{2} \times \frac{7}{4} \\
+&= 5 - \frac{35}{8} = \frac{5}{8}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathrm{E}(X) = \dfrac{5}{2}$, $\mathrm{E}(Y) = \dfrac{7}{4}$, $\mathrm{E}(XY) = 5$ et $\operatorname{Cov}(X, Y) = \dfrac{5}{8} \gt 0$ : quand $X$ est grand, $Y$ a tendance à l’être aussi.
+:::
+
+::: retenir
+Une covariance positive traduit une tendance commune : $Y$ est choisi en dessous de $X$, donc un grand $X$ laisse de la place à un grand $Y$. Mais ce n’est qu’une tendance : $X = 4$ et $Y = 1$ reste possible.
+:::
+
+## Question 6 : Le cas général
+
+::: methode
+Même calcul par transfert sur le couple, en gardant $n$ : la loi conjointe est $P(X = i, Y = j) = \dfrac{1}{ni}$ pour $1 \le j \le i \le n$, et l’on calcule d’abord la somme intérieure en $j$.
+:::
+
+::: etape Le calcul
+$$
+\begin{aligned}
+\mathrm{E}(Y) &= \sum_{i=1}^{n} \sum_{j=1}^{i} \frac{j}{ni} = \sum_{i=1}^{n} \frac{i + 1}{2n} \\
+&= \frac{1}{2n} \left(\frac{n(n + 1)}{2} + n\right) \\
+&= \frac{n + 1}{4} + \frac{1}{2} = \frac{n + 3}{4}.
+\end{aligned}
+$$
+Contrôle : pour $n = 4$, on retrouve $\dfrac{7}{4}$.
+:::
+
+::: resultat
+$\mathrm{E}(Y) = \dfrac{n + 3}{4}$.
+:::
+
+::: retenir
+On a écrit $\mathrm{E}(Y) = \displaystyle\sum_{i=1}^{n} P(X = i) \times \frac{i + 1}{2}$ : c’est la moyenne, pondérée par la loi de $X$, des espérances $\dfrac{i + 1}{2}$ des lois conditionnelles de $Y$ sachant $(X = i)$. Cette idée, « l’espérance par étapes », se justifie toujours comme ici, par la formule de transfert.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P(X = i, Y = j) = \dfrac{1}{4i}$ si $j \le i$, $0$ sinon.
+2. Pour $j = 1, 2, 3, 4$, $P(Y = j)$ vaut respectivement
+   - $\dfrac{25}{48}$, $\dfrac{13}{48}$, $\dfrac{7}{48}$, $\dfrac{3}{48}$ ;
+   - la valeur la plus probable est $1$.
+3. Sachant $(Y = 3)$ : $\dfrac{4}{7}$ et $\dfrac{3}{7}$ pour $X = 3$ et $X = 4$ ; sachant $(Y = 1)$ : $P(X = i \mid Y = 1) = \dfrac{12}{25\,i}$.
+4. Non : $P(X = 1, Y = 2) = 0$, alors que $P(X = 1)\,P(Y = 2) \ne 0$.
+5. Espérances et covariance :
+   - $\mathrm{E}(X) = \dfrac{5}{2}$, $\mathrm{E}(Y) = \dfrac{7}{4}$, $\mathrm{E}(XY) = 5$ ;
+   - $\operatorname{Cov}(X, Y) = \dfrac{5}{8} \gt 0$.
+6. $\mathrm{E}(Y) = \dfrac{n + 3}{4}$.
+
+===
+
+=== Entraînement - Chaîne de Markov : le modèle des urnes d’Ehrenfest
+Id: 5748
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Les physiciens Paul et Tatiana Ehrenfest ont proposé ce modèle de la diffusion d’un gaz entre deux récipients. $N \ge 2$ boules, numérotées de $1$ à $N$, sont réparties entre deux compartiments $A$ et $B$. À chaque étape, on choisit un numéro au hasard dans $\{1, \dots, N\}$, indépendamment des choix précédents, et la boule qui porte ce numéro change de compartiment.
+
+On fixe un nombre d’étapes $T$, aussi grand que l’on veut, et l’on note $U_k$ le numéro choisi à l’étape $k$ : les variables $U_1, \dots, U_T$ sont indépendantes, de loi uniforme sur $\{1, \dots, N\}$. On note $X_n$ le nombre de boules dans $A$ après $n$ étapes ($0 \le n \le T$), la répartition initiale étant fixée, avec $X_0 = x_0$. La figure représente les états possibles pour $N = 4$.
+
+[IMAGE_1]
+
+1. Soient $n \lt T$ et $k \in \{0, \dots, N\}$ tels que $P(X_n = k) \gt 0$. Justifier que
+   $$P(X_{n+1} = k + 1 \mid X_n = k) = \frac{N - k}{N}$$
+   et que $P(X_{n+1} = k - 1 \mid X_n = k) = \dfrac{k}{N}$. On pourra introduire l’ensemble $C_n$ des numéros des boules qui sont dans $A$ après $n$ étapes. Compléter le graphe de transition de la figure ($N = 4$).
+2. Montrer que, pour $0 \le n \lt T$ et $0 \le k \le N$,
+   $$
+   \begin{aligned}
+   &P(X_{n+1} = k) \\
+   &= \frac{N - k + 1}{N}\,P(X_n = k - 1) \\
+   &\quad + \frac{k + 1}{N}\,P(X_n = k + 1),
+   \end{aligned}
+   $$
+   avec la convention $P(X_n = -1) = P(X_n = N + 1) = 0$.
+3. Dans cette question, $N = 4$ et $x_0 = 0$. Déterminer les lois de $X_1$, $X_2$, $X_3$ et $X_4$. La suite des lois de $X_n$ peut-elle converger ?
+4. Pour une distribution de probabilités $\pi = (\pi_0, \dots, \pi_N)$ sur $\{0, \dots, N\}$, on note $\Phi(\pi)$ la distribution définie par la même formule qu’à la question 2 :
+   $$
+   \begin{aligned}
+   \Phi(\pi)_k &= \frac{N - k + 1}{N}\,\pi_{k-1} \\
+   &\quad + \frac{k + 1}{N}\,\pi_{k+1}.
+   \end{aligned}
+   $$
+   Ainsi, si $X_n$ a pour loi $\pi$, alors $X_{n+1}$ a pour loi $\Phi(\pi)$. Montrer que la loi binomiale $\mathcal{B}\left(N, \dfrac{1}{2}\right)$ vérifie $\Phi(\pi) = \pi$. Interpréter.
+5. On note $m_n = \mathrm{E}(X_n)$. Montrer que $m_{n+1} = \left(1 - \dfrac{2}{N}\right) m_n + 1$, puis exprimer $m_n$ en fonction de $n$, $N$ et $x_0$. Que devient $m_n$ lorsque $n$ est grand ? Comparer avec la question 3.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les probabilités de transition
+
+::: methode
+L’état après $n$ étapes ne dépend que de $U_1, \dots, U_n$, alors que $U_{n+1}$ est indépendante de ces variables (lemme des coalitions). On découpe l’événement $(X_n = k)$ selon l’ensemble des boules présentes dans $A$, puis on utilise cette indépendance.
+:::
+
+::: etape L’ensemble $C_n$
+$C_n$ est une fonction de $(U_1, \dots, U_n)$, puisque la répartition initiale est fixée, et $X_n = |C_n|$. À l’étape $n + 1$, la boule $U_{n+1}$ change de compartiment : $X_{n+1} = X_n + 1$ si $U_{n+1} \notin C_n$ (une boule de $B$ passe dans $A$), et $X_{n+1} = X_n - 1$ si $U_{n+1} \in C_n$.
+:::
+
+::: etape Le découpage
+L’événement $(X_n = k)$ est la réunion disjointe des événements $(C_n = C)$, pour les parties $C$ de $\{1, \dots, N\}$ à $k$ éléments. Pour une telle partie $C$,
+$$
+\begin{aligned}
+&(C_n = C) \cap (X_{n+1} = k + 1) \\
+&= (C_n = C) \cap (U_{n+1} \notin C).
+\end{aligned}
+$$
+Comme $C_n$ et $U_{n+1}$ sont indépendantes (lemme des coalitions), et que $C$ a $N - k$ éléments hors de lui :
+$$
+\begin{aligned}
+&P\big((C_n = C) \cap (U_{n+1} \notin C)\big) \\
+&= P(C_n = C) \times \frac{N - k}{N}.
+\end{aligned}
+$$
+En sommant sur les parties $C$ à $k$ éléments :
+$$
+\begin{aligned}
+&P(X_n = k, X_{n+1} = k + 1) \\
+&= P(X_n = k) \times \frac{N - k}{N},
+\end{aligned}
+$$
+puis on divise par $P(X_n = k) \gt 0$. Le même raisonnement, avec $U_{n+1} \in C$, donne la probabilité $\dfrac{k}{N}$ de passer à $k - 1$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P(X_{n+1} = k + 1 \mid X_n = k) = \dfrac{N - k}{N}$ et $P(X_{n+1} = k - 1 \mid X_n = k) = \dfrac{k}{N}$. Pour $N = 4$ : de $k$ vers $k + 1$, les probabilités $1$, $\dfrac{3}{4}$, $\dfrac{1}{2}$, $\dfrac{1}{4}$ ; de $k + 1$ vers $k$, les probabilités $\dfrac{1}{4}$, $\dfrac{1}{2}$, $\dfrac{3}{4}$, $1$.
+:::
+
+::: retenir
+La loi de $X_{n+1}$ sachant $(X_n = k)$ ne dépend que de $k$ : ni de $n$, ni de la façon dont on est arrivé en $k$. C’est ce qui fait de $(X_n)$ une **chaîne de Markov**, et le graphe de transition résume toute la dynamique.
+:::
+
+## Question 2 : La formule des probabilités totales
+
+::: methode
+Pour être en $k$ à l’étape $n + 1$, il faut venir de $k - 1$ ou de $k + 1$ : on applique la formule des probabilités totales avec le système complet $\big((X_n = j)\big)_{0 \le j \le N}$.
+:::
+
+::: etape Les chemins qui mènent en $k$
+$$
+\begin{aligned}
+&P(X_{n+1} = k) \\
+&= \sum_{j=0}^{N} P(X_{n+1} = k \mid X_n = j) \\
+&\qquad \times P(X_n = j),
+\end{aligned}
+$$
+avec la convention du cours pour les termes tels que $P(X_n = j) = 0$. D’après la question 1, seuls $j = k - 1$ (probabilité de transition $\dfrac{N - (k - 1)}{N}$) et $j = k + 1$ (probabilité $\dfrac{k + 1}{N}$) donnent des termes non nuls ; si $k = 0$ ou $k = N$, l’un des deux n’existe pas, ce que traduit la convention de l’énoncé.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+&P(X_{n+1} = k) \\
+&= \frac{N - k + 1}{N}\,P(X_n = k - 1) \\
+&\quad + \frac{k + 1}{N}\,P(X_n = k + 1).
+\end{aligned}
+$$
+:::
+
+## Question 3 : $N = 4$, départ de $0$
+
+::: methode
+On applique la formule de la question 2 étape par étape, en partant de $X_0 = 0$ ; le graphe de transition guide le calcul.
+:::
+
+::: etape Les quatre premières lois
+- $X_1$ : de $0$, on va en $1$ avec la probabilité $1$ : $P(X_1 = 1) = 1$.
+- $X_2$ : de $1$, on va en $0$ avec la probabilité $\dfrac{1}{4}$ et en $2$ avec la probabilité $\dfrac{3}{4}$.
+- $X_3$ : $P(X_3 = 1) = \dfrac{1}{4} + \dfrac{1}{2} \times \dfrac{3}{4} = \dfrac{5}{8}$ et $P(X_3 = 3) = \dfrac{1}{2} \times \dfrac{3}{4} = \dfrac{3}{8}$.
+- $X_4$ : $P(X_4 = 0) = \dfrac{1}{4} \times \dfrac{5}{8} = \dfrac{5}{32}$, $P(X_4 = 4) = \dfrac{1}{4} \times \dfrac{3}{8} = \dfrac{3}{32}$ et
+$$P(X_4 = 2) = \frac{3}{4}\left(\frac{5}{8} + \frac{3}{8}\right) = \frac{3}{4}.$$
+:::
+
+[IMAGE_3]
+
+::: etape Pas de convergence
+À chaque étape, $X_n$ change de $\pm 1$ : $X_n$ a la parité de $n$ (car $x_0 = 0$). La loi de $X_n$ ne dépend pas de l’horizon $T \ge n$ choisi, et $T$ est aussi grand que l’on veut. Donc, pour tout $k$, $P(X_n = k) = 0$ pour une infinité de valeurs de $n$ (celles de parité différente de $k$). Si chaque suite $\big(P(X_n = k)\big)_n$ convergeait, sa limite serait donc nulle, et la somme des $5$ limites vaudrait $0$, alors que $\displaystyle\sum_{k=0}^{4} P(X_n = k) = 1$ pour tout $n$ : c’est impossible.
+:::
+
+::: resultat
+$X_1 = 1$ ; $X_2$ vaut $0$ ou $2$ avec les probabilités $\dfrac{1}{4}$ et $\dfrac{3}{4}$ ; $X_3$ vaut $1$ ou $3$ avec les probabilités $\dfrac{5}{8}$ et $\dfrac{3}{8}$ ; $X_4$ vaut $0$, $2$ ou $4$ avec les probabilités $\dfrac{5}{32}$, $\dfrac{3}{4}$ et $\dfrac{3}{32}$. La parité alterne : les lois ne convergent pas.
+:::
+
+::: attention
+Ne pas croire que la chaîne « se stabilise » nécessairement : avec un départ fixé, la parité de $X_n$ alterne à chaque étape, et la loi de $X_n$ ne peut pas converger.
+:::
+
+## Question 4 : Une loi invariante
+
+::: methode
+On calcule $\Phi(\pi)$ avec deux identités sur les coefficients binomiaux, qui permettent de tout exprimer à l’aide de $\dbinom{N}{k}$.
+:::
+
+::: etape Deux identités
+Pour $1 \le k \le N$ :
+$$
+\begin{aligned}
+&(N - k + 1)\binom{N}{k - 1} \\
+&= \frac{N!}{(k - 1)!\,(N - k)!} \\
+&= k \binom{N}{k},
+\end{aligned}
+$$
+et, pour $0 \le k \le N - 1$, de même :
+$$
+\begin{aligned}
+&(k + 1)\binom{N}{k + 1} \\
+&= \frac{N!}{k!\,(N - k - 1)!} \\
+&= (N - k)\binom{N}{k}.
+\end{aligned}
+$$
+Ces égalités restent vraies pour $k = 0$ et $k = N$ respectivement, avec les conventions $\dbinom{N}{-1} = \dbinom{N}{N+1} = 0$ (les deux membres sont nuls).
+:::
+
+::: etape Le calcul de $\Phi(\pi)$
+Avec $\pi_k = \dbinom{N}{k} \dfrac{1}{2^N}$, les deux identités donnent
+$$
+\begin{aligned}
+\frac{N - k + 1}{N}\,\pi_{k-1} &= \frac{k}{N}\,\pi_k, \\
+\frac{k + 1}{N}\,\pi_{k+1} &= \frac{N - k}{N}\,\pi_k.
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+\Phi(\pi)_k &= \frac{k}{N}\,\pi_k + \frac{N - k}{N}\,\pi_k \\
+&= \pi_k.
+\end{aligned}
+$$
+:::
+
+::: resultat
+La loi $\mathcal{B}\left(N, \dfrac{1}{2}\right)$ est invariante : si $X_n$ suit cette loi, $X_{n+1}$ la suit aussi.
+:::
+
+::: retenir
+Interprétation : si l’on place au départ chaque boule dans $A$ ou dans $B$ à pile ou face, indépendamment, le nombre de boules dans $A$ suit la loi $\mathcal{B}\left(N, \dfrac{1}{2}\right)$, et cette loi ne change plus au cours du temps. C’est l’état d’équilibre statistique du gaz ; pour $N$ grand, il est très concentré autour de $\dfrac{N}{2}$ (inégalité de Bienaymé-Tchebychev).
+:::
+
+## Question 5 : L’espérance
+
+::: methode
+On multiplie la relation de la question 2 par $k$, on somme sur $k$, et l’on change d’indice dans chacune des deux sommes pour faire apparaître les $P(X_n = j)$.
+:::
+
+::: etape La relation de récurrence
+Notons $a_j = P(X_n = j)$, avec $a_{-1} = a_{N+1} = 0$. Alors
+$$
+\begin{aligned}
+m_{n+1} &= \sum_{k} k\,\frac{N - k + 1}{N}\,a_{k-1} \\
+&\quad + \sum_{k} k\,\frac{k + 1}{N}\,a_{k+1}.
+\end{aligned}
+$$
+Avec $j = k - 1$ dans la première somme et $j = k + 1$ dans la seconde, les termes nuls mis à part :
+$$m_{n+1} = \sum_{j=0}^{N} \frac{c_j}{N}\,a_j,$$
+où $c_j = (j + 1)(N - j) + (j - 1)j$. Or $c_j$ se simplifie :
+$$
+\begin{aligned}
+&(j + 1)(N - j) + (j - 1)j \\
+&= Nj - j^2 + N - j + j^2 - j \\
+&= (N - 2)\,j + N,
+\end{aligned}
+$$
+donc
+$$m_{n+1} = \left(1 - \frac{2}{N}\right) m_n + 1.$$
+:::
+
+::: etape La suite arithmético-géométrique
+Le point fixe $\ell$ vérifie $\ell = \left(1 - \dfrac{2}{N}\right)\ell + 1$, soit $\ell = \dfrac{N}{2}$. La suite $\left(m_n - \dfrac{N}{2}\right)$ est géométrique de raison $1 - \dfrac{2}{N}$, d’où
+$$
+\begin{aligned}
+m_n &= \frac{N}{2} + \left(x_0 - \frac{N}{2}\right) \\
+&\quad \times \left(1 - \frac{2}{N}\right)^n.
+\end{aligned}
+$$
+Comme $0 \le 1 - \dfrac{2}{N} \lt 1$, le second terme tend vers $0$ : $m_n$ tend vers $\dfrac{N}{2}$.
+:::
+
+::: etape Comparaison avec la question 3
+Pour $N = 4$ et $x_0 = 0$ : $m_n = 2 - 2 \times \left(\dfrac{1}{2}\right)^n$, soit $m_1 = 1$, $m_2 = \dfrac{3}{2}$, $m_3 = \dfrac{7}{4}$, $m_4 = \dfrac{15}{8}$. Contrôle sur la loi de $X_4$ : $2 \times \dfrac{3}{4} + 4 \times \dfrac{3}{32} = \dfrac{15}{8}$.
+:::
+
+::: resultat
+$m_{n+1} = \left(1 - \dfrac{2}{N}\right) m_n + 1$ et
+$$
+\begin{aligned}
+m_n &= \frac{N}{2} + \left(x_0 - \frac{N}{2}\right) \\
+&\quad \times \left(1 - \frac{2}{N}\right)^n,
+\end{aligned}
+$$
+qui tend vers $\dfrac{N}{2}$.
+:::
+
+::: retenir
+L’espérance converge vers $\dfrac{N}{2}$, exponentiellement vite, alors que les lois oscillent (question 3) : une suite d’espérances peut converger sans que les lois convergent. En moyenne, les deux compartiments s’équilibrent.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Par indépendance de $U_{n+1}$ et de $C_n$ :
+   - transitions $\dfrac{N - k}{N}$ (vers $k + 1$) et $\dfrac{k}{N}$ (vers $k - 1$) ;
+   - pour $N = 4$, vers la droite : $1$, $\dfrac{3}{4}$, $\dfrac{1}{2}$, $\dfrac{1}{4}$ ;
+   - vers la gauche : $\dfrac{1}{4}$, $\dfrac{1}{2}$, $\dfrac{3}{4}$, $1$.
+2. Formule des probabilités totales avec le système complet $\big((X_n = j)\big)_j$.
+3. $X_1 = 1$ ; pas de convergence (parité) ;
+   - $X_2$ : $\dfrac{1}{4}$, $\dfrac{3}{4}$ en $0$, $2$ ;
+   - $X_3$ : $\dfrac{5}{8}$, $\dfrac{3}{8}$ en $1$, $3$ ;
+   - $X_4$ : $\dfrac{5}{32}$, $\dfrac{3}{4}$, $\dfrac{3}{32}$ en $0$, $2$, $4$.
+4. $\Phi(\pi) = \pi$ pour $\pi = \mathcal{B}\left(N, \dfrac{1}{2}\right)$ : loi d’équilibre.
+5. $m_n - \dfrac{N}{2} = \left(x_0 - \dfrac{N}{2}\right)\left(1 - \dfrac{2}{N}\right)^n$, donc $m_n$ tend vers $\dfrac{N}{2}$.
+
+===
+
+=== Entraînement - Inégalités de Markov et de Bienaymé-Tchebychev : des bornes optimales
+Id: 5749
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un serveur reçoit chaque seconde un nombre aléatoire $X$ de requêtes. On ne connaît pas la loi de $X$, seulement quelques-unes de ses caractéristiques : on cherche ce qu’elles permettent d’affirmer. Toutes les variables aléatoires sont définies sur des univers finis.
+
+1. On sait seulement que $X \ge 0$ et $\mathrm{E}(X) = 20$. Majorer $P(X \ge 50)$. Montrer que cette majoration ne peut pas être améliorée : construire une variable aléatoire positive d’espérance $20$ pour laquelle $P(X \ge 50)$ est égal à ce majorant.
+2. On sait de plus que $\mathrm{V}(X) = 16$.
+   - a) Majorer $P(|X - 20| \ge 10)$ et $P(X \ge 50)$, puis minorer $P(10 \lt X \lt 30)$.
+   - b) Déterminer un réel $a \gt 0$ tel que $P(|X - 20| \lt a) \ge 0{,}95$.
+3. Soient $m \in \mathbb{R}$ et deux réels $\sigma$, $\varepsilon$ tels que $0 \lt \sigma \le \varepsilon$. Construire une variable aléatoire $X$ telle que $\mathrm{E}(X) = m$, $\mathrm{V}(X) = \sigma^2$ et $P(|X - m| \ge \varepsilon) = \dfrac{\sigma^2}{\varepsilon^2}$. Que peut-on en conclure ?
+4. Une inégalité d’un seul côté. Soient $X$ une variable aléatoire réelle d’espérance $m$ et de variance $\sigma^2 \gt 0$, et $a \gt 0$.
+   - a) Montrer que pour tout réel $t \ge 0$, $P(X - m \ge a) \le \dfrac{\sigma^2 + t^2}{(a + t)^2}$.
+   - b) En choisissant bien $t$, montrer que $P(X - m \ge a) \le \dfrac{\sigma^2}{\sigma^2 + a^2}$.
+   - c) Pour le serveur, comparer les majorations de $P(X \ge 24)$ obtenues par l’inégalité de Bienaymé-Tchebychev et par cette inégalité.
+5. On suppose enfin que $X$ suit la loi binomiale $\mathcal{B}\left(100, \dfrac{1}{5}\right)$ : $100$ clients envoient chacun une requête avec la probabilité $\dfrac{1}{5}$, indépendamment. Vérifier que $\mathrm{E}(X) = 20$ et $\mathrm{V}(X) = 16$. Le programme ci-dessous calcule trois probabilités exactes ; comparer ses résultats aux majorations précédentes.
+
+```python
+from math import comb
+
+def p(k):
+    return (comb(100, k) * 0.2**k
+            * 0.8**(100 - k))
+
+K = range(101)
+a = sum(p(k) for k in K if k >= 50)
+b = sum(p(k) for k in K
+        if abs(k - 20) >= 10)
+c = sum(p(k) for k in K if k >= 24)
+print(f"{a:.1e}")
+print(f"{b:.4f}")
+print(f"{c:.4f}")
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’inégalité de Markov et son cas d’égalité
+
+::: methode
+$X$ est positive et l’on ne connaît que son espérance : c’est exactement le cadre de l’inégalité de Markov. Pour montrer qu’on ne peut pas faire mieux, on cherche une variable qui réalise l’égalité. Dans la preuve du cours, l’inégalité $a\,\mathbf{1}_{(X \ge a)} \le X$ est une égalité lorsque $X$ ne prend que les valeurs $0$ et $a$.
+:::
+
+::: etape La majoration
+$$P(X \ge 50) \le \frac{\mathrm{E}(X)}{50} = \frac{20}{50} = 0{,}4.$$
+:::
+
+::: etape Une variable qui atteint la borne
+Prenons $\Omega = \{\omega_1, \omega_2\}$, avec $P(\{\omega_1\}) = 0{,}4$ et $P(\{\omega_2\}) = 0{,}6$, et $X(\omega_1) = 50$, $X(\omega_2) = 0$. Alors $X \ge 0$, $\mathrm{E}(X) = 50 \times 0{,}4 = 20$ et $P(X \ge 50) = 0{,}4$.
+:::
+
+::: resultat
+$P(X \ge 50) \le 0{,}4$, et ce majorant est atteint : sans autre information, on ne peut pas faire mieux.
+:::
+
+## Question 2 : L’apport de la variance
+
+::: methode
+Connaître la variance permet de contrôler l’écart à l’espérance, des deux côtés : on applique l’inégalité de Bienaymé-Tchebychev, puis on passe au contraire pour minorer.
+:::
+
+::: etape a) Majorations et minoration
+$$P(|X - 20| \ge 10) \le \frac{16}{10^2} = 0{,}16.$$
+Si $X \ge 50$, alors $X - 20 \ge 30$ : l’événement $(X \ge 50)$ est inclus dans $(|X - 20| \ge 30)$, donc, par croissance,
+$$P(X \ge 50) \le \frac{16}{30^2} = \frac{4}{225} \approx 0{,}018,$$
+plus de vingt fois mieux que l’inégalité de Markov. Enfin, $(10 \lt X \lt 30)$ est le contraire de $(|X - 20| \ge 10)$ :
+$$P(10 \lt X \lt 30) \ge 1 - 0{,}16 = 0{,}84.$$
+:::
+
+::: etape b) Un intervalle à $95\,\%$
+On veut $P(|X - 20| \ge a) \le 0{,}05$ ; il suffit que $\dfrac{16}{a^2} \le 0{,}05$, c’est-à-dire $a^2 \ge 320$. Avec $a = \sqrt{320} = 8\sqrt{5} \approx 17{,}9$, on obtient $P(|X - 20| \lt a) \ge 0{,}95$.
+:::
+
+::: resultat
+$P(|X - 20| \ge 10) \le 0{,}16$, $P(X \ge 50) \le \dfrac{4}{225} \approx 0{,}018$, $P(10 \lt X \lt 30) \ge 0{,}84$ ; $a = 8\sqrt{5} \approx 17{,}9$ convient.
+:::
+
+::: attention
+L’événement $(X \ge 50)$ n’est pas égal à $(|X - 20| \ge 30)$ : il y est seulement inclus. C’est la croissance de $P$ qui permet de conclure.
+:::
+
+## Question 3 : Une variable qui atteint la borne de Bienaymé-Tchebychev
+
+::: methode
+La preuve de Bienaymé-Tchebychev applique l’inégalité de Markov à $(X - m)^2$ : il y a égalité lorsque $(X - m)^2$ ne prend que les valeurs $0$ et $\varepsilon^2$, c’est-à-dire lorsque $X$ ne prend que les valeurs $m - \varepsilon$, $m$, $m + \varepsilon$. On choisit les probabilités pour obtenir la variance voulue.
+:::
+
+::: etape La construction
+Posons $r = \dfrac{\sigma^2}{2\varepsilon^2}$ ; comme $\sigma \le \varepsilon$, on a $0 \lt r \le \dfrac{1}{2}$, donc $1 - 2r \ge 0$. Sur $\Omega = \{1, 2, 3\}$, on définit $X$ égale à $m - \varepsilon$, $m$, $m + \varepsilon$ avec les probabilités $r$, $1 - 2r$, $r$ : c’est bien une distribution de probabilités.
+:::
+
+::: etape Les vérifications
+$$
+\begin{aligned}
+\mathrm{E}(X) &= r(m - \varepsilon) + (1 - 2r)m \\
+&\quad + r(m + \varepsilon) = m,
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\mathrm{V}(X) &= r\varepsilon^2 + (1 - 2r) \times 0 + r\varepsilon^2 \\
+&= 2r\varepsilon^2 = \sigma^2,
+\end{aligned}
+$$
+et enfin $P(|X - m| \ge \varepsilon) = 2r = \dfrac{\sigma^2}{\varepsilon^2}$.
+:::
+
+::: resultat
+La variable égale à $m \pm \varepsilon$ avec la probabilité $\dfrac{\sigma^2}{2\varepsilon^2}$ chacune, et à $m$ sinon, atteint la borne. L’inégalité de Bienaymé-Tchebychev ne peut donc pas être améliorée lorsque l’on ne connaît que l’espérance et la variance.
+:::
+
+## Question 4 : Une inégalité d’un seul côté
+
+::: methode
+Pour un écart d’un seul côté, on décale de $t \ge 0$ avant d’élever au carré, puis on applique l’inégalité de Markov à la variable positive $(X - m + t)^2$. On choisit enfin $t$ pour rendre la borne la plus petite possible.
+:::
+
+::: etape a) La majoration
+Si $X - m \ge a$, alors $X - m + t \ge a + t \gt 0$, donc $(X - m + t)^2 \ge (a + t)^2$. Par croissance, puis par l’inégalité de Markov :
+$$
+\begin{aligned}
+&P(X - m \ge a) \\
+&\le \frac{\mathrm{E}\big((X - m + t)^2\big)}{(a + t)^2}.
+\end{aligned}
+$$
+En développant, et comme $\mathrm{E}(X - m) = 0$ :
+$$
+\begin{aligned}
+&\mathrm{E}\big((X - m + t)^2\big) \\
+&= \mathrm{E}\big((X - m)^2\big) + 2t\,\mathrm{E}(X - m) \\
+&\quad + t^2 = \sigma^2 + t^2.
+\end{aligned}
+$$
+:::
+
+::: etape b) Le meilleur choix de $t$
+Soit $g(t) = \dfrac{\sigma^2 + t^2}{(a + t)^2}$ pour $t \ge 0$. Après simplification par $a + t \gt 0$ :
+$$g'(t) = \frac{2(at - \sigma^2)}{(a + t)^3}.$$
+$g$ décroît sur $\left[0, \dfrac{\sigma^2}{a}\right]$ et croît ensuite : son minimum est atteint en $t_0 = \dfrac{\sigma^2}{a}$, et
+$$
+\begin{aligned}
+g(t_0) &= \frac{\sigma^2 (a^2 + \sigma^2)/a^2}{(a^2 + \sigma^2)^2/a^2} \\
+&= \frac{\sigma^2}{\sigma^2 + a^2}.
+\end{aligned}
+$$
+:::
+
+::: etape c) Application au serveur
+Avec $m = 20$, $\sigma^2 = 16$ et $a = 4$ : par l’inégalité de Bienaymé-Tchebychev, $P(X \ge 24)$ est majorée par $P(|X - 20| \ge 4)$, elle-même majorée par $\dfrac{16}{16} = 1$, ce qui n’apprend rien, alors que la nouvelle inégalité donne
+$$P(X \ge 24) \le \frac{16}{16 + 16} = \frac{1}{2}.$$
+:::
+
+::: resultat
+$P(X - m \ge a) \le \dfrac{\sigma^2}{\sigma^2 + a^2}$ ; pour $P(X \ge 24)$, on passe d’une majoration inutile, $1$, à $\dfrac{1}{2}$.
+:::
+
+::: retenir
+Cette inégalité est l’inégalité de Cantelli. Elle n’est pas au programme comme résultat, mais sa preuve est typique : décaler, élever au carré, appliquer l’inégalité de Markov, puis optimiser le paramètre.
+:::
+
+## Question 5 : Comparaison avec une loi précise
+
+::: methode
+Le nombre de requêtes compte des succès indépendants, de même probabilité : c’est une loi binomiale, dont l’espérance et la variance sont connues. On compare ensuite les probabilités exactes calculées par le programme aux majorations.
+:::
+
+::: etape Espérance et variance
+$$\mathrm{E}(X) = 100 \times \frac{1}{5} = 20,$$
+$$\mathrm{V}(X) = 100 \times \frac{1}{5} \times \frac{4}{5} = 16.$$
+:::
+
+::: etape Le programme
+La fonction `p(k)` calcule $P(X = k)$ ; `a`, `b` et `c` sont les sommes qui donnent $P(X \ge 50)$, $P(|X - 20| \ge 10)$ et $P(X \ge 24)$. Le programme affiche :
+
+```console
+2.1e-11
+0.0169
+0.1891
+```
+:::
+
+::: etape La comparaison
+- $P(X \ge 50) \approx 2{,}1 \times 10^{-11}$, pour le majorant $0{,}018$ (question 2) ;
+- $P(|X - 20| \ge 10) \approx 0{,}0169$, pour le majorant $0{,}16$ ;
+- $P(X \ge 24) \approx 0{,}1891$, pour le majorant $0{,}5$ (question 4).
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\mathrm{E}(X) = 20$ et $\mathrm{V}(X) = 16$ ; les probabilités exactes, environ $2{,}1 \times 10^{-11}$, $0{,}0169$ et $0{,}1891$, sont bien inférieures aux majorants : ceux-ci sont justes, mais prudents.
+:::
+
+::: attention
+Ces majorations ne sont pas « fausses » : elles valent pour **toutes** les lois ayant cette espérance et cette variance, y compris les lois extrêmes des questions 1 et 3. C’est le prix de leur universalité.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P(X \ge 50) \le 0{,}4$ ; atteint pour $X = 50$ avec la probabilité $0{,}4$ et $X = 0$ sinon.
+2. $0{,}16$ ; $\dfrac{4}{225} \approx 0{,}018$ ; au moins $0{,}84$ ; $a = 8\sqrt{5} \approx 17{,}9$.
+3. $X = m \pm \varepsilon$ avec la probabilité $\dfrac{\sigma^2}{2\varepsilon^2}$ chacune, $X = m$ sinon : la borne est optimale.
+4. Inégalité d’un seul côté :
+   - $P(X - m \ge a) \le \dfrac{\sigma^2}{\sigma^2 + a^2}$ ;
+   - pour $P(X \ge 24)$ : $1$ contre $\dfrac{1}{2}$.
+5. $\mathrm{E}(X) = 20$, $\mathrm{V}(X) = 16$ ; exactes : $2{,}1 \times 10^{-11}$, $0{,}0169$, $0{,}1891$, bien en dessous des majorants.
+
+===
+
+=== Approfondissement - Permutation aléatoire : le nombre de records
+Id: 5750
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. On range $n$ personnes de tailles deux à deux distinctes dans une file, dans un ordre choisi au hasard. On numérote les tailles de $1$ (la plus petite) à $n$ (la plus grande), et l’on modélise la file par une permutation $\sigma$ de $\{1, \dots, n\}$, où $\sigma(k)$ est le numéro de taille de la $k$-ième personne : l’univers est le groupe symétrique $S_n$, muni de la probabilité uniforme.
+
+Le rang $k$ est un **record** si $\sigma(k) \gt \sigma(i)$ pour tout $i \lt k$ : la $k$-ième personne est plus grande que toutes celles qui la précèdent (le rang $1$ est toujours un record). On note $I_k$ la variable qui vaut $1$ si $k$ est un record et $0$ sinon, et $R_n = I_1 + \cdots + I_n$ le nombre de records.
+
+[IMAGE_1]
+
+1. Déterminer les records de la permutation de la figure ($n = 8$). Pour $n = 3$, dresser la liste des $6$ permutations et de leurs records ; en déduire la loi de $R_3$ et $\mathrm{E}(R_3)$.
+2. **Rangs relatifs.** Pour $\sigma \in S_n$ et $k \in \{1, \dots, n\}$, on note $r_k(\sigma)$ le rang de $\sigma(k)$ parmi $\sigma(1), \dots, \sigma(k)$ : c’est le nombre d’indices $i \le k$ tels que $\sigma(i) \le \sigma(k)$. On pose $E_n = \{1\} \times \{1, 2\} \times \cdots \times \{1, \dots, n\}$.
+   - a) Montrer que l’application $\Phi : \sigma \mapsto \big(r_1(\sigma), \dots, r_n(\sigma)\big)$ est une bijection de $S_n$ sur $E_n$. On montrera que l’on retrouve $\sigma(n)$, puis $\sigma(n - 1)$, etc., à partir de $\Phi(\sigma)$.
+   - b) En déduire que les variables aléatoires $r_1, \dots, r_n$ sont indépendantes, $r_k$ suivant la loi uniforme sur $\{1, \dots, k\}$.
+3. Montrer que $I_1, \dots, I_n$ sont indépendantes et que $I_k \sim \mathcal{B}\left(\dfrac{1}{k}\right)$. En déduire $\mathrm{E}(R_n)$ et $\mathrm{V}(R_n)$ à l’aide de $H_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k}$ et $K_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k^2}$.
+4. Ordre de grandeur de $R_n$.
+   - a) À l’aide de l’inégalité $\ln(1 + x) \le x$, valable pour $x \gt -1$, montrer que $\ln(n + 1) \le H_n \le 1 + \ln n$.
+   - b) Montrer que pour tout $\varepsilon \gt 0$, $P\big(|R_n - H_n| \ge \varepsilon H_n\big) \le \dfrac{1}{\varepsilon^2 H_n}$. Que peut-on en conclure sur l’ordre de grandeur de $R_n$ lorsque $n$ est grand ?
+   - c) Pour $n = 10^6$, on a $H_n \approx 14{,}39$. Donner un intervalle qui contient $R_n$ avec une probabilité au moins $0{,}7$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Premiers exemples
+
+::: methode
+On lit chaque permutation de gauche à droite en retenant le plus grand numéro rencontré jusque-là : un record est un rang où ce maximum augmente. Pour $n = 3$, la probabilité est uniforme sur les $3! = 6$ permutations.
+:::
+
+::: etape La permutation de la figure
+$\sigma = (3, 1, 5, 4, 7, 2, 8, 6)$ : les maxima successifs sont $3, 3, 5, 5, 7, 7, 8, 8$. Le maximum augmente aux rangs $1$, $3$, $5$ et $7$ : ce sont les records, et $R_8 = 4$ pour cette permutation.
+:::
+
+[IMAGE_2]
+
+::: etape Le cas $n = 3$
+On écrit chaque permutation sous la forme $\big(\sigma(1), \sigma(2), \sigma(3)\big)$.
+
+| Permutation | Records | $R_3$ |
+|---|---|---|
+| $(1, 2, 3)$ | $1$, $2$, $3$ | $3$ |
+| $(1, 3, 2)$ | $1$, $2$ | $2$ |
+| $(2, 1, 3)$ | $1$, $3$ | $2$ |
+| $(2, 3, 1)$ | $1$, $2$ | $2$ |
+| $(3, 1, 2)$ | $1$ | $1$ |
+| $(3, 2, 1)$ | $1$ | $1$ |
+:::
+
+::: etape La loi de $R_3$
+$P(R_3 = 1) = \dfrac{2}{6} = \dfrac{1}{3}$, $P(R_3 = 2) = \dfrac{3}{6} = \dfrac{1}{2}$ et $P(R_3 = 3) = \dfrac{1}{6}$, donc
+$$
+\begin{aligned}
+\mathrm{E}(R_3) &= \frac{1}{3} + 2 \times \frac{1}{2} + 3 \times \frac{1}{6} \\
+&= \frac{11}{6}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Records de la figure : rangs $1$, $3$, $5$, $7$. $R_3$ vaut $1$, $2$, $3$ avec les probabilités $\dfrac{1}{3}$, $\dfrac{1}{2}$, $\dfrac{1}{6}$, et $\mathrm{E}(R_3) = \dfrac{11}{6} = 1 + \dfrac{1}{2} + \dfrac{1}{3}$.
+:::
+
+## Question 2 : Les rangs relatifs
+
+::: methode
+Entre deux ensembles finis de même cardinal, l’injectivité suffit pour obtenir une bijection (chapitre « Dénombrement ») : on montre que l’on reconstruit $\sigma$ à partir de ses rangs relatifs, en partant de la fin. Ensuite, la probabilité uniforme sur $S_n$ se transporte en la probabilité uniforme sur le produit $E_n$, dont les coordonnées sont indépendantes.
+:::
+
+::: etape Les valeurs de $\Phi$
+Le nombre $r_k(\sigma)$ compte des indices $i \in \{1, \dots, k\}$, dont $i = k$ lui-même : $1 \le r_k(\sigma) \le k$. Donc $\Phi(\sigma) \in E_n$.
+:::
+
+::: etape On reconstruit $\sigma$
+Pour $k \in \{1, \dots, n\}$, l’ensemble $\{\sigma(1), \dots, \sigma(k)\}$ est le complémentaire de $\{\sigma(k + 1), \dots, \sigma(n)\}$ dans $\{1, \dots, n\}$, et $r_k(\sigma)$ est le rang de $\sigma(k)$ dans cet ensemble : $\sigma(k)$ est son $r_k(\sigma)$-ième plus petit élément. Ainsi $\sigma(n)$ est le $r_n(\sigma)$-ième élément de $\{1, \dots, n\}$, c’est-à-dire $r_n(\sigma)$ ; puis, connaissant $\sigma(n)$ et $r_{n-1}(\sigma)$, on obtient $\sigma(n - 1)$, et ainsi de suite jusqu’à $\sigma(1)$. Deux permutations qui ont la même image par $\Phi$ sont donc égales : $\Phi$ est injective.
+:::
+
+::: etape La bijectivité
+$|S_n| = n!$ et $|E_n| = 1 \times 2 \times \cdots \times n = n!$. Une injection entre deux ensembles finis de même cardinal est une bijection : $\Phi$ est bijective.
+:::
+
+::: etape b) La loi du $n$-uplet des rangs
+Pour $a = (a_1, \dots, a_n) \in E_n$, l’événement $(r_1 = a_1, \dots, r_n = a_n)$ est le singleton $\{\Phi^{-1}(a)\}$, de probabilité $\dfrac{1}{n!}$. Pour la loi de $r_k$ : les éléments de $E_n$ dont la $k$-ième coordonnée vaut $a_k$ sont au nombre de $\dfrac{n!}{k}$ (on choisit librement les autres coordonnées), donc
+$$P(r_k = a_k) = \frac{n!/k}{n!} = \frac{1}{k}.$$
+Ainsi
+$$
+\begin{aligned}
+&P(r_1 = a_1, \dots, r_n = a_n) \\
+&= \frac{1}{n!} = \prod_{k=1}^{n} \frac{1}{k} \\
+&= \prod_{k=1}^{n} P(r_k = a_k) :
+\end{aligned}
+$$
+la loi du $n$-uplet est le produit des lois.
+:::
+
+::: resultat
+$\Phi$ est une bijection de $S_n$ sur $E_n$ ; les rangs relatifs $r_1, \dots, r_n$ sont indépendants, et $r_k$ suit la loi uniforme sur $\{1, \dots, k\}$.
+:::
+
+::: attention
+Les valeurs $\sigma(1), \dots, \sigma(n)$ ne sont **pas** indépendantes : elles sont deux à deux distinctes. Ce sont les rangs relatifs qui le sont. Bien choisir les variables est souvent la clé d’un exercice de probabilités.
+:::
+
+## Question 3 : La loi de $R_n$
+
+::: methode
+$R_n$ compte les records : c’est une somme d’indicatrices. Chaque $I_k$ ne dépend que de $r_k$ : le lemme des coalitions donne l’indépendance, et les variances s’ajoutent.
+:::
+
+::: etape Les records et les rangs relatifs
+Le rang $k$ est un record si et seulement si $\sigma(k)$ est le plus grand des nombres $\sigma(1), \dots, \sigma(k)$, c’est-à-dire $r_k(\sigma) = k$. Donc $I_k = \mathbf{1}_{(r_k = k)}$ est une fonction de la seule variable $r_k$.
+:::
+
+::: etape Indépendance et loi
+Des fonctions de variables indépendantes, prises chacune dans un paquet différent, sont indépendantes (lemme des coalitions) : $I_1, \dots, I_n$ sont indépendantes. De plus $P(I_k = 1) = P(r_k = k) = \dfrac{1}{k}$, donc $I_k \sim \mathcal{B}\left(\dfrac{1}{k}\right)$.
+:::
+
+::: etape Espérance et variance
+Par linéarité, $\mathrm{E}(R_n) = \displaystyle\sum_{k=1}^{n} \frac{1}{k} = H_n$. Par indépendance, les variances s’ajoutent :
+$$
+\begin{aligned}
+\mathrm{V}(R_n) &= \sum_{k=1}^{n} \frac{1}{k}\left(1 - \frac{1}{k}\right) \\
+&= H_n - K_n.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$I_1, \dots, I_n$ sont indépendantes, $I_k \sim \mathcal{B}\left(\dfrac{1}{k}\right)$, $\mathrm{E}(R_n) = H_n$ et $\mathrm{V}(R_n) = H_n - K_n$.
+:::
+
+## Question 4 : L’ordre de grandeur de $R_n$
+
+::: methode
+On encadre $H_n$ par des logarithmes à l’aide de sommes télescopiques, puis l’inégalité de Bienaymé-Tchebychev contrôle l’écart relatif de $R_n$ à son espérance $H_n$.
+:::
+
+::: etape a) L’encadrement de $H_n$
+Pour $k \ge 1$, avec $x = \dfrac{1}{k}$ : $\ln\left(1 + \dfrac{1}{k}\right) \le \dfrac{1}{k}$, c’est-à-dire $\ln(k + 1) - \ln k \le \dfrac{1}{k}$. En sommant pour $k$ de $1$ à $n$, la somme télescopique donne $\ln(n + 1) \le H_n$. Pour $k \ge 2$, avec $x = -\dfrac{1}{k} \gt -1$ : $\ln\left(1 - \dfrac{1}{k}\right) \le -\dfrac{1}{k}$, c’est-à-dire $\dfrac{1}{k} \le \ln k - \ln(k - 1)$. En sommant pour $k$ de $2$ à $n$ : $H_n - 1 \le \ln n$.
+:::
+
+::: etape b) La concentration
+Comme $\mathrm{V}(R_n) = H_n - K_n \le H_n$, l’inégalité de Bienaymé-Tchebychev avec l’écart $\varepsilon H_n$ donne
+$$
+\begin{aligned}
+P\big(|R_n - H_n| \ge \varepsilon H_n\big) &\le \frac{H_n}{\varepsilon^2 H_n^2} \\
+&= \frac{1}{\varepsilon^2 H_n}.
+\end{aligned}
+$$
+Comme $H_n \ge \ln(n + 1)$ tend vers $+\infty$, ce majorant tend vers $0$ : pour $n$ grand, $\dfrac{R_n}{H_n}$ est proche de $1$ avec une probabilité proche de $1$. De plus, d’après a), $\dfrac{\ln(n + 1)}{\ln n} \le \dfrac{H_n}{\ln n} \le \dfrac{1}{\ln n} + 1$, et les deux bornes tendent vers $1$ : $H_n \sim \ln n$. Le nombre de records est donc de l’ordre de $\ln n$.
+:::
+
+::: etape c) Application numérique
+Avec $\varepsilon = \dfrac{1}{2}$ : $\dfrac{1}{\varepsilon^2 H_n} \approx \dfrac{4}{14{,}39} \approx 0{,}28 \le 0{,}3$. Donc, avec une probabilité au moins $0{,}72$, on a $|R_n - H_n| \lt \dfrac{H_n}{2}$, c’est-à-dire $7{,}19 \lt R_n \lt 21{,}59$ : $R_n$ est un entier compris entre $8$ et $21$.
+:::
+
+::: resultat
+$\ln(n + 1) \le H_n \le 1 + \ln n$ ; $P\big(|R_n - H_n| \ge \varepsilon H_n\big) \le \dfrac{1}{\varepsilon^2 H_n}$, donc $R_n$ est de l’ordre de $\ln n$ ; pour $n = 10^6$, $8 \le R_n \le 21$ avec une probabilité au moins $0{,}72$.
+:::
+
+::: retenir
+Au rang $k$, un record a la probabilité $\dfrac{1}{k}$ : les records deviennent de plus en plus rares, et sur un million de personnes, on n’en compte qu’une quinzaine en moyenne ($H_{10^6} \approx 14{,}39$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Records aux rangs $1$, $3$, $5$, $7$ ;
+   - $R_3$ vaut $1$, $2$, $3$ avec les probabilités $\dfrac{1}{3}$, $\dfrac{1}{2}$, $\dfrac{1}{6}$ ;
+   - $\mathrm{E}(R_3) = \dfrac{11}{6}$.
+2. On reconstruit $\sigma(n)$, puis $\sigma(n - 1)$, etc. : $\Phi$ est injective, donc bijective ($n!$ éléments de chaque côté) ; $r_1, \dots, r_n$ sont indépendants, $r_k \sim \mathcal{U}(\{1, \dots, k\})$.
+3. $I_k = \mathbf{1}_{(r_k = k)}$ : indépendantes, $I_k \sim \mathcal{B}\left(\dfrac{1}{k}\right)$ ; $\mathrm{E}(R_n) = H_n$, $\mathrm{V}(R_n) = H_n - K_n$.
+4. $\ln(n + 1) \le H_n \le 1 + \ln n$ ; $R_n$ est de l’ordre de $\ln n$ ; $8 \le R_n \le 21$ avec une probabilité au moins $0{,}72$.
+
+===
+
+=== Approfondissement - Loi faible des grands nombres : estimer π par la méthode de Monte-Carlo
+Id: 5751
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On fixe un entier $N \ge 1$ et l’on considère la grille $G = \{1, \dots, N\}^2$ et la partie $D$ de $G$ formée des points $(i, j)$ tels que $i^2 + j^2 \le N^2$ : ce sont les points de la grille situés dans le quart de disque de centre $(0, 0)$ et de rayon $N$. On note $p = \dfrac{|D|}{N^2}$.
+
+[IMAGE_1]
+
+Pour estimer $p$, on tire $n$ points $M_1, \dots, M_n$ de $G$, indépendants et de loi uniforme sur $G$. On note $X_k$ la variable qui vaut $1$ si $M_k \in D$ et $0$ sinon, et $F_n = \dfrac{X_1 + \cdots + X_n}{n}$ la fréquence des points tombés dans $D$.
+
+1. Justifier que $X_1, \dots, X_n$ sont indépendantes, de loi $\mathcal{B}(p)$. Calculer $\mathrm{E}(F_n)$ et $\mathrm{V}(F_n)$.
+2. Montrer que $p(1 - p) \le \dfrac{1}{4}$, puis que pour tout $\varepsilon \gt 0$, $P\big(|F_n - p| \ge \varepsilon\big) \le \dfrac{1}{4n\varepsilon^2}$. Pourquoi cette majoration est-elle utile, alors que $p$ est inconnu ?
+3. Combien de points suffit-il de tirer pour que $F_n$ approche $p$ à $0{,}01$ près avec une probabilité au moins $0{,}95$ ? Et pour une précision dix fois meilleure ?
+4. On admet que $p$ tend vers $\dfrac{\pi}{4}$ lorsque $N$ tend vers $+\infty$ (sommes de Riemann, chapitre « Intégration ») : $4F_n$ est alors une estimation de $\pi$. Le programme ci-dessous, avec $N = 1000$, calcule $4p$ exactement, puis $4F_n$ pour $n = 50\,000$ points tirés au hasard, et enfin répète $1000$ fois l’expérience avec $n = 2500$ points, en comptant les expériences pour lesquelles $|F_n - p| \ge 0{,}02$. Il affiche successivement `3.137548`, `3.1436` et `9`. Expliquer le calcul de $|D|$ et interpréter les deux premiers résultats.
+
+```python
+import random
+from math import isqrt
+random.seed(474)
+N = 1000
+nD = sum(isqrt(N*N - i*i)
+         for i in range(1, N + 1))
+p = nD / N**2
+print(4 * p)
+
+def dans_D():
+    i = random.randint(1, N)
+    j = random.randint(1, N)
+    return i*i + j*j <= N*N
+
+n = 50000
+c = 0
+for _ in range(n):
+    c += dans_D()
+print(4 * c / n)
+
+mauvais = 0
+for _ in range(1000):
+    c = 0
+    for _ in range(2500):
+        c += dans_D()
+    if abs(c / 2500 - p) >= 0.02:
+        mauvais += 1
+print(mauvais)
+```
+
+5. Comparer le troisième résultat avec la majoration de la question 2.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le modèle
+
+::: methode
+Chaque $X_k$ est une fonction du seul point $M_k$ : l’indépendance des points se transmet aux $X_k$ (lemme des coalitions). La loi de $X_k$ se lit sur la probabilité uniforme sur $G$. Ensuite, linéarité pour l’espérance, indépendance pour la variance.
+:::
+
+::: etape Indépendance et loi
+$X_k = \mathbf{1}_D(M_k)$ est une fonction de $M_k$, et les $M_k$ sont indépendants : par le lemme des coalitions, avec des paquets réduits à une variable, $X_1, \dots, X_n$ sont indépendantes. De plus, $P(X_k = 1) = P(M_k \in D)$, qui vaut $\dfrac{|D|}{|G|} = p$ : $X_k \sim \mathcal{B}(p)$.
+:::
+
+::: etape Espérance et variance
+$\mathrm{E}(F_n) = \dfrac{1}{n} \times np = p$. Par indépendance, $\mathrm{V}(X_1 + \cdots + X_n) = np(1 - p)$, donc
+$$\mathrm{V}(F_n) = \frac{np(1 - p)}{n^2} = \frac{p(1 - p)}{n}.$$
+:::
+
+::: resultat
+$X_1, \dots, X_n$ sont indépendantes de loi $\mathcal{B}(p)$ ; $\mathrm{E}(F_n) = p$ et $\mathrm{V}(F_n) = \dfrac{p(1 - p)}{n}$.
+:::
+
+## Question 2 : Une borne qui ne dépend pas de $p$
+
+::: methode
+On majore $p(1 - p)$ en faisant apparaître un carré (forme canonique), puis on applique l’inégalité de Bienaymé-Tchebychev à $F_n$.
+:::
+
+::: etape La majoration de $p(1 - p)$
+$$
+\begin{aligned}
+\frac{1}{4} - p(1 - p) &= p^2 - p + \frac{1}{4} \\
+&= \left(p - \frac{1}{2}\right)^2 \ge 0.
+\end{aligned}
+$$
+:::
+
+::: etape L’inégalité de Bienaymé-Tchebychev
+$$
+\begin{aligned}
+P\big(|F_n - p| \ge \varepsilon\big) &\le \frac{\mathrm{V}(F_n)}{\varepsilon^2} \\
+&= \frac{p(1 - p)}{n\varepsilon^2} \\
+&\le \frac{1}{4n\varepsilon^2}.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$p(1 - p) \le \dfrac{1}{4}$ et $P\big(|F_n - p| \ge \varepsilon\big) \le \dfrac{1}{4n\varepsilon^2}$. Ce majorant ne fait pas intervenir $p$ : on peut choisir $n$ **avant** l’expérience, sans connaître la quantité que l’on cherche à estimer.
+:::
+
+## Question 3 : Combien de points ?
+
+::: methode
+On impose au majorant de la question 2 d’être au plus $0{,}05$, puis l’on résout l’inégalité obtenue en $n$.
+:::
+
+::: etape Précision $0{,}01$
+$\dfrac{1}{4n \times 10^{-4}} = \dfrac{2500}{n} \le 0{,}05$ équivaut à $n \ge 50\,000$. Alors $P\big(|F_n - p| \lt 0{,}01\big) \ge 0{,}95$.
+:::
+
+::: etape Précision $0{,}001$
+$\dfrac{1}{4n \times 10^{-6}} \le 0{,}05$ équivaut à $n \ge 5\,000\,000$.
+:::
+
+::: resultat
+$50\,000$ points suffisent pour la précision $0{,}01$ ; il en faut $5\,000\,000$ pour la précision $0{,}001$.
+:::
+
+::: retenir
+La précision progresse comme $\dfrac{1}{\sqrt{n}}$ : pour diviser l’erreur par $10$, il faut $100$ fois plus de points. C’est le prix de la méthode de Monte-Carlo, qui a l’avantage de s’appliquer dans des situations où aucun calcul exact n’est possible.
+:::
+
+## Question 4 : Le programme et l’estimation de $\pi$
+
+::: methode
+On compte les points de $D$ colonne par colonne pour comprendre la valeur exacte, puis on lit le résultat de la simulation à la lumière de la question 3.
+:::
+
+::: etape Le calcul de $|D|$
+Pour $i$ fixé, les entiers $j \ge 1$ tels que $j^2 \le N^2 - i^2$ sont $1, 2, \dots, \left\lfloor \sqrt{N^2 - i^2} \right\rfloor$, et la fonction `isqrt` calcule exactement cette partie entière. Leur nombre ne dépasse pas $N$, donc $|D| = \displaystyle\sum_{i=1}^{N} \left\lfloor \sqrt{N^2 - i^2} \right\rfloor$. Le programme obtient $4p = 3{,}137548$, à moins de $0{,}005$ de $\pi \approx 3{,}14159$.
+:::
+
+::: etape L’estimation
+La fonction `dans_D` tire un point uniforme de $G$, grâce à deux tirages indépendants de ses coordonnées, et teste s’il est dans $D$. Avec $n = 50\,000$, la question 3 garantit que $|F_n - p| \lt 0{,}01$, donc $|4F_n - 4p| \lt 0{,}04$, avec une probabilité au moins $0{,}95$. Ici, $4F_n = 3{,}1436$ : l’écart à $4p$ vaut environ $0{,}006$, bien dans la marge annoncée.
+:::
+
+::: resultat
+$|D| = \displaystyle\sum_{i=1}^{N} \left\lfloor \sqrt{N^2 - i^2} \right\rfloor$, d’où $4p = 3{,}137548$ ; l’estimation $4F_n = 3{,}1436$ est à environ $0{,}006$ de $4p$, conformément à la garantie $|4F_n - 4p| \lt 0{,}04$ avec une probabilité au moins $0{,}95$.
+:::
+
+## Question 5 : La fréquence des grands écarts
+
+::: methode
+Chaque répétition fournit une fréquence $F_{2500}$ ; la proportion d’expériences « mauvaises » estime $P\big(|F_{2500} - p| \ge 0{,}02\big)$. On la compare au majorant de Bienaymé-Tchebychev.
+:::
+
+::: etape Le majorant
+$$\frac{1}{4 \times 2500 \times 0{,}02^2} = \frac{1}{4} = 0{,}25.$$
+Avec la vraie valeur $p(1 - p) \approx 0{,}169$, la majoration $\dfrac{p(1 - p)}{n\varepsilon^2}$ donne environ $0{,}169$.
+:::
+
+::: etape L’observation
+Seules $9$ expériences sur $1000$, soit $0{,}9\,\%$, ont un écart au moins égal à $0{,}02$ : la majoration est respectée, très largement.
+:::
+
+::: resultat
+Fréquence observée des grands écarts : $0{,}009$, pour un majorant de $0{,}25$ (ou $0{,}169$ avec la vraie valeur de $p$) : l’inégalité de Bienaymé-Tchebychev est juste, mais prudente.
+:::
+
+::: attention
+Une simulation ne démontre rien : elle illustre. C’est la loi faible des grands nombres qui garantit, avant toute expérience, la précision annoncée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Indépendantes (fonctions de points indépendants), de loi $\mathcal{B}(p)$ ; $\mathrm{E}(F_n) = p$, $\mathrm{V}(F_n) = \dfrac{p(1 - p)}{n}$.
+2. $\dfrac{1}{4} - p(1 - p) = \left(p - \dfrac{1}{2}\right)^2$ ; Bienaymé-Tchebychev ; le majorant ne dépend pas de $p$.
+3. $n \ge 50\,000$ ; $n \ge 5\,000\,000$.
+4. $|D| = \displaystyle\sum_{i} \left\lfloor \sqrt{N^2 - i^2} \right\rfloor$, $4p = 3{,}137548$ ; $4F_n = 3{,}1436$, écart $0{,}006 \lt 0{,}04$.
+5. $0{,}9\,\%$ d’expériences « mauvaises », pour un majorant de $25\,\%$.
+
+===
+
+=== Type concours - Marche aléatoire sur ℤ : dispersion et retours à l’origine
+Id: 5752
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une particule part de $0$ et se déplace sur $\mathbb{Z}$ par pas de $+1$ ou $-1$. On modélise $n$ pas par des variables aléatoires $\varepsilon_1, \dots, \varepsilon_n$ indépendantes, de même loi : $P(\varepsilon_i = 1) = p$ et $P(\varepsilon_i = -1) = q = 1 - p$, avec $p \in \left]0, 1\right[$. On pose $S_0 = 0$ et, pour $1 \le k \le n$, $S_k = \varepsilon_1 + \cdots + \varepsilon_k$ : c’est la position de la particule après $k$ pas.
+
+[IMAGE_1]
+
+**Partie A : position et dispersion**
+
+1. Montrer que $B_n = \dfrac{S_n + n}{2}$ suit la loi $\mathcal{B}(n, p)$. En déduire la loi de $S_n$, puis $\mathrm{E}(S_n)$ et $\mathrm{V}(S_n)$.
+2. Dans cette question et la suite, $p = \dfrac{1}{2}$ : la marche est symétrique.
+   - a) Retrouver $\mathrm{E}(S_n^2) = n$ en développant $S_n^2$, sans utiliser la question 1.
+   - b) Montrer que $\mathrm{E}(|S_n|) \le \sqrt{n}$.
+   - c) Montrer que, pour tout $a \gt 0$, $P\big(|S_n| \ge a\sqrt{n}\big) \le \dfrac{1}{a^2}$. Interpréter.
+
+**Partie B : retours à l’origine ($p = \frac{1}{2}$)**
+
+3. Pour $k \ge 0$ tel que $2k \le n$, on pose $u_k = P(S_{2k} = 0)$. Montrer que $u_k = \dbinom{2k}{k} \dfrac{1}{4^k}$, puis que $u_{k+1} = \dfrac{2k + 1}{2k + 2}\,u_k$. Pourquoi $S_{2k+1}$ n’est-il jamais nul ?
+4. On suppose $n = 2m$ et l’on note $R_m$ le nombre d’instants $k \in \{1, \dots, m\}$ tels que $S_{2k} = 0$ : c’est le nombre de retours à l’origine. Montrer que $\mathrm{E}(R_m) = u_1 + \cdots + u_m$.
+5. Montrer par récurrence que $\displaystyle\sum_{k=0}^{m} u_k = (2m + 1)\,u_m$. En déduire $\mathrm{E}(R_m)$.
+6. À l’aide de la formule de Stirling, montrer que $u_m \sim \dfrac{1}{\sqrt{\pi m}}$, puis que $\mathrm{E}(R_m) \sim 2\sqrt{\dfrac{m}{\pi}}$.
+7. Le programme ci-dessous simule $2000$ marches de $1000$ pas ($m = 500$), puis affiche la moyenne du nombre de retours à l’origine et la valeur exacte de $\mathrm{E}(R_{500})$ arrondie à $10^{-4}$. Il affiche `24.2515` puis `24.2502`. Commenter.
+
+```python
+import random
+from math import comb
+random.seed(474)
+m = 500
+total = 0
+for _ in range(2000):
+    S = 0
+    for k in range(1, 2*m + 1):
+        S += random.choice((-1, 1))
+        if S == 0:
+            total += 1
+print(total / 2000)
+u = comb(2*m, m) / 4**m
+print(round((2*m + 1)*u - 1, 4))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La loi de $S_n$
+
+::: methode
+On transforme chaque pas $\pm 1$ en un succès ou un échec : $\dfrac{\varepsilon_i + 1}{2}$ vaut $1$ pour un pas vers la droite et $0$ sinon. Alors $B_n$ compte les pas vers la droite : c’est une somme de variables de Bernoulli indépendantes.
+:::
+
+::: etape La loi de $B_n$
+Posons $Y_i = \dfrac{\varepsilon_i + 1}{2}$ : $Y_i$ vaut $1$ avec la probabilité $p$ et $0$ sinon, donc $Y_i \sim \mathcal{B}(p)$. Les $Y_i$ sont indépendantes, comme fonctions de variables indépendantes. Or $B_n = \dfrac{S_n + n}{2} = Y_1 + \cdots + Y_n$, donc $B_n \sim \mathcal{B}(n, p)$.
+:::
+
+::: etape La loi de $S_n$
+$S_n = 2B_n - n$ prend les valeurs $2k - n$, pour $0 \le k \le n$, avec
+$$P(S_n = 2k - n) = \binom{n}{k} p^k q^{n - k}.$$
+:::
+
+::: etape Espérance et variance
+Par linéarité et transformation affine :
+$$\mathrm{E}(S_n) = 2np - n = n(p - q),$$
+$$\mathrm{V}(S_n) = 4\,\mathrm{V}(B_n) = 4npq.$$
+:::
+
+::: resultat
+$B_n \sim \mathcal{B}(n, p)$ ; $P(S_n = 2k - n) = \dbinom{n}{k} p^k q^{n-k}$ pour $0 \le k \le n$ ; $\mathrm{E}(S_n) = n(p - q)$ et $\mathrm{V}(S_n) = 4npq$.
+:::
+
+## Question 2 : L’échelle $\sqrt{n}$
+
+::: methode
+En développant le carré d’une somme, les termes croisés $\varepsilon_i\varepsilon_j$, pour $i \ne j$, ont une espérance nulle par indépendance. Ensuite, la positivité de la variance de $|S_n|$ et l’inégalité de Bienaymé-Tchebychev donnent l’ordre de grandeur de $|S_n|$.
+:::
+
+::: etape a) $\mathrm{E}(S_n^2)$
+$$S_n^2 = \sum_{i=1}^{n} \varepsilon_i^2 + \sum_{i \ne j} \varepsilon_i \varepsilon_j.$$
+D’une part $\varepsilon_i^2 = 1$. D’autre part, pour $i \ne j$, $\varepsilon_i$ et $\varepsilon_j$ sont indépendantes, donc $\mathrm{E}(\varepsilon_i\varepsilon_j) = \mathrm{E}(\varepsilon_i)\,\mathrm{E}(\varepsilon_j) = 0$, car $\mathrm{E}(\varepsilon_i) = \dfrac{1}{2} - \dfrac{1}{2} = 0$. Par linéarité, $\mathrm{E}(S_n^2) = n$.
+:::
+
+::: etape b) $\mathrm{E}(|S_n|)$
+La variance de $|S_n|$ est positive : $\mathrm{V}(|S_n|) = \mathrm{E}(S_n^2) - \mathrm{E}(|S_n|)^2 \ge 0$. Donc $\mathrm{E}(|S_n|)^2 \le n$, et $\mathrm{E}(|S_n|) \le \sqrt{n}$.
+:::
+
+::: etape c) La concentration
+$\mathrm{E}(S_n) = 0$ et $\mathrm{V}(S_n) = \mathrm{E}(S_n^2) = n$. L’inégalité de Bienaymé-Tchebychev avec $\varepsilon = a\sqrt{n}$ donne
+$$P\big(|S_n| \ge a\sqrt{n}\big) \le \frac{n}{a^2 n} = \frac{1}{a^2}.$$
+:::
+
+::: resultat
+$\mathrm{E}(S_n^2) = n$, $\mathrm{E}(|S_n|) \le \sqrt{n}$ et $P\big(|S_n| \ge a\sqrt{n}\big) \le \dfrac{1}{a^2}$ : après $n$ pas, la particule est typiquement à une distance de l’ordre de $\sqrt{n}$ de son point de départ, et non de l’ordre de $n$. Par exemple, après $10\,000$ pas, $|S_n| \lt 1000$ avec une probabilité au moins $0{,}99$.
+:::
+
+::: attention
+$\mathrm{E}(S_n) = 0$ ne signifie pas que la particule reste près de $0$ : les écarts positifs et négatifs se compensent dans l’espérance. C’est $\mathrm{E}(S_n^2) = n$ qui mesure l’éloignement typique, $\sqrt{n}$.
+:::
+
+## Question 3 : La probabilité d’être en $0$
+
+::: methode
+$S_{2k} = 0$ signifie autant de pas $+1$ que de pas $-1$ : on utilise la loi binomiale de la question 1. Le quotient $\dfrac{u_{k+1}}{u_k}$ se calcule en simplifiant les factorielles.
+:::
+
+::: etape La valeur de $u_k$
+$S_{2k} = 0$ équivaut à $B_{2k} = k$, avec $B_{2k} \sim \mathcal{B}\left(2k, \dfrac{1}{2}\right)$ :
+$$u_k = \binom{2k}{k} \left(\frac{1}{2}\right)^{2k} = \binom{2k}{k} \frac{1}{4^k}.$$
+:::
+
+::: etape Le quotient
+$$
+\begin{aligned}
+\frac{u_{k+1}}{u_k} &= \frac{(2k + 2)!\,(k!)^2}{\big((k + 1)!\big)^2\,(2k)!} \times \frac{1}{4} \\
+&= \frac{(2k + 2)(2k + 1)}{4\,(k + 1)^2} \\
+&= \frac{2k + 1}{2k + 2}.
+\end{aligned}
+$$
+:::
+
+::: etape La parité
+$S_{2k+1}$ est une somme de $2k + 1$ nombres impairs ($\pm 1$) : c’est un nombre impair, donc jamais nul.
+:::
+
+::: resultat
+$u_k = \dbinom{2k}{k} \dfrac{1}{4^k}$ et $u_{k+1} = \dfrac{2k + 1}{2k + 2}\,u_k$ ; la position $S_{2k+1}$ est impaire, donc jamais nulle.
+:::
+
+## Question 4 : Le nombre moyen de retours
+
+::: methode
+$R_m$ compte des instants : on l’écrit comme une somme d’indicatrices, et la linéarité de l’espérance conclut, sans se soucier de la dépendance entre les retours.
+:::
+
+::: etape Somme d’indicatrices
+$$R_m = \sum_{k=1}^{m} \mathbf{1}_{(S_{2k} = 0)},$$
+donc, par linéarité,
+$$
+\begin{aligned}
+\mathrm{E}(R_m) &= \sum_{k=1}^{m} P(S_{2k} = 0) \\
+&= u_1 + \cdots + u_m.
+\end{aligned}
+$$
+Pour la trajectoire de la figure ($m = 10$), $R_{10} = 5$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\mathrm{E}(R_m) = u_1 + \cdots + u_m$.
+:::
+
+::: attention
+Les événements $(S_{2k} = 0)$ ne sont pas indépendants : être en $0$ à l’instant $2$ rend plus probable d’y être à l’instant $4$. La linéarité de l’espérance n’a pas besoin d’indépendance.
+:::
+
+## Question 5 : Une somme calculée par récurrence
+
+::: methode
+La relation entre $u_{m+1}$ et $u_m$ (question 3) s’écrit $(2m + 1)\,u_m = (2m + 2)\,u_{m+1}$ : c’est exactement ce qu’il faut pour passer du rang $m$ au rang $m + 1$.
+:::
+
+::: etape Initialisation
+Pour $m = 0$ : $u_0 = P(S_0 = 0) = 1$ et $(2 \times 0 + 1)\,u_0 = 1$.
+:::
+
+::: etape Hérédité
+Supposons la formule vraie au rang $m$. Alors
+$$
+\begin{aligned}
+\sum_{k=0}^{m+1} u_k &= (2m + 1)\,u_m + u_{m+1} \\
+&= (2m + 2)\,u_{m+1} + u_{m+1} \\
+&= (2m + 3)\,u_{m+1}.
+\end{aligned}
+$$
+:::
+
+::: etape L’espérance de $R_m$
+$$
+\begin{aligned}
+\mathrm{E}(R_m) &= \sum_{k=1}^{m} u_k \\
+&= (2m + 1)\,u_m - u_0 \\
+&= (2m + 1)\,u_m - 1.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\displaystyle\sum_{k=0}^{m} u_k = (2m + 1)\,u_m$ et $\mathrm{E}(R_m) = (2m + 1)\,u_m - 1$.
+:::
+
+## Question 6 : Les équivalents
+
+::: methode
+La formule de Stirling, $n! \sim \sqrt{2\pi n} \left(\dfrac{n}{\mathrm{e}}\right)^n$, donne un équivalent du coefficient binomial central ; les équivalents se multiplient et se divisent (chapitre « Analyse asymptotique »).
+:::
+
+::: etape Le coefficient binomial central
+$$
+\begin{aligned}
+\binom{2m}{m} &= \frac{(2m)!}{(m!)^2} \\
+&\sim \frac{\sqrt{4\pi m}\,(2m)^{2m}\,\mathrm{e}^{-2m}}{2\pi m\,m^{2m}\,\mathrm{e}^{-2m}} \\
+&= \frac{4^m}{\sqrt{\pi m}}.
+\end{aligned}
+$$
+Donc $u_m = \dbinom{2m}{m} \dfrac{1}{4^m} \sim \dfrac{1}{\sqrt{\pi m}}$.
+:::
+
+::: etape Le nombre moyen de retours
+$(2m + 1)\,u_m \sim \dfrac{2m}{\sqrt{\pi m}} = 2\sqrt{\dfrac{m}{\pi}}$, qui tend vers $+\infty$ ; la constante $-1$ est donc négligeable, et $\mathrm{E}(R_m) \sim 2\sqrt{\dfrac{m}{\pi}}$.
+:::
+
+::: resultat
+$u_m \sim \dfrac{1}{\sqrt{\pi m}}$ et $\mathrm{E}(R_m) \sim 2\sqrt{\dfrac{m}{\pi}}$.
+:::
+
+::: retenir
+En $2m$ pas, la marche revient en moyenne environ $2\sqrt{\dfrac{m}{\pi}}$ fois en $0$ : de plus en plus de retours, mais une proportion du temps passé en $0$ qui tend vers $0$, puisque $\dfrac{\mathrm{E}(R_m)}{m} \to 0$.
+:::
+
+## Question 7 : La simulation
+
+::: methode
+La moyenne du nombre de retours sur $2000$ marches indépendantes estime $\mathrm{E}(R_{500})$, d’après la loi faible des grands nombres ; on la compare à la valeur exacte de la question 5 et à l’équivalent de la question 6.
+:::
+
+::: etape Le programme
+Chaque marche fait $2m = 1000$ pas ; à chaque pas, on ajoute $\pm 1$ avec la même probabilité, et l’on compte les passages en $0$. Seuls les instants pairs peuvent donner $S = 0$ (question 3), donc on compte bien $R_{500}$. La dernière ligne calcule $(2m + 1)\,u_m - 1$.
+:::
+
+::: etape La comparaison
+La moyenne simulée, $24{,}2515$, est très proche de la valeur exacte $\mathrm{E}(R_{500}) \approx 24{,}2502$. L’équivalent donne $2\sqrt{\dfrac{500}{\pi}} \approx 25{,}23$ : il fournit le bon ordre de grandeur, avec un écart d’environ $1$, dû notamment à la constante $-1$.
+:::
+
+::: resultat
+La simulation ($24{,}2515$) confirme la valeur exacte ($24{,}2502$) ; l’équivalent ($25{,}23$) donne le bon ordre de grandeur.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $B_n \sim \mathcal{B}(n, p)$ ; $P(S_n = 2k - n) = \dbinom{n}{k} p^k q^{n-k}$ ; $\mathrm{E}(S_n) = n(p - q)$, $\mathrm{V}(S_n) = 4npq$.
+2. $\mathrm{E}(S_n^2) = n$ ; $\mathrm{E}(|S_n|) \le \sqrt{n}$ ; $P(|S_n| \ge a\sqrt{n}) \le \dfrac{1}{a^2}$ : distance typique $\sqrt{n}$.
+3. $u_k = \dbinom{2k}{k} \dfrac{1}{4^k}$, $u_{k+1} = \dfrac{2k + 1}{2k + 2}\,u_k$ ; $S_{2k+1}$ est impair.
+4. $R_m = \displaystyle\sum_{k=1}^{m} \mathbf{1}_{(S_{2k} = 0)}$, d’où $\mathrm{E}(R_m) = u_1 + \cdots + u_m$.
+5. $\displaystyle\sum_{k=0}^{m} u_k = (2m + 1)\,u_m$ ; $\mathrm{E}(R_m) = (2m + 1)\,u_m - 1$.
+6. $u_m \sim \dfrac{1}{\sqrt{\pi m}}$ ; $\mathrm{E}(R_m) \sim 2\sqrt{\dfrac{m}{\pi}}$.
+7. $24{,}2515$ simulé contre $24{,}2502$ exact ; équivalent $\approx 25{,}23$.
+
+===
+
+=== Type concours - Graphe aléatoire : le seuil d’apparition des triangles
+Id: 5753
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $n \ge 3$ et $p \in \left]0, 1\right[$. On construit un graphe aléatoire $G$ dont les sommets sont $1, 2, \dots, n$ : chacune des $\dbinom{n}{2}$ paires $\{i, j\}$ de sommets est reliée par une arête avec la probabilité $p$, indépendamment des autres. Autrement dit, on dispose de variables aléatoires $Y_e$ indépendantes, de loi $\mathcal{B}(p)$, indexées par les paires $e$ de sommets ; l’arête $e$ est présente si $Y_e = 1$.
+
+Un **triangle** de $G$ est un ensemble $t = \{i, j, k\}$ de trois sommets deux à deux reliés. On note $\mathcal{T}$ l’ensemble des $\dbinom{n}{3}$ parties à trois éléments de $\{1, \dots, n\}$ et, pour $t \in \mathcal{T}$, $A_t$ l’événement « $t$ est un triangle de $G$ ». Enfin, $T = \displaystyle\sum_{t \in \mathcal{T}} \mathbf{1}_{A_t}$ est le nombre de triangles de $G$.
+
+[IMAGE_1]
+
+1. Calculer $P(A_t)$ et $\mathrm{E}(T)$. Combien de triangles le graphe de la figure contient-il ?
+2. Montrer que $P(T \ge 1) \le \mathrm{E}(T)$. En déduire que si $p = p_n$ dépend de $n$, avec $n p_n \to 0$, alors la probabilité que $G$ contienne au moins un triangle tend vers $0$.
+3. Soient $t$ et $t'$ deux éléments distincts de $\mathcal{T}$.
+   - a) Si $t$ et $t'$ ont au plus un sommet commun, montrer que $A_t$ et $A_{t'}$ sont indépendants.
+   - b) Si $t$ et $t'$ ont deux sommets communs, calculer $P(A_t \cap A_{t'})$, puis $\operatorname{Cov}(\mathbf{1}_{A_t}, \mathbf{1}_{A_{t'}})$.
+   - c) Combien y a-t-il de couples $(t, t') \in \mathcal{T}^2$ tels que $t$ et $t'$ aient exactement deux sommets communs ?
+4. En déduire que
+   $$
+   \begin{aligned}
+   \mathrm{V}(T) &= \binom{n}{3} \Big(p^3 - p^6 \\
+   &\quad + 3(n - 3)(p^5 - p^6)\Big).
+   \end{aligned}
+   $$
+5. Montrer que $P(T = 0) \le \dfrac{\mathrm{V}(T)}{\mathrm{E}(T)^2}$. En déduire que si $n p_n \to +\infty$, alors la probabilité que $G$ contienne au moins un triangle tend vers $1$.
+6. Conclure. Pour $n = 1000$, que disent les questions 2 et 5 lorsque $p = 10^{-4}$, puis lorsque $p = 10^{-2}$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le nombre moyen de triangles
+
+::: methode
+$t$ est un triangle si ses trois arêtes sont présentes : par indépendance, on multiplie. Puis $T$ est une somme d’indicatrices : la linéarité donne $\mathrm{E}(T)$ sans aucune hypothèse d’indépendance entre les triangles.
+:::
+
+::: etape La probabilité d’un triangle
+Pour $t = \{i, j, k\}$, l’événement $A_t$ est l’intersection des trois événements $(Y_e = 1)$, pour les arêtes $e = \{i, j\}$, $\{i, k\}$ et $\{j, k\}$. Ces trois événements sont indépendants, de probabilité $p$, donc $P(A_t) = p^3$.
+:::
+
+::: etape L’espérance
+$$\mathrm{E}(T) = \sum_{t \in \mathcal{T}} P(A_t) = \binom{n}{3} p^3.$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$P(A_t) = p^3$ et $\mathrm{E}(T) = \dbinom{n}{3} p^3$. Le graphe de la figure contient $2$ triangles, $\{1, 2, 3\}$ et $\{3, 4, 6\}$.
+:::
+
+## Question 2 : La méthode du premier moment
+
+::: methode
+$T$ est une variable positive à valeurs entières : « au moins un triangle » s’écrit $(T \ge 1)$, que l’inégalité de Markov majore par l’espérance. Il suffit alors de montrer que l’espérance tend vers $0$.
+:::
+
+::: etape L’inégalité de Markov
+Avec $a = 1$ : $P(T \ge 1) \le \dfrac{\mathrm{E}(T)}{1} = \mathrm{E}(T)$.
+:::
+
+::: etape La limite
+$$
+\begin{aligned}
+\mathrm{E}(T) &= \frac{n(n - 1)(n - 2)}{6}\,p_n^3 \\
+&\le \frac{(n p_n)^3}{6},
+\end{aligned}
+$$
+qui tend vers $0$ lorsque $n p_n \to 0$.
+:::
+
+::: resultat
+$P(T \ge 1) \le \mathrm{E}(T) \le \dfrac{(n p_n)^3}{6}$ : si $n p_n \to 0$, la probabilité d’avoir au moins un triangle tend vers $0$.
+:::
+
+## Question 3 : Les couples de triangles
+
+::: methode
+L’événement $A_t$ ne dépend que des trois variables $Y_e$ des arêtes de $t$. Deux triangles sans arête commune dépendent de paquets disjoints de variables : c’est le lemme des coalitions. S’ils ont une arête commune, on compte les arêtes de leur réunion.
+:::
+
+::: etape a) Au plus un sommet commun
+Une arête commune à $t$ et $t'$ aurait ses deux extrémités dans $t \cap t'$ : si $t$ et $t'$ ont au plus un sommet commun, ils n’ont aucune arête commune. Or $\mathbf{1}_{A_t}$ est le produit des trois $Y_e$ des arêtes de $t$, et $\mathbf{1}_{A_{t'}}$ celui des trois $Y_e$ des arêtes de $t'$ : ce sont des fonctions de deux paquets disjoints de variables indépendantes. Par le lemme des coalitions, elles sont indépendantes, donc $A_t$ et $A_{t'}$ aussi.
+:::
+
+::: etape b) Deux sommets communs
+Si $t = \{i, j, k\}$ et $t' = \{i, j, \ell\}$, avec $k \ne \ell$, les deux triangles ont exactement une arête commune, $\{i, j\}$, et leur réunion compte $3 + 3 - 1 = 5$ arêtes, qui doivent toutes être présentes :
+$$P(A_t \cap A_{t'}) = p^5.$$
+Donc
+$$
+\begin{aligned}
+&\operatorname{Cov}(\mathbf{1}_{A_t}, \mathbf{1}_{A_{t'}}) \\
+&= P(A_t \cap A_{t'}) - p^3 \times p^3 \\
+&= p^5 - p^6.
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: etape c) Le nombre de couples
+Je choisis $t$ ($\dbinom{n}{3}$ façons), puis les deux sommets de $t$ que $t'$ conserve ($3$ façons), puis le troisième sommet de $t'$, hors de $t$ ($n - 3$ façons). Chaque couple $(t, t')$ est obtenu une seule fois : il y en a $3(n - 3)\dbinom{n}{3}$.
+:::
+
+::: resultat
+Au plus un sommet commun : $A_t$ et $A_{t'}$ sont indépendants. Deux sommets communs : $P(A_t \cap A_{t'}) = p^5$ et $\operatorname{Cov} = p^5 - p^6$. Il y a $3(n - 3)\dbinom{n}{3}$ tels couples.
+:::
+
+## Question 4 : La variance de $T$
+
+::: methode
+Variance d’une somme : les variances des indicatrices, plus les covariances de tous les couples $(t, t')$ distincts. Seuls comptent les couples qui partagent une arête, car les autres sont indépendants.
+:::
+
+::: etape La formule de la variance d’une somme
+$$
+\begin{aligned}
+\mathrm{V}(T) &= \sum_{t} \mathrm{V}(\mathbf{1}_{A_t}) \\
+&\quad + \sum_{t \ne t'} \operatorname{Cov}(\mathbf{1}_{A_t}, \mathbf{1}_{A_{t'}}),
+\end{aligned}
+$$
+la seconde somme portant sur les couples ordonnés $(t, t')$ distincts (c’est le terme $2\displaystyle\sum_{i \lt j}$ du cours).
+:::
+
+::: etape Les deux sommes
+- $\mathbf{1}_{A_t} \sim \mathcal{B}(p^3)$, donc $\mathrm{V}(\mathbf{1}_{A_t}) = p^3(1 - p^3) = p^3 - p^6$, pour chacun des $\dbinom{n}{3}$ triangles possibles.
+- Les couples ayant au plus un sommet commun ont une covariance nulle ; les $3(n - 3)\dbinom{n}{3}$ couples ayant deux sommets communs ont chacun la covariance $p^5 - p^6$.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+\mathrm{V}(T) &= \binom{n}{3} \Big(p^3 - p^6 \\
+&\quad + 3(n - 3)(p^5 - p^6)\Big).
+\end{aligned}
+$$
+:::
+
+::: attention
+Dans la formule de la variance d’une somme, la somme des covariances sur les couples **ordonnés** distincts vaut deux fois la somme sur les paires. Ici, on a compté des couples ordonnés à la question 3 c) : il ne faut pas multiplier encore par $2$.
+:::
+
+## Question 5 : La méthode du second moment
+
+::: methode
+Si $T = 0$, alors $T$ s’écarte de son espérance d’au moins $\mathrm{E}(T)$ : l’inégalité de Bienaymé-Tchebychev majore la probabilité de cet écart par $\dfrac{\mathrm{V}(T)}{\mathrm{E}(T)^2}$, qu’il suffit de montrer petit.
+:::
+
+::: etape La majoration
+Comme $\mathrm{E}(T) \gt 0$, l’événement $(T = 0)$ est inclus dans $\big(|T - \mathrm{E}(T)| \ge \mathrm{E}(T)\big)$, donc
+$$P(T = 0) \le \frac{\mathrm{V}(T)}{\mathrm{E}(T)^2}.$$
+:::
+
+::: etape Le quotient
+Notons $C = \dbinom{n}{3}$. En majorant $p^3 - p^6$ par $p^3$ et $p^5 - p^6$ par $p^5$ :
+$$
+\begin{aligned}
+\frac{\mathrm{V}(T)}{\mathrm{E}(T)^2} &\le \frac{C p^3 + 3(n - 3) C p^5}{C^2 p^6} \\
+&= \frac{1}{C p^3} + \frac{3(n - 3)}{C p}.
+\end{aligned}
+$$
+:::
+
+::: etape La limite
+Comme $C \sim \dfrac{n^3}{6}$ :
+- $\dfrac{1}{C p_n^3} \sim \dfrac{6}{(n p_n)^3}$, qui tend vers $0$ ;
+- $\dfrac{3(n - 3)}{C p_n} \sim \dfrac{18}{n^2 p_n} = \dfrac{18}{n \times n p_n}$, qui tend vers $0$.
+
+Donc $P(T = 0) \to 0$, et $P(T \ge 1) = 1 - P(T = 0) \to 1$.
+:::
+
+::: resultat
+$P(T = 0)$ est majorée par $\dfrac{\mathrm{V}(T)}{\mathrm{E}(T)^2}$, elle-même majorée par $\dfrac{1}{C p^3} + \dfrac{3(n - 3)}{C p}$ ; si $n p_n \to +\infty$, la probabilité d’avoir au moins un triangle tend vers $1$.
+:::
+
+## Question 6 : Un seuil
+
+::: methode
+On rassemble les deux résultats, puis on applique les majorations des questions 2 et 5 aux valeurs numériques, avec $C = \dbinom{1000}{3} = 166\,167\,000$.
+:::
+
+::: etape Le seuil
+Si $p_n$ est petit devant $\dfrac{1}{n}$, le graphe n’a presque jamais de triangle ; s’il est grand devant $\dfrac{1}{n}$, il en a presque toujours. La probabilité $\dfrac{1}{n}$ est un **seuil** : la propriété « avoir un triangle » apparaît brutalement autour de cette valeur.
+:::
+
+::: etape $p = 10^{-4}$
+$\mathrm{E}(T) = C \times 10^{-12} \approx 1{,}7 \times 10^{-4}$, donc $P(T \ge 1) \le 1{,}7 \times 10^{-4}$.
+:::
+
+::: etape $p = 10^{-2}$
+$\mathrm{E}(T) = C \times 10^{-6} \approx 166$, et
+$$
+\begin{aligned}
+P(T = 0) &\le \frac{1}{C \times 10^{-6}} \\
+&\quad + \frac{3 \times 997}{C \times 10^{-2}} \\
+&\approx 0{,}0060 + 0{,}0018 \\
+&\approx 0{,}008.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le seuil d’apparition des triangles est $p = \dfrac{1}{n}$. Pour $n = 1000$ : avec $p = 10^{-4}$, $P(T \ge 1) \le 1{,}7 \times 10^{-4}$ ; avec $p = 10^{-2}$, $P(T = 0) \le 0{,}008$.
+:::
+
+::: retenir
+Méthode du premier moment : si $\mathrm{E}(T) \to 0$, alors $T = 0$ avec une probabilité qui tend vers $1$ (inégalité de Markov). Méthode du second moment : si $\dfrac{\mathrm{V}(T)}{\mathrm{E}(T)^2} \to 0$, alors $T \ge 1$ avec une probabilité qui tend vers $1$ (inégalité de Bienaymé-Tchebychev). Ce sont deux outils universels pour étudier les structures aléatoires.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P(A_t) = p^3$, $\mathrm{E}(T) = \dbinom{n}{3} p^3$ ; $2$ triangles sur la figure.
+2. Inégalité de Markov ; $\mathrm{E}(T) \le \dfrac{(n p_n)^3}{6} \to 0$.
+3. Indépendants (lemme des coalitions) ; $p^5$ et $p^5 - p^6$ ; $3(n - 3)\dbinom{n}{3}$ couples.
+4. Variance d’une somme ; avec $C = \dbinom{n}{3}$, $\mathrm{V}(T)$ est la somme de $C(p^3 - p^6)$ et de $3(n - 3)\,C\,(p^5 - p^6)$.
+5. Bienaymé-Tchebychev ; avec $C = \dbinom{n}{3}$, $\dfrac{\mathrm{V}(T)}{\mathrm{E}(T)^2} \le \dfrac{1}{C p^3} + \dfrac{3(n - 3)}{C p} \to 0$.
+6. Seuil en $\dfrac{1}{n}$ ; $n = 1000$ : $P(T \ge 1) \le 1{,}7 \times 10^{-4}$ pour $p = 10^{-4}$, $P(T = 0) \le 0{,}008$ pour $p = 10^{-2}$.

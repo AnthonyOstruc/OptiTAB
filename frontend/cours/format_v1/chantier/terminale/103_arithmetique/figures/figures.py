@@ -384,3 +384,154 @@ FIGURES.update({
   \node[note,anchor=north,text=otGreenDark] at (5.75,-0.66) {clé secrète $235$};
 \end{tikzpicture}""",
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def diophante_droite():
+    s = [r"\begin{tikzpicture}[x=.42cm,y=.42cm,line cap=round]"]
+    for x in range(-8, 11):
+        for y in range(-5, 7):
+            s.append(r"\fill[otMuted!45] (%d,%d) circle (.9pt);" % (x, y))
+    s.append(r"\draw[-{Stealth[length=2mm]},otMuted,line width=.6pt] (-8.6,0) -- (11,0) node[anchor=west,text=otMuted] {$x$};")
+    s.append(r"\draw[-{Stealth[length=2mm]},otMuted,line width=.6pt] (0,-5.6) -- (0,7) node[anchor=south,text=otMuted] {$y$};")
+    s.append(r"\node[anchor=north east,text=otMuted,font=\small] at (-.05,-.05) {$0$};")
+    s.append(r"\draw[otNavy,line width=1pt] (-8.5,%.3f) -- (10.5,%.3f);" % ((7 + 3 * 8.5) / 5, (7 - 3 * 10.5) / 5))
+    s.append(r"\draw[otOrange!85!black,line width=.9pt,dash pattern=on 3pt off 2pt,-{Stealth[length=2.2mm]}] (-1,2) -- (4,2);")
+    s.append(r"\draw[otOrange!85!black,line width=.9pt,dash pattern=on 3pt off 2pt,-{Stealth[length=2.2mm]}] (4,2) -- (4,-1);")
+    s.append(r"\node[anchor=south,text=otOrange!85!black,fill=white,inner sep=1pt] at (2.2,2.2) {$+5$};")
+    s.append(r"\node[anchor=west,text=otOrange!85!black,fill=white,inner sep=1pt] at (4.2,.8) {$-3$};")
+    for (x, y) in ((-6, 5), (-1, 2), (4, -1), (9, -4)):
+        s.append(r"\fill[otGreenDark] (%d,%d) circle (3pt);" % (x, y))
+        s.append(r"\node[anchor=north east,text=otGreenDark,fill=white,inner sep=1pt] at (%.2f,%.2f) {$(%d\,;\,%d)$};" % (x - .25, y - .3, x, y))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (1,-6.3) {\textcolor{otNavy}{droite d'équation $3x + 5y = 7$}\\solutions entières : $(-1 + 5k\,;\ 2 - 3k)$, $k \in \mathbb{Z}$\\d'une solution à la suivante : $+5$ en $x$ et $-3$ en $y$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def fermat_permutation():
+    s = [r"\begin{tikzpicture}[x=.95cm,y=1cm,line cap=round]"]
+    s.append(r"\node[anchor=east,text=otMuted] at (.45,.85) {$k$};")
+    s.append(r"\node[anchor=east,text=otNavy] at (.45,0) {$3k$};")
+    s.append(r"\node[anchor=east,text=otGreenDark] at (.45,-1.4) {reste modulo $7$};")
+    for k in range(1, 7):
+        r = 3 * k % 7
+        s.append(r"\node[text=otMuted] at (%d,.85) {$%d$};" % (k, k))
+        s.append(r"\node[draw=otNavy,fill=otNavy!8,text=otNavy,line width=.7pt,rounded corners=2pt,minimum width=.8cm,minimum height=.6cm] (A%d) at (%d,0) {$%d$};" % (k, k, 3 * k))
+        s.append(r"\node[draw=otGreenDark,fill=otGreen!15,text=otGreenDark,line width=.7pt,rounded corners=2pt,minimum width=.8cm,minimum height=.6cm] (B%d) at (%d,-1.4) {$%d$};" % (k, k, r))
+        s.append(r"\draw[-{Stealth[length=2mm]},otGreenDark,line width=.7pt] (A%d.south) -- (B%d.north);" % (k, k))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (3.5,-2.05) {les restes $3, 6, 2, 5, 1, 4$ sont $1, 2, \ldots, 6$ dans un autre ordre :\\$6! \times 3^{6} \equiv 6! \pmod{7}$, donc $3^{6} \equiv 1 \pmod{7}$\\vérification : $3^6 = 729 = 7 \times 104 + 1$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_diophante_droite"] = diophante_droite()
+FIGURES["cours_fermat_restes"] = fermat_permutation()
+
+
+# ------------------------------------------------------------------ chapitre recentré (26/11) : figures nouvelles f103_*
+def cycle_libre(vals, rayon, centre, etiquettes):
+    """Cycle de valeurs quelconques (sens horaire), premier noeud mis en valeur."""
+    p = len(vals)
+    d = math.degrees((0.4 + 0.09) / rayon)
+    out = [r"\begin{tikzpicture}"]
+    for k in range(p):
+        a1, a2 = 90 - 360 * k / p, 90 - 360 * (k + 1) / p
+        out.append(rf"  \draw[fleche] ({a1 - d:.3f}:{rayon}) arc[start angle={a1 - d:.3f}, end angle={a2 + d:.3f}, radius={rayon}cm];")
+    for k, (v, lab) in enumerate(zip(vals, etiquettes)):
+        a = 90 - 360 * k / p
+        out.append(rf"  \node[{'residuUn' if k == 0 else 'residu'}] at ({a:.3f}:{rayon}) {{${v}$}};")
+        out.append(rf"  \node[text=otMuted,anchor={(a + 180) % 360:.3f},inner sep=1pt] at ({a:.3f}:{rayon + 0.5}) {{${lab}$}};")
+    out.append(rf"  \node[note,align=center] at (0,0) {{{centre}}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def unites_2():
+    vals = [pow(2, k, 10) for k in range(1, 5)]
+    assert vals == [2, 4, 8, 6] and pow(2, 5, 10) == 2
+    return cycle_libre(vals, 1.45, r"chiffre des\\unités de $2^k$", [r"2^1,\ 2^5\dots", r"2^2,\ 2^6\dots", r"2^3,\ 2^7\dots", r"2^4,\ 2^8\dots"])
+
+
+def horloge6():
+    nombres = [18, 47, 89, 124, 203]
+    par_reste = {r: [m for m in nombres if m % 6 == r] for r in range(6)}
+    assert par_reste == {0: [18], 1: [], 2: [], 3: [], 4: [124], 5: [47, 89, 203]}
+    rayon = 1.5
+    out = [r"\begin{tikzpicture}"]
+    d = math.degrees((0.4 + 0.09) / rayon)
+    for k in range(6):
+        a1, a2 = 90 - 60 * k, 90 - 60 * (k + 1)
+        out.append(rf"  \draw[otMuted!60,line width=.7pt] ({a1 - d:.3f}:{rayon}) arc[start angle={a1 - d:.3f}, end angle={a2 + d:.3f}, radius={rayon}cm];")
+    for r in range(6):
+        a = 90 - 60 * r
+        style = "residuUn" if par_reste[r] else "residu"
+        out.append(rf"  \node[{style}] at ({a:.3f}:{rayon}) {{${r}$}};")
+    out.append(r"  \node[note] at (0,0) {modulo $6$};")
+    for i, r in enumerate(r for r in range(6) if par_reste[r]):
+        txt = r",\ ".join(str(m) for m in par_reste[r])
+        out.append(rf"  \node[anchor=west,text=otGreenDark] at (2.3,{0.55 - 0.55 * i:.2f}) {{reste ${r}$ : ${txt}$}};")
+    out.append(r"  \node[anchor=north,text=otInk,align=center] at (1.6,-2.15) {chaque nombre est rangé selon son reste :\\$47 = 6 \times 7 + 5$, donc $47 \equiv 5 \pmod{6}$};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def diviseurs21():
+    divs = [-21, -7, -3, -1, 1, 3, 7, 21]
+    assert all(21 % d == 0 for d in divs)
+    out = [r"\begin{tikzpicture}[cel/.style={rectangle,rounded corners=2pt,line width=.7pt,minimum width=.8cm,minimum height=.55cm,inner sep=1pt}]"]
+    out.append(r"  \node[anchor=east,text=otInk] at (-.75,0) {$d = n - 4$};")
+    out.append(r"  \node[anchor=east,text=otInk] at (-.75,-1.5) {$n = d + 4$};")
+    for k, d in enumerate(divs):
+        x = 0.85 * k
+        n = d + 4
+        out.append(rf"  \node[cel,draw=otNavy!70,fill=otSky,text=otNavy] (d{k}) at ({x:.2f},0) {{${d}$}};")
+        if n >= 0:
+            out.append(rf"  \node[cel,draw=otGreenDark,fill=otGreen!22,text=otGreenDark] (n{k}) at ({x:.2f},-1.5) {{${n}$}};")
+        else:
+            out.append(rf"  \node[cel,draw=otOrange!90!black,fill=otOrange!14,text=otOrange!90!black] (n{k}) at ({x:.2f},-1.5) {{${n}$}};")
+        out.append(rf"  \draw[otMuted,line width=.6pt,-{{Stealth[length=1.6mm]}},shorten <=2pt,shorten >=2pt] (d{k}.south) -- (n{k}.north);")
+    out.append(r"  \node[anchor=north,text=otInk,align=center] at (2.98,-2.05) {diviseurs de $21$, positifs \textbf{et} négatifs, puis $n = d + 4$\\\textcolor{otOrange!90!black}{$-17$ et $-3$ sont exclus : $n$ est un entier naturel}};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def unites_n5():
+    assert all(pow(n, 5, 10) == n for n in range(10))
+    out = [r"\begin{tikzpicture}[cel/.style={rectangle,rounded corners=2pt,line width=.7pt,minimum width=.62cm,minimum height=.55cm,inner sep=1pt}]"]
+    out.append(r"  \node[anchor=east,text=otInk] at (-.5,0) {unités de $n$};")
+    out.append(r"  \node[anchor=east,text=otInk] at (-.5,-1.3) {unités de $n^5$};")
+    for n in range(10):
+        x = 0.72 * n
+        out.append(rf"  \node[cel,draw=otNavy!70,fill=otSky,text=otNavy] (a{n}) at ({x:.2f},0) {{${n}$}};")
+        out.append(rf"  \node[cel,draw=otGreenDark,fill=otGreen!22,text=otGreenDark] (b{n}) at ({x:.2f},-1.3) {{${pow(n, 5, 10)}$}};")
+        out.append(rf"  \draw[otMuted,line width=.6pt,-{{Stealth[length=1.6mm]}},shorten <=2pt,shorten >=2pt] (a{n}.south) -- (b{n}.north);")
+    out.append(r"  \node[anchor=north,text=otInk,align=center] at (3.24,-1.85) {exemples : $2^5 = 32$, $3^5 = 243$, $7^5 = 16\,807$\\$n^5$ et $n$ ont toujours le même chiffre des unités};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+def carres_mod8():
+    images = {x: x * x % 8 for x in range(8)}
+    assert sorted(set(images.values())) == [0, 1, 4]
+    out = [r"\begin{tikzpicture}[cel/.style={rectangle,rounded corners=2pt,line width=.7pt,minimum width=.62cm,minimum height=.55cm,inner sep=1pt}]"]
+    out.append(r"  \node[anchor=east,text=otInk] at (-.5,0) {$x$ modulo $8$};")
+    out.append(r"  \node[anchor=east,text=otInk] at (-.5,-1.9) {$x^2$ modulo $8$};")
+    for x in range(8):
+        out.append(rf"  \node[cel,draw=otNavy!70,fill=otSky,text=otNavy] (a{x}) at ({0.85 * x:.2f},0) {{${x}$}};")
+    pos = {0: 0.85 * 1.5, 1: 0.85 * 3.5, 4: 0.85 * 5.5}
+    for v, x in pos.items():
+        out.append(rf"  \node[cel,draw=otGreenDark,fill=otGreen!22,text=otGreenDark,minimum width=.8cm] (b{v}) at ({x:.2f},-1.9) {{${v}$}};")
+    for x, v in images.items():
+        out.append(rf"  \draw[otMuted,line width=.6pt,-{{Stealth[length=1.6mm]}},shorten <=2pt,shorten >=2pt] (a{x}.south) -- (b{v}.north);")
+    out.append(r"  \node[anchor=north,text=otInk,align=center] at (2.98,-2.45) {un carré est congru à $0$, $1$ ou $4$ modulo $8$ :\\une somme de trois carrés n’est jamais congrue à $7$};")
+    out.append(r"\end{tikzpicture}")
+    return "\n".join(out)
+
+
+FIGURES["f103_unites_2"] = unites_2()
+FIGURES["f103_horloge6"] = horloge6()
+FIGURES["f103_diviseurs21"] = diviseurs21()
+FIGURES["f103_unites_n5"] = unites_n5()
+FIGURES["f103_carres_mod8"] = carres_mod8()
+FIGURES["f103_cycle_3_mod13"] = cycle(3, 13, 1.5, haut_label=r"3^0,\ 3^3,\ 3^6\dots")
+FIGURES["f103_cycle_3_mod8"] = cycle(3, 8, 1.0, haut_label=r"3^0,\ 3^2,\ 3^4\dots")

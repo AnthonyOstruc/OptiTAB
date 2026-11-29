@@ -1,1934 +1,2299 @@
-=== Découverte - Programmation - 1. Lire un script de dessin
-Id: 3713
-Difficulté: easy
-Image: prog_4e_d1_script.png,prog_4e_d1_solution.png
-
-Énoncé: Voici un script. Au départ, le lutin est orienté vers la droite (orientation $\displaystyle 90$).
-[IMAGE_1]
-$\\$
-**Question 1 : Que se passe-t-il quand on clique sur le drapeau vert, avant la boucle ?**
-$\\$
-**Question 2 : Combien de fois les blocs « avancer » et « tourner » sont-ils exécutés ?**
-$\\$
-**Question 3 : Quelle figure le lutin dessine-t-il ? Préciser ses dimensions.**
-$\\$
-**Question 4 : Quelle longueur totale le lutin a-t-il tracée ?**
-$\\$
-**Question 5 : Comment modifier le script pour dessiner un triangle équilatéral de côté $\displaystyle 100$ ?**
-$\\$
-**Question 6 : Et pour dessiner un hexagone régulier de côté $\displaystyle 100$ ?**
-
-Étapes:
-
-**Question 1 : Avant la boucle**
-
-    ● **Étape 1 :** Les blocs s'exécutent dans l'ordre : on efface l'écran, on place le lutin en $\displaystyle (0 ; 0)$, on l'oriente vers la droite et on baisse le stylo.
-    $\\$
-
-    ● **Résultat :** Le lutin est prêt à dessiner, au centre de la scène, tourné vers la droite.
-    $\\$
-
-**Question 2 : Le nombre d'exécutions**
-
-    ● **Étape 1 :** Les deux blocs sont à l'intérieur de « répéter $\displaystyle 4$ fois ».
-    $\\$
-
-    ● **Résultat :** Chacun est exécuté $\displaystyle 4$ fois.
-    $\\$
-
-**Question 3 : La figure**
-
-    ● **Étape 1 :** $\displaystyle 4$ côtés de $\displaystyle 100$ pas, et à chaque fois un quart de tour ($\displaystyle 90°$) : les côtés sont égaux et perpendiculaires.
-    $\\$
-
-    ● **Résultat :** Un carré de côté $\displaystyle 100$ pas.
-    $\\$
-
-[IMAGE_2]
-
-**Question 4 : La longueur tracée**
-
-    ● **Étape 1 :** $\displaystyle 4 \times 100$
-    $\\$
-
-    ● **Résultat :** $\displaystyle 400$ pas (le périmètre du carré).
-    $\\$
-
-**Question 5 : Le triangle équilatéral**
-
-    ● **Méthode :** Pour un polygone régulier à $\displaystyle n$ côtés, on répète $\displaystyle n$ fois et on tourne de $\displaystyle \frac{360}{n}$ degrés.
-    $\\$
-
-    ● **Étape 1 :** $\displaystyle n = 3$ et $\displaystyle \frac{360}{3} = 120$.
-    $\\$
-
-    ● **Résultat :** « répéter $\displaystyle 3$ fois », avec « tourner de $\displaystyle 120$ degrés ».
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Tourner de $\displaystyle 60°$ (l'angle du triangle) : le lutin doit tourner de l'angle extérieur, $\displaystyle 180° - 60° = 120°$.
-    $\\$
-
-**Question 6 : L'hexagone**
-
-    ● **Étape 1 :** $\displaystyle n = 6$ et $\displaystyle \frac{360}{6} = 60$.
-    $\\$
-
-    ● **Résultat :** « répéter $\displaystyle 6$ fois », avec « tourner de $\displaystyle 60$ degrés ».
-    $\\$
-
-    ● 💡 **À retenir :** Quel que soit le polygone régulier, le lutin fait en tout un tour complet : $\displaystyle n \times \frac{360}{n} = 360°$.
-
-Solution:
-1. Écran effacé, lutin en $\displaystyle (0 ; 0)$, stylo baissé
-$\\$
-2. $\displaystyle 4$ fois
-$\\$
-3. Carré de côté $\displaystyle 100$
-$\\$
-4. $\displaystyle 400$ pas
-$\\$
-5. $\displaystyle 3$ fois, $\displaystyle 120°$
-$\\$
-6. $\displaystyle 6$ fois, $\displaystyle 60°$
-
-===
-
-=== Découverte - Programmation - 2. Un programme de calcul
+=== Découverte - Exécuter un programme de calcul
 Id: 3714
 Difficulté: easy
-Image: prog_4e_d2_script.png
+Image: v1_n290_ex3714_1_ex3714_script.png,v1_n290_ex3714_2_ex3714_ajouter.png
 
-Énoncé: Voici un programme de calcul. Le symbole « $\displaystyle \ast$ » est celui de la multiplication en programmation.
+Énoncé: <!-- optitab:1 -->
+Voici un programme de calcul écrit avec Scratch. Le symbole « $\ast$ » est celui de la multiplication.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Quel nombre affiche le programme si l'on choisit $\displaystyle 4$ ?**
-$\\$
-**Question 2 : Et si l'on choisit $\displaystyle -2$ ?**
-$\\$
-**Question 3 : Et si l'on choisit $\displaystyle 0$ ?**
-$\\$
-**Question 4 : Exprimer le résultat en fonction du nombre $\displaystyle x$ choisi.**
-$\\$
-**Question 5 : Quel nombre faut-il choisir pour que le programme affiche $\displaystyle 10$ ?**
-$\\$
-**Question 6 : On remplace le bloc « mettre [y] à y $\displaystyle -$ 5 » par « ajouter $\displaystyle (-5)$ à [y] ». Le programme affiche-t-il la même chose ?**
+
+1. Quel nombre le lutin dit-il si l'on choisit $4$ ? Présenter un tableau d'exécution.
+2. Et si l'on choisit $-2$ ? Et $0$ ?
+3. Exprimer le résultat en fonction du nombre $x$ choisi.
+4. Quel nombre faut-il choisir pour que le lutin dise $10$ ?
+5. On remplace le bloc « mettre y à y − 5 » par « ajouter −5 à y ». Le programme dit-il la même chose ?
 
 Étapes:
 
-**Question 1 : Avec 4**
+<!-- optitab:1 -->
+## Question 1 : Avec le nombre 4
 
-    ● **Étape 1 :** $\displaystyle x = 4$ ; $\displaystyle y = 4 \times 3 = 12$ ; puis $\displaystyle y = 12 - 5$.
-    $\\$
+::: methode
+On suit les blocs dans l'ordre en notant, après chaque bloc, la valeur des variables.
+:::
 
-    ● **Résultat :** Le programme affiche $\displaystyle 7$.
-    $\\$
+::: etape Tableau d'exécution
+| Bloc exécuté | x | y |
+|---|---|---|
+| mettre x à réponse | $4$ | — |
+| mettre y à x ∗ 3 | $4$ | $4 \times 3 = 12$ |
+| mettre y à y − 5 | $4$ | $12 - 5 = 7$ |
+:::
 
-**Question 2 : Avec −2**
+::: resultat
+Le lutin dit $7$.
+:::
 
-    ● **Étape 1 :** $\displaystyle y = -2 \times 3 = -6$ ; puis $\displaystyle y = -6 - 5$.
-    $\\$
+## Question 2 : Avec −2 et avec 0
 
-    ● **Résultat :** Le programme affiche $\displaystyle -11$.
-    $\\$
+::: etape Avec $-2$
+$y = -2 \times 3 = -6$, puis $y = -6 - 5 = -11$.
+:::
 
-**Question 3 : Avec 0**
+::: etape Avec $0$
+$y = 0 \times 3 = 0$, puis $y = 0 - 5 = -5$.
+:::
 
-    ● **Étape 1 :** $\displaystyle y = 0 \times 3 = 0$ ; puis $\displaystyle y = 0 - 5$.
-    $\\$
+::: resultat
+Le lutin dit $-11$, puis $-5$.
+:::
 
-    ● **Résultat :** Le programme affiche $\displaystyle -5$.
-    $\\$
+## Question 3 : L'expression
 
-**Question 4 : L'expression**
+::: methode
+On exécute le programme avec la lettre $x$ à la place d'un nombre.
+:::
 
-    ● **Étape 1 :** $\displaystyle y$ vaut d'abord $\displaystyle 3x$, puis on lui retire $\displaystyle 5$.
-    $\\$
+::: etape
+y vaut d'abord $3x$ ; on lui retire ensuite $5$.
+:::
 
-    ● **Résultat :** Le résultat est $\displaystyle 3x - 5$.
-    $\\$
+::: resultat
+Le résultat est $3x - 5$.
+:::
 
-    ● 💡 **À retenir :** Un programme de calcul se traduit par une expression littérale : chaque bloc « mettre » correspond à une étape du calcul.
-    $\\$
+## Question 4 : Pour obtenir 10
 
-**Question 5 : Pour obtenir 10**
+::: etape On résout l'équation
+$$
+\begin{aligned}
+3x - 5 &= 10 \\
+3x &= 15 \\
+x &= 5
+\end{aligned}
+$$
+:::
 
-    ● **Étape 1 :** On résout $\displaystyle 3x - 5 = 10$ : $\displaystyle 3x = 15$, donc $\displaystyle x = 5$.
-    $\\$
+::: etape Vérification
+$5 \times 3 - 5 = 15 - 5 = 10$.
+:::
 
-    ● **Résultat :** Il faut choisir $\displaystyle 5$.
-    $\\$
+::: resultat
+Il faut choisir $5$.
+:::
 
-    ● 🔎 **Vérification :** $\displaystyle 5 \times 3 - 5 = 10$ ✔️
-    $\\$
+## Question 5 : « mettre » ou « ajouter »
 
-**Question 6 : Mettre ou ajouter**
-
-    ● **Étape 1 :** « mettre [y] à $\displaystyle y - 5$ » remplace $\displaystyle y$ par $\displaystyle y - 5$ ; « ajouter $\displaystyle (-5)$ à [y] » augmente $\displaystyle y$ de $\displaystyle -5$ : c'est pareil.
-    $\\$
-
-    ● **Résultat :** Oui, les deux versions affichent le même résultat.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Écrire « mettre [y] à $\displaystyle (-5)$ » : on remplacerait $\displaystyle y$ par $\displaystyle -5$ et le programme afficherait toujours $\displaystyle -5$.
-
-Solution:
-1. $\displaystyle 7$
-$\\$
-2. $\displaystyle -11$
-$\\$
-3. $\displaystyle -5$
-$\\$
-4. $\displaystyle 3x - 5$
-$\\$
-5. $\displaystyle 5$
-$\\$
-6. Oui
-
-===
-
-=== Découverte - Programmation - 3. Une boucle qui additionne
-Id: 3715
-Difficulté: easy
-Image: prog_4e_d3_script.png,prog_4e_d3_tableau.png
-
-Énoncé: On étudie le script suivant.
-[IMAGE_1]
-$\\$
-**Question 1 : Que valent « compteur » et « somme » à la fin du premier tour de boucle ?**
-$\\$
-**Question 2 : Et à la fin du deuxième tour ?**
-$\\$
-**Question 3 : Recopier et compléter un tableau donnant « compteur » et « somme » à la fin de chacun des $\displaystyle 5$ tours.**
-$\\$
-**Question 4 : Quel nombre le lutin affiche-t-il ?**
-$\\$
-**Question 5 : Que calcule ce programme ? Qu'afficherait-il avec « répéter $\displaystyle 10$ fois » ?**
-$\\$
-**Question 6 : Qu'afficherait-il avec « répéter $\displaystyle 100$ fois » ?**
-
-Étapes:
-
-**Question 1 : Premier tour**
-
-    ● **Étape 1 :** « ajouter $\displaystyle 1$ à compteur » : compteur passe de $\displaystyle 0$ à $\displaystyle 1$ ; puis « ajouter compteur à somme » : somme passe de $\displaystyle 0$ à $\displaystyle 1$.
-    $\\$
-
-    ● **Résultat :** compteur $\displaystyle = 1$ et somme $\displaystyle = 1$.
-    $\\$
-
-**Question 2 : Deuxième tour**
-
-    ● **Étape 1 :** compteur passe à $\displaystyle 2$ ; somme passe à $\displaystyle 1 + 2 = 3$.
-    $\\$
-
-    ● **Résultat :** compteur $\displaystyle = 2$ et somme $\displaystyle = 3$.
-    $\\$
-
-**Question 3 : Le tableau de suivi**
-
-    ● **Étape 1 :** À chaque tour : compteur augmente de $\displaystyle 1$, puis on l'ajoute à la somme.
-    $\\$
-
-    ● **Résultat :** compteur : $\displaystyle 1$, $\displaystyle 2$, $\displaystyle 3$, $\displaystyle 4$, $\displaystyle 5$ ; somme : $\displaystyle 1$, $\displaystyle 3$, $\displaystyle 6$, $\displaystyle 10$, $\displaystyle 15$.
-    $\\$
+::: etape
+« mettre y à y − 5 » remplace y par $y - 5$ ; « ajouter −5 à y » augmente y de $-5$, c'est-à-dire lui retire $5$ : les deux blocs font la même chose.
+:::
 
 [IMAGE_2]
 
-    ● 💡 **À retenir :** Le tableau de suivi est l'outil n°1 pour comprendre (ou déboguer) une boucle.
-    $\\$
+::: resultat
+Oui : le programme modifié (bloc en vert) dit toujours $3x - 5$.
+:::
 
-**Question 4 : L'affichage**
-
-    ● **Étape 1 :** À la fin du dernier tour, somme $\displaystyle = 15$.
-    $\\$
-
-    ● **Résultat :** Le lutin affiche $\displaystyle 15$.
-    $\\$
-
-**Question 5 : Ce que calcule le programme**
-
-    ● **Étape 1 :** somme $\displaystyle = 1 + 2 + 3 + 4 + 5$ ; avec $\displaystyle 10$ tours : $\displaystyle 1 + 2 + \ldots + 10 = 55$.
-    $\\$
-
-    ● **Résultat :** Il calcule la somme des entiers de $\displaystyle 1$ à $\displaystyle n$ ; avec $\displaystyle 10$ tours il affiche $\displaystyle 55$.
-    $\\$
-
-**Question 6 : Avec 100 tours**
-
-    ● **Étape 1 :** Astuce de Gauss : on regroupe $\displaystyle 1 + 100$, $\displaystyle 2 + 99$, … soit $\displaystyle 50$ paires valant $\displaystyle 101$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 50 \times 101 = 5\,050$
+::: attention Erreur fréquente
+Écrire « mettre y à −5 » : on **remplacerait** y par $-5$ et le lutin dirait toujours $-5$, quel que soit le nombre choisi.
+:::
 
 Solution:
-1. $\displaystyle 1$ et $\displaystyle 1$
-$\\$
-2. $\displaystyle 2$ et $\displaystyle 3$
-$\\$
-3. somme : $\displaystyle 1$ ; $\displaystyle 3$ ; $\displaystyle 6$ ; $\displaystyle 10$ ; $\displaystyle 15$
-$\\$
-4. $\displaystyle 15$
-$\\$
-5. $\displaystyle 1 + 2 + \ldots + n$ ; $\displaystyle 55$
-$\\$
-6. $\displaystyle 5\,050$
+<!-- optitab:1 -->
+1. $7$
+2. $-11$ ; $-5$
+3. $3x - 5$
+4. $5$
+5. Oui, le résultat est le même
 
 ===
 
-=== Découverte - Programmation - 4. Une condition
-Id: 3716
+=== Découverte - Lire un script de tracé
+Id: 3713
 Difficulté: easy
-Image: prog_4e_d4_script.png
+Image: v1_n290_ex3713_1_ex3713_script.png,v1_n290_ex3713_2_ex3713_trace.png,v1_n290_ex3713_3_ex3713_gauche.png
 
-Énoncé: Voici un script qui utilise une condition.
+Énoncé: <!-- optitab:1 -->
+On rappelle que l'orientation $90$ est vers la droite et que « tourner ↻ » fait tourner le lutin dans le sens des aiguilles d'une montre.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Qu'affiche le lutin si l'on répond $\displaystyle 15$ ?**
-$\\$
-**Question 2 : Et si l'on répond $\displaystyle 18$ ?**
-$\\$
-**Question 3 : Et si l'on répond $\displaystyle 17$ ? Expliquer.**
-$\\$
-**Question 4 : Par quelle autre condition, utilisant le nombre $\displaystyle 18$, pourrait-on remplacer « réponse $\displaystyle > 17$ » (pour des âges entiers) ?**
-$\\$
-**Question 5 : On écrit la condition « réponse $\displaystyle < 18$ ». Comment faut-il réorganiser les messages ?**
-$\\$
-**Question 6 : On veut aussi afficher « Tarif senior » à partir de $\displaystyle 65$ ans. Où ajouter une nouvelle condition ?**
+
+1. Que font les cinq premiers blocs, avant la boucle ?
+2. Combien de fois les blocs « avancer de 100 pas » et « tourner ↻ de 90 degrés » sont-ils exécutés ?
+3. Donner la position et l'orientation du lutin à la fin de chaque tour de boucle. Quelle figure est tracée ?
+4. Quelle longueur le stylo a-t-il tracée ?
+5. On remplace « tourner ↻ de 90 degrés » par « tourner ↺ de 90 degrés ». Quelle figure obtient-on ? Donner ses sommets.
 
 Étapes:
 
-**Question 1 : Réponse 15**
+<!-- optitab:1 -->
+## Question 1 : Avant la boucle
 
-    ● **Étape 1 :** $\displaystyle 15 > 17$ est faux : on exécute la partie « sinon ».
-    $\\$
+::: methode
+Un script s'exécute de haut en bas : on lit les blocs un par un.
+:::
 
-    ● **Résultat :** « Tu es mineur. »
-    $\\$
+::: etape Les cinq premiers blocs
+- « quand le drapeau est cliqué » : le script démarre ;
+- « effacer tout » : les anciens dessins sont effacés ;
+- « aller à x : 0 y : 0 » : le lutin est placé au centre de la scène ;
+- « s'orienter à 90 » : il regarde vers la droite ;
+- « stylo en position d'écriture » : ses déplacements seront tracés.
+:::
 
-**Question 2 : Réponse 18**
+::: resultat
+Le lutin est prêt à dessiner : en $(0\ ;\ 0)$, tourné vers la droite, stylo baissé.
+:::
 
-    ● **Étape 1 :** $\displaystyle 18 > 17$ est vrai : on exécute la partie « alors ».
-    $\\$
+## Question 2 : Le nombre d'exécutions
 
-    ● **Résultat :** « Tu es majeur. »
-    $\\$
+::: etape
+Les deux blocs sont **à l'intérieur** de « répéter 4 fois » : ils sont exécutés à chaque tour.
+:::
 
-**Question 3 : Réponse 17**
+::: resultat
+Chacun des deux blocs est exécuté $4$ fois.
+:::
 
-    ● **Étape 1 :** $\displaystyle 17 > 17$ est faux (l'inégalité est stricte).
-    $\\$
+## Question 3 : La figure tracée
 
-    ● **Résultat :** « Tu es mineur. » : c'est correct, à $\displaystyle 17$ ans on est mineur.
-    $\\$
+::: methode
+À chaque tour : « avancer » change la position (dans la direction où le lutin regarde), puis « tourner ↻ de 90 » ajoute $90$ à l'orientation.
+:::
 
-    ● ⚠️ **Erreur fréquente :** Lire « $\displaystyle >$ » comme « supérieur ou égal » : $\displaystyle 17$ n'est pas strictement supérieur à $\displaystyle 17$.
-    $\\$
-
-**Question 4 : Une condition équivalente**
-
-    ● **Étape 1 :** Pour des nombres entiers, « être strictement plus grand que $\displaystyle 17$ » revient à « être au moins égal à $\displaystyle 18$ ».
-    $\\$
-
-    ● **Résultat :** « réponse $\displaystyle \geqslant 18$ », que l'on écrit en blocs « non ⟨réponse $\displaystyle < 18$⟩ » ou « ⟨réponse $\displaystyle = 18$⟩ ou ⟨réponse $\displaystyle > 18$⟩ ».
-    $\\$
-
-**Question 5 : La condition inverse**
-
-    ● **Étape 1 :** Si la condition « réponse $\displaystyle < 18$ » est vraie, la personne est mineure.
-    $\\$
-
-    ● **Résultat :** Il faut échanger les messages : « Tu es mineur. » dans « alors » et « Tu es majeur. » dans « sinon ».
-    $\\$
-
-**Question 6 : Le tarif senior**
-
-    ● **Étape 1 :** On ne teste $\displaystyle 65$ ans que pour les majeurs : on place un nouveau « si ⟨réponse $\displaystyle > 64$⟩ alors … sinon … » dans la partie « alors ».
-    $\\$
-
-    ● **Résultat :** Dans la partie « alors » : si réponse $\displaystyle > 64$, dire « Tarif senior », sinon dire « Tu es majeur. ».
-    $\\$
-
-    ● 💡 **À retenir :** Des conditions placées les unes dans les autres permettent de distinguer plus de deux cas.
-
-Solution:
-1. Tu es mineur.
-$\\$
-2. Tu es majeur.
-$\\$
-3. Tu es mineur.
-$\\$
-4. réponse $\displaystyle \geqslant 18$
-$\\$
-5. On échange les deux messages
-$\\$
-6. Condition imbriquée dans « alors »
-
-===
-
-=== Découverte - Programmation - 5. Se déplacer dans un repère
-Id: 3717
-Difficulté: easy
-Image: prog_4e_d5_script.png,prog_4e_d5_solution.png
-
-Énoncé: Sur la scène, chaque point est repéré par ses coordonnées $\displaystyle (x ; y)$. On exécute le script suivant.
-[IMAGE_1]
-$\\$
-**Question 1 : Quels sont les trois points par lesquels passe le lutin ? On les nomme $\displaystyle A$, $\displaystyle C$, $\displaystyle B$ dans l'ordre de passage après le départ.**
-$\\$
-**Question 2 : Quelle figure est dessinée ?**
-$\\$
-**Question 3 : Calculer la longueur $\displaystyle AB$.**
-$\\$
-**Question 4 : Avec le théorème de Pythagore, calculer $\displaystyle AC$ au dixième.**
-$\\$
-**Question 5 : Démontrer que le triangle $\displaystyle ABC$ est rectangle et isocèle en $\displaystyle C$.**
-$\\$
-**Question 6 : Calculer l'aire du triangle $\displaystyle ABC$.**
-
-Étapes:
-
-**Question 1 : Les trois points**
-
-    ● **Étape 1 :** Le lutin part de $\displaystyle (-100 ; 0)$, va en $\displaystyle (0 ; 100)$, puis en $\displaystyle (100 ; 0)$ et revient en $\displaystyle (-100 ; 0)$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle A(-100 ; 0)$, $\displaystyle C(0 ; 100)$ et $\displaystyle B(100 ; 0)$.
-    $\\$
-
-**Question 2 : La figure**
-
-    ● **Étape 1 :** Le stylo est baissé après le placement en $\displaystyle A$ : on trace $\displaystyle [AC]$, $\displaystyle [CB]$ puis $\displaystyle [BA]$.
-    $\\$
-
-    ● **Résultat :** Le triangle $\displaystyle ABC$.
-    $\\$
+::: etape Tableau d'exécution, tour par tour
+| Tour | Position après « avancer » | Orientation après « tourner » |
+|---|---|---|
+| 1 | $(100\ ;\ 0)$ | $180$ (bas) |
+| 2 | $(100\ ;\ -100)$ | $-90$ (gauche) |
+| 3 | $(0\ ;\ -100)$ | $0$ (haut) |
+| 4 | $(0\ ;\ 0)$ | $90$ (droite) |
+:::
 
 [IMAGE_2]
 
-**Question 3 : La longueur AB**
+::: resultat
+Un carré de côté $100$, de sommets $(0\ ;\ 0)$, $(100\ ;\ 0)$, $(100\ ;\ -100)$ et $(0\ ;\ -100)$, situé **sous** l'axe des abscisses. Le lutin revient à son point de départ, orienté vers la droite.
+:::
 
-    ● **Étape 1 :** $\displaystyle A$ et $\displaystyle B$ ont la même ordonnée : $\displaystyle AB = 100 - (-100)$.
-    $\\$
+## Question 4 : La longueur tracée
 
-    ● **Résultat :** $\displaystyle AB = 200$ pas
-    $\\$
+::: etape Calcul
+Le stylo trace $4$ segments de $100$ pas : $4 \times 100 = 400$.
+:::
 
-**Question 4 : La longueur AC**
+::: resultat
+Le stylo a tracé $400$ pas : c'est le périmètre du carré.
+:::
 
-    ● **Étape 1 :** De $\displaystyle A$ à $\displaystyle C$ : $\displaystyle 100$ pas vers la droite et $\displaystyle 100$ pas vers le haut, donc $\displaystyle AC^2 = 100^2 + 100^2 = 20\,000$.
-    $\\$
+## Question 5 : En tournant dans l'autre sens
 
-    ● **Résultat :** $\displaystyle AC = \sqrt{20\,000} \approx 141{,}4$ pas
-    $\\$
+::: etape
+Après le premier côté, le lutin tourne d'un quart de tour dans le sens **inverse** des aiguilles d'une montre : il regarde vers le **haut** au lieu du bas. Il passe ensuite par $(100\ ;\ 100)$ et $(0\ ;\ 100)$.
+:::
 
-**Question 5 : Rectangle et isocèle**
+[IMAGE_3]
 
-    ● **Étape 1 :** Par symétrie, $\displaystyle BC = AC \approx 141{,}4$ : le triangle est isocèle en $\displaystyle C$.
-    $\\$
+::: resultat
+On obtient encore un carré de côté $100$, mais **au-dessus** de l'axe des abscisses (en vert ; l'ancien carré est en pointillés), de sommets $(0\ ;\ 0)$, $(100\ ;\ 0)$, $(100\ ;\ 100)$ et $(0\ ;\ 100)$.
+:::
 
-    ● **Étape 2 :** $\displaystyle AC^2 + BC^2 = 20\,000 + 20\,000 = 40\,000 = 200^2 = AB^2$.
-    $\\$
-
-    ● **Résultat :** D'après la réciproque du théorème de Pythagore, $\displaystyle ABC$ est rectangle en $\displaystyle C$ ; il est donc rectangle isocèle en $\displaystyle C$.
-    $\\$
-
-**Question 6 : L'aire**
-
-    ● **Étape 1 :** Base $\displaystyle AB = 200$, hauteur issue de $\displaystyle C$ : $\displaystyle 100$ ; $\displaystyle \frac{200 \times 100}{2}$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 10\,000$ pas²
-    $\\$
-
-    ● 💡 **À retenir :** La scène est un repère : coordonnées, Pythagore et aires s'y appliquent comme en géométrie.
+::: attention Erreur fréquente
+Penser que « tourner ↻ » et « tourner ↺ » donnent le même dessin : le sens de rotation décide de quel côté la figure est tracée.
+:::
 
 Solution:
-1. $\displaystyle A(-100 ; 0)$, $\displaystyle C(0 ; 100)$, $\displaystyle B(100 ; 0)$
-$\\$
-2. Le triangle $\displaystyle ABC$
-$\\$
-3. $\displaystyle 200$
-$\\$
-4. $\displaystyle \approx 141{,}4$
-$\\$
-5. $\displaystyle AC^2 + BC^2 = AB^2$ et $\displaystyle AC = BC$
-$\\$
-6. $\displaystyle 10\,000$
+<!-- optitab:1 -->
+1. Efface la scène, place le lutin en $(0\ ;\ 0)$, l'oriente vers la droite, baisse le stylo
+2. $4$ fois chacun
+3. $(100\ ;\ 0)$, $(100\ ;\ -100)$, $(0\ ;\ -100)$, $(0\ ;\ 0)$ : un carré de côté $100$
+4. $400$ pas
+5. Un carré de côté $100$ au-dessus de l'axe : $(0\ ;\ 0)$, $(100\ ;\ 0)$, $(100\ ;\ 100)$, $(0\ ;\ 100)$
 
 ===
 
-=== Découverte - Programmation - 6. Répéter jusqu'à
-Id: 3718
-Difficulté: easy
-Image: prog_4e_d6_script.png,prog_4e_d6_tableau.png
-
-Énoncé: On étudie le script suivant (« $\displaystyle \ast$ » signifie « multiplié par »).
-[IMAGE_1]
-$\\$
-**Question 1 : Que vaut $\displaystyle n$ après le premier tour de boucle ? Après le deuxième ?**
-$\\$
-**Question 2 : Compléter un tableau de suivi de $\displaystyle n$ et « étapes » jusqu'à l'arrêt.**
-$\\$
-**Question 3 : Quelle valeur le lutin affiche-t-il ? Combien de tours ont été effectués ?**
-$\\$
-**Question 4 : On remplace la condition par « $\displaystyle n > 1\,000$ ». Que se passe-t-il ?**
-$\\$
-**Question 5 : Quelle différence y a-t-il entre « répéter $\displaystyle 7$ fois » et « répéter jusqu'à » ?**
-$\\$
-**Question 6 : Que se passerait-il si l'on oubliait le bloc « mettre [n] à n $\displaystyle \ast$ 2 » ?**
-
-Étapes:
-
-**Question 1 : Les premiers tours**
-
-    ● **Étape 1 :** $\displaystyle n$ part de $\displaystyle 1$ et est multiplié par $\displaystyle 2$ à chaque tour.
-    $\\$
-
-    ● **Résultat :** $\displaystyle n = 2$ après le premier tour, $\displaystyle n = 4$ après le deuxième.
-    $\\$
-
-**Question 2 : Le tableau de suivi**
-
-    ● **Étape 1 :** $\displaystyle n$ : $\displaystyle 1 \to 2 \to 4 \to 8 \to 16 \to 32 \to 64 \to 128$.
-    $\\$
-
-    ● **Résultat :** Après $\displaystyle 7$ tours, $\displaystyle n = 128 > 100$ : la boucle s'arrête.
-    $\\$
-
-[IMAGE_2]
-
-**Question 3 : L'affichage**
-
-    ● **Étape 1 :** La condition « $\displaystyle n > 100$ » est fausse pour $\displaystyle 64$ et vraie pour $\displaystyle 128$.
-    $\\$
-
-    ● **Résultat :** Le lutin affiche $\displaystyle 128$, après $\displaystyle 7$ tours.
-    $\\$
-
-**Question 4 : Avec 1 000**
-
-    ● **Étape 1 :** On continue : $\displaystyle 256$, $\displaystyle 512$, $\displaystyle 1\,024$.
-    $\\$
-
-    ● **Résultat :** Le lutin affiche $\displaystyle 1\,024$, après $\displaystyle 10$ tours.
-    $\\$
-
-**Question 5 : Les deux boucles**
-
-    ● **Étape 1 :** Ici, on ne connaît pas à l'avance le nombre de doublements nécessaires pour dépasser $\displaystyle 100$ : « répéter jusqu'à » est adapté.
-    $\\$
-
-    ● **Résultat :** « répéter $\displaystyle 7$ fois » fait toujours $\displaystyle 7$ tours ; « répéter jusqu'à » s'arrête quand la condition devient vraie, le nombre de tours dépend des calculs.
-    $\\$
-
-**Question 6 : L'oubli**
-
-    ● **Étape 1 :** $\displaystyle n$ resterait égal à $\displaystyle 1$, et « $\displaystyle 1 > 100$ » serait toujours faux.
-    $\\$
-
-    ● **Résultat :** La boucle ne s'arrêterait jamais : c'est une boucle infinie.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Oublier de modifier, dans la boucle, la variable testée par la condition.
-    $\\$
-
-    ● 💡 **À retenir :** Dans une boucle « répéter jusqu'à », il faut qu'au moins un bloc fasse évoluer la condition.
-
-Solution:
-1. $\displaystyle 2$ puis $\displaystyle 4$
-$\\$
-2. $\displaystyle 2$, $\displaystyle 4$, $\displaystyle 8$, $\displaystyle 16$, $\displaystyle 32$, $\displaystyle 64$, $\displaystyle 128$
-$\\$
-3. $\displaystyle 128$ ; $\displaystyle 7$ tours
-$\\$
-4. $\displaystyle 1\,024$ ; $\displaystyle 10$ tours
-$\\$
-5. Nombre fixe / arrêt par condition
-$\\$
-6. Boucle infinie
-
-===
-
-=== Découverte - Programmation - 7. Vrai ou faux
+=== Découverte - Orientation et déplacements du lutin
 Id: 3719
 Difficulté: easy
-Image: prog_4e_d7_script.png
+Image: v1_n290_ex3719_1_ex3719_script.png,v1_n290_ex3719_2_ex3719_trace.png
 
-Énoncé: Dire si chaque affirmation est vraie ou fausse, en justifiant. Les trois premières concernent le script ci-dessous.
+Énoncé: <!-- optitab:1 -->
+L'orientation $0$ est vers le haut, $90$ vers la droite, $180$ vers le bas et $-90$ vers la gauche. « tourner ↻ » fait tourner le lutin dans le sens des aiguilles d'une montre.
+
 [IMAGE_1]
-$\\$
-**Question 1 : « Ce script dessine un triangle équilatéral de côté $\displaystyle 100$. »**
-$\\$
-**Question 2 : « Le bloc « avancer » est exécuté $\displaystyle 3$ fois. »**
-$\\$
-**Question 3 : « En remplaçant $\displaystyle 3$ par $\displaystyle 6$ et $\displaystyle 120$ par $\displaystyle 60$, on obtient un hexagone régulier. »**
-$\\$
-**Question 4 : « Une variable garde toujours la même valeur pendant tout le programme. »**
-$\\$
-**Question 5 : « Dans « répéter jusqu'à », la condition est testée avant chaque tour. »**
-$\\$
-**Question 6 : « Le bloc « mettre [x] à $\displaystyle 5$ » ajoute $\displaystyle 5$ à la valeur de $\displaystyle x$. »**
+
+1. Vers où le lutin regarde-t-il après « s'orienter à 0 » ? Où est-il après « avancer de 80 pas » ?
+2. Quelle est son orientation après « tourner ↻ de 90 degrés » ? Où est-il après « avancer de 60 pas » ?
+3. Où est-il après « s'orienter à 180 » puis « avancer de 40 pas » ?
+4. Quelle est son orientation après le second « tourner ↻ de 90 degrés » ? Où le script se termine-t-il ?
+5. Calculer la longueur totale tracée et représenter le tracé dans un repère.
+6. On remplace « s'orienter à 180 » par « tourner ↻ de 90 degrés ». Le tracé change-t-il ?
 
 Étapes:
 
-**Question 1 : Affirmation 1**
+<!-- optitab:1 -->
+## Question 1 : Vers le haut
 
-    ● **Étape 1 :** $\displaystyle 3$ côtés de $\displaystyle 100$, en tournant de $\displaystyle \frac{360}{3} = 120°$ : les trois côtés sont égaux.
-    $\\$
+::: methode
+« s'orienter à » **impose** une orientation ; « tourner » **ajoute** un angle à l'orientation actuelle ; « avancer » déplace le lutin dans la direction où il regarde.
+:::
 
-    ● **Résultat :** Vrai.
-    $\\$
+::: etape
+Orientation $0$ : le lutin regarde vers le haut. En avançant de $80$, seule l'ordonnée change : $y = 0 + 80 = 80$.
+:::
 
-**Question 2 : Affirmation 2**
+::: resultat
+Le lutin regarde vers le haut ; il est en $(0\ ;\ 80)$.
+:::
 
-    ● **Étape 1 :** Le bloc est dans « répéter $\displaystyle 3$ fois ».
-    $\\$
+## Question 2 : Un quart de tour à droite
 
-    ● **Résultat :** Vrai.
-    $\\$
+::: etape
+$0 + 90 = 90$ : le lutin regarde vers la droite. En avançant de $60$, l'abscisse augmente : $x = 0 + 60 = 60$.
+:::
 
-**Question 3 : Affirmation 3**
+::: resultat
+Orientation $90$ ; le lutin est en $(60\ ;\ 80)$.
+:::
 
-    ● **Étape 1 :** $\displaystyle \frac{360}{6} = 60$ : on tourne de $\displaystyle 60°$ six fois.
-    $\\$
+## Question 3 : Vers le bas
 
-    ● **Résultat :** Vrai.
-    $\\$
+::: etape
+Orientation $180$ : le lutin regarde vers le bas. En avançant de $40$, l'ordonnée diminue : $y = 80 - 40 = 40$.
+:::
 
-**Question 4 : Affirmation 4**
+::: resultat
+Le lutin est en $(60\ ;\ 40)$, tourné vers le bas.
+:::
 
-    ● **Étape 1 :** Les blocs « mettre » et « ajouter » changent sa valeur.
-    $\\$
+## Question 4 : La fin du script
 
-    ● **Résultat :** Faux : une variable peut changer de valeur, c'est son intérêt.
-    $\\$
+::: etape
+$180 + 90 = 270$, qui correspond à l'orientation $-90$ : le lutin regarde vers la gauche. En avançant de $20$, l'abscisse diminue : $x = 60 - 20 = 40$.
+:::
 
-**Question 5 : Affirmation 5**
+::: resultat
+Orientation $-90$ (gauche) ; le script se termine en $(40\ ;\ 40)$.
+:::
 
-    ● **Étape 1 :** Si la condition est déjà vraie au départ, la boucle n'est pas exécutée du tout.
-    $\\$
+## Question 5 : Le tracé
 
-    ● **Résultat :** Vrai.
-    $\\$
+::: etape Les positions successives
+- $(0\ ;\ 0) \to (0\ ;\ 80)$ : segment de $80$ ;
+- $(0\ ;\ 80) \to (60\ ;\ 80)$ : segment de $60$ ;
+- $(60\ ;\ 80) \to (60\ ;\ 40)$ : segment de $40$ ;
+- $(60\ ;\ 40) \to (40\ ;\ 40)$ : segment de $20$.
+:::
 
-**Question 6 : Affirmation 6**
-
-    ● **Étape 1 :** « mettre » remplace la valeur ; c'est « ajouter » qui augmente.
-    $\\$
-
-    ● **Résultat :** Faux : après ce bloc, $\displaystyle x$ vaut $\displaystyle 5$, quelle que soit sa valeur avant.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Confondre « mettre » et « ajouter » : c'est l'erreur la plus fréquente avec les variables.
-    $\\$
-
-    ● 💡 **À retenir :** mettre = remplacer ; ajouter = augmenter (ou diminuer avec un nombre négatif).
-
-Solution:
-1. Vrai
-$\\$
-2. Vrai
-$\\$
-3. Vrai
-$\\$
-4. Faux
-$\\$
-5. Vrai
-$\\$
-6. Faux
-
-===
-
-=== Entraînement - Programmation - 1. Un bloc « polygone »
-Id: 3720
-Difficulté: medium
-Image: prog_4e_e1_script.png,prog_4e_e1_solution.png
-
-Énoncé: On a créé un bloc personnalisé « polygone » qui dépend de deux paramètres : le nombre $\displaystyle n$ de côtés et la longueur d'un côté.
-[IMAGE_1]
-$\\$
-**Question 1 : Que dessine le programme principal ? De quel angle le lutin tourne-t-il à chaque fois ?**
-$\\$
-**Question 2 : De quel angle tourne-t-il pour « polygone $\displaystyle (6)$ $\displaystyle (70)$ » ? Et pour « polygone $\displaystyle (8)$ $\displaystyle (55)$ » ?**
-$\\$
-**Question 3 : Calculer la longueur totale tracée par « polygone $\displaystyle (5)$ $\displaystyle (80)$ ».**
-$\\$
-**Question 4 : De combien de degrés le lutin a-t-il tourné en tout, quel que soit $\displaystyle n$ ?**
-$\\$
-**Question 5 : Que dessine « polygone $\displaystyle (36)$ $\displaystyle (10)$ » ? Quelle longueur est tracée ?**
-$\\$
-**Question 6 : Quelle est la mesure d'un angle intérieur du pentagone régulier ?**
-
-Étapes:
-
-**Question 1 : Le programme principal**
-
-    ● **Étape 1 :** « polygone $\displaystyle (5)$ $\displaystyle (80)$ » répète $\displaystyle 5$ fois « avancer de $\displaystyle 80$, tourner de $\displaystyle \frac{360}{5}$ ».
-    $\\$
-
-    ● **Résultat :** Un pentagone régulier de côté $\displaystyle 80$ ; le lutin tourne de $\displaystyle 72°$ à chaque fois.
-    $\\$
-
-**Question 2 : Hexagone et octogone**
-
-    ● **Étape 1 :** $\displaystyle \frac{360}{6} = 60$ et $\displaystyle \frac{360}{8} = 45$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 60°$ pour l'hexagone, $\displaystyle 45°$ pour l'octogone.
-    $\\$
+::: etape Longueur totale
+$$80 + 60 + 40 + 20 = 200$$
+:::
 
 [IMAGE_2]
 
-**Question 3 : La longueur tracée**
+::: resultat
+Le tracé (en vert) mesure $200$ pas ; la flèche orange montre le lutin final, tourné vers la gauche.
+:::
 
-    ● **Étape 1 :** $\displaystyle 5 \times 80$
-    $\\$
+## Question 6 : « s'orienter » ou « tourner »
 
-    ● **Résultat :** $\displaystyle 400$ pas.
-    $\\$
+::: etape
+Juste avant ce bloc, le lutin est orienté à $90$. « tourner ↻ de 90 degrés » donne $90 + 90 = 180$ : la même orientation que « s'orienter à 180 ».
+:::
 
-**Question 4 : L'angle total**
+::: resultat
+Le tracé ne change pas. Mais ce n'est vrai **qu'ici** : « tourner » dépend de l'orientation de départ, « s'orienter » non.
+:::
 
-    ● **Étape 1 :** $\displaystyle n \times \frac{360}{n} = 360$
-    $\\$
-
-    ● **Résultat :** $\displaystyle 360°$ : le lutin a fait un tour complet et revient à son orientation de départ.
-    $\\$
-
-**Question 5 : Avec 36 côtés**
-
-    ● **Étape 1 :** $\displaystyle 36$ côtés de $\displaystyle 10$ pas, en tournant de $\displaystyle 10°$ : la figure ressemble à un cercle.
-    $\\$
-
-    ● **Résultat :** Un polygone à $\displaystyle 36$ côtés, presque un cercle ; longueur tracée $\displaystyle 36 \times 10 = 360$ pas.
-    $\\$
-
-**Question 6 : L'angle intérieur**
-
-    ● **Étape 1 :** Le lutin tourne de l'angle extérieur ($\displaystyle 72°$) ; l'angle intérieur est son supplémentaire.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 180° - 72° = 108°$
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Confondre l'angle dont tourne le lutin ($\displaystyle 72°$) avec l'angle du polygone ($\displaystyle 108°$).
-    $\\$
-
-    ● 💡 **À retenir :** Un bloc personnalisé évite de réécrire les mêmes blocs : on l'appelle avec des valeurs différentes.
+::: attention Erreur fréquente
+Confondre « s'orienter à 90 » (regarder vers la droite) et « tourner de 90 degrés » (faire un quart de tour à partir de l'orientation actuelle).
+:::
 
 Solution:
-1. Pentagone ; $\displaystyle 72°$
-$\\$
-2. $\displaystyle 60°$ ; $\displaystyle 45°$
-$\\$
-3. $\displaystyle 400$
-$\\$
-4. $\displaystyle 360°$
-$\\$
-5. Presque un cercle ; $\displaystyle 360$ pas
-$\\$
-6. $\displaystyle 108°$
+<!-- optitab:1 -->
+1. Vers le haut ; $(0\ ;\ 80)$
+2. $90$ ; $(60\ ;\ 80)$
+3. $(60\ ;\ 40)$
+4. $-90$ ; $(40\ ;\ 40)$
+5. $200$ pas
+6. Non (ici, $90 + 90 = 180$)
 
 ===
 
-=== Entraînement - Programmation - 2. Une étoile
-Id: 3721
-Difficulté: medium
-Image: prog_4e_e2_script.png,prog_4e_e2_solution.png
+=== Découverte - Tracer un triangle avec des coordonnées
+Id: 3717
+Difficulté: easy
+Image: v1_n290_ex3717_1_ex3717_script.png,v1_n290_ex3717_2_ex3717_trace.png
 
-Énoncé: On exécute le script suivant.
+Énoncé: <!-- optitab:1 -->
+Sur la scène, chaque point est repéré par ses coordonnées $(x\ ;\ y)$. On exécute le script suivant.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Quelle figure le lutin dessine-t-il ?**
-$\\$
-**Question 2 : De combien de degrés le lutin a-t-il tourné en tout ? Combien de tours complets cela représente-t-il ?**
-$\\$
-**Question 3 : Calculer la longueur totale tracée.**
-$\\$
-**Question 4 : Pourquoi le lutin revient-il exactement à son point de départ, dans la même orientation ?**
-$\\$
-**Question 5 : Que dessinerait le script avec « tourner de $\displaystyle 72$ degrés » ?**
-$\\$
-**Question 6 : Quelle est la mesure de l'angle aigu à chaque pointe de l'étoile ?**
+
+1. Le lutin part du point $A$, passe par le point $C$, puis par le point $B$. Donner les coordonnées de $A$, $C$ et $B$.
+2. Le déplacement jusqu'à $A$ est-il tracé ? Quelle figure le lutin dessine-t-il ?
+3. Calculer la longueur $AB$.
+4. Calculer $AC$, arrondie au dixième.
+5. Démontrer que le triangle $ABC$ est rectangle et isocèle en $C$.
+6. Calculer l'aire du triangle $ABC$.
 
 Étapes:
 
-**Question 1 : La figure**
+<!-- optitab:1 -->
+## Question 1 : Les trois points
 
-    ● **Étape 1 :** $\displaystyle 5$ segments de $\displaystyle 150$ pas, en tournant beaucoup ($\displaystyle 144°$) à chaque fois : les segments se croisent.
-    $\\$
+::: etape
+« aller à x : −100 y : 0 » place le lutin en $A$ ; les blocs « aller à » suivants l'envoient en $C$, puis en $B$, puis le ramènent en $A$.
+:::
 
-    ● **Résultat :** Une étoile à $\displaystyle 5$ branches.
-    $\\$
+::: resultat
+$A(-100\ ;\ 0)$, $C(0\ ;\ 100)$ et $B(100\ ;\ 0)$.
+:::
+
+## Question 2 : La figure
+
+::: etape
+Le stylo est mis en position d'écriture **après** l'arrivée en $A$ : ce premier déplacement n'est pas tracé. Ensuite, le lutin trace $[AC]$, $[CB]$ et $[BA]$, puis relève le stylo.
+:::
 
 [IMAGE_2]
 
-**Question 2 : L'angle total**
+::: resultat
+Le déplacement jusqu'à $A$ n'est pas tracé ; le lutin dessine le triangle $ABC$.
+:::
 
-    ● **Étape 1 :** $\displaystyle 5 \times 144 = 720$
-    $\\$
+## Question 3 : La longueur AB
 
-    ● **Résultat :** $\displaystyle 720°$, soit $\displaystyle 2$ tours complets.
-    $\\$
+::: etape
+$A$ et $B$ ont la même ordonnée : $[AB]$ est horizontal et $AB = 100 - (-100) = 200$.
+:::
 
-**Question 3 : La longueur tracée**
+::: resultat
+$AB = 200$ pas.
+:::
 
-    ● **Étape 1 :** $\displaystyle 5 \times 150$
-    $\\$
+## Question 4 : La longueur AC
 
-    ● **Résultat :** $\displaystyle 750$ pas.
-    $\\$
+::: methode
+Pour aller de $A$ à $C$, on se déplace de $100$ vers la droite et de $100$ vers le haut : on applique le théorème de Pythagore dans le triangle rectangle formé par ces deux déplacements.
+:::
 
-**Question 4 : Le retour au départ**
+::: etape Calcul
+$$
+\begin{aligned}
+AC^2 &= 100^2 + 100^2 = 20\,000 \\
+AC &= \sqrt{20\,000} \approx 141{,}4
+\end{aligned}
+$$
+:::
 
-    ● **Étape 1 :** $\displaystyle 720$ est un multiple de $\displaystyle 360$ : l'orientation finale est la même qu'au départ.
-    $\\$
+::: resultat
+$AC \approx 141{,}4$ pas.
+:::
 
-    ● **Résultat :** Après $\displaystyle 5$ segments, le lutin a fait exactement $\displaystyle 2$ tours sur lui-même : le tracé se referme.
-    $\\$
+## Question 5 : Rectangle et isocèle
 
-    ● 💡 **À retenir :** Une figure « fermée » tracée par un lutin correspond toujours à un angle total multiple de $\displaystyle 360°$.
-    $\\$
+::: etape Isocèle
+De $C$ à $B$, on se déplace aussi de $100$ horizontalement et de $100$ verticalement : $BC^2 = 20\,000$, donc $BC = AC$.
+:::
 
-**Question 5 : Avec 72 degrés**
+::: etape Rectangle
+$AC^2 + BC^2 = 20\,000 + 20\,000 = 40\,000$ et $AB^2 = 200^2 = 40\,000$. Donc $AC^2 + BC^2 = AB^2$ : d'après la réciproque du théorème de Pythagore, le triangle est rectangle en $C$.
+:::
 
-    ● **Étape 1 :** $\displaystyle \frac{360}{5} = 72$
-    $\\$
+::: resultat
+$ABC$ est rectangle et isocèle en $C$.
+:::
 
-    ● **Résultat :** Un pentagone régulier de côté $\displaystyle 150$.
-    $\\$
+## Question 6 : L'aire
 
-**Question 6 : L'angle des pointes**
+::: etape
+On prend la base $[AB]$ ; la hauteur issue de $C$ est la distance de $C$ à l'axe des abscisses, soit $100$.
+$$
+\begin{aligned}
+\mathcal{A} &= \frac{AB \times 100}{2} \\
+&= \frac{200 \times 100}{2} \\
+&= 10\,000
+\end{aligned}
+$$
+:::
 
-    ● **Étape 1 :** À chaque pointe, le lutin fait demi-tour de $\displaystyle 144°$ : l'angle de la pointe est $\displaystyle 180° - 144°$.
-    $\\$
+::: resultat
+L'aire du triangle $ABC$ est $10\,000$ pas².
+:::
 
-    ● **Résultat :** $\displaystyle 36°$
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Répondre $\displaystyle 144°$ : c'est l'angle dont tourne le lutin, pas l'angle de la pointe.
+::: retenir
+La scène est un repère : les coordonnées, le théorème de Pythagore et les aires s'y utilisent comme en géométrie.
+:::
 
 Solution:
-1. Étoile à $\displaystyle 5$ branches
-$\\$
-2. $\displaystyle 720°$ ; $\displaystyle 2$ tours
-$\\$
-3. $\displaystyle 750$
-$\\$
-4. $\displaystyle 720 = 2 \times 360$
-$\\$
-5. Pentagone régulier
-$\\$
-6. $\displaystyle 36°$
+<!-- optitab:1 -->
+1. $A(-100\ ;\ 0)$, $C(0\ ;\ 100)$, $B(100\ ;\ 0)$
+2. Non ; le triangle $ABC$
+3. $AB = 200$
+4. $AC \approx 141{,}4$
+5. $AC = BC$ et $AC^2 + BC^2 = AB^2$
+6. $10\,000$
 
 ===
 
-=== Entraînement - Programmation - 3. Une frise de carrés
-Id: 3722
-Difficulté: medium
-Image: prog_4e_e3_script.png,prog_4e_e3_solution.png
+=== Découverte - Une boucle qui additionne
+Id: 3715
+Difficulté: easy
+Image: v1_n290_ex3715_1_ex3715_script.png,v1_n290_ex3715_2_ex3715_10.png
 
-Énoncé: Ce script utilise deux boucles, l'une dans l'autre.
+Énoncé: <!-- optitab:1 -->
+On étudie le script suivant, qui utilise deux variables : compteur et somme.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Combien de carrés le lutin dessine-t-il ? De quel côté ?**
-$\\$
-**Question 2 : Combien de fois le bloc « avancer de $\displaystyle 30$ pas » est-il exécuté en tout ?**
-$\\$
-**Question 3 : Calculer la longueur totale tracée par le stylo.**
-$\\$
-**Question 4 : Quelle est la distance entre deux carrés voisins ?**
-$\\$
-**Question 5 : Quelle est l'abscisse du lutin à la fin du programme ?**
-$\\$
-**Question 6 : Pourquoi faut-il « relever le stylo » avant « avancer de $\displaystyle 60$ pas » ?**
+
+1. Que valent compteur et somme à la fin du premier tour de boucle ? Du deuxième ?
+2. Faire un tableau donnant compteur et somme à la fin de chacun des $5$ tours.
+3. Quel nombre le lutin dit-il ? Quel calcul le script a-t-il effectué ?
+4. Qu'afficherait-il avec « répéter 10 fois » ?
+5. Et avec « répéter 100 fois » ? On pourra regrouper les nombres par paires.
 
 Étapes:
 
-**Question 1 : Les carrés**
+<!-- optitab:1 -->
+## Question 1 : Les deux premiers tours
 
-    ● **Étape 1 :** La grande boucle est répétée $\displaystyle 6$ fois ; à chaque tour, la petite boucle dessine un carré de côté $\displaystyle 30$.
-    $\\$
+::: methode
+À chaque tour, on augmente d'abord compteur de $1$, **puis** on ajoute la nouvelle valeur de compteur à somme.
+:::
 
-    ● **Résultat :** $\displaystyle 6$ carrés de côté $\displaystyle 30$ pas.
-    $\\$
+::: etape Tour 1
+compteur passe de $0$ à $1$ ; somme passe de $0$ à $0 + 1 = 1$.
+:::
+
+::: etape Tour 2
+compteur passe à $2$ ; somme passe à $1 + 2 = 3$.
+:::
+
+::: resultat
+Fin du tour 1 : compteur $= 1$, somme $= 1$. Fin du tour 2 : compteur $= 2$, somme $= 3$.
+:::
+
+## Question 2 : Le tableau d'exécution
+
+::: etape Tableau
+| Tour | compteur | somme |
+|---|---|---|
+| départ | $0$ | $0$ |
+| 1 | $1$ | $0 + 1 = 1$ |
+| 2 | $2$ | $1 + 2 = 3$ |
+| 3 | $3$ | $3 + 3 = 6$ |
+| 4 | $4$ | $6 + 4 = 10$ |
+| 5 | $5$ | $10 + 5 = 15$ |
+:::
+
+::: resultat
+somme vaut $1$, $3$, $6$, $10$ puis $15$.
+:::
+
+## Question 3 : La valeur dite
+
+::: etape
+Le bloc « dire somme » est **après** la boucle : on lit la dernière valeur de somme.
+:::
+
+::: resultat
+Le lutin dit $15$ : le script a calculé $1 + 2 + 3 + 4 + 5$.
+:::
+
+## Question 4 : Avec 10 tours
+
+::: etape
+Le script calcule alors $1 + 2 + \ldots + 10$. On regroupe : $(1 + 10) + (2 + 9) + (3 + 8) + (4 + 7) + (5 + 6) = 5 \times 11$.
+:::
 
 [IMAGE_2]
 
-**Question 2 : Le nombre d'exécutions**
+::: resultat
+Avec « répéter 10 fois » (en vert), le lutin dirait $55$.
+:::
 
-    ● **Étape 1 :** $\displaystyle 6$ tours de la grande boucle, et $\displaystyle 4$ tours de la petite à chaque fois : $\displaystyle 6 \times 4$.
-    $\\$
+## Question 5 : Avec 100 tours
 
-    ● **Résultat :** $\displaystyle 24$ fois.
-    $\\$
+::: etape Paires de somme 101
+$1 + 100 = 101$, $2 + 99 = 101$, …, $50 + 51 = 101$ : il y a $50$ paires.
+:::
 
-    ● ⚠️ **Erreur fréquente :** Additionner $\displaystyle 6 + 4 = 10$ : pour des boucles imbriquées, on multiplie les nombres de tours.
-    $\\$
+::: resultat
+$$1 + 2 + \ldots + 100 = 50 \times 101 = 5\,050$$
+:::
 
-**Question 3 : La longueur tracée**
-
-    ● **Étape 1 :** $\displaystyle 24 \times 30$ (le déplacement de $\displaystyle 60$ pas se fait stylo relevé).
-    $\\$
-
-    ● **Résultat :** $\displaystyle 720$ pas.
-    $\\$
-
-**Question 4 : L'écart entre les carrés**
-
-    ● **Étape 1 :** Après un carré, le lutin est revenu à son point de départ, puis avance de $\displaystyle 60$ : le carré suivant commence $\displaystyle 60$ pas plus loin.
-    $\\$
-
-    ● **Résultat :** Les carrés commencent tous les $\displaystyle 60$ pas : il y a $\displaystyle 60 - 30 = 30$ pas d'espace entre deux carrés.
-    $\\$
-
-**Question 5 : L'abscisse finale**
-
-    ● **Étape 1 :** $\displaystyle -200 + 6 \times 60$
-    $\\$
-
-    ● **Résultat :** $\displaystyle x = 160$
-    $\\$
-
-**Question 6 : Relever le stylo**
-
-    ● **Étape 1 :** Le stylo est rebaissé au début de chaque tour, avant de dessiner le carré suivant.
-    $\\$
-
-    ● **Résultat :** Sinon, le lutin tracerait un trait entre les carrés.
-    $\\$
-
-    ● 💡 **À retenir :** Une boucle à l'intérieur d'une boucle : la boucle intérieure est entièrement exécutée à chaque tour de la boucle extérieure.
+::: attention Erreur fréquente
+Inverser les deux blocs de la boucle : si l'on ajoute compteur à somme **avant** d'augmenter compteur, le script calcule $0 + 1 + 2 + 3 + 4 = 10$ au lieu de $15$.
+:::
 
 Solution:
-1. $\displaystyle 6$ carrés de côté $\displaystyle 30$
-$\\$
-2. $\displaystyle 24$
-$\\$
-3. $\displaystyle 720$
-$\\$
-4. $\displaystyle 30$ pas d'espace
-$\\$
-5. $\displaystyle 160$
-$\\$
-6. Pour ne pas relier les carrés
+<!-- optitab:1 -->
+1. Tour 1 : $1$ et $1$ ; tour 2 : $2$ et $3$
+2. somme : $1$ ; $3$ ; $6$ ; $10$ ; $15$
+3. $15 = 1 + 2 + 3 + 4 + 5$
+4. $55$
+5. $5\,050$
 
 ===
 
-=== Entraînement - Programmation - 4. Deux programmes de calcul
+=== Découverte - Une boucle « répéter jusqu'à »
+Id: 3718
+Difficulté: easy
+Image: v1_n290_ex3718_1_ex3718_script.png
+
+Énoncé: <!-- optitab:1 -->
+On étudie le script suivant (« $\ast$ » signifie « multiplié par »).
+
+[IMAGE_1]
+
+1. Que vaut n après le premier tour de boucle ? Après le deuxième ?
+2. Faire un tableau donnant n et étapes à la fin de chaque tour, jusqu'à l'arrêt de la boucle.
+3. Quel nombre le lutin dit-il ? Combien de tours ont été effectués ?
+4. On remplace la condition par « n > 1000 ». Que dit le lutin ? Après combien de tours ?
+5. Que se passerait-il si l'on oubliait le bloc « mettre n à n ∗ 2 » ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les premiers tours
+
+::: methode
+La condition « n > 100 » est testée **avant chaque tour** ; tant qu'elle est fausse, on fait un tour de plus.
+:::
+
+::: etape
+Au départ n vaut $1$ : $1 > 100$ est faux, on fait un tour et n devient $1 \times 2 = 2$. Puis $2 > 100$ est faux : n devient $4$.
+:::
+
+::: resultat
+n vaut $2$ après le premier tour et $4$ après le deuxième.
+:::
+
+## Question 2 : Le tableau d'exécution
+
+::: etape Tableau
+| Tour | n | étapes |
+|---|---|---|
+| départ | $1$ | $0$ |
+| 1 | $2$ | $1$ |
+| 2 | $4$ | $2$ |
+| 3 | $8$ | $3$ |
+| 4 | $16$ | $4$ |
+| 5 | $32$ | $5$ |
+| 6 | $64$ | $6$ |
+| 7 | $128$ | $7$ |
+:::
+
+::: etape Arrêt
+Avant le tour 7, $64 > 100$ est faux : on fait le tour. Avant un tour 8, $128 > 100$ est vrai : la boucle s'arrête.
+:::
+
+::: resultat
+La boucle s'arrête quand n vaut $128$, avec étapes $= 7$.
+:::
+
+## Question 3 : La valeur dite
+
+::: resultat
+Le lutin dit $128$, après $7$ tours.
+:::
+
+::: attention Erreur fréquente
+Répondre $100$ ou $64$ : la boucle s'arrête à la **première** valeur qui rend la condition vraie, ici $128$.
+:::
+
+## Question 4 : Avec la condition n > 1000
+
+::: etape On continue le tableau
+$128 \to 256 \to 512 \to 1\,024$ : ce sont les tours 8, 9 et 10. Comme $512 > 1\,000$ est faux et $1\,024 > 1\,000$ est vrai, la boucle s'arrête après le tour 10.
+:::
+
+::: resultat
+Le lutin dit $1\,024$, après $10$ tours.
+:::
+
+## Question 5 : L'oubli
+
+::: etape
+n resterait égal à $1$ et la condition « $1 > 100$ » serait toujours fausse.
+:::
+
+::: resultat
+La boucle ne s'arrêterait jamais : c'est une **boucle infinie**.
+:::
+
+::: retenir
+Dans une boucle « répéter jusqu'à », un bloc doit faire évoluer la variable testée vers la condition d'arrêt.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2$, puis $4$
+2. n : $2$ ; $4$ ; $8$ ; $16$ ; $32$ ; $64$ ; $128$
+3. $128$ ; $7$ tours
+4. $1\,024$ ; $10$ tours
+5. Boucle infinie
+
+===
+
+=== Découverte - Un test « si … alors … sinon »
+Id: 3716
+Difficulté: easy
+Image: v1_n290_ex3716_1_ex3716_script.png,v1_n290_ex3716_2_ex3716_non.png,v1_n290_ex3716_3_ex3716_senior.png
+
+Énoncé: <!-- optitab:1 -->
+Ce script demande un âge (un nombre entier) et affiche un message.
+
+[IMAGE_1]
+
+1. Qu'affiche le lutin si l'on répond $15$ ? Et $18$ ?
+2. Qu'affiche-t-il si l'on répond $17$ ? Expliquer.
+3. Scratch n'a pas de bloc « supérieur ou égal ». Avec le bloc « non », écrire une condition qui utilise le nombre $18$ et donne les mêmes messages.
+4. On veut afficher « Tarif senior » à partir de $65$ ans. Où ajouter une nouvelle condition ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Réponses 15 et 18
+
+::: methode
+On teste la condition « réponse > 17 » : si elle est vraie, on exécute la partie « alors » ; sinon, la partie « sinon ». Une seule des deux branches est exécutée.
+:::
+
+::: etape Réponse $15$
+$15 > 17$ est faux : on exécute la partie « sinon ».
+:::
+
+::: etape Réponse $18$
+$18 > 17$ est vrai : on exécute la partie « alors ».
+:::
+
+::: resultat
+$15$ : « Tu es mineur. » ; $18$ : « Tu es majeur. ».
+:::
+
+## Question 2 : La valeur frontière 17
+
+::: etape
+$17 > 17$ est **faux** : un nombre n'est pas strictement plus grand que lui-même.
+:::
+
+::: resultat
+Le lutin dit « Tu es mineur. », ce qui est juste : à $17$ ans, on est mineur.
+:::
+
+::: attention Erreur fréquente
+Lire « > » comme « supérieur ou égal ». Il faut toujours tester la valeur frontière d'une condition.
+:::
+
+## Question 3 : Une condition avec 18
+
+::: etape
+Pour des nombres entiers, « être plus grand que $17$ » revient à « ne pas être plus petit que $18$ ». La condition « réponse < 18 » est vraie pour les mineurs ; sa négation « non (réponse < 18) » est vraie pour les majeurs.
+:::
+
+[IMAGE_2]
+
+::: resultat
+On peut écrire « non (réponse < 18) » (en vert), c'est-à-dire « réponse $\geqslant 18$ ».
+:::
+
+## Question 4 : Le tarif senior
+
+::: methode
+Les seniors sont des majeurs : on ajoute un second test **dans la partie « alors »**.
+:::
+
+::: etape
+Dans « alors », on place « si réponse > 64 alors dire Tarif senior sinon dire Tu es majeur. ». On teste : $70$ donne « Tarif senior », $64$ donne « Tu es majeur. », $12$ donne « Tu es mineur. ».
+:::
+
+[IMAGE_3]
+
+::: resultat
+Un test imbriqué (en vert) dans la partie « alors » permet de distinguer trois cas.
+:::
+
+::: retenir
+Des tests placés les uns dans les autres permettent de distinguer plus de deux cas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. « Tu es mineur. » ; « Tu es majeur. »
+2. « Tu es mineur. » car $17 > 17$ est faux
+3. « non (réponse < 18) »
+4. « si réponse > 64 alors … sinon … » dans la partie « alors »
+
+===
+
+=== Entraînement - Comparer deux programmes de calcul
 Id: 3723
 Difficulté: medium
-Image: prog_4e_e4_scripts.png
+Image: v1_n290_ex3723_1_ex3723_scripts.png
 
-Énoncé: On compare deux programmes de calcul (« $\displaystyle \ast$ » signifie « multiplié par »).
+Énoncé: <!-- optitab:1 -->
+On compare deux programmes de calcul (« $\ast$ » signifie « multiplié par » ; les calculs entre parenthèses sont faits en premier).
+
 [IMAGE_1]
-$\\$
-**Question 1 : Qu'affiche le programme A si l'on choisit $\displaystyle 5$ ?**
-$\\$
-**Question 2 : Qu'affiche le programme B si l'on choisit $\displaystyle 5$ ?**
-$\\$
-**Question 3 : Comparer les deux programmes avec le nombre $\displaystyle -4$.**
-$\\$
-**Question 4 : Démontrer que les deux programmes affichent toujours le même résultat.**
-$\\$
-**Question 5 : Un programme C calcule $\displaystyle x \times x + 6$. Avec $\displaystyle 2$, affiche-t-il le même résultat que A ?**
-$\\$
-**Question 6 : Les programmes A et C sont-ils équivalents ?**
+
+1. Que dit le programme A si l'on choisit $5$ ? Et le programme B ?
+2. Comparer les deux programmes avec le nombre $-4$.
+3. Démontrer que les deux programmes disent toujours le même nombre.
+4. Un programme C calcule $x \times x + 6$. Avec $2$, dit-il la même chose que A ?
+5. Les programmes A et C sont-ils équivalents ?
 
 Étapes:
 
-**Question 1 : A avec 5**
+<!-- optitab:1 -->
+## Question 1 : Avec 5
 
-    ● **Étape 1 :** $\displaystyle (5 + 3) \times 2 = 8 \times 2$
-    $\\$
+::: etape Programme A
+$(5 + 3) \times 2 = 8 \times 2 = 16$.
+:::
 
-    ● **Résultat :** $\displaystyle 16$
-    $\\$
+::: etape Programme B
+$2 \times 5 + 6 = 10 + 6 = 16$.
+:::
 
-**Question 2 : B avec 5**
+::: resultat
+Les deux programmes disent $16$.
+:::
 
-    ● **Étape 1 :** $\displaystyle 2 \times 5 + 6 = 10 + 6$
-    $\\$
+## Question 2 : Avec −4
 
-    ● **Résultat :** $\displaystyle 16$
-    $\\$
+::: etape
+A : $(-4 + 3) \times 2 = -1 \times 2 = -2$ ; B : $2 \times (-4) + 6 = -8 + 6 = -2$.
+:::
 
-**Question 3 : Avec −4**
+::: resultat
+Les deux programmes disent $-2$.
+:::
 
-    ● **Étape 1 :** A : $\displaystyle (-4 + 3) \times 2 = -1 \times 2 = -2$ ; B : $\displaystyle 2 \times (-4) + 6 = -8 + 6 = -2$.
-    $\\$
+## Question 3 : La démonstration
 
-    ● **Résultat :** Les deux programmes affichent $\displaystyle -2$.
-    $\\$
+::: methode
+Des essais ne prouvent rien pour **tous** les nombres : on traduit chaque programme par une expression avec la lettre $x$, puis on compare.
+:::
 
-**Question 4 : La démonstration**
+::: etape Programme A (on développe)
+$$(x + 3) \times 2 = 2x + 6$$
+:::
 
-    ● **Méthode :** On traduit chaque programme par une expression, puis on développe.
-    $\\$
+::: etape Programme B
+$$2 \times x + 6 = 2x + 6$$
+:::
 
-    ● **Étape 1 :** A : $\displaystyle (x + 3) \times 2 = 2x + 6$ (distributivité) ; B : $\displaystyle 2x + 6$.
-    $\\$
+::: resultat
+Les deux expressions sont égales pour tout nombre $x$ : les programmes A et B disent toujours le même nombre.
+:::
 
-    ● **Résultat :** Les deux expressions sont égales pour tout $\displaystyle x$ : les programmes sont équivalents.
-    $\\$
+## Question 4 : Le programme C avec 2
 
-    ● 💡 **À retenir :** Des tests ne prouvent rien en général ; seul le calcul littéral démontre l'égalité pour tous les nombres.
-    $\\$
+::: etape
+C : $2 \times 2 + 6 = 10$ ; A : $(2 + 3) \times 2 = 10$.
+:::
 
-**Question 5 : Le programme C avec 2**
+::: resultat
+Oui, avec $2$ les deux programmes disent $10$.
+:::
 
-    ● **Étape 1 :** C : $\displaystyle 2 \times 2 + 6 = 10$ ; A : $\displaystyle (2 + 3) \times 2 = 10$.
-    $\\$
+## Question 5 : A et C
 
-    ● **Résultat :** Oui, les deux affichent $\displaystyle 10$.
-    $\\$
+::: etape Un contre-exemple
+Avec $1$ : C donne $1 \times 1 + 6 = 7$ et A donne $(1 + 3) \times 2 = 8$.
+:::
 
-**Question 6 : A et C**
+::: resultat
+Non : un seul contre-exemple suffit à prouver que A et C ne sont pas équivalents.
+:::
 
-    ● **Étape 1 :** Avec $\displaystyle 1$ : C donne $\displaystyle 1 \times 1 + 6 = 7$, A donne $\displaystyle (1 + 3) \times 2 = 8$.
-    $\\$
-
-    ● **Résultat :** Non : un seul contre-exemple suffit à montrer qu'ils ne sont pas équivalents.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Conclure qu'ils sont équivalents parce qu'ils coïncident pour une valeur ($\displaystyle 2$).
+::: attention Erreur fréquente
+Conclure que deux programmes sont équivalents parce qu'ils donnent le même résultat pour une valeur (ici $2$).
+:::
 
 Solution:
-1. $\displaystyle 16$
-$\\$
-2. $\displaystyle 16$
-$\\$
-3. $\displaystyle -2$ et $\displaystyle -2$
-$\\$
-4. $\displaystyle (x + 3) \times 2 = 2x + 6$
-$\\$
-5. Oui, $\displaystyle 10$
-$\\$
-6. Non (contre-exemple : $\displaystyle 1$)
+<!-- optitab:1 -->
+1. $16$ et $16$
+2. $-2$ et $-2$
+3. $(x + 3) \times 2 = 2x + 6$
+4. Oui, $10$
+5. Non (avec $1$ : $7 \neq 8$)
 
 ===
 
-=== Entraînement - Programmation - 5. Simuler un dé
-Id: 3724
-Difficulté: medium
-Image: prog_4e_e5_script.png
-
-Énoncé: Ce programme simule $\displaystyle 1\,000$ lancers d'un dé équilibré à six faces.
-[IMAGE_1]
-$\\$
-**Question 1 : Que fait le bloc « nombre aléatoire entre $\displaystyle 1$ et $\displaystyle 6$ » ?**
-$\\$
-**Question 2 : Que compte la variable « succès » ?**
-$\\$
-**Question 3 : Quelle est la probabilité d'obtenir $\displaystyle 6$ avec un dé équilibré ? Donner une valeur approchée au millième.**
-$\\$
-**Question 4 : Une exécution affiche $\displaystyle 0{,}172$. Pourquoi n'obtient-on pas exactement la probabilité ?**
-$\\$
-**Question 5 : Que peut-on attendre si l'on remplace $\displaystyle 1\,000$ par $\displaystyle 100\,000$ ?**
-$\\$
-**Question 6 : Comment modifier le programme pour simuler le lancer d'une pièce et compter les « pile » ?**
-
-Étapes:
-
-**Question 1 : Le nombre aléatoire**
-
-    ● **Étape 1 :** Chaque exécution du bloc correspond à un nouveau lancer.
-    $\\$
-
-    ● **Résultat :** Il donne au hasard un entier de $\displaystyle 1$ à $\displaystyle 6$, chacun ayant la même chance d'apparaître : il simule un lancer de dé.
-    $\\$
-
-**Question 2 : La variable succès**
-
-    ● **Étape 1 :** On ajoute $\displaystyle 1$ à « succès » seulement quand le nombre tiré est $\displaystyle 6$.
-    $\\$
-
-    ● **Résultat :** Elle compte le nombre de $\displaystyle 6$ obtenus en $\displaystyle 1\,000$ lancers.
-    $\\$
-
-**Question 3 : La probabilité**
-
-    ● **Étape 1 :** $\displaystyle 6$ issues équiprobables, une seule favorable : $\displaystyle \frac{1}{6}$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle \frac{1}{6} \approx 0{,}167$
-    $\\$
-
-**Question 4 : La fréquence obtenue**
-
-    ● **Étape 1 :** « succès / 1 000 » est une fréquence : elle dépend des tirages au hasard.
-    $\\$
-
-    ● **Résultat :** La fréquence fluctue autour de la probabilité : $\displaystyle 0{,}172$ est proche de $\displaystyle 0{,}167$, l'écart est normal.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Penser que le dé ou le programme est « truqué » parce que la fréquence n'est pas exactement $\displaystyle \frac{1}{6}$.
-    $\\$
-
-**Question 5 : Avec 100 000 lancers**
-
-    ● **Étape 1 :** Plus le nombre de lancers est grand, plus la fréquence se stabilise.
-    $\\$
-
-    ● **Résultat :** La fréquence sera en général encore plus proche de $\displaystyle \frac{1}{6} \approx 0{,}167$.
-    $\\$
-
-    ● 💡 **À retenir :** C'est la loi des grands nombres : la simulation permet d'estimer une probabilité.
-    $\\$
-
-**Question 6 : La pièce**
-
-    ● **Étape 1 :** On tire un nombre entre $\displaystyle 1$ et $\displaystyle 2$ ($\displaystyle 1$ pour pile, $\displaystyle 2$ pour face).
-    $\\$
-
-    ● **Résultat :** On remplace par « si ⟨nombre aléatoire entre $\displaystyle 1$ et $\displaystyle 2$ $\displaystyle = 1$⟩ alors ajouter $\displaystyle 1$ à succès » ; la fréquence sera proche de $\displaystyle 0{,}5$.
-
-Solution:
-1. Un lancer de dé
-$\\$
-2. Le nombre de $\displaystyle 6$
-$\\$
-3. $\displaystyle \approx 0{,}167$
-$\\$
-4. Fluctuation d'échantillonnage
-$\\$
-5. Plus proche de $\displaystyle 0{,}167$
-$\\$
-6. Aléatoire entre $\displaystyle 1$ et $\displaystyle 2$ ; fréquence $\displaystyle \approx 0{,}5$
-
-===
-
-=== Entraînement - Programmation - 6. Déboguer un script
+=== Entraînement - Déboguer un script de tracé
 Id: 3725
 Difficulté: medium
-Image: prog_4e_e6_script.png,prog_4e_e6_solution.png
+Image: v1_n290_ex3725_1_ex3725_script.png,v1_n290_ex3725_2_ex3725_trace.png,v1_n290_ex3725_3_ex3725_corrige.png,v1_n290_ex3725_4_ex3725_triangle.png
 
-Énoncé: Maël veut dessiner un triangle équilatéral de côté $\displaystyle 100$. Il a écrit ce script, mais rien ne s'affiche.
+Énoncé: <!-- optitab:1 -->
+Maël veut dessiner un triangle équilatéral de côté $100$. Il a écrit ce script, mais rien ne s'affiche.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Pourquoi rien n'est-il dessiné ?**
-$\\$
-**Question 2 : Maël ajoute le bloc manquant au bon endroit. Que dessine alors son script ?**
-$\\$
-**Question 3 : Combien de fois faut-il répéter pour un triangle ?**
-$\\$
-**Question 4 : De quel angle le lutin doit-il tourner ? Pourquoi pas $\displaystyle 60°$ ?**
-$\\$
-**Question 5 : Écrire la liste corrigée des blocs à placer après « s'orienter à $\displaystyle 90$ ».**
-$\\$
-**Question 6 : Quel bloc ajouter au début pour effacer les anciens dessins à chaque lancement ?**
+
+1. Pourquoi rien n'est-il dessiné ?
+2. Maël ajoute le bloc manquant juste avant la boucle. Que dessine alors son script ? La figure est-elle fermée ?
+3. Combien de fois faut-il répéter pour un triangle ?
+4. De quel angle le lutin doit-il tourner à chaque sommet ? Pourquoi pas $60^\circ$ ?
+5. Écrire le script corrigé, avec un bloc qui efface les anciens dessins à chaque lancement.
 
 Étapes:
 
-**Question 1 : Rien n'est dessiné**
+<!-- optitab:1 -->
+## Question 1 : Rien n'est dessiné
 
-    ● **Étape 1 :** Aucun bloc « stylo en position d'écriture » : le stylo est relevé.
-    $\\$
+::: etape
+Le script ne contient pas le bloc « stylo en position d'écriture » : le lutin se déplace sans laisser de trace.
+:::
 
-    ● **Résultat :** Le lutin se déplace sans laisser de trace.
-    $\\$
+::: resultat
+Le stylo n'est pas en position d'écriture.
+:::
 
-    ● ⚠️ **Erreur fréquente :** Chercher l'erreur dans les calculs alors que c'est le stylo qui manque.
-    $\\$
+::: attention Erreur fréquente
+Chercher l'erreur dans les nombres alors qu'il manque un bloc : on teste d'abord, puis on corrige **une** erreur à la fois.
+:::
 
-**Question 2 : Le dessin obtenu**
+## Question 2 : Le dessin obtenu
 
-    ● **Étape 1 :** $\displaystyle 4$ segments de $\displaystyle 100$, en tournant de $\displaystyle 60°$ : ce sont $\displaystyle 4$ côtés consécutifs d'un hexagone régulier.
-    $\\$
-
-    ● **Résultat :** Une ligne brisée de $\displaystyle 4$ côtés d'hexagone (la figure n'est pas fermée).
-    $\\$
+::: etape
+Avec le stylo baissé, le lutin trace $4$ segments de $100$ en tournant de $60^\circ$ à chaque fois : ce sont $4$ côtés consécutifs d'un hexagone régulier ($\dfrac{360}{6} = 60$). Il a tourné de $4 \times 60^\circ = 240^\circ$ seulement, moins qu'un tour.
+:::
 
 [IMAGE_2]
 
-**Question 3 : Le nombre de répétitions**
+::: resultat
+Une ligne brisée de $4$ côtés d'hexagone : la figure n'est pas fermée.
+:::
 
-    ● **Étape 1 :** Un triangle a $\displaystyle 3$ côtés.
-    $\\$
+## Question 3 : Le nombre de répétitions
 
-    ● **Résultat :** Il faut « répéter $\displaystyle 3$ fois ».
-    $\\$
+::: resultat
+Un triangle a $3$ côtés : il faut « répéter 3 fois ».
+:::
 
-**Question 4 : L'angle**
+## Question 4 : L'angle
 
-    ● **Étape 1 :** Le lutin tourne de l'angle extérieur : $\displaystyle 180° - 60° = 120°$, ou $\displaystyle \frac{360}{3} = 120°$.
-    $\\$
+::: methode
+Le lutin tourne de l'angle **extérieur** : en tout, il doit faire un tour complet, soit $360^\circ$.
+:::
 
-    ● **Résultat :** Il faut tourner de $\displaystyle 120°$ ; $\displaystyle 60°$ est l'angle intérieur du triangle.
-    $\\$
+::: etape
+$\dfrac{360}{3} = 120$, ou encore $180^\circ - 60^\circ = 120^\circ$ : $60^\circ$ est l'angle **intérieur** du triangle équilatéral.
+:::
 
-**Question 5 : Le script corrigé**
+::: resultat
+Il faut tourner de $120^\circ$.
+:::
 
-    ● **Étape 1 :** On teste ensuite : le lutin revient à son point de départ, la figure est fermée.
-    $\\$
+## Question 5 : Le script corrigé
 
-    ● **Résultat :** « stylo en position d'écriture », puis « répéter $\displaystyle 3$ fois » [« avancer de $\displaystyle 100$ pas », « tourner ↻ de $\displaystyle 120$ degrés »].
-    $\\$
+[IMAGE_3]
 
-**Question 6 : Effacer**
+::: etape On teste le script corrigé
+Le lutin passe par $(100\ ;\ 0)$, puis par un troisième sommet, et revient en $(0\ ;\ 0)$ tourné vers la droite : la figure est fermée.
+:::
 
-    ● **Étape 1 :** Sinon, chaque lancement dessine par-dessus les anciens tracés.
-    $\\$
+[IMAGE_4]
 
-    ● **Résultat :** Le bloc « effacer tout », juste après le drapeau vert.
-    $\\$
+::: resultat
+On ajoute « effacer tout » et « stylo en position d'écriture », on répète $3$ fois et on tourne de $120$ degrés (en vert).
+:::
 
-    ● 💡 **À retenir :** Déboguer, c'est tester, observer ce qui se passe, puis corriger une erreur à la fois.
+::: retenir
+Déboguer, c'est tester, observer ce qui se passe, puis corriger une erreur à la fois.
+:::
 
 Solution:
-1. Stylo non baissé
-$\\$
-2. $\displaystyle 4$ côtés d'un hexagone
-$\\$
-3. $\displaystyle 3$
-$\\$
-4. $\displaystyle 120°$
-$\\$
-5. Stylo baissé ; $\displaystyle 3$ fois ; $\displaystyle 120°$
-$\\$
-6. « effacer tout »
+<!-- optitab:1 -->
+1. Le stylo n'est pas baissé
+2. $4$ côtés d'un hexagone ; non fermée
+3. $3$ fois
+4. $120^\circ$ (angle extérieur)
+5. « effacer tout », « stylo en position d'écriture », « répéter 3 fois », « tourner ↻ de 120 degrés »
 
 ===
 
-=== Entraînement - Programmation - 7. Des lutins qui se parlent
+=== Entraînement - Des lutins qui se parlent
 Id: 3726
 Difficulté: medium
-Image: prog_4e_e7_scripts.png
+Image: v1_n290_ex3726_1_ex3726_scripts.png
 
-Énoncé: Un chat et un chien dialoguent grâce à des messages. Voici leurs scripts.
+Énoncé: <!-- optitab:1 -->
+Un chat et un chien dialoguent grâce à des messages. Voici leurs scripts.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Que se passe-t-il quand on clique sur le drapeau vert ?**
-$\\$
-**Question 2 : Quand le chien commence-t-il à parler ? Pourquoi ?**
-$\\$
-**Question 3 : Dans quel ordre les répliques s'affichent-elles ?**
-$\\$
-**Question 4 : Combien de temps dure toute la scène ?**
-$\\$
-**Question 5 : On place « envoyer à tous [à toi] » AVANT « dire Bonjour ! » dans le script 1 du chat. Que change-t-on ?**
-$\\$
-**Question 6 : À quoi servent les messages dans un programme à plusieurs lutins ?**
+
+1. Quel script démarre quand on clique sur le drapeau vert ? Que fait-il ?
+2. Quand le chien commence-t-il à parler ? Pourquoi ?
+3. Dans quel ordre les répliques s'affichent-elles ?
+4. Combien de temps dure toute la scène, environ ?
+5. Dans le script 1 du chat, on place « envoyer à tous à toi » **avant** « dire Bonjour ! pendant 2 secondes ». Que change-t-on ?
+6. À quoi servent les messages dans un programme à plusieurs lutins ?
 
 Étapes:
 
-**Question 1 : Le drapeau vert**
+<!-- optitab:1 -->
+## Question 1 : Le drapeau vert
 
-    ● **Étape 1 :** Seul le script 1 du chat commence par « quand le drapeau vert est cliqué ».
-    $\\$
+::: etape
+Seul le script 1 du chat commence par « quand le drapeau est cliqué » ; les deux autres attendent un message.
+:::
 
-    ● **Résultat :** Le chat dit « Bonjour ! » pendant $\displaystyle 2$ secondes.
-    $\\$
+::: resultat
+Le script 1 du chat : le chat dit « Bonjour ! » pendant $2$ secondes, puis envoie le message « à toi ».
+:::
 
-**Question 2 : Le chien**
+## Question 2 : Le chien
 
-    ● **Étape 1 :** Le script du chien démarre « quand je reçois [à toi] » ; ce message est envoyé après les $\displaystyle 2$ secondes du « Bonjour ! ».
-    $\\$
+::: etape
+Le script du chien démarre « quand je reçois à toi » ; ce message n'est envoyé qu'**après** les $2$ secondes du « Bonjour ! ».
+:::
 
-    ● **Résultat :** Le chien parle au bout de $\displaystyle 2$ secondes, quand il reçoit le message « à toi ».
-    $\\$
+::: resultat
+Le chien parle au bout de $2$ secondes, quand il reçoit le message « à toi ».
+:::
 
-**Question 3 : L'ordre**
+## Question 3 : L'ordre des répliques
 
-    ● **Étape 1 :** Le chien envoie « fin » après sa réplique ; le script 2 du chat démarre à la réception de « fin ».
-    $\\$
+::: etape Le déroulement
+- de $0$ à $2$ s : le chat dit « Bonjour ! », puis envoie « à toi » ;
+- de $2$ à $4$ s : le chien dit « Salut ! », puis envoie « fin » ;
+- de $4$ à $6$ s : le script 2 du chat, déclenché par « fin », dit « Au revoir ! ».
+:::
 
-    ● **Résultat :** « Bonjour ! » (chat), puis « Salut ! » (chien), puis « Au revoir ! » (chat).
-    $\\$
+::: resultat
+« Bonjour ! » (chat), puis « Salut ! » (chien), puis « Au revoir ! » (chat).
+:::
 
-**Question 4 : La durée**
+## Question 4 : La durée
 
-    ● **Étape 1 :** Trois répliques de $\displaystyle 2$ secondes, l'une après l'autre : $\displaystyle 3 \times 2$.
-    $\\$
+::: etape
+Trois répliques de $2$ secondes, l'une après l'autre : $3 \times 2 = 6$.
+:::
 
-    ● **Résultat :** Environ $\displaystyle 6$ secondes.
-    $\\$
+::: resultat
+La scène dure environ $6$ secondes.
+:::
 
-**Question 5 : L'envoi avant**
+## Question 5 : Le message envoyé trop tôt
 
-    ● **Étape 1 :** Le message part tout de suite : le chien répond pendant que le chat parle encore.
-    $\\$
+::: etape
+Le message « à toi » part tout de suite : le chien répond pendant que le chat dit encore « Bonjour ! ». Le chien envoie « fin » au bout de $2$ s, et le chat dit alors « Au revoir ! » jusqu'à $4$ s.
+:::
 
-    ● **Résultat :** « Bonjour ! » et « Salut ! » s'affichent en même temps ; la scène dure environ $\displaystyle 4$ secondes.
-    $\\$
+::: resultat
+« Bonjour ! » et « Salut ! » s'affichent en même temps ; la scène ne dure plus qu'environ $4$ secondes.
+:::
 
-    ● ⚠️ **Erreur fréquente :** Croire que l'ordre des blocs n'a pas d'importance : « envoyer » déclenche immédiatement les scripts qui attendent ce message.
-    $\\$
+::: attention Erreur fréquente
+Croire que l'ordre des blocs n'a pas d'importance : « envoyer à tous » déclenche **immédiatement** les scripts qui attendent ce message.
+:::
 
-**Question 6 : Le rôle des messages**
+## Question 6 : Le rôle des messages
 
-    ● **Étape 1 :** Ici, chaque réplique attend la fin de la précédente grâce aux messages « à toi » et « fin ».
-    $\\$
-
-    ● **Résultat :** Ils permettent de synchroniser plusieurs lutins : un script attend un signal envoyé par un autre.
-    $\\$
-
-    ● 💡 **À retenir :** « envoyer à tous » / « quand je reçois » : c'est ainsi que les lutins coordonnent leurs actions.
+::: resultat
+Les messages synchronisent les lutins : un script attend le signal envoyé par un autre, ce qui fixe l'ordre des actions.
+:::
 
 Solution:
-1. Le chat dit « Bonjour ! »
-$\\$
-2. Après $\displaystyle 2$ s
-$\\$
+<!-- optitab:1 -->
+1. Le script 1 du chat : « Bonjour ! » pendant 2 s, puis envoi de « à toi »
+2. Au bout de 2 s, à la réception de « à toi »
 3. Bonjour ! ; Salut ! ; Au revoir !
-$\\$
-4. $\displaystyle \approx 6$ s
-$\\$
-5. Les deux parlent en même temps
-$\\$
+4. Environ 6 s
+5. Bonjour ! et Salut ! en même temps ; environ 4 s
 6. Synchroniser les lutins
 
 ===
 
-=== Problème - Programmation - 1. Le nombre mystère
-Id: 3727
-Difficulté: hard
-Image: prog_4e_p1_script.png
+=== Entraînement - Piloter le lutin au clavier
+Id: 3724
+Difficulté: medium
+Image: v1_n290_ex3724_1_ex3724_scripts.png,v1_n290_ex3724_2_ex3724_trace.png,v1_n290_ex3724_3_ex3724_bas.png,v1_n290_ex3724_4_ex3724_espace.png
 
-Énoncé: Ce jeu choisit un nombre mystère entier entre $\displaystyle 1$ et $\displaystyle 100$ ; le joueur propose des nombres jusqu'à trouver.
+Énoncé: <!-- optitab:1 -->
+Un lutin possède les cinq scripts suivants. Chaque script démarre quand l'événement de son chapeau se produit.
+
 [IMAGE_1]
-$\\$
-**Question 1 : À quoi sert la variable « essais » ?**
-$\\$
-**Question 2 : Le nombre mystère est $\displaystyle 37$. Le joueur propose $\displaystyle 50$, puis $\displaystyle 25$, puis $\displaystyle 37$. Quels messages s'affichent ? Combien vaut « essais » à la fin ?**
-$\\$
-**Question 3 : Stratégie « par moitié » : on propose toujours le milieu de l'intervalle possible. Avec le nombre mystère $\displaystyle 81$, quelles propositions fait-on ? Combien d'essais faut-il ?**
-$\\$
-**Question 4 : Avec cette stratégie, combien d'essais faut-il au maximum pour un nombre entre $\displaystyle 1$ et $\displaystyle 100$ ? Justifier.**
-$\\$
-**Question 5 : Pourquoi les puissances de $\displaystyle 2$ interviennent-elles ?**
-$\\$
-**Question 6 : Combien d'essais faudrait-il au maximum pour un nombre entre $\displaystyle 1$ et $\displaystyle 1\,000$ ?**
+
+1. Que se passe-t-il quand on clique sur le drapeau vert ?
+2. On clique sur le drapeau, puis on appuie sur : flèche droite, flèche droite, flèche haut, flèche haut, flèche gauche. Donner la position du lutin après chaque appui.
+3. Représenter le tracé obtenu et calculer sa longueur.
+4. Partant de $(0\ ;\ 0)$, quelle suite de touches la plus courte amène le lutin en $(60\ ;\ 40)$ ? Quelle est la distance « à vol d'oiseau » entre ces deux points, au dixième ?
+5. Écrire un sixième script pour que la flèche bas fasse descendre le lutin de $20$.
+6. On clique sur le drapeau, puis on appuie sur : flèche droite, espace, flèche haut, flèche droite. Qu'est-ce qui est tracé ? Où le lutin finit-il ?
 
 Étapes:
 
-**Question 1 : La variable essais**
+<!-- optitab:1 -->
+## Question 1 : Le drapeau vert
 
-    ● **Étape 1 :** Elle part de $\displaystyle 0$ et augmente de $\displaystyle 1$ à chaque proposition.
-    $\\$
+::: etape
+Seul le script 1 commence par « quand le drapeau est cliqué » : il efface la scène, place le lutin en $(0\ ;\ 0)$ et baisse le stylo.
+:::
 
-    ● **Résultat :** Elle compte le nombre de propositions du joueur.
-    $\\$
+::: resultat
+Le lutin est au centre de la scène, prêt à tracer.
+:::
 
-**Question 2 : La partie avec 37**
+## Question 2 : Les positions
 
-    ● **Étape 1 :** $\displaystyle 50 > 37$ : « Trop grand ! » ; $\displaystyle 25 < 37$ : « Trop petit ! » ; $\displaystyle 37 = 37$ : aucune des deux conditions, et la boucle s'arrête.
-    $\\$
+::: methode
+Chaque appui sur une touche déclenche le script correspondant : « ajouter 20 à x » déplace de $20$ vers la droite, « ajouter 20 à y » de $20$ vers le haut, « ajouter −20 à x » de $20$ vers la gauche.
+:::
 
-    ● **Résultat :** « Trop grand ! », « Trop petit ! », puis « Gagné ! » ; essais $\displaystyle = 3$.
-    $\\$
+::: etape Position après chaque appui
+- flèche droite : $(20\ ;\ 0)$ ;
+- flèche droite : $(40\ ;\ 0)$ ;
+- flèche haut : $(40\ ;\ 20)$ ;
+- flèche haut : $(40\ ;\ 40)$ ;
+- flèche gauche : $(20\ ;\ 40)$.
+:::
 
-**Question 3 : La stratégie avec 81**
+::: resultat
+Le lutin finit en $(20\ ;\ 40)$.
+:::
 
-    ● **Étape 1 :** $\displaystyle 50$ : trop petit (reste $\displaystyle 51$ à $\displaystyle 100$) ; $\displaystyle 75$ : trop petit (reste $\displaystyle 76$ à $\displaystyle 100$) ; $\displaystyle 88$ : trop grand (reste $\displaystyle 76$ à $\displaystyle 87$) ; $\displaystyle 81$ : gagné.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 50$, $\displaystyle 75$, $\displaystyle 88$, $\displaystyle 81$ : $\displaystyle 4$ essais.
-    $\\$
-
-**Question 4 : Le maximum d'essais**
-
-    ● **Étape 1 :** À chaque essai, le nombre de possibilités est au moins divisé par $\displaystyle 2$ : $\displaystyle 100 \to 50 \to 25 \to 12 \to 6 \to 3 \to 1$.
-    $\\$
-
-    ● **Résultat :** Au maximum $\displaystyle 7$ essais.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Penser qu'il faut jusqu'à $\displaystyle 50$ essais : la stratégie par moitié est bien plus rapide que de tester les nombres un par un.
-    $\\$
-
-**Question 5 : Les puissances de 2**
-
-    ● **Étape 1 :** Avec $\displaystyle k$ essais, on peut départager jusqu'à $\displaystyle 2^k$ nombres ; $\displaystyle 2^6 = 64 < 100 \leqslant 2^7 = 128$.
-    $\\$
-
-    ● **Résultat :** Il faut le plus petit $\displaystyle k$ tel que $\displaystyle 2^k \geqslant 100$, c'est-à-dire $\displaystyle k = 7$.
-    $\\$
-
-**Question 6 : Entre 1 et 1 000**
-
-    ● **Étape 1 :** $\displaystyle 2^9 = 512 < 1\,000 \leqslant 2^{10} = 1\,024$
-    $\\$
-
-    ● **Résultat :** $\displaystyle 10$ essais au maximum.
-    $\\$
-
-    ● 💡 **À retenir :** Cette méthode s'appelle la dichotomie : elle est utilisée par les ordinateurs pour chercher dans de grandes listes.
-
-Solution:
-1. Compter les propositions
-$\\$
-2. Trop grand, Trop petit, Gagné ; $\displaystyle 3$
-$\\$
-3. $\displaystyle 50$ ; $\displaystyle 75$ ; $\displaystyle 88$ ; $\displaystyle 81$ — $\displaystyle 4$ essais
-$\\$
-4. $\displaystyle 7$
-$\\$
-5. $\displaystyle 2^7 = 128 \geqslant 100$
-$\\$
-6. $\displaystyle 10$
-
-===
-
-=== Problème - Programmation - 2. La spirale
-Id: 3728
-Difficulté: hard
-Image: prog_4e_p2_script.png,prog_4e_p2_solution.png
-
-Énoncé: On exécute le script suivant. Le lutin part de $\displaystyle (0 ; 0)$, orienté vers la droite.
-[IMAGE_1]
-$\\$
-**Question 1 : Quelles sont les longueurs des trois premiers segments tracés ?**
-$\\$
-**Question 2 : Quelle est la longueur du dernier segment ? Que vaut « longueur » à la fin du programme ?**
-$\\$
-**Question 3 : Calculer la longueur totale tracée.**
-$\\$
-**Question 4 : De combien de degrés le lutin a-t-il tourné en tout ?**
-$\\$
-**Question 5 : Donner les coordonnées du lutin après chacun des quatre premiers segments.**
-$\\$
-**Question 6 : Le lutin finit en $\displaystyle (50 ; 60)$. Calculer sa distance au point de départ, au dixième.**
-
-Étapes:
-
-**Question 1 : Les premiers segments**
-
-    ● **Étape 1 :** longueur vaut $\displaystyle 10$ au départ et augmente de $\displaystyle 10$ après chaque segment.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 10$, $\displaystyle 20$ et $\displaystyle 30$ pas.
-    $\\$
-
-**Question 2 : Le dernier segment**
-
-    ● **Étape 1 :** Le $\displaystyle 10$e segment mesure $\displaystyle 10 \times 10 = 100$ ; ensuite on ajoute encore $\displaystyle 10$.
-    $\\$
-
-    ● **Résultat :** Le dernier segment mesure $\displaystyle 100$ pas ; à la fin, longueur $\displaystyle = 110$.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Répondre $\displaystyle 110$ pour le dernier segment : l'ajout de $\displaystyle 10$ se fait APRÈS le tracé.
-    $\\$
-
-**Question 3 : La longueur totale**
-
-    ● **Étape 1 :** $\displaystyle 10 + 20 + \ldots + 100 = 10 \times (1 + 2 + \ldots + 10) = 10 \times 55$
-    $\\$
-
-    ● **Résultat :** $\displaystyle 550$ pas.
-    $\\$
-
-**Question 4 : L'angle total**
-
-    ● **Étape 1 :** $\displaystyle 10$ quarts de tour : $\displaystyle 10 \times 90$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 900°$ (deux tours et demi).
-    $\\$
-
-**Question 5 : Les premières positions**
-
-    ● **Étape 1 :** Droite $\displaystyle 10$ : $\displaystyle (10 ; 0)$ ; haut $\displaystyle 20$ : $\displaystyle (10 ; 20)$ ; gauche $\displaystyle 30$ : $\displaystyle (-20 ; 20)$ ; bas $\displaystyle 40$ : $\displaystyle (-20 ; -20)$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle (10 ; 0)$, $\displaystyle (10 ; 20)$, $\displaystyle (-20 ; 20)$, $\displaystyle (-20 ; -20)$.
-    $\\$
+## Question 3 : Le tracé
 
 [IMAGE_2]
 
-**Question 6 : La distance finale**
+::: etape Longueur
+Cinq déplacements de $20$, tous tracés : $5 \times 20 = 100$.
+:::
 
-    ● **Étape 1 :** Pythagore : $\displaystyle d^2 = 50^2 + 60^2 = 2\,500 + 3\,600 = 6\,100$.
-    $\\$
+::: resultat
+Une ligne brisée (en vert) de longueur $100$ pas.
+:::
 
-    ● **Résultat :** $\displaystyle d = \sqrt{6\,100} \approx 78{,}1$ pas.
-    $\\$
+## Question 4 : Aller en (60 ; 40)
 
-    ● 💡 **À retenir :** Un tableau de suivi (segment, direction, position) permet de prévoir exactement le dessin.
+::: etape La suite la plus courte
+Il faut $60$ vers la droite, soit $3$ appuis sur la flèche droite, et $40$ vers le haut, soit $2$ appuis sur la flèche haut : $5$ touches au minimum (dans n'importe quel ordre). Le stylo trace alors $60 + 40 = 100$ pas.
+:::
+
+::: etape À vol d'oiseau (théorème de Pythagore)
+$$
+\begin{aligned}
+d^2 &= 60^2 + 40^2 \\
+&= 3\,600 + 1\,600 \\
+&= 5\,200 \\
+d &= \sqrt{5\,200} \approx 72{,}1
+\end{aligned}
+$$
+:::
+
+::: resultat
+$3$ fois flèche droite et $2$ fois flèche haut ; distance à vol d'oiseau $\approx 72{,}1$ pas.
+:::
+
+## Question 5 : La flèche bas
+
+::: etape
+Descendre, c'est diminuer l'ordonnée : on ajoute $-20$ à y.
+:::
+
+[IMAGE_3]
+
+::: resultat
+« quand la touche flèche bas est pressée », puis « ajouter −20 à y » (en vert).
+:::
+
+## Question 6 : La touche espace
+
+::: etape
+Après la flèche droite, le segment de $(0\ ;\ 0)$ à $(20\ ;\ 0)$ est tracé. La touche espace **relève le stylo** : les déplacements suivants, vers $(20\ ;\ 20)$ puis $(40\ ;\ 20)$, ne sont pas tracés (pointillés gris).
+:::
+
+[IMAGE_4]
+
+::: resultat
+Seul le segment de $(0\ ;\ 0)$ à $(20\ ;\ 0)$ est tracé ; le lutin finit en $(40\ ;\ 20)$.
+:::
+
+::: attention Erreur fréquente
+Croire que tous les scripts s'exécutent au clic sur le drapeau : un script ne démarre que lorsque **son** événement se produit.
+:::
 
 Solution:
-1. $\displaystyle 10$ ; $\displaystyle 20$ ; $\displaystyle 30$
-$\\$
-2. $\displaystyle 100$ ; $\displaystyle 110$
-$\\$
-3. $\displaystyle 550$
-$\\$
-4. $\displaystyle 900°$
-$\\$
-5. $\displaystyle (10 ; 0)$ ; $\displaystyle (10 ; 20)$ ; $\displaystyle (-20 ; 20)$ ; $\displaystyle (-20 ; -20)$
-$\\$
-6. $\displaystyle \approx 78{,}1$
+<!-- optitab:1 -->
+1. Scène effacée, lutin en $(0\ ;\ 0)$, stylo baissé
+2. $(20\ ;\ 0)$ ; $(40\ ;\ 0)$ ; $(40\ ;\ 20)$ ; $(40\ ;\ 40)$ ; $(20\ ;\ 40)$
+3. Longueur $100$ pas
+4. $3$ × flèche droite, $2$ × flèche haut ; $\approx 72{,}1$ pas
+5. « quand la touche flèche bas est pressée » puis « ajouter −20 à y »
+6. Seul le segment $(0\ ;\ 0)$ – $(20\ ;\ 0)$ ; fin en $(40\ ;\ 20)$
 
 ===
 
-=== Problème - Programmation - 3. Rendre la monnaie
-Id: 3729
-Difficulté: hard
-Image: prog_4e_p3_script.png
+=== Entraînement - Un bloc personnalisé « polygone »
+Id: 3720
+Difficulté: medium
+Image: v1_n290_ex3720_1_ex3720_scripts.png,v1_n290_ex3720_2_ex3720_trace.png,v1_n290_ex3720_3_ex3720_36.png
 
-Énoncé: Un distributeur rend la monnaie avec des pièces de $\displaystyle 2$ € et de $\displaystyle 1$ € (sommes entières). Voici son programme.
+Énoncé: <!-- optitab:1 -->
+On a créé un bloc personnalisé « polygone » qui a deux paramètres : le nombre n de côtés et la longueur côté d'un côté. Le symbole « / » est celui de la division.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Exécuter le programme pour une somme de $\displaystyle 7$ €. Combien de pièces de chaque sorte sont rendues ?**
-$\\$
-**Question 2 : Même question pour $\displaystyle 10$ € et pour $\displaystyle 1$ €.**
-$\\$
-**Question 3 : Pour $\displaystyle 15$ €, combien de tours de boucle sont effectués ?**
-$\\$
-**Question 4 : Pourquoi « pièces1 » vaut-il toujours $\displaystyle 0$ ou $\displaystyle 1$ à la fin ?**
-$\\$
-**Question 5 : On ajoute des billets de $\displaystyle 5$ €, rendus en premier. Combien de billets et de pièces pour $\displaystyle 18$ € ?**
-$\\$
-**Question 6 : Décrire la boucle à ajouter au début du programme pour les billets de $\displaystyle 5$ €.**
+
+1. Que dessine le script principal ? De quel angle le lutin tourne-t-il à chaque sommet ?
+2. De quel angle tourne-t-il avec « polygone 6 70 » ? Et avec « polygone 8 55 » ?
+3. Calculer la longueur tracée par « polygone 5 80 ».
+4. De combien de degrés le lutin a-t-il tourné en tout, quel que soit n ? Dans quelle orientation finit-il ?
+5. Que dessine « polygone 36 10 » ? Quelle longueur est tracée ?
+6. Quelle est la mesure d'un angle intérieur du pentagone régulier ?
 
 Étapes:
 
-**Question 1 : Avec 7 €**
+<!-- optitab:1 -->
+## Question 1 : Le script principal
 
-    ● **Étape 1 :** reste : $\displaystyle 7 \to 5 \to 3 \to 1$ ; on s'arrête car $\displaystyle 1 < 2$ ; pièces2 $\displaystyle = 3$.
-    $\\$
+::: methode
+À l'appel « polygone 5 80 », le paramètre n prend la valeur $5$ et le paramètre côté la valeur $80$ : on exécute la définition avec ces valeurs.
+:::
 
-    ● **Résultat :** $\displaystyle 3$ pièces de $\displaystyle 2$ € et $\displaystyle 1$ pièce de $\displaystyle 1$ €.
-    $\\$
+::: etape
+Le lutin répète $5$ fois « avancer de $80$ ; tourner ↺ de $\dfrac{360}{5}$ degrés », avec $\dfrac{360}{5} = 72$.
+:::
 
-    ● 🔎 **Vérification :** $\displaystyle 3 \times 2 + 1 = 7$ ✔️
-    $\\$
+[IMAGE_2]
 
-**Question 2 : Avec 10 € et 1 €**
+::: resultat
+Un pentagone régulier de côté $80$ (en vert) ; le lutin tourne de $72^\circ$ à chaque sommet.
+:::
 
-    ● **Étape 1 :** $\displaystyle 10$ : reste $\displaystyle 10 \to 8 \to 6 \to 4 \to 2 \to 0$ ; $\displaystyle 5$ pièces de $\displaystyle 2$ € et reste $\displaystyle 0$.
-    $\\$
+## Question 2 : Hexagone et octogone
 
-    ● **Étape 2 :** $\displaystyle 1$ : la condition « reste $\displaystyle < 2$ » est déjà vraie, la boucle n'est pas exécutée.
-    $\\$
+::: etape Calculs
+$\dfrac{360}{6} = 60$ et $\dfrac{360}{8} = 45$.
+:::
 
-    ● **Résultat :** $\displaystyle 10$ € : $\displaystyle 5$ pièces de $\displaystyle 2$ € et $\displaystyle 0$ de $\displaystyle 1$ € ; $\displaystyle 1$ € : $\displaystyle 0$ pièce de $\displaystyle 2$ € et $\displaystyle 1$ pièce de $\displaystyle 1$ €.
-    $\\$
+::: resultat
+$60^\circ$ pour l'hexagone, $45^\circ$ pour l'octogone.
+:::
 
-**Question 3 : Avec 15 €**
+## Question 3 : La longueur tracée
 
-    ● **Étape 1 :** $\displaystyle 15 \to 13 \to 11 \to 9 \to 7 \to 5 \to 3 \to 1$ : $\displaystyle 7$ soustractions.
-    $\\$
+::: etape
+$5$ côtés de $80$ : $5 \times 80 = 400$.
+:::
 
-    ● **Résultat :** $\displaystyle 7$ tours (et $\displaystyle 1$ pièce de $\displaystyle 1$ €).
-    $\\$
+::: resultat
+$400$ pas (le périmètre du pentagone).
+:::
 
-**Question 4 : Le reste final**
+## Question 4 : L'angle total
 
-    ● **Étape 1 :** La boucle s'arrête dès que reste $\displaystyle < 2$ ; comme on enlève $\displaystyle 2$ à chaque tour en partant d'un entier positif, il reste $\displaystyle 0$ ou $\displaystyle 1$.
-    $\\$
+::: etape
+$n$ rotations de $\dfrac{360}{n}$ degrés : $n \times \dfrac{360}{n} = 360$.
+:::
 
-    ● **Résultat :** C'est le reste de la division de la somme par $\displaystyle 2$ : $\displaystyle 0$ si la somme est paire, $\displaystyle 1$ si elle est impaire.
-    $\\$
+::: resultat
+$360^\circ$ : un tour complet. Le lutin revient à son point de départ dans son orientation de départ, $90$.
+:::
 
-    ● 💡 **À retenir :** Retirer $\displaystyle 2$ jusqu'à ce que ce ne soit plus possible revient à faire une division euclidienne par $\displaystyle 2$.
-    $\\$
+## Question 5 : Trente-six côtés
 
-**Question 5 : Avec des billets de 5 €**
+::: etape
+$36$ côtés de $10$ pas ; à chaque sommet, le lutin tourne de $\dfrac{360}{36} = 10^\circ$ seulement.
+:::
 
-    ● **Étape 1 :** $\displaystyle 18 = 3 \times 5 + 3$, puis $\displaystyle 3 = 1 \times 2 + 1$.
-    $\\$
+[IMAGE_3]
 
-    ● **Résultat :** $\displaystyle 3$ billets de $\displaystyle 5$ €, $\displaystyle 1$ pièce de $\displaystyle 2$ € et $\displaystyle 1$ pièce de $\displaystyle 1$ € : $\displaystyle 5$ billets et pièces en tout.
-    $\\$
+::: resultat
+Un polygone régulier à $36$ côtés, qui ressemble à un cercle ; longueur tracée $36 \times 10 = 360$ pas.
+:::
 
-**Question 6 : La nouvelle boucle**
+## Question 6 : L'angle intérieur
 
-    ● **Étape 1 :** On rend d'abord les plus grosses valeurs pour utiliser le moins de pièces possible.
-    $\\$
+::: etape
+Le lutin tourne de l'angle **extérieur** ($72^\circ$) ; l'angle intérieur et l'angle extérieur forment un angle plat.
+$$180^\circ - 72^\circ = 108^\circ$$
+:::
 
-    ● **Résultat :** Avant la boucle des pièces de $\displaystyle 2$ € : « mettre [billets5] à $\displaystyle 0$ », puis « répéter jusqu'à ⟨reste $\displaystyle < 5$⟩ » [« ajouter $\displaystyle (-5)$ à [reste] », « ajouter $\displaystyle 1$ à [billets5] »].
-    $\\$
+::: resultat
+Un angle intérieur du pentagone régulier mesure $108^\circ$.
+:::
 
-    ● ⚠️ **Erreur fréquente :** Placer cette boucle après celle des pièces de $\displaystyle 2$ € : il ne resterait jamais $\displaystyle 5$ € à rendre en billets.
+::: attention Erreur fréquente
+Confondre l'angle dont tourne le lutin ($72^\circ$) avec l'angle du polygone ($108^\circ$).
+:::
+
+::: retenir
+Un bloc personnalisé évite de réécrire les mêmes blocs : on l'appelle avec des valeurs différentes de ses paramètres.
+:::
 
 Solution:
-1. $\displaystyle 3 \times 2$ € et $\displaystyle 1 \times 1$ €
-$\\$
-2. $\displaystyle 5$ et $\displaystyle 0$ ; $\displaystyle 0$ et $\displaystyle 1$
-$\\$
-3. $\displaystyle 7$ tours
-$\\$
-4. Reste de la division par $\displaystyle 2$
-$\\$
-5. $\displaystyle 3$ billets, $\displaystyle 1 \times 2$ €, $\displaystyle 1 \times 1$ €
-$\\$
-6. Boucle « reste $\displaystyle < 5$ » placée en premier
+<!-- optitab:1 -->
+1. Un pentagone régulier de côté $80$ ; $72^\circ$
+2. $60^\circ$ ; $45^\circ$
+3. $400$ pas
+4. $360^\circ$ ; orientation $90$
+5. Presque un cercle ; $360$ pas
+6. $108^\circ$
 
 ===
 
-=== Problème - Programmation - 4. Convertir des températures
+=== Entraînement - Une étoile à cinq branches
+Id: 3721
+Difficulté: medium
+Image: v1_n290_ex3721_1_ex3721_script.png,v1_n290_ex3721_2_ex3721_trace.png
+
+Énoncé: <!-- optitab:1 -->
+On exécute le script suivant.
+
+[IMAGE_1]
+
+1. Combien de segments le lutin trace-t-il ? Quelle est la longueur totale tracée ?
+2. De combien de degrés le lutin a-t-il tourné en tout ? Combien de tours complets cela représente-t-il ?
+3. Pourquoi le lutin revient-il à son point de départ, dans la même orientation ?
+4. Quelle figure est dessinée ?
+5. Quelle est la mesure de l'angle à chaque pointe de la figure ?
+6. Que dessinerait le script avec « tourner ↻ de 72 degrés » ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Segments et longueur
+
+::: etape
+La boucle fait $5$ tours ; à chaque tour, le lutin trace un segment de $150$ pas : $5 \times 150 = 750$.
+:::
+
+::: resultat
+$5$ segments ; longueur totale $750$ pas.
+:::
+
+## Question 2 : L'angle total
+
+::: etape
+$5$ rotations de $144^\circ$ : $5 \times 144 = 720$ et $720 = 2 \times 360$.
+:::
+
+::: resultat
+$720^\circ$, soit $2$ tours complets.
+:::
+
+## Question 3 : Le retour au départ
+
+::: etape
+L'angle total est un multiple de $360^\circ$ : l'orientation finale est la même qu'au départ ($90$). De plus, les $5$ segments de même longueur se referment : le lutin revient en $(-75\ ;\ 20)$.
+:::
+
+::: resultat
+Le lutin a fait exactement $2$ tours sur lui-même : le tracé se referme.
+:::
+
+## Question 4 : La figure
+
+[IMAGE_2]
+
+::: resultat
+Une étoile à cinq branches (en vert) : les segments se croisent car le lutin tourne beaucoup ($144^\circ$) à chaque pointe.
+:::
+
+## Question 5 : L'angle des pointes
+
+::: etape
+À chaque pointe, le lutin fait presque demi-tour : il tourne de $144^\circ$. L'angle de la pointe est le supplémentaire de cette rotation :
+$$180^\circ - 144^\circ = 36^\circ$$
+:::
+
+::: resultat
+Chaque pointe mesure $36^\circ$.
+:::
+
+::: attention Erreur fréquente
+Répondre $144^\circ$ : c'est l'angle dont tourne le lutin, pas l'angle de la pointe.
+:::
+
+## Question 6 : Avec 72 degrés
+
+::: etape
+$\dfrac{360}{5} = 72$ : on retrouve la règle du polygone régulier à $5$ côtés.
+:::
+
+::: resultat
+Un pentagone régulier de côté $150$ (angle total $5 \times 72 = 360^\circ$, un seul tour).
+:::
+
+::: retenir
+Un tracé de lutin se referme quand l'angle total est un multiple de $360^\circ$ (et que les côtés se compensent).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $5$ segments ; $750$ pas
+2. $720^\circ$ ; $2$ tours
+3. $720 = 2 \times 360$
+4. Une étoile à cinq branches
+5. $36^\circ$
+6. Un pentagone régulier de côté $150$
+
+===
+
+=== Entraînement - Une frise de carrés (boucles imbriquées)
+Id: 3722
+Difficulté: medium
+Image: v1_n290_ex3722_1_ex3722_script.png,v1_n290_ex3722_2_ex3722_trace.png
+
+Énoncé: <!-- optitab:1 -->
+Ce script utilise deux boucles, l'une dans l'autre. Le lutin part de $(-200\ ;\ 0)$, tourné vers la droite.
+
+[IMAGE_1]
+
+1. Que dessine la boucle intérieure « répéter 4 fois » ? Où est le lutin à la fin de cette boucle ?
+2. Combien de carrés le lutin dessine-t-il ?
+3. Combien de fois le bloc « avancer de 30 pas » est-il exécuté en tout ? Quelle longueur le stylo trace-t-il ?
+4. Quelle est l'abscisse du lutin à la fin du programme ? Quel est l'espace entre deux carrés voisins ?
+5. Pourquoi faut-il « relever le stylo » avant « avancer de 60 pas » ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La boucle intérieure
+
+::: etape
+Elle répète $4$ fois « avancer de $30$ ; tourner ↺ de $90$ degrés » : c'est un carré de côté $30$, tracé au-dessus de l'axe. Après $4 \times 90^\circ = 360^\circ$, le lutin est revenu à son point de départ, tourné vers la droite.
+:::
+
+::: resultat
+Un carré de côté $30$ ; le lutin revient au coin d'où il est parti.
+:::
+
+## Question 2 : Le nombre de carrés
+
+::: etape
+La boucle extérieure est répétée $6$ fois et chacun de ses tours exécute toute la boucle intérieure.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin dessine $6$ carrés de côté $30$.
+:::
+
+## Question 3 : Nombre d'exécutions et longueur
+
+::: methode
+Pour des boucles imbriquées, on **multiplie** les nombres de tours.
+:::
+
+::: etape
+$6 \times 4 = 24$ exécutions de « avancer de 30 pas » ; le déplacement de $60$ pas se fait stylo relevé. Longueur tracée : $24 \times 30 = 720$.
+:::
+
+::: resultat
+$24$ fois ; le stylo trace $720$ pas.
+:::
+
+::: attention Erreur fréquente
+Additionner $6 + 4 = 10$ : la boucle intérieure est entièrement exécutée à **chaque** tour de la boucle extérieure.
+:::
+
+## Question 4 : Position finale et espaces
+
+::: etape
+À chaque tour de la grande boucle, le lutin avance de $60$ vers la droite : $x = -200 + 6 \times 60 = -200 + 360 = 160$. Les carrés commencent tous les $60$ pas et mesurent $30$ : il reste $60 - 30 = 30$ pas entre deux carrés.
+:::
+
+::: resultat
+Le lutin finit en $(160\ ;\ 0)$ ; deux carrés voisins sont séparés de $30$ pas.
+:::
+
+## Question 5 : Relever le stylo
+
+::: etape
+Sans ce bloc, le déplacement de $60$ pas serait tracé : un trait relierait les carrés, et la longueur tracée passerait à $720 + 6 \times 60 = 1\,080$ pas.
+:::
+
+::: resultat
+Pour ne pas tracer de trait entre les carrés ; le stylo est rebaissé au début du tour suivant.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Un carré de côté $30$ ; retour au point de départ
+2. $6$ carrés
+3. $24$ fois ; $720$ pas
+4. $x = 160$ ; $30$ pas
+5. Pour ne pas relier les carrés par un trait
+
+===
+
+=== Problème - Convertir des températures
 Id: 3730
 Difficulté: hard
-Image: prog_4e_p4_script.png
+Image: v1_n290_ex3730_1_ex3730_script.png,v1_n290_ex3730_2_ex3730_inverse.png
 
-Énoncé: Aux États-Unis, on mesure les températures en degrés Fahrenheit. Ce programme convertit des degrés Celsius en degrés Fahrenheit (« $\displaystyle \ast$ » signifie « multiplié par » ; $\displaystyle 1.8$ s'écrit $\displaystyle 1{,}8$ en français).
+Énoncé: <!-- optitab:1 -->
+Aux États-Unis, on mesure les températures en degrés Fahrenheit (°F). Ce programme convertit une température en degrés Celsius (°C) en degrés Fahrenheit (« $\ast$ » signifie « multiplié par »).
+
 [IMAGE_1]
-$\\$
-**Question 1 : Qu'affiche le programme pour $\displaystyle 0$ °C ? Pour $\displaystyle 100$ °C ?**
-$\\$
-**Question 2 : Quelle est, en °F, la température normale du corps humain ($\displaystyle 37$ °C) ?**
-$\\$
-**Question 3 : Exprimer la température $\displaystyle F$ en fonction de la température $\displaystyle C$.**
-$\\$
-**Question 4 : Quelle température en °C correspond à $\displaystyle 50$ °F ?**
-$\\$
-**Question 5 : Pour quelle température les deux nombres sont-ils égaux ?**
-$\\$
-**Question 6 : Écrire l'expression d'un programme qui convertit des °F en °C.**
+
+1. Qu'affiche le programme pour $0$ °C ? Pour $100$ °C ?
+2. Quelle est, en °F, la température normale du corps humain, $37$ °C ?
+3. Exprimer la température $F$ en fonction de la température $C$.
+4. Quelle température en °C correspond à $50$ °F ?
+5. Pour quelle température le nombre en °C et le nombre en °F sont-ils égaux ?
+6. Écrire un programme qui convertit des °F en °C.
 
 Étapes:
 
-**Question 1 : 0 °C et 100 °C**
+<!-- optitab:1 -->
+## Question 1 : 0 °C et 100 °C
 
-    ● **Étape 1 :** $\displaystyle 0 \times 1{,}8 + 32 = 32$ ; $\displaystyle 100 \times 1{,}8 + 32 = 180 + 32$.
-    $\\$
+::: etape
+$0 \times 1{,}8 = 0$, puis $0 + 32 = 32$ ; $100 \times 1{,}8 = 180$, puis $180 + 32 = 212$.
+:::
 
-    ● **Résultat :** $\displaystyle 32$ °F et $\displaystyle 212$ °F.
-    $\\$
+::: resultat
+$0$ °C $= 32$ °F et $100$ °C $= 212$ °F.
+:::
 
-**Question 2 : La température du corps**
+## Question 2 : La température du corps
 
-    ● **Étape 1 :** $\displaystyle 37 \times 1{,}8 + 32 = 66{,}6 + 32$
-    $\\$
+::: etape Tableau d'exécution
+| Bloc exécuté | C | F |
+|---|---|---|
+| mettre C à réponse | $37$ | — |
+| mettre F à C ∗ 1,8 | $37$ | $66{,}6$ |
+| ajouter 32 à F | $37$ | $98{,}6$ |
+:::
 
-    ● **Résultat :** $\displaystyle 98{,}6$ °F
-    $\\$
+::: resultat
+$37$ °C $= 98{,}6$ °F.
+:::
 
-**Question 3 : L'expression**
+## Question 3 : L'expression
 
-    ● **Étape 1 :** On multiplie par $\displaystyle 1{,}8$, puis on ajoute $\displaystyle 32$, dans cet ordre.
-    $\\$
+::: etape
+On multiplie $C$ par $1{,}8$, **puis** on ajoute $32$.
+:::
 
-    ● **Résultat :** $\displaystyle F = 1{,}8 \times C + 32$
-    $\\$
+::: resultat
+$$F = 1{,}8C + 32$$
+:::
 
-**Question 4 : 50 °F**
+## Question 4 : 50 °F
 
-    ● **Étape 1 :** On résout $\displaystyle 1{,}8C + 32 = 50$ : $\displaystyle 1{,}8C = 18$, donc $\displaystyle C = 10$.
-    $\\$
+::: etape On résout l'équation
+$$
+\begin{aligned}
+1{,}8C + 32 &= 50 \\
+1{,}8C &= 18 \\
+C &= \frac{18}{1{,}8} = 10
+\end{aligned}
+$$
+:::
 
-    ● **Résultat :** $\displaystyle 10$ °C
-    $\\$
+::: resultat
+$50$ °F correspondent à $10$ °C.
+:::
 
-**Question 5 : Égalité des deux nombres**
+## Question 5 : Égalité des deux nombres
 
-    ● **Étape 1 :** On résout $\displaystyle 1{,}8C + 32 = C$ : $\displaystyle 0{,}8C = -32$, donc $\displaystyle C = -40$.
-    $\\$
+::: etape On résout $1{,}8C + 32 = C$
+$$
+\begin{aligned}
+1{,}8C - C &= -32 \\
+0{,}8C &= -32 \\
+C &= \frac{-32}{0{,}8} = -40
+\end{aligned}
+$$
+:::
 
-    ● **Résultat :** À $\displaystyle -40$ : $\displaystyle -40$ °C $\displaystyle = -40$ °F.
-    $\\$
+::: etape Vérification
+$-40 \times 1{,}8 + 32 = -72 + 32 = -40$.
+:::
 
-    ● 🔎 **Vérification :** $\displaystyle -40 \times 1{,}8 + 32 = -72 + 32 = -40$ ✔️
-    $\\$
+::: resultat
+$-40$ °C $= -40$ °F.
+:::
 
-**Question 6 : Le programme inverse**
+## Question 6 : Le programme inverse
 
-    ● **Étape 1 :** On « défait » les étapes dans l'ordre inverse : on retire $\displaystyle 32$, puis on divise par $\displaystyle 1{,}8$.
-    $\\$
+::: methode
+Pour inverser un programme de calcul, on remonte les étapes **dans l'ordre inverse**, avec les opérations contraires : on retire d'abord $32$, puis on divise par $1{,}8$.
+:::
 
-    ● **Résultat :** $\displaystyle C = \frac{F - 32}{1{,}8}$
-    $\\$
+[IMAGE_2]
 
-    ● ⚠️ **Erreur fréquente :** Diviser d'abord par $\displaystyle 1{,}8$ puis retirer $\displaystyle 32$ : l'ordre des opérations inverses compte.
-    $\\$
+::: etape Test
+Avec $212$ °F : $212 - 32 = 180$ et $180 / 1{,}8 = 100$ °C. Avec $50$ °F : $18 / 1{,}8 = 10$ °C.
+:::
 
-    ● 💡 **À retenir :** Pour inverser un programme de calcul, on remonte les étapes à l'envers avec les opérations contraires.
+::: resultat
+Le programme en vert calcule $C = \dfrac{F - 32}{1{,}8}$.
+:::
+
+::: attention Erreur fréquente
+Diviser d'abord par $1{,}8$, puis retirer $32$ : avec $212$ °F, on obtiendrait environ $85{,}8$ au lieu de $100$.
+:::
 
 Solution:
-1. $\displaystyle 32$ °F ; $\displaystyle 212$ °F
-$\\$
-2. $\displaystyle 98{,}6$ °F
-$\\$
-3. $\displaystyle F = 1{,}8C + 32$
-$\\$
-4. $\displaystyle 10$ °C
-$\\$
-5. $\displaystyle -40$
-$\\$
-6. $\displaystyle C = \frac{F - 32}{1{,}8}$
+<!-- optitab:1 -->
+1. $32$ °F ; $212$ °F
+2. $98{,}6$ °F
+3. $F = 1{,}8C + 32$
+4. $10$ °C
+5. $-40$
+6. Retirer $32$, puis diviser par $1{,}8$ : $C = \dfrac{F - 32}{1{,}8}$
 
 ===
 
-=== Problème - Programmation - 5. Le robot du jardin
+=== Problème - Le nombre mystère
+Id: 3727
+Difficulté: hard
+Image: v1_n290_ex3727_1_ex3727_script.png
+
+Énoncé: <!-- optitab:1 -->
+Ce jeu choisit au hasard un nombre mystère entier entre $1$ et $100$ ; le joueur propose des nombres jusqu'à le trouver.
+
+[IMAGE_1]
+
+1. À quoi sert la variable essais ?
+2. Le nombre mystère est $37$. Le joueur propose $50$, puis $25$, puis $37$. Quels messages s'affichent ? Combien vaut essais à la fin ?
+3. Stratégie « par moitié » : on propose toujours le milieu des nombres encore possibles (arrondi à l'unité inférieure). Le nombre mystère est $81$. Quelles propositions fait-on ? Combien d'essais faut-il ?
+4. Avec cette stratégie, combien d'essais faut-il au maximum pour un nombre entre $1$ et $100$ ? Justifier.
+5. Expliquer ce résultat avec les puissances de $2$.
+6. Combien d'essais faudrait-il au maximum pour un nombre entre $1$ et $1\,000$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La variable essais
+
+::: etape
+essais est mise à $0$ au début, puis on lui ajoute $1$ à chaque passage dans la boucle, c'est-à-dire à chaque proposition.
+:::
+
+::: resultat
+essais compte le nombre de propositions du joueur.
+:::
+
+## Question 2 : La partie avec 37
+
+::: etape Tableau d'exécution
+| Proposition | essais | Message |
+|---|---|---|
+| $50$ | $1$ | Trop grand ! |
+| $25$ | $2$ | Trop petit ! |
+| $37$ | $3$ | aucun |
+:::
+
+::: etape Les tests
+- $50 > 37$ : seul le second test est vrai, « Trop grand ! » ;
+- $25 < 37$ : seul le premier test est vrai, « Trop petit ! » ;
+- $37$ : ni $37 < 37$ ni $37 > 37$ ne sont vrais, aucun message.
+:::
+
+::: etape Fin de la boucle
+Avant un nouveau tour, la condition « réponse = mystère » est vraie : la boucle s'arrête et le lutin dit « Gagné ! ».
+:::
+
+::: resultat
+« Trop grand ! », « Trop petit ! », puis « Gagné ! » ; essais vaut $3$.
+:::
+
+## Question 3 : La stratégie avec 81
+
+::: methode
+À chaque réponse, on élimine la moitié des nombres et l'on propose le milieu de ceux qui restent.
+:::
+
+::: etape Les propositions
+- nombres possibles $1$ à $100$ : on propose $50$, « Trop petit ! » ;
+- possibles $51$ à $100$ : on propose $75$, « Trop petit ! » ;
+- possibles $76$ à $100$ : on propose $88$, « Trop grand ! » ;
+- possibles $76$ à $87$ : on propose $81$, « Gagné ! ».
+:::
+
+::: resultat
+$50$, $75$, $88$ puis $81$ : $4$ essais.
+:::
+
+## Question 4 : Le maximum d'essais
+
+::: etape
+Après chaque proposition fausse, il reste au plus la moitié des nombres possibles :
+$$100 \to 50 \to 25 \to 12 \to 6 \to 3 \to 1$$
+Après $6$ propositions fausses, il ne reste plus qu'un nombre possible : la $7$e proposition est la bonne.
+:::
+
+::: resultat
+Au maximum $7$ essais (le script, joué pour les $100$ nombres mystères possibles, le confirme).
+:::
+
+::: attention Erreur fréquente
+Penser qu'il faut jusqu'à $100$ essais : c'est vrai si l'on essaie les nombres un par un, pas avec la stratégie par moitié.
+:::
+
+## Question 5 : Les puissances de 2
+
+::: etape
+Avec $k$ essais, on peut départager jusqu'à $2^k$ nombres. Or $2^6 = 64 < 100$ et $2^7 = 128 \geqslant 100$.
+:::
+
+::: resultat
+Il faut le plus petit $k$ tel que $2^k \geqslant 100$ : $k = 7$.
+:::
+
+## Question 6 : Entre 1 et 1 000
+
+::: etape
+$2^9 = 512 < 1\,000$ et $2^{10} = 1\,024 \geqslant 1\,000$.
+:::
+
+::: resultat
+Au maximum $10$ essais.
+:::
+
+::: retenir
+Cette méthode s'appelle la **dichotomie** : elle permet de chercher très vite dans une grande liste rangée dans l'ordre.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Compter les propositions
+2. Trop grand !, Trop petit !, Gagné ! ; essais $= 3$
+3. $50$ ; $75$ ; $88$ ; $81$ : $4$ essais
+4. $7$ essais
+5. $2^6 = 64 < 100 \leqslant 2^7 = 128$
+6. $10$ essais
+
+===
+
+=== Problème - Le robot du jardin
 Id: 3731
 Difficulté: hard
-Image: prog_4e_p5_script.png,prog_4e_p5_solution.png
+Image: v1_n290_ex3731_1_ex3731_script.png,v1_n290_ex3731_2_ex3731_trace.png
 
-Énoncé: Un robot tondeuse est programmé sur un repère dont l'unité est le décimètre. Le stylo matérialise son trajet.
+Énoncé: <!-- optitab:1 -->
+Un robot tondeuse est programmé comme un lutin, sur un repère dont l'unité est le décimètre (dm). Il part du point $O(0\ ;\ 0)$ et son stylo matérialise son trajet.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Quelle est la position du robot après le premier tour de la première boucle ?**
-$\\$
-**Question 2 : Quelle est sa position $\displaystyle A$ à la fin de la première boucle ?**
-$\\$
-**Question 3 : Quelle longueur le robot parcourt-il à chaque tour de la première boucle ? De combien s'éloigne-t-il « à vol d'oiseau » à chaque tour ?**
-$\\$
-**Question 4 : Calculer la distance $\displaystyle OA$ entre le départ $\displaystyle O$ et le point $\displaystyle A$.**
-$\\$
-**Question 5 : Quelle est la position $\displaystyle B$ du robot à la fin du programme ? Quelle distance totale a-t-il parcourue ?**
-$\\$
-**Question 6 : Calculer la distance $\displaystyle OB$ entre son point de départ et son point d'arrivée.**
+
+1. Quelle est la position du robot après le premier tour de la première boucle ?
+2. Quelle est sa position $A$ à la fin de la première boucle ?
+3. Quelle longueur le robot parcourt-il à chaque tour de la première boucle ? De combien s'éloigne-t-il « à vol d'oiseau » à chaque tour ?
+4. Calculer la distance $OA$.
+5. Quelle est la position $B$ du robot à la fin du programme ? Quelle distance totale a-t-il parcourue ?
+6. Calculer la distance $OB$ entre son point de départ et son point d'arrivée.
 
 Étapes:
 
-**Question 1 : Après un tour**
+<!-- optitab:1 -->
+## Question 1 : Après un tour
 
-    ● **Étape 1 :** « ajouter $\displaystyle 40$ à x » puis « ajouter $\displaystyle 30$ à y » à partir de $\displaystyle (0 ; 0)$.
-    $\\$
+::: etape
+« ajouter 40 à x » puis « ajouter 30 à y » à partir de $(0\ ;\ 0)$ : $(40\ ;\ 0)$, puis $(40\ ;\ 30)$.
+:::
 
-    ● **Résultat :** $\displaystyle (40 ; 30)$
-    $\\$
+::: resultat
+Le robot est en $(40\ ;\ 30)$.
+:::
 
-**Question 2 : Le point A**
+## Question 2 : Le point A
 
-    ● **Étape 1 :** $\displaystyle 3$ tours : $\displaystyle x = 3 \times 40 = 120$ et $\displaystyle y = 3 \times 30 = 90$.
-    $\\$
+::: etape
+$3$ tours : $x = 3 \times 40 = 120$ et $y = 3 \times 30 = 90$.
+:::
 
-    ● **Résultat :** $\displaystyle A(120 ; 90)$
-    $\\$
+::: resultat
+$A(120\ ;\ 90)$.
+:::
 
-**Question 3 : Un tour de boucle**
+## Question 3 : Un tour de boucle
 
-    ● **Étape 1 :** Le robot avance de $\displaystyle 40$ horizontalement puis de $\displaystyle 30$ verticalement : il parcourt $\displaystyle 40 + 30 = 70$ dm.
-    $\\$
+::: etape Distance parcourue
+Le robot avance de $40$ dm horizontalement, puis de $30$ dm verticalement : $40 + 30 = 70$ dm.
+:::
 
-    ● **Étape 2 :** À vol d'oiseau : $\displaystyle \sqrt{40^2 + 30^2} = \sqrt{2\,500} = 50$ dm.
-    $\\$
+::: etape À vol d'oiseau (théorème de Pythagore)
+$$
+\begin{aligned}
+d^2 &= 40^2 + 30^2 \\
+&= 1\,600 + 900 \\
+&= 2\,500 \\
+d &= \sqrt{2\,500} = 50
+\end{aligned}
+$$
+:::
 
-    ● **Résultat :** Il parcourt $\displaystyle 70$ dm mais ne s'éloigne que de $\displaystyle 50$ dm à chaque tour.
-    $\\$
+::: resultat
+Il parcourt $70$ dm, mais ne s'éloigne que de $50$ dm à chaque tour.
+:::
 
-**Question 4 : La distance OA**
+## Question 4 : La distance OA
 
-    ● **Étape 1 :** $\displaystyle OA^2 = 120^2 + 90^2 = 14\,400 + 8\,100 = 22\,500$
-    $\\$
+::: etape
+$$
+\begin{aligned}
+OA^2 &= 120^2 + 90^2 \\
+&= 14\,400 + 8\,100 \\
+&= 22\,500 \\
+OA &= \sqrt{22\,500} = 150
+\end{aligned}
+$$
+:::
 
-    ● **Résultat :** $\displaystyle OA = 150$ dm, soit $\displaystyle 15$ m.
-    $\\$
+::: etape Vérification
+Les trois « marches » sont identiques et les points $O$, $(40\ ;\ 30)$, $(80\ ;\ 60)$, $A$ sont alignés : $3 \times 50 = 150$.
+:::
 
-    ● 🔎 **Vérification :** Les trois déplacements de $\displaystyle 50$ dm sont alignés : $\displaystyle 3 \times 50 = 150$ ✔️
-    $\\$
+::: resultat
+$OA = 150$ dm, soit $15$ m.
+:::
 
-**Question 5 : Le point B**
+## Question 5 : Le point B
 
-    ● **Étape 1 :** $\displaystyle 2$ tours de « ajouter $\displaystyle -60$ à x » : $\displaystyle x = 120 - 120 = 0$, $\displaystyle y$ reste $\displaystyle 90$.
-    $\\$
+::: etape Position
+$2$ tours de « ajouter −60 à x » : $x = 120 - 2 \times 60 = 0$ ; y reste égal à $90$.
+:::
 
-    ● **Étape 2 :** Distance parcourue : $\displaystyle 3 \times 70 + 2 \times 60 = 210 + 120 = 330$ dm.
-    $\\$
-
-    ● **Résultat :** $\displaystyle B(0 ; 90)$ ; le robot a parcouru $\displaystyle 330$ dm, soit $\displaystyle 33$ m.
-    $\\$
+::: etape Distance parcourue
+$3 \times 70 + 2 \times 60 = 210 + 120 = 330$ dm.
+:::
 
 [IMAGE_2]
 
-**Question 6 : La distance OB**
+::: resultat
+$B(0\ ;\ 90)$ ; le robot a parcouru $330$ dm, soit $33$ m (trajet en vert, $[OA]$ en pointillés orange).
+:::
 
-    ● **Étape 1 :** $\displaystyle B$ est sur l'axe des ordonnées : $\displaystyle OB = 90$.
-    $\\$
+## Question 6 : La distance OB
 
-    ● **Résultat :** $\displaystyle 90$ dm, soit $\displaystyle 9$ m.
-    $\\$
+::: etape
+$B$ est sur l'axe des ordonnées, comme $O$ : $OB = 90 - 0 = 90$.
+:::
 
-    ● 💡 **À retenir :** Distance parcourue et distance à vol d'oiseau sont différentes : Pythagore donne la seconde.
+::: resultat
+$OB = 90$ dm, soit $9$ m.
+:::
+
+::: attention Erreur fréquente
+Confondre la distance **parcourue** ($330$ dm) et la distance **à vol d'oiseau** entre le départ et l'arrivée ($90$ dm).
+:::
 
 Solution:
-1. $\displaystyle (40 ; 30)$
-$\\$
-2. $\displaystyle (120 ; 90)$
-$\\$
-3. $\displaystyle 70$ dm ; $\displaystyle 50$ dm
-$\\$
-4. $\displaystyle 150$ dm
-$\\$
-5. $\displaystyle (0 ; 90)$ ; $\displaystyle 330$ dm
-$\\$
-6. $\displaystyle 90$ dm
+<!-- optitab:1 -->
+1. $(40\ ;\ 30)$
+2. $A(120\ ;\ 90)$
+3. $70$ dm ; $50$ dm
+4. $OA = 150$ dm
+5. $B(0\ ;\ 90)$ ; $330$ dm
+6. $OB = 90$ dm
 
 ===
 
-=== Problème - Programmation - 6. Un tableau de valeurs
+=== Problème - Rendre la monnaie
+Id: 3729
+Difficulté: hard
+Image: v1_n290_ex3729_1_ex3729_script.png,v1_n290_ex3729_2_ex3729_billets.png
+
+Énoncé: <!-- optitab:1 -->
+Un distributeur rend la monnaie (sommes entières) avec des pièces de $2$ € et de $1$ €. Voici son programme : il dit d'abord le nombre de pièces de $2$ €, puis le nombre de pièces de $1$ €.
+
+[IMAGE_1]
+
+1. Exécuter le programme pour une somme de $7$ € avec un tableau d'exécution. Combien de pièces de chaque sorte sont rendues ?
+2. Même question pour $10$ € et pour $1$ €.
+3. Pour $15$ €, combien de tours de boucle sont effectués ?
+4. Pourquoi pièces1 vaut-il toujours $0$ ou $1$ à la fin ?
+5. On ajoute des billets de $5$ €, rendus en premier. Combien de billets et de pièces de chaque sorte pour $18$ € ?
+6. Quels blocs faut-il ajouter au programme pour rendre les billets de $5$ € ? Où les placer ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Avec 7 €
+
+::: methode
+La condition « reste < 2 » est testée avant chaque tour ; à chaque tour, on retire $2$ € et on compte une pièce de $2$ €.
+:::
+
+::: etape Tableau d'exécution
+| Tour | reste | pièces2 |
+|---|---|---|
+| départ | $7$ | $0$ |
+| 1 | $5$ | $1$ |
+| 2 | $3$ | $2$ |
+| 3 | $1$ | $3$ |
+:::
+
+::: etape Fin
+$1 < 2$ est vrai : la boucle s'arrête. pièces1 prend la valeur de reste, soit $1$.
+:::
+
+::: resultat
+$3$ pièces de $2$ € et $1$ pièce de $1$ €. Vérification : $3 \times 2 + 1 = 7$.
+:::
+
+## Question 2 : Avec 10 € et avec 1 €
+
+::: etape Avec $10$ €
+reste : $10 \to 8 \to 6 \to 4 \to 2 \to 0$ en $5$ tours ; pièces2 $= 5$ et pièces1 $= 0$.
+:::
+
+::: etape Avec $1$ €
+La condition « $1 < 2$ » est vraie **dès le départ** : la boucle n'est pas exécutée. pièces2 $= 0$ et pièces1 $= 1$.
+:::
+
+::: resultat
+$10$ € : $5$ pièces de $2$ € et aucune de $1$ € ; $1$ € : une pièce de $1$ €.
+:::
+
+## Question 3 : Avec 15 €
+
+::: etape
+$15 \to 13 \to 11 \to 9 \to 7 \to 5 \to 3 \to 1$ : $7$ soustractions.
+:::
+
+::: resultat
+$7$ tours ($7$ pièces de $2$ € et $1$ pièce de $1$ €).
+:::
+
+## Question 4 : Le reste final
+
+::: etape
+On retire $2$ tant que reste vaut au moins $2$ : la boucle s'arrête dès que reste vaut $0$ ou $1$. On a retiré $2$ autant de fois que possible : pièces2 est le quotient et reste le reste de la division euclidienne de la somme par $2$.
+:::
+
+::: resultat
+pièces1 vaut $0$ si la somme est paire et $1$ si elle est impaire.
+:::
+
+## Question 5 : Avec des billets de 5 €
+
+::: etape
+On rend d'abord le plus de billets possible : $18 = 3 \times 5 + 3$. Puis les $3$ € restants : $3 = 1 \times 2 + 1$.
+:::
+
+::: resultat
+$3$ billets de $5$ €, $1$ pièce de $2$ € et $1$ pièce de $1$ €. Vérification : $15 + 2 + 1 = 18$.
+:::
+
+## Question 6 : Les blocs à ajouter
+
+::: etape
+Juste après « mettre reste à réponse », on ajoute une boucle du même modèle avec $5$ : « mettre billets5 à 0 », puis « répéter jusqu'à reste < 5 » contenant « ajouter −5 à reste » et « ajouter 1 à billets5 ». On ajoute aussi « dire billets5 ».
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les blocs en vert, placés **avant** la boucle des pièces de $2$ €. Le script dit alors $3$, $1$ et $1$ pour $18$ €.
+:::
+
+::: attention Erreur fréquente
+Placer la boucle des billets **après** celle des pièces de $2$ € : il ne resterait jamais $5$ € à rendre, et aucun billet ne serait rendu.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $3$ pièces de $2$ € et $1$ pièce de $1$ €
+2. $5$ et $0$ ; $0$ et $1$
+3. $7$ tours
+4. C'est le reste de la division de la somme par $2$
+5. $3$ billets, $1$ pièce de $2$ €, $1$ pièce de $1$ €
+6. Une boucle « répéter jusqu'à reste < 5 », placée en premier
+
+===
+
+=== Problème - Une spirale
+Id: 3728
+Difficulté: hard
+Image: v1_n290_ex3728_1_ex3728_script.png,v1_n290_ex3728_2_ex3728_trace.png
+
+Énoncé: <!-- optitab:1 -->
+On exécute le script suivant. « tourner ↺ » fait tourner le lutin dans le sens inverse des aiguilles d'une montre.
+
+[IMAGE_1]
+
+1. Quelles sont les longueurs des trois premiers segments tracés ?
+2. Quelle est la longueur du dernier segment ? Que vaut la variable longueur à la fin du programme ?
+3. Calculer la longueur totale tracée.
+4. De combien de degrés le lutin a-t-il tourné en tout ? Dans quelle direction regarde-t-il à la fin ?
+5. Donner les coordonnées du lutin après chacun des quatre premiers segments.
+6. Le lutin finit en $(50\ ;\ 60)$. Calculer sa distance au point de départ, au dixième.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les premiers segments
+
+::: methode
+Dans la boucle, l'ordre compte : le lutin avance de longueur, tourne, **puis** longueur augmente de $10$.
+:::
+
+::: etape
+longueur vaut $10$ au premier tour, $20$ au deuxième, $30$ au troisième.
+:::
+
+::: resultat
+$10$, $20$ et $30$ pas.
+:::
+
+## Question 2 : Le dernier segment
+
+::: etape
+Au $k$-ième tour, le segment mesure $10 \times k$ : le $10$e mesure $100$. Après ce tracé, on ajoute encore $10$ à longueur.
+:::
+
+::: resultat
+Le dernier segment mesure $100$ pas ; à la fin, longueur vaut $110$.
+:::
+
+::: attention Erreur fréquente
+Répondre $110$ pour le dernier segment : l'ajout de $10$ se fait **après** le tracé.
+:::
+
+## Question 3 : La longueur totale
+
+::: etape
+$$
+\begin{aligned}
+& 10 + 20 + \ldots + 100 \\
+&= 10 \times (1 + 2 + \ldots + 10) \\
+&= 10 \times 55 \\
+&= 550
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le stylo trace $550$ pas.
+:::
+
+## Question 4 : L'angle total
+
+::: etape
+$10$ quarts de tour : $10 \times 90 = 900$, soit $2$ tours et demi ($900 = 2 \times 360 + 180$). Parti vers la droite, le lutin finit donc tourné dans la direction opposée.
+:::
+
+::: resultat
+$900^\circ$ ; le lutin regarde vers la gauche (orientation $-90$).
+:::
+
+## Question 5 : Les premières positions
+
+::: etape Segment par segment
+- point 1 : vers la droite de $10$ : $(10\ ;\ 0)$ ;
+- point 2 : vers le haut de $20$ : $(10\ ;\ 20)$ ;
+- point 3 : vers la gauche de $30$ : $(-20\ ;\ 20)$ ;
+- point 4 : vers le bas de $40$ : $(-20\ ;\ -20)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$(10\ ;\ 0)$, $(10\ ;\ 20)$, $(-20\ ;\ 20)$ et $(-20\ ;\ -20)$ (points 1 à 4 du tracé en vert).
+:::
+
+## Question 6 : La distance finale
+
+::: etape Théorème de Pythagore
+Entre $(0\ ;\ 0)$ et $(50\ ;\ 60)$ : $50$ horizontalement et $60$ verticalement.
+$$
+\begin{aligned}
+d^2 &= 50^2 + 60^2 \\
+&= 2\,500 + 3\,600 \\
+&= 6\,100 \\
+d &= \sqrt{6\,100} \approx 78{,}1
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le lutin est à environ $78{,}1$ pas de son point de départ.
+:::
+
+::: retenir
+Une liste (segment, direction, position) permet de prévoir exactement le dessin d'un lutin.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $10$ ; $20$ ; $30$
+2. $100$ ; longueur $= 110$
+3. $550$ pas
+4. $900^\circ$ ; vers la gauche
+5. $(10\ ;\ 0)$ ; $(10\ ;\ 20)$ ; $(-20\ ;\ 20)$ ; $(-20\ ;\ -20)$
+6. $\approx 78{,}1$ pas
+
+===
+
+=== Type brevet - Des carrés emboîtés
 Id: 3732
 Difficulté: hard
-Image: prog_4e_p6_script.png,prog_4e_p6_tableau.png
+Image: v1_n290_ex3732_1_ex3732_scripts.png,v1_n290_ex3732_2_ex3732_dessins.png,v1_n290_ex3732_3_ex3732_trace.png,v1_n290_ex3732_4_ex3732_scene_script.png,v1_n290_ex3732_5_ex3732_scene.png
 
-Énoncé: Ce programme affiche des couples de nombres $\displaystyle (x ; y)$ (« $\displaystyle \ast$ » signifie « multiplié par »).
+Énoncé: <!-- optitab:1 -->
+On a créé le bloc personnalisé « carré », qui a un paramètre côté, et le script principal ci-dessous, qui utilise une variable longueur.
+
 [IMAGE_1]
-$\\$
-**Question 1 : Combien de couples le programme affiche-t-il ? Quelle est la première valeur de $\displaystyle x$ ? La dernière ?**
-$\\$
-**Question 2 : Exprimer $\displaystyle y$ en fonction de $\displaystyle x$.**
-$\\$
-**Question 3 : Calculer les valeurs de $\displaystyle y$ pour $\displaystyle x = -3$, $\displaystyle x = 0$ et $\displaystyle x = 2$.**
-$\\$
-**Question 4 : Compléter le tableau des $\displaystyle 7$ couples affichés.**
-$\\$
-**Question 5 : Quelle est la plus petite valeur de $\displaystyle y$ ? Quelle symétrie observe-t-on dans le tableau ?**
-$\\$
-**Question 6 : On veut les valeurs de $\displaystyle x$ de $\displaystyle -3$ à $\displaystyle 3$ avec un pas de $\displaystyle 0{,}5$. Que faut-il modifier ?**
 
-Étapes:
-
-**Question 1 : Les couples**
-
-    ● **Étape 1 :** La boucle est répétée $\displaystyle 7$ fois ; $\displaystyle x$ part de $\displaystyle -3$ et augmente de $\displaystyle 1$ à chaque tour (après l'affichage).
-    $\\$
-
-    ● **Résultat :** $\displaystyle 7$ couples, pour $\displaystyle x$ allant de $\displaystyle -3$ à $\displaystyle 3$.
-    $\\$
-
-**Question 2 : L'expression**
-
-    ● **Étape 1 :** « $\displaystyle 2 \ast x \ast x - 3$ » signifie $\displaystyle 2 \times x \times x - 3$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle y = 2x^2 - 3$
-    $\\$
-
-**Question 3 : Trois valeurs**
-
-    ● **Étape 1 :** $\displaystyle x = -3$ : $\displaystyle 2 \times 9 - 3 = 15$ ; $\displaystyle x = 0$ : $\displaystyle -3$ ; $\displaystyle x = 2$ : $\displaystyle 2 \times 4 - 3 = 5$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle 15$, $\displaystyle -3$ et $\displaystyle 5$.
-    $\\$
-
-    ● ⚠️ **Erreur fréquente :** Calculer $\displaystyle (-3)^2 = -9$ : le carré d'un nombre négatif est positif.
-    $\\$
-
-**Question 4 : Le tableau**
-
-    ● **Étape 1 :** On calcule $\displaystyle 2x^2 - 3$ pour $\displaystyle x = -3, -2, -1, 0, 1, 2, 3$.
-    $\\$
-
-    ● **Résultat :** $\displaystyle y$ : $\displaystyle 15$ ; $\displaystyle 5$ ; $\displaystyle -1$ ; $\displaystyle -3$ ; $\displaystyle -1$ ; $\displaystyle 5$ ; $\displaystyle 15$.
-    $\\$
+1. Quelles sont les longueurs des côtés des carrés tracés ? Quelle est la valeur de la variable longueur à la fin du script ?
+2. Parmi les trois dessins suivants, lequel le script produit-il ? Justifier.
 
 [IMAGE_2]
 
-**Question 5 : Minimum et symétrie**
+3. Calculer la longueur totale tracée par le stylo.
+4. Exprimer, en fonction de $n$, la longueur du côté du $n$-ième carré tracé.
+5. On remplace « répéter 4 fois » par « répéter 7 fois ». Quelle est la longueur du côté du plus grand carré ? Ce carré tient-il entièrement sur la scène ? On rappelle que y va de $-180$ à $180$.
+6. On remplace aussi « aller à x : 0 y : 0 » par « aller à x : −200 y : −170 ». Montrer que la figure tient alors sur la scène.
 
-    ● **Étape 1 :** $\displaystyle x^2 \geqslant 0$, donc $\displaystyle 2x^2 - 3 \geqslant -3$ ; et $\displaystyle x$ et $\displaystyle -x$ ont le même carré.
-    $\\$
+Étapes:
 
-    ● **Résultat :** Le minimum est $\displaystyle -3$ (pour $\displaystyle x = 0$) ; les valeurs de $\displaystyle y$ sont symétriques : $\displaystyle x$ et $\displaystyle -x$ donnent le même $\displaystyle y$.
-    $\\$
+<!-- optitab:1 -->
+## Question 1 : Les côtés des carrés
 
-    ● 💡 **À retenir :** Un programme peut construire un tableau de valeurs, comme un tableur, pour étudier une expression.
-    $\\$
+::: methode
+À chaque appel « carré longueur », le paramètre côté reçoit la valeur **actuelle** de la variable longueur. Après l'appel, longueur augmente de $30$.
+:::
 
-**Question 6 : Un pas de 0,5**
+::: etape Tableau d'exécution
+| Tour | Côté du carré tracé | longueur à la fin du tour |
+|---|---|---|
+| 1 | $20$ | $50$ |
+| 2 | $50$ | $80$ |
+| 3 | $80$ | $110$ |
+| 4 | $110$ | $140$ |
+:::
 
-    ● **Étape 1 :** De $\displaystyle -3$ à $\displaystyle 3$ par pas de $\displaystyle 0{,}5$ : $\displaystyle \frac{3 - (-3)}{0{,}5} + 1 = 13$ valeurs.
-    $\\$
+::: resultat
+Les carrés ont pour côtés $20$, $50$, $80$ et $110$ ; à la fin, longueur vaut $140$.
+:::
 
-    ● **Résultat :** On remplace « ajouter $\displaystyle 1$ à [x] » par « ajouter $\displaystyle 0{,}5$ à [x] » et « répéter $\displaystyle 7$ fois » par « répéter $\displaystyle 13$ fois ».
+## Question 2 : Le bon dessin
+
+::: etape
+Le bloc « carré » ramène le lutin à son point de départ, dans la même orientation ($4 \times 90^\circ = 360^\circ$). Entre deux appels, le lutin ne se déplace pas : tous les carrés partent du même coin $(0\ ;\ 0)$, et ils grandissent.
+:::
+
+::: etape On élimine
+- Dessin A : carrés tous de la même taille et séparés : faux.
+- Dessin C : carrés séparés ; il faudrait déplacer le lutin entre deux carrés : faux.
+:::
+
+[IMAGE_3]
+
+::: resultat
+C'est le dessin B : quatre carrés emboîtés de sommet commun $(0\ ;\ 0)$.
+:::
+
+## Question 3 : La longueur tracée
+
+::: etape
+Chaque carré a $4$ côtés :
+$$
+\begin{aligned}
+& 4 \times (20 + 50 + 80 + 110) \\
+&= 4 \times 260 \\
+&= 1\,040
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le stylo trace $1\,040$ pas.
+:::
+
+## Question 4 : Le côté du n-ième carré
+
+::: etape
+Le premier carré a pour côté $20$, et chaque carré a $30$ de plus que le précédent : le $n$-ième a pour côté
+$$
+\begin{aligned}
+& 20 + 30 \times (n - 1) \\
+&= 20 + 30n - 30 \\
+&= 30n - 10
+\end{aligned}
+$$
+:::
+
+::: etape Vérification
+$n = 4$ : $30 \times 4 - 10 = 110$.
+:::
+
+::: resultat
+Le côté du $n$-ième carré est $30n - 10$.
+:::
+
+## Question 5 : Avec 7 carrés
+
+::: etape
+Le plus grand est le $7$e : $30 \times 7 - 10 = 200$. Partant de $(0\ ;\ 0)$ vers la droite, il monte jusqu'à $y = 200$.
+:::
+
+::: resultat
+Le plus grand carré a un côté de $200$ ; il ne tient pas sur la scène car $200 > 180$ : son côté supérieur sort par le haut.
+:::
+
+## Question 6 : Un nouveau point de départ
+
+::: etape Les coordonnées extrêmes
+Le plus grand carré part de $(-200\ ;\ -170)$ et s'étend de $200$ vers la droite et vers le haut :
+- x va de $-200$ à $-200 + 200 = 0$, compris entre $-240$ et $240$ ;
+- y va de $-170$ à $-170 + 200 = 30$, compris entre $-180$ et $180$.
+:::
+
+[IMAGE_4]
+
+[IMAGE_5]
+
+::: resultat
+Avec le script modifié (en vert), les $7$ carrés tiennent sur la scène : le coin opposé du plus grand est en $(0\ ;\ 30)$.
+:::
+
+::: attention Erreur fréquente
+Confondre le **paramètre** côté du bloc personnalisé et la **variable** longueur du script principal : à chaque appel, côté reçoit la valeur que longueur a à ce moment-là.
+:::
 
 Solution:
-1. $\displaystyle 7$ ; de $\displaystyle -3$ à $\displaystyle 3$
-$\\$
-2. $\displaystyle y = 2x^2 - 3$
-$\\$
-3. $\displaystyle 15$ ; $\displaystyle -3$ ; $\displaystyle 5$
-$\\$
-4. $\displaystyle 15$, $\displaystyle 5$, $\displaystyle -1$, $\displaystyle -3$, $\displaystyle -1$, $\displaystyle 5$, $\displaystyle 15$
-$\\$
-5. $\displaystyle -3$ ; $\displaystyle y(-x) = y(x)$
-$\\$
-6. Ajouter $\displaystyle 0{,}5$ ; répéter $\displaystyle 13$ fois
+<!-- optitab:1 -->
+1. $20$, $50$, $80$, $110$ ; longueur $= 140$
+2. Le dessin B
+3. $1\,040$ pas
+4. $30n - 10$
+5. $200$ ; non, car $200 > 180$
+6. x de $-200$ à $0$, y de $-170$ à $30$ : la figure tient
 
 ===
 
-=== Problème - Programmation - 7. La somme de deux dés
+=== Type brevet - Un programme de calcul à deux lutins
 Id: 3733
 Difficulté: hard
-Image: prog_4e_p7_script.png,prog_4e_p7_tableau.png
+Image: v1_n290_ex3733_1_ex3733_scripts.png,v1_n290_ex3733_2_ex3733_simple.png
 
-Énoncé: On lance deux dés équilibrés et on s'intéresse à la somme des deux faces. Ce programme simule $\displaystyle 1\,000$ lancers.
+Énoncé: <!-- optitab:1 -->
+Le Chat et le Chien réalisent ensemble un programme de calcul. Les variables x et r sont communes aux deux lutins ; « $\ast$ » signifie « multiplié par ».
+
 [IMAGE_1]
-$\\$
-**Question 1 : Quelles sont les sommes possibles ?**
-$\\$
-**Question 2 : Pourquoi ne peut-on pas remplacer la somme des deux tirages par « nombre aléatoire entre $\displaystyle 2$ et $\displaystyle 12$ » ?**
-$\\$
-**Question 3 : Avec un tableau à double entrée, calculer la probabilité d'obtenir une somme de $\displaystyle 7$.**
-$\\$
-**Question 4 : Quelle est la probabilité d'obtenir une somme de $\displaystyle 2$ ? De $\displaystyle 12$ ?**
-$\\$
-**Question 5 : Environ combien de fois la somme $\displaystyle 7$ devrait-elle apparaître en $\displaystyle 1\,000$ lancers ?**
-$\\$
-**Question 6 : Une exécution affiche $\displaystyle 0{,}158$. Est-ce compatible avec le calcul ? Comment obtenir une estimation plus précise ?**
+
+1. On choisit $3$. Présenter un tableau d'exécution et donner le nombre dit par le Chat.
+2. Quel nombre le Chat dit-il si l'on choisit $-5$ ?
+3. Quelle conjecture peut-on faire sur le nombre dit par le Chat ? La tester avec $2{,}5$.
+4. Démontrer cette conjecture.
+5. Quel nombre faut-il choisir pour que le Chat dise $30$ ?
+6. On remplace « envoyer à tous calcule et attendre » par « envoyer à tous calcule ». Pourquoi le Chat risque-t-il alors de dire $7$ quand on choisit $3$ ?
 
 Étapes:
 
-**Question 1 : Les sommes possibles**
+<!-- optitab:1 -->
+## Question 1 : Avec 3
 
-    ● **Étape 1 :** Le minimum est $\displaystyle 1 + 1 = 2$, le maximum $\displaystyle 6 + 6 = 12$.
-    $\\$
+::: methode
+« envoyer à tous calcule et attendre » déclenche le script du Chien ; le Chat attend qu'il soit **terminé** avant de continuer.
+:::
 
-    ● **Résultat :** Tous les entiers de $\displaystyle 2$ à $\displaystyle 12$ ($\displaystyle 11$ sommes).
-    $\\$
+::: etape Tableau d'exécution
+| Lutin et bloc | x | r |
+|---|---|---|
+| Chat : mettre x à réponse | $3$ | — |
+| Chat : mettre r à x + 4 | $3$ | $7$ |
+| Chien : mettre r à r ∗ x | $3$ | $7 \times 3 = 21$ |
+| Chien : mettre r à r − x ∗ x | $3$ | $21 - 9 = 12$ |
+:::
 
-**Question 2 : Pourquoi deux tirages**
+::: resultat
+Le Chat dit $12$.
+:::
 
-    ● **Étape 1 :** « aléatoire entre $\displaystyle 2$ et $\displaystyle 12$ » rendrait les $\displaystyle 11$ sommes équiprobables ($\displaystyle \frac{1}{11}$ chacune).
-    $\\$
+## Question 2 : Avec −5
 
-    ● **Résultat :** Or les sommes ne sont pas équiprobables avec deux dés : $\displaystyle 7$ s'obtient de $\displaystyle 6$ façons, $\displaystyle 2$ d'une seule.
-    $\\$
+::: etape Tableau d'exécution
+| Lutin et bloc | r |
+|---|---|
+| Chat : mettre r à x + 4 | $-5 + 4 = -1$ |
+| Chien : mettre r à r ∗ x | $-1 \times (-5) = 5$ |
+| Chien : mettre r à r − x ∗ x | $5 - 25 = -20$ |
+:::
 
-    ● ⚠️ **Erreur fréquente :** Croire que toutes les sommes ont la même chance : il faut simuler chaque dé séparément.
-    $\\$
+::: resultat
+Le Chat dit $-20$.
+:::
 
-**Question 3 : La somme 7**
+## Question 3 : La conjecture
 
-    ● **Étape 1 :** Il y a $\displaystyle 6 \times 6 = 36$ issues équiprobables ; $\displaystyle 6$ donnent $\displaystyle 7$ : $\displaystyle (1 ; 6)$, $\displaystyle (2 ; 5)$, $\displaystyle (3 ; 4)$, $\displaystyle (4 ; 3)$, $\displaystyle (5 ; 2)$, $\displaystyle (6 ; 1)$.
-    $\\$
+::: etape
+$12 = 4 \times 3$ et $-20 = 4 \times (-5)$ : le résultat semble être le quadruple du nombre choisi.
+:::
 
-    ● **Résultat :** $\displaystyle P(7) = \frac{6}{36} = \frac{1}{6}$
-    $\\$
+::: etape Test avec $2{,}5$
+- Chat : $r = 2{,}5 + 4 = 6{,}5$ ;
+- Chien : $r = 6{,}5 \times 2{,}5 = 16{,}25$ ;
+- Chien : $r = 16{,}25 - 6{,}25 = 10$.
+
+Et $4 \times 2{,}5 = 10$ : la conjecture est vérifiée.
+:::
+
+::: resultat
+Conjecture : le Chat dit toujours $4$ fois le nombre choisi.
+:::
+
+## Question 4 : La démonstration
+
+::: methode
+On exécute le programme avec un nombre quelconque $x$, puis on développe et on réduit.
+:::
+
+::: etape Calcul littéral
+$$
+\begin{aligned}
+r &= (x + 4) \times x - x \times x \\
+&= x^2 + 4x - x^2 \\
+&= 4x
+\end{aligned}
+$$
+:::
 
 [IMAGE_2]
 
-**Question 4 : Les sommes 2 et 12**
+::: resultat
+Pour tout nombre $x$, le Chat dit $4x$ : la conjecture est démontrée. Le programme équivaut à un seul bloc « mettre r à 4 ∗ x » (en vert).
+:::
 
-    ● **Étape 1 :** Une seule issue pour chacune : $\displaystyle (1 ; 1)$ et $\displaystyle (6 ; 6)$.
-    $\\$
+::: attention Erreur fréquente
+Se contenter des essais : trois exemples ne démontrent rien, seul le calcul littéral prouve le résultat pour **tous** les nombres.
+:::
 
-    ● **Résultat :** $\displaystyle P(2) = P(12) = \frac{1}{36}$
-    $\\$
+## Question 5 : Pour obtenir 30
 
-**Question 5 : Le nombre attendu de 7**
+::: etape
+$4x = 30$, donc $x = \dfrac{30}{4} = 7{,}5$. Vérification : $4 \times 7{,}5 = 30$.
+:::
 
-    ● **Étape 1 :** $\displaystyle 1\,000 \times \frac{1}{6} \approx 166{,}7$
-    $\\$
+::: resultat
+Il faut choisir $7{,}5$.
+:::
 
-    ● **Résultat :** Environ $\displaystyle 167$ fois.
-    $\\$
+## Question 6 : Sans « et attendre »
 
-**Question 6 : Le résultat 0,158**
+::: etape
+Sans « et attendre », le Chat n'attend pas la fin du script du Chien : il peut exécuter « dire r » alors que r vaut encore $3 + 4 = 7$, avant les calculs du Chien.
+:::
 
-    ● **Étape 1 :** $\displaystyle 0{,}158$ est proche de $\displaystyle \frac{1}{6} \approx 0{,}167$ : l'écart est dû au hasard (fluctuation).
-    $\\$
+::: resultat
+Le Chat dirait la valeur de r **avant** les calculs du Chien, soit $7$ au lieu de $12$.
+:::
 
-    ● **Résultat :** Oui, c'est compatible ; pour une estimation plus précise, on augmente le nombre de lancers simulés.
-    $\\$
-
-    ● 💡 **À retenir :** Simulation (fréquence) et calcul (probabilité) se confirment l'un l'autre quand le nombre d'essais est grand.
+::: retenir
+« envoyer à tous … et attendre » garantit que les scripts déclenchés sont terminés avant que le script continue.
+:::
 
 Solution:
-1. De $\displaystyle 2$ à $\displaystyle 12$
-$\\$
-2. Les sommes ne sont pas équiprobables
-$\\$
-3. $\displaystyle \frac{1}{6}$
-$\\$
-4. $\displaystyle \frac{1}{36}$
-$\\$
-5. $\displaystyle \approx 167$
-$\\$
-6. Oui ; plus de lancers
+<!-- optitab:1 -->
+1. $12$
+2. $-20$
+3. Le résultat est $4$ fois le nombre choisi ; avec $2{,}5$ : $10$
+4. $(x + 4)x - x^2 = 4x$
+5. $7{,}5$
+6. Il dirait r avant les calculs du Chien, c'est-à-dire $7$
 
 ===

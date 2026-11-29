@@ -187,10 +187,11 @@ def dicho_beta(a_, b_, e):
 res, et = dicho_beta(1, 2, 0.01)
 verifie(res == (1.140625, 1.1484375), f"Q5 dichotomie(1, 2, 0.01) = {res}")
 verifie(len(et) == 7 and 1 / 2**6 > 0.01 >= 1 / 2**7, "Q5 7 étapes (1/2^6 ≈ 0,016 ; 1/2^7 ≈ 0,0078)")
-attendu = [(1, 2, 1.5, 0.98), (1, 1.5, 1.25, 0.24), (1, 1.25, 1.125, -0.045), (1.125, 1.25, 1.1875, 0.092),
-           (1.125, 1.1875, 1.15625, 0.022), (1.125, 1.15625, 1.140625, -0.012), (1.140625, 1.15625, 1.1484375, 0.0049)]
+attendu = [(1, 2, 1.5, 0.98), (1, 1.5, 1.25, 0.24), (1, 1.25, 1.125, -0.045), (1.125, 1.25, 1.1875, 0.091),
+           (1.125, 1.1875, 1.15625, 0.022), (1.125, 1.15625, 1.140625, -0.012), (1.140625, 1.15625, 1.1484375, 0.0048)]
 for (a1, b1, m1, fm1), (a2, b2, m2, fm2) in zip(et, attendu):
-    assert (a1, b1, m1) == (a2, b2, m2) and abs(fm1 - fm2) < 0.0051 * (1 if abs(fm2) > 0.01 else 0.2), (a1, b1, m1, fm1)
+    k = len(repr(fm2).split('.')[1])  # arrondi affiché = arrondi exact au même nombre de décimales
+    assert (a1, b1, m1) == (a2, b2, m2) and round(fm1, k) == fm2, (a1, b1, m1, fm1)
 verifie(True, "Q5 tableau des étapes (intervalles, milieux, signes et valeurs de f(m))")
 verifie(fe(1) < 0 and res[0] < float(r2) < res[1] and 1.14 < float(r2) < 1.15, f"Q5 β ≈ {float(r2):.6f} dans l'encadrement")
 verifie(abs(res[1] - res[0] - 0.0078125) < 1e-15, "Q5 amplitude finale 0,0078125")

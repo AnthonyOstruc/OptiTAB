@@ -1,0 +1,5 @@
+# 562 « Ombres, phases de la Lune et éclipses » (5e)
+
+Écrit de zéro le 2026-11-25, publié 13 h 58, activé 13 h 59. Cours 564 (9,2 k, 8 figures), fiche 502, 10 exos 7119–7128 (30 images), verif_562 : 377 contrôles (ombres par les tangentes d’une source ponctuelle ; longueur d’ombre H / tan h ; phases dessinées depuis l’angle Soleil-Terre-Lune, côté éclairé vérifié ; cônes d’ombre des éclipses calculés ; cycle de 29,5 jours ; énoncés sans ombre, sans cône ni nom de phase), MathJax 54 formules, 0 erreur ; corrigé moyen 3 172 caractères, 125 étapes, 50 erreurs fréquentes.
+
+Rigueur : niveau 5e (ombre propre, portée, cône d’ombre ; taille selon la position de la source ; phases = moitié éclairée vue sous différents angles, jamais l’ombre de la Terre ; éclipses de Soleil à la nouvelle lune et de Lune à la pleine lune ; orbite inclinée) ; cycle des phases de 29,5 jours expliqué par rapport aux 27 jours du chapitre 555 ; tailles et distances non respectées signalées ; lunettes spéciales pour éclipse.

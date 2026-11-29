@@ -7,6 +7,7 @@ Titre: Calcul vectoriel et produit scalaire
 - Démontrer une orthogonalité, calculer un angle ou une longueur.
 - Démontrer et utiliser la formule d’Al-Kashi et la formule de la médiane.
 - Déterminer l’ensemble des points $M$ tels que $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0$.
+- Exprimer les coordonnées d’un vecteur dans une base orthonormée à l’aide de produits scalaires.
 :::
 
 ::: prerequis
@@ -35,6 +36,8 @@ Pour deux vecteurs non nuls, le signe de $\vec{u} \cdot \vec{v}$ est celui du co
 - angle droit : $\vec{u} \cdot \vec{v} = 0$ ;
 - angle obtus : $\vec{u} \cdot \vec{v} \lt 0$.
 :::
+
+[IMAGE_5]
 
 ::: exemple Triangle équilatéral
 $ABC$ est un triangle équilatéral de côté $4$, donc $\widehat{BAC} = 60°$ :
@@ -165,7 +168,8 @@ Avec $\|\vec{u}\|^2 = x^2 + y^2$ (Pythagore, repère orthonormé) et la polarisa
 $$
 \begin{aligned}
 \vec{u} \cdot \vec{v} &= \frac{1}{2}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right) \\
-&= \frac{1}{2}\left((x + x')^2 + (y + y')^2 - x^2 - y^2 - x'^2 - y'^2\right) \\
+&= \frac{1}{2}\Big((x + x')^2 + (y + y')^2 \\
+&\quad - x^2 - y^2 - x'^2 - y'^2\Big) \\
 &= \frac{1}{2}\left(2xx' + 2yy'\right) \\
 &= xx' + yy'
 \end{aligned}
@@ -175,6 +179,8 @@ $$
 ::: exemple Orthogonalité
 $\vec{u}\,(2\,;-1)$ et $\vec{v}\,(3\,;6)$ : $\vec{u} \cdot \vec{v} = 2 \times 3 + (-1) \times 6 = 0$. Les vecteurs sont orthogonaux.
 :::
+
+[IMAGE_6]
 
 ::: methode Calculer un angle
 1. Calculer $\vec{u} \cdot \vec{v}$ avec les coordonnées, puis $\|\vec{u}\|$ et $\|\vec{v}\|$.
@@ -200,6 +206,18 @@ La formule $xx' + yy'$ n’est valable que dans un repère **orthonormé**.
 - Figure avec des angles droits (carré, rectangle, hauteur) : projection orthogonale.
 - Trois longueurs connues : $\frac{1}{2}\left(AB^2 + AC^2 - BC^2\right)$.
 - Figure décomposable (Chasles) : bilinéarité.
+:::
+
+::: propriete Coordonnées et produit scalaire
+Si $(\vec{i}, \vec{j})$ est une base orthonormée et $\vec{u} = x\vec{i} + y\vec{j}$, alors
+
+$$x = \vec{u} \cdot \vec{i} \qquad y = \vec{u} \cdot \vec{j}$$
+
+En effet, par bilinéarité, $\vec{u} \cdot \vec{i} = x\,\vec{i} \cdot \vec{i} + y\,\vec{j} \cdot \vec{i} = x \times 1 + y \times 0 = x$. Les coordonnées d’un vecteur dans une base orthonormée se calculent donc par des produits scalaires.
+:::
+
+::: exemple Coordonnées par produits scalaires
+Si $\vec{u} \cdot \vec{i} = -2$ et $\vec{u} \cdot \vec{j} = 5$, alors $\vec{u} = -2\vec{i} + 5\vec{j}$, $\|\vec{u}\| = \sqrt{4 + 25} = \sqrt{29}$ et $\vec{u} \cdot (\vec{i} - \vec{j}) = -2 - 5 = -7$.
 :::
 
 ## V. Applications au triangle et au cercle
@@ -312,6 +330,23 @@ car les longueurs sont positives. C’est exactement le cercle de centre $I$ et 
 $AB = 6$ et $\overrightarrow{MA} \cdot \overrightarrow{MB} = 7$ : $MI^2 = 7 + 9 = 16$, donc $M$ décrit le cercle de centre $I$ et de rayon $4$.
 :::
 
+## VI. Automatismes et erreurs fréquentes
+
+::: methode Les automatismes de l’épreuve anticipée
+- Calculer $\vec{u} \cdot \vec{v} = xx' + yy'$ et une norme $\sqrt{x^2 + y^2}$ ; trouver le paramètre qui rend deux vecteurs orthogonaux.
+- Passer des normes et de l’angle au produit scalaire, et inversement : $\cos(\vec{u}, \vec{v}) = \dfrac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \times \|\vec{v}\|}$.
+- Projeter sur une figure simple (carré, rectangle, triangle équilatéral) : $\overrightarrow{AB} \cdot \overrightarrow{AC} = \pm AB \times AH$.
+- Développer $\|\vec{u} \pm \vec{v}\|^2$ ; lire les coordonnées $x = \vec{u} \cdot \vec{i}$ et $y = \vec{u} \cdot \vec{j}$ dans une base orthonormée.
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « $\vec{u} \cdot \vec{v}$ est un vecteur » : **faux** ; c’est un nombre réel.
+- « $\|\vec{u} + \vec{v}\| = \|\vec{u}\| + \|\vec{v}\|$ » : **faux** en général ; on développe $\|\vec{u} + \vec{v}\|^2$.
+- « Si $\vec{u} \cdot \vec{v} \lt 0$, l’angle $(\vec{u}, \vec{v})$ est obtus » : **vrai**.
+- « $\overrightarrow{AB} \cdot \overrightarrow{AB} = AB^2$ » : **vrai**.
+- « $\overrightarrow{AB} \cdot \overrightarrow{CD} = AB \times CD$ » : **faux** en général ; c’est vrai seulement si les deux vecteurs sont colinéaires et de même sens.
+:::
+
 ::: retenir
 - $\vec{u} \cdot \vec{v} = \|\vec{u}\|\|\vec{v}\|\cos(\vec{u}, \vec{v}) = xx' + yy'$ (repère orthonormé).
 - Projection : $\overrightarrow{AB} \cdot \overrightarrow{AC} = \overrightarrow{AB} \cdot \overrightarrow{AH}$, soit $\pm AB \times AH$.
@@ -320,4 +355,7 @@ $AB = 6$ et $\overrightarrow{MA} \cdot \overrightarrow{MB} = 7$ : $MI^2 = 7 + 9 
 - Al-Kashi : $a^2 = b^2 + c^2 - 2bc\cos\widehat{A}$.
 - Médiane : $\overrightarrow{MA} \cdot \overrightarrow{MB} = MI^2 - \frac{AB^2}{4}$ et $MA^2 + MB^2 = 2MI^2 + \frac{AB^2}{2}$.
 - $\overrightarrow{MA} \cdot \overrightarrow{MB} = 0 \iff M$ appartient au cercle de diamètre $[AB]$.
+- Base orthonormée : $x = \vec{u} \cdot \vec{i}$ et $y = \vec{u} \cdot \vec{j}$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

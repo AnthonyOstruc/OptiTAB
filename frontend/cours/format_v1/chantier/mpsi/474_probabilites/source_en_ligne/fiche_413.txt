@@ -1,0 +1,134 @@
+Titre: Probabilités
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : univers, événements et variables aléatoires, règles de calcul, conditionnement (composées, totales, Bayes), lois usuelles, couples, indépendance, espérance, variance, covariance, inégalités de Markov et de Bienaymé-Tchebychev, loi faible des grands nombres. Programme de MPSI / MP2I (univers finis).
+:::
+
+## I. Modèle et règles de calcul
+
+1. **Univers** $\Omega$ fini ; **événement** : partie de $\Omega$ ; **variable aléatoire** : application $X : \Omega \to E$, et $(X \in A) = \{\omega \mid X(\omega) \in A\}$.
+2. **Système complet** : événements deux à deux incompatibles, de réunion $\Omega$.
+3. **Probabilité** : $P(\Omega) = 1$ et $P(A \cup B) = P(A) + P(B)$ si $A \cap B = \varnothing$. Elle est déterminée par les $P(\{\omega\})$, réels positifs de somme $1$.
+4. **Probabilité uniforme** : $P(A) = \dfrac{|A|}{|\Omega|}$.
+
+::: formule Règles de calcul
+$$P\big(\overline{A}\big) = 1 - P(A)$$
+$$P(A \setminus B) = P(A) - P(A \cap B)$$
+$$
+\begin{aligned}
+P(A \cup B) &= P(A) + P(B) \\
+&\quad - P(A \cap B)
+\end{aligned}
+$$
+$$A \subset B \implies P(A) \le P(B)$$
+:::
+
+La formule du crible (trois événements ou plus) est hors programme.
+
+## II. Conditionnement
+
+::: formule Probabilité conditionnelle ($P(B) \gt 0$)
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+:::
+
+1. $P_B : A \mapsto P(A \mid B)$ est une probabilité. Convention : $P(A \mid B)\,P(B) = 0$ si $P(B) = 0$.
+2. **Composées** :
+   $$
+   \begin{aligned}
+   &P(A_1 \cap A_2 \cap A_3) \\
+   &= P(A_1)\,P(A_2 \mid A_1)\,P(A_3 \mid A_1 \cap A_2).
+   \end{aligned}
+   $$
+3. **Totales** : si $(A_i)$ est un système complet, $P(B) = \displaystyle\sum_{i} P(B \mid A_i)\,P(A_i)$.
+4. **Bayes** : $P(A_j \mid B) = \dfrac{P(B \mid A_j)\,P(A_j)}{\sum_i P(B \mid A_i)\,P(A_i)}$.
+
+[IMAGE_1]
+
+## III. Lois
+
+| Loi | $P(X = k)$ | $\mathrm{E}(X)$ ; $\mathrm{V}(X)$ |
+|---|---|---|
+| $\mathcal{U}(E)$ | $\dfrac{1}{\lvert E\rvert}$ pour $k \in E$ | — |
+| $\mathcal{B}(p)$ | $P(X = 1) = p$ | $p$ ; $p(1 - p)$ |
+| $\mathcal{B}(n, p)$ | $\dbinom{n}{k} p^k (1 - p)^{n - k}$ | $np$ ; $np(1 - p)$ |
+
+1. La **loi** de $X$ : $X(\Omega)$ et les $P(X = x)$. $X \sim Y$ : même loi ; alors $f(X) \sim f(Y)$.
+2. **Couple** : loi conjointe $P(X = x, Y = y)$ ; **marginales** : $P(X = x) = \sum_y P(X = x, Y = y)$. Les marginales ne déterminent pas la loi conjointe.
+3. **Loi conditionnelle** sachant $A$ : les $P(X = x \mid A)$.
+
+## IV. Indépendance
+
+1. $A$ et $B$ indépendants : $P(A \cap B) = P(A)\,P(B)$ ; alors $A$ et $\overline{B}$ aussi.
+2. Famille **mutuellement** indépendante : formule produit pour **toute** sous-famille. Deux à deux ne suffit pas.
+3. $X \perp\!\!\!\perp Y$ si et seulement si, pour tous $x$ et $y$, $P(X = x, Y = y)$ est égal au produit $P(X = x)\,P(Y = y)$.
+4. **Lemme des coalitions** : des fonctions de paquets disjoints de variables indépendantes sont indépendantes.
+5. $X_1, \dots, X_n$ indépendantes de loi $\mathcal{B}(p)$ : $X_1 + \cdots + X_n \sim \mathcal{B}(n, p)$ (nombre de succès).
+
+## V. Espérance, variance, covariance
+
+::: formule Espérance
+$$\mathrm{E}(X) = \sum_{x} x\,P(X = x)$$
+$$\mathrm{E}(X) = \sum_{\omega} X(\omega)\,P(\{\omega\})$$
+$$\mathrm{E}\big(f(X)\big) = \sum_{x} f(x)\,P(X = x)$$
+:::
+
+1. Linéaire (sans hypothèse d’indépendance), positive, croissante ; $|\mathrm{E}(X)| \le \mathrm{E}(|X|)$ ; $\mathrm{E}(\mathbf{1}_A) = P(A)$.
+2. Si $X \perp\!\!\!\perp Y$ : $\mathrm{E}(XY) = \mathrm{E}(X)\,\mathrm{E}(Y)$.
+
+::: formule Variance et covariance
+$$\mathrm{V}(X) = \mathrm{E}(X^2) - \mathrm{E}(X)^2$$
+$$\mathrm{V}(aX + b) = a^2\,\mathrm{V}(X)$$
+$$\operatorname{Cov}(X, Y) = \mathrm{E}(XY) - \mathrm{E}(X)\,\mathrm{E}(Y)$$
+$$
+\begin{aligned}
+\mathrm{V}(X + Y) &= \mathrm{V}(X) + \mathrm{V}(Y) \\
+&\quad + 2\operatorname{Cov}(X, Y)
+\end{aligned}
+$$
+:::
+
+1. $\sigma(X) = \sqrt{\mathrm{V}(X)}$ ; si $\sigma(X) \gt 0$, $\dfrac{X - \mathrm{E}(X)}{\sigma(X)}$ est centrée réduite.
+2. Indépendantes $\implies$ décorrélées ; la réciproque est fausse.
+3. Variables deux à deux décorrélées : les variances s’ajoutent.
+
+## VI. Inégalités et loi faible des grands nombres
+
+::: formule Inégalités
+$$P(X \ge a) \le \frac{\mathrm{E}(X)}{a} \quad (X \ge 0,\ a \gt 0)$$
+$$P\big(|X - \mathrm{E}(X)| \ge \varepsilon\big) \le \frac{\mathrm{V}(X)}{\varepsilon^2}$$
+:::
+
+**Loi faible des grands nombres** : si $X_1, \dots, X_n$ sont indépendantes, de même loi, d’espérance $m$ et de variance $\sigma^2$, et $M_n = \dfrac{X_1 + \cdots + X_n}{n}$, alors
+$$P\big(|M_n - m| \ge \varepsilon\big) \le \frac{\sigma^2}{n\,\varepsilon^2}.$$
+
+[IMAGE_2]
+
+## VII. Méthodes
+
+::: methode Les bons réflexes
+1. Nommer les variables aléatoires de l’expérience, puis écrire chaque événement sous la forme $(X \in A)$.
+2. Un chemin de l’arbre : **composées** ; plusieurs chemins vers un résultat : **totales** ; remonter du résultat à une étape antérieure : **Bayes**.
+3. « Au moins un » : passer au contraire, « aucun ».
+4. Compter quelque chose : somme d’indicatrices, puis linéarité de l’espérance.
+5. Indépendance : la **démontrer** (formule produit, lemme des coalitions) avant de multiplier.
+6. Variance d’une somme : variances, plus deux fois les covariances des paires.
+7. Probabilité d’un grand écart : Markov (variable positive) ou Bienaymé-Tchebychev.
+:::
+
+## VIII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Confondre $P(A \mid B)$ et $P(B \mid A)$.
+2. Confondre incompatibles et indépendants.
+3. Croire que l’indépendance deux à deux entraîne l’indépendance mutuelle.
+4. Écrire $\mathrm{E}(XY) = \mathrm{E}(X)\,\mathrm{E}(Y)$ ou $\mathrm{V}(X + Y) = \mathrm{V}(X) + \mathrm{V}(Y)$ sans indépendance (ou décorrélation).
+5. Croire qu’une covariance nulle entraîne l’indépendance.
+6. Écrire $\mathrm{E}\big(f(X)\big) = f\big(\mathrm{E}(X)\big)$.
+7. Supposer l’équiprobabilité sur un univers mal choisi.
+8. Appliquer la loi binomiale sans indépendance, ou l’inégalité de Markov à une variable non positive.
+:::
+
+::: remarque Réflexe
+Avant de calculer, j’écris le modèle : les variables, leurs lois, ce qui est indépendant. Puis je contrôle : des probabilités entre $0$ et $1$, des lois de somme $1$, une espérance dans l’intervalle des valeurs.
+:::

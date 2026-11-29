@@ -40,7 +40,18 @@
           <p v-else class="ab-note">L’abonnement donne accès à tout le programme de cette classe.</p>
         </div>
 
-        <div class="ab-champ">
+        <!-- Arrivée depuis la fiche d'un enfant : tout est déjà choisi -->
+        <div v-if="pourEnfant" class="ab-champ ab-pour">
+          <span class="ab-label">Abonnement offert à</span>
+          <p class="ab-pour__qui">
+            <GiftIcon aria-hidden="true" />
+            <span><strong>{{ pourEnfant.first_name }} {{ pourEnfant.last_name }}</strong><small>{{ pourEnfant.email }}</small></span>
+          </p>
+          <p class="ab-note">Vous payez, {{ pourEnfant.first_name }} reçoit l’accès. La facture est à votre nom ({{ userStore.email }}).</p>
+          <button type="button" class="ab-pour__autre" @click="oublierEnfant">Choisir quelqu’un d’autre</button>
+        </div>
+
+        <div v-else class="ab-champ">
           <label class="ab-switch">
             <input v-model="subscribeForChild" type="checkbox" />
             <span class="ab-switch__piste" aria-hidden="true"></span>
@@ -179,7 +190,7 @@
 import { onMounted, onUnmounted, ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { createCheckoutSession } from '@/api/subscriptions'
-import { checkEmailExists, createChildAccount } from '@/api/users'
+import { checkEmailExists, createChildAccount, fetchMyChildren } from '@/api/users'
 import DashboardLayout from '@/components/dashboard/DashboardLayout.vue'
 import PricingCards from '@/components/shared/PricingCards.vue'
 import Modal from '@/components/common/Modal.vue'
@@ -278,6 +289,31 @@ const validateBeneficiaryEmail = () => {
   }
   
   return true
+}
+
+// Parent venu de la fiche de son enfant (/billing?pour=<id>) : l'élève et sa
+// classe sont déjà choisis, il ne reste qu'à prendre une formule.
+const pourEnfant = ref(null)
+async function preparerPourEnfant() {
+  const id = Number(route.query.pour)
+  if (!id) return
+  try {
+    const res = await fetchMyChildren()
+    const enfant = (res?.data?.data?.children || []).find((c) => Number(c.id) === id)
+    if (!enfant?.email) return
+    pourEnfant.value = enfant
+    subscribeForChild.value = true
+    beneficiaryEmail.value = enfant.email
+    if (enfant.niveau_id && niveaux.value.some((n) => n.id === Number(enfant.niveau_id))) {
+      selectedNiveauId.value = Number(enfant.niveau_id)
+    }
+  } catch {
+    // La page reste utilisable : le parent peut saisir l'adresse lui-même.
+  }
+}
+function oublierEnfant() {
+  pourEnfant.value = null
+  subscribeForChild.value = false
 }
 
 // Réinitialiser l'email quand on désactive l'option
@@ -403,6 +439,7 @@ onMounted(async () => {
   try {
     await subscriptionStore.fetchStatus({ force: true }).catch(() => {})
     await loadNiveauxOptions()
+    await preparerPourEnfant()
   } catch (e) {
     console.error('Erreur lors du chargement:', e)
   }
@@ -671,6 +708,52 @@ async function handleCreateBeneficiaryAccount() {
 
 .ab-input.input-error {
   border-color: var(--es-red-700);
+}
+
+.ab-pour__qui {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--es-green-50);
+}
+
+.ab-pour__qui svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--es-green-700);
+}
+
+.ab-pour__qui span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ab-pour__qui strong {
+  font-size: 16px;
+  color: var(--es-ink);
+}
+
+.ab-pour__qui small {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--es-muted);
+  text-overflow: ellipsis;
+}
+
+.ab-pour__autre {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 14px var(--es-font);
+  color: var(--es-navy);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .ab-note,

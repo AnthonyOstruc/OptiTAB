@@ -1,3 +1,160 @@
+=== Découverte - Linéarité de l'espérance
+Id: 1284
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+::: rappel
+Pour toutes variables aléatoires $X$ et $Y$ et tous réels $a$ et $b$ : $E(X + Y) = E(X) + E(Y)$ et $E(aX + b) = aE(X) + b$.
+:::
+
+1. On lance deux dés équilibrés ; $X$ et $Y$ sont leurs résultats, avec $E(X) = E(Y) = 3{,}5$. Calculer l’espérance de la somme $S = X + Y$.
+2. On lance deux fois une pièce équilibrée. $X_1$ et $X_2$ valent $1$ si le lancer correspondant donne pile, $0$ sinon. Calculer l’espérance du nombre de piles $S = X_1 + X_2$.
+3. Une urne contient $5$ boules rouges et $3$ boules bleues. On tire $2$ boules avec remise ; $X_1$ (resp. $X_2$) vaut $1$ si la première (resp. la deuxième) boule est rouge, $0$ sinon. Calculer l’espérance du nombre de boules rouges $S = X_1 + X_2$.
+4. On lance un dé équilibré ; $X$ est le résultat. Calculer $E(3X + 2)$.
+5. Un jeu consiste à lancer deux dés : on gagne $10$ points si l’on obtient un double (deux résultats identiques), $2$ points sinon. La probabilité d’obtenir un double est $\frac{1}{6}$. Calculer l’espérance du gain $X$.
+
+Pour la question 4, la figure associe à chaque valeur de $X$ la valeur correspondante de $3X + 2$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Espérance de la somme de deux dés
+
+::: methode
+Linéarité de l’espérance : on additionne les espérances, sans chercher la loi de $S$.
+:::
+
+::: etape Calcul
+$$E(S) = E(X) + E(Y) = 3{,}5 + 3{,}5 = 7$$
+:::
+
+::: resultat
+$E(S) = 7$ : en moyenne, la somme de deux dés vaut $7$.
+:::
+
+::: attention Erreur fréquente
+Chercher d’abord la loi de $S$ : la linéarité donne directement $E(S) = E(X) + E(Y) = 3{,}5 + 3{,}5$.
+:::
+
+## Question 2 : Nombre de piles
+
+::: methode
+Chaque $X_i$ suit une loi de Bernoulli : son espérance est la probabilité de succès.
+:::
+
+::: etape Espérance de chaque lancer
+$E(X_1) = E(X_2) = \frac{1}{2}$.
+:::
+
+::: etape Linéarité
+$$E(S) = \frac{1}{2} + \frac{1}{2} = 1$$
+:::
+
+::: resultat
+$E(S) = 1$ : en moyenne, on obtient un pile sur deux lancers.
+:::
+
+::: attention Erreur fréquente
+Croire qu’il faut l’indépendance pour additionner des espérances : la linéarité de l’espérance est toujours vraie.
+:::
+
+## Question 3 : Nombre de boules rouges
+
+::: methode
+On calcule l’espérance de chaque tirage, puis on additionne.
+:::
+
+::: etape Espérance d’un tirage
+Il y a $5$ boules rouges sur $8$ : $P(X_1 = 1) = \frac{5}{8}$, donc $E(X_1) = \frac{5}{8}$. Avec remise, $E(X_2) = \frac{5}{8}$ aussi.
+:::
+
+::: etape Linéarité
+$$E(S) = \frac{5}{8} + \frac{5}{8} = \frac{10}{8} = \frac{5}{4}$$
+:::
+
+::: resultat
+$E(S) = \frac{5}{4} = 1{,}25$.
+:::
+
+::: attention Erreur fréquente
+Oublier un tirage : on écrit $S$ comme la somme des variables associées à chaque tirage, puis on additionne leurs espérances.
+:::
+
+## Question 4 : Espérance de $3X + 2$
+
+::: methode
+$E(aX + b) = aE(X) + b$, avec $E(X) = 3{,}5$ pour un dé équilibré.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+E(3X + 2) &= 3E(X) + 2 \\
+&= 3 \times 3{,}5 + 2 \\
+&= 12{,}5
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: retenir
+Toutes les valeurs de $X$ subissent la même transformation : multiplier par $3$, puis ajouter $2$. Leur moyenne aussi : $3{,}5$ devient $3 \times 3{,}5 + 2 = 12{,}5$ (en vert). C’est la linéarité de l’espérance.
+:::
+
+::: resultat
+$E(3X + 2) = 12{,}5$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $2$ avant de multiplier, ou oublier d’ajouter $2$ : on applique la transformation dans l’ordre, $E(3X + 2) = 3E(X) + 2$.
+:::
+
+## Question 5 : Espérance du gain
+
+::: methode
+On écrit le gain à l’aide d’une variable de Bernoulli, puis on utilise la linéarité.
+:::
+
+::: etape Modéliser
+Soit $D$ la variable qui vaut $1$ si l’on obtient un double et $0$ sinon : $D$ suit la loi de Bernoulli de paramètre $\frac{1}{6}$. Le gain s’écrit
+$$X = 10D + 2(1 - D) = 8D + 2.$$
+:::
+
+::: etape Linéarité
+$$
+\begin{aligned}
+E(X) &= 8E(D) + 2 \\
+&= 8 \times \frac{1}{6} + 2 \\
+&= \frac{10}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(X) = \frac{10}{3} \approx 3{,}33$ points.
+:::
+
+::: attention Erreur fréquente
+Oublier les valeurs négatives : chaque valeur du gain, positive ou négative, est multipliée par sa probabilité.
+:::
+
+::: retenir
+Vérification avec la définition : $E(X) = 10 \times \frac{1}{6} + 2 \times \frac{5}{6} = \frac{20}{6} = \frac{10}{3}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E(S) = 3{,}5 + 3{,}5 = 7$.
+2. $E(S) = \frac{1}{2} + \frac{1}{2} = 1$.
+3. $E(S) = \frac{5}{8} + \frac{5}{8} = \frac{5}{4}$.
+4. $E(3X + 2) = 3 \times 3{,}5 + 2 = 12{,}5$.
+5. $X = 8D + 2$ avec $D$ de Bernoulli de paramètre $\frac{1}{6}$ : $E(X) = \frac{10}{3} \approx 3{,}33$ points.
+
+===
+
 === Découverte - Variance d'une somme de variables indépendantes
 Id: 1285
 Difficulté: easy
@@ -44,7 +201,7 @@ $$\sigma(S) = \sqrt{\frac{35}{6}} \approx 2{,}42$$
 $V(S) = \frac{35}{6}$ et $\sigma(S) \approx 2{,}42$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 On n’ajoute pas les écarts types : $\sigma(X) + \sigma(Y) = 2\sqrt{\frac{35}{12}} \approx 3{,}42$, ce qui est différent de $\sigma(S)$.
 :::
 
@@ -82,6 +239,10 @@ $$
 $V(S) = \frac{1}{2}$.
 :::
 
+::: attention Erreur fréquente
+Confondre $V(2X)$ et $V(X_1 + X_2)$ : deux lancers indépendants donnent $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$, alors que $V(2X) = 4V(X) = 1$.
+:::
+
 ## Question 3 : Nombre de boules rouges
 
 ::: methode
@@ -102,6 +263,10 @@ $$V(S) = \frac{6}{25} + \frac{6}{25} = \frac{12}{25}$$
 $V(S) = \frac{12}{25} = 0{,}48$.
 :::
 
+::: attention Erreur fréquente
+Ajouter les variances sans vérifier l’indépendance : ici, les tirages sont faits avec remise, donc indépendants.
+:::
+
 ## Question 4 : Variance de $3X$
 
 ::: methode
@@ -116,7 +281,7 @@ $$V(3X) = 3^2 \times \frac{35}{12} = \frac{315}{12} = \frac{105}{4}$$
 $V(3X) = \frac{105}{4} = 26{,}25$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 $3X$ (le triple d’un seul lancer) n’est pas la somme de trois lancers indépendants : $V(X_1 + X_2 + X_3) = 3 \times \frac{35}{12}$, alors que $V(3X) = 9 \times \frac{35}{12}$.
 :::
 
@@ -144,6 +309,14 @@ $$
 Si $X$ suit la loi de Bernoulli de paramètre $p$, alors $V(X) = p(1 - p)$.
 :::
 
+::: attention Erreur fréquente
+Oublier les carrés : la variance est la moyenne des carrés des écarts, $(1 - p)(0 - p)^2 + p(1 - p)^2 = p(1 - p)$.
+:::
+
+::: retenir
+$V(X + Y) = V(X) + V(Y)$ si $X$ et $Y$ sont indépendantes ; $V(aX) = a^2V(X)$. On n’ajoute jamais les écarts types.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $V(S) = \frac{35}{6}$ et $\sigma(S) \approx 2{,}42$.
@@ -154,467 +327,370 @@ Solution:
 
 ===
 
-=== Découverte - Linéarité de l'espérance
-Id: 1284
+=== Découverte - Transformation affine d'une variable aléatoire
+Id: 5245
 Difficulté: easy
 
 Énoncé:
 <!-- optitab:1 -->
-::: rappel
-Pour toutes variables aléatoires $X$ et $Y$ et tous réels $a$ et $b$ : $E(X + Y) = E(X) + E(Y)$ et $E(aX + b) = aE(X) + b$.
-:::
+Un forain propose un jeu de fléchettes. Le nombre de points $X$ obtenu par un joueur suit la loi suivante.
 
-1. On lance deux dés équilibrés ; $X$ et $Y$ sont leurs résultats, avec $E(X) = E(Y) = 3{,}5$. Calculer l’espérance de la somme $S = X + Y$.
-2. On lance deux fois une pièce équilibrée. $X_1$ et $X_2$ valent $1$ si le lancer correspondant donne pile, $0$ sinon. Calculer l’espérance du nombre de piles $S = X_1 + X_2$.
-3. Une urne contient $5$ boules rouges et $3$ boules bleues. On tire $2$ boules avec remise ; $X_1$ (resp. $X_2$) vaut $1$ si la première (resp. la deuxième) boule est rouge, $0$ sinon. Calculer l’espérance du nombre de boules rouges $S = X_1 + X_2$.
-4. On lance un dé équilibré ; $X$ est le résultat. Calculer $E(3X + 2)$.
-5. Un jeu consiste à lancer deux dés : on gagne $10$ points si l’on obtient un double (deux résultats identiques), $2$ points sinon. La probabilité d’obtenir un double est $\frac{1}{6}$. Calculer l’espérance du gain $X$.
-
-Pour la question 4, la figure associe à chaque valeur de $X$ la valeur correspondante de $3X + 2$.
+| $x$ | $P(X = x)$ |
+|---|---|
+| $0$ | $0{,}4$ |
+| $1$ | $0{,}3$ |
+| $2$ | $0{,}2$ |
+| $4$ | $0{,}1$ |
 
 [IMAGE_1]
 
+Le joueur mise $1$ euro et le forain lui verse $2$ euros par point obtenu. Le gain net du joueur, en euros, est donc $Y = 2X - 1$.
+
+1. Calculer l’espérance $E(X)$.
+2. Calculer la variance $V(X)$ à l’aide de la définition.
+3. En déduire $E(Y)$, $V(Y)$ et l’écart type $\sigma(Y)$, arrondi au centième.
+4. Écrire la loi de $Y$ et retrouver la valeur de $E(Y)$.
+5. Le forain verse toujours $2$ euros par point, mais fixe une autre mise $c$ (en euros) : le gain net devient $Y = 2X - c$. Quelle mise rend le jeu équitable, c’est-à-dire telle que $E(Y) = 0$ ?
+
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Espérance de la somme de deux dés
+## Question 1 : Espérance de $X$
 
 ::: methode
-Linéarité de l’espérance : on additionne les espérances, sans chercher la loi de $S$.
-:::
-
-::: etape Calcul
-$$E(S) = E(X) + E(Y) = 3{,}5 + 3{,}5 = 7$$
-:::
-
-::: resultat
-$E(S) = 7$ : en moyenne, la somme de deux dés vaut $7$.
-:::
-
-## Question 2 : Nombre de piles
-
-::: methode
-Chaque $X_i$ suit une loi de Bernoulli : son espérance est la probabilité de succès.
-:::
-
-::: etape Espérance de chaque lancer
-$E(X_1) = E(X_2) = \frac{1}{2}$.
-:::
-
-::: etape Linéarité
-$$E(S) = \frac{1}{2} + \frac{1}{2} = 1$$
-:::
-
-::: resultat
-$E(S) = 1$ : en moyenne, on obtient un pile sur deux lancers.
-:::
-
-## Question 3 : Nombre de boules rouges
-
-::: methode
-On calcule l’espérance de chaque tirage, puis on additionne.
-:::
-
-::: etape Espérance d’un tirage
-Il y a $5$ boules rouges sur $8$ : $P(X_1 = 1) = \frac{5}{8}$, donc $E(X_1) = \frac{5}{8}$. Avec remise, $E(X_2) = \frac{5}{8}$ aussi.
-:::
-
-::: etape Linéarité
-$$E(S) = \frac{5}{8} + \frac{5}{8} = \frac{10}{8} = \frac{5}{4}$$
-:::
-
-::: resultat
-$E(S) = \frac{5}{4} = 1{,}25$.
-:::
-
-## Question 4 : Espérance de $3X + 2$
-
-::: methode
-$E(aX + b) = aE(X) + b$, avec $E(X) = 3{,}5$ pour un dé équilibré.
+On additionne les valeurs de $X$ pondérées par leurs probabilités.
 :::
 
 ::: etape Calcul
 $$
 \begin{aligned}
-E(3X + 2) &= 3E(X) + 2 \\
-&= 3 \times 3{,}5 + 2 \\
-&= 12{,}5
+E(X) &= 0 \times 0{,}4 + 1 \times 0{,}3 \\
+&\quad + 2 \times 0{,}2 + 4 \times 0{,}1 \\
+&= 0 + 0{,}3 + 0{,}4 + 0{,}4 \\
+&= 1{,}1
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(X) = 1{,}1$ point.
+:::
+
+::: attention Erreur fréquente
+Oublier une valeur de $X$ : on multiplie chaque gain par sa probabilité, sans en omettre aucun.
+:::
+
+## Question 2 : Variance de $X$
+
+::: methode
+$V(X)$ est la moyenne, pondérée par les probabilités, des carrés des écarts à l’espérance $1{,}1$.
+:::
+
+::: etape Écarts à l’espérance
+| $x$ | $x - 1{,}1$ | $(x - 1{,}1)^2$ |
+|---|---|---|
+| $0$ | $-1{,}1$ | $1{,}21$ |
+| $1$ | $-0{,}1$ | $0{,}01$ |
+| $2$ | $0{,}9$ | $0{,}81$ |
+| $4$ | $2{,}9$ | $8{,}41$ |
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+V(X) &= 0{,}4 \times 1{,}21 + 0{,}3 \times 0{,}01 \\
+&\quad + 0{,}2 \times 0{,}81 + 0{,}1 \times 8{,}41 \\
+&= 0{,}484 + 0{,}003 + 0{,}162 + 0{,}841 \\
+&= 1{,}49
+\end{aligned}
+$$
+:::
+
+::: resultat
+$V(X) = 1{,}49$.
+:::
+
+::: attention Erreur fréquente
+Oublier de mettre au carré : $V(X)$ est la moyenne des carrés des écarts $\big(x_i - E(X)\big)^2$.
+:::
+
+## Question 3 : Espérance et variance de $Y = 2X - 1$
+
+::: methode
+$E(aX + b) = aE(X) + b$ et $V(aX + b) = a^2V(X)$, ici avec $a = 2$ et $b = -1$.
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(Y) &= 2E(X) - 1 \\
+&= 2 \times 1{,}1 - 1 = 1{,}2
+\end{aligned}
+$$
+:::
+
+::: etape Variance et écart type
+$$
+\begin{aligned}
+V(Y) &= 2^2 \times V(X) \\
+&= 4 \times 1{,}49 = 5{,}96 \\
+\sigma(Y) &= \sqrt{5{,}96} \approx 2{,}44
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(Y) = 1{,}2$, $V(Y) = 5{,}96$ et $\sigma(Y) \approx 2{,}44$.
+:::
+
+::: attention Erreur fréquente
+Écrire $V(2X - 1) = 2V(X) - 1$ : la constante disparaît et le coefficient sort au carré, $V(2X - 1) = 4V(X)$.
+:::
+
+::: remarque
+La constante $-1$ décale toutes les valeurs sans changer leur dispersion : elle disparaît de la variance. Le coefficient $2$, lui, sort **au carré** : $V(Y) = 4V(X)$, et non $2V(X) - 1$.
+:::
+
+## Question 4 : Vérification avec la loi de $Y$
+
+::: methode
+On transforme chaque valeur de $X$ par $x \mapsto 2x - 1$ ; les probabilités ne changent pas.
+:::
+
+::: etape Loi de $Y$
+| $y = 2x - 1$ | $P(Y = y)$ |
+|---|---|
+| $-1$ | $0{,}4$ |
+| $1$ | $0{,}3$ |
+| $3$ | $0{,}2$ |
+| $7$ | $0{,}1$ |
+:::
+
+::: etape Espérance par la définition
+$$
+\begin{aligned}
+E(Y) &= -1 \times 0{,}4 + 1 \times 0{,}3 \\
+&\quad + 3 \times 0{,}2 + 7 \times 0{,}1 \\
+&= -0{,}4 + 0{,}3 + 0{,}6 + 0{,}7 \\
+&= 1{,}2
 \end{aligned}
 $$
 :::
 
 [IMAGE_2]
 
-::: retenir
-Toutes les valeurs de $X$ subissent la même transformation : multiplier par $3$, puis ajouter $2$. Leur moyenne aussi : $3{,}5$ devient $3 \times 3{,}5 + 2 = 12{,}5$ (en vert). C’est la linéarité de l’espérance.
-:::
-
 ::: resultat
-$E(3X + 2) = 12{,}5$.
+On retrouve $E(Y) = 1{,}2$ : en moyenne, le joueur gagne $1{,}20$ euro par partie. Le jeu lui est favorable.
 :::
 
-## Question 5 : Espérance du gain
+::: attention Erreur fréquente
+Oublier de transformer les valeurs : chaque valeur $x$ de $X$ devient $2x - 1$, avec la même probabilité.
+:::
+
+::: retenir
+Toute la loi subit la même transformation (en vert sur la figure) : la moyenne aussi, $1{,}1 \mapsto 2 \times 1{,}1 - 1 = 1{,}2$. Les écarts entre les valeurs sont multipliés par $2$, donc l’écart type aussi : $\sigma(Y) = 2\sigma(X)$.
+:::
+
+## Question 5 : Mise équitable
 
 ::: methode
-On écrit le gain à l’aide d’une variable de Bernoulli, puis on utilise la linéarité.
+On exprime $E(Y)$ en fonction de $c$ par linéarité, puis on résout $E(Y) = 0$.
 :::
 
-::: etape Modéliser
-Soit $D$ la variable qui vaut $1$ si l’on obtient un double et $0$ sinon : $D$ suit la loi de Bernoulli de paramètre $\frac{1}{6}$. Le gain s’écrit
-$$X = 10D + 2(1 - D) = 8D + 2.$$
-:::
-
-::: etape Linéarité
-$$
-\begin{aligned}
-E(X) &= 8E(D) + 2 \\
-&= 8 \times \frac{1}{6} + 2 \\
-&= \frac{10}{3}
-\end{aligned}
-$$
+::: etape Calcul
+$$E(Y) = 2E(X) - c = 2{,}2 - c$$
+donc $E(Y) = 0$ si et seulement si $c = 2{,}2$.
 :::
 
 ::: resultat
-$E(X) = \frac{10}{3} \approx 3{,}33$ points.
+Le jeu est équitable pour une mise de $2{,}20$ euros.
 :::
 
-::: retenir
-Vérification avec la définition : $E(X) = 10 \times \frac{1}{6} + 2 \times \frac{5}{6} = \frac{20}{6} = \frac{10}{3}$.
+::: attention Erreur fréquente
+Chercher une mise qui annule $E(X)$ : le jeu est équitable quand l’espérance du gain net, mise déduite, est nulle.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $E(S) = 3{,}5 + 3{,}5 = 7$.
-2. $E(S) = \frac{1}{2} + \frac{1}{2} = 1$.
-3. $E(S) = \frac{5}{8} + \frac{5}{8} = \frac{5}{4}$.
-4. $E(3X + 2) = 3 \times 3{,}5 + 2 = 12{,}5$.
-5. $X = 8D + 2$ avec $D$ de Bernoulli de paramètre $\frac{1}{6}$ : $E(X) = \frac{10}{3} \approx 3{,}33$ points.
+1. $E(X) = 1{,}1$.
+2. $V(X) = 0{,}484 + 0{,}003 + 0{,}162 + 0{,}841$, soit $1{,}49$.
+3. $E(Y) = 1{,}2$, $V(Y) = 4 \times 1{,}49 = 5{,}96$ et $\sigma(Y) \approx 2{,}44$.
+4. $Y$ prend les valeurs $-1$, $1$, $3$, $7$ avec les probabilités $0{,}4$ ; $0{,}3$ ; $0{,}2$ ; $0{,}1$, et $E(Y) = 1{,}2$.
+5. $E(Y) = 2{,}2 - c = 0$ pour $c = 2{,}2$ : mise de $2{,}20$ euros.
 
 ===
 
-=== DS - Devoir surveillé complet
-Id: 1288
-Difficulté: hard
+=== Découverte - Loi binomiale et variables de Bernoulli
+Id: 5246
+Difficulté: easy
 
 Énoncé:
 <!-- optitab:1 -->
-Ce devoir couvre l’ensemble du chapitre sur les sommes de variables aléatoires.
-
-**Partie A : Linéarité de l’espérance**
-
-**A1.** On lance trois dés équilibrés indépendants, de résultats $X$, $Y$ et $Z$, avec $E(X) = E(Y) = E(Z) = 3{,}5$. Calculer l’espérance de $S = X + Y + Z$.
-
-**A2.** $X$ et $Y$ sont deux variables aléatoires telles que $E(X) = 4$ et $E(Y) = 6$. Calculer $E(2X + 3Y - 1)$.
-
-**A3.** On lance $4$ fois une pièce équilibrée. À chaque lancer, on gagne $3$ points si l’on obtient pile et on perd $1$ point sinon. Soit $G$ le gain total. Calculer $E(G)$.
-
-**Partie B : Additivité de la variance**
-
-**B1.** On lance deux dés équilibrés indépendants, de résultats $X$ et $Y$, avec $V(X) = V(Y) = \frac{35}{12}$. Calculer la variance de $S = X + Y$.
-
-**B2.** $X$ et $Y$ sont deux variables aléatoires **indépendantes** telles que $V(X) = 5$ et $V(Y) = 3$. Calculer $V(2X - Y + 1)$.
-
-**B3.** On lance $6$ fois une pièce équilibrée. Soit $X$ le nombre de piles. Calculer $V(X)$.
-
-**Partie C : Loi binomiale**
-
-**C1.** On répète $20$ fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p = 0{,}4$. Soit $X$ le nombre de succès.
-- a) Donner la loi de $X$.
-- b) Écrire $X$ comme une somme de variables de Bernoulli.
-- c) Calculer $E(X)$ et $V(X)$.
-
-**C2.** Dans une urne contenant $8$ boules dont $5$ rouges, on effectue $15$ tirages avec remise. Soit $X$ le nombre de boules rouges obtenues.
-- a) Donner la loi de $X$.
-- b) Calculer $E(X)$ et $\sigma(X)$.
-
-**Partie D : Échantillons et fréquences**
-
-**D1.** On lance $100$ fois un dé équilibré. Chaque lancer a pour espérance $3{,}5$ et pour variance $\frac{35}{12}$.
-- a) Soit $S_{100}$ la somme des résultats. Calculer $E(S_{100})$ et $\sigma(S_{100})$.
-- b) Soit $M_{100} = \frac{S_{100}}{100}$ la moyenne. Calculer $E(M_{100})$ et $\sigma(M_{100})$.
-
-**D2.** Dans une population, $45$ % des individus ont une caractéristique. On prélève au hasard, avec remise, un échantillon de $80$ individus. Soit $F$ la fréquence de la caractéristique dans l’échantillon.
-- a) Calculer $E(F)$ et $V(F)$.
-- b) Calculer les bornes de l’intervalle $[E(F) - 2\sigma(F)\,;E(F) + 2\sigma(F)]$, arrondies au millième.
-
-**Partie E : Synthèse**
-
-**E1.** Un système comporte $4$ composants qui fonctionnent indépendamment les uns des autres, chacun avec la probabilité $0{,}85$. Soit $N$ le nombre de composants qui fonctionnent.
-- a) Donner la loi de $N$ et calculer $E(N)$ et $V(N)$.
-- b) Le système fonctionne si au moins $3$ composants fonctionnent. Calculer la probabilité que le système fonctionne.
-
-Étapes:
-<!-- optitab:1 -->
-## Partie A : Linéarité de l’espérance
-
-## Question A1 : Somme de trois dés
-
-::: methode
-Linéarité de l’espérance.
-:::
-
-::: etape Calcul
-$$E(S) = E(X) + E(Y) + E(Z) = 3 \times 3{,}5 = 10{,}5$$
-:::
-
-::: resultat
-$E(S) = 10{,}5$.
-:::
-
-## Question A2 : Espérance de $2X + 3Y - 1$
-
-::: methode
-$E(aX + bY + c) = aE(X) + bE(Y) + c$, sans hypothèse d’indépendance.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-E(2X + 3Y - 1) &= 2E(X) + 3E(Y) - 1 \\
-&= 2 \times 4 + 3 \times 6 - 1 \\
-&= 25
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(2X + 3Y - 1) = 25$.
-:::
-
-## Question A3 : Gain total sur $4$ lancers
-
-::: methode
-On écrit $G$ comme la somme des gains $G_1$, $G_2$, $G_3$, $G_4$ des quatre lancers.
-:::
-
-::: etape Gain d’un lancer
-$G_i$ vaut $3$ avec la probabilité $\frac{1}{2}$ et $-1$ avec la probabilité $\frac{1}{2}$ :
-$$E(G_i) = 3 \times \frac{1}{2} + (-1) \times \frac{1}{2} = 1.$$
-:::
-
-::: etape Linéarité
-$$E(G) = E(G_1) + E(G_2) + E(G_3) + E(G_4) = 4 \times 1 = 4$$
-:::
-
-::: resultat
-$E(G) = 4$ points.
-:::
-
-## Partie B : Additivité de la variance
-
-## Question B1 : Somme de deux dés
-
-::: methode
-Les dés sont indépendants : les variances s’ajoutent.
-:::
-
-::: etape Calcul
-$$V(S) = \frac{35}{12} + \frac{35}{12} = \frac{35}{6}$$
-:::
-
-::: resultat
-$V(S) = \frac{35}{6}$.
-:::
-
-## Question B2 : Variance de $2X - Y + 1$
-
-::: methode
-La constante ne change pas la variance ; $2X$ et $-Y$ sont indépendantes ; $V(aX) = a^2V(X)$.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-V(2X - Y + 1) &= V(2X - Y) \\
-&= 2^2V(X) + (-1)^2V(Y) \\
-&= 4 \times 5 + 3 \\
-&= 23
-\end{aligned}
-$$
-:::
-
-::: resultat
-$V(2X - Y + 1) = 23$.
-:::
-
-::: attention
-Le signe moins disparaît dans le carré : on **ajoute** $V(Y)$, on ne le retranche pas.
-:::
-
-## Question B3 : Nombre de piles sur $6$ lancers
-
-::: methode
-$X$ suit une loi binomiale : $V(X) = np(1 - p)$.
-:::
-
-::: etape Calcul
-$X \sim \mathcal{B}\left(6\,;\frac{1}{2}\right)$, donc
-$$V(X) = 6 \times \frac{1}{2} \times \frac{1}{2} = \frac{3}{2}.$$
-:::
-
-::: resultat
-$V(X) = \frac{3}{2}$.
-:::
-
-## Partie C : Loi binomiale
-
-## Question C1 : Loi, décomposition, espérance et variance
-
-::: methode
-$20$ épreuves de Bernoulli identiques et indépendantes : schéma de Bernoulli.
-:::
-
-::: etape a) Loi de $X$
-$X$ compte les succès dans un schéma de Bernoulli de paramètres $n = 20$ et $p = 0{,}4$ : $X \sim \mathcal{B}(20\,;0{,}4)$.
-:::
-
-::: etape b) Décomposition
-$X = X_1 + X_2 + \cdots + X_{20}$, où $X_i$ vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon ; les $X_i$ sont indépendantes et suivent la loi de Bernoulli de paramètre $0{,}4$.
-:::
-
-::: etape c) Espérance et variance
-$$
-\begin{aligned}
-E(X) &= 20 \times 0{,}4 = 8 \\
-V(X) &= 20 \times 0{,}4 \times 0{,}6 = 4{,}8
-\end{aligned}
-$$
-:::
-
-::: resultat
-$X \sim \mathcal{B}(20\,;0{,}4)$, $E(X) = 8$ et $V(X) = 4{,}8$.
-:::
-
-## Question C2 : Boules rouges
-
-::: methode
-Tirages avec remise : épreuves indépendantes de même probabilité de succès.
-:::
-
-::: etape a) Loi de $X$
-À chaque tirage, $P(\text{rouge}) = \frac{5}{8}$ ; donc $X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$.
-:::
-
-::: etape b) Espérance et écart type
-$$
-\begin{aligned}
-E(X) &= 15 \times \frac{5}{8} = \frac{75}{8} = 9{,}375 \\
-V(X) &= 15 \times \frac{5}{8} \times \frac{3}{8} = \frac{225}{64} \\
-\sigma(X) &= \sqrt{\frac{225}{64}} = \frac{15}{8} = 1{,}875
-\end{aligned}
-$$
-:::
-
-::: resultat
-$X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$, $E(X) = \frac{75}{8}$ et $\sigma(X) = \frac{15}{8}$.
-:::
-
-## Partie D : Échantillons et fréquences
-
-## Question D1 : Somme et moyenne de $100$ lancers
-
-::: methode
-Échantillon de taille $n = 100$ : $E(S_n) = nE(X)$, $V(S_n) = nV(X)$, $E(M_n) = E(X)$, $V(M_n) = \frac{V(X)}{n}$.
-:::
-
-::: etape a) Somme $S_{100}$
-$$
-\begin{aligned}
-E(S_{100}) &= 100 \times 3{,}5 = 350 \\
-V(S_{100}) &= 100 \times \frac{35}{12} = \frac{875}{3} \\
-\sigma(S_{100}) &= \sqrt{\frac{875}{3}} \approx 17{,}08
-\end{aligned}
-$$
-:::
-
-::: etape b) Moyenne $M_{100}$
-$$
-\begin{aligned}
-E(M_{100}) &= 3{,}5 \\
-V(M_{100}) &= \frac{1}{100^2} \times \frac{875}{3} = \frac{7}{240} \\
-\sigma(M_{100}) &= \sqrt{\frac{7}{240}} \approx 0{,}171
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(S_{100}) = 350$, $\sigma(S_{100}) \approx 17{,}08$ ; $E(M_{100}) = 3{,}5$, $\sigma(M_{100}) \approx 0{,}171$.
-:::
-
-## Question D2 : Fréquence dans un échantillon
-
-::: methode
-$F = \frac{X}{80}$ où $X$, le nombre d’individus ayant la caractéristique, suit $\mathcal{B}(80\,;0{,}45)$.
-:::
-
-::: etape a) Espérance et variance de $F$
-$E(X) = 80 \times 0{,}45 = 36$ et $V(X) = 80 \times 0{,}45 \times 0{,}55 = 19{,}8$, donc
-$$
-\begin{aligned}
-E(F) &= \frac{36}{80} = 0{,}45 \\
-V(F) &= \frac{19{,}8}{80^2} = 0{,}003\,093\,75
-\end{aligned}
-$$
-:::
-
-::: etape b) Intervalle
-$\sigma(F) = \sqrt{0{,}003\,093\,75} \approx 0{,}0556$, donc
-$$
-\begin{aligned}
-E(F) - 2\sigma(F) &\approx 0{,}45 - 0{,}1112 \approx 0{,}339 \\
-E(F) + 2\sigma(F) &\approx 0{,}45 + 0{,}1112 \approx 0{,}561
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(F) = 0{,}45$, $V(F) = 0{,}003\,093\,75$ et l’intervalle est environ $[0{,}339\,;0{,}561]$.
-:::
-
-## Partie E : Synthèse
-
-## Question E1 : Système à $4$ composants
-
-::: methode
-$N$ compte les composants qui fonctionnent, de façon indépendante : loi binomiale.
-:::
-
-::: etape a) Loi, espérance et variance
-$N \sim \mathcal{B}(4\,;0{,}85)$, donc
-$$
-\begin{aligned}
-E(N) &= 4 \times 0{,}85 = 3{,}4 \\
-V(N) &= 4 \times 0{,}85 \times 0{,}15 = 0{,}51
-\end{aligned}
-$$
-:::
-
-::: etape b) Probabilité que le système fonctionne
-$$
-\begin{aligned}
-P(N = 3) &= \binom{4}{3} \times 0{,}85^3 \times 0{,}15 = 0{,}368\,475 \\
-P(N = 4) &= 0{,}85^4 = 0{,}522\,006\,25
-\end{aligned}
-$$
-Donc $P(N \geq 3) = 0{,}368\,475 + 0{,}522\,006\,25 \approx 0{,}890$.
-:::
+Un QCM comporte $5$ questions ; chacune propose $4$ réponses dont une seule est juste. Un élève qui n’a pas révisé répond au hasard à chaque question, indépendamment d’une question à l’autre. Pour $i$ allant de $1$ à $5$, $X_i$ vaut $1$ si sa réponse à la question $i$ est juste, $0$ sinon. On note $N$ le nombre de bonnes réponses.
 
 [IMAGE_1]
 
+1. Donner la loi de $X_i$, puis $E(X_i)$ et $V(X_i)$.
+2. Exprimer $N$ à l’aide des $X_i$ et justifier que $N$ suit une loi binomiale dont on précisera les paramètres.
+3. Calculer $E(N)$ et $V(N)$ à l’aide de l’écriture de la question 2.
+4. Le barème donne $4$ points par bonne réponse et retire $1$ point par mauvaise réponse. On note $T$ la note obtenue.
+   - a) Montrer que $T = 5N - 5$.
+   - b) Calculer $E(T)$, $V(T)$ et $\sigma(T)$, arrondi au centième.
+   - c) Calculer la probabilité que la note soit strictement positive.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Loi de $X_i$
+
+::: methode
+$X_i$ ne prend que les valeurs $0$ et $1$ : c’est une variable de Bernoulli.
+:::
+
+::: etape Loi
+Une réponse sur $4$ est juste : $P(X_i = 1) = \frac{1}{4}$ et $P(X_i = 0) = \frac{3}{4}$. $X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$.
+:::
+
+::: etape Espérance et variance
+$$
+\begin{aligned}
+E(X_i) &= p = \frac{1}{4} \\
+V(X_i) &= p(1 - p) \\
+&= \frac{1}{4} \times \frac{3}{4} = \frac{3}{16}
+\end{aligned}
+$$
+:::
+
 ::: resultat
-$N \sim \mathcal{B}(4\,;0{,}85)$, $E(N) = 3{,}4$, $V(N) = 0{,}51$ ; le système fonctionne avec une probabilité d’environ $0{,}890$.
+$X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$ : $E(X_i) = \frac{1}{4}$ et $V(X_i) = \frac{3}{16}$.
+:::
+
+::: attention Erreur fréquente
+Confondre espérance et variance : $E(X_i) = p = \frac{1}{4}$ et $V(X_i) = p(1 - p) = \frac{3}{16}$.
+:::
+
+## Question 2 : $N$ est une somme de variables de Bernoulli
+
+::: methode
+Compter les succès revient à additionner les variables qui valent $1$ en cas de succès.
+:::
+
+::: etape Écriture de $N$
+Chaque bonne réponse ajoute $1$ à la somme, chaque mauvaise ajoute $0$ :
+$$N = X_1 + X_2 + X_3 + X_4 + X_5.$$
+:::
+
+::: etape Loi de $N$
+Les $X_i$ sont indépendantes (l’élève répond au hasard à chaque question, indépendamment) et suivent toutes la loi de Bernoulli de paramètre $\frac{1}{4}$. $N$ compte donc les succès dans un schéma de Bernoulli de $5$ épreuves.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$N = X_1 + \cdots + X_5$ et $N \sim \mathcal{B}\left(5\,;\frac{1}{4}\right)$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’indépendance : les réponses au hasard aux $5$ questions sont indépendantes, condition indispensable.
+:::
+
+## Question 3 : Espérance et variance de $N$
+
+::: methode
+Linéarité de l’espérance ; additivité de la variance, car les $X_i$ sont indépendantes.
+:::
+
+::: etape Espérance
+$$
+\begin{aligned}
+E(N) &= E(X_1) + \cdots + E(X_5) \\
+&= 5 \times \frac{1}{4} = \frac{5}{4}
+\end{aligned}
+$$
+:::
+
+::: etape Variance
+$$
+\begin{aligned}
+V(N) &= V(X_1) + \cdots + V(X_5) \\
+&= 5 \times \frac{3}{16} = \frac{15}{16}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(N) = \frac{5}{4} = 1{,}25$ et $V(N) = \frac{15}{16}$.
+:::
+
+::: attention Erreur fréquente
+Additionner les espérances à la place des variances : $V(N) = 5 \times \frac{3}{16} = \frac{15}{16}$.
+:::
+
+::: retenir
+C’est la démonstration des formules de la loi binomiale : si $N \sim \mathcal{B}(n\,;p)$, alors $N$ est la somme de $n$ variables de Bernoulli indépendantes de paramètre $p$, donc $E(N) = np$ et $V(N) = np(1 - p)$.
+:::
+
+## Question 4 : La note $T$
+
+::: methode
+On écrit $T$ comme une fonction affine de $N$, puis on applique $E(aN + b) = aE(N) + b$ et $V(aN + b) = a^2V(N)$.
+:::
+
+::: etape a) Expression de $T$
+L’élève a $N$ bonnes réponses et $5 - N$ mauvaises :
+$$T = 4N - 1 \times (5 - N) = 5N - 5.$$
+:::
+
+::: etape b) Espérance, variance, écart type
+$$
+\begin{aligned}
+E(T) &= 5E(N) - 5 \\
+&= \frac{25}{4} - 5 = \frac{5}{4} \\
+V(T) &= 5^2 \times V(N) \\
+&= 25 \times \frac{15}{16} = \frac{375}{16} \\
+\sigma(T) &= \sqrt{\frac{375}{16}} \approx 4{,}84
+\end{aligned}
+$$
+:::
+
+::: remarque
+La constante $-5$ ne change pas la variance, et le coefficient $5$ sort au carré : $V(T) = 25V(N)$, pas $5V(N) - 5$.
+:::
+
+::: etape c) Note strictement positive
+$$
+\begin{aligned}
+T > 0 &\iff 5N - 5 > 0 \\
+&\iff N > 1 \\
+&\iff N \geq 2
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+P(T > 0) &= 1 - P(N = 0) - P(N = 1) \\
+&= 1 - \left(\frac{3}{4}\right)^5 \\
+&\quad - 5 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^4 \\
+&= 1 - \frac{243}{1024} - \frac{405}{1024} \\
+&= \frac{376}{1024} = \frac{47}{128}
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+$T = 5N - 5$ ; $E(T) = \frac{5}{4} = 1{,}25$ point, $V(T) = \frac{375}{16}$, $\sigma(T) \approx 4{,}84$ ; $P(T > 0) = \frac{47}{128} \approx 0{,}367$.
+:::
+
+::: attention Erreur fréquente
+Écrire $V(T) = 5V(N)$ : le coefficient sort au carré, $V(T) = 25V(N) = \frac{375}{16}$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-**Partie A.** A1 : $E(S) = 10{,}5$. A2 : $E(2X + 3Y - 1) = 25$. A3 : $E(G) = 4$ points.
-
-**Partie B.** B1 : $V(S) = \frac{35}{6}$. B2 : $V(2X - Y + 1) = 23$. B3 : $V(X) = \frac{3}{2}$.
-
-**Partie C.** C1 : $X \sim \mathcal{B}(20\,;0{,}4)$, $X = X_1 + \cdots + X_{20}$, $E(X) = 8$, $V(X) = 4{,}8$. C2 : $X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$, $E(X) = \frac{75}{8}$, $\sigma(X) = \frac{15}{8}$.
-
-**Partie D.** D1 : $E(S_{100}) = 350$, $\sigma(S_{100}) \approx 17{,}08$, $E(M_{100}) = 3{,}5$, $\sigma(M_{100}) \approx 0{,}171$. D2 : $E(F) = 0{,}45$, $V(F) = 0{,}003\,093\,75$, intervalle $[0{,}339\,;0{,}561]$.
-
-**Partie E.** E1 : $N \sim \mathcal{B}(4\,;0{,}85)$, $E(N) = 3{,}4$, $V(N) = 0{,}51$, $P(N \geq 3) \approx 0{,}890$.
+1. $X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$ : $E(X_i) = \frac{1}{4}$, $V(X_i) = \frac{3}{16}$.
+2. $N = X_1 + \cdots + X_5$, somme de $5$ variables de Bernoulli indépendantes de paramètre $\frac{1}{4}$ : $N \sim \mathcal{B}\left(5\,;\frac{1}{4}\right)$.
+3. $E(N) = \frac{5}{4}$ et $V(N) = \frac{15}{16}$.
+4. a) $T = 4N - (5 - N) = 5N - 5$. b) $E(T) = \frac{5}{4}$, $V(T) = \frac{375}{16}$, $\sigma(T) \approx 4{,}84$. c) $P(T > 0) = P(N \geq 2) = \frac{47}{128} \approx 0{,}367$.
 
 ===
 
@@ -679,6 +755,10 @@ $$
 $X \sim \mathcal{B}\left(10\,;\frac{1}{2}\right)$, $E(X) = 5$ et $V(X) = \frac{5}{2}$.
 :::
 
+::: attention Erreur fréquente
+Prendre $V(X) = np = 5$ : la variance vaut $np(1 - p) = 10 \times \frac{1}{2} \times \frac{1}{2} = \frac{5}{2}$.
+:::
+
 ## Question 2 : Boules rouges et boules bleues
 
 ::: methode
@@ -705,7 +785,7 @@ La linéarité s’applique toujours :
 $$E(S) = \frac{15}{8} + \frac{5}{2} = \frac{35}{8}.$$
 :::
 
-::: attention
+::: attention Erreur fréquente
 $X$ et $Y$ ne sont **pas** indépendantes : les deux comptages portent sur les mêmes tirages, et par exemple $X = 5$ impose $Y = 0$. On ne peut donc pas écrire $V(S) = V(X) + V(Y)$ (cela donnerait $\frac{155}{64}$, résultat faux).
 :::
 
@@ -747,6 +827,10 @@ $$
 $E(S) = 10{,}5$, $V(S) = \frac{35}{4}$, $E(M) = 3{,}5$ et $V(M) = \frac{35}{36}$.
 :::
 
+::: attention Erreur fréquente
+Écrire $V(M) = \frac{V(S)}{3}$ : comme $M = \frac{S}{3}$, le coefficient sort au carré, $V(M) = \frac{V(S)}{9}$.
+:::
+
 ## Question 4 : Gain sur $4$ lancers
 
 ::: methode
@@ -778,6 +862,10 @@ $$
 $E(G) = 6$ points et $V(G) = 49$, soit $\sigma(G) = 7$ points.
 :::
 
+::: attention Erreur fréquente
+Ajouter la constante à la variance : seule la partie aléatoire compte, $V(aX + b) = a^2V(X)$.
+:::
+
 ## Question 5 : Fréquence de succès
 
 ::: methode
@@ -805,6 +893,14 @@ $$
 $E(X) = 15$, $V(X) = 6$, $E(F) = 0{,}6$ et $V(F) = \frac{6}{625}$ : en moyenne, la fréquence observée est égale à la probabilité $p$.
 :::
 
+::: attention Erreur fréquente
+Diviser $V(X)$ par $n$ au lieu de $n^2$ : $V(F) = \frac{V(X)}{25^2} = \frac{6}{625}$.
+:::
+
+::: retenir
+Pour une moyenne ou une fréquence $\frac{S}{n}$ : l’espérance est divisée par $n$, la variance par $n^2$.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $X \sim \mathcal{B}\left(10\,;\frac{1}{2}\right)$, $X = X_1 + \cdots + X_{10}$, $E(X) = 5$, $V(X) = \frac{5}{2}$.
@@ -812,541 +908,6 @@ Solution:
 3. $E(S) = 10{,}5$, $V(S) = \frac{35}{4}$, $E(M) = 3{,}5$, $V(M) = \frac{35}{36}$.
 4. $E(G) = 6$ points, $V(G) = 49$.
 5. $X \sim \mathcal{B}(25\,;0{,}6)$, $E(X) = 15$, $V(X) = 6$, $E(F) = 0{,}6$, $V(F) = \frac{6}{625}$.
-
-===
-
-=== Problème - Contrôle qualité, jeux et échantillons
-Id: 1287
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-Résoudre des problèmes faisant intervenir sommes de variables aléatoires, espérance, variance et échantillons.
-
-1. Une usine produit des composants électroniques ; chacun est défectueux avec la probabilité $p = 0{,}05$, indépendamment des autres. On teste un lot de $100$ composants. Soit $X$ le nombre de composants défectueux du lot.
-   - a) Donner la loi de $X$ et calculer $E(X)$ et $V(X)$.
-   - b) Soit $F = \frac{X}{100}$ la fréquence de défauts. Calculer $E(F)$ et $V(F)$.
-   - c) Interpréter ces résultats.
-2. Un jeu consiste à lancer $5$ dés équilibrés ; on note $S$ la somme obtenue. Le joueur gagne $20$ points si $S \geq 25$, $10$ points si $20 \leq S \leq 24$, et $0$ point sinon. Un dénombrement des $6^5 = 7\,776$ résultats possibles donne $P(S \geq 25) \approx 0{,}0324$ et $P(20 \leq S \leq 24) \approx 0{,}2728$.
-   - a) Montrer que $E(S) = 17{,}5$ et $V(S) = \frac{175}{12}$, sachant qu’un dé a pour espérance $3{,}5$ et pour variance $\frac{35}{12}$.
-   - b) Soit $G$ le gain du joueur. Calculer $E(G)$.
-   - c) Le joueur mise $8$ points pour jouer. Soit $N = G - 8$ son gain net. Calculer $E(N)$ et interpréter.
-3. On effectue $50$ tirages avec remise dans une urne contenant $10$ boules : $7$ rouges et $3$ bleues. Soit $X$ le nombre de boules rouges et $Y$ le nombre de boules bleues obtenues.
-   - a) Donner les lois de $X$ et de $Y$, puis leurs espérances et leurs variances.
-   - b) Justifier que $X + Y = 50$, puis donner $E(X + Y)$ et $V(X + Y)$.
-   - c) Soit $F_X = \frac{X}{50}$ et $F_Y = \frac{Y}{50}$ les fréquences. Calculer $E(F_X + F_Y)$.
-4. Dans une population, $60$ % des individus ont une certaine caractéristique. On prélève au hasard, avec remise, un échantillon de $200$ individus. Soit $X$ le nombre d’individus de l’échantillon ayant cette caractéristique.
-   - a) Donner la loi de $X$ et calculer $E(X)$ et $\sigma(X)$.
-   - b) Soit $F = \frac{X}{200}$ la fréquence observée. Calculer $E(F)$ et $\sigma(F)$.
-   - c) Calculer les bornes de l’intervalle $I = [E(F) - 2\sigma(F)\,;E(F) + 2\sigma(F)]$, arrondies au millième.
-5. Un système comporte $3$ composants qui fonctionnent indépendamment, chacun avec la probabilité $0{,}9$. Le système fonctionne si au moins $2$ composants fonctionnent. On note $X_i$ la variable qui vaut $1$ si le $i$-ème composant fonctionne, $0$ sinon.
-   - a) Donner la loi de chaque $X_i$, puis $E(X_i)$ et $V(X_i)$.
-   - b) Soit $N = X_1 + X_2 + X_3$ le nombre de composants qui fonctionnent. Calculer $E(N)$ et $V(N)$.
-   - c) Donner la loi de $N$, retrouver $E(N)$, puis calculer la probabilité que le système fonctionne.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Contrôle qualité
-
-::: methode
-$100$ épreuves indépendantes « défectueux ou non » : loi binomiale ; puis $F = \frac{1}{100}X$.
-:::
-
-::: etape a) Loi de $X$, espérance et variance
-$X \sim \mathcal{B}(100\,;0{,}05)$, donc $E(X) = 100 \times 0{,}05 = 5$ et $V(X) = 100 \times 0{,}05 \times 0{,}95 = 4{,}75$.
-:::
-
-::: etape b) Fréquence $F$
-$$
-\begin{aligned}
-E(F) &= \frac{E(X)}{100} = 0{,}05 \\
-V(F) &= \frac{V(X)}{100^2} = \frac{4{,}75}{10\,000} = 0{,}000\,475
-\end{aligned}
-$$
-:::
-
-::: etape c) Interprétation
-En moyenne, un lot contient $5$ composants défectueux, soit une fréquence de défauts de $5$ %. L’écart type $\sigma(F) = \sqrt{0{,}000\,475} \approx 0{,}022$ mesure la dispersion de cette fréquence d’un lot à l’autre : environ $2{,}2$ points de pourcentage.
-:::
-
-::: resultat
-$X \sim \mathcal{B}(100\,;0{,}05)$, $E(X) = 5$, $V(X) = 4{,}75$ ; $E(F) = 0{,}05$ et $V(F) = 0{,}000\,475$.
-:::
-
-## Question 2 : Jeu avec cinq dés
-
-::: methode
-Linéarité et additivité pour $S$ ; définition de l’espérance pour $G$ ; linéarité pour $N$.
-:::
-
-::: etape a) Espérance et variance de $S$
-$S = D_1 + \cdots + D_5$, somme des résultats des $5$ dés, lancés indépendamment :
-$$
-\begin{aligned}
-E(S) &= 5 \times 3{,}5 = 17{,}5 \\
-V(S) &= 5 \times \frac{35}{12} = \frac{175}{12}
-\end{aligned}
-$$
-:::
-
-[IMAGE_1]
-
-::: etape b) Loi de $G$ et espérance
-$G$ prend les valeurs $20$, $10$ et $0$ avec les probabilités $0{,}0324$, $0{,}2728$ et $1 - 0{,}0324 - 0{,}2728 = 0{,}6948$ :
-$$
-\begin{aligned}
-E(G) &\approx 20 \times 0{,}0324 + 10 \times 0{,}2728 + 0 \times 0{,}6948 \\
-&\approx 0{,}648 + 2{,}728 \\
-&\approx 3{,}38
-\end{aligned}
-$$
-:::
-
-::: etape c) Gain net
-$$E(N) = E(G - 8) = E(G) - 8 \approx -4{,}62$$
-:::
-
-::: resultat
-$E(S) = 17{,}5$, $V(S) = \frac{175}{12}$, $E(G) \approx 3{,}38$ points et $E(N) \approx -4{,}62$ : en moyenne, le joueur perd environ $4{,}62$ points par partie, le jeu lui est défavorable.
-:::
-
-## Question 3 : Deux couleurs de boules
-
-::: methode
-Lois binomiales ; puis on remarque que $X + Y$ est constant.
-:::
-
-::: etape a) Lois, espérances et variances
-$X \sim \mathcal{B}(50\,;0{,}7)$ : $E(X) = 35$ et $V(X) = 50 \times 0{,}7 \times 0{,}3 = 10{,}5$.
-
-$Y \sim \mathcal{B}(50\,;0{,}3)$ : $E(Y) = 15$ et $V(Y) = 50 \times 0{,}3 \times 0{,}7 = 10{,}5$.
-:::
-
-::: etape b) Somme $X + Y$
-Chaque tirage donne une boule rouge ou une boule bleue : $X + Y = 50$, quel que soit le résultat. Donc
-$$E(X + Y) = 50 \quad \text{et} \quad V(X + Y) = 0,$$
-car une variable constante a une variance nulle. On retrouve $E(X) + E(Y) = 35 + 15 = 50$.
-:::
-
-::: attention
-Ici $V(X) + V(Y) = 21 \neq V(X + Y)$ : $X$ et $Y$ ne sont pas indépendantes, puisque $Y = 50 - X$.
-:::
-
-::: etape c) Somme des fréquences
-$F_X + F_Y = \frac{X + Y}{50} = 1$, donc $E(F_X + F_Y) = 1$.
-:::
-
-::: resultat
-$E(X) = 35$, $V(X) = 10{,}5$, $E(Y) = 15$, $V(Y) = 10{,}5$ ; $E(X + Y) = 50$, $V(X + Y) = 0$ ; $E(F_X + F_Y) = 1$.
-:::
-
-## Question 4 : Échantillon de taille $200$
-
-::: methode
-Loi binomiale pour $X$, puis $F = \frac{1}{200}X$ : $E(F) = \frac{E(X)}{200}$ et $\sigma(F) = \frac{\sigma(X)}{200}$.
-:::
-
-::: etape a) Loi de $X$, espérance et écart type
-$X \sim \mathcal{B}(200\,;0{,}6)$ : $E(X) = 120$, $V(X) = 200 \times 0{,}6 \times 0{,}4 = 48$ et $\sigma(X) = \sqrt{48} = 4\sqrt{3} \approx 6{,}93$.
-:::
-
-::: etape b) Fréquence $F$
-$$
-\begin{aligned}
-E(F) &= \frac{120}{200} = 0{,}6 \\
-\sigma(F) &= \frac{4\sqrt{3}}{200} = \frac{\sqrt{3}}{50} \approx 0{,}034\,6
-\end{aligned}
-$$
-:::
-
-::: etape c) Intervalle $I$
-$2\sigma(F) \approx 0{,}069\,3$, donc
-$$
-\begin{aligned}
-E(F) - 2\sigma(F) &\approx 0{,}6 - 0{,}069\,3 \approx 0{,}531 \\
-E(F) + 2\sigma(F) &\approx 0{,}6 + 0{,}069\,3 \approx 0{,}669
-\end{aligned}
-$$
-:::
-
-[IMAGE_2]
-
-::: resultat
-$E(X) = 120$, $\sigma(X) \approx 6{,}93$, $E(F) = 0{,}6$, $\sigma(F) \approx 0{,}034\,6$ et $I \approx [0{,}531\,;0{,}669]$.
-:::
-
-::: remarque Que représente cet intervalle ?
-$F \in I$ équivaut à $107 \leq X \leq 133$. Avec la loi binomiale (calculatrice), $P(107 \leq X \leq 133) \approx 0{,}949$ : environ $95$ % des échantillons de taille $200$ ont une fréquence dans $I$. L’inégalité de Bienaymé-Tchebychev (chapitre suivant) garantit, sans calcul, au moins $75$ %.
-:::
-
-## Question 5 : Système à $3$ composants
-
-::: methode
-Décomposition en variables de Bernoulli, puis loi binomiale.
-:::
-
-::: etape a) Loi de chaque $X_i$
-$X_i$ suit la loi de Bernoulli de paramètre $0{,}9$ : $E(X_i) = 0{,}9$ et $V(X_i) = 0{,}9 \times 0{,}1 = 0{,}09$.
-:::
-
-::: etape b) Espérance et variance de $N$
-Linéarité, puis indépendance des composants :
-$$
-\begin{aligned}
-E(N) &= 3 \times 0{,}9 = 2{,}7 \\
-V(N) &= 3 \times 0{,}09 = 0{,}27
-\end{aligned}
-$$
-:::
-
-::: etape c) Loi de $N$
-$N \sim \mathcal{B}(3\,;0{,}9)$ :
-
-| $k$ | $0$ | $1$ | $2$ | $3$ |
-|---|---|---|---|---|
-| $P(N = k)$ | $0{,}001$ | $0{,}027$ | $0{,}243$ | $0{,}729$ |
-
-On retrouve $E(N) = 0{,}027 + 2 \times 0{,}243 + 3 \times 0{,}729 = 2{,}7$.
-:::
-
-::: etape c) Le système fonctionne
-$$P(N \geq 2) = 0{,}243 + 0{,}729 = 0{,}972$$
-:::
-
-::: resultat
-$E(X_i) = 0{,}9$, $V(X_i) = 0{,}09$ ; $E(N) = 2{,}7$, $V(N) = 0{,}27$ ; $N \sim \mathcal{B}(3\,;0{,}9)$ et le système fonctionne avec la probabilité $0{,}972$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $X \sim \mathcal{B}(100\,;0{,}05)$, $E(X) = 5$, $V(X) = 4{,}75$ ; $E(F) = 0{,}05$, $V(F) = 0{,}000\,475$ : en moyenne $5$ % de défauts, avec un écart type d’environ $2{,}2$ points.
-2. $E(S) = 17{,}5$, $V(S) = \frac{175}{12}$ ; $E(G) \approx 3{,}38$ points ; $E(N) \approx -4{,}62$ : jeu défavorable au joueur.
-3. $X \sim \mathcal{B}(50\,;0{,}7)$, $Y \sim \mathcal{B}(50\,;0{,}3)$, $E(X) = 35$, $E(Y) = 15$, $V(X) = V(Y) = 10{,}5$ ; $E(X + Y) = 50$, $V(X + Y) = 0$ ; $E(F_X + F_Y) = 1$.
-4. $X \sim \mathcal{B}(200\,;0{,}6)$, $E(X) = 120$, $\sigma(X) \approx 6{,}93$ ; $E(F) = 0{,}6$, $\sigma(F) \approx 0{,}034\,6$ ; $I \approx [0{,}531\,;0{,}669]$.
-5. $X_i$ de Bernoulli de paramètre $0{,}9$ ; $E(N) = 2{,}7$, $V(N) = 0{,}27$ ; $N \sim \mathcal{B}(3\,;0{,}9)$ ; $P(N \geq 2) = 0{,}972$.
-
-===
-
-=== Découverte - Transformation affine d'une variable aléatoire
-Id: 5245
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-Un forain propose un jeu de fléchettes. Le nombre de points $X$ obtenu par un joueur suit la loi suivante.
-
-| $x$ | $0$ | $1$ | $2$ | $4$ |
-|---|---|---|---|---|
-| $P(X = x)$ | $0{,}4$ | $0{,}3$ | $0{,}2$ | $0{,}1$ |
-
-[IMAGE_1]
-
-Le joueur mise $1$ euro et le forain lui verse $2$ euros par point obtenu. Le gain net du joueur, en euros, est donc $Y = 2X - 1$.
-
-1. Calculer l’espérance $E(X)$.
-2. Calculer la variance $V(X)$ à l’aide de la définition.
-3. En déduire $E(Y)$, $V(Y)$ et l’écart type $\sigma(Y)$, arrondi au centième.
-4. Écrire la loi de $Y$ et retrouver la valeur de $E(Y)$.
-5. Le forain verse toujours $2$ euros par point, mais fixe une autre mise $c$ (en euros) : le gain net devient $Y = 2X - c$. Quelle mise rend le jeu équitable, c’est-à-dire telle que $E(Y) = 0$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Espérance de $X$
-
-::: methode
-On additionne les valeurs de $X$ pondérées par leurs probabilités.
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-E(X) &= 0 \times 0{,}4 + 1 \times 0{,}3 \\
-&\quad + 2 \times 0{,}2 + 4 \times 0{,}1 \\
-&= 0 + 0{,}3 + 0{,}4 + 0{,}4 \\
-&= 1{,}1
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(X) = 1{,}1$ point.
-:::
-
-## Question 2 : Variance de $X$
-
-::: methode
-$V(X)$ est la moyenne, pondérée par les probabilités, des carrés des écarts à l’espérance $1{,}1$.
-:::
-
-::: etape Écarts à l’espérance
-| $x$ | $0$ | $1$ | $2$ | $4$ |
-|---|---|---|---|---|
-| $x - 1{,}1$ | $-1{,}1$ | $-0{,}1$ | $0{,}9$ | $2{,}9$ |
-| $(x - 1{,}1)^2$ | $1{,}21$ | $0{,}01$ | $0{,}81$ | $8{,}41$ |
-:::
-
-::: etape Calcul
-$$
-\begin{aligned}
-V(X) &= 0{,}4 \times 1{,}21 + 0{,}3 \times 0{,}01 \\
-&\quad + 0{,}2 \times 0{,}81 + 0{,}1 \times 8{,}41 \\
-&= 0{,}484 + 0{,}003 + 0{,}162 + 0{,}841 \\
-&= 1{,}49
-\end{aligned}
-$$
-:::
-
-::: resultat
-$V(X) = 1{,}49$.
-:::
-
-## Question 3 : Espérance et variance de $Y = 2X - 1$
-
-::: methode
-$E(aX + b) = aE(X) + b$ et $V(aX + b) = a^2V(X)$, ici avec $a = 2$ et $b = -1$.
-:::
-
-::: etape Espérance
-$$
-\begin{aligned}
-E(Y) &= 2E(X) - 1 \\
-&= 2 \times 1{,}1 - 1 = 1{,}2
-\end{aligned}
-$$
-:::
-
-::: etape Variance et écart type
-$$
-\begin{aligned}
-V(Y) &= 2^2 \times V(X) \\
-&= 4 \times 1{,}49 = 5{,}96 \\
-\sigma(Y) &= \sqrt{5{,}96} \approx 2{,}44
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(Y) = 1{,}2$, $V(Y) = 5{,}96$ et $\sigma(Y) \approx 2{,}44$.
-:::
-
-::: attention
-La constante $-1$ décale toutes les valeurs sans changer leur dispersion : elle disparaît de la variance. Le coefficient $2$, lui, sort **au carré** : $V(Y) = 4V(X)$, et non $2V(X) - 1$.
-:::
-
-## Question 4 : Vérification avec la loi de $Y$
-
-::: methode
-On transforme chaque valeur de $X$ par $x \mapsto 2x - 1$ ; les probabilités ne changent pas.
-:::
-
-::: etape Loi de $Y$
-| $y = 2x - 1$ | $-1$ | $1$ | $3$ | $7$ |
-|---|---|---|---|---|
-| $P(Y = y)$ | $0{,}4$ | $0{,}3$ | $0{,}2$ | $0{,}1$ |
-:::
-
-::: etape Espérance par la définition
-$$
-\begin{aligned}
-E(Y) &= -1 \times 0{,}4 + 1 \times 0{,}3 \\
-&\quad + 3 \times 0{,}2 + 7 \times 0{,}1 \\
-&= -0{,}4 + 0{,}3 + 0{,}6 + 0{,}7 \\
-&= 1{,}2
-\end{aligned}
-$$
-:::
-
-[IMAGE_2]
-
-::: resultat
-On retrouve $E(Y) = 1{,}2$ : en moyenne, le joueur gagne $1{,}20$ euro par partie. Le jeu lui est favorable.
-:::
-
-::: retenir
-Toute la loi subit la même transformation (en vert sur la figure) : la moyenne aussi, $1{,}1 \mapsto 2 \times 1{,}1 - 1 = 1{,}2$. Les écarts entre les valeurs sont multipliés par $2$, donc l’écart type aussi : $\sigma(Y) = 2\sigma(X)$.
-:::
-
-## Question 5 : Mise équitable
-
-::: methode
-On exprime $E(Y)$ en fonction de $c$ par linéarité, puis on résout $E(Y) = 0$.
-:::
-
-::: etape Calcul
-$$E(Y) = 2E(X) - c = 2{,}2 - c$$
-donc $E(Y) = 0$ si et seulement si $c = 2{,}2$.
-:::
-
-::: resultat
-Le jeu est équitable pour une mise de $2{,}20$ euros.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $E(X) = 1{,}1$.
-2. $V(X) = 0{,}484 + 0{,}003 + 0{,}162 + 0{,}841 = 1{,}49$.
-3. $E(Y) = 1{,}2$, $V(Y) = 4 \times 1{,}49 = 5{,}96$ et $\sigma(Y) \approx 2{,}44$.
-4. $Y$ prend les valeurs $-1$, $1$, $3$, $7$ avec les probabilités $0{,}4$ ; $0{,}3$ ; $0{,}2$ ; $0{,}1$, et $E(Y) = 1{,}2$.
-5. $E(Y) = 2{,}2 - c = 0$ pour $c = 2{,}2$ : mise de $2{,}20$ euros.
-
-===
-
-=== Découverte - Loi binomiale et variables de Bernoulli
-Id: 5246
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-Un QCM comporte $5$ questions ; chacune propose $4$ réponses dont une seule est juste. Un élève qui n’a pas révisé répond au hasard à chaque question, indépendamment d’une question à l’autre. Pour $i$ allant de $1$ à $5$, $X_i$ vaut $1$ si sa réponse à la question $i$ est juste, $0$ sinon. On note $N$ le nombre de bonnes réponses.
-
-[IMAGE_1]
-
-1. Donner la loi de $X_i$, puis $E(X_i)$ et $V(X_i)$.
-2. Exprimer $N$ à l’aide des $X_i$ et justifier que $N$ suit une loi binomiale dont on précisera les paramètres.
-3. Calculer $E(N)$ et $V(N)$ à l’aide de l’écriture de la question 2.
-4. Le barème donne $4$ points par bonne réponse et retire $1$ point par mauvaise réponse. On note $T$ la note obtenue.
-   - a) Montrer que $T = 5N - 5$.
-   - b) Calculer $E(T)$, $V(T)$ et $\sigma(T)$, arrondi au centième.
-   - c) Calculer la probabilité que la note soit strictement positive.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Loi de $X_i$
-
-::: methode
-$X_i$ ne prend que les valeurs $0$ et $1$ : c’est une variable de Bernoulli.
-:::
-
-::: etape Loi
-Une réponse sur $4$ est juste : $P(X_i = 1) = \frac{1}{4}$ et $P(X_i = 0) = \frac{3}{4}$. $X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$.
-:::
-
-::: etape Espérance et variance
-$$
-\begin{aligned}
-E(X_i) &= p = \frac{1}{4} \\
-V(X_i) &= p(1 - p) \\
-&= \frac{1}{4} \times \frac{3}{4} = \frac{3}{16}
-\end{aligned}
-$$
-:::
-
-::: resultat
-$X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$ : $E(X_i) = \frac{1}{4}$ et $V(X_i) = \frac{3}{16}$.
-:::
-
-## Question 2 : $N$ est une somme de variables de Bernoulli
-
-::: methode
-Compter les succès revient à additionner les variables qui valent $1$ en cas de succès.
-:::
-
-::: etape Écriture de $N$
-Chaque bonne réponse ajoute $1$ à la somme, chaque mauvaise ajoute $0$ :
-$$N = X_1 + X_2 + X_3 + X_4 + X_5.$$
-:::
-
-::: etape Loi de $N$
-Les $X_i$ sont indépendantes (l’élève répond au hasard à chaque question, indépendamment) et suivent toutes la loi de Bernoulli de paramètre $\frac{1}{4}$. $N$ compte donc les succès dans un schéma de Bernoulli de $5$ épreuves.
-:::
-
-[IMAGE_2]
-
-::: resultat
-$N = X_1 + \cdots + X_5$ et $N \sim \mathcal{B}\left(5\,;\frac{1}{4}\right)$.
-:::
-
-## Question 3 : Espérance et variance de $N$
-
-::: methode
-Linéarité de l’espérance ; additivité de la variance, car les $X_i$ sont indépendantes.
-:::
-
-::: etape Espérance
-$$
-\begin{aligned}
-E(N) &= E(X_1) + \cdots + E(X_5) \\
-&= 5 \times \frac{1}{4} = \frac{5}{4}
-\end{aligned}
-$$
-:::
-
-::: etape Variance
-$$
-\begin{aligned}
-V(N) &= V(X_1) + \cdots + V(X_5) \\
-&= 5 \times \frac{3}{16} = \frac{15}{16}
-\end{aligned}
-$$
-:::
-
-::: resultat
-$E(N) = \frac{5}{4} = 1{,}25$ et $V(N) = \frac{15}{16}$.
-:::
-
-::: retenir
-C’est la démonstration des formules de la loi binomiale : si $N \sim \mathcal{B}(n\,;p)$, alors $N$ est la somme de $n$ variables de Bernoulli indépendantes de paramètre $p$, donc $E(N) = np$ et $V(N) = np(1 - p)$.
-:::
-
-## Question 4 : La note $T$
-
-::: methode
-On écrit $T$ comme une fonction affine de $N$, puis on applique $E(aN + b) = aE(N) + b$ et $V(aN + b) = a^2V(N)$.
-:::
-
-::: etape a) Expression de $T$
-L’élève a $N$ bonnes réponses et $5 - N$ mauvaises :
-$$T = 4N - 1 \times (5 - N) = 5N - 5.$$
-:::
-
-::: etape b) Espérance, variance, écart type
-$$
-\begin{aligned}
-E(T) &= 5E(N) - 5 \\
-&= \frac{25}{4} - 5 = \frac{5}{4} \\
-V(T) &= 5^2 \times V(N) \\
-&= 25 \times \frac{15}{16} = \frac{375}{16} \\
-\sigma(T) &= \sqrt{\frac{375}{16}} \approx 4{,}84
-\end{aligned}
-$$
-:::
-
-::: attention
-La constante $-5$ ne change pas la variance, et le coefficient $5$ sort au carré : $V(T) = 25V(N)$, pas $5V(N) - 5$.
-:::
-
-::: etape c) Note strictement positive
-$$
-\begin{aligned}
-T > 0 &\iff 5N - 5 > 0 \\
-&\iff N > 1 \\
-&\iff N \geq 2
-\end{aligned}
-$$
-Donc
-$$
-\begin{aligned}
-P(T > 0) &= 1 - P(N = 0) - P(N = 1) \\
-&= 1 - \left(\frac{3}{4}\right)^5 \\
-&\quad - 5 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^4 \\
-&= 1 - \frac{243}{1024} - \frac{405}{1024} \\
-&= \frac{376}{1024} = \frac{47}{128}
-\end{aligned}
-$$
-:::
-
-[IMAGE_3]
-
-::: resultat
-$T = 5N - 5$ ; $E(T) = \frac{5}{4} = 1{,}25$ point, $V(T) = \frac{375}{16}$, $\sigma(T) \approx 4{,}84$ ; $P(T > 0) = \frac{47}{128} \approx 0{,}367$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $X_i$ suit la loi de Bernoulli de paramètre $\frac{1}{4}$ : $E(X_i) = \frac{1}{4}$, $V(X_i) = \frac{3}{16}$.
-2. $N = X_1 + \cdots + X_5$, somme de $5$ variables de Bernoulli indépendantes de paramètre $\frac{1}{4}$ : $N \sim \mathcal{B}\left(5\,;\frac{1}{4}\right)$.
-3. $E(N) = \frac{5}{4}$ et $V(N) = \frac{15}{16}$.
-4. a) $T = 4N - (5 - N) = 5N - 5$. b) $E(T) = \frac{5}{4}$, $V(T) = \frac{375}{16}$, $\sigma(T) \approx 4{,}84$. c) $P(T > 0) = P(N \geq 2) = \frac{47}{128} \approx 0{,}367$.
 
 ===
 
@@ -1397,6 +958,10 @@ $$
 $E(X) = 3{,}5$ et $V(X) = \frac{35}{12}$.
 :::
 
+::: attention Erreur fréquente
+Oublier l’espérance dans la variance : $V(X) = \frac{1}{6}\sum (k - 3{,}5)^2 = \frac{35}{12}$.
+:::
+
 ## Question 2 : Deux dés indépendants
 
 ::: methode
@@ -1415,6 +980,10 @@ $$
 
 ::: resultat
 $V(X + Y) = \frac{35}{6}$ et $\sigma(X + Y) \approx 2{,}42$.
+:::
+
+::: attention Erreur fréquente
+Ajouter les écarts types : $\sigma(X + Y) = \sqrt{\frac{35}{6}} \approx 2{,}42$, et non $2\sigma(X) \approx 3{,}42$.
 :::
 
 ## Question 3 : La face du dessus et la face du dessous
@@ -1461,7 +1030,7 @@ Les variables $X$ et $Z$ ne sont donc pas indépendantes.
 $Z = 7 - X$, $E(Z) = 3{,}5$, $V(Z) = \frac{35}{12}$ ; $X + Z = 7$, donc $V(X + Z) = 0 \neq V(X) + V(Z)$ : $X$ et $Z$ ne sont pas indépendantes.
 :::
 
-::: attention
+::: attention Erreur fréquente
 $V(X + Y) = V(X) + V(Y)$ exige l’**indépendance**. Ici, $X$ et $Z$ ont chacune la même loi qu’un dé, mais elles varient en sens contraires et leurs variations se compensent exactement. L’espérance, elle, reste additive : $E(X + Z) = 3{,}5 + 3{,}5 = 7$.
 :::
 
@@ -1490,8 +1059,16 @@ $$V(X - Y) = V(X) + V(Y) = \frac{35}{6}.$$
 $V(X - Z) = \frac{35}{3} \approx 11{,}67$ et $V(X - Y) = \frac{35}{6}$.
 :::
 
-::: attention
-Pour des variables indépendantes, la variance d’une différence est la **somme** des variances : on n’écrit jamais $V(X - Y) = V(X) - V(Y)$ (ici, cela donnerait $0$).
+::: attention Erreur fréquente
+Soustraire les variances : pour des variables indépendantes, $V(X - Y) = V(X) + V(Y)$, jamais $V(X) - V(Y)$.
+:::
+
+::: remarque
+Pour des variables indépendantes, la variance d’une différence est la **somme** des variances : on ne soustrait jamais les variances (ici, la différence des variances vaudrait $0$, ce qui est absurde pour une variable qui n’est pas constante).
+:::
+
+::: retenir
+$V(X + Y) = V(X) + V(Y)$ et $V(X - Y) = V(X) + V(Y)$ exigent l’indépendance ; sinon, on revient à la loi de la somme.
 :::
 
 Solution:
@@ -1511,9 +1088,11 @@ Difficulté: medium
 <!-- optitab:1 -->
 À un guichet, la durée $X$ d’une opération, en minutes, suit la loi suivante.
 
-| $x$ | $2$ | $6$ | $10$ |
-|---|---|---|---|
-| $P(X = x)$ | $\frac{1}{8}$ | $\frac{3}{4}$ | $\frac{1}{8}$ |
+| $x$ | $P(X = x)$ |
+|---|---|
+| $2$ | $\frac{1}{8}$ |
+| $6$ | $\frac{3}{4}$ |
+| $10$ | $\frac{1}{8}$ |
 
 [IMAGE_1]
 
@@ -1559,6 +1138,10 @@ $$
 $E(X) = 6$ min, $V(X) = 4$ et $\sigma(X) = 2$ min.
 :::
 
+::: attention Erreur fréquente
+Confondre variance et écart type : $V(X) = 4$, donc $\sigma(X) = 2$ minutes.
+:::
+
 ## Question 2 : Durée totale $S_{25}$
 
 ::: methode
@@ -1579,7 +1162,7 @@ $$
 $E(S_{25}) = 150$ min, $V(S_{25}) = 100$ et $\sigma(S_{25}) = 10$ min.
 :::
 
-::: attention
+::: attention Erreur fréquente
 $\sigma(S_{25}) \neq 25\sigma(X) = 50$ : ce sont les **variances** qui s’ajoutent, pas les écarts types. On a $\sigma(S_n) = \sqrt{n}\,\sigma(X)$.
 :::
 
@@ -1602,6 +1185,10 @@ $$
 
 ::: resultat
 $E(M_{25}) = 6$ min, $V(M_{25}) = 0{,}16$ et $\sigma(M_{25}) = 0{,}4$ min.
+:::
+
+::: attention Erreur fréquente
+Diviser l’écart type par $25$ : on divise par $\sqrt{25} = 5$, d’où $\sigma(M_{25}) = 0{,}4$ minute.
 :::
 
 ## Question 4 : Précision de la moyenne
@@ -1628,6 +1215,10 @@ $$
 $\sigma(M_n) = \frac{2}{\sqrt{n}}$ ; le plus petit $n$ convenable est $n = 64$.
 :::
 
+::: attention Erreur fréquente
+Oublier de mettre au carré : $\frac{2}{\sqrt{n}} \le 0{,}25$ donne $\sqrt{n} \ge 8$, soit $n \ge 64$.
+:::
+
 ## Question 5 : Interprétation
 
 ::: methode
@@ -1643,6 +1234,10 @@ On compare $\sigma(S_n) = 2\sqrt{n}$ et $\sigma(M_n) = \frac{2}{\sqrt{n}}$.
 
 ::: resultat
 Plus l’échantillon est grand, plus la durée moyenne observée est proche de $E(X) = 6$ minutes, alors que la durée totale est de plus en plus dispersée.
+:::
+
+::: attention Erreur fréquente
+Croire que la durée totale se concentre : $\sigma(S_n) = 2\sqrt{n}$ augmente avec $n$ ; c’est la **moyenne** qui se concentre.
 :::
 
 ::: retenir
@@ -1664,6 +1259,245 @@ Solution:
 3. $E(M_{25}) = 6$, $V(M_{25}) = 0{,}16$, $\sigma(M_{25}) = 0{,}4$.
 4. $\sigma(M_n) = \frac{2}{\sqrt{n}} \leq 0{,}25 \iff n \geq 64$ : $n = 64$.
 5. $\sigma(S_n) = 2\sqrt{n}$ augmente ; $\sigma(M_n) = \frac{2}{\sqrt{n}}$ tend vers $0$ : la moyenne se concentre autour de $6$ minutes.
+
+===
+
+=== Problème - Contrôle qualité, jeux et échantillons
+Id: 1287
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Résoudre des problèmes faisant intervenir sommes de variables aléatoires, espérance, variance et échantillons.
+
+1. Une usine produit des composants électroniques ; chacun est défectueux avec la probabilité $p = 0{,}05$, indépendamment des autres. On teste un lot de $100$ composants. Soit $X$ le nombre de composants défectueux du lot.
+   - a) Donner la loi de $X$ et calculer $E(X)$ et $V(X)$.
+   - b) Soit $F = \frac{X}{100}$ la fréquence de défauts. Calculer $E(F)$ et $V(F)$.
+   - c) Interpréter ces résultats.
+2. Un jeu consiste à lancer $5$ dés équilibrés ; on note $S$ la somme obtenue. Le joueur gagne $20$ points si $S \geq 25$, $10$ points si $20 \leq S \leq 24$, et $0$ point sinon. Un dénombrement des $6^5 = 7\,776$ résultats possibles donne $P(S \geq 25) \approx 0{,}0324$ et $P(20 \leq S \leq 24) \approx 0{,}2728$.
+   - a) Montrer que $E(S) = 17{,}5$ et $V(S) = \frac{175}{12}$, sachant qu’un dé a pour espérance $3{,}5$ et pour variance $\frac{35}{12}$.
+   - b) Soit $G$ le gain du joueur. Calculer $E(G)$.
+   - c) Le joueur mise $8$ points pour jouer. Soit $N = G - 8$ son gain net. Calculer $E(N)$ et interpréter.
+3. On effectue $50$ tirages avec remise dans une urne contenant $10$ boules : $7$ rouges et $3$ bleues. Soit $X$ le nombre de boules rouges et $Y$ le nombre de boules bleues obtenues.
+   - a) Donner les lois de $X$ et de $Y$, puis leurs espérances et leurs variances.
+   - b) Justifier que $X + Y = 50$, puis donner $E(X + Y)$ et $V(X + Y)$.
+   - c) Soit $F_X = \frac{X}{50}$ et $F_Y = \frac{Y}{50}$ les fréquences. Calculer $E(F_X + F_Y)$.
+4. Dans une population, $60$ % des individus ont une certaine caractéristique. On prélève au hasard, avec remise, un échantillon de $200$ individus. Soit $X$ le nombre d’individus de l’échantillon ayant cette caractéristique.
+   - a) Donner la loi de $X$ et calculer $E(X)$ et $\sigma(X)$.
+   - b) Soit $F = \frac{X}{200}$ la fréquence observée. Calculer $E(F)$ et $\sigma(F)$.
+   - c) Calculer les bornes de l’intervalle $I = [E(F) - 2\sigma(F)\,;E(F) + 2\sigma(F)]$, arrondies au millième.
+5. Un système comporte $3$ composants qui fonctionnent indépendamment, chacun avec la probabilité $0{,}9$. Le système fonctionne si au moins $2$ composants fonctionnent. On note $X_i$ la variable qui vaut $1$ si le $i$-ème composant fonctionne, $0$ sinon.
+   - a) Donner la loi de chaque $X_i$, puis $E(X_i)$ et $V(X_i)$.
+   - b) Soit $N = X_1 + X_2 + X_3$ le nombre de composants qui fonctionnent. Calculer $E(N)$ et $V(N)$.
+   - c) Donner la loi de $N$, retrouver $E(N)$, puis calculer la probabilité que le système fonctionne.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Contrôle qualité
+
+::: methode
+$100$ épreuves indépendantes « défectueux ou non » : loi binomiale ; puis $F = \frac{1}{100}X$.
+:::
+
+::: etape a) Loi de $X$, espérance et variance
+$X \sim \mathcal{B}(100\,;0{,}05)$, donc $E(X) = 100 \times 0{,}05 = 5$ et $V(X) = 100 \times 0{,}05 \times 0{,}95 = 4{,}75$.
+:::
+
+::: etape b) Fréquence $F$
+$$
+\begin{aligned}
+E(F) &= \frac{E(X)}{100} = 0{,}05 \\
+V(F) &= \frac{V(X)}{100^2} \\
+&= \frac{4{,}75}{10\,000} = 0{,}000\,475
+\end{aligned}
+$$
+:::
+
+::: etape c) Interprétation
+En moyenne, un lot contient $5$ composants défectueux, soit une fréquence de défauts de $5$ %. L’écart type $\sigma(F) = \sqrt{0{,}000\,475} \approx 0{,}022$ mesure la dispersion de cette fréquence d’un lot à l’autre : environ $2{,}2$ points de pourcentage.
+:::
+
+::: resultat
+$X \sim \mathcal{B}(100\,;0{,}05)$, $E(X) = 5$, $V(X) = 4{,}75$ ; $E(F) = 0{,}05$ et $V(F) = 0{,}000\,475$.
+:::
+
+::: attention Erreur fréquente
+Diviser la variance par $100$ au lieu de $100^2$ : $V(F) = \frac{4{,}75}{10\,000} = 0{,}000\,475$.
+:::
+
+## Question 2 : Jeu avec cinq dés
+
+::: methode
+Linéarité et additivité pour $S$ ; définition de l’espérance pour $G$ ; linéarité pour $N$.
+:::
+
+::: etape a) Espérance et variance de $S$
+$S = D_1 + \cdots + D_5$, somme des résultats des $5$ dés, lancés indépendamment :
+$$
+\begin{aligned}
+E(S) &= 5 \times 3{,}5 = 17{,}5 \\
+V(S) &= 5 \times \frac{35}{12} = \frac{175}{12}
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: etape b) Loi de $G$ et espérance
+$G$ prend les valeurs $20$, $10$ et $0$ avec les probabilités $0{,}0324$, $0{,}2728$ et $1 - 0{,}0324 - 0{,}2728 = 0{,}6948$ :
+$$
+\begin{aligned}
+E(G) &\approx 20 \times 0{,}0324 \\
+&\quad + 10 \times 0{,}2728 + 0 \times 0{,}6948 \\
+&\approx 0{,}648 + 2{,}728 \\
+&\approx 3{,}38
+\end{aligned}
+$$
+:::
+
+::: etape c) Gain net
+$$E(N) = E(G - 8) = E(G) - 8 \approx -4{,}62$$
+:::
+
+::: resultat
+$E(S) = 17{,}5$, $V(S) = \frac{175}{12}$, $E(G) \approx 3{,}38$ points et $E(N) \approx -4{,}62$ : en moyenne, le joueur perd environ $4{,}62$ points par partie, le jeu lui est défavorable.
+:::
+
+::: attention Erreur fréquente
+Oublier la mise : le gain net moyen est le gain moyen moins le prix de la partie, d’où une valeur négative.
+:::
+
+## Question 3 : Deux couleurs de boules
+
+::: methode
+Lois binomiales ; puis on remarque que $X + Y$ est constant.
+:::
+
+::: etape a) Lois, espérances et variances
+$X \sim \mathcal{B}(50\,;0{,}7)$ : $E(X) = 35$ et $V(X) = 50 \times 0{,}7 \times 0{,}3 = 10{,}5$.
+
+$Y \sim \mathcal{B}(50\,;0{,}3)$ : $E(Y) = 15$ et $V(Y) = 50 \times 0{,}3 \times 0{,}7 = 10{,}5$.
+:::
+
+::: etape b) Somme $X + Y$
+Chaque tirage donne une boule rouge ou une boule bleue : $X + Y = 50$, quel que soit le résultat. Donc
+$$E(X + Y) = 50 \quad \text{et} \quad V(X + Y) = 0,$$
+car une variable constante a une variance nulle. On retrouve $E(X) + E(Y) = 35 + 15 = 50$.
+:::
+
+::: attention Erreur fréquente
+Ici $V(X) + V(Y) = 21 \neq V(X + Y)$ : $X$ et $Y$ ne sont pas indépendantes, puisque $Y = 50 - X$.
+:::
+
+::: etape c) Somme des fréquences
+$F_X + F_Y = \frac{X + Y}{50} = 1$, donc $E(F_X + F_Y) = 1$.
+:::
+
+::: resultat
+$E(X) = 35$, $V(X) = 10{,}5$, $E(Y) = 15$, $V(Y) = 10{,}5$ ; $E(X + Y) = 50$, $V(X + Y) = 0$ ; $E(F_X + F_Y) = 1$.
+:::
+
+## Question 4 : Échantillon de taille $200$
+
+::: methode
+Loi binomiale pour $X$, puis $F = \frac{1}{200}X$ : $E(F) = \frac{E(X)}{200}$ et $\sigma(F) = \frac{\sigma(X)}{200}$.
+:::
+
+::: etape a) Loi de $X$, espérance et écart type
+$X \sim \mathcal{B}(200\,;0{,}6)$ : $E(X) = 120$, $V(X) = 200 \times 0{,}6 \times 0{,}4 = 48$ et $\sigma(X) = \sqrt{48} = 4\sqrt{3} \approx 6{,}93$.
+:::
+
+::: etape b) Fréquence $F$
+$$
+\begin{aligned}
+E(F) &= \frac{120}{200} = 0{,}6 \\
+\sigma(F) &= \frac{4\sqrt{3}}{200} = \frac{\sqrt{3}}{50} \approx 0{,}034\,6
+\end{aligned}
+$$
+:::
+
+::: etape c) Intervalle $I$
+$2\sigma(F) \approx 0{,}069\,3$, donc
+$$
+\begin{aligned}
+E(F) - 2\sigma(F) &\approx 0{,}6 - 0{,}069\,3 \\
+&\approx 0{,}531 \\
+E(F) + 2\sigma(F) &\approx 0{,}6 + 0{,}069\,3 \\
+&\approx 0{,}669
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$E(X) = 120$, $\sigma(X) \approx 6{,}93$, $E(F) = 0{,}6$, $\sigma(F) \approx 0{,}034\,6$ et $I \approx [0{,}531\,;0{,}669]$.
+:::
+
+::: attention Erreur fréquente
+Garder l’écart type de $X$ pour la fréquence : $\sigma(F) = \frac{\sigma(X)}{200}$.
+:::
+
+::: remarque Que représente cet intervalle ?
+$F \in I$ équivaut à $107 \leq X \leq 133$. Avec la loi binomiale (calculatrice), $P(107 \leq X \leq 133) \approx 0{,}949$ : environ $95$ % des échantillons de taille $200$ ont une fréquence dans $I$. L’inégalité de Bienaymé-Tchebychev (chapitre suivant) garantit, sans calcul, au moins $75$ %.
+:::
+
+## Question 5 : Système à $3$ composants
+
+::: methode
+Décomposition en variables de Bernoulli, puis loi binomiale.
+:::
+
+::: etape a) Loi de chaque $X_i$
+$X_i$ suit la loi de Bernoulli de paramètre $0{,}9$ : $E(X_i) = 0{,}9$ et $V(X_i) = 0{,}9 \times 0{,}1 = 0{,}09$.
+:::
+
+::: etape b) Espérance et variance de $N$
+Linéarité, puis indépendance des composants :
+$$
+\begin{aligned}
+E(N) &= 3 \times 0{,}9 = 2{,}7 \\
+V(N) &= 3 \times 0{,}09 = 0{,}27
+\end{aligned}
+$$
+:::
+
+::: etape c) Loi de $N$
+$N \sim \mathcal{B}(3\,;0{,}9)$ :
+
+| $k$ | $P(N = k)$ |
+|---|---|
+| $0$ | $0{,}001$ |
+| $1$ | $0{,}027$ |
+| $2$ | $0{,}243$ |
+| $3$ | $0{,}729$ |
+
+On retrouve $E(N) = 0{,}027 + 2 \times 0{,}243 + 3 \times 0{,}729$, soit $2{,}7$.
+:::
+
+::: etape c) Le système fonctionne
+$$P(N \geq 2) = 0{,}243 + 0{,}729 = 0{,}972$$
+:::
+
+::: resultat
+$E(X_i) = 0{,}9$, $V(X_i) = 0{,}09$ ; $E(N) = 2{,}7$, $V(N) = 0{,}27$ ; $N \sim \mathcal{B}(3\,;0{,}9)$ et le système fonctionne avec la probabilité $0{,}972$.
+:::
+
+::: attention Erreur fréquente
+Additionner les probabilités de fonctionnement : on écrit $N$ comme une somme de variables de Bernoulli indépendantes.
+:::
+
+::: retenir
+Avant d’ajouter des variances, on vérifie l’indépendance : deux comptages liés (comme $X + Y = 50$) ne sont pas indépendants.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $X \sim \mathcal{B}(100\,;0{,}05)$, $E(X) = 5$, $V(X) = 4{,}75$ ; $E(F) = 0{,}05$, $V(F) = 0{,}000\,475$ : en moyenne $5$ % de défauts, avec un écart type d’environ $2{,}2$ points.
+2. $E(S) = 17{,}5$, $V(S) = \frac{175}{12}$ ; $E(G) \approx 3{,}38$ points ; $E(N) \approx -4{,}62$ : jeu défavorable au joueur.
+3. $X \sim \mathcal{B}(50\,;0{,}7)$, $Y \sim \mathcal{B}(50\,;0{,}3)$, $E(X) = 35$, $E(Y) = 15$, $V(X) = V(Y) = 10{,}5$ ; $E(X + Y) = 50$, $V(X + Y) = 0$ ; $E(F_X + F_Y) = 1$.
+4. $X \sim \mathcal{B}(200\,;0{,}6)$, $E(X) = 120$, $\sigma(X) \approx 6{,}93$ ; $E(F) = 0{,}6$, $\sigma(F) \approx 0{,}034\,6$ ; $I \approx [0{,}531\,;0{,}669]$.
+5. $X_i$ de Bernoulli de paramètre $0{,}9$ ; $E(N) = 2{,}7$, $V(N) = 0{,}27$ ; $N \sim \mathcal{B}(3\,;0{,}9)$ ; $P(N \geq 2) = 0{,}972$.
 
 ===
 
@@ -1708,9 +1542,15 @@ $$
 [IMAGE_2]
 
 ::: resultat
-| $x$ | $0$ | $1\,000$ | $5\,000$ |
-|---|---|---|---|
-| $P(X = x)$ | $0{,}97$ | $0{,}02$ | $0{,}01$ |
+| $x$ | $P(X = x)$ |
+|---|---|
+| $0$ | $0{,}97$ |
+| $1\,000$ | $0{,}02$ |
+| $5\,000$ | $0{,}01$ |
+:::
+
+::: attention Erreur fréquente
+Oublier le cas sans sinistre : $P(X = 0) = 1 - 0{,}02 - 0{,}01 = 0{,}97$.
 :::
 
 ## Question 2 : Espérance, variance et écart type de $X$
@@ -1749,6 +1589,10 @@ $$\sigma(X) = \sqrt{265\,100} \approx 514{,}88$$
 $E(X) = 70$ euros, $V(X) = 265\,100$ et $\sigma(X) \approx 514{,}88$ euros.
 :::
 
+::: attention Erreur fréquente
+Oublier de retrancher le carré de l’espérance : la variance est la moyenne des carrés des écarts à $E(X)$.
+:::
+
 ## Question 3 : Bénéfice sur un contrat
 
 ::: methode
@@ -1767,6 +1611,10 @@ $$
 
 ::: resultat
 $E(B) = 30$ euros et $\sigma(B) \approx 514{,}88$ euros : sur un seul contrat, le bénéfice moyen est faible devant sa dispersion (il peut valoir $-4\,900$ euros).
+:::
+
+::: attention Erreur fréquente
+Croire que la prime change la dispersion : $B = 100 - X$ a le même écart type que $X$.
 :::
 
 ## Question 4 : $1\,000$ contrats
@@ -1801,6 +1649,10 @@ $$
 $E(T) = 30\,000$ euros, $\sigma(T) \approx 16\,282$ euros ; $E(M) = 30$ euros et $\sigma(M) \approx 16{,}28$ euros, environ $\sqrt{1\,000} \approx 31{,}6$ fois moins que $\sigma(B)$.
 :::
 
+::: attention Erreur fréquente
+Multiplier l’écart type par $1\,000$ : $\sigma(T) = \sqrt{1\,000} \times \sigma(B) \approx 16\,282$ euros.
+:::
+
 ::: retenir
 C’est le principe de la **mutualisation** : en regroupant beaucoup de contrats indépendants, l’assureur ne change pas le bénéfice moyen par contrat ($30$ euros), mais il divise sa dispersion par $\sqrt{n}$. Le bénéfice devient presque prévisible.
 :::
@@ -1824,7 +1676,7 @@ $$
 Il faut au minimum $10\,604$ contrats.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Utiliser la valeur exacte $V(B) = 265\,100$ plutôt que l’arrondi $514{,}88$ : avec un écart type arrondi, on peut se tromper d’une unité sur $n$.
 :::
 
@@ -1838,7 +1690,7 @@ Solution:
 
 ===
 
-=== Type examen - Chaîne de production
+=== Type bac - Chaîne de production
 Id: 5250
 Difficulté: hard
 
@@ -1850,41 +1702,43 @@ Un atelier usine des pièces métalliques.
 
 La durée d’usinage $X$ d’une pièce, en minutes, suit la loi suivante.
 
-| $x$ | $8$ | $10$ | $12$ |
-|---|---|---|---|
-| $P(X = x)$ | $0{,}2$ | $0{,}5$ | $0{,}3$ |
+| $x$ | $P(X = x)$ |
+|---|---|
+| $8$ | $0{,}2$ |
+| $10$ | $0{,}5$ |
+| $12$ | $0{,}3$ |
 
-**A1.** Calculer $E(X)$, $V(X)$ et $\sigma(X)$.
+1. Calculer $E(X)$, $V(X)$ et $\sigma(X)$.
 
-**A2.** Le coût de production d’une pièce, en euros, est $C = 0{,}5X + 3$. Calculer $E(C)$, $V(C)$ et $\sigma(C)$.
+2. Le coût de production d’une pièce, en euros, est $C = 0{,}5X + 3$. Calculer $E(C)$, $V(C)$ et $\sigma(C)$.
 
 **Partie B : Pièces défectueuses**
 
 Chaque pièce est défectueuse avec la probabilité $0{,}04$, indépendamment des autres. On fabrique un lot de $50$ pièces et on note $D$ le nombre de pièces défectueuses du lot.
 
-**B1.** Écrire $D$ comme une somme de variables de Bernoulli, puis donner la loi de $D$.
+3. Écrire $D$ comme une somme de variables de Bernoulli, puis donner la loi de $D$.
 
-**B2.** Calculer $E(D)$ et $V(D)$.
+4. Calculer $E(D)$ et $V(D)$.
 
-**B3.** Calculer $P(D = 0)$ et $P(D \leq 2)$, arrondies au millième.
+5. Calculer $P(D = 0)$ et $P(D \leq 2)$, arrondies au millième.
 
-**B4.** Les coûts $C_1, \dots, C_{50}$ des $50$ pièces du lot sont indépendants et suivent la loi de $C$. On note $K = C_1 + \cdots + C_{50}$ le coût de production du lot.
-- a) Calculer $E(K)$ et $\sigma(K)$, arrondi au centième.
-- b) Chaque pièce défectueuse entraîne en plus un coût de reprise de $6$ euros : le coût total du lot est $K + 6D$. Calculer son espérance.
+6. Les coûts $C_1, \dots, C_{50}$ des $50$ pièces du lot sont indépendants et suivent la loi de $C$. On note $K = C_1 + \cdots + C_{50}$ le coût de production du lot.
+   - a) Calculer $E(K)$ et $\sigma(K)$, arrondi au centième.
+   - b) Chaque pièce défectueuse entraîne en plus un coût de reprise de $6$ euros : le coût total du lot est $K + 6D$. Calculer son espérance.
 
 **Partie C : Contrôle de la durée moyenne**
 
 Le responsable chronomètre $n$ pièces : leurs durées forment un échantillon de taille $n$ de la loi de $X$, de moyenne $M_n$.
 
-**C1.** Calculer $E(M_{49})$ et $\sigma(M_{49})$.
+7. Calculer $E(M_{49})$ et $\sigma(M_{49})$.
 
-**C2.** Déterminer le plus petit entier $n$ tel que $\sigma(M_n) \leq 0{,}1$.
+8. Déterminer le plus petit entier $n$ tel que $\sigma(M_n) \leq 0{,}1$.
 
 Étapes:
 <!-- optitab:1 -->
-## Partie A : Durée et coût d’usinage
+**Partie A : Durée et coût d’usinage**
 
-## Question A1 : Espérance, variance et écart type de $X$
+## Question 1 : Espérance, variance et écart type de $X$
 
 ::: methode
 Définitions de l’espérance et de la variance.
@@ -1917,7 +1771,11 @@ donc $\sigma(X) = \sqrt{1{,}96} = 1{,}4$.
 $E(X) = 10{,}2$ min, $V(X) = 1{,}96$ et $\sigma(X) = 1{,}4$ min.
 :::
 
-## Question A2 : Coût d’une pièce
+::: attention Erreur fréquente
+Oublier les probabilités dans la variance : chaque carré d’écart est multiplié par sa probabilité.
+:::
+
+## Question 2 : Coût d’une pièce
 
 ::: methode
 $C = 0{,}5X + 3$ : $E(C) = 0{,}5E(X) + 3$ et $V(C) = 0{,}5^2\,V(X)$.
@@ -1937,9 +1795,13 @@ $$
 $E(C) = 8{,}10$ euros, $V(C) = 0{,}49$ et $\sigma(C) = 0{,}70$ euro.
 :::
 
-## Partie B : Pièces défectueuses
+::: attention Erreur fréquente
+Ajouter $3$ à la variance : $V(0{,}5X + 3) = 0{,}5^2 \times V(X) = 0{,}49$.
+:::
 
-## Question B1 : Loi de $D$
+**Partie B : Pièces défectueuses**
+
+## Question 3 : Loi de $D$
 
 ::: methode
 On associe à chaque pièce une variable qui vaut $1$ si elle est défectueuse.
@@ -1954,7 +1816,11 @@ $$D = Y_1 + Y_2 + \cdots + Y_{50}.$$
 $D$ est la somme de $50$ variables de Bernoulli indépendantes de paramètre $0{,}04$ : $D \sim \mathcal{B}(50\,;0{,}04)$.
 :::
 
-## Question B2 : Espérance et variance de $D$
+::: attention Erreur fréquente
+Oublier l’indépendance des pièces : c’est elle qui fait de $D$ une variable de loi binomiale.
+:::
+
+## Question 4 : Espérance et variance de $D$
 
 ::: methode
 Linéarité, puis additivité des variances (les $Y_i$ sont indépendantes).
@@ -1973,7 +1839,11 @@ $$
 $E(D) = 2$ et $V(D) = 1{,}92$.
 :::
 
-## Question B3 : Probabilités
+::: attention Erreur fréquente
+Prendre $V(D) = np = 2$ : $V(D) = 50 \times 0{,}04 \times 0{,}96 = 1{,}92$.
+:::
+
+## Question 5 : Probabilités
 
 ::: methode
 $P(D = k) = \binom{50}{k} \times 0{,}04^k \times 0{,}96^{50 - k}$ ; on additionne les cas $k = 0$, $1$, $2$.
@@ -2004,7 +1874,11 @@ $$
 $P(D = 0) \approx 0{,}130$ et $P(D \leq 2) \approx 0{,}677$.
 :::
 
-## Question B4 : Coût du lot
+::: attention Erreur fréquente
+Calculer seulement $P(D = 2)$ : « au plus $2$ » regroupe $D = 0$, $D = 1$ et $D = 2$.
+:::
+
+## Question 6 : Coût du lot
 
 ::: methode
 Additivité pour $K$ (coûts indépendants) ; linéarité seule pour $K + 6D$.
@@ -2033,13 +1907,17 @@ $$
 $E(K) = 405$ euros, $\sigma(K) \approx 4{,}95$ euros ; le coût total moyen d’un lot est $417$ euros.
 :::
 
-::: attention
+::: attention Erreur fréquente
+Écrire $\sigma(K) = 50\,\sigma(C)$ : ce sont les variances qui s’ajoutent, $\sigma(K) = \sqrt{50} \times 0{,}7 \approx 4{,}95$.
+:::
+
+::: remarque
 La linéarité de l’espérance ne demande **aucune** hypothèse d’indépendance : on n’a pas besoin de savoir si $K$ et $D$ sont indépendantes. Pour calculer $V(K + 6D)$, en revanche, il le faudrait.
 :::
 
-## Partie C : Contrôle de la durée moyenne
+**Partie C : Contrôle de la durée moyenne**
 
-## Question C1 : Moyenne de $49$ durées
+## Question 7 : Moyenne de $49$ durées
 
 ::: methode
 Échantillon de taille $n$ : $E(M_n) = E(X)$ et $\sigma(M_n) = \frac{\sigma(X)}{\sqrt{n}}$.
@@ -2058,7 +1936,11 @@ $$
 $E(M_{49}) = 10{,}2$ min et $\sigma(M_{49}) = 0{,}2$ min.
 :::
 
-## Question C2 : Taille d’échantillon
+::: attention Erreur fréquente
+Diviser par $49$ au lieu de $\sqrt{49}$ : $\sigma(M_{49}) = \frac{1{,}4}{7} = 0{,}2$.
+:::
+
+## Question 8 : Taille d’échantillon
 
 ::: methode
 On résout $\frac{1{,}4}{\sqrt{n}} \leq 0{,}1$.
@@ -2077,12 +1959,406 @@ $$
 Il faut chronométrer au moins $196$ pièces.
 :::
 
+::: attention Erreur fréquente
+Mal résoudre l’inégalité : $\frac{1{,}4}{\sqrt{n}} \le 0{,}1$ équivaut à $\sqrt{n} \ge 14$, soit $n \ge 196$.
+:::
+
+::: retenir
+Un sujet de bac enchaîne souvent une transformation affine $aX + b$, une loi binomiale vue comme somme de variables de Bernoulli, puis la précision $\frac{\sigma(X)}{\sqrt{n}}$ d’une moyenne.
+:::
+
 Solution:
 <!-- optitab:1 -->
-**Partie A.** A1 : $E(X) = 10{,}2$, $V(X) = 1{,}96$, $\sigma(X) = 1{,}4$. A2 : $E(C) = 8{,}1$, $V(C) = 0{,}49$, $\sigma(C) = 0{,}7$.
+1. $E(X) = 10{,}2$, $V(X) = 1{,}96$, $\sigma(X) = 1{,}4$.
+2. $E(C) = 8{,}1$, $V(C) = 0{,}49$, $\sigma(C) = 0{,}7$.
+3. $D = Y_1 + \cdots + Y_{50}$, $D \sim \mathcal{B}(50\,;0{,}04)$.
+4. $E(D) = 2$, $V(D) = 1{,}92$.
+5. $P(D = 0) \approx 0{,}130$, $P(D \leq 2) \approx 0{,}677$.
+6. $E(K) = 405$, $\sigma(K) \approx 4{,}95$ ; $E(K + 6D) = 417$ euros.
+7. $E(M_{49}) = 10{,}2$, $\sigma(M_{49}) = 0{,}2$.
+8. $n = 196$.
 
-**Partie B.** B1 : $D = Y_1 + \cdots + Y_{50}$, $D \sim \mathcal{B}(50\,;0{,}04)$. B2 : $E(D) = 2$, $V(D) = 1{,}92$. B3 : $P(D = 0) \approx 0{,}130$, $P(D \leq 2) \approx 0{,}677$. B4 : $E(K) = 405$, $\sigma(K) \approx 4{,}95$ ; $E(K + 6D) = 417$ euros.
+===
 
-**Partie C.** C1 : $E(M_{49}) = 10{,}2$, $\sigma(M_{49}) = 0{,}2$. C2 : $n = 196$.
+=== Type bac - Synthèse : sommes de variables aléatoires
+Id: 1288
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Cet exercice de synthèse mobilise toutes les méthodes du chapitre. Les parties sont indépendantes.
+
+**Partie A : Linéarité de l’espérance**
+
+1. On lance trois dés équilibrés indépendants, de résultats $X$, $Y$ et $Z$, avec $E(X) = E(Y) = E(Z) = 3{,}5$. Calculer l’espérance de $S = X + Y + Z$.
+
+2. $X$ et $Y$ sont deux variables aléatoires telles que $E(X) = 4$ et $E(Y) = 6$. Calculer $E(2X + 3Y - 1)$.
+
+3. On lance $4$ fois une pièce équilibrée. À chaque lancer, on gagne $3$ points si l’on obtient pile et on perd $1$ point sinon. Soit $G$ le gain total. Calculer $E(G)$.
+
+**Partie B : Additivité de la variance**
+
+4. On lance deux dés équilibrés indépendants, de résultats $X$ et $Y$, avec $V(X) = V(Y) = \frac{35}{12}$. Calculer la variance de $S = X + Y$.
+
+5. $X$ et $Y$ sont deux variables aléatoires **indépendantes** telles que $V(X) = 5$ et $V(Y) = 3$. Calculer $V(2X - Y + 1)$.
+
+6. On lance $6$ fois une pièce équilibrée. Soit $X$ le nombre de piles. Calculer $V(X)$.
+
+**Partie C : Loi binomiale**
+
+7. On répète $20$ fois, de façon indépendante, une épreuve de Bernoulli de probabilité de succès $p = 0{,}4$. Soit $X$ le nombre de succès.
+   - a) Donner la loi de $X$.
+   - b) Écrire $X$ comme une somme de variables de Bernoulli.
+   - c) Calculer $E(X)$ et $V(X)$.
+
+8. Dans une urne contenant $8$ boules dont $5$ rouges, on effectue $15$ tirages avec remise. Soit $X$ le nombre de boules rouges obtenues.
+   - a) Donner la loi de $X$.
+   - b) Calculer $E(X)$ et $\sigma(X)$.
+
+**Partie D : Échantillons et fréquences**
+
+9. On lance $100$ fois un dé équilibré. Chaque lancer a pour espérance $3{,}5$ et pour variance $\frac{35}{12}$.
+   - a) Soit $S_{100}$ la somme des résultats. Calculer $E(S_{100})$ et $\sigma(S_{100})$.
+   - b) Soit $M_{100} = \frac{S_{100}}{100}$ la moyenne. Calculer $E(M_{100})$ et $\sigma(M_{100})$.
+
+10. Dans une population, $45$ % des individus ont une caractéristique. On prélève au hasard, avec remise, un échantillon de $80$ individus. Soit $F$ la fréquence de la caractéristique dans l’échantillon.
+   - a) Calculer $E(F)$ et $V(F)$.
+   - b) Calculer les bornes de l’intervalle $[E(F) - 2\sigma(F)\,;E(F) + 2\sigma(F)]$, arrondies au millième.
+
+**Partie E : Synthèse**
+
+11. Un système comporte $4$ composants qui fonctionnent indépendamment les uns des autres, chacun avec la probabilité $0{,}85$. Soit $N$ le nombre de composants qui fonctionnent.
+   - a) Donner la loi de $N$ et calculer $E(N)$ et $V(N)$.
+   - b) Le système fonctionne si au moins $3$ composants fonctionnent. Calculer la probabilité que le système fonctionne.
+
+Étapes:
+<!-- optitab:1 -->
+**Partie A : Linéarité de l’espérance**
+
+## Question 1 : Somme de trois dés
+
+::: methode
+Linéarité de l’espérance.
+:::
+
+::: etape Calcul
+$$E(S) = E(X) + E(Y) + E(Z) = 3 \times 3{,}5 = 10{,}5$$
+:::
+
+::: resultat
+$E(S) = 10{,}5$.
+:::
+
+::: attention Erreur fréquente
+Chercher la loi de $S$ : la linéarité donne directement $E(S) = 3 \times 3{,}5 = 10{,}5$.
+:::
+
+## Question 2 : Espérance de $2X + 3Y - 1$
+
+::: methode
+$E(aX + bY + c) = aE(X) + bE(Y) + c$, sans hypothèse d’indépendance.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+E(2X + 3Y - 1) &= 2E(X) + 3E(Y) - 1 \\
+&= 2 \times 4 + 3 \times 6 - 1 \\
+&= 25
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(2X + 3Y - 1) = 25$.
+:::
+
+::: attention Erreur fréquente
+Oublier la constante : $E(2X + 3Y - 1) = 2 \times 4 + 3 \times 6 - 1 = 25$.
+:::
+
+## Question 3 : Gain total sur $4$ lancers
+
+::: methode
+On écrit $G$ comme la somme des gains $G_1$, $G_2$, $G_3$, $G_4$ des quatre lancers.
+:::
+
+::: etape Gain d’un lancer
+$G_i$ vaut $3$ avec la probabilité $\frac{1}{2}$ et $-1$ avec la probabilité $\frac{1}{2}$ :
+$$E(G_i) = 3 \times \frac{1}{2} + (-1) \times \frac{1}{2} = 1.$$
+:::
+
+::: etape Linéarité
+$$
+\begin{aligned}
+&E(G) \\
+&= E(G_1) + E(G_2) + E(G_3) + E(G_4) \\
+&= 4 \times 1 \\
+&= 4
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(G) = 4$ points.
+:::
+
+::: attention Erreur fréquente
+Ne compter qu’un lancer : le gain moyen d’un lancer vaut $3 \times \frac{1}{2} - 1 \times \frac{1}{2} = 1$, et il y a $4$ lancers.
+:::
+
+**Partie B : Additivité de la variance**
+
+## Question 4 : Somme de deux dés
+
+::: methode
+Les dés sont indépendants : les variances s’ajoutent.
+:::
+
+::: etape Calcul
+$$V(S) = \frac{35}{12} + \frac{35}{12} = \frac{35}{6}$$
+:::
+
+::: resultat
+$V(S) = \frac{35}{6}$.
+:::
+
+::: attention Erreur fréquente
+Ajouter les écarts types : ce sont les variances qui s’ajoutent, $\frac{35}{12} + \frac{35}{12} = \frac{35}{6}$.
+:::
+
+## Question 5 : Variance de $2X - Y + 1$
+
+::: methode
+La constante ne change pas la variance ; $2X$ et $-Y$ sont indépendantes ; $V(aX) = a^2V(X)$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+V(2X - Y + 1) &= V(2X - Y) \\
+&= 2^2V(X) + (-1)^2V(Y) \\
+&= 4 \times 5 + 3 \\
+&= 23
+\end{aligned}
+$$
+:::
+
+::: resultat
+$V(2X - Y + 1) = 23$.
+:::
+
+::: attention Erreur fréquente
+Le signe moins disparaît dans le carré : on **ajoute** $V(Y)$, on ne le retranche pas.
+:::
+
+## Question 6 : Nombre de piles sur $6$ lancers
+
+::: methode
+$X$ suit une loi binomiale : $V(X) = np(1 - p)$.
+:::
+
+::: etape Calcul
+$X \sim \mathcal{B}\left(6\,;\frac{1}{2}\right)$, donc
+$$V(X) = 6 \times \frac{1}{2} \times \frac{1}{2} = \frac{3}{2}.$$
+:::
+
+::: resultat
+$V(X) = \frac{3}{2}$.
+:::
+
+::: attention Erreur fréquente
+Prendre $np$ pour la variance : $V(X) = 6 \times \frac{1}{2} \times \frac{1}{2} = \frac{3}{2}$.
+:::
+
+**Partie C : Loi binomiale**
+
+## Question 7 : Loi, décomposition, espérance et variance
+
+::: methode
+$20$ épreuves de Bernoulli identiques et indépendantes : schéma de Bernoulli.
+:::
+
+::: etape a) Loi de $X$
+$X$ compte les succès dans un schéma de Bernoulli de paramètres $n = 20$ et $p = 0{,}4$ : $X \sim \mathcal{B}(20\,;0{,}4)$.
+:::
+
+::: etape b) Décomposition
+$X = X_1 + X_2 + \cdots + X_{20}$, où $X_i$ vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon ; les $X_i$ sont indépendantes et suivent la loi de Bernoulli de paramètre $0{,}4$.
+:::
+
+::: etape c) Espérance et variance
+$$
+\begin{aligned}
+E(X) &= 20 \times 0{,}4 = 8 \\
+V(X) &= 20 \times 0{,}4 \times 0{,}6 = 4{,}8
+\end{aligned}
+$$
+:::
+
+::: resultat
+$X \sim \mathcal{B}(20\,;0{,}4)$, $E(X) = 8$ et $V(X) = 4{,}8$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’indépendance des $X_i$ : c’est elle qui permet d’additionner les variances, $V(X) = 20 \times 0{,}4 \times 0{,}6$.
+:::
+
+## Question 8 : Boules rouges
+
+::: methode
+Tirages avec remise : épreuves indépendantes de même probabilité de succès.
+:::
+
+::: etape a) Loi de $X$
+À chaque tirage, $P(\text{rouge}) = \frac{5}{8}$ ; donc $X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$.
+:::
+
+::: etape b) Espérance et écart type
+$$
+\begin{aligned}
+E(X) &= 15 \times \frac{5}{8} = \frac{75}{8} = 9{,}375 \\
+V(X) &= 15 \times \frac{5}{8} \times \frac{3}{8} = \frac{225}{64} \\
+\sigma(X) &= \sqrt{\frac{225}{64}} = \frac{15}{8} = 1{,}875
+\end{aligned}
+$$
+:::
+
+::: resultat
+$X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$, $E(X) = \frac{75}{8}$ et $\sigma(X) = \frac{15}{8}$.
+:::
+
+::: attention Erreur fréquente
+Donner la variance au lieu de l’écart type : $V(X) = \frac{225}{64}$, donc $\sigma(X) = \frac{15}{8}$.
+:::
+
+**Partie D : Échantillons et fréquences**
+
+## Question 9 : Somme et moyenne de $100$ lancers
+
+::: methode
+Échantillon de taille $n = 100$ : $E(S_n) = nE(X)$, $V(S_n) = nV(X)$, $E(M_n) = E(X)$, $V(M_n) = \frac{V(X)}{n}$.
+:::
+
+::: etape a) Somme $S_{100}$
+$$
+\begin{aligned}
+E(S_{100}) &= 100 \times 3{,}5 = 350 \\
+V(S_{100}) &= 100 \times \frac{35}{12} = \frac{875}{3} \\
+\sigma(S_{100}) &= \sqrt{\frac{875}{3}} \approx 17{,}08
+\end{aligned}
+$$
+:::
+
+::: etape b) Moyenne $M_{100}$
+$$
+\begin{aligned}
+E(M_{100}) &= 3{,}5 \\
+V(M_{100}) &= \frac{1}{100^2} \times \frac{875}{3} = \frac{7}{240} \\
+\sigma(M_{100}) &= \sqrt{\frac{7}{240}} \approx 0{,}171
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(S_{100}) = 350$, $\sigma(S_{100}) \approx 17{,}08$ ; $E(M_{100}) = 3{,}5$, $\sigma(M_{100}) \approx 0{,}171$.
+:::
+
+::: attention Erreur fréquente
+Écrire $\sigma(S_{100}) = 100\,\sigma(X)$ : c’est la variance qui est multipliée par $100$, donc $\sigma(S_{100}) = 10\,\sigma(X)$.
+:::
+
+## Question 10 : Fréquence dans un échantillon
+
+::: methode
+$F = \frac{X}{80}$ où $X$, le nombre d’individus ayant la caractéristique, suit $\mathcal{B}(80\,;0{,}45)$.
+:::
+
+::: etape a) Espérance et variance de $F$
+$E(X) = 80 \times 0{,}45 = 36$ et $V(X) = 80 \times 0{,}45 \times 0{,}55 = 19{,}8$, donc
+$$
+\begin{aligned}
+E(F) &= \frac{36}{80} = 0{,}45 \\
+V(F) &= \frac{19{,}8}{80^2} = 0{,}003\,093\,75
+\end{aligned}
+$$
+:::
+
+::: etape b) Intervalle
+$\sigma(F) = \sqrt{0{,}003\,093\,75} \approx 0{,}0556$, donc
+$$
+\begin{aligned}
+E(F) - 2\sigma(F) &\approx 0{,}45 - 0{,}1112 \\
+&\approx 0{,}339 \\
+E(F) + 2\sigma(F) &\approx 0{,}45 + 0{,}1112 \\
+&\approx 0{,}561
+\end{aligned}
+$$
+:::
+
+::: resultat
+$E(F) = 0{,}45$, $V(F) = 0{,}003\,093\,75$ et l’intervalle est environ $[0{,}339\,;0{,}561]$.
+:::
+
+::: attention Erreur fréquente
+Diviser la variance par $80$ : comme $F = \frac{X}{80}$, $V(F) = \frac{V(X)}{80^2}$.
+:::
+
+**Partie E : Synthèse**
+
+## Question 11 : Système à $4$ composants
+
+::: methode
+$N$ compte les composants qui fonctionnent, de façon indépendante : loi binomiale.
+:::
+
+::: etape a) Loi, espérance et variance
+$N \sim \mathcal{B}(4\,;0{,}85)$, donc
+$$
+\begin{aligned}
+E(N) &= 4 \times 0{,}85 = 3{,}4 \\
+V(N) &= 4 \times 0{,}85 \times 0{,}15 = 0{,}51
+\end{aligned}
+$$
+:::
+
+::: etape b) Probabilité que le système fonctionne
+$$
+\begin{aligned}
+P(N = 3) &= \binom{4}{3} \times 0{,}85^3 \times 0{,}15 \\
+&= 0{,}368\,475 \\
+P(N = 4) &= 0{,}85^4 = 0{,}522\,006\,25
+\end{aligned}
+$$
+Donc $P(N \geq 3) = P(N = 3) + P(N = 4)$, soit $0{,}368\,475 + 0{,}522\,006\,25 \approx 0{,}890$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$N \sim \mathcal{B}(4\,;0{,}85)$, $E(N) = 3{,}4$, $V(N) = 0{,}51$ ; le système fonctionne avec une probabilité d’environ $0{,}890$.
+:::
+
+::: attention Erreur fréquente
+Calculer seulement $P(N = 3)$ : « au moins $3$ » regroupe $N = 3$ et $N = 4$.
+:::
+
+::: retenir
+Linéarité de l’espérance (toujours), additivité de la variance (si indépendance), loi binomiale vue comme une somme de variables de Bernoulli, et $\sigma(M_n) = \frac{\sigma(X)}{\sqrt{n}}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $E(S) = 10{,}5$.
+2. $E(2X + 3Y - 1) = 25$.
+3. $E(G) = 4$ points.
+4. $V(S) = \frac{35}{6}$.
+5. $V(2X - Y + 1) = 23$.
+6. $V(X) = \frac{3}{2}$.
+7. $X \sim \mathcal{B}(20\,;0{,}4)$, $X = X_1 + \cdots + X_{20}$, $E(X) = 8$, $V(X) = 4{,}8$.
+8. $X \sim \mathcal{B}\left(15\,;\frac{5}{8}\right)$, $E(X) = \frac{75}{8}$, $\sigma(X) = \frac{15}{8}$.
+9. $E(S_{100}) = 350$, $\sigma(S_{100}) \approx 17{,}08$, $E(M_{100}) = 3{,}5$, $\sigma(M_{100}) \approx 0{,}171$.
+10. $E(F) = 0{,}45$, $V(F) = 0{,}003\,093\,75$, intervalle $[0{,}339\,;0{,}561]$.
+11. $N \sim \mathcal{B}(4\,;0{,}85)$, $E(N) = 3{,}4$, $V(N) = 0{,}51$, $P(N \geq 3) \approx 0{,}890$.
 
 ===

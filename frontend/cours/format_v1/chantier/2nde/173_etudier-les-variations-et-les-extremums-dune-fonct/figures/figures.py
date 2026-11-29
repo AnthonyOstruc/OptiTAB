@@ -149,7 +149,8 @@ FIGURES = {
 "parabole_2022": r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=7.4cm, height=5.6cm, xmin=-1.6, xmax=6.7, ymin=-12, ymax=7.2,
-  xtick={-1,1,2,3,4,5,6}, ytick={-10,-8,-6,-4,-2,2,4}]
+  xtick={-1,1,2,3,4,5,6}, ytick={-10,-8,-6,-4,-2,2,4}, yticklabels={$-10$,$-8$,$-6$,$-4$,,$2$,$4$}]
+  % « −2 » retiré : la parabole passait sur cette graduation
   \draw[seuil] (axis cs:-1.4,1) -- (axis cs:6.3,1);
   \sol{0}{4} \borneF{0} \borneF{4}
   \guidev{4}{1}
@@ -420,3 +421,153 @@ FIGURES["cours_affine_173"] = fig(
   \node[noteO,anchor=north east] at (axis cs:2.9,-1.2) {minimum $-1$ en $x=3$};
   \node[text=otNavy,anchor=south west] at (axis cs:1.6,2.1) {$y=-2x+5$};
 """)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# IV. La fonction inverse n'est pas décroissante sur la réunion : -1 < 1 et 1/(-1) < 1/1
+FIGURES["cours_inverse_reunion"] = fig(
+    r"width=6.4cm, height=6.4cm, xmin=-3.3, xmax=3.3, ymin=-3.3, ymax=3.3, xtick={-3,-2,-1,1,2,3}, xticklabels={}, ytick={-3,-2,2,3}, grid=both",
+    r"""
+  \addplot[courbe, domain=-3.2:-0.31, samples=80] {1/x};
+  \addplot[courbe, domain=0.31:3.2, samples=80] {1/x};
+  \fill[otOrange] (axis cs:-1,-1) circle (2.4pt);
+  \fill[otGreenDark] (axis cs:1,1) circle (2.4pt);
+  \draw[otOrange!85!black, line width=.7pt, dash pattern=on 2.5pt off 1.8pt] (axis cs:-1,0) -- (axis cs:-1,-1) -- (axis cs:0,-1);
+  \draw[otGreenDark, line width=.7pt, dash pattern=on 2.5pt off 1.8pt] (axis cs:1,0) -- (axis cs:1,1) -- (axis cs:0,1);
+  \node[anchor=north east, text=otOrange!85!black, font=\small] at (axis cs:-1.1,-1.15) {$(-1\,;-1)$};
+  \node[anchor=south west, text=otGreenDark, font=\small] at (axis cs:1.1,1.15) {$(1\,;1)$};
+""")
+XLAB["cours_inverse_reunion"] = [(-3, "c", "-3"), (-2, "c", "-2"), (-1, "h", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3")]
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : optimisation,
+# dichotomie, longueur approchée d'une courbe ; QCM, DS)
+# cours : produit maximal x(12 - x)
+FIGURES["cours_optim"] = fig(
+    r"width=6.6cm, height=5.4cm, xmin=-0.9, xmax=13.2, ymin=-5, ymax=42, xtick={2,4,6,8,10,12}, ytick={10,20,30,40}",
+    r"""
+  \addplot[courbe, domain=0:12] {x*(12-x)};
+  \draw[guide] (axis cs:6,0) -- (axis cs:6,36) -- (axis cs:0,36);
+  \pnt[otGreenDark]{6}{36}
+  \gxb{2}{2} \gxb{4}{4} \gxb{8}{8} \gxb{10}{10} \gxb{12}{12}
+  \node[grad,text=otGreenDark,anchor=north,yshift=-3.5pt] at (axis cs:6,0) {$6$};
+  \gyg{10}{10} \gyg{20}{20} \gyg{30}{30}
+  \node[grad,text=otGreenDark,anchor=east,xshift=-3.5pt] at (axis cs:0,36) {$36$};
+  \node[note,text=otGreenDark,anchor=south west] at (axis cs:6.3,36.5) {maximum $36$ en $x = 6$};
+  \node[etiq,text=otNavy,anchor=north west] at (axis cs:10.2,20) {$y = x(12 - x)$};
+""")
+
+# cours et 2e nouvel exercice : longueur approchée par des segments
+FIGURES["cours_longueur"] = fig(
+    r"width=6.2cm, height=6.2cm, xmin=-0.25, xmax=2.35, ymin=-0.5, ymax=4.5, xtick={0.5,1,1.5,2}, ytick={1,2,3,4}",
+    r"""
+  \addplot[courbe, domain=0:2.1] {x^2};
+  \draw[otOrange!90!black,line width=1.1pt] (axis cs:0,0) -- (axis cs:0.5,0.25) -- (axis cs:1,1) -- (axis cs:1.5,2.25) -- (axis cs:2,4);
+  \pnt[otOrange!90!black]{0}{0} \pnt[otOrange!90!black]{0.5}{0.25} \pnt[otOrange!90!black]{1}{1} \pnt[otOrange!90!black]{1.5}{2.25} \pnt[otOrange!90!black]{2}{4}
+  \gxb{0.5}{0{,}5} \gxb{1}{1} \gxb{1.5}{1{,}5} \gxb{2}{2}
+  \gyg{1}{1} \gyg{2}{2} \gyg{3}{3} \gyg{4}{4}
+  \node[etiq,text=otNavy,anchor=east] at (axis cs:1.55,3.3) {$y = x^2$};
+  \node[note,text=otOrange!85!black,anchor=north west,align=left] at (axis cs:1.05,0.9) {$4$ segments :\\longueur approchée};
+""")
+
+# 1er nouvel exercice : bénéfice B(x) = -2x^2 + 40x - 150 sur [0 ; 20]
+PBEN = r"width=7cm, height=6cm, xmin=-1.2, xmax=21.5, ymin=-165, ymax=75, xtick={2,4,6,8,10,12,14,16,18,20}, ytick={-150,-100,-50,50}"
+BBEN = r"""
+  \addplot[courbe, domain=0:20] {-2*x^2+40*x-150};
+  \gxh{5}{5} \gxh{15}{15} \gxh{20}{20}
+  \gyg{-150}{-150} \gyg{-100}{-100} \gyg{-50}{-50} \gyg{50}{50}
+  \node[etiq,text=otNavy,anchor=north west] at (axis cs:2.0,-130) {$\mathcal{C}_B$};
+"""
+FIGURES["n173_benefice_enonce"] = fig(PBEN, BBEN + r"  \gxh{10}{10}")
+FIGURES["n173_benefice_max"] = fig(PBEN, BBEN + r"""
+  \draw[guide] (axis cs:10,0) -- (axis cs:10,50) -- (axis cs:0,50);
+  \pnt[otGreenDark]{10}{50}
+  \node[grad,text=otGreenDark,anchor=north,yshift=-3.5pt] at (axis cs:10,0) {$10$};
+  \node[note,text=otGreenDark,anchor=south west] at (axis cs:10.4,52) {maximum $50$ en $x = 10$};
+""")
+FIGURES["n173_benefice_rentable"] = fig(PBEN, BBEN + r"""
+  \addplot[otGreenDark, line width=1.8pt, domain=5:15] {-2*x^2+40*x-150};
+  \sol{5}{15} \borneF{5} \borneF{15}
+  \node[note,text=otGreenDark,anchor=south] at (axis cs:10,58) {$B(x) \ge 0$ pour $x \in [5\,;15]$};
+  \gxh{10}{10}
+""")
+
+# 2e nouvel exercice : dichotomie sur f(x) = -x^2 + 4x + 1 et longueur de y = x^2 sur [0 ; 1]
+FIGURES["n173_dicho"] = fig(
+    r"width=6.6cm, height=5.6cm, xmin=-0.3, xmax=5.4, ymin=-4.8, ymax=6.4, xtick={1,2,3,4,5}, ytick={-4,-2,2,4}",
+    r"""
+  \addplot[courbe, domain=0:5] {-x^2+4*x+1};
+  \draw[guide] (axis cs:2.5,0) -- (axis cs:2.5,4.75);
+  \draw[guide] (axis cs:1.25,0) -- (axis cs:1.25,4.4375);
+  \draw[otGreenDark,line width=.8pt,dash pattern=on 3pt off 2pt] (axis cs:2,-4.6) -- (axis cs:2,5);
+  \pnt[otOrange!90!black]{2.5}{4.75} \pnt[otOrange!90!black]{1.25}{4.4375} \pnt[otGreenDark]{2}{5}
+  \gxb{3}{3} \gxb{4}{4} \gxb{5}{5}
+  \node[grad,anchor=north,yshift=-3.5pt] at (axis cs:2.5,0) {$2{,}5$};
+  \node[grad,anchor=north,yshift=-3.5pt] at (axis cs:1.25,0) {$1{,}25$};
+  \gyg{-4}{-4} \gyg{-2}{-2} \gyg{2}{2} \gyg{4}{4}
+  \node[note,text=otGreenDark,anchor=west] at (axis cs:2.1,-3.6) {maximum en $x = 2$};
+""")
+FIGURES["n173_longueur"] = fig(
+    r"width=6cm, height=5.6cm, xmin=-0.15, xmax=1.25, ymin=-0.2, ymax=1.25, xtick={0.5,1}, ytick={0.25,0.5,0.75,1}",
+    r"""
+  \addplot[courbe, domain=0:1.1] {x^2};
+  \draw[otOrange!90!black,line width=1.1pt] (axis cs:0,0) -- (axis cs:0.5,0.25) -- (axis cs:1,1);
+  \pnt[otOrange!90!black]{0}{0} \pnt[otOrange!90!black]{0.5}{0.25} \pnt[otOrange!90!black]{1}{1}
+  \gxb{0.5}{0{,}5} \gxb{1}{1}
+  \gyg{0.25}{0{,}25} \gyg{0.5}{0{,}5} \gyg{1}{1}
+  \node[note,text=otOrange!85!black,anchor=north west] at (axis cs:0.22,0.08) {$\approx 0{,}559$};
+  \node[note,text=otOrange!85!black,anchor=north west] at (axis cs:0.8,0.55) {$\approx 0{,}901$};
+  \node[etiq,text=otNavy,anchor=east] at (axis cs:0.95,1.05) {$y = x^2$};
+""")
+
+# 3e nouvel exercice (QCM) : une courbe compatible avec le tableau de variations
+FIGURES["n173_qcm_courbe"] = fig(
+    r"width=7cm, height=5.2cm, xmin=-4.6, xmax=5.7, ymin=-3.8, ymax=4.9, xtick={-4,-3,-2,-1,1,2,3,4,5}, ytick={-3,-2,-1,1,2,3,4}",
+    r"""
+  \draw[courbe] (axis cs:-4,-3) -- (axis cs:-1,4) -- (axis cs:2,0) -- (axis cs:5,2);
+  \draw[guide] (axis cs:-1,0) -- (axis cs:-1,4);
+  \pnt[otGreenDark]{-1}{4} \pnt[otOrange!90!black]{2}{0} \pnt{-4}{-3} \pnt{5}{2}
+  \gxb{-1}{-1} \gxb{1}{1} \gxb{3}{3} \gxb{4}{4} \gxb{5}{5} \gxh{-4}{-4} \gxh{-3}{-3}
+  \node[grad,anchor=north,yshift=-3.5pt] at (axis cs:2,0) {$2$};
+  \gyd{-3}{-3} \gyd{-2}{-2} \gyd{-1}{-1} \gyg{1}{1} \gyg{2}{2} \gyd{3}{3} \gyd{4}{4}
+  \node[note,text=otGreenDark,anchor=south] at (axis cs:-1,4.1) {maximum $4$};
+  \node[note,text=otOrange!85!black,anchor=north west] at (axis cs:2.1,-0.75) {minimum $0$ sur $[-1\,;5]$};
+""")
+
+# 4e nouvel exercice (DS) : f(x) = x^2 - 6x + 5 sur [0 ; 7]
+FIGURES["n173_ds"] = fig(
+    r"width=6.6cm, height=6.4cm, xmin=-0.6, xmax=7.6, ymin=-5.5, ymax=13.8, xtick={1,2,3,4,5,6,7}, ytick={-4,-2,2,4,6,8,10,12}",
+    r"""
+  \draw[seuil] (axis cs:-0.5,5) -- (axis cs:7.5,5);
+  \addplot[courbe, domain=0:7] {x^2-6*x+5};
+  \sol{0}{6} \borneF{0} \borneF{6}
+  \guidev{6}{5}
+  \draw[guide] (axis cs:3,0) -- (axis cs:3,-4);
+  \draw[guide] (axis cs:7,0) -- (axis cs:7,12);
+  \pnt[otOrange!90!black]{3}{-4} \pnt[otGreenDark]{7}{12}
+  \gxh{1}{1} \gxh{2}{2} \gxh{4}{4} \gxh{5}{5}
+  \node[grad,anchor=south,yshift=3.5pt] at (axis cs:3,0) {$3$};
+  \node[grad,anchor=north,yshift=-3.5pt] at (axis cs:6,0) {$6$};
+  \node[grad,anchor=north,yshift=-3.5pt] at (axis cs:7,0) {$7$};
+  \gyg{-4}{-4} \gyg{-2}{-2} \gyg{2}{2} \gyg{8}{8} \gyg{10}{10} \gyg{12}{12}
+  \node[note,text=otOrange!85!black,anchor=north] at (axis cs:3,-4.2) {minimum $-4$};
+  \node[note,text=otGreenDark,anchor=east] at (axis cs:6.85,12.4) {maximum $12$};
+  \node[etiq,text=otOrange!85!black,anchor=south west] at (axis cs:-0.5,5.2) {$y = 5$};
+""")
+
+# 3747 Q4 : zéros des deux fonctions affines
+FIGURES["n173_signes_3747"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=6.6cm, xmin=-3.5, xmax=3.5, ymin=-2.5, ymax=4.5,
+  xtick={-3,-1,1,2,3}, ytick={-2,-1,1,2,3,4}, yticklabels={$-2$,$-1$,$1$,$2$,,$4$}]
+  \node[gradY,anchor=south west,yshift=4pt] at (axis cs:0,3) {$3$};
+  \addplot[courbe, domain=-3.5:3.5] {0.5*x+1};
+  \addplot[courbe2, domain=-0.7:2.7] {-2*x+3};
+  \pnt[otRed]{-2}{0} \pnt[otRed]{1.5}{0}
+  \node[note,text=otRed!90!black,anchor=north] at (axis cs:-2,-0.25) {$-2$};
+  \node[note,text=otRed!90!black,anchor=south west] at (axis cs:1.6,0.1) {$1{,}5$};
+  \node[text=otNavy,anchor=south east] at (axis cs:3.3,2.75) {$\mathcal{D}_f$};
+  \node[text=otGreenDark,anchor=south west] at (axis cs:0.5,2.45) {$\mathcal{D}_g$};
+  \node[note,anchor=north west,align=left] at (axis cs:-3.4,-1.0) {$\mathcal{D}_f$ sous l’axe pour $x < -2$};
+\end{axis}
+\end{tikzpicture}"""

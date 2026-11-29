@@ -325,5 +325,24 @@ XLAB = {
     "n2_ln": [(1, "d", "1"), (2.71828, "c", "e"), (4, "c", "4"), (6, "c", "6"), (8, "c", "8")],
     "ex1256_g": [(0.2929, "c", "x_1"), (1, "c", "1"), (1.7071, "c", "x_2")],
     "ex1259_f": [(-6, "c", "-6"), (-4, "c", "-4"), (-2, "g", "-2"), (2, "d", "2"), (4, "c", "4"), (6, "c", "6")],
-    "ex1258_f": [(-5, "c", "-5"), (-3, "c", "-3"), (-1, "h", "-1"), (3, "c", "3"), (5, "c", "5")],
+    "ex1258_f": [(-5, "c", "-5"), (-3, "c", "-3"), (3, "c", "3"), (5, "c", "5")],
 }
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+# 1254 Q2 et cours VII : (g o f)(x) = |racine(x + 2) - 1| a un point anguleux en x = -1 (non dérivable)
+FIGURES["ex1254_gof"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.4cm, xmin=-2.5, xmax=4.6, ymin=-1.25, ymax=1.9,
+  xtick={-2,-1,1,2,3,4}, xticklabels={$-2$,,$1$,$2$,$3$,$4$}, ytick={-1,1}]
+  \addplot[otMuted, line width=0.9pt, dash pattern=on 4pt off 2.5pt, domain=-2:-1, samples=100] {sqrt(x+2)-1};
+  \addplot[courbe, domain=-2:4.4, samples=300] {abs(sqrt(x+2)-1)};
+  \pnt[otGreenDark]{-1}{0}
+  \draw[otOrange!85!black,line width=0.8pt] (axis cs:-1.7,0.35) -- (axis cs:-0.3,-0.35);
+  \draw[otOrange!85!black,line width=0.8pt] (axis cs:-1.7,-0.35) -- (axis cs:-0.3,0.35);
+  \node[anchor=north,text=otGreenDark,inner sep=1.5pt] at (axis cs:-1,-0.45) {$-1$};
+  \node[anchor=south west,text=otGreenDark,inner sep=1.5pt,font=\otRegular\fontsize{9}{11}\selectfont,align=left] at (axis cs:-2.45,1.15)
+    {point\\anguleux};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:4.4,1.48) {$y=\left|\sqrt{x+2}-1\right|$};
+\end{axis}
+\end{tikzpicture}"""

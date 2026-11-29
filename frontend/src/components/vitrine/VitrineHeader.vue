@@ -4,22 +4,21 @@
       <router-link
         to="/"
         class="vt-header__brand"
-        aria-label="OptiTAB, cours de maths en ligne — accueil"
+        aria-label="OptiTAB, cours en ligne — accueil"
         data-track="nav"
         data-nav-name="home"
         data-nav-location="header_public"
         @click="onBrandClick"
       >
-        <img src="@/assets/logos/Logo_bg.png" alt="OptiTAB, cours en ligne" class="vt-header__logo" width="132" height="43" />
+        <img src="@/assets/logos/logo-optitab.png" alt="OptiTAB, cours en ligne" class="vt-header__logo" width="132" height="43" />
       </router-link>
 
-      <!-- En-tête allégé : sur l'accueil, des ancres vers ses sections ; ailleurs,
-           les liens qui ont une page dédiée (Tarifs, Cours particuliers) y mènent.
-           Les autres pages sont dans le pied de page. -->
+      <!-- En-tête réduit : seulement les liens vers de vraies pages (Cours
+           particuliers). Les autres pages sont dans le pied de page. -->
       <nav v-if="!landing" class="vt-header__nav" aria-label="Navigation principale">
         <a
           v-for="item in navItems"
-          :key="item.ancre"
+          :key="item.page"
           :href="hrefOf(item)"
           :class="['vt-header__link', { 'is-active': isActive(item) }]"
           :aria-current="isActive(item) ? 'true' : null"
@@ -146,29 +145,26 @@ const openContact = () => {
 }
 
 const isScrolled = ref(false)
-const activeId = ref('')
-let sectionObserver = null
 
 const isAuthenticated = computed(() => userStore.isAuthenticated)
 
-// Les ancres visent toujours les sections de l'accueil : sur une autre page, un
-// même identifiant (ex. « tarifs » dans les CGV) ne doit pas être pris pour cible.
+// L'ancre « tarifs » ne vise que l'accueil : sur une autre page, un même
+// identifiant (ex. dans les CGV) ne doit pas être pris pour cible.
 const isHome = () => route.path === '/'
 
-// Un élève connecté est renvoyé de l'accueil vers son espace : on ne lui montre
-// que les liens qui ont une page dédiée.
-const navItems = computed(() =>
-  isAuthenticated.value ? vitrineAncres.filter((item) => item.page) : vitrineAncres
-)
+// Liens de l'en-tête : uniquement des pages (config/vitrineContent.js).
+const navItems = vitrineAncres
 
-const subscribeItem = vitrineAncres.find((item) => item.ancre === 'tarifs')
+// « S'abonner » : la section des formules sur l'accueil, la page Tarifs ailleurs ;
+// sur la page Tarifs elle-même, ses formules (#formules).
+const subscribeItem = { ancre: 'tarifs', page: '/tarifs', ancreDeLaPage: 'formules' }
 
-const hrefOf = (item) => (!isHome() && item.page ? item.page : `/#${item.ancre}`)
+const hrefOf = (item) => item.page
 
-const isActive = (item) => (isHome() ? activeId.value === item.ancre : route.path === item.page)
+const isActive = (item) => route.path === item.page
 
 const goTo = (item) => {
-  if (isHome()) {
+  if (isHome() && item.ancre) {
     const target = document.getElementById(item.ancre)
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -176,8 +172,11 @@ const goTo = (item) => {
     }
   }
   if (item.page) {
-    if (route.path === item.page) window.scrollTo({ top: 0, behavior: 'smooth' })
-    else router.push(item.page)
+    if (route.path === item.page) {
+      const cible = item.ancreDeLaPage && document.getElementById(item.ancreDeLaPage)
+      if (cible) cible.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else router.push(item.page)
     return
   }
   router.push({ path: '/', hash: `#${item.ancre}` })
@@ -198,35 +197,13 @@ const onScroll = () => {
   isScrolled.value = window.scrollY > 8
 }
 
-// Le lien de la section en cours de lecture est mis en évidence.
-const watchSections = () => {
-  if (!isHome() || !('IntersectionObserver' in window)) return
-  sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) activeId.value = entry.target.id
-        else if (activeId.value === entry.target.id) activeId.value = ''
-      })
-    },
-    { rootMargin: '-40% 0px -55% 0px' }
-  )
-  vitrineAncres.forEach(({ ancre }) => {
-    const el = document.getElementById(ancre)
-    if (el) sectionObserver.observe(el)
-  })
-}
-
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
-  // Les sections sont rendues avec la page : on les observe au tour suivant.
-  requestAnimationFrame(watchSections)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  sectionObserver?.disconnect()
-  sectionObserver = null
 })
 </script>
 
@@ -271,11 +248,12 @@ onBeforeUnmount(() => {
   height: auto;
 }
 
-/* La navigation prend la place restante et ne pousse jamais les boutons hors de l'écran. */
+/* La navigation prend la place restante et ne pousse jamais les boutons hors de
+   l'écran ; son seul lien se place à droite, à côté de « Se connecter ». */
 .vt-header__nav {
   display: flex;
   flex: 1 1 auto;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   gap: 4px;
   min-width: 0;

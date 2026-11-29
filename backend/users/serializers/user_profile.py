@@ -34,6 +34,7 @@ class UserBaseSerializer(serializers.ModelSerializer):
     xp_to_next = serializers.SerializerMethodField(read_only=True, help_text="XP needed to reach next level")
     login_streak_count = serializers.IntegerField(read_only=True, help_text="Current daily login streak (days)")
     email_verified = serializers.SerializerMethodField(read_only=True, help_text="Whether the user's email is verified")
+    is_teacher = serializers.SerializerMethodField(read_only=True, help_text="Accès à l'espace professeur")
     
     class Meta:
         model = CustomUser
@@ -50,6 +51,7 @@ class UserBaseSerializer(serializers.ModelSerializer):
             'is_active',
             'is_staff',
             'is_superuser',
+            'is_teacher',
             'xp',
             'level',
             'xp_to_next',
@@ -83,6 +85,10 @@ class UserBaseSerializer(serializers.ModelSerializer):
     def get_xp_to_next(self, obj):
         _, xp_to_next = self._compute_level_and_next(getattr(obj, 'xp', 0))
         return xp_to_next
+
+    def get_is_teacher(self, obj):
+        from users.acces_suivi import est_professeur
+        return est_professeur(obj)
 
     def get_email_verified(self, obj):
         return not bool(getattr(obj, 'verification_code', None))
@@ -178,6 +184,12 @@ class UserUpdateSerializer(serializers.ModelSerializer):
         if value is None:
             return value
         normalized = str(value).strip().lower()
+        if normalized == 'teacher':
+            # Espace professeur : réservé aux personnes autorisées par un administrateur.
+            from users.acces_suivi import est_professeur
+            if not est_professeur(self.instance):
+                raise serializers.ValidationError("L'espace professeur n'est pas ouvert sur ce compte.")
+            return normalized
         if normalized not in ('student', 'parent'):
             raise serializers.ValidationError("Rôle invalide. Utilisez 'student' ou 'parent'.")
         return normalized

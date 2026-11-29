@@ -60,6 +60,8 @@ Pour tous réels $a \gt 0$, $b \gt 0$ et tout entier relatif $n$ :
 $\ln(a + b) \neq \ln a + \ln b$ : c’est le logarithme d’un **produit** qui se décompose en somme. Et $\ln x$ n’existe que pour $x \gt 0$ : on commence toujours par déterminer l’ensemble de définition.
 :::
 
+[IMAGE_5]
+
 ## III. Étude de la fonction ln
 
 ::: theoreme Dérivée et variations
@@ -179,6 +181,131 @@ La quantité de carbone 14 d’un échantillon suit $N(t) = N_0\,e^{-\lambda t}$
 :::
 
 [IMAGE_4]
+
+## VI. Concavité et inégalité $\ln x \le x - 1$
+
+::: propriete
+Pour tout $x \gt 0$, $\ln''(x) = -\dfrac{1}{x^2} \lt 0$ : la fonction $\ln$ est **concave** sur $]0\,;+\infty[$. Sa courbe est au-dessous de chacune de ses tangentes, en particulier de sa tangente au point d’abscisse $1$, d’équation $y = x - 1$ (figure de la partie III).
+:::
+
+::: demonstration Pour tout $x \gt 0$, $\ln x \le x - 1$
+Soit $d(x) = x - 1 - \ln x$ sur $]0\,;+\infty[$. On a $d'(x) = 1 - \dfrac{1}{x} = \dfrac{x - 1}{x}$, négative sur $]0\,;1]$ et positive sur $[1\,;+\infty[$. Le minimum de $d$ est $d(1) = 0$, donc $d(x) \ge 0$ : $\ln x \le x - 1$, avec égalité seulement pour $x = 1$.
+:::
+
+::: remarque
+En remplaçant $x$ par $1 + x$ (pour $x \gt -1$), on obtient $\ln(1 + x) \le x$ : c’est la même inégalité, lue en un autre point. Par exemple, $\ln(1{,}01) \le 0{,}01$ ; pour $x$ proche de $0$, $\ln(1 + x)$ est d’ailleurs très proche de $x$ (voir la limite du taux d’accroissement).
+:::
+
+## VII. Étude d’une fonction avec $\ln$
+
+::: methode Les étapes
+1. **Ensemble de définition** : $\ln u(x)$ exige $u(x) \gt 0$.
+2. **Dérivée** : $(\ln u)' = \dfrac{u'}{u}$ ; pour un produit ou un quotient, les formules habituelles.
+3. **Signe** de la dérivée, puis variations.
+4. **Limites** aux bornes : composition, et croissances comparées $\lim\limits_{x \to 0^+} x\ln x = 0$, $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$.
+5. **Tableau de variations** complet.
+:::
+
+::: exemple Étude de $f(x) = \dfrac{\ln x}{x}$ sur $]0\,;+\infty[$
+- **Dérivée.** Avec la formule du quotient, le numérateur vaut $\frac{1}{x} \times x - \ln x = 1 - \ln x$, donc $f'(x) = \dfrac{1 - \ln x}{x^2}$.
+- **Signe.** $x^2 \gt 0$ ; $1 - \ln x \gt 0 \iff \ln x \lt 1 \iff x \lt e$. Donc $f$ est croissante sur $]0\,;e]$ et décroissante sur $[e\,;+\infty[$, de maximum $f(e) = \dfrac{1}{e}$.
+- **Limites.** En $0^+$ : $\ln x \to -\infty$ et $\dfrac{1}{x} \to +\infty$, donc $f(x) \to -\infty$. En $+\infty$ : $f(x) \to 0$ par croissance comparée.
+
+::: tableau Variations de $f$
+x : 0, e, +\infty
+f'(x) : d, +, z, -,
+f(x) : D-/-\infty, +/\frac{1}{e}, -/0
+:::
+:::
+
+## VIII. Seuils : quand le sens de l’inégalité change
+
+::: methode Résoudre $q^n \lt s$ ou $q^n \gt s$
+On applique $\ln$, strictement croissante, puis $\ln\left(q^n\right) = n\ln q$. Pour isoler $n$, on divise par $\ln q$ :
+- si $q \gt 1$, alors $\ln q \gt 0$ : le sens de l’inégalité est **conservé** ;
+- si $0 \lt q \lt 1$, alors $\ln q \lt 0$ : le sens de l’inégalité **change**.
+:::
+
+::: exemple
+- $0{,}9^n \lt 0{,}05 \iff n\ln 0{,}9 \lt \ln 0{,}05$. Comme $\ln 0{,}9 \lt 0$, cela équivaut à $n \gt \dfrac{\ln 0{,}05}{\ln 0{,}9} \approx 28{,}4$ : le plus petit entier est $n = 29$. Contrôle : $0{,}9^{28} \approx 0{,}052\,3$ et $0{,}9^{29} \approx 0{,}047\,1$.
+- $1{,}03^n \gt 2 \iff n \gt \dfrac{\ln 2}{\ln 1{,}03} \approx 23{,}4$ : un capital placé à $3\,\%$ par an double au bout de $24$ ans.
+:::
+
+Le même seuil s’obtient sans logarithme, en testant les entiers un par un ; ce type de programme est souvent donné au bac, avec une ligne à compléter :
+
+```python
+def seuil():
+    n = 0
+    p = 1
+    while p >= 0.05:
+        p = 0.9 * p
+        n = n + 1
+    return n
+```
+
+`seuil()` renvoie $29$ : la variable `p` contient $0{,}9^n$, et la boucle s’arrête au premier rang où $0{,}9^n \lt 0{,}05$. Le calcul avec $\ln$ donne directement ce rang, sans boucle.
+
+::: attention
+Oublier le changement de sens quand on divise par $\ln q \lt 0$ est l’erreur la plus fréquente sur les seuils : on vérifie toujours le résultat en calculant les deux puissances qui encadrent le seuil.
+:::
+
+## IX. Au bac : vrai ou faux
+
+::: methode Affirmations classiques
+- « Pour tous réels $a, b \gt 0$, $\ln(a + b) = \ln a + \ln b$ » : **faux**. Avec $a = b = 1$ : $\ln 2 \neq 0 = \ln 1 + \ln 1$. C’est le **produit** qui devient une somme : $\ln(ab) = \ln a + \ln b$.
+- « Pour tout réel $x \gt 0$, $\ln x \le x - 1$ » : **vrai** (partie VI).
+- « Pour tout réel $x \neq 0$, $\ln\left(x^2\right) = 2\ln x$ » : **faux**. Pour $x = -1$, $\ln 1 = 0$ mais $\ln(-1)$ n’existe pas ; la formule juste est $\ln\left(x^2\right) = 2\ln|x|$.
+- « L’équation $\ln x = -5$ n’a pas de solution » : **faux**. $\ln$ prend toutes les valeurs réelles : $x = e^{-5}$.
+:::
+
+## X. Limites de $\ln u$ par composition
+
+::: methode
+Pour une limite de $\ln\big(u(x)\big)$, on cherche d’abord la limite de $u(x)$, puis on utilise les limites de $\ln$ : $\lim\limits_{X \to 0^+} \ln X = -\infty$, $\lim\limits_{X \to +\infty} \ln X = +\infty$, et $\lim\limits_{X \to a} \ln X = \ln a$ pour $a \gt 0$.
+:::
+
+::: exemple
+- $\lim\limits_{x \to +\infty} \ln\left(1 + \dfrac{1}{x}\right)$ : $1 + \dfrac{1}{x}$ tend vers $1$, et $\ln 1 = 0$ ; la limite vaut $0$.
+- $\lim\limits_{x \to 1^+} \ln(x - 1)$ : $x - 1$ tend vers $0$ par valeurs positives, donc la limite vaut $-\infty$. La droite d’équation $x = 1$ est asymptote verticale à la courbe de $x \mapsto \ln(x - 1)$.
+- $\lim\limits_{x \to +\infty} \ln\left(x^2 + 1\right) = +\infty$, car $x^2 + 1$ tend vers $+\infty$.
+:::
+
+## XI. Croissances comparées : généralisation
+
+::: propriete
+Pour tout entier $n \ge 1$ :
+
+$$\lim_{x \to +\infty} \frac{\ln x}{x^n} = 0 \qquad \lim_{x \to 0^+} x^n \ln x = 0$$
+
+En l’infini comme en $0$, les puissances de $x$ l’emportent sur le logarithme.
+:::
+
+::: demonstration Idée
+Pour $x \gt 1$ et $n \ge 1$, on a $x^n \ge x$, donc $0 \lt \dfrac{\ln x}{x^n} \le \dfrac{\ln x}{x}$. Comme $\dfrac{\ln x}{x}$ tend vers $0$ en $+\infty$, le théorème des gendarmes donne $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x^n} = 0$.
+:::
+
+::: attention
+Une croissance comparée s’applique à un **produit** ou à un **quotient**. Pour une différence comme $x - \ln x$ en $+\infty$, on factorise d’abord par $x$ : $x - \ln x = x\left(1 - \dfrac{\ln x}{x}\right)$, qui tend vers $+\infty$.
+:::
+
+## XII. Un exemple complet de type bac
+
+::: exemple Étude de $f(x) = x - 2\ln x$ sur $]0\,;+\infty[$
+- **Dérivée.** $f'(x) = 1 - \dfrac{2}{x} = \dfrac{x - 2}{x}$, du signe de $x - 2$ puisque $x \gt 0$.
+- **Variations.** $f$ est décroissante sur $]0\,;2]$ et croissante sur $[2\,;+\infty[$ ; son minimum vaut $f(2) = 2 - 2\ln 2 \approx 0{,}61$.
+- **Limites.** En $0^+$ : $-2\ln x$ tend vers $+\infty$, donc $f(x)$ aussi. En $+\infty$ : $f(x) = x\left(1 - 2\,\dfrac{\ln x}{x}\right)$, et la parenthèse tend vers $1$, donc $f(x)$ tend vers $+\infty$.
+- **Conséquence.** Le minimum est strictement positif, donc $f(x) \gt 0$ pour tout $x \gt 0$ : $x \gt 2\ln x$, c’est-à-dire $e^{\frac{x}{2}} \gt x$.
+
+::: tableau Variations de $f$
+x : 0, 2, +\infty
+f'(x) : d, -, z, +,
+f(x) : D+/+\infty, -/2 - 2\ln 2, +/+\infty
+:::
+:::
+
+::: remarque
+Comme dans cet exemple, une étude de fonction sert souvent à démontrer une **inégalité** : on étudie la différence des deux membres et on montre que son minimum est positif.
+:::
 
 ::: retenir
 - $y = \ln x \iff e^y = x$ ($x \gt 0$) ; $\ln(ab) = \ln a + \ln b$ ; $\ln\left(a^n\right) = n\ln a$.

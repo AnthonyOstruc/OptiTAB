@@ -585,11 +585,14 @@ def rect_inscrit(corrige):
     s += cote("C", "B", "12 cm", .62)
     s += [r"\draw[cote] %s -- %s node[midway,coteTexte]{8 cm};" % (P((-.55, A[1])), P((-.55, 0))),
           r"\draw[otMuted!70,line width=.4pt] %s -- %s %s -- %s;" % (P((-.62, A[1])), P((A[0] - .1, A[1])), P((-.62, 0)), P((-.1, 0)))]
-    s += lab(((N[0] + Pp[0]) / 2, x * u / 2), V % "$x = 3$" if corrige else "$x$", 0, d=.12,
-             coul="otGreenDark" if corrige else "otOrange!80!black")
     if corrige:
+        # « x = 3 » à l'intérieur du rectangle (à l'extérieur, il serait coupé par [NC])
+        s += [r"\node[lab,anchor=east] at %s {%s};" % (P((Pp[0] - .1, x * u / 2)), V % "$x = 3$")]
         s += [r"\node[lab,anchor=south] at %s {%s};" % (P(((M[0] + N[0]) / 2 + .9, M[1] + .08)), V % "7,5 cm")]
-        s += [r"\node[lab,anchor=east] at %s {%s};" % (P((H[0] - .1, (A[1] + K[1]) / 2)), V % "5 cm")]
+        # « 5 cm » à droite de [AK] (à gauche, il touchait le côté [AB])
+        s += [r"\node[lab,anchor=west] at %s {%s};" % (P((H[0] + .1, (A[1] + K[1]) / 2)), V % "5 cm")]
+    else:
+        s += lab(((N[0] + Pp[0]) / 2, x * u / 2), "$x$", 0, d=.12, coul="otOrange!80!black")
     s += pt(A, "A", 90) + pt(B, "B", 200) + pt(C, "C", 340) + pt(M, "M", 165, d=.15) + pt(N, "N", 15, d=.15)
     s += pt(H, "H", 270, d=.15) + pt(Q, "Q", 270, d=.15) + pt(Pp, "P", 270, d=.15) + pt(K, "K", 45, d=.14)
     return figure(s)
@@ -708,3 +711,9 @@ FIGURES["ex3649_enonce"] = riviere(False)
 FIGURES["ex3649_corrige"] = riviere(True)
 
 
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11) : exemple du III
+_A, _B, _C = tri(6, 9, 7.5, .62)
+FIGURES["cours_calcul"] = emb("cours_calcul", _A, _B, _C, 4 / 6,
+                              {"AM": "4 cm", "AB": "6 cm", "AN": "6 cm", "AC": "9 cm", "BC": "7,5 cm", "MN": "5 cm"},
+                              paires=True, vert=("AN", "MN"), petit=True, forme=(6, 9, 7.5))

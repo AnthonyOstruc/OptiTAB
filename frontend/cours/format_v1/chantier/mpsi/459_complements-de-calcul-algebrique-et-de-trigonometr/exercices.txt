@@ -1,0 +1,2129 @@
+=== Découverte - Sommes et produits : notations, changements d’indice, sommes de référence
+Id: 5586
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier naturel non nul et $x$ un réel.
+
+1. Calculer les sommes suivantes :
+   - a) $S_1 = \displaystyle\sum_{k=1}^{n} (2k - 1)$ ;
+   - b) $S_2 = \displaystyle\sum_{k=n}^{2n} k$ ;
+   - c) $S_3 = \displaystyle\sum_{k=1}^{n} k(n - k)$.
+2. Que valent $\displaystyle\sum_{k=1}^{0} k^2$ et $\displaystyle\prod_{k=1}^{0} k$ ? Les trois formules obtenues à la question 1 restent-elles vraies pour $n = 0$ ?
+3. Calculer $T = \displaystyle\sum_{k=0}^{n} x^{2k}$ (on distinguera des cas selon $x$), puis $U = \displaystyle\sum_{k=0}^{n} 2^k\,3^{n-k}$.
+4. Factorisation de $a^n - b^n$.
+   - a) Factoriser $x^5 - 32$ et $x^3 + 8$.
+   - b) Soient $a$ et $b$ deux réels tels que $0 \le b \le a$. Montrer que $a^n - b^n \le n\,a^{n-1}(a - b)$. En déduire que $1 - y^n \le n(1 - y)$ pour tout $y \in [0\,;1]$.
+5. Calculer $P_1 = \displaystyle\prod_{k=1}^{n} (2k)$, puis $P_2 = \displaystyle\prod_{k=1}^{n} (2k - 1)$ à l’aide de factorielles, et enfin $P_3 = \displaystyle\prod_{k=1}^{n} 2^{k}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Trois sommes classiques
+
+::: methode
+On ramène chaque somme aux sommes de référence $\sum k$ et $\sum k^2$ : par linéarité, ou après un changement d’indice qui fait commencer la somme à un rang commode.
+:::
+
+::: etape a) La somme des $n$ premiers impairs
+Par linéarité :
+$$
+\begin{aligned}
+S_1 &= 2\sum_{k=1}^{n} k - \sum_{k=1}^{n} 1 \\
+&= n(n + 1) - n = n^2
+\end{aligned}
+$$
+La figure montre ce résultat pour $n = 5$ : un carré de côté $5$ se découpe en équerres de $1$, $3$, $5$, $7$ et $9$ carreaux.
+:::
+
+[IMAGE_1]
+
+::: etape b) Une somme qui ne commence pas à $1$
+Elle compte $2n - n + 1 = n + 1$ termes. On pose $j = k - n$ : quand $k$ va de $n$ à $2n$, $j$ va de $0$ à $n$, et $k = n + j$. La somme $\sum_{j=0}^{n} n$ compte $n + 1$ termes égaux à $n$ :
+$$
+\begin{aligned}
+S_2 &= \sum_{j=0}^{n} (n + j) \\
+&= n(n + 1) + \frac{n(n + 1)}{2} \\
+&= \frac{3n(n + 1)}{2}
+\end{aligned}
+$$
+:::
+
+::: etape c) Développer, puis utiliser deux sommes de référence
+$k(n - k) = nk - k^2$, et $n$ ne dépend pas de l’indice $k$ : il sort de la somme. On remplace $\sum k$ par $\frac{n(n + 1)}{2}$ et $\sum k^2$ par $\frac{n(n + 1)(2n + 1)}{6}$, puis on met $\frac{n(n + 1)}{6}$ en facteur :
+$$
+\begin{aligned}
+S_3 &= n\sum_{k=1}^{n} k - \sum_{k=1}^{n} k^2 \\
+&= \frac{n(n + 1)}{6}\big(3n - (2n + 1)\big) \\
+&= \frac{(n - 1)n(n + 1)}{6}
+\end{aligned}
+$$
+Contrôle pour $n = 3$ : $1 \times 2 + 2 \times 1 + 3 \times 0 = 4$, et $\frac{2 \times 3 \times 4}{6} = 4$.
+:::
+
+::: resultat
+$$S_1 = n^2$$
+$$S_2 = \frac{3n(n + 1)}{2}$$
+$$S_3 = \frac{(n - 1)n(n + 1)}{6}$$
+:::
+
+::: attention
+La somme de $k = n$ à $k = 2n$ compte $n + 1$ termes, et non $n$ : c’est l’erreur la plus fréquente. En cas de doute, on teste avec $n = 1$ : $S_2 = 1 + 2 = 3$.
+:::
+
+## Question 2 : Sommes et produits vides
+
+::: methode
+Quand la borne inférieure dépasse la borne supérieure, l’ensemble des indices est vide : on applique les conventions du cours.
+:::
+
+::: etape Les conventions
+Aucun entier $k$ ne vérifie $1 \le k \le 0$ : l’ensemble des indices est vide. Donc $\sum_{k=1}^{0} k^2 = 0$ et $\prod_{k=1}^{0} k = 1$. Ce produit vide n’est autre que $0!$ : la convention $0! = 1$ est cohérente.
+:::
+
+::: etape Le cas $n = 0$
+- $S_1$ devient une somme vide : elle vaut $0 = 0^2$.
+- $S_2$ devient $\sum_{k=0}^{0} k = 0$, et $\frac{3 \times 0 \times 1}{2} = 0$.
+- $S_3$ devient une somme vide, égale à $0$, et $\frac{(-1) \times 0 \times 1}{6} = 0$.
+:::
+
+::: resultat
+$\sum_{k=1}^{0} k^2 = 0$ et $\prod_{k=1}^{0} k = 1$ ; les trois formules restent vraies pour $n = 0$.
+:::
+
+::: retenir
+Les conventions sur les sommes et produits vides servent précisément à ce que les formules restent vraies « au bord » : on n’a pas à traiter à part le cas $n = 0$.
+:::
+
+## Question 3 : Deux sommes géométriques
+
+::: methode
+On reconnaît une somme géométrique $\sum q^k$ en écrivant chaque terme comme une puissance $k$-ième ; la formule dépend de la condition $q \ne 1$, d’où une discussion.
+:::
+
+::: etape La somme $T$
+$x^{2k} = \left(x^2\right)^k$ : c’est une somme géométrique de raison $q = x^2$, à $n + 1$ termes.
+- Si $x^2 \ne 1$, c’est-à-dire si $x \ne 1$ et $x \ne -1$ :
+$$T = \frac{1 - x^{2n+2}}{1 - x^2}$$
+- Si $x = 1$ ou $x = -1$, tous les termes valent $1$, donc $T = n + 1$.
+:::
+
+::: etape La somme $U$
+On factorise $3^n$, qui ne dépend pas de $k$ : $2^k\,3^{n-k} = 3^n \left(\frac{2}{3}\right)^k$. On applique la formule avec $q = \frac{2}{3} \ne 1$ :
+$$
+\begin{aligned}
+U &= 3^n \times \frac{1 - \left(\frac{2}{3}\right)^{n+1}}{1 - \frac{2}{3}} \\
+&= 3^{n+1}\left(1 - \frac{2^{n+1}}{3^{n+1}}\right) \\
+&= 3^{n+1} - 2^{n+1}
+\end{aligned}
+$$
+:::
+
+::: resultat
+- $T = \dfrac{1 - x^{2n+2}}{1 - x^2}$ si $x \notin \{-1, 1\}$, et $T = n + 1$ si $x = \pm 1$.
+- $U = 3^{n+1} - 2^{n+1}$.
+:::
+
+::: retenir
+On retrouve $U$ par la factorisation de $a^m - b^m$ avec $a = 3$, $b = 2$ et $m = n + 1$ : $3^{n+1} - 2^{n+1} = (3 - 2)\sum_{k=0}^{n} 3^{n-k}\,2^k$.
+:::
+
+## Question 4 : Factoriser $a^n - b^n$ et en tirer une inégalité
+
+::: methode
+On applique la factorisation $a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$. Pour une somme $x^3 + 8$, on écrit $8 = -(-2)^3$ ; pour l’inégalité, on majore les $n$ termes de la somme un par un.
+:::
+
+::: etape a) Les deux factorisations
+- Avec $a = x$, $b = 2$ et l’exposant $5$ : $x^5 - 32 = (x - 2)\,Q(x)$, où
+$$Q(x) = x^4 + 2x^3 + 4x^2 + 8x + 16$$
+- Comme $x^3 + 8 = x^3 - (-2)^3$, avec $a = x$, $b = -2$ et l’exposant $3$ :
+$$x^3 + 8 = (x + 2)\left(x^2 - 2x + 4\right)$$
+Le trinôme $x^2 - 2x + 4$ a pour discriminant $4 - 16 \lt 0$ : on ne peut pas factoriser davantage dans $\mathbb{R}$.
+:::
+
+::: etape b) Majorer la somme terme à terme
+Dans $a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$, chacun des $n$ termes vérifie, puisque $0 \le b \le a$ :
+$$0 \le a^{n-1-k}\,b^k \le a^{n-1-k}\,a^k = a^{n-1}$$
+La somme est donc majorée par $n\,a^{n-1}$. Comme $a - b \ge 0$, on peut multiplier cette inégalité par $a - b$ sans changer son sens :
+$$a^n - b^n \le n\,a^{n-1}(a - b)$$
+:::
+
+::: etape b) Application
+Avec $a = 1$ et $b = y \in [0\,;1]$, comme $1^{n-1} = 1$ : $1 - y^n \le n(1 - y)$.
+:::
+
+::: resultat
+- $x^5 - 32 = (x - 2)\,Q(x)$, avec $Q(x) = x^4 + 2x^3 + 4x^2 + 8x + 16$.
+- $x^3 + 8 = (x + 2)\left(x^2 - 2x + 4\right)$.
+- Pour $0 \le b \le a$ : $a^n - b^n \le n\,a^{n-1}(a - b)$ ; pour $y \in [0\,;1]$ : $1 - y^n \le n(1 - y)$.
+:::
+
+::: attention
+La multiplication par $a - b$ ne conserve l’inégalité que parce que $a - b \ge 0$ ; de même, $b^k \le a^k$ utilise $0 \le b$ : pour des réels négatifs, $-2 \le 1$ mais $(-2)^2 \gt 1^2$.
+:::
+
+## Question 5 : Trois produits
+
+::: methode
+Dans un produit, une constante sort avec un exposant égal au nombre de facteurs. Pour le produit des impairs, on le « complète » avec le produit des pairs pour faire apparaître une factorielle.
+:::
+
+::: etape Le produit des pairs
+Le produit compte $n$ facteurs, et chacun contient le facteur $2$ :
+$$P_1 = 2^n \prod_{k=1}^{n} k = 2^n\,n!$$
+:::
+
+::: etape Le produit des impairs
+Les entiers de $1$ à $2n$ sont les $n$ pairs $2k$ et les $n$ impairs $2k - 1$, pour $1 \le k \le n$. En regroupant les facteurs de $(2n)!$ selon leur parité :
+$$
+\begin{aligned}
+(2n)! &= \prod_{k=1}^{n} (2k) \times \prod_{k=1}^{n} (2k - 1) \\
+&= P_1\,P_2
+\end{aligned}
+$$
+D’où $P_2 = \frac{(2n)!}{2^n\,n!}$. Contrôle pour $n = 3$ : $1 \times 3 \times 5 = 15$ et $\frac{720}{8 \times 6} = 15$.
+:::
+
+::: etape Un produit de puissances
+Un produit de puissances de $2$ est la puissance de $2$ dont l’exposant est la somme des exposants :
+$$P_3 = 2^{1 + 2 + \dots + n} = 2^{\frac{n(n + 1)}{2}}$$
+:::
+
+::: resultat
+$$P_1 = 2^n\,n!$$
+$$P_2 = \frac{(2n)!}{2^n\,n!}$$
+$$P_3 = 2^{\frac{n(n + 1)}{2}}$$
+:::
+
+::: retenir
+Pour le produit des impairs, on multiplie et on divise par le produit des pairs, ce qui fait apparaître $(2n)!$. Cette astuce reviendra souvent, en analyse comme en probabilités.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S_1 = n^2$ ; $S_2 = \frac{3n(n + 1)}{2}$ ; $S_3 = \frac{(n - 1)n(n + 1)}{6}$.
+2. $0$ et $1$ (somme et produit vides) ; les trois formules restent vraies pour $n = 0$.
+3. $T = \frac{1 - x^{2n+2}}{1 - x^2}$ si $x \ne \pm 1$, et $T = n + 1$ sinon ; $U = 3^{n+1} - 2^{n+1}$.
+4. $x^5 - 32 = (x - 2)\,Q(x)$, avec $Q(x) = x^4 + 2x^3 + 4x^2 + 8x + 16$ ; $x^3 + 8 = (x + 2)(x^2 - 2x + 4)$ ; chacun des $n$ termes de la somme est majoré par $a^{n-1}$.
+5. $P_1 = 2^n\,n!$ ; $P_2 = \frac{(2n)!}{2^n\,n!}$ ; $P_3 = 2^{n(n+1)/2}$.
+
+===
+
+=== Découverte - Coefficients binomiaux et formule du binôme
+Id: 5587
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans les questions 2 et 3, $x$ désigne un réel, non nul à la question 3.
+
+1. Calculer $\dbinom{7}{3}$, $\dbinom{10}{8}$ et $\dbinom{5}{7}$, puis, pour $n \ge 2$, $\dbinom{n}{2}$ et $\dbinom{n}{n-2}$.
+2. La figure donne les lignes $n = 0$ à $n = 4$ du triangle de Pascal. Compléter les lignes $n = 5$ et $n = 6$, puis développer $(2x - 1)^5$.
+
+[IMAGE_1]
+
+3. Déterminer le terme constant (c’est-à-dire indépendant de $x$) du développement de $\left(x + \dfrac{2}{x^2}\right)^6$.
+4. Montrer que $A = (1 + \sqrt{2})^5 + (1 - \sqrt{2})^5$ est un entier, et le calculer. En déduire la partie entière de $(1 + \sqrt{2})^5$.
+5. Soit $n \ge 1$ un entier.
+   - a) Montrer que, pour $0 \le k \le n - 1$ : $\dfrac{\binom{n}{k+1}}{\binom{n}{k}} = \dfrac{n - k}{k + 1}$.
+   - b) En déduire que $\binom{n}{k} \lt \binom{n}{k+1}$ si et seulement si $k \lt \frac{n - 1}{2}$.
+   - c) Déterminer le plus grand des coefficients $\binom{10}{k}$, pour $0 \le k \le 10$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Calculer des coefficients binomiaux
+
+::: methode
+On simplifie la fraction $\frac{n!}{k!\,(n - k)!}$ avant de calculer, en utilisant au besoin la symétrie $\binom{n}{k} = \binom{n}{n-k}$ ; hors de $0 \le k \le n$, la convention donne $0$.
+:::
+
+::: etape Valeurs numériques
+$$\binom{7}{3} = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$$
+Par symétrie, $\binom{10}{8} = \binom{10}{2} = \frac{10 \times 9}{2} = 45$. Enfin $7 \gt 5$, donc $\binom{5}{7} = 0$ par convention.
+:::
+
+::: etape Formules générales
+On simplifie par $(n - 2)!$ :
+$$\binom{n}{2} = \frac{n!}{2!\,(n - 2)!} = \frac{n(n - 1)}{2}$$
+et, par symétrie, $\binom{n}{n-2} = \binom{n}{2}$.
+:::
+
+::: resultat
+$\binom{7}{3} = 35$, $\binom{10}{8} = 45$, $\binom{5}{7} = 0$ et
+$$\binom{n}{2} = \binom{n}{n-2} = \frac{n(n - 1)}{2}$$
+:::
+
+::: attention
+Confondre $\binom{n}{2}$ avec $\frac{n!}{2}$ est une erreur classique : $\frac{n!}{(n - 2)!} = n(n - 1)$ ne laisse que deux facteurs au numérateur.
+:::
+
+## Question 2 : Triangle de Pascal et développement
+
+::: methode
+Chaque coefficient est la somme des deux coefficients situés au-dessus de lui (relation de Pascal) ; la ligne $n = 5$ fournit ensuite les coefficients de $(a + b)^5$.
+:::
+
+::: etape Les lignes $5$ et $6$
+- Ligne $5$ : $1$, $1 + 4 = 5$, $4 + 6 = 10$, $6 + 4 = 10$, $4 + 1 = 5$, $1$.
+- Ligne $6$ : $1$, $6$, $15$, $20$, $15$, $6$, $1$.
+:::
+
+[IMAGE_2]
+
+::: etape Développer $(2x - 1)^5$
+On applique la formule du binôme avec $a = 2x$ et $b = -1$ : le terme d’indice $k$ est $\binom{5}{k}(2x)^k(-1)^{5-k}$.
+$$
+\begin{aligned}
+(2x - 1)^5 &= 32x^5 - 5 \times 16x^4 \\
+&\quad + 10 \times 8x^3 - 10 \times 4x^2 \\
+&\quad + 5 \times 2x - 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+Lignes $1, 5, 10, 10, 5, 1$ et $1, 6, 15, 20, 15, 6, 1$ ;
+$$
+\begin{aligned}
+(2x - 1)^5 = 32x^5 &- 80x^4 + 80x^3 \\
+&- 40x^2 + 10x - 1
+\end{aligned}
+$$
+:::
+
+::: retenir
+Contrôle rapide : pour $x = 1$, on doit trouver $(2 - 1)^5 = 1$ ; en effet $32 - 80 + 80 - 40 + 10 - 1 = 1$.
+:::
+
+## Question 3 : Un terme constant
+
+::: methode
+On écrit le terme général du développement comme une puissance de $x$, puis on cherche l’indice $k$ pour lequel l’exposant est nul.
+:::
+
+::: etape Terme général
+D’après la formule du binôme, pour $0 \le k \le 6$, le terme d’indice $k$ est
+$$
+\begin{aligned}
+&\binom{6}{k} x^k \left(\frac{2}{x^2}\right)^{6-k} \\
+&= \binom{6}{k}\,2^{6-k}\,x^{k - 2(6 - k)} \\
+&= \binom{6}{k}\,2^{6-k}\,x^{3k - 12}
+\end{aligned}
+$$
+:::
+
+::: etape Exposant nul
+$3k - 12 = 0 \iff k = 4$ : un seul terme est constant, et il vaut $\binom{6}{4} \times 2^2 = 15 \times 4$.
+:::
+
+::: resultat
+Le terme constant vaut $60$.
+:::
+
+## Question 4 : Une somme qui élimine les radicaux
+
+::: methode
+On développe les deux puissances par la formule du binôme : les termes d’indice impair sont opposés et s’éliminent ; il ne reste que des puissances paires de $\sqrt{2}$, qui sont entières.
+:::
+
+::: etape Développement
+D’après la formule du binôme :
+$$(1 + \sqrt{2})^5 = \sum_{k=0}^{5} \binom{5}{k} (\sqrt{2})^k$$
+$$(1 - \sqrt{2})^5 = \sum_{k=0}^{5} \binom{5}{k} (-1)^k (\sqrt{2})^k$$
+En ajoutant, $A = \sum_{k=0}^{5} \binom{5}{k} \big(1 + (-1)^k\big)(\sqrt{2})^k$, et le facteur $1 + (-1)^k$ vaut $0$ si $k$ est impair, $2$ si $k$ est pair.
+:::
+
+::: etape Calcul
+Il reste les termes $k = 0$, $2$ et $4$, avec $(\sqrt{2})^0 = 1$, $(\sqrt{2})^2 = 2$, $(\sqrt{2})^4 = 4$, et $\binom{5}{0} = 1$, $\binom{5}{2} = 10$, $\binom{5}{4} = 5$ :
+$$
+\begin{aligned}
+A &= 2\left(1 + 10 \times 2 + 5 \times 4\right) \\
+&= 2(1 + 20 + 20) = 82
+\end{aligned}
+$$
+:::
+
+::: etape Partie entière
+Comme $1 \lt \sqrt{2} \lt 2$, on a $0 \lt \sqrt{2} - 1 \lt 1$, donc $0 \lt (\sqrt{2} - 1)^5 \lt 1$. Or $(1 - \sqrt{2})^5 = -(\sqrt{2} - 1)^5$, car l’exposant est impair. Donc
+$$(1 + \sqrt{2})^5 = 82 + (\sqrt{2} - 1)^5$$
+et ce réel est strictement compris entre $82$ et $83$.
+:::
+
+::: resultat
+$A = 82$ et $\left\lfloor (1 + \sqrt{2})^5 \right\rfloor = 82$.
+:::
+
+::: retenir
+$(1 + \sqrt{2})^5 \approx 82{,}012$ est « presque entier », car son « conjugué » $(1 - \sqrt{2})^5$ est très petit en valeur absolue.
+:::
+
+## Question 5 : Le plus grand coefficient d’une ligne
+
+::: methode
+Pour comparer deux coefficients voisins, on étudie leur quotient : il se simplifie beaucoup, car les factorielles ne diffèrent que d’un facteur.
+:::
+
+::: etape a) Le quotient
+Pour $0 \le k \le n - 1$, les deux coefficients sont non nuls. Dans leur quotient, les $n!$ se simplifient ; de plus $\frac{k!}{(k + 1)!} = \frac{1}{k + 1}$ et $\frac{(n - k)!}{(n - k - 1)!} = n - k$ :
+$$
+\begin{aligned}
+\frac{\binom{n}{k+1}}{\binom{n}{k}} &= \frac{k!\,(n - k)!}{(k + 1)!\,(n - k - 1)!} \\
+&= \frac{n - k}{k + 1}
+\end{aligned}
+$$
+:::
+
+::: etape b) Comparaison
+Comme $\binom{n}{k} \gt 0$ et $k + 1 \gt 0$ :
+$$
+\begin{aligned}
+&\binom{n}{k} \lt \binom{n}{k+1} \\
+\iff\ &\frac{n - k}{k + 1} \gt 1 \\
+\iff\ &n - k \gt k + 1 \\
+\iff\ &k \lt \frac{n - 1}{2}
+\end{aligned}
+$$
+:::
+
+::: etape c) La ligne $n = 10$
+Ici $\frac{n - 1}{2} = 4{,}5$. Les coefficients augmentent tant que $k \le 4$ :
+$$\binom{10}{0} \lt \binom{10}{1} \lt \dots \lt \binom{10}{5}$$
+Pour $k \ge 5$, le quotient $\frac{10 - k}{k + 1}$ est strictement inférieur à $1$ : les coefficients diminuent ensuite. Le maximum est atteint en $k = 5$, et $\binom{10}{5} = \frac{10 \times 9 \times 8 \times 7 \times 6}{120} = 252$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le plus grand coefficient de la ligne $10$ est $\dbinom{10}{5} = 252$.
+:::
+
+::: retenir
+Chaque ligne du triangle de Pascal « monte » puis « descend » : le maximum est au milieu, en $k = \frac{n}{2}$ si $n$ est pair, et en $k = \frac{n - 1}{2}$ et $k = \frac{n + 1}{2}$ si $n$ est impair.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $35$ ; $45$ ; $0$ ; $\binom{n}{2} = \binom{n}{n-2} = \frac{n(n - 1)}{2}$.
+2. $1, 5, 10, 10, 5, 1$ et $1, 6, 15, 20, 15, 6, 1$ ;
+$$
+\begin{aligned}
+(2x - 1)^5 = 32x^5 &- 80x^4 + 80x^3 \\
+&- 40x^2 + 10x - 1
+\end{aligned}
+$$
+3. $60$ (terme d’indice $k = 4$).
+4. $A = 82$ ; $\left\lfloor (1 + \sqrt{2})^5 \right\rfloor = 82$.
+5. Quotient $\frac{n - k}{k + 1}$ ; croissance tant que $k \lt \frac{n - 1}{2}$ ; maximum $\binom{10}{5} = 252$.
+
+===
+
+=== Découverte - Systèmes linéaires : pivot de Gauss et interprétation géométrique
+Id: 5588
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Résoudre les systèmes suivants par la méthode du pivot, puis interpréter géométriquement chaque résultat :
+   - a) $\begin{cases} 2x + 3y = 8 \\ 5x - 2y = 1 \end{cases}$
+   - b) $\begin{cases} 4x - 6y = 2 \\ -6x + 9y = 5 \end{cases}$
+   - c) $\begin{cases} x - 2y = 3 \\ -3x + 6y = -9 \end{cases}$
+2. Résoudre le système suivant, en indiquant chaque opération élémentaire utilisée :
+$$\begin{cases} 2y + z = 1 \\ x + y + z = 4 \\ 2x - y + 3z = 14 \end{cases}$$
+3. On considère le système
+$$\begin{cases} x + y - z = 1 \\ 2x + 3y + z = 4 \\ x + 2y + 2z = 3 \end{cases}$$
+   - a) Le résoudre, puis interpréter géométriquement l’ensemble des solutions.
+   - b) Que devient cet ensemble si l’on remplace le second membre $3$ de la troisième équation par $4$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Trois systèmes de deux équations
+
+::: methode
+On élimine $x$ de la seconde ligne par une opération $L_2 \leftarrow \alpha L_2 + \beta L_1$ avec $\alpha \ne 0$ (c’est $L_2 \leftarrow \alpha L_2$, puis $L_2 \leftarrow L_2 + \beta L_1$) ; on lit ensuite le nombre de solutions, puis la position des deux droites.
+:::
+
+::: etape a) Une solution unique
+$L_2 \leftarrow 2L_2 - 5L_1$ élimine $x$ : $(10x - 4y) - (10x + 15y) = 2 - 40$, soit $-19y = -38$. Donc $y = 2$, puis $2x = 8 - 3y = 2$, soit $x = 1$. Vérification : $2 + 6 = 8$ et $5 - 4 = 1$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Aucune solution
+$L_2 \leftarrow 2L_2 + 3L_1$ élimine à la fois $x$ et $y$, car $2 \times (-6) + 3 \times 4 = 0$ et $2 \times 9 + 3 \times (-6) = 0$ ; le second membre devient $2 \times 5 + 3 \times 2 = 16$. La seconde ligne devient $0x + 0y = 16$ : aucun couple ne la vérifie, car son premier membre est toujours nul. Les coefficients de $x$ et de $y$ sont proportionnels, car $(-6, 9) = -\frac{3}{2}(4, -6)$, mais pas les seconds membres, car $5 \ne -\frac{3}{2} \times 2$ : les droites sont parallèles et distinctes.
+:::
+
+[IMAGE_2]
+
+::: etape c) Une infinité de solutions
+$L_2 \leftarrow L_2 + 3L_1$ donne $0 = 0$ : la seconde équation est redondante, c’est $-3$ fois la première. Le système équivaut à $x - 2y = 3$ ; on prend $y = t$ comme paramètre, et alors $x = 3 + 2t$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+- a) $\mathcal{S} = \{(1, 2)\}$ : deux droites sécantes au point $(1, 2)$.
+- b) $\mathcal{S} = \varnothing$ : deux droites strictement parallèles.
+- c) $\mathcal{S} = \{(3 + 2t, t),\ t \in \mathbb{R}\}$ : deux droites confondues.
+:::
+
+::: attention
+Une ligne « $0 = 0$ » ne signifie pas « aucune solution » : elle signale une équation redondante, donc une inconnue libre. Seule une ligne « $0 = c$ » avec $c \ne 0$ rend le système incompatible.
+:::
+
+## Question 2 : Un pivot nul au départ
+
+::: methode
+Le coefficient de $x$ dans $L_1$ est nul : on ne peut pas s’en servir comme pivot. On échange d’abord deux lignes, pour placer en tête une équation dont le coefficient de $x$ vaut $1$.
+:::
+
+::: etape Échange de lignes
+$L_1 \leftrightarrow L_2$ donne
+$$\begin{cases} x + y + z = 4 \\ 2y + z = 1 \\ 2x - y + 3z = 14 \end{cases}$$
+:::
+
+::: etape Élimination de $x$, puis de $y$
+- $L_3 \leftarrow L_3 - 2L_1$ : $-3y + z = 6$.
+- $L_3 \leftarrow 2L_3 + 3L_2$ élimine $y$ (on a multiplié $L_3$ par $2 \ne 0$) : $5z = 15$.
+
+Le système échelonné est
+$$\begin{cases} x + y + z = 4 \\ 2y + z = 1 \\ 5z = 15 \end{cases}$$
+:::
+
+::: etape Remontée
+$z = 3$, puis $2y = 1 - z = -2$, soit $y = -1$, puis $x = 4 - y - z = 2$. Vérification dans le système de départ : $2 \times (-1) + 3 = 1$, $2 - 1 + 3 = 4$ et $4 + 1 + 9 = 14$.
+:::
+
+::: resultat
+L’unique solution est $(2, -1, 3)$ : les trois plans d’équations $2y + z = 1$, $x + y + z = 4$ et $2x - y + 3z = 14$ se coupent en un seul point.
+:::
+
+## Question 3 : Une infinité de solutions, ou aucune
+
+::: methode
+Même algorithme. Si une ligne devient « $0 = 0$ », une inconnue reste sans pivot : on la prend comme paramètre et on exprime les autres inconnues en fonction d’elle.
+:::
+
+::: etape a) Échelonnement
+$L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 - L_1$ donnent deux fois la même ligne, $y + 3z = 2$. Puis $L_3 \leftarrow L_3 - L_2$ donne $0 = 0$. Le système équivaut donc à
+$$\begin{cases} x + y - z = 1 \\ y + 3z = 2 \end{cases}$$
+:::
+
+::: etape a) Paramétrage
+L’inconnue $z$ n’a pas de pivot : posons $z = t$, avec $t \in \mathbb{R}$. Alors $y = 2 - 3t$, puis $x = 1 - y + z = -1 + 4t$.
+:::
+
+::: etape a) Interprétation
+Les solutions sont les points $(-1, 2, 0) + t\,(4, -3, 1)$, pour $t \in \mathbb{R}$ : c’est la droite passant par $B(-1, 2, 0)$ et dirigée par $\vec{u}(4, -3, 1)$. Les trois plans contiennent cette droite ; d’ailleurs la troisième équation est la différence des deux premières ($L_3 = L_2 - L_1$).
+:::
+
+::: etape b) Avec le second membre $4$
+Les mêmes opérations donnent $y + 3z = 2$ en deuxième ligne et $y + 3z = 3$ en troisième ligne ; puis $L_3 \leftarrow L_3 - L_2$ donne la ligne $0x + 0y + 0z = 1$, qu’aucun triplet ne vérifie : le système est incompatible. Pourtant, aucun des trois plans n’est parallèle à un autre, car leurs vecteurs normaux $(1, 1, -1)$, $(2, 3, 1)$ et $(1, 2, 2)$ sont deux à deux non colinéaires. Le vecteur $\vec{u}(4, -3, 1)$ est orthogonal à ces trois vecteurs normaux (les trois produits scalaires sont nuls) : il dirige chacune des droites d’intersection. Les plans se coupent donc deux à deux selon trois droites parallèles à $\vec{u}$, sans point commun aux trois.
+:::
+
+[IMAGE_4]
+
+::: resultat
+- a) $\mathcal{S} = \{(-1 + 4t,\ 2 - 3t,\ t),\ t \in \mathbb{R}\}$ : une droite, commune aux trois plans.
+- b) $\mathcal{S} = \varnothing$ : les trois plans n’ont aucun point commun.
+:::
+
+::: retenir
+Un système de trois équations à trois inconnues peut avoir une solution, aucune ou une infinité : c’est l’échelonnement qui le dit, par le nombre de pivots et les lignes « $0 = c$ ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $(1, 2)$, droites sécantes ; b) aucune solution, droites strictement parallèles ; c) $\{(3 + 2t, t),\ t \in \mathbb{R}\}$, droites confondues.
+2. $L_1 \leftrightarrow L_2$, $L_3 \leftarrow L_3 - 2L_1$, $L_3 \leftarrow 2L_3 + 3L_2$ : solution unique $(2, -1, 3)$.
+3. a) $\{(-1 + 4t, 2 - 3t, t),\ t \in \mathbb{R}\}$, une droite commune aux trois plans ; b) une ligne $0x + 0y + 0z = 1$ apparaît : aucune solution.
+
+===
+
+=== Découverte - Cercle trigonométrique, angles associés et valeurs usuelles
+Id: 5589
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Pour chacun des réels $t_1 = \frac{25\pi}{6}$, $t_2 = -\frac{13\pi}{4}$, $t_3 = \frac{2026\pi}{3}$ et $t_4 = -\frac{17\pi}{6}$, déterminer sa mesure principale, c’est-à-dire l’unique réel $\alpha$ de $\left]-\pi\,;\pi\right]$ tel que $t \equiv \alpha\ [2\pi]$, puis placer le point $M(t)$ sur le cercle trigonométrique gradué ci-dessous.
+
+[IMAGE_1]
+
+2. En déduire le cosinus, le sinus et la tangente de chacun de ces réels.
+3. Simplifier, pour tout réel $x$, l’expression
+$$
+\begin{aligned}
+A(x) = \sin\left(x + \frac{5\pi}{2}\right) &+ \cos(x - 3\pi) \\
+&+ \sin\left(\frac{7\pi}{2} - x\right)
+\end{aligned}
+$$
+puis, pour tout réel $x \not\equiv \frac{\pi}{2}\ [\pi]$, l’expression $B(x) = \tan(x + 3\pi) - \tan(5\pi - x)$.
+4. On admet que $\cos\frac{\pi}{8} = \frac{\sqrt{2 + \sqrt{2}}}{2}$ et $\sin\frac{\pi}{8} = \frac{\sqrt{2 - \sqrt{2}}}{2}$. En déduire $\cos\frac{7\pi}{8}$, $\sin\frac{5\pi}{8}$, $\cos\frac{3\pi}{8}$ et $\sin\frac{9\pi}{8}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Mesures principales
+
+::: methode
+On écrit $t = 2k\pi + \alpha$, avec $k$ entier et $\alpha \in \left]-\pi\,;\pi\right]$ : on retire à $t$ le multiple de $2\pi$ le plus proche. Pour un réel $\frac{p\pi}{q}$, cela revient à chercher le multiple de $2q$ le plus proche de $p$.
+:::
+
+::: etape Les quatre réels
+- $\frac{25\pi}{6} = \frac{24\pi}{6} + \frac{\pi}{6} = 4\pi + \frac{\pi}{6}$, donc $\alpha_1 = \frac{\pi}{6}$.
+- $-\frac{13\pi}{4} = -\frac{16\pi}{4} + \frac{3\pi}{4} = -4\pi + \frac{3\pi}{4}$, donc $\alpha_2 = \frac{3\pi}{4}$.
+- $2026 = 6 \times 338 - 2$, donc $\frac{2026\pi}{3} = 338 \times 2\pi - \frac{2\pi}{3}$ et $\alpha_3 = -\frac{2\pi}{3}$.
+- $-\frac{17\pi}{6} = -\frac{12\pi}{6} - \frac{5\pi}{6} = -2\pi - \frac{5\pi}{6}$, donc $\alpha_4 = -\frac{5\pi}{6}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Modulo $2\pi$ : $t_1 \equiv \frac{\pi}{6}$, $t_2 \equiv \frac{3\pi}{4}$, $t_3 \equiv -\frac{2\pi}{3}$ et $t_4 \equiv -\frac{5\pi}{6}$.
+:::
+
+::: attention
+La mesure principale doit appartenir à $\left]-\pi\,;\pi\right]$ : écrire $t_3 \equiv \frac{4\pi}{3}\ [2\pi]$ est juste, mais $\frac{4\pi}{3}$ n’est pas la mesure principale, car $\frac{4\pi}{3} \gt \pi$.
+:::
+
+## Question 2 : Cosinus, sinus et tangente
+
+::: methode
+Chaque point est l’image d’un point du premier quadrant par une symétrie du cercle : on lit les valeurs absolues dans la table des valeurs usuelles, puis les signes sur la figure.
+:::
+
+::: etape Angles associés
+- $\frac{3\pi}{4} = \pi - \frac{\pi}{4}$ : l’abscisse change de signe, pas l’ordonnée.
+- $-\frac{2\pi}{3} = -\pi + \frac{\pi}{3}$ : c’est le symétrique de $M\left(\frac{\pi}{3}\right)$ par rapport à $O$ ; les deux coordonnées changent de signe.
+- $-\frac{5\pi}{6} = -\pi + \frac{\pi}{6}$ : c’est le symétrique de $M\left(\frac{\pi}{6}\right)$ par rapport à $O$.
+
+La tangente est le quotient du sinus par le cosinus.
+:::
+
+::: resultat
+| $t$ | $\cos t$ | $\sin t$ | $\tan t$ |
+|---|---|---|---|
+| $t_1$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{3}}{3}$ |
+| $t_2$ | $-\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $-1$ |
+| $t_3$ | $-\dfrac{1}{2}$ | $-\dfrac{\sqrt{3}}{2}$ | $\sqrt{3}$ |
+| $t_4$ | $-\dfrac{\sqrt{3}}{2}$ | $-\dfrac{1}{2}$ | $\dfrac{\sqrt{3}}{3}$ |
+:::
+
+## Question 3 : Simplifier avec les angles associés
+
+::: methode
+On retire d’abord les multiples de $2\pi$ (périodicité de $\cos$ et de $\sin$), ou de $\pi$ pour la tangente, puis on applique les formules des angles associés.
+:::
+
+::: etape Les trois termes de $A(x)$
+- Comme $\frac{5\pi}{2} = \frac{\pi}{2} + 2\pi$, on a $\sin\left(x + \frac{5\pi}{2}\right) = \sin\left(\frac{\pi}{2} + x\right)$, qui vaut $\cos x$.
+- Comme $-3\pi = -\pi - 2\pi$, on a $\cos(x - 3\pi) = \cos(x - \pi)$ ; par parité, $\cos(x - \pi) = \cos(\pi - x) = -\cos x$.
+- $\sin\left(\frac{7\pi}{2} - x\right) = \sin\left(\frac{3\pi}{2} - x\right)$, et $\frac{3\pi}{2} - x = \pi + \left(\frac{\pi}{2} - x\right)$ : ce terme vaut $-\sin\left(\frac{\pi}{2} - x\right) = -\cos x$.
+:::
+
+::: etape Les deux termes de $B(x)$
+La tangente est $\pi$-périodique et impaire : $\tan(x + 3\pi) = \tan x$ et $\tan(5\pi - x) = \tan(-x) = -\tan x$.
+:::
+
+::: resultat
+$$A(x) = \cos x - \cos x - \cos x = -\cos x$$
+$$B(x) = \tan x + \tan x = 2\tan x$$
+:::
+
+::: attention
+$\cos(x - 3\pi)$ n’est pas $\cos x$ : on ne retire que des multiples de $2\pi$. Ici $-3\pi = -\pi - 2\pi$ laisse un « $-\pi$ », qui change le signe du cosinus.
+:::
+
+## Question 4 : Les angles associés à $\dfrac{\pi}{8}$
+
+::: methode
+On exprime chaque angle à partir de $\frac{\pi}{8}$ sous la forme $\pi - x$, $\pi + x$, $\frac{\pi}{2} - x$ ou $\frac{\pi}{2} + x$ ; la figure montre les symétries en jeu.
+:::
+
+::: etape Décompositions
+- $\frac{7\pi}{8} = \pi - \frac{\pi}{8}$, donc $\cos\frac{7\pi}{8} = -\cos\frac{\pi}{8}$.
+- $\frac{5\pi}{8} = \frac{\pi}{2} + \frac{\pi}{8}$, donc $\sin\frac{5\pi}{8} = \cos\frac{\pi}{8}$.
+- $\frac{3\pi}{8} = \frac{\pi}{2} - \frac{\pi}{8}$, donc $\cos\frac{3\pi}{8} = \sin\frac{\pi}{8}$.
+- $\frac{9\pi}{8} = \pi + \frac{\pi}{8}$, donc $\sin\frac{9\pi}{8} = -\sin\frac{\pi}{8}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$\cos\frac{7\pi}{8} = -\frac{\sqrt{2 + \sqrt{2}}}{2}$$
+$$\sin\frac{5\pi}{8} = \frac{\sqrt{2 + \sqrt{2}}}{2}$$
+$$\cos\frac{3\pi}{8} = \frac{\sqrt{2 - \sqrt{2}}}{2}$$
+$$\sin\frac{9\pi}{8} = -\frac{\sqrt{2 - \sqrt{2}}}{2}$$
+:::
+
+::: retenir
+Inutile d’apprendre par cœur les formules des angles associés : un cercle dessiné à main levée et le point $M(x)$ du premier quadrant suffisent à retrouver chaque signe.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\frac{\pi}{6}$ ; $\frac{3\pi}{4}$ ; $-\frac{2\pi}{3}$ ; $-\frac{5\pi}{6}$.
+2. $t_1$ : $\frac{\sqrt{3}}{2}$, $\frac{1}{2}$, $\frac{\sqrt{3}}{3}$ ; $t_2$ : $-\frac{\sqrt{2}}{2}$, $\frac{\sqrt{2}}{2}$, $-1$ ; $t_3$ : $-\frac{1}{2}$, $-\frac{\sqrt{3}}{2}$, $\sqrt{3}$ ; $t_4$ : $-\frac{\sqrt{3}}{2}$, $-\frac{1}{2}$, $\frac{\sqrt{3}}{3}$.
+3. $A(x) = -\cos x$ ; $B(x) = 2\tan x$.
+4. $-\frac{\sqrt{2 + \sqrt{2}}}{2}$ ; $\frac{\sqrt{2 + \sqrt{2}}}{2}$ ; $\frac{\sqrt{2 - \sqrt{2}}}{2}$ ; $-\frac{\sqrt{2 - \sqrt{2}}}{2}$.
+
+===
+
+=== Entraînement - Sommes et produits télescopiques
+Id: 5590
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier naturel non nul.
+
+1. Montrer que, pour tout entier naturel $k$, $k \times k! = (k + 1)! - k!$. En déduire $S_n = \displaystyle\sum_{k=1}^{n} k \times k!$.
+2. Calculer $T_n = \displaystyle\sum_{k=0}^{n} \frac{1}{\sqrt{k} + \sqrt{k + 1}}$.
+3. Pour $n \ge 2$, calculer $P_n = \displaystyle\prod_{k=2}^{n} \left(1 - \frac{1}{k^2}\right)$, puis la limite de $P_n$ quand $n$ tend vers $+\infty$.
+4. Déterminer un réel $a$ tel que, pour tout entier $k \ge 1$,
+$$
+\begin{aligned}
+&\frac{1}{k(k + 1)(k + 2)} \\
+&= a\left(\frac{1}{k(k + 1)} - \frac{1}{(k + 1)(k + 2)}\right)
+\end{aligned}
+$$
+puis en déduire $U_n = \displaystyle\sum_{k=1}^{n} \frac{1}{k(k + 1)(k + 2)}$ et sa limite.
+5. Soit $x$ un réel tel que $x \not\equiv 0\ [2\pi]$. Montrer que, pour tout entier $k$,
+$$
+\begin{aligned}
+&2\sin\frac{x}{2}\cos(kx) \\
+&= \sin\frac{(2k + 1)x}{2} - \sin\frac{(2k - 1)x}{2}
+\end{aligned}
+$$
+En déduire $C_n = \displaystyle\sum_{k=0}^{n} \cos(kx)$. Que vaut $C_n$ lorsque $x \equiv 0\ [2\pi]$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une somme de factorielles
+
+::: methode
+La relation à démontrer exprime $k \times k!$ comme la différence de deux termes consécutifs de la suite $(k!)$ : la somme est alors télescopique.
+:::
+
+::: etape La relation
+On factorise $k!$ : $(k + 1)! - k! = (k + 1)\,k! - k!$, et ce nombre vaut $k \times k!$.
+:::
+
+::: etape Le télescopage
+Avec $a_k = k!$, le terme général s’écrit $a_{k+1} - a_k$ :
+$$
+\begin{aligned}
+S_n &= \sum_{k=1}^{n} \big((k + 1)! - k!\big) \\
+&= (n + 1)! - 1! = (n + 1)! - 1
+\end{aligned}
+$$
+Contrôle pour $n = 2$ : $1 \times 1 + 2 \times 2 = 5 = 3! - 1$.
+:::
+
+::: resultat
+$$S_n = (n + 1)! - 1$$
+:::
+
+## Question 2 : La quantité conjuguée
+
+::: methode
+Les racines carrées au dénominateur empêchent tout calcul direct. En multipliant par la quantité conjuguée $\sqrt{k + 1} - \sqrt{k}$, le dénominateur devient $(k + 1) - k = 1$, et le terme général devient une différence de deux termes consécutifs.
+:::
+
+::: etape Transformer le terme général
+Le produit $\left(\sqrt{k + 1} + \sqrt{k}\right)\left(\sqrt{k + 1} - \sqrt{k}\right)$ vaut $(k + 1) - k = 1$, donc
+$$\frac{1}{\sqrt{k} + \sqrt{k + 1}} = \sqrt{k + 1} - \sqrt{k}$$
+:::
+
+::: etape Le télescopage
+$$
+\begin{aligned}
+T_n &= \sum_{k=0}^{n} \left(\sqrt{k + 1} - \sqrt{k}\right) \\
+&= \sqrt{n + 1} - \sqrt{0}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$T_n = \sqrt{n + 1}$$
+:::
+
+::: retenir
+Une différence de racines carrées se transforme par la quantité conjuguée : $\sqrt{b} - \sqrt{a} = \frac{b - a}{\sqrt{b} + \sqrt{a}}$, dans un sens ou dans l’autre selon le besoin.
+:::
+
+## Question 3 : Un produit qui se scinde en deux
+
+::: methode
+On factorise chaque facteur pour l’écrire comme le produit de deux quotients de termes consécutifs : chacun des deux produits obtenus est télescopique.
+:::
+
+::: etape Factoriser
+$$
+\begin{aligned}
+1 - \frac{1}{k^2} &= \frac{k^2 - 1}{k^2} \\
+&= \frac{k - 1}{k} \times \frac{k + 1}{k}
+\end{aligned}
+$$
+:::
+
+::: etape Deux produits télescopiques
+$$
+\begin{aligned}
+\prod_{k=2}^{n} \frac{k - 1}{k} &= \frac{1}{2} \times \frac{2}{3} \times \dots \times \frac{n - 1}{n} \\
+&= \frac{1}{n}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\prod_{k=2}^{n} \frac{k + 1}{k} &= \frac{3}{2} \times \frac{4}{3} \times \dots \times \frac{n + 1}{n} \\
+&= \frac{n + 1}{2}
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+$P_n = \frac{1}{n} \times \frac{n + 1}{2} = \frac{n + 1}{2n}$. Contrôle pour $n = 2$ : $1 - \frac{1}{4} = \frac{3}{4}$. Enfin $\frac{n + 1}{2n} = \frac{1}{2} + \frac{1}{2n}$ tend vers $\frac{1}{2}$.
+:::
+
+::: resultat
+$P_n = \dfrac{n + 1}{2n}$, et $P_n$ tend vers $\dfrac{1}{2}$ quand $n$ tend vers $+\infty$.
+:::
+
+::: attention
+Chaque facteur $1 - \frac{1}{k^2}$ tend vers $1$, et pourtant le produit tend vers $\frac{1}{2}$, et non vers $1$ : un produit d’un nombre croissant de facteurs proches de $1$ peut avoir une tout autre limite.
+:::
+
+## Question 4 : Une décomposition, puis un télescopage
+
+::: methode
+On réduit le second membre au même dénominateur pour identifier $a$ ; la somme devient alors télescopique, avec $b_k = \frac{1}{k(k + 1)}$.
+:::
+
+::: etape Identifier $a$
+$$
+\begin{aligned}
+&\frac{1}{k(k + 1)} - \frac{1}{(k + 1)(k + 2)} \\
+&= \frac{(k + 2) - k}{k(k + 1)(k + 2)} \\
+&= \frac{2}{k(k + 1)(k + 2)}
+\end{aligned}
+$$
+Donc $a = \frac{1}{2}$ convient.
+:::
+
+::: etape Le télescopage
+Avec $b_k = \frac{1}{k(k + 1)}$, le terme général vaut $\frac{1}{2}(b_k - b_{k+1})$, donc
+$$
+\begin{aligned}
+U_n &= \frac{1}{2}\left(b_1 - b_{n+1}\right) \\
+&= \frac{1}{2}\left(\frac{1}{2} - \frac{1}{(n + 1)(n + 2)}\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$U_n = \frac{1}{4} - \frac{1}{2(n + 1)(n + 2)}$$
+et $U_n$ tend vers $\dfrac{1}{4}$ quand $n$ tend vers $+\infty$.
+:::
+
+::: attention
+Le télescopage s’écrit ici $b_k - b_{k+1}$, « terme courant moins terme suivant » : il reste le **premier** terme moins le terme d’indice $n + 1$. On contrôle avec $n = 1$ : $U_1 = \frac{1}{6}$, et $\frac{1}{4} - \frac{1}{12} = \frac{1}{6}$.
+:::
+
+## Question 5 : Une somme trigonométrique
+
+::: methode
+On transforme le produit $\sin\frac{x}{2}\cos(kx)$ en somme : on obtient une différence de deux termes consécutifs, et la somme $2\sin\frac{x}{2}\,C_n$ est télescopique. On divise ensuite par $2\sin\frac{x}{2}$, qui n’est pas nul.
+:::
+
+::: etape Produit en somme
+La formule $2\sin a \cos b = \sin(a + b) + \sin(a - b)$, avec $a = \frac{x}{2}$ et $b = kx$, donne
+$$
+\begin{aligned}
+&2\sin\frac{x}{2}\cos(kx) \\
+&= \sin\frac{(2k + 1)x}{2} + \sin\frac{(1 - 2k)x}{2}
+\end{aligned}
+$$
+Comme $\sin$ est impaire, $\sin\frac{(1 - 2k)x}{2} = -\sin\frac{(2k - 1)x}{2}$ : c’est l’égalité demandée.
+:::
+
+::: etape Le télescopage
+Notons $s_k = \sin\frac{(2k + 1)x}{2}$ ; l’égalité précédente s’écrit $2\sin\frac{x}{2}\cos(kx) = s_k - s_{k-1}$. En sommant pour $k$ de $0$ à $n$ :
+$$
+\begin{aligned}
+&2\sin\frac{x}{2}\,C_n \\
+&= s_n - s_{-1} \\
+&= \sin\frac{(2n + 1)x}{2} + \sin\frac{x}{2}
+\end{aligned}
+$$
+:::
+
+::: etape Diviser par $2\sin\dfrac{x}{2}$
+Comme $x \not\equiv 0\ [2\pi]$, on a $\frac{x}{2} \not\equiv 0\ [\pi]$, donc $\sin\frac{x}{2} \ne 0$ : on peut diviser. Si au contraire $x \equiv 0\ [2\pi]$, tous les $\cos(kx)$ valent $1$.
+:::
+
+::: resultat
+Pour $x \not\equiv 0\ [2\pi]$ :
+$$C_n = \frac{1}{2} + \frac{\sin\frac{(2n + 1)x}{2}}{2\sin\frac{x}{2}}$$
+Pour $x \equiv 0\ [2\pi]$ : $C_n = n + 1$.
+:::
+
+::: retenir
+Multiplier par $2\sin\frac{x}{2}$ pour faire « télescoper » une somme de cosinus est une technique classique ; on retrouvera ce résultat avec les nombres complexes, par une somme géométrique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S_n = (n + 1)! - 1$.
+2. $T_n = \sqrt{n + 1}$.
+3. $P_n = \frac{n + 1}{2n}$, de limite $\frac{1}{2}$.
+4. $a = \frac{1}{2}$ ; $U_n = \frac{1}{4} - \frac{1}{2(n + 1)(n + 2)}$, de limite $\frac{1}{4}$.
+5. $C_n = \frac{1}{2} + \frac{\sin((2n + 1)x/2)}{2\sin(x/2)}$ si $x \not\equiv 0\ [2\pi]$ ; $C_n = n + 1$ sinon.
+
+===
+
+=== Entraînement - Sommes doubles et sommes triangulaires
+Id: 5591
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans tout l’exercice, $n$ désigne un entier naturel non nul.
+
+1. On pose $A_n = \displaystyle\sum_{1 \le i, j \le n} \min(i, j)$, somme étendue à tous les couples $(i, j)$ d’entiers compris entre $1$ et $n$. La figure donne le tableau des valeurs de $\min(i, j)$ pour $n = 4$.
+   - a) Calculer $A_4$ à l’aide du tableau.
+   - b) Pour $i$ fixé, calculer $\displaystyle\sum_{j=1}^{n} \min(i, j)$.
+   - c) En déduire $A_n$.
+
+[IMAGE_1]
+
+2. En développant $\left(\displaystyle\sum_{k=1}^{n} k\right)^2$, calculer $B_n = \displaystyle\sum_{1 \le i \lt j \le n} ij$.
+3. Calculer $C_n = \displaystyle\sum_{k=1}^{n} \sum_{j=k}^{n} \frac{1}{j}$ (on pourra intervertir les deux sommes).
+4. Calculer $D_n = \displaystyle\sum_{0 \le i \le j \le n} \binom{j}{i}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La somme des minimums
+
+::: methode
+Une somme double sur un carré se calcule ligne par ligne : on fixe $i$, on calcule la somme intérieure en $j$, puis on somme les résultats. Dans la somme intérieure, on sépare les $j \le i$, pour lesquels $\min(i, j) = j$, des $j \gt i$, pour lesquels $\min(i, j) = i$.
+:::
+
+::: etape a) Lecture du tableau
+Les sommes des quatre lignes valent $4$, $7$, $9$ et $10$, donc $A_4 = 30$.
+:::
+
+::: etape b) Somme d’une ligne
+Pour $i$ fixé, par la relation de Chasles :
+$$
+\begin{aligned}
+\sum_{j=1}^{n} \min(i, j) &= \sum_{j=1}^{i} j + \sum_{j=i+1}^{n} i \\
+&= \frac{i(i + 1)}{2} + (n - i)\,i
+\end{aligned}
+$$
+La seconde somme compte $n - i$ termes, tous égaux à $i$ ; elle est vide si $i = n$.
+:::
+
+::: etape c) Somme des lignes
+On développe : $\frac{i(i + 1)}{2} + (n - i)i = \left(n + \frac{1}{2}\right)i - \frac{i^2}{2}$. Par linéarité, avec $\left(n + \frac{1}{2}\right)\frac{n(n + 1)}{2} = \frac{n(n + 1)(2n + 1)}{4}$ et $\frac{1}{2}\sum i^2 = \frac{n(n + 1)(2n + 1)}{12}$, puis $\frac{1}{4} - \frac{1}{12} = \frac{1}{6}$ :
+$$A_n = \frac{n(n + 1)(2n + 1)}{6}$$
+Pour $n = 4$ : $\frac{4 \times 5 \times 9}{6} = 30$, comme au a).
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$A_n = \frac{n(n + 1)(2n + 1)}{6} = \sum_{k=1}^{n} k^2$$
+:::
+
+::: retenir
+Autre lecture de la figure : les cases où $\min(i, j) \ge k$ forment un carré de côté $n - k + 1$, et une case de valeur $v$ appartient exactement à $v$ de ces carrés. Donc $A_n = \sum_{k=1}^{n} (n - k + 1)^2 = \sum_{m=1}^{n} m^2$. Compter « par niveaux » est une autre façon d’intervertir des sommes.
+:::
+
+## Question 2 : Le carré d’une somme
+
+::: methode
+Le carré d’une somme se développe en somme double sur le carré des indices : la diagonale donne les carrés, et les cases hors de la diagonale vont par paires symétriques. On isole ensuite la somme cherchée.
+:::
+
+::: etape Développer le carré
+$$
+\begin{aligned}
+\left(\sum_{k=1}^{n} k\right)^2 &= \sum_{1 \le i, j \le n} ij \\
+&= \sum_{k=1}^{n} k^2 + 2B_n
+\end{aligned}
+$$
+En effet, les couples $(i, j)$ avec $i \ne j$ se regroupent par paires $\{(i, j), (j, i)\}$, de même produit $ij$, et chaque paire contient exactement un couple tel que $i \lt j$.
+:::
+
+::: etape Isoler $B_n$
+On met $\frac{n(n + 1)}{12}$ en facteur, en remarquant que $3n(n + 1) - 2(2n + 1)$ vaut $3n^2 - n - 2$ :
+$$
+\begin{aligned}
+2B_n &= \frac{n^2(n + 1)^2}{4} \\
+&\quad - \frac{n(n + 1)(2n + 1)}{6} \\
+&= \frac{n(n + 1)\left(3n^2 - n - 2\right)}{12}
+\end{aligned}
+$$
+Enfin $3n^2 - n - 2 = (n - 1)(3n + 2)$, car $1$ est racine évidente.
+:::
+
+::: resultat
+$$B_n = \frac{(n - 1)n(n + 1)(3n + 2)}{24}$$
+:::
+
+::: attention
+Contrôle indispensable sur un petit cas : pour $n = 3$, $B_3 = 1 \times 2 + 1 \times 3 + 2 \times 3 = 11$, et $\frac{2 \times 3 \times 4 \times 11}{24} = 11$. Oublier le facteur $2$ devant $B_n$ est l’erreur la plus fréquente.
+:::
+
+## Question 3 : Intervertir une somme triangulaire
+
+::: methode
+La somme intérieure $\sum_{j=k}^{n} \frac{1}{j}$ n’a pas d’expression simple. Mais le terme $\frac{1}{j}$ ne dépend que de $j$ : en fixant d’abord $j$, on ajoute $\frac{1}{j}$ autant de fois qu’il y a de valeurs de $k$ possibles, c’est-à-dire $j$ fois.
+:::
+
+::: etape Le domaine des indices
+Les couples $(k, j)$ concernés vérifient $1 \le k \le j \le n$ : c’est un triangle du tableau des indices. Pour $j$ fixé, $k$ va de $1$ à $j$.
+:::
+
+[IMAGE_3]
+
+::: etape Interversion
+$$
+\begin{aligned}
+C_n &= \sum_{1 \le k \le j \le n} \frac{1}{j} = \sum_{j=1}^{n} \sum_{k=1}^{j} \frac{1}{j} \\
+&= \sum_{j=1}^{n} j \times \frac{1}{j} = \sum_{j=1}^{n} 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$C_n = n$$
+:::
+
+::: retenir
+Dans une somme triangulaire, on choisit l’ordre de sommation pour que la somme **intérieure** porte sur un terme constant, ou au moins simple.
+:::
+
+## Question 4 : Des coefficients binomiaux dans un triangle
+
+::: methode
+Même idée : on fixe d’abord $j$, car la somme $\sum_{i=0}^{j} \binom{j}{i}$ est connue grâce à la formule du binôme ; il reste une somme géométrique.
+:::
+
+::: etape Somme intérieure
+Pour $j$ fixé, $i$ va de $0$ à $j$, et la formule du binôme avec $a = b = 1$ donne $\sum_{i=0}^{j} \binom{j}{i} = 2^j$.
+:::
+
+::: etape Somme géométrique
+$$D_n = \sum_{j=0}^{n} 2^j = \frac{2^{n+1} - 1}{2 - 1}$$
+:::
+
+::: resultat
+$$D_n = 2^{n+1} - 1$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $A_4 = 30$ ; b) $\frac{i(i + 1)}{2} + (n - i)\,i$ ; c) $A_n = \frac{n(n + 1)(2n + 1)}{6}$.
+2. $B_n = \frac{(n - 1)n(n + 1)(3n + 2)}{24}$.
+3. $C_n = n$.
+4. $D_n = 2^{n+1} - 1$.
+
+===
+
+=== Entraînement - Valeur absolue, partie entière et inéquations
+Id: 5592
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Résoudre dans $\mathbb{R}$, puis représenter les solutions sur la droite réelle :
+   - a) $|2x - 3| \le 5$ ;
+   - b) $|x + 1| \gt 3$.
+2. Résoudre dans $\mathbb{R}$ l’inéquation $|x - 1| + |x + 2| \le 5$, puis interpréter le résultat à l’aide de distances.
+3. Résoudre dans $\mathbb{R}$ l’inéquation $\dfrac{2x - 1}{x + 2} \le x - 1$.
+4. Résoudre dans $\mathbb{R}$ l’inéquation $\sqrt{x + 3} \gt x + 1$.
+5. Montrer que, pour tout réel $x$ :
+   - a) $\lfloor x \rfloor + \lfloor -x \rfloor = 0$ si $x \in \mathbb{Z}$, et $\lfloor x \rfloor + \lfloor -x \rfloor = -1$ sinon ;
+   - b) $\lfloor x \rfloor + \left\lfloor x + \frac{1}{2} \right\rfloor = \lfloor 2x \rfloor$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Inégalités du type $|x - a| \le b$
+
+::: methode
+On se ramène à la forme $|x - a| \le b$ (ou $\gt b$), qui se lit comme une distance : « $x$ est à distance au plus $b$ de $a$ ».
+:::
+
+::: etape a) Mise sous la forme $|x - a| \le b$
+$|2x - 3| = 2\left|x - \frac{3}{2}\right|$ ; avec $\frac{3}{2} - \frac{5}{2} = -1$ et $\frac{3}{2} + \frac{5}{2} = 4$ :
+$$
+\begin{aligned}
+|2x - 3| \le 5 &\iff \left|x - \frac{3}{2}\right| \le \frac{5}{2} \\
+&\iff -1 \le x \le 4
+\end{aligned}
+$$
+Ce sont les réels à distance au plus $\frac{5}{2}$ de $\frac{3}{2}$.
+:::
+
+::: etape b) Une distance strictement minorée
+$|x + 1| = |x - (-1)|$ est la distance de $x$ à $-1$. Elle dépasse strictement $3$ si et seulement si $x \lt -1 - 3$ ou $x \gt -1 + 3$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+- a) $\mathcal{S} = [-1\,;4]$, l’intervalle de centre $\frac{3}{2}$ et de rayon $\frac{5}{2}$.
+- b) $\mathcal{S} = \left]-\infty\,;-4\right[ \cup \left]2\,;+\infty\right[$.
+:::
+
+## Question 2 : Une somme de deux valeurs absolues
+
+::: methode
+Chaque valeur absolue change d’expression en un point, $1$ ou $-2$ : on distingue trois intervalles, sur lesquels l’expression devient affine, sans valeur absolue.
+:::
+
+::: etape Expression sans valeur absolue
+Notons $f(x) = |x - 1| + |x + 2|$.
+- Si $x \le -2$ : $f(x) = (1 - x) + (-x - 2)$, soit $f(x) = -2x - 1$.
+- Si $-2 \le x \le 1$ : $f(x) = (1 - x) + (x + 2)$, soit $f(x) = 3$.
+- Si $x \ge 1$ : $f(x) = (x - 1) + (x + 2)$, soit $f(x) = 2x + 1$.
+:::
+
+::: etape Résolution sur chaque intervalle
+- Sur $\left]-\infty\,;-2\right]$ : $-2x - 1 \le 5 \iff x \ge -3$, d’où $[-3\,;-2]$.
+- Sur $[-2\,;1]$ : $3 \le 5$ est toujours vrai, d’où tout l’intervalle $[-2\,;1]$.
+- Sur $\left[1\,;+\infty\right[$ : $2x + 1 \le 5 \iff x \le 2$, d’où $[1\,;2]$.
+:::
+
+[IMAGE_2]
+
+::: etape Interprétation
+$f(x)$ est la somme des distances de $x$ aux points $1$ et $-2$. Entre ces deux points, elle vaut toujours $3$, la distance de $-2$ à $1$ ; à l’extérieur, elle augmente de $2$ pour chaque unité d’éloignement. Elle reste au plus $5$ tant que $x$ est à distance au plus $1$ du segment $[-2\,;1]$.
+:::
+
+::: resultat
+$\mathcal{S} = [-3\,;2]$.
+:::
+
+::: attention
+Sur chaque intervalle, on ne garde que les solutions **de cet intervalle** : sur $\left]-\infty\,;-2\right]$, l’inéquation $x \ge -3$ ne donne que $[-3\,;-2]$.
+:::
+
+## Question 3 : Une inéquation rationnelle
+
+::: methode
+On ne multiplie pas par $x + 2$, dont le signe varie. On passe tout dans un membre, on réduit au même dénominateur, on factorise, puis on dresse un tableau de signes.
+:::
+
+::: etape Un seul membre
+L’inéquation a un sens pour $x \ne -2$. Alors
+$$
+\begin{aligned}
+&\frac{2x - 1}{x + 2} - (x - 1) \\
+&= \frac{2x - 1 - (x - 1)(x + 2)}{x + 2} \\
+&= \frac{-x^2 + x + 1}{x + 2}
+\end{aligned}
+$$
+L’inéquation équivaut à $\frac{-x^2 + x + 1}{x + 2} \le 0$, c’est-à-dire, en multipliant par $-1$, à $Q(x) \ge 0$, où $Q(x) = \frac{N(x)}{D(x)}$, avec $N(x) = x^2 - x - 1$ et $D(x) = x + 2$.
+:::
+
+::: etape Factorisation
+Le trinôme $N(x) = x^2 - x - 1$ a pour discriminant $5$ et pour racines $x_1 = \frac{1 - \sqrt{5}}{2} \approx -0{,}62$ et $x_2 = \frac{1 + \sqrt{5}}{2} \approx 1{,}62$, toutes deux supérieures à $-2$. Il est positif à l’extérieur de ses racines.
+:::
+
+::: etape Sur $\left]-\infty\,;-2\right[$
+Si $x \lt -2$, alors $x \lt x_1$ : $x$ est à l’extérieur des racines, donc $N(x) \gt 0$, alors que $D(x) = x + 2 \lt 0$. Le quotient $Q(x)$ est strictement négatif : aucune solution sur cet intervalle.
+:::
+
+::: etape Tableau de signes sur $\left]-2\,;+\infty\right[$
+On dresse le tableau de signes de $N(x)$, de $D(x)$ et de leur quotient $Q(x)$ ; la double barre signale la valeur interdite $-2$.
+:::
+
+::: tableau
+x : -2, x_1, x_2, +\infty
+N(x) : , +, z, -, z, +,
+D(x) : z, +, t, +, t, +,
+Q(x) : d, +, z, -, z, +,
+:::
+
+::: resultat
+$$
+\begin{aligned}
+\mathcal{S} = &\left]-2\,;\frac{1 - \sqrt{5}}{2}\right] \\
+&\cup \left[\frac{1 + \sqrt{5}}{2}\,;+\infty\right[
+\end{aligned}
+$$
+:::
+
+::: attention
+La valeur $-2$ est exclue (double barre : le quotient n’y est pas défini), alors que $x_1$ et $x_2$ sont incluses, car l’inégalité est large.
+:::
+
+## Question 4 : Une inéquation avec une racine carrée
+
+::: methode
+Élever au carré n’est une équivalence qu’entre réels **positifs**. Après avoir fixé l’ensemble de définition, on distingue donc deux cas selon le signe de $x + 1$.
+:::
+
+::: etape Ensemble de définition
+$\sqrt{x + 3}$ existe si et seulement si $x \ge -3$.
+:::
+
+::: etape Cas $-3 \le x \lt -1$
+Le second membre $x + 1$ est strictement négatif, alors que $\sqrt{x + 3} \ge 0$ : l’inégalité est toujours vraie. Tout l’intervalle $\left[-3\,;-1\right[$ est solution.
+:::
+
+::: etape Cas $x \ge -1$
+Les deux membres sont positifs, et la fonction carré est strictement croissante sur $\left[0\,;+\infty\right[$, donc
+$$
+\begin{aligned}
+&\sqrt{x + 3} \gt x + 1 \\
+\iff\ &x + 3 \gt (x + 1)^2 \\
+\iff\ &x^2 + x - 2 \lt 0 \\
+\iff\ &(x + 2)(x - 1) \lt 0
+\end{aligned}
+$$
+soit $-2 \lt x \lt 1$. Avec $x \ge -1$, on obtient $\left[-1\,;1\right[$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$\mathcal{S} = \left[-3\,;-1\right[ \cup \left[-1\,;1\right[ = \left[-3\,;1\right[$.
+:::
+
+::: attention
+Élever au carré sans distinguer les cas donnerait $\left]-2\,;1\right[$ : on perdrait les solutions de $[-3\,;-2]$, comme $x = -2{,}5$, pour lequel $\sqrt{0{,}5} \gt -1{,}5$.
+:::
+
+## Question 5 : Deux identités sur la partie entière
+
+::: methode
+On revient à la caractérisation : un entier $n$ est la partie entière de $y$ si et seulement si $n \le y \lt n + 1$. On écrit $x = n + \theta$, avec $n = \lfloor x \rfloor$ et $\theta = x - n \in \left[0\,;1\right[$, puis on discute selon la valeur de $\theta$.
+:::
+
+::: etape a) Si $x \in \mathbb{Z}$
+Alors $\lfloor x \rfloor = x$ et, comme $-x$ est entier, $\lfloor -x \rfloor = -x$ : la somme vaut $0$.
+:::
+
+::: etape a) Si $x \notin \mathbb{Z}$
+Alors $\theta \ne 0$, donc $n \lt x \lt n + 1$, soit $-n - 1 \lt -x \lt -n$. L’entier $-n - 1$ vérifie donc $-n - 1 \le -x \lt (-n - 1) + 1$ : c’est $\lfloor -x \rfloor$. La somme vaut $n + (-n - 1) = -1$.
+:::
+
+::: etape b) Si $0 \le \theta \lt \frac{1}{2}$
+$x + \frac{1}{2} = n + \left(\theta + \frac{1}{2}\right)$ avec $\theta + \frac{1}{2} \in \left[\frac{1}{2}\,;1\right[$, donc $\left\lfloor x + \frac{1}{2} \right\rfloor = n$. Et $2x = 2n + 2\theta$ avec $2\theta \in \left[0\,;1\right[$, donc $\lfloor 2x \rfloor = 2n$. Les deux membres valent $2n$.
+:::
+
+::: etape b) Si $\frac{1}{2} \le \theta \lt 1$
+$\theta + \frac{1}{2} \in \left[1\,;\frac{3}{2}\right[$, donc $\left\lfloor x + \frac{1}{2} \right\rfloor = n + 1$. Et $2\theta \in \left[1\,;2\right[$, donc $\lfloor 2x \rfloor = 2n + 1$. Les deux membres valent $2n + 1$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+- a) $\lfloor x \rfloor + \lfloor -x \rfloor = 0$ si $x \in \mathbb{Z}$, et $-1$ sinon.
+- b) $\lfloor x \rfloor + \left\lfloor x + \frac{1}{2} \right\rfloor = \lfloor 2x \rfloor$ pour tout réel $x$.
+:::
+
+::: retenir
+Écrire $x = \lfloor x \rfloor + \theta$, avec $\theta \in \left[0\,;1\right[$ (la « partie fractionnaire » de $x$), ramène toute question de partie entière à une discussion sur la position de $\theta$ dans $\left[0\,;1\right[$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $[-1\,;4]$ ; b) $\left]-\infty\,;-4\right[ \cup \left]2\,;+\infty\right[$.
+2. $[-3\,;2]$ : la somme des distances de $x$ à $1$ et à $-2$ est au plus $5$.
+3. $\left]-2\,;\frac{1 - \sqrt{5}}{2}\right] \cup \left[\frac{1 + \sqrt{5}}{2}\,;+\infty\right[$.
+4. $\left[-3\,;1\right[$.
+5. On écrit $x = \lfloor x \rfloor + \theta$, $\theta \in \left[0\,;1\right[$, et l’on distingue $\theta = 0$ ou non (a), $\theta \lt \frac{1}{2}$ ou non (b).
+
+===
+
+=== Entraînement - Équations et inéquations trigonométriques
+Id: 5593
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Résoudre dans $\mathbb{R}$ l’équation $\sin(2x) = \cos x$ de deux façons :
+   - a) en factorisant ;
+   - b) en écrivant $\cos x$ comme le sinus d’un angle.
+
+   Vérifier que les deux méthodes donnent les mêmes solutions.
+2. Résoudre dans $\mathbb{R}$ l’équation $2\sin^2 x - 3\cos x = 0$.
+3. Résoudre dans $\mathbb{R}$ l’équation $\sqrt{3}\cos x + \sin x = \sqrt{2}$, en écrivant le premier membre sous la forme $R\cos(x - \varphi)$, avec $R \gt 0$.
+4. Résoudre dans $\left]-\pi\,;\pi\right]$ l’inéquation $\cos x \ge -\frac{1}{2}$.
+5. Résoudre dans $\left[0\,;2\pi\right[$ l’inéquation $2\sin^2 x + \sin x - 1 \le 0$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux méthodes pour une même équation
+
+::: methode
+Première idée : $\sin(2x) = 2\sin x\cos x$ fait apparaître le facteur commun $\cos x$. Seconde idée : $\cos x = \sin\left(\frac{\pi}{2} - x\right)$ ramène à une équation de la forme $\sin X = \sin A$.
+:::
+
+::: etape a) Par factorisation
+$$
+\begin{aligned}
+&\sin(2x) = \cos x \\
+\iff\ &2\sin x\cos x - \cos x = 0 \\
+\iff\ &\cos x\,(2\sin x - 1) = 0
+\end{aligned}
+$$
+Un produit est nul si et seulement si l’un de ses facteurs l’est :
+- $\cos x = 0 \iff x \equiv \frac{\pi}{2}\ [\pi]$ ;
+- $\sin x = \frac{1}{2}$, c’est-à-dire $\sin x = \sin\frac{\pi}{6}$, si et seulement si $x \equiv \frac{\pi}{6}\ [2\pi]$ ou $x \equiv \frac{5\pi}{6}\ [2\pi]$.
+:::
+
+::: etape b) Avec $\sin X = \sin A$
+L’équation s’écrit $\sin(2x) = \sin\left(\frac{\pi}{2} - x\right)$, ce qui équivaut à :
+- $2x \equiv \frac{\pi}{2} - x\ [2\pi]$, soit $3x \equiv \frac{\pi}{2}\ [2\pi]$, soit $x \equiv \frac{\pi}{6}\ \left[\frac{2\pi}{3}\right]$ ;
+- ou $2x \equiv \pi - \left(\frac{\pi}{2} - x\right)\ [2\pi]$, soit $x \equiv \frac{\pi}{2}\ [2\pi]$.
+:::
+
+::: etape Comparaison sur le cercle
+La famille $x \equiv \frac{\pi}{6}\ \left[\frac{2\pi}{3}\right]$ donne trois points : $\frac{\pi}{6}$, $\frac{\pi}{6} + \frac{2\pi}{3} = \frac{5\pi}{6}$ et $\frac{\pi}{6} + \frac{4\pi}{3} = \frac{3\pi}{2}$. Avec $\frac{\pi}{2}$, on obtient les quatre points $\frac{\pi}{6}$, $\frac{\pi}{2}$, $\frac{5\pi}{6}$ et $\frac{3\pi}{2} \equiv -\frac{\pi}{2}$. Ce sont exactement ceux de la première méthode, car $x \equiv \frac{\pi}{2}\ [\pi]$ désigne les deux points $\frac{\pi}{2}$ et $-\frac{\pi}{2}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les solutions sont les réels $x$ tels que $x \equiv \frac{\pi}{2}\ [\pi]$, ou $x \equiv \frac{\pi}{6}\ [2\pi]$, ou $x \equiv \frac{5\pi}{6}\ [2\pi]$.
+:::
+
+::: attention
+Dans la méthode b), diviser $3x \equiv \frac{\pi}{2}\ [2\pi]$ par $3$ divise aussi le module : $x \equiv \frac{\pi}{6}\ \left[\frac{2\pi}{3}\right]$. Écrire $x \equiv \frac{\pi}{6}\ [2\pi]$ ferait perdre deux points sur trois.
+:::
+
+## Question 2 : Se ramener à une équation du second degré
+
+::: methode
+L’équation mélange $\sin^2 x$ et $\cos x$ : avec $\sin^2 x = 1 - \cos^2 x$, elle devient une équation du second degré en $c = \cos x$. On ne garde ensuite que les racines de $[-1\,;1]$.
+:::
+
+::: etape L’équation en $c$
+$$
+\begin{aligned}
+&2\left(1 - \cos^2 x\right) - 3\cos x = 0 \\
+\iff\ &2c^2 + 3c - 2 = 0 \\
+\iff\ &(2c - 1)(c + 2) = 0
+\end{aligned}
+$$
+:::
+
+::: etape Retour à $x$
+$c = -2$ est impossible, car $-1 \le \cos x \le 1$. Il reste $\cos x = \frac{1}{2} = \cos\frac{\pi}{3}$.
+:::
+
+::: resultat
+Les solutions sont les réels $x \equiv \frac{\pi}{3}\ [2\pi]$ et $x \equiv -\frac{\pi}{3}\ [2\pi]$.
+:::
+
+## Question 3 : L’équation $a\cos x + b\sin x = c$
+
+::: methode
+On factorise par $R = \sqrt{a^2 + b^2}$ : les coefficients obtenus sont le cosinus et le sinus d’un même angle $\varphi$, et la formule d’addition regroupe tout en un seul cosinus.
+:::
+
+::: etape Mise sous la forme $R\cos(x - \varphi)$
+Ici $R = \sqrt{3 + 1} = 2$, et $\frac{\sqrt{3}}{2} = \cos\frac{\pi}{6}$, $\frac{1}{2} = \sin\frac{\pi}{6}$ :
+$$
+\begin{aligned}
+&\sqrt{3}\cos x + \sin x \\
+&= 2\left(\cos\frac{\pi}{6}\cos x + \sin\frac{\pi}{6}\sin x\right) \\
+&= 2\cos\left(x - \frac{\pi}{6}\right)
+\end{aligned}
+$$
+:::
+
+::: etape Résolution
+L’équation équivaut à $\cos\left(x - \frac{\pi}{6}\right) = \frac{\sqrt{2}}{2} = \cos\frac{\pi}{4}$, c’est-à-dire à $x - \frac{\pi}{6} \equiv \frac{\pi}{4}\ [2\pi]$ ou $x - \frac{\pi}{6} \equiv -\frac{\pi}{4}\ [2\pi]$.
+:::
+
+::: resultat
+Les solutions sont les réels $x \equiv \frac{5\pi}{12}\ [2\pi]$ et $x \equiv -\frac{\pi}{12}\ [2\pi]$.
+:::
+
+::: retenir
+Cette méthode montre aussi que $\sqrt{3}\cos x + \sin x$ prend exactement les valeurs de $[-2\,;2]$ : pour $(a, b) \ne (0, 0)$, l’équation $a\cos x + b\sin x = c$ a des solutions si et seulement si $|c| \le \sqrt{a^2 + b^2}$.
+:::
+
+## Question 4 : Une inéquation en cosinus
+
+::: methode
+On résout l’équation $\cos x = -\frac{1}{2}$ dans $\left]-\pi\,;\pi\right]$, puis on lit sur le cercle les points d’abscisse au moins $-\frac{1}{2}$ : ils sont à droite de la droite verticale d’équation $X = -\frac{1}{2}$, ou sur elle.
+:::
+
+::: etape Équation associée
+$\cos x = -\frac{1}{2} = \cos\frac{2\pi}{3}$ ; dans $\left]-\pi\,;\pi\right]$, ses solutions sont $\frac{2\pi}{3}$ et $-\frac{2\pi}{3}$.
+:::
+
+::: etape Lecture de l’arc
+Les points d’abscisse supérieure ou égale à $-\frac{1}{2}$ forment l’arc qui va de $M\left(-\frac{2\pi}{3}\right)$ à $M\left(\frac{2\pi}{3}\right)$ en passant par $I = M(0)$. Dans $\left]-\pi\,;\pi\right]$, cet arc correspond à un seul intervalle.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\mathcal{S} = \left[-\frac{2\pi}{3}\,;\frac{2\pi}{3}\right]$$
+:::
+
+## Question 5 : Une inéquation du second degré en $\sin x$
+
+::: methode
+On pose $s = \sin x$ : on résout l’inéquation du second degré en $s$, puis on revient à $x$ en lisant l’arc correspondant sur le cercle.
+:::
+
+::: etape L’inéquation en $s$
+$2s^2 + s - 1 = (2s - 1)(s + 1)$. Ce trinôme est négatif ou nul entre ses racines : $-1 \le s \le \frac{1}{2}$.
+:::
+
+::: etape Retour à $x$
+Comme $\sin x \ge -1$ est toujours vrai, l’inéquation équivaut à $\sin x \le \frac{1}{2}$. Sur le cercle, ce sont les points situés sur la droite horizontale d’ordonnée $\frac{1}{2}$ ou en dessous : l’arc qui va de $M\left(\frac{5\pi}{6}\right)$ à $M\left(\frac{\pi}{6}\right)$ dans le sens direct, en passant par le bas du cercle. Cet arc contient $I = M(0)$ : dans $\left[0\,;2\pi\right[$, il donne deux intervalles.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$$\mathcal{S} = \left[0\,;\frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}\,;2\pi\right[$$
+:::
+
+::: attention
+Écrire « $\mathcal{S} = \left[\frac{5\pi}{6}\,;\frac{\pi}{6}\right]$ » n’a pas de sens, car $\frac{5\pi}{6} \gt \frac{\pi}{6}$ : un arc qui contient $M(0)$ se coupe en deux intervalles dans $\left[0\,;2\pi\right[$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $x \equiv \frac{\pi}{2}\ [\pi]$, ou $x \equiv \frac{\pi}{6}\ [2\pi]$, ou $x \equiv \frac{5\pi}{6}\ [2\pi]$ ; la méthode b) donne $x \equiv \frac{\pi}{6}\ \left[\frac{2\pi}{3}\right]$ ou $x \equiv \frac{\pi}{2}\ [2\pi]$, soit les mêmes points.
+2. $x \equiv \pm\frac{\pi}{3}\ [2\pi]$.
+3. $x \equiv \frac{5\pi}{12}\ [2\pi]$ ou $x \equiv -\frac{\pi}{12}\ [2\pi]$.
+4. $\left[-\frac{2\pi}{3}\,;\frac{2\pi}{3}\right]$.
+5. $\left[0\,;\frac{\pi}{6}\right] \cup \left[\frac{5\pi}{6}\,;2\pi\right[$.
+
+===
+
+=== Approfondissement - Majorer, minorer, encadrer : maximum, factorielle, sinus et cosinus
+Id: 5594
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+1. On considère $A = \left\{\dfrac{x}{1 + x^2},\ x \in \mathbb{R}\right\}$.
+   - a) Montrer que, pour tout réel $x$ : $|x| \le \dfrac{1 + x^2}{2}$.
+   - b) En déduire que $A$ est bornée, puis déterminer $\max A$ et $\min A$.
+2. On considère $B = \left\{(-1)^n + \dfrac{1}{n},\ n \in \mathbb{N}^*\right\}$.
+   - a) Montrer que $B$ est majorée et admet un maximum, que l’on déterminera.
+   - b) Montrer que $-1$ est un minorant de $B$, mais que $B$ n’admet pas de minimum.
+3. Soit $n \ge 1$ un entier.
+   - a) Montrer que, pour tout entier $k$ tel que $1 \le k \le n$ : $n \le k(n + 1 - k) \le \left(\dfrac{n + 1}{2}\right)^2$.
+   - b) En déduire l’encadrement $n^{n/2} \le n! \le \left(\dfrac{n + 1}{2}\right)^n$. On pourra écrire $(n!)^2$ comme un produit de $n$ facteurs.
+4. Dans cette question, on utilise l’inégalité $1 - \cos t \le \dfrac{t^2}{2}$, valable pour tout réel $t$ (voir le cours).
+   - a) Montrer que, pour tout réel $x \ge 0$ : $\sin x \ge x - \dfrac{x^3}{6}$. On étudiera $h : x \mapsto \sin x - x + \frac{x^3}{6}$.
+   - b) En déduire que, pour tout réel $x$ : $\cos x \le 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24}$.
+   - c) Donner un encadrement de $\sin(0{,}1)$ et de $\cos(0{,}1)$, et préciser l’amplitude de chacun.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un ensemble de quotients
+
+::: methode
+Pour majorer un quotient dont le numérateur change de signe, on majore sa valeur absolue : il suffit de comparer $|x|$ au dénominateur $1 + x^2$, ce que fait l’inégalité a), issue d’un carré positif.
+:::
+
+::: etape a) Un carré positif
+Pour tout réel $x$, $\left(|x| - 1\right)^2 \ge 0$, soit $x^2 - 2|x| + 1 \ge 0$ (car $|x|^2 = x^2$), c’est-à-dire $|x| \le \frac{1 + x^2}{2}$. Il y a égalité si et seulement si $|x| = 1$.
+:::
+
+::: etape b) $A$ est bornée
+Comme $1 + x^2 \gt 0$ :
+$$\left|\frac{x}{1 + x^2}\right| = \frac{|x|}{1 + x^2} \le \frac{1}{2}$$
+Donc $A \subset \left[-\frac{1}{2}\,;\frac{1}{2}\right]$ : $\frac{1}{2}$ majore $A$ et $-\frac{1}{2}$ la minore.
+:::
+
+::: etape b) Maximum et minimum
+Ces bornes sont atteintes : pour $x = 1$, $\frac{1}{1 + 1} = \frac{1}{2}$ ; pour $x = -1$, on obtient $-\frac{1}{2}$. Un majorant qui appartient à $A$ est son maximum ; de même pour le minimum.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$A$ est bornée, $\max A = \dfrac{1}{2}$, atteint en $x = 1$, et $\min A = -\dfrac{1}{2}$, atteint en $x = -1$.
+:::
+
+::: attention
+Montrer que $\frac{1}{2}$ est un majorant ne suffit pas pour dire que c’est le maximum : il faut encore exhiber un élément de $A$ égal à $\frac{1}{2}$.
+:::
+
+## Question 2 : Un minorant qui n’est pas un minimum
+
+::: methode
+On sépare les indices pairs et impairs, car $(-1)^n$ vaut $1$ ou $-1$. Pour l’absence de minimum, on raisonne par l’absurde, en exhibant un élément de $B$ plus petit que le minimum supposé.
+:::
+
+::: etape a) Majoration
+Notons $b_n = (-1)^n + \frac{1}{n}$.
+- Si $n$ est pair, alors $n \ge 2$ et $b_n = 1 + \frac{1}{n} \le 1 + \frac{1}{2} = \frac{3}{2}$.
+- Si $n$ est impair, $b_n = -1 + \frac{1}{n} \le 0$.
+
+Donc $\frac{3}{2}$ majore $B$, et $\frac{3}{2} = b_2$ appartient à $B$ : c’est le maximum.
+:::
+
+::: etape b) Minoration
+Pour $n$ impair, $b_n = -1 + \frac{1}{n} \gt -1$ ; pour $n$ pair, $b_n \gt 1$. Tout élément de $B$ est donc strictement supérieur à $-1$ : $-1$ minore $B$, mais n’appartient pas à $B$.
+:::
+
+::: etape b) Pas de minimum
+Supposons par l’absurde que $B$ ait un minimum $m$ : il existe $p \in \mathbb{N}^*$ tel que $m = b_p$. L’entier $q = 2p + 1$ est impair, donc $b_q = -1 + \frac{1}{2p + 1}$.
+- Si $p$ est impair : $b_q \lt -1 + \frac{1}{p} = m$, car $2p + 1 \gt p$.
+- Si $p$ est pair : $b_q \lt 0 \lt m$.
+
+Dans les deux cas, $b_q \lt m$, ce qui contredit la minimalité de $m$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\max B = \dfrac{3}{2}$ ; $B$ est minorée par $-1$, mais n’a pas de minimum.
+:::
+
+::: retenir
+Une partie minorée n’a pas toujours de minimum : ici, les éléments de $B$ s’approchent de $-1$ sans jamais l’atteindre. Le plus grand des minorants, $-1$, s’appellera la **borne inférieure** de $B$ (chapitre « Nombres réels et suites numériques »).
+:::
+
+## Question 3 : Encadrer une factorielle
+
+::: methode
+On associe les facteurs de $n!$ deux à deux, symétriquement : $k$ avec $n + 1 - k$. Chaque produit $k(n + 1 - k)$ s’encadre en étudiant un trinôme, puis on multiplie ces $n$ encadrements entre réels positifs.
+:::
+
+::: etape a) Minoration
+On vérifie en développant que
+$$k(n + 1 - k) - n = (k - 1)(n - k)$$
+Pour $1 \le k \le n$, les deux facteurs sont positifs ou nuls : $k(n + 1 - k) \ge n$.
+:::
+
+::: etape a) Majoration
+En développant le carré du second membre, $k^2 - (n + 1)k + \frac{(n + 1)^2}{4}$, on obtient
+$$
+\begin{aligned}
+&\left(\frac{n + 1}{2}\right)^2 - k(n + 1 - k) \\
+&= \left(k - \frac{n + 1}{2}\right)^2 \ge 0
+\end{aligned}
+$$
+:::
+
+::: etape b) Le produit des $n$ encadrements
+Par le renversement $j = n + 1 - k$, on a $\prod_{k=1}^{n} (n + 1 - k) = \prod_{j=1}^{n} j = n!$. Donc
+$$
+\begin{aligned}
+(n!)^2 &= \prod_{k=1}^{n} k \times \prod_{k=1}^{n} (n + 1 - k) \\
+&= \prod_{k=1}^{n} k(n + 1 - k)
+\end{aligned}
+$$
+Chacun des $n$ facteurs est compris entre $n$ et $\left(\frac{n + 1}{2}\right)^2$, et tous sont positifs : on peut multiplier ces encadrements membre à membre.
+$$n^n \le (n!)^2 \le \left(\frac{n + 1}{2}\right)^{2n}$$
+La fonction racine carrée étant croissante sur $\left[0\,;+\infty\right[$, on conclut.
+:::
+
+::: resultat
+$$n^{n/2} \le n! \le \left(\frac{n + 1}{2}\right)^n$$
+:::
+
+::: retenir
+Contrôle pour $n = 4$ : $4^2 = 16 \le 24 \le 2{,}5^4 \approx 39$. Associer les facteurs symétriques $k$ et $n + 1 - k$, c’est l’idée de Gauss pour $\sum k$, appliquée à un produit.
+:::
+
+## Question 4 : Encadrer sinus et cosinus par des polynômes
+
+::: methode
+Pour comparer deux fonctions sur $\left[0\,;+\infty\right[$, on étudie le signe de leur différence grâce à sa dérivée. Les dérivées de $\sin$ et de $\cos$ se renvoient l’une à l’autre : chaque inégalité sert à démontrer la suivante.
+:::
+
+::: etape a) Étude de $h$
+$h$ est dérivable sur $\mathbb{R}$, et $h'(x) = \cos x - 1 + \frac{x^2}{2}$. D’après l’inégalité rappelée, $h'(x) \ge 0$ pour tout réel $x$ : $h$ est croissante. Comme $h(0) = 0$, on a $h(x) \ge 0$ pour tout $x \ge 0$.
+:::
+
+::: etape b) Étude de $k : x \mapsto 1 - \frac{x^2}{2} + \frac{x^4}{24} - \cos x$
+$k$ est dérivable et $k'(x) = -x + \frac{x^3}{6} + \sin x = h(x)$. D’après a), $k' \ge 0$ sur $\left[0\,;+\infty\right[$ : $k$ y est croissante ; comme $k(0) = 0$, on a $k(x) \ge 0$ pour $x \ge 0$. Enfin $k$ est paire : l’inégalité vaut aussi pour $x \lt 0$.
+:::
+
+::: etape c) Application à $x = 0{,}1$
+Avec $\sin x \le x$ (cours) et le a) :
+$$0{,}1 - \frac{0{,}001}{6} \le \sin(0{,}1) \le 0{,}1$$
+Avec $1 - \frac{x^2}{2} \le \cos x$ (cours) et le b) :
+$$0{,}995 \le \cos(0{,}1) \le 0{,}995 + \frac{0{,}0001}{24}$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+- $0{,}099\,83 \le \sin(0{,}1) \le 0{,}1$, encadrement d’amplitude $\frac{0{,}001}{6} \approx 1{,}7 \times 10^{-4}$ (avant arrondi).
+- $0{,}995 \le \cos(0{,}1) \le 0{,}995\,005$, encadrement d’amplitude $\frac{0{,}0001}{24} \approx 4{,}2 \times 10^{-6}$ (avant arrondi).
+:::
+
+::: retenir
+Ces polynômes sont les premiers termes des **développements limités** de $\sin$ et de $\cos$ en $0$, étudiés dans le chapitre « Analyse asymptotique ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(|x| - 1)^2 \ge 0$ ; $A \subset \left[-\frac{1}{2}\,;\frac{1}{2}\right]$, $\max A = \frac{1}{2}$, $\min A = -\frac{1}{2}$.
+2. $\max B = b_2 = \frac{3}{2}$ ; $-1$ minore $B$ ; pas de minimum, car $b_{2p+1} \lt b_p$.
+3. $k(n + 1 - k) - n = (k - 1)(n - k)$ ; $(n!)^2 = \prod_{k=1}^{n} k(n + 1 - k)$.
+4. $h' \ge 0$ et $h(0) = 0$ ; $k' = h$ ; $\sin(0{,}1) \in [0{,}099\,83\,;0{,}1]$ et $\cos(0{,}1) \in [0{,}995\,;0{,}995\,005]$.
+
+===
+
+=== Approfondissement - Formules d’addition : la valeur de cos(π/5) et la formule de Machin
+Id: 5595
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Partie A — Le pentagone régulier.** La figure montre le pentagone régulier $A_0A_1A_2A_3A_4$ inscrit dans le cercle trigonométrique, avec $A_k = M\left(\frac{2k\pi}{5}\right)$.
+
+[IMAGE_1]
+
+1. Montrer que, pour tout réel $a$ : $\cos(3a) = 4\cos^3 a - 3\cos a$ et $\sin(3a) = 3\sin a - 4\sin^3 a$.
+2. On pose $\theta = \frac{\pi}{5}$ et $c = \cos\theta$.
+   - a) Justifier que $\sin(3\theta) = \sin(2\theta)$.
+   - b) En déduire que $4c^2 - 2c - 1 = 0$, puis que $\cos\frac{\pi}{5} = \frac{1 + \sqrt{5}}{4}$.
+   - c) En déduire $\cos\frac{2\pi}{5}$, puis les valeurs de $\cos\frac{\pi}{5} - \cos\frac{2\pi}{5}$ et de $\cos\frac{\pi}{5}\cos\frac{2\pi}{5}$.
+
+**Partie B — La formule de Machin.** Soit $a$ l’unique réel de $\left]0\,;\frac{\pi}{2}\right[$ tel que $\tan a = \frac{1}{5}$.
+
+3. Calculer $\tan(2a)$ et $\tan(4a)$, puis montrer que $\tan\left(4a - \frac{\pi}{4}\right) = \frac{1}{239}$.
+4. Soit $b$ l’unique réel de $\left]0\,;\frac{\pi}{2}\right[$ tel que $\tan b = \frac{1}{239}$.
+   - a) Montrer que $0 \lt 4a \lt \frac{\pi}{2}$.
+   - b) En déduire que $\frac{\pi}{4} = 4a - b$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les formules de l’angle triple
+
+::: methode
+On écrit $3a = 2a + a$ et l’on applique les formules d’addition, puis celles de duplication ; on élimine enfin $\sin^2 a$ (ou $\cos^2 a$) grâce à $\cos^2 a + \sin^2 a = 1$, pour n’avoir plus qu’une seule ligne trigonométrique.
+:::
+
+::: etape Le cosinus
+Notons $c = \cos a$ et $s = \sin a$.
+$$
+\begin{aligned}
+&\cos(3a) \\
+&= \cos(2a)\cos a - \sin(2a)\sin a \\
+&= \left(2c^2 - 1\right)c - 2s^2 c \\
+&= \left(2c^2 - 1\right)c - 2\left(1 - c^2\right)c \\
+&= 4c^3 - 3c
+\end{aligned}
+$$
+:::
+
+::: etape Le sinus
+$$
+\begin{aligned}
+&\sin(3a) \\
+&= \sin(2a)\cos a + \cos(2a)\sin a \\
+&= 2sc^2 + \left(1 - 2s^2\right)s \\
+&= 2s\left(1 - s^2\right) + s - 2s^3 \\
+&= 3s - 4s^3
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\cos(3a) = 4\cos^3 a - 3\cos a$$
+$$\sin(3a) = 3\sin a - 4\sin^3 a$$
+:::
+
+## Question 2 : La valeur exacte de $\cos\dfrac{\pi}{5}$
+
+::: methode
+L’angle $\theta = \frac{\pi}{5}$ vérifie $3\theta + 2\theta = \pi$ : les angles $3\theta$ et $2\theta$ sont supplémentaires, donc ils ont le même sinus. En développant, on obtient une équation polynomiale en $\cos\theta$, que l’on sait résoudre.
+:::
+
+::: etape a) Deux angles supplémentaires
+$3\theta = \pi - 2\theta$, donc $\sin(3\theta) = \sin(\pi - 2\theta) = \sin(2\theta)$.
+:::
+
+::: etape b) L’équation en $c$
+Avec $s = \sin\theta$, la question 1 et la duplication donnent $3s - 4s^3 = 2sc$. Comme $\theta \in \left]0\,;\pi\right[$, on a $s \ne 0$ : on divise par $s$.
+$$
+\begin{aligned}
+&3 - 4s^2 = 2c \\
+\iff\ &3 - 4\left(1 - c^2\right) = 2c \\
+\iff\ &4c^2 - 2c - 1 = 0
+\end{aligned}
+$$
+:::
+
+::: etape b) Choisir la bonne racine
+Le discriminant vaut $4 + 16 = 20$, et les racines sont $\frac{2 \pm 2\sqrt{5}}{8} = \frac{1 \pm \sqrt{5}}{4}$. Or $\theta \in \left]0\,;\frac{\pi}{2}\right[$, donc $c \gt 0$, alors que $\frac{1 - \sqrt{5}}{4} \lt 0$.
+:::
+
+::: etape c) $\cos\dfrac{2\pi}{5}$ par duplication
+Comme $c^2 = \frac{(1 + \sqrt{5})^2}{16} = \frac{6 + 2\sqrt{5}}{16}$ :
+$$
+\begin{aligned}
+\cos\frac{2\pi}{5} &= 2c^2 - 1 = \frac{6 + 2\sqrt{5}}{8} - 1 \\
+&= \frac{2\sqrt{5} - 2}{8} = \frac{\sqrt{5} - 1}{4}
+\end{aligned}
+$$
+:::
+
+::: etape c) Différence et produit
+D’abord $\cos\frac{\pi}{5} - \cos\frac{2\pi}{5} = \frac{(1 + \sqrt{5}) - (\sqrt{5} - 1)}{4} = \frac{1}{2}$. Pour le produit, on le transforme en somme, avec $\cos\frac{3\pi}{5} = \cos\left(\pi - \frac{2\pi}{5}\right) = -\cos\frac{2\pi}{5}$ :
+$$
+\begin{aligned}
+&\cos\frac{\pi}{5}\cos\frac{2\pi}{5} \\
+&= \frac{1}{2}\left(\cos\frac{\pi}{5} + \cos\frac{3\pi}{5}\right) \\
+&= \frac{1}{2}\left(\cos\frac{\pi}{5} - \cos\frac{2\pi}{5}\right) \\
+&= \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}
+\end{aligned}
+$$
+On le vérifie directement : $\frac{(1 + \sqrt{5})(\sqrt{5} - 1)}{16} = \frac{5 - 1}{16} = \frac{1}{4}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\cos\frac{\pi}{5} = \frac{1 + \sqrt{5}}{4}$$
+$$\cos\frac{2\pi}{5} = \frac{\sqrt{5} - 1}{4}$$
+Leur différence vaut $\frac{1}{2}$ et leur produit $\frac{1}{4}$.
+:::
+
+::: attention Erreur fréquente
+Garder la racine négative $\frac{1 - \sqrt{5}}{4}$ : $\frac{\pi}{5}$ appartient à $\left]0\,;\frac{\pi}{2}\right[$, donc son cosinus est strictement positif.
+:::
+
+::: retenir
+On reconnaît le nombre d’or $\varphi = \frac{1 + \sqrt{5}}{2}$ : $\cos\frac{\pi}{5} = \frac{\varphi}{2}$. Sur la figure, l’abscisse de $A_1$ est $\cos\frac{2\pi}{5} = \frac{\sqrt{5} - 1}{4}$ et celle de $A_2$ est $\cos\frac{4\pi}{5} = -\cos\frac{\pi}{5}$.
+:::
+
+## Question 3 : Calculs de tangentes
+
+::: methode
+On applique deux fois la formule de duplication $\tan(2u) = \frac{2\tan u}{1 - \tan^2 u}$, puis la formule $\tan(u - v) = \frac{\tan u - \tan v}{1 + \tan u \tan v}$ avec $v = \frac{\pi}{4}$, dont la tangente vaut $1$. À chaque étape, on vérifie que les tangentes écrites sont bien définies.
+:::
+
+::: etape $\tan(2a)$
+$\cos(2a) = \cos^2 a\left(1 - \tan^2 a\right)$ et $1 - \tan^2 a = \frac{24}{25} \ne 0$ : $\tan(2a)$ est défini, et
+$$
+\begin{aligned}
+\tan(2a) &= \frac{2/5}{24/25} \\
+&= \frac{2}{5} \times \frac{25}{24} = \frac{5}{12}
+\end{aligned}
+$$
+:::
+
+::: etape $\tan(4a)$
+De même, $1 - \tan^2(2a) = 1 - \frac{25}{144} = \frac{119}{144} \ne 0$, et
+$$
+\begin{aligned}
+\tan(4a) &= \frac{10/12}{119/144} \\
+&= \frac{5}{6} \times \frac{144}{119} = \frac{120}{119}
+\end{aligned}
+$$
+:::
+
+::: etape $\tan\left(4a - \dfrac{\pi}{4}\right)$
+Comme $\tan\frac{\pi}{4} = 1$ :
+$$
+\begin{aligned}
+\tan\left(4a - \frac{\pi}{4}\right) &= \frac{\tan(4a) - 1}{1 + \tan(4a)} \\
+&= \frac{1/119}{239/119} = \frac{1}{239}
+\end{aligned}
+$$
+Cette tangente est bien définie, car
+$$
+\begin{aligned}
+&\cos\left(4a - \frac{\pi}{4}\right) \\
+&= \frac{\sqrt{2}}{2}\cos(4a)\big(1 + \tan(4a)\big) \ne 0
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\tan(2a) = \frac{5}{12}$, $\tan(4a) = \frac{120}{119}$ et $\tan\left(4a - \frac{\pi}{4}\right) = \frac{1}{239}$.
+:::
+
+## Question 4 : La formule de Machin
+
+::: methode
+Deux réels qui ont la même tangente ne sont pas forcément égaux, car $\tan$ est $\pi$-périodique. Ils le sont s’ils appartiennent tous deux à $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, intervalle sur lequel $\tan$ est strictement croissante, donc injective. Il faut donc d’abord localiser $4a$.
+:::
+
+::: etape a) Localiser $a$, puis $2a$, puis $4a$
+La fonction $\tan$ est strictement croissante sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ :
+- $\tan a = \frac{1}{5} \lt 1 = \tan\frac{\pi}{4}$, donc $0 \lt a \lt \frac{\pi}{4}$, et $0 \lt 2a \lt \frac{\pi}{2}$ ;
+- $\tan(2a) = \frac{5}{12} \lt 1$ avec $2a \in \left]0\,;\frac{\pi}{2}\right[$, donc $2a \lt \frac{\pi}{4}$, et $0 \lt 4a \lt \frac{\pi}{2}$.
+:::
+
+::: etape b) Conclure par injectivité
+D’après a), $4a - \frac{\pi}{4} \in \left]-\frac{\pi}{4}\,;\frac{\pi}{4}\right[$, et $b \in \left]0\,;\frac{\pi}{2}\right[$ : ces deux réels appartiennent à $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ et ont la même tangente $\frac{1}{239}$. L’injectivité de $\tan$ sur cet intervalle donne $4a - \frac{\pi}{4} = b$.
+:::
+
+::: resultat
+$$\frac{\pi}{4} = 4a - b$$
+:::
+
+::: attention Erreur fréquente
+Conclure à l’égalité de deux réels dès que leurs tangentes sont égales : $\tan$ est $\pi$-périodique ; il faut d’abord placer les deux réels dans un même intervalle où $\tan$ est injective.
+:::
+
+::: retenir
+Avec la fonction arctangente (chapitre « Techniques fondamentales de calcul différentiel et intégral »), cette égalité s’écrira $\frac{\pi}{4} = 4\arctan\frac{1}{5} - \arctan\frac{1}{239}$. En 1706, John Machin s’en est servi pour calculer les cent premières décimales de $\pi$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\cos(3a) = \cos(2a + a)$, puis duplication : $4\cos^3 a - 3\cos a$ ; de même, $\sin(3a) = 3\sin a - 4\sin^3 a$.
+2. a) $3\theta = \pi - 2\theta$ ; b) $4c^2 - 2c - 1 = 0$, de racine positive $\frac{1 + \sqrt{5}}{4}$ ; c) $\cos\frac{2\pi}{5} = \frac{\sqrt{5} - 1}{4}$, différence $\frac{1}{2}$, produit $\frac{1}{4}$.
+3. $\tan(2a) = \frac{5}{12}$ ; $\tan(4a) = \frac{120}{119}$ ; $\tan\left(4a - \frac{\pi}{4}\right) = \frac{1}{239}$.
+4. $0 \lt 4a \lt \frac{\pi}{2}$, puis injectivité de $\tan$ sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ : $\frac{\pi}{4} = 4a - b$.
+
+===
+
+=== Type concours - Système à paramètre et position relative de trois plans
+Id: 5596
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $m$ un réel. On considère le système $(S_m)$, d’inconnue $(x, y, z) \in \mathbb{R}^3$ :
+$$\begin{cases} mx + y + z = 1 \\ x + my + z = m \\ x + y + mz = m^2 \end{cases}$$
+On note $P_1$, $P_2$, $P_3$ les plans de l’espace d’équations respectives $mx + y + z = 1$, $x + my + z = m$ et $x + y + mz = m^2$.
+
+1. En commençant par l’échange $L_1 \leftrightarrow L_3$, échelonner $(S_m)$ par l’algorithme du pivot ; on fera apparaître les facteurs $m - 1$ et $m + 2$.
+2. Résoudre $(S_m)$ lorsque $m \ne 1$ et $m \ne -2$. Vérifier le résultat pour $m = 0$.
+3. Résoudre $(S_1)$, puis $(S_{-2})$.
+4. Interprétation géométrique.
+   - a) Décrire la position relative des trois plans lorsque $m \notin \{1, -2\}$, puis lorsque $m = 1$.
+   - b) On suppose $m = -2$. Déterminer les droites $D_{12} = P_1 \cap P_2$, $D_{13} = P_1 \cap P_3$ et $D_{23} = P_2 \cap P_3$, puis décrire la configuration des trois plans.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Échelonner sans diviser par une expression qui peut s’annuler
+
+::: methode
+Avec un paramètre, on choisit des pivots qui ne s’annulent jamais : après $L_1 \leftrightarrow L_3$, le coefficient de $x$ en première ligne vaut $1$. On n’effectue que des opérations $L_i \leftarrow L_i + \lambda L_j$, valables pour tout réel $\lambda$, même dépendant de $m$, et l’on factorise au fur et à mesure.
+:::
+
+::: etape Échange
+Après $L_1 \leftrightarrow L_3$ :
+$$\begin{cases} x + y + mz = m^2 \\ x + my + z = m \\ mx + y + z = 1 \end{cases}$$
+:::
+
+::: etape Élimination de $x$
+- $L_2 \leftarrow L_2 - L_1$ : $(m - 1)y + (1 - m)z = m - m^2$, soit $(m - 1)(y - z) = -m(m - 1)$.
+- $L_3 \leftarrow L_3 - mL_1$ : $(1 - m)y + \left(1 - m^2\right)z = 1 - m^3$.
+:::
+
+::: etape Élimination de $y$
+$L_3 \leftarrow L_3 + L_2$ : les termes en $y$ s’annulent, car $(1 - m) + (m - 1) = 0$. Le coefficient de $z$ devient $\left(1 - m^2\right) + (1 - m)$, qui se factorise en $(1 - m)(m + 2)$. Le second membre devient
+$$
+\begin{aligned}
+&1 - m^3 + m - m^2 \\
+&= (1 + m) - m^2(1 + m) \\
+&= (1 - m)(1 + m)^2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$(S_m)$ équivaut au système échelonné formé des trois équations
+$$
+\begin{aligned}
+x + y + mz &= m^2 \\
+(m - 1)(y - z) &= -m(m - 1) \\
+(1 - m)(m + 2)z &= (1 - m)(m + 1)^2
+\end{aligned}
+$$
+:::
+
+::: attention
+L’opération $L_3 \leftarrow L_3 - mL_1$ est permise pour tout réel $m$, même $m = 0$ : c’est l’ajout d’un multiple d’une **autre** ligne. Ce qui est interdit, c’est de **diviser** par $m - 1$ ou par $m + 2$ sans savoir s’ils sont nuls : la discussion commence précisément là.
+:::
+
+## Question 2 : Le cas général
+
+::: methode
+Si $m \ne 1$ et $m \ne -2$, les deux pivots $m - 1$ et $(1 - m)(m + 2)$ sont non nuls : on divise par eux, et l’on remonte.
+:::
+
+::: etape Remontée
+- Troisième ligne, divisée par $(1 - m)(m + 2) \ne 0$ : $z = \frac{(m + 1)^2}{m + 2}$.
+- Deuxième ligne, divisée par $m - 1 \ne 0$ : $y - z = -m$, donc
+$$
+\begin{aligned}
+y &= \frac{(m + 1)^2 - m(m + 2)}{m + 2} \\
+&= \frac{1}{m + 2}
+\end{aligned}
+$$
+- Première ligne : $x = m^2 - y - mz$, d’où
+$$
+\begin{aligned}
+x &= \frac{m^2(m + 2) - 1 - m(m + 1)^2}{m + 2} \\
+&= \frac{-m - 1}{m + 2}
+\end{aligned}
+$$
+:::
+
+::: etape Vérification pour $m = 0$
+Les formules donnent $\left(-\frac{1}{2}, \frac{1}{2}, \frac{1}{2}\right)$, et $(S_0)$ s’écrit $y + z = 1$, $x + z = 0$, $x + y = 0$ : ces trois égalités sont bien vérifiées.
+:::
+
+::: resultat
+Pour $m \notin \{1, -2\}$, $(S_m)$ a une unique solution :
+$$x = -\frac{m + 1}{m + 2}$$
+$$y = \frac{1}{m + 2}$$
+$$z = \frac{(m + 1)^2}{m + 2}$$
+:::
+
+## Question 3 : Les deux valeurs exceptionnelles
+
+::: methode
+On reporte chaque valeur de $m$ dans le système échelonné : les lignes dont le pivot s’annule deviennent « $0 = 0$ » ou « $0 = c$ ».
+:::
+
+::: etape Cas $m = 1$
+Les deuxième et troisième lignes deviennent $0 = 0$ : le système se réduit à l’unique équation $x + y + z = 1$. On prend $y = s$ et $z = t$ comme paramètres.
+:::
+
+::: etape Cas $m = -2$
+La troisième ligne devient $0 \times z = 3 \times (-1)^2 = 3$ : aucun réel $z$ ne la vérifie, le système est incompatible.
+:::
+
+::: resultat
+- $(S_1)$ : $\mathcal{S} = \{(1 - s - t,\ s,\ t),\ (s, t) \in \mathbb{R}^2\}$, le plan d’équation $x + y + z = 1$.
+- $(S_{-2})$ : $\mathcal{S} = \varnothing$.
+:::
+
+## Question 4 : La géométrie des trois plans
+
+::: methode
+Les solutions du système sont les points communs aux trois plans : les questions 2 et 3 décrivent donc leur intersection. Pour $m = -2$, comme il n’y a aucun point commun, on étudie les plans deux à deux.
+:::
+
+::: etape a) Les cas $m \notin \{1, -2\}$ et $m = 1$
+- Si $m \notin \{1, -2\}$, les trois plans ont un unique point commun : ils sont sécants en un point.
+- Si $m = 1$, les trois équations sont identiques : les trois plans sont confondus avec le plan d’équation $x + y + z = 1$.
+:::
+
+::: etape b) Les intersections deux à deux
+Pour $m = -2$, les plans ont pour équations $-2x + y + z = 1$, $x - 2y + z = -2$ et $x + y - 2z = 4$.
+- $P_1 \cap P_2$ : la différence des deux équations donne $-3x + 3y = 3$, soit $y = x + 1$, puis $z = 1 + 2x - y = x$. Donc $D_{12} = \{(t, t + 1, t),\ t \in \mathbb{R}\}$.
+- $P_1 \cap P_3$ : la différence donne $-3x + 3z = -3$, soit $z = x - 1$, puis $y = 1 + 2x - z = x + 2$. Donc $D_{13} = \{(t, t + 2, t - 1),\ t \in \mathbb{R}\}$.
+- $P_2 \cap P_3$ : la différence donne $-3y + 3z = -6$, soit $z = y - 2$, puis $x = -2 + 2y - z = y$. Donc $D_{23} = \{(t, t, t - 2),\ t \in \mathbb{R}\}$.
+:::
+
+::: etape b) La configuration
+Les trois droites sont dirigées par le même vecteur $\vec{u}(1, 1, 1)$ : elles sont parallèles. Elles sont deux à deux disjointes, car un point commun à deux d’entre elles serait commun aux trois plans, alors que le système n’a pas de solution. Les trois plans sont donc sécants deux à deux, sans point commun aux trois : ils forment un « prisme » triangulaire, dont les arêtes sont parallèles à $\vec{u}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+- $m \notin \{1, -2\}$ : trois plans sécants en un point.
+- $m = 1$ : trois plans confondus.
+- $m = -2$ : trois plans sécants deux à deux selon trois droites parallèles distinctes, sans point commun.
+:::
+
+::: retenir
+Un système de trois équations sans solution ne signifie pas que deux des plans sont parallèles : ici, aucun plan n’est parallèle à un autre, et pourtant ils n’ont aucun point commun.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Système échelonné : $x + y + mz = m^2$, $(m - 1)(y - z) = -m(m - 1)$, $(1 - m)(m + 2)z = (1 - m)(m + 1)^2$.
+2. $x = -\frac{m + 1}{m + 2}$, $y = \frac{1}{m + 2}$, $z = \frac{(m + 1)^2}{m + 2}$ ; pour $m = 0$ : $\left(-\frac{1}{2}, \frac{1}{2}, \frac{1}{2}\right)$.
+3. $(S_1)$ : le plan $x + y + z = 1$ ; $(S_{-2})$ : aucune solution (la troisième ligne devient $0 \times z = 3$).
+4. Un point ; trois plans confondus ; pour $m = -2$, trois droites parallèles à $(1, 1, 1)$ : un prisme sans point commun.
+
+===
+
+=== Type concours - Tangente de l’angle moitié et paramétrage rationnel du cercle
+Id: 5597
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On note $\mathcal{C}$ le cercle trigonométrique, $A$ le point de coordonnées $(-1, 0)$ et, pour tout réel $t$, $M(t) = (\cos t, \sin t)$.
+
+**Partie A — La tangente de l’angle moitié.** On pose $g(t) = \tan\frac{t}{2}$.
+
+1. Justifier que $g$ est définie et dérivable sur $\left]-\pi\,;\pi\right[$, calculer $g'$, et dresser le tableau de variations de $g$ avec ses limites aux bornes.
+2. En déduire que $g$ réalise une bijection de $\left]-\pi\,;\pi\right[$ sur $\mathbb{R}$.
+
+**Partie B — Une droite qui tourne autour de $A$.** Pour tout réel $u$, on note $D_u$ la droite passant par $A$ et de pente $u$, d’équation $y = u(x + 1)$.
+
+[IMAGE_1]
+
+3. Montrer que $D_u$ coupe $\mathcal{C}$ en $A$ et en un unique autre point $M_u$, dont on déterminera les coordonnées en fonction de $u$.
+4. On fixe $t \in \left]-\pi\,;\pi\right[$, et l’on pose $u = \tan\frac{t}{2}$.
+   - a) Montrer que $M_u = M(t)$.
+   - b) En déduire que la droite $(AM(t))$ a pour pente $\tan\frac{t}{2}$, puis que l’application $u \mapsto M_u$ est une bijection de $\mathbb{R}$ sur $\mathcal{C} \setminus \{A\}$.
+
+**Partie C — Points rationnels du cercle et triplets pythagoriciens.**
+
+5. On étudie les points de $\mathcal{C}$ dont les deux coordonnées sont rationnelles.
+   - a) Montrer que si $u$ est rationnel, les coordonnées de $M_u$ sont rationnelles. Réciproquement, montrer que tout point de $\mathcal{C} \setminus \{A\}$ à coordonnées rationnelles est de la forme $M_u$, avec $u$ rationnel.
+   - b) Soient $p$ et $q$ deux entiers, avec $q \ge 1$. Montrer que les entiers $a = q^2 - p^2$, $b = 2pq$ et $c = q^2 + p^2$ vérifient $a^2 + b^2 = c^2$, et faire le lien avec le point $M_{p/q}$.
+   - c) Donner les triplets $(a, b, c)$ obtenus pour $u = \frac{1}{2}$, $u = \frac{2}{3}$ et $u = \frac{1}{4}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Étude de $g$
+
+::: methode
+$g$ est la composée de $t \mapsto \frac{t}{2}$, qui envoie $\left]-\pi\,;\pi\right[$ dans $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, et de $\tan$, qui est dérivable sur ce dernier intervalle : on applique la formule de dérivation d’une composée.
+:::
+
+::: etape Définition et dérivée
+Pour $t \in \left]-\pi\,;\pi\right[$, on a $\frac{t}{2} \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, où $\tan$ est définie et dérivable. Donc $g$ est dérivable sur $\left]-\pi\,;\pi\right[$ et
+$$g'(t) = \frac{1}{2}\left(1 + \tan^2\frac{t}{2}\right) \gt 0$$
+:::
+
+::: etape Limites et valeurs remarquables
+Quand $t$ tend vers $\pi$ par valeurs inférieures, $\frac{t}{2}$ tend vers $\frac{\pi}{2}$ par valeurs inférieures, donc $g(t)$ tend vers $+\infty$ ; de même, $g(t)$ tend vers $-\infty$ quand $t$ tend vers $-\pi$. Enfin $g(0) = 0$, $g\left(\frac{\pi}{2}\right) = \tan\frac{\pi}{4} = 1$ et $g\left(-\frac{\pi}{2}\right) = -1$ (points verts de la figure).
+:::
+
+::: tableau
+t : -\pi, 0, \pi
+g'(t) : d, +, t, +, d
+g(t) : D-/-\infty, =/0, +D/+\infty
+:::
+
+[IMAGE_2]
+
+::: resultat
+$g$ est strictement croissante sur $\left]-\pi\,;\pi\right[$, de $-\infty$ à $+\infty$.
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $\frac{1}{2}$ dans la dérivée de $t \mapsto \tan\frac{t}{2}$ : la dérivée d’une composée fait apparaître la dérivée de $t \mapsto \frac{t}{2}$.
+:::
+
+## Question 2 : Une bijection
+
+::: methode
+On applique le théorème de la bijection, corollaire du théorème des valeurs intermédiaires vu en Terminale : une fonction continue et strictement monotone sur un intervalle réalise une bijection de cet intervalle sur l’intervalle délimité par ses limites aux bornes.
+:::
+
+::: etape Conclusion
+$g$ est continue (car dérivable) et strictement croissante sur l’intervalle $\left]-\pi\,;\pi\right[$, avec pour limites $-\infty$ et $+\infty$ aux bornes : elle réalise une bijection de $\left]-\pi\,;\pi\right[$ sur $\left]-\infty\,;+\infty\right[ = \mathbb{R}$.
+:::
+
+::: resultat
+Tout réel $u$ s’écrit de façon unique $u = \tan\frac{t}{2}$, avec $t \in \left]-\pi\,;\pi\right[$.
+:::
+
+## Question 3 : Intersection d’une droite et du cercle
+
+::: methode
+On résout le système formé de l’équation du cercle, $x^2 + y^2 = 1$, et de celle de la droite. On sait d’avance que $x = -1$ est solution (c’est le point $A$) : on factorise par $x + 1$.
+:::
+
+::: etape L’équation en $x$
+On remplace $y$ par $u(x + 1)$ dans $x^2 + y^2 = 1$, puis on factorise par $x + 1$, grâce à $x^2 - 1 = (x + 1)(x - 1)$ :
+$$
+\begin{aligned}
+&x^2 + u^2(x + 1)^2 = 1 \\
+\iff\ &\left(x^2 - 1\right) + u^2(x + 1)^2 = 0 \\
+\iff\ &(x + 1)\,P(x) = 0
+\end{aligned}
+$$
+avec $P(x) = (x - 1) + u^2(x + 1)$, c’est-à-dire $P(x) = \left(1 + u^2\right)x - \left(1 - u^2\right)$. Donc $x = -1$, ou $\left(1 + u^2\right)x = 1 - u^2$.
+:::
+
+::: etape Les deux points
+- $x = -1$ donne $y = 0$ : c’est le point $A$.
+- Sinon, $x = \frac{1 - u^2}{1 + u^2}$, et $y = u(x + 1) = u \times \frac{2}{1 + u^2}$.
+
+Ce second point est distinct de $A$ : l’égalité $\frac{1 - u^2}{1 + u^2} = -1$ équivaudrait à $1 - u^2 = -1 - u^2$, impossible puisque les deux membres diffèrent de $2$.
+:::
+
+::: resultat
+$$M_u = \left(\frac{1 - u^2}{1 + u^2},\ \frac{2u}{1 + u^2}\right)$$
+:::
+
+::: attention Erreur fréquente
+Diviser l’équation par $x + 1$ sans précaution : on perdrait la solution $x = -1$, c’est-à-dire le point $A$ ; on factorise plutôt par $x + 1$.
+:::
+
+## Question 4 : Le lien avec l’angle moitié
+
+::: methode
+On compare les coordonnées de $M_u$ avec les formules du cours qui expriment $\cos t$ et $\sin t$ en fonction de $u = \tan\frac{t}{2}$ ; la bijection de la partie A fait le reste.
+:::
+
+::: etape a) $M_u = M(t)$
+Comme $t \in \left]-\pi\,;\pi\right[$, on a $t \not\equiv \pi\ [2\pi]$, et le cours donne $\cos t = \frac{1 - u^2}{1 + u^2}$ et $\sin t = \frac{2u}{1 + u^2}$ : ce sont exactement les coordonnées de $M_u$.
+:::
+
+::: etape b) Pente de $(AM(t))$
+D’après a), $M(t) = M_u$ appartient à la droite $D_u$, qui passe par $A$ ; comme $M(t) \ne A$, la droite $(AM(t))$ est $D_u$, de pente $u = \tan\frac{t}{2}$.
+:::
+
+::: etape b) Bijection
+- **Surjectivité** : un point $M$ de $\mathcal{C} \setminus \{A\}$ s’écrit $M(t)$ avec $t \in \left]-\pi\,;\pi\right]$, et $t \ne \pi$ car $M(\pi) = A$. Alors $M = M_u$ avec $u = \tan\frac{t}{2}$.
+- **Injectivité** : si $M_u = M_v = (x, y)$, ce point est distinct de $A$, donc $x \ne -1$, et il appartient à $D_u$ et à $D_v$ ; ainsi $u = \frac{y}{x + 1} = v$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$u \mapsto M_u$ est une bijection de $\mathbb{R}$ sur $\mathcal{C} \setminus \{A\}$, de réciproque $(x, y) \mapsto \frac{y}{x + 1}$ ; la droite $(AM(t))$ a pour pente $\tan\frac{t}{2}$.
+:::
+
+::: retenir
+Géométriquement, l’angle en $A$ entre l’axe des abscisses et la droite $(AM(t))$ vaut $\frac{t}{2}$ : c’est le théorème de l’angle inscrit, l’angle au centre $t$ étant le double de l’angle inscrit. On en tire aussi la formule $\tan\frac{t}{2} = \frac{\sin t}{1 + \cos t}$.
+:::
+
+## Question 5 : Points rationnels et triplets pythagoriciens
+
+::: methode
+Les formules de $M_u$ et de sa réciproque $\frac{y}{x + 1}$ n’utilisent que les quatre opérations : elles transforment des rationnels en rationnels. Il ne reste qu’à chasser les dénominateurs.
+:::
+
+::: etape a) Rationnels dans les deux sens
+- Si $u \in \mathbb{Q}$, alors $1 - u^2$, $1 + u^2$ et $2u$ sont rationnels, avec $1 + u^2 \ne 0$ : les coordonnées de $M_u$ sont des quotients de rationnels, donc rationnelles.
+- Soit $M = (x, y) \in \mathcal{C} \setminus \{A\}$ à coordonnées rationnelles. Le seul point de $\mathcal{C}$ d’abscisse $-1$ est $A$, donc $x \ne -1$, et $u = \frac{y}{x + 1}$ est rationnel ; d’après la question 4, $M = M_u$.
+:::
+
+::: etape b) L’identité
+$$
+\begin{aligned}
+a^2 + b^2 &= q^4 - 2p^2q^2 + p^4 + 4p^2q^2 \\
+&= q^4 + 2p^2q^2 + p^4 \\
+&= \left(q^2 + p^2\right)^2
+\end{aligned}
+$$
+En multipliant numérateurs et dénominateurs par $q^2$, on trouve $M_{p/q} = \left(\frac{a}{c}, \frac{b}{c}\right)$ : l’égalité $a^2 + b^2 = c^2$ traduit simplement le fait que ce point est sur le cercle.
+:::
+
+::: etape c) Trois exemples
+- $u = \frac{1}{2}$ ($p = 1$, $q = 2$) : $(a, b, c) = (3, 4, 5)$.
+- $u = \frac{2}{3}$ ($p = 2$, $q = 3$) : $(a, b, c) = (5, 12, 13)$.
+- $u = \frac{1}{4}$ ($p = 1$, $q = 4$) : $(a, b, c) = (15, 8, 17)$.
+:::
+
+::: resultat
+Les points de $\mathcal{C} \setminus \{A\}$ à coordonnées rationnelles sont les $M_u$, $u \in \mathbb{Q}$ ; ils donnent les triplets $\left(q^2 - p^2,\ 2pq,\ q^2 + p^2\right)$, par exemple $(3, 4, 5)$, $(5, 12, 13)$ et $(15, 8, 17)$.
+:::
+
+::: retenir
+Ce paramétrage rationnel du cercle remonte à Diophante. On peut montrer que tout triplet d’entiers naturels non nuls $(a, b, c)$ tel que $a^2 + b^2 = c^2$ s’obtient ainsi, quitte à échanger $a$ et $b$ et à multiplier les trois nombres par un même entier : c’est la formule d’Euclide.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $g'(t) = \frac{1}{2}\left(1 + \tan^2\frac{t}{2}\right) \gt 0$ ; $g$ croît strictement de $-\infty$ à $+\infty$.
+2. $g$ est continue, strictement croissante, de limites $\pm\infty$ : bijection de $\left]-\pi\,;\pi\right[$ sur $\mathbb{R}$.
+3. $M_u = \left(\frac{1 - u^2}{1 + u^2}, \frac{2u}{1 + u^2}\right)$.
+4. Formules du cours ; réciproque $(x, y) \mapsto \frac{y}{x + 1}$ ; la pente de $(AM(t))$ est $\tan\frac{t}{2}$.
+5. $a^2 + b^2 = (q^2 + p^2)^2$ ; $(3, 4, 5)$, $(5, 12, 13)$, $(15, 8, 17)$.
+
+===

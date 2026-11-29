@@ -1,0 +1,323 @@
+{
+ "notion": 444,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\444_decrire-un-mouvement",
+ "date": "2026-11-11T21:01:04",
+ "cours": [
+  {
+   "id": 445,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nDéfinir les vecteurs vitesse et accélération comme dérivées ; établir leurs coordonnées cartésiennes à partir de celles du vecteur position ; exploiter une chronophotographie ou une vidéo pour construire des vecteurs vitesse et accélération approchés ; caractériser le vecteur accélération des mouvements rectilignes et circulaires ; utiliser le repère de Frenet ; représenter des vecteurs accélération avec Python.\n:::\n\n::: prerequis\n- Vecteur position, vecteur vitesse, référentiel (classes de seconde et de première).\n- Dérivée d’une fonction ; dérivée de $t^2$, de $\\cos$ et de $\\sin$ (mathématiques).\n:::\n\nUn radar mesure la vitesse d’une voiture, un accéléromètre de téléphone détecte une chute, un pilote de chasse encaisse « 9 g » dans un virage : décrire un mouvement, c’est savoir où se trouve le point étudié, à quelle vitesse il va, et comment cette vitesse change. Ces trois informations sont portées par trois vecteurs : position, vitesse et accélération.\n\n## I. Le vecteur position\n\n::: definition Repérer un point\nOn étudie le mouvement d’un point $M$ dans un **référentiel** (un solide de référence muni d’une horloge), auquel on associe un repère $(O\\,;\\vec{i},\\vec{j},\\vec{k})$. La position de $M$ à la date $t$ est donnée par le **vecteur position** :\n$$\\overrightarrow{OM}(t) = x(t)\\,\\vec{i} + y(t)\\,\\vec{j} + z(t)\\,\\vec{k}$$\nL’ensemble des positions successives est la **trajectoire**.\n:::\n\n## II. Le vecteur vitesse\n\n::: definition Vecteur vitesse\nLe **vecteur vitesse** est la dérivée du vecteur position par rapport au temps :\n$$\\vec{v}(t) = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$$\nSes coordonnées sont les dérivées des coordonnées de position : $v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$, $v_y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$, $v_z = \\dfrac{\\mathrm{d}z}{\\mathrm{d}t}$.\n:::\n\n::: propriete Caractéristiques\n$\\vec{v}$ est **tangent à la trajectoire**, orienté dans le sens du mouvement ; sa norme $v = \\sqrt{v_x^2 + v_y^2 + v_z^2}$ s’exprime en $\\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## III. Le vecteur accélération\n\n::: definition Vecteur accélération\nLe **vecteur accélération** est la dérivée du vecteur vitesse par rapport au temps :\n$$\\vec{a}(t) = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$$\nSes coordonnées sont $a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}$, $a_y = \\dfrac{\\mathrm{d}v_y}{\\mathrm{d}t}$, $a_z = \\dfrac{\\mathrm{d}v_z}{\\mathrm{d}t}$, en $\\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: attention\nDans la vie courante, « accélérer » veut dire « aller plus vite ». En physique, il y a accélération dès que le vecteur vitesse **change**, en norme **ou en direction** : une voiture qui tourne à vitesse constante accélère.\n:::\n\n::: exemple\nPour $x(t) = 2{,}0\\,t$ et $y(t) = -4{,}9\\,t^2 + 3{,}0\\,t$ (en mètres, $t$ en secondes) :\n- $v_x = 2{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $v_y = -9{,}8\\,t + 3{,}0$ ;\n- $a_x = 0$ et $a_y = -9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ : l’accélération est constante, verticale, vers le bas.\n:::\n\n::: methode Exploiter une chronophotographie\nLes positions $M_0, M_1, M_2\\dots$ sont repérées à intervalles de temps égaux $\\tau$.\n1. Vitesse en $M_i$ : $\\vec{v}_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$ (vecteur tangent, de norme $\\dfrac{M_{i-1}M_{i+1}}{2\\tau}$).\n2. Accélération en $M_i$ : $\\vec{a}_i \\approx \\dfrac{\\vec{v}_{i+1} - \\vec{v}_{i-1}}{2\\tau}$ ; on construit $\\Delta\\vec{v} = \\vec{v}_{i+1} - \\vec{v}_{i-1}$ au point $M_i$.\n:::\n\n[IMAGE_1]\n\n## IV. Mouvements rectilignes\n\n::: propriete Caractériser l’accélération\n- **Rectiligne** : $\\vec{a}$ est porté par la droite du mouvement.\n- **Rectiligne uniforme** : $\\vec{v}$ constant, donc $\\vec{a} = \\vec{0}$.\n- **Rectiligne uniformément accéléré** : $\\vec{a}$ constant (non nul), colinéaire à la trajectoire.\n- Mouvement **accéléré** si $\\vec{a}$ et $\\vec{v}$ sont de même sens, **ralenti** s’ils sont de sens opposés.\n:::\n\n::: propriete Équations horaires du mouvement uniformément accéléré\nSur un axe $Ox$, avec une accélération $a$ constante, une vitesse initiale $v_0$ et une position initiale $x_0$ :\n$$\n\\begin{aligned}\nv(t) &= a\\,t + v_0 \\\\\nx(t) &= \\tfrac{1}{2}\\,a\\,t^2 + v_0\\,t + x_0\n\\end{aligned}\n$$\nOn vérifie en dérivant : $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = a\\,t + v_0 = v$ et $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = a$.\n:::\n\n[IMAGE_2]\n\n## V. Mouvement circulaire : le repère de Frenet\n\n::: definition Repère de Frenet\nPour un point $M$ qui décrit un cercle de centre $O$ et de rayon $R$, on utilise un repère mobile lié à $M$ : $\\vec{u}_t$, unitaire, **tangent** à la trajectoire dans le sens du mouvement, et $\\vec{u}_n$, unitaire, **normal**, dirigé vers le centre du cercle.\n:::\n\n::: propriete Vitesse et accélération dans le repère de Frenet\n$$\\vec{v} = v\\,\\vec{u}_t \\qquad \\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\frac{v^2}{R}\\,\\vec{u}_n$$\n- La composante tangentielle $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}$ traduit la variation de la **norme** de la vitesse.\n- La composante normale $a_n = \\dfrac{v^2}{R}$, toujours positive, traduit le changement de **direction**.\n:::\n\n[IMAGE_3]\n\n::: propriete Mouvement circulaire uniforme\nLa norme $v$ est constante : $a_t = 0$. L’accélération est **centripète** (dirigée vers le centre), de norme constante :\n$$a = \\frac{v^2}{R} \\qquad v = \\frac{2\\pi R}{T}$$\noù $T$ est la période (durée d’un tour).\n:::\n\n### Représenter des vecteurs accélération avec Python\n\nLe programme calcule les positions d’un point qui tourne sur un cercle ($R = 2{,}0\\ \\mathrm{m}$, $T = 4{,}0\\ \\mathrm{s}$), relevées toutes les $\\tau = 0{,}25\\ \\mathrm{s}$, puis l’accélération approchée en chaque point : $a_x \\approx \\dfrac{x_{i+1} - 2x_i + x_{i-1}}{\\tau^2}$ (et de même pour $a_y$). La fonction `quiver` trace une flèche à partir de chaque point.\n\n```python\nfrom math import cos, sin, pi\nimport matplotlib.pyplot as plt\n\nR, T, tau = 2.0, 4.0, 0.25\nt = [i * tau for i in range(17)]\nx = [R * cos(2*pi*k / T) for k in t]\ny = [R * sin(2*pi*k / T) for k in t]\nplt.plot(x, y, \"o\")\nfor i in range(1, 16):\n    d2x = x[i+1] - 2*x[i] + x[i-1]\n    d2y = y[i+1] - 2*y[i] + y[i-1]\n    ax = d2x / tau**2\n    ay = d2y / tau**2\n    plt.quiver(x[i], y[i], ax, ay)\nplt.axis(\"equal\")\nplt.show()\n```\n\n[IMAGE_4]\n\nTous les vecteurs accélération sont dirigés vers le centre et ont la même longueur : environ $4{,}9\\ \\mathrm{m\\cdot s^{-2}}$, la valeur de $\\dfrac{v^2}{R} = \\dfrac{4\\pi^2 R}{T^2}$.\n\n::: retenir\n- $\\vec{v} = \\dfrac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t}$ (tangent à la trajectoire) ; $\\vec{a} = \\dfrac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$ ; coordonnées : dériver chaque coordonnée.\n- Chronophotographie : $\\vec{v}_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$, $\\vec{a}_i \\approx \\dfrac{\\vec{v}_{i+1} - \\vec{v}_{i-1}}{2\\tau}$.\n- Rectiligne uniforme : $\\vec{a} = \\vec{0}$ ; uniformément accéléré : $\\vec{a}$ constant, $v = at + v_0$, $x = \\frac{1}{2}at^2 + v_0t + x_0$.\n- Frenet : $\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\dfrac{v^2}{R}\\,\\vec{u}_n$ ; circulaire uniforme : $a = \\dfrac{v^2}{R}$, vers le centre.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 383,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : vecteurs position, vitesse et accélération, coordonnées cartésiennes, exploitation d’une chronophotographie, mouvements rectilignes et circulaires, repère de Frenet. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Trois vecteurs\n\n::: formule\n$$\\vec{v} = \\frac{\\mathrm{d}\\overrightarrow{OM}}{\\mathrm{d}t} \\qquad \\vec{a} = \\frac{\\mathrm{d}\\vec{v}}{\\mathrm{d}t}$$\n:::\n\n1. $\\overrightarrow{OM} = x\\,\\vec{i} + y\\,\\vec{j} + z\\,\\vec{k}$ dans un référentiel donné.\n2. $v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t}$, $a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t}$ (de même selon $y$ et $z$).\n3. $\\vec{v}$ tangent à la trajectoire ($\\mathrm{m\\cdot s^{-1}}$) ; $\\vec{a}$ en $\\mathrm{m\\cdot s^{-2}}$.\n\n## II. Chronophotographie (intervalle $\\tau$)\n\n- $\\vec{v}_i \\approx \\dfrac{\\overrightarrow{M_{i-1}M_{i+1}}}{2\\tau}$ ; $\\vec{a}_i \\approx \\dfrac{\\vec{v}_{i+1} - \\vec{v}_{i-1}}{2\\tau}$.\n\n## III. Mouvements rectilignes\n\n- Uniforme : $\\vec{a} = \\vec{0}$.\n- Uniformément accéléré : $\\vec{a}$ constant ; $v = at + v_0$ ; $x = \\frac{1}{2}at^2 + v_0t + x_0$.\n- Accéléré si $\\vec{a}$ et $\\vec{v}$ ont le même sens, ralenti sinon.\n\n## IV. Mouvement circulaire\n\n[IMAGE_1]\n\n::: formule\n$$\\vec{a} = \\frac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\frac{v^2}{R}\\,\\vec{u}_n$$\n:::\n\n- $\\vec{u}_t$ tangent (sens du mouvement), $\\vec{u}_n$ vers le centre.\n- Uniforme : $a = \\dfrac{v^2}{R}$, centripète ; $v = \\dfrac{2\\pi R}{T}$.\n\n## V. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Croire qu’à vitesse constante l’accélération est nulle : faux en virage.\n2. Oublier de convertir les $\\mathrm{km\\cdot h^{-1}}$ en $\\mathrm{m\\cdot s^{-1}}$ (diviser par $3{,}6$).\n3. Construire $\\vec{v}_i$ avec $M_iM_{i+1}$ et l’attribuer à $M_i$ : on prend $M_{i-1}M_{i+1}$ sur $2\\tau$.\n4. Diriger $\\vec{u}_n$ vers l’extérieur du cercle : il pointe vers le centre.\n5. Oublier le carré de $v$ dans $\\dfrac{v^2}{R}$, ou mettre $R$ en kilomètres.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 5957,
+   "question": "<!-- optitab:1 -->\nDans un repère $(O\\,;\\vec{i},\\vec{j})$, les coordonnées d’un point $M$ sont, en mètres, pour $t$ en secondes :\n$$\n\\begin{aligned}\nx(t) &= 2{,}0\\,t^2 - 4{,}0\\,t + 1{,}0 \\\\\ny(t) &= 3{,}0\\,t\n\\end{aligned}\n$$\n\n1. Établir les coordonnées du vecteur vitesse $\\vec{v}(t)$.\n2. Calculer la norme de la vitesse à $t = 0$ et à $t = 1{,}0\\ \\mathrm{s}$.\n3. Établir les coordonnées du vecteur accélération. Que peut-on dire de ce vecteur ?\n4. Le mouvement est-il rectiligne ? Justifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vecteur vitesse\n\n::: methode\nOn dérive chaque coordonnée par rapport au temps : la dérivée de $t^2$ est $2t$, celle de $t$ est $1$, celle d’une constante est $0$.\n:::\n\n::: resultat\n$v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 4{,}0\\,t - 4{,}0$ et $v_y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = 3{,}0$ (en $\\mathrm{m\\cdot s^{-1}}$).\n:::\n\n## Question 2 : Norme de la vitesse\n\n::: etape À t = 0\n$v_x = -4{,}0$ et $v_y = 3{,}0$, donc $v = \\sqrt{(-4{,}0)^2 + 3{,}0^2} = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: etape À t = 1,0 s\n$v_x = 0$ et $v_y = 3{,}0$, donc $v = 3{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Vecteur accélération\n\n::: resultat\n$a_x = \\dfrac{\\mathrm{d}v_x}{\\mathrm{d}t} = 4{,}0\\ \\mathrm{m\\cdot s^{-2}}$ et $a_y = 0$. Le vecteur accélération est **constant** : $\\vec{a} = 4{,}0\\,\\vec{i}$, de norme $4{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n## Question 4 : Rectiligne ?\n\n::: resultat\nNon : la direction de $\\vec{v}$ change ($\\vec{v}$ passe de $(-4{,}0\\,;3{,}0)$ à $(0\\,;3{,}0)$), alors que $\\vec{v}$ reste tangent à la trajectoire. La trajectoire est une courbe (une parabole), et l’accélération n’est pas colinéaire à la vitesse.\n:::\n\n::: attention\nUne accélération constante ne signifie pas un mouvement rectiligne : il faut en plus que $\\vec{a}$ soit colinéaire à $\\vec{v}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v_x = 4{,}0\\,t - 4{,}0$ ; $v_y = 3{,}0$.\n2. $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$ à $t = 0$ ; $3{,}0\\ \\mathrm{m\\cdot s^{-1}}$ à $t = 1{,}0\\ \\mathrm{s}$.\n3. $a_x = 4{,}0\\ \\mathrm{m\\cdot s^{-2}}$, $a_y = 0$ : vecteur constant.\n4. Non, la direction de la vitesse change.",
+   "titre": "Découverte - Dériver pour décrire un mouvement",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDans un repère $(O\\,;\\vec{i},\\vec{j})$, les coordonnées d’un point $M$ sont, en mètres, pour $t$ en secondes :\n$$\n\\begin{aligned}\nx(t) &= 2{,}0\\,t^2 - 4{,}0\\,t + 1{,}0 \\\\\ny(t) &= 3{,}0\\,t\n\\end{aligned}\n$$\n\n1. Établir les coordonnées du vecteur vitesse $\\vec{v}(t)$.\n2. Calculer la norme de la vitesse à $t = 0$ et à $t = 1{,}0\\ \\mathrm{s}$.\n3. Établir les coordonnées du vecteur accélération. Que peut-on dire de ce vecteur ?\n4. Le mouvement est-il rectiligne ? Justifier."
+  },
+  {
+   "id": 5959,
+   "question": "<!-- optitab:1 -->\nDans un manège de chaises volantes, un enfant décrit un cercle horizontal de rayon $R = 8{,}0\\ \\mathrm{m}$ à vitesse constante. Il fait un tour en $T = 6{,}0\\ \\mathrm{s}$.\n\n1. Quel est le mouvement de l’enfant dans le référentiel terrestre ?\n2. Calculer la valeur de sa vitesse.\n3. Son accélération est-elle nulle ? Justifier, puis calculer sa valeur.\n4. Représenter, vus de dessus, les vecteurs vitesse et accélération en un point de la trajectoire.\n5. Comparer l’accélération à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Nature du mouvement\n\n::: resultat\nTrajectoire circulaire, vitesse de valeur constante : mouvement **circulaire uniforme**.\n:::\n\n## Question 2 : Vitesse\n\n::: resultat\nEn une période, l’enfant parcourt le périmètre $2\\pi R$ :\n$$v = \\frac{2\\pi R}{T} = \\frac{2\\pi \\times 8{,}0}{6{,}0} \\approx 8{,}4\\ \\mathrm{m\\cdot s^{-1}}$$\n:::\n\n## Question 3 : Accélération\n\n::: resultat\nLa direction de $\\vec{v}$ change constamment : l’accélération n’est pas nulle. Elle est centripète, de valeur\n$$a = \\frac{v^2}{R} = \\frac{8{,}38^2}{8{,}0} \\approx 8{,}8\\ \\mathrm{m\\cdot s^{-2}}$$\n:::\n\n## Question 4 : Représentation\n\n[IMAGE_1]\n\n## Question 5 : Comparaison\n\n::: resultat\n$\\dfrac{a}{g} = \\dfrac{8{,}77}{9{,}81} \\approx 0{,}89$ : l’accélération vaut presque $1\\,g$.\n:::\n\n::: attention\nDans le calcul de $a$, on garde la valeur non arrondie de $v$ ($8{,}38$) pour ne pas cumuler les arrondis.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Circulaire uniforme.\n2. $v \\approx 8{,}4\\ \\mathrm{m\\cdot s^{-1}}$.\n3. Non nulle (direction de $\\vec{v}$ variable) ; $a \\approx 8{,}8\\ \\mathrm{m\\cdot s^{-2}}$, vers le centre.\n4. $\\vec{v}$ tangent, $\\vec{a}$ vers le centre.\n5. Environ $0{,}89\\,g$.",
+   "titre": "Découverte - Les chaises volantes",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDans un manège de chaises volantes, un enfant décrit un cercle horizontal de rayon $R = 8{,}0\\ \\mathrm{m}$ à vitesse constante. Il fait un tour en $T = 6{,}0\\ \\mathrm{s}$.\n\n1. Quel est le mouvement de l’enfant dans le référentiel terrestre ?\n2. Calculer la valeur de sa vitesse.\n3. Son accélération est-elle nulle ? Justifier, puis calculer sa valeur.\n4. Représenter, vus de dessus, les vecteurs vitesse et accélération en un point de la trajectoire.\n5. Comparer l’accélération à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$."
+  },
+  {
+   "id": 5958,
+   "question": "<!-- optitab:1 -->\nTrois mobiles se déplacent de gauche à droite sur une droite. Leurs positions sont enregistrées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\n1. Pour chaque mobile, décrire l’évolution de la vitesse.\n2. Nommer chaque mouvement.\n3. Pour chaque mobile, donner la direction et le sens du vecteur accélération (ou dire qu’il est nul).\n4. Pour le mobile A, calculer la vitesse sachant que deux positions successives sont distantes de $2{,}0\\ \\mathrm{cm}$.",
+   "etapes": "<!-- optitab:1 -->\n## Questions 1 et 2 : Évolution de la vitesse\n\n::: methode\nPendant des durées égales, une distance parcourue plus grande signifie une vitesse plus grande.\n:::\n\n::: resultat\n- A : écarts égaux, vitesse constante : mouvement **rectiligne uniforme**.\n- B : écarts croissants, vitesse qui augmente : mouvement **rectiligne accéléré**.\n- C : écarts décroissants, vitesse qui diminue : mouvement **rectiligne ralenti**.\n:::\n\n## Question 3 : Vecteurs accélération\n\n[IMAGE_2]\n\n::: resultat\n- A : $\\vec{a} = \\vec{0}$.\n- B : $\\vec{a}$ porté par la droite, **dans le sens** du mouvement.\n- C : $\\vec{a}$ porté par la droite, **dans le sens opposé** au mouvement.\n:::\n\n## Question 4 : Vitesse de A\n\n::: resultat\n$v = \\dfrac{2{,}0 \\times 10^{-2}}{0{,}10} = 0{,}20\\ \\mathrm{m\\cdot s^{-1}}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. et 2. A : uniforme ; B : accéléré ; C : ralenti.\n3. A : nul ; B : sens du mouvement ; C : sens opposé.\n4. $v = 0{,}20\\ \\mathrm{m\\cdot s^{-1}}$.",
+   "titre": "Découverte - Trois chronophotographies",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nTrois mobiles se déplacent de gauche à droite sur une droite. Leurs positions sont enregistrées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\n1. Pour chaque mobile, décrire l’évolution de la vitesse.\n2. Nommer chaque mouvement.\n3. Pour chaque mobile, donner la direction et le sens du vecteur accélération (ou dire qu’il est nul).\n4. Pour le mobile A, calculer la vitesse sachant que deux positions successives sont distantes de $2{,}0\\ \\mathrm{cm}$."
+  },
+  {
+   "id": 5961,
+   "question": "<!-- optitab:1 -->\nUne voiture roule à $90\\ \\mathrm{km\\cdot h^{-1}}$ sur une route rectiligne. Le conducteur voit un obstacle : il lui faut $1{,}0\\ \\mathrm{s}$ pour réagir (la voiture garde sa vitesse), puis il freine. Pendant le freinage, le mouvement est uniformément ralenti, d’accélération de valeur $8{,}0\\ \\mathrm{m\\cdot s^{-2}}$ sur route sèche.\n\n1. Convertir la vitesse en $\\mathrm{m\\cdot s^{-1}}$. Calculer la distance parcourue pendant le temps de réaction.\n2. On choisit un axe orienté dans le sens du mouvement, avec $t = 0$ au début du freinage. Écrire $v(t)$ et $x(t)$ pendant le freinage.\n3. Calculer la durée du freinage, puis la distance de freinage.\n4. En déduire la distance d’arrêt.\n5. Sur route mouillée, l’accélération de freinage n’est plus que de $5{,}0\\ \\mathrm{m\\cdot s^{-2}}$. Calculer la nouvelle distance d’arrêt.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Temps de réaction\n\n::: resultat\n$v_0 = \\dfrac{90}{3{,}6} = 25\\ \\mathrm{m\\cdot s^{-1}}$. Pendant $1{,}0\\ \\mathrm{s}$ : $d_{\\mathrm{R}} = 25 \\times 1{,}0 = 25\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Équations horaires\n\n::: resultat\nLe mouvement est ralenti : l’accélération est de sens opposé à la vitesse, $a = -8{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n$$\n\\begin{aligned}\nv(t) &= -8{,}0\\,t + 25 \\\\\nx(t) &= -4{,}0\\,t^2 + 25\\,t\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Freinage\n\n::: etape Durée\nLa voiture s’arrête quand $v = 0$ : $t_{\\mathrm{f}} = \\dfrac{25}{8{,}0} \\approx 3{,}1\\ \\mathrm{s}$.\n:::\n\n::: etape Distance\n$$x(t_{\\mathrm{f}}) = -4{,}0 \\times 3{,}125^2 + 25 \\times 3{,}125$$\nsoit $d_{\\mathrm{F}} \\approx 39\\ \\mathrm{m}$.\n:::\n\n## Question 4 : Distance d’arrêt\n\n::: resultat\n$d = d_{\\mathrm{R}} + d_{\\mathrm{F}} \\approx 25 + 39 = 64\\ \\mathrm{m}$.\n:::\n\n## Question 5 : Route mouillée\n\n::: resultat\nDurée $\\dfrac{25}{5{,}0} = 5{,}0\\ \\mathrm{s}$ ; distance de freinage $-2{,}5 \\times 5{,}0^2 + 25 \\times 5{,}0 = 62{,}5\\ \\mathrm{m}$. Distance d’arrêt : $25 + 62{,}5 \\approx 88\\ \\mathrm{m}$, soit environ $23\\ \\mathrm{m}$ de plus.\n:::\n\n::: attention\nDans $x(t) = \\frac{1}{2}at^2 + v_0t$, $a$ est négative pour un mouvement ralenti dans le sens de l’axe : oublier le signe donnerait une distance absurde.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $25\\ \\mathrm{m\\cdot s^{-1}}$ ; $25\\ \\mathrm{m}$.\n2. $v = -8{,}0\\,t + 25$ ; $x = -4{,}0\\,t^2 + 25\\,t$.\n3. $t_{\\mathrm{f}} \\approx 3{,}1\\ \\mathrm{s}$ ; $d_{\\mathrm{F}} \\approx 39\\ \\mathrm{m}$.\n4. $d \\approx 64\\ \\mathrm{m}$.\n5. Environ $88\\ \\mathrm{m}$.",
+   "titre": "Entraînement - La distance d’arrêt",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne voiture roule à $90\\ \\mathrm{km\\cdot h^{-1}}$ sur une route rectiligne. Le conducteur voit un obstacle : il lui faut $1{,}0\\ \\mathrm{s}$ pour réagir (la voiture garde sa vitesse), puis il freine. Pendant le freinage, le mouvement est uniformément ralenti, d’accélération de valeur $8{,}0\\ \\mathrm{m\\cdot s^{-2}}$ sur route sèche.\n\n1. Convertir la vitesse en $\\mathrm{m\\cdot s^{-1}}$. Calculer la distance parcourue pendant le temps de réaction.\n2. On choisit un axe orienté dans le sens du mouvement, avec $t = 0$ au début du freinage. Écrire $v(t)$ et $x(t)$ pendant le freinage.\n3. Calculer la durée du freinage, puis la distance de freinage.\n4. En déduire la distance d’arrêt.\n5. Sur route mouillée, l’accélération de freinage n’est plus que de $5{,}0\\ \\mathrm{m\\cdot s^{-2}}$. Calculer la nouvelle distance d’arrêt."
+  },
+  {
+   "id": 5963,
+   "question": "<!-- optitab:1 -->\nDans le référentiel géocentrique, la Station spatiale internationale (ISS) a un mouvement circulaire uniforme à l’altitude $h = 400\\ \\mathrm{km}$. Elle fait un tour de la Terre en $T = 92{,}6\\ \\mathrm{min}$.\n\nDonnée : rayon de la Terre $R_{\\mathrm{T}} = 6\\,370\\ \\mathrm{km}$.\n\n1. Quel est le rayon $R$ de l’orbite ?\n2. Calculer la vitesse de l’ISS en $\\mathrm{m\\cdot s^{-1}}$, puis en $\\mathrm{km\\cdot h^{-1}}$.\n3. Donner la direction, le sens et la valeur de son accélération.\n4. Comparer cette accélération à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ au sol. Commenter.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rayon de l’orbite\n\n::: resultat\nL’orbite est centrée sur le centre de la Terre : $R = R_{\\mathrm{T}} + h = 6\\,770\\ \\mathrm{km} = 6{,}77 \\times 10^{6}\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Vitesse\n\n::: etape Conversion\n$T = 92{,}6 \\times 60 = 5\\,556\\ \\mathrm{s}$.\n:::\n\n::: resultat\n$$v = \\frac{2\\pi R}{T} = \\frac{2\\pi \\times 6{,}77 \\times 10^{6}}{5\\,556}$$\nsoit $v \\approx 7{,}66 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-1}}$, environ $27\\,600\\ \\mathrm{km\\cdot h^{-1}}$.\n:::\n\n## Question 3 : Accélération\n\n::: resultat\nMouvement circulaire uniforme : accélération dirigée vers le centre de la Terre, de valeur\n$$\n\\begin{aligned}\na &= \\frac{v^2}{R} = \\frac{(7{,}66 \\times 10^{3})^2}{6{,}77 \\times 10^{6}} \\\\\n&\\approx 8{,}7\\ \\mathrm{m\\cdot s^{-2}}\n\\end{aligned}\n$$\n:::\n\n## Question 4 : Comparaison\n\n::: resultat\n$a$ est à peine plus faible que $g$ au sol ($88\\ \\%$) : à $400\\ \\mathrm{km}$ d’altitude, l’attraction de la Terre est presque aussi forte qu’au sol. L’ISS « tombe » en permanence autour de la Terre ; c’est pour cela que les astronautes flottent.\n:::\n\n::: attention\nLe rayon de l’orbite se mesure depuis le centre de la Terre : ne pas prendre l’altitude seule.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $R = 6{,}77 \\times 10^{6}\\ \\mathrm{m}$.\n2. $v \\approx 7{,}66 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-1}}$, environ $27\\,600\\ \\mathrm{km\\cdot h^{-1}}$.\n3. Vers le centre de la Terre ; $a \\approx 8{,}7\\ \\mathrm{m\\cdot s^{-2}}$.\n4. Environ $88\\ \\%$ de $g$.",
+   "titre": "Entraînement - La Station spatiale internationale",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans le référentiel géocentrique, la Station spatiale internationale (ISS) a un mouvement circulaire uniforme à l’altitude $h = 400\\ \\mathrm{km}$. Elle fait un tour de la Terre en $T = 92{,}6\\ \\mathrm{min}$.\n\nDonnée : rayon de la Terre $R_{\\mathrm{T}} = 6\\,370\\ \\mathrm{km}$.\n\n1. Quel est le rayon $R$ de l’orbite ?\n2. Calculer la vitesse de l’ISS en $\\mathrm{m\\cdot s^{-1}}$, puis en $\\mathrm{km\\cdot h^{-1}}$.\n3. Donner la direction, le sens et la valeur de son accélération.\n4. Comparer cette accélération à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ au sol. Commenter."
+  },
+  {
+   "id": 5960,
+   "question": "<!-- optitab:1 -->\nLe graphique donne la vitesse d’un sprinteur pendant un $100\\ \\mathrm{m}$, modélisée en deux phases.\n\n[IMAGE_1]\n\n1. Décrire le mouvement pendant chaque phase.\n2. Calculer l’accélération pendant la première phase.\n3. Établir les équations horaires $v(t)$ et $x(t)$ de la première phase ($x = 0$ et $v = 0$ à $t = 0$).\n4. Calculer la distance parcourue pendant la première phase. Comment la lire sur le graphique ?\n5. Calculer le temps du sprinteur sur $100\\ \\mathrm{m}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les deux phases\n\n::: resultat\nDe $0$ à $4{,}0\\ \\mathrm{s}$ : $v$ augmente linéairement, mouvement rectiligne **uniformément accéléré**. Ensuite : $v$ constante, mouvement rectiligne **uniforme**.\n:::\n\n## Question 2 : Accélération\n\n::: resultat\nL’accélération est la pente de la droite $v(t)$ :\n$$a = \\frac{\\Delta v}{\\Delta t} = \\frac{10{,}0 - 0}{4{,}0 - 0} = 2{,}5\\ \\mathrm{m\\cdot s^{-2}}$$\n:::\n\n## Question 3 : Équations horaires\n\n::: resultat\n$v(t) = 2{,}5\\,t$ et $x(t) = 1{,}25\\,t^2$ (avec $v_0 = 0$ et $x_0 = 0$).\n:::\n\n## Question 4 : Distance de la première phase\n\n[IMAGE_2]\n\n::: resultat\n$x(4{,}0) = 1{,}25 \\times 4{,}0^2 = 20\\ \\mathrm{m}$. Sur le graphique, c’est l’**aire** du triangle sous la courbe : $\\dfrac{4{,}0 \\times 10{,}0}{2} = 20\\ \\mathrm{m}$.\n:::\n\n## Question 5 : Temps sur 100 m\n\n::: resultat\nIl reste $80\\ \\mathrm{m}$ à $10{,}0\\ \\mathrm{m\\cdot s^{-1}}$, soit $8{,}0\\ \\mathrm{s}$. Temps total : $4{,}0 + 8{,}0 = 12{,}0\\ \\mathrm{s}$.\n:::\n\n::: retenir\nSur un graphique $v(t)$ : la pente donne l’accélération, l’aire sous la courbe donne la distance parcourue.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Uniformément accéléré, puis uniforme.\n2. $a = 2{,}5\\ \\mathrm{m\\cdot s^{-2}}$.\n3. $v = 2{,}5\\,t$ ; $x = 1{,}25\\,t^2$.\n4. $20\\ \\mathrm{m}$ (aire du triangle).\n5. $12{,}0\\ \\mathrm{s}$.",
+   "titre": "Entraînement - Le départ d’un sprinteur",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe graphique donne la vitesse d’un sprinteur pendant un $100\\ \\mathrm{m}$, modélisée en deux phases.\n\n[IMAGE_1]\n\n1. Décrire le mouvement pendant chaque phase.\n2. Calculer l’accélération pendant la première phase.\n3. Établir les équations horaires $v(t)$ et $x(t)$ de la première phase ($x = 0$ et $v = 0$ à $t = 0$).\n4. Calculer la distance parcourue pendant la première phase. Comment la lire sur le graphique ?\n5. Calculer le temps du sprinteur sur $100\\ \\mathrm{m}$."
+  },
+  {
+   "id": 5962,
+   "question": "<!-- optitab:1 -->\nOn filme la chute verticale d’une bille lâchée sans vitesse initiale. Un logiciel de pointage donne sa position $y$ (axe vertical orienté vers le bas, origine au point de départ) toutes les $\\tau = 0{,}040\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\nPositions relevées :\n- $y_0 = 0{,}000\\ \\mathrm{m}$ ; $y_1 = 0{,}008\\ \\mathrm{m}$ ; $y_2 = 0{,}031\\ \\mathrm{m}$ ; $y_3 = 0{,}071\\ \\mathrm{m}$ ;\n- $y_4 = 0{,}126\\ \\mathrm{m}$ ; $y_5 = 0{,}196\\ \\mathrm{m}$ ; $y_6 = 0{,}283\\ \\mathrm{m}$.\n\n1. Expliquer comment étalonner la vidéo avant le pointage.\n2. Calculer les vitesses approchées $v_2$ et $v_4$ aux positions 2 et 4.\n3. En déduire l’accélération approchée $a_3$ à la position 3.\n4. Comparer à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ en calculant l’écart relatif. Proposer une source d’écart.\n5. Calculer $v_3$ et vérifier qu’elle est proche de $g\\,t_3$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Étalonnage\n\n::: resultat\nPlacer dans le plan de la chute un objet de longueur connue (une règle d’un mètre) et l’indiquer au logiciel : il en déduit l’échelle. Choisir l’origine des positions au point de départ et l’origine des dates à la première image.\n:::\n\n## Question 2 : Vitesses\n\n::: methode\n$v_i \\approx \\dfrac{y_{i+1} - y_{i-1}}{2\\tau}$.\n:::\n\n::: resultat\n- $v_2 = \\dfrac{0{,}071 - 0{,}008}{0{,}080}$, soit $v_2 \\approx 0{,}79\\ \\mathrm{m\\cdot s^{-1}}$ ;\n- $v_4 = \\dfrac{0{,}196 - 0{,}071}{0{,}080}$, soit $v_4 \\approx 1{,}56\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Accélération\n\n::: resultat\n$$\n\\begin{aligned}\na_3 &\\approx \\frac{v_4 - v_2}{2\\tau} = \\frac{1{,}5625 - 0{,}7875}{0{,}080} \\\\\n&\\approx 9{,}7\\ \\mathrm{m\\cdot s^{-2}}\n\\end{aligned}\n$$\n:::\n\n## Question 4 : Comparaison\n\n::: resultat\nÉcart relatif : $\\dfrac{|9{,}69 - 9{,}81|}{9{,}81} \\approx 1\\ \\%$. L’écart vient surtout du pointage (positions au millimètre près) et, un peu, des frottements de l’air.\n:::\n\n## Question 5 : Vitesse au point 3\n\n::: resultat\n$v_3 = \\dfrac{0{,}126 - 0{,}031}{0{,}080}$, soit $v_3 \\approx 1{,}19\\ \\mathrm{m\\cdot s^{-1}}$, et $g\\,t_3 = 9{,}81 \\times 0{,}120 \\approx 1{,}18\\ \\mathrm{m\\cdot s^{-1}}$ : les valeurs sont proches, la vitesse croît proportionnellement au temps.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Objet de longueur connue dans le plan de la chute ; choix des origines.\n2. $v_2 \\approx 0{,}79\\ \\mathrm{m\\cdot s^{-1}}$ ; $v_4 \\approx 1{,}56\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $a_3 \\approx 9{,}7\\ \\mathrm{m\\cdot s^{-2}}$.\n4. Écart d’environ $1\\ \\%$ (pointage, frottements).\n5. $v_3 \\approx 1{,}19\\ \\mathrm{m\\cdot s^{-1}}$ contre $g\\,t_3 \\approx 1{,}18\\ \\mathrm{m\\cdot s^{-1}}$.",
+   "titre": "Entraînement - Une chute filmée",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn filme la chute verticale d’une bille lâchée sans vitesse initiale. Un logiciel de pointage donne sa position $y$ (axe vertical orienté vers le bas, origine au point de départ) toutes les $\\tau = 0{,}040\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\nPositions relevées :\n- $y_0 = 0{,}000\\ \\mathrm{m}$ ; $y_1 = 0{,}008\\ \\mathrm{m}$ ; $y_2 = 0{,}031\\ \\mathrm{m}$ ; $y_3 = 0{,}071\\ \\mathrm{m}$ ;\n- $y_4 = 0{,}126\\ \\mathrm{m}$ ; $y_5 = 0{,}196\\ \\mathrm{m}$ ; $y_6 = 0{,}283\\ \\mathrm{m}$.\n\n1. Expliquer comment étalonner la vidéo avant le pointage.\n2. Calculer les vitesses approchées $v_2$ et $v_4$ aux positions 2 et 4.\n3. En déduire l’accélération approchée $a_3$ à la position 3.\n4. Comparer à $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ en calculant l’écart relatif. Proposer une source d’écart.\n5. Calculer $v_3$ et vérifier qu’elle est proche de $g\\,t_3$."
+  },
+  {
+   "id": 5965,
+   "question": "<!-- optitab:1 -->\nPour s’entraîner, les pilotes de chasse sont placés dans une nacelle au bout d’un bras de rayon $R = 8{,}0\\ \\mathrm{m}$ qui tourne dans un plan horizontal. On veut leur faire subir une accélération de $9\\,g$, avec $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Calculer la vitesse de la nacelle quand le mouvement est circulaire uniforme à $9\\,g$.\n2. Combien de tours par minute le bras fait-il alors ?\n3. Au démarrage, la vitesse passe de $0$ à cette valeur en $20\\ \\mathrm{s}$, de façon uniforme. Calculer la composante tangentielle $a_t$ de l’accélération.\n4. À $t = 10\\ \\mathrm{s}$, calculer la vitesse, la composante normale $a_n$, puis la valeur de l’accélération.\n5. Représenter le vecteur accélération à cette date dans le repère de Frenet. Est-il dirigé vers le centre ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vitesse à 9 g\n\n::: resultat\n$a = 9 \\times 9{,}81 \\approx 88{,}3\\ \\mathrm{m\\cdot s^{-2}}$. En mouvement circulaire uniforme, $a = \\dfrac{v^2}{R}$, donc\n$$v = \\sqrt{a\\,R} = \\sqrt{88{,}3 \\times 8{,}0} \\approx 26{,}6\\ \\mathrm{m\\cdot s^{-1}}$$\n:::\n\n## Question 2 : Tours par minute\n\n::: resultat\nUn tour mesure $2\\pi R \\approx 50{,}3\\ \\mathrm{m}$ : $\\dfrac{26{,}6}{50{,}3} \\approx 0{,}529$ tour par seconde, soit environ $32$ tours par minute.\n:::\n\n## Question 3 : Composante tangentielle\n\n::: resultat\n$a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = \\dfrac{26{,}6 - 0}{20} \\approx 1{,}3\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n## Question 4 : À t = 10 s\n\n::: etape Vitesse et composante normale\n$v = 1{,}33 \\times 10 \\approx 13{,}3\\ \\mathrm{m\\cdot s^{-1}}$, donc $a_n = \\dfrac{13{,}3^2}{8{,}0} \\approx 22\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: resultat\n$$a = \\sqrt{a_t^2 + a_n^2} = \\sqrt{1{,}33^2 + 22{,}1^2} \\approx 22\\ \\mathrm{m\\cdot s^{-2}}$$\n:::\n\n## Question 5 : Représentation\n\n[IMAGE_1]\n\n::: resultat\n$\\vec{a}$ a une petite composante selon $\\vec{u}_t$ et une grande selon $\\vec{u}_n$ : il est presque, mais pas exactement, dirigé vers le centre. Il ne l’est exactement que lorsque la vitesse est constante.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v \\approx 26{,}6\\ \\mathrm{m\\cdot s^{-1}}$.\n2. Environ $32$ tours par minute.\n3. $a_t \\approx 1{,}3\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $v \\approx 13{,}3\\ \\mathrm{m\\cdot s^{-1}}$ ; $a_n \\approx 22\\ \\mathrm{m\\cdot s^{-2}}$ ; $a \\approx 22\\ \\mathrm{m\\cdot s^{-2}}$.\n5. Pas exactement vers le centre (composante tangentielle).",
+   "titre": "Problème - La centrifugeuse des pilotes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nPour s’entraîner, les pilotes de chasse sont placés dans une nacelle au bout d’un bras de rayon $R = 8{,}0\\ \\mathrm{m}$ qui tourne dans un plan horizontal. On veut leur faire subir une accélération de $9\\,g$, avec $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Calculer la vitesse de la nacelle quand le mouvement est circulaire uniforme à $9\\,g$.\n2. Combien de tours par minute le bras fait-il alors ?\n3. Au démarrage, la vitesse passe de $0$ à cette valeur en $20\\ \\mathrm{s}$, de façon uniforme. Calculer la composante tangentielle $a_t$ de l’accélération.\n4. À $t = 10\\ \\mathrm{s}$, calculer la vitesse, la composante normale $a_n$, puis la valeur de l’accélération.\n5. Représenter le vecteur accélération à cette date dans le repère de Frenet. Est-il dirigé vers le centre ?"
+  },
+  {
+   "id": 5966,
+   "question": "<!-- optitab:1 -->\nUn wagon de grand huit parcourt une boucle circulaire verticale de rayon $R = 10\\ \\mathrm{m}$. Sa vitesse vaut $20\\ \\mathrm{m\\cdot s^{-1}}$ au point bas B et $12\\ \\mathrm{m\\cdot s^{-1}}$ au point haut H.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Le mouvement dans la boucle est-il circulaire uniforme ? Justifier.\n2. Calculer la composante normale de l’accélération en B et en H. Les exprimer en multiples de $g$.\n3. En B et en H, la vitesse passe par un maximum et un minimum : que vaut alors la composante tangentielle ? En déduire la direction de $\\vec{a}$ en ces points.\n4. Pendant la montée de B vers H, quel est le signe de $a_t$ ? Le vecteur accélération est-il alors dirigé vers le centre ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Uniforme ?\n\n::: resultat\nNon : la trajectoire est circulaire, mais la valeur de la vitesse varie (de $20$ à $12\\ \\mathrm{m\\cdot s^{-1}}$). Le mouvement est circulaire **non uniforme**.\n:::\n\n## Question 2 : Composantes normales\n\n::: resultat\n- En B : $a_n = \\dfrac{20^2}{10} = 40\\ \\mathrm{m\\cdot s^{-2}}$, soit environ $4{,}1\\,g$.\n- En H : $a_n = \\dfrac{12^2}{10} \\approx 14\\ \\mathrm{m\\cdot s^{-2}}$, soit environ $1{,}5\\,g$.\n:::\n\n## Question 3 : En B et en H\n\n[IMAGE_2]\n\n::: resultat\nQuand $v$ passe par un extremum, sa dérivée est nulle : $a_t = 0$. En B et en H, l’accélération est donc **normale**, dirigée vers le centre de la boucle : vers le haut en B, vers le bas en H.\n:::\n\n## Question 4 : Pendant la montée\n\n::: resultat\nLa vitesse diminue : $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} \\lt 0$. Le vecteur accélération a une composante opposée au mouvement : il n’est **pas** dirigé vers le centre.\n:::\n\n::: retenir\nDans un mouvement circulaire, $\\vec{a}$ n’est dirigé vers le centre que si $a_t = 0$, c’est-à-dire si la valeur de la vitesse est constante (ou extrémale à cet instant).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Non : la valeur de la vitesse varie.\n2. B : $40\\ \\mathrm{m\\cdot s^{-2}}$ ($4{,}1\\,g$) ; H : $14\\ \\mathrm{m\\cdot s^{-2}}$ ($1{,}5\\,g$).\n3. $a_t = 0$ : $\\vec{a}$ vers le centre (vers le haut en B, vers le bas en H).\n4. $a_t \\lt 0$ : $\\vec{a}$ pas dirigé vers le centre.",
+   "titre": "Problème - Le looping d’un grand huit",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn wagon de grand huit parcourt une boucle circulaire verticale de rayon $R = 10\\ \\mathrm{m}$. Sa vitesse vaut $20\\ \\mathrm{m\\cdot s^{-1}}$ au point bas B et $12\\ \\mathrm{m\\cdot s^{-1}}$ au point haut H.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.\n\n1. Le mouvement dans la boucle est-il circulaire uniforme ? Justifier.\n2. Calculer la composante normale de l’accélération en B et en H. Les exprimer en multiples de $g$.\n3. En B et en H, la vitesse passe par un maximum et un minimum : que vaut alors la composante tangentielle ? En déduire la direction de $\\vec{a}$ en ces points.\n4. Pendant la montée de B vers H, quel est le signe de $a_t$ ? Le vecteur accélération est-il alors dirigé vers le centre ?"
+  },
+  {
+   "id": 5964,
+   "question": "<!-- optitab:1 -->\nOn a pointé la vidéo d’un ballon lancé vers le haut ; les positions verticales $y$ (en m) sont relevées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$.\n\n```python\ntau = 0.1\ny = [1.000, 1.151, 1.204, 1.159,\n     1.016, 0.775, 0.436]\nfor i in range(1, 6):\n    d2y = y[i+1] - 2*y[i] + y[i-1]\n    ay = ...\n    print(i, round(ay, 1))\n```\n\n1. Montrer que, avec $v_{i+\\frac{1}{2}} \\approx \\dfrac{y_{i+1} - y_i}{\\tau}$, l’accélération au point $i$ s’écrit $a_{y,i} \\approx \\dfrac{y_{i+1} - 2y_i + y_{i-1}}{\\tau^2}$.\n2. Compléter la ligne 6 du programme.\n3. Le programme affiche :\n\n```console\n1 -9.8\n2 -9.8\n3 -9.8\n4 -9.8\n5 -9.8\n```\n\nInterpréter ces valeurs (l’axe $y$ est orienté vers le haut).\n4. Le ballon monte, puis descend. Le vecteur accélération change-t-il de sens au sommet ?\n5. On veut tracer les vecteurs accélération sur la trajectoire avec `plt.quiver(x[i], y[i], ax, ay)`. Quelle allure aura le graphique ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La formule\n\n::: etape Vitesses entre deux points\n$v_{i+\\frac{1}{2}} \\approx \\dfrac{y_{i+1} - y_i}{\\tau}$ et $v_{i-\\frac{1}{2}} \\approx \\dfrac{y_i - y_{i-1}}{\\tau}$.\n:::\n\n::: resultat\nL’accélération au point $i$ est la variation de vitesse pendant $\\tau$ :\n$$a_{y,i} \\approx \\frac{v_{i+\\frac{1}{2}} - v_{i-\\frac{1}{2}}}{\\tau}$$\nce qui donne $\\dfrac{y_{i+1} - 2y_i + y_{i-1}}{\\tau^2}$.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    ay = d2y / tau**2\n```\n:::\n\n## Question 3 : Interprétation\n\n::: resultat\nL’accélération est **constante** : $a_y = -9{,}8\\ \\mathrm{m\\cdot s^{-2}}$. Le signe moins indique qu’elle est dirigée vers le bas ; sa valeur est celle de $g$ : le ballon n’est soumis qu’à son poids (frottements négligeables).\n:::\n\n## Question 4 : Au sommet\n\n::: resultat\nNon : $\\vec{a}$ reste vertical vers le bas pendant tout le mouvement. À la montée, il est opposé à la vitesse (mouvement ralenti) ; à la descente, il est dans le même sens (mouvement accéléré). Au sommet, la vitesse verticale s’annule, pas l’accélération.\n:::\n\n## Question 5 : Le graphique\n\n[IMAGE_1]\n\n::: resultat\nToutes les flèches sont verticales, vers le bas, et de même longueur, quel que soit le point de la trajectoire.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $a_{y,i} \\approx (v_{i+\\frac{1}{2}} - v_{i-\\frac{1}{2}})/\\tau$.\n2. `ay = d2y / tau**2`.\n3. $a_y = -9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ constant, vers le bas : c’est $g$.\n4. Non, il reste vers le bas.\n5. Flèches verticales, vers le bas, toutes égales.",
+   "titre": "Problème - Représenter l’accélération d’un lancer avec Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn a pointé la vidéo d’un ballon lancé vers le haut ; les positions verticales $y$ (en m) sont relevées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$.\n\n```python\ntau = 0.1\ny = [1.000, 1.151, 1.204, 1.159,\n     1.016, 0.775, 0.436]\nfor i in range(1, 6):\n    d2y = y[i+1] - 2*y[i] + y[i-1]\n    ay = ...\n    print(i, round(ay, 1))\n```\n\n1. Montrer que, avec $v_{i+\\frac{1}{2}} \\approx \\dfrac{y_{i+1} - y_i}{\\tau}$, l’accélération au point $i$ s’écrit $a_{y,i} \\approx \\dfrac{y_{i+1} - 2y_i + y_{i-1}}{\\tau^2}$.\n2. Compléter la ligne 6 du programme.\n3. Le programme affiche :\n\n```console\n1 -9.8\n2 -9.8\n3 -9.8\n4 -9.8\n5 -9.8\n```\n\nInterpréter ces valeurs (l’axe $y$ est orienté vers le haut).\n4. Le ballon monte, puis descend. Le vecteur accélération change-t-il de sens au sommet ?\n5. On veut tracer les vecteurs accélération sur la trajectoire avec `plt.quiver(x[i], y[i], ax, ay)`. Quelle allure aura le graphique ?"
+  },
+  {
+   "id": 5967,
+   "question": "<!-- optitab:1 -->\nOn filme le démarrage d’un scooter sur une route rectiligne. Le pointage de la vidéo donne sa position $x$ toutes les $0{,}50\\ \\mathrm{s}$.\n\n**Document : positions relevées.**\n- $t = 0$ : $x = 0$ ; $t = 0{,}50\\ \\mathrm{s}$ : $x = 0{,}25\\ \\mathrm{m}$ ; $t = 1{,}00\\ \\mathrm{s}$ : $x = 1{,}00\\ \\mathrm{m}$ ;\n- $t = 1{,}50\\ \\mathrm{s}$ : $x = 2{,}25\\ \\mathrm{m}$ ; $t = 2{,}00\\ \\mathrm{s}$ : $x = 4{,}00\\ \\mathrm{m}$ ;\n- $t = 2{,}50\\ \\mathrm{s}$ : $x = 6{,}25\\ \\mathrm{m}$ ; $t = 3{,}00\\ \\mathrm{s}$ : $x = 9{,}00\\ \\mathrm{m}$.\n\n1. Calculer la vitesse aux dates $0{,}50$ ; $1{,}00$ ; $1{,}50$ ; $2{,}00$ et $2{,}50\\ \\mathrm{s}$.\n2. Représenter $v$ en fonction de $t$. Quelle est la nature du mouvement ?\n3. Déterminer l’accélération.\n4. Proposer une expression de $x(t)$ et vérifier qu’elle redonne les positions relevées.\n5. En supposant que l’accélération reste la même, à quelle date le scooter atteindra-t-il $50\\ \\mathrm{km\\cdot h^{-1}}$ ? Quelle distance aura-t-il alors parcourue ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vitesses\n\n::: methode\n$v_i \\approx \\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$, avec $2\\tau = 1{,}00\\ \\mathrm{s}$.\n:::\n\n::: resultat\n- $t = 0{,}50\\ \\mathrm{s}$ : $v = 1{,}00 - 0 = 1{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ;\n- $t = 1{,}00\\ \\mathrm{s}$ : $v = 2{,}25 - 0{,}25 = 2{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ;\n- $t = 1{,}50\\ \\mathrm{s}$ : $v = 3{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ; $t = 2{,}00\\ \\mathrm{s}$ : $v = 4{,}0\\ \\mathrm{m\\cdot s^{-1}}$ ; $t = 2{,}50\\ \\mathrm{s}$ : $v = 5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 2 : Graphique\n\n[IMAGE_1]\n\n::: resultat\nLes points sont alignés sur une droite passant par l’origine : $v$ est proportionnelle à $t$. Le mouvement est rectiligne **uniformément accéléré**.\n:::\n\n## Question 3 : Accélération\n\n::: resultat\nPente de la droite : $a = \\dfrac{5{,}0 - 1{,}0}{2{,}50 - 0{,}50} = 2{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n## Question 4 : Expression de x(t)\n\n::: resultat\nAvec $v_0 = 0$ et $x_0 = 0$ : $x(t) = \\frac{1}{2} \\times 2{,}0 \\times t^2 = t^2$. Vérification : $x(1{,}50) = 2{,}25\\ \\mathrm{m}$ et $x(3{,}00) = 9{,}00\\ \\mathrm{m}$, conformes au relevé.\n:::\n\n## Question 5 : Atteindre 50 km/h\n\n::: resultat\n$v = \\dfrac{50}{3{,}6} \\approx 13{,}9\\ \\mathrm{m\\cdot s^{-1}}$, atteinte à $t = \\dfrac{13{,}9}{2{,}0} \\approx 6{,}9\\ \\mathrm{s}$. Distance : $x = 6{,}94^2 \\approx 48\\ \\mathrm{m}$.\n:::\n\n::: attention\nLa méthode $\\dfrac{x_{i+1} - x_{i-1}}{2\\tau}$ ne donne pas la vitesse aux deux extrémités du relevé ($t = 0$ et $t = 3{,}00\\ \\mathrm{s}$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1{,}0$ ; $2{,}0$ ; $3{,}0$ ; $4{,}0$ ; $5{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n2. Droite passant par l’origine : uniformément accéléré.\n3. $a = 2{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $x(t) = t^2$.\n5. Vers $6{,}9\\ \\mathrm{s}$, après environ $48\\ \\mathrm{m}$.",
+   "titre": "Type bac - Le démarrage d’un scooter",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn filme le démarrage d’un scooter sur une route rectiligne. Le pointage de la vidéo donne sa position $x$ toutes les $0{,}50\\ \\mathrm{s}$.\n\n**Document : positions relevées.**\n- $t = 0$ : $x = 0$ ; $t = 0{,}50\\ \\mathrm{s}$ : $x = 0{,}25\\ \\mathrm{m}$ ; $t = 1{,}00\\ \\mathrm{s}$ : $x = 1{,}00\\ \\mathrm{m}$ ;\n- $t = 1{,}50\\ \\mathrm{s}$ : $x = 2{,}25\\ \\mathrm{m}$ ; $t = 2{,}00\\ \\mathrm{s}$ : $x = 4{,}00\\ \\mathrm{m}$ ;\n- $t = 2{,}50\\ \\mathrm{s}$ : $x = 6{,}25\\ \\mathrm{m}$ ; $t = 3{,}00\\ \\mathrm{s}$ : $x = 9{,}00\\ \\mathrm{m}$.\n\n1. Calculer la vitesse aux dates $0{,}50$ ; $1{,}00$ ; $1{,}50$ ; $2{,}00$ et $2{,}50\\ \\mathrm{s}$.\n2. Représenter $v$ en fonction de $t$. Quelle est la nature du mouvement ?\n3. Déterminer l’accélération.\n4. Proposer une expression de $x(t)$ et vérifier qu’elle redonne les positions relevées.\n5. En supposant que l’accélération reste la même, à quelle date le scooter atteindra-t-il $50\\ \\mathrm{km\\cdot h^{-1}}$ ? Quelle distance aura-t-il alors parcourue ?"
+  },
+  {
+   "id": 5968,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Pour le confort des voyageurs, l’accélération ressentie dans un train ne doit pas dépasser environ $1\\ \\mathrm{m\\cdot s^{-2}}$ en courbe (on néglige ici l’inclinaison de la voie).\n\n**Document 2.** Une ligne à grande vitesse comporte une courbe de rayon $R = 7{,}0\\ \\mathrm{km}$, parcourue à $300\\ \\mathrm{km\\cdot h^{-1}}$.\n\n**Document 3.** Dans un rond-point de rayon $15\\ \\mathrm{m}$, une voiture roule à $30\\ \\mathrm{km\\cdot h^{-1}}$.\n\n1. Dans la courbe, le TGV a un mouvement circulaire uniforme. Caractériser son vecteur accélération (direction, sens, valeur).\n2. Le critère de confort est-il respecté ?\n3. Quel rayon minimal faut-il prévoir pour rouler à $320\\ \\mathrm{km\\cdot h^{-1}}$ avec la même limite ?\n4. Calculer l’accélération de la voiture dans le rond-point. Pourquoi est-elle bien plus grande que celle du TGV, alors que la voiture va dix fois moins vite ?\n5. Si le TGV doublait sa vitesse dans la même courbe, par combien son accélération serait-elle multipliée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Accélération du TGV\n\n::: resultat\n$v = \\dfrac{300}{3{,}6} \\approx 83{,}3\\ \\mathrm{m\\cdot s^{-1}}$. L’accélération est **centripète** (horizontale, vers le centre de la courbe), de valeur\n$$a = \\frac{v^2}{R} = \\frac{83{,}3^2}{7{,}0 \\times 10^{3}} \\approx 0{,}99\\ \\mathrm{m\\cdot s^{-2}}$$\n:::\n\n## Question 2 : Confort\n\n::: resultat\n$0{,}99\\ \\mathrm{m\\cdot s^{-2}}$ est juste en dessous de $1\\ \\mathrm{m\\cdot s^{-2}}$ : le critère est respecté, de justesse.\n:::\n\n## Question 3 : Rayon minimal à 320 km/h\n\n::: resultat\n$v = \\dfrac{320}{3{,}6} \\approx 88{,}9\\ \\mathrm{m\\cdot s^{-1}}$ et $a \\le 1$ impose\n$$R \\ge \\frac{v^2}{a_{\\max}} = \\frac{88{,}9^2}{1} \\approx 7{,}9 \\times 10^{3}\\ \\mathrm{m}$$\nsoit environ $7{,}9\\ \\mathrm{km}$.\n:::\n\n## Question 4 : Le rond-point\n\n::: resultat\n$v = \\dfrac{30}{3{,}6} \\approx 8{,}33\\ \\mathrm{m\\cdot s^{-1}}$ et $a = \\dfrac{8{,}33^2}{15} \\approx 4{,}6\\ \\mathrm{m\\cdot s^{-2}}$. Le rayon est environ $470$ fois plus petit : même si $v^2$ est $100$ fois plus petit, le rapport $\\dfrac{v^2}{R}$ est plus grand.\n:::\n\n## Question 5 : Vitesse doublée\n\n::: resultat\n$a = \\dfrac{v^2}{R}$ est proportionnelle au carré de la vitesse : elle serait multipliée par $4$.\n:::\n\n::: retenir\nLes lignes à grande vitesse ont des courbes de très grand rayon : c’est la condition pour garder $\\dfrac{v^2}{R}$ petit à grande vitesse.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Vers le centre de la courbe ; $a \\approx 0{,}99\\ \\mathrm{m\\cdot s^{-2}}$.\n2. Oui, de justesse.\n3. $R \\approx 7{,}9\\ \\mathrm{km}$.\n4. $a \\approx 4{,}6\\ \\mathrm{m\\cdot s^{-2}}$ : rayon bien plus petit.\n5. Par $4$.",
+   "titre": "Type bac - Le TGV dans les courbes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Pour le confort des voyageurs, l’accélération ressentie dans un train ne doit pas dépasser environ $1\\ \\mathrm{m\\cdot s^{-2}}$ en courbe (on néglige ici l’inclinaison de la voie).\n\n**Document 2.** Une ligne à grande vitesse comporte une courbe de rayon $R = 7{,}0\\ \\mathrm{km}$, parcourue à $300\\ \\mathrm{km\\cdot h^{-1}}$.\n\n**Document 3.** Dans un rond-point de rayon $15\\ \\mathrm{m}$, une voiture roule à $30\\ \\mathrm{km\\cdot h^{-1}}$.\n\n1. Dans la courbe, le TGV a un mouvement circulaire uniforme. Caractériser son vecteur accélération (direction, sens, valeur).\n2. Le critère de confort est-il respecté ?\n3. Quel rayon minimal faut-il prévoir pour rouler à $320\\ \\mathrm{km\\cdot h^{-1}}$ avec la même limite ?\n4. Calculer l’accélération de la voiture dans le rond-point. Pourquoi est-elle bien plus grande que celle du TGV, alors que la voiture va dix fois moins vite ?\n5. Si le TGV doublait sa vitesse dans la même courbe, par combien son accélération serait-elle multipliée ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1836,
+   "proprietaire": 445,
+   "position": 1,
+   "image": "cours_images/v1_n444_co445_1_c_chrono.png",
+   "legende": null,
+   "alt_text": "Chronophotographie d'un objet lancé, positions M0 à M6 sur une parabole ; vecteurs vitesse v2 et v4 tangents à la trajectoire ; au point M3, le vecteur différence v4 moins v2 est vertical vers le bas, comme l'accélération",
+   "title_text": "",
+   "width": 326,
+   "height": 246
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1837,
+   "proprietaire": 445,
+   "position": 2,
+   "image": "cours_images/v1_n444_co445_2_c_vt.png",
+   "legende": null,
+   "alt_text": "Graphique de la vitesse en fonction du temps : droite horizontale pour un mouvement uniforme, droite croissante pour un mouvement uniformément accéléré",
+   "title_text": "",
+   "width": 420,
+   "height": 262
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1838,
+   "proprietaire": 445,
+   "position": 3,
+   "image": "cours_images/v1_n444_co445_3_c_frenet.png",
+   "legende": null,
+   "alt_text": "Repère de Frenet en un point M d'un cercle de centre O : vecteur u_t tangent dans le sens du mouvement, vecteur u_n vers le centre ; la vitesse est tangente ; l'accélération a une composante tangentielle dv/dt et une composante normale v²/R",
+   "title_text": "",
+   "width": 388,
+   "height": 312
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1839,
+   "proprietaire": 445,
+   "position": 4,
+   "image": "cours_images/v1_n444_co445_4_c_python.png",
+   "legende": null,
+   "alt_text": "Graphique produit par le programme : points régulièrement espacés sur un cercle, et en chacun une flèche d'accélération dirigée vers le centre, toutes de même longueur",
+   "title_text": "",
+   "width": 364,
+   "height": 329
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 640,
+   "proprietaire": 383,
+   "position": 1,
+   "image": "synthesis_images/v1_n444_fi383_1_c_frenet.png",
+   "legende": null,
+   "alt_text": "Repère de Frenet : u_t tangent, u_n vers le centre ; vitesse tangente ; accélération avec une composante tangentielle et une composante normale",
+   "title_text": "",
+   "width": 388,
+   "height": 312
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6627,
+   "proprietaire": 5959,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5959_1_ex3_cor.png",
+   "legende": null,
+   "alt_text": "Vue de dessus de la trajectoire circulaire : en un point M, la vitesse est tangente au cercle et l'accélération est dirigée vers le centre O",
+   "title_text": "",
+   "width": 395,
+   "height": 300
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6625,
+   "proprietaire": 5958,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5958_1_ex2_chronos.png",
+   "legende": null,
+   "alt_text": "Trois enregistrements de mobiles allant vers la droite : A, points également espacés ; B, écarts de plus en plus grands ; C, écarts de plus en plus petits",
+   "title_text": "",
+   "width": 288,
+   "height": 181
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6626,
+   "proprietaire": 5958,
+   "position": 2,
+   "image": "exercice_images/v1_n444_ex5958_2_ex2_cor.png",
+   "legende": null,
+   "alt_text": "Mêmes enregistrements avec l'accélération : nulle pour A, vers la droite pour B, vers la gauche pour C",
+   "title_text": "",
+   "width": 310,
+   "height": 181
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6628,
+   "proprietaire": 5960,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5960_1_ex4_vt.png",
+   "legende": null,
+   "alt_text": "Vitesse du sprinteur en fonction du temps : elle augmente linéairement de 0 à 10 m/s entre 0 et 4 s, puis reste égale à 10 m/s jusqu'à 12 s",
+   "title_text": "",
+   "width": 398,
+   "height": 256
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6629,
+   "proprietaire": 5960,
+   "position": 2,
+   "image": "exercice_images/v1_n444_ex5960_2_ex4_vt_cor.png",
+   "legende": null,
+   "alt_text": "Même graphique : la pente de la première phase vaut 2,5 m/s² et l'aire du triangle sous la courbe, 20 m, est la distance parcourue",
+   "title_text": "",
+   "width": 398,
+   "height": 256
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6630,
+   "proprietaire": 5962,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5962_1_ex6_chute.png",
+   "legende": null,
+   "alt_text": "Positions successives 0 à 6 d'une bille en chute verticale, de plus en plus espacées, face à une règle graduée de 0 à 0,30 m",
+   "title_text": "",
+   "width": 200,
+   "height": 322
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6632,
+   "proprietaire": 5965,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5965_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Repère de Frenet pendant le démarrage de la centrifugeuse : l'accélération a une petite composante tangentielle et une grande composante normale, elle n'est pas exactement dirigée vers le centre",
+   "title_text": "",
+   "width": 396,
+   "height": 296
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6633,
+   "proprietaire": 5966,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5966_1_ex10_boucle.png",
+   "legende": null,
+   "alt_text": "Boucle circulaire verticale de rayon R et de centre O ; point bas B où la vitesse vaut 20 m/s, point haut H où elle vaut 12 m/s",
+   "title_text": "",
+   "width": 324,
+   "height": 332
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6634,
+   "proprietaire": 5966,
+   "position": 2,
+   "image": "exercice_images/v1_n444_ex5966_2_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Même boucle : en B l'accélération est verticale vers le haut (vers O), en H elle est verticale vers le bas (vers O), plus courte",
+   "title_text": "",
+   "width": 324,
+   "height": 332
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6631,
+   "proprietaire": 5964,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5964_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Positions du ballon sur sa trajectoire et vecteurs accélération : tous verticaux, vers le bas, de même longueur",
+   "title_text": "",
+   "width": 340,
+   "height": 315
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6635,
+   "proprietaire": 5967,
+   "position": 1,
+   "image": "exercice_images/v1_n444_ex5967_1_ex11_vt.png",
+   "legende": null,
+   "alt_text": "Vitesse du scooter en fonction du temps : les cinq points sont alignés sur une droite passant par l'origine, de pente 2,0 m/s²",
+   "title_text": "",
+   "width": 370,
+   "height": 266
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

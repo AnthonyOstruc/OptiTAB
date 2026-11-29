@@ -1,0 +1,97 @@
+Titre: Matrices
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : matrice d’une application linéaire, noyau, image et rang d’une matrice, systèmes linéaires, matrices de passage et changements de bases, matrices équivalentes et forme $J_r$, matrices semblables et trace. Programme de MPSI / MP2I ($\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$, dimension finie).
+:::
+
+## I. Le dictionnaire
+
+$E$ de base $\mathcal{B} = (e_1, \dots, e_p)$, $F$ de base $\mathcal{C} = (f_1, \dots, f_n)$, $u \in \mathcal{L}(E, F)$.
+
+1. $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u) \in \mathcal{M}_{n,p}(\mathbb{K})$ : **colonne $j$ = coordonnées de $u(e_j)$ dans $\mathcal{C}$** ; $n$ lignes (arrivée), $p$ colonnes (départ).
+2. Coordonnées de l’image : $Y = AX$.
+3. $u \mapsto \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ est un isomorphisme de $\mathcal{L}(E, F)$ sur $\mathcal{M}_{n,p}(\mathbb{K})$ : $\dim \mathcal{L}(E, F) = np$.
+4. Composée : $\operatorname{Mat}(v \circ u) = \operatorname{Mat}(v)\operatorname{Mat}(u)$, avec la **même base au milieu**.
+5. $\mathcal{L}(E) \simeq \mathcal{M}_n(\mathbb{K})$ comme anneaux : $u^k \leftrightarrow A^k$ ; projecteur $\iff A^2 = A$ ; symétrie $\iff A^2 = I_n$.
+6. $u$ isomorphisme $\iff$ $A$ inversible, et $\operatorname{Mat}(u^{-1}) = A^{-1}$.
+
+[IMAGE_1]
+
+## II. Noyau, image, rang d’une matrice
+
+Application canoniquement associée : $u_A : X \mapsto AX$, de $\mathbb{K}^p$ dans $\mathbb{K}^n$.
+
+1. **Les colonnes engendrent l’image** ; **les lignes donnent les équations du noyau** ; un vecteur du noyau = une relation entre colonnes.
+2. Théorème du rang : $p = \dim \operatorname{Ker} A + \operatorname{rg} A$ ; et $\operatorname{rg} u = \operatorname{rg} \operatorname{Mat}(u)$ dans toutes bases.
+3. $A \in \mathcal{M}_n(\mathbb{K})$ est inversible si et seulement si $\operatorname{Ker} A = \{0\}$, si et seulement si $\operatorname{rg} A = n$, si et seulement si ses colonnes (ou ses lignes) sont libres.
+4. $AB = I_n$ **ou** $BA = I_n$ suffit (matrices carrées) pour avoir $B = A^{-1}$.
+5. Triangulaire inversible $\iff$ coefficients diagonaux tous non nuls.
+
+::: formule Systèmes $AX = B$ ($A$ de taille $n \times p$, de rang $r$)
+$$\dim \operatorname{Ker} A = p - r$$
+Compatible si et seulement si $B \in \operatorname{Im} A$ ; solutions : $X_0 + \operatorname{Ker} A$.
+
+$A$ carrée inversible : système de Cramer, $X = A^{-1}B$.
+:::
+
+## III. Changements de bases
+
+| Objet | Formule |
+|---|---|
+| Matrice de passage | $P = P_{\mathcal{B} \to \mathcal{B}'}$ : colonnes = $\mathcal{B}'$ lue dans $\mathcal{B}$ |
+| Vecteur | $X = PX'$ (anciennes = $P$ × nouvelles) |
+| $u \in \mathcal{L}(E, F)$ | $A' = Q^{-1}AP$ |
+| $u \in \mathcal{L}(E)$ | $A' = P^{-1}AP$ |
+
+$P_{\mathcal{B} \to \mathcal{B}'} = \operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_E)$ ; son inverse est $P_{\mathcal{B}' \to \mathcal{B}}$ ; toute matrice inversible est une matrice de passage.
+
+[IMAGE_2]
+
+**Base simple** : chercher des vecteurs fixes, du noyau, ou tels que $u(x) = \lambda x$ (résoudre $(A - \lambda I_n)X = 0$) ; dans une telle base, la matrice se lit colonne par colonne.
+
+## IV. Matrices équivalentes et rang
+
+::: formule Forme normale
+$$A = QJ_rP$$
+avec $Q$, $P$ inversibles, si et seulement si $\operatorname{rg} A = r$.
+
+Deux matrices de même taille sont équivalentes si et seulement si elles ont le même rang.
+:::
+
+[IMAGE_3]
+
+1. $\operatorname{rg} A^\top = \operatorname{rg} A$ : rang des lignes = rang des colonnes.
+2. Matrice extraite : rang $\le \operatorname{rg} A$ ; $\operatorname{rg} A$ = plus grande taille d’une matrice carrée **inversible** extraite.
+3. Opérations sur les **lignes** : conservent le **noyau** ; sur les **colonnes** : conservent l’**image** ; toutes conservent le **rang**.
+4. Rang = nombre de pivots d’une matrice échelonnée obtenue par opérations sur les lignes.
+
+## V. Matrices semblables et trace
+
+1. $B = P^{-1}AP$ $\iff$ $A$ et $B$ représentent le **même endomorphisme** dans deux bases.
+2. Semblables $\Rightarrow$ équivalentes ; la réciproque est fausse ($I_n$ n’est semblable qu’à elle-même).
+3. Invariants : rang, trace, $\operatorname{rg}(A - \lambda I_n)$, $\operatorname{rg}(A^k)$, inversibilité.
+
+::: formule Trace
+$$\operatorname{tr}(AB) = \operatorname{tr}(BA)$$
+donc $\operatorname{tr}\big(P^{-1}AP\big) = \operatorname{tr}(A)$, et $\operatorname{tr}(u)$ est la trace de sa matrice dans n’importe quelle base.
+
+Projecteur : $\operatorname{tr}(p) = \operatorname{rg}(p)$ ; symétrie : $\operatorname{tr}(s) = \dim F - \dim G$.
+:::
+
+[IMAGE_4]
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Écrire les coordonnées de $u(e_j)$ en **ligne** au lieu de les écrire en colonne.
+2. Écrire $X' = PX$ : c’est $X = PX'$ ; la matrice de passage donne les **anciennes** coordonnées.
+3. Écrire $A' = PAP^{-1}$ : c’est $A' = P^{-1}AP$ (contrôle : $AP = PA'$).
+4. Composer avec des bases différentes au milieu, ou inverser l’ordre : $v \circ u$ a pour matrice $\operatorname{Mat}(v)\operatorname{Mat}(u)$.
+5. Lire le noyau après des opérations sur les colonnes, ou l’image après des opérations sur les lignes.
+6. Croire que $\operatorname{tr}(AB) = \operatorname{tr} A \times \operatorname{tr} B$, ou que même trace et même rang suffisent pour être semblables.
+:::
+
+::: remarque Réflexe
+Une matrice à écrire ? Les images de la base de départ, en colonnes. Un rang ? Pivot, matrice extraite ou relation entre lignes. Une base simple ? Vecteurs fixes, noyau, $u(x) = \lambda x$. Semblables ? Construire la base ; sinon, un invariant qui diffère. Une dimension d’image d’un projecteur ? Sa trace.
+:::

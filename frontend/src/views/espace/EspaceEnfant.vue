@@ -1,6 +1,6 @@
 <template>
-  <EspaceLayout :title="enfant ? enfant.first_name : 'Suivi'" :parent="true" :back="{ to: ESPACE_ROUTES.accueil, label: 'Retour à l’espace parent' }">
-    <router-link :to="ESPACE_ROUTES.accueil" class="es-link ee-back">
+  <EspaceLayout :title="enfant ? enfant.first_name : 'Suivi'" parent :back="retour">
+    <router-link :to="retour.to" class="es-link ee-back">
       <ChevronLeftIcon aria-hidden="true" />
       Espace parent
     </router-link>
@@ -31,6 +31,9 @@
         </p>
       </header>
 
+      <!-- L'élève n'a pas d'abonnement → l'offrir en un clic -->
+      <OffrirAbonnement v-if="enfant.has_access === false" :enfant="enfant" class="ee-offrir" />
+
       <div class="ee-grid">
         <section class="es-card ee-card ee-week" aria-labelledby="ee-week">
           <h2 id="ee-week" class="ee-title">Cette semaine</h2>
@@ -59,6 +62,7 @@
             <h2 id="ee-chap" class="ee-title">Progression par chapitre</h2>
             <span class="ee-muted">{{ chapitresTravailles.length }} / {{ chapitres.length }} chapitres commencés</span>
           </div>
+
           <ul v-if="chapitresTravailles.length" class="ee-chaps">
             <li v-for="c in chapitresTravailles" :key="c.id">
               <span class="es-theme-ico es-theme-ico--sm" :style="c.visuel.style"><component :is="c.visuel.icone" aria-hidden="true" /></span>
@@ -158,6 +162,7 @@ import EspaceLayout from '@/components/espace/EspaceLayout.vue'
 import ProgressRing from '@/components/espace/ProgressRing.vue'
 import WeekBars from '@/components/espace/WeekBars.vue'
 import QuizNotes from '@/components/espace/QuizNotes.vue'
+import OffrirAbonnement from '@/components/espace/OffrirAbonnement.vue'
 import Modal from '@/components/common/Modal.vue'
 import { getChildOverview, getChildProgression } from '@/api/progression'
 import { removeChild } from '@/api/users'
@@ -167,6 +172,7 @@ import { indexThemes, visuelTheme } from '@/utils/espaceTheme'
 
 const route = useRoute()
 const router = useRouter()
+const retour = { to: ESPACE_ROUTES.accueil, label: 'Retour à l’espace parent' }
 
 const loading = ref(true)
 const enfant = ref(null)
@@ -226,7 +232,7 @@ async function retirer() {
   }
 }
 
-onMounted(async () => {
+async function charger() {
   const id = route.params.childId
   const [ov, prog] = await Promise.allSettled([getChildOverview(id), getChildProgression(id)])
   const data = ov.status === 'fulfilled' ? ov.value?.data?.data : null
@@ -236,7 +242,12 @@ onMounted(async () => {
     trend.value = data.weekly_trend || []
     activites.value = data.last_activities || []
   }
-  progression.value = prog.status === 'fulfilled' ? prog.value?.data?.data : null
+  if (prog.status === 'fulfilled') progression.value = prog.value?.data?.data
+  else if (loading.value) progression.value = null
+}
+
+onMounted(async () => {
+  await charger()
   loading.value = false
 })
 </script>
@@ -397,6 +408,10 @@ onMounted(async () => {
 
 .ee-review {
   color: var(--es-orange-700);
+}
+
+.ee-offrir {
+  margin-bottom: 20px;
 }
 
 .ee-chaps,

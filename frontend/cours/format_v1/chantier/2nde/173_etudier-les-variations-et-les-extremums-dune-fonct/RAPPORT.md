@@ -105,3 +105,15 @@
 
 ### Remarque pour l'orchestrateur
 - Ré-exporter `meta.json` (les Id 3746 et 3747 créés à l'import du 29/10 n'y figurent pas) avant l'import, sinon `verifier_notion.py` les signale comme inconnus.
+
+## Reprise des schémas — 17/11 15 h 41
+1 schéma au cours (partie IV) : courbe de 1/x avec (−1 ; −1) et (1 ; 1), la fonction inverse n'est pas décroissante sur la réunion. Partie V (Python) : pas de schéma utile
+
+## Passe finale — 18/11 11 h 20
+Tous les calculs refaits (tableaux de variations, extremums, démonstrations de monotonie, balayage Python) : aucun résultat faux. 5 erreurs fréquentes ajoutées, 2 erreurs écrites comme des inégalités fausses réécrites en mots (2020, 2023), 9 étapes ajoutées. Figure 2022 : graduation −2 barrée par la parabole, retirée. 23 figures relues.
+
+## 26/11 — Programme de Seconde 2026 (14 h 46 → 15 h 01)
+- Cours (14 100 car.) : objectifs mis à jour ; « Fonction valeur absolue » (variations, démonstration par les fonctions affines) ; racine carrée passée en approfondissement (rien supprimé) ; « Approcher un maximum par dichotomie » (programme Python exécuté et vérifié, 9 passages) ; nouvelles parties « VI. Problèmes d’optimisation » (produit maximal x(12 − x)), « VII. Longueur approchée d’une courbe » (segments, Pythagore, programme vérifié), « VIII. Méthodes et erreurs fréquentes » ; renvoi à la fiche ajouté. 2 figures (cours_optim, cours_longueur). Fiche : valeur absolue, partie IV « Optimisation et algorithmes », 5 erreurs classiques.
+- 15 exercices existants : une erreur fréquente à chaque question (60 ajoutées, 4 réécrites, 5 déplacées), « À retenir » partout, 3 étapes manquantes ajoutées ; schéma ajouté au corrigé de 3747 ; tableau de suivi de 2024 ramené à 3 colonnes ; 2015 titré « Approfondissement ».
+- 4 nouveaux : 7194 (problème : optimiser un bénéfice, maximum démontré, tableau de variations, zone de rentabilité), 7193 (Python : dichotomie et longueur approchée d’une courbe), 7192 (QCM d’automatismes sur un tableau de variations), 7195 (DS : forme canonique, démonstration des variations, inéquation).
+- verif_variations.py (ancien verif_173, lecture du programme 2024 rendue indépendante de l’ordre) + verif_ajouts_20261126.py (55 contrôles) ; verif_173 2 972 contrôles ; pédagogie conforme ; MathJax 2 416 formules 0 erreur ; aperçu téléphone propre ; base relue.

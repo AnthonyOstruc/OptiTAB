@@ -1,0 +1,2012 @@
+=== Approfondissement - Endomorphismes de rang 1 : une forme linéaire, un vecteur et un projecteur caché
+Id: 5726
+Difficulté: hard
+Image: v1_n469_ex5726_1_n9_rang1.png
+
+Énoncé: <!-- optitab:1 -->
+Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n \ge 2$ et $u \in \mathcal{L}(E)$ de rang $1$.
+
+1. Structure de $u$.
+   - a) Montrer qu’il existe un vecteur $a \ne 0$ et une forme linéaire $\varphi$ non nulle tels que $u(x) = \varphi(x)\,a$ pour tout $x \in E$.
+   - b) Montrer que $\operatorname{Ker} u = \operatorname{Ker}\varphi$ est un hyperplan.
+   - c) On suppose aussi $u(x) = \psi(x)\,b$ pour tout $x$, avec $b \in E$ et $\psi$ une forme linéaire. Montrer qu’il existe $\mu \ne 0$ tel que $b = \mu a$ et $\psi = \dfrac{1}{\mu}\varphi$.
+2. Montrer que $u \circ u = \varphi(a)\,u$.
+3. On suppose $\varphi(a) \ne 0$. Montrer que $p = \dfrac{1}{\varphi(a)}u$ est un projecteur, dont on précisera l’image et le noyau. A-t-on $E = \operatorname{Ker} u \oplus \operatorname{Im} u$ ?
+4. On suppose $\varphi(a) = 0$. Montrer que $u \circ u = 0$ et que $\operatorname{Im} u \subset \operatorname{Ker} u$. A-t-on $E = \operatorname{Ker} u \oplus \operatorname{Im} u$ ?
+5. Montrer que $\mathrm{id}_E + u$ est inversible si et seulement si $\varphi(a) \ne -1$, et que dans ce cas
+   $$(\mathrm{id}_E + u)^{-1} = \mathrm{id}_E - \frac{1}{1 + \varphi(a)}\,u.$$
+6. Application dans $\mathbb{R}^3$ : on pose $\varphi(x, y, z) = 2x - y + z$, puis $u(v) = \varphi(v)\,(1, 0, 1)$ et $w(v) = \varphi(v)\,(1, 1, -1)$. Pour chacun de ces deux endomorphismes, dire laquelle des questions 3 et 4 s’applique, et donner l’inverse de $\mathrm{id} + u$ et de $\mathrm{id} + w$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Un vecteur et une forme linéaire
+
+::: methode
+$\operatorname{Im} u$ est une droite $\operatorname{Vect}(a)$ : chaque $u(x)$ est un multiple de $a$, et le coefficient dépend linéairement de $x$, par unicité des coordonnées dans la base $(a)$ de cette droite.
+:::
+
+::: etape a) Construction de $\varphi$
+Comme $\operatorname{rg}(u) = 1$, $\operatorname{Im} u = \operatorname{Vect}(a)$ avec $a \ne 0$. Pour tout $x$, $u(x) \in \operatorname{Vect}(a)$ : il existe un **unique** scalaire, noté $\varphi(x)$, tel que $u(x) = \varphi(x)\,a$. Pour la linéarité :
+$$
+\begin{aligned}
+\varphi(\lambda x + y)\,a &= u(\lambda x + y) \\
+&= \lambda u(x) + u(y) \\
+&= \big(\lambda\varphi(x) + \varphi(y)\big)\,a,
+\end{aligned}
+$$
+et l’unicité du coefficient donne $\varphi(\lambda x + y) = \lambda\varphi(x) + \varphi(y)$. Enfin $\varphi \ne 0$, sinon $u = 0$.
+:::
+
+::: etape b) Le noyau
+Comme $a \ne 0$, $u(x) = \varphi(x)\,a = 0$ équivaut à $\varphi(x) = 0$ : $\operatorname{Ker} u = \operatorname{Ker}\varphi$, noyau d’une forme linéaire non nulle, c’est-à-dire un hyperplan. Le théorème du rang confirme : $\dim \operatorname{Ker} u = n - 1$.
+:::
+
+::: etape c) Unicité de l’écriture
+$u \ne 0$, donc $b \ne 0$, et $\operatorname{Im} u = \operatorname{Vect}(b) = \operatorname{Vect}(a)$ : il existe $\mu \ne 0$ tel que $b = \mu a$. Alors $\varphi(x)\,a = \psi(x)\,\mu a$ pour tout $x$, donc $\varphi = \mu\psi$, c’est-à-dire $\psi = \dfrac{1}{\mu}\varphi$.
+:::
+
+::: resultat
+$u(x) = \varphi(x)\,a$, avec $a \ne 0$ et $\varphi$ forme linéaire non nulle ; $\operatorname{Ker} u = \operatorname{Ker}\varphi$ est un hyperplan ; le couple $(a, \varphi)$ est unique, à un facteur $\mu$ près.
+:::
+
+::: retenir
+Un endomorphisme de rang $1$, c’est « une forme linéaire fois un vecteur » : $\varphi$ décrit le noyau (un hyperplan), $a$ décrit l’image (une droite). La question c) retrouve la comparaison de deux équations d’un même hyperplan.
+:::
+
+## Question 2 : Le carré de $u$
+
+::: methode
+On applique $u$ à $u(x) = \varphi(x)\,a$, en sortant le scalaire $\varphi(x)$ par linéarité.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+u\big(u(x)\big) &= u\big(\varphi(x)\,a\big) \\
+&= \varphi(x)\,u(a) \\
+&= \varphi(x)\,\varphi(a)\,a \\
+&= \varphi(a)\,u(x).
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u \circ u = \varphi(a)\,u$ : tout dépend du seul scalaire $\varphi(a)$.
+:::
+
+## Question 3 : Le cas $\varphi(a) \ne 0$
+
+::: methode
+La relation $u^2 = \varphi(a)\,u$ dit qu’après division par $\varphi(a)$, on obtient un endomorphisme égal à son carré : c’est la caractérisation des projecteurs.
+:::
+
+::: etape $p$ est un projecteur
+$$p \circ p = \frac{u \circ u}{\varphi(a)^2} = \frac{\varphi(a)\,u}{\varphi(a)^2} = p.$$
+Son image est $\operatorname{Im} u = \operatorname{Vect}(a)$ et son noyau est $\operatorname{Ker} u = \operatorname{Ker}\varphi$.
+:::
+
+::: etape Noyau et image supplémentaires
+Pour un projecteur, $E = \operatorname{Ker} p \oplus \operatorname{Im} p$ ; ce sont ceux de $u$. On le voit aussi directement : $a \notin \operatorname{Ker}\varphi$, car $\varphi(a) \ne 0$, et une droite non contenue dans un hyperplan en est un supplémentaire.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$p = \dfrac{1}{\varphi(a)}u$ est le projecteur sur la droite $\operatorname{Vect}(a)$ parallèlement à l’hyperplan $\operatorname{Ker}\varphi$, et $E = \operatorname{Ker} u \oplus \operatorname{Im} u$ : $u$ est, au facteur $\varphi(a)$ près, une projection.
+:::
+
+## Question 4 : Le cas $\varphi(a) = 0$
+
+::: methode
+La relation de la question 2 donne directement $u^2 = 0$ ; il reste à la traduire en une inclusion entre l’image et le noyau.
+:::
+
+::: etape $u^2 = 0$ et inclusion
+$u \circ u = 0 \times u = 0$. Et $\varphi(a) = 0$ signifie $a \in \operatorname{Ker}\varphi = \operatorname{Ker} u$, donc $\operatorname{Im} u = \operatorname{Vect}(a) \subset \operatorname{Ker} u$.
+:::
+
+::: etape Pas de somme directe
+$\operatorname{Ker} u \cap \operatorname{Im} u$ est égal à $\operatorname{Im} u = \operatorname{Vect}(a)$, qui n’est pas réduit à $\{0\}$ : la somme n’est pas directe, bien que $\dim \operatorname{Ker} u + \dim \operatorname{Im} u = n$.
+:::
+
+::: resultat
+$u^2 = 0$ et $\operatorname{Im} u \subset \operatorname{Ker} u$ ; on n’a pas $E = \operatorname{Ker} u \oplus \operatorname{Im} u$.
+:::
+
+::: attention
+Le théorème du rang ($n = (n - 1) + 1$) ne donne aucune somme directe : ici, la droite image est **contenue** dans l’hyperplan noyau.
+:::
+
+## Question 5 : Inversibilité de $\mathrm{id}_E + u$
+
+::: methode
+Si $\varphi(a) = -1$, on exhibe un vecteur non nul du noyau. Sinon, on vérifie que le candidat est un inverse **d’un seul côté** : en dimension finie, cela suffit.
+:::
+
+::: etape Le cas $\varphi(a) = -1$
+$(\mathrm{id}_E + u)(a) = a + \varphi(a)\,a = 0$, avec $a \ne 0$ : $\mathrm{id}_E + u$ n’est pas injectif, donc pas inversible.
+:::
+
+::: etape Le cas $\varphi(a) \ne -1$
+Posons $c = \dfrac{1}{1 + \varphi(a)}$ et $g = \mathrm{id}_E - c\,u$. Par bilinéarité de la composition, puis avec $u^2 = \varphi(a)\,u$ :
+$$
+\begin{aligned}
+&(\mathrm{id}_E + u) \circ g \\
+&= \mathrm{id}_E + u - c\,u - c\,u^2 \\
+&= \mathrm{id}_E + u - c\big(1 + \varphi(a)\big)u \\
+&= \mathrm{id}_E.
+\end{aligned}
+$$
+En dimension finie, un endomorphisme inversible à droite est inversible, d’inverse $g$.
+:::
+
+::: resultat
+$\mathrm{id}_E + u \in \mathrm{GL}(E) \iff \varphi(a) \ne -1$, et alors $(\mathrm{id}_E + u)^{-1} = \mathrm{id}_E - \dfrac{1}{1 + \varphi(a)}\,u$.
+:::
+
+## Question 6 : Deux exemples dans $\mathbb{R}^3$
+
+::: methode
+On calcule le scalaire $\varphi(a)$ dans chaque cas : il décide de tout.
+:::
+
+::: etape L’endomorphisme $u$
+$a = (1, 0, 1)$ et $\varphi(a) = 2 - 0 + 1 = 3 \ne 0$ : $\dfrac{1}{3}u$ est le projecteur sur $\operatorname{Vect}\big((1, 0, 1)\big)$ parallèlement au plan $2x - y + z = 0$. Comme $\varphi(a) \ne -1$ :
+$$(\mathrm{id} + u)^{-1} = \mathrm{id} - \frac{1}{4}u.$$
+:::
+
+::: etape L’endomorphisme $w$
+$a = (1, 1, -1)$ et $\varphi(a) = 2 - 1 - 1 = 0$ : $w^2 = 0$, et la droite $\operatorname{Vect}\big((1, 1, -1)\big)$ est contenue dans le plan $2x - y + z = 0$. Comme $\varphi(a) = 0 \ne -1$ :
+$$(\mathrm{id} + w)^{-1} = \mathrm{id} - w.$$
+:::
+
+::: resultat
+$u$ relève de la question 3 ($u^2 = 3u$), $w$ de la question 4 ($w^2 = 0$) ; $(\mathrm{id} + u)^{-1} = \mathrm{id} - \dfrac{1}{4}u$ et $(\mathrm{id} + w)^{-1} = \mathrm{id} - w$.
+:::
+
+::: remarque
+Pour $w$, la formule se vérifie aussi directement : $(\mathrm{id} + w)(\mathrm{id} - w) = \mathrm{id} - w^2 = \mathrm{id}$, comme $(1 + x)(1 - x) = 1 - x^2$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u(x) = \varphi(x)\,a$ ($\operatorname{Im} u = \operatorname{Vect}(a)$, unicité du coefficient) ; $\operatorname{Ker} u = \operatorname{Ker}\varphi$, hyperplan ; $b = \mu a$ et $\psi = \dfrac{1}{\mu}\varphi$.
+2. $u \circ u = \varphi(a)\,u$.
+3. $p$ : projecteur sur $\operatorname{Vect}(a)$ parallèlement à $\operatorname{Ker}\varphi$ ; oui, $E = \operatorname{Ker} u \oplus \operatorname{Im} u$.
+4. $u^2 = 0$, $\operatorname{Im} u \subset \operatorname{Ker} u$ ; non.
+5. Inversible si et seulement si $\varphi(a) \ne -1$ ; inverse $\mathrm{id}_E - \dfrac{1}{1 + \varphi(a)}u$.
+6. $u^2 = 3u$, $(\mathrm{id} + u)^{-1} = \mathrm{id} - \dfrac{1}{4}u$ ; $w^2 = 0$, $(\mathrm{id} + w)^{-1} = \mathrm{id} - w$.
+
+===
+
+=== Approfondissement - Les endomorphismes qui commutent avec tous les autres
+Id: 5727
+Difficulté: hard
+Image: v1_n469_ex5727_1_n10_cisaillement.png,v1_n469_ex5727_2_n10_projecteur.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n \ge 1$. Une **homothétie** de $E$ est un endomorphisme de la forme $\lambda\,\mathrm{id}_E$, avec $\lambda \in \mathbb{K}$.
+
+1. Soit $u \in \mathcal{L}(E)$ tel que, pour tout $x \in E$, la famille $\big(x, u(x)\big)$ soit liée. Montrer que $u$ est une homothétie. On pourra, pour $x \ne 0$, écrire $u(x) = \lambda_x x$, puis comparer $\lambda_x$ et $\lambda_y$ en distinguant le cas où $(x, y)$ est libre.
+
+[IMAGE_1]
+
+2. Soient $p$ un projecteur de $E$ et $u \in \mathcal{L}(E)$. Montrer que $u \circ p = p \circ u$ si et seulement si $u(\operatorname{Im} p) \subset \operatorname{Im} p$ et $u(\operatorname{Ker} p) \subset \operatorname{Ker} p$.
+3. Soit $u \in \mathcal{L}(E)$ qui commute avec **tous** les endomorphismes de $E$. En utilisant, pour $x \ne 0$, un projecteur sur la droite $\operatorname{Vect}(x)$, montrer que $u$ est une homothétie. La réciproque est-elle vraie ?
+4. Montrer que la conclusion subsiste si l’on suppose seulement que $u$ commute avec tous les éléments de $\mathrm{GL}(E)$.
+5. Exemple : déterminer les endomorphismes de $\mathbb{R}^2$ qui commutent avec le projecteur $p(x, y) = (x, 0)$. Forment-ils un sous-espace vectoriel de $\mathcal{L}(\mathbb{R}^2)$ ? Quelle est sa dimension ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Un endomorphisme qui laisse stable chaque droite
+
+::: methode
+Pour chaque $x \ne 0$, la droite $\operatorname{Vect}(x)$ est envoyée dans elle-même : $u(x) = \lambda_x x$. Tout le travail consiste à montrer que $\lambda_x$ ne dépend pas de $x$, en testant $u$ sur une somme $x + y$ : la liberté de $(x, y)$ permet d’identifier les coefficients.
+:::
+
+::: etape Le coefficient $\lambda_x$
+Soit $x \ne 0$. La famille $\big(x, u(x)\big)$ est liée et $x \ne 0$ : $u(x)$ est colinéaire à $x$. Il existe donc un unique scalaire $\lambda_x$ tel que $u(x) = \lambda_x x$ (unique, car $x \ne 0$).
+:::
+
+::: etape Deux vecteurs non colinéaires
+Si $(x, y)$ est libre, alors $x + y \ne 0$ et, par linéarité,
+$$
+\begin{aligned}
+\lambda_{x+y}(x + y) &= u(x + y) \\
+&= \lambda_x x + \lambda_y y.
+\end{aligned}
+$$
+Comme $(x, y)$ est libre, on identifie les coefficients : $\lambda_{x+y} = \lambda_x$ et $\lambda_{x+y} = \lambda_y$, donc $\lambda_x = \lambda_y$.
+:::
+
+::: etape Deux vecteurs colinéaires
+Si $y = \mu x$ avec $\mu \ne 0$, alors $u(y) = \mu u(x) = \mu\lambda_x x = \lambda_x y$, donc $\lambda_y = \lambda_x$.
+:::
+
+::: etape Conclusion
+$\lambda_x$ prend la même valeur $\lambda$ pour tous les vecteurs non nuls. Donc $u(x) = \lambda x$ pour tout $x \ne 0$, et aussi pour $x = 0$ : $u = \lambda\,\mathrm{id}_E$.
+:::
+
+::: resultat
+Un endomorphisme qui envoie chaque vecteur sur un vecteur colinéaire est une homothétie.
+:::
+
+::: attention
+Le cas $(x, y)$ libre est indispensable : c’est lui qui relie les coefficients de deux droites différentes. Avec des vecteurs colinéaires seulement, on ne compare jamais deux droites.
+:::
+
+## Question 2 : Commuter avec un projecteur
+
+::: methode
+Les vecteurs de $\operatorname{Im} p$ sont ceux que $p$ fixe, ceux de $\operatorname{Ker} p$ ceux qu’il annule. Dans le sens réciproque, on décompose $x = p(x) + \big(x - p(x)\big)$ sur $\operatorname{Im} p \oplus \operatorname{Ker} p$.
+:::
+
+::: etape Sens direct
+Supposons $u \circ p = p \circ u$.
+- Si $y \in \operatorname{Im} p$, alors $p(y) = y$, donc $p\big(u(y)\big) = u\big(p(y)\big) = u(y)$ : $u(y)$ est fixe par $p$, il appartient à $\operatorname{Im} p$.
+- Si $y \in \operatorname{Ker} p$, alors $p\big(u(y)\big) = u\big(p(y)\big) = u(0) = 0$ : $u(y) \in \operatorname{Ker} p$.
+:::
+
+::: etape Sens réciproque
+Soit $x = y + z$, avec $y = p(x) \in \operatorname{Im} p$ et $z = x - p(x) \in \operatorname{Ker} p$. Alors $u(x) = u(y) + u(z)$, avec $u(y) \in \operatorname{Im} p$ et $u(z) \in \operatorname{Ker} p$ : c’est la décomposition de $u(x)$, donc
+$$p\big(u(x)\big) = u(y) = u\big(p(x)\big).$$
+:::
+
+::: resultat
+$u$ commute avec le projecteur $p$ si et seulement si $u$ laisse stables $\operatorname{Im} p$ et $\operatorname{Ker} p$.
+:::
+
+## Question 3 : Le centre de $\mathcal{L}(E)$
+
+::: methode
+D’après la question 1, il suffit de montrer que $u(x)$ est colinéaire à $x$ pour tout $x$. Un projecteur d’image $\operatorname{Vect}(x)$ fournit exactement cette information, grâce à la question 2.
+:::
+
+::: etape Un projecteur bien choisi
+Soit $x \ne 0$ et $D = \operatorname{Vect}(x)$. En dimension finie, $D$ possède un supplémentaire $H$ (un hyperplan) ; soit $p$ le projecteur sur $D$ parallèlement à $H$. Comme $u$ commute avec $p$, la question 2 donne $u(D) \subset D$ : $u(x)$ est colinéaire à $x$.
+:::
+
+[IMAGE_2]
+
+::: etape Conclusion
+La famille $\big(x, u(x)\big)$ est liée pour tout $x$ (pour $x = 0$, elle contient le vecteur nul) : $u$ est une homothétie. Réciproquement, $\lambda\,\mathrm{id}_E$ commute avec tout $v \in \mathcal{L}(E)$, car $v(\lambda x) = \lambda v(x)$ par linéarité.
+:::
+
+::: resultat
+Les endomorphismes qui commutent avec tous les endomorphismes de $E$ sont exactement les homothéties : le « centre » de l’anneau $\mathcal{L}(E)$ est la droite $\mathbb{K}\,\mathrm{id}_E$.
+:::
+
+## Question 4 : Commuter avec tous les automorphismes
+
+::: methode
+Un projecteur $p \ne \mathrm{id}_E$ n’est pas inversible, mais la symétrie associée $s = 2p - \mathrm{id}_E$ l’est, et commuter avec $s$ revient à commuter avec $p = \dfrac{1}{2}(s + \mathrm{id}_E)$.
+:::
+
+::: etape De la symétrie au projecteur
+Soit $p$ un projecteur et $s = 2p - \mathrm{id}_E$ : $s \circ s = \mathrm{id}_E$, donc $s \in \mathrm{GL}(E)$. Si $u \circ s = s \circ u$, la bilinéarité de la composition donne
+$$
+\begin{aligned}
+u \circ p &= \tfrac{1}{2}(u \circ s + u) \\
+&= \tfrac{1}{2}(s \circ u + u) = p \circ u.
+\end{aligned}
+$$
+:::
+
+::: etape Conclusion
+$u$ commute donc avec tous les projecteurs, en particulier avec ceux de la question 3 : le même raisonnement montre que $u$ est une homothétie.
+:::
+
+::: resultat
+Un endomorphisme qui commute avec tous les éléments de $\mathrm{GL}(E)$ est une homothétie.
+:::
+
+## Question 5 : Le commutant d’un projecteur du plan
+
+::: methode
+Notons $(e_1, e_2)$ la base canonique de $\mathbb{R}^2$. D’après la question 2, $u$ commute avec $p$ si et seulement si $u$ laisse stables $\operatorname{Im} p = \operatorname{Vect}(e_1)$ et $\operatorname{Ker} p = \operatorname{Vect}(e_2)$ ; on traduit ces deux conditions sur $u(e_1)$ et $u(e_2)$.
+:::
+
+::: etape Les endomorphismes cherchés
+$u(e_1) \in \operatorname{Vect}(e_1)$ et $u(e_2) \in \operatorname{Vect}(e_2)$ : $u(e_1) = \alpha e_1$ et $u(e_2) = \beta e_2$, c’est-à-dire
+$$u(x, y) = (\alpha x, \beta y).$$
+Réciproquement, $p\big(u(x, y)\big) = (\alpha x, 0) = u\big(p(x, y)\big)$.
+:::
+
+::: etape Structure
+Ces endomorphismes sont les $\alpha p + \beta(\mathrm{id} - p)$ : ils forment $\operatorname{Vect}(p, \mathrm{id} - p)$, et la famille $(p, \mathrm{id} - p)$ est libre (si $\alpha p + \beta(\mathrm{id} - p) = 0$, l’image de $e_1$ donne $\alpha = 0$, celle de $e_2$ donne $\beta = 0$).
+:::
+
+::: resultat
+Les endomorphismes qui commutent avec $p$ sont les $(x, y) \mapsto (\alpha x, \beta y)$ ; ils forment un sous-espace de dimension $2$ de $\mathcal{L}(\mathbb{R}^2)$, qui est de dimension $4$.
+:::
+
+::: retenir
+L’ensemble des endomorphismes qui commutent avec un endomorphisme $v$ donné est toujours un sous-espace de $\mathcal{L}(E)$ (par bilinéarité de la composition) ; il contient au moins les homothéties, et il est d’autant plus petit que $v$ est « général ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u(x) = \lambda_x x$ ; $\lambda_x = \lambda_y$ (cas libre par identification, cas colinéaire directement) ; $u = \lambda\,\mathrm{id}_E$.
+2. $u \circ p = p \circ u \iff u(\operatorname{Im} p) \subset \operatorname{Im} p$ et $u(\operatorname{Ker} p) \subset \operatorname{Ker} p$.
+3. Projecteur sur $\operatorname{Vect}(x)$ parallèlement à un hyperplan : $u(x) \in \operatorname{Vect}(x)$, donc $u$ est une homothétie ; réciproque vraie.
+4. $s = 2p - \mathrm{id}_E \in \mathrm{GL}(E)$ et $p = \dfrac{1}{2}(s + \mathrm{id}_E)$ : même conclusion.
+5. $u(x, y) = (\alpha x, \beta y)$ ; sous-espace $\operatorname{Vect}(p, \mathrm{id} - p)$, de dimension $2$.
+
+===
+
+=== Découverte - Familles libres et liées : un paramètre, des polynômes, des fonctions et le corps des scalaires
+Id: 5719
+Difficulté: easy
+Image: v1_n469_ex5719_1_n2_valabs.png,v1_n469_ex5719_2_n2_triangle.png,v1_n469_ex5719_3_n2_valabs_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+1. Dans $\mathbb{R}^3$, pour un réel $m$, on pose $u = (1, 1, m)$, $v = (1, m, 1)$ et $w = (m, 1, 1)$. Déterminer les valeurs de $m$ pour lesquelles la famille $(u, v, w)$ est libre. Pour les autres valeurs, donner une relation de liaison et décrire $\operatorname{Vect}(u, v, w)$.
+2. Montrer que $\big(X^2, (X - 1)^2, (X - 2)^2\big)$ est une base de $\mathbb{R}_2[X]$, et donner les coordonnées de $1$ et de $X$ dans cette base.
+3. Pour $k \in \{0, 1, 2\}$, on note $f_k : x \mapsto |x - k|$, définie sur $\mathbb{R}$.
+   - a) Montrer que la famille $(f_0, f_1, f_2)$ est libre dans $\mathbb{R}^{\mathbb{R}}$.
+   - b) La famille $(f_0, f_1, f_2, x \mapsto x, x \mapsto 1)$ est-elle libre ?
+   - c) On note $g_k$ la restriction de $f_k$ à $\left[3\,;+\infty\right[$. La famille $(g_0, g_1, g_2)$ est-elle libre dans $\mathcal{F}\big(\left[3\,;+\infty\right[, \mathbb{R}\big)$ ?
+
+[IMAGE_1]
+
+4. Dans $\mathbb{C}$, on pose $z_1 = 1 + \mathrm{i}$ et $z_2 = 1 - \mathrm{i}$. La famille $(z_1, z_2)$ est-elle libre quand on voit $\mathbb{C}$ comme un $\mathbb{C}$-espace vectoriel ? comme un $\mathbb{R}$-espace vectoriel ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une famille de $\mathbb{R}^3$ qui dépend de $m$
+
+::: methode
+La relation $au + bv + cw = 0$ est un système homogène d’inconnues $a$, $b$, $c$. Plutôt que de l’échelonner à l’aveugle, on exploite sa symétrie : on additionne les trois équations, puis on les soustrait deux à deux.
+:::
+
+::: etape Le système
+$au + bv + cw = 0$ s’écrit
+$$
+\begin{cases}
+a + b + mc = 0 & (L_1) \\
+a + mb + c = 0 & (L_2) \\
+ma + b + c = 0 & (L_3)
+\end{cases}
+$$
+:::
+
+::: etape Trois combinaisons
+- $L_1 + L_2 + L_3$ donne $(m + 2)(a + b + c) = 0$ ;
+- $L_1 - L_2$ donne $(1 - m)(b - c) = 0$ ;
+- $L_2 - L_3$ donne $(1 - m)(a - b) = 0$.
+:::
+
+::: etape Cas $m \ne 1$ et $m \ne -2$
+Les deux dernières égalités donnent $a = b = c$, puis la première $3(m + 2)a = 0$, donc $a = 0$. La seule solution est nulle : la famille est libre.
+:::
+
+::: etape Cas $m = 1$
+$u = v = w = (1, 1, 1)$ : la famille est liée, avec la relation $u - v = 0$, et $\operatorname{Vect}(u, v, w)$ est la droite $\operatorname{Vect}\big((1, 1, 1)\big)$.
+:::
+
+::: etape Cas $m = -2$
+$u = (1, 1, -2)$, $v = (1, -2, 1)$, $w = (-2, 1, 1)$, et $u + v + w = 0$ : la famille est liée. Les vecteurs $u$ et $v$ ne sont pas colinéaires, donc $\operatorname{Vect}(u, v, w) = \operatorname{Vect}(u, v)$ est un plan. La somme des coordonnées de $u$ et de $v$ est nulle : ce plan est contenu dans le plan $\Pi$ d’équation $x + y + z = 0$ ; deux plans dont l’un contient l’autre sont égaux.
+:::
+
+[IMAGE_2]
+
+::: resultat
+La famille est libre si et seulement si $m \notin \{1, -2\}$. Pour $m = 1$ : $u = v = w$ et $\operatorname{Vect}(u, v, w) = \operatorname{Vect}\big((1, 1, 1)\big)$. Pour $m = -2$ : $u + v + w = 0$ et $\operatorname{Vect}(u, v, w)$ est le plan $x + y + z = 0$.
+:::
+
+::: attention
+Pour $m = -2$, les trois vecteurs sont deux à deux non colinéaires, et pourtant la famille est liée : la liberté d’une famille de trois vecteurs ne se lit pas sur les paires.
+:::
+
+## Question 2 : Une base de $\mathbb{R}_2[X]$ à degrés égaux
+
+::: methode
+Les trois polynômes ont le même degré : le critère des degrés distincts ne s’applique pas. Mais $\dim \mathbb{R}_2[X] = 3$ : une famille de trois vecteurs y est une base dès qu’elle est **génératrice**. On exprime donc $1$ et $X$ à l’aide des trois polynômes ; ce calcul fournit en même temps les coordonnées demandées.
+:::
+
+::: etape Les coordonnées de $1$
+On cherche $a$, $b$, $c$ tels que $aX^2 + b(X - 1)^2 + c(X - 2)^2 = 1$. En identifiant les coefficients de $X^2$, de $X$ et de $1$ :
+$$
+\begin{cases}
+a + b + c = 0 \\
+-2b - 4c = 0 \\
+b + 4c = 1
+\end{cases}
+$$
+La deuxième équation donne $b = -2c$, la troisième $2c = 1$ : $c = \dfrac{1}{2}$, $b = -1$, puis $a = \dfrac{1}{2}$.
+:::
+
+::: etape Les coordonnées de $X$
+Avec le second membre $X$, le système devient $a + b + c = 0$, $-2b - 4c = 1$ et $b + 4c = 0$. Alors $b = -4c$, puis $4c = 1$ : $c = \dfrac{1}{4}$, $b = -1$, $a = \dfrac{3}{4}$.
+:::
+
+::: etape Conclusion
+$X^2$ est le premier vecteur de la famille, et $1$, $X$ en sont des combinaisons : le $\operatorname{Vect}$ de la famille contient $1$, $X$, $X^2$, donc $\mathbb{R}_2[X]$. C’est une famille génératrice de $3$ vecteurs dans un espace de dimension $3$ : une base.
+:::
+
+::: resultat
+$\big(X^2, (X - 1)^2, (X - 2)^2\big)$ est une base de $\mathbb{R}_2[X]$, et
+$$1 = \tfrac{1}{2}X^2 - (X - 1)^2 + \tfrac{1}{2}(X - 2)^2$$
+$$X = \tfrac{3}{4}X^2 - (X - 1)^2 + \tfrac{1}{4}(X - 2)^2$$
+Coordonnées : $\left(\dfrac{1}{2}, -1, \dfrac{1}{2}\right)$ et $\left(\dfrac{3}{4}, -1, \dfrac{1}{4}\right)$.
+:::
+
+::: retenir
+Quand on connaît la dimension, prouver « libre » **ou** « génératrice » suffit : on choisit la propriété dont la preuve donne en plus ce que l’énoncé demande. Contrôle rapide en $X = 0$ : $0 - 1 + \dfrac{1}{2} \times 4 = 1$.
+:::
+
+## Question 3 : Des fonctions avec des « coins »
+
+::: methode
+Pour des fonctions, on cherche une propriété qui distingue chacune des autres. Ici, $f_k$ n’est pas dérivable en $k$, alors que toutes les autres fonctions de la famille le sont en ce point.
+:::
+
+::: etape a) Par évaluation
+Supposons $af_0 + bf_1 + cf_2 = 0$. En évaluant en $0$, en $1$ et en $2$, on obtient $b + 2c = 0$, puis $a + c = 0$, et enfin $2a + b = 0$. Alors $c = -a$, puis $b = -2c = 2a$, et la dernière égalité donne $4a = 0$ : $a = b = c = 0$.
+:::
+
+::: etape b) Par la dérivabilité
+Supposons $af_0 + bf_1 + cf_2 + d\,x + e = 0$ pour tout réel $x$. Alors
+$$
+\begin{aligned}
+a|x| = &-b|x - 1| - c|x - 2| \\
+&- dx - e,
+\end{aligned}
+$$
+et le membre de droite est dérivable en $0$. Si $a \ne 0$, la fonction valeur absolue serait dérivable en $0$ : c’est faux. Donc $a = 0$ ; de même en $1$ et en $2$, $b = c = 0$. Il reste $dx + e = 0$ pour tout $x$ : en $x = 0$, $e = 0$, puis $d = 0$.
+:::
+
+::: etape c) Sur $\left[3\,;+\infty\right[$
+Pour $x \ge 3$, $x - k \ge 0$, donc $g_k(x) = x - k$. Alors
+$$
+\begin{aligned}
+&g_0(x) - 2g_1(x) + g_2(x) \\
+&= x - 2(x - 1) + (x - 2) = 0.
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+- a) $(f_0, f_1, f_2)$ est libre ;
+- b) la famille de cinq fonctions est libre ;
+- c) $(g_0, g_1, g_2)$ est liée : $g_0 - 2g_1 + g_2 = 0$.
+:::
+
+::: attention
+La liberté d’une famille de fonctions dépend de l’ensemble de définition : les « coins » qui rendent la famille libre sur $\mathbb{R}$ sont absents de $\left[3\,;+\infty\right[$, où les trois fonctions sont affines.
+:::
+
+## Question 4 : Le corps des scalaires
+
+::: methode
+La liberté dépend des scalaires autorisés : on cherche une relation à coefficients complexes, puis une relation à coefficients réels.
+:::
+
+::: etape Sur $\mathbb{C}$
+$-\mathrm{i}(1 + \mathrm{i}) = -\mathrm{i} - \mathrm{i}^2 = 1 - \mathrm{i}$ : $z_2 = -\mathrm{i}\,z_1$, ou encore $\mathrm{i}\,z_1 + z_2 = 0$. Les deux vecteurs sont colinéaires.
+:::
+
+::: etape Sur $\mathbb{R}$
+Si $a(1 + \mathrm{i}) + b(1 - \mathrm{i}) = 0$ avec $a$ et $b$ **réels**, alors $(a + b) + \mathrm{i}(a - b) = 0$ : la partie réelle et la partie imaginaire sont nulles, d’où $a + b = 0$ et $a - b = 0$, donc $a = b = 0$.
+:::
+
+::: resultat
+$(z_1, z_2)$ est liée sur $\mathbb{C}$ ($z_2 = -\mathrm{i}\,z_1$) et libre sur $\mathbb{R}$ ; comme $\dim_{\mathbb{R}} \mathbb{C} = 2$, c’est même une base de $\mathbb{C}$ vu comme $\mathbb{R}$-espace vectoriel.
+:::
+
+::: retenir
+Toujours préciser le corps : « libre » sans préciser les scalaires n’a pas de sens pour $\mathbb{C}$ ou $\mathbb{C}^n$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Libre si et seulement si $m \notin \{1, -2\}$ ; $m = 1$ : $u = v = w$, $\operatorname{Vect}$ = droite $\operatorname{Vect}\big((1, 1, 1)\big)$ ; $m = -2$ : $u + v + w = 0$, $\operatorname{Vect}$ = plan $x + y + z = 0$.
+2. Base ; coordonnées de $1$ : $\left(\dfrac{1}{2}, -1, \dfrac{1}{2}\right)$, de $X$ : $\left(\dfrac{3}{4}, -1, \dfrac{1}{4}\right)$.
+3. a) Libre ; b) libre (non-dérivabilité en $0$, $1$, $2$) ; c) liée : $g_0 - 2g_1 + g_2 = 0$.
+4. Liée sur $\mathbb{C}$ ($z_2 = -\mathrm{i}\,z_1$), libre sur $\mathbb{R}$.
+
+===
+
+=== Découverte - Noyau, image et rang : trois applications linéaires de natures différentes
+Id: 5721
+Difficulté: easy
+Image: v1_n469_ex5721_1_n4_decalages.png,v1_n469_ex5721_2_n4_noyau_image.png
+
+Énoncé: <!-- optitab:1 -->
+1. Soit $u : \mathbb{R}^3 \to \mathbb{R}^3$ définie par
+   $$
+   \begin{aligned}
+   u(x, y, z) = (&x + 2y + z, \\
+   &2x + y - z, \\
+   &x - y - 2z).
+   \end{aligned}
+   $$
+   - a) Justifier que $u$ est linéaire.
+   - b) Déterminer une base de $\operatorname{Ker} u$.
+   - c) Déterminer $\operatorname{Im} u$ (une base et une équation), puis vérifier le théorème du rang.
+   - d) A-t-on $\mathbb{R}^3 = \operatorname{Ker} u \oplus \operatorname{Im} u$ ?
+2. Soit $v : \mathbb{R}_3[X] \to \mathbb{R}_3[X]$ définie par $v(P) = XP' - P$.
+   - a) Montrer que $v$ est un endomorphisme de $\mathbb{R}_3[X]$, et calculer $v(X^k)$ pour $0 \le k \le 3$.
+   - b) Déterminer $\operatorname{Ker} v$ et $\operatorname{Im} v$.
+   - c) Résoudre dans $\mathbb{R}_3[X]$ les équations $v(P) = 2X^3 - 1$ et $v(P) = X$.
+3. Dans l’espace $\mathbb{R}^{\mathbb{N}}$ des suites réelles, on définit les **décalages** $\sigma$ et $\tau$ par
+   $$\sigma(u) = (u_1, u_2, u_3, \dots)$$
+   $$\tau(u) = (0, u_0, u_1, \dots)$$
+   c’est-à-dire $\sigma(u)_n = u_{n+1}$, puis $\tau(u)_0 = 0$ et $\tau(u)_n = u_{n-1}$ pour $n \ge 1$.
+   - a) Montrer que $\sigma$ et $\tau$ sont des endomorphismes de $\mathbb{R}^{\mathbb{N}}$ ; déterminer leurs noyaux et leurs images.
+   - b) Calculer $\sigma \circ \tau$ et $\tau \circ \sigma$. Commenter, en comparant avec la dimension finie.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une application de $\mathbb{R}^3$ dans lui-même
+
+::: methode
+Chaque coordonnée de $u(x, y, z)$ est une combinaison linéaire de $x$, $y$, $z$ : $u$ est linéaire. Le noyau est l’ensemble des solutions d’un système homogène ; l’image est engendrée par les images des vecteurs de la base canonique.
+:::
+
+::: etape a) Linéarité
+Avec $c_1 = (1, 2, 1)$, $c_2 = (2, 1, -1)$ et $c_3 = (1, -1, -2)$, on a $u(x, y, z) = xc_1 + yc_2 + zc_3$. Notons $w = (x, y, z)$ et $w' = (x', y', z')$. Si l’on remplace $w$ par $\lambda w + w'$, les coefficients de cette combinaison deviennent $\lambda x + x'$, $\lambda y + y'$ et $\lambda z + z'$, d’où $u(\lambda w + w') = \lambda u(w) + u(w')$.
+:::
+
+::: etape b) Le noyau
+On résout
+$$
+\begin{cases}
+x + 2y + z = 0 \\
+2x + y - z = 0 \\
+x - y - 2z = 0
+\end{cases}
+$$
+Les opérations $L_2 \leftarrow L_2 - 2L_1$ et $L_3 \leftarrow L_3 - L_1$ donnent deux fois $-3y - 3z = 0$, donc $y = -z$, puis $x = -2y - z = z$. Les solutions sont les $z(1, -1, 1)$, $z \in \mathbb{R}$.
+:::
+
+::: etape c) L’image
+$\operatorname{Im} u$ est engendrée par $u(e_1) = c_1$, $u(e_2) = c_2$ et $u(e_3) = c_3$. Le vecteur du noyau donne la relation
+$$u(1, -1, 1) = c_1 - c_2 + c_3 = 0,$$
+donc $c_3 = c_2 - c_1$ et $\operatorname{Im} u = \operatorname{Vect}(c_1, c_2)$ ; $c_1$ et $c_2$ ne sont pas colinéaires : c’est un plan. Une équation $ax + by + cz = 0$ vérifiée par $c_1$ et $c_2$ impose $a + 2b + c = 0$ et $2a + b - c = 0$ ; en additionnant, $b = -a$, puis $c = a$ : l’équation est $x - y + z = 0$.
+:::
+
+::: etape Théorème du rang
+La somme $\dim \operatorname{Ker} u + \operatorname{rg}(u)$ vaut $1 + 2 = 3$, c’est-à-dire $\dim \mathbb{R}^3$.
+:::
+
+::: etape d) Noyau et image supplémentaires ?
+Le vecteur $(1, -1, 1)$ ne vérifie pas l’équation de $\operatorname{Im} u$ ($1 + 1 + 1 = 3$) : $\operatorname{Ker} u \cap \operatorname{Im} u = \{0\}$, et les dimensions ont pour somme $3$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\operatorname{Ker} u = \operatorname{Vect}\big((1, -1, 1)\big)$ ; $\operatorname{Im} u$ est le plan d’équation $x - y + z = 0$, de base $\big((1, 2, 1), (2, 1, -1)\big)$ ; $\operatorname{rg}(u) = 2$, et ici $\mathbb{R}^3 = \operatorname{Ker} u \oplus \operatorname{Im} u$.
+:::
+
+::: retenir
+Un vecteur non nul du noyau, c’est exactement une relation de liaison entre les images $u(e_1)$, $u(e_2)$, $u(e_3)$ : $u(x, y, z) = 0$ s’écrit $xc_1 + yc_2 + zc_3 = 0$.
+:::
+
+## Question 2 : Un endomorphisme de $\mathbb{R}_3[X]$
+
+::: methode
+Un endomorphisme de $\mathbb{R}_3[X]$ est déterminé par les images de la base canonique. Ici, chaque $X^k$ est envoyé sur un multiple de lui-même, ce qui rend le noyau et l’image immédiats.
+:::
+
+::: etape a) Endomorphisme
+- Linéarité :
+$$
+\begin{aligned}
+&X(\lambda P + Q)' - (\lambda P + Q) \\
+&= \lambda(XP' - P) + (XQ' - Q).
+\end{aligned}
+$$
+- Si $\deg P \le 3$, alors $\deg(XP') \le \deg P \le 3$, donc $v(P) \in \mathbb{R}_3[X]$.
+- $v(X^k) = X \times kX^{k-1} - X^k$, c’est-à-dire $(k - 1)X^k$ : $v(1) = -1$, $v(X) = 0$, $v(X^2) = X^2$, $v(X^3) = 2X^3$.
+:::
+
+::: etape b) Noyau et image
+Pour $P = a + bX + cX^2 + dX^3$ :
+$$v(P) = -a + cX^2 + 2dX^3.$$
+- $v(P) = 0$ si et seulement si $a = c = d = 0$ : $\operatorname{Ker} v = \operatorname{Vect}(X)$.
+- $\operatorname{Im} v$ est engendrée par $-1$, $0$, $X^2$ et $2X^3$ : $\operatorname{Im} v = \operatorname{Vect}(1, X^2, X^3)$, de dimension $3$.
+
+Contrôle : $1 + 3 = 4 = \dim \mathbb{R}_3[X]$.
+:::
+
+::: etape c) Deux équations
+- $v(P) = 2X^3 - 1$ équivaut à $-a = -1$, $c = 0$ et $2d = 2$ : $P = 1 + bX + X^3$, avec $b$ réel quelconque.
+- $v(P) = X$ n’a aucune solution : $v(P)$ n’a jamais de terme en $X$, c’est-à-dire $X \notin \operatorname{Im} v$.
+:::
+
+::: resultat
+$\operatorname{Ker} v = \operatorname{Vect}(X)$ et $\operatorname{Im} v = \operatorname{Vect}(1, X^2, X^3)$. Les solutions de $v(P) = 2X^3 - 1$ sont les $1 + X^3 + bX$, $b \in \mathbb{R}$ ; l’équation $v(P) = X$ n’a pas de solution.
+:::
+
+::: retenir
+L’ensemble des solutions de $v(P) = Q$ est vide si $Q \notin \operatorname{Im} v$, et sinon c’est « une solution particulière plus le noyau » : ici $(1 + X^3) + \operatorname{Vect}(X)$.
+:::
+
+## Question 3 : Les décalages, en dimension infinie
+
+::: methode
+On raisonne terme à terme : $\sigma$ supprime le premier terme et décale vers la gauche, $\tau$ décale vers la droite en insérant un $0$ (figure de l’énoncé).
+:::
+
+::: etape a) Linéarité
+Pour deux suites $u$, $w$ et tout $n$,
+$$
+\begin{aligned}
+\sigma(\lambda u + w)_n &= \lambda u_{n+1} + w_{n+1} \\
+&= \big(\lambda\sigma(u) + \sigma(w)\big)_n ;
+\end{aligned}
+$$
+de même pour $\tau$, terme à terme (le terme d’indice $0$ vaut $0$ des deux côtés).
+:::
+
+::: etape a) Noyaux et images
+- $\sigma(u) = 0$ si et seulement si $u_n = 0$ pour tout $n \ge 1$ : $\operatorname{Ker}\sigma = \operatorname{Vect}(\delta)$, où $\delta = (1, 0, 0, \dots)$. Toute suite $w$ est atteinte : $\sigma\big((0, w_0, w_1, \dots)\big) = w$, donc $\operatorname{Im}\sigma = \mathbb{R}^{\mathbb{N}}$.
+- $\tau(u) = 0$ impose $u_{n-1} = 0$ pour tout $n \ge 1$ : $\operatorname{Ker}\tau = \{0\}$. Une suite est dans l’image de $\tau$ si et seulement si son premier terme est nul : $\operatorname{Im}\tau = \{w \in \mathbb{R}^{\mathbb{N}} \mid w_0 = 0\}$, qui est un hyperplan.
+:::
+
+::: etape b) Les composées
+$$
+\begin{aligned}
+\sigma\big(\tau(u)\big) &= \sigma(0, u_0, u_1, \dots) \\
+&= (u_0, u_1, \dots) = u
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\tau\big(\sigma(u)\big) &= \tau(u_1, u_2, \dots) \\
+&= (0, u_1, u_2, \dots)
+\end{aligned}
+$$
+Donc $\sigma \circ \tau = \mathrm{id}$, mais $\tau \circ \sigma \ne \mathrm{id}$ : il remplace $u_0$ par $0$.
+:::
+
+::: resultat
+$\sigma$ est surjectif mais pas injectif ($\operatorname{Ker}\sigma = \operatorname{Vect}(\delta)$) ; $\tau$ est injectif mais pas surjectif ($\operatorname{Im}\tau = \{w \mid w_0 = 0\}$). On a $\sigma \circ \tau = \mathrm{id}$ et $\tau \circ \sigma \ne \mathrm{id}$.
+:::
+
+::: attention
+En dimension finie, un endomorphisme injectif est surjectif, et un endomorphisme qui a un inverse d’un seul côté est inversible. Dans $\mathbb{R}^{\mathbb{N}}$, de dimension infinie, ces deux résultats sont faux : $\tau$ a un inverse à gauche, $\sigma$, sans être inversible.
+:::
+
+::: remarque
+$\tau \circ \sigma$ vérifie $(\tau\sigma)(\tau\sigma) = \tau(\sigma\tau)\sigma = \tau\sigma$ : c’est le projecteur sur $\operatorname{Im}\tau$ parallèlement à $\operatorname{Ker}\sigma = \operatorname{Vect}(\delta)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Ker} u = \operatorname{Vect}\big((1, -1, 1)\big)$ ; $\operatorname{Im} u$ : plan $x - y + z = 0$, de base $\big((1, 2, 1), (2, 1, -1)\big)$ ; $1 + 2 = 3$ ; oui, $\mathbb{R}^3 = \operatorname{Ker} u \oplus \operatorname{Im} u$.
+2. $v(X^k) = (k - 1)X^k$ ; $\operatorname{Ker} v = \operatorname{Vect}(X)$, $\operatorname{Im} v = \operatorname{Vect}(1, X^2, X^3)$ ; solutions $1 + X^3 + bX$ ; $v(P) = X$ impossible.
+3. $\operatorname{Ker}\sigma = \operatorname{Vect}(\delta)$, $\operatorname{Im}\sigma = \mathbb{R}^{\mathbb{N}}$ ; $\operatorname{Ker}\tau = \{0\}$, $\operatorname{Im}\tau = \{w \mid w_0 = 0\}$ ; $\sigma \circ \tau = \mathrm{id}$, $\tau \circ \sigma \ne \mathrm{id}$ (impossible en dimension finie).
+
+===
+
+=== Découverte - Sous-espaces vectoriels : reconnaître, engendrer, décrire par une équation
+Id: 5718
+Difficulté: easy
+Image: v1_n469_ex5718_1_n1_plans.png,v1_n469_ex5718_2_n1_droites.png
+
+Énoncé: <!-- optitab:1 -->
+1. Les parties suivantes sont-elles des sous-espaces vectoriels ? Justifier chaque réponse.
+   - a) $A = \{(x, y, z) \in \mathbb{R}^3 \mid x^2 = y^2\}$ ;
+   - b) l’ensemble $B$ des suites réelles $3$-périodiques, c’est-à-dire telles que $u_{n+3} = u_n$ pour tout $n \in \mathbb{N}$ ;
+   - c) l’ensemble $C$ des suites réelles monotones ;
+   - d) l’ensemble $D$ des polynômes $P \in \mathbb{R}_3[X]$ tels que $P(1) = P'(1) = 0$ ;
+   - e) $M = \{A \in \mathcal{M}_2(\mathbb{R}) \mid A^2 = 0\}$.
+2. Écrire chacun des sous-espaces obtenus à la question 1 comme le $\operatorname{Vect}$ d’une famille finie, en justifiant.
+3. Dans $\mathbb{R}^{\mathbb{R}}$ :
+   - a) montrer que la fonction $x \mapsto \cos\left(x - \dfrac{\pi}{3}\right)$ appartient à $\operatorname{Vect}(\cos, \sin)$ ;
+   - b) montrer que la fonction $\cos^2$ n’appartient pas à $\operatorname{Vect}(\cos, \sin)$ ;
+   - c) on note $c_2 : x \mapsto \cos(2x)$ ; montrer que $\operatorname{Vect}(1, \cos^2, \sin^2) = \operatorname{Vect}(1, c_2)$.
+4. Dans $\mathbb{R}^3$, on considère les droites $D_1 = \operatorname{Vect}\big((1, 0, 1)\big)$ et $D_2 = \operatorname{Vect}\big((0, 1, 1)\big)$. Montrer que $D_1 \cup D_2$ n’est pas un sous-espace vectoriel ; déterminer le plus petit sous-espace qui la contient, et en donner une équation.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Sous-espace ou pas ?
+
+::: methode
+Pour une réponse positive, on applique la caractérisation : le vecteur nul est dans la partie, et $\lambda x + y$ aussi dès que $x$ et $y$ y sont. Pour une réponse négative, il faut un contre-exemple **précis** : le vecteur nul absent, ou deux éléments dont une combinaison sort de la partie.
+:::
+
+::: etape a) La partie $A$
+$A$ contient $(0, 0, 0)$ et elle est stable par multiplication par un scalaire, car $(\lambda x)^2 = (\lambda y)^2$ dès que $x^2 = y^2$. Mais $u = (1, 1, 0)$ et $v = (1, -1, 0)$ appartiennent à $A$, alors que
+$$u + v = (2, 0, 0)$$
+n’y appartient pas : $2^2 \ne 0^2$. Géométriquement, $x^2 = y^2$ équivaut à $(x - y)(x + y) = 0$ : $A$ est la réunion des plans d’équations $x = y$ et $x = -y$, dont aucun ne contient l’autre.
+:::
+
+[IMAGE_1]
+
+::: etape b) La partie $B$
+La suite nulle est $3$-périodique. Si $u$ et $v$ le sont et si $\lambda \in \mathbb{R}$, alors, pour tout $n$,
+$$
+\begin{aligned}
+(\lambda u + v)_{n+3} &= \lambda u_{n+3} + v_{n+3} \\
+&= \lambda u_n + v_n \\
+&= (\lambda u + v)_n.
+\end{aligned}
+$$
+$B$ est un sous-espace de $\mathbb{R}^{\mathbb{N}}$.
+:::
+
+::: etape c) La partie $C$
+La suite $u_n = n^2$ est croissante, la suite $v_n = -2n$ est décroissante, mais leur somme $w_n = n^2 - 2n$ vérifie $w_0 = 0$, $w_1 = -1$ et $w_2 = 0$ : elle descend, puis remonte. Elle n’est pas monotone.
+:::
+
+::: etape d) La partie $D$
+Le polynôme nul appartient à $D$. Si $P, Q \in D$ et $\lambda \in \mathbb{R}$, la linéarité de l’évaluation et de la dérivation donne
+$$
+\begin{aligned}
+(\lambda P + Q)(1) &= \lambda P(1) + Q(1) = 0, \\
+(\lambda P + Q)'(1) &= \lambda P'(1) + Q'(1) \\
+&= 0.
+\end{aligned}
+$$
+:::
+
+::: etape e) La partie $M$
+Les matrices élémentaires $E_{1,2} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ et $E_{2,1} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ ont un carré nul, mais leur somme $S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ vérifie $S^2 = I_2 \ne 0$.
+:::
+
+::: resultat
+$B$ et $D$ sont des sous-espaces vectoriels ; $A$, $C$ et $M$ n’en sont pas : ils ne sont pas stables par addition.
+:::
+
+::: attention
+Dans les trois cas négatifs, le vecteur nul appartient à la partie et la stabilité par multiplication par un scalaire est vraie : c’est l’addition qui échoue. Vérifier $0 \in F$ permet d’éliminer un candidat, jamais de conclure positivement.
+:::
+
+## Question 2 : Paramétrer $B$ et $D$
+
+::: methode
+Paramétrer, c’est exprimer l’élément général à l’aide de paramètres libres ; on le lit alors comme une combinaison linéaire de vecteurs fixes, qui engendrent le sous-espace.
+:::
+
+::: etape Le sous-espace $B$
+Une suite $3$-périodique est déterminée par ses trois premiers termes. Notons $a$, $b$, $c$ les suites $3$-périodiques dont les trois premiers termes sont $(1, 0, 0)$, $(0, 1, 0)$ et $(0, 0, 1)$. Pour $u \in B$, les suites $u$ et $u_0 a + u_1 b + u_2 c$ sont $3$-périodiques et ont les mêmes trois premiers termes : elles sont égales. Donc
+$$B = \operatorname{Vect}(a, b, c).$$
+:::
+
+::: etape Le sous-espace $D$
+D’après le chapitre « Polynômes et fractions rationnelles », $P(1) = P'(1) = 0$ signifie que $1$ est racine au moins double de $P$, c’est-à-dire que $(X - 1)^2$ divise $P$. Comme $\deg P \le 3$, le quotient est de degré au plus $1$ :
+$$
+\begin{aligned}
+P &= (X - 1)^2(\alpha X + \beta) \\
+&= \alpha X(X - 1)^2 + \beta(X - 1)^2.
+\end{aligned}
+$$
+Réciproquement, ces polynômes appartiennent à $D$.
+:::
+
+::: resultat
+$B = \operatorname{Vect}(a, b, c)$ et $D = \operatorname{Vect}\big((X - 1)^2, X(X - 1)^2\big)$.
+:::
+
+::: retenir
+Chaque paramètre libre fournit un vecteur générateur. Ici, les familles obtenues sont libres (premiers termes, ou degrés distincts) : ce sont des bases, et $\dim B = 3$, $\dim D = 2$.
+:::
+
+## Question 3 : Des fonctions dans un $\operatorname{Vect}$
+
+::: methode
+Appartenir à un $\operatorname{Vect}$, c’est être une combinaison linéaire : on trouve les coefficients par une formule (ici de trigonométrie), ou l’on montre qu’il n’en existe pas en évaluant en des points bien choisis.
+:::
+
+::: etape a) Une formule d’addition
+Pour tout réel $x$,
+$$
+\begin{aligned}
+&\cos\left(x - \frac{\pi}{3}\right) \\
+&= \cos x\cos\frac{\pi}{3} + \sin x\sin\frac{\pi}{3} \\
+&= \frac{1}{2}\cos x + \frac{\sqrt{3}}{2}\sin x.
+\end{aligned}
+$$
+:::
+
+::: etape b) Raisonnement par l’absurde
+Supposons $\cos^2 = a\cos{} + b\sin$, avec $a$ et $b$ réels. En $x = 0$ : $1 = a$. En $x = \pi$ : $\cos^2\pi = 1 = -a$. Les deux égalités sont incompatibles.
+:::
+
+::: etape c) Double inclusion
+- Les formules $\cos^2 = \dfrac{1 + c_2}{2}$ et $\sin^2 = \dfrac{1 - c_2}{2}$ montrent que $1$, $\cos^2$ et $\sin^2$ appartiennent à $\operatorname{Vect}(1, c_2)$, qui est un sous-espace : il contient donc $\operatorname{Vect}(1, \cos^2, \sin^2)$.
+- Inversement, $c_2 = \cos^2 - \sin^2$, et $1$ appartient aux deux.
+:::
+
+::: resultat
+- a) $\cos\left(x - \dfrac{\pi}{3}\right) = \dfrac{1}{2}\cos x + \dfrac{\sqrt{3}}{2}\sin x$ ;
+- b) $\cos^2 \notin \operatorname{Vect}(\cos, \sin)$ ;
+- c) $\operatorname{Vect}(1, \cos^2, \sin^2) = \operatorname{Vect}(1, c_2)$.
+:::
+
+::: attention
+Une égalité entre fonctions doit être vraie pour **tout** $x$ : quelques valeurs suffisent à prouver qu’une égalité est fausse, jamais qu’elle est vraie. Pour l’appartenance, il faut une identité.
+:::
+
+## Question 4 : Le plus petit sous-espace contenant $D_1 \cup D_2$
+
+::: methode
+Une réunion de deux sous-espaces n’en est un que si l’un contient l’autre. Le plus petit sous-espace qui contient une partie est son $\operatorname{Vect}$ ; pour deux droites, c’est leur somme.
+:::
+
+::: etape La réunion n’est pas stable
+$(1, 0, 1) \in D_1$ et $(0, 1, 1) \in D_2$, mais leur somme $(1, 1, 2)$ n’est ni un multiple de $(1, 0, 1)$ (sa deuxième coordonnée n’est pas nulle), ni un multiple de $(0, 1, 1)$ (sa première coordonnée n’est pas nulle).
+:::
+
+::: etape Le sous-espace engendré
+Le plus petit sous-espace qui contient $D_1 \cup D_2$ est
+$$
+\begin{aligned}
+&\operatorname{Vect}\big((1, 0, 1), (0, 1, 1)\big) \\
+&= \{(a, b, a + b) \mid a, b \in \mathbb{R}\}.
+\end{aligned}
+$$
+Un vecteur $(x, y, z)$ s’écrit $(a, b, a + b)$ si et seulement si $z = x + y$ (prendre $a = x$ et $b = y$).
+:::
+
+[IMAGE_2]
+
+::: resultat
+$D_1 \cup D_2$ n’est pas un sous-espace ; le plus petit sous-espace qui la contient est $D_1 + D_2$, le plan d’équation $x + y - z = 0$.
+:::
+
+::: retenir
+Le bon objet pour « réunir » deux sous-espaces n’est pas $F \cup G$, mais $F + G = \operatorname{Vect}(F \cup G)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $B$ et $D$ sont des sous-espaces ; $A$, $C$, $M$ non : $(1, 1, 0) + (1, -1, 0) \notin A$, $n^2 - 2n$ n’est pas monotone, $(E_{1,2} + E_{2,1})^2 = I_2$.
+2. $B = \operatorname{Vect}(a, b, c)$ (suites $3$-périodiques commençant par $1, 0, 0$, par $0, 1, 0$ et par $0, 0, 1$) ; $D = \operatorname{Vect}\big((X - 1)^2, X(X - 1)^2\big)$.
+3. a) $\dfrac{1}{2}\cos{} + \dfrac{\sqrt{3}}{2}\sin$ ; b) $a = 1$ et $a = -1$ : impossible ; c) $\cos^2 = \dfrac{1 + c_2}{2}$, $\sin^2 = \dfrac{1 - c_2}{2}$, $c_2 = \cos^2 - \sin^2$.
+4. $(1, 1, 2) \notin D_1 \cup D_2$ ; le plus petit sous-espace est $D_1 + D_2$, plan d’équation $x + y - z = 0$.
+
+===
+
+=== Découverte - Supplémentaires d’un plan de l’espace : existence, choix et décompositions
+Id: 5720
+Difficulté: easy
+Image: v1_n469_ex5720_1_n3_plan.png,v1_n469_ex5720_2_n3_decompositions.png,v1_n469_ex5720_3_n3_d3.png,v1_n469_ex5720_4_n3_pq.png
+
+Énoncé: <!-- optitab:1 -->
+Dans $\mathbb{R}^3$, on considère le plan $P$ d’équation $x - y + 2z = 0$ et, pour tout réel $a$, la droite $D_a = \operatorname{Vect}(d_a)$, où $d_a = (1, a, 1)$.
+
+[IMAGE_1]
+
+1. Donner une base de $P$. Montrer que $\mathbb{R}^3 = P \oplus D_a$ si et seulement si $a \ne 3$.
+2. Pour $a \ne 3$, décomposer un vecteur $w = (x, y, z)$ sur la somme $P \oplus D_a$. Appliquer à $w = (1, 2, 3)$ avec $a = 0$, puis avec $a = 1$. Que constate-t-on ?
+3. Le plan $P$ a-t-il un unique supplémentaire ? Décrire tous les supplémentaires de $P$ dans $\mathbb{R}^3$.
+4. Soit $Q$ le plan d’équation $2x + y - z = 0$. Montrer que $P + Q = \mathbb{R}^3$, mais que la somme n’est pas directe. Déterminer $P \cap Q$, puis donner deux décompositions différentes de $e_1 = (1, 0, 0)$ sous la forme $p + q$, avec $p \in P$ et $q \in Q$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Base de $P$ et condition de somme directe
+
+::: methode
+Une équation à trois inconnues laisse deux paramètres libres : on paramètre $P$. Pour la somme directe, la caractérisation dimensionnelle ramène tout à un seul test : $d_a$ appartient-il à $P$ ?
+:::
+
+::: etape Une base de $P$
+$(x, y, z) \in P$ si et seulement si $x = y - 2z$, c’est-à-dire
+$$(x, y, z) = y(1, 1, 0) + z(-2, 0, 1).$$
+Les vecteurs $(1, 1, 0)$ et $(-2, 0, 1)$ engendrent $P$ et ne sont pas colinéaires : c’est une base de $P$, et $\dim P = 2$.
+:::
+
+::: etape La condition
+$\dim P + \dim D_a = 2 + 1 = 3$ : d’après la caractérisation dimensionnelle, $\mathbb{R}^3 = P \oplus D_a$ si et seulement si $P \cap D_a = \{0\}$. Or $P \cap D_a$ est un sous-espace de la droite $D_a$ : c’est $\{0\}$ ou $D_a$ tout entière, et c’est $D_a$ si et seulement si $d_a \in P$, c’est-à-dire
+$$1 - a + 2 = 0 \iff a = 3.$$
+:::
+
+::: resultat
+$\big((1, 1, 0), (-2, 0, 1)\big)$ est une base de $P$, et $\mathbb{R}^3 = P \oplus D_a$ si et seulement si $a \ne 3$.
+:::
+
+## Question 2 : Décomposer, sur deux supplémentaires différents
+
+::: methode
+Analyse : si $w = p + \lambda d_a$ avec $p \in P$, alors $p = w - \lambda d_a$ doit vérifier l’équation de $P$ ; cette seule condition détermine $\lambda$.
+:::
+
+::: etape Le calcul général
+$p = (x - \lambda, y - \lambda a, z - \lambda)$ appartient à $P$ si et seulement si
+$$(x - \lambda) - (y - \lambda a) + 2(z - \lambda) = 0,$$
+c’est-à-dire $x - y + 2z = \lambda(3 - a)$. Pour $a \ne 3$ :
+$$\lambda = \frac{x - y + 2z}{3 - a}, \quad p = w - \lambda d_a.$$
+:::
+
+::: etape Avec $w = (1, 2, 3)$
+Ici $x - y + 2z = 1 - 2 + 6 = 5$.
+- $a = 0$ : $\lambda = \dfrac{5}{3}$ et $p = \left(-\dfrac{2}{3}, 2, \dfrac{4}{3}\right)$ ; contrôle : $-\dfrac{2}{3} - 2 + \dfrac{8}{3} = 0$.
+- $a = 1$ : $\lambda = \dfrac{5}{2}$ et $p = \left(-\dfrac{3}{2}, -\dfrac{1}{2}, \dfrac{1}{2}\right)$ ; contrôle : $-\dfrac{3}{2} + \dfrac{1}{2} + 1 = 0$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$w = \left(-\dfrac{2}{3}, 2, \dfrac{4}{3}\right) + \dfrac{5}{3}(1, 0, 1)$ sur $P \oplus D_0$, et $w = \left(-\dfrac{3}{2}, -\dfrac{1}{2}, \dfrac{1}{2}\right) + \dfrac{5}{2}(1, 1, 1)$ sur $P \oplus D_1$ : la composante de $w$ sur $P$ **dépend du supplémentaire choisi**.
+:::
+
+::: attention
+L’expression « la composante de $w$ sur $P$ » n’a pas de sens tant que l’on n’a pas précisé le supplémentaire : on décompose toujours **sur une somme directe**, jamais sur un seul sous-espace.
+:::
+
+## Question 3 : Tous les supplémentaires de $P$
+
+::: methode
+Un supplémentaire de $P$ a pour dimension $3 - 2 = 1$ : c’est une droite, et il suffit qu’elle ne soit pas contenue dans $P$.
+:::
+
+::: etape Ce qu’est un supplémentaire de $P$
+Si $\mathbb{R}^3 = P \oplus G$, la caractérisation dimensionnelle donne $\dim G = 1$ : $G = \operatorname{Vect}(d)$ avec $d \ne 0$, et $d \notin P$, sinon $G \subset P$ et $P \cap G = G \ne \{0\}$. Réciproquement, d’après le cours, toute droite non contenue dans un plan de $\mathbb{R}^3$ en est un supplémentaire.
+:::
+
+::: etape Le cas $a = 3$
+$d_3 = (1, 3, 1)$ vérifie $1 - 3 + 2 = 0$ : la droite $D_3$ est **contenue** dans $P$, et $P + D_3 = P$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$P$ a une infinité de supplémentaires : ce sont exactement les droites $\operatorname{Vect}(d)$ avec $d \notin P$ (par exemple les $D_a$ pour $a \ne 3$, ou $\operatorname{Vect}(e_1)$).
+:::
+
+## Question 4 : Une somme qui n’est pas directe
+
+::: methode
+Pour montrer $P + Q = \mathbb{R}^3$, il suffit que $P + Q$ contienne $P$ **strictement** : sa dimension dépasse alors $2$. Pour la non-directivité, on calcule l’intersection en résolvant le système des deux équations.
+:::
+
+::: etape $P + Q = \mathbb{R}^3$
+Le vecteur $(1, 0, 2)$ appartient à $Q$ ($2 + 0 - 2 = 0$), mais pas à $P$ ($1 - 0 + 4 = 5$). Donc $P \subsetneq P + Q$, et $\dim(P + Q) \gt 2$ : $\dim(P + Q) = 3$, d’où $P + Q = \mathbb{R}^3$.
+:::
+
+::: etape L’intersection $P \cap Q$
+On résout $x - y + 2z = 0$ et $2x + y - z = 0$. En additionnant : $3x + z = 0$, donc $z = -3x$, puis $y = x + 2z = -5x$. Ainsi
+$$P \cap Q = \operatorname{Vect}\big((1, -5, -3)\big),$$
+une droite : la somme n’est pas directe. La formule de Grassmann est respectée : $2 + 2 - 1 = 3$.
+:::
+
+::: etape Deux décompositions de $e_1$
+Écrivons $p = (y - 2z, y, z) \in P$ ; alors $q = e_1 - p = (1 - y + 2z, -y, -z)$ appartient à $Q$ si et seulement si
+$$
+\begin{aligned}
+&2(1 - y + 2z) - y + z = 0 \\
+&\iff 3y - 5z = 2.
+\end{aligned}
+$$
+- $(y, z) = (-1, -1)$ : $p = (1, -1, -1)$ et $q = (0, 1, 1)$.
+- $(y, z) = (4, 2)$ : $p = (0, 4, 2)$ et $q = (1, -4, -2)$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$P + Q = \mathbb{R}^3$, $P \cap Q = \operatorname{Vect}\big((1, -5, -3)\big)$, et
+$$e_1 = (1, -1, -1) + (0, 1, 1)$$
+$$e_1 = (0, 4, 2) + (1, -4, -2)$$
+:::
+
+::: retenir
+Quand la somme n’est pas directe, deux décompositions d’un même vecteur diffèrent d’un vecteur de l’intersection : ici, $(1, -1, -1) - (0, 4, 2) = (1, -5, -3)$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Base de $P$ : $\big((1, 1, 0), (-2, 0, 1)\big)$ ; $\mathbb{R}^3 = P \oplus D_a$ si et seulement si $d_a \notin P$, c’est-à-dire $a \ne 3$.
+2. $\lambda = \dfrac{x - y + 2z}{3 - a}$ et $p = w - \lambda d_a$ ; pour $w = (1, 2, 3)$ : $p = \left(-\dfrac{2}{3}, 2, \dfrac{4}{3}\right)$ si $a = 0$, $p = \left(-\dfrac{3}{2}, -\dfrac{1}{2}, \dfrac{1}{2}\right)$ si $a = 1$ : la composante sur $P$ dépend du supplémentaire.
+3. Non : les supplémentaires de $P$ sont toutes les droites non contenues dans $P$ ; $D_3 \subset P$.
+4. $P + Q = \mathbb{R}^3$, $P \cap Q = \operatorname{Vect}\big((1, -5, -3)\big)$ ; $e_1 = (1, -1, -1) + (0, 1, 1)$ et $e_1 = (0, 4, 2) + (1, -4, -2)$.
+
+===
+
+=== Entraînement - Interpolation d’Hermite : un isomorphisme qui évite les calculs
+Id: 5725
+Difficulté: medium
+Image: v1_n469_ex5725_1_n8_route.png,v1_n469_ex5725_2_n8_base.png,v1_n469_ex5725_3_n8_route_corrige.png,v1_n469_ex5725_4_n8_paraboles.png
+
+Énoncé: <!-- optitab:1 -->
+On considère l’application $\Phi : \mathbb{R}_3[X] \to \mathbb{R}^4$ définie par
+$$\Phi(P) = \big(P(0), P'(0), P(1), P'(1)\big).$$
+
+1. Montrer que $\Phi$ est linéaire et injective. En déduire que $\Phi$ est un isomorphisme.
+2. En déduire que, pour tous réels $a$, $b$, $c$, $d$, il existe un unique $P \in \mathbb{R}_3[X]$ tel que $P(0) = a$, $P'(0) = b$, $P(1) = c$ et $P'(1) = d$. Interpréter graphiquement.
+3. On note $H_0$, $K_0$, $H_1$, $K_1$ les antécédents par $\Phi$ des vecteurs $(1, 0, 0, 0)$, $(0, 1, 0, 0)$, $(0, 0, 1, 0)$ et $(0, 0, 0, 1)$.
+   - a) Déterminer ces quatre polynômes, et justifier qu’ils forment une base de $\mathbb{R}_3[X]$.
+   - b) Application : une route arrive en $(0, 0)$ en suivant la droite $y = x$, et doit repartir horizontalement du point $(1, 1)$. Déterminer le raccord $P \in \mathbb{R}_3[X]$ qui assure la continuité de la route et de sa pente.
+
+[IMAGE_1]
+
+4. On considère maintenant l’application $\Psi : \mathbb{R}_2[X] \to \mathbb{R}^3$ définie par
+   $$\Psi(P) = \left(P(0), P(1), P'\left(\tfrac{1}{2}\right)\right).$$
+   - a) Déterminer $\operatorname{Ker}\Psi$. L’application $\Psi$ est-elle un isomorphisme ?
+   - b) Déterminer $\operatorname{Im}\Psi$. À quelle condition sur $(a, b, c)$ existe-t-il $P \in \mathbb{R}_2[X]$ tel que $P(0) = a$, $P(1) = b$ et $P'\left(\dfrac{1}{2}\right) = c$ ? Décrire alors l’ensemble de ces polynômes.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $\Phi$ est un isomorphisme
+
+::: methode
+$\Phi$ va d’un espace de dimension $4$ dans un espace de dimension $4$ : il suffit de prouver l’**injectivité**, c’est-à-dire $\operatorname{Ker}\Phi = \{0\}$. Les conditions qui définissent le noyau sont des conditions de racines doubles.
+:::
+
+::: etape Linéarité
+L’évaluation en un point et la dérivation sont linéaires : chaque coordonnée de $\Phi(\lambda P + Q)$ vaut $\lambda$ fois celle de $\Phi(P)$ plus celle de $\Phi(Q)$.
+:::
+
+::: etape Le noyau
+$\Phi(P) = 0$ signifie $P(0) = P'(0) = 0$ et $P(1) = P'(1) = 0$ : $0$ et $1$ sont des racines au moins doubles de $P$. Donc $X^2$ et $(X - 1)^2$ divisent $P$ ; ils sont premiers entre eux, donc leur produit $X^2(X - 1)^2$, de degré $4$, divise $P$, qui est de degré au plus $3$ : $P = 0$.
+:::
+
+::: etape Conclusion
+$\Phi$ est injective, et $\dim \mathbb{R}_3[X] = 4 = \dim \mathbb{R}^4$ : en même dimension finie, injective équivaut à bijective.
+:::
+
+::: resultat
+$\Phi$ est un isomorphisme de $\mathbb{R}_3[X]$ sur $\mathbb{R}^4$.
+:::
+
+## Question 2 : Existence et unicité
+
+::: methode
+Trouver $P$ tel que $\Phi(P) = (a, b, c, d)$, c’est chercher un antécédent : la surjectivité donne l’existence, l’injectivité l’unicité.
+:::
+
+::: etape Traduction
+$\Phi$ est bijective : le vecteur $(a, b, c, d)$ a exactement un antécédent $P$.
+:::
+
+::: etape Interprétation
+La courbe de $P$ passe par $(0, a)$ avec une tangente de pente $b$, et par $(1, c)$ avec une tangente de pente $d$ : deux points et deux pentes déterminent une unique courbe polynomiale de degré au plus $3$.
+:::
+
+::: resultat
+Pour tous $a$, $b$, $c$, $d$, il existe un unique $P \in \mathbb{R}_3[X]$ tel que $P(0) = a$, $P'(0) = b$, $P(1) = c$, $P'(1) = d$ ; aucun calcul n’a été nécessaire.
+:::
+
+## Question 3 : La base d’Hermite, et une route
+
+::: methode
+Un isomorphisme réciproque envoie une base sur une base : les antécédents de la base canonique de $\mathbb{R}^4$ forment une base de $\mathbb{R}_3[X]$. On calcule chacun en exploitant les racines doubles imposées, et la linéarité pour le dernier.
+:::
+
+::: etape $K_0$ et $K_1$
+- $K_0(1) = K_0'(1) = 0$ et $K_0(0) = 0$ : $K_0 = \lambda X(X - 1)^2$. Sa dérivée est $\lambda\big((X - 1)^2 + 2X(X - 1)\big)$, qui vaut $\lambda$ en $0$ : $\lambda = 1$.
+- $K_1(0) = K_1'(0) = 0$ et $K_1(1) = 0$ : $K_1 = \lambda X^2(X - 1)$, de dérivée $\lambda\big(2X(X - 1) + X^2\big)$, qui vaut $\lambda$ en $1$ : $\lambda = 1$.
+:::
+
+::: etape $H_1$, puis $H_0$
+- $H_1(0) = H_1'(0) = 0$ : $H_1 = X^2(\alpha X + \beta)$. Les conditions $H_1(1) = \alpha + \beta = 1$ et $H_1'(1) = 3\alpha + 2\beta = 0$ donnent $\alpha = -2$ et $\beta = 3$.
+- Le polynôme constant $1$ vérifie $\Phi(1) = (1, 0, 1, 0)$, c’est-à-dire $\Phi(H_0) + \Phi(H_1)$. Par injectivité de $\Phi$, $1 = H_0 + H_1$, donc $H_0 = 1 - H_1$.
+:::
+
+::: etape a) Bilan
+$$
+\begin{aligned}
+H_0 &= 1 - 3X^2 + 2X^3 \\
+K_0 &= X(X - 1)^2 \\
+H_1 &= 3X^2 - 2X^3 \\
+K_1 &= X^2(X - 1)
+\end{aligned}
+$$
+Ce sont les images par l’isomorphisme $\Phi^{-1}$ des vecteurs d’une base : ils forment une base de $\mathbb{R}_3[X]$. Par linéarité, le polynôme de la question 2 est
+$$P = aH_0 + bK_0 + cH_1 + dK_1.$$
+:::
+
+[IMAGE_2]
+
+::: etape b) Le raccord de la route
+Les conditions sont $P(0) = 0$, $P'(0) = 1$ (pente de $y = x$), $P(1) = 1$ et $P'(1) = 0$ : $(a, b, c, d) = (0, 1, 1, 0)$, donc
+$$
+\begin{aligned}
+P &= K_0 + H_1 \\
+&= X^3 - 2X^2 + X + 3X^2 - 2X^3 \\
+&= -X^3 + X^2 + X.
+\end{aligned}
+$$
+Contrôle : $P(1) = 1$, $P'(X) = -3X^2 + 2X + 1$, donc $P'(0) = 1$ et $P'(1) = 0$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$H_0 = 1 - 3X^2 + 2X^3$, $K_0 = X(X - 1)^2$, $H_1 = 3X^2 - 2X^3$, $K_1 = X^2(X - 1)$ forment une base de $\mathbb{R}_3[X]$ ; le raccord est $P = -X^3 + X^2 + X$.
+:::
+
+::: remarque
+$H_1 = 3X^2 - 2X^3$ monte de $0$ à $1$ en partant et en arrivant à plat : c’est la fonction « smoothstep » des logiciels de dessin et d’animation, qui raccordent des courbes par des polynômes d’Hermite.
+:::
+
+## Question 4 : Une interpolation qui ne marche pas toujours
+
+::: methode
+$\Psi$ va encore d’un espace de dimension $3$ dans un espace de dimension $3$. On calcule d’abord le noyau : s’il n’est pas réduit à $\{0\}$, $\Psi$ n’est ni injective ni surjective, et le théorème du rang mesure le défaut.
+:::
+
+::: etape a) Le noyau
+Si $P(0) = P(1) = 0$ avec $\deg P \le 2$, alors $P = \lambda X(X - 1) = \lambda(X^2 - X)$, et $P' = \lambda(2X - 1)$ s’annule en $\dfrac{1}{2}$, quel que soit $\lambda$ : $\operatorname{Ker}\Psi = \operatorname{Vect}\big(X(X - 1)\big)$.
+:::
+
+::: etape b) L’image
+Le théorème du rang donne $\operatorname{rg}(\Psi) = 3 - 1 = 2$. Pour $P = \alpha + \beta X + \gamma X^2$ :
+$$\Psi(P) = (\alpha,\ \alpha + \beta + \gamma,\ \beta + \gamma),$$
+dont la troisième coordonnée est la deuxième moins la première. Donc $\operatorname{Im}\Psi$ est contenue dans le plan $\{(a, b, c) \mid c = b - a\}$, de dimension $2$ comme elle : il y a égalité.
+:::
+
+::: etape b) Les solutions
+Si $c \ne b - a$, il n’y a pas de solution. Si $c = b - a$, le polynôme $P_0 = a + (b - a)X$ convient ($P_0' = b - a$), et les solutions forment le sous-espace affine $P_0 + \operatorname{Ker}\Psi$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$\operatorname{Ker}\Psi = \operatorname{Vect}\big(X(X - 1)\big)$ : $\Psi$ n’est pas un isomorphisme. $\operatorname{Im}\Psi = \{c = b - a\}$ ; si $c = b - a$, les solutions sont les $a + (b - a)X + \lambda X(X - 1)$, $\lambda \in \mathbb{R}$ ; sinon, il n’y en a aucune.
+:::
+
+::: retenir
+Avoir la même dimension au départ et à l’arrivée ne suffit pas : il faut en plus l’injectivité. Ici, la condition $c = b - a$ dit que la tangente d’une parabole au milieu de $[0, 1]$ est toujours parallèle à la corde.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Ker}\Phi = \{0\}$ (car $X^2(X - 1)^2 \mid P$ et $\deg P \le 3$) et $\dim \mathbb{R}_3[X] = \dim \mathbb{R}^4 = 4$ : isomorphisme.
+2. Existence et unicité de $P$ : bijectivité de $\Phi$ ; deux points et deux pentes déterminent la courbe.
+3. $H_0 = 1 - 3X^2 + 2X^3$, $K_0 = X(X - 1)^2$, $H_1 = 3X^2 - 2X^3$, $K_1 = X^2(X - 1)$ ; raccord $P = -X^3 + X^2 + X$.
+4. $\operatorname{Ker}\Psi = \operatorname{Vect}\big(X(X - 1)\big)$, pas d’isomorphisme ; solutions si et seulement si $c = b - a$ : $a + (b - a)X + \lambda X(X - 1)$.
+
+===
+
+=== Entraînement - Projecteurs et symétries : de la formule à la figure, puis l’interpolation affine
+Id: 5724
+Difficulté: medium
+Image: v1_n469_ex5724_1_n7_symetrie.png,v1_n469_ex5724_2_n7_corde.png
+
+Énoncé: <!-- optitab:1 -->
+1. Soit $q : \mathbb{R}^3 \to \mathbb{R}^3$ définie par
+   $$
+   \begin{aligned}
+   q(x, y, z) = \Big(&x, \\
+   &\tfrac{1}{2}(x + y - z), \\
+   &\tfrac{1}{2}(x - y + z)\Big).
+   \end{aligned}
+   $$
+   - a) Vérifier que $q$ est linéaire et que $q \circ q = q$.
+   - b) Déterminer $\operatorname{Im} q$ et $\operatorname{Ker} q$, et reconnaître $q$.
+2. Dans $\mathbb{R}^3$, on considère la droite $\Delta = \operatorname{Vect}\big((1, 1, 1)\big)$ et le plan $\Pi$ d’équation $x + 2y - z = 0$.
+   - a) Montrer que $\mathbb{R}^3 = \Delta \oplus \Pi$.
+   - b) Déterminer l’expression de la symétrie $s$ par rapport à $\Delta$ parallèlement à $\Pi$, et vérifier que $s \circ s = \mathrm{id}$.
+   - c) Calculer $s(1, 0, 0)$ et l’interpréter sur une figure.
+3. Soit $E = \mathcal{C}([0, 1], \mathbb{R})$. On note $A = \{f \in E \mid f(0) = f(1) = 0\}$, et $B$ l’ensemble des fonctions affines $x \mapsto \alpha x + \beta$ ($\alpha, \beta \in \mathbb{R}$).
+   - a) Montrer que $E = A \oplus B$.
+   - b) Déterminer le projecteur $p$ sur $B$ parallèlement à $A$, et interpréter $p(f)$ graphiquement.
+   - c) Expliciter la décomposition de $f = \exp$ sur $A \oplus B$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Reconnaître un projecteur donné par une formule
+
+::: methode
+Pour reconnaître un projecteur : vérifier $q \circ q = q$, puis calculer $\operatorname{Im} q$ en résolvant $q(v) = v$ (les vecteurs fixes) et $\operatorname{Ker} q$ en résolvant $q(v) = 0$. Le cours dit alors que $q$ est le projecteur sur $\operatorname{Im} q$ parallèlement à $\operatorname{Ker} q$.
+:::
+
+::: etape a) Linéarité et $q \circ q = q$
+Chaque coordonnée de $q(x, y, z)$ est une combinaison linéaire de $x$, $y$, $z$ : $q$ est linéaire. Notons $(x', y', z') = q(x, y, z)$. Alors $x' = x$ et
+$$y' - z' = \frac{2y - 2z}{2} = y - z,$$
+donc $x' + y' - z' = x + y - z$ et $x' - y' + z' = x - y + z$. Ainsi
+$$
+\begin{aligned}
+q(x', y', z') &= \Big(x, \tfrac{1}{2}(x + y - z), \\
+&\quad \tfrac{1}{2}(x - y + z)\Big) \\
+&= (x', y', z').
+\end{aligned}
+$$
+:::
+
+::: etape b) Image et noyau
+- $q(x, y, z) = (x, y, z)$ équivaut à $x + y - z = 2y$ et $x - y + z = 2z$, deux équations qui se réduisent toutes deux à $x - y - z = 0$ : $\operatorname{Im} q$ est le plan d’équation $x - y - z = 0$.
+- $q(x, y, z) = 0$ équivaut à $x = 0$, $x + y - z = 0$ et $x - y + z = 0$, soit $x = 0$ et $y = z$ : $\operatorname{Ker} q = \operatorname{Vect}\big((0, 1, 1)\big)$.
+:::
+
+::: resultat
+$q$ est le projecteur sur le plan d’équation $x - y - z = 0$, parallèlement à la droite $\operatorname{Vect}\big((0, 1, 1)\big)$.
+:::
+
+::: attention
+L’image d’un projecteur se calcule en résolvant $q(v) = v$, et non $q(v) = 0$, qui donne le noyau. Contrôle de cohérence : $(0, 1, 1)$ n’est pas dans le plan ($0 - 1 - 1 \ne 0$), comme il se doit pour une somme directe.
+:::
+
+## Question 2 : Une symétrie par rapport à une droite, parallèlement à un plan
+
+::: methode
+On décompose $v = \delta + \pi$ sur $\Delta \oplus \Pi$ ; alors $s(v) = \delta - \pi = 2\delta - v$. Comme pour un hyperplan et une droite dans le cours, la composante sur la droite se lit grâce à l’équation du plan.
+:::
+
+::: etape a) La somme directe
+$\Pi$ est un hyperplan de $\mathbb{R}^3$, et $(1, 1, 1) \notin \Pi$, car $1 + 2 - 1 = 2 \ne 0$ : la droite $\Delta$ n’est pas contenue dans $\Pi$, donc $\mathbb{R}^3 = \Delta \oplus \Pi$.
+:::
+
+::: etape b) La décomposition
+Pour $v = (x, y, z)$, on cherche $\lambda$ tel que $v - \lambda(1, 1, 1) \in \Pi$ :
+$$
+\begin{aligned}
+&(x - \lambda) + 2(y - \lambda) - (z - \lambda) = 0 \\
+&\iff \lambda = \frac{x + 2y - z}{2}.
+\end{aligned}
+$$
+Donc $\delta = \lambda(1, 1, 1)$, puis
+$$
+\begin{aligned}
+s(v) &= 2\delta - v \\
+&= (x + 2y - z)(1, 1, 1) - v.
+\end{aligned}
+$$
+Les coordonnées de $s(v)$ sont donc $2y - z$, $x + y - z$ et $x + 2y - 2z$.
+:::
+
+::: etape b) Vérification de $s \circ s = \mathrm{id}$
+Notons $\varphi(x, y, z) = x + 2y - z$, de sorte que $s(v) = \varphi(v)(1, 1, 1) - v$. Comme $\varphi(1, 1, 1) = 2$ :
+$$\varphi\big(s(v)\big) = 2\varphi(v) - \varphi(v) = \varphi(v).$$
+On applique la formule de $s$ au vecteur $s(v)$ :
+$$
+\begin{aligned}
+s\big(s(v)\big) &= \varphi\big(s(v)\big)(1, 1, 1) - s(v) \\
+&= \varphi(v)(1, 1, 1) - s(v) \\
+&= v,
+\end{aligned}
+$$
+car $s(v) = \varphi(v)(1, 1, 1) - v$.
+:::
+
+::: etape c) L’image de $(1, 0, 0)$
+$\varphi(1, 0, 0) = 1$, donc
+$$
+\begin{aligned}
+(1, 0, 0) &= \tfrac{1}{2}(1, 1, 1) \\
+&\quad + \left(\tfrac{1}{2}, -\tfrac{1}{2}, -\tfrac{1}{2}\right),
+\end{aligned}
+$$
+et $s(1, 0, 0) = (1, 1, 1) - (1, 0, 0)$, c’est-à-dire $(0, 1, 1)$. Le milieu de $v$ et de $s(v)$ est $\dfrac{1}{2}(1, 1, 1) \in \Delta$, et $v - s(v) = (1, -1, -1)$ est dans $\Pi$ : on passe de $v$ à $s(v)$ en se déplaçant **parallèlement à $\Pi$**.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\mathbb{R}^3 = \Delta \oplus \Pi$ ; $s \circ s = \mathrm{id}$, avec
+$$
+\begin{aligned}
+s(x, y, z) = (&2y - z, \\
+&x + y - z, \\
+&x + 2y - 2z),
+\end{aligned}
+$$
+et $s(1, 0, 0) = (0, 1, 1)$.
+:::
+
+::: attention
+Cette symétrie n’est pas une symétrie orthogonale : le segment qui joint $v$ à $s(v)$ est parallèle au plan $\Pi$, pas perpendiculaire à la droite $\Delta$.
+:::
+
+## Question 3 : Un projecteur en dimension infinie
+
+::: methode
+En dimension infinie, la caractérisation dimensionnelle n’est pas disponible : on revient à l’analyse-synthèse. La composante affine de $f$ est déterminée par ses valeurs en $0$ et en $1$.
+:::
+
+::: etape a) Analyse
+Supposons $f = a + b$, avec $a \in A$ et $b : x \mapsto \alpha x + \beta$. En $0$ : $f(0) = 0 + \beta$. En $1$ : $f(1) = 0 + \alpha + \beta$. Donc
+$$\beta = f(0), \quad \alpha = f(1) - f(0) :$$
+$b$, puis $a = f - b$, sont déterminés. Cela prouve l’unicité, donc $A \cap B = \{0\}$.
+:::
+
+::: etape a) Synthèse
+Soit $f \in E$. On pose $b(x) = f(0) + \big(f(1) - f(0)\big)x$ et $a = f - b$. Alors $b \in B$, $a$ est continue, $a(0) = f(0) - f(0) = 0$ et $a(1) = f(1) - f(1) = 0$ : $a \in A$, et $f = a + b$.
+:::
+
+::: etape b) Le projecteur
+$p(f)$ est la composante de $f$ sur $B$ :
+$$p(f)(x) = f(0) + \big(f(1) - f(0)\big)x.$$
+Son graphe est la **corde** qui joint les points $\big(0, f(0)\big)$ et $\big(1, f(1)\big)$ du graphe de $f$ ; la composante $f - p(f)$ sur $A$ s’annule aux deux extrémités.
+:::
+
+::: etape c) Le cas de l’exponentielle
+$$p(\exp)(x) = 1 + (\mathrm{e} - 1)x,$$
+$$
+\begin{aligned}
+&\big(\exp{} - p(\exp)\big)(x) \\
+&= \mathrm{e}^x - 1 - (\mathrm{e} - 1)x.
+\end{aligned}
+$$
+La seconde fonction s’annule en $0$ et en $1$ ; elle est négative sur $[0, 1]$, car l’exponentielle, convexe, est sous ses cordes.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$E = A \oplus B$ ; $p(f)$ est la fonction affine qui coïncide avec $f$ en $0$ et en $1$ (la corde) ; pour tout $x \in [0, 1]$,
+$$
+\begin{aligned}
+\mathrm{e}^x = &\big(\mathrm{e}^x - 1 - (\mathrm{e} - 1)x\big) \\
+&+ \big(1 + (\mathrm{e} - 1)x\big).
+\end{aligned}
+$$
+:::
+
+::: retenir
+$A$ est l’intersection des deux hyperplans $\operatorname{Ker}(f \mapsto f(0))$ et $\operatorname{Ker}(f \mapsto f(1))$, et son supplémentaire $B$ est de dimension $2$ : même en dimension infinie, deux conditions linéaires indépendantes sont « compensées » par deux dimensions.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $q \circ q = q$ ; $\operatorname{Im} q$ : plan $x - y - z = 0$, $\operatorname{Ker} q = \operatorname{Vect}\big((0, 1, 1)\big)$ : projecteur sur ce plan parallèlement à cette droite.
+2. $(1, 1, 1) \notin \Pi$ ; $s(x, y, z)$ a pour coordonnées $2y - z$, $x + y - z$ et $x + 2y - 2z$ ; $s \circ s = \mathrm{id}$ ; $s(1, 0, 0) = (0, 1, 1)$.
+3. $E = A \oplus B$ ; $p(f)(x) = f(0) + \big(f(1) - f(0)\big)x$ (la corde) ; pour $f = \exp$, la composante sur $B$ est $x \mapsto 1 + (\mathrm{e} - 1)x$, celle sur $A$ est $x \mapsto \mathrm{e}^x - 1 - (\mathrm{e} - 1)x$.
+
+===
+
+=== Entraînement - Rang d’une famille de ℝ⁴ : pivot, base extraite, équation et base incomplète
+Id: 5722
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+Dans $\mathbb{R}^4$, on considère les vecteurs
+$$v_1 = (1, 2, -1, 0), \quad v_2 = (2, 1, 0, 1),$$
+$$v_3 = (0, 3, -2, -1), \quad v_4 = (3, 0, 1, 2),$$
+$$v_5 = (1, 1, 1, 1),$$
+et le sous-espace $F = \operatorname{Vect}(v_1, v_2, v_3, v_4, v_5)$.
+
+1. Déterminer le rang de la famille $(v_1, \dots, v_5)$ par la méthode du pivot.
+2. Extraire de $(v_1, \dots, v_5)$ une base de $F$, et exprimer les autres vecteurs dans cette base.
+3. Déterminer une équation de $F$. Quelle est la nature de $F$ ?
+4. Compléter la base de $F$ obtenue en une base de $\mathbb{R}^4$, à l’aide de vecteurs de la base canonique $(e_1, e_2, e_3, e_4)$. Le vecteur $e_2$ convient-il ? En déduire un supplémentaire de $F$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le rang par le pivot
+
+::: methode
+Ajouter à un vecteur un multiple d’un autre, échanger deux vecteurs ou en multiplier un par un scalaire non nul ne change pas le $\operatorname{Vect}$, donc pas le rang. On **échelonne** la famille, exactement comme on échelonne un système : on annule la première coordonnée de tous les vecteurs sauf un, puis la deuxième, et ainsi de suite.
+:::
+
+::: etape Première coordonnée (pivot $v_1$)
+$$
+\begin{aligned}
+v_2 - 2v_1 &= (0, -3, 2, 1) \\
+v_4 - 3v_1 &= (0, -6, 4, 2) \\
+w = v_5 - v_1 &= (0, -1, 2, 1)
+\end{aligned}
+$$
+et $v_3 = (0, 3, -2, -1)$ commence déjà par $0$.
+:::
+
+::: etape Deuxième coordonnée (pivot $w$)
+On choisit $w$, dont la deuxième coordonnée vaut $-1$ : les calculs restent entiers. On pose $s = (v_2 - 2v_1) - 3w$ ; alors
+$$
+\begin{aligned}
+s &= (0, 0, -4, -2) \\
+v_3 + 3w &= (0, 0, 4, 2) \\
+(v_4 - 3v_1) - 6w &= (0, 0, -8, -4)
+\end{aligned}
+$$
+:::
+
+::: etape Troisième coordonnée (pivot $s$)
+$$(v_3 + 3w) + s = 0,$$
+$$\big((v_4 - 3v_1) - 6w\big) - 2s = 0.$$
+Il reste la famille échelonnée formée de
+$$
+\begin{aligned}
+&(1, 2, -1, 0), \\
+&(0, -1, 2, 1), \\
+&(0, 0, -4, -2).
+\end{aligned}
+$$
+Ses trois vecteurs sont non nuls et commencent de plus en plus à droite : elle est libre.
+:::
+
+::: resultat
+$\operatorname{rg}(v_1, v_2, v_3, v_4, v_5) = 3$.
+:::
+
+## Question 2 : Une base extraite
+
+::: methode
+Les deux vecteurs annulés fournissent deux relations de liaison ; on les réécrit avec les vecteurs de départ. Les vecteurs qui ont servi de pivots ($v_1$, $v_5$, $v_2$) engendrent $F$.
+:::
+
+::: etape Les relations
+- $(v_3 + 3w) + s = 0$ avec $s = v_2 - 2v_1 - 3w$ donne $v_3 + v_2 - 2v_1 = 0$ : les termes en $w$ se compensent.
+- $(v_4 - 3v_1 - 6w) - 2s = 0$ donne $v_4 - 3v_1 - 2v_2 + 4v_1 = 0$, soit $v_4 + v_1 - 2v_2 = 0$.
+
+Contrôle : $2v_1 - v_2 = (0, 3, -2, -1) = v_3$ et $2v_2 - v_1 = (3, 0, 1, 2) = v_4$.
+:::
+
+::: etape La base
+$v_3$ et $v_4$ sont combinaisons de $v_1$ et $v_2$ : on peut les retirer, et $F = \operatorname{Vect}(v_1, v_2, v_5)$. Cette famille génératrice de $3$ vecteurs engendre un espace de dimension $3$ : c’est une base de $F$.
+:::
+
+::: resultat
+$(v_1, v_2, v_5)$ est une base de $F$, et $v_3 = 2v_1 - v_2$, $v_4 = -v_1 + 2v_2$ (coordonnées $(2, -1, 0)$ et $(-1, 2, 0)$).
+:::
+
+::: attention
+Toutes les sous-familles de trois vecteurs ne conviennent pas : $(v_1, v_2, v_3)$ est liée. Ce sont les pivots qui désignent une base extraite.
+:::
+
+## Question 3 : Une équation de $F$
+
+::: methode
+$\dim F = 3 = 4 - 1$ : $F$ est un hyperplan de $\mathbb{R}^4$, décrit par **une** équation $ax + by + cz + dt = 0$. On écrit que les trois vecteurs d’une base de $F$ la vérifient.
+:::
+
+::: etape Le système des coefficients
+$$
+\begin{cases}
+a + 2b - c = 0 & (v_1) \\
+2a + b + d = 0 & (v_2) \\
+a + b + c + d = 0 & (v_5)
+\end{cases}
+$$
+Les deux premières donnent $c = a + 2b$ et $d = -2a - b$ ; la troisième devient $2b = 0$. Donc $b = 0$, $c = a$, $d = -2a$.
+:::
+
+::: etape Conclusion
+Avec $a = 1$, l’hyperplan $H$ d’équation $x + z - 2t = 0$ contient $v_1$, $v_2$, $v_5$, donc $F$. Il est de dimension $3$, comme $F$ : une inclusion et l’égalité des dimensions donnent $F = H$.
+:::
+
+::: resultat
+$F$ est l’hyperplan de $\mathbb{R}^4$ d’équation $x + z - 2t = 0$.
+:::
+
+## Question 4 : Base incomplète et supplémentaire
+
+::: methode
+On ajoute à la base de $F$ un vecteur de la base canonique qui **n’appartient pas** à $F$ : la famille reste libre (ajout d’un vecteur à une famille libre), et quatre vecteurs libres de $\mathbb{R}^4$ forment une base. L’équation de $F$ rend le test d’appartenance immédiat.
+:::
+
+::: etape Les vecteurs candidats
+- $e_1$ : $1 + 0 - 0 = 1 \ne 0$, donc $e_1 \notin F$, et $(v_1, v_2, v_5, e_1)$ est une base de $\mathbb{R}^4$.
+- $e_2$ : $0 + 0 - 0 = 0$, donc $e_2 \in F$ : il ne convient pas. On a d’ailleurs $e_2 = \dfrac{1}{2}(v_1 - v_2 + v_5)$.
+- $e_3$ et $e_4$ conviennent aussi ($1 \ne 0$ et $-2 \ne 0$).
+:::
+
+::: etape Un supplémentaire
+Les vecteurs ajoutés pour compléter une base de $F$ engendrent un supplémentaire de $F$ : $\mathbb{R}^4 = F \oplus \operatorname{Vect}(e_1)$.
+:::
+
+::: resultat
+$(v_1, v_2, v_5, e_1)$ est une base de $\mathbb{R}^4$ ; $e_2$ ne convient pas car $e_2 \in F$ ; $\operatorname{Vect}(e_1)$ (ou $\operatorname{Vect}(e_3)$, ou $\operatorname{Vect}(e_4)$) est un supplémentaire de $F$.
+:::
+
+::: retenir
+Le vecteur $e_k$ est dans l’hyperplan $a_1x_1 + \cdots + a_nx_n = 0$ si et seulement si $a_k = 0$ : les vecteurs canoniques utilisables pour compléter sont ceux dont le coefficient dans l’équation est non nul.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{rg}(v_1, \dots, v_5) = 3$.
+2. Base $(v_1, v_2, v_5)$ ; $v_3 = 2v_1 - v_2$ et $v_4 = -v_1 + 2v_2$.
+3. $F$ est l’hyperplan d’équation $x + z - 2t = 0$.
+4. $(v_1, v_2, v_5, e_1)$ est une base de $\mathbb{R}^4$ ; $e_2 \in F$ ne convient pas ; $\mathbb{R}^4 = F \oplus \operatorname{Vect}(e_1)$.
+
+===
+
+=== Entraînement - Sous-espaces de polynômes définis par des conditions : hyperplans et formule de Grassmann
+Id: 5723
+Difficulté: medium
+Image: v1_n469_ex5723_1_n6_graphe.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $E = \mathbb{R}_4[X]$, espace de dimension $5$. On considère
+$$F = \{P \in E \mid P(1) = P(-1) = 0\},$$
+$$G = \{P \in E \mid P(0) = P'(0) = 0\}.$$
+
+1. Montrer que, pour tout réel $a$, $H_a = \{P \in E \mid P(a) = 0\}$ est un hyperplan de $E$, et que $K = \{P \in E \mid P'(0) = 0\}$ en est un aussi. En déduire que $\dim F \ge 3$ et $\dim G \ge 3$.
+2. Déterminer une base de $F$ et une base de $G$.
+3. Déterminer $F \cap G$, puis $F + G$ à l’aide de la formule de Grassmann. La somme $F + G$ est-elle directe ?
+4. Compléter une base de $F \cap G$ en une base de $G$, et en déduire un sous-espace $G'$ de $G$ tel que $E = F \oplus G'$. Décomposer les polynômes $1$ et $X^4$ sur cette somme directe.
+5. Plus généralement, deux sous-espaces de dimension $3$ d’un espace de dimension $5$ peuvent-ils être en somme directe ? Que peut-on dire de l’intersection de trois hyperplans d’un espace de dimension $5$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Des hyperplans, et une première minoration
+
+::: methode
+Un hyperplan est le noyau d’une forme linéaire **non nulle** : chaque condition « $P(a) = 0$ » est l’annulation d’une telle forme. Puis le cours dit que $m$ hyperplans d’un espace de dimension $n$ se coupent en dimension au moins $n - m$.
+:::
+
+::: etape Deux formes linéaires
+- $\varphi_a : P \mapsto P(a)$ est linéaire (évaluation), et non nulle : $\varphi_a(1) = 1$. Donc $H_a = \operatorname{Ker}\varphi_a$ est un hyperplan, de dimension $4$.
+- $\psi : P \mapsto P'(0)$ est linéaire (dérivation, puis évaluation), et non nulle : $\psi(X) = 1$. Donc $K = \operatorname{Ker}\psi$ est un hyperplan.
+:::
+
+::: etape La minoration
+$F = H_1 \cap H_{-1}$ et $G = H_0 \cap K$ sont des intersections de deux hyperplans d’un espace de dimension $5$ : leur dimension est au moins $5 - 2 = 3$.
+:::
+
+::: resultat
+$H_a$ et $K$ sont des hyperplans de $E$, et $\dim F \ge 3$, $\dim G \ge 3$.
+:::
+
+## Question 2 : Bases de $F$ et de $G$
+
+::: methode
+On traduit les conditions par des divisibilités (chapitre « Polynômes et fractions rationnelles »), puis on paramètre.
+:::
+
+::: etape Le sous-espace $F$
+$1$ et $-1$ sont des racines distinctes de $P$ si et seulement si $(X - 1)(X + 1) = X^2 - 1$ divise $P$. Comme $\deg P \le 4$, le quotient est de degré au plus $2$ :
+$$F = \{(X^2 - 1)Q \mid Q \in \mathbb{R}_2[X]\}.$$
+Donc
+$$
+\begin{aligned}
+F = \operatorname{Vect}\big(&X^2 - 1, X(X^2 - 1), \\
+&X^2(X^2 - 1)\big),
+\end{aligned}
+$$
+et cette famille est libre (degrés $2$, $3$, $4$ distincts).
+:::
+
+::: etape Le sous-espace $G$
+$P(0) = P'(0) = 0$ signifie que $0$ est racine au moins double, c’est-à-dire $X^2 \mid P$ : $G$ est l’ensemble des $X^2Q$, avec $Q \in \mathbb{R}_2[X]$, donc $G = \operatorname{Vect}(X^2, X^3, X^4)$.
+:::
+
+::: resultat
+$\big(X^2 - 1, X^3 - X, X^4 - X^2\big)$ est une base de $F$, $(X^2, X^3, X^4)$ une base de $G$ : $\dim F = \dim G = 3$, la minoration de la question 1 est atteinte.
+:::
+
+## Question 3 : Intersection et somme
+
+::: methode
+Un polynôme de $F \cap G$ est divisible par $X^2 - 1$ et par $X^2$, qui n’ont aucune racine commune : il est divisible par leur produit. La formule de Grassmann donne alors la dimension de la somme sans autre calcul.
+:::
+
+::: etape L’intersection
+$X^2 - 1$ et $X^2$ sont premiers entre eux, donc $P \in F \cap G$ si et seulement si $X^2(X^2 - 1) \mid P$. Comme $\deg P \le 4$, $P = \lambda X^2(X^2 - 1)$ :
+$$F \cap G = \operatorname{Vect}(X^4 - X^2).$$
+:::
+
+[IMAGE_1]
+
+::: etape La somme
+$$
+\begin{aligned}
+\dim(F + G) &= \dim F + \dim G \\
+&\quad - \dim(F \cap G) \\
+&= 3 + 3 - 1 = 5.
+\end{aligned}
+$$
+$F + G$ est un sous-espace de $E$ de dimension $5 = \dim E$ : $F + G = E$.
+:::
+
+::: resultat
+$F \cap G = \operatorname{Vect}(X^4 - X^2)$ et $F + G = E$ ; la somme n’est pas directe, car $F \cap G \ne \{0\}$.
+:::
+
+## Question 4 : Un supplémentaire de $F$ pris dans $G$
+
+::: methode
+La démonstration de la formule de Grassmann indique la marche à suivre : on complète une base de $F \cap G$ en une base de $G$ ; les vecteurs ajoutés engendrent un sous-espace $G'$ qui « apporte » à $F$ exactement ce qui lui manque.
+:::
+
+::: etape Compléter
+On complète $(X^4 - X^2)$ avec des vecteurs de la base $(X^2, X^3, X^4)$ de $G$ :
+- $X^2 \notin \operatorname{Vect}(X^4 - X^2)$, donc $(X^4 - X^2, X^2)$ est libre ;
+- $X^3$ n’est pas combinaison de $X^4 - X^2$ et de $X^2$ (aucune de ces combinaisons n’a de terme en $X^3$), donc $(X^4 - X^2, X^2, X^3)$ est libre : trois vecteurs dans $G$, de dimension $3$, c’est une base.
+
+On pose $G' = \operatorname{Vect}(X^2, X^3)$.
+:::
+
+::: etape $E = F \oplus G'$
+Si $aX^2 + bX^3 \in F$, l’évaluation en $1$ et en $-1$ donne $a + b = 0$ et $a - b = 0$, donc $a = b = 0$ : $F \cap G' = \{0\}$. Et $\dim F + \dim G' = 3 + 2 = 5$.
+:::
+
+::: etape Deux décompositions
+On cherche $1 = f + aX^2 + bX^3$ avec $f = 1 - aX^2 - bX^3 \in F$ : $f(1) = 1 - a - b = 0$ et $f(-1) = 1 - a + b = 0$, donc $b = 0$ et $a = 1$. De même pour $X^4$ : $f = X^4 - aX^2 - bX^3$ s’annule en $\pm 1$ si et seulement si $a = 1$ et $b = 0$.
+:::
+
+::: resultat
+$E = F \oplus \operatorname{Vect}(X^2, X^3)$, et
+$$1 = (1 - X^2) + X^2$$
+$$X^4 = (X^4 - X^2) + X^2$$
+où $1 - X^2$ et $X^4 - X^2$ appartiennent à $F$.
+:::
+
+::: attention
+$G$ lui-même n’est pas un supplémentaire de $F$ (l’intersection est une droite) : il faut en retirer une « direction », celle de $F \cap G$. Le choix de $G'$ n’est d’ailleurs pas unique.
+:::
+
+## Question 5 : Le cas général
+
+::: methode
+La formule de Grassmann, lue à l’envers, minore la dimension de l’intersection : $\dim(F \cap G)$ est égale à $\dim F + \dim G - \dim(F + G)$, et $\dim(F + G) \le \dim E$.
+:::
+
+::: etape Deux sous-espaces de dimension $3$
+$$\dim(F \cap G) \ge 3 + 3 - 5 = 1.$$
+:::
+
+::: etape Trois hyperplans
+D’après le cours, l’intersection de trois hyperplans d’un espace de dimension $5$ est de dimension au moins $5 - 3 = 2$.
+:::
+
+::: resultat
+Non : deux sous-espaces de dimension $3$ d’un espace de dimension $5$ ont toujours une intersection non nulle. Trois hyperplans d’un espace de dimension $5$ se coupent selon un sous-espace de dimension au moins $2$.
+:::
+
+::: retenir
+Dès que $\dim F + \dim G \gt \dim E$, on a $F \cap G \ne \{0\}$ : « trop de dimensions » forcent une intersection non nulle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $H_a = \operatorname{Ker}(P \mapsto P(a))$ et $K = \operatorname{Ker}(P \mapsto P'(0))$ sont des hyperplans ; $F$ et $G$ sont des intersections de deux hyperplans, donc de dimension au moins $3$.
+2. Base de $F$ : $\big(X^2 - 1, X^3 - X, X^4 - X^2\big)$ ; base de $G$ : $(X^2, X^3, X^4)$.
+3. $F \cap G = \operatorname{Vect}(X^4 - X^2)$, $F + G = E$, somme non directe.
+4. $G' = \operatorname{Vect}(X^2, X^3)$ ; $1 = (1 - X^2) + X^2$ et $X^4 = (X^4 - X^2) + X^2$.
+5. Non, l’intersection est de dimension au moins $1$ ; trois hyperplans se coupent en dimension au moins $2$.
+
+===
+
+=== Type concours - Noyaux et images itérés : le lemme de Fitting
+Id: 5728
+Difficulté: hard
+Image: v1_n469_ex5728_1_n11_dimensions.png
+
+Énoncé: <!-- optitab:1 -->
+Soient $E$ un $\mathbb{K}$-espace vectoriel de dimension finie $n \ge 1$ et $u \in \mathcal{L}(E)$. Pour $k \in \mathbb{N}$, on note
+$$N_k = \operatorname{Ker}\left(u^k\right), \quad I_k = \operatorname{Im}\left(u^k\right),$$
+avec $u^0 = \mathrm{id}_E$.
+
+1. Montrer que la suite $(N_k)$ est croissante pour l’inclusion, que la suite $(I_k)$ est décroissante, et que $\dim N_k + \dim I_k = n$ pour tout $k$.
+2. Stabilisation.
+   - a) Montrer que, s’il existe $r \in \mathbb{N}$ tel que $N_r = N_{r+1}$, alors $N_k = N_r$ pour tout $k \ge r$.
+   - b) En déduire qu’il existe un plus petit entier $r$ tel que $N_r = N_{r+1}$, que $r \le n$, et que $I_k = I_r$ pour tout $k \ge r$.
+3. Montrer que $E = N_r \oplus I_r$.
+4. Montrer que $N_r$ et $I_r$ sont stables par $u$, que l’endomorphisme de $I_r$ induit par $u$ est un automorphisme, et que celui de $N_r$ induit par $u$ est nilpotent (sa puissance $r$-ième est nulle).
+5. Exemple : $E = \mathbb{R}_3[X]$ et $u(P) = P(0) + P''$. Déterminer $N_k$ et $I_k$ pour $0 \le k \le 3$, l’entier $r$, et la décomposition de la question 3.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Monotonie des deux suites
+
+::: methode
+Une puissance de plus ne peut que « tuer » davantage de vecteurs et en « atteindre » moins. Le théorème du rang, appliqué à $u^k$, relie les deux suites.
+:::
+
+::: etape Les inclusions
+- Si $u^k(x) = 0$, alors $u^{k+1}(x) = u\big(u^k(x)\big) = u(0) = 0$ : $N_k \subset N_{k+1}$.
+- $u^{k+1}(x) = u^k\big(u(x)\big)$ appartient à $I_k$ : $I_{k+1} \subset I_k$.
+:::
+
+::: etape Les dimensions
+Le théorème du rang appliqué à $u^k$ donne
+$$
+\begin{aligned}
+n &= \dim \operatorname{Ker}\left(u^k\right) + \operatorname{rg}\left(u^k\right) \\
+&= \dim N_k + \dim I_k.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$N_0 = \{0\} \subset N_1 \subset N_2 \subset \cdots$, $I_0 = E \supset I_1 \supset I_2 \supset \cdots$, et $\dim N_k + \dim I_k = n$.
+:::
+
+## Question 2 : La suite des noyaux se stabilise
+
+::: methode
+- a) On propage l’égalité d’un rang au suivant : un vecteur de $N_{k+2}$ est envoyé par $u$ dans $N_{k+1}$.
+- b) Tant que la suite n’est pas stationnaire, la dimension augmente d’au moins $1$ à chaque rang, ce qui ne peut pas durer au-delà de $n$ rangs.
+:::
+
+::: etape a) Propagation
+Supposons $N_k = N_{k+1}$ pour un $k \ge r$, et soit $x \in N_{k+2}$. Alors $u^{k+1}\big(u(x)\big) = 0$, donc $u(x) \in N_{k+1} = N_k$, c’est-à-dire $u^k\big(u(x)\big) = 0$ : $x \in N_{k+1}$. Ainsi $N_{k+2} \subset N_{k+1}$, et l’inclusion inverse est vraie : $N_{k+2} = N_{k+1}$. Par récurrence à partir de $k = r$, $N_k = N_r$ pour tout $k \ge r$.
+:::
+
+::: etape b) Existence de $r$ et majoration
+Si $N_k \subsetneq N_{k+1}$, alors $\dim N_k \lt \dim N_{k+1}$ (un sous-espace contenu dans un autre et de même dimension lui est égal). Si les inclusions $N_0 \subsetneq N_1 \subsetneq \cdots \subsetneq N_{n+1}$ étaient toutes strictes, on aurait $\dim N_{n+1} \ge n + 1 \gt n$ : c’est impossible. Il existe donc $k \le n$ tel que $N_k = N_{k+1}$ ; on note $r$ le plus petit.
+:::
+
+::: etape b) Les images
+Pour $k \ge r$, $\dim I_k = n - \dim N_k$, qui vaut $n - \dim N_r = \dim I_r$ ; et $I_k \subset I_r$ : donc $I_k = I_r$.
+:::
+
+::: resultat
+Il existe un plus petit entier $r \le n$ tel que $N_r = N_{r+1}$ ; à partir de ce rang, les deux suites sont constantes : $N_k = N_r$ et $I_k = I_r$ pour tout $k \ge r$.
+:::
+
+## Question 3 : La décomposition de Fitting
+
+::: methode
+D’après la question 1, $\dim N_r + \dim I_r = n$ : par la caractérisation dimensionnelle, il suffit de prouver $N_r \cap I_r = \{0\}$. L’outil est l’égalité $N_{2r} = N_r$.
+:::
+
+::: etape L’intersection
+Soit $x \in N_r \cap I_r$ : $x = u^r(y)$ et $u^r(x) = 0$. Alors $u^{2r}(y) = 0$, donc $y \in N_{2r} = N_r$, d’où $x = u^r(y) = 0$.
+:::
+
+::: resultat
+$E = N_r \oplus I_r$.
+:::
+
+::: attention
+Pour $k \lt r$, on n’a pas en général $E = N_k \oplus I_k$ : avec $k = 1$, c’est faux dès que $\operatorname{Im} u \cap \operatorname{Ker} u \ne \{0\}$ (exemple de la question 5).
+:::
+
+## Question 4 : Ce que fait $u$ sur chaque morceau
+
+::: methode
+La stabilité vient de ce que $u$ commute avec $u^r$. Sur $I_r$, on montre que l’endomorphisme induit est surjectif, grâce à $I_{r+1} = I_r$ ; en dimension finie, cela suffit pour être bijectif.
+:::
+
+::: etape Stabilité
+- Si $x \in N_r$, alors $u^r\big(u(x)\big) = u\big(u^r(x)\big) = u(0) = 0$ : $u(x) \in N_r$.
+- Si $x = u^r(y) \in I_r$, alors $u(x) = u^r\big(u(y)\big) \in I_r$.
+:::
+
+::: etape Sur $I_r$ : un automorphisme
+Notons $v : I_r \to I_r$, $x \mapsto u(x)$. Son image est $u(I_r) = u\big(u^r(E)\big) = I_{r+1} = I_r$ : $v$ est surjectif. C’est un endomorphisme de l’espace de dimension finie $I_r$ : il est bijectif.
+:::
+
+::: etape Sur $N_r$ : un nilpotent
+Notons $w : N_r \to N_r$, $x \mapsto u(x)$. Pour $x \in N_r$, $w^r(x) = u^r(x) = 0$ : $w^r = 0$.
+:::
+
+::: resultat
+$N_r$ et $I_r$ sont stables par $u$ ; $u$ induit un automorphisme de $I_r$ et un endomorphisme nilpotent de $N_r$.
+:::
+
+::: retenir
+Le lemme de Fitting découpe tout endomorphisme en une partie inversible et une partie nilpotente, sur deux sous-espaces supplémentaires : c’est une première étape vers la réduction des endomorphismes (deuxième année).
+:::
+
+## Question 5 : Un exemple dans $\mathbb{R}_3[X]$
+
+::: methode
+On calcule $u$, puis $u^2$, sur un polynôme général $P = a + bX + cX^2 + dX^3$ ; les noyaux sont des systèmes, les images sont engendrées par les images de la base canonique.
+:::
+
+::: etape Les puissances de $u$
+$$
+\begin{aligned}
+u(P) &= (a + 2c) + 6dX \\
+u^2(P) &= u\big((a + 2c) + 6dX\big) \\
+&= a + 2c
+\end{aligned}
+$$
+puis, comme $u(1) = 1$, $u^k(P) = a + 2c$ pour tout $k \ge 2$.
+:::
+
+::: etape Noyaux et images
+- $N_1$ : $a + 2c = 0$ et $d = 0$, donc $N_1 = \operatorname{Vect}(X, X^2 - 2)$, de dimension $2$. Et $I_1$ est engendrée par $u(1) = 1$, $u(X) = 0$, $u(X^2) = 2$ et $u(X^3) = 6X$ : $I_1 = \operatorname{Vect}(1, X)$.
+- $N_2$ : $a + 2c = 0$, donc $N_2 = \operatorname{Vect}(X, X^2 - 2, X^3)$, de dimension $3$. Et $I_2 = \operatorname{Vect}(1)$.
+- $N_3 = N_2$ et $I_3 = I_2$ ; bien sûr $N_0 = \{0\}$ et $I_0 = E$.
+:::
+
+[IMAGE_1]
+
+::: etape La décomposition
+$r = 2$ (car $N_1 \ne N_2 = N_3$). Le polynôme $1$ n’est pas dans $N_2$ ($a + 2c = 1$), et $3 + 1 = 4$ : $\mathbb{R}_3[X] = N_2 \oplus I_2$. Explicitement,
+$$P = \big(P - (a + 2c)\big) + (a + 2c),$$
+avec $P - (a + 2c) \in N_2$. Sur $I_2$, $u$ est l’identité ; sur $N_2$, $u(X) = u(X^2 - 2) = 0$ et $u(X^3) = 6X$, donc $u^2 = 0$.
+:::
+
+::: resultat
+Dimensions de $N_0, N_1, N_2, N_3$ : $0, 2, 3, 3$ ; de $I_0, \dots, I_3$ : $4, 2, 1, 1$. Ainsi $r = 2$ et
+$$
+\begin{aligned}
+\mathbb{R}_3[X] &= \operatorname{Vect}(X, X^2 - 2, X^3) \\
+&\quad \oplus \operatorname{Vect}(1).
+\end{aligned}
+$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $N_k \subset N_{k+1}$, $I_{k+1} \subset I_k$ ; théorème du rang pour $u^k$.
+2. a) si $x \in N_{k+2}$, alors $u(x) \in N_{k+1} = N_k$, donc $x \in N_{k+1}$ ; b) les dimensions ne peuvent augmenter strictement plus de $n$ fois : $r \le n$ ; $I_k \subset I_r$ et mêmes dimensions.
+3. $N_r \cap I_r = \{0\}$ grâce à $N_{2r} = N_r$, et $\dim N_r + \dim I_r = n$.
+4. $u$ commute avec $u^r$ ; $u(I_r) = I_{r+1} = I_r$ (automorphisme) ; $u^r = 0$ sur $N_r$.
+5. $N_1 = \operatorname{Vect}(X, X^2 - 2)$, $N_2 = N_3 = \operatorname{Vect}(X, X^2 - 2, X^3)$ ; $I_1 = \operatorname{Vect}(1, X)$, $I_2 = I_3 = \operatorname{Vect}(1)$ ; $r = 2$.
+
+===
+
+=== Type concours - Rang d’une composée : inégalité de Sylvester et endomorphismes tels que Ker u = Im u
+Id: 5729
+Difficulté: hard
+Image: v1_n469_ex5729_1_n12_schema.png,v1_n469_ex5729_2_n12_schema_corrige.png,v1_n469_ex5729_3_n12_chaines.png
+
+Énoncé: <!-- optitab:1 -->
+Dans tout l’exercice, $E$, $F$, $G$ sont des $\mathbb{K}$-espaces vectoriels de dimension finie, $u \in \mathcal{L}(E, F)$ et $v \in \mathcal{L}(F, G)$.
+
+[IMAGE_1]
+
+1. On note $w$ la restriction de $v$ à $\operatorname{Im} u$, vue comme application de $\operatorname{Im} u$ dans $G$. Montrer que $\operatorname{Im} w = \operatorname{Im}(v \circ u)$ et $\operatorname{Ker} w = \operatorname{Ker} v \cap \operatorname{Im} u$. En déduire
+   $$\operatorname{rg}(v \circ u) = \operatorname{rg}(u) - \dim(\operatorname{Ker} v \cap \operatorname{Im} u).$$
+2. En déduire que $\operatorname{rg}(v \circ u) \le \min\big(\operatorname{rg}(u), \operatorname{rg}(v)\big)$, ainsi que l’**inégalité de Sylvester** :
+   $$\operatorname{rg}(v \circ u) \ge \operatorname{rg}(u) + \operatorname{rg}(v) - \dim F.$$
+3. Montrer que si $v \circ u = 0$, alors $\operatorname{rg}(u) + \operatorname{rg}(v) \le \dim F$. En déduire que si $u \in \mathcal{L}(E)$ vérifie $u \circ u = 0$, alors $\operatorname{rg}(u) \le \dfrac{n}{2}$, où $n = \dim E$.
+4. Soit $n = \dim E \ge 1$. Montrer qu’il existe $u \in \mathcal{L}(E)$ tel que $\operatorname{Ker} u = \operatorname{Im} u$ si et seulement si $n$ est pair. Expliciter un tel endomorphisme de $\mathbb{R}_3[X]$.
+5. Soient $u, u' \in \mathcal{L}(E, F)$. Montrer que $\operatorname{rg}(u + u') \le \operatorname{rg}(u) + \operatorname{rg}(u')$, puis que
+   $$\big|\operatorname{rg}(u) - \operatorname{rg}(u')\big| \le \operatorname{rg}(u - u').$$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le rang d’une composée, exactement
+
+::: methode
+Dans $v \circ u$, l’application $v$ n’agit que sur les vecteurs de $\operatorname{Im} u$. On applique donc le théorème du rang à la restriction de $v$ à $\operatorname{Im} u$, plutôt qu’à $v$ tout entière.
+:::
+
+::: etape Image et noyau de $w$
+$w$ est linéaire (restriction d’une application linéaire à un sous-espace).
+- Son image est
+$$
+\begin{aligned}
+\operatorname{Im} w &= v(\operatorname{Im} u) = v\big(u(E)\big) \\
+&= \operatorname{Im}(v \circ u).
+\end{aligned}
+$$
+- Son noyau est formé des $y \in \operatorname{Im} u$ tels que $v(y) = 0$ : $\operatorname{Ker} w = \operatorname{Ker} v \cap \operatorname{Im} u$.
+:::
+
+::: etape Théorème du rang pour $w$
+L’espace de départ de $w$ est $\operatorname{Im} u$, de dimension $\operatorname{rg}(u)$ :
+$$
+\begin{aligned}
+\operatorname{rg}(u) = &\dim(\operatorname{Ker} v \cap \operatorname{Im} u) \\
+&+ \operatorname{rg}(v \circ u).
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\operatorname{rg}(v \circ u) = \operatorname{rg}(u) - \dim(\operatorname{Ker} v \cap \operatorname{Im} u)$.
+:::
+
+::: retenir
+La perte de rang dans une composée est exactement la dimension de la partie de l’image de $u$ que $v$ écrase.
+:::
+
+## Question 2 : Majoration et minoration
+
+::: methode
+Tout revient à encadrer $\dim(\operatorname{Ker} v \cap \operatorname{Im} u)$ : cette dimension est positive, et au plus égale à $\dim \operatorname{Ker} v$, que le théorème du rang exprime à l’aide de $\operatorname{rg}(v)$.
+:::
+
+::: etape Majoration
+- La dimension soustraite est positive : $\operatorname{rg}(v \circ u) \le \operatorname{rg}(u)$.
+- $\operatorname{Im}(v \circ u) = v(\operatorname{Im} u) \subset \operatorname{Im} v$ : $\operatorname{rg}(v \circ u) \le \operatorname{rg}(v)$.
+:::
+
+::: etape Minoration
+$\operatorname{Ker} v \cap \operatorname{Im} u \subset \operatorname{Ker} v$, et le théorème du rang pour $v$ donne $\dim \operatorname{Ker} v = \dim F - \operatorname{rg}(v)$. Donc
+$$
+\begin{aligned}
+\operatorname{rg}(v \circ u) &\ge \operatorname{rg}(u) - \dim \operatorname{Ker} v \\
+&= \operatorname{rg}(u) + \operatorname{rg}(v) - \dim F.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$
+\begin{aligned}
+&\operatorname{rg}(u) + \operatorname{rg}(v) - \dim F \\
+&\le \operatorname{rg}(v \circ u) \\
+&\le \min\big(\operatorname{rg}(u), \operatorname{rg}(v)\big).
+\end{aligned}
+$$
+:::
+
+## Question 3 : Quand la composée est nulle
+
+::: methode
+On applique la minoration de Sylvester avec $\operatorname{rg}(v \circ u) = 0$, puis le cas particulier $E = F = G$ et $v = u$.
+:::
+
+::: etape Cas $v \circ u = 0$
+$0 \ge \operatorname{rg}(u) + \operatorname{rg}(v) - \dim F$, c’est-à-dire $\operatorname{rg}(u) + \operatorname{rg}(v) \le \dim F$.
+:::
+
+::: etape Cas $u \circ u = 0$
+Avec $v = u$ et $F = E$ : $2\operatorname{rg}(u) \le n$. On le voit aussi directement : $u \circ u = 0$ signifie $\operatorname{Im} u \subset \operatorname{Ker} u$, donc $\operatorname{rg}(u) \le \dim \operatorname{Ker} u = n - \operatorname{rg}(u)$.
+:::
+
+::: resultat
+$v \circ u = 0 \Rightarrow \operatorname{rg}(u) + \operatorname{rg}(v) \le \dim F$ ; en particulier, $u \circ u = 0 \Rightarrow \operatorname{rg}(u) \le \dfrac{n}{2}$.
+:::
+
+## Question 4 : Endomorphismes tels que $\operatorname{Ker} u = \operatorname{Im} u$
+
+::: methode
+Le sens direct est un calcul de dimensions. Pour la réciproque, on **construit** $u$ en choisissant librement l’image d’une base : on envoie la seconde moitié de la base sur la première, et la première sur $0$.
+:::
+
+::: etape Condition nécessaire
+Si $\operatorname{Ker} u = \operatorname{Im} u$, le théorème du rang donne $n = \dim \operatorname{Ker} u + \operatorname{rg}(u) = 2\operatorname{rg}(u)$ : $n$ est pair.
+:::
+
+::: etape Condition suffisante
+Soit $n = 2m$ et $(e_1, \dots, e_{2m})$ une base de $E$. D’après le théorème de détermination par l’image d’une base, il existe un unique $u \in \mathcal{L}(E)$ tel que
+$$u(e_k) = 0 \text{ et } u(e_{m+k}) = e_k$$
+pour $1 \le k \le m$.
+- $\operatorname{Im} u$ est engendrée par les $u(e_j)$, c’est-à-dire par $0$ et $e_1, \dots, e_m$ : $\operatorname{Im} u = \operatorname{Vect}(e_1, \dots, e_m)$, de dimension $m$.
+- $\operatorname{Ker} u$ contient $e_1, \dots, e_m$, donc $\operatorname{Vect}(e_1, \dots, e_m)$ ; et $\dim \operatorname{Ker} u = 2m - m = m$ : il y a égalité.
+:::
+
+[IMAGE_3]
+
+::: etape Dans $\mathbb{R}_3[X]$
+Avec $m = 2$ et la base $(1, X, X^2, X^3)$ : $u(1) = u(X) = 0$, $u(X^2) = 1$ et $u(X^3) = X$, c’est-à-dire
+$$u(a + bX + cX^2 + dX^3) = c + dX.$$
+Alors $\operatorname{Ker} u = \operatorname{Im} u = \mathbb{R}_1[X]$. La formule de la question 1 le confirme :
+$$
+\begin{aligned}
+\operatorname{rg}(u \circ u) &= 2 - \dim(\operatorname{Ker} u \cap \operatorname{Im} u) \\
+&= 2 - 2 = 0.
+\end{aligned}
+$$
+:::
+
+::: resultat
+Il existe $u \in \mathcal{L}(E)$ tel que $\operatorname{Ker} u = \operatorname{Im} u$ si et seulement si $n$ est pair ; dans $\mathbb{R}_3[X]$, $u(a + bX + cX^2 + dX^3) = c + dX$ convient.
+:::
+
+::: attention
+Le théorème du rang ne dit pas que $\operatorname{Ker} u$ et $\operatorname{Im} u$ sont supplémentaires : ici, ils sont **égaux**.
+:::
+
+## Question 5 : Le rang d’une somme
+
+::: methode
+L’image d’une somme est contenue dans la somme des images, et la formule de Grassmann majore la dimension d’une somme. Pour la seconde inégalité, on écrit $u$ comme la somme $(u - u') + u'$, comme pour l’inégalité triangulaire.
+:::
+
+::: etape Majoration
+Pour tout $x$, $(u + u')(x) = u(x) + u'(x)$ : $\operatorname{Im}(u + u') \subset \operatorname{Im} u + \operatorname{Im} u'$. Donc
+$$
+\begin{aligned}
+\operatorname{rg}(u + u') &\le \dim(\operatorname{Im} u + \operatorname{Im} u') \\
+&\le \operatorname{rg}(u) + \operatorname{rg}(u').
+\end{aligned}
+$$
+:::
+
+::: etape L’inégalité « triangulaire »
+$u = (u - u') + u'$ donne $\operatorname{rg}(u) \le \operatorname{rg}(u - u') + \operatorname{rg}(u')$. De même, $u' = (u' - u) + u$, et $\operatorname{rg}(u' - u) = \operatorname{rg}(u - u')$ (les images de $f$ et de $-f$ sont égales), donc $\operatorname{rg}(u') \le \operatorname{rg}(u - u') + \operatorname{rg}(u)$.
+:::
+
+::: resultat
+$\operatorname{rg}(u + u') \le \operatorname{rg}(u) + \operatorname{rg}(u')$ et $\big|\operatorname{rg}(u) - \operatorname{rg}(u')\big| \le \operatorname{rg}(u - u')$.
+:::
+
+::: retenir
+Le rang se comporte comme une longueur : il vérifie une inégalité triangulaire. Le rang de la différence mesure l’écart entre deux applications linéaires.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Im} w = \operatorname{Im}(v \circ u)$, $\operatorname{Ker} w = \operatorname{Ker} v \cap \operatorname{Im} u$ ; théorème du rang pour $w$.
+2. La dimension de $\operatorname{Ker} v \cap \operatorname{Im} u$ est comprise entre $0$ et $\dim F - \operatorname{rg}(v)$ ; $\operatorname{Im}(v \circ u) \subset \operatorname{Im} v$.
+3. $\operatorname{rg}(u) + \operatorname{rg}(v) \le \dim F$ ; $u^2 = 0 \Rightarrow \operatorname{rg}(u) \le \dfrac{n}{2}$.
+4. Nécessaire : $n = 2\operatorname{rg}(u)$ ; suffisant : $u(e_k) = 0$, $u(e_{m+k}) = e_k$ ; dans $\mathbb{R}_3[X]$ : $u(a + bX + cX^2 + dX^3) = c + dX$.
+5. $\operatorname{Im}(u + u') \subset \operatorname{Im} u + \operatorname{Im} u'$ ; $u = (u - u') + u'$ et symétriquement.
+
+===

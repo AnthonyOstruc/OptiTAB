@@ -76,7 +76,7 @@ export function usePaysNiveauConfig() {
       }
 
       // S'assurer que les utilisateurs normaux ont toujours le rôle "student"
-      selectedRole.value = userStore.isAdmin ? userRole.value : 'student'
+      selectedRole.value = (userStore.isAdmin || userStore.isTeacher) ? userRole.value : 'student'
     } catch (error) {
       console.error('Error loading data:', error)
       showToast('Erreur lors du chargement des données', 'error')
@@ -165,7 +165,7 @@ export function usePaysNiveauConfig() {
 
   const selectRole = (role) => {
     // Permettre à tous les utilisateurs de sélectionner "student" ou "parent"
-    if (role === 'student' || role === 'parent') {
+    if (role === 'student' || role === 'parent' || (role === 'teacher' && userStore.isTeacher)) {
       selectedRole.value = role
     }
   }

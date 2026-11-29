@@ -1,0 +1,262 @@
+Titre: Chaînes de Markov
+
+<!-- optitab:1 -->
+::: objectifs
+Modéliser une situation aléatoire qui évolue par étapes à l’aide d’une chaîne de Markov à deux ou trois états ; écrire sa matrice de transition et son graphe probabiliste ; calculer la distribution après $n$ étapes ($\pi_n = \pi_0P^n$) ; déterminer une distribution invariante et étudier le comportement à long terme. Programme de Terminale, option Mathématiques expertes (graphes et matrices).
+:::
+
+::: prerequis
+Calcul matriciel et puissances de matrices (chapitre précédent), probabilités conditionnelles et formule des probabilités totales, suites arithmético-géométriques.
+:::
+
+## I. Matrice de transition et graphe probabiliste
+
+::: definition
+Un système peut se trouver dans deux ou trois **états** ; on note $X_n$ son état à l’étape $n$ ($n = 0, 1, 2, \dots$). La suite $(X_n)$ est une **chaîne de Markov** si la probabilité de passer de l’état $i$ à l’état $j$ ne dépend que de $i$ et de $j$ (ni de $n$, ni des états antérieurs). On note
+
+$$p_{ij} = P_{(X_n = i)}(X_{n+1} = j)$$
+
+La **matrice de transition** est $P = (p_{ij})$ : la ligne $i$ correspond à l’état de départ, la colonne $j$ à l’état d’arrivée. Le **graphe pondéré associé** a un sommet par état et un arc $i \to j$ de poids $p_{ij}$ lorsque $p_{ij} \neq 0$ (une boucle si $i = j$).
+:::
+
+::: propriete
+Les coefficients de $P$ sont positifs ou nuls et la **somme des coefficients de chaque ligne vaut $1$** : sur le graphe, les poids des arcs qui partent d’un sommet, boucle comprise, ont pour somme $1$.
+:::
+
+::: exemple Deux états
+Chaque semaine, un abonné utilise l’une de deux plateformes $A$ et $B$. S’il est sur $A$, il y reste la semaine suivante avec la probabilité $0{,}8$ ; s’il est sur $B$, il passe sur $A$ avec la probabilité $0{,}3$. Dans l’ordre $A$, $B$ :
+
+$$P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}3 & 0{,}7 \end{pmatrix}$$
+:::
+
+[IMAGE_1]
+
+## II. Distribution après $n$ transitions
+
+::: definition
+La **distribution** à l’étape $n$ est la matrice ligne $\pi_n$ des probabilités des états ; pour deux états, $\pi_n = \begin{pmatrix} P(X_n = A) & P(X_n = B) \end{pmatrix}$. La matrice $\pi_0$ est la **distribution initiale**.
+:::
+
+::: theoreme
+Pour tout entier $n \geq 0$ :
+
+- $\pi_{n+1} = \pi_nP$, donc $\pi_n = \pi_0P^n$ ;
+- le coefficient $(P^n)_{ij}$ est la probabilité de passer de l’état $i$ à l’état $j$ en $n$ transitions : $(P^n)_{ij} = P_{(X_0 = i)}(X_n = j)$.
+:::
+
+::: demonstration
+Les événements $(X_n = k)$, pour les différents états $k$, forment une partition. D’après la formule des probabilités totales, $P(X_{n+1} = j)$ est la somme, sur tous les états $k$, des produits $P(X_n = k) \times P_{(X_n = k)}(X_{n+1} = j)$. Comme $P_{(X_n = k)}(X_{n+1} = j) = p_{kj}$ :
+
+$$P(X_{n+1} = j) = \sum_{k} P(X_n = k)\,p_{kj}$$
+
+C’est le coefficient $j$ de la matrice ligne $\pi_nP$ : donc $\pi_{n+1} = \pi_nP$, et par récurrence $\pi_n = \pi_0P^n$.
+
+Si la chaîne part de l’état $i$ avec certitude, $\pi_0$ a un $1$ en position $i$ et des $0$ ailleurs : $\pi_n = \pi_0P^n$ est alors la ligne $i$ de $P^n$, et son coefficient $j$ est $(P^n)_{ij}$.
+:::
+
+::: exemple
+L’abonné est sur $A$ au départ : $\pi_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$. Alors
+
+$$\pi_1 = \pi_0P = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$$
+
+Pour $\pi_2 = \pi_1P$, on calcule ses deux coefficients :
+
+$$
+\begin{aligned}
+0{,}8 \times 0{,}8 + 0{,}2 \times 0{,}3 &= 0{,}7 \\
+0{,}8 \times 0{,}2 + 0{,}2 \times 0{,}7 &= 0{,}3
+\end{aligned}
+$$
+
+donc $\pi_2 = \begin{pmatrix} 0{,}7 & 0{,}3 \end{pmatrix}$.
+
+La probabilité qu’il soit sur $A$ deux semaines plus tard est $0{,}7$ : c’est aussi le coefficient $(P^2)_{AA}$, car $P^2 = \begin{pmatrix} 0{,}7 & 0{,}3 \\ 0{,}45 & 0{,}55 \end{pmatrix}$.
+:::
+
+::: attention
+La distribution est une matrice **ligne**, placée **à gauche** de $P$ : $\pi_{n+1} = \pi_nP$, et non $P\pi_n$.
+:::
+
+## III. Distribution invariante et comportement à long terme
+
+::: definition
+Une distribution $\pi$ (matrice ligne à coefficients positifs ou nuls, de somme $1$) est **invariante** si $\pi P = \pi$ : si la chaîne a la distribution $\pi$ à une étape, elle la garde à toutes les étapes suivantes.
+:::
+
+::: methode Déterminer une distribution invariante
+On pose $\pi = \begin{pmatrix} p & q \end{pmatrix}$ (ou $\pi = \begin{pmatrix} a & b & c \end{pmatrix}$ pour trois états), on écrit le système $\pi P = \pi$ et on lui ajoute l’équation $p + q = 1$ (ou $a + b + c = 1$).
+:::
+
+::: exemple
+Pour $P = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}3 & 0{,}7 \end{pmatrix}$, la première équation de $\pi P = \pi$ est $0{,}8p + 0{,}3q = p$, soit $0{,}3q = 0{,}2p$, c’est-à-dire $q = \dfrac{2}{3}p$ (la seconde équation donne la même condition). Avec $p + q = 1$ : $\dfrac{5}{3}p = 1$, donc $p = 0{,}6$ et $q = 0{,}4$. La distribution invariante est $\pi = \begin{pmatrix} 0{,}6 & 0{,}4 \end{pmatrix}$.
+:::
+
+::: exemple Évolution à long terme
+Avec $a_n = P(X_n = A)$, on a $P(X_n = B) = 1 - a_n$, donc
+
+$$
+\begin{aligned}
+a_{n+1} &= 0{,}8a_n + 0{,}3(1 - a_n) \\
+&= 0{,}5a_n + 0{,}3
+\end{aligned}
+$$
+
+Ainsi $a_{n+1} - 0{,}6 = 0{,}5(a_n - 0{,}6)$ : la suite $(a_n - 0{,}6)$ est géométrique de raison $0{,}5$ et $a_n = 0{,}6 + (a_0 - 0{,}6) \times 0{,}5^n$. Comme $0{,}5^n$ tend vers $0$, $a_n$ tend vers $0{,}6$ : quelle que soit la distribution initiale, $\pi_n$ se rapproche de la distribution invariante $\begin{pmatrix} 0{,}6 & 0{,}4 \end{pmatrix}$.
+:::
+
+[IMAGE_2]
+
+::: exemple Trois états
+Un pion se déplace sur trois cases alignées $A$, $B$, $C$. Depuis $A$ (ou depuis $C$), il reste sur place ou va en $B$, avec la probabilité $0{,}5$ chaque fois ; depuis $B$, il reste en $B$ avec la probabilité $0{,}5$ et va en $A$ ou en $C$ avec la probabilité $0{,}25$ chaque fois. Dans l’ordre $A$, $B$, $C$ :
+
+$$P = \begin{pmatrix} 0{,}5 & 0{,}5 & 0 \\ 0{,}25 & 0{,}5 & 0{,}25 \\ 0 & 0{,}5 & 0{,}5 \end{pmatrix}$$
+
+Avec $\pi = \begin{pmatrix} a & b & c \end{pmatrix}$, le système $\pi P = \pi$ s’écrit
+
+$$\begin{cases} 0{,}5a + 0{,}25b = a \\ 0{,}5a + 0{,}5b + 0{,}5c = b \\ 0{,}25b + 0{,}5c = c \end{cases}$$
+
+La première équation donne $b = 2a$, la troisième $b = 2c$. Avec $a + b + c = 1$ : $a + 2a + a = 1$, donc $a = c = 0{,}25$ et $b = 0{,}5$ (la deuxième équation est alors vérifiée). La distribution invariante est $\begin{pmatrix} 0{,}25 & 0{,}5 & 0{,}25 \end{pmatrix}$.
+:::
+
+[IMAGE_3]
+
+## IV. Calcul avec Python
+
+Le programme suivant calcule $\pi_n = \pi_0P^n$ en appliquant $n$ fois la relation $\pi_{k+1} = \pi_kP$ (les listes représentent les matrices ligne par ligne).
+
+```python
+def distrib(pi, P, n):
+    k = len(P)
+    for _ in range(n):
+        pi = [sum(pi[i] * P[i][j]
+              for i in range(k))
+              for j in range(k)]
+    return pi
+
+P = [[0.8, 0.2],
+     [0.3, 0.7]]
+pi = distrib([1, 0], P, 2)
+print([round(p, 4)
+       for p in pi])
+# affiche [0.7, 0.3]
+```
+
+Avec $n = 20$, le programme affiche `[0.6, 0.4]` : on retrouve la distribution invariante.
+
+## V. Chaîne à deux états : étude générale
+
+::: propriete Chaîne à deux états
+Soit une chaîne à deux états $A$ et $B$ de matrice de transition $P = \begin{pmatrix} 1 - a & a \\ b & 1 - b \end{pmatrix}$, avec $0 \lt a \lt 1$ et $0 \lt b \lt 1$. On note $p_n = P(X_n = A)$.
+
+1. Pour tout entier $n$, $p_{n+1} = (1 - a - b)p_n + b$.
+2. La distribution invariante est $\pi = \begin{pmatrix} \frac{b}{a + b} & \frac{a}{a + b} \end{pmatrix}$.
+3. Avec $\ell = \frac{b}{a + b}$, on a $p_n = \ell + (p_0 - \ell)(1 - a - b)^n$, et $(p_n)$ converge vers $\ell$.
+:::
+
+::: demonstration
+1. Probabilités totales : $p_{n+1} = (1 - a)p_n + b(1 - p_n)$, soit $(1 - a - b)p_n + b$.
+2. Avec $\pi = \begin{pmatrix} p & q \end{pmatrix}$, la première équation de $\pi P = \pi$ s’écrit $(1 - a)p + bq = p$, soit $bq = ap$. Avec $p + q = 1$, on obtient $p = \frac{b}{a + b}$ et $q = \frac{a}{a + b}$.
+3. Le réel $\ell$ vérifie $\ell = (1 - a - b)\ell + b$, puisque $(a + b)\ell = b$. Par soustraction, $p_{n+1} - \ell = (1 - a - b)(p_n - \ell)$ : la suite $(p_n - \ell)$ est géométrique de raison $1 - a - b$. Comme $0 \lt a + b \lt 2$, on a $-1 \lt 1 - a - b \lt 1$, donc $(1 - a - b)^n$ tend vers $0$.
+:::
+
+::: exemple
+Pour l’abonné de la partie I, $a = 0{,}2$ et $b = 0{,}3$ : $\ell = \frac{0{,}3}{0{,}5} = 0{,}6$ et $1 - a - b = 0{,}5$. On retrouve $p_n = 0{,}6 + (p_0 - 0{,}6) \times 0{,}5^n$.
+:::
+
+::: remarque Pour aller plus loin : la matrice $P^n$
+Avec $r = 1 - a - b$, on peut démontrer par récurrence que, pour tout entier naturel $n$ :
+
+$$
+\begin{aligned}
+P^n &= \frac{1}{a + b}\begin{pmatrix} b & a \\ b & a \end{pmatrix} \\
+&\quad + \frac{r^n}{a + b}\begin{pmatrix} a & -a \\ -b & b \end{pmatrix}
+\end{aligned}
+$$
+
+Pour $n = 0$, la somme vaut bien $I_2$ ; pour $n = 1$, on retrouve $P$. Quand $n$ devient grand, $r^n$ tend vers $0$ et les deux lignes de $P^n$ se rapprochent de la distribution invariante : l’état de départ est « oublié ».
+:::
+
+::: exemple Probabilité d’un chemin
+La probabilité d’une suite d’états donnée est le produit des probabilités de transition le long du chemin. Pour l’abonné parti de $A$, la probabilité d’être sur $A$ les semaines $1$ et $2$, puis sur $B$ la semaine $3$, est $0{,}8 \times 0{,}8 \times 0{,}2 = 0{,}128$ : c’est la probabilité du chemin $A \to A \to A \to B$, lue sur un arbre pondéré comme sur le graphe.
+:::
+
+## VI. Marche aléatoire sur un graphe
+
+::: definition
+Sur un graphe non orienté connexe, une **marche aléatoire** passe, à chaque étape, du sommet où elle se trouve à l’un de ses voisins, choisi au hasard avec la même probabilité. Depuis un sommet $i$ de degré $d_i$, on va donc vers chaque voisin avec la probabilité $\frac{1}{d_i}$ : $p_{ij} = \frac{1}{d_i}$ si $i$ et $j$ sont voisins, $0$ sinon.
+:::
+
+::: propriete
+Si le graphe a $m$ arêtes, la distribution $\pi$ définie par $\pi_i = \frac{d_i}{2m}$ est invariante : elle est proportionnelle aux degrés.
+:::
+
+::: demonstration
+Pour un sommet $j$, le coefficient $j$ de $\pi P$ est la somme, sur les voisins $i$ de $j$, de $\frac{d_i}{2m} \times \frac{1}{d_i} = \frac{1}{2m}$ ; il y a $d_j$ voisins, d’où $\frac{d_j}{2m} = \pi_j$. De plus, la somme des degrés vaut $2m$, donc la somme des $\pi_i$ vaut $1$.
+:::
+
+::: exemple
+Le graphe ci-dessous a $4$ arêtes et les degrés $2$, $2$, $3$, $1$ (sommets $A$, $B$, $C$, $D$). Dans l’ordre $A$, $B$, $C$, $D$ :
+
+$$P = \begin{pmatrix} 0 & \frac{1}{2} & \frac{1}{2} & 0 \\ \frac{1}{2} & 0 & \frac{1}{2} & 0 \\ \frac{1}{3} & \frac{1}{3} & 0 & \frac{1}{3} \\ 0 & 0 & 1 & 0 \end{pmatrix}$$
+
+La distribution invariante est $\begin{pmatrix} \frac{2}{8} & \frac{2}{8} & \frac{3}{8} & \frac{1}{8} \end{pmatrix}$ : à long terme, le marcheur passe $37{,}5\,\%$ du temps en $C$, le sommet le plus relié.
+:::
+
+[IMAGE_4]
+
+## VII. Méthodes pour les devoirs
+
+::: methode Traduire un énoncé en chaîne de Markov
+1. Lister les états et fixer leur ordre.
+2. Pour chaque état de départ, lire les probabilités d’arrivée ; la dernière s’obtient souvent par complément à $1$.
+3. Écrire $P$ (ligne $=$ départ, colonne $=$ arrivée) et vérifier que chaque ligne a pour somme $1$.
+4. Tracer le graphe probabiliste : un arc par probabilité non nulle, boucles comprises.
+:::
+
+::: methode Probabilité en deux étapes
+On additionne les probabilités de tous les chemins de longueur $2$ : la probabilité de passer de $i$ à $j$ en deux étapes est $\sum_k p_{ik}p_{kj} = (P^2)_{ij}$. Pour l’abonné : $0{,}8 \times 0{,}8 + 0{,}2 \times 0{,}3 = 0{,}7$.
+:::
+
+::: methode Chercher un seuil
+Avec $p_n = \ell + (p_0 - \ell)q^n$, on résout l’inéquation à l’aide du logarithme népérien, ou l’on programme une boucle. Pour l’abonné parti de $B$ ($p_0 = 0$), le premier rang où $p_n \geqslant 0{,}59$ :
+
+```python
+p, n = 0, 0
+while p < 0.59:
+    p = 0.5 * p + 0.3
+    n = n + 1
+print(n)
+```
+
+Le programme affiche `6` : en effet, $p_5 = 0{,}58125$ et $p_6 = 0{,}590625$.
+:::
+
+::: exemple Vrai ou faux
+1. « Chaque colonne de $P$ a pour somme $1$. » **Faux** : ce sont les **lignes** (les probabilités qui partent d’un même état).
+2. « $\pi_n = \pi_0P^n$. » **Vrai**.
+3. « $(P^2)_{ij}$ est la probabilité de passer de $i$ à $j$ en deux étapes. » **Vrai**.
+4. « La distribution $\pi_n$ converge toujours vers une distribution invariante. » **Faux** : pour $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, en partant de $A$, $\pi_n$ vaut alternativement $\begin{pmatrix} 1 & 0 \end{pmatrix}$ et $\begin{pmatrix} 0 & 1 \end{pmatrix}$, alors que $\begin{pmatrix} 0{,}5 & 0{,}5 \end{pmatrix}$ est invariante.
+5. « Pour une chaîne à deux états avec $0 \lt a \lt 1$ et $0 \lt b \lt 1$, $\pi_n$ converge vers la distribution invariante, quelle que soit $\pi_0$. » **Vrai** (partie V).
+6. « La distribution invariante d’une marche aléatoire sur un graphe est uniforme. » **Faux** : elle est proportionnelle aux degrés ; elle n’est uniforme que si tous les sommets ont le même degré.
+:::
+
+## VIII. Erreurs fréquentes
+
+::: attention
+1. Écrire $P\pi_n$ au lieu de $\pi_nP$ : la distribution est une matrice **ligne**, placée à gauche.
+2. Inverser lignes et colonnes : ligne $=$ état de départ, colonne $=$ état d’arrivée.
+3. Oublier les boucles : la probabilité de rester dans un état se lit souvent par complément à $1$.
+4. Résoudre $\pi P = \pi$ sans ajouter la condition « somme des coefficients égale à $1$ ».
+5. Croire que $\pi_n$ dépend de la distribution initiale à long terme, alors qu’elle se rapproche de la distribution invariante (quand il y a convergence).
+6. Pour une marche aléatoire sur un graphe, diviser les degrés par le nombre d’arêtes $m$ au lieu de $2m$ : la somme des degrés vaut $2m$.
+:::
+
+::: retenir
+- $P = (p_{ij})$, $p_{ij} = P_{(X_n = i)}(X_{n+1} = j)$ ; chaque ligne a pour somme $1$.
+- $\pi_{n+1} = \pi_nP$, donc $\pi_n = \pi_0P^n$ ; $(P^n)_{ij}$ est la probabilité de passer de $i$ à $j$ en $n$ étapes.
+- Distribution invariante : $\pi P = \pi$, coefficients positifs de somme $1$.
+- Deux états : $p_{n+1} = (1 - a - b)p_n + b$, limite $\frac{b}{a + b}$.
+- Marche aléatoire sur un graphe : loi invariante proportionnelle aux degrés.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

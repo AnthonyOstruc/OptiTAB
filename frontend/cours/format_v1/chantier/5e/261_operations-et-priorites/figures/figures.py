@@ -384,3 +384,51 @@ def sortie():
 
 
 FIGURES["ex_sortie_corrige"] = sortie()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ligne_calcul(nom, tokens, y, groupes, coul_g):
+    """Une ligne de calcul : tokens = morceaux (en maths) posés côte à côte ; groupes = [(i, j, texte)] :
+    accolade sous les morceaux i à j, avec le résultat."""
+    s = [r"\node[anchor=base west,inner sep=1pt] (%s0) at (0,%s) {$%s$};" % (nom, f(y), tokens[0])]
+    for i, t in enumerate(tokens[1:], start=1):
+        s.append(r"\node[anchor=base west,inner sep=1pt] (%s%d) at (%s%d.base east) {$%s$};" % (nom, i, nom, i - 1, t))
+    for i, j, txt in groupes:
+        s.append(r"\draw[%s,line width=.7pt,decorate,decoration={brace,amplitude=4pt,mirror}] ([yshift=-2pt]%s%d.south west) -- ([yshift=-2pt]%s%d.south east) node[midway,below=4pt,text=%s,inner sep=1pt] {$%s$};"
+                 % (coul_g, nom, i, nom, j, coul_g, txt))
+    return s
+
+
+def cours_priorites_etapes():
+    s = [r"\begin{tikzpicture}"]
+    s += ligne_calcul("a", [r"A = 18 - {}", r"6 \div 3", r"{} + {}", r"2 \times 4"], 0, [(1, 1, "2"), (3, 3, "8")], "otGreenDark")
+    s.append(r"\node[anchor=base west,text=otGreenDark,inner sep=1pt] at (4.0,0) {\small 1. $\times$ et $\div$ d'abord};")
+    s += ligne_calcul("b", [r"A = {}", r"18 - 2", r"{} + 8"], -1.45, [(1, 1, "16")], "otOrange!85!black")
+    s.append(r"\node[anchor=base west,text=otOrange!85!black,inner sep=1pt] at (4.0,-1.45) {\small 2. $+$ et $-$ de gauche à droite};")
+    s.append(r"\node[anchor=base west,inner sep=1pt] at (0,-2.9) {$A = 16 + 8 = 24$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_priorites_etapes"] = cours_priorites_etapes()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def ex2717_q6():
+    W, b, h = 5.6, .38, 1.7
+    s = [r"\begin{tikzpicture}"]
+    s.append(r"\fill[otGreen!14] (0,0) rectangle (%s,%s);" % (f(W - b), f(h)))
+    s.append(r"\fill[otOrange!40] (%s,0) rectangle (%s,%s);" % (f(W - b), f(W), f(h)))
+    s.append(r"\draw[seg] (0,0) rectangle (%s,%s);" % (f(W), f(h)))
+    s.append(r"\draw[seg] (%s,0) -- (%s,%s);" % (f(W - b), f(W - b), f(h)))
+    s.append(r"\draw[accol] (.05,%s) -- (%s,%s) node[midway,above=5pt,text=otInk] {$99$};" % (f(h + .12), f(W - b - .05), f(h + .12)))
+    s.append(r"\draw[accol] (%s,%s) -- (%s,%s) node[midway,above=5pt,text=otOrange!85!black] {$1$};" % (f(W - b + .03), f(h + .12), f(W - .03), f(h + .12)))
+    s.append(r"\draw[accol] (-.12,.05) -- (-.12,%s) node[midway,left=6pt,text=otInk] {$46$};" % f(h - .05))
+    s.append(r"\node[text=%s] at (%s,%s) {$46 \times 99$};" % (VERT, f((W - b) / 2), f(h / 2)))
+    s.append(r"\node[anchor=west,text=otOrange!85!black,align=left] at (%s,%s) {bande retirée :\\$46 \times 1 = 46$};" % (f(W + .2), f(h / 2)))
+    s.append(r"\node[anchor=north west,text=%s,align=left] at (0,-.2) {$46 \times 99 = 46 \times 100 - 46 = 4\,600 - 46 = 4\,554$\\on retire $46$, et non $1$};" % VERT)
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex2717_q6_corrige"] = ex2717_q6()

@@ -290,7 +290,7 @@ F.pt((6, 3), r"$K(6\,;3)$", 180, "g", d=5)
 FIGURES["ex_align_q3"] = F.code()
 
 # 2049 q1 : A(1;2), B(5;4) : y = x/2 + 3/2
-F = Fig(-4, 6, -1, 5, ux=0.72, xt=[-4, -2, -1, 1, 2, 3, 4, 5, 6], yt=[-1, 1, 2, 3, 4, 5])
+F = Fig(-4, 6, -1, 5, ux=0.72, xt=[-2, -1, 1, 2, 3, 4, 5, 6], yt=[-1, 1, 2, 3, 4, 5])  # pas de « −4 » : la droite passait dessus
 F.deux_points((1, 2), (5, 4), k="g", nom=r"$(AB)$", t=-2.6, cote=1)
 F.pas((1, 2), 4, 2, r"$+4$", r"$+2$")
 F.pt((1, 2), r"$A$", 135)
@@ -505,3 +505,64 @@ F = Fig(-4, 2, -3, 8, ux=0.62, xt=[-4, -3, -1, 1, 2], yt=[-3, -2, -1, 1, 2, 3, 4
 F.droite(3, -1, 6, "n", style="dr,line width=2.8pt", nom=r"$3x - y + 6 = 0$", t=-3.1, cote=-1, d=5)
 F.droite(6, -2, 12, "o", style="dr,dash pattern=on 4pt off 3pt", nom=r"$6x - 2y + 12 = 0$", t=0.15, cote=-1, d=5)
 FIGURES["ex_sys_q3"] = F.code()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# IV. parallèles (même pente 2) et sécante (pente -1)
+F = Fig(-3, 5, -4, 6, ux=0.62, xt=[-3, -2, 1, 2, 4, 5], yt=[-2, -1, 2, 4, 5, 6])
+F.droite(2, -1, 1, "n", nom=r"$y = 2x + 1$", t=-1.9, cote=1)
+F.droite(2, -1, -3, "o", nom=r"$y = 2x - 3$", t=3.9, cote=-1)
+F.droite(1, 1, -3, "g", nom=r"$y = -x + 3$", t=4.3, cote=1)
+F.pt((2 / 3, 7 / 3), None, k="g")
+F.c.append(r"\node[lab,anchor=north west,align=left] at (-3.3,-4.9) {\textcolor{otNavy}{même pente $2$ : parallèles}\\\textcolor{otGreenDark}{pente $-1$ : sécante, un seul point commun}};")
+FIGURES["cours_paralleles_secantes"] = F.code()
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : QCM et DS)
+# QCM Q2 (énoncé) : la droite y = -x/2 + 3, à identifier
+def qcm_droite(corrige):
+    F = Fig(-2, 7, -2, 5, ux=0.62, xt=[-2, -1, 1, 2, 3, 4, 5], yt=[-2, -1, 1, 2, 4, 5])
+    # graduations 3 et 6, traversées par la droite : posées du côté libre
+    F.c.append(r"\draw[otMuted,line width=.5pt] (-.1,3) -- (.1,3) (6,-.1) -- (6,.1);")
+    F.c.append(r"\node[grad,anchor=north east] at ([xshift=-3pt,yshift=-1pt]0,3) {$3$};")
+    F.c.append(r"\node[grad,anchor=north east] at ([xshift=-1pt,yshift=-3pt]6,0) {$6$};")
+    F.droite(1, 2, -6, "n", nom=r"$d$", t=1.2, cote=-1, d=5)
+    if corrige:
+        F.pas((0, 3), 2, -1, r"$+2$", r"$-1$", cx="above")
+        F.pt((0, 3), None, k="g")
+        F.txt((3.2, 4.3), r"$p = 3$ ; pente $m = \frac{-1}{2}$", anchor="west", k="otGreenDark")
+    return F.code()
+
+
+FIGURES["n170_qcm_enonce"] = qcm_droite(False)
+FIGURES["n170_qcm_pente"] = qcm_droite(True)
+
+# QCM Q7 (corrigé) : y = x + 1 et y = -x + 5 se coupent en (2 ; 3)
+F = Fig(-1, 6, -1, 6, ux=0.62, xt=[1, 3, 4, 5, 6], yt=[1, 2, 4, 5, 6])
+F.droite(1, -1, 1, "n", nom=r"$y = x + 1$", t=4.3, cote=1, d=5)
+F.droite(1, 1, -5, "o", nom=r"$y = -x + 5$", t=4.6, cote=1, d=5)
+F.guides((2, 3))
+F.c.append(r"\node[grad,anchor=north,text=otGreenDark] at ([yshift=-3pt]2,0) {$2$};")
+F.c.append(r"\node[grad,anchor=east,text=otGreenDark] at ([xshift=-3pt]0,3) {$3$};")
+F.pt((2, 3), r"$(2\,;3)$", 0, "g", d=7)
+FIGURES["n170_qcm_intersection"] = F.code()
+
+# DS (énoncé) : A(-2 ; 0), B(2 ; 2), C(3 ; 5)
+F = Fig(-3, 9, -4, 7, ux=0.5, xt=[-2, 2, 4, 6, 8], yt=[-2, 2, 4, 6])
+F.pt((-2, 0), r"$A$", 120)
+F.pt((2, 2), r"$B$", 300)
+F.pt((3, 5), r"$C$", 60)
+FIGURES["n170_ds_enonce"] = F.code()
+
+# DS (corrigé) : (AB) : y = x/2 + 1 ; d : y = -2x + 11 ; d' : y = x/2 + 7/2 ; E(4 ; 3), H(7 ; -3), G(8 ; 5)
+F = Fig(-3, 9, -4, 7, ux=0.5, xt=[-2, 2, 4, 6, 8], yt=[-2, 2, 4, 6])
+F.droite(1, -2, 2, "n", nom=r"$(AB)$", t=6.5, cote=-1, d=5)
+F.droite(2, 1, -11, "o", nom=r"$d$", t=7.6, cote=1, d=5)
+F.droite(1, -2, 7, "v", nom=r"$d'$", t=-2.2, cote=1, d=5)
+F.pt((-2, 0), r"$A$", 120)
+F.pt((2, 2), r"$B$", 300)
+F.pt((3, 5), r"$C$", 70, d=4)
+F.pt((4, 3), r"$E(4\,;3)$", 0, "g", d=6)
+F.pt((8, 5), r"$G$", 120, d=4)
+F.pt((7, -3), r"$H$", 0, "g", d=5)
+FIGURES["n170_ds_corrige"] = F.code()

@@ -1,156 +1,3 @@
-=== Problème - Approcher un maximum par balayage en Python
-Id: 2024
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-On cherche le maximum de la fonction $f$ définie sur $[0\,;4]$ par $f(x) = x(5 - x)$, à l’aide du programme Python suivant (méthode par balayage).
-
-```python
-def f(x):
-    return x * (5 - x)
-
-a, b, n = 0, 4, 4
-x_max = a
-y_max = f(a)
-for i in range(1, n + 1):
-    x = a + i * (b - a) / n
-    if f(x) > y_max:
-        x_max = x
-        y_max = f(x)
-print(x_max, y_max)
-```
-
-1. Calculer le pas $\frac{b - a}{n}$ et donner les valeurs de $x$ testées par le programme.
-2. Calculer les images de ces valeurs, puis suivre l’évolution de `x_max` et `y_max`. Qu’affiche le programme ?
-3. Pourquoi le programme affiche-t-il $2$ et non $3$ pour `x_max` ?
-4. Vérifier que, pour tout réel $x$, $f(x) = 6{,}25 - (x - 2{,}5)^2$. En déduire le maximum exact de $f$ sur $[0\,;4]$ et la valeur de $x$ où il est atteint.
-5. On remplace `n = 4` par `n = 8`. Qu’affiche alors le programme ? Quel est l’effet d’une augmentation de $n$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Pas et valeurs testées
-
-::: methode
-Le pas est l’écart entre deux valeurs testées consécutives : $h = \frac{b - a}{n}$.
-:::
-
-::: etape Calcul du pas
-$$h = \frac{4 - 0}{4} = 1$$
-:::
-
-::: etape Valeurs testées
-Le programme calcule d’abord $f(a) = f(0)$, puis, dans la boucle, $x = 0 + i \times 1$ pour $i = 1, 2, 3, 4$.
-:::
-
-::: resultat
-Pas $h = 1$ ; valeurs testées : $0$, $1$, $2$, $3$ et $4$.
-:::
-
-## Question 2 : Exécution du programme
-
-::: methode
-On calcule les images, puis on suit les variables pas à pas : `y_max` ne change que si l’image est **strictement** plus grande.
-:::
-
-::: etape Images
-| $x$ | $0$ | $1$ | $2$ | $3$ | $4$ |
-|---|---|---|---|---|---|
-| $f(x)$ | $0$ | $4$ | $6$ | $6$ | $4$ |
-:::
-
-::: etape Suivi des variables
-| $i$ | Test | `x_max` | `y_max` |
-|---|---|---|---|
-| départ | | $0$ | $0$ |
-| $1$ | $4 \gt 0$ : oui | $1$ | $4$ |
-| $2$ | $6 \gt 4$ : oui | $2$ | $6$ |
-| $3$ | $6 \gt 6$ : non | $2$ | $6$ |
-| $4$ | $4 \gt 6$ : non | $2$ | $6$ |
-
-La colonne « Test » compare $f(x)$ à la valeur de `y_max` juste avant.
-:::
-
-::: resultat
-Le programme affiche `2.0 6.0` : la plus grande image calculée est $6$, obtenue pour $x = 2$.
-:::
-
-::: remarque
-Python écrit les nombres décimaux avec un point ; `x` est calculé par une division, d’où l’affichage `2.0`.
-:::
-
-## Question 3 : Pourquoi $2$ et non $3$ ?
-
-::: methode
-On relit la condition du test.
-:::
-
-::: etape Le test est strict
-$f(3) = 6$ et `y_max` vaut déjà $6$ ; la condition $6 \gt 6$ est fausse, donc `x_max` n’est pas modifié.
-:::
-
-::: resultat
-Le test `f(x) > y_max` est strict : en cas d’égalité, le programme garde la **première** valeur trouvée, $x = 2$.
-:::
-
-## Question 4 : Maximum exact
-
-::: methode
-On développe la forme proposée, puis on utilise qu’un carré est positif.
-:::
-
-::: etape Vérification de l’égalité
-$$
-\begin{aligned}
-(x - 2{,}5)^2 &= x^2 - 5x + 6{,}25 \\
-6{,}25 - (x - 2{,}5)^2 &= -x^2 + 5x \\
-&= x(5 - x)
-\end{aligned}
-$$
-:::
-
-::: etape Majoration
-Pour tout réel $x$, $(x - 2{,}5)^2 \ge 0$, donc $f(x) = 6{,}25 - (x - 2{,}5)^2 \le 6{,}25$.
-:::
-
-::: etape Égalité
-$f(2{,}5) = 6{,}25 - 0 = 6{,}25$, et $2{,}5$ appartient bien à $[0\,;4]$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-Le maximum de $f$ sur $[0\,;4]$ est $6{,}25$, atteint en $x = 2{,}5$. Le balayage avec $n = 4$ ne l’a pas trouvé : il a donné $6$, une valeur approchée **par défaut**.
-:::
-
-## Question 5 : Avec $n = 8$
-
-::: methode
-Le pas devient $h = \frac{4}{8} = 0{,}5$ : les valeurs testées sont $0$ ; $0{,}5$ ; $1$ ; … ; $4$.
-:::
-
-::: etape La valeur $2{,}5$ est testée
-$2{,}5 = 0 + 5 \times 0{,}5$ est testée, et $f(2{,}5) = 6{,}25$ est la plus grande image possible.
-:::
-
-::: resultat
-Avec $n = 8$, le programme affiche `2.5 6.25` : c’est le maximum exact. Augmenter $n$ réduit le pas, donc améliore la précision, mais augmente le nombre de calculs ($n + 1$ images).
-:::
-
-::: attention
-Le balayage ne fournit en général qu’une **valeur approchée** du maximum : ici, on obtient la valeur exacte seulement parce que $2{,}5$ fait partie des valeurs testées.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Pas $1$ ; valeurs testées : $0$, $1$, $2$, $3$, $4$.
-2. Images $0$, $4$, $6$, $6$, $4$ ; le programme affiche `2.0 6.0`.
-3. Le test `f(x) > y_max` est strict : pour $x = 3$, $6 \gt 6$ est faux.
-4. $f(x) = 6{,}25 - (x - 2{,}5)^2 \le 6{,}25$ : maximum $6{,}25$, atteint en $x = 2{,}5$.
-5. Le programme affiche `2.5 6.25` ; un $n$ plus grand donne plus de précision mais plus de calculs.
-
-===
-
 === Découverte - Lire les variations et les extremums sur une courbe
 Id: 2012
 Difficulté: easy
@@ -187,6 +34,10 @@ Pour lire $f(a)$ : on part de $a$ sur l’axe des abscisses, on rejoint la courb
 $f(-4) = 1$, $f(-2) = 3$, $f(1) = -2$, $f(4) = 2$.
 :::
 
+::: attention Erreur fréquente
+Lire l’image sur l’axe des abscisses : on part de $x$ sur l’axe horizontal et on lit l’ordonnée du point de la courbe.
+:::
+
 ## Question 2 : Sens de variation
 
 ::: methode
@@ -203,10 +54,18 @@ On parcourt la courbe de gauche à droite : elle monte quand $f$ est croissante,
 $f$ est croissante sur $[-4\,;-2]$ et sur $[1\,;4]$, décroissante sur $[-2\,;1]$.
 :::
 
+::: attention Erreur fréquente
+Donner des intervalles d’ordonnées : les intervalles de variation se lisent sur l’axe des **abscisses**, ici $[-4\,;-2]$, $[-2\,;1]$ et $[1\,;4]$.
+:::
+
 ## Question 3 : Tableau de variations
 
 ::: methode
 Première ligne : les bornes et les abscisses où le sens change ; deuxième ligne : les flèches et les images lues à la question 1.
+:::
+
+::: etape Construction
+On place $-4$, $-2$, $1$ et $4$ sur la première ligne : $f$ monte de $1$ à $3$, descend jusqu’à $-2$, puis remonte jusqu’à $2$.
 :::
 
 ::: point Tableau de variations
@@ -218,6 +77,10 @@ f(x) : -/1, +/3, -/-2, +/2
 
 ::: resultat
 Le tableau comporte trois flèches : montante, descendante, montante.
+:::
+
+::: attention Erreur fréquente
+Écrire les abscisses à la place des images sur la deuxième ligne : elle contient les valeurs de $f(x)$, au bout des flèches.
 :::
 
 ## Question 4 : Extremums sur $[-4\,;4]$
@@ -237,6 +100,10 @@ On compare les valeurs au bout des flèches : le maximum est la plus grande, le 
 Sur $[-4\,;4]$ : maximum $3$, atteint en $x = -2$ ; minimum $-2$, atteint en $x = 1$.
 :::
 
+::: attention Erreur fréquente
+Répondre « maximum en $3$ » : le maximum est $3$, atteint en $x = -2$ ; on précise toujours la valeur et l’abscisse.
+:::
+
 ## Question 5 : Extremums sur $[0\,;4]$
 
 ::: methode
@@ -251,7 +118,7 @@ $f$ est décroissante sur $[0\,;1]$ puis croissante sur $[1\,;4]$. Le plus bas e
 Sur $[0\,;4]$ : maximum $2$, atteint en $x = 4$ ; minimum $-2$, atteint en $x = 1$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Le maximum dépend de l’intervalle : sur $[0\,;4]$, ce n’est plus $3$, car $x = -2$ n’appartient pas à $[0\,;4]$.
 :::
 
@@ -267,6 +134,15 @@ $-1$ et $0$ appartiennent à $[-2\,;1]$, où $f$ est décroissante, et $-1 \lt 0
 
 ::: resultat
 Donc $f(-1) \gt f(0)$.
+:::
+
+::: attention Erreur fréquente
+Comparer $-1$ et $0$ sans regarder le sens de variation : sur $[-2\,;1]$, $f$ est décroissante, donc $f(-1) \gt f(0)$.
+:::
+
+::: retenir
+- Sur une courbe : croissante quand elle monte, décroissante quand elle descend, de gauche à droite.
+- Un extremum dépend de l’intervalle : on regarde aussi les bornes.
 :::
 
 Solution:
@@ -318,14 +194,26 @@ Une flèche descendante : décroissante ; montante : croissante ; horizontale : 
 $g$ est décroissante sur $[-3\,;1]$, croissante sur $[1\,;4]$, constante sur $[4\,;5]$.
 :::
 
+::: attention Erreur fréquente
+Oublier l’intervalle où $g$ est constante : entre $4$ et $5$, la flèche est horizontale, $g(4) = g(5) = 3$.
+:::
+
 ## Question 2 : Images
 
 ::: methode
 Les nombres au bout des flèches sont les images des nombres de la première ligne.
 :::
 
+::: etape Lecture
+Sous $1$ on lit $-4$ ; sous $4$ et sous $5$ on lit $3$.
+:::
+
 ::: resultat
 $g(1) = -4$, $g(4) = 3$, $g(5) = 3$.
+:::
+
+::: attention Erreur fréquente
+Lire $g(1)$ sur la première ligne : $1$ est une valeur de $x$ ; son image, $-4$, est au bout de la flèche.
 :::
 
 ## Question 3 : Comparer $g(-2)$ et $g(0)$
@@ -346,6 +234,10 @@ Une fonction décroissante range les images dans l’ordre contraire : $g(-2) \g
 $g(-2) \ge g(0)$ (le tableau ne dit pas si la décroissance est stricte).
 :::
 
+::: attention Erreur fréquente
+Affirmer $g(-2) \gt g(0)$ : le tableau dit seulement que $g$ est décroissante, pas strictement ; on écrit $g(-2) \ge g(0)$.
+:::
+
 ## Question 4 : Comparer $g(0)$ et $g(4{,}5)$
 
 ::: methode
@@ -364,8 +256,8 @@ Sur $[4\,;5]$, $g$ est constante égale à $3$, donc $g(4{,}5) = 3$.
 $g(0) \le 2 \lt 3 = g(4{,}5)$, donc $g(0) \lt g(4{,}5)$.
 :::
 
-::: attention
-On ne compare pas directement deux images situées sur des intervalles de monotonie différents : il faut passer par une valeur intermédiaire.
+::: attention Erreur fréquente
+Comparer $g(0)$ et $g(4{,}5)$ avec un seul sens de variation : $0$ et $4{,}5$ ne sont pas dans le même intervalle de monotonie ; on passe par une valeur intermédiaire, $g(0) \le 2 \lt 3 = g(4{,}5)$.
 :::
 
 ## Question 5 : Encadrer $g(x)$ sur $[-3\,;1]$
@@ -380,6 +272,10 @@ Sur $[-3\,;1]$, $g$ décroît de $g(-3) = 2$ à $g(1) = -4$.
 
 ::: resultat
 Pour tout $x \in [-3\,;1]$ : $-4 \le g(x) \le 2$.
+:::
+
+::: attention Erreur fréquente
+Écrire $2 \le g(x) \le -4$ : on range les bornes dans l’ordre croissant, $-4 \le g(x) \le 2$.
 :::
 
 ## Question 6 : Extremums sur $[-3\,;5]$
@@ -400,9 +296,18 @@ La plus grande est $3$ : elle est atteinte en $x = 4$, et aussi en tout $x$ de $
 Minimum $-4$, atteint en $x = 1$ ; maximum $3$, atteint en tout $x$ de $[4\,;5]$.
 :::
 
+::: attention Erreur fréquente
+Dire que le maximum $3$ est atteint seulement en $4$ : $g$ vaut $3$ sur tout l’intervalle $[4\,;5]$.
+:::
+
 Voici **une** courbe possible pour $g$ (le tableau ne donne pas la forme exacte de la courbe, seulement son sens de variation et les valeurs écrites) :
 
 [IMAGE_1]
+
+::: retenir
+- Tableau de variations : flèches pour le sens, images au bout des flèches.
+- On ne compare directement deux images que dans un même intervalle de monotonie.
+:::
 
 Solution:
 <!-- optitab:1 -->
@@ -412,131 +317,6 @@ Solution:
 4. $g(0) \le 2 \lt 3 = g(4{,}5)$, donc $g(0) \lt g(4{,}5)$.
 5. $-4 \le g(x) \le 2$.
 6. Minimum $-4$ en $x = 1$ ; maximum $3$ pour tout $x \in [4\,;5]$.
-
-===
-
-=== Entraînement - Variations d’une fonction avec une racine carrée
-Id: 2015
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère la fonction $r$ définie sur $\left[-2\,;\frac{5}{2}\right]$ par
-
-$$r(x) = \sqrt{5 - 2x}$$
-
-Sur cet intervalle, $5 - 2x \ge 0$ : la racine carrée est bien définie.
-
-1. Calculer $r(-2)$, $r(0)$ et $r\left(\frac{5}{2}\right)$.
-2. Démontrer que $r$ est strictement décroissante sur $\left[-2\,;\frac{5}{2}\right]$.
-3. Dresser le tableau de variations de $r$ (on y fera figurer la valeur $r(0)$).
-4. Déterminer le maximum et le minimum de $r$, et où ils sont atteints.
-5. Calculer $r\left(\frac{1}{2}\right)$, puis résoudre l’inéquation $r(x) \ge 2$ sur $\left[-2\,;\frac{5}{2}\right]$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Images
-
-::: methode
-On remplace $x$ par la valeur dans $r(x) = \sqrt{5 - 2x}$.
-:::
-
-::: etape Calculs
-- $r(-2) = \sqrt{5 - 2 \times (-2)} = \sqrt{9} = 3$
-- $r(0) = \sqrt{5 - 0} = \sqrt{5}$
-- $r\left(\frac{5}{2}\right) = \sqrt{5 - 5} = \sqrt{0} = 0$
-:::
-
-::: resultat
-$r(-2) = 3$, $r(0) = \sqrt{5}$, $r\left(\frac{5}{2}\right) = 0$.
-:::
-
-## Question 2 : Sens de variation
-
-::: methode
-On part de $u \lt v$ et on applique les opérations de $r$ une à une, en suivant le sens des inégalités.
-:::
-
-::: etape Multiplier par $-2$
-Soient $u$ et $v$ dans $\left[-2\,;\frac{5}{2}\right]$ avec $u \lt v$. En multipliant par $-2 \lt 0$, l’ordre change : $-2u \gt -2v$.
-:::
-
-::: etape Ajouter $5$
-$5 - 2u \gt 5 - 2v \ge 0$.
-:::
-
-::: etape Prendre la racine carrée
-La fonction racine carrée est strictement croissante sur $[0\,;+\infty[$, elle conserve l’ordre : $\sqrt{5 - 2u} \gt \sqrt{5 - 2v}$, c’est-à-dire $r(u) \gt r(v)$.
-:::
-
-::: resultat
-Pour $u \lt v$, on a $r(u) \gt r(v)$ : $r$ est strictement décroissante sur $\left[-2\,;\frac{5}{2}\right]$.
-:::
-
-## Question 3 : Tableau de variations
-
-::: methode
-Une seule flèche descendante, de $r(-2)$ à $r\left(\frac{5}{2}\right)$ ; la valeur $r(0)$ s’écrit sur la flèche, au niveau de $x = 0$.
-:::
-
-::: etape Placement de $\sqrt{5}$
-$\sqrt{5} \approx 2{,}24$ est bien compris entre $0$ et $3$ (car $0 \lt 5 \lt 9$) : il se place sur la flèche, entre $3$ et $0$.
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -2, 0, \frac{5}{2}
-r(x) : +/3, =/\sqrt{5}, -/0
-:::
-:::
-
-::: resultat
-$r$ décroît de $3$ (en $-2$) à $0$ (en $\frac{5}{2}$), en passant par $\sqrt{5}$ en $0$.
-:::
-
-## Question 4 : Extremums
-
-::: methode
-Une fonction décroissante sur $[a\,;b]$ atteint son maximum en $a$ et son minimum en $b$.
-:::
-
-::: resultat
-Maximum $3$, atteint en $x = -2$ ; minimum $0$, atteint en $x = \frac{5}{2}$.
-:::
-
-## Question 5 : Résoudre $r(x) \ge 2$
-
-::: methode
-On cherche le nombre dont l’image vaut $2$, puis on utilise la décroissance de $r$.
-:::
-
-::: etape Calcul de $r\left(\frac{1}{2}\right)$
-$$r\left(\frac{1}{2}\right) = \sqrt{5 - 1} = \sqrt{4} = 2$$
-:::
-
-::: etape Utiliser la décroissance
-$r(x) \ge 2$ s’écrit $r(x) \ge r\left(\frac{1}{2}\right)$. Comme $r$ est strictement décroissante, cela équivaut à $x \le \frac{1}{2}$.
-:::
-
-[IMAGE_1]
-
-Sur la courbe : les points d’ordonnée supérieure ou égale à $2$ sont ceux d’abscisse comprise entre $-2$ et $\frac{1}{2}$.
-
-::: resultat
-$$S = \left[-2\,;\frac{1}{2}\right]$$
-:::
-
-::: attention
-Pour une fonction **décroissante**, $r(x) \ge r(a)$ équivaut à $x \le a$ : le sens de l’inégalité change.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $r(-2) = 3$, $r(0) = \sqrt{5}$, $r\left(\frac{5}{2}\right) = 0$.
-2. Si $u \lt v$, alors $5 - 2u \gt 5 - 2v \ge 0$, puis $r(u) \gt r(v)$ : $r$ est strictement décroissante.
-3. Flèche descendante de $3$ à $0$, passant par $\sqrt{5}$ en $x = 0$.
-4. Maximum $3$ en $x = -2$ ; minimum $0$ en $x = \frac{5}{2}$.
-5. $r\left(\frac{1}{2}\right) = 2$ ; $S = \left[-2\,;\frac{1}{2}\right]$.
 
 ===
 
@@ -576,6 +356,10 @@ $$
 Le taux d’accroissement vaut $-3$.
 :::
 
+::: attention Erreur fréquente
+Diviser la différence des abscisses par celle des images : on trouverait $-\dfrac{1}{3}$ au lieu de $-3$. Le taux d’accroissement est $\dfrac{p(5) - p(1)}{5 - 1}$ : les **images** au numérateur.
+:::
+
 ## Question 2 : Coefficient directeur et sens de variation
 
 ::: methode
@@ -596,6 +380,10 @@ Quand $x$ augmente de $1$, $p(x)$ diminue de $3$ : par exemple, de $x = 1$ à $x
 $m = -3 \lt 0$ : $p$ est strictement décroissante sur $\mathbb{R}$.
 :::
 
+::: attention Erreur fréquente
+Dire que $p$ est croissante parce que $5 \gt 1$ : c’est le signe du coefficient directeur $m = -3$ qui décide.
+:::
+
 ## Question 3 : Expression de $p(x)$
 
 ::: methode
@@ -614,6 +402,10 @@ $-3 \times 5 + 7 = -8$ : c’est bien $p(5)$.
 $$p(x) = -3x + 7$$
 :::
 
+::: attention Erreur fréquente
+Écrire $p(x) = -3x + 4$ en reprenant $p(1) = 4$ : l’ordonnée à l’origine est $p(0)$, qui vaut $4 + 3 = 7$.
+:::
+
 ## Question 4 : Calculer $p(0)$ et $p(-2)$
 
 ::: methode
@@ -629,10 +421,18 @@ On remplace $x$ dans $p(x) = -3x + 7$.
 $p(0) = 7$ et $p(-2) = 13$.
 :::
 
+::: attention Erreur fréquente
+Calculer $-3 \times (-2) + 7 = 1$ : $-3 \times (-2) = 6$, donc $p(-2) = 13$.
+:::
+
 ## Question 5 : Tableau de variations et extremums sur $[-2\,;5]$
 
 ::: methode
 $p$ est décroissante : maximum à la borne de gauche, minimum à la borne de droite.
+:::
+
+::: etape Images des bornes
+$p(-2) = 13$ (question 4) et $p(5) = -8$ (énoncé) ; $p$ est décroissante.
 :::
 
 ::: point Tableau de variations
@@ -646,6 +446,15 @@ p(x) : +/13, -/-8
 Sur $[-2\,;5]$ : maximum $13$, atteint en $x = -2$ ; minimum $-8$, atteint en $x = 5$.
 :::
 
+::: attention Erreur fréquente
+Placer le maximum à droite : $p$ est décroissante, son maximum sur $[-2\,;5]$ est à la borne de gauche, $p(-2) = 13$.
+:::
+
+::: retenir
+- Taux d’accroissement : $\dfrac{p(v) - p(u)}{v - u} = m$, avec les images au numérateur.
+- $m \lt 0$ : fonction décroissante, maximum à gauche, minimum à droite.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Le taux d’accroissement vaut $-3$.
@@ -653,6 +462,326 @@ Solution:
 3. $p(x) = -3x + 7$.
 4. $p(0) = 7$ et $p(-2) = 13$.
 5. Flèche descendante de $13$ à $-8$ ; maximum $13$ en $x = -2$, minimum $-8$ en $x = 5$.
+
+===
+
+=== Entraînement - Extremums d’une fonction affine sur un intervalle
+Id: 2019
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction affine $f$ définie sur $[-2\,;2]$ par $f(x) = 4 - 3x$.
+
+1. Donner le sens de variation de $f$.
+2. Calculer $f(-2)$ et $f(2)$, puis dresser le tableau de variations de $f$ sur $[-2\,;2]$.
+3. En déduire le maximum et le minimum de $f$ sur $[-2\,;2]$.
+4. Calculer $f(1)$, puis résoudre l’inéquation $f(x) \ge 1$ sur $[-2\,;2]$.
+5. Encadrer $f(x)$ lorsque $x \in [-2\,;2]$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Sens de variation
+
+::: methode
+Pour $f(x) = mx + p$, le signe de $m$ donne le sens de variation.
+:::
+
+::: etape Coefficient directeur
+$f(x) = -3x + 4$ : $m = -3$, et $-3 \lt 0$.
+:::
+
+::: resultat
+$f$ est strictement décroissante sur $[-2\,;2]$ (et même sur $\mathbb{R}$).
+:::
+
+::: attention Erreur fréquente
+Lire le coefficient directeur $4$ : dans $4 - 3x$, le coefficient de $x$ est $-3$, donc $f$ est décroissante.
+:::
+
+## Question 2 : Images des bornes et tableau
+
+::: methode
+On calcule les images des bornes, puis on trace une flèche descendante.
+:::
+
+::: etape Calculs
+- $f(-2) = 4 - 3 \times (-2) = 4 + 6 = 10$
+- $f(2) = 4 - 3 \times 2 = 4 - 6 = -2$
+:::
+
+::: point Tableau de variations
+::: tableau
+x : -2, 2
+f(x) : +/10, -/-2
+:::
+:::
+
+::: resultat
+$f(-2) = 10$ et $f(2) = -2$.
+:::
+
+::: attention Erreur fréquente
+Calculer $f(-2) = 4 - 6$ : $-3 \times (-2) = 6$, donc $f(-2) = 4 + 6 = 10$.
+:::
+
+## Question 3 : Extremums
+
+::: methode
+Une fonction décroissante sur $[a\,;b]$ atteint son maximum en $a$ et son minimum en $b$.
+:::
+
+::: etape Lecture du tableau
+La flèche descend de $10$ (en $-2$) à $-2$ (en $2$).
+:::
+
+::: resultat
+Maximum $10$, atteint en $x = -2$ ; minimum $-2$, atteint en $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Placer le maximum en $x = 2$ : $f$ décroît, son maximum est à la borne de gauche, $f(-2) = 10$.
+:::
+
+## Question 4 : Résoudre $f(x) \ge 1$
+
+::: methode
+On calcule le nombre dont l’image vaut $1$, puis on utilise la décroissance (ou on résout directement).
+:::
+
+::: etape Calcul de $f(1)$
+$f(1) = 4 - 3 = 1$.
+:::
+
+::: etape Utiliser la décroissance
+$f(x) \ge f(1)$ et $f$ strictement décroissante : cela équivaut à $x \le 1$.
+:::
+
+::: etape Contrôle par le calcul
+$$
+\begin{aligned}
+4 - 3x &\ge 1 \\
+-3x &\ge -3 \\
+x &\le 1
+\end{aligned}
+$$
+(division par $-3 \lt 0$ : le sens change).
+:::
+
+[IMAGE_1]
+
+::: resultat
+Sur $[-2\,;2]$ : $S = [-2\,;1]$.
+:::
+
+::: attention Erreur fréquente
+Ne pas oublier de tenir compte de l’intervalle d’étude : $x \le 1$ **et** $x \in [-2\,;2]$.
+:::
+
+## Question 5 : Encadrement
+
+::: methode
+Les valeurs de $f(x)$ sont comprises entre le minimum et le maximum.
+:::
+
+::: etape Utiliser les extremums
+Le minimum vaut $-2$ et le maximum $10$ (question 3).
+:::
+
+::: resultat
+Pour tout $x \in [-2\,;2]$ : $-2 \le f(x) \le 10$.
+:::
+
+::: attention Erreur fréquente
+Écrire $10 \le f(x) \le -2$ : on écrit l’encadrement dans l’ordre croissant, $-2 \le f(x) \le 10$.
+:::
+
+::: retenir
+- Fonction affine sur un intervalle : les extremums sont aux bornes.
+- Un encadrement s’écrit du plus petit au plus grand, quelle que soit la monotonie.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $m = -3 \lt 0$ : $f$ est strictement décroissante.
+2. $f(-2) = 10$, $f(2) = -2$ ; flèche descendante de $10$ à $-2$.
+3. Maximum $10$ en $x = -2$ ; minimum $-2$ en $x = 2$.
+4. $f(1) = 1$ ; $S = [-2\,;1]$.
+5. $-2 \le f(x) \le 10$.
+
+===
+
+=== Entraînement - Variations, signe et droite d’une fonction affine
+Id: 3747
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Les droites $\mathcal{D}_f$ et $\mathcal{D}_g$ ci-dessous représentent deux fonctions affines $f$ et $g$.
+
+[IMAGE_1]
+
+1. Lire graphiquement $f(0)$, $f(2)$, $g(0)$ et $g(1)$, puis en déduire $f(x)$ et $g(x)$.
+2. Donner le sens de variation de $f$ et de $g$ et le relier à l’allure des droites.
+3. Dresser les tableaux de variations de $f$ et de $g$ sur $[-3\,;3]$.
+4. Résoudre $f(x) = 0$ et $g(x) = 0$.
+5. Dresser le tableau de signes de $f(x)$ et celui de $g(x)$ sur $\mathbb{R}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Expressions de $f$ et $g$
+
+::: methode
+Ordonnée à l’origine $p$ : image de $0$ ; coefficient directeur : $m = \frac{f(v) - f(u)}{v - u}$.
+:::
+
+::: etape Lecture pour $f$
+$\mathcal{D}_f$ passe par $(0\,;1)$ et $(2\,;2)$ : $f(0) = 1$ et $f(2) = 2$. Donc $p = 1$ et $m = \frac{2 - 1}{2 - 0} = \frac{1}{2}$.
+:::
+
+::: etape Lecture pour $g$
+$\mathcal{D}_g$ passe par $(0\,;3)$ et $(1\,;1)$ : $g(0) = 3$ et $g(1) = 1$. Donc $p = 3$ et $m = \frac{1 - 3}{1 - 0} = -2$.
+:::
+
+::: resultat
+$f(x) = 0{,}5x + 1$ et $g(x) = -2x + 3$.
+:::
+
+::: attention Erreur fréquente
+Lire la pente de $\mathcal{D}_g$ sans son signe : de $(0\,;3)$ à $(1\,;1)$, on **descend** de $2$ quand on avance de $1$ ; la pente vaut $-2$.
+:::
+
+## Question 2 : Sens de variation
+
+::: methode
+Le signe du coefficient directeur donne le sens de variation ; graphiquement, la droite monte ou descend.
+:::
+
+::: etape Pour $f$
+$m = 0{,}5 \gt 0$ : $f$ est strictement croissante ; $\mathcal{D}_f$ monte de gauche à droite.
+:::
+
+::: etape Pour $g$
+$m = -2 \lt 0$ : $g$ est strictement décroissante ; $\mathcal{D}_g$ descend de gauche à droite.
+:::
+
+::: resultat
+$f$ est strictement croissante et $g$ strictement décroissante sur $\mathbb{R}$.
+:::
+
+::: attention Erreur fréquente
+Relier le sens de variation à la position de la droite par rapport à l’axe : c’est la pente, positive ou négative, qui compte.
+:::
+
+## Question 3 : Tableaux de variations sur $[-3\,;3]$
+
+::: methode
+On calcule les images des bornes.
+:::
+
+::: etape Images
+- $f(-3) = -1{,}5 + 1 = -0{,}5$ et $f(3) = 1{,}5 + 1 = 2{,}5$
+- $g(-3) = 6 + 3 = 9$ et $g(3) = -6 + 3 = -3$
+:::
+
+::: point Tableaux de variations
+::: tableau
+x : -3, 3
+f(x) : -/-0{,}5, +/2{,}5
+g(x) : +/9, -/-3
+:::
+:::
+
+::: resultat
+$f$ croît de $-0{,}5$ à $2{,}5$ ; $g$ décroît de $9$ à $-3$.
+:::
+
+::: attention Erreur fréquente
+Écrire les images des bornes dans le désordre : pour $g$, décroissante, $g(-3) = 9$ est en haut à gauche et $g(3) = -3$ en bas à droite.
+:::
+
+## Question 4 : Zéros de $f$ et $g$
+
+::: methode
+On résout une équation du premier degré ; graphiquement, c’est l’abscisse du point d’intersection de la droite avec l’axe des abscisses.
+:::
+
+::: etape Pour $f$
+$$
+\begin{aligned}
+0{,}5x + 1 = 0 &\iff 0{,}5x = -1 \\
+&\iff x = -2
+\end{aligned}
+$$
+:::
+
+::: etape Pour $g$
+$$
+\begin{aligned}
+-2x + 3 = 0 &\iff -2x = -3 \\
+&\iff x = \frac{3}{2} = 1{,}5
+\end{aligned}
+$$
+:::
+
+::: point Lecture du schéma
+Les droites coupent l’axe des abscisses en $-2$ pour $\mathcal{D}_f$ et en $1{,}5$ pour $\mathcal{D}_g$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f(x) = 0 \iff x = -2$ ; $g(x) = 0 \iff x = 1{,}5$.
+:::
+
+::: attention Erreur fréquente
+Résoudre $-2x + 3 = 0$ en écrivant $x = \frac{2}{3}$ : on a $-2x = -3$, donc $x = \frac{3}{2} = 1{,}5$.
+:::
+
+## Question 5 : Tableaux de signes
+
+::: methode
+Une fonction affine croissante est négative avant son zéro et positive après ; une fonction affine décroissante, l’inverse.
+:::
+
+::: etape Zéros et sens de variation
+$f$ est croissante et s’annule en $-2$ ; $g$ est décroissante et s’annule en $1{,}5$.
+:::
+
+::: point Tableau de signes de $f(x)$
+::: tableau
+x : -\infty, -2, +\infty
+f(x) : , -, z, +,
+:::
+:::
+
+::: point Tableau de signes de $g(x)$
+::: tableau
+x : -\infty, \frac{3}{2}, +\infty
+g(x) : , +, z, -,
+:::
+:::
+
+::: resultat
+$f(x) \lt 0$ sur ${]-\infty\,;-2[}$ et $f(x) \gt 0$ sur ${]-2\,;+\infty[}$ ; $g(x) \gt 0$ sur ${]-\infty\,;1{,}5[}$ et $g(x) \lt 0$ sur ${]1{,}5\,;+\infty[}$.
+:::
+
+::: attention Erreur fréquente
+Mettre le signe $+$ à droite du zéro pour $g$ : avec un coefficient directeur négatif, $g(x)$ est négatif à droite de $1{,}5$.
+:::
+
+::: retenir
+Pour $mx + p$ avec $m \ne 0$ : le signe est celui de $m$ **à droite** du zéro $-\frac{p}{m}$, et le signe contraire à gauche.
+:::
+
+
+Solution:
+<!-- optitab:1 -->
+1. $f(x) = 0{,}5x + 1$ et $g(x) = -2x + 3$.
+2. $f$ croissante ($m = 0{,}5 \gt 0$, la droite monte) ; $g$ décroissante ($m = -2 \lt 0$, la droite descend).
+3. $f$ : de $-0{,}5$ à $2{,}5$ ; $g$ : de $9$ à $-3$.
+4. $x = -2$ pour $f$ ; $x = 1{,}5$ pour $g$.
+5. $f(x)$ : $-$ puis $+$ (zéro en $-2$) ; $g(x)$ : $+$ puis $-$ (zéro en $1{,}5$).
 
 ===
 
@@ -694,6 +823,10 @@ x^2 : +/9, -/0, +/4
 Sur $[-3\,;2]$ : minimum $0$, atteint en $x = 0$ ; maximum $9$, atteint en $x = -3$ (on compare $9$ et $4$).
 :::
 
+::: attention Erreur fréquente
+Prendre $4 = 2^2$ pour maximum sans comparer : on compare les images des deux bornes, $(-3)^2 = 9 \gt 4$.
+:::
+
 [IMAGE_1]
 
 ## Question 2 : Encadrer $x^2$
@@ -714,8 +847,8 @@ $-4 \le x \le -2$ et la fonction carré est décroissante sur ${]-\infty\,;0]}$ 
 Si $x \in [1\,;3]$ : $1 \le x^2 \le 9$. Si $x \in [-4\,;-2]$ : $4 \le x^2 \le 16$.
 :::
 
-::: attention
-Erreur fréquente : écrire $16 \le x^2 \le 4$. Sur des nombres négatifs, la fonction carré inverse l’ordre.
+::: attention Erreur fréquente
+Garder l’ordre de $-4$ et $-2$ pour les images, ce qui mettrait $16$ à gauche et $4$ à droite : sur les nombres négatifs, la fonction carré est décroissante, l’ordre s’inverse.
 :::
 
 ## Question 3 : Comparer $(-3{,}1)^2$ et $(-2{,}7)^2$
@@ -730,6 +863,10 @@ $-3{,}1 \lt -2{,}7 \le 0$.
 
 ::: resultat
 La fonction carré inverse l’ordre sur ${]-\infty\,;0]}$, donc $(-3{,}1)^2 \gt (-2{,}7)^2$.
+:::
+
+::: attention Erreur fréquente
+Comparer $3{,}1$ et $2{,}7$ en oubliant le signe : $-3{,}1 \lt -2{,}7$ et la fonction carré est décroissante sur ${]-\infty\,;0]}$, donc $(-3{,}1)^2 \gt (-2{,}7)^2$.
 :::
 
 ## Question 4 : Comparaisons avec la fonction inverse
@@ -750,6 +887,10 @@ $-5 \lt -2 \lt 0$, donc $\frac{1}{-5} \gt \frac{1}{-2}$.
 $\frac{1}{2} \gt \frac{1}{5}$ et $\frac{1}{-2} \lt \frac{1}{-5}$.
 :::
 
+::: attention Erreur fréquente
+Croire que $\frac{1}{-2} \gt \frac{1}{-5}$ comme pour les positifs : $\frac{1}{-2} = -0{,}5$ et $\frac{1}{-5} = -0{,}2$, donc $\frac{1}{-2} \lt \frac{1}{-5}$.
+:::
+
 ## Question 5 : Inverse sur $\left[\frac{1}{2}\,;4\right]$
 
 ::: methode
@@ -762,6 +903,10 @@ $\frac{1}{1/2} = 2$ et $\frac{1}{4} = 0{,}25$.
 
 ::: resultat
 Maximum $2$, atteint en $x = \frac{1}{2}$ ; minimum $\frac{1}{4}$, atteint en $x = 4$.
+:::
+
+::: attention Erreur fréquente
+Placer le maximum en $4$ : la fonction inverse est décroissante sur $\left[\frac{1}{2}\,;4\right]$, son maximum est atteint à gauche, $f\left(\frac{1}{2}\right) = 2$.
 :::
 
 ## Question 6 : Résoudre $\sqrt{x} \ge 3$
@@ -782,6 +927,15 @@ La fonction racine carrée est strictement croissante sur $[0\,;+\infty[$ : $\sq
 $$S = [9\,;+\infty[$$
 :::
 
+::: attention Erreur fréquente
+Écrire $x \ge 3$ : on élève au carré, $\sqrt{x} \ge 3 \iff x \ge 9$.
+:::
+
+::: retenir
+- Sur un intervalle qui contient $0$, le minimum de $x^2$ est $0$ et le maximum est à l’une des bornes.
+- La fonction inverse est décroissante sur chacun de ses deux intervalles.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Flèches : descendante de $9$ à $0$, montante de $0$ à $4$ ; minimum $0$ en $x = 0$, maximum $9$ en $x = -3$.
@@ -790,123 +944,6 @@ Solution:
 4. $\frac{1}{2} \gt \frac{1}{5}$ et $\frac{1}{-2} \lt \frac{1}{-5}$.
 5. Maximum $2$ en $x = \frac{1}{2}$ ; minimum $\frac{1}{4}$ en $x = 4$.
 6. $S = [9\,;+\infty[$.
-
-===
-
-=== Entraînement - Extremums d’une fonction affine sur un intervalle
-Id: 2019
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère la fonction affine $f$ définie sur $[-2\,;2]$ par $f(x) = 4 - 3x$.
-
-1. Donner le sens de variation de $f$.
-2. Calculer $f(-2)$ et $f(2)$, puis dresser le tableau de variations de $f$ sur $[-2\,;2]$.
-3. En déduire le maximum et le minimum de $f$ sur $[-2\,;2]$.
-4. Calculer $f(1)$, puis résoudre l’inéquation $f(x) \ge 1$ sur $[-2\,;2]$.
-5. Encadrer $f(x)$ lorsque $x \in [-2\,;2]$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Sens de variation
-
-::: methode
-Pour $f(x) = mx + p$, le signe de $m$ donne le sens de variation.
-:::
-
-::: etape Coefficient directeur
-$f(x) = -3x + 4$ : $m = -3$, et $-3 \lt 0$.
-:::
-
-::: resultat
-$f$ est strictement décroissante sur $[-2\,;2]$ (et même sur $\mathbb{R}$).
-:::
-
-## Question 2 : Images des bornes et tableau
-
-::: methode
-On calcule les images des bornes, puis on trace une flèche descendante.
-:::
-
-::: etape Calculs
-- $f(-2) = 4 - 3 \times (-2) = 4 + 6 = 10$
-- $f(2) = 4 - 3 \times 2 = 4 - 6 = -2$
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -2, 2
-f(x) : +/10, -/-2
-:::
-:::
-
-::: resultat
-$f(-2) = 10$ et $f(2) = -2$.
-:::
-
-## Question 3 : Extremums
-
-::: methode
-Une fonction décroissante sur $[a\,;b]$ atteint son maximum en $a$ et son minimum en $b$.
-:::
-
-::: resultat
-Maximum $10$, atteint en $x = -2$ ; minimum $-2$, atteint en $x = 2$.
-:::
-
-## Question 4 : Résoudre $f(x) \ge 1$
-
-::: methode
-On calcule le nombre dont l’image vaut $1$, puis on utilise la décroissance (ou on résout directement).
-:::
-
-::: etape Calcul de $f(1)$
-$f(1) = 4 - 3 = 1$.
-:::
-
-::: etape Utiliser la décroissance
-$f(x) \ge f(1)$ et $f$ strictement décroissante : cela équivaut à $x \le 1$.
-:::
-
-::: etape Contrôle par le calcul
-$$
-\begin{aligned}
-4 - 3x &\ge 1 \\
--3x &\ge -3 \\
-x &\le 1
-\end{aligned}
-$$
-(division par $-3 \lt 0$ : le sens change).
-:::
-
-[IMAGE_1]
-
-::: resultat
-Sur $[-2\,;2]$ : $S = [-2\,;1]$.
-:::
-
-::: attention
-Ne pas oublier de tenir compte de l’intervalle d’étude : $x \le 1$ **et** $x \in [-2\,;2]$.
-:::
-
-## Question 5 : Encadrement
-
-::: methode
-Les valeurs de $f(x)$ sont comprises entre le minimum et le maximum.
-:::
-
-::: resultat
-Pour tout $x \in [-2\,;2]$ : $-2 \le f(x) \le 10$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $m = -3 \lt 0$ : $f$ est strictement décroissante.
-2. $f(-2) = 10$, $f(2) = -2$ ; flèche descendante de $10$ à $-2$.
-3. Maximum $10$ en $x = -2$ ; minimum $-2$ en $x = 2$.
-4. $f(1) = 1$ ; $S = [-2\,;1]$.
-5. $-2 \le f(x) \le 10$.
 
 ===
 
@@ -948,6 +985,10 @@ $$
 Pour tout réel $x$ : $g(x) = -2(x - 3)^2 + 7$.
 :::
 
+::: attention Erreur fréquente
+Développer $-2(x - 3)^2$ en $-2x^2 - 18$ : on a $-2(x^2 - 6x + 9) = -2x^2 + 12x - 18$, puis on ajoute $7$.
+:::
+
 ## Question 2 : Majorer $g(x)$
 
 ::: methode
@@ -975,6 +1016,10 @@ $$
 $g(x) \le 7$ pour tout $x$, avec égalité seulement pour $x = 3$.
 :::
 
+::: attention Erreur fréquente
+Oublier le signe moins : $(x - 3)^2 \ge 0$, donc $-2(x - 3)^2 \le 0$ et $g(x) \le 7$.
+:::
+
 ## Question 3 : Sens de variation
 
 ::: methode
@@ -991,6 +1036,10 @@ Soient $3 \le u \lt v \le 5$. Alors $0 \le u - 3 \lt v - 3$. La fonction carré 
 
 ::: resultat
 $g$ est strictement croissante sur $[0\,;3]$ et strictement décroissante sur $[3\,;5]$.
+:::
+
+::: attention Erreur fréquente
+Croire que $g$ décroît puis croît comme $x^2$ : le coefficient $-2$ est négatif, la parabole est tournée vers le bas, $g$ croît puis décroît.
 :::
 
 ## Question 4 : Tableau de variations sur $[0\,;5]$
@@ -1016,6 +1065,10 @@ g(x) : -/-11, +/7, -/-1
 Sur $[0\,;5]$ : maximum $7$, atteint en $x = 3$ ; minimum $-11$, atteint en $x = 0$ (on compare $-11$ et $-1$).
 :::
 
+::: attention Erreur fréquente
+Oublier de comparer les deux bornes pour le minimum : $g(0) = -11$ et $g(5) = -1$, le minimum est $-11$.
+:::
+
 ## Question 5 : Extremums sur $[4\,;5]$
 
 ::: methode
@@ -1032,8 +1085,13 @@ $g(4) = -2 \times 1^2 + 7 = 5$ et $g(5) = -1$.
 Sur $[4\,;5]$ : maximum $5$, atteint en $x = 4$ ; minimum $-1$, atteint en $x = 5$.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Le maximum $7$ n’est pas atteint sur $[4\,;5]$, car $3 \notin [4\,;5]$ : un extremum dépend de l’intervalle.
+:::
+
+::: retenir
+- Forme $k - a(x - c)^2$ avec $a \gt 0$ : maximum $k$, atteint en $c$.
+- Sur un intervalle qui ne contient pas $c$, l’extremum est à une borne.
 :::
 
 Solution:
@@ -1086,6 +1144,10 @@ $(u + 3)^2 - 1 \gt (v + 3)^2 - 1$, c’est-à-dire $f(u) \gt f(v)$.
 $f$ est strictement décroissante sur $[-6\,;-3]$.
 :::
 
+::: attention Erreur fréquente
+Conclure avec deux valeurs : sur $[-6\,;-3]$, $x + 3$ est négatif et se rapproche de $0$, son carré diminue ; c’est ce raisonnement général qui prouve la décroissance.
+:::
+
 ## Question 2 : Croissance sur $[-3\,;2]$
 
 ::: methode
@@ -1102,6 +1164,10 @@ La fonction carré est strictement croissante sur $[0\,;+\infty[$ : $(u + 3)^2 \
 
 ::: resultat
 $f$ est strictement croissante sur $[-3\,;2]$.
+:::
+
+::: attention Erreur fréquente
+Oublier que $x + 3$ change de signe en $-3$ : sur $[-3\,;2]$, $x + 3 \ge 0$ augmente, donc son carré augmente.
 :::
 
 ## Question 3 : Tableau de variations
@@ -1127,14 +1193,26 @@ f(x) : +/8, -/-1, +/24
 $f$ décroît de $8$ à $-1$ sur $[-6\,;-3]$, puis croît de $-1$ à $24$ sur $[-3\,;2]$.
 :::
 
+::: attention Erreur fréquente
+Calculer $f(-6) = 10$ : $(-6 + 3)^2 - 1 = 9 - 1 = 8$.
+:::
+
 ## Question 4 : Extremums
 
 ::: methode
 On lit le tableau : la plus petite et la plus grande des valeurs au bout des flèches.
 :::
 
+::: etape Comparer
+Valeurs au bout des flèches : $8$, $-1$ et $24$ ; la plus petite est $-1$, la plus grande $24$.
+:::
+
 ::: resultat
 Minimum $-1$, atteint en $x = -3$ ; maximum $24$, atteint en $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Croire que le maximum est au sommet de la parabole : ici le sommet $(-3\,;-1)$ donne le **minimum** ; le maximum sur $[-6\,;2]$ est atteint à une borne, en $x = 2$.
 :::
 
 ## Question 5 : Résoudre $f(x) \le 8$
@@ -1161,9 +1239,14 @@ $f$ est strictement croissante : $f(x) \le 8 = f(0)$ équivaut à $x \le 0$. On 
 $$S = [-6\,;0]$$
 :::
 
+::: attention Erreur fréquente
+Oublier une des deux conditions : $(x + 3)^2 \le 9 \iff -3 \le x + 3 \le 3 \iff -6 \le x \le 0$.
+:::
+
 ::: retenir
 Contrôle par le calcul : $(x + 3)^2 \le 9 \iff -3 \le x + 3 \le 3 \iff -6 \le x \le 0$.
 :::
+
 
 Solution:
 <!-- optitab:1 -->
@@ -1172,242 +1255,6 @@ Solution:
 3. Flèches : de $8$ à $-1$, puis de $-1$ à $24$.
 4. Minimum $-1$ en $x = -3$ ; maximum $24$ en $x = 2$.
 5. $f(0) = 8$ ; $S = [-6\,;0]$.
-
-===
-
-=== Entraînement - Variations et minimum avec une valeur absolue
-Id: 2016
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-On considère la fonction $h$ définie sur $[-1\,;6]$ par
-
-$$h(x) = |x - 2| + 1$$
-
-1. Écrire $h(x)$ sans valeur absolue lorsque $x \le 2$, puis lorsque $x \ge 2$.
-2. En déduire le sens de variation de $h$ sur $[-1\,;2]$ et sur $[2\,;6]$.
-3. Dresser le tableau de variations de $h$ sur $[-1\,;6]$.
-4. Déterminer le minimum et le maximum de $h$ sur $[-1\,;6]$.
-5. Résoudre l’inéquation $h(x) \le 4$ sur $[-1\,;6]$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Enlever la valeur absolue
-
-::: methode
-$|A| = A$ si $A \ge 0$, et $|A| = -A$ si $A \le 0$.
-:::
-
-::: etape Si $x \le 2$
-$x - 2 \le 0$, donc $|x - 2| = 2 - x$ et $h(x) = 2 - x + 1 = 3 - x$.
-:::
-
-::: etape Si $x \ge 2$
-$x - 2 \ge 0$, donc $|x - 2| = x - 2$ et $h(x) = x - 2 + 1 = x - 1$.
-:::
-
-::: resultat
-$h(x) = 3 - x$ sur $[-1\,;2]$ et $h(x) = x - 1$ sur $[2\,;6]$.
-:::
-
-## Question 2 : Sens de variation
-
-::: methode
-Sur chaque intervalle, $h$ est affine : le signe du coefficient directeur donne le sens de variation.
-:::
-
-::: etape Sur $[-1\,;2]$
-$h(x) = -x + 3$ : coefficient directeur $-1 \lt 0$.
-:::
-
-::: etape Sur $[2\,;6]$
-$h(x) = x - 1$ : coefficient directeur $1 \gt 0$.
-:::
-
-::: resultat
-$h$ est strictement décroissante sur $[-1\,;2]$ et strictement croissante sur $[2\,;6]$.
-:::
-
-## Question 3 : Tableau de variations
-
-::: methode
-On calcule les images de $-1$, $2$ et $6$.
-:::
-
-::: etape Images
-- $h(-1) = |-3| + 1 = 4$
-- $h(2) = |0| + 1 = 1$
-- $h(6) = |4| + 1 = 5$
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -1, 2, 6
-h(x) : +/4, -/1, +/5
-:::
-:::
-
-::: resultat
-$h$ décroît de $4$ à $1$, puis croît de $1$ à $5$.
-:::
-
-## Question 4 : Extremums
-
-::: methode
-On compare les valeurs au bout des flèches.
-:::
-
-::: resultat
-Minimum $1$, atteint en $x = 2$ ; maximum $5$, atteint en $x = 6$ (on compare $4$ et $5$).
-:::
-
-## Question 5 : Résoudre $h(x) \le 4$
-
-::: methode
-$|x - 2|$ est la distance entre $x$ et $2$.
-:::
-
-::: etape Isoler la valeur absolue
-$$|x - 2| + 1 \le 4 \iff |x - 2| \le 3$$
-:::
-
-::: etape Interpréter en distance
-La distance entre $x$ et $2$ est au plus $3$ : $2 - 3 \le x \le 2 + 3$, soit $-1 \le x \le 5$.
-:::
-
-::: etape Tenir compte de l’intervalle
-$[-1\,;5]$ est inclus dans $[-1\,;6]$.
-:::
-
-[IMAGE_1]
-
-::: resultat
-$$S = [-1\,;5]$$
-:::
-
-::: retenir
-Contrôle avec le tableau : $h(-1) = 4$ et $h(5) = 4$ ; entre ces deux nombres, la courbe est sous la droite d’équation $y = 4$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $h(x) = 3 - x$ si $x \le 2$ ; $h(x) = x - 1$ si $x \ge 2$.
-2. Décroissante sur $[-1\,;2]$, croissante sur $[2\,;6]$.
-3. Flèches : de $4$ à $1$, puis de $1$ à $5$.
-4. Minimum $1$ en $x = 2$ ; maximum $5$ en $x = 6$.
-5. $S = [-1\,;5]$.
-
-===
-
-=== Entraînement - Variations et extremums de 1/(x² + 1)
-Id: 2017
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-On considère la fonction $f$ définie sur $[-3\,;3]$ par
-
-$$f(x) = \frac{1}{x^2 + 1}$$
-
-Pour tout réel $x$, $x^2 + 1 \ge 1 \gt 0$ : $f$ est bien définie.
-
-1. Rappeler le sens de variation de la fonction carré sur $[-3\,;0]$ et sur $[0\,;3]$.
-2. En déduire le sens de variation de $x \mapsto x^2 + 1$ sur ces deux intervalles.
-3. Démontrer que $f$ est croissante sur $[-3\,;0]$ et décroissante sur $[0\,;3]$.
-4. Dresser le tableau de variations de $f$ sur $[-3\,;3]$.
-5. Déterminer le maximum et le minimum de $f$ sur $[-3\,;3]$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Fonction carré
-
-::: methode
-Variations de la fonction carré (propriété du cours).
-:::
-
-::: resultat
-La fonction carré est strictement décroissante sur $[-3\,;0]$ et strictement croissante sur $[0\,;3]$.
-:::
-
-## Question 2 : Variations de $x \mapsto x^2 + 1$
-
-::: methode
-Ajouter une même constante aux deux membres d’une inégalité ne change pas son sens.
-:::
-
-::: etape Justification
-Si $u^2 \lt v^2$, alors $u^2 + 1 \lt v^2 + 1$ ; si $u^2 \gt v^2$, alors $u^2 + 1 \gt v^2 + 1$.
-:::
-
-::: resultat
-$x \mapsto x^2 + 1$ est strictement décroissante sur $[-3\,;0]$ et strictement croissante sur $[0\,;3]$.
-:::
-
-## Question 3 : Variations de $f$
-
-::: methode
-On utilise la fonction inverse, strictement décroissante sur ${]0\,;+\infty[}$ : elle inverse l’ordre de deux nombres strictement positifs.
-:::
-
-::: etape Sur $[-3\,;0]$
-Soient $-3 \le u \lt v \le 0$. D’après la question 2 : $u^2 + 1 \gt v^2 + 1 \ge 1 \gt 0$. La fonction inverse inverse l’ordre : $\frac{1}{u^2 + 1} \lt \frac{1}{v^2 + 1}$, soit $f(u) \lt f(v)$.
-:::
-
-::: etape Sur $[0\,;3]$
-Soient $0 \le u \lt v \le 3$. Alors $0 \lt u^2 + 1 \lt v^2 + 1$, donc $\frac{1}{u^2 + 1} \gt \frac{1}{v^2 + 1}$, soit $f(u) \gt f(v)$.
-:::
-
-::: resultat
-$f$ est strictement croissante sur $[-3\,;0]$ et strictement décroissante sur $[0\,;3]$.
-:::
-
-::: attention
-$f$ varie **en sens contraire** de son dénominateur $x^2 + 1$ (qui reste strictement positif).
-:::
-
-## Question 4 : Tableau de variations
-
-::: methode
-On calcule les images de $-3$, $0$ et $3$.
-:::
-
-::: etape Images
-- $f(-3) = \frac{1}{9 + 1} = \frac{1}{10}$
-- $f(0) = \frac{1}{0 + 1} = 1$
-- $f(3) = \frac{1}{9 + 1} = \frac{1}{10}$
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -3, 0, 3
-f(x) : -/\frac{1}{10}, +/1, -/\frac{1}{10}
-:::
-:::
-
-::: resultat
-$f$ croît de $\frac{1}{10}$ à $1$, puis décroît de $1$ à $\frac{1}{10}$.
-:::
-
-## Question 5 : Extremums
-
-::: methode
-On lit les valeurs extrêmes dans le tableau.
-:::
-
-[IMAGE_1]
-
-::: resultat
-Maximum $1$, atteint en $x = 0$ ; minimum $\frac{1}{10}$, atteint en $x = -3$ et en $x = 3$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Carré : décroissante sur $[-3\,;0]$, croissante sur $[0\,;3]$.
-2. $x^2 + 1$ : mêmes variations.
-3. $f$ est croissante sur $[-3\,;0]$ et décroissante sur $[0\,;3]$ (sens contraire du dénominateur strictement positif).
-4. Flèches : de $\frac{1}{10}$ à $1$, puis de $1$ à $\frac{1}{10}$.
-5. Maximum $1$ en $x = 0$ ; minimum $\frac{1}{10}$ en $x = -3$ et en $x = 3$.
 
 ===
 
@@ -1452,14 +1299,26 @@ $$
 $f(x) \le 5$ pour tout $x$, avec égalité seulement pour $x = 2$.
 :::
 
+::: attention Erreur fréquente
+Écrire $f(x) \ge 5$ : $-(x - 2)^2 \le 0$, donc $f(x) \le 5$.
+:::
+
 ## Question 2 : Maximum
 
 ::: methode
 $f(a)$ est le maximum si $f(x) \le f(a)$ pour tout $x$ de l’intervalle.
 :::
 
+::: etape Appliquer
+D’après la question 1, $f(x) \le 5 = f(2)$ pour tout $x$, et $2$ appartient à $[-1\,;6]$.
+:::
+
 ::: resultat
 $2 \in [-1\,;6]$ et $f(2) = 5$ : le maximum de $f$ sur $[-1\,;6]$ est $5$, atteint en $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Oublier de vérifier que $2$ appartient à $[-1\,;6]$ : sinon, la valeur $5$ ne serait pas atteinte sur l’intervalle.
 :::
 
 ## Question 3 : Sens de variation
@@ -1478,6 +1337,10 @@ Soient $2 \le u \lt v \le 6$ : $0 \le u - 2 \lt v - 2$, donc $(u - 2)^2 \lt (v -
 
 ::: resultat
 $f$ est strictement croissante sur $[-1\,;2]$ et strictement décroissante sur $[2\,;6]$.
+:::
+
+::: attention Erreur fréquente
+Inverser les sens de variation : la parabole est tournée vers le bas, $f$ croît jusqu’à $2$, puis décroît.
 :::
 
 ## Question 4 : Tableau de variations et minimum
@@ -1500,6 +1363,10 @@ f(x) : -/-4, +/5, -/-11
 
 ::: resultat
 Minimum $-11$, atteint en $x = 6$ (on compare $-4$ et $-11$).
+:::
+
+::: attention Erreur fréquente
+Oublier de comparer les deux bornes pour trouver le minimum : $f(-1) = -4$ et $f(6) = -11$ ; le minimum est $-11$, atteint en $x = 6$.
 :::
 
 ## Question 5 : Résoudre $f(x) \ge 1$
@@ -1526,9 +1393,14 @@ $f$ est strictement décroissante : $f(x) \ge 1 = f(4) \iff x \le 4$. On garde $
 $$S = [0\,;4]$$
 :::
 
+::: attention Erreur fréquente
+Oublier une des deux conditions : $(x - 2)^2 \le 4 \iff -2 \le x - 2 \le 2 \iff 0 \le x \le 4$.
+:::
+
 ::: retenir
 Graphiquement : on garde les abscisses des points de la courbe situés **au-dessus** de la droite d’équation $y = 1$.
 :::
+
 
 Solution:
 <!-- optitab:1 -->
@@ -1540,148 +1412,293 @@ Solution:
 
 ===
 
-=== Problème - Aire maximale d’un enclos rectangulaire
-Id: 2023
+=== Entraînement - Variations et minimum avec une valeur absolue
+Id: 2016
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction $h$ définie sur $[-1\,;6]$ par
+
+$$h(x) = |x - 2| + 1$$
+
+1. Écrire $h(x)$ sans valeur absolue lorsque $x \le 2$, puis lorsque $x \ge 2$.
+2. En déduire le sens de variation de $h$ sur $[-1\,;2]$ et sur $[2\,;6]$.
+3. Dresser le tableau de variations de $h$ sur $[-1\,;6]$.
+4. Déterminer le minimum et le maximum de $h$ sur $[-1\,;6]$.
+5. Résoudre l’inéquation $h(x) \le 4$ sur $[-1\,;6]$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Enlever la valeur absolue
+
+::: methode
+$|A| = A$ si $A \ge 0$, et $|A| = -A$ si $A \le 0$.
+:::
+
+::: etape Si $x \le 2$
+$x - 2 \le 0$, donc $|x - 2| = 2 - x$ et $h(x) = 2 - x + 1 = 3 - x$.
+:::
+
+::: etape Si $x \ge 2$
+$x - 2 \ge 0$, donc $|x - 2| = x - 2$ et $h(x) = x - 2 + 1 = x - 1$.
+:::
+
+::: resultat
+$h(x) = 3 - x$ sur $[-1\,;2]$ et $h(x) = x - 1$ sur $[2\,;6]$.
+:::
+
+::: attention Erreur fréquente
+Enlever la valeur absolue sans regarder le signe : pour $x \lt 2$, $x - 2$ est négatif, donc $|x - 2|$ vaut $2 - x$, et non $x - 2$.
+:::
+
+## Question 2 : Sens de variation
+
+::: methode
+Sur chaque intervalle, $h$ est affine : le signe du coefficient directeur donne le sens de variation.
+:::
+
+::: etape Sur $[-1\,;2]$
+$h(x) = -x + 3$ : coefficient directeur $-1 \lt 0$.
+:::
+
+::: etape Sur $[2\,;6]$
+$h(x) = x - 1$ : coefficient directeur $1 \gt 0$.
+:::
+
+::: resultat
+$h$ est strictement décroissante sur $[-1\,;2]$ et strictement croissante sur $[2\,;6]$.
+:::
+
+::: attention Erreur fréquente
+Dire que $h$ est croissante parce que la valeur absolue est positive : sur $[-1\,;2]$, $h(x) = 3 - x$ est décroissante.
+:::
+
+## Question 3 : Tableau de variations
+
+::: methode
+On calcule les images de $-1$, $2$ et $6$.
+:::
+
+::: etape Images
+- $h(-1) = |-3| + 1 = 4$
+- $h(2) = |0| + 1 = 1$
+- $h(6) = |4| + 1 = 5$
+:::
+
+::: point Tableau de variations
+::: tableau
+x : -1, 2, 6
+h(x) : +/4, -/1, +/5
+:::
+:::
+
+::: resultat
+$h$ décroît de $4$ à $1$, puis croît de $1$ à $5$.
+:::
+
+::: attention Erreur fréquente
+Oublier une image de borne : $h(-1) = 4$, $h(2) = 1$ et $h(6) = 5$.
+:::
+
+## Question 4 : Extremums
+
+::: methode
+On compare les valeurs au bout des flèches.
+:::
+
+::: etape Comparer
+Valeurs au bout des flèches : $4$, $1$ et $5$ ; la plus petite est $1$, la plus grande $5$.
+:::
+
+::: resultat
+Minimum $1$, atteint en $x = 2$ ; maximum $5$, atteint en $x = 6$ (on compare $4$ et $5$).
+:::
+
+::: attention Erreur fréquente
+Prendre $4$ comme maximum : on compare les images des deux bornes, $h(-1) = 4$ et $h(6) = 5$ ; le maximum est $5$.
+:::
+
+## Question 5 : Résoudre $h(x) \le 4$
+
+::: methode
+$|x - 2|$ est la distance entre $x$ et $2$.
+:::
+
+::: etape Isoler la valeur absolue
+$$|x - 2| + 1 \le 4 \iff |x - 2| \le 3$$
+:::
+
+::: etape Interpréter en distance
+La distance entre $x$ et $2$ est au plus $3$ : $2 - 3 \le x \le 2 + 3$, soit $-1 \le x \le 5$.
+:::
+
+::: etape Tenir compte de l’intervalle
+$[-1\,;5]$ est inclus dans $[-1\,;6]$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$S = [-1\,;5]$$
+:::
+
+::: attention Erreur fréquente
+Ne résoudre que sur $[2\,;6]$ : sur $[-1\,;2]$, $h(x) = 3 - x \le 4$ est vrai partout, d’où $S = [-1\,;5]$.
+:::
+
+::: retenir
+Contrôle avec le tableau : $h(-1) = 4$ et $h(5) = 4$ ; entre ces deux nombres, la courbe est sous la droite d’équation $y = 4$.
+:::
+
+
+Solution:
+<!-- optitab:1 -->
+1. $h(x) = 3 - x$ si $x \le 2$ ; $h(x) = x - 1$ si $x \ge 2$.
+2. Décroissante sur $[-1\,;2]$, croissante sur $[2\,;6]$.
+3. Flèches : de $4$ à $1$, puis de $1$ à $5$.
+4. Minimum $1$ en $x = 2$ ; maximum $5$ en $x = 6$.
+5. $S = [-1\,;5]$.
+
+===
+
+=== Entraînement - Variations et extremums de 1/(x² + 1)
+Id: 2017
 Difficulté: hard
 
 Énoncé:
 <!-- optitab:1 -->
-Avec une clôture de $20$ m, on veut délimiter un enclos rectangulaire. On note $x$ (en m) la longueur d’un côté.
+On considère la fonction $f$ définie sur $[-3\,;3]$ par
 
-[IMAGE_1]
+$$f(x) = \frac{1}{x^2 + 1}$$
 
-1. Justifier que l’autre côté mesure $10 - x$ (en m) et que $x$ appartient à ${]0\,;10[}$.
-2. Exprimer l’aire $A(x)$ de l’enclos, en m², en fonction de $x$, puis la développer.
-3. Vérifier que, pour tout réel $x$, $A(x) = 25 - (x - 5)^2$.
-4. En déduire l’aire maximale et les dimensions de l’enclos correspondant.
-5. Pour quelles valeurs de $x$ l’aire est-elle au moins égale à $21$ m² ?
+Pour tout réel $x$, $x^2 + 1 \ge 1 \gt 0$ : $f$ est bien définie.
+
+1. Rappeler le sens de variation de la fonction carré sur $[-3\,;0]$ et sur $[0\,;3]$.
+2. En déduire le sens de variation de $x \mapsto x^2 + 1$ sur ces deux intervalles.
+3. Démontrer que $f$ est croissante sur $[-3\,;0]$ et décroissante sur $[0\,;3]$.
+4. Dresser le tableau de variations de $f$ sur $[-3\,;3]$.
+5. Déterminer le maximum et le minimum de $f$ sur $[-3\,;3]$.
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Le second côté
+## Question 1 : Fonction carré
 
 ::: methode
-Le périmètre d’un rectangle de côtés $x$ et $y$ est $2x + 2y$.
+Variations de la fonction carré (propriété du cours).
 :::
 
-::: etape Périmètre
-$2x + 2y = 20$, donc $x + y = 10$ et $y = 10 - x$.
-:::
-
-::: etape Contraintes
-Les longueurs sont strictement positives : $x \gt 0$ et $10 - x \gt 0$, soit $x \lt 10$.
+::: etape Rappel
+La fonction carré est décroissante sur ${]-\infty\,;0]}$ et croissante sur $[0\,;+\infty[$ : on restreint à $[-3\,;0]$ et à $[0\,;3]$.
 :::
 
 ::: resultat
-L’autre côté mesure $10 - x$, avec $x \in {]0\,;10[}$.
+La fonction carré est strictement décroissante sur $[-3\,;0]$ et strictement croissante sur $[0\,;3]$.
 :::
 
-## Question 2 : Expression de l’aire
+::: attention Erreur fréquente
+Croire que la fonction carré est croissante sur $[-3\,;3]$ : elle décroît sur $[-3\,;0]$ et croît sur $[0\,;3]$.
+:::
+
+## Question 2 : Variations de $x \mapsto x^2 + 1$
 
 ::: methode
-Aire d’un rectangle : longueur $\times$ largeur.
+Ajouter une même constante aux deux membres d’une inégalité ne change pas son sens.
 :::
 
-::: etape Calcul
-$$
-\begin{aligned}
-A(x) &= x(10 - x) \\
-&= 10x - x^2
-\end{aligned}
-$$
+::: etape Justification
+Si $u^2 \lt v^2$, alors $u^2 + 1 \lt v^2 + 1$ ; si $u^2 \gt v^2$, alors $u^2 + 1 \gt v^2 + 1$.
 :::
 
 ::: resultat
-$A(x) = x(10 - x) = -x^2 + 10x$.
+$x \mapsto x^2 + 1$ est strictement décroissante sur $[-3\,;0]$ et strictement croissante sur $[0\,;3]$.
 :::
 
-## Question 3 : Vérifier la forme proposée
+::: attention Erreur fréquente
+Penser qu’ajouter $1$ change le sens de variation : ajouter une constante ne change pas les variations.
+:::
+
+## Question 3 : Variations de $f$
 
 ::: methode
-On développe $25 - (x - 5)^2$.
+On utilise la fonction inverse, strictement décroissante sur ${]0\,;+\infty[}$ : elle inverse l’ordre de deux nombres strictement positifs.
 :::
 
-::: etape Développement
-$$
-\begin{aligned}
-25 - (x - 5)^2 &= 25 - (x^2 - 10x + 25) \\
-&= -x^2 + 10x \\
-&= A(x)
-\end{aligned}
-$$
+::: etape Sur $[-3\,;0]$
+Soient $-3 \le u \lt v \le 0$. D’après la question 2 : $u^2 + 1 \gt v^2 + 1 \ge 1 \gt 0$. La fonction inverse inverse l’ordre : $\frac{1}{u^2 + 1} \lt \frac{1}{v^2 + 1}$, soit $f(u) \lt f(v)$.
+:::
+
+::: etape Sur $[0\,;3]$
+Soient $0 \le u \lt v \le 3$. Alors $0 \lt u^2 + 1 \lt v^2 + 1$, donc $\frac{1}{u^2 + 1} \gt \frac{1}{v^2 + 1}$, soit $f(u) \gt f(v)$.
 :::
 
 ::: resultat
-Pour tout réel $x$ : $A(x) = 25 - (x - 5)^2$.
+$f$ est strictement croissante sur $[-3\,;0]$ et strictement décroissante sur $[0\,;3]$.
 :::
 
-## Question 4 : Aire maximale
+::: attention Erreur fréquente
+Croire que $f$ varie dans le même sens que $x^2 + 1$ : en divisant $1$ par un nombre positif plus grand, on obtient un nombre plus petit ; $f$ varie en sens contraire.
+:::
+
+## Question 4 : Tableau de variations
 
 ::: methode
-Un carré est positif ou nul : $(x - 5)^2 \ge 0$.
+On calcule les images de $-3$, $0$ et $3$.
 :::
 
-::: etape Majoration
-$A(x) = 25 - (x - 5)^2 \le 25$ pour tout $x$ de ${]0\,;10[}$.
+::: etape Images
+- $f(-3) = \frac{1}{9 + 1} = \frac{1}{10}$
+- $f(0) = \frac{1}{0 + 1} = 1$
+- $f(3) = \frac{1}{9 + 1} = \frac{1}{10}$
 :::
 
-::: etape Égalité
-$A(x) = 25 \iff (x - 5)^2 = 0 \iff x = 5$, et $5 \in {]0\,;10[}$.
+::: point Tableau de variations
+::: tableau
+x : -3, 0, 3
+f(x) : -/\frac{1}{10}, +/1, -/\frac{1}{10}
 :::
-
-::: etape Dimensions
-$x = 5$ et $10 - x = 5$ : l’enclos est un carré.
 :::
 
 ::: resultat
-L’aire maximale est $25$ m², obtenue pour un enclos carré de $5$ m de côté.
+$f$ croît de $\frac{1}{10}$ à $1$, puis décroît de $1$ à $\frac{1}{10}$.
 :::
 
-## Question 5 : Aire au moins égale à $21$ m²
+::: attention Erreur fréquente
+Calculer $f(3) = \frac{1}{3^2} + 1$ : on a $f(3) = \frac{1}{9 + 1} = \frac{1}{10}$.
+:::
+
+## Question 5 : Extremums
 
 ::: methode
-On résout $A(x) \ge 21$ avec la forme $25 - (x - 5)^2$.
+On lit les valeurs extrêmes dans le tableau.
 :::
 
-::: etape Isoler le carré
-$$
-\begin{aligned}
-25 - (x - 5)^2 &\ge 21 \\
-(x - 5)^2 &\le 4
-\end{aligned}
-$$
-:::
+[IMAGE_1]
 
-::: etape Interpréter
-$$
-\begin{aligned}
-(x - 5)^2 \le 4 &\iff -2 \le x - 5 \le 2 \\
-&\iff 3 \le x \le 7
-\end{aligned}
-$$
+::: etape Lecture du tableau
+Valeurs au bout des flèches : $\frac{1}{10}$, $1$ et $\frac{1}{10}$.
 :::
-
-::: etape Contrôle
-$A(3) = 3 \times 7 = 21$ et $A(7) = 7 \times 3 = 21$.
-:::
-
-[IMAGE_2]
 
 ::: resultat
-L’aire est au moins égale à $21$ m² pour $x \in [3\,;7]$.
+Maximum $1$, atteint en $x = 0$ ; minimum $\frac{1}{10}$, atteint en $x = -3$ et en $x = 3$.
 :::
 
-::: attention
-Erreur fréquente : écrire $(x - 5)^2 \le 4 \iff x - 5 \le 2$ seulement. Les nombres dont le carré est inférieur ou égal à $4$ sont ceux de $[-2\,;2]$.
+::: attention Erreur fréquente
+Ne citer qu’un seul point pour le minimum : il est atteint en $-3$ **et** en $3$.
+:::
+
+::: retenir
+- $\dfrac{1}{u(x)}$, avec $u(x) \gt 0$, varie en sens contraire de $u(x)$.
+- Ajouter une constante ne change pas les variations.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $2x + 2y = 20$ donc $y = 10 - x$ ; $x \gt 0$ et $10 - x \gt 0$ donnent $x \in {]0\,;10[}$.
-2. $A(x) = x(10 - x) = -x^2 + 10x$.
-3. $25 - (x - 5)^2 = -x^2 + 10x = A(x)$.
-4. Aire maximale $25$ m², pour un carré de $5$ m de côté.
-5. $x \in [3\,;7]$.
+1. Carré : décroissante sur $[-3\,;0]$, croissante sur $[0\,;3]$.
+2. $x^2 + 1$ : mêmes variations.
+3. $f$ est croissante sur $[-3\,;0]$ et décroissante sur $[0\,;3]$ (sens contraire du dénominateur strictement positif).
+4. Flèches : de $\frac{1}{10}$ à $1$, puis de $1$ à $\frac{1}{10}$.
+5. Maximum $1$ en $x = 0$ ; minimum $\frac{1}{10}$ en $x = -3$ et en $x = 3$.
 
 ===
 
@@ -1721,6 +1738,10 @@ $$
 $f(v) - f(u) = (v - u)(v + u + 4)$.
 :::
 
+::: attention Erreur fréquente
+Oublier de mettre $v - u$ en facteur : $v^2 - u^2 = (v - u)(v + u)$ et $4v - 4u = 4(v - u)$ ont le facteur commun $v - u$.
+:::
+
 ## Question 2 : Croissance sur $[-2\,;+\infty[$
 
 ::: methode
@@ -1741,6 +1762,10 @@ Produit de deux facteurs strictement positifs : $f(v) - f(u) \gt 0$, donc $f(u) 
 
 ::: resultat
 $f$ est strictement croissante sur $[-2\,;+\infty[$.
+:::
+
+::: attention Erreur fréquente
+Conclure sans étudier le signe de $v + u + 4$ : pour $-2 \le u \lt v$, on a $v + u \gt -4$, donc $v + u + 4 \gt 0$.
 :::
 
 ## Question 3 : Sens de variation de $g$
@@ -1768,6 +1793,10 @@ $v - u \gt 0$ et $uv \gt 0$, donc $g(v) - g(u) \gt 0$.
 $g$ est strictement croissante sur ${]0\,;+\infty[}$.
 :::
 
+::: attention Erreur fréquente
+Se tromper de signe : $v - u \gt 0$ et $uv \gt 0$, donc $g(v) - g(u) \gt 0$ ; $g$ est croissante.
+:::
+
 ## Question 4 : L’erreur de l’élève
 
 ::: methode
@@ -1786,158 +1815,1189 @@ La courbe descend jusqu’au point d’abscisse $-2$, puis monte : $f$ est crois
 $f$ n’est pas croissante sur $\mathbb{R}$ : deux valeurs numériques ne suffisent jamais à prouver un sens de variation.
 :::
 
-::: attention
+::: attention Erreur fréquente
 Pour **démontrer** une variation, il faut des réels $u \lt v$ **quelconques** ; pour la **réfuter**, un contre-exemple suffit.
+:::
+
+::: retenir
+- Démontrer : factoriser $f(v) - f(u)$ par $v - u$ et étudier le signe de l’autre facteur.
+- Réfuter : un contre-exemple suffit.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $f(v) - f(u) = (v^2 - u^2) + 4(v - u) = (v - u)(v + u + 4)$.
+1. $f(v) - f(u) = (v^2 - u^2) + 4(v - u)$, soit $(v - u)(v + u + 4)$.
 2. Pour $-2 \le u \lt v$ : $v - u \gt 0$ et $v + u + 4 \gt 0$, donc $f(u) \lt f(v)$.
 3. $g(v) - g(u) = \frac{2(v - u)}{uv} \gt 0$ pour $0 \lt u \lt v$ : $g$ est strictement croissante.
 4. $-4 \lt -3$ mais $f(-4) = 0 \gt -3 = f(-3)$.
 
 ===
 
-=== Entraînement - Variations, signe et droite d’une fonction affine
-Id: 3747
+=== Entraînement - Approfondissement : variations d’une fonction avec une racine carrée
+Id: 2015
 Difficulté: medium
 
 Énoncé:
 <!-- optitab:1 -->
-Les droites $\mathcal{D}_f$ et $\mathcal{D}_g$ ci-dessous représentent deux fonctions affines $f$ et $g$.
+Pour aller plus loin : depuis la rentrée 2026, la fonction racine carrée ne figure plus au programme de Seconde.
 
-[IMAGE_1]
+On considère la fonction $r$ définie sur $\left[-2\,;\frac{5}{2}\right]$ par
 
-1. Lire graphiquement $f(0)$, $f(2)$, $g(0)$ et $g(1)$, puis en déduire $f(x)$ et $g(x)$.
-2. Donner le sens de variation de $f$ et de $g$ et le relier à l’allure des droites.
-3. Dresser les tableaux de variations de $f$ et de $g$ sur $[-3\,;3]$.
-4. Résoudre $f(x) = 0$ et $g(x) = 0$.
-5. Dresser le tableau de signes de $f(x)$ et celui de $g(x)$ sur $\mathbb{R}$.
+$$r(x) = \sqrt{5 - 2x}$$
+
+Sur cet intervalle, $5 - 2x \ge 0$ : la racine carrée est bien définie.
+
+1. Calculer $r(-2)$, $r(0)$ et $r\left(\frac{5}{2}\right)$.
+2. Démontrer que $r$ est strictement décroissante sur $\left[-2\,;\frac{5}{2}\right]$.
+3. Dresser le tableau de variations de $r$ (on y fera figurer la valeur $r(0)$).
+4. Déterminer le maximum et le minimum de $r$, et où ils sont atteints.
+5. Calculer $r\left(\frac{1}{2}\right)$, puis résoudre l’inéquation $r(x) \ge 2$ sur $\left[-2\,;\frac{5}{2}\right]$.
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Expressions de $f$ et $g$
+## Question 1 : Images
 
 ::: methode
-Ordonnée à l’origine $p$ : image de $0$ ; coefficient directeur : $m = \frac{f(v) - f(u)}{v - u}$.
+On remplace $x$ par la valeur dans $r(x) = \sqrt{5 - 2x}$.
 :::
 
-::: etape Lecture pour $f$
-$\mathcal{D}_f$ passe par $(0\,;1)$ et $(2\,;2)$ : $f(0) = 1$ et $f(2) = 2$. Donc $p = 1$ et $m = \frac{2 - 1}{2 - 0} = \frac{1}{2}$.
-:::
-
-::: etape Lecture pour $g$
-$\mathcal{D}_g$ passe par $(0\,;3)$ et $(1\,;1)$ : $g(0) = 3$ et $g(1) = 1$. Donc $p = 3$ et $m = \frac{1 - 3}{1 - 0} = -2$.
+::: etape Calculs
+- $r(-2) = \sqrt{5 - 2 \times (-2)} = \sqrt{9} = 3$
+- $r(0) = \sqrt{5 - 0} = \sqrt{5}$
+- $r\left(\frac{5}{2}\right) = \sqrt{5 - 5} = \sqrt{0} = 0$
 :::
 
 ::: resultat
-$f(x) = 0{,}5x + 1$ et $g(x) = -2x + 3$.
+$r(-2) = 3$, $r(0) = \sqrt{5}$, $r\left(\frac{5}{2}\right) = 0$.
+:::
+
+::: attention Erreur fréquente
+Écrire $r(0) = 2{,}5$ en divisant $5$ par $2$ : $r(0) = \sqrt{5} \approx 2{,}24$ ; on garde la valeur exacte $\sqrt{5}$.
 :::
 
 ## Question 2 : Sens de variation
 
 ::: methode
-Le signe du coefficient directeur donne le sens de variation ; graphiquement, la droite monte ou descend.
+On part de $u \lt v$ et on applique les opérations de $r$ une à une, en suivant le sens des inégalités.
 :::
 
-::: etape Pour $f$
-$m = 0{,}5 \gt 0$ : $f$ est strictement croissante ; $\mathcal{D}_f$ monte de gauche à droite.
+::: etape Multiplier par $-2$
+Soient $u$ et $v$ dans $\left[-2\,;\frac{5}{2}\right]$ avec $u \lt v$. En multipliant par $-2 \lt 0$, l’ordre change : $-2u \gt -2v$.
 :::
 
-::: etape Pour $g$
-$m = -2 \lt 0$ : $g$ est strictement décroissante ; $\mathcal{D}_g$ descend de gauche à droite.
+::: etape Ajouter $5$
+$5 - 2u \gt 5 - 2v \ge 0$.
+:::
+
+::: etape Prendre la racine carrée
+La fonction racine carrée est strictement croissante sur $[0\,;+\infty[$, elle conserve l’ordre : $\sqrt{5 - 2u} \gt \sqrt{5 - 2v}$, c’est-à-dire $r(u) \gt r(v)$.
 :::
 
 ::: resultat
-$f$ est strictement croissante et $g$ strictement décroissante sur $\mathbb{R}$.
+Pour $u \lt v$, on a $r(u) \gt r(v)$ : $r$ est strictement décroissante sur $\left[-2\,;\frac{5}{2}\right]$.
 :::
 
-## Question 3 : Tableaux de variations sur $[-3\,;3]$
+::: attention Erreur fréquente
+Croire que $r$ est croissante parce que la racine carrée l’est : quand $x$ augmente, $5 - 2x$ **diminue**, donc $r(x)$ diminue.
+:::
+
+## Question 3 : Tableau de variations
 
 ::: methode
-On calcule les images des bornes.
+Une seule flèche descendante, de $r(-2)$ à $r\left(\frac{5}{2}\right)$ ; la valeur $r(0)$ s’écrit sur la flèche, au niveau de $x = 0$.
 :::
 
-::: etape Images
-- $f(-3) = -1{,}5 + 1 = -0{,}5$ et $f(3) = 1{,}5 + 1 = 2{,}5$
-- $g(-3) = 6 + 3 = 9$ et $g(3) = -6 + 3 = -3$
+::: etape Placement de $\sqrt{5}$
+$\sqrt{5} \approx 2{,}24$ est bien compris entre $0$ et $3$ (car $0 \lt 5 \lt 9$) : il se place sur la flèche, entre $3$ et $0$.
 :::
 
-::: point Tableaux de variations
+::: point Tableau de variations
 ::: tableau
-x : -3, 3
-f(x) : -/-0{,}5, +/2{,}5
-g(x) : +/9, -/-3
+x : -2, 0, \frac{5}{2}
+r(x) : +/3, =/\sqrt{5}, -/0
 :::
 :::
 
 ::: resultat
-$f$ croît de $-0{,}5$ à $2{,}5$ ; $g$ décroît de $9$ à $-3$.
+$r$ décroît de $3$ (en $-2$) à $0$ (en $\frac{5}{2}$), en passant par $\sqrt{5}$ en $0$.
 :::
 
-## Question 4 : Zéros de $f$ et $g$
+::: attention Erreur fréquente
+Dessiner une flèche montante : $r$ est décroissante, elle part de $3$ en $-2$ et descend jusqu’à $0$ en $\frac{5}{2}$.
+:::
+
+## Question 4 : Extremums
 
 ::: methode
-On résout une équation du premier degré ; graphiquement, c’est l’abscisse du point d’intersection de la droite avec l’axe des abscisses.
+Une fonction décroissante sur $[a\,;b]$ atteint son maximum en $a$ et son minimum en $b$.
 :::
 
-::: etape Pour $f$
-$$
-\begin{aligned}
-0{,}5x + 1 = 0 &\iff 0{,}5x = -1 \\
-&\iff x = -2
-\end{aligned}
-$$
-:::
-
-::: etape Pour $g$
-$$
-\begin{aligned}
--2x + 3 = 0 &\iff -2x = -3 \\
-&\iff x = \frac{3}{2} = 1{,}5
-\end{aligned}
-$$
+::: etape Lecture du tableau
+$r$ décroît de $3$ (en $-2$) à $0$ (en $\frac{5}{2}$).
 :::
 
 ::: resultat
-$f(x) = 0 \iff x = -2$ ; $g(x) = 0 \iff x = 1{,}5$.
+Maximum $3$, atteint en $x = -2$ ; minimum $0$, atteint en $x = \frac{5}{2}$.
 :::
 
-## Question 5 : Tableaux de signes
+::: attention Erreur fréquente
+Chercher le maximum à l’intérieur de l’intervalle : pour une fonction décroissante, il est atteint à la borne de gauche.
+:::
+
+## Question 5 : Résoudre $r(x) \ge 2$
 
 ::: methode
-Une fonction affine croissante est négative avant son zéro et positive après ; une fonction affine décroissante, l’inverse.
+On cherche le nombre dont l’image vaut $2$, puis on utilise la décroissance de $r$.
 :::
 
-::: point Tableau de signes de $f(x)$
-::: tableau
-x : -\infty, -2, +\infty
-f(x) : , -, z, +,
-:::
+::: etape Calcul de $r\left(\frac{1}{2}\right)$
+$$r\left(\frac{1}{2}\right) = \sqrt{5 - 1} = \sqrt{4} = 2$$
 :::
 
-::: point Tableau de signes de $g(x)$
-::: tableau
-x : -\infty, \frac{3}{2}, +\infty
-g(x) : , +, z, -,
+::: etape Utiliser la décroissance
+$r(x) \ge 2$ s’écrit $r(x) \ge r\left(\frac{1}{2}\right)$. Comme $r$ est strictement décroissante, cela équivaut à $x \le \frac{1}{2}$.
 :::
-:::
+
+[IMAGE_1]
+
+Sur la courbe : les points d’ordonnée supérieure ou égale à $2$ sont ceux d’abscisse comprise entre $-2$ et $\frac{1}{2}$.
 
 ::: resultat
-$f(x) \lt 0$ sur ${]-\infty\,;-2[}$ et $f(x) \gt 0$ sur ${]-2\,;+\infty[}$ ; $g(x) \gt 0$ sur ${]-\infty\,;1{,}5[}$ et $g(x) \lt 0$ sur ${]1{,}5\,;+\infty[}$.
+$$S = \left[-2\,;\frac{1}{2}\right]$$
+:::
+
+::: attention Erreur fréquente
+Pour une fonction **décroissante**, $r(x) \ge r(a)$ équivaut à $x \le a$ : le sens de l’inégalité change.
 :::
 
 ::: retenir
-Pour $mx + p$ avec $m \ne 0$ : le signe est celui de $m$ **à droite** du zéro $-\frac{p}{m}$, et le signe contraire à gauche.
+- Si $u(x)$ diminue quand $x$ augmente, $\sqrt{u(x)}$ diminue aussi.
+- Pour une fonction décroissante, $f(x) \ge f(a) \iff x \le a$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $f(x) = 0{,}5x + 1$ et $g(x) = -2x + 3$.
-2. $f$ croissante ($m = 0{,}5 \gt 0$, la droite monte) ; $g$ décroissante ($m = -2 \lt 0$, la droite descend).
-3. $f$ : de $-0{,}5$ à $2{,}5$ ; $g$ : de $9$ à $-3$.
-4. $x = -2$ pour $f$ ; $x = 1{,}5$ pour $g$.
-5. $f(x)$ : $-$ puis $+$ (zéro en $-2$) ; $g(x)$ : $+$ puis $-$ (zéro en $1{,}5$).
+1. $r(-2) = 3$, $r(0) = \sqrt{5}$, $r\left(\frac{5}{2}\right) = 0$.
+2. Si $u \lt v$, alors $5 - 2u \gt 5 - 2v \ge 0$, puis $r(u) \gt r(v)$ : $r$ est strictement décroissante.
+3. Flèche descendante de $3$ à $0$, passant par $\sqrt{5}$ en $x = 0$.
+4. Maximum $3$ en $x = -2$ ; minimum $0$ en $x = \frac{5}{2}$.
+5. $r\left(\frac{1}{2}\right) = 2$ ; $S = \left[-2\,;\frac{1}{2}\right]$.
 
 ===
+
+=== Entraînement - QCM d’automatismes : variations et extremums (sans calculatrice)
+Id: 7192
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque question, une seule réponse est exacte. Répondre sans calculatrice, puis justifier. Les questions 1 à 4 portent sur la fonction $f$, définie sur $[-4\,;5]$, dont voici le tableau de variations.
+
+::: tableau
+x : -4, -1, 2, 5
+f(x) : -/-3, +/4, -/0, +/2
+:::
+
+1. Sur $[-1\,;2]$, $f$ est : a) croissante ; b) constante ; c) décroissante ; d) on ne peut pas savoir.
+2. Le maximum de $f$ sur $[-4\,;5]$ est : a) $2$ ; b) $5$ ; c) $4$ ; d) $-1$.
+3. Le minimum de $f$ sur $[-1\,;5]$ est : a) $-3$ ; b) $0$ ; c) $2$ ; d) $4$.
+4. On peut affirmer que : a) $f(-3) \lt f(-2)$ ; b) $f(0) \lt f(1)$ ; c) $f(3) \gt f(4)$ ; d) $f(-2) = f(0)$.
+5. Sur $[0\,;2]$, la fonction $g$ définie par $g(x) = -3x + 7$ a pour maximum : a) $7$ ; b) $1$ ; c) $-3$ ; d) $2$.
+6. La fonction $h$ définie sur $\mathbb{R}$ par $h(x) = (x - 1)^2 + 3$ a pour minimum : a) $1$ ; b) $3$ ; c) $-1$ ; d) $4$.
+7. La fonction valeur absolue est : a) croissante sur $\mathbb{R}$ ; b) décroissante sur $\mathbb{R}$ ; c) croissante sur ${]-\infty\,;0]}$ et décroissante sur $[0\,;+\infty[$ ; d) décroissante sur ${]-\infty\,;0]}$ et croissante sur $[0\,;+\infty[$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Sens de variation sur $[-1\,;2]$
+
+::: methode
+Dans un tableau de variations, une flèche qui descend signifie que la fonction est décroissante sur l’intervalle correspondant.
+:::
+
+::: etape Lecture
+Entre $-1$ et $2$, la flèche descend de $4$ à $0$.
+:::
+
+::: resultat
+Réponse **c)** : $f$ est décroissante sur $[-1\,;2]$.
+:::
+
+::: attention Erreur fréquente
+Regarder le signe des images ($4$ et $0$ sont positifs) au lieu du sens de la flèche : une fonction positive peut être décroissante.
+:::
+
+## Question 2 : Maximum sur $[-4\,;5]$
+
+::: methode
+Le maximum est la plus grande des valeurs inscrites en haut des flèches, bornes comprises.
+:::
+
+::: etape Comparaison
+Les valeurs hautes sont $4$ (en $x = -1$) et $2$ (en $x = 5$) : la plus grande est $4$.
+:::
+
+::: resultat
+Réponse **c)** : le maximum est $4$, atteint en $x = -1$.
+:::
+
+::: attention Erreur fréquente
+Répondre $-1$ ou $5$ : ce sont des valeurs de $x$ ; le maximum est une valeur de $f(x)$.
+:::
+
+## Question 3 : Minimum sur $[-1\,;5]$
+
+::: methode
+On ne garde que la partie du tableau correspondant à $[-1\,;5]$ : les valeurs $4$, $0$ et $2$.
+:::
+
+::: etape Lecture
+Sur $[-1\,;5]$, $f$ descend de $4$ à $0$, puis remonte jusqu’à $2$ : la plus petite valeur est $0$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Réponse **b)** : le minimum de $f$ sur $[-1\,;5]$ est $0$, atteint en $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Répondre $-3$ : c’est le minimum sur $[-4\,;5]$ ; la valeur $-3$, atteinte en $-4$, est hors de l’intervalle $[-1\,;5]$.
+:::
+
+## Question 4 : Comparer des images
+
+::: methode
+On ne compare directement deux images que si les deux nombres sont dans un même intervalle où $f$ est monotone.
+:::
+
+::: etape Vérification des propositions
+- $-3 \lt -2$, dans $[-4\,;-1]$ où $f$ est croissante : $f(-3) \lt f(-2)$, vrai.
+- $0 \lt 1$, dans $[-1\,;2]$ où $f$ décroît : $f(0) \gt f(1)$, donc b) est fausse ; de même c) est fausse, car $f$ croît sur $[2\,;5]$.
+- d) : rien ne permet de l’affirmer.
+:::
+
+::: resultat
+Réponse **a)** : $f(-3) \lt f(-2)$.
+:::
+
+::: attention Erreur fréquente
+Garder l’ordre des nombres sur un intervalle où $f$ décroît : sur $[-1\,;2]$, l’ordre des images est inversé.
+:::
+
+## Question 5 : Maximum d’une fonction affine
+
+::: methode
+$g$ est affine de coefficient directeur $-3 \lt 0$ : elle est décroissante, son maximum sur $[0\,;2]$ est atteint en $0$.
+:::
+
+::: etape Calcul
+$g(0) = 7$ et $g(2) = -6 + 7 = 1$.
+:::
+
+::: resultat
+Réponse **a)** : le maximum est $7$, atteint en $x = 0$.
+:::
+
+::: attention Erreur fréquente
+Prendre le maximum à la borne de droite : une fonction décroissante est maximale à gauche de l’intervalle.
+:::
+
+## Question 6 : Minimum d’une forme $(x - a)^2 + k$
+
+::: methode
+Un carré est positif ou nul : $(x - 1)^2 + 3 \ge 3$, avec égalité pour $x = 1$.
+:::
+
+::: etape Raisonnement
+$(x - 1)^2 \ge 0$, donc $h(x) \ge 3$, et $h(1) = 3$.
+:::
+
+::: resultat
+Réponse **b)** : le minimum est $3$, atteint en $x = 1$.
+:::
+
+::: attention Erreur fréquente
+Répondre $1$ : c’est la valeur de $x$ où le minimum est atteint ; le minimum est $h(1) = 3$.
+:::
+
+## Question 7 : Variations de la valeur absolue
+
+::: methode
+Sur ${]-\infty\,;0]}$, $\lvert x \rvert = -x$ ; sur $[0\,;+\infty[$, $\lvert x \rvert = x$.
+:::
+
+::: etape Raisonnement
+$-x$ est une fonction affine décroissante, $x$ une fonction affine croissante.
+:::
+
+::: resultat
+Réponse **d)** : décroissante sur ${]-\infty\,;0]}$, croissante sur $[0\,;+\infty[$.
+:::
+
+::: attention Erreur fréquente
+Croire que la valeur absolue est croissante parce qu’elle est positive : sur les négatifs, quand $x$ augmente vers $0$, $\lvert x \rvert$ diminue.
+:::
+
+::: retenir
+- Dans un tableau de variations : flèche montante, fonction croissante ; flèche descendante, fonction décroissante.
+- Un extremum est une valeur de $f(x)$ ; il dépend de l’intervalle étudié.
+- $(x - a)^2 + k$ a pour minimum $k$, atteint en $a$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. c) décroissante.
+2. c) $4$.
+3. b) $0$.
+4. a) $f(-3) \lt f(-2)$.
+5. a) $7$.
+6. b) $3$.
+7. d).
+
+===
+
+=== Entraînement - Python : dichotomie pour un maximum et longueur d’une courbe
+Id: 7193
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On étudie la fonction $f$ définie sur $[0\,;5]$ par $f(x) = -x^2 + 4x + 1$ à l’aide du programme Python suivant.
+
+```python
+def f(x):
+    return -x**2 + 4*x + 1
+
+def max_dicho(a, b):
+    while b - a > 0.01:
+        m = (a + b) / 2
+        if f(m) < f(m + 0.001):
+            a = m
+        else:
+            b = m
+    return a, b
+```
+
+1. Vérifier que $f(x) = 5 - (x - 2)^2$, puis dresser le tableau de variations de $f$ sur $[0\,;5]$.
+2. On appelle `max_dicho(0, 5)`. Au premier passage dans la boucle, calculer $m$, $f(m)$ et $f(m + 0{,}001)$. Quelle borne est modifiée ?
+3. Même question pour le deuxième passage.
+4. L’appel renvoie environ `(1.992, 2.002)`. Interpréter ce résultat et le comparer au maximum exact.
+5. On approche la longueur de la courbe de $g(x) = x^2$ entre $0$ et $1$ par deux segments, dont les extrémités sont les points de la courbe d’abscisses $0$, $0{,}5$ et $1$. Calculer la longueur de chaque segment, arrondie au millième, puis leur somme.
+6. Avec $1\,000$ segments, un programme trouve environ $1{,}479$. Expliquer pourquoi la somme de la question 5 est plus petite.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Forme et tableau de variations
+
+::: methode
+On développe la forme proposée ; un carré étant positif, $f(x) = 5 - (\ldots)^2$ ne dépasse pas $5$.
+:::
+
+::: etape Vérification
+$5 - (x - 2)^2 = 5 - (x^2 - 4x + 4)$, soit $-x^2 + 4x + 1$.
+:::
+
+::: etape Variations
+Sur $[0\,;2]$, $(x - 2)^2$ diminue, donc $f$ croît ; sur $[2\,;5]$, $(x - 2)^2$ augmente, donc $f$ décroît. On a $f(0) = 1$, $f(2) = 5$ et $f(5) = -4$.
+:::
+
+::: tableau
+x : 0, 2, 5
+f(x) : -/1, +/5, -/-4
+:::
+
+::: resultat
+$f$ est croissante sur $[0\,;2]$, décroissante sur $[2\,;5]$ ; son maximum est $5$, atteint en $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Développer $(x - 2)^2$ en $x^2 - 4$ : on a $(x - 2)^2 = x^2 - 4x + 4$.
+:::
+
+## Question 2 : Premier passage
+
+::: methode
+On calcule le milieu $m$ de $[a\,;b]$, puis on compare $f(m)$ et $f(m + 0{,}001)$ : si $f$ croît encore, le maximum est à droite.
+:::
+
+::: etape Calculs
+$m = \dfrac{0 + 5}{2} = 2{,}5$ ; $f(2{,}5) = 5 - 0{,}5^2 = 4{,}75$ ; $f(2{,}501) = 5 - 0{,}501^2 = 4{,}748\,999$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f(m) \gt f(m + 0{,}001)$ : $f$ décroît en $2{,}5$, le maximum est à gauche ; on remplace $b$ par $2{,}5$.
+:::
+
+::: attention Erreur fréquente
+Remplacer $a$ par $m$ par habitude : on garde la moitié de l’intervalle qui contient le maximum, ici $[0\,;2{,}5]$.
+:::
+
+## Question 3 : Deuxième passage
+
+::: methode
+Même démarche sur le nouvel intervalle $[0\,;2{,}5]$.
+:::
+
+::: etape Calculs
+$m = 1{,}25$ ; $f(1{,}25) = 5 - 0{,}75^2 = 4{,}4375$ ; $f(1{,}251) = 5 - 0{,}749^2 = 4{,}438\,999$.
+:::
+
+::: resultat
+$f(m) \lt f(m + 0{,}001)$ : $f$ croît encore en $1{,}25$, le maximum est à droite ; on remplace $a$ par $1{,}25$. L’intervalle devient $[1{,}25\,;2{,}5]$.
+:::
+
+::: attention Erreur fréquente
+Comparer $f(m)$ à $f(a)$ ou à $f(b)$ : le programme compare $f(m)$ à $f(m + 0{,}001)$, pour savoir si $f$ croît ou décroît en $m$.
+:::
+
+## Question 4 : Interpréter le résultat
+
+::: methode
+La boucle s’arrête quand l’intervalle $[a\,;b]$ a une longueur inférieure à $0{,}01$ : il contient l’abscisse du maximum.
+:::
+
+::: etape Comparaison
+Le maximum est atteint pour un réel compris entre $1{,}992$ et $2{,}002$ environ. Par le calcul, il est atteint exactement en $x = 2$, qui est bien dans cet intervalle, et vaut $f(2) = 5$.
+:::
+
+::: resultat
+Le programme encadre l’abscisse du maximum à $0{,}01$ près ; la valeur exacte est $x = 2$, et le maximum vaut $5$.
+:::
+
+::: attention Erreur fréquente
+Prendre les nombres renvoyés pour la valeur du maximum : ce sont des valeurs de $x$ ; le maximum est l’image, $f(2) = 5$.
+:::
+
+## Question 5 : Longueur approchée avec deux segments
+
+::: methode
+Chaque segment relie deux points de la courbe ; sa longueur se calcule avec le théorème de Pythagore : $\sqrt{(\Delta x)^2 + (\Delta y)^2}$.
+:::
+
+::: etape Premier segment
+De $(0\,;0)$ à $(0{,}5\,;0{,}25)$ : $\sqrt{0{,}5^2 + 0{,}25^2} = \sqrt{0{,}3125} \approx 0{,}559$.
+:::
+
+::: etape Second segment
+De $(0{,}5\,;0{,}25)$ à $(1\,;1)$ : $\sqrt{0{,}5^2 + 0{,}75^2} = \sqrt{0{,}8125} \approx 0{,}901$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+La longueur approchée est environ $0{,}559 + 0{,}901 = 1{,}460$.
+:::
+
+::: attention Erreur fréquente
+Additionner seulement les écarts horizontaux ($0{,}5 + 0{,}5 = 1$) : chaque segment est oblique, sa longueur dépend aussi de la variation de $y$.
+:::
+
+## Question 6 : Pourquoi une valeur plus petite ?
+
+::: methode
+Comparer un segment et la portion de courbe entre ses extrémités : le plus court chemin entre deux points est le segment.
+:::
+
+::: etape Raisonnement
+Chaque segment est plus court que l’arc de courbe qu’il remplace : la somme des segments est donc inférieure à la longueur de la courbe. Avec plus de segments, ils suivent mieux la courbe et la somme augmente vers la vraie longueur.
+:::
+
+::: resultat
+$1{,}460 \lt 1{,}479$ : l’approximation par des segments est une valeur approchée **par défaut**, d’autant meilleure que le nombre de segments est grand.
+:::
+
+::: attention Erreur fréquente
+Croire qu’une approximation est toujours trop grande : ici, chaque segment est plus court que l’arc, l’erreur est toujours par défaut.
+:::
+
+::: retenir
+- Dichotomie : à chaque passage, on garde la moitié de l’intervalle qui contient l’extremum ; la longueur est divisée par $2$.
+- Longueur approchée d’une courbe : somme de segments, chacun calculé avec le théorème de Pythagore ; valeur par défaut.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f$ croissante sur $[0\,;2]$, décroissante sur $[2\,;5]$ ; maximum $5$ en $x = 2$.
+2. $m = 2{,}5$ ; $f(m) = 4{,}75 \gt f(m + 0{,}001)$ ; $b$ devient $2{,}5$.
+3. $m = 1{,}25$ ; $f(m) = 4{,}4375 \lt f(m + 0{,}001)$ ; $a$ devient $1{,}25$.
+4. L’abscisse du maximum est entre $1{,}992$ et $2{,}002$ ; exactement $2$, maximum $5$.
+5. Environ $0{,}559 + 0{,}901 = 1{,}460$.
+6. Les segments sont plus courts que les arcs : valeur par défaut.
+
+===
+
+=== Problème - Aire maximale d’un enclos rectangulaire
+Id: 2023
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Avec une clôture de $20$ m, on veut délimiter un enclos rectangulaire. On note $x$ (en m) la longueur d’un côté.
+
+[IMAGE_1]
+
+1. Justifier que l’autre côté mesure $10 - x$ (en m) et que $x$ appartient à ${]0\,;10[}$.
+2. Exprimer l’aire $A(x)$ de l’enclos, en m², en fonction de $x$, puis la développer.
+3. Vérifier que, pour tout réel $x$, $A(x) = 25 - (x - 5)^2$.
+4. En déduire l’aire maximale et les dimensions de l’enclos correspondant.
+5. Pour quelles valeurs de $x$ l’aire est-elle au moins égale à $21$ m² ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le second côté
+
+::: methode
+Le périmètre d’un rectangle de côtés $x$ et $y$ est $2x + 2y$.
+:::
+
+::: etape Périmètre
+$2x + 2y = 20$, donc $x + y = 10$ et $y = 10 - x$.
+:::
+
+::: etape Contraintes
+Les longueurs sont strictement positives : $x \gt 0$ et $10 - x \gt 0$, soit $x \lt 10$.
+:::
+
+::: resultat
+L’autre côté mesure $10 - x$, avec $x \in {]0\,;10[}$.
+:::
+
+::: attention Erreur fréquente
+Prendre $20 - x$ pour l’autre côté : la clôture fait deux longueurs et deux largeurs, donc $x + (10 - x) = 10$ est le demi-périmètre.
+:::
+
+## Question 2 : Expression de l’aire
+
+::: methode
+Aire d’un rectangle : longueur $\times$ largeur.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+A(x) &= x(10 - x) \\
+&= 10x - x^2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$A(x) = x(10 - x) = -x^2 + 10x$.
+:::
+
+::: attention Erreur fréquente
+Écrire $A(x) = x + (10 - x)$ : l’aire d’un rectangle est un **produit**, $x(10 - x)$.
+:::
+
+## Question 3 : Vérifier la forme proposée
+
+::: methode
+On développe $25 - (x - 5)^2$.
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+25 - (x - 5)^2 &= 25 - (x^2 - 10x + 25) \\
+&= -x^2 + 10x \\
+&= A(x)
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout réel $x$ : $A(x) = 25 - (x - 5)^2$.
+:::
+
+::: attention Erreur fréquente
+Mal développer $(x - 5)^2$ : $25 - (x^2 - 10x + 25) = -x^2 + 10x$, qui est bien $A(x)$.
+:::
+
+## Question 4 : Aire maximale
+
+::: methode
+Un carré est positif ou nul : $(x - 5)^2 \ge 0$.
+:::
+
+::: etape Majoration
+$A(x) = 25 - (x - 5)^2 \le 25$ pour tout $x$ de ${]0\,;10[}$.
+:::
+
+::: etape Égalité
+$A(x) = 25 \iff (x - 5)^2 = 0 \iff x = 5$, et $5 \in {]0\,;10[}$.
+:::
+
+::: etape Dimensions
+$x = 5$ et $10 - x = 5$ : l’enclos est un carré.
+:::
+
+::: resultat
+L’aire maximale est $25$ m², obtenue pour un enclos carré de $5$ m de côté.
+:::
+
+::: attention Erreur fréquente
+Donner $5$ comme aire maximale : l’aire maximale est $25$ m², obtenue pour $x = 5$ m.
+:::
+
+## Question 5 : Aire au moins égale à $21$ m²
+
+::: methode
+On résout $A(x) \ge 21$ avec la forme $25 - (x - 5)^2$.
+:::
+
+::: etape Isoler le carré
+$$
+\begin{aligned}
+25 - (x - 5)^2 &\ge 21 \\
+(x - 5)^2 &\le 4
+\end{aligned}
+$$
+:::
+
+::: etape Interpréter
+$$
+\begin{aligned}
+(x - 5)^2 \le 4 &\iff -2 \le x - 5 \le 2 \\
+&\iff 3 \le x \le 7
+\end{aligned}
+$$
+:::
+
+::: etape Contrôle
+$A(3) = 3 \times 7 = 21$ et $A(7) = 7 \times 3 = 21$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+L’aire est au moins égale à $21$ m² pour $x \in [3\,;7]$.
+:::
+
+::: attention Erreur fréquente
+Ne garder que la condition $x - 5 \le 2$ : les nombres dont le carré est inférieur ou égal à $4$ sont ceux de $[-2\,;2]$ ; il faut aussi $x - 5 \ge -2$, d’où $x \in [3\,;7]$.
+:::
+
+::: retenir
+- Optimiser : exprimer la grandeur, l’écrire sous la forme $k - (x - a)^2$, conclure : maximum $k$ en $a$.
+- $(x - a)^2 \le r^2 \iff a - r \le x \le a + r$ (pour $r \gt 0$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2x + 2y = 20$ donc $y = 10 - x$ ; $x \gt 0$ et $10 - x \gt 0$ donnent $x \in {]0\,;10[}$.
+2. $A(x) = x(10 - x) = -x^2 + 10x$.
+3. $25 - (x - 5)^2 = -x^2 + 10x = A(x)$.
+4. Aire maximale $25$ m², pour un carré de $5$ m de côté.
+5. $x \in [3\,;7]$.
+
+===
+
+=== Problème - Approcher un maximum par balayage en Python
+Id: 2024
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On cherche le maximum de la fonction $f$ définie sur $[0\,;4]$ par $f(x) = x(5 - x)$, à l’aide du programme Python suivant (méthode par balayage).
+
+```python
+def f(x):
+    return x * (5 - x)
+
+a, b, n = 0, 4, 4
+x_max = a
+y_max = f(a)
+for i in range(1, n + 1):
+    x = a + i * (b - a) / n
+    if f(x) > y_max:
+        x_max = x
+        y_max = f(x)
+print(x_max, y_max)
+```
+
+1. Calculer le pas $\frac{b - a}{n}$ et donner les valeurs de $x$ testées par le programme.
+2. Calculer les images de ces valeurs, puis suivre l’évolution de `x_max` et `y_max`. Qu’affiche le programme ?
+3. Pourquoi le programme affiche-t-il $2$ et non $3$ pour `x_max` ?
+4. Vérifier que, pour tout réel $x$, $f(x) = 6{,}25 - (x - 2{,}5)^2$. En déduire le maximum exact de $f$ sur $[0\,;4]$ et la valeur de $x$ où il est atteint.
+5. On remplace `n = 4` par `n = 8`. Qu’affiche alors le programme ? Quel est l’effet d’une augmentation de $n$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Pas et valeurs testées
+
+::: methode
+Le pas est l’écart entre deux valeurs testées consécutives : $h = \frac{b - a}{n}$.
+:::
+
+::: etape Calcul du pas
+$$h = \frac{4 - 0}{4} = 1$$
+:::
+
+::: etape Valeurs testées
+Le programme calcule d’abord $f(a) = f(0)$, puis, dans la boucle, $x = 0 + i \times 1$ pour $i = 1, 2, 3, 4$.
+:::
+
+::: resultat
+Pas $h = 1$ ; valeurs testées : $0$, $1$, $2$, $3$ et $4$.
+:::
+
+::: attention Erreur fréquente
+Diviser $n$ par $b - a$ : le pas est $\frac{b - a}{n} = \frac{4 - 0}{4} = 1$ ; on teste $0$, $1$, $2$, $3$ et $4$, soit $n + 1 = 5$ valeurs.
+:::
+
+## Question 2 : Exécution du programme
+
+::: methode
+On calcule les images, puis on suit les variables pas à pas : `y_max` ne change que si l’image est **strictement** plus grande.
+:::
+
+::: etape Images
+| $x$ | $f(x)$ |
+|---|---|
+| $0$ | $0$ |
+| $1$ | $4$ |
+| $2$ | $6$ |
+| $3$ | $6$ |
+| $4$ | $4$ |
+:::
+
+::: etape Suivi des variables
+| $i$ | Test | (`x_max` ; `y_max`) |
+|---|---|---|
+| départ | — | $(0\,;0)$ |
+| $1$ | $4 \gt 0$ : oui | $(1\,;4)$ |
+| $2$ | $6 \gt 4$ : oui | $(2\,;6)$ |
+| $3$ | $6 \gt 6$ : non | $(2\,;6)$ |
+| $4$ | $4 \gt 6$ : non | $(2\,;6)$ |
+
+La colonne « Test » compare $f(x)$ à la valeur de `y_max` juste avant.
+:::
+
+::: resultat
+Le programme affiche `2.0 6.0` : la plus grande image calculée est $6$, obtenue pour $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Oublier la valeur de départ $x = a$ : `y_max` vaut d’abord $f(0) = 0$, et la boucle commence à $i = 1$.
+:::
+
+::: remarque
+Python écrit les nombres décimaux avec un point ; `x` est calculé par une division, d’où l’affichage `2.0`.
+:::
+
+## Question 3 : Pourquoi $2$ et non $3$ ?
+
+::: methode
+On relit la condition du test.
+:::
+
+::: etape Le test est strict
+$f(3) = 6$ et `y_max` vaut déjà $6$ ; la condition $6 \gt 6$ est fausse, donc `x_max` n’est pas modifié.
+:::
+
+::: resultat
+Le test `f(x) > y_max` est strict : en cas d’égalité, le programme garde la **première** valeur trouvée, $x = 2$.
+:::
+
+::: attention Erreur fréquente
+Croire que le programme garde la dernière valeur en cas d’égalité : le test `>` est strict, et $f(3) = 6$ n’est pas strictement supérieur à $6$.
+:::
+
+## Question 4 : Maximum exact
+
+::: methode
+On développe la forme proposée, puis on utilise qu’un carré est positif.
+:::
+
+::: etape Vérification de l’égalité
+$$
+\begin{aligned}
+(x - 2{,}5)^2 &= x^2 - 5x + 6{,}25 \\
+6{,}25 - (x - 2{,}5)^2 &= -x^2 + 5x \\
+&= x(5 - x)
+\end{aligned}
+$$
+:::
+
+::: etape Majoration
+Pour tout réel $x$, $(x - 2{,}5)^2 \ge 0$, donc $f(x) = 6{,}25 - (x - 2{,}5)^2 \le 6{,}25$.
+:::
+
+::: etape Égalité
+$f(2{,}5) = 6{,}25 - 0 = 6{,}25$, et $2{,}5$ appartient bien à $[0\,;4]$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le maximum de $f$ sur $[0\,;4]$ est $6{,}25$, atteint en $x = 2{,}5$. Le balayage avec $n = 4$ ne l’a pas trouvé : il a donné $6$, une valeur approchée **par défaut**.
+:::
+
+::: attention Erreur fréquente
+Développer $(x - 2{,}5)^2$ en $x^2 - 6{,}25$ : on a $(x - 2{,}5)^2 = x^2 - 5x + 6{,}25$.
+:::
+
+## Question 5 : Avec $n = 8$
+
+::: methode
+Le pas devient $h = \frac{4}{8} = 0{,}5$ : les valeurs testées sont $0$ ; $0{,}5$ ; $1$ ; … ; $4$.
+:::
+
+::: etape La valeur $2{,}5$ est testée
+$2{,}5 = 0 + 5 \times 0{,}5$ est testée, et $f(2{,}5) = 6{,}25$ est la plus grande image possible.
+:::
+
+::: resultat
+Avec $n = 8$, le programme affiche `2.5 6.25` : c’est le maximum exact. Augmenter $n$ réduit le pas, donc améliore la précision, mais augmente le nombre de calculs ($n + 1$ images).
+:::
+
+::: attention Erreur fréquente
+Le balayage ne fournit en général qu’une **valeur approchée** du maximum : ici, on obtient la valeur exacte seulement parce que $2{,}5$ fait partie des valeurs testées.
+:::
+
+::: retenir
+- Balayage : on teste $n + 1$ valeurs régulièrement espacées et l’on garde la plus grande image.
+- Le résultat est en général une valeur approchée par défaut du maximum ; augmenter $n$ l’améliore.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Pas $1$ ; valeurs testées : $0$, $1$, $2$, $3$, $4$.
+2. Images $0$, $4$, $6$, $6$, $4$ ; le programme affiche `2.0 6.0`.
+3. Le test `f(x) > y_max` est strict : pour $x = 3$, $6 \gt 6$ est faux.
+4. $f(x) = 6{,}25 - (x - 2{,}5)^2 \le 6{,}25$ : maximum $6{,}25$, atteint en $x = 2{,}5$.
+5. Le programme affiche `2.5 6.25` ; un $n$ plus grand donne plus de précision mais plus de calculs.
+
+===
+
+=== Problème - Optimiser un bénéfice
+Id: 7194
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une entreprise fabrique et vend chaque jour entre $0$ et $2\,000$ objets. Pour $x$ centaines d’objets vendus, avec $x \in [0\,;20]$, son bénéfice, en centaines d’euros, est :
+
+$$B(x) = -2x^2 + 40x - 150$$
+
+La courbe de $B$ est tracée ci-dessous.
+
+[IMAGE_1]
+
+1. Calculer $B(0)$, $B(5)$, $B(10)$ et $B(15)$. Interpréter $B(0)$.
+2. Lire graphiquement le maximum de $B$ sur $[0\,;20]$ et la valeur de $x$ pour laquelle il est atteint.
+3. Vérifier que $B(x) = 50 - 2(x - 10)^2$, puis démontrer que $B(x) \le 50$ pour tout $x$ de $[0\,;20]$. Conclure.
+4. Dresser le tableau de variations de $B$ sur $[0\,;20]$, en justifiant.
+5. Vérifier que $B(x) = -2(x - 5)(x - 15)$, puis résoudre $B(x) \ge 0$. Interpréter.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Calculer des images
+
+::: methode
+On remplace $x$ par chaque valeur dans $B(x) = -2x^2 + 40x - 150$, en calculant d’abord le carré.
+:::
+
+::: etape Calculs
+- $B(0) = -150$.
+- $B(5) = -50 + 200 - 150 = 0$.
+- $B(10) = -200 + 400 - 150 = 50$.
+- $B(15) = -450 + 600 - 150 = 0$.
+:::
+
+::: resultat
+$B(0) = -150$, $B(5) = 0$, $B(10) = 50$ et $B(15) = 0$. Sans aucune vente, l’entreprise perd $15\,000$ € par jour : ce sont ses frais fixes.
+:::
+
+::: attention Erreur fréquente
+Calculer $-2x^2$ comme $(-2x)^2$ : pour $x = 5$, $-2 \times 5^2 = -50$, et non $100$.
+:::
+
+## Question 2 : Lecture graphique du maximum
+
+::: methode
+Le maximum est l’ordonnée du point le plus haut de la courbe ; on lit aussi son abscisse.
+:::
+
+::: etape Lecture
+Le point le plus haut de $\mathcal{C}_B$ est le point de coordonnées $(10\,;50)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Graphiquement, le maximum de $B$ sur $[0\,;20]$ est $50$, atteint pour $x = 10$.
+:::
+
+::: attention Erreur fréquente
+Confondre le maximum et l’endroit où il est atteint : le maximum est le bénéfice, $50$ ; il est atteint pour $x = 10$ centaines d’objets.
+:::
+
+## Question 3 : Démontrer le maximum
+
+::: methode
+On développe la forme proposée, puis on utilise qu’un carré est toujours positif ou nul.
+:::
+
+::: etape Vérification
+$$
+\begin{aligned}
+50 - 2(x - 10)^2 &= 50 - 2(x^2 - 20x + 100) \\
+&= -2x^2 + 40x - 150
+\end{aligned}
+$$
+:::
+
+::: etape Majoration
+$(x - 10)^2 \ge 0$, donc $-2(x - 10)^2 \le 0$ et $B(x) \le 50$, avec égalité seulement pour $x = 10$, qui appartient à $[0\,;20]$.
+:::
+
+::: resultat
+Le bénéfice maximal est $50$ centaines d’euros, soit $5\,000$ € par jour, obtenu pour $1\,000$ objets vendus.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à la lecture graphique : elle donne une conjecture ; c’est l’inégalité $B(x) \le 50$, vraie pour tout $x$, qui prouve que $50$ est le maximum.
+:::
+
+## Question 4 : Tableau de variations
+
+::: methode
+On étudie comment varie $(x - 10)^2$ sur chacun des intervalles $[0\,;10]$ et $[10\,;20]$.
+:::
+
+::: etape Sur $[0\,;10]$
+Quand $x$ augmente de $0$ à $10$, $x - 10$ est négatif et augmente jusqu’à $0$ : $(x - 10)^2$ diminue, donc $B(x) = 50 - 2(x - 10)^2$ augmente.
+:::
+
+::: etape Sur $[10\,;20]$
+Quand $x$ augmente de $10$ à $20$, $x - 10$ est positif et augmente : $(x - 10)^2$ augmente, donc $B(x)$ diminue. On calcule $B(20) = -800 + 800 - 150 = -150$.
+:::
+
+::: tableau
+x : 0, 10, 20
+B(x) : -/-150, +/50, -/-150
+:::
+
+::: resultat
+$B$ est croissante sur $[0\,;10]$ et décroissante sur $[10\,;20]$ ; elle passe de $-150$ à $50$, puis redescend à $-150$.
+:::
+
+::: attention Erreur fréquente
+Oublier les images des bornes dans le tableau : le minimum de $B$ sur $[0\,;20]$ vaut $-150$, atteint en $x = 0$ et en $x = 20$.
+:::
+
+## Question 5 : Zone de rentabilité
+
+::: methode
+On développe la forme factorisée, puis on étudie le signe du produit avec un tableau de signes, sans oublier le facteur $-2$.
+:::
+
+::: etape Vérification
+$$
+\begin{aligned}
+-2(x - 5)(x - 15) &= -2(x^2 - 20x + 75) \\
+&= -2x^2 + 40x - 150
+\end{aligned}
+$$
+:::
+
+::: tableau
+x : 0, 5, 15, 20
+x-5 : , -, z, +, t, +,
+x-15 : , -, t, -, z, +,
+B(x) : , -, z, +, z, -,
+:::
+
+[IMAGE_3]
+
+::: resultat
+$B(x) \ge 0 \iff x \in [5\,;15]$ : l’entreprise ne perd pas d’argent lorsqu’elle vend entre $500$ et $1\,500$ objets par jour.
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $-2$ dans la règle des signes : il change tous les signes du produit $(x - 5)(x - 15)$, qui est négatif entre $5$ et $15$.
+:::
+
+::: retenir
+- Une forme $k - a(x - c)^2$ avec $a \gt 0$ montre que le maximum vaut $k$, atteint en $c$.
+- On conclut en contexte : valeur de $x$, valeur optimale, unités.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $B(0) = -150$, $B(5) = 0$, $B(10) = 50$, $B(15) = 0$ ; frais fixes de $15\,000$ €.
+2. Maximum $50$, atteint pour $x = 10$.
+3. $B(x) \le 50$ : bénéfice maximal de $5\,000$ € pour $1\,000$ objets.
+4. $B$ croissante sur $[0\,;10]$, décroissante sur $[10\,;20]$.
+5. $B(x) \ge 0$ pour $x \in [5\,;15]$, soit entre $500$ et $1\,500$ objets.
+
+===
+
+=== DS - Variations, extremums et inéquation d’une fonction du second degré
+Id: 7195
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction $f$ définie sur $[0\,;7]$ par $f(x) = x^2 - 6x + 5$.
+
+1. Vérifier que, pour tout réel $x$, $f(x) = (x - 3)^2 - 4$.
+2. En déduire que $f(x) \ge -4$ pour tout réel $x$, puis le minimum de $f$ sur $[0\,;7]$.
+3. Soient $u$ et $v$ deux réels. Montrer que $f(v) - f(u) = (v - u)(v + u - 6)$, puis en déduire le sens de variation de $f$ sur $[0\,;3]$ et sur $[3\,;7]$.
+4. Dresser le tableau de variations de $f$ sur $[0\,;7]$ et déterminer son maximum.
+5. Résoudre l’inéquation $f(x) \le 5$ sur $[0\,;7]$.
+6. Sans calculer, comparer $f(1{,}5)$ et $f(2{,}5)$, puis $f(4)$ et $f(6{,}5)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Forme canonique
+
+::: methode
+On développe la forme proposée et on compare avec $f(x)$.
+:::
+
+::: etape Développement
+$(x - 3)^2 - 4 = x^2 - 6x + 9 - 4 = x^2 - 6x + 5$, soit $f(x)$.
+:::
+
+::: resultat
+Pour tout réel $x$, $f(x) = (x - 3)^2 - 4$.
+:::
+
+::: attention Erreur fréquente
+Développer $(x - 3)^2$ en $x^2 + 9$ : on a $(x - 3)^2 = x^2 - 6x + 9$.
+:::
+
+## Question 2 : Minimum
+
+::: methode
+Un carré est positif ou nul ; on vérifie que la valeur où il s’annule est dans l’intervalle.
+:::
+
+::: etape Minoration
+$(x - 3)^2 \ge 0$, donc $f(x) \ge -4$ pour tout réel $x$, avec égalité pour $x = 3$.
+:::
+
+::: resultat
+$3 \in [0\,;7]$ et $f(3) = -4$ : le minimum de $f$ sur $[0\,;7]$ est $-4$, atteint en $x = 3$.
+:::
+
+::: attention Erreur fréquente
+Conclure $f(x) \ge -4$ sans dire où le minimum est atteint : il faut aussi vérifier que $-4$ est une valeur prise, ici en $x = 3$.
+:::
+
+## Question 3 : Sens de variation
+
+::: methode
+Pour $u \lt v$ quelconques dans un intervalle, on étudie le signe de $f(v) - f(u)$.
+:::
+
+::: etape Factorisation
+$$
+\begin{aligned}
+f(v) - f(u) &= v^2 - u^2 - 6v + 6u \\
+&= (v - u)(v + u) - 6(v - u) \\
+&= (v - u)(v + u - 6)
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Si $u \lt v$, alors $v - u \gt 0$.
+- Sur $[0\,;3]$ : $u \lt v \le 3$, donc $v + u \lt 6$ et $f(v) - f(u) \lt 0$ : $f$ est strictement décroissante.
+- Sur $[3\,;7]$ : $3 \le u \lt v$, donc $v + u \gt 6$ et $f(v) - f(u) \gt 0$ : $f$ est strictement croissante.
+:::
+
+::: resultat
+$f$ est strictement décroissante sur $[0\,;3]$ et strictement croissante sur $[3\,;7]$.
+:::
+
+::: attention Erreur fréquente
+Vérifier avec deux valeurs seulement : il faut raisonner avec des réels $u \lt v$ **quelconques** de l’intervalle.
+:::
+
+## Question 4 : Tableau de variations et maximum
+
+::: methode
+On calcule les images des bornes et du point où le sens change, puis on compare les valeurs hautes.
+:::
+
+::: etape Images
+$f(0) = 5$, $f(3) = -4$ et $f(7) = 49 - 42 + 5 = 12$.
+:::
+
+::: tableau
+x : 0, 3, 7
+f(x) : +/5, -/-4, +/12
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le maximum de $f$ sur $[0\,;7]$ est $12$, atteint en $x = 7$ (on compare $5$ et $12$).
+:::
+
+::: attention Erreur fréquente
+Chercher le maximum « au sommet » de la parabole : ici le sommet donne le **minimum** ; le maximum est atteint à une borne.
+:::
+
+## Question 5 : Inéquation $f(x) \le 5$
+
+::: methode
+On se ramène à une comparaison à $0$, puis on factorise.
+:::
+
+::: etape Factorisation
+$f(x) \le 5 \iff x^2 - 6x \le 0 \iff x(x - 6) \le 0$.
+:::
+
+::: tableau
+x : 0, 6, 7
+Signe de $x$ : z, +, t, +,
+x-6 : , -, z, +,
+x(x-6) : z, -, z, +,
+:::
+
+::: resultat
+Sur $[0\,;7]$ : $f(x) \le 5 \iff x \in [0\,;6]$.
+:::
+
+::: attention Erreur fréquente
+Oublier $x = 0$ : $f(0) = 5$ vérifie bien $f(x) \le 5$, car l’inégalité est large.
+:::
+
+## Question 6 : Comparer sans calculer
+
+::: methode
+On place les deux nombres dans un même intervalle de monotonie, puis on applique le sens de variation.
+:::
+
+::: etape Raisonnement
+- $1{,}5 \lt 2{,}5$ dans $[0\,;3]$, où $f$ est décroissante : $f(1{,}5) \gt f(2{,}5)$.
+- $4 \lt 6{,}5$ dans $[3\,;7]$, où $f$ est croissante : $f(4) \lt f(6{,}5)$.
+:::
+
+::: resultat
+$f(1{,}5) \gt f(2{,}5)$ et $f(4) \lt f(6{,}5)$.
+:::
+
+::: attention Erreur fréquente
+Garder l’ordre sur $[0\,;3]$ : $f$ y est décroissante, l’ordre des images est inversé.
+:::
+
+::: retenir
+- $f(x) = (x - a)^2 + k$ : minimum $k$, atteint en $a$ ; sur un intervalle, le maximum est à une borne.
+- Démontrer un sens de variation : signe de $f(v) - f(u)$ pour $u \lt v$ quelconques.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(x - 3)^2 - 4 = x^2 - 6x + 5$.
+2. $f(x) \ge -4$ ; minimum $-4$ en $x = 3$.
+3. Décroissante sur $[0\,;3]$, croissante sur $[3\,;7]$.
+4. Maximum $12$, atteint en $x = 7$.
+5. $S = [0\,;6]$.
+6. $f(1{,}5) \gt f(2{,}5)$ et $f(4) \lt f(6{,}5)$.

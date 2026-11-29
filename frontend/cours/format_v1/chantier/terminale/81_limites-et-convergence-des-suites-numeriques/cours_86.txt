@@ -1,4 +1,4 @@
-Titre: Limites et convergence des suites
+Titre: Suites : récurrence, limites et convergence
 
 <!-- optitab:1 -->
 ::: objectifs
@@ -156,6 +156,8 @@ $$
 Le numérateur tend vers $3$ et le dénominateur vers $1$, donc $\lim\limits_{n \to +\infty} v_n = 3$.
 :::
 
+[IMAGE_6]
+
 ## IV. Comparaison et encadrement
 
 ::: theoreme Théorème de comparaison
@@ -273,12 +275,67 @@ On place $u_0$ sur l’axe des abscisses, on rejoint verticalement la courbe de 
 4. Trouver $\ell$ en résolvant $f(\ell) = \ell$, et garder la solution compatible avec l’encadrement.
 :::
 
+## VII. Suites $u_{n+1} = a\,u_n + b$ : la suite auxiliaire
+
+Ces suites, dites **arithmético-géométriques**, apparaissent dans presque tous les sujets de bac qui modélisent une situation (population, abonnés, médicament dans le sang…) : chaque étape multiplie par $a$, puis ajoute $b$.
+
+::: propriete Suite auxiliaire
+Soit $(u_n)$ définie par $u_{n+1} = a\,u_n + b$, avec $a \neq 1$, et soit $\ell$ le réel tel que $\ell = a\,\ell + b$. Alors la suite $(v_n)$ définie par $v_n = u_n - \ell$ est géométrique de raison $a$, et pour tout entier naturel $n$ :
+
+$$u_n = \ell + (u_0 - \ell)\,a^n$$
+:::
+
+::: demonstration
+Pour tout entier naturel $n$, en utilisant $b = \ell - a\,\ell$ :
+
+$$
+\begin{aligned}
+v_{n+1} &= u_{n+1} - \ell \\
+&= a\,u_n + b - \ell \\
+&= a\,u_n - a\,\ell \\
+&= a\,v_n
+\end{aligned}
+$$
+
+Donc $(v_n)$ est géométrique de raison $a$ : $v_n = v_0\,a^n$, puis $u_n = v_n + \ell$.
+:::
+
+::: exemple Étude complète
+On considère $u_0 = 2$ et $u_{n+1} = 0{,}6\,u_n + 4$.
+1. Valeur d’équilibre : $\ell = 0{,}6\,\ell + 4 \iff 0{,}4\,\ell = 4 \iff \ell = 10$.
+2. On pose $v_n = u_n - 10$. Alors $v_{n+1} = 0{,}6\,u_n + 4 - 10$, soit $v_{n+1} = 0{,}6\,(u_n - 10) = 0{,}6\,v_n$, et $v_0 = -8$.
+3. Donc $v_n = -8 \times 0{,}6^n$ et $u_n = 10 - 8 \times 0{,}6^n$.
+4. Comme $-1 \lt 0{,}6 \lt 1$, $0{,}6^n$ tend vers $0$, donc $\lim\limits_{n \to +\infty} u_n = 10$.
+:::
+
+[IMAGE_7]
+
+::: attention
+La suite $(u_n)$ n’est pas géométrique : on ne peut pas écrire $u_n = 2 \times 0{,}6^n$. C’est la suite décalée $(v_n)$ qui l’est. Au bac, la suite auxiliaire est presque toujours donnée dans l’énoncé : il suffit de calculer $v_{n+1}$ en fonction de $v_n$.
+:::
+
+## VIII. Exercices du bac : vrai ou faux, algorithmes
+
+::: methode Répondre à un « vrai ou faux »
+- Pour montrer qu’une affirmation est **fausse**, un seul **contre-exemple** suffit : la suite $u_n = 1 - \frac{1}{n + 1}$ est croissante et majorée par $5$, mais sa limite vaut $1$.
+- Pour montrer qu’elle est **vraie**, il faut une démonstration valable dans tous les cas : théorème du cours, calcul, récurrence. Quelques exemples ne suffisent pas.
+- Une réponse sans justification ne rapporte aucun point.
+:::
+
+::: methode Compléter un algorithme de seuil
+- La boucle `while` s’écrit avec la condition **contraire** de la condition d’arrêt : pour s’arrêter dès que $u \gt 100$, on écrit `while u <= 100:`.
+- Dans la boucle, on calcule le terme suivant avec la relation de récurrence, puis on augmente le compteur de $1$.
+- Pour vérifier le programme, on le fait tourner à la main sur les deux ou trois premiers tours.
+:::
+
 ::: retenir
 - Récurrence = initialisation + hérédité.
 - Formes indéterminées ($\infty - \infty$, $0 \times \infty$, $\frac{\infty}{\infty}$, $\frac{0}{0}$) : factoriser par le terme prépondérant ou utiliser la quantité conjuguée.
 - Comparaison et gendarmes pour obtenir une limite par encadrement.
 - $q^n \to +\infty$ si $q \gt 1$, $q^n \to 0$ si $-1 \lt q \lt 1$, pas de limite si $q \le -1$.
 - Croissante et majorée $\Rightarrow$ convergente ; la limite d’une suite $u_{n+1} = f(u_n)$ vérifie $f(\ell) = \ell$ ($f$ continue).
+- Suite $u_{n+1} = a\,u_n + b$ : la suite auxiliaire $v_n = u_n - \ell$, avec $\ell = a\,\ell + b$, est géométrique de raison $a$.
+- Vrai ou faux : un contre-exemple suffit pour « faux », une démonstration est exigée pour « vrai ».
 
 Fiche de synthèse dans l’onglet Fiches !
 :::

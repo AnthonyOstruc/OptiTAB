@@ -473,14 +473,18 @@ def n1_lecture(corrige):
     return r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=7.6cm, height=5.2cm, xmin=-4.6, xmax=5.7, ymin=-2.6, ymax=3.9,
-  xtick={-4,-3,-2,-1,1,2,3,4,5}, xticklabels={}, ytick={-2,-1,1,2,3},
-  yticklabel style={anchor=south west,xshift=1pt,yshift=1pt}]
+  xtick={-4,-3,-2,-1,1,2,3,4,5}, xticklabels={}, ytick={-2,-1,1,2,3}, yticklabels={}]
   \addplot[courbe, domain=-4:-1, samples=80] {2-4/9*(x+1)^2};
   \addplot[courbe, domain=-1:1] {1.5*x+1.5};
   \addplot[courbe, domain=1:2] {-2*x+5};
   \addplot[courbe, domain=2:5, samples=80] {1-(x-2)^2/3};
   \pnt{-4}{-2} \pnt{-1}{2} \pnt{1}{3} \pnt{2}{3} \pnt{5}{-2}
-  \pntv{-1}{0} \pntv{2}{1}""" + vert + r"""
+  \pntv{-1}{0} \pntv{2}{1}
+  \node[anchor=west,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:0.1,1) {$1$};
+  \node[anchor=east,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:-0.1,2) {$2$};
+  \node[anchor=east,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:-0.1,3) {$3$};
+  \node[anchor=east,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:-0.1,-1) {$-1$};
+  \node[anchor=east,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:-0.1,-2) {$-2$};""" + vert + r"""
 \end{axis}
 \end{tikzpicture}"""
 
@@ -549,7 +553,7 @@ N3_TAXI = r"""
 N4_SOLUTIONS = r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=6.6cm, height=5cm, xmin=-0.75, xmax=2.05, ymin=-2.75, ymax=1.75,
-  xtick={0.5,1,1.5}, xticklabels={}, ytick={-2,-1.5,-1,1}, yticklabels={$-2$,$-1{,}5$,$-1$,$1$}]
+  xtick={0.5,1,1.5}, xticklabels={}, ytick={-2,-1,1}, yticklabels={$-2$,$-1$,$1$}]
   \draw[seuil] (axis cs:-0.7,-1.5) -- (axis cs:1.95,-1.5);
   \addplot[courbe, domain=-0.62:1.86, samples=200] {2*x^3-3*x^2-1};
   \pnt{0}{-1} \pnt{1}{-2}
@@ -664,3 +668,24 @@ XLAB.update({
     "n6_g_corrige": [(1, "c", "1"), (2, "c", "2")],
     "n6_f_corrige": [(1, "h", "1"), (3, "c", "3"), (5, "c", "5")],
 })
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11) : cours, partie V
+import math as _m
+
+RACINES_3 = sorted(2 * _m.cos((2 * _m.pi * k + _m.acos(-0.5)) / 3) for k in range(3))  # x^3 - 3x + 1 = 0
+FIGURES["cours_trois_solutions"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=5.2cm, xmin=-2.4, xmax=2.5, ymin=-2.8, ymax=4.9,
+  xtick={-2,-1,1,2}, xticklabels={,$-1$,,$2$}, ytick={-2,-1,1,2,3,4}]
+  \node[anchor=south,text=otMuted,inner sep=1.3pt,font=\otRegular\fontsize{9}{10}\selectfont] at (axis cs:1,0.06) {$1$};
+  \draw[guide] (axis cs:-1,0) -- (axis cs:-1,3) -- (axis cs:0,3);
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,-1) -- (axis cs:0,-1);
+  \addplot[courbe, domain=-2.15:2.15, samples=200] {x^3-3*x+1};
+""" + "\n".join(r"  \pnt[otGreenDark]{%.4f}{0}" % r for r in RACINES_3) + r"""
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:""" + f"{RACINES_3[0] - 0.07:.4f}" + r""",0.08) {$\alpha_1$};
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:""" + f"{RACINES_3[1] - 0.05:.4f}" + r""",-0.08) {$\alpha_2$};
+  \node[anchor=north west,text=otGreenDark,inner sep=1.5pt] at (axis cs:""" + f"{RACINES_3[2] + 0.07:.4f}" + r""",-0.08) {$\alpha_3$};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:1.95,3.3) {$\mathcal{C}_f$};
+\end{axis}
+\end{tikzpicture}"""

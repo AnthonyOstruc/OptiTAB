@@ -81,3 +81,9 @@ Ces calculs sont tous remplacés.
 ## Historique : révision du 30 octobre 2026
 
 Le rapport complet de la révision du 30/10 est sauvegardé dans `sauvegardes/avant_refonte_20261104/RAPPORT.md`. Cette révision gardait 21 exercices (7 découvertes, 12 entraînements, 2 problèmes), dont plusieurs avec des dénominateurs quelconques.
+
+## Reprise des schémas — 17/11 10 h 57
+Reprise des schémas question par question : 2 schémas de corrigés (2812 Q4, l'erreur de Lina en cinquièmes ; 2819 Q1, l'erreur de Tom : 3/4 + 1/8 = 7/8 en huitièmes). Partie III du cours (simplifier, contrôler) : des calculs, pas de dessin utile. Exercice 2817 purement numérique. Contrôles : notion OK, aperçu OK, verif 582/582 ; pédagogie sous les seuils (cours 7 575 car., corrigé moyen 2 550), comme avant. Mis en ligne (sauvegarde avant_import_20261117-105659.json).
+
+## Passe finale — 18/11 08 h 01
+309 calculs refaits, aucun résultat faux ; égalités fausses de l'erreur fréquente 2811 réécrites en mots ; « Noé a écrit 3/5 = 3/10 » décrit en mots ; 2 erreurs fréquentes ajoutées (2810, 2819), 1 scindée (2815), 4 rangées ; titre « À retenir » en double retiré ; figure 2815 corrigé : couleurs distinctes (comme l'énoncé) ; verif mis à jour

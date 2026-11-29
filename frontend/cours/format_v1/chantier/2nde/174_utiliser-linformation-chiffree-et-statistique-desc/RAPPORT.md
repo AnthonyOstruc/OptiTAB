@@ -65,3 +65,15 @@ Le programme demande : proportions et proportion de proportion ; variation absol
 - `verifier_notion.py` : 0 problème de contenu ; seuls signalés : les Id 3758 et 3759, créés en base le 29/10 mais absents de `source_en_ligne/` (export du 29/10 antérieur à leur création) → **ré-export nécessaire avant import** (outil réservé à l’orchestrateur).
 - Contrôle navigateur (`controle_apercu.mjs`, téléphone + ordinateur) : 124 vues, 0 problème. Chrome restant parfois bloqué à la fermeture (défaut connu), seul mon processus a été arrêté et son verrou libéré.
 - Captures téléphone regardées : cours, fiche et exercices à nouvelles figures.
+
+## Reprise des schémas — 17/11 15 h 43
+Vérifié : chaque partie du cours a sa figure ; les trois exercices sans figure sont des calculs de moyennes et de proportions ; aucun ajout
+
+## Passe finale — 18/11 11 h 22
+Tous les calculs refaits (proportions, évolutions, coefficients, moyennes pondérées, médianes, quartiles, écarts types, Python) : aucun résultat faux. 10 erreurs fréquentes ajoutées ; 14 calculs présentés en « point » transformés en vraies étapes. 26 figures relues (boîtes, histogrammes, nuages) : conformes.
+
+## 26/11 — Programme de Seconde 2026 (13 h 45 → 14 h 07)
+- Cours (17 100 car.) : objectifs complétés ; « Retrouver le tout à partir d’une partie », « Proportion ou évolution ? » (partie I) ; « Ajouter ou retirer une valeur » (partie III) ; nouvelles parties « V. Séries regroupées en classes » (centre, histogramme, moyenne exacte ou estimée, fréquences cumulées, polygone, classe médiane, estimation de la médiane), « VI. Croisement de deux variables qualitatives » (tableau croisé, fréquences marginales et conditionnelles, phrases de journal, compléter un tableau), « VII. Méthodes et erreurs fréquentes » ; 3 figures (cours_hist_classes, cours_polygone, cours_croise). Fiche : partie III (classes, tableaux croisés), 6 erreurs classiques.
+- 20 exercices existants : une erreur fréquente à chaque question (75 ajoutées, 10 remarques réécrites en vraies erreurs, 9 déplacées vers la question qu’elles concernent), « À retenir » partout, 5 étapes manquantes ajoutées, schémas ajoutés aux corrigés de 1975, 1987, 1988 ; « Type examen » → DS (1990, 1983) ; séries trop longues écrites valeur par valeur, 10 tableaux transposés (téléphone).
+- 4 nouveaux : 7180 (série en classes : polygone des fréquences cumulées, classe médiane, médiane estimée, moyenne exacte et estimée ; histogramme dans l’énoncé), 7181 (compléter un tableau croisé, fréquences marginales et conditionnelles, vrai ou faux de journal), 7182 (Python : filtres and / or, tableau croisé), 7183 (QCM d’automatismes sans calculatrice, diagramme en boîte dans l’énoncé).
+- verif_stats.py (ancien verif_174, inchangé) + verif_ajouts_20261126.py (76 contrôles, code Python des énoncés exécuté) ; verif_174 3 532 contrôles ; pédagogie conforme ; MathJax 2 754 formules 0 erreur ; aperçu téléphone propre ; base relue (images et erreurs fréquentes).

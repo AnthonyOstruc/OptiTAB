@@ -52,3 +52,17 @@
 - `verif_93.py` : TOUT EST JUSTE (101 contrôles, 985 refait, valeurs des nouvelles figures ajoutées).
 - `figures_livre.py` : 21/21 figures, 0 erreur, 0 avertissement ; chaque PNG regardé.
 - `verifier_notion.py --navigateur` : OK, 0 problème ; `controle_apercu.mjs` avec captures : aucun problème ; captures téléphone de 985 (réécrit) regardées.
+
+## Reprise des schémas — 17/11 17 h 34
+Vérifié : figure dans chaque partie et chaque exercice ; aucun ajout
+
+## Audit des types du bac — 25/11
+
+- **991 réécrit** (même Id ; doublon de 1109 Q5 « droites non coplanaires ») : « Type bac — QCM : droites et plans de l’espace », 5 questions à 4 réponses justifiées (représentation paramétrique, droite et plan, deux plans, deux droites non coplanaires — l’ancien cas de 991 —, intersection droite-plan) ; schémas du cours réutilisés dans le corrigé.
+- 1110 (pyramide, type bac) : les 16 sous-sections « Question 1a… » regroupées en 7 sections « Question 1… » (méthode commune, étapes a), b), c), un résultat, erreurs fréquentes a), b)…) ; 12 sous-questions complétées d’une étape ou d’une méthode manquante (1109, 990, 988, 1110).
+- 53 erreurs fréquentes ajoutées, attentions renommées, 9 « À retenir » ajoutés (11/11). Ordre : 2 Découverte, 3 Entraînement, 3 Problème, 3 Type bac.
+- Cours : partie VII « Méthodes du bac » (vérifier une équation de plan donnée, segment et intersection avec une arête $0 \le t \le 1$ + schéma `cours_section_param`, reconnaître une même droite, QCM) → 14 106 caractères.
+- Ancien verif_93.py (valeurs) renommé **verif_parametriques.py** et complété ; verif_93.py est désormais le contrôle assemblé : 2 173 contrôles.
+
+## Renfort du 26/11 (10 h 35)
+- 992 complété : titre « Type bac - Plan par trois points, droite sécante et plans sécants », question 6 (plan Q : x − z + 1 = 0, plans sécants, intersection = (AC) par deux points communs), figure n992_deux_plans ; verif_93 : 2 234 contrôles.

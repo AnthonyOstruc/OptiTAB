@@ -87,3 +87,9 @@ Relecture : cours mobile intégral, fiche et exercices 5, 12, 19, 21, énoncés 
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 41
+2 schémas au cours : barre des fréquences (100 % partagés, partie II) et moyenne = partage égal du total (4 colis, partie IV) ; exercices déjà illustrés
+
+## Passe finale — 18/11 08 h 31
+312 calculs refaits (dépouillements recomptés, fréquences, angles, moyennes), aucun faux ; 4 erreurs fréquentes ajoutées (3066, 3073, 3072, 3082), 6 rangées sous leur question ; schéma 3075 : nombre « 1 000 » décollé de la courbe ; autres schémas vérifiés

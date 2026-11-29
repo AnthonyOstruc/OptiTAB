@@ -139,3 +139,9 @@ Couverture de la liste « à couvrir » de A3 : boule, cône, pyramide, homothé
 - **Publication** : la fiche a changé de titre (« Résumé : l'essentiel pour le jour du brevet ») → `titres_docs.py` (fait par `publier_lot.ps1`).
 - Les anciennes images en ligne des sujets 06–10 (`brevet_3e_s06_aquarium.png`, … `brevet_3e_s10_marees.png`) sont remplacées position par position à l'import.
 - Fichiers de travail de la partie B : dossier `253B/` du répertoire temporaire de la session (aucun dans ce dossier).
+
+## Reprise des schémas — 17/11 15 h 18
+Vérifié : les sujets ont leurs figures ; parties V à VII du cours (temps, pièges, jour J) sont des listes de conseils, sans schéma utile ; aucun ajout
+
+## Passe finale — 18/11 10 h 26
+10 sujets relus en entier, 939 contrôles : tous justes ; 5 « erreurs » écrites comme de fausses égalités réécrites (sujets 01, 02, 07, 09 ×2) ; méthode + étape (sujet 05 Ex1 Q2, sujet 09 Ex2 Q2) ; roue du sujet 02 refaite (flèche sur une limite) ; 80 schémas conformes

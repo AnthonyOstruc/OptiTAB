@@ -476,7 +476,8 @@ c += [r"\fill[otGreen!16] (M) -- (N) -- (P) -- (Q) -- cycle;",
       r"\draw[geoReponse] (M) -- (N) -- (P) -- (Q) -- cycle;"]
 c += [r"\cote[.4]{M}{A}{$x$}", r"\cote[.4]{N}{B}{$x$}", r"\cote[.4]{P}{C}{$x$}", r"\cote[.4]{Q}{D}{$x$}"]
 c += pt(A, "A", 225, U=U) + pt(B, "B", 315, U=U) + pt(C, "C", 45, U=U) + pt(D, "D", 135, U=U)
-c += pt(M, "M", 60, U=U) + pt(N, "N", 150, U=U) + pt(Pp, "P", 240, U=U) + pt(Q, "Q", 330, U=U)
+# noms hors du carré MNPQ (ils touchaient ses côtés), entre le côté et la ligne de rappel de la cote
+c += pt(M, "M", 300, d=.17, U=U) + pt(N, "N", 30, d=.17, U=U) + pt(Pp, "P", 120, d=.17, U=U) + pt(Q, "Q", 210, d=.17, U=U)
 FIGURES["ex_carre_inscrit"] = figure(U, c)
 
 
@@ -724,3 +725,60 @@ c += pt(A, "A", 225, U=U) + pt(B, "B", 315, U=U) + pt(C, "C", 45, U=U) + pt(D, "
 c += pt(M, "M", 90, "otGreenDark", d=.3, U=U) + pt(N, "N", 180, "otGreenDark", d=.3, U=U)
 c += pt(Pp, "P", 270, "otGreenDark", d=.3, U=U) + pt(Q, "Q", 0, "otGreenDark", d=.3, U=U)
 FIGURES["ex_carre_inscrit_corrige"] = figure(U, c)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def _g169(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def cercle_diametre():
+    import math as _m
+    R = 1.7
+    a = _m.radians(62)
+    C = (R * _m.cos(a), R * _m.sin(a))
+    L = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\draw[otNavy!60,line width=.8pt] (0,0) circle (%s);" % _g169(R),
+         r"\fill[otSky] (%s,0) -- (%s,0) -- (%s,%s) -- cycle;" % (_g169(-R), _g169(R), _g169(C[0]), _g169(C[1])),
+         r"\draw[otNavy,line width=1pt] (%s,0) -- (%s,0) -- (%s,%s) -- cycle;" % (_g169(-R), _g169(R), _g169(C[0]), _g169(C[1]))]
+    # angle droit en C
+    ux, uy = (-R - C[0]), (0 - C[1])
+    vx, vy = (R - C[0]), (0 - C[1])
+    nu, nv = _m.hypot(ux, uy), _m.hypot(vx, vy)
+    s = .22
+    p1 = (C[0] + s * ux / nu, C[1] + s * uy / nu)
+    p2 = (C[0] + s * vx / nv, C[1] + s * vy / nv)
+    p3 = (p1[0] + s * vx / nv, p1[1] + s * vy / nv)
+    L.append(r"\draw[otGreenDark,line width=.8pt] (%s,%s) -- (%s,%s) -- (%s,%s);" % tuple(_g169(t) for t in (p1[0], p1[1], p3[0], p3[1], p2[0], p2[1])))
+    for (x, y), n, anc in (((-R, 0), "A", "east"), ((R, 0), "B", "west"), (C, "C", "south west"), ((0, 0), "O", "north")):
+        L.append(r"\fill[otNavy] (%s,%s) circle (1.8pt);" % (_g169(x), _g169(y)))
+        L.append(r"\node[anchor=%s,text=otInk] at (%s,%s) {$%s$};" % (anc, _g169(x), _g169(y), n))
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (0,%s) {$C$ sur le cercle de diamètre $[AB]$ :\\le triangle $ABC$ est rectangle en $C$};" % _g169(-R - .15))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def repere_abc():
+    u = .75
+    L = [r"\begin{tikzpicture}[line cap=round]",
+         r"\draw[otRule,line width=.35pt,step=%s] (-.4,-.4) grid (%s,%s);" % (_g169(u), _g169(4.6 * u), _g169(3.6 * u)),
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.4,0) -- (%s,0);" % _g169(4.8 * u),
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-.4) -- (0,%s);" % _g169(3.8 * u)]
+    for k in range(1, 5):
+        L.append(r"\node[anchor=north,text=otMuted,font=\small] at (%s,-.05) {%d};" % (_g169(k * u), k))
+    for k in range(1, 4):
+        L.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.05,%s) {%d};" % (_g169(k * u), k))
+    A, B, C = (0, 0), (4 * u, 2 * u), (1 * u, 3 * u)
+    L.append(r"\fill[otSky,opacity=.8] (%s,%s) -- (%s,%s) -- (%s,%s) -- cycle;" % tuple(_g169(t) for t in (*A, *B, *C)))
+    L.append(r"\draw[otNavy,line width=1pt] (%s,%s) -- (%s,%s) -- (%s,%s) -- cycle;" % tuple(_g169(t) for t in (*A, *B, *C)))
+    L.append(r"\draw[otGreenDark,line width=.8pt] (%s,%s) -- (%s,%s) -- (%s,%s);" % tuple(_g169(t) for t in (C[0] - .16 * .3162 * 1, C[1] - .16 * .9487, C[0] - .16 * .3162 + .16 * .9487, C[1] - .16 * .9487 - .16 * .3162, C[0] + .16 * .9487, C[1] - .16 * .3162)))
+    for (x, y), n, anc in ((A, "A", "north east"), (B, "B", "west"), (C, "C", "south")):
+        L.append(r"\fill[otNavy] (%s,%s) circle (1.9pt);" % (_g169(x), _g169(y)))
+        L.append(r"\node[anchor=%s,text=otInk,fill=white,inner sep=1pt] at (%s,%s) {$%s$};" % (anc, _g169(x + (.12 if anc == "west" else 0)), _g169(y + (.08 if anc == "south" else 0)), n))
+    L.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {$AB^2 = 20$\\$AC^2 = BC^2 = 10$\\[3pt]$10 + 10 = 20$ :\\rectangle en $C$};" % (_g169(5.1 * u), _g169(1.8 * u)))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["cours_cercle_diametre"] = cercle_diametre()
+FIGURES["cours_repere_abc"] = repere_abc()

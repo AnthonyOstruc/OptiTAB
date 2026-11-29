@@ -1,53 +1,45 @@
 <template>
   <VitrineLayout>
-    <!-- 1. Accroche -->
-    <section class="vt-page-hero">
-      <div class="vt-container tf-hero">
-        <h1 class="tf-hero__h1">
-          <span class="vt-kicker tf-hero__kicker">Tarifs</span>
-          <span class="vt-sr-only"> – </span>
-          <span class="vt-page-hero__title">Des formules simples, <em>sans engagement.</em></span>
-        </h1>
-        <p class="vt-page-hero__lead">
-          Commence gratuitement, puis choisis la durée qui correspond à tes révisions&nbsp;: une journée, une semaine, un mois
-          ou toute l’année.
-        </p>
-        <div class="vt-page-hero__actions">
-          <button type="button" class="vt-btn vt-btn--primary" @click="scrollTo('formules')">
-            Voir les formules
-            <ArrowDownIcon aria-hidden="true" />
-          </button>
-          <router-link to="/ressources-gratuites" class="vt-btn vt-btn--ghost" data-cta-name="free_resources" data-cta-location="tarifs_hero">
-            Essayer gratuitement
-          </router-link>
-        </div>
-        <ul class="vt-page-hero__reassure">
-          <li>Dès 3,99&nbsp;€</li>
-          <li>Annulable à tout moment</li>
-          <li>Paiement sécurisé</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2. Les formules, du gratuit à l'abonnement -->
-    <section id="formules" class="vt-section vt-section--soft">
+    <!-- 1. Titre et formules : les prix sont visibles dès l'arrivée, sans bouton à chercher. -->
+    <section class="vt-page-hero tf-top">
       <div class="vt-container">
-        <header v-reveal class="vt-heading">
-          <p class="vt-kicker">Les formules</p>
-          <h2 class="vt-title">Trois étapes, à ton rythme</h2>
-          <p class="vt-lead">Tu découvres sans payer, puis tu débloques ta classe en entier quand tu es prêt.</p>
+        <header class="tf-top__head">
+          <h1 class="tf-top__h1">
+            <span class="vt-kicker tf-top__kicker">Tarifs</span>
+            <span class="vt-sr-only"> – </span>
+            <span class="vt-page-hero__title">Un seul abonnement, <em>toutes les matières.</em></span>
+          </h1>
+          <p class="vt-page-hero__lead tf-top__lead">{{ accroche }}</p>
+          <ul class="vt-page-hero__reassure tf-top__reassure">
+            <li>Dès 3,99&nbsp;€</li>
+            <li>Sans engagement</li>
+            <li>Paiement sécurisé</li>
+          </ul>
         </header>
-        <VitrinePricing v-reveal />
+
+        <div id="formules" class="tf-plans">
+          <h2 class="vt-sr-only">Les formules</h2>
+          <VitrinePricing :etapes="false" />
+        </div>
+
+        <!-- Les cours particuliers ont leur propre page : un simple lien. -->
+        <p class="tf-hint">
+          Besoin d’un prof en direct&nbsp;?
+          <router-link to="/cours-particuliers" data-cta-name="tutoring" data-cta-location="tarifs_hint">
+            Découvre nos cours particuliers
+            <ArrowRightIcon aria-hidden="true" />
+          </router-link>
+        </p>
       </div>
     </section>
 
-    <!-- 3. Ce que débloque l'abonnement -->
-    <section class="vt-section">
+    <!-- 2. Gratuit ou abonné : ce que chacun reçoit vraiment -->
+    <section class="vt-section vt-section--soft">
       <div class="vt-container">
         <header v-reveal class="vt-heading">
           <p class="vt-kicker">Comparer</p>
-          <h2 class="vt-title">Ce que débloque l’abonnement</h2>
-          <p class="vt-lead">Chaque abonnement ou pass donne accès à toute une classe, choisie au moment du paiement.</p>
+          <h2 class="vt-title">Gratuit ou abonné&nbsp;: ce qui change</h2>
+          <p class="vt-lead">Un abonnement ou un pass ouvre toute une classe, choisie au moment du paiement.</p>
         </header>
         <div v-reveal class="vt-card tf-compare">
           <table class="tf-table">
@@ -74,28 +66,7 @@
       </div>
     </section>
 
-    <!-- 4. Avec un professeur -->
-    <section class="vt-section vt-section--soft">
-      <div class="vt-container">
-        <article v-reveal class="vt-card tf-prof">
-          <img src="/images/professeurs/anthony.jpg" alt="" class="tf-prof__photo" width="479" height="521" loading="lazy" />
-          <div class="tf-prof__copy">
-            <p class="vt-kicker">Besoin d’un professeur&nbsp;?</p>
-            <h2 class="tf-prof__title">Des cours particuliers en visio, dès 30&nbsp;€ de l’heure</h2>
-            <p class="tf-prof__text">
-              Maths, physique-chimie et informatique, du collège à la prépa, avec Anthony, ingénieur <span class="vt-nowrap">ISAE-SUPAERO</span> et
-              professeur depuis plus de 15 ans. Premier échange gratuit et sans engagement.
-            </p>
-            <router-link to="/cours-particuliers" class="vt-btn vt-btn--primary" data-cta-name="tutoring" data-cta-location="tarifs">
-              Découvrir les cours particuliers
-              <ArrowRightIcon aria-hidden="true" />
-            </router-link>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 5. Questions -->
+    <!-- 3. Questions -->
     <section class="vt-section">
       <div class="vt-container tf-faq">
         <header v-reveal class="tf-faq__intro">
@@ -109,22 +80,25 @@
       </div>
     </section>
 
-    <!-- 6. Dernier appel -->
+    <!-- 4. Pour ceux qui hésitent : un seul choix, et la connexion sur place. -->
     <VitrineFinalCta
-      titre="Prêt à t’y mettre ?"
-      texte="Crée ton compte gratuit et débloque un chapitre complet pour tester la méthode. Sans carte bancaire."
+      titre="Pas encore décidé&nbsp;?"
+      texte="Crée ton compte gratuit&nbsp;: tu ouvres un aperçu de chaque chapitre, dans toutes les matières. Sans carte bancaire."
     >
       <button type="button" class="vt-btn vt-btn--green" data-cta-name="signup" data-cta-location="tarifs_final" @click="openRegister">
         Créer mon compte gratuit
         <ArrowRightIcon aria-hidden="true" />
       </button>
-      <router-link to="/ressources-gratuites" class="vt-btn vt-btn--light">Voir les ressources gratuites</router-link>
+      <template #apres>
+        Déjà un compte&nbsp;?
+        <button type="button" data-cta-name="login" data-cta-location="tarifs_final" @click="openLogin">Se connecter</button>
+      </template>
     </VitrineFinalCta>
   </VitrineLayout>
 </template>
 
 <script setup>
-import { ArrowDownIcon, ArrowRightIcon, MinusIcon } from '@heroicons/vue/24/outline'
+import { ArrowRightIcon, MinusIcon } from '@heroicons/vue/24/outline'
 import { CheckCircleIcon } from '@heroicons/vue/24/solid'
 import VitrineLayout from '@/components/vitrine/VitrineLayout.vue'
 import VitrinePricing from '@/components/vitrine/VitrinePricing.vue'
@@ -132,21 +106,28 @@ import VitrineFaqList from '@/components/vitrine/VitrineFaqList.vue'
 import VitrineFinalCta from '@/components/vitrine/VitrineFinalCta.vue'
 import { vReveal } from '@/components/vitrine/reveal'
 import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
-import { vitrineFaq } from '@/config/vitrineContent'
+import { vitrineFaq, vitrineMatieres, enListe } from '@/config/vitrineContent'
 
 const { openModal } = useModalManager()
 const openRegister = () => openModal(MODAL_IDS.REGISTER)
+const openLogin = () => openModal(MODAL_IDS.LOGIN)
 
-const scrollTo = (id) => {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
+// Suit la liste des matières (config/vitrineContent.js).
+const accroche = `Ton abonnement ouvre toute ta classe, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))} : cours, fiches et exercices corrigés pas à pas. Sans engagement, tu arrêtes quand tu veux.`
 
 // Valeurs : true = inclus, false = non inclus, texte = accès partiel.
+// Vérifié le 2026-11-27 sur le serveur (subscriptions/acces_contenu.py) et la base :
+// - sans compte : pages /ressources-gratuites/ = cours et fiches de maths du CP à la
+//   Terminale, 2 à 3 exercices corrigés par chapitre de maths, rien en physique-chimie ;
+// - compte gratuit : en plus, l'aperçu de chaque chapitre de toutes les matières
+//   (début du cours, 1 exercice corrigé ; fiches verrouillées) et le suivi (XP) ;
+// - abonnement : toute la classe, dans toutes les matières.
 const COMPARATIF = [
-  { label: 'Cours', valeurs: ['Une sélection', '1 chapitre complet', true] },
-  { label: 'Fiches de synthèse', valeurs: ['Une sélection', '1 chapitre complet', true] },
-  { label: 'Exercices corrigés pas à pas', valeurs: ['Une sélection', '1 chapitre complet', true] },
-  { label: 'Suivi de progression et XP', valeurs: [false, false, true] },
+  { label: 'Cours et fiches de maths (CP à Terminale)', valeurs: [true, true, true] },
+  { label: 'Cours de physique-chimie', valeurs: [false, 'Le début de chaque cours', true] },
+  { label: 'Fiches de physique-chimie', valeurs: [false, false, true] },
+  { label: 'Exercices corrigés pas à pas', valeurs: ['2 à 3 par chapitre de maths', '+ 1 par chapitre, toutes matières', true] },
+  { label: 'Suivi de progression et XP', valeurs: [false, true, true] },
   { label: 'Ordinateur, tablette et téléphone', valeurs: [true, true, true] }
 ]
 
@@ -162,7 +143,7 @@ const FAQ = [
   ...QUESTIONS_ACCUEIL.map((q) => vitrineFaq.find((item) => normalize(item.question) === normalize(q))).filter(Boolean),
   {
     question: 'Un abonnement donne accès à quelle classe ?',
-    answer: 'À une classe, que tu choisis au moment du paiement : tous ses chapitres, fiches et exercices corrigés sont débloqués. Pour une autre classe, il faut une autre souscription.'
+    answer: 'À une classe, que tu choisis au moment du paiement : tous ses chapitres sont débloqués, dans toutes les matières (maths et physique-chimie), avec leurs cours, fiches et exercices corrigés. Pour une autre classe, il faut une autre souscription.'
   },
   {
     question: 'Faut-il créer un compte avant de payer ?',
@@ -170,17 +151,63 @@ const FAQ = [
   }
 ]
 </script>
-
 <style scoped>
-/* ---------- Accroche ---------- */
+/* ---------- Titre et formules ---------- */
 
-.tf-hero__h1 {
+.tf-top__head {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.tf-top__h1 {
   margin: 0;
 }
 
-.tf-hero__kicker {
+.tf-top__kicker {
   display: block;
   margin-bottom: 14px;
+}
+
+.tf-top__lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tf-top__reassure {
+  justify-content: center;
+}
+
+.tf-plans {
+  scroll-margin-top: 96px;
+}
+
+/* Lien discret vers les cours particuliers, sous les formules. */
+.tf-hint {
+  margin: 36px 0 0;
+  text-align: center;
+  font-size: 16px;
+  color: var(--vt-muted);
+}
+
+.tf-hint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  font-weight: 700;
+  color: var(--vt-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tf-hint a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.tf-hint svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* ---------- Comparatif ---------- */
@@ -247,40 +274,6 @@ const FAQ = [
   vertical-align: middle;
 }
 
-/* ---------- Avec un professeur ---------- */
-
-.tf-prof {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 28px 40px 0 28px;
-  overflow: hidden;
-}
-
-.tf-prof__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  align-self: end;
-}
-
-.tf-prof__copy {
-  padding-bottom: 28px;
-}
-
-.tf-prof__title {
-  font-size: clamp(24px, 2.6vw, 32px);
-}
-
-.tf-prof__text {
-  margin: 14px 0 24px;
-  font-size: 16px;
-  color: var(--vt-muted);
-}
-
 /* ---------- Questions ---------- */
 
 .tf-faq {
@@ -308,26 +301,25 @@ const FAQ = [
   }
 }
 
-@media (max-width: 760px) {
-  .tf-prof {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 28px 22px 0;
-    text-align: center;
-  }
-
-  .tf-prof__photo {
-    order: 2;
-    max-width: 220px;
-    margin: 0 auto;
-  }
-
-  .tf-prof__copy {
-    padding-bottom: 24px;
-  }
-}
-
 @media (max-width: 640px) {
+  .tf-top__head {
+    margin-bottom: 32px;
+  }
+
+  .tf-hint {
+    margin-top: 28px;
+    padding: 0 8px;
+  }
+
+  .tf-hint a {
+    display: inline;
+  }
+
+  .tf-hint svg {
+    display: inline;
+    vertical-align: -3px;
+  }
+
   .tf-table th,
   .tf-table td {
     padding: 12px 6px;
@@ -350,9 +342,6 @@ const FAQ = [
     line-height: 1.3;
   }
 
-  .tf-prof .vt-btn {
-    width: 100%;
-  }
 }
 
 /* Petits écrans : colonnes fixes calées sur le mot le plus long de chacune

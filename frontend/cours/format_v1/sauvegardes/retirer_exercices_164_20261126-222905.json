@@ -1,0 +1,133 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 4946,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:05.483Z",
+  "date_modification": "2026-11-02T11:29:05.483Z",
+  "titre": "Entraînement - Tableau de valeurs d'une fonction avec deux listes",
+  "contenu": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x^2 - 4x + 3$ et le programme suivant.\n\n```python\ndef f(x):\n    return x**2 - 4*x + 3\n\nX = [0.5 * k for k in range(9)]\nY = [f(x) for x in X]\n```\n\n1. Quelles valeurs contient la liste `X` ?\n2. Que contient la liste `Y` ? Recopier et compléter le tableau de valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $0$ | … |\n| $0{,}5$ | … |\n| $1$ | … |\n| $1{,}5$ | … |\n| $2$ | … |\n| $2{,}5$ | … |\n| $3$ | … |\n| $3{,}5$ | … |\n| $4$ | … |\n\n3. Écrire un programme qui parcourt les indices pour trouver la plus petite valeur de `Y` et l’abscisse correspondante.\n4. Écrire en compréhension la liste des abscisses de `X` pour lesquelles $f(x) < 0$.\n5. Placer les points de coordonnées $(x \\,;\\, f(x))$ dans le repère ci-dessous. Conjecturer le minimum de $f$ sur $[0 \\,;\\, 4]$, puis le démontrer en vérifiant que $f(x) = (x - 2)^2 - 1$.\n\n[IMAGE_1]",
+  "difficulty": "medium",
+  "notion": 164,
+  "question": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x^2 - 4x + 3$ et le programme suivant.\n\n```python\ndef f(x):\n    return x**2 - 4*x + 3\n\nX = [0.5 * k for k in range(9)]\nY = [f(x) for x in X]\n```\n\n1. Quelles valeurs contient la liste `X` ?\n2. Que contient la liste `Y` ? Recopier et compléter le tableau de valeurs.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $0$ | … |\n| $0{,}5$ | … |\n| $1$ | … |\n| $1{,}5$ | … |\n| $2$ | … |\n| $2{,}5$ | … |\n| $3$ | … |\n| $3{,}5$ | … |\n| $4$ | … |\n\n3. Écrire un programme qui parcourt les indices pour trouver la plus petite valeur de `Y` et l’abscisse correspondante.\n4. Écrire en compréhension la liste des abscisses de `X` pour lesquelles $f(x) < 0$.\n5. Placer les points de coordonnées $(x \\,;\\, f(x))$ dans le repère ci-dessous. Conjecturer le minimum de $f$ sur $[0 \\,;\\, 4]$, puis le démontrer en vérifiant que $f(x) = (x - 2)^2 - 1$.\n\n[IMAGE_1]",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Les nombres de $0$ à $4$ avec un pas de $0{,}5$ ($9$ valeurs).\n2. $f(x)$ : $3$ ; $1{,}25$ ; $0$ ; $-0{,}75$ ; $-1$ ; $-0{,}75$ ; $0$ ; $1{,}25$ ; $3$.\n3. Plus petite valeur $-1$, pour $x = 2$.\n4. `[x for x in X if f(x) < 0]` donne `[1.5, 2.0, 2.5]`.\n5. Minimum conjecturé puis démontré : $f(x) = (x - 2)^2 - 1 \\geqslant -1$, donc le minimum est $f(2) = -1$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La liste des abscisses\n\n::: methode\n`range(9)` donne $k = 0$, $1$, …, $8$ ; la liste contient les valeurs de $0{,}5k$.\n:::\n\n::: etape Valeurs\n$0{,}5 \\times 0 = 0$, $0{,}5 \\times 1 = 0{,}5$, …, $0{,}5 \\times 8 = 4$ : ce sont les nombres de $0$ à $4$ avec un pas de $0{,}5$. Python les écrit `0.0`, `0.5`, …, `4.0`.\n:::\n\n::: resultat\n`X` contient $9$ abscisses : $0$ ; $0{,}5$ ; $1$ ; $1{,}5$ ; $2$ ; $2{,}5$ ; $3$ ; $3{,}5$ ; $4$.\n:::\n\n## Question 2 : Le tableau de valeurs\n\n::: methode\n`Y[i]` est l’image de `X[i]` : les deux listes forment le tableau de valeurs.\n:::\n\n::: etape Deux calculs détaillés\n$$\n\\begin{aligned}\nf(0{,}5) &= 0{,}25 - 2 + 3 = 1{,}25 \\\\\nf(1{,}5) &= 2{,}25 - 6 + 3 = -0{,}75\n\\end{aligned}\n$$\n:::\n\n```python\ndef f(x):\n    return x**2 - 4*x + 3\n\nX = [0.5 * k for k in range(9)]\nY = [f(x) for x in X]\nfor i in range(len(X)):\n    print(X[i], Y[i])\n```\n\n```console\n0.0 3.0\n0.5 1.25\n1.0 0.0\n1.5 -0.75\n2.0 -1.0\n2.5 -0.75\n3.0 0.0\n3.5 1.25\n4.0 3.0\n```\n\n::: resultat\n| $x$ | $f(x)$ |\n|---|---|\n| $0$ | $3$ |\n| $0{,}5$ | $1{,}25$ |\n| $1$ | $0$ |\n| $1{,}5$ | $-0{,}75$ |\n| $2$ | $-1$ |\n| $2{,}5$ | $-0{,}75$ |\n| $3$ | $0$ |\n| $3{,}5$ | $1{,}25$ |\n| $4$ | $3$ |\n:::\n\n## Question 3 : Plus petite valeur\n\n::: methode\nParcours par indices : on retient l’indice `imin` de la plus petite image rencontrée ; l’abscisse correspondante est `X[imin]`.\n:::\n\n```python\ndef f(x):\n    return x**2 - 4*x + 3\n\nX = [0.5 * k for k in range(9)]\nY = [f(x) for x in X]\nimin = 0\nfor i in range(len(Y)):\n    if Y[i] < Y[imin]:\n        imin = i\nprint(Y[imin], X[imin])\n```\n\n```console\n-1.0 2.0\n```\n\n::: etape Lire le résultat\nLe plus petit élément de `Y` est `Y[4]`, égal à $-1$ ; l’abscisse correspondante est `X[4]`, c’est-à-dire $2$.\n:::\n\n::: resultat\nLa plus petite valeur de la liste `Y` est $-1$, obtenue pour $x = 2$ (indice $4$).\n:::\n\n## Question 4 : Abscisses où $f(x) < 0$\n\n::: methode\nCompréhension avec filtre : `[x for x in X if condition]`.\n:::\n\n```python\ndef f(x):\n    return x**2 - 4*x + 3\n\nX = [0.5 * k for k in range(9)]\nN = [x for x in X if f(x) < 0]\nprint(N)\n```\n\n```console\n[1.5, 2.0, 2.5]\n```\n\n::: attention\nEn $x = 1$ et $x = 3$, $f(x) = 0$ : ces abscisses ne vérifient pas $f(x) < 0$ (inégalité stricte).\n:::\n\n::: etape Vérifier avec le tableau\nDans le tableau de la question 2, les images négatives sont $-0{,}75$ ; $-1$ ; $-0{,}75$, aux abscisses $1{,}5$ ; $2$ ; $2{,}5$.\n:::\n\n::: resultat\n`[1.5, 2.0, 2.5]` : pour les abscisses de la liste, $f(x) < 0$ seulement en $1{,}5$ ; $2$ et $2{,}5$.\n:::\n\n## Question 5 : Nuage de points et minimum\n\n::: methode\nLe nuage de points donne une conjecture ; la forme canonique $(x - 2)^2 - 1$ permet de la démontrer.\n:::\n\n::: etape Points\nLes points sont ceux du tableau ; les trois points d’ordonnée négative sont en vert.\n:::\n\n[IMAGE_2]\n\n::: etape Conjecture\nLe point le plus bas est $(2 \\,;\\, -1)$ et le nuage est symétrique par rapport à la droite d’équation $x = 2$. On conjecture que le minimum de $f$ sur $[0 \\,;\\, 4]$ est $-1$, atteint en $2$.\n:::\n\n::: etape Démonstration\n$$\n\\begin{aligned}\n(x - 2)^2 - 1 &= x^2 - 4x + 4 - 1 \\\\\n&= x^2 - 4x + 3 \\\\\n&= f(x)\n\\end{aligned}\n$$\nUn carré est positif ou nul : $(x - 2)^2 \\geqslant 0$, donc $f(x) \\geqslant -1$ pour tout réel $x$, avec égalité si et seulement si $x = 2$.\n:::\n\n::: attention\nLa liste ne contient que $9$ valeurs : elle permet une conjecture, pas une preuve. Le minimum pourrait se trouver entre deux abscisses de la liste ; c’est le calcul qui le prouve.\n:::\n\n::: resultat\nLe minimum de $f$ sur $[0 \\,;\\, 4]$ est $f(2) = -1$.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 4948,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:07.480Z",
+  "date_modification": "2026-11-02T11:29:07.480Z",
+  "titre": "Problème - Coefficients directeurs des sécantes et nombre dérivé",
+  "contenu": "<!-- optitab:1 -->\nOn considère la fonction $g$ définie sur $\\mathbb{R}$ par $g(x) = x^2 - 3x$, sa courbe $\\mathcal{C}_g$, le point $A$ de $\\mathcal{C}_g$ d’abscisse $2$ et, pour $h \\neq 0$, le point $M$ de $\\mathcal{C}_g$ d’abscisse $2 + h$.\n\n[IMAGE_1]\n\n1. Calculer $g(2)$. Montrer que, pour $h \\neq 0$, le coefficient directeur de la sécante $(AM)$ est égal à $1 + h$.\n2. Sans ordinateur, donner l’affichage du programme suivant.\n\n```python\ndef g(x):\n    return x**2 - 3*x\n\ndef taux(h):\n    return (g(2 + h) - g(2)) / h\n\nH = [1, 0.5, 0.25, 0.125]\nP = [taux(h) for h in H]\nprint(P)\n```\n\n3. Écrire la liste `H` en compréhension, à l’aide de puissances de $2$.\n4. Quand $h$ se rapproche de $0$, de quel nombre les coefficients directeurs se rapprochent-ils ? Le vérifier avec la fonction dérivée de $g$, puis donner une équation de la tangente à $\\mathcal{C}_g$ en $A$.",
+  "difficulty": "medium",
+  "notion": 164,
+  "question": "<!-- optitab:1 -->\nOn considère la fonction $g$ définie sur $\\mathbb{R}$ par $g(x) = x^2 - 3x$, sa courbe $\\mathcal{C}_g$, le point $A$ de $\\mathcal{C}_g$ d’abscisse $2$ et, pour $h \\neq 0$, le point $M$ de $\\mathcal{C}_g$ d’abscisse $2 + h$.\n\n[IMAGE_1]\n\n1. Calculer $g(2)$. Montrer que, pour $h \\neq 0$, le coefficient directeur de la sécante $(AM)$ est égal à $1 + h$.\n2. Sans ordinateur, donner l’affichage du programme suivant.\n\n```python\ndef g(x):\n    return x**2 - 3*x\n\ndef taux(h):\n    return (g(2 + h) - g(2)) / h\n\nH = [1, 0.5, 0.25, 0.125]\nP = [taux(h) for h in H]\nprint(P)\n```\n\n3. Écrire la liste `H` en compréhension, à l’aide de puissances de $2$.\n4. Quand $h$ se rapproche de $0$, de quel nombre les coefficients directeurs se rapprochent-ils ? Le vérifier avec la fonction dérivée de $g$, puis donner une équation de la tangente à $\\mathcal{C}_g$ en $A$.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $g(2) = -2$ ; $\\dfrac{g(2 + h) - g(2)}{h} = 1 + h$.\n2. `[2.0, 1.5, 1.25, 1.125]`\n3. `H = [1 / 2**k for k in range(4)]`\n4. Ils se rapprochent de $1 = g'(2)$ ; tangente : $y = x - 4$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Coefficient directeur de $(AM)$\n\n::: methode\nLe coefficient directeur de $(AM)$ est le taux de variation $\\dfrac{g(2 + h) - g(2)}{h}$.\n:::\n\n::: etape Calcul de $g(2)$ et de $g(2 + h)$\n$g(2) = 4 - 6 = -2$, donc $A(2 \\,;\\, -2)$.\n$$\n\\begin{aligned}\ng(2 + h) &= (2 + h)^2 - 3(2 + h) \\\\\n&= 4 + 4h + h^2 - 6 - 3h \\\\\n&= h^2 + h - 2\n\\end{aligned}\n$$\n:::\n\n::: etape Taux de variation\n$$\n\\begin{aligned}\n\\frac{g(2 + h) - g(2)}{h} &= \\frac{h^2 + h - 2 + 2}{h} \\\\\n&= \\frac{h(h + 1)}{h} \\\\\n&= 1 + h\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$g(2) = -2$ et le coefficient directeur de $(AM)$ vaut $1 + h$.\n:::\n\n## Question 2 : Affichage du programme\n\n::: methode\n`P` est la liste des valeurs de `taux(h)`, c’est-à-dire de $1 + h$, pour chaque `h` de la liste `H`, dans l’ordre.\n:::\n\n::: etape Valeurs\n$1 + 1 = 2$, $1 + 0{,}5 = 1{,}5$, $1 + 0{,}25 = 1{,}25$, $1 + 0{,}125 = 1{,}125$. Une division `/` donne un nombre décimal : Python écrit `2.0` et non `2`.\n:::\n\n```python\ndef g(x):\n    return x**2 - 3*x\n\ndef taux(h):\n    return (g(2 + h) - g(2)) / h\n\nH = [1, 0.5, 0.25, 0.125]\nP = [taux(h) for h in H]\nprint(P)\n```\n\n```console\n[2.0, 1.5, 1.25, 1.125]\n```\n\n::: resultat\nLe programme affiche `[2.0, 1.5, 1.25, 1.125]`.\n:::\n\n## Question 3 : `H` en compréhension\n\n::: methode\n$1 = \\dfrac{1}{2^0}$, $0{,}5 = \\dfrac{1}{2^1}$, $0{,}25 = \\dfrac{1}{2^2}$, $0{,}125 = \\dfrac{1}{2^3}$ : le terme général est $\\dfrac{1}{2^k}$ pour $k$ de $0$ à $3$.\n:::\n\n```python\nH = [1 / 2**k for k in range(4)]\nprint(H)\n```\n\n```console\n[1.0, 0.5, 0.25, 0.125]\n```\n\n::: etape Vérifier\nL’affichage `[1.0, 0.5, 0.25, 0.125]` redonne la liste `H` de la question 2.\n:::\n\n::: resultat\n`H = [1 / 2**k for k in range(4)]` (Python écrit le premier élément `1.0`).\n:::\n\n## Question 4 : Nombre dérivé et tangente\n\n::: methode\nLe nombre dérivé $g'(2)$ est la limite des coefficients directeurs des sécantes ; la tangente en $A$ a pour équation $y = g'(2)(x - 2) + g(2)$.\n:::\n\n::: etape Conjecture\nLes coefficients directeurs $2$ ; $1{,}5$ ; $1{,}25$ ; $1{,}125$ se rapprochent de $1$, comme $1 + h$ quand $h$ se rapproche de $0$.\n:::\n\n::: attention\nOn ne peut pas calculer `taux(0)` : Python s’arrête sur l’erreur `ZeroDivisionError` (division par zéro). C’est pourquoi on calcule les taux pour une liste de valeurs de $h$ de plus en plus proches de $0$, sans jamais prendre $h = 0$.\n:::\n\n[IMAGE_2]\n\n::: etape Fonction dérivée\n$g'(x) = 2x - 3$, donc $g'(2) = 4 - 3 = 1$ : c’est bien la limite de $1 + h$ quand $h$ tend vers $0$.\n:::\n\n::: etape Tangente en $A$\n$$\n\\begin{aligned}\ny &= g'(2)(x - 2) + g(2) \\\\\n&= 1 \\times (x - 2) - 2 \\\\\n&= x - 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLes coefficients directeurs se rapprochent de $g'(2) = 1$ ; la tangente en $A$ a pour équation $y = x - 4$.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 4949,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T11:29:07.833Z",
+  "date_modification": "2026-11-02T11:29:07.833Z",
+  "titre": "Entraînement - Parcours par indices et sens de variation d'une suite",
+  "contenu": "<!-- optitab:1 -->\nLa suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = n^2 - 7n + 1$. On exécute le programme suivant.\n\n```python\ndef u(n):\n    return n**2 - 7*n + 1\n\nU = [u(n) for n in range(8)]\nD = []\nfor i in range(len(U) - 1):\n    D.append(U[i + 1] - U[i])\nprint(U)\nprint(D)\n```\n\n1. Que contient la liste `U` ? Donner sa longueur, puis `U[3]`, `U[4]` et `U[-1]`.\n2. Que représente l’élément `D[i]` ? Pourquoi la boucle s’arrête-t-elle à l’indice `len(U) - 2` ? Donner la liste `D`.\n3. Démontrer que, pour tout entier naturel $n$, $u_{n+1} - u_n = 2n - 6$. En déduire le sens de variation de la suite.\n4. Écrire un programme qui affiche le premier indice `i` tel que `D[i] > 0`. Interpréter le résultat.",
+  "difficulty": "medium",
+  "notion": 164,
+  "question": "<!-- optitab:1 -->\nLa suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = n^2 - 7n + 1$. On exécute le programme suivant.\n\n```python\ndef u(n):\n    return n**2 - 7*n + 1\n\nU = [u(n) for n in range(8)]\nD = []\nfor i in range(len(U) - 1):\n    D.append(U[i + 1] - U[i])\nprint(U)\nprint(D)\n```\n\n1. Que contient la liste `U` ? Donner sa longueur, puis `U[3]`, `U[4]` et `U[-1]`.\n2. Que représente l’élément `D[i]` ? Pourquoi la boucle s’arrête-t-elle à l’indice `len(U) - 2` ? Donner la liste `D`.\n3. Démontrer que, pour tout entier naturel $n$, $u_{n+1} - u_n = 2n - 6$. En déduire le sens de variation de la suite.\n4. Écrire un programme qui affiche le premier indice `i` tel que `D[i] > 0`. Interpréter le résultat.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Les termes $u_0$ à $u_7$ ($8$ éléments) ; `U[3]` $= -11$, `U[4]` $= -11$, `U[-1]` $= 1$.\n2. `D[i]` $= u_{i+1} - u_i$ ; `U[i + 1]` doit exister ; `D = [-6, -4, -2, 0, 2, 4, 6]`.\n3. $u_{n+1} - u_n = 2n - 6$ : la suite décroît jusqu’à $u_3$, $u_3 = u_4$, puis elle croît.\n4. Le programme affiche $4$ : première hausse entre $u_4$ et $u_5$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La liste `U`\n\n::: methode\n`[u(n) for n in range(8)]` est la liste des termes $u_0$, …, $u_7$ : l’indice est le rang.\n:::\n\n::: etape Calculs\n$$\n\\begin{aligned}\nu_3 &= 9 - 21 + 1 = -11 \\\\\nu_4 &= 16 - 28 + 1 = -11 \\\\\nu_7 &= 49 - 49 + 1 = 1\n\\end{aligned}\n$$\n`U[-1]` est le dernier terme de la liste, $u_7$.\n:::\n\n::: resultat\n`U` contient les $8$ termes $u_0$ à $u_7$ ; `U[3]` $= -11$, `U[4]` $= -11$ et `U[-1]` $= u_7 = 1$.\n:::\n\n## Question 2 : La liste `D` des différences\n\n::: methode\n`D[i]` est `U[i + 1] - U[i]`, c’est-à-dire $u_{i+1} - u_i$ : la différence entre un terme et le précédent.\n:::\n\n::: etape Dernier indice\n`U[i + 1]` doit exister : $i + 1 \\leqslant 7$, donc $i \\leqslant 6$. Avec `range(len(U) - 1)`, c’est-à-dire `range(7)`, `i` va de $0$ à $6$ : `D` contient $7$ éléments.\n:::\n\n```python\ndef u(n):\n    return n**2 - 7*n + 1\n\nU = [u(n) for n in range(8)]\nD = []\nfor i in range(len(U) - 1):\n    D.append(U[i + 1] - U[i])\nprint(U)\nprint(D)\n```\n\n```console\n[1, -5, -9, -11, -11, -9, -5, 1]\n[-6, -4, -2, 0, 2, 4, 6]\n```\n\n::: attention\nAvec `range(len(U))`, le dernier tour calculerait `U[8]`, qui n’existe pas : erreur `IndexError`.\n:::\n\n::: resultat\n`D[i]` $= u_{i+1} - u_i$ ; `D = [-6, -4, -2, 0, 2, 4, 6]`.\n:::\n\n## Question 3 : Démonstration et sens de variation\n\n::: methode\nDévelopper $u_{n+1} - u_n$, puis étudier son signe selon les valeurs de $n$.\n:::\n\n::: etape Calcul de la différence\n$$\n\\begin{aligned}\nu_{n+1} - u_n &= (n + 1)^2 - 7(n + 1) + 1 \\\\\n&\\quad - (n^2 - 7n + 1) \\\\\n&= n^2 + 2n + 1 - 7n - 7 + 1 \\\\\n&\\quad - n^2 + 7n - 1 \\\\\n&= 2n - 6\n\\end{aligned}\n$$\nOn retrouve les éléments de `D` : $2 \\times 0 - 6 = -6$, $2 \\times 1 - 6 = -4$, etc.\n:::\n\n::: etape Signe\n- Pour $n \\leqslant 2$ : $2n - 6 < 0$, donc $u_{n+1} < u_n$.\n- Pour $n = 3$ : $2n - 6 = 0$, donc $u_4 = u_3$.\n- Pour $n \\geqslant 4$ : $2n - 6 > 0$, donc $u_{n+1} > u_n$.\n:::\n\n[IMAGE_1]\n\n::: resultat\nLa suite est décroissante de $u_0$ à $u_3$, $u_3 = u_4 = -11$, puis elle est croissante à partir du rang $3$ ($u_{n+1} \\geqslant u_n$ pour $n \\geqslant 3$).\n:::\n\n## Question 4 : Premier indice où `D[i] > 0`\n\n::: methode\nBoucle `while` : on avance l’indice tant que `D[i] <= 0`.\n:::\n\n```python\nD = [-6, -4, -2, 0, 2, 4, 6]\ni = 0\nwhile D[i] <= 0:\n    i = i + 1\nprint(i)\n```\n\n```console\n4\n```\n\n::: etape Interprétation\n`D[4]` $= u_5 - u_4 = 2 > 0$, et `D[i]` $\\leqslant 0$ pour $i \\leqslant 3$ : à partir du rang $4$, chaque terme est strictement plus grand que le précédent.\n:::\n\n::: resultat\nLe programme affiche $4$ : $u_5 > u_4$ est la première hausse de la suite.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3435,
+ "fields": {
+  "exercice": 4946,
+  "image": "exercice_images/v1_n164_ex4946_1_exn1_repere.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Repère vide, x de 0 à 4 avec un quadrillage tous les 0,5 et y de -1 à 3, pour placer les points du tableau de valeurs",
+  "title_text": "",
+  "width": 318,
+  "height": 260,
+  "date_creation": "2026-11-02T11:29:07.117Z",
+  "date_modification": "2026-11-19T09:01:35.461Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3436,
+ "fields": {
+  "exercice": 4946,
+  "image": "exercice_images/v1_n164_ex4946_2_exn1_points.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Les neuf points (x ; f(x)) de f(x) = x² - 4x + 3 pour x de 0 à 4 avec un pas de 0,5, sur la parabole en pointillés ; les points d'abscisses 1,5, 2 et 2,5, d'ordonnée négative, sont en vert",
+  "title_text": "",
+  "width": 318,
+  "height": 260,
+  "date_creation": "2026-11-02T11:29:07.275Z",
+  "date_modification": "2026-11-19T09:01:35.609Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3438,
+ "fields": {
+  "exercice": 4948,
+  "image": "exercice_images/v1_n164_ex4948_1_exn3_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Courbe de g(x) = x² - 3x, point A(2 ; -2) et point M d'abscisse 2 + h, la sécante (AM) avec l'écart horizontal h et l'écart vertical g(2 + h) - g(2)",
+  "title_text": "",
+  "width": 322,
+  "height": 252,
+  "date_creation": "2026-11-02T11:29:07.650Z",
+  "date_modification": "2026-11-19T09:01:35.766Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3439,
+ "fields": {
+  "exercice": 4948,
+  "image": "exercice_images/v1_n164_ex4948_2_exn3_secantes.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe de g, point A(2 ; -2), sécantes (AM1) pour h = 1 et (AM2) pour h = 0,5, et la tangente en A de pente 1 en vert",
+  "title_text": "",
+  "width": 329,
+  "height": 258,
+  "date_creation": "2026-11-02T11:29:07.811Z",
+  "date_modification": "2026-11-19T09:01:35.953Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3440,
+ "fields": {
+  "exercice": 4949,
+  "image": "exercice_images/v1_n164_ex4949_1_exn4_nuage.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Nuage des points (n ; u_n) pour u_n = n² - 7n + 1 et n de 0 à 8 : les points descendent jusqu'à u_3 = u_4 = -11, en vert, puis remontent",
+  "title_text": "",
+  "width": 346,
+  "height": 274,
+  "date_creation": "2026-11-02T11:29:08.001Z",
+  "date_modification": "2026-11-19T09:01:35.322Z"
+ }
+}
+]

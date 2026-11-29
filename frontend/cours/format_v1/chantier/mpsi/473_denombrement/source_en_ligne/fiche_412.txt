@@ -1,0 +1,97 @@
+Titre: Dénombrement
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : cardinaux, principes additif et multiplicatif, applications et parties d’un ensemble fini, listes, combinaisons, formules de Pascal et du binôme, pièges du double comptage. Programme de MPSI / MP2I.
+:::
+
+## I. Cardinaux
+
+| Ensemble | Cardinal |
+|---|---|
+| $\{a, \dots, b\}$ | $b - a + 1$ |
+| $E \setminus A$ | $\lvert E\rvert - \lvert A\rvert$ |
+| $A \setminus B$ | $\lvert A\rvert - \lvert A \cap B\rvert$ |
+| $A \cup B$ disjoints | $\lvert A\rvert + \lvert B\rvert$ |
+| $A \cup B$ | $\lvert A\rvert + \lvert B\rvert - \lvert A \cap B\rvert$ |
+| $E \times F$ | $\lvert E\rvert \times \lvert F\rvert$ |
+
+Ici, $a \le b$ sont des entiers, et $A \subset E$ pour le complémentaire.
+
+[IMAGE_1]
+
+1. **Partie** : si $A \subset E$ (fini), alors $|A| \le |E|$, et $|A| = |E| \iff A = E$.
+2. Pour $f : E \to F$ : injective $\Rightarrow$ $|E| \le |F|$ ; surjective $\Rightarrow$ $|E| \ge |F|$ ; bijective $\Rightarrow$ $|E| = |F|$.
+3. **Tiroirs** : si $|E| \gt |F|$, deux éléments de $E$ ont la même image.
+4. **Bergers** : si chaque élément de $F$ a exactement $k$ antécédents, alors $|E| = k\,|F|$.
+5. La formule du crible (trois ensembles ou plus) est hors programme : découper en morceaux disjoints.
+
+::: formule Même cardinal ($|E| = |F|$, finis)
+$$
+\begin{aligned}
+&f \text{ injective} \\
+\iff\ &f \text{ surjective} \\
+\iff\ &f \text{ bijective}
+\end{aligned}
+$$
+:::
+
+## II. Applications, listes, parties
+
+::: formule Avec $|E| = p$ et $|F| = n$
+- Applications de $E$ dans $F$ : $n^p$.
+- Injections de $E$ dans $F$ : $\dfrac{n!}{(n - p)!}$ si $p \le n$, $0$ sinon.
+- Bijections ($p = n$), permutations : $n!$.
+- Parties de $F$ : $2^n$.
+:::
+
+| Modèle | Ordre ? Répétitions ? | Nombre |
+|---|---|---|
+| $p$-listes | oui ; oui | $n^p$ |
+| listes d’éléments distincts | oui ; non | $\dfrac{n!}{(n - p)!}$ |
+| parties à $p$ éléments | non ; non | $\dbinom{n}{p}$ |
+
+[IMAGE_2]
+
+Tirages successifs avec remise : $p$-listes. Sans remise : $p$-listes d’éléments distincts. Simultanés : parties.
+
+## III. Formules combinatoires
+
+::: formule Coefficients binomiaux
+$$\binom{n}{p} = \frac{n!}{p!\,(n - p)!} = \binom{n}{n - p}$$
+$$\binom{n}{p} = \binom{n-1}{p-1} + \binom{n-1}{p}$$
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+:::
+
+1. **Pascal** : on fixe un élément $a$ ; une partie le contient ou non.
+2. **Binôme** : un terme du développement, c’est le choix des $k$ facteurs où l’on prend $a$.
+3. **Symétrie** : garder $p$ éléments, c’est écarter les $n - p$ autres.
+4. $\displaystyle\sum_{k=0}^{n} \binom{n}{k} = 2^n$ : les parties classées selon leur cardinal.
+
+[IMAGE_3]
+
+## IV. Méthodes
+
+::: methode Compter juste
+1. Identifier l’objet compté, puis : l’ordre compte-t-il ? les répétitions sont-elles possibles ?
+2. Des cas disjoints (« ou ») : additionner. Des étapes (« puis ») : multiplier.
+3. « Au moins un » : compter « aucun », puis soustraire du total.
+4. Chaque objet obtenu exactement $k$ fois : diviser par $k$.
+5. Une identité : compter un même ensemble de deux façons (double comptage).
+6. Entre ensembles finis de même cardinal, l’injectivité seule prouve la bijectivité.
+:::
+
+## V. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Compter $b - a$ entiers de $a$ à $b$ : il y en a $b - a + 1$.
+2. Écrire $|A \setminus B| = |A| - |B|$ alors que $B \not\subset A$.
+3. « Au moins un roman » compté en « un roman, puis deux livres quelconques » : un emprunt de deux romans est compté deux fois.
+4. Introduire un ordre qui n’existe pas (paires, équipes, diagonales) sans diviser ensuite.
+5. Additionner des cas qui se recouvrent.
+6. Conclure « injective donc bijective » sans vérifier $|E| = |F|$ (ou pour des ensembles infinis).
+:::
+
+::: remarque Réflexe
+Avant de calculer, je dis en une phrase ce que je compte et comment je le construis (« je choisis d’abord…, puis… »), puis je vérifie que chaque objet est obtenu une seule fois. Je contrôle sur un petit cas.
+:::

@@ -47,7 +47,7 @@ Pour tout réel $x$ :
 :::
 
 ::: exemple
-Pour $f(x) = \cos(2x)$ : $f(x + \pi) = \cos(2x + 2\pi) = \cos(2x) = f(x)$, donc $f$ est périodique de période $\pi$ ; et $f(-x) = \cos(-2x) = \cos(2x) = f(x)$, donc $f$ est paire. Il suffit de l’étudier sur $\left[0\,;\frac{\pi}{2}\right]$.
+Pour $f(x) = \cos(2x)$ : $f(x + \pi) = \cos(2x + 2\pi)$, soit $f(x + \pi) = f(x)$, donc $f$ est périodique de période $\pi$ ; et $f(-x) = \cos(-2x) = \cos(2x) = f(x)$, donc $f$ est paire. Il suffit de l’étudier sur $\left[0\,;\frac{\pi}{2}\right]$.
 :::
 
 ## III. Dérivées et variations
@@ -75,7 +75,7 @@ $$\lim_{x \to 0} \frac{\sin x}{x} = 1$$
 ::: exemple
 - $\big(\cos(3x - 1)\big)' = -3\sin(3x - 1)$.
 - Forme $uv$ : $(x\sin x)' = 1 \times \sin x + x \times \cos x$, donc $(x\sin x)' = \sin x + x\cos x$.
-- $\left(\sin^2 x\right)' = 2\sin x \times \sin'(x) = 2\sin x\cos x$ (forme $u^2$, de dérivée $2uu'$).
+- $\left(\sin^2 x\right)' = 2\sin x \times \sin'(x)$, soit $2\sin x\cos x$ (forme $u^2$, de dérivée $2uu'$).
 :::
 
 ::: propriete Variations sur $[-\pi\,;\pi]$
@@ -126,7 +126,7 @@ Sur un intervalle de longueur $2\pi$, une équation $\cos x = a$ avec $-1 \lt a 
 ## V. Étude d’une fonction trigonométrique
 
 ::: exemple Étude de $f(x) = \sin(2x)$
-- **Période et parité.** $f(x + \pi) = \sin(2x + 2\pi) = \sin(2x) = f(x)$ : $f$ est périodique de période $\pi$. De plus $f(-x) = \sin(-2x) = -f(x)$ : $f$ est impaire. On l’étudie sur $[0\,;\pi]$.
+- **Période et parité.** $f(x + \pi) = \sin(2x + 2\pi)$, soit $f(x + \pi) = f(x)$ : $f$ est périodique de période $\pi$. De plus $f(-x) = \sin(-2x) = -f(x)$ : $f$ est impaire. On l’étudie sur $[0\,;\pi]$.
 - **Dérivée.** $f'(x) = 2\cos(2x)$. Pour $x \in [0\,;\pi]$, on a $2x \in [0\,;2\pi]$, et $\cos(2x) \ge 0$ si et seulement si $2x \in \left[0\,;\frac{\pi}{2}\right] \cup \left[\frac{3\pi}{2}\,;2\pi\right]$, c’est-à-dire $x \in \left[0\,;\frac{\pi}{4}\right] \cup \left[\frac{3\pi}{4}\,;\pi\right]$.
 :::
 
@@ -146,10 +146,158 @@ $$-\frac{1}{x} \le \frac{\cos x}{x} \le \frac{1}{x}$$
 Comme $\lim\limits_{x \to +\infty} \frac{1}{x} = 0$, on obtient $\lim\limits_{x \to +\infty} \frac{\cos x}{x} = 0$.
 :::
 
+## VI. Les fonctions $x \mapsto \sin(ax + b)$ et $x \mapsto \cos(ax + b)$
+
+::: propriete Période
+Pour tous réels $a \neq 0$ et $b$, les fonctions $x \mapsto \sin(ax + b)$ et $x \mapsto \cos(ax + b)$ sont périodiques de période $T = \dfrac{2\pi}{|a|}$.
+:::
+
+::: demonstration
+Pour tout réel $x$ et pour $a \gt 0$ :
+
+$$
+\begin{aligned}
+\sin\big(a(x + T) + b\big) &= \sin(ax + b + aT) \\
+&= \sin(ax + b + 2\pi) \\
+&= \sin(ax + b)
+\end{aligned}
+$$
+
+car $aT = 2\pi$. Le cas $a \lt 0$ se traite de même avec $|a|$.
+:::
+
+[IMAGE_6]
+
+::: exemple
+- $x \mapsto \cos(3x)$ a pour période $\dfrac{2\pi}{3}$ : sa courbe fait trois oscillations complètes sur $[0\,;2\pi]$.
+- $x \mapsto \sin\left(\dfrac{x}{2}\right)$ a pour période $\dfrac{2\pi}{\frac{1}{2}} = 4\pi$ : la courbe est « étirée ».
+:::
+
+::: remarque Lien avec la physique
+Une tension alternative s’écrit $u(t) = U_m \cos(\omega t + \varphi)$ : c’est une fonction de la forme $\cos(at + b)$, de période $T = \dfrac{2\pi}{\omega}$. Sa dérivée est $u'(t) = -U_m\,\omega\,\sin(\omega t + \varphi)$.
+:::
+
+## VII. Démontrer une inégalité par l’étude d’une fonction
+
+::: methode
+Pour montrer que $A(x) \le B(x)$ sur un intervalle $I$, on étudie la fonction différence $d(x) = B(x) - A(x)$ : on calcule $d'(x)$, on en déduit les variations de $d$, puis on montre que $d(x) \ge 0$ sur $I$ (souvent à l’aide d’une valeur connue, comme $d(0) = 0$, et de la croissance de $d$).
+:::
+
+::: exemple Pour tout $x \ge 0$, $\sin x \le x$
+Soit $d(x) = x - \sin x$ sur $[0\,;+\infty[$. On a $d'(x) = 1 - \cos x$. Comme $\cos x \le 1$, $d'(x) \ge 0$ : $d$ est croissante sur $[0\,;+\infty[$. Or $d(0) = 0$, donc $d(x) \ge 0$ pour tout $x \ge 0$, c’est-à-dire $\sin x \le x$.
+:::
+
+[IMAGE_7]
+
+::: exemple Pour tout $x \ge 0$, $\cos x \ge 1 - \dfrac{x^2}{2}$
+Soit $g(x) = \cos x - 1 + \dfrac{x^2}{2}$ sur $[0\,;+\infty[$. On a $g'(x) = -\sin x + x = d(x)$, positive d’après l’exemple précédent : $g$ est croissante. Comme $g(0) = 0$, on obtient $g(x) \ge 0$, c’est-à-dire $\cos x \ge 1 - \dfrac{x^2}{2}$ pour tout $x \ge 0$.
+:::
+
+::: remarque
+On réutilise souvent un résultat déjà démontré : ici, le signe de $g'$ est donné par l’inégalité $\sin x \le x$. C’est une démarche fréquente dans les sujets de bac, où les questions s’enchaînent.
+:::
+
+## VIII. Équations trigonométriques : méthodes complètes
+
+::: methode Équation $\sin x = a$ ou $\cos x = a$ sur un intervalle
+1. Trouver une valeur remarquable $\alpha$ telle que $\sin \alpha = a$ (ou $\cos \alpha = a$).
+2. Écrire toutes les solutions : $x = \alpha + 2k\pi$ ou $x = \pi - \alpha + 2k\pi$ pour le sinus ; $x = \alpha + 2k\pi$ ou $x = -\alpha + 2k\pi$ pour le cosinus.
+3. Garder celles qui sont dans l’intervalle demandé (on peut s’aider du cercle).
+:::
+
+::: exemple Résoudre $\sin x = -\dfrac{\sqrt{3}}{2}$ sur $[0\,;2\pi[$
+On a $\sin\left(-\dfrac{\pi}{3}\right) = -\dfrac{\sqrt{3}}{2}$. Les solutions sur $\mathbb{R}$ sont $x = -\dfrac{\pi}{3} + 2k\pi$ ou $x = \pi + \dfrac{\pi}{3} + 2k\pi$. Dans $[0\,;2\pi[$ : $x = \dfrac{5\pi}{3}$ (avec $k = 1$) et $x = \dfrac{4\pi}{3}$ (avec $k = 0$).
+
+$$S = \left\{\frac{4\pi}{3}\,;\frac{5\pi}{3}\right\}$$
+:::
+
+::: methode Équation du second degré en $\cos x$ ou en $\sin x$
+On pose $X = \cos x$ (ou $X = \sin x$), avec $-1 \le X \le 1$ ; on résout l’équation du second degré en $X$, on ne garde que les solutions comprises entre $-1$ et $1$, puis on revient à $x$.
+:::
+
+::: exemple Résoudre $2\cos^2 x - \cos x - 1 = 0$ sur $[0\,;2\pi[$
+Avec $X = \cos x$ : $2X^2 - X - 1 = 0$, de discriminant $(-1)^2 - 4 \times 2 \times (-1) = 9$, d’où $X = 1$ ou $X = -\dfrac{1}{2}$.
+- $\cos x = 1$ donne $x = 0$ ;
+- $\cos x = -\dfrac{1}{2}$ donne $x = \dfrac{2\pi}{3}$ ou $x = \dfrac{4\pi}{3}$.
+
+$$S = \left\{0\,;\frac{2\pi}{3}\,;\frac{4\pi}{3}\right\}$$
+:::
+
+::: attention Ne pas perdre de solutions
+- Ne pas simplifier par $\sin x$ ou $\cos x$ sans précaution : dans $2\sin x\cos x = \sin x$, on factorise, $\sin x\,(2\cos x - 1) = 0$, sinon on perd les solutions où $\sin x = 0$.
+- Une solution $X$ de l’équation en $X$ qui n’est pas dans $[-1\,;1]$ ne donne aucune solution en $x$.
+:::
+
+::: exemple Résoudre $\sin x \gt \dfrac{1}{2}$ sur $[0\,;2\pi]$
+On a $\sin\dfrac{\pi}{6} = \sin\dfrac{5\pi}{6} = \dfrac{1}{2}$. Sur le cercle, la droite horizontale d’équation $y = \dfrac{1}{2}$ coupe le cercle en $M\left(\dfrac{\pi}{6}\right)$ et $M\left(\dfrac{5\pi}{6}\right)$ ; les points d’ordonnée strictement supérieure à $\dfrac{1}{2}$ sont ceux de l’arc situé au-dessus, entre ces deux points. Les bornes sont exclues, car l’inégalité est stricte. On peut contrôler ce résultat sur la courbe de la fonction sinus.
+
+$$S = \left]\frac{\pi}{6}\,;\frac{5\pi}{6}\right[$$
+:::
+
+## IX. Au bac
+
+::: methode Réflexes
+- Étude de fonction : période et parité, dérivée factorisée, tableau de signes sur l’intervalle réduit, extremums étendus à $\mathbb{R}$ par périodicité.
+- Limites : $\dfrac{\sin x}{x} \to 1$ en $0$ (taux d’accroissement) ; en $\pm\infty$, encadrer $\sin$ et $\cos$ entre $-1$ et $1$.
+- Vrai ou faux : « $x \mapsto \sin(x^2)$ est périodique » est faux (ses oscillations se resserrent) ; « $\cos$ est décroissante sur $[0\,;\pi]$ » est vrai, car $\cos'(x) = -\sin x \le 0$ sur cet intervalle.
+:::
+
+## X. Compléments utiles au bac
+
+### 1. Angles associés
+
+::: propriete
+Pour tout réel $x$, par symétrie sur le cercle trigonométrique :
+
+| angle | cosinus | sinus |
+|---|---|---|
+| $-x$ | $\cos x$ | $-\sin x$ |
+| $\pi - x$ | $-\cos x$ | $\sin x$ |
+| $\pi + x$ | $-\cos x$ | $-\sin x$ |
+| $\dfrac{\pi}{2} - x$ | $\sin x$ | $\cos x$ |
+:::
+
+::: exemple
+$\cos\left(\dfrac{5\pi}{6}\right) = \cos\left(\pi - \dfrac{\pi}{6}\right) = -\cos\dfrac{\pi}{6} = -\dfrac{\sqrt{3}}{2}$, et $\sin\left(\dfrac{5\pi}{6}\right) = \sin\dfrac{\pi}{6} = \dfrac{1}{2}$.
+
+Ces formules servent aussi à montrer une symétrie de courbe : si $f(\pi - x) = f(x)$ pour tout $x$, la droite d’équation $x = \dfrac{\pi}{2}$ est un axe de symétrie de la courbe de $f$.
+:::
+
+### 2. Primitives et intégrales
+
+::: propriete Primitives
+- Une primitive de $\cos$ est $\sin$ ; une primitive de $\sin$ est $-\cos$.
+- Pour $a \neq 0$ : une primitive de $x \mapsto \cos(ax + b)$ est $x \mapsto \dfrac{1}{a}\sin(ax + b)$, et une primitive de $x \mapsto \sin(ax + b)$ est $x \mapsto -\dfrac{1}{a}\cos(ax + b)$.
+:::
+
+::: exemple
+$$
+\begin{aligned}
+\int_0^{\pi} \sin x\,\mathrm{d}x &= \big[-\cos x\big]_0^{\pi} \\
+&= -\cos \pi + \cos 0 = 2
+\end{aligned}
+$$
+
+La fonction $\sin$ est positive sur $[0\,;\pi]$ : l’aire sous une « arche » de sinusoïde vaut exactement $2$ unités d’aire. En revanche, $\displaystyle\int_0^{2\pi} \sin x\,\mathrm{d}x = 0$ : sur une période, les parties positive et négative se compensent.
+:::
+
+### 3. Suites et fonctions trigonométriques
+
+::: methode
+- **Continuité** : si $(u_n)$ tend vers $\ell$, alors $\big(\cos(u_n)\big)$ tend vers $\cos \ell$. Par exemple, $\cos\left(\dfrac{1}{n}\right)$ tend vers $\cos 0 = 1$.
+- **Encadrement** : $(\sin n)$ n’a pas de limite, mais $-\dfrac{1}{n} \le \dfrac{\sin n}{n} \le \dfrac{1}{n}$, donc $\dfrac{\sin n}{n}$ tend vers $0$.
+- **Limite remarquable** : avec $X = \dfrac{1}{n}$, qui tend vers $0$, on a $n\sin\left(\dfrac{1}{n}\right) = \dfrac{\sin X}{X}$, qui tend vers $1$.
+:::
+
+::: attention
+Une suite comme $\left(\sin\dfrac{n\pi}{2}\right)$ prend indéfiniment les valeurs $0$, $1$, $0$, $-1$ : elle est périodique de période $4$ et **n’a pas de limite**. Une suite périodique non constante ne converge jamais.
+:::
+
 ::: retenir
 - $\sin' = \cos$, $\cos' = -\sin$ ; $\big(\cos(ax + b)\big)' = -a\sin(ax + b)$ ; $\lim\limits_{x \to 0} \frac{\sin x}{x} = 1$.
 - Avant d’étudier une fonction trigonométrique : période et parité, pour réduire l’intervalle d’étude.
 - Équations et inéquations : on lit les solutions sur le cercle (deux solutions par tour en général).
 - Limites en l’infini : encadrement par $-1$ et $1$, puis gendarmes ou comparaison.
+- $x \mapsto \cos(ax + b)$ et $x \mapsto \sin(ax + b)$ ont pour période $\frac{2\pi}{|a|}$ ; pour $x \ge 0$, $\sin x \le x$.
 - Fiche de synthèse dans l’onglet Fiches !
 :::

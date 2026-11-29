@@ -23,6 +23,7 @@
     { "nom": "normales", "alt": "Trois courbes en cloche de lois normales centrées en 0, d’écarts types 0,5, 1 et 2 : plus σ est grand, plus la courbe est étalée." },
     { "nom": "centree_reduite", "alt": "Densité de la loi normale centrée réduite : l’aire entre −1,96 et 1,96 vaut 0,95, et chacune des deux queues vaut 0,025." }
   ],
+  "liees": ["bac/sujet-bac-maths-corrige"],
   "chapitresLies": [
     "premiere/variables-aleatoires-reelles",
     "terminale/schema-de-bernoulli-et-loi-binomiale",

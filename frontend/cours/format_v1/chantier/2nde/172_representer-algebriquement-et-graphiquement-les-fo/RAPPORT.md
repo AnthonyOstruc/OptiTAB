@@ -58,3 +58,15 @@ Captures téléphone regardées : cours (4 vues), fiche, exercices 2039, 2042, 2
 
 ### Remarque pour l'orchestrateur
 - Ré-exporter `meta.json` (Id 3748 et 3749 absents) avant l'import.
+
+## Reprise des schémas — 17/11 15 h 38
+1 schéma au cours (partie V) : la parabole sous l'axe entre −1 et 3 confirme le tableau de signes. Partie I : son exemple est illustré par la figure du II
+
+## Passe finale — 18/11 11 h 17
+Tous les calculs refaits (images, appartenance, parité, lectures graphiques, tableaux de signes, inéquations) : aucun résultat faux. 2 erreurs fréquentes (2036, 2044), 3 étapes ajoutées (2042 Q3 et Q5, 2043 Q5). Figure 2040 Q2 : graduations ±1 collées à la courbe de x³ − x, déplacées. 39 figures relues.
+
+## 26/11 — Programme de Seconde 2026 (14 h 28 → 14 h 45)
+- Cours (14 100 car.) : « Ensemble de définition » (définition, méthode, exemples, valeur interdite vue sur la courbe, domaine d’étude imposé par la situation) ; « Tracer la courbe d’une fonction » ; « Résoudre avec un outil numérique » (balayage Python exécuté et vérifié) ; parité passée en « Pour aller plus loin » (hors programme depuis 2026, rien supprimé) ; nouvelles parties « VI. Équations et inéquations quotients », « VII. Modéliser une situation par une fonction », « VIII. Méthodes et erreurs fréquentes ». 1 figure (cours_valeur_interdite). Fiche : ensemble de définition, équation quotient, 5 erreurs classiques.
+- 12 exercices existants : une erreur fréquente à chaque question (51 ajoutées, 2 réécrites, 2 déplacées), « À retenir » partout, 3 étapes manquantes ajoutées ; 2040 et 2041 titrés « Approfondissement » (parité) ; 5 tableaux transposés (téléphone).
+- 4 nouveaux : 7188 (ensembles de définition, équations quotients, piège de la valeur interdite, schéma de la droite trouée), 7189 (QCM d’automatismes sur une courbe), 7190 (problème : hauteur d’une balle, domaine d’étude, résolution graphique et par tableau de signes), 7191 (DS).
+- verif_graphes.py (ancien verif_172) + verif_ajouts_20261126.py (54 contrôles) ; verif_172 2 313 contrôles ; pédagogie conforme ; MathJax 1 828 formules 0 erreur ; aperçu téléphone propre ; base relue.

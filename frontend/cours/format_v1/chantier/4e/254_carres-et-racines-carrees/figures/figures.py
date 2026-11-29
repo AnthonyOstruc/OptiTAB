@@ -545,3 +545,56 @@ def pizzas():
 
 
 FIGURES["ex2578_enonce"] = pizzas()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+def deux_solutions():
+    U = .42
+    L = [axe(-8.6 * U, 8.7 * U)]
+    for k in range(-8, 9):
+        L.append(grad(k * U, texte=("$%d$" % k) if k in (-7, 0, 7) else None))
+    for v in (-7, 7):
+        L.append(r"\fill[otGreenDark] (%s,0) circle (2.6pt);" % f(v * U))
+    L.append(r"\draw[cote] (%s,.45) -- (0,.45);" % f(-7 * U))
+    L.append(r"\draw[cote] (0,.45) -- (%s,.45);" % f(7 * U))
+    L.append(r"\node[anchor=south,text=otInk] at (%s,.52) {distance $7$};" % f(-3.5 * U))
+    L.append(r"\node[anchor=south,text=otInk] at (%s,.52) {distance $7$};" % f(3.5 * U))
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (0,-.6) {$(-7)^2 = 49$ et $7^2 = 49$ :\\l'équation $x^2 = 49$ a deux solutions, $-7$ et $7$};")
+    return tikz(L)
+
+
+def chemin_345():
+    u = .62
+    A, B, C = (0, 0), (4 * u, 0), (0, 3 * u)
+    L = [r"\fill[otSky] (0,0) -- (%s,0) -- (0,%s) -- cycle;" % (f(4 * u), f(3 * u)),
+         r"\draw[otOrange!85!black,line width=1.6pt] (0,%s) -- (0,0) -- (%s,0);" % (f(3 * u), f(4 * u)),
+         r"\draw[otGreenDark,line width=1.6pt] (0,%s) -- (%s,0);" % (f(3 * u), f(4 * u)),
+         r"\draw[otNavy,line width=.6pt] (.22,0) -- (.22,.22) -- (0,.22);",
+         r"\node[anchor=east,text=otOrange!85!black] at (-.1,%s) {$3$};" % f(1.5 * u),
+         r"\node[anchor=north,text=otOrange!85!black] at (%s,-.1) {$4$};" % f(2 * u),
+         r"\node[anchor=south west,text=otGreenDark] at (%s,%s) {$5$};" % (f(2 * u + .05), f(1.5 * u + .05)),
+         r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {\textcolor{otOrange!85!black}{par les deux côtés : $3 + 4 = 7$}\\[3pt]\textcolor{otGreenDark}{tout droit : $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$}\\[3pt]le raccourci est plus court : $5 \neq 7$};" % (f(4 * u + .5), f(1.5 * u))]
+    return tikz(L)
+
+
+def carre_somme():
+    u = .36
+    L = []
+    for (a, b), (c, d), col in (((0, 0), (3, 3), "otOrange!35"), ((3, 3), (7, 7), "otNavy!22"),
+                                ((3, 0), (7, 3), "otGreen!30"), ((0, 3), (3, 7), "otGreen!30")):
+        L.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (col, f(a * u), f(b * u), f(c * u), f(d * u)))
+    L.append(r"\draw[otNavy!35,line width=.35pt,step=%s] (0,0) grid (%s,%s);" % (f(u), f(7 * u), f(7 * u)))
+    L.append(r"\draw[otNavy,line width=.9pt] (0,0) rectangle (%s,%s);" % (f(7 * u), f(7 * u)))
+    L.append(r"\draw[otNavy,line width=.9pt] (%s,0) -- (%s,%s) (0,%s) -- (%s,%s);" % (f(3 * u), f(3 * u), f(7 * u), f(3 * u), f(7 * u), f(3 * u)))
+    L.append(r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(3 * u))
+    L.append(r"\node[anchor=north,text=otInk] at (%s,-.38) {$3$};" % f(1.5 * u))
+    L.append(r"\draw[cote] (%s,-.3) -- (%s,-.3);" % (f(3 * u), f(7 * u)))
+    L.append(r"\node[anchor=north,text=otInk] at (%s,-.38) {$4$};" % f(5 * u))
+    L.append(r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {$B = (3 + 4)^2 = 7^2 = 49$ carreaux\\[3pt]\textcolor{otOrange!85!black}{$3^2 = 9$} et \textcolor{otNavy}{$4^2 = 16$} : $A = 25$ seulement\\[3pt]\textcolor{otGreenDark}{il manque les deux rectangles $3 \times 4$ :}\\\textcolor{otGreenDark}{$49 = 25 + 2 \times 12$}};" % (f(7 * u + .4), f(3.5 * u)))
+    return tikz(L)
+
+
+FIGURES["cours_deux_solutions"] = deux_solutions()
+FIGURES["ex2562_q3_corrige"] = chemin_345()
+FIGURES["ex2564_q1_corrige"] = carre_somme()

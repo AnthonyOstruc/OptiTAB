@@ -1,0 +1,612 @@
+=== Problème - Le sonar du bateau de pêche
+Id: nouveau-9
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un bateau de pêche est équipé d’un sonar qui émet des ultrasons vers le fond. L’écran affiche deux échos : l’un, sur un banc de poissons, revient $0{,}040$ s après l’émission ; l’autre, sur le fond de la mer, revient $0{,}12$ s après l’émission. La vitesse du son vaut $1\,500$ m/s dans l’eau de mer.
+
+[IMAGE_1]
+
+1. Pourquoi utilise-t-on la vitesse de $1\,500$ m/s et non $340$ m/s ?
+2. Calculer la profondeur du banc de poissons.
+3. Calculer la profondeur du fond.
+4. Un pêcheur a fait le calcul avec $340$ m/s. Quelle profondeur a-t-il trouvée pour le fond ? Quelle erreur a-t-il commise ?
+5. Plus loin, le fond est à $120$ m. Au bout de combien de temps l’écho reviendra-t-il ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le bon milieu
+
+::: methode
+La vitesse du son dépend du milieu de propagation.
+:::
+
+::: etape Le milieu
+Les ultrasons du sonar se propagent dans l’eau de mer, pas dans l’air.
+:::
+
+::: etape Remarque
+Le capteur du sonar est fixé sous la coque, directement au contact de l’eau.
+:::
+
+::: etape La vitesse
+Dans l’eau, le son va environ $1\,500$ m/s, plus de quatre fois plus vite que dans l’air ($340$ m/s).
+:::
+
+::: resultat
+Les ultrasons se propagent dans l’eau, où leur vitesse est d’environ $1\,500$ m/s.
+:::
+
+::: attention Erreur fréquente
+Prendre toujours $340$ m/s : cette valeur ne vaut que pour l’air.
+:::
+
+## Question 2 : Le banc de poissons
+
+::: methode
+On applique $d = \dfrac{v \times t}{2}$ (aller-retour).
+:::
+
+::: etape Le calcul
+$$d = \dfrac{1\,500 \times 0{,}040}{2}$$
+:::
+
+::: etape Le résultat
+$$d = \dfrac{60}{2} = 30 \text{ m}$$
+:::
+
+::: resultat
+Le banc de poissons est à $30$ m de profondeur.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par $2$ et annoncer $60$ m : les poissons seraient alors placés deux fois trop profond.
+:::
+
+## Question 3 : Le fond
+
+::: methode
+Même relation avec $t = 0{,}12$ s.
+:::
+
+::: etape Le calcul
+$$d = \dfrac{1\,500 \times 0{,}12}{2} = 90 \text{ m}$$
+:::
+
+[IMAGE_2]
+
+::: etape Cohérence
+$90$ m $> 30$ m : le fond est bien sous le banc de poissons, et son écho revient plus tard.
+:::
+
+::: resultat
+Le fond est à $90$ m de profondeur.
+:::
+
+::: attention Erreur fréquente
+Penser que l’écho du fond arrive en premier parce qu’il est plus fort : l’ordre d’arrivée dépend de la distance.
+:::
+
+## Question 4 : L’erreur du pêcheur
+
+::: methode
+On refait le calcul avec la mauvaise vitesse et on compare.
+:::
+
+::: etape Le calcul faux
+$$d = \dfrac{340 \times 0{,}12}{2} \approx 20{,}4 \text{ m}$$
+:::
+
+::: etape Le diagnostic
+Il a utilisé la vitesse du son dans l’air : il trouve un fond environ $4{,}4$ fois trop proche.
+:::
+
+::: resultat
+Il trouve environ $20$ m au lieu de $90$ m, car il a pris la vitesse du son dans l’air.
+:::
+
+::: attention Erreur fréquente
+Ne pas vérifier la vraisemblance : un fond à $20$ m sous un banc de poissons à $30$ m serait impossible.
+:::
+
+## Question 5 : Un fond à 120 m
+
+::: methode
+On isole la durée : $t = \dfrac{2 \times d}{v}$.
+:::
+
+::: etape Le calcul
+$$t = \dfrac{2 \times 120}{1\,500} = 0{,}16 \text{ s}$$
+:::
+
+::: etape Vérification
+$\dfrac{1\,500 \times 0{,}16}{2} = 120$ m : on retrouve la profondeur.
+:::
+
+::: resultat
+L’écho reviendra au bout de $0{,}16$ s.
+:::
+
+::: attention Erreur fréquente
+Calculer $\dfrac{120}{1\,500}$ sans le facteur $2$ : on obtiendrait la durée d’un seul trajet, $0{,}08$ s.
+:::
+
+::: retenir
+- Dans l’eau : $v \approx 1\,500$ m/s.
+- Écho : $d = \dfrac{v \times t}{2}$ et $t = \dfrac{2 \times d}{v}$.
+- Vérifier la cohérence des résultats (ordre des échos, profondeurs).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les ultrasons se propagent dans l’eau, où leur vitesse est d’environ $1\,500$ m/s.
+2. Le banc de poissons est à $30$ m de profondeur.
+3. Le fond est à $90$ m de profondeur.
+4. Il trouve environ $20$ m au lieu de $90$ m, car il a pris la vitesse du son dans l’air.
+5. L’écho reviendra au bout de $0{,}16$ s.
+
+===
+
+=== Problème - L’écholocation du dauphin
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un dauphin chasse en émettant des « clics » de fréquence $100$ kHz. Il repère un poisson grâce à l’écho de ses clics, reçu $20$ ms après l’émission. La vitesse du son dans l’eau vaut $1\,500$ m/s.
+
+[IMAGE_1]
+
+1. À quel domaine de fréquences appartiennent les clics du dauphin ? Un plongeur peut-il les entendre ?
+2. Calculer la période des clics, en microsecondes.
+3. Calculer la distance entre le dauphin et le poisson.
+4. Le poisson s’éloigne et se trouve maintenant à $30$ m. Au bout de combien de temps le dauphin reçoit-il l’écho ?
+5. Citer un appareil inventé par l’homme qui utilise le même principe que le dauphin, et expliquer ce qu’il mesure.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le domaine de fréquences
+
+::: methode
+On convertit la fréquence en hertz et on la compare à $20\,000$ Hz.
+:::
+
+::: etape La conversion
+$100$ kHz $= 100\,000$ Hz.
+:::
+
+::: etape Ordre de grandeur
+C’est cinq fois la limite supérieure des sons audibles par l’homme.
+:::
+
+::: etape La comparaison
+$100\,000$ Hz $> 20\,000$ Hz : ce sont des ultrasons.
+:::
+
+::: resultat
+Les clics sont des ultrasons : un plongeur ne peut pas les entendre.
+:::
+
+::: attention Erreur fréquente
+Penser que le plongeur ne les entend pas parce qu’il est sous l’eau : le son se propage très bien dans l’eau, c’est la fréquence qui est trop élevée pour l’oreille humaine.
+:::
+
+## Question 2 : La période
+
+::: methode
+$T = \dfrac{1}{f}$, avec $f$ en hertz.
+:::
+
+::: etape Le calcul
+$$T = \dfrac{1}{100\,000} = 0{,}000\,01 \text{ s}$$
+:::
+
+::: etape En microsecondes
+$0{,}000\,01$ s $= 10$ µs.
+:::
+
+::: resultat
+$T = 10$ µs.
+:::
+
+::: attention Erreur fréquente
+Diviser $1$ par $100$ en oubliant les kilohertz : la période serait $1\,000$ fois trop grande.
+:::
+
+## Question 3 : La distance du poisson
+
+::: methode
+On applique $d = \dfrac{v \times t}{2}$, avec $t$ en secondes.
+:::
+
+::: etape La conversion
+$20$ ms $= 0{,}020$ s.
+:::
+
+::: etape Le calcul
+$$d = \dfrac{1\,500 \times 0{,}020}{2} = 15 \text{ m}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le poisson est à $15$ m du dauphin.
+:::
+
+::: attention Erreur fréquente
+Garder $20$ (en ms) dans le calcul : on trouverait $15\,000$ m, une distance absurde.
+:::
+
+## Question 4 : Le poisson à 30 m
+
+::: methode
+On isole la durée : $t = \dfrac{2 \times d}{v}$.
+:::
+
+::: etape Le calcul
+$$t = \dfrac{2 \times 30}{1\,500} = 0{,}040 \text{ s}$$
+:::
+
+::: etape Interprétation
+$40$ ms : la distance a doublé, la durée de l’écho aussi.
+:::
+
+::: resultat
+L’écho revient au bout de $0{,}040$ s, soit $40$ ms.
+:::
+
+::: attention Erreur fréquente
+Penser que la durée ne change pas : plus l’obstacle est loin, plus l’écho met de temps à revenir.
+:::
+
+## Question 5 : Une invention humaine
+
+::: methode
+On cherche un appareil qui émet des ultrasons et exploite leur écho.
+:::
+
+::: etape Le sonar
+Le sonar d’un bateau émet des ultrasons vers le fond et mesure la durée de l’écho pour calculer la profondeur.
+:::
+
+::: etape D’autres exemples
+L’échographie médicale et le radar de recul d’une voiture utilisent le même principe.
+:::
+
+::: resultat
+Le sonar : il mesure la durée de l’écho des ultrasons et en déduit la distance du fond ou d’un banc de poissons.
+:::
+
+::: attention Erreur fréquente
+Citer le radar des gendarmes : il utilise des ondes électromagnétiques, pas des ultrasons.
+:::
+
+::: retenir
+- Ultrasons : fréquence supérieure à $20$ kHz.
+- Écholocation : $d = \dfrac{v \times t}{2}$ avec $v = 1\,500$ m/s dans l’eau.
+- La durée de l’écho est proportionnelle à la distance.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les clics sont des ultrasons : un plongeur ne peut pas les entendre.
+2. $T = 10$ µs.
+3. Le poisson est à $15$ m du dauphin.
+4. L’écho revient au bout de $0{,}040$ s, soit $40$ ms.
+5. Le sonar : il mesure la durée de l’écho des ultrasons et en déduit la distance du fond ou d’un banc de poissons.
+
+===
+
+=== Type brevet - Le concert en plein air
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un concert est donné en plein air. Une spectatrice se trouve à $170$ m de la scène ; elle regarde les musiciens sur un écran géant installé sur la scène.
+
+Document 1 : la scène, l’écran géant et la spectatrice.
+
+[IMAGE_1]
+
+Document 2 : la note la plus grave de la guitare basse a une fréquence de $41$ Hz ; les cymbales produisent des sons jusqu’à $16$ kHz. Près de la scène, le niveau sonore atteint $105$ dB. Les enceintes ont une puissance totale de $10$ kW et fonctionnent pendant les $3$ h du concert.
+
+Données : vitesse du son dans l’air $340$ m/s ; la lumière se propage quasi instantanément. Rappel : $E = P \times t$.
+
+1. Comment les enceintes produisent-elles le son ?
+2. Montrer que la spectatrice entend le son $0{,}5$ s après avoir vu l’image correspondante sur l’écran.
+3. Les sons de la basse et des cymbales sont-ils audibles ? Lequel est le plus aigu ?
+4. Près de la scène, le niveau sonore est-il dangereux ? Choisir la bonne proposition : (a) non, car il est inférieur à $120$ dB ; (b) oui, car il dépasse $85$ dB ; (c) non, car il dépend seulement de la fréquence.
+5. Calculer l’énergie électrique consommée par les enceintes pendant le concert, en kWh.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La production du son
+
+::: methode
+Un son est produit par un objet qui vibre.
+:::
+
+::: etape Le haut-parleur
+Dans chaque enceinte, la membrane du haut-parleur vibre, commandée par un signal électrique.
+:::
+
+::: etape La propagation
+Cette vibration se transmet à l’air, qui transporte le son jusqu’aux spectateurs.
+:::
+
+::: etape Remarque
+Plus la membrane vibre avec une grande amplitude, plus le son est fort.
+:::
+
+::: resultat
+La membrane des haut-parleurs vibre et met en vibration l’air qui l’entoure.
+:::
+
+::: attention Erreur fréquente
+Dire que le son « sort du câble » : le câble transporte un signal électrique, c’est la membrane qui produit le son.
+:::
+
+## Question 2 : Le décalage entre l’image et le son
+
+::: methode
+La lumière de l’écran arrive instantanément ; on calcule la durée du trajet du son avec $t = \dfrac{d}{v}$.
+:::
+
+::: etape Le calcul
+$$t = \dfrac{170}{340} = 0{,}5 \text{ s}$$
+:::
+
+[IMAGE_2]
+
+::: etape Conclusion
+L’image arrive tout de suite, le son $0{,}5$ s plus tard : ce qu’il fallait montrer.
+:::
+
+::: resultat
+$t = 170 \div 340 = 0{,}5$ s : le son arrive $0{,}5$ s après l’image.
+:::
+
+::: attention Erreur fréquente
+Diviser par $2$ comme pour un écho : ici, le son fait un seul trajet, de la scène à la spectatrice.
+:::
+
+## Question 3 : Basse et cymbales
+
+::: methode
+On compare les fréquences aux limites $20$ Hz et $20$ kHz, puis entre elles.
+:::
+
+::: etape Audibles ?
+$20$ Hz $< 41$ Hz et $16$ kHz $< 20$ kHz : les deux sons sont audibles.
+:::
+
+::: etape Le plus aigu
+$16$ kHz $= 16\,000$ Hz $> 41$ Hz : les cymbales sont bien plus aiguës.
+:::
+
+::: resultat
+Les deux sons sont audibles ; les cymbales ($16$ kHz) sont plus aiguës que la basse ($41$ Hz).
+:::
+
+::: attention Erreur fréquente
+Comparer $16$ et $41$ sans convertir les kilohertz : $16$ kHz vaut $16\,000$ Hz.
+:::
+
+## Question 4 : Le niveau sonore
+
+::: methode
+On compare le niveau au seuil de danger, puis on examine chaque proposition.
+:::
+
+::: etape La comparaison
+$105$ dB $> 85$ dB : le niveau est dangereux en cas d’exposition prolongée.
+:::
+
+::: etape Les propositions
+(a) est fausse : le danger commence bien avant le seuil de douleur. (c) est fausse : le danger dépend du niveau sonore, pas de la fréquence.
+:::
+
+::: resultat
+La bonne proposition est (b) : $105$ dB dépasse le seuil de danger de $85$ dB.
+:::
+
+::: attention Erreur fréquente
+Confondre seuil de danger ($85$ dB) et seuil de douleur ($120$ dB) : on peut s’abîmer l’oreille sans avoir mal.
+:::
+
+## Question 5 : L’énergie des enceintes
+
+::: methode
+On applique $E = P \times t$ avec $P$ en kW et $t$ en h.
+:::
+
+::: etape Le calcul
+$$E = 10 \times 3 = 30 \text{ kWh}$$
+:::
+
+::: etape Ordre de grandeur
+C’est à peu près la consommation d’électricité d’un foyer pendant deux à trois jours.
+:::
+
+::: resultat
+Les enceintes consomment $30$ kWh pendant le concert.
+:::
+
+::: attention Erreur fréquente
+Multiplier $10\,000$ W par $3$ h et écrire « $30\,000$ kWh » : avec des watts et des heures, on obtient des Wh.
+:::
+
+::: retenir
+- Le son naît de la vibration de la membrane du haut-parleur.
+- Un seul trajet : $t = \dfrac{d}{v}$ ; la lumière est quasi instantanée.
+- Danger dès $85$ dB ; $E = P \times t$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. La membrane des haut-parleurs vibre et met en vibration l’air qui l’entoure.
+2. $t = 170 \div 340 = 0{,}5$ s : le son arrive $0{,}5$ s après l’image.
+3. Les deux sons sont audibles ; les cymbales ($16$ kHz) sont plus aiguës que la basse ($41$ Hz).
+4. La bonne proposition est (b) : $105$ dB dépasse le seuil de danger de $85$ dB.
+5. Les enceintes consomment $30$ kWh pendant le concert.
+
+===
+
+=== Type brevet - Le chant de la baleine
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Les baleines bleues émettent des chants très graves, qui portent à des dizaines de kilomètres sous l’eau. Des scientifiques enregistrent ces chants avec un hydrophone, un microphone immergé.
+
+Document 1 : une baleine bleue et l’hydrophone d’un bateau scientifique.
+
+[IMAGE_1]
+
+Document 2 : le chant étudié a une fréquence de $20$ Hz. Il est reçu par l’hydrophone $20$ s après avoir été émis. Une baleine bleue adulte a une masse d’environ $150$ tonnes.
+
+Données : vitesse du son $1\,500$ m/s dans l’eau, $340$ m/s dans l’air ; $g = 9{,}8$ N/kg. Rappel : $d = v \times t$ ; $P = m \times g$.
+
+1. Le chant de la baleine est-il un infrason, un son audible ou un ultrason ? Est-il grave ou aigu ?
+2. Calculer la période de ce chant.
+3. Montrer que la baleine se trouve à $30$ km de l’hydrophone.
+4. Combien de temps le même son mettrait-il pour parcourir $30$ km dans l’air ? Pourquoi les baleines communiquent-elles efficacement sous l’eau ?
+5. Calculer le poids d’une baleine bleue adulte. Donner le résultat en écriture scientifique.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le domaine de fréquences
+
+::: methode
+On compare la fréquence aux limites des sons audibles ($20$ Hz et $20$ kHz).
+:::
+
+::: etape La comparaison
+$20$ Hz est exactement la limite basse des sons audibles : le chant est à la frontière entre infrasons et sons audibles.
+:::
+
+::: etape La hauteur
+Une fréquence aussi petite correspond à un son très grave.
+:::
+
+::: resultat
+Le chant est à la limite des sons audibles et des infrasons ; c’est un son très grave.
+:::
+
+::: attention Erreur fréquente
+Le classer parmi les ultrasons parce qu’il « porte loin » : la portée ne dépend pas que de la fréquence, et $20$ Hz est une fréquence très basse.
+:::
+
+## Question 2 : La période
+
+::: methode
+$T = \dfrac{1}{f}$ avec $f$ en hertz.
+:::
+
+::: etape Le calcul
+$$T = \dfrac{1}{20} = 0{,}05 \text{ s}$$
+:::
+
+::: etape En millisecondes
+$0{,}05$ s $= 50$ ms : la vibration est lente, ce qui donne un son très grave.
+:::
+
+::: resultat
+$T = 0{,}05$ s, soit $50$ ms.
+:::
+
+::: attention Erreur fréquente
+Calculer $20 \times 1$ : la période est l’inverse de la fréquence.
+:::
+
+## Question 3 : La distance de la baleine
+
+::: methode
+On applique $d = v \times t$ avec la vitesse du son dans l’eau (un seul trajet).
+:::
+
+::: etape Le calcul
+$$d = 1\,500 \times 20 = 30\,000 \text{ m}$$
+:::
+
+[IMAGE_2]
+
+::: etape En kilomètres
+$30\,000$ m $= 30$ km, ce qu’il fallait montrer.
+:::
+
+::: resultat
+$d = 1\,500 \times 20 = 30\,000$ m $= 30$ km.
+:::
+
+::: attention Erreur fréquente
+Diviser par $2$ : le chant va de la baleine à l’hydrophone, il ne s’agit pas d’un écho.
+:::
+
+## Question 4 : Dans l’air
+
+::: methode
+On calcule $t = \dfrac{d}{v}$ avec la vitesse du son dans l’air, puis on compare.
+:::
+
+::: etape Le calcul
+$$t = \dfrac{30\,000}{340} \approx 88 \text{ s}$$
+:::
+
+::: etape La comparaison
+Dans l’eau, $20$ s seulement : le son y va plus de quatre fois plus vite et s’y atténue peu, ce qui permet aux baleines de communiquer de très loin.
+:::
+
+::: resultat
+Environ $88$ s dans l’air contre $20$ s dans l’eau : le son se propage bien plus vite (et loin) dans l’eau.
+:::
+
+::: attention Erreur fréquente
+Penser que le son ne se propage pas dans l’eau : il s’y propage même mieux et plus vite que dans l’air.
+:::
+
+## Question 5 : Le poids de la baleine
+
+::: methode
+On convertit la masse en kilogrammes, puis on applique $P = m \times g$.
+:::
+
+::: etape La conversion
+$150$ t $= 150\,000$ kg.
+:::
+
+::: etape Ordre de grandeur
+C’est la masse d’environ $25$ éléphants d’Afrique : la baleine bleue est le plus gros animal connu.
+:::
+
+::: etape Le calcul
+$$P = 150\,000 \times 9{,}8 = 1\,470\,000 \text{ N}$$
+soit $1{,}47 \times 10^{6}$ N.
+:::
+
+::: resultat
+$P \approx 1{,}47 \times 10^{6}$ N.
+:::
+
+::: attention Erreur fréquente
+Laisser la masse en tonnes : on trouverait $1\,470$ N, mille fois trop peu.
+:::
+
+::: retenir
+- $T = \dfrac{1}{f}$ ; une petite fréquence donne un son grave.
+- Un seul trajet : $d = v \times t$ ; dans l’eau, $v \approx 1\,500$ m/s.
+- Poids : $P = m \times g$, avec $m$ en kg.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Le chant est à la limite des sons audibles et des infrasons ; c’est un son très grave.
+2. $T = 0{,}05$ s, soit $50$ ms.
+3. $d = 1\,500 \times 20 = 30\,000$ m $= 30$ km.
+4. Environ $88$ s dans l’air contre $20$ s dans l’eau : le son se propage bien plus vite (et loin) dans l’eau.
+5. $P \approx 1{,}47 \times 10^{6}$ N.
+
+===

@@ -1,4 +1,181 @@
-=== Découverte - Primitives - Calculs de Base
+=== Découverte - Linéarité et primitives usuelles
+Id: 1222
+Difficulté: easy
+
+Énoncé: <!-- optitab:1 -->
+Utiliser la linéarité pour déterminer la primitive $F$ de $f$ qui vérifie la condition indiquée.
+
+1. $f(x) = 2x^3 - 5x + 4$ sur $\mathbb{R}$, avec $F(0) = 1$
+2. $f(x) = x^2 + 3x + 1$ sur $\mathbb{R}$, avec $F(0) = 2$
+3. $f(x) = 6e^x - 3$ sur $\mathbb{R}$, avec $F(0) = 0$
+4. $f(x) = 4\cos x - 2\sin x$ sur $\mathbb{R}$, avec $F(0) = 1$
+5. $f(x) = \sqrt{x} + \dfrac{1}{\sqrt{x}}$ sur $]0\,;+\infty[$, avec $F(1) = 3$ (on pourra dériver la fonction $x \mapsto x\sqrt{x}$)
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $f(x) = 2x^3 - 5x + 4$, avec $F(0) = 1$
+
+::: methode
+Linéarité : une primitive de $af + bg$ est $aF + bG$ ; on primitive terme à terme.
+:::
+
+::: etape Primitive terme à terme
+- $2x^3$ a pour primitive $2 \times \dfrac{x^4}{4} = \dfrac{x^4}{2}$ ;
+- $-5x$ a pour primitive $-5 \times \dfrac{x^2}{2} = -\dfrac{5x^2}{2}$ ;
+- $4$ a pour primitive $4x$.
+
+Les primitives de $f$ sont les fonctions $F(x) = \dfrac{x^4}{2} - \dfrac{5x^2}{2} + 4x + C$, avec $C \in \mathbb{R}$.
+:::
+
+::: etape Calcul de la constante
+$F(0) = 0 - 0 + 0 + C = C$, donc $F(0) = 1 \iff C = 1$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{4x^3}{2} - \dfrac{10x}{2} + 4 = 2x^3 - 5x + 4 = f(x)$.
+:::
+
+::: resultat
+$$F(x) = \frac{x^4}{2} - \frac{5x^2}{2} + 4x + 1$$
+:::
+
+## Question 2 : $f(x) = x^2 + 3x + 1$, avec $F(0) = 2$
+
+::: methode
+Linéarité et primitives des puissances de $x$.
+:::
+
+::: etape Primitive terme à terme
+- $x^2$ a pour primitive $\dfrac{x^3}{3}$ ;
+- $3x$ a pour primitive $3 \times \dfrac{x^2}{2} = \dfrac{3x^2}{2}$ ;
+- $1$ a pour primitive $x$.
+
+Les primitives de $f$ sont les fonctions $F(x) = \dfrac{x^3}{3} + \dfrac{3x^2}{2} + x + C$, avec $C \in \mathbb{R}$.
+:::
+
+::: etape Calcul de la constante
+$F(0) = C$, donc $F(0) = 2 \iff C = 2$.
+:::
+
+::: point Vérification
+$F'(x) = x^2 + 3x + 1 = f(x)$.
+:::
+
+::: resultat
+$$F(x) = \frac{x^3}{3} + \frac{3x^2}{2} + x + 2$$
+:::
+
+## Question 3 : $f(x) = 6e^x - 3$, avec $F(0) = 0$
+
+::: methode
+Linéarité, avec $e^x \to e^x$ et $1 \to x$.
+:::
+
+::: etape Primitive terme à terme
+- $6e^x$ a pour primitive $6e^x$ ;
+- $-3$ a pour primitive $-3x$.
+
+Les primitives de $f$ sont les fonctions $F(x) = 6e^x - 3x + C$, avec $C \in \mathbb{R}$.
+:::
+
+::: etape Calcul de la constante
+$$
+\begin{aligned}
+F(0) = 0 &\iff 6e^0 - 3 \times 0 + C = 0 \\
+&\iff 6 + C = 0 \\
+&\iff C = -6
+\end{aligned}
+$$
+:::
+
+::: attention
+$e^0 = 1$ : le terme $6e^0$ vaut $6$, et non $0$.
+:::
+
+::: resultat
+$$F(x) = 6e^x - 3x - 6$$
+:::
+
+## Question 4 : $f(x) = 4\cos x - 2\sin x$, avec $F(0) = 1$
+
+::: methode
+Linéarité, avec $\cos x \to \sin x$ et $\sin x \to -\cos x$.
+:::
+
+::: etape Primitive terme à terme
+- $4\cos x$ a pour primitive $4\sin x$ ;
+- $-2\sin x$ a pour primitive $-2 \times (-\cos x) = 2\cos x$.
+
+Les primitives de $f$ sont les fonctions $F(x) = 4\sin x + 2\cos x + C$, avec $C \in \mathbb{R}$.
+:::
+
+::: etape Calcul de la constante
+$$
+\begin{aligned}
+F(0) = 1 &\iff 4\sin 0 + 2\cos 0 + C = 1 \\
+&\iff 0 + 2 + C = 1 \\
+&\iff C = -1
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$F'(x) = 4\cos x - 2\sin x = f(x)$ et $F(0) = 2 - 1 = 1$.
+:::
+
+::: resultat
+$$F(x) = 4\sin x + 2\cos x - 1$$
+:::
+
+## Question 5 : $f(x) = \sqrt{x} + \dfrac{1}{\sqrt{x}}$ sur $]0\,;+\infty[$, avec $F(1) = 3$
+
+::: methode
+On obtient une primitive de $\sqrt{x}$ en dérivant $x\sqrt{x}$ ; celle de $\dfrac{1}{\sqrt{x}}$ est dans le tableau.
+:::
+
+::: etape Une primitive de $\sqrt{x}$
+Pour $x \gt 0$, avec la dérivée d’un produit et $x = \sqrt{x} \times \sqrt{x}$ :
+$$
+\begin{aligned}
+\big(x\sqrt{x}\big)' &= 1 \times \sqrt{x} + x \times \frac{1}{2\sqrt{x}} \\
+&= \sqrt{x} + \frac{\sqrt{x}}{2} \\
+&= \frac{3}{2}\sqrt{x}
+\end{aligned}
+$$
+
+Donc $\dfrac{2}{3}x\sqrt{x}$ a pour dérivée $\sqrt{x}$ : c’est une primitive de $\sqrt{x}$ sur $]0\,;+\infty[$.
+:::
+
+::: etape Toutes les primitives de $f$
+Une primitive de $\dfrac{1}{\sqrt{x}}$ est $2\sqrt{x}$. Les primitives de $f$ sur $]0\,;+\infty[$ sont donc les fonctions
+$$F(x) = \frac{2}{3}x\sqrt{x} + 2\sqrt{x} + C, \quad C \in \mathbb{R}$$
+:::
+
+::: etape Calcul de la constante
+$$
+\begin{aligned}
+F(1) = 3 &\iff \frac{2}{3} + 2 + C = 3 \\
+&\iff C = 3 - \frac{8}{3} = \frac{1}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$F(x) = \frac{2}{3}x\sqrt{x} + 2\sqrt{x} + \frac{1}{3}$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $F(x) = \dfrac{x^4}{2} - \dfrac{5x^2}{2} + 4x + 1$
+2. $F(x) = \dfrac{x^3}{3} + \dfrac{3x^2}{2} + x + 2$
+3. $F(x) = 6e^x - 3x - 6$
+4. $F(x) = 4\sin x + 2\cos x - 1$
+5. $F(x) = \dfrac{2}{3}x\sqrt{x} + 2\sqrt{x} + \dfrac{1}{3}$
+
+===
+
+=== Découverte - Primitive vérifiant une condition
 Id: 1221
 Difficulté: easy
 Image: v1_n88_ex1221_1_ex_famille_cubique.png
@@ -177,186 +354,299 @@ Solution:
 
 ===
 
-=== Découverte - Primitives - Linéarité et Combinaisons
-Id: 1222
+=== Découverte - Reconnaître la courbe d’une primitive
+Id: 5254
 Difficulté: easy
+Image: v1_n88_ex5254_1_n1_courbes.png,v1_n88_ex5254_2_n1_lecture.png,v1_n88_ex5254_3_n1_famille.png
 
 Énoncé: <!-- optitab:1 -->
-Utiliser la linéarité pour déterminer la primitive $F$ de $f$ qui vérifie la condition indiquée.
+Une fonction $f$ est définie sur $\mathbb{R}$, et $F$ est une primitive de $f$ sur $\mathbb{R}$. Dans le repère ci-dessous, l’une des deux courbes $\mathcal{C}_1$ et $\mathcal{C}_2$ représente $f$, l’autre représente $F$.
 
-1. $f(x) = 2x^3 - 5x + 4$ sur $\mathbb{R}$, avec $F(0) = 1$
-2. $f(x) = x^2 + 3x + 1$ sur $\mathbb{R}$, avec $F(0) = 2$
-3. $f(x) = 6e^x - 3$ sur $\mathbb{R}$, avec $F(0) = 0$
-4. $f(x) = 4\cos x - 2\sin x$ sur $\mathbb{R}$, avec $F(0) = 1$
-5. $f(x) = \sqrt{x} + \dfrac{1}{\sqrt{x}}$ sur $]0\,;+\infty[$, avec $F(1) = 3$ (on pourra dériver la fonction $x \mapsto x\sqrt{x}$)
+[IMAGE_1]
+
+1. Laquelle des deux courbes représente $f$ ? Justifier.
+2. On admet que $f(x) = x^2 - 2x$. Déterminer toutes les primitives de $f$ sur $\mathbb{R}$.
+3. Lire sur le graphique la valeur de $F(0)$, puis donner l’expression de $F(x)$.
+4. Déterminer la primitive $G$ de $f$ sur $\mathbb{R}$ dont la courbe passe par le point $B(3\,;2)$. Comment obtient-on la courbe de $G$ à partir de celle de $F$ ?
+5. Existe-t-il une primitive de $f$ dont la courbe passe à la fois par $A(0\,;1)$ et par $B(3\,;2)$ ? Justifier.
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : $f(x) = 2x^3 - 5x + 4$, avec $F(0) = 1$
+## Question 1 : Quelle courbe représente $f$ ?
 
 ::: methode
-Linéarité : une primitive de $af + bg$ est $aF + bG$ ; on primitive terme à terme.
+Comme $F' = f$, le **signe** de $f$ donne les **variations** de $F$ : on cherche la courbe dont le signe explique les variations de l’autre.
 :::
 
-::: etape Primitive terme à terme
-- $2x^3$ a pour primitive $2 \times \dfrac{x^4}{4} = \dfrac{x^4}{2}$ ;
-- $-5x$ a pour primitive $-5 \times \dfrac{x^2}{2} = -\dfrac{5x^2}{2}$ ;
-- $4$ a pour primitive $4x$.
-
-Les primitives de $f$ sont les fonctions $F(x) = \dfrac{x^4}{2} - \dfrac{5x^2}{2} + 4x + C$, avec $C \in \mathbb{R}$.
+::: etape Lecture des deux courbes
+- $\mathcal{C}_1$ est au-dessus de l’axe des abscisses pour $x \lt 0$ et pour $x \gt 2$, en dessous entre $0$ et $2$.
+- $\mathcal{C}_2$ monte jusqu’en $x = 0$, descend de $x = 0$ à $x = 2$, puis remonte.
 :::
 
-::: etape Calcul de la constante
-$F(0) = 0 - 0 + 0 + C = C$, donc $F(0) = 1 \iff C = 1$.
-:::
+::: etape Comparaison
+Les changements de signe de $\mathcal{C}_1$, en $0$ et en $2$, ont lieu exactement là où $\mathcal{C}_2$ change de sens de variation : $\mathcal{C}_2$ monte là où $\mathcal{C}_1$ est positive et descend là où $\mathcal{C}_1$ est négative. C’est le lien attendu entre $f$ et $F$ si $\mathcal{C}_1$ représente $f$.
 
-::: point Vérification
-$F'(x) = \dfrac{4x^3}{2} - \dfrac{10x}{2} + 4 = 2x^3 - 5x + 4 = f(x)$.
+L’inverse est impossible : en $x = 0$, $\mathcal{C}_1$ descend, alors que $\mathcal{C}_2$ passe par le point $(0\,;1)$, au-dessus de l’axe. Une courbe ne peut pas décroître là où sa dérivée est positive.
+
+[IMAGE_2]
 :::
 
 ::: resultat
-$$F(x) = \frac{x^4}{2} - \frac{5x^2}{2} + 4x + 1$$
+$\mathcal{C}_1$ représente $f$ et $\mathcal{C}_2$ représente sa primitive $F$.
 :::
 
-## Question 2 : $f(x) = x^2 + 3x + 1$, avec $F(0) = 2$
+## Question 2 : Toutes les primitives de $f$
 
 ::: methode
-Linéarité et primitives des puissances de $x$.
+Primitives usuelles et linéarité, sans oublier la constante.
 :::
 
 ::: etape Primitive terme à terme
 - $x^2$ a pour primitive $\dfrac{x^3}{3}$ ;
-- $3x$ a pour primitive $3 \times \dfrac{x^2}{2} = \dfrac{3x^2}{2}$ ;
-- $1$ a pour primitive $x$.
-
-Les primitives de $f$ sont les fonctions $F(x) = \dfrac{x^3}{3} + \dfrac{3x^2}{2} + x + C$, avec $C \in \mathbb{R}$.
-:::
-
-::: etape Calcul de la constante
-$F(0) = C$, donc $F(0) = 2 \iff C = 2$.
+- $-2x$ a pour primitive $-2 \times \dfrac{x^2}{2} = -x^2$.
 :::
 
 ::: point Vérification
-$F'(x) = x^2 + 3x + 1 = f(x)$.
+$\left(\dfrac{x^3}{3} - x^2\right)' = x^2 - 2x = f(x)$.
 :::
 
 ::: resultat
-$$F(x) = \frac{x^3}{3} + \frac{3x^2}{2} + x + 2$$
+Les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $x \mapsto \dfrac{x^3}{3} - x^2 + C$, avec $C \in \mathbb{R}$.
 :::
 
-## Question 3 : $f(x) = 6e^x - 3$, avec $F(0) = 0$
+::: attention Erreur fréquente
+Oublier la constante $C$ : une fonction a une infinité de primitives, qui diffèrent toutes d’une constante.
+:::
+
+## Question 3 : Expression de $F(x)$
 
 ::: methode
-Linéarité, avec $e^x \to e^x$ et $1 \to x$.
+On lit un point de $\mathcal{C}_2$, puis on calcule la constante.
 :::
 
-::: etape Primitive terme à terme
-- $6e^x$ a pour primitive $6e^x$ ;
-- $-3$ a pour primitive $-3x$.
-
-Les primitives de $f$ sont les fonctions $F(x) = 6e^x - 3x + C$, avec $C \in \mathbb{R}$.
+::: etape Lecture graphique
+$\mathcal{C}_2$ coupe l’axe des ordonnées au point $A(0\,;1)$ : $F(0) = 1$.
 :::
 
 ::: etape Calcul de la constante
-$$
-\begin{aligned}
-F(0) = 0 &\iff 6e^0 - 3 \times 0 + C = 0 \\
-&\iff 6 + C = 0 \\
-&\iff C = -6
-\end{aligned}
-$$
+$F(x) = \dfrac{x^3}{3} - x^2 + C$ et $F(0) = C$, donc $C = 1$.
 :::
 
-::: attention
-$e^0 = 1$ : le terme $6e^0$ vaut $6$, et non $0$.
+::: point Vérification sur le graphique
+$F(2) = \dfrac{8}{3} - 4 + 1 = -\dfrac{1}{3}$ : c’est bien le minimum local lu sur $\mathcal{C}_2$, un peu sous l’axe, en $x = 2$.
 :::
 
 ::: resultat
-$$F(x) = 6e^x - 3x - 6$$
+$$F(x) = \frac{x^3}{3} - x^2 + 1$$
 :::
 
-## Question 4 : $f(x) = 4\cos x - 2\sin x$, avec $F(0) = 1$
+## Question 4 : La primitive $G$ dont la courbe passe par $B(3\,;2)$
 
 ::: methode
-Linéarité, avec $\cos x \to \sin x$ et $\sin x \to -\cos x$.
-:::
-
-::: etape Primitive terme à terme
-- $4\cos x$ a pour primitive $4\sin x$ ;
-- $-2\sin x$ a pour primitive $-2 \times (-\cos x) = 2\cos x$.
-
-Les primitives de $f$ sont les fonctions $F(x) = 4\sin x + 2\cos x + C$, avec $C \in \mathbb{R}$.
+La condition $G(3) = 2$ fixe la constante.
 :::
 
 ::: etape Calcul de la constante
+$G(x) = \dfrac{x^3}{3} - x^2 + C$, donc
+
 $$
 \begin{aligned}
-F(0) = 1 &\iff 4\sin 0 + 2\cos 0 + C = 1 \\
-&\iff 0 + 2 + C = 1 \\
-&\iff C = -1
+G(3) = 2 &\iff \frac{27}{3} - 9 + C = 2 \\
+&\iff C = 2
 \end{aligned}
 $$
 :::
 
-::: point Vérification
-$F'(x) = 4\cos x - 2\sin x = f(x)$ et $F(0) = 2 - 1 = 1$.
+::: etape Lien avec $F$
+$G(x) = \dfrac{x^3}{3} - x^2 + 2 = F(x) + 1$ : chaque point de la courbe de $G$ est situé $1$ unité au-dessus du point de même abscisse de la courbe de $F$.
+
+[IMAGE_3]
 :::
 
 ::: resultat
-$$F(x) = 4\sin x + 2\cos x - 1$$
+$G(x) = \dfrac{x^3}{3} - x^2 + 2$ ; la courbe de $G$ est celle de $F$ décalée de $1$ vers le haut.
 :::
 
-## Question 5 : $f(x) = \sqrt{x} + \dfrac{1}{\sqrt{x}}$ sur $]0\,;+\infty[$, avec $F(1) = 3$
+## Question 5 : Une primitive passant par $A$ et par $B$ ?
 
 ::: methode
-On obtient une primitive de $\sqrt{x}$ en dérivant $x\sqrt{x}$ ; celle de $\dfrac{1}{\sqrt{x}}$ est dans le tableau.
+Une seule condition suffit à fixer une primitive : on vérifie si la seconde est compatible.
 :::
 
-::: etape Une primitive de $\sqrt{x}$
-Pour $x \gt 0$, avec la dérivée d’un produit et $x = \sqrt{x} \times \sqrt{x}$ :
-$$
-\begin{aligned}
-\big(x\sqrt{x}\big)' &= 1 \times \sqrt{x} + x \times \frac{1}{2\sqrt{x}} \\
-&= \sqrt{x} + \frac{\sqrt{x}}{2} \\
-&= \frac{3}{2}\sqrt{x}
-\end{aligned}
-$$
+::: etape Raisonnement
+La seule primitive de $f$ dont la courbe passe par $A(0\,;1)$ est $F$ (question 3). Or
 
-Donc $\dfrac{2}{3}x\sqrt{x}$ a pour dérivée $\sqrt{x}$ : c’est une primitive de $\sqrt{x}$ sur $]0\,;+\infty[$.
+$$F(3) = \frac{27}{3} - 9 + 1 = 1 \neq 2$$
+
+donc la courbe de $F$ ne passe pas par $B$.
 :::
 
-::: etape Toutes les primitives de $f$
-Une primitive de $\dfrac{1}{\sqrt{x}}$ est $2\sqrt{x}$. Les primitives de $f$ sur $]0\,;+\infty[$ sont donc les fonctions
-$$F(x) = \frac{2}{3}x\sqrt{x} + 2\sqrt{x} + C, \quad C \in \mathbb{R}$$
-:::
-
-::: etape Calcul de la constante
-$$
-\begin{aligned}
-F(1) = 3 &\iff \frac{2}{3} + 2 + C = 3 \\
-&\iff C = 3 - \frac{8}{3} = \frac{1}{3}
-\end{aligned}
-$$
+::: retenir
+Les courbes des primitives d’une même fonction sont décalées verticalement les unes des autres : elles ne se coupent jamais, et par un point donné il en passe exactement une.
 :::
 
 ::: resultat
-$$F(x) = \frac{2}{3}x\sqrt{x} + 2\sqrt{x} + \frac{1}{3}$$
+Non : aucune primitive de $f$ n’a une courbe passant à la fois par $A$ et par $B$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $F(x) = \dfrac{x^4}{2} - \dfrac{5x^2}{2} + 4x + 1$
-2. $F(x) = \dfrac{x^3}{3} + \dfrac{3x^2}{2} + x + 2$
-3. $F(x) = 6e^x - 3x - 6$
-4. $F(x) = 4\sin x + 2\cos x - 1$
-5. $F(x) = \dfrac{2}{3}x\sqrt{x} + 2\sqrt{x} + \dfrac{1}{3}$
+1. $\mathcal{C}_1$ représente $f$ (son signe correspond aux variations de $\mathcal{C}_2$) et $\mathcal{C}_2$ représente $F$.
+2. $x \mapsto \dfrac{x^3}{3} - x^2 + C$, avec $C \in \mathbb{R}$.
+3. $F(0) = 1$, donc $F(x) = \dfrac{x^3}{3} - x^2 + 1$.
+4. $G(x) = \dfrac{x^3}{3} - x^2 + 2 = F(x) + 1$ : courbe de $F$ décalée de $1$ vers le haut.
+5. Non : la seule primitive passant par $A$ est $F$, et $F(3) = 1 \neq 2$.
 
 ===
 
-=== Entraînement - Primitives - Exponentielles et Trigonométriques
+=== Entraînement - Choisir la bonne méthode
+Id: 1230
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+Déterminer une primitive de chacune des fonctions suivantes sur l’intervalle indiqué, en choisissant la méthode adaptée : primitives usuelles, linéarité, identification ou intégration par parties. Certaines ont déjà été rencontrées : c’est l’occasion de comparer les méthodes.
+
+1. $f(x) = xe^x$ sur $\mathbb{R}$ (par identification : chercher $F$ de la forme $F(x) = (ax + b)e^x$)
+2. $f(x) = x\sin x$ sur $\mathbb{R}$
+3. $f(x) = e^x + \cos x$ sur $\mathbb{R}$
+4. $f(x) = x^2 + e^{2x}$ sur $\mathbb{R}$
+5. $f(x) = \dfrac{1}{x} + \dfrac{1}{x^2}$ sur $]0\,;+\infty[$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $f(x) = xe^x$ sur $\mathbb{R}$, par identification
+
+::: methode
+On dérive la forme proposée $F(x) = (ax + b)e^x$, puis on identifie $F'(x)$ avec $f(x)$.
+:::
+
+::: etape Dérivée de la forme proposée
+$$
+\begin{aligned}
+F'(x) &= a \times e^x + (ax + b)e^x \\
+&= (ax + a + b)e^x
+\end{aligned}
+$$
+:::
+
+::: etape Identification
+$F'(x) = xe^x$ pour tout réel $x$ dès que $ax + a + b = x$, c’est-à-dire $a = 1$ et $a + b = 0$, soit $b = -1$.
+:::
+
+::: point Vérification
+$F(x) = (x - 1)e^x$ : $F'(x) = e^x + (x - 1)e^x = xe^x = f(x)$.
+:::
+
+::: remarque
+On retrouve le résultat obtenu par intégration par parties : les deux méthodes conduisent à la même primitive.
+:::
+
+::: resultat
+$$F(x) = (x - 1)e^x$$
+:::
+
+## Question 2 : $f(x) = x\sin x$ sur $\mathbb{R}$
+
+::: methode
+Intégration par parties avec $u(x) = x$ et $v'(x) = \sin x$.
+:::
+
+::: etape Choix de $u$ et $v'$
+- $u(x) = x$, donc $u'(x) = 1$ ;
+- $v'(x) = \sin x$, donc $v(x) = -\cos x$.
+:::
+
+::: etape Application de la formule
+Une primitive de $u'v = -\cos x$ est $G(x) = -\sin x$, donc
+$$
+\begin{aligned}
+F(x) &= -x\cos x - (-\sin x) \\
+&= -x\cos x + \sin x
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$F'(x) = -\cos x + x\sin x + \cos x = x\sin x = f(x)$.
+:::
+
+::: resultat
+$$F(x) = -x\cos x + \sin x$$
+:::
+
+## Question 3 : $f(x) = e^x + \cos x$ sur $\mathbb{R}$
+
+::: methode
+Linéarité : somme de deux fonctions de référence.
+:::
+
+::: etape Primitive terme à terme
+- $e^x$ a pour primitive $e^x$ ;
+- $\cos x$ a pour primitive $\sin x$.
+:::
+
+::: resultat
+$$F(x) = e^x + \sin x$$
+:::
+
+## Question 4 : $f(x) = x^2 + e^{2x}$ sur $\mathbb{R}$
+
+::: methode
+Linéarité, avec la forme $e^{ax+b}$ pour le second terme.
+:::
+
+::: etape Primitive terme à terme
+- $x^2$ a pour primitive $\dfrac{x^3}{3}$ ;
+- $e^{2x}$ a pour primitive $\dfrac{1}{2}e^{2x}$.
+:::
+
+::: point Vérification
+$F'(x) = x^2 + \dfrac{1}{2} \times 2e^{2x} = x^2 + e^{2x} = f(x)$.
+:::
+
+::: resultat
+$$F(x) = \frac{x^3}{3} + \frac{1}{2}e^{2x}$$
+:::
+
+## Question 5 : $f(x) = \dfrac{1}{x} + \dfrac{1}{x^2}$ sur $]0\,;+\infty[$
+
+::: methode
+Linéarité, avec deux primitives du tableau.
+:::
+
+::: etape Primitive terme à terme
+- $\dfrac{1}{x}$ a pour primitive $\ln x$ sur $]0\,;+\infty[$ ;
+- $\dfrac{1}{x^2}$ a pour primitive $-\dfrac{1}{x}$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{1}{x} + \dfrac{1}{x^2} = f(x)$.
+:::
+
+::: attention
+Une primitive de $\dfrac{1}{x^2}$ n’est pas $\ln(x^2)$ : c’est $-\dfrac{1}{x}$.
+:::
+
+::: resultat
+$$F(x) = \ln x - \frac{1}{x}$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $F(x) = (x - 1)e^x$
+2. $F(x) = -x\cos x + \sin x$
+3. $F(x) = e^x + \sin x$
+4. $F(x) = \dfrac{x^3}{3} + \dfrac{1}{2}e^{2x}$
+5. $F(x) = \ln x - \dfrac{1}{x}$
+
+===
+
+=== Entraînement - Exponentielles et fonctions trigonométriques
 Id: 1223
 Difficulté: medium
+Image: v1_n88_ex1223_1_ex1223_cos.png
 
 Énoncé: <!-- optitab:1 -->
 Déterminer la primitive $F$ sur $\mathbb{R}$ de chacune des fonctions suivantes qui vérifie la condition indiquée.
@@ -462,6 +752,12 @@ $F'(x) = -\dfrac{1}{2} \times \big(-2\sin(2x)\big) = \sin(2x) = f(x)$ et $F(0) =
 $\cos 0 = 1$ : la constante n’est donc pas nulle ici, contrairement à ce que l’on pourrait croire.
 :::
 
+::: point Lecture graphique
+La courbe de $x \mapsto -\dfrac{1}{2}\cos(2x)$ passe par le point $\left(0\,;-\dfrac{1}{2}\right)$ et non par l’origine. Toutes les primitives de $f$ ont des courbes décalées verticalement les unes des autres : celle de $F$ est la courbe précédente décalée de $\dfrac{1}{2}$ vers le haut, la seule qui passe par $O(0\,;0)$.
+
+[IMAGE_1]
+:::
+
 ::: resultat
 $$F(x) = -\frac{1}{2}\cos(2x) + \frac{1}{2}$$
 :::
@@ -534,167 +830,7 @@ Solution:
 
 ===
 
-=== Entraînement - Primitives - Fonctions Rationnelles Simples
-Id: 1224
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Déterminer une primitive de chacune des fonctions suivantes sur l’intervalle indiqué.
-
-1. $f(x) = \dfrac{1}{x}$ sur $]-\infty\,;0[$ (on pourra dériver la fonction $x \mapsto \ln(-x)$)
-2. $f(x) = \dfrac{2x}{x^2 + 1}$ sur $\mathbb{R}$
-3. $f(x) = \dfrac{1}{(3x + 1)^3}$ sur $\left]-\dfrac{1}{3}\,;+\infty\right[$
-4. $f(x) = \dfrac{x - 1}{x^2}$ sur $]0\,;+\infty[$
-5. $f(x) = \dfrac{5}{2x - 3}$ sur $\left]\dfrac{3}{2}\,;+\infty\right[$
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : $f(x) = \dfrac{1}{x}$ sur $]-\infty\,;0[$
-
-::: methode
-Sur $]-\infty\,;0[$, $\ln x$ n’est pas défini : on utilise la forme $\dfrac{u'}{u}$ avec $u(x) = -x \gt 0$.
-:::
-
-::: etape Faire apparaître la forme $\dfrac{u'}{u}$
-Pour $x \lt 0$, on pose $u(x) = -x$ : $u(x) \gt 0$ et $u'(x) = -1$. Alors
-$$\frac{u'(x)}{u(x)} = \frac{-1}{-x} = \frac{1}{x} = f(x)$$
-:::
-
-::: etape Une primitive
-Une primitive de $\dfrac{u'}{u}$ (avec $u \gt 0$) est $\ln u$, donc $F(x) = \ln(-x)$.
-:::
-
-::: point Vérification
-$F'(x) = \dfrac{-1}{-x} = \dfrac{1}{x} = f(x)$ pour tout $x \lt 0$.
-:::
-
-::: attention
-Sur $]0\,;+\infty[$, une primitive de $\dfrac{1}{x}$ est $\ln x$ ; sur $]-\infty\,;0[$, $\ln x$ n’existe pas : on prend $\ln(-x)$.
-:::
-
-::: resultat
-$$F(x) = \ln(-x)$$
-:::
-
-## Question 2 : $f(x) = \dfrac{2x}{x^2 + 1}$ sur $\mathbb{R}$
-
-::: methode
-Le numérateur est la dérivée du dénominateur : forme $\dfrac{u'}{u}$.
-:::
-
-::: etape Identification
-$u(x) = x^2 + 1$ et $u'(x) = 2x$, donc $f = \dfrac{u'}{u}$. De plus $u(x) \ge 1 \gt 0$ pour tout réel $x$.
-:::
-
-::: etape Une primitive
-$F(x) = \ln(x^2 + 1)$.
-:::
-
-::: point Vérification
-$F'(x) = \dfrac{2x}{x^2 + 1} = f(x)$.
-:::
-
-::: resultat
-$$F(x) = \ln(x^2 + 1)$$
-:::
-
-## Question 3 : $f(x) = \dfrac{1}{(3x + 1)^3}$ sur $\left]-\dfrac{1}{3}\,;+\infty\right[$
-
-::: methode
-Forme $\dfrac{u'}{u^n}$ avec $u(x) = 3x + 1$, après ajustement de la constante : une primitive est $-\dfrac{1}{(n - 1)u^{n-1}}$.
-:::
-
-::: etape Faire apparaître $u'$
-$u(x) = 3x + 1$, $u'(x) = 3$, et $u(x) \gt 0$ sur l’intervalle. On écrit
-$$f(x) = \frac{1}{3} \times \frac{3}{(3x + 1)^3} = \frac{1}{3} \times \frac{u'(x)}{u(x)^3}$$
-:::
-
-::: etape Une primitive
-Avec $n = 3$, une primitive de $\dfrac{u'}{u^3}$ est $-\dfrac{1}{2u^2}$. Donc
-$$
-\begin{aligned}
-F(x) &= \frac{1}{3} \times \left(-\frac{1}{2(3x + 1)^2}\right) \\
-&= -\frac{1}{6(3x + 1)^2}
-\end{aligned}
-$$
-:::
-
-::: point Vérification
-$\left(\dfrac{1}{u^2}\right)' = -\dfrac{2u'}{u^3}$, donc $F'(x) = -\dfrac{1}{6} \times \dfrac{-2 \times 3}{(3x + 1)^3} = \dfrac{1}{(3x + 1)^3} = f(x)$.
-:::
-
-::: resultat
-$$F(x) = -\frac{1}{6(3x + 1)^2}$$
-:::
-
-## Question 4 : $f(x) = \dfrac{x - 1}{x^2}$ sur $]0\,;+\infty[$
-
-::: methode
-On sépare la fraction en deux termes de référence, puis linéarité.
-:::
-
-::: etape Décomposition
-Pour $x \gt 0$ :
-$$
-\begin{aligned}
-\frac{x - 1}{x^2} &= \frac{x}{x^2} - \frac{1}{x^2} \\
-&= \frac{1}{x} - \frac{1}{x^2}
-\end{aligned}
-$$
-:::
-
-::: etape Primitive terme à terme
-- $\dfrac{1}{x}$ a pour primitive $\ln x$ sur $]0\,;+\infty[$ ;
-- $\dfrac{1}{x^2}$ a pour primitive $-\dfrac{1}{x}$, donc $-\dfrac{1}{x^2}$ a pour primitive $+\dfrac{1}{x}$.
-:::
-
-::: point Vérification
-$F'(x) = \dfrac{1}{x} - \dfrac{1}{x^2} = f(x)$.
-:::
-
-::: attention
-Deux signes moins se compensent : une primitive de $-\dfrac{1}{x^2}$ est $+\dfrac{1}{x}$.
-:::
-
-::: resultat
-$$F(x) = \ln x + \frac{1}{x}$$
-:::
-
-## Question 5 : $f(x) = \dfrac{5}{2x - 3}$ sur $\left]\dfrac{3}{2}\,;+\infty\right[$
-
-::: methode
-Forme $\dfrac{u'}{u}$ avec $u(x) = 2x - 3$, après ajustement de la constante.
-:::
-
-::: etape Faire apparaître $u'$
-$u(x) = 2x - 3$, $u'(x) = 2$, et $u(x) \gt 0$ pour $x \gt \dfrac{3}{2}$. On écrit
-$$f(x) = \frac{5}{2} \times \frac{2}{2x - 3} = \frac{5}{2} \times \frac{u'(x)}{u(x)}$$
-:::
-
-::: etape Une primitive
-$F(x) = \dfrac{5}{2}\ln(2x - 3)$.
-:::
-
-::: point Vérification
-$F'(x) = \dfrac{5}{2} \times \dfrac{2}{2x - 3} = \dfrac{5}{2x - 3} = f(x)$.
-:::
-
-::: resultat
-$$F(x) = \frac{5}{2}\ln(2x - 3)$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $F(x) = \ln(-x)$
-2. $F(x) = \ln(x^2 + 1)$
-3. $F(x) = -\dfrac{1}{6(3x + 1)^2}$
-4. $F(x) = \ln x + \dfrac{1}{x}$
-5. $F(x) = \dfrac{5}{2}\ln(2x - 3)$
-
-===
-
-=== Entraînement - Primitives - Formes Composées
+=== Entraînement - Fonctions de la forme f(ax + b)
 Id: 1228
 Difficulté: medium
 
@@ -832,7 +968,174 @@ Solution:
 
 ===
 
-=== Entraînement - Primitives - Intégration par Parties
+=== Entraînement - Fonctions rationnelles simples
+Id: 1224
+Difficulté: medium
+Image: v1_n88_ex1224_1_ex1224_ln.png
+
+Énoncé: <!-- optitab:1 -->
+Déterminer une primitive de chacune des fonctions suivantes sur l’intervalle indiqué.
+
+1. $f(x) = \dfrac{1}{x}$ sur $]-\infty\,;0[$ (on pourra dériver la fonction $x \mapsto \ln(-x)$)
+2. $f(x) = \dfrac{2x}{x^2 + 1}$ sur $\mathbb{R}$
+3. $f(x) = \dfrac{1}{(3x + 1)^3}$ sur $\left]-\dfrac{1}{3}\,;+\infty\right[$
+4. $f(x) = \dfrac{x - 1}{x^2}$ sur $]0\,;+\infty[$
+5. $f(x) = \dfrac{5}{2x - 3}$ sur $\left]\dfrac{3}{2}\,;+\infty\right[$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : $f(x) = \dfrac{1}{x}$ sur $]-\infty\,;0[$
+
+::: methode
+Sur $]-\infty\,;0[$, $\ln x$ n’est pas défini : on utilise la forme $\dfrac{u'}{u}$ avec $u(x) = -x \gt 0$.
+:::
+
+::: etape Faire apparaître la forme $\dfrac{u'}{u}$
+Pour $x \lt 0$, on pose $u(x) = -x$ : $u(x) \gt 0$ et $u'(x) = -1$. Alors
+$$\frac{u'(x)}{u(x)} = \frac{-1}{-x} = \frac{1}{x} = f(x)$$
+:::
+
+::: etape Une primitive
+Une primitive de $\dfrac{u'}{u}$ (avec $u \gt 0$) est $\ln u$, donc $F(x) = \ln(-x)$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{-1}{-x} = \dfrac{1}{x} = f(x)$ pour tout $x \lt 0$.
+:::
+
+::: point Contrôle graphique
+Sur $]-\infty\,;0[$, $f(x) = \dfrac{1}{x} \lt 0$ : toute primitive de $f$ y est décroissante. C’est bien le cas de $F(x) = \ln(-x)$, dont la courbe est la symétrique de celle de $\ln$ par rapport à l’axe des ordonnées.
+
+[IMAGE_1]
+:::
+
+::: attention
+Sur $]0\,;+\infty[$, une primitive de $\dfrac{1}{x}$ est $\ln x$ ; sur $]-\infty\,;0[$, $\ln x$ n’existe pas : on prend $\ln(-x)$.
+:::
+
+::: resultat
+$$F(x) = \ln(-x)$$
+:::
+
+## Question 2 : $f(x) = \dfrac{2x}{x^2 + 1}$ sur $\mathbb{R}$
+
+::: methode
+Le numérateur est la dérivée du dénominateur : forme $\dfrac{u'}{u}$.
+:::
+
+::: etape Identification
+$u(x) = x^2 + 1$ et $u'(x) = 2x$, donc $f = \dfrac{u'}{u}$. De plus $u(x) \ge 1 \gt 0$ pour tout réel $x$.
+:::
+
+::: etape Une primitive
+$F(x) = \ln(x^2 + 1)$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{2x}{x^2 + 1} = f(x)$.
+:::
+
+::: resultat
+$$F(x) = \ln(x^2 + 1)$$
+:::
+
+## Question 3 : $f(x) = \dfrac{1}{(3x + 1)^3}$ sur $\left]-\dfrac{1}{3}\,;+\infty\right[$
+
+::: methode
+Forme $\dfrac{u'}{u^n}$ avec $u(x) = 3x + 1$, après ajustement de la constante : une primitive est $-\dfrac{1}{(n - 1)u^{n-1}}$.
+:::
+
+::: etape Faire apparaître $u'$
+$u(x) = 3x + 1$, $u'(x) = 3$, et $u(x) \gt 0$ sur l’intervalle. On écrit
+$$f(x) = \frac{1}{3} \times \frac{3}{(3x + 1)^3} = \frac{1}{3} \times \frac{u'(x)}{u(x)^3}$$
+:::
+
+::: etape Une primitive
+Avec $n = 3$, une primitive de $\dfrac{u'}{u^3}$ est $-\dfrac{1}{2u^2}$. Donc
+$$
+\begin{aligned}
+F(x) &= \frac{1}{3} \times \left(-\frac{1}{2(3x + 1)^2}\right) \\
+&= -\frac{1}{6(3x + 1)^2}
+\end{aligned}
+$$
+:::
+
+::: point Vérification
+$\left(\dfrac{1}{u^2}\right)' = -\dfrac{2u'}{u^3}$, donc $F'(x) = -\dfrac{1}{6} \times \dfrac{-2 \times 3}{(3x + 1)^3} = \dfrac{1}{(3x + 1)^3} = f(x)$.
+:::
+
+::: resultat
+$$F(x) = -\frac{1}{6(3x + 1)^2}$$
+:::
+
+## Question 4 : $f(x) = \dfrac{x - 1}{x^2}$ sur $]0\,;+\infty[$
+
+::: methode
+On sépare la fraction en deux termes de référence, puis linéarité.
+:::
+
+::: etape Décomposition
+Pour $x \gt 0$ :
+$$
+\begin{aligned}
+\frac{x - 1}{x^2} &= \frac{x}{x^2} - \frac{1}{x^2} \\
+&= \frac{1}{x} - \frac{1}{x^2}
+\end{aligned}
+$$
+:::
+
+::: etape Primitive terme à terme
+- $\dfrac{1}{x}$ a pour primitive $\ln x$ sur $]0\,;+\infty[$ ;
+- $\dfrac{1}{x^2}$ a pour primitive $-\dfrac{1}{x}$, donc $-\dfrac{1}{x^2}$ a pour primitive $+\dfrac{1}{x}$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{1}{x} - \dfrac{1}{x^2} = f(x)$.
+:::
+
+::: attention
+Deux signes moins se compensent : une primitive de $-\dfrac{1}{x^2}$ est $+\dfrac{1}{x}$.
+:::
+
+::: resultat
+$$F(x) = \ln x + \frac{1}{x}$$
+:::
+
+## Question 5 : $f(x) = \dfrac{5}{2x - 3}$ sur $\left]\dfrac{3}{2}\,;+\infty\right[$
+
+::: methode
+Forme $\dfrac{u'}{u}$ avec $u(x) = 2x - 3$, après ajustement de la constante.
+:::
+
+::: etape Faire apparaître $u'$
+$u(x) = 2x - 3$, $u'(x) = 2$, et $u(x) \gt 0$ pour $x \gt \dfrac{3}{2}$. On écrit
+$$f(x) = \frac{5}{2} \times \frac{2}{2x - 3} = \frac{5}{2} \times \frac{u'(x)}{u(x)}$$
+:::
+
+::: etape Une primitive
+$F(x) = \dfrac{5}{2}\ln(2x - 3)$.
+:::
+
+::: point Vérification
+$F'(x) = \dfrac{5}{2} \times \dfrac{2}{2x - 3} = \dfrac{5}{2x - 3} = f(x)$.
+:::
+
+::: resultat
+$$F(x) = \frac{5}{2}\ln(2x - 3)$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $F(x) = \ln(-x)$
+2. $F(x) = \ln(x^2 + 1)$
+3. $F(x) = -\dfrac{1}{6(3x + 1)^2}$
+4. $F(x) = \ln x + \dfrac{1}{x}$
+5. $F(x) = \dfrac{5}{2}\ln(2x - 3)$
+
+===
+
+=== Entraînement - Intégration par parties
 Id: 1226
 Difficulté: medium
 
@@ -1035,7 +1338,7 @@ Solution:
 
 ===
 
-=== Entraînement - Primitives - Intégration par Parties Avancée
+=== Entraînement - Intégrations par parties successives
 Id: 1227
 Difficulté: hard
 
@@ -1236,150 +1539,7 @@ Solution:
 
 ===
 
-=== Entraînement - Primitives - Mélanges Classiques
-Id: 1230
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-Déterminer une primitive de chacune des fonctions suivantes sur l’intervalle indiqué, en choisissant la méthode adaptée : primitives usuelles, linéarité, identification ou intégration par parties. Certaines ont déjà été rencontrées : c’est l’occasion de comparer les méthodes.
-
-1. $f(x) = xe^x$ sur $\mathbb{R}$ (par identification : chercher $F$ de la forme $F(x) = (ax + b)e^x$)
-2. $f(x) = x\sin x$ sur $\mathbb{R}$
-3. $f(x) = e^x + \cos x$ sur $\mathbb{R}$
-4. $f(x) = x^2 + e^{2x}$ sur $\mathbb{R}$
-5. $f(x) = \dfrac{1}{x} + \dfrac{1}{x^2}$ sur $]0\,;+\infty[$
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : $f(x) = xe^x$ sur $\mathbb{R}$, par identification
-
-::: methode
-On dérive la forme proposée $F(x) = (ax + b)e^x$, puis on identifie $F'(x)$ avec $f(x)$.
-:::
-
-::: etape Dérivée de la forme proposée
-$$
-\begin{aligned}
-F'(x) &= a \times e^x + (ax + b)e^x \\
-&= (ax + a + b)e^x
-\end{aligned}
-$$
-:::
-
-::: etape Identification
-$F'(x) = xe^x$ pour tout réel $x$ dès que $ax + a + b = x$, c’est-à-dire $a = 1$ et $a + b = 0$, soit $b = -1$.
-:::
-
-::: point Vérification
-$F(x) = (x - 1)e^x$ : $F'(x) = e^x + (x - 1)e^x = xe^x = f(x)$.
-:::
-
-::: remarque
-On retrouve le résultat obtenu par intégration par parties : les deux méthodes conduisent à la même primitive.
-:::
-
-::: resultat
-$$F(x) = (x - 1)e^x$$
-:::
-
-## Question 2 : $f(x) = x\sin x$ sur $\mathbb{R}$
-
-::: methode
-Intégration par parties avec $u(x) = x$ et $v'(x) = \sin x$.
-:::
-
-::: etape Choix de $u$ et $v'$
-- $u(x) = x$, donc $u'(x) = 1$ ;
-- $v'(x) = \sin x$, donc $v(x) = -\cos x$.
-:::
-
-::: etape Application de la formule
-Une primitive de $u'v = -\cos x$ est $G(x) = -\sin x$, donc
-$$
-\begin{aligned}
-F(x) &= -x\cos x - (-\sin x) \\
-&= -x\cos x + \sin x
-\end{aligned}
-$$
-:::
-
-::: point Vérification
-$F'(x) = -\cos x + x\sin x + \cos x = x\sin x = f(x)$.
-:::
-
-::: resultat
-$$F(x) = -x\cos x + \sin x$$
-:::
-
-## Question 3 : $f(x) = e^x + \cos x$ sur $\mathbb{R}$
-
-::: methode
-Linéarité : somme de deux fonctions de référence.
-:::
-
-::: etape Primitive terme à terme
-- $e^x$ a pour primitive $e^x$ ;
-- $\cos x$ a pour primitive $\sin x$.
-:::
-
-::: resultat
-$$F(x) = e^x + \sin x$$
-:::
-
-## Question 4 : $f(x) = x^2 + e^{2x}$ sur $\mathbb{R}$
-
-::: methode
-Linéarité, avec la forme $e^{ax+b}$ pour le second terme.
-:::
-
-::: etape Primitive terme à terme
-- $x^2$ a pour primitive $\dfrac{x^3}{3}$ ;
-- $e^{2x}$ a pour primitive $\dfrac{1}{2}e^{2x}$.
-:::
-
-::: point Vérification
-$F'(x) = x^2 + \dfrac{1}{2} \times 2e^{2x} = x^2 + e^{2x} = f(x)$.
-:::
-
-::: resultat
-$$F(x) = \frac{x^3}{3} + \frac{1}{2}e^{2x}$$
-:::
-
-## Question 5 : $f(x) = \dfrac{1}{x} + \dfrac{1}{x^2}$ sur $]0\,;+\infty[$
-
-::: methode
-Linéarité, avec deux primitives du tableau.
-:::
-
-::: etape Primitive terme à terme
-- $\dfrac{1}{x}$ a pour primitive $\ln x$ sur $]0\,;+\infty[$ ;
-- $\dfrac{1}{x^2}$ a pour primitive $-\dfrac{1}{x}$.
-:::
-
-::: point Vérification
-$F'(x) = \dfrac{1}{x} + \dfrac{1}{x^2} = f(x)$.
-:::
-
-::: attention
-Une primitive de $\dfrac{1}{x^2}$ n’est pas $\ln(x^2)$ : c’est $-\dfrac{1}{x}$.
-:::
-
-::: resultat
-$$F(x) = \ln x - \frac{1}{x}$$
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $F(x) = (x - 1)e^x$
-2. $F(x) = -x\cos x + \sin x$
-3. $F(x) = e^x + \sin x$
-4. $F(x) = \dfrac{x^3}{3} + \dfrac{1}{2}e^{2x}$
-5. $F(x) = \ln x - \dfrac{1}{x}$
-
-===
-
-=== Entraînement - Primitives - Racines, Puissances et Inverses
+=== Entraînement - Racines, puissances et inverses
 Id: 1229
 Difficulté: medium
 
@@ -1491,6 +1651,10 @@ $\left(-\dfrac{1}{x + 2}\right)' = \dfrac{1}{(x + 2)^2} = f(x)$.
 $$F(x) = -\frac{1}{x + 2}$$
 :::
 
+::: attention Erreur fréquente
+Répondre $\ln\left((x + 2)^2\right)$ : la forme est $\frac{u'}{u^2}$, et non $\frac{u'}{u}$ ; sa primitive est $-\frac{1}{u}$.
+:::
+
 ## Question 5 : $f(x) = \dfrac{1}{\sqrt{2x + 1}}$ sur $\left]-\dfrac{1}{2}\,;+\infty\right[$
 
 ::: methode
@@ -1524,7 +1688,7 @@ Solution:
 
 ===
 
-=== Entraînement - Primitives - Substitution (Changement de variable)
+=== Entraînement - Reconnaître une forme composée
 Id: 1225
 Difficulté: medium
 
@@ -1659,5 +1823,159 @@ Solution:
 3. $F(x) = \dfrac{1}{2}e^{x^2}$
 4. $F(x) = \sqrt{2x + 3}$
 5. $F(x) = -\dfrac{1}{x + 1}$
+
+===
+
+=== Problème - Remplissage d’une cuve : du débit au volume
+Id: 5255
+Difficulté: medium
+Image: v1_n88_ex5255_1_n2_debit.png,v1_n88_ex5255_2_n2_volume.png
+
+Énoncé: <!-- optitab:1 -->
+Une cuve contient $100$ litres d’eau. À l’instant $t = 0$, on ouvre un robinet dont le débit diminue au cours du temps : à l’instant $t$ (en minutes), il vaut
+
+$$q(t) = 40e^{-0{,}1t} \quad \text{(en litres par minute)}$$
+
+[IMAGE_1]
+
+On note $V(t)$ le volume d’eau dans la cuve, en litres, à l’instant $t \ge 0$. On admet que $V'(t) = q(t)$ : $V$ est la primitive de $q$ sur $[0\,;+\infty[$ telle que $V(0) = 100$.
+
+1. Déterminer toutes les primitives de $q$ sur $[0\,;+\infty[$.
+2. En déduire que, pour tout $t \ge 0$, $V(t) = 500 - 400e^{-0{,}1t}$.
+3. Étudier le sens de variation de $V$ et sa limite en $+\infty$. La cuve a une capacité de $500$ litres : peut-elle déborder ?
+4. Au bout de combien de temps la cuve contient-elle $400$ litres ? Donner la valeur exacte, puis une valeur approchée à la seconde près.
+5. Quel volume d’eau entre dans la cuve entre la 5e et la 10e minute ? Arrondir au dixième de litre.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Primitives de $q$
+
+::: methode
+Une primitive de $e^{at}$ ($a \neq 0$) est $\dfrac{1}{a}e^{at}$ ; ici $a = -0{,}1$, donc $\dfrac{1}{a} = -10$.
+:::
+
+::: etape Une primitive
+Une primitive de $e^{-0{,}1t}$ est $-10e^{-0{,}1t}$, donc une primitive de $40e^{-0{,}1t}$ est
+
+$$40 \times \left(-10e^{-0{,}1t}\right) = -400e^{-0{,}1t}$$
+:::
+
+::: point Vérification
+$\left(-400e^{-0{,}1t}\right)' = -400 \times (-0{,}1)e^{-0{,}1t} = 40e^{-0{,}1t} = q(t)$.
+:::
+
+::: attention
+Le facteur $\dfrac{1}{a} = \dfrac{1}{-0{,}1} = -10$ est négatif : l’oublier, ou oublier son signe, donne une « primitive » dont la dérivée n’est pas $q$.
+:::
+
+::: resultat
+Les primitives de $q$ sont les fonctions $t \mapsto -400e^{-0{,}1t} + C$, avec $C \in \mathbb{R}$.
+:::
+
+## Question 2 : Expression de $V(t)$
+
+::: methode
+La condition initiale $V(0) = 100$ fixe la constante.
+:::
+
+::: etape Calcul de la constante
+$V(t) = -400e^{-0{,}1t} + C$, donc
+
+$$
+\begin{aligned}
+V(0) = 100 &\iff -400e^{0} + C = 100 \\
+&\iff -400 + C = 100 \\
+&\iff C = 500
+\end{aligned}
+$$
+:::
+
+::: resultat
+$V(t) = 500 - 400e^{-0{,}1t}$ pour tout $t \ge 0$.
+:::
+
+## Question 3 : Variations, limite et débordement
+
+::: methode
+$V' = q$ : le signe du débit donne les variations du volume.
+:::
+
+::: etape Variations
+$V'(t) = q(t) = 40e^{-0{,}1t} \gt 0$ : $V$ est strictement croissante sur $[0\,;+\infty[$.
+:::
+
+::: etape Limite
+$\lim\limits_{t \to +\infty} (-0{,}1t) = -\infty$ et $\lim\limits_{X \to -\infty} e^X = 0$, donc $\lim\limits_{t \to +\infty} e^{-0{,}1t} = 0$ et
+
+$$\lim_{t \to +\infty} V(t) = 500$$
+:::
+
+::: etape Débordement
+Pour tout $t \ge 0$, $400e^{-0{,}1t} \gt 0$, donc $V(t) = 500 - 400e^{-0{,}1t} \lt 500$.
+:::
+
+::: resultat
+Le volume augmente et se rapproche de $500$ litres sans jamais les atteindre : la cuve ne déborde pas.
+:::
+
+## Question 4 : Instant où la cuve contient $400$ litres
+
+::: methode
+On résout $V(t) = 400$ en isolant l’exponentielle, puis avec le logarithme.
+:::
+
+::: etape Résolution
+$$
+\begin{aligned}
+V(t) = 400 &\iff 500 - 400e^{-0{,}1t} = 400 \\
+&\iff e^{-0{,}1t} = \frac{100}{400} = \frac{1}{4} \\
+&\iff -0{,}1t = \ln\left(\frac{1}{4}\right) = -\ln 4 \\
+&\iff t = 10\ln 4
+\end{aligned}
+$$
+:::
+
+::: etape Valeur approchée
+$10\ln 4 \approx 13{,}863$ minutes, et $0{,}863 \times 60 \approx 52$ secondes.
+
+[IMAGE_2]
+:::
+
+::: resultat
+La cuve contient $400$ litres à l’instant $t = 10\ln 4$, soit environ $13$ min $52$ s.
+:::
+
+## Question 5 : Volume entré entre la 5e et la 10e minute
+
+::: methode
+Le volume entré pendant cette durée est la variation de $V$ : $V(10) - V(5)$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+V(10) - V(5) &= \left(500 - 400e^{-1}\right) - \left(500 - 400e^{-0{,}5}\right) \\
+&= 400\left(e^{-0{,}5} - e^{-1}\right) \\
+&\approx 95{,}5
+\end{aligned}
+$$
+:::
+
+::: remarque
+Ce calcul sera noté $\displaystyle\int_5^{10} q(t)\,\mathrm{d}t$ dans le chapitre Calcul intégral : la quantité qui s’accumule est donnée par une primitive du débit.
+:::
+
+::: resultat
+Entre la 5e et la 10e minute, il entre environ $95{,}5$ litres d’eau dans la cuve.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $t \mapsto -400e^{-0{,}1t} + C$, avec $C \in \mathbb{R}$.
+2. $V(0) = -400 + C = 100$, donc $C = 500$ et $V(t) = 500 - 400e^{-0{,}1t}$.
+3. $V' = q \gt 0$ : $V$ est strictement croissante ; $\lim\limits_{t \to +\infty} V(t) = 500$ et $V(t) \lt 500$ : pas de débordement.
+4. $t = 10\ln 4 \approx 13$ min $52$ s.
+5. $V(10) - V(5) = 400\left(e^{-0{,}5} - e^{-1}\right) \approx 95{,}5$ L.
 
 ===

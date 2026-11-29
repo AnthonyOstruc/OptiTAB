@@ -82,3 +82,9 @@ Relecture visuelle : cours mobile entier, fiche et quatre nouveaux exercices (3,
 Outil : copie locale du contrôle courant, audits conservés, attente de fermeture Chrome bornée à deux secondes pour contourner le nettoyage temporaire Windows déjà identifié. Aucun outil commun ni moteur frontend modifié.
 
 Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intactes. Aucun import ni accès en base. Programme de 5e rentrée 2026, BO du 5 mars 2026 vérifié par la coordination ; prolongements identifiés.
+
+## Reprise des schémas — 17/11 11 h 00
+Reprise des schémas : 1 schéma de cours (partie III, 4 × 3² = 36 carreaux contre (4 × 3)² = 144 carreaux) et 1 schéma de corrigé (2838 Q5, carré de côté 2 + 4 : 36 carreaux, contre 4 + 16 = 20, il manque deux rectangles de 2 × 4). Partie II (carrés et cubes à connaître) : un tableau, pas de dessin utile. Exercices 2833, 2842, 2840 numériques. Contrôles : notion OK, aperçu OK, verif 190/190 ; pédagogie sous les seuils (cours 7 980 car., corrigé moyen 2 569), comme avant. Mis en ligne (sauvegarde avant_import_20261117-110024.json).
+
+## Passe finale — 18/11 08 h 04
+403 calculs refaits, aucun faux ; « 0,3² = 0,9 » (2833) réécrit en mots ; « 10² > 5³ » (2842) reformulé ; 2840 scindée ; 7 erreurs fréquentes rangées ; verif mis à jour ; schémas vérifiés, aucun à refaire

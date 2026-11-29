@@ -1,0 +1,263 @@
+{
+ "notion": 452,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\452_intensite-sonore-et-attenuation",
+ "date": "2026-11-12T08:31:00",
+ "cours": [
+  {
+   "id": 453,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nExploiter l’expression donnant le niveau d’intensité sonore d’un signal ; illustrer l’atténuation géométrique et l’atténuation par absorption ; évaluer l’atténuation d’un signal sonore lors de la traversée d’un matériau ou en s’éloignant de la source ; utiliser une échelle logarithmique ; connaître les risques liés à l’exposition sonore.\n:::\n\n::: prerequis\n- Onde sonore : onde mécanique, fréquence, propagation (classes de seconde et de première).\n- Puissance, énergie ; fonction logarithme décimal (mathématiques).\n:::\n\nUne conversation, un concert, un marteau-piqueur : notre oreille perçoit des sons dont les intensités varient d’un facteur mille milliards. Pour décrire une gamme aussi vaste, on utilise une **échelle logarithmique**, le décibel. Ce chapitre explique comment calculer un niveau sonore, comment il diminue avec la distance ou à travers un matériau, et pourquoi il faut protéger son audition.\n\n## I. Intensité sonore\n\n::: definition Intensité sonore\nL’**intensité sonore** $I$ est la puissance transportée par l’onde sonore par unité de surface perpendiculaire à la propagation :\n$$I = \\frac{P}{S}$$\navec $I$ en $\\mathrm{W\\cdot m^{-2}}$, $P$ en watts et $S$ en $\\mathrm{m^2}$.\n:::\n\n::: propriete Source ponctuelle\nUne source ponctuelle qui émet la puissance $P$ de façon identique dans toutes les directions répartit cette puissance sur des sphères de plus en plus grandes. À la distance $r$ :\n$$I = \\frac{P}{4\\pi r^2}$$\nQuand la distance double, l’intensité est divisée par $4$.\n:::\n\n[IMAGE_1]\n\n::: remarque\nL’oreille humaine perçoit des intensités comprises entre $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$ (seuil d’audibilité, à $1\\ \\mathrm{kHz}$) et environ $1\\ \\mathrm{W\\cdot m^{-2}}$ (seuil de douleur) : un rapport de $10^{12}$.\n:::\n\n## II. Niveau d’intensité sonore\n\n::: definition Niveau d’intensité sonore\nLe **niveau d’intensité sonore** $L$, en décibels (dB), est défini par\n$$L = 10\\,\\log\\left(\\frac{I}{I_0}\\right)$$\navec $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$. Réciproquement :\n$$I = I_0 \\times 10^{L/10}$$\n:::\n\n::: propriete Effet d’une multiplication de l’intensité\n- Intensité multipliée par $2$ : le niveau augmente de $10\\log 2 \\approx 3\\ \\mathrm{dB}$.\n- Intensité multipliée par $10$ : le niveau augmente de $10\\ \\mathrm{dB}$ ; par $100$ : de $20\\ \\mathrm{dB}$.\n- Des sources indépendantes : on **additionne les intensités**, pas les niveaux. Deux sources identiques donnent $3\\ \\mathrm{dB}$ de plus qu’une seule.\n:::\n\n[IMAGE_2]\n\n::: exemple Une conversation\nUne conversation produit une intensité $I = 1{,}0 \\times 10^{-6}\\ \\mathrm{W\\cdot m^{-2}}$ :\n$$\n\\begin{aligned}\nL &= 10\\,\\log\\left(\\frac{1{,}0 \\times 10^{-6}}{1{,}0 \\times 10^{-12}}\\right) \\\\\n&= 10\\,\\log(10^{6})\n\\end{aligned}\n$$\nsoit $L = 60\\ \\mathrm{dB}$. Deux conversations identiques : $63\\ \\mathrm{dB}$, et non $120\\ \\mathrm{dB}$ !\n:::\n\n::: attention\nLes décibels ne s’additionnent pas : on repasse toujours par les intensités, $I = I_0 \\times 10^{L/10}$, avant d’additionner.\n:::\n\n## III. Atténuation\n\n::: definition Atténuation\nL’**atténuation** $A$, en décibels, est la diminution du niveau d’intensité sonore entre deux points :\n$$A = L_1 - L_2$$\nUne atténuation de $10\\ \\mathrm{dB}$ divise l’intensité par $10$ ; une atténuation de $20\\ \\mathrm{dB}$ la divise par $100$.\n:::\n\n::: propriete Deux causes d’atténuation\n- **Atténuation géométrique** : en s’éloignant d’une source ponctuelle, la puissance se répartit sur une surface plus grande. Entre les distances $r_1$ et $r_2$ :\n$$A = 20\\,\\log\\left(\\frac{r_2}{r_1}\\right)$$\nDoubler la distance atténue de $6\\ \\mathrm{dB}$.\n- **Atténuation par absorption** : en traversant un matériau (mur, laine de roche, bouchons d’oreille), une partie de l’énergie sonore est absorbée et convertie en énergie interne. Elle dépend du matériau, de son épaisseur et de la fréquence.\n:::\n\n[IMAGE_3]\n\n::: exemple S’éloigner d’un haut-parleur\nÀ $2\\ \\mathrm{m}$ d’un haut-parleur, le niveau vaut $90\\ \\mathrm{dB}$. À $8\\ \\mathrm{m}$, la distance a été multipliée par $4$ :\n$$A = 20\\,\\log 4 \\approx 12\\ \\mathrm{dB}$$\ndonc $L \\approx 78\\ \\mathrm{dB}$ (si l’on néglige les réflexions et l’absorption par l’air).\n:::\n\n### Calculer le niveau avec Python\n\nLe programme calcule le niveau d’intensité sonore à plusieurs distances d’une source ponctuelle de puissance $P = 0{,}01\\ \\mathrm{W}$.\n\n```python\nfrom math import log10, pi\nP, I0 = 0.01, 1e-12\nfor r in [1, 2, 4, 8, 16]:\n    I = P / (4 * pi * r**2)\n    L = 10 * log10(I / I0)\n    print(r, round(L))\n```\n\n```console\n1 89\n2 83\n4 77\n8 71\n16 65\n```\n\nÀ chaque doublement de la distance, le niveau baisse de $6\\ \\mathrm{dB}$ : c’est l’atténuation géométrique.\n\n## IV. Protéger son audition\n\n::: propriete Risques auditifs\nAu-delà de $80\\ \\mathrm{dB}$, une exposition prolongée fatigue l’oreille ; à partir de $85\\ \\mathrm{dB}$, la durée d’exposition doit être limitée (au plus $8\\ \\mathrm{h}$ par jour, durée divisée par $2$ à chaque $3\\ \\mathrm{dB}$ de plus) ; vers $120\\ \\mathrm{dB}$, le son devient douloureux. Les lésions de l’oreille interne sont **irréversibles** : on se protège avec des bouchons ou un casque, et on s’éloigne des enceintes.\n:::\n\n::: retenir\n- $I = \\dfrac{P}{S}$ en $\\mathrm{W\\cdot m^{-2}}$ ; source ponctuelle : $I = \\dfrac{P}{4\\pi r^2}$.\n- $L = 10\\log\\left(\\dfrac{I}{I_0}\\right)$ en dB, $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n- On additionne les intensités, pas les niveaux : $\\times 2 \\Rightarrow +3\\ \\mathrm{dB}$, $\\times 10 \\Rightarrow +10\\ \\mathrm{dB}$.\n- Atténuation $A = L_1 - L_2$ ; géométrique : $-6\\ \\mathrm{dB}$ quand la distance double ; par absorption dans un matériau.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 391,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : intensité sonore, niveau d’intensité sonore en décibels, addition de sources, atténuation géométrique et par absorption, risques auditifs. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Intensité sonore\n\n1. $I = \\dfrac{P}{S}$ en $\\mathrm{W\\cdot m^{-2}}$.\n2. Source ponctuelle : $I = \\dfrac{P}{4\\pi r^2}$.\n3. Seuil d’audibilité $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$ ; douleur vers $1\\ \\mathrm{W\\cdot m^{-2}}$.\n\n## II. Niveau en décibels\n\n::: formule\n$$L = 10\\,\\log\\left(\\frac{I}{I_0}\\right)$$\n:::\n\n- Réciproque : $I = I_0 \\times 10^{L/10}$.\n- $I \\times 2$ : $+3\\ \\mathrm{dB}$ ; $I \\times 10$ : $+10\\ \\mathrm{dB}$.\n- Plusieurs sources : on additionne les **intensités**.\n\n[IMAGE_1]\n\n## III. Atténuation\n\n- $A = L_1 - L_2$ (dB) ; $10\\ \\mathrm{dB}$ d’atténuation divisent $I$ par $10$.\n- Géométrique : $A = 20\\,\\log\\left(\\dfrac{r_2}{r_1}\\right)$ ; $-6\\ \\mathrm{dB}$ quand $r$ double.\n- Par absorption : traversée d’un matériau.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Additionner des décibels : $60 + 60$ ne fait pas $120\\ \\mathrm{dB}$ mais $63\\ \\mathrm{dB}$.\n2. Écrire $\\ln$ au lieu de $\\log$ (logarithme décimal).\n3. Croire qu’un niveau double quand la distance est divisée par $2$ : il augmente de $6\\ \\mathrm{dB}$.\n4. Oublier $I_0$ dans le calcul de $L$.\n5. Négliger les risques : au-delà de $85\\ \\mathrm{dB}$, l’exposition doit être limitée.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6053,
+   "question": "<!-- optitab:1 -->\nOn donne $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$ et $L = 10\\,\\log\\left(\\dfrac{I}{I_0}\\right)$.\n\n1. Calculer le niveau d’intensité sonore d’un son d’intensité $I = 1{,}0 \\times 10^{-6}\\ \\mathrm{W\\cdot m^{-2}}$.\n2. Même question pour $I = 3{,}2 \\times 10^{-5}\\ \\mathrm{W\\cdot m^{-2}}$.\n3. Une tondeuse produit un niveau de $90\\ \\mathrm{dB}$. Calculer l’intensité sonore correspondante.\n4. Quel est le niveau d’intensité sonore d’un son d’intensité $I_0$ ? Que représente-t-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Premier son\n\n::: resultat\n$$\n\\begin{aligned}\nL &= 10\\,\\log\\left(\\frac{10^{-6}}{10^{-12}}\\right) \\\\\n&= 10\\,\\log(10^{6})\n\\end{aligned}\n$$\nsoit $L = 60\\ \\mathrm{dB}$.\n:::\n\n## Question 2 : Deuxième son\n\n::: resultat\n$$\\begin{aligned}L &= 10\\,\\log\\left(\\frac{3{,}2 \\times 10^{-5}}{10^{-12}}\\right) \\\\ &= 10\\,\\log(3{,}2 \\times 10^{7})\\end{aligned}$$\nsoit $L \\approx 75\\ \\mathrm{dB}$.\n:::\n\n## Question 3 : La tondeuse\n\n::: resultat\n$$I = I_0 \\times 10^{L/10} = 10^{-12} \\times 10^{9}$$\nsoit $I = 1{,}0 \\times 10^{-3}\\ \\mathrm{W\\cdot m^{-2}}$.\n:::\n\n## Question 4 : Le niveau zéro\n\n::: resultat\n$L = 10\\,\\log 1 = 0\\ \\mathrm{dB}$ : c’est le seuil d’audibilité, le son le plus faible que l’oreille perçoit (à $1\\ \\mathrm{kHz}$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $60\\ \\mathrm{dB}$.\n2. Environ $75\\ \\mathrm{dB}$.\n3. $I = 1{,}0 \\times 10^{-3}\\ \\mathrm{W\\cdot m^{-2}}$.\n4. $0\\ \\mathrm{dB}$ : seuil d’audibilité.",
+   "titre": "Découverte - Des watts aux décibels",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn donne $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$ et $L = 10\\,\\log\\left(\\dfrac{I}{I_0}\\right)$.\n\n1. Calculer le niveau d’intensité sonore d’un son d’intensité $I = 1{,}0 \\times 10^{-6}\\ \\mathrm{W\\cdot m^{-2}}$.\n2. Même question pour $I = 3{,}2 \\times 10^{-5}\\ \\mathrm{W\\cdot m^{-2}}$.\n3. Une tondeuse produit un niveau de $90\\ \\mathrm{dB}$. Calculer l’intensité sonore correspondante.\n4. Quel est le niveau d’intensité sonore d’un son d’intensité $I_0$ ? Que représente-t-il ?"
+  },
+  {
+   "id": 6054,
+   "question": "<!-- optitab:1 -->\nUn scooter produit, à quelques mètres, un niveau d’intensité sonore de $80\\ \\mathrm{dB}$.\n\n1. Deux scooters identiques passent côte à côte. Par combien l’intensité sonore est-elle multipliée ? Calculer le nouveau niveau.\n2. Même question pour dix scooters identiques.\n3. Un élève affirme : « deux scooters, c’est $160\\ \\mathrm{dB}$ ». Expliquer son erreur.\n4. L’oreille perçoit un son « deux fois plus fort » quand le niveau augmente d’environ $10\\ \\mathrm{dB}$. Combien faut-il de scooters pour cela ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux scooters\n\n::: resultat\nLes intensités s’additionnent : $I' = 2\\,I$. Donc\n$$L' = 10\\,\\log\\left(\\frac{2\\,I}{I_0}\\right) = L + 10\\,\\log 2$$\nsoit $L' \\approx 80 + 3 = 83\\ \\mathrm{dB}$.\n:::\n\n## Question 2 : Dix scooters\n\n::: resultat\n$L'' = L + 10\\,\\log 10 = 80 + 10 = 90\\ \\mathrm{dB}$.\n:::\n\n## Question 3 : L’erreur\n\n::: resultat\nIl additionne les niveaux en décibels. Or le décibel est une échelle logarithmique : ce sont les **intensités** qui s’additionnent.\n:::\n\n## Question 4 : Deux fois plus fort\n\n::: resultat\n$+10\\ \\mathrm{dB}$ correspond à une intensité multipliée par $10$ : il faut dix scooters.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Intensité $\\times 2$ : $83\\ \\mathrm{dB}$.\n2. $90\\ \\mathrm{dB}$.\n3. Il ne faut pas additionner les décibels.\n4. Dix scooters.",
+   "titre": "Découverte - Deux scooters font-ils deux fois plus de bruit ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn scooter produit, à quelques mètres, un niveau d’intensité sonore de $80\\ \\mathrm{dB}$.\n\n1. Deux scooters identiques passent côte à côte. Par combien l’intensité sonore est-elle multipliée ? Calculer le nouveau niveau.\n2. Même question pour dix scooters identiques.\n3. Un élève affirme : « deux scooters, c’est $160\\ \\mathrm{dB}$ ». Expliquer son erreur.\n4. L’oreille perçoit un son « deux fois plus fort » quand le niveau augmente d’environ $10\\ \\mathrm{dB}$. Combien faut-il de scooters pour cela ?"
+  },
+  {
+   "id": 6055,
+   "question": "<!-- optitab:1 -->\nUn haut-parleur, assimilé à une source ponctuelle, émet une puissance sonore $P = 0{,}50\\ \\mathrm{W}$ uniformément dans toutes les directions. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Sur quelle surface la puissance est-elle répartie à la distance $r$ ?\n2. Calculer l’intensité sonore à $2{,}0\\ \\mathrm{m}$, puis le niveau d’intensité sonore.\n3. Calculer le niveau à $20\\ \\mathrm{m}$. Par combien l’intensité a-t-elle été divisée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Surface\n\n[IMAGE_1]\n\n::: resultat\nSur une sphère de rayon $r$, de surface $4\\pi r^2$.\n:::\n\n## Question 2 : À 2 m\n\n::: resultat\n$$\n\\begin{aligned}\nI &= \\frac{P}{4\\pi r^2} \\\\\n&= \\frac{0{,}50}{4\\pi \\times 2{,}0^2} \\\\\n&\\approx 9{,}9 \\times 10^{-3}\\ \\mathrm{W\\cdot m^{-2}}\n\\end{aligned}\n$$\n$$L = 10\\,\\log\\left(\\frac{9{,}9 \\times 10^{-3}}{10^{-12}}\\right) \\approx 100\\ \\mathrm{dB}$$\n:::\n\n## Question 3 : À 20 m\n\n::: resultat\nLa distance est multipliée par $10$, donc l’intensité est divisée par $10^2 = 100$ : le niveau baisse de $20\\ \\mathrm{dB}$, $L \\approx 80\\ \\mathrm{dB}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Une sphère de surface $4\\pi r^2$.\n2. $I \\approx 9{,}9 \\times 10^{-3}\\ \\mathrm{W\\cdot m^{-2}}$ ; $L \\approx 100\\ \\mathrm{dB}$.\n3. $L \\approx 80\\ \\mathrm{dB}$ ; intensité divisée par $100$.",
+   "titre": "Découverte - Le haut-parleur",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn haut-parleur, assimilé à une source ponctuelle, émet une puissance sonore $P = 0{,}50\\ \\mathrm{W}$ uniformément dans toutes les directions. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Sur quelle surface la puissance est-elle répartie à la distance $r$ ?\n2. Calculer l’intensité sonore à $2{,}0\\ \\mathrm{m}$, puis le niveau d’intensité sonore.\n3. Calculer le niveau à $20\\ \\mathrm{m}$. Par combien l’intensité a-t-elle été divisée ?"
+  },
+  {
+   "id": 6057,
+   "question": "<!-- optitab:1 -->\n**Document.** Durée maximale d’exposition quotidienne : $8\\ \\mathrm{h}$ à $85\\ \\mathrm{dB}$ ; elle est divisée par $2$ chaque fois que le niveau augmente de $3\\ \\mathrm{dB}$.\n\nPrès de la scène d’un concert, le niveau atteint $105\\ \\mathrm{dB}$.\n\n1. Par combien l’intensité sonore est-elle multipliée quand on passe de $85$ à $105\\ \\mathrm{dB}$ ?\n2. Calculer la durée maximale d’exposition à $105\\ \\mathrm{dB}$, en minutes.\n3. Des bouchons d’oreille atténuent le son de $20\\ \\mathrm{dB}$. Quel niveau parvient au tympan ? Quelle durée d’exposition est alors permise ?\n4. De quel type d’atténuation s’agit-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rapport d’intensités\n\n::: resultat\n$+20\\ \\mathrm{dB}$ correspond à $10^{20/10} = 100$ : l’intensité est multipliée par $100$.\n:::\n\n## Question 2 : Durée à 105 dB\n\n::: resultat\n$\\dfrac{105 - 85}{3} \\approx 6{,}67$ divisions par $2$ :\n$$\\Delta t = \\frac{8\\ \\mathrm{h}}{2^{6{,}67}} \\approx 0{,}079\\ \\mathrm{h}$$\nsoit moins de $5\\ \\mathrm{min}$.\n:::\n\n## Question 3 : Avec les bouchons\n\n::: resultat\n$105 - 20 = 85\\ \\mathrm{dB}$ au tympan : la durée permise remonte à $8\\ \\mathrm{h}$.\n:::\n\n## Question 4 : Type d’atténuation\n\n::: resultat\nUne atténuation par absorption : le matériau des bouchons absorbe une partie de l’énergie sonore.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Par $100$.\n2. Environ $4{,}7\\ \\mathrm{min}$.\n3. $85\\ \\mathrm{dB}$ ; $8\\ \\mathrm{h}$.\n4. Par absorption.",
+   "titre": "Entraînement - Des bouchons au concert",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Durée maximale d’exposition quotidienne : $8\\ \\mathrm{h}$ à $85\\ \\mathrm{dB}$ ; elle est divisée par $2$ chaque fois que le niveau augmente de $3\\ \\mathrm{dB}$.\n\nPrès de la scène d’un concert, le niveau atteint $105\\ \\mathrm{dB}$.\n\n1. Par combien l’intensité sonore est-elle multipliée quand on passe de $85$ à $105\\ \\mathrm{dB}$ ?\n2. Calculer la durée maximale d’exposition à $105\\ \\mathrm{dB}$, en minutes.\n3. Des bouchons d’oreille atténuent le son de $20\\ \\mathrm{dB}$. Quel niveau parvient au tympan ? Quelle durée d’exposition est alors permise ?\n4. De quel type d’atténuation s’agit-il ?"
+  },
+  {
+   "id": 6059,
+   "question": "<!-- optitab:1 -->\nDans un atelier, à un poste de travail, une scie produit $85\\ \\mathrm{dB}$ et une ponceuse $80\\ \\mathrm{dB}$. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Calculer les intensités sonores $I_1$ et $I_2$ produites par chaque machine.\n2. En déduire le niveau d’intensité sonore quand les deux fonctionnent.\n3. On arrête la machine la plus bruyante. De combien le niveau baisse-t-il ? Et si l’on arrête l’autre ?\n4. Quelle machine faut-il insonoriser en priorité ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Intensités\n\n::: resultat\n$I_1 = 10^{-12} \\times 10^{8{,}5}$, soit $I_1 \\approx 3{,}16 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$, et $I_2 = 10^{-12} \\times 10^{8} = 1{,}0 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$.\n:::\n\n## Question 2 : Les deux ensemble\n\n::: resultat\n$I = I_1 + I_2 \\approx 4{,}16 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$ :\n$$\n\\begin{aligned}\nL &= 10\\,\\log\\left(\\frac{4{,}16 \\times 10^{-4}}{10^{-12}}\\right) \\\\\n&\\approx 86{,}2\\ \\mathrm{dB}\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Arrêter une machine\n\n::: resultat\n- Sans la scie : $80\\ \\mathrm{dB}$, soit $6{,}2\\ \\mathrm{dB}$ de moins.\n- Sans la ponceuse : $85\\ \\mathrm{dB}$, soit seulement $1{,}2\\ \\mathrm{dB}$ de moins.\n:::\n\n## Question 4 : Priorité\n\n::: resultat\nLa scie : elle fournit les trois quarts de l’intensité totale. Réduire le bruit de la source la plus forte est bien plus efficace.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $I_1 \\approx 3{,}16 \\times 10^{-4}$ ; $I_2 = 1{,}0 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$.\n2. $L \\approx 86{,}2\\ \\mathrm{dB}$.\n3. $-6{,}2\\ \\mathrm{dB}$ ; $-1{,}2\\ \\mathrm{dB}$.\n4. La scie.",
+   "titre": "Entraînement - Deux machines dans un atelier",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans un atelier, à un poste de travail, une scie produit $85\\ \\mathrm{dB}$ et une ponceuse $80\\ \\mathrm{dB}$. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Calculer les intensités sonores $I_1$ et $I_2$ produites par chaque machine.\n2. En déduire le niveau d’intensité sonore quand les deux fonctionnent.\n3. On arrête la machine la plus bruyante. De combien le niveau baisse-t-il ? Et si l’on arrête l’autre ?\n4. Quelle machine faut-il insonoriser en priorité ?"
+  },
+  {
+   "id": 6056,
+   "question": "<!-- optitab:1 -->\nÀ $5{,}0\\ \\mathrm{m}$ d’un marteau-piqueur, assimilé à une source ponctuelle, un sonomètre indique $95\\ \\mathrm{dB}$. On néglige l’absorption par l’air et les réflexions.\n\n1. Montrer que l’atténuation géométrique entre les distances $r_1$ et $r_2$ vaut $A = 20\\,\\log\\left(\\dfrac{r_2}{r_1}\\right)$.\n2. Calculer le niveau à $10\\ \\mathrm{m}$, puis à $50\\ \\mathrm{m}$.\n3. À quelle distance le niveau descend-il à $70\\ \\mathrm{dB}$ ?\n4. Pourquoi un sonomètre placé dans une rue étroite mesure-t-il un niveau plus élevé que prévu ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Atténuation géométrique\n\n::: resultat\n$\\dfrac{I_1}{I_2} = \\dfrac{r_2^2}{r_1^2}$, donc\n$$A = 10\\,\\log\\left(\\frac{I_1}{I_2}\\right) = 10\\,\\log\\left(\\frac{r_2}{r_1}\\right)^2$$\nsoit $A = 20\\,\\log\\left(\\dfrac{r_2}{r_1}\\right)$.\n:::\n\n## Question 2 : Deux distances\n\n::: resultat\n- À $10\\ \\mathrm{m}$ : $A = 20\\,\\log 2 \\approx 6\\ \\mathrm{dB}$, $L \\approx 89\\ \\mathrm{dB}$.\n- À $50\\ \\mathrm{m}$ : $A = 20\\,\\log 10 = 20\\ \\mathrm{dB}$, $L = 75\\ \\mathrm{dB}$.\n:::\n\n## Question 3 : Distance pour 70 dB\n\n[IMAGE_1]\n\n::: resultat\nIl faut $A = 25\\ \\mathrm{dB}$ : $\\log\\left(\\dfrac{r_2}{5{,}0}\\right) = 1{,}25$, d’où\n$$r_2 = 5{,}0 \\times 10^{1{,}25} \\approx 89\\ \\mathrm{m}$$\n:::\n\n## Question 4 : La rue étroite\n\n::: resultat\nLes façades réfléchissent le son : le sonomètre reçoit en plus les ondes réfléchies, dont les intensités s’ajoutent à celle de l’onde directe.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $I \\propto \\dfrac{1}{r^2}$, donc $A = 20\\log\\dfrac{r_2}{r_1}$.\n2. $89\\ \\mathrm{dB}$ ; $75\\ \\mathrm{dB}$.\n3. Environ $89\\ \\mathrm{m}$.\n4. Réflexions sur les façades.",
+   "titre": "Entraînement - S’éloigner du chantier",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nÀ $5{,}0\\ \\mathrm{m}$ d’un marteau-piqueur, assimilé à une source ponctuelle, un sonomètre indique $95\\ \\mathrm{dB}$. On néglige l’absorption par l’air et les réflexions.\n\n1. Montrer que l’atténuation géométrique entre les distances $r_1$ et $r_2$ vaut $A = 20\\,\\log\\left(\\dfrac{r_2}{r_1}\\right)$.\n2. Calculer le niveau à $10\\ \\mathrm{m}$, puis à $50\\ \\mathrm{m}$.\n3. À quelle distance le niveau descend-il à $70\\ \\mathrm{dB}$ ?\n4. Pourquoi un sonomètre placé dans une rue étroite mesure-t-il un niveau plus élevé que prévu ?"
+  },
+  {
+   "id": 6058,
+   "question": "<!-- optitab:1 -->\nOn place un haut-parleur dans une boîte fermée par un panneau isolant. Un sonomètre placé à $1\\ \\mathrm{m}$ du haut-parleur mesure $78\\ \\mathrm{dB}$ sans le panneau et $52\\ \\mathrm{dB}$ avec le panneau, à la même distance.\n\n[IMAGE_1]\n\n1. Pourquoi faut-il garder la même distance entre le haut-parleur et le sonomètre ?\n2. Calculer l’atténuation due au panneau.\n3. Par combien le panneau divise-t-il l’intensité sonore ?\n4. On ajoute un second panneau identique. Prévoir le niveau mesuré.\n5. L’atténuation d’un matériau dépend souvent de la fréquence. Proposer un protocole pour le vérifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Même distance\n\n::: resultat\nPour que l’atténuation géométrique soit la même dans les deux mesures : la différence ne vient alors que du panneau.\n:::\n\n## Question 2 : Atténuation\n\n::: resultat\n$A = 78 - 52 = 26\\ \\mathrm{dB}$.\n:::\n\n## Question 3 : Rapport d’intensités\n\n::: resultat\n$\\dfrac{I_{\\text{sans}}}{I_{\\text{avec}}} = 10^{26/10} = 10^{2{,}6} \\approx 400$.\n:::\n\n## Question 4 : Deux panneaux\n\n::: resultat\nChaque panneau atténue de $26\\ \\mathrm{dB}$ : $A = 52\\ \\mathrm{dB}$ et $L \\approx 78 - 52 = 26\\ \\mathrm{dB}$ (si le son ne contourne pas les panneaux).\n:::\n\n## Question 5 : Protocole\n\n::: resultat\nAlimenter le haut-parleur avec un générateur basse fréquence, régler plusieurs fréquences (par exemple $250$, $1\\,000$ et $4\\,000\\ \\mathrm{Hz}$), mesurer à chaque fois le niveau avec et sans panneau, à distance fixe, et comparer les atténuations.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Même atténuation géométrique.\n2. $A = 26\\ \\mathrm{dB}$.\n3. Environ $400$.\n4. Environ $26\\ \\mathrm{dB}$.\n5. Mesures avec et sans panneau à plusieurs fréquences.",
+   "titre": "Entraînement - Tester un panneau isolant",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn place un haut-parleur dans une boîte fermée par un panneau isolant. Un sonomètre placé à $1\\ \\mathrm{m}$ du haut-parleur mesure $78\\ \\mathrm{dB}$ sans le panneau et $52\\ \\mathrm{dB}$ avec le panneau, à la même distance.\n\n[IMAGE_1]\n\n1. Pourquoi faut-il garder la même distance entre le haut-parleur et le sonomètre ?\n2. Calculer l’atténuation due au panneau.\n3. Par combien le panneau divise-t-il l’intensité sonore ?\n4. On ajoute un second panneau identique. Prévoir le niveau mesuré.\n5. L’atténuation d’un matériau dépend souvent de la fréquence. Proposer un protocole pour le vérifier."
+  },
+  {
+   "id": 6060,
+   "question": "<!-- optitab:1 -->\nUn haut-parleur de puissance sonore $P = 0{,}50\\ \\mathrm{W}$, assimilé à une source ponctuelle, est installé en plein air. On cherche, mètre par mètre, la distance à partir de laquelle le niveau ne dépasse plus $60\\ \\mathrm{dB}$.\n\n```python\nfrom math import log10, pi\nP, I0 = 0.5, 1e-12\nr = 1\nL = 10 * log10(P/(4*pi*r**2)/I0)\nwhile L > 60:\n    r = r + 1\n    L = ...\nprint(r)\n```\n\n1. Calculer le niveau à $1\\ \\mathrm{m}$.\n2. Compléter la ligne 7.\n3. Le programme affiche `200`. Retrouver ce résultat par le calcul.\n4. En pratique, on mesure moins de $60\\ \\mathrm{dB}$ bien avant $200\\ \\mathrm{m}$. Quels phénomènes le modèle néglige-t-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Niveau à 1 m\n\n::: resultat\n$I = \\dfrac{0{,}50}{4\\pi} \\approx 4{,}0 \\times 10^{-2}\\ \\mathrm{W\\cdot m^{-2}}$, donc $L \\approx 106\\ \\mathrm{dB}$.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    L = 10*log10(P/(4*pi*r**2)/I0)\n```\n:::\n\n## Question 3 : Vérification\n\n::: resultat\nIl faut $20\\,\\log r \\ge 106 - 60 = 46$, soit $r \\ge 10^{2{,}3} \\approx 199{,}5\\ \\mathrm{m}$. Le premier nombre entier de mètres qui convient est $200$.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Limites\n\n::: resultat\nL’absorption du son par l’air (surtout aux hautes fréquences), les obstacles et la végétation, et le sol qui absorbe une partie de l’énergie ; le vent et la température modifient aussi la propagation.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $L \\approx 106\\ \\mathrm{dB}$.\n2. `L = 10*log10(P/(4*pi*r**2)/I0)`.\n3. $r \\ge 10^{2{,}3} \\approx 199{,}5\\ \\mathrm{m}$, donc $200\\ \\mathrm{m}$.\n4. Absorption par l’air, obstacles, sol, vent.",
+   "titre": "Problème - À quelle distance du haut-parleur ?",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn haut-parleur de puissance sonore $P = 0{,}50\\ \\mathrm{W}$, assimilé à une source ponctuelle, est installé en plein air. On cherche, mètre par mètre, la distance à partir de laquelle le niveau ne dépasse plus $60\\ \\mathrm{dB}$.\n\n```python\nfrom math import log10, pi\nP, I0 = 0.5, 1e-12\nr = 1\nL = 10 * log10(P/(4*pi*r**2)/I0)\nwhile L > 60:\n    r = r + 1\n    L = ...\nprint(r)\n```\n\n1. Calculer le niveau à $1\\ \\mathrm{m}$.\n2. Compléter la ligne 7.\n3. Le programme affiche `200`. Retrouver ce résultat par le calcul.\n4. En pratique, on mesure moins de $60\\ \\mathrm{dB}$ bien avant $200\\ \\mathrm{m}$. Quels phénomènes le modèle néglige-t-il ?"
+  },
+  {
+   "id": 6062,
+   "question": "<!-- optitab:1 -->\nUne sirène d’alerte, assimilée à une source ponctuelle, produit un niveau de $120\\ \\mathrm{dB}$ à $1{,}0\\ \\mathrm{m}$. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$. On néglige l’absorption par l’air.\n\n1. Calculer l’intensité sonore à $1{,}0\\ \\mathrm{m}$, puis la puissance sonore de la sirène.\n2. Jusqu’à quelle distance le niveau dépasse-t-il $85\\ \\mathrm{dB}$ ?\n3. Pour être entendue, la sirène doit dépasser d’au moins $10\\ \\mathrm{dB}$ le bruit de fond d’une ville, $60\\ \\mathrm{dB}$. Calculer la portée de la sirène.\n4. On installe deux sirènes identiques au même endroit. De combien la portée augmente-t-elle ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Intensité et puissance\n\n::: resultat\n$I = 10^{-12} \\times 10^{12} = 1{,}0\\ \\mathrm{W\\cdot m^{-2}}$ ; $P = I \\times 4\\pi r^2 = 4\\pi \\approx 12{,}6\\ \\mathrm{W}$.\n:::\n\n## Question 2 : Zone dangereuse\n\n::: resultat\n$20\\,\\log r = 120 - 85 = 35$, soit $r = 10^{1{,}75} \\approx 56\\ \\mathrm{m}$.\n:::\n\n## Question 3 : Portée\n\n::: resultat\nIl faut $L \\ge 70\\ \\mathrm{dB}$ : $20\\,\\log r \\le 50$, soit $r \\le 10^{2{,}5} \\approx 316\\ \\mathrm{m}$.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Deux sirènes\n\n::: resultat\nLe niveau à $1\\ \\mathrm{m}$ passe à $123\\ \\mathrm{dB}$ : $20\\,\\log r \\le 53$, $r \\le 10^{2{,}65} \\approx 447\\ \\mathrm{m}$. La portée n’est multipliée que par $\\sqrt{2} \\approx 1{,}41$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $I = 1{,}0\\ \\mathrm{W\\cdot m^{-2}}$ ; $P \\approx 12{,}6\\ \\mathrm{W}$.\n2. Environ $56\\ \\mathrm{m}$.\n3. Environ $316\\ \\mathrm{m}$.\n4. Environ $447\\ \\mathrm{m}$ (portée $\\times \\sqrt{2}$).",
+   "titre": "Problème - La sirène d’alerte",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne sirène d’alerte, assimilée à une source ponctuelle, produit un niveau de $120\\ \\mathrm{dB}$ à $1{,}0\\ \\mathrm{m}$. $I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$. On néglige l’absorption par l’air.\n\n1. Calculer l’intensité sonore à $1{,}0\\ \\mathrm{m}$, puis la puissance sonore de la sirène.\n2. Jusqu’à quelle distance le niveau dépasse-t-il $85\\ \\mathrm{dB}$ ?\n3. Pour être entendue, la sirène doit dépasser d’au moins $10\\ \\mathrm{dB}$ le bruit de fond d’une ville, $60\\ \\mathrm{dB}$. Calculer la portée de la sirène.\n4. On installe deux sirènes identiques au même endroit. De combien la portée augmente-t-elle ?"
+  },
+  {
+   "id": 6061,
+   "question": "<!-- optitab:1 -->\nLe long d’une route, à $10\\ \\mathrm{m}$ de la chaussée, on mesure $80\\ \\mathrm{dB}$. Des maisons sont construites à $80\\ \\mathrm{m}$. On modélise la route par une source ponctuelle et on néglige l’absorption par l’air.\n\n**Document.** Valeur limite recommandée à l’extérieur des habitations, la nuit : $55\\ \\mathrm{dB}$. Un mur anti-bruit apporte une atténuation supplémentaire de $15\\ \\mathrm{dB}$.\n\n1. Calculer le niveau d’intensité sonore au niveau des maisons sans mur.\n2. Est-il inférieur à la valeur limite ?\n3. Calculer le niveau avec le mur anti-bruit. Conclure.\n4. De quel type d’atténuation s’agit-il pour le mur ?\n5. En réalité, une route se comporte plutôt comme une source en ligne : l’atténuation n’est que de $3\\ \\mathrm{dB}$ quand la distance double. Refaire le calcul sans mur et commenter.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Sans mur\n\n::: resultat\n$$A = 20\\,\\log\\left(\\frac{80}{10}\\right) = 20\\,\\log 8 \\approx 18\\ \\mathrm{dB}$$\ndonc $L \\approx 80 - 18 = 62\\ \\mathrm{dB}$.\n:::\n\n## Question 2 : Valeur limite\n\n::: resultat\n$62\\ \\mathrm{dB} \\gt 55\\ \\mathrm{dB}$ : la valeur limite est dépassée.\n:::\n\n## Question 3 : Avec le mur\n\n::: resultat\n$L \\approx 62 - 15 = 47\\ \\mathrm{dB}$, sous la limite : le mur est efficace.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Type\n\n::: resultat\nLe mur réfléchit et absorbe le son : c’est une atténuation par absorption (et par réflexion), pas une atténuation géométrique.\n:::\n\n## Question 5 : Source en ligne\n\n::: resultat\nDe $10$ à $80\\ \\mathrm{m}$, la distance double $3$ fois ($80 = 10 \\times 2^3$) : $A = 3 \\times 3 = 9\\ \\mathrm{dB}$ et $L \\approx 71\\ \\mathrm{dB}$. Le bruit d’une route décroît bien plus lentement que celui d’une source ponctuelle : le mur est d’autant plus nécessaire.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $L \\approx 62\\ \\mathrm{dB}$.\n2. Non, il dépasse $55\\ \\mathrm{dB}$.\n3. $L \\approx 47\\ \\mathrm{dB}$ : sous la limite.\n4. Absorption (et réflexion).\n5. $L \\approx 71\\ \\mathrm{dB}$ : décroissance plus lente.",
+   "titre": "Problème - Le mur anti-bruit",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLe long d’une route, à $10\\ \\mathrm{m}$ de la chaussée, on mesure $80\\ \\mathrm{dB}$. Des maisons sont construites à $80\\ \\mathrm{m}$. On modélise la route par une source ponctuelle et on néglige l’absorption par l’air.\n\n**Document.** Valeur limite recommandée à l’extérieur des habitations, la nuit : $55\\ \\mathrm{dB}$. Un mur anti-bruit apporte une atténuation supplémentaire de $15\\ \\mathrm{dB}$.\n\n1. Calculer le niveau d’intensité sonore au niveau des maisons sans mur.\n2. Est-il inférieur à la valeur limite ?\n3. Calculer le niveau avec le mur anti-bruit. Conclure.\n4. De quel type d’atténuation s’agit-il pour le mur ?\n5. En réalité, une route se comporte plutôt comme une source en ligne : l’atténuation n’est que de $3\\ \\mathrm{dB}$ quand la distance double. Refaire le calcul sans mur et commenter."
+  },
+  {
+   "id": 6063,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Dans la cabine d’un avion de ligne, le niveau sonore moyen est de $80\\ \\mathrm{dB}$, surtout dû à des sons graves (moins de $500\\ \\mathrm{Hz}$).\n\n**Document 2.** Un casque à réduction de bruit combine deux effets : une atténuation **passive** par ses coussinets (environ $15\\ \\mathrm{dB}$, surtout efficace pour les sons aigus) et une atténuation **active** pour les sons graves : un microphone capte le bruit et le haut-parleur émet une onde de même amplitude, en opposition de phase, qui l’annule en grande partie (environ $20\\ \\mathrm{dB}$ supplémentaires).\n\n$I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Calculer l’intensité sonore dans la cabine.\n2. Quel niveau perçoit un passager équipé d’un casque passif seulement ? Avec la réduction active ?\n3. Par combien l’intensité perçue est-elle divisée avec les deux effets ?\n4. Quel phénomène ondulatoire la réduction active exploite-t-elle ?\n5. Pourquoi la réduction active est-elle surtout efficace pour les sons graves ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Intensité\n\n::: resultat\n$I = 10^{-12} \\times 10^{8} = 1{,}0 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$.\n:::\n\n## Question 2 : Niveaux perçus\n\n::: resultat\n- Passif seul : $80 - 15 = 65\\ \\mathrm{dB}$.\n- Passif et actif : $65 - 20 = 45\\ \\mathrm{dB}$, le niveau d’une bibliothèque calme.\n:::\n\n## Question 3 : Rapport\n\n::: resultat\nAtténuation totale : $35\\ \\mathrm{dB}$, soit une intensité divisée par $10^{3{,}5} \\approx 3\\,200$.\n:::\n\n## Question 4 : Phénomène\n\n::: resultat\nDes **interférences destructives** : deux ondes de même amplitude en opposition de phase s’annulent.\n:::\n\n## Question 5 : Sons graves\n\n::: resultat\nLes sons graves ont de grandes longueurs d’onde et varient lentement : le circuit électronique a le temps de produire l’onde opposée, et un petit décalage de position ou de temps ne détruit pas l’opposition de phase. Les sons aigus, eux, sont déjà bien atténués par les coussinets.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $I = 1{,}0 \\times 10^{-4}\\ \\mathrm{W\\cdot m^{-2}}$.\n2. $65\\ \\mathrm{dB}$ ; $45\\ \\mathrm{dB}$.\n3. Environ $3\\,200$.\n4. Interférences destructives.\n5. Grandes longueurs d’onde, signaux lents.",
+   "titre": "Type bac - Le casque à réduction de bruit",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Dans la cabine d’un avion de ligne, le niveau sonore moyen est de $80\\ \\mathrm{dB}$, surtout dû à des sons graves (moins de $500\\ \\mathrm{Hz}$).\n\n**Document 2.** Un casque à réduction de bruit combine deux effets : une atténuation **passive** par ses coussinets (environ $15\\ \\mathrm{dB}$, surtout efficace pour les sons aigus) et une atténuation **active** pour les sons graves : un microphone capte le bruit et le haut-parleur émet une onde de même amplitude, en opposition de phase, qui l’annule en grande partie (environ $20\\ \\mathrm{dB}$ supplémentaires).\n\n$I_0 = 1{,}0 \\times 10^{-12}\\ \\mathrm{W\\cdot m^{-2}}$.\n\n1. Calculer l’intensité sonore dans la cabine.\n2. Quel niveau perçoit un passager équipé d’un casque passif seulement ? Avec la réduction active ?\n3. Par combien l’intensité perçue est-elle divisée avec les deux effets ?\n4. Quel phénomène ondulatoire la réduction active exploite-t-elle ?\n5. Pourquoi la réduction active est-elle surtout efficace pour les sons graves ?"
+  },
+  {
+   "id": 6064,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Pour un concert en plein air, on empile $4$ enceintes identiques. À $10\\ \\mathrm{m}$ de la scène, chaque enceinte seule produirait $104\\ \\mathrm{dB}$. L’ensemble est assimilé à une source ponctuelle.\n\n**Document 2.** Réglementation : le niveau ne doit pas dépasser $102\\ \\mathrm{dB}$ (moyenné) en tout endroit accessible au public.\n\n1. Calculer le niveau à $10\\ \\mathrm{m}$ avec les $4$ enceintes.\n2. Calculer le niveau à $40\\ \\mathrm{m}$ et à $100\\ \\mathrm{m}$ (atténuation géométrique seule).\n3. À partir de quelle distance le public peut-il se placer pour respecter la réglementation ?\n4. Un spectateur à $40\\ \\mathrm{m}$ porte des bouchons qui atténuent de $20\\ \\mathrm{dB}$. Quel niveau parvient à ses tympans ?\n5. Pourquoi les enceintes sont-elles souvent orientées vers le public et non vers les habitations voisines ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Quatre enceintes\n\n::: resultat\nL’intensité est multipliée par $4$ : $L = 104 + 10\\,\\log 4 \\approx 104 + 6 = 110\\ \\mathrm{dB}$.\n:::\n\n## Question 2 : Plus loin\n\n::: resultat\n- À $40\\ \\mathrm{m}$ : $A = 20\\,\\log 4 \\approx 12\\ \\mathrm{dB}$, $L \\approx 98\\ \\mathrm{dB}$.\n- À $100\\ \\mathrm{m}$ : $A = 20\\,\\log 10 = 20\\ \\mathrm{dB}$, $L = 90\\ \\mathrm{dB}$.\n:::\n\n## Question 3 : Distance minimale\n\n::: resultat\nIl faut $A \\ge 110 - 102 = 8\\ \\mathrm{dB}$ : $20\\,\\log\\left(\\dfrac{r}{10}\\right) \\ge 8$, d’où\n$$r \\ge 10 \\times 10^{0{,}4} \\approx 25\\ \\mathrm{m}$$\n:::\n\n[IMAGE_1]\n\n## Question 4 : Bouchons\n\n::: resultat\n$98 - 20 = 78\\ \\mathrm{dB}$ : sous le seuil de risque de $85\\ \\mathrm{dB}$.\n:::\n\n## Question 5 : Orientation\n\n::: resultat\nUne enceinte n’émet pas de la même façon dans toutes les directions : en l’orientant vers le public, on limite l’intensité envoyée vers les habitations.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $L \\approx 110\\ \\mathrm{dB}$.\n2. $98\\ \\mathrm{dB}$ ; $90\\ \\mathrm{dB}$.\n3. À partir d’environ $25\\ \\mathrm{m}$.\n4. $78\\ \\mathrm{dB}$.\n5. Pour limiter le bruit vers les habitations.",
+   "titre": "Type bac - Un concert en plein air",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Pour un concert en plein air, on empile $4$ enceintes identiques. À $10\\ \\mathrm{m}$ de la scène, chaque enceinte seule produirait $104\\ \\mathrm{dB}$. L’ensemble est assimilé à une source ponctuelle.\n\n**Document 2.** Réglementation : le niveau ne doit pas dépasser $102\\ \\mathrm{dB}$ (moyenné) en tout endroit accessible au public.\n\n1. Calculer le niveau à $10\\ \\mathrm{m}$ avec les $4$ enceintes.\n2. Calculer le niveau à $40\\ \\mathrm{m}$ et à $100\\ \\mathrm{m}$ (atténuation géométrique seule).\n3. À partir de quelle distance le public peut-il se placer pour respecter la réglementation ?\n4. Un spectateur à $40\\ \\mathrm{m}$ porte des bouchons qui atténuent de $20\\ \\mathrm{dB}$. Quel niveau parvient à ses tympans ?\n5. Pourquoi les enceintes sont-elles souvent orientées vers le public et non vers les habitations voisines ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1859,
+   "proprietaire": 453,
+   "position": 1,
+   "image": "cours_images/v1_n452_co453_1_c_spheres.png",
+   "legende": null,
+   "alt_text": "Une source ponctuelle émet dans toutes les directions : la même puissance traverse une petite surface à la distance r et une surface quatre fois plus grande à la distance 2r ; à la distance 2r, la surface est multipliée par 4 et l'intensité divisée par 4",
+   "title_text": "",
+   "width": 363,
+   "height": 218
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1860,
+   "proprietaire": 453,
+   "position": 2,
+   "image": "cours_images/v1_n452_co453_2_c_echelle.png",
+   "legende": null,
+   "alt_text": "Échelle verticale des niveaux sonores en décibels : 0 dB seuil d'audibilité, 30 dB chuchotement, 60 dB conversation, 85 dB risque et exposition limitée, 100 dB concert ou discothèque, 120 dB seuil de douleur ; zone verte jusqu'à 80 dB, orange jusqu'à 100 ",
+   "title_text": "",
+   "width": 326,
+   "height": 308
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1861,
+   "proprietaire": 453,
+   "position": 3,
+   "image": "cours_images/v1_n452_co453_3_c_attenuation.png",
+   "legende": null,
+   "alt_text": "Niveau L en décibels en fonction de la distance r en mètres pour une source ponctuelle : 89 dB à 1 m, 83 à 2 m, 77 à 4 m, 71 à 8 m, 65 à 16 m ; le niveau baisse de 6 dB à chaque doublement de la distance",
+   "title_text": "",
+   "width": 400,
+   "height": 274
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 648,
+   "proprietaire": 391,
+   "position": 1,
+   "image": "synthesis_images/v1_n452_fi391_1_c_echelle.png",
+   "legende": null,
+   "alt_text": "Échelle des niveaux sonores : 0 dB seuil d'audibilité, 60 dB conversation, 85 dB risque, 120 dB seuil de douleur",
+   "title_text": "",
+   "width": 326,
+   "height": 308
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6681,
+   "proprietaire": 6055,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6055_1_c_spheres.png",
+   "legende": null,
+   "alt_text": "Source ponctuelle : la puissance se répartit sur des sphères de surface 4 pi r au carré ; à la distance 2r, intensité divisée par 4",
+   "title_text": "",
+   "width": 363,
+   "height": 218
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6682,
+   "proprietaire": 6056,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6056_1_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Niveau L en fonction de la distance r : 95 dB à 5 m, la courbe décroît et coupe la droite L égale 70 dB à r égal 89 m",
+   "title_text": "",
+   "width": 406,
+   "height": 274
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6683,
+   "proprietaire": 6058,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6058_1_ex6_dispositif.png",
+   "legende": null,
+   "alt_text": "Haut-parleur dans une boîte fermée par un panneau isolant ; un sonomètre est placé à 1 m du haut-parleur, derrière le panneau",
+   "title_text": "",
+   "width": 276,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6684,
+   "proprietaire": 6060,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6060_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Niveau L en fonction de r en échelle logarithmique : une droite qui part de 106 dB à 1 m et coupe le niveau 60 dB à 200 m",
+   "title_text": "",
+   "width": 406,
+   "height": 274
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6686,
+   "proprietaire": 6062,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6062_1_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Niveau en fonction de la distance en échelle logarithmique : pour une sirène, le niveau descend à 85 dB à 56 m et à 70 dB à 316 m ; pour deux sirènes, courbe en pointillés 3 dB plus haut, qui atteint 70 dB à 447 m",
+   "title_text": "",
+   "width": 416,
+   "height": 284
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6685,
+   "proprietaire": 6061,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6061_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "La route à gauche, à 80 dB à 10 m ; un mur anti-bruit ; des maisons à 80 m : 62 dB sans mur, 47 dB avec le mur",
+   "title_text": "",
+   "width": 335,
+   "height": 144
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6687,
+   "proprietaire": 6064,
+   "position": 1,
+   "image": "exercice_images/v1_n452_ex6064_1_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Niveau en fonction de la distance : 110 dB à 10 m, la courbe coupe la limite de 102 dB à 25 m, puis passe par 98 dB à 40 m et 90 dB à 100 m",
+   "title_text": "",
+   "width": 406,
+   "height": 274
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

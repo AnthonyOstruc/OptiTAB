@@ -1,0 +1,2300 @@
+=== Approfondissement - Commuter dans l’anneau des matrices : diagonales, centre et trace
+Id: 5690
+Difficulté: hard
+Image: v1_n466_ex5690_1_e9_dm_md.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $n \ge 2$. On dit que deux matrices $A$ et $B$ de $\mathcal{M}_n(\mathbb{K})$ **commutent** si $AB = BA$. On note $E_{i,j}$ les matrices élémentaires de $\mathcal{M}_n(\mathbb{K})$.
+
+1. Les matrices qui commutent avec une matrice diagonale.
+   - a) Soient $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ et $M = (m_{i,j}) \in \mathcal{M}_n(\mathbb{K})$. Montrer que $[DM - MD]_{i,j} = (\lambda_i - \lambda_j)\,m_{i,j}$.
+   - b) On suppose les $\lambda_i$ deux à deux distincts. Montrer que $M$ commute avec $D$ si et seulement si $M$ est diagonale.
+   - c) Déterminer les matrices de $\mathcal{M}_3(\mathbb{K})$ qui commutent avec $\operatorname{diag}(1, 1, 2)$. Que montre cet exemple ?
+2. Le centre de $\mathcal{M}_n(\mathbb{K})$. On cherche les matrices $Z$ qui commutent avec **toutes** les matrices de $\mathcal{M}_n(\mathbb{K})$.
+   - a) Montrer qu’une telle matrice $Z$ est diagonale.
+   - b) Pour $2 \le j \le n$, calculer $ZE_{1,j}$ et $E_{1,j}Z$, et en déduire que $Z$ est une matrice scalaire. Conclure.
+3. Soit $Z$ une matrice qui commute avec toutes les matrices **inversibles** de $\mathcal{M}_n(\mathbb{K})$. En écrivant chaque $E_{i,j}$ comme différence de deux matrices inversibles, montrer que $Z$ commute avec toutes les matrices, puis conclure.
+4. La trace d’une matrice $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$ est la somme de ses coefficients diagonaux : $\operatorname{tr}(A) = \sum_{i=1}^{n} a_{i,i}$.
+   - a) Montrer que $\operatorname{tr}(\lambda A + \mu B) = \lambda\operatorname{tr}(A) + \mu\operatorname{tr}(B)$ et que $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, pour toutes $A$, $B$ de $\mathcal{M}_n(\mathbb{K})$ et tous scalaires $\lambda$, $\mu$.
+   - b) En déduire qu’il n’existe pas de matrices $A$ et $B$ de $\mathcal{M}_n(\mathbb{K})$ telles que $AB - BA = I_n$.
+   - c) Calculer $E_{1,2}E_{2,1} - E_{2,1}E_{1,2}$. Une différence $AB - BA$ peut-elle être une matrice diagonale non nulle ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les matrices qui commutent avec une matrice diagonale
+
+::: methode
+Multiplier $M$ à gauche par une matrice diagonale multiplie chaque **ligne** de $M$ par un coefficient ; multiplier à droite multiplie chaque **colonne**. On compare donc les deux produits coefficient par coefficient.
+:::
+
+::: etape a) Le coefficient de $DM - MD$
+Comme $[D]_{i,k} = \lambda_i\delta_{i,k}$, le symbole de Kronecker ne garde qu’un terme dans chaque somme :
+$$[DM]_{i,j} = \sum_{k=1}^{n}\lambda_i\delta_{i,k}\,m_{k,j} = \lambda_i\,m_{i,j}$$
+$$[MD]_{i,j} = \sum_{k=1}^{n}m_{i,k}\,\lambda_k\delta_{k,j} = m_{i,j}\,\lambda_j$$
+d’où $[DM - MD]_{i,j} = (\lambda_i - \lambda_j)\,m_{i,j}$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Des coefficients diagonaux distincts
+$M$ commute avec $D$ si et seulement si $(\lambda_i - \lambda_j)m_{i,j} = 0$ pour tous $i$, $j$. Pour $i \ne j$, on a $\lambda_i - \lambda_j \ne 0$, donc la condition équivaut à $m_{i,j} = 0$ ; pour $i = j$, elle est toujours vraie. Ainsi, $M$ commute avec $D$ si et seulement si $M$ est diagonale.
+:::
+
+::: etape c) Un coefficient répété
+Avec $\lambda_1 = \lambda_2 = 1$ et $\lambda_3 = 2$, la condition $(\lambda_i - \lambda_j)m_{i,j} = 0$ n’impose rien pour $(i, j) \in \{1, 2\}^2$, mais impose $m_{1,3} = m_{2,3} = m_{3,1} = m_{3,2} = 0$. Les matrices qui commutent avec $\operatorname{diag}(1, 1, 2)$ sont donc les
+$$\begin{pmatrix} a & b & 0 \\ c & d & 0 \\ 0 & 0 & e \end{pmatrix}$$
+avec $a$, $b$, $c$, $d$, $e$ quelconques : elles ne sont pas toutes diagonales.
+:::
+
+::: resultat
+$[DM - MD]_{i,j} = (\lambda_i - \lambda_j)m_{i,j}$. Si les $\lambda_i$ sont deux à deux distincts, les matrices qui commutent avec $D$ sont exactement les matrices diagonales ; l’exemple de $\operatorname{diag}(1, 1, 2)$ montre que l’hypothèse « deux à deux distincts » est indispensable.
+:::
+
+## Question 2 : Le centre de $\mathcal{M}_n(\mathbb{K})$
+
+::: methode
+Commuter avec **toutes** les matrices, c’est en particulier commuter avec des matrices bien choisies. Une matrice diagonale à coefficients distincts force $Z$ à être diagonale (question 1) ; les matrices élémentaires $E_{1,j}$ comparent ensuite ses coefficients diagonaux.
+:::
+
+::: etape a) $Z$ est diagonale
+$Z$ commute en particulier avec $\operatorname{diag}(1, 2, \dots, n)$, dont les coefficients diagonaux sont deux à deux distincts. Par la question 1.b), $Z$ est diagonale : $Z = \operatorname{diag}(z_1, \dots, z_n)$.
+:::
+
+::: etape b) Les coefficients diagonaux sont égaux
+On écrit $Z = \sum_{k=1}^{n} z_kE_{k,k}$ et l’on applique $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$ :
+$$ZE_{1,j} = \sum_{k=1}^{n} z_kE_{k,k}E_{1,j} = z_1E_{1,j}$$
+$$E_{1,j}Z = \sum_{k=1}^{n} z_kE_{1,j}E_{k,k} = z_jE_{1,j}$$
+L’égalité $ZE_{1,j} = E_{1,j}Z$ donne $(z_1 - z_j)E_{1,j} = 0$, donc $z_j = z_1$ pour $2 \le j \le n$. Ainsi, $Z = z_1I_n$ est scalaire.
+:::
+
+::: etape La conclusion
+Réciproquement, une matrice scalaire commute avec toutes les matrices (cours). Les matrices qui commutent avec toutes les matrices sont donc exactement les matrices scalaires.
+:::
+
+::: resultat
+Le centre de l’anneau $\mathcal{M}_n(\mathbb{K})$, c’est-à-dire l’ensemble des matrices qui commutent avec toutes les autres, est l’ensemble des matrices scalaires $\lambda I_n$, $\lambda \in \mathbb{K}$.
+:::
+
+## Question 3 : Il suffit de commuter avec les matrices inversibles
+
+::: methode
+L’ensemble des matrices qui commutent avec $Z$ est stable par différence et par combinaison linéaire. Il suffit donc d’écrire chaque $E_{i,j}$ comme différence de deux matrices inversibles ; les matrices d’opérations élémentaires fournissent exactement ce qu’il faut.
+:::
+
+::: etape Chaque $E_{i,j}$ est une différence de deux inversibles
+- Pour $i \ne j$ : $E_{i,j} = T_{i,j}(1) - I_n$, où $T_{i,j}(1) = I_n + E_{i,j}$ est une transvection, inversible.
+- Pour $i = j$ : $E_{i,i} = D_i(2) - I_n$, où $D_i(2) = I_n + E_{i,i}$ est une dilatation, inversible.
+:::
+
+::: etape $Z$ commute avec toutes les matrices
+Si $Z$ commute avec $G$ et $H$, inversibles, alors
+$$
+\begin{aligned}
+Z(G - H) &= ZG - ZH \\
+&= GZ - HZ \\
+&= (G - H)Z
+\end{aligned}
+$$
+donc $Z$ commute avec chaque $E_{i,j}$. Pour une matrice quelconque $A = \sum_{i,j} a_{i,j}E_{i,j}$, la bilinéarité du produit donne
+$$
+\begin{aligned}
+ZA &= \sum_{i,j} a_{i,j}\,ZE_{i,j} \\
+&= \sum_{i,j} a_{i,j}\,E_{i,j}Z = AZ
+\end{aligned}
+$$
+:::
+
+::: resultat
+$Z$ commute avec toutes les matrices de $\mathcal{M}_n(\mathbb{K})$ ; par la question 2, $Z$ est scalaire. Les matrices qui commutent avec tous les éléments de $\mathrm{GL}_n(\mathbb{K})$ sont exactement les matrices scalaires.
+:::
+
+## Question 4 : La trace et l’équation $AB - BA = I_n$
+
+::: methode
+La trace transforme une égalité de matrices en une égalité de nombres. Comme $\operatorname{tr}(AB) = \operatorname{tr}(BA)$, toute différence $AB - BA$ est de trace nulle, alors que $I_n$ a pour trace $n$.
+:::
+
+::: etape a) Linéarité et trace d’un produit
+La linéarité vient de $[\lambda A + \mu B]_{i,i} = \lambda a_{i,i} + \mu b_{i,i}$, que l’on somme sur $i$. Pour le produit, on échange deux sommes finies :
+$$
+\begin{aligned}
+\operatorname{tr}(AB) &= \sum_{i=1}^{n}\sum_{k=1}^{n} a_{i,k}\,b_{k,i} \\
+&= \sum_{k=1}^{n}\sum_{i=1}^{n} b_{k,i}\,a_{i,k} \\
+&= \operatorname{tr}(BA)
+\end{aligned}
+$$
+:::
+
+::: etape b) L’équation $AB - BA = I_n$
+Si $AB - BA = I_n$, alors, par linéarité de la trace :
+$$\operatorname{tr}(AB) - \operatorname{tr}(BA) = \operatorname{tr}(I_n)$$
+Le membre de gauche est nul, d’après a), et le membre de droite vaut $n$, qui est non nul dans $\mathbb{K} = \mathbb{R}$ ou $\mathbb{C}$ : c’est contradictoire.
+:::
+
+::: etape c) Un exemple de différence diagonale
+$$E_{1,2}E_{2,1} - E_{2,1}E_{1,2} = E_{1,1} - E_{2,2}$$
+C’est une matrice diagonale non nulle, de trace $1 - 1 = 0$.
+:::
+
+::: resultat
+$\operatorname{tr}(AB) = \operatorname{tr}(BA)$, donc il n’existe aucun couple $(A, B)$ tel que $AB - BA = I_n$. En revanche, $AB - BA$ peut être une matrice diagonale non nulle, comme $E_{1,1} - E_{2,2}$ : elle est seulement de trace nulle.
+:::
+
+::: attention
+$\operatorname{tr}(AB) = \operatorname{tr}(BA)$ ne signifie pas que $AB = BA$ : dans l’exemple c), $E_{1,2}E_{2,1} = E_{1,1}$ et $E_{2,1}E_{1,2} = E_{2,2}$ ont la même trace, mais sont différentes.
+:::
+
+::: retenir
+Pour déterminer les matrices qui commutent avec « beaucoup » de matrices, on teste quelques matrices bien choisies : une matrice diagonale à coefficients distincts, puis les matrices élémentaires. Pour montrer qu’une égalité de matrices est impossible, on peut chercher un nombre qui les distingue, comme la trace.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $[DM - MD]_{i,j} = (\lambda_i - \lambda_j)m_{i,j}$ ; b) les matrices diagonales ; c) les matrices $\begin{pmatrix} a & b & 0 \\ c & d & 0 \\ 0 & 0 & e \end{pmatrix}$ : l’hypothèse « deux à deux distincts » est nécessaire.
+2. $ZE_{1,j} = z_1E_{1,j}$ et $E_{1,j}Z = z_jE_{1,j}$ : le centre de $\mathcal{M}_n(\mathbb{K})$ est l’ensemble des matrices scalaires.
+3. $E_{i,j} = T_{i,j}(1) - I_n$ ($i \ne j$) et $E_{i,i} = D_i(2) - I_n$ : $Z$ est scalaire.
+4. $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ ; $AB - BA = I_n$ est impossible ; $E_{1,2}E_{2,1} - E_{2,1}E_{1,2} = E_{1,1} - E_{2,2}$.
+
+===
+
+=== Approfondissement - La matrice de Pascal : un inverse triangulaire et une formule d’inversion
+Id: 5691
+Difficulté: hard
+Image: v1_n466_ex5691_1_e10_triangle.png,v1_n466_ex5691_2_e10_pascal.png,v1_n466_ex5691_3_e10_inverse.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $n \in \mathbb{N}^*$. Dans cet exercice, on numérote les lignes et les colonnes des matrices de $\mathcal{M}_{n+1}(\mathbb{R})$ de $0$ à $n$, et l’on définit la **matrice de Pascal** $P_n$ par
+$$[P_n]_{i,j} = \binom{j}{i}, \quad 0 \le i \le n, \quad 0 \le j \le n$$
+avec la convention $\binom{j}{i} = 0$ si $i \gt j$. La colonne $j$ de $P_n$ contient donc la ligne $j$ du triangle de Pascal, rappelé ci-dessous.
+
+[IMAGE_1]
+
+1. Écrire $P_3$. Justifier, sans calcul, que $P_n$ est inversible et que $P_n^{-1}$ est triangulaire supérieure, à coefficients diagonaux égaux à $1$.
+2. Calculer $P_3^{-1}$ en résolvant le système $P_3X = Y$. Quelle formule peut-on conjecturer pour les coefficients de $P_n^{-1}$ ?
+3. On pose $Q_n = (q_{i,j})_{0 \le i, j \le n}$, avec $q_{i,j} = (-1)^{j-i}\binom{j}{i}$.
+   - a) Montrer que, pour $0 \le i \le k \le j$ :
+      $$\binom{j}{k}\binom{k}{i} = \binom{j}{i}\binom{j - i}{k - i}$$
+   - b) En déduire que $[P_nQ_n]_{i,j} = \delta_{i,j}$ pour tous $i$, $j$, puis que $P_n^{-1} = Q_n$.
+4. La formule d’inversion de Pascal. Soient deux familles de réels $(a_0, \dots, a_n)$ et $(b_0, \dots, b_n)$ telles que
+   $$b_j = \sum_{i=0}^{j}\binom{j}{i}a_i \quad\text{pour } 0 \le j \le n$$
+   - a) Écrire ces relations sous la forme $B = MA$, où $A$ et $B$ sont les colonnes des $a_i$ et des $b_j$, et où $M$ est une matrice à exprimer à l’aide de $P_n$.
+   - b) En déduire que $a_j = \sum_{i=0}^{j}(-1)^{j-i}\binom{j}{i}b_i$ pour $0 \le j \le n$.
+   - c) Application : déterminer les réels $a_0$, …, $a_n$ tels que $\sum_{i=0}^{j}\binom{j}{i}a_i = 3^j$ pour tout $j \in \{0, \dots, n\}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La matrice $P_3$ et son inversibilité
+
+::: methode
+On lit les coefficients sur le triangle de Pascal, colonne par colonne. Pour l’inversibilité, la convention $\binom{j}{i} = 0$ si $i \gt j$ rend $P_n$ triangulaire : le théorème sur les matrices triangulaires répond sans aucun calcul.
+:::
+
+::: etape La matrice $P_3$
+$$P_3 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+[IMAGE_2]
+
+::: etape L’inversibilité
+$[P_n]_{i,j} = 0$ dès que $i \gt j$ : $P_n$ est triangulaire supérieure, et ses coefficients diagonaux valent $\binom{i}{i} = 1$, tous non nuls. Par le théorème sur les matrices triangulaires, $P_n$ est inversible, et $P_n^{-1}$ est triangulaire supérieure, de coefficients diagonaux $\frac{1}{1} = 1$.
+:::
+
+::: resultat
+$P_3$ est la matrice ci-dessus ; $P_n$ est inversible, et $P_n^{-1}$ est triangulaire supérieure, à diagonale formée de $1$.
+:::
+
+## Question 2 : L’inverse de $P_3$
+
+::: methode
+Le système $P_3X = Y$ est triangulaire : on le résout en remontant, de la dernière équation à la première, et l’on lit $P_3^{-1}$ sur les coefficients des $y_j$.
+:::
+
+::: etape Le système
+Avec $X = (x_0, x_1, x_2, x_3)^\top$ et $Y = (y_0, y_1, y_2, y_3)^\top$ :
+$$
+\begin{cases}
+x_0 + x_1 + x_2 + x_3 = y_0 \\
+x_1 + 2x_2 + 3x_3 = y_1 \\
+x_2 + 3x_3 = y_2 \\
+x_3 = y_3
+\end{cases}
+$$
+:::
+
+::: etape La remontée
+$$
+\begin{aligned}
+x_3 &= y_3 \\
+x_2 &= y_2 - 3y_3 \\
+x_1 &= y_1 - 2x_2 - 3x_3 \\
+&= y_1 - 2y_2 + 3y_3 \\
+x_0 &= y_0 - x_1 - x_2 - x_3 \\
+&= y_0 - y_1 + y_2 - y_3
+\end{aligned}
+$$
+:::
+
+::: etape Lecture de l’inverse
+La solution s’écrit $X = P_3^{-1}Y$, avec
+$$P_3^{-1} = \begin{pmatrix} 1 & -1 & 1 & -1 \\ 0 & 1 & -2 & 3 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 1 \end{pmatrix}$$
+On retrouve les nombres de $P_3$, avec des signes alternés : le coefficient d’indice $(i, j)$ semble être $(-1)^{j-i}\binom{j}{i}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$P_3^{-1}$ est la matrice ci-dessus. Conjecture : $\left[P_n^{-1}\right]_{i,j} = (-1)^{j-i}\binom{j}{i}$.
+:::
+
+## Question 3 : La preuve de la conjecture
+
+::: methode
+On calcule $[P_nQ_n]_{i,j}$ avec la formule du produit. L’identité de a) permet de sortir $\binom{j}{i}$ de la somme ; ce qui reste est un développement par la formule du binôme de $(1 - 1)^{j-i}$, qui vaut $0$ ou $1$ : c’est exactement le symbole de Kronecker.
+:::
+
+::: etape a) L’identité
+Pour $0 \le i \le k \le j$, on écrit les coefficients binomiaux avec des factorielles :
+$$\binom{j}{k} = \frac{j!}{k!\,(j - k)!}$$
+$$\binom{k}{i} = \frac{k!}{i!\,(k - i)!}$$
+Dans le produit, $k!$ se simplifie :
+$$\binom{j}{k}\binom{k}{i} = \frac{j!}{i!\,(k - i)!\,(j - k)!}$$
+De même, comme $(j - i) - (k - i) = j - k$, le facteur $(j - i)!$ se simplifie dans
+$$
+\begin{aligned}
+&\binom{j}{i}\binom{j - i}{k - i} \\
+&= \frac{j!}{i!\,(j - i)!}\cdot\frac{(j - i)!}{(k - i)!\,(j - k)!}
+\end{aligned}
+$$
+qui vaut donc aussi $\dfrac{j!}{i!\,(k - i)!\,(j - k)!}$. Les deux produits sont égaux.
+:::
+
+::: etape b) Le produit $P_nQ_n$
+$$[P_nQ_n]_{i,j} = \sum_{k=0}^{n}\binom{k}{i}(-1)^{j-k}\binom{j}{k}$$
+Le terme d’indice $k$ est nul si $k \lt i$ ou si $k \gt j$. Si $i \gt j$, tous les termes sont nuls : $[P_nQ_n]_{i,j} = 0$. Si $i \le j$, posons $m = j - i$ et $l = k - i$ ; par a) :
+$$
+\begin{aligned}
+&\left[P_nQ_n\right]_{i,j} \\
+&= \binom{j}{i}\sum_{k=i}^{j}(-1)^{j-k}\binom{j - i}{k - i} \\
+&= \binom{j}{i}\sum_{l=0}^{m}\binom{m}{l}1^l(-1)^{m-l} \\
+&= \binom{j}{i}(1 - 1)^m
+\end{aligned}
+$$
+Si $m \ge 1$, c’est-à-dire $i \lt j$, ce nombre est nul. Si $m = 0$, c’est-à-dire $i = j$, la somme n’a qu’un terme, égal à $1$, et l’on obtient $\binom{i}{i} = 1$. Dans tous les cas, $[P_nQ_n]_{i,j} = \delta_{i,j}$.
+:::
+
+::: etape La conclusion
+$P_nQ_n = I_{n+1}$. Comme ces matrices sont carrées, un seul produit suffit : $Q_n = P_n^{-1}$.
+:::
+
+::: resultat
+Pour tous $i$, $j$ de $\{0, \dots, n\}$ :
+$$\left[P_n^{-1}\right]_{i,j} = (-1)^{j-i}\binom{j}{i}$$
+:::
+
+::: attention
+Pour $m = 0$, l’expression $(1 - 1)^0$ vaut $1$ : la somme a alors un seul terme, égal à $1$. C’est ce cas qui fournit les $1$ de la diagonale.
+:::
+
+## Question 4 : La formule d’inversion de Pascal
+
+::: methode
+On reconnaît dans $\sum_i \binom{j}{i}a_i$ un produit matriciel ; mais la somme porte sur l’indice de **ligne** de $P_n$ : c’est donc la **transposée** de $P_n$ qui intervient. On conclut avec la règle $\left(P^\top\right)^{-1} = \left(P^{-1}\right)^\top$.
+:::
+
+::: etape a) L’écriture matricielle
+$$b_j = \sum_{i=0}^{n}[P_n]_{i,j}\,a_i = \sum_{i=0}^{n}\left[P_n^\top\right]_{j,i}\,a_i$$
+la somme pouvant aller jusqu’à $n$, puisque $\binom{j}{i} = 0$ pour $i \gt j$. Donc $B = P_n^\top A$.
+:::
+
+::: etape b) L’inversion
+$P_n^\top$ est inversible, d’inverse $\left(P_n^{-1}\right)^\top = Q_n^\top$, donc $A = Q_n^\top B$, c’est-à-dire
+$$a_j = \sum_{i=0}^{n}\left[Q_n^\top\right]_{j,i}\,b_i = \sum_{i=0}^{n}q_{i,j}\,b_i$$
+Comme $q_{i,j} = (-1)^{j-i}\binom{j}{i}$, qui est nul pour $i \gt j$ :
+$$a_j = \sum_{i=0}^{j}(-1)^{j-i}\binom{j}{i}b_i$$
+:::
+
+::: etape c) L’application
+Ici $b_i = 3^i$. Par la formule d’inversion, puis par la formule du binôme :
+$$
+\begin{aligned}
+a_j &= \sum_{i=0}^{j}\binom{j}{i}3^i(-1)^{j-i} \\
+&= (3 - 1)^j = 2^j
+\end{aligned}
+$$
+On vérifie directement : $\sum_{i=0}^{j}\binom{j}{i}2^i = (2 + 1)^j = 3^j$.
+:::
+
+::: resultat
+- a) $B = P_n^\top A$ ;
+- b) $a_j = \sum_{i=0}^{j}(-1)^{j-i}\binom{j}{i}b_i$ ;
+- c) $a_j = 2^j$ pour $0 \le j \le n$.
+:::
+
+::: retenir
+L’inverse d’une matrice triangulaire est triangulaire du même type ; pour la calculer, on résout le système en remontant, on conjecture une formule sur un petit cas, puis on la prouve par un seul produit, où le symbole de Kronecker apparaît naturellement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P_3 = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 1 & 3 \\ 0 & 0 & 0 & 1 \end{pmatrix}$ ; $P_n$ est triangulaire supérieure à diagonale de $1$, donc inversible.
+2. $P_3^{-1} = \begin{pmatrix} 1 & -1 & 1 & -1 \\ 0 & 1 & -2 & 3 \\ 0 & 0 & 1 & -3 \\ 0 & 0 & 0 & 1 \end{pmatrix}$.
+3. $[P_nQ_n]_{i,j} = \binom{j}{i}(1 - 1)^{j-i} = \delta_{i,j}$, donc $P_n^{-1} = Q_n$.
+4. $B = P_n^\top A$, $a_j = \sum_{i=0}^{j}(-1)^{j-i}\binom{j}{i}b_i$ ; application : $a_j = 2^j$.
+
+===
+
+=== Découverte - Matrices élémentaires et symbole de Kronecker : la matrice de décalage
+Id: 5683
+Difficulté: easy
+Image: v1_n466_ex5683_1_e2_decalage.png
+
+Énoncé: <!-- optitab:1 -->
+Dans cet exercice, $n \ge 2$, et $E_{i,j}$ désigne la matrice élémentaire d’indice $(i, j)$ de $\mathcal{M}_n(\mathbb{K})$. On rappelle que $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$.
+
+1. On prend $n = 3$.
+   - a) Écrire $A = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 3 & 0 \\ 4 & 0 & 1 \end{pmatrix}$ comme combinaison linéaire de matrices élémentaires.
+   - b) Calculer, sans écrire aucune matrice, $E_{2,1}E_{1,3}$, $E_{1,3}E_{2,1}$, $E_{3,2}E_{2,3}$ et $E_{2,3}E_{3,2}$.
+2. On revient au cas général et l’on pose
+   $$N = \sum_{i=1}^{n-1} E_{i,i+1}$$
+   - a) Écrire $N$ pour $n = 4$. Pour une colonne $X$ de coefficients $x_1$, …, $x_n$, calculer $NX$. Pourquoi peut-on appeler $N$ la « matrice de décalage » ?
+   - b) Montrer par récurrence que, pour $1 \le k \le n - 1$ :
+      $$N^k = \sum_{i=1}^{n-k} E_{i,i+k}$$
+   - c) En déduire que $N^{n-1} \ne 0$ et $N^n = 0$.
+3. Exprimer $N^\top$ à l’aide des matrices élémentaires, puis calculer $NN^\top$ et $N^\top N$. Ces deux matrices sont-elles égales ? Interpréter à l’aide de la question 2.a).
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer avec les matrices élémentaires
+
+::: methode
+Une matrice est la somme de ses coefficients posés à leur place : $A = \sum a_{i,j}E_{i,j}$. Pour les produits, la règle $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$ dit que le produit est nul, sauf si les indices intérieurs $j$ et $k$ « se raccordent » ; on garde alors les indices extérieurs.
+:::
+
+::: etape a) Décomposition
+On lit les coefficients non nuls de $A$, avec leur position :
+$$
+\begin{aligned}
+A &= 2E_{1,1} - E_{1,3} + 3E_{2,2} \\
+&\quad + 4E_{3,1} + E_{3,3}
+\end{aligned}
+$$
+:::
+
+::: etape b) Quatre produits
+- $E_{2,1}E_{1,3} = \delta_{1,1}E_{2,3} = E_{2,3}$ ;
+- $E_{1,3}E_{2,1} = \delta_{3,2}E_{1,1} = 0$ ;
+- $E_{3,2}E_{2,3} = \delta_{2,2}E_{3,3} = E_{3,3}$ ;
+- $E_{2,3}E_{3,2} = \delta_{3,3}E_{2,2} = E_{2,2}$.
+:::
+
+::: resultat
+- $A = 2E_{1,1} - E_{1,3} + 3E_{2,2}$ $+ 4E_{3,1} + E_{3,3}$ ;
+- $E_{2,1}E_{1,3} = E_{2,3}$ et $E_{1,3}E_{2,1} = 0$ ;
+- $E_{3,2}E_{2,3} = E_{3,3}$ et $E_{2,3}E_{3,2} = E_{2,2}$.
+:::
+
+::: attention
+Les deux derniers produits montrent que $E_{3,2}E_{2,3} \ne E_{2,3}E_{3,2}$ : même entre matrices élémentaires, l’ordre compte. Et $E_{1,3}E_{2,1} = 0$, alors qu’aucun des deux facteurs n’est nul.
+:::
+
+## Question 2 : La matrice de décalage et ses puissances
+
+::: methode
+Pour calculer une puissance de $N$, on développe le produit de deux sommes de matrices élémentaires par bilinéarité ; la règle des raccords élimine presque tous les termes, et le symbole de Kronecker réduit la somme double à une somme simple.
+:::
+
+::: etape a) La matrice $N$ et son action
+Pour $n = 4$, $N = E_{1,2} + E_{2,3} + E_{3,4}$, c’est-à-dire
+$$N = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}$$
+Dans le cas général, pour $i \le n - 1$, la ligne $i$ de $N$ a un seul coefficient non nul, un $1$ en colonne $i + 1$ ; la dernière ligne est nulle. Donc $[NX]_i = x_{i+1}$ pour $i \le n - 1$, et $[NX]_n = 0$ :
+$$NX = \begin{pmatrix} x_2 \\ x_3 \\ \vdots \\ x_n \\ 0 \end{pmatrix}$$
+Chaque coefficient monte d’un cran, le premier disparaît, et un $0$ entre en bas : $N$ décale la colonne vers le haut.
+:::
+
+::: etape b) Récurrence sur $k$
+Notons $\mathcal{P}(k)$ l’égalité $N^k = \sum_{i=1}^{n-k} E_{i,i+k}$. Pour $k = 1$, c’est la définition de $N$. Supposons $\mathcal{P}(k)$ vraie pour un entier $k \le n - 2$. Par bilinéarité du produit :
+$$
+\begin{aligned}
+N^{k+1} &= N^kN \\
+&= \sum_{i=1}^{n-k}\sum_{j=1}^{n-1} E_{i,i+k}E_{j,j+1} \\
+&= \sum_{i=1}^{n-k}\sum_{j=1}^{n-1} \delta_{i+k,j}\,E_{i,j+1}
+\end{aligned}
+$$
+Pour $i$ fixé, le symbole $\delta_{i+k,j}$ ne garde que le terme $j = i + k$, à condition que $i + k \le n - 1$, c’est-à-dire $i \le n - k - 1$ ; ce terme vaut $E_{i,i+k+1}$. Il reste
+$$N^{k+1} = \sum_{i=1}^{n-(k+1)} E_{i,i+k+1}$$
+C’est $\mathcal{P}(k + 1)$.
+:::
+
+::: etape c) Indice de nilpotence
+Pour $k = n - 1$, la somme n’a qu’un terme : $N^{n-1} = E_{1,n} \ne 0$. Puis
+$$
+\begin{aligned}
+N^n &= N^{n-1}N = \sum_{j=1}^{n-1} E_{1,n}E_{j,j+1} \\
+&= \sum_{j=1}^{n-1}\delta_{n,j}E_{1,j+1} = 0
+\end{aligned}
+$$
+car $j \le n - 1$ n’est jamais égal à $n$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour $1 \le k \le n - 1$, $N^k = \sum_{i=1}^{n-k}E_{i,i+k}$ : chaque puissance repousse la diagonale de $1$ d’un cran vers le coin supérieur droit. $N^{n-1} = E_{1,n} \ne 0$ et $N^n = 0$ : $N$ est nilpotente, et $n$ est le plus petit exposant qui l’annule.
+:::
+
+::: remarque
+On retrouve ce résultat avec la question 2.a) : appliquer $k$ fois le décalage fait monter chaque coefficient de $k$ crans ; après $n$ décalages, il ne reste que des zéros.
+:::
+
+## Question 3 : Décaler vers le haut, puis vers le bas
+
+::: methode
+La transposée de $E_{i,j}$ est $E_{j,i}$, puisque transposer échange lignes et colonnes. On transpose donc $N$ terme à terme, grâce à la linéarité de la transposition, puis on calcule les produits avec la règle des raccords.
+:::
+
+::: etape La transposée
+$$N^\top = \sum_{i=1}^{n-1} E_{i+1,i}$$
+C’est la matrice qui a des $1$ juste **sous** la diagonale : elle décale une colonne vers le bas.
+:::
+
+::: etape Les deux produits
+$$
+\begin{aligned}
+NN^\top &= \sum_{i=1}^{n-1}\sum_{j=1}^{n-1} E_{i,i+1}E_{j+1,j} \\
+&= \sum_{i=1}^{n-1}\sum_{j=1}^{n-1} \delta_{i+1,j+1}E_{i,j} \\
+&= \sum_{i=1}^{n-1} E_{i,i} = I_n - E_{n,n}
+\end{aligned}
+$$
+De même, $E_{j+1,j}E_{i,i+1} = \delta_{j,i}E_{j+1,i+1}$, donc
+$$N^\top N = \sum_{i=1}^{n-1} E_{i+1,i+1} = I_n - E_{1,1}$$
+:::
+
+::: etape Interprétation
+Pour calculer $NN^\top X$, on décale d’abord $X$ vers le bas, ce qui fait disparaître $x_n$, puis vers le haut : on retrouve $X$, avec $0$ à la place de $x_n$. Pour $N^\top NX$, on décale d’abord vers le haut, ce qui fait disparaître $x_1$.
+:::
+
+::: resultat
+$N^\top = \sum_{i=1}^{n-1}E_{i+1,i}$, $NN^\top = I_n - E_{n,n}$ et $N^\top N = I_n - E_{1,1}$ : ces deux matrices diagonales sont différentes, et aucune n’est égale à $I_n$.
+:::
+
+::: retenir
+Pour calculer avec des matrices élémentaires : développer par bilinéarité, appliquer $E_{i,j}E_{k,l} = \delta_{j,k}E_{i,l}$, puis laisser le symbole de Kronecker réduire les sommes doubles à des sommes simples.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $A = 2E_{1,1} - E_{1,3} + 3E_{2,2}$ $+ 4E_{3,1} + E_{3,3}$ ; b) $E_{2,3}$, $0$, $E_{3,3}$, $E_{2,2}$.
+2. $NX = (x_2, \dots, x_n, 0)^\top$ ; $N^k = \sum_{i=1}^{n-k} E_{i,i+k}$ ; $N^{n-1} = E_{1,n} \ne 0$ et $N^n = 0$.
+3. $N^\top = \sum_{i=1}^{n-1} E_{i+1,i}$, $NN^\top = I_n - E_{n,n}$, $N^\top N = I_n - E_{1,1}$ : différentes.
+
+===
+
+=== Découverte - Opérations élémentaires : des produits matriciels à lire dans le bon ordre
+Id: 5684
+Difficulté: easy
+
+Énoncé: <!-- optitab:1 -->
+On reprend les notations du cours. Dans $\mathcal{M}_3(\mathbb{R})$, $T_{i,j}(\lambda) = I_3 + \lambda E_{i,j}$ (avec $i \ne j$), $D_i(\lambda)$ (avec $\lambda \ne 0$) et $P_{i,j}$ sont les matrices des opérations $L_i \leftarrow L_i + \lambda L_j$, $L_i \leftarrow \lambda L_i$ et $L_i \leftrightarrow L_j$. Soit
+$$A = \begin{pmatrix} 0 & 2 & 4 \\ 1 & 1 & 1 \\ 3 & 1 & 0 \end{pmatrix}$$
+Pour échelonner $A$, on effectue successivement : $L_1 \leftrightarrow L_2$, puis $L_3 \leftarrow L_3 - 3L_1$, puis $L_2 \leftarrow \frac{1}{2}L_2$, puis $L_3 \leftarrow L_3 + 2L_2$.
+
+1. Écrire les matrices $Q_1$, $Q_2$, $Q_3$, $Q_4$ de ces quatre opérations, dans cet ordre, et la matrice $U$ obtenue à la fin.
+2. Exprimer $U$ à l’aide de $A$ et des $Q_k$. Calculer $M = Q_4Q_3Q_2Q_1$ et vérifier que $MA = U$.
+3. Donner l’inverse de chaque $Q_k$, sans résoudre de système, puis calculer $M^{-1}$. En déduire une écriture de $A$ à l’aide de $M^{-1}$ et de $U$.
+4. Justifier que $U$ est inversible et calculer $U^{-1}$. En déduire que $A$ est inversible, et calculer $A^{-1}$ à l’aide de $U^{-1}$ et de $M$.
+5. Opérations sur les colonnes. Calculer $A\,T_{1,2}(-1)$ : quelle opération sur les colonnes de $A$ a-t-on effectuée ? Même question pour $A\,P_{2,3}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les matrices des quatre opérations
+
+::: methode
+La matrice d’une opération sur les lignes s’obtient en appliquant cette opération à $I_3$ (cours). On effectue ensuite les quatre opérations sur $A$ pour obtenir $U$.
+:::
+
+::: etape Les matrices des opérations
+$$Q_1 = P_{1,2} = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$Q_2 = T_{3,1}(-3) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ -3 & 0 & 1 \end{pmatrix}$$
+$$Q_3 = D_2\left(\tfrac{1}{2}\right) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \frac{1}{2} & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+$$Q_4 = T_{3,2}(2) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 2 & 1 \end{pmatrix}$$
+:::
+
+::: etape L’échelonnement de $A$
+- Après $L_1 \leftrightarrow L_2$, les lignes sont $(1, 1, 1)$, $(0, 2, 4)$ et $(3, 1, 0)$.
+- Après $L_3 \leftarrow L_3 - 3L_1$, la troisième ligne devient $(0, -2, -3)$.
+- Après $L_2 \leftarrow \frac{1}{2}L_2$, la deuxième ligne devient $(0, 1, 2)$.
+- Après $L_3 \leftarrow L_3 + 2L_2$, la troisième ligne devient $(0, 0, 1)$.
+:::
+
+::: resultat
+$$U = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+## Question 2 : Le produit, dans le bon ordre
+
+::: methode
+Chaque opération multiplie à gauche la matrice **déjà transformée** : la première opération est donc au contact de $A$, et la dernière tout à gauche.
+:::
+
+::: etape L’ordre des facteurs
+$Q_1A$ réalise la première opération, $Q_2(Q_1A)$ la deuxième, et ainsi de suite. Par associativité :
+$$U = Q_4Q_3Q_2Q_1A = MA$$
+:::
+
+::: etape Le calcul de $M$
+Comme $M = MI_3$, on obtient $M$ en appliquant les quatre opérations à $I_3$, dans l’ordre :
+- $L_1 \leftrightarrow L_2$ : lignes $(0, 1, 0)$, $(1, 0, 0)$, $(0, 0, 1)$ ;
+- $L_3 \leftarrow L_3 - 3L_1$ : $L_3$ devient $(0, -3, 1)$ ;
+- $L_2 \leftarrow \frac{1}{2}L_2$ : $L_2$ devient $\left(\frac{1}{2}, 0, 0\right)$ ;
+- $L_3 \leftarrow L_3 + 2L_2$ : $L_3$ devient $(1, -3, 1)$.
+
+$$M = \begin{pmatrix} 0 & 1 & 0 \\ \frac{1}{2} & 0 & 0 \\ 1 & -3 & 1 \end{pmatrix}$$
+:::
+
+::: etape Vérification
+$$
+\begin{aligned}
+MA &= \begin{pmatrix} 0 & 1 & 0 \\ \frac{1}{2} & 0 & 0 \\ 1 & -3 & 1 \end{pmatrix}\begin{pmatrix} 0 & 2 & 4 \\ 1 & 1 & 1 \\ 3 & 1 & 0 \end{pmatrix} \\
+&= \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix} = U
+\end{aligned}
+$$
+Par exemple, la troisième ligne de $MA$ est la combinaison des lignes de $A$ de coefficients $1$, $-3$, $1$ :
+$$
+\begin{aligned}
+&(0, 2, 4) - 3(1, 1, 1) + (3, 1, 0) \\
+&= (0, 0, 1)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$U = Q_4Q_3Q_2Q_1A = MA$, avec
+$$M = \begin{pmatrix} 0 & 1 & 0 \\ \frac{1}{2} & 0 & 0 \\ 1 & -3 & 1 \end{pmatrix}$$
+:::
+
+::: attention
+Écrire $M = Q_1Q_2Q_3Q_4$ est l’erreur classique : la première opération effectuée est le facteur **le plus à droite**.
+:::
+
+## Question 3 : Défaire les opérations
+
+::: methode
+L’inverse d’une matrice d’opération élémentaire est la matrice de l’opération qui la défait ; l’inverse d’un produit est le produit des inverses, **dans l’ordre inverse**.
+:::
+
+::: etape Les inverses des $Q_k$
+- $Q_1^{-1} = P_{1,2} = Q_1$ : on échange à nouveau ;
+- $Q_2^{-1} = T_{3,1}(3)$ : on rajoute $3L_1$ ;
+- $Q_3^{-1} = D_2(2)$ : on multiplie à nouveau par $2$ ;
+- $Q_4^{-1} = T_{3,2}(-2)$ : on retranche $2L_2$.
+:::
+
+::: etape L’inverse de $M$
+$$M^{-1} = Q_1^{-1}Q_2^{-1}Q_3^{-1}Q_4^{-1}$$
+Comme $M^{-1} = M^{-1}I_3$, on applique à $I_3$ les opérations de droite à gauche : $L_3 \leftarrow L_3 - 2L_2$, puis $L_2 \leftarrow 2L_2$, puis $L_3 \leftarrow L_3 + 3L_1$, puis $L_1 \leftrightarrow L_2$ :
+$$M^{-1} = \begin{pmatrix} 0 & 2 & 0 \\ 1 & 0 & 0 \\ 3 & -2 & 1 \end{pmatrix}$$
+On contrôle que $MM^{-1} = I_3$ ; par exemple, la ligne $3$ de $M$ fois la colonne $1$ de $M^{-1}$ vaut $0 - 3 + 3 = 0$.
+:::
+
+::: resultat
+$$M^{-1} = \begin{pmatrix} 0 & 2 & 0 \\ 1 & 0 & 0 \\ 3 & -2 & 1 \end{pmatrix}$$
+et, en multipliant $MA = U$ à gauche par $M^{-1}$ : $A = M^{-1}U$.
+:::
+
+## Question 4 : L’inversibilité de $A$
+
+::: methode
+$U$ est triangulaire : le cours dit qu’elle est inversible si et seulement si sa diagonale ne contient pas de zéro. Les opérations élémentaires préservent l’inversibilité, donc $A$ hérite de la réponse.
+:::
+
+::: etape $U$ est inversible
+$U$ est triangulaire supérieure, de diagonale $(1, 1, 1)$, sans zéro : elle est inversible. On résout $UX = Y$ en remontant, avec $Y$ de coefficients $y_1$, $y_2$, $y_3$ :
+$$
+\begin{aligned}
+x_3 &= y_3 \\
+x_2 &= y_2 - 2x_3 = y_2 - 2y_3 \\
+x_1 &= y_1 - x_2 - x_3 \\
+&= y_1 - y_2 + y_3
+\end{aligned}
+$$
+d’où
+$$U^{-1} = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$$
+:::
+
+::: etape $A$ est inversible
+$A = M^{-1}U$ est un produit de deux matrices inversibles : elle est inversible, et l’inverse d’un produit renverse l’ordre des facteurs :
+$$A^{-1} = U^{-1}\left(M^{-1}\right)^{-1} = U^{-1}M$$
+En multipliant $U^{-1}$, obtenue ci-dessus, par $M$, ligne par colonne :
+$$A^{-1} = \begin{pmatrix} \frac{1}{2} & -2 & 1 \\ -\frac{3}{2} & 6 & -2 \\ 1 & -3 & 1 \end{pmatrix}$$
+Par exemple, le coefficient d’indice $(1, 1)$ est la ligne $(1, -1, 1)$ de $U^{-1}$ fois la colonne $\left(0, \frac{1}{2}, 1\right)$ de $M$ : $0 - \frac{1}{2} + 1 = \frac{1}{2}$.
+:::
+
+::: resultat
+$A$ est inversible, et
+$$A^{-1} = \begin{pmatrix} \frac{1}{2} & -2 & 1 \\ -\frac{3}{2} & 6 & -2 \\ 1 & -3 & 1 \end{pmatrix}$$
+:::
+
+::: remarque
+Contrôle : la première ligne de $A$ fois la première colonne de $A^{-1}$ vaut $0 \times \frac{1}{2} + 2 \times \left(-\frac{3}{2}\right) + 4 \times 1 = 1$, comme le premier coefficient de $I_3$.
+:::
+
+## Question 5 : Multiplier à droite
+
+::: methode
+À droite, une matrice d’opération agit sur les **colonnes** : $A\,T_{i,j}(\lambda)$ ajoute $\lambda C_i$ à $C_j$, les rôles de $i$ et $j$ étant échangés par rapport aux lignes.
+:::
+
+::: etape Le produit $A\,T_{1,2}(-1)$
+$$A\,T_{1,2}(-1) = A - AE_{1,2}$$
+et $AE_{1,2}$ n’a qu’une colonne non nulle, la colonne $2$, égale à $C_1$. Donc
+$$A\,T_{1,2}(-1) = \begin{pmatrix} 0 & 2 & 4 \\ 1 & 0 & 1 \\ 3 & -2 & 0 \end{pmatrix}$$
+C’est l’opération $C_2 \leftarrow C_2 - C_1$.
+:::
+
+::: etape Le produit $A\,P_{2,3}$
+$$A\,P_{2,3} = \begin{pmatrix} 0 & 4 & 2 \\ 1 & 1 & 1 \\ 3 & 0 & 1 \end{pmatrix}$$
+Les colonnes $2$ et $3$ de $A$ ont été échangées : c’est l’opération $C_2 \leftrightarrow C_3$.
+:::
+
+::: resultat
+$A\,T_{1,2}(-1)$ réalise $C_2 \leftarrow C_2 - C_1$, et $A\,P_{2,3}$ réalise $C_2 \leftrightarrow C_3$.
+:::
+
+::: retenir
+À gauche, les lignes ; à droite, les colonnes. Une suite d’opérations sur les lignes est un produit $Q_k \cdots Q_1$, la première opération étant à droite ; comme chaque $Q_i$ est inversible, la matrice obtenue est inversible si et seulement si la matrice de départ l’est.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $Q_1 = P_{1,2}$, $Q_2 = T_{3,1}(-3)$, $Q_3 = D_2\left(\frac{1}{2}\right)$, $Q_4 = T_{3,2}(2)$ ; $U = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$.
+2. $U = MA$ avec $M = Q_4Q_3Q_2Q_1 = \begin{pmatrix} 0 & 1 & 0 \\ \frac{1}{2} & 0 & 0 \\ 1 & -3 & 1 \end{pmatrix}$.
+3. $M^{-1} = \begin{pmatrix} 0 & 2 & 0 \\ 1 & 0 & 0 \\ 3 & -2 & 1 \end{pmatrix}$ et $A = M^{-1}U$.
+4. $U^{-1} = \begin{pmatrix} 1 & -1 & 1 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$ et $A^{-1} = U^{-1}M = \begin{pmatrix} \frac{1}{2} & -2 & 1 \\ -\frac{3}{2} & 6 & -2 \\ 1 & -3 & 1 \end{pmatrix}$.
+5. $C_2 \leftarrow C_2 - C_1$ ; $C_2 \leftrightarrow C_3$.
+
+===
+
+=== Découverte - Transformations du plan : lire, composer et comparer des matrices d’ordre 2
+Id: 5682
+Difficulté: easy
+Image: v1_n466_ex5682_1_e1_carre.png,v1_n466_ex5682_2_e1_images_ps.png,v1_n466_ex5682_3_e1_images_cn.png
+
+Énoncé: <!-- optitab:1 -->
+On identifie une colonne $\begin{pmatrix} x \\ y \end{pmatrix}$ de $\mathcal{M}_{2,1}(\mathbb{R})$ au point du plan de coordonnées $(x, y)$, et l’on note $e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ et $e_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$. Une matrice $M \in \mathcal{M}_2(\mathbb{R})$ définit la transformation du plan $X \mapsto MX$. On considère les quatre matrices
+$$P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad S = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$$
+$$C = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+et le carré unité $OIKJ$ de la figure, avec $O(0, 0)$, $I(1, 0)$, $K(1, 1)$ et $J(0, 1)$.
+
+[IMAGE_1]
+
+1. Pour chacune des quatre matrices $M$, calculer $Me_1$, $Me_2$ et $MX$ pour $X = \begin{pmatrix} x \\ y \end{pmatrix}$, puis décrire géométriquement la transformation $X \mapsto MX$ et l’image du carré $OIKJ$.
+2. Calculer $PS$ et $SP$, et décrire les deux transformations composées. Que peut-on en conclure ?
+3. Calculer $P^2$, $S^2$ et $N^2$, et interpréter géométriquement chaque résultat.
+4. Déterminer toutes les matrices $R \in \mathcal{M}_2(\mathbb{R})$ telles que $PR = 0$. En donner une, non nulle, telle que $RP \ne 0$.
+5. Montrer que $S$ et $C$ sont inversibles et donner leurs inverses. Montrer que $P$ et $N$ ne le sont pas.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Lire une matrice par ses colonnes
+
+::: methode
+D’après le cours, $Me_1$ et $Me_2$ sont les deux colonnes de $M$, et $MX = xMe_1 + yMe_2$ : il suffit de savoir où vont $e_1$ et $e_2$ pour connaître toute la transformation. Les points du carré sont les $xe_1 + ye_2$ avec $0 \le x \le 1$ et $0 \le y \le 1$ ; leurs images sont les $xMe_1 + yMe_2$ : l’image du carré est le parallélogramme, éventuellement aplati, construit sur $Me_1$ et $Me_2$.
+:::
+
+::: etape La matrice $P$
+$Pe_1 = e_1$, $Pe_2 = 0$ et $PX = \begin{pmatrix} x \\ 0 \end{pmatrix}$. Le point $(x, y)$ est envoyé sur $(x, 0)$ : $P$ est la **projection** sur l’axe des abscisses parallèlement à l’axe des ordonnées. Le carré est aplati sur le segment $[OI]$.
+:::
+
+::: etape La matrice $S$
+$Se_1 = e_2$, $Se_2 = e_1$ et $SX = \begin{pmatrix} y \\ x \end{pmatrix}$. Échanger les coordonnées, c’est appliquer la **symétrie** par rapport à la droite d’équation $y = x$. Le carré est globalement conservé, mais ses côtés $[OI]$ et $[OJ]$ sont échangés.
+:::
+
+[IMAGE_2]
+
+::: etape La matrice $C$
+$Ce_1 = e_1$, $Ce_2 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ et $CX = \begin{pmatrix} x + y \\ y \end{pmatrix}$. Chaque point glisse horizontalement d’une longueur égale à son ordonnée : c’est un **cisaillement**. Le carré devient le parallélogramme de sommets $(0, 0)$, $(1, 0)$, $(2, 1)$ et $(1, 1)$.
+:::
+
+::: etape La matrice $N$
+$Ne_1 = 0$, $Ne_2 = e_1$ et $NX = \begin{pmatrix} y \\ 0 \end{pmatrix}$. Le côté $[OI]$ est écrasé sur $O$, et l’ordonnée de chaque point devient son abscisse. Le carré est encore aplati sur $[OI]$, mais cette fois c’est le côté $[OJ]$ qui est envoyé sur $[OI]$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+- $P$ : projection sur l’axe des abscisses, $PX = \begin{pmatrix} x \\ 0 \end{pmatrix}$ ;
+- $S$ : symétrie d’axe $y = x$, $SX = \begin{pmatrix} y \\ x \end{pmatrix}$ ;
+- $C$ : cisaillement, $CX = \begin{pmatrix} x + y \\ y \end{pmatrix}$ ;
+- $N$ : $NX = \begin{pmatrix} y \\ 0 \end{pmatrix}$, qui écrase $e_1$ sur $0$ et envoie $e_2$ sur $e_1$.
+:::
+
+## Question 2 : Deux compositions dans des ordres différents
+
+::: methode
+Le produit $PS$ représente « $S$, puis $P$ », puisque $(PS)X = P(SX)$. On calcule chaque produit ligne par colonne, puis on le relit par ses colonnes.
+:::
+
+::: etape Les deux produits
+$$PS = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} = N$$
+$$SP = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$$
+Par exemple, $[PS]_{1,2} = 1 \times 1 + 0 \times 0 = 1$ et $[SP]_{2,1} = 1 \times 1 + 0 \times 0 = 1$.
+:::
+
+::: etape Interprétation
+- $PS$ : on échange les coordonnées, puis on projette ; le point $(x, y)$ devient $(y, x)$, puis $(y, 0)$. C’est la transformation $N$ de la question 1.
+- $SP$ : on projette, puis on échange ; le point $(x, y)$ devient $(x, 0)$, puis $(0, x)$. Le plan est écrasé sur l’axe des **ordonnées**.
+:::
+
+::: resultat
+$PS = N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ et $SP = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, donc $PS \ne SP$ : le produit matriciel n’est pas commutatif, parce que l’ordre de deux transformations compte.
+:::
+
+::: attention
+$PS$ se lit **de droite à gauche** : c’est $S$ qui agit en premier, comme dans une composée de fonctions.
+:::
+
+## Question 3 : Appliquer deux fois la même transformation
+
+::: methode
+On calcule chaque carré, puis on le relit comme « appliquer deux fois la transformation ».
+:::
+
+::: etape Les calculs
+$$P^2 = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} = P$$
+$$S^2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I_2$$
+$$N^2 = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$$
+:::
+
+::: etape Interprétation
+- Projeter un point qui est déjà sur l’axe des abscisses ne le change pas : $P^2 = P$.
+- Appliquer deux fois une symétrie ramène au point de départ : $S^2 = I_2$.
+- $N$ envoie tout le plan sur l’axe des abscisses, puis $N$ écrase cet axe sur $O$ : $N^2 = 0$, bien que $N \ne 0$. La matrice $N$ est **nilpotente**.
+:::
+
+::: resultat
+$P^2 = P$, $S^2 = I_2$, et $N^2 = 0$ avec $N \ne 0$.
+:::
+
+## Question 4 : Un produit nul de deux matrices non nulles
+
+::: methode
+On écrit $R$ avec quatre coefficients inconnus et l’on traduit $PR = 0$. Géométriquement, il faut que $R$ envoie tout le plan dans ce que $P$ écrase sur $O$, c’est-à-dire l’axe des ordonnées.
+:::
+
+::: etape Résolution
+Pour $R = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, la première ligne de $PR$ est la première ligne de $R$ et la seconde est nulle :
+$$PR = \begin{pmatrix} a & b \\ 0 & 0 \end{pmatrix}$$
+Donc $PR = 0$ si et seulement si $a = b = 0$.
+:::
+
+::: etape Une matrice $R$ telle que $RP \ne 0$
+Pour $R = \begin{pmatrix} 0 & 0 \\ c & d \end{pmatrix}$, on calcule
+$$RP = \begin{pmatrix} 0 & 0 \\ c & 0 \end{pmatrix}$$
+qui est non nulle dès que $c \ne 0$. Par exemple, avec $R = SP = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ : $PR = 0$, alors que $RP = R \ne 0$.
+:::
+
+::: resultat
+$PR = 0$ si et seulement si $R = \begin{pmatrix} 0 & 0 \\ c & d \end{pmatrix}$, avec $c$, $d$ réels. Pour $R = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, on a $PR = 0$ et $RP = R \ne 0$.
+:::
+
+::: attention
+Dans $\mathcal{M}_2(\mathbb{R})$, un produit nul n’impose pas qu’un facteur soit nul, et $PR = 0$ n’entraîne même pas $RP = 0$.
+:::
+
+## Question 5 : Inversibles ou non
+
+::: methode
+Une transformation qui **écrase** un vecteur non nul sur $0$ ne peut pas être défaite : si $MX = 0$ avec $X \ne 0$, alors $M$ n’est pas inversible (cours). Pour les autres, on devine l’inverse géométriquement, puis on le vérifie par un produit.
+:::
+
+::: etape $S$ et $C$
+- $S^2 = I_2$ (question 3) : $S$ est inversible, et $S^{-1} = S$.
+- Pour défaire le cisaillement $C$, on fait glisser chaque point dans l’autre sens : $C' = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$. En effet,
+  $$CC' = \begin{pmatrix} 1 & -1 + 1 \\ 0 & 1 \end{pmatrix} = I_2$$
+  et, pour des matrices carrées, un seul produit suffit. On peut aussi utiliser le critère du cas $n = 2$ : $ad - bc = 1 \ne 0$.
+:::
+
+::: etape $P$ et $N$
+$Pe_2 = 0$ et $Ne_1 = 0$, avec $e_1 \ne 0$ et $e_2 \ne 0$ : ni $P$, ni $N$ n’est inversible. On le retrouve avec $ad - bc = 0$ dans les deux cas.
+:::
+
+::: resultat
+$S^{-1} = S$ et $C^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$ ; $P$ et $N$ ne sont pas inversibles.
+:::
+
+::: retenir
+Les colonnes d’une matrice sont les images de $e_1$ et $e_2$ ; le produit $AB$ est la transformation « $B$, puis $A$ » ; une matrice qui envoie un vecteur non nul sur $0$ n’est pas inversible.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $PX = \begin{pmatrix} x \\ 0 \end{pmatrix}$ (projection), $SX = \begin{pmatrix} y \\ x \end{pmatrix}$ (symétrie d’axe $y = x$), $CX = \begin{pmatrix} x + y \\ y \end{pmatrix}$ (cisaillement), $NX = \begin{pmatrix} y \\ 0 \end{pmatrix}$.
+2. $PS = N$ et $SP = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ : $PS \ne SP$.
+3. $P^2 = P$, $S^2 = I_2$, $N^2 = 0$.
+4. $PR = 0 \iff R = \begin{pmatrix} 0 & 0 \\ c & d \end{pmatrix}$ ; $R = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$ donne $RP \ne 0$.
+5. $S^{-1} = S$, $C^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$ ; $P$ et $N$ ne sont pas inversibles.
+
+===
+
+=== Découverte - Transposée, matrices symétriques et antisymétriques
+Id: 5685
+Difficulté: easy
+Image: v1_n466_ex5685_1_e4_antisym.png
+
+Énoncé: <!-- optitab:1 -->
+Dans cet exercice, les matrices sont réelles. Pour $X \in \mathcal{M}_{n,1}(\mathbb{R})$ et $M \in \mathcal{M}_n(\mathbb{R})$, le produit $X^\top MX$ est une matrice $1 \times 1$, que l’on identifie à un réel.
+
+1. Soit $A \in \mathcal{M}_{n,p}(\mathbb{R})$.
+   - a) Montrer que $AA^\top$ et $A^\top A$ sont des matrices symétriques, et préciser leurs tailles.
+   - b) Calculer ces deux matrices pour $A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \end{pmatrix}$.
+2. Soient $S$ et $S'$ deux matrices symétriques de $\mathcal{M}_n(\mathbb{R})$.
+   - a) Montrer que $SS'$ est symétrique si et seulement si $SS' = S'S$.
+   - b) Donner deux matrices symétriques d’ordre $2$ dont le produit n’est pas symétrique.
+3. Soit $A \in \mathcal{A}_n(\mathbb{R})$ une matrice antisymétrique.
+   - a) Montrer que $X^\top AX = 0$ pour toute colonne $X \in \mathcal{M}_{n,1}(\mathbb{R})$. On pourra utiliser qu’une matrice $1 \times 1$ est égale à sa transposée.
+   - b) Pour $n = 2$, montrer que $A$ s’écrit $\begin{pmatrix} 0 & -c \\ c & 0 \end{pmatrix}$, avec $c$ réel, et interpréter géométriquement le résultat de a) pour $c = 2$ et $X = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+   - c) Montrer que $A^2$ est symétrique.
+4. Soient $M \in \mathcal{M}_n(\mathbb{R})$ et $S = \frac{1}{2}\left(M + M^\top\right)$. Montrer que $X^\top MX = X^\top SX$ pour toute colonne $X$. Application : écrire $x^2 + 4xy + 3y^2$ sous la forme $X^\top SX$, avec $X = \begin{pmatrix} x \\ y \end{pmatrix}$ et $S$ symétrique.
+5. Inverse d’une transposée.
+   - a) Montrer que l’inverse d’une matrice symétrique inversible est symétrique, et que l’inverse d’une matrice antisymétrique inversible est antisymétrique.
+   - b) Vérifier ces deux résultats sur $S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$ et $A = \begin{pmatrix} 0 & -2 \\ 2 & 0 \end{pmatrix}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les produits $AA^\top$ et $A^\top A$
+
+::: methode
+Pour montrer qu’une matrice carrée $B$ est symétrique, on calcule $B^\top$ avec les règles $(UV)^\top = V^\top U^\top$ et $\left(U^\top\right)^\top = U$, et l’on retrouve $B$.
+:::
+
+::: etape a) Tailles et symétrie
+$A^\top \in \mathcal{M}_{p,n}(\mathbb{R})$, donc $AA^\top \in \mathcal{M}_n(\mathbb{R})$ et $A^\top A \in \mathcal{M}_p(\mathbb{R})$ sont carrées. De plus :
+$$\left(AA^\top\right)^\top = \left(A^\top\right)^\top A^\top = AA^\top$$
+$$\left(A^\top A\right)^\top = A^\top\left(A^\top\right)^\top = A^\top A$$
+:::
+
+::: etape b) L’exemple
+$$AA^\top = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}$$
+$$A^\top A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 2 & -1 & 5 \end{pmatrix}$$
+Par exemple, $[AA^\top]_{1,1} = 1^2 + 0^2 + 2^2 = 5$ : c’est la ligne $1$ de $A$ fois la colonne $1$ de $A^\top$, c’est-à-dire la somme des carrés des coefficients de la ligne $1$ de $A$.
+:::
+
+::: resultat
+$AA^\top \in \mathcal{S}_n(\mathbb{R})$ et $A^\top A \in \mathcal{S}_p(\mathbb{R})$. Dans l’exemple, $AA^\top = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}$, et $A^\top A$ est la matrice symétrique d’ordre $3$ ci-dessus.
+:::
+
+## Question 2 : Le produit de deux matrices symétriques
+
+::: methode
+On transpose le produit : l’ordre se renverse, et la symétrie de chaque facteur fait apparaître $S'S$.
+:::
+
+::: etape a) L’équivalence
+$$(SS')^\top = S'^\top S^\top = S'S$$
+Donc $SS'$ est symétrique si et seulement si $(SS')^\top = SS'$, c’est-à-dire si et seulement si $S'S = SS'$.
+:::
+
+::: etape b) Un contre-exemple
+D’après a), il suffit de deux matrices symétriques qui ne commutent pas. Avec $S_1 = \begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ et $S_2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ :
+$$S_1S_2 = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$$
+qui n’est pas symétrique, car $1 \ne 2$.
+:::
+
+::: resultat
+$SS'$ est symétrique si et seulement si $SS' = S'S$. Le produit des matrices symétriques $\begin{pmatrix} 1 & 0 \\ 0 & 2 \end{pmatrix}$ et $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ n’est pas symétrique.
+:::
+
+::: attention
+$\mathcal{S}_n(\mathbb{R})$ est stable par combinaison linéaire, mais pas par produit.
+:::
+
+## Question 3 : Les matrices antisymétriques
+
+::: methode
+Le réel $X^\top AX$ est une matrice $1 \times 1$ : il est égal à sa transposée, que l’on calcule avec la règle de transposition d’un produit.
+:::
+
+::: etape a) $X^\top AX = 0$
+$$
+\begin{aligned}
+X^\top AX &= \left(X^\top AX\right)^\top \\
+&= X^\top A^\top \left(X^\top\right)^\top \\
+&= X^\top (-A) X \\
+&= -X^\top AX
+\end{aligned}
+$$
+Le réel $X^\top AX$ est égal à son opposé : il est nul.
+:::
+
+::: etape b) Le cas $n = 2$
+Les coefficients diagonaux d’une matrice antisymétrique sont nuls, et $a_{1,2} = -a_{2,1}$ : en posant $c = a_{2,1}$, on obtient $A = \begin{pmatrix} 0 & -c \\ c & 0 \end{pmatrix}$. Pour $X = \begin{pmatrix} x \\ y \end{pmatrix}$ :
+$$AX = \begin{pmatrix} -cy \\ cx \end{pmatrix}$$
+et $X^\top AX = x(-cy) + y(cx) = 0$. Ce nombre est le produit scalaire des vecteurs $X$ et $AX$ : ils sont **orthogonaux**. Pour $c \gt 0$, $AX$ s’obtient en faisant tourner $X$ d’un quart de tour dans le sens direct, puis en multipliant sa longueur par $c$. Avec $c = 2$ et $X = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$, on trouve $AX = \begin{pmatrix} -2 \\ 4 \end{pmatrix}$, et $2 \times (-2) + 1 \times 4 = 0$.
+:::
+
+[IMAGE_1]
+
+::: etape c) $A^2$ est symétrique
+$$
+\begin{aligned}
+\left(A^2\right)^\top &= (AA)^\top = A^\top A^\top \\
+&= (-A)(-A) = A^2
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour $A$ antisymétrique, $X^\top AX = 0$ pour toute colonne $X$ ; en dimension $2$, cela signifie que $AX$ est orthogonal à $X$. De plus, $A^2$ est symétrique.
+:::
+
+## Question 4 : Seule la partie symétrique compte
+
+::: methode
+On décompose $M$ en somme d’une matrice symétrique et d’une matrice antisymétrique (cours), puis on applique la question 3 à la partie antisymétrique.
+:::
+
+::: etape Le calcul
+Avec $T = \frac{1}{2}\left(M - M^\top\right)$, antisymétrique, on a $M = S + T$, donc, par distributivité,
+$$
+\begin{aligned}
+X^\top MX &= X^\top SX + X^\top TX \\
+&= X^\top SX
+\end{aligned}
+$$
+:::
+
+::: etape L’application
+Pour $M = \begin{pmatrix} 1 & 4 \\ 0 & 3 \end{pmatrix}$, on a $MX = \begin{pmatrix} x + 4y \\ 3y \end{pmatrix}$, donc $X^\top MX = x^2 + 4xy + 3y^2$. La partie symétrique de $M$ est
+$$S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$$
+et l’on vérifie : $SX = \begin{pmatrix} x + 2y \\ 2x + 3y \end{pmatrix}$, puis $X^\top SX = x^2 + 2xy + 2xy + 3y^2$.
+:::
+
+::: resultat
+$X^\top MX = X^\top SX$ pour toute colonne $X$, et
+$$x^2 + 4xy + 3y^2 = X^\top SX$$
+avec $S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$ : le coefficient $4$ de $xy$ se partage en deux coefficients $2$, placés symétriquement.
+:::
+
+## Question 5 : L’inverse d’une matrice symétrique ou antisymétrique
+
+::: methode
+On utilise la règle du cours $\left(B^\top\right)^{-1} = \left(B^{-1}\right)^\top$ : l’inverse de la transposée est la transposée de l’inverse.
+:::
+
+::: etape a) Les deux résultats
+- Si $S$ est symétrique et inversible : $\left(S^{-1}\right)^\top = \left(S^\top\right)^{-1} = S^{-1}$.
+- Si $A$ est antisymétrique et inversible : $\left(A^{-1}\right)^\top = \left(A^\top\right)^{-1} = (-A)^{-1}$. Or $(-A)\left(-A^{-1}\right) = AA^{-1} = I_n$, donc $(-A)^{-1} = -A^{-1}$, et $\left(A^{-1}\right)^\top = -A^{-1}$.
+:::
+
+::: etape b) Vérification
+On utilise le critère du cas $n = 2$. Pour $S$, $ad - bc = 3 - 4 = -1$, et
+$$
+\begin{aligned}
+S^{-1} &= -\begin{pmatrix} 3 & -2 \\ -2 & 1 \end{pmatrix} \\
+&= \begin{pmatrix} -3 & 2 \\ 2 & -1 \end{pmatrix}
+\end{aligned}
+$$
+qui est symétrique. Pour $A$, $ad - bc = 0 + 4 = 4$, et
+$$A^{-1} = \frac{1}{4}\begin{pmatrix} 0 & 2 \\ -2 & 0 \end{pmatrix} = \begin{pmatrix} 0 & \frac{1}{2} \\ -\frac{1}{2} & 0 \end{pmatrix}$$
+qui est antisymétrique.
+:::
+
+::: resultat
+L’inverse d’une matrice symétrique (respectivement antisymétrique) inversible est symétrique (respectivement antisymétrique). Ici :
+$$S^{-1} = \begin{pmatrix} -3 & 2 \\ 2 & -1 \end{pmatrix}$$
+$$A^{-1} = \begin{pmatrix} 0 & \frac{1}{2} \\ -\frac{1}{2} & 0 \end{pmatrix}$$
+:::
+
+::: retenir
+Pour prouver une symétrie ou une antisymétrie, on **transpose** : $(AB)^\top = B^\top A^\top$, $\left(A^{-1}\right)^\top = \left(A^\top\right)^{-1}$. Et un réel $X^\top MX$ est toujours égal à sa transposée.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $AA^\top \in \mathcal{S}_n(\mathbb{R})$, $A^\top A \in \mathcal{S}_p(\mathbb{R})$ ; $AA^\top = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}$, $A^\top A = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 2 & -1 & 5 \end{pmatrix}$.
+2. $SS'$ symétrique $\iff SS' = S'S$ ; contre-exemple : $\operatorname{diag}(1, 2)$ et $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+3. $X^\top AX = 0$ ; pour $n = 2$, $AX$ est orthogonal à $X$ ($AX = (-2, 4)^\top$ pour $X = (2, 1)^\top$) ; $\left(A^2\right)^\top = A^2$.
+4. $X^\top MX = X^\top SX$ ; $x^2 + 4xy + 3y^2 = X^\top SX$ avec $S = \begin{pmatrix} 1 & 2 \\ 2 & 3 \end{pmatrix}$.
+5. $S^{-1} = \begin{pmatrix} -3 & 2 \\ 2 & -1 \end{pmatrix}$ (symétrique), $A^{-1} = \begin{pmatrix} 0 & \frac{1}{2} \\ -\frac{1}{2} & 0 \end{pmatrix}$ (antisymétrique).
+
+===
+
+=== Entraînement - Flux dans un réseau de rues : compatibilité et structure des solutions
+Id: 5687
+Difficulté: medium
+Image: v1_n466_ex5687_1_e6_reseau.png,v1_n466_ex5687_2_e6_solution.png,v1_n466_ex5687_3_e6_circulations.png
+
+Énoncé: <!-- optitab:1 -->
+Quatre carrefours $A$, $B$, $C$, $D$ sont reliés par cinq rues à sens unique (figure). On note $x_1$, $x_2$, $x_3$, $x_4$, $x_5$ les débits, en véhicules par heure, dans les rues $A \to B$, $B \to C$, $C \to D$, $D \to A$ et $A \to C$. Le réseau reçoit en chaque carrefour un débit extérieur, noté $f_A$, $f_B$, $f_C$, $f_D$ : il est positif s’il entre dans le réseau, négatif s’il en sort. En régime permanent, en chaque carrefour, ce qui entre est égal à ce qui sort.
+
+[IMAGE_1]
+
+1. Écrire les quatre équations de conservation, puis le système sous la forme $MX = F$, avec $X = (x_1, \dots, x_5)^\top$ et $F = (f_A, f_B, f_C, f_D)^\top$. Préciser la taille de $M$.
+2. La compatibilité.
+   - a) Calculer la somme des coefficients de chaque colonne de $M$. En déduire que, si le système est compatible, alors $f_A + f_B + f_C + f_D = 0$, et interpréter.
+   - b) Échelonner la matrice augmentée $(M \mid F)$ pour un second membre $F$ quelconque, et montrer que la condition précédente est aussi suffisante.
+3. On prend désormais $f_A = 600$, $f_B = -200$, $f_C = -100$ et $f_D = -300$.
+   - a) Résoudre le système, en prenant $x_4$ et $x_5$ comme paramètres, et écrire les solutions sous la forme $X = X_0 + x_4Y_1 + x_5Y_2$.
+   - b) Vérifier que $Y_1$ et $Y_2$ sont solutions du système homogène, et interpréter ces deux « circulations » sur le réseau.
+4. Les rues étant à sens unique, les débits sont positifs ou nuls.
+   - a) Quel est le débit minimal dans la rue $C \to D$ ?
+   - b) La rue $D \to A$ est fermée pour travaux ($x_4 = 0$). Entre quelles valeurs peut varier le débit dans la rue $A \to C$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La mise en équations
+
+::: methode
+En chaque carrefour, on écrit : débits qui sortent par les rues $-$ débits qui entrent par les rues $=$ débit extérieur entrant. C’est une autre façon de dire que ce qui entre est égal à ce qui sort.
+:::
+
+::: etape Les équations
+- En $A$, sortent $x_1$ et $x_5$, entre $x_4$ : $x_1 - x_4 + x_5 = f_A$ ;
+- en $B$, sort $x_2$, entre $x_1$ : $-x_1 + x_2 = f_B$ ;
+- en $C$, sort $x_3$, entrent $x_2$ et $x_5$ : $-x_2 + x_3 - x_5 = f_C$ ;
+- en $D$, sort $x_4$, entre $x_3$ : $-x_3 + x_4 = f_D$.
+:::
+
+::: etape L’écriture matricielle
+$$M = \begin{pmatrix} 1 & 0 & 0 & -1 & 1 \\ -1 & 1 & 0 & 0 & 0 \\ 0 & -1 & 1 & 0 & -1 \\ 0 & 0 & -1 & 1 & 0 \end{pmatrix}$$
+:::
+
+::: resultat
+Le système s’écrit $MX = F$, avec la matrice $M \in \mathcal{M}_{4,5}(\mathbb{R})$ ci-dessus : $4$ équations (une par carrefour) et $5$ inconnues (une par rue).
+:::
+
+## Question 2 : La compatibilité
+
+::: methode
+Le système est compatible si et seulement si $F$ est une combinaison linéaire des colonnes de $M$ (cours) : une propriété linéaire commune à toutes les colonnes passe donc à $F$. Pour la réciproque, on échelonne.
+:::
+
+::: etape a) Une condition nécessaire
+La colonne $j$ correspond à la rue $j$ : elle contient un $1$ (carrefour de départ), un $-1$ (carrefour d’arrivée) et des $0$. Chaque colonne a donc une somme nulle. Si $MX = F$, alors $F = x_1C_1 + \dots + x_5C_5$, et la somme des coefficients de $F$ vaut $x_1 \times 0 + \dots + x_5 \times 0 = 0$ :
+$$f_A + f_B + f_C + f_D = 0$$
+Ce qui entre dans le réseau doit en sortir : les rues ne stockent pas de véhicules.
+:::
+
+::: etape b) L’échelonnement
+On effectue $L_2 \leftarrow L_2 + L_1$, puis $L_3 \leftarrow L_3 + L_2$, puis $L_4 \leftarrow L_4 + L_3$, et l’on note $s_3 = f_A + f_B + f_C$ et $s_4 = f_A + f_B + f_C + f_D$ :
+$$\left(\begin{array}{ccccc|c} 1 & 0 & 0 & -1 & 1 & f_A \\ 0 & 1 & 0 & -1 & 1 & f_A + f_B \\ 0 & 0 & 1 & -1 & 0 & s_3 \\ 0 & 0 & 0 & 0 & 0 & s_4 \end{array}\right)$$
+:::
+
+::: etape La conclusion
+La matrice est échelonnée, avec des pivots en colonnes $1$, $2$ et $3$. La seule équation qui peut être contradictoire est la dernière, $0 = s_4$. Le système est donc compatible si et seulement si $s_4 = 0$.
+:::
+
+::: resultat
+Le système $MX = F$ est compatible si et seulement si $f_A + f_B + f_C + f_D = 0$ : la conservation globale est une condition nécessaire et suffisante.
+:::
+
+## Question 3 : La résolution
+
+::: methode
+Les inconnues principales sont $x_1$, $x_2$, $x_3$ (colonnes des pivots), et les inconnues secondaires $x_4$, $x_5$ servent de paramètres. On remonte de la troisième ligne à la première.
+:::
+
+::: etape a) Compatibilité et remontée
+$600 - 200 - 100 - 300 = 0$ : le système est compatible. Ici, $f_A = 600$, $f_A + f_B = 400$ et $s_3 = 300$ ; l’échelonnée donne
+$$
+\begin{aligned}
+x_3 &= 300 + x_4 \\
+x_2 &= 400 + x_4 - x_5 \\
+x_1 &= 600 + x_4 - x_5
+\end{aligned}
+$$
+:::
+
+::: etape La forme « solution particulière + solutions homogènes »
+$$
+\begin{aligned}
+X &= \begin{pmatrix} 600 \\ 400 \\ 300 \\ 0 \\ 0 \end{pmatrix} + x_4\begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \\ 0 \end{pmatrix} \\
+&\quad + x_5\begin{pmatrix} -1 \\ -1 \\ 0 \\ 0 \\ 1 \end{pmatrix}
+\end{aligned}
+$$
+La solution particulière $X_0$, obtenue pour $x_4 = x_5 = 0$, fait passer tout le trafic par $A \to B \to C \to D$.
+:::
+
+[IMAGE_2]
+
+::: etape b) Les solutions homogènes
+$MY_1 = C_1 + C_2 + C_3 + C_4$ ; la première coordonnée de cette somme est $1 + 0 + 0 - 1 = 0$, et de même pour les trois autres : $MY_1 = 0$. De même, $MY_2 = -C_1 - C_2 + C_5 = 0$. Interprétation : $Y_1$ fait tourner des véhicules sur la boucle $A \to B \to C \to D \to A$, et $Y_2$ remplace l’itinéraire $A \to B \to C$ par le raccourci $A \to C$. Ajouter de telles circulations ne modifie aucun débit extérieur.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Les solutions sont les $X = X_0 + x_4Y_1 + x_5Y_2$, avec $x_4$ et $x_5$ réels, et
+$$X_0 = (600, 400, 300, 0, 0)^\top$$
+$$Y_1 = (1, 1, 1, 1, 0)^\top$$
+$$Y_2 = (-1, -1, 0, 0, 1)^\top$$
+:::
+
+::: attention
+La solution particulière n’est pas unique : toute autre solution peut jouer le rôle de $X_0$. Ce qui est déterminé, c’est l’ensemble de **toutes** les solutions.
+:::
+
+## Question 4 : Les contraintes de positivité
+
+::: methode
+On traduit les conditions $x_1 \ge 0$, …, $x_5 \ge 0$ en inégalités sur les paramètres $x_4$ et $x_5$.
+:::
+
+::: etape a) Le débit minimal sur $C \to D$
+$x_3 = 300 + x_4 \ge 300$ puisque $x_4 \ge 0$. La valeur $300$ est atteinte par la solution $X_0$, dont tous les débits sont positifs ou nuls. C’était prévisible : la seule rue qui arrive en $D$ est $C \to D$, et $300$ véhicules par heure sortent du réseau en $D$.
+:::
+
+::: etape b) La rue $D \to A$ fermée
+Avec $x_4 = 0$ : $x_3 = 300$, $x_2 = 400 - x_5$ et $x_1 = 600 - x_5$. Les conditions $x_5 \ge 0$, $x_2 \ge 0$ et $x_1 \ge 0$ donnent $0 \le x_5 \le 400$.
+:::
+
+::: resultat
+Le débit dans $C \to D$ est au moins de $300$ véhicules par heure. Si $D \to A$ est fermée, le débit dans $A \to C$ peut varier de $0$ à $400$ véhicules par heure.
+:::
+
+::: retenir
+Un système compatible qui a des inconnues secondaires a une infinité de solutions : on les décrit toutes par « une solution particulière + les solutions homogènes », puis on exploite les contraintes du problème sur les paramètres.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $MX = F$, avec $M \in \mathcal{M}_{4,5}(\mathbb{R})$.
+2. Compatible si et seulement si $f_A + f_B + f_C + f_D = 0$.
+3. $X = X_0 + x_4Y_1 + x_5Y_2$, avec $X_0 = (600, 400, 300, 0, 0)^\top$, $Y_1 = (1, 1, 1, 1, 0)^\top$ et $Y_2 = (-1, -1, 0, 0, 1)^\top$.
+4. a) $300$ véhicules par heure ; b) $0 \le x_5 \le 400$.
+
+===
+
+=== Entraînement - Graphe et matrice d’adjacence : compter les chemins
+Id: 5686
+Difficulté: medium
+Image: v1_n466_ex5686_1_e5_graphe.png,v1_n466_ex5686_2_e5_chemins.png,v1_n466_ex5686_3_e5_triangles.png
+
+Énoncé: <!-- optitab:1 -->
+Quatre stations, numérotées de $1$ à $4$, sont reliées par des lignes à double sens : $1$–$2$, $1$–$3$, $2$–$3$, $2$–$4$ et $3$–$4$ (figure). Un **chemin de longueur $k$** de $i$ à $j$ est une suite de $k + 1$ stations $s_0, s_1, \dots, s_k$, avec $s_0 = i$ et $s_k = j$, deux stations consécutives étant reliées ; une station peut être visitée plusieurs fois. La **matrice d’adjacence** du graphe est la matrice $A \in \mathcal{M}_4(\mathbb{R})$ de coefficients $a_{i,j} = 1$ si les stations $i$ et $j$ sont reliées, et $a_{i,j} = 0$ sinon.
+
+[IMAGE_1]
+
+1. Écrire $A$. Pourquoi est-elle symétrique ? Que représente la somme des coefficients de la ligne $i$ ?
+2. Montrer que $[A^2]_{i,j}$ est le nombre de chemins de longueur $2$ de $i$ à $j$. Calculer $A^2$ et interpréter ses coefficients diagonaux.
+3. Montrer par récurrence que, pour tout $k \ge 1$, $[A^k]_{i,j}$ est le nombre de chemins de longueur $k$ de $i$ à $j$.
+4. Calculer $A^3$. Combien y a-t-il de chemins de longueur $3$ de la station $1$ à la station $4$ ? Les énumérer.
+5. Un **triangle** est un ensemble de trois stations deux à deux reliées. Montrer que $[A^3]_{i,i}$ est le double du nombre de triangles qui contiennent la station $i$, puis que le nombre de triangles du graphe est $\frac{1}{6}\sum_{i=1}^{4} [A^3]_{i,i}$. Vérifier sur le graphe.
+6. Sans calculer $A^4$ en entier, déterminer le nombre de chemins de longueur $4$ qui partent de la station $1$ et y reviennent.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La matrice d’adjacence
+
+::: methode
+On remplit le tableau ligne par ligne : la ligne $i$ indique les voisins de la station $i$.
+:::
+
+::: etape La matrice
+$$A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{pmatrix}$$
+Les lignes étant à double sens, $i$ est relié à $j$ si et seulement si $j$ est relié à $i$ : $a_{j,i} = a_{i,j}$, donc $A^\top = A$. La diagonale est nulle, car aucune ligne ne relie une station à elle-même.
+:::
+
+::: etape La somme d’une ligne
+$\sum_j a_{i,j}$ compte les stations reliées à $i$ : c’est le **degré** de la station $i$. Ici, les degrés des stations $1$, $2$, $3$, $4$ sont $2$, $3$, $3$, $2$.
+:::
+
+::: resultat
+$A$ est la matrice ci-dessus : symétrique, de diagonale nulle ; la somme de la ligne $i$ est le nombre de voisins de $i$.
+:::
+
+## Question 2 : Les chemins de longueur 2
+
+::: methode
+Un chemin $i \to k \to j$ est déterminé par sa station intermédiaire $k$, et il existe si et seulement si $a_{i,k}a_{k,j} = 1$. La formule du produit compte exactement ces stations.
+:::
+
+::: etape Le dénombrement
+Le produit $a_{i,k}a_{k,j}$ vaut $1$ si $i$–$k$ et $k$–$j$ sont deux liaisons, et $0$ sinon. Donc
+$$[A^2]_{i,j} = \sum_{k=1}^{4} a_{i,k}\,a_{k,j}$$
+est le nombre de stations $k$ par lesquelles on peut passer, c’est-à-dire le nombre de chemins de longueur $2$ de $i$ à $j$.
+:::
+
+::: etape Le calcul
+$$A^2 = \begin{pmatrix} 2 & 1 & 1 & 2 \\ 1 & 3 & 2 & 1 \\ 1 & 2 & 3 & 1 \\ 2 & 1 & 1 & 2 \end{pmatrix}$$
+Par exemple, $[A^2]_{1,4} = 2$ : ce sont les chemins $1 \to 2 \to 4$ et $1 \to 3 \to 4$.
+:::
+
+[IMAGE_2]
+
+::: etape Les coefficients diagonaux
+Comme $a_{i,k} \in \{0, 1\}$, on a $a_{i,k}^2 = a_{i,k}$, et, par symétrie de $A$,
+$$[A^2]_{i,i} = \sum_k a_{i,k}a_{k,i} = \sum_k a_{i,k}$$
+c’est le degré de $i$. En effet, un chemin $i \to k \to i$ est un aller-retour vers un voisin.
+:::
+
+::: resultat
+$[A^2]_{i,j}$ est le nombre de chemins de longueur $2$ de $i$ à $j$ ; la diagonale de $A^2$, $(2, 3, 3, 2)$, est la liste des degrés.
+:::
+
+## Question 3 : Les chemins de longueur $k$
+
+::: methode
+Un chemin de longueur $k + 1$ est un chemin de longueur $k$ suivi d’une dernière liaison : on regroupe les chemins selon leur avant-dernière station, et l’égalité $A^{k+1} = A^kA$ fait le reste.
+:::
+
+::: etape La récurrence
+Pour $k = 1$, $[A]_{i,j} = a_{i,j}$ vaut $1$ ou $0$ selon qu’il existe ou non un chemin de longueur $1$ de $i$ à $j$. Supposons la propriété vraie au rang $k$. Un chemin de longueur $k + 1$ de $i$ à $j$ dont l’avant-dernière station est $l$ est formé d’un chemin de longueur $k$ de $i$ à $l$, suivi de la liaison $l$–$j$ : il y en a $[A^k]_{i,l}\,a_{l,j}$. En sommant sur l’avant-dernière station $l$ :
+$$\sum_{l=1}^{4} [A^k]_{i,l}\,a_{l,j} = [A^kA]_{i,j} = [A^{k+1}]_{i,j}$$
+:::
+
+::: resultat
+Pour tout $k \ge 1$ et tous $i$, $j$, $[A^k]_{i,j}$ est le nombre de chemins de longueur $k$ de $i$ à $j$.
+:::
+
+## Question 4 : Les chemins de longueur 3
+
+::: methode
+On calcule $A^3 = A^2A$ en réutilisant $A^2$, puis on énumère les chemins pour contrôler le résultat.
+:::
+
+::: etape Le calcul
+$$A^3 = \begin{pmatrix} 2 & 5 & 5 & 2 \\ 5 & 4 & 5 & 5 \\ 5 & 5 & 4 & 5 \\ 2 & 5 & 5 & 2 \end{pmatrix}$$
+Par exemple, $[A^3]_{1,4}$ est la ligne $1$ de $A^2$ fois la colonne $4$ de $A$ :
+$$2 \times 0 + 1 \times 1 + 1 \times 1 + 2 \times 0 = 2$$
+:::
+
+::: etape L’énumération
+Un chemin $1 \to a \to b \to 4$ exige $a \in \{2, 3\}$, voisin de $1$, et $b$ voisin à la fois de $a$ et de $4$. Pour $a = 2$, seul $b = 3$ convient ; pour $a = 3$, seul $b = 2$ convient. Les chemins sont $1 \to 2 \to 3 \to 4$ et $1 \to 3 \to 2 \to 4$.
+:::
+
+::: resultat
+Il y a $[A^3]_{1,4} = 2$ chemins de longueur $3$ de la station $1$ à la station $4$ : $1 \to 2 \to 3 \to 4$ et $1 \to 3 \to 2 \to 4$.
+:::
+
+## Question 5 : Compter les triangles
+
+::: methode
+Un chemin de longueur $3$ qui revient à son point de départ, $i \to k \to l \to i$, passe par trois stations distinctes : il parcourt un triangle. On compte alors chaque triangle autant de fois qu’il est parcouru.
+:::
+
+::: etape Les chemins fermés de longueur 3
+Dans un chemin $i \to k \to l \to i$, on a $k \ne i$ et $l \ne k$, car aucune station n’est reliée à elle-même, et $l \ne i$, sinon la liaison $l$–$i$ relierait $i$ à elle-même. Les stations $i$, $k$, $l$ sont donc distinctes et deux à deux reliées : $\{i, k, l\}$ est un triangle qui contient $i$. Réciproquement, un triangle $\{i, k, l\}$ qui contient $i$ se parcourt dans deux sens à partir de $i$ : $i \to k \to l \to i$ et $i \to l \to k \to i$. Donc $[A^3]_{i,i}$ vaut deux fois le nombre de triangles qui contiennent $i$.
+:::
+
+::: etape Le nombre de triangles
+En sommant sur $i$, chaque triangle est compté pour chacun de ses trois sommets, et deux fois pour chacun : la somme des coefficients diagonaux de $A^3$ vaut $6$ fois le nombre de triangles. Ici, la diagonale de $A^3$ est $(2, 4, 4, 2)$, de somme $12$ : il y a $2$ triangles, $\{1, 2, 3\}$ et $\{2, 3, 4\}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le nombre de triangles vaut $\frac{1}{6}\sum_i [A^3]_{i,i} = \frac{12}{6} = 2$.
+:::
+
+## Question 6 : Les chemins fermés de longueur 4
+
+::: methode
+Par associativité, $A^4 = A^2A^2$ : il suffit de la ligne $1$ et de la colonne $1$ de $A^2$, qui sont égales, car $A^2$ est symétrique.
+:::
+
+::: etape Le calcul
+$A^2$ est symétrique, car $\left(A^2\right)^\top = \left(A^\top\right)^2 = A^2$ ; donc $[A^2]_{k,1} = [A^2]_{1,k}$, et
+$$
+\begin{aligned}
+\left[A^4\right]_{1,1} &= \sum_{k=1}^{4}[A^2]_{1,k}\,[A^2]_{k,1} \\
+&= 2^2 + 1^2 + 1^2 + 2^2 = 10
+\end{aligned}
+$$
+:::
+
+::: resultat
+Il y a $10$ chemins de longueur $4$ qui partent de la station $1$ et y reviennent.
+:::
+
+::: retenir
+Le produit matriciel « somme sur un indice intermédiaire » : pour une matrice d’adjacence, $[A^k]_{i,j}$ compte les chemins de longueur $k$ de $i$ à $j$, et l’égalité $A^{k+l} = A^kA^l$ revient à couper un chemin en deux.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 1 \\ 1 & 1 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{pmatrix}$, symétrique ; la somme de la ligne $i$ est le degré de $i$.
+2. $A^2 = \begin{pmatrix} 2 & 1 & 1 & 2 \\ 1 & 3 & 2 & 1 \\ 1 & 2 & 3 & 1 \\ 2 & 1 & 1 & 2 \end{pmatrix}$ ; la diagonale donne les degrés.
+3. $[A^{k+1}]_{i,j} = \sum_l [A^k]_{i,l}\,a_{l,j}$ : récurrence sur $k$.
+4. $A^3 = \begin{pmatrix} 2 & 5 & 5 & 2 \\ 5 & 4 & 5 & 5 \\ 5 & 5 & 4 & 5 \\ 2 & 5 & 5 & 2 \end{pmatrix}$ ; $2$ chemins : $1 \to 2 \to 3 \to 4$ et $1 \to 3 \to 2 \to 4$.
+5. $\frac{12}{6} = 2$ triangles.
+6. $[A^4]_{1,1} = 10$.
+
+===
+
+=== Entraînement - La matrice J : puissances par le binôme et inverse par la résolution d’un système
+Id: 5688
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+Soit $n \ge 2$. On note $J \in \mathcal{M}_n(\mathbb{R})$ la matrice dont tous les coefficients valent $1$, et $U \in \mathcal{M}_{n,1}(\mathbb{R})$ la colonne dont tous les coefficients valent $1$. Pour deux réels $a$ et $b$, on pose $M = aI_n + bJ$.
+
+1. Calculer $J^2$ en fonction de $J$, puis $J^k$ pour tout $k \ge 1$. Pour une colonne $X$ de coefficients $x_1$, …, $x_n$, exprimer $JX$ à l’aide de $s = x_1 + \dots + x_n$ et de $U$.
+2. Montrer que, pour tout $k \in \mathbb{N}$ :
+   $$M^k = a^kI_n + \frac{(a + nb)^k - a^k}{n}\,J$$
+3. L’inversibilité de $M$.
+   - a) On suppose $a \ne 0$ et $a + nb \ne 0$. Résoudre le système $MX = Y$, d’inconnue $X$, pour une colonne $Y$ quelconque ; on commencera par calculer la somme des coefficients de $MX$. En déduire que $M$ est inversible et que
+      $$M^{-1} = \frac{1}{a}\left(I_n - \frac{b}{a + nb}J\right)$$
+   - b) Montrer que $M$ n’est pas inversible si $a = 0$ ou si $a + nb = 0$.
+   - c) Vérifier que la formule de la question 2 reste vraie pour $k = -1$.
+4. Application, avec $n = 4$. Déterminer les réels $x_1$, $x_2$, $x_3$, $x_4$ tels que les sommes de trois d’entre eux valent $15$, $16$, $17$ et $18$ :
+   $$
+   \begin{cases}
+   x_2 + x_3 + x_4 = 15 \\
+   x_1 + x_3 + x_4 = 16 \\
+   x_1 + x_2 + x_4 = 17 \\
+   x_1 + x_2 + x_3 = 18
+   \end{cases}
+   $$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les puissances de $J$
+
+::: methode
+Chaque coefficient de $J^2$ est « une ligne de $J$ fois une colonne de $J$ », c’est-à-dire une somme de $n$ produits $1 \times 1$.
+:::
+
+::: etape Le carré
+Pour tous $i$, $j$ : $[J^2]_{i,j} = \sum_{k=1}^{n} 1 \times 1 = n$. Donc $J^2 = nJ$.
+:::
+
+::: etape Les puissances
+Par récurrence sur $k \ge 1$ : $J^1 = n^0J$, et si $J^k = n^{k-1}J$, alors
+$$J^{k+1} = J^kJ = n^{k-1}J^2 = n^kJ$$
+Donc $J^k = n^{k-1}J$ pour tout $k \ge 1$ ; en revanche, $J^0 = I_n$.
+:::
+
+::: etape L’action sur une colonne
+Chaque ligne de $J$, multipliée par $X$, donne $x_1 + \dots + x_n = s$ : tous les coefficients de $JX$ sont égaux à $s$, donc $JX = sU$.
+:::
+
+::: resultat
+$J^2 = nJ$, $J^k = n^{k-1}J$ pour $k \ge 1$, et $JX = sU$.
+:::
+
+## Question 2 : Les puissances de $M$
+
+::: methode
+$aI_n$ est une matrice scalaire, donc elle commute avec $bJ$ : la formule du binôme s’applique. On y remplace $J^j$ par $n^{j-1}J$, et l’on reconnaît une somme binomiale.
+:::
+
+::: etape La formule du binôme
+Pour $k \in \mathbb{N}$, comme $(aI_n)(bJ) = (bJ)(aI_n)$ :
+$$
+\begin{aligned}
+M^k &= \sum_{j=0}^{k}\binom{k}{j}(bJ)^j(aI_n)^{k-j} \\
+&= a^kI_n + \sum_{j=1}^{k}\binom{k}{j}b^jn^{j-1}a^{k-j}\,J
+\end{aligned}
+$$
+On a isolé le terme $j = 0$, dans lequel $J^0 = I_n$.
+:::
+
+::: etape La somme binomiale
+$$
+\begin{aligned}
+&\sum_{j=1}^{k}\binom{k}{j}b^jn^{j-1}a^{k-j} \\
+&= \frac{1}{n}\sum_{j=1}^{k}\binom{k}{j}(nb)^ja^{k-j} \\
+&= \frac{(a + nb)^k - a^k}{n}
+\end{aligned}
+$$
+On a utilisé la formule du binôme dans $\mathbb{R}$ pour $(a + nb)^k$, à laquelle il manque le terme $j = 0$, égal à $a^k$.
+:::
+
+::: resultat
+Pour tout $k \in \mathbb{N}$ :
+$$M^k = a^kI_n + \frac{(a + nb)^k - a^k}{n}\,J$$
+:::
+
+::: attention
+Écrire $J^0 = n^{-1}J$ serait faux : la formule $J^k = n^{k-1}J$ ne vaut que pour $k \ge 1$, d’où la nécessité d’isoler le terme $j = 0$.
+:::
+
+## Question 3 : L’inverse de $M$
+
+::: methode
+La structure de $M$ suggère de calculer d’abord la **somme** $s$ des inconnues : chaque équation ne fait intervenir que $x_i$ et $s$.
+:::
+
+::: etape a) Le système $MX = Y$
+Par la question 1, $MX = aX + bJX = aX + bsU$. Le système $MX = Y$ s’écrit donc, pour $1 \le i \le n$ :
+$$ax_i + bs = y_i$$
+En additionnant ces $n$ équations, on obtient $(a + nb)s = \sigma$, où $\sigma = y_1 + \dots + y_n$. Comme $a + nb \ne 0$ et $a \ne 0$ :
+$$s = \frac{\sigma}{a + nb}$$
+$$x_i = \frac{1}{a}\left(y_i - \frac{b\,\sigma}{a + nb}\right)$$
+Réciproquement, ces valeurs conviennent : leur somme vaut $\frac{1}{a}\left(\sigma - \frac{nb\,\sigma}{a + nb}\right) = \frac{\sigma}{a + nb}$, et l’équation $ax_i + bs = y_i$ est alors vérifiée.
+:::
+
+::: etape L’inverse
+Pour toute colonne $Y$, le système a donc une unique solution : $M$ est inversible. Comme $\sigma U = JY$, cette solution s’écrit
+$$X = \frac{1}{a}\left(Y - \frac{b}{a + nb}JY\right)$$
+c’est-à-dire $X = BY$, avec $B = \frac{1}{a}\left(I_n - \frac{b}{a + nb}J\right)$. Donc $M^{-1} = B$.
+:::
+
+::: etape b) Les cas non inversibles
+- Si $a = 0$, alors $M = bJ$ ; la colonne $X$ de coefficients $1, -1, 0, \dots, 0$ est non nulle, et $JX = 0$, donc $MX = 0$.
+- Si $a + nb = 0$, alors $MU = aU + bJU$, c’est-à-dire $MU = (a + nb)U = 0$, avec $U \ne 0$.
+
+Dans les deux cas, $M$ envoie une colonne non nulle sur $0$ : elle n’est pas inversible (cours).
+:::
+
+::: etape c) La formule pour $k = -1$
+Pour $k = -1$, le second membre de la formule de la question 2 vaut
+$$
+\begin{aligned}
+&\frac{1}{a}I_n + \frac{1}{n}\left(\frac{1}{a + nb} - \frac{1}{a}\right)J \\
+&= \frac{1}{a}I_n - \frac{b}{a(a + nb)}J
+\end{aligned}
+$$
+c’est exactement $M^{-1}$.
+:::
+
+::: resultat
+$M$ est inversible si et seulement si $a \ne 0$ et $a + nb \ne 0$, et alors
+$$M^{-1} = \frac{1}{a}\left(I_n - \frac{b}{a + nb}J\right)$$
+L’inverse est encore de la forme $\alpha I_n + \beta J$.
+:::
+
+::: remarque
+On peut contrôler le résultat par un seul produit, puisque les matrices sont carrées. Comme $J^2 = nJ$ :
+$$
+\begin{aligned}
+&(aI_n + bJ)(\alpha I_n + \beta J) \\
+&= a\alpha I_n + (a\beta + b\alpha + nb\beta)J
+\end{aligned}
+$$
+Avec $\alpha = \frac{1}{a}$ et $\beta = -\frac{b}{a(a + nb)}$, on a $a\alpha = 1$, et le coefficient de $J$ vaut $\beta(a + nb) + \frac{b}{a} = 0$.
+:::
+
+## Question 4 : L’application
+
+::: methode
+Le membre de gauche de chaque équation est la somme de tous les $x_i$, moins l’un d’eux : le système s’écrit $(J - I_4)X = B$. C’est le cas $a = -1$, $b = 1$, $n = 4$, avec $a + nb = 3 \ne 0$.
+:::
+
+::: etape La résolution
+$M = J - I_4$ est inversible, et la question 3 donne
+$$M^{-1} = -\left(I_4 - \frac{1}{3}J\right) = \frac{1}{3}J - I_4$$
+Avec $B = (15, 16, 17, 18)^\top$, de somme $66$, on a $JB = 66U$, donc
+$$X = M^{-1}B = 22U - B$$
+:::
+
+::: resultat
+$x_1 = 7$, $x_2 = 6$, $x_3 = 5$ et $x_4 = 4$. Contrôle : $6 + 5 + 4 = 15$, $7 + 5 + 4 = 16$, $7 + 6 + 4 = 17$ et $7 + 6 + 5 = 18$.
+:::
+
+::: retenir
+Pour inverser une matrice de la forme $aI_n + bJ$, on exploite sa structure : on calcule d’abord la somme des inconnues ; l’inverse est encore de la forme $\alpha I_n + \beta J$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $J^2 = nJ$, $J^k = n^{k-1}J$ pour $k \ge 1$, $JX = sU$.
+2. $M^k = a^kI_n + \frac{(a + nb)^k - a^k}{n}J$.
+3. $M$ est inversible si et seulement si $a \ne 0$ et $a + nb \ne 0$ ; $M^{-1} = \frac{1}{a}\left(I_n - \frac{b}{a + nb}J\right)$.
+4. $(x_1, x_2, x_3, x_4) = (7, 6, 5, 4)$.
+
+===
+
+=== Entraînement - La méthode de Gauss-Jordan : inverser, résoudre, et lire un échec
+Id: 5689
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+Pour $t \in \mathbb{R}$, on pose
+$$M_t = \begin{pmatrix} 0 & 1 & 2 \\ 1 & 1 & 0 \\ 1 & 2 & t \end{pmatrix}$$
+
+1. Par la méthode de Gauss-Jordan, en nommant chaque opération, montrer que $M_1$ est inversible et calculer $M_1^{-1}$. Contrôler le résultat par un produit.
+2. En déduire, sans nouveau pivot, les solutions des systèmes $M_1X = B_1$ et $M_1X = B_2$, où $B_1 = (4, 3, 6)^\top$ et $B_2 = (1, -1, 0)^\top$.
+3. Sans nouveau pivot, donner l’inverse de $M_1^\top$ et celui de $M_1^2$.
+4. Pour $t$ réel quelconque, échelonner $M_t$ et déterminer les valeurs de $t$ pour lesquelles $M_t$ est inversible.
+5. On prend $t = 2$.
+   - a) Déterminer les colonnes $X$ telles que $M_2X = 0$. Quelle relation entre les colonnes de $M_2$ obtient-on ?
+   - b) Montrer que le système $M_2X = Y$, avec $Y = (y_1, y_2, y_3)^\top$, est compatible si et seulement si $y_3 = y_1 + y_2$, et interpréter cette condition à l’aide des lignes de $M_2$.
+   - c) Résoudre le système $M_2X = (1, 0, 1)^\top$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La méthode de Gauss-Jordan sur $M_1$
+
+::: methode
+On applique les mêmes opérations sur les lignes à $M_1$ et à $I_3$, écrites côte à côte ; quand la partie gauche est devenue $I_3$, la partie droite est $M_1^{-1}$ (cours). Le coefficient d’indice $(1, 1)$ est nul : on commence par un échange de lignes.
+:::
+
+::: etape L’échelonnement
+On part de
+$$\left(\begin{array}{ccc|ccc} 0 & 1 & 2 & 1 & 0 & 0 \\ 1 & 1 & 0 & 0 & 1 & 0 \\ 1 & 2 & 1 & 0 & 0 & 1 \end{array}\right)$$
+$L_1 \leftrightarrow L_2$, puis $L_3 \leftarrow L_3 - L_1$ :
+$$\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 2 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & -1 & 1 \end{array}\right)$$
+$L_3 \leftarrow L_3 - L_2$, puis $L_3 \leftarrow -L_3$ :
+$$\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 2 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 & 1 & -1 \end{array}\right)$$
+:::
+
+::: etape La remontée
+$L_2 \leftarrow L_2 - 2L_3$, puis $L_1 \leftarrow L_1 - L_2$ :
+$$\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & 3 & -2 \\ 0 & 1 & 0 & -1 & -2 & 2 \\ 0 & 0 & 1 & 1 & 1 & -1 \end{array}\right)$$
+:::
+
+::: etape Le contrôle
+$$
+\begin{aligned}
+&M_1M_1^{-1} \\
+&= \begin{pmatrix} 0 & 1 & 2 \\ 1 & 1 & 0 \\ 1 & 2 & 1 \end{pmatrix}\begin{pmatrix} 1 & 3 & -2 \\ -1 & -2 & 2 \\ 1 & 1 & -1 \end{pmatrix} \\
+&= I_3
+\end{aligned}
+$$
+Par exemple, la ligne $1$ de $M_1$ fois la colonne $1$ de $M_1^{-1}$ donne $0 - 1 + 2 = 1$, et la ligne $3$ fois la colonne $2$ donne $3 - 4 + 1 = 0$. Pour des matrices carrées, ce seul produit suffit.
+:::
+
+::: resultat
+$M_1$ est inversible, et
+$$M_1^{-1} = \begin{pmatrix} 1 & 3 & -2 \\ -1 & -2 & 2 \\ 1 & 1 & -1 \end{pmatrix}$$
+:::
+
+::: attention
+Chaque opération porte sur la ligne **entière** du tableau. Oublier la partie droite lors d’un échange de lignes est l’erreur la plus fréquente.
+:::
+
+## Question 2 : Résoudre deux systèmes d’un coup
+
+::: methode
+$M_1$ étant inversible, $M_1X = B$ équivaut à $X = M_1^{-1}B$ : l’inverse, calculé une fois pour toutes, résout tous les systèmes de matrice $M_1$, quel que soit le second membre.
+:::
+
+::: etape Les deux solutions
+$$
+\begin{aligned}
+X_1 &= M_1^{-1}B_1 = \begin{pmatrix} 4 + 9 - 12 \\ -4 - 6 + 12 \\ 4 + 3 - 6 \end{pmatrix} \\
+&= \begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+X_2 &= M_1^{-1}B_2 = \begin{pmatrix} 1 - 3 \\ -1 + 2 \\ 1 - 1 \end{pmatrix} \\
+&= \begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix}
+\end{aligned}
+$$
+Contrôle : $M_1X_1$ a pour coefficients $0 + 2 + 2 = 4$, $1 + 2 = 3$ et $1 + 4 + 1 = 6$.
+:::
+
+::: resultat
+Le système $M_1X = B_1$ a pour unique solution $(1, 2, 1)^\top$, et le système $M_1X = B_2$ a pour unique solution $(-2, 1, 0)^\top$.
+:::
+
+## Question 3 : La transposée et le carré
+
+::: methode
+On utilise $\left(A^\top\right)^{-1} = \left(A^{-1}\right)^\top$ et $\left(A^2\right)^{-1} = \left(A^{-1}\right)^2$ : il est inutile de recommencer le pivot.
+:::
+
+::: etape L’inverse de $M_1^\top$
+$$\left(M_1^\top\right)^{-1} = \left(M_1^{-1}\right)^\top$$
+c’est-à-dire
+$$\left(M_1^\top\right)^{-1} = \begin{pmatrix} 1 & -1 & 1 \\ 3 & -2 & 1 \\ -2 & 2 & -1 \end{pmatrix}$$
+:::
+
+::: etape L’inverse de $M_1^2$
+Par associativité,
+$$
+\begin{aligned}
+M_1^2\left(M_1^{-1}\right)^2 &= M_1\left(M_1M_1^{-1}\right)M_1^{-1} \\
+&= M_1M_1^{-1} = I_3
+\end{aligned}
+$$
+donc $\left(M_1^2\right)^{-1} = \left(M_1^{-1}\right)^2$, que l’on calcule :
+$$\left(M_1^2\right)^{-1} = \begin{pmatrix} -4 & -5 & 6 \\ 3 & 3 & -4 \\ -1 & 0 & 1 \end{pmatrix}$$
+Par exemple, le coefficient d’indice $(1, 1)$ est la ligne $(1, 3, -2)$ fois la colonne $(1, -1, 1)$ : $1 - 3 - 2 = -4$.
+:::
+
+::: resultat
+$\left(M_1^\top\right)^{-1} = \left(M_1^{-1}\right)^\top$ et $\left(M_1^2\right)^{-1} = \left(M_1^{-1}\right)^2$, matrices écrites ci-dessus.
+:::
+
+## Question 4 : Pour quelles valeurs de $t$ ?
+
+::: methode
+On échelonne $M_t$ avec les mêmes opérations qu’à la question 1, sans jamais diviser par une expression qui dépend de $t$. On conclut avec le théorème sur les matrices triangulaires et le fait que les opérations élémentaires préservent l’inversibilité.
+:::
+
+::: etape L’échelonnement
+$L_1 \leftrightarrow L_2$, puis $L_3 \leftarrow L_3 - L_1$, puis $L_3 \leftarrow L_3 - L_2$ donnent
+$$\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & t - 2 \end{pmatrix}$$
+:::
+
+::: etape La discussion
+Cette matrice triangulaire supérieure est inversible si et seulement si ses coefficients diagonaux $1$, $1$, $t - 2$ sont tous non nuls, c’est-à-dire si et seulement si $t \ne 2$. Comme elle s’obtient à partir de $M_t$ par des opérations élémentaires, il en est de même pour $M_t$.
+:::
+
+::: resultat
+$M_t$ est inversible si et seulement si $t \ne 2$.
+:::
+
+## Question 5 : Le cas $t = 2$
+
+::: methode
+Pour $t = 2$, la troisième ligne de l’échelonnée est nulle : $x_3$ devient une inconnue secondaire, et le système homogène a des solutions non nulles. On suit les seconds membres dans les mêmes opérations pour obtenir la condition de compatibilité.
+:::
+
+::: etape a) Le système homogène
+L’échelonnée donne $x_1 + x_2 = 0$ et $x_2 + 2x_3 = 0$. Avec $x_3$ comme paramètre : $x_2 = -2x_3$ et $x_1 = 2x_3$. Les solutions sont les colonnes $x_3(2, -2, 1)^\top$, avec $x_3$ réel. Pour $x_3 = 1$, l’égalité $M_2X = 0$, lue colonne par colonne, s’écrit
+$$2C_1 - 2C_2 + C_3 = 0$$
+:::
+
+::: etape b) La compatibilité
+On applique les mêmes opérations à la colonne $Y$. Après $L_1 \leftrightarrow L_2$, elle devient $(y_2, y_1, y_3)^\top$ ; après $L_3 \leftarrow L_3 - L_1$, son dernier coefficient devient $y_3 - y_2$ ; après $L_3 \leftarrow L_3 - L_2$, il devient $y_3 - y_2 - y_1$. La dernière équation s’écrit donc
+$$0 = y_3 - y_1 - y_2$$
+Le système est compatible si et seulement si $y_3 = y_1 + y_2$. En effet, la troisième ligne de $M_2$ est la somme des deux premières : $(1, 2, 2) = (0, 1, 2) + (1, 1, 0)$ ; la troisième équation n’est compatible avec les deux premières que si son second membre est, lui aussi, la somme des deux premiers.
+:::
+
+::: etape c) Une résolution
+$Y = (1, 0, 1)^\top$ vérifie $1 = 1 + 0$ : le système est compatible. L’échelonnée donne $x_1 + x_2 = 0$ et $x_2 + 2x_3 = 1$, donc
+$$x_2 = 1 - 2x_3$$
+$$x_1 = -1 + 2x_3$$
+:::
+
+::: resultat
+- a) $M_2X = 0 \iff X = x_3(2, -2, 1)^\top$, et $2C_1 - 2C_2 + C_3 = 0$ ;
+- b) $M_2X = Y$ est compatible si et seulement si $y_3 = y_1 + y_2$ ;
+- c) les solutions de $M_2X = (1, 0, 1)^\top$ sont les colonnes $(-1, 1, 0)^\top + x_3(2, -2, 1)^\top$, $x_3 \in \mathbb{R}$.
+:::
+
+::: retenir
+La méthode de Gauss-Jordan répond à deux questions à la fois : si la partie gauche devient $I_n$, la partie droite est l’inverse ; si une ligne de la partie gauche s’annule, la matrice n’est pas inversible, et cette ligne nulle fournit une condition de compatibilité.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $M_1^{-1} = \begin{pmatrix} 1 & 3 & -2 \\ -1 & -2 & 2 \\ 1 & 1 & -1 \end{pmatrix}$.
+2. $X_1 = (1, 2, 1)^\top$ et $X_2 = (-2, 1, 0)^\top$.
+3. $\left(M_1^\top\right)^{-1} = \left(M_1^{-1}\right)^\top$ et $\left(M_1^2\right)^{-1} = \left(M_1^{-1}\right)^2$, avec
+   $$\left(M_1^{-1}\right)^2 = \begin{pmatrix} -4 & -5 & 6 \\ 3 & 3 & -4 \\ -1 & 0 & 1 \end{pmatrix}$$
+4. $M_t$ est inversible si et seulement si $t \ne 2$.
+5. a) $X = x_3(2, -2, 1)^\top$ et $2C_1 - 2C_2 + C_3 = 0$ ; b) $y_3 = y_1 + y_2$ (car $L_3 = L_1 + L_2$) ; c) $X = (-1, 1, 0)^\top + x_3(2, -2, 1)^\top$.
+
+===
+
+=== Type concours - Croisements génétiques : matrices stochastiques, puissances et état limite
+Id: 5692
+Difficulté: hard
+Image: v1_n466_ex5692_1_e11_graphe.png,v1_n466_ex5692_2_e11_courbes.png
+
+Énoncé: <!-- optitab:1 -->
+## Partie A : matrices stochastiques
+
+Une matrice $S \in \mathcal{M}_n(\mathbb{R})$ est **stochastique** si ses coefficients sont positifs ou nuls et si la somme des coefficients de chacune de ses lignes vaut $1$. On note $U \in \mathcal{M}_{n,1}(\mathbb{R})$ la colonne dont tous les coefficients valent $1$.
+
+1. Montrer qu’une matrice $S$ à coefficients positifs ou nuls est stochastique si et seulement si $SU = U$.
+2. Montrer que le produit de deux matrices stochastiques est stochastique, puis que $S^k$ est stochastique pour tout $k \in \mathbb{N}$ si $S$ l’est.
+3. Montrer que, si $S$ est stochastique et inversible, chaque ligne de $S^{-1}$ a une somme égale à $1$. À l’aide de $S = \begin{pmatrix} 1 & 0 \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix}$, montrer que $S^{-1}$ n’est pas toujours stochastique.
+
+## Partie B : croisements successifs
+
+Un gène existe sous deux formes, $\mathrm{A}$ et $\mathrm{a}$ ; un individu a l’un des trois génotypes $\mathrm{AA}$, $\mathrm{Aa}$, $\mathrm{aa}$, numérotés $1$, $2$, $3$. On croise un individu avec un individu de génotype $\mathrm{Aa}$ ; on choisit un descendant au hasard, que l’on croise à son tour avec un individu $\mathrm{Aa}$, et ainsi de suite. D’après les lois de Mendel, le génotype du descendant dépend de celui du parent selon le graphe ci-dessous : par exemple, un parent $\mathrm{Aa}$ a un descendant $\mathrm{AA}$ avec la probabilité $\frac{1}{4}$, $\mathrm{Aa}$ avec la probabilité $\frac{1}{2}$ et $\mathrm{aa}$ avec la probabilité $\frac{1}{4}$.
+
+[IMAGE_1]
+
+On note $p_k$, $q_k$, $r_k$ les probabilités que l’individu de la génération $k$ soit $\mathrm{AA}$, $\mathrm{Aa}$, $\mathrm{aa}$, et $L_k = \begin{pmatrix} p_k & q_k & r_k \end{pmatrix}$ cette loi, écrite en matrice ligne.
+
+4. À l’aide de la formule des probabilités totales, montrer que $L_{k+1} = L_kS$, où
+   $$S = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} & 0 \\ \frac{1}{4} & \frac{1}{2} & \frac{1}{4} \\ 0 & \frac{1}{2} & \frac{1}{2} \end{pmatrix}$$
+   Vérifier que $S$ est stochastique, puis exprimer $L_k$ à l’aide de $L_0$ et de $S$.
+
+## Partie C : calcul des puissances de $S$
+
+On pose
+$$P = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 0 & -1 \\ 1 & -1 & 1 \end{pmatrix}$$
+$$Q = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 0 & -2 \\ 1 & -2 & 1 \end{pmatrix}$$
+
+5. Calculer $PQ$. En déduire que $P$ est inversible et donner $P^{-1}$.
+6. Calculer $SP$, puis montrer que $S = PDP^{-1}$, où $D = \operatorname{diag}\left(1, \frac{1}{2}, 0\right)$.
+7. Montrer que $S^k = PD^kP^{-1}$ pour tout $k \in \mathbb{N}$, puis que, pour tout $k \ge 1$ :
+   $$S^k = W + \frac{1}{2^{k+1}}K$$
+   où
+   $$W = \frac{1}{4}\begin{pmatrix} 1 & 2 & 1 \\ 1 & 2 & 1 \\ 1 & 2 & 1 \end{pmatrix}$$
+   $$K = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix}$$
+   Cette formule est-elle vraie pour $k = 0$ ?
+
+## Partie D : comportement à long terme
+
+8. On suppose que l’individu initial est de génotype $\mathrm{AA}$ : $L_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$. Calculer $p_k$, $q_k$, $r_k$ pour $k \ge 1$, puis leurs limites quand $k$ tend vers $+\infty$.
+9. Montrer que, pour toute loi initiale $L_0 = \begin{pmatrix} a & b & c \end{pmatrix}$, avec $a$, $b$, $c$ positifs ou nuls et $a + b + c = 1$, la loi $L_k$ converge vers $\Lambda = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & \frac{1}{4} \end{pmatrix}$. Vérifier que $\Lambda S = \Lambda$, et interpréter.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : matrices stochastiques
+
+## Question 1 : Une caractérisation par un produit
+
+::: methode
+Multiplier une matrice par la colonne $U$ revient à additionner les coefficients de chacune de ses lignes : la condition sur les sommes des lignes devient une égalité matricielle, bien plus facile à manipuler.
+:::
+
+::: etape Le produit $SU$
+En notant $s_{i,j}$ les coefficients de $S$ :
+$$[SU]_i = \sum_{j=1}^{n} s_{i,j} \times 1 = \sum_{j=1}^{n} s_{i,j}$$
+C’est la somme des coefficients de la ligne $i$. Donc $SU = U$ si et seulement si chaque ligne a une somme égale à $1$.
+:::
+
+::: resultat
+Une matrice à coefficients positifs ou nuls est stochastique si et seulement si $SU = U$.
+:::
+
+## Question 2 : Produits et puissances
+
+::: methode
+La positivité des coefficients se lit sur la formule du produit ; la condition sur les lignes se transmet grâce à l’associativité et à la question 1.
+:::
+
+::: etape Le produit de deux matrices stochastiques
+Soient $S = (s_{i,j})$ et $T = (t_{i,j})$ stochastiques. Chaque coefficient $[ST]_{i,j} = \sum_k s_{i,k}t_{k,j}$ est une somme de produits de nombres positifs ou nuls : il est positif ou nul. Par associativité,
+$$(ST)U = S(TU) = SU = U$$
+donc $ST$ est stochastique.
+:::
+
+::: etape Les puissances
+$S^0 = I_n$ est stochastique, et, si $S^k$ l’est, $S^{k+1} = S^kS$ l’est aussi, comme produit de deux matrices stochastiques. Par récurrence, $S^k$ est stochastique pour tout $k \in \mathbb{N}$.
+:::
+
+::: resultat
+Le produit de deux matrices stochastiques est stochastique, et toutes les puissances d’une matrice stochastique le sont.
+:::
+
+## Question 3 : Et l’inverse ?
+
+::: methode
+On multiplie l’égalité $SU = U$ à gauche par $S^{-1}$ ; pour le contre-exemple, on utilise le critère du cas $n = 2$.
+:::
+
+::: etape Les sommes des lignes de $S^{-1}$
+$U = S^{-1}(SU) = S^{-1}U$ : chaque ligne de $S^{-1}$ a une somme égale à $1$.
+:::
+
+::: etape Le contre-exemple
+$S = \begin{pmatrix} 1 & 0 \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix}$ est stochastique, et $ad - bc = \frac{1}{2} \ne 0$ :
+$$S^{-1} = 2\begin{pmatrix} \frac{1}{2} & 0 \\ -\frac{1}{2} & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ -1 & 2 \end{pmatrix}$$
+Les lignes de $S^{-1}$ ont bien pour somme $1$, mais le coefficient $-1$ est négatif : $S^{-1}$ n’est pas stochastique.
+:::
+
+::: resultat
+Si $S$ est stochastique et inversible, $S^{-1}U = U$ ; mais $S^{-1}$ peut avoir des coefficients négatifs : l’ensemble des matrices stochastiques est stable par produit, pas par passage à l’inverse.
+:::
+
+## Partie B : croisements successifs
+
+## Question 4 : La relation de récurrence
+
+::: methode
+On conditionne par le génotype de la génération $k$ : c’est la formule des probabilités totales. Les probabilités de transition se lisent sur le graphe, la ligne $u$ de $S$ contenant les probabilités des descendants d’un parent de génotype $u$.
+:::
+
+::: etape Les probabilités totales
+Les trois génotypes de la génération $k$ forment un système complet d’événements. En conditionnant par ces trois événements :
+$$p_{k+1} = \frac{1}{2}p_k + \frac{1}{4}q_k + 0 \times r_k$$
+$$q_{k+1} = \frac{1}{2}p_k + \frac{1}{2}q_k + \frac{1}{2}r_k$$
+$$r_{k+1} = 0 \times p_k + \frac{1}{4}q_k + \frac{1}{2}r_k$$
+Chaque égalité est le produit de la ligne $L_k$ par une colonne de $S$ : $L_{k+1} = L_kS$.
+:::
+
+::: etape $S$ est stochastique
+Ses coefficients sont positifs ou nuls, et ses lignes ont pour sommes $\frac{1}{2} + \frac{1}{2} = 1$, $\frac{1}{4} + \frac{1}{2} + \frac{1}{4} = 1$ et $\frac{1}{2} + \frac{1}{2} = 1$.
+:::
+
+::: etape L’expression de $L_k$
+Par récurrence : $L_0 = L_0S^0$, et si $L_k = L_0S^k$, alors $L_{k+1} = L_kS = L_0S^kS = L_0S^{k+1}$, par associativité.
+:::
+
+::: resultat
+$L_{k+1} = L_kS$, la matrice $S$ est stochastique, et $L_k = L_0S^k$ pour tout $k \in \mathbb{N}$.
+:::
+
+::: remarque
+$L_k$ est une matrice ligne : le produit $L_kS$ est le produit d’une matrice $1 \times 3$ par une matrice $3 \times 3$. La convention « ligne fois matrice » est celle des probabilités ; on aurait pu travailler avec les colonnes $L_k^\top$ et la matrice $S^\top$.
+:::
+
+## Partie C : calcul des puissances de $S$
+
+## Question 5 : L’inverse de $P$
+
+::: methode
+Un seul produit égal à une matrice scalaire non nulle suffit pour une matrice carrée : si $PQ = 4I_3$, alors $P\left(\frac{1}{4}Q\right) = I_3$.
+:::
+
+::: etape Le calcul
+Ligne par colonne, par exemple $1 + 2 + 1 = 4$ (ligne $1$ de $P$, colonne $1$ de $Q$), $2 + 0 - 2 = 0$ (ligne $1$, colonne $2$) et $1 + 0 - 1 = 0$ (ligne $2$, colonne $3$). On obtient
+$$PQ = \begin{pmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{pmatrix} = 4I_3$$
+:::
+
+::: resultat
+$P\left(\frac{1}{4}Q\right) = I_3$ : $P$ est inversible, et
+$$P^{-1} = \frac{1}{4}\begin{pmatrix} 1 & 2 & 1 \\ 2 & 0 & -2 \\ 1 & -2 & 1 \end{pmatrix}$$
+:::
+
+## Question 6 : $S = PDP^{-1}$
+
+::: methode
+La colonne $j$ de $SP$ est $S$ fois la colonne $j$ de $P$ ; et multiplier $P$ à droite par une matrice diagonale multiplie chacune de ses colonnes par un coefficient. On compare donc $SP$ et $PD$ colonne par colonne.
+:::
+
+::: etape Les colonnes de $SP$
+Notons $V_1$, $V_2$, $V_3$ les colonnes de $P$ :
+$$SV_1 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} = V_1$$
+$$SV_2 = \begin{pmatrix} \frac{1}{2} \\ 0 \\ -\frac{1}{2} \end{pmatrix} = \frac{1}{2}V_2$$
+$$SV_3 = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} = 0 \times V_3$$
+Par exemple, le premier coefficient de $SV_2$ vaut $\frac{1}{2} \times 1 + \frac{1}{2} \times 0 + 0 \times (-1) = \frac{1}{2}$.
+:::
+
+::: etape La conclusion
+$$SP = \begin{pmatrix} 1 & \frac{1}{2} & 0 \\ 1 & 0 & 0 \\ 1 & -\frac{1}{2} & 0 \end{pmatrix} = PD$$
+car $PD$ a pour colonnes $V_1$, $\frac{1}{2}V_2$ et $0 \times V_3$. En multipliant à droite par $P^{-1}$ : $S = PDP^{-1}$.
+:::
+
+::: resultat
+$SP = PD$, donc $S = PDP^{-1}$ avec $D = \operatorname{diag}\left(1, \frac{1}{2}, 0\right)$.
+:::
+
+## Question 7 : Les puissances de $S$
+
+::: methode
+Dans le produit $S^k = (PDP^{-1})(PDP^{-1})\cdots$, les facteurs $P^{-1}P$ s’annulent deux à deux ; il ne reste qu’à calculer la puissance d’une matrice diagonale.
+:::
+
+::: etape La récurrence
+$S^0 = I_3 = PD^0P^{-1}$. Si $S^k = PD^kP^{-1}$, alors
+$$
+\begin{aligned}
+S^{k+1} &= PD^kP^{-1}\,PDP^{-1} \\
+&= PD^{k+1}P^{-1}
+\end{aligned}
+$$
+:::
+
+::: etape Le calcul pour $k \ge 1$
+Pour $k \ge 1$, $D^k = \operatorname{diag}\left(1, \frac{1}{2^k}, 0\right)$, car $0^k = 0$. Notons $t = \frac{1}{2^k}$ ; la matrice $PD^k$ a pour colonnes $V_1$, $tV_2$ et $0$ :
+$$PD^k = \begin{pmatrix} 1 & t & 0 \\ 1 & 0 & 0 \\ 1 & -t & 0 \end{pmatrix}$$
+puis, avec $P^{-1} = \frac{1}{4}Q$ :
+$$
+\begin{aligned}
+S^k &= \frac{1}{4}\begin{pmatrix} 1 + 2t & 2 & 1 - 2t \\ 1 & 2 & 1 \\ 1 - 2t & 2 & 1 + 2t \end{pmatrix} \\
+&= W + \frac{2t}{4}K = W + \frac{1}{2^{k+1}}K
+\end{aligned}
+$$
+Contrôle pour $k = 1$ : $W + \frac{1}{4}K$ redonne bien $S$.
+:::
+
+::: etape Le cas $k = 0$
+Pour $k = 0$, la formule donnerait $W + \frac{1}{2}K$, dont le coefficient d’indice $(1, 1)$ vaut $\frac{1}{4} + \frac{1}{2} = \frac{3}{4}$ : ce n’est pas $I_3$. La formule est fausse pour $k = 0$, parce que $D^0 = I_3$ a pour dernier coefficient $1$, et non $0$.
+:::
+
+::: resultat
+Pour tout $k \ge 1$ : $S^k = W + \frac{1}{2^{k+1}}K$ ; pour $k = 0$, $S^0 = I_3$.
+:::
+
+::: attention
+La convention $0^0 = 1$ rend la formule fausse pour $k = 0$ : il faut toujours préciser le domaine de validité d’une formule de puissances qui contient une valeur $0$ sur la diagonale.
+:::
+
+## Partie D : comportement à long terme
+
+## Question 8 : En partant d’un individu AA
+
+::: methode
+$L_k = L_0S^k$, et, pour $L_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$, ce produit est la première ligne de $S^k$.
+:::
+
+::: etape La loi de la génération $k$
+D’après la question 7, pour $k \ge 1$, la première ligne de $S^k$ donne
+$$p_k = \frac{1}{4} + \frac{1}{2^{k+1}}$$
+$$q_k = \frac{1}{2}$$
+$$r_k = \frac{1}{4} - \frac{1}{2^{k+1}}$$
+Par exemple, $L_1 = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} & 0 \end{pmatrix}$ et $L_2 = \begin{pmatrix} \frac{3}{8} & \frac{1}{2} & \frac{1}{8} \end{pmatrix}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour $k \ge 1$, $p_k = \frac{1}{4} + \frac{1}{2^{k+1}}$, $q_k = \frac{1}{2}$ et $r_k = \frac{1}{4} - \frac{1}{2^{k+1}}$. Quand $k$ tend vers $+\infty$, $p_k \to \frac{1}{4}$, $q_k \to \frac{1}{2}$ et $r_k \to \frac{1}{4}$.
+:::
+
+## Question 9 : Une limite indépendante du départ
+
+::: methode
+On calcule $L_0W$ et $L_0K$ : toutes les lignes de $W$ sont égales à $\Lambda$, et le terme en $K$ est multiplié par $\frac{1}{2^{k+1}}$, qui tend vers $0$.
+:::
+
+::: etape Le calcul de $L_k$
+$L_0W$ est la combinaison des lignes de $W$ de coefficients $a$, $b$, $c$ ; ces trois lignes sont égales à $\Lambda$, donc $L_0W = (a + b + c)\Lambda = \Lambda$. De même, $L_0K = \begin{pmatrix} a - c & 0 & c - a \end{pmatrix}$. Pour $k \ge 1$ :
+$$L_k = \Lambda + \frac{1}{2^{k+1}}\begin{pmatrix} a - c & 0 & c - a \end{pmatrix}$$
+qui tend vers $\Lambda$ quand $k$ tend vers $+\infty$.
+:::
+
+::: etape La loi $\Lambda$ est stable
+Les trois coefficients de $\Lambda S$ sont « $\Lambda$ fois une colonne de $S$ » :
+$$\frac{1}{4} \times \frac{1}{2} + \frac{1}{2} \times \frac{1}{4} = \frac{1}{4}$$
+$$\frac{1}{4} \times \frac{1}{2} + \frac{1}{2} \times \frac{1}{2} + \frac{1}{4} \times \frac{1}{2} = \frac{1}{2}$$
+$$\frac{1}{2} \times \frac{1}{4} + \frac{1}{4} \times \frac{1}{2} = \frac{1}{4}$$
+donc $\Lambda S = \Lambda$.
+:::
+
+::: resultat
+Quelle que soit la loi initiale, $L_k$ tend vers $\Lambda = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & \frac{1}{4} \end{pmatrix}$, et $\Lambda S = \Lambda$ : si une génération suit la loi $\Lambda$, toutes les suivantes la suivent aussi. À long terme, on observe les génotypes $\mathrm{AA}$, $\mathrm{Aa}$, $\mathrm{aa}$ dans les proportions $\frac{1}{4}$, $\frac{1}{2}$, $\frac{1}{4}$, en oubliant le génotype de départ.
+:::
+
+::: retenir
+Pour étudier une suite $L_{k+1} = L_kS$ : écrire $L_k = L_0S^k$, puis calculer $S^k$ grâce à une écriture $S = PDP^{-1}$ avec $D$ diagonale ; la limite s’obtient en faisant tendre vers $0$ les puissances des coefficients diagonaux de module strictement inférieur à $1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $[SU]_i$ est la somme de la ligne $i$ de $S$.
+2. $(ST)U = S(TU) = U$, et les coefficients restent positifs ou nuls ; récurrence pour $S^k$.
+3. $S^{-1}U = U$ ; $\begin{pmatrix} 1 & 0 \\ \frac{1}{2} & \frac{1}{2} \end{pmatrix}^{-1} = \begin{pmatrix} 1 & 0 \\ -1 & 2 \end{pmatrix}$ n’est pas stochastique.
+4. $L_{k+1} = L_kS$, $L_k = L_0S^k$.
+5. $PQ = 4I_3$, donc $P^{-1} = \frac{1}{4}Q$.
+6. $SP = PD$, donc $S = PDP^{-1}$.
+7. $S^k = W + \frac{1}{2^{k+1}}K$ pour $k \ge 1$ ; faux pour $k = 0$.
+8. $p_k = \frac{1}{4} + \frac{1}{2^{k+1}}$, $q_k = \frac{1}{2}$, $r_k = \frac{1}{4} - \frac{1}{2^{k+1}}$ ; limites $\frac{1}{4}$, $\frac{1}{2}$, $\frac{1}{4}$.
+9. $L_k \to \Lambda = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & \frac{1}{4} \end{pmatrix}$ et $\Lambda S = \Lambda$.
+
+===
+
+=== Type concours - Les nombres complexes cachés dans les matrices réelles d’ordre 2
+Id: 5693
+Difficulté: hard
+Image: v1_n466_ex5693_1_e12_similitude.png,v1_n466_ex5693_2_e12_orbites.png
+
+Énoncé: <!-- optitab:1 -->
+Pour $(a, b) \in \mathbb{R}^2$, on pose $M(a, b) = \begin{pmatrix} a & -b \\ b & a \end{pmatrix}$, et l’on note
+$$\mathcal{C} = \left\{M(a, b) \mid (a, b) \in \mathbb{R}^2\right\}$$
+On note $I = I_2 = M(1, 0)$, $\Omega = M(0, 1)$ et $e_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+## Partie A : un corps dans un anneau non commutatif
+
+1. Calculer $M(a, b) + M(c, d)$ et $M(a, b)M(c, d)$. Montrer que $\mathcal{C}$ est un sous-anneau commutatif de $\mathcal{M}_2(\mathbb{R})$, et que $\Omega^2 = -I$.
+2. Montrer que l’application $\varphi : a + \mathrm{i}b \mapsto M(a, b)$, avec $a$, $b$ réels, est un isomorphisme d’anneaux de $\mathbb{C}$ sur $\mathcal{C}$, et que $\varphi(\overline{z}) = \varphi(z)^\top$ pour tout $z \in \mathbb{C}$.
+3. Calculer $M(a, b)\,M(a, b)^\top$. En déduire que toute matrice non nulle de $\mathcal{C}$ est inversible, d’inverse dans $\mathcal{C}$ : $\mathcal{C}$ est un corps.
+
+## Partie B : rotations et puissances
+
+Pour $\theta \in \mathbb{R}$, on pose $R(\theta) = M(\cos\theta, \sin\theta)$.
+
+4. Montrer, à l’aide de $\varphi$, que $R(\alpha)R(\beta) = R(\alpha + \beta)$ pour tous réels $\alpha$, $\beta$, puis que $R(\theta)$ est inversible, avec $R(\theta)^{-1} = R(-\theta) = R(\theta)^\top$, et que $R(\theta)^k = R(k\theta)$ pour tout $k \in \mathbb{Z}$.
+5. Montrer que toute matrice non nulle $M(a, b)$ s’écrit $rR(\theta)$, avec $r \gt 0$ et $\theta \in \mathbb{R}$, et interpréter géométriquement la transformation $X \mapsto M(a, b)X$.
+6. Soit $A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$. Écrire $A$ sous la forme $rR(\theta)$, puis calculer $A^4$, $A^8$ et $A^{2026}$.
+
+## Partie C : l’équation $X^2 = -I$
+
+7. Déterminer les matrices $X \in \mathcal{C}$ telles que $X^2 = -I$.
+8. Soit $X = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})$. Montrer que $X^2 = -I$ si et seulement si $d = -a$ et $a^2 + bc = -1$. En déduire que l’équation $X^2 = -I$ a une infinité de solutions dans $\mathcal{M}_2(\mathbb{R})$, et donner une solution à coefficients entiers qui n’appartient pas à $\mathcal{C}$.
+9. Pour $X_1 = \begin{pmatrix} 1 & -2 \\ 1 & -1 \end{pmatrix}$, calculer $X_1e_1$, $X_1^2e_1$, $X_1^3e_1$ et $X_1^4e_1$, et comparer avec l’action de $\Omega$. Pourquoi une infinité de solutions est-elle impossible pour l’équation $z^2 = -1$ dans $\mathbb{C}$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : un corps dans un anneau non commutatif
+
+## Question 1 : Sommes et produits dans $\mathcal{C}$
+
+::: methode
+On calcule le produit ligne par colonne et l’on vérifie que le résultat garde la forme $M(\cdot, \cdot)$ ; pour le sous-anneau, on utilise la caractérisation du chapitre « Structures algébriques usuelles » : contenir $I$, être stable par différence et par produit.
+:::
+
+::: etape Somme et produit
+$$
+\begin{aligned}
+&M(a, b) + M(c, d) \\
+&= M(a + c, b + d)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&M(a, b)M(c, d) \\
+&= \begin{pmatrix} ac - bd & -ad - bc \\ bc + ad & -bd + ac \end{pmatrix} \\
+&= M(ac - bd,\ ad + bc)
+\end{aligned}
+$$
+:::
+
+::: etape Un sous-anneau commutatif
+$I = M(1, 0) \in \mathcal{C}$ ; la différence $M(a, b) - M(c, d) = M(a - c, b - d)$ et le produit sont dans $\mathcal{C}$ : c’est un sous-anneau de $\mathcal{M}_2(\mathbb{R})$. La formule du produit ne change pas quand on échange $(a, b)$ et $(c, d)$ : deux éléments de $\mathcal{C}$ commutent toujours.
+:::
+
+::: etape Le carré de $\Omega$
+Avec la formule du produit, pour $a = c = 0$ et $b = d = 1$ :
+$$
+\begin{aligned}
+\Omega^2 &= M(0 - 1,\ 0 + 0) \\
+&= M(-1, 0) = -I
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\mathcal{C}$ est un sous-anneau commutatif de $\mathcal{M}_2(\mathbb{R})$, bien que $\mathcal{M}_2(\mathbb{R})$ ne soit pas commutatif, et $\Omega^2 = -I$.
+:::
+
+## Question 2 : L’isomorphisme avec $\mathbb{C}$
+
+::: methode
+On compare la formule du produit de la question 1 avec celle du produit de deux nombres complexes : elles sont identiques.
+:::
+
+::: etape Bijectivité
+Toute matrice de $\mathcal{C}$ s’écrit $M(a, b)$, et le couple $(a, b)$ est unique : on le lit dans la première colonne de la matrice. Comme un complexe $a + \mathrm{i}b$ est déterminé par $(a, b)$, $\varphi$ est bijective.
+:::
+
+::: etape Morphisme d’anneaux
+$\varphi(1) = M(1, 0) = I$ ; $\varphi$ respecte la somme d’après la question 1 ; et, comme
+$$
+\begin{aligned}
+&(a + \mathrm{i}b)(c + \mathrm{i}d) \\
+&= (ac - bd) + \mathrm{i}(ad + bc)
+\end{aligned}
+$$
+la question 1 donne $\varphi(zz') = \varphi(z)\varphi(z')$.
+:::
+
+::: etape La conjugaison
+$$
+\begin{aligned}
+\varphi(\overline{z}) &= M(a, -b) \\
+&= \begin{pmatrix} a & b \\ -b & a \end{pmatrix} = \varphi(z)^\top
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\varphi$ est un isomorphisme d’anneaux de $\mathbb{C}$ sur $\mathcal{C}$ : on peut calculer dans $\mathcal{C}$ exactement comme dans $\mathbb{C}$. La conjugaison correspond à la transposition.
+:::
+
+## Question 3 : $\mathcal{C}$ est un corps
+
+::: methode
+Dans $\mathbb{C}$, $z\overline{z} = |z|^2$ ; on le transporte dans $\mathcal{C}$ grâce à $\varphi$, puis on divise par $|z|^2$ quand il est non nul.
+:::
+
+::: etape Le produit par la transposée
+Avec $z = a + \mathrm{i}b$ :
+$$
+\begin{aligned}
+M(a, b)M(a, b)^\top &= \varphi(z)\varphi(\overline{z}) \\
+&= \varphi\left(|z|^2\right) \\
+&= (a^2 + b^2)\,I
+\end{aligned}
+$$
+:::
+
+::: etape L’inverse
+Si $M(a, b) \ne 0$, alors $(a, b) \ne (0, 0)$ et $a^2 + b^2 \ne 0$, donc
+$$M(a, b)\cdot\frac{1}{a^2 + b^2}M(a, -b) = I$$
+Pour des matrices carrées, ce seul produit suffit : $M(a, b)$ est inversible, et son inverse $\frac{1}{a^2 + b^2}M(a, -b)$ est dans $\mathcal{C}$.
+:::
+
+::: resultat
+$M(a, b)M(a, b)^\top = (a^2 + b^2)I$ ; toute matrice non nulle de $\mathcal{C}$ est inversible dans $\mathcal{C}$. Comme $\mathcal{C}$ est un anneau commutatif dans lequel $I \ne 0$, c’est un corps.
+:::
+
+::: remarque
+$\mathcal{C}$ est un corps à l’intérieur de l’anneau $\mathcal{M}_2(\mathbb{R})$, qui, lui, a des diviseurs de zéro : aucune matrice non nulle de $\mathcal{C}$ n’en est un.
+:::
+
+## Partie B : rotations et puissances
+
+## Question 4 : Les matrices de rotation
+
+::: methode
+$R(\theta) = \varphi\left(\mathrm{e}^{\mathrm{i}\theta}\right)$ : toutes les propriétés de l’exponentielle $\theta \mapsto \mathrm{e}^{\mathrm{i}\theta}$ se transportent par $\varphi$, sans aucun calcul de matrice.
+:::
+
+::: etape Le produit
+$$
+\begin{aligned}
+R(\alpha)R(\beta) &= \varphi\left(\mathrm{e}^{\mathrm{i}\alpha}\right)\varphi\left(\mathrm{e}^{\mathrm{i}\beta}\right) \\
+&= \varphi\left(\mathrm{e}^{\mathrm{i}(\alpha + \beta)}\right) \\
+&= R(\alpha + \beta)
+\end{aligned}
+$$
+:::
+
+::: etape L’inverse et la transposée
+$R(\theta)R(-\theta) = R(0) = I$, donc $R(\theta)$ est inversible et $R(\theta)^{-1} = R(-\theta)$. Par la question 2 :
+$$
+\begin{aligned}
+R(\theta)^\top &= \varphi\left(\overline{\mathrm{e}^{\mathrm{i}\theta}}\right) \\
+&= \varphi\left(\mathrm{e}^{-\mathrm{i}\theta}\right) = R(-\theta)
+\end{aligned}
+$$
+:::
+
+::: etape Les puissances
+Pour $k \in \mathbb{N}$, on raisonne par récurrence : $R(\theta)^0 = I = R(0)$, et si $R(\theta)^k = R(k\theta)$, alors
+$$
+\begin{aligned}
+R(\theta)^{k+1} &= R(k\theta)R(\theta) \\
+&= R((k + 1)\theta)
+\end{aligned}
+$$
+Pour $k \lt 0$, on utilise l’inverse :
+$$
+\begin{aligned}
+R(\theta)^k &= \left(R(\theta)^{-1}\right)^{-k} \\
+&= R(-\theta)^{-k} = R(k\theta)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$R(\alpha)R(\beta) = R(\alpha + \beta)$, $R(\theta)^{-1} = R(-\theta) = R(\theta)^\top$ et $R(\theta)^k = R(k\theta)$ pour tout $k \in \mathbb{Z}$.
+:::
+
+## Question 5 : Toute matrice non nulle de $\mathcal{C}$ est une similitude
+
+::: methode
+On écrit le complexe $z = a + \mathrm{i}b$ sous forme trigonométrique, puis on applique $\varphi$.
+:::
+
+::: etape La forme $rR(\theta)$
+$z = a + \mathrm{i}b \ne 0$ s’écrit $z = r\mathrm{e}^{\mathrm{i}\theta}$, avec $r = |z| = \sqrt{a^2 + b^2} \gt 0$. Comme $\varphi(r) = M(r, 0) = rI$ :
+$$M(a, b) = \varphi(r)\,\varphi\left(\mathrm{e}^{\mathrm{i}\theta}\right) = rR(\theta)$$
+:::
+
+::: etape L’interprétation
+Les colonnes de $R(\theta)$ sont $(\cos\theta, \sin\theta)^\top$ et $(-\sin\theta, \cos\theta)^\top$ : ce sont les images de $e_1$ et de $e_2$ par la rotation de centre $O$ et d’angle $\theta$. La transformation $X \mapsto M(a, b)X$ est donc la rotation de centre $O$ et d’angle $\theta$, suivie de l’homothétie de centre $O$ et de rapport $r$.
+:::
+
+::: resultat
+$M(a, b) = rR(\theta)$, avec $r = \sqrt{a^2 + b^2}$ et $\theta$ un argument de $a + \mathrm{i}b$ : $X \mapsto M(a, b)X$ est la composée d’une rotation d’angle $\theta$ et d’une homothétie de rapport $r$, toutes deux de centre $O$.
+:::
+
+## Question 6 : Les puissances de $A$
+
+::: methode
+$A = \varphi(1 + \mathrm{i})$ : on calcule les puissances de $1 + \mathrm{i}$ dans $\mathbb{C}$, sous forme exponentielle, puis on revient dans $\mathcal{C}$.
+:::
+
+::: etape La forme $rR(\theta)$
+$A = M(1, 1)$, et $1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\pi/4}$, donc
+$$A = \sqrt{2}\,R\left(\frac{\pi}{4}\right)$$
+:::
+
+[IMAGE_1]
+
+::: etape Les puissances
+Les matrices scalaires commutent avec toutes les autres, donc, par la question 4 :
+$$A^k = \left(\sqrt{2}\right)^kR\left(\frac{k\pi}{4}\right)$$
+Pour $k = 4$ : $A^4 = 4R(\pi) = -4I$. Pour $k = 8$ : $A^8 = 16R(2\pi) = 16I$. Comme $2026 = 8 \times 253 + 2$ et $A^2 = 2R\left(\frac{\pi}{2}\right) = 2\Omega$ :
+$$
+\begin{aligned}
+A^{2026} &= \left(A^8\right)^{253}A^2 \\
+&= 16^{253} \times 2\,\Omega = 2^{1013}\,\Omega
+\end{aligned}
+$$
+:::
+
+::: resultat
+$A = \sqrt{2}\,R\left(\frac{\pi}{4}\right)$, $A^4 = -4I$, $A^8 = 16I$ et
+$$A^{2026} = 2^{1013}\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$$
+:::
+
+## Partie C : l’équation $X^2 = -I$
+
+## Question 7 : Les solutions dans $\mathcal{C}$
+
+::: methode
+$\varphi$ est un isomorphisme : résoudre $X^2 = -I$ dans $\mathcal{C}$, c’est résoudre $z^2 = -1$ dans $\mathbb{C}$.
+:::
+
+::: etape La résolution
+Pour $X = \varphi(z)$ : $X^2 = -I$ s’écrit $\varphi\left(z^2\right) = \varphi(-1)$, c’est-à-dire $z^2 = -1$, car $\varphi$ est injective. Donc $z = \mathrm{i}$ ou $z = -\mathrm{i}$, et $X = \Omega$ ou $X = -\Omega$.
+:::
+
+::: resultat
+Dans $\mathcal{C}$, l’équation $X^2 = -I$ a exactement deux solutions : $\Omega$ et $-\Omega$.
+:::
+
+## Question 8 : Les solutions dans $\mathcal{M}_2(\mathbb{R})$
+
+::: methode
+On calcule $X^2$ avec quatre coefficients inconnus et l’on identifie ; le facteur $a + d$ apparaît dans les deux coefficients non diagonaux, et l’on discute selon qu’il est nul ou non.
+:::
+
+::: etape Le carré de $X$
+$$X^2 = \begin{pmatrix} a^2 + bc & b(a + d) \\ c(a + d) & bc + d^2 \end{pmatrix}$$
+Donc $X^2 = -I$ équivaut au système
+$$
+\begin{cases}
+a^2 + bc = -1 \\
+b(a + d) = 0 \\
+c(a + d) = 0 \\
+bc + d^2 = -1
+\end{cases}
+$$
+:::
+
+::: etape La discussion
+- Si $a + d \ne 0$, alors $b = c = 0$, et la première équation devient $a^2 = -1$ : c’est impossible pour un réel $a$.
+- Donc $a + d = 0$, c’est-à-dire $d = -a$. Les deux équations du milieu sont alors vérifiées, et la dernière devient $bc + a^2 = -1$, identique à la première.
+
+Réciproquement, si $d = -a$ et $a^2 + bc = -1$, les quatre équations sont vérifiées.
+:::
+
+::: etape Une infinité de solutions
+Pour tout réel $a$ et tout réel $b \ne 0$, la matrice
+$$\begin{pmatrix} a & b \\ -\frac{1 + a^2}{b} & -a \end{pmatrix}$$
+est solution : il y en a une infinité. Avec $a = 1$ et $b = -2$, on obtient $X_1 = \begin{pmatrix} 1 & -2 \\ 1 & -1 \end{pmatrix}$, à coefficients entiers ; elle n’est pas dans $\mathcal{C}$, car ses coefficients diagonaux $1$ et $-1$ sont différents.
+:::
+
+::: resultat
+$X^2 = -I$ si et seulement si $d = -a$ et $a^2 + bc = -1$ ; l’équation a une infinité de solutions dans $\mathcal{M}_2(\mathbb{R})$, par exemple $X_1 = \begin{pmatrix} 1 & -2 \\ 1 & -1 \end{pmatrix}$, qui n’appartient pas à $\mathcal{C}$.
+:::
+
+## Question 9 : Un « quart de tour » déformé
+
+::: methode
+On calcule l’orbite de $e_1$ en appliquant $X_1$ plusieurs fois, en réutilisant $X_1^2 = -I$, puis on compare avec celle de $e_1$ par $\Omega$, rotation d’un quart de tour.
+:::
+
+::: etape L’orbite de $e_1$
+$$X_1e_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$
+$$X_1^2e_1 = -e_1 = \begin{pmatrix} -1 \\ 0 \end{pmatrix}$$
+$$X_1^3e_1 = -X_1e_1 = \begin{pmatrix} -1 \\ -1 \end{pmatrix}$$
+et $X_1^4e_1 = (-I)^2e_1 = e_1$. Par $\Omega$, $e_1$ va en $(0, 1)$, puis en $(-1, 0)$, puis en $(0, -1)$, puis revient en $e_1$. Les deux matrices vérifient $X^4 = I$ ; mais l’orbite de $e_1$ par $X_1$ décrit un parallélogramme, et non un carré.
+:::
+
+[IMAGE_2]
+
+::: etape Pourquoi c’est impossible dans $\mathbb{C}$
+Dans $\mathbb{C}$, qui est commutatif et intègre, $z^2 + 1 = (z - \mathrm{i})(z + \mathrm{i})$, et un produit nul impose qu’un facteur soit nul : $z = \mathrm{i}$ ou $z = -\mathrm{i}$. Dans $\mathcal{M}_2(\mathbb{R})$, les deux arguments tombent : en général, $X$ et $\Omega$ ne commutent pas, donc $(X - \Omega)(X + \Omega) \ne X^2 + I$, et il existe des diviseurs de zéro.
+:::
+
+::: resultat
+$X_1e_1 = (1, 1)^\top$, $X_1^2e_1 = (-1, 0)^\top$, $X_1^3e_1 = (-1, -1)^\top$ et $X_1^4e_1 = e_1$ : comme $\Omega$, $X_1$ ramène $e_1$ à sa place en quatre étapes, en passant par $-e_1$. Dans un corps commutatif, une équation $z^2 = -1$ a au plus deux solutions ; dans l’anneau $\mathcal{M}_2(\mathbb{R})$, qui n’est ni commutatif ni intègre, elle en a une infinité.
+:::
+
+::: retenir
+Un sous-anneau bien choisi peut avoir de meilleures propriétés que l’anneau qui le contient : $\mathcal{C}$ est un corps isomorphe à $\mathbb{C}$, alors que $\mathcal{M}_2(\mathbb{R})$ n’est ni commutatif ni intègre. Les réflexes de calcul dans $\mathbb{C}$ ne valent que dans $\mathcal{C}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $M(a, b)M(c, d) = M(ac - bd, ad + bc)$ ; $\mathcal{C}$ est un sous-anneau commutatif et $\Omega^2 = -I$.
+2. $\varphi$ est un isomorphisme d’anneaux, et $\varphi(\overline{z}) = \varphi(z)^\top$.
+3. $M(a, b)M(a, b)^\top = (a^2 + b^2)I$ ; $M(a, b)^{-1} = \frac{1}{a^2 + b^2}M(a, -b)$.
+4. $R(\alpha)R(\beta) = R(\alpha + \beta)$, $R(\theta)^{-1} = R(-\theta) = R(\theta)^\top$, $R(\theta)^k = R(k\theta)$.
+5. $M(a, b) = rR(\theta)$ : rotation d’angle $\theta$ suivie d’une homothétie de rapport $r = \sqrt{a^2 + b^2}$.
+6. $A = \sqrt{2}\,R\left(\frac{\pi}{4}\right)$, $A^4 = -4I$, $A^8 = 16I$, $A^{2026} = 2^{1013}\,\Omega$.
+7. $X = \Omega$ ou $X = -\Omega$.
+8. $d = -a$ et $a^2 + bc = -1$ : une infinité de solutions, par exemple $X_1 = \begin{pmatrix} 1 & -2 \\ 1 & -1 \end{pmatrix}$.
+9. $X_1e_1 = (1, 1)^\top$, $X_1^2e_1 = -e_1$, $X_1^3e_1 = (-1, -1)^\top$, $X_1^4e_1 = e_1$ ; dans $\mathbb{C}$, au plus deux solutions.
+
+===

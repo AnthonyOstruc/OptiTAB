@@ -569,11 +569,16 @@ FIGURES["brevet_3e_s02_trace"] = figure_trace(
 def roue_lettres(lettres, R=1.2):
     n = len(lettres)
     L = []
+    # décalage d'un demi-secteur : la flèche (à droite) vise le milieu d'un secteur, jamais une limite ;
+    # toutes les couleurs d'abord, puis les rayons (aucun rayon à moitié recouvert)
     for k, let in enumerate(lettres):
-        a = 90 - k * 360 / n
+        a = 90 + 180 / n - k * 360 / n
         b = a - 360 / n
         fond = "otSky" if let == "A" else "otOrange!25"
         L.append(r"\fill[%s] (0,0) -- (%.2f:%.2f) arc[start angle=%.2f,end angle=%.2f,radius=%.2f] -- cycle;" % (fond, a, R, a, b, R))
+    for k, let in enumerate(lettres):
+        a = 90 + 180 / n - k * 360 / n
+        b = a - 360 / n
         L.append(r"\draw[otNavy,line width=.8pt] (0,0) -- (%.2f:%.2f);" % (a, R))
         L.append(r"\node[text=otNavy,font=\otMedium\fontsize{12}{14}\selectfont] at (%.2f:%.2f) {%s};" % ((a + b) / 2, .6 * R, let))
     L.append(r"\draw[otNavy,line width=1pt] (0,0) circle (%.2f);" % R)
@@ -1012,14 +1017,37 @@ def cornet_glace(xc, r, h, lr, lh, vert=False):
 
 
 # Sphère terrestre (repris de 247 : projection orthogonale, parties cachées en pointillés)
-EL_T = 22.0
+
+
+K_T = 0.32  # aplatissement de l'équateur (même globe que 247)
 
 
 def sp_t(lat, lon, R, lon0):
-    la, lo = math.radians(lat), math.radians(lon - lon0)
-    x, y, z = math.cos(la) * math.sin(lo), math.sin(la), math.cos(la) * math.cos(lo)
-    e = math.radians(EL_T)
-    return R * x, R * (y * math.cos(e) - z * math.sin(e)), y * math.sin(e) + z * math.cos(e)
+    """Globe « façon manuel » : point de l'équateur (seuls points utilisés ici) ou pôle.
+    Équateur : ellipse de demi-axes R et kR ; méridiens : demi-ellipses d'un pôle à l'autre."""
+    k, ph = K_T, math.radians(lon - lon0)
+    if abs(lat) >= 90:
+        return 0.0, math.copysign(R, lat), 1.0
+    assert lat == 0, "sp_t : seuls l'équateur et les pôles sont utilisés"
+    return R * math.sin(ph), -k * R * math.cos(ph), math.cos(ph)
+
+
+def meridien_t(lon, R, lon0, plein, cache):
+    """Méridien : demi-ellipse centrée en O, de demi-axe vertical R, passant par les deux pôles
+    et par son point de l'équateur."""
+    k, ph = K_T, math.radians(lon - lon0)
+    a = R * abs(math.sin(ph)) / math.sqrt(1 - (k * math.cos(ph)) ** 2)
+    sty = plein if math.cos(ph) >= 0 else cache
+    t0, t1 = (-90, 90) if math.sin(ph) >= 0 else (270, 90)
+    return [rf"\draw[{sty}] (0,{f(-R)}) arc[start angle={t0},end angle={t1},x radius={f(a)},y radius={f(R)}];"]
+
+
+def meridien_pt_t(lat, lon, R, lon0):
+    """Point du méridien à la hauteur de la latitude (pour la flèche de légende)."""
+    k, ph = K_T, math.radians(lon - lon0)
+    a = R * abs(math.sin(ph)) / math.sqrt(1 - (k * math.cos(ph)) ** 2)
+    y = R * math.sqrt(1 - k * k) * math.sin(math.radians(lat)) - k * R * math.cos(math.radians(lat)) * math.cos(ph)
+    return math.copysign(a * math.sqrt(max(0.0, 1 - (y / R) ** 2)), math.sin(ph)), y
 
 
 def courbe_sph(points, epais, cache):
@@ -1041,21 +1069,22 @@ def globe_t(R, lon0, points=(), arc_=None):
     L = [rf"\fill[face] (0,0) circle ({f(R)});"]
     L += courbe_sph([sp_t(0, lo, R, lon0) for lo in range(-180, 181, 2)],
                     "otNavy,line width=1pt", "otNavy,line width=.6pt,dash pattern=on 2.5pt off 2pt")
-    L += courbe_sph([sp_t(la, 0, R, lon0) for la in range(-90, 91, 2)],
-                    "otOrange!85!black,line width=1pt", "otOrange!85!black,line width=.6pt,dash pattern=on 2.5pt off 2pt")
+    L += meridien_t(0, R, lon0, "otOrange!85!black,line width=1pt",
+                    "otOrange!85!black,line width=.6pt,dash pattern=on 2.5pt off 2pt")
     if arc_:
         la, a, b = arc_
         L += courbe_sph([sp_t(la, lo, R, lon0) for lo in range(a, b + 1)], "otGreenDark,line width=2.2pt",
                         "otGreenDark,line width=1.2pt")
     L.append(rf"\draw[solide] (0,0) circle ({f(R)});")
-    N_ = sp_t(90, 0, R, lon0)
-    L += [rf"\fill[otNavy] {P(N_[:2])} circle (1.5pt);",
-          rf"\node[anchor=south,text=otNavy,font=\small] at ({f(N_[0])},{f(R)}) [yshift=1pt] {{pôle Nord}};",
+    L += [rf"\fill[otNavy] (0,{f(R)}) circle (1.7pt);",
+          rf"\node[anchor=south,text=otNavy,font=\small] at (0,{f(R)}) [yshift=2pt] {{pôle Nord}};",
+          rf"\fill[otNavy] (0,{f(-R)}) circle (1.7pt);",
+          rf"\node[anchor=north,text=otNavy,font=\small] at (0,{f(-R)}) [yshift=-2pt] {{pôle Sud}};",
           rf"\fill[otNavy] (0,0) circle (1.3pt);"]
     e = sp_t(0, lon0 - 62, R, lon0)
     L += [rf"\node[anchor=north east,text=otNavy,font=\small] at ({f(-0.72*R)},{f(-0.8*R)}) {{équateur}};",
           rf"\draw[otNavy,line width=.4pt] ({f(-0.74*R)},{f(-0.82*R)}) -- {P(e[:2])};"]
-    g = sp_t(58, 0, R, lon0)
+    g = meridien_pt_t(58, 0, R, lon0)
     L += [rf"\node[anchor=south west,text=otOrange!75!black,font=\small,align=left] at ({f(0.62*R)},{f(0.86*R)}) {{méridien de\\Greenwich}};",
           rf"\draw[otOrange!75!black,line width=.4pt] ({f(0.64*R)},{f(0.88*R)}) -- {P(g[:2])};"]
     for (la, lo, nom, sgx, sgy, coul) in points:

@@ -1,0 +1,31 @@
+# CM2 — 300 Raisonner en situation de proportionnalité
+
+## Refonte dix exercices — 10 novembre 2026
+
+**État : prêt pour relecture et publication par l'orchestrateur.** Aucun accès à Django ou à la base ; aucun import. Export initial sauvegardé avant la conversion unique, puis conservé intact.
+
+Cours et fiche réécrits façon manuel : situations concrètes, conditions de reconnaissance, contre-exemples, raisonnements par multiplication, partage et assemblage ; petit groupe ou passage à un objet selon les nombres. Le cours distingue une vérification réussie d'une règle valable pour toutes les quantités, puis le besoin exact de l'achat en paquets entiers.
+
+**Dix exercices distincts, vingt-huit questions** : reconnaissance, portions, assemblage de corde, une plaque puis cinq, tarif avec remise, comparaison de deux procédures pour une pile, achat et frais fixes, stock de riz, robinet avec pause sans écoulement, synthèse sur les paquets et le budget. Chaque question possède méthode, étapes détaillées et résultat encadré ; chaque exercice ajoute une erreur fréquente et une solution courte.
+
+Identifiants conservés : 4032, 4033, 4035, 4036, 4039, 4042, 4048, 4045, 4051, 4052. Onze variantes retirées ; motifs précis dans `exercices_retires.txt`. Aucun identifiant créé ou modifié. Couverture officielle détaillée et sources dans `COUVERTURE.md` ; aucun contenu de 6e formalisé.
+
+**Dix-huit figures** : une ancienne figure refaite, dix-sept ajoutées, aucune conservée, aucune retirée sans remplacement. Lots de cahiers, bandes de portions et de corde, piles et plaques, carnets, stock, chronologie et caisses de bouteilles. Énoncés sans réponses ; corrections vertes. Chaque PNG a été inspecté, ainsi que les deux planches finales. Largeurs de 466 à 709 px.
+
+Finition visuelle : deux groupes de trois cahiers clairement séparés ; six carnets en grille régulière ; blocs de corde espacés ; titres hors des caisses ; libellés et durées de la pause étagés. Tous les volumes corrigés sont verts, y compris zéro litre. Aucun chevauchement restant.
+
+Contrôles terminés :
+
+- `verif_300.py` : 243 contrôles exacts, sur les calculs, chaque transformation, les contre-exemples, les quantités dessinées, les durées, les identifiants, les corrections et l'intégrité de l'export.
+- Compilation style livre avec deux tâches, verrous respectés : 18/18 figures, puis finition ciblée 10/10 et deux reprises unitaires, sans avertissement ni tolérance.
+- `verifier_notion.py --navigateur` : zéro problème.
+- Quarante-sept captures téléphone/ordinateur : « Aucun problème détecté ». Relecture groupée du cours entier, de la fiche et des dix énoncés/corrigés sur téléphone 390 px. Deux captures du corrigé de la pause actualisées après changement de la seule couleur de zéro litre ; contrôle visuel confirmé. En-tête local `.ap-top` statique ; nombres et unités liés.
+
+Aucun point bloquant restant. Publication et suppression des onze variantes réservées à l'orchestrateur.
+
+
+### Publication vérifiée — 300
+
+Mis en ligne et relu le 2026-11-10 à 09 h 44 (Paris). 1 cours, 1 fiche(s), 10 exercices ; 18 figures distinctes à 18 emplacements. **123 contrôles de relecture en production réussis** : titres, textes, énoncé affiché, dimensions, textes alternatifs et empreintes des images du stockage conformes aux fichiers validés.
+
+Sauvegarde intégrale avant écriture : `300_integrale_avant_publication_20261110-094255.json` dans `sauvegardes/`. Sauvegarde automatique de l'import : voir `etat.json`. Retrait de 11 variantes, avec sauvegarde dans `format_v1/sauvegardes/`. Cascade simulée : {'curriculum.Exercice': 11}. Journaux : `300_simulation.log`, `300_publication.log`, `300_retrait.log`, `300_relecture_publication.log` et JSON de preuve.

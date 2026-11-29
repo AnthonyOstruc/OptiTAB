@@ -62,3 +62,9 @@ Progression 3 Découverte / 3 Entraînement / 2 Problème / 2 Synthèse. Chaque 
 ## Historique : révision du 30 octobre 2026
 
 (Rapport précédent conservé dans `sauvegardes/refonte_2026-11-04/RAPPORT_avant.md`.) 21 identifiants conservés, six variantes remplacées (2772, 2773, 2779, 2780, 2786, 2787), 1 figure de cours, 223 + 228 contrôles. Aucun import, aucune écriture en base.
+
+## Reprise des schémas — 17/11 10 h 50
+Reprise des schémas : 1 schéma de cours (partie III, regrouper les termes positifs et négatifs avec leur signe : 9 − 4 − 7 + 3) et 1 schéma de corrigé (2779 Q4, droites graduées : juste −3 + 5 = 2, erreur de Mila −3 − 5 = −8). Méthode ajoutée à 2786 Q6. À REVOIR (pédagogie, hors schémas) : une trentaine de questions des corrigés sans bloc « méthode » (écrites le 04/11). Contrôles : notion OK, aperçu OK, verif 305/305. Mis en ligne (sauvegarde avant_import_20261117-105039.json).
+
+## Passe finale — 18/11 07 h 57
+141 calculs refaits, aucun faux ; phrase ambiguë « 20 − 11,50 = 8,50 € est faux » reformulée (2786) ; 3 erreurs fréquentes ajoutées (2779, 2769, 2771) ; 1 rangée (2770) ; étape manquante ajoutée (2770 Q3) ; 14 schémas vérifiés, aucun à refaire

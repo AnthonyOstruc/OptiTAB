@@ -557,3 +557,28 @@ def bateau(corrige):
 
 FIGURES["ex2379_enonce"] = bateau(False)
 FIGURES["ex2379_corrige"] = bateau(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# cours II : les deux exemples, côte à côte (hypoténuse cherchée, puis côté de l'angle droit)
+FIGURES["cours_calcul_deux"] = figure(
+    rect_tri(8, 6, .42, "ACB", {(0, 1): "8 cm", (0, 2): "6 cm", (1, 2): "10 cm"}, vert=[(1, 2)], traits_verts=[(1, 2)])
+    + rect_tri(12, 5, .36, "ACB", {(0, 2): "5 cm", (1, 2): "13 cm", (0, 1): "12 cm"}, vert=[(0, 1)], traits_verts=[(0, 1)],
+               origine=(5.0, 0))
+    + [r"\node[anchor=north,text=otGreenDark] at (1.7,-.65) {on additionne : $BC = 10$ cm};",
+       r"\node[anchor=north,text=otGreenDark] at (7.2,-.65) {on soustrait : $AC = 12$ cm};"])
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# cours III : 9, 12, 15 (rectangle en A) et 5, 7, 9 (pas rectangle), à l'échelle
+def _tri_cotes(ab, ac, bc, U, x0):
+    xb = (ab * ab - bc * bc + ac * ac) / (2 * ac)
+    yb = math.sqrt(ab * ab - xb * xb)
+    return [(x0, 0), (x0 + ac * U, 0), (x0 + xb * U, yb * U)]
+
+
+FIGURES["cours_reciproque_deux"] = figure(
+    triangle(_tri_cotes(9, 12, 15, .3, 0), "ACB", 0, True, {(0, 1): "12 cm", (0, 2): "9 cm", (1, 2): "15 cm"})
+    + triangle(_tri_cotes(5, 7, 9, .42, 5.0), "ACB", None, False, {(0, 1): "7 cm", (0, 2): "5 cm", (1, 2): "9 cm"})
+    + [r"\node[anchor=north,text=otGreenDark,align=center] at (1.8,-.65) {$15^2 = 225$ et $9^2 + 12^2 = 225$\\rectangle en $A$};",
+       r"\node[anchor=north,text=otOrange!85!black,align=center] at (6.4,-.65) {$9^2 = 81$ et $5^2 + 7^2 = 74$\\$81 \neq 74$ : pas rectangle};"])

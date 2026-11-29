@@ -425,7 +425,9 @@ FIGURES["angles_abm"] = r"""\begin{tikzpicture}[x=1.7cm,y=1.7cm,line cap=round,l
 
 # =============================================================== EXERCICE 959 (cercle, médiatrice, parallélogramme)
 FIGURES["transfo_cercle_med"] = repere(-2.6, 5.7, -1.8, 5.8, 0.55, grille=(-2.5, -1.5, 5.5, 5.5),
-                                       ty=((1, "1", None),)) + r"""
+                                       ty=((1, "1", None),), O=False) + r"""
+% O au-dessus de l'axe, à gauche (le cercle passe juste sous l'origine)
+\node[lab,text=otMuted,anchor=south east] at (-0.02,0.02) {$O$};
 % graduation 1 de l'axe réel : au-dessus de l'axe (la droite Δ passe juste en dessous)
 \draw[otMuted,line width=0.5pt] (1,0) ++(0,-2pt) -- ++(0,4pt);
 \node[grad,anchor=south east] at (1,0) [xshift=-1.5pt,yshift=2pt] {$1$};
@@ -528,4 +530,57 @@ FIGURES["ex957_puissances"] = repere(-4.8, 1.9, -0.6, 2.75, 1.0, grille=(-4.5, -
 \node[lab,text=otNavy,anchor=south east] at (-2.04,2.04) {$z_1^3 = -2 + 2\mathrm{i}$};
 \node[lab,text=otGreenDark,anchor=south east] at (-4.08,0.1) {$z_1^4 = -4$};
 \node[note,anchor=north] at (-1.45,-0.62) {à chaque étape : module $\times \sqrt{2}$, argument $+\frac{\pi}{4}$};
+""" + FIN
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cycle_puissances_i():
+    R = 1.55
+    cases = [(0, r"$\mathrm{i}^4 = 1$", "otGreenDark", "otGreen!15"),
+             (90, r"$\mathrm{i}^1 = \mathrm{i}$", "otNavy", "otNavy!8"),
+             (180, r"$\mathrm{i}^2 = -1$", "otNavy", "otNavy!8"),
+             (270, r"$\mathrm{i}^3 = -\mathrm{i}$", "otNavy", "otNavy!8")]
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for k, (a, t, bord, fond) in enumerate(cases):
+        s.append(r"\node[draw=%s,fill=%s,text=%s,line width=.8pt,rounded corners=3pt,inner sep=4pt] (P%d) at (%d:%.2f) {%s};" % (bord, fond, bord, k, a, R, t))
+    for k in range(4):
+        a1, a2 = 90 * k + 22, 90 * k + 68
+        s.append(r"\draw[-{Stealth[length=2.6mm]},otOrange!85!black,line width=.9pt] (%d:%.2f) arc (%d:%d:%.2f);" % (a1, R + .25, a1, a2, R + .25))
+        s.append(r"\node[text=otOrange!85!black] at (%d:%.2f) {$\times\,\mathrm{i}$};" % (90 * k + 45, R + .72))
+    s.append(r"\node[text=otMuted,align=center] at (0,0) {on revient\\à $1$ tous\\les $4$ pas};")
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (0,-2.45) {$2026 = 4 \times 506 + 2$, donc $\mathrm{i}^{2026} = \mathrm{i}^{2} = -1$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_cycle_puissances_i"] = cycle_puissances_i()
+
+
+# =============================================================== 26/11 : notion recentrée sur le point de vue algébrique
+# Racines de P(z) = z^3 - 4z^2 + 9z - 10 : 2, 1 + 2i, 1 - 2i (symétriques par rapport à l'axe réel)
+FIGURES["f102_conjugues"] = repere(-0.7, 3.1, -2.6, 2.7, 0.9, grille=(-0.5, -2.5, 3, 2.5),
+                                   tx=((1, "1", "north east"), (2, "2", "north west")),
+                                   ty=((2, "2", None), (-2, "-2", None))) + r"""
+\fill[otGreen!14] (2,0) -- (1,2) -- (1,-2) -- cycle;
+\draw[otNavy,line width=1pt] (2,0) -- (1,2) -- (1,-2) -- cycle;
+\draw[pointille] (1,2) -- (1,-2);
+\pz{2,0} \pz[otGreenDark]{1,2} \pz[otGreenDark]{1,-2}
+\node[lab,text=otNavy,anchor=south west] at (2.03,0.03) {$A$};
+\node[lab,text=otGreenDark,anchor=south west] at (1.03,2.03) {$B(1 + 2\mathrm{i})$};
+\node[lab,text=otGreenDark,anchor=north west] at (1.03,-2.03) {$C(1 - 2\mathrm{i})$};
+""" + FIN
+
+# Solutions de z^4 + 4 = 0 : 1 + i, -1 + i, -1 - i, 1 - i (carré de centre O)
+FIGURES["f102_carre_z4"] = repere(-1.9, 2.0, -1.8, 1.9, 1.2, grille=(-1.5, -1.5, 1.5, 1.5),
+                                  tx=((1, "1", "north west"), (-1, "-1", "north east")),
+                                  ty=((1, "1", "south east"), (-1, "-1", "north east"))) + r"""
+\fill[otGreen!14] (1,1) -- (-1,1) -- (-1,-1) -- (1,-1) -- cycle;
+\draw[otNavy,line width=1.1pt] (1,1) -- (-1,1) -- (-1,-1) -- (1,-1) -- cycle;
+\draw[otGreenDark,line width=0.8pt,dash pattern=on 3pt off 2pt] (1,1) -- (-1,-1);
+\draw[otGreenDark,line width=0.8pt,dash pattern=on 3pt off 2pt] (-1,1) -- (1,-1);
+\pz{1,1} \pz{-1,1} \pz{-1,-1} \pz{1,-1}
+\node[lab,text=otNavy,anchor=south west] at (1.03,1.03) {$A$};
+\node[lab,text=otNavy,anchor=south east] at (-1.03,1.03) {$B$};
+\node[lab,text=otNavy,anchor=north east] at (-1.03,-1.03) {$C$};
+\node[lab,text=otNavy,anchor=north west] at (1.03,-1.03) {$D$};
 """ + FIN

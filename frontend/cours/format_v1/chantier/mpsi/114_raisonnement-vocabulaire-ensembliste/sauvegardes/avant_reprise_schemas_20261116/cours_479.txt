@@ -1,0 +1,607 @@
+Titre: Raisonnement et vocabulaire ensembliste
+
+<!-- optitab:1 -->
+::: objectifs
+Manipuler connecteurs et quantificateurs et écrire la négation d’un énoncé ; choisir et rédiger le bon raisonnement (direct, contraposée, absurde, disjonction de cas, analyse-synthèse, récurrences simple, double et forte) ; calculer avec les parties d’un ensemble ; étudier une application (images directes et réciproques, injectivité, surjectivité, bijectivité, composée, réciproque) ; reconnaître une relation d’équivalence et ses classes, une relation d’ordre.
+:::
+
+::: prerequis
+Ensembles de nombres $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$ ; parité et divisibilité ; vocabulaire des fonctions (image, antécédent) ; récurrence rencontrée en Terminale.
+:::
+
+## I. Rudiments de logique
+
+### 1. Propositions et connecteurs
+
+::: definition Proposition, connecteurs logiques
+Une **proposition** (ou assertion) est un énoncé mathématique qui est soit vrai, soit faux. À partir de deux propositions $P$ et $Q$, on forme :
+- la **négation** $\text{non}(P)$, vraie exactement quand $P$ est fausse ;
+- la **conjonction** « $P$ et $Q$ », vraie quand $P$ et $Q$ sont toutes deux vraies ;
+- la **disjonction** « $P$ ou $Q$ », vraie quand l’une au moins des deux est vraie (le « ou » mathématique est **inclusif**) ;
+- l’**implication** $P \Rightarrow Q$ (« si $P$, alors $Q$ »), fausse dans un seul cas : $P$ vraie et $Q$ fausse ;
+- l’**équivalence** $P \iff Q$, vraie quand $P$ et $Q$ ont la même valeur de vérité.
+:::
+
+Les valeurs de vérité se résument dans une **table de vérité** (V : vrai, F : faux).
+
+| $P$ | $Q$ | $P \text{ et } Q$ | $P \text{ ou } Q$ | $P \Rightarrow Q$ | $P \Leftrightarrow Q$ |
+|---|---|---|---|---|---|
+| V | V | V | V | V | V |
+| V | F | F | V | F | F |
+| F | V | F | V | V | F |
+| F | F | F | F | V | V |
+
+::: remarque
+Lorsque $P$ est fausse, l’implication $P \Rightarrow Q$ est vraie, quelle que soit $Q$. Démontrer $P \Rightarrow Q$, c’est donc démontrer que **si** $P$ est vraie, **alors** $Q$ l’est aussi : on ne se prononce pas sur la vérité de $P$.
+:::
+
+::: propriete Règles de calcul logique
+Pour toutes propositions $P$, $Q$ :
+- $\text{non}\big(\text{non}(P)\big)$ équivaut à $P$ ;
+- $\text{non}(P \text{ et } Q)$ équivaut à « $\text{non}(P)$ ou $\text{non}(Q)$ » ;
+- $\text{non}(P \text{ ou } Q)$ équivaut à « $\text{non}(P)$ et $\text{non}(Q)$ » ;
+- $P \Rightarrow Q$ équivaut à « $\text{non}(P)$ ou $Q$ » ;
+- $\text{non}(P \Rightarrow Q)$ équivaut à « $P$ et $\text{non}(Q)$ » ;
+- $P \iff Q$ équivaut à « $(P \Rightarrow Q)$ et $(Q \Rightarrow P)$ ».
+:::
+
+::: demonstration
+On compare les tables de vérité ligne par ligne. Par exemple, « $\text{non}(P)$ ou $Q$ » n’est fausse que si $\text{non}(P)$ et $Q$ sont fausses, c’est-à-dire si $P$ est vraie et $Q$ fausse : c’est exactement le cas où $P \Rightarrow Q$ est fausse. La négation de $P \Rightarrow Q$ est alors $\text{non}\big(\text{non}(P) \text{ ou } Q\big)$, c’est-à-dire « $P$ et $\text{non}(Q)$ ».
+:::
+
+### 2. Réciproque, contraposée, conditions nécessaires et suffisantes
+
+::: definition Réciproque et contraposée
+Soit l’implication $P \Rightarrow Q$.
+- Sa **réciproque** est $Q \Rightarrow P$.
+- Sa **contraposée** est $\text{non}(Q) \Rightarrow \text{non}(P)$.
+:::
+
+::: theoreme Principe de contraposition
+Une implication et sa contraposée sont équivalentes :
+$$(P \Rightarrow Q) \iff \big(\text{non}(Q) \Rightarrow \text{non}(P)\big)$$
+:::
+
+::: demonstration
+D’après les règles de calcul, $\text{non}(Q) \Rightarrow \text{non}(P)$ équivaut à « $\text{non}\big(\text{non}(Q)\big)$ ou $\text{non}(P)$ », c’est-à-dire à « $Q$ ou $\text{non}(P)$ », qui équivaut à $P \Rightarrow Q$.
+:::
+
+::: definition Condition nécessaire, condition suffisante
+Lorsque $P \Rightarrow Q$ est vraie :
+- $Q$ est une **condition nécessaire** pour $P$ : pour que $P$ soit vraie, **il faut** que $Q$ le soit ;
+- $P$ est une **condition suffisante** pour $Q$ : pour que $Q$ soit vraie, **il suffit** que $P$ le soit.
+
+Lorsque $P \iff Q$ est vraie, $P$ est une condition **nécessaire et suffisante** pour $Q$ (« $P$ si et seulement si $Q$ »).
+:::
+
+::: exemple
+Pour un réel $x$, l’implication $x \gt 2 \Rightarrow x^2 \gt 4$ est vraie : « $x \gt 2$ » est une condition suffisante pour que $x^2 \gt 4$, et « $x^2 \gt 4$ » est une condition nécessaire pour que $x \gt 2$. La réciproque est fausse ($x = -3$ vérifie $x^2 \gt 4$ mais pas $x \gt 2$) : la condition $x \gt 2$ n’est pas nécessaire.
+:::
+
+::: attention
+- La réciproque d’une implication vraie peut être fausse : seule la **contraposée** lui est équivalente.
+- La négation de $P \Rightarrow Q$ n’est pas une implication : c’est « $P$ et $\text{non}(Q)$ ».
+:::
+
+### 3. Quantificateurs
+
+::: definition Quantificateurs
+Soit $P(x)$ une proposition dépendant d’un élément $x$ d’un ensemble $E$.
+- $\forall x \in E,\ P(x)$ signifie : « pour tout élément $x$ de $E$, $P(x)$ est vraie » (quantificateur **universel**).
+- $\exists x \in E,\ P(x)$ signifie : « il existe au moins un élément $x$ de $E$ tel que $P(x)$ soit vraie » (quantificateur **existentiel**).
+- $\exists !\, x \in E,\ P(x)$ signifie : « il existe un unique $x$ de $E$ tel que $P(x)$ ».
+:::
+
+::: propriete Négation d’un énoncé quantifié
+La négation échange $\forall$ et $\exists$ et nie la propriété, sans toucher aux ensembles :
+$$
+\begin{aligned}
+&\text{non}\big(\forall x \in E,\ P(x)\big) \\
+\iff\ &\exists x \in E,\ \text{non}\big(P(x)\big)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&\text{non}\big(\exists x \in E,\ P(x)\big) \\
+\iff\ &\forall x \in E,\ \text{non}\big(P(x)\big)
+\end{aligned}
+$$
+:::
+
+::: exemple Fonction majorée
+Pour $f : \mathbb{R} \to \mathbb{R}$, « $f$ est majorée » s’écrit
+$$\exists M \in \mathbb{R},\ \forall x \in \mathbb{R},\ f(x) \le M.$$
+Sa négation, « $f$ n’est pas majorée », s’écrit
+$$\forall M \in \mathbb{R},\ \exists x \in \mathbb{R},\ f(x) \gt M.$$
+:::
+
+::: attention L’ordre des quantificateurs compte
+« $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y \gt x$ » est vraie : pour chaque $x$, le réel $y = x + 1$ convient, et il **dépend** de $x$. « $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y \gt x$ » est fausse : un tel $y$ vérifierait $y \gt y$ (pour $x = y$). On peut échanger deux $\forall$ consécutifs, ou deux $\exists$ consécutifs, mais jamais un $\forall$ et un $\exists$.
+:::
+
+::: methode Démontrer un énoncé quantifié
+- $\forall x \in E,\ P(x)$ : on écrit « Soit $x \in E$ » (élément quelconque, fixé) et on démontre $P(x)$.
+- $\exists x \in E,\ P(x)$ : on **exhibe** un $x$ qui convient (on le construit, souvent par analyse-synthèse).
+- Pour montrer qu’un énoncé « $\forall x \in E,\ P(x)$ » est faux, il suffit d’un **contre-exemple** : un $x$ explicite tel que $P(x)$ soit fausse.
+:::
+
+::: remarque
+Les quantificateurs appartiennent au langage mathématique des formules : dans une phrase rédigée, on écrit « pour tout » ou « il existe » en toutes lettres, jamais $\forall$ ou $\exists$ comme abréviations.
+:::
+
+## II. Les modes de raisonnement
+
+### 1. Raisonnement direct
+
+Pour démontrer $P \Rightarrow Q$, on suppose $P$ vraie et on en déduit $Q$ par une chaîne de déductions.
+
+::: exemple Le produit de deux entiers impairs est impair
+Soient $m = 2k + 1$ et $n = 2\ell + 1$ deux entiers impairs ($k, \ell \in \mathbb{Z}$). Alors
+$$
+\begin{aligned}
+mn &= 4k\ell + 2k + 2\ell + 1 \\
+&= 2(2k\ell + k + \ell) + 1
+\end{aligned}
+$$
+C’est un entier impair.
+:::
+
+### 2. Raisonnement par contraposition
+
+Au lieu de démontrer $P \Rightarrow Q$, on démontre $\text{non}(Q) \Rightarrow \text{non}(P)$, qui lui est équivalente.
+
+::: propriete
+Pour tout entier $n$ : si $n^2$ est pair, alors $n$ est pair.
+:::
+
+::: demonstration
+Contraposée : si $n$ est impair, alors $n^2$ est impair. C’est le cas $m = n$ de l’exemple précédent : le carré d’un entier impair est impair.
+:::
+
+### 3. Raisonnement par l’absurde
+
+Pour démontrer une proposition $P$, on suppose $\text{non}(P)$ et on aboutit à une contradiction.
+
+::: theoreme
+$\sqrt{2}$ est irrationnel.
+:::
+
+::: demonstration
+Supposons par l’absurde que $\sqrt{2} \in \mathbb{Q}$ : il existe des entiers $p$ et $q \ge 1$, **premiers entre eux** (fraction irréductible), tels que $\sqrt{2} = \frac{p}{q}$. En élevant au carré : $p^2 = 2q^2$. Donc $p^2$ est pair, donc $p$ est pair (propriété précédente) : $p = 2k$ avec $k \in \mathbb{Z}$. Alors $4k^2 = 2q^2$, soit $q^2 = 2k^2$ : $q^2$ est pair, donc $q$ est pair. Ainsi $2$ divise $p$ et $q$, ce qui contredit le fait qu’ils sont premiers entre eux. Donc $\sqrt{2} \notin \mathbb{Q}$.
+:::
+
+### 4. Raisonnement par disjonction de cas
+
+On découpe la situation en cas qui **recouvrent toutes les possibilités** et on conclut dans chacun.
+
+::: exemple Pour tout réel $x$, $|x - 1| + |x + 1| \ge 2$
+Notons $S(x) = |x - 1| + |x + 1|$.
+- Si $x \le -1$ : $S(x) = (1 - x) + (-x - 1) = -2x$, et $-2x \ge 2$.
+- Si $-1 \lt x \lt 1$ : $S(x) = (1 - x) + (x + 1) = 2$.
+- Si $x \ge 1$ : $S(x) = (x - 1) + (x + 1) = 2x$, et $2x \ge 2$.
+
+Les trois cas couvrent $\mathbb{R}$ : l’inégalité est vraie pour tout réel $x$.
+:::
+
+### 5. Raisonnement par analyse-synthèse
+
+::: methode Analyse-synthèse
+Pour déterminer **tous** les objets vérifiant une propriété (ou montrer qu’il en existe un et un seul) :
+1. **Analyse** : on suppose qu’un objet convient et on en déduit sa forme. On obtient des **conditions nécessaires** : la liste des seuls candidats possibles (d’où l’**unicité** s’il n’en reste qu’un).
+2. **Synthèse** : on vérifie que les candidats trouvés conviennent (**condition suffisante**, d’où l’**existence**).
+3. **Conclusion** : les solutions sont exactement les candidats retenus par la synthèse.
+:::
+
+::: theoreme Fonctions paires et impaires
+Toute fonction $f : \mathbb{R} \to \mathbb{R}$ s’écrit de manière unique $f = p + i$, avec $p$ paire et $i$ impaire.
+:::
+
+::: demonstration
+**Analyse.** Supposons $f = p + i$ avec $p$ paire et $i$ impaire. Pour tout réel $x$ : $f(x) = p(x) + i(x)$ et $f(-x) = p(x) - i(x)$. En additionnant puis en soustrayant :
+$$p(x) = \frac{f(x) + f(-x)}{2}$$
+$$i(x) = \frac{f(x) - f(-x)}{2}$$
+Le couple $(p, i)$ est donc unique.
+
+**Synthèse.** Définissons $p$ et $i$ par ces formules. Pour tout réel $x$, $p(-x) = p(x)$, $i(-x) = -i(x)$ et $p(x) + i(x) = f(x)$ : ce couple convient, d’où l’existence.
+:::
+
+::: attention
+La synthèse n’est pas une formalité : l’analyse ne fournit que des conditions **nécessaires**. Par exemple, en élevant au carré l’équation $\sqrt{x + 2} = x$, on obtient les candidats $-1$ et $2$ ; seul $2$ est solution.
+:::
+
+## III. Raisonnement par récurrence
+
+On admet la propriété fondamentale suivante de $\mathbb{N}$ : **toute partie non vide de $\mathbb{N}$ possède un plus petit élément.**
+
+::: theoreme Récurrence simple
+Soient $n_0 \in \mathbb{N}$ et $P(n)$ une proposition dépendant d’un entier $n \ge n_0$. Si :
+- **initialisation** : $P(n_0)$ est vraie ;
+- **hérédité** : pour tout entier $n \ge n_0$, $P(n) \Rightarrow P(n + 1)$ ;
+
+alors $P(n)$ est vraie pour tout entier $n \ge n_0$.
+:::
+
+::: demonstration
+Par l’absurde, supposons que l’ensemble $A = \{n \ge n_0 \mid P(n) \text{ fausse}\}$ ne soit pas vide. Il possède un plus petit élément $m$. Comme $P(n_0)$ est vraie, $m \gt n_0$, donc $m - 1 \ge n_0$ et $m - 1 \notin A$ (minimalité de $m$) : $P(m - 1)$ est vraie. Par hérédité, $P(m)$ est vraie : contradiction avec $m \in A$.
+:::
+
+::: methode Rédiger une récurrence
+1. Énoncer clairement la propriété $P(n)$ et le rang de départ $n_0$.
+2. **Initialisation** : vérifier $P(n_0)$.
+3. **Hérédité** : « Soit $n \ge n_0$ tel que $P(n)$ soit vraie. Montrons $P(n + 1)$. »
+4. **Conclusion** : « Par récurrence, $P(n)$ est vraie pour tout $n \ge n_0$. »
+:::
+
+::: exemple Somme des cubes
+Montrons que, pour tout entier $n \ge 1$, $\displaystyle\sum_{k=1}^{n} k^3 = \frac{n^2(n + 1)^2}{4}$.
+- Initialisation : pour $n = 1$, les deux membres valent $1$.
+- Hérédité : soit $n \ge 1$ tel que la formule soit vraie au rang $n$. Alors
+
+$$
+\begin{aligned}
+\sum_{k=1}^{n+1} k^3 &= \frac{n^2(n + 1)^2}{4} + (n + 1)^3 \\
+&= \frac{(n + 1)^2\left(n^2 + 4n + 4\right)}{4} \\
+&= \frac{(n + 1)^2(n + 2)^2}{4}
+\end{aligned}
+$$
+
+C’est la formule au rang $n + 1$. Par récurrence, elle est vraie pour tout $n \ge 1$.
+:::
+
+::: theoreme Récurrence double, récurrence forte
+- **Double** : si $P(n_0)$ et $P(n_0 + 1)$ sont vraies et si, pour tout $n \ge n_0$, « $P(n)$ et $P(n + 1)$ » implique $P(n + 2)$, alors $P(n)$ est vraie pour tout $n \ge n_0$.
+- **Forte** : si $P(n_0)$ est vraie et si, pour tout $n \ge n_0$, « $P(n_0)$, $P(n_0 + 1)$, …, $P(n)$ » implique $P(n + 1)$, alors $P(n)$ est vraie pour tout $n \ge n_0$.
+:::
+
+::: demonstration Idée de preuve
+On applique la récurrence simple à la proposition $Q(n)$ : « $P(n)$ et $P(n + 1)$ » pour la récurrence double, « $P(k)$ est vraie pour tout $k$ compris entre $n_0$ et $n$ » pour la récurrence forte.
+:::
+
+Le schéma montre, pour $n_0 = 0$, ce que chaque type d’hérédité utilise pour obtenir $P(4)$ :
+
+[IMAGE_1]
+
+::: exemple Récurrence double
+Soit $(u_n)$ définie par $u_0 = 0$, $u_1 = 1$ et $u_{n+2} = 3u_{n+1} - 2u_n$. Montrons que $u_n = 2^n - 1$ pour tout $n \in \mathbb{N}$.
+- Initialisation : $u_0 = 0 = 2^0 - 1$ et $u_1 = 1 = 2^1 - 1$.
+- Hérédité : soit $n \in \mathbb{N}$ tel que $u_n = 2^n - 1$ et $u_{n+1} = 2^{n+1} - 1$. Alors
+
+$$
+\begin{aligned}
+u_{n+2} &= 3\left(2^{n+1} - 1\right) - 2\left(2^n - 1\right) \\
+&= 6 \times 2^n - 2 \times 2^n - 1 \\
+&= 2^{n+2} - 1
+\end{aligned}
+$$
+:::
+
+::: exemple Récurrence forte : diviseur premier
+Montrons que tout entier $n \ge 2$ admet au moins un diviseur premier.
+- Initialisation : $2$ est premier, il est son propre diviseur premier.
+- Hérédité : soit $n \ge 2$ tel que tout entier $m$ vérifiant $2 \le m \le n$ admette un diviseur premier. Si $n + 1$ est premier, il convient. Sinon, $n + 1 = ab$ avec $2 \le a \le n$ ; par hypothèse, $a$ admet un diviseur premier $p$, qui divise aussi $n + 1$.
+
+L’hypothèse porte sur **tous** les rangs de $2$ à $n$ : on ne sait pas à l’avance quel diviseur $a$ apparaîtra.
+:::
+
+::: attention
+- Dans l’hérédité, on fixe **un** entier $n$ et on suppose $P(n)$ : écrire « supposons $P(n)$ vraie pour tout $n$ » revient à supposer ce qu’on veut démontrer.
+- L’initialisation est indispensable : « $4^n + 1$ est divisible par $3$ » est héréditaire, car $4^{n+1} + 1 = 4\left(4^n + 1\right) - 3$, et pourtant elle est fausse pour tout $n$ ($4^n + 1$ a pour reste $2$ dans la division par $3$).
+:::
+
+## IV. Ensembles
+
+### 1. Appartenance, inclusion, parties
+
+::: definition Appartenance, inclusion, égalité
+- $x \in E$ signifie que $x$ est un **élément** de l’ensemble $E$. Un ensemble se décrit **en extension** (liste de ses éléments, par exemple $\{1, 2, 3\}$) ou **en compréhension** ($\{x \in E \mid P(x)\}$).
+- $A$ est **inclus** dans $E$, noté $A \subset E$, si tout élément de $A$ appartient à $E$ : $A$ est une **partie** (ou sous-ensemble) de $E$. L’**ensemble vide** $\varnothing$ est inclus dans tout ensemble.
+- Deux ensembles sont **égaux** s’ils ont les mêmes éléments :
+$$A = B \iff \big(A \subset B \text{ et } B \subset A\big).$$
+:::
+
+::: methode Montrer une inclusion, une égalité
+- $A \subset B$ : « Soit $x \in A$. Montrons que $x \in B$. »
+- $A = B$ : par **double inclusion**, ou par une chaîne d’équivalences « $x \in A \iff \dots \iff x \in B$ ».
+:::
+
+::: definition Ensemble des parties
+L’ensemble des parties de $E$ est noté $\mathcal{P}(E)$ : $X \in \mathcal{P}(E) \iff X \subset E$.
+:::
+
+::: exemple
+Pour $E = \{1, 2, 3\}$ :
+$$
+\begin{aligned}
+\mathcal{P}(E) = \big\{ &\varnothing, \{1\}, \{2\}, \{3\}, \\
+&\{1, 2\}, \{1, 3\}, \{2, 3\}, \{1, 2, 3\} \big\}
+\end{aligned}
+$$
+Cet ensemble compte $2^3 = 8$ éléments.
+:::
+
+::: attention $\in$ ou $\subset$ ?
+$1 \in E$ (élément), $\{1\} \subset E$ (partie), $\{1\} \in \mathcal{P}(E)$ (élément de l’ensemble des parties). En revanche, écrire $1 \subset E$ ou $1 \in \mathcal{P}(E)$ est une erreur : $1$ est un élément de $E$, pas une partie de $E$.
+:::
+
+### 2. Opérations sur les parties
+
+::: definition Réunion, intersection, différence, complémentaire
+Soient $A$ et $B$ deux parties de $E$.
+- **Réunion** : $A \cup B = \{x \in E \mid x \in A \text{ ou } x \in B\}$.
+- **Intersection** : $A \cap B = \{x \in E \mid x \in A \text{ et } x \in B\}$.
+- **Différence** : $A \setminus B = \{x \in A \mid x \notin B\}$.
+- **Complémentaire** de $A$ dans $E$ : $E \setminus A$, noté aussi $\overline{A}$ ou $A^c$.
+
+$A$ et $B$ sont **disjointes** si $A \cap B = \varnothing$.
+:::
+
+[IMAGE_2]
+
+::: propriete Règles de calcul
+Pour toutes parties $A$, $B$, $C$ de $E$ :
+- $\cup$ et $\cap$ sont commutatives et associatives ;
+- distributivité : $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ et $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ ;
+- lois de De Morgan : $\overline{A \cup B} = \overline{A} \cap \overline{B}$ et $\overline{A \cap B} = \overline{A} \cup \overline{B}$ ;
+- $\overline{\overline{A}} = A$, $A \setminus B = A \cap \overline{B}$ et $A \subset B \iff \overline{B} \subset \overline{A}$.
+:::
+
+::: demonstration Première loi de De Morgan
+Pour $x \in E$ :
+$$
+\begin{aligned}
+x \in \overline{A \cup B} &\iff \text{non}(x \in A \text{ ou } x \in B) \\
+&\iff x \notin A \text{ et } x \notin B \\
+&\iff x \in \overline{A} \cap \overline{B}
+\end{aligned}
+$$
+Chaque règle ensembliste traduit une règle logique : $\cup$ correspond à « ou », $\cap$ à « et », le complémentaire à « non ».
+:::
+
+### 3. Produit cartésien
+
+::: definition Produit cartésien
+Le **produit cartésien** $E \times F$ est l’ensemble des **couples** $(x, y)$ avec $x \in E$ et $y \in F$. Plus généralement, $E_1 \times \dots \times E_n$ est l’ensemble des $n$-uplets $(x_1, \dots, x_n)$ avec $x_i \in E_i$ pour tout $i$ ; on note $E^n = E \times \dots \times E$ ($n$ facteurs).
+:::
+
+::: exemple
+$$
+\begin{aligned}
+\{a, b\} \times \{1, 2, 3\} = \big\{ &(a,1), (a,2), (a,3), \\
+&(b,1), (b,2), (b,3) \big\}
+\end{aligned}
+$$
+Cet ensemble compte $2 \times 3 = 6$ éléments. Le plan est représenté par $\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}$.
+:::
+
+::: attention
+Un couple est **ordonné** : $(1, 2) \ne (2, 1)$, alors que $\{1, 2\} = \{2, 1\}$. En général, $E \times F \ne F \times E$.
+:::
+
+### 4. Recouvrement disjoint, partition
+
+::: definition Recouvrement disjoint, partition
+Des parties $A_1, \dots, A_p$ de $E$ forment un **recouvrement disjoint** de $E$ si elles sont deux à deux disjointes et si leur réunion est $E$. Si, de plus, aucune n’est vide, elles forment une **partition** de $E$ : tout élément de $E$ appartient alors à **une et une seule** des parties $A_i$.
+:::
+
+[IMAGE_3]
+
+::: exemple
+L’ensemble des entiers pairs et celui des entiers impairs forment une partition de $\mathbb{Z}$. Les intervalles $\left]-\infty\,;0\right[$, $\{0\}$ et $\left]0\,;+\infty\right[$ forment une partition de $\mathbb{R}$.
+:::
+
+## V. Applications
+
+### 1. Définitions
+
+::: definition Application, graphe
+Une **application** (ou fonction) $f : E \to F$ associe à **tout** élément $x$ de $E$ un **unique** élément $f(x)$ de $F$, son **image** ; si $y = f(x)$, $x$ est **un antécédent** de $y$. $E$ est l’ensemble de départ, $F$ l’ensemble d’arrivée. Le **graphe** de $f$ est la partie de $E \times F$
+$$\Gamma_f = \{(x, f(x)) \mid x \in E\}.$$
+L’ensemble des applications de $E$ dans $F$ se note $\mathcal{F}(E, F)$ ou $F^E$. Deux applications sont égales si elles ont les mêmes ensembles de départ et d’arrivée et les mêmes images.
+:::
+
+::: definition Famille, identité, indicatrice
+- Une **famille** $(x_i)_{i \in I}$ d’éléments de $E$ indexée par $I$ est une application $i \mapsto x_i$ de $I$ dans $E$ ; une suite réelle est une famille indexée par $\mathbb{N}$.
+- L’**identité** de $E$ est l’application $\mathrm{Id}_E : x \mapsto x$.
+- La **fonction indicatrice** d’une partie $A$ de $E$ est l’application $\mathbf{1}_A : E \to \{0, 1\}$ qui vaut $1$ sur $A$ et $0$ sur $E \setminus A$.
+:::
+
+::: definition Restriction, prolongement
+Soient $f : E \to F$ et $A \subset E$. La **restriction** de $f$ à $A$ est l’application $f|_A : A \to F$, $x \mapsto f(x)$. On dit alors que $f$ est un **prolongement** de $f|_A$.
+:::
+
+### 2. Image directe, image réciproque
+
+::: definition Image directe, image réciproque
+Soient $f : E \to F$, $A \subset E$ et $B \subset F$.
+- L’**image directe** de $A$ par $f$ est l’ensemble des images des éléments de $A$ :
+$$f(A) = \{f(x) \mid x \in A\} \subset F.$$
+- L’**image réciproque** de $B$ par $f$ est l’ensemble des antécédents des éléments de $B$ :
+$$f^{-1}(B) = \{x \in E \mid f(x) \in B\} \subset E.$$
+:::
+
+[IMAGE_4]
+
+::: methode Calculer une image directe, une image réciproque
+- $y \in f(A) \iff \exists x \in A,\ y = f(x)$ : on fait varier $x$ dans $A$ (variations de $f$ si $A$ est un intervalle).
+- $x \in f^{-1}(B) \iff f(x) \in B$ : on **résout** l’inéquation ou l’équation $f(x) \in B$, d’inconnue $x \in E$.
+:::
+
+::: exemple Avec $f : \mathbb{R} \to \mathbb{R}$, $x \mapsto x^2$
+- $f\big([-1\,;2]\big) = [0\,;4]$ : quand $x$ parcourt $[-1\,;2]$, $x^2$ prend toutes les valeurs de $0$ (en $x = 0$) à $4$ (en $x = 2$).
+- $f^{-1}\big([1\,;4]\big) = [-2\,;-1] \cup [1\,;2]$, car $1 \le x^2 \le 4 \iff 1 \le |x| \le 2$.
+- $f^{-1}\big(\{-1\}\big) = \varnothing$ : un carré n’est jamais strictement négatif.
+:::
+
+::: attention
+La notation $f^{-1}(B)$ a un sens pour **toute** application $f$ : elle ne suppose pas que $f$ est bijective. Ici, $f^{-1}\big(\{4\}\big) = \{-2, 2\}$ alors que $x \mapsto x^2$ n’est pas bijective.
+:::
+
+### 3. Composition
+
+::: definition Composée
+Si $f : E \to F$ et $g : F \to G$, la **composée** $g \circ f : E \to G$ est définie par $(g \circ f)(x) = g\big(f(x)\big)$ : on applique d’abord $f$, puis $g$. La composition est **associative** : $h \circ (g \circ f) = (h \circ g) \circ f$ ; et $f \circ \mathrm{Id}_E = \mathrm{Id}_F \circ f = f$.
+:::
+
+[IMAGE_5]
+
+::: attention
+En général, $g \circ f \ne f \circ g$ (quand les deux ont un sens). Avec $f(x) = x + 1$ et $g(x) = x^2$ : $(g \circ f)(x) = (x + 1)^2$ et $(f \circ g)(x) = x^2 + 1$.
+:::
+
+### 4. Injections, surjections, bijections
+
+::: definition Injection, surjection, bijection
+Soit $f : E \to F$.
+- $f$ est **injective** si tout élément de $F$ a **au plus** un antécédent :
+$$\forall (x, x') \in E^2,\ f(x) = f(x') \Rightarrow x = x'.$$
+- $f$ est **surjective** si tout élément de $F$ a **au moins** un antécédent :
+$$\forall y \in F,\ \exists x \in E,\ y = f(x).$$
+Autrement dit, $f(E) = F$.
+- $f$ est **bijective** si elle est injective et surjective : tout élément de $F$ a **exactement** un antécédent.
+:::
+
+[IMAGE_6]
+
+::: methode Étudier l’injectivité et la surjectivité
+- **Injectivité** : on part de $f(x) = f(x')$ et on montre $x = x'$.
+- **Surjectivité** : on fixe $y \in F$ et on **résout** $f(x) = y$ d’inconnue $x \in E$.
+- **Bijectivité** : si, pour tout $y \in F$, l’équation $f(x) = y$ a une **unique** solution $x \in E$, alors $f$ est bijective et cette solution est $f^{-1}(y)$.
+- Pour une réponse négative, un **contre-exemple explicite** suffit : deux éléments distincts de même image, ou un élément de $F$ sans antécédent.
+:::
+
+::: exemple
+- $f : \mathbb{N} \to \mathbb{N}$, $n \mapsto n + 1$ est injective ($n + 1 = m + 1 \Rightarrow n = m$) mais pas surjective : $0$ n’a pas d’antécédent dans $\mathbb{N}$.
+- $x \mapsto x^2$ n’est pas injective de $\mathbb{R}$ dans $\mathbb{R}$ ($(-1)^2 = 1^2$), mais sa restriction à $\left[0\,;+\infty\right[$, vue comme application de $\left[0\,;+\infty\right[$ dans $\left[0\,;+\infty\right[$, est bijective, de réciproque $y \mapsto \sqrt{y}$.
+:::
+
+::: theoreme Composée d’injections, de surjections
+Soient $f : E \to F$ et $g : F \to G$.
+- Si $f$ et $g$ sont injectives, alors $g \circ f$ est injective.
+- Si $f$ et $g$ sont surjectives, alors $g \circ f$ est surjective.
+:::
+
+::: demonstration
+- Soient $x, x' \in E$ tels que $g\big(f(x)\big) = g\big(f(x')\big)$. Comme $g$ est injective, $f(x) = f(x')$ ; comme $f$ est injective, $x = x'$.
+- Soit $z \in G$. Comme $g$ est surjective, il existe $y \in F$ tel que $g(y) = z$ ; comme $f$ est surjective, il existe $x \in E$ tel que $f(x) = y$. Alors $(g \circ f)(x) = z$.
+:::
+
+::: theoreme Bijection réciproque
+$f : E \to F$ est bijective si et seulement s’il existe une application $g : F \to E$ telle que
+$$g \circ f = \mathrm{Id}_E \quad \text{et} \quad f \circ g = \mathrm{Id}_F.$$
+Cette application est alors unique : c’est la **réciproque** de $f$, notée $f^{-1}$. Elle est caractérisée par : pour tous $x \in E$ et $y \in F$,
+$$y = f(x) \iff x = f^{-1}(y).$$
+:::
+
+::: demonstration
+- Si $f$ est bijective, on définit $g(y)$ comme l’unique antécédent de $y$ : alors $f\big(g(y)\big) = y$, et $g\big(f(x)\big) = x$ car $x$ est l’unique antécédent de $f(x)$.
+- Réciproquement, si un tel $g$ existe : $f(x) = f(x')$ entraîne $x = g\big(f(x)\big) = g\big(f(x')\big) = x'$, donc $f$ est injective ; et tout $y \in F$ s’écrit $y = f\big(g(y)\big)$, donc $f$ est surjective.
+- Unicité : si $g$ et $h$ conviennent, alors
+$$
+\begin{aligned}
+g &= g \circ \mathrm{Id}_F = g \circ (f \circ h) \\
+&= (g \circ f) \circ h = \mathrm{Id}_E \circ h = h
+\end{aligned}
+$$
+:::
+
+::: propriete Réciproques et composées
+- Si $f$ est bijective, $f^{-1}$ est bijective et $\left(f^{-1}\right)^{-1} = f$.
+- Si $f : E \to F$ et $g : F \to G$ sont bijectives, $g \circ f$ est bijective et
+$$(g \circ f)^{-1} = f^{-1} \circ g^{-1}.$$
+- Compatibilité des notations : si $f$ est bijective, l’image réciproque $f^{-1}(B)$ de $B$ par $f$ est égale à l’image directe de $B$ par l’application $f^{-1}$.
+:::
+
+::: demonstration Réciproque d’une composée
+Par associativité :
+$$
+\begin{aligned}
+\left(f^{-1} \circ g^{-1}\right) \circ (g \circ f) &= f^{-1} \circ \left(g^{-1} \circ g\right) \circ f \\
+&= f^{-1} \circ f = \mathrm{Id}_E
+\end{aligned}
+$$
+De même, $(g \circ f) \circ \left(f^{-1} \circ g^{-1}\right) = \mathrm{Id}_G$, ce qui conclut d’après le théorème précédent.
+:::
+
+::: exemple
+$\exp : \mathbb{R} \to \left]0\,;+\infty\right[$ est bijective, de réciproque $\ln$ : $y = e^x \iff x = \ln y$.
+:::
+
+## VI. Relations binaires
+
+::: definition Relation binaire
+Une **relation binaire** $\mathcal{R}$ sur un ensemble $E$ est la donnée, pour chaque couple $(x, y) \in E^2$, d’une proposition « $x\,\mathcal{R}\,y$ » vraie ou fausse ($x$ est en relation avec $y$). On dit que $\mathcal{R}$ est :
+- **réflexive** si $\forall x \in E$, $x\,\mathcal{R}\,x$ ;
+- **symétrique** si $\forall (x, y) \in E^2$, $x\,\mathcal{R}\,y \Rightarrow y\,\mathcal{R}\,x$ ;
+- **antisymétrique** si $\forall (x, y) \in E^2$, $\big(x\,\mathcal{R}\,y \text{ et } y\,\mathcal{R}\,x\big) \Rightarrow x = y$ ;
+- **transitive** si $\forall (x, y, z) \in E^3$, $\big(x\,\mathcal{R}\,y \text{ et } y\,\mathcal{R}\,z\big) \Rightarrow x\,\mathcal{R}\,z$.
+:::
+
+Sur un ensemble fini, on représente une relation par son **graphe** : une flèche de $x$ vers $y$ lorsque $x\,\mathcal{R}\,y$. Par exemple, pour la relation « $x$ divise $y$ » sur $\{1, 2, 3, 4\}$ :
+
+[IMAGE_7]
+
+Les boucles traduisent la réflexivité ; entre deux éléments distincts, aucune flèche n’a de flèche retour (antisymétrie) ; le chemin $1 \to 2 \to 4$ est doublé par la flèche $1 \to 4$ (transitivité).
+
+### 1. Relations d’équivalence
+
+::: definition Relation d’équivalence, classe
+Une relation **réflexive, symétrique et transitive** est une **relation d’équivalence**. La **classe d’équivalence** d’un élément $x$ de $E$ est
+$$\mathrm{cl}(x) = \{y \in E \mid x\,\mathcal{R}\,y\}.$$
+:::
+
+::: theoreme Les classes forment une partition
+Si $\mathcal{R}$ est une relation d’équivalence sur $E$, ses classes d’équivalence forment une partition de $E$. De plus, pour tous $x, y \in E$ : $x\,\mathcal{R}\,y \iff \mathrm{cl}(x) = \mathrm{cl}(y)$.
+:::
+
+::: demonstration
+- Chaque classe est non vide ($x \in \mathrm{cl}(x)$ par réflexivité), et tout élément $x$ de $E$ est dans une classe : la sienne.
+- Si $x\,\mathcal{R}\,y$ et $z \in \mathrm{cl}(y)$ : $x\,\mathcal{R}\,y$ et $y\,\mathcal{R}\,z$ donnent $x\,\mathcal{R}\,z$ (transitivité), donc $\mathrm{cl}(y) \subset \mathrm{cl}(x)$ ; par symétrie, $y\,\mathcal{R}\,x$ et de même $\mathrm{cl}(x) \subset \mathrm{cl}(y)$. Réciproquement, si $\mathrm{cl}(x) = \mathrm{cl}(y)$, alors $y \in \mathrm{cl}(y) = \mathrm{cl}(x)$, donc $x\,\mathcal{R}\,y$.
+- Deux classes distinctes sont disjointes : si $z \in \mathrm{cl}(x) \cap \mathrm{cl}(y)$, alors $x\,\mathcal{R}\,z$ et, par symétrie, $z\,\mathcal{R}\,y$, donc $x\,\mathcal{R}\,y$ et $\mathrm{cl}(x) = \mathrm{cl}(y)$.
+:::
+
+::: exemple Congruence modulo un entier
+Sur $\mathbb{Z}$, la relation « $a \equiv b\ [3]$ », c’est-à-dire « $3$ divise $a - b$ », est une relation d’équivalence. Ses trois classes sont l’ensemble des multiples de $3$, celui des entiers de reste $1$ et celui des entiers de reste $2$ dans la division par $3$.
+:::
+
+[IMAGE_8]
+
+::: definition Congruence modulo un réel
+Soit $c$ un réel strictement positif. Pour $x, y \in \mathbb{R}$, on note $x \equiv y\ [c]$ s’il existe $k \in \mathbb{Z}$ tel que $x - y = kc$. C’est une relation d’équivalence sur $\mathbb{R}$ ; la classe de $x$ est $\{x + kc \mid k \in \mathbb{Z}\}$.
+:::
+
+::: exemple
+$\dfrac{9\pi}{4} \equiv \dfrac{\pi}{4}\ [2\pi]$, car $\dfrac{9\pi}{4} - \dfrac{\pi}{4} = 2\pi$. Les réels ayant le même point image sur le cercle trigonométrique sont exactement les réels congrus modulo $2\pi$.
+:::
+
+### 2. Relations d’ordre
+
+::: definition Relation d’ordre
+Une relation **réflexive, antisymétrique et transitive** est une **relation d’ordre**. L’ordre est **total** si deux éléments quelconques sont toujours comparables ($x\,\mathcal{R}\,y$ ou $y\,\mathcal{R}\,x$) ; sinon, il est **partiel**.
+:::
+
+::: exemple
+- $\le$ est un ordre total sur $\mathbb{R}$.
+- L’inclusion $\subset$ est un ordre sur $\mathcal{P}(E)$, partiel dès que $E$ a au moins deux éléments : pour $a \ne b$, $\{a\}$ et $\{b\}$ ne sont pas comparables.
+- La divisibilité $\mid$ est un ordre partiel sur $\mathbb{N}^*$ : $2$ et $3$ ne sont pas comparables.
+:::
+
+[IMAGE_9]
+
+::: attention
+Sur $\mathbb{Z}$, la divisibilité n’est **pas** antisymétrique : $2 \mid -2$ et $-2 \mid 2$, mais $2 \ne -2$. Ce n’est donc pas une relation d’ordre sur $\mathbb{Z}$.
+:::
+
+::: remarque Plus petit, plus grand élément
+Dans un ensemble ordonné $(E, \preccurlyeq)$, un élément $m$ de $E$ est le **plus petit élément** de $E$ si $m \preccurlyeq x$ pour tout $x \in E$ (il est unique s’il existe, par antisymétrie) ; de même, $M$ est le **plus grand élément** si $x \preccurlyeq M$ pour tout $x \in E$. Par exemple, $\varnothing$ est le plus petit élément de $\big(\mathcal{P}(E), \subset\big)$ et $E$ le plus grand ; $1$ est le plus petit élément de $\big(\mathbb{N}^*, \mid\big)$.
+:::
+
+::: retenir
+- Négation : on échange $\forall$ et $\exists$ ; la négation de $P \Rightarrow Q$ est « $P$ et $\text{non}(Q)$ ».
+- Une implication équivaut à sa **contraposée**, pas à sa réciproque.
+- Analyse (conditions nécessaires, unicité) puis synthèse (vérification, existence).
+- Récurrence : une initialisation, une hérédité à rang **fixé**.
+- $A = B$ par double inclusion ; $f^{-1}(B)$ a un sens même si $f$ n’est pas bijective.
+- Injective : au plus un antécédent ; surjective : au moins un ; bijective : exactement un. $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+- Équivalence : réflexive, symétrique, transitive ; ses classes forment une partition. Ordre : réflexive, antisymétrique, transitive.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

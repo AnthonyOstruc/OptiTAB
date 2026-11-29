@@ -495,3 +495,183 @@ FIGURES = {
 \end{axis}
 \end{tikzpicture}""",
 }
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : fonction valeur absolue)
+def _va_axes(xmin, xmax, ymin, ymax, w, h, xt, yt, gauche=True):
+    """En-tête d'un repère pour la valeur absolue, graduations posées sous l'axe des x et à gauche (ou à droite) de l'axe des y."""
+    s = (r"\begin{tikzpicture}" "\n" r"\begin{axis}[" + AX + r", width=%scm, height=%scm, xmin=%s, xmax=%s, ymin=%s, ymax=%s," "\n"
+         r"  xtick={%s}, ytick={%s}]" "\n") % (w, h, xmin, xmax, ymin, ymax, ",".join(map(str, xt)), ",".join(map(str, yt)))
+    s += "  " + " ".join(r"\gxb{%s}{%s}" % (v, v) for v in xt if v != 0) + "\n"
+    s += "  " + " ".join((r"\gyg{%s}{%s}" if gauche else r"\gyd{%s}{%s}") % (v, v) for v in yt if v > 0) + "\n"
+    return s
+
+
+def va(xmin, xmax, ymin, ymax, w, h, xt, yt, corps, dom=None, etiquette=(3.0, "south east")):
+    a, b = dom or (xmin + 0.05, xmax - 0.05)
+    s = _va_axes(xmin, xmax, ymin, ymax, w, h, xt, yt)
+    s += r"  \addplot[courbe, domain=%s:%s, samples at={%s,0,%s}] {abs(x)};" % (a, b, a, b) + "\n"
+    s += corps + "\n"
+    if etiquette:
+        x, anc = etiquette
+        s += r"  \node[etiq,text=otNavy,anchor=%s] at (axis cs:%s,%s) {$y=\lvert x \rvert$};" % (anc, x, abs(x)) + "\n"
+    s += r"\end{axis}" "\n" r"\end{tikzpicture}"
+    return s
+
+
+def quatre_courbes(titres):
+    """QCM : quatre petites courbes C1 (parabole), C2 (valeur absolue), C3 (droite décroissante), C4 (hyperbole)."""
+    opts = AX + r", width=3.5cm, height=3cm, xtick={-2,-1,1,2}, ytick={-2,-1,1,2}, xlabel={}, ylabel={}"
+    s = [r"\begin{tikzpicture}"]
+    s.append(r"\begin{axis}[" + opts + r", name=A, xmin=-2.4, xmax=2.5, ymin=-0.8, ymax=4.3]")
+    s.append(r"  \addplot[courbe, domain=-2.05:2.05] {x^2};")
+    s.append(r"\end{axis}")
+    s.append(r"\begin{axis}[" + opts + r", name=B, at={(A.east)}, anchor=west, xshift=1.2cm, xmin=-2.4, xmax=2.5, ymin=-0.8, ymax=4.3]")
+    s.append(r"  \addplot[courbe, domain=-2.3:2.3, samples=3] {abs(x)};")
+    s.append(r"\end{axis}")
+    s.append(r"\begin{axis}[" + opts + r", name=C, at={(A.south)}, anchor=north, yshift=-1.5cm, xmin=-2.4, xmax=2.5, ymin=-2.6, ymax=2.7]")
+    s.append(r"  \addplot[courbe, domain=-0.8:1.9] {-1.5*x+0.8};")
+    s.append(r"\end{axis}")
+    s.append(r"\begin{axis}[" + opts + r", name=D, at={(C.east)}, anchor=west, xshift=1.2cm, xmin=-2.4, xmax=2.5, ymin=-2.6, ymax=2.7]")
+    s.append(r"  \addplot[courbe, domain=0.39:2.45] {1/x};")
+    s.append(r"  \addplot[courbe, domain=-2.4:-0.39] {1/x};")
+    s.append(r"\end{axis}")
+    for nom, t in zip("ABCD", titres):
+        s.append(r"\node[tit,anchor=south] at ([yshift=3pt]%s.north) {%s};" % (nom, t))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES.update({
+    # ---- cours, partie IV
+    "cours_valeur_absolue": va(-4.4, 4.5, -0.6, 4.6, 6.6, 4.6, [-4, -3, -2, -1, 1, 2, 3, 4], [1, 2, 3, 4],
+        r"""  \draw[sym] (axis cs:-1,1) -- (axis cs:1,1);
+  \draw[sym] (axis cs:-3,3) -- (axis cs:3,3);
+  \pnt{-3}{3} \pnt{3}{3} \pnt{-1}{1} \pnt{1}{1} \pnt[otGreenDark]{0}{0} \gO
+  \node[note,anchor=north] at (axis cs:-2.45,1.6) {$y=-x$};
+  \node[note,anchor=north] at (axis cs:2.45,1.6) {$y=x$};""", etiquette=(3.6, "south east")),
+    "cours_va_ineq": va(-3.6, 3.7, -0.6, 3.7, 6.6, 4.2, [-3, -2, -1, 1, 2, 3], [1, 3],
+        r"""  \draw[droiteK] (axis cs:-3.6,2) -- (axis cs:3.6,2);
+  \addplot[rep, domain=-2:2, samples=3] {abs(x)};
+  \guidev{-2}{2} \guidev{2}{2}
+  \sol{-2}{2} \borneF{-2} \borneF{2}
+  \pnt[otGreenDark]{-2}{2} \pnt[otGreenDark]{2}{2}
+  \gyg{2}{2}
+  \node[etiq,text=otOrange!85!black,anchor=south east] at (axis cs:3.6,2.1) {$y=2$};""", etiquette=(3.0, "south east")),
+    # ---- exercice nouveau-1 (valeur absolue)
+    "n171_va_enonce": va(-5.4, 5.5, -0.6, 5.6, 7.2, 4.9, [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5], [1, 2, 3, 4, 5],
+        r"  \gO", etiquette=(4.6, "south east")),
+    "n171_va_eq3": va(-4.4, 4.5, -0.6, 4.6, 6.6, 4.6, [-4, -3, -2, -1, 1, 2, 4], [1, 2, 4],
+        r"""  \draw[droiteK] (axis cs:-4.4,3) -- (axis cs:4.4,3);
+  \guidev{-3}{3} \guidev{3}{3}
+  \pnt[otGreenDark]{-3}{3} \pnt[otGreenDark]{3}{3}
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:-3,0) {$-3$};
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:3,0) {$3$};
+  \gyg{3}{3}
+  \node[etiq,text=otOrange!85!black,anchor=south east] at (axis cs:4.4,3.1) {$y=3$};""", etiquette=(-3.9, "south west")),
+    "n171_va_sup1": va(-3.6, 3.7, -0.6, 3.7, 6.6, 4.2, [-3, -2, -1, 1, 2, 3], [2, 3],
+        r"""  \draw[droiteK] (axis cs:-3.6,1) -- (axis cs:3.6,1);
+  \addplot[rep, domain=-3.55:-1, samples=3] {abs(x)};
+  \addplot[rep, domain=1:3.55, samples=3] {abs(x)};
+  \guidev{-1}{1} \guidev{1}{1}
+  \sol{-3.6}{-1} \sol{1}{3.6} \borneO{-1} \borneO{1}
+  \gyg{1}{1}
+  \node[etiq,text=otOrange!85!black,anchor=north east] at (axis cs:3.6,0.92) {$y=1$};""", etiquette=None),
+    # ---- exercice nouveau-2 (signe et variations)
+    "n171_encadre_va": va(-3.6, 3.0, -0.6, 3.7, 6.2, 4.2, [-3, -2, -1, 1, 2], [1, 2, 3],
+        r"""  \addplot[rep, domain=-3:2, samples at={-3,0,2}] {abs(x)};
+  \draw[guide] (axis cs:-3,3) -- (axis cs:-0.5,3);
+  \draw[otGreen,line width=3pt,line cap=butt,opacity=0.9] (axis cs:0,0) -- (axis cs:0,3);
+  \pnt[otGreenDark]{-3}{3} \pnt[otGreenDark]{2}{2} \pnt[otGreenDark]{0}{0}
+  \node[note,text=otGreenDark,anchor=west] at (axis cs:0.15,2.45) {$0 \le \lvert x \rvert \le 3$};""", dom=(-3.55, 2.95), etiquette=None),
+    "n171_signe_affine": r"""
+\begin{tikzpicture}
+\begin{axis}[""" + AX + r""", width=6.4cm, height=5.6cm, xmin=-1.4, xmax=4.4, ymin=-6.6, ymax=10.6,
+  xtick={-1,1,2,3,4}, ytick={-6,-3,3,6,9}]
+  \addplot[otGreenDark, line width=1.8pt, domain=-1.3:2] {-3*x+6};
+  \addplot[otOrange!90!black, line width=1.8pt, domain=2:4.1] {-3*x+6};
+  \pnt[otNavy]{2}{0}
+  \gxb{-1}{-1} \gxb{1}{1} \gxb{3}{3} \gxb{4}{4}
+  \node[grad,anchor=south west] at ([xshift=2pt,yshift=3pt]axis cs:2,0) {$2$};
+  \gyg{3}{3} \gyg{6}{6} \gyg{9}{9} \gyd{-3}{-3} \gyd{-6}{-6}
+  \node[etiq,text=otGreenDark,anchor=west] at (axis cs:-0.35,8.6) {$f(x) > 0$ pour $x < 2$};
+  \node[etiq,text=otOrange!85!black,anchor=north east] at (axis cs:4.35,-4.6) {$f(x) < 0$ pour $x > 2$};
+\end{axis}
+\end{tikzpicture}""",
+    # ---- exercice nouveau-3 (QCM)
+    "n171_qcm_courbes": quatre_courbes([r"$\mathcal{C}_1$", r"$\mathcal{C}_2$", r"$\mathcal{C}_3$", r"$\mathcal{C}_4$"]),
+    "n171_qcm_courbes_corr": quatre_courbes([r"$\mathcal{C}_1$ : $y=x^2$", r"$\mathcal{C}_2$ : $y=\lvert x \rvert$",
+                                             r"$\mathcal{C}_3$ : droite", r"$\mathcal{C}_4$ : $y=\dfrac{1}{x}$"]),
+    "n171_qcm_carre": r"""
+\begin{tikzpicture}
+\begin{axis}[""" + AX + r""", width=5.4cm, height=6.4cm, xmin=-5.8, xmax=1.4, ymin=-2.5, ymax=27.5,
+  xtick={-5,-4,-3,-2,-1,1}, ytick={5,10,15,20,25}]
+  \addplot[courbe, domain=-5.2:1.3] {x^2};
+  \addplot[rep, domain=-5:-2] {x^2};
+  \draw[guide] (axis cs:-5,25) -- (axis cs:0,25);
+  \draw[guide] (axis cs:-2,4) -- (axis cs:0,4);
+  \draw[guide] (axis cs:-5,0) -- (axis cs:-5,25);
+  \draw[guide] (axis cs:-2,0) -- (axis cs:-2,4);
+  \sol{-5}{-2} \borneO{-5} \borneO{-2}
+  \draw[otGreen,line width=3pt,line cap=butt,opacity=0.9] (axis cs:0,4) -- (axis cs:0,25);
+  \gxb{-4}{-4} \gxb{-3}{-3} \gxb{-1}{-1} \gxb{1}{1}
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:-5,0) {$-5$};
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:-2,0) {$-2$};
+  \node[grad,text=otGreenDark,anchor=west] at ([xshift=3.5pt]axis cs:0,4) {$4$};
+  \node[grad,text=otGreenDark,anchor=west] at ([xshift=3.5pt]axis cs:0,25) {$25$};
+  \node[etiq,text=otNavy,anchor=west] at (axis cs:-1.9,13) {$y=x^2$};
+\end{axis}
+\end{tikzpicture}""",
+    # ---- exercice nouveau-4 (DS)
+    "n171_ds_enonce": r"""
+\begin{tikzpicture}
+\begin{axis}[""" + AX + r""", width=7.2cm, height=6.6cm, xmin=-3.4, xmax=3.5, ymin=-3.4, ymax=4.5,
+  xtick={-3,-2,-1,1,2,3}, ytick={-3,-2,-1,1,2,3,4}]
+  \addplot[courbe, domain=-2.1:2.1] {x^2};
+  \addplot[otOrange!90!black, line width=1.35pt, domain=-3.35:3.35, samples=3] {abs(x)};
+  \addplot[otRed!75!black, line width=1.2pt, domain=0.235:3.4] {1/x};
+  \addplot[otRed!75!black, line width=1.2pt, domain=-3.4:-0.295] {1/x};
+  \gxb{1}{1} \gxb{2}{2} \gxb{3}{3} \gxh{-1}{-1} \gxh{-2}{-2} \gxh{-3}{-3}
+  \gyg{1}{1} \gyg{2}{2} \gyg{3}{3} \gyg{4}{4} \gyd{-1}{-1} \gyd{-2}{-2} \gyd{-3}{-3}
+  \node[etiq,text=otNavy,anchor=east] at (axis cs:-2.12,4.1) {$\mathcal{C}_f$};
+  \node[etiq,text=otOrange!85!black,anchor=north east] at (axis cs:-2.4,2.2) {$\mathcal{C}_g$};
+  \node[etiq,text=otRed!75!black,anchor=south west] at (axis cs:2.55,0.4) {$\mathcal{C}_h$};
+\end{axis}
+\end{tikzpicture}""",
+    "n171_ds_fg": r"""
+\begin{tikzpicture}
+\begin{axis}[""" + AX + r""", name=P, width=6.6cm, height=5.2cm, xmin=-2.6, xmax=2.7, ymin=-0.6, ymax=4.5,
+  xtick={-2,-1,1,2}, ytick={1,2,3,4}]
+  \addplot[courbe, domain=-2.1:2.1] {x^2};
+  \addplot[otOrange!90!black, line width=1.35pt, domain=-2.55:2.55, samples=3] {abs(x)};
+  \guidev{-1}{1} \guidev{1}{1}
+  \sol{-1}{1} \borneF{-1} \borneF{1}
+  \pnt[otGreenDark]{-1}{1} \pnt[otGreenDark]{1}{1} \pnt[otGreenDark]{0}{0}
+  \gxb{-2}{-2} \gxb{2}{2}
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:-1,0) {$-1$};
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:1,0) {$1$};
+  \gyg{2}{2} \gyg{3}{3} \gyg{4}{4}
+  \node[etiq,text=otNavy,anchor=east] at (axis cs:-2.12,4.1) {$\mathcal{C}_f$};
+  \node[etiq,text=otOrange!85!black,anchor=north west] at (axis cs:2.2,2.1) {$\mathcal{C}_g$};
+\end{axis}
+\node[note,text=otGreenDark,anchor=north] at ([yshift=-15pt]P.south) {sur $[-1\,;1]$, $\mathcal{C}_f$ est sous $\mathcal{C}_g$};
+\end{tikzpicture}""",
+    "n171_ds_hg": r"""
+\begin{tikzpicture}
+\begin{axis}[""" + AX + r""", width=6.6cm, height=5.6cm, xmin=-3.4, xmax=3.5, ymin=-3.4, ymax=3.6,
+  xtick={-3,-2,-1,1,2,3}, ytick={-3,-2,-1,1,2,3}]
+  \addplot[otOrange!90!black, line width=1.35pt, domain=-3.35:3.35, samples=3] {abs(x)};
+  \addplot[otRed!75!black, line width=1.2pt, domain=0.29:3.4] {1/x};
+  \addplot[otRed!75!black, line width=1.2pt, domain=-3.4:-0.29] {1/x};
+  \guidev{1}{1}
+  \pnt[otGreenDark]{1}{1}
+  \gxb{2}{2} \gxb{3}{3} \gxh{-1}{-1} \gxh{-2}{-2} \gxh{-3}{-3}
+  \node[grad,text=otGreenDark,anchor=north] at ([yshift=-3.5pt]axis cs:1,0) {$1$};
+  \gyd{-1}{-1} \gyd{-2}{-2} \gyd{-3}{-3}
+  \node[etiq,text=otOrange!85!black,anchor=south] at (axis cs:-2.75,2.95) {$\mathcal{C}_g$};
+  \node[etiq,text=otRed!75!black,anchor=south west] at (axis cs:2.55,0.4) {$\mathcal{C}_h$};
+  \node[note,anchor=south east] at (axis cs:0.9,1.15) {$(1\,;1)$};
+  \node[note,anchor=west] at (axis cs:0.6,-1.6) {pour $x < 0$ : $h(x) < 0 < g(x)$};
+\end{axis}
+\end{tikzpicture}""",
+})

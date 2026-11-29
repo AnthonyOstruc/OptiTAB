@@ -56,6 +56,7 @@
       <div class="config-roles" role="group" aria-label="Type de compte">
         <button type="button" :class="['config-role', { active: selectedRole === 'student' }]" :aria-pressed="selectedRole === 'student'" @click="selectRole('student')">Élève</button>
         <button type="button" :class="['config-role', { active: selectedRole === 'parent' }]" :aria-pressed="selectedRole === 'parent'" @click="selectRole('parent')">Parent</button>
+        <button v-if="userStore.isTeacher" type="button" :class="['config-role', { active: selectedRole === 'teacher' }]" :aria-pressed="selectedRole === 'teacher'" @click="selectRole('teacher')">Professeur</button>
       </div>
     </section>
 

@@ -3,7 +3,8 @@ Titre: Manipuler les nombres réels
 <!-- optitab:1 -->
 ::: objectifs
 - Connaître les ensembles de nombres $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{D}$, $\mathbb{Q}$ et $\mathbb{R}$.
-- Lire et écrire un intervalle, passer d’une inégalité à un intervalle.
+- Reconnaître la nature d’un nombre (entier, décimal, rationnel, irrationnel).
+- Lire et écrire un intervalle, passer d’une inégalité ou d’une inéquation à un intervalle ; intersection et réunion.
 - Utiliser la valeur absolue comme une distance.
 - Encadrer et arrondir un nombre réel, avec un nombre de chiffres significatifs adapté.
 :::
@@ -32,11 +33,46 @@ $$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \m
 
 [IMAGE_1]
 
+::: methode Reconnaître la nature d’un nombre
+1. Simplifier d’abord : $\sqrt{49} = 7$ et $\dfrac{12}{4} = 3$ sont des entiers.
+2. On admet qu’une fraction **irréductible** $\dfrac{p}{q}$ est un nombre décimal si et seulement si son dénominateur $q$ n’a pas d’autre facteur premier que $2$ et $5$ : $\dfrac{7}{8} = 0{,}875$ est décimal car $8 = 2^3$ ; $\dfrac{2}{7}$ ne l’est pas.
+3. Une écriture décimale illimitée et **périodique** est celle d’un rationnel ; une écriture décimale illimitée **non périodique**, comme celles de $\sqrt{2}$ ou de $\pi$, est celle d’un irrationnel.
+:::
+
+::: exemple
+- $\dfrac{3}{12} = \dfrac{1}{4} = 0{,}25$ est décimal.
+- $\dfrac{5}{6} = 0{,}8333\ldots$ est rationnel mais pas décimal : $6 = 2 \times 3$ contient le facteur $3$.
+- $\sqrt{8} = 2\sqrt{2}$ est irrationnel : s’il était rationnel, $\sqrt{2} = \dfrac{\sqrt{8}}{2}$ le serait aussi.
+- $\sqrt{\dfrac{9}{4}} = \dfrac{3}{2} = 1{,}5$ est décimal.
+:::
+
+::: remarque Valeur exacte, valeur approchée
+La calculatrice affiche $1{,}414\,213\,562$ pour $\sqrt{2}$ : c’est une **valeur approchée**, car l’écran n’affiche qu’un nombre fini de chiffres. La **valeur exacte** est $\sqrt{2}$, que l’on garde dans les calculs aussi longtemps que possible.
+:::
+
+::: remarque Écriture décimale périodique (approfondissement)
+Une écriture décimale périodique s’écrit sous forme de fraction. Pour $x = 0{,}1818\ldots$, le bloc qui se répète a $2$ chiffres : on calcule $100x - x$. Comme $100x = 18{,}1818\ldots$, on obtient $99x = 18$, donc $x = \dfrac{18}{99} = \dfrac{2}{11}$.
+:::
+
 ### La droite des réels
 
 À chaque point d’une droite graduée correspond un unique réel, son **abscisse**, et réciproquement : tout réel est l’abscisse d’un unique point.
 
 [IMAGE_2]
+
+::: methode Placer $\sqrt{2}$ sur une droite graduée
+On construit un carré de côté $1$ sur l’unité de la droite. D’après le théorème de Pythagore, sa diagonale mesure $\sqrt{1^2 + 1^2} = \sqrt{2}$. On reporte cette longueur au compas à partir de $0$ : le point obtenu a pour abscisse exacte $\sqrt{2}$, situé entre $1{,}41$ et $1{,}42$.
+:::
+
+::: methode Comparer deux nombres réels
+- On étudie le signe de la différence : $a \le b \iff b - a \ge 0$.
+- Pour deux nombres **positifs**, on peut comparer leurs carrés : comme $3{,}2^2 = 10{,}24 \gt 10$, on a $\sqrt{10} \lt 3{,}2$.
+- Avec des fractions, on réduit au même dénominateur : $\dfrac{5}{7} = \dfrac{15}{21}$ et $\dfrac{2}{3} = \dfrac{14}{21}$, donc $\dfrac{5}{7} \gt \dfrac{2}{3}$.
+:::
+
+::: attention
+On ne compare pas des carrés de nombres de signes contraires : $-3 \lt 2$ et pourtant $(-3)^2 = 9 \gt 4 = 2^2$.
+:::
 
 ### Deux démonstrations au programme
 
@@ -90,6 +126,29 @@ L’ensemble de tous les réels s’écrit $\mathbb{R} = {]{-\infty}\,;+\infty[}
 L’**intersection** $I \cap J$ est l’ensemble des réels qui appartiennent à la fois à $I$ **et** à $J$. Par exemple, $[-1\,;4] \cap {]2\,;6[} = {]2\,;4]}$.
 :::
 
+::: methode Représenter un intervalle
+On colorie la partie de la droite graduée comprise entre les bornes, puis on dessine les crochets aux extrémités, tournés comme dans l’écriture de l’intervalle : vers la partie coloriée si la borne est incluse, vers l’extérieur si elle est exclue. Du côté de $+\infty$ ou de $-\infty$, la partie coloriée continue jusqu’au bout de la droite.
+:::
+
+::: definition Réunion
+La **réunion** $I \cup J$ est l’ensemble des réels qui appartiennent à $I$ **ou** à $J$ (ou aux deux). Par exemple, $[-1\,;4] \cup {]2\,;6[} = {[-1\,;6[}$, tandis que $[0\,;1] \cup [3\,;5]$ ne se simplifie pas : les deux intervalles n’ont aucun point commun.
+:::
+
+::: methode Traduire une inéquation par un intervalle
+On résout l’inéquation, puis on écrit l’ensemble des solutions sous forme d’intervalle :
+- $3x + 2 \le 11 \iff 3x \le 9 \iff x \le 3$, soit $x \in {]{-\infty}\,;3]}$ ;
+- $-2x + 5 \lt 1 \iff -2x \lt -4 \iff x \gt 2$ (on divise par $-2 \lt 0$ : le sens change), soit $x \in {]2\,;+\infty[}$.
+:::
+
+::: methode Deux conditions à la fois
+Les réels qui vérifient **deux** inéquations forment l’**intersection** des deux ensembles de solutions. Par exemple, $x \le 3$ et $x \gt -1$ donnent $x \in {]{-1}\,;3]}$. On s’aide d’une droite graduée, en représentant chaque ensemble sur une ligne.
+:::
+
+::: attention
+- « et » correspond à l’intersection (les deux conditions) ; « ou » correspond à la réunion (au moins une condition).
+- Si deux intervalles n’ont aucun point commun, leur intersection est vide : on la note $\varnothing$.
+:::
+
 ## III. Valeur absolue et distance
 
 ::: definition Valeur absolue, distance
@@ -120,6 +179,22 @@ $$|x - 3| \le 2 \iff 1 \le x \le 5 \iff x \in [1\,;5]$$
 - En général $|a + b| \neq |a| + |b|$ : $|3 + (-5)| = 2$ alors que $|3| + \lvert -5\rvert = 8$.
 :::
 
+::: methode Résoudre $|x - a| = r$, $|x - a| \le r$ et $|x - a| \ge r$
+Soit $r \gt 0$. On traduit en distance entre $x$ et $a$ :
+- $|x - a| = r \iff x = a - r$ ou $x = a + r$ ;
+- $|x - a| \le r \iff x \in [a - r\,;a + r]$ ;
+- $|x - a| \ge r \iff x \in {]{-\infty}\,;a - r]} \cup {[a + r\,;+\infty[}$.
+:::
+
+::: exemple
+- $|x + 1| = 4$ : $|x + 1| = |x - (-1)|$ est la distance de $x$ à $-1$, donc $x = -5$ ou $x = 3$.
+- $|x - 2| \gt 3$ : ce sont les réels à distance strictement supérieure à $3$ de $2$, soit $x \in {]{-\infty}\,;-1[} \cup {]5\,;+\infty[}$.
+:::
+
+::: methode Centre et rayon d’un intervalle
+Pour $[a\,;b]$, le centre est le milieu $\dfrac{a + b}{2}$ et le rayon est la demi-longueur $\dfrac{b - a}{2}$. Ainsi $[-2\,;6]$ a pour centre $2$ et pour rayon $4$ : $x \in [-2\,;6] \iff |x - 2| \le 4$.
+:::
+
 ## IV. Encadrer et arrondir
 
 ::: definition Encadrement
@@ -147,6 +222,28 @@ Ainsi $\pi \approx 3{,}142$ au millième (la décimale suivante, $5$, fait monte
 Exemple : un rectangle de $23{,}4$ m sur $15{,}7$ m a pour aire $367{,}38$ m² à la calculatrice ; on annonce $367$ m² (trois chiffres significatifs).
 :::
 
+::: definition Troncature et arrondi
+- La **troncature** à $10^{-n}$ garde les $n$ premières décimales sans rien changer : la troncature de $\pi$ au centième est $3{,}14$.
+- L’**arrondi** à $10^{-n}$ est le nombre à $n$ décimales le plus proche : l’arrondi de $\dfrac{2}{3} = 0{,}666\ldots$ au centième est $0{,}67$, alors que sa troncature est $0{,}66$.
+:::
+
+::: exemple Encadrement par troncature
+Si $a$ est la troncature à $10^{-n}$ d’un réel positif $x$, alors $a \le x \lt a + 10^{-n}$. Pour $\dfrac{2}{3}$ au centième : $0{,}66 \le \dfrac{2}{3} \lt 0{,}67$.
+:::
+
+::: exemple Arrondir dans un problème
+Une voiture parcourt $157$ km en $1$ h $50$ min, soit $\dfrac{11}{6}$ h. Sa vitesse moyenne est $157 \div \dfrac{11}{6} = \dfrac{942}{11} \approx 85{,}636$ km/h. Les données ont trois chiffres significatifs : on annonce $85{,}6$ km/h.
+:::
+
+::: exemple Décimales ou chiffres significatifs
+$0{,}004\,503$ arrondi au millième vaut $0{,}005$ ; arrondi à deux chiffres significatifs, il vaut $0{,}004\,5$. On choisit selon la précision voulue.
+:::
+
+::: attention
+- On arrondit **à la fin** du calcul : arrondir des résultats intermédiaires fait s’accumuler les erreurs.
+- La situation peut imposer le sens de l’arrondi : pour acheter du grillage vendu au mètre, on arrondit au mètre **supérieur**.
+:::
+
 ::: remarque Algorithme de balayage
 Pour encadrer $\sqrt{2}$, on part de $a = 1$ et on avance d’un pas $h = 10^{-n}$ tant que $(a + h)^2 \le 2$.
 
@@ -160,9 +257,30 @@ def encadrement(n):
 ```
 :::
 
+## V. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « $\dfrac{1}{3} \approx 0{,}333$, donc $\dfrac{1}{3}$ est décimal » : **faux** ; son écriture décimale est illimitée, $0{,}333$ n’en est qu’une valeur approchée.
+- « Tout nombre décimal est rationnel » : **vrai**, $\dfrac{k}{10^n}$ est un quotient d’entiers.
+- « $-5 \in [-6\,;-5[$ » : **faux**, le crochet ouvert exclut $-5$.
+- « $|a - b| = |b - a|$ » : **vrai**, c’est la distance entre $a$ et $b$.
+- « $|-x| = x$ pour tout réel $x$ » : **faux** pour $x \lt 0$ ; par exemple, $|-(-2)| = 2$ et non $-2$.
+- « $2{,}347$ arrondi au dixième vaut $2{,}4$ » : **faux**, c’est $2{,}3$, car la décimale suivante, $4$, ne fait pas monter.
+- « $0{,}010$ a deux chiffres significatifs » : **vrai**, le $1$ et le zéro final ; les zéros du début ne comptent pas.
+:::
+
+::: methode Choisir l’écriture adaptée
+- Pour comparer ou calculer exactement : fractions et racines carrées ($\dfrac{1}{3}$, $\sqrt{2}$).
+- Pour communiquer un résultat de mesure : valeur arrondie avec un nombre de chiffres significatifs adapté.
+- Pour décrire un ensemble de réels : intervalle, réunion d’intervalles, ou inégalité avec une valeur absolue.
+:::
+
 ::: retenir
 - $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$ ; $\dfrac{1}{3}$ n’est pas décimal et $\sqrt{2}$ est irrationnel.
-- $x \in [a\,;b] \iff a \le x \le b$ ; un crochet ouvert exclut la borne.
-- $|b - a|$ est la distance entre $a$ et $b$.
-- $|x - a| \le r \iff x \in [a - r\,;a + r]$.
+- Une fraction irréductible est décimale si et seulement si son dénominateur n’a que $2$ et $5$ comme facteurs premiers.
+- $x \in [a\,;b] \iff a \le x \le b$ ; un crochet ouvert exclut la borne ; « et » : intersection, « ou » : réunion.
+- $|b - a|$ est la distance entre $a$ et $b$ ; $|x - a| \le r \iff x \in [a - r\,;a + r]$.
+- Encadrement d’amplitude $10^{-n}$, troncature, arrondi ; chiffres significatifs adaptés aux données.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

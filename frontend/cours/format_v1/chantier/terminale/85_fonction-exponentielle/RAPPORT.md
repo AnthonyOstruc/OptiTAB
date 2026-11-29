@@ -72,3 +72,18 @@ Erreurs et défauts corrigés dans les exercices :
 - `verifier_notion.py --navigateur` : OK, 0 problème (29 nouvelles figures, 0 image en ligne conservée, 8 anciennes images non appelées → supprimées à l'import).
 - `controle_apercu.mjs` avec captures : 82 vues sur 82 sans défaut (téléphone et ordinateur) ; il est resté bloqué à la fermeture de Chrome (défaut connu) après la dernière capture : seul mon processus a été arrêté et son verrou libéré. Captures regardées : cours (partie croissances comparées), 1218 (étapes).
 - **Formules au téléphone** (mesure dans Chrome à 390 px, script de travail hors du dépôt) : 1218 Q1, chaîne de l'ensemble de définition qui défilait → redécoupée ; 1218 Q3, point isolé en début de ligne après une formule → formule centrée. Résultat : 0 formule qui défile.
+
+## Reprise des schémas — 17/11 17 h 23
+1 schéma au cours (partie III) : la cloche e^(−x²), croissante puis décroissante, maximum 1, asymptote y = 0. Exercice 1208 (calcul algébrique) : pas de schéma utile
+
+## Audit des types du bac — 25/11
+Consignes : 10 exercices suffisent (13 déjà en ligne, gardés), tous complets niveau Terminale ; schémas là où ils aident.
+
+- Titre aligné sur le programme : « Fonction exponentielle : rappels et compléments » (adresse des pages gratuites figée, commit 69d983fb).
+- 1216 (équations, doublon de 1212 et 1211) réécrit en « Type bac » : f(x) = (x + 2)e^(−x) ; lecture graphique de f(0) et f'(0) avec la tangente (figure d’énoncé), limites, f', f'', convexité et point d’inflexion, position par rapport à la tangente, deux solutions de f(x) = 1 (TVI). 3 figures au corrigé.
+- 1218 (liste d’équations) passe de « Problème » à « Entraînement ».
+- 1208 : schéma ajouté (courbes de e^x et e^(−x), e^(−x) = 1/e^x).
+- 47 « Erreur fréquente » + encadrés titrés : une par question ; « À retenir » ajouté à 8 exercices ; 5 blocs « point » devenus « étape ».
+- Images renumérotées (1212, 1218, 1211) ; 6 formules trop larges coupées.
+- Cours : parties VI (lecture graphique de f, f', f'', figure), VII (changement de variable X = e^x, équation et inéquation), VIII (seuil avec ln et en Python), IX (vrai/faux classiques, famille f_k). Fiche complétée.
+- Contrôles : `verif_85.py` (dont l’ancien `verif_fonction_exponentielle.py`) : TOUT EST JUSTE ; pédagogie conforme.

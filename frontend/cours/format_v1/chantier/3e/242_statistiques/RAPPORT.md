@@ -60,3 +60,9 @@ Sauvegarde avant travaux : `sauvegardes/242F_exercices_avant_finition.txt`. Aucu
 - Les captures de `captures/` datent de 16 h 37 : les derniers ajustements (hauteur des lignes du tableau 2323, étiquettes du circulaire 2336, méthodes de 2330) sont postérieurs, vérifiés sur les PNG et par le contrôle navigateur de 16 h 42.
 
 **Pour l'orchestrateur** : la notion est déjà en ligne ; ré-importer 242 pour publier la finition (nouvelle position d'image 2 dans 2332 déclarée dans `correspondance.json` ; figures modifiées : ex2323_enonce, ex2323_corrige, ex2324_corrige, ex2332_corrige (nouvelle), ex2334_corrige, ex2336_enonce, ex2336_corrige, ex2337_corrige, cours_circulaire). Le ré-export préalable (fait par `publier_lot.ps1`) est nécessaire : `source_en_ligne/` date d'avant le premier import.
+
+## Reprise des schémas — 17/11 14 h 52
+1 schéma au cours (partie I) : tableau des effectifs cumulés avec les ajouts successifs (+3, +6, +5, +4)
+
+## Passe finale — 18/11 09 h 59
+3 erreurs fréquentes reformulées (2321, 2323, 2326 : calculs justes présentés comme « faux ») ; 163 calculs refaits, tous justes ; schémas conformes

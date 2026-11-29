@@ -1,0 +1,607 @@
+=== Problème - Classer des rayonnements avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un élève écrit une fonction qui indique le domaine d’une radiation à partir de sa longueur d’onde dans le vide, en nanomètres. Il la teste sur trois radiations repérées sur l’axe ci-dessous.
+
+[IMAGE_1]
+
+```python
+def domaine(l):
+    if l < 400:
+        return "UV"
+    if l <= 800:
+        return "visible"
+    return "IR"
+
+for l in [365, 589, 940]:
+    print(l, domaine(l))
+```
+
+1. Que renvoie la fonction pour $l = 589$ ? Détailler le parcours des tests.
+2. Qu’affiche le programme ?
+3. Que renvoie la fonction pour $l = 400$ et pour $l = 800$ ? Est-ce cohérent avec le cours ?
+4. On ajoute la raie rouge de l’hydrogène, $656$ nm, à la liste. Quelle ligne supplémentaire s’affiche ?
+5. Écrire une ligne qui affiche la longueur d’onde $589$ nm convertie en mètres.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le cas $589$ nm
+
+::: methode
+Une fonction renvoie la valeur du premier `return` atteint ; on suit les tests dans l’ordre.
+:::
+
+::: etape Premier test
+$589 < 400$ est faux : on ne renvoie pas `"UV"`.
+:::
+
+::: etape Deuxième test
+$589 \leq 800$ est vrai : la fonction renvoie `"visible"` et s’arrête.
+:::
+
+::: resultat
+`domaine(589)` renvoie `"visible"`.
+:::
+
+::: attention Erreur fréquente
+Penser que la fonction continue après un `return` et renvoie aussi `"IR"` : le premier `return` termine la fonction.
+:::
+
+## Question 2 : L’affichage
+
+::: methode
+On applique la fonction à chaque valeur de la liste, dans l’ordre.
+:::
+
+::: etape Les trois cas
+$365 < 400$ : `"UV"` ; $589$ : `"visible"` ; $940 > 800$ : `"IR"`.
+:::
+
+::: etape Le format
+`print(l, domaine(l))` affiche la longueur d’onde, une espace, puis le domaine.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le programme affiche `365 UV`, `589 visible` et `940 IR`.
+:::
+
+::: attention Erreur fréquente
+Écrire les guillemets dans l’affichage : `print` affiche le contenu de la chaîne, sans guillemets.
+:::
+
+## Question 3 : Les cas limites
+
+::: methode
+On teste les inégalités avec les valeurs exactes des bornes.
+:::
+
+::: etape $l = 400$
+$400 < 400$ est faux ; $400 \leq 800$ est vrai : `"visible"`.
+:::
+
+::: etape $l = 800$
+$800 < 400$ est faux ; $800 \leq 800$ est vrai : `"visible"`.
+:::
+
+::: resultat
+Les deux bornes sont classées dans le visible, ce qui correspond au domaine de $400$ à $800$ nm du cours.
+:::
+
+::: attention Erreur fréquente
+Confondre `<` et `<=` : avec `l < 800`, la valeur $800$ serait classée dans l’infrarouge.
+:::
+
+## Question 4 : La raie de l’hydrogène
+
+::: methode
+On applique la fonction à $656$.
+:::
+
+::: etape Les tests
+$656 < 400$ est faux ; $656 \leq 800$ est vrai.
+:::
+
+::: etape La ligne affichée
+La boucle affiche `656 visible`.
+:::
+
+::: resultat
+Une ligne supplémentaire : `656 visible` (raie rouge de l’hydrogène).
+:::
+
+::: attention Erreur fréquente
+Penser qu’il faut modifier la fonction : seule la liste change, la fonction s’applique à toute valeur.
+:::
+
+## Question 5 : Conversion en mètres
+
+::: methode
+$1$ nm $= 10^{-9}$ m : on multiplie par `1e-9`.
+:::
+
+::: etape La ligne
+`print(589 * 1e-9)`.
+:::
+
+::: etape Le résultat attendu
+$589 \times 10^{-9}$ m $= 5{,}89 \times 10^{-7}$ m ; Python l’écrit en notation scientifique : `5.89e-07`.
+:::
+
+::: resultat
+`print(589 * 1e-9)` affiche `5.89e-07`, c’est-à-dire $5{,}89 \times 10^{-7}$ m.
+:::
+
+::: attention Erreur fréquente
+Écrire `589 * 10e-9` : `10e-9` vaut $10^{-8}$, ce qui donne un résultat dix fois trop grand.
+:::
+
+::: retenir
+- Une fonction renvoie la valeur du premier `return` atteint.
+- Visible : de $400$ à $800$ nm, bornes comprises dans ce programme.
+- En Python, $10^{-9}$ s’écrit `1e-9`.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `"visible"` ($589 \geq 400$ et $589 \leq 800$).
+2. `365 UV`, `589 visible`, `940 IR`.
+3. `"visible"` dans les deux cas : cohérent.
+4. `656 visible`.
+5. `print(589 * 1e-9)` affiche `5.89e-07`.
+
+===
+=== Problème - Les couleurs d’un feu d’artifice
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Les couleurs des feux d’artifice proviennent de sels métalliques chauffés : les atomes de métal vaporisés émettent leurs raies caractéristiques. On a enregistré la raie principale de trois feux A, B et C : $650$ nm, $524$ nm et $589$ nm.
+
+[IMAGE_1]
+
+| Élément | Raie principale (nm) | Couleur |
+|---|---|---|
+| sodium | $589$ | jaune-orangé |
+| strontium | $650$ | rouge |
+| baryum | $524$ | vert |
+| cuivre | $450$ | bleu |
+
+1. Quel type de spectre émettent ces feux ? Pourquoi ?
+2. Identifier l’élément utilisé dans chaque feu.
+3. Quelle couleur le public voit-il pour chaque feu ?
+4. Un feu blanc très lumineux contient de la poudre de magnésium, portée à plus de $3\,000$ K. Quel type de spectre émet-il ?
+5. Un artificier veut un feu bleu. Quel élément doit-il utiliser ? Exprimer la longueur d’onde de sa raie en mètres.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le type de spectre
+
+::: methode
+On relie la source (atomes d’un gaz excité) au type de spectre.
+:::
+
+::: etape La source
+Dans la flamme de l’explosion, les atomes de métal sont vaporisés et excités par la chaleur : ils forment un gaz peu dense.
+:::
+
+::: etape Le spectre
+Un gaz excité à basse pression émet un spectre de raies, caractéristique de l’élément.
+:::
+
+::: resultat
+Ces feux émettent des spectres de raies, caractéristiques des métaux utilisés.
+:::
+
+::: attention Erreur fréquente
+Penser que la couleur vient d’une peinture ou d’un colorant : elle vient de la lumière émise par les atomes eux-mêmes.
+:::
+
+## Question 2 : Identifier les éléments
+
+::: methode
+On compare la longueur d’onde de chaque raie à celles du tableau.
+:::
+
+::: etape Feu A et feu B
+$650$ nm : strontium. $524$ nm : baryum.
+:::
+
+::: etape Feu C
+$589$ nm : sodium.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Feu A : strontium ; feu B : baryum ; feu C : sodium.
+:::
+
+::: attention Erreur fréquente
+Attribuer le feu C au strontium parce que $589$ nm est « proche du rouge » : il faut une coïncidence exacte avec une raie du tableau.
+:::
+
+## Question 3 : Les couleurs vues
+
+::: methode
+La couleur perçue est celle de la radiation dominante.
+:::
+
+::: etape A et B
+Feu A ($650$ nm) : rouge ; feu B ($524$ nm) : vert.
+:::
+
+::: etape C
+Feu C ($589$ nm) : jaune-orangé.
+:::
+
+::: resultat
+Le public voit un feu rouge (A), un feu vert (B) et un feu jaune-orangé (C).
+:::
+
+::: attention Erreur fréquente
+Confondre la couleur de la raie et celle du sel en poudre : un sel de strontium est blanc, sa flamme est rouge.
+:::
+
+## Question 4 : Le feu blanc
+
+::: methode
+Corps chaud et dense : spectre continu, d’autant plus riche en bleu que la température est élevée.
+:::
+
+::: etape La source
+Les grains de magnésium sont des particules solides très chaudes, pas un gaz peu dense.
+:::
+
+::: etape Le spectre
+À plus de $3\,000$ K, ils émettent un spectre continu qui couvre tout le visible : la lumière paraît blanche et éblouissante.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le feu blanc émet un spectre continu d’origine thermique.
+:::
+
+::: attention Erreur fréquente
+Penser que le blanc est la raie d’un élément : aucune raie seule n’est blanche, le blanc est un mélange de toutes les couleurs.
+:::
+
+## Question 5 : Le feu bleu
+
+::: methode
+On cherche dans le tableau l’élément dont la raie est bleue, puis on convertit.
+:::
+
+::: etape L’élément
+Le cuivre, de raie principale $450$ nm (bleu).
+:::
+
+::: etape Conversion
+$450$ nm $= 450 \times 10^{-9}$ m $= 4{,}50 \times 10^{-7}$ m.
+:::
+
+::: resultat
+Il faut utiliser du cuivre ; sa raie a une longueur d’onde de $4{,}50 \times 10^{-7}$ m.
+:::
+
+::: attention Erreur fréquente
+Écrire $4{,}50 \times 10^{-9}$ m : $450$ vaut $4{,}50 \times 10^{2}$, l’exposant devient $-7$.
+:::
+
+::: retenir
+- Atomes d’un gaz excité : spectre de raies, couleur caractéristique de l’élément.
+- Solide très chaud : spectre continu.
+- Identifier un élément : coïncidence exacte des longueurs d’onde.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Spectres de raies (atomes vaporisés et excités).
+2. A : strontium ; B : baryum ; C : sodium.
+3. Rouge, vert, jaune-orangé.
+4. Spectre continu d’origine thermique.
+5. Le cuivre ; $4{,}50 \times 10^{-7}$ m.
+
+===
+=== Type examen - Mesurer la distance Terre-Lune au laser
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Depuis 1969, des réflecteurs déposés sur la Lune renvoient la lumière vers son point de départ. Un observatoire envoie vers eux de brèves impulsions d’un laser vert de longueur d’onde $532$ nm et mesure la durée de l’aller et retour : $\Delta t = 2{,}56$ s.
+
+[IMAGE_1]
+
+Donnée : $c = 3{,}00 \times 10^{8}$ m/s.
+
+1. Dans quel domaine se situe la radiation du laser ? Quelle est sa couleur ? La lumière du laser est-elle monochromatique ?
+2. Quelle propriété de la propagation de la lumière permet de viser un réflecteur de la taille d’une valise à cette distance ?
+3. Calculer la distance entre l’observatoire et le réflecteur.
+4. L’horloge mesure la durée à $1{,}0 \times 10^{-10}$ s près. À quelle précision la distance est-elle connue ?
+5. Un ordre est envoyé par radio (même vitesse que la lumière) à un robot sur Mars, à $2{,}25 \times 10^{11}$ m. Au bout de combien de temps le robot le reçoit-il ? Peut-on le piloter en direct ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La radiation du laser
+
+::: methode
+On situe $532$ nm dans les domaines de longueurs d’onde et on utilise la nature d’un laser.
+:::
+
+::: etape Le domaine
+$400 < 532 < 800$ : la radiation est visible, dans le vert.
+:::
+
+::: etape Monochromatique
+Un laser émet une seule radiation : sa lumière est monochromatique.
+:::
+
+::: resultat
+Radiation visible, verte, et lumière monochromatique.
+:::
+
+::: attention Erreur fréquente
+Penser que le laser émet du blanc parce qu’il est très lumineux : un laser donne une seule couleur.
+:::
+
+## Question 2 : Viser loin
+
+::: methode
+On utilise la propagation rectiligne dans un milieu transparent et homogène.
+:::
+
+::: etape En ligne droite
+Dans le vide (et presque dans l’air), la lumière se propage en ligne droite : le faisceau garde sa direction.
+:::
+
+::: etape Un faisceau étroit
+Le faisceau d’un laser s’élargit très peu : il peut être dirigé précisément vers un point de la Lune.
+:::
+
+::: resultat
+La propagation rectiligne de la lumière, avec un faisceau laser très étroit, permet de viser le réflecteur.
+:::
+
+::: attention Erreur fréquente
+Penser que la lumière suit la courbure de la Terre ou « tombe » : elle va en ligne droite.
+:::
+
+## Question 3 : La distance
+
+::: methode
+Aller et retour : $d = \dfrac{c \times \Delta t}{2}$.
+:::
+
+::: etape Distance aller et retour
+$c \times \Delta t = 3{,}00 \times 10^{8} \times 2{,}56 = 7{,}68 \times 10^{8}$ m.
+:::
+
+::: etape Distance cherchée
+$$d = \dfrac{7{,}68 \times 10^{8}}{2} = 3{,}84 \times 10^{8} \text{ m}$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le réflecteur est à environ $3{,}84 \times 10^{8}$ m, soit $384\,000$ km.
+:::
+
+::: attention Erreur fréquente
+Oublier de diviser par $2$ : la durée mesurée correspond à l’aller et au retour.
+:::
+
+## Question 4 : La précision
+
+::: methode
+Une incertitude sur la durée $\delta t$ donne une incertitude $\dfrac{c \times \delta t}{2}$ sur la distance.
+:::
+
+::: etape Calcul
+$\dfrac{3{,}00 \times 10^{8} \times 1{,}0 \times 10^{-10}}{2} = 1{,}5 \times 10^{-2}$ m.
+:::
+
+::: etape Interprétation
+On connaît la distance Terre-Lune au centimètre et demi près, sur près de $400\,000$ km.
+:::
+
+::: resultat
+La distance est connue à environ $1{,}5$ cm près.
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $\dfrac{1}{2}$ : l’erreur de durée porte sur l’aller et retour.
+:::
+
+## Question 5 : Le robot sur Mars
+
+::: methode
+$\Delta t = \dfrac{d}{c}$ pour un aller simple.
+:::
+
+::: etape Calcul
+$$\Delta t = \dfrac{2{,}25 \times 10^{11}}{3{,}00 \times 10^{8}} = 750 \text{ s}$$
+:::
+
+::: etape Conversion
+$750$ s $= 12$ min $30$ s ; il faut autant pour recevoir la réponse.
+:::
+
+::: resultat
+L’ordre arrive après $12$ min $30$ s : avec $25$ min d’attente entre un ordre et sa vérification, le robot ne peut pas être piloté en direct ; il doit être en partie autonome.
+:::
+
+::: attention Erreur fréquente
+Diviser par $2$ comme pour un écho : ici l’ordre ne fait qu’un aller.
+:::
+
+::: retenir
+- Laser : lumière monochromatique, faisceau rectiligne et étroit.
+- Aller et retour : $d = \dfrac{c \times \Delta t}{2}$ ; aller simple : $d = c \times \Delta t$.
+- La lumière met des minutes pour atteindre les planètes voisines.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Visible, vert, monochromatique.
+2. Propagation rectiligne, faisceau étroit.
+3. $3{,}84 \times 10^{8}$ m.
+4. Environ $1{,}5$ cm.
+5. $750$ s $= 12$ min $30$ s : pas de pilotage direct.
+
+===
+=== Type examen - La nébuleuse d’Orion
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** La nébuleuse d’Orion est un immense nuage de gaz très peu dense, chauffé par de jeunes étoiles. Elle se trouve à $1\,344$ années-lumière. On compare le spectre de sa lumière à celui de l’hydrogène.
+
+[IMAGE_1]
+
+Lectures : raies de la nébuleuse à $410$, $434$, $486$, $501$ et $656$ nm ; la raie à $656$ nm est de loin la plus intense. Données : $1$ al $= 9{,}46 \times 10^{15}$ m.
+
+1. Quel est le type de ce spectre ? Est-ce cohérent avec la description de la nébuleuse ?
+2. Montrer que la nébuleuse contient de l’hydrogène. Quelle raie n’est pas due à l’hydrogène ?
+3. Les photographies montrent une nébuleuse rose-rouge. Expliquer.
+4. Exprimer la distance de la nébuleuse en mètres.
+5. Que voit-on quand on observe la nébuleuse aujourd’hui ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le type de spectre
+
+::: methode
+On reconnaît l’aspect du spectre, puis on le relie à la nature de la source.
+:::
+
+::: etape Observation
+Le spectre est formé de quelques raies fines sur un fond noir : c’est un spectre de raies d’émission.
+:::
+
+::: etape Cohérence
+La nébuleuse est un gaz très peu dense, excité par le rayonnement des étoiles : c’est exactement le type de source qui émet un spectre de raies.
+:::
+
+::: resultat
+Spectre de raies d’émission, cohérent avec un gaz peu dense et excité.
+:::
+
+::: attention Erreur fréquente
+Attendre un spectre continu parce que la nébuleuse est « chaude » : un gaz peu dense donne des raies, seul un corps dense donne un spectre continu.
+:::
+
+## Question 2 : L’hydrogène
+
+::: methode
+On cherche si toutes les raies de l’hydrogène se retrouvent dans le spectre de la nébuleuse.
+:::
+
+::: etape Comparaison
+Les quatre raies de l’hydrogène ($410$, $434$, $486$, $656$ nm) sont présentes dans le spectre de la nébuleuse.
+:::
+
+::: etape La raie restante
+La raie à $501$ nm n’appartient pas à l’hydrogène : elle révèle un autre élément (l’oxygène, très ionisé).
+:::
+
+[IMAGE_2]
+
+::: resultat
+La nébuleuse contient de l’hydrogène ; la raie à $501$ nm est due à un autre élément, l’oxygène.
+:::
+
+::: attention Erreur fréquente
+Conclure que la nébuleuse ne contient que de l’hydrogène : une raie inexpliquée signale toujours un autre élément.
+:::
+
+## Question 3 : La couleur rose-rouge
+
+::: methode
+La couleur dominante est celle de la raie la plus intense.
+:::
+
+::: etape La raie dominante
+La raie à $656$ nm, rouge, est de loin la plus intense.
+:::
+
+::: etape Le mélange
+Ajoutée aux raies bleues et violettes plus faibles, elle donne une teinte rose-rouge.
+:::
+
+::: resultat
+La raie rouge de l’hydrogène à $656$ nm domine : la nébuleuse paraît rose-rouge.
+:::
+
+::: attention Erreur fréquente
+Penser que la nébuleuse est rouge parce qu’elle est froide : la couleur vient ici des raies du gaz, pas d’un spectre de corps chaud.
+:::
+
+## Question 4 : La distance en mètres
+
+::: methode
+Distance = nombre d’années-lumière × valeur d’une année-lumière en mètres.
+:::
+
+::: etape Calcul
+$d = 1\,344 \times 9{,}46 \times 10^{15}$ m.
+:::
+
+::: etape Écriture scientifique
+$d \approx 1{,}27 \times 10^{19}$ m.
+:::
+
+::: resultat
+La nébuleuse est à environ $1{,}27 \times 10^{19}$ m.
+:::
+
+::: attention Erreur fréquente
+Mal gérer l’écriture scientifique : $1\,344 = 1{,}344 \times 10^{3}$, donc on obtient d’abord $12{,}7 \times 10^{18}$ m, qu’il faut réécrire $1{,}27 \times 10^{19}$ m.
+:::
+
+## Question 5 : Voir dans le passé
+
+::: methode
+La lumière met autant d’années que la distance en années-lumière.
+:::
+
+::: etape Durée du voyage
+La lumière a voyagé $1\,344$ ans avant de nous parvenir.
+:::
+
+::: etape Ce que l’on voit
+On voit la nébuleuse telle qu’elle était il y a $1\,344$ ans, au VIIe siècle.
+:::
+
+[IMAGE_3]
+
+::: resultat
+On observe la nébuleuse dans l’état où elle était il y a $1\,344$ ans.
+:::
+
+::: attention Erreur fréquente
+Croire que la nébuleuse a forcément disparu : $1\,344$ ans est très court à l’échelle des astres ; on la voit simplement telle qu’elle était.
+:::
+
+::: retenir
+- Gaz peu dense excité : spectre de raies.
+- Toutes les raies d’un élément présentes : l’élément est présent ; une raie de plus : un autre élément.
+- Observer un astre à $n$ al, c’est le voir tel qu’il était il y a $n$ ans.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Spectre de raies d’émission, cohérent.
+2. Les quatre raies de l’hydrogène sont présentes ; $501$ nm : oxygène.
+3. La raie rouge à $656$ nm domine.
+4. Environ $1{,}27 \times 10^{19}$ m.
+5. On la voit telle qu’elle était il y a $1\,344$ ans.
+
+===

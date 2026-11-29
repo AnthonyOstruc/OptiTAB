@@ -327,3 +327,22 @@ FIGURES.update({
 \end{axis}
 \end{tikzpicture}""",
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def racine_somme_triangle():
+    u = .62
+    L = [r"\begin{tikzpicture}[line cap=round]",
+         r"\fill[otSky] (0,0) -- (%s,0) -- (0,%s) -- cycle;" % (f(4 * u), f(3 * u)),
+         r"\draw[otOrange!85!black,line width=1.6pt] (0,%s) -- (0,0) -- (%s,0);" % (f(3 * u), f(4 * u)),
+         r"\draw[otGreenDark,line width=1.6pt] (0,%s) -- (%s,0);" % (f(3 * u), f(4 * u)),
+         r"\draw[otNavy,line width=.6pt] (.22,0) -- (.22,.22) -- (0,.22);",
+         r"\node[anchor=east,text=otOrange!85!black] at (-.1,%s) {$\sqrt{9} = 3$};" % f(1.5 * u),
+         r"\node[anchor=north,text=otOrange!85!black] at (%s,-.1) {$\sqrt{16} = 4$};" % f(2 * u),
+         r"\node[anchor=south west,text=otGreenDark] at (%s,%s) {$\sqrt{9 + 16} = 5$};" % (f(2 * u + .05), f(1.5 * u + .05)),
+         r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {par les deux côtés : $3 + 4 = 7$\\[3pt]tout droit : $5$\\[3pt]$\sqrt{a + b} < \sqrt{a} + \sqrt{b}$};" % (f(4 * u + 1.6), f(1.5 * u)),
+         r"\end{tikzpicture}"]
+    return "\n".join(L)
+
+
+FIGURES["cours_racine_somme"] = racine_somme_triangle()

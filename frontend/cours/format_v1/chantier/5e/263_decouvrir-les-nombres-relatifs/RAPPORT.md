@@ -72,3 +72,9 @@ Mathématiques : 176 contrôles du contenu conservé et 179 contrôles de révis
 Rendu : vérificateur courant avec navigateur ; audit de 65 vues à 390 px et à 1 280 px. Journaux : `validation_revision.log`, `captures_revision.log`, `resultats_controles.json`.
 
 Aucun import, aucune écriture en base, aucune modification des sources en ligne.
+
+## Reprise des schémas — 17/11 10 h 44
+Reprise des schémas question par question : 1 schéma ajouté (2751 Q1, droites graduées en dixièmes : −4,7 à gauche de −4,3 et −1,5 à gauche de −1,05). Le cours avait un schéma par partie ; les autres questions visuelles avaient le leur. Contrôles : notion OK, aperçu OK, verif 113/113 ; pédagogie sous les seuils (cours 8 334 car., corrigé moyen 2 568), comme avant. Mis en ligne (sauvegarde avant_import_20261117-104438.json).
+
+## Passe finale — 18/11 07 h 55
+62 calculs refaits, aucun résultat faux ; 3 inégalités fausses réécrites en mots (cours et fiche « −9 > −2 », 2765 « −2,4 < x < −2,6 ») ; 8 erreurs fréquentes rangées, 1 ajoutée (2748) ; 5 figures de repère : étiquettes décollées des points (écart trop faible), R décollé de l'axe

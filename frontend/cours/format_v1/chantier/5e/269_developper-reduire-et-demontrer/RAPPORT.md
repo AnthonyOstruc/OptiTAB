@@ -80,3 +80,9 @@ Relecture visuelle : cours mobile entier, fiche et quatre nouveaux exercices (3,
 Outil : copie locale du contrôle courant, audits conservés, attente de fermeture Chrome bornée à deux secondes pour contourner le nettoyage temporaire Windows déjà identifié. Aucun outil commun ni moteur frontend modifié.
 
 Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intactes. Aucun import ni accès en base. Programme de 5e rentrée 2026, BO du 5 mars 2026 vérifié par la coordination ; prolongements identifiés.
+
+## Reprise des schémas — 17/11 12 h 19
+3 schémas : au cours, arbres de calcul (4x + 2 somme, 4(x + 2) produit) ; corrigés 2880 Q3 (oubli de Sami : 5 × 3 = 15) et 2874 Q4 (2(x + 3) = 2x + 6 en aires)
+
+## Passe finale — 18/11 08 h 09
+200 calculs refaits, aucun faux ; 3 erreurs fréquentes ajoutées (2873, 2893 Q6, 2887 Q6), 3 rangées sous leur question ; titres « À retenir » redondants retirés ; verif mis à jour ; schémas vérifiés, aucun à refaire

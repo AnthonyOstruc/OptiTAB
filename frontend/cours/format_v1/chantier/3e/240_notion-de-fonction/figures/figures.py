@@ -200,3 +200,24 @@ FIGURES["promenade_corrige"] = fig(P92, B92 + r"""
   \fill[otGreenDark] (axis cs:21,300) circle (2.1pt);
   \node[note,text=otGreenDark,anchor=south] at (axis cs:13,305) {$d = 300$};
 """)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# h(x) = x^2 : 9 a deux antécédents, 0 un seul, -4 aucun
+FIGURES["cours_antecedents_carre"] = fig(
+    r"width=7.2cm, height=7cm, xmin=-4.4, xmax=4.4, ymin=-5.2, ymax=11.5, "
+    r"xtick={-4,-3,-2,-1,1,2,3,4}, xticklabels={}, ytick={-4,-2,2,4,6,8,9,10}, yticklabels={$-4$,$-2$,$2$,$4$,$6$,,$9$,}",
+    r"""
+  \addplot[courbe, domain=-3.35:3.35, samples=80] {x^2};
+  \node[etiq,text=otNavy,anchor=west] at (axis cs:3.3,6.8) {$y = x^2$};
+  \draw[niveau] (axis cs:-4.3,9) -- (axis cs:4.3,9);
+  \lirex{-3}{9} \lirex{3}{9}
+  \pnt[otGreenDark]{-3}{9} \pnt[otGreenDark]{3}{9}
+  \node[note,text=otGreenDark,anchor=south west] at (axis cs:-4.3,9.2) {deux antécédents};
+  \pnt[otGreenDark]{0}{0}
+  \draw[otGreenDark,line width=0.5pt] (axis cs:0.5,-1.25) -- (axis cs:0.06,-0.06);
+  \node[note,text=otGreenDark,anchor=north west] at (axis cs:0.45,-1.2) {$0$ : un seul};
+  \draw[otOrange!85!black,line width=0.8pt,dash pattern=on 4pt off 2.5pt] (axis cs:-4.3,-4) -- (axis cs:4.3,-4);
+  \node[note,text=otOrange!85!black,anchor=south] at (axis cs:0,-3.85) {$-4$ : aucun point, aucun antécédent};
+""")
+XLAB["cours_antecedents_carre"] = [(-4, "c", "-4"), (-3, "c", "-3"), (-2, "c", "-2"), (-1, "c", "-1"), (1, "c", "1"), (2, "c", "2"), (3, "c", "3"), (4, "c", "4")]

@@ -1,0 +1,2039 @@
+=== Approfondissement - Fonctions à valeurs complexes : dérivées successives, intégrales et spirale logarithmique
+Id: 5630
+Difficulté: hard
+Image: v1_n461_ex5630_1_n9_spirale.png,v1_n461_ex5630_2_n9_spirale_corrige.png
+
+Énoncé: <!-- optitab:1 -->
+1. Soit $f : x \mapsto \mathrm{e}^x\cos x$, et $\varphi : x \mapsto \mathrm{e}^{(1 + \mathrm{i})x}$, de sorte que $f = \operatorname{Re}\varphi$.
+   - a) Montrer que $f$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$ et que, pour tout $n \in \mathbb{N}$ et tout réel $x$ : $f^{(n)}(x) = 2^{n/2}\,\mathrm{e}^x\cos\left(x + \dfrac{n\pi}{4}\right)$.
+   - b) Calculer $f^{(4)}$, et en déduire que $f$ est solution de l’équation $y^{(4)} + 4y = 0$.
+2. Calculer, en une seule fois, les intégrales
+$$I = \int_0^{\pi} \mathrm{e}^{-x}\cos(2x)\,\mathrm{d}x$$
+$$J = \int_0^{\pi} \mathrm{e}^{-x}\sin(2x)\,\mathrm{d}x$$
+3. **Une spirale.** Soit $a \gt 0$. Un point mobile $M$ a pour affixe, à l’instant $t \in \mathbb{R}$, le complexe $z(t) = \mathrm{e}^{(a + \mathrm{i})t}$. La figure ci-dessous montre sa trajectoire pour $a = 0{,}2$.
+   - a) Calculer le module et un argument de $z(t)$. Décrire le mouvement.
+   - b) Montrer que $z'(t) = (a + \mathrm{i})\,z(t)$. En déduire que l’angle orienté entre le vecteur $\overrightarrow{OM}$ et le vecteur vitesse est constant, et le calculer à l’aide de la fonction $\operatorname{Arctan}$.
+   - c) On admet que la distance parcourue par $M$ entre les instants $0$ et $T \gt 0$ vaut $\displaystyle\int_0^T |z'(t)|\,\mathrm{d}t$. Calculer la distance parcourue pendant le premier tour, de $t = 0$ à $t = 2\pi$, puis en donner une valeur approchée pour $a = 0{,}2$.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les dérivées successives de $\mathrm{e}^x\cos x$
+
+::: methode
+Dériver $\mathrm{e}^x\cos x$ à la main fait apparaître des sinus et des cosinus qui s’enchevêtrent. Avec l’exponentielle complexe, chaque dérivation revient à multiplier par $1 + \mathrm{i}$ ; on prend la partie réelle à la fin, car $(\operatorname{Re}\varphi)' = \operatorname{Re}(\varphi')$.
+:::
+
+::: etape a) Les dérivées de $\varphi$
+D’après le cours, $\left(\mathrm{e}^{\lambda x}\right)' = \lambda\,\mathrm{e}^{\lambda x}$ pour $\lambda \in \mathbb{C}$. Par récurrence, $\varphi$ est dérivable autant de fois qu’on le veut, et $\varphi^{(n)}(x) = (1 + \mathrm{i})^n\,\mathrm{e}^{(1 + \mathrm{i})x}$ pour tout $n \in \mathbb{N}$.
+:::
+
+::: etape a) Passage à la partie réelle
+Comme $(\operatorname{Re}\varphi)' = \operatorname{Re}(\varphi')$, une récurrence immédiate montre que $f$ est dérivable autant de fois qu’on le veut, avec $f^{(n)} = \operatorname{Re}\left(\varphi^{(n)}\right)$ ; chaque $f^{(n)}$ est continue, puisqu’elle est dérivable : $f$ est de classe $\mathcal{C}^\infty$. Or $1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\pi/4}$, donc $(1 + \mathrm{i})^n = 2^{n/2}\,\mathrm{e}^{\mathrm{i}n\pi/4}$ et
+$$\varphi^{(n)}(x) = 2^{n/2}\,\mathrm{e}^{x}\,\mathrm{e}^{\mathrm{i}\left(x + \frac{n\pi}{4}\right)}$$
+Sa partie réelle est $2^{n/2}\,\mathrm{e}^x\cos\left(x + \frac{n\pi}{4}\right)$.
+:::
+
+::: etape b) La dérivée quatrième
+Avec $n = 4$ : $f^{(4)}(x) = 4\,\mathrm{e}^x\cos(x + \pi)$, c’est-à-dire $-4\,\mathrm{e}^x\cos x = -4f(x)$. Donc $f^{(4)} + 4f = 0$.
+:::
+
+::: resultat
+$$f^{(n)}(x) = 2^{n/2}\,\mathrm{e}^x\cos\left(x + \frac{n\pi}{4}\right)$$
+et $f^{(4)} = -4f$ : $f$ est solution de $y^{(4)} + 4y = 0$.
+:::
+
+::: retenir
+Contrôle pour $n = 1$ : $f'(x) = \mathrm{e}^x(\cos x - \sin x)$ et $\sqrt{2}\cos\left(x + \frac{\pi}{4}\right) = \cos x - \sin x$. La forme trigonométrique de $1 + \mathrm{i}$ fait tout le travail.
+:::
+
+## Question 2 : Deux intégrales en une
+
+::: methode
+$I$ et $J$ sont les parties réelle et imaginaire d’une même intégrale, celle de $x \mapsto \mathrm{e}^{(-1 + 2\mathrm{i})x}$, dont on connaît une primitive. On intègre une fonction complexe en intégrant ses parties réelle et imaginaire : on a donc $I + \mathrm{i}J = \displaystyle\int_0^{\pi} \mathrm{e}^{(-1 + 2\mathrm{i})x}\,\mathrm{d}x$.
+:::
+
+::: etape Le calcul de l’intégrale complexe
+Comme $\mathrm{e}^{2\mathrm{i}\pi} = 1$ :
+$$
+\begin{aligned}
+I + \mathrm{i}J &= \left[\frac{\mathrm{e}^{(-1 + 2\mathrm{i})x}}{-1 + 2\mathrm{i}}\right]_0^{\pi} \\
+&= \frac{\mathrm{e}^{-\pi} - 1}{-1 + 2\mathrm{i}}
+\end{aligned}
+$$
+:::
+
+::: etape La forme algébrique
+$\dfrac{1}{-1 + 2\mathrm{i}} = \dfrac{-1 - 2\mathrm{i}}{(-1)^2 + 2^2} = -\dfrac{1 + 2\mathrm{i}}{5}$, donc
+$$I + \mathrm{i}J = \frac{\left(1 - \mathrm{e}^{-\pi}\right)(1 + 2\mathrm{i})}{5}$$
+:::
+
+::: resultat
+$$I = \frac{1 - \mathrm{e}^{-\pi}}{5} \approx 0{,}191$$
+$$J = \frac{2\left(1 - \mathrm{e}^{-\pi}\right)}{5} \approx 0{,}383$$
+:::
+
+::: retenir
+Par deux intégrations par parties, on obtiendrait $I$ et $J$ séparément, avec bien plus de calculs et de risques d’erreur de signe. L’exponentielle complexe donne les deux d’un coup.
+:::
+
+## Question 3 : La spirale logarithmique
+
+::: methode
+Sous forme exponentielle, $z(t) = \mathrm{e}^{at}\,\mathrm{e}^{\mathrm{i}t}$ : on lit directement module et argument. La dérivée de $\mathrm{e}^{\lambda t}$ étant $\lambda\,\mathrm{e}^{\lambda t}$, le rapport $\frac{z'(t)}{z(t)}$ est constant, et son argument est l’angle cherché.
+:::
+
+::: etape a) Module et argument
+$z(t) = \mathrm{e}^{at}\,\mathrm{e}^{\mathrm{i}t}$, avec $\mathrm{e}^{at} \gt 0$ : $|z(t)| = \mathrm{e}^{at}$ et $t$ est un argument de $z(t)$. Le point $M$ tourne autour de $O$ dans le sens direct, à raison d’un tour tous les $2\pi$, tandis que sa distance à $O$ est multipliée par $\mathrm{e}^{2\pi a}$ à chaque tour : il s’éloigne de $O$ en spirale.
+:::
+
+::: etape b) La vitesse
+$z'(t) = (a + \mathrm{i})\,\mathrm{e}^{(a + \mathrm{i})t} = (a + \mathrm{i})\,z(t)$. Comme $z(t) \ne 0$, l’angle orienté du vecteur $\overrightarrow{OM}$, d’affixe $z(t)$, au vecteur vitesse, d’affixe $z'(t)$, a pour mesure un argument de $\frac{z'(t)}{z(t)} = a + \mathrm{i}$ : il ne dépend pas de $t$.
+:::
+
+::: etape b) La mesure de l’angle
+$a + \mathrm{i}$ a une partie réelle $a \gt 0$ et une partie imaginaire $1 \gt 0$ : un argument $\theta$ appartient à $\left]0\,;\frac{\pi}{2}\right[$, avec $\tan\theta = \frac{1}{a}$. Donc $\theta = \operatorname{Arctan}\frac{1}{a} = \frac{\pi}{2} - \operatorname{Arctan} a$ (cours, car $a \gt 0$).
+:::
+
+[IMAGE_2]
+
+::: etape c) La longueur du premier tour
+$|z'(t)| = |a + \mathrm{i}|\,|z(t)| = \sqrt{1 + a^2}\,\mathrm{e}^{at}$, donc
+$$
+\begin{aligned}
+L &= \sqrt{1 + a^2}\int_0^{2\pi} \mathrm{e}^{at}\,\mathrm{d}t \\
+&= \sqrt{1 + a^2}\,\frac{\mathrm{e}^{2\pi a} - 1}{a}
+\end{aligned}
+$$
+Pour $a = 0{,}2$ : $L = \sqrt{1{,}04} \times \dfrac{\mathrm{e}^{0{,}4\pi} - 1}{0{,}2} \approx 12{,}8$.
+:::
+
+::: resultat
+- $|z(t)| = \mathrm{e}^{at}$, et $t$ est un argument de $z(t)$ ;
+- l’angle entre $\overrightarrow{OM}$ et la vitesse vaut constamment $\theta = \operatorname{Arctan}\dfrac{1}{a} = \dfrac{\pi}{2} - \operatorname{Arctan} a$, soit environ $78{,}7^\circ$ pour $a = 0{,}2$ ;
+- le premier tour mesure $\sqrt{1 + a^2}\,\dfrac{\mathrm{e}^{2\pi a} - 1}{a}$, environ $12{,}8$ pour $a = 0{,}2$.
+:::
+
+::: retenir
+La spirale logarithmique coupe tous les rayons issus de $O$ sous le même angle : c’est la « spirale équiangle » de la coquille du nautile. Pour $a \to 0$, l’angle tend vers $\frac{\pi}{2}$ : on retrouve le cercle, où la vitesse est perpendiculaire au rayon.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\varphi^{(n)} = (1 + \mathrm{i})^n\varphi$ et $1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\pi/4}$, d’où $f^{(n)}(x) = 2^{n/2}\,\mathrm{e}^x\cos\left(x + \frac{n\pi}{4}\right)$ ; b) $f^{(4)} = -4f$.
+2. $I + \mathrm{i}J = \frac{(1 - \mathrm{e}^{-\pi})(1 + 2\mathrm{i})}{5}$ : $I = \frac{1 - \mathrm{e}^{-\pi}}{5}$, $J = \frac{2(1 - \mathrm{e}^{-\pi})}{5}$.
+3. a) $|z(t)| = \mathrm{e}^{at}$, argument $t$ ; b) $\frac{z'}{z} = a + \mathrm{i}$, angle $\operatorname{Arctan}\frac{1}{a}$ ; c) $L = \sqrt{1 + a^2}\,\frac{\mathrm{e}^{2\pi a} - 1}{a} \approx 12{,}8$ pour $a = 0{,}2$.
+
+===
+
+=== Approfondissement - Second ordre : seconds membres polynomial et exponentiels, superposition, solutions bornées
+Id: 5631
+Difficulté: hard
+Image: v1_n461_ex5631_1_n10_bornees.png
+
+Énoncé: <!-- optitab:1 -->
+Pour une fonction $f$ continue sur $\mathbb{R}$, on considère l’équation différentielle
+$$(E_f) \quad y'' - y' - 2y = f(x)$$
+1. Résoudre l’équation homogène $(H)$ associée.
+2. Déterminer les solutions de $(E_f)$ lorsque $f(x) = 4x^2$.
+3. On prend $f = \operatorname{ch}$.
+   - a) Déterminer une solution particulière de $y'' - y' - 2y = \mathrm{e}^x$, puis une solution particulière de $y'' - y' - 2y = \mathrm{e}^{-x}$.
+   - b) En déduire toutes les solutions de $(E_{\operatorname{ch}})$.
+   - c) Déterminer la solution de $(E_{\operatorname{ch}})$ telle que $y(0) = 0$ et $y'(0) = 0$.
+4. On prend $f(x) = \mathrm{e}^{-x}$. Déterminer les solutions de $(E_f)$ qui sont bornées sur $\left[0\,;+\infty\right[$, puis celle d’entre elles qui s’annule en $0$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L’équation homogène
+
+::: methode
+On résout l’équation caractéristique ; ses racines donnent la forme des solutions.
+:::
+
+::: etape L’équation caractéristique
+$r^2 - r - 2 = 0$ a pour discriminant $9$, et pour racines $2$ et $-1$ : $r^2 - r - 2 = (r - 2)(r + 1)$.
+:::
+
+::: resultat
+Les solutions de $(H)$ sont les fonctions $x \mapsto \lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x}$, avec $(\lambda, \mu) \in \mathbb{R}^2$.
+:::
+
+## Question 2 : Un second membre polynomial
+
+::: methode
+Le coefficient de $y$ vaut $-2 \ne 0$ : on cherche une solution polynomiale de même degré que le second membre, et l’on identifie les coefficients.
+:::
+
+::: etape L’identification
+On cherche $y_p(x) = \alpha x^2 + \beta x + \gamma$. Alors $y_p'(x) = 2\alpha x + \beta$ et $y_p'' = 2\alpha$, donc
+$$
+\begin{aligned}
+&y_p'' - y_p' - 2y_p \\
+&= -2\alpha x^2 - (2\alpha + 2\beta)\,x \\
+&\quad + (2\alpha - \beta - 2\gamma)
+\end{aligned}
+$$
+Ce polynôme vaut $4x^2$ si et seulement si $-2\alpha = 4$, $2\alpha + 2\beta = 0$ et $2\alpha - \beta - 2\gamma = 0$, c’est-à-dire $\alpha = -2$, $\beta = 2$ et $\gamma = -3$.
+:::
+
+::: etape Vérification
+Pour $y_p(x) = -2x^2 + 2x - 3$ :
+$$
+\begin{aligned}
+&y_p'' - y_p' - 2y_p \\
+&= -4 - (-4x + 2) \\
+&\quad - 2\left(-2x^2 + 2x - 3\right) \\
+&= 4x^2
+\end{aligned}
+$$
+:::
+
+::: resultat
+Les solutions sont les fonctions $x \mapsto -2x^2 + 2x - 3 + \lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x}$, avec $(\lambda, \mu) \in \mathbb{R}^2$.
+:::
+
+## Question 3 : Le second membre $\operatorname{ch}$
+
+::: methode
+$\operatorname{ch} x = \frac{1}{2}\mathrm{e}^x + \frac{1}{2}\mathrm{e}^{-x}$ : on traite chaque exponentielle séparément, puis on additionne grâce au principe de superposition. Attention : $-1$ est racine de l’équation caractéristique, c’est un cas de résonance.
+:::
+
+::: etape a) Le second membre $\mathrm{e}^x$
+$1$ n’est pas racine de $P(r) = r^2 - r - 2$, car $P(1) = -2$ : on cherche $y_1 = \mu\,\mathrm{e}^x$, et l’on trouve $P(1)\,\mu\,\mathrm{e}^x = \mathrm{e}^x$, donc $\mu = -\frac{1}{2}$ et $y_1(x) = -\frac{1}{2}\mathrm{e}^x$.
+:::
+
+::: etape a) Le second membre $\mathrm{e}^{-x}$ : résonance
+$-1$ est racine simple de $P$ : on cherche $y_2 = \mu x\,\mathrm{e}^{-x}$. Alors $y_2' = \mu(1 - x)\,\mathrm{e}^{-x}$ et $y_2'' = \mu(x - 2)\,\mathrm{e}^{-x}$, donc
+$$
+\begin{aligned}
+&y_2'' - y_2' - 2y_2 \\
+&= \mu\,\mathrm{e}^{-x}\big((x - 2) - (1 - x) - 2x\big) \\
+&= -3\mu\,\mathrm{e}^{-x}
+\end{aligned}
+$$
+Il faut $-3\mu = 1$ : $\mu = -\frac{1}{3}$ et $y_2(x) = -\frac{x}{3}\,\mathrm{e}^{-x}$.
+:::
+
+::: etape b) Superposition
+Comme $\operatorname{ch} = \frac{1}{2}\mathrm{e}^x + \frac{1}{2}\mathrm{e}^{-x}$, la fonction $y_p = \frac{1}{2}y_1 + \frac{1}{2}y_2$ est une solution particulière de $(E_{\operatorname{ch}})$ :
+$$y_p(x) = -\frac{\mathrm{e}^x}{4} - \frac{x\,\mathrm{e}^{-x}}{6}$$
+Les solutions de $(E_{\operatorname{ch}})$ sont les fonctions
+$$x \mapsto \lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x} - \frac{\mathrm{e}^x}{4} - \frac{x\,\mathrm{e}^{-x}}{6}$$
+avec $(\lambda, \mu) \in \mathbb{R}^2$.
+:::
+
+::: etape c) Le problème de Cauchy
+En dérivant la solution générale :
+$$
+\begin{aligned}
+y'(x) &= 2\lambda\,\mathrm{e}^{2x} - \mu\,\mathrm{e}^{-x} \\
+&\quad - \frac{\mathrm{e}^x}{4} - \frac{(1 - x)\,\mathrm{e}^{-x}}{6}
+\end{aligned}
+$$
+Les conditions s’écrivent $y(0) = \lambda + \mu - \frac{1}{4} = 0$ et $y'(0) = 2\lambda - \mu - \frac{1}{4} - \frac{1}{6} = 0$, soit
+$$\lambda + \mu = \frac{1}{4}$$
+$$2\lambda - \mu = \frac{5}{12}$$
+En additionnant, $3\lambda = \frac{2}{3}$, donc $\lambda = \frac{2}{9}$, puis $\mu = \frac{1}{4} - \frac{2}{9} = \frac{1}{36}$.
+:::
+
+::: resultat
+$$y(x) = \frac{2}{9}\mathrm{e}^{2x} + \frac{1}{36}\mathrm{e}^{-x} - \frac{\mathrm{e}^x}{4} - \frac{x\,\mathrm{e}^{-x}}{6}$$
+:::
+
+::: attention
+Pour le second membre $\mathrm{e}^{-x}$, chercher $\mu\,\mathrm{e}^{-x}$ échoue : cette fonction est solution de $(H)$, donc $y'' - y' - 2y$ vaut $0$ pour elle, quel que soit $\mu$. Il faut multiplier par $x$.
+:::
+
+## Question 4 : Les solutions bornées
+
+::: methode
+Une condition « à l’infini » peut remplacer une condition initiale : parmi les termes de la solution générale, on repère celui qui n’est pas borné et l’on montre que son coefficient doit être nul.
+:::
+
+::: etape La solution générale
+D’après la question 3. a), $y_2(x) = -\frac{x}{3}\,\mathrm{e}^{-x}$ est une solution particulière : les solutions sont les fonctions
+$$y(x) = \lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x} - \frac{x}{3}\,\mathrm{e}^{-x}$$
+:::
+
+::: etape Si $\lambda = 0$, la solution est bornée
+Sur $\left[0\,;+\infty\right[$, $\left|\mu\,\mathrm{e}^{-x}\right| \le |\mu|$. De plus, l’inégalité $\mathrm{e}^t \ge 1 + t$, appliquée à $t = x - 1$, donne $\mathrm{e}^{x-1} \ge x$, soit $0 \le x\,\mathrm{e}^{-x} \le \frac{1}{\mathrm{e}}$. Donc $|y(x)| \le |\mu| + \frac{1}{3\mathrm{e}}$.
+:::
+
+::: etape Si $\lambda \ne 0$, la solution n’est pas bornée
+On met $\mathrm{e}^{2x}$ en facteur :
+$$y(x) = \mathrm{e}^{2x}\left(\lambda + \left(\mu - \frac{x}{3}\right)\mathrm{e}^{-3x}\right)$$
+Par croissances comparées, $\left(\mu - \frac{x}{3}\right)\mathrm{e}^{-3x} \to 0$ quand $x \to +\infty$ : la parenthèse tend vers $\lambda \ne 0$, et $|y(x)|$ tend vers $+\infty$.
+:::
+
+::: etape La solution qui s’annule en $0$
+Parmi les solutions bornées $y(x) = \mu\,\mathrm{e}^{-x} - \frac{x}{3}\,\mathrm{e}^{-x}$, la condition $y(0) = \mu = 0$ ne laisse que $y(x) = -\frac{x}{3}\,\mathrm{e}^{-x}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les solutions bornées sur $\left[0\,;+\infty\right[$ sont les fonctions $x \mapsto \left(\mu - \dfrac{x}{3}\right)\mathrm{e}^{-x}$, $\mu \in \mathbb{R}$ ; celle qui s’annule en $0$ est $x \mapsto -\dfrac{x}{3}\,\mathrm{e}^{-x}$.
+:::
+
+::: retenir
+Sur la figure, toutes les courbes partent de l’origine ; une seule reste bornée, celle pour laquelle le coefficient de $\mathrm{e}^{2x}$ est nul. Les autres s’en écartent très vite, vers $+\infty$ ou vers $-\infty$ selon le signe de $\lambda$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x}$.
+2. $y_p(x) = -2x^2 + 2x - 3$ ; solutions $-2x^2 + 2x - 3 + \lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x}$.
+3. a) $-\frac{1}{2}\mathrm{e}^x$ et $-\frac{x}{3}\mathrm{e}^{-x}$ (résonance) ; b) $\lambda\,\mathrm{e}^{2x} + \mu\,\mathrm{e}^{-x} - \frac{\mathrm{e}^x}{4} - \frac{x\,\mathrm{e}^{-x}}{6}$ ; c) $\lambda = \frac{2}{9}$, $\mu = \frac{1}{36}$.
+4. Solutions bornées : $\left(\mu - \frac{x}{3}\right)\mathrm{e}^{-x}$ ; celle qui s’annule en $0$ : $-\frac{x}{3}\,\mathrm{e}^{-x}$.
+
+===
+
+=== Découverte - Arcsin, Arccos, Arctan : valeurs, simplifications et une équation
+Id: 5624
+Difficulté: easy
+Image: v1_n461_ex5624_1_n3_dents.png,v1_n461_ex5624_2_n3_phi.png
+
+Énoncé: <!-- optitab:1 -->
+1. Calculer $\operatorname{Arcsin}\left(-\dfrac{\sqrt{3}}{2}\right)$, $\operatorname{Arccos}\left(-\dfrac{1}{2}\right)$ et $\operatorname{Arctan}\left(-\sqrt{3}\right)$, puis $\operatorname{Arcsin}\left(\sin\dfrac{7\pi}{6}\right)$, $\operatorname{Arccos}\left(\cos\left(-\dfrac{2\pi}{3}\right)\right)$ et $\operatorname{Arctan}\left(\tan\dfrac{3\pi}{4}\right)$.
+2. Soit $x$ un réel.
+   - a) Montrer que $\cos(\operatorname{Arctan} x) = \dfrac{1}{\sqrt{1 + x^2}}$ et $\sin(\operatorname{Arctan} x) = \dfrac{x}{\sqrt{1 + x^2}}$.
+   - b) Pour $x \in \left]-1\,;1\right[$, calculer $\tan(\operatorname{Arcsin} x)$, puis en déduire que $\operatorname{Arcsin} x = \operatorname{Arctan}\dfrac{x}{\sqrt{1 - x^2}}$.
+3. Soit $f : x \mapsto \operatorname{Arcsin}(\sin x)$.
+   - a) Justifier que $f$ est définie sur $\mathbb{R}$, $2\pi$-périodique et impaire.
+   - b) Simplifier $f(x)$ pour $x \in \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$, puis pour $x \in \left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]$.
+   - c) Tracer la courbe de $f$ sur $[-2\pi\,;2\pi]$.
+4. On veut résoudre l’équation $(E) : \operatorname{Arctan}(2x) + \operatorname{Arctan} x = \dfrac{\pi}{4}$.
+   - a) Montrer que $\varphi : x \mapsto \operatorname{Arctan}(2x) + \operatorname{Arctan} x$ est strictement croissante sur $\mathbb{R}$. En déduire que $(E)$ a au plus une solution, et qu’une solution est nécessairement strictement positive.
+   - b) En calculant la tangente des deux membres, montrer qu’une solution $x$ vérifie $2x^2 + 3x - 1 = 0$.
+   - c) Conclure. Que vaut $\varphi$ en l’autre racine de ce trinôme ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Valeurs et simplifications
+
+::: methode
+$\operatorname{Arcsin} y$ est l’unique réel de $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ dont le sinus vaut $y$ ; de même pour $\operatorname{Arccos}$, dans $[0\,;\pi]$, et pour $\operatorname{Arctan}$, dans $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$. On cherche donc l’angle **dans le bon intervalle**, grâce aux valeurs usuelles et aux angles associés.
+:::
+
+::: etape Valeurs directes
+- $\sin\left(-\frac{\pi}{3}\right) = -\frac{\sqrt{3}}{2}$ et $-\frac{\pi}{3} \in \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$, donc $\operatorname{Arcsin}\left(-\frac{\sqrt{3}}{2}\right) = -\frac{\pi}{3}$.
+- $\cos\frac{2\pi}{3} = -\frac{1}{2}$ et $\frac{2\pi}{3} \in [0\,;\pi]$, donc $\operatorname{Arccos}\left(-\frac{1}{2}\right) = \frac{2\pi}{3}$.
+- $\tan\left(-\frac{\pi}{3}\right) = -\sqrt{3}$ et $-\frac{\pi}{3} \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, donc $\operatorname{Arctan}\left(-\sqrt{3}\right) = -\frac{\pi}{3}$.
+:::
+
+::: etape Composées
+- $\sin\frac{7\pi}{6} = \sin\left(\pi + \frac{\pi}{6}\right) = -\frac{1}{2}$, donc $\operatorname{Arcsin}\left(\sin\frac{7\pi}{6}\right)$ vaut $\operatorname{Arcsin}\left(-\frac{1}{2}\right) = -\frac{\pi}{6}$.
+- $\cos\left(-\frac{2\pi}{3}\right) = \cos\frac{2\pi}{3}$ et $\frac{2\pi}{3} \in [0\,;\pi]$, donc $\operatorname{Arccos}\left(\cos\left(-\frac{2\pi}{3}\right)\right) = \frac{2\pi}{3}$.
+- $\tan$ est $\pi$-périodique : $\tan\frac{3\pi}{4} = \tan\left(-\frac{\pi}{4}\right)$, et $-\frac{\pi}{4} \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$, donc $\operatorname{Arctan}\left(\tan\frac{3\pi}{4}\right) = -\frac{\pi}{4}$.
+:::
+
+::: resultat
+Dans l’ordre : $-\dfrac{\pi}{3}$, $\dfrac{2\pi}{3}$, $-\dfrac{\pi}{3}$, puis $-\dfrac{\pi}{6}$, $\dfrac{2\pi}{3}$ et $-\dfrac{\pi}{4}$.
+:::
+
+::: attention
+$\operatorname{Arcsin}\left(\sin\frac{7\pi}{6}\right) \ne \frac{7\pi}{6}$, car $\frac{7\pi}{6} \notin \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$. On vérifie toujours que le résultat appartient à l’intervalle d’arrivée.
+:::
+
+## Question 2 : Composer une fonction trigonométrique et une réciproque
+
+::: methode
+On pose $t = \operatorname{Arctan} x$ (ou $t = \operatorname{Arcsin} x$) : on connaît $\tan t$ (ou $\sin t$) et l’intervalle où se trouve $t$, donc le signe de $\cos t$. Les relations $1 + \tan^2 t = \frac{1}{\cos^2 t}$ et $\cos^2 t + \sin^2 t = 1$ font le reste.
+:::
+
+::: etape a) Cosinus et sinus de $\operatorname{Arctan} x$
+Soit $t = \operatorname{Arctan} x \in \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ : on a $\tan t = x$ et $\cos t \gt 0$. La relation $1 + \tan^2 t = \frac{1}{\cos^2 t}$ donne $\cos^2 t = \frac{1}{1 + x^2}$ ; comme $\cos t \gt 0$, $\cos t = \frac{1}{\sqrt{1 + x^2}}$. Enfin $\sin t = \tan t \times \cos t = \frac{x}{\sqrt{1 + x^2}}$.
+:::
+
+::: etape b) Tangente de $\operatorname{Arcsin} x$
+Pour $x \in \left]-1\,;1\right[$, le réel $t = \operatorname{Arcsin} x$ appartient à $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ (les bornes $\pm\frac{\pi}{2}$ ne sont atteintes qu’en $\pm 1$), et $\cos t = \sqrt{1 - x^2} \gt 0$ d’après le cours. Donc
+$$\tan(\operatorname{Arcsin} x) = \frac{x}{\sqrt{1 - x^2}}$$
+:::
+
+::: etape b) Conclusion
+Le réel $\operatorname{Arcsin} x$ appartient à $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ et sa tangente vaut $\frac{x}{\sqrt{1 - x^2}}$. Or $\operatorname{Arctan}\frac{x}{\sqrt{1 - x^2}}$ est l’**unique** réel de cet intervalle qui a cette tangente. Ces deux réels sont donc égaux.
+:::
+
+::: resultat
+$$\cos(\operatorname{Arctan} x) = \frac{1}{\sqrt{1 + x^2}}$$
+$$\sin(\operatorname{Arctan} x) = \frac{x}{\sqrt{1 + x^2}}$$
+et, pour $x \in \left]-1\,;1\right[$, $\operatorname{Arcsin} x = \operatorname{Arctan}\dfrac{x}{\sqrt{1 - x^2}}$.
+:::
+
+::: retenir
+Pour montrer que deux angles sont égaux, il suffit qu’ils appartiennent à un même intervalle où une fonction trigonométrique est injective (ici $\tan$ sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$) et qu’ils y aient la même image.
+:::
+
+## Question 3 : La fonction $x \mapsto \operatorname{Arcsin}(\sin x)$
+
+::: methode
+On réduit l’étude grâce aux symétries ; puis, sur chaque intervalle, on cherche le réel de $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ qui a le même sinus que $x$.
+:::
+
+::: etape a) Domaine, période, parité
+Pour tout réel $x$, $\sin x \in [-1\,;1]$, où $\operatorname{Arcsin}$ est définie : $f$ est définie sur $\mathbb{R}$. Comme $\sin(x + 2\pi) = \sin x$, on a $f(x + 2\pi) = f(x)$. Enfin $\sin(-x) = -\sin x$ et $\operatorname{Arcsin}$ est impaire, donc $f(-x) = -f(x)$.
+:::
+
+::: etape b) Les deux formules
+- Pour $x \in \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ : $f(x) = x$, d’après le cours.
+- Pour $x \in \left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]$ : le réel $\pi - x$ appartient à $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ et $\sin(\pi - x) = \sin x$, donc $f(x) = \operatorname{Arcsin}\big(\sin(\pi - x)\big)$, c’est-à-dire $f(x) = \pi - x$.
+:::
+
+::: etape c) Le tracé
+L’intervalle $\left[-\frac{\pi}{2}\,;\frac{3\pi}{2}\right]$ a pour longueur $2\pi$, une période : sur cet intervalle, la courbe est formée du segment qui joint $\left(-\frac{\pi}{2}, -\frac{\pi}{2}\right)$ à $\left(\frac{\pi}{2}, \frac{\pi}{2}\right)$, puis du segment qui joint $\left(\frac{\pi}{2}, \frac{\pi}{2}\right)$ à $\left(\frac{3\pi}{2}, -\frac{\pi}{2}\right)$. Les translations de vecteurs $(2k\pi, 0)$ donnent le reste : une ligne brisée « en dents de scie », de pentes $\pm 1$, qui oscille entre $-\frac{\pi}{2}$ et $\frac{\pi}{2}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f$ est $2\pi$-périodique et impaire, avec $f(x) = x$ sur $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ et $f(x) = \pi - x$ sur $\left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]$.
+:::
+
+::: attention
+$f$ n’est pas la fonction identité : par exemple, $f(\pi) = \operatorname{Arcsin} 0 = 0$.
+:::
+
+## Question 4 : Une équation avec des arctangentes
+
+::: methode
+Composer par $\tan$ ramène à une équation algébrique, mais ne donne que des conditions **nécessaires** : la fonction $\tan$ n’est pas injective. On trie ensuite les candidats en contrôlant dans quel intervalle se trouve la somme des deux angles.
+:::
+
+::: etape a) Monotonie et signe d’une solution
+La fonction $x \mapsto \operatorname{Arctan}(2x)$ est strictement croissante, comme composée de deux fonctions strictement croissantes, et $\operatorname{Arctan}$ aussi : leur somme $\varphi$ est strictement croissante, donc injective. Ainsi $(E)$ a au plus une solution. De plus, $\varphi(0) = 0 \lt \frac{\pi}{4}$ : si $x \le 0$, alors $\varphi(x) \le \varphi(0) \lt \frac{\pi}{4}$. Une solution est donc strictement positive.
+:::
+
+::: etape b) Une condition nécessaire
+Soit $x$ une solution ; posons $a = \operatorname{Arctan}(2x)$ et $b = \operatorname{Arctan} x$. Alors $a + b = \frac{\pi}{4}$, et $\tan a = 2x$, $\tan b = x$, $\tan(a + b) = 1$ sont définis. La formule d’addition (chapitre précédent) donne
+$$\frac{2x + x}{1 - 2x \times x} = 1$$
+soit $3x = 1 - 2x^2$, c’est-à-dire $2x^2 + 3x - 1 = 0$.
+:::
+
+::: etape c) Les deux racines
+Le discriminant vaut $9 + 8 = 17$, d’où les racines
+$$x_1 = \frac{-3 + \sqrt{17}}{4} \approx 0{,}281$$
+$$x_2 = \frac{-3 - \sqrt{17}}{4} \approx -1{,}781$$
+D’après a), seule $x_1 \gt 0$ peut être solution.
+:::
+
+::: etape c) La vérification
+Posons $a = \operatorname{Arctan}(2x_1)$ et $b = \operatorname{Arctan} x_1$. Comme $x_1 \gt 0$, $a$ et $b$ sont dans $\left]0\,;\frac{\pi}{2}\right[$, donc $a + b \in \left]0\,;\pi\right[$. De $2x_1^2 + 3x_1 - 1 = 0$, on tire $1 - \tan a\tan b = 1 - 2x_1^2 = 3x_1 \ne 0$. Or $1 - \tan a\tan b = \dfrac{\cos(a + b)}{\cos a\cos b}$ (chapitre précédent) : donc $\cos(a + b) \ne 0$, la formule d’addition s’applique, et $\tan(a + b) = \frac{3x_1}{3x_1} = 1$. Dans $\left]0\,;\pi\right[$, le seul réel de tangente $1$ est $\frac{\pi}{4}$ : donc $\varphi(x_1) = \frac{\pi}{4}$.
+
+Pour $x_2 \lt 0$, le même calcul donne encore $\tan(a + b) = 1$, mais cette fois $a + b \in \left]-\pi\,;0\right[$, où le seul réel de tangente $1$ est $-\frac{3\pi}{4}$ : $\varphi(x_2) = -\frac{3\pi}{4}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+L’unique solution de $(E)$ est $x = \dfrac{\sqrt{17} - 3}{4}$. En l’autre racine, $\varphi\left(\dfrac{-3 - \sqrt{17}}{4}\right) = -\dfrac{3\pi}{4}$.
+:::
+
+::: attention
+La fonction $\tan$ est $\pi$-périodique : l’équation algébrique obtenue a une racine « parasite », $x_2$, qui résout en réalité $\varphi(x) = -\frac{3\pi}{4}$. Après avoir composé par une fonction non injective, on vérifie toujours les candidats.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $-\frac{\pi}{3}$ ; $\frac{2\pi}{3}$ ; $-\frac{\pi}{3}$ ; $-\frac{\pi}{6}$ ; $\frac{2\pi}{3}$ ; $-\frac{\pi}{4}$.
+2. $\cos(\operatorname{Arctan} x) = \frac{1}{\sqrt{1 + x^2}}$, $\sin(\operatorname{Arctan} x) = \frac{x}{\sqrt{1 + x^2}}$ ; $\tan(\operatorname{Arcsin} x) = \frac{x}{\sqrt{1 - x^2}}$, et les deux angles sont dans $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$.
+3. $f(x) = x$ sur $\left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$, $f(x) = \pi - x$ sur $\left[\frac{\pi}{2}\,;\frac{3\pi}{2}\right]$, $2\pi$-périodique : une courbe en dents de scie.
+4. $x = \frac{\sqrt{17} - 3}{4}$ ; l’autre racine donne $\varphi = -\frac{3\pi}{4}$.
+
+===
+
+=== Découverte - Ensembles de définition, transformations du graphe et réduction du domaine d’étude
+Id: 5622
+Difficulté: easy
+Image: v1_n461_ex5622_1_n1_f.png,v1_n461_ex5622_2_n1_g1.png,v1_n461_ex5622_3_n1_g2.png,v1_n461_ex5622_4_n1_g3.png,v1_n461_ex5622_5_n1_h.png
+
+Énoncé: <!-- optitab:1 -->
+1. Déterminer l’ensemble de définition de chacune des fonctions suivantes :
+   - a) $f_1 : x \mapsto \sqrt{\dfrac{x - 1}{x + 2}}$ ;
+   - b) $f_2 : x \mapsto \ln(1 - \ln x)$ ;
+   - c) $f_3 : x \mapsto \dfrac{1}{\mathrm{e}^{2x} - 3\,\mathrm{e}^{x} + 2}$.
+2. La figure ci-dessous représente une fonction $f$ définie sur $[0\,;3]$, qui s’annule en $0$ et en $3$ et atteint son maximum $2$ en $1$. Pour chacune des fonctions suivantes, préciser son ensemble de définition et le point qui correspond au sommet $(1, 2)$ de $\mathcal{C}_f$, puis tracer l’allure de sa courbe :
+   - a) $g_1 : x \mapsto f(x + 1) + 1$ ;
+   - b) $g_2 : x \mapsto f(2x)$ ;
+   - c) $g_3 : x \mapsto f(|x|)$.
+
+[IMAGE_1]
+
+3. Soit $h : x \mapsto \sin^2 x\,\cos x$, définie sur $\mathbb{R}$.
+   - a) Étudier la parité et la périodicité de $h$.
+   - b) Comparer $h(\pi - x)$ et $h(x)$. Quelle propriété de la courbe de $h$ en déduit-on ?
+   - c) En déduire qu’il suffit d’étudier $h$ sur $\left[0\,;\frac{\pi}{2}\right]$, et expliquer comment on obtient ensuite toute la courbe.
+4. Soit $k : x \mapsto \dfrac{1}{1 + \mathrm{e}^{-x}}$ (fonction logistique). Sans calculer de dérivée, montrer que $k$ est strictement croissante sur $\mathbb{R}$, puis qu’elle est bornée.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Trois ensembles de définition
+
+::: methode
+On écrit toutes les conditions d’existence (dénominateur non nul, racine carrée d’un réel positif ou nul, logarithme d’un réel strictement positif), puis on résout le système formé par ces conditions.
+:::
+
+::: etape a) La racine carrée d’un quotient
+Il faut $x + 2 \ne 0$ et $q(x) \ge 0$, où $q(x) = \dfrac{x - 1}{x + 2}$. On étudie le signe de ce quotient dans le tableau ci-dessous.
+:::
+
+::: tableau
+x : -\infty, -2, 1, +\infty
+x - 1 : , -, t, -, z, +,
+x + 2 : , -, z, +, t, +,
+q(x) : , +, d, -, z, +,
+:::
+
+Le quotient $q(x)$ est positif ou nul sur $\left]-\infty\,;-2\right[$ et sur $\left[1\,;+\infty\right[$.
+
+::: etape b) Deux logarithmes emboîtés
+Il faut d’abord $x \gt 0$, pour que $\ln x$ existe, puis $1 - \ln x \gt 0$, c’est-à-dire $\ln x \lt 1 = \ln \mathrm{e}$. Comme $\ln$ est strictement croissante, cela équivaut à $x \lt \mathrm{e}$.
+:::
+
+::: etape c) Un dénominateur en $\mathrm{e}^x$
+On pose $X = \mathrm{e}^x \gt 0$. Alors
+$$
+\begin{aligned}
+\mathrm{e}^{2x} - 3\,\mathrm{e}^x + 2 &= X^2 - 3X + 2 \\
+&= (X - 1)(X - 2)
+\end{aligned}
+$$
+Le dénominateur s’annule si et seulement si $\mathrm{e}^x = 1$ ou $\mathrm{e}^x = 2$, c’est-à-dire $x = 0$ ou $x = \ln 2$.
+:::
+
+::: resultat
+$$D_1 = \left]-\infty\,;-2\right[ \cup \left[1\,;+\infty\right[$$
+$$D_2 = \left]0\,;\mathrm{e}\right[$$
+$$D_3 = \mathbb{R} \setminus \{0\,;\ln 2\}$$
+:::
+
+::: attention
+Pour $f_1$, on n’écrit pas $\dfrac{\sqrt{x - 1}}{\sqrt{x + 2}}$ : cette écriture exigerait $x \ge 1$ et ferait perdre l’intervalle $\left]-\infty\,;-2\right[$, où le numérateur et le dénominateur sont tous deux négatifs.
+:::
+
+## Question 2 : Trois transformations du graphe
+
+::: methode
+Pour chaque fonction, on traduit « le point $(x, y)$ est sur la nouvelle courbe » en « un certain point est sur $\mathcal{C}_f$ » : on lit alors la transformation du plan qui relie les deux courbes.
+:::
+
+::: etape a) $g_1 : x \mapsto f(x + 1) + 1$
+$g_1(x)$ existe si et seulement si $x + 1 \in [0\,;3]$, c’est-à-dire $x \in [-1\,;2]$. De plus, $(x, y)$ est sur $\mathcal{C}_{g_1}$ si et seulement si $y - 1 = f(x + 1)$, c’est-à-dire si et seulement si $(x + 1, y - 1)$ est sur $\mathcal{C}_f$. La courbe de $g_1$ est donc l’image de $\mathcal{C}_f$ par la translation de vecteur $(-1, 1)$ : le sommet $(1, 2)$ devient $(0, 3)$.
+:::
+
+[IMAGE_2]
+
+::: etape b) $g_2 : x \mapsto f(2x)$
+$g_2(x)$ existe si et seulement si $2x \in [0\,;3]$, c’est-à-dire $x \in \left[0\,;\frac{3}{2}\right]$. Le point $(x, y)$ est sur $\mathcal{C}_{g_2}$ si et seulement si $(2x, y)$ est sur $\mathcal{C}_f$ : les abscisses sont divisées par $2$, les ordonnées ne changent pas. Le sommet devient $\left(\frac{1}{2}, 2\right)$ et la courbe est comprimée horizontalement.
+:::
+
+[IMAGE_3]
+
+::: etape c) $g_3 : x \mapsto f(|x|)$
+$g_3(x)$ existe si et seulement si $|x| \in [0\,;3]$, c’est-à-dire $x \in [-3\,;3]$. Pour $x \ge 0$, $g_3(x) = f(x)$ : sur $[0\,;3]$, la courbe de $g_3$ est celle de $f$. Comme $|-x| = |x|$, la fonction $g_3$ est paire : on complète par la symétrie d’axe $(Oy)$. On obtient deux sommets, $(-1, 2)$ et $(1, 2)$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+- $g_1$ est définie sur $[-1\,;2]$, de sommet $(0, 3)$ ;
+- $g_2$ est définie sur $\left[0\,;\frac{3}{2}\right]$, de sommet $\left(\frac{1}{2}, 2\right)$ ;
+- $g_3$ est définie sur $[-3\,;3]$, paire, de sommets $(-1, 2)$ et $(1, 2)$.
+:::
+
+::: attention
+Pour $g_1$, le « $+1$ » dans la parenthèse décale la courbe vers la **gauche** : la valeur maximale $2$, que $f$ atteint en $1$, la fonction $x \mapsto f(x + 1)$ l’atteint déjà en $0$.
+:::
+
+## Question 3 : Réduire le domaine d’étude
+
+::: methode
+On cherche toutes les symétries de la courbe : chacune permet de diviser par deux l’intervalle à étudier.
+:::
+
+::: etape a) Parité et périodicité
+Pour tout réel $x$ :
+$$
+\begin{aligned}
+h(-x) &= \sin^2(-x)\cos(-x) \\
+&= (-\sin x)^2\cos x = h(x)
+\end{aligned}
+$$
+donc $h$ est paire. Comme $\sin$ et $\cos$ sont $2\pi$-périodiques, $h(x + 2\pi) = h(x)$ : $h$ est $2\pi$-périodique. Il suffit donc déjà de l’étudier sur $[0\,;\pi]$.
+:::
+
+::: etape b) Une symétrie par rapport à un point
+Avec les angles associés, $\sin(\pi - x) = \sin x$ et $\cos(\pi - x) = -\cos x$, donc
+$$
+\begin{aligned}
+h(\pi - x) &= \sin^2 x\,(-\cos x) \\
+&= -h(x)
+\end{aligned}
+$$
+Les points $M\big(x, h(x)\big)$ et $M'\big(\pi - x, -h(x)\big)$ de la courbe ont pour milieu le point $\Omega\left(\frac{\pi}{2}, 0\right)$ : la courbe de $h$ est symétrique par rapport à $\Omega$.
+:::
+
+::: etape c) Reconstruire la courbe
+On étudie $h$ sur $\left[0\,;\frac{\pi}{2}\right]$, puis :
+1. la symétrie de centre $\Omega\left(\frac{\pi}{2}, 0\right)$ donne la courbe sur $\left[\frac{\pi}{2}\,;\pi\right]$ ;
+2. la symétrie d’axe $(Oy)$ (parité) donne la courbe sur $[-\pi\,;0]$ ;
+3. les translations de vecteurs $(2k\pi, 0)$, $k \in \mathbb{Z}$, donnent toute la courbe.
+:::
+
+[IMAGE_5]
+
+::: resultat
+$h$ est paire, $2\pi$-périodique, et sa courbe est symétrique par rapport au point $\left(\frac{\pi}{2}, 0\right)$ : il suffit de l’étudier sur $\left[0\,;\frac{\pi}{2}\right]$.
+:::
+
+::: retenir
+Une relation $f(a - x) = -f(x)$ traduit une symétrie par rapport au point $\left(\frac{a}{2}, 0\right)$ ; une relation $f(a - x) = f(x)$ traduit une symétrie par rapport à la droite d’équation $x = \frac{a}{2}$.
+:::
+
+## Question 4 : La fonction logistique
+
+::: methode
+On suit une inégalité $x \lt y$ à travers chacune des fonctions qui composent $k$, en tenant compte de leur sens de variation ; pour borner $k$, on encadre son dénominateur.
+:::
+
+::: etape Stricte croissance
+Soient $x \lt y$ deux réels. Alors $-x \gt -y$, donc $\mathrm{e}^{-x} \gt \mathrm{e}^{-y}$ (l’exponentielle est strictement croissante), puis $1 + \mathrm{e}^{-x} \gt 1 + \mathrm{e}^{-y} \gt 0$. Comme la fonction inverse est strictement décroissante sur $\left]0\,;+\infty\right[$ :
+$$\frac{1}{1 + \mathrm{e}^{-x}} \lt \frac{1}{1 + \mathrm{e}^{-y}}$$
+c’est-à-dire $k(x) \lt k(y)$.
+:::
+
+::: etape Bornes
+Pour tout réel $x$, $\mathrm{e}^{-x} \gt 0$, donc $1 + \mathrm{e}^{-x} \gt 1$, et par conséquent $0 \lt k(x) \lt 1$. Ainsi $|k(x)| \le 1$ pour tout réel $x$ : $k$ est bornée.
+:::
+
+::: resultat
+$k$ est strictement croissante sur $\mathbb{R}$, et $0 \lt k(x) \lt 1$ pour tout réel $x$ : $k$ est bornée.
+:::
+
+::: retenir
+La fonction logistique modélise une croissance qui sature (populations, épidémies) ; en intelligence artificielle, on l’appelle la « sigmoïde ». Deux fonctions décroissantes composées donnent une fonction croissante.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $D_1 = \left]-\infty\,;-2\right[ \cup \left[1\,;+\infty\right[$ ; $D_2 = \left]0\,;\mathrm{e}\right[$ ; $D_3 = \mathbb{R} \setminus \{0\,;\ln 2\}$.
+2. $g_1$ : sur $[-1\,;2]$, translation de vecteur $(-1, 1)$, sommet $(0, 3)$ ; $g_2$ : sur $\left[0\,;\frac{3}{2}\right]$, sommet $\left(\frac{1}{2}, 2\right)$ ; $g_3$ : sur $[-3\,;3]$, paire, sommets $(\pm 1, 2)$.
+3. $h$ paire, $2\pi$-périodique, $h(\pi - x) = -h(x)$ : étude sur $\left[0\,;\frac{\pi}{2}\right]$.
+4. $x \lt y \implies k(x) \lt k(y)$ ; $0 \lt k(x) \lt 1$.
+
+===
+
+=== Découverte - Exponentielles, logarithmes et puissances : équations, échelles logarithmiques, croissances comparées
+Id: 5623
+Difficulté: easy
+Image: v1_n461_ex5623_1_n2_puissances.png
+
+Énoncé: <!-- optitab:1 -->
+1. Résoudre dans $\mathbb{R}$ :
+   - a) l’équation $4^x - 3 \times 2^{x+1} + 8 = 0$ ;
+   - b) l’inéquation $3^x \gt 2^{x+1}$.
+2. Deux échelles logarithmiques.
+   - a) Avec combien de chiffres binaires (bits) s’écrit l’entier $10^9$ ?
+   - b) Le niveau sonore d’un son d’intensité $I$ vaut $L = 10\log_{10}\dfrac{I}{I_0}$ décibels, où $I_0$ est une intensité de référence. De combien de décibels le niveau augmente-t-il quand on double l’intensité ? Combien faut-il de sources identiques, dont les intensités s’ajoutent, pour que le niveau sonore soit supérieur de $20$ décibels à celui d’une seule source ?
+3. Déterminer les limites suivantes :
+   - a) $\displaystyle\lim_{x \to +\infty} \frac{(\ln x)^3}{\sqrt{x}}$ ;
+   - b) $\displaystyle\lim_{x \to +\infty} x^{100} \times 0{,}99^x$ ;
+   - c) $\displaystyle\lim_{x \to 0^+} x^{\sqrt{x}}$ ;
+   - d) $\displaystyle\lim_{x \to +\infty} \frac{x^{\ln x}}{\mathrm{e}^x}$.
+4. Inégalité arithmético-géométrique. On rappelle que $\ln t \le t - 1$ pour tout réel $t \gt 0$, avec égalité si et seulement si $t = 1$ (cours).
+   - a) Soient $n \ge 1$ et $a_1, \dots, a_n$ des réels strictement positifs, de moyenne $m = \frac{a_1 + \dots + a_n}{n}$. En appliquant l’inégalité rappelée à chacun des réels $\frac{a_k}{m}$, montrer que $a_1 a_2 \cdots a_n \le m^n$, avec égalité si et seulement si les $a_k$ sont tous égaux.
+   - b) Parmi les pavés droits dont la somme des trois dimensions vaut $3$ mètres, lequel a le plus grand volume ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une équation et une inéquation
+
+::: methode
+Comme $4^x = \left(2^x\right)^2$, on pose $X = 2^x$ pour se ramener au second degré. Pour l’inéquation, on compose par $\ln$, strictement croissante, puis on isole $x$.
+:::
+
+::: etape a) Changement d’inconnue
+Par définition des puissances réelles, $4^x = \mathrm{e}^{x\ln 4} = \mathrm{e}^{2x\ln 2} = \left(2^x\right)^2$ et $2^{x+1} = 2 \times 2^x$. Avec $X = 2^x \gt 0$, l’équation devient
+$$X^2 - 6X + 8 = 0$$
+c’est-à-dire $(X - 2)(X - 4) = 0$. Les deux racines sont strictement positives. Or $2^x = 2$ équivaut à $x\ln 2 = \ln 2$, soit $x = 1$ ; de même, $2^x = 4 = 2^2$ équivaut à $x = 2$.
+:::
+
+::: etape b) Passage au logarithme
+Les deux membres sont strictement positifs et $\ln$ est strictement croissante, donc
+$$
+\begin{aligned}
+&3^x \gt 2^{x+1} \\
+&\iff x\ln 3 \gt (x + 1)\ln 2 \\
+&\iff x(\ln 3 - \ln 2) \gt \ln 2
+\end{aligned}
+$$
+Comme $\ln 3 - \ln 2 = \ln\frac{3}{2} \gt 0$, on peut diviser sans changer le sens :
+$$3^x \gt 2^{x+1} \iff x \gt \frac{\ln 2}{\ln(3/2)}$$
+avec $\dfrac{\ln 2}{\ln(3/2)} \approx 1{,}71$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+- a) L’ensemble des solutions est $\{1\,;2\}$.
+- b) L’ensemble des solutions est $\left]\dfrac{\ln 2}{\ln(3/2)}\,;+\infty\right[$.
+:::
+
+::: attention
+On ne divise par $\ln 3 - \ln 2$ sans changer le sens de l’inégalité que parce que ce nombre est **positif**. Et $2^{x+1}$ vaut $2 \times 2^x$, et non $2^x + 2$.
+:::
+
+## Question 2 : Bits et décibels
+
+::: methode
+Un entier $N \ge 1$ s’écrit avec $\lfloor \log_2 N \rfloor + 1$ chiffres en base $2$ (cours). Pour les décibels, la règle $\log_{10}(ab) = \log_{10} a + \log_{10} b$ transforme un produit d’intensités en somme de niveaux.
+:::
+
+::: etape a) Les bits de $10^9$
+$\log_2\left(10^9\right) = 9\log_2 10$, soit $\dfrac{9\ln 10}{\ln 2} \approx 29{,}9$. Donc $\left\lfloor \log_2\left(10^9\right) \right\rfloor = 29$, et $10^9$ s’écrit avec $30$ bits. On le confirme : $2^{29} = 536\,870\,912$ et $2^{30} = 1\,073\,741\,824$, donc $2^{29} \le 10^9 \lt 2^{30}$.
+:::
+
+::: etape b) Doubler l’intensité
+Si l’intensité passe de $I$ à $2I$, le niveau devient
+$$
+\begin{aligned}
+&10\log_{10}\frac{2I}{I_0} \\
+&= 10\log_{10} 2 + 10\log_{10}\frac{I}{I_0} \\
+&= L + 10\log_{10} 2
+\end{aligned}
+$$
+Il augmente donc de $10\log_{10} 2 \approx 3{,}0$ décibels.
+:::
+
+::: etape b) Gagner $20$ décibels
+Avec $N$ sources identiques, l’intensité vaut $NI$, et le niveau $L + 10\log_{10} N$. On veut $10\log_{10} N = 20$, soit $\log_{10} N = 2$, c’est-à-dire $N = 10^2 = 100$.
+:::
+
+::: resultat
+- a) $10^9$ s’écrit avec $30$ bits.
+- b) Doubler l’intensité ajoute environ $3$ décibels ; il faut $100$ sources pour gagner $20$ décibels.
+:::
+
+::: retenir
+Une échelle logarithmique transforme les produits en sommes : multiplier l’intensité par $10$ ajoute $10$ décibels, la multiplier par $100$ en ajoute $20$.
+:::
+
+## Question 3 : Quatre limites
+
+::: methode
+On écrit chaque puissance dont l’exposant dépend de $x$ sous la forme $\mathrm{e}^{(\dots)}$, puis on applique les croissances comparées, soit au quotient, soit à l’exposant.
+:::
+
+::: etape a) Logarithme contre puissance
+C’est le quotient $\dfrac{(\ln x)^\beta}{x^\alpha}$ du cours, avec $\beta = 3$ et $\alpha = \frac{1}{2}$ : la limite vaut $0$.
+:::
+
+::: etape b) Puissance contre exponentielle
+$0{,}99^x = \mathrm{e}^{x\ln 0{,}99} = \mathrm{e}^{-cx}$, avec $c = -\ln 0{,}99 \gt 0$, car $0{,}99 \lt 1$. Donc
+$$x^{100} \times 0{,}99^x = \frac{x^{100}}{\mathrm{e}^{cx}}$$
+et les croissances comparées, avec $\alpha = 100$ et $\beta = c$, donnent la limite $0$.
+:::
+
+::: etape c) Un exposant variable en $0^+$
+$x^{\sqrt{x}} = \mathrm{e}^{\sqrt{x}\ln x}$. Pour $0 \lt x \lt 1$, $\sqrt{x}\ln x = -x^{1/2}\,|\ln x|$, qui tend vers $0$ (croissances comparées en $0^+$, avec $\alpha = \frac{1}{2}$ et $\beta = 1$). Par continuité de l’exponentielle en $0$, la limite vaut $\mathrm{e}^0 = 1$.
+:::
+
+::: etape d) Un quotient d’exponentielles
+$x^{\ln x} = \mathrm{e}^{\ln x \times \ln x} = \mathrm{e}^{(\ln x)^2}$, donc
+$$\frac{x^{\ln x}}{\mathrm{e}^x} = \mathrm{e}^{(\ln x)^2 - x}$$
+Or $(\ln x)^2 - x = x\left(\dfrac{(\ln x)^2}{x} - 1\right)$ : la parenthèse tend vers $-1$, donc l’exposant tend vers $-\infty$, et le quotient tend vers $0$.
+:::
+
+::: resultat
+Les quatre limites valent respectivement $0$, $0$, $1$ et $0$.
+:::
+
+::: attention
+En b), dire que « $0{,}99^x$ tend vers $0$ et $x^{100}$ vers $+\infty$ » ne conclut rien : c’est une forme indéterminée. Ce sont les croissances comparées qui tranchent… et pour de très grands $x$ seulement : en $x = 1000$, le produit dépasse encore $10^{295}$.
+:::
+
+## Question 4 : Moyenne arithmétique et moyenne géométrique
+
+::: methode
+On additionne les $n$ inégalités $\ln\frac{a_k}{m} \le \frac{a_k}{m} - 1$ : la somme des seconds membres est nulle grâce à la définition de $m$, et la somme des logarithmes est le logarithme du produit.
+:::
+
+::: etape a) La somme des $n$ inégalités
+Pour chaque $k$, $\frac{a_k}{m} \gt 0$, donc $\ln\frac{a_k}{m} \le \frac{a_k}{m} - 1$. En sommant :
+$$
+\begin{aligned}
+\sum_{k=1}^{n} \ln\frac{a_k}{m} &\le \frac{a_1 + \dots + a_n}{m} - n \\
+&= \frac{nm}{m} - n = 0
+\end{aligned}
+$$
+Le premier membre vaut $\ln\dfrac{a_1 \cdots a_n}{m^n}$. Ce logarithme est négatif ou nul, donc $\dfrac{a_1 \cdots a_n}{m^n} \le 1$, c’est-à-dire $a_1 \cdots a_n \le m^n$.
+:::
+
+::: etape a) Le cas d’égalité
+Posons $d_k = \left(\frac{a_k}{m} - 1\right) - \ln\frac{a_k}{m}$ : chaque $d_k$ est positif ou nul, et le calcul précédent montre que $\ln\frac{a_1 \cdots a_n}{m^n} = -(d_1 + \dots + d_n)$. Il y a donc égalité si et seulement si $d_1 + \dots + d_n = 0$. Une somme de réels positifs est nulle si et seulement si chacun est nul : il faut $d_k = 0$, c’est-à-dire $\frac{a_k}{m} = 1$, pour tout $k$. Réciproquement, si tous les $a_k$ valent $a$, alors $m = a$ et le produit vaut $a^n = m^n$.
+:::
+
+::: etape b) Le pavé de volume maximal
+Soient $a$, $b$, $c$ les trois dimensions, strictement positives, avec $a + b + c = 3$ : leur moyenne vaut $m = 1$. D’après a), le volume vérifie $abc \le 1^3 = 1$, avec égalité si et seulement si $a = b = c = 1$.
+:::
+
+::: resultat
+- a) $\sqrt[n]{a_1 \cdots a_n} \le \dfrac{a_1 + \dots + a_n}{n}$, avec égalité si et seulement si les $a_k$ sont égaux.
+- b) Le pavé de volume maximal est le cube d’arête $1$ mètre, de volume $1\ \mathrm{m}^3$.
+:::
+
+::: retenir
+C’est l’**inégalité arithmético-géométrique** : la moyenne géométrique de réels strictement positifs est inférieure ou égale à leur moyenne arithmétique. Elle résout de nombreux problèmes d’optimisation « à somme fixée ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\{1\,;2\}$ ; b) $x \gt \dfrac{\ln 2}{\ln(3/2)} \approx 1{,}71$.
+2. a) $30$ bits, car $2^{29} \le 10^9 \lt 2^{30}$ ; b) $+10\log_{10} 2 \approx 3$ décibels ; $100$ sources.
+3. $0$ ; $0$ ; $1$ ; $0$.
+4. a) $\sum \ln\frac{a_k}{m} \le \sum \left(\frac{a_k}{m} - 1\right) = 0$ ; b) le cube d’arête $1$ mètre.
+
+===
+
+=== Découverte - Primitives usuelles, trinômes du second degré et calculs d’intégrales
+Id: 5625
+Difficulté: easy
+Image: v1_n461_ex5625_1_n4_aire.png,v1_n461_ex5625_2_n4_aire_corrige.png,v1_n461_ex5625_3_n4_F.png
+
+Énoncé: <!-- optitab:1 -->
+1. Déterminer une primitive de chacune des fonctions suivantes, en précisant un intervalle de validité :
+   - a) $x \mapsto \dfrac{x + 1}{x^2 + 2x + 3}$ ;
+   - b) $x \mapsto \dfrac{1}{\sqrt{9 - x^2}}$ ;
+   - c) $x \mapsto \dfrac{\cos x}{2 + \sin x}$ ;
+   - d) $x \mapsto x\,\mathrm{e}^{-x^2}$ ;
+   - e) $x \mapsto \dfrac{1}{4 + x^2}$ ;
+   - f) $x \mapsto \tan x\left(1 + \tan^2 x\right)$.
+2. Déterminer une primitive de :
+   - a) $x \mapsto \dfrac{1}{x^2 + 2x - 3}$ sur $\left]1\,;+\infty\right[$ ;
+   - b) $x \mapsto \dfrac{1}{x^2 - x + 1}$ sur $\mathbb{R}$ ;
+   - c) $x \mapsto \dfrac{1}{4x^2 + 4x + 1}$ sur $\left]-\frac{1}{2}\,;+\infty\right[$.
+3. Calculer l’intégrale $I = \displaystyle\int_0^1 \frac{\mathrm{d}x}{x^2 - x + 1}$, aire du domaine coloré ci-dessous.
+
+[IMAGE_1]
+
+4. Primitives sur $\mathbb{R}^*$.
+   - a) Déterminer la fonction $F$, dérivable sur $\mathbb{R}^*$, telle que $F'(x) = \dfrac{1}{x^2}$ pour tout $x \ne 0$, $F(-1) = 0$ et $F(1) = 0$.
+   - b) Un élève écrit : $\displaystyle\int_{-1}^{1} \frac{\mathrm{d}x}{x^2} = \left[-\frac{1}{x}\right]_{-1}^{1} = -2$. Pourquoi ce résultat est-il absurde ? Où est l’erreur ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Six primitives
+
+::: methode
+On cherche dans chaque expression une forme $u' \times g(u)$ reconnaissable : $\frac{u'}{u}$, $u'\,\mathrm{e}^u$, $\frac{u'}{\sqrt{1 - u^2}}$, $\frac{u'}{1 + u^2}$, $u'\,u^\alpha$. Chaque réponse se vérifie en dérivant.
+:::
+
+::: etape a) Une forme $\frac{u'}{u}$
+Avec $u(x) = x^2 + 2x + 3$, qui vaut $(x + 1)^2 + 2 \gt 0$, on a $u'(x) = 2(x + 1)$, donc la fonction vaut $\frac{1}{2} \times \frac{u'}{u}$. Une primitive sur $\mathbb{R}$ est $x \mapsto \frac{1}{2}\ln\left(x^2 + 2x + 3\right)$.
+:::
+
+::: etape b) Une forme $\frac{u'}{\sqrt{1 - u^2}}$
+On factorise $9$ sous la racine :
+$$
+\begin{aligned}
+\frac{1}{\sqrt{9 - x^2}} &= \frac{1}{3\sqrt{1 - \left(\frac{x}{3}\right)^2}} \\
+&= \frac{\frac{1}{3}}{\sqrt{1 - \left(\frac{x}{3}\right)^2}}
+\end{aligned}
+$$
+C’est la forme $\frac{u'}{\sqrt{1 - u^2}}$ avec $u(x) = \frac{x}{3}$ : une primitive sur $\left]-3\,;3\right[$ est $x \mapsto \operatorname{Arcsin}\frac{x}{3}$.
+:::
+
+::: etape c) Encore une forme $\frac{u'}{u}$
+Avec $u(x) = 2 + \sin x \ge 1 \gt 0$ et $u'(x) = \cos x$ : une primitive sur $\mathbb{R}$ est $x \mapsto \ln(2 + \sin x)$.
+:::
+
+::: etape d) Une forme $u'\,\mathrm{e}^u$
+Avec $u(x) = -x^2$, $u'(x) = -2x$, donc $x\,\mathrm{e}^{-x^2} = -\frac{1}{2}\,u'\,\mathrm{e}^u$ : une primitive sur $\mathbb{R}$ est $x \mapsto -\frac{1}{2}\mathrm{e}^{-x^2}$.
+:::
+
+::: etape e) Une arctangente
+$\frac{1}{4 + x^2} = \frac{1}{x^2 + 2^2}$ : d’après le cours, avec $k = 2$, une primitive sur $\mathbb{R}$ est $x \mapsto \frac{1}{2}\operatorname{Arctan}\frac{x}{2}$.
+:::
+
+::: etape f) Une forme $u'\,u$
+Avec $u(x) = \tan x$, $u'(x) = 1 + \tan^2 x$ : la fonction vaut $u'\,u$, de primitive $\frac{u^2}{2}$. Une primitive sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ est $x \mapsto \frac{1}{2}\tan^2 x$.
+:::
+
+::: resultat
+- a) $\frac{1}{2}\ln\left(x^2 + 2x + 3\right)$ sur $\mathbb{R}$ ;
+- b) $\operatorname{Arcsin}\frac{x}{3}$ sur $\left]-3\,;3\right[$ ;
+- c) $\ln(2 + \sin x)$ sur $\mathbb{R}$ ;
+- d) $-\frac{1}{2}\mathrm{e}^{-x^2}$ sur $\mathbb{R}$ ;
+- e) $\frac{1}{2}\operatorname{Arctan}\frac{x}{2}$ sur $\mathbb{R}$ ;
+- f) $\frac{1}{2}\tan^2 x$ sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$.
+:::
+
+::: attention
+Contrôle de b) par dérivation : $\left(\operatorname{Arcsin}\frac{x}{3}\right)' = \frac{1}{3} \times \frac{1}{\sqrt{1 - \frac{x^2}{9}}} = \frac{1}{\sqrt{9 - x^2}}$. Le facteur $\frac{1}{3}$ produit par la composée compense celui qui sort de la racine : il ne faut pas en ajouter un autre.
+:::
+
+## Question 2 : Trois trinômes
+
+::: methode
+On calcule le discriminant. Deux racines : on décompose en deux fractions simples, puis on primitive avec des logarithmes. Pas de racine : forme canonique, puis arctangente. Racine double : c’est une forme $u'\,u^{-2}$.
+:::
+
+::: etape a) Discriminant positif
+$x^2 + 2x - 3 = (x - 1)(x + 3)$. On cherche des réels $\alpha$ et $\beta$ tels que
+$$\frac{1}{(x - 1)(x + 3)} = \frac{\alpha}{x - 1} + \frac{\beta}{x + 3}$$
+c’est-à-dire $\alpha(x + 3) + \beta(x - 1) = 1$ pour tout $x$. Avec $x = 1$, on obtient $4\alpha = 1$ ; avec $x = -3$, $-4\beta = 1$. Donc $\alpha = \frac{1}{4}$ et $\beta = -\frac{1}{4}$. Sur $\left]1\,;+\infty\right[$, $x - 1$ et $x + 3$ sont strictement positifs, et une primitive est
+$$x \mapsto \frac{1}{4}\ln\frac{x - 1}{x + 3}$$
+:::
+
+::: etape b) Discriminant négatif
+$\Delta = 1 - 4 = -3 \lt 0$. Forme canonique :
+$$
+\begin{aligned}
+&x^2 - x + 1 \\
+&= \left(x - \frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2
+\end{aligned}
+$$
+Avec $k = \frac{\sqrt{3}}{2}$ et la primitive $X \mapsto \frac{1}{k}\operatorname{Arctan}\frac{X}{k}$ appliquée à $X = x - \frac{1}{2}$, on obtient sur $\mathbb{R}$ :
+$$x \mapsto \frac{2}{\sqrt{3}}\operatorname{Arctan}\frac{2x - 1}{\sqrt{3}}$$
+:::
+
+::: etape c) Discriminant nul
+$4x^2 + 4x + 1 = (2x + 1)^2$, et $\frac{1}{(2x + 1)^2} = \frac{1}{2} \times 2\,(2x + 1)^{-2}$ est de la forme $\frac{1}{2}u'u^{-2}$, avec $u(x) = 2x + 1 \gt 0$ sur $\left]-\frac{1}{2}\,;+\infty\right[$. Une primitive est $\frac{1}{2} \times \frac{u^{-1}}{-1}$, c’est-à-dire
+$$x \mapsto -\frac{1}{2(2x + 1)}$$
+:::
+
+::: resultat
+- a) $\dfrac{1}{4}\ln\dfrac{x - 1}{x + 3}$ ;
+- b) $\dfrac{2}{\sqrt{3}}\operatorname{Arctan}\dfrac{2x - 1}{\sqrt{3}}$ ;
+- c) $-\dfrac{1}{2(2x + 1)}$.
+:::
+
+## Question 3 : Une aire
+
+::: methode
+La fonction intégrée est continue sur $[0\,;1]$ : on utilise la primitive $G$ trouvée au 2. b), et $I = G(1) - G(0)$.
+:::
+
+::: etape Le calcul
+Comme $\operatorname{Arctan}$ est impaire et que $\operatorname{Arctan}\frac{1}{\sqrt{3}} = \frac{\pi}{6}$ :
+$$
+\begin{aligned}
+I &= \frac{2}{\sqrt{3}}\left[\operatorname{Arctan}\frac{2x - 1}{\sqrt{3}}\right]_0^1 \\
+&= \frac{2}{\sqrt{3}}\left(\frac{\pi}{6} + \frac{\pi}{6}\right) \\
+&= \frac{2\pi}{3\sqrt{3}} = \frac{2\pi\sqrt{3}}{9}
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$I = \frac{2\pi\sqrt{3}}{9} \approx 1{,}209$$
+:::
+
+::: retenir
+Un contrôle rapide : sur $[0\,;1]$, $x^2 - x + 1$ est compris entre $\frac{3}{4}$ et $1$, donc la fonction intégrée est comprise entre $1$ et $\frac{4}{3}$, et $I$ aussi. C’est bien le cas.
+:::
+
+## Question 4 : Primitives sur $\mathbb{R}^*$
+
+::: methode
+$\mathbb{R}^*$ n’est pas un intervalle : on travaille séparément sur $\left]-\infty\,;0\right[$ et sur $\left]0\,;+\infty\right[$, avec une constante pour chacun.
+:::
+
+::: etape a) Deux constantes
+Sur chacun des deux intervalles, $x \mapsto -\frac{1}{x}$ est une primitive de $x \mapsto \frac{1}{x^2}$. Donc il existe deux constantes $C_1$ et $C_2$ telles que $F(x) = -\frac{1}{x} + C_1$ pour $x \lt 0$ et $F(x) = -\frac{1}{x} + C_2$ pour $x \gt 0$. Les conditions donnent $F(-1) = 1 + C_1 = 0$ et $F(1) = -1 + C_2 = 0$, d’où $C_1 = -1$ et $C_2 = 1$.
+:::
+
+[IMAGE_3]
+
+::: etape b) L’erreur
+La fonction $x \mapsto \frac{1}{x^2}$ est strictement positive : son intégrale sur $[-1\,;1]$, si elle avait un sens, serait positive, et non égale à $-2$. L’erreur : la formule $\int_a^b f = G(b) - G(a)$ suppose $f$ **continue sur le segment** $[a\,;b]$. Ici, $x \mapsto \frac{1}{x^2}$ n’est même pas définie en $0$, qui appartient à $[-1\,;1]$ : la formule ne s’applique pas.
+:::
+
+::: resultat
+- a) $F(x) = -\dfrac{1}{x} - 1$ si $x \lt 0$, et $F(x) = -\dfrac{1}{x} + 1$ si $x \gt 0$.
+- b) Le calcul est faux : $x \mapsto \frac{1}{x^2}$ n’est pas continue sur $[-1\,;1]$.
+:::
+
+::: attention
+Avant d’écrire $\big[G(x)\big]_a^b$, on vérifie que la fonction intégrée est continue sur tout le segment $[a\,;b]$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\frac{1}{2}\ln\left(x^2 + 2x + 3\right)$ ; b) $\operatorname{Arcsin}\frac{x}{3}$ ; c) $\ln(2 + \sin x)$ ; d) $-\frac{1}{2}\mathrm{e}^{-x^2}$ ; e) $\frac{1}{2}\operatorname{Arctan}\frac{x}{2}$ ; f) $\frac{1}{2}\tan^2 x$.
+2. a) $\frac{1}{4}\ln\frac{x - 1}{x + 3}$ ; b) $\frac{2}{\sqrt{3}}\operatorname{Arctan}\frac{2x - 1}{\sqrt{3}}$ ; c) $-\frac{1}{2(2x + 1)}$.
+3. $I = \frac{2\pi\sqrt{3}}{9} \approx 1{,}21$.
+4. a) $F(x) = -\frac{1}{x} - 1$ pour $x \lt 0$, $-\frac{1}{x} + 1$ pour $x \gt 0$ ; b) la fonction n’est pas continue en $0 \in [-1\,;1]$.
+
+===
+
+=== Entraînement - Étude de x ↦ ln(x)/x : comparer e^π et π^e
+Id: 5626
+Difficulté: medium
+Image: v1_n461_ex5626_1_n5_g.png,v1_n461_ex5626_2_n5_niveau.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $g$ la fonction définie sur $\left]0\,;+\infty\right[$ par $g(x) = \dfrac{\ln x}{x}$.
+
+1. Étudier les variations de $g$, ses limites en $0$ et en $+\infty$, et donner son maximum. Tracer l’allure de sa courbe.
+2. Sans calculatrice, déterminer le plus grand des deux nombres $\mathrm{e}^\pi$ et $\pi^{\mathrm{e}}$.
+3. Déterminer tous les couples d’entiers $(a, b)$ tels que $1 \le a \lt b$ et $a^b = b^a$.
+4. Les nombres $\sqrt[n]{n} = n^{1/n}$.
+   - a) Montrer que la suite $\left(n^{1/n}\right)_{n \ge 1}$ est strictement décroissante à partir du rang $3$.
+   - b) En déduire le plus grand des nombres $n^{1/n}$, pour $n \in \mathbb{N}^*$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Étude de $g$
+
+::: methode
+Étude pratique : on dérive le quotient, on étudie le signe de la dérivée, puis on calcule les limites, en $+\infty$ grâce aux croissances comparées.
+:::
+
+::: etape La dérivée
+$g$ est dérivable sur $\left]0\,;+\infty\right[$ comme quotient de fonctions dérivables, et
+$$g'(x) = \frac{\frac{1}{x} \times x - \ln x}{x^2} = \frac{1 - \ln x}{x^2}$$
+Elle est du signe de $1 - \ln x$, strictement positif si et seulement si $x \lt \mathrm{e}$.
+:::
+
+::: etape Les limites
+- En $0^+$ : $\ln x \to -\infty$ et $\frac{1}{x} \to +\infty$, donc le produit $g(x) = \ln x \times \frac{1}{x}$ tend vers $-\infty$ ; ce n’est pas une forme indéterminée.
+- En $+\infty$ : $\frac{\ln x}{x} \to 0$ par croissances comparées.
+:::
+
+::: etape Le tableau de variations
+Avec $g(\mathrm{e}) = \frac{\ln \mathrm{e}}{\mathrm{e}} = \frac{1}{\mathrm{e}}$ :
+
+::: tableau
+x : 0, \mathrm{e}, +\infty
+g'(x) : d, +, z, -,
+g(x) : D-/-\infty, +/\frac{1}{\mathrm{e}}, -/0
+:::
+
+De plus $g(1) = 0$ : $g$ est strictement négative sur $\left]0\,;1\right[$ et strictement positive sur $\left]1\,;+\infty\right[$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$g$ est strictement croissante sur $\left]0\,;\mathrm{e}\right]$ et strictement décroissante sur $\left[\mathrm{e}\,;+\infty\right[$ ; elle tend vers $-\infty$ en $0$ et vers $0$ en $+\infty$ ; son maximum vaut $g(\mathrm{e}) = \dfrac{1}{\mathrm{e}}$.
+:::
+
+## Question 2 : $\mathrm{e}^\pi$ ou $\pi^{\mathrm{e}}$ ?
+
+::: methode
+Pour $a, b \gt 0$, comparer $a^b$ et $b^a$, c’est comparer $b\ln a$ et $a\ln b$, c’est-à-dire, après division par $ab \gt 0$, comparer $g(a)$ et $g(b)$ : la fonction $g$ a été introduite pour cela.
+:::
+
+::: etape Comparer $g(\mathrm{e})$ et $g(\pi)$
+On a $\mathrm{e} \lt \pi$, et ces deux réels appartiennent à $\left[\mathrm{e}\,;+\infty\right[$, où $g$ est strictement décroissante. Donc $g(\pi) \lt g(\mathrm{e})$, c’est-à-dire
+$$\frac{\ln \pi}{\pi} \lt \frac{1}{\mathrm{e}}$$
+En multipliant par $\mathrm{e}\pi \gt 0$ : $\mathrm{e}\ln\pi \lt \pi$, soit $\ln\left(\pi^{\mathrm{e}}\right) \lt \ln\left(\mathrm{e}^\pi\right)$.
+:::
+
+::: etape Conclure
+La fonction exponentielle est strictement croissante : $\pi^{\mathrm{e}} \lt \mathrm{e}^\pi$.
+:::
+
+::: resultat
+$$\mathrm{e}^\pi \gt \pi^{\mathrm{e}}$$
+:::
+
+::: retenir
+Les deux nombres sont proches : $\mathrm{e}^\pi \approx 23{,}14$ et $\pi^{\mathrm{e}} \approx 22{,}46$. Une calculatrice ne fait que confirmer ; la preuve, elle, vient du sens de variation de $g$.
+:::
+
+## Question 3 : L’équation $a^b = b^a$ en entiers
+
+::: methode
+On traduit l’équation par $g(a) = g(b)$, puis on utilise le tableau de variations : $g$ est injective sur $\left]0\,;\mathrm{e}\right]$ et sur $\left[\mathrm{e}\,;+\infty\right[$, donc deux antécédents distincts d’une même valeur sont de part et d’autre de $\mathrm{e}$.
+:::
+
+::: etape Traduction
+Pour des entiers $a, b \ge 1$, la fonction $\ln$ étant injective :
+$$
+\begin{aligned}
+a^b = b^a &\iff b\ln a = a\ln b \\
+&\iff g(a) = g(b)
+\end{aligned}
+$$
+:::
+
+::: etape Localisation
+La fonction $g$ est strictement croissante, donc injective, sur $\left]0\,;\mathrm{e}\right]$ ; elle est injective aussi sur $\left[\mathrm{e}\,;+\infty\right[$. Comme $a \ne b$, les entiers $a$ et $b$ ne sont donc pas tous deux dans le même intervalle : puisque $a \lt b$, on a $a \lt \mathrm{e} \lt b$. L’entier $a$ vaut donc $1$ ou $2$, car $\mathrm{e} \approx 2{,}718$.
+:::
+
+::: etape Les deux cas
+- Si $a = 1$ : $g(1) = 0$, alors que $g(b) \gt 0$ pour $b \gt 1$. Impossible.
+- Si $a = 2$ : on cherche $b \ge 3$ tel que $g(b) = g(2) = \frac{\ln 2}{2}$. Or $g(4) = \frac{\ln 4}{4} = \frac{2\ln 2}{4} = \frac{\ln 2}{2}$ : $b = 4$ convient, et c’est le seul, car $g$ est injective sur $\left[\mathrm{e}\,;+\infty\right[$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le seul couple est $(a, b) = (2, 4)$ : $2^4 = 4^2 = 16$.
+:::
+
+## Question 4 : Les nombres $n^{1/n}$
+
+::: methode
+$n^{1/n} = \mathrm{e}^{\frac{\ln n}{n}} = \mathrm{e}^{g(n)}$ : comme l’exponentielle est strictement croissante, la suite varie dans le même sens que $\big(g(n)\big)$.
+:::
+
+::: etape a) À partir du rang $3$
+Pour $n \ge 3$, on a $\mathrm{e} \lt 3 \le n \lt n + 1$ ; la fonction $g$ étant strictement décroissante sur $\left[\mathrm{e}\,;+\infty\right[$, $g(n + 1) \lt g(n)$, donc $(n + 1)^{1/(n+1)} \lt n^{1/n}$.
+:::
+
+::: etape b) Les premiers termes
+D’après a), le plus grand terme d’indice $n \ge 3$ est $3^{1/3}$. Il reste à le comparer à $1^{1/1} = 1$ et à $2^{1/2} = \sqrt{2}$. Ces nombres sont positifs et $x \mapsto x^6$ est strictement croissante sur $\left[0\,;+\infty\right[$ ; or
+$$\left(\sqrt{2}\right)^6 = 8 \lt 9 = \left(3^{1/3}\right)^6$$
+donc $3^{1/3} \gt \sqrt{2} \gt 1$.
+:::
+
+::: resultat
+Le plus grand des nombres $n^{1/n}$ est $\sqrt[3]{3} \approx 1{,}442$, obtenu pour $n = 3$.
+:::
+
+::: retenir
+Pour étudier une suite $\big(f(n)\big)$, on étudie souvent la fonction $f$ sur un intervalle ; mais les premiers termes, situés avant le changement de sens de variation, se comparent à la main.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $g'(x) = \frac{1 - \ln x}{x^2}$ ; $g$ croît sur $\left]0\,;\mathrm{e}\right]$, décroît sur $\left[\mathrm{e}\,;+\infty\right[$ ; limites $-\infty$ en $0$ et $0$ en $+\infty$ ; maximum $\frac{1}{\mathrm{e}}$.
+2. $g(\pi) \lt g(\mathrm{e})$, donc $\pi^{\mathrm{e}} \lt \mathrm{e}^\pi$.
+3. $(2, 4)$ seulement.
+4. a) $g$ décroît sur $\left[\mathrm{e}\,;+\infty\right[$ ; b) le maximum est $\sqrt[3]{3}$, car $\left(\sqrt{2}\right)^6 = 8 \lt 9$.
+
+===
+
+=== Entraînement - Fonctions hyperboliques : formule d’addition, équations et chute d’un parachutiste
+Id: 5627
+Difficulté: medium
+Image: v1_n461_ex5627_1_n6_vitesse.png
+
+Énoncé: <!-- optitab:1 -->
+1. Formule d’addition.
+   - a) Démontrer que, pour tous réels $a$ et $b$ : $\operatorname{ch}(a + b) = \operatorname{ch} a\,\operatorname{ch} b + \operatorname{sh} a\,\operatorname{sh} b$.
+   - b) En déduire que, pour tout réel $x$ : $\operatorname{ch}(2x) = 2\operatorname{ch}^2 x - 1 = 1 + 2\operatorname{sh}^2 x$.
+2. Résoudre dans $\mathbb{R}$ l’équation $3\operatorname{ch} x - \operatorname{sh} x = 3$.
+3. Tangente hyperbolique.
+   - a) Montrer que, pour tout réel $x$ : $\operatorname{th} x = \dfrac{\mathrm{e}^{2x} - 1}{\mathrm{e}^{2x} + 1}$.
+   - b) Soit $c \in \left]-1\,;1\right[$. Montrer que l’équation $\operatorname{th} x = c$ a une unique solution réelle, que l’on exprimera à l’aide d’un logarithme.
+4. Un parachutiste saute d’un avion. Avant l’ouverture du parachute, l’air exerce sur lui un frottement proportionnel au carré de sa vitesse. On admet que sa vitesse, en $\mathrm{m/s}$, vaut $v(t) = v_\ell\operatorname{th}\left(\dfrac{g\,t}{v_\ell}\right)$ à l’instant $t \ge 0$ (en secondes), où $g = 9{,}8\ \mathrm{m/s^2}$ et $v_\ell = 50\ \mathrm{m/s}$.
+   - a) Vérifier que $v(0) = 0$ et que, pour tout $t \ge 0$ : $v'(t) = g\left(1 - \dfrac{v(t)^2}{v_\ell^2}\right)$.
+   - b) Déterminer la limite de $v$ en $+\infty$ et interpréter $v_\ell$. Donner la tangente à la courbe de $v$ en $0$, puis montrer que $v(t) \le g\,t$ pour tout $t \ge 0$. Interpréter.
+   - c) Au bout de combien de temps la vitesse atteint-elle $99\ \%$ de $v_\ell$ ? Donner la valeur exacte, puis une valeur approchée au dixième de seconde.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : La formule d’addition
+
+::: methode
+Une seule formule hyperbolique est à connaître par cœur, $\operatorname{ch}^2 - \operatorname{sh}^2 = 1$ : toutes les autres se démontrent en revenant aux exponentielles.
+:::
+
+::: etape a) Développer les deux produits
+$$
+\begin{aligned}
+&4\operatorname{ch} a\operatorname{ch} b \\
+&= \left(\mathrm{e}^a + \mathrm{e}^{-a}\right)\left(\mathrm{e}^b + \mathrm{e}^{-b}\right) \\
+&= \mathrm{e}^{a+b} + \mathrm{e}^{a-b} + \mathrm{e}^{b-a} + \mathrm{e}^{-a-b}
+\end{aligned}
+$$
+$$
+\begin{aligned}
+&4\operatorname{sh} a\operatorname{sh} b \\
+&= \left(\mathrm{e}^a - \mathrm{e}^{-a}\right)\left(\mathrm{e}^b - \mathrm{e}^{-b}\right) \\
+&= \mathrm{e}^{a+b} - \mathrm{e}^{a-b} - \mathrm{e}^{b-a} + \mathrm{e}^{-a-b}
+\end{aligned}
+$$
+En ajoutant, les termes croisés s’éliminent :
+$$
+\begin{aligned}
+&\operatorname{ch} a\operatorname{ch} b + \operatorname{sh} a\operatorname{sh} b \\
+&= \frac{2\,\mathrm{e}^{a+b} + 2\,\mathrm{e}^{-(a+b)}}{4} \\
+&= \operatorname{ch}(a + b)
+\end{aligned}
+$$
+:::
+
+::: etape b) Le cas $a = b = x$
+On obtient $\operatorname{ch}(2x) = \operatorname{ch}^2 x + \operatorname{sh}^2 x$. En remplaçant $\operatorname{sh}^2 x$ par $\operatorname{ch}^2 x - 1$, on trouve $2\operatorname{ch}^2 x - 1$ ; en remplaçant $\operatorname{ch}^2 x$ par $1 + \operatorname{sh}^2 x$, on trouve $1 + 2\operatorname{sh}^2 x$.
+:::
+
+::: resultat
+$$\operatorname{ch}(a + b) = \operatorname{ch} a\,\operatorname{ch} b + \operatorname{sh} a\,\operatorname{sh} b$$
+$$\operatorname{ch}(2x) = 2\operatorname{ch}^2 x - 1 = 1 + 2\operatorname{sh}^2 x$$
+:::
+
+::: retenir
+Comparer avec $\cos(a + b) = \cos a\cos b - \sin a\sin b$ : le signe du second terme change. C’est pourquoi on ne « transpose » pas une formule de trigonométrie : on la redémontre.
+:::
+
+## Question 2 : Une équation hyperbolique
+
+::: methode
+On revient aux exponentielles, on multiplie par $\mathrm{e}^x \gt 0$, et l’on pose $X = \mathrm{e}^x$ : on obtient une équation du second degré.
+:::
+
+::: etape En exponentielles
+$$
+\begin{aligned}
+&3\operatorname{ch} x - \operatorname{sh} x \\
+&= \frac{3\,\mathrm{e}^x + 3\,\mathrm{e}^{-x} - \mathrm{e}^x + \mathrm{e}^{-x}}{2} \\
+&= \mathrm{e}^x + 2\,\mathrm{e}^{-x}
+\end{aligned}
+$$
+L’équation équivaut à $\mathrm{e}^x + 2\,\mathrm{e}^{-x} = 3$, puis, en multipliant par $\mathrm{e}^x \gt 0$, à $X^2 - 3X + 2 = 0$ avec $X = \mathrm{e}^x$.
+:::
+
+::: etape Retour à $x$
+$X^2 - 3X + 2 = (X - 1)(X - 2)$ : $X = 1$ ou $X = 2$, deux valeurs strictement positives. Donc $\mathrm{e}^x = 1$ ou $\mathrm{e}^x = 2$, c’est-à-dire $x = 0$ ou $x = \ln 2$.
+:::
+
+::: resultat
+L’ensemble des solutions est $\{0\,;\ln 2\}$.
+:::
+
+::: attention
+On vérifie que les racines en $X$ sont strictement positives : une racine $X \le 0$ ne correspondrait à aucun réel $x$, puisque $\mathrm{e}^x \gt 0$.
+:::
+
+## Question 3 : La tangente hyperbolique
+
+::: methode
+On multiplie le numérateur et le dénominateur par $\mathrm{e}^x$ pour n’avoir plus qu’une exponentielle, $\mathrm{e}^{2x}$ ; l’équation $\operatorname{th} x = c$ devient alors une équation du premier degré en $\mathrm{e}^{2x}$.
+:::
+
+::: etape a) Une seule exponentielle
+$$\operatorname{th} x = \frac{\mathrm{e}^x - \mathrm{e}^{-x}}{\mathrm{e}^x + \mathrm{e}^{-x}} = \frac{\mathrm{e}^{2x} - 1}{\mathrm{e}^{2x} + 1}$$
+en multipliant le numérateur et le dénominateur par $\mathrm{e}^x \gt 0$.
+:::
+
+::: etape b) Résolution par équivalences
+Comme $\mathrm{e}^{2x} + 1 \gt 0$ et $1 - c \gt 0$ :
+$$
+\begin{aligned}
+\operatorname{th} x = c &\iff \mathrm{e}^{2x} - 1 = c\left(\mathrm{e}^{2x} + 1\right) \\
+&\iff \mathrm{e}^{2x}(1 - c) = 1 + c \\
+&\iff \mathrm{e}^{2x} = \frac{1 + c}{1 - c}
+\end{aligned}
+$$
+Le réel $\frac{1 + c}{1 - c}$ est strictement positif, donc cette dernière égalité équivaut à $2x = \ln\frac{1 + c}{1 - c}$.
+:::
+
+::: resultat
+Pour $c \in \left]-1\,;1\right[$, l’unique solution de $\operatorname{th} x = c$ est
+$$x = \frac{1}{2}\ln\frac{1 + c}{1 - c}$$
+:::
+
+## Question 4 : La chute du parachutiste
+
+::: methode
+On dérive une composée, puis on utilise $\operatorname{th}' = 1 - \operatorname{th}^2$ ; la question 3 sert pour le temps cherché.
+:::
+
+::: etape a) Vitesse initiale et dérivée
+$v(0) = v_\ell\operatorname{th} 0 = 0$. Par la formule des composées, avec $u(t) = \frac{g\,t}{v_\ell}$ et $u' = \frac{g}{v_\ell}$ :
+$$
+\begin{aligned}
+v'(t) &= v_\ell \times \frac{g}{v_\ell}\left(1 - \operatorname{th}^2\frac{g\,t}{v_\ell}\right) \\
+&= g\left(1 - \frac{v(t)^2}{v_\ell^2}\right)
+\end{aligned}
+$$
+:::
+
+::: etape b) Vitesse limite et tangente en $0$
+Quand $t \to +\infty$, $\frac{g\,t}{v_\ell} \to +\infty$ et $\operatorname{th}$ tend vers $1$ en $+\infty$ : $v(t) \to v_\ell = 50\ \mathrm{m/s}$. De plus $|\operatorname{th}| \lt 1$, donc $v(t) \lt v_\ell$ : c’est la **vitesse limite**, jamais atteinte, pour laquelle le frottement compenserait exactement le poids ($v' = 0$). Enfin $v'(0) = g$ : la tangente en $0$ a pour équation $y = g\,t$.
+:::
+
+::: etape b) La courbe sous sa tangente
+Posons $\psi(u) = u - \operatorname{th} u$ pour $u \ge 0$. Alors $\psi'(u) = 1 - \left(1 - \operatorname{th}^2 u\right) = \operatorname{th}^2 u \ge 0$ : $\psi$ est croissante, et $\psi(0) = 0$, donc $\operatorname{th} u \le u$ pour $u \ge 0$. Avec $u = \frac{g\,t}{v_\ell}$ et en multipliant par $v_\ell \gt 0$ : $v(t) \le g\,t$. Or $g\,t$ est la vitesse d’une chute libre sans frottement : l’air ralentit toujours le parachutiste.
+:::
+
+::: etape c) Le temps pour atteindre $99\ \%$ de $v_\ell$
+$v(t) = 0{,}99\,v_\ell \iff \operatorname{th}\frac{g\,t}{v_\ell} = 0{,}99$. D’après la question 3, avec $c = 0{,}99$ :
+$$\frac{g\,t}{v_\ell} = \frac{1}{2}\ln\frac{1{,}99}{0{,}01} = \frac{1}{2}\ln 199$$
+donc
+$$
+\begin{aligned}
+t &= \frac{v_\ell}{2g}\ln 199 = \frac{50}{19{,}6}\ln 199 \\
+&\approx 13{,}5\ \mathrm{s}
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+- $v(0) = 0$ et $v' = g\left(1 - \frac{v^2}{v_\ell^2}\right)$ ; $v(t) \to v_\ell = 50\ \mathrm{m/s}$ ; tangente en $0$ : $y = g\,t$, et $v(t) \le g\,t$.
+- $99\ \%$ de la vitesse limite sont atteints au bout de $\dfrac{v_\ell}{2g}\ln 199 \approx 13{,}5$ secondes.
+:::
+
+::: retenir
+La fonction $\operatorname{th}$ décrit une grandeur qui s’approche d’une valeur limite : ici, au début, le parachutiste tombe presque en chute libre ($v \approx g\,t$), puis sa vitesse sature à $v_\ell$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. On développe les produits d’exponentielles ; $\operatorname{ch}(2x) = \operatorname{ch}^2 x + \operatorname{sh}^2 x$, qui vaut $2\operatorname{ch}^2 x - 1$ et $1 + 2\operatorname{sh}^2 x$.
+2. $\mathrm{e}^x + 2\,\mathrm{e}^{-x} = 3$ : $x = 0$ ou $x = \ln 2$.
+3. $\operatorname{th} x = \frac{\mathrm{e}^{2x} - 1}{\mathrm{e}^{2x} + 1}$ ; $x = \frac{1}{2}\ln\frac{1 + c}{1 - c}$.
+4. $v' = g\left(1 - \frac{v^2}{v_\ell^2}\right)$ ; $v \to 50\ \mathrm{m/s}$ ; $v(t) \le g\,t$ ; $t = \frac{v_\ell}{2g}\ln 199 \approx 13{,}5\ \mathrm{s}$.
+
+===
+
+=== Entraînement - Intégration par parties et changement de variable
+Id: 5628
+Difficulté: medium
+Image: v1_n461_ex5628_1_n7_sym.png
+
+Énoncé: <!-- optitab:1 -->
+1. Calculer $I_1 = \displaystyle\int_1^{\mathrm{e}} x^2\ln x\,\mathrm{d}x$ par une intégration par parties.
+2. Calculer $I_2 = \displaystyle\int_0^{\pi} x^2\sin x\,\mathrm{d}x$ par deux intégrations par parties.
+3. Calculer $I_3 = \displaystyle\int_0^{\ln 2} \sqrt{\mathrm{e}^x - 1}\,\mathrm{d}x$ à l’aide du changement de variable $u = \sqrt{\mathrm{e}^x - 1}$.
+4. On pose $J = \displaystyle\int_0^{\pi/2} \frac{\cos x}{\cos x + \sin x}\,\mathrm{d}x$ et $K = \displaystyle\int_0^{\pi/2} \frac{\sin x}{\cos x + \sin x}\,\mathrm{d}x$.
+   - a) Justifier l’existence de ces intégrales et calculer $J + K$.
+   - b) À l’aide du changement de variable $x = \frac{\pi}{2} - t$, montrer que $J = K$. En déduire la valeur de $J$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Dériver le logarithme
+
+::: methode
+Le facteur $\ln x$ se simplifie quand on le dérive (il devient $\frac{1}{x}$), et $x^2$ se primitive sans peine : on dérive $\ln x$ et on primitive $x^2$.
+:::
+
+::: etape Le choix des fonctions
+On pose $u'(x) = x^2$, $u(x) = \frac{x^3}{3}$, et $v(x) = \ln x$, $v'(x) = \frac{1}{x}$ : ces fonctions sont de classe $\mathcal{C}^1$ sur $[1\,;\mathrm{e}]$.
+:::
+
+::: etape L’intégration par parties
+Le crochet vaut $\frac{\mathrm{e}^3}{3}\ln \mathrm{e} - \frac{1}{3}\ln 1 = \frac{\mathrm{e}^3}{3}$, et la nouvelle intégrale ne contient plus de logarithme :
+$$
+\begin{aligned}
+I_1 &= \left[\frac{x^3}{3}\ln x\right]_1^{\mathrm{e}} - \int_1^{\mathrm{e}} \frac{x^3}{3} \times \frac{1}{x}\,\mathrm{d}x \\
+&= \frac{\mathrm{e}^3}{3} - \frac{1}{3}\left[\frac{x^3}{3}\right]_1^{\mathrm{e}} \\
+&= \frac{\mathrm{e}^3}{3} - \frac{\mathrm{e}^3 - 1}{9}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$I_1 = \frac{2\,\mathrm{e}^3 + 1}{9} \approx 4{,}57$$
+:::
+
+::: attention
+Le choix inverse ($u' = \ln x$, $v = x^2$) exigerait une primitive de $\ln$ et ferait monter le degré du polynôme : l’intégrale obtenue serait plus compliquée que celle de départ.
+:::
+
+## Question 2 : Deux intégrations par parties
+
+::: methode
+Chaque intégration par parties où l’on dérive le polynôme abaisse son degré d’une unité : deux suffisent pour faire disparaître $x^2$.
+:::
+
+::: etape Première intégration par parties
+On pose $u'(x) = \sin x$, $u(x) = -\cos x$, et $v(x) = x^2$, $v'(x) = 2x$. Comme $-\pi^2\cos\pi = \pi^2$ :
+$$
+\begin{aligned}
+I_2 &= \big[-x^2\cos x\big]_0^{\pi} \\
+&\quad + \int_0^{\pi} 2x\cos x\,\mathrm{d}x \\
+&= \pi^2 + 2\int_0^{\pi} x\cos x\,\mathrm{d}x
+\end{aligned}
+$$
+:::
+
+::: etape Seconde intégration par parties
+On pose $u'(x) = \cos x$, $u(x) = \sin x$, et $v(x) = x$, $v'(x) = 1$. Le crochet $\big[x\sin x\big]_0^{\pi}$ est nul, car $\sin 0 = \sin\pi = 0$ :
+$$
+\begin{aligned}
+&\int_0^{\pi} x\cos x\,\mathrm{d}x \\
+&= \big[x\sin x\big]_0^{\pi} - \int_0^{\pi} \sin x\,\mathrm{d}x \\
+&= 0 - \big[-\cos x\big]_0^{\pi} = -2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$I_2 = \pi^2 - 4 \approx 5{,}87$$
+:::
+
+::: attention
+Les signes sont la principale source d’erreurs : $-\cos\pi = 1$ et $\big[-\cos x\big]_0^{\pi} = 1 - (-1) = 2$. Contrôle : la fonction intégrée est positive sur $[0\,;\pi]$, et l’on trouve bien $I_2 \gt 0$.
+:::
+
+## Question 3 : Faire disparaître la racine
+
+::: methode
+La racine carrée gêne : on la prend comme nouvelle variable. On exprime alors $x$ en fonction de $u$ pour obtenir $\mathrm{d}x$, et l’on change les bornes.
+:::
+
+::: etape Le changement de variable
+Pour $u \ge 0$ :
+$$
+\begin{aligned}
+u = \sqrt{\mathrm{e}^x - 1} &\iff u^2 = \mathrm{e}^x - 1 \\
+&\iff x = \ln\left(1 + u^2\right)
+\end{aligned}
+$$
+On pose donc $x = \varphi(u) = \ln\left(1 + u^2\right)$, avec $\varphi$ de classe $\mathcal{C}^1$ sur $[0\,;1]$ :
+- $\varphi(0) = 0$ et $\varphi(1) = \ln 2$ : les bornes deviennent $0$ et $1$ ;
+- $\mathrm{d}x = \varphi'(u)\,\mathrm{d}u = \dfrac{2u}{1 + u^2}\,\mathrm{d}u$ ;
+- $\sqrt{\mathrm{e}^{\varphi(u)} - 1} = \sqrt{u^2} = u$, car $u \ge 0$.
+:::
+
+::: etape Le calcul
+On lit la formule du changement de variable de droite à gauche. Pour la fraction obtenue, on ajoute et on retranche $1$ au numérateur :
+$$
+\begin{aligned}
+I_3 &= \int_0^1 u \times \frac{2u}{1 + u^2}\,\mathrm{d}u \\
+&= 2\int_0^1 \left(1 - \frac{1}{1 + u^2}\right)\mathrm{d}u \\
+&= 2\big[u - \operatorname{Arctan} u\big]_0^1 \\
+&= 2\left(1 - \frac{\pi}{4}\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$I_3 = 2 - \frac{\pi}{2} \approx 0{,}429$$
+:::
+
+::: retenir
+L’écriture $\dfrac{u^2}{1 + u^2} = 1 - \dfrac{1}{1 + u^2}$ (« ajouter et retrancher $1$ au numérateur ») ramène une fraction à une constante et à une arctangente.
+:::
+
+## Question 4 : Une symétrie qui calcule sans primitive
+
+::: methode
+On ne connaît pas directement de primitive de $\frac{\cos x}{\cos x + \sin x}$. Mais la symétrie $x \mapsto \frac{\pi}{2} - x$ échange $\cos$ et $\sin$, donc échange $J$ et $K$ ; et $J + K$ est immédiat.
+:::
+
+::: etape a) Existence et somme
+Sur $\left[0\,;\frac{\pi}{2}\right]$, $\cos x \ge 0$ et $\sin x \ge 0$, et ils ne s’annulent pas en même temps : $\cos x + \sin x \gt 0$. Les deux fonctions intégrées sont donc continues sur $\left[0\,;\frac{\pi}{2}\right]$, et
+$$
+\begin{aligned}
+J + K &= \int_0^{\pi/2} \frac{\cos x + \sin x}{\cos x + \sin x}\,\mathrm{d}x \\
+&= \frac{\pi}{2}
+\end{aligned}
+$$
+:::
+
+::: etape b) Le changement de variable $x = \frac{\pi}{2} - t$
+On a $\mathrm{d}x = -\mathrm{d}t$ ; $x = 0$ correspond à $t = \frac{\pi}{2}$, et $x = \frac{\pi}{2}$ à $t = 0$ ; enfin $\cos\left(\frac{\pi}{2} - t\right) = \sin t$ et $\sin\left(\frac{\pi}{2} - t\right) = \cos t$. Donc
+$$
+\begin{aligned}
+J &= \int_{\pi/2}^{0} \frac{\sin t}{\sin t + \cos t}\,(-\mathrm{d}t) \\
+&= \int_0^{\pi/2} \frac{\sin t}{\sin t + \cos t}\,\mathrm{d}t = K
+\end{aligned}
+$$
+:::
+
+::: etape b) Conclusion
+$J = K$ et $J + K = \frac{\pi}{2}$, donc $2J = \frac{\pi}{2}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$$J = K = \frac{\pi}{4}$$
+:::
+
+::: retenir
+Le changement de variable $x = a + b - t$ échange les bornes d’une intégrale sur $[a\,;b]$ ; il permet parfois de calculer une intégrale sans en connaître de primitive.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $I_1 = \frac{2\,\mathrm{e}^3 + 1}{9}$.
+2. $I_2 = \pi^2 - 4$.
+3. $I_3 = 2 - \frac{\pi}{2}$.
+4. $J + K = \frac{\pi}{2}$ et $J = K$, donc $J = \frac{\pi}{4}$.
+
+===
+
+=== Entraînement - Variation de la constante : coefficients variables et mélange dans une cuve
+Id: 5629
+Difficulté: medium
+Image: v1_n461_ex5629_1_n8_cuve.png,v1_n461_ex5629_2_n8_famille.png,v1_n461_ex5629_3_n8_concentration.png
+
+Énoncé: <!-- optitab:1 -->
+**Partie A.** On considère l’équation différentielle, sur $\mathbb{R}$ :
+$$(E_1) \quad \left(1 + x^2\right)y' + 2x\,y = \frac{1}{1 + x^2}$$
+1. Résoudre l’équation homogène associée, puis résoudre $(E_1)$ par la méthode de la variation de la constante.
+2. Déterminer la solution de $(E_1)$ telle que $y(0) = 1$, et ses limites en $-\infty$ et en $+\infty$.
+
+**Partie B.** Une cuve contient initialement $100$ litres d’eau pure. À partir de l’instant $t = 0$ (en minutes), on y verse $3$ litres par minute d’eau salée à $20$ grammes par litre, et l’on soutire $2$ litres par minute du mélange, supposé homogène à chaque instant. On note $Q(t)$ la masse de sel, en grammes, contenue dans la cuve à l’instant $t$.
+
+[IMAGE_1]
+
+3. Exprimer le volume $V(t)$ de liquide à l’instant $t$. Expliquer pourquoi
+$$Q'(t) = 60 - \frac{2\,Q(t)}{100 + t}$$
+4. Résoudre cette équation avec la condition $Q(0) = 0$.
+5. En déduire la concentration $c(t) = \dfrac{Q(t)}{V(t)}$. Quelle est sa limite en $+\infty$ ? Au bout de combien de temps vaut-elle $10$ grammes par litre ?
+6. La cuve a une capacité de $200$ litres. À quel instant déborde-t-elle, et quelle est alors la concentration ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : Une équation à coefficients variables
+
+## Question 1 : Homogène, puis variation de la constante
+
+::: methode
+On normalise l’équation (coefficient de $y'$ égal à $1$) ; on résout l’homogène avec une primitive du coefficient de $y$ ; puis on fait varier la constante : seule une primitive reste à calculer.
+:::
+
+::: etape Normalisation
+Comme $1 + x^2 \gt 0$ sur $\mathbb{R}$, on divise par $1 + x^2$ :
+$$y' + \frac{2x}{1 + x^2}\,y = \frac{1}{\left(1 + x^2\right)^2}$$
+:::
+
+::: etape L’équation homogène
+Une primitive de $a(x) = \frac{2x}{1 + x^2}$ est $A(x) = \ln\left(1 + x^2\right)$ (forme $\frac{u'}{u}$), et $\mathrm{e}^{-A(x)} = \frac{1}{1 + x^2}$. Les solutions de l’équation homogène sont les fonctions
+$$x \mapsto \frac{C}{1 + x^2}, \quad C \in \mathbb{R}$$
+:::
+
+::: etape La variation de la constante
+On cherche une solution $y(x) = \frac{C(x)}{1 + x^2}$, avec $C$ dérivable. D’après le cours, l’équation normalisée se réduit à
+$$\frac{C'(x)}{1 + x^2} = \frac{1}{\left(1 + x^2\right)^2}$$
+c’est-à-dire $C'(x) = \frac{1}{1 + x^2}$. On prend $C(x) = \operatorname{Arctan} x$.
+:::
+
+::: resultat
+Les solutions de $(E_1)$ sont les fonctions
+$$x \mapsto \frac{\operatorname{Arctan} x + C}{1 + x^2}, \quad C \in \mathbb{R}$$
+:::
+
+::: retenir
+On remarque après coup que $\left(\left(1 + x^2\right)y\right)' = \left(1 + x^2\right)y' + 2x\,y$ : le premier membre de $(E_1)$ est la dérivée d’un produit. La variation de la constante retrouve cette astuce automatiquement.
+:::
+
+## Question 2 : Le problème de Cauchy
+
+::: methode
+On écrit la solution générale, puis on utilise la condition initiale pour déterminer la constante.
+:::
+
+::: etape La constante
+$y(0) = \frac{\operatorname{Arctan} 0 + C}{1} = C$, donc la condition $y(0) = 1$ impose $C = 1$.
+:::
+
+::: etape Les limites
+$\operatorname{Arctan} x + 1$ tend vers $1 \pm \frac{\pi}{2}$ en $\pm\infty$, tandis que $1 + x^2$ tend vers $+\infty$ : le quotient tend vers $0$ en $-\infty$ comme en $+\infty$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+L’unique solution telle que $y(0) = 1$ est $x \mapsto \dfrac{1 + \operatorname{Arctan} x}{1 + x^2}$ ; elle tend vers $0$ en $-\infty$ et en $+\infty$.
+:::
+
+## Partie B : Un mélange dans une cuve
+
+## Question 3 : Mise en équation
+
+::: methode
+On fait un bilan entre deux instants proches : la variation de la masse de sel est ce qui entre moins ce qui sort ; on divise par la durée.
+:::
+
+::: etape Le volume
+Chaque minute, il entre $3$ litres et il en sort $2$ : le volume augmente de $1$ litre par minute, donc $V(t) = 100 + t$.
+:::
+
+::: etape Le bilan de sel
+Entre les instants $t$ et $t + h$ ($h$ petit), il entre $3h$ litres à $20\ \mathrm{g/L}$, soit $60h$ grammes de sel ; il sort $2h$ litres de mélange, dont la concentration vaut environ $\frac{Q(t)}{V(t)}$, soit environ $\frac{2h\,Q(t)}{100 + t}$ grammes. En divisant la variation $Q(t + h) - Q(t)$ par $h$ et en faisant tendre $h$ vers $0$, on obtient
+$$Q'(t) = 60 - \frac{2\,Q(t)}{100 + t}$$
+:::
+
+::: resultat
+$V(t) = 100 + t$, et $Q' + \dfrac{2}{100 + t}\,Q = 60$ : c’est une équation linéaire du premier ordre à coefficient variable.
+:::
+
+## Question 4 : Résolution
+
+::: methode
+Le coefficient $\frac{2}{100 + t}$ n’est pas constant : on applique la variation de la constante.
+:::
+
+::: etape L’équation homogène
+Une primitive de $t \mapsto \frac{2}{100 + t}$ sur $\left[0\,;+\infty\right[$ est $A(t) = 2\ln(100 + t)$, et $\mathrm{e}^{-A(t)} = \frac{1}{(100 + t)^2}$. Les solutions homogènes sont les fonctions $t \mapsto \frac{K}{(100 + t)^2}$.
+:::
+
+::: etape La variation de la constante
+Avec $Q(t) = \frac{K(t)}{(100 + t)^2}$, l’équation se réduit à $\frac{K'(t)}{(100 + t)^2} = 60$, soit $K'(t) = 60\,(100 + t)^2$. On prend $K(t) = 20\,(100 + t)^3$, d’où la solution particulière $Q_p(t) = 20\,(100 + t)$. La solution générale est
+$$Q(t) = 20\,(100 + t) + \frac{K}{(100 + t)^2}$$
+:::
+
+::: etape La condition initiale
+$Q(0) = 2000 + \frac{K}{10^4} = 0$ impose $K = -2 \times 10^7$.
+:::
+
+::: resultat
+$$Q(t) = 20\,(100 + t) - \frac{2 \times 10^7}{(100 + t)^2}$$
+:::
+
+::: retenir
+La solution particulière $Q_p(t) = 20\,V(t)$ correspond à une concentration constante de $20\ \mathrm{g/L}$ : c’est l’état d’une cuve qui ne contiendrait que de l’eau salée.
+:::
+
+## Question 5 : La concentration
+
+::: methode
+On divise $Q(t)$ par $V(t) = 100 + t$, puis on résout $c(t) = 10$ en isolant la puissance de $100 + t$.
+:::
+
+::: etape L’expression de $c(t)$
+$$
+\begin{aligned}
+c(t) &= 20 - \frac{2 \times 10^7}{(100 + t)^3} \\
+&= 20\left(1 - \left(\frac{100}{100 + t}\right)^3\right)
+\end{aligned}
+$$
+car $2 \times 10^7 = 20 \times 100^3$. Quand $t \to +\infty$, $\frac{100}{100 + t} \to 0$, donc $c(t) \to 20$.
+:::
+
+::: etape L’instant où $c(t) = 10$
+$$
+\begin{aligned}
+&c(t) = 10 \\
+&\iff \left(\frac{100}{100 + t}\right)^3 = \frac{1}{2} \\
+&\iff 100 + t = 100 \times 2^{1/3}
+\end{aligned}
+$$
+d’où $t = 100\left(2^{1/3} - 1\right) \approx 26{,}0$ minutes.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$c(t) = 20\left(1 - \left(\frac{100}{100 + t}\right)^3\right)$ tend vers $20\ \mathrm{g/L}$ ; elle vaut $10\ \mathrm{g/L}$ à l’instant $t = 100\left(\sqrt[3]{2} - 1\right) \approx 26$ minutes.
+:::
+
+## Question 6 : Le débordement
+
+::: etape Calcul
+$V(t) = 200 \iff t = 100$ minutes, et alors
+$$c(100) = 20\left(1 - \frac{1}{8}\right) = 17{,}5$$
+:::
+
+::: resultat
+La cuve déborde au bout de $100$ minutes ; la concentration vaut alors $17{,}5\ \mathrm{g/L}$.
+:::
+
+::: attention
+Le modèle n’a de sens que tant que la cuve ne déborde pas, c’est-à-dire pour $t \in [0\,;100]$ : la limite en $+\infty$ décrit une tendance, que la cuve réelle n’atteindra pas.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Homogène : $\frac{C}{1 + x^2}$ ; solutions de $(E_1)$ : $\frac{\operatorname{Arctan} x + C}{1 + x^2}$.
+2. $y(x) = \frac{1 + \operatorname{Arctan} x}{1 + x^2}$, de limite $0$ en $\pm\infty$.
+3. $V(t) = 100 + t$ ; bilan « entrée moins sortie » : $60 - \frac{2Q}{100 + t}$.
+4. $Q(t) = 20\,(100 + t) - \frac{2 \times 10^7}{(100 + t)^2}$.
+5. $c(t) = 20\left(1 - \left(\frac{100}{100 + t}\right)^3\right) \to 20$ ; $c = 10$ pour $t = 100\left(\sqrt[3]{2} - 1\right) \approx 26$ minutes.
+6. $t = 100$ minutes ; $c = 17{,}5\ \mathrm{g/L}$.
+
+===
+
+=== Type concours - La fonction W de Lambert : réciproque, dérivée et comportement asymptotique
+Id: 5632
+Difficulté: hard
+Image: v1_n461_ex5632_1_n11_f.png,v1_n461_ex5632_2_n11_W.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x\,\mathrm{e}^x$, représentée ci-dessous.
+
+[IMAGE_1]
+
+**Partie A : définition de la fonction $W$**
+1. Étudier les variations de $f$ sur $\mathbb{R}$, avec ses limites en $-\infty$ et en $+\infty$.
+2. Montrer que $f$ réalise une bijection de $\left[-1\,;+\infty\right[$ sur $\left[-\frac{1}{\mathrm{e}}\,;+\infty\right[$. Sa réciproque est notée $W$ : c’est la **fonction $W$ de Lambert**.
+3. Calculer $W(0)$, $W(\mathrm{e})$, $W\left(-\frac{1}{\mathrm{e}}\right)$ et $W\left(2\,\mathrm{e}^2\right)$. Quel est le signe de $W(y)$ ?
+
+**Partie B : dérivabilité**
+4. Montrer que $W$ est dérivable sur $\left]-\frac{1}{\mathrm{e}}\,;+\infty\right[$ et que $W'(y) = \dfrac{1}{\big(1 + W(y)\big)\,\mathrm{e}^{W(y)}}$. En déduire que $W$ est de classe $\mathcal{C}^1$ sur cet intervalle, puis que $W'(y) = \dfrac{W(y)}{y\big(1 + W(y)\big)}$ pour $y \ne 0$.
+5. Donner l’équation de la tangente à la courbe de $W$ au point d’abscisse $0$. Que se passe-t-il au point d’abscisse $-\frac{1}{\mathrm{e}}$ ? Tracer les courbes de $f$, restreinte à $\left[-1\,;+\infty\right[$, et de $W$.
+
+**Partie C : applications**
+6. Montrer que l’équation $x^x = 2$ a une unique solution $x \gt 0$, que l’on exprimera à l’aide de $W$.
+7. Comportement en $+\infty$.
+   - a) Montrer que, pour tout $y \ge \mathrm{e}$ : $\ln y - \ln(\ln y) \le W(y) \le \ln y$.
+   - b) En déduire la limite de $\dfrac{W(y)}{\ln y}$ quand $y$ tend vers $+\infty$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Partie A : définition de $W$
+
+## Question 1 : Les variations de $f$
+
+::: methode
+Étude pratique : dérivée d’un produit, signe, limites ; en $-\infty$, la forme « $\infty \times 0$ » se lève par croissances comparées.
+:::
+
+::: etape La dérivée
+$f$ est dérivable sur $\mathbb{R}$ et $f'(x) = \mathrm{e}^x + x\,\mathrm{e}^x = (1 + x)\,\mathrm{e}^x$, du signe de $1 + x$.
+:::
+
+::: etape Les limites
+- En $+\infty$ : $x \to +\infty$ et $\mathrm{e}^x \to +\infty$, donc $f(x) \to +\infty$.
+- En $-\infty$ : posons $X = -x \to +\infty$ ; alors $f(x) = -\dfrac{X}{\mathrm{e}^X} \to 0$ par croissances comparées, et $f(x) \lt 0$ pour $x \lt 0$.
+:::
+
+::: etape Le tableau
+Avec $f(-1) = -\frac{1}{\mathrm{e}}$ :
+
+::: tableau
+x : -\infty, -1, +\infty
+f'(x) : , -, z, +,
+f(x) : +/0, -/-\frac{1}{\mathrm{e}}, +/+\infty
+:::
+:::
+
+::: resultat
+$f$ est strictement décroissante sur $\left]-\infty\,;-1\right]$, de $0$ à $-\frac{1}{\mathrm{e}}$, puis strictement croissante sur $\left[-1\,;+\infty\right[$, de $-\frac{1}{\mathrm{e}}$ à $+\infty$.
+:::
+
+## Question 2 : La bijection
+
+::: methode
+On applique le théorème de la bijection à la restriction de $f$ à l’intervalle $\left[-1\,;+\infty\right[$, où elle est continue et strictement monotone.
+:::
+
+::: etape Application du théorème
+$f$ est continue (car dérivable) et strictement croissante sur l’intervalle $\left[-1\,;+\infty\right[$ ; elle y prend la valeur $-\frac{1}{\mathrm{e}}$ en $-1$ et tend vers $+\infty$. Son image est donc l’intervalle $\left[-\frac{1}{\mathrm{e}}\,;+\infty\right[$, et $f$ réalise une bijection de $\left[-1\,;+\infty\right[$ sur $\left[-\frac{1}{\mathrm{e}}\,;+\infty\right[$. Sa réciproque $W$ est continue et strictement croissante.
+:::
+
+::: resultat
+$W : \left[-\frac{1}{\mathrm{e}}\,;+\infty\right[ \to \left[-1\,;+\infty\right[$ est caractérisée par : pour $y \ge -\frac{1}{\mathrm{e}}$, $W(y)$ est l’unique réel $w \ge -1$ tel que $w\,\mathrm{e}^w = y$.
+:::
+
+## Question 3 : Quelques valeurs
+
+::: methode
+$W(y) = w$ équivaut à $f(w) = y$ avec $w \ge -1$ : on cherche un antécédent « évident ».
+:::
+
+::: etape Les valeurs
+$f(0) = 0$, $f(1) = \mathrm{e}$, $f(-1) = -\frac{1}{\mathrm{e}}$ et $f(2) = 2\,\mathrm{e}^2$, avec $0$, $1$, $-1$ et $2$ dans $\left[-1\,;+\infty\right[$. Donc $W(0) = 0$, $W(\mathrm{e}) = 1$, $W\left(-\frac{1}{\mathrm{e}}\right) = -1$ et $W\left(2\,\mathrm{e}^2\right) = 2$.
+:::
+
+::: etape Le signe
+$W$ est strictement croissante et $W(0) = 0$ : $W(y) \lt 0$ pour $y \lt 0$, et $W(y) \gt 0$ pour $y \gt 0$.
+:::
+
+::: resultat
+$W(0) = 0$, $W(\mathrm{e}) = 1$, $W\left(-\frac{1}{\mathrm{e}}\right) = -1$, $W\left(2\,\mathrm{e}^2\right) = 2$ ; $W(y)$ a le signe de $y$.
+:::
+
+## Partie B : dérivabilité
+
+## Question 4 : La dérivée de $W$
+
+::: methode
+On applique le théorème de dérivation d’une réciproque sur l’intervalle ouvert où $f'$ ne s’annule pas, puis on simplifie avec la relation $W(y)\,\mathrm{e}^{W(y)} = y$.
+:::
+
+::: etape Dérivabilité
+Sur $\left]-1\,;+\infty\right[$, $f'(x) = (1 + x)\,\mathrm{e}^x \gt 0$ ne s’annule pas, et $f$ réalise une bijection de cet intervalle sur $\left]-\frac{1}{\mathrm{e}}\,;+\infty\right[$. Le théorème du cours donne : $W$ est dérivable sur $\left]-\frac{1}{\mathrm{e}}\,;+\infty\right[$, et
+$$
+\begin{aligned}
+W'(y) &= \frac{1}{f'\big(W(y)\big)} \\
+&= \frac{1}{\big(1 + W(y)\big)\,\mathrm{e}^{W(y)}}
+\end{aligned}
+$$
+:::
+
+::: etape Classe $\mathcal{C}^1$
+$W$ est continue (question 2), donc $y \mapsto \big(1 + W(y)\big)\,\mathrm{e}^{W(y)}$ est continue et strictement positive sur $\left]-\frac{1}{\mathrm{e}}\,;+\infty\right[$ : son inverse $W'$ est continue. Ainsi $W$ est de classe $\mathcal{C}^1$ sur cet intervalle.
+:::
+
+::: etape Une autre expression
+Pour $y \ne 0$, $W(y) \ne 0$ et, comme $W(y)\,\mathrm{e}^{W(y)} = y$, on a $\mathrm{e}^{W(y)} = \frac{y}{W(y)}$. En remplaçant :
+$$W'(y) = \frac{W(y)}{y\big(1 + W(y)\big)}$$
+:::
+
+::: resultat
+$W$ est de classe $\mathcal{C}^1$ sur $\left]-\frac{1}{\mathrm{e}}\,;+\infty\right[$, avec $W'(y) = \dfrac{1}{\big(1 + W(y)\big)\,\mathrm{e}^{W(y)}}$, et $W'(y) = \dfrac{W(y)}{y\big(1 + W(y)\big)}$ pour $y \ne 0$.
+:::
+
+## Question 5 : Tangentes et tracé
+
+::: methode
+Les courbes de $f$ et de $W$ sont symétriques par rapport à la droite $y = x$ : une tangente de pente $m$ devient une tangente de pente $\frac{1}{m}$, et une tangente horizontale devient verticale.
+:::
+
+::: etape En $0$
+$W(0) = 0$ et $W'(0) = \frac{1}{(1 + 0)\,\mathrm{e}^0} = 1$ : la tangente en $0$ a pour équation $y = x$. C’est aussi la tangente à la courbe de $f$ en $0$, puisque $f'(0) = 1$.
+:::
+
+::: etape En $-\frac{1}{\mathrm{e}}$
+$f'(-1) = 0$ : la courbe de $f$ a une tangente horizontale au point $\left(-1, -\frac{1}{\mathrm{e}}\right)$. Par la symétrie d’axe $y = x$, la courbe de $W$ a une tangente **verticale** au point $\left(-\frac{1}{\mathrm{e}}, -1\right)$ : $W$ n’est pas dérivable en $-\frac{1}{\mathrm{e}}$.
+:::
+
+::: etape Position par rapport à $y = x$
+$f(x) - x = x\left(\mathrm{e}^x - 1\right) \ge 0$, car $x$ et $\mathrm{e}^x - 1$ ont le même signe : la courbe de $f$ est au-dessus de la droite $y = x$, et, par symétrie, celle de $W$ est en dessous.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Tangente en $0$ : $y = x$ ; tangente verticale au point $\left(-\frac{1}{\mathrm{e}}, -1\right)$.
+:::
+
+## Partie C : applications
+
+## Question 6 : L’équation $x^x = 2$
+
+::: methode
+On fait apparaître la forme $u\,\mathrm{e}^u$ : avec $u = \ln x$, on a $x\ln x = u\,\mathrm{e}^u$.
+:::
+
+::: etape La transformation
+Pour $x \gt 0$, posons $u = \ln x$, de sorte que $x = \mathrm{e}^u$. Alors
+$$
+\begin{aligned}
+x^x = 2 &\iff x\ln x = \ln 2 \\
+&\iff u\,\mathrm{e}^u = \ln 2
+\end{aligned}
+$$
+:::
+
+::: etape La résolution
+Si $u \le 0$, alors $u\,\mathrm{e}^u \le 0 \lt \ln 2$ : une solution vérifie donc $u \gt 0$, et en particulier $u \in \left[-1\,;+\infty\right[$. Sur cet intervalle, $f$ est bijective : $f(u) = \ln 2$ équivaut à $u = W(\ln 2)$. Réciproquement, $u = W(\ln 2)$ convient. Il y a donc une unique solution, $x = \mathrm{e}^{W(\ln 2)}$.
+:::
+
+::: resultat
+L’unique solution est $x = \mathrm{e}^{W(\ln 2)} = \dfrac{\ln 2}{W(\ln 2)} \approx 1{,}5596$.
+:::
+
+::: retenir
+La seconde écriture vient de $W(\ln 2)\,\mathrm{e}^{W(\ln 2)} = \ln 2$. La fonction $W$ résout toutes les équations où l’inconnue apparaît à la fois dans un produit et dans une exponentielle : elle sert en combinatoire, en physique et en informatique.
+:::
+
+## Question 7 : Le comportement de $W$ en $+\infty$
+
+::: methode
+On part de la relation $W(y)\,\mathrm{e}^{W(y)} = y$ et on lui applique $\ln$ : $\ln W(y) + W(y) = \ln y$. Chaque inégalité se lit sur cette égalité.
+:::
+
+::: etape a) La majoration
+Soit $y \ge \mathrm{e}$ et $w = W(y)$. Comme $W$ est croissante, $w \ge W(\mathrm{e}) = 1 \gt 0$. En appliquant $\ln$ à $w\,\mathrm{e}^w = y$ :
+$$w = \ln y - \ln w$$
+Or $\ln w \ge 0$, donc $w \le \ln y$.
+:::
+
+::: etape a) La minoration
+De $1 \le w \le \ln y$ et de la croissance de $\ln$, on tire $\ln w \le \ln(\ln y)$. En reportant dans $w = \ln y - \ln w$ : $w \ge \ln y - \ln(\ln y)$.
+:::
+
+::: etape b) La limite
+Pour $y \gt \mathrm{e}$, on a $\ln y \gt 1 \gt 0$ ; en divisant l’encadrement par $\ln y$ :
+$$1 - \frac{\ln(\ln y)}{\ln y} \le \frac{W(y)}{\ln y} \le 1$$
+Avec $L = \ln y$, qui tend vers $+\infty$, on a $\frac{\ln(\ln y)}{\ln y} = \frac{\ln L}{L} \to 0$ par croissances comparées. Le théorème des gendarmes conclut.
+:::
+
+::: resultat
+$$\lim_{y \to +\infty} \frac{W(y)}{\ln y} = 1$$
+:::
+
+::: retenir
+$W$ croît vers $+\infty$ « comme $\ln$ », un peu moins vite : $W(y) = \ln y - \ln W(y)$. C’est logique, puisque $f(x) = x\,\mathrm{e}^x$ croît un peu plus vite que $\mathrm{e}^x$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) = (1 + x)\,\mathrm{e}^x$ ; $f$ décroît de $0$ à $-\frac{1}{\mathrm{e}}$ sur $\left]-\infty\,;-1\right]$, puis croît jusqu’à $+\infty$.
+2. Théorème de la bijection sur $\left[-1\,;+\infty\right[$.
+3. $W(0) = 0$, $W(\mathrm{e}) = 1$, $W\left(-\frac{1}{\mathrm{e}}\right) = -1$, $W\left(2\,\mathrm{e}^2\right) = 2$ ; $W(y)$ a le signe de $y$.
+4. $W'(y) = \frac{1}{(1 + W(y))\,\mathrm{e}^{W(y)}} = \frac{W(y)}{y(1 + W(y))}$ ; $W'$ est continue.
+5. Tangente $y = x$ en $0$ ; tangente verticale en $\left(-\frac{1}{\mathrm{e}}, -1\right)$.
+6. $x = \mathrm{e}^{W(\ln 2)} = \frac{\ln 2}{W(\ln 2)} \approx 1{,}56$.
+7. $W(y) = \ln y - \ln W(y)$ ; limite $1$.
+
+===
+
+=== Type concours - Oscillateur forcé : régime permanent et résonance
+Id: 5633
+Difficulté: hard
+Image: v1_n461_ex5633_1_n12_schema.png,v1_n461_ex5633_2_n12_resonance.png
+
+Énoncé: <!-- optitab:1 -->
+Une masse $m$, accrochée à un ressort de raideur $k$ et freinée par un frottement fluide de coefficient $h$, est soumise à une force excitatrice $F(t) = F_0\cos(\omega t)$, avec $\omega \gt 0$.
+
+[IMAGE_1]
+
+Sa position $x(t)$ vérifie $m\,x'' = -k\,x - h\,x' + F_0\cos(\omega t)$. On pose $\omega_0 = \sqrt{\frac{k}{m}}$ et $\lambda = \frac{h}{2m} \gt 0$, et l’on choisit les unités de sorte que $\frac{F_0}{m} = 1$. L’équation devient
+$$(E) \quad x'' + 2\lambda\,x' + \omega_0^2\,x = \cos(\omega t)$$
+1. Montrer que toutes les solutions de l’équation homogène $(H)$ associée tendent vers $0$ en $+\infty$ (on distinguera trois cas).
+2. Régime permanent.
+   - a) Montrer que l’équation $z'' + 2\lambda z' + \omega_0^2 z = \mathrm{e}^{\mathrm{i}\omega t}$ admet une solution de la forme $t \mapsto Z\,\mathrm{e}^{\mathrm{i}\omega t}$, avec $Z = \dfrac{1}{\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega}$.
+   - b) En déduire que $(E)$ admet la solution $x_p(t) = A\cos(\omega t - \varphi)$, où $A = \dfrac{1}{\sqrt{\left(\omega_0^2 - \omega^2\right)^2 + 4\lambda^2\omega^2}}$ et où $\varphi \in \left]0\,;\pi\right[$ vérifie $\cos\varphi = A\left(\omega_0^2 - \omega^2\right)$ et $\sin\varphi = 2\lambda\omega A$.
+3. Montrer que, pour toute solution $x$ de $(E)$, $x(t) - x_p(t)$ tend vers $0$ quand $t$ tend vers $+\infty$. Interpréter.
+4. On regarde l’amplitude comme une fonction des deux variables $\omega$ et $\lambda$ : $A(\omega, \lambda) = D(\omega, \lambda)^{-1/2}$, où $D(\omega, \lambda) = \left(\omega_0^2 - \omega^2\right)^2 + 4\lambda^2\omega^2$.
+   - a) Calculer $\dfrac{\partial A}{\partial \lambda}$. Interpréter son signe.
+   - b) Calculer $\dfrac{\partial A}{\partial \omega}$. En déduire que, si $\lambda \lt \frac{\omega_0}{\sqrt{2}}$, la fonction $\omega \mapsto A(\omega, \lambda)$ atteint sur $\left]0\,;+\infty\right[$ un maximum en $\omega_r = \sqrt{\omega_0^2 - 2\lambda^2}$, égal à $A_{\max} = \dfrac{1}{2\lambda\sqrt{\omega_0^2 - \lambda^2}}$ (c’est la **résonance**), et que, si $\lambda \ge \frac{\omega_0}{\sqrt{2}}$, cette fonction est strictement décroissante.
+   - c) Application numérique : $\omega_0 = 1\ \mathrm{rad/s}$ et $\lambda = 0{,}1\ \mathrm{s}^{-1}$. Calculer $\omega_r$ et $A_{\max}$, et comparer à l’amplitude $A(\omega, \lambda)$ quand $\omega$ tend vers $0$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le régime libre s’éteint
+
+::: methode
+On résout l’équation caractéristique en distinguant le signe de son discriminant ; dans chaque cas, on montre que chaque terme de la solution tend vers $0$, parce que les racines ont une partie réelle strictement négative.
+:::
+
+::: etape L’équation caractéristique
+$r^2 + 2\lambda r + \omega_0^2 = 0$ a pour discriminant $\Delta = 4\left(\lambda^2 - \omega_0^2\right)$.
+:::
+
+::: etape Premier cas : $\lambda \gt \omega_0$
+Les racines $r_{1,2} = -\lambda \pm \sqrt{\lambda^2 - \omega_0^2}$ sont réelles. Comme $0 \lt \lambda^2 - \omega_0^2 \lt \lambda^2$, on a $\sqrt{\lambda^2 - \omega_0^2} \lt \lambda$ : les deux racines sont strictement négatives, et $A\,\mathrm{e}^{r_1 t} + B\,\mathrm{e}^{r_2 t} \to 0$.
+:::
+
+::: etape Deuxième cas : $\lambda = \omega_0$
+Racine double $-\lambda$ : les solutions sont $(A + Bt)\,\mathrm{e}^{-\lambda t}$. Le terme $t\,\mathrm{e}^{-\lambda t}$ tend vers $0$ par croissances comparées, donc la solution aussi.
+:::
+
+::: etape Troisième cas : $\lambda \lt \omega_0$
+Racines $-\lambda \pm \mathrm{i}\Omega$, avec $\Omega = \sqrt{\omega_0^2 - \lambda^2}$ : les solutions sont $\mathrm{e}^{-\lambda t}\big(A\cos(\Omega t) + B\sin(\Omega t)\big)$. Par l’inégalité triangulaire, $\big|A\cos(\Omega t) + B\sin(\Omega t)\big| \le |A| + |B|$ : la valeur absolue de la solution est majorée par $\big(|A| + |B|\big)\,\mathrm{e}^{-\lambda t}$, qui tend vers $0$.
+:::
+
+::: resultat
+Dans les trois cas, toute solution de $(H)$ tend vers $0$ en $+\infty$ : grâce au frottement ($\lambda \gt 0$), le mouvement libre s’éteint.
+:::
+
+## Question 2 : Le régime permanent
+
+::: methode
+Le second membre $\cos(\omega t)$ est la partie réelle de $\mathrm{e}^{\mathrm{i}\omega t}$. On résout l’équation complexe, où la dérivation se réduit à une multiplication par $\mathrm{i}\omega$, puis on prend la partie réelle, ce qui est légitime car les coefficients $2\lambda$ et $\omega_0^2$ sont réels.
+:::
+
+::: etape a) La solution complexe
+Pour $z(t) = Z\,\mathrm{e}^{\mathrm{i}\omega t}$, on a $z' = \mathrm{i}\omega z$ et $z'' = -\omega^2 z$, donc
+$$
+\begin{aligned}
+&z'' + 2\lambda z' + \omega_0^2 z \\
+&= \left(\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega\right) Z\,\mathrm{e}^{\mathrm{i}\omega t}
+\end{aligned}
+$$
+Le complexe $\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega$ n’est pas nul, car sa partie imaginaire $2\lambda\omega$ est strictement positive : le choix $Z = \dfrac{1}{\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega}$ convient.
+:::
+
+::: etape b) Module et argument
+Notons $R = \sqrt{\left(\omega_0^2 - \omega^2\right)^2 + 4\lambda^2\omega^2} = \frac{1}{A}$ le module de $\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega$, et $\varphi$ un argument. Sa partie imaginaire étant strictement positive, on peut choisir $\varphi \in \left]0\,;\pi\right[$, avec
+$$\cos\varphi = \frac{\omega_0^2 - \omega^2}{R} = A\left(\omega_0^2 - \omega^2\right)$$
+$$\sin\varphi = \frac{2\lambda\omega}{R} = 2\lambda\omega A$$
+:::
+
+::: etape b) Retour aux réels
+Alors $Z = \dfrac{1}{R\,\mathrm{e}^{\mathrm{i}\varphi}} = A\,\mathrm{e}^{-\mathrm{i}\varphi}$ et $z(t) = A\,\mathrm{e}^{\mathrm{i}(\omega t - \varphi)}$. En prenant la partie réelle des deux membres de l’équation vérifiée par $z$, on voit que $x_p = \operatorname{Re} z$ vérifie $(E)$ :
+$$x_p(t) = A\cos(\omega t - \varphi)$$
+:::
+
+::: resultat
+$(E)$ admet la solution $x_p(t) = A\cos(\omega t - \varphi)$, avec $A = \dfrac{1}{\sqrt{\left(\omega_0^2 - \omega^2\right)^2 + 4\lambda^2\omega^2}}$ et $\varphi \in \left]0\,;\pi\right[$ : le système oscille à la pulsation **imposée** $\omega$, avec un retard de phase $\varphi$.
+:::
+
+## Question 3 : Régime transitoire et régime permanent
+
+::: methode
+La différence de deux solutions de $(E)$ est solution de l’équation homogène : on applique la question 1.
+:::
+
+::: etape La différence
+Si $x$ est solution de $(E)$, alors $x - x_p$ est solution de $(H)$, d’après la structure des solutions. D’après la question 1, $x(t) - x_p(t) \to 0$.
+:::
+
+::: resultat
+Quelles que soient les conditions initiales, $x(t) - x_p(t) \to 0$ : après un **régime transitoire**, qui dépend des conditions initiales et s’éteint, il ne reste que le **régime permanent** $x_p$, qui n’en dépend pas.
+:::
+
+## Question 4 : La résonance
+
+::: methode
+$\frac{\partial A}{\partial \lambda}$ et $\frac{\partial A}{\partial \omega}$ se calculent comme des dérivées ordinaires, l’autre variable étant fixée ; on dérive $A = D^{-1/2}$ comme la composée de $D$ et de $u \mapsto u^{-1/2}$. Le signe de $\frac{\partial A}{\partial \omega}$ donne les variations de $\omega \mapsto A(\omega, \lambda)$.
+:::
+
+::: etape a) La dérivée par rapport à $\lambda$
+$\frac{\partial D}{\partial \lambda} = 8\lambda\omega^2$, donc
+$$
+\begin{aligned}
+\frac{\partial A}{\partial \lambda} &= -\frac{1}{2}D^{-3/2} \times 8\lambda\omega^2 \\
+&= -\frac{4\lambda\omega^2}{D^{3/2}} \lt 0
+\end{aligned}
+$$
+À pulsation $\omega$ fixée, l’amplitude diminue quand l’amortissement augmente.
+:::
+
+::: etape b) La dérivée par rapport à $\omega$
+$$
+\begin{aligned}
+\frac{\partial D}{\partial \omega} &= -4\omega\left(\omega_0^2 - \omega^2\right) + 8\lambda^2\omega \\
+&= -4\omega\left(\omega_0^2 - 2\lambda^2 - \omega^2\right)
+\end{aligned}
+$$
+donc
+$$
+\begin{aligned}
+\frac{\partial A}{\partial \omega} &= -\frac{1}{2}D^{-3/2}\frac{\partial D}{\partial \omega} \\
+&= \frac{2\omega\left(\omega_0^2 - 2\lambda^2 - \omega^2\right)}{D^{3/2}}
+\end{aligned}
+$$
+Pour $\omega \gt 0$, cette dérivée a le signe de $\omega_0^2 - 2\lambda^2 - \omega^2$.
+:::
+
+::: etape b) Si $\lambda \lt \frac{\omega_0}{\sqrt{2}}$
+Alors $\omega_0^2 - 2\lambda^2 \gt 0$ : la dérivée est strictement positive pour $0 \lt \omega \lt \omega_r$ et strictement négative pour $\omega \gt \omega_r$, avec $\omega_r = \sqrt{\omega_0^2 - 2\lambda^2}$. Le maximum est atteint en $\omega_r$, où
+$$
+\begin{aligned}
+&D(\omega_r, \lambda) \\
+&= \left(2\lambda^2\right)^2 + 4\lambda^2\left(\omega_0^2 - 2\lambda^2\right) \\
+&= 4\lambda^2\left(\omega_0^2 - \lambda^2\right)
+\end{aligned}
+$$
+d’où $A_{\max} = \dfrac{1}{2\lambda\sqrt{\omega_0^2 - \lambda^2}}$.
+:::
+
+::: etape b) Si $\lambda \ge \frac{\omega_0}{\sqrt{2}}$
+Alors $\omega_0^2 - 2\lambda^2 \le 0$, et la dérivée est strictement négative pour tout $\omega \gt 0$ : l’amplitude décroît strictement, il n’y a pas de résonance.
+:::
+
+::: etape c) Application numérique
+$\omega_r = \sqrt{1 - 0{,}02} = \sqrt{0{,}98}$, soit environ $0{,}990\ \mathrm{rad/s}$, et $A_{\max} = \dfrac{1}{0{,}2\sqrt{0{,}99}} \approx 5{,}03$. Quand $\omega \to 0$, $A(\omega, \lambda) \to \frac{1}{\omega_0^2} = 1$ : à la résonance, l’amplitude est environ $5$ fois plus grande qu’en régime presque statique.
+:::
+
+[IMAGE_2]
+
+::: resultat
+- $\dfrac{\partial A}{\partial \lambda} = -\dfrac{4\lambda\omega^2}{D^{3/2}} \lt 0$ ;
+- résonance si et seulement si $\lambda \lt \dfrac{\omega_0}{\sqrt{2}}$, en $\omega_r = \sqrt{\omega_0^2 - 2\lambda^2}$, avec $A_{\max} = \dfrac{1}{2\lambda\sqrt{\omega_0^2 - \lambda^2}}$ ;
+- pour $\omega_0 = 1$ et $\lambda = 0{,}1$ : $\omega_r \approx 0{,}990$ et $A_{\max} \approx 5{,}03$, contre $1$ en basse fréquence.
+:::
+
+::: retenir
+Plus l’amortissement est faible, plus le pic de résonance est haut et proche de $\omega_0$ : $A_{\max} \approx \dfrac{1}{2\lambda\omega_0}$ quand $\lambda$ est petit. C’est ce qui rend dangereuses les vibrations d’un pont ou d’une machine à leur fréquence propre, et utile un circuit RLC qui sélectionne une fréquence radio.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les racines de $r^2 + 2\lambda r + \omega_0^2$ ont une partie réelle strictement négative : toute solution de $(H)$ tend vers $0$.
+2. $Z = \frac{1}{\omega_0^2 - \omega^2 + 2\mathrm{i}\lambda\omega} = A\,\mathrm{e}^{-\mathrm{i}\varphi}$ ; $x_p = \operatorname{Re}\left(Z\,\mathrm{e}^{\mathrm{i}\omega t}\right) = A\cos(\omega t - \varphi)$.
+3. $x - x_p$ est solution de $(H)$, donc tend vers $0$ : le régime transitoire s’éteint.
+4. a) $\frac{\partial A}{\partial \lambda} = -\frac{4\lambda\omega^2}{D^{3/2}} \lt 0$ ; b) $\frac{\partial A}{\partial \omega} = \frac{2\omega(\omega_0^2 - 2\lambda^2 - \omega^2)}{D^{3/2}}$, résonance en $\omega_r$ si $\lambda \lt \frac{\omega_0}{\sqrt{2}}$ ; c) $\omega_r \approx 0{,}990$, $A_{\max} \approx 5{,}03$.
+
+===

@@ -83,3 +83,9 @@ Relecture : cours mobile intégral, fiche et exercices 3, 5, 15, 18, énoncés e
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 33
+Vérifié question par question : chaque partie du cours et chaque exercice a déjà sa figure (énoncé et corrigé) ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 08 h 18
+477 contrôles refaits (mesures d'angles recalculées sur les figures), aucun faux ; 4 erreurs fréquentes ajoutées (2957, 2960, 2965, 2972), 8 rangées sous leur question ; schéma 2962 : noms A et B rapprochés de leur point ; verif mis à jour

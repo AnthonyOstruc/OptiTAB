@@ -1,0 +1,102 @@
+Titre: Espaces préhilbertiens réels
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : produit scalaire et exemples de référence, norme, polarisation, inégalités de Cauchy-Schwarz et triangulaire, orthogonalité, Pythagore, Gram-Schmidt, bases orthonormées, supplémentaire orthogonal, projection orthogonale et distance. Programme de MPSI / MP2I, espaces vectoriels réels.
+:::
+
+## I. Produit scalaire
+
+1. **Produit scalaire** sur $E$ : forme **bilinéaire**, **symétrique**, **définie positive** ($\langle x, x \rangle \ge 0$, nul seulement pour $x = 0$). Préhilbertien réel = muni d’un produit scalaire ; **euclidien** = de plus de dimension finie.
+2. Pour le prouver : symétrie, linéarité à gauche, positivité, puis le point délicat : $\langle x, x \rangle = 0 \Rightarrow x = 0$.
+
+| Espace | Produit scalaire de référence |
+|---|---|
+| $\mathbb{R}^n$ | $\sum x_i y_i = X^\top Y$ |
+| $\mathcal{M}_{n,p}(\mathbb{R})$ | $\operatorname{tr}\big(A^\top B\big) = \sum a_{i,j}b_{i,j}$ |
+| $\mathcal{C}\big([a\,;b], \mathbb{R}\big)$, $a \lt b$ | $\int_a^b fg$ |
+| $\mathbb{R}[X]$ | $\int_a^b PQ$, ou avec un poids $w \gt 0$ |
+
+## II. Norme
+
+::: formule Norme, distance, identités
+$$\|x\| = \sqrt{\langle x, x \rangle}$$
+$$d(x, y) = \|x - y\|$$
+$$\|x \pm y\|^2 = \|x\|^2 + \|y\|^2 \pm 2\langle x, y \rangle$$
+:::
+
+- **Polarisation** : $\langle x, y \rangle = \frac{1}{4}\big(\|x + y\|^2 - \|x - y\|^2\big)$ : la norme détermine le produit scalaire.
+- **Parallélogramme** : $\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2$.
+
+[IMAGE_1]
+
+::: formule Cauchy-Schwarz et inégalité triangulaire
+$$|\langle x, y \rangle| \le \|x\|\,\|y\|$$
+égalité $\iff$ $(x, y)$ liée.
+$$\|x + y\| \le \|x\| + \|y\|$$
+égalité $\iff$ $x = 0$ ou $y = \lambda x$ avec $\lambda \ge 0$.
+:::
+
+Preuve de Cauchy-Schwarz : le trinôme $t \mapsto \|x + ty\|^2$ est positif, donc de discriminant négatif ou nul. Usages : $\big(\sum a_k\big)^2 \le n\sum a_k^2$ ; $\big(\int fg\big)^2 \le \int f^2 \int g^2$.
+
+## III. Orthogonalité
+
+1. $x \perp y \iff \langle x, y \rangle = 0$. $A^\perp = \{x \mid \forall a \in A,\ \langle x, a \rangle = 0\}$ est **toujours un sous-espace** ; $A^\perp = \operatorname{Vect}(A)^\perp$ ; $F \cap F^\perp = \{0\}$.
+2. Si $F = \operatorname{Vect}(f_1, \dots, f_p)$ : $x \in F^\perp \iff \langle x, f_i \rangle = 0$ pour tout $i$.
+3. Famille orthogonale de vecteurs **non nuls** $\Rightarrow$ libre. Orthonormée : $\langle e_i, e_j \rangle = \delta_{i,j}$.
+4. **Pythagore** : $x \perp y \iff \|x + y\|^2 = \|x\|^2 + \|y\|^2$ ; famille orthogonale : $\big\|\sum x_i\big\|^2 = \sum \|x_i\|^2$.
+
+::: formule Gram-Schmidt
+$$w_k = v_k - \sum_{i=1}^{k-1} \frac{\langle v_k, w_i \rangle}{\|w_i\|^2}\, w_i$$
+$$e_k = \frac{w_k}{\|w_k\|}$$
+$\operatorname{Vect}(e_1, \dots, e_k) = \operatorname{Vect}(v_1, \dots, v_k)$ et $\langle e_k, v_k \rangle \gt 0$.
+:::
+
+[IMAGE_2]
+
+## IV. Bases orthonormées
+
+1. Tout espace euclidien non nul a une base orthonormée ; toute famille orthonormée se **complète** en une base orthonormée.
+2. Dans une base orthonormée $(e_i)$ : $x = \sum \langle x, e_i \rangle e_i$, $\langle x, y \rangle = \sum x_i y_i = X^\top Y$, $\|x\|^2 = \sum x_i^2$.
+
+## V. Projection orthogonale et distance
+
+::: formule Supplémentaire orthogonal ($F$ de dimension finie)
+$$E = F \oplus F^\perp$$
+$$p_F(x) = \sum_{i=1}^{p} \langle x, e_i \rangle e_i$$
+dans une base orthonormée $(e_1, \dots, e_p)$ de $F$. En dimension $n$ : $\dim F^\perp = n - \dim F$ et $\big(F^\perp\big)^\perp = F$.
+:::
+
+- $p_F(x)$ = l’unique $y \in F$ tel que $x - y \perp F$ (conditions $\langle x - y, f_i \rangle = 0$).
+- **Distance** : $d(x, F) = \|x - p_F(x)\|$, atteinte seulement en $p_F(x)$ ; $d(x, F)^2 = \|x\|^2 - \|p_F(x)\|^2$.
+
+[IMAGE_3]
+
+::: formule Droite $D = \operatorname{Vect}(u)$
+$$p_D(x) = \frac{\langle x, u \rangle}{\|u\|^2}\,u$$
+$$d(x, D)^2 = \|x\|^2 - \frac{\langle x, u \rangle^2}{\|u\|^2}$$
+:::
+
+::: formule Hyperplan $H = u^\perp$ (dimension finie)
+$$p_H(x) = x - \frac{\langle x, u \rangle}{\|u\|^2}\,u$$
+$$d(x, H) = \frac{|\langle x, u \rangle|}{\|u\|}$$
+:::
+
+Vecteur normal : en dimension finie, tout hyperplan est $u^\perp$ ; en base orthonormée, $\sum a_i x_i = 0$ a pour vecteur normal $(a_1, \dots, a_n)$.
+
+**Méthode d’approximation** : écrire la quantité à minimiser comme $\|x - y\|^2$, $y$ parcourant un sous-espace $F$ de dimension finie ; le minimum est $d(x, F)^2$, atteint en $p_F(x)$. Constante la plus proche de $f$ = sa valeur moyenne ; droite des moindres carrés = une projection orthogonale dans $\mathbb{R}^n$.
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Oublier le caractère **défini** : sur $\mathbb{R}^2$, $(x, y) \mapsto x_1y_1$ est bilinéaire, symétrique et positive, mais elle s’annule en $x = y = (0, 1)$.
+2. Utiliser $\langle x, y \rangle = \sum x_i y_i$ ou $x_i = \langle x, e_i \rangle$ dans une base **non orthonormée**.
+3. Oublier de normaliser à la fin de Gram-Schmidt, ou normaliser trop tôt et traîner des racines carrées.
+4. Croire que l’égalité de Pythagore pour trois vecteurs entraîne leur orthogonalité deux à deux : c’est faux.
+5. Appliquer $E = F \oplus F^\perp$ ou $\big(F^\perp\big)^\perp = F$ à un sous-espace de dimension infinie.
+6. Confondre projection orthogonale et projection oblique : seule la première donne le point le plus proche.
+:::
+
+::: remarque Réflexe
+Un produit scalaire ? Les trois règles, le caractère défini en dernier. Une inégalité sur une somme ou une intégrale de produits ? Cauchy-Schwarz, avec les bons vecteurs. Une base orthonormée ? Gram-Schmidt. Un minimum de somme ou d’intégrale de carrés ? Une distance : projeter.
+:::

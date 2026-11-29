@@ -1,0 +1,104 @@
+Titre: Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : définition de la limite, grands théorèmes de la continuité, dérivabilité, Rolle et accroissements finis, vitesse de convergence, classe $\mathcal{C}^k$, convexité. Programme de MPSI / MP2I.
+:::
+
+## I. Limites et continuité
+
+::: formule Limite finie en un point $a$
+$$
+\begin{aligned}
+&\forall \varepsilon \gt 0,\ \exists \delta \gt 0,\ \forall x \in I, \\
+&|x - a| \le \delta \Rightarrow |f(x) - \ell| \le \varepsilon
+\end{aligned}
+$$
+:::
+
+1. Limite **unique** ; si $f$ est définie en $a$ et a une limite en $a$, c’est $f(a)$ ; limite finie $\Rightarrow$ $f$ bornée au voisinage de $a$.
+2. **Séquentielle** : $f(x) \to \ell$ en $a$ $\iff$ pour toute suite $x_n \to a$ de $I$, $f(x_n) \to \ell$. Deux suites, deux limites : pas de limite.
+3. Opérations, composition, passage à la limite (inégalités **larges**), encadrement, minoration, majoration : comme pour les suites.
+4. **Limite monotone** : $f$ croissante sur $]a\,;b[$ a une limite en $b^-$ (égale à $\sup f$) et en $a^+$ ; en un point intérieur, $f(c^-) \le f(c) \le f(c^+)$.
+5. **Continuité** en $a$ : $f(x) \to f(a)$. Prolongement par continuité si $\lim\limits_{x \to a,\, x \ne a} f(x) = \ell$ réel.
+
+## II. Continuité sur un intervalle
+
+1. **TVI** : $f$ continue sur un intervalle, tout $k$ entre $f(a)$ et $f(b)$ est atteint. Dichotomie : erreur $\frac{b - a}{2^n}$.
+2. $f$ continue : l’image d’un **intervalle** est un intervalle ; l’image d’un **segment** est un segment $[\min f\,;\max f]$ (**bornes atteintes**).
+3. Continue et **injective** sur un intervalle $\Rightarrow$ strictement monotone.
+4. **Bijection** : continue et strictement monotone sur $I$ $\Rightarrow$ bijection de $I$ sur l’intervalle $f(I)$, réciproque **continue**, de même monotonie.
+
+[IMAGE_1]
+
+## III. Dérivabilité
+
+::: formule Développement limité à l’ordre 1
+$$f(a + h) = f(a) + f'(a)h + h\,\varepsilon(h)$$
+$$\varepsilon(h) \xrightarrow[h \to 0]{} 0$$
+:::
+
+1. $f'(a) = \lim\limits_{x \to a,\, x \ne a} \frac{f(x) - f(a)}{x - a}$ ; tangente $y = f(a) + f'(a)(x - a)$ ; vitesse instantanée.
+2. Dérivable $\Rightarrow$ continue (réciproque fausse : $|x|$ en $0$). Point anguleux : $f'_g(a) \ne f'_d(a)$.
+3. $(g \circ f)'(a) = f'(a)\,g'(f(a))$ ; $\left(f^{-1}\right)'(b) = \frac{1}{f'(a)}$ si $b = f(a)$ et $f'(a) \ne 0$ (sinon tangente verticale).
+4. **Extremum local en un point intérieur** $\Rightarrow$ $f'(a) = 0$ (réciproque fausse : $x^3$ ; rien au bord).
+5. **Euler** : $y_{k+1} = y_k + h\,F(t_k, y_k)$ pour $y' = F(t, y)$.
+
+## IV. Rolle et accroissements finis
+
+$f$ continue sur $[a\,;b]$, dérivable sur $]a\,;b[$ :
+1. **Rolle** : $f(a) = f(b)$ $\Rightarrow$ $\exists c \in \left]a\,;b\right[,\ f'(c) = 0$.
+2. **Égalité** : $\exists c \in \left]a\,;b\right[,\ f(b) - f(a) = f'(c)(b - a)$.
+3. **Inégalité** : $|f'| \le K$ $\Rightarrow$ $|f(x) - f(y)| \le K|x - y|$ ($K$-lipschitzienne, donc continue).
+4. Sur un **intervalle** : $f' = 0 \iff$ constante ; $f' \ge 0 \iff$ croissante ; $f' \gt 0$ sauf en un nombre fini de points $\Rightarrow$ strictement croissante.
+5. **Limite de la dérivée** : $f$ continue en $a$ et $f'(x) \to \ell$ $\Rightarrow$ $f'(a) = \ell$ ($\ell$ réel) ; tangente verticale si $\ell = \pm\infty$.
+
+[IMAGE_2]
+
+## V. Suites récurrentes, classe $\mathcal{C}^k$, fonctions complexes
+
+1. $f(I) \subset I$, $f(\ell) = \ell$, $|f'| \le k \lt 1$ sur $I$ : $|u_n - \ell| \le k^n |u_0 - \ell|$ (géométrique). Si $|f'(\ell)| \gt 1$ : seules les suites stationnaires tendent vers $\ell$.
+2. **Newton** : $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$, convergence quadratique (décimales doublées).
+
+| Vitesse | Erreur | $10^{-6}$ demande |
+|---|---|---|
+| lente | $e_n \approx \frac{1}{n}$ | $\approx 10^6$ itérations |
+| géométrique | $e_{n+1} \le k\,e_n$ | $\approx \frac{6}{-\log_{10} k}$ |
+| quadratique | $e_{n+1} \le C\,e_n^2$ | quelques itérations |
+
+3. **Leibniz** : $(fg)^{(n)} = \displaystyle\sum_{k=0}^{n} \binom{n}{k} f^{(k)} g^{(n-k)}$ ; $\mathcal{C}^k$ stable par somme, produit, quotient, composée, réciproque.
+4. **Complexes** : limite, continuité, dérivée par $\operatorname{Re}$ et $\operatorname{Im}$. Pas de TVI, pas de Rolle ($\mathrm{e}^{\mathrm{i}t}$) ; inégalité des accroissements finis vraie si $f$ est $\mathcal{C}^1$.
+
+## VI. Convexité
+
+::: formule Définition
+$$
+\begin{aligned}
+&f\big((1 - \lambda)x + \lambda y\big) \\
+&\le (1 - \lambda)f(x) + \lambda f(y)
+\end{aligned}
+$$
+:::
+
+1. Courbe **sous ses cordes** sur $[x\,;y]$, au-dessus en dehors.
+2. **Jensen** : $f\left(\sum \lambda_i x_i\right) \le \sum \lambda_i f(x_i)$ si $\lambda_i \ge 0$ et $\sum \lambda_i = 1$.
+3. Convexe $\iff$ pentes $\frac{f(x) - f(a)}{x - a}$ croissantes $\iff$ ($f$ dérivable) $f'$ croissante $\iff$ ($f$ deux fois dérivable) $f'' \ge 0$.
+4. Convexe dérivable : courbe **au-dessus de ses tangentes**, $f(x) \ge f(a) + f'(a)(x - a)$.
+
+[IMAGE_3]
+
+## VII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. TVI sans **intervalle** ou sans **continuité** ; bornes atteintes sur un intervalle qui n’est pas un **segment**.
+2. Rolle ou accroissements finis sans la **continuité aux bornes** ; croire que $c$ est unique ou connu.
+3. Conclure $f'(a) = 0$ pour un extremum **au bord**, ou un extremum à partir de $f'(a) = 0$.
+4. Croire que $f'$ sans limite en $a$ empêche la dérivabilité : $x^2 \sin\frac{1}{x}$ est dérivable en $0$.
+5. Utiliser $|f'| \le k \lt 1$ hors d’un intervalle **stable** contenant tous les termes.
+6. Signe de $f'$ et monotonie sur une réunion d’intervalles ($\frac{1}{x}$ sur $\mathbb{R}^*$).
+7. Écrire Rolle ou l’égalité des accroissements finis pour une fonction à valeurs complexes.
+:::
+
+::: remarque Réflexe
+Une figure d’abord : le graphe montre presque toujours quel théorème utiliser (une valeur atteinte : TVI ; un extremum : bornes atteintes ; une pente : accroissements finis ; une corde ou une tangente : convexité).
+:::

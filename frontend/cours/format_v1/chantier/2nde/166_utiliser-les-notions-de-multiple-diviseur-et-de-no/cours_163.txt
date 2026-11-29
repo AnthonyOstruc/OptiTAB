@@ -2,7 +2,7 @@ Titre: Utiliser les notions de multiple, diviseur et de nombre premier
 
 <!-- optitab:1 -->
 ::: objectifs
-Utiliser les notions de multiple et de diviseur, raisonner sur les nombres pairs et impairs, reconnaître un nombre premier, décomposer un entier en produit de facteurs premiers et l’utiliser pour simplifier une fraction ou résoudre un problème.
+Utiliser les notions de multiple et de diviseur et la division euclidienne, raisonner sur les nombres pairs et impairs, rendre une fraction irréductible et modéliser des problèmes de partage ou de rendez-vous. Pour aller plus loin : nombres premiers et décomposition en facteurs premiers.
 :::
 
 ## I. Multiples et diviseurs
@@ -41,6 +41,58 @@ Par exemple, avec $a = 7$ : $35 + 56 = 7 \times 5 + 7 \times 8 = 7 \times 13$.
 Ainsi $4\,512$ est divisible par $3$ car $4 + 5 + 1 + 2 = 12$.
 :::
 
+::: methode Lister les diviseurs d’un entier
+On cherche les produits de deux entiers égaux au nombre, en essayant $1$, $2$, $3$… jusqu’à ce que les deux facteurs se rejoignent. Pour $60$ : $1 \times 60$, $2 \times 30$, $3 \times 20$, $4 \times 15$, $5 \times 12$, $6 \times 10$. Les diviseurs positifs de $60$ sont donc $1$, $2$, $3$, $4$, $5$, $6$, $10$, $12$, $15$, $20$, $30$ et $60$.
+:::
+
+::: definition Division euclidienne
+Soient $a$ un entier naturel et $b$ un entier naturel non nul. Il existe un unique couple d’entiers $(q\,;r)$ tel que
+
+$$a = b \times q + r \quad \text{avec} \quad 0 \le r \lt b$$
+
+$q$ est le **quotient** et $r$ le **reste** de la division euclidienne de $a$ par $b$.
+:::
+
+::: propriete Reste nul
+$a$ est un multiple de $b$ si et seulement si le reste de la division euclidienne de $a$ par $b$ est nul.
+:::
+
+::: exemple
+$100 = 7 \times 14 + 2$, avec $0 \le 2 \lt 7$ : le reste n’est pas nul, $100$ n’est pas un multiple de $7$. En revanche, $105 = 7 \times 15$ en est un.
+:::
+
+::: propriete Autres règles sur les multiples
+- La différence de deux multiples de $a$ est un multiple de $a$.
+- Si $a$ divise $b$ et si $b$ divise $c$, alors $a$ divise $c$ : par exemple, $3$ divise $12$ et $12$ divise $60$, donc $3$ divise $60$.
+:::
+
+::: demonstration Si $a$ divise $b$ et $b$ divise $c$, alors $a$ divise $c$
+Il existe des entiers $k$ et $k'$ tels que $b = k \times a$ et $c = k' \times b$. Alors $c = k' \times k \times a = (k'k) \times a$, et $k'k$ est un entier : $c$ est un multiple de $a$.
+:::
+
+::: methode Montrer qu’un nombre est un multiple de $a$
+On l’écrit sous la forme $a \times k$ avec $k$ **entier**, en factorisant si besoin. Par exemple, $15n + 10 = 5(3n + 2)$ est un multiple de $5$ pour tout entier $n$, car $3n + 2$ est un entier.
+:::
+
+::: remarque Critères de divisibilité par $4$ et par $6$
+- Par $4$ : un nombre est divisible par $4$ lorsque le nombre formé par ses deux derniers chiffres l’est. En effet, $100 = 4 \times 25$ : par exemple, $1\,428 = 14 \times 100 + 28$, somme de deux multiples de $4$.
+- Par $6$ : un nombre est divisible par $6$ lorsqu’il est divisible par $2$ **et** par $3$. Ainsi $5\,040$ est pair et $5 + 0 + 4 + 0 = 9$ : il est divisible par $6$.
+:::
+
+::: exemple Somme de trois entiers consécutifs
+Trois entiers consécutifs s’écrivent $n$, $n + 1$ et $n + 2$, avec $n$ entier. Leur somme vaut $3n + 3 = 3(n + 1)$, et $n + 1$ est un entier : la somme de trois entiers consécutifs est toujours un multiple de $3$. Par exemple, $17 + 18 + 19 = 54 = 3 \times 18$.
+:::
+
+::: attention
+- $0$ est un multiple de tout entier : $0 = 0 \times a$.
+- « $a$ divise $b$ » ne veut pas dire « $b$ divise $a$ » : $3$ divise $12$, mais $12$ ne divise pas $3$.
+- Une égalité comme $57 = 2 \times 28{,}5$ ne prouve rien : le facteur doit être un **entier**.
+:::
+
+::: remarque Un peu d’histoire
+La division euclidienne porte le nom d’Euclide (vers $300$ avant J.-C.). Dans ses *Éléments*, il l’utilise pour trouver le plus grand diviseur commun de deux nombres par des divisions successives : c’est l’algorithme d’Euclide, encore utilisé aujourd’hui par les ordinateurs.
+:::
+
 ## II. Nombres pairs et impairs
 
 ::: definition
@@ -71,7 +123,36 @@ Comme $2k^2 + 2k$ est un entier, $n^2$ est de la forme $2k' + 1$ : il est impair
 Pour prouver qu’un résultat est vrai pour **tous** les entiers, on écrit l’entier sous la forme $2k$ ou $2k + 1$ et on calcule. Un exemple ne suffit pas : il ne fait que vérifier un cas.
 :::
 
-## III. Nombres premiers
+::: propriete Somme et produit de nombres pairs et impairs
+- pair $+$ pair $=$ pair ; impair $+$ impair $=$ pair ; pair $+$ impair $=$ impair.
+- Le produit d’un nombre pair par un entier est pair ; impair $\times$ impair $=$ impair.
+:::
+
+::: demonstration pair + impair = impair
+Soient $a = 2k$ un nombre pair et $b = 2k' + 1$ un nombre impair, avec $k$ et $k'$ entiers. Alors $a + b = 2k + 2k' + 1 = 2(k + k') + 1$, et $k + k'$ est un entier : $a + b$ est impair.
+:::
+
+::: demonstration impair × impair = impair
+Soient $a = 2k + 1$ et $b = 2k' + 1$, avec $k$ et $k'$ entiers. Alors $ab = 4kk' + 2k + 2k' + 1$, soit $2(2kk' + k + k') + 1$, et $2kk' + k + k'$ est un entier : le produit de deux nombres impairs est impair. On retrouve le cas particulier du carré d’un nombre impair.
+:::
+
+::: exemple Deux entiers consécutifs
+Parmi deux entiers consécutifs $n$ et $n + 1$, l’un est pair : leur produit $n(n + 1)$ est donc toujours pair. Par exemple, $7 \times 8 = 56$ et $12 \times 13 = 156$.
+:::
+
+::: exemple Le carré d’un nombre pair
+Si $n = 2k$, alors $n^2 = 4k^2$ : le carré d’un nombre pair est un multiple de $4$. Par exemple, $6^2 = 36 = 4 \times 9$. Un nombre est pair si et seulement si son chiffre des unités est pair : $0$, $2$, $4$, $6$ ou $8$.
+:::
+
+::: attention
+Pour deux nombres quelconques, on utilise deux lettres différentes : $2k + 1$ et $2k' + 1$. Avec la même lettre, on ne traiterait que le cas de deux nombres égaux.
+:::
+
+## III. Pour aller plus loin : nombres premiers
+
+::: remarque Programme de Seconde 2026
+Depuis la rentrée 2026, les nombres premiers ne figurent plus au programme de Seconde. Cette partie est un approfondissement, utile pour simplifier des fractions.
+:::
 
 ::: definition
 Un entier naturel est **premier** s’il admet exactement deux diviseurs positifs : $1$ et lui-même.
@@ -109,7 +190,19 @@ $$
 
 ## IV. Applications
 
-::: exemple Rendre une fraction irréductible
+::: definition Fraction irréductible
+Une fraction $\dfrac{a}{b}$ est **irréductible** lorsque $a$ et $b$ n’ont pas d’autre diviseur commun positif que $1$.
+:::
+
+::: methode Rendre une fraction irréductible
+On divise le numérateur et le dénominateur par un diviseur commun, repéré grâce aux critères de divisibilité, et l’on recommence tant que c’est possible :
+
+$$\frac{90}{150} = \frac{9}{15} = \frac{3}{5}$$
+
+On a divisé par $10$, puis par $3$. On peut aussi diviser directement par le plus grand diviseur commun, ici $30$.
+:::
+
+::: exemple Avec la décomposition en facteurs premiers (approfondissement)
 On décompose le numérateur et le dénominateur, puis on simplifie par les facteurs communs :
 $$
 \begin{aligned}
@@ -123,6 +216,30 @@ $$
 Un fleuriste a $84$ roses et $126$ tulipes. Il veut faire le plus grand nombre de bouquets identiques en utilisant toutes les fleurs.
 
 Le nombre de bouquets doit diviser $84$ et $126$. Les facteurs communs aux deux décompositions donnent le plus grand diviseur commun : $2 \times 3 \times 7 = 42$. Il fait donc $42$ bouquets, chacun de $2$ roses ($84 = 42 \times 2$) et $3$ tulipes ($126 = 42 \times 3$).
+:::
+
+[IMAGE_6]
+
+::: methode Modéliser un problème de partage ou de rendez-vous
+- Partager sans reste en un nombre maximal de parts identiques : on cherche le **plus grand diviseur commun**.
+- Deux phénomènes qui se répètent toutes les $a$ et toutes les $b$ unités se reproduisent ensemble au bout du **plus petit multiple commun** de $a$ et $b$ ; on le trouve en listant les multiples du plus grand des deux.
+:::
+
+::: methode Trouver le plus grand diviseur commun
+- On liste les diviseurs du plus petit des deux nombres et l’on garde le plus grand qui divise aussi l’autre.
+- Ou bien on enchaîne les divisions euclidiennes (algorithme d’Euclide) : le dernier reste non nul est le plus grand diviseur commun. Pour $84$ et $126$ : $126 = 84 \times 1 + 42$, puis $84 = 42 \times 2 + 0$ ; le plus grand diviseur commun est $42$.
+:::
+
+::: exemple Plus petit multiple commun
+Pour $15$ et $25$ : les multiples de $25$ sont $25$, $50$, $75$… ; $25$ et $50$ ne sont pas des multiples de $15$, mais $75 = 15 \times 5$ en est un. Le plus petit multiple commun de $15$ et $25$ est $75$.
+:::
+
+::: attention
+Le plus grand diviseur commun est inférieur ou égal au plus petit des deux nombres ; le plus petit multiple commun est supérieur ou égal au plus grand des deux. Un résultat hors de ces limites signale une erreur.
+:::
+
+::: exemple
+Un bus passe toutes les $12$ minutes et un tramway toutes les $20$ minutes ; ils partent ensemble à $8$ h. Les multiples de $20$ sont $20$, $40$, $60$… : $60$ est le premier qui soit aussi un multiple de $12$. Ils repassent ensemble au bout de $60$ minutes, à $9$ h.
 :::
 
 ::: remarque Algorithmes
@@ -156,6 +273,35 @@ def est_premier(n):
 ```
 :::
 
+::: methode Quotient et reste en Python
+L’opérateur `//` donne le quotient et l’opérateur `%` le reste de la division euclidienne : `250 // 12` vaut `20` et `250 % 12` vaut `10`, car $250 = 12 \times 20 + 10$. Le plus grand multiple de `a` inférieur ou égal à `b` est donc aussi `(b // a) * a`, sans boucle : pour $a = 8$ et $b = 70$, on obtient $8 \times 8 = 64$.
+:::
+
+## V. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Si $a + b$ est un multiple de $7$, alors $a$ et $b$ le sont » : **faux** ; $3 + 4 = 7$.
+- « Le produit de deux entiers consécutifs est pair » : **vrai**, l’un des deux est pair.
+- « Tout nombre pair est divisible par $4$ » : **faux** ; $6$ est pair mais pas divisible par $4$.
+- « Un nombre divisible par $2$ et par $6$ est divisible par $12$ » : **faux** ; $6$ l’est par $2$ et par $6$, pas par $12$.
+- « La somme de trois nombres impairs est paire » : **faux** ; $1 + 1 + 1 = 3$.
+- « $0$ est un multiple de $5$ » : **vrai**, $0 = 5 \times 0$.
+- « Dans $83 = 9 \times 8 + 11$, le reste vaut $11$ » : **faux** ; le reste doit être inférieur à $9$ : $83 = 9 \times 9 + 2$.
+- « Si $n$ est impair, alors $n + 3$ est pair » : **vrai** ; $n + 3 = 2k + 4 = 2(k + 2)$.
+:::
+
+::: methode Rédiger une démonstration sur les entiers
+1. Traduire l’hypothèse avec des lettres : $n = 2k + 1$, $m = 7k$…
+2. Calculer en développant, puis factoriser par le nombre voulu ($2$, $7$…).
+3. Conclure en justifiant que le facteur obtenu est un **entier**.
+:::
+
 ::: retenir
-$a$ est un multiple de $b$ si $a = k \times b$ ; la somme de deux multiples de $a$ est un multiple de $a$ ; pair $= 2k$, impair $= 2k + 1$, et le carré d’un impair est impair ; un nombre premier a exactement deux diviseurs ($1$ n’est pas premier) ; tout entier $\ge 2$ se décompose en facteurs premiers, ce qui permet de simplifier les fractions. Fiche de synthèse dans l’onglet Fiches !
+- $a$ est un multiple de $b$ s’il existe un entier $k$ tel que $a = k \times b$ ; division euclidienne : $a = bq + r$ avec $0 \le r \lt b$, et $a$ est un multiple de $b$ si $r = 0$.
+- La somme et la différence de deux multiples de $a$ sont des multiples de $a$.
+- Pair : $2k$ ; impair : $2k + 1$ ; le carré d’un impair est impair.
+- Fraction irréductible : on simplifie tant que le numérateur et le dénominateur ont un diviseur commun autre que $1$.
+- Pour aller plus loin : un nombre premier a exactement deux diviseurs positifs ; décomposition en facteurs premiers.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

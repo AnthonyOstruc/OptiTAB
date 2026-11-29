@@ -103,3 +103,14 @@ Chaque exercice : énoncé avec contexte et questions numérotées ; corrigé «
 
 ### Remarque pour l'orchestrateur (moteur)
 Même limite que pour la notion 83 : `$x$ :` ou `$x$ ;` (avec l'espace français) peut faire passer la ponctuation seule à la ligne au téléphone ; contourné en reformulant.
+
+## Reprise des schémas — 17/11 17 h 46
+1 schéma au cours (partie II) : loi de la fréquence de pile pour 10 puis 100 lancers, concentration autour de 0,5
+
+## Audit des types du bac — 26/11
+
+- **823 réécrit** (même Id ; doublon de 5559 sur la taille d’échantillon) : « Type bac - Vrai ou faux : concentration et loi des grands nombres » (5 affirmations) + schéma `ex823_divise4`.
+- 5561 « Type examen » à questions A1… → **« Type bac »** à 10 questions numérotées. Ordre : 2 Découverte, 4 Entraînement, 3 Problème, 2 Type bac.
+- 44 erreurs fréquentes ajoutées, attentions renommées, 8 « À retenir » ajoutés (11/11).
+- Cours : VII « Méthodes du bac » (appliquer Bienaymé-Tchebychev, intervalle non centré, événement d’un seul côté, comparer avec une loi connue, taille d’échantillon, lire la loi des grands nombres, vrai ou faux) et VIII exemple de bac résolu (contrôle de fabrication) → plus de 14 000 caractères.
+- Tableau transposé, formules découpées (`coupe_blocs.py` : membre de gauche seul sur sa ligne en dernier recours). verif_lgn.py complété ; verif_98.py : 1 916 contrôles.

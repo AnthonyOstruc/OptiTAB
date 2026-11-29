@@ -48,3 +48,9 @@ Programme de 4e (cycle 4) : vocabulaire (expérience aléatoire, issue, événem
 - 3145 (cible) : probabilité = quotient d'aires, admise dans l'énoncé (aire du disque connue depuis la 6e / 5e).
 - Les 3 scripts Scratch font 998 px de large (texte un peu petit sur téléphone, comme 2455 en 3e) : le bloc « mettre dé à nombre aléatoire entre 1 et 6 » imbriqué dans « répéter » ne peut pas être plus étroit sans modifier `scratch.py`.
 - Sauvegarde de la conversion automatique : `sauvegardes/exercices_conversion_auto.txt`.
+
+## Reprise des schémas — 17/11 13 h 33
+3 schémas : au cours, les faces du dé partagées entre A (pair) et non A (impair) (partie I), la barre P(6) + P(non 6) = 1 (partie III) ; corrigé 3130 Q5 (gagner / nul / perdre : ne pas gagner = 55 %)
+
+## Passe finale — 18/11 09 h 05
+21 exercices, 187 contrôles justes, aucune faute dans le texte. Schéma 3139 (roue de la kermesse, énoncé et corrigé) : l'énoncé parle de « huit secteurs blancs » mais la moitié étaient bleu pâle → tous blancs. 45 schémas relus (comptes des boules, angles, cartes).

@@ -450,7 +450,9 @@ def isocele(corrige):
         s += lseg(B, A, r"10 cm\\{\rl hypoténuse}", 1, d=.16)
     else:
         s += [r"\draw[aide] %s -- %s;" % (P(A), P(H))]
-        s += [r"\node[lab,anchor=north] at %s {12 cm};" % P((H[0], -.42))]
+        # cote de [BC] sous la figure, bien séparée du nom du point H
+        s += [r"\draw[otMuted,line width=.5pt] %s -- %s %s -- %s;" % (P((B[0], -.12)), P((B[0], -.95)), P((C[0], -.12)), P((C[0], -.95))),
+              r"\draw[otMuted,line width=.5pt,<->,>=stealth] %s -- %s node[lab,midway,fill=white,text=otInk] {12 cm};" % (P((B[0], -.82)), P((C[0], -.82)))]
         s += lseg(B, A, "10 cm", 1, d=.16)
     s += [r"\codage{%s}{%s}" % (P(B)[1:-1], P(H)[1:-1]), r"\codage{%s}{%s}" % (P(H)[1:-1], P(C)[1:-1])]
     s += [r"\codage[2]{%s}{%s}" % (P(B)[1:-1], P(A)[1:-1]), r"\codage[2]{%s}{%s}" % (P(A)[1:-1], P(C)[1:-1])]
@@ -822,3 +824,19 @@ def brevet(corrige):
 
 FIGURES["ex3670_enonce"] = brevet(False)
 FIGURES["ex3670_corrige"] = brevet(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def touches_cos():
+    s = [r"\begin{tikzpicture}"]
+    for y, ang, cosv in ((0, r"$35^\circ$", r"$\approx 0{,}819$"), (-1.9, r"$\approx 53{,}1^\circ$", r"$0{,}6$")):
+        s.append(r"\node[draw=otNavy,fill=otSky,rounded corners=3pt,line width=.8pt,minimum width=2.4cm,minimum height=.7cm,align=center,text=otInk] (a%d) at (0,%s) {angle\\%s};" % (int(-y * 10), f(y), ang))
+        s.append(r"\node[draw=otGreenDark,fill=otGreen!15,rounded corners=3pt,line width=.8pt,minimum width=2.4cm,minimum height=.7cm,align=center,text=otInk] (c%d) at (5.2,%s) {cosinus\\%s};" % (int(-y * 10), f(y), cosv))
+    s.append(r"\draw[otNavy,line width=.9pt,-{Stealth[length=2.4mm]}] (a0.east) -- node[above=2pt,text=otNavy] {touche $\cos$} (c0.west);")
+    s.append(r"\draw[otOrange!85!black,line width=.9pt,-{Stealth[length=2.4mm]}] (c19.west) -- node[above=2pt,text=otOrange!85!black] {touche $\cos^{-1}$} (a19.east);")
+    s.append(r"\node[anchor=north,text=otMuted,align=center] at (2.6,-2.75) {$\cos^{-1}$ fait le chemin inverse de $\cos$\\(mode degrés : $\cos 60^\circ = 0{,}5$)};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_touches_cos"] = touches_cos()

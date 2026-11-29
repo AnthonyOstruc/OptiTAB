@@ -142,3 +142,18 @@ Chaque exercice : énoncé avec contexte et questions numérotées ; corrigé «
 
 ### Remarque pour l'orchestrateur (moteur)
 Le moteur ne protège la ponctuation que collée à la formule (`$x$;`). Avec l'espace français (`$x$ :`), le « : » ou le « ; » peut passer seul à la ligne au téléphone. Contourné ici en reformulant ; une correction dans `optitabDoc.js` (inclure l'espace insécable dans `otm-nb`) réglerait tous les contenus.
+
+## Reprise des schémas — 17/11 17 h 21
+Vérifié : figure dans chaque partie et chaque exercice ; aucun ajout
+
+## Audit des types du bac — 25/11
+Consigne : 10 exercices suffisent (on n’ajoute que si une notion manque), tous complets niveau Terminale ; figures là où elles servent.
+
+- Aucune notion manquante (continuité, prolongement, point fixe, TVI et corollaire, dichotomie en Python, balayage, fonction auxiliaire type bac, lecture graphique) : 11 exercices, aucun ajouté.
+- 5555 : « Type examen » devient « Type bac », questions numérotées 1 à 9 (parties A, B, C dans l’énoncé), solution réécrite ; blocs « point » en « étape ».
+- 5551 : question 4 ajoutée (vrai ou faux : continuité/dérivabilité, hypothèses du TVI). 5552 : question 4 ajoutée (raccord avec e^(2x) : continuité b = 1 puis dérivabilité a = 2).
+- 43 « Erreur fréquente » écrites + encadrés « attention » titrés : une par question ; « À retenir » ajouté à 8 exercices.
+- Téléphone : 6 fonctions par morceaux passées en formule centrée, tableau de dichotomie ramené à 3 colonnes, un développement trop long remplacé ; images de 868 renumérotées (1 à 4).
+- Cours : partie V « Méthodes du bac » (compter les solutions avec tableau de variations et figure x³ − 3x + 1, balayage, balayage ou dichotomie, fonction auxiliaire et g(α) = 0, TVI sur un intervalle ouvert, continuité et dérivabilité au raccord, vrai ou faux). Fiche complétée.
+- Exercices rangés par type (Découverte → Type bac).
+- Contrôles : `verif_83.py` 2 841 contrôles (dont l’ancien `verif_continuite.py`) : TOUT EST JUSTE ; pédagogie conforme.

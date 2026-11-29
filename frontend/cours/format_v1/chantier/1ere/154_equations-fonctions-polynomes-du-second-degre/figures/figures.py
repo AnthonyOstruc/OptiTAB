@@ -399,7 +399,7 @@ FIGURES["signe_kg"] = (r"\begin{tikzpicture}" "\n"
     r"\end{axis}" "\n"
     rf"\node[anchor=south,text={VERT},font={PETIT}] at ($(L.north)+(0,0.12)$) {{$k(x) \le 0$ sur $[1\,;3]$}};" "\n"
     r"\begin{axis}[otWeb, name=R, at={(L.east)}, anchor=west, xshift=1.2cm, width=3.4cm, height=3.6cm, xmin=-0.5, xmax=4.5,"
-    r" ymin=-4.6, ymax=1.6, xtick={1,2,3}, xticklabels={}, ytick={-4,-2}, xlabel={$x$}, ylabel={}]" "\n"
+    r" ymin=-4.6, ymax=1.6, xtick={1,2,3}, xticklabels={}, ytick={-2}, xlabel={$x$}, ylabel={}]" "\n"
     r"  \addplot[courbe, domain=-0.1:4.1] {-(x-2)^2};" "\n"
     + bande(-0.45, 2, "otGreen") + bande(2, 4.4, "otGreen") + r"  \borneO{2}" "\n"
     + "  " + lab_racine(2, 0.3, "south", "2") + "\n"
@@ -409,7 +409,7 @@ FIGURES["signe_kg"] = (r"\begin{tikzpicture}" "\n"
 
 # ------------------------------------------------------------------ 1317 : même sommet, deux paraboles
 FIGURES["canon_fg"] = parabole(
-    "(x-2)^2-3", "-0.5:4.5", (-0.8, 5.4, -4.4, 4.6), "1,2,3,4", "-3,-1,1,3", sans_xlab=True,
+    "(x-2)^2-3", "-0.5:4.5", (-0.8, 5.4, -4.4, 4.6), "1,2,3,4", "-3,-1,3", sans_xlab=True,
     avant=r"  \addplot[otOrange,line width=1.35pt, domain=0.4:3.6] {2*(x-2)^2-3};" "\n",
     points=[(2, -3, VERT)],
     noeuds=[r"\node[etiq,fill=none,anchor=west,text=otNavy] at (axis cs:4.55,3.25) {$\mathcal{C}_f$};",
@@ -672,7 +672,9 @@ FIGURES["param_cas"] = (r"\begin{tikzpicture}" "\n"
 FIGURES["parabole_tangente"] = r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, name=ax, width=6.4cm, height=5.4cm, xmin=-1.8, xmax=4.8, ymin=-4.2, ymax=6.4,
-  xtick={-1,1,2,3,4}, ytick={-2,2,4,6}]
+  xtick={-1,2,3}, extra x ticks={1,4}, extra x tick labels={}, ytick={-2,2,4,6}]
+  \node[anchor=north west,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:1.04,-0.12) {$1$};
+  \node[anchor=north west,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont,inner sep=1pt] at (axis cs:4.04,-0.12) {$4$};
   \addplot[pale, domain=-1:4] {2*x-2};
   \addplot[pale, domain=2:4.6] {2*x-8};
   \addplot[courbe, domain=-1.5:3.83] {x^2-2*x-1};
@@ -694,3 +696,81 @@ XLAB.update({
     "champ_aire": [(10, "c", "10"), (20, "c", "20"), (30, "c", "30"), (40, "c", "40"), (50, "d", "50")],
     "canon_fg": [(2, "c", "2"), (4, "c", "4")],
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def famille_racines():
+    ux, uy = 1.1, .55
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round]" % (ux, uy),
+         r"\draw[otRule,line width=.35pt] (-.4,-3) grid (4.4,4);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.4,0) -- (4.6,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,-3) -- (0,4.3) node[anchor=south,text=otMuted] {$y$};"]
+    for x in (2, 4):
+        s.append(r"\node[anchor=north,text=otMuted,font=\small,fill=white,inner sep=1pt] at (%d,-.1) {$%d$};" % (x, x))
+    courbes = [(1, "otNavy", r"$a = 1$", (4.1, 2.2), "west"), (2, "otOrange", r"$a = 2$", (2.6, 3.4), "south"),
+               (-1, "otGreenDark", r"$a = -1$", (4.1, -2.2), "west")]
+    for a, c, lab, (lx, ly), anc in courbes:
+        d0, d1 = (0.25, 3.75) if abs(a) == 1 else (0.42, 3.58)
+        if a == 1:
+            d0, d1 = -0.2, 4.0
+        if a == -1:
+            d0, d1 = 0.0, 4.0
+        s.append(r"\draw[%s,line width=1.3pt,domain=%s:%s,samples=60] plot (\x,{%s*(\x-1)*(\x-3)});" % (c, d0, d1, a))
+        s.append(r"\node[anchor=%s,text=%s,font=\small] at (%s,%s) {%s};" % (anc, c if c != "otOrange" else "otOrange!85!black", lx, ly, lab))
+    for x in (1, 3):
+        s.append(r"\fill[otRed!80!black] (%d,0) circle (2.6pt);" % x)
+        s.append(r"\node[anchor=north east,text=otRed!80!black,fill=white,inner sep=1pt] at (%d,-.15) {$%d$};" % (x, x))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (2,-3.3) {toutes s'annulent en $1$ et en $3$ : $f(x) = a(x - 1)(x - 3)$ ;\\une autre donnée (par exemple $f(0)$) fixe $a$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_famille_racines"] = famille_racines()
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : questions flash)
+# Q6 : signe de -(x - 1)(x - 4) : positif entre les racines (a = -1 < 0)
+FIGURES["n154_flash_signe"] = parabole(
+    "-(x-1)*(x-4)", "0.3:4.7", (-0.8, 5.8, -3.6, 3.3), "1,2,3,4,5", "-3,-2,-1,1,2",
+    bandes=[(1, 4, "otGreen")], bornes=[(1, False), (4, False)], points=[(2.5, 2.25, VERT)],
+    noeuds=[rf"\node[note,fill=none,anchor=south,text={VERT}] at (axis cs:2.5,2.45) {{sommet $(2{{,}}5\,;2{{,}}25)$}};",
+            lab_racine(1.12, -0.12, "north west", "$1$"), lab_racine(3.88, -0.12, "north east", "$4$")],
+    options="xticklabels={,$2$,$3$,,$5$}",
+    legende=[(r"$a = -1 < 0$ : positif entre les racines $1$ et $4$", VERT)])
+
+
+# Énoncé de la question flash 6 : courbe à lire (sans annotation qui donnerait la réponse)
+FIGURES["n154_flash_courbe"] = parabole(
+    "-(x-1)*(x-4)", "0.3:4.7", (-0.8, 5.8, -3.6, 3.3), "1,2,3,4,5", "-3,-2,-1,1,2",
+    points=[(1, 0, "otNavy"), (4, 0, "otNavy")],
+    noeuds=[r"\node[etiq,fill=none,anchor=west,text=otNavy] at (axis cs:3.95,1.9) {$\mathcal{C}_f$};",
+            lab_racine(1.12, -0.12, "north west", "$1$", "otMuted"), lab_racine(3.88, -0.12, "north east", "$4$", "otMuted")],
+    options="xticklabels={,$2$,$3$,,$5$}")
+
+# Corrigé 1313, question 3 : racine double, la parabole touche l'axe
+FIGURES["n154_c1313_double"] = parabole(
+    "(x-3)^2", "0.9:5.1", (-0.6, 6.2, -1.3, 4.9), "1,2,3,4,5", "1,2,3,4",
+    bornes=[(3, True)],
+    noeuds=[lab_racine(3, -0.15, "north", "racine double $x_0 = 3$"),
+            r"\node[etiq,fill=none,anchor=west,text=otNavy] at (axis cs:5.2,3.7) {$\mathcal{C}_h$};"],
+    options="xticklabels={$1$,,,,$5$}",
+    legende=[(r"$h(x) = (x - 3)^2$ : $\Delta = 0$, un seul point sur l’axe", "otInk")])
+
+# Corrigé 1316, question 7 : Delta < 0, la parabole ne rencontre pas l'axe
+FIGURES["n154_c1316_delta_neg"] = parabole(
+    "x^2+x+1", "-2.6:1.6", (-3.1, 2.5, -0.9, 5.7), "-2,-1,1,2", "2,3,4,5", taille=(6.4, 5.4),
+    points=[(-0.5, 0.75, VERT)],
+    noeuds=[rf"\node[note,fill=none,anchor=north east,text={VERT}] at (axis cs:-0.55,0.62) {{$S(-0{{,}}5\,;0{{,}}75)$}};",
+            r"\node[etiq,fill=none,anchor=west,text=otNavy] at (axis cs:1.62,4.6) {$\mathcal{C}_q$};"],
+    legende=[(r"$q(x) = x^2 + x + 1$ : $\Delta = -3 < 0$, aucun point sur l’axe", "otInk")])
+
+# Corrigé 1319, question 3 : tous les trinômes a(x - 2)(x + 3) passent par (-3 ; 0) et (2 ; 0)
+FIGURES["n154_c1319_famille"] = parabole(
+    "(x-2)*(x+3)", "-3.6:2.6", (-5.8, 4.4, -7.0, 7.0), "-5,-4,-2,-1,1,3,4", "-4,-2,2,4", taille=(7.2, 6.2),
+    avant=(r"  \addplot[otOrange,line width=1.35pt, domain=-3.6:2.6] {-(x-2)*(x+3)};" "\n"
+           r"  \addplot[otGreen,line width=1.35pt, domain=-3.9:2.9] {0.5*(x-2)*(x+3)};" "\n"),
+    points=[(-3, 0, VERT), (2, 0, VERT)],
+    noeuds=[r"\node[etiq,fill=none,anchor=south west,text=otNavy] at (axis cs:2.62,3.4) {$a = 1$};",
+            r"\node[etiq,fill=none,anchor=west,text=otOrange!80!black] at (axis cs:2.65,-3.36) {$a = -1$};",
+            r"\node[etiq,fill=none,anchor=east,text=otGreenDark] at (axis cs:-3.95,2.66) {$a = 0{,}5$};"],
+    legende=[(r"$a(x - 2)(x + 3)$ : toutes passent par $(-3\,;0)$ et $(2\,;0)$", "otInk")])

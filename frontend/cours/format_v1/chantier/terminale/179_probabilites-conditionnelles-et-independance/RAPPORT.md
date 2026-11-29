@@ -40,3 +40,13 @@ Prêt (agent interrompu à la fin de son travail, clôture par l'orchestrateur l
 ### Remarques pour l’orchestrateur
 - 1276 garde une ancienne ligne `Image: prob_total_q1.png,…` dans son en-tête (inoffensive pour le vérificateur).
 - 1275 et 1276 reprennent volontairement les mêmes quatre situations (probabilités totales puis inversion).
+
+## Reprise des schémas — 17/11 18 h 11
+1 schéma au cours (partie III) : dé, A pair avec B = {1, 2} (indépendants) et C = {1, 2, 3} (non indépendants)
+
+## Audit des types du bac — 26/11
+
+- 1283 « DS - Devoir surveillé complet » → **« Type bac - Synthèse : probabilités conditionnelles et indépendance »** (10 questions numérotées). 5263 « Type examen » → **« Type bac »** (intertitres « Partie A/B » des étapes mis en gras). 1282 : sous-questions 1a/1b et 3a/3b regroupées en questions 1 et 3.
+- Ordre : 1 Découverte, 4 Entraînement, 5 Problème, 2 Type bac. 47 erreurs fréquentes ajoutées, 10 « À retenir » ajoutés (12/12).
+- Cours : partie V « Méthodes du bac » (rédiger avec un arbre, arbre ou tableau croisé + exemple d’indépendance lue dans un tableau, **suite de probabilités** $p_{n+1} = 0,3p_n + 0,4$ + schéma `cours_suite_proba`, indépendance, vrai ou faux) → 14 204 caractères.
+- Tableaux ramenés à 3 colonnes (colonne « Total » remplacée par une phrase, tableau des 16 issues écrit en liste). Formules découpées avec le nouvel outil `outils/chaine/coupe_blocs.py`. verif_probas.py complété ; verif_179.py : 1 996 contrôles.

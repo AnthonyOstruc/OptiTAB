@@ -1,0 +1,118 @@
+Titre: Nombres complexes
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : formes algébrique et trigonométrique, conjugué, module, exponentielle $\mathrm{e}^{\mathrm{i}t}$, équations, racines $n$-ièmes, exponentielle complexe, géométrie. Programme de MPSI / MP2I.
+:::
+
+## I. Forme algébrique, conjugué, module
+
+1. $z = x + \mathrm{i}y$ avec $x = \operatorname{Re}(z)$ et $y = \operatorname{Im}(z)$ **réels** ; écriture unique (identification). $\mathrm{i}^2 = -1$, $\mathrm{i}^4 = 1$.
+2. Somme géométrique ($z \ne 1$), factorisation de $a^n - b^n$ et binôme : valables dans $\mathbb{C}$.
+3. Plan complexe : $\overrightarrow{AB}$ a pour affixe $b - a$, le milieu de $[AB]$ a pour affixe $\frac{a + b}{2}$.
+4. **Conjugué** $\overline{z} = x - \mathrm{i}y$ (symétrie d’axe réel) : $\overline{z + z'} = \overline{z} + \overline{z'}$, $\overline{zz'} = \overline{z}\,\overline{z'}$, $\overline{\left(\frac{z}{z'}\right)} = \frac{\overline{z}}{\overline{z'}}$.
+5. $\operatorname{Re}(z) = \frac{z + \overline{z}}{2}$, $\operatorname{Im}(z) = \frac{z - \overline{z}}{2\mathrm{i}}$ ; $z \in \mathbb{R} \iff \overline{z} = z$ ; $z \in \mathrm{i}\mathbb{R} \iff \overline{z} = -z$.
+6. Quotient : multiplier haut et bas par le conjugué du dénominateur.
+
+::: formule Module
+$$|z| = \sqrt{x^2 + y^2}$$
+$$|z|^2 = z\overline{z}$$
+$$|zz'| = |z|\,|z'|$$
+$$\left|\frac{z}{z'}\right| = \frac{|z|}{|z'|}$$
+$$\big||z| - |z'|\big| \le |z + z'| \le |z| + |z'|$$
+:::
+
+7. Égalité $|z + z'| = |z| + |z'|$ : $z' = 0$ ou $z = \lambda z'$ avec $\lambda \ge 0$ (même direction, même sens).
+8. $AB = |b - a|$ ; $|z - a| = r$ : cercle ; $|z - a| \le r$ : disque fermé ; $|z - a| = |z - b|$ : médiatrice de $[AB]$.
+
+## II. Module 1 et trigonométrie
+
+1. $\mathbb{U} = \{z \in \mathbb{C} \mid |z| = 1\} = \left\{\mathrm{e}^{\mathrm{i}t},\ t \in \mathbb{R}\right\}$ : le cercle trigonométrique.
+2. $\mathrm{e}^{\mathrm{i}t} = \cos t + \mathrm{i}\sin t$ ; $\overline{\mathrm{e}^{\mathrm{i}t}} = \mathrm{e}^{-\mathrm{i}t} = \frac{1}{\mathrm{e}^{\mathrm{i}t}}$ ; $\mathrm{e}^{\mathrm{i}t} = \mathrm{e}^{\mathrm{i}t'} \iff t \equiv t'\ [2\pi]$.
+
+::: formule Euler, Moivre
+$$\mathrm{e}^{\mathrm{i}(a + b)} = \mathrm{e}^{\mathrm{i}a}\,\mathrm{e}^{\mathrm{i}b}$$
+$$\cos t = \frac{\mathrm{e}^{\mathrm{i}t} + \mathrm{e}^{-\mathrm{i}t}}{2}$$
+$$\sin t = \frac{\mathrm{e}^{\mathrm{i}t} - \mathrm{e}^{-\mathrm{i}t}}{2\mathrm{i}}$$
+$$(\cos t + \mathrm{i}\sin t)^n = \cos(nt) + \mathrm{i}\sin(nt)$$
+:::
+
+::: formule Angle moitié
+$$1 + \mathrm{e}^{\mathrm{i}t} = 2\cos\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$$
+$$1 - \mathrm{e}^{\mathrm{i}t} = -2\mathrm{i}\sin\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$$
+$$\mathrm{e}^{\mathrm{i}p} + \mathrm{e}^{\mathrm{i}q} = 2\cos\frac{p - q}{2}\,\mathrm{e}^{\mathrm{i}(p + q)/2}$$
+$$\mathrm{e}^{\mathrm{i}p} - \mathrm{e}^{\mathrm{i}q} = 2\mathrm{i}\sin\frac{p - q}{2}\,\mathrm{e}^{\mathrm{i}(p + q)/2}$$
+:::
+
+[IMAGE_1]
+
+3. **Retrouver** $\cos p \pm \cos q$, $\sin p \pm \sin q$ : parties réelle et imaginaire de $\mathrm{e}^{\mathrm{i}p} \pm \mathrm{e}^{\mathrm{i}q}$. Par exemple, $\cos p + \cos q = 2\cos\frac{p + q}{2}\cos\frac{p - q}{2}$.
+4. **Linéariser** $\cos^p t\sin^q t$ : Euler, binôme, regrouper $\mathrm{e}^{\mathrm{i}kt}$ et $\mathrm{e}^{-\mathrm{i}kt}$. Exemple : $\cos^3 t = \frac{\cos(3t) + 3\cos t}{4}$.
+5. **Délinéariser** : $\cos(nt) = \operatorname{Re}\left((\cos t + \mathrm{i}\sin t)^n\right)$, développé par le binôme. Exemple : $\cos(4t) = 8\cos^4 t - 8\cos^2 t + 1$.
+6. **Sommes** : $\sum_{k=0}^{n} \cos(kt) = \operatorname{Re}\sum_{k=0}^{n} \mathrm{e}^{\mathrm{i}kt}$ ; somme géométrique (si $t \not\equiv 0\ [2\pi]$), puis angle moitié :
+$$\sum_{k=0}^{n} \mathrm{e}^{\mathrm{i}kt} = \frac{\sin\frac{(n + 1)t}{2}}{\sin\frac{t}{2}}\,\mathrm{e}^{\mathrm{i}nt/2}$$
+
+## III. Forme trigonométrique
+
+1. Pour $z \ne 0$ : $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r = |z| \gt 0$ ; $\theta$ est **un** argument, défini modulo $2\pi$ ; argument principal dans $\left]-\pi\,;\pi\right]$.
+2. $r\,\mathrm{e}^{\mathrm{i}\theta} = r'\,\mathrm{e}^{\mathrm{i}\theta'}$ ($r, r' \gt 0$) $\iff r = r'$ et $\theta \equiv \theta'\ [2\pi]$.
+3. $\arg(zz') \equiv \arg z + \arg z'$ ; $\arg\frac{z}{z'} \equiv \arg z - \arg z'$ ; $\arg\overline{z} \equiv -\arg z$ ; $\arg z^n \equiv n\arg z$ (modulo $2\pi$).
+4. $z \in \mathbb{R}^* \iff \arg z \equiv 0\ [\pi]$ ; $z \in \mathrm{i}\mathbb{R}^* \iff \arg z \equiv \frac{\pi}{2}\ [\pi]$.
+5. $a\cos t + b\sin t = A\cos(t - \varphi)$, où $a + \mathrm{i}b = A\,\mathrm{e}^{\mathrm{i}\varphi}$ et $A = \sqrt{a^2 + b^2}$.
+
+## IV. Équations algébriques
+
+1. **Racines carrées** de $Z = a + \mathrm{i}b \ne 0$ : deux, opposées. On cherche $w = x + \mathrm{i}y$ avec
+$$\begin{cases} x^2 - y^2 = a \\ x^2 + y^2 = |Z| \\ 2xy = b \end{cases}$$
+2. **Second degré** $az^2 + bz + c = 0$ ($a \ne 0$) : $\Delta = b^2 - 4ac$, $\delta^2 = \Delta$, solutions $\frac{-b \pm \delta}{2a}$ ; coefficients réels et $\Delta \lt 0$ : solutions conjuguées.
+3. **Somme et produit** : $z_1 + z_2 = -\frac{b}{a}$ et $z_1 z_2 = \frac{c}{a}$ ; $u$ et $v$ sont les racines de $z^2 - (u + v)z + uv$.
+4. Si $P(a) = 0$, alors $P(z) = (z - a)\,Q(z)$, avec $Q$ polynomiale de degré un de moins.
+
+## V. Racines $n$-ièmes
+
+1. $\mathbb{U}_n = \left\{\mathrm{e}^{2\mathrm{i}k\pi/n},\ 0 \le k \le n - 1\right\}$ : $n$ éléments, sommets d’un polygone régulier ; $\mathbb{U}_3 = \left\{1, j, j^2\right\}$ avec $j = \mathrm{e}^{2\mathrm{i}\pi/3}$ et $1 + j + j^2 = 0$.
+2. Pour $n \ge 2$ et $\omega = \mathrm{e}^{2\mathrm{i}\pi/n}$ : $1 + \omega + \dots + \omega^{n-1} = 0$.
+3. $z^n = R\,\mathrm{e}^{\mathrm{i}\alpha}$ ($R \gt 0$) : $n$ solutions $z_k = R^{1/n}\,\mathrm{e}^{\mathrm{i}(\alpha + 2k\pi)/n}$, $0 \le k \le n - 1$.
+
+[IMAGE_2]
+
+## VI. Exponentielle complexe
+
+1. $\mathrm{e}^z = \mathrm{e}^{\operatorname{Re}(z)}\,\mathrm{e}^{\mathrm{i}\operatorname{Im}(z)}$ ; $|\mathrm{e}^z| = \mathrm{e}^{\operatorname{Re}(z)}$ ; $\operatorname{Im}(z)$ est un argument de $\mathrm{e}^z$ ; $\mathrm{e}^{z + z'} = \mathrm{e}^z\,\mathrm{e}^{z'}$ ; $\mathrm{e}^z \ne 0$.
+2. $\mathrm{e}^z = \mathrm{e}^{z'} \iff z - z' \in 2\mathrm{i}\pi\mathbb{Z}$.
+3. $\mathrm{e}^z = r\,\mathrm{e}^{\mathrm{i}\theta}$ ($r \gt 0$) $\iff z = \ln r + \mathrm{i}\theta + 2\mathrm{i}k\pi$, $k \in \mathbb{Z}$ ; $\mathrm{e}^z = 0$ n’a pas de solution.
+
+## VII. Géométrie
+
+| Propriété | Traduction ($A \ne B$, $A \ne C$) |
+|---|---|
+| $\frac{AC}{AB}$ | $\left\lvert\frac{c - a}{b - a}\right\rvert$ |
+| $\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$ | $\arg\frac{c - a}{b - a}$ |
+| $A$, $B$, $C$ alignés | $\frac{c - a}{b - a} \in \mathbb{R}$ |
+| $(AB) \perp (AC)$ | $\frac{c - a}{b - a} \in \mathrm{i}\mathbb{R}$ |
+| $ABC$ équilatéral direct | $\frac{c - a}{b - a} = \mathrm{e}^{\mathrm{i}\pi/3}$ |
+
+| Application | Nature |
+|---|---|
+| $z \mapsto z + b$ | translation de vecteur d’affixe $b$ |
+| $z \mapsto \omega + k(z - \omega)$, $k \in \mathbb{R}^*$ | homothétie de centre $\Omega$, de rapport $k$ |
+| $z \mapsto \omega + \mathrm{e}^{\mathrm{i}\theta}(z - \omega)$ | rotation de centre $\Omega$, d’angle $\theta$ |
+| $z \mapsto az + b$, $a \ne 1$ | similitude de centre $\omega = \frac{b}{1 - a}$, rapport $\lvert a\rvert$, angle $\arg a$ |
+| $z \mapsto \overline{z}$ | réflexion d’axe l’axe réel |
+
+[IMAGE_3]
+
+## VIII. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Comparer des complexes ($z \le z'$ n’a pas de sens) ; écrire $\sqrt{Z}$ pour un complexe $Z$.
+2. Croire que $|z + z'| = |z| + |z'|$, ou que $|z|^2 = z^2$ : la bonne relation est $|z|^2 = z\overline{z}$.
+3. Lire un centre sans écrire $|z - a|$ : $|z + 1 - 2\mathrm{i}| = 3$ est le cercle de centre $-1 + 2\mathrm{i}$.
+4. Écrire $-2\,\mathrm{e}^{\mathrm{i}\theta}$ comme forme trigonométrique : il faut un module $r \gt 0$ ($-2\,\mathrm{e}^{\mathrm{i}\theta} = 2\,\mathrm{e}^{\mathrm{i}(\theta + \pi)}$).
+5. Oublier le signe de $\cos\frac{t}{2}$ dans $1 + \mathrm{e}^{\mathrm{i}t} = 2\cos\frac{t}{2}\,\mathrm{e}^{\mathrm{i}t/2}$ avant de lire module et argument.
+6. N’écrire qu’une racine $n$-ième : $\frac{\alpha + 2k\pi}{n}$, et non $\frac{\alpha}{n} + 2k\pi$ ; oublier le cas $t \equiv 0\ [2\pi]$ dans une somme géométrique.
+:::
+
+::: remarque Réflexe
+Une somme ou un produit de $\cos$ et de $\sin$ ? Je passe en exponentielles. Une somme de deux exponentielles ? Angle moitié. Un problème de géométrie ? Je calcule $\frac{c - a}{b - a}$.
+:::

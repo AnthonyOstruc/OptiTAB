@@ -35,3 +35,9 @@
 ## Remarques pour l'orchestrateur
 
 - Exercice 2293 (produit nul) et 2288 Q4 recoupent la notion 237 « Équations » : gardés car classiques au brevet.
+
+## Reprise des schémas — 17/11 14 h 44
+1 schéma au cours (partie II) : parabole y = x² avec y = 9 (deux antécédents), le sommet (un seul pour 0) et y = −4 (aucun). Parties III et V : tableau et modélisation, pas de schéma utile
+
+## Passe finale — 18/11 09 h 55
+4 erreurs fréquentes reformulées (2276, 2277, 2278 : « −3² = −9 » est juste, 2293) ; erreur fréquente ajoutée (2287) ; méthode + étape (2284 Q5, 2286 Q2, 2290 Q3, 2291 Q2) ; schémas conformes ; calculs tous justes

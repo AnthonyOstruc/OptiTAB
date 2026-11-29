@@ -37,3 +37,9 @@ Programme du cycle 4 : théorème de Pythagore, réciproque, triangle non rectan
 
 ## Remarques pour l'orchestrateur
 - Appliquer les nouveaux titres du cours et de la fiche (`titres_docs.py`).
+
+## Reprise des schémas — 17/11 15 h 00
+2 schémas au cours : les deux triangles des exemples du II (BC = 10, AC = 12 en vert), puis 9-12-15 rectangle face à 5-7-9 non rectangle (partie III)
+
+## Passe finale — 18/11 10 h 04
+cours + fiche (« √(a²+b²) = a + b » réécrit) ; 3 erreurs fréquentes réécrites (2360, 2366, 2379) ; erreur fréquente ajoutée (2365) ; méthode + étape ajoutées à 19 questions ; 50 schémas vérifiés, conformes ; calculs tous justes

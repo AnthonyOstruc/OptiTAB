@@ -24,9 +24,12 @@
       <div class="mk-bar">
         <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
         <span class="mk-url">optitab.net</span>
-        <!-- Sur téléphone, la classe passe dans la barre : une ligne de gagnée. -->
+        <!-- Sur téléphone, la matière et la classe passent dans la barre : une ligne de gagnée. -->
         <Transition name="mk-swap" mode="out-in">
-          <span :key="current.id" class="mk-bar__chip">{{ current.niveau }}</span>
+          <span :key="current.id" class="mk-bar__chips">
+            <span :class="['mk-bar__chip', `mk-bar__chip--${current.ton || 'navy'}`]">{{ current.matiere }}</span>
+            <span class="mk-bar__chip">{{ current.niveau }}</span>
+          </span>
         </Transition>
       </div>
 
@@ -39,7 +42,8 @@
           :class="['mk-slide', { 'is-active': i === index }]"
         >
           <div class="mk-meta">
-            <span class="mk-chip mk-chip--navy">{{ ex.niveau }}</span>
+            <span :class="['mk-chip', `mk-chip--${ex.ton || 'navy'}`]">{{ ex.matiere }}</span>
+            <span class="mk-chip">{{ ex.niveau }}</span>
           </div>
 
           <p class="mk-statement"><MathText :items="ex.enonce" /></p>
@@ -172,7 +176,7 @@
         :key="ex.id"
         type="button"
         :class="['mk-nav__dot', { 'is-active': i === index }]"
-        :aria-label="`Exemple ${i + 1} sur ${total} : ${ex.niveau}`"
+        :aria-label="`Exemple ${i + 1} sur ${total} : ${ex.matiere}, ${ex.niveau}`"
         :aria-current="i === index ? 'true' : null"
         @click="goTo(i, true)"
       >
@@ -345,17 +349,34 @@ onBeforeUnmount(() => {
   color: var(--vt-muted);
 }
 
-.mk-bar__chip {
+.mk-bar__chips {
   display: none;
+  gap: 5px;
+  min-width: 0;
   margin-left: 6px;
+}
+
+.mk-bar__chip {
   padding: 2px 9px;
-  border: 1px solid var(--vt-navy-100);
+  border: 1px solid var(--vt-line);
   border-radius: 999px;
-  background: var(--vt-navy-50);
+  background: #fff;
   font-size: 11px;
   font-weight: 700;
-  color: var(--vt-navy);
+  color: var(--vt-muted);
   white-space: nowrap;
+}
+
+.mk-bar__chip--navy {
+  border-color: var(--vt-navy-100);
+  background: var(--vt-navy-50);
+  color: var(--vt-navy);
+}
+
+.mk-bar__chip--green {
+  border-color: #cfe8cf;
+  background: var(--vt-green-50);
+  color: var(--vt-green-700);
 }
 
 /* ---------- Diapositives ---------- */
@@ -399,6 +420,12 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 
+/* Flèche des vecteurs (\vec) : KaTeX la dessine en SVG, que la règle générale
+   « svg { max-width: 100% } » réduirait à une largeur nulle. */
+.mk :deep(.katex svg) {
+  max-width: none;
+}
+
 .mk-meta {
   display: flex;
   flex-wrap: wrap;
@@ -420,6 +447,12 @@ onBeforeUnmount(() => {
   background: var(--vt-navy-50);
   border-color: var(--vt-navy-100);
   color: var(--vt-navy);
+}
+
+.mk-chip--green {
+  background: var(--vt-green-50);
+  border-color: #cfe8cf;
+  color: var(--vt-green-700);
 }
 
 .mk-slide .mk-statement {
@@ -722,6 +755,30 @@ onBeforeUnmount(() => {
   fill: #d6eed6;
   stroke: #bfe0c0;
   stroke-width: 1;
+}
+
+/* Physique : objet, force (une couleur, flèche pleine) et lignes de lecture. */
+.mk-fig__svg .mk-fig__objet {
+  fill: var(--vt-navy-50);
+  stroke: var(--vt-navy);
+  stroke-width: 1.6;
+}
+
+.mk-fig__force {
+  stroke: var(--vt-green-700);
+  stroke-width: 2.6;
+}
+
+.mk-fig__svg .mk-fig__pointe {
+  fill: var(--vt-green-700);
+  stroke: var(--vt-green-700);
+  stroke-width: 1;
+}
+
+.mk-fig__repere {
+  stroke: var(--vt-green-700);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
 }
 
 .mk-fig__point {
@@ -1050,8 +1107,8 @@ onBeforeUnmount(() => {
     height: 32px;
   }
 
-  .mk-bar__chip {
-    display: inline-block;
+  .mk-bar__chips {
+    display: inline-flex;
   }
 
   .mk-slide {
@@ -1091,6 +1148,14 @@ onBeforeUnmount(() => {
 /* Petits téléphones (après le bloc 640 px pour le surcharger) : texte un peu plus
    petit et formules autorisées à passer à la ligne. */
 @media (max-width: 374px) {
+  .mk-dot {
+    display: none;
+  }
+
+  .mk-bar__chips {
+    margin-left: 0;
+  }
+
   .mk-slide {
     padding: 12px 12px 14px;
     font-size: 12px;

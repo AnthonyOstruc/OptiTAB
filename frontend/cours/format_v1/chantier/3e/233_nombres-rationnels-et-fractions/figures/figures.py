@@ -318,7 +318,7 @@ for i in range(6):
     _s.append(r"\node[text=otInk] at (%s,.35) {$5$};" % f(w * i + w / 2))
 _s.append(accolade_dessus(w, 6 * w, .7, r"présents : $\dfrac{5}{6}$ de la classe, $25$ élèves"))
 _s.append(accolade_dessous(0, w, 0, r"absents\\$5$", "otMuted"))
-_s.append(accolade_dessous(w, 4 * w, 0, r"projet A : $\dfrac{3}{5}$ des présents\\$15$ voix", "otNavy"))
+_s.append(accolade_dessous(w, 4 * w, 0, r"projet A : $\dfrac{3}{5}$ des présents\\[4pt]$15$ voix", "otNavy"))
 _s.append(accolade_dessous(4 * w, 6 * w, 0, r"projet B\\$10$ voix", "otGreenDark"))
 _s.append(r"\end{tikzpicture}")
 FIGURES["ex_votes"] = "\n".join(_s)
@@ -339,3 +339,164 @@ TOLERE = {
     "ex_lecture": "nombres écrits au centre des parts coloriées : fond de couleur, aucun trait sous le texte",
     "ex_votes": "nombres écrits au centre des parts coloriées : fond de couleur, aucun trait sous le texte",
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def division_quarts():
+    """3/2 ÷ 1/4 : combien de quarts dans trois demis ? (unité = 2,4 cm)"""
+    U, h = 2.4, .6
+    s = [r"\begin{tikzpicture}"]
+    s.append(barre(0, 0, 1.5 * U, h, 3, [BLEU] * 3))
+    s.append(r"\node[anchor=east,text=otInk] at (-.2,%s) {$\dfrac{3}{2}$};" % f(h / 2))
+    for i in range(6):
+        c = "otGreen!45" if i % 2 == 0 else "otGreen!20"
+        s.append(r"\filldraw[fill=%s,draw=otGreenDark,line width=.6pt] (%s,-1.0) rectangle (%s,%s);" % (c, f(i * U / 4), f((i + 1) * U / 4), f(-1.0 + h)))
+        s.append(r"\node[text=otGreenDark,font=\small] at (%s,%s) {$%d$};" % (f((i + .5) * U / 4), f(-1.0 + h / 2), i + 1))
+    s.append(r"\node[anchor=east,text=otInk] at (-.2,%s) {quarts};" % f(-1.0 + h / 2))
+    s.append(accolade_dessous(0, U / 4, -1.0, r"$\dfrac{1}{4}$", "otGreenDark"))
+    s.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {on range $6$ quarts dans $\dfrac{3}{2}$ :\\[3pt]$\dfrac{3}{2} \div \dfrac{1}{4} = \dfrac{3}{2} \times 4 = 6$};" % (f(1.5 * U + .4), f(-.2)))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_division"] = division_quarts()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+def _nombres(x, y, w, n, txt, coul="otInk"):
+    return "\n".join(r"\node[text=%s] at (%s,%s) {%s};" % (coul, f(x + w * i + w / 2), f(y), txt) for i in range(n))
+
+
+def _chaine(etapes, ops, coul_fin="otGreenDark", larg=1.7, pas=3.3):
+    """Programme de calcul : boîtes (valeurs) reliées par des flèches portant les opérations."""
+    s = []
+    for i, v in enumerate(etapes):
+        x = i * pas
+        c = coul_fin if (i == len(etapes) - 1 and coul_fin) else "otNavy"
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,minimum width=%scm,minimum height=.95cm,text=%s] (b%d) at (%s,0) {%s};"
+                 % (c, f(larg), c, i, f(x), v))
+    for i, o in enumerate(ops):
+        s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2.2mm]}] (b%d) -- node[above,text=otOrange!85!black,font=\otRegular\fontsize{9}{10}\selectfont] {%s} (b%d);" % (i, o, i + 1))
+    return _tz(*s)
+
+
+def _douziemes_vide(a, b, U, labels):
+    return droite_douziemes(a, b, U, [], labels)
+
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2109"] = _tz(barre(0, 0, 6.0, .7, 4, [BLEU] * 3), accolade_dessus(0, 6.0, .7, r"$1$ L"),
+                           accolade_dessous(0, 4.5, 0, r"lait pour $6$ personnes : $\dfrac{3}{4}$ L", "otNavy"))
+FIGURES["tr_en2111"] = _tz(barre(0, 0, 8.5, .7, 5, [BLEU, BLEU]), accolade_dessus(0, 8.5, .7, r"livre : $270$ pages"),
+                           accolade_dessous(0, 3.4, 0, r"lundi : $\dfrac{2}{5}$ du livre", "otNavy"),
+                           accolade_dessous(3.4, 8.5, 0, r"le reste : mardi, il en lit $\dfrac{1}{3}$", "otMuted"))
+_c = [r"\filldraw[fill=%s,draw=otNavy!50,line width=.4pt] (0,%s) rectangle (2,%s);" % (BLEU if j < 7 else "white", f(j * .55), f((j + 1) * .55)) for j in range(8)]
+_c += [r"\draw[otNavy,line width=1pt] (0,%s) -- (0,0) -- (2,0) -- (2,%s);" % (f(8 * .55), f(8 * .55)),
+       r"\node[anchor=west,text=otNavy] at (2.3,%s) {départ : $\dfrac{7}{8}$ de la capacité};" % f(6.5 * .55),
+       r"\node[anchor=west,text=otMuted] at (2.3,%s) {capacité : $8$ parts égales};" % f(1.5 * .55)]
+FIGURES["tr_en2112"] = _tz(*_c)
+FIGURES["tr_en2113"] = _tz(*[r"\node[draw=%s,line width=.8pt,rounded corners=3pt,minimum width=5.2cm,minimum height=.95cm,text=%s] at (0,%s) {%s};"
+                              % (c, c, f(-1.35 * i), t) for i, (c, t) in enumerate([
+                                  ("otNavy", r"matin : $\dfrac{3}{8}$ du trajet"),
+                                  ("otOrange!85!black", r"après-midi : $\dfrac{5}{12}$ du trajet"),
+                                  ("otGreenDark", r"soir : les $15$ km restants")])])
+FIGURES["tr_en2114"] = _tz(barre(0, 0, 8.4, .7, 6, [BLEU] * 5), accolade_dessus(0, 7.0, .7, r"présents : $\dfrac{5}{6}$ de la classe"),
+                           accolade_dessous(0, 8.4, 0, r"toute la classe", "otMuted"))
+FIGURES["tr_en2116"] = _tz(
+    r"\filldraw[fill=otSky!60,draw=otNavy,line width=.9pt] (0,0) rectangle (5,1.3);",
+    r"\node[text=otNavy] at (2.5,.65) {bassin};",
+    r"\draw[otInk!70,line width=2pt] (.8,2.3) -- (.8,1.6);", r"\draw[otInk!70,line width=2pt] (4.2,2.3) -- (4.2,1.6);",
+    r"\fill[otNavy!35] (.65,1.6) rectangle (.95,1.45);", r"\fill[otNavy!35] (4.05,1.6) rectangle (4.35,1.45);",
+    r"\node[anchor=south,text=otNavy,align=center] at (.8,2.35) {robinet A\\plein en $3$ h};",
+    r"\node[anchor=south,text=otOrange!85!black,align=center] at (4.2,2.35) {robinet B\\plein en $6$ h};")
+FIGURES["tr_en2104"] = _douziemes_vide(-12, 0, 6.6, lambda X: {X(-12): "$-1$", X(0): "$0$"})
+FIGURES["tr_en2117"] = droite_douziemes(7, 16, 10.0, [], lambda X: {X(q): r"$\dfrac{%d}{12}$" % q for q in range(7, 17)})
+FIGURES["tr_en2108"] = _chaine([r"nombre choisi", r"\ldots", r"résultat"], [r"$- \dfrac{1}{2}$", r"$\times \dfrac{2}{3}$"],
+                               coul_fin=None, larg=2.5, pas=4.0)
+FIGURES["tr_en2103"] = _tz(barre(0, 0, 7.5, .7, 5, []), accolade_dessus(0, 7.5, .7, r"$40$"),
+                           r"\node[anchor=north,text=otMuted] at (3.75,-.15) {$40$ partagé en $5$ parts égales};")
+
+# ---------------------------------------------------------------- corrigés
+FIGURES["tr2100_q1"] = _tz(barre(0, 0, 6.0, .6, 12, [VERT] * 9), r"\node[anchor=east,text=otInk] at (-.2,.3) {$\dfrac{9}{12}$};",
+                           barre(0, -1.0, 6.0, .6, 4, [VERT] * 3), r"\node[anchor=east,text=otGreenDark] at (-.2,-.7) {$\dfrac{3}{4}$};",
+                           r"\node[anchor=north,text=otGreenDark] at (3,-1.2) {$\dfrac{36}{48} = \dfrac{9}{12} = \dfrac{3}{4}$ : même longueur coloriée};")
+FIGURES["tr2182_q4"] = droite_douziemes(0, 12, 7.2, [(9, r"$\dfrac{3}{4} = \dfrac{9}{12}$", "otNavy", .2)],
+                                        lambda X: {X(0): "$0$", X(12): "$1$"},
+                                        lambda X: (point(X(10), 0, "otOrange!85!black") + "\n"
+                                                   + r"\node[anchor=north,text=otOrange!85!black] at (%s,-.22) {$\dfrac{5}{6} = \dfrac{10}{12}$};" % f(X(10)) + "\n"
+                                                   + r"\node[anchor=north,text=otGreenDark] at (%s,-1.45) {$\dfrac{3}{4}$ est à $\dfrac{1}{12}$ à gauche de $\dfrac{5}{6}$ : $\dfrac{3}{4} - \dfrac{5}{6} = -\dfrac{1}{12}$};" % f(X(6))))
+FIGURES["tr2182_q5"] = _tz(barre(0, 0, 7.2, .7, 6, [BLEU] * 3 + [ORANGE] * 2 + [VERT]),
+                           accolade_dessous(0, 3.6, 0, r"$\dfrac{1}{2}$", "otNavy"), accolade_dessous(3.6, 6.0, 0, r"$\dfrac{1}{3}$", "otOrange!85!black"),
+                           accolade_dessous(6.0, 7.2, 0, r"$\dfrac{1}{6}$", "otGreenDark"),
+                           accolade_dessus(0, 7.2, .7, r"toute la barre : $1$", "otGreenDark"))
+_h = [disque(0, 0, 1.2, 4, 3)]
+for i, a in enumerate((45, -45, -135)):
+    _h.append(r"\node[text=otInk] at (%s:.65) {$15$};" % f(a))
+_h.append(r"\node[anchor=west,text=otGreenDark,align=left] at (1.5,0) {$\dfrac{3}{4}$ d’heure\\$= 3 \times 15$ min $= 45$ min};")
+FIGURES["tr2103_q3"] = _tz(*_h)
+FIGURES["tr2103_q4"] = _tz(barre(0, 0, 7.2, .7, 6, [VERT] * 5), _nombres(0, .35, 1.2, 6, r"$50$"),
+                           accolade_dessus(0, 7.2, .7, r"$300$ g"), accolade_dessous(0, 6.0, 0, r"$\dfrac{5}{6}$ : $5 \times 50 = 250$ g", "otGreenDark"))
+FIGURES["tr2104_q2"] = droite_douziemes(-12, 0, 6.6, [(-10, r"$-\dfrac{5}{6}$", "otNavy", .2), (-9, r"$-\dfrac{3}{4}$", "otNavy", 1.15),
+                                                      (-7, r"$-\dfrac{7}{12}$", "otNavy", .2)],
+                                        lambda X: {X(-12): "$-1$", X(0): "$0$"},
+                                        lambda X: r"\node[anchor=north,text=otGreenDark] at (%s,-.75) {de gauche à droite : du plus petit au plus grand};" % f(X(-6)))
+FIGURES["tr2109_q1"] = _tz(barre(0, 0, 8.0, .7, 8, [BLEU] * 6), _nombres(0, .35, 1.0, 6, r"$1$ p."),
+                           accolade_dessus(0, 8.0, .7, r"$1$ L $= \dfrac{8}{8}$ L"),
+                           accolade_dessous(0, 6.0, 0, r"$\dfrac{3}{4}$ L $= \dfrac{6}{8}$ L pour $6$ personnes", "otNavy"),
+                           r"\node[anchor=north,text=otGreenDark] at (4,-1.35) {une personne : $\dfrac{1}{8}$ L};")
+FIGURES["tr2109_q2"] = _tz(barre(0, 0, 4.8, .6, 8, [VERT] * 8), barre(5.2, 0, 4.8, .6, 8, [VERT] * 2),
+                           r"\node[anchor=south,text=otMuted] at (2.4,.65) {$1$ L};", r"\node[anchor=south,text=otMuted] at (7.6,.65) {$1$ L};",
+                           r"\node[anchor=north,text=otGreenDark,align=center] at (5.0,-.2) {$10 \times \dfrac{1}{8}$ L $= \dfrac{10}{8}$ L\\$= \dfrac{5}{4}$ L $= 1{,}25$ L};")
+TOLERE.update({k: "nombres écrits au centre des parts coloriées : fond de couleur, aucun trait sous le texte"
+               for k in ("tr2103_q3", "tr2103_q4", "tr2109_q1", "tr2114_q2")})
+FIGURES["tr2111_q1"] = _tz(barre(0, 0, 8.5, .7, 5, [BLEU, BLEU]), accolade_dessous(0, 3.4, 0, r"lundi : $\dfrac{2}{5}$", "otNavy"),
+                           accolade_dessous(3.4, 8.5, 0, r"reste : $1 - \dfrac{2}{5} = \dfrac{3}{5}$", "otGreenDark"))
+FIGURES["tr2112_q1"] = _tz(barre(0, 0, 8.0, .7, 8, [BLEU] * 5 + [ORANGE] * 2), accolade_dessus(0, 7.0, .7, r"départ : $\dfrac{7}{8}$"),
+                           accolade_dessous(0, 5.0, 0, r"il reste $\dfrac{5}{8}$", "otGreenDark"),
+                           accolade_dessous(5.0, 7.0, 0, r"consommé : $\dfrac{2}{7}$ de $\dfrac{7}{8} = \dfrac{2}{8}$", "otOrange!85!black"))
+FIGURES["tr2113_q3"] = _tz(barre(0, 0, 8.64, .6, 24, [None] * 19 + [VERT] * 5),
+                           accolade_dessus(6.84, 8.64, .6, r"$\dfrac{5}{24}$ : $15$ km", "otGreenDark"),
+                           accolade_dessous(0, 8.64, 0, r"$\dfrac{1}{24}$ du trajet : $15 \div 5 = 3$ km ; le trajet : $24 \times 3 = 72$ km", "otGreenDark"))
+FIGURES["tr2114_q2"] = _tz(barre(0, 0, 8.0, .7, 2, [BLEU]), r"\node[text=otInk] at (2,.35) {$15$ voix pour A};",
+                           r"\node[text=otInk] at (6,.35) {$15$};", accolade_dessus(0, 4.0, .7, r"$\dfrac{1}{2}$ de la classe", "otNavy"),
+                           accolade_dessous(0, 8.0, 0, r"la classe : $2 \times 15 = 30$ élèves", "otGreenDark"))
+FIGURES["tr2116_q5"] = _tz(barre(0, 0, 7.8, .7, 6, [BLEU] * 2 + [VERT] * 4),
+                           accolade_dessous(0, 2.6, 0, r"A seul, $1$ h\\$\dfrac{1}{3}$", "otNavy"),
+                           accolade_dessous(2.6, 7.8, 0, r"A et B : $\dfrac{2}{3}$ à $\dfrac{1}{2}$ par heure\\$\dfrac{4}{3}$ h $= 1$ h $20$ min", "otGreenDark"))
+FIGURES["tr2117_q1"] = droite_douziemes(7, 16, 10.0, [(8, r"$\dfrac{2}{3} = \dfrac{8}{12}$", "otOrange!85!black", .25), (15, r"$\dfrac{5}{4} = \dfrac{15}{12}$", "otOrange!85!black", .25)],
+                                        lambda X: {X(q): r"$\dfrac{%d}{12}$" % q for q in range(7, 17)})
+FIGURES["tr2108_q1"] = _chaine([r"$\dfrac{5}{4}$", r"$\dfrac{3}{4}$", r"$\dfrac{1}{2}$"], [r"$- \dfrac{1}{2}$", r"$\times \dfrac{2}{3}$"])
+FIGURES["tr2108_q3"] = _chaine([r"$2$", r"$\dfrac{3}{2}$", r"$1$"], [r"$- \dfrac{1}{2}$", r"$\times \dfrac{2}{3}$"])
+_d = []
+for g in range(4):
+    for k in range(3):
+        _d.append(r"\fill[otNavy] (%s,%s) circle (.13);" % (f(g * 1.5 + k * .4), f(0)))
+    _d.append(r"\draw[otGreenDark,line width=.7pt,rounded corners=4pt] (%s,-.3) rectangle (%s,.3);" % (f(g * 1.5 - .25), f(g * 1.5 + 1.05)))
+_d.append(r"\node[anchor=north,text=otGreenDark] at (2.65,-.45) {$8 + 4 = 12$ jetons en $4$ groupes : $3$ par groupe};")
+FIGURES["tr2185_q2"] = _tz(*_d)
+_z = [r"\draw[axe] (-.4,0) -- (10.6,0);"]
+for i, v in enumerate(("1{,}28", "1{,}285", "1{,}29")):
+    x = i * 5
+    _z.append(r"\draw[grad] (%s,-.12) -- (%s,.12);" % (f(x), f(x)))
+    _z.append(r"\node[gradTexte] at (%s,-.2) {$%s$};" % (f(x), v))
+_x = (9 / 7 - 1.28) / 0.01 * 10
+_z.append(point(_x, 0, "otGreenDark"))
+_z.append(r"\node[anchor=south,text=otGreenDark] at (%s,.15) {$\dfrac{9}{7} \approx 1{,}2857$};" % f(_x))
+_z.append(r"\node[anchor=north,text=otGreenDark] at (5,-.8) {plus près de $1{,}29$ : $\dfrac{9}{7} \approx 1{,}29$};")
+FIGURES["tr2110_q2"] = _tz(*_z)
+FIGURES["tr2115_q1"] = _tz(barre(0, 0, 7.2, .6, 12, [BLEU] * 8 + [ORANGE] * 3), r"\node[anchor=east,text=otInk] at (-.2,.3) {$\dfrac{2}{3} + \dfrac{1}{4}$};",
+                           barre(0, -1.0, 7.2, .6, 7, [ORANGE] * 3), r"\node[anchor=east,text=otInk] at (-.2,-.7) {$\dfrac{3}{7}$};",
+                           r"\node[anchor=north,text=otGreenDark] at (3.6,-1.2) {$\dfrac{11}{12}$ : bien plus que $\dfrac{3}{7}$ ; l’égalité est fausse};")
+_t = [disque(0, 0, 1.2, 4, 3)]
+_t.append(r"\fill[otGreen!70] (0,0) -- ++(90:1.2) arc[start angle=90,end angle=-90,radius=1.2] -- cycle;")
+_t.append(r"\draw[part] (0,1.2) -- (0,-1.2) (0,0) -- (1.2,0) (0,0) -- (-1.2,0);")
+_t.append(r"\draw[otNavy,line width=.9pt] (0,0) circle (1.2);")
+_t.append(r"\node[anchor=west,text=otGreenDark,align=left] at (1.5,0) {$\dfrac{2}{3}$ des $3$ quarts : $2$ quarts\\$= \dfrac{1}{2}$ de la tarte};")
+FIGURES["tr2115_q2"] = _tz(*_t)
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_difference"] = FIGURES["tr2182_q4"]

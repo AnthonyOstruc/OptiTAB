@@ -349,7 +349,7 @@ FIGURES["ex1_binomiale"] = rf"""
 # Affirmation 2 : y' = -2y + 2, y(0) = 4 ; proposée 4e^{-2x}, vraie 3e^{-2x} + 1
 FIGURES["ex2_equa_diff"] = axe(
     r"width=6.4cm, height=4.4cm, xmin=-0.35, xmax=3.1, ymin=-0.3, ymax=4.7, xtick={1,2,3}, ytick={1,2,3,4}",
-    r"  \draw[asymptote] (axis cs:-0.35,1) -- (axis cs:3.1,1);" + "\n"
+    r"  \draw[asymptote] (axis cs:0,1) -- (axis cs:3.1,1);" + "\n"
     + courbe("4*exp(-2*x)", -0.05, 3.05, "otOrange, line width=1.2pt, dash pattern=on 5pt off 2.5pt")
     + courbe("3*exp(-2*x)+1", -0.05, 3.05, "otGreenDark, line width=1.4pt")
     + r"  \pnt[otNavy]{0}{4}" + "\n"
@@ -446,7 +446,7 @@ FIGURES["ex4_alpha"] = axe(
     r"width=6.6cm, height=4.4cm, xmin=-0.3, xmax=4.4, ymin=-0.1, ymax=0.47, xtick={1,2,3,4}, "
     r"ytick={0.1,0.2,0.3}, yticklabels={$0{,}1$,$0{,}2$,$0{,}3$}, extra y ticks={0.25}, extra y tick labels={}, "
     r"extra y tick style={grid=none}",
-    r"  \draw[seuil] (axis cs:-0.3,0.25) -- (axis cs:4.4,0.25);" + "\n"
+    r"  \draw[seuil] (axis cs:0,0.25) -- (axis cs:4.4,0.25);" + "\n"
     + courbe(F_PGF, -0.08, 4.35)
     + r"  \draw[guide] (axis cs:1,0) -- (axis cs:1,0.367879);" + "\n"
     + rf"  \draw[otGreenDark, line width=0.8pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:{ALPHA},0.25) -- (axis cs:{ALPHA},0);" + "\n"
@@ -614,3 +614,647 @@ f.label((3.6, 1.75), r"$\vec{n}$", h=0.5, style="lblN", pref=180, r=0.06, dirs=[
 f.label((3.6, 2.75), r"$MH$", n=2, style="lblV", pref=0, r=0.08, dirs=[0, 10, -10])
 f.texte((6.25, 0.38), r"$\mathcal{P}$", style="lblN")
 FIGURES["cours_projete"] = f.tikz()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def escalier_cours():
+    u = [5.0]
+    for _ in range(4):
+        u.append(0.5 * u[-1] + 1)
+    c = ""
+    for k in range(4):
+        a, b = u[k], u[k + 1]
+        dep = 0 if k == 0 else a
+        c += rf"  \draw[otGreenDark, line width=0.9pt] (axis cs:{a:.5f},{dep:.5f}) -- (axis cs:{a:.5f},{b:.5f}) -- (axis cs:{b:.5f},{b:.5f});" + "\n"
+    for k in (1, 2):
+        c += rf"  \draw[guide] (axis cs:{u[k]:.5f},{u[k]:.5f}) -- (axis cs:{u[k]:.5f},0);" + "\n"
+    for k in range(3):
+        c += rf"  \fill[otGreenDark] (axis cs:{u[k]:.5f},0) circle (2.2pt);" + "\n"
+        c += noeud(f"{u[k]:.5f}", 0.0, f"$u_{k}$", "north", "otGreenDark", ", yshift=-2pt")
+    c += r"  \fill[otOrange!85!black] (axis cs:2,2) circle (2.4pt);" + "\n"
+    c += noeud(2, 2, r"$\ell = 2$", "north west", "otOrange!85!black", ", xshift=3pt, yshift=-2pt")
+    c += noeud(3.75, 3.75, r"$y = x$", "south east", "otMuted")
+    c += noeud(5.1, 3.85, r"$\mathcal{C}_f$", "south east")
+    c += noeud(2.7, -0.75, r"$f(x) = 0{,}5x + 1$ : les termes descendent l'escalier\\vers $\ell = 2$, solution de $f(\ell) = \ell$", "north", "otInk", ", align=center")
+    return axe(r"width=6.8cm, height=4.9cm, xmin=-0.2, xmax=5.9, ymin=-0.2, ymax=4.2, xtick={1,2}, ytick={1,2,3}",
+               courbe("x", 0, 4.0, "otMuted, line width=0.9pt") + courbe("0.5*x+1", 0, 5.6) + c)
+
+
+def aire_deux_courbes():
+    F, G = "3-0.3*(x-2)^2", "0.4*x+0.3"
+    c = rf"  \addplot[name path=f, draw=none, domain=0.5:3.5] {{{F}}};" + "\n"
+    c += rf"  \addplot[name path=g, draw=none, domain=0.5:3.5] {{{G}}};" + "\n"
+    c += r"  \addplot[otGreen!35] fill between[of=f and g];" + "\n"
+    c += r"  \draw[guide] (axis cs:0.5,0) -- (axis cs:0.5,0.5);" + "\n"
+    c += r"  \draw[guide] (axis cs:3.5,0) -- (axis cs:3.5,1.7);" + "\n"
+    c += r"  \draw[otGreenDark, line width=0.7pt] (axis cs:0.5,0.5) -- (axis cs:0.5,2.325);" + "\n"
+    c += r"  \draw[otGreenDark, line width=0.7pt] (axis cs:3.5,1.7) -- (axis cs:3.5,2.325);" + "\n"
+    c += courbe(F, 0, 3.8) + courbe(G, 0, 3.8, "courbe2")
+    c += noeud(2.05, 2.0, r"$\displaystyle\int_a^b \big(f(x) - g(x)\big)\,\mathrm{d}x$", "center", "otGreenDark")
+    c += noeud(1.2, 2.81, r"$\mathcal{C}_f$", "south east")
+    c += noeud(3.66, 1.6, r"$\mathcal{C}_g$", "north west", "otGreenDark")
+    c += noeud(1.9, -0.55, r"$f \geqslant g$ sur $[a\,;b]$ : l'aire du domaine vert\\est l'intégrale de $f - g$ (en unités d'aire)", "north", "otInk", ", align=center")
+    return axe(r"width=6.4cm, height=4.4cm, xmin=-0.2, xmax=4.2, ymin=-0.2, ymax=3.5, xtick={0.5,3.5}, xticklabels={$a$,$b$}, ytick=\empty",
+               c)
+
+
+FIGURES["cours_escalier_suite"] = escalier_cours()
+FIGURES["cours_aire_deux_courbes"] = aire_deux_courbes()
+
+
+# ############################################################################
+#                                   SUJET 02
+# ############################################################################
+from math import log, sqrt  # noqa: E402
+
+# ---------------------------------------------------------------- Exercice 1 (probabilités)
+S2_PA, S2_PAC, S2_PBC = 0.6, 0.9, 0.75
+S2_PC = S2_PA * S2_PAC + (1 - S2_PA) * S2_PBC          # 0,84
+FIGURES["s02_arbre_enonce"] = binaire(
+    "A", r"\ldots", "B", r"\ldots",
+    "C", r"\ldots", bar("C"), r"\ldots",
+    "C", r"\ldots", bar("C"), r"\ldots",
+    L=2.3, dy=0.95, ecarts={1: 0.4})
+
+FIGURES["s02_arbre"] = binaire(
+    "A", virg(S2_PA, 1), "B", virg(1 - S2_PA, 1),
+    "C", virg(S2_PAC, 2), bar("C"), virg(1 - S2_PAC, 2),
+    "C", virg(S2_PBC, 2), bar("C"), virg(1 - S2_PBC, 2),
+    droites=[f"$P(A\\cap C)={virg(S2_PA * S2_PAC)}$",
+             f"$P(A\\cap \\overline{{C}})={virg(S2_PA * (1 - S2_PAC))}$",
+             f"$P(B\\cap C)={virg((1 - S2_PA) * S2_PBC)}$",
+             f"$P(B\\cap \\overline{{C}})={virg((1 - S2_PA) * (1 - S2_PBC))}$"],
+    verts=(0, 2), L=2.3, dy=1.0, ecarts={1: 0.4})
+
+S2_V20 = loi(20, 1 - S2_PC)
+FIGURES["s02_binomiale"] = rf"""
+\begin{{tikzpicture}}
+\begin{{axis}}[{BARRES}, width=5.9cm, height=4.2cm, bar width=7pt,
+  xmin=-0.7, xmax=10.7, ymin=0, ymax=0.33, xtick={{0,2,4,6,8,10}}, minor xtick={{1,3,5,7,9}}, ytick={{0,0.1,0.2,0.3}},
+  ylabel={{$P(X=k)$}}]
+  \addplot[{BLEU}] coordinates {{{coords(S2_V20, range(3, 11))}}};
+  \addplot[{VERT}] coordinates {{{coords(S2_V20, range(0, 3))}}};
+  \node[anchor=north east,inner sep=1.4pt,font=\normalsize,text=otNavy] at (axis cs:10.6,0.328) {{$\mathcal{{B}}(20\,;0{{,}}16)$}};
+  \node[anchor=north east,inner sep=1.4pt,font=\normalsize,text=otGreenDark] at (axis cs:10.6,0.29) {{$P(X\leqslant 2)\approx {virg(sum(S2_V20[:3]))}$}};
+\end{{axis}}
+\end{{tikzpicture}}"""
+
+
+def s02_bt():
+    """Droite des masses : intervalle ]680 ; 760[ centré sur E(S) = 720, demi-longueur 40."""
+    def x(m):
+        return round((m - 650) * 0.06, 3)
+    t = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    t.append(rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.3mm]}}] (0,0) -- ({x(792)},0);")
+    t.append(rf"\node[anchor=west, text=otMuted, inner sep=1pt] at ({x(793)},0) {{$S$}};")
+    for m in (680, 720, 760):
+        t.append(rf"\draw[otMuted, line width=0.5pt] ({x(m)},0.08) -- ({x(m)},-0.08);")
+        t.append(rf"\node[anchor=north, text=otMuted, inner sep=1pt, font=\otRegular\fontsize{{9}}{{10}}\selectfont] at ({x(m)},-0.12) {{${m}$}};")
+    # intervalle ouvert en vert, crochets tournés vers l'extérieur
+    t.append(rf"\draw[otGreenDark, line width=2.2pt] ({x(680)},0.55) -- ({x(760)},0.55);")
+    for m, s in ((680, -1), (760, 1)):
+        t.append(rf"\draw[otGreenDark, line width=1.3pt] ({x(m) + 0.12 * s},0.72) -- ({x(m)},0.72) -- ({x(m)},0.38) -- ({x(m) + 0.12 * s},0.38);")
+        t.append(rf"\draw[guide] ({x(m)},0.36) -- ({x(m)},0.1);")
+    t.append(rf"\fill[otOrange!90!black] ({x(720)},0) circle (2.3pt);")
+    t.append(rf"\node[anchor=south, text=otOrange!80!black, inner sep=1.5pt] at ({x(720)},0.62) {{$E(S)$}};")
+    # flèches de demi-longueur 40 sous l'axe
+    for a, b in ((720, 680), (720, 760)):
+        t.append(rf"\draw[otNavy, line width=0.7pt, {{Stealth[length=1.8mm]}}-{{Stealth[length=1.8mm]}}] ({x(a)},-0.78) -- ({x(b)},-0.78);")
+        t.append(rf"\node[anchor=north, text=otNavy, inner sep=1.5pt] at ({(x(a) + x(b)) / 2},-0.82) {{$40$}};")
+    t.append(rf"\node[anchor=west, text=otGreenDark, inner sep=1pt] at ({x(762) + 0.1},0.55) {{$|S-720|<40$}};")
+    t.append(r"\end{tikzpicture}")
+    return "\n".join(t)
+
+
+FIGURES["s02_bt"] = s02_bt()
+
+# ---------------------------------------------------------------- Exercice 2 (espace)
+# Vue cavalière classique : x vers l'observateur (oblique), y horizontal, z vertical.
+S2_K = 1.0
+
+
+def s2p(q):
+    x, y, z = q
+    return (S2_K * (0.55 * y - 0.9 * x), S2_K * (z - 0.3 * x))
+
+
+S2_O, S2_A, S2_B, S2_C = (0, 0, 0), (3, 0, 0), (0, 6, 0), (0, 0, 2)
+S2_H = (6 / 7, 3 / 7, 9 / 7)
+
+
+def s02_tetra(corrige=False):
+    f = Fig()
+    P = {k: s2p(v) for k, v in (("O", S2_O), ("A", S2_A), ("B", S2_B), ("C", S2_C))}
+    if corrige:
+        f.fill([P["A"], P["B"], P["C"]], "planV, fill opacity=0.55")
+    else:
+        f.fill([P["A"], P["B"], P["C"]], "planB, fill opacity=0.8")
+    # axes prolongés au-delà des points (traits fins)
+    for q, fin in ((S2_A, (4.3, 0, 0)), (S2_B, (0, 7.1, 0)), (S2_C, (0, 0, 2.9))):
+        f.dessus.append(f"\\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.2mm]}}] {f.c(s2p(q))} -- {f.c(s2p(fin))};")
+        f._echantillonne(s2p(q), s2p(fin))
+    for nom, fin, pr in (("x", (4.3, 0, 0), -150), ("y", (0, 7.1, 0), 0), ("z", (0, 0, 2.9), 90)):
+        f.label(s2p(fin), f"${nom}$", style="lblM", pref=pr)
+    # arêtes cachées (derrière la face ABC), arêtes visibles
+    for a in "ABC":
+        f.ligne([P["O"], P[a]], "tetraC")
+    f.ligne([P["A"], P["B"], P["C"]], "tetra", ferme=True, dessus=True)
+    for k, pr in (("O", 35), ("A", -120), ("B", -60), ("C", 120)):
+        f.point(P[k], "ptN")
+        f.label(P[k], f"${k}$", style="lblN", pref=pr)
+    if corrige:
+        h = s2p(S2_H)
+        f.ligne([P["O"], h], "droiteVC", dessus=True)
+        fin = s2p(tuple(S2_H[i] + 0.35 * d for i, d in enumerate((2, 1, 3))))
+        f.vec(h, fin, "vecV")
+        f.point(h, "ptV")
+        f.label(h, "$H$", style="lblV", pref=-20)
+        f.label(fin, r"$\vec{n}$", style="lblV", pref=60)
+    return f.tikz()
+
+
+FIGURES["s02_tetra_enonce"] = s02_tetra(False)
+FIGURES["s02_tetra"] = s02_tetra(True)
+
+# ---------------------------------------------------------------- Exercice 3 (suite et équation différentielle)
+S2_U = [1200.0]
+for _ in range(32):
+    S2_U.append(0.92 * S2_U[-1] + 120)
+S2_N = next(k for k, v in enumerate(S2_U) if v >= 1450)            # 22
+S2_T = log(6) / 0.08                                              # 22,4
+
+GRAD_SUITE = (r"ytick={1200,1300,1400,1500}, yticklabels={$1\,200$,$1\,300$,$1\,400$,$1\,500$}, "
+              r"scaled y ticks=false")
+FIGURES["s02_suite"] = axe(
+    r"width=7.2cm, height=4.8cm, xmin=-1, xmax=32, ymin=1170, ymax=1540, xtick={0,10,20,30}, " + GRAD_SUITE,
+    r"  \draw[asymptote] (axis cs:-1,1500) -- (axis cs:32,1500);" + "\n"
+    + r"  \draw[seuil] (axis cs:-1,1450) -- (axis cs:32,1450);" + "\n"
+    + "".join(rf"  \fill[{'otGreenDark' if k == S2_N else 'otNavy'}] (axis cs:{k},{S2_U[k]:.3f}) circle ({2.6 if k == S2_N else 1.6}pt);" + "\n"
+              for k in range(0, 31))
+    + rf"  \draw[guide] (axis cs:{S2_N},{S2_U[S2_N]:.3f}) -- (axis cs:{S2_N},1170);" + "\n"
+    + noeud(S2_N, 1180, r"$n=22$", "south west", "otGreenDark", ", xshift=1pt")
+    + noeud(31.5, 1505, r"$\ell=1\,500$", "south east", "otRed!85")
+    + noeud(31.5, 1445, r"$1\,450$", "north east", "otOrange!80!black")
+    + noeud(12, 1300, r"$u_n$", "south", "otNavy"))
+
+FIGURES["s02_edo"] = axe(
+    r"width=7.2cm, height=4.8cm, xmin=-1, xmax=42, ymin=1170, ymax=1540, xtick={0,10,20,30,40}, " + GRAD_SUITE,
+    r"  \draw[asymptote] (axis cs:-1,1500) -- (axis cs:42,1500);" + "\n"
+    + r"  \draw[seuil] (axis cs:-1,1450) -- (axis cs:42,1450);" + "\n"
+    + courbe("1500-300*exp(-0.08*x)", 0, 41)
+    + r"  \pnt{0}{1200}" + "\n"
+    + rf"  \draw[otGreenDark, line width=0.8pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:{S2_T:.4f},1450) -- (axis cs:{S2_T:.4f},1170);" + "\n"
+    + rf"  \pnt[otGreenDark]{{{S2_T:.4f}}}{{1450}}" + "\n"
+    + noeud(f"{S2_T:.4f}", 1180, r"$t\approx 22{,}4$", "south west", "otGreenDark", ", xshift=1pt")
+    + noeud(41.5, 1505, r"$y=1\,500$", "south east", "otRed!85")
+    + noeud(41.5, 1445, r"$1\,450$", "north east", "otOrange!80!black")
+    + noeud(1, 1205, r"$(0\,;1\,200)$", "west", "otNavy")
+    + noeud(9, 1390, r"$\mathcal{C}_f$", "south east", "otNavy"))
+
+# ---------------------------------------------------------------- Exercice 4 (logarithme)
+S2_F = "(1+ln(x))/x"
+
+
+def s2f(x):
+    return (1 + log(x)) / x
+
+
+def s2_racine(a, b, k=0.5):
+    for _ in range(80):
+        m = (a + b) / 2
+        if (s2f(a) - k) * (s2f(m) - k) <= 0:
+            b = m
+        else:
+            a = m
+    return (a + b) / 2
+
+
+S2_ALPHA = s2_racine(0.3, 1)
+S2_BETA = s2_racine(1, 10)
+S2_E = exp(1)
+S2_XI = sqrt(S2_E)
+S2_YI = 3 / (2 * S2_XI)
+S2_X0 = 0.215      # f(0,215) ≈ -2,49 : début du tracé
+
+YT4 = r"ytick={-2,-1,1}, minor ytick={-2.5,-1.5,-0.5,0.5}, minor grid style={otRule!45,line width=0.3pt}, minor tick length=0pt"
+FIGURES["s02_courbe_enonce"] = axe(
+    r"width=7.4cm, height=5.2cm, xmin=-0.5, xmax=9.4, ymin=-2.6, ymax=1.45, xtick={1,2,3,4,5,6,7,8,9}, " + YT4,
+    courbe(S2_F, S2_X0, 9.3, n=300)
+    + noeud(3.2, 0.62, r"$\mathcal{C}_f$", "south west"))
+
+FIGURES["s02_variations"] = axe(
+    r"width=7.4cm, height=5.2cm, xmin=-0.5, xmax=9.4, ymin=-2.6, ymax=1.45, xtick={2,3,4,6,7,8,9}, " + YT4,
+    r"  \draw[seuil] (axis cs:-0.5,0.5) -- (axis cs:9.4,0.5);" + "\n"
+    + courbe(S2_F, S2_X0, 9.3, n=300)
+    + r"  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);" + "\n"
+    + r"  \pnt{1}{1}" + "\n"
+    + noeud(1.08, 1.03, r"$(1\,;1)$", "south west")
+    + "".join(rf"  \draw[otGreenDark, line width=0.8pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:{v:.5f},0.5) -- (axis cs:{v:.5f},0);" + "\n"
+              + rf"  \pnt[otGreenDark]{{{v:.5f}}}{{0.5}}" + "\n"
+              + rf"  \fill[otGreenDark] (axis cs:{v:.5f},0) circle (2.3pt);" + "\n"
+              for v in (S2_ALPHA, S2_BETA))
+    + noeud(f"{S2_ALPHA:.5f}", -0.04, r"$\alpha$", "north west", "otGreenDark", ", yshift=-1pt")
+    + noeud(f"{S2_BETA:.5f}", -0.04, r"$\beta$", "north", "otGreenDark", ", yshift=-2pt")
+    + noeud(9.3, 0.55, r"$y=\dfrac{1}{2}$", "south east", "otOrange!80!black")
+    + noeud(6.6, 0.4, r"$\mathcal{C}_f$", "north"))
+
+S2_TA = 1 / S2_E      # tangente en 1/e : y = e^2 x - e
+FIGURES["s02_tangente"] = axe(
+    r"width=7.4cm, height=5.2cm, xmin=-0.3, xmax=4.4, ymin=-2.6, ymax=1.45, xtick={1,2,3,4}, " + YT4,
+    rf"  \draw[guide] (axis cs:{S2_XI:.5f},-2.6) -- (axis cs:{S2_XI:.5f},{S2_YI:.5f});" + "\n"
+    + courbe(f"{S2_E ** 2:.6f}*x-{S2_E:.6f}", 0.03, 0.53, "otGreenDark, line width=1.3pt")
+    + courbe(S2_F, S2_X0, 4.35, n=300)
+    + rf"  \pnt[otGreenDark]{{{S2_TA:.5f}}}{{0}}" + "\n"
+    + rf"  \fill[otOrange!90!black] (axis cs:{S2_XI:.5f},{S2_YI:.5f}) circle (2.4pt);" + "\n"
+    + noeud(f"{S2_XI + 0.05:.5f}", f"{S2_YI + 0.04:.5f}", r"$I$", "south west", "otOrange!80!black")
+    + noeud(f"{S2_XI:.5f}", -2.55, r"$\sqrt{e}$", "south west", "otMuted", r", xshift=1.5pt")
+    + noeud(0.53, 1.25, r"$T$", "west", "otGreenDark")
+    + noeud(f"{S2_TA + 0.04:.5f}", -0.04, r"$\dfrac{1}{e}$", "north west", "otGreenDark")
+    + noeud(0.95, -1.55, r"concave", "center", "otNavy", r", font=\otRegular\fontsize{9}{10}\selectfont")
+    + noeud(3.1, -1.0, r"convexe", "center", "otNavy", r", font=\otRegular\fontsize{9}{10}\selectfont")
+    + noeud(3.3, 0.72, r"$\mathcal{C}_f$", "south west"))
+
+FIGURES["s02_aire"] = axe(
+    r"width=7.4cm, height=4.8cm, xmin=-0.3, xmax=4.4, ymin=-1.3, ymax=1.3, xtick={1,2,3,4}, ytick={-1,1}",
+    rf"  \addplot[fill=otGreen!32, draw=none, domain={S2_TA:.5f}:{S2_E:.5f}, samples=160] {{{S2_F}}} \closedcycle;" + "\n"
+    + rf"  \draw[otGreenDark, line width=0.7pt] (axis cs:{S2_E:.5f},0) -- (axis cs:{S2_E:.5f},{s2f(S2_E):.5f});" + "\n"
+    + courbe(S2_F, 0.3, 4.35, n=300)
+    + rf"  \fill[otGreenDark] (axis cs:{S2_TA:.5f},0) circle (2.2pt);" + "\n"
+    + rf"  \fill[otGreenDark] (axis cs:{S2_E:.5f},0) circle (2.2pt);" + "\n"
+    + noeud(f"{S2_TA:.5f}", 0.04, r"$\dfrac{1}{e}$", "south east", "otGreenDark")
+    + noeud(f"{S2_E:.5f}", -0.04, r"$e$", "north", "otGreenDark", ", yshift=-2pt")
+    + noeud(1.6, 0.38, r"$\mathcal{A}=2$", "center", "otGreenDark")
+    + noeud(3.4, 0.62, r"$\mathcal{C}_f$", "south west"))
+
+
+# ############################################################################
+#                                   SUJET 03
+# ############################################################################
+# ---------------------------------------------------------------- Exercice 1 (vrai ou faux)
+def s03_impairs(n=4):
+    """Carré n × n de points découpé en équerres (max(i, j) = k) de 1, 3, 5, 7 points : 1 + 3 + … + (2n − 1) = n²."""
+    coul = ["otNavy", "otGreenDark", "otOrange!90!black", "otRed!80!black"]
+    d = 0.62
+    t = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    for k in range(n):
+        c = coul[k % len(coul)]
+        if k:
+            t.append(rf"\draw[{c}!60, line width=0.7pt, rounded corners=5pt] (-0.25,{k * d + 0.25}) -- ({k * d + 0.25},{k * d + 0.25}) -- ({k * d + 0.25},-0.25) -- ({k * d - 0.25},-0.25) -- ({k * d - 0.25},{k * d - 0.25}) -- (-0.25,{k * d - 0.25}) -- cycle;")
+        for i in range(n):
+            for j in range(n):
+                if max(i, j) == k:
+                    t.append(rf"\fill[{c}] ({i * d},{j * d}) circle (3.6pt);")
+        t.append(rf"\node[anchor=north, text={c}, inner sep=1pt] at ({k * d},-0.36) {{${2 * k + 1}$}};")
+    t.append(rf"\node[anchor=north, text=otInk, inner sep=1pt] at ({(n - 1) * d / 2},-0.9) {{$1 + 3 + 5 + 7 = 4^2$}};")
+    t.append(r"\end{tikzpicture}")
+    return "\n".join(t)
+
+
+FIGURES["s03_impairs"] = s03_impairs()
+
+PI = math.pi
+FIGURES["s03_primitive"] = axe(
+    r"width=7.2cm, height=4.4cm, xmin=-0.35, xmax=6.6, ymin=-0.75, ymax=1.3, "
+    r"xtick={1.5708,3.14159,4.71239,6.28319}, xticklabels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$}, ytick={-0.5,0.5,1}, "
+    r"yticklabels={$-\frac{1}{2}$,$\frac{1}{2}$,$1$}",
+    courbe("-0.5*cos(deg(2*x))", -0.3, 6.5, "otOrange, line width=1.2pt, dash pattern=on 5pt off 2.5pt")
+    + courbe("0.5-0.5*cos(deg(2*x))", -0.3, 6.5, "otGreenDark, line width=1.4pt")
+    + r"  \pnt[otGreenDark]{0}{0}" + "\n"
+    + r"  \pnt[otOrange!90!black]{0}{-0.5}" + "\n"
+    + noeud(0.12, -0.55, r"$G(0)=-\frac{1}{2}$", "north west", "otOrange!80!black")
+    + noeud(2.0, 1.08, r"$y=\frac{1}{2}-\frac{1}{2}\cos(2x)$", "south west", "otGreenDark")
+    + noeud(4.45, -0.6, r"$y=-\frac{1}{2}\cos(2x)$", "north west", "otOrange!80!black"))
+
+# ---------------------------------------------------------------- Exercice 2 (dépistage)
+S3_PM, S3_SE, S3_FP = 0.02, 0.95, 0.03
+S3_PT = S3_PM * S3_SE + (1 - S3_PM) * S3_FP          # 0,0484
+FIGURES["s03_arbre_enonce"] = binaire(
+    "M", r"\ldots", bar("M"), r"\ldots",
+    "T", r"\ldots", bar("T"), r"\ldots",
+    "T", r"\ldots", bar("T"), r"\ldots",
+    L=2.3, dy=0.95, ecarts={1: 0.4})
+FIGURES["s03_arbre"] = binaire(
+    "M", virg(S3_PM, 2), bar("M"), virg(1 - S3_PM, 2),
+    "T", virg(S3_SE, 2), bar("T"), virg(1 - S3_SE, 2),
+    "T", virg(S3_FP, 2), bar("T"), virg(1 - S3_FP, 2),
+    droites=[f"$P(M\\cap T)={virg(S3_PM * S3_SE, 4)}$",
+             f"$P(M\\cap \\overline{{T}})={virg(S3_PM * (1 - S3_SE), 4)}$",
+             f"$P(\\overline{{M}}\\cap T)={virg((1 - S3_PM) * S3_FP, 4)}$",
+             f"$P(\\overline{{M}}\\cap \\overline{{T}})={virg((1 - S3_PM) * (1 - S3_FP), 4)}$"],
+    verts=(0, 2), L=2.3, dy=1.0, ecarts={1: 0.4})
+
+S3_2M = S3_PM * S3_SE ** 2
+S3_2N = (1 - S3_PM) * S3_FP ** 2
+FIGURES["s03_deux_tests"] = arbre([
+    N("M", virg(S3_PM, 2),
+      N("T_1", virg(S3_SE, 2),
+        N("T_2", virg(S3_SE, 2), droite=f"${virg(S3_2M, 5)}$", vert=True),
+        N(bar("T_2"), virg(1 - S3_SE, 2))),
+      N(bar("T_1"), virg(1 - S3_SE, 2)), vert=True),
+    N(bar("M"), virg(1 - S3_PM, 2),
+      N("T_1", virg(S3_FP, 2),
+        N("T_2", virg(S3_FP, 2), droite=f"${virg(S3_2N, 6)}$", vert=True),
+        N(bar("T_2"), virg(1 - S3_FP, 2))),
+      N(bar("T_1"), virg(1 - S3_FP, 2)), vert=True),
+], L=2.0, dy=0.85, ecarts={1: 0.5})
+
+# ---------------------------------------------------------------- Exercice 3 (x e^x, intégrales)
+S3_F = "x*exp(x)"
+
+
+def s3f(v):
+    return v * exp(v)
+
+
+S3_ALPHA = 0.5
+for _ in range(60):
+    S3_ALPHA = S3_ALPHA - (s3f(S3_ALPHA) - 1) / ((S3_ALPHA + 1) * exp(S3_ALPHA))
+S3_I = [math.e - 1]
+for _k in range(12):
+    S3_I.append(math.e - (_k + 1) * S3_I[-1])
+
+YT3 = (r"ytick={1,2}, extra y ticks={-0.5}, extra y tick labels={$-0{,}5$}, "
+       r"extra y tick style={yticklabel style={anchor=west, xshift=3pt}}, xticklabels={}")
+
+
+def s3_graduations(valeurs):
+    """Graduations de l'axe des abscisses posées AU-DESSUS de l'axe pour x < 0 (la courbe passe dessous)."""
+    s = ""
+    for v in valeurs:
+        if v < 0:
+            s += noeud(v, 0.07, f"${v}$", "south", "otMuted", r", font=\otRegular\fontsize{9}{10}\selectfont")
+        else:
+            s += noeud(v, -0.07, f"${v}$", "north west", "otMuted", r", font=\otRegular\fontsize{9}{10}\selectfont")
+    return s
+FIGURES["s03_courbe_enonce"] = axe(
+    r"width=7.4cm, height=5cm, xmin=-6.4, xmax=1.6, ymin=-0.75, ymax=2.6, xtick={-6,-5,-4,-3,-2,-1,1}, " + YT3,
+    courbe(S3_F, -6.3, 1.12, n=260)
+    + s3_graduations([-6, -5, -4, -3, -2, -1, 1])
+    + noeud(-4.6, 0.55, r"$\mathcal{C}_f$", "south"))
+
+FIGURES["s03_alpha"] = axe(
+    r"width=7.4cm, height=5.4cm, xmin=-6.4, xmax=1.6, ymin=-0.95, ymax=2.6, xtick={-6,-5,-4,-3,-2,-1,1}, " + YT3,
+    r"  \draw[seuil] (axis cs:-6.4,1) -- (axis cs:1.6,1);" + "\n"
+    + courbe(S3_F, -6.3, 1.12, n=260)
+    + rf"  \draw[otGreenDark, line width=0.8pt, dash pattern=on 2.5pt off 1.6pt] (axis cs:{S3_ALPHA:.5f},1) -- (axis cs:{S3_ALPHA:.5f},0);" + "\n"
+    + rf"  \pnt[otGreenDark]{{{S3_ALPHA:.5f}}}{{1}}" + "\n"
+    + rf"  \fill[otGreenDark] (axis cs:{S3_ALPHA:.5f},0) circle (2.3pt);" + "\n"
+    + noeud(f"{S3_ALPHA:.5f}", -0.03, r"$\alpha$", "north", "otGreenDark", ", yshift=-2pt")
+    + rf"  \pnt{{-1}}{{{-exp(-1):.5f}}}" + "\n"
+    + noeud(-1, -exp(-1) - 0.04, r"$\left(-1\,;-\frac{1}{e}\right)$", "north", "otNavy")
+    + noeud(-6.2, 1.04, r"$y=1$", "south west", "otOrange!80!black")
+    + s3_graduations([-6, -5, -4, -3, -2, -1])
+    + noeud(-4.6, 0.55, r"$\mathcal{C}_f$", "south"))
+
+FIGURES["s03_inflexion"] = axe(
+    r"width=7.4cm, height=5cm, xmin=-6.4, xmax=1.6, ymin=-0.75, ymax=2.6, xtick={-6,-5,-4,-3,-2,-1,1}, " + YT3,
+    rf"  \draw[guide] (axis cs:-2,0) -- (axis cs:-2,{-2 * exp(-2):.5f});" + "\n"
+    + courbe(S3_F, -6.3, 1.12, n=260)
+    + rf"  \pnt{{-1}}{{{-exp(-1):.5f}}}" + "\n"
+    + rf"  \fill[otOrange!90!black] (axis cs:-2,{-2 * exp(-2):.5f}) circle (2.4pt);" + "\n"
+    + noeud(-2.08, -2 * exp(-2) - 0.03, r"$I$", "north east", "otOrange!80!black")
+    + s3_graduations([-6, -5, -4, -3, -2, -1, 1])
+    + noeud(-4.3, 0.75, r"concave", "center", "otNavy", r", font=\otRegular\fontsize{9}{10}\selectfont")
+    + noeud(-1.15, 1.3, r"convexe", "center", "otNavy", r", font=\otRegular\fontsize{9}{10}\selectfont"))
+
+FIGURES["s03_integrales"] = axe(
+    r"width=6.6cm, height=5cm, xmin=-0.05, xmax=1.2, ymin=-0.1, ymax=2.95, xtick={0.5,1}, xticklabels={$0{,}5$,$1$}, "
+    r"ytick={1,2}, extra y ticks={2.71828}, extra y tick labels={$e$}",
+    r"  \addplot[fill=otGreen!32, draw=none, domain=0:1, samples=120] {x^3*exp(x)} \closedcycle;" + "\n"
+    + courbe("x*exp(x)", 0, 1, "otNavy, line width=1.2pt")
+    + courbe("x^3*exp(x)", 0, 1, "otGreenDark, line width=1.4pt")
+    + noeud(0.42, 1.0, r"$y=xe^x$", "south east", "otNavy")
+    + noeud(0.8, 0.62, r"$y=x^3e^x$", "west", "otGreenDark")
+    + noeud(0.62, 0.1, r"$I_3$", "south", "otGreenDark"))
+
+# ---------------------------------------------------------------- Exercice 4 (pyramide)
+S3_P = {"A": (0, 0, 0), "B": (4, 0, 0), "C": (4, 4, 0), "D": (0, 4, 0), "S": (2, 2, 4)}
+S3_P["I"] = mil(S3_P["S"], S3_P["C"])
+S3_P["J"] = mil(S3_P["S"], S3_P["D"])
+S3_H = (2, 42 / 13, 28 / 13)
+
+
+def s03_pyramide(corrige=False):
+    f = Fig(1.35, uy=(0.5, 0.45))
+    P = S3_P
+    if corrige:
+        f.fill([P["A"], P["B"], P["I"], P["J"]], "planV, fill opacity=0.8")
+    for a, b in ("AB", "BC", "SA", "SB", "SC"):
+        f.ligne([P[a], P[b]], "arete")
+    for a, b in ("AD", "DC", "SD"):
+        f.ligne([P[a], P[b]], "cachee")
+    if corrige:
+        f.ligne([P["B"], P["I"]], "tetra", dessus=True)
+        f.ligne([P["I"], P["J"]], "tetraC", dessus=True)
+        f.ligne([P["J"], P["A"]], "tetraC", dessus=True)
+        f.ligne([P["S"], S3_H], "droiteVC", dessus=True)
+        f.point(S3_H, "ptV")
+        f.label(S3_H, "$H$", style="lblV", pref=200, dirs=list(range(150, 260, 10)))
+    pref = {"A": -135, "B": -45, "C": 0, "D": 135, "S": 90, "I": 10, "J": 200}
+    for k in "ABCDSIJ":
+        if k in "IJ":
+            f.point(P[k], "ptV" if corrige else "ptN")
+            f.label(P[k], f"${k}$", style="lblV" if corrige else "lblN", pref=pref[k])
+        else:
+            f.label(P[k], f"${k}$", pref=pref[k])
+    return f.tikz()
+
+
+FIGURES["s03_pyramide_enonce"] = s03_pyramide(False)
+FIGURES["s03_pyramide"] = s03_pyramide(True)
+
+
+# ############################################################################
+#                                   SUJET 04
+# ############################################################################
+from fractions import Fraction  # noqa: E402
+
+# ---------------------------------------------------------------- Exercice 1 (urne)
+S4_LOI = [Fraction(comb(4, k) * comb(6, 3 - k), 120) for k in range(4)]
+FIGURES["s04_loi"] = rf"""
+\begin{{tikzpicture}}
+\begin{{axis}}[{BARRES}, width=5.6cm, height=4.2cm, bar width=12pt,
+  xmin=-0.6, xmax=3.6, ymin=0, ymax=0.62, xtick={{0,1,2,3}}, ytick={{0,0.2,0.4,0.6}},
+  ylabel={{$P(X=k)$}}]
+  \addplot[{VERT}] coordinates {{{" ".join(f"({k},{float(S4_LOI[k]):.5f})" for k in range(4))}}};
+  \node[anchor=south,inner sep=1.5pt,text=otGreenDark] at (axis cs:0,{float(S4_LOI[0]):.5f}) {{$\frac{{1}}{{6}}$}};
+  \node[anchor=south,inner sep=1.5pt,text=otGreenDark] at (axis cs:1,{float(S4_LOI[1]):.5f}) {{$\frac{{1}}{{2}}$}};
+  \node[anchor=south,inner sep=1.5pt,text=otGreenDark] at (axis cs:2,{float(S4_LOI[2]):.5f}) {{$\frac{{3}}{{10}}$}};
+  \node[anchor=south,inner sep=1.5pt,text=otGreenDark] at (axis cs:3,{float(S4_LOI[3]):.5f}) {{$\frac{{1}}{{30}}$}};
+  \draw[otOrange!90!black, line width=1pt, dash pattern=on 3pt off 2pt] (axis cs:1.2,0) -- (axis cs:1.2,0.58);
+  \node[anchor=south west,inner sep=1.5pt,text=otOrange!80!black] at (axis cs:1.25,0.5) {{$E(X)=1{{,}}2$}};
+\end{{axis}}
+\end{{tikzpicture}}"""
+
+# ---------------------------------------------------------------- Exercice 2 (trigonométrie)
+def s04_cercle(x, corrige=False):
+    """Cercle trigonométrique, A(-1 ; 0), M(cos x ; sin x), M'(cos x ; -sin x) et le triangle AMM'."""
+    R = 1.9
+    c, s = math.cos(x), math.sin(x)
+    t = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    t.append(rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.2mm]}}] ({-1.35 * R},0) -- ({1.35 * R},0);")
+    t.append(rf"\draw[otMuted, line width=0.6pt, -{{Stealth[length=2.2mm]}}] (0,{-1.25 * R}) -- (0,{1.25 * R});")
+    t.append(rf"\draw[otNavy!70, line width=0.9pt] (0,0) circle ({R});")
+    fond = "otGreen!25" if corrige else "otSky"
+    bord = "otGreenDark" if corrige else "otNavy"
+    t.append(rf"\fill[{fond}] ({-R},0) -- ({R * c:.4f},{R * s:.4f}) -- ({R * c:.4f},{-R * s:.4f}) -- cycle;")
+    t.append(rf"\draw[{bord}, line width=1.2pt, line join=round] ({-R},0) -- ({R * c:.4f},{R * s:.4f}) -- ({R * c:.4f},{-R * s:.4f}) -- cycle;")
+    if not corrige:
+        t.append(rf"\draw[otOrange!90!black, line width=0.9pt] (0.5,0) arc (0:{math.degrees(x):.3f}:0.5);")
+        t.append(rf"\node[text=otOrange!80!black, inner sep=1pt] at ({0.75 * math.cos(x / 2):.4f},{0.75 * math.sin(x / 2):.4f}) {{$x$}};")
+        t.append(rf"\draw[otMuted, line width=0.5pt, dash pattern=on 2pt off 1.6pt] (0,0) -- ({R * c:.4f},{R * s:.4f});")
+    else:
+        for (a, b), lab, ang in ((((-R, 0), (R * c, R * s)), r"$\sqrt{3}$", 150), (((R * c, R * s), (R * c, -0.55 * R * s)), r"$\sqrt{3}$", 0)):
+            mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+            t.append(rf"\node[text=otGreenDark, inner sep=2pt, anchor={(ang + 180) % 360}] at ({mx:.4f},{my:.4f}) {{{lab}}};")
+    for (px, py), nom, anc in (((-R, 0), "$A$", "north east"), ((R * c, R * s), "$M$", "south west" if c < 0 else "south west"),
+                               ((R * c, -R * s), "$M'$", "north west"), ((0, 0), "$O$", "north east")):
+        t.append(rf"\fill[otNavy] ({px:.4f},{py:.4f}) circle (2.1pt);")
+        t.append(rf"\node[anchor={anc}, text=otNavy, inner sep=1.5pt] at ({px:.4f},{py:.4f}) {{{nom}}};")
+    t.append(r"\end{tikzpicture}")
+    return "\n".join(t)
+
+
+FIGURES["s04_cercle_enonce"] = s04_cercle(1.15)
+FIGURES["s04_equilateral"] = s04_cercle(math.pi / 3, corrige=True)
+
+S4_F = "sin(deg(x))*(1+cos(deg(x)))"
+
+
+def s4f(v):
+    return math.sin(v) * (1 + math.cos(v))
+
+
+S4_MAX = 3 * math.sqrt(3) / 4
+PI_TICKS = (r"xtick={-3.14159,-1.5708,1.5708,3.14159,4.71239}, "
+            r"xticklabels={$-\pi$,$-\frac{\pi}{2}$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$}")
+FIGURES["s04_variations"] = axe(
+    r"width=7.6cm, height=4.6cm, xmin=-3.5, xmax=6.7, ymin=-1.6, ymax=1.75, " + PI_TICKS + r", ytick={-1,1}",
+    courbe(S4_F, -3.3, 5.9, "otNavy!40, line width=1pt", n=300)
+    + courbe(S4_F, 0, 3.14159, "courbe", n=200)
+    + rf"  \draw[guide] (axis cs:1.0472,0) -- (axis cs:1.0472,{S4_MAX:.5f});" + "\n"
+    + rf"  \pnt[otGreenDark]{{1.0472}}{{{S4_MAX:.5f}}}" + "\n"
+    + noeud(1.12, S4_MAX + 0.02, r"$\left(\frac{\pi}{3}\,;\frac{3\sqrt{3}}{4}\right)$", "south west", "otGreenDark")
+    + noeud(-1.0472, -S4_MAX - 0.05, r"$-\frac{3\sqrt{3}}{4}$", "north", "otNavy!60"))
+
+S4_ALPHA = 0.5
+for _ in range(80):
+    S4_ALPHA -= (s4f(S4_ALPHA) - 1) / ((2 * math.cos(S4_ALPHA) - 1) * (math.cos(S4_ALPHA) + 1))
+FIGURES["s04_aire"] = axe(
+    r"width=7cm, height=4.6cm, xmin=-0.3, xmax=3.6, ymin=-0.2, ymax=1.65, "
+    r"xtick={0.5236,1.0472,1.5708,3.14159}, xticklabels={$\frac{\pi}{6}$,$\frac{\pi}{3}$,$\frac{\pi}{2}$,$\pi$}, ytick={1}",
+    rf"  \addplot[fill=otGreen!30, draw=none, domain=0:3.14159, samples=160] {{{S4_F}}} \closedcycle;" + "\n"
+    + rf"  \draw[otOrange!90!black, line width=1pt, dash pattern=on 4pt off 2.5pt] (axis cs:0,{2 / math.pi:.5f}) -- (axis cs:3.14159,{2 / math.pi:.5f});" + "\n"
+    + courbe(S4_F, 0, 3.14159, n=200)
+    + rf"  \draw[seuil, otMuted] (axis cs:-0.3,1) -- (axis cs:3.6,1);" + "\n"
+    + rf"  \pnt[otNavy]{{{S4_ALPHA:.5f}}}{{1}}" + "\n"
+    + r"  \pnt[otNavy]{1.5708}{1}" + "\n"
+    + noeud(f"{S4_ALPHA - 0.04:.5f}", 1.04, r"$\alpha$", "south east", "otNavy")
+    + noeud(1.95, 1.0, r"$y=1$", "south west", "otMuted")
+    + noeud(1.25, 0.32, r"aire $=2$", "center", "otGreenDark")
+    + noeud(3.12, 2 / math.pi + 0.03, r"$y=\frac{2}{\pi}$", "south east", "otOrange!80!black"))
+
+# ---------------------------------------------------------------- Exercice 3 (suite homographique)
+def s4g(v):
+    return (4 * v - 2) / (v + 1)
+
+
+S4_U = [3.0]
+for _ in range(30):
+    S4_U.append(s4g(S4_U[-1]))
+S4_RANG = next(k for k, v in enumerate(S4_U) if v - 2 < 1e-3)
+ESC4 = (r"width=6.6cm, height=6.2cm, xmin=-0.15, xmax=3.6, ymin=-0.15, ymax=3.3, "
+        r"xtick={1,2,3}, ytick={1,2,3}, minor xtick={0.5,1.5,2.5,3.5}, minor ytick={0.5,1.5,2.5}, "
+        r"minor grid style={otRule!45,line width=0.3pt}, minor tick length=0pt")
+
+
+def s04_escalier(corrige):
+    c = courbe("x", 0, 3.4, "otMuted, line width=0.9pt") + courbe("(4*x-2)/(x+1)", 0.55, 3.5, n=200)
+    c += noeud(3.25, 3.3, r"$y=x$", "north east", "otMuted")
+    c += noeud(3.45, s4g(3.45) - 0.05, r"$\mathcal{C}_g$", "north east")
+    if corrige:
+        for k in range(2):
+            a, b = S4_U[k], S4_U[k + 1]
+            dep = 0 if k == 0 else a
+            c += rf"  \draw[otGreenDark, line width=0.9pt] (axis cs:{a:.5f},{dep:.5f}) -- (axis cs:{a:.5f},{b:.5f}) -- (axis cs:{b:.5f},{b:.5f});" + "\n"
+            c += rf"  \draw[guide] (axis cs:{b:.5f},{b:.5f}) -- (axis cs:{b:.5f},0);" + "\n"
+        for k in range(3):
+            c += rf"  \fill[otGreenDark] (axis cs:{S4_U[k]:.5f},0) circle (2.2pt);" + "\n"
+        c += noeud(f"{S4_U[0]:.5f}", 0, "$u_0$", "north", "otGreenDark", ", yshift=-2pt")
+        c += noeud(f"{S4_U[1]:.5f}", 0, "$u_1$", "north", "otGreenDark", ", yshift=-2pt")
+        c += noeud(f"{S4_U[2]:.5f}", 0, "$u_2$", "north east", "otGreenDark", ", yshift=-2pt")
+        c += r"  \fill[otOrange!90!black] (axis cs:2,2) circle (2.4pt);" + "\n"
+        c += noeud(1.95, 2.05, r"$(2\,;2)$", "south east", "otOrange!80!black")
+    return axe(ESC4.replace("xtick={1,2,3}", "xtick={1,2,3}" if not corrige else "xtick={1}"), c)
+
+
+FIGURES["s04_g_enonce"] = s04_escalier(False)
+FIGURES["s04_escalier"] = s04_escalier(True)
+
+# ---------------------------------------------------------------- Exercice 4 (pavé droit)
+S4_S = {"A": (0, 0, 0), "B": (4, 0, 0), "C": (4, 2, 0), "D": (0, 2, 0),
+        "E": (0, 0, 2), "F": (4, 0, 2), "G": (4, 2, 2), "H": (0, 2, 2)}
+S4_K = (4 / 3, 2 / 3, 2 / 3)
+S4_M0 = (2 / 3, 1 / 3, 1 / 3)
+
+
+def pave(f, leger=False):
+    for a, b in VISIBLES:
+        f.ligne([S4_S[a], S4_S[b]], "areteL" if leger else "arete")
+    for a, b in CACHEES:
+        f.ligne([S4_S[a], S4_S[b]], "cacheeL" if leger else "cachee")
+    cx, cy = f.p((2, 1, 1))
+    for k in "ABCDEFGH":
+        x0, y0 = f.p(S4_S[k])
+        f.label(S4_S[k], f"${k}$", pref=math.degrees(math.atan2(y0 - cy, x0 - cx)))
+
+
+f = Fig(0.95)
+pave(f)
+FIGURES["s04_pave_enonce"] = f.tikz()
+
+f = Fig(0.95)
+f.fill([S4_S["B"], S4_S["D"], S4_S["E"]], "planV, fill opacity=0.8")
+pave(f, leger=True)
+f.ligne([S4_S["B"], S4_S["E"]], "tetra", dessus=True)
+f.ligne([S4_S["B"], S4_S["D"]], "tetraC", dessus=True)
+f.ligne([S4_S["D"], S4_S["E"]], "tetraC", dessus=True)
+f.ligne([S4_S["A"], S4_S["G"]], "droiteVC", dessus=True)
+f.point(S4_K, "ptV")
+f.label(S4_K, "$K$", style="lblV", pref=160, r=0.22, dirs=[145, 155, 165, 175])
+FIGURES["s04_pave_K"] = f.tikz()
+
+def s04_plan_adg():
+    """Vraie grandeur dans le plan (ADG) : triangle rectangle en D, M0 pied de la hauteur issue de D."""
+    k = 0.95
+    ag = math.sqrt(24)
+    ca = 4 / (2 * ag)                       # cos(DAG) = AD.AG / (AD x AG)
+    A, G = (0.0, 0.0), (k * ag, 0.0)
+    D = (k * 2 * ca, k * 2 * math.sqrt(1 - ca * ca))
+    M = (D[0], 0.0)
+    q = 0.2
+    t = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    t.append(rf"\fill[otGreen!18] ({A[0]},{A[1]}) -- ({D[0]:.4f},{D[1]:.4f}) -- ({G[0]:.4f},{G[1]}) -- cycle;")
+    t.append(rf"\draw[otNavy, line width=1.1pt, line join=round] ({A[0]},{A[1]}) -- ({D[0]:.4f},{D[1]:.4f}) -- ({G[0]:.4f},{G[1]}) -- cycle;")
+    t.append(rf"\draw[otGreenDark, line width=1.3pt] ({D[0]:.4f},{D[1]:.4f}) -- ({M[0]:.4f},0);")
+    # angles droits en M0 et en D
+    t.append(rf"\draw[otGreenDark, line width=0.6pt] ({M[0] + q:.4f},0) -- ({M[0] + q:.4f},{q}) -- ({M[0]:.4f},{q});")
+    ua = (-D[0] / math.hypot(D[0], D[1]), -D[1] / math.hypot(D[0], D[1]))
+    ug = ((G[0] - D[0]) / math.hypot(G[0] - D[0], D[1]), -D[1] / math.hypot(G[0] - D[0], D[1]))
+    p1 = (D[0] + q * ua[0], D[1] + q * ua[1])
+    p2 = (D[0] + q * ua[0] + q * ug[0], D[1] + q * ua[1] + q * ug[1])
+    p3 = (D[0] + q * ug[0], D[1] + q * ug[1])
+    t.append(rf"\draw[otNavy, line width=0.6pt] ({p1[0]:.4f},{p1[1]:.4f}) -- ({p2[0]:.4f},{p2[1]:.4f}) -- ({p3[0]:.4f},{p3[1]:.4f});")
+    for (x, y), nom, anc, coul in ((A, "$A$", "east", "otNavy"), (G, "$G$", "west", "otNavy"),
+                                   (D, "$D$", "south", "otNavy"), (M, "$M_0$", "north", "otGreenDark")):
+        t.append(rf"\fill[{coul}] ({x:.4f},{y:.4f}) circle (2.2pt);")
+        t.append(rf"\node[anchor={anc}, text={coul}, inner sep=2.5pt] at ({x:.4f},{y:.4f}) {{{nom}}};")
+    t.append(rf"\node[anchor=south east, text=otNavy, inner sep=2pt] at ({D[0] / 2:.4f},{D[1] / 2:.4f}) {{$2$}};")
+    t.append(rf"\node[anchor=south west, text=otNavy, inner sep=2pt] at ({(D[0] + G[0]) / 2:.4f},{D[1] / 2:.4f}) {{$2\sqrt{{5}}$}};")
+    t.append(rf"\node[anchor=west, text=otGreenDark, inner sep=3pt] at ({M[0]:.4f},{D[1] * 0.55:.4f}) {{$\frac{{\sqrt{{30}}}}{{3}}$}};")
+    t.append(rf"\node[anchor=north, text=otNavy, inner sep=2pt] at ({(M[0] + G[0]) / 2:.4f},-0.05) {{$AG=2\sqrt{{6}}$}};")
+    t.append(r"\end{tikzpicture}")
+    return "\n".join(t)
+
+
+FIGURES["s04_plan_adg"] = s04_plan_adg()

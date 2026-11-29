@@ -294,6 +294,45 @@ verifie("E = np", 3 * p, "2,1")
 verifie("E par la définition", sum(k * pk(3, p, k) for k in range(4)), "2,1")
 assert comb(3, 2) == 3
 
+# ---------------------------------------------------------------- reprise 26/11
+from math import comb as _comb, log as _log
+def _F(n, p, k):
+    return sum(_comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k + 1))
+def _ok(nom, cond):
+    if not cond:
+        ERREURS.append(nom)
+_ok("1116 Q1 P(D) = 0,07", abs(0.6 * 0.05 + 0.4 * 0.1 - 0.07) < 1e-12)
+_ok("1116 Q2 4/7 ≈ 0,571", abs(0.04 / 0.07 - 4 / 7) < 1e-12 and round(4 / 7, 3) == 0.571)
+_ok("1116 Q3 P(X = 2) ≈ 0,2521", round(_comb(20, 2) * 0.07 ** 2 * 0.93 ** 18, 4) == 0.2521 and _comb(20, 2) == 190)
+_ok("1116 Q4 1 - 0,93^20 ≈ 0,7658", round(1 - 0.93 ** 20, 4) == 0.7658 and round(1 - 0.93 ** 20, 3) == 0.766 and round(0.93 ** 20, 4) == 0.2342)
+_ok("1116 Q4 E = 1,4", abs(20 * 0.07 - 1.4) < 1e-12)
+_ok("1116 Q5 63,46 et n = 64", round(_log(0.01) / _log(0.93), 2) == 63.46 and 1 - 0.93 ** 63 < 0.99 <= 1 - 0.93 ** 64)
+_ok("1116 Q5 arrondis 0,9897 / 0,9904", round(1 - 0.93 ** 63, 4) == 0.9897 and round(1 - 0.93 ** 64, 4) == 0.9904)
+def _seuil(p, s):
+    n = 0
+    while 1 - (1 - p) ** n < s:
+        n = n + 1
+    return n
+_ok("1116 Q6 seuil(0.07, 0.99) = 64", _seuil(0.07, 0.99) == 64)
+_ok("1118 A1", round(_comb(10, 3) * 0.3 ** 3 * 0.7 ** 7, 4) == 0.2668 and round(0.3 ** 3 * 0.7 ** 7, 4) == 0.0022)
+_ok("1118 A2", abs(50 * 0.2 - 10) < 1e-12 and abs(50 * 0.2 * 0.8 - 8) < 1e-12)
+_ok("1118 A3", 1296 - 625 == 671 and round(1 - (5 / 6) ** 4, 3) == 0.518)
+_ok("1118 A5", _comb(8, 2) == _comb(8, 6) == 28 and round(28 / 256, 3) == 0.109)
+_ok("cours V gauchers E = 4,8", abs(40 * 0.12 - 4.8) < 1e-12)
+_ok("cours V élève p = 0,08", abs(0.6 * 0.1 + 0.4 * 0.05 - 0.08) < 1e-12 and round(0.92 ** 20, 3) == 0.189)
+_ok("cours V gain moyen 10", abs(20 * 10 * 0.3 - 50 - 10) < 1e-12)
+_ok("cours V encadrement", round(_F(40, 0.12, 6), 4) == 0.8020 and round(_F(40, 0.12, 2), 4) == 0.1261 and round(_F(40, 0.12, 6) - _F(40, 0.12, 2), 4) == 0.6759)
+_ok("cours V VF2", round(1 - _F(20, 0.5, 9), 3) == 0.588)
+_ok("cours V VF4", _comb(10, 5) == 252 and _comb(10, 4) == 210)
+_ok("EF 1117 Q2", _comb(16, 9) == 11440)
+_ok("EF 1112 Q3", abs(50 * 0.06 * 0.94 - 2.82) < 1e-12)
+_ok("EF 1119 Q5", abs(200 * 35 * 0.05 - 350) < 1e-9)
+_ok("EF 1120 Q4", abs(14 * 0.6 * 0.4 - 3.36) < 1e-12)
+
+_ok("cours V comparer", round((20 * 0.2 * 0.8) ** 0.5, 2) == 1.79 and round((20 * 0.7 * 0.3) ** 0.5, 2) == 2.05)
+
+_ok("cours V VF5", round(1 - 0.9 ** 30, 3) == 0.958 and round(0.9 ** 30, 3) == 0.042)
+
 print()
 if ERREURS:
     print("ERREURS :", ERREURS)

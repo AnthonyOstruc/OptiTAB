@@ -131,7 +131,7 @@ onMounted(() => {
         <!-- HERO confirmation -->
         <section class="block hero-block">
           <div class="confirmation-badge" aria-hidden="true">✓</div>
-          <p class="hero-kicker">Diagnostic OptiTAB · Confirmé</p>
+          <p class="hero-kicker">Diagnostic <span class="marque">OptiTAB</span> · Confirmé</p>
           <h1>{{ greeting }}</h1>
           <p class="hero-subtitle">
             <template v-if="!isDirectLanding">
@@ -324,6 +324,11 @@ onMounted(() => {
   letter-spacing: 0.02em;
   font-weight: 800;
   text-transform: uppercase;
+}
+
+/* La marque garde sa casse « OptiTAB » malgré les majuscules. */
+.hero-kicker .marque {
+  text-transform: none;
 }
 
 .hero-block h1 {

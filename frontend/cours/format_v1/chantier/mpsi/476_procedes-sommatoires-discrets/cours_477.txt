@@ -1,0 +1,915 @@
+Titre: Procédés sommatoires discrets
+
+<!-- optitab:1 -->
+::: objectifs
+Donner un sens à la somme d’une infinité de nombres : sommes partielles, convergence, somme et reste d’une série, divergence grossière, lien suite-série, séries géométriques et série exponentielle ; déterminer la nature d’une série à termes positifs par comparaison, par équivalents, par comparaison avec une intégrale, grâce aux séries de Riemann ; utiliser la convergence absolue et le théorème des séries alternées (signe et majoration du reste) ; sommer « en vrac » une famille de réels positifs, puis une famille sommable de nombres complexes : invariance par permutation, sommation par paquets, théorème de Fubini, produit de Cauchy.
+:::
+
+::: prerequis
+Sommes finies, télescopage, sommes doubles (chapitre « Compléments de calcul algébrique et de trigonométrie ») ; limite monotone, suites adjacentes, suites extraites (chapitre « Nombres réels et suites numériques ») ; relations de comparaison, développements limités, $H_n \sim \ln n$ (chapitre « Analyse asymptotique ») ; intégrale sur un segment, inégalité de Taylor-Lagrange (chapitre « Intégration »).
+:::
+
+Pour aller de $0$ à $2$, on parcourt d’abord la distance $1$, puis la moitié de ce qui reste, soit $\frac{1}{2}$, puis encore la moitié de ce qui reste, soit $\frac{1}{4}$, et ainsi de suite. Après $N + 1$ étapes, on a parcouru
+$$1 + \frac{1}{2} + \frac{1}{4} + \dots + \frac{1}{2^N} = 2 - \frac{1}{2^N}$$
+Il manque exactement le dernier morceau parcouru, $\frac{1}{2^N}$, qui devient aussi petit que l’on veut. Il est naturel d’écrire
+$$1 + \frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots = 2$$
+
+[IMAGE_1]
+
+Cette égalité contient l’idée de tout le chapitre : on n’additionne **jamais** une infinité de nombres d’un seul coup. On additionne les $N + 1$ premiers, ce qui est une somme finie, puis on regarde ce que deviennent ces sommes quand $N$ grandit. Ce passage à la limite peut échouer : la « somme » $1 - 1 + 1 - 1 + \dots$ n’a aucune valeur raisonnable. Il peut même, nous le verrons, dépendre de l’ordre dans lequel on range les termes.
+
+Le chapitre suit ce fil.
+- **I.** Le vocabulaire des séries : sommes partielles, convergence, somme, reste ; les séries géométriques et la série exponentielle.
+- **II.** Les séries à termes **positifs**, objectif majeur du programme : il suffit de comparer des « tailles ».
+- **III.** La **convergence absolue**, qui ramène une série quelconque à une série à termes positifs.
+- **IV.** Le théorème des **séries alternées**, seule source de séries convergentes sans convergence absolue étudiée en première année.
+- **V.** Les **familles sommables** de réels positifs : sommer « en vrac », sans ordre.
+- **VI.** Les familles sommables de nombres complexes : sommation par paquets, théorème de Fubini, produit de Cauchy.
+- **VII.** Une méthode pour choisir l’outil qui donne la nature d’une série.
+
+Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$, et les suites sont à valeurs dans $\mathbb{K}$.
+
+## I. Séries numériques
+
+### 1. Série et sommes partielles
+
+::: definition Série, sommes partielles
+Soit $(u_n)_{n \in \mathbb{N}}$ une suite d’éléments de $\mathbb{K}$. Pour $N \in \mathbb{N}$, la **somme partielle** d’indice $N$ est
+$$S_N = \sum_{n=0}^{N} u_n = u_0 + u_1 + \dots + u_N$$
+La **série de terme général** $u_n$, notée $\sum u_n$ ou $\sum\limits_{n \ge 0} u_n$, est la suite $(S_N)_{N \in \mathbb{N}}$ de ses sommes partielles.
+:::
+
+Si la suite n’est définie qu’à partir d’un rang $n_0$, comme $\left(\frac{1}{n}\right)_{n \ge 1}$, la série se note $\sum\limits_{n \ge n_0} u_n$ et ses sommes partielles sont $S_N = \sum\limits_{n=n_0}^{N} u_n$, pour $N \ge n_0$.
+
+### 2. Convergence, divergence, somme
+
+::: definition Convergence, somme
+On dit que la série $\sum u_n$ **converge** si la suite $(S_N)$ de ses sommes partielles a une limite **finie** ; sinon, on dit qu’elle **diverge**. En cas de convergence, cette limite est la **somme** de la série :
+$$\sum_{n=0}^{+\infty} u_n = \lim_{N \to +\infty} \sum_{n=0}^{N} u_n$$
+Déterminer la **nature** d’une série, c’est dire si elle converge ou si elle diverge.
+:::
+
+::: attention Deux écritures à ne pas confondre
+- $\sum u_n$ désigne la **série** : c’est la suite des sommes partielles, elle existe toujours.
+- $\sum\limits_{n=0}^{+\infty} u_n$ désigne sa **somme** : c’est un nombre, qui n’a de sens que si la série converge.
+
+On n’écrit donc jamais $\sum\limits_{n=0}^{+\infty} u_n$ avant d’avoir justifié la convergence.
+:::
+
+::: exemple La série de l’introduction
+Pour $u_n = \frac{1}{2^n}$, la somme géométrique (raison $\frac{1}{2} \ne 1$) donne
+$$
+\begin{aligned}
+S_N &= \frac{1 - \left(\frac{1}{2}\right)^{N+1}}{1 - \frac{1}{2}} \\
+&= 2 - \frac{1}{2^N}
+\end{aligned}
+$$
+qui tend vers $2$. La série $\sum \frac{1}{2^n}$ converge et $\sum\limits_{n=0}^{+\infty} \frac{1}{2^n} = 2$.
+:::
+
+[IMAGE_2]
+
+::: exemple Une série qui diverge sans exploser
+Pour $u_n = (-1)^n$, la somme partielle $S_N$ vaut $1$ si $N$ est pair et $0$ si $N$ est impair. La suite $(S_N)$ est bornée mais n’a pas de limite : la série $\sum (-1)^n$ diverge.
+:::
+
+::: propriete Les premiers termes ne comptent pas pour la nature
+Modifier un nombre fini de termes d’une série ne change pas sa nature (mais change sa somme). En particulier, $\sum\limits_{n \ge 0} u_n$ et $\sum\limits_{n \ge n_0} u_n$ ont la même nature.
+:::
+
+::: demonstration
+Si $u_n = v_n$ pour tout $n \ge n_0$, alors pour $N \ge n_0$ :
+$$\sum_{n=0}^{N} u_n - \sum_{n=0}^{N} v_n = \sum_{n=0}^{n_0 - 1} (u_n - v_n)$$
+Ce nombre ne dépend pas de $N$ : les deux suites de sommes partielles diffèrent d’une constante, donc l’une converge si et seulement si l’autre converge.
+:::
+
+Grâce à cette propriété, on étudie souvent une série « à partir d’un certain rang ».
+
+### 3. Linéarité
+
+::: theoreme Linéarité de la somme
+Si les séries $\sum u_n$ et $\sum v_n$ convergent et si $\lambda, \mu \in \mathbb{K}$, alors la série $\sum (\lambda u_n + \mu v_n)$ converge et
+$$
+\begin{aligned}
+&\sum_{n=0}^{+\infty} (\lambda u_n + \mu v_n) \\
+&= \lambda\sum_{n=0}^{+\infty} u_n + \mu\sum_{n=0}^{+\infty} v_n
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Par linéarité des sommes finies, la somme partielle d’indice $N$ de $\sum (\lambda u_n + \mu v_n)$ vaut $\lambda\sum\limits_{n=0}^{N} u_n + \mu\sum\limits_{n=0}^{N} v_n$. On passe à la limite grâce aux opérations sur les limites de suites.
+:::
+
+::: propriete Convergente plus divergente
+Si $\sum u_n$ converge et si $\sum v_n$ diverge, alors $\sum (u_n + v_n)$ diverge.
+:::
+
+::: demonstration
+Par l’absurde : si $\sum (u_n + v_n)$ convergeait, alors $\sum v_n = \sum \big((u_n + v_n) - u_n\big)$ convergerait, par linéarité.
+:::
+
+::: attention On ne coupe pas une somme en deux sans précaution
+La série $\sum (u_n + v_n)$ peut converger alors que $\sum u_n$ et $\sum v_n$ divergent : avec $u_n = 1$ et $v_n = -1$, la série $\sum 0$ converge. L’égalité $\sum (u_n + v_n) = \sum u_n + \sum v_n$ n’a de sens que si les deux séries de droite convergent.
+:::
+
+### 4. Reste d’une série convergente
+
+::: theoreme Reste
+Si la série $\sum u_n$ converge, de somme $S$, alors pour tout $N \in \mathbb{N}$ la série $\sum\limits_{n \ge N+1} u_n$ converge ; sa somme
+$$R_N = \sum_{n=N+1}^{+\infty} u_n$$
+est le **reste** d’indice $N$. On a $S = S_N + R_N$ et $R_N \longrightarrow 0$ quand $N \to +\infty$.
+:::
+
+::: demonstration
+Idée : le reste est ce qui sépare la somme partielle de la somme.
+
+Pour $M \ge N + 1$, on a $\sum\limits_{n=N+1}^{M} u_n = S_M - S_N$, qui tend vers $S - S_N$ quand $M \to +\infty$. La série $\sum\limits_{n \ge N+1} u_n$ converge donc, et $R_N = S - S_N$. Comme $S_N \longrightarrow S$, on a $R_N \longrightarrow 0$.
+:::
+
+Le reste mesure l’**erreur** commise en remplaçant la somme par une somme partielle : estimer un reste, c’est savoir combien de termes calculer pour obtenir une précision donnée. Pour la série de l’introduction, $R_N = 2 - S_N = \frac{1}{2^N}$ : c’est le morceau orange de la première figure.
+
+### 5. Le terme général d’une série convergente tend vers 0
+
+::: theoreme Condition nécessaire de convergence
+Si la série $\sum u_n$ converge, alors $u_n \longrightarrow 0$.
+:::
+
+::: demonstration
+Pour $N \ge 1$, $u_N = S_N - S_{N-1}$. Si $S_N \longrightarrow S$, alors aussi $S_{N-1} \longrightarrow S$, donc $u_N \longrightarrow S - S = 0$.
+:::
+
+::: definition Divergence grossière
+Si la suite $(u_n)$ ne tend pas vers $0$, la série $\sum u_n$ diverge : on dit qu’elle **diverge grossièrement**.
+:::
+
+::: methode Le premier réflexe
+Avant toute étude, on regarde si le terme général tend vers $0$. Par exemple :
+- $\sum \frac{n}{2n + 1}$ diverge grossièrement, car $\frac{n}{2n + 1} \longrightarrow \frac{1}{2}$ ;
+- pour $\theta$ réel, $\sum \mathrm{e}^{\mathrm{i}n\theta}$ diverge grossièrement, car $\left|\mathrm{e}^{\mathrm{i}n\theta}\right| = 1$.
+:::
+
+::: attention La réciproque est fausse
+Le terme général de la **série harmonique** $\sum\limits_{n \ge 1} \frac{1}{n}$ tend vers $0$, et pourtant elle diverge : ses sommes partielles $H_N = \sum\limits_{n=1}^{N} \frac{1}{n}$ tendent vers $+\infty$ (chapitre « Nombres réels et suites numériques »), comme $\ln N$ (chapitre « Analyse asymptotique »). La condition $u_n \longrightarrow 0$ est **nécessaire**, jamais suffisante : toute la suite du chapitre consiste à mesurer **à quelle vitesse** le terme général tend vers $0$.
+:::
+
+[IMAGE_3]
+
+### 6. Lien suite-série, télescopage
+
+Toute suite est la suite des sommes partielles d’une série : pour $N \ge 1$,
+$$a_N = a_0 + \sum_{n=0}^{N-1} (a_{n+1} - a_n)$$
+Étudier une suite ou étudier une série, c’est donc la même chose, vue sous deux angles.
+
+::: theoreme Lien suite-série
+Soit $(a_n)$ une suite d’éléments de $\mathbb{K}$. La suite $(a_n)$ et la série **télescopique** $\sum (a_{n+1} - a_n)$ sont de même nature. En cas de convergence :
+$$\sum_{n=0}^{+\infty} (a_{n+1} - a_n) = \lim_{n \to +\infty} a_n - a_0$$
+:::
+
+::: demonstration
+Par télescopage, la somme partielle d’indice $N$ de la série vaut $\sum\limits_{n=0}^{N} (a_{n+1} - a_n) = a_{N+1} - a_0$. Elle converge si et seulement si $(a_{N+1})$ converge, c’est-à-dire si et seulement si $(a_n)$ converge, et sa limite est alors $\lim a_n - a_0$.
+:::
+
+Ce théorème sert dans les deux sens.
+- **De la suite vers la série** : si le terme général s’écrit $a_{n+1} - a_n$, la nature et la somme de la série se lisent sur la suite $(a_n)$. C’est le télescopage.
+- **De la série vers la suite** : pour montrer qu’une suite converge, on peut étudier la série de ses différences successives, avec tous les outils des séries (paragraphe II.6).
+
+::: exemple Une série télescopique convergente
+Pour $n \ge 1$, on a $(n + 1)^2 - n^2 = 2n + 1$, donc
+$$\frac{2n + 1}{n^2(n + 1)^2} = \frac{1}{n^2} - \frac{1}{(n + 1)^2}$$
+C’est $a_n - a_{n+1}$ avec $a_n = \frac{1}{n^2}$, qui tend vers $0$. Par le lien suite-série, la série converge et
+$$\sum_{n=1}^{+\infty} \frac{2n + 1}{n^2(n + 1)^2} = a_1 - 0 = 1$$
+:::
+
+::: exemple Une série télescopique divergente
+Pour $n \ge 1$, $\ln\left(1 + \frac{1}{n}\right) = \ln(n + 1) - \ln n$. La suite $(\ln n)$ diverge, donc la série $\sum\limits_{n \ge 1} \ln\left(1 + \frac{1}{n}\right)$ diverge : ses sommes partielles valent $\ln(N + 1)$. Pourtant, son terme général tend vers $0$.
+:::
+
+::: methode Reconnaître un télescopage
+On cherche à écrire le terme général sous la forme $a_{n+1} - a_n$ : décomposer une fraction rationnelle en éléments simples, transformer un logarithme de quotient en différence de logarithmes, utiliser une formule d’addition… Puis on conclut avec la limite de $(a_n)$.
+:::
+
+### 7. Séries géométriques
+
+La série géométrique est la série de référence : on sait calculer ses sommes partielles, et beaucoup de séries se comparent à elle.
+
+::: theoreme Séries géométriques
+Soit $z \in \mathbb{C}$. La série $\sum z^n$ converge si et seulement si $|z| \lt 1$. Dans ce cas :
+$$\sum_{n=0}^{+\infty} z^n = \frac{1}{1 - z}$$
+et, plus généralement, pour $p \in \mathbb{N}$ :
+$$\sum_{n=p}^{+\infty} z^n = \frac{z^p}{1 - z}$$
+:::
+
+::: demonstration
+- Si $|z| \ge 1$, alors $|z^n| = |z|^n \ge 1$ : le terme général ne tend pas vers $0$, la série diverge grossièrement.
+- Si $|z| \lt 1$, alors $z \ne 1$ et la somme géométrique donne $S_N = \frac{1 - z^{N+1}}{1 - z}$. Comme $\left|z^{N+1}\right| = |z|^{N+1} \longrightarrow 0$, on obtient $S_N \longrightarrow \frac{1}{1 - z}$.
+- Pour la seconde formule, on factorise : $\sum\limits_{n=p}^{N} z^n = z^p\sum\limits_{k=0}^{N-p} z^k$, qui tend vers $\frac{z^p}{1 - z}$.
+:::
+
+::: exemple Un développement décimal périodique
+Le nombre $x = 0{,}272727\dots$ s’écrit
+$$
+\begin{aligned}
+x &= \frac{27}{100} + \frac{27}{100^2} + \frac{27}{100^3} + \dots \\
+&= 27\sum_{k=1}^{+\infty} \left(\frac{1}{100}\right)^k \\
+&= 27 \times \frac{\frac{1}{100}}{1 - \frac{1}{100}} = \frac{27}{99} = \frac{3}{11}
+\end{aligned}
+$$
+Tout développement décimal périodique donne ainsi un nombre rationnel. L’exercice sur le développement décimal étudie la réciproque.
+:::
+
+### 8. La série exponentielle
+
+Un exercice du chapitre « Intégration » a montré, par la formule de Taylor avec reste intégral, que $\mathrm{e}^x = \sum\limits_{n=0}^{+\infty} \frac{x^n}{n!}$ pour $x$ réel. L’inégalité de Taylor-Lagrange vaut aussi pour les fonctions à valeurs complexes : elle donne la formule pour tout nombre complexe.
+
+::: theoreme Série exponentielle
+Pour tout $z \in \mathbb{C}$, la série $\sum \frac{z^n}{n!}$ converge, et
+$$\mathrm{e}^z = \sum_{n=0}^{+\infty} \frac{z^n}{n!}$$
+:::
+
+::: demonstration
+Idée : appliquer l’inégalité de Taylor-Lagrange à la fonction $\varphi : t \mapsto \mathrm{e}^{tz}$ entre $0$ et $1$.
+
+La fonction $\varphi$, définie sur $\mathbb{R}$ et à valeurs complexes, est de classe $\mathcal{C}^\infty$, et $\varphi^{(k)}(t) = z^k\,\mathrm{e}^{tz}$ (chapitre « Techniques fondamentales de calcul différentiel et intégral »). En particulier $\varphi^{(k)}(0) = z^k$. Pour $t \in [0\,;1]$, on a $\left|\mathrm{e}^{tz}\right| = \mathrm{e}^{t\operatorname{Re} z} \le \mathrm{e}^{|z|}$, donc
+$$\left|\varphi^{(n+1)}(t)\right| \le |z|^{n+1}\,\mathrm{e}^{|z|}$$
+L’inégalité de Taylor-Lagrange à l’ordre $n$, entre $0$ et $1$, donne alors
+$$
+\begin{aligned}
+&\left|\mathrm{e}^z - \sum_{k=0}^{n} \frac{z^k}{k!}\right| \\
+&\le \frac{|z|^{n+1}}{(n + 1)!}\,\mathrm{e}^{|z|}
+\end{aligned}
+$$
+Ce majorant tend vers $0$, car $\frac{|z|^m}{m!} \longrightarrow 0$ (croissances comparées). Les sommes partielles tendent donc vers $\mathrm{e}^z$.
+:::
+
+::: exemple
+Avec $z = 1$ : $\mathrm{e} = \sum\limits_{n=0}^{+\infty} \frac{1}{n!}$. Avec $z = \mathrm{i}\pi$ : $\sum\limits_{n=0}^{+\infty} \frac{(\mathrm{i}\pi)^n}{n!} = \mathrm{e}^{\mathrm{i}\pi} = -1$.
+:::
+
+## II. Séries à termes positifs
+
+Si $u_n \ge 0$ pour tout $n$, les sommes partielles **croissent** : $S_{N+1} - S_N = u_{N+1} \ge 0$. Or une suite croissante n’a que deux comportements possibles : elle converge, ou elle tend vers $+\infty$. Pour une série à termes positifs, tout se ramène donc à une question de **taille** : les sommes partielles restent-elles bornées ?
+
+### 1. Le théorème fondamental
+
+::: theoreme Séries à termes positifs
+Soit $(u_n)$ une suite de réels **positifs**. La série $\sum u_n$ converge si et seulement si la suite de ses sommes partielles est **majorée**. Sinon, $S_N \longrightarrow +\infty$.
+:::
+
+::: demonstration
+La suite $(S_N)$ est croissante. Par le théorème de la limite monotone, elle converge si elle est majorée, et tend vers $+\infty$ sinon.
+:::
+
+À quoi sert ce théorème ? Il remplace un calcul de limite, souvent impossible, par une simple **majoration**. Par exemple, le chapitre « Nombres réels et suites numériques » a majoré par $2$ les sommes partielles de $\sum\limits_{n \ge 1} \frac{1}{n^2}$ : la série converge, sans que l’on connaisse sa somme.
+
+### 2. Comparaison
+
+::: theoreme Comparaison
+Soient $(u_n)$ et $(v_n)$ deux suites réelles telles que $0 \le u_n \le v_n$ pour tout $n$ (ou seulement à partir d’un certain rang).
+- Si $\sum v_n$ converge, alors $\sum u_n$ converge.
+- Par contraposée : si $\sum u_n$ diverge, alors $\sum v_n$ diverge.
+
+Si l’inégalité a lieu pour tout $n$ et si $\sum v_n$ converge, alors $\sum\limits_{n=0}^{+\infty} u_n \le \sum\limits_{n=0}^{+\infty} v_n$.
+:::
+
+::: demonstration
+Supposons d’abord l’inégalité vraie pour tout $n$. Si $\sum v_n$ converge, de somme $V$, ses sommes partielles croissent vers $V$, donc
+$$\sum_{n=0}^{N} u_n \le \sum_{n=0}^{N} v_n \le V$$
+Les sommes partielles de $\sum u_n$ sont majorées : la série converge, et le passage à la limite donne l’inégalité entre les sommes. Si l’inégalité n’a lieu qu’à partir d’un rang $n_0$, on applique ce qui précède aux séries $\sum\limits_{n \ge n_0}$, qui ont la même nature.
+:::
+
+::: exemple
+- Pour $n \ge 1$, $0 \le \frac{1}{n\,2^n} \le \frac{1}{2^n}$ : la série $\sum\limits_{n \ge 1} \frac{1}{n\,2^n}$ converge, par comparaison avec une série géométrique.
+- Pour $n \ge 2$, $0 \lt \ln n \le n$, donc $\frac{1}{\ln n} \ge \frac{1}{n}$ : la série $\sum\limits_{n \ge 2} \frac{1}{\ln n}$ diverge, par comparaison avec la série harmonique.
+:::
+
+### 3. Domination et équivalents
+
+En pratique, on compare rarement terme à terme : on compare des **ordres de grandeur**, avec les relations $O$, $o$ et $\sim$ du chapitre « Analyse asymptotique ».
+
+::: theoreme Domination, équivalents
+Soient $(u_n)$ et $(v_n)$ deux suites de réels **positifs**.
+1. Si $u_n = O(v_n)$, en particulier si $u_n = o(v_n)$, et si $\sum v_n$ converge, alors $\sum u_n$ converge.
+2. Si $u_n \sim v_n$, alors les séries $\sum u_n$ et $\sum v_n$ sont de **même nature**.
+:::
+
+::: demonstration
+1. Il existe $M \ge 0$ et un rang $n_0$ tels que $u_n \le M v_n$ pour $n \ge n_0$. La série $\sum M v_n$ converge (linéarité) : on conclut par comparaison.
+2. Si $u_n \sim v_n$, on écrit $u_n = v_n(1 + \varepsilon_n)$ avec $\varepsilon_n \longrightarrow 0$. À partir d’un certain rang, $|\varepsilon_n| \le \frac{1}{2}$, donc $\frac{1}{2}v_n \le u_n \le \frac{3}{2}v_n$. Ainsi $u_n \le 2v_n$ et $v_n \le 2u_n$ à partir de ce rang : on a à la fois $u_n = O(v_n)$ et $v_n = O(u_n)$, et l’on applique 1 dans les deux sens.
+:::
+
+À quoi sert ce théorème ? À remplacer un terme général compliqué par un terme **simple** de même ordre de grandeur, dont on connaît la série : c’est là que servent les développements limités.
+
+::: exemple
+Comme $\sin x \sim x$ en $0$ et $\frac{1}{n^2} \longrightarrow 0$, on a $\sin\frac{1}{n^2} \sim \frac{1}{n^2}$, terme positif. La série $\sum\limits_{n \ge 1} \sin\frac{1}{n^2}$ a donc la nature de $\sum \frac{1}{n^2}$ : elle converge.
+:::
+
+::: attention Seulement pour des termes de signe constant
+Le critère des équivalents exige des termes **positifs** (ou tous négatifs, en changeant $u_n$ en $-u_n$), au moins à partir d’un certain rang. Pour des termes de signe variable, il est **faux** : un contre-exemple est donné au paragraphe IV.3.
+:::
+
+### 4. Comparaison série-intégrale
+
+Lorsque $u_n = f(n)$ pour une fonction $f$ positive et décroissante, la somme $f(1) + f(2) + \dots + f(N)$ est l’aire de rectangles de largeur $1$. Placés à droite des entiers, ces rectangles sont au-dessus de la courbe ; placés à gauche, ils sont au-dessous. La série se compare donc à l’**aire sous la courbe**, c’est-à-dire à une intégrale que l’on sait souvent calculer.
+
+[IMAGE_4]
+
+::: theoreme Encadrement par des intégrales
+Soient $n_0 \in \mathbb{N}$ et $f : \left[n_0\,;+\infty\right[ \to \mathbb{R}$ continue par morceaux, **positive** et **décroissante**. Pour tout entier $k \ge n_0 + 1$ :
+$$\int_k^{k+1} f(t)\,\mathrm{d}t \le f(k) \le \int_{k-1}^{k} f(t)\,\mathrm{d}t$$
+Par suite, pour tout entier $N \ge n_0 + 1$ :
+$$
+\begin{aligned}
+\int_{n_0+1}^{N+1} f(t)\,\mathrm{d}t &\le \sum_{k=n_0+1}^{N} f(k) \\
+&\le \int_{n_0}^{N} f(t)\,\mathrm{d}t
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : comparer $f$ à une constante sur chaque intervalle de longueur $1$, puis intégrer.
+
+Pour $t \in [k\,;k + 1]$, la décroissance donne $f(t) \le f(k)$ ; par croissance de l’intégrale, $\int_k^{k+1} f(t)\,\mathrm{d}t \le \int_k^{k+1} f(k)\,\mathrm{d}t = f(k)$. De même, pour $t \in [k - 1\,;k]$, $f(t) \ge f(k)$, d’où la seconde inégalité. On somme ces inégalités pour $k$ allant de $n_0 + 1$ à $N$, et la relation de Chasles regroupe les intégrales.
+:::
+
+::: theoreme Série et intégrale de même nature
+Avec les mêmes hypothèses, la série $\sum f(n)$ converge si et seulement si la suite $\left(\int_{n_0}^{N} f(t)\,\mathrm{d}t\right)_{N \ge n_0}$ est majorée.
+:::
+
+::: demonstration
+Notons $F(N) = \int_{n_0}^{N} f$ ; la suite $(F(N))$ est croissante, car $f \ge 0$.
+- Si $F$ est majorée par $M$, l’inégalité de droite donne $\sum\limits_{k=n_0+1}^{N} f(k) \le M$ : les sommes partielles sont majorées, la série converge.
+- Si la série converge, de somme $S$, l’inégalité de gauche donne $\int_{n_0+1}^{N+1} f \le S$, donc $F(N + 1) \le F(n_0 + 1) + S$ : la suite $(F(N))$ est majorée.
+:::
+
+La même idée sert aussi quand la série **diverge** : l’encadrement donne alors un **équivalent** des sommes partielles. Elle s’applique aussi à une fonction croissante, les inégalités étant renversées.
+
+::: methode Étudier une somme par comparaison avec une intégrale
+1. Dessiner les rectangles et la courbe, pour savoir dans quel sens vont les inégalités.
+2. Encadrer $f(k)$ entre deux intégrales sur des intervalles de longueur $1$, grâce à la monotonie de $f$.
+3. Sommer et regrouper les intégrales par la relation de Chasles.
+4. Calculer les intégrales avec une primitive, puis conclure : majoration, encadrement, équivalent.
+:::
+
+::: exemple Un équivalent de $\sum\limits_{k=1}^{n} \sqrt{k}$
+La fonction racine carrée est **croissante** : pour $k \ge 1$, $\int_{k-1}^{k} \sqrt{t}\,\mathrm{d}t \le \sqrt{k} \le \int_k^{k+1} \sqrt{t}\,\mathrm{d}t$. En sommant de $k = 1$ à $n$ :
+$$
+\begin{aligned}
+\int_0^n \sqrt{t}\,\mathrm{d}t &\le \sum_{k=1}^{n} \sqrt{k} \\
+&\le \int_1^{n+1} \sqrt{t}\,\mathrm{d}t
+\end{aligned}
+$$
+c’est-à-dire
+$$
+\begin{aligned}
+\frac{2}{3}n^{3/2} &\le \sum_{k=1}^{n} \sqrt{k} \\
+&\le \frac{2}{3}\left((n + 1)^{3/2} - 1\right)
+\end{aligned}
+$$
+Après division par $\frac{2}{3}n^{3/2}$, les deux bornes tendent vers $1$, car $\left(1 + \frac{1}{n}\right)^{3/2} \longrightarrow 1$. Par encadrement :
+$$\sum_{k=1}^{n} \sqrt{k} \sim \frac{2}{3}n^{3/2}$$
+:::
+
+### 5. Séries de Riemann
+
+::: theoreme Séries de Riemann
+Soit $\alpha$ un réel. La série $\sum\limits_{n \ge 1} \frac{1}{n^\alpha}$ converge si et seulement si $\alpha \gt 1$.
+:::
+
+::: demonstration
+Idée : comparer à l’intégrale de $t \mapsto t^{-\alpha}$, dont on connaît une primitive.
+- Si $\alpha \le 0$, alors $\frac{1}{n^\alpha} = n^{-\alpha} \ge 1$ : divergence grossière.
+- Si $\alpha \gt 0$, la fonction $f : t \mapsto t^{-\alpha}$ est continue, positive et décroissante sur $\left[1\,;+\infty\right[$. Pour $\alpha \ne 1$ :
+$$\int_1^N \frac{\mathrm{d}t}{t^\alpha} = \frac{N^{1-\alpha} - 1}{1 - \alpha}$$
+Si $\alpha \gt 1$, ce nombre vaut $\frac{1 - N^{1-\alpha}}{\alpha - 1} \le \frac{1}{\alpha - 1}$ : la suite des intégrales est majorée, la série converge. Si $0 \lt \alpha \lt 1$, il tend vers $+\infty$ ; si $\alpha = 1$, l’intégrale vaut $\ln N$, qui tend aussi vers $+\infty$. Dans ces deux cas, la série diverge, par le théorème de comparaison série-intégrale.
+:::
+
+::: notation La fonction zêta de Riemann
+Pour $\alpha \gt 1$, on note
+$$\zeta(\alpha) = \sum_{n=1}^{+\infty} \frac{1}{n^\alpha}$$
+Euler a montré que $\zeta(2) = \frac{\pi^2}{6}$ : une démonstration au programme fait l’objet d’un exercice.
+:::
+
+Les séries de Riemann sont, avec les séries géométriques, les séries de **référence** : on compare à elles presque toutes les séries à termes positifs. La frontière $\alpha = 1$ est la série harmonique, qui diverge.
+
+::: exemple Le reste d’une série de Riemann
+Soient $\alpha \gt 1$ et $N \ge 1$. Pour $M \gt N$, l’encadrement par des intégrales, appliqué de $N + 1$ à $M$, donne
+$$\int_{N+1}^{M+1} \frac{\mathrm{d}t}{t^\alpha} \le \sum_{k=N+1}^{M} \frac{1}{k^\alpha} \le \int_N^M \frac{\mathrm{d}t}{t^\alpha}$$
+Or $\int_N^M \frac{\mathrm{d}t}{t^\alpha} = \frac{N^{1-\alpha} - M^{1-\alpha}}{\alpha - 1}$, qui tend vers $\frac{1}{(\alpha - 1)N^{\alpha-1}}$ quand $M \to +\infty$. En faisant tendre $M$ vers $+\infty$ :
+$$
+\begin{aligned}
+\frac{1}{(\alpha - 1)(N + 1)^{\alpha-1}} &\le R_N \\
+&\le \frac{1}{(\alpha - 1)N^{\alpha-1}}
+\end{aligned}
+$$
+Le quotient des deux bornes tend vers $1$, d’où
+$$R_N \sim \frac{1}{(\alpha - 1)N^{\alpha-1}}$$
+Pour $\alpha = 2$ : $\frac{1}{N + 1} \le R_N \le \frac{1}{N}$. La somme partielle seule approche $\zeta(2)$ à $\frac{1}{N}$ près seulement ; mais l’encadrement
+$$S_N + \frac{1}{N + 1} \le \zeta(2) \le S_N + \frac{1}{N}$$
+a pour largeur $\frac{1}{N(N + 1)}$. Le programme ci-dessous l’utilise avec $N = 32$ : sa largeur est inférieure à $10^{-3}$.
+:::
+
+```python
+N = 32
+S = 0
+for k in range(1, N + 1):
+    S += 1 / k**2
+a = S + 1 / (N + 1)
+b = S + 1 / N
+print(round(a, 5), round(b, 5))
+print(round(b - a, 5))
+```
+
+```console
+1.64447 1.64542
+0.00095
+```
+
+La vraie valeur, $\zeta(2) = \frac{\pi^2}{6} \approx 1{,}64493$, est bien dans l’intervalle. Avec $32$ termes et le contrôle du reste, on garantit une précision de $10^{-3}$ ; la somme partielle seule demanderait $1000$ termes pour la même garantie.
+
+### 6. Application : développer une somme partielle
+
+Le lien suite-série et les séries de Riemann permettent d’aller **au-delà** d’un équivalent. On sait (comme au paragraphe 4) que $\sum\limits_{k=1}^{n} \frac{1}{\sqrt{k}} \sim 2\sqrt{n}$. L’écart entre les deux membres a-t-il une limite ?
+
+::: exemple $\sum\limits_{k=1}^{n} \frac{1}{\sqrt{k}} = 2\sqrt{n} + C + o(1)$
+Posons $a_n = \sum\limits_{k=1}^{n} \frac{1}{\sqrt{k}} - 2\sqrt{n}$ pour $n \ge 1$. Pour savoir si $(a_n)$ converge, on étudie la série de ses différences. On utilise $\sqrt{n + 1} - \sqrt{n} = \frac{1}{\sqrt{n + 1} + \sqrt{n}}$ :
+$$
+\begin{aligned}
+a_{n+1} - a_n &= \frac{1}{\sqrt{n + 1}} - \frac{2}{\sqrt{n + 1} + \sqrt{n}} \\
+&= \frac{\sqrt{n} - \sqrt{n + 1}}{\sqrt{n + 1}\left(\sqrt{n + 1} + \sqrt{n}\right)} \\
+&= \frac{-1}{\sqrt{n + 1}\left(\sqrt{n + 1} + \sqrt{n}\right)^2}
+\end{aligned}
+$$
+Ce terme est **négatif** et équivalent à $-\frac{1}{4n^{3/2}}$, car $\sqrt{n + 1} \sim \sqrt{n}$ et $\sqrt{n + 1} + \sqrt{n} \sim 2\sqrt{n}$. La série de terme général positif $a_n - a_{n+1} \sim \frac{1}{4n^{3/2}}$ converge, par comparaison avec une série de Riemann ($\alpha = \frac{3}{2} \gt 1$). Par le lien suite-série, la suite $(a_n)$ converge vers un réel $C$ :
+$$\sum_{k=1}^{n} \frac{1}{\sqrt{k}} = 2\sqrt{n} + C + o(1)$$
+Numériquement, $C \approx -1{,}46$. La suite $(a_n)$ est d’ailleurs décroissante, puisque ses différences sont négatives.
+:::
+
+::: methode Montrer qu’une suite converge à l’aide d’une série
+1. Calculer $a_{n+1} - a_n$ et en chercher un équivalent ou un majorant.
+2. Montrer que la série $\sum (a_{n+1} - a_n)$ converge (souvent par comparaison avec une série de Riemann).
+3. Conclure par le lien suite-série : $(a_n)$ converge.
+:::
+
+### 7. Choisir l’outil pour une série à termes positifs
+
+::: methode Nature d’une série à termes positifs
+1. Le terme général tend-il vers $0$ ? Sinon, divergence grossière.
+2. Chercher un **équivalent** simple du terme général (développements limités) et le comparer à une série de référence : géométrique ou de Riemann.
+3. Si aucun équivalent simple n’apparaît, chercher $\alpha$ tel que $n^\alpha u_n \longrightarrow 0$ : si $\alpha \gt 1$, alors $u_n = o\left(\frac{1}{n^\alpha}\right)$ et la série converge. Si au contraire $n u_n \longrightarrow +\infty$, alors $u_n \ge \frac{1}{n}$ à partir d’un rang et la série diverge.
+4. Si $u_n = f(n)$ avec $f$ monotone et une primitive accessible, comparer à une intégrale.
+:::
+
+::: exemple La règle $n^\alpha u_n$
+Pour $u_n = \mathrm{e}^{-\sqrt{n}}$, aucun équivalent plus simple n’est disponible. En posant $x = \sqrt{n}$, on a $n^2\,\mathrm{e}^{-\sqrt{n}} = x^4\,\mathrm{e}^{-x} \longrightarrow 0$ par croissances comparées. Donc $\mathrm{e}^{-\sqrt{n}} = o\left(\frac{1}{n^2}\right)$, et la série $\sum \mathrm{e}^{-\sqrt{n}}$ converge.
+:::
+
+## III. Séries absolument convergentes
+
+Pour une série dont les termes changent de signe, ou sont complexes, les sommes partielles ne sont plus monotones. L’idée est de se ramener aux séries à termes positifs en passant aux **valeurs absolues** (ou aux modules).
+
+::: definition Convergence absolue
+La série $\sum u_n$, à termes réels ou complexes, est **absolument convergente** si la série $\sum |u_n|$ converge.
+:::
+
+::: theoreme L’absolue convergence entraîne la convergence
+Une série absolument convergente est convergente, et
+$$\left|\sum_{n=0}^{+\infty} u_n\right| \le \sum_{n=0}^{+\infty} |u_n|$$
+:::
+
+::: demonstration
+Idée : écrire $u_n$ comme différence de deux termes positifs, chacun dominé par $|u_n|$.
+
+**Cas réel.** On pose $u_n^+ = \max(u_n, 0)$ et $u_n^- = \max(-u_n, 0)$. Alors $u_n = u_n^+ - u_n^-$ et $0 \le u_n^{\pm} \le |u_n|$. Par comparaison, les séries $\sum u_n^+$ et $\sum u_n^-$ convergent ; par linéarité, $\sum u_n$ converge.
+
+**Cas complexe.** On a $|\operatorname{Re} u_n| \le |u_n|$ et $|\operatorname{Im} u_n| \le |u_n|$ : d’après le cas réel, les séries $\sum \operatorname{Re} u_n$ et $\sum \operatorname{Im} u_n$ convergent. Les sommes partielles de $\sum u_n$, dont les parties réelle et imaginaire convergent, convergent aussi.
+
+**Inégalité.** Par l’inégalité triangulaire, $\left|\sum\limits_{n=0}^{N} u_n\right| \le \sum\limits_{n=0}^{N} |u_n| \le \sum\limits_{n=0}^{+\infty} |u_n|$ ; on passe à la limite.
+:::
+
+[IMAGE_12]
+
+::: remarque
+Le critère de Cauchy, qui donne une autre démonstration de ce théorème, est hors programme.
+:::
+
+::: theoreme Domination
+Soient $(u_n)$ une suite complexe et $(v_n)$ une suite de réels **positifs**. Si $u_n = O(v_n)$ et si $\sum v_n$ converge, alors $\sum u_n$ est absolument convergente, donc convergente.
+:::
+
+::: demonstration
+On a $|u_n| = O(v_n)$ : la série à termes positifs $\sum |u_n|$ converge (paragraphe II.3).
+:::
+
+C’est l’outil principal pour une série de signe quelconque : on **majore le module** du terme général par le terme d’une série de référence, sans avoir à comprendre les signes.
+
+::: exemple
+- La série $\sum\limits_{n \ge 1} \frac{\mathrm{e}^{\mathrm{i}n}}{n\sqrt{n}}$ est absolument convergente : le module de son terme général vaut $\frac{1}{n^{3/2}}$.
+- Pour $n \ge 2$, $\left|\frac{\sin(n^2)}{n^2 + \cos n}\right| \le \frac{1}{n^2 - 1}$ et $\frac{1}{n^2 - 1} \sim \frac{1}{n^2}$ : la série $\sum \frac{\sin(n^2)}{n^2 + \cos n}$ converge absolument.
+- Pour tout $z \in \mathbb{C}$, $\left|\frac{z^n}{n!}\right| = \frac{|z|^n}{n!}$, terme général de la série exponentielle de $|z|$ : la série exponentielle converge absolument.
+:::
+
+::: definition Semi-convergence
+Une série convergente qui n’est pas absolument convergente est dite **semi-convergente**.
+:::
+
+La réciproque du théorème est donc fausse ; le paragraphe suivant en donne les exemples. Le programme limite l’étude des séries semi-convergentes à ces exemples.
+
+## IV. Séries alternées
+
+### 1. Le théorème des séries alternées
+
+Considérons $1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \dots$ Chaque terme fait **reculer** la somme partielle, mais d’un pas plus petit que le précédent : les sommes partielles oscillent et l’oscillation se **resserre**. Les sommes d’indices pairs descendent, celles d’indices impairs montent : ce sont deux suites adjacentes.
+
+[IMAGE_5]
+
+::: theoreme Théorème des séries alternées
+Soit $(u_n)$ une suite réelle **décroissante** et de **limite nulle** (donc positive). Alors la série $\sum (-1)^n u_n$ converge. De plus :
+1. sa somme $S$ est comprise entre deux sommes partielles consécutives : $S_{2p+1} \le S \le S_{2p}$ pour tout $p$ ;
+2. la somme est du signe de son premier terme, et $|S| \le u_0$ ;
+3. pour tout $N$, le reste $R_N = \sum\limits_{n=N+1}^{+\infty} (-1)^n u_n$ est du signe de son premier terme $(-1)^{N+1}u_{N+1}$, et
+$$|R_N| \le u_{N+1}$$
+:::
+
+::: demonstration
+Idée : les sommes partielles d’indices pairs et d’indices impairs forment deux suites adjacentes.
+
+**Deux suites adjacentes.** Par décroissance de $(u_n)$ :
+$$
+\begin{aligned}
+S_{2p+2} - S_{2p} &= u_{2p+2} - u_{2p+1} \le 0 \\
+S_{2p+3} - S_{2p+1} &= u_{2p+2} - u_{2p+3} \ge 0
+\end{aligned}
+$$
+La suite $(S_{2p})$ décroît, la suite $(S_{2p+1})$ croît, et $S_{2p} - S_{2p+1} = u_{2p+1} \longrightarrow 0$. Elles sont adjacentes : elles convergent vers une même limite $S$, et $S_{2p+1} \le S \le S_{2p}$.
+
+**Convergence.** Les suites extraites $(S_{2p})$ et $(S_{2p+1})$ tendent vers $S$ : la suite $(S_N)$ tend vers $S$ (chapitre « Nombres réels et suites numériques »).
+
+**Signe et majoration de la somme.** Avec $p = 0$ : $u_0 - u_1 = S_1 \le S \le S_0 = u_0$, et $S_1 \ge 0$. Donc $0 \le S \le u_0$.
+
+**Reste.** On écrit $R_N = (-1)^{N+1}\sum\limits_{m=0}^{+\infty} (-1)^m u_{N+1+m}$. La suite $(u_{N+1+m})_{m \ge 0}$ est encore décroissante de limite nulle ; d’après le point précédent, la somme $T$ de la série $\sum\limits_{m \ge 0} (-1)^m u_{N+1+m}$ vérifie $0 \le T \le u_{N+1}$. Comme $R_N = (-1)^{N+1}T$, le reste a le signe de $(-1)^{N+1}$ et $|R_N| \le u_{N+1}$.
+:::
+
+À quoi sert ce théorème ? À établir une convergence quand la convergence absolue échoue, et à **contrôler l’erreur** : en valeur absolue, l’erreur commise en s’arrêtant à $S_N$ est au plus le premier terme négligé. Il s’applique aussi aux séries $\sum (-1)^{n+1}u_n$, $\sum\limits_{n \ge n_0} (-1)^n u_n$, ou lorsque $(u_n)$ ne décroît qu’à partir d’un certain rang.
+
+### 2. La série harmonique alternée
+
+::: exemple $\sum\limits_{n \ge 1} \frac{(-1)^{n-1}}{n}$
+La suite $\left(\frac{1}{n}\right)_{n \ge 1}$ décroît vers $0$ : la série converge, par le théorème des séries alternées. Elle ne converge pas absolument, puisque $\sum \frac{1}{n}$ diverge : elle est **semi-convergente**. Sa somme vaut $\ln 2$ (exercice du chapitre « Analyse asymptotique »).
+
+Le reste vérifie $|R_N| \le \frac{1}{N + 1}$, et il est positif quand $N$ est pair : $S_N$ est alors une valeur approchée par défaut. Pour garantir une erreur inférieure à $10^{-3}$, il faut $N + 1 \ge 1000$ : la convergence est lente.
+:::
+
+### 3. Signe non constant : les équivalents ne suffisent plus
+
+::: attention Un contre-exemple au critère des équivalents
+Pour $n \ge 1$, posons
+$$u_n = \frac{(-1)^n}{\sqrt{n}}$$
+$$v_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}$$
+Alors $\frac{v_n}{u_n} = 1 + \frac{(-1)^n}{\sqrt{n}} \longrightarrow 1$ : $u_n \sim v_n$. Pourtant, $\sum u_n$ converge (séries alternées), alors que $\sum v_n$ diverge, comme somme d’une série convergente et de la série harmonique. Le critère des équivalents n’a de sens que pour des termes de **signe constant**.
+:::
+
+Pour une série de signe non constant qui ne converge pas absolument, on pousse le **développement asymptotique** du terme général jusqu’à ce que chaque morceau ait une nature connue.
+
+::: methode Signe non constant : découper le terme général
+On écrit $u_n = a_n + b_n + c_n$, où :
+- $\sum a_n$ relève du théorème des séries alternées ;
+- $\sum b_n$ est de signe constant, et l’on connaît sa nature par équivalent ;
+- $\sum c_n$ converge absolument (par exemple $c_n = O\left(\frac{1}{n^{3/2}}\right)$).
+
+On conclut par linéarité, ou par « convergente plus divergente ».
+:::
+
+::: exemple La série $\sum\limits_{n \ge 2} \ln\left(1 + \frac{(-1)^n}{\sqrt{n}}\right)$
+Le terme général est défini car $\frac{1}{\sqrt{n}} \lt 1$ pour $n \ge 2$, et il est équivalent à $\frac{(-1)^n}{\sqrt{n}}$, dont la série converge. Mais ce terme n’est pas de signe constant : l’équivalent ne permet pas de conclure. Avec $\ln(1 + x) = x - \frac{x^2}{2} + O\left(x^3\right)$ en $0$ et $x = \frac{(-1)^n}{\sqrt{n}}$ :
+$$
+\begin{aligned}
+&\ln\left(1 + \frac{(-1)^n}{\sqrt{n}}\right) \\
+&= \frac{(-1)^n}{\sqrt{n}} - \frac{1}{2n} + O\left(\frac{1}{n^{3/2}}\right)
+\end{aligned}
+$$
+La série du premier terme converge (séries alternées), celle du troisième converge absolument (Riemann, $\alpha = \frac{3}{2}$), celle du deuxième diverge (harmonique). La série étudiée **diverge**.
+:::
+
+[IMAGE_6]
+
+## V. Familles sommables de réels positifs
+
+Une série additionne ses termes **dans l’ordre** $u_0, u_1, u_2, \dots$ Or beaucoup de sommes infinies n’ont pas d’ordre naturel : une somme sur $\mathbb{Z}$, sur $\mathbb{N}^2$, sur l’ensemble des nombres premiers… Pour des nombres **positifs**, ajouter des termes ne peut que faire grandir la somme : on définit donc la somme d’une famille quelconque comme la **plus grande valeur** que l’on puisse atteindre avec un nombre fini de ses termes. C’est « sommer en vrac ».
+
+### 1. Calculer dans $[0\,;+\infty]$
+
+::: definition L’ensemble $[0\,;+\infty]$
+On note $[0\,;+\infty] = \left[0\,;+\infty\right[ \cup \{+\infty\}$, ordonné par $x \le +\infty$ pour tout $x$. On y calcule avec les conventions suivantes :
+- $x + (+\infty) = (+\infty) + x = +\infty$ pour tout $x \in [0\,;+\infty]$ ;
+- $x \times (+\infty) = +\infty$ si $x \gt 0$, et $0 \times (+\infty) = 0$.
+:::
+
+::: propriete Borne supérieure dans $[0\,;+\infty]$
+Toute partie $A$ de $[0\,;+\infty]$ a une borne supérieure dans $[0\,;+\infty]$ : c’est sa borne supérieure usuelle si $A$ est non vide et majorée par un réel, et $+\infty$ sinon (on convient que $\sup\varnothing = 0$).
+:::
+
+Dans $[0\,;+\infty]$, on n’a donc jamais à se demander si une somme existe : elle existe toujours, éventuellement égale à $+\infty$.
+
+### 2. Somme d’une famille de réels positifs
+
+::: definition Somme d’une famille positive, sommabilité
+Soient $I$ un ensemble et $(u_i)_{i \in I}$ une famille d’éléments de $[0\,;+\infty]$. Sa **somme** est
+$$\sum_{i \in I} u_i = \sup\left\{\sum_{i \in F} u_i,\ F \subset I \text{ finie}\right\}$$
+Elle appartient à $[0\,;+\infty]$. Une famille de réels positifs est dite **sommable** si sa somme est **finie**.
+:::
+
+::: propriete Premières propriétés
+Soient $(u_i)_{i \in I}$ et $(v_i)_{i \in I}$ deux familles d’éléments de $[0\,;+\infty]$.
+1. Si $I$ est fini, $\sum\limits_{i \in I} u_i$ est la somme finie usuelle.
+2. **Croissance** : si $u_i \le v_i$ pour tout $i$, alors $\sum\limits_{i \in I} u_i \le \sum\limits_{i \in I} v_i$. Si $J \subset I$, alors $\sum\limits_{i \in J} u_i \le \sum\limits_{i \in I} u_i$.
+3. **Lien avec les séries** : si $I = \mathbb{N}$, $\sum\limits_{n \in \mathbb{N}} u_n$ est la limite, dans $[0\,;+\infty]$, des sommes partielles. La famille $(u_n)$ est sommable si et seulement si la série $\sum u_n$ converge, et les deux sommes sont alors égales.
+:::
+
+::: demonstration
+1. Si $F \subset I$, la somme sur $I$ ajoute à celle sur $F$ des termes positifs : $\sum\limits_{F} u_i \le \sum\limits_{I} u_i$. Le plus grand élément de l’ensemble des sommes finies est donc obtenu pour $F = I$.
+2. Pour $F$ finie, $\sum\limits_{F} u_i \le \sum\limits_{F} v_i \le \sum\limits_{I} v_i$ ; on passe à la borne supérieure sur $F$. Pour $J \subset I$, les parties finies de $J$ sont des parties finies de $I$.
+3. Toute partie finie $F$ de $\mathbb{N}$ est incluse dans $\{0, \dots, N\}$ pour un certain $N$, donc $\sum\limits_{F} u_n \le S_N \le \lim S$, car $(S_N)$ croît. Ainsi $\sum\limits_{\mathbb{N}} u_n \le \lim S$. Réciproquement, $S_N = \sum\limits_{\{0, \dots, N\}} u_n \le \sum\limits_{\mathbb{N}} u_n$ pour tout $N$, donc $\lim S \le \sum\limits_{\mathbb{N}} u_n$.
+:::
+
+::: notation
+Pour une série à termes positifs **divergente**, on note $\sum\limits_{n=0}^{+\infty} u_n = +\infty$ : par exemple, $\sum\limits_{n=1}^{+\infty} \frac{1}{n} = +\infty$. Cette écriture est réservée aux termes positifs.
+:::
+
+### 3. Invariance par permutation
+
+::: theoreme Invariance de la somme par permutation
+Soient $(u_i)_{i \in I}$ une famille d’éléments de $[0\,;+\infty]$ et $\sigma : J \to I$ une bijection. Alors
+$$\sum_{j \in J} u_{\sigma(j)} = \sum_{i \in I} u_i$$
+En particulier, une série à termes positifs a la même somme, finie ou non, quel que soit l’ordre dans lequel on range ses termes.
+:::
+
+::: demonstration
+L’application $F \mapsto \sigma(F)$ est une bijection de l’ensemble des parties finies de $J$ sur l’ensemble des parties finies de $I$, et $\sum\limits_{j \in F} u_{\sigma(j)} = \sum\limits_{i \in \sigma(F)} u_i$ (changement d’indice dans une somme finie). Les deux familles ont donc le même ensemble de sommes finies, donc la même borne supérieure.
+:::
+
+### 4. Opérations
+
+::: propriete Somme, produit par un réel positif
+Soient $(u_i)_{i \in I}$ et $(v_i)_{i \in I}$ deux familles d’éléments de $[0\,;+\infty]$ et $\lambda \in \left[0\,;+\infty\right[$. Alors
+$$\sum_{i \in I} (u_i + v_i) = \sum_{i \in I} u_i + \sum_{i \in I} v_i$$
+$$\sum_{i \in I} \lambda u_i = \lambda\sum_{i \in I} u_i$$
+:::
+
+::: demonstration
+Idée : comparer les sommes finies, puis passer aux bornes supérieures.
+- Pour $F$ finie, $\sum\limits_{F} (u_i + v_i) = \sum\limits_{F} u_i + \sum\limits_{F} v_i$, qui est au plus $\sum\limits_{I} u_i + \sum\limits_{I} v_i$ ; d’où l’inégalité $\le$ en passant à la borne supérieure.
+- Pour $F$ et $G$ finies, la somme $\sum\limits_{F} u_i + \sum\limits_{G} v_i$ est majorée par $\sum\limits_{F \cup G} (u_i + v_i)$, donc par $\sum\limits_{I} (u_i + v_i)$. On passe à la borne supérieure sur $F$, puis sur $G$ : on obtient l’inégalité $\ge$.
+- Pour $\lambda \gt 0$, les sommes finies sont multipliées par $\lambda$, et la borne supérieure aussi ; pour $\lambda = 0$, les deux membres sont nuls.
+:::
+
+### 5. Sommation par paquets, théorème de Fubini positif
+
+Avec des termes positifs, on peut **regrouper** les termes comme on veut, et sommer d’abord chaque groupe : le total ne change pas. Dans un tableau à double entrée, on peut ainsi sommer par lignes, par colonnes, ou par diagonales.
+
+[IMAGE_7]
+
+::: theoreme Sommation par paquets (familles positives)
+Soit $(u_i)_{i \in I}$ une famille d’éléments de $[0\,;+\infty]$. Si $I$ est la réunion **disjointe** de parties $I_j$, pour $j \in J$, alors
+$$\sum_{i \in I} u_i = \sum_{j \in J}\left(\sum_{i \in I_j} u_i\right)$$
+Cette égalité a lieu dans $[0\,;+\infty]$ : les deux membres sont finis ou infinis en même temps.
+:::
+
+::: remarque
+La démonstration est hors programme. Idée : une somme finie de termes de la famille se répartit en un nombre fini de paquets, et chaque morceau est majoré par la somme de son paquet ; on compare ensuite les bornes supérieures.
+:::
+
+::: theoreme Théorème de Fubini positif
+Soit $(u_{i,j})_{(i,j) \in I \times J}$ une famille d’éléments de $[0\,;+\infty]$. Alors
+$$
+\begin{aligned}
+\sum_{(i,j) \in I \times J} u_{i,j} &= \sum_{i \in I}\left(\sum_{j \in J} u_{i,j}\right) \\
+&= \sum_{j \in J}\left(\sum_{i \in I} u_{i,j}\right)
+\end{aligned}
+$$
+:::
+
+::: demonstration
+C’est la sommation par paquets, avec les paquets $\{i\} \times J$ (les lignes), puis avec les paquets $I \times \{j\}$ (les colonnes).
+:::
+
+::: methode Calculer avec une famille positive
+Pour une famille de réels **positifs**, on calcule directement, en regroupant les termes comme on le souhaite : la positivité suffit à justifier tous les calculs. Le résultat, fini ou infini, dit si la famille est sommable. **Calculer, c’est étudier la sommabilité.**
+:::
+
+::: exemple Une somme indexée par $\mathbb{Z}$
+Soit $r \in \left[0\,;1\right[$. On découpe $\mathbb{Z}$ en trois paquets : les entiers négatifs, $\{0\}$, les entiers positifs. Les deux paquets extrêmes donnent la même série géométrique :
+$$
+\begin{aligned}
+\sum_{n \in \mathbb{Z}} r^{|n|} &= \sum_{m=1}^{+\infty} r^m + 1 + \sum_{m=1}^{+\infty} r^m \\
+&= 1 + \frac{2r}{1 - r} = \frac{1 + r}{1 - r}
+\end{aligned}
+$$
+La famille $\left(r^{|n|}\right)_{n \in \mathbb{Z}}$ est sommable. Aucun ordre de sommation sur $\mathbb{Z}$ n’a été nécessaire.
+:::
+
+::: exemple La somme des restes de $\zeta(3)$
+Notons $R_n = \sum\limits_{k=n+1}^{+\infty} \frac{1}{k^3}$ le reste d’indice $n$ de la série $\sum \frac{1}{k^3}$. Que vaut $\sum\limits_{n=0}^{+\infty} R_n$ ? On ne connaît aucun $R_n$ explicitement ; mais $R_n$ est la somme d’une **ligne** de la famille positive $\left(\frac{1}{k^3}\right)$ indexée par les couples $(n, k)$ tels que $0 \le n \lt k$. Sommons plutôt par **colonnes** : à $k \ge 1$ fixé, l’indice $n$ prend les $k$ valeurs $0, 1, \dots, k - 1$. Par le théorème de Fubini positif :
+$$
+\begin{aligned}
+\sum_{n=0}^{+\infty} R_n &= \sum_{k=1}^{+\infty} \left(k \times \frac{1}{k^3}\right) \\
+&= \sum_{k=1}^{+\infty} \frac{1}{k^2} = \zeta(2)
+\end{aligned}
+$$
+:::
+
+[IMAGE_8]
+
+## VI. Familles sommables de nombres complexes
+
+### 1. Définition et propriétés
+
+Pour des termes de signe quelconque, ou complexes, la borne supérieure des sommes finies ne convient plus. Comme pour les séries, on se ramène aux nombres positifs en passant aux modules.
+
+::: definition Famille sommable
+Une famille $(u_i)_{i \in I}$ de nombres complexes est **sommable** si
+$$\sum_{i \in I} |u_i| \lt +\infty$$
+L’ensemble des familles sommables indexées par $I$ se note $\ell^1(I)$. Pour $I = \mathbb{N}$, la suite $(u_n)$ est sommable si et seulement si la série $\sum u_n$ est absolument convergente.
+:::
+
+::: definition Somme d’une famille sommable
+- **Famille réelle** : on pose $u_i^+ = \max(u_i, 0)$ et $u_i^- = \max(-u_i, 0)$. Comme $0 \le u_i^{\pm} \le |u_i|$, les familles $(u_i^+)$ et $(u_i^-)$ sont sommables, et l’on pose
+$$\sum_{i \in I} u_i = \sum_{i \in I} u_i^+ - \sum_{i \in I} u_i^-$$
+- **Famille complexe** : comme $|\operatorname{Re} u_i| \le |u_i|$ et $|\operatorname{Im} u_i| \le |u_i|$, les familles réelles $(\operatorname{Re} u_i)$ et $(\operatorname{Im} u_i)$ sont sommables, et l’on pose
+$$\sum_{i \in I} u_i = \sum_{i \in I} \operatorname{Re} u_i + \mathrm{i}\sum_{i \in I} \operatorname{Im} u_i$$
+:::
+
+::: propriete Propriétés des familles sommables
+Soit $(u_i)_{i \in I}$ une famille sommable de nombres complexes.
+1. **Lien avec les séries** : si $I = \mathbb{N}$, sa somme est la somme de la série absolument convergente $\sum u_n$.
+2. **Sous-famille** : pour toute partie $J$ de $I$, la famille $(u_i)_{i \in J}$ est sommable.
+3. **Approximation par une somme finie** : pour tout $\varepsilon \gt 0$, il existe une partie finie $F$ de $I$ telle que
+$$\left|\sum_{i \in I} u_i - \sum_{i \in F} u_i\right| \le \varepsilon$$
+4. **Invariance par permutation** : pour toute bijection $\sigma : J \to I$, la famille $(u_{\sigma(j)})_{j \in J}$ est sommable et a la même somme.
+5. **Domination** : si $(v_i)_{i \in I}$ est une famille sommable de réels positifs telle que $|w_i| \le v_i$ pour tout $i$, alors $(w_i)$ est sommable.
+6. **Linéarité** : $\ell^1(I)$ est un espace vectoriel, et la somme est linéaire sur $\ell^1(I)$.
+:::
+
+::: demonstration
+1. Pour une suite réelle, les séries à termes positifs $\sum u_n^+$ et $\sum u_n^-$ convergent, et leurs sommes sont celles des familles (paragraphe V.2) ; par linéarité des séries, $\sum\limits_{n=0}^{+\infty} u_n = \sum\limits_{n=0}^{+\infty} u_n^+ - \sum\limits_{n=0}^{+\infty} u_n^-$. Le cas complexe s’en déduit par parties réelle et imaginaire.
+2. Par croissance : $\sum\limits_{J} |u_i| \le \sum\limits_{I} |u_i| \lt +\infty$.
+3. Cas réel. Par définition d’une borne supérieure, il existe des parties finies $F_1$ et $F_2$ telles que $\sum\limits_{F_1} u_i^+ \ge \sum\limits_{I} u_i^+ - \frac{\varepsilon}{2}$ et $\sum\limits_{F_2} u_i^- \ge \sum\limits_{I} u_i^- - \frac{\varepsilon}{2}$. La partie finie $F = F_1 \cup F_2$ vérifie encore ces deux inégalités, et les sommes sur $I$ les majorent : l’écart entre $\sum\limits_{I} u_i$ et $\sum\limits_{F} u_i$ est au plus $\frac{\varepsilon}{2} + \frac{\varepsilon}{2}$. Cas complexe : on traite de même les parties réelle et imaginaire.
+4. On applique l’invariance des familles positives (paragraphe V.3) à $(|u_i|)$, puis à $(u_i^+)$ et $(u_i^-)$, ou aux parties réelle et imaginaire.
+5. Par croissance : $\sum |w_i| \le \sum v_i \lt +\infty$.
+6. Si $(u_i)$ et $(v_i)$ sont sommables, $|\lambda u_i + \mu v_i| \le |\lambda|\,|u_i| + |\mu|\,|v_i|$, terme d’une famille sommable : par 5, $(\lambda u_i + \mu v_i)$ est sommable. L’égalité des sommes est admise.
+:::
+
+### 2. Sommation par paquets, théorème de Fubini
+
+::: theoreme Sommation par paquets
+Soit $(u_i)_{i \in I}$ une famille **sommable** de nombres complexes, et $I$ la réunion disjointe de parties $I_j$, pour $j \in J$. Alors chaque famille $(u_i)_{i \in I_j}$ est sommable, la famille $\left(\sum\limits_{i \in I_j} u_i\right)_{j \in J}$ est sommable, et
+$$\sum_{i \in I} u_i = \sum_{j \in J}\left(\sum_{i \in I_j} u_i\right)$$
+La démonstration est hors programme.
+:::
+
+::: theoreme Théorème de Fubini
+Si la famille $(u_{i,j})_{(i,j) \in I \times J}$ de nombres complexes est **sommable**, alors
+$$
+\begin{aligned}
+\sum_{(i,j) \in I \times J} u_{i,j} &= \sum_{i \in I}\left(\sum_{j \in J} u_{i,j}\right) \\
+&= \sum_{j \in J}\left(\sum_{i \in I} u_{i,j}\right)
+\end{aligned}
+$$
+:::
+
+La différence avec le cas positif est essentielle : ici, il faut **d’abord** savoir que la famille est sommable. Le programme recommande de commencer par le calcul, puis de le justifier.
+
+::: methode Calcul formel, justifié ensuite
+1. **Calculer formellement** : regrouper les termes en paquets commodes et calculer.
+2. **Justifier** : montrer que $\sum\limits_{i \in I} |u_i| \lt +\infty$. C’est un calcul sur une famille positive : on peut le mener avec les **mêmes paquets**, sans autre justification.
+3. **Conclure** : la famille est sommable, donc le calcul de l’étape 1 était légitime.
+:::
+
+::: exemple Une somme complexe indexée par $\mathbb{Z}$
+Soient $r \in \left[0\,;1\right[$ et $\theta$ réel. On veut calculer $\sum\limits_{n \in \mathbb{Z}} r^{|n|}\mathrm{e}^{\mathrm{i}n\theta}$.
+
+**Calcul formel.** On regroupe les indices $n \ge 0$ et $n \le -1$ ; on pose $q = r\,\mathrm{e}^{\mathrm{i}\theta}$, de sorte que $\overline{q} = r\,\mathrm{e}^{-\mathrm{i}\theta}$. Deux séries géométriques de raisons de module $r \lt 1$ apparaissent :
+$$
+\begin{aligned}
+&\sum_{n=0}^{+\infty} q^n + \sum_{m=1}^{+\infty} \overline{q}^{\,m} \\
+&= \frac{1}{1 - q} + \frac{\overline{q}}{1 - \overline{q}} \\
+&= \frac{1 - \overline{q} + \overline{q}(1 - q)}{|1 - q|^2} \\
+&= \frac{1 - r^2}{1 - 2r\cos\theta + r^2}
+\end{aligned}
+$$
+On a utilisé $(1 - q)(1 - \overline{q}) = |1 - q|^2$ et $q\overline{q} = r^2$.
+
+**Justification.** La famille des modules est $\left(r^{|n|}\right)_{n \in \mathbb{Z}}$, sommable d’après le paragraphe V.5. La famille est sommable, et le regroupement est licite.
+:::
+
+::: attention Sans sommabilité, l’ordre de sommation compte
+Considérons le tableau $(a_{i,j})_{(i,j) \in \mathbb{N}^2}$ défini par $a_{i,i} = 1$, $a_{i+1,i} = -1$, et $a_{i,j} = 0$ sinon.
+- Par lignes : la ligne $0$ ne contient que $a_{0,0} = 1$ ; chaque ligne $i \ge 1$ contient un $1$ et un $-1$. La somme des sommes des lignes vaut $1$.
+- Par colonnes : chaque colonne $j$ contient $a_{j,j} = 1$ et $a_{j+1,j} = -1$. La somme des sommes des colonnes vaut $0$.
+
+La famille n’est pas sommable : $\sum |a_{i,j}| = +\infty$, puisqu’elle contient une infinité de termes de valeur absolue $1$. Le théorème de Fubini ne s’applique pas, et les deux ordres donnent deux résultats différents. De même, réordonner une série semi-convergente peut changer sa somme (exercice).
+:::
+
+[IMAGE_9]
+
+### 3. Produit de deux familles sommables
+
+::: theoreme Produit de familles sommables
+Si $(a_i)_{i \in I}$ et $(b_j)_{j \in J}$ sont sommables, alors la famille $(a_i b_j)_{(i,j) \in I \times J}$ est sommable, et
+$$\sum_{(i,j) \in I \times J} a_i b_j = \left(\sum_{i \in I} a_i\right)\left(\sum_{j \in J} b_j\right)$$
+Ce résultat s’étend, sans rédaction de la démonstration, au produit d’un nombre fini de familles sommables.
+:::
+
+::: demonstration
+Idée : le théorème de Fubini positif pour la sommabilité, puis le théorème de Fubini pour le calcul.
+- Par Fubini positif, puis par la règle $\sum \lambda v_j = \lambda\sum v_j$ :
+$$
+\begin{aligned}
+\sum_{(i,j)} |a_i|\,|b_j| &= \sum_{i \in I}\left(|a_i|\sum_{j \in J} |b_j|\right) \\
+&= \left(\sum_{i \in I} |a_i|\right)\left(\sum_{j \in J} |b_j|\right)
+\end{aligned}
+$$
+Ce nombre est fini : la famille $(a_i b_j)$ est sommable.
+- Par Fubini, puis par linéarité de la somme :
+  $$
+  \begin{aligned}
+  \sum_{(i,j)} a_i b_j &= \sum_{i \in I} a_i\left(\sum_{j \in J} b_j\right) \\
+  &= \left(\sum_{j \in J} b_j\right)\sum_{i \in I} a_i
+  \end{aligned}
+  $$
+:::
+
+::: exemple
+Pour $|x| \lt 1$ et $|y| \lt 1$, les familles $(x^p)_{p \in \mathbb{N}}$ et $(y^q)_{q \in \mathbb{N}}$ sont sommables, donc
+$$\sum_{(p,q) \in \mathbb{N}^2} x^p y^q = \frac{1}{(1 - x)(1 - y)}$$
+:::
+
+### 4. Produit de Cauchy de deux séries
+
+Pour multiplier deux « polynômes infinis » $a_0 + a_1X + a_2X^2 + \dots$ et $b_0 + b_1X + b_2X^2 + \dots$, on regroupe les produits $a_kb_\ell$ de même degré $k + \ell = n$. Le coefficient de $X^n$ est $a_0b_n + a_1b_{n-1} + \dots + a_nb_0$ : c’est une **diagonale** du tableau des produits.
+
+[IMAGE_10]
+
+::: definition Produit de Cauchy
+Le **produit de Cauchy** des séries $\sum a_n$ et $\sum b_n$ est la série $\sum c_n$, où
+$$c_n = \sum_{k=0}^{n} a_k b_{n-k} = \sum_{k + \ell = n} a_k b_\ell$$
+:::
+
+::: theoreme Produit de Cauchy de deux séries absolument convergentes
+Si les séries $\sum a_n$ et $\sum b_n$ convergent **absolument**, alors leur produit de Cauchy $\sum c_n$ converge absolument, et
+$$\sum_{n=0}^{+\infty} c_n = \left(\sum_{n=0}^{+\infty} a_n\right)\left(\sum_{n=0}^{+\infty} b_n\right)$$
+:::
+
+::: demonstration
+Idée : sommer le tableau des produits par diagonales.
+
+Les suites $(a_k)$ et $(b_\ell)$ sont sommables, donc la famille $(a_kb_\ell)_{(k,\ell) \in \mathbb{N}^2}$ l’est aussi, de somme $\left(\sum a_k\right)\left(\sum b_\ell\right)$. Les diagonales $I_n = \{(k, \ell) \in \mathbb{N}^2,\ k + \ell = n\}$ sont finies, deux à deux disjointes, et leur réunion est $\mathbb{N}^2$. Par sommation par paquets, la famille $(c_n)_{n \in \mathbb{N}}$, où $c_n = \sum\limits_{(k,\ell) \in I_n} a_kb_\ell$, est sommable, c’est-à-dire que $\sum c_n$ converge absolument, et sa somme est celle de la famille.
+:::
+
+::: theoreme L’exponentielle transforme les sommes en produits
+Pour tous $a, b \in \mathbb{C}$ :
+$$\mathrm{e}^a\,\mathrm{e}^b = \mathrm{e}^{a+b}$$
+:::
+
+::: demonstration
+Les séries exponentielles de $a$ et de $b$ convergent absolument. Leur produit de Cauchy a pour terme général, par la formule du binôme :
+$$
+\begin{aligned}
+c_n &= \sum_{k=0}^{n} \frac{a^k}{k!}\,\frac{b^{n-k}}{(n - k)!} \\
+&= \frac{1}{n!}\sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k} \\
+&= \frac{(a + b)^n}{n!}
+\end{aligned}
+$$
+Le théorème donne $\mathrm{e}^a\,\mathrm{e}^b = \sum\limits_{n=0}^{+\infty} \frac{(a + b)^n}{n!} = \mathrm{e}^{a+b}$.
+:::
+
+On retrouve ainsi, à partir de la seule série, la propriété fondamentale du chapitre « Nombres complexes » : l’exponentielle complexe est un morphisme du groupe $(\mathbb{C}, +)$ dans le groupe $(\mathbb{C}^*, \times)$.
+
+::: attention L’absolue convergence n’est pas une précaution de style
+Le produit de Cauchy de deux séries seulement convergentes peut diverger ; un exemple est traité en exercice.
+:::
+
+## VII. Méthode : déterminer la nature d’une série
+
+[IMAGE_11]
+
+::: methode Choisir l’outil
+1. **Le terme général tend-il vers $0$ ?** Sinon, la série diverge grossièrement.
+2. **Série de référence ou télescopage ?** Géométrique, Riemann, exponentielle, terme de la forme $a_{n+1} - a_n$ : on conclut directement, souvent avec la somme.
+3. **Termes positifs**, au moins à partir d’un rang : comparaison, équivalent, règle $n^\alpha u_n$, comparaison avec une intégrale si $u_n = f(n)$ avec $f$ monotone.
+4. **Signe quelconque ou termes complexes** : étudier d’abord $\sum |u_n|$. Si elle converge, la série converge absolument.
+5. **Pas de convergence absolue** : théorème des séries alternées si $u_n = (-1)^n a_n$ avec $(a_n)$ décroissante de limite nulle ; sinon, développement asymptotique du terme général, découpé en morceaux de natures connues.
+:::
+
+::: retenir
+- **Série** $\sum u_n$ : la suite des sommes partielles $S_N$. **Somme** $\sum\limits_{n=0}^{+\infty} u_n$ : seulement en cas de convergence. Reste $R_N = S - S_N \longrightarrow 0$.
+- Convergence $\Rightarrow$ $u_n \longrightarrow 0$ ; la réciproque est fausse (série harmonique).
+- **Lien suite-série** : $(a_n)$ et $\sum (a_{n+1} - a_n)$ ont même nature.
+- **Géométrique** : $\sum z^n$ converge $\iff$ $|z| \lt 1$, de somme $\frac{1}{1 - z}$. **Exponentielle** : $\mathrm{e}^z = \sum \frac{z^n}{n!}$ pour tout $z \in \mathbb{C}$.
+- **Termes positifs** : convergence $\iff$ sommes partielles majorées ; comparaison, domination, équivalents ; comparaison série-intégrale ; **Riemann** : $\sum \frac{1}{n^\alpha}$ converge $\iff$ $\alpha \gt 1$.
+- **Convergence absolue** $\Rightarrow$ convergence ; domination $u_n = O(v_n)$ avec $v_n \ge 0$ et $\sum v_n$ convergente.
+- **Séries alternées** : $(u_n)$ décroissante de limite nulle $\Rightarrow$ $\sum (-1)^n u_n$ converge, $|R_N| \le u_{N+1}$, reste du signe de son premier terme. Pas d’équivalents pour un signe non constant.
+- **Familles positives** : somme dans $[0\,;+\infty]$, invariance par permutation, paquets et Fubini **sans condition**.
+- **Familles sommables** : $\sum |u_i| \lt +\infty$ ; paquets, Fubini, produit, produit de Cauchy, **après** avoir justifié la sommabilité.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

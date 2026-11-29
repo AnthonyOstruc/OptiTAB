@@ -1,0 +1,2166 @@
+=== Découverte - Relations de comparaison : définitions, liens et pièges
+Id: 5694
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Chaque réponse sera justifiée par l’étude d’un quotient, ou réfutée par un contre-exemple précis.
+
+1. Comparer $f$ et $g$ à l’aide des relations $o$, $O$ et $\sim$ :
+   - a) $f(x) = x^3 + 2x$ et $g(x) = x^3$, en $+\infty$, puis en $0$ ;
+   - b) $f(x) = x\,(2 + \sin x)$ et $g(x) = x$, en $+\infty$ ;
+   - c) $f(x) = (\ln x)^3$ et $g(x) = \sqrt{x}$ en $+\infty$ ; $f(x) = x^2\ln x$ et $g(x) = x$ en $0^+$.
+2. Vrai ou faux ? Les fonctions sont définies au voisinage du point considéré, et celles par lesquelles on divise ne s’y annulent pas.
+   - a) Si $f(x) \sim g(x)$ en $+\infty$, alors $f(x) - g(x) \longrightarrow 0$.
+   - b) Si $f_1 \sim g_1$ et $f_2 \sim g_2$ en $0$, alors $f_1 + f_2 \sim g_1 + g_2$ en $0$.
+   - c) Si $f = o(g)$ et $g = O(h)$ en $a$, alors $f = o(h)$ en $a$.
+   - d) Si $f \sim g$ en $+\infty$ et si $g(x) \gt 0$ pour $x$ assez grand, alors $f(x) \gt 0$ pour $x$ assez grand.
+   - e) Si $f \sim g$ en $+\infty$, $f$ et $g$ étant strictement positives, alors $\ln f \sim \ln g$ en $+\infty$.
+3. On suppose de plus, dans la situation de 2 e), que $g(x) \longrightarrow +\infty$ quand $x \to +\infty$. Montrer qu’alors $\ln f \sim \ln g$.
+4. Soit $L(x) = \ln\left(1 + \mathrm{e}^x\right)$ pour $x \in \mathbb{R}$.
+   - a) Montrer que $x \le L(x) \le x + \ln 2$ pour tout $x \ge 0$, et en déduire un équivalent de $L(x)$ en $+\infty$.
+   - b) Déterminer un équivalent de $L(x)$ en $-\infty$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Comparer deux fonctions
+
+::: methode
+Comparer, c’est étudier le quotient $\frac{f}{g}$ près du point : s’il tend vers $1$, $f \sim g$ ; vers $0$, $f = o(g)$ ; s’il est seulement borné, $f = O(g)$. Le résultat dépend du point : on refait l’étude en chaque point.
+:::
+
+::: etape a) En $+\infty$, puis en $0$
+Pour $x \ne 0$ :
+$$\frac{f(x)}{g(x)} = \frac{x^3 + 2x}{x^3} = 1 + \frac{2}{x^2}$$
+- En $+\infty$, ce quotient tend vers $1$ : $f \sim g$.
+- En $0$, il tend vers $+\infty$ ; c’est le quotient inverse qui est intéressant : $\frac{g(x)}{f(x)} = \frac{x^2}{x^2 + 2} \longrightarrow 0$, donc $g = o(f)$. Plus précisément, $\frac{f(x)}{2x} = \frac{x^2}{2} + 1 \longrightarrow 1$ : en $0$, $f(x) \sim 2x$.
+:::
+
+::: etape b) Un quotient borné sans limite
+Pour $x \gt 0$, $\frac{f(x)}{g(x)} = 2 + \sin x$ est compris entre $1$ et $3$. Donc $f = O(g)$ ; et comme $\frac{g(x)}{f(x)} = \frac{1}{2 + \sin x} \le 1$, aussi $g = O(f)$. En revanche, $2 + \sin x$ n’a pas de limite en $+\infty$ : avec $x_n = 2n\pi$, il vaut $2$ ; avec $y_n = \frac{\pi}{2} + 2n\pi$, il vaut $3$. Ainsi $f$ n’est ni équivalente à $g$, ni négligeable devant $g$.
+:::
+
+::: etape c) Croissances comparées
+En $+\infty$, $\frac{(\ln x)^3}{\sqrt{x}} = \frac{(\ln x)^3}{x^{1/2}} \longrightarrow 0$ (croissances comparées, $\beta = 3$, $\alpha = \frac{1}{2}$) : $(\ln x)^3 = o\left(\sqrt{x}\right)$.
+
+En $0^+$, $\frac{x^2\ln x}{x} = x\ln x \longrightarrow 0$ : $x^2\ln x = o(x)$.
+:::
+
+::: resultat
+a) $f \sim g$ en $+\infty$ ; en $0$, $g = o(f)$ et $f(x) \sim 2x$. b) $f = O(g)$ et $g = O(f)$, mais ni $f \sim g$, ni $f = o(g)$. c) $(\ln x)^3 = o\left(\sqrt{x}\right)$ en $+\infty$ ; $x^2\ln x = o(x)$ en $0^+$.
+:::
+
+::: retenir
+$f = O(g)$ et $g = O(f)$ ne suffisent pas pour avoir $f \sim g$ : « même ordre de grandeur » n’est pas « équivalent ». Il faut que le quotient ait une limite, et que cette limite soit $1$.
+:::
+
+## Question 2 : Vrai ou faux
+
+::: methode
+Pour une affirmation vraie, on écrit une démonstration avec les quotients ; pour une affirmation fausse, un seul contre-exemple suffit, le plus simple possible.
+:::
+
+::: etape a) Faux
+La question 1 a) fournit un contre-exemple : $x^3 + 2x \sim x^3$ en $+\infty$, mais la différence $(x^3 + 2x) - x^3 = 2x$ tend vers $+\infty$. Un équivalent contrôle l’erreur **relative**, pas l’erreur absolue.
+:::
+
+::: etape b) Faux
+En $0$, posons $f_1(x) = x + x^2$, $g_1(x) = x$, $f_2(x) = -x$ et $g_2(x) = -x + x^3$. On a bien
+$$\frac{f_1(x)}{g_1(x)} = 1 + x \longrightarrow 1$$
+$$\frac{f_2(x)}{g_2(x)} = \frac{1}{1 - x^2} \longrightarrow 1$$
+Mais $f_1 + f_2 = x^2$ et $g_1 + g_2 = x^3$, dont le quotient $\frac{x^2}{x^3} = \frac{1}{x}$ ne tend pas vers $1$. Les termes principaux $x$ et $-x$ se compensent, et ce qui reste dépend des termes que l’équivalent avait oubliés.
+:::
+
+::: etape c) Vrai
+Pour $x$ voisin de $a$ (et $x \ne a$) :
+$$\frac{f(x)}{h(x)} = \frac{f(x)}{g(x)} \times \frac{g(x)}{h(x)}$$
+Le premier facteur tend vers $0$ et le second est borné au voisinage de $a$ : le produit tend vers $0$, donc $f = o(h)$.
+:::
+
+::: etape d) Vrai
+Comme $\frac{f(x)}{g(x)} \longrightarrow 1$, il existe $A$ tel que $\frac{f(x)}{g(x)} \ge \frac{1}{2}$ et $g(x) \gt 0$ pour $x \ge A$. Pour ces $x$, $f(x) = \frac{f(x)}{g(x)} \times g(x) \gt 0$. C’est la conservation du signe par équivalence.
+:::
+
+::: etape e) Faux
+Prenons $f(x) = 1 + \frac{1}{x}$ et $g(x) = 1 + \frac{2}{x}$, strictement positives pour $x \gt 0$. On a $\frac{f(x)}{g(x)} = \frac{x + 1}{x + 2} \longrightarrow 1$, donc $f \sim g$. Mais, par substitution de $\frac{1}{x}$ et de $\frac{2}{x}$ dans $\ln(1 + u) \sim u$ :
+$$\ln f(x) \sim \frac{1}{x}$$
+$$\ln g(x) \sim \frac{2}{x}$$
+donc $\frac{\ln f(x)}{\ln g(x)} \longrightarrow \frac{1}{2} \ne 1$.
+:::
+
+::: resultat
+a) Faux. b) Faux. c) Vrai. d) Vrai. e) Faux.
+:::
+
+::: attention
+Les deux erreurs les plus fréquentes du chapitre sont ici : **additionner** des équivalents (b) et **composer à gauche** par une fonction, ici le logarithme (e). Un équivalent ne se manipule que par produits, quotients, puissances fixes et substitution.
+:::
+
+## Question 3 : Le cas où l’on peut passer au logarithme
+
+::: methode
+On transforme le logarithme d’un produit en somme : $\ln f = \ln g + \ln\frac{f}{g}$. Le second terme tend vers $0$, le premier vers $+\infty$ : il est donc négligeable.
+:::
+
+::: etape Écriture
+Pour $x$ assez grand, $g(x) \gt 1$, donc $\ln g(x) \gt 0$, et
+$$
+\begin{aligned}
+\frac{\ln f(x)}{\ln g(x)} &= \frac{\ln g(x) + \ln\frac{f(x)}{g(x)}}{\ln g(x)} \\
+&= 1 + \frac{\ln\frac{f(x)}{g(x)}}{\ln g(x)}
+\end{aligned}
+$$
+:::
+
+::: etape Passage à la limite
+Comme $\frac{f}{g} \longrightarrow 1$ et que $\ln$ est continue en $1$, le numérateur $\ln\frac{f(x)}{g(x)}$ tend vers $0$ ; le dénominateur $\ln g(x)$ tend vers $+\infty$. Le quotient tend donc vers $0$, et $\frac{\ln f}{\ln g} \longrightarrow 1$.
+:::
+
+::: resultat
+Si $f \sim g$ et $g \longrightarrow +\infty$, alors $\ln f \sim \ln g$.
+:::
+
+::: retenir
+Le contre-exemple de 2 e) avait $g \longrightarrow 1$, donc $\ln g \longrightarrow 0$ : c’est là que le passage au logarithme échoue. Il marche aussi lorsque $g \longrightarrow 0^+$ (alors $\ln g \longrightarrow -\infty$), avec la même démonstration.
+:::
+
+## Question 4 : Un équivalent par encadrement
+
+::: methode
+En $+\infty$, on factorise par le terme prépondérant $\mathrm{e}^x$ à l’intérieur du logarithme, ce qui donne un encadrement entre deux fonctions équivalentes. En $-\infty$, $\mathrm{e}^x$ tend vers $0$ et l’on substitue dans $\ln(1 + u) \sim u$.
+:::
+
+::: etape a) Encadrement
+Pour tout réel $x$ :
+$$
+\begin{aligned}
+L(x) &= \ln\left(\mathrm{e}^x\left(1 + \mathrm{e}^{-x}\right)\right) \\
+&= x + \ln\left(1 + \mathrm{e}^{-x}\right)
+\end{aligned}
+$$
+Pour $x \ge 0$, $0 \lt \mathrm{e}^{-x} \le 1$, donc $0 \lt \ln\left(1 + \mathrm{e}^{-x}\right) \le \ln 2$, ce qui donne
+$$x \le L(x) \le x + \ln 2$$
+:::
+
+::: etape a) Équivalent
+En $+\infty$, $\frac{x + \ln 2}{x} = 1 + \frac{\ln 2}{x} \longrightarrow 1$ : $x + \ln 2 \sim x$. Par le théorème d’équivalent par encadrement, $L(x) \sim x$.
+:::
+
+::: etape b) En $-\infty$
+Quand $x \to -\infty$, $u = \mathrm{e}^x$ tend vers $0$ sans s’annuler. Comme $\ln(1 + u) \underset{u \to 0}{\sim} u$, la substitution donne $L(x) \sim \mathrm{e}^x$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$L(x) \underset{x \to +\infty}{\sim} x$ et $L(x) \underset{x \to -\infty}{\sim} \mathrm{e}^x$.
+:::
+
+::: retenir
+L’encadrement donne même mieux qu’un équivalent : $L(x) - x = \ln\left(1 + \mathrm{e}^{-x}\right) \longrightarrow 0$, donc la droite $y = x$ est asymptote à la courbe en $+\infty$. La figure montre les deux régimes : la courbe longe la droite $y = x$ à droite, et l’axe des abscisses, comme $\mathrm{e}^x$, à gauche.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $f \sim g$ en $+\infty$ ; en $0$, $g = o(f)$ et $f(x) \sim 2x$. b) $f = O(g)$, $g = O(f)$, ni équivalence ni négligeabilité ($2 + \sin x$ n’a pas de limite). c) $(\ln x)^3 = o\left(\sqrt{x}\right)$ ; $x^2\ln x = o(x)$.
+2. a) Faux ($x^3 + 2x$ et $x^3$). b) Faux ($x + x^2$, $x$, $-x$, $-x + x^3$). c) Vrai. d) Vrai. e) Faux ($1 + \frac{1}{x}$ et $1 + \frac{2}{x}$).
+3. $\frac{\ln f}{\ln g} = 1 + \frac{\ln(f/g)}{\ln g} \longrightarrow 1$.
+4. a) $L(x) = x + \ln\left(1 + \mathrm{e}^{-x}\right)$, d’où l’encadrement et $L(x) \sim x$ en $+\infty$. b) $L(x) \sim \mathrm{e}^x$ en $-\infty$.
+
+===
+
+=== Découverte - Limites par équivalents : produits, quotients, changements de variable
+Id: 5695
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Déterminer les limites suivantes en n’utilisant que des **équivalents** (aucun développement limité).
+
+1. $\displaystyle\lim_{x \to 0} \frac{\ln(1 + 3x)\left(\mathrm{e}^{2x} - 1\right)}{x\sin(5x)}$
+2. $\displaystyle\lim_{x \to \pi/2} \frac{1 - \sin x}{(\pi - 2x)^2}$
+3. $\displaystyle\lim_{x \to +\infty} x^2\ln\left(\cos\frac{1}{x}\right)$
+4. $\displaystyle\lim_{x \to 0^+} x^{\sin x}$
+5. $\displaystyle\lim_{x \to 0} \frac{\mathrm{e}^x - \mathrm{e}^{\sin x}}{x - \sin x}$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un produit et un quotient
+
+::: methode
+L’expression est un produit et un quotient de facteurs qui tendent tous vers $0$ : on remplace chaque facteur par son équivalent usuel, après substitution de $3x$, $2x$ ou $5x$.
+:::
+
+::: etape Équivalents des facteurs
+En $0$, par substitution dans les équivalents usuels :
+- $\ln(1 + 3x) \sim 3x$ ;
+- $\mathrm{e}^{2x} - 1 \sim 2x$ ;
+- $\sin(5x) \sim 5x$.
+:::
+
+::: etape Produit et quotient
+Les équivalents se multiplient et se divisent :
+$$
+\begin{aligned}
+&\frac{\ln(1 + 3x)\left(\mathrm{e}^{2x} - 1\right)}{x\sin(5x)} \\
+&\sim \frac{3x \times 2x}{x \times 5x} = \frac{6}{5}
+\end{aligned}
+$$
+Une fonction équivalente à une constante non nulle tend vers cette constante.
+:::
+
+::: resultat
+$$\lim_{x \to 0} \frac{\ln(1 + 3x)\left(\mathrm{e}^{2x} - 1\right)}{x\sin(5x)} = \frac{6}{5}$$
+:::
+
+## Question 2 : Se ramener en $0$
+
+::: methode
+Les équivalents usuels sont connus en $0$ : on pose $x = \frac{\pi}{2} + h$, avec $h \to 0$, et l’on réécrit chaque facteur en fonction de $h$.
+:::
+
+::: etape Changement de variable
+Avec $x = \frac{\pi}{2} + h$ : $\sin x = \sin\left(\frac{\pi}{2} + h\right) = \cos h$, et $\pi - 2x = -2h$. Donc
+$$\frac{1 - \sin x}{(\pi - 2x)^2} = \frac{1 - \cos h}{4h^2}$$
+:::
+
+::: etape Équivalent
+En $0$, $1 - \cos h \sim \frac{h^2}{2}$, d’où
+$$\frac{1 - \cos h}{4h^2} \sim \frac{h^2/2}{4h^2} = \frac{1}{8}$$
+:::
+
+::: resultat
+$$\lim_{x \to \pi/2} \frac{1 - \sin x}{(\pi - 2x)^2} = \frac{1}{8}$$
+:::
+
+## Question 3 : Un logarithme près de $1$
+
+::: methode
+On pose $u = \frac{1}{x}$, qui tend vers $0^+$. Le cosinus tend vers $1$ : on écrit $\cos u = 1 + v$ avec $v = \cos u - 1 \longrightarrow 0$, pour utiliser $\ln(1 + v) \sim v$.
+:::
+
+::: etape Changement de variable
+Pour $x \gt \frac{2}{\pi}$, on a $u = \frac{1}{x} \in \left]0\,;\frac{\pi}{2}\right[$, donc $\cos u \gt 0$ et l’expression est définie :
+$$x^2\ln\left(\cos\frac{1}{x}\right) = \frac{\ln(\cos u)}{u^2}$$
+:::
+
+::: etape Deux substitutions
+Quand $u \to 0^+$, $v = \cos u - 1$ tend vers $0$ et n’est pas nul. Par substitution, $\ln(1 + v) \sim v$, puis $v = -(1 - \cos u) \sim -\frac{u^2}{2}$ :
+$$\ln(\cos u) \sim \cos u - 1 \sim -\frac{u^2}{2}$$
+Donc $\frac{\ln(\cos u)}{u^2} \sim -\frac{1}{2}$.
+:::
+
+::: resultat
+$$\lim_{x \to +\infty} x^2\ln\left(\cos\frac{1}{x}\right) = -\frac{1}{2}$$
+:::
+
+::: attention
+On n’a pas « composé $\cos u \sim 1$ par le logarithme », ce qui donnerait le faux résultat $\ln(\cos u) \sim \ln 1 = 0$. On a substitué $v = \cos u - 1$, qui tend vers $0$, dans l’équivalent $\ln(1 + v) \sim v$ : c’est une composition **à droite**, autorisée.
+:::
+
+## Question 4 : Une puissance dont l’exposant varie
+
+::: methode
+Une puissance $a^b$ dont l’exposant varie s’écrit $\mathrm{e}^{b\ln a}$. On cherche la limite de l’exposant, puis on utilise la continuité de l’exponentielle.
+:::
+
+::: etape Forme exponentielle
+Pour $x \gt 0$ : $x^{\sin x} = \mathrm{e}^{\sin x\,\ln x}$.
+:::
+
+::: etape Limite de l’exposant
+En $0^+$, $\sin x \sim x$, donc par produit $\sin x\,\ln x \sim x\ln x$. Or $x\ln x \longrightarrow 0$ (croissances comparées) ; l’exposant, qui lui est équivalent, tend aussi vers $0$.
+:::
+
+::: etape Conclusion
+Par continuité de l’exponentielle en $0$, $\mathrm{e}^{\sin x\,\ln x} \longrightarrow \mathrm{e}^0 = 1$.
+:::
+
+::: resultat
+$$\lim_{x \to 0^+} x^{\sin x} = 1$$
+:::
+
+## Question 5 : Une différence d’exponentielles
+
+::: methode
+Le numérateur est une **différence** de deux fonctions équivalentes à $1$ : remplacer chacune par un équivalent donnerait « $1 - 1$ », ce qui est interdit. On **factorise** pour faire apparaître un produit : $\mathrm{e}^a - \mathrm{e}^b = \mathrm{e}^b\left(\mathrm{e}^{a - b} - 1\right)$.
+:::
+
+::: etape Factorisation
+$$\mathrm{e}^x - \mathrm{e}^{\sin x} = \mathrm{e}^{\sin x}\left(\mathrm{e}^{x - \sin x} - 1\right)$$
+:::
+
+::: etape Équivalents
+- $\mathrm{e}^{\sin x} \longrightarrow \mathrm{e}^0 = 1$, donc $\mathrm{e}^{\sin x} \sim 1$.
+- Pour $x \ne 0$, $|\sin x| \lt |x|$, donc $w = x - \sin x$ n’est pas nul, et il tend vers $0$. Par substitution dans $\mathrm{e}^w - 1 \sim w$ : $\mathrm{e}^{x - \sin x} - 1 \sim x - \sin x$.
+
+Par produit, $\mathrm{e}^x - \mathrm{e}^{\sin x} \sim x - \sin x$, donc le quotient est équivalent à $1$.
+:::
+
+::: resultat
+$$\lim_{x \to 0} \frac{\mathrm{e}^x - \mathrm{e}^{\sin x}}{x - \sin x} = 1$$
+:::
+
+::: retenir
+On n’a jamais eu besoin d’un équivalent de $x - \sin x$ : il se simplifie. Face à une différence, le premier réflexe est de **factoriser** pour obtenir un produit ; si c’est impossible, on passe aux développements limités.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\frac{3x \times 2x}{x \times 5x}$ : limite $\frac{6}{5}$.
+2. Avec $x = \frac{\pi}{2} + h$ : $\frac{1 - \cos h}{4h^2} \sim \frac{1}{8}$ : limite $\frac{1}{8}$.
+3. $\ln(\cos u) \sim \cos u - 1 \sim -\frac{u^2}{2}$ avec $u = \frac{1}{x}$ : limite $-\frac{1}{2}$.
+4. $x^{\sin x} = \mathrm{e}^{\sin x\ln x}$ et $\sin x\ln x \sim x\ln x \to 0$ : limite $1$.
+5. On factorise par $\mathrm{e}^{\sin x}$, d’où $\mathrm{e}^x - \mathrm{e}^{\sin x} \sim x - \sin x$ : limite $1$.
+
+===
+
+=== Découverte - Développements limités : produit, quotient, composée
+Id: 5696
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Déterminer les développements limités suivants en $0$.
+
+1. À l’ordre $3$ : $f(x) = \mathrm{e}^{-x}\sqrt{1 + 2x}$.
+2. À l’ordre $4$ : $g(x) = \dfrac{1}{\operatorname{ch} x}$.
+3. À l’ordre $4$ : $k(x) = \mathrm{e}^{\cos x}$.
+4. En déduire $k''(0)$, $k^{(3)}(0)$ et $k^{(4)}(0)$, ainsi que $g^{(4)}(0)$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un produit
+
+::: methode
+On écrit les développements des deux facteurs à l’ordre $3$, puis on ne calcule que les produits de degré au plus $3$, rangés par degré.
+:::
+
+::: etape Les deux facteurs
+- En remplaçant $x$ par $-x$ : $\mathrm{e}^{-x} = 1 - x + \frac{x^2}{2} - \frac{x^3}{6} + o\left(x^3\right)$.
+- On substitue $u = 2x$ dans
+  $$
+  \begin{aligned}
+  (1 + u)^{1/2} = 1 &+ \frac{u}{2} - \frac{u^2}{8} \\
+  &+ \frac{u^3}{16} + o\left(u^3\right)
+  \end{aligned}
+  $$
+  ce qui donne
+  $$
+  \begin{aligned}
+  \sqrt{1 + 2x} = 1 &+ x - \frac{x^2}{2} \\
+  &+ \frac{x^3}{2} + o\left(x^3\right)
+  \end{aligned}
+  $$
+  Le coefficient de $u^3$ vaut $\frac{\frac{1}{2} \times \left(-\frac{1}{2}\right) \times \left(-\frac{3}{2}\right)}{3!} = \frac{1}{16}$, et $\frac{(2x)^3}{16} = \frac{x^3}{2}$.
+:::
+
+::: etape Produit, degré par degré
+- degré $0$ : $1$ ;
+- degré $1$ : $x - x = 0$ ;
+- degré $2$ : $-\frac{x^2}{2} - x \times x + \frac{x^2}{2} = -x^2$ ;
+- degré $3$ : les quatre produits $1 \times \frac{x^3}{2}$, $(-x) \times \left(-\frac{x^2}{2}\right)$, $\frac{x^2}{2} \times x$ et $-\frac{x^3}{6} \times 1$ ont pour somme $\left(\frac{1}{2} + \frac{1}{2} + \frac{1}{2} - \frac{1}{6}\right)x^3 = \frac{4}{3}x^3$.
+:::
+
+::: resultat
+$$\mathrm{e}^{-x}\sqrt{1 + 2x} = 1 - x^2 + \frac{4}{3}x^3 + o\left(x^3\right)$$
+:::
+
+::: attention
+L’erreur classique est d’oublier des produits croisés : au degré $3$, il y en a **quatre** ($1 \times x^3$, $x \times x^2$, $x^2 \times x$, $x^3 \times 1$). Ranger les produits par degré évite les oublis.
+:::
+
+## Question 2 : Un quotient
+
+::: methode
+$\operatorname{ch} x$ tend vers $1 \ne 0$ : on écrit $\operatorname{ch} x = 1 + u$ avec $u \longrightarrow 0$, et l’on substitue $u$ dans $\frac{1}{1 + u} = 1 - u + u^2 - \dots$ Comme $u = O\left(x^2\right)$, les puissances $u^3$ et au-delà sont des $o\left(x^4\right)$ : l’ordre $2$ en $u$ suffit.
+:::
+
+::: etape Le terme $u$
+$$u = \operatorname{ch} x - 1 = \frac{x^2}{2} + \frac{x^4}{24} + o\left(x^4\right)$$
+donc $u^2 = \frac{x^4}{4} + o\left(x^4\right)$ et $u^3 = O\left(x^6\right) = o\left(x^4\right)$.
+:::
+
+::: etape Substitution
+$$
+\begin{aligned}
+\frac{1}{\operatorname{ch} x} &= 1 - u + u^2 + o\left(x^4\right) \\
+&= 1 - \frac{x^2}{2} - \frac{x^4}{24} \\
+&\quad + \frac{x^4}{4} + o\left(x^4\right)
+\end{aligned}
+$$
+et $-\frac{1}{24} + \frac{1}{4} = \frac{5}{24}$.
+:::
+
+::: resultat
+$$\frac{1}{\operatorname{ch} x} = 1 - \frac{x^2}{2} + \frac{5}{24}x^4 + o\left(x^4\right)$$
+:::
+
+::: retenir
+La fonction $g$ est paire : il était prévisible que seules des puissances paires apparaissent. Le coefficient de $x^5$ est nul, et l’on peut écrire $o\left(x^5\right)$.
+:::
+
+## Question 3 : Une composée avec un cosinus qui ne tend pas vers $0$
+
+::: methode
+Le développement $\mathrm{e}^u = 1 + u + \dots$ n’est valable que pour $u$ voisin de $0$ ; or $\cos x$ tend vers $1$. On isole cette limite : $\mathrm{e}^{\cos x} = \mathrm{e} \times \mathrm{e}^{\cos x - 1}$, et $v = \cos x - 1$ tend vers $0$.
+:::
+
+::: etape Le terme $v$
+$$
+\begin{aligned}
+v &= \cos x - 1 \\
+&= -\frac{x^2}{2} + \frac{x^4}{24} + o\left(x^4\right)
+\end{aligned}
+$$
+Comme $v = O\left(x^2\right)$, il suffit de $\mathrm{e}^v = 1 + v + \frac{v^2}{2} + o\left(v^2\right)$, avec $v^2 = \frac{x^4}{4} + o\left(x^4\right)$.
+:::
+
+::: etape Substitution
+$$
+\begin{aligned}
+\mathrm{e}^{\cos x - 1} &= 1 + v + \frac{v^2}{2} + o\left(x^4\right) \\
+&= 1 - \frac{x^2}{2} + \frac{x^4}{24} \\
+&\quad + \frac{x^4}{8} + o\left(x^4\right) \\
+&= 1 - \frac{x^2}{2} + \frac{x^4}{6} + o\left(x^4\right)
+\end{aligned}
+$$
+puis on multiplie par $\mathrm{e}$.
+:::
+
+::: resultat
+$$\mathrm{e}^{\cos x} = \mathrm{e} - \frac{\mathrm{e}}{2}x^2 + \frac{\mathrm{e}}{6}x^4 + o\left(x^4\right)$$
+:::
+
+::: attention
+Écrire $\mathrm{e}^{\cos x} = 1 + \cos x + \frac{\cos^2 x}{2} + \dots$ est faux : ce développement suppose que $\cos x$ est proche de $0$. Avant de composer, on vérifie toujours que la fonction intérieure tend vers le point où l’on connaît le développement.
+:::
+
+## Question 4 : Lire des dérivées dans un développement
+
+::: methode
+$k$ et $g$ sont de classe $\mathcal{C}^\infty$ : par la formule de Taylor-Young, leur développement en $0$ a pour coefficients $\frac{k^{(j)}(0)}{j!}$. Par unicité, ce sont les coefficients $c_j$ (coefficient de $x^j$) calculés ci-dessus : $k^{(j)}(0) = j! \times c_j$.
+:::
+
+::: etape Identification
+- $\frac{k''(0)}{2!} = -\frac{\mathrm{e}}{2}$, donc $k''(0) = -\mathrm{e}$.
+- $\frac{k^{(3)}(0)}{3!} = 0$, donc $k^{(3)}(0) = 0$.
+- $\frac{k^{(4)}(0)}{4!} = \frac{\mathrm{e}}{6}$, donc $k^{(4)}(0) = 4\,\mathrm{e}$.
+- $\frac{g^{(4)}(0)}{4!} = \frac{5}{24}$, donc $g^{(4)}(0) = 5$.
+:::
+
+::: resultat
+$k''(0) = -\mathrm{e}$, $k^{(3)}(0) = 0$, $k^{(4)}(0) = 4\,\mathrm{e}$ et $g^{(4)}(0) = 5$.
+:::
+
+::: retenir
+Calculer $k^{(4)}$ en dérivant quatre fois $\mathrm{e}^{\cos x}$ serait long et risqué. Le développement limité, obtenu par opérations, donne toutes les dérivées en $0$ d’un coup.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\mathrm{e}^{-x}\sqrt{1 + 2x} = 1 - x^2 + \frac{4}{3}x^3 + o\left(x^3\right)$.
+2. $\frac{1}{\operatorname{ch} x} = 1 - \frac{x^2}{2} + \frac{5}{24}x^4 + o\left(x^4\right)$.
+3. $\mathrm{e}^{\cos x} = \mathrm{e} - \frac{\mathrm{e}}{2}x^2 + \frac{\mathrm{e}}{6}x^4 + o\left(x^4\right)$.
+4. $k''(0) = -\mathrm{e}$, $k^{(3)}(0) = 0$, $k^{(4)}(0) = 4\,\mathrm{e}$, $g^{(4)}(0) = 5$.
+
+===
+
+=== Découverte - Étude locale de « x puissance x » : tangentes, position, extremum
+Id: 5697
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f$ la fonction définie sur $\left]0\,;+\infty\right[$ par $f(x) = x^x = \mathrm{e}^{x\ln x}$, représentée ci-dessous.
+
+[IMAGE_1]
+
+1. Déterminer la limite de $f$ en $0^+$. On prolonge $f$ par continuité en posant $f(0) = 1$. Ce prolongement est-il dérivable à droite en $0$ ? Interpréter graphiquement.
+2. Déterminer le développement limité de $f$ à l’ordre $3$ en $1$. En déduire l’équation de la tangente au point d’abscisse $1$ et la position locale de la courbe par rapport à cette tangente.
+3. Montrer que $f'$ s’annule en un seul point $a$, puis, à l’aide de la condition suffisante d’ordre $2$, que $f$ admet un minimum local en $a$. Donner sa valeur.
+4. Soit $\varphi(x) = x^x - x - (x - 1)^2$. Vérifier que $\varphi'(1) = \varphi''(1) = 0$. La fonction $\varphi$ admet-elle un extremum local en $1$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Comportement en $0$
+
+::: methode
+L’exposant $x\ln x$ tend vers $0$ (croissances comparées) : la limite de $f$ s’en déduit par continuité de l’exponentielle. Pour la dérivabilité, on étudie le taux d’accroissement $\frac{f(x) - 1}{x}$ à l’aide de l’équivalent $\mathrm{e}^u - 1 \sim u$.
+:::
+
+::: etape Limite
+En $0^+$, $x\ln x \longrightarrow 0$, donc $f(x) = \mathrm{e}^{x\ln x} \longrightarrow \mathrm{e}^0 = 1$.
+:::
+
+::: etape Taux d’accroissement
+Pour $0 \lt x \lt 1$, $u = x\ln x$ est non nul et tend vers $0$ ; par substitution, $\mathrm{e}^{u} - 1 \sim u$. Donc
+$$
+\begin{aligned}
+\frac{f(x) - f(0)}{x} &= \frac{\mathrm{e}^{x\ln x} - 1}{x} \\
+&\sim \frac{x\ln x}{x} = \ln x
+\end{aligned}
+$$
+qui tend vers $-\infty$. Le taux d’accroissement tend vers $-\infty$ : le prolongement n’est pas dérivable à droite en $0$.
+:::
+
+::: resultat
+$f(x) \longrightarrow 1$ en $0^+$ ; le prolongement n’est pas dérivable à droite en $0$ : la courbe admet au point $(0, 1)$ une **demi-tangente verticale**, dirigée vers le bas.
+:::
+
+## Question 2 : Développement en $1$, tangente et position
+
+::: methode
+On pose $x = 1 + h$ et l’on développe l’exposant $(1 + h)\ln(1 + h)$, qui tend vers $0$, puis on le substitue dans le développement de l’exponentielle. L’exposant commence par $h$ : il suffit de tout connaître à l’ordre $3$.
+:::
+
+::: etape L’exposant
+Avec $\ln(1 + h) = h - \frac{h^2}{2} + \frac{h^3}{3} + o\left(h^3\right)$ :
+$$
+\begin{aligned}
+v &= (1 + h)\ln(1 + h) \\
+&= h - \frac{h^2}{2} + \frac{h^3}{3} \\
+&\quad + h^2 - \frac{h^3}{2} + o\left(h^3\right) \\
+&= h + \frac{h^2}{2} - \frac{h^3}{6} + o\left(h^3\right)
+\end{aligned}
+$$
+:::
+
+::: etape Les puissances de $v$
+$$v^2 = h^2 + h^3 + o\left(h^3\right)$$
+$$v^3 = h^3 + o\left(h^3\right)$$
+:::
+
+::: etape Substitution dans l’exponentielle
+$$
+\begin{aligned}
+f(1 + h) &= \mathrm{e}^{v} \\
+&= 1 + v + \frac{v^2}{2} \\
+&\quad + \frac{v^3}{6} + o\left(h^3\right)
+\end{aligned}
+$$
+En regroupant degré par degré :
+- $h$ : coefficient $1$ ;
+- $h^2$ : $\frac{1}{2} + \frac{1}{2} = 1$ ;
+- $h^3$ : $-\frac{1}{6} + \frac{1}{2} + \frac{1}{6} = \frac{1}{2}$.
+:::
+
+::: resultat
+$$f(1 + h) = 1 + h + h^2 + \frac{h^3}{2} + o\left(h^3\right)$$
+La tangente au point d’abscisse $1$ a pour équation $y = 1 + (x - 1)$, c’est-à-dire $y = x$. L’écart $f(x) - x$ est équivalent à $(x - 1)^2 \gt 0$ : la courbe est localement **au-dessus** de sa tangente.
+:::
+
+## Question 3 : Le minimum
+
+::: methode
+On calcule $f'$ et $f''$, puis on applique la condition suffisante d’ordre $2$ : $f'(a) = 0$ et $f''(a) \gt 0$ donnent un minimum local strict.
+:::
+
+::: etape Point critique
+$f = \exp(u)$ avec $u(x) = x\ln x$ et $u'(x) = \ln x + 1$, donc
+$$f'(x) = (1 + \ln x)\,x^x$$
+Comme $x^x \gt 0$, $f'(x)$ s’annule si et seulement si $\ln x = -1$, c’est-à-dire $x = \frac{1}{\mathrm{e}}$ : $a = \frac{1}{\mathrm{e}}$.
+:::
+
+::: etape Dérivée seconde
+En dérivant le produit :
+$$
+\begin{aligned}
+f''(x) &= \frac{1}{x}\,x^x + (1 + \ln x)^2\,x^x \\
+&= \left((1 + \ln x)^2 + \frac{1}{x}\right)x^x
+\end{aligned}
+$$
+En $a = \frac{1}{\mathrm{e}}$ : $1 + \ln a = 0$, donc $f''(a) = \mathrm{e} \times \mathrm{e}^{-1/\mathrm{e}} \gt 0$.
+:::
+
+::: resultat
+$f$ admet en $\frac{1}{\mathrm{e}}$ un minimum local strict, de valeur $f\left(\frac{1}{\mathrm{e}}\right) = \mathrm{e}^{-1/\mathrm{e}} \approx 0{,}692$. Près de ce point, la courbe ressemble à la parabole $y = \mathrm{e}^{-1/\mathrm{e}} + \frac{\mathrm{e}^{1 - 1/\mathrm{e}}}{2}\left(x - \frac{1}{\mathrm{e}}\right)^2$.
+:::
+
+[IMAGE_2]
+
+## Question 4 : Quand l’ordre $2$ ne décide pas
+
+::: methode
+Le développement de la question 2 donne directement celui de $\varphi$ en $1$ : on y lit les dérivées (Taylor-Young) et le signe de $\varphi(x) - \varphi(1)$ près de $1$.
+:::
+
+::: etape Développement de $\varphi$
+Avec $x = 1 + h$ : $x + (x - 1)^2 = 1 + h + h^2$, donc
+$$\varphi(1 + h) = \frac{h^3}{2} + o\left(h^3\right)$$
+Par unicité et Taylor-Young ($\varphi$ est de classe $\mathcal{C}^\infty$), $\varphi(1) = 0$, $\varphi'(1) = 0$ et $\frac{\varphi''(1)}{2} = 0$, donc $\varphi''(1) = 0$.
+:::
+
+::: etape Signe
+$\varphi(1 + h) - \varphi(1) \sim \frac{h^3}{2}$ : c’est strictement positif pour $h \gt 0$ petit et strictement négatif pour $h \lt 0$ petit. Dans tout voisinage de $1$, $\varphi$ prend des valeurs plus grandes et plus petites que $\varphi(1)$.
+:::
+
+::: resultat
+$\varphi'(1) = \varphi''(1) = 0$, mais $\varphi$ n’admet **pas** d’extremum local en $1$.
+:::
+
+::: attention
+La condition nécessaire d’ordre $2$ ($\varphi'(1) = 0$ et $\varphi''(1) \ge 0$) est vérifiée, et pourtant ce n’est pas un minimum : une condition nécessaire n’est pas suffisante. Quand $f''(a) = 0$, on pousse le développement jusqu’au premier terme non nul : ici $\frac{h^3}{2}$, d’exposant impair, donc pas d’extremum.
+:::
+
+::: retenir
+Pour l’étude locale d’une fonction en un point, un seul développement limité suffit : son terme constant et son terme de degré $1$ donnent la tangente, le premier terme suivant non nul donne la position de la courbe ; s’il est de degré pair, la courbe reste d’un côté, s’il est de degré impair, elle traverse.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(x) \to 1$ ; $\frac{f(x) - 1}{x} \sim \ln x \to -\infty$ : pas dérivable à droite en $0$, demi-tangente verticale.
+2. $f(1 + h) = 1 + h + h^2 + \frac{h^3}{2} + o\left(h^3\right)$ ; tangente $y = x$ ; courbe au-dessus.
+3. $f'(x) = (1 + \ln x)x^x$ s’annule en $a = \frac{1}{\mathrm{e}}$ ; $f''(a) = \mathrm{e}^{1 - 1/\mathrm{e}} \gt 0$ : minimum local strict $\mathrm{e}^{-1/\mathrm{e}} \approx 0{,}692$.
+4. $\varphi(1 + h) = \frac{h^3}{2} + o\left(h^3\right)$ : $\varphi'(1) = \varphi''(1) = 0$, pas d’extremum en $1$.
+
+===
+
+=== Entraînement - À quel ordre développer ? Compensations, quotients, branches infinies
+Id: 5698
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans chaque question, on commencera par **prévoir l’ordre** des développements nécessaires, en factorisant par les termes prépondérants.
+
+1. Déterminer un équivalent simple de $\operatorname{sh} x + \sin x - 2x$ en $0$.
+2. Soit $f$ définie sur $\left]-\pi\,;0\right[ \cup \left]0\,;\pi\right[$ par $f(x) = \dfrac{1}{\sin x} - \dfrac{1}{x}$.
+   - a) Montrer que $f$ se prolonge par continuité en $0$.
+   - b) Montrer que ce prolongement est dérivable en $0$ et calculer $f'(0)$.
+   - c) Déterminer la tangente en $0$ et la position locale de la courbe par rapport à elle.
+3. Déterminer $\displaystyle\lim_{x \to +\infty} \left(\sqrt{x^2 + 3x} - x\,\mathrm{e}^{1/x}\right)$.
+4. Déterminer $\displaystyle\lim_{x \to 0} \left(\frac{\ln(1 + x)}{x}\right)^{1/x}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une compensation
+
+::: methode
+$\operatorname{sh} x$ et $\sin x$ commencent tous deux par $x$ : les termes en $x$ se compensent avec $-2x$. On ne sait pas d’avance à quel ordre apparaît le premier terme non nul : on développe ordre par ordre jusqu’à le trouver.
+:::
+
+::: etape Ordre $3$ : encore une compensation
+$$\operatorname{sh} x = x + \frac{x^3}{6} + o\left(x^3\right)$$
+$$\sin x = x - \frac{x^3}{6} + o\left(x^3\right)$$
+La somme vaut $2x + 0 \times x^3 + o\left(x^3\right)$ : $\operatorname{sh} x + \sin x - 2x = o\left(x^3\right)$, ce qui ne donne pas d’équivalent.
+:::
+
+::: etape Ordre $5$
+Les termes de degré $4$ sont nuls (fonctions impaires). À l’ordre $5$ :
+$$\operatorname{sh} x = x + \frac{x^3}{6} + \frac{x^5}{120} + o\left(x^5\right)$$
+$$\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} + o\left(x^5\right)$$
+donc $\operatorname{sh} x + \sin x - 2x = \frac{x^5}{60} + o\left(x^5\right)$.
+:::
+
+::: resultat
+$$\operatorname{sh} x + \sin x - 2x \underset{x \to 0}{\sim} \frac{x^5}{60}$$
+:::
+
+::: attention
+S’arrêter à l’ordre $3$ et écrire « $\operatorname{sh} x + \sin x - 2x \sim 0$ » est une double faute : un équivalent n’est jamais $0$, et une égalité « $= o\left(x^3\right)$ » signifie seulement que l’ordre choisi était insuffisant.
+:::
+
+## Question 2 : Une différence de deux inverses
+
+::: methode
+On réduit au même dénominateur : $f(x) = \frac{x - \sin x}{x\sin x}$. On factorise ensuite numérateur et dénominateur par leurs termes prépondérants, $\frac{x^3}{6}$ et $x^2$. Le quotient fait apparaître $\frac{x^3}{x^2} = x$ : pour obtenir $f$ à l’ordre $3$, il faut les deux parenthèses à l’ordre $2$, donc $x - \sin x$ à l’ordre $5$ et $x\sin x$ à l’ordre $4$.
+:::
+
+::: etape Factorisations
+$$
+\begin{aligned}
+x - \sin x &= \frac{x^3}{6} - \frac{x^5}{120} + o\left(x^5\right) \\
+&= \frac{x^3}{6}\left(1 - \frac{x^2}{20} + o\left(x^2\right)\right)
+\end{aligned}
+$$
+$$x\sin x = x^2\left(1 - \frac{x^2}{6} + o\left(x^2\right)\right)$$
+:::
+
+::: etape Quotient
+Avec $\frac{1}{1 - \frac{x^2}{6} + o\left(x^2\right)} = 1 + \frac{x^2}{6} + o\left(x^2\right)$ :
+$$
+\begin{aligned}
+f(x) &= \frac{x}{6}\left(1 - \frac{x^2}{20}\right)\left(1 + \frac{x^2}{6}\right) \\
+&\quad + o\left(x^3\right) \\
+&= \frac{x}{6}\left(1 + \frac{7x^2}{60}\right) + o\left(x^3\right) \\
+&= \frac{x}{6} + \frac{7x^3}{360} + o\left(x^3\right)
+\end{aligned}
+$$
+car $-\frac{1}{20} + \frac{1}{6} = \frac{-3 + 10}{60} = \frac{7}{60}$.
+:::
+
+::: etape a) et b) Prolongement et dérivabilité
+Le développement donne $f(x) \longrightarrow 0$ : on prolonge $f$ par continuité en posant $f(0) = 0$. Le prolongement vérifie alors $f(h) = f(0) + \frac{1}{6}h + o(h)$ : c’est un développement limité à l’ordre $1$ de terme constant $f(0)$. Par la caractérisation de la dérivabilité, $f$ est dérivable en $0$ et $f'(0) = \frac{1}{6}$.
+:::
+
+::: etape c) Tangente et position
+La tangente en $0$ a pour équation $y = \frac{x}{6}$, et l’écart est équivalent à $\frac{7x^3}{360}$, d’exposant impair : il est négatif pour $x \lt 0$ et positif pour $x \gt 0$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$f$ se prolonge par continuité en posant $f(0) = 0$ ; ce prolongement est dérivable en $0$ avec $f'(0) = \frac{1}{6}$. La tangente en $0$ est la droite $y = \frac{x}{6}$, et la courbe la **traverse** : l’origine est un point d’inflexion.
+:::
+
+::: retenir
+C’est la règle du cours pour un quotient $\frac{x^pA(x)}{x^qB(x)}$ : ici $p = 3$, $q = 2$ et l’on veut l’ordre $n = 3$, donc les parenthèses à l’ordre $n - p + q = 2$. Il a fallu développer le sinus jusqu’à l’ordre $5$ pour obtenir $f$ à l’ordre $3$.
+:::
+
+## Question 3 : Une branche infinie
+
+::: methode
+En $+\infty$, on factorise chaque terme par son terme prépondérant $x$, puis on pose $u = \frac{1}{x} \to 0^+$. Le facteur $x$ « multiplie » l’ordre : pour un résultat à $o(1)$ près, il suffit de développer les parenthèses à $o(u)$ près, c’est-à-dire à l’ordre $1$.
+:::
+
+::: etape Factorisations
+Pour $x \gt 0$, avec $u = \frac{1}{x}$ :
+$$
+\begin{aligned}
+\sqrt{x^2 + 3x} &= x\sqrt{1 + 3u} \\
+&= x\left(1 + \frac{3u}{2} + o(u)\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+x\,\mathrm{e}^{1/x} &= x\,\mathrm{e}^{u} \\
+&= x\left(1 + u + o(u)\right)
+\end{aligned}
+$$
+:::
+
+::: etape Différence
+$$
+\begin{aligned}
+&\sqrt{x^2 + 3x} - x\,\mathrm{e}^{1/x} \\
+&= x\left(\frac{3u}{2} - u + o(u)\right) \\
+&= x\left(\frac{u}{2} + o(u)\right) = \frac{1}{2} + o(1)
+\end{aligned}
+$$
+car $xu = 1$ et $x\,o(u) = o(xu) = o(1)$.
+:::
+
+::: resultat
+$$\lim_{x \to +\infty} \left(\sqrt{x^2 + 3x} - x\,\mathrm{e}^{1/x}\right) = \frac{1}{2}$$
+:::
+
+::: attention
+Les deux termes sont équivalents à $x$ : remplacer chacun par $x$ donnerait la forme « $x - x$ », sans information. La différence se joue au terme suivant, d’où le développement à l’ordre $1$ en $u$.
+:::
+
+## Question 4 : Une forme $1^\infty$
+
+::: methode
+On passe à la forme exponentielle : $\left(\frac{\ln(1 + x)}{x}\right)^{1/x} = \exp\left(\frac{1}{x}\ln\frac{\ln(1 + x)}{x}\right)$. Comme on divise par $x$, il faut $\ln\frac{\ln(1 + x)}{x}$ à l’ordre $1$, donc $\frac{\ln(1 + x)}{x}$ à l’ordre $1$, donc $\ln(1 + x)$ à l’ordre $2$.
+:::
+
+::: etape Le quotient
+$$
+\begin{aligned}
+\frac{\ln(1 + x)}{x} &= \frac{x - \frac{x^2}{2} + o\left(x^2\right)}{x} \\
+&= 1 - \frac{x}{2} + o(x)
+\end{aligned}
+$$
+:::
+
+::: etape Son logarithme
+$w = -\frac{x}{2} + o(x)$ tend vers $0$, et $\ln(1 + w) = w + o(w)$, avec $o(w) = o(x)$ car $w = O(x)$ :
+$$\ln\frac{\ln(1 + x)}{x} = -\frac{x}{2} + o(x)$$
+:::
+
+::: etape L’exposant
+$$
+\begin{aligned}
+\frac{1}{x}\ln\frac{\ln(1 + x)}{x} &= -\frac{1}{2} + o(1) \\
+&\longrightarrow -\frac{1}{2}
+\end{aligned}
+$$
+Par continuité de l’exponentielle, l’expression tend vers $\mathrm{e}^{-1/2}$.
+:::
+
+::: resultat
+$$\lim_{x \to 0} \left(\frac{\ln(1 + x)}{x}\right)^{1/x} = \frac{1}{\sqrt{\mathrm{e}}}$$
+:::
+
+::: attention
+La base tend vers $1$ et l’exposant vers $\pm\infty$ : la limite n’est pas « $1^\infty = 1$ ». Remplacer la base par son équivalent $1$ revient à élever un équivalent à une puissance qui varie, ce qui est interdit.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les termes d’ordre $1$ et $3$ se compensent : $\operatorname{sh} x + \sin x - 2x \sim \frac{x^5}{60}$.
+2. $f(x) = \frac{x}{6} + \frac{7x^3}{360} + o\left(x^3\right)$ : a) $f(0) = 0$ ; b) $f'(0) = \frac{1}{6}$ ; c) tangente $y = \frac{x}{6}$, traversée (inflexion).
+3. $x\left(\frac{3u}{2} - u + o(u)\right)$ avec $u = \frac{1}{x}$ : limite $\frac{1}{2}$.
+4. Exposant $-\frac{1}{2} + o(1)$ : limite $\mathrm{e}^{-1/2} = \frac{1}{\sqrt{\mathrm{e}}}$.
+
+===
+
+=== Entraînement - Primitiver un développement limité : Arcsin, puis la tangente à l’ordre 7
+Id: 5699
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Arcsinus.** On rappelle que $\operatorname{Arcsin}$ est dérivable sur $\left]-1\,;1\right[$, de dérivée $x \mapsto \dfrac{1}{\sqrt{1 - x^2}}$.
+   - a) Déterminer le développement limité de $x \mapsto \dfrac{1}{\sqrt{1 - x^2}}$ à l’ordre $4$ en $0$, puis celui de $\operatorname{Arcsin}$ à l’ordre $5$.
+   - b) En déduire $\displaystyle\lim_{x \to 0} \frac{\operatorname{Arcsin} x - \sin x}{x^3}$.
+2. **Tangente.** On veut le développement de $\tan$ à l’ordre $7$ en $0$, sans dérivées successives ni divisions.
+   - a) Justifier l’existence de réels $a$, $b$, $c$ tels que le développement de $\tan$ à l’ordre $8$ en $0$ s’écrive $x + ax^3 + bx^5 + cx^7 + o\left(x^8\right)$.
+   - b) En utilisant la relation $\tan' = 1 + \tan^2$, déterminer $a$, $b$ et $c$.
+3. Le programme Python ci-dessous utilise la bibliothèque `sympy`. Prévoir ce qu’il affiche, puis comparer avec les résultats obtenus.
+
+```python
+from sympy import *
+x = symbols('x')
+for f in (asin(x), tan(x)):
+    s = series(f, x, 0, 8)
+    p = s.removeO()
+    c = [p.coeff(x, k) for k in
+         (1, 3, 5, 7)]
+    print(f, c)
+```
+
+4. Déterminer un équivalent de $\tan x - \operatorname{Arcsin} x$ en $0$, puis de $\tan x - \operatorname{Arcsin} x - \dfrac{x^3}{6}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le développement d’Arcsin
+
+::: methode
+On connaît la dérivée, pas la fonction : on développe la dérivée avec $(1 + u)^\alpha$, puis on **primitive** terme à terme, sans oublier la constante $\operatorname{Arcsin} 0 = 0$.
+:::
+
+::: etape a) La dérivée
+Avec $(1 + u)^{-1/2} = 1 - \frac{u}{2} + \frac{3u^2}{8} + o\left(u^2\right)$ et $u = -x^2$, qui tend vers $0$ et vérifie $o\left(u^2\right) = o\left(x^4\right)$ :
+$$
+\begin{aligned}
+\frac{1}{\sqrt{1 - x^2}} = 1 &+ \frac{x^2}{2} + \frac{3x^4}{8} \\
+&+ o\left(x^4\right)
+\end{aligned}
+$$
+Le coefficient $\frac{3}{8}$ vient de $\frac{\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)}{2!}$.
+:::
+
+::: etape a) Primitivation
+$\operatorname{Arcsin}$ est une primitive de cette fonction sur $\left]-1\,;1\right[$, nulle en $0$ :
+$$
+\begin{aligned}
+\operatorname{Arcsin} x &= x + \frac{x^3}{2 \times 3} + \frac{3x^5}{8 \times 5} \\
+&\quad + o\left(x^5\right) \\
+&= x + \frac{x^3}{6} + \frac{3x^5}{40} + o\left(x^5\right)
+\end{aligned}
+$$
+Comme $\operatorname{Arcsin}$ est impaire, le coefficient de $x^6$ est nul : on peut écrire $o\left(x^6\right)$.
+:::
+
+::: etape b) La limite
+Avec $\sin x = x - \frac{x^3}{6} + o\left(x^3\right)$ :
+$$
+\begin{aligned}
+&\operatorname{Arcsin} x - \sin x \\
+&= \frac{x^3}{6} + \frac{x^3}{6} + o\left(x^3\right) \\
+&= \frac{x^3}{3} + o\left(x^3\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\operatorname{Arcsin} x = x + \frac{x^3}{6} + \frac{3x^5}{40} + o\left(x^6\right)$, et
+$$\lim_{x \to 0} \frac{\operatorname{Arcsin} x - \sin x}{x^3} = \frac{1}{3}$$
+:::
+
+## Question 2 : La tangente à l’ordre $7$
+
+::: methode
+L’**existence** du développement vient de la formule de Taylor-Young ; sa **forme** de la parité. La relation $\tan' = 1 + \tan^2$ fournit ensuite un second développement de $\tan$, par primitivation : l’**unicité** permet d’identifier les coefficients, de proche en proche.
+:::
+
+::: etape a) Existence et forme
+La fonction $\tan$ est de classe $\mathcal{C}^\infty$ sur $\left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$ : par la formule de Taylor-Young, elle admet un développement limité à l’ordre $8$ en $0$. Elle est impaire : ses coefficients d’indice pair sont nuls. Enfin, le coefficient de $x$ est $\tan'(0) = 1 + \tan^2 0 = 1$. D’où
+$$
+\begin{aligned}
+\tan x = x &+ ax^3 + bx^5 \\
+&+ cx^7 + o\left(x^8\right)
+\end{aligned}
+$$
+:::
+
+::: etape b) Le carré
+Par troncature, $\tan x = x + ax^3 + bx^5 + o\left(x^6\right)$. En élevant au carré et en ne gardant que les degrés au plus $7$ (les produits de $x$ par $o\left(x^6\right)$ sont des $o\left(x^7\right)$) :
+$$
+\begin{aligned}
+\tan^2 x = x^2 &+ 2ax^4 + \left(a^2 + 2b\right)x^6 \\
+&+ o\left(x^7\right)
+\end{aligned}
+$$
+:::
+
+::: etape b) Primitivation
+$\tan$ est une primitive de $1 + \tan^2$, nulle en $0$ :
+$$
+\begin{aligned}
+\tan x = x &+ \frac{x^3}{3} + \frac{2a}{5}x^5 \\
+&+ \frac{a^2 + 2b}{7}x^7 + o\left(x^8\right)
+\end{aligned}
+$$
+:::
+
+::: etape b) Identification
+Par unicité, les coefficients des deux développements coïncident :
+- $x^3$ : $a = \frac{1}{3}$ ;
+- $x^5$ : $b = \frac{2a}{5} = \frac{2}{15}$ ;
+- $x^7$ : $c = \frac{a^2 + 2b}{7}$, avec $a^2 + 2b = \frac{1}{9} + \frac{4}{15} = \frac{17}{45}$, donc $c = \frac{17}{315}$.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+\tan x = x &+ \frac{x^3}{3} + \frac{2x^5}{15} \\
+&+ \frac{17x^7}{315} + o\left(x^8\right)
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: attention
+On n’a **pas** dérivé un développement limité, ce qui serait illégitime en général. On a élevé au carré (produit) puis primitivé, deux opérations autorisées, et utilisé l’unicité. Le système obtenu est triangulaire : chaque coefficient se calcule à partir des précédents.
+:::
+
+## Question 3 : Vérification par le logiciel
+
+::: methode
+`series(f, x, 0, 8)` renvoie le développement de $f$ en $0$ avec un reste $O\left(x^8\right)$ ; `removeO()` retire ce reste, et `coeff(x, k)` extrait le coefficient de $x^k$.
+:::
+
+::: etape Affichage prévu
+Pour $\operatorname{Arcsin}$, les trois premiers coefficients impairs sont ceux de la question 1, et le logiciel donne en plus celui de $x^7$. Le programme affiche :
+
+```console
+asin(x) [1, 1/6, 3/40, 5/112]
+tan(x) [1, 1/3, 2/15, 17/315]
+```
+:::
+
+::: resultat
+Les coefficients $1$, $\frac{1}{6}$, $\frac{3}{40}$ d’$\operatorname{Arcsin}$ et $1$, $\frac{1}{3}$, $\frac{2}{15}$, $\frac{17}{315}$ de $\tan$ sont confirmés.
+:::
+
+::: retenir
+Le programme officiel autorise un logiciel pour les calculs « purement techniques ». Il confirme un résultat ; il ne remplace ni la justification de l’existence du développement, ni le choix de l’ordre.
+:::
+
+## Question 4 : Pousser jusqu’au premier terme non nul
+
+::: methode
+On soustrait les deux développements. Si le premier terme se compense, on regarde le suivant : il faut donc les deux développements jusqu’à l’ordre $5$.
+:::
+
+::: etape Différence
+$$
+\begin{aligned}
+&\tan x - \operatorname{Arcsin} x \\
+&= \left(\frac{1}{3} - \frac{1}{6}\right)x^3 \\
+&\quad + \left(\frac{2}{15} - \frac{3}{40}\right)x^5 + o\left(x^6\right)
+\end{aligned}
+$$
+avec $\frac{1}{3} - \frac{1}{6} = \frac{1}{6}$ et $\frac{2}{15} - \frac{3}{40} = \frac{16 - 9}{120} = \frac{7}{120}$.
+:::
+
+::: resultat
+$$\tan x - \operatorname{Arcsin} x \sim \frac{x^3}{6}$$
+$$\tan x - \operatorname{Arcsin} x - \frac{x^3}{6} \sim \frac{7x^5}{120}$$
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\frac{1}{\sqrt{1 - x^2}} = 1 + \frac{x^2}{2} + \frac{3x^4}{8} + o\left(x^4\right)$ ; $\operatorname{Arcsin} x = x + \frac{x^3}{6} + \frac{3x^5}{40} + o\left(x^6\right)$. b) $\frac{1}{3}$.
+2. a) Taylor-Young, imparité, $\tan'(0) = 1$. b) $a = \frac{1}{3}$, $b = \frac{2}{15}$, $c = \frac{17}{315}$.
+3. `asin(x) [1, 1/6, 3/40, 5/112]` et `tan(x) [1, 1/3, 2/15, 17/315]`.
+4. $\tan x - \operatorname{Arcsin} x \sim \frac{x^3}{6}$ ; $\tan x - \operatorname{Arcsin} x - \frac{x^3}{6} \sim \frac{7x^5}{120}$.
+
+===
+
+=== Entraînement - Branches infinies et points singuliers d’une racine cubique
+Id: 5700
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On note $t \mapsto \sqrt[3]{t}$ la fonction racine cubique, réciproque de $t \mapsto t^3$ sur $\mathbb{R}$ : elle est continue et impaire sur $\mathbb{R}$, dérivable sur $\mathbb{R}^*$, de dérivée $t \mapsto \frac{1}{3\sqrt[3]{t^2}}$, et $\sqrt[3]{st} = \sqrt[3]{s}\,\sqrt[3]{t}$. Soit $f$ définie sur $\mathbb{R}$ par
+$$f(x) = \sqrt[3]{x^3 - 3x^2 + 4}$$
+
+1. Vérifier que $x^3 - 3x^2 + 4 = (x - 2)^2(x + 1)$. En déduire le signe de $f$.
+2. Étudier les variations de $f$.
+3. Branches infinies.
+   - a) Montrer que $f(x) = x - 1 - \dfrac{1}{x} + o\left(\dfrac{1}{x}\right)$ en $+\infty$ et en $-\infty$. En déduire une asymptote $\Delta$ et la position locale de la courbe par rapport à $\Delta$ de chaque côté.
+   - b) Étudier la position de la courbe par rapport à $\Delta$ sur $\mathbb{R}$ tout entier.
+4. Points singuliers. Déterminer un équivalent de $f(x) - f(-1)$ quand $x \to -1$, puis de $f(x) - f(2)$ quand $x \to 2$. La fonction $f$ est-elle dérivable en $-1$ ? en $2$ ? Interpréter graphiquement.
+5. Tracer l’allure de la courbe.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Factorisation et signe
+
+::: methode
+On développe le produit proposé. Le signe de $f$ est celui de $x^3 - 3x^2 + 4$, car la racine cubique conserve le signe.
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+&(x - 2)^2(x + 1) \\
+&= \left(x^2 - 4x + 4\right)(x + 1) \\
+&= x^3 - 3x^2 + 4
+\end{aligned}
+$$
+:::
+
+::: resultat
+$(x - 2)^2 \ge 0$, donc $f(x)$ a le signe de $x + 1$ : $f \lt 0$ sur $\left]-\infty\,;-1\right[$, $f \ge 0$ sur $\left[-1\,;+\infty\right[$, et $f$ s’annule exactement en $-1$ et en $2$.
+:::
+
+## Question 2 : Variations
+
+::: methode
+Là où $P(x) = x^3 - 3x^2 + 4$ ne s’annule pas, $f = \sqrt[3]{\ } \circ P$ est dérivable (composée) ; en $-1$ et en $2$, la racine cubique n’est pas dérivable en $0$ : ces deux points seront étudiés à la question 4.
+:::
+
+::: etape Dérivée
+Pour $x \notin \{-1, 2\}$ :
+$$f'(x) = \frac{P'(x)}{3\sqrt[3]{P(x)^2}} = \frac{x(x - 2)}{\sqrt[3]{P(x)^2}}$$
+car $P'(x) = 3x^2 - 6x = 3x(x - 2)$. Le dénominateur est strictement positif : $f'(x)$ a le signe de $x(x - 2)$.
+:::
+
+::: etape Tableau de variations
+Comme $f$ est continue sur $\mathbb{R}$, les variations s’étendent aux points $-1$ et $2$ : en $-1$, où $f'$ n’est pas définie, $f$ reste croissante, car $f' \gt 0$ de part et d’autre. Avec $f(0) = \sqrt[3]{4} \approx 1{,}59$, on obtient le tableau ci-dessous.
+:::
+
+::: tableau
+x : -\infty, 0, 2, +\infty
+f'(x) : , +, z, -, d, +,
+f(x) : -/-\infty, +/\sqrt[3]{4}, -/0, +/+\infty
+:::
+
+::: resultat
+$f$ est croissante sur $\left]-\infty\,;0\right]$, décroissante sur $[0\,;2]$, croissante sur $\left[2\,;+\infty\right[$ : maximum local $\sqrt[3]{4}$ en $0$, minimum local $0$ en $2$.
+:::
+
+::: attention Erreur fréquente
+Oublier les points où $f$ n’est pas dérivable : en $-1$ et en $2$, la formule de $f'$ ne vaut pas ; on y étudie à part le taux d’accroissement (question 4).
+:::
+
+## Question 3 : Asymptote et position
+
+::: methode
+On factorise par le terme prépondérant $x^3$ sous la racine et l’on pose $u = \frac{1}{x}$ : $f(x) = x\sqrt[3]{1 + w}$, avec $w \to 0$. Le facteur $x$ consomme un ordre : pour obtenir $f$ à $o\left(\frac{1}{x}\right)$ près, il faut la racine à l’ordre $2$ en $u$.
+:::
+
+::: etape a) Factorisation
+Pour $x \ne 0$, avec $u = \frac{1}{x}$ et $w = -3u + 4u^3$ :
+$$
+\begin{aligned}
+f(x) &= \sqrt[3]{x^3\left(1 - 3u + 4u^3\right)} \\
+&= x\sqrt[3]{1 + w}
+\end{aligned}
+$$
+Cette écriture vaut en $+\infty$ comme en $-\infty$, car $\sqrt[3]{x^3} = x$ pour tout réel $x$.
+:::
+
+::: etape a) Développement
+Quand $|x| \to +\infty$, $u \to 0$ et $w \to 0$. On utilise $(1 + w)^{1/3} = 1 + \frac{w}{3} - \frac{w^2}{9} + o\left(w^2\right)$, avec :
+- $\frac{w}{3} = -u + \frac{4u^3}{3} = -u + o\left(u^2\right)$ ;
+- $w^2 = 9u^2 + o\left(u^2\right)$, donc $-\frac{w^2}{9} = -u^2 + o\left(u^2\right)$ ;
+- $o\left(w^2\right) = o\left(u^2\right)$, car $w = O(u)$.
+
+Ainsi $\sqrt[3]{1 + w} = 1 - u - u^2 + o\left(u^2\right)$.
+En multipliant par $x = \frac{1}{u}$ : $f(x) = x - 1 - \frac{1}{x} + o\left(\frac{1}{x}\right)$.
+:::
+
+::: etape a) Conclusion
+La droite $\Delta : y = x - 1$ est asymptote à la courbe en $+\infty$ et en $-\infty$, et $f(x) - (x - 1) \sim -\frac{1}{x}$ :
+- en $+\infty$, l’écart est négatif : la courbe est **au-dessous** de $\Delta$ ;
+- en $-\infty$, il est positif : la courbe est **au-dessus** de $\Delta$.
+:::
+
+::: etape b) Position globale
+La racine cubique est strictement croissante et $\sqrt[3]{(x - 1)^3} = x - 1$, donc
+$$
+\begin{aligned}
+&f(x) \gt x - 1 \\
+\iff\ &x^3 - 3x^2 + 4 \gt (x - 1)^3 \\
+\iff\ &4 \gt 3x - 1 \\
+\iff\ &x \lt \frac{5}{3}
+\end{aligned}
+$$
+en développant $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$.
+:::
+
+::: resultat
+$\Delta : y = x - 1$ est asymptote en $\pm\infty$. La courbe est au-dessus de $\Delta$ sur $\left]-\infty\,;\frac{5}{3}\right[$, la coupe au point $\left(\frac{5}{3}, \frac{2}{3}\right)$, puis reste au-dessous sur $\left]\frac{5}{3}\,;+\infty\right[$.
+:::
+
+::: attention Erreur fréquente
+Conclure à une position globale à partir du développement en $\pm\infty$ : il ne donne la position que **près de l’infini** ; sur $\mathbb{R}$ tout entier, on revient à l’inégalité exacte $f(x) \gt x - 1$.
+:::
+
+::: retenir
+Le développement asymptotique ne donne que la position **locale**, près de l’infini. Pour une position globale, on revient à une inégalité exacte ; ici, la croissance de la racine cubique permet d’élever au cube.
+:::
+
+## Question 4 : Points singuliers
+
+::: methode
+En $-1$ et en $2$, on pose $x = -1 + h$ ou $x = 2 + h$, on cherche un équivalent du radicande, puis on utilise $\sqrt[3]{st} = \sqrt[3]{s}\,\sqrt[3]{t}$ (puissance fixe d’équivalents). On étudie ensuite le taux d’accroissement.
+:::
+
+::: etape En $-1$
+Avec $x = -1 + h$ : $(x - 2)^2(x + 1) = (h - 3)^2 h \sim 9h$. Donc $f(-1 + h) = \sqrt[3]{(h - 3)^2}\,\sqrt[3]{h}$, et comme le premier facteur tend vers $\sqrt[3]{9}$ : $f(-1 + h) \sim \sqrt[3]{9}\,\sqrt[3]{h}$. Le taux d’accroissement vérifie
+$$
+\begin{aligned}
+\frac{f(-1 + h) - f(-1)}{h} &\sim \frac{\sqrt[3]{9}\,\sqrt[3]{h}}{h} \\
+&= \frac{\sqrt[3]{9}}{\sqrt[3]{h^2}}
+\end{aligned}
+$$
+qui tend vers $+\infty$ quand $h \to 0$, des deux côtés. $f$ n’est pas dérivable en $-1$ : la courbe a une **tangente verticale**, qu’elle traverse, car $f$ change de signe en $-1$.
+:::
+
+::: etape En $2$
+Avec $x = 2 + h$ : $(x - 2)^2(x + 1) = h^2(h + 3) \sim 3h^2$, donc $f(2 + h) \sim \sqrt[3]{3}\,\sqrt[3]{h^2}$, et
+$$\frac{f(2 + h) - f(2)}{h} \sim \frac{\sqrt[3]{3}}{\sqrt[3]{h}}$$
+qui tend vers $+\infty$ quand $h \to 0^+$ et vers $-\infty$ quand $h \to 0^-$. $f$ n’est pas dérivable en $2$ : les deux demi-tangentes sont verticales, dirigées vers le haut. C’est un **point de rebroussement**, où $f$ atteint son minimum local $0$.
+:::
+
+::: resultat
+$f(x) - f(-1) \underset{x \to -1}{\sim} \sqrt[3]{9}\,\sqrt[3]{x + 1}$ et $f(x) - f(2) \underset{x \to 2}{\sim} \sqrt[3]{3}\,\sqrt[3]{(x - 2)^2}$ : $f$ n’est dérivable ni en $-1$ (tangente verticale), ni en $2$ (point de rebroussement).
+:::
+
+## Question 5 : Allure de la courbe
+
+::: methode
+On rassemble les résultats des questions 1 à 4 : signe, variations, asymptote et position, points singuliers. On place d’abord l’asymptote et les points remarquables, puis on relie en respectant les tangentes.
+:::
+
+::: etape Synthèse
+On place l’asymptote $\Delta$, le maximum $\left(0, \sqrt[3]{4}\right)$, le point d’intersection $\left(\frac{5}{3}, \frac{2}{3}\right)$ avec $\Delta$, la tangente verticale en $(-1, 0)$ et le rebroussement en $(2, 0)$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+La courbe longe $\Delta : y = x - 1$ au-dessus en $-\infty$, traverse l’axe avec une tangente verticale en $(-1, 0)$, monte jusqu’au maximum $\left(0, \sqrt[3]{4}\right)$, coupe $\Delta$ en $\left(\frac{5}{3}, \frac{2}{3}\right)$, touche l’axe en un point de rebroussement en $(2, 0)$, puis repart sous $\Delta$ vers $+\infty$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(x)$ a le signe de $x + 1$ ; elle s’annule en $-1$ et $2$.
+2. Hors de $-1$ et $2$, $f'(x)$ a le signe de $x(x - 2)$ : $f$ croissante sur $\left]-\infty\,;0\right]$, décroissante sur $[0\,;2]$, croissante sur $\left[2\,;+\infty\right[$ ; maximum $\sqrt[3]{4}$ en $0$, minimum $0$ en $2$.
+3. a) $f(x) = x - 1 - \frac{1}{x} + o\left(\frac{1}{x}\right)$ : $\Delta : y = x - 1$, courbe au-dessous en $+\infty$, au-dessus en $-\infty$. b) Au-dessus pour $x \lt \frac{5}{3}$, au-dessous pour $x \gt \frac{5}{3}$.
+4. En $-1$ : tangente verticale ; en $2$ : point de rebroussement ; $f$ n’est dérivable en aucun des deux.
+5. Voir la figure.
+
+===
+
+=== Entraînement - Suites : classer, encadrer, développer
+Id: 5701
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. **Classer.** Pour $n \ge 2$, on considère les suites
+   $$a_n = n!,\quad b_n = 1{,}01^n,\quad c_n = n^{100}$$
+   $$d_n = n^n,\quad e_n = (\ln n)^n,\quad f_n = n^{\ln n}$$
+   Les ranger de sorte que chacune soit négligeable devant la suivante.
+2. **Encadrer.** Soit $S_n = \displaystyle\sum_{k=0}^{n} k!$.
+   - a) Montrer que $S_n \sim n!$.
+   - b) Montrer que $S_n - n! \sim (n - 1)!$, puis que $S_n = n!\left(1 + \dfrac{1}{n} + O\left(\dfrac{1}{n^2}\right)\right)$.
+3. **Développer.** Déterminer la limite de $v_n = \left(\dfrac{2^{1/n} + 3^{1/n}}{2}\right)^n$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Classer six suites
+
+::: methode
+Pour comparer deux suites strictement positives, on étudie leur quotient. Quand des exposants varient, on compare les **logarithmes** : si $\ln u_n - \ln v_n \longrightarrow -\infty$, alors $\frac{u_n}{v_n} = \mathrm{e}^{\ln u_n - \ln v_n} \longrightarrow 0$, donc $u_n = o(v_n)$. On écrit $\ln c_n = 100\ln n$, $\ln f_n = (\ln n)^2$, $\ln b_n = n\ln 1{,}01$ et $\ln e_n = n\ln\ln n$.
+:::
+
+::: etape $c_n = o(f_n)$
+$\ln c_n - \ln f_n = (100 - \ln n)\ln n$, qui tend vers $-\infty$.
+:::
+
+::: etape $f_n = o(b_n)$
+$$
+\begin{aligned}
+&\ln f_n - \ln b_n \\
+&= (\ln n)^2 - n\ln 1{,}01 \\
+&= n\left(\frac{(\ln n)^2}{n} - \ln 1{,}01\right)
+\end{aligned}
+$$
+Par croissances comparées, $\frac{(\ln n)^2}{n} \longrightarrow 0$, et $\ln 1{,}01 \gt 0$ : la parenthèse tend vers $-\ln 1{,}01 \lt 0$, et la différence vers $-\infty$.
+:::
+
+::: etape $b_n = o(e_n)$
+$\frac{b_n}{e_n} = \left(\frac{1{,}01}{\ln n}\right)^n$. Pour $n \ge 8$, $\ln n \ge \ln 8 \gt 2{,}02$, donc $0 \lt \frac{1{,}01}{\ln n} \le \frac{1}{2}$ et $0 \lt \frac{b_n}{e_n} \le \frac{1}{2^n} \longrightarrow 0$.
+:::
+
+::: etape $e_n = o(a_n)$
+On minore $n!$ en ne gardant que ses facteurs les plus grands : les entiers $k$ tels que $\frac{n}{2} \le k \le n$ sont au moins $\frac{n}{2}$, et chacun vaut au moins $\frac{n}{2}$ ; les autres facteurs valent au moins $1$. Donc $n! \ge \left(\frac{n}{2}\right)^{n/2}$, et
+$$
+\begin{aligned}
+0 \lt \frac{e_n}{a_n} &\le \frac{(\ln n)^n}{(n/2)^{n/2}} \\
+&= \left(\frac{2(\ln n)^2}{n}\right)^{n/2}
+\end{aligned}
+$$
+Comme $\frac{2(\ln n)^2}{n} \longrightarrow 0$, ce nombre est inférieur à $\frac{1}{2}$ pour $n$ assez grand, et le majorant est alors au plus $\left(\frac{1}{2}\right)^{n/2} \longrightarrow 0$.
+:::
+
+::: etape $a_n = o(d_n)$
+$\frac{n!}{n^n} = \frac{1}{n} \times \frac{2}{n} \times \dots \times \frac{n}{n} \le \frac{1}{n} \longrightarrow 0$ (cours).
+:::
+
+::: resultat
+$$n^{100} \ll n^{\ln n} \ll 1{,}01^n$$
+$$1{,}01^n \ll (\ln n)^n \ll n! \ll n^n$$
+où $u_n \ll v_n$ signifie $u_n = o(v_n)$ : $c_n = o(f_n)$, $f_n = o(b_n)$, $b_n = o(e_n)$, $e_n = o(a_n)$, $a_n = o(d_n)$.
+:::
+
+::: attention
+Les ordres de grandeur trompent pour les petites valeurs : pour $n = 100$, $1{,}01^n \approx 2{,}7$ alors que $n^{100} = 10^{200}$. La relation $o$ ne parle que du comportement **à l’infini** ; la négligeabilité de $n^{100}$ devant $1{,}01^n$ ne se voit que pour des $n$ immenses.
+:::
+
+## Question 2 : Une somme dominée par son dernier terme
+
+::: methode
+Dans $S_n$, le dernier terme $n!$ écrase tous les autres. On encadre $S_n$ entre $n!$ et $n!$ plus une majoration grossière du reste, puis on divise par $n!$.
+:::
+
+::: etape a) Encadrement
+Pour $n \ge 2$, les $n - 1$ termes $0!, 1!, \dots, (n - 2)!$ sont tous au plus $(n - 2)!$ :
+$$\sum_{k=0}^{n-2} k! \le (n - 1)(n - 2)! = (n - 1)!$$
+d’où $n! \le S_n \le n! + 2(n - 1)!$, et, en divisant par $n!$ :
+$$1 \le \frac{S_n}{n!} \le 1 + \frac{2}{n}$$
+Par encadrement, $\frac{S_n}{n!} \longrightarrow 1$.
+:::
+
+::: etape b) Le terme suivant
+Pour $n \ge 3$, on isole de même $(n - 2)!$, et l’on majore les $n - 2$ termes restants par $(n - 3)!$ :
+$$
+\begin{aligned}
+\sum_{k=0}^{n-2} k! &= (n - 2)! + \sum_{k=0}^{n-3} k! \\
+&\le (n - 2)! + (n - 2)(n - 3)! \\
+&= 2(n - 2)!
+\end{aligned}
+$$
+donc $0 \le S_n - n! - (n - 1)! \le 2(n - 2)!$. Comme $\frac{(n - 2)!}{(n - 1)!} = \frac{1}{n - 1} \longrightarrow 0$, on a $S_n - n! = (n - 1)! + O\big((n - 2)!\big)$, avec $(n - 2)! = o\big((n - 1)!\big)$ : $S_n - n! \sim (n - 1)!$.
+:::
+
+::: etape b) Développement
+En divisant par $n!$, avec $\frac{(n - 1)!}{n!} = \frac{1}{n}$ et $\frac{(n - 2)!}{n!} = \frac{1}{n(n - 1)} = O\left(\frac{1}{n^2}\right)$ :
+$$\frac{S_n}{n!} = 1 + \frac{1}{n} + O\left(\frac{1}{n^2}\right)$$
+:::
+
+::: resultat
+$S_n \sim n!$, $S_n - n! \sim (n - 1)!$ et $S_n = n!\left(1 + \frac{1}{n} + O\left(\frac{1}{n^2}\right)\right)$.
+:::
+
+## Question 3 : Une forme $1^\infty$
+
+::: methode
+L’exposant $n$ varie : on écrit $v_n = \exp\left(n\ln\frac{2^{1/n} + 3^{1/n}}{2}\right)$ et l’on développe. Comme on multiplie par $n$, il suffit d’un développement à $O\left(\frac{1}{n^2}\right)$ près à l’intérieur du logarithme.
+:::
+
+::: etape La base
+Avec $2^{1/n} = \mathrm{e}^{(\ln 2)/n}$ et $\mathrm{e}^{t} = 1 + t + O\left(t^2\right)$ :
+$$2^{1/n} = 1 + \frac{\ln 2}{n} + O\left(\frac{1}{n^2}\right)$$
+$$3^{1/n} = 1 + \frac{\ln 3}{n} + O\left(\frac{1}{n^2}\right)$$
+donc, avec $\ln 2 + \ln 3 = \ln 6$ :
+$$
+\begin{aligned}
+\frac{2^{1/n} + 3^{1/n}}{2} &= 1 + \frac{\ln 6}{2n} \\
+&\quad + O\left(\frac{1}{n^2}\right)
+\end{aligned}
+$$
+:::
+
+::: etape Le logarithme
+Avec $\ln(1 + t) = t + O\left(t^2\right)$ et $t = \frac{\ln 6}{2n} + O\left(\frac{1}{n^2}\right)$ :
+$$n\ln\frac{2^{1/n} + 3^{1/n}}{2} = \frac{\ln 6}{2} + O\left(\frac{1}{n}\right)$$
+Cette quantité tend vers $\frac{\ln 6}{2}$ ; par continuité de l’exponentielle, $v_n \longrightarrow \mathrm{e}^{(\ln 6)/2} = \sqrt{6}$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} \left(\frac{2^{1/n} + 3^{1/n}}{2}\right)^n = \sqrt{6}$$
+:::
+
+::: attention
+La base tend vers $1$, mais $v_n$ ne tend pas vers $1$ : c’est l’interdit « exposant variable » du cours. La limite $\sqrt{6} = \sqrt{2 \times 3}$ est la **moyenne géométrique** de $2$ et $3$.
+:::
+
+::: retenir
+Pour comparer des suites où l’exposant varie, on compare leurs **logarithmes** ; pour une forme $1^\infty$, on écrit $\mathrm{e}^{n\ln(\cdots)}$ et l’on développe le logarithme jusqu’au premier terme qui, multiplié par $n$, ne tend pas vers $0$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Du plus petit au plus grand : $n^{100}$, $n^{\ln n}$, $1{,}01^n$, $(\ln n)^n$, $n!$, $n^n$ (comparaison des logarithmes, puis $n! \ge (n/2)^{n/2}$ et $n! \le n^n/n$).
+2. a) $n! \le S_n \le n! + 2(n - 1)!$. b) $0 \le S_n - n! - (n - 1)! \le 2(n - 2)!$, d’où $S_n = n!\left(1 + \frac{1}{n} + O\left(\frac{1}{n^2}\right)\right)$.
+3. $n\ln\frac{2^{1/n} + 3^{1/n}}{2} \to \frac{\ln 6}{2}$ : limite $\sqrt{6}$.
+
+===
+
+=== Approfondissement - Une réciproque au microscope : la fonction t ↦ t + exp(t)
+Id: 5702
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(t) = t + \mathrm{e}^t$. La figure montre sa courbe et celle de sa réciproque $g$, étudiée dans l’exercice.
+
+[IMAGE_1]
+
+1. Montrer que $f$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$ et que sa réciproque $g$ est de classe $\mathcal{C}^\infty$ et strictement croissante. Calculer $g(1)$ et vérifier que $g(x) + \mathrm{e}^{g(x)} = x$ pour tout réel $x$.
+2. **En $1$.** Déterminer le développement limité de $g$ à l’ordre $3$ en $1$. En déduire la tangente au point d’abscisse $1$ et la position locale de la courbe de $g$ par rapport à elle.
+3. **En $+\infty$.**
+   - a) Montrer que $0 \lt g(x) \lt \ln x$ pour tout $x \gt 1$, et que $g(x) \longrightarrow +\infty$ quand $x \to +\infty$.
+   - b) Montrer que $g(x) = \ln x + o(1)$ quand $x \to +\infty$.
+   - c) Montrer que $g(x) = \ln x - \dfrac{\ln x}{x} + o\left(\dfrac{1}{x}\right)$ quand $x \to +\infty$.
+4. **En $-\infty$.**
+   - a) Montrer que la droite d’équation $y = x$ est asymptote à la courbe de $g$ en $-\infty$, et préciser la position.
+   - b) Montrer que $g(x) = x - \mathrm{e}^x + o\left(\mathrm{e}^x\right)$ quand $x \to -\infty$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La bijection et sa réciproque
+
+::: methode
+Une fonction continue strictement croissante sur un intervalle est une bijection sur l’intervalle image (théorème de la bijection). Si de plus elle est de classe $\mathcal{C}^\infty$ à dérivée jamais nulle, sa réciproque est de classe $\mathcal{C}^\infty$ (chapitre « Fonctions d’une variable réelle… »).
+:::
+
+::: etape Bijection
+$f$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$, et $f'(t) = 1 + \mathrm{e}^t \gt 0$ : $f$ est strictement croissante. Ses limites sont $-\infty$ en $-\infty$ (car $\mathrm{e}^t \to 0$) et $+\infty$ en $+\infty$. Par le théorème de la bijection, $f$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$.
+:::
+
+::: etape Réciproque
+Comme $f'$ ne s’annule pas, $g = f^{-1}$ est de classe $\mathcal{C}^\infty$, et strictement croissante comme $f$. De $f(0) = 0 + \mathrm{e}^0 = 1$, on tire $g(1) = 0$. Enfin, $f\big(g(x)\big) = x$ s’écrit $g(x) + \mathrm{e}^{g(x)} = x$.
+:::
+
+::: resultat
+$g$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$, strictement croissante, de classe $\mathcal{C}^\infty$, avec $g(1) = 0$ et $g(x) + \mathrm{e}^{g(x)} = x$.
+:::
+
+## Question 2 : Le développement en $1$
+
+::: methode
+On ne connaît pas $g$ explicitement. La formule de Taylor-Young assure l’**existence** de son développement ; on trouve les coefficients par **identification**, en substituant ce développement dans la relation $f\big(g(x)\big) = x$.
+:::
+
+::: etape Forme du développement
+Par Taylor-Young, avec $g(1) = 0$ : $g(1 + h) = ah + bh^2 + ch^3 + o\left(h^3\right)$. Notons $t = g(1 + h)$ : il tend vers $0$ et $t = O(h)$, donc $o\left(t^3\right) = o\left(h^3\right)$.
+:::
+
+::: etape Substitution dans $f$
+En $0$, $f(t) = 1 + 2t + \frac{t^2}{2} + \frac{t^3}{6} + o\left(t^3\right)$. Les puissances de $t$ jusqu’au degré $3$ sont :
+$$t^2 = a^2h^2 + 2ab\,h^3 + o\left(h^3\right)$$
+$$t^3 = a^3h^3 + o\left(h^3\right)$$
+La relation $f(t) = 1 + h$ devient
+$$
+\begin{aligned}
+&2ah + \left(2b + \frac{a^2}{2}\right)h^2 \\
+&+ \left(2c + ab + \frac{a^3}{6}\right)h^3 \\
+&+ o\left(h^3\right) = h
+\end{aligned}
+$$
+:::
+
+::: etape Identification
+Par unicité du développement limité :
+- $2a = 1$, donc $a = \frac{1}{2}$ ;
+- $2b + \frac{a^2}{2} = 0$, donc $b = -\frac{a^2}{4} = -\frac{1}{16}$ ;
+- $2c + ab + \frac{a^3}{6} = 0$, donc $2c = \frac{1}{32} - \frac{1}{48} = \frac{1}{96}$ et $c = \frac{1}{192}$.
+
+Contrôle : $a = g'(1) = \frac{1}{f'(0)} = \frac{1}{2}$, comme le donne la dérivée d’une réciproque.
+:::
+
+::: resultat
+$$g(1 + h) = \frac{h}{2} - \frac{h^2}{16} + \frac{h^3}{192} + o\left(h^3\right)$$
+La tangente au point $(1, 0)$ a pour équation $y = \frac{x - 1}{2}$ ; l’écart est équivalent à $-\frac{(x - 1)^2}{16} \lt 0$ : la courbe de $g$ est localement **au-dessous** de sa tangente.
+:::
+
+::: attention Erreur fréquente
+Dériver la relation $g(x) + \mathrm{e}^{g(x)} = x$ trois fois pour obtenir les coefficients : c’est long et risqué ; la substitution du développement dans $f(t) = 1 + h$, puis l’identification, est bien plus sûre.
+:::
+
+## Question 3 : Le comportement en $+\infty$
+
+::: methode
+On réécrit l’équation sous la forme $g(x) = \ln\big(x - g(x)\big)$ et l’on **réinjecte** : une première information grossière ($g(x)$ petit devant $x$) donne le premier terme, qui à son tour donne le suivant.
+:::
+
+::: etape a) Encadrement
+Pour $x \gt 1$, la croissance stricte de $g$ donne $g(x) \gt g(1) = 0$. Alors $\mathrm{e}^{g(x)} = x - g(x) \lt x$, donc $g(x) \lt \ln x$. Enfin, $g$ est une bijection croissante de $\mathbb{R}$ sur $\mathbb{R}$ : elle n’est pas majorée, et le théorème de la limite monotone donne $g(x) \longrightarrow +\infty$.
+:::
+
+::: etape b) Premier terme
+D’après a), $0 \lt \frac{g(x)}{x} \lt \frac{\ln x}{x}$, qui tend vers $0$ : $\frac{g(x)}{x} \longrightarrow 0$. En prenant le logarithme de $\mathrm{e}^{g(x)} = x - g(x) \gt 0$ :
+$$g(x) = \ln x + \ln\left(1 - \frac{g(x)}{x}\right)$$
+Le dernier terme tend vers $\ln 1 = 0$ : $g(x) = \ln x + o(1)$.
+:::
+
+::: etape c) On réinjecte
+Posons $\tau = \frac{g(x)}{x}$, qui tend vers $0$. D’après b), $\tau = \frac{\ln x + o(1)}{x} = \frac{\ln x}{x} + o\left(\frac{1}{x}\right)$. Avec $\ln(1 - \tau) = -\tau + O\left(\tau^2\right)$ :
+$$
+\begin{aligned}
+g(x) = \ln x &- \frac{\ln x}{x} + o\left(\frac{1}{x}\right) \\
+&+ O\left(\tau^2\right)
+\end{aligned}
+$$
+Or $\tau^2 = O\left(\frac{(\ln x)^2}{x^2}\right)$, et $\frac{(\ln x)^2}{x^2} = \frac{1}{x} \times \frac{(\ln x)^2}{x}$ avec $\frac{(\ln x)^2}{x} \longrightarrow 0$ : $O\left(\tau^2\right) = o\left(\frac{1}{x}\right)$.
+:::
+
+::: resultat
+$$g(x) \underset{x \to +\infty}{=} \ln x - \frac{\ln x}{x} + o\left(\frac{1}{x}\right)$$
+En particulier, $g(x) \sim \ln x$ et $g(x) - \ln x \longrightarrow 0$.
+:::
+
+::: attention Erreur fréquente
+Écrire $g(x) = \ln x$ en remplaçant $x - g(x)$ par $x$ : ce n’est qu’un équivalent ; le terme suivant, $-\frac{\ln x}{x}$, vient justement de $\ln\left(1 - \frac{g(x)}{x}\right)$.
+:::
+
+::: retenir
+Dans un développement asymptotique, les termes ne sont pas forcément des puissances : ici $\ln x$, puis $\frac{\ln x}{x}$, chacun négligeable devant le précédent, et un reste $o\left(\frac{1}{x}\right)$, négligeable devant le dernier terme écrit.
+:::
+
+## Question 4 : Le comportement en $-\infty$
+
+::: methode
+En $-\infty$, $g(x) \to -\infty$, donc $\mathrm{e}^{g(x)} \to 0$ : dans $g(x) = x - \mathrm{e}^{g(x)}$, le terme exponentiel est un petit correctif, que l’on précise en réinjectant.
+:::
+
+::: etape a) Asymptote
+$g$ est croissante et non minorée (bijection sur $\mathbb{R}$), donc $g(x) \longrightarrow -\infty$ en $-\infty$, puis $\mathrm{e}^{g(x)} \longrightarrow 0$. Ainsi $g(x) - x = -\mathrm{e}^{g(x)} \longrightarrow 0$, et cet écart est strictement négatif.
+:::
+
+::: etape b) On réinjecte
+$$\mathrm{e}^{g(x)} = \mathrm{e}^{x - \mathrm{e}^{g(x)}} = \mathrm{e}^x \times \mathrm{e}^{-\mathrm{e}^{g(x)}}$$
+Le second facteur tend vers $\mathrm{e}^0 = 1$ : $\mathrm{e}^{g(x)} \sim \mathrm{e}^x$, c’est-à-dire $\mathrm{e}^{g(x)} = \mathrm{e}^x + o\left(\mathrm{e}^x\right)$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+La droite $y = x$ est asymptote à la courbe de $g$ en $-\infty$, et la courbe est au-dessous. Plus précisément :
+$$g(x) \underset{x \to -\infty}{=} x - \mathrm{e}^x + o\left(\mathrm{e}^x\right)$$
+:::
+
+::: retenir
+Par symétrie par rapport à la droite $y = x$, la courbe de $f$ a la même asymptote en $-\infty$, mais au-dessus, puisque $f(t) - t = \mathrm{e}^t \gt 0$. La figure du corrigé réunit les trois études : la tangente en $(1, 0)$, la comparaison avec $\ln x$ en $+\infty$ et l’asymptote en $-\infty$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f' = 1 + \mathrm{e}^t \gt 0$, limites $\pm\infty$ : bijection ; $g$ de classe $\mathcal{C}^\infty$, $g(1) = 0$.
+2. $g(1 + h) = \frac{h}{2} - \frac{h^2}{16} + \frac{h^3}{192} + o\left(h^3\right)$ ; tangente $y = \frac{x - 1}{2}$ ; courbe au-dessous.
+3. a) $\mathrm{e}^{g(x)} = x - g(x) \lt x$. b) $g(x) = \ln x + \ln\left(1 - \frac{g(x)}{x}\right)$, d’où $g(x) = \ln x + o(1)$. c) $g(x) = \ln x - \frac{\ln x}{x} + o\left(\frac{1}{x}\right)$.
+4. a) $g(x) - x = -\mathrm{e}^{g(x)} \to 0^-$ : asymptote $y = x$, courbe au-dessous. b) $g(x) = x - \mathrm{e}^x + o\left(\mathrm{e}^x\right)$.
+
+===
+
+=== Approfondissement - Itérer le sinus : une convergence lente et son équivalent
+Id: 5703
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $(u_n)$ la suite définie par $u_0 = 1$ et $u_{n+1} = \sin u_n$ pour tout $n \in \mathbb{N}$. La figure représente ses premiers termes.
+
+[IMAGE_1]
+
+1. Montrer que $u_n \in \left]0\,;1\right]$ pour tout $n$, que $(u_n)$ est strictement décroissante, et qu’elle converge vers $0$.
+2. Déterminer la limite de $\frac{u_{n+1}}{u_n}$. Le théorème du cours sur la vitesse de convergence permet-il de conclure à une convergence géométrique ?
+3. Montrer que $\dfrac{1}{\sin^2 x} - \dfrac{1}{x^2} \xrightarrow[x \to 0]{} \dfrac{1}{3}$, et en déduire la limite de $\dfrac{1}{u_{n+1}^2} - \dfrac{1}{u_n^2}$.
+4. **Un lemme.** Soit $(a_n)$ une suite réelle telle que $a_{n+1} - a_n \longrightarrow \ell$, avec $\ell$ réel. Montrer que $\dfrac{a_n}{n} \longrightarrow \ell$.
+5. En déduire que $u_n \sim \sqrt{\dfrac{3}{n}}$.
+6. Le programme ci-dessous affiche $n\,u_n^2$ pour trois valeurs de $n$. Commenter, puis estimer le nombre d’itérations nécessaires pour obtenir $u_n \le 10^{-3}$.
+
+```python
+from math import sin
+u = 1.0
+for n in range(1, 10**6 + 1):
+    u = sin(u)
+    if n in (10, 10**3, 10**6):
+        print(n, n * u * u)
+```
+
+```console
+10 2.143300158185468
+1000 2.980392538311886
+1000000 2.999967841041126
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Convergence vers $0$
+
+::: methode
+On montre que l’intervalle $\left]0\,;1\right]$ est stable par $\sin$ et que $\sin x \lt x$ sur cet intervalle : la suite est alors décroissante et minorée, donc convergente, et sa limite est un point fixe.
+:::
+
+::: etape Intervalle stable et monotonie
+Pour $x \in \left]0\,;1\right]$, on a $0 \lt \sin x \lt x \le 1$ (car $1 \lt \frac{\pi}{2}$, et $|\sin x| \lt |x|$ pour $x \ne 0$). Par récurrence, $u_n \in \left]0\,;1\right]$ pour tout $n$, et $u_{n+1} = \sin u_n \lt u_n$ : la suite est strictement décroissante.
+:::
+
+::: etape Limite
+Décroissante et minorée par $0$, $(u_n)$ converge vers un réel $\ell \in [0\,;1]$. Par continuité du sinus, $\sin\ell = \ell$, ce qui impose $\ell = 0$, puisque $\sin x \lt x$ pour $x \gt 0$.
+:::
+
+::: resultat
+$(u_n)$ est strictement décroissante, à valeurs dans $\left]0\,;1\right]$, et converge vers $0$.
+:::
+
+## Question 2 : Pas de convergence géométrique
+
+::: methode
+On calcule la limite du rapport $\frac{u_{n+1}}{u_n}$, puis on la compare au théorème du cours : une convergence géométrique demanderait une limite $|f'(\ell)| \lt 1$.
+:::
+
+::: etape Rapport de deux termes
+Comme $u_n \to 0$ avec $u_n \ne 0$, et $\frac{\sin x}{x} \to 1$ en $0$ : $\frac{u_{n+1}}{u_n} = \frac{\sin u_n}{u_n} \longrightarrow 1$.
+:::
+
+::: resultat
+$\frac{u_{n+1}}{u_n} \longrightarrow 1 = \sin'(0)$. Le cours donne $e_{n+1} \sim f'(\ell)\,e_n$ avec $f'(\ell) = 1$ : l’erreur n’est **pas** divisée par un facteur fixe à chaque itération, la convergence n’est pas géométrique. Il faut une autre méthode pour mesurer sa vitesse.
+:::
+
+::: attention Erreur fréquente
+Conclure à une convergence géométrique parce que $\frac{u_{n+1}}{u_n} \lt 1$ pour tout $n$ : il faut un rapport qui reste **inférieur à une constante $k \lt 1$** ; ici, il tend vers $1$.
+:::
+
+## Question 3 : La quantité clé
+
+::: methode
+On cherche une transformation de $u_n$ dont les accroissements ont une limite non nulle : l’idée est d’inverser et d’élever au carré. Pour $\frac{1}{\sin^2 x}$, on factorise par $x^2$ : comme $\frac{1}{x^2}$ « consomme » deux ordres, il faut la parenthèse à l’ordre $2$, donc $\sin x$ à l’ordre $3$.
+:::
+
+::: etape Développement
+$$\sin x = x\left(1 - \frac{x^2}{6} + o\left(x^2\right)\right)$$
+$$\sin^2 x = x^2\left(1 - \frac{x^2}{3} + o\left(x^2\right)\right)$$
+puis, avec $\frac{1}{1 - w} = 1 + w + o(w)$ :
+$$
+\begin{aligned}
+\frac{1}{\sin^2 x} &= \frac{1}{x^2}\left(1 + \frac{x^2}{3} + o\left(x^2\right)\right) \\
+&= \frac{1}{x^2} + \frac{1}{3} + o(1)
+\end{aligned}
+$$
+:::
+
+::: etape Application à la suite
+Comme $u_n \to 0$ avec $u_n \ne 0$, on peut substituer $x = u_n$ :
+$$
+\begin{aligned}
+\frac{1}{u_{n+1}^2} - \frac{1}{u_n^2} &= \frac{1}{\sin^2 u_n} - \frac{1}{u_n^2} \\
+&\longrightarrow \frac{1}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\frac{1}{\sin^2 x} - \frac{1}{x^2} \longrightarrow \frac{1}{3}$, donc $\frac{1}{u_{n+1}^2} - \frac{1}{u_n^2} \longrightarrow \frac{1}{3}$.
+:::
+
+## Question 4 : Le lemme de Cesàro
+
+::: methode
+Si les accroissements $a_{k+1} - a_k$ valent presque $\ell$ à partir d’un rang $N$, la somme de $n - N$ d’entre eux vaut presque $(n - N)\ell$. On sépare la somme en un début, fixé, et une fin, contrôlée par $\varepsilon$.
+:::
+
+::: etape Choix de $N$
+Soit $\varepsilon \gt 0$. Il existe $N$ tel que $|a_{k+1} - a_k - \ell| \le \varepsilon$ pour tout $k \ge N$. Pour $n \gt N$, en sommant de $k = N$ à $n - 1$ (somme télescopique) :
+$$\left|a_n - a_N - (n - N)\ell\right| \le (n - N)\,\varepsilon$$
+:::
+
+::: etape Division par $n$
+On écrit
+$$
+\begin{aligned}
+a_n - n\ell &= \big(a_n - a_N - (n - N)\ell\big) \\
+&\quad + \big(a_N - N\ell\big)
+\end{aligned}
+$$
+puis, par l’inégalité triangulaire :
+$$
+\begin{aligned}
+\left|\frac{a_n}{n} - \ell\right| &\le \frac{n - N}{n}\,\varepsilon + \frac{|a_N - N\ell|}{n} \\
+&\le \varepsilon + \frac{|a_N - N\ell|}{n}
+\end{aligned}
+$$
+Le dernier terme tend vers $0$ ($N$ est fixé) : il est au plus $\varepsilon$ à partir d’un rang $N'$. Pour $n \ge \max(N + 1, N')$, $\left|\frac{a_n}{n} - \ell\right| \le 2\varepsilon$.
+:::
+
+::: resultat
+Si $a_{n+1} - a_n \longrightarrow \ell$, alors $\frac{a_n}{n} \longrightarrow \ell$.
+:::
+
+## Question 5 : L’équivalent
+
+::: methode
+On applique le lemme de la question 4 à la suite $a_n = \frac{1}{u_n^2}$, dont les accroissements tendent vers $\frac{1}{3}$ d’après la question 3, puis on revient à $u_n$ par une puissance fixe.
+:::
+
+::: etape Application du lemme
+Avec $a_n = \frac{1}{u_n^2}$ et $\ell = \frac{1}{3}$ (question 3) : $\frac{1}{n\,u_n^2} \longrightarrow \frac{1}{3}$, donc $n\,u_n^2 \longrightarrow 3$, c’est-à-dire $u_n^2 \sim \frac{3}{n}$.
+:::
+
+::: etape Racine carrée
+Les termes sont strictement positifs : on peut élever les équivalents à la puissance fixe $\frac{1}{2}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$u_n \sim \sqrt{\frac{3}{n}}$$
+:::
+
+::: attention Erreur fréquente
+Passer de $\frac{1}{u_n^2} \sim \frac{n}{3}$ à $u_n$ sans précaution : la puissance $-\frac{1}{2}$ est **fixe**, et les termes sont strictement positifs ; c’est ce qui autorise l’opération sur les équivalents.
+:::
+
+::: retenir
+Méthode générale pour $u_{n+1} = f(u_n) \to 0$ avec $f(x) = x - cx^{p+1} + o\left(x^{p+1}\right)$ et $c \gt 0$ : on cherche l’exposant $\alpha$ tel que $u_{n+1}^{-\alpha} - u_n^{-\alpha}$ ait une limite finie non nulle (ici $\alpha = 2 = p$), puis on applique le lemme de Cesàro.
+:::
+
+## Question 6 : Une convergence très lente
+
+::: methode
+On compare les valeurs affichées à la limite $3$ de $n\,u_n^2$, puis on utilise l’équivalent $u_n \approx \sqrt{\frac{3}{n}}$ pour estimer le rang cherché.
+:::
+
+::: etape Lecture des résultats
+Les valeurs $2{,}14$, $2{,}98$ puis $2{,}999\,97$ s’approchent de $3$, conformément à $n\,u_n^2 \longrightarrow 3$, mais lentement : il faut aller jusqu’à $n = 1000$ pour être à $0{,}02$ près.
+:::
+
+::: etape Nombre d’itérations
+D’après l’équivalent, $u_n \approx \sqrt{\frac{3}{n}}$. La condition $\sqrt{\frac{3}{n}} \le 10^{-3}$ équivaut à $n \ge 3 \times 10^6$.
+:::
+
+::: resultat
+Il faut environ $3$ millions d’itérations pour que $u_n \le 10^{-3}$ : chaque décimale supplémentaire demande de multiplier le nombre d’itérations par $100$. C’est une convergence **lente**, typique d’un point fixe où $|f'(\ell)| = 1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $0 \lt \sin x \lt x \le 1$ sur $\left]0\,;1\right]$ : suite décroissante minorée, limite $\ell$ avec $\sin\ell = \ell$, donc $\ell = 0$.
+2. $\frac{u_{n+1}}{u_n} \to 1$ : pas de convergence géométrique.
+3. $\frac{1}{\sin^2 x} = \frac{1}{x^2} + \frac{1}{3} + o(1)$ ; donc $\frac{1}{u_{n+1}^2} - \frac{1}{u_n^2} \to \frac{1}{3}$.
+4. Somme télescopique, puis $\left|\frac{a_n}{n} - \ell\right| \le \varepsilon + \frac{|a_N - N\ell|}{n}$.
+5. $n\,u_n^2 \to 3$, d’où $u_n \sim \sqrt{\frac{3}{n}}$.
+6. $n\,u_n^2$ tend lentement vers $3$ ; $u_n \le 10^{-3}$ demande environ $3 \times 10^6$ itérations.
+
+===
+
+=== Type concours - Une suite d’intégrales et l’accélération d’une série alternée
+Id: 5704
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $n \in \mathbb{N}$, on pose $I_n = \displaystyle\int_0^1 \frac{x^n}{1 + x}\,\mathrm{d}x$. La figure représente la fonction intégrée pour quelques valeurs de $n$.
+
+[IMAGE_1]
+
+**Partie A : développement asymptotique de $I_n$**
+1. Calculer $I_0$. Montrer que $(I_n)$ est positive, décroissante, et que $I_n \le \frac{1}{n + 1}$.
+2. Calculer $I_n + I_{n+1}$. En déduire que $\frac{1}{2(n + 1)} \le I_n \le \frac{1}{2n}$ pour $n \ge 1$, puis un équivalent de $I_n$.
+3. **Deuxième terme.**
+   - a) Montrer que $I_n - \dfrac{1}{2(n + 1)} = \displaystyle\int_0^1 \frac{x^n(1 - x)}{2(1 + x)}\,\mathrm{d}x$.
+   - b) Vérifier que $\dfrac{1 - x}{2(1 + x)} = \dfrac{1 - x}{4} + \dfrac{(1 - x)^2}{4(1 + x)}$. On pose $R_n = I_n - \frac{1}{2(n + 1)} - \frac{1}{4(n + 1)(n + 2)}$ ; montrer que $0 \le R_n \le \dfrac{1}{2n^3}$ pour $n \ge 1$.
+   - c) En déduire que $I_n = \dfrac{1}{2n} - \dfrac{1}{4n^2} + O\left(\dfrac{1}{n^3}\right)$.
+
+**Partie B : vitesse de convergence d’une série alternée**
+
+Pour $n \ge 1$, on pose $S_n = \displaystyle\sum_{k=1}^{n} \frac{(-1)^{k-1}}{k} = 1 - \frac{1}{2} + \frac{1}{3} - \dots$
+
+4. En intégrant sur $[0\,;1]$ l’égalité $\displaystyle\sum_{k=0}^{n-1} (-x)^k = \frac{1 - (-x)^n}{1 + x}$, montrer que $S_n = \ln 2 + (-1)^{n-1}I_n$. En déduire la limite de $(S_n)$ et un équivalent de $|S_n - \ln 2|$. Combien de termes faut-il environ pour approcher $\ln 2$ à $10^{-6}$ près ?
+5. **Accélération.** On pose $T_n = \dfrac{S_n + S_{n+1}}{2}$. Montrer que $|T_n - \ln 2| = \dfrac{I_n - I_{n+1}}{2}$, puis que $|T_n - \ln 2| \sim \dfrac{1}{4n^2}$. Combien de termes suffisent maintenant pour la même précision ?
+6. Le programme ci-dessous calcule $S_{1000}$ et $T_{1000}$. Interpréter les deux valeurs affichées.
+
+```python
+from math import log
+s, n = 0.0, 1000
+for k in range(1, n + 2):
+    s += (-1) ** (k - 1) / k
+    if k == n:
+        sn = s
+t = (sn + s) / 2
+print(abs(sn - log(2)))
+print(abs(t - log(2)))
+```
+
+```console
+0.0004997500001230337
+2.495006224956242e-07
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Partie A : développement asymptotique de $I_n$
+
+## Question 1 : Premières propriétés
+
+::: methode
+Positivité et croissance de l’intégrale : on compare les fonctions intégrées sur $[0\,;1]$, où $0 \le x^{n+1} \le x^n$ et $\frac{1}{1 + x} \le 1$.
+:::
+
+::: etape Calculs et comparaisons
+$I_0 = \big[\ln(1 + x)\big]_0^1 = \ln 2$. Pour $x \in [0\,;1]$ :
+$$0 \le \frac{x^{n+1}}{1 + x} \le \frac{x^n}{1 + x} \le x^n$$
+En intégrant : $0 \le I_{n+1} \le I_n \le \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}$.
+:::
+
+::: resultat
+$I_0 = \ln 2$ ; $(I_n)$ est positive, décroissante, et $0 \le I_n \le \frac{1}{n + 1}$, donc $I_n \longrightarrow 0$.
+:::
+
+## Question 2 : Une relation de récurrence et un équivalent
+
+::: methode
+La somme $I_n + I_{n+1}$ simplifie le dénominateur. Combinée à la décroissance, elle **encadre** $I_n$ entre deux quantités équivalentes.
+:::
+
+::: etape La relation
+$$
+\begin{aligned}
+I_n + I_{n+1} &= \int_0^1 \frac{x^n(1 + x)}{1 + x}\,\mathrm{d}x \\
+&= \int_0^1 x^n\,\mathrm{d}x = \frac{1}{n + 1}
+\end{aligned}
+$$
+:::
+
+::: etape L’encadrement
+Comme $I_{n+1} \le I_n$ : $\frac{1}{n + 1} = I_n + I_{n+1} \le 2I_n$. Pour $n \ge 1$, comme $I_n \le I_{n-1}$ : $2I_n \le I_{n-1} + I_n = \frac{1}{n}$. Donc
+$$\frac{1}{2(n + 1)} \le I_n \le \frac{1}{2n}$$
+Les deux bornes sont équivalentes à $\frac{1}{2n}$ : par encadrement, $I_n \sim \frac{1}{2n}$.
+:::
+
+::: resultat
+$I_n + I_{n+1} = \frac{1}{n + 1}$ et $I_n \sim \frac{1}{2n}$.
+:::
+
+::: remarque Lecture de la figure
+La masse de $\frac{x^n}{1 + x}$ se concentre près de $x = 1$, où $\frac{1}{1 + x}$ vaut $\frac{1}{2}$ : il est naturel que $I_n$ ressemble à $\int_0^1 \frac{x^n}{2}\,\mathrm{d}x = \frac{1}{2(n + 1)}$.
+:::
+
+## Question 3 : Le deuxième terme
+
+::: methode
+On soustrait le terme principal $\frac{1}{2(n + 1)}$ : il reste l’intégrale de $x^n$ multiplié par l’écart $\frac{1}{1 + x} - \frac{1}{2}$, qui est nul en $1$. On sépare cet écart en une partie simple, qu’on intègre exactement, et un reste plus petit, qu’on majore.
+:::
+
+::: etape a) Écart au terme principal
+$\frac{1}{1 + x} - \frac{1}{2} = \frac{2 - (1 + x)}{2(1 + x)} = \frac{1 - x}{2(1 + x)}$, et $\int_0^1 \frac{x^n}{2}\,\mathrm{d}x = \frac{1}{2(n + 1)}$. Par linéarité :
+$$I_n - \frac{1}{2(n + 1)} = \int_0^1 \frac{x^n(1 - x)}{2(1 + x)}\,\mathrm{d}x$$
+:::
+
+::: etape b) Séparation
+En réduisant au même dénominateur :
+$$
+\begin{aligned}
+&\frac{1 - x}{2(1 + x)} - \frac{1 - x}{4} \\
+&= \frac{(1 - x)\big(2 - (1 + x)\big)}{4(1 + x)} \\
+&= \frac{(1 - x)^2}{4(1 + x)}
+\end{aligned}
+$$
+En multipliant par $x^n$ et en intégrant, a) devient :
+$$
+\begin{aligned}
+&I_n - \frac{1}{2(n + 1)} \\
+&= \frac{1}{4}\int_0^1 x^n(1 - x)\,\mathrm{d}x \\
+&\quad + \int_0^1 \frac{x^n(1 - x)^2}{4(1 + x)}\,\mathrm{d}x
+\end{aligned}
+$$
+:::
+
+::: etape b) Les deux intégrales
+- La partie simple :
+  $$
+  \begin{aligned}
+  &\int_0^1 x^n(1 - x)\,\mathrm{d}x \\
+  &= \frac{1}{n + 1} - \frac{1}{n + 2} \\
+  &= \frac{1}{(n + 1)(n + 2)}
+  \end{aligned}
+  $$
+  Son quart est le terme $\frac{1}{4(n + 1)(n + 2)}$ : il reste $R_n = \displaystyle\int_0^1 \frac{x^n(1 - x)^2}{4(1 + x)}\,\mathrm{d}x$.
+- Le reste : sur $[0\,;1]$, $0 \le \frac{(1 - x)^2}{4(1 + x)} \le \frac{(1 - x)^2}{4}$, et, en développant $(1 - x)^2 = 1 - 2x + x^2$ :
+  $$
+  \begin{aligned}
+  &\int_0^1 x^n(1 - x)^2\,\mathrm{d}x \\
+  &= \frac{2}{(n + 1)(n + 2)(n + 3)} \\
+  &\le \frac{2}{n^3}
+  \end{aligned}
+  $$
+
+Donc $0 \le R_n \le \frac{1}{4} \times \frac{2}{n^3}$, c’est-à-dire $0 \le R_n \le \frac{1}{2n^3}$.
+:::
+
+::: etape c) Développement
+D’une part, $\frac{1}{n + 1} = \frac{1}{n} \times \frac{1}{1 + \frac{1}{n}}$, donc $\frac{1}{n + 1} = \frac{1}{n} - \frac{1}{n^2} + O\left(\frac{1}{n^3}\right)$. D’autre part, $\frac{1}{(n + 1)(n + 2)} = \frac{1}{n^2} + O\left(\frac{1}{n^3}\right)$, et $R_n = O\left(\frac{1}{n^3}\right)$. D’où :
+$$
+\begin{aligned}
+I_n &= \frac{1}{2(n + 1)} + \frac{1}{4(n + 1)(n + 2)} \\
+&\quad + R_n \\
+&= \frac{1}{2n} - \frac{1}{2n^2} + \frac{1}{4n^2} \\
+&\quad + O\left(\frac{1}{n^3}\right) \\
+&= \frac{1}{2n} - \frac{1}{4n^2} + O\left(\frac{1}{n^3}\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$I_n = \frac{1}{2n} - \frac{1}{4n^2} + O\left(\frac{1}{n^3}\right)$$
+:::
+
+## Partie B : vitesse de convergence d’une série alternée
+
+## Question 4 : La somme $S_n$ et sa vitesse
+
+::: methode
+L’égalité proposée est la somme d’une suite géométrique de raison $-x$. En l’intégrant terme à terme sur $[0\,;1]$, on fait apparaître $S_n$ à gauche et $\ln 2$ et $I_n$ à droite.
+:::
+
+::: etape Intégration
+$\int_0^1 (-x)^k\,\mathrm{d}x = \frac{(-1)^k}{k + 1}$, donc, en posant $j = k + 1$, le membre de gauche s’intègre en $\sum\limits_{j=1}^{n} \frac{(-1)^{j-1}}{j} = S_n$. À droite :
+$$
+\begin{aligned}
+&\int_0^1 \frac{1 - (-x)^n}{1 + x}\,\mathrm{d}x \\
+&= \int_0^1 \frac{\mathrm{d}x}{1 + x} - (-1)^n I_n \\
+&= \ln 2 - (-1)^n I_n
+\end{aligned}
+$$
+D’où $S_n = \ln 2 + (-1)^{n-1}I_n$.
+:::
+
+::: etape Vitesse
+$|S_n - \ln 2| = I_n \longrightarrow 0$ et $I_n \sim \frac{1}{2n}$. Pour $|S_n - \ln 2| \le 10^{-6}$, il faut $I_n \le 10^{-6}$ ; comme $I_n \ge \frac{1}{2(n + 1)}$, cela impose $n + 1 \ge 5 \times 10^5$, et $I_n \le \frac{1}{2n}$ montre que $n = 5 \times 10^5$ suffit.
+:::
+
+::: resultat
+$S_n \longrightarrow \ln 2$ et $|S_n - \ln 2| \sim \frac{1}{2n}$ : il faut environ $500\,000$ termes pour une précision de $10^{-6}$. La convergence est **lente**.
+:::
+
+## Question 5 : L’accélération
+
+::: methode
+Les sommes $S_n$ sont alternativement au-dessus et au-dessous de $\ln 2$ : leurs erreurs, de signes opposés et de tailles voisines, se compensent presque dans la moyenne $T_n$. Le développement à deux termes de $I_n$ mesure ce qui reste.
+:::
+
+::: etape L’erreur de $T_n$
+D’après la question 4 :
+$$
+\begin{aligned}
+&T_n - \ln 2 \\
+&= \frac{(-1)^{n-1}I_n + (-1)^n I_{n+1}}{2} \\
+&= (-1)^{n-1}\,\frac{I_n - I_{n+1}}{2}
+\end{aligned}
+$$
+et $I_n - I_{n+1} \ge 0$ par décroissance, donc $|T_n - \ln 2| = \frac{I_n - I_{n+1}}{2}$.
+:::
+
+::: etape Développement
+Avec $I_{n+1} = \frac{1}{n + 1} - I_n$ : $I_n - I_{n+1} = 2I_n - \frac{1}{n + 1}$. D’après la question 3 et le développement de $\frac{1}{n + 1}$ :
+$$
+\begin{aligned}
+I_n - I_{n+1} &= 2I_n - \frac{1}{n + 1} \\
+&= \left(\frac{1}{n} - \frac{1}{2n^2}\right) \\
+&\quad - \left(\frac{1}{n} - \frac{1}{n^2}\right) \\
+&\quad + O\left(\frac{1}{n^3}\right) \\
+&= \frac{1}{2n^2} + O\left(\frac{1}{n^3}\right)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$|T_n - \ln 2| \sim \frac{1}{4n^2}$ : pour une précision de $10^{-6}$, il suffit d’environ $n = 500$ termes, au lieu de $500\,000$.
+:::
+
+::: attention
+Le premier terme $\frac{1}{2n}$ de $I_n$ ne suffisait pas : il donne seulement $I_n - I_{n+1} = o\left(\frac{1}{n}\right)$. C’est le **deuxième** terme du développement qui fournit l’équivalent de l’erreur de $T_n$.
+:::
+
+## Question 6 : Vérification numérique
+
+::: methode
+On compare chaque erreur affichée à l’équivalent obtenu : $\frac{1}{2n}$ (affiné par $-\frac{1}{4n^2}$) pour $S_n$, et $\frac{1}{4n^2}$ pour $T_n$.
+:::
+
+::: etape Lecture
+Pour $n = 1000$ :
+- $|S_{1000} - \ln 2| \approx 4{,}997\,5 \times 10^{-4}$, à comparer à $\frac{1}{2n} - \frac{1}{4n^2}$, qui vaut $5 \times 10^{-4} - 2{,}5 \times 10^{-7}$, soit $4{,}997\,5 \times 10^{-4}$ ;
+- $|T_{1000} - \ln 2| \approx 2{,}495 \times 10^{-7}$, à comparer à $\frac{1}{4n^2} = 2{,}5 \times 10^{-7}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les deux valeurs confirment les développements : la moyenne $T_{1000}$ est environ $2\,000$ fois plus précise que $S_{1000}$, pour un seul terme calculé en plus.
+:::
+
+::: retenir
+Connaître le **deuxième** terme d’un développement asymptotique permet d’accélérer une convergence : ici, la moyenne $T_n$ annule le terme en $\frac{1}{n}$ de l’erreur, et il ne reste qu’un terme en $\frac{1}{n^2}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $I_0 = \ln 2$ ; $0 \le I_{n+1} \le I_n \le \frac{1}{n + 1}$.
+2. $I_n + I_{n+1} = \frac{1}{n + 1}$ ; $\frac{1}{2(n + 1)} \le I_n \le \frac{1}{2n}$ ; $I_n \sim \frac{1}{2n}$.
+3. a) $\frac{1}{1 + x} - \frac{1}{2} = \frac{1 - x}{2(1 + x)}$. b) $\int_0^1 x^n(1 - x)\,\mathrm{d}x = \frac{1}{(n + 1)(n + 2)}$ et $0 \le R_n \le \frac{1}{2n^3}$. c) $I_n = \frac{1}{2n} - \frac{1}{4n^2} + O\left(\frac{1}{n^3}\right)$.
+4. $S_n = \ln 2 + (-1)^{n-1}I_n$ ; $|S_n - \ln 2| \sim \frac{1}{2n}$ ; environ $500\,000$ termes.
+5. $|T_n - \ln 2| = \frac{I_n - I_{n+1}}{2} \sim \frac{1}{4n^2}$ ; environ $500$ termes.
+6. Erreurs $\approx 5 \times 10^{-4}$ pour $S_{1000}$ et $\approx 2{,}5 \times 10^{-7}$ pour $T_{1000}$, conformes aux équivalents.
+
+===
+
+=== Type concours - La formule de Stirling
+Id: 5705
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On démontre la formule de Stirling, admise dans le cours : $n! \sim \sqrt{2\pi n}\left(\dfrac{n}{\mathrm{e}}\right)^n$. On utilisera les résultats du cours sur les intégrales de Wallis $W_n = \displaystyle\int_0^{\pi/2}\sin^n t\,\mathrm{d}t$ :
+$$W_n \sim \sqrt{\frac{\pi}{2n}}$$
+$$W_{2n} = \frac{(2n)!}{4^n\,(n!)^2} \times \frac{\pi}{2}$$
+
+**Partie A : existence d’une constante**
+
+Pour $n \ge 1$, on pose $u_n = \dfrac{n!\,\mathrm{e}^n}{n^{n + 1/2}}$ et $v_n = \ln u_n$.
+
+1. Montrer que, pour tout $n \ge 1$ :
+   $$
+   \begin{aligned}
+   &v_n - v_{n+1} \\
+   &= \left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right) - 1
+   \end{aligned}
+   $$
+2. En déduire que $v_n - v_{n+1} \sim \dfrac{1}{12n^2}$.
+3. Montrer qu’il existe un entier $N \ge 2$ tel que $0 \le v_n - v_{n+1} \le \dfrac{1}{6n^2}$ pour tout $n \ge N$. En déduire que, pour $m \gt n \ge N$ :
+   $$v_n - v_m \le \frac{1}{6(n - 1)}$$
+   On pourra utiliser $\frac{1}{k^2} \le \frac{1}{k - 1} - \frac{1}{k}$ pour $k \ge 2$.
+4. En déduire que $(v_n)$ converge, puis qu’il existe un réel $K \gt 0$ tel que $n! \sim K\sqrt{n}\left(\dfrac{n}{\mathrm{e}}\right)^n$.
+
+**Partie B : la valeur de la constante**
+
+5. À l’aide de la partie A, déterminer un équivalent de $\dfrac{(2n)!}{4^n\,(n!)^2}$ en fonction de $K$ et de $n$.
+6. En utilisant les intégrales de Wallis, montrer que $K = \sqrt{2\pi}$.
+
+**Partie C : une application**
+
+7. Le programme ci-dessous calcule $\log_{10}\left(\sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n\right)$ pour $n = 1000$, puis le nombre de chiffres de $1000!$. Justifier que la première valeur permet de prévoir ce nombre de chiffres.
+
+```python
+from math import factorial, log10
+from math import sqrt, pi, e
+n = 1000
+s = (log10(sqrt(2 * pi * n))
+     + n * log10(n / e))
+print(s)
+print(len(str(factorial(n))))
+```
+
+```console
+2567.604608030927
+2568
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Partie A : existence d’une constante
+
+## Question 1 : La différence de deux termes
+
+::: methode
+Le quotient $\frac{u_{n+1}}{u_n}$ se simplifie bien, grâce à $(n + 1)! = (n + 1)\,n!$ ; son logarithme est $v_{n+1} - v_n$.
+:::
+
+::: etape Quotient
+$$
+\begin{aligned}
+\frac{u_{n+1}}{u_n} &= \frac{(n + 1)!\,\mathrm{e}^{n+1}}{n!\,\mathrm{e}^n} \\
+&\quad \times \frac{n^{n + 1/2}}{(n + 1)^{n + 3/2}} \\
+&= \mathrm{e}\,\frac{n^{n + 1/2}}{(n + 1)^{n + 1/2}}
+\end{aligned}
+$$
+car $\frac{n + 1}{(n + 1)^{n + 3/2}} = \frac{1}{(n + 1)^{n + 1/2}}$.
+:::
+
+::: etape Logarithme
+$$
+\begin{aligned}
+v_{n+1} - v_n &= \ln\frac{u_{n+1}}{u_n} \\
+&= 1 - \left(n + \tfrac{1}{2}\right)\ln\frac{n + 1}{n}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$
+\begin{aligned}
+&v_n - v_{n+1} \\
+&= \left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right) - 1
+\end{aligned}
+$$
+:::
+
+## Question 2 : Un équivalent
+
+::: methode
+On pose $t = \frac{1}{n} \to 0$ : $v_n - v_{n+1} = \left(\frac{1}{t} + \frac{1}{2}\right)\ln(1 + t) - 1$. Le facteur $\frac{1}{t}$ consomme un ordre : pour obtenir le terme en $t^2$, il faut $\ln(1 + t)$ à l’ordre $3$.
+:::
+
+::: etape Développement
+Avec $\ln(1 + t) = t - \frac{t^2}{2} + \frac{t^3}{3} + o\left(t^3\right)$ :
+$$\frac{1}{t}\ln(1 + t) = 1 - \frac{t}{2} + \frac{t^2}{3} + o\left(t^2\right)$$
+$$\frac{1}{2}\ln(1 + t) = \frac{t}{2} - \frac{t^2}{4} + o\left(t^2\right)$$
+En additionnant et en retranchant $1$ : les termes constants et en $t$ se compensent, et il reste $\left(\frac{1}{3} - \frac{1}{4}\right)t^2 + o\left(t^2\right) = \frac{t^2}{12} + o\left(t^2\right)$.
+:::
+
+::: resultat
+$$v_n - v_{n+1} \sim \frac{1}{12n^2}$$
+:::
+
+## Question 3 : Une majoration des écarts
+
+::: methode
+L’équivalent dit que $12n^2(v_n - v_{n+1})$ tend vers $1$ : à partir d’un certain rang, ce nombre est entre $0$ et $2$. On somme ensuite les écarts et on majore la somme par un télescopage.
+:::
+
+::: etape Le rang $N$
+Comme $12n^2(v_n - v_{n+1}) \longrightarrow 1$, il existe $N \ge 2$ tel que $0 \le 12n^2(v_n - v_{n+1}) \le 2$ pour tout $n \ge N$, c’est-à-dire $0 \le v_n - v_{n+1} \le \frac{1}{6n^2}$.
+:::
+
+::: etape Somme des écarts
+Pour $m \gt n \ge N$, par télescopage puis avec l’inégalité donnée (valable car $k \ge n \ge 2$) :
+$$
+\begin{aligned}
+v_n - v_m &= \sum_{k=n}^{m-1} (v_k - v_{k+1}) \\
+&\le \frac{1}{6}\sum_{k=n}^{m-1} \frac{1}{k^2} \\
+&\le \frac{1}{6}\sum_{k=n}^{m-1}\left(\frac{1}{k - 1} - \frac{1}{k}\right) \\
+&= \frac{1}{6}\left(\frac{1}{n - 1} - \frac{1}{m - 1}\right) \\
+&\le \frac{1}{6(n - 1)}
+\end{aligned}
+$$
+L’inégalité $\frac{1}{k^2} \le \frac{1}{k(k - 1)} = \frac{1}{k - 1} - \frac{1}{k}$ vient de $k^2 \ge k(k - 1)$.
+:::
+
+::: resultat
+Pour $n \ge N$, $0 \le v_n - v_{n+1} \le \frac{1}{6n^2}$ ; pour $m \gt n \ge N$, $v_n - v_m \le \frac{1}{6(n - 1)}$.
+:::
+
+## Question 4 : Convergence
+
+::: methode
+La question 3 montre que $(v_n)$ est décroissante et minorée à partir d’un rang : le théorème de la limite monotone donne sa convergence, et l’exponentielle ramène à $n!$.
+:::
+
+::: etape Théorème de la limite monotone
+D’après la question 3, $(v_m)_{m \ge N}$ est décroissante ; elle est minorée par $v_N - \frac{1}{6(N - 1)}$. Elle converge donc vers un réel $L$.
+:::
+
+::: etape Retour à $n!$
+Par continuité de l’exponentielle, $u_n = \mathrm{e}^{v_n} \longrightarrow \mathrm{e}^{L}$. Posons $K = \mathrm{e}^{L} \gt 0$. Comme $\frac{u_n}{K} \longrightarrow 1$ et $n! = u_n\,n^{n + 1/2}\,\mathrm{e}^{-n}$ :
+$$n! \sim K\,n^{n + 1/2}\,\mathrm{e}^{-n} = K\sqrt{n}\left(\frac{n}{\mathrm{e}}\right)^n$$
+:::
+
+::: resultat
+$(v_n)$ converge, et il existe $K \gt 0$ tel que $n! \sim K\sqrt{n}\left(\frac{n}{\mathrm{e}}\right)^n$.
+:::
+
+::: attention
+L’équivalent $v_n - v_{n+1} \sim \frac{1}{12n^2}$ ne suffit pas, à lui seul, pour conclure : il faut une majoration **explicite** des écarts, valable à partir d’un rang, pour contrôler leur somme. C’est le rôle de la question 3.
+:::
+
+## Partie B : la valeur de la constante
+
+## Question 5 : Le coefficient binomial central
+
+::: methode
+On remplace $(2n)!$ et $n!$ par leurs équivalents (produits, quotients et puissances fixes d’équivalents sont permis), puis on simplifie.
+:::
+
+::: etape Calcul
+D’après la partie A, appliquée en $2n$ et en $n$ :
+$$
+\begin{aligned}
+(2n)! &\sim K\sqrt{2n}\left(\frac{2n}{\mathrm{e}}\right)^{2n} \\
+&= K\sqrt{2n}\;4^n\left(\frac{n}{\mathrm{e}}\right)^{2n}
+\end{aligned}
+$$
+$$(n!)^2 \sim K^2\,n\left(\frac{n}{\mathrm{e}}\right)^{2n}$$
+Par quotient, les facteurs $4^n\left(\frac{n}{\mathrm{e}}\right)^{2n}$ se simplifient :
+$$\frac{(2n)!}{4^n\,(n!)^2} \sim \frac{K\sqrt{2n}}{K^2\,n} = \frac{\sqrt{2}}{K\sqrt{n}}$$
+:::
+
+::: resultat
+$$\frac{(2n)!}{4^n\,(n!)^2} \sim \frac{\sqrt{2}}{K\sqrt{n}}$$
+:::
+
+## Question 6 : Identification de $K$
+
+::: methode
+Les intégrales de Wallis donnent deux expressions de $W_{2n}$ : l’une exacte, avec des factorielles, l’autre asymptotique. Leurs équivalents doivent coïncider, ce qui fixe $K$.
+:::
+
+::: etape Deux équivalents de $W_{2n}$
+D’une part, avec la formule exacte et la question 5 :
+$$W_{2n} = \frac{\pi}{2} \times \frac{(2n)!}{4^n\,(n!)^2} \sim \frac{\pi\sqrt{2}}{2K\sqrt{n}}$$
+D’autre part, en substituant $2n$ dans $W_m \sim \sqrt{\frac{\pi}{2m}}$ :
+$$W_{2n} \sim \sqrt{\frac{\pi}{4n}} = \frac{\sqrt{\pi}}{2\sqrt{n}}$$
+:::
+
+::: etape Identification
+Deux suites équivalentes à une même troisième sont équivalentes entre elles : le quotient des deux expressions tend vers $1$. Or il est constant, égal à $\frac{\pi\sqrt{2}}{K\sqrt{\pi}}$. Donc $\frac{\pi\sqrt{2}}{K\sqrt{\pi}} = 1$, soit $K = \sqrt{2}\,\sqrt{\pi} = \sqrt{2\pi}$.
+:::
+
+::: resultat
+$K = \sqrt{2\pi}$, d’où la formule de Stirling :
+$$n! \sim \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$$
+:::
+
+::: retenir
+La démarche est classique : un argument de **convergence** donne la forme du résultat avec une constante inconnue, puis un calcul **indépendant** d’une quantité connue (ici une intégrale de Wallis) identifie la constante.
+:::
+
+## Partie C : une application
+
+## Question 7 : Le nombre de chiffres de $1000!$
+
+::: methode
+Un entier $M \ge 1$ a $p$ chiffres lorsque $10^{p - 1} \le M \lt 10^p$, c’est-à-dire lorsque $p - 1 \le \log_{10} M \lt p$ : son nombre de chiffres est $\lfloor \log_{10} M \rfloor + 1$. Il suffit donc de connaître $\log_{10}(1000!)$ avec une erreur assez petite pour ne pas franchir un entier.
+:::
+
+::: etape De $n!$ à son logarithme
+Notons $s_n = \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$. D’après la formule de Stirling, $\frac{n!}{s_n} \longrightarrow 1$, donc
+$$
+\begin{aligned}
+\log_{10}(n!) &= \log_{10}(s_n) + \log_{10}\frac{n!}{s_n} \\
+&= \log_{10}(s_n) + o(1)
+\end{aligned}
+$$
+Pour $n = 1000$, le programme donne $\log_{10}(s_{1000}) \approx 2567{,}605$, à plus de $0{,}39$ de tout entier. Le terme correctif, qui tend vers $0$, est ici minuscule : le rapport $\frac{n!}{s_n}$ vaut environ $1 + \frac{1}{12n}$ (voir la figure de Stirling dans le cours), donc $\log_{10}\frac{n!}{s_n} \approx \frac{1}{12\,000 \ln 10} \approx 4 \times 10^{-5}$.
+:::
+
+::: resultat
+$\log_{10}(1000!) \approx 2567{,}6$, d’où $\lfloor \log_{10}(1000!) \rfloor + 1 = 2568$ : $1000!$ a $2568$ chiffres, ce que confirme la seconde valeur affichée, calculée exactement.
+:::
+
+::: attention
+On ne pouvait pas évaluer $1000!$ en nombre flottant (il dépasse largement $10^{308}$) : c’est en passant au **logarithme** que la formule de Stirling devient un outil de calcul.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\frac{u_{n+1}}{u_n} = \mathrm{e}\left(\frac{n}{n + 1}\right)^{n + 1/2}$, d’où $v_n - v_{n+1} = \left(n + \frac{1}{2}\right)\ln\left(1 + \frac{1}{n}\right) - 1$.
+2. Avec $t = \frac{1}{n}$ : $\frac{t^2}{12} + o\left(t^2\right)$, donc $v_n - v_{n+1} \sim \frac{1}{12n^2}$.
+3. $0 \le v_n - v_{n+1} \le \frac{1}{6n^2}$ pour $n \ge N$, puis télescopage : $v_n - v_m \le \frac{1}{6(n - 1)}$.
+4. $(v_n)$ décroissante minorée à partir du rang $N$ ; $n! \sim K\sqrt{n}\left(\frac{n}{\mathrm{e}}\right)^n$ avec $K = \mathrm{e}^L$.
+5. $\frac{(2n)!}{4^n(n!)^2} \sim \frac{\sqrt{2}}{K\sqrt{n}}$.
+6. $W_{2n} \sim \frac{\pi\sqrt{2}}{2K\sqrt{n}}$ et $W_{2n} \sim \frac{\sqrt{\pi}}{2\sqrt{n}}$, d’où $K = \sqrt{2\pi}$.
+7. $\log_{10}(1000!) = 2567{,}60\ldots$ : $2568$ chiffres.

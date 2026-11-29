@@ -1,0 +1,96 @@
+Titre: Nombres réels et suites numériques
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : borne supérieure, densité, définition de la limite, théorèmes de convergence, suites monotones, adjacentes, extraites, suites récurrentes. Programme de MPSI / MP2I.
+:::
+
+## I. Nombres réels
+
+1. $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{D} \subset \mathbb{Q} \subset \mathbb{R}$ ; rationnel $+$ irrationnel $=$ irrationnel ; $\overline{\mathbb{R}} = \mathbb{R} \cup \{-\infty, +\infty\}$.
+2. **Approximations décimales** : $d_n = \dfrac{\lfloor 10^n x \rfloor}{10^n}$ vérifie $d_n \le x \lt d_n + 10^{-n}$ (par défaut, par excès).
+3. **Borne supérieure** : plus petit des majorants. Toute partie **non vide et majorée** de $\mathbb{R}$ en a une (faux dans $\mathbb{Q}$). Si $X$ n’est pas majorée : $\sup X = +\infty$.
+
+::: formule Caractérisation de $M = \sup X$
+$$\forall x \in X,\ x \le M$$
+$$\forall \varepsilon \gt 0,\ \exists x \in X,\ x \gt M - \varepsilon$$
+:::
+
+4. Ou bien : $M$ majore $X$ **et** une suite d’éléments de $X$ tend vers $M$.
+5. **Archimède** : $\mathbb{N}$ n’est pas majoré ; existence de $\lfloor x \rfloor$.
+6. **Intervalles** : $X$ est un intervalle $\iff$ pour tous $a \le b$ dans $X$, $[a\,;b] \subset X$.
+7. **Densité** : tout intervalle ouvert non vide contient un décimal, un rationnel, un irrationnel. $A$ dense $\iff$ tout réel est limite d’une suite d’éléments de $A$.
+
+## II. Limites
+
+::: formule Définition
+$$
+\begin{aligned}
+&u_n \longrightarrow \ell \iff \forall \varepsilon \gt 0, \\
+&\exists N \in \mathbb{N},\ \forall n \ge N, \\
+&|u_n - \ell| \le \varepsilon
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+1. $u_n \longrightarrow +\infty$ : pour tout $A$, il existe $N$ tel que $u_n \ge A$ pour $n \ge N$.
+2. Limite **unique** ; convergente $\Rightarrow$ bornée ; si $\ell \gt 0$, alors $u_n \gt 0$ à partir d’un rang.
+3. Opérations : somme, produit, quotient (limite du dénominateur non nulle). FI : $\infty - \infty$, $0 \times \infty$, $\frac{0}{0}$, $\frac{\infty}{\infty}$, $1^\infty$.
+4. **Outils** : $|u_n - \ell| \le v_n$ avec $v_n \longrightarrow 0$ ; bornée $\times$ limite nulle $\longrightarrow 0$ ; encadrement ; minoration ($u_n \ge a_n \longrightarrow +\infty$).
+5. **Passage à la limite** : $u_n \le v_n$ donne $\lim u_n \le \lim v_n$ (inégalités **larges**), si les limites existent.
+6. $q^n \longrightarrow +\infty$ si $q \gt 1$, $\longrightarrow 0$ si $|q| \lt 1$, pas de limite si $q \le -1$.
+
+## III. Suites monotones et adjacentes
+
+1. **Limite monotone** : croissante et majorée $\Rightarrow$ converge vers $\sup u_n$ ; croissante non majorée $\Rightarrow$ $+\infty$.
+2. **Adjacentes** : $(a_n)$ croissante, $(b_n)$ décroissante, $b_n - a_n \longrightarrow 0$. Alors même limite $\ell$ et $a_n \le \ell \le b_n$.
+
+[IMAGE_2]
+
+## IV. Suites extraites
+
+1. $(u_{\varphi(n)})$ avec $\varphi$ strictement croissante ; $\varphi(n) \ge n$.
+2. Si $u_n \longrightarrow \lambda$, toute suite extraite tend vers $\lambda$. **Deux suites extraites de limites différentes : pas de limite.**
+3. $u_{2n} \longrightarrow \ell$ et $u_{2n+1} \longrightarrow \ell$ $\Rightarrow$ $u_n \longrightarrow \ell$.
+4. **Bolzano-Weierstrass** (dichotomie) : toute suite bornée, réelle ou complexe, a une suite extraite convergente.
+5. **Complexes** : $z_n \longrightarrow \ell \iff \mathrm{Re}(z_n) \longrightarrow \mathrm{Re}(\ell)$ et $\mathrm{Im}(z_n) \longrightarrow \mathrm{Im}(\ell)$.
+
+## V. Suites particulières
+
+::: formule Récurrences linéaires
+$$u_{n+1} = au_n + b \quad (a \ne 1)$$
+$$\omega = \frac{b}{1 - a}$$
+$$u_n = \omega + a^n(u_0 - \omega)$$
+$$u_{n+2} = au_{n+1} + bu_n : \quad r^2 = ar + b$$
+:::
+
+| Racines | $u_n$ |
+|---|---|
+| $r_1 \ne r_2$ | $\lambda r_1^n + \mu r_2^n$ |
+| double $r_0$ | $(\lambda + \mu n) r_0^n$ |
+| $\rho\,\mathrm{e}^{\pm \mathrm{i}\theta}$ (cas réel) | $\rho^n(\lambda \cos n\theta + \mu \sin n\theta)$ |
+
+**$u_{n+1} = f(u_n)$** :
+1. intervalle $I$ stable ($f(I) \subset I$) contenant $u_0$ ;
+2. signe de $f(x) - x$ sur $I$ : monotonie ; ou $f$ croissante : $(u_n)$ monotone ; $f$ décroissante : $(u_{2n})$ et $(u_{2n+1})$ monotones de sens contraires ;
+3. limite monotone, puis $f(\ell) = \ell$ si $f$ est continue en $\ell$ ;
+4. vitesse : $|u_{n+1} - \ell| \le k|u_n - \ell|$ avec $k \lt 1$ donne $|u_n - \ell| \le k^n |u_0 - \ell|$.
+
+[IMAGE_3]
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Confondre $\sup X$ et $\max X$ : la borne supérieure n’appartient pas toujours à $X$.
+2. Choisir $N$ qui dépend de $n$ : dans la définition, $N$ ne dépend que de $\varepsilon$.
+3. Passer à la limite dans une inégalité **stricte** ($\frac{1}{n} \gt 0$, mais la limite est $0$), ou avant d’avoir prouvé que la limite existe.
+4. Croire qu’une suite bornée converge : $\left((-1)^n\right)$ ; ou qu’une suite croissante converge sans être majorée.
+5. Utiliser $f(\ell) = \ell$ sans avoir démontré la convergence.
+6. « $u_n \longrightarrow 1$ donc $u_n^n \longrightarrow 1$ » : faux, $\left(1 + \frac{1}{n}\right)^n \longrightarrow \mathrm{e}$.
+:::
+
+::: remarque Réflexe
+Qualitatif d’abord (monotone ? bornée ? stable ?), quantitatif ensuite (majorer l’écart à la limite, estimer la vitesse).
+:::

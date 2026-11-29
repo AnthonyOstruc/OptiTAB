@@ -36,6 +36,9 @@
       </div>
     </header>
 
+    <!-- Exercices donnés par le professeur -->
+    <AFaire v-if="!exemple" />
+
     <!-- Abonnement -->
     <div v-if="afficherAbonnement" class="es-card ae-banner ae-banner--sub">
       <span class="ae-banner__icon"><LockOpenIcon aria-hidden="true" /></span>
@@ -273,6 +276,7 @@ import {
 import ProgressRing from './ProgressRing.vue'
 import WeekBars from './WeekBars.vue'
 import QuizNotes from './QuizNotes.vue'
+import AFaire from './AFaire.vue'
 import SubscriptionPromptModal from '@/components/modals/SubscriptionPromptModal.vue'
 import { fetchMyOverview, fetchParentInvitations, respondParentInvitation } from '@/api/users'
 import { useProgression } from '@/composables/useProgression'

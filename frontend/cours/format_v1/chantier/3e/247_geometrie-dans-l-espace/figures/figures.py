@@ -47,7 +47,7 @@ def lab(pt, txt, anchor, color="otInk"):
 
 # ------------------------------------------------------------ pavé nommé ABCDEFGH
 # A(0,0,0) B(L,0,0) C(L,0,H) D(0,0,H) E(0,W,0) F(L,W,0) G(L,W,H) H(0,W,H) ; E caché.
-def pave_nomme(L, W, H, s=1.0, noms=True, cotes=None, eau=None):
+def pave_nomme(L, W, H, s=1.0, noms=True, cotes=None, eau=None, ancres=None):
     S = {"A": (0, 0, 0), "B": (L, 0, 0), "C": (L, 0, H), "D": (0, 0, H),
          "E": (0, W, 0), "F": (L, W, 0), "G": (L, W, H), "H": (0, W, H)}
     p = {k: P(*v, s=s) for k, v in S.items()}
@@ -65,6 +65,7 @@ def pave_nomme(L, W, H, s=1.0, noms=True, cotes=None, eau=None):
                "E": "north west", "F": "west", "G": "south west", "H": "south east"}
         if cotes and "BF" in cotes:
             anc["F"] = "south west"
+        anc.update(ancres or {})
         for k, a in anc.items():
             out.append(lab(p[k], f"${k}$", a))
     if cotes:
@@ -144,9 +145,11 @@ def boule(xc, r, lr, titre=None, yc=None, centre=None):
          rf"\draw[solide] ({f(xc)},{f(yc)}) circle ({f(r)});",
          rf"\draw[hauteur] ({f(xc)},{f(yc)}) -- ({f(xc+r*0.866)},{f(yc+r*0.5)});",
          rf"\fill[otOrange!85!black] ({f(xc)},{f(yc)}) circle (1.5pt);",
-         rf"\node[anchor=south east,text=otOrange!75!black] at ({f(xc+r*0.42)},{f(yc+r*0.26)}) {{{lr}}};"]
+         # plus haut que l'équateur dessiné en pointillés (l'étiquette le touchait)
+         rf"\node[anchor=south east,text=otOrange!75!black] at ({f(xc+r*0.5)},{f(yc+r*0.42)}) {{{lr}}};"]
     if centre:
-        L.append(rf"\node[anchor=north,text=otInk] at ({f(xc)},{f(yc-0.05)}) [yshift=-1pt,xshift=-4pt] {{{centre}}};")
+        # à gauche du centre : sous le centre, l'étiquette touchait l'équateur
+        L.append(rf"\node[anchor=east,text=otInk] at ({f(xc-0.08)},{f(yc)}) {{{centre}}};")
     if titre:
         L.append(rf"\node[anchor=south,text=otNavy,font=\bfseries] at ({f(xc)},{f(yc+r+0.2)}) {{{titre}}};")
     return L
@@ -165,7 +168,7 @@ FIGURES["solides_pointus"] = tikz(
        r"\fill[otOrange!85!black] (1.65,0.395) circle (1.5pt);",
        r"\draw[solide] (0,0) -- (2.2,0) -- (3.3,0.79) -- (1.65,3.2) -- cycle (2.2,0) -- (1.65,3.2);",
        r"\node[anchor=north,text=otInk] at (1.1,-0.05) {base $\mathcal{B}$};",
-       r"\node[anchor=east,text=otOrange!75!black] at (1.6,1.45) {$h$};",
+       r"\node[anchor=east,text=otOrange!75!black] at (1.6,1.1) {$h$};",  # plus bas : « h » touchait l'arête cachée
        r"\node[anchor=south,text=otNavy,font=\bfseries] at (1.65,3.4) {Pyramide};"]
     + cone(4.9, 1.0, 2.6, "$r$", "$h$", "Cône")
     + boule(7.6, 1.0, "$r$", "Boule"))
@@ -178,7 +181,7 @@ FIGURES["pave_2422"] = tikz(pave_nomme(8, 5, 3, s=0.55, cotes={"AB": "$8$ cm", "
 FIGURES["cylindre_2423"] = tikz(cylindre(0, 1.2, 4.0, "$3$ cm", "$10$ cm"))
 
 # ------------------------------------------------------------ 2425 : cône de diamètre 8, hauteur 9
-FIGURES["cone_2425"] = tikz(cone(0, 1.6, 3.6, "$8$ cm", "$9$ cm", diametre=True))
+FIGURES["cone_2425"] = tikz(cone(0, 1.6, 3.6, "$8$ cm", "$9$ cm", diametre=True, yh=0.25))  # « 9 cm » plus bas : il touchait le bord du cône
 
 # ------------------------------------------------------------ 2426 : boule de rayon 3
 FIGURES["boule_2426"] = tikz(boule(0, 1.6, "$3$ cm", centre="$O$"))
@@ -402,14 +405,77 @@ def courbe(points, R, epais="solide", cache="cache"):
     return L
 
 
-EL = 22.0
+K_GL = 0.32  # aplatissement de l'équateur
+
+
+def meridien_a(lon, R, lon0):
+    """Demi-axe horizontal du méridien : demi-ellipse centrée en O, de demi-axe vertical R,
+    passant par les deux pôles et par son point de l'équateur (R sin φ ; −kR cos φ)."""
+    k, ph = K_GL, math.radians(lon - lon0)
+    return R * abs(math.sin(ph)) / math.sqrt(1 - (k * math.cos(ph)) ** 2)
+
+
+def parallele(lat, R):
+    """Parallèle : ellipse (centre (0 ; h), demi-axes ρ et kρ), tangente intérieurement au contour."""
+    k, la = K_GL, math.radians(lat)
+    return R * math.sqrt(1 - k * k) * math.sin(la), R * math.cos(la), K_GL * R * math.cos(la)
 
 
 def sp(lat, lon, R, lon0):
-    return proj_sphere(lat, lon, R, lon0, EL)
+    """Globe « façon manuel » : pôles en haut et en bas du contour, équateur et parallèles en
+    ellipses (moitié avant en trait plein), méridiens de face en demi-ellipses d'un pôle à l'autre.
+    Le point (lat, lon) est l'intersection exacte de son méridien et de son parallèle.
+    Renvoie (x, y, visibilité)."""
+    k, ph = K_GL, math.radians(lon - lon0)
+    c, s = math.cos(ph), math.sin(ph)
+    if lat >= 90:
+        return 0.0, R, 1.0
+    if lat <= -90:
+        return 0.0, -R, 1.0
+    if lat == 0:
+        return R * s, -k * R * c, c
+    h, rho, b = parallele(lat, R)
+    sg = 1.0 if s >= 0 else -1.0
+    t0 = -90.0 if c >= 0 else 90.0          # avant : on part du bas du parallèle ; arrière : du haut
+    a = meridien_a(lon, R, lon0)
+    pt = lambda t: (rho * math.cos(math.radians(t)), h + b * math.sin(math.radians(t)))
+    if a < 1e-9:
+        x, y = pt(t0)
+        return 0.0, y, c
+    F = lambda t: (pt(t)[0] / a) ** 2 + (pt(t)[1] / R) ** 2 - 1
+    lo_, hi_ = t0, 0.0
+    if F(hi_) < 0:                            # pas d'intersection sur ce quart (cas extrême, non utilisé)
+        return R * math.cos(math.radians(lat)) * s, h - b * c, c
+    for _ in range(60):
+        m = (lo_ + hi_) / 2
+        if F(m) < 0:
+            lo_ = m
+        else:
+            hi_ = m
+    x, y = pt((lo_ + hi_) / 2)
+    return sg * x, y, c
 
 
-def pt_label(lat, lon, R, lon0, nom, sp_, sm, color="otGreenDark", d=0.36):
+def demi_ellipse(cx, cy, rx, ry, t0, t1, style):
+    if rx < 1e-6:
+        return rf"\draw[{style}] ({f(cx)},{f(cy + ry * math.sin(math.radians(t0)))}) -- ({f(cx)},{f(cy + ry * math.sin(math.radians(t1)))});"
+    x0, y0 = cx + rx * math.cos(math.radians(t0)), cy + ry * math.sin(math.radians(t0))
+    return rf"\draw[{style}] ({f(x0)},{f(y0)}) arc[start angle={t0},end angle={t1},x radius={f(rx)},y radius={f(ry)}];"
+
+
+def trace_parallele(lat, R, plein, cache):
+    h, rho, b = parallele(lat, R)
+    return [demi_ellipse(0, h, rho, b, 0, 180, cache), demi_ellipse(0, h, rho, b, 180, 360, plein)]
+
+
+def trace_meridien(lon, R, lon0, plein, cache):
+    ph = math.radians(lon - lon0)
+    a = meridien_a(lon, R, lon0)
+    sty = plein if math.cos(ph) >= 0 else cache
+    return [demi_ellipse(0, 0, a, R, -90, 90, sty) if math.sin(ph) >= 0 else demi_ellipse(0, 0, a, R, 270, 90, sty)]
+
+
+def pt_label(lat, lon, R, lon0, nom, sp_, sm, color="otGreenDark", d=0.36, ang=None):
     """Étiquette d'un point de la sphère placée dans le quadrant (sp_ : +1 est / -1 ouest,
     sm : +1 nord / -1 sud) entre son parallèle et son méridien."""
     x, y, _ = sp(lat, lon, R, lon0)
@@ -418,6 +484,8 @@ def pt_label(lat, lon, R, lon0, nom, sp_, sm, color="otGreenDark", d=0.36):
     dp = (a[0] - b[0], a[1] - b[1]); n = math.hypot(*dp); dp = (dp[0] / n, dp[1] / n)
     dm = (c[0] - e[0], c[1] - e[1]); n = math.hypot(*dm); dm = (dm[0] / n, dm[1] / n)
     v = (sp_ * dp[0] + sm * dm[0], sp_ * dp[1] + sm * dm[1]); n = math.hypot(*v); v = (v[0] / n, v[1] / n)
+    if ang is not None:  # direction imposée (étiquette loin des traits)
+        v = (math.cos(math.radians(ang)), math.sin(math.radians(ang)))
     return [rf"\fill[{color}] {Q((x, y))} circle (1.8pt);",
             rf"\node[text={color},inner sep=1pt] at {Q((x + d * v[0], y + d * v[1]))} {{{nom}}};"]
 
@@ -426,20 +494,20 @@ def globe(R, lon0, points=(), meridiens=(), paralleles=(), arc=None, legendes=Tr
     L = [rf"\fill[face] (0,0) circle ({f(R)});"]
     leger, legerc = "otNavy!55,line width=.6pt", "otNavy!55,line width=.5pt,dash pattern=on 2pt off 2pt"
     for lo in meridiens:
-        L += courbe([sp(la, lo, R, lon0) for la in range(-90, 91, 2)], R, leger, legerc)
+        L += trace_meridien(lo, R, lon0, leger, legerc)
     for la in paralleles:
-        L += courbe([sp(la, lo, R, lon0) for lo in range(-180, 181, 2)], R, leger, legerc)
-    L += courbe([sp(0, lo, R, lon0) for lo in range(-180, 181, 2)], R,
-                "otNavy,line width=1pt", "otNavy,line width=.6pt,dash pattern=on 2.5pt off 2pt")
-    L += courbe([sp(la, 0, R, lon0) for la in range(-90, 91, 2)], R,
-                "otOrange!85!black,line width=1pt", "otOrange!85!black,line width=.6pt,dash pattern=on 2.5pt off 2pt")
+        L += trace_parallele(la, R, leger, legerc)
+    L += trace_parallele(0, R, "otNavy,line width=1pt", "otNavy,line width=.6pt,dash pattern=on 2.5pt off 2pt")
+    L += trace_meridien(0, R, lon0, "otOrange!85!black,line width=1pt",
+                        "otOrange!85!black,line width=.6pt,dash pattern=on 2.5pt off 2pt")
     if arc:
         la, a, b = arc
         L += courbe([sp(la, lo, R, lon0) for lo in range(a, b + 1)], R, "otGreenDark,line width=2.2pt", "otGreenDark,line width=1.2pt")
     L.append(rf"\draw[solide] (0,0) circle ({f(R)});")
-    N = sp(90, 0, R, lon0)
-    L += [rf"\fill[otNavy] {Q(N[:2])} circle (1.5pt);",
-          rf"\node[anchor=south,text=otNavy,font=\small] at ({f(N[0])},{f(R)}) [yshift=1pt] {{pôle Nord}};",
+    L += [rf"\fill[otNavy] (0,{f(R)}) circle (1.7pt);",
+          rf"\node[anchor=south,text=otNavy,font=\small] at (0,{f(R)}) [yshift=2pt] {{pôle Nord}};",
+          rf"\fill[otNavy] (0,{f(-R)}) circle (1.7pt);",
+          rf"\node[anchor=north,text=otNavy,font=\small] at (0,{f(-R)}) [yshift=-2pt] {{pôle Sud}};",
           rf"\fill[otNavy] (0,0) circle (1.3pt);"]
     if legendes:
         e = sp(0, lon0 - 62, R, lon0)
@@ -469,12 +537,12 @@ def globe_cours():
           rf"\node[anchor=west,text=otGreenDark,font=\small] at ({f(0.92*R)},{f(-0.62*R)}) {{longitude}};",
           rf"\draw[otGreenDark,line width=.4pt] ({f(0.92*R)},{f(-0.6*R)}) -- {Q(mlo[:2])};",
           rf"\node[anchor=north east,text=otInk,inner sep=1.5pt] at (0,0) {{$O$}};"]
-    L += pt_label(la, lo, R, lon0, "$M$", 1, 1, color="otNavy")
+    L += pt_label(la, lo, R, lon0, "$M$", 1, 1, color="otNavy", d=0.3, ang=170)
     return tikz(L)
 
 
 FIGURES["globe_cours"] = globe_cours()
-FIGURES["globe_2431"] = tikz(globe(2.3, -15.0, points=[(35, 20, "$A$", 1, 1), (35, -50, "$B$", -1, 1), (-35, 20, "$C$", 1, -1)],
+FIGURES["globe_2431"] = tikz(globe(2.3, -15.0, points=[(35, 20, "$A$", 1, 1), (35, -50, "$B$", -1, 1), (-35, 20, "$C$", 1, 1)],
                                    meridiens=[20, -50], paralleles=[35, -35]))
 FIGURES["globe_2440_enonce"] = tikz(globe(2.3, -5.0, points=[(0, 10, "$V_1$", 1, 1), (0, -20, "$V_2$", -1, 1)]))
 FIGURES["globe_2440_corrige"] = tikz(globe(2.3, -5.0, points=[(0, 10, "$V_1$", 1, 1), (0, -20, "$V_2$", -1, 1)], arc=(0, -20, 10)))
@@ -484,7 +552,7 @@ FIGURES["globe_2440_corrige"] = tikz(globe(2.3, -5.0, points=[(0, 10, "$V_1$", 1
 def section_sphere(R, d, labels, corrige, s=0.42):
     Rs = R * s
     r = math.sqrt(R * R - d * d) * s
-    ds = d * s
+    ds = d * s * math.sqrt(1 - 0.3 ** 2)  # vraie projection (sin e = 0,3) : la section reste DANS la boule
     ry = 0.3 * r
     sty = "otGreenDark,line width=1.1pt" if corrige else "otNavy,line width=.9pt"
     styc = "otGreenDark,line width=.8pt,dash pattern=on 2.5pt off 2pt" if corrige else "cache"
@@ -606,14 +674,15 @@ FIGURES["cavite_2434"] = tikz([
     r"\draw[hauteur] (-0.95,0.6) -- (-1.91,0.6);", r"\fill[otNavy] (-0.95,0.6) circle (1.3pt);",
     r"\node[anchor=south,text=otInk] at (-1.43,0.63) {$2$ cm};",
     r"\node[anchor=north,text=otMuted,font=\small] at (-0.95,0.4) {cavité};",
-    r"\node[anchor=north east,text=otInk,inner sep=2pt] at (0,0) {$O$};",
+    r"\node[anchor=south west,text=otInk,inner sep=1.5pt] at (0.06,0.06) {$O$};",  # au-dessus à droite : il touchait la cavité
 ])
 
 
 # ------------------------------------------------------------ 2435 : cône coupé à mi-hauteur
 def cone_coupe(corrige):
     r, h = 1.5, 3.6
-    L = cone(0, r, h, "$6$ cm", "$12$ cm", yh=0.22)
+    # la hauteur 12 cm a sa propre cote (S → base) : posée sur l'axe, elle semblait mesurer la moitié basse
+    L = cone(0, r, h, "$6$ cm", None)
     z, r2 = h / 2, r / 2
     ry = 0.32 * r2
     if corrige:
@@ -629,7 +698,10 @@ def cone_coupe(corrige):
           rf"\draw[cote] ({f(r+0.35)},{f(z)}) -- ({f(r+0.35)},{f(h)});",
           rf"\node[anchor=west,text=otInk] at ({f(r+0.43)},{f(z+h/4)}) {{$6$ cm}};",
           rf"\draw[otMuted,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] ({f(r2+0.1)},{f(z)}) -- ({f(r+0.45)},{f(z)});",
-          rf"\draw[otMuted,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (0.12,{f(h)}) -- ({f(r+0.45)},{f(h)});"]
+          rf"\draw[otMuted,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (0.12,{f(h)}) -- ({f(r+1.45)},{f(h)});",
+          rf"\draw[otMuted,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] ({f(r+0.1)},0) -- ({f(r+1.45)},0);",
+          rf"\draw[cote] ({f(r+1.35)},0) -- ({f(r+1.35)},{f(h)});",
+          rf"\node[anchor=west,text=otOrange!75!black] at ({f(r+1.43)},{f(h/2)}) {{$12$ cm}};"]
     return tikz(L)
 
 
@@ -663,7 +735,8 @@ FIGURES["silo_2436"] = silo()
 # ------------------------------------------------------------ 2437 : cube, diagonales [AF] et [AG]
 def cube(corrige):
     a, s = 6, 0.5
-    out = pave_nomme(a, a, a, s=s, cotes={"AB": "$6$ cm"})
+    # « C » au-dessus à gauche du sommet : en dessous, la diagonale [AG] le touchait
+    out = pave_nomme(a, a, a, s=s, cotes={"AB": "$6$ cm"}, ancres={"C": "south east"})
     A, F, G = P(0, 0, 0, s), P(a, a, 0, s), P(a, a, a, s)
     if corrige:
         out.insert(1, rf"\fill[otGreen!25] {A} -- {F} -- {G} -- cycle;")
@@ -737,3 +810,26 @@ FIGURES["aquarium_2442"] = tikz(pave_nomme(80, 40, 50, s=0.065, noms=False, eau=
                                            cotes={"AB": "$80$ cm", "BF": "$40$ cm", "FG": "$50$ cm"})
                                 + [rf"\draw[cote] {P(-6,0,0,0.065)} -- {P(-6,0,45,0.065)};",
                                    rf"\node[anchor=east,text=otGreenDark] at {P(-6.5,0,22.5,0.065)} {{$45$ cm}};"])
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# cours III : le cône de l'exemple (r = 4 cm, h = 9 cm)
+FIGURES["cours_cone_volume"] = tikz(cone(0, 1.6, 3.6, "$4$ cm", "$9$ cm")
+                                    + [r"\node[anchor=west,text=otGreenDark,align=left] at (2.0,1.7) {$V = \dfrac{\pi \times 4^2 \times 9}{3}$\\[4pt]$= 48\pi \approx 150{,}8$ cm³};"])
+
+
+def cone_mi_hauteur():
+    r, h = 1.5, 3.4
+    L = cone(0, r, h, None, None)
+    rs, ys = r / 2, h / 2
+    L += [r"\fill[otGreen!35] (%s,%s) arc[start angle=180,end angle=360,x radius=%s,y radius=%s] -- (0,%s) -- cycle;" % (f(-rs), f(ys), f(rs), f(.32 * rs), f(h)),
+          r"\draw[otGreenDark,line width=1pt] (%s,%s) ellipse[x radius=%s,y radius=%s];" % (f(0), f(ys), f(rs), f(.32 * rs)),
+          r"\draw[otGreenDark,line width=1.1pt] (%s,%s) -- (0,%s) -- (%s,%s);" % (f(-rs), f(ys), f(h), f(rs), f(ys)),
+          r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {petit cône : rapport $k = \dfrac{1}{2}$};" % (f(rs + .2), f(ys + .55)),
+          r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {rayon $\div 2$, aire de base $\div 4$,\\volume $\div 8$};" % (f(r + .25), f(.35)),
+          r"\draw[otMuted,line width=.5pt,dash pattern=on 2pt off 2pt] (%s,%s) -- (%s,%s);" % (f(-r - .3), f(ys), f(-rs - .05), f(ys)),
+          r"\node[anchor=east,text=otMuted,font=\small] at (%s,%s) {mi-hauteur};" % (f(-r - .35), f(ys))]
+    return tikz(L)
+
+
+FIGURES["cours_cone_mi_hauteur"] = cone_mi_hauteur()

@@ -37,3 +37,12 @@ Programme du cycle 4, attendus de fin de 3e : théorème de Thalès (configurati
 ## Remarques pour l'orchestrateur
 - Titres de cours et fiche inchangés (déjà l'intitulé de la notion).
 - Le type « Type brevet » est utilisé pour 2230 et 2232, comme demandé par la consigne de lot.
+
+## Reprise des schémas — 17/11 13 h 54
+2 schémas au cours (partie II) : figures des deux exemples, emboîtée (AN = 4,2 cm) et papillon (AN = 3 cm), longueur trouvée en vert. Partie VI (rédaction) : pas de schéma utile ; exercices déjà tous illustrés
+
+## Passe finale — 18/11 09 h 31 (début 3e : 09 h 27)
+21 exercices, tous les calculs refaits, aucun résultat faux. 2 « erreurs fréquentes » qui donnaient pour fausse une égalité JUSTE (2090 « AM/MB = AN/NC », 2095 « 4/x = 6/3 ») remplacées par de vraies erreurs chiffrées ; 3 égalités fausses réécrites en mots (2222, 2229, 2230) ; cours : « Deux pièges » qui en listait trois → « Trois pièges » ; méthode et étape ajoutées (2092 Q1, 2227 Q4, 2229 Q1). 51 schémas relus, aucun à refaire.
+
+## Transition texte → images — 29/11 17 h 42
+Dosage 3e atteint : 0,30 image par question, 95 % des énoncés illustrés, 8 figures au cours. Méthode, étapes et erreur fréquente à chaque question ; 4 « À retenir ». Retirés car en double : 2090 (même calcul que 2088, 2222, 2096) et 2231 (même idée que 2226). 19 exercices. Contrôles : 90 + 162.

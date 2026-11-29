@@ -27,7 +27,14 @@ CHANTIER = Path(r"c:\Users\SWEELCO-AT\Desktop\SWINDER\OptiTABV2\frontend\cours\f
 NIVEAUX = {  # contexte -> dossier
     43: "6e", 49: "5e", 48: "4e", 47: "3e", 45: "2nde", 44: "1ere", 25: "terminale",
     41: "bases-terminale", 46: "bases-methodes", 42: "mpsi",
+    50: "cm2", 51: "cm1", 52: "ce2", 53: "ce1", 54: "cp",
     55: "terminale-pc",  # Physique-Chimie de Terminale (créée le 2026-11-03, creer_pc_terminale.py)
+    56: "premiere-pc",  # Physique-Chimie de Première (créée le 2026-11-11, creer_pc_premiere.py)
+    57: "seconde-pc",  # Physique-Chimie de Seconde (créée le 2026-11-20, creer_pc_seconde.py, chapitre par chapitre)
+    58: "3e-pc",  # Physique-Chimie de Troisième, niveau brevet (créée le 2026-11-24, creer_pc_3e.py, chapitre par chapitre)
+    59: "4e-pc",  # Physique-Chimie de Quatrième (créée le 2026-11-24, creer_pc_4e.py, analyse dans chantier/4e-pc/ANALYSE_4E_PC.md)
+    60: "5e-pc",  # Physique-Chimie de Cinquième (créée le 2026-11-25, creer_pc_5e.py, analyse dans chantier/5e-pc/ANALYSE_5E_PC.md)
+    61: "terminale",  # Option maths expertes de Terminale (onglet séparé depuis le 2026-11-25 ; dossiers rangés avec la Terminale)
 }
 
 

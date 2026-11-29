@@ -1,0 +1,1082 @@
+Titre: Analyse asymptotique
+
+<!-- optitab:1 -->
+::: objectifs
+Comparer des fonctions et des suites au voisinage d’un point avec les relations $O$, $o$ et $\sim$, et calculer avec elles sans tomber dans les pièges ; calculer des développements limités (formule de Taylor-Young, développements usuels, opérations, composition, primitivation) en prévoyant l’ordre utile ; en tirer des limites, des équivalents, le signe d’une fonction, la position d’une courbe par rapport à sa tangente ou à une asymptote, la nature d’un extremum ; mener des développements asymptotiques (équations à paramètre, fonctions réciproques, suites récurrentes et vitesse de convergence, suites d’intégrales) ; utiliser la formule de Stirling.
+:::
+
+::: prerequis
+Limites, continuité, dérivabilité, inégalité des accroissements finis, fonctions de classe $\mathcal{C}^n$ (chapitre « Fonctions d’une variable réelle… ») ; suites, suites adjacentes (chapitre « Nombres réels et suites numériques ») ; fonctions usuelles, croissances comparées, inégalités $\mathrm{e}^x \ge 1 + x$ et $\ln(1 + x) \le x$, primitives et intégration par parties (chapitre « Techniques fondamentales de calcul différentiel et intégral »).
+:::
+
+Quand $x$ est proche de $0$, $\sin x$ « ressemble » à $x$. Quand $x$ est très grand, $x^3 + 1000x^2$ « ressemble » à $x^3$ : pour $x = 10^6$, le terme $1000x^2$ ne représente que $0{,}1\,\%$ de $x^3$. Dans les deux cas, on ne garde que **ce qui compte vraiment** au voisinage du point étudié, et l’on sait que l’erreur commise est petite **par rapport à** ce que l’on garde.
+
+L’analyse asymptotique donne un sens précis à « ressembler » et, surtout, des **règles de calcul sûres**. Elle répond à trois questions :
+- **Qui est le plus gros ?** Ce sont les relations de domination $O$ et de négligeabilité $o$ (partie I).
+- **Qui ressemble à qui ?** C’est l’équivalence $\sim$ (partie I).
+- **Quel polynôme approche le mieux une fonction près d’un point ?** Ce sont les développements limités (parties II et III).
+
+Les parties IV et V appliquent ces outils aux suites et à des problèmes classiques : solutions d’une équation qui dépend d’un paramètre, vitesse de convergence d’une suite récurrente, suites d’intégrales, formule de Stirling.
+
+## I. Relations de comparaison : cas des fonctions
+
+### 1. Comparer des ordres de grandeur
+
+Comparer deux fonctions près d’un point, c’est regarder leur **quotient**. Près de $0$, $x^3$ est beaucoup plus petit que $x^2$, car $\frac{x^3}{x^2} = x$ tend vers $0$ ; près de $+\infty$, c’est l’inverse, car $\frac{x^3}{x^2} = x$ tend vers $+\infty$. Une comparaison n’a donc de sens **qu’en un point précis**.
+
+[IMAGE_1]
+
+::: notation Conventions du chapitre
+- $a$ est un réel, ou $+\infty$, ou $-\infty$ ; les fonctions $f$, $g$, $h$ sont définies sur un même intervalle $I$, sauf peut-être en $a$, et $a$ est un élément ou une extrémité de $I$.
+- Les fonctions sont à valeurs réelles. Tout ce qui ne parle ni de signe ni d’inégalité entre fonctions s’étend aux fonctions à valeurs complexes, en remplaçant la valeur absolue par le module.
+- Dans les définitions, la fonction $g$ ne s’annule pas au voisinage de $a$, sauf peut-être en $a$ lui-même, et les quotients $\frac{f(x)}{g(x)}$ sont étudiés pour $x \ne a$ : la valeur en $a$ ne compte pas, on regarde seulement ce qui se passe **près de** $a$.
+:::
+
+### 2. Domination et négligeabilité
+
+::: definition Domination, négligeabilité
+- On dit que $f$ est **dominée** par $g$ au voisinage de $a$ si le quotient $\frac{f}{g}$ est **borné** au voisinage de $a$. On note
+  $$f(x) \underset{x \to a}{=} O\big(g(x)\big)$$
+- On dit que $f$ est **négligeable** devant $g$ au voisinage de $a$ si $\frac{f(x)}{g(x)} \xrightarrow[x \to a]{} 0$. On note
+  $$f(x) \underset{x \to a}{=} o\big(g(x)\big)$$
+
+On lit « grand O de $g$ » et « petit o de $g$ ». Lorsque le point $a$ est clair, on écrit simplement $f = O(g)$ et $f = o(g)$.
+:::
+
+::: remarque Une écriture équivalente, très commode
+Dire que $f(x) = o\big(g(x)\big)$, c’est dire que $f(x) = \varepsilon(x)\,g(x)$ avec $\varepsilon(x) \xrightarrow[x \to a]{} 0$ : il suffit de poser $\varepsilon = \frac{f}{g}$. C’est sous cette forme que le chapitre « Fonctions d’une variable réelle… » a écrit le développement limité à l’ordre $1$, avec le reste $h\,\varepsilon(h)$, qui est un $o(h)$. De même, $f = O(g)$ signifie $f = \beta\,g$ avec $\beta$ bornée au voisinage de $a$.
+:::
+
+::: exemple Premiers exemples
+- En $0$ : $x^2 = o(x)$, car $\frac{x^2}{x} = x \longrightarrow 0$. De même, $x^3 = o(x^2)$.
+- En $0$ : $x\sin\frac{1}{x} = O(x)$, car le quotient $\sin\frac{1}{x}$ est borné par $1$ ; mais ce n’est pas un $o(x)$, car $\sin\frac{1}{x}$ ne tend pas vers $0$.
+- En $+\infty$ : $x = o(x^2)$ ; $\sin x = O(1)$.
+- En tout point : $f = O(1)$ signifie que $f$ est bornée au voisinage de $a$, et $f = o(1)$ signifie que $f$ tend vers $0$ en $a$.
+:::
+
+::: attention Une notation, pas une égalité
+« $f = o(g)$ » énonce une **propriété** de $f$ : « $f$ fait partie des fonctions négligeables devant $g$ ». Ce n’est pas une égalité entre fonctions : en $0$, on a $x^2 = o(x)$ et $x^3 = o(x)$, mais certainement pas $x^2 = x^3$. Le signe « $=$ » se lit de gauche à droite seulement : on n’écrit jamais $o(x) = x^2$.
+:::
+
+### 3. L’équivalence
+
+Deux fonctions sont équivalentes quand leur **rapport** tend vers $1$ : elles sont égales, à une erreur **relative** près qui tend vers $0$.
+
+::: definition Fonctions équivalentes
+On dit que $f$ est **équivalente** à $g$ au voisinage de $a$ si $\frac{f(x)}{g(x)} \xrightarrow[x \to a]{} 1$. On note
+$$f(x) \underset{x \to a}{\sim} g(x)$$
+:::
+
+::: theoreme Les deux formulations de l’équivalence
+$$
+\begin{aligned}
+&f(x) \underset{x \to a}{\sim} g(x) \\
+\iff\ &f(x) \underset{x \to a}{=} g(x) + o\big(g(x)\big)
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Les deux conditions disent la même chose du quotient : $\frac{f}{g} \longrightarrow 1$ équivaut à $\frac{f}{g} - 1 = \frac{f - g}{g} \longrightarrow 0$, c’est-à-dire à $f - g = o(g)$.
+:::
+
+::: remarque Pourquoi la seconde forme est la plus utile
+La première forme se vérifie ; la seconde se **calcule**. L’égalité $\sin x = x + o(x)$ peut être additionnée, multipliée, réinjectée dans une autre formule, à condition de traiter correctement le reste $o(x)$. Au contraire, on ne peut presque rien faire avec « $\sin x \sim x$ » en dehors des produits et des quotients (paragraphe 7). C’est cette seconde forme qui mène aux développements limités.
+:::
+
+::: propriete L’équivalence est une relation d’équivalence
+Au voisinage de $a$ : $f \sim f$ ; si $f \sim g$, alors $g \sim f$ ; si $f \sim g$ et $g \sim h$, alors $f \sim h$.
+:::
+
+::: demonstration
+On raisonne sur les quotients : $\frac{f}{f} = 1$ ; si $\frac{f}{g} \longrightarrow 1$, alors $\frac{g}{f} = 1 \Big/ \frac{f}{g} \longrightarrow 1$ ; enfin $\frac{f}{h} = \frac{f}{g} \times \frac{g}{h} \longrightarrow 1 \times 1 = 1$.
+:::
+
+Voici l’outil qui fournit la plupart des équivalents simples : un nombre dérivé non nul.
+
+::: propriete Équivalent tiré d’un nombre dérivé
+Si $f$ est dérivable en $a$ et si $f'(a) \ne 0$, alors
+$$f(a + h) - f(a) \underset{h \to 0}{\sim} f'(a)\,h$$
+:::
+
+::: demonstration
+Pour $h \ne 0$, $\dfrac{f(a + h) - f(a)}{f'(a)\,h}$ est le taux d’accroissement divisé par $f'(a)$ : il tend vers $\frac{f'(a)}{f'(a)} = 1$.
+:::
+
+::: exemple Les équivalents usuels en $0$
+Avec $a = 0$, la propriété précédente donne, pour $\alpha$ réel non nul :
+
+| Fonction | Équivalent en $0$ |
+|---|---|
+| $\sin x$, $\tan x$, $\operatorname{Arctan} x$, $\operatorname{sh} x$ | $x$ |
+| $\ln(1 + x)$ | $x$ |
+| $\mathrm{e}^x - 1$ | $x$ |
+| $(1 + x)^\alpha - 1$ | $\alpha x$ |
+| $1 - \cos x$ | $\dfrac{x^2}{2}$ |
+| $\operatorname{ch} x - 1$ | $\dfrac{x^2}{2}$ |
+
+Les deux dernières lignes ne viennent pas d’un nombre dérivé (il est nul). On écrit $1 - \cos x = 2\sin^2\frac{x}{2}$ et $\operatorname{ch} x - 1 = 2\operatorname{sh}^2\frac{x}{2}$ ; comme $\sin\frac{x}{2} \sim \frac{x}{2}$, le produit donne $2\left(\frac{x}{2}\right)^2 = \frac{x^2}{2}$ (on verra au paragraphe 7 que l’on peut multiplier des équivalents).
+:::
+
+::: exemple Les polynômes
+Un polynôme non nul est équivalent :
+- en $\pm\infty$, à son terme de **plus haut** degré : $3x^4 - x + 2 \sim 3x^4$ ;
+- en $0$, à son terme non nul de **plus bas** degré : $3x^4 - x + 2 \sim 2$ et $x^3 - 5x^2 \sim -5x^2$.
+
+Par exemple, en $+\infty$ : $\frac{3x^4 - x + 2}{3x^4} = 1 - \frac{1}{3x^3} + \frac{2}{3x^4} \longrightarrow 1$.
+:::
+
+### 4. Liens entre les trois relations
+
+::: propriete Liens et transitivité
+Au voisinage de $a$ :
+1. si $f = o(g)$, alors $f = O(g)$ ;
+2. si $f \sim g$, alors $f = O(g)$ et $g = O(f)$ ;
+3. $f \sim g$ équivaut à $f - g = o(g)$, et aussi à $f - g = o(f)$ ;
+4. si $f = O(g)$ et $g = O(h)$, alors $f = O(h)$ ; si $f = o(g)$ et $g = O(h)$, ou si $f = O(g)$ et $g = o(h)$, alors $f = o(h)$.
+:::
+
+::: demonstration
+Idée : tout se lit sur des quotients.
+1. Une fonction qui tend vers $0$ est bornée au voisinage du point.
+2. Les quotients $\frac{f}{g}$ et $\frac{g}{f}$ tendent vers $1$ : ils sont bornés au voisinage de $a$.
+3. La première équivalence est le théorème du paragraphe 3 ; la seconde s’en déduit en échangeant $f$ et $g$, puisque $f \sim g \iff g \sim f$.
+4. On écrit $\frac{f}{h} = \frac{f}{g} \times \frac{g}{h}$ : un produit de deux fonctions bornées est borné, et le produit d’une fonction qui tend vers $0$ par une fonction bornée tend vers $0$.
+:::
+
+::: attention Équivalentes ne veut pas dire « de différence nulle à la limite »
+En $+\infty$, $\sqrt{x^2 + x} \sim x$, car $\frac{\sqrt{x^2 + x}}{x} = \sqrt{1 + \frac{1}{x}} \longrightarrow 1$. Pourtant, avec la quantité conjuguée,
+$$
+\begin{aligned}
+\sqrt{x^2 + x} - x &= \frac{x}{\sqrt{x^2 + x} + x} \\
+&= \frac{1}{\sqrt{1 + \frac{1}{x}} + 1} \longrightarrow \frac{1}{2}
+\end{aligned}
+$$
+Les deux courbes restent à distance $\frac{1}{2}$ l’une de l’autre, mais cette distance devient négligeable devant la taille $x$ des valeurs. Inversement, en $+\infty$, $\mathrm{e}^{-x} - \mathrm{e}^{-2x} \longrightarrow 0$, alors que $\frac{\mathrm{e}^{-x}}{\mathrm{e}^{-2x}} = \mathrm{e}^{x} \longrightarrow +\infty$ : ces deux fonctions ne sont pas équivalentes.
+:::
+
+[IMAGE_2]
+
+### 5. Se ramener en $0$
+
+Pour étudier $f$ près d’un réel $a$, on pose $x = a + h$ : on étudie $h \mapsto f(a + h)$ quand $h \to 0$. Près de $\pm\infty$, on pose $x = \frac{1}{h}$, avec $h \to 0^+$ ou $h \to 0^-$. Ce changement de variable ne change rien aux quotients, et donc aux relations de comparaison.
+
+::: methode Étudier $f$ au voisinage de $a$
+1. Poser $x = a + h$ (ou $x = \frac{1}{h}$ en $\pm\infty$).
+2. Écrire la fonction à l’aide de $h$ et utiliser les résultats connus en $0$.
+3. Revenir à la variable $x$ en remplaçant $h$ par $x - a$ (ou par $\frac{1}{x}$).
+:::
+
+::: exemple
+- En $1$ : avec $x = 1 + h$, $\ln x = \ln(1 + h) \sim h$, donc $\ln x \underset{x \to 1}{\sim} x - 1$.
+- En $\frac{\pi}{2}$ : avec $x = \frac{\pi}{2} + h$, $\cos x = -\sin h \sim -h$, donc $\cos x \underset{x \to \pi/2}{\sim} \frac{\pi}{2} - x$.
+- En $+\infty$ : avec $x = \frac{1}{h}$, $h \to 0^+$, $\mathrm{e}^{1/x} - 1 = \mathrm{e}^h - 1 \sim h$, donc $\mathrm{e}^{1/x} - 1 \underset{x \to +\infty}{\sim} \frac{1}{x}$.
+:::
+
+### 6. Les croissances comparées, en langage $o$
+
+Le chapitre « Techniques fondamentales… » a établi des limites de quotients. Écrites avec le symbole $o$, elles se retiennent mieux et se combinent avec les règles de calcul.
+
+::: theoreme Croissances comparées
+Pour tous réels $\alpha \gt 0$, $\beta \gt 0$ et $\gamma \gt 0$ :
+- en $+\infty$ : $(\ln x)^\beta = o\left(x^\alpha\right)$ et $x^\alpha = o\left(\mathrm{e}^{\gamma x}\right)$ ;
+- en $0^+$ : $|\ln x|^\beta = o\left(\dfrac{1}{x^\alpha}\right)$ ;
+- entre puissances, si $\alpha \lt \beta$ : $x^\alpha = o\left(x^\beta\right)$ en $+\infty$, et $x^\beta = o\left(x^\alpha\right)$ en $0^+$.
+:::
+
+::: demonstration
+Ce sont exactement les limites connues : $\frac{(\ln x)^\beta}{x^\alpha} \longrightarrow 0$ et $\frac{x^\alpha}{\mathrm{e}^{\gamma x}} \longrightarrow 0$ en $+\infty$, $\frac{|\ln x|^\beta}{1/x^\alpha} = x^\alpha|\ln x|^\beta \longrightarrow 0$ en $0^+$. Enfin $\frac{x^\alpha}{x^\beta} = x^{\alpha - \beta}$, avec $\alpha - \beta \lt 0$, tend vers $0$ en $+\infty$, et son inverse tend vers $0$ en $0^+$.
+:::
+
+::: retenir
+En $+\infty$ : logarithme $\ll$ puissance $\ll$ exponentielle. En $0^+$ : $|\ln x|$ explose moins vite que n’importe quelle puissance négative de $x$. Entre puissances : en $+\infty$, la plus grande puissance l’emporte ; en $0$, c’est la plus petite.
+:::
+
+Un $o$ décrit un comportement **à la limite**, pas pour des valeurs modérées. La figure montre le quotient $\frac{\ln x}{\sqrt{x}}$ : il commence par croître, atteint son maximum $\frac{2}{\mathrm{e}} \approx 0{,}74$ en $x = \mathrm{e}^2 \approx 7{,}4$, puis décroît très lentement vers $0$.
+
+[IMAGE_3]
+
+### 7. Les règles de calcul
+
+::: propriete Règles pour $o$ et $O$
+Au voisinage de $a$, pour tout réel $\lambda$ :
+1. si $f_1 = o(g)$ et $f_2 = o(g)$, alors $f_1 + f_2 = o(g)$ et $\lambda f_1 = o(g)$ ;
+2. si $f = o(g)$, alors $f\,u = o(g\,u)$ pour toute fonction $u$ qui ne s’annule pas au voisinage de $a$ ; si $f_1 = o(g_1)$ et $f_2 = O(g_2)$, alors $f_1 f_2 = o(g_1 g_2)$ ;
+3. les mêmes règles valent pour $O$.
+
+En abrégé : $o(g) + o(g) = o(g)$, $\lambda\,o(g) = o(g)$, $u\,o(g) = o(ug)$, $o(g_1)\,O(g_2) = o(g_1g_2)$.
+:::
+
+::: demonstration
+On revient aux quotients. Par exemple, $\frac{f_1 + f_2}{g} = \frac{f_1}{g} + \frac{f_2}{g} \longrightarrow 0$, et $\frac{f_1 f_2}{g_1 g_2} = \frac{f_1}{g_1} \times \frac{f_2}{g_2}$ est le produit d’une fonction qui tend vers $0$ par une fonction bornée.
+:::
+
+::: propriete Règles pour les puissances de $x$, en $0$
+Pour des entiers naturels $p$ et $q$ :
+- $x^p\,o\left(x^q\right) = o\left(x^{p + q}\right)$ et $o\left(x^p\right)\,o\left(x^q\right) = o\left(x^{p + q}\right)$ ;
+- si $p \le q$ : $o\left(x^q\right) = o\left(x^p\right)$ et $o\left(x^p\right) + o\left(x^q\right) = o\left(x^p\right)$ ;
+- si $p \lt q$ : $x^q = o\left(x^p\right)$.
+
+Ainsi, dans une somme, seul compte le $o$ de **plus petit exposant** : il absorbe tous les termes de degré supérieur.
+:::
+
+::: propriete Règles pour les équivalents
+Si $f_1 \sim g_1$ et $f_2 \sim g_2$ au voisinage de $a$ :
+1. **produit** : $f_1 f_2 \sim g_1 g_2$ ;
+2. **quotient** : $\dfrac{f_1}{f_2} \sim \dfrac{g_1}{g_2}$ ;
+3. **puissance fixe** : $f_1^\alpha \sim g_1^\alpha$ pour tout réel $\alpha$ fixé, si $f_1$ et $g_1$ sont strictement positives ; $|f_1| \sim |g_1|$ ;
+4. **substitution** : si $f(y) \underset{y \to b}{\sim} g(y)$ et si $\varphi(x) \xrightarrow[x \to a]{} b$, avec $\varphi(x) \ne b$ pour $x$ voisin de $a$, alors $f\big(\varphi(x)\big) \underset{x \to a}{\sim} g\big(\varphi(x)\big)$.
+:::
+
+::: demonstration
+1, 2 et 3 : opérations sur les limites des quotients, par exemple $\frac{f_1^\alpha}{g_1^\alpha} = \left(\frac{f_1}{g_1}\right)^\alpha \longrightarrow 1^\alpha = 1$, par continuité de $t \mapsto t^\alpha$ en $1$. Pour 4, le quotient $\frac{f(y)}{g(y)}$ tend vers $1$ quand $y \to b$, $y \ne b$ ; par composition des limites, $\frac{f(\varphi(x))}{g(\varphi(x))}$ tend vers $1$ quand $x \to a$.
+:::
+
+::: exemple Substituer
+Comme $\ln(1 + y) \sim y$ en $0$ et $\frac{1}{x^2} \longrightarrow 0$ en $+\infty$ : $\ln\left(1 + \frac{1}{x^2}\right) \underset{x \to +\infty}{\sim} \frac{1}{x^2}$. De même, $\sin(3x) \underset{x \to 0}{\sim} 3x$ et $\mathrm{e}^{x^2} - 1 \underset{x \to 0}{\sim} x^2$.
+:::
+
+::: attention Les quatre erreurs à ne jamais commettre
+1. **Additionner des équivalents.** En $0$, $\tan x \sim x$ et $\sin x \sim x$, mais $\tan x - \sin x$ n’est pas « équivalent à $0$ » : on verra que $\tan x - \sin x \sim \frac{x^3}{2}$. Pour une somme, on passe aux développements limités, ou l’on factorise.
+2. **Composer à gauche.** En $+\infty$, $x^2 + x \sim x^2$, mais $\frac{\mathrm{e}^{x^2 + x}}{\mathrm{e}^{x^2}} = \mathrm{e}^x \longrightarrow +\infty$ : les exponentielles ne sont pas équivalentes. En fait, $\mathrm{e}^{f} \sim \mathrm{e}^{g}$ si et seulement si $f - g \longrightarrow 0$. Le logarithme pose le même problème lorsque $g$ tend vers $1$ ; en revanche, si $g$ tend vers $0$ ou vers $+\infty$, on peut passer au logarithme (voir les exercices).
+3. **Élever à une puissance qui varie.** $1 + \frac{1}{n} \sim 1$, mais $\left(1 + \frac{1}{n}\right)^n \longrightarrow \mathrm{e} \ne 1$ (chapitre « Nombres réels et suites numériques »).
+4. **Écrire $f \sim 0$.** Cela voudrait dire que $f$ est nulle au voisinage de $a$ : cette écriture est toujours le signe d’une erreur.
+:::
+
+::: methode Calculer une limite avec des équivalents
+1. Écrire l’expression comme un **produit** ou un **quotient** de facteurs simples (factoriser si besoin).
+2. Remplacer chaque facteur par un équivalent simple : équivalents usuels, substitution, polynômes.
+3. Conclure avec la conservation de la limite (paragraphe 9).
+4. Si une somme résiste, parce que ses termes se compensent, passer aux développements limités (partie II).
+:::
+
+::: exemple
+Déterminons $\lim\limits_{x \to 0} \dfrac{1 - \cos(3x)}{x\operatorname{Arctan}(2x)}$. Par substitution, $1 - \cos(3x) \sim \frac{(3x)^2}{2} = \frac{9x^2}{2}$ et $\operatorname{Arctan}(2x) \sim 2x$. Par produit et quotient :
+$$\frac{1 - \cos(3x)}{x\operatorname{Arctan}(2x)} \underset{x \to 0}{\sim} \frac{9x^2/2}{2x^2} = \frac{9}{4}$$
+La limite vaut donc $\frac{9}{4}$.
+:::
+
+### 8. Obtenir un équivalent par encadrement
+
+::: theoreme Équivalent par encadrement
+Soient $f$, $g$, $h$ trois fonctions réelles telles que $f \le g \le h$ au voisinage de $a$. Si $f(x) \underset{x \to a}{\sim} h(x)$, alors $g(x) \underset{x \to a}{\sim} f(x)$.
+:::
+
+::: demonstration
+Idée : diviser l’encadrement par $f$, en tenant compte de son signe. Comme $\frac{h}{f} \longrightarrow 1$, la fonction $f$ ne s’annule pas au voisinage de $a$ (sauf peut-être en $a$). Soit $x$ un tel point. Si $f(x) \gt 0$, on obtient $1 \le \frac{g(x)}{f(x)} \le \frac{h(x)}{f(x)}$ ; si $f(x) \lt 0$, les inégalités se renversent : $\frac{h(x)}{f(x)} \le \frac{g(x)}{f(x)} \le 1$. Dans les deux cas, $\frac{g(x)}{f(x)}$ est compris entre $1$ et $\frac{h(x)}{f(x)}$, donc
+$$\left|\frac{g(x)}{f(x)} - 1\right| \le \left|\frac{h(x)}{f(x)} - 1\right|$$
+Le majorant tend vers $0$, donc $\frac{g}{f} \longrightarrow 1$.
+:::
+
+::: exemple La partie entière
+Pour tout réel $x$, $x - 1 \lt \lfloor x \rfloor \le x$. En $+\infty$, $x - 1 \sim x$ : par encadrement, $\lfloor x \rfloor \underset{x \to +\infty}{\sim} x$. La partie entière fait des sauts, mais, vue de loin, elle se confond avec la droite $y = x$ au sens du quotient.
+:::
+
+[IMAGE_4]
+
+### 9. Propriétés conservées par équivalence
+
+À quoi sert un équivalent ? À remplacer une fonction compliquée par une fonction simple **qui a la même limite et le même signe**.
+
+::: theoreme Limite et signe
+Si $f(x) \underset{x \to a}{\sim} g(x)$ :
+1. si $g$ admet une limite $\ell$ en $a$ (finie ou infinie), alors $f$ admet la même limite $\ell$ ;
+2. $f$ et $g$ ont le même signe strict au voisinage de $a$ (sauf peut-être en $a$).
+:::
+
+::: demonstration
+1. On écrit $f = \frac{f}{g} \times g$ : le premier facteur tend vers $1$, le second vers $\ell$, et le produit tend vers $1 \times \ell = \ell$ (aucune forme indéterminée).
+2. Comme $\frac{f}{g} \longrightarrow 1$, on a $\frac{f}{g} \ge \frac{1}{2} \gt 0$ au voisinage de $a$ : $f$ et $g$ ont le même signe.
+:::
+
+::: attention Ce qui n’est pas conservé
+- La différence : $f \sim g$ n’entraîne pas $f - g \longrightarrow 0$ (paragraphe 4).
+- La monotonie : $x + 2\sin x \sim x$ en $+\infty$, mais $x + 2\sin x$ n’est monotone sur aucun intervalle $\left[A\,;+\infty\right[$, car sa dérivée $1 + 2\cos x$ change de signe sur chaque période.
+- Les dérivées : la dérivée $1 + 2\cos x$ n’est pas équivalente à la dérivée $1$ de $x$.
+:::
+
+## II. Développements limités
+
+### 1. Approcher une fonction par un polynôme
+
+La tangente approche une fonction dérivable près d’un point avec une erreur négligeable devant $h$. Peut-on faire mieux avec un polynôme de degré $2$, $3$, … ? La figure montre l’exponentielle et trois polynômes : plus le degré augmente, plus le polynôme « colle » longtemps à la courbe autour de $0$.
+
+[IMAGE_5]
+
+::: definition Développement limité
+Soient $n \in \mathbb{N}$ et $f$ définie au voisinage de $a$ (sauf peut-être en $a$). On dit que $f$ admet un **développement limité à l’ordre $n$ en $a$** s’il existe des réels $c_0, c_1, \dots, c_n$ tels que
+$$
+\begin{aligned}
+f(a + h) \underset{h \to 0}{=}\ &c_0 + c_1 h + \dots + c_n h^n \\
+&+ o\left(h^n\right)
+\end{aligned}
+$$
+Le polynôme $c_0 + c_1 h + \dots + c_n h^n$ est la **partie régulière** du développement. Avec la variable $x = a + h$ :
+$$f(x) = \sum_{k=0}^{n} c_k (x - a)^k + o\big((x - a)^n\big)$$
+:::
+
+On abrège souvent « développement limité à l’ordre $n$ en $a$ » en « $\mathrm{DL}_n(a)$ ». D’après la méthode du paragraphe I.5, il suffit de savoir développer **en $0$**.
+
+::: theoreme Unicité, troncature
+1. **Unicité.** Si $f$ admet un développement limité à l’ordre $n$ en $a$, ses coefficients $c_0, \dots, c_n$ sont uniques.
+2. **Troncature.** Si $f$ admet le développement $f(a + h) = \sum\limits_{k=0}^{n} c_k h^k + o\left(h^n\right)$, alors pour tout $p \le n$, $f$ admet un développement à l’ordre $p$, obtenu en ne gardant que les termes de degré au plus $p$ :
+   $$f(a + h) = \sum_{k=0}^{p} c_k h^k + o\left(h^p\right)$$
+:::
+
+::: demonstration
+Troncature : pour $k \gt p$, $c_k h^k = o\left(h^p\right)$, et $o\left(h^n\right) = o\left(h^p\right)$ ; une somme de termes $o\left(h^p\right)$ est un $o\left(h^p\right)$.
+
+Unicité, par l’absurde. Supposons deux développements de coefficients $(c_k)$ et $(d_k)$, différents. Leur différence donne
+$$\sum_{k=0}^{n} (c_k - d_k)\,h^k = o\left(h^n\right)$$
+Idée : le premier terme non nul l’emporte sur tous les autres. Soit $p$ le plus petit indice tel que $c_p \ne d_p$. En divisant par $h^p$ :
+$$
+\begin{aligned}
+&(c_p - d_p) + \sum_{k=p+1}^{n} (c_k - d_k)\,h^{k-p} \\
+&= o\left(h^{n-p}\right)
+\end{aligned}
+$$
+Quand $h \to 0$, le membre de gauche tend vers $c_p - d_p$, et le membre de droite vers $0$ (car $n - p \ge 0$). Donc $c_p = d_p$ : contradiction.
+:::
+
+L’unicité est l’outil central du chapitre : deux façons de calculer un même développement donnent les **mêmes** coefficients. On l’utilise pour identifier des coefficients inconnus.
+
+::: propriete Fonctions paires, fonctions impaires
+Soit $f$ définie sur un intervalle centré en $0$, admettant le développement $f(x) = \sum\limits_{k=0}^{n} c_k x^k + o\left(x^n\right)$ en $0$.
+- Si $f$ est **paire**, les coefficients d’indice **impair** sont nuls.
+- Si $f$ est **impaire**, les coefficients d’indice **pair** sont nuls.
+:::
+
+::: demonstration
+En remplaçant $x$ par $-x$ (substitution), $f(-x) = \sum\limits_{k=0}^{n} (-1)^k c_k x^k + o\left(x^n\right)$. Si $f$ est paire, $f(-x) = f(x)$ : par unicité, $(-1)^k c_k = c_k$, donc $c_k = 0$ pour $k$ impair. Le cas impair est identique.
+:::
+
+::: theoreme Ordre 0 et continuité, ordre 1 et dérivabilité
+Soit $f$ définie en $a$.
+1. $f$ est continue en $a$ si et seulement si $f(a + h) = f(a) + o(1)$.
+2. $f$ est dérivable en $a$ si et seulement si $f$ admet un développement limité à l’ordre $1$ de la forme
+   $$f(a + h) = f(a) + c_1 h + o(h)$$
+   Dans ce cas, $c_1 = f'(a)$, et la tangente au point d’abscisse $a$ a pour équation $y = f(a) + c_1(x - a)$.
+:::
+
+::: demonstration
+1. C’est la définition de la continuité : $f(a + h) - f(a) \longrightarrow 0$.
+2. C’est la caractérisation du chapitre « Fonctions d’une variable réelle… », réécrite avec le symbole $o$ : le reste $h\,\varepsilon(h)$, avec $\varepsilon(h) \longrightarrow 0$, est exactement un $o(h)$.
+:::
+
+::: attention Un développement à l’ordre $2$ ne garantit pas l’existence de $f''(a)$
+Soit $f(x) = x^3\sin\frac{1}{x}$ pour $x \ne 0$, et $f(0) = 0$. Comme $\left|\frac{f(x)}{x^2}\right| \le |x|$, on a $f(x) = o\left(x^2\right)$ : $f$ admet le développement $f(x) = 0 + 0x + 0x^2 + o\left(x^2\right)$ en $0$. Pourtant $f$ n’est pas deux fois dérivable en $0$ : pour $x \ne 0$, $f'(x) = 3x^2\sin\frac{1}{x} - x\cos\frac{1}{x}$, $f'(0) = 0$, et le taux d’accroissement
+$$\frac{f'(x) - f'(0)}{x} = 3x\sin\frac{1}{x} - \cos\frac{1}{x}$$
+n’a pas de limite en $0$. Un développement à l’ordre $2$ n’assure donc pas l’existence de $f''(a)$.
+:::
+
+### 2. Primitiver un développement limité
+
+Comment obtenir des développements limités ? Il y a deux sources : les **dérivées successives** (formule de Taylor-Young, paragraphe 3) et les **opérations** sur des développements déjà connus (paragraphe 5). Le résultat suivant relie une fonction à sa dérivée ; il sert aussi à démontrer la formule de Taylor-Young.
+
+::: theoreme Primitivation d’un développement limité
+Soient $I$ un intervalle contenant $0$ et $F : I \to \mathbb{R}$ dérivable, de dérivée $f$. Si
+$$f(x) = c_0 + c_1 x + \dots + c_n x^n + o\left(x^n\right)$$
+alors $F$ admet le développement limité à l’ordre $n + 1$ :
+$$
+\begin{aligned}
+F(x) = F(0) &+ c_0 x + \frac{c_1}{2}x^2 + \dots \\
+&+ \frac{c_n}{n + 1}x^{n+1} + o\left(x^{n+1}\right)
+\end{aligned}
+$$
+On primitive terme à terme, **sans oublier la constante $F(0)$**.
+:::
+
+::: demonstration
+Idée : la différence entre $F$ et la primitive du polynôme a une dérivée négligeable devant $x^n$ ; l’inégalité des accroissements finis transforme cette information sur la dérivée en une information sur la fonction.
+
+Notons $P(x) = \sum\limits_{k=0}^{n} c_k x^k$ et $Q(x) = F(0) + \sum\limits_{k=0}^{n} \frac{c_k}{k + 1}x^{k+1}$, de sorte que $Q' = P$ et $Q(0) = F(0)$. La fonction $\varphi = F - Q$ est dérivable sur $I$, avec $\varphi(0) = 0$ et $\varphi'(x) = f(x) - P(x) = o\left(x^n\right)$.
+
+Soit $\varepsilon \gt 0$. Il existe $\delta \gt 0$ tel que $|\varphi'(t)| \le \varepsilon|t|^n$ pour tout $t \in I$ vérifiant $0 \lt |t| \le \delta$. Soit $x \in I$ tel que $0 \lt |x| \le \delta$. Pour tout $t$ strictement compris entre $0$ et $x$, on a $|\varphi'(t)| \le \varepsilon|t|^n \le \varepsilon|x|^n$. L’inégalité des accroissements finis sur le segment d’extrémités $0$ et $x$ donne
+$$
+\begin{aligned}
+|\varphi(x)| &= |\varphi(x) - \varphi(0)| \\
+&\le \varepsilon|x|^n \times |x| = \varepsilon|x|^{n+1}
+\end{aligned}
+$$
+Ainsi $\left|\frac{\varphi(x)}{x^{n+1}}\right| \le \varepsilon$ dès que $0 \lt |x| \le \delta$ : $\varphi(x) = o\left(x^{n+1}\right)$, ce qui est le résultat annoncé.
+:::
+
+::: attention On primitive, on ne dérive pas
+L’opération inverse est fausse en général : la fonction $f(x) = x^3\sin\frac{1}{x}$ ci-dessus vérifie $f(x) = o\left(x^2\right)$, mais $\frac{f'(x)}{x} = 3x\sin\frac{1}{x} - \cos\frac{1}{x}$ ne tend pas vers $0$ : $f'(x)$ n’est pas un $o(x)$. En revanche, **si l’on sait que $f'$ admet un développement**, il est obtenu en dérivant celui de $f$ terme à terme : c’est la primitivation, lue à l’envers, avec l’unicité.
+:::
+
+### 3. La formule de Taylor-Young
+
+::: theoreme Formule de Taylor-Young
+Soient $n \in \mathbb{N}$, $f$ de classe $\mathcal{C}^n$ sur un intervalle $I$ et $a \in I$. Alors $f$ admet un développement limité à l’ordre $n$ en $a$, donné par ses dérivées successives :
+$$f(a + h) \underset{h \to 0}{=} \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}\,h^k + o\left(h^n\right)$$
+:::
+
+::: demonstration
+Idée : une récurrence sur $n$, où la primitivation fait passer la formule de $f'$ à $f$.
+
+Pour $n = 0$ : $f$ est continue en $a$, donc $f(a + h) = f(a) + o(1)$.
+
+Soit $n \ge 1$ ; supposons la formule vraie à l’ordre $n - 1$ pour toute fonction de classe $\mathcal{C}^{n-1}$. Soit $f$ de classe $\mathcal{C}^n$. Sa dérivée $f'$ est de classe $\mathcal{C}^{n-1}$, et ses dérivées successives en $a$ sont les $f^{(k+1)}(a)$ :
+$$
+\begin{aligned}
+f'(a + h) &= \sum_{k=0}^{n-1} \frac{f^{(k+1)}(a)}{k!}\,h^k \\
+&\quad + o\left(h^{n-1}\right)
+\end{aligned}
+$$
+La fonction $h \mapsto f(a + h)$ a pour dérivée $h \mapsto f'(a + h)$. Par primitivation, avec $\frac{1}{k!} \times \frac{1}{k + 1} = \frac{1}{(k+1)!}$ :
+$$
+\begin{aligned}
+f(a + h) &= f(a) + \sum_{k=0}^{n-1} \frac{f^{(k+1)}(a)}{(k+1)!}\,h^{k+1} \\
+&\quad + o\left(h^n\right) \\
+&= \sum_{j=0}^{n} \frac{f^{(j)}(a)}{j!}\,h^j + o\left(h^n\right)
+\end{aligned}
+$$
+en posant $j = k + 1$ et en incluant $f(a)$ comme terme $j = 0$.
+:::
+
+::: remarque À quoi sert la formule de Taylor-Young
+- **Existence** : toute fonction de classe $\mathcal{C}^n$ admet un développement à l’ordre $n$, de coefficients $c_k = \frac{f^{(k)}(a)}{k!}$.
+- **Dérivées** : à l’inverse, si $f$ est de classe $\mathcal{C}^n$ et si l’on a calculé son développement par une autre méthode, l’unicité donne ses dérivées en $a$ : $f^{(k)}(a) = k!\,c_k$.
+- **Limite de la formule** : elle est **locale**. Elle ne dit rien de l’erreur pour une valeur fixée de $h$ ; une majoration explicite viendra avec la formule de Taylor avec reste intégral (chapitre « Intégration »).
+:::
+
+### 4. Les développements limités usuels en $0$
+
+::: theoreme Développements limités usuels (à connaître parfaitement)
+Pour tout $n \in \mathbb{N}$ et tout réel $\alpha$, en $0$ :
+$$
+\begin{aligned}
+\mathrm{e}^x = 1 &+ x + \frac{x^2}{2!} + \dots \\
+&+ \frac{x^n}{n!} + o\left(x^n\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\cos x = 1 &- \frac{x^2}{2!} + \frac{x^4}{4!} - \dots \\
+&+ (-1)^n\frac{x^{2n}}{(2n)!} + o\left(x^{2n+1}\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\sin x = x &- \frac{x^3}{3!} + \frac{x^5}{5!} - \dots \\
+&+ (-1)^n\frac{x^{2n+1}}{(2n+1)!} \\
+&+ o\left(x^{2n+2}\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\operatorname{ch} x = 1 &+ \frac{x^2}{2!} + \frac{x^4}{4!} + \dots \\
+&+ \frac{x^{2n}}{(2n)!} + o\left(x^{2n+1}\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\operatorname{sh} x = x &+ \frac{x^3}{3!} + \frac{x^5}{5!} + \dots \\
+&+ \frac{x^{2n+1}}{(2n+1)!} + o\left(x^{2n+2}\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\frac{1}{1 - x} = 1 &+ x + x^2 + \dots \\
+&+ x^n + o\left(x^n\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\frac{1}{1 + x} = 1 &- x + x^2 - \dots \\
+&+ (-1)^n x^n + o\left(x^n\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\ln(1 + x) = x &- \frac{x^2}{2} + \frac{x^3}{3} - \dots \\
+&+ (-1)^{n-1}\frac{x^n}{n} + o\left(x^n\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\operatorname{Arctan} x = x &- \frac{x^3}{3} + \frac{x^5}{5} - \dots \\
+&+ (-1)^n\frac{x^{2n+1}}{2n + 1} \\
+&+ o\left(x^{2n+2}\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+(1 + x)^\alpha = 1 &+ \alpha x \\
+&+ \frac{\alpha(\alpha - 1)}{2!}x^2 + \dots \\
+&+ a_n x^n + o\left(x^n\right)
+\end{aligned}
+$$
+où le coefficient de $x^k$ vaut
+$$a_k = \frac{\alpha(\alpha - 1)\cdots(\alpha - k + 1)}{k!}$$
+:::
+
+::: demonstration D’où viennent-ils ?
+- **Taylor-Young** pour $\exp$, $\cos$, $\sin$, $\operatorname{ch}$, $\operatorname{sh}$ et $x \mapsto (1 + x)^\alpha$, toutes de classe $\mathcal{C}^\infty$ au voisinage de $0$. Les dérivées successives en $0$ valent $1$ pour l’exponentielle ; elles suivent le cycle $1, 0, -1, 0$ pour le cosinus et $0, 1, 0, -1$ pour le sinus ; elles valent alternativement $1$ et $0$ pour $\operatorname{ch}$ et $\operatorname{sh}$ ; enfin la dérivée $k$-ième de $(1 + x)^\alpha$ est $\alpha(\alpha - 1)\cdots(\alpha - k + 1)(1 + x)^{\alpha - k}$.
+- **Somme géométrique** pour $\frac{1}{1 - x}$ : pour $x \ne 1$,
+  $$\frac{1}{1 - x} = 1 + x + \dots + x^n + \frac{x^{n+1}}{1 - x}$$
+  et $\frac{x^{n+1}}{1 - x} = o\left(x^n\right)$, car son quotient par $x^n$ vaut $\frac{x}{1 - x} \longrightarrow 0$. On remplace ensuite $x$ par $-x$ pour $\frac{1}{1 + x}$.
+- **Primitivation** pour $\ln(1 + x)$, primitive de $\frac{1}{1 + x}$ nulle en $0$, et pour $\operatorname{Arctan} x$, primitive de $\frac{1}{1 + x^2}$ nulle en $0$ ; le développement de $\frac{1}{1 + x^2}$ s’obtient en remplaçant $x$ par $x^2$ dans celui de $\frac{1}{1 + x}$.
+- **Parité** : $\cos$, $\operatorname{ch}$ sont paires ; $\sin$, $\operatorname{sh}$, $\operatorname{Arctan}$ sont impaires. Le coefficient suivant est donc nul, ce qui permet d’écrire, pour le cosinus, $o\left(x^{2n+1}\right)$ au lieu de $o\left(x^{2n}\right)$ : on gagne un ordre gratuitement.
+:::
+
+::: retenir Deux cas particuliers qui servent sans cesse
+Avec $\alpha = \frac{1}{2}$ et $\alpha = -\frac{1}{2}$ :
+$$\sqrt{1 + x} = 1 + \frac{x}{2} - \frac{x^2}{8} + o\left(x^2\right)$$
+$$\frac{1}{\sqrt{1 + x}} = 1 - \frac{x}{2} + \frac{3x^2}{8} + o\left(x^2\right)$$
+:::
+
+Un développement limité est une information **locale**. La figure compare $\ln(1 + x)$ à ses polynômes d’ordre $1$ à $4$ : excellents près de $0$, ils deviennent inutilisables dès que $x$ dépasse $1$, et, au-delà, augmenter l’ordre ne fait qu’aggraver l’écart.
+
+[IMAGE_6]
+
+::: remarque Fonctions à valeurs complexes
+Les définitions et les opérations de ce chapitre s’appliquent aux fonctions à valeurs complexes ; la formule de Taylor-Young aussi, en l’appliquant aux parties réelle et imaginaire. Par exemple, $t \mapsto \mathrm{e}^{\mathrm{i}t}$ a pour dérivée $k$-ième $\mathrm{i}^k\mathrm{e}^{\mathrm{i}t}$, d’où
+$$\mathrm{e}^{\mathrm{i}t} = 1 + \mathrm{i}t - \frac{t^2}{2} + o\left(t^2\right)$$
+dont les parties réelle et imaginaire redonnent les débuts des développements de $\cos t$ et de $\sin t$.
+:::
+
+### 5. Opérations sur les développements limités
+
+On se place en $0$ ; en un point $a$, on applique tout à $h \mapsto f(a + h)$. Dans tout le paragraphe, $f(x) = P(x) + o\left(x^n\right)$ et $g(x) = Q(x) + o\left(x^n\right)$, où $P$ et $Q$ sont des polynômes de degré au plus $n$.
+
+::: theoreme Combinaison linéaire et produit
+1. Pour tous réels $\lambda$ et $\mu$ : $\lambda f + \mu g = \lambda P + \mu Q + o\left(x^n\right)$.
+2. $fg = T_n(PQ) + o\left(x^n\right)$, où $T_n(PQ)$ désigne le polynôme $PQ$ **tronqué** à l’ordre $n$ : on ne garde que ses termes de degré au plus $n$.
+:::
+
+::: demonstration
+1. Règles de calcul sur les $o$.
+2. En développant :
+   $$
+   \begin{aligned}
+   fg = PQ &+ P\,o\left(x^n\right) + Q\,o\left(x^n\right) \\
+   &+ o\left(x^n\right)o\left(x^n\right)
+   \end{aligned}
+   $$
+   Les polynômes $P$ et $Q$ sont bornés au voisinage de $0$, donc $P\,o\left(x^n\right) = o\left(x^n\right)$ et $Q\,o\left(x^n\right) = o\left(x^n\right)$ ; de plus $o\left(x^n\right)o\left(x^n\right) = o\left(x^{2n}\right) = o\left(x^n\right)$. Enfin, les termes de $PQ$ de degré strictement supérieur à $n$ sont des $o\left(x^n\right)$.
+:::
+
+::: exemple Le produit $\mathrm{e}^x\sin x$ à l’ordre $3$
+On écrit $\mathrm{e}^x = 1 + x + \frac{x^2}{2} + \frac{x^3}{6} + o\left(x^3\right)$ et $\sin x = x - \frac{x^3}{6} + o\left(x^3\right)$, puis on ne calcule que les produits de degré au plus $3$, rangés par degré :
+- degré $1$ : $1 \times x = x$ ;
+- degré $2$ : $x \times x = x^2$ ;
+- degré $3$ : $1 \times \left(-\frac{x^3}{6}\right) + \frac{x^2}{2} \times x = \frac{x^3}{3}$.
+
+Donc $\mathrm{e}^x\sin x = x + x^2 + \frac{x^3}{3} + o\left(x^3\right)$.
+:::
+
+::: theoreme Quotient
+Si $g(0) \ne 0$, c’est-à-dire $Q(0) \ne 0$, alors $\frac{f}{g}$ admet un développement limité à l’ordre $n$ en $0$. Pour le calculer, on écrit
+$$\frac{1}{g(x)} = \frac{1}{Q(0)} \times \frac{1}{1 + u(x)}$$
+avec $u(x) = \frac{g(x)}{Q(0)} - 1$, qui tend vers $0$, puis on substitue $u$ dans
+$$
+\begin{aligned}
+\frac{1}{1 + u} = 1 &- u + u^2 - \dots \\
+&+ (-1)^n u^n + o\left(u^n\right)
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Le polynôme $\frac{Q(x)}{Q(0)} - 1$ n’a pas de terme constant : $u(x) = O(x)$, donc $u^k = O\left(x^k\right)$ et $o\left(u^n\right) = o\left(x^n\right)$. On développe chaque puissance $u^k$ par produits, on tronque à l’ordre $n$ et on multiplie par le développement de $f$.
+:::
+
+::: exemple La tangente à l’ordre $3$
+Comme $\cos x = 1 - \frac{x^2}{2} + o\left(x^3\right)$, on pose $u = -\frac{x^2}{2} + o\left(x^3\right)$. Alors $u^2 = O\left(x^4\right) = o\left(x^3\right)$, et
+$$
+\begin{aligned}
+\frac{1}{\cos x} &= 1 - u + o\left(x^3\right) \\
+&= 1 + \frac{x^2}{2} + o\left(x^3\right)
+\end{aligned}
+$$
+Puis, par produit avec $\sin x = x - \frac{x^3}{6} + o\left(x^3\right)$ :
+$$
+\begin{aligned}
+\tan x &= \left(x - \frac{x^3}{6}\right)\left(1 + \frac{x^2}{2}\right) + o\left(x^3\right) \\
+&= x + \frac{x^3}{2} - \frac{x^3}{6} + o\left(x^3\right)
+\end{aligned}
+$$
+::: formule
+$$\tan x = x + \frac{x^3}{3} + o\left(x^3\right)$$
+:::
+Comme $\tan$ est impaire, le coefficient de $x^4$ est nul : on peut même écrire $o\left(x^4\right)$.
+:::
+
+::: methode Composer deux développements (sur des exemples)
+Pour développer $g\big(u(x)\big)$ en $0$ :
+1. **Si $u(x) \longrightarrow 0$** : on substitue le développement de $u$ dans celui de $g$ en $0$, puis on tronque. Si $u(x) = O\left(x^p\right)$ avec $p \ge 1$, alors $u^k = O\left(x^{kp}\right)$ : les puissances $u^k$ telles que $kp \gt n$ partent dans le $o\left(x^n\right)$, ce qui dit jusqu’où développer $g$.
+2. **Si $u(x) \longrightarrow b \ne 0$** : on se ramène au cas précédent en isolant $b$, par exemple $\mathrm{e}^{u} = \mathrm{e}^{b}\,\mathrm{e}^{u - b}$ ou $\ln u = \ln b + \ln\left(1 + \frac{u - b}{b}\right)$.
+:::
+
+::: exemple $\ln(\cos x)$ à l’ordre $4$
+On écrit $\cos x = 1 + u$ avec $u = -\frac{x^2}{2} + \frac{x^4}{24} + o\left(x^4\right)$. Ici $u = O\left(x^2\right)$, donc $u^3 = O\left(x^6\right) = o\left(x^4\right)$ : l’ordre $2$ suffit pour $\ln(1 + u) = u - \frac{u^2}{2} + o\left(u^2\right)$. Comme $u^2 = \frac{x^4}{4} + o\left(x^4\right)$ :
+$$
+\begin{aligned}
+\ln(\cos x) &= -\frac{x^2}{2} + \frac{x^4}{24} - \frac{x^4}{8} + o\left(x^4\right) \\
+&= -\frac{x^2}{2} - \frac{x^4}{12} + o\left(x^4\right)
+\end{aligned}
+$$
+:::
+
+### 6. À quel ordre développer ?
+
+C’est **la** question pratique. Si l’on développe trop loin, on fait des calculs inutiles ; si l’on ne développe pas assez loin, on obtient un résultat faux, ou une égalité sans information comme $0 = o(1)$.
+
+::: methode Factoriser par le terme prépondérant
+1. **Factoriser** chaque morceau par son terme prépondérant, c’est-à-dire le premier terme non nul de son développement : par exemple $\sin x = x\left(1 - \frac{x^2}{6} + o\left(x^2\right)\right)$.
+2. **Compter les puissances** sorties en facteur. Dans un produit $x^p A(x) \times x^q B(x)$, le facteur $x^{p+q}$ « consomme » $p + q$ ordres : pour un résultat à l’ordre $n$, il suffit d’avoir $A$ et $B$ à l’ordre $n - p - q$. Dans un quotient $\frac{x^p A(x)}{x^q B(x)}$, avec $B(0) \ne 0$, il faut $A$ et $B$ à l’ordre $n - p + q$.
+3. **En cas de compensation** des premiers termes (une différence de deux fonctions équivalentes), pousser le développement jusqu’au premier terme qui ne s’annule pas.
+:::
+
+::: exemple Un produit : $\sin x \times \ln(1 + x)$ à l’ordre $4$
+Les deux facteurs commencent par $x$ :
+$$\sin x = x\left(1 - \frac{x^2}{6} + o\left(x^2\right)\right)$$
+$$\ln(1 + x) = x\left(1 - \frac{x}{2} + \frac{x^2}{3} + o\left(x^2\right)\right)$$
+Le facteur $x^2$ consomme deux ordres : il suffit d’avoir les parenthèses à l’ordre $2$, c’est-à-dire $\sin$ et $\ln(1 + x)$ à l’ordre $3$ seulement. Alors
+$$
+\begin{aligned}
+&\sin x\ln(1 + x) \\
+&= x^2\left(1 - \frac{x}{2} + \frac{x^2}{3} - \frac{x^2}{6} + o\left(x^2\right)\right) \\
+&= x^2 - \frac{x^3}{2} + \frac{x^4}{6} + o\left(x^4\right)
+\end{aligned}
+$$
+:::
+
+::: exemple Un quotient : $\dfrac{x}{\mathrm{e}^x - 1}$ à l’ordre $4$
+Le dénominateur commence par $x$ : $\mathrm{e}^x - 1 = x\,(1 + u)$, avec
+$$u = \frac{x}{2} + \frac{x^2}{6} + \frac{x^3}{24} + \frac{x^4}{120} + o\left(x^4\right)$$
+Le facteur $x$ se simplifie : $\frac{x}{\mathrm{e}^x - 1} = \frac{1}{1 + u}$. Pour l’ordre $4$, il faut $u$ à l’ordre $4$, donc l’exponentielle à l’ordre $5$ : **un ordre de plus** que le résultat, à cause du facteur $x$ simplifié. On calcule les puissances de $u$ jusqu’au degré $4$ :
+$$u^2 = \frac{x^2}{4} + \frac{x^3}{6} + \frac{5x^4}{72} + o\left(x^4\right)$$
+$$u^3 = \frac{x^3}{8} + \frac{x^4}{8} + o\left(x^4\right)$$
+$$u^4 = \frac{x^4}{16} + o\left(x^4\right)$$
+puis $\frac{1}{1 + u} = 1 - u + u^2 - u^3 + u^4 + o\left(x^4\right)$, en regroupant degré par degré :
+- $x$ : $-\frac{1}{2}$ ;
+- $x^2$ : $-\frac{1}{6} + \frac{1}{4} = \frac{1}{12}$ ;
+- $x^3$ : $-\frac{1}{24} + \frac{1}{6} - \frac{1}{8} = 0$ ;
+- $x^4$ : $-\frac{1}{120} + \frac{5}{72} - \frac{1}{8} + \frac{1}{16} = -\frac{1}{720}$.
+
+$$\frac{x}{\mathrm{e}^x - 1} = 1 - \frac{x}{2} + \frac{x^2}{12} - \frac{x^4}{720} + o\left(x^4\right)$$
+Le coefficient de $x^3$ nul n’est pas un hasard : $\frac{x}{\mathrm{e}^x - 1} + \frac{x}{2} = \frac{x}{2} \times \frac{\mathrm{e}^x + 1}{\mathrm{e}^x - 1}$ est une fonction paire.
+:::
+
+::: remarque Vérifier avec un logiciel
+Le programme officiel autorise un logiciel pour les calculs purement techniques. Avec la bibliothèque `sympy`, la fonction `series` donne le développement, et `coeff` en extrait les coefficients :
+
+```python
+from sympy import *
+x = symbols('x')
+f = x / (exp(x) - 1)
+s = series(f, x, 0, 5)
+p = s.removeO()
+for k in range(5):
+    print(k, p.coeff(x, k))
+```
+
+Il affiche :
+
+```console
+0 1
+1 -1/2
+2 1/12
+3 0
+4 -1/720
+```
+
+Le logiciel confirme le calcul ; il ne dispense pas de savoir le mener, ni surtout de **prévoir l’ordre** utile.
+:::
+
+::: retenir Le réflexe
+Avant tout calcul : factoriser chaque morceau par son terme prépondérant, compter les puissances de $x$ sorties en facteur, en déduire l’ordre de chaque développement. Écrire le $o$ à chaque ligne : un calcul sans reste est un calcul faux.
+:::
+
+## III. Étude locale d’une fonction
+
+Un développement limité en $a$ contient toute l’information **locale** utile : limite, équivalent, signe, tangente, position de la courbe, nature d’un point critique.
+
+### 1. Équivalent, limite et signe
+
+::: propriete Le premier terme non nul donne un équivalent
+Si $f(a + h) = c_p h^p + o\left(h^p\right)$ avec $c_p \ne 0$, alors
+$$f(a + h) \underset{h \to 0}{\sim} c_p h^p$$
+En particulier, au voisinage de $a$ (sauf peut-être en $a$), $f(x)$ a le signe de $c_p(x - a)^p$.
+:::
+
+::: demonstration
+Comme $c_p \ne 0$, $o\left(h^p\right) = o\left(c_p h^p\right)$ : la seconde formulation de l’équivalence s’applique. Le signe se conserve par équivalence (partie I).
+:::
+
+::: exemple Le signe de $x - \operatorname{Arctan} x$ près de $0$
+Avec $\operatorname{Arctan} x = x - \frac{x^3}{3} + o\left(x^3\right)$ : $x - \operatorname{Arctan} x = \frac{x^3}{3} + o\left(x^3\right) \sim \frac{x^3}{3}$. Au voisinage de $0$, cette différence est donc strictement positive pour $x \gt 0$ et strictement négative pour $x \lt 0$. De même, on obtient la limite d’une forme indéterminée : $\dfrac{x - \operatorname{Arctan} x}{x^3} \longrightarrow \dfrac{1}{3}$.
+:::
+
+### 2. Tangente et position de la courbe
+
+::: methode Position d’une courbe par rapport à sa tangente
+Supposons
+$$f(a + h) = c_0 + c_1 h + c_p h^p + o\left(h^p\right)$$
+où $c_p h^p$ est le premier terme non nul après le degré $1$ ($p \ge 2$, $c_p \ne 0$). La tangente $T$ au point d’abscisse $a$ a pour équation $y = c_0 + c_1(x - a)$, et l’écart entre la courbe et $T$ est équivalent à $c_p(x - a)^p$ :
+- si $p$ est **pair**, la courbe est localement **au-dessus** de $T$ si $c_p \gt 0$, **au-dessous** si $c_p \lt 0$ ;
+- si $p$ est **impair**, l’écart change de signe en $a$ : la courbe **traverse** sa tangente. On parle de **point d’inflexion**.
+:::
+
+::: exemple La courbe de $\operatorname{Arctan}$ au point d’abscisse $1$
+On développe la dérivée, puis on primitive. Avec $x = 1 + h$ :
+$$
+\begin{aligned}
+\frac{1}{1 + (1 + h)^2} &= \frac{1}{2 + 2h + h^2} \\
+&= \frac{1}{2} \times \frac{1}{1 + h + \frac{h^2}{2}} \\
+&= \frac{1}{2} - \frac{h}{2} + \frac{h^2}{4} + o\left(h^2\right)
+\end{aligned}
+$$
+(en substituant $u = h + \frac{h^2}{2}$ dans $1 - u + u^2 + o\left(u^2\right)$, avec $u^2 = h^2 + o\left(h^2\right)$). Par primitivation, avec $\operatorname{Arctan} 1 = \frac{\pi}{4}$ :
+$$
+\begin{aligned}
+\operatorname{Arctan}(1 + h) = \frac{\pi}{4} &+ \frac{h}{2} - \frac{h^2}{4} \\
+&+ \frac{h^3}{12} + o\left(h^3\right)
+\end{aligned}
+$$
+La tangente au point d’abscisse $1$ a pour équation $y = \frac{\pi}{4} + \frac{x - 1}{2}$. L’écart est équivalent à $-\frac{(x - 1)^2}{4} \lt 0$ : la courbe est localement **au-dessous** de sa tangente.
+:::
+
+[IMAGE_7]
+
+::: exemple Un point d’inflexion : la tangente en $0$
+D’après le paragraphe II.5, $\tan x = x + \frac{x^3}{3} + o\left(x^4\right)$. La tangente à l’origine est la droite $y = x$, et $\tan x - x \sim \frac{x^3}{3}$ change de signe en $0$ : la courbe traverse sa tangente, l’origine est un point d’inflexion.
+:::
+
+[IMAGE_8]
+
+### 3. Extremums locaux : les conditions d’ordre 2
+
+Le chapitre « Fonctions d’une variable réelle… » a établi la **condition nécessaire d’ordre 1** : si $f$, dérivable, admet un extremum local en un point $a$ intérieur à $I$, alors $f'(a) = 0$. Réciproquement, un point critique n’est pas toujours un extremum ($x^3$ en $0$). Le développement à l’ordre $2$ permet souvent de trancher.
+
+::: theoreme Conditions d’ordre 2
+Soient $f$ de classe $\mathcal{C}^2$ sur $I$ et $a$ un point intérieur à $I$.
+1. **Condition nécessaire.** Si $f$ admet un minimum local en $a$, alors $f'(a) = 0$ et $f''(a) \ge 0$. (Pour un maximum local : $f'(a) = 0$ et $f''(a) \le 0$.)
+2. **Condition suffisante.** Si $f'(a) = 0$ et $f''(a) \gt 0$, alors $f$ admet un minimum local **strict** en $a$. (Si $f'(a) = 0$ et $f''(a) \lt 0$ : maximum local strict.)
+:::
+
+::: demonstration
+Idée : en un point critique, la formule de Taylor-Young dit que la courbe ressemble à la parabole $y = f(a) + \frac{f''(a)}{2}(x - a)^2$.
+
+**Condition suffisante.** Si $f'(a) = 0$, la formule de Taylor-Young à l’ordre $2$ donne
+$$f(a + h) - f(a) = \frac{f''(a)}{2}h^2 + o\left(h^2\right)$$
+Si $f''(a) \gt 0$, cette différence est équivalente à $\frac{f''(a)}{2}h^2$, strictement positive pour $h \ne 0$ voisin de $0$ : $f(a + h) \gt f(a)$, c’est un minimum local strict.
+
+**Condition nécessaire.** Si $f$ admet un minimum local en $a$, intérieur, alors $f'(a) = 0$ (ordre $1$). Si l’on avait $f''(a) \lt 0$, la condition suffisante appliquée à $-f$ donnerait un maximum local strict : $f(a + h) \lt f(a)$ pour $h \ne 0$ petit, ce qui contredit le minimum. Donc $f''(a) \ge 0$.
+:::
+
+::: exemple La fonction $x \mapsto x^2\mathrm{e}^{-x}$
+Pour $f(x) = x^2\mathrm{e}^{-x}$ : $f'(x) = x(2 - x)\,\mathrm{e}^{-x}$ s’annule en $0$ et en $2$, et $f''(x) = \left(x^2 - 4x + 2\right)\mathrm{e}^{-x}$.
+- $f''(0) = 2 \gt 0$ : minimum local strict en $0$, où la courbe ressemble à la parabole $y = x^2$.
+- $f''(2) = -2\,\mathrm{e}^{-2} \lt 0$ : maximum local strict en $2$, de valeur $f(2) = 4\,\mathrm{e}^{-2} \approx 0{,}54$.
+:::
+
+[IMAGE_9]
+
+::: attention Quand $f''(a) = 0$, l’ordre $2$ ne décide pas
+Les fonctions $x^4$, $-x^4$ et $x^3$ vérifient toutes $f'(0) = f''(0) = 0$ : la première a un minimum en $0$, la deuxième un maximum, la troisième aucun extremum. On pousse alors le développement jusqu’au premier terme non nul $c_p h^p$ après la constante : si $p$ est **pair**, c’est un extremum (minimum si $c_p \gt 0$, maximum si $c_p \lt 0$) ; si $p$ est **impair**, ce n’en est pas un. Par exemple, $\operatorname{ch} x + \cos x = 2 + \frac{x^4}{12} + o\left(x^4\right)$ : minimum local strict en $0$, bien que la dérivée seconde y soit nulle.
+:::
+
+### 4. Asymptotes et position
+
+::: methode Branche infinie : asymptote et position
+En $+\infty$ : factoriser le terme prépondérant, poser $u = \frac{1}{x}$, qui tend vers $0^+$, et développer en $u$. Si l’on obtient
+$$f(x) = ax + b + \frac{c}{x^k} + o\left(\frac{1}{x^k}\right)$$
+avec $c \ne 0$ et $k \ge 1$, alors :
+- la droite $\Delta : y = ax + b$ est **asymptote** à la courbe, car $f(x) - (ax + b) \longrightarrow 0$ ;
+- l’écart $f(x) - (ax + b)$ est équivalent à $\frac{c}{x^k}$ : son signe donne la **position** de la courbe par rapport à $\Delta$.
+
+En $-\infty$, même méthode avec $u \to 0^-$ ; attention à $\sqrt{x^2} = |x| = -x$ lorsque $x \lt 0$.
+:::
+
+::: exemple La fonction $f(x) = \sqrt{\dfrac{x^3}{x - 1}}$
+Le quotient $\frac{x^3}{x - 1}$ est positif ou nul pour $x \le 0$ ou $x \gt 1$ : $f$ est définie sur $\left]-\infty\,;0\right] \cup \left]1\,;+\infty\right[$. Pour $|x| \gt 1$, on factorise par $x^2$ sous la racine :
+$$f(x) = \sqrt{x^2 \times \frac{1}{1 - \frac{1}{x}}} = |x|\left(1 - u\right)^{-1/2}$$
+avec $u = \frac{1}{x}$. Avec $(1 - u)^{-1/2} = 1 + \frac{u}{2} + \frac{3u^2}{8} + o\left(u^2\right)$ :
+- en $+\infty$, $|x| = x$ et $f(x) = x + \frac{1}{2} + \frac{3}{8x} + o\left(\frac{1}{x}\right)$ : la droite $y = x + \frac{1}{2}$ est asymptote, et la courbe est **au-dessus**, car $\frac{3}{8x} \gt 0$ ;
+- en $-\infty$, $|x| = -x$ et $f(x) = -x - \frac{1}{2} - \frac{3}{8x} + o\left(\frac{1}{x}\right)$ : la droite $y = -x - \frac{1}{2}$ est asymptote, et la courbe est encore **au-dessus**, car $-\frac{3}{8x} \gt 0$ pour $x \lt 0$.
+
+Enfin, $f(x) \longrightarrow +\infty$ quand $x \to 1^+$ : la droite $x = 1$ est asymptote verticale.
+:::
+
+[IMAGE_10]
+
+## IV. Relations de comparaison : cas des suites
+
+Une suite est une fonction définie sur $\mathbb{N}$, étudiée en $+\infty$ : tout ce qui précède s’adapte mot pour mot.
+
+::: definition Relations de comparaison pour les suites
+Soient $(u_n)$ et $(v_n)$ deux suites, $(v_n)$ ne s’annulant pas à partir d’un certain rang. On note :
+- $u_n = O(v_n)$ si la suite $\left(\frac{u_n}{v_n}\right)$ est bornée ;
+- $u_n = o(v_n)$ si $\frac{u_n}{v_n} \longrightarrow 0$ ;
+- $u_n \sim v_n$ si $\frac{u_n}{v_n} \longrightarrow 1$, c’est-à-dire $u_n = v_n + o(v_n)$.
+:::
+
+::: propriete Les mêmes règles
+Liens entre les relations, règles de calcul, interdits (somme, composition à gauche, exposant variable), encadrement, conservation du signe et de la limite : tout est identique. De plus, si $f(x) \underset{x \to a}{\sim} g(x)$ et si $x_n \longrightarrow a$ avec $x_n \ne a$, alors $f(x_n) \sim g(x_n)$ (caractérisation séquentielle de la limite).
+:::
+
+::: exemple
+- $\sin\frac{1}{n} \sim \frac{1}{n}$ et $\ln\left(1 + \frac{1}{n^2}\right) \sim \frac{1}{n^2}$, par substitution de $\frac{1}{n}$ et de $\frac{1}{n^2}$, qui tendent vers $0$.
+- Avec la quantité conjuguée, $\sqrt{n + 1} - \sqrt{n} = \dfrac{1}{\sqrt{n + 1} + \sqrt{n}}$. Or $\sqrt{n + 1} \sim \sqrt{n}$ (puissance fixe d’équivalents), donc $\sqrt{n + 1} + \sqrt{n} = 2\sqrt{n} + o\left(\sqrt{n}\right)$, et $\sqrt{n + 1} - \sqrt{n} \sim \dfrac{1}{2\sqrt{n}}$.
+:::
+
+::: theoreme Croissances comparées des suites
+Pour tous réels $\alpha \gt 0$, $\beta \gt 0$ et $a \gt 1$ :
+$$(\ln n)^\beta = o\left(n^\alpha\right)$$
+$$n^\alpha = o\left(a^n\right)$$
+$$a^n = o(n!)$$
+$$n! = o\left(n^n\right)$$
+:::
+
+::: demonstration
+Les deux premières relations sont celles des fonctions, appliquées aux entiers ($a^n = \mathrm{e}^{n\ln a}$, avec $\ln a \gt 0$).
+
+Pour $\frac{a^n}{n!}$ : idée, à partir d’un certain rang, passer de $n$ à $n + 1$ multiplie le quotient par $\frac{a}{n + 1} \le \frac{1}{2}$. Soit $N$ un entier tel que $N \ge 2a$. Pour $n \ge N$, $\frac{a^{n+1}}{(n+1)!} = \frac{a}{n + 1} \times \frac{a^n}{n!} \le \frac{1}{2} \times \frac{a^n}{n!}$, d’où, par récurrence, $0 \lt \frac{a^n}{n!} \le \frac{a^N}{N!} \times \frac{1}{2^{n-N}}$, qui tend vers $0$.
+
+Pour $\frac{n!}{n^n}$ : c’est le produit $\frac{1}{n} \times \frac{2}{n} \times \dots \times \frac{n}{n}$, dont tous les facteurs sont au plus $1$ ; il est donc compris entre $0$ et $\frac{1}{n}$, qui tend vers $0$.
+:::
+
+::: exemple Les nombres harmoniques : $H_n \sim \ln n$
+Soit $H_n = \sum\limits_{k=1}^{n} \frac{1}{k}$. Le chapitre « Nombres réels et suites numériques » a montré que $H_n \longrightarrow +\infty$ ; on précise **à quelle vitesse**. L’inégalité $\ln(1 + t) \le t$ (pour $t \gt -1$) donne, avec $t = \frac{1}{k}$ puis $t = -\frac{1}{k}$ :
+$$\ln(k + 1) - \ln k \le \frac{1}{k} \quad (k \ge 1)$$
+$$\frac{1}{k} \le \ln k - \ln(k - 1) \quad (k \ge 2)$$
+En sommant ces inégalités (les sommes de logarithmes sont télescopiques) :
+$$\ln(n + 1) \le H_n \le 1 + \ln n$$
+Or $\ln(n + 1) = \ln n + \ln\left(1 + \frac{1}{n}\right) \sim \ln n$, et $1 + \ln n \sim \ln n$. Par encadrement, $H_n \sim \ln n$. La divergence est d’une lenteur extrême : $H_n \le 1 + \ln n$ montre qu’il faut $n \ge \mathrm{e}^{99}$, soit plus de $10^{42}$ termes, pour que $H_n$ dépasse $100$.
+:::
+
+[IMAGE_11]
+
+::: remarque Un premier développement asymptotique
+La suite $(H_n - \ln n)$ est décroissante, car
+$$
+\begin{aligned}
+&\big(H_{n+1} - \ln(n + 1)\big) - \big(H_n - \ln n\big) \\
+&= \frac{1}{n + 1} - \big(\ln(n + 1) - \ln n\big) \le 0
+\end{aligned}
+$$
+(seconde inégalité, avec $k = n + 1$), et minorée par $0$, car $H_n \ge \ln(n + 1) \gt \ln n$. Elle converge donc vers un réel $\gamma \approx 0{,}577$, la **constante d’Euler** :
+$$H_n = \ln n + \gamma + o(1)$$
+Chaque terme est négligeable devant le précédent : c’est un **développement asymptotique**.
+:::
+
+## V. Développements asymptotiques
+
+Un développement limité approche une fonction par des puissances entières de $h$. En $+\infty$, ou pour une suite, on rencontre d’autres termes de référence : $\ln n$, $\sqrt{n}$, $\frac{\ln n}{n}$, $\mathrm{e}^{-n}$… Un **développement asymptotique** écrit une fonction ou une suite comme une somme de termes de plus en plus petits, **chacun négligeable devant le précédent**, suivie d’un reste négligeable devant le dernier terme écrit, comme $H_n = \ln n + \gamma + o(1)$. On n’en fait pas de théorie générale : on apprend des méthodes sur des exemples typiques.
+
+### 1. Équations à paramètre : les solutions de $\tan x = x$
+
+::: exemple Une suite définie par une équation
+Pour $n \in \mathbb{N}^*$, notons $I_n = \left]n\pi - \frac{\pi}{2}\,;n\pi + \frac{\pi}{2}\right[$.
+
+**Existence et unicité.** Sur $I_n$, la fonction $\varphi : x \mapsto \tan x - x$ a pour dérivée $\varphi'(x) = \tan^2 x$, positive et nulle seulement en $n\pi$ : $\varphi$ est strictement croissante. Elle tend vers $-\infty$ à droite de $n\pi - \frac{\pi}{2}$ et vers $+\infty$ à gauche de $n\pi + \frac{\pi}{2}$ : par le théorème de la bijection, $\varphi$ s’annule en un unique point $x_n \in I_n$. Comme $\varphi(n\pi) = -n\pi \lt 0$, on a $x_n \gt n\pi$, donc
+$$n\pi \lt x_n \lt n\pi + \frac{\pi}{2}$$
+
+**Premier terme.** En divisant par $n\pi$, cet encadrement donne $\frac{x_n}{n\pi} \longrightarrow 1$ : $x_n \sim n\pi$.
+
+**Deuxième terme.** Posons $\varepsilon_n = n\pi + \frac{\pi}{2} - x_n \in \left]0\,;\frac{\pi}{2}\right[$. Par $\pi$-périodicité de la tangente, $\tan x_n = \tan\left(\frac{\pi}{2} - \varepsilon_n\right) = \frac{1}{\tan\varepsilon_n}$. L’équation $\tan x_n = x_n$ devient $\tan\varepsilon_n = \frac{1}{x_n}$, c’est-à-dire, puisque $\varepsilon_n \in \left]0\,;\frac{\pi}{2}\right[$ :
+$$\varepsilon_n = \operatorname{Arctan}\frac{1}{x_n}$$ Comme $x_n \longrightarrow +\infty$, $\varepsilon_n \longrightarrow 0$ : $x_n = n\pi + \frac{\pi}{2} + o(1)$.
+
+**Troisième terme : on réinjecte.** Comme $\operatorname{Arctan} t \sim t$ en $0$ : $\varepsilon_n \sim \frac{1}{x_n} \sim \frac{1}{n\pi}$, donc
+$$x_n = n\pi + \frac{\pi}{2} - \frac{1}{n\pi} + o\left(\frac{1}{n}\right)$$
+
+**Quatrième terme : on réinjecte encore.** On sait maintenant que $x_n = n\pi\left(1 + \frac{1}{2n} + O\left(\frac{1}{n^2}\right)\right)$, d’où
+$$
+\begin{aligned}
+\frac{1}{x_n} &= \frac{1}{n\pi}\left(1 - \frac{1}{2n} + O\left(\frac{1}{n^2}\right)\right) \\
+&= \frac{1}{n\pi} - \frac{1}{2\pi n^2} + O\left(\frac{1}{n^3}\right)
+\end{aligned}
+$$
+et, avec $\operatorname{Arctan} t = t + O\left(t^3\right)$, $\varepsilon_n = \frac{1}{n\pi} - \frac{1}{2\pi n^2} + O\left(\frac{1}{n^3}\right)$. Finalement :
+$$
+\begin{aligned}
+x_n = n\pi &+ \frac{\pi}{2} - \frac{1}{n\pi} \\
+&+ \frac{1}{2\pi n^2} + O\left(\frac{1}{n^3}\right)
+\end{aligned}
+$$
+:::
+
+[IMAGE_12]
+
+Le tableau compare $x_n$, calculé numériquement ($x_1 \approx 4{,}493\,4$, $x_{10} \approx 32{,}956\,4$, $x_{100} \approx 315{,}726\,9$), au développement arrêté après $3$ termes, puis après $4$ termes (écarts en valeur absolue) : chaque terme ajouté améliore nettement l’approximation, et d’autant plus que $n$ est grand.
+
+| $n$ | $3$ termes | $4$ termes |
+|---|---|---|
+| $1$ | $9{,}9 \times 10^{-2}$ | $6{,}0 \times 10^{-2}$ |
+| $10$ | $1{,}5 \times 10^{-3}$ | $9{,}4 \times 10^{-5}$ |
+| $100$ | $1{,}6 \times 10^{-5}$ | $1{,}0 \times 10^{-7}$ |
+
+::: methode Développer la solution d’une équation à paramètre
+1. Établir l’existence et l’unicité de la solution, et l’**encadrer** grossièrement.
+2. En tirer un premier terme (un équivalent, ou une limite).
+3. **Réinjecter** : remplacer, dans l’équation, la solution par ce que l’on sait déjà ; chaque passage fournit le terme suivant. Il est souvent commode d’isoler l’écart avec le terme connu (ici $\varepsilon_n$) et d’écrire l’équation qu’il vérifie.
+:::
+
+### 2. Fonctions réciproques
+
+Pour développer une réciproque, on combine l’**existence**, donnée par la formule de Taylor-Young, et l’**identification** des coefficients, permise par l’unicité.
+
+::: exemple La réciproque de $x \mapsto x + x^3$ en $0$
+La fonction $f : x \mapsto x + x^3$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$, impaire, et $f'(x) = 1 + 3x^2 \gt 0$ : c’est une bijection de $\mathbb{R}$ sur $\mathbb{R}$ (limites $\pm\infty$), et sa réciproque $g$ est de classe $\mathcal{C}^\infty$ (chapitre « Fonctions d’une variable réelle… »), impaire comme $f$, avec $g(0) = 0$.
+
+**Existence.** Par Taylor-Young et parité, $g(y) = ay + by^3 + cy^5 + o\left(y^5\right)$.
+
+**Identification.** Pour tout réel $y$, $f\big(g(y)\big) = y$, c’est-à-dire $g(y) + g(y)^3 = y$. Comme $g(y) = O(y)$, on a $g(y)^3 = a^3y^3 + 3a^2b\,y^5 + o\left(y^5\right)$, donc
+$$
+\begin{aligned}
+&ay + \left(b + a^3\right)y^3 \\
+&+ \left(c + 3a^2b\right)y^5 + o\left(y^5\right) = y
+\end{aligned}
+$$
+Par unicité du développement de $y \mapsto y$ : $a = 1$, $b + a^3 = 0$ et $c + 3a^2 b = 0$, soit $a = 1$, $b = -1$, $c = 3$.
+$$g(y) = y - y^3 + 3y^5 + o\left(y^5\right)$$
+:::
+
+### 3. Suites récurrentes : la vitesse de convergence revisitée
+
+Le chapitre « Fonctions d’une variable réelle… » a décrit, sur des exemples, des convergences géométriques et quadratiques. Les développements limités en donnent une description précise, à partir des dérivées de $f$ au point fixe.
+
+::: theoreme Vitesse de convergence d’une suite $u_{n+1} = f(u_n)$
+Soit $(u_n)$ une suite vérifiant $u_{n+1} = f(u_n)$, qui converge vers $\ell$, avec $u_n \ne \ell$ pour tout $n$ ; on note $e_n = u_n - \ell$.
+1. Si $f$ est de classe $\mathcal{C}^1$ au voisinage de $\ell$ et $f'(\ell) \ne 0$ : $e_{n+1} \sim f'(\ell)\,e_n$.
+2. Si $f$ est de classe $\mathcal{C}^2$ au voisinage de $\ell$, $f'(\ell) = 0$ et $f''(\ell) \ne 0$ : $e_{n+1} \sim \dfrac{f''(\ell)}{2}\,e_n^2$.
+:::
+
+::: demonstration
+Par continuité de $f$, $f(\ell) = \ell$. La formule de Taylor-Young en $\ell$ donne $f(\ell + h) = \ell + f'(\ell)h + o(h)$. Comme $e_n \longrightarrow 0$ avec $e_n \ne 0$, on peut substituer $h = e_n$ :
+$$
+\begin{aligned}
+e_{n+1} &= f(\ell + e_n) - \ell \\
+&= f'(\ell)\,e_n + o(e_n)
+\end{aligned}
+$$
+ce qui est le premier point. Pour le second, Taylor-Young à l’ordre $2$, avec $f'(\ell) = 0$, donne de même $e_{n+1} = \frac{f''(\ell)}{2}e_n^2 + o\left(e_n^2\right)$.
+:::
+
+::: remarque Lecture
+- Dans le premier cas, $\frac{e_{n+1}}{e_n} \longrightarrow f'(\ell)$ : chaque itération multiplie l’erreur par environ $|f'(\ell)|$. Si $|f'(\ell)| \lt 1$, la convergence est **géométrique** : on gagne environ $-\log_{10}|f'(\ell)|$ décimale exacte par itération.
+- Dans le second cas, la convergence est **quadratique** : l’erreur est élevée au carré à chaque itération, le nombre de décimales exactes double.
+- Si $|f'(\ell)| = 1$, la convergence, quand elle a lieu, peut être très **lente** : c’est le cas de $u_{n+1} = \sin u_n$, étudié en exercice.
+:::
+
+::: exemple Le nombre d’or
+Soit $u_0 = 1$ et $u_{n+1} = 1 + \frac{1}{u_n}$. L’intervalle $\left[\frac{3}{2}\,;2\right]$ est stable par $f : x \mapsto 1 + \frac{1}{x}$ (décroissante, $f(2) = \frac{3}{2}$ et $f\left(\frac{3}{2}\right) = \frac{5}{3}$), contient $u_1 = 2$, et $|f'(x)| = \frac{1}{x^2} \le \frac{4}{9}$ sur cet intervalle : la suite converge vers l’unique point fixe $\phi = \frac{1 + \sqrt{5}}{2}$ (chapitre « Fonctions d’une variable réelle… »). Ici $f'(\phi) = -\frac{1}{\phi^2} \approx -0{,}382$, donc $e_{n+1} \sim -\frac{e_n}{\phi^2}$. Les erreurs alternent de signe (escargot) et l’on gagne environ $0{,}42$ décimale par itération : il faut $n = 15$ pour que $|e_n| \le 10^{-6}$.
+:::
+
+::: exemple La méthode de Newton est quadratique
+Soient $f$ de classe $\mathcal{C}^3$ et $\alpha$ tel que $f(\alpha) = 0$ et $f'(\alpha) \ne 0$. La méthode de Newton itère $N(x) = x - \frac{f(x)}{f'(x)}$. Un calcul de dérivée donne
+$$N'(x) = \frac{f(x)\,f''(x)}{f'(x)^2}$$
+donc $N'(\alpha) = 0$, et en dérivant encore, $N''(\alpha) = \frac{f''(\alpha)}{f'(\alpha)}$. Si $f''(\alpha) \ne 0$, le second point du théorème donne
+$$x_{n+1} - \alpha \sim \frac{f''(\alpha)}{2f'(\alpha)}\,(x_n - \alpha)^2$$
+Pour $f(x) = x^2 - 2$, on retrouve la méthode de Héron $x_{n+1} = \frac{1}{2}\left(x_n + \frac{2}{x_n}\right)$, avec $x_{n+1} - \sqrt{2} \sim \frac{(x_n - \sqrt{2})^2}{2\sqrt{2}}$ : partant de $x_0 = 2$, les erreurs commises par $x_1$, $x_2$, $x_3$, $x_4$ valent environ $8{,}6 \times 10^{-2}$, $2{,}5 \times 10^{-3}$, $2{,}1 \times 10^{-6}$ et $1{,}6 \times 10^{-12}$.
+:::
+
+### 4. Suites d’intégrales : les intégrales de Wallis
+
+Pour $n \in \mathbb{N}$, on pose $W_n = \displaystyle\int_0^{\pi/2} \sin^n t\,\mathrm{d}t$. Quand $n$ augmente, $\sin^n t$ s’écrase vers $0$ partout, sauf près de $\frac{\pi}{2}$ où le sinus vaut $1$ : l’intégrale tend vers $0$, mais à quelle vitesse ?
+
+[IMAGE_13]
+
+::: theoreme Intégrales de Wallis
+1. $W_0 = \frac{\pi}{2}$, $W_1 = 1$, et pour tout $n$, $W_n \gt 0$ et $W_{n+1} \le W_n$.
+2. Pour tout $n$ : $W_{n+2} = \dfrac{n + 1}{n + 2}\,W_n$.
+3. Pour tout $n$ : $(n + 1)\,W_{n+1}W_n = \dfrac{\pi}{2}$.
+4. $W_n \sim \sqrt{\dfrac{\pi}{2n}}$.
+5. Pour tout $n$ : $W_{2n} = \dfrac{(2n)!}{4^n\,(n!)^2} \times \dfrac{\pi}{2}$.
+:::
+
+::: demonstration
+1. Calcul direct pour $W_0$ et $W_1$. Sur $\left[0\,;\frac{\pi}{2}\right]$, $0 \le \sin t \le 1$, donc $0 \le \sin^{n+1} t \le \sin^n t$ : on intègre. Enfin $W_n \gt 0$ : intégrale d’une fonction continue, positive, non identiquement nulle.
+2. Idée : une intégration par parties fait apparaître $\cos^2 t = 1 - \sin^2 t$. On écrit $W_{n+2} = \int_0^{\pi/2} \sin^{n+1} t\,\sin t\,\mathrm{d}t$ et l’on intègre par parties avec $u(t) = \sin^{n+1} t$ et $v(t) = -\cos t$. Le crochet $\left[-\cos t\,\sin^{n+1} t\right]_0^{\pi/2}$ est nul, donc
+   $$
+   \begin{aligned}
+   &W_{n+2} \\
+   &= (n + 1)\int_0^{\pi/2} \cos^2 t\,\sin^n t\,\mathrm{d}t \\
+   &= (n + 1)\left(W_n - W_{n+2}\right)
+   \end{aligned}
+   $$
+   d’où $(n + 2)W_{n+2} = (n + 1)W_n$.
+3. Posons $c_n = (n + 1)W_{n+1}W_n$. D’après 2 :
+   $$
+   \begin{aligned}
+   c_{n+1} &= (n + 2)W_{n+2}W_{n+1} \\
+   &= (n + 1)W_nW_{n+1} = c_n
+   \end{aligned}
+   $$
+   La suite est constante, égale à $c_0 = W_1W_0 = \frac{\pi}{2}$.
+4. Idée : la décroissance coince $W_{n+1}$ entre deux termes dont le rapport tend vers $1$. De $W_{n+2} \le W_{n+1} \le W_n$ et de 2, on tire
+   $$\frac{n + 1}{n + 2} \le \frac{W_{n+1}}{W_n} \le 1$$
+   donc $W_{n+1} \sim W_n$. Alors $(n + 1)W_n^2 \sim (n + 1)W_{n+1}W_n$, qui vaut $\frac{\pi}{2}$ d’après 3, d’où $W_n^2 \sim \frac{\pi}{2(n + 1)} \sim \frac{\pi}{2n}$, puis $W_n \sim \sqrt{\frac{\pi}{2n}}$ (puissance $\frac{1}{2}$ d’équivalents positifs).
+5. En appliquant 2 de proche en proche :
+   $$
+   \begin{aligned}
+   W_{2n} &= \frac{2n - 1}{2n} \times \frac{2n - 3}{2n - 2} \times \dots \\
+   &\quad \times \frac{1}{2} \times W_0
+   \end{aligned}
+   $$
+   Le dénominateur vaut $2 \times 4 \times \dots \times 2n = 2^n\,n!$. Au numérateur, on complète le produit des impairs avec les pairs :
+   $$
+   \begin{aligned}
+   &1 \times 3 \times \dots \times (2n - 1) \\
+   &= \frac{(2n)!}{2 \times 4 \times \dots \times 2n} \\
+   &= \frac{(2n)!}{2^n\,n!}
+   \end{aligned}
+   $$
+   D’où la formule.
+:::
+
+### 5. La formule de Stirling
+
+La factorielle croît plus vite que toute suite géométrique, mais moins vite que $n^n$. La formule de Stirling dit exactement à quelle vitesse. Sa démonstration n’est pas exigible ; elle fait l’objet d’un exercice de ce chapitre, qui utilise justement les intégrales de Wallis.
+
+::: theoreme Formule de Stirling (admise)
+$$n! \sim \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$$
+:::
+
+La figure montre le rapport $r_n = \dfrac{n!}{\sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n}$ : il décroît vers $1$, et il est très proche de $1 + \frac{1}{12n}$ ($r_1 \approx 1{,}084$, $r_{10} \approx 1{,}008\,4$). L’approximation est donc excellente en valeur **relative**, même si l’écart $n! - \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$ tend vers $+\infty$.
+
+[IMAGE_14]
+
+::: propriete Développement asymptotique de $\ln(n!)$
+$$
+\begin{aligned}
+\ln(n!) = n\ln n &- n + \frac{1}{2}\ln n \\
+&+ \ln\sqrt{2\pi} + o(1)
+\end{aligned}
+$$
+En particulier, $\ln(n!) \sim n\ln n$.
+:::
+
+::: demonstration
+Notons $s_n = \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$ et $r_n = \frac{n!}{s_n}$, qui tend vers $1$. Alors $\ln(n!) = \ln s_n + \ln r_n$, et $\ln r_n \longrightarrow \ln 1 = 0$ par continuité du logarithme en $1$ : $\ln r_n = o(1)$. Il reste à développer $\ln s_n = \frac{1}{2}\ln(2\pi) + \frac{1}{2}\ln n + n\ln n - n$. Chaque terme est négligeable devant le précédent (croissances comparées), et $n\ln n$ est le terme prépondérant.
+:::
+
+::: attention Pourquoi a-t-on le droit de prendre le logarithme ?
+On n’a pas « composé un équivalent par $\ln$ » : on a écrit une **égalité** $n! = s_n\,r_n$, puis pris le logarithme d’un produit. Le reste $\ln r_n$ tend vers $0$ parce que $r_n$ tend vers $1$. C’est la bonne façon de faire passer une information à travers un logarithme ou une exponentielle.
+:::
+
+::: exemple Le coefficient binomial central
+Par quotient et puissance d’équivalents :
+$$
+\begin{aligned}
+\binom{2n}{n} = \frac{(2n)!}{(n!)^2} &\sim \frac{\sqrt{4\pi n}\,\left(\frac{2n}{\mathrm{e}}\right)^{2n}}{2\pi n\left(\frac{n}{\mathrm{e}}\right)^{2n}} \\
+&= \frac{4^n}{\sqrt{\pi n}}
+\end{aligned}
+$$
+Interprétation : la probabilité d’obtenir exactement $n$ fois « pile » en $2n$ lancers d’une pièce équilibrée vaut $\binom{2n}{n}\frac{1}{4^n} \sim \frac{1}{\sqrt{\pi n}}$. Pour $100$ lancers ($n = 50$), elle vaut environ $0{,}079\,6$, et l’équivalent donne $0{,}079\,8$.
+:::
+
+::: retenir
+- **Comparaison** : $f = o(g)$ si $\frac{f}{g} \to 0$ ; $f = O(g)$ si $\frac{f}{g}$ est borné ; $f \sim g$ si $\frac{f}{g} \to 1$, c’est-à-dire $f = g + o(g)$. On étudie $f$ en $a$ par $f(a + h)$.
+- **Équivalents** : produits, quotients, puissances fixes, substitution autorisés ; **somme, composition à gauche, exposant variable interdits**. Encadrement ; conservation du signe et de la limite.
+- **Croissances comparées** : en $+\infty$, $(\ln x)^\beta = o\left(x^\alpha\right)$, $x^\alpha = o\left(\mathrm{e}^{\gamma x}\right)$ ; en $0^+$, $|\ln x|^\beta = o\left(x^{-\alpha}\right)$ ; $a^n = o(n!)$, $n! = o\left(n^n\right)$.
+- **Développements limités** : unicité, troncature, parité ; ordre $1$ $\iff$ dérivabilité ; primitivation ; Taylor-Young $f(a + h) = \sum \frac{f^{(k)}(a)}{k!}h^k + o\left(h^n\right)$ ; développements usuels ; $\tan x = x + \frac{x^3}{3} + o\left(x^4\right)$.
+- **Ordre** : factoriser par le terme prépondérant et compter les puissances avant de calculer.
+- **Étude locale** : premier terme non nul $\Rightarrow$ équivalent et signe ; position par rapport à la tangente (parité de $p$) ; $f'(a) = 0$ et $f''(a) \gt 0$ $\Rightarrow$ minimum local strict ; asymptote $y = ax + b$ et position par le terme suivant.
+- **Développements asymptotiques** : réinjection ; réciproque par identification ; $e_{n+1} \sim f'(\ell)e_n$ ; Wallis $W_n \sim \sqrt{\frac{\pi}{2n}}$ ; Stirling $n! \sim \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

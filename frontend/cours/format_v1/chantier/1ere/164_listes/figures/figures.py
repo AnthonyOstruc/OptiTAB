@@ -280,7 +280,7 @@ EX_N2_HISTO = rf"""
 EX_N3_ENONCE = r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=5.6cm, height=4.4cm, xmin=-0.6, xmax=4.4, ymin=-2.9, ymax=2.3,
-  xtick={1,2,3}, xticklabels={}, ytick={-2,-1,1,2}]
+  xtick={1,2,3}, xticklabels={}, ytick={-2,-1,1,2}, yticklabels={$-2$,$-1$,,$2$}]
   \addplot[courbe, domain=-0.55:3.6] {x^2-3*x};
   \addplot[otOrange!90!black, line width=1.1pt, domain=1.55:3.9] {2*x-6};
   \draw[guide] (axis cs:2,-2) -- (axis cs:3,-2) -- (axis cs:3,0);
@@ -297,7 +297,7 @@ EX_N3_ENONCE = r"""
 EX_N3_SECANTES = r"""
 \begin{tikzpicture}
 \begin{axis}[otWeb, width=5.6cm, height=4.4cm, xmin=-0.6, xmax=4.4, ymin=-2.9, ymax=2.3,
-  xtick={1,2,3}, xticklabels={}, ytick={-2,-1,1,2}]
+  xtick={1,2,3}, xticklabels={}, ytick={-2,-1,1,2}, yticklabels={$-2$,$-1$,,$2$}]
   \addplot[courbe, domain=-0.55:3.6] {x^2-3*x};
   \addplot[otOrange!90!black, line width=1pt, domain=1.55:3.9] {2*x-6};
   \addplot[otOrange!60, line width=1pt, domain=1.3:2.85] {1.5*x-5};
@@ -444,6 +444,7 @@ EX_N7_PLACEMENTS = rf"""
 XLAB = {
     "exn3_enonce": [(1, "c", "1"), (2, "c", "2"), (3, "d", "3")],
     "exn3_secantes": [(1, "c", "1"), (2, "c", "2"), (3, "d", "3")],
+    "exn1_points": [(1, "g", "1"), (2, "c", "2"), (3, "d", "3"), (4, "c", "4")],
 }
 
 FIGURES = {
@@ -457,7 +458,7 @@ FIGURES = {
     "ex1066_repere": repere_1066(False),
     "ex1066_nuage": repere_1066(True),
     "exn1_repere": repere_n1(False),
-    "exn1_points": repere_n1(True),
+    "exn1_points": repere_n1(True).replace("xtick={1,2,3,4}, ytick={-1,1,2}]", "xtick={1,2,3,4}, xticklabels={}, ytick={-1,1,2}]"),
     "exn2_histo": EX_N2_HISTO,
     "exn3_enonce": EX_N3_ENONCE,
     "exn3_secantes": EX_N3_SECANTES,
@@ -467,3 +468,79 @@ FIGURES = {
     "exn6_vol": EX_N6_VOL,
     "exn7_placements": EX_N7_PLACEMENTS,
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def accumulateur():
+    notes = [12, 15, 9, 14, 10]
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    w = 1.15
+    s.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.35,0) {\texttt{x}};")
+    s.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.35,-1.2) {\texttt{s}};")
+    s.append(r"\node[draw=otGreenDark,fill=otGreen!12,rounded corners=2pt,minimum width=.8cm,minimum height=.6cm,font=\ttfamily,text=otGreenDark] at (-.0,-1.2) {0};")
+    total = 0
+    for i, x in enumerate(notes):
+        cx = (i + 1) * w
+        total += x
+        s.append(r"\node[draw=otNavy,fill=otSky,rounded corners=2pt,minimum width=.8cm,minimum height=.6cm,font=\ttfamily] (x%d) at (%.2f,0) {%d};" % (i, cx, x))
+        s.append(r"\node[draw=otGreenDark,fill=otGreen!12,rounded corners=2pt,minimum width=.8cm,minimum height=.6cm,font=\ttfamily,text=otGreenDark] (s%d) at (%.2f,-1.2) {%d};" % (i, cx, total))
+        s.append(r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (x%d.south) -- (s%d.north);" % (i, i))
+        s.append(r"\draw[otGreenDark,line width=.7pt,-{Stealth[length=2mm]}] (%.2f,-1.2) -- (s%d.west);" % (cx - w + .42, i))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,-1.75) {à chaque tour : \texttt{s = s + x}\\à la fin $s = 60$ ; moyenne $60 \div 5 = 12$};" % (3 * w))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_accumulateur"] = accumulateur()
+
+
+
+# ================================================================ compléments du 27/11 (programme 2026)
+# Exercice « fréquence des lettres », question 1 : la liste avant et après la suppression des espaces
+def liste_lettres():
+    avant = list("le chat dort")
+    apres = [c for c in avant if c != " "]
+    w = 0.48
+    o = [r"\begin{tikzpicture}[font=\otRegular\fontsize{9}{10}\selectfont]"]
+
+    def rangee(elts, y, titre):
+        o.append(rf"\node[anchor=south west, text=otInk] at (0,{y + 0.62}) {{{titre}}};")
+        for i, ch in enumerate(elts):
+            x0 = i * w
+            fond = "otOrange!30" if ch == " " else "white"
+            o.append(rf"\draw[otMuted, line width=0.5pt, fill={fond}] ({x0:.2f},{y}) rectangle ({x0 + w:.2f},{y + 0.55});")
+            if ch != " ":
+                o.append(rf"\node[text=otNavy] at ({x0 + w / 2:.2f},{y + 0.27}) {{\ttfamily {ch}}};")
+            o.append(rf"\node[text=otMuted, font=\otRegular\fontsize{{7.5}}{{9}}\selectfont] at ({x0 + w / 2:.2f},{y - 0.2}) {{{i}}};")
+
+    rangee(avant, 2.1, r"avant la boucle : $12$ éléments")
+    rangee(apres, 0.0, r"après la boucle : $10$ éléments")
+    o.append(r"\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at (0,-0.45) {en orange : les espaces ; sous les cases : les indices\\après chaque suppression, la suite recule d’un rang};")
+    o.append(r"\end{tikzpicture}")
+    return "\n".join(o)
+
+
+FIGURES["n164_c_lettres_liste"] = liste_lettres()
+
+# Question 4 : fréquences de e, h, u, w dans les textes A (77 lettres) et B (83 lettres)
+EFF_A = {"e": 10, "h": 13, "u": 1, "w": 7}
+EFF_B = {"e": 9, "h": 1, "u": 9, "w": 0}
+
+
+def barres_langues():
+    ca = " ".join(f"({k},{EFF_A[l] / 77:.4f})" for k, l in enumerate("ehuw", 1))
+    cb = " ".join(f"({k},{EFF_B[l] / 83:.4f})" for k, l in enumerate("ehuw", 1))
+    return r"""\begin{tikzpicture}
+\begin{axis}[otBarres, width=6.4cm, height=4.6cm, bar width=11pt, ymax=0.2, enlarge x limits=0.18,
+  xtick={1,2,3,4}, xticklabels={e,h,u,w}, xticklabel style={text height=1.6ex, text depth=0.3ex}, ytick={0.05,0.1,0.15},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  ylabel={fréquence}, clip=false,
+  every axis y label/.style={at={(current axis.north west)},anchor=south,yshift=4pt,font=\otRegular\fontsize{9}{10}\selectfont,text=otMuted}]
+  \addplot[fill=otNavy!60,draw=otNavy] coordinates {""" + ca + r"""};
+  \addplot[fill=otGreen!70,draw=otGreenDark] coordinates {""" + cb + r"""};
+\end{axis}
+\node[anchor=north west, text=otInk, font=\otRegular\fontsize{8.5}{10}\selectfont, align=left] at ($(current axis.outer south west)+(0.1,-0.05)$) {en bleu : texte A ($77$ lettres) ; en vert : texte B ($83$ lettres)\\A : beaucoup de h et de w, peu de u : texte en anglais};
+\end{tikzpicture}"""
+
+
+FIGURES["n164_c_lettres_barres"] = barres_langues()

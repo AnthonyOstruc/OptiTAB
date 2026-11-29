@@ -1,0 +1,608 @@
+=== Problème - La gravitation selon l’altitude avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On étudie la force exercée par la Terre sur un satellite de $1\,000$ kg placé à différentes altitudes : au sol, à $400$ km (altitude de la station spatiale) et à $36\,000$ km (satellites géostationnaires).
+
+[IMAGE_1]
+
+```python
+G = 6.67e-11
+M = 5.97e24
+R = 6.38e6
+m = 1000
+for h in [0, 400e3, 36000e3]:
+    F = G * M * m / (R + h) ** 2
+    print(h / 1000, round(F))
+```
+
+1. Que représentent les variables `G`, `M`, `R` et `m` ? Dans quelles unités ?
+2. Que calcule la boucle ? Pourquoi écrit-on `R + h` ?
+3. Qu’affiche le programme ?
+4. De quel pourcentage la force diminue-t-elle entre le sol et $400$ km ?
+5. Combien de fois la force est-elle plus faible à $36\,000$ km qu’au sol ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les variables
+
+::: methode
+On reconnaît les grandeurs de la formule $F = G\,\dfrac{M\,m}{d^2}$.
+:::
+
+::: etape Constantes
+`G` : constante de gravitation, en N·m²·kg⁻² ; `M` : masse de la Terre, en kg ; `R` : rayon de la Terre, en m.
+:::
+
+::: etape Satellite
+`m` : masse du satellite, $1\,000$ kg.
+:::
+
+::: resultat
+`G`, `M`, `R` et `m` sont la constante de gravitation, la masse de la Terre (kg), son rayon (m) et la masse du satellite (kg).
+:::
+
+::: attention Erreur fréquente
+Écrire `400` pour $400$ km : le programme calcule en mètres, il faut `400e3`.
+:::
+
+## Question 2 : La boucle
+
+::: methode
+On suit la variable `h` dans la boucle.
+:::
+
+::: etape Valeurs de `h`
+`h` prend les altitudes $0$ m, $4{,}00 \times 10^{5}$ m et $3{,}60 \times 10^{7}$ m.
+:::
+
+::: etape Distance au centre
+La distance entre le satellite et le centre de la Terre vaut le rayon plus l’altitude : `R + h`.
+:::
+
+::: resultat
+La boucle calcule la force gravitationnelle à chaque altitude ; `R + h` est la distance au centre de la Terre.
+:::
+
+::: attention Erreur fréquente
+Utiliser `h` seule comme distance : au sol on diviserait par zéro, alors que le satellite est à $6{,}38 \times 10^{6}$ m du centre.
+:::
+
+## Question 3 : L’affichage
+
+::: methode
+On calcule $F$ pour chaque altitude ; `round` arrondit à l’unité.
+:::
+
+::: etape Calculs
+Au sol : $9\,783$ N ; à $400$ km : $8\,662$ N ; à $36\,000$ km : $222$ N.
+:::
+
+::: etape Affichage
+```console
+0.0 9783
+400.0 8662
+36000.0 222
+```
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le programme affiche l’altitude en km puis la force en N : $9\,783$ N, $8\,662$ N et $222$ N.
+:::
+
+::: attention Erreur fréquente
+Penser que `h / 1000` change le calcul de $F$ : cette division sert seulement à afficher l’altitude en kilomètres.
+:::
+
+## Question 4 : À 400 km
+
+::: methode
+Pourcentage de diminution : écart divisé par la valeur au sol.
+:::
+
+::: etape Écart
+$9\,783 - 8\,662 = 1\,121$ N.
+:::
+
+::: etape Pourcentage
+$$\dfrac{1\,121}{9\,783} \approx 0{,}115$$
+soit environ $11$ %.
+:::
+
+::: resultat
+À $400$ km, la force n’a diminué que d’environ $11$ % : l’attraction terrestre y est encore forte.
+:::
+
+::: attention Erreur fréquente
+Croire qu’il n’y a plus de gravitation dans la station spatiale : à $400$ km, l’attraction vaut encore près de $90$ % de sa valeur au sol.
+:::
+
+## Question 5 : À 36 000 km
+
+::: methode
+On calcule le quotient des deux forces.
+:::
+
+::: etape Calcul
+$$\dfrac{9\,783}{222} \approx 44$$
+:::
+
+::: etape Vérification
+La distance au centre passe de $6{,}38$ à $42{,}38$ millions de mètres : $\left(\dfrac{42{,}38}{6{,}38}\right)^2 \approx 44$.
+:::
+
+::: resultat
+À $36\,000$ km, la force est environ $44$ fois plus faible qu’au sol.
+:::
+
+::: attention Erreur fréquente
+Comparer les altitudes ($36\,000$ km et $0$) au lieu des distances au centre : c’est $R + h$ qui intervient, au carré.
+:::
+
+::: retenir
+- Pour un satellite, la distance utile est $R + h$, en mètres.
+- La force diminue avec l’altitude, en $\dfrac{1}{(R+h)^2}$.
+- À $400$ km, la gravitation reste forte : environ $90$ % de sa valeur au sol.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Constante de gravitation, masse et rayon de la Terre, masse du satellite.
+2. La force à chaque altitude ; `R + h` : distance au centre.
+3. `0.0 9783`, `400.0 8662`, `36000.0 222`.
+4. Environ $11$ %.
+5. Environ $44$ fois.
+
+===
+
+=== Problème - Le livre et la table
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un livre de masse $0{,}60$ kg est posé sur une table horizontale. On prend $g = 9{,}8$ N/kg.
+
+[IMAGE_1]
+
+1. Construire le diagramme objet-interactions du livre.
+2. Calculer le poids du livre et donner ses caractéristiques.
+3. Le livre est immobile. Donner les caractéristiques de la force $\vec{R}$ exercée par la table sur le livre.
+4. Quelle est la force réciproque de $\vec{R}$ ? Sur quel objet s’exerce-t-elle ?
+5. Un élève affirme : « le poids et $\vec{R}$ forment un couple d’actions réciproques ». A-t-il raison ? Quelle est la force réciproque du poids ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le diagramme objet-interactions
+
+::: methode
+Objets qui touchent le livre, puis actions à distance.
+:::
+
+::: etape Contact
+La table touche le livre : action de contact.
+:::
+
+::: etape À distance
+La Terre attire le livre : action à distance.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Livre relié à la table par un trait plein et à la Terre par des tirets.
+:::
+
+::: attention Erreur fréquente
+Ajouter le sol : il touche la table, pas le livre.
+:::
+
+## Question 2 : Le poids
+
+::: methode
+$P = m\,g$, en G, vertical, vers le bas.
+:::
+
+::: etape Calcul
+$P = 0{,}60 \times 9{,}8 \approx 5{,}9$ N.
+:::
+
+::: etape Caractéristiques
+Appliqué en G, vertical, vers le bas, $5{,}9$ N ; il est exercé par la Terre sur le livre.
+:::
+
+::: resultat
+$\vec{P}$ : en G, vertical, vers le bas, $5{,}9$ N.
+:::
+
+::: attention Erreur fréquente
+Dire que le poids est exercé par la table : c’est la Terre qui attire le livre.
+:::
+
+## Question 3 : La force de la table
+
+::: methode
+Un objet immobile soumis à deux forces : elles ont la même droite d’action, la même norme, des sens opposés.
+:::
+
+::: etape Point d’application et direction
+$\vec{R}$ s’applique au centre de la surface de contact, sous G ; elle est verticale, perpendiculaire à la table horizontale.
+:::
+
+::: etape Sens et norme
+Elle est dirigée vers le haut et vaut $5{,}9$ N, pour compenser le poids.
+:::
+
+::: resultat
+$\vec{R}$ : au centre de la surface de contact, verticale, vers le haut, $5{,}9$ N.
+:::
+
+::: attention Erreur fréquente
+Penser que la table « ne fait rien » parce qu’elle est immobile : sans elle, le livre tomberait.
+:::
+
+## Question 4 : La réciproque de $\vec{R}$
+
+::: methode
+$\vec{R} = \vec{F}_{\mathrm{table/livre}}$ ; sa réciproque est $\vec{F}_{\mathrm{livre/table}}$.
+:::
+
+::: etape Caractéristiques
+$\vec{F}_{\mathrm{livre/table}}$ : même direction verticale, même norme $5{,}9$ N, vers le bas.
+:::
+
+::: etape Objet qui la subit
+Elle s’exerce sur la table, au contact du livre : c’est le livre qui appuie sur la table.
+:::
+
+[IMAGE_3]
+
+::: resultat
+La réciproque de $\vec{R}$ est la force exercée par le livre sur la table : $5{,}9$ N, vers le bas, appliquée à la table.
+:::
+
+::: attention Erreur fréquente
+Dessiner cette force sur le livre : elle s’exerce sur la table, l’autre objet de l’interaction.
+:::
+
+## Question 5 : L’affirmation de l’élève
+
+::: methode
+Deux forces réciproques sont dues à la même interaction et s’exercent sur deux objets différents.
+:::
+
+::: etape Analyse
+Le poids et $\vec{R}$ s’exercent tous deux sur le livre et sont dus à deux interactions différentes (livre–Terre et livre–table) : ils ne sont pas réciproques.
+:::
+
+::: etape Réciproque du poids
+La réciproque du poids est la force exercée par le livre sur la Terre : $5{,}9$ N, vers le haut, appliquée au centre de la Terre.
+:::
+
+::: resultat
+L’élève a tort : $\vec{P}$ et $\vec{R}$ se compensent, mais ne sont pas réciproques. La réciproque du poids est la force exercée par le livre sur la Terre.
+:::
+
+::: attention Erreur fréquente
+Confondre « se compenser » (deux forces sur le même objet) et « être réciproques » (deux forces sur deux objets différents).
+:::
+
+::: retenir
+- Deux forces réciproques : une même interaction, deux objets différents.
+- Deux forces qui se compensent : un même objet.
+- $\vec{P}$ et $\vec{R}$ se compensent pour un livre immobile, mais ne sont pas réciproques.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Livre–table : trait plein ; livre–Terre : tirets.
+2. $5{,}9$ N, en G, vertical, vers le bas.
+3. $5{,}9$ N, vertical, vers le haut, au centre de la surface de contact.
+4. La force du livre sur la table, $5{,}9$ N vers le bas.
+5. Non ; la force du livre sur la Terre.
+
+===
+
+=== Type examen - La Station spatiale internationale
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** La Station spatiale internationale (ISS), de masse $4{,}2 \times 10^{5}$ kg, tourne autour de la Terre à environ $400$ km d’altitude. À bord, les astronautes flottent : on parle d’impesanteur.
+
+[IMAGE_1]
+
+Données : $G = 6{,}67 \times 10^{-11}$ N·m²·kg⁻² ; masse de la Terre : $5{,}97 \times 10^{24}$ kg ; rayon de la Terre : $6{,}38 \times 10^{6}$ m ; $g = 9{,}8$ N/kg au sol.
+
+1. Calculer la distance entre la station et le centre de la Terre.
+2. Calculer la force exercée par la Terre sur la station.
+3. Calculer le poids qu’aurait la station posée au sol, et comparer.
+4. Donner les caractéristiques de la force exercée par la station sur la Terre, puis représenter les deux forces avec l’échelle $1$ cm pour $4 \times 10^{6}$ N.
+5. Les astronautes flottent-ils parce que la Terre ne les attire plus ? Expliquer.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La distance au centre
+
+::: methode
+Distance au centre = rayon de la Terre + altitude, en mètres.
+:::
+
+::: etape Conversion
+$400$ km $= 4{,}00 \times 10^{5}$ m.
+:::
+
+::: etape Somme
+$d = 6{,}38 \times 10^{6} + 0{,}40 \times 10^{6} = 6{,}78 \times 10^{6}$ m.
+:::
+
+::: resultat
+La station est à $6{,}78 \times 10^{6}$ m du centre de la Terre.
+:::
+
+::: attention Erreur fréquente
+Prendre $d = 400$ km : la loi de gravitation utilise la distance entre les centres.
+:::
+
+## Question 2 : La force exercée par la Terre
+
+::: methode
+$F = G\,\dfrac{M_T\,m}{d^2}$.
+:::
+
+::: etape Termes du calcul
+$G\,M_T \approx 3{,}98 \times 10^{14}$ ; $d^2 \approx 4{,}60 \times 10^{13}$.
+:::
+
+::: etape Calcul
+$$F = \dfrac{3{,}98 \times 10^{14} \times 4{,}2 \times 10^{5}}{4{,}60 \times 10^{13}}$$
+$$F \approx 3{,}6 \times 10^{6} \text{ N}$$
+:::
+
+::: resultat
+La Terre attire la station avec une force d’environ $3{,}6 \times 10^{6}$ N.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir l’altitude en mètres : on trouverait une force fausse de plusieurs puissances de $10$.
+:::
+
+## Question 3 : Comparaison avec le poids au sol
+
+::: methode
+$P = m\,g$, puis quotient des deux forces.
+:::
+
+::: etape Poids au sol
+$P = 4{,}2 \times 10^{5} \times 9{,}8 \approx 4{,}1 \times 10^{6}$ N.
+:::
+
+::: etape Comparaison
+$$\dfrac{3{,}64 \times 10^{6}}{4{,}12 \times 10^{6}} \approx 0{,}88$$
+:::
+
+::: resultat
+En orbite, la station est attirée avec environ $88$ % de son poids au sol.
+:::
+
+::: attention Erreur fréquente
+Conclure que la gravitation est « presque nulle » en orbite : elle est encore proche de sa valeur au sol.
+:::
+
+## Question 4 : Force réciproque et représentation
+
+::: methode
+Principe des actions réciproques ; longueur : norme divisée par $4 \times 10^{6}$ N.
+:::
+
+::: etape Force exercée par la station sur la Terre
+Appliquée au centre de la Terre, dirigée vers la station, de même norme : $3{,}6 \times 10^{6}$ N.
+:::
+
+::: etape Longueurs
+$$\dfrac{3{,}64 \times 10^{6}}{4 \times 10^{6}} \approx 0{,}91 \text{ cm}$$
+pour chacune des deux forces.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Deux flèches de $0{,}91$ cm sur la droite Terre–station : l’une part de la station vers la Terre, l’autre du centre de la Terre vers la station.
+:::
+
+::: attention Erreur fréquente
+Négliger la force exercée par la station sur la Terre parce qu’elle « ne se voit pas » : elle existe et a la même norme.
+:::
+
+## Question 5 : Pourquoi les astronautes flottent
+
+::: methode
+On compare l’attraction subie par les astronautes et celle subie par la station.
+:::
+
+::: etape La gravitation agit toujours
+Les astronautes sont attirés par la Terre presque autant qu’au sol.
+:::
+
+::: etape Ils tombent avec la station
+La station et les astronautes sont attirés de la même façon : ils « tombent » ensemble autour de la Terre, sans jamais l’atteindre. Les astronautes n’appuient donc plus sur le plancher : ils semblent flotter.
+:::
+
+::: resultat
+Non : la Terre les attire encore fortement ; ils flottent parce qu’ils tombent en même temps que la station.
+:::
+
+::: attention Erreur fréquente
+Dire qu’il n’y a plus de pesanteur dans l’espace : l’impesanteur vient du mouvement commun de la station et des astronautes, pas de l’absence d’attraction.
+:::
+
+::: retenir
+- En orbite, $d$ = rayon de la planète + altitude.
+- À $400$ km, l’attraction terrestre vaut encore près de $90$ % de sa valeur au sol.
+- Les astronautes flottent car ils tombent avec la station, pas parce que la gravitation disparaît.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $6{,}78 \times 10^{6}$ m.
+2. Environ $3{,}6 \times 10^{6}$ N.
+3. Environ $4{,}1 \times 10^{6}$ N : $88$ % en orbite.
+4. Au centre de la Terre, vers la station, $3{,}6 \times 10^{6}$ N ; deux flèches de $0{,}91$ cm.
+5. Non : ils tombent avec la station.
+
+===
+
+=== Type examen - Un robot sur Mars
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Un robot d’exploration de masse $1\,025$ kg roule à la surface de Mars. Sur Terre, il aurait été trop lourd pour certaines manœuvres prévues sur Mars.
+
+[IMAGE_1]
+
+Données : $G = 6{,}67 \times 10^{-11}$ N·m²·kg⁻² ; masse de Mars : $6{,}42 \times 10^{23}$ kg ; rayon de Mars : $3{,}39 \times 10^{6}$ m ; $g = 9{,}8$ N/kg sur Terre.
+
+1. Calculer l’intensité de la pesanteur $g_M$ à la surface de Mars.
+2. Calculer le poids du robot sur Mars et sur Terre. Comparer.
+3. Construire le diagramme objet-interactions du robot immobile au sol.
+4. Le robot est immobile. Donner les caractéristiques de son poids et de la force exercée par le sol martien, puis de la force exercée par le robot sur Mars.
+5. Représenter ces trois forces avec l’échelle $1$ cm pour $5 \times 10^{3}$ N.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La pesanteur sur Mars
+
+::: methode
+$g_M = \dfrac{G\,M}{R^2}$.
+:::
+
+::: etape Termes du calcul
+$G\,M \approx 4{,}28 \times 10^{13}$ ; $R^2 \approx 1{,}15 \times 10^{13}$.
+:::
+
+::: etape Calcul
+$$g_M = \dfrac{4{,}28 \times 10^{13}}{1{,}15 \times 10^{13}} \approx 3{,}73 \text{ N/kg}$$
+:::
+
+::: resultat
+À la surface de Mars, $g_M \approx 3{,}73$ N/kg.
+:::
+
+::: attention Erreur fréquente
+Oublier le carré du rayon : on trouverait une valeur absurde de plusieurs millions de N/kg.
+:::
+
+## Question 2 : Les poids
+
+::: methode
+$P = m\,g$ avec la valeur de $g$ de chaque planète.
+:::
+
+::: etape Sur Mars
+$P_M = 1\,025 \times 3{,}73 \approx 3{,}82 \times 10^{3}$ N.
+:::
+
+::: etape Sur Terre
+$P_T = 1\,025 \times 9{,}8 \approx 1{,}00 \times 10^{4}$ N ; quotient : $\dfrac{1{,}00 \times 10^{4}}{3{,}82 \times 10^{3}} \approx 2{,}6$.
+:::
+
+::: resultat
+Le robot pèse environ $3{,}82 \times 10^{3}$ N sur Mars et $1{,}00 \times 10^{4}$ N sur Terre : environ $2{,}6$ fois moins sur Mars.
+:::
+
+::: attention Erreur fréquente
+Penser que la masse du robot change sur Mars : seule l’intensité de la pesanteur change.
+:::
+
+## Question 3 : Le diagramme objet-interactions
+
+::: methode
+On cherche les objets qui agissent sur le robot.
+:::
+
+::: etape Contact
+Le sol martien touche les roues : action de contact.
+:::
+
+::: etape À distance
+Mars attire le robot : action à distance. Le même objet, Mars, exerce donc deux actions.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Robot relié à Mars par un trait plein (le sol) et par des tirets (l’attraction) ; l’atmosphère martienne, très peu dense, est négligée.
+:::
+
+::: attention Erreur fréquente
+Ne tracer qu’un seul trait entre le robot et Mars : il y a deux actions différentes, l’une de contact, l’autre à distance.
+:::
+
+## Question 4 : Les caractéristiques des forces
+
+::: methode
+Robot immobile : le poids et l’action du sol se compensent ; principe des actions réciproques pour la force exercée sur Mars.
+:::
+
+::: etape Poids et action du sol
+$\vec{P}$ : en G, dirigé vers le centre de Mars, $3{,}82 \times 10^{3}$ N. $\vec{R}$ : au contact du sol, vers le haut, même norme.
+:::
+
+::: etape Force exercée par le robot sur Mars
+Réciproque du poids : appliquée au centre de Mars, dirigée vers le robot, $3{,}82 \times 10^{3}$ N.
+:::
+
+::: resultat
+$\vec{P}$ et $\vec{R}$ : $3{,}82 \times 10^{3}$ N, sens opposés, sur le robot ; $\vec{F}_{\mathrm{robot/Mars}}$ : $3{,}82 \times 10^{3}$ N, au centre de Mars, vers le robot.
+:::
+
+::: attention Erreur fréquente
+Prendre $\vec{R}$ pour la réciproque du poids : la réciproque du poids s’exerce sur Mars, pas sur le robot.
+:::
+
+## Question 5 : Représentation
+
+::: methode
+Longueur de chaque flèche : norme divisée par $5 \times 10^{3}$ N.
+:::
+
+::: etape Longueur
+$$\dfrac{3{,}82 \times 10^{3}}{5 \times 10^{3}} \approx 0{,}76 \text{ cm}$$
+:::
+
+[IMAGE_3]
+
+::: etape Tracé
+$\vec{P}$ part de G vers le centre de Mars ; $\vec{R}$ part du contact avec le sol, vers le haut ; $\vec{F}_{\mathrm{robot/Mars}}$ part du centre de Mars vers le robot.
+:::
+
+::: resultat
+Trois flèches de $0{,}76$ cm, sur la droite qui passe par le centre de Mars et par le robot.
+:::
+
+::: attention Erreur fréquente
+Représenter les trois forces sur le robot : $\vec{F}_{\mathrm{robot/Mars}}$ s’exerce sur Mars et se dessine au centre de Mars.
+:::
+
+::: retenir
+- $g = \dfrac{G\,M}{R^2}$ dépend de la planète.
+- Un même objet peut exercer deux actions sur le système : contact et distance.
+- La réciproque du poids s’exerce sur la planète, en son centre.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Environ $3{,}73$ N/kg.
+2. Environ $3{,}82 \times 10^{3}$ N sur Mars, $1{,}00 \times 10^{4}$ N sur Terre : $2{,}6$ fois moins.
+3. Robot–Mars : trait plein (sol) et tirets (attraction).
+4. $\vec{P}$ et $\vec{R}$ : $3{,}82 \times 10^{3}$ N opposées ; $\vec{F}_{\mathrm{robot/Mars}}$ au centre de Mars, vers le robot.
+5. Trois flèches de $0{,}76$ cm.
+
+===

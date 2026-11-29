@@ -1,0 +1,888 @@
+Titre: Intégration
+
+<!-- optitab:1 -->
+::: objectifs
+Comprendre comment on **construit** l’intégrale d’une fonction sur un segment à partir d’aires de rectangles ; manier la continuité uniforme et le théorème de Heine, les fonctions en escalier et les fonctions continues par morceaux ; démontrer et utiliser les propriétés de l’intégrale (linéarité, positivité, croissance, inégalité triangulaire, relation de Chasles, valeur moyenne, parité, périodicité) ; calculer des limites de sommes de Riemann et comparer les méthodes des rectangles et des trapèzes ; démontrer le lien entre intégrale et primitive ; utiliser la formule de Taylor avec reste intégral et l’inégalité de Taylor-Lagrange.
+:::
+
+::: prerequis
+Primitives, intégration par parties et changement de variable (chapitre « Techniques fondamentales de calcul différentiel et intégral ») ; borne supérieure, théorème de Bolzano-Weierstrass (chapitre « Nombres réels et suites numériques ») ; continuité, bornes atteintes, valeurs intermédiaires, fonctions lipschitziennes, inégalité des accroissements finis (chapitre « Fonctions d’une variable réelle… ») ; formule de Taylor-Young (chapitre « Analyse asymptotique »).
+:::
+
+Depuis la Terminale, on calcule une intégrale avec une primitive : $\int_a^b f(t)\,\mathrm{d}t = G(b) - G(a)$. Au chapitre « Techniques fondamentales de calcul différentiel et intégral », cette formule a été **admise**. Mais que **vaut** une intégrale, et pourquoi existe-t-elle ? Que signifie, par exemple, l’aire sous la courbe de $t \mapsto \mathrm{e}^{-t^2}$, dont on ne connaît aucune primitive s’écrivant avec les fonctions usuelles ?
+
+L’idée est très ancienne : on **découpe** l’intervalle en petits morceaux et l’on remplace la courbe par des **rectangles**. Des rectangles placés sous la courbe ont une aire trop petite ; des rectangles qui la recouvrent ont une aire trop grande. En découpant de plus en plus finement, les deux aires se rapprochent : l’intégrale est la valeur commune vers laquelle elles se resserrent.
+
+[IMAGE_1]
+
+Le chapitre suit ce fil.
+- **I.** Pour que les rectangles se resserrent **partout à la fois**, il faut une continuité « uniforme » : c’est le théorème de Heine.
+- **II.** Les fonctions « en rectangles » sont les fonctions **en escalier** ; elles approchent toutes les fonctions **continues par morceaux**.
+- **III.** On en déduit l’intégrale de ces fonctions et toutes ses propriétés.
+- **IV.** Les **sommes de Riemann** transforment cette idée en méthode de calcul approché, et en outil pour calculer des limites de sommes.
+- **V.** On démontre enfin le **lien entre intégrale et primitive**, admis jusqu’ici.
+- **VI.** On en tire les **formules de Taylor globales**, qui majorent une erreur sur tout un intervalle.
+
+Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$, et $a \lt b$ sont deux réels, sauf mention contraire. On traite d’abord les fonctions à valeurs réelles ; le passage aux valeurs complexes se fait en séparant partie réelle et partie imaginaire (paragraphes III.2 et V.3).
+
+## I. Continuité uniforme
+
+### 1. Un même $\delta$ pour tous les points
+
+Une fonction $f$ est continue sur un intervalle $I$ si, pour tout $x \in I$ et tout $\varepsilon \gt 0$, il existe $\delta \gt 0$ tel que $|f(x) - f(y)| \le \varepsilon$ pour tout $y \in I$ vérifiant $|x - y| \le \delta$. Le réel $\delta$ peut **dépendre du point** $x$.
+
+Pour construire l’intégrale, on voudra découper un segment en morceaux de même petite longueur $\delta$, sur chacun desquels $f$ varie de moins de $\varepsilon$. Il faut donc un $\delta$ qui convienne **en tous les points à la fois**.
+
+::: definition Continuité uniforme
+Soit $f$ définie sur un intervalle $I$, à valeurs dans $\mathbb{K}$. On dit que $f$ est **uniformément continue** sur $I$ si
+$$
+\begin{aligned}
+&\forall \varepsilon \gt 0,\ \exists \delta \gt 0,\ \forall (x, y) \in I^2, \\
+&|x - y| \le \delta \Rightarrow |f(x) - f(y)| \le \varepsilon
+\end{aligned}
+$$
+:::
+
+::: remarque Ce qui change par rapport à la continuité
+Pour la continuité, le réel $\delta$ est choisi **après** le point $x$ : il peut en dépendre. Pour la continuité uniforme, $\delta$ est choisi **avant** les points : il ne dépend que de $\varepsilon$. C’est encore une question d’ordre des quantificateurs (chapitre « Raisonnement et vocabulaire ensembliste »).
+
+Image : une fenêtre de largeur $\delta$ que l’on fait glisser le long de la courbe. La fonction est uniformément continue si, pour chaque hauteur $\varepsilon$, on peut choisir une largeur $\delta$ telle que, **partout**, la courbe varie de moins de $\varepsilon$ au-dessus d’un intervalle de longueur $\delta$.
+:::
+
+::: propriete Lipschitzienne, uniformément continue, continue
+1. Une fonction uniformément continue sur $I$ est continue sur $I$.
+2. Une fonction lipschitzienne sur $I$ est uniformément continue sur $I$.
+:::
+
+::: demonstration
+1. Dans la définition, on fixe $x$ : le réel $\delta$ obtenu convient pour la continuité en $x$.
+2. Si $f$ est $K$-lipschitzienne avec $K \gt 0$, le réel $\delta = \frac{\varepsilon}{K}$ ne dépend que de $\varepsilon$, et il convient : $|x - y| \le \delta$ entraîne $|f(x) - f(y)| \le K\delta = \varepsilon$. Si $K = 0$, $f$ est constante.
+:::
+
+::: exemple Fonctions lipschitziennes, donc uniformément continues
+- $\sin$ et $\cos$ sont $1$-lipschitziennes sur $\mathbb{R}$, car leurs dérivées sont bornées par $1$ (inégalité des accroissements finis).
+- Sur un segment $[0\,;A]$, la fonction $x \mapsto x^2$ est $2A$-lipschitzienne, car $|x^2 - y^2| = |x + y|\,|x - y|$ et $|x + y| \le 2A$.
+- Plus généralement, une fonction de classe $\mathcal{C}^1$ sur un segment est lipschitzienne : sa dérivée est continue, donc bornée (bornes atteintes), et l’on applique l’inégalité des accroissements finis.
+:::
+
+La réciproque du point 2 est fausse : une fonction peut être uniformément continue sans être lipschitzienne. La racine carrée en est un exemple, traité en exercice.
+
+### 2. Montrer qu’une fonction n’est pas uniformément continue
+
+::: methode Caractérisation séquentielle
+$f$ n’est **pas** uniformément continue sur $I$ si et seulement s’il existe $\varepsilon \gt 0$ et deux suites $(x_n)$, $(y_n)$ d’éléments de $I$ telles que, pour tout $n$,
+$$|f(x_n) - f(y_n)| \ge \varepsilon$$
+et
+$$x_n - y_n \xrightarrow[n \to +\infty]{} 0$$
+On cherche donc deux suites de points **de plus en plus proches** dont les images **restent éloignées**.
+:::
+
+::: demonstration
+Idée : écrire la négation de la définition, puis l’appliquer à $\delta = \frac{1}{n + 1}$.
+
+La négation s’écrit : il existe $\varepsilon \gt 0$ tel que, pour tout $\delta \gt 0$, il existe $x, y \in I$ avec $|x - y| \le \delta$ et $|f(x) - f(y)| \gt \varepsilon$. Si elle est vraie, on choisit, pour chaque $n$, des points $x_n$, $y_n$ obtenus avec $\delta = \frac{1}{n + 1}$ : alors $|x_n - y_n| \le \frac{1}{n + 1}$ et $|f(x_n) - f(y_n)| \gt \varepsilon$.
+
+Réciproquement, supposons que de telles suites existent, et que $f$ soit uniformément continue. Soit $\delta$ associé à $\frac{\varepsilon}{2}$ par la définition. Pour $n$ assez grand, $|x_n - y_n| \le \delta$, donc $|f(x_n) - f(y_n)| \le \frac{\varepsilon}{2} \lt \varepsilon$ : contradiction.
+:::
+
+::: exemple La fonction carré sur $\mathbb{R}$
+Pour $n \ge 1$, posons $x_n = n + \frac{1}{n}$ et $y_n = n$. Alors $x_n - y_n = \frac{1}{n} \longrightarrow 0$, mais
+$$
+\begin{aligned}
+x_n^2 - y_n^2 &= 2 + \frac{1}{n^2} \ge 2
+\end{aligned}
+$$
+La fonction $x \mapsto x^2$ n’est donc pas uniformément continue sur $\mathbb{R}$, alors qu’elle l’est sur chaque segment $[0\,;A]$. Plus on s’éloigne de $0$, plus la courbe est raide : un même $\delta$ ne suffit plus.
+:::
+
+[IMAGE_2]
+
+### 3. Le théorème de Heine
+
+L’exemple de $x \mapsto x^2$ montre que l’intervalle compte : la fonction est uniformément continue sur les segments, mais pas sur $\mathbb{R}$. Le théorème de Heine dit que, sur un segment, toute fonction continue l’est.
+
+::: theoreme Théorème de Heine
+Toute fonction continue sur un **segment** $[a\,;b]$, à valeurs dans $\mathbb{K}$, est uniformément continue sur ce segment.
+:::
+
+::: demonstration Démonstration (non exigible)
+Idée : par l’absurde, la caractérisation séquentielle fournit deux suites « rebelles » ; le théorème de Bolzano-Weierstrass les fait converger vers un même point, où la continuité de $f$ les réconcilie.
+
+Supposons $f$ continue sur $[a\,;b]$ mais pas uniformément continue. Il existe $\varepsilon \gt 0$ et deux suites $(x_n)$, $(y_n)$ de $[a\,;b]$ telles que $x_n - y_n \longrightarrow 0$ et $|f(x_n) - f(y_n)| \ge \varepsilon$ pour tout $n$.
+
+La suite $(x_n)$ est bornée : d’après le théorème de Bolzano-Weierstrass, elle a une suite extraite $\left(x_{\varphi(n)}\right)$ qui converge vers un réel $c$. En passant à la limite dans $a \le x_{\varphi(n)} \le b$, on obtient $c \in [a\,;b]$. Comme $x_{\varphi(n)} - y_{\varphi(n)} \longrightarrow 0$, la suite $\left(y_{\varphi(n)}\right)$ converge aussi vers $c$.
+
+Par continuité de $f$ en $c$ (caractérisation séquentielle), $f\left(x_{\varphi(n)}\right)$ et $f\left(y_{\varphi(n)}\right)$ tendent toutes deux vers $f(c)$, donc leur différence tend vers $0$. Cela contredit $\left|f\left(x_{\varphi(n)}\right) - f\left(y_{\varphi(n)}\right)\right| \ge \varepsilon$.
+:::
+
+::: attention Le segment est indispensable
+- **Intervalle non borné** : $x \mapsto x^2$ n’est pas uniformément continue sur $\mathbb{R}$.
+- **Intervalle borné non fermé** : $x \mapsto \frac{1}{x}$ est continue sur $\left]0\,;1\right]$, mais pas uniformément continue. Avec $x_n = \frac{1}{n}$ et $y_n = \frac{1}{n + 1}$, on a $x_n - y_n \longrightarrow 0$, alors que $\frac{1}{y_n} - \frac{1}{x_n} = 1$. Dans la démonstration ci-dessus, la limite $c = 0$ sortirait de l’intervalle, et l’on ne pourrait plus utiliser la continuité en $c$.
+:::
+
+::: remarque À quoi sert le théorème de Heine ?
+Le programme ne demande pas d’étude systématique de la continuité uniforme : elle sert **uniquement** à construire l’intégrale. Grâce au théorème de Heine, une fonction continue sur un segment se laisse approcher, à une précision $\varepsilon$ fixée à l’avance, par une fonction « en marches d’escalier » sur un découpage assez fin (paragraphe II.4).
+:::
+
+## II. Fonctions en escalier, fonctions continues par morceaux
+
+### 1. Subdivisions
+
+::: definition Subdivision, pas
+- Une **subdivision** du segment $[a\,;b]$ est une suite finie $\sigma = (x_0, x_1, \dots, x_n)$ de réels tels que $a = x_0 \lt x_1 \lt \dots \lt x_n = b$.
+- Son **pas** est la plus grande des longueurs $x_{k+1} - x_k$, pour $0 \le k \le n - 1$.
+- La subdivision **régulière** à $n$ intervalles est donnée par $x_k = a + k\,\dfrac{b - a}{n}$ ; son pas vaut $\dfrac{b - a}{n}$.
+:::
+
+::: definition Subdivision plus fine
+On identifie une subdivision à l’ensemble de ses points. Une subdivision $\sigma'$ est **plus fine** que $\sigma$ si $\sigma \subset \sigma'$ : on a ajouté des points de découpage. Deux subdivisions $\sigma_1$ et $\sigma_2$ ont toujours une subdivision **commune plus fine** : la réunion $\sigma_1 \cup \sigma_2$, rangée dans l’ordre croissant.
+:::
+
+La subdivision commune est l’outil qui permet de comparer, d’additionner ou de multiplier deux fonctions découpées différemment.
+
+### 2. Fonctions en escalier
+
+Une fonction en escalier est une fonction « en marches » : elle est constante sur chaque morceau d’un découpage.
+
+::: definition Fonction en escalier
+Une fonction $\varphi : [a\,;b] \to \mathbb{K}$ est **en escalier** s’il existe une subdivision $(x_0, \dots, x_n)$ de $[a\,;b]$ telle que $\varphi$ soit **constante** sur chaque intervalle ouvert $\left]x_k\,;x_{k+1}\right[$. Une telle subdivision est dite **adaptée** à $\varphi$. Les valeurs $\varphi(x_k)$ aux points de la subdivision sont quelconques.
+:::
+
+[IMAGE_3]
+
+::: exemple
+- La fonction $\varphi$ de la figure, définie sur $[0\,;3]$, vaut $1$ sur $\left]0\,;1\right[$, $3$ sur $\left]1\,;2\right[$ et $2$ sur $\left]2\,;3\right[$ ; ses valeurs en $0$, $1$, $2$, $3$ sont marquées par des points. La subdivision $(0, 1, 2, 3)$ lui est adaptée, de même que toute subdivision plus fine, comme $\left(0, \frac{1}{2}, 1, 2, 3\right)$.
+- Les fonctions constantes, et la partie entière restreinte à un segment, sont en escalier.
+:::
+
+::: propriete Structure
+L’ensemble $\mathcal{E}([a\,;b], \mathbb{K})$ des fonctions en escalier sur $[a\,;b]$ est un sous-espace vectoriel et un sous-anneau de l’ensemble $\mathbb{K}^{[a;b]}$ des fonctions de $[a\,;b]$ dans $\mathbb{K}$.
+:::
+
+::: demonstration
+Idée : se placer sur une subdivision commune.
+
+Les fonctions constantes $0$ et $1$ sont en escalier. Soient $\varphi$ et $\psi$ en escalier, de subdivisions adaptées $\sigma_1$ et $\sigma_2$. Une subdivision plus fine qu’une subdivision adaptée reste adaptée : $\sigma_1 \cup \sigma_2$ est donc adaptée à la fois à $\varphi$ et à $\psi$. Sur chacun de ses intervalles ouverts, $\varphi$ et $\psi$ sont constantes, donc $\lambda\varphi + \mu\psi$ et $\varphi\psi$ aussi.
+:::
+
+### 3. Fonctions continues par morceaux
+
+Les fonctions de la physique (signal en créneaux, dents de scie) sont souvent continues **sauf en un nombre fini de points**, où elles font un **saut fini**. Ce sont les fonctions continues par morceaux.
+
+::: definition Fonction continue par morceaux
+Une fonction $f : [a\,;b] \to \mathbb{K}$ est **continue par morceaux** s’il existe une subdivision $(x_0, \dots, x_n)$ de $[a\,;b]$ telle que, pour chaque $k$, la restriction de $f$ à $\left]x_k\,;x_{k+1}\right[$ soit continue et **prolongeable par continuité** au segment $[x_k\,;x_{k+1}]$.
+
+Autrement dit : $f$ est continue sur chaque intervalle ouvert $\left]x_k\,;x_{k+1}\right[$ et admet une limite **finie** à droite en $x_k$ et à gauche en $x_{k+1}$. Une telle subdivision est dite adaptée à $f$.
+:::
+
+::: exemple
+- Toute fonction continue sur $[a\,;b]$ (subdivision $(a, b)$) et toute fonction en escalier sont continues par morceaux.
+- La fonction $f$ de la figure est définie sur $[0\,;3]$ par $f(x) = x^2$ si $0 \le x \lt 1$, $f(x) = 3 - x$ si $1 \le x \lt 2$ et $f(x) = \frac{x - 1}{2}$ si $2 \le x \le 3$. Elle est continue par morceaux, de subdivision adaptée $(0, 1, 2, 3)$ : elle saute de $1$ à $2$ en $x = 1$, puis de $1$ à $\frac{1}{2}$ en $x = 2$.
+- La fonction égale à $\frac{1}{x}$ sur $\left]0\,;1\right]$ et à $0$ en $0$ n’est **pas** continue par morceaux sur $[0\,;1]$ : quelle que soit la subdivision, elle n’a pas de limite finie à droite en $0$.
+:::
+
+[IMAGE_4]
+
+::: propriete
+1. Une fonction continue par morceaux sur un segment est **bornée**.
+2. L’ensemble $\mathcal{CM}([a\,;b], \mathbb{K})$ des fonctions continues par morceaux sur $[a\,;b]$ est un sous-espace vectoriel et un sous-anneau de $\mathbb{K}^{[a;b]}$.
+3. Si $f$ est continue par morceaux, $|f|$ l’est aussi, ainsi que $\operatorname{Re} f$ et $\operatorname{Im} f$.
+:::
+
+::: demonstration
+1. Soit $(x_0, \dots, x_n)$ adaptée à $f$. Sur chaque segment $[x_k\,;x_{k+1}]$, le prolongement continu de $f$ est borné (bornes atteintes) : $f$ est bornée sur chaque intervalle ouvert $\left]x_k\,;x_{k+1}\right[$. En dehors de ces intervalles, $f$ ne prend qu’un nombre fini de valeurs, les $f(x_k)$ : elle est bornée.
+2. Comme pour les fonctions en escalier, on se place sur une subdivision commune : sur chacun de ses intervalles ouverts, $f$ et $g$ sont continues et ont des limites finies aux bornes, donc $\lambda f + \mu g$ et $fg$ aussi (opérations sur les limites).
+3. Même raisonnement : le module, la partie réelle et la partie imaginaire sont des fonctions continues.
+:::
+
+::: attention Pas trop de sauts, et pas de saut infini
+Une fonction continue par morceaux n’a qu’un **nombre fini** de discontinuités, et chacune est un **saut fini**. Par ailleurs, changer les valeurs d’une fonction continue par morceaux en un nombre fini de points donne encore une fonction continue par morceaux.
+:::
+
+### 4. Approcher par des fonctions en escalier
+
+Voici le résultat qui rend l’intégrale possible : toute fonction continue par morceaux peut être **coincée** entre deux fonctions en escalier aussi proches que l’on veut.
+
+::: theoreme Approximation par des fonctions en escalier
+Soient $f : [a\,;b] \to \mathbb{R}$ continue par morceaux et $\varepsilon \gt 0$. Il existe deux fonctions en escalier $\varphi$ et $\psi$ sur $[a\,;b]$ telles que
+$$\varphi \le f \le \psi$$
+$$\psi - \varphi \le \varepsilon$$
+En particulier, $|f - \varphi| \le \varepsilon$. Pour $f$ à valeurs complexes, on applique ce résultat à $\operatorname{Re} f$ et à $\operatorname{Im} f$ : il existe $\varphi$ en escalier telle que $|f - \varphi| \le 2\varepsilon$.
+:::
+
+[IMAGE_5]
+
+::: demonstration
+Idée : le théorème de Heine fournit un pas $\delta$ tel que, sur tout morceau de longueur au plus $\delta$, la fonction varie de moins de $\varepsilon$ ; on prend pour $\varphi$ et $\psi$ le minimum et le maximum de $f$ sur chaque morceau.
+
+**Cas où $f$ est continue.** D’après le théorème de Heine, il existe $\delta \gt 0$ tel que $|f(x) - f(y)| \le \varepsilon$ dès que $|x - y| \le \delta$. Prenons une subdivision $(x_0, \dots, x_n)$ de pas au plus $\delta$. Sur chaque segment $[x_k\,;x_{k+1}]$, la fonction continue $f$ atteint un minimum $m_k$ et un maximum $M_k$ (bornes atteintes), en deux points distants d’au plus $\delta$ : donc $M_k - m_k \le \varepsilon$. On pose $\varphi = m_k$ et $\psi = M_k$ sur $\left]x_k\,;x_{k+1}\right[$, et $\varphi(x_k) = \psi(x_k) = f(x_k)$. Les fonctions $\varphi$ et $\psi$ sont en escalier, $\varphi \le f \le \psi$ et $\psi - \varphi \le \varepsilon$.
+
+**Cas général.** On prend une subdivision adaptée à $f$ ; sur chaque segment $[x_k\,;x_{k+1}]$, on applique le cas continu au prolongement continu de $f$, puis on recolle les morceaux en posant encore $\varphi(x_k) = \psi(x_k) = f(x_k)$.
+
+**Cas complexe.** Si $\varphi_1$ et $\varphi_2$ approchent $\operatorname{Re} f$ et $\operatorname{Im} f$ à $\varepsilon$ près, la fonction $\varphi = \varphi_1 + \mathrm{i}\varphi_2$ vérifie
+$$
+\begin{aligned}
+|f - \varphi| &\le |\operatorname{Re} f - \varphi_1| + |\operatorname{Im} f - \varphi_2| \\
+&\le 2\varepsilon
+\end{aligned}
+$$
+:::
+
+## III. Intégrale d’une fonction continue par morceaux
+
+### 1. Intégrale d’une fonction en escalier
+
+Pour une fonction en escalier, l’aire sous la courbe est une somme d’aires de rectangles, comptées **négativement** pour les rectangles situés sous l’axe.
+
+::: definition Intégrale d’une fonction en escalier
+Soient $\varphi$ en escalier sur $[a\,;b]$, $(x_0, \dots, x_n)$ une subdivision adaptée, et $c_k$ la valeur de $\varphi$ sur $\left]x_k\,;x_{k+1}\right[$. L’**intégrale** de $\varphi$ sur $[a\,;b]$ est le nombre
+$$\int_{[a;b]} \varphi = \sum_{k=0}^{n-1} (x_{k+1} - x_k)\,c_k$$
+:::
+
+::: propriete
+Cette somme ne dépend pas de la subdivision adaptée choisie.
+:::
+
+::: demonstration
+Idée : ajouter un point ne change pas la somme, et deux subdivisions adaptées ont une subdivision commune.
+
+Si l’on ajoute un point $y$ entre $x_k$ et $x_{k+1}$, le terme $(x_{k+1} - x_k)\,c_k$ est remplacé par $(y - x_k)\,c_k + (x_{k+1} - y)\,c_k$, qui a la même valeur. En ajoutant les points un par un, une subdivision adaptée et toute subdivision plus fine donnent la même somme. Deux subdivisions adaptées $\sigma_1$ et $\sigma_2$ donnent donc chacune la même somme que $\sigma_1 \cup \sigma_2$.
+:::
+
+::: exemple
+Pour la fonction $\varphi$ du paragraphe II.2 :
+$$\int_{[0;3]} \varphi = 1 \times 1 + 1 \times 3 + 1 \times 2 = 6$$
+Les valeurs de $\varphi$ en $0$, $1$, $2$ et $3$ n’interviennent pas : un point est un « rectangle » de largeur nulle.
+:::
+
+::: propriete Propriétés pour les fonctions en escalier
+Soient $\varphi$ et $\psi$ en escalier sur $[a\,;b]$ et $\lambda, \mu \in \mathbb{K}$.
+1. **Linéarité** :
+   $$
+   \begin{aligned}
+   &\int_{[a;b]} (\lambda\varphi + \mu\psi) \\
+   &= \lambda\int_{[a;b]}\varphi + \mu\int_{[a;b]}\psi
+   \end{aligned}
+   $$
+2. **Croissance** (valeurs réelles) : si $\varphi \le \psi$, alors $\int_{[a;b]}\varphi \le \int_{[a;b]}\psi$.
+3. **Chasles** : pour $c \in \left]a\,;b\right[$, $\int_{[a;b]}\varphi = \int_{[a;c]}\varphi + \int_{[c;b]}\varphi$.
+:::
+
+::: demonstration
+On utilise une subdivision adaptée à la fois à $\varphi$ et à $\psi$, contenant le point $c$ pour la propriété 3. Les trois propriétés se lisent alors terme à terme sur des sommes finies ; pour la croissance, chaque valeur de $\varphi$ est au plus la valeur correspondante de $\psi$, et les longueurs $x_{k+1} - x_k$ sont positives.
+:::
+
+### 2. Intégrale d’une fonction continue par morceaux
+
+Soit $f$ continue par morceaux, à valeurs réelles. Si l’intégrale de $f$ doit être une « aire », elle doit être au moins égale à $\int\varphi$ pour toute fonction en escalier $\varphi \le f$, et au plus égale à $\int\psi$ pour toute fonction en escalier $\psi \ge f$. Le théorème d’approximation montre qu’un seul nombre convient.
+
+::: theoreme Intégrale d’une fonction continue par morceaux
+Soit $f : [a\,;b] \to \mathbb{R}$ continue par morceaux. On note :
+- $I^-(f)$ la borne supérieure des intégrales $\int_{[a;b]}\varphi$, pour $\varphi$ en escalier telle que $\varphi \le f$ ;
+- $I^+(f)$ la borne inférieure des intégrales $\int_{[a;b]}\psi$, pour $\psi$ en escalier telle que $\psi \ge f$.
+
+Ces deux nombres existent et sont **égaux**. Leur valeur commune est appelée **intégrale** de $f$ sur $[a\,;b]$ et notée $\int_{[a;b]} f$. Lorsque $f$ est en escalier, elle coïncide avec la définition du paragraphe 1.
+:::
+
+::: demonstration
+Idée : les intégrales « par en dessous » sont toutes inférieures aux intégrales « par au-dessus », et l’approximation par des fonctions en escalier rend l’écart aussi petit que l’on veut.
+
+**Existence.** La fonction $f$ est bornée : $m \le f \le M$. La fonction constante $m$ est en escalier et inférieure à $f$ : le premier ensemble n’est pas vide. Si $\varphi \le f \le \psi$, avec $\varphi$ et $\psi$ en escalier, la croissance donne $\int\varphi \le \int\psi$. Le premier ensemble est donc majoré, il a une borne supérieure $I^-(f)$, et $I^-(f) \le \int\psi$ pour toute $\psi$ en escalier supérieure à $f$. De même, $I^+(f)$ existe, et $I^-(f) \le I^+(f)$.
+
+**Égalité.** Soit $\varepsilon \gt 0$. Le théorème d’approximation fournit $\varphi \le f \le \psi$, en escalier, avec $\psi - \varphi \le \varepsilon$. Alors, par linéarité et croissance pour les fonctions en escalier :
+$$
+\begin{aligned}
+I^+(f) - I^-(f) &\le \int\psi - \int\varphi \\
+&= \int(\psi - \varphi) \\
+&\le \varepsilon\,(b - a)
+\end{aligned}
+$$
+C’est vrai pour tout $\varepsilon \gt 0$, donc $I^+(f) = I^-(f)$.
+
+**Cas d’une fonction en escalier.** Si $f$ est en escalier, on peut prendre $\varphi = \psi = f$ : on obtient $\int f \le I^-(f) = I^+(f) \le \int f$.
+:::
+
+::: remarque Le programme n’impose aucune construction
+D’autres constructions existent, par exemple comme limite des intégrales de fonctions en escalier qui approchent $f$ à $\varepsilon$ près. Elles donnent toutes la même intégrale. Ce qui compte, ce sont les **propriétés** démontrées dans la suite.
+:::
+
+::: notation Notations
+$$\int_{[a;b]} f = \int_a^b f = \int_a^b f(t)\,\mathrm{d}t$$
+Dans la dernière écriture, la variable $t$ est **muette** : $\int_a^b f(t)\,\mathrm{d}t = \int_a^b f(u)\,\mathrm{d}u$. Elle ne doit pas être une lettre déjà utilisée : on n’écrit pas $\int_0^x f(x)\,\mathrm{d}x$.
+:::
+
+::: definition Fonctions à valeurs complexes
+Si $f : [a\,;b] \to \mathbb{C}$ est continue par morceaux, $\operatorname{Re} f$ et $\operatorname{Im} f$ le sont, et l’on pose
+$$\int_a^b f = \int_a^b \operatorname{Re} f + \mathrm{i}\int_a^b \operatorname{Im} f$$
+:::
+
+::: propriete Interprétation géométrique
+Soit $f$ continue par morceaux à valeurs réelles. L’intégrale $\int_a^b f$ est l’**aire algébrique** du domaine compris entre la courbe de $f$, l’axe des abscisses et les droites d’équations $x = a$ et $x = b$ : les parties situées au-dessus de l’axe comptent positivement, celles situées au-dessous, négativement.
+:::
+
+C’est vrai pour les fonctions en escalier (des rectangles), et l’intégrale de $f$ est coincée entre les intégrales de fonctions en escalier : le domaine sous la courbe est coincé entre des réunions de rectangles.
+
+[IMAGE_6]
+
+::: propriete Valeurs en un nombre fini de points
+Si $f$ et $g$ sont continues par morceaux sur $[a\,;b]$ et ne diffèrent qu’en un nombre fini de points, alors $\int_a^b f = \int_a^b g$.
+:::
+
+::: demonstration
+La fonction $g - f$ est en escalier, nulle sauf en un nombre fini de points : elle est nulle sur chaque intervalle ouvert d’une subdivision adaptée, donc son intégrale est nulle. On conclut par la linéarité démontrée au paragraphe 3.
+:::
+
+### 3. Linéarité, positivité, croissance, inégalité triangulaire
+
+::: theoreme Propriétés de l’intégrale
+Soient $f$ et $g$ continues par morceaux sur $[a\,;b]$ et $\lambda, \mu \in \mathbb{K}$.
+1. **Linéarité** :
+   $$
+   \begin{aligned}
+   &\int_a^b (\lambda f + \mu g) \\
+   &= \lambda\int_a^b f + \mu\int_a^b g
+   \end{aligned}
+   $$
+2. **Positivité** (valeurs réelles) : si $f \ge 0$, alors $\int_a^b f \ge 0$.
+3. **Croissance** (valeurs réelles) : si $f \le g$, alors $\int_a^b f \le \int_a^b g$.
+4. **Inégalité triangulaire** :
+   $$\left|\int_a^b f\right| \le \int_a^b |f|$$
+:::
+
+::: demonstration
+Idée : encadrer $f$ et $g$ par des fonctions en escalier, pour lesquelles tout est connu, puis faire tendre $\varepsilon$ vers $0$.
+
+**Croissance et positivité.** Si $f \le g$, toute fonction en escalier $\varphi \le f$ vérifie aussi $\varphi \le g$, donc $\int\varphi \le I^-(g) = \int g$. En passant à la borne supérieure sur $\varphi$, on obtient $\int f \le \int g$. La positivité est le cas $f = 0$.
+
+**Linéarité** (valeurs réelles). Soit $\varepsilon \gt 0$, et $\varphi_1 \le f \le \psi_1$, $\varphi_2 \le g \le \psi_2$ en escalier, avec $\psi_1 - \varphi_1 \le \varepsilon$ et $\psi_2 - \varphi_2 \le \varepsilon$. Alors $\varphi_1 + \varphi_2 \le f + g \le \psi_1 + \psi_2$. Par définition de $I^-$ et de $I^+$, les deux nombres $\int(f + g)$ et $\int f + \int g$ sont compris entre $\int\varphi_1 + \int\varphi_2$ et $\int\psi_1 + \int\psi_2$, qui diffèrent d’au plus $2\varepsilon(b - a)$. Leur écart est donc au plus $2\varepsilon(b - a)$ pour tout $\varepsilon \gt 0$ : ils sont égaux. Pour $\lambda f$, on encadre de même $\lambda f$ entre $\lambda\varphi_1$ et $\lambda\psi_1$ (dans l’ordre inverse si $\lambda \lt 0$). Le cas complexe s’en déduit en séparant parties réelle et imaginaire.
+
+**Inégalité triangulaire, valeurs réelles.** On a $-|f| \le f \le |f|$, donc, par croissance, $-\int|f| \le \int f \le \int|f|$.
+
+**Inégalité triangulaire, valeurs complexes.** Écrivons $\int_a^b f = r\,\mathrm{e}^{\mathrm{i}\theta}$, avec $r = \left|\int_a^b f\right|$ et $\theta$ réel. Par linéarité,
+$$r = \mathrm{e}^{-\mathrm{i}\theta}\int_a^b f = \int_a^b \mathrm{e}^{-\mathrm{i}\theta} f$$
+Ce nombre est réel : il est égal à sa partie réelle, $\int_a^b \operatorname{Re}\left(\mathrm{e}^{-\mathrm{i}\theta} f\right)$. Comme $\operatorname{Re} z \le |z|$ pour tout complexe $z$, la croissance donne
+$$r \le \int_a^b \left|\mathrm{e}^{-\mathrm{i}\theta} f\right| = \int_a^b |f|$$
+:::
+
+::: propriete Majorations usuelles
+Soient $f$ et $g$ continues par morceaux sur $[a\,;b]$.
+- Si $|f| \le M$ sur $[a\,;b]$, alors $\left|\int_a^b f\right| \le M\,(b - a)$.
+- Si $|f| \le M$ sur $[a\,;b]$, alors $\left|\int_a^b fg\right| \le M\int_a^b |g|$.
+:::
+
+::: demonstration
+Inégalité triangulaire, puis croissance appliquée à $|f| \le M$ et à $|fg| \le M|g|$.
+:::
+
+::: exemple Majorer sans primitive
+Comme $|\cos(t^3)| \le 1$, on a $\left|\int_0^2 \cos(t^3)\,\mathrm{d}t\right| \le 2$, sans connaître de primitive de $t \mapsto \cos(t^3)$.
+:::
+
+### 4. Relation de Chasles et bornes dans le désordre
+
+::: theoreme Relation de Chasles
+Soient $f$ continue par morceaux sur $[a\,;b]$ et $c \in \left]a\,;b\right[$. Alors
+$$\int_a^b f = \int_a^c f + \int_c^b f$$
+:::
+
+::: demonstration
+Idée : c’est vrai pour les fonctions en escalier, et l’on encadre. Soit $\varepsilon \gt 0$, et $\varphi \le f \le \psi$ en escalier avec $\psi - \varphi \le \varepsilon$. Leurs restrictions à $[a\,;c]$ et à $[c\,;b]$ encadrent celles de $f$. Par croissance sur chaque segment, puis Chasles pour les fonctions en escalier, les deux membres sont compris entre $\int_a^b\varphi$ et $\int_a^b\psi$, qui diffèrent d’au plus $\varepsilon(b - a)$. On conclut comme pour la linéarité.
+:::
+
+::: definition Intégrale avec des bornes dans le désordre
+Soit $f$ continue par morceaux sur un segment contenant $a$ et $b$. Si $b \lt a$, on pose
+$$\int_a^b f = -\int_b^a f$$
+et l’on pose $\int_a^a f = 0$.
+:::
+
+::: propriete
+Avec cette convention, la relation de Chasles $\int_a^b f = \int_a^c f + \int_c^b f$ et la linéarité sont vraies quelles que soient les positions de $a$, $b$ et $c$ dans un segment où $f$ est continue par morceaux.
+:::
+
+::: demonstration
+On vérifie chaque position. Par exemple, si $a \lt b \lt c$, Chasles donne $\int_a^c f = \int_a^b f + \int_b^c f$, donc
+$$
+\begin{aligned}
+\int_a^b f &= \int_a^c f - \int_b^c f \\
+&= \int_a^c f + \int_c^b f
+\end{aligned}
+$$
+Les autres positions se traitent de la même façon.
+:::
+
+::: attention Pour les inégalités, des bornes dans l’ordre croissant !
+La positivité, la croissance et l’inégalité triangulaire supposent $a \le b$. Si $b \lt a$ et $f \ge 0$, alors $\int_a^b f \le 0$ : par exemple, $\int_1^0 \mathrm{d}t = -1$. Dans tous les cas, on peut écrire
+$$\left|\int_a^b f\right| \le \left|\int_a^b |f|\right|$$
+:::
+
+### 5. Fonctions continues, positives, d’intégrale nulle
+
+Une fonction continue qui est strictement positive en un point l’est encore sur tout un petit intervalle autour de ce point ; et un intervalle, contrairement à un point, « pèse » dans l’intégrale.
+
+::: theoreme
+Soit $f$ **continue** sur $[a\,;b]$, à valeurs **positives**. Si $\int_a^b f = 0$, alors $f$ est nulle sur $[a\,;b]$.
+:::
+
+::: demonstration
+Idée : raisonner par contraposée et minorer l’intégrale par l’aire d’un petit rectangle.
+
+Supposons $f(c) \gt 0$ pour un point $c \in [a\,;b]$. Par continuité de $f$ en $c$, avec $\varepsilon = \frac{f(c)}{2}$, il existe un segment $[\alpha\,;\beta]$ inclus dans $[a\,;b]$, contenant $c$, de longueur $\ell = \beta - \alpha \gt 0$, sur lequel $f \ge \frac{f(c)}{2}$. Par Chasles, puis positivité et croissance :
+$$
+\begin{aligned}
+\int_a^b f &= \int_a^\alpha f + \int_\alpha^\beta f + \int_\beta^b f \\
+&\ge 0 + \ell\,\frac{f(c)}{2} + 0 \gt 0
+\end{aligned}
+$$
+:::
+
+[IMAGE_7]
+
+::: propriete Conséquences
+1. Si $f$ est continue sur $[a\,;b]$, à valeurs dans $\mathbb{K}$, et si $\int_a^b |f|^2 = 0$, alors $f = 0$.
+2. **Stricte croissance** : si $f$ et $g$ sont continues sur $[a\,;b]$, à valeurs réelles, avec $f \le g$ et $f \ne g$, alors $\int_a^b f \lt \int_a^b g$.
+:::
+
+::: demonstration
+1. On applique le théorème à $|f|^2$, continue et positive.
+2. La fonction $g - f$ est continue, positive et non nulle : son intégrale n’est pas nulle, donc elle est strictement positive.
+:::
+
+::: attention Les deux hypothèses comptent
+- **Continuité** : la fonction égale à $1$ en $0$ et à $0$ sur $\left]0\,;1\right]$ est en escalier, positive, non nulle, d’intégrale nulle.
+- **Positivité** : $\sin$ est continue et non nulle sur $[0\,;2\pi]$, et pourtant $\int_0^{2\pi}\sin t\,\mathrm{d}t = 0$.
+:::
+
+### 6. Valeur moyenne
+
+La moyenne de $n$ nombres est leur somme divisée par $n$. Pour une fonction sur un segment, la somme devient une intégrale, et le nombre de termes devient la longueur du segment.
+
+::: definition Valeur moyenne
+La **valeur moyenne** d’une fonction $f$ continue par morceaux sur $[a\,;b]$ est
+$$\mu(f) = \frac{1}{b - a}\int_a^b f(t)\,\mathrm{d}t$$
+:::
+
+Interprétation : le rectangle de base $[a\,;b]$ et de hauteur $\mu(f)$ a la même aire algébrique que le domaine sous la courbe. En physique, la vitesse moyenne sur une durée est la distance parcourue divisée par la durée : c’est la valeur moyenne de la vitesse.
+
+::: propriete
+1. Si $f$ est à valeurs réelles et $m \le f \le M$ sur $[a\,;b]$, alors $m \le \mu(f) \le M$.
+2. **Formule de la moyenne** : si $f$ est **continue** sur $[a\,;b]$, à valeurs réelles, il existe $c \in [a\,;b]$ tel que $f(c) = \mu(f)$.
+:::
+
+::: demonstration
+1. Par croissance : $m(b - a) \le \int_a^b f \le M(b - a)$ ; on divise par $b - a \gt 0$.
+2. Idée : valeurs intermédiaires. La fonction continue $f$ atteint sur le segment son minimum $m = f(u)$ et son maximum $M = f(v)$. D’après 1, $\mu(f)$ est compris entre $f(u)$ et $f(v)$ ; le théorème des valeurs intermédiaires, appliqué entre $u$ et $v$, donne $c$ tel que $f(c) = \mu(f)$.
+:::
+
+::: exemple La valeur moyenne de la racine carrée sur $[0\,;4]$
+$$
+\begin{aligned}
+\mu &= \frac{1}{4}\int_0^4 \sqrt{t}\,\mathrm{d}t \\
+&= \frac{1}{4}\left[\frac{2}{3}t^{3/2}\right]_0^4 = \frac{4}{3}
+\end{aligned}
+$$
+Le point $c$ de la formule de la moyenne vérifie $\sqrt{c} = \frac{4}{3}$, soit $c = \frac{16}{9} \approx 1{,}78$.
+:::
+
+[IMAGE_8]
+
+::: attention
+La formule de la moyenne demande la continuité : la fonction égale à $0$ sur $[0\,;1[$ et à $1$ sur $[1\,;2]$ a pour valeur moyenne $\frac{1}{2}$, valeur qu’elle ne prend jamais.
+:::
+
+### 7. Parité et périodicité
+
+Pour une fonction impaire sur $[-a\,;a]$, le domaine situé à gauche de l’axe des ordonnées est le symétrique, par rapport à l’origine, du domaine situé à droite : les aires algébriques se compensent.
+
+::: propriete Translation et symétrie
+Soient $f$ continue par morceaux sur les segments concernés et $c$ un réel. Alors
+$$\int_{a+c}^{b+c} f(t)\,\mathrm{d}t = \int_a^b f(u + c)\,\mathrm{d}u$$
+$$\int_{-b}^{-a} f(t)\,\mathrm{d}t = \int_a^b f(-u)\,\mathrm{d}u$$
+:::
+
+::: demonstration
+Idée : c’est vrai pour les fonctions en escalier, car translater ou retourner des rectangles ne change pas leurs aires, puis on encadre. Si $\varphi$ est en escalier sur $[a + c\,;b + c]$, la fonction $u \mapsto \varphi(u + c)$ est en escalier sur $[a\,;b]$, avec la subdivision translatée et les mêmes valeurs : même intégrale. Si $\varphi \le f \le \psi$, avec $\psi - \varphi \le \varepsilon$, alors $\varphi(u + c) \le f(u + c) \le \psi(u + c)$ : les deux membres de la première égalité sont compris entre $\int\varphi$ et $\int\psi$, et l’on conclut comme pour la relation de Chasles. Même raisonnement pour la symétrie $u \mapsto -u$, qui conserve les longueurs.
+:::
+
+::: theoreme Fonctions paires, fonctions impaires
+Soient $a \gt 0$ et $f$ continue par morceaux sur $[-a\,;a]$.
+- Si $f$ est **impaire** : $\int_{-a}^{a} f = 0$.
+- Si $f$ est **paire** : $\int_{-a}^{a} f = 2\int_0^a f$.
+:::
+
+::: demonstration
+Par Chasles, $\int_{-a}^{a} f = \int_{-a}^{0} f + \int_0^a f$, et la propriété de symétrie donne
+$$\int_{-a}^{0} f(t)\,\mathrm{d}t = \int_0^a f(-u)\,\mathrm{d}u$$
+Si $f$ est impaire, cette intégrale vaut $-\int_0^a f$ ; si $f$ est paire, elle vaut $\int_0^a f$.
+:::
+
+[IMAGE_9]
+
+::: exemple
+- $t \mapsto t^2\sin t$ est impaire : $\int_{-\pi}^{\pi} t^2\sin t\,\mathrm{d}t = 0$, sans aucun calcul.
+- $t \mapsto |t|$ est paire : $\int_{-1}^{1} |t|\,\mathrm{d}t = 2\int_0^1 t\,\mathrm{d}t = 1$.
+:::
+
+::: theoreme Fonctions périodiques
+Soient $T \gt 0$ et $f : \mathbb{R} \to \mathbb{K}$, $T$-périodique et continue par morceaux sur tout segment. Pour tout réel $a$ :
+$$\int_a^{a+T} f = \int_0^T f$$
+L’intégrale sur un intervalle de longueur une période ne dépend pas de la position de cet intervalle.
+:::
+
+::: demonstration
+Idée : découper en $0$ et en $T$, puis ramener le dernier morceau par translation. Par Chasles :
+$$\int_a^{a+T} f = \int_a^0 f + \int_0^T f + \int_T^{a+T} f$$
+Par translation de $T$, puis périodicité :
+$$
+\begin{aligned}
+\int_T^{a+T} f(t)\,\mathrm{d}t &= \int_0^a f(u + T)\,\mathrm{d}u \\
+&= \int_0^a f(u)\,\mathrm{d}u = -\int_a^0 f
+\end{aligned}
+$$
+Le premier et le dernier morceau se compensent.
+:::
+
+[IMAGE_10]
+
+::: exemple
+La fonction $\cos^2$ est $\pi$-périodique. Pour tout réel $a$, avec $\cos^2 t = \frac{1 + \cos(2t)}{2}$ :
+$$
+\begin{aligned}
+\int_a^{a+\pi} \cos^2 t\,\mathrm{d}t &= \int_0^{\pi} \cos^2 t\,\mathrm{d}t \\
+&= \left[\frac{t}{2} + \frac{\sin(2t)}{4}\right]_0^{\pi} = \frac{\pi}{2}
+\end{aligned}
+$$
+La valeur moyenne de $\cos^2$ sur une période vaut donc $\frac{1}{2}$.
+:::
+
+## IV. Sommes de Riemann
+
+### 1. Approcher une intégrale par des rectangles
+
+On revient à l’idée de départ, avec une recette **concrète** : on découpe $[a\,;b]$ en $n$ morceaux de même longueur, et sur chaque morceau on prend pour hauteur la valeur de $f$ au bord gauche (ou au bord droit).
+
+::: definition Sommes de Riemann
+Soient $f$ continue par morceaux sur $[a\,;b]$ et $n \ge 1$. On pose $h = \frac{b - a}{n}$ et $x_k = a + kh$ pour $0 \le k \le n$. Les **sommes de Riemann** de $f$ sont
+$$R_n(f) = h\sum_{k=0}^{n-1} f(x_k)$$
+(points à gauche) et
+$$R'_n(f) = h\sum_{k=1}^{n} f(x_k)$$
+(points à droite).
+:::
+
+$R_n(f)$ est l’intégrale de la fonction en escalier égale à $f(x_k)$ sur chaque $[x_k\,;x_{k+1}[$ : c’est la somme des aires algébriques de $n$ rectangles de largeur $h$.
+
+[IMAGE_11]
+
+::: theoreme Convergence des sommes de Riemann
+Si $f$ est continue par morceaux sur $[a\,;b]$, alors
+$$
+\begin{aligned}
+&\frac{b - a}{n}\sum_{k=0}^{n-1} f\left(a + k\,\frac{b - a}{n}\right) \\
+&\xrightarrow[n \to +\infty]{} \int_a^b f(t)\,\mathrm{d}t
+\end{aligned}
+$$
+Il en est de même pour les sommes $R'_n(f)$, avec les points à droite.
+:::
+
+::: demonstration Démonstration pour $f$ lipschitzienne (exigible)
+Idée : sur chaque petit intervalle, $f$ reste proche de sa valeur au bord gauche, grâce à la condition de Lipschitz. L’erreur commise sur un rectangle est au plus l’aire d’un petit triangle, et il y a $n$ rectangles.
+
+Soit $K \ge 0$ tel que $f$ soit $K$-lipschitzienne. Comme $h\,f(x_k) = \int_{x_k}^{x_{k+1}} f(x_k)\,\mathrm{d}t$, la relation de Chasles donne
+$$
+\begin{aligned}
+&\int_a^b f - R_n(f) \\
+&= \sum_{k=0}^{n-1} \int_{x_k}^{x_{k+1}} \big(f(t) - f(x_k)\big)\,\mathrm{d}t
+\end{aligned}
+$$
+Pour $t \in [x_k\,;x_{k+1}]$, $|f(t) - f(x_k)| \le K(t - x_k)$. Par l’inégalité triangulaire et la croissance :
+$$
+\begin{aligned}
+&\left|\int_{x_k}^{x_{k+1}} \big(f(t) - f(x_k)\big)\,\mathrm{d}t\right| \\
+&\le \int_{x_k}^{x_{k+1}} K(t - x_k)\,\mathrm{d}t = \frac{Kh^2}{2}
+\end{aligned}
+$$
+La dernière intégrale est l’aire d’un triangle rectangle de côtés $h$ et $Kh$. En sommant les $n$ termes :
+$$
+\begin{aligned}
+\left|\int_a^b f - R_n(f)\right| &\le n\,\frac{Kh^2}{2} \\
+&= \frac{K(b - a)^2}{2n}
+\end{aligned}
+$$
+Ce majorant tend vers $0$. Pour $R'_n(f)$, on utilise de même $|f(t) - f(x_{k+1})| \le K(x_{k+1} - t)$.
+:::
+
+[IMAGE_12]
+
+::: remarque Pour $f$ seulement continue, ou continue par morceaux
+- Si $f$ est seulement continue, le théorème de Heine remplace la condition de Lipschitz. Soit $\varepsilon \gt 0$ et $\delta$ associé par la continuité uniforme : dès que $h \le \delta$, on a $|f(t) - f(x_k)| \le \varepsilon$ sur chaque morceau, donc $\left|\int_a^b f - R_n(f)\right| \le \varepsilon(b - a)$. La convergence a lieu, mais sans vitesse explicite.
+- Pour $f$ seulement continue par morceaux, le résultat est admis.
+:::
+
+::: retenir
+Pour $f$ $K$-lipschitzienne, la méthode des rectangles commet une erreur au plus égale à $\dfrac{K(b - a)^2}{2n}$ : elle est **d’ordre $1$**. Doubler $n$ divise ce majorant par $2$.
+:::
+
+### 2. Calculer la limite d’une somme
+
+Le théorème se lit aussi de droite à gauche : une somme de la bonne forme a pour limite une intégrale, que l’on sait souvent calculer.
+
+::: methode Reconnaître une somme de Riemann
+1. Mettre en facteur $\frac{1}{n}$ (ou $\frac{b - a}{n}$) et écrire le terme général sous la forme $f\left(\frac{k}{n}\right)$, ou $f\left(a + k\,\frac{b - a}{n}\right)$, pour une fonction $f$ **fixe**, qui ne dépend pas de $n$.
+2. Repérer les bornes de l’indice : de $0$ à $n - 1$ ou de $1$ à $n$, la limite est la même, car la différence $R'_n(f) - R_n(f)$ vaut $h\big(f(b) - f(a)\big)$, qui tend vers $0$.
+3. Conclure avec le théorème, puis calculer l’intégrale.
+:::
+
+::: exemple Une somme classique
+$$
+\begin{aligned}
+\sum_{k=1}^{n} \frac{1}{n + k} &= \frac{1}{n}\sum_{k=1}^{n} \frac{1}{1 + \frac{k}{n}} \\
+&\xrightarrow[n \to +\infty]{} \int_0^1 \frac{\mathrm{d}t}{1 + t} = \ln 2
+\end{aligned}
+$$
+C’est une somme de Riemann (points à droite) de la fonction continue $t \mapsto \frac{1}{1 + t}$ sur $[0\,;1]$.
+:::
+
+::: exemple Un contrôle par une formule connue
+$$
+\begin{aligned}
+\frac{1}{n^3}\sum_{k=1}^{n} k^2 &= \frac{1}{n}\sum_{k=1}^{n} \left(\frac{k}{n}\right)^2 \\
+&\xrightarrow[n \to +\infty]{} \int_0^1 t^2\,\mathrm{d}t = \frac{1}{3}
+\end{aligned}
+$$
+On le vérifie avec $\sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}$ : la somme vaut $\frac{(n + 1)(2n + 1)}{6n^2}$, qui tend bien vers $\frac{2}{6} = \frac{1}{3}$.
+:::
+
+::: attention
+- Une somme où $n$ apparaît autrement qu’à travers $\frac{k}{n}$ et le facteur $\frac{1}{n}$ n’est pas une somme de Riemann : on l’encadre plutôt (voir les exercices).
+- Pour un **produit**, on passe au logarithme pour se ramener à une somme.
+:::
+
+### 3. Rectangles et trapèzes : comparer les performances
+
+Pour calculer une valeur approchée de $\int_0^1 \mathrm{e}^{-t^2}\,\mathrm{d}t$, dont on ne connaît pas de primitive usuelle, on peut utiliser les rectangles. On fait mieux, pour le même nombre de valeurs de $f$, en remplaçant chaque rectangle par le **trapèze** qui joint les points $\big(x_k, f(x_k)\big)$ et $\big(x_{k+1}, f(x_{k+1})\big)$ :
+$$T_n(f) = \frac{h}{2}\sum_{k=0}^{n-1} \big(f(x_k) + f(x_{k+1})\big)$$
+C’est la moyenne des deux sommes de Riemann, $T_n(f) = \frac{R_n(f) + R'_n(f)}{2}$ : elle converge donc aussi vers l’intégrale.
+
+[IMAGE_13]
+
+::: propriete Erreurs des deux méthodes
+- **Rectangles**, $f$ $K$-lipschitzienne (par exemple $f$ de classe $\mathcal{C}^1$, avec $K = \sup|f'|$) :
+  $$\left|\int_a^b f - R_n(f)\right| \le \frac{K(b - a)^2}{2n}$$
+- **Trapèzes**, $f$ de classe $\mathcal{C}^2$, avec $M_2 = \sup|f''|$ :
+  $$\left|\int_a^b f - T_n(f)\right| \le \frac{M_2(b - a)^3}{12n^2}$$
+
+La première majoration est démontrée ci-dessus ; la seconde est démontrée en exercice, par deux intégrations par parties sur chaque morceau.
+:::
+
+Voici les erreurs commises pour $\int_0^1 \mathrm{e}^t\,\mathrm{d}t = \mathrm{e} - 1$.
+
+| $n$ | Rectangles | Trapèzes |
+|---|---|---|
+| $10$ | $8{,}4 \times 10^{-2}$ | $1{,}4 \times 10^{-3}$ |
+| $100$ | $8{,}6 \times 10^{-3}$ | $1{,}4 \times 10^{-5}$ |
+| $1\,000$ | $8{,}6 \times 10^{-4}$ | $1{,}4 \times 10^{-7}$ |
+
+Multiplier $n$ par $10$ divise l’erreur des rectangles par $10$ (**ordre $1$**) et celle des trapèzes par $100$ (**ordre $2$**). À coût égal, les trapèzes sont bien plus précis : pour une erreur de $10^{-6}$, il faut environ $860\,000$ rectangles, contre moins de $400$ trapèzes.
+
+[IMAGE_14]
+
+## V. Intégrale et primitives
+
+### 1. Le théorème fondamental de l’analyse
+
+Notons $F(x) = \int_a^x f$ l’aire comprise entre $a$ et $x$. Quand $x$ augmente de $h$, l’aire augmente d’une mince bande de largeur $h$ et de hauteur voisine de $f(x)$ : $F(x + h) - F(x) \approx h\,f(x)$. Cela suggère que $F' = f$.
+
+[IMAGE_15]
+
+::: theoreme Dérivée de $x \mapsto \int_a^x f$
+Soient $f$ **continue** sur un intervalle $I$, à valeurs dans $\mathbb{K}$, et $a \in I$. La fonction
+$$F : x \mapsto \int_a^x f(t)\,\mathrm{d}t$$
+est de classe $\mathcal{C}^1$ sur $I$, et $F' = f$.
+:::
+
+::: demonstration
+Idée : l’accroissement $F(x + h) - F(x)$ est l’intégrale de $f$ sur un petit intervalle, sur lequel $f$ est proche de $f(x)$.
+
+Fixons $x \in I$ et $\varepsilon \gt 0$. Par continuité de $f$ en $x$, il existe $\delta \gt 0$ tel que $|f(t) - f(x)| \le \varepsilon$ pour tout $t \in I$ vérifiant $|t - x| \le \delta$. Soit $h \ne 0$ tel que $x + h \in I$ et $|h| \le \delta$. Par Chasles, $F(x + h) - F(x) = \int_x^{x+h} f(t)\,\mathrm{d}t$, et $h\,f(x) = \int_x^{x+h} f(x)\,\mathrm{d}t$. Donc
+$$
+\begin{aligned}
+&\left|\frac{F(x + h) - F(x)}{h} - f(x)\right| \\
+&= \frac{1}{|h|}\left|\int_x^{x+h} \big(f(t) - f(x)\big)\,\mathrm{d}t\right| \\
+&\le \frac{1}{|h|} \times |h|\,\varepsilon = \varepsilon
+\end{aligned}
+$$
+en majorant l’intégrale par la longueur $|h|$ de l’intervalle d’intégration multipliée par $\varepsilon$ (inégalité triangulaire, les bornes étant remises dans l’ordre croissant si $h \lt 0$). Ainsi $F$ est dérivable en $x$ et $F'(x) = f(x)$. Comme $F' = f$ est continue, $F$ est de classe $\mathcal{C}^1$.
+:::
+
+::: theoreme Existence de primitives
+Toute fonction continue sur un intervalle $I$ possède des primitives sur $I$. Si $G$ est une primitive de $f$ continue sur $I$, alors pour tous $a, b \in I$ :
+$$\int_a^b f(t)\,\mathrm{d}t = G(b) - G(a)$$
+:::
+
+::: demonstration
+La fonction $F$ du théorème précédent est une primitive de $f$. Si $G$ en est une autre, $G - F$ a une dérivée nulle sur l’intervalle $I$ : elle est constante. Donc $G(b) - G(a) = F(b) - F(a)$, et $F(b) - F(a) = \int_a^b f$ par la relation de Chasles.
+:::
+
+::: remarque Une dette réglée
+Au chapitre « Techniques fondamentales de calcul différentiel et intégral », la formule $\int_a^b f = G(b) - G(a)$ était admise : elle est maintenant démontrée. L’intégration par parties et le changement de variable, démontrés à partir d’elle, sont donc entièrement justifiés. On retiendra aussi que, pour $f$ de classe $\mathcal{C}^1$ sur $I$ :
+$$f(b) - f(a) = \int_a^b f'(t)\,\mathrm{d}t$$
+:::
+
+::: attention Si $f$ est seulement continue par morceaux
+La fonction $F$ reste continue (elle est même lipschitzienne, de constante $\sup|f|$), mais elle peut ne pas être dérivable aux points où $f$ saute. Pour la fonction en escalier $\varphi$ du paragraphe II.2, $F(x) = \int_0^x \varphi$ est affine par morceaux, de pentes $1$, $3$ puis $2$ : sa courbe a des points anguleux en $1$ et en $2$.
+:::
+
+[IMAGE_16]
+
+### 2. Bornes qui dépendent de $x$
+
+::: methode Dériver $x \mapsto \int_{u(x)}^{v(x)} f(t)\,\mathrm{d}t$
+Soient $f$ continue sur un intervalle $I$ et $u$, $v$ dérivables à valeurs dans $I$. Si $F$ est une primitive de $f$ sur $I$, alors $G(x) = \int_{u(x)}^{v(x)} f = F\big(v(x)\big) - F\big(u(x)\big)$, donc
+$$G'(x) = v'(x)\,f\big(v(x)\big) - u'(x)\,f\big(u(x)\big)$$
+On n’a pas besoin de calculer $F$ : son **existence** suffit.
+:::
+
+::: exemple
+Soit $G(x) = \int_x^{2x} \mathrm{e}^{-t^2}\,\mathrm{d}t$ pour $x$ réel. La fonction $t \mapsto \mathrm{e}^{-t^2}$ est continue sur $\mathbb{R}$, donc $G$ est dérivable et
+$$
+\begin{aligned}
+G'(x) &= 2\,\mathrm{e}^{-4x^2} - \mathrm{e}^{-x^2} \\
+&= \mathrm{e}^{-x^2}\left(2\,\mathrm{e}^{-3x^2} - 1\right)
+\end{aligned}
+$$
+Pour $x \ge 0$, $G'(x) \gt 0$ équivaut à $\mathrm{e}^{-3x^2} \gt \frac{1}{2}$, c’est-à-dire à $x^2 \lt \frac{\ln 2}{3}$. Sur $\left[0\,;+\infty\right[$, $G$ croît jusqu’en $x_0 = \sqrt{\frac{\ln 2}{3}} \approx 0{,}48$, puis décroît ; et $0 \le G(x) \le x\,\mathrm{e}^{-x^2}$ (longueur de l’intervalle fois maximum de la fonction), donc $G(x) \longrightarrow 0$ en $+\infty$.
+:::
+
+### 3. Fonctions à valeurs complexes
+
+Pour $f$ continue à valeurs complexes, on applique le théorème fondamental à $\operatorname{Re} f$ et à $\operatorname{Im} f$ : $x \mapsto \int_a^x f$ est de classe $\mathcal{C}^1$, de dérivée $f$, et $f(b) - f(a) = \int_a^b f'$ pour $f$ de classe $\mathcal{C}^1$.
+
+::: theoreme Inégalité des accroissements finis pour une fonction complexe
+Soit $f : [a\,;b] \to \mathbb{C}$ de classe $\mathcal{C}^1$, et $K \ge 0$ tel que $|f'| \le K$ sur $[a\,;b]$. Alors
+$$|f(b) - f(a)| \le K(b - a)$$
+:::
+
+::: demonstration
+On écrit $f(b) - f(a) = \int_a^b f'(t)\,\mathrm{d}t$. L’inégalité triangulaire (cas complexe, paragraphe III.3), puis la croissance, donnent
+$$
+\begin{aligned}
+|f(b) - f(a)| &\le \int_a^b |f'(t)|\,\mathrm{d}t \\
+&\le K(b - a)
+\end{aligned}
+$$
+C’est la justification annoncée au chapitre « Fonctions d’une variable réelle… », où l’égalité des accroissements finis était en défaut pour les fonctions complexes.
+:::
+
+::: remarque Ce qui ne s’étend pas
+Il n’y a ni positivité ni croissance pour des valeurs complexes (pas d’ordre sur $\mathbb{C}$), ni formule de la moyenne : la fonction $t \mapsto \mathrm{e}^{\mathrm{i}t}$ a une valeur moyenne nulle sur $[0\,;2\pi]$, alors qu’elle ne s’annule jamais.
+:::
+
+## VI. Formules de Taylor globales
+
+La formule de Taylor-Young (chapitre « Analyse asymptotique ») décrit $f$ **près** d’un point : son reste est un $o\left(h^n\right)$, sans aucune information pour une valeur fixée de $h$. Grâce à l’intégrale, on va écrire ce reste **exactement**, puis le majorer.
+
+### 1. Formule de Taylor avec reste intégral
+
+À l’ordre $0$, c’est le théorème fondamental : $f(b) = f(a) + \int_a^b f'(t)\,\mathrm{d}t$. Des intégrations par parties successives font sortir de l’intégrale, un par un, les termes suivants.
+
+::: theoreme Formule de Taylor avec reste intégral
+Soient $n \in \mathbb{N}$, $f : I \to \mathbb{K}$ de classe $\mathcal{C}^{n+1}$ sur un intervalle $I$, et $a, b \in I$. Alors
+$$
+\begin{aligned}
+f(b) = &\sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k \\
+&+ \int_a^b \frac{(b - t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t
+\end{aligned}
+$$
+La somme est le polynôme de Taylor de $f$ à l’ordre $n$ en $a$, évalué en $b$ ; l’intégrale est le **reste intégral** à l’ordre $n$.
+:::
+
+::: demonstration
+Idée : une récurrence sur $n$ ; à chaque étape, une intégration par parties fait sortir un terme du reste.
+
+Pour $n = 0$, $f$ est de classe $\mathcal{C}^1$ et la formule s’écrit $f(b) = f(a) + \int_a^b f'(t)\,\mathrm{d}t$ : c’est le théorème fondamental.
+
+Soit $n \ge 1$, et supposons la formule vraie à l’ordre $n - 1$ pour toute fonction de classe $\mathcal{C}^n$. Soit $f$ de classe $\mathcal{C}^{n+1}$, donc de classe $\mathcal{C}^n$. Dans la formule à l’ordre $n - 1$, le reste vaut $\int_a^b \frac{(b - t)^{n-1}}{(n - 1)!}\,f^{(n)}(t)\,\mathrm{d}t$. On intègre par parties avec
+$$u(t) = -\frac{(b - t)^n}{n!}$$
+$$u'(t) = \frac{(b - t)^{n-1}}{(n - 1)!}$$
+et $v = f^{(n)}$, de classe $\mathcal{C}^1$. Le crochet vaut $0$ en $b$ et $-\frac{(b - a)^n}{n!}\,f^{(n)}(a)$ en $a$, d’où
+$$
+\begin{aligned}
+&\int_a^b \frac{(b - t)^{n-1}}{(n - 1)!}\,f^{(n)}(t)\,\mathrm{d}t \\
+&= \frac{f^{(n)}(a)}{n!}(b - a)^n \\
+&\quad + \int_a^b \frac{(b - t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t
+\end{aligned}
+$$
+En reportant dans la formule à l’ordre $n - 1$, on obtient la formule à l’ordre $n$.
+:::
+
+::: exemple La racine carrée, encadrée sur tout $\left[0\,;+\infty\right[$
+Soit $f(x) = \sqrt{1 + x}$, de classe $\mathcal{C}^\infty$ sur $\left]-1\,;+\infty\right[$, avec
+$$f'(t) = \frac{1}{2}(1 + t)^{-1/2}$$
+$$f''(t) = -\frac{1}{4}(1 + t)^{-3/2}$$
+$$f'''(t) = \frac{3}{8}(1 + t)^{-5/2}$$
+Soit $x \ge 0$. On applique la formule entre $0$ et $x$.
+- À l’ordre $1$ : $\sqrt{1 + x} = 1 + \frac{x}{2} + \int_0^x (x - t)\,f''(t)\,\mathrm{d}t$. Sur $[0\,;x]$, la fonction intégrée est négative, donc $\sqrt{1 + x} \le 1 + \frac{x}{2}$.
+- À l’ordre $2$ : le reste $\int_0^x \frac{(x - t)^2}{2}\,f'''(t)\,\mathrm{d}t$ est positif, donc $\sqrt{1 + x} \ge 1 + \frac{x}{2} - \frac{x^2}{8}$.
+
+Pour **tout** $x \ge 0$, on obtient ainsi
+$$1 + \frac{x}{2} - \frac{x^2}{8} \le \sqrt{1 + x} \le 1 + \frac{x}{2}$$
+C’est une information **globale** : elle vaut pour $x = 0{,}1$ comme pour $x = 100$.
+:::
+
+[IMAGE_17]
+
+### 2. Inégalité de Taylor-Lagrange
+
+::: theoreme Inégalité de Taylor-Lagrange
+Soient $f : I \to \mathbb{K}$ de classe $\mathcal{C}^{n+1}$, $a, b \in I$, et $M \ge 0$ tel que $\left|f^{(n+1)}\right| \le M$ sur le segment d’extrémités $a$ et $b$. Alors
+$$
+\begin{aligned}
+&\left|f(b) - \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(b - a)^k\right| \\
+&\le M\,\frac{|b - a|^{n+1}}{(n + 1)!}
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : majorer le reste intégral, noté $R_n$, avec l’inégalité triangulaire. D’après la formule de Taylor avec reste intégral, le membre de gauche est $|R_n|$. Si $a \le b$ :
+$$
+\begin{aligned}
+|R_n| &\le \int_a^b \frac{(b - t)^n}{n!}\left|f^{(n+1)}(t)\right|\mathrm{d}t \\
+&\le M\int_a^b \frac{(b - t)^n}{n!}\,\mathrm{d}t \\
+&= M\,\frac{(b - a)^{n+1}}{(n + 1)!}
+\end{aligned}
+$$
+Si $b \lt a$, on écrit $R_n = -\int_b^a \frac{(b - t)^n}{n!}\,f^{(n+1)}(t)\,\mathrm{d}t$, avec $|b - t|^n = (t - b)^n$ sur $[b\,;a]$, et l’on conclut de même.
+:::
+
+::: remarque
+- Pour $n = 0$, c’est l’inégalité des accroissements finis : $|f(b) - f(a)| \le M|b - a|$, valable aussi pour les fonctions à valeurs complexes.
+- L’**égalité** de Taylor-Lagrange, avec une dérivée $f^{(n+1)}(c)$ en un point inconnu, est hors programme ; elle est d’ailleurs fausse pour les fonctions à valeurs complexes.
+:::
+
+::: exemple Une valeur approchée de $\sqrt{1{,}1}$
+On reprend $f(x) = \sqrt{1 + x}$, avec $x = 0{,}1$.
+- Ordre $1$ : sur $[0\,;0{,}1]$, $|f''| \le \frac{1}{4}$, donc $\left|\sqrt{1{,}1} - 1{,}05\right|$ est au plus $\frac{1}{4} \times \frac{0{,}1^2}{2}$, soit $0{,}001\,25$. L’erreur réelle vaut environ $0{,}001\,19$ : la majoration est presque atteinte.
+- Ordre $2$ : $|f'''| \le \frac{3}{8}$, donc $\left|\sqrt{1{,}1} - 1{,}048\,75\right|$ est au plus $\frac{3}{8} \times \frac{0{,}1^3}{6}$, soit $6{,}25 \times 10^{-5}$. L’erreur réelle vaut environ $5{,}9 \times 10^{-5}$.
+:::
+
+### 3. Local ou global ?
+
+Les deux formules ont le même polynôme, noté ici $T_n(x) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}(x - a)^k$, mais elles ne disent pas du tout la même chose.
+- **Taylor-Young** ($f$ de classe $\mathcal{C}^n$) : $f(x) = T_n(x) + o\left((x - a)^n\right)$ quand $x \to a$. C’est une information **locale** : elle décrit $f$ près de $a$, et ne dit rien pour une valeur fixée de $x$. Elle sert à calculer des limites, des équivalents, des développements limités.
+- **Taylor-Lagrange** ($f$ de classe $\mathcal{C}^{n+1}$, $\left|f^{(n+1)}\right| \le M$) : $|f(x) - T_n(x)| \le M\frac{|x - a|^{n+1}}{(n + 1)!}$ pour **tout** $x$. C’est une information **globale** et **chiffrée** : elle sert à majorer une erreur, à obtenir des valeurs approchées, à encadrer.
+
+::: exemple
+Taylor-Young donne $\sin x = x + o\left(x^2\right)$ en $0$, ce qui ne dit rien de $\sin 1$. Taylor-Lagrange à l’ordre $2$, avec une dérivée troisième $-\cos$ bornée par $1$, donne $|\sin x - x| \le \frac{|x|^3}{6}$ pour **tout** réel $x$.
+:::
+
+::: retenir
+- **Continuité uniforme** : un même $\delta$ pour tous les points. Lipschitzienne $\Rightarrow$ uniformément continue $\Rightarrow$ continue. **Heine** : continue sur un **segment** $\Rightarrow$ uniformément continue.
+- **Escalier, continue par morceaux** ; toute fonction continue par morceaux est coincée entre deux fonctions en escalier à $\varepsilon$ près.
+- **Intégrale** : valeur commune des intégrales des fonctions en escalier par en dessous et par au-dessus ; c’est une aire algébrique.
+- **Propriétés** : linéarité, positivité, croissance (bornes dans l’ordre croissant), $\left|\int f\right| \le \int|f|$, Chasles, $\int_a^b = -\int_b^a$. Continue, positive, d’intégrale nulle $\Rightarrow$ nulle.
+- **Valeur moyenne** $\frac{1}{b - a}\int_a^b f$ ; formule de la moyenne pour $f$ continue. Impaire : $0$ ; paire : $2\int_0^a$ ; $T$-périodique : $\int_a^{a+T}$ ne dépend pas de $a$.
+- **Riemann** : $\frac{b - a}{n}\sum f\left(a + k\frac{b - a}{n}\right) \to \int_a^b f$ ; erreur $\le \frac{K(b - a)^2}{2n}$ (rectangles), $\le \frac{M_2(b - a)^3}{12n^2}$ (trapèzes).
+- **Théorème fondamental** : $f$ continue $\Rightarrow$ $\left(x \mapsto \int_a^x f\right)' = f$ ; $\int_a^b f = G(b) - G(a)$.
+- **Taylor** avec reste intégral, inégalité de Taylor-Lagrange : des formules **globales**.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -68,3 +68,21 @@ Points vérifiés et couverts, dans le cours, la fiche et les exercices :
 - **Défaut d’outil (blocage)** : `controle_apercu.mjs` ne rend pas la main après la dernière vue ; lancé avec `timeout`, puis arrêté à la main.
 - Les 3 images en ligne de 1304 (positions 3 à 5, fichiers `prob_total_q3/q4/q5.png`) sont aussi utilisées par 1305 dans la base : à l’import, 1305 reçoit ses nouvelles figures aux positions 1 à 4, donc plus aucun appel ne reste vers ces fichiers.
 - Le titre de l’exercice 1312 garde la casse d’origine (« DS - Probabilités Conditionnelles - Devoir Surveillé Complet ») pour ne pas toucher aux titres sans nécessité.
+
+## Reprise des schémas — 17/11 17 h 12
+2 schémas au cours : carré en aires du tableau du théâtre pour lire P_F(T), P_T(F), P(F ∩ T) (partie I), puis colonne T alignée = indépendance (partie V)
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 22 h 08
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` (verif_probas_conditionnelles.py, 338 contrôles, conservé tel quel).
+- Programme 2026 : répétition de n ≤ 4 épreuves de Bernoulli avec un arbre (nouvelle partie VIII du cours avec l'arbre des trois lancers, fiche, nouvel exercice 7240 « Répétition d'épreuves de Bernoulli avec un arbre », 7 questions dont n = 4) ; indépendance gardée ; rappels de Seconde (tableau croisé, arbre, faux positifs) gardés pour l'année de transition.
+- 10 exercices (au lieu de 14) : 4943, 4944, 7239 (nouveau : questions flash, dont la lecture d'un tableau croisé en image), 1303, 1309, 4945, 7240, 1305 (renuméroté 1 → 9, solution scindée C1 / C2), 1307, 1312 (DS renommé « Tableau croisé, arbre, inversion du conditionnement et indépendance », renuméroté 1 → 11).
+- Retirés (sauvegarde `sauvegardes/retirer_exercices_183_20261126-220652.json`) : 1302, 1304, 1306, 1308, 1310, 1311 (doublons).
+- Largeurs téléphone : les 6 tableaux croisés Markdown (4 colonnes, refusés par la vérification) sont devenus des images (outil tableau() du chapitre) : 2 dans le cours, 4 dans les énoncés (4943, 1303, 1305, 1312) ; variable nb_r1r2 renommée nb_rr dans 4945 (lignes de code ≤ 36 caractères) ; résultats de 7240 écrits en phrases.
+- Erreur fréquente à chacune des 73 questions, « À retenir » partout ; cours 15 592 car.
+- Contrôles : verif_ajouts_20261126.py 32 contrôles, verif_183.py 1 804, pédagogie conforme, MathJax 1 366 formules sans erreur, base relue.
+
+## 27/11/2026 — compléments (vérification de couverture du programme 2026)
+- [x] Cours, partie VII : méthode de Monte-Carlo (encadré méthode, exemple « estimer π » avec programme Python, schéma c171_montecarlo 300 points / graine 5, remarque « aire sous la parabole ») ; ligne ajoutée dans « À retenir » ; ligne ajoutée dans la fiche (partie V).
+- [x] verif_ajouts_20261127.py (programme exécuté, 8 contrôles) ajouté au verif ; verif_183 : 1 847 contrôles justes ; MathJax 0 erreur.
+- [x] Sauvegarde : sauvegardes/avant_complement_20261127/.
+- [x] EN LIGNE le 27/11 à 08 h 38 (aucun exercice retiré). L’exercice Monte-Carlo est dans le chapitre 163 (Algorithmes).

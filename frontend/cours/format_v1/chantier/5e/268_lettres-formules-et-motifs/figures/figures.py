@@ -502,3 +502,133 @@ def ex2868_corrige():
 
 FIGURES["ex2868_enonce"] = ex2868_enonce()
 FIGURES["ex2868_corrige"] = ex2868_corrige()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ---------------------------------------------------------------- reprise des schémas (17/11)
+def segments(x0, y, morceaux, H=.5):
+    """Bande faite de morceaux (étiquette, largeur, fond, bord) ; renvoie (lignes, x_fin)."""
+    L = []
+    x = x0
+    for et, w, fond, bord in morceaux:
+        L.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (fond, bord, f(x), f(y), f(x + w), f(y + H)))
+        L.append(r"\node[text=otInk] at (%s,%s) {%s};" % (f(x + w / 2), f(y + H / 2), et))
+        x += w
+    return L, x
+
+
+def double_somme(lettre, nombre, wl, wn, valeur=None):
+    """2(lettre + nombre) comparé à 2 lettre + nombre, en bandes."""
+    A = ("$%s$" % lettre, wl, "otSky", "otNavy")
+    N = ("$%s$" % nombre, wn, "otOrange!30", "otOrange!85!black")
+    H = .5
+    L, xf = segments(0, 0, [A, N, A, N], H)
+    for k in range(2):
+        a, b = k * (wl + wn), (k + 1) * (wl + wn)
+        L.append(r"\draw[decorate,decoration={brace,amplitude=4pt},otNavy,line width=.7pt] (%s,%s) -- (%s,%s);" % (f(a + .04), f(H + .08), f(b - .04), f(H + .08)))
+        L.append(r"\node[anchor=south,text=otNavy,font=\small] at (%s,%s) {$%s + %s$};" % (f((a + b) / 2), f(H + .2), lettre, nombre))
+    g1 = r"$2(%s + %s)$" % (lettre, nombre)
+    g2 = r"$2%s + %s$" % (lettre, nombre)
+    if valeur:
+        g1 += r" $= %s$" % valeur[0]
+        g2 += r" $= %s$" % valeur[1]
+        L.append(r"\node[anchor=south east,text=otNavy] at (-.2,%s) {pour $%s = %s$ :};" % (f(H + .25), lettre, valeur[2]))
+    L.append(r"\node[anchor=east,text=otInk] at (-.2,%s) {%s};" % (f(H / 2), g1))
+    y2 = -1.05
+    L2, xf2 = segments(0, y2, [A, A, N], H)
+    L += L2
+    L.append(r"\draw[otOrange!85!black,line width=.8pt,dashed] (%s,%s) rectangle (%s,%s);" % (f(xf2), f(y2), f(xf2 + wn), f(y2 + H)))
+    L.append(r"\node[anchor=east,text=otInk] at (-.2,%s) {%s};" % (f(y2 + H / 2), g2))
+    L.append(r"\node[anchor=north west,text=otOrange!85!black,align=left] at (0,%s) {le nombre $%s$ n'est compté qu'une fois :\\ce n'est pas le même nombre};" % (f(y2 - .15), nombre))
+    return tikz(L)
+
+
+def quadrillage(x0, y0, nx, ny, u, fond):
+    return [r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (fond, f(x0), f(y0), f(x0 + nx * u), f(y0 + ny * u)),
+            r"\draw[otNavy!45,line width=.3pt,step=%s,shift={(%s,%s)}] (0,0) grid (%s,%s);" % (f(u), f(x0), f(y0), f(nx * u), f(ny * u)),
+            r"\draw[otNavy,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (f(x0), f(y0), f(x0 + nx * u), f(y0 + ny * u))]
+
+
+def cours_carre_double():
+    u = .3
+    L = quadrillage(0, 0, 6, 6, u, "otSky")
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.14) {$a^2 = a \times a$\\$6 \times 6 = 36$ carreaux};" % f(3 * u))
+    x0 = 6 * u + 1.4
+    L += quadrillage(x0, 4 * u, 6, 1, u, "otOrange!30")
+    L += quadrillage(x0, 2.5 * u, 6, 1, u, "otOrange!30")
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.14) {$2a = 2 \times a$\\$2 \times 6 = 12$ carreaux};" % f(x0 + 3 * u))
+    return tikz(L)
+
+
+def balance(cx, gauche, droite, cg, cd, penche, titre, verdict, coul):
+    """Balance : penche = 0 (équilibre) ou 1 (plateau droit plus bas)."""
+    d = 1.4
+    t = -.22 * penche
+    L = [r"\fill[otMuted!45] (%s,0) -- (%s,0) -- (%s,1.75) -- cycle;" % (f(cx - .3), f(cx + .3), f(cx)),
+         r"\draw[otMuted,line width=1pt] (%s,0) -- (%s,0);" % (f(cx - .6), f(cx + .6)),
+         r"\draw[otNavy,line width=1.3pt] (%s,%s) -- (%s,%s);" % (f(cx - d), f(1.75 - t), f(cx + d), f(1.75 + t))]
+    for sx, val, dy in ((-1, gauche, -t), (1, droite, t)):
+        px, py = cx + sx * d, 1.75 + dy
+        L.append(r"\draw[otMuted,line width=.6pt] (%s,%s) -- (%s,%s) (%s,%s) -- (%s,%s);" % (f(px), f(py), f(px - .6), f(py - .95), f(px), f(py), f(px + .6), f(py - .95)))
+        L.append(r"\draw[otNavy,line width=1pt] (%s,%s) -- (%s,%s);" % (f(px - .68), f(py - .95), f(px + .68), f(py - .95)))
+        L.append(r"\node[anchor=south,draw=otNavy,fill=otSky,rounded corners=2pt,inner sep=2.5pt,text=otInk] at (%s,%s) {%s};" % (f(px), f(py - .93), val))
+    L.append(r"\node[anchor=south,text=otNavy,font=\bfseries] at (%s,%s) {%s};" % (f(cx), f(2.2), titre))
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.12) {%s\\%s};" % (f(cx), cg, cd))
+    L.append(r"\node[anchor=north,text=%s,align=center] at (%s,-.95) {%s};" % (coul, f(cx), verdict))
+    return L
+
+
+def cours_balance():
+    L = balance(0, r"$13$", r"$13$", r"gauche : $4 \times 4 - 3 = 13$", r"droite : $2 \times 4 + 5 = 13$", 0,
+                r"Pour $x = 4$", r"$13 = 13$ : l'égalité est vraie", "otGreenDark")
+    L += balance(4.8, r"$5$", r"$9$", r"gauche : $4 \times 2 - 3 = 5$", r"droite : $2 \times 2 + 5 = 9$", 1,
+                 r"Pour $x = 2$", r"$5 \neq 9$ : l'égalité est fausse", "otOrange!85!black")
+    return tikz(L)
+
+
+def ex2861_q3():
+    u = .12
+    L = []
+    for i in range(5):
+        L += quadrillage(i * (4 * u + .16), 0, 4, 4, u, "otGreen!30")
+    w5 = 5 * 4 * u + 4 * .16
+    L.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.14) {pour $x = 4$ : $5x^2 = 5 \times 4^2$\\cinq carrés de $16$ carreaux\\$5 \times 16 = 80$};" % f(w5 / 2))
+    x0 = w5 + 1.9
+    L += quadrillage(x0, 0, 20, 20, u, "otOrange!25")
+    L.append(r"\node[anchor=north,text=otOrange!85!black,align=center] at (%s,-.14) {calcul de Paul :\\$(5 \times 4)^2 = 20^2 = 400$\\cinq fois trop};" % f(x0 + 10 * u))
+    return tikz(L)
+
+
+def ex2872_q5():
+    ns = [2, 4, 6, 8, 10]
+    k = .06
+    gw, bw = 1.12, .4
+    L = [r"\draw[otMuted,line width=.6pt] (0,0) -- (%s,0);" % f(len(ns) * gw + .1)]
+    for v in (10, 20, 30, 40, 50):
+        L.append(r"\draw[otMuted!40,line width=.3pt] (0,%s) -- (%s,%s);" % (f(v * k), f(len(ns) * gw + .1), f(v * k)))
+        L.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.05,%s) {$%d$};" % (f(v * k), v))
+    L.append(r"\node[anchor=south,text=otMuted,font=\small] at (-.2,%s) {prix (€)};" % f(50 * k + .15))
+    for i, n in enumerate(ns):
+        x = .2 + i * gw
+        for j, (val, fond, bord) in enumerate(((5 * n, "otOrange!45", "otOrange!85!black"), (3 * n + 12, "otNavy!35", "otNavy"))):
+            xa = x + j * (bw + .06)
+            L.append(r"\filldraw[fill=%s,draw=%s,line width=.6pt] (%s,0) rectangle (%s,%s);" % (fond, bord, f(xa), f(xa + bw), f(val * k)))
+            L.append(r"\node[anchor=south,text=otInk,font=\scriptsize] at (%s,%s) {$%d$};" % (f(xa + bw / 2), f(val * k), val))
+        L.append(r"\node[anchor=north,text=otInk] at (%s,-.08) {$%d$};" % (f(x + bw + .03), n))
+    L.append(r"\node[anchor=north,text=otMuted,font=\small] at (%s,-.5) {nombre d'entrées $n$};" % f(len(ns) * gw / 2))
+    xl = len(ns) * gw + .5
+    L.append(r"\filldraw[fill=otOrange!45,draw=otOrange!85!black] (%s,2.6) rectangle (%s,2.85);" % (f(xl), f(xl + .25)))
+    L.append(r"\node[anchor=west,text=otInk] at (%s,2.725) {tarif Libre $5n$};" % f(xl + .35))
+    L.append(r"\filldraw[fill=otNavy!35,draw=otNavy] (%s,2.1) rectangle (%s,2.35);" % (f(xl), f(xl + .25)))
+    L.append(r"\node[anchor=west,text=otInk] at (%s,2.225) {tarif Carte $3n + 12$};" % f(xl + .35))
+    L.append(r"\node[anchor=west,text=otOrange!85!black,align=left] at (%s,1.25) {$n = 2$ ou $4$ :\\Libre moins cher};" % f(xl))
+    L.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,.35) {$n = 8$ ou $10$ :\\Carte moins chère};" % f(xl))
+    return tikz(L)
+
+
+FIGURES["cours_double_somme"] = double_somme("a", "1", 1.6, .5)
+FIGURES["cours_carre_double"] = cours_carre_double()
+FIGURES["cours_balance"] = cours_balance()
+FIGURES["ex2854_q4_corrige"] = double_somme("x", "5", 1.0, 1.4, ("16", "11", "3"))
+FIGURES["ex2861_q3_corrige"] = ex2861_q3()
+FIGURES["ex2872_q5_corrige"] = ex2872_q5()

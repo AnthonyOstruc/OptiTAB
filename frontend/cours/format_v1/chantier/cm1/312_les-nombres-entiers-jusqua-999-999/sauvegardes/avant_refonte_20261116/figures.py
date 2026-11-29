@@ -1,0 +1,111 @@
+# -*- coding: utf-8 -*-
+"""Numération en six rangs, paquets et droites lisibles, sans réponse en énoncé."""
+from pathlib import Path
+import json
+FIGURES={};BLUE='otNavy';GREEN='otGreenDark'
+def num(n):return f'{n:,}'.replace(',','~')
+def node(x,y,t,c=BLUE):return rf'\node[text={c}] at ({x:.7f},{y:.7f}) {{{t}}};'
+def line(a,b,c=BLUE,opt=''):return rf'\draw[{c},line width=1pt{","+opt if opt else ""}] ({a[0]:.7f},{a[1]:.7f})--({b[0]:.7f},{b[1]:.7f});'
+def rect(x,y,w,h,c=BLUE):return rf'\draw[{c},fill={c}!5,line width=.9pt] ({x:.7f},{y:.7f}) rectangle ({x+w:.7f},{y+h:.7f});'
+def stack(*s):return r'\shortstack{'+r'\\'.join(s)+'}'
+def pic(L):return '\\begin{tikzpicture}\n'+'\n'.join(L)+'\n\\end{tikzpicture}'
+def ranks(n,corr=False,footer=()):
+ L=[node(2.4,2.1,'Deux classes, six rangs'),node(1.2,1.3,'Mille'),node(3.6,1.3,'Unités simples')]
+ for k in range(7):L.append(line((k*.8,.85),(k*.8,-.8),'otRule'))
+ L += [line((0,.1),(4.8,.1)),line((0,-.8),(4.8,-.8),'otRule')]
+ for k,(h,v) in enumerate(zip(['CM','DM','UM','c','d','u'],str(n).zfill(6))):L += [node((k+.5)*.8,.5,h),node((k+.5)*.8,-.35,v,GREEN if corr else BLUE)]
+ for k,t in enumerate(footer):L.append(node(2.4,-1.55-k*.7,t,GREEN if corr else BLUE))
+ return pic(L)
+def groups(vals,corr=False,footer=()):
+ L=[node(1.8,1,'Organisation des paquets')]
+ for k,(name,v) in enumerate(zip(['Milliers','Centaines','Dizaines','Unités'],vals)):
+  y=-k*.9;L += [node(.4,y,name),rect(2,y-.3,1.2,.6,GREEN if corr else BLUE),node(2.6,y,str(v),GREEN if corr else BLUE)]
+ for k,t in enumerate(footer):L.append(node(1.8,-3.8-k*.7,t,GREEN if corr else BLUE))
+ return pic(L)
+def packets(n,corr=False):
+ if not corr:return ranks(n)
+ q,r=divmod(n,10);c,s=divmod(n,100)
+ return pic([node(2,1,'Compter tous les paquets'),node(2,0,num(n)),node(2,-1,'Dizaines : '+num(q),GREEN),node(2,-1.7,'Unités restantes : '+num(r),GREEN),node(2,-2.7,'Centaines : '+num(c),GREEN),node(2,-3.4,'Unités restantes : '+num(s),GREEN)])
+ORDER_VALUES=[86400,9980,86040,100000,85999]
+def cards(values,title,corr=False):
+ L=[node(2,1,title)]
+ for k,v in enumerate(values):y=-k*1.0;L += [rect(.65,y-.32,2.7,.64,GREEN if corr else BLUE),node(2,y,num(v),GREEN if corr else BLUE)]
+ return pic(L)
+def compare():return pic([node(2.2,1,'Le premier rang différent décide'),node(2.2,0,stack('62~409','62~490')),node(2.2,-1.4,'Aux dizaines : 0 est inférieur à 9',GREEN),node(2.2,-2.1,'62~409 < 62~490',GREEN)])
+def decompose(corr=False):
+ if not corr:return ranks(307052)
+ return pic([node(2.2,1,'Plusieurs écritures, même quantité'),node(2.2,0,'307~052'),node(2.2,-1,'307 milliers et 52 unités',GREEN),node(2.2,-1.9,'306 milliers et 1~052 unités',GREEN),node(2.2,-2.8,'Un millier échangé en 1~000 unités',GREEN)])
+# Chaque axe a quatre intervalles et deux valeurs fixes, points aux positions données.
+AXES=[(7420,1,'A',3,True),(18500,10,'B',2,False),(34000,100,'C',3,True),(150000,1000,'D',2,False),(200000,10000,'E',3,True),(100000,100000,'F',2,False)]
+def axes_pair(pair,corr=False):
+ L=[]
+ for k,index in enumerate([pair*2,pair*2+1]):
+  origin,step,label,pos,given=AXES[index];y=-k*3.2
+  L += [node(2.5,y+1.0,f'Axe {index+1}'),line((0,y),(5.35,y),BLUE,'->')]
+  for j in range(5):L.append(line((j*1.25,y-.1),(j*1.25,y+.1)))
+  L += [node(0,y-.55,num(origin)),node(5,y-.55,num(origin+4*step))]
+  if given or corr:
+   x=pos*1.25;c=GREEN if corr else BLUE;L += [rf'\fill[{c}] ({x:.7f},{y:.7f}) circle (2.2pt);',node(x,y+.45,label,c)]
+  if corr:L.append(node(2.5,y-1.25,f'Pas {num(step)} ; {label} = {num(origin+step*pos)}',GREEN))
+ return pic(L)
+def course_axis():
+ L=[node(2.5,1.25,'Quatre intervalles égaux'),line((0,0),(5.35,0),BLUE,'->')]
+ for j in range(5):L.append(line((j*1.25,-.1),(j*1.25,.1)))
+ L += [node(0,-.5,'41~000'),node(5,-.5,'43~000'),node(2.5,.55,'Pas : 500',GREEN),rf'\fill[otGreenDark] (3.75,0) circle (2.2pt);',node(3.75,-1.2,'42~500',GREEN)]
+ return pic(L)
+def bounds(corr=False,course=False):
+ if course:
+  return pic([node(2.5,1,'Des bornes selon la précision'),node(2.5,0,'27~400 < 27~436 < 27~500',GREEN),node(2.5,-.7,'Centaines consécutives'),node(2.5,-1.8,'27~000 < 27~436 < 28~000',GREEN),node(2.5,-2.5,'Milliers consécutifs')])
+ L=[node(2.5,1,'Compteur : 45~678')]
+ for k,rank in enumerate(['Dizaines consécutives','Centaines consécutives','Milliers consécutifs']):
+  y=-k*1.15;L.append(node(2.5,y,rank))
+  L.append(node(2.5,y-.5,[(r'45~670 < 45~678 < 45~680'),(r'45~600 < 45~678 < 45~700'),(r'45~000 < 45~678 < 46~000')][k] if corr else '? < 45~678 < ?',GREEN if corr else BLUE))
+ if corr:L += [node(2.5,-4.2,'Recherche : 45~370 à 45~379',GREEN),node(2.5,-4.9,'Dix possibilités',GREEN)]
+ return pic(L)
+DIGITS=[0,2,4,6,7,9]
+def digit_cards(corr=False):
+ L=[node(2.5,1.1,'Six cartes, chacune une seule fois')]
+ for k,d in enumerate(DIGITS):x=k*.95;L += [rect(x-.33,-.4,.66,.8),node(x,0,str(d))]
+ if corr:
+  for k,t in enumerate(['Maximum : 976~420','Minimum : 204~679','Maximum sous 500~000 : 497~620']):L.append(node(2.5,-1.3-k*.75,t,GREEN))
+ return pic(L)
+def cartons(corr=False):
+ L=[node(2.1,1.4,'Un carton : dix boîtes'),rect(-.5,-1.55,5.1,2.1)]
+ for k in range(10):
+  x=(k%5)*.95;y=-(k//5)*.85;L += [rect(x-.35,y-.27,.7,.54),node(x,y,'100')]
+ L += [node(2.1,-2.4,'Une boîte : 100 filtres')]
+ if corr:
+  for k,t in enumerate(['Un carton : 1~000 filtres','278 cartons complets','Reste : 4 boîtes et 60 filtres','Il manque 540 pour le carton suivant']):L.append(node(2.1,-3.2-k*.7,t,GREEN))
+ return pic(L)
+INVENTORY=[('Alizé',105408),('Bouleau',105480),('Cèdre',99508),('Dune',150048),('Érable',105048)]
+def inventory(corr=False):
+ vals=sorted(INVENTORY,key=lambda z:z[1],reverse=True) if corr else INVENTORY
+ L=[node(2.1,1,'Fiches des centres fictifs'),node(.4,.1,'Centre'),node(3.5,.1,'Fiches'),line((-.4,-.3),(4.5,-.3))]
+ for k,(n,v) in enumerate(vals):y=-1-k*.8;L += [node(.4,y,n),node(3.5,y,num(v),GREEN if corr else BLUE)]
+ if corr:L.append(node(2.1,-5.25,'Ordre décroissant',GREEN))
+ return pic(L)
+C={'cours':{'313':{}},'exercices':{}}
+def declare(cat,eid,pos,key,t,alt):
+ FIGURES[key]=t;C[cat].setdefault(str(eid),{})[str(pos)]={'fichier':key+'.png','alt':alt}
+for pos,name,t,alt in [
+ (1,'classes',ranks(236048,True,['236~048']),'Tableau de six rangs pour deux cent trente-six mille quarante-huit, deux classes et zéros conservés'),
+ (2,'echanges',groups([4,4,5,9],True,['Après échanges : 4~459']),'Organisation après échanges de deux milliers vingt-trois centaines quatorze dizaines et dix-neuf unités, total quatre mille quatre cent cinquante-neuf'),
+ (3,'paquets',packets(7582,True),'Sept mille cinq cent quatre-vingt-deux, sept cent cinquante-huit dizaines reste deux et soixante-quinze centaines reste quatre-vingt-deux'),
+ (4,'comparer',compare(),'Comparaison de soixante-deux mille quatre cent neuf et soixante-deux mille quatre cent quatre-vingt-dix, dizaines décisives'),
+ (5,'encadrer',bounds(course=True),'Deux encadrements de vingt-sept mille quatre cent trente-six, aux centaines puis aux milliers'),
+ (6,'axe',course_axis(),'Portion de demi-droite de quarante et un mille à quarante-trois mille, quatre intervalles de cinq cents et point quarante-deux mille cinq cents')]:declare('cours',313,pos,'312_cours_'+name,t,alt)
+for eid,name,en,co,a,b in [
+ (4287,'classes',ranks(402708),ranks(402708,True,['402~708']),'Six chiffres dans les rangs CM DM UM c d u, sans écriture en lettres réponse','Lecture par classes et nombre quatre cent deux mille sept cent huit complétés en vert'),
+ (4288,'collection',groups([3,24,16,27]),groups([5,5,8,7],True,['Total : 5~587']), 'Collection de trois milliers vingt-quatre centaines seize dizaines et vingt-sept unités, sans total réponse','Paquets normalisés en vert cinq milliers cinq centaines huit dizaines sept unités, total cinq mille cinq cent quatre-vingt-sept'),
+ (4290,'rangs',packets(368514),packets(368514,True),'Six chiffres de trois cent soixante-huit mille cinq cent quatorze, sans nombre de paquets réponse','Nombre de dizaines et de centaines avec unités restantes complétés en vert'),
+ (4296,'ordre',cards(ORDER_VALUES,'Cinq nombres à classer'),cards(sorted(ORDER_VALUES),'Ordre croissant',True),'Cinq nombres donnés dans le désordre sans classement réponse','Cinq nombres rangés en vert du plus petit au plus grand'),
+ (4292,'decomposition',decompose(),decompose(True),'Tableau des rangs du nombre trois cent sept mille cinquante-deux sans décomposition réponse','Deux décompositions en milliers et unités complétées en vert'),
+ (4295,'bornes',bounds(),bounds(True),'Trois encadrements de quarante-cinq mille six cent soixante-dix-huit avec bornes inconnues','Encadrements et dix nombres possibles entre les bornes complétés en vert'),
+ (4300,'cartes',digit_cards(),digit_cards(True),'Six cartes zéro deux quatre six sept neuf sans nombres construits réponses','Maximum minimum et maximum sous cinq cent mille complétés en vert'),
+ (4298,'cartons',cartons(),cartons(True),'Un carton de dix boîtes contenant chacune cent filtres sans total ni nombre de cartons réponse','Millier par carton et organisation du stock en cartons boîtes et filtres complétées en vert'),
+ (4301,'inventaires',inventory(),inventory(True),'Tableau de cinq centres fictifs et leurs inventaires sans ordre réponse','Inventaires des centres classés en ordre décroissant en vert')]:
+ declare('exercices',eid,1,f'312_{name}_enonce',en,a);declare('exercices',eid,2,f'312_{name}_corrige',co,b)
+for pair in range(3):
+ declare('exercices',4294,pair+1,f'312_axes_{pair+1}_enonce',axes_pair(pair),f'Deux axes numérotés {pair*2+1} et {pair*2+2}, un point à lire et un point à placer, sans valeurs réponses ajoutées')
+ declare('exercices',4294,pair+4,f'312_axes_{pair+1}_corrige',axes_pair(pair,True),f'Deux axes numérotés {pair*2+1} et {pair*2+2}, pas calculés et points lus ou placés en vert')
+(Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')

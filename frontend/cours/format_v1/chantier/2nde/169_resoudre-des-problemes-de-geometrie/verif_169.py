@@ -1,193 +1,211 @@
 # -*- coding: utf-8 -*-
-"""Vérification de tous les résultats de la notion 169 (Seconde) : cours, fiche, exercices."""
-from sympy import sqrt, Rational as R, pi, cos, sin, tan, acos, asin, atan, symbols, expand, simplify, solve, N, Matrix
+"""Début commun des scripts verif_<id>.py (assemblés par creer_verif.py).
 
-ok = 0
+Charge le cours, la fiche et les exercices du dossier de la notion, et fournit :
+  ok(condition, message)          contrôle (arrêt au premier échec, avec le message)
+  r(x, d)                         arrondi « demi vers le haut » à d décimales
+  egal(x, attendu, d, message)    x arrondi à d décimales doit valoir attendu
+  sci(x, mantisse, ch, message)   x en écriture scientifique : mantisse à ch chiffres significatifs
+  bilan("2 H2 + O2 -> 2 H2O")     équation chimique équilibrée (éléments et charges)
+Le milieu (propre à la notion) recalcule TOUTES les valeurs du texte ; la fin (verif_pied.py)
+contrôle la structure et la largeur des formules, puis affiche « TOUT EST JUSTE : n contrôles. »
+"""
+import contextlib
+import io
+import re
+from collections import Counter
+from pathlib import Path
 
-
-def chk(nom, a, b):
-    global ok
-    dif = simplify(a - b)
-    nul = dif.is_zero_matrix if hasattr(dif, "is_zero_matrix") else (dif == 0)
-    if not nul:
-        raise SystemExit("ÉCHEC %s : %s != %s" % (nom, a, b))
-    ok += 1
-
-
-def ap(nom, a, b, tol):
-    global ok
-    if abs(float(N(a)) - b) > tol:
-        raise SystemExit("ÉCHEC %s : %s != %s" % (nom, float(N(a)), b))
-    ok += 1
-
-
-def d2(p, q):
-    return (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2
-
-
-def mil(p, q):
-    return (R(p[0] + q[0], 2), R(p[1] + q[1], 2))
+ICI = Path(__file__).resolve().parent
+COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
+FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
+EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+TOUT = COURS + FICHE + EXOS
+TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
+OK = [0]
 
 
-def aire(*pts):
-    s = 0
-    for i in range(len(pts)):
-        x1, y1 = pts[i]
-        x2, y2 = pts[(i + 1) % len(pts)]
-        s += x1 * y2 - x2 * y1
-    return abs(R(s, 2))
+def ok(c, m):
+    if not c:
+        raise AssertionError(m)
+    OK[0] += 1
 
 
-deg = pi / 180
-x = symbols('x')
+def r(x, d):
+    return float(f"{x + 1e-12:.{d}f}")
 
-# ---------------------------------------------------------------- cours
-ap("arbre", 20 * tan(35 * deg), 14.0, 0.05)
-ap("angle tan 3/4", atan(R(3, 4)) / deg, 36.87, 0.01)
-chk("trigo 30", sin(30 * deg), R(1, 2)); chk("cos30", cos(30 * deg), sqrt(3) / 2)
-chk("45", cos(45 * deg), sqrt(2) / 2); chk("tan60", tan(60 * deg), sqrt(3)); chk("tan30", tan(30 * deg), sqrt(3) / 3)
-chk("distance 6-8-10", R(6 * 8, 10), R(24, 5))
-A, B, C = (0, 0), (4, 2), (1, 3)
-chk("ex coord AB2", d2(A, B), 20); chk("AC2", d2(A, C), 10); chk("BC2", d2(B, C), 10)
-chk("aire 5", aire(A, B, C), 5)
-# enclos : 40 m de grillage contre un mur
-chk("enclos", expand(x * (40 - 2 * x)), expand(200 - 2 * (x - 10) ** 2))
-chk("cône exemple", R(1, 3) * pi * 3 ** 2 * 4, 12 * pi)
-ap("cône 12pi", 12 * pi, 37.7, 0.05)
 
-# ---------------------------------------------------------------- 2057
-A, B, C = (-1, 1), (3, 5), (3, 1)
-chk("2057 AC", d2(A, C), 16); chk("BC", d2(B, C), 16); chk("AB", d2(A, B), 32)
-M = mil(A, B); chk("M", Matrix(M), Matrix([1, 3]))
-D = (2 * M[0] - C[0], 2 * M[1] - C[1]); chk("D", Matrix(D), Matrix([-1, 5]))
-chk("ACBD carré côté", d2(B, D), 16); chk("aire carré", aire(A, C, B, D), 16)
+def egal(x, attendu, d, m=""):
+    ok(r(x, d) == attendu, f"{m} : {x} -> {r(x, d)} ≠ {attendu}")
 
-# ---------------------------------------------------------------- 2058 (remplacé)
-P, Q, M, H = (-2, 4), (4, 1), (4, 6), (2, 2)
-PH, PQ = (H[0] - P[0], H[1] - P[1]), (Q[0] - P[0], Q[1] - P[1])
-chk("PH", Matrix(PH), Matrix([4, -2])); chk("PQ=3/2 PH", Matrix(PQ), R(3, 2) * Matrix(PH))
-chk("det", PH[0] * PQ[1] - PH[1] * PQ[0], 0)
-chk("MH2", d2(M, H), 20); chk("PH2", d2(P, H), 20); chk("MP2", d2(M, P), 40)
-chk("MQ2", d2(M, Q), 25); ap("MH", sqrt(20), 4.47, 0.005)
-chk("PQ", sqrt(d2(P, Q)), 3 * sqrt(5)); chk("aire MPQ", aire(M, P, Q), 15)
-chk("aire MPQ formule", 3 * sqrt(5) * 2 * sqrt(5) / 2, 15)
-# H bien projeté : produit scalaire nul (contrôle)
-chk("perp", (M[0] - H[0]) * PQ[0] + (M[1] - H[1]) * PQ[1], 0)
 
-# ---------------------------------------------------------------- 2069
-chk("2069", expand(100 - (x - 10) ** 2), expand(x * (20 - x)))
+def sci(x, mant, ch=2, m=""):
+    ex = int(f"{x:e}".split("e")[1])
+    ok(r(x / 10 ** ex, ch - 1) == mant, f"{m} : {x:.4e} ≠ {mant}e{ex}")
 
-# ---------------------------------------------------------------- 2056
-A, B, D = (-2, 1), (2, 1), (-1, 4)
-C = (D[0] + B[0] - A[0], D[1] + B[1] - A[1]); chk("C", Matrix(C), Matrix([3, 4]))
-chk("AB2", d2(A, B), 16); chk("AD2", d2(A, D), 10)
-chk("K", Matrix(mil(A, C)), Matrix([R(1, 2), R(5, 2)])); chk("K bis", Matrix(mil(B, D)), Matrix(mil(A, C)))
-chk("aire para", aire(A, B, C, D), 12)
 
-# ---------------------------------------------------------------- 2060
-A, B = (-2, 1), (4, 3)
-M = mil(A, B); chk("M", Matrix(M), Matrix([1, 2])); chk("r2", R(d2(A, B), 4), 10)
-C, D, E = (4, 1), (-2, 3), (1, 5)
-chk("MC", d2(M, C), 10); chk("MD", d2(M, D), 10); chk("ME", d2(M, E), 9)
-chk("ACB", d2(A, C) + d2(C, B), d2(A, B)); chk("ADB", d2(A, D) + d2(D, B), d2(A, B))
-chk("mil CD", Matrix(mil(C, D)), Matrix(M)); chk("CD2", d2(C, D), 40)
-chk("aire ACBD", aire(A, C, B, D), 12)
+# ---------------------------------------------------------------- équations chimiques (mhchem)
+def espece(t):
+    """'Cr2O7^2-' -> (Counter des atomes, charge)."""
+    if t == "e-":
+        return Counter(), -1
+    if "^" in t:
+        corps, c = t.split("^")
+        q = int(c[:-1] or 1) * (1 if c[-1] == "+" else -1)
+    elif t[-1] in "+-":
+        corps, q = t[:-1], (1 if t[-1] == "+" else -1)
+    else:
+        corps, q = t, 0
+    at = re.findall(r"([A-Z][a-z]?)(\d*)", corps)
+    ok("".join(a + n for a, n in at) == corps, f"formule illisible : {t}")
+    cpt = Counter()
+    for a, n in at:
+        cpt[a] += int(n or 1)
+    return cpt, q
 
-# ---------------------------------------------------------------- 2072
-chk("BC", sqrt(36 + 64), 10)
 
-# ---------------------------------------------------------------- 2061
-MH = R(2 * 30, 13); chk("MH", MH, R(60, 13)); ap("MH", MH, 4.62, 0.005)
-AH, BH = sqrt(25 - MH ** 2), sqrt(144 - MH ** 2)
-chk("AH", AH, R(25, 13)); chk("BH", BH, R(144, 13)); chk("somme", AH + BH, 13)
-ap("AH", AH, 1.92, 0.005); ap("BH", BH, 11.08, 0.005)
-chk("AH2", 25 - MH ** 2, R(625, 169)); chk("BH2", 144 - MH ** 2, R(20736, 169))
+def membre(s):
+    cpt, q = Counter(), 0
+    for terme in s.split(" + "):
+        terme = terme.strip()
+        m = re.fullmatch(r"(\d+)\s+(\S+)", terme)
+        k, sp = (int(m.group(1)), m.group(2)) if m else (1, terme)
+        c, qq = espece(sp)
+        for a in c:
+            cpt[a] += k * c[a]
+        q += k * qq
+    return cpt, q
 
-# ---------------------------------------------------------------- 2055
-A, B, O = (-3, 1), (1, 5), (0, 0)
-M = mil(A, B); chk("M", Matrix(M), Matrix([-1, 3]))
-Ap = (2 * B[0] - A[0], 2 * B[1] - A[1]); chk("A'", Matrix(Ap), Matrix([5, 9]))
-C = (2 * M[0], 2 * M[1]); chk("C", Matrix(C), Matrix([-2, 6]))
-chk("AB", sqrt(d2(A, B)), 4 * sqrt(2)); chk("AA'", sqrt(d2(A, Ap)), 8 * sqrt(2))
-chk("OACB", Matrix(mil(O, C)), Matrix(mil(A, B)))
-chk("OC2", d2(O, C), 40)
 
-# ---------------------------------------------------------------- 2063
-chk("h", 8 * sin(30 * deg), 4); chk("d", 8 * cos(30 * deg), 4 * sqrt(3)); ap("d", 4 * sqrt(3), 6.93, 0.005)
-ap("angle", acos(R(2, 8)) / deg, 75.52, 0.01)
+def bilan(eq):
+    g, d = re.split(r" -> | = ", eq)
+    return membre(g) == membre(d)
 
-# ---------------------------------------------------------------- 2065
-chk("CH", sqrt(15 ** 2 - 9 ** 2), 12); chk("BC", sqrt(5 ** 2 + 12 ** 2), 13)
-chk("aire", R(14 * 12, 2), 84); chk("P", 14 + 15 + 13, 42)
 
-# ---------------------------------------------------------------- 2066
-chk("OH", sqrt(25 - 16), 3); chk("aire", R(8 * 3, 2), 12)
-ap("AOH", acos(R(3, 5)) / deg, 53.13, 0.01); ap("AOB", 2 * acos(R(3, 5)) / deg, 106.26, 0.01)
+def lance(code):
+    """Exécute un programme Python du texte et renvoie ce qu'il affiche."""
+    with contextlib.redirect_stdout(io.StringIO()) as s_:
+        exec(code, {})
+    return s_.getvalue().strip()
 
-# ---------------------------------------------------------------- 2067
-chk("AE", R(2, 3) * 18, 12); chk("DE", R(2, 3) * 15, 10); chk("rapport", R(2, 3) ** 2, R(4, 9))
 
-# ---------------------------------------------------------------- 2064
-chk("cos", sqrt(1 - R(6, 10) ** 2), R(8, 10)); chk("tan", R(6, 8), R(3, 4))
-chk("opp", 15 * R(6, 10), 9); chk("adj", 15 * R(8, 10), 12); chk("pyth", 81 + 144, 225)
-ap("alpha", asin(R(6, 10)) / deg, 36.87, 0.01)
+BLOCS_PYTHON = re.findall(r"```python\n(.*?)```", TOUT, re.S)
 
-# ---------------------------------------------------------------- 2068
-chk("cyl", pi * 36 * 15, 540 * pi); chk("cône", R(1, 3) * 540 * pi, 180 * pi)
-ap("cyl", 540 * pi, 1696.46, 0.01); ap("cône", 180 * pi, 565.49, 0.01)
-chk("cyl 3,14", R(314, 100) * 540, R(16956, 10)); chk("cône 3,14", R(314, 100) * 180, R(5652, 10))
 
-# ---------------------------------------------------------------- 2070
-chk("VF3", sqrt(1 - R(64, 100)), R(6, 10)); chk("VF6", 5 ** 2 + 12 ** 2, 13 ** 2)
-# finition 2026-11-02 : affirmations chiffrées
-chk("VF3 cos ≠ 0,2", sqrt(1 - R(8, 10) ** 2) != R(2, 10), True)
-chk("VF4 largeur", 20 - 25, -5)
-chk("VF5 cône", R(1, 3) * pi * 3 ** 2 * 4, 12 * pi); chk("VF5 cylindre", pi * 3 ** 2 * 4, 36 * pi)
-chk("VF6 somme", 25 + 144, 169)
+# ================================================================ contrôles propres à la notion 169
+# Notion 169 « Résoudre des problèmes de géométrie » (Seconde) — reprise du 26/11 (hors programme 2026 : approfondissement, 10 exercices au plus) :
+# 2 Découverte, 5 Entraînement, 2 Problème, 1 DS.
+TYPES_ATTENDUS = ["Découverte"] * 2 + ["Entraînement"] * 5 + ["Problème"] * 2 + ["DS"] * 1
+# énoncés : une figure partout sauf le vrai ou faux 2070 (ce sont des affirmations à juger)
+SANS_FIGURE_ENONCE = {"2070"}
+SANS_FIGURE_CORRIGE = set()
 
-# ---------------------------------------------------------------- 2071 (remplacé)
-AH, BH = 7 * cos(60 * deg), 7 * sin(60 * deg)
-chk("AH", AH, R(7, 2)); chk("BH", BH, 7 * sqrt(3) / 2); ap("BH", BH, 6.06, 0.005)
-HC = 9 - AH; chk("HC", HC, R(11, 2))
-chk("BH2", BH ** 2, R(147, 4)); chk("HC2", HC ** 2, R(121, 4))
-BC2 = BH ** 2 + HC ** 2; chk("BC2", BC2, 67); ap("BC", sqrt(67), 8.19, 0.005)
-Al = 9 * BH / 2; chk("aire", Al, 63 * sqrt(3) / 4); ap("aire", Al, 27.28, 0.005)
-h = 2 * Al / sqrt(67); chk("h", h, 63 * sqrt(3) / (2 * sqrt(67))); ap("h", h, 6.67, 0.005)
-# contrôle par Al-Kashi (hors programme, simple vérification)
-chk("alkashi", 49 + 81 - 2 * 7 * 9 * cos(60 * deg), 67)
+import json
+import subprocess
+import sys
 
-# ---------------------------------------------------------------- 2059
-A, B, C, D = (1, 1), (5, 2), (4, 6), (0, 5)
-chk("AB=DC", Matrix([B[0] - A[0], B[1] - A[1]]), Matrix([C[0] - D[0], C[1] - D[1]]))
-chk("AB2", d2(A, B), 17); chk("BC2", d2(B, C), 17); chk("AC2", d2(A, C), 34)
-chk("K", Matrix(mil(A, C)), Matrix([R(5, 2), R(7, 2)])); chk("KA2", d2(mil(A, C), A), R(34, 4))
-ap("R", sqrt(34) / 2, 2.92, 0.005); chk("aire", aire(A, B, C, D), 17)
-ap("P", 4 * sqrt(17), 16.49, 0.005)
+for script, marque in (("verif_geometrie.py", "tous OK"), ("verif_ajouts_20261126.py", "TOUT EST JUSTE")):
+    res = subprocess.run([sys.executable, str(ICI / script)], capture_output=True, text=True, encoding="utf-8")
+    ok(res.returncode == 0 and marque in res.stdout, f"{script} : " + res.stdout[-600:] + res.stderr[-600:])
 
-# ---------------------------------------------------------------- nouveau-1 : pyramide
-chk("AC", sqrt(36 + 36), 6 * sqrt(2)); chk("OA2", (3 * sqrt(2)) ** 2, 18)
-SO = sqrt(81 - 18); chk("SO", SO, 3 * sqrt(7)); ap("SO", SO, 7.94, 0.005)
-V = R(1, 3) * 36 * SO; chk("V", V, 36 * sqrt(7)); ap("V", V, 95.25, 0.005)
+corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))
+for b_ in EXOS.split("\n===\n"):
+    if "Id: " not in b_:
+        continue
+    cle = re.search(r"^Id: (\S+)$", b_, re.M).group(1)
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", b_)})
+    ok(sorted(int(p) for p in corr["exercices"].get(cle, {})) == nums, f"{cle} : images du texte {nums} ≠ correspondance")
+    for p, v in corr["exercices"].get(cle, {}).items():
+        ok((ICI / "figures" / "images" / v["fichier"]).exists(), f"{cle} : image absente {v['fichier']}")
+for genre, txt in (("cours", COURS), ("fiches", FICHE)):
+    nums = sorted({int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", txt)})
+    ok(sorted(int(p) for v in corr[genre].values() for p in v) == nums, f"{genre} : images {nums}")
+ok(TITRE == "Résoudre des problèmes de géométrie", f"titre {TITRE}")
+ok(len(COURS) >= 14000, f"cours : {len(COURS)} caractères")
 
-# ---------------------------------------------------------------- nouveau-2 : carré inscrit
-f = x ** 2 + (10 - x) ** 2
-chk("aire1", expand(f), 2 * x ** 2 - 20 * x + 100)
-chk("aire2", expand(100 - 4 * x * (10 - x) / 2), expand(f))
-chk("canon", expand(2 * (x - 5) ** 2 + 50), expand(f))
-chk("f(5)", f.subs(x, 5), 50); chk("f(0)", f.subs(x, 0), 100)
-assert sorted(solve(f - 58, x)) == [3, 7]; ok += 1
-chk("f(3)", f.subs(x, 3), 58)
 
-# ---------------------------------------------------------------- arrondis écrits dans les textes
-ap("AA'", 8 * sqrt(2), 11.31, 0.005); ap("2063 d", 4 * sqrt(3), 6.928, 0.0005)
-ap("cyl L", 540 * pi / 1000, 1.7, 0.05); ap("cône L", 180 * pi / 1000, 0.57, 0.005)
-ap("2071 BC mm", sqrt(67), 8.2, 0.05); ap("2071 h mm", 63 * sqrt(3) / (2 * sqrt(67)), 6.7, 0.05)
-ap("2071 h", 63 * sqrt(3) / (2 * sqrt(67)), 6.67, 0.005); ap("aire 27,3", 63 * sqrt(3) / 4, 27.3, 0.05)
-ap("n1 AC", 6 * sqrt(2), 8.49, 0.005); ap("n1 OA", 3 * sqrt(2), 4.24, 0.005)
-ap("n1 SO mm", 3 * sqrt(7), 7.9, 0.05); ap("n1 mL", 36 * sqrt(7), 95, 0.5)
-ap("2056 AD", sqrt(10), 3.16, 0.005); ap("2058 MH", 2 * sqrt(5), 4.47, 0.005)
-chk("n1 SO2", 81 - 18, 63); chk("2071 BH2", R(49 * 3, 4), R(147, 4)); chk("268/4", R(268, 4), 67)
-chk("2061 4225", 25 * 169, 4225); chk("2061 24336", 144 * 169, 24336)
-chk("n2 f(7)", f.subs(x, 7), 58)
+# ================================================================ fin commune (outils/chaine/verif_pied.py)
+# Nombre et types d'exercices attendus : à adapter en tête du milieu si besoin, par exemple
+#   TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 3 + ["Problème"] * 2 + ["Synthèse"] * 2   (5e → CP, 10 exercices)
+try:
+    TYPES_ATTENDUS
+except NameError:
+    TYPES_ATTENDUS = ["Découverte"] * 3 + ["Entraînement"] * 4 + ["Problème"] * 3 + ["Type bac"] * 2
 
-print("verif_169 : %d contrôles, tous OK" % ok)
+# ---------------------------------------------------------------- structure
+titres = [t_ for t_ in re.findall(r"^=== (.+)$", EXOS, re.M) if t_.strip()]
+n_exos = len(TYPES_ATTENDUS)
+ok(len(titres) == n_exos and len(set(titres)) == n_exos, f"{n_exos} titres uniques attendus, {len(titres)} trouvés")
+types = [t_.split(" - ")[0] for t_ in titres]
+ok(types == TYPES_ATTENDUS, f"types : {types}")
+ok(len(re.findall(r"^Id: ", EXOS, re.M)) == n_exos, "un Id par exercice")
+ok(f"Titre: Résumé : {TITRE}" in FICHE, "titre de la fiche = « Résumé : » + titre du cours")
+ok("Fiche de synthèse dans l’onglet Fiches !" in COURS, "renvoi à la fiche à la fin du cours")
+ok("SWEELCO" not in TOUT.upper(), "jamais le nom SWEELCO")
+ok("Erreur fréquente\nErreur fréquente" not in EXOS and "::: attention\nErreur fréquente :" not in EXOS,
+   "format des erreurs fréquentes : « ::: attention Erreur fréquente »")
+for bloc in EXOS.split("\n===\n"):
+    nums = sorted({int(n) for n in re.findall(r"\[IMAGE_(\d+)\]", bloc)})
+    ok(nums == list(range(1, len(nums) + 1)), f"images non continues : {nums}")
+    if "Id: " not in bloc:
+        continue
+    ident = re.search(r"Id: (\S+)", bloc).group(1)
+    enonce = bloc.split("Énoncé:")[1].split("Étapes:")[0]
+    etapes = bloc.split("Étapes:")[1].split("Solution:")[0]
+    sol = bloc.split("Solution:")[1]
+    ok(("[IMAGE_" in enonce) != (ident in SANS_FIGURE_ENONCE), f"{ident} : figure de l'énoncé (liste SANS_FIGURE_ENONCE)")
+    ok("[IMAGE_" in etapes or ident in globals().get("SANS_FIGURE_CORRIGE", set()), f"{ident} : corrigé sans schéma")
+    nq = len(re.findall(r"^\d+\. ", enonce, re.M))
+    sections = re.split(r"^## Question \d+ : ", etapes, flags=re.M)[1:]
+    ok(nq == len(sections) == len(re.findall(r"^\d+\. ", sol, re.M)), f"{ident} : {nq} questions, corrigé et solution alignés")
+    for k, sec in enumerate(sections, 1):
+        ok(sec.count("::: methode") >= 1 and sec.count("::: etape") >= 1 and sec.count("::: resultat") == 1,
+           f"{ident} Q{k} incomplète (méthode, étape, résultat)")
+        ok(sec.index("::: methode") < sec.index("::: etape") < sec.index("::: resultat"), f"{ident} Q{k} ordre")
+        ok("::: attention Erreur fréquente" in sec, f"{ident} Q{k} sans erreur fréquente")
+    ok("::: retenir" in etapes, f"{ident} : pas de « retenir » à la fin des étapes")
+for t_ in (COURS, FICHE, EXOS):
+    for ligne in t_.splitlines():
+        if ligne.startswith("|"):
+            ok(ligne.count("|") <= 4, f"tableau trop large pour le téléphone : {ligne}")
+
+
+# ---------------------------------------------------------------- largeur des formules et du code (téléphone)
+def visible(s):
+    # Une matrice s’affiche ligne sous ligne : sa largeur est celle de sa ligne la plus large, entre parenthèses
+    # (correctif du 26/11 : avant, toutes les lignes étaient comptées bout à bout, plus le mot « pmatrix »).
+    s = re.sub(r"\\begin\{([pbvBV]?matrix)\}(.*?)\\end\{\1\}",
+               lambda m: "(" + max(m.group(2).split("\\\\"), key=lambda l: len(re.sub(r"\s|&", "", l))).replace("&", " ") + ")", s, flags=re.S)
+    s = re.sub(r"\\(begin|end)\{[a-zA-Z*]+\}", "", s)
+    s = re.sub(r"\\(mathrm|text|ce|operatorname)\{([^{}]*)\}", r"\2", s)
+    for _ in range(3):
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}",
+                   lambda m: m.group(1) if len(m.group(1)) > len(m.group(2)) else m.group(2), s)
+    s = re.sub(r"\\(times|cdot|approx|leq|geq|le|ge|lt|gt|quad|qquad|longrightarrow|rightarrow|to|iff)\b", " x ", s)
+    s = re.sub(r"\\(eta|Delta|rho|tau|lambda|sigma|mu|pi|theta|omega|alpha|beta|gamma|varphi|phi|Pi|varepsilon|ell)\b", "x", s)
+    s = re.sub(r"\\(sin|cos|tan|log|ln|exp|sum)\b", "fff", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{,}", ",").replace("->", ">")
+    s = re.sub(r"[{}&^_\\]", "", s)
+    return len(s.replace(" ", ""))
+
+
+larges = []
+for nom, t_ in (("cours", COURS), ("fiche", FICHE), ("exercices", EXOS)):
+    for m in re.finditer(r"\$\$(.*?)\$\$", t_, re.S):
+        for ligne in m.group(1).split("\\\\"):
+            ligne = ligne.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "")
+            if visible(ligne) > 30:
+                larges.append(f"{nom} ({visible(ligne)}) : {ligne.strip()[:110]}")
+            OK[0] += 1
+    sans = re.sub(r"```.*?```", "", re.sub(r"\$\$.*?\$\$", "", t_, flags=re.S), flags=re.S)
+    for m in re.finditer(r"\$([^$\n]+)\$", sans):
+        if visible(m.group(1)) > 28:
+            larges.append(f"{nom} en ligne ({visible(m.group(1))}) : {m.group(1)[:110]}")
+        OK[0] += 1
+ok(not larges, "formules trop larges pour le téléphone :\n" + "\n".join(larges))
+for code in BLOCS_PYTHON:
+    for ligne in code.splitlines():
+        ok(len(ligne) <= 36, f"ligne de code trop longue (> 36) : {ligne!r}")
+
+print(f"TOUT EST JUSTE : {OK[0]} contrôles.")

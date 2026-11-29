@@ -105,3 +105,24 @@ de lecture passait ; une graduation masquée dans le corrigé de 1365 (sous le p
 **Remarques pour l’orchestrateur.**
 - Les exercices nouveau-1, nouveau-2 et nouveau-3 sont **déjà en ligne** (Id 4603, 4604, 4605, d’après la sauvegarde d’import). Avant de réimporter : nouvel export, puis remplacer `Id: nouveau-N` et les clés `"nouveau-N"` de `correspondance.json` par ces Id, sinon l’import créerait des doublons. Je n’ai pas modifié les lignes `Id:` (règle du guide).
 - `controle_apercu.mjs` reste bloqué à la fermeture de Chrome après la dernière vue (toutes les vues écrites) : j’ai arrêté mon seul processus et supprimé mon verrou `chrome_0.lock`.
+
+## Reprise des schémas — 17/11 16 h 48
+1 schéma au cours (partie IV) : modèle des aires pour (uv)' = u'v + uv' (bandes Δu × v et u × Δv, coin négligeable)
+
+## Reprise programme 2026 (audit de Première) — 26/11, en ligne à 21 h 13
+- Sauvegarde : `sauvegardes/avant_reprise_20261126/` ; ancienne vérification conservée sous `verif_derivation.py` (163 contrôles).
+- 10 exercices (au lieu de 13) : 1366, 4605, 7233 (nouveau : questions flash à réponses courtes, dont une lecture de tangente avec la courbe dans l'énoncé), 1367, 4604, 7234 (nouveau : approximation affine et fonctions paires / impaires), 1373, 1368 (démo), 4603, 1374 (démo, devenu le DS, numéroté 1 → 16).
+- Retirés en base (sauvegarde `sauvegardes/retirer_exercices_155_20261126-211207.json`) : 1365, 1369, 1370, 1371, 1372. Aucun suivi d'élève ni exercice de démonstration concerné.
+- Programme 2026 : la dérivée de g(ax + b) n'est plus au programme → remarque « pour aller plus loin » dans le cours, retirée de la fiche, de 1367 (développer d'abord) et du DS (questions remplacées par l'approximation affine et la dérivée de 3/x − 4√x). Nouveautés ajoutées : approximation affine (cours II, fiche, DS, 7234, 1368 Q4), fonctions paires et impaires (cours VI, fiche, 7234), automatismes (cours VII, 7233).
+- Questions 4 ajoutées : 1367 (tangente parallèle à y = x), 1373 (bénéfice maximal), 1368 (tangente en 0 et approximation affine).
+- Erreur fréquente à chacune des 59 questions, « À retenir » partout. Cours 16 222 car. ; démonstration du produit coupée pour le téléphone.
+- Schémas : 5 nouveaux (énoncé et corrigé de 7233, énoncé et 2 corrigés de 7234). Énoncés sans schéma : 1367, 4604, 1368 (calculs purs). Tous les corrigés ont un schéma.
+- Contrôles : verif_ajouts_20261126.py 50 contrôles, verif_155.py 2 223, pédagogie conforme, MathJax 1 872 formules sans erreur, base relue.
+
+## 27/11/2026 — compléments (vérification de couverture du programme 2026)
+- [x] Cours : dérivée de $x^n$ pour **n entier relatif** (tableau + propriété + justification par $(1/v)'$ + exemple) ; méthode de Newton (encadré « pour aller plus loin », schéma n155_c_newton, exemple $\sqrt{2}$).
+- [x] Exercice 1367 : question 5 « Puissances d’exposant négatif » (méthode, étapes, résultat, erreur fréquente).
+- [x] Fiche : ligne $\dfrac{1}{x^p}$.
+- [x] verif_ajouts_20261127.py (47 contrôles) ajouté au verif ; verif_155 : 2 339 contrôles justes ; MathJax 0 erreur.
+- [x] Sauvegarde : sauvegardes/avant_complement_20261127/ ; outil : scratchpad completer.py + compl155.py.
+- [x] EN LIGNE le 27/11 à 08 h 34 (aucun exercice retiré).

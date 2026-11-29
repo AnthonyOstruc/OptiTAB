@@ -106,3 +106,16 @@ représentation graphique de x² < a.
 - `verifier_notion.py --navigateur` : OK ; `controle_apercu.mjs` avec captures : aucun problème.
 - Captures téléphone regardées : 1900, 1904, 1905, 1907, 1909, 1911, 1912, 1913 (étapes).
 - Après les derniers redécoupages (résultats de 1904 Q2/Q5, vérification Q3) : `verifier_notion.py --navigateur` OK et `controle_apercu.mjs --rapide` : aucun problème. Lors du passage avec captures, Chrome est resté bloqué à la fermeture (défaut connu) : seul mon processus a été arrêté et son verrou `chrome_2.lock` libéré.
+
+## Reprise des schémas — 17/11 15 h 24
+1 schéma au cours (partie II) : triangle 3-4-5, √(9 + 16) = 5 < √9 + √16 = 7. Parties I et III et exercices : calcul algébrique, pas de schéma utile (pas de fichier verif_167 : contrôle mathématique fait par la relecture)
+
+## Passe finale — 18/11 11 h 03
+Tous les calculs refaits (puissances, racines, fractions, identités, équations/inéquations, valeurs interdites, tableaux de signes) : aucun résultat faux. 6 erreurs fréquentes ajoutées (1901, 1902, 1906, 1910, 1911, 1912) ; 1905 : formulation « barrer les x² » réécrite en mots ; fiche : erreurs classiques 1 et 2 réécrites sans fausse égalité. 10 figures relues, conformes.
+
+## 26/11 — Programme de Seconde 2026, 10 exercices au plus (16 h 57 → 17 h 04)
+- Gardés : 1900, 1901, 1906, 1912, 1908, 3736, 1907, 3738 (une question 4 ajoutée : f(x) < 0 par tableau de signes) ; retirés de la base avec sauvegarde (sauvegardes/retirer_exercices_167_20261126-170301.json) : 1902, 1903, 1904, 1905, 1909, 1910, 1911, 1913, 3737 (leurs notions restent dans le cours : écriture scientifique, fractions, dénominateur sans racine, modélisation par une inéquation).
+- Cours (14 300 car.) : écriture scientifique, première puissance qui dépasse une valeur (programme Python exécuté), isoler une variable sous un carré, somme d’expressions fractionnaires, dénominateur sans racine, facteur commun, somme d’inégalités, encadrement d’un périmètre, modéliser par une inéquation, lien avec les fonctions affines, variation additive ou multiplicative (rapport), partie « VII. Méthodes et erreurs fréquentes ». Fiche : comparaison par différence ou par rapport.
+- 8 exercices gardés : une erreur fréquente à chaque question (28 ajoutées, 2 réécrites, 3 déplacées), « À retenir » partout.
+- 2 nouveaux : 7201 (QCM d’automatismes), 7202 (DS : isoler une variable, puissances et racines, factoriser et produit nul, inéquation quotient, comparer, rapport).
+- verif_calcul_litteral.py + verif_ajouts_20261126.py (35 contrôles) ; verif_167 1 452 contrôles ; pédagogie conforme ; MathJax 1 172 formules 0 erreur ; aperçu téléphone propre ; base : 10 exercices.

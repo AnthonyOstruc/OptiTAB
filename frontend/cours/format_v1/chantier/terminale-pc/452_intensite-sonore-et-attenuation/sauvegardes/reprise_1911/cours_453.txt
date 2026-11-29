@@ -1,0 +1,234 @@
+Titre: Intensité sonore et atténuation
+
+<!-- optitab:1 -->
+::: objectifs
+Exploiter l’expression donnant le niveau d’intensité sonore d’un signal ; illustrer l’atténuation géométrique et l’atténuation par absorption ; évaluer l’atténuation d’un signal sonore lors de la traversée d’un matériau ou en s’éloignant de la source ; utiliser une échelle logarithmique ; connaître les risques liés à l’exposition sonore.
+:::
+
+::: prerequis
+- Onde sonore : onde mécanique, fréquence, propagation (classes de seconde et de première).
+- Puissance, énergie ; fonction logarithme décimal (mathématiques).
+:::
+
+Une conversation, un concert, un marteau-piqueur : notre oreille perçoit des sons dont les intensités varient d’un facteur mille milliards. Pour décrire une gamme aussi vaste, on utilise une **échelle logarithmique**, le décibel. Ce chapitre explique comment calculer un niveau sonore, comment il diminue avec la distance ou à travers un matériau, et pourquoi il faut protéger son audition.
+
+## I. Intensité sonore
+
+::: definition Intensité sonore
+L’**intensité sonore** $I$ est la puissance transportée par l’onde sonore par unité de surface perpendiculaire à la propagation :
+$$I = \frac{P}{S}$$
+avec $I$ en $\mathrm{W\cdot m^{-2}}$, $P$ en watts et $S$ en $\mathrm{m^2}$.
+:::
+
+::: propriete Source ponctuelle
+Une source ponctuelle qui émet la puissance $P$ de façon identique dans toutes les directions répartit cette puissance sur des sphères de plus en plus grandes. À la distance $r$ :
+$$I = \frac{P}{4\pi r^2}$$
+Quand la distance double, l’intensité est divisée par $4$.
+:::
+
+[IMAGE_1]
+
+::: methode Établir l’expression de l’intensité
+1. **Conservation de l’énergie** : en l’absence d’absorption, toute la puissance $P$ émise traverse chaque sphère centrée sur la source.
+2. **Surface** : une sphère de rayon $r$ a pour surface $S = 4\pi r^2$.
+3. **Répartition uniforme** : la source émet de la même façon dans toutes les directions, donc $I = \dfrac{P}{S} = \dfrac{P}{4\pi r^2}$.
+4. **Conséquence** : $I$ est inversement proportionnelle à $r^2$ ; à distance triple, l’intensité est divisée par $9$.
+:::
+
+::: exemple Un haut-parleur de 1 W
+À $3{,}0\ \mathrm{m}$ d’un haut-parleur de puissance sonore $1{,}0\ \mathrm{W}$, l’intensité vaut $I = \dfrac{1{,}0}{4\pi \times 3{,}0^2} \approx 8{,}8 \times 10^{-3}\ \mathrm{W\cdot m^{-2}}$. C’est une puissance acoustique faible : un haut-parleur transforme en son moins de $1\ \%$ de la puissance électrique qu’il reçoit.
+:::
+
+::: remarque Les limites de l’oreille
+L’oreille humaine perçoit des intensités comprises entre $I_0 = 1{,}0 \times 10^{-12}\ \mathrm{W\cdot m^{-2}}$ (seuil d’audibilité, à $1\ \mathrm{kHz}$) et environ $1\ \mathrm{W\cdot m^{-2}}$ (seuil de douleur) : un rapport de $10^{12}$. Sa sensibilité dépend aussi de la fréquence : elle est maximale entre $1$ et $5\ \mathrm{kHz}$, et faible pour les sons très graves ou très aigus.
+:::
+
+## II. Niveau d’intensité sonore
+
+::: definition Niveau d’intensité sonore
+Le **niveau d’intensité sonore** $L$, en décibels (dB), est défini par
+$$L = 10\,\log\left(\frac{I}{I_0}\right)$$
+avec $I_0 = 1{,}0 \times 10^{-12}\ \mathrm{W\cdot m^{-2}}$. Réciproquement :
+$$I = I_0 \times 10^{L/10}$$
+:::
+
+::: remarque Pourquoi « déci-bel » ?
+Le **bel**, nommé en l’honneur d’Alexander Graham Bell, est le logarithme décimal du rapport $\dfrac{I}{I_0}$. Cette unité étant trop grande pour l’usage courant, on utilise le décibel, dixième de bel : d’où le facteur $10$ dans la définition. Un niveau de $6$ bels correspond ainsi à $60\ \mathrm{dB}$. Une baisse de $3\ \mathrm{dB}$ divise l’intensité par deux.
+:::
+
+::: methode Passer de l’intensité au niveau, et inversement
+1. **De $I$ vers $L$** : calculer le rapport $\dfrac{I}{I_0}$, en prendre le logarithme décimal, multiplier par $10$.
+2. **De $L$ vers $I$** : diviser $L$ par $10$, calculer $10^{L/10}$, multiplier par $I_0$.
+3. **Contrôler** : chaque tranche de $10\ \mathrm{dB}$ correspond à un facteur $10$ sur l’intensité ; $60\ \mathrm{dB}$ correspondent donc à $10^{6}\,I_0 = 10^{-6}\ \mathrm{W\cdot m^{-2}}$.
+:::
+
+::: remarque Quelques niveaux usuels
+Respiration calme : $10\ \mathrm{dB}$ ; chuchotement : $30\ \mathrm{dB}$ ; conversation : $60\ \mathrm{dB}$ ; rue animée : $70\ \mathrm{dB}$ ; aspirateur : $75$ à $80\ \mathrm{dB}$ ; concert : $100$ à $110\ \mathrm{dB}$ ; avion au décollage, à quelques dizaines de mètres : $130\ \mathrm{dB}$.
+:::
+
+::: propriete Effet d’une multiplication de l’intensité
+- Intensité multipliée par $2$ : le niveau augmente de $10\log 2 \approx 3\ \mathrm{dB}$.
+- Intensité multipliée par $10$ : le niveau augmente de $10\ \mathrm{dB}$ ; par $100$ : de $20\ \mathrm{dB}$.
+- Des sources indépendantes : on **additionne les intensités**, pas les niveaux. Deux sources identiques donnent $3\ \mathrm{dB}$ de plus qu’une seule.
+:::
+
+[IMAGE_2]
+
+::: exemple Une conversation
+Une conversation produit une intensité $I = 1{,}0 \times 10^{-6}\ \mathrm{W\cdot m^{-2}}$ :
+$$
+\begin{aligned}
+L &= 10\,\log\left(\frac{1{,}0 \times 10^{-6}}{1{,}0 \times 10^{-12}}\right) \\
+&= 10\,\log(10^{6})
+\end{aligned}
+$$
+soit $L = 60\ \mathrm{dB}$. Deux conversations identiques : $63\ \mathrm{dB}$, et non $120\ \mathrm{dB}$ !
+:::
+
+::: methode Exemple résolu : deux sources différentes
+Au même endroit, une source seule produirait $70\ \mathrm{dB}$ et une autre $75\ \mathrm{dB}$.
+1. **Intensités** : $I_1 = 10^{-12} \times 10^{7} = 1{,}0 \times 10^{-5}\ \mathrm{W\cdot m^{-2}}$ et $I_2 = 10^{-12} \times 10^{7{,}5}$ $\approx 3{,}16 \times 10^{-5}\ \mathrm{W\cdot m^{-2}}$.
+2. **Somme** : $I = I_1 + I_2 \approx 4{,}16 \times 10^{-5}\ \mathrm{W\cdot m^{-2}}$.
+3. **Niveau** : $L = 10\,\log\left(\dfrac{4{,}16 \times 10^{-5}}{10^{-12}}\right)$ $\approx 76{,}2\ \mathrm{dB}$.
+
+Le niveau total dépasse à peine celui de la source la plus forte : quand deux niveaux diffèrent de plus de $10\ \mathrm{dB}$, la source la plus faible ne compte presque plus.
+:::
+
+::: attention
+Erreur fréquente à la calculatrice : utiliser la touche « ln » (logarithme népérien) au lieu de « log » (logarithme décimal). Avec $\ln$, on trouve des niveaux environ $2{,}3$ fois trop grands.
+:::
+
+::: attention
+Les décibels ne s’additionnent pas : on repasse toujours par les intensités, $I = I_0 \times 10^{L/10}$, avant d’additionner.
+:::
+
+::: remarque Perception
+Notre perception de la « force » d’un son suit à peu près l’échelle des décibels : une hausse d’environ $10\ \mathrm{dB}$ donne l’impression d’un son deux fois plus fort, alors que l’intensité a été multipliée par $10$. C’est l’une des raisons du choix d’une échelle logarithmique.
+:::
+
+## III. Atténuation
+
+::: methode Exemple résolu : le niveau d’une salle de classe
+Trente élèves bavardent en même temps ; chacun produirait seul $55\ \mathrm{dB}$ au centre de la salle.
+1. **Intensité d’un élève** : $I_1 = 10^{-12} \times 10^{5{,}5} \approx 3{,}2 \times 10^{-7}\ \mathrm{W\cdot m^{-2}}$.
+2. **Trente élèves** : $I = 30\,I_1$, donc $L = 55 + 10\,\log 30 \approx 55 + 14{,}8$.
+3. **Résultat** : $L \approx 70\ \mathrm{dB}$, le niveau d’une rue animée. Trente fois plus de bruit « ne fait » que $15\ \mathrm{dB}$ de plus.
+:::
+
+::: definition Atténuation
+L’**atténuation** $A$, en décibels, est la diminution du niveau d’intensité sonore entre deux points :
+$$A = L_1 - L_2$$
+Une atténuation de $10\ \mathrm{dB}$ divise l’intensité par $10$ ; une atténuation de $20\ \mathrm{dB}$ la divise par $100$.
+:::
+
+::: propriete Deux causes d’atténuation
+- **Atténuation géométrique** : en s’éloignant d’une source ponctuelle, la puissance se répartit sur une surface plus grande. Entre les distances $r_1$ et $r_2$ :
+$$A = 20\,\log\left(\frac{r_2}{r_1}\right)$$
+Doubler la distance atténue de $6\ \mathrm{dB}$.
+- **Atténuation par absorption** : en traversant un matériau (mur, laine de roche, bouchons d’oreille), une partie de l’énergie sonore est absorbée et convertie en énergie interne. Elle dépend du matériau, de son épaisseur et de la fréquence.
+:::
+
+::: methode Établir l’atténuation géométrique
+1. **Rapport des intensités** : $\dfrac{I_1}{I_2} = \dfrac{P / (4\pi r_1^2)}{P / (4\pi r_2^2)} = \left(\dfrac{r_2}{r_1}\right)^2$.
+2. **Différence des niveaux** : $A = L_1 - L_2 = 10\,\log\left(\dfrac{I_1}{I_2}\right)$, car $\log a - \log b = \log\dfrac{a}{b}$.
+3. **Résultat** : $A = 10\,\log\left(\dfrac{r_2}{r_1}\right)^2 = 20\,\log\left(\dfrac{r_2}{r_1}\right)$.
+:::
+
+[IMAGE_3]
+
+::: exemple S’éloigner d’un haut-parleur
+À $2\ \mathrm{m}$ d’un haut-parleur, le niveau vaut $90\ \mathrm{dB}$. À $8\ \mathrm{m}$, la distance a été multipliée par $4$ :
+$$A = 20\,\log 4 \approx 12\ \mathrm{dB}$$
+donc $L \approx 78\ \mathrm{dB}$ (si l’on néglige les réflexions et l’absorption par l’air).
+:::
+
+::: remarque L’atténuation par absorption
+Pour un matériau donné, l’atténuation par absorption est souvent à peu près proportionnelle à l’épaisseur traversée : un panneau qui atténue de $5\ \mathrm{dB}$ par centimètre atténue de $20\ \mathrm{dB}$ sur $4\ \mathrm{cm}$. Les matériaux poreux (mousse, laine de roche) absorbent surtout les sons aigus ; les sons graves traversent plus facilement les parois, c’est pourquoi on entend surtout les basses de la musique des voisins.
+:::
+
+::: methode Exemple résolu : atténuations successives
+Un haut-parleur produit $90\ \mathrm{dB}$ à $1\ \mathrm{m}$. Un auditeur se trouve à $5\ \mathrm{m}$, derrière une cloison qui atténue de $30\ \mathrm{dB}$.
+1. **Atténuation géométrique** : $A_1 = 20\,\log 5 \approx 14\ \mathrm{dB}$.
+2. **Absorption** : $A_2 = 30\ \mathrm{dB}$.
+3. **Atténuation totale** : les atténuations en décibels **s’additionnent**, $A = 14 + 30 = 44\ \mathrm{dB}$.
+4. **Niveau perçu** : $L = 90 - 44 = 46\ \mathrm{dB}$, celui d’une pièce calme.
+:::
+
+::: attention
+On additionne les **atténuations** successives (en dB), mais jamais les **niveaux** de deux sources différentes. Additionner des atténuations revient à multiplier les facteurs de division de l’intensité.
+:::
+
+::: methode Exemple résolu : retrouver la puissance d’une source
+Un sonomètre placé à $10\ \mathrm{m}$ d’une machine, assimilée à une source ponctuelle, indique $85\ \mathrm{dB}$.
+1. **Intensité** : $I = I_0 \times 10^{85/10} \approx 3{,}16 \times 10^{-4}\ \mathrm{W\cdot m^{-2}}$.
+2. **Surface** : $4\pi r^2 = 4\pi \times 10^2 \approx 1{,}26 \times 10^{3}\ \mathrm{m^2}$.
+3. **Puissance** : $P = I \times 4\pi r^2 \approx 0{,}40\ \mathrm{W}$.
+
+Une puissance sonore de quelques dixièmes de watt suffit pour un niveau élevé à $10\ \mathrm{m}$ : l’oreille est un capteur extraordinairement sensible.
+:::
+
+### Calculer le niveau avec Python
+
+Le programme calcule le niveau d’intensité sonore à plusieurs distances d’une source ponctuelle de puissance $P = 0{,}01\ \mathrm{W}$.
+
+```python
+from math import log10, pi
+P, I0 = 0.01, 1e-12
+for r in [1, 2, 4, 8, 16]:
+    I = P / (4 * pi * r**2)
+    L = 10 * log10(I / I0)
+    print(r, round(L))
+```
+
+```console
+1 89
+2 83
+4 77
+8 71
+16 65
+```
+
+À chaque doublement de la distance, le niveau baisse de $6\ \mathrm{dB}$ : c’est l’atténuation géométrique. Entre $1$ et $16\ \mathrm{m}$, quatre doublements font perdre $24\ \mathrm{dB}$ ($89 - 65$).
+
+## IV. Protéger son audition
+
+::: propriete Risques auditifs
+Au-delà de $80\ \mathrm{dB}$, une exposition prolongée fatigue l’oreille ; à partir de $85\ \mathrm{dB}$, la durée d’exposition doit être limitée (au plus $8\ \mathrm{h}$ par jour, durée divisée par $2$ à chaque $3\ \mathrm{dB}$ de plus) ; vers $120\ \mathrm{dB}$, le son devient douloureux. Les lésions de l’oreille interne sont **irréversibles** : on se protège avec des bouchons ou un casque, et on s’éloigne des enceintes.
+:::
+
+::: methode Calculer une durée d’exposition maximale
+1. **Écart** au niveau de référence : $\Delta L = L - 85\ \mathrm{dB}$.
+2. **Nombre de divisions par deux** : $n = \dfrac{\Delta L}{3}$.
+3. **Durée** : $\Delta t = \dfrac{8\ \mathrm{h}}{2^{n}}$.
+
+Exemple : à $94\ \mathrm{dB}$, $n = 3$ et $\Delta t = \dfrac{8}{8} = 1\ \mathrm{h}$ ; à $100\ \mathrm{dB}$, $n = 5$ et $\Delta t = 15\ \mathrm{min}$.
+:::
+
+::: remarque Pourquoi « diviser par 2 tous les 3 dB » ?
+$+3\ \mathrm{dB}$ correspond à une intensité doublée, donc à une énergie sonore reçue deux fois plus grande par seconde. Diviser la durée par deux garde la même énergie totale reçue par l’oreille : c’est cette « dose » qui détermine le risque.
+:::
+
+## V. Mesurer un niveau sonore
+
+::: definition Sonomètre
+Un **sonomètre** est un appareil muni d’un microphone qui mesure le niveau d’intensité sonore. Il affiche souvent des **dBA** : les mesures sont pondérées pour tenir compte de la sensibilité de l’oreille, moindre pour les sons graves et très aigus. Deux sons de même niveau en dB peuvent ainsi avoir des niveaux en dBA différents.
+:::
+
+::: methode Mesurer une atténuation
+1. **Garder fixes** la source, sa puissance et la position du sonomètre, pour que l’atténuation géométrique ne change pas.
+2. **Mesurer** le niveau $L_1$ sans l’obstacle, puis $L_2$ avec l’obstacle.
+3. **Calculer** $A = L_1 - L_2$ ; répéter la mesure pour estimer l’incertitude.
+4. **Vérifier** que le bruit ambiant est nettement plus faible que $L_2$ (au moins $10\ \mathrm{dB}$ de moins), sinon il fausse la mesure.
+:::
+
+::: remarque Le bruit de fond
+Un sonomètre mesure tous les sons qui l’atteignent. Si un appareil produit $40\ \mathrm{dB}$ dans une pièce où le bruit de fond est déjà de $40\ \mathrm{dB}$, l’appareil affiche $43\ \mathrm{dB}$ quand l’appareil fonctionne : on ne peut pas mesurer correctement un son à peine plus fort que le bruit ambiant.
+:::
+
+::: retenir
+- $I = \dfrac{P}{S}$ en $\mathrm{W\cdot m^{-2}}$ ; source ponctuelle : $I = \dfrac{P}{4\pi r^2}$.
+- $L = 10\log\left(\dfrac{I}{I_0}\right)$ en dB, $I_0 = 1{,}0 \times 10^{-12}\ \mathrm{W\cdot m^{-2}}$.
+- On additionne les intensités, pas les niveaux : $\times 2 \Rightarrow +3\ \mathrm{dB}$, $\times 10 \Rightarrow +10\ \mathrm{dB}$.
+- Atténuation $A = L_1 - L_2$ ; géométrique : $-6\ \mathrm{dB}$ quand la distance double ; par absorption dans un matériau.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

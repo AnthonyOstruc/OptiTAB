@@ -1,0 +1,456 @@
+Titre: Nombres complexes : module, argument et forme exponentielle
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer et interpréter le module d’un nombre complexe ; déterminer un argument ; passer de la forme algébrique aux formes trigonométrique et exponentielle ; utiliser les formules de Moivre et d’Euler en trigonométrie ; déterminer et représenter les racines $n$-ièmes de l’unité. Programme de Terminale, option Mathématiques expertes (nombres complexes, point de vue géométrique).
+:::
+
+::: prerequis
+Forme algébrique et conjugué d’un nombre complexe (chapitre précédent), cercle trigonométrique et valeurs remarquables du cosinus et du sinus, suites géométriques, formule du binôme.
+:::
+
+## I. Module d’un nombre complexe
+
+### 1. Module
+
+::: definition Module
+Le **module** de $z = x + \mathrm{i}y$ est le réel positif $|z| = \sqrt{x^2 + y^2}$.
+
+Si $M$ est l’image de $z$, alors $|z| = OM$. Si $z$ est réel, $|z|$ est sa valeur absolue.
+:::
+
+::: propriete
+Pour tous nombres complexes $z$, $z_A$, $z_B$ :
+- $|z|^2 = z\overline{z}$ ;
+- $|z| = 0 \iff z = 0$ ; $|\overline{z}| = |-z| = |z|$ ;
+- si $A$ et $B$ ont pour affixes $z_A$ et $z_B$, alors $AB = |z_B - z_A|$.
+:::
+
+::: theoreme Module d’un produit, d’une puissance, d’un inverse, d’un quotient
+Pour tous nombres complexes $z$ et $z'$ et tout entier naturel $n$ :
+$$|zz'| = |z|\,|z'| \qquad |z^n| = |z|^n$$
+et, si $z' \neq 0$ :
+$$\left|\frac{1}{z'}\right| = \frac{1}{|z'|}$$
+$$\left|\frac{z}{z'}\right| = \frac{|z|}{|z'|}$$
+:::
+
+::: demonstration
+**Relation $|z|^2 = z\overline{z}$.** Pour $z = x + \mathrm{i}y$ :
+$$
+\begin{aligned}
+z\overline{z} &= (x + \mathrm{i}y)(x - \mathrm{i}y) \\
+&= x^2 - \mathrm{i}^2 y^2 \\
+&= x^2 + y^2 = |z|^2
+\end{aligned}
+$$
+
+**Produit.** Avec le conjugué d’un produit :
+$$
+\begin{aligned}
+|zz'|^2 &= zz'\,\overline{zz'} \\
+&= z z' \,\overline{z}\,\overline{z'} \\
+&= (z\overline{z})(z'\overline{z'}) = |z|^2 |z'|^2
+\end{aligned}
+$$
+Les modules étant positifs, $|zz'| = |z|\,|z'|$.
+
+**Puissance.** Par récurrence sur $n$, avec la règle du produit.
+
+**Inverse.** $|z'| \times \left|\frac{1}{z'}\right| = \left|z' \times \frac{1}{z'}\right| = |1| = 1$, d’où $\left|\frac{1}{z'}\right| = \frac{1}{|z'|}$. Le quotient s’en déduit.
+:::
+
+::: exemple
+Sans développer : $|(3 + 4\mathrm{i})(1 - \mathrm{i})| = |3 + 4\mathrm{i}| \times |1 - \mathrm{i}|$, soit $5\sqrt{2}$ et $|(1 + \mathrm{i})^{10}| = (\sqrt{2})^{10} = 32$.
+:::
+
+::: attention
+En général, $|z + z'| \neq |z| + |z'|$ : par exemple $|1 + \mathrm{i}| = \sqrt{2}$ alors que $|1| + |\mathrm{i}| = 2$. On a seulement l’inégalité triangulaire $|z + z'| \le |z| + |z'|$.
+:::
+
+### 2. L’ensemble $\mathbb{U}$ des nombres complexes de module 1
+
+::: definition
+$\mathbb{U} = \{z \in \mathbb{C} \mid |z| = 1\}$. Son image dans le plan est le **cercle trigonométrique** (centre $O$, rayon $1$).
+:::
+
+::: propriete Stabilité de $\mathbb{U}$
+- Si $z$ et $z'$ appartiennent à $\mathbb{U}$, alors $zz' \in \mathbb{U}$.
+- Si $z \in \mathbb{U}$, alors $\frac{1}{z} \in \mathbb{U}$ et $\frac{1}{z} = \overline{z}$.
+:::
+
+::: demonstration
+$|zz'| = |z|\,|z'| = 1 \times 1 = 1$ et $\left|\frac{1}{z}\right| = \frac{1}{|z|} = 1$. Enfin $z\overline{z} = |z|^2 = 1$, donc $\frac{1}{z} = \overline{z}$.
+:::
+
+::: exemple
+$z = \frac{3}{5} + \frac{4}{5}\mathrm{i}$ appartient à $\mathbb{U}$ car $|z|^2 = \frac{9}{25} + \frac{16}{25} = 1$. Donc $\frac{1}{z} = \overline{z} = \frac{3}{5} - \frac{4}{5}\mathrm{i}$.
+:::
+
+## II. Arguments et forme trigonométrique
+
+### 1. Arguments
+
+::: definition Argument
+Soit $z$ un nombre complexe **non nul** et $M$ son image. On appelle **argument** de $z$ toute mesure $\theta$ (en radians) de l’angle orienté $\left(\vec{u}, \overrightarrow{OM}\right)$. On note $\arg(z) = \theta \ [2\pi]$ : les arguments de $z$ sont les réels $\theta + 2k\pi$, $k \in \mathbb{Z}$.
+
+L’unique argument situé dans $]-\pi\,;\pi]$ est appelé argument principal.
+:::
+
+::: propriete
+Si $z = x + \mathrm{i}y \neq 0$, $r = |z|$ et $\theta = \arg(z)$, alors
+$$x = r\cos\theta \quad \text{et} \quad y = r\sin\theta$$
+c’est-à-dire
+$$\cos\theta = \frac{x}{r} \quad \text{et} \quad \sin\theta = \frac{y}{r}$$
+:::
+
+[IMAGE_1]
+
+::: propriete Arguments remarquables
+Pour $z \neq 0$ :
+- $z$ réel strictement positif $\iff \arg(z) = 0\ [2\pi]$ ; $z$ réel strictement négatif $\iff \arg(z) = \pi\ [2\pi]$ ;
+- $z$ imaginaire pur de partie imaginaire positive $\iff \arg(z) = \frac{\pi}{2}\ [2\pi]$ ;
+- $\arg(\overline{z}) = -\arg(z)\ [2\pi]$ et $\arg(-z) = \arg(z) + \pi\ [2\pi]$.
+:::
+
+::: methode Déterminer le module et un argument
+1. Calculer $r = |z| = \sqrt{x^2 + y^2}$.
+2. Calculer $\cos\theta = \frac{x}{r}$ et $\sin\theta = \frac{y}{r}$.
+3. Chercher sur le cercle trigonométrique l’angle qui a **à la fois** ce cosinus et ce sinus (les signes de $x$ et $y$ indiquent le quart du plan où se trouve $M$).
+:::
+
+::: exemple
+- $z = -1 + \mathrm{i}\sqrt{3}$ : $r = \sqrt{1 + 3} = 2$, $\cos\theta = -\frac{1}{2}$ et $\sin\theta = \frac{\sqrt{3}}{2}$, donc $\arg(z) = \frac{2\pi}{3}\ [2\pi]$.
+- $z = 1 - \mathrm{i}$ : $r = \sqrt{2}$, $\cos\theta = \frac{\sqrt{2}}{2}$ et $\sin\theta = -\frac{\sqrt{2}}{2}$, donc $\arg(z) = -\frac{\pi}{4}\ [2\pi]$.
+:::
+
+::: attention
+- Le nombre $0$ n’a pas d’argument.
+- Le cosinus seul (ou le quotient $\frac{y}{x}$ seul) ne suffit pas : pour $z = -1 - \mathrm{i}$, $\frac{y}{x} = 1$ mais $\arg(z) = -\frac{3\pi}{4}$, et non $\frac{\pi}{4}$.
+:::
+
+### 2. Forme trigonométrique
+
+::: definition Forme trigonométrique
+Tout nombre complexe non nul $z$ s’écrit
+::: formule
+$$z = r(\cos\theta + \mathrm{i}\sin\theta)$$
+:::
+avec $r = |z| \gt 0$ et $\theta = \arg(z)$.
+Réciproquement, si $z = r(\cos\theta + \mathrm{i}\sin\theta)$ avec $r \gt 0$, alors $|z| = r$ et $\arg(z) = \theta\ [2\pi]$.
+:::
+
+::: propriete
+Deux nombres complexes non nuls sont égaux si et seulement s’ils ont le même module et des arguments égaux à $2\pi$ près.
+:::
+
+::: exemple
+- Forme algébrique vers forme trigonométrique : $z = -\sqrt{3} + \mathrm{i}$ a pour module $2$, avec $\cos\theta = -\frac{\sqrt{3}}{2}$ et $\sin\theta = \frac{1}{2}$, donc $z = 2\left(\cos\frac{5\pi}{6} + \mathrm{i}\sin\frac{5\pi}{6}\right)$.
+- Forme trigonométrique vers forme algébrique :
+
+  $$
+  \begin{aligned}
+  4\left(\cos\left(-\tfrac{\pi}{3}\right) + \mathrm{i}\sin\left(-\tfrac{\pi}{3}\right)\right) &= 4\left(\frac{1}{2} - \frac{\sqrt{3}}{2}\mathrm{i}\right) \\
+  &= 2 - 2\sqrt{3}\,\mathrm{i}
+  \end{aligned}
+  $$
+:::
+
+::: attention
+Le module doit être **strictement positif** : $-2\left(\cos\frac{\pi}{6} + \mathrm{i}\sin\frac{\pi}{6}\right)$ n’est pas une forme trigonométrique. Comme $-1$ a pour argument $\pi$, ce nombre s’écrit $2\left(\cos\frac{7\pi}{6} + \mathrm{i}\sin\frac{7\pi}{6}\right)$.
+:::
+
+## III. Exponentielle imaginaire et trigonométrie
+
+### 1. Formules d’addition et de duplication
+
+::: theoreme Formules d’addition
+Pour tous réels $a$ et $b$ :
+$$
+\begin{aligned}
+\cos(a - b) &= \cos a\cos b + \sin a\sin b \\
+\cos(a + b) &= \cos a\cos b - \sin a\sin b \\
+\sin(a + b) &= \sin a\cos b + \cos a\sin b \\
+\sin(a - b) &= \sin a\cos b - \cos a\sin b
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Soit $A$ et $B$ les points du cercle trigonométrique associés à $a$ et $b$ : $A(\cos a\,;\sin a)$ et $B(\cos b\,;\sin b)$. On calcule le produit scalaire $\overrightarrow{OA} \cdot \overrightarrow{OB}$ de deux façons.
+- Avec les normes et l’angle : $OA = OB = 1$ et $\left(\overrightarrow{OA}, \overrightarrow{OB}\right) = b - a\ [2\pi]$, donc $\overrightarrow{OA} \cdot \overrightarrow{OB} = \cos(b - a) = \cos(a - b)$.
+- Avec les coordonnées (repère orthonormé) : $\overrightarrow{OA} \cdot \overrightarrow{OB} = \cos a\cos b + \sin a\sin b$.
+
+D’où la formule de $\cos(a - b)$. En remplaçant $b$ par $-b$ (le cosinus est pair, le sinus impair), on obtient celle de $\cos(a + b)$. Enfin :
+$$
+\begin{aligned}
+\sin(a + b) &= \cos\left(\frac{\pi}{2} - a - b\right) \\
+&= \cos\left(\left(\frac{\pi}{2} - a\right) - b\right) \\
+&= \cos\left(\frac{\pi}{2} - a\right)\cos b + \sin\left(\frac{\pi}{2} - a\right)\sin b \\
+&= \sin a\cos b + \cos a\sin b
+\end{aligned}
+$$
+puis $\sin(a - b)$ en remplaçant $b$ par $-b$.
+:::
+
+[IMAGE_2]
+
+::: propriete Formules de duplication
+Pour tout réel $a$ (cas $b = a$) :
+$$
+\begin{aligned}
+\cos(2a) &= \cos^2 a - \sin^2 a \\
+&= 2\cos^2 a - 1 \\
+&= 1 - 2\sin^2 a
+\end{aligned}
+$$
+$$\sin(2a) = 2\sin a\cos a$$
+:::
+
+::: exemple
+$$
+\begin{aligned}
+\cos\frac{\pi}{12} &= \cos\left(\frac{\pi}{3} - \frac{\pi}{4}\right) \\
+&= \cos\frac{\pi}{3}\cos\frac{\pi}{4} + \sin\frac{\pi}{3}\sin\frac{\pi}{4} \\
+&= \frac{1}{2} \times \frac{\sqrt{2}}{2} + \frac{\sqrt{3}}{2} \times \frac{\sqrt{2}}{2} \\
+&= \frac{\sqrt{2} + \sqrt{6}}{4}
+\end{aligned}
+$$
+:::
+
+### 2. Exponentielle imaginaire
+
+::: definition Exponentielle imaginaire
+Pour tout réel $\theta$, on note
+::: formule
+$$\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta$$
+:::
+C’est le nombre complexe de module $1$ et d’argument $\theta$ : son image est le point du cercle trigonométrique associé à $\theta$.
+:::
+
+::: exemple
+$\mathrm{e}^{\mathrm{i}0} = 1$, $\mathrm{e}^{\mathrm{i}\frac{\pi}{2}} = \mathrm{i}$, $\mathrm{e}^{\mathrm{i}\pi} = -1$ (d’où $\mathrm{e}^{\mathrm{i}\pi} + 1 = 0$), $\mathrm{e}^{-\mathrm{i}\frac{\pi}{2}} = -\mathrm{i}$ et $\mathrm{e}^{\mathrm{i}(\theta + 2\pi)} = \mathrm{e}^{\mathrm{i}\theta}$.
+:::
+
+::: theoreme Relation fonctionnelle
+Pour tous réels $a$ et $b$ :
+::: formule
+$$\mathrm{e}^{\mathrm{i}a} \times \mathrm{e}^{\mathrm{i}b} = \mathrm{e}^{\mathrm{i}(a + b)}$$
+:::
+:::
+
+::: demonstration
+Avec les formules d’addition :
+$$
+\begin{aligned}
+\mathrm{e}^{\mathrm{i}a}\,\mathrm{e}^{\mathrm{i}b} &= (\cos a \\
+&\quad + \mathrm{i}\sin a)(\cos b + \mathrm{i}\sin b) \\
+&= (\cos a\cos b - \sin a\sin b) \\
+&\quad + \mathrm{i}(\sin a\cos b + \cos a\sin b) \\
+&= \cos(a + b) + \mathrm{i}\sin(a + b) \\
+&= \mathrm{e}^{\mathrm{i}(a + b)}
+\end{aligned}
+$$
+:::
+
+::: propriete Conséquences
+Pour tous réels $a$, $b$, $\theta$ :
+- $\frac{1}{\mathrm{e}^{\mathrm{i}\theta}} = \mathrm{e}^{-\mathrm{i}\theta} = \overline{\mathrm{e}^{\mathrm{i}\theta}}$ et $\frac{\mathrm{e}^{\mathrm{i}a}}{\mathrm{e}^{\mathrm{i}b}} = \mathrm{e}^{\mathrm{i}(a - b)}$ ;
+- $\mathrm{e}^{\mathrm{i}a} = \mathrm{e}^{\mathrm{i}b} \iff a = b\ [2\pi]$.
+
+La notation exponentielle se manipule donc comme l’exponentielle réelle.
+:::
+
+### 3. Forme exponentielle
+
+::: definition Forme exponentielle
+Tout nombre complexe non nul $z$, de module $r$ et d’argument $\theta$, s’écrit
+::: formule
+$$z = r\,\mathrm{e}^{\mathrm{i}\theta} \quad (r \gt 0)$$
+:::
+:::
+
+::: propriete Produit, quotient, puissance
+Pour $z = r\,\mathrm{e}^{\mathrm{i}\theta}$ et $z' = r'\,\mathrm{e}^{\mathrm{i}\theta'}$ ($r$, $r'$ strictement positifs) et $n$ entier :
+$$zz' = rr'\,\mathrm{e}^{\mathrm{i}(\theta + \theta')}$$
+$$\frac{z}{z'} = \frac{r}{r'}\,\mathrm{e}^{\mathrm{i}(\theta - \theta')}$$
+$$z^n = r^n\,\mathrm{e}^{\mathrm{i}n\theta}$$
+$$\overline{z} = r\,\mathrm{e}^{-\mathrm{i}\theta}$$
+Ainsi $\arg(zz') = \arg(z) + \arg(z')\ [2\pi]$, $\arg\left(\frac{z}{z'}\right) = \arg(z) - \arg(z')\ [2\pi]$ et $\arg(z^n) = n\arg(z)\ [2\pi]$.
+:::
+
+[IMAGE_3]
+
+::: methode Choisir la forme adaptée
+- Sommes, différences, parties réelle et imaginaire : **forme algébrique**.
+- Produits, quotients, puissances : **forme exponentielle** (les modules se multiplient, les arguments s’ajoutent).
+:::
+
+::: exemple
+- $1 + \mathrm{i} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$, donc $(1 + \mathrm{i})^8 = (\sqrt{2})^8\,\mathrm{e}^{\mathrm{i}\frac{8\pi}{4}} = 16\,\mathrm{e}^{2\mathrm{i}\pi} = 16$.
+- Un quotient :
+$$
+\begin{aligned}
+\frac{1 + \mathrm{i}\sqrt{3}}{1 - \mathrm{i}} &= \frac{2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}}}{\sqrt{2}\,\mathrm{e}^{-\mathrm{i}\frac{\pi}{4}}} \\
+&= \sqrt{2}\,\mathrm{e}^{\mathrm{i}\left(\frac{\pi}{3} + \frac{\pi}{4}\right)} \\
+&= \sqrt{2}\,\mathrm{e}^{\mathrm{i}\frac{7\pi}{12}}
+\end{aligned}
+$$
+:::
+
+### 4. Formules de Moivre et d’Euler
+
+::: theoreme Formule de Moivre
+Pour tout réel $\theta$ et tout entier relatif $n$ :
+::: formule
+$$(\cos\theta + \mathrm{i}\sin\theta)^n = \cos(n\theta) + \mathrm{i}\sin(n\theta)$$
+$$\left(\mathrm{e}^{\mathrm{i}\theta}\right)^n = \mathrm{e}^{\mathrm{i}n\theta}$$
+:::
+:::
+
+::: demonstration
+Pour $n \in \mathbb{N}$, par récurrence : $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^0 = 1 = \mathrm{e}^{\mathrm{i}0}$, et si $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^n = \mathrm{e}^{\mathrm{i}n\theta}$, la relation fonctionnelle donne $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^{n+1} = \mathrm{e}^{\mathrm{i}n\theta}\,\mathrm{e}^{\mathrm{i}\theta} = \mathrm{e}^{\mathrm{i}(n+1)\theta}$. Pour $n$ négatif, on passe à l’inverse : $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^{-n} = \frac{1}{\mathrm{e}^{\mathrm{i}n\theta}} = \mathrm{e}^{-\mathrm{i}n\theta}$.
+:::
+
+::: theoreme Formules d’Euler
+Pour tout réel $\theta$ :
+::: formule
+$$\cos\theta = \frac{\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta}}{2}$$
+$$\sin\theta = \frac{\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta}}{2\mathrm{i}}$$
+:::
+:::
+
+::: demonstration
+Le cosinus est pair et le sinus impair, donc $\mathrm{e}^{-\mathrm{i}\theta} = \cos\theta - \mathrm{i}\sin\theta$. En ajoutant et en soustrayant $\mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta$, on obtient $\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta} = 2\cos\theta$ et $\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta} = 2\mathrm{i}\sin\theta$.
+:::
+
+::: methode Linéariser une puissance de $\cos$ ou de $\sin$
+Écrire $\cos\theta$ (ou $\sin\theta$) avec une formule d’Euler, développer avec le binôme, puis regrouper les termes conjugués grâce à $\mathrm{e}^{\mathrm{i}k\theta} + \mathrm{e}^{-\mathrm{i}k\theta} = 2\cos(k\theta)$.
+:::
+
+::: exemple
+$$
+\begin{aligned}
+\cos^3\theta &= \frac{1}{8}\left(\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta}\right)^3 \\
+&= \frac{1}{8}\left(\mathrm{e}^{3\mathrm{i}\theta} + 3\mathrm{e}^{\mathrm{i}\theta} + 3\mathrm{e}^{-\mathrm{i}\theta} + \mathrm{e}^{-3\mathrm{i}\theta}\right) \\
+&= \frac{1}{8}\left(2\cos(3\theta) + 6\cos\theta\right) \\
+&= \frac{1}{4}\cos(3\theta) + \frac{3}{4}\cos\theta
+\end{aligned}
+$$
+:::
+
+::: methode Exprimer $\cos(n\theta)$ ou $\sin(n\theta)$ en fonction de $\cos\theta$ et $\sin\theta$
+Développer $(\cos\theta + \mathrm{i}\sin\theta)^n$ avec le binôme, puis identifier avec $\cos(n\theta) + \mathrm{i}\sin(n\theta)$ (formule de Moivre).
+:::
+
+::: exemple
+Avec le binôme (coefficients $1$, $3$, $3$, $1$) :
+$$
+\begin{aligned}
+(\cos\theta + \mathrm{i}\sin\theta)^3 &= \cos^3\theta + 3\mathrm{i}\cos^2\theta\sin\theta \\
+&\quad - 3\cos\theta\sin^2\theta - \mathrm{i}\sin^3\theta
+\end{aligned}
+$$
+Les parties réelles donnent, avec $\sin^2\theta = 1 - \cos^2\theta$ :
+$$
+\begin{aligned}
+\cos(3\theta) &= \cos^3\theta - 3\cos\theta\sin^2\theta \\
+&= 4\cos^3\theta - 3\cos\theta
+\end{aligned}
+$$
+:::
+
+## IV. Racines $n$-ièmes de l’unité
+
+::: definition
+Soit $n$ un entier naturel non nul. On appelle **racine $n$-ième de l’unité** tout nombre complexe $z$ tel que $z^n = 1$. On note $\mathbb{U}_n$ leur ensemble.
+:::
+
+::: theoreme Détermination de $\mathbb{U}_n$
+$$\mathbb{U}_n = \left\{\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} \mid k \in \{0\,;1\,;\ldots\,;n - 1\}\right\}$$
+Ces $n$ nombres sont distincts. Pour $n \ge 3$, leurs images sont les sommets d’un **polygone régulier** à $n$ côtés inscrit dans le cercle trigonométrique, dont l’un des sommets est le point d’affixe $1$.
+:::
+
+::: demonstration
+- Chaque $\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}$ est solution : $\left(\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}\right)^n = \mathrm{e}^{2\mathrm{i}k\pi} = 1$.
+- Réciproquement, si $z^n = 1$, alors $|z|^n = 1$, donc $|z| = 1$ et $z = \mathrm{e}^{\mathrm{i}\theta}$. Alors $\mathrm{e}^{\mathrm{i}n\theta} = 1 = \mathrm{e}^{\mathrm{i}0}$, donc $n\theta = 2k\pi$ avec $k \in \mathbb{Z}$, soit $\theta = \frac{2k\pi}{n}$.
+- Si $k = qn + r$ (division euclidienne, $0 \le r \le n - 1$), alors $\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}} = \mathrm{e}^{2\mathrm{i}q\pi}\,\mathrm{e}^{\mathrm{i}\frac{2r\pi}{n}} = \mathrm{e}^{\mathrm{i}\frac{2r\pi}{n}}$ : on peut se limiter à $k \in \{0\,;\ldots\,;n - 1\}$.
+- Pour $0 \le k \lt k' \le n - 1$, on a $0 \lt \frac{2(k' - k)\pi}{n} \lt 2\pi$ : les arguments ne sont pas égaux à $2\pi$ près, les $n$ nombres sont distincts.
+
+Deux points consécutifs sont séparés par l’angle $\frac{2\pi}{n}$ : le polygone est régulier.
+:::
+
+[IMAGE_4]
+
+::: propriete Cas usuels et somme
+- $\mathbb{U}_2 = \{1\,;-1\}$ et $\mathbb{U}_4 = \{1\,;\mathrm{i}\,;-1\,;-\mathrm{i}\}$.
+- $\mathbb{U}_3 = \{1\,;j\,;j^2\}$ avec $j = \mathrm{e}^{\mathrm{i}\frac{2\pi}{3}} = -\frac{1}{2} + \frac{\sqrt{3}}{2}\mathrm{i}$ et $j^2 = \overline{j} = -\frac{1}{2} - \frac{\sqrt{3}}{2}\mathrm{i}$.
+- Pour $n \ge 2$, la somme des racines $n$-ièmes de l’unité est nulle : avec $\omega = \mathrm{e}^{\mathrm{i}\frac{2\pi}{n}} \neq 1$,
+$$1 + \omega + \omega^2 + \cdots + \omega^{n-1} = \frac{1 - \omega^n}{1 - \omega} = 0$$
+En particulier, $1 + j + j^2 = 0$.
+:::
+
+::: methode Utiliser les racines de l’unité pour un polygone régulier
+Les sommets du polygone régulier à $n$ côtés inscrit dans le cercle trigonométrique, de sommet $1$, ont pour affixes $\omega^k$ avec $\omega = \mathrm{e}^{\mathrm{i}\frac{2\pi}{n}}$. On passe d’un sommet au suivant en multipliant par $\omega$ (rotation d’angle $\frac{2\pi}{n}$), et la longueur d’un côté vaut
+$$
+\begin{aligned}
+\left|\omega - 1\right| &= \left|\mathrm{e}^{\mathrm{i}\frac{\pi}{n}}\right| \\
+&\quad \times \left|\mathrm{e}^{\mathrm{i}\frac{\pi}{n}} - \mathrm{e}^{-\mathrm{i}\frac{\pi}{n}}\right| \\
+&= \left|2\mathrm{i}\sin\frac{\pi}{n}\right| \\
+&= 2\sin\frac{\pi}{n}
+\end{aligned}
+$$
+Pour l’hexagone régulier ($n = 6$), le côté vaut $2\sin\frac{\pi}{6} = 1$, égal au rayon.
+:::
+
+::: remarque Pour aller plus loin : équation $z^n = a$
+Si $a = \rho\,\mathrm{e}^{\mathrm{i}\alpha}$ avec $\rho \gt 0$, on cherche $z = R\,\mathrm{e}^{\mathrm{i}\theta}$ : l’équation $z^n = a$ équivaut à $R^n = \rho$ et $n\theta = \alpha\ [2\pi]$. Par exemple, $z^3 = -8 = 8\,\mathrm{e}^{\mathrm{i}\pi}$ a pour solutions $2\,\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} = 1 + \mathrm{i}\sqrt{3}$, $2\,\mathrm{e}^{\mathrm{i}\pi} = -2$ et $2\,\mathrm{e}^{\mathrm{i}\frac{5\pi}{3}} = 1 - \mathrm{i}\sqrt{3}$.
+:::
+
+## V. Méthodes pour les devoirs
+
+::: methode Obtenir une valeur exacte de cosinus
+Écrire un même nombre complexe de deux façons : sous forme exponentielle (avec l’angle cherché) et sous forme algébrique (par un calcul de produit ou de quotient). L’égalité des parties réelles donne le cosinus, celle des parties imaginaires le sinus.
+:::
+
+::: exemple
+$\frac{1 + \mathrm{i}\sqrt{3}}{1 + \mathrm{i}} = \sqrt{2}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{12}}$ et, avec le conjugué du dénominateur, ce quotient vaut $\frac{1 + \sqrt{3}}{2} + \frac{\sqrt{3} - 1}{2}\mathrm{i}$. Donc $\sqrt{2}\cos\frac{\pi}{12} = \frac{1 + \sqrt{3}}{2}$, soit $\cos\frac{\pi}{12} = \frac{\sqrt{2} + \sqrt{6}}{4}$.
+:::
+
+::: methode Étudier une suite géométrique de nombres complexes
+Si $z_{n+1} = q\,z_n$, alors $z_n = z_0\,q^n$. Avec $q = \rho\,\mathrm{e}^{\mathrm{i}\alpha}$ :
+- $|z_n| = |z_0|\,\rho^n$ : les points s’éloignent de $O$ si $\rho \gt 1$, s’en rapprochent si $\rho \lt 1$ ;
+- $\arg(z_n) = \arg(z_0) + n\alpha$ : chaque terme tourne de l’angle $\alpha$ par rapport au précédent.
+:::
+
+::: exemple
+$z_0 = 4$ et $q = \frac{1 + \mathrm{i}}{2} = \frac{\sqrt{2}}{2}\,\mathrm{e}^{\mathrm{i}\frac{\pi}{4}}$ : $|z_n| = 4\left(\frac{\sqrt{2}}{2}\right)^n$ tend vers $0$ et les points $M_n$ décrivent une spirale qui s’enroule autour de $O$, en tournant de $\frac{\pi}{4}$ à chaque étape.
+:::
+
+::: methode Choisir une racine
+Quand un calcul conduit à une équation du second degré (par exemple en $X = \cos^2\theta$), on garde la racine compatible avec un **encadrement** de l’angle : signe du cosinus, comparaison avec un angle remarquable.
+:::
+
+::: exemple Vrai ou faux
+1. « $|z + z'| = |z| + |z'|$ pour tous nombres complexes. » **Faux** : $|1 + (-1)| = 0$ alors que $|1| + |-1| = 2$.
+2. « Si $|z| = 1$, alors $\frac{1}{z} = \overline{z}$. » **Vrai** : $z\overline{z} = |z|^2 = 1$.
+3. « $\left(1 + \mathrm{i}\right)^8$ est un réel positif. » **Vrai** : $(1 + \mathrm{i})^8 = \left(\sqrt{2}\right)^8\mathrm{e}^{2\mathrm{i}\pi} = 16$.
+4. « $\mathrm{e}^{\mathrm{i}\frac{\pi}{3}} + \mathrm{e}^{-\mathrm{i}\frac{\pi}{3}} = 1$. » **Vrai** : c’est $2\cos\frac{\pi}{3} = 1$.
+:::
+
+## VI. Erreurs fréquentes
+
+::: attention
+1. Calculer un module en additionnant les parties réelle et imaginaire, sans les élever au carré.
+2. Déterminer un argument avec le cosinus seul, ou avec le quotient $\frac{y}{x}$ seul : il faut le cosinus **et** le sinus.
+3. Écrire une forme trigonométrique ou exponentielle avec un module négatif.
+4. Additionner les arguments d’un quotient : on les **soustrait**.
+5. Oublier d’élever le module à la puissance dans la formule de Moivre : $\left(r\,\mathrm{e}^{\mathrm{i}\theta}\right)^n = r^n\,\mathrm{e}^{\mathrm{i}n\theta}$.
+6. Ne pas réduire un argument modulo $2\pi$ avant de lire le cosinus et le sinus.
+7. Ne garder que la solution réelle de $z^n = 1$ : il y en a $n$ dans $\mathbb{C}$.
+:::
+
+::: retenir
+$|z| = \sqrt{x^2 + y^2} = OM$ et $|z|^2 = z\overline{z}$ ; $z = r(\cos\theta + \mathrm{i}\sin\theta) = r\,\mathrm{e}^{\mathrm{i}\theta}$ avec $r \gt 0$ ; produits et puissances : modules multipliés, arguments ajoutés ; quotient : arguments soustraits ; Moivre : $\left(\mathrm{e}^{\mathrm{i}\theta}\right)^n = \mathrm{e}^{\mathrm{i}n\theta}$ ; Euler : $\cos\theta = \frac{\mathrm{e}^{\mathrm{i}\theta} + \mathrm{e}^{-\mathrm{i}\theta}}{2}$ ; $\mathbb{U}_n = \left\{\mathrm{e}^{\mathrm{i}\frac{2k\pi}{n}}\right\}$, de somme nulle.
+
+Fiche de synthèse dans l’onglet Fiches !
+:::

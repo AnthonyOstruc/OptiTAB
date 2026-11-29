@@ -1,0 +1,268 @@
+{
+ "notion": 458,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\458_mesures-et-incertitudes",
+ "date": "2026-11-12T11:53:33",
+ "cours": [
+  {
+   "id": 459,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nExploiter une série de mesures indépendantes d’une grandeur : moyenne, écart-type, histogramme ; évaluer une incertitude-type par une approche statistique (type A) ou à partir d’une seule mesure (type B) ; écrire correctement le résultat d’une mesure ; évaluer une incertitude-type composée à l’aide d’une relation fournie ou d’une simulation en Python ; comparer un résultat à une valeur de référence.\n:::\n\n::: prerequis\n- Moyenne et écart-type d’une série statistique (mathématiques).\n- Chiffres significatifs, notation scientifique (classes de seconde et de première).\n:::\n\nDix élèves qui chronomètrent la même chute n’obtiennent pas tous la même durée. Aucune mesure n’est parfaite : un résultat expérimental n’a de sens que s’il est accompagné de son **incertitude**. Ce chapitre donne les outils pour l’évaluer, écrire un résultat et décider s’il est en accord avec une valeur de référence. Il sert dans tous les chapitres de physique-chimie.\n\n## I. La variabilité de la mesure\n\n::: definition Série de mesures\nQuand on répète $n$ fois la mesure d’une grandeur $x$ dans les mêmes conditions, on obtient des valeurs $x_1, x_2, \\ldots, x_n$ dispersées. On les résume par :\n- la **moyenne** $\\bar{x} = \\dfrac{x_1 + x_2 + \\ldots + x_n}{n}$, meilleure estimation de la valeur de $x$ ;\n- l’**écart-type** expérimental $s$, qui mesure la dispersion (calculé par la calculatrice ou un tableur).\n:::\n\n[IMAGE_1]\n\n::: remarque\nUn histogramme représente le nombre de mesures dans chaque intervalle de valeurs. Plus il est étalé, plus l’écart-type est grand.\n:::\n\n## II. L’incertitude-type\n\n::: definition Incertitude-type\nL’**incertitude-type** $u(x)$ caractérise la dispersion des valeurs que l’on peut raisonnablement attribuer à la grandeur mesurée.\n:::\n\n::: propriete Deux façons de l’évaluer\n- **Type A** (approche statistique), à partir de $n$ mesures indépendantes :\n$$u(\\bar{x}) = \\frac{s}{\\sqrt{n}}$$\n- **Type B**, à partir d’une seule mesure : pour un appareil gradué, $u = \\dfrac{\\text{graduation}}{\\sqrt{12}}$ ; pour un appareil dont le fabricant indique une précision $\\pm a$, $u = \\dfrac{a}{\\sqrt{3}}$.\n:::\n\n::: exemple Une règle graduée\nUne règle graduée au millimètre donne $u = \\dfrac{1\\ \\mathrm{mm}}{\\sqrt{12}} \\approx 0{,}3\\ \\mathrm{mm}$ pour une lecture. Si l’on lit les deux extrémités d’un objet, les deux incertitudes se combinent.\n:::\n\n## III. Écrire un résultat\n\n::: methode Écriture d’un résultat de mesure\n1. On garde **un ou deux chiffres significatifs** pour l’incertitude-type, arrondie par excès.\n2. On arrondit la valeur mesurée **à la même décimale** que l’incertitude.\n3. On écrit $x = \\bar{x}$ avec $u(x) = \\ldots$, ou $x = (\\bar{x} \\pm u)$ unité.\n\nL’**incertitude relative** $\\dfrac{u(x)}{|x|}$ permet de comparer des précisions.\n:::\n\n::: exemple Accélération de la pesanteur\nUne série de mesures donne $\\bar{g} = 9{,}7854\\ \\mathrm{m\\cdot s^{-2}}$ et $u(g) = 0{,}0326\\ \\mathrm{m\\cdot s^{-2}}$. On écrit $g = (9{,}79 \\pm 0{,}04)\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n## IV. Incertitude-type composée\n\n::: propriete Relations fournies\nQuand une grandeur est calculée à partir d’autres grandeurs mesurées indépendamment, son incertitude-type se calcule par une relation fournie. Par exemple :\n- pour $q = x + y$ ou $q = x - y$ : $u(q) = \\sqrt{u(x)^2 + u(y)^2}$ ;\n- pour $q = \\dfrac{x}{y}$ ou $q = x\\,y$ :\n$$\\frac{u(q)}{q} = \\sqrt{\\left(\\frac{u(x)}{x}\\right)^2 + \\left(\\frac{u(y)}{y}\\right)^2}$$\n:::\n\n::: exemple Une vitesse\nUn mobile parcourt $d = 1{,}000\\ \\mathrm{m}$ ($u = 0{,}002\\ \\mathrm{m}$) en $t = 0{,}452\\ \\mathrm{s}$ ($u = 0{,}005\\ \\mathrm{s}$). $v = \\dfrac{d}{t} \\approx 2{,}212\\ \\mathrm{m\\cdot s^{-1}}$ et\n$$\n\\begin{aligned}\n\\frac{u(v)}{v} &= \\sqrt{0{,}002^2 + \\left(\\frac{0{,}005}{0{,}452}\\right)^2} \\\\\n&\\approx 0{,}011\n\\end{aligned}\n$$\nsoit $u(v) \\approx 0{,}025\\ \\mathrm{m\\cdot s^{-1}}$ : $v = (2{,}212 \\pm 0{,}025)\\ \\mathrm{m\\cdot s^{-1}}$. L’incertitude sur la durée domine.\n:::\n\n### Simuler l’incertitude avec Python (méthode de Monte-Carlo)\n\nOn tire au hasard un grand nombre de valeurs de $d$ et de $t$, compatibles avec leurs incertitudes, et on observe la dispersion des valeurs de $v$ obtenues.\n\n```python\nimport random\nfrom statistics import mean, stdev\nrandom.seed(1)\nv = []\nfor k in range(100000):\n    d = random.gauss(1.000, 0.002)\n    t = random.gauss(0.452, 0.005)\n    v.append(d / t)\nm, s = mean(v), stdev(v)\nprint(round(m, 3), round(s, 3))\n```\n\n```console\n2.213 0.025\n```\n\nL’écart-type des valeurs simulées, $0{,}025\\ \\mathrm{m\\cdot s^{-1}}$, est l’incertitude-type sur $v$ : on retrouve la valeur donnée par la relation.\n\n## V. Comparer à une valeur de référence\n\n::: definition Écart normalisé\nPour comparer un résultat $x$, d’incertitude-type $u(x)$, à une valeur de référence $x_{\\text{réf}}$, on calcule\n$$z = \\frac{|x - x_{\\text{réf}}|}{u(x)}$$\nSi $z \\le 2$, le résultat est considéré comme **compatible** avec la valeur de référence. Sinon, on cherche une erreur systématique (protocole, étalonnage, modèle).\n:::\n\n[IMAGE_2]\n\n::: retenir\n- Série de mesures : moyenne $\\bar{x}$, écart-type $s$ ; type A : $u = \\dfrac{s}{\\sqrt{n}}$.\n- Type B : $\\dfrac{\\text{graduation}}{\\sqrt{12}}$ ou $\\dfrac{a}{\\sqrt{3}}$.\n- Résultat : un ou deux chiffres significatifs pour $u$, valeur arrondie à la même décimale.\n- Incertitudes composées : relations fournies ou simulation de Monte-Carlo.\n- Compatibilité : $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)} \\le 2$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 397,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : moyenne et écart-type, incertitudes-types de type A et B, écriture d’un résultat, incertitudes composées, comparaison à une valeur de référence. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Série de mesures\n\n1. Moyenne $\\bar{x}$ : meilleure estimation.\n2. Écart-type $s$ : dispersion (calculatrice, tableur).\n3. Histogramme : répartition des valeurs.\n\n## II. Incertitude-type\n\n::: formule\n$$u(\\bar{x}) = \\frac{s}{\\sqrt{n}}$$\n:::\n\n- Type A : $n$ mesures indépendantes (formule ci-dessus).\n- Type B : $\\dfrac{\\text{graduation}}{\\sqrt{12}}$ ; précision constructeur $\\pm a$ : $\\dfrac{a}{\\sqrt{3}}$.\n\n## III. Écriture et calculs\n\n- $u$ avec un ou deux chiffres significatifs ; valeur arrondie à la même décimale.\n- Somme ou différence : $u(q) = \\sqrt{u(x)^2 + u(y)^2}$.\n- Produit ou quotient : $\\dfrac{u(q)}{q} = \\sqrt{\\left(\\dfrac{u(x)}{x}\\right)^2 + \\left(\\dfrac{u(y)}{y}\\right)^2}$.\n- Simulation de Monte-Carlo en Python : écart-type des valeurs simulées.\n\n## IV. Comparaison\n\n[IMAGE_1]\n\n- $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$ ; compatible si $z \\le 2$.\n\n## V. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Garder trop de chiffres : $g = 9{,}7854 \\pm 0{,}0326$ s’écrit $9{,}79 \\pm 0{,}04$.\n2. Oublier de diviser par $\\sqrt{n}$ pour l’incertitude sur une moyenne.\n3. Additionner les incertitudes au lieu de leurs carrés.\n4. Conclure « faux » dès que $x \\ne x_{\\text{réf}}$ : il faut calculer $z$.\n5. Mesurer une petite différence entre deux grandes valeurs : l’incertitude relative explose.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6127,
+   "question": "<!-- optitab:1 -->\nÉcrire correctement chaque résultat, avec une incertitude-type à un chiffre significatif, arrondie par excès.\n\n1. $\\bar{g} = 9{,}7854\\ \\mathrm{m\\cdot s^{-2}}$ ; $u = 0{,}0326\\ \\mathrm{m\\cdot s^{-2}}$.\n2. $\\bar{c} = 0{,}052\\,37\\ \\mathrm{mol\\cdot L^{-1}}$ ; $u = 0{,}000\\,81\\ \\mathrm{mol\\cdot L^{-1}}$.\n3. $\\bar{v} = 342{,}46\\ \\mathrm{m\\cdot s^{-1}}$ ; $u = 2{,}9\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Calculer l’incertitude relative de chaque résultat. Lequel est le plus précis ?",
+   "etapes": "<!-- optitab:1 -->\n## Méthode\n\n::: methode\nOn arrondit d’abord l’incertitude, puis la valeur à la même décimale.\n:::\n\n## Questions 1 à 3\n\n::: resultat\n1. $g = (9{,}79 \\pm 0{,}04)\\ \\mathrm{m\\cdot s^{-2}}$.\n2. $c = (0{,}052\\,4 \\pm 0{,}000\\,9)\\ \\mathrm{mol\\cdot L^{-1}}$.\n3. $v = (342 \\pm 3)\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 4 : Incertitudes relatives\n\n::: resultat\n$\\dfrac{0{,}0326}{9{,}785} \\approx 0{,}3\\ \\%$ ; $\\dfrac{0{,}000\\,81}{0{,}052\\,37} \\approx 1{,}5\\ \\%$ ; $\\dfrac{2{,}9}{342{,}5} \\approx 0{,}8\\ \\%$. La mesure de $g$ est la plus précise.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $g = (9{,}79 \\pm 0{,}04)\\ \\mathrm{m\\cdot s^{-2}}$.\n2. $c = (0{,}052\\,4 \\pm 0{,}000\\,9)\\ \\mathrm{mol\\cdot L^{-1}}$.\n3. $v = (342 \\pm 3)\\ \\mathrm{m\\cdot s^{-1}}$.\n4. $0{,}3\\ \\%$ ; $1{,}5\\ \\%$ ; $0{,}8\\ \\%$ : $g$ est la plus précise.",
+   "titre": "Découverte - Bien écrire un résultat",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nÉcrire correctement chaque résultat, avec une incertitude-type à un chiffre significatif, arrondie par excès.\n\n1. $\\bar{g} = 9{,}7854\\ \\mathrm{m\\cdot s^{-2}}$ ; $u = 0{,}0326\\ \\mathrm{m\\cdot s^{-2}}$.\n2. $\\bar{c} = 0{,}052\\,37\\ \\mathrm{mol\\cdot L^{-1}}$ ; $u = 0{,}000\\,81\\ \\mathrm{mol\\cdot L^{-1}}$.\n3. $\\bar{v} = 342{,}46\\ \\mathrm{m\\cdot s^{-1}}$ ; $u = 2{,}9\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Calculer l’incertitude relative de chaque résultat. Lequel est le plus précis ?"
+  },
+  {
+   "id": 6125,
+   "question": "<!-- optitab:1 -->\nDix élèves mesurent la période d’un même pendule au chronomètre. Ils obtiennent, en secondes :\n\n$1{,}42$ ; $1{,}45$ ; $1{,}41$ ; $1{,}44$ ; $1{,}43$ ; $1{,}46$ ; $1{,}42$ ; $1{,}44$ ; $1{,}43$ ; $1{,}44$.\n\n1. Pourquoi les élèves n’obtiennent-ils pas tous la même valeur ?\n2. Calculer la moyenne $\\bar{T}$.\n3. La calculatrice donne un écart-type $s \\approx 0{,}015\\ \\mathrm{s}$. Calculer l’incertitude-type sur la moyenne.\n4. Écrire le résultat de la mesure.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Variabilité\n\n::: resultat\nLe temps de réaction de chaque élève au déclenchement et à l’arrêt du chronomètre varie : la mesure est dispersée.\n:::\n\n## Question 2 : Moyenne\n\n::: resultat\n$\\bar{T} = \\dfrac{14{,}34}{10} = 1{,}434\\ \\mathrm{s}$.\n:::\n\n## Question 3 : Incertitude-type\n\n::: resultat\nType A : $u(\\bar{T}) = \\dfrac{s}{\\sqrt{n}} = \\dfrac{0{,}015}{\\sqrt{10}} \\approx 0{,}005\\ \\mathrm{s}$.\n:::\n\n## Question 4 : Résultat\n\n::: resultat\n$T = (1{,}434 \\pm 0{,}005)\\ \\mathrm{s}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Temps de réaction variable.\n2. $\\bar{T} = 1{,}434\\ \\mathrm{s}$.\n3. $u \\approx 0{,}005\\ \\mathrm{s}$.\n4. $T = (1{,}434 \\pm 0{,}005)\\ \\mathrm{s}$.",
+   "titre": "Découverte - La période d’un pendule",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDix élèves mesurent la période d’un même pendule au chronomètre. Ils obtiennent, en secondes :\n\n$1{,}42$ ; $1{,}45$ ; $1{,}41$ ; $1{,}44$ ; $1{,}43$ ; $1{,}46$ ; $1{,}42$ ; $1{,}44$ ; $1{,}43$ ; $1{,}44$.\n\n1. Pourquoi les élèves n’obtiennent-ils pas tous la même valeur ?\n2. Calculer la moyenne $\\bar{T}$.\n3. La calculatrice donne un écart-type $s \\approx 0{,}015\\ \\mathrm{s}$. Calculer l’incertitude-type sur la moyenne.\n4. Écrire le résultat de la mesure."
+  },
+  {
+   "id": 6126,
+   "question": "<!-- optitab:1 -->\nOn réalise une seule mesure avec chacun des instruments suivants. Évaluer l’incertitude-type dans chaque cas.\n\n1. Une règle graduée au millimètre.\n2. Un thermomètre gradué au degré Celsius.\n3. Une balance dont le fabricant indique une précision de $\\pm 0{,}01\\ \\mathrm{g}$.\n4. Une pipette jaugée de $20{,}00\\ \\mathrm{mL}$ dont la tolérance est $\\pm 0{,}03\\ \\mathrm{mL}$.",
+   "etapes": "<!-- optitab:1 -->\n## Méthode\n\n::: methode\nAppareil gradué : $u = \\dfrac{\\text{graduation}}{\\sqrt{12}}$. Précision $\\pm a$ donnée par le fabricant : $u = \\dfrac{a}{\\sqrt{3}}$.\n:::\n\n## Les quatre instruments\n\n::: resultat\n1. $u = \\dfrac{1}{\\sqrt{12}} \\approx 0{,}3\\ \\mathrm{mm}$.\n2. $u = \\dfrac{1}{\\sqrt{12}} \\approx 0{,}3\\ ^\\circ\\mathrm{C}$.\n3. $u = \\dfrac{0{,}01}{\\sqrt{3}} \\approx 0{,}006\\ \\mathrm{g}$.\n4. $u = \\dfrac{0{,}03}{\\sqrt{3}} \\approx 0{,}02\\ \\mathrm{mL}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $0{,}3\\ \\mathrm{mm}$.\n2. $0{,}3\\ ^\\circ\\mathrm{C}$.\n3. $0{,}006\\ \\mathrm{g}$.\n4. $0{,}02\\ \\mathrm{mL}$.",
+   "titre": "Découverte - Une seule mesure : type B",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn réalise une seule mesure avec chacun des instruments suivants. Évaluer l’incertitude-type dans chaque cas.\n\n1. Une règle graduée au millimètre.\n2. Un thermomètre gradué au degré Celsius.\n3. Une balance dont le fabricant indique une précision de $\\pm 0{,}01\\ \\mathrm{g}$.\n4. Une pipette jaugée de $20{,}00\\ \\mathrm{mL}$ dont la tolérance est $\\pm 0{,}03\\ \\mathrm{mL}$."
+  },
+  {
+   "id": 6130,
+   "question": "<!-- optitab:1 -->\nCinquante élèves chronomètrent la chute d’une bille lâchée d’une hauteur de $1{,}00\\ \\mathrm{m}$. L’histogramme de leurs mesures est donné ci-dessous. Un tableur indique : $\\bar{t} = 0{,}452\\ \\mathrm{s}$ et $s = 0{,}021\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\n1. Quelle est la classe la plus fréquente ? Est-elle cohérente avec la moyenne ?\n2. Pourquoi l’histogramme est-il à peu près symétrique ?\n3. Calculer l’incertitude-type sur la moyenne et écrire le résultat.\n4. La valeur théorique, sans frottements, vaut $0{,}452\\ \\mathrm{s}$. Conclure.\n5. Pourquoi l’incertitude sur la moyenne est-elle bien plus petite que l’écart-type ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Classe la plus fréquente\n\n::: resultat\nLa classe $[0{,}44 ; 0{,}46[$, qui contient la moyenne $0{,}452\\ \\mathrm{s}$ : c’est cohérent.\n:::\n\n## Question 2 : Symétrie\n\n::: resultat\nLes erreurs aléatoires (réactions trop tôt ou trop tard) se produisent aussi souvent dans un sens que dans l’autre.\n:::\n\n## Question 3 : Incertitude\n\n::: resultat\n$u(\\bar{t}) = \\dfrac{0{,}021}{\\sqrt{50}} \\approx 0{,}003\\ \\mathrm{s}$ : $t = (0{,}452 \\pm 0{,}003)\\ \\mathrm{s}$.\n:::\n\n## Question 4 : Comparaison\n\n::: resultat\n$z = 0$ : le résultat est parfaitement compatible avec la valeur théorique.\n:::\n\n## Question 5 : Moyenne et dispersion\n\n::: resultat\nChaque mesure isolée est dispersée de $0{,}021\\ \\mathrm{s}$, mais en moyennant $50$ mesures, les erreurs aléatoires se compensent en partie : l’incertitude est divisée par $\\sqrt{50} \\approx 7$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $[0{,}44 ; 0{,}46[$ : cohérent.\n2. Erreurs aléatoires dans les deux sens.\n3. $t = (0{,}452 \\pm 0{,}003)\\ \\mathrm{s}$.\n4. Compatible ($z = 0$).\n5. La moyenne divise l’incertitude par $\\sqrt{n}$.",
+   "titre": "Entraînement - Cinquante chronométrages",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nCinquante élèves chronomètrent la chute d’une bille lâchée d’une hauteur de $1{,}00\\ \\mathrm{m}$. L’histogramme de leurs mesures est donné ci-dessous. Un tableur indique : $\\bar{t} = 0{,}452\\ \\mathrm{s}$ et $s = 0{,}021\\ \\mathrm{s}$.\n\n[IMAGE_1]\n\n1. Quelle est la classe la plus fréquente ? Est-elle cohérente avec la moyenne ?\n2. Pourquoi l’histogramme est-il à peu près symétrique ?\n3. Calculer l’incertitude-type sur la moyenne et écrire le résultat.\n4. La valeur théorique, sans frottements, vaut $0{,}452\\ \\mathrm{s}$. Conclure.\n5. Pourquoi l’incertitude sur la moyenne est-elle bien plus petite que l’écart-type ?"
+  },
+  {
+   "id": 6128,
+   "question": "<!-- optitab:1 -->\nOn compare des résultats expérimentaux à des valeurs de référence à l’aide de l’écart normalisé $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$.\n\n1. Un groupe mesure $g = (9{,}75 \\pm 0{,}04)\\ \\mathrm{m\\cdot s^{-2}}$ ; valeur de référence : $9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. Conclure.\n2. Un autre mesure la célérité de la lumière : $c = (2{,}95 \\pm 0{,}01) \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; référence : $3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$. Conclure.\n3. Dans le second cas, que faut-il faire ?\n4. Un troisième groupe annonce $g = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ sans incertitude. Peut-on conclure ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Mesure de g\n\n::: resultat\n$z = \\dfrac{|9{,}75 - 9{,}81|}{0{,}04} = 1{,}5 \\le 2$ : le résultat est compatible avec la référence.\n:::\n\n[IMAGE_1]\n\n## Question 2 : Célérité de la lumière\n\n::: resultat\n$z = \\dfrac{|2{,}95 - 3{,}00|}{0{,}01} = 5 \\gt 2$ : le résultat n’est pas compatible.\n:::\n\n## Question 3 : Que faire ?\n\n::: resultat\nChercher une erreur systématique : un appareil mal étalonné, une distance mal mesurée, un défaut du protocole ou du modèle. L’incertitude a peut-être aussi été sous-estimée.\n:::\n\n## Question 4 : Sans incertitude\n\n::: resultat\nNon : sans incertitude-type, on ne peut pas calculer $z$ ni juger l’accord.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $z = 1{,}5$ : compatible.\n2. $z = 5$ : non compatible.\n3. Chercher une erreur systématique.\n4. Non : il faut l’incertitude.",
+   "titre": "Entraînement - Compatible ou non ?",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn compare des résultats expérimentaux à des valeurs de référence à l’aide de l’écart normalisé $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$.\n\n1. Un groupe mesure $g = (9{,}75 \\pm 0{,}04)\\ \\mathrm{m\\cdot s^{-2}}$ ; valeur de référence : $9{,}81\\ \\mathrm{m\\cdot s^{-2}}$. Conclure.\n2. Un autre mesure la célérité de la lumière : $c = (2{,}95 \\pm 0{,}01) \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; référence : $3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$. Conclure.\n3. Dans le second cas, que faut-il faire ?\n4. Un troisième groupe annonce $g = 9{,}8\\ \\mathrm{m\\cdot s^{-2}}$ sans incertitude. Peut-on conclure ?"
+  },
+  {
+   "id": 6129,
+   "question": "<!-- optitab:1 -->\nPour identifier un métal, on mesure la masse d’un échantillon, $m = 25{,}42\\ \\mathrm{g}$ ($u = 0{,}01\\ \\mathrm{g}$), et son volume par déplacement d’eau dans une éprouvette, $V = 9{,}4\\ \\mathrm{mL}$ ($u = 0{,}1\\ \\mathrm{mL}$).\n\n**Document.** Masses volumiques en $\\mathrm{g\\cdot mL^{-1}}$ : aluminium $2{,}70$ ; titane $4{,}51$ ; zinc $7{,}13$.\n\nRelation fournie : $\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\dfrac{u(m)}{m}\\right)^2 + \\left(\\dfrac{u(V)}{V}\\right)^2}$.\n\n1. Calculer la masse volumique $\\rho$.\n2. Calculer son incertitude-type et écrire le résultat.\n3. Identifier le métal en calculant l’écart normalisé.\n4. Quelle mesure limite la précision ? Comment l’améliorer ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Masse volumique\n\n::: resultat\n$\\rho = \\dfrac{m}{V} = \\dfrac{25{,}42}{9{,}4} \\approx 2{,}704\\ \\mathrm{g\\cdot mL^{-1}}$.\n:::\n\n## Question 2 : Incertitude\n\n::: resultat\n- $\\dfrac{u(m)}{m} \\approx 0{,}000\\,4$ ;\n- $\\dfrac{u(V)}{V} \\approx 0{,}010\\,6$ ;\n- d’où $\\dfrac{u(\\rho)}{\\rho} \\approx 0{,}010\\,6$ et $u(\\rho) \\approx 0{,}03\\ \\mathrm{g\\cdot mL^{-1}}$.\n\nRésultat : $\\rho = (2{,}70 \\pm 0{,}03)\\ \\mathrm{g\\cdot mL^{-1}}$.\n:::\n\n## Question 3 : Identification\n\n::: resultat\nAvec l’aluminium : $z = \\dfrac{|2{,}704 - 2{,}70|}{0{,}03} \\approx 0{,}1$ : compatible. Les autres métaux donnent des écarts énormes. C’est de l’**aluminium**.\n:::\n\n## Question 4 : Mesure limitante\n\n::: resultat\nLe volume : son incertitude relative ($1\\ \\%$) est plus de $25$ fois plus grande que celle de la masse. On pourrait utiliser une éprouvette plus fine ou un échantillon plus gros.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\rho \\approx 2{,}704\\ \\mathrm{g\\cdot mL^{-1}}$.\n2. $\\rho = (2{,}70 \\pm 0{,}03)\\ \\mathrm{g\\cdot mL^{-1}}$.\n3. Aluminium ($z \\approx 0{,}1$).\n4. Le volume.",
+   "titre": "Entraînement - Identifier un métal par sa masse volumique",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour identifier un métal, on mesure la masse d’un échantillon, $m = 25{,}42\\ \\mathrm{g}$ ($u = 0{,}01\\ \\mathrm{g}$), et son volume par déplacement d’eau dans une éprouvette, $V = 9{,}4\\ \\mathrm{mL}$ ($u = 0{,}1\\ \\mathrm{mL}$).\n\n**Document.** Masses volumiques en $\\mathrm{g\\cdot mL^{-1}}$ : aluminium $2{,}70$ ; titane $4{,}51$ ; zinc $7{,}13$.\n\nRelation fournie : $\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\dfrac{u(m)}{m}\\right)^2 + \\left(\\dfrac{u(V)}{V}\\right)^2}$.\n\n1. Calculer la masse volumique $\\rho$.\n2. Calculer son incertitude-type et écrire le résultat.\n3. Identifier le métal en calculant l’écart normalisé.\n4. Quelle mesure limite la précision ? Comment l’améliorer ?"
+  },
+  {
+   "id": 6131,
+   "question": "<!-- optitab:1 -->\nPour mesurer l’épaisseur d’une feuille de carton, un élève mesure au pied à coulisse l’épaisseur d’une pile de livres avec la feuille, $e_1 = 25{,}4\\ \\mathrm{mm}$, puis sans la feuille, $e_2 = 24{,}9\\ \\mathrm{mm}$. Chaque mesure a une incertitude-type de $0{,}1\\ \\mathrm{mm}$.\n\nRelation fournie, pour une différence : $u(e) = \\sqrt{u(e_1)^2 + u(e_2)^2}$.\n\n1. Calculer l’épaisseur $e = e_1 - e_2$ et son incertitude-type.\n2. Calculer l’incertitude relative. Commenter.\n3. Un autre élève mesure directement l’épaisseur d’une pile de $20$ feuilles identiques : $10{,}2\\ \\mathrm{mm}$ ($u = 0{,}1\\ \\mathrm{mm}$). En déduire l’épaisseur d’une feuille et son incertitude.\n4. Quelle méthode est la meilleure ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Épaisseur\n\n::: resultat\n$e = 25{,}4 - 24{,}9 = 0{,}5\\ \\mathrm{mm}$ ; $u(e) = \\sqrt{0{,}1^2 + 0{,}1^2} \\approx 0{,}14\\ \\mathrm{mm}$.\n:::\n\n## Question 2 : Incertitude relative\n\n::: resultat\n$\\dfrac{0{,}14}{0{,}5} \\approx 28\\ \\%$ : énorme. Mesurer une petite différence entre deux grandes valeurs est une mauvaise méthode.\n:::\n\n## Question 3 : Pile de 20 feuilles\n\n::: resultat\n$e = \\dfrac{10{,}2}{20} = 0{,}51\\ \\mathrm{mm}$ et $u(e) = \\dfrac{0{,}1}{20} = 0{,}005\\ \\mathrm{mm}$, soit une incertitude relative d’environ $1\\ \\%$.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Meilleure méthode\n\n::: resultat\nLa pile de feuilles : l’incertitude relative est près de $30$ fois plus faible.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $e = 0{,}5\\ \\mathrm{mm}$ ; $u \\approx 0{,}14\\ \\mathrm{mm}$.\n2. $28\\ \\%$ : très imprécis.\n3. $e = 0{,}51\\ \\mathrm{mm}$ ; $u = 0{,}005\\ \\mathrm{mm}$.\n4. La pile de feuilles.",
+   "titre": "Entraînement - Mesurer une petite différence",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour mesurer l’épaisseur d’une feuille de carton, un élève mesure au pied à coulisse l’épaisseur d’une pile de livres avec la feuille, $e_1 = 25{,}4\\ \\mathrm{mm}$, puis sans la feuille, $e_2 = 24{,}9\\ \\mathrm{mm}$. Chaque mesure a une incertitude-type de $0{,}1\\ \\mathrm{mm}$.\n\nRelation fournie, pour une différence : $u(e) = \\sqrt{u(e_1)^2 + u(e_2)^2}$.\n\n1. Calculer l’épaisseur $e = e_1 - e_2$ et son incertitude-type.\n2. Calculer l’incertitude relative. Commenter.\n3. Un autre élève mesure directement l’épaisseur d’une pile de $20$ feuilles identiques : $10{,}2\\ \\mathrm{mm}$ ($u = 0{,}1\\ \\mathrm{mm}$). En déduire l’épaisseur d’une feuille et son incertitude.\n4. Quelle méthode est la meilleure ?"
+  },
+  {
+   "id": 6134,
+   "question": "<!-- optitab:1 -->\nUn pendule simple de longueur $L = 0{,}500\\ \\mathrm{m}$ ($u = 0{,}002\\ \\mathrm{m}$) effectue $10$ oscillations en $14{,}20\\ \\mathrm{s}$ ($u = 0{,}10\\ \\mathrm{s}$). Pour de petites oscillations, $g = \\dfrac{4\\pi^2 L}{T^2}$.\n\nRelation fournie : $\\dfrac{u(g)}{g} = \\sqrt{\\left(\\dfrac{u(L)}{L}\\right)^2 + \\left(\\dfrac{2\\,u(T)}{T}\\right)^2}$.\n\n1. Calculer la période $T$ et son incertitude-type.\n2. Pourquoi mesure-t-on la durée de $10$ oscillations plutôt que d’une seule ?\n3. Calculer $g$.\n4. Calculer $u(g)$ et écrire le résultat.\n5. Comparer à la valeur de référence $9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Période\n\n::: resultat\n$T = \\dfrac{14{,}20}{10} = 1{,}420\\ \\mathrm{s}$ et $u(T) = \\dfrac{0{,}10}{10} = 0{,}010\\ \\mathrm{s}$.\n:::\n\n## Question 2 : Dix oscillations\n\n::: resultat\nL’incertitude sur le déclenchement et l’arrêt du chronomètre est la même pour une ou dix oscillations : rapportée à une période, elle est divisée par $10$.\n:::\n\n## Question 3 : Calcul de g\n\n::: resultat\n$$g = \\frac{4\\pi^2 \\times 0{,}500}{1{,}420^2} \\approx 9{,}79\\ \\mathrm{m\\cdot s^{-2}}$$\n:::\n\n## Question 4 : Incertitude\n\n::: resultat\n- $\\dfrac{u(L)}{L} = 0{,}004$ ;\n- $\\dfrac{2\\,u(T)}{T} \\approx 0{,}014$ ;\n- d’où $\\dfrac{u(g)}{g} \\approx 0{,}015$ et $u(g) \\approx 0{,}15\\ \\mathrm{m\\cdot s^{-2}}$.\n\nRésultat : $g = (9{,}79 \\pm 0{,}15)\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n[IMAGE_1]\n\n## Question 5 : Comparaison\n\n::: resultat\n$z = \\dfrac{|9{,}79 - 9{,}81|}{0{,}15} \\approx 0{,}1$ : compatible.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $T = 1{,}420\\ \\mathrm{s}$ ; $u(T) = 0{,}010\\ \\mathrm{s}$.\n2. L’incertitude par période est divisée par $10$.\n3. $g \\approx 9{,}79\\ \\mathrm{m\\cdot s^{-2}}$.\n4. $g = (9{,}79 \\pm 0{,}15)\\ \\mathrm{m\\cdot s^{-2}}$.\n5. $z \\approx 0{,}1$ : compatible.",
+   "titre": "Problème - Mesurer g avec un pendule",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn pendule simple de longueur $L = 0{,}500\\ \\mathrm{m}$ ($u = 0{,}002\\ \\mathrm{m}$) effectue $10$ oscillations en $14{,}20\\ \\mathrm{s}$ ($u = 0{,}10\\ \\mathrm{s}$). Pour de petites oscillations, $g = \\dfrac{4\\pi^2 L}{T^2}$.\n\nRelation fournie : $\\dfrac{u(g)}{g} = \\sqrt{\\left(\\dfrac{u(L)}{L}\\right)^2 + \\left(\\dfrac{2\\,u(T)}{T}\\right)^2}$.\n\n1. Calculer la période $T$ et son incertitude-type.\n2. Pourquoi mesure-t-on la durée de $10$ oscillations plutôt que d’une seule ?\n3. Calculer $g$.\n4. Calculer $u(g)$ et écrire le résultat.\n5. Comparer à la valeur de référence $9{,}81\\ \\mathrm{m\\cdot s^{-2}}$."
+  },
+  {
+   "id": 6132,
+   "question": "<!-- optitab:1 -->\nOn reprend la masse volumique de l’exercice « Identifier un métal » : $m = 25{,}42\\ \\mathrm{g}$ ($u = 0{,}01\\ \\mathrm{g}$) et $V = 9{,}4\\ \\mathrm{mL}$ ($u = 0{,}1\\ \\mathrm{mL}$). On estime l’incertitude sur $\\rho$ par une simulation.\n\n```python\nimport random\nfrom statistics import mean, stdev\nrandom.seed(2)\nr = []\nfor k in range(100000):\n    m = random.gauss(25.42, 0.01)\n    V = random.gauss(9.4, 0.1)\n    r.append(...)\nmoy, s = mean(r), stdev(r)\nprint(round(moy, 3), round(s, 3))\n```\n\n1. Que fait l’instruction `random.gauss(25.42, 0.01)` ?\n2. Compléter la ligne 8.\n3. Le programme affiche `2.705 0.029`. Comparer à la relation de l’exercice « Identifier un métal ».\n4. Pourquoi faut-il un grand nombre de tirages ?\n5. Quel avantage la simulation présente-t-elle quand la relation entre les grandeurs est compliquée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Tirage\n\n::: resultat\nElle tire au hasard une valeur de la masse, autour de $25{,}42\\ \\mathrm{g}$, avec une dispersion égale à l’incertitude-type $0{,}01\\ \\mathrm{g}$ : elle simule une mesure possible.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    r.append(m / V)\n```\n:::\n\n## Question 3 : Comparaison\n\n::: resultat\nLa relation donnait $u(\\rho) \\approx 0{,}029\\ \\mathrm{g\\cdot mL^{-1}}$ : la simulation donne la même valeur.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Nombre de tirages\n\n::: resultat\nAvec peu de tirages, la moyenne et l’écart-type des valeurs simulées changent d’une exécution à l’autre ; avec $100\\,000$ tirages, ils sont stables.\n:::\n\n## Question 5 : Avantage\n\n::: resultat\nIl suffit de savoir calculer la grandeur : la simulation ne demande aucune formule d’incertitude, même pour une relation avec des puissances, des racines ou des logarithmes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Elle simule une mesure de la masse.\n2. `r.append(m / V)`.\n3. Même incertitude : $0{,}029$.\n4. Pour des résultats stables.\n5. Aucune formule d’incertitude n’est nécessaire.",
+   "titre": "Problème - Monte-Carlo en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn reprend la masse volumique de l’exercice « Identifier un métal » : $m = 25{,}42\\ \\mathrm{g}$ ($u = 0{,}01\\ \\mathrm{g}$) et $V = 9{,}4\\ \\mathrm{mL}$ ($u = 0{,}1\\ \\mathrm{mL}$). On estime l’incertitude sur $\\rho$ par une simulation.\n\n```python\nimport random\nfrom statistics import mean, stdev\nrandom.seed(2)\nr = []\nfor k in range(100000):\n    m = random.gauss(25.42, 0.01)\n    V = random.gauss(9.4, 0.1)\n    r.append(...)\nmoy, s = mean(r), stdev(r)\nprint(round(moy, 3), round(s, 3))\n```\n\n1. Que fait l’instruction `random.gauss(25.42, 0.01)` ?\n2. Compléter la ligne 8.\n3. Le programme affiche `2.705 0.029`. Comparer à la relation de l’exercice « Identifier un métal ».\n4. Pourquoi faut-il un grand nombre de tirages ?\n5. Quel avantage la simulation présente-t-elle quand la relation entre les grandeurs est compliquée ?"
+  },
+  {
+   "id": 6133,
+   "question": "<!-- optitab:1 -->\nOn mesure la tension $U$ aux bornes d’un conducteur ohmique pour plusieurs intensités $I$ :\n\n| $I$ (mA) | $10$ | $20$ | $30$ | $40$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| $U$ (V) | $0{,}99$ | $1{,}96$ | $2{,}98$ | $3{,}94$ | $4{,}93$ |\n\nUn logiciel de modélisation donne : $U = a\\,I$ avec $a = 98{,}7\\ \\Omega$ et $u(a) = 1{,}2\\ \\Omega$. Le fabricant indique $R = 100\\ \\Omega$.\n\n[IMAGE_1]\n\n1. La loi d’Ohm est-elle vérifiée ? Justifier.\n2. Que représente le coefficient $a$ ?\n3. Écrire le résultat de la mesure de $R$.\n4. Calculer l’écart normalisé avec la valeur du fabricant. Conclure.\n5. Le fabricant garantit $R$ à $\\pm 5\\ \\%$ près. Calculer l’incertitude-type correspondante.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Loi d’Ohm\n\n::: resultat\nLes points sont alignés sur une droite passant par l’origine : $U$ est proportionnelle à $I$, la loi d’Ohm est vérifiée.\n:::\n\n## Question 2 : Coefficient\n\n::: resultat\n$a = \\dfrac{U}{I}$ : c’est la résistance $R$ du conducteur ohmique.\n:::\n\n## Question 3 : Résultat\n\n::: resultat\n$R = (98{,}7 \\pm 1{,}2)\\ \\Omega$.\n:::\n\n## Question 4 : Écart normalisé\n\n::: resultat\n$z = \\dfrac{|98{,}7 - 100|}{1{,}2} \\approx 1{,}1 \\le 2$ : compatible avec la valeur du fabricant.\n:::\n\n## Question 5 : Tolérance\n\n::: resultat\n$a = 5\\ \\Omega$, donc $u = \\dfrac{5}{\\sqrt{3}} \\approx 2{,}9\\ \\Omega$ : la valeur du fabricant est elle-même moins précise que notre mesure.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Oui : droite passant par l’origine.\n2. La résistance $R$.\n3. $R = (98{,}7 \\pm 1{,}2)\\ \\Omega$.\n4. $z \\approx 1{,}1$ : compatible.\n5. $u \\approx 2{,}9\\ \\Omega$.",
+   "titre": "Problème - Vérifier la loi d’Ohm",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn mesure la tension $U$ aux bornes d’un conducteur ohmique pour plusieurs intensités $I$ :\n\n| $I$ (mA) | $10$ | $20$ | $30$ | $40$ | $50$ |\n| --- | --- | --- | --- | --- | --- |\n| $U$ (V) | $0{,}99$ | $1{,}96$ | $2{,}98$ | $3{,}94$ | $4{,}93$ |\n\nUn logiciel de modélisation donne : $U = a\\,I$ avec $a = 98{,}7\\ \\Omega$ et $u(a) = 1{,}2\\ \\Omega$. Le fabricant indique $R = 100\\ \\Omega$.\n\n[IMAGE_1]\n\n1. La loi d’Ohm est-elle vérifiée ? Justifier.\n2. Que représente le coefficient $a$ ?\n3. Écrire le résultat de la mesure de $R$.\n4. Calculer l’écart normalisé avec la valeur du fabricant. Conclure.\n5. Le fabricant garantit $R$ à $\\pm 5\\ \\%$ près. Calculer l’incertitude-type correspondante."
+  },
+  {
+   "id": 6135,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Un laboratoire contrôle une solution d’acide chlorhydrique dont l’étiquette indique $c = 0{,}0600\\ \\mathrm{mol\\cdot L^{-1}}$. On titre $V_0 = 20{,}0\\ \\mathrm{mL}$ de solution (pipette jaugée, $u = 0{,}03\\ \\mathrm{mL}$) par une solution d’hydroxyde de sodium de concentration $c_{\\mathrm{t}} = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ (incertitude relative $1{,}0\\ \\%$). Le volume à l’équivalence vaut $V_{\\mathrm{E}} = 12{,}4\\ \\mathrm{mL}$ ($u = 0{,}05\\ \\mathrm{mL}$).\n\n**Document 2.** À l’équivalence, $c\\,V_0 = c_{\\mathrm{t}}\\,V_{\\mathrm{E}}$. Relation fournie :\n$$\\begin{aligned}\\left(\\frac{u(c)}{c}\\right)^2 = &\\left(\\frac{u(c_{\\mathrm{t}})}{c_{\\mathrm{t}}}\\right)^2 \\\\ &+ \\left(\\frac{u(V_{\\mathrm{E}})}{V_{\\mathrm{E}}}\\right)^2 \\\\ &+ \\left(\\frac{u(V_0)}{V_0}\\right)^2\\end{aligned}$$\n\n1. Calculer la concentration $c$ de la solution.\n2. Calculer son incertitude-type. Quelle source d’incertitude domine ?\n3. Écrire le résultat.\n4. L’indication de l’étiquette est-elle compatible avec la mesure ?\n5. Proposer une explication.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Concentration\n\n::: resultat\n$$c = \\frac{c_{\\mathrm{t}}\\,V_{\\mathrm{E}}}{V_0} = \\frac{0{,}100 \\times 12{,}4}{20{,}0}$$\nsoit $c = 0{,}0620\\ \\mathrm{mol\\cdot L^{-1}}$.\n:::\n\n## Question 2 : Incertitude\n\n::: resultat\n- solution titrante : $0{,}010$ ;\n- burette : $\\dfrac{0{,}05}{12{,}4} \\approx 0{,}004$ ;\n- pipette : $\\dfrac{0{,}03}{20{,}0} = 0{,}0015$.\n\nD’où $\\dfrac{u(c)}{c} \\approx 0{,}011$ et $u(c) \\approx 0{,}0007\\ \\mathrm{mol\\cdot L^{-1}}$. La concentration de la solution titrante domine.\n:::\n\n## Question 3 : Résultat\n\n::: resultat\n$c = (0{,}0620 \\pm 0{,}0007)\\ \\mathrm{mol\\cdot L^{-1}}$.\n:::\n\n## Question 4 : Compatibilité\n\n[IMAGE_1]\n\n::: resultat\n$z = \\dfrac{|0{,}0620 - 0{,}0600|}{0{,}0007} \\approx 2{,}9$, plus grand que $2$ : la mesure n’est pas compatible avec l’étiquette.\n:::\n\n## Question 5 : Explication\n\n::: resultat\nLa solution a pu se concentrer par évaporation du solvant, ou l’étiquette est erronée ; on peut aussi suspecter une erreur systématique (solution titrante mal préparée, équivalence mal repérée). Il faut refaire le titrage, avec une autre solution titrante.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $c = 0{,}0620\\ \\mathrm{mol\\cdot L^{-1}}$.\n2. $u(c) \\approx 0{,}0007\\ \\mathrm{mol\\cdot L^{-1}}$ ; la solution titrante domine.\n3. $c = (0{,}0620 \\pm 0{,}0007)\\ \\mathrm{mol\\cdot L^{-1}}$.\n4. $z \\approx 2{,}9$ : non compatible.\n5. Évaporation, étiquette ou erreur systématique.",
+   "titre": "Type bac - Contrôle qualité d’une solution",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Un laboratoire contrôle une solution d’acide chlorhydrique dont l’étiquette indique $c = 0{,}0600\\ \\mathrm{mol\\cdot L^{-1}}$. On titre $V_0 = 20{,}0\\ \\mathrm{mL}$ de solution (pipette jaugée, $u = 0{,}03\\ \\mathrm{mL}$) par une solution d’hydroxyde de sodium de concentration $c_{\\mathrm{t}} = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ (incertitude relative $1{,}0\\ \\%$). Le volume à l’équivalence vaut $V_{\\mathrm{E}} = 12{,}4\\ \\mathrm{mL}$ ($u = 0{,}05\\ \\mathrm{mL}$).\n\n**Document 2.** À l’équivalence, $c\\,V_0 = c_{\\mathrm{t}}\\,V_{\\mathrm{E}}$. Relation fournie :\n$$\\begin{aligned}\\left(\\frac{u(c)}{c}\\right)^2 = &\\left(\\frac{u(c_{\\mathrm{t}})}{c_{\\mathrm{t}}}\\right)^2 \\\\ &+ \\left(\\frac{u(V_{\\mathrm{E}})}{V_{\\mathrm{E}}}\\right)^2 \\\\ &+ \\left(\\frac{u(V_0)}{V_0}\\right)^2\\end{aligned}$$\n\n1. Calculer la concentration $c$ de la solution.\n2. Calculer son incertitude-type. Quelle source d’incertitude domine ?\n3. Écrire le résultat.\n4. L’indication de l’étiquette est-elle compatible avec la mesure ?\n5. Proposer une explication."
+  },
+  {
+   "id": 6136,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Deux micros sont placés à $d = 1{,}000\\ \\mathrm{m}$ l’un de l’autre ($u = 0{,}005\\ \\mathrm{m}$), alignés avec un haut-parleur qui émet un claquement bref. Un oscilloscope mesure le retard entre les deux signaux : $\\Delta t = 2{,}92\\ \\mathrm{ms}$ ($u = 0{,}02\\ \\mathrm{ms}$).\n\n**Document 2.** Vitesse du son dans l’air à $20\\ ^\\circ\\mathrm{C}$ : $343\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la vitesse du son mesurée.\n2. Calculer son incertitude-type (relation pour un quotient) et écrire le résultat.\n3. Le résultat est-il compatible avec la valeur de référence ?\n4. Quelle source d’incertitude domine ? Comment réduire l’incertitude ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vitesse\n\n::: resultat\n$$v = \\frac{d}{\\Delta t} = \\frac{1{,}000}{2{,}92 \\times 10^{-3}} \\approx 342{,}5\\ \\mathrm{m\\cdot s^{-1}}$$\n:::\n\n## Question 2 : Incertitude\n\n::: resultat\n- $\\dfrac{u(d)}{d} = 0{,}005$ ;\n- $\\dfrac{u(\\Delta t)}{\\Delta t} \\approx 0{,}006\\,8$ ;\n- d’où $\\dfrac{u(v)}{v} \\approx 0{,}008\\,5$ et $u(v) \\approx 3\\ \\mathrm{m\\cdot s^{-1}}$.\n\nRésultat : $v = (342 \\pm 3)\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 3 : Compatibilité\n\n::: resultat\n$z = \\dfrac{|342{,}5 - 343|}{2{,}9} \\approx 0{,}2$ : compatible.\n:::\n\n## Question 4 : Source dominante\n\n::: resultat\nLe retard $\\Delta t$ ($0{,}7\\ \\%$ contre $0{,}5\\ \\%$). On peut éloigner davantage les micros (le retard augmente, son incertitude relative diminue) ou répéter les mesures et en faire la moyenne.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v \\approx 342{,}5\\ \\mathrm{m\\cdot s^{-1}}$.\n2. $v = (342 \\pm 3)\\ \\mathrm{m\\cdot s^{-1}}$.\n3. $z \\approx 0{,}2$ : compatible.\n4. Le retard ; éloigner les micros, répéter.",
+   "titre": "Type bac - La vitesse du son au laboratoire",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Deux micros sont placés à $d = 1{,}000\\ \\mathrm{m}$ l’un de l’autre ($u = 0{,}005\\ \\mathrm{m}$), alignés avec un haut-parleur qui émet un claquement bref. Un oscilloscope mesure le retard entre les deux signaux : $\\Delta t = 2{,}92\\ \\mathrm{ms}$ ($u = 0{,}02\\ \\mathrm{ms}$).\n\n**Document 2.** Vitesse du son dans l’air à $20\\ ^\\circ\\mathrm{C}$ : $343\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la vitesse du son mesurée.\n2. Calculer son incertitude-type (relation pour un quotient) et écrire le résultat.\n3. Le résultat est-il compatible avec la valeur de référence ?\n4. Quelle source d’incertitude domine ? Comment réduire l’incertitude ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1872,
+   "proprietaire": 459,
+   "position": 1,
+   "image": "cours_images/v1_n458_co459_1_c_histogramme.png",
+   "legende": null,
+   "alt_text": "Histogramme de 50 chronométrages d'une chute : 3 mesures entre 0,40 et 0,42 s, 10 entre 0,42 et 0,44 s, 19 entre 0,44 et 0,46 s, 12 entre 0,46 et 0,48 s, 6 entre 0,48 et 0,50 s ; la moyenne, 0,452 s, est marquée",
+   "title_text": "",
+   "width": 368,
+   "height": 192
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1873,
+   "proprietaire": 459,
+   "position": 2,
+   "image": "cours_images/v1_n458_co459_2_c_compat.png",
+   "legende": null,
+   "alt_text": "Sur un axe, la mesure 9,75 entourée de l'intervalle x plus ou moins 2u ; une valeur de référence à 9,81 tombe dans l'intervalle (compatible), une autre à 9,95 tombe en dehors (non compatible)",
+   "title_text": "",
+   "width": 416,
+   "height": 134
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 654,
+   "proprietaire": 397,
+   "position": 1,
+   "image": "synthesis_images/v1_n458_fi397_1_c_compat.png",
+   "legende": null,
+   "alt_text": "Intervalle x plus ou moins 2u autour de la mesure : une référence dedans est compatible, une référence dehors ne l'est pas",
+   "title_text": "",
+   "width": 416,
+   "height": 134
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6729,
+   "proprietaire": 6130,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6130_1_c_histogramme.png",
+   "legende": null,
+   "alt_text": "Histogramme des 50 chronométrages : la classe de 0,44 à 0,46 s est la plus fréquente, avec 19 mesures ; moyenne 0,452 s",
+   "title_text": "",
+   "width": 368,
+   "height": 192
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6728,
+   "proprietaire": 6128,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6128_1_ex4_cor.png",
+   "legende": null,
+   "alt_text": "La mesure de g, 9,75, et l'intervalle de 9,67 à 9,83 ; la référence 9,81 est dans l'intervalle, z égal 1,5",
+   "title_text": "",
+   "width": 390,
+   "height": 114
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6730,
+   "proprietaire": 6131,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6131_1_ex7_cor.png",
+   "legende": null,
+   "alt_text": "Diagramme en barres des incertitudes relatives : 28 pour cent pour la différence de deux piles, 1 pour cent pour la pile de 20 feuilles",
+   "title_text": "",
+   "width": 296,
+   "height": 190
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6733,
+   "proprietaire": 6134,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6134_1_ex10_cor.png",
+   "legende": null,
+   "alt_text": "La mesure de g, 9,79, avec l'intervalle plus ou moins 2u de 9,49 à 10,09 ; la référence 9,81 est dans l'intervalle",
+   "title_text": "",
+   "width": 390,
+   "height": 114
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6731,
+   "proprietaire": 6132,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6132_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Histogramme en cloche des masses volumiques simulées, centré sur 2,705 g/mL, avec un écart-type d'environ 0,029 g/mL",
+   "title_text": "",
+   "width": 442,
+   "height": 258
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6732,
+   "proprietaire": 6133,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6133_1_ex9_ohm.png",
+   "legende": null,
+   "alt_text": "Tension U en volts en fonction de l'intensité I en milliampères : les cinq points de mesure sont alignés sur la droite U égale 98,7 I passant par l'origine",
+   "title_text": "",
+   "width": 394,
+   "height": 265
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6734,
+   "proprietaire": 6135,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6135_1_ex11_cor.png",
+   "legende": null,
+   "alt_text": "La concentration mesurée, 0,0620 mol/L, avec l'intervalle de 0,0606 à 0,0634 mol/L ; la valeur de l'étiquette, 0,0600, est en dehors, z environ 2,9",
+   "title_text": "",
+   "width": 445,
+   "height": 116
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6735,
+   "proprietaire": 6136,
+   "position": 1,
+   "image": "exercice_images/v1_n458_ex6136_1_ex12_dispositif.png",
+   "legende": null,
+   "alt_text": "Un haut-parleur, puis deux micros alignés séparés de d égale 1,000 m, reliés à un oscilloscope",
+   "title_text": "",
+   "width": 328,
+   "height": 192
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1906
+  }
+ ],
+ "exercices_crees": []
+}

@@ -1,0 +1,284 @@
+{
+ "notion": 457,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\457_circuit-rc-et-capteurs-capacitifs",
+ "date": "2026-11-12T11:43:19",
+ "cours": [
+  {
+   "id": 458,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nRelier l’intensité d’un courant électrique au débit de charges ; identifier des situations variées où il y a accumulation de charges ; citer des ordres de grandeur de capacités ; établir et résoudre l’équation différentielle vérifiée par la tension aux bornes d’un condensateur dans un circuit RC série (charge et décharge) ; déterminer le temps caractéristique ; expliquer le principe de fonctionnement de quelques capteurs capacitifs.\n:::\n\n::: prerequis\n- Loi des mailles, loi d’Ohm $u_R = R\\,i$, convention récepteur (classe de première).\n- Équations différentielles $y' = a\\,y + b$ et fonction exponentielle (mathématiques).\n:::\n\nLe flash d’un appareil photo, l’écran tactile d’un téléphone, le défibrillateur d’un hôpital : tous utilisent un **condensateur**, un composant qui stocke des charges électriques puis les restitue. Associé à une résistance, il forme un **circuit RC**, dont le comportement est régi par une équation différentielle semblable à celle du refroidissement d’un objet.\n\n## I. Intensité d’un courant variable\n\n::: definition Intensité\nL’intensité $i$ d’un courant électrique est le débit de charges électriques à travers une section du conducteur :\n$$i = \\frac{\\mathrm{d}q}{\\mathrm{d}t}$$\navec $i$ en ampères (A), $q$ en coulombs (C), $t$ en secondes. Si l’intensité est constante, $q = I\\,\\Delta t$.\n:::\n\n## II. Le condensateur\n\n::: definition Condensateur\nUn **condensateur** est formé de deux conducteurs, les **armatures**, séparés par un isolant. Quand il est chargé, l’armature $A$ porte la charge $q$ et l’armature $B$ la charge $-q$. La charge est proportionnelle à la tension :\n$$q = C\\,u_{AB}$$\noù $C$ est la **capacité** du condensateur, en farads (F).\n:::\n\n[IMAGE_1]\n\n::: remarque\nOrdres de grandeur : du picofarad ($1\\ \\mathrm{pF} = 10^{-12}\\ \\mathrm{F}$) pour un capteur tactile au millifarad pour un condensateur d’alimentation ; les supercondensateurs atteignent plusieurs milliers de farads. Pour un condensateur plan d’armatures de surface $S$ séparées d’une épaisseur $e$ d’isolant : $C = \\dfrac{\\varepsilon\\,S}{e}$ (expression fournie), où $\\varepsilon$ dépend de l’isolant.\n:::\n\n::: propriete Intensité et tension\nEn convention récepteur, $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ et $q = C\\,u$ donnent\n$$i = C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t}$$\nLa tension aux bornes d’un condensateur ne peut pas varier brutalement (sinon l’intensité serait infinie).\n:::\n\n## III. Le circuit RC série\n\n::: methode Établir l’équation de la charge\nUn condensateur initialement déchargé est relié, à $t = 0$, à une source idéale de tension $E$ à travers une résistance $R$. La loi des mailles donne $E = R\\,i + u$, avec $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ :\n$$R\\,C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$$\n:::\n\n::: theoreme Charge et décharge\nOn pose $\\tau = R\\,C$, le **temps caractéristique** du circuit (en secondes).\n- **Charge** sous la tension $E$, avec $u(0) = 0$ :\n$$u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$$\n- **Décharge** dans la résistance, avec $u(0) = E$ : l’équation devient $R\\,C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = 0$ et\n$$u(t) = E\\,\\mathrm{e}^{-t/\\tau}$$\n:::\n\n[IMAGE_2]\n\n::: propriete Lire le temps caractéristique\n- À $t = \\tau$, le condensateur est chargé à $63\\ \\%$ (et déchargé à $63\\ \\%$ pour la décharge).\n- La tangente à l’origine coupe l’asymptote à l’instant $t = \\tau$.\n- Après $5\\,\\tau$, on considère que la charge (ou la décharge) est terminée.\n:::\n\n::: exemple Un circuit d’une seconde\nAvec $R = 10\\ \\mathrm{k\\Omega}$ et $C = 100\\ \\mathrm{\\mu F}$ :\n$$\\tau = R\\,C = 1{,}0 \\times 10^{4} \\times 1{,}0 \\times 10^{-4} = 1{,}0\\ \\mathrm{s}$$\nSous $E = 5{,}0\\ \\mathrm{V}$, la tension atteint $5{,}0 \\times 0{,}63 \\approx 3{,}2\\ \\mathrm{V}$ au bout d’une seconde, et le condensateur est chargé au bout de $5\\ \\mathrm{s}$ environ.\n:::\n\n### Simuler la charge avec Python\n\nLa méthode d’Euler remplace $\\mathrm{d}u$ par $\\dfrac{E - u}{RC}\\,\\Delta t$ à chaque pas.\n\n```python\nE, R, C = 5.0, 1.0e4, 1.0e-4\nu, t, dt = 0.0, 0.0, 0.001\nwhile t < 1.0:\n    u = u + (E - u) / (R * C) * dt\n    t = t + dt\nprint(round(u, 2))\n```\n\n```console\n3.16\n```\n\nOn retrouve $u(\\tau) = 5{,}0 \\times (1 - \\mathrm{e}^{-1}) \\approx 3{,}16\\ \\mathrm{V}$.\n\n## IV. Les capteurs capacitifs\n\n::: propriete Principe\nLa capacité d’un condensateur dépend de sa géométrie (surface $S$, distance $e$ entre les armatures) et de l’isolant ($\\varepsilon$). Un **capteur capacitif** transforme une grandeur physique en variation de capacité, mesurée par exemple grâce au temps caractéristique $\\tau = RC$ :\n- **écran tactile** : le doigt modifie la capacité sous la zone touchée ;\n- **accéléromètre** de téléphone : une armature mobile se rapproche ou s’éloigne de l’autre ;\n- **capteur d’humidité** ou **de niveau** : l’isolant entre les armatures change.\n:::\n\n::: retenir\n- $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ ; condensateur : $q = C\\,u$, $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$.\n- Circuit RC : $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$ ; $\\tau = RC$.\n- Charge : $u = E(1 - \\mathrm{e}^{-t/\\tau})$ ; décharge : $u = E\\,\\mathrm{e}^{-t/\\tau}$ ; $63\\ \\%$ à $\\tau$, terminé vers $5\\tau$.\n- Capteurs capacitifs : une grandeur physique fait varier $C$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 396,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : intensité d’un courant variable, condensateur et capacité, charge et décharge d’un circuit RC série, temps caractéristique, capteurs capacitifs. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Courant et condensateur\n\n1. $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ ; courant constant : $q = I\\,\\Delta t$.\n2. Condensateur : $q = C\\,u$, $C$ en farads (du pF au mF).\n3. Convention récepteur : $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ ; $u$ varie de façon continue.\n\n## II. Circuit RC série\n\n::: formule\n$$RC\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$$\n:::\n\n[IMAGE_1]\n\n- $\\tau = RC$ (en s).\n- Charge : $u = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$.\n- Décharge : $u = E\\,\\mathrm{e}^{-t/\\tau}$.\n- $63\\ \\%$ à $t = \\tau$ ; tangente à l’origine coupe l’asymptote en $\\tau$ ; régime permanent vers $5\\tau$.\n\n## III. Capteurs capacitifs\n\n- Plan : $C = \\dfrac{\\varepsilon S}{e}$ (fournie).\n- Une grandeur (toucher, accélération, humidité, niveau) modifie $S$, $e$ ou $\\varepsilon$, donc $C$ et $\\tau$.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Oublier les préfixes : $\\mathrm{\\mu F} = 10^{-6}\\ \\mathrm{F}$, $\\mathrm{k\\Omega} = 10^{3}\\ \\Omega$.\n2. Confondre $63\\ \\%$ (charge à $\\tau$) et $37\\ \\%$ (valeur restante en décharge à $\\tau$).\n3. Écrire $u = R\\,i$ aux bornes du condensateur.\n4. Croire que la charge est terminée à $t = \\tau$ : il faut environ $5\\tau$.\n5. Oublier que la tension d’un condensateur ne peut pas sauter brutalement.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6113,
+   "question": "<!-- optitab:1 -->\nUn condensateur a une capacité $C = 470\\ \\mathrm{\\mu F}$.\n\n1. Calculer la charge portée par son armature positive quand la tension à ses bornes vaut $12\\ \\mathrm{V}$.\n2. On le charge, initialement déchargé, avec un courant d’intensité constante $I = 0{,}50\\ \\mathrm{mA}$ pendant $10\\ \\mathrm{s}$. Calculer la charge accumulée.\n3. En déduire la tension à ses bornes à la fin de cette charge.\n4. Comment évolue la tension au cours d’une charge à intensité constante ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Charge sous 12 V\n\n::: resultat\n$q = C\\,u = 470 \\times 10^{-6} \\times 12 \\approx 5{,}6 \\times 10^{-3}\\ \\mathrm{C}$.\n:::\n\n## Question 2 : Charge accumulée\n\n::: resultat\nL’intensité est constante :\n$$q = I\\,\\Delta t = 0{,}50 \\times 10^{-3} \\times 10$$\nsoit $q = 5{,}0 \\times 10^{-3}\\ \\mathrm{C}$.\n:::\n\n## Question 3 : Tension\n\n::: resultat\n$u = \\dfrac{q}{C} = \\dfrac{5{,}0 \\times 10^{-3}}{470 \\times 10^{-6}} \\approx 10{,}6\\ \\mathrm{V}$.\n:::\n\n## Question 4 : Évolution\n\n::: resultat\n$u = \\dfrac{I\\,t}{C}$ est proportionnelle au temps : la tension augmente linéairement.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $q \\approx 5{,}6 \\times 10^{-3}\\ \\mathrm{C}$.\n2. $q = 5{,}0 \\times 10^{-3}\\ \\mathrm{C}$.\n3. $u \\approx 10{,}6\\ \\mathrm{V}$.\n4. Elle croît linéairement.",
+   "titre": "Découverte - Charge et tension",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn condensateur a une capacité $C = 470\\ \\mathrm{\\mu F}$.\n\n1. Calculer la charge portée par son armature positive quand la tension à ses bornes vaut $12\\ \\mathrm{V}$.\n2. On le charge, initialement déchargé, avec un courant d’intensité constante $I = 0{,}50\\ \\mathrm{mA}$ pendant $10\\ \\mathrm{s}$. Calculer la charge accumulée.\n3. En déduire la tension à ses bornes à la fin de cette charge.\n4. Comment évolue la tension au cours d’une charge à intensité constante ?"
+  },
+  {
+   "id": 6115,
+   "question": "<!-- optitab:1 -->\nOn considère le circuit ci-dessous : source idéale de tension $E$, résistance $R$ et condensateur de capacité $C$, initialement déchargé. On ferme l’interrupteur à $t = 0$.\n\n[IMAGE_1]\n\n1. Écrire la loi des mailles.\n2. Exprimer l’intensité $i$ en fonction de la tension $u$ aux bornes du condensateur.\n3. En déduire l’équation différentielle vérifiée par $u$.\n4. Vérifier que $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$ avec $\\tau = RC$ est solution et respecte la condition initiale.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Loi des mailles\n\n::: resultat\n$E = u_R + u = R\\,i + u$.\n:::\n\n## Question 2 : Intensité\n\n::: resultat\n$i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ et $q = C\\,u$, donc $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$.\n:::\n\n## Question 3 : Équation différentielle\n\n::: resultat\n$$R\\,C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$$\n:::\n\n## Question 4 : Vérification\n\n::: resultat\n$\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} = \\dfrac{E}{\\tau}\\,\\mathrm{e}^{-t/\\tau}$, donc\n$$R\\,C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} = E\\,\\mathrm{e}^{-t/\\tau}$$\nd’où\n$$\\begin{aligned}RC\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} + u &= E\\,\\mathrm{e}^{-t/\\tau} + E - E\\,\\mathrm{e}^{-t/\\tau} \\\\ &= E\\end{aligned}$$\nEn $t = 0$ : $u(0) = E(1 - 1) = 0$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $E = R\\,i + u$.\n2. $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$.\n3. $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$.\n4. Elle vérifie l’équation et $u(0) = 0$.",
+   "titre": "Découverte - Établir l’équation de la charge",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn considère le circuit ci-dessous : source idéale de tension $E$, résistance $R$ et condensateur de capacité $C$, initialement déchargé. On ferme l’interrupteur à $t = 0$.\n\n[IMAGE_1]\n\n1. Écrire la loi des mailles.\n2. Exprimer l’intensité $i$ en fonction de la tension $u$ aux bornes du condensateur.\n3. En déduire l’équation différentielle vérifiée par $u$.\n4. Vérifier que $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$ avec $\\tau = RC$ est solution et respecte la condition initiale."
+  },
+  {
+   "id": 6114,
+   "question": "<!-- optitab:1 -->\nUn circuit RC série comporte une résistance $R = 2{,}2\\ \\mathrm{k\\Omega}$ et un condensateur $C = 10\\ \\mathrm{\\mu F}$, initialement déchargé. À $t = 0$, on le relie à une source de tension $E = 6{,}0\\ \\mathrm{V}$.\n\n1. Vérifier que le produit $RC$ est homogène à un temps.\n2. Calculer le temps caractéristique $\\tau$.\n3. Calculer la tension aux bornes du condensateur à $t = \\tau$.\n4. Au bout de combien de temps peut-on considérer la charge terminée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Unité\n\n::: resultat\n$R = \\dfrac{u}{i}$ (en $\\mathrm{V\\cdot A^{-1}}$) et $C = \\dfrac{q}{u} = \\dfrac{i\\,t}{u}$ (en $\\mathrm{A\\cdot s\\cdot V^{-1}}$) : le produit $RC$ s’exprime en secondes.\n:::\n\n## Question 2 : Temps caractéristique\n\n::: resultat\n$$\\tau = R\\,C = 2{,}2 \\times 10^{3} \\times 10 \\times 10^{-6}$$\nsoit $\\tau = 2{,}2 \\times 10^{-2}\\ \\mathrm{s} = 22\\ \\mathrm{ms}$.\n:::\n\n## Question 3 : À t = τ\n\n::: resultat\n$u(\\tau) = E\\,(1 - \\mathrm{e}^{-1}) \\approx 6{,}0 \\times 0{,}63 \\approx 3{,}8\\ \\mathrm{V}$.\n:::\n\n## Question 4 : Fin de la charge\n\n::: resultat\nVers $5\\,\\tau = 110\\ \\mathrm{ms}$ : la tension vaut alors plus de $99\\ \\%$ de $E$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $RC$ en $\\mathrm{V\\cdot A^{-1}} \\times \\mathrm{A\\cdot s\\cdot V^{-1}} = \\mathrm{s}$.\n2. $\\tau = 22\\ \\mathrm{ms}$.\n3. $u(\\tau) \\approx 3{,}8\\ \\mathrm{V}$.\n4. Environ $110\\ \\mathrm{ms}$.",
+   "titre": "Découverte - Le temps caractéristique",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn circuit RC série comporte une résistance $R = 2{,}2\\ \\mathrm{k\\Omega}$ et un condensateur $C = 10\\ \\mathrm{\\mu F}$, initialement déchargé. À $t = 0$, on le relie à une source de tension $E = 6{,}0\\ \\mathrm{V}$.\n\n1. Vérifier que le produit $RC$ est homogène à un temps.\n2. Calculer le temps caractéristique $\\tau$.\n3. Calculer la tension aux bornes du condensateur à $t = \\tau$.\n4. Au bout de combien de temps peut-on considérer la charge terminée ?"
+  },
+  {
+   "id": 6116,
+   "question": "<!-- optitab:1 -->\nOn enregistre la tension aux bornes d’un condensateur qui se charge à travers une résistance $R = 1{,}0\\ \\mathrm{k\\Omega}$.\n\n[IMAGE_1]\n\n1. Lire la tension $E$ de la source.\n2. Déterminer le temps caractéristique $\\tau$ par deux méthodes : la tangente à l’origine et la valeur $0{,}63\\,E$.\n3. En déduire la capacité du condensateur.\n4. Au bout de combien de temps la charge est-elle pratiquement terminée ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Tension de la source\n\n::: resultat\nLa tension tend vers $E = 5{,}0\\ \\mathrm{V}$ (asymptote horizontale).\n:::\n\n## Question 2 : Temps caractéristique\n\n[IMAGE_2]\n\n::: resultat\n- La tangente à l’origine coupe l’asymptote $u = 5{,}0\\ \\mathrm{V}$ en $t \\approx 0{,}47\\ \\mathrm{s}$.\n- $0{,}63 \\times 5{,}0 \\approx 3{,}2\\ \\mathrm{V}$ est atteint à $t \\approx 0{,}47\\ \\mathrm{s}$.\n\nDonc $\\tau \\approx 0{,}47\\ \\mathrm{s}$.\n:::\n\n## Question 3 : Capacité\n\n::: resultat\n$$C = \\frac{\\tau}{R} = \\frac{0{,}47}{1{,}0 \\times 10^{3}} = 4{,}7 \\times 10^{-4}\\ \\mathrm{F}$$\nsoit $C = 470\\ \\mathrm{\\mu F}$.\n:::\n\n## Question 4 : Fin de la charge\n\n::: resultat\nVers $5\\,\\tau \\approx 2{,}4\\ \\mathrm{s}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $E = 5{,}0\\ \\mathrm{V}$.\n2. $\\tau \\approx 0{,}47\\ \\mathrm{s}$.\n3. $C \\approx 470\\ \\mathrm{\\mu F}$.\n4. Environ $2{,}4\\ \\mathrm{s}$.",
+   "titre": "Entraînement - Exploiter une courbe de charge",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn enregistre la tension aux bornes d’un condensateur qui se charge à travers une résistance $R = 1{,}0\\ \\mathrm{k\\Omega}$.\n\n[IMAGE_1]\n\n1. Lire la tension $E$ de la source.\n2. Déterminer le temps caractéristique $\\tau$ par deux méthodes : la tangente à l’origine et la valeur $0{,}63\\,E$.\n3. En déduire la capacité du condensateur.\n4. Au bout de combien de temps la charge est-elle pratiquement terminée ?"
+  },
+  {
+   "id": 6117,
+   "question": "<!-- optitab:1 -->\nUn condensateur de capacité $C = 1\\,000\\ \\mathrm{\\mu F}$, chargé sous $9{,}0\\ \\mathrm{V}$, se décharge à partir de $t = 0$ dans une résistance $R = 4{,}7\\ \\mathrm{k\\Omega}$.\n\n1. Établir l’équation différentielle vérifiée par $u$ pendant la décharge.\n2. Vérifier que $u(t) = 9{,}0\\,\\mathrm{e}^{-t/\\tau}$ en est solution et calculer $\\tau$.\n3. Calculer la tension à $t = 10\\ \\mathrm{s}$.\n4. Au bout de combien de temps la tension descend-elle à $1{,}0\\ \\mathrm{V}$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Équation\n\n::: resultat\nSans source, la loi des mailles donne $R\\,i + u = 0$ avec $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ :\n$$R\\,C\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} + u = 0$$\n:::\n\n## Question 2 : Solution\n\n::: resultat\n$$\\frac{\\mathrm{d}u}{\\mathrm{d}t} = -\\frac{9{,}0}{\\tau}\\,\\mathrm{e}^{-t/\\tau} = -\\frac{u}{\\tau}$$\nL’équation est donc vérifiée si $\\tau = RC$, et $u(0) = 9{,}0\\ \\mathrm{V}$.\n\n$\\tau = 4{,}7 \\times 10^{3} \\times 1{,}0 \\times 10^{-3} = 4{,}7\\ \\mathrm{s}$.\n:::\n\n## Question 3 : À 10 s\n\n::: resultat\n$u = 9{,}0\\,\\mathrm{e}^{-10/4{,}7} \\approx 1{,}07\\ \\mathrm{V}$.\n:::\n\n## Question 4 : Seuil de 1,0 V\n\n::: resultat\n$9{,}0\\,\\mathrm{e}^{-t/\\tau} = 1{,}0$ donne $t = \\tau \\ln 9 \\approx 4{,}7 \\times 2{,}20 \\approx 10{,}3\\ \\mathrm{s}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = 0$.\n2. $\\tau = 4{,}7\\ \\mathrm{s}$.\n3. $u \\approx 1{,}07\\ \\mathrm{V}$.\n4. $t \\approx 10{,}3\\ \\mathrm{s}$.",
+   "titre": "Entraînement - La décharge d’un condensateur",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn condensateur de capacité $C = 1\\,000\\ \\mathrm{\\mu F}$, chargé sous $9{,}0\\ \\mathrm{V}$, se décharge à partir de $t = 0$ dans une résistance $R = 4{,}7\\ \\mathrm{k\\Omega}$.\n\n1. Établir l’équation différentielle vérifiée par $u$ pendant la décharge.\n2. Vérifier que $u(t) = 9{,}0\\,\\mathrm{e}^{-t/\\tau}$ en est solution et calculer $\\tau$.\n3. Calculer la tension à $t = 10\\ \\mathrm{s}$.\n4. Au bout de combien de temps la tension descend-elle à $1{,}0\\ \\mathrm{V}$ ?"
+  },
+  {
+   "id": 6119,
+   "question": "<!-- optitab:1 -->\nUn bouton tactile est une électrode qui forme un condensateur avec son environnement. Au repos, $C_0 = 10\\ \\mathrm{pF}$ ; quand un doigt est posé dessus, la capacité augmente de $5{,}0\\ \\mathrm{pF}$. Un microcontrôleur charge l’électrode à travers une résistance $R = 1{,}0\\ \\mathrm{M\\Omega}$ et mesure le temps caractéristique.\n\n1. Calculer $\\tau$ au repos et quand le doigt est posé.\n2. Le microcontrôleur considère que le bouton est touché si $\\tau \\gt 12\\ \\mathrm{\\mu s}$. Justifier ce choix de seuil.\n3. Pourquoi le doigt augmente-t-il la capacité ?\n4. Citer deux autres capteurs capacitifs.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux temps caractéristiques\n\n::: resultat\n- Au repos : $\\tau_0 = 1{,}0 \\times 10^{6} \\times 10 \\times 10^{-12}$, soit $\\tau_0 = 1{,}0 \\times 10^{-5}\\ \\mathrm{s} = 10\\ \\mathrm{\\mu s}$.\n- Avec le doigt : $\\tau = 1{,}0 \\times 10^{6} \\times 15 \\times 10^{-12}$, soit $\\tau = 15\\ \\mathrm{\\mu s}$.\n:::\n\n## Question 2 : Seuil\n\n::: resultat\n$12\\ \\mathrm{\\mu s}$ se situe entre $10$ et $15\\ \\mathrm{\\mu s}$ : il laisse une marge pour les petites variations (humidité, température) sans déclencher de faux contact.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Le doigt\n\n::: resultat\nLe corps humain est conducteur : le doigt se comporte comme une armature supplémentaire proche de l’électrode, ce qui augmente la capacité.\n:::\n\n## Question 4 : Autres capteurs\n\n::: resultat\nL’écran tactile d’un téléphone, l’accéléromètre (armature mobile), le capteur d’humidité ou de niveau.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $10\\ \\mathrm{\\mu s}$ et $15\\ \\mathrm{\\mu s}$.\n2. Seuil entre les deux valeurs, avec une marge.\n3. Le doigt conducteur agit comme une armature.\n4. Écran tactile, accéléromètre, capteur d’humidité.",
+   "titre": "Entraînement - Le bouton tactile",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn bouton tactile est une électrode qui forme un condensateur avec son environnement. Au repos, $C_0 = 10\\ \\mathrm{pF}$ ; quand un doigt est posé dessus, la capacité augmente de $5{,}0\\ \\mathrm{pF}$. Un microcontrôleur charge l’électrode à travers une résistance $R = 1{,}0\\ \\mathrm{M\\Omega}$ et mesure le temps caractéristique.\n\n1. Calculer $\\tau$ au repos et quand le doigt est posé.\n2. Le microcontrôleur considère que le bouton est touché si $\\tau \\gt 12\\ \\mathrm{\\mu s}$. Justifier ce choix de seuil.\n3. Pourquoi le doigt augmente-t-il la capacité ?\n4. Citer deux autres capteurs capacitifs."
+  },
+  {
+   "id": 6118,
+   "question": "<!-- optitab:1 -->\nUn défibrillateur contient un condensateur de capacité $C = 150\\ \\mathrm{\\mu F}$ chargé sous $U_0 = 2\\,000\\ \\mathrm{V}$. Lors du choc, il se décharge à travers le thorax du patient, assimilé à une résistance $R = 50\\ \\Omega$.\n\n1. Calculer la charge stockée.\n2. Calculer le temps caractéristique de la décharge. Combien de temps dure-t-elle environ ?\n3. Calculer l’intensité du courant au tout début de la décharge.\n4. Pourquoi la décharge doit-elle être brève et intense ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Charge\n\n::: resultat\n$q = C\\,U_0 = 150 \\times 10^{-6} \\times 2\\,000 = 0{,}30\\ \\mathrm{C}$.\n:::\n\n## Question 2 : Durée\n\n::: resultat\n$\\tau = R\\,C = 50 \\times 150 \\times 10^{-6} = 7{,}5 \\times 10^{-3}\\ \\mathrm{s}$. La décharge dure environ $5\\,\\tau \\approx 38\\ \\mathrm{ms}$.\n:::\n\n## Question 3 : Intensité initiale\n\n::: resultat\nÀ $t = 0$, $u = U_0$ et $R\\,i = U_0$ (en valeur absolue) : $i_0 = \\dfrac{2\\,000}{50} = 40\\ \\mathrm{A}$.\n:::\n\n## Question 4 : Brève et intense\n\n::: resultat\nIl faut un courant intense pour resynchroniser toutes les cellules du cœur en même temps, mais bref pour ne pas brûler les tissus.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $q = 0{,}30\\ \\mathrm{C}$.\n2. $\\tau = 7{,}5\\ \\mathrm{ms}$ ; environ $38\\ \\mathrm{ms}$.\n3. $i_0 = 40\\ \\mathrm{A}$.\n4. Agir sur tout le cœur sans brûler les tissus.",
+   "titre": "Entraînement - Le défibrillateur",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn défibrillateur contient un condensateur de capacité $C = 150\\ \\mathrm{\\mu F}$ chargé sous $U_0 = 2\\,000\\ \\mathrm{V}$. Lors du choc, il se décharge à travers le thorax du patient, assimilé à une résistance $R = 50\\ \\Omega$.\n\n1. Calculer la charge stockée.\n2. Calculer le temps caractéristique de la décharge. Combien de temps dure-t-elle environ ?\n3. Calculer l’intensité du courant au tout début de la décharge.\n4. Pourquoi la décharge doit-elle être brève et intense ?"
+  },
+  {
+   "id": 6120,
+   "question": "<!-- optitab:1 -->\nOn reprend le condensateur de l’exercice « La décharge d’un condensateur » : $U_0 = 9{,}0\\ \\mathrm{V}$, $R = 4{,}7\\ \\mathrm{k\\Omega}$, $C = 1\\,000\\ \\mathrm{\\mu F}$. On cherche par la méthode d’Euler l’instant où la tension passe sous $1{,}0\\ \\mathrm{V}$.\n\n```python\nU0, R, C = 9.0, 4.7e3, 1.0e-3\nu, t, dt = U0, 0.0, 0.01\nwhile u > 1.0:\n    u = ...\n    t = t + dt\nprint(round(t, 1))\n```\n\n1. À partir de l’équation $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = 0$, exprimer la variation $\\Delta u$ pendant un petit intervalle $\\Delta t$.\n2. Compléter la ligne 4.\n3. Le programme affiche `10.3`. Comparer à la valeur exacte $\\tau \\ln 9$.\n4. Comment modifier le programme pour simuler la **charge** de ce condensateur sous $9{,}0\\ \\mathrm{V}$, à partir de $0\\ \\mathrm{V}$, jusqu’à $8{,}0\\ \\mathrm{V}$ ?\n5. Montrer que la durée de charge jusqu’à $8{,}0\\ \\mathrm{V}$ est la même que la durée de décharge jusqu’à $1{,}0\\ \\mathrm{V}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Variation\n\n::: resultat\n$\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} = -\\dfrac{u}{RC}$, donc $\\Delta u \\approx -\\dfrac{u}{RC}\\,\\Delta t$.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    u = u - u / (R * C) * dt\n```\n:::\n\n## Question 3 : Comparaison\n\n::: resultat\n$\\tau = 4{,}7\\ \\mathrm{s}$ et $\\tau \\ln 9 \\approx 10{,}3\\ \\mathrm{s}$ : la méthode d’Euler donne le même résultat au dixième de seconde près.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Simuler la charge\n\n::: resultat\nPartir de `u = 0.0`, remplacer la condition par `while u < 8.0:` et la ligne 4 par `u = u + (9.0 - u) / (R * C) * dt`.\n:::\n\n## Question 5 : Même durée\n\n::: resultat\nCharge : $9{,}0\\,(1 - \\mathrm{e}^{-t/\\tau}) = 8{,}0$ donne $\\mathrm{e}^{-t/\\tau} = \\dfrac{1}{9}$, soit $t = \\tau \\ln 9$, exactement comme pour la décharge : l’écart à la valeur finale ($1{,}0\\ \\mathrm{V}$ sur $9{,}0$) est le même.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\Delta u \\approx -\\dfrac{u}{RC}\\,\\Delta t$.\n2. `u = u - u / (R * C) * dt`.\n3. $\\tau \\ln 9 \\approx 10{,}3\\ \\mathrm{s}$ : accord.\n4. `u = 0.0`, `while u < 8.0:`, `u = u + (9.0 - u) / (R * C) * dt`.\n5. Dans les deux cas $\\mathrm{e}^{-t/\\tau} = \\dfrac{1}{9}$.",
+   "titre": "Problème - La décharge en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn reprend le condensateur de l’exercice « La décharge d’un condensateur » : $U_0 = 9{,}0\\ \\mathrm{V}$, $R = 4{,}7\\ \\mathrm{k\\Omega}$, $C = 1\\,000\\ \\mathrm{\\mu F}$. On cherche par la méthode d’Euler l’instant où la tension passe sous $1{,}0\\ \\mathrm{V}$.\n\n```python\nU0, R, C = 9.0, 4.7e3, 1.0e-3\nu, t, dt = U0, 0.0, 0.01\nwhile u > 1.0:\n    u = ...\n    t = t + dt\nprint(round(t, 1))\n```\n\n1. À partir de l’équation $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = 0$, exprimer la variation $\\Delta u$ pendant un petit intervalle $\\Delta t$.\n2. Compléter la ligne 4.\n3. Le programme affiche `10.3`. Comparer à la valeur exacte $\\tau \\ln 9$.\n4. Comment modifier le programme pour simuler la **charge** de ce condensateur sous $9{,}0\\ \\mathrm{V}$, à partir de $0\\ \\mathrm{V}$, jusqu’à $8{,}0\\ \\mathrm{V}$ ?\n5. Montrer que la durée de charge jusqu’à $8{,}0\\ \\mathrm{V}$ est la même que la durée de décharge jusqu’à $1{,}0\\ \\mathrm{V}$."
+  },
+  {
+   "id": 6122,
+   "question": "<!-- optitab:1 -->\nUne jauge de niveau est formée de deux tubes métalliques coaxiaux plongés verticalement dans une cuve de fioul, un liquide isolant. Sa capacité varie de façon affine avec la hauteur $h$ de liquide : $C = 50\\ \\mathrm{pF}$ pour $h = 0$ et $C = 250\\ \\mathrm{pF}$ pour $h = 1{,}00\\ \\mathrm{m}$ (cuve pleine).\n\n[IMAGE_1]\n\n1. Pourquoi la capacité augmente-t-elle avec la hauteur de liquide ?\n2. Établir l’expression de $C$ en fonction de $h$.\n3. La jauge est chargée à travers une résistance $R = 1{,}0\\ \\mathrm{M\\Omega}$ ; on mesure $\\tau = 130\\ \\mathrm{\\mu s}$. En déduire $C$, puis $h$.\n4. Quel temps caractéristique mesure-t-on quand la cuve est à moitié pleine ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rôle du liquide\n\n::: resultat\nLe fioul remplace l’air entre les armatures ; il a une valeur de $\\varepsilon$ plus grande que l’air. Plus la hauteur de liquide est grande, plus la partie du condensateur remplie de fioul est grande, et plus la capacité augmente.\n:::\n\n## Question 2 : Expression\n\n::: resultat\n$C = 50 + k\\,h$ avec $k = \\dfrac{250 - 50}{1{,}00} = 200\\ \\mathrm{pF\\cdot m^{-1}}$ : $C = 50 + 200\\,h$ ($C$ en pF, $h$ en m).\n:::\n\n## Question 3 : Mesure\n\n::: resultat\n$$C = \\frac{\\tau}{R} = \\frac{130 \\times 10^{-6}}{1{,}0 \\times 10^{6}} = 1{,}3 \\times 10^{-10}\\ \\mathrm{F}$$\nsoit $C = 130\\ \\mathrm{pF}$, donc $h = \\dfrac{130 - 50}{200} = 0{,}40\\ \\mathrm{m}$.\n:::\n\n## Question 4 : Cuve à moitié pleine\n\n::: resultat\n$C = 50 + 200 \\times 0{,}50 = 150\\ \\mathrm{pF}$, donc $\\tau = R\\,C = 150\\ \\mathrm{\\mu s}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Le liquide a un $\\varepsilon$ plus grand que l’air.\n2. $C = 50 + 200\\,h$.\n3. $C = 130\\ \\mathrm{pF}$ ; $h = 0{,}40\\ \\mathrm{m}$.\n4. $\\tau = 150\\ \\mathrm{\\mu s}$.",
+   "titre": "Problème - La jauge capacitive d’une cuve",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne jauge de niveau est formée de deux tubes métalliques coaxiaux plongés verticalement dans une cuve de fioul, un liquide isolant. Sa capacité varie de façon affine avec la hauteur $h$ de liquide : $C = 50\\ \\mathrm{pF}$ pour $h = 0$ et $C = 250\\ \\mathrm{pF}$ pour $h = 1{,}00\\ \\mathrm{m}$ (cuve pleine).\n\n[IMAGE_1]\n\n1. Pourquoi la capacité augmente-t-elle avec la hauteur de liquide ?\n2. Établir l’expression de $C$ en fonction de $h$.\n3. La jauge est chargée à travers une résistance $R = 1{,}0\\ \\mathrm{M\\Omega}$ ; on mesure $\\tau = 130\\ \\mathrm{\\mu s}$. En déduire $C$, puis $h$.\n4. Quel temps caractéristique mesure-t-on quand la cuve est à moitié pleine ?"
+  },
+  {
+   "id": 6121,
+   "question": "<!-- optitab:1 -->\nUn condensateur de capacité $C$, chargé sous la tension $E$, se décharge dans une résistance $R$ à partir de $t = 0$. On oriente le circuit en convention récepteur pour le condensateur : $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$, avec $u(t) = E\\,\\mathrm{e}^{-t/\\tau}$.\n\n1. Exprimer $i(t)$. Quel est son signe ? Interpréter.\n2. Calculer $i(0)$ pour $E = 12\\ \\mathrm{V}$ et $R = 100\\ \\Omega$.\n3. Montrer que $|i(t)|$ décroît comme $u(t)$, avec le même temps caractéristique.\n4. Lors de la charge, l’intensité est-elle continue en $t = 0$ ? Et la tension ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} = -\\dfrac{E}{\\tau}\\,\\mathrm{e}^{-t/\\tau}$, donc\n$$i(t) = -\\frac{C\\,E}{RC}\\,\\mathrm{e}^{-t/\\tau} = -\\frac{E}{R}\\,\\mathrm{e}^{-t/\\tau}$$\n$i \\lt 0$ : le courant circule dans le sens opposé à celui de la charge, le condensateur se vide.\n:::\n\n## Question 2 : Intensité initiale\n\n::: resultat\n$|i(0)| = \\dfrac{E}{R} = \\dfrac{12}{100} = 0{,}12\\ \\mathrm{A}$.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Décroissance\n\n::: resultat\n$|i(t)| = \\dfrac{E}{R}\\,\\mathrm{e}^{-t/\\tau} = \\dfrac{u(t)}{R}$ : même décroissance exponentielle, même $\\tau$.\n:::\n\n## Question 4 : Continuité\n\n::: resultat\nLa tension du condensateur est continue (elle part de $0$ à la charge). L’intensité, elle, saute de $0$ à $\\dfrac{E}{R}$ à la fermeture de l’interrupteur : elle est discontinue.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $i = -\\dfrac{E}{R}\\,\\mathrm{e}^{-t/\\tau}$, négative : le condensateur se vide.\n2. $0{,}12\\ \\mathrm{A}$.\n3. $|i| = \\dfrac{u}{R}$ : même $\\tau$.\n4. Tension continue, intensité discontinue.",
+   "titre": "Problème - L’intensité pendant la décharge",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn condensateur de capacité $C$, chargé sous la tension $E$, se décharge dans une résistance $R$ à partir de $t = 0$. On oriente le circuit en convention récepteur pour le condensateur : $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$, avec $u(t) = E\\,\\mathrm{e}^{-t/\\tau}$.\n\n1. Exprimer $i(t)$. Quel est son signe ? Interpréter.\n2. Calculer $i(0)$ pour $E = 12\\ \\mathrm{V}$ et $R = 100\\ \\Omega$.\n3. Montrer que $|i(t)|$ décroît comme $u(t)$, avec le même temps caractéristique.\n4. Lors de la charge, l’intensité est-elle continue en $t = 0$ ? Et la tension ?"
+  },
+  {
+   "id": 6123,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Un accéléromètre de téléphone contient une minuscule armature mobile, montée sur des ressorts, placée face à une armature fixe. Quand le téléphone accélère, l’armature mobile se déplace par inertie et la distance $e$ entre les armatures change.\n\n**Document 2.** Au repos, $e = 2{,}0\\ \\mathrm{\\mu m}$ et la surface en regard vaut $S = 0{,}10\\ \\mathrm{mm^2}$. La capacité d’un condensateur plan vaut $C = \\dfrac{\\varepsilon_0\\,S}{e}$ avec $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la capacité au repos.\n2. Lors d’une accélération, la distance diminue de $0{,}10\\ \\mathrm{\\mu m}$. Calculer la nouvelle capacité et sa variation relative.\n3. Pourquoi faut-il une électronique très sensible ?\n4. Un téléphone contient trois accéléromètres de ce type, orientés selon trois directions perpendiculaires. À quoi cela sert-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Capacité au repos\n\n::: resultat\n$S = 0{,}10\\ \\mathrm{mm^2} = 1{,}0 \\times 10^{-7}\\ \\mathrm{m^2}$ :\n$$C_0 = \\frac{8{,}85 \\times 10^{-12} \\times 1{,}0 \\times 10^{-7}}{2{,}0 \\times 10^{-6}}$$\nsoit $C_0 \\approx 4{,}4 \\times 10^{-13}\\ \\mathrm{F} = 0{,}44\\ \\mathrm{pF}$.\n:::\n\n## Question 2 : Pendant l’accélération\n\n::: resultat\n$e = 1{,}9\\ \\mathrm{\\mu m}$ : $C = C_0 \\times \\dfrac{2{,}0}{1{,}9} \\approx 0{,}47\\ \\mathrm{pF}$. Variation relative : $\\dfrac{2{,}0}{1{,}9} - 1 \\approx 5\\ \\%$.\n:::\n\n## Question 3 : Électronique sensible\n\n::: resultat\nLa variation absolue est minuscule (environ $0{,}02\\ \\mathrm{pF}$, soit $2 \\times 10^{-14}\\ \\mathrm{F}$) : il faut la mesurer malgré les perturbations.\n:::\n\n## Question 4 : Trois directions\n\n::: resultat\nMesurer l’accélération dans les trois directions de l’espace : le téléphone détecte son orientation (pesanteur), fait pivoter l’écran, compte les pas.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $C_0 \\approx 0{,}44\\ \\mathrm{pF}$.\n2. $C \\approx 0{,}47\\ \\mathrm{pF}$ ; environ $+5\\ \\%$.\n3. Variation de l’ordre de $10^{-14}\\ \\mathrm{F}$.\n4. Accélération dans toutes les directions, orientation.",
+   "titre": "Type bac - L’accéléromètre d’un téléphone",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Un accéléromètre de téléphone contient une minuscule armature mobile, montée sur des ressorts, placée face à une armature fixe. Quand le téléphone accélère, l’armature mobile se déplace par inertie et la distance $e$ entre les armatures change.\n\n**Document 2.** Au repos, $e = 2{,}0\\ \\mathrm{\\mu m}$ et la surface en regard vaut $S = 0{,}10\\ \\mathrm{mm^2}$. La capacité d’un condensateur plan vaut $C = \\dfrac{\\varepsilon_0\\,S}{e}$ avec $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la capacité au repos.\n2. Lors d’une accélération, la distance diminue de $0{,}10\\ \\mathrm{\\mu m}$. Calculer la nouvelle capacité et sa variation relative.\n3. Pourquoi faut-il une électronique très sensible ?\n4. Un téléphone contient trois accéléromètres de ce type, orientés selon trois directions perpendiculaires. À quoi cela sert-il ?"
+  },
+  {
+   "id": 6124,
+   "question": "<!-- optitab:1 -->\n**Document.** Le flash d’un appareil photo utilise un condensateur de $100\\ \\mathrm{\\mu F}$ chargé sous $300\\ \\mathrm{V}$. Au déclenchement, il se décharge dans la lampe flash, de résistance $2{,}0\\ \\Omega$. Après l’éclair, un circuit le recharge sous $300\\ \\mathrm{V}$ à travers une résistance de $10\\ \\mathrm{k\\Omega}$.\n\n1. Calculer la charge stockée par le condensateur.\n2. Calculer le temps caractéristique de la décharge dans la lampe. Estimer la durée de l’éclair.\n3. Calculer le temps caractéristique de la recharge. Pourquoi faut-il attendre quelques secondes entre deux photos au flash ?\n4. Pourquoi ne pas brancher directement la lampe sur la pile de l’appareil ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Charge\n\n::: resultat\n$q = C\\,U = 100 \\times 10^{-6} \\times 300 = 3{,}0 \\times 10^{-2}\\ \\mathrm{C}$.\n:::\n\n## Question 2 : Éclair\n\n::: resultat\n$\\tau_1 = 2{,}0 \\times 100 \\times 10^{-6} = 2{,}0 \\times 10^{-4}\\ \\mathrm{s}$. L’éclair dure environ $5\\,\\tau_1 = 1{,}0\\ \\mathrm{ms}$.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Recharge\n\n::: resultat\n$\\tau_2 = 1{,}0 \\times 10^{4} \\times 100 \\times 10^{-6} = 1{,}0\\ \\mathrm{s}$ : la recharge dure environ $5\\,\\tau_2 = 5\\ \\mathrm{s}$, il faut attendre avant le flash suivant.\n:::\n\n## Question 4 : Pourquoi un condensateur ?\n\n::: resultat\nLa pile ne peut fournir qu’un courant modeste sous une faible tension. Le condensateur accumule lentement des charges, puis les restitue en un temps très court : il fournit pendant l’éclair une puissance bien plus grande que la pile.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $q = 3{,}0 \\times 10^{-2}\\ \\mathrm{C}$.\n2. $\\tau_1 = 0{,}20\\ \\mathrm{ms}$ ; éclair d’environ $1\\ \\mathrm{ms}$.\n3. $\\tau_2 = 1{,}0\\ \\mathrm{s}$ ; recharge en environ $5\\ \\mathrm{s}$.\n4. Le condensateur restitue l’énergie très vite.",
+   "titre": "Type bac - Le flash d’un appareil photo",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Le flash d’un appareil photo utilise un condensateur de $100\\ \\mathrm{\\mu F}$ chargé sous $300\\ \\mathrm{V}$. Au déclenchement, il se décharge dans la lampe flash, de résistance $2{,}0\\ \\Omega$. Après l’éclair, un circuit le recharge sous $300\\ \\mathrm{V}$ à travers une résistance de $10\\ \\mathrm{k\\Omega}$.\n\n1. Calculer la charge stockée par le condensateur.\n2. Calculer le temps caractéristique de la décharge dans la lampe. Estimer la durée de l’éclair.\n3. Calculer le temps caractéristique de la recharge. Pourquoi faut-il attendre quelques secondes entre deux photos au flash ?\n4. Pourquoi ne pas brancher directement la lampe sur la pile de l’appareil ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1870,
+   "proprietaire": 458,
+   "position": 1,
+   "image": "cours_images/v1_n457_co458_1_c_condensateur.png",
+   "legende": null,
+   "alt_text": "Condensateur : deux armatures séparées par un isolant ; l'armature A porte la charge plus q, l'armature B la charge moins q ; à droite, le symbole du condensateur avec le courant i et la tension u AB",
+   "title_text": "",
+   "width": 270,
+   "height": 170
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1871,
+   "proprietaire": 458,
+   "position": 2,
+   "image": "cours_images/v1_n457_co458_2_c_charge.png",
+   "legende": null,
+   "alt_text": "Tension u aux bornes du condensateur en fonction du temps : en charge, elle monte vers E et vaut 0,63 E à t égal tau, la tangente à l'origine coupant l'asymptote en tau ; en décharge, elle descend de E vers 0 et vaut 0,37 E à t égal tau",
+   "title_text": "",
+   "width": 383,
+   "height": 257
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 653,
+   "proprietaire": 396,
+   "position": 1,
+   "image": "synthesis_images/v1_n457_fi396_1_c_charge.png",
+   "legende": null,
+   "alt_text": "Charge (vers E, 0,63 E à tau) et décharge (vers 0, 0,37 E à tau) d'un condensateur dans un circuit RC",
+   "title_text": "",
+   "width": 383,
+   "height": 257
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6719,
+   "proprietaire": 6115,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6115_1_ex3_circuit.png",
+   "legende": null,
+   "alt_text": "Circuit série : générateur de tension E, interrupteur K, résistance R et condensateur C ; le courant i circule dans la boucle et u est la tension aux bornes du condensateur",
+   "title_text": "",
+   "width": 316,
+   "height": 166
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6720,
+   "proprietaire": 6116,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6116_1_ex4_courbe.png",
+   "legende": null,
+   "alt_text": "Tension aux bornes d'un condensateur en fonction du temps, sur quadrillage : elle croît depuis 0 et tend vers 5,0 V en environ 2,5 s",
+   "title_text": "",
+   "width": 391,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6721,
+   "proprietaire": 6116,
+   "position": 2,
+   "image": "exercice_images/v1_n457_ex6116_2_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Même courbe avec la tangente à l'origine, qui coupe l'asymptote 5,0 V à t égal 0,47 s, et le point à 63 pour cent, environ 3,2 V, atteint au même instant",
+   "title_text": "",
+   "width": 391,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6722,
+   "proprietaire": 6119,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6119_1_ex7_cor.png",
+   "legende": null,
+   "alt_text": "Charge de l'électrode au repos (tau égal 10 microsecondes) et avec le doigt (tau égal 15 microsecondes) ; le seuil de 12 microsecondes se situe entre les deux",
+   "title_text": "",
+   "width": 412,
+   "height": 257
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6723,
+   "proprietaire": 6120,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6120_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Décharge du condensateur de 9,0 V : la tension passe sous 1,0 V à t égal 10,3 s",
+   "title_text": "",
+   "width": 382,
+   "height": 265
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6725,
+   "proprietaire": 6122,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6122_1_ex10_jauge.png",
+   "legende": null,
+   "alt_text": "Cuve contenant du fioul sur une hauteur h ; la jauge, formée de tubes coaxiaux verticaux, plonge dans le liquide",
+   "title_text": "",
+   "width": 204,
+   "height": 204
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6724,
+   "proprietaire": 6121,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6121_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Intensité pendant la décharge : négative, elle part de moins 0,12 A et tend vers 0 en environ 5 tau",
+   "title_text": "",
+   "width": 390,
+   "height": 264
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6726,
+   "proprietaire": 6123,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6123_1_ex11_accelero.png",
+   "legende": null,
+   "alt_text": "Accéléromètre : une armature mobile tenue par deux ressorts fait face à une armature fixe, à la distance e",
+   "title_text": "",
+   "width": 214,
+   "height": 115
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6727,
+   "proprietaire": 6124,
+   "position": 1,
+   "image": "exercice_images/v1_n457_ex6124_1_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Recharge du condensateur du flash : la tension monte de 0 à 300 V avec un temps caractéristique de 1,0 s ; elle est pratiquement atteinte à 5 s",
+   "title_text": "",
+   "width": 398,
+   "height": 265
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1904
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1905
+  }
+ ],
+ "exercices_crees": []
+}

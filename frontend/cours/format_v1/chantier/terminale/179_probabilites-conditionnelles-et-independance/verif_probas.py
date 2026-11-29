@@ -341,6 +341,27 @@ egal("n1 Q7 0,4^4", D("0,4") ** 4, D("0,0256"))
 egal("n1 Q7 P(X>=1)", 1 - D("0,4") ** 4, D("0,9744"))
 egal("n1 Q7 C(4,2)", Fr(comb(4, 2)), Fr(6))
 
+# ---------------------------------------------------------------- reprise 26/11 : cours V et erreurs fréquentes
+egal("cours V : point fixe 4/7", Fr(4, 10) / (1 - Fr(3, 10)), Fr(4, 7))
+egal("cours V : 0,7p + 0,4(1 - p) = 0,3p + 0,4", Fr(7, 10) * Fr(1, 3) + Fr(4, 10) * Fr(2, 3), Fr(3, 10) * Fr(1, 3) + Fr(4, 10))
+proche("cours V : 4/7 ≈ 0,571", Fr(4, 7), Fr(571, 1000), Fr(1, 2000))
+egal("cours V tableau : P(I)", Fr(200, 500), Fr(2, 5))
+egal("cours V tableau : P(S)", Fr(300, 500), Fr(3, 5))
+egal("cours V tableau : P(I ∩ S) = P(I) P(S)", Fr(120, 500), Fr(2, 5) * Fr(3, 5))
+egal("cours V tableau : P_I(S)", Fr(120, 200), Fr(3, 5))
+egal("cours V VF3", Fr(5, 10) * Fr(4, 10), Fr(2, 10))
+egal("cours V VF4", 1 - Fr(1, 2) ** 5, Fr(31, 32))
+egal("EF 1283 Q6", Fr(6, 10) + Fr(5, 10) - Fr(6, 10) * Fr(5, 10), Fr(8, 10))
+egal("EF 1283 Q7", Fr(6, 10) * Fr(1, 100) + Fr(4, 10) * Fr(3, 100), Fr(18, 1000))
+egal("EF 1283 Q9", (Fr(4, 10) * Fr(3, 100)) / Fr(18, 1000), Fr(2, 3))
+egal("EF 1280 Q5", Fr(3, 51), Fr(1, 17))
+egal("EF 1273 Q5", Fr(3, 12), Fr(1, 4))
+egal("EF 1281 Q2", Fr(3, 5) ** 2, Fr(9, 25))
+egal("EF 1282 Q4", 1 - Fr(5, 8) * Fr(4, 7) * Fr(3, 6), Fr(23, 28))
+egal("EF 1277 Q1", Fr(5, 8) * Fr(4, 7) * Fr(3, 6), Fr(5, 28))
+egal("EF 1277 Q4", Fr(3, 7) * Fr(2, 6), Fr(1, 7))
+egal("EF 1279 Q5", 1 - Fr(6, 10) * Fr(5, 9) * Fr(4, 8), Fr(5, 6))
+
 if erreurs:
     print("ÉCARTS :")
     for e in erreurs:

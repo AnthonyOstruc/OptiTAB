@@ -79,3 +79,9 @@ Relecture : cours mobile intégral, fiche et exercices 3, 9, 19, 21, énoncés e
 Outil : copie locale des audits communs, détection MathJax élargie et attente de fermeture Chrome bornée à deux secondes pour le défaut de nettoyage Windows déjà établi. Les audits ne sont pas allégés. Aucun outil commun ou fichier frontend/src modifié.
 
 Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées conservées, aucun accès ou import en base. Travail limité à la classe de 5e ; programme rentrée 2026 vérifié par la coordination.
+
+## Reprise des schémas — 17/11 12 h 31
+1 schéma au cours (partie I) : trois ressorts, 12, 15 et 18 cm pour 0, 1 et 2 kg ; les exercices avaient déjà leurs graphiques (vérifiés un par un) ; verif_272 mis à jour (5 images)
+
+## Passe finale — 18/11 08 h 15
+268 calculs et lectures graphiques refaits, aucun faux ; 7 erreurs fréquentes ajoutées (2940, 2938, 2949, 2944, 2945, 2952 ×2), 4 rangées sous leur question ; 218 espaces insécables posés ; verif mis à jour ; schémas vérifiés (zooms), aucun à refaire

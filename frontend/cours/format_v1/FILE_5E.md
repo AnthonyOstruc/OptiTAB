@@ -94,3 +94,27 @@ Modèles : les notions de 4e finies (`chantier/4e/`), même structure, au niveau
 - 14 h 49 : 275, 276 IMPORTÉS → 15/20 (… 16 avec 274) ; 280 lancé. Défaut signalé par 275 : quadrillage non aligné (style `grille` sans step=1) → corrigé et republié en 4e 288 et 3e 246 (14 h 59).
 - 15 h 13 : 277, 278, 279 IMPORTÉS → 19/20 ; reste 280 en cours.
 - **FIN 5e — 2026-11-04, 15 h 18 : 20/20 notions, 200 exercices (10 par chapitre), tous v1, 0 mention du brevet (vérifié en base). 220 doublons supprimés (sauvegardes retirer_exercices_*.json).** Suite : 6e sur GO.
+
+## Reprise des schémas (consigne du 17/11 : 6e → Tle, question par question)
+- 17/11 10 h 39 : **261 Opérations et priorités — reprise des schémas en ligne** (5e 1/20). Suivant : 262.
+- 17/11 10 h 42 : **262 Multiples, diviseurs et partages — reprise des schémas en ligne** (5e 2/20). Suivant : 263.
+- 17/11 10 h 44 : **263 Découvrir les nombres relatifs — reprise des schémas en ligne** (5e 3/20). Suivant : 264.
+- 17/11 10 h 50 : **264 Additionner et soustraire des relatifs — reprise des schémas en ligne** (5e 4/20). Suivant : 265.
+- 17/11 10 h 54 : **265 Fractions, quotients et comparaisons — reprise des schémas en ligne** (5e 5/20). Suivant : 266.
+- 17/11 10 h 57 : **266 Additionner et soustraire des fractions — reprise des schémas en ligne** (5e 6/20). Suivant : 267.
+- 17/11 11 h 00 : **267 Carrés et cubes — reprise des schémas en ligne** (5e 7/20). Suivant : 268.
+- 17/11 12 h 14 : **268 Lettres, formules et motifs — reprise des schémas en ligne** (5e 8/20). Suivant : 269.
+- 17/11 12 h 19 : **269 Développer, réduire et démontrer — reprise des schémas en ligne** (5e 9/20). Suivant : 270.
+- 17/11 12 h 23 : **270 Inconnues et équations simples — reprise des schémas en ligne** (5e 10/20). Suivant : 271.
+- 17/11 12 h 27 : **271 Proportionnalité et pourcentages — reprise des schémas en ligne** (5e 11/20). Suivant : 272.
+- 17/11 12 h 31 : **272 Repérage et grandeurs en fonction d'une autre — reprise des schémas en ligne** (5e 12/20). Suivant : 273.
+- 17/11 12 h 33 : **273 Angles et droites parallèles — reprise des schémas en ligne** (5e 13/20). Suivant : 274.
+- 17/11 12 h 35 : **274 Construire et comprendre les triangles — reprise des schémas en ligne** (5e 14/20). Suivant : 275.
+- 17/11 12 h 36 : **275 Symétries et demi-tour — reprise des schémas en ligne** (5e 15/20). Suivant : 276.
+- 17/11 12 h 36 : **276 Parallélogrammes et aires — reprise des schémas en ligne** (5e 16/20). Suivant : 277.
+- 17/11 12 h 38 : **277 Solides, disques et volumes — reprise des schémas en ligne** (5e 17/20). Suivant : 278.
+- 17/11 12 h 41 : **278 Organiser et interpréter des données — reprise des schémas en ligne** (5e 18/20). Suivant : 279.
+- 17/11 12 h 43 : **279 Hasard et probabilités — reprise des schémas en ligne** (5e 19/20). Suivant : 280.
+- 17/11 12 h 43 : **280 Penser et programmer par blocs — reprise des schémas en ligne** (5e 20/20). Suivant : 4e.
+
+**REPRISE DES SCHÉMAS DE LA 5e TERMINÉE (17/11 12 h 43)** : 20/20 chapitres vérifiés question par question ; schémas ajoutés et mis en ligne dans 261 à 272, 276 et 278 ; 273, 274, 275, 277, 279 et 280 étaient déjà complets.

@@ -1,0 +1,111 @@
+Titre: Techniques fondamentales de calcul différentiel et intégral
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : étude de fonctions, dérivation, fonctions usuelles, primitives, équations différentielles linéaires. Programme de MPSI / MP2I.
+:::
+
+## I. Fonctions : généralités
+
+1. **Ensemble de définition** : dénominateur non nul, racine carrée d’un réel positif ou nul, logarithme d’un réel strictement positif.
+2. **Transformations** : $x \mapsto f(x) + b$, translation de vecteur $(0, b)$ ; $x \mapsto f(x + a)$, translation de vecteur $(-a, 0)$ ; $x \mapsto f(\lambda x)$, abscisses divisées par $\lambda$ ; $x \mapsto f(-x)$, symétrie d’axe $(Oy)$ ; $x \mapsto -f(x)$, symétrie d’axe $(Ox)$.
+3. **Symétries** : paire $\iff$ courbe symétrique par rapport à $(Oy)$ ; impaire $\iff$ symétrique par rapport à $O$ ; $T$-périodique $\iff$ invariante par la translation de vecteur $(T, 0)$. Paire (ou impaire) et $T$-périodique : étude sur $\left[0\,;\frac{T}{2}\right]$.
+4. $f$ **bornée** $\iff$ il existe $K \ge 0$ tel que $|f(x)| \le K$ pour tout $x$ ; le majorant $K$ ne dépend pas de $x$.
+
+## II. Dérivation
+
+::: formule Opérations
+$$(uv)' = u'v + uv'$$
+$$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$$
+$$(g \circ u)' = u' \times (g' \circ u)$$
+:::
+
+1. Sur un **intervalle** : $f' = 0 \iff f$ constante ; $f' \ge 0 \iff f$ croissante ; $f' \gt 0$ sauf en un nombre fini de points $\implies f$ strictement croissante.
+2. **Extremum local** en un point intérieur où $f$ est dérivable $\implies f'(a) = 0$ (réciproque fausse : $x^3$ en $0$).
+3. **Inégalité** $f \le g$ : étudier $h = g - f$ et montrer que son minimum est positif ou nul.
+4. **Réciproque** : courbes symétriques par rapport à $y = x$ ; si $f'$ ne s’annule pas,
+$$\left(f^{-1}\right)'(y) = \frac{1}{f'\big(f^{-1}(y)\big)}$$
+Tangente horizontale pour $f$ $\longleftrightarrow$ tangente verticale pour $f^{-1}$.
+5. $f$ est **de classe $\mathcal{C}^1$** si $f'$ existe et est continue ; $f^{(n)}$ : dérivée $n$-ième. **Dérivée partielle** $\frac{\partial f}{\partial x}$ : on dérive en $x$, l’autre variable étant fixée.
+
+## III. Fonctions usuelles
+
+| $f(x)$ | $f'(x)$ |
+|---|---|
+| $x^\alpha = \mathrm{e}^{\alpha\ln x}$ | $\alpha\,x^{\alpha - 1}$ |
+| $a^x = \mathrm{e}^{x\ln a}$ | $(\ln a)\,a^x$ |
+| $\ln|x|$ | $\dfrac{1}{x}$ |
+| $\operatorname{Arcsin} x$ | $\dfrac{1}{\sqrt{1 - x^2}}$ |
+| $\operatorname{Arccos} x$ | $-\dfrac{1}{\sqrt{1 - x^2}}$ |
+| $\operatorname{Arctan} x$ | $\dfrac{1}{1 + x^2}$ |
+| $\operatorname{ch} x$, $\operatorname{sh} x$ | $\operatorname{sh} x$, $\operatorname{ch} x$ |
+| $\operatorname{th} x$ | $1 - \operatorname{th}^2 x$ |
+
+1. $\log_{10} x = \frac{\ln x}{\ln 10}$, $\log_2 x = \frac{\ln x}{\ln 2}$ ; un entier $N \ge 1$ a $\lfloor \log_{10} N \rfloor + 1$ chiffres.
+2. $x^x = \mathrm{e}^{x\ln x}$ : un exposant variable se traite toujours avec l’exponentielle.
+
+::: formule Croissances comparées ($\alpha, \beta \gt 0$)
+$$\lim_{x \to +\infty} \frac{(\ln x)^\beta}{x^\alpha} = 0$$
+$$\lim_{x \to +\infty} \frac{x^\alpha}{\mathrm{e}^{\beta x}} = 0$$
+$$\lim_{x \to 0^+} x^\alpha\,|\ln x|^\beta = 0$$
+:::
+
+3. $\mathrm{e}^x \ge 1 + x$ pour tout réel $x$ ; $\ln(1 + x) \le x$ pour $x \gt -1$ ; égalité seulement en $0$.
+
+[IMAGE_1]
+
+4. $\operatorname{Arcsin} : [-1\,;1] \to \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$ ; $\operatorname{Arccos} : [-1\,;1] \to [0\,;\pi]$ ; $\operatorname{Arctan} : \mathbb{R} \to \left]-\frac{\pi}{2}\,;\frac{\pi}{2}\right[$.
+5. $\operatorname{Arcsin} x + \operatorname{Arccos} x = \frac{\pi}{2}$ ; $\cos(\operatorname{Arcsin} x) = \sqrt{1 - x^2}$ et $\sin(\operatorname{Arccos} x) = \sqrt{1 - x^2}$.
+6. $\operatorname{Arcsin}(\sin t) = t$ **seulement** si $t \in \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$.
+
+[IMAGE_2]
+
+7. $\operatorname{ch} x = \frac{\mathrm{e}^x + \mathrm{e}^{-x}}{2}$, $\operatorname{sh} x = \frac{\mathrm{e}^x - \mathrm{e}^{-x}}{2}$, $\operatorname{th} = \frac{\operatorname{sh}}{\operatorname{ch}}$ ; seule formule exigible : $\operatorname{ch}^2 x - \operatorname{sh}^2 x = 1$.
+
+[IMAGE_3]
+
+8. **Fonctions complexes** : $f' = (\operatorname{Re} f)' + \mathrm{i}\,(\operatorname{Im} f)'$ ; $\left(\mathrm{e}^{\varphi}\right)' = \varphi'\,\mathrm{e}^{\varphi}$ ; $\left(\mathrm{e}^{\lambda x}\right)' = \lambda\,\mathrm{e}^{\lambda x}$ pour $\lambda \in \mathbb{C}$.
+
+## IV. Primitives et intégrales
+
+1. Sur un **intervalle**, deux primitives diffèrent d’une constante ; $\int_a^b f(t)\,\mathrm{d}t = F(b) - F(a)$.
+2. **Composées** : $u'u^\alpha \to \frac{u^{\alpha + 1}}{\alpha + 1}$ ; $\frac{u'}{u} \to \ln|u|$ ; $u'\mathrm{e}^u \to \mathrm{e}^u$ ; $\frac{u'}{1 + u^2} \to \operatorname{Arctan} u$ ; $\frac{u'}{\sqrt{1 - u^2}} \to \operatorname{Arcsin} u$.
+3. $\mathrm{e}^{ax}\cos(bx) = \operatorname{Re}\left(\mathrm{e}^{(a + \mathrm{i}b)x}\right)$, dont une primitive est $\operatorname{Re}\dfrac{\mathrm{e}^{(a + \mathrm{i}b)x}}{a + \mathrm{i}b}$.
+4. $\frac{1}{ax^2 + bx + c}$ : si $\Delta \gt 0$, décomposer en $\frac{\alpha}{x - x_1} + \frac{\beta}{x - x_2}$ ; si $\Delta \lt 0$, forme canonique, puis $\displaystyle\int \frac{\mathrm{d}x}{x^2 + k^2} = \frac{1}{k}\operatorname{Arctan}\frac{x}{k}$.
+
+::: formule Intégration par parties, changement de variable
+$$\int_a^b u'v = \big[uv\big]_a^b - \int_a^b uv'$$
+$$\int_\alpha^\beta f\big(\varphi(t)\big)\varphi'(t)\,\mathrm{d}t = \int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,\mathrm{d}x$$
+:::
+
+5. Changement de variable : on change la fonction, $\mathrm{d}x = \varphi'(t)\,\mathrm{d}t$ **et les bornes**.
+
+## V. Équations différentielles linéaires
+
+1. **Premier ordre** $y' + a(x)\,y = b(x)$ : solutions $y = y_p + C\,\mathrm{e}^{-A(x)}$, où $A$ est une primitive de $a$.
+2. **Variation de la constante** : $y = C(x)\,\mathrm{e}^{-A(x)}$ donne $C'(x) = b(x)\,\mathrm{e}^{A(x)}$.
+3. **Cauchy** : une unique solution telle que $y(x_0) = y_0$ (premier ordre) ; telle que $y(x_0) = y_0$ et $y'(x_0) = y_1$ (second ordre).
+4. **Second ordre** $y'' + a\,y' + b\,y = f$, avec $a$, $b$ réels, et l’équation caractéristique $r^2 + ar + b = 0$ :
+
+| $\Delta$ | Solutions réelles de l’homogène |
+|---|---|
+| $\Delta \gt 0$ | $\lambda\,\mathrm{e}^{r_1 x} + \mu\,\mathrm{e}^{r_2 x}$ |
+| $\Delta = 0$ | $(\lambda + \mu x)\,\mathrm{e}^{r_0 x}$ |
+| $\Delta \lt 0$ | $\mathrm{e}^{\alpha x}\big(\lambda\cos\omega x + \mu\sin\omega x\big)$ |
+
+5. **Solution particulière** : $f$ polynomiale $\to$ polynôme ; $A\,\mathrm{e}^{\lambda x} \to \mu\,\mathrm{e}^{\lambda x}$, multiplié par $x$ si $\lambda$ est racine simple, par $x^2$ si elle est double ; $B\cos(\omega x) \to$ partie réelle de la solution pour $B\,\mathrm{e}^{\mathrm{i}\omega x}$. **Superposition** pour une somme de seconds membres.
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Oublier l’hypothèse « intervalle » : $x \mapsto \frac{1}{x}$ n’est pas décroissante sur $\mathbb{R}^*$.
+2. Croire que $x \mapsto f(x + 2)$ décale la courbe vers la droite : c’est vers la gauche.
+3. Oublier le facteur $u'$ dans la dérivée d’une composée ; dériver $x^x$ comme $x^\alpha$.
+4. Écrire $\operatorname{Arcsin}(\sin t) = t$ sans vérifier que $t \in \left[-\frac{\pi}{2}\,;\frac{\pi}{2}\right]$.
+5. Oublier de changer les bornes dans un changement de variable.
+6. Utiliser la condition initiale avant d’avoir écrit la solution générale ; oublier la résonance ($\lambda$ racine de l’équation caractéristique).
+:::
+
+::: remarque Réflexe
+Avant de primitiver, je cherche une forme $u'\,g(u)$. Avant de résoudre une équation différentielle, je résous l’homogène, puis je cherche une solution particulière, et j’utilise les conditions initiales en dernier.
+:::

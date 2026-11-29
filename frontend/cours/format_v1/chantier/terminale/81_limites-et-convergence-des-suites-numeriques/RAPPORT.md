@@ -88,3 +88,26 @@ Le titre du cours et celui de la fiche étaient déjà conformes à l'intitulé 
 - Captures téléphone regardées après retouche : la fiche (qⁿ) et les étapes du DS 1171 (partie C, avec l'escalier).
 
 **Remarque.** `controle_apercu.mjs` est resté bloqué à la fermeture de Chrome alors que toutes les vues étaient écrites. J'ai arrêté uniquement mon processus et supprimé mon seul verrou (`chrome_0.lock`).
+
+## Reprise des schémas — 17/11 17 h 16
+1 schéma au cours (partie III) : nuage des termes v_n qui descendent vers la limite 3
+
+## Audit des types du bac — 25/11 (reprise complète)
+Consigne du propriétaire : exercices complets niveau Terminale, tous les types du bac, figures là où elles sont utiles (énoncé et corrigé).
+
+**Nouveaux exercices (4)** — le chapitre passe de 10 à 14 exercices (2 Découverte, 6 Entraînement, 3 Problème, 3 Type bac) :
+- Problème « Abonnés d’une plateforme » : modélisation, suite arithmético-géométrique, suite auxiliaire, limite, algorithme de seuil en Python (rang 19, année 2045). 2 figures au corrigé.
+- Problème « Limites infinies par comparaison et inégalité de Bernoulli » : récurrence, 1,02ⁿ (rang suffisant 50, plus petit rang 36), √n + cos n, suite wₙ₊₁ = wₙ + 1/wₙ. 2 figures au corrigé.
+- Type bac « Suite définie par une fonction » : f(x) = 5 − 4/(x + 1), construction graphique (figure dans l’énoncé), récurrence 1 ≤ uₙ ≤ uₙ₊₁ ≤ 5, limite 2 + √5, algorithme (rang(0.001) = 5, rang(0.0001) = 7).
+- Type bac « Vrai ou faux » : 5 affirmations (3 fausses, 2 vraies), dont une lecture graphique (figure dans l’énoncé) ; 3 figures au corrigé.
+
+**Exercices repris.**
+- 1171 : « DS » devient « Type bac », questions numérotées 1 à 9 par partie ; question 9 ajoutée (construction graphique, figure dans l’énoncé).
+- 1170 : question 1 ajoutée (construction graphique et conjecture, figure dans l’énoncé), l’escalier passe dans son corrigé.
+- 43 « Erreur fréquente » ajoutées (une par question), 5 encadrés sans titre harmonisés, « À retenir » final ajouté à 1164 et 1169.
+- Formules trop larges pour le téléphone coupées (4), valeur du tableau corrigée (0,000 016 au rang 7).
+
+**Cours et fiche.** Cours : parties VII (suites uₙ₊₁ = a uₙ + b et suite auxiliaire, avec figure) et VIII (réussir un vrai/faux, compléter un algorithme de seuil) ; 15 585 caractères. Fiche : suite auxiliaire et réflexes du bac.
+
+**Contrôles.** `verif_81.py` (3 680 contrôles, dont toutes les valeurs des nouveaux exercices et l’exécution des programmes) : TOUT EST JUSTE. `controle_pedagogie.py` conforme. MathJax : 0 erreur. Aperçu téléphone et ordinateur : 0 débordement, 0 erreur ; captures relues (exercices 9 à 14).
+Énoncés sans figure (choix du propriétaire, figure seulement là où elle est utile) : 1162, 1163, 1167, 1164, 1165, 1166, 1169, 1168 (calculs de limites, récurrences), abonnés et Bernoulli.

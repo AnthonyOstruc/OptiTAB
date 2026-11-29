@@ -24,6 +24,13 @@ function ressourcesLocales() {
   }
 }
 
+// Dossiers de travail rangés dans frontend/ mais qui ne font pas partie du site :
+// chantiers des chapitres (plus de 100 000 fichiers), build, ressources générées.
+// Les surveiller ou les analyser rendait le premier lancement de « npm run dev »
+// très lent (environ 4 minutes avant l'affichage de la première page).
+const racine = __dirname.replace(/\\/g, '/')
+const horsDuSite = ['cours', 'dist', '.ressources-local'].map(d => `${racine}/${d}/**`)
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   plugins: [
@@ -45,8 +52,8 @@ export default defineConfig(({ mode }) => ({
     port: 3000,
     open: true,
     historyApiFallback: true,
-    // Pages générées des ressources gratuites : servies telles quelles, pas surveillées.
-    watch: { ignored: ['**/.ressources-local/**'] },
+    // Pages générées des ressources gratuites (servies telles quelles), chantiers et build : pas surveillés.
+    watch: { ignored: horsDuSite },
     proxy: {
       '/api': {
         // Par défaut en dev, on cible le backend local.
@@ -73,15 +80,16 @@ export default defineConfig(({ mode }) => ({
           vendor: ['vue', 'vue-router', 'pinia'],
 
           // UI libraries
-          ui: ['@heroicons/vue', 'axios', 'lodash-es'],
+          ui: ['@heroicons/vue', 'axios'],
 
           // Math libraries (split for better caching)
           math: ['mathjax'],
-          mathlive: ['mathlive'],
+          // mathlive (calculatrice) et html2canvas (outils d'administration) ne sont
+          // plus regroupés ici : ils se chargent avec la page qui s'en sert, au lieu
+          // d'être préchargés sur toutes les pages.
 
           // Heavy libraries
           calculator: ['plotly.js-dist-min'],
-          pdf: ['jspdf', 'html2canvas'],
 
           // Utility libraries
           marked: ['marked']
@@ -91,6 +99,11 @@ export default defineConfig(({ mode }) => ({
   },
   preview: {
     historyApiFallback: true
+  },
+  // Recherche des dépendances à préparer : uniquement depuis la page du site,
+  // pas depuis les centaines de pages HTML des chantiers rangées dans cours/.
+  optimizeDeps: {
+    entries: ['index.html']
   },
   // Supprime console.* et debugger uniquement en production
   esbuild: mode === 'production' ? { drop: ['console', 'debugger'] } : undefined,

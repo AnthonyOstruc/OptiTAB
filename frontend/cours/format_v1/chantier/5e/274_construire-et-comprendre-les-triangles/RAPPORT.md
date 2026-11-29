@@ -53,3 +53,9 @@ Progression 3 Découverte / 3 Entraînement / 3 Problème / 1 Synthèse. Tous le
 ## Historique : révision du 30 octobre 2026
 
 21 blocs et leurs identifiants conservés, 105 questions corrigées. 7 exercices remplacés pour diversifier les méthodes. Titres et difficultés : 1 découverte, 18 entraînements, 2 problèmes. Audit exact (229 assertions), 22 figures, 65 vues mobiles et 65 vues ordinateur sans anomalie. Sauvegarde dans `sauvegardes/revision_2026-10-30/`. Le détail complet de cette révision est dans `sauvegardes/avant_refonte_20261104/RAPPORT.md`.
+
+## Reprise des schémas — 17/11 12 h 35
+Vérifié question par question : 13 figures au cours (chaque partie) et une figure à chaque étape clé des corrigés ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 08 h 22
+281 contrôles refaits (longueurs et angles des constructions recalculés), aucun faux ; équation fausse « 12 × BN = 18 » (2994) réécrite en mots ; tournure corrigée (2984) ; 2 erreurs fréquentes ajoutées (2978, 2998), 4 rangées ; schémas : médiatrice de [RT] prolongée jusqu'au centre O (2987), nom H décollé du pointillé (2982) ; verif mis à jour

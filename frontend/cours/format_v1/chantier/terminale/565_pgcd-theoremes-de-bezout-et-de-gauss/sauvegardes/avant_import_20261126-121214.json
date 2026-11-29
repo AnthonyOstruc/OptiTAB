@@ -1,0 +1,187 @@
+{
+ "notion": 565,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale\\565_pgcd-theoremes-de-bezout-et-de-gauss",
+ "date": "2026-11-26T12:12:14",
+ "cours": [
+  {
+   "id": 567,
+   "contenu": "<!-- optitab:1 -->\n\nEn préparation."
+  }
+ ],
+ "fiches": [
+  {
+   "id": 505,
+   "summary": "<!-- optitab:1 -->\n\nEn préparation."
+  }
+ ],
+ "exercices": [
+  {
+   "id": 1144,
+   "question": "<!-- optitab:1 -->\nOn considère les entiers $a = 84$ et $b = 60$.\n\n1. Calculer $\\mathrm{PGCD}(84, 60)$ par l'algorithme d'Euclide.\n2. En déduire la liste des diviseurs positifs communs à $84$ et $60$.\n3. Un artisan veut découper une plaque rectangulaire de $84$ cm sur $60$ cm en carreaux carrés tous identiques, sans aucune chute. Le côté d'un carreau doit mesurer un nombre entier de centimètres, le plus grand possible.\n   - a) Quelle doit être la longueur du côté d'un carreau ?\n   - b) Combien de carreaux obtient-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\mathrm{PGCD}(84, 60)$ par l'algorithme d'Euclide\n\n::: methode\nDivisions euclidiennes successives : on divise le diviseur par le reste, jusqu'à obtenir un reste nul. Le dernier reste non nul est le PGCD.\n:::\n\n::: etape Divisions successives\n| Division euclidienne | Reste |\n|---|---|\n| $84 = 60 \\times 1 + 24$ | $24$ |\n| $60 = 24 \\times 2 + 12$ | $12$ |\n| $24 = 12 \\times 2 + 0$ | $0$ |\n:::\n\n::: point Lecture géométrique\nChaque division revient à retirer d'un rectangle le plus de carrés possible : un carré de côté $60$, puis deux carrés de côté $24$, puis deux carrés de côté $12$ qui remplissent exactement ce qui reste.\n:::\n\n[IMAGE_1]\n\n::: resultat\nLe dernier reste non nul est $12$ : $\\mathrm{PGCD}(84, 60) = 12$.\n:::\n\n## Question 2 : Diviseurs positifs communs à $84$ et $60$\n\n::: methode\nLes diviseurs communs à $a$ et $b$ sont exactement les diviseurs de $\\mathrm{PGCD}(a, b)$ (cours, partie IV).\n:::\n\n::: etape Diviseurs de $12$\n$12 = 1 \\times 12 = 2 \\times 6 = 3 \\times 4$ : les diviseurs positifs de $12$ sont $1, 2, 3, 4, 6, 12$.\n:::\n\n::: point Vérification\n$84 = 12 \\times 7$ et $60 = 12 \\times 5$ : chaque diviseur de $12$ divise donc $84$ et $60$.\n:::\n\n::: resultat\nLes diviseurs positifs communs à $84$ et $60$ sont $1, 2, 3, 4, 6$ et $12$.\n:::\n\n## Question 3 : Découpage de la plaque\n\n::: methode\nPour qu'il n'y ait pas de chute, le côté $c$ d'un carreau doit diviser à la fois $84$ et $60$ : c'est un diviseur commun.\n:::\n\n::: etape a) Côté du carreau\nIl faut un nombre entier $c$ de carreaux le long de chaque bord, donc $c \\mid 84$ et $c \\mid 60$. D'après la question 2, $c \\in \\{1, 2, 3, 4, 6, 12\\}$. Le plus grand possible est $c = 12$ : c'est le PGCD.\n:::\n\n::: etape b) Nombre de carreaux\n$84 = 12 \\times 7$ : $7$ carreaux sur la longueur ; $60 = 12 \\times 5$ : $5$ carreaux sur la largeur. En tout :\n$$7 \\times 5 = 35$$\n:::\n\n[IMAGE_2]\n\n::: point Vérification par l'aire\n$84 \\times 60 = 5\\,040$ cm² et $35 \\times 12^2 = 35 \\times 144 = 5\\,040$ cm².\n:::\n\n::: resultat\nLes carreaux ont $12$ cm de côté, et l'artisan en obtient $35$.\n:::\n\n::: attention Erreur fréquente\nDiviser l'aire de la plaque par l'aire d'un carreau ne suffit pas à trouver le côté : il faut d'abord que le côté divise **chacune** des deux dimensions.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $84 = 60 \\times 1 + 24$, $60 = 24 \\times 2 + 12$, $24 = 12 \\times 2 + 0$ : $\\mathrm{PGCD}(84, 60) = 12$.\n2. Ce sont les diviseurs de $12$ : $1, 2, 3, 4, 6, 12$.\n3. a) $12$ cm (le PGCD de $84$ et $60$). b) $7 \\times 5 = 35$ carreaux.",
+   "titre": "Découverte - PGCD par l'algorithme d'Euclide",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn considère les entiers $a = 84$ et $b = 60$.\n\n1. Calculer $\\mathrm{PGCD}(84, 60)$ par l'algorithme d'Euclide.\n2. En déduire la liste des diviseurs positifs communs à $84$ et $60$.\n3. Un artisan veut découper une plaque rectangulaire de $84$ cm sur $60$ cm en carreaux carrés tous identiques, sans aucune chute. Le côté d'un carreau doit mesurer un nombre entier de centimètres, le plus grand possible.\n   - a) Quelle doit être la longueur du côté d'un carreau ?\n   - b) Combien de carreaux obtient-il ?"
+  },
+  {
+   "id": 1153,
+   "question": "<!-- optitab:1 -->\nOn associe à chaque lettre de l'alphabet son rang $x$, de $A = 0$ à $Z = 25$ :\n\n| Lettre | A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|---|\n| Rang | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n\n| Lettre | H | I | J | K | L | M | N |\n|---|---|---|---|---|---|---|---|\n| Rang | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ |\n\n| Lettre | O | P | Q | R | S | T | U |\n|---|---|---|---|---|---|---|---|\n| Rang | $14$ | $15$ | $16$ | $17$ | $18$ | $19$ | $20$ |\n\n| Lettre | V | W | X | Y | Z |\n|---|---|---|---|---|---|\n| Rang | $21$ | $22$ | $23$ | $24$ | $25$ |\n\nOn chiffre la lettre de rang $x$ par la lettre de rang $y$, où $y$ est le reste de la division euclidienne de $5x + 8$ par $26$ :\n$$y \\equiv 5x + 8 \\pmod{26}, \\qquad 0 \\le y \\le 25.$$\n\n1. Chiffrer le mot MATHS.\n2. Vérifier que $5 \\times 21 \\equiv 1 \\pmod{26}$.\n3. Démontrer que, pour tous entiers $x$ et $y$, la congruence $y \\equiv 5x + 8 \\pmod{26}$ équivaut à $x \\equiv 21y + 14 \\pmod{26}$.\n4. Déchiffrer le mot NPIJA.\n5. On change de clé : $y \\equiv 13x + 8 \\pmod{26}$. Chiffrer les lettres A et C. Ce chiffrement est-il utilisable ? Expliquer à l'aide de $\\mathrm{PGCD}(13, 26)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Chiffrer MATHS\n\n::: methode\nPour chaque lettre : lire son rang $x$, calculer $5x + 8$, prendre le reste $y$ de la division par $26$, puis lire la lettre de rang $y$.\n:::\n\n::: etape Exemple de la lettre M\n$M$ a pour rang $x = 12$ ; $5 \\times 12 + 8 = 68 = 26 \\times 2 + 16$, donc $y = 16$ : c'est la lettre $Q$.\n:::\n\n[IMAGE_1]\n\n::: etape Toutes les lettres\n| Lettre | M | A | T | H | S |\n|---|---|---|---|---|---|\n| Rang $x$ | $12$ | $0$ | $19$ | $7$ | $18$ |\n| $5x + 8$ | $68$ | $8$ | $103$ | $43$ | $98$ |\n| Rang $y$ | $16$ | $8$ | $25$ | $17$ | $20$ |\n| Lettre codée | Q | I | Z | R | U |\n\nDivisions utilisées : $103 = 26 \\times 3 + 25$, $43 = 26 \\times 1 + 17$, $98 = 26 \\times 3 + 20$.\n:::\n\n::: resultat\nLe mot MATHS est chiffré en QIZRU.\n:::\n\n## Question 2 : $5 \\times 21 \\equiv 1 \\pmod{26}$\n\n::: methode\nEffectuer la division euclidienne de $5 \\times 21$ par $26$ : si le reste vaut $1$, la congruence est vérifiée.\n:::\n\n::: etape Division euclidienne\n$5 \\times 21 = 105 = 26 \\times 4 + 1$.\n:::\n\n::: resultat\n$5 \\times 21 \\equiv 1 \\pmod{26}$ : $21$ est un inverse de $5$ modulo $26$.\n:::\n\n## Question 3 : Formule de déchiffrement\n\n::: methode\nMultiplier par l'inverse $21$ pour isoler $x$ (on ne divise jamais dans une congruence), puis vérifier l'implication réciproque.\n:::\n\n::: etape Sens direct\nSi $y \\equiv 5x + 8 \\pmod{26}$, on multiplie par $21$ :\n$$\n\\begin{aligned}\n21y &\\equiv 105x + 168 \\pmod{26} \\\\\n21y &\\equiv x + 168 \\pmod{26}\n\\end{aligned}\n$$\ncar $105 \\equiv 1 \\pmod{26}$. Donc $x \\equiv 21y - 168 \\pmod{26}$. Or $-168 = 26 \\times (-7) + 14$, donc $-168 \\equiv 14 \\pmod{26}$ et $x \\equiv 21y + 14 \\pmod{26}$.\n:::\n\n::: etape Sens réciproque\nSi $x \\equiv 21y + 14 \\pmod{26}$, on multiplie par $5$ :\n$$\n\\begin{aligned}\n5x &\\equiv 105y + 70 \\pmod{26} \\\\\n5x &\\equiv y + 18 \\pmod{26}\n\\end{aligned}\n$$\ncar $105 \\equiv 1$ et $70 = 26 \\times 2 + 18$. Donc $5x + 8 \\equiv y + 26 \\equiv y \\pmod{26}$.\n:::\n\n::: resultat\nPour tous entiers $x$ et $y$, $y \\equiv 5x + 8 \\pmod{26}$ équivaut à $x \\equiv 21y + 14 \\pmod{26}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $5$ dans la congruence : la division n'est pas permise modulo $26$ ; on multiplie par l'inverse $21$ de $5$.\n:::\n\n## Question 4 : Déchiffrer NPIJA\n\n::: methode\nPour chaque lettre codée de rang $y$ : calculer $21y + 14$, prendre le reste $x$ de la division par $26$, puis lire la lettre de rang $x$.\n:::\n\n::: etape Toutes les lettres\n| Lettre codée | N | P | I | J | A |\n|---|---|---|---|---|---|\n| Rang $y$ | $13$ | $15$ | $8$ | $9$ | $0$ |\n| $21y + 14$ | $287$ | $329$ | $182$ | $203$ | $14$ |\n| Rang $x$ | $1$ | $17$ | $0$ | $21$ | $14$ |\n| Lettre | B | R | A | V | O |\n\nDivisions utilisées : $287 = 26 \\times 11 + 1$, $329 = 26 \\times 12 + 17$, $182 = 26 \\times 7$, $203 = 26 \\times 7 + 21$.\n:::\n\n::: point Vérification\nOn rechiffre la lettre B : $5 \\times 1 + 8 = 13$, c'est bien la lettre N.\n:::\n\n::: resultat\nLe mot NPIJA se déchiffre en BRAVO.\n:::\n\n::: attention Erreur fréquente\nGarder $21y + 14$ sans le réduire modulo $26$ : le rang d'une lettre est un entier compris entre $0$ et $25$.\n:::\n\n## Question 5 : La clé $y \\equiv 13x + 8 \\pmod{26}$\n\n::: methode\nChiffrer les deux lettres avec la nouvelle clé, puis comparer les lettres obtenues ; on relie le résultat à l'existence d'un inverse de $13$ modulo $26$.\n:::\n\n::: etape Chiffrer A et C\n- $A$ : $x = 0$, $13 \\times 0 + 8 = 8$, donc $y = 8$ : la lettre $I$.\n- $C$ : $x = 2$, $13 \\times 2 + 8 = 34 = 26 + 8$, donc $y = 8$ : encore la lettre $I$.\n:::\n\n::: etape Conclusion\nDeux lettres différentes sont chiffrées par la même lettre : en recevant $I$, on ne peut pas savoir s'il s'agit de $A$ ou de $C$. Le chiffrement n'est pas utilisable.\n:::\n\n::: etape Explication par le PGCD\n$\\mathrm{PGCD}(13, 26) = 13 \\neq 1$ : $13$ n'a pas d'inverse modulo $26$ (une relation $13u + 26v = 1$ est impossible, car $13$ divise le membre de gauche mais pas $1$). Concrètement, $13 \\times 2 = 26 \\equiv 0 \\pmod{26}$, donc $x$ et $x + 2$ ont toujours la même image.\n:::\n\n::: resultat\nA et C sont tous deux chiffrés en I : la clé $13x + 8$ ne permet pas de déchiffrer, car $\\mathrm{PGCD}(13, 26) \\neq 1$.\n:::\n\n::: retenir\nLe chiffrement affine $y \\equiv ax + b \\pmod{26}$ est utilisable si et seulement si $\\mathrm{PGCD}(a, 26) = 1$ ; on déchiffre alors en multipliant par un inverse de $a$ modulo $26$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. MATHS est chiffré en QIZRU.\n2. $5 \\times 21 = 105 = 26 \\times 4 + 1$.\n3. On multiplie par $21$ (sens direct) ou par $5$ (réciproque), avec $105 \\equiv 1$ et $-168 \\equiv 14 \\pmod{26}$.\n4. NPIJA se déchiffre en BRAVO.\n5. A et C donnent tous deux I : inutilisable, car $\\mathrm{PGCD}(13, 26) = 13 \\neq 1$.",
+   "titre": "Entraînement - Chiffrement affine",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn associe à chaque lettre de l'alphabet son rang $x$, de $A = 0$ à $Z = 25$ :\n\n| Lettre | A | B | C | D | E | F | G |\n|---|---|---|---|---|---|---|---|\n| Rang | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |\n\n| Lettre | H | I | J | K | L | M | N |\n|---|---|---|---|---|---|---|---|\n| Rang | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ |\n\n| Lettre | O | P | Q | R | S | T | U |\n|---|---|---|---|---|---|---|---|\n| Rang | $14$ | $15$ | $16$ | $17$ | $18$ | $19$ | $20$ |\n\n| Lettre | V | W | X | Y | Z |\n|---|---|---|---|---|---|\n| Rang | $21$ | $22$ | $23$ | $24$ | $25$ |\n\nOn chiffre la lettre de rang $x$ par la lettre de rang $y$, où $y$ est le reste de la division euclidienne de $5x + 8$ par $26$ :\n$$y \\equiv 5x + 8 \\pmod{26}, \\qquad 0 \\le y \\le 25.$$\n\n1. Chiffrer le mot MATHS.\n2. Vérifier que $5 \\times 21 \\equiv 1 \\pmod{26}$.\n3. Démontrer que, pour tous entiers $x$ et $y$, la congruence $y \\equiv 5x + 8 \\pmod{26}$ équivaut à $x \\equiv 21y + 14 \\pmod{26}$.\n4. Déchiffrer le mot NPIJA.\n5. On change de clé : $y \\equiv 13x + 8 \\pmod{26}$. Chiffrer les lettres A et C. Ce chiffrement est-il utilisable ? Expliquer à l'aide de $\\mathrm{PGCD}(13, 26)$."
+  },
+  {
+   "id": 1160,
+   "question": "<!-- optitab:1 -->\nOn résout des congruences de la forme $ax \\equiv b \\pmod{n}$.\n\n1. Résoudre dans $\\mathbb{Z}$ les congruences suivantes :\n   - a) $5x \\equiv 8 \\pmod{12}$ ;\n   - b) $6t \\equiv 4 \\pmod{10}$ ;\n   - c) $4y \\equiv 12 \\pmod{16}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Résoudre les trois congruences\n\n::: methode\nCalculer $d = \\mathrm{PGCD}(a, n)$. Si $d = 1$, multiplier par un inverse de $a$ ; si $d \\gt 1$ et $d \\mid b$, diviser $a$, $b$ et $n$ par $d$.\n:::\n\n::: etape a) $5x \\equiv 8 \\pmod{12}$\n$\\mathrm{PGCD}(5, 12) = 1$. Euclide : $12 = 5 \\times 2 + 2$ et $5 = 2 \\times 2 + 1$, d'où\n$$\n\\begin{aligned}\n1 &= 5 - 2 \\times 2 \\\\\n&= 5 - (12 - 5 \\times 2) \\times 2 \\\\\n&= 5 \\times 5 - 12 \\times 2\n\\end{aligned}\n$$\n$5$ est donc son propre inverse modulo $12$ ($25 = 2 \\times 12 + 1$), et\n$$5x \\equiv 8 \\pmod{12} \\iff x \\equiv 5 \\times 8 = 40 \\equiv 4 \\pmod{12}$$\nVérification : $5 \\times 4 = 20 = 12 + 8$.\n:::\n\n::: etape b) $6t \\equiv 4 \\pmod{10}$\n$d = \\mathrm{PGCD}(6, 10) = 2$ divise $4$. Comme $10 \\mid 6t - 4 \\iff 5 \\mid 3t - 2$, on se ramène à $3t \\equiv 2 \\pmod{5}$. $3 \\times 2 = 6 \\equiv 1 \\pmod{5}$, donc $t \\equiv 2 \\times 2 = 4 \\pmod{5}$. Modulo $10$ : $t \\equiv 4$ ou $t \\equiv 9$.\n\nVérification : $6 \\times 4 = 24 = 2 \\times 10 + 4$ et $6 \\times 9 = 54 = 5 \\times 10 + 4$.\n:::\n\n::: etape c) $4y \\equiv 12 \\pmod{16}$\n$d = \\mathrm{PGCD}(4, 16) = 4$ divise $12$. Comme $16 \\mid 4y - 12 \\iff 4 \\mid y - 3$, on obtient $y \\equiv 3 \\pmod{4}$. Modulo $16$ : $y \\equiv 3, 7, 11$ ou $15$.\n:::\n\n::: resultat\n- a) $x \\equiv 4 \\pmod{12}$.\n- b) $t \\equiv 4 \\pmod{5}$, c'est-à-dire $t \\equiv 4$ ou $9 \\pmod{10}$.\n- c) $y \\equiv 3 \\pmod{4}$, c'est-à-dire $y \\equiv 3, 7, 11$ ou $15 \\pmod{16}$.\n:::\n\n::: attention Erreur fréquente\nDiviser $6t \\equiv 4 \\pmod{10}$ par $2$ **sans** diviser le module : $3t \\equiv 2 \\pmod{10}$ est faux (il n'a d'ailleurs pas les mêmes solutions : $t = 9$ ne le vérifie pas).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Solutions :\n   - a) $x \\equiv 4 \\pmod{12}$ ;\n   - b) $t \\equiv 4$ ou $9 \\pmod{10}$ ;\n   - c) $y \\equiv 3, 7, 11$ ou $15 \\pmod{16}$.",
+   "titre": "Entraînement - Congruences linéaires",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn résout des congruences de la forme $ax \\equiv b \\pmod{n}$.\n\n1. Résoudre dans $\\mathbb{Z}$ les congruences suivantes :\n   - a) $5x \\equiv 8 \\pmod{12}$ ;\n   - b) $6t \\equiv 4 \\pmod{10}$ ;\n   - c) $4y \\equiv 12 \\pmod{16}$."
+  },
+  {
+   "id": 1152,
+   "question": "<!-- optitab:1 -->\nPour $n \\in \\mathbb{N}$, on considère les entiers $4n + 1$, $6n + 1$, $7n + 3$ et $5n + 2$.\n\n1. Démontrer que $\\mathrm{PGCD}(4n + 1, 6n + 1) = 1$ pour tout $n \\in \\mathbb{N}$.\n2. Démontrer que $\\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ pour tout $n \\in \\mathbb{N}$.\n3. Vérifier ces résultats pour $n = 0$, $1$ et $2$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $\\mathrm{PGCD}(4n + 1, 6n + 1) = 1$\n\n::: methode\nChercher une combinaison à coefficients entiers qui élimine $n$ et vaut $1$, puis appliquer le théorème de Bézout.\n:::\n\n::: etape Éliminer $n$\nLes coefficients de $n$ sont $4$ et $6$ ; leur plus petit multiple commun est $12$. On multiplie donc $4n + 1$ par $3$ et $6n + 1$ par $2$ :\n$$\n\\begin{aligned}\n3(4n + 1) - 2(6n + 1) &= 12n + 3 - 12n - 2 \\\\\n&= 1\n\\end{aligned}\n$$\n:::\n\n::: etape Conclure\nOn a trouvé $u = 3$ et $v = -2$ tels que $(4n + 1)u + (6n + 1)v = 1$ : d'après le théorème de Bézout, $4n + 1$ et $6n + 1$ sont premiers entre eux.\n:::\n\n::: resultat\nPour tout $n \\in \\mathbb{N}$, $\\mathrm{PGCD}(4n + 1, 6n + 1) = 1$.\n:::\n\n::: attention Erreur fréquente\nConclure à partir de quelques valeurs de $n$ : vérifier $n = 0$, $1$, $2$ ne prouve rien pour tout $n$ ; il faut une combinaison des deux entiers qui vaut $1$.\n:::\n\n## Question 2 : $\\mathrm{PGCD}(7n + 3, 5n + 2) = 1$\n\n::: methode\nMême méthode : éliminer $n$ avec les coefficients $5$ et $7$.\n:::\n\n::: etape Éliminer $n$\n$$\n\\begin{aligned}\n5(7n + 3) - 7(5n + 2) &= 35n + 15 - 35n - 14 \\\\\n&= 1\n\\end{aligned}\n$$\n:::\n\n::: etape Conclure\n$u = 5$ et $v = -7$ donnent $(7n + 3)u + (5n + 2)v = 1$ : les deux entiers sont premiers entre eux (Bézout).\n:::\n\n::: resultat\nPour tout $n \\in \\mathbb{N}$, $\\mathrm{PGCD}(7n + 3, 5n + 2) = 1$.\n:::\n\n## Question 3 : Vérification pour $n = 0$, $1$, $2$\n\n::: methode\nCalculer les entiers et leur PGCD.\n:::\n\n::: etape Tableau de vérification\n| $n$ | $(4n + 1,\\ 6n + 1)$ | PGCD | $(7n + 3,\\ 5n + 2)$ | PGCD |\n|---|---|---|---|---|\n| $0$ | $(1, 1)$ | $1$ | $(3, 2)$ | $1$ |\n| $1$ | $(5, 7)$ | $1$ | $(10, 7)$ | $1$ |\n| $2$ | $(9, 13)$ | $1$ | $(17, 12)$ | $1$ |\n:::\n\n::: resultat\nLes six PGCD valent bien $1$.\n:::\n\n::: retenir\nPour montrer que deux expressions en $n$ sont premières entre elles, on cherche une combinaison entière qui élimine $n$ et donne $1$ (ou un diviseur commun qui divise une constante).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3(4n + 1) - 2(6n + 1) = 1$ : $\\mathrm{PGCD}(4n + 1, 6n + 1) = 1$ (Bézout).\n2. $5(7n + 3) - 7(5n + 2) = 1$ : $\\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ (Bézout).\n3. Pour $n = 0, 1, 2$ : $\\mathrm{PGCD}(1, 1)$, $\\mathrm{PGCD}(5, 7)$, $\\mathrm{PGCD}(9, 13)$, $\\mathrm{PGCD}(3, 2)$, $\\mathrm{PGCD}(10, 7)$, $\\mathrm{PGCD}(17, 12)$ valent tous $1$.",
+   "titre": "Entraînement - Entiers premiers entre eux",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour $n \\in \\mathbb{N}$, on considère les entiers $4n + 1$, $6n + 1$, $7n + 3$ et $5n + 2$.\n\n1. Démontrer que $\\mathrm{PGCD}(4n + 1, 6n + 1) = 1$ pour tout $n \\in \\mathbb{N}$.\n2. Démontrer que $\\mathrm{PGCD}(7n + 3, 5n + 2) = 1$ pour tout $n \\in \\mathbb{N}$.\n3. Vérifier ces résultats pour $n = 0$, $1$ et $2$."
+  },
+  {
+   "id": 1148,
+   "question": "<!-- optitab:1 -->\nLes questions sont indépendantes, sauf la question 3 qui utilise la question 1.\n\n1. Trouver un couple d'entiers $(u, v)$ tel que $84u + 30v = \\mathrm{PGCD}(84, 30)$.\n2. Trouver un couple d'entiers $(u, v)$ tel que $252u + 105v = \\mathrm{PGCD}(252, 105)$.\n3. En déduire un couple d'entiers $(x, y)$ tel que $84x + 30y = 18$. Existe-t-il des entiers $x$ et $y$ tels que $84x + 30y = 20$ ?\n4. Déterminer un inverse de $15$ modulo $28$.\n5. Déterminer un inverse de $7$ modulo $26$ à l'aide de l'identité de Bézout.\n6. Démontrer le théorème de Gauss : si $\\mathrm{PGCD}(a, b) = 1$ et $a \\mid bc$, alors $a \\mid c$.\n7. Trouver un couple d'entiers $(u, v)$ tel que $1071u + 462v = \\mathrm{PGCD}(1071, 462)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $84u + 30v = \\mathrm{PGCD}(84, 30)$\n\n::: methode\nAlgorithme d'Euclide, puis remontée des divisions.\n:::\n\n::: etape Algorithme d'Euclide\n$84 = 30 \\times 2 + 24$, $30 = 24 \\times 1 + 6$, $24 = 6 \\times 4 + 0$ : $\\mathrm{PGCD}(84, 30) = 6$.\n:::\n\n::: point Le tableau de l'algorithme\nD'une ligne à la suivante, le diviseur devient le dividende et le reste devient le diviseur. On s'arrête au reste nul : le reste précédent est le PGCD.\n:::\n\n[IMAGE_1]\n\n::: etape Remontée\n$$\n\\begin{aligned}\n6 &= 30 - 24 \\\\\n&= 30 - (84 - 30 \\times 2) \\\\\n&= 84 \\times (-1) + 30 \\times 3\n\\end{aligned}\n$$\nVérification : $-84 + 90 = 6$.\n:::\n\n::: resultat\n$(u, v) = (-1, 3)$ convient : $84 \\times (-1) + 30 \\times 3 = 6$.\n:::\n\n## Question 2 : $252u + 105v = \\mathrm{PGCD}(252, 105)$\n\n::: methode\nAlgorithme d'Euclide, puis remontée des divisions.\n:::\n\n::: etape Algorithme d'Euclide\n$252 = 105 \\times 2 + 42$, $105 = 42 \\times 2 + 21$, $42 = 21 \\times 2 + 0$ : $\\mathrm{PGCD}(252, 105) = 21$.\n:::\n\n::: etape Remontée\n$$\n\\begin{aligned}\n21 &= 105 - 42 \\times 2 \\\\\n&= 105 - (252 - 105 \\times 2) \\times 2 \\\\\n&= 252 \\times (-2) + 105 \\times 5\n\\end{aligned}\n$$\nVérification : $-504 + 525 = 21$.\n:::\n\n::: resultat\n$(u, v) = (-2, 5)$ convient : $252 \\times (-2) + 105 \\times 5 = 21$.\n:::\n\n## Question 3 : Les équations $84x + 30y = 18$ et $84x + 30y = 20$\n\n::: methode\nMultiplier la relation de Bézout de la question 1 ; pour la seconde équation, utiliser que $\\mathrm{PGCD}(84, 30) = 6$ divise $84x + 30y$.\n:::\n\n::: etape Une solution de $84x + 30y = 18$\n$18 = 6 \\times 3$ : on multiplie par $3$ la relation $84 \\times (-1) + 30 \\times 3 = 6$ :\n$$84 \\times (-3) + 30 \\times 9 = 18$$\nVérification : $-252 + 270 = 18$.\n:::\n\n::: etape L'équation $84x + 30y = 20$\n$6$ divise $84$ et $30$, donc divise $84x + 30y$ pour tous entiers $x$ et $y$. Or $20 = 6 \\times 3 + 2$ : $6$ ne divise pas $20$.\n:::\n\n::: resultat\n$(x, y) = (-3, 9)$ convient pour $84x + 30y = 18$ ; l'équation $84x + 30y = 20$ n'a aucune solution entière.\n:::\n\n::: attention Erreur fréquente\nCroire que l'équation $84x + 30y = 20$ a des solutions parce que $20$ est pair : c'est le PGCD, $6$, qui doit diviser le second membre.\n:::\n\n::: retenir\n$ax + by = c$ admet des solutions entières si et seulement si $\\mathrm{PGCD}(a, b)$ divise $c$.\n:::\n\n## Question 4 : Inverse de $15$ modulo $28$\n\n::: methode\nTrouver $u$ et $v$ tels que $15u + 28v = 1$ : alors $15u \\equiv 1 \\pmod{28}$.\n:::\n\n::: etape Algorithme d'Euclide\n$28 = 15 \\times 1 + 13$, $15 = 13 \\times 1 + 2$, $13 = 2 \\times 6 + 1$ : $\\mathrm{PGCD}(15, 28) = 1$, l'inverse existe.\n:::\n\n::: etape Remontée\n$$\n\\begin{aligned}\n1 &= 13 - 2 \\times 6 \\\\\n&= 13 - (15 - 13) \\times 6 = 13 \\times 7 - 15 \\times 6 \\\\\n&= (28 - 15) \\times 7 - 15 \\times 6 \\\\\n&= 28 \\times 7 + 15 \\times (-13)\n\\end{aligned}\n$$\nDonc $15 \\times (-13) \\equiv 1 \\pmod{28}$, et $-13 \\equiv 15 \\pmod{28}$.\n:::\n\n::: etape Vérification\n$15 \\times 15 = 225 = 28 \\times 8 + 1$.\n:::\n\n::: resultat\n$15$ est son propre inverse modulo $28$ : $15 \\times 15 \\equiv 1 \\pmod{28}$.\n:::\n\n## Question 5 : Inverse de $7$ modulo $26$\n\n::: methode\nMême méthode : écrire $7u + 26v = 1$.\n:::\n\n::: etape Algorithme d'Euclide\n$26 = 7 \\times 3 + 5$, $7 = 5 \\times 1 + 2$, $5 = 2 \\times 2 + 1$.\n:::\n\n::: etape Remontée\n$$\n\\begin{aligned}\n1 &= 5 - 2 \\times 2 \\\\\n&= 5 - (7 - 5) \\times 2 = 5 \\times 3 - 7 \\times 2 \\\\\n&= (26 - 7 \\times 3) \\times 3 - 7 \\times 2 \\\\\n&= 26 \\times 3 + 7 \\times (-11)\n\\end{aligned}\n$$\nDonc $7 \\times (-11) \\equiv 1 \\pmod{26}$, et $-11 \\equiv 15 \\pmod{26}$.\n:::\n\n::: etape Vérification\n$7 \\times 15 = 105 = 26 \\times 4 + 1$.\n:::\n\n::: resultat\n$15$ est un inverse de $7$ modulo $26$.\n:::\n\n## Question 6 : Démontrer le théorème de Gauss\n\n::: methode\nÉcrire une relation de Bézout, la multiplier par $c$, puis utiliser la stabilité de la divisibilité par somme.\n:::\n\n::: etape Relation de Bézout\n$\\mathrm{PGCD}(a, b) = 1$, donc il existe des entiers $u$ et $v$ tels que $au + bv = 1$.\n:::\n\n::: etape Multiplier par $c$\n$$c = acu + bcv$$\n:::\n\n::: etape Conclusion\n$a$ divise $acu = a \\times (cu)$. Comme $a \\mid bc$, $a$ divise aussi $bcv$. Donc $a$ divise la somme $acu + bcv = c$.\n:::\n\n::: resultat\nSi $\\mathrm{PGCD}(a, b) = 1$ et $a \\mid bc$, alors $a \\mid c$.\n:::\n\n::: attention Erreur fréquente\nUtiliser le théorème de Gauss pour le démontrer : le raisonnement tournerait en rond ; on part de la relation de Bézout.\n:::\n\n## Question 7 : $1071u + 462v = \\mathrm{PGCD}(1071, 462)$\n\n::: methode\nAlgorithme d'Euclide, puis remontée des divisions.\n:::\n\n::: etape Algorithme d'Euclide\n$1\\,071 = 462 \\times 2 + 147$, $462 = 147 \\times 3 + 21$, $147 = 21 \\times 7 + 0$ : $\\mathrm{PGCD}(1071, 462) = 21$.\n:::\n\n::: etape Remontée\n$$\n\\begin{aligned}\n21 &= 462 - 147 \\times 3 \\\\\n&= 462 - (1\\,071 - 462 \\times 2) \\times 3 \\\\\n&= 1\\,071 \\times (-3) + 462 \\times 7\n\\end{aligned}\n$$\nVérification : $-3\\,213 + 3\\,234 = 21$.\n:::\n\n::: resultat\n$(u, v) = (-3, 7)$ convient : $1\\,071 \\times (-3) + 462 \\times 7 = 21$.\n:::\n\n::: retenir\nUn couple de Bézout n'est pas unique : $(u + 22k,\\ v - 51k)$ convient aussi pour $1\\,071$ et $462$. On donne celui que fournit la remontée.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $84 \\times (-1) + 30 \\times 3 = 6$ : $(u, v) = (-1, 3)$.\n2. $252 \\times (-2) + 105 \\times 5 = 21$ : $(u, v) = (-2, 5)$.\n3. $84 \\times (-3) + 30 \\times 9 = 18$ ; aucune solution pour $20$, car $6$ ne divise pas $20$.\n4. $15 \\times 15 \\equiv 1 \\pmod{28}$ : $15$ est un inverse de $15$ modulo $28$.\n5. $7 \\times 15 \\equiv 1 \\pmod{26}$ : $15$ est un inverse de $7$ modulo $26$.\n6. Bézout donne $au + bv = 1$, d'où $c = acu + bcv$, somme de deux multiples de $a$.\n7. $1\\,071 \\times (-3) + 462 \\times 7 = 21$ : $(u, v) = (-3, 7)$.",
+   "titre": "Entraînement - Identité de Bézout et inverses modulo n",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLes questions sont indépendantes, sauf la question 3 qui utilise la question 1.\n\n1. Trouver un couple d'entiers $(u, v)$ tel que $84u + 30v = \\mathrm{PGCD}(84, 30)$.\n2. Trouver un couple d'entiers $(u, v)$ tel que $252u + 105v = \\mathrm{PGCD}(252, 105)$.\n3. En déduire un couple d'entiers $(x, y)$ tel que $84x + 30y = 18$. Existe-t-il des entiers $x$ et $y$ tels que $84x + 30y = 20$ ?\n4. Déterminer un inverse de $15$ modulo $28$.\n5. Déterminer un inverse de $7$ modulo $26$ à l'aide de l'identité de Bézout.\n6. Démontrer le théorème de Gauss : si $\\mathrm{PGCD}(a, b) = 1$ et $a \\mid bc$, alors $a \\mid c$.\n7. Trouver un couple d'entiers $(u, v)$ tel que $1071u + 462v = \\mathrm{PGCD}(1071, 462)$."
+  },
+  {
+   "id": 1146,
+   "question": "<!-- optitab:1 -->\nOn considère les entiers $a = 504$ et $b = 420$.\n\n1. Décomposer $a$ et $b$ en produits de facteurs premiers. En déduire $\\mathrm{PGCD}(a, b)$.\n2. Retrouver ce PGCD par l'algorithme d'Euclide.\n3. Déterminer une relation de Bézout pour $a$ et $b$, c'est-à-dire deux entiers $u$ et $v$ tels que $504u + 420v = \\mathrm{PGCD}(504, 420)$.\n4. On considère l'équation $(E)$ : $504x + 420y = 168$, d'inconnues entières $x$ et $y$.\n   - a) Montrer que $(E)$ équivaut à l'équation $6x + 5y = 2$.\n   - b) À l'aide de la question 3, trouver une solution particulière de $(E)$.\n   - c) Résoudre $(E)$ dans $\\mathbb{Z}^2$.\n5. Existe-t-il des entiers $x$ et $y$ tels que $504x + 420y = 100$ ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Décompositions et PGCD\n\n::: methode\nDiviser par les nombres premiers successifs $2$, $3$, $5$, $7$… Le PGCD s'obtient en prenant les facteurs premiers **communs** avec leur **plus petit** exposant.\n:::\n\n::: etape Décomposer $504$ et $420$\n$$\n\\begin{aligned}\n504 &= 2 \\times 252 = 2^2 \\times 126 \\\\\n&= 2^3 \\times 63 \\\\\n&= 2^3 \\times 3^2 \\times 7\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n420 &= 2 \\times 210 = 2^2 \\times 105 \\\\\n&= 2^2 \\times 3 \\times 35 \\\\\n&= 2^2 \\times 3 \\times 5 \\times 7\n\\end{aligned}\n$$\n:::\n\n::: etape Facteurs communs\nLes facteurs premiers communs sont $2$, $3$ et $7$, avec les plus petits exposants $2^2$, $3^1$ et $7^1$ :\n$$\\mathrm{PGCD}(504, 420) = 2^2 \\times 3 \\times 7 = 84$$\n:::\n\n::: resultat\n$504 = 2^3 \\times 3^2 \\times 7$, $420 = 2^2 \\times 3 \\times 5 \\times 7$ et $\\mathrm{PGCD}(504, 420) = 84$.\n:::\n\n## Question 2 : Algorithme d'Euclide\n\n::: methode\nDivisions euclidiennes successives : le dernier reste non nul est le PGCD.\n:::\n\n::: etape Divisions successives\n$504 = 420 \\times 1 + 84$, puis $420 = 84 \\times 5 + 0$.\n:::\n\n::: resultat\nLe dernier reste non nul est $84$ : on retrouve $\\mathrm{PGCD}(504, 420) = 84$.\n:::\n\n## Question 3 : Relation de Bézout\n\n::: methode\nIsoler le dernier reste non nul dans les divisions de l'algorithme d'Euclide.\n:::\n\n::: etape Isoler le reste\nLa première division donne directement $84 = 504 - 420 \\times 1$.\n:::\n\n::: resultat\n$$504 \\times 1 + 420 \\times (-1) = 84$$\nLe couple $(u, v) = (1, -1)$ convient.\n:::\n\n## Question 4 : Résoudre $(E)$ : $504x + 420y = 168$\n\n::: methode\nDiviser par le PGCD, trouver une solution particulière, puis utiliser le théorème de Gauss et vérifier la réciproque.\n:::\n\n::: etape a) Simplifier par $84$\n$504 = 84 \\times 6$, $420 = 84 \\times 5$ et $168 = 84 \\times 2$. En divisant les deux membres par $84 \\neq 0$, l'équation $504x + 420y = 168$ équivaut à\n$$6x + 5y = 2$$\n:::\n\n::: etape b) Solution particulière\nOn multiplie la relation de Bézout de la question 3 par $2$ :\n$$504 \\times 2 + 420 \\times (-2) = 168$$\nLe couple $(2, -2)$ est solution de $(E)$. Contrôle : $6 \\times 2 + 5 \\times (-2) = 12 - 10 = 2$.\n:::\n\n::: etape c) Analyse : forme des solutions\nSoit $(x, y)$ une solution. En soustrayant $6 \\times 2 + 5 \\times (-2) = 2$ à $6x + 5y = 2$ :\n$$6(x - 2) + 5(y + 2) = 0$$\nsoit\n$$6(x - 2) = -5(y + 2)$$\nDonc $5$ divise $6(x - 2)$. Comme $\\mathrm{PGCD}(5, 6) = 1$, le théorème de Gauss donne $5 \\mid x - 2$ : $x = 2 + 5k$ avec $k \\in \\mathbb{Z}$. En reportant, $6 \\times 5k = -5(y + 2)$, d'où $y + 2 = -6k$ et $y = -2 - 6k$.\n:::\n\n::: etape c) Synthèse : réciproque\nPour tout $k \\in \\mathbb{Z}$ :\n$$\n\\begin{aligned}\n6(2 + 5k) + 5(-2 - 6k) &= 12 + 30k - 10 - 30k \\\\\n&= 2\n\\end{aligned}\n$$\n:::\n\n::: point Lecture graphique\nLes solutions sont les points à coordonnées entières de la droite d'équation $6x + 5y = 2$ : on passe de l'un au suivant en avançant de $5$ en abscisse et en descendant de $6$ en ordonnée.\n:::\n\n[IMAGE_1]\n\n::: resultat\nLes solutions de $(E)$ sont les couples $(2 + 5k\\,;\\ -2 - 6k)$ avec $k \\in \\mathbb{Z}$.\n:::\n\n::: attention Erreur fréquente\nOublier la réciproque : l'analyse montre seulement que toute solution est de cette forme ; il faut vérifier que chaque couple de cette forme est bien solution.\n:::\n\n## Question 5 : L'équation $504x + 420y = 100$\n\n::: methode\n$84$ divise $504$ et $420$, donc divise $504x + 420y$ pour tous entiers $x$ et $y$.\n:::\n\n::: etape Divisibilité par $84$\nSi $504x + 420y = 100$, alors $84$ divise $100$. Or $100 = 84 \\times 1 + 16$ : le reste n'est pas nul.\n:::\n\n::: resultat\nIl n'existe aucun couple d'entiers $(x, y)$ tel que $504x + 420y = 100$.\n:::\n\n::: retenir\nL'équation $ax + by = c$ a des solutions entières si et seulement si $\\mathrm{PGCD}(a, b)$ divise $c$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $504 = 2^3 \\times 3^2 \\times 7$, $420 = 2^2 \\times 3 \\times 5 \\times 7$, $\\mathrm{PGCD}(504, 420) = 2^2 \\times 3 \\times 7 = 84$.\n2. $504 = 420 \\times 1 + 84$ et $420 = 84 \\times 5 + 0$ : le PGCD est $84$.\n3. $504 \\times 1 + 420 \\times (-1) = 84$.\n4. a) On divise par $84$. b) $(2, -2)$. c) $(2 + 5k\\,;\\ -2 - 6k)$, $k \\in \\mathbb{Z}$.\n5. Non, car $84$ ne divise pas $100$.",
+   "titre": "Entraînement - Synthèse : PGCD, Bézout et équation diophantienne",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn considère les entiers $a = 504$ et $b = 420$.\n\n1. Décomposer $a$ et $b$ en produits de facteurs premiers. En déduire $\\mathrm{PGCD}(a, b)$.\n2. Retrouver ce PGCD par l'algorithme d'Euclide.\n3. Déterminer une relation de Bézout pour $a$ et $b$, c'est-à-dire deux entiers $u$ et $v$ tels que $504u + 420v = \\mathrm{PGCD}(504, 420)$.\n4. On considère l'équation $(E)$ : $504x + 420y = 168$, d'inconnues entières $x$ et $y$.\n   - a) Montrer que $(E)$ équivaut à l'équation $6x + 5y = 2$.\n   - b) À l'aide de la question 3, trouver une solution particulière de $(E)$.\n   - c) Résoudre $(E)$ dans $\\mathbb{Z}^2$.\n5. Existe-t-il des entiers $x$ et $y$ tels que $504x + 420y = 100$ ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "ExerciceImage",
+   "id": 4221,
+   "proprietaire": 1144,
+   "position": 1,
+   "image": "exercice_images/v1_n103_ex1144_1_ex1144_euclide.png",
+   "legende": null,
+   "alt_text": "Rectangle 84 × 60 pavé par un carré de côté 60, deux carrés de côté 24 et deux carrés de côté 12, avec les trois divisions de l'algorithme d'Euclide ; PGCD(84, 60) = 12",
+   "title_text": "",
+   "width": 412,
+   "height": 190
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4222,
+   "proprietaire": 1144,
+   "position": 2,
+   "image": "exercice_images/v1_n103_ex1144_2_ex1144_plaque.png",
+   "legende": null,
+   "alt_text": "Plaque de 84 cm sur 60 cm découpée en 7 × 5 = 35 carreaux carrés de 12 cm de côté",
+   "title_text": "",
+   "width": 364,
+   "height": 270
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4226,
+   "proprietaire": 1153,
+   "position": 1,
+   "image": "exercice_images/v1_n103_ex1153_1_ex1153_chiffrement.png",
+   "legende": null,
+   "alt_text": "Schéma du chiffrement affine y ≡ 5x + 8 (mod 26) : M de rang 12 devient Q de rang 16 ; le déchiffrement x ≡ 21y + 14 (mod 26) ramène Q à M",
+   "title_text": "",
+   "width": 392,
+   "height": 202
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4224,
+   "proprietaire": 1148,
+   "position": 1,
+   "image": "exercice_images/v1_n103_ex1148_1_ex1148_euclide.png",
+   "legende": null,
+   "alt_text": "Algorithme d'Euclide en tableau pour 84 et 30 : dividende, diviseur, quotient et reste ; le diviseur et le reste descendent d'une ligne ; le dernier reste non nul, 6, est le PGCD",
+   "title_text": "",
+   "width": 444,
+   "height": 162
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4227,
+   "proprietaire": 1146,
+   "position": 1,
+   "image": "exercice_images/v1_n103_ex1146_1_ex1146_droite.png",
+   "legende": null,
+   "alt_text": "Droite d'équation 6x + 5y = 2 et trois de ses points à coordonnées entières : (−3 ; 4), (2 ; −2) et (7 ; −8)",
+   "title_text": "",
+   "width": 306,
+   "height": 358
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 3377
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3378
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3379
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 1085
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 1086
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12791
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 12792
+  }
+ ],
+ "exercices_crees": [
+  {
+   "cle": "nouveau-1",
+   "id": 7155,
+   "titre": "Entraînement - Théorème de Gauss et son corollaire"
+  },
+  {
+   "cle": "nouveau-2",
+   "id": 7156,
+   "titre": "Problème - L’équation 7x − 12y = 3 et les points à coordonnées entières"
+  },
+  {
+   "cle": "nouveau-3",
+   "id": 7157,
+   "titre": "DS - Algorithme d’Euclide en Python et relation de Bézout"
+  },
+  {
+   "cle": "nouveau-4",
+   "id": 7158,
+   "titre": "DS - PGCD de n² + 1 et n + 1, et une équation diophantienne"
+  }
+ ]
+}

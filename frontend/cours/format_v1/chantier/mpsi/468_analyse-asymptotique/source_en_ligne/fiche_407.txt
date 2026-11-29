@@ -1,0 +1,127 @@
+Titre: Analyse asymptotique
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : relations $O$, $o$, $\sim$ et leurs règles, développements limités usuels, opérations et choix de l’ordre, étude locale, suites, développements asymptotiques, formule de Stirling. Programme de MPSI / MP2I.
+:::
+
+## I. Relations de comparaison
+
+::: formule En $a$, avec $g$ ne s’annulant pas près de $a$
+$$f = O(g) \iff \frac{f}{g} \text{ bornée}$$
+$$f = o(g) \iff \frac{f}{g} \longrightarrow 0$$
+$$f \sim g \iff \frac{f}{g} \longrightarrow 1$$
+$$f \sim g \iff f = g + o(g)$$
+:::
+
+1. On étudie $f$ en $a$ par $h \mapsto f(a + h)$, $h \to 0$ ; en $\pm\infty$, par $x = \frac{1}{h}$.
+2. $o(g) + o(g) = o(g)$ ; $u\,o(g) = o(ug)$ ; en $0$, $x^p\,o(x^q) = o(x^{p+q})$ et, si $p \le q$, $o(x^q) = o(x^p)$.
+3. **Équivalents** : produit, quotient, puissance **fixe**, substitution $f(\varphi(x)) \sim g(\varphi(x))$ si $\varphi \to b$.
+4. **Encadrement** : $f \le g \le h$ et $f \sim h$ $\Rightarrow$ $g \sim f$.
+5. $f \sim g$ $\Rightarrow$ même **limite**, même **signe** près de $a$.
+6. Croissances comparées : $(\ln x)^\beta = o(x^\alpha)$, $x^\alpha = o(\mathrm{e}^{\gamma x})$ en $+\infty$ ; $|\ln x|^\beta = o(x^{-\alpha})$ en $0^+$.
+
+| En $0$ | Équivalent |
+|---|---|
+| $\sin x$, $\tan x$, $\operatorname{Arctan} x$, $\operatorname{sh} x$ | $x$ |
+| $\ln(1 + x)$, $\mathrm{e}^x - 1$ | $x$ |
+| $(1 + x)^\alpha - 1$ | $\alpha x$ |
+| $1 - \cos x$, $\operatorname{ch} x - 1$ | $\frac{x^2}{2}$ |
+
+## II. Développements limités
+
+::: formule Taylor-Young ($f$ de classe $\mathcal{C}^n$)
+$$f(a + h) = \sum_{k=0}^{n} \frac{f^{(k)}(a)}{k!}h^k + o\left(h^n\right)$$
+:::
+
+1. **Unicité** des coefficients ; **troncature** ; $f$ paire (impaire) : seules les puissances paires (impaires).
+2. Ordre $0$ : continuité ; ordre $1$ : $f(a + h) = f(a) + f'(a)h + o(h)$ $\iff$ dérivabilité. Pas au-delà.
+3. **Primitivation** : on primitive terme à terme, sans oublier $F(0)$. On ne dérive pas un DL.
+
+| Fonction | Début du DL en $0$ |
+|---|---|
+| $\mathrm{e}^x$ | $1 + x + \frac{x^2}{2} + \frac{x^3}{6}$ |
+| $\cos x$ | $1 - \frac{x^2}{2} + \frac{x^4}{24}$ |
+| $\sin x$ | $x - \frac{x^3}{6} + \frac{x^5}{120}$ |
+| $\operatorname{ch} x$ | $1 + \frac{x^2}{2} + \frac{x^4}{24}$ |
+| $\operatorname{sh} x$ | $x + \frac{x^3}{6} + \frac{x^5}{120}$ |
+| $\frac{1}{1 - x}$ | $1 + x + x^2 + x^3$ |
+| $\ln(1 + x)$ | $x - \frac{x^2}{2} + \frac{x^3}{3}$ |
+| $\operatorname{Arctan} x$ | $x - \frac{x^3}{3} + \frac{x^5}{5}$ |
+| $\sqrt{1 + x}$ | $1 + \frac{x}{2} - \frac{x^2}{8}$ |
+| $\frac{1}{\sqrt{1 + x}}$ | $1 - \frac{x}{2} + \frac{3x^2}{8}$ |
+| $\tan x$ | $x + \frac{x^3}{3}$ |
+
+::: formule Termes généraux
+$$\mathrm{e}^x = \sum_{k=0}^{n} \frac{x^k}{k!} + o\left(x^n\right)$$
+$$\ln(1 + x) = \sum_{k=1}^{n} \frac{(-1)^{k-1}x^k}{k} + o\left(x^n\right)$$
+$$\cos x = \sum_{k=0}^{n} \frac{(-1)^k x^{2k}}{(2k)!} + o\left(x^{2n+1}\right)$$
+$$\sin x = \sum_{k=0}^{n} \frac{(-1)^k x^{2k+1}}{(2k+1)!} + o\left(x^{2n+2}\right)$$
+$$
+\begin{aligned}
+\operatorname{Arctan} x &= \sum_{k=0}^{n} \frac{(-1)^k x^{2k+1}}{2k + 1} \\
+&\quad + o\left(x^{2n+2}\right)
+\end{aligned}
+$$
+$$(1 + x)^\alpha = \sum_{k=0}^{n} a_k x^k + o\left(x^n\right)$$
+$$a_k = \frac{\alpha(\alpha - 1)\cdots(\alpha - k + 1)}{k!}$$
+:::
+
+[IMAGE_1]
+
+## III. Opérations et choix de l’ordre
+
+1. **Produit** : multiplier, ranger par degré, **tronquer** à l’ordre $n$.
+2. **Quotient** ($g(0) \ne 0$) : $\frac{1}{g} = \frac{1}{g(0)} \times \frac{1}{1 + u}$, avec $\frac{1}{1 + u} = 1 - u + u^2 - \dots$
+3. **Composée** $g(u(x))$ : si $u \to 0$, substituer ; si $u \to b \ne 0$, isoler $b$ : $\mathrm{e}^u = \mathrm{e}^b\mathrm{e}^{u - b}$.
+4. **Puissance variable** : $u^v = \mathrm{e}^{v\ln u}$.
+
+::: methode À quel ordre développer ?
+Factoriser chaque morceau par son **terme prépondérant** : $x^pA(x) \times x^qB(x)$ demande $A$, $B$ à l’ordre $n - p - q$ ; $\frac{x^pA(x)}{x^qB(x)}$ demande $A$, $B$ à l’ordre $n - p + q$. En cas de compensation, pousser jusqu’au premier terme non nul.
+:::
+
+## IV. Étude locale
+
+1. $f(a + h) = c_ph^p + o(h^p)$, $c_p \ne 0$ $\Rightarrow$ $f(a + h) \sim c_ph^p$ : **limite**, **équivalent**, **signe**.
+2. **Tangente** $y = c_0 + c_1(x - a)$ ; écart $\sim c_p(x - a)^p$ : $p$ pair, au-dessus si $c_p \gt 0$, au-dessous si $c_p \lt 0$ ; $p$ impair, **inflexion**.
+3. **Extremum** ($f$ de classe $\mathcal{C}^2$, $a$ intérieur) : minimum local $\Rightarrow$ $f'(a) = 0$ et $f''(a) \ge 0$ ; $f'(a) = 0$ et $f''(a) \gt 0$ $\Rightarrow$ minimum local strict. Si $f''(a) = 0$ : premier terme non nul, $p$ pair ou impair.
+4. **Asymptote** : $f(x) = ax + b + \frac{c}{x^k} + o\left(\frac{1}{x^k}\right)$, $c \ne 0$ : droite $y = ax + b$, position par le signe de $\frac{c}{x^k}$.
+
+[IMAGE_2]
+
+[IMAGE_3]
+
+## V. Suites et développements asymptotiques
+
+1. Mêmes définitions et règles pour les suites ; $(\ln n)^\beta \ll n^\alpha \ll a^n \ll n! \ll n^n$ ($a \gt 1$).
+2. $H_n = \sum\limits_{k=1}^{n} \frac{1}{k} = \ln n + \gamma + o(1)$ ; en particulier $H_n \sim \ln n$.
+3. **Équation à paramètre** : encadrer, premier terme, puis **réinjecter** ; **réciproque** : Taylor-Young, puis identification dans $f(g(y)) = y$.
+4. $u_{n+1} = f(u_n) \to \ell$, $e_n = u_n - \ell$ : $e_{n+1} \sim f'(\ell)\,e_n$ si $f'(\ell) \ne 0$ ; $e_{n+1} \sim \frac{f''(\ell)}{2}e_n^2$ si $f'(\ell) = 0$ (Newton).
+5. **Wallis** : $W_n = \displaystyle\int_0^{\pi/2}\sin^n t\,\mathrm{d}t$, $(n + 1)W_{n+1}W_n = \frac{\pi}{2}$, $W_n \sim \sqrt{\frac{\pi}{2n}}$.
+
+::: formule Stirling et $\ln(n!)$
+$$n! \sim \sqrt{2\pi n}\left(\frac{n}{\mathrm{e}}\right)^n$$
+$$
+\begin{aligned}
+\ln(n!) = n\ln n &- n + \tfrac{1}{2}\ln(2\pi n) \\
+&+ o(1)
+\end{aligned}
+$$
+:::
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. **Sommer** des équivalents : $\tan x \sim x$ et $\sin x \sim x$, mais $\tan x - \sin x \sim \frac{x^3}{2}$.
+2. **Composer à gauche** : $f \sim g \not\Rightarrow \mathrm{e}^f \sim \mathrm{e}^g$ (il faut $f - g \to 0$).
+3. **Exposant variable** : $1 + \frac{1}{n} \sim 1$ mais $\left(1 + \frac{1}{n}\right)^n \to \mathrm{e}$.
+4. Écrire $f \sim 0$, ou croire que $f \sim g$ entraîne $f - g \to 0$.
+5. Développer à un **ordre insuffisant** (résultat faux ou « $0 = o(1)$ ») ; oublier le $o$ en cours de calcul.
+6. Composer avec $u$ qui ne tend pas vers $0$ ($\mathrm{e}^{\cos x}$, $\ln(\cos x)$ : isoler la limite).
+7. Dériver un DL ; croire qu’un DL d’ordre $2$ garantit $f''(a)$.
+8. Conclure à un extremum avec $f''(a) = 0$, ou au bord de l’intervalle.
+:::
+
+::: remarque Réflexe
+Avant de calculer : de quoi ai-je besoin (limite, équivalent, position) ? Quel est le terme prépondérant de chaque morceau ? Quel ordre en découle ? Puis calculer en écrivant le $o$ à chaque ligne.
+:::

@@ -35,7 +35,7 @@
         <div class="config-label">Rôle</div>
         <div class="config-value">
           <div class="role-badge" :class="userRole === 'parent' ? 'parent' : 'student'">
-            {{ userRole === 'parent' ? 'Parent' : 'Élève' }}
+            {{ userRole === 'parent' ? 'Parent' : userRole === 'teacher' ? 'Professeur' : 'Élève' }}
           </div>
         </div>
       </div>

@@ -1,0 +1,1770 @@
+=== Découverte - Limites : définition, limites à gauche et à droite, suites
+Id: 5634
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Cet exercice manipule les définitions de la partie I du cours.
+
+1. Montrer, à l’aide de la définition avec $\varepsilon$ et $\delta$, que $x^2 \xrightarrow[x \to 2]{} 4$. Donner un $\delta$ qui convient pour $\varepsilon = 10^{-2}$. La figure montre la situation pour $\varepsilon = 1$ : il s’agit de trouver un intervalle autour de $2$ sur lequel la courbe reste dans la bande.
+
+[IMAGE_1]
+
+2. Soit $f$ la fonction définie sur $\mathbb{R}^*$ par $f(x) = x\left\lfloor \dfrac{1}{x} \right\rfloor$.
+   - a) Montrer que $1 - x \lt f(x) \le 1$ pour $x \gt 0$, et que $1 \le f(x) \lt 1 - x$ pour $x \lt 0$. En déduire que $f$ se prolonge par continuité en $0$.
+   - b) Déterminer les limites à gauche et à droite de $f$ en $\frac{1}{2}$, ainsi que $f\left(\frac{1}{2}\right)$. La fonction $f$ est-elle continue en $\frac{1}{2}$ ? à gauche ? à droite ?
+3. Montrer que la fonction $\cos$ n’a pas de limite en $+\infty$, puis que la fonction « partie fractionnaire » $x \mapsto x - \lfloor x \rfloor$ n’a pas de limite en $+\infty$.
+4. Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \lfloor x \rfloor + \sqrt{x - \lfloor x \rfloor}$. Montrer que $g$ est continue sur $\mathbb{R}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une limite avec $\varepsilon$ et $\delta$
+
+::: methode
+On factorise l’écart : $|x^2 - 4| = |x - 2|\,|x + 2|$. Le facteur $|x - 2|$ est petit quand $x$ est proche de $2$ ; l’autre facteur est seulement **borné**. On le majore en imposant d’abord $|x - 2| \le 1$, puis on choisit $\delta$.
+:::
+
+::: etape Majorer l’écart près de $2$
+Si $|x - 2| \le 1$, alors $1 \le x \le 3$, donc $3 \le x + 2 \le 5$, et
+$$
+\begin{aligned}
+|x^2 - 4| &= |x - 2|\,|x + 2| \\
+&\le 5\,|x - 2|
+\end{aligned}
+$$
+:::
+
+::: etape Choisir $\delta$
+Soit $\varepsilon \gt 0$. Posons $\delta = \min\left(1, \frac{\varepsilon}{5}\right) \gt 0$. Si $|x - 2| \le \delta$, alors $|x - 2| \le 1$, donc la majoration précédente s’applique, et
+$$|x^2 - 4| \le 5\,|x - 2| \le 5 \times \frac{\varepsilon}{5} = \varepsilon$$
+:::
+
+::: etape Le cas $\varepsilon = 10^{-2}$
+$\delta = \min\left(1, \frac{10^{-2}}{5}\right) = 2 \times 10^{-3}$. Contrôle : si $|x - 2| \le 0{,}002$, alors $|x^2 - 4| \le 5 \times 0{,}002 = 0{,}01$.
+:::
+
+::: etape Sur la figure ($\varepsilon = 1$)
+La formule donne $\delta = \min\left(1, \frac{1}{5}\right) = \frac{1}{5}$. Sur $[1{,}8\,;2{,}2]$, la courbe reste dans la bande $[3\,;5]$ : en effet $1{,}8^2 = 3{,}24$ et $2{,}2^2 = 4{,}84$. Ce $\delta$ n’est pas le plus grand possible ($\sqrt{5} - 2 \approx 0{,}236$ conviendrait encore) : la définition demande seulement **un** $\delta$ qui convient.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour tout $\varepsilon \gt 0$, $\delta = \min\left(1, \frac{\varepsilon}{5}\right)$ convient : $x^2 \xrightarrow[x \to 2]{} 4$. Pour $\varepsilon = 10^{-2}$, on peut prendre $\delta = 0{,}002$.
+:::
+
+::: attention
+Le réel $\delta$ ne doit dépendre que de $\varepsilon$ (et de $a = 2$), jamais de $x$ : écrire « $\delta = \frac{\varepsilon}{|x + 2|}$ » n’a pas de sens. C’est pour cela qu’on majore d’abord $|x + 2|$ par une constante.
+:::
+
+## Question 2 : La fonction $x \mapsto x\left\lfloor \frac{1}{x} \right\rfloor$
+
+::: methode
+On ne sait pas calculer $\left\lfloor \frac{1}{x} \right\rfloor$, mais on sait l’encadrer : $y - 1 \lt \lfloor y \rfloor \le y$ pour tout réel $y$. On multiplie cet encadrement par $x$, **en tenant compte du signe** de $x$, puis on conclut par encadrement.
+:::
+
+::: etape a) Encadrement pour $x \gt 0$
+Avec $y = \frac{1}{x}$ : $\frac{1}{x} - 1 \lt \left\lfloor \frac{1}{x} \right\rfloor \le \frac{1}{x}$. On multiplie par $x \gt 0$, ce qui conserve le sens des inégalités :
+$$1 - x \lt f(x) \le 1$$
+:::
+
+::: etape a) Encadrement pour $x \lt 0$
+On multiplie le même encadrement par $x \lt 0$, ce qui **renverse** les inégalités :
+$$x \times \frac{1}{x} \le f(x) \lt x\left(\frac{1}{x} - 1\right)$$
+c’est-à-dire $1 \le f(x) \lt 1 - x$.
+:::
+
+::: etape a) Prolongement par continuité
+Quand $x$ tend vers $0$, $1 - x$ tend vers $1$. Par encadrement, $f(x) \longrightarrow 1$ quand $x \to 0^+$ et quand $x \to 0^-$. Les limites à gauche et à droite en $0$ existent et sont égales à $1$ : $\lim\limits_{x \to 0,\, x \ne 0} f(x) = 1$, réel. On prolonge $f$ par continuité en posant $f(0) = 1$.
+:::
+
+[IMAGE_3]
+
+::: etape b) Les limites en $\frac{1}{2}$
+- Si $\frac{1}{3} \lt x \lt \frac{1}{2}$, alors $2 \lt \frac{1}{x} \lt 3$, donc $\left\lfloor \frac{1}{x} \right\rfloor = 2$ et $f(x) = 2x$, qui tend vers $1$ quand $x \to \frac{1}{2}^-$.
+- Si $\frac{1}{2} \lt x \lt 1$, alors $1 \lt \frac{1}{x} \lt 2$, donc $\left\lfloor \frac{1}{x} \right\rfloor = 1$ et $f(x) = x$, qui tend vers $\frac{1}{2}$ quand $x \to \frac{1}{2}^+$.
+- Enfin, $f\left(\frac{1}{2}\right) = \frac{1}{2}\lfloor 2 \rfloor = 1$.
+:::
+
+::: resultat
+a) $f(x) \longrightarrow 1$ en $0$ : on prolonge $f$ par continuité avec $f(0) = 1$.
+
+b) $\lim\limits_{x \to \frac{1}{2}^-} f(x) = 1 = f\left(\frac{1}{2}\right)$ et $\lim\limits_{x \to \frac{1}{2}^+} f(x) = \frac{1}{2}$ : $f$ est continue à gauche en $\frac{1}{2}$, mais pas à droite, donc pas continue en $\frac{1}{2}$.
+:::
+
+::: attention
+Multiplier une inégalité par un réel **négatif** en renverse le sens : c’est l’erreur la plus fréquente dans le cas $x \lt 0$.
+:::
+
+## Question 3 : Deux fonctions sans limite en $+\infty$
+
+::: methode
+Pour montrer qu’une fonction n’a pas de limite, on utilise la caractérisation séquentielle « à l’envers » : on exhibe deux suites qui tendent vers $+\infty$ et dont les images ont des limites différentes.
+:::
+
+::: etape La fonction cosinus
+Les suites $x_n = 2n\pi$ et $y_n = \pi + 2n\pi$ tendent vers $+\infty$, et
+$$\cos x_n = 1 \longrightarrow 1$$
+$$\cos y_n = -1 \longrightarrow -1$$
+Si $\cos$ avait une limite $\ell$ en $+\infty$, les deux suites $(\cos x_n)$ et $(\cos y_n)$ tendraient vers $\ell$ : $\ell$ serait égal à la fois à $1$ et à $-1$, ce qui est impossible.
+:::
+
+::: etape La partie fractionnaire
+Avec $x_n = n$ et $y_n = n + \frac{1}{2}$, qui tendent vers $+\infty$ : $x_n - \lfloor x_n \rfloor = 0$ et $y_n - \lfloor y_n \rfloor = \frac{1}{2}$ pour tout $n$. Les deux suites d’images ont des limites différentes.
+:::
+
+::: resultat
+Ni $\cos$, ni $x \mapsto x - \lfloor x \rfloor$ n’ont de limite en $+\infty$.
+:::
+
+## Question 4 : Une fonction continue construite avec la partie entière
+
+::: methode
+Entre deux entiers consécutifs, la partie entière est constante : $g$ y est une fonction usuelle, continue. Il reste à étudier les points entiers, en calculant les limites à gauche et à droite.
+:::
+
+::: etape Entre deux entiers
+Soit $n \in \mathbb{Z}$. Sur $\left[n\,;n + 1\right[$, $\lfloor x \rfloor = n$, donc $g(x) = n + \sqrt{x - n}$. Cette expression est continue sur $\left[n\,;n + 1\right[$ (composée de fonctions continues). Ainsi $g$ est continue en tout point non entier, et continue à droite en $n$.
+:::
+
+::: etape À gauche d’un entier $n$
+Sur $\left[n - 1\,;n\right[$, $g(x) = n - 1 + \sqrt{x - (n - 1)}$. Quand $x \to n^-$, $x - (n - 1) \longrightarrow 1$, donc, par continuité de la racine carrée en $1$,
+$$g(x) \longrightarrow n - 1 + \sqrt{1} = n$$
+Or $g(n) = n + \sqrt{0} = n$ : $g$ est continue à gauche en $n$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$g$ est continue à gauche et à droite en chaque entier, et continue ailleurs : $g$ est continue sur $\mathbb{R}$.
+:::
+
+::: retenir
+Pour une fonction définie par morceaux, la continuité ne se joue qu’aux points de raccord : on y compare la limite à gauche, la limite à droite et la valeur de la fonction. Ici, le saut de $\lfloor x \rfloor$ (égal à $1$) est exactement compensé par celui de $\sqrt{x - \lfloor x \rfloor}$ (égal à $-1$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|x^2 - 4| \le 5|x - 2|$ si $|x - 2| \le 1$ ; $\delta = \min\left(1, \frac{\varepsilon}{5}\right)$ ; pour $\varepsilon = 10^{-2}$, $\delta = 0{,}002$.
+2. a) Encadrement par $\frac{1}{x} - 1 \lt \left\lfloor \frac{1}{x} \right\rfloor \le \frac{1}{x}$ ; $f(x) \longrightarrow 1$, prolongement $f(0) = 1$. b) Limite à gauche $1 = f\left(\frac{1}{2}\right)$, limite à droite $\frac{1}{2}$ : continue à gauche seulement.
+3. $\cos(2n\pi) = 1$ et $\cos(\pi + 2n\pi) = -1$ ; partie fractionnaire : $0$ en $n$, $\frac{1}{2}$ en $n + \frac{1}{2}$.
+4. Continue entre deux entiers ; en $n$, limites à gauche et à droite égales à $n = g(n)$.
+
+===
+
+=== Découverte - Valeurs intermédiaires et bornes atteintes : hypothèses et premières applications
+Id: 5635
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $f : [0\,;1] \to [0\,;1]$ continue. Montrer que $f$ admet un point fixe, c’est-à-dire un réel $c$ tel que $f(c) = c$. Le résultat subsiste-t-il pour une fonction continue de $\left[0\,;1\right[$ dans $\left[0\,;1\right[$ ?
+2. Montrer que toute fonction polynomiale à coefficients réels de degré impair s’annule au moins une fois sur $\mathbb{R}$.
+3. Soit $f$ une fonction continue sur un intervalle $I$, à valeurs dans $\mathbb{Z}$. Montrer que $f$ est constante.
+4. Soit $f$ continue sur un segment $[a\,;b]$, telle que $f(x) \gt 0$ pour tout $x \in [a\,;b]$. Montrer qu’il existe un réel $m \gt 0$ tel que $f(x) \ge m$ pour tout $x \in [a\,;b]$. Le résultat reste-t-il vrai sur $\left]0\,;1\right]$ ?
+5. Soit $h : x \mapsto \dfrac{1}{1 + x^2}$. Déterminer $h\big(\left]-1\,;2\right]\big)$ et $h(\mathbb{R})$. La courbe de $h$ est tracée ci-dessous.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un théorème de point fixe
+
+::: methode
+Chercher $c$ tel que $f(c) = c$, c’est chercher un zéro de $g : x \mapsto f(x) - x$. On étudie le signe de $g$ aux bornes et l’on applique le théorème des valeurs intermédiaires.
+:::
+
+::: etape Signe de $g$ aux bornes
+$g$ est continue sur $[0\,;1]$. Comme $f$ est à valeurs dans $[0\,;1]$ : $g(0) = f(0) \ge 0$ et $g(1) = f(1) - 1 \le 0$.
+:::
+
+::: etape Valeurs intermédiaires
+$0$ est compris entre $g(1)$ et $g(0)$ : il existe $c \in [0\,;1]$ tel que $g(c) = 0$, c’est-à-dire $f(c) = c$.
+:::
+
+::: etape Sur $\left[0\,;1\right[$, le résultat tombe
+La fonction $f : x \mapsto \frac{1 + x}{2}$ est continue sur $\left[0\,;1\right[$, à valeurs dans $\left[\frac{1}{2}\,;1\right[ \subset \left[0\,;1\right[$. L’équation $\frac{1 + x}{2} = x$ a pour seule solution $x = 1$, qui n’est pas dans $\left[0\,;1\right[$ : $f$ n’a pas de point fixe.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Toute fonction continue de $[0\,;1]$ dans $[0\,;1]$ a un point fixe ; c’est faux sur $\left[0\,;1\right[$ ($x \mapsto \frac{1 + x}{2}$).
+:::
+
+::: retenir
+Graphiquement, la courbe part d’un point au-dessus (ou sur) la diagonale $y = x$ et arrive à un point au-dessous (ou sur) : elle la traverse. Sur $\left[0\,;1\right[$, la courbe peut « s’échapper » par le coin $(1, 1)$, qui n’est pas atteint.
+:::
+
+## Question 2 : Polynômes de degré impair
+
+::: methode
+Un polynôme de degré impair tend vers $+\infty$ d’un côté et vers $-\infty$ de l’autre : il prend donc une valeur positive et une valeur négative, et l’on applique le théorème des valeurs intermédiaires entre les deux.
+:::
+
+::: etape Limites en $\pm\infty$
+Soit $P(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_0$, avec $n$ impair et $a_n \ne 0$. Quitte à remplacer $P$ par $-P$, qui a les mêmes racines, on suppose $a_n \gt 0$. Pour $x \ne 0$,
+$$P(x) = a_n x^n\left(1 + \sum_{k=0}^{n-1} \frac{a_k}{a_n}\,x^{k - n}\right)$$
+La parenthèse tend vers $1$ en $\pm\infty$, car $k - n \lt 0$. Comme $n$ est impair, $x^n \longrightarrow +\infty$ en $+\infty$ et $x^n \longrightarrow -\infty$ en $-\infty$. Donc $P(x) \longrightarrow +\infty$ en $+\infty$ et $P(x) \longrightarrow -\infty$ en $-\infty$.
+:::
+
+::: etape Changement de signe
+Par définition de ces limites, il existe un réel $A$ tel que $P(A) \gt 0$ et un réel $B$ tel que $P(B) \lt 0$. La fonction $P$ est continue sur $\mathbb{R}$ : par le théorème des valeurs intermédiaires, elle s’annule entre $B$ et $A$.
+:::
+
+::: resultat
+Toute fonction polynomiale réelle de degré impair a au moins une racine réelle.
+:::
+
+::: attention
+C’est faux en degré pair : $x \mapsto x^2 + 1$ ne s’annule pas sur $\mathbb{R}$. L’argument repose sur les limites **de signes contraires** aux deux bouts.
+:::
+
+## Question 3 : Une fonction continue à valeurs entières
+
+::: methode
+L’image d’un intervalle par une fonction continue est un intervalle. Or un intervalle inclus dans $\mathbb{Z}$ ne peut contenir deux entiers distincts.
+:::
+
+::: etape L’image est un intervalle d’entiers
+$f(I)$ est un intervalle (théorème du cours), inclus dans $\mathbb{Z}$. S’il contenait deux entiers $p \lt q$, il contiendrait tout le segment $[p\,;q]$, donc le réel $p + \frac{1}{2}$, qui n’est pas entier : c’est impossible.
+:::
+
+::: resultat
+$f(I)$ contient un seul élément : $f$ est constante sur $I$.
+:::
+
+## Question 4 : Une fonction strictement positive sur un segment
+
+::: methode
+« $f(x) \gt 0$ pour tout $x$ » ne suffit pas à trouver une **même** constante $m \gt 0$ pour tous les $x$ : il faut empêcher les valeurs de s’approcher de $0$. Sur un segment, le théorème des bornes atteintes fournit un minimum, qui est l’une des valeurs de $f$.
+:::
+
+::: etape Sur le segment $[a\,;b]$
+$f$ est continue sur le segment $[a\,;b]$ : elle atteint son minimum en un point $c$. Posons $m = f(c)$. Alors $m \gt 0$, puisque $f(c) \gt 0$, et $f(x) \ge m$ pour tout $x \in [a\,;b]$.
+:::
+
+::: etape Sur $\left]0\,;1\right]$, c’est faux
+La fonction $x \mapsto x$ est continue et strictement positive sur $\left]0\,;1\right]$, mais elle prend des valeurs aussi proches de $0$ qu’on veut : pour tout $m \gt 0$, le réel $x = \min\left(\frac{m}{2}, 1\right)$ vérifie $x \lt m$. Aucun $m \gt 0$ ne convient.
+:::
+
+::: resultat
+Sur un segment, $f \gt 0$ continue entraîne $f \ge m$ avec $m = \min f \gt 0$ ; sur $\left]0\,;1\right]$, ce n’est plus vrai.
+:::
+
+## Question 5 : Image d’intervalles par $h$
+
+::: methode
+$h$ est continue : l’image d’un intervalle est un intervalle. On le détermine grâce aux variations de $h$ : on cherche le plus grand et le plus petit élément, ou les bornes non atteintes.
+:::
+
+::: etape Variations de $h$
+$h$ est dérivable sur $\mathbb{R}$, avec $h'(x) = -\dfrac{2x}{(1 + x^2)^2}$, du signe de $-x$ : $h$ est croissante sur $\left]-\infty\,;0\right]$, décroissante sur $\left[0\,;+\infty\right[$, de maximum $h(0) = 1$. De plus $h \gt 0$ et $h(x) \longrightarrow 0$ en $\pm\infty$.
+:::
+
+::: etape L’intervalle $\left]-1\,;2\right]$
+- Sur $\left]-1\,;0\right]$, $h$ est croissante et continue : $h\big(\left]-1\,;0\right]\big) = \left]\frac{1}{2}\,;1\right]$, car $h(-1) = \frac{1}{2}$.
+- Sur $[0\,;2]$, $h$ est décroissante et continue : $h([0\,;2]) = \left[\frac{1}{5}\,;1\right]$, car $h(2) = \frac{1}{5}$.
+
+La réunion de ces deux images est $\left[\frac{1}{5}\,;1\right]$.
+:::
+
+::: etape La droite réelle
+$h(\mathbb{R})$ est un intervalle qui contient son maximum $1$, est inclus dans $\left]0\,;+\infty\right[$, et contient des valeurs $h(x)$ aussi proches de $0$ qu’on veut (limite en $+\infty$). Donc $h(\mathbb{R}) = \left]0\,;1\right]$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$h\big(\left]-1\,;2\right]\big) = \left[\frac{1}{5}\,;1\right]$ et $h(\mathbb{R}) = \left]0\,;1\right]$.
+:::
+
+::: attention
+- L’image d’un intervalle n’est pas l’intervalle formé par les images des bornes : ici, $h(-1) = \frac{1}{2} \gt h(2) = \frac{1}{5}$, et le maximum $1$ est atteint à l’intérieur, en $0$. Il faut toujours passer par les variations.
+- La nature de l’intervalle change : un intervalle semi-ouvert a ici pour image un segment, et l’intervalle ouvert $\mathbb{R}$ un intervalle semi-ouvert.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $g(x) = f(x) - x$ vérifie $g(0) \ge 0 \ge g(1)$ : point fixe par le théorème des valeurs intermédiaires ; contre-exemple sur $\left[0\,;1\right[$ : $x \mapsto \frac{1 + x}{2}$.
+2. $P \longrightarrow \pm\infty$ en $\pm\infty$ (degré impair) : changement de signe, donc une racine.
+3. $f(I)$ est un intervalle inclus dans $\mathbb{Z}$ : un singleton.
+4. $m = \min\limits_{[a\,;b]} f \gt 0$ (bornes atteintes) ; faux sur $\left]0\,;1\right]$ avec $x \mapsto x$.
+5. $h\big(\left]-1\,;2\right]\big) = \left[\frac{1}{5}\,;1\right]$ ; $h(\mathbb{R}) = \left]0\,;1\right]$.
+
+===
+
+=== Découverte - Dérivabilité en un point : demi-tangentes, raccords et vitesse instantanée
+Id: 5636
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $f : x \mapsto \sqrt{x^2 + x^4}$.
+   - a) Montrer que $f$ est continue sur $\mathbb{R}$ et dérivable sur $\mathbb{R}^*$.
+   - b) Étudier la dérivabilité à gauche et à droite de $f$ en $0$. La fonction $f$ est-elle dérivable en $0$ ? Interpréter graphiquement.
+2. Soient $a$, $b$ deux réels et $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \ln(1 + x)$ si $x \ge 0$ et $g(x) = ax^2 + bx$ si $x \lt 0$.
+   - a) Montrer que $g$ est continue sur $\mathbb{R}$.
+   - b) À l’aide du théorème de la limite de la dérivée, déterminer $b$ pour que $g$ soit dérivable en $0$. La fonction $g$ est-elle alors de classe $\mathcal{C}^1$ sur $\mathbb{R}$ ?
+   - c) Déterminer $a$ pour que, de plus, $g'$ soit dérivable en $0$.
+3. En reconnaissant des taux d’accroissement, déterminer
+   $$\lim_{x \to 0} \frac{\ln(1 + 3x)}{\mathrm{e}^{2x} - 1}$$
+   puis $\lim\limits_{x \to 0} \dfrac{\sqrt{1 + x} - 1}{\sin x}$.
+4. Un mobile se déplace sur un axe ; sa position à l’instant $t \in [0\,;4]$ (en secondes) est $p(t) = t^3 - 6t^2 + 9t$ (en mètres). Sa courbe est tracée ci-dessous.
+   - a) Calculer sa vitesse moyenne entre les instants $0$ et $4$.
+   - b) Déterminer les instants auxquels sa vitesse instantanée est égale à cette vitesse moyenne. Interpréter sur la figure.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une racine carrée et un point anguleux
+
+::: methode
+On simplifie d’abord : $x^2 + x^4 = x^2(1 + x^2)$, donc $f(x) = |x|\sqrt{1 + x^2}$. La valeur absolue annonce un comportement différent à gauche et à droite de $0$ : on calcule le taux d’accroissement de chaque côté.
+:::
+
+::: etape a) Continuité et dérivabilité hors de $0$
+$f(x) = |x|\sqrt{1 + x^2}$ est continue sur $\mathbb{R}$, comme produit de fonctions continues. Sur $\mathbb{R}^*$, $x^2 + x^4 \gt 0$, et la racine carrée est dérivable sur $\left]0\,;+\infty\right[$ : par composition, $f$ est dérivable sur $\mathbb{R}^*$.
+:::
+
+::: etape b) Taux d’accroissement en $0$
+Pour $x \ne 0$ :
+$$\frac{f(x) - f(0)}{x - 0} = \frac{|x|}{x}\sqrt{1 + x^2}$$
+Pour $x \gt 0$, il vaut $\sqrt{1 + x^2} \longrightarrow 1$ ; pour $x \lt 0$, il vaut $-\sqrt{1 + x^2} \longrightarrow -1$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f'_d(0) = 1$ et $f'_g(0) = -1$ : $f$ est dérivable à gauche et à droite en $0$, mais pas dérivable en $0$. La courbe présente en l’origine un point anguleux, avec les demi-tangentes $y = x$ (à droite) et $y = -x$ (à gauche).
+:::
+
+## Question 2 : Un raccord de classe $\mathcal{C}^1$, puis deux fois dérivable
+
+::: methode
+Les deux formules sont des fonctions usuelles, dérivables de chaque côté de $0$. Au point de raccord, on vérifie la continuité, puis on applique le théorème de la limite de la dérivée **de chaque côté** : il donne les dérivées à gauche et à droite sans calculer de taux d’accroissement.
+:::
+
+::: etape a) Continuité en $0$
+$g(0) = \ln 1 = 0$. Quand $x \to 0^+$, $\ln(1 + x) \longrightarrow 0$ ; quand $x \to 0^-$, $ax^2 + bx \longrightarrow 0$. Les limites à gauche et à droite valent $g(0)$ : $g$ est continue en $0$, et elle l’est ailleurs comme fonction usuelle.
+:::
+
+::: etape b) Dérivées à gauche et à droite
+$g$ est continue sur $\mathbb{R}$ et dérivable sur $\mathbb{R}^*$, avec
+- pour $x \gt 0$ : $g'(x) = \dfrac{1}{1 + x} \longrightarrow 1$ quand $x \to 0^+$ ;
+- pour $x \lt 0$ : $g'(x) = 2ax + b \longrightarrow b$ quand $x \to 0^-$.
+
+Le théorème de la limite de la dérivée, appliqué de chaque côté, donne $g'_d(0) = 1$ et $g'_g(0) = b$. Donc $g$ est dérivable en $0$ si et seulement si $b = 1$, et alors $g'(0) = 1$.
+:::
+
+::: etape b) Classe $\mathcal{C}^1$
+Avec $b = 1$, $g'(x)$ tend vers $1 = g'(0)$ des deux côtés : $g'$ est continue en $0$, et elle l’est ailleurs. Donc $g$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$, quel que soit $a$.
+:::
+
+::: etape c) Dérivée seconde
+On applique le même théorème à $g'$, continue sur $\mathbb{R}$ et dérivable sur $\mathbb{R}^*$ :
+- pour $x \gt 0$ : $g''(x) = -\dfrac{1}{(1 + x)^2} \longrightarrow -1$ ;
+- pour $x \lt 0$ : $g''(x) = 2a \longrightarrow 2a$.
+
+Donc $g'$ est dérivable en $0$ si et seulement si $2a = -1$, soit $a = -\frac{1}{2}$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$b = 1$ : $g$ est dérivable en $0$, et même de classe $\mathcal{C}^1$ sur $\mathbb{R}$. Si de plus $a = -\frac{1}{2}$, $g'$ est dérivable en $0$, avec $g''(0) = -1$ ; comme $g''$ tend vers $-1$ des deux côtés, $g$ est alors de classe $\mathcal{C}^2$.
+:::
+
+::: retenir
+Le raccord $g(x) = x - \frac{x^2}{2}$ pour $x \lt 0$ est le seul polynôme de degré au plus $2$ qui « colle » à $\ln(1 + x)$ jusqu’à la dérivée seconde en $0$. On retrouvera ce polynôme dans le chapitre « Analyse asymptotique ».
+:::
+
+## Question 3 : Des limites qui sont des nombres dérivés
+
+::: methode
+Une forme indéterminée $\frac{0}{0}$ en $0$ cache souvent deux taux d’accroissement : on divise numérateur et dénominateur par $x$, et chaque quotient tend vers un nombre dérivé connu.
+:::
+
+::: etape Première limite
+Pour $x \ne 0$ voisin de $0$ :
+$$\frac{\ln(1 + 3x)}{\mathrm{e}^{2x} - 1} = \frac{\dfrac{\ln(1 + 3x)}{x}}{\dfrac{\mathrm{e}^{2x} - 1}{x}}$$
+- $\frac{\ln(1 + 3x)}{x} = 3 \times \frac{\ln(1 + u) - \ln 1}{u}$ avec $u = 3x$ : c’est $3$ fois le taux d’accroissement de $\ln$ en $1$, qui tend vers $3\ln'(1) = 3$ (composition, $u \ne 0$).
+- $\frac{\mathrm{e}^{2x} - 1}{x} = 2 \times \frac{\mathrm{e}^{v} - \mathrm{e}^0}{v}$ avec $v = 2x$, qui tend vers $2\exp'(0) = 2$.
+:::
+
+::: etape Seconde limite
+De même, $\dfrac{\sqrt{1 + x} - 1}{\sin x} = \dfrac{\frac{\sqrt{1 + x} - 1}{x}}{\frac{\sin x}{x}}$. Le numérateur tend vers la dérivée de $t \mapsto \sqrt{1 + t}$ en $0$, égale à $\frac{1}{2}$ ; le dénominateur vers $\sin'(0) = \cos 0 = 1$.
+:::
+
+::: resultat
+$$\lim_{x \to 0} \frac{\ln(1 + 3x)}{\mathrm{e}^{2x} - 1} = \frac{3}{2}$$
+$$\lim_{x \to 0} \frac{\sqrt{1 + x} - 1}{\sin x} = \frac{1}{2}$$
+:::
+
+## Question 4 : Vitesse moyenne et vitesse instantanée
+
+::: methode
+La vitesse moyenne est le taux d’accroissement de la position, $\frac{p(4) - p(0)}{4 - 0}$ ; la vitesse instantanée est la dérivée $p'(t)$. L’égalité des accroissements finis garantit qu’elles coïncident à un instant au moins ; ici, on peut calculer ces instants.
+:::
+
+::: etape a) Vitesse moyenne
+$p(0) = 0$ et $p(4) = 64 - 96 + 36 = 4$. La vitesse moyenne vaut $\frac{4 - 0}{4} = 1$ m/s.
+:::
+
+::: etape b) Les instants cherchés
+$p'(t) = 3t^2 - 12t + 9$. L’équation $p'(t) = 1$ s’écrit $3t^2 - 12t + 8 = 0$, de discriminant $144 - 96 = 48$ :
+$$t = \frac{12 \pm \sqrt{48}}{6} = 2 \pm \frac{2\sqrt{3}}{3}$$
+soit $t_1 \approx 0{,}845$ s et $t_2 \approx 3{,}155$ s, tous deux dans $\left]0\,;4\right[$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+Vitesse moyenne : $1$ m/s. Elle est atteinte aux instants $t = 2 \pm \frac{2\sqrt{3}}{3}$ ; en ces points, la tangente à la courbe de $p$ est parallèle à la corde qui joint $(0, 0)$ à $(4, 4)$.
+:::
+
+::: attention
+La vitesse moyenne ($1$ m/s) n’est pas la distance parcourue divisée par la durée : entre $t = 1$ et $t = 3$, $p'(t) \lt 0$ et le mobile recule. Il parcourt en tout $4 + 4 + 4 = 12$ mètres, pour un déplacement de $4$ mètres seulement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f(x) = |x|\sqrt{1 + x^2}$ ; $f'_d(0) = 1$, $f'_g(0) = -1$ : point anguleux, pas dérivable en $0$.
+2. a) Limites à gauche et à droite nulles. b) $b = 1$ ; $g$ est alors de classe $\mathcal{C}^1$. c) $a = -\frac{1}{2}$.
+3. $\frac{3}{2}$ et $\frac{1}{2}$.
+4. a) $1$ m/s. b) $t = 2 \pm \frac{2\sqrt{3}}{3}$, soit $t \approx 0{,}845$ s et $t \approx 3{,}155$ s.
+
+===
+
+=== Découverte - Inégalité des accroissements finis : fonctions lipschitziennes, cas complexe et suite contractante
+Id: 5637
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+1. Soit $R \gt 0$.
+   - a) Montrer que $x \mapsto x^2$ est $2R$-lipschitzienne sur $[-R\,;R]$.
+   - b) Montrer qu’elle n’est lipschitzienne sur $\mathbb{R}$ pour aucune constante $K$.
+2. Soient $f : I \to J$ une fonction $K$-lipschitzienne et $g : J \to \mathbb{R}$ une fonction $L$-lipschitzienne. Montrer que $g \circ f$ est $KL$-lipschitzienne. En déduire que $x \mapsto \sin(x^2)$ est $2R$-lipschitzienne sur $[-R\,;R]$.
+3. **Un cas complexe.** On pose $\varphi(t) = \mathrm{e}^{\mathrm{i}t}$ pour $t$ réel.
+   - a) À l’aide de l’inégalité des accroissements finis pour les fonctions à valeurs complexes, montrer que $\left|\mathrm{e}^{\mathrm{i}b} - \mathrm{e}^{\mathrm{i}a}\right| \le |b - a|$ pour tous réels $a$ et $b$. Interpréter géométriquement.
+   - b) Calculer $\left|\mathrm{e}^{\mathrm{i}x} - 1\right|$ de deux façons, et en déduire que $|\sin u| \le |u|$ et $1 - \cos x \le \frac{x^2}{2}$ pour tous réels $u$ et $x$.
+4. **Une suite contractante.** Soit $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = \ln(2 + u_n)$. On pose $f(x) = \ln(2 + x)$.
+   - a) Montrer que l’intervalle $[1\,;2]$ est stable par $f$, et que $f$ admet un unique point fixe $\alpha$ dans $[1\,;2]$.
+   - b) Montrer que $|u_n - \alpha| \le \dfrac{1}{3^n}$ pour tout $n \in \mathbb{N}$. Conclure.
+   - c) Déterminer un rang $N$ à partir duquel $|u_n - \alpha| \le 10^{-6}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La fonction carré
+
+::: methode
+Sur un segment, on majore $|f'|$ et l’on applique l’inégalité des accroissements finis. Sur $\mathbb{R}$, on montre que les pentes des cordes ne sont pas bornées.
+:::
+
+::: etape a) Sur $[-R\,;R]$
+La dérivée de $x \mapsto x^2$ est $x \mapsto 2x$, et $|2x| \le 2R$ sur $[-R\,;R]$. Par l’inégalité des accroissements finis, $|x^2 - y^2| \le 2R\,|x - y|$ pour tous $x$, $y$ de $[-R\,;R]$.
+:::
+
+::: etape b) Sur $\mathbb{R}$
+Supposons $|x^2 - y^2| \le K|x - y|$ pour tous réels $x$, $y$. Avec $x = n + 1$ et $y = n$ :
+$$|x^2 - y^2| = 2n + 1 \le K$$
+pour tout $n \in \mathbb{N}$, ce qui est impossible.
+:::
+
+::: resultat
+$x \mapsto x^2$ est $2R$-lipschitzienne sur $[-R\,;R]$, mais n’est pas lipschitzienne sur $\mathbb{R}$ : la pente $x + y$ de la corde entre $x$ et $y$ n’est pas bornée.
+:::
+
+## Question 2 : Composée de fonctions lipschitziennes
+
+::: methode
+On enchaîne les deux inégalités : celle de $g$, appliquée aux points $f(x)$ et $f(y)$ de $J$, puis celle de $f$.
+:::
+
+::: etape Composée
+Pour $x$, $y$ dans $I$ :
+$$
+\begin{aligned}
+&\big|g(f(x)) - g(f(y))\big| \\
+&\le L\,|f(x) - f(y)| \\
+&\le LK\,|x - y|
+\end{aligned}
+$$
+:::
+
+::: etape Application
+$\sin$ est $1$-lipschitzienne sur $\mathbb{R}$, car $|\sin'| = |\cos| \le 1$, et $x \mapsto x^2$ est $2R$-lipschitzienne sur $[-R\,;R]$ (question 1).
+:::
+
+::: resultat
+$g \circ f$ est $KL$-lipschitzienne ; $x \mapsto \sin(x^2)$ est $2R$-lipschitzienne sur $[-R\,;R]$.
+:::
+
+## Question 3 : La corde est plus courte que l’arc
+
+::: methode
+L’égalité des accroissements finis est fausse pour les fonctions à valeurs complexes, mais l’**inégalité** reste vraie pour une fonction de classe $\mathcal{C}^1$ : il suffit de majorer le module de la dérivée.
+:::
+
+::: etape a) Inégalité des accroissements finis
+$\varphi$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$, avec $\varphi'(t) = \mathrm{i}\,\mathrm{e}^{\mathrm{i}t}$, donc $|\varphi'(t)| = 1$. Sur le segment d’extrémités $a$ et $b$, l’inégalité des accroissements finis donne
+$$\left|\mathrm{e}^{\mathrm{i}b} - \mathrm{e}^{\mathrm{i}a}\right| \le 1 \times |b - a|$$
+:::
+
+::: etape a) Interprétation
+Les points $A$ et $B$ d’affixes $\mathrm{e}^{\mathrm{i}a}$ et $\mathrm{e}^{\mathrm{i}b}$ sont sur le cercle unité. Le membre de gauche est la longueur de la corde $[AB]$ ; si $|b - a| \le 2\pi$, le membre de droite est la longueur d’un arc de cercle qui joint $A$ à $B$. La corde est plus courte que l’arc. En cinématique : un point qui parcourt le cercle à vitesse $1$ se déplace, en ligne droite, d’au plus la durée écoulée.
+:::
+
+[IMAGE_1]
+
+::: etape b) Deux calculs de $\left|\mathrm{e}^{\mathrm{i}x} - 1\right|$
+- Par l’angle moitié :
+  $$
+  \begin{aligned}
+  \mathrm{e}^{\mathrm{i}x} - 1 &= \mathrm{e}^{\mathrm{i}x/2}\left(\mathrm{e}^{\mathrm{i}x/2} - \mathrm{e}^{-\mathrm{i}x/2}\right) \\
+  &= \mathrm{e}^{\mathrm{i}x/2} \times 2\mathrm{i}\sin\frac{x}{2}
+  \end{aligned}
+  $$
+  donc $\left|\mathrm{e}^{\mathrm{i}x} - 1\right| = 2\left|\sin\frac{x}{2}\right|$.
+- Par les parties réelle et imaginaire : $\left|\mathrm{e}^{\mathrm{i}x} - 1\right|^2 = (\cos x - 1)^2 + \sin^2 x$, qui vaut $2 - 2\cos x$.
+:::
+
+::: etape b) Les deux inégalités
+La question a), avec $a = 0$ et $b = x$, donne $\left|\mathrm{e}^{\mathrm{i}x} - 1\right| \le |x|$.
+- Avec le premier calcul : $2\left|\sin\frac{x}{2}\right| \le |x|$, c’est-à-dire $|\sin u| \le |u|$ en posant $u = \frac{x}{2}$, qui décrit $\mathbb{R}$.
+- Avec le second : $2 - 2\cos x \le x^2$, c’est-à-dire $1 - \cos x \le \frac{x^2}{2}$.
+:::
+
+::: resultat
+$\left|\mathrm{e}^{\mathrm{i}b} - \mathrm{e}^{\mathrm{i}a}\right| \le |b - a|$ (corde plus courte que l’arc) ; pour tous réels, $|\sin u| \le |u|$ et $1 - \cos x \le \frac{x^2}{2}$.
+:::
+
+::: attention
+On ne peut pas écrire « il existe $c$ tel que $\mathrm{e}^{\mathrm{i}b} - \mathrm{e}^{\mathrm{i}a} = \mathrm{i}\,\mathrm{e}^{\mathrm{i}c}(b - a)$ » : l’égalité des accroissements finis est fausse pour les fonctions complexes. Par exemple, pour $a = 0$ et $b = 2\pi$, le membre de gauche est nul, alors que le membre de droite a pour module $2\pi$.
+:::
+
+## Question 4 : Une suite contractante
+
+::: methode
+On suit la méthode du cours : un intervalle stable, un point fixe, puis une majoration $|f'| \le k \lt 1$ sur cet intervalle, qui donne $|u_n - \alpha| \le k^n|u_0 - \alpha|$ par l’inégalité des accroissements finis.
+:::
+
+::: etape a) Intervalle stable
+$f$ est croissante sur $[1\,;2]$, donc $f([1\,;2]) = [\ln 3\,;\ln 4]$. Or $\ln 3 \ge 1$, car $3 \ge \mathrm{e}$, et $\ln 4 \le 2$, car $4 \le \mathrm{e}^2$. Donc $f([1\,;2]) \subset [1\,;2]$.
+:::
+
+::: etape a) Unique point fixe
+Soit $\psi(x) = \ln(2 + x) - x$ sur $[1\,;2]$. Elle est dérivable, avec $\psi'(x) = \frac{1}{2 + x} - 1 \lt 0$ : $\psi$ est continue et strictement décroissante. De plus $\psi(1) = \ln 3 - 1 \gt 0$ et $\psi(2) = \ln 4 - 2 \lt 0$. Par le théorème des valeurs intermédiaires et la stricte monotonie, $\psi$ s’annule en un unique point $\alpha$ de $[1\,;2]$.
+:::
+
+::: etape b) Majoration de l’écart
+Par récurrence, $u_n \in [1\,;2]$ pour tout $n$ (intervalle stable, $u_0 = 1$). Sur $[1\,;2]$, $|f'(x)| = \frac{1}{2 + x} \le \frac{1}{3}$. L’inégalité des accroissements finis, entre $u_n$ et $\alpha$, donne
+$$
+\begin{aligned}
+|u_{n+1} - \alpha| &= |f(u_n) - f(\alpha)| \\
+&\le \frac{1}{3}\,|u_n - \alpha|
+\end{aligned}
+$$
+Par récurrence, $|u_n - \alpha| \le \frac{1}{3^n}|u_0 - \alpha| \le \frac{1}{3^n}$, car $u_0$ et $\alpha$ sont dans $[1\,;2]$.
+:::
+
+[IMAGE_2]
+
+::: etape c) Un rang explicite
+Il suffit que $3^n \ge 10^6$. Comme $3^{12} = 531\,441$ et $3^{13} = 1\,594\,323$, le rang $N = 13$ convient.
+:::
+
+::: resultat
+$|u_n - \alpha| \le 3^{-n} \longrightarrow 0$ : $(u_n)$ converge vers $\alpha \approx 1{,}146$, et $|u_n - \alpha| \le 10^{-6}$ dès que $n \ge 13$.
+:::
+
+::: retenir
+L’hypothèse $|f'| \le k \lt 1$ doit être vérifiée sur un intervalle **stable** qui contient tous les termes et le point fixe. Ici, $|f'(x)| = \frac{1}{2 + x}$ vaut $\frac{1}{2}$ en $0$ : il fallait bien choisir l’intervalle $[1\,;2]$ pour obtenir $k = \frac{1}{3}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $|2x| \le 2R$ sur $[-R\,;R]$. b) $(n + 1)^2 - n^2 = 2n + 1$ n’est pas borné.
+2. On enchaîne $|g(f(x)) - g(f(y))| \le L|f(x) - f(y)|$ et $|f(x) - f(y)| \le K|x - y|$ ; $\sin$ est $1$-lipschitzienne.
+3. a) $|\varphi'| = 1$ : la corde est plus courte que l’arc. b) $\left|\mathrm{e}^{\mathrm{i}x} - 1\right| = 2\left|\sin\frac{x}{2}\right|$ et $\left|\mathrm{e}^{\mathrm{i}x} - 1\right|^2 = 2 - 2\cos x$.
+4. a) $f([1\,;2]) = [\ln 3\,;\ln 4] \subset [1\,;2]$ ; $\psi = f - \mathrm{id}$ strictement décroissante. b) $|f'| \le \frac{1}{3}$ sur $[1\,;2]$. c) $N = 13$.
+
+===
+
+=== Entraînement - Caractérisation séquentielle, densité et équations fonctionnelles
+Id: 5638
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On utilise la densité de $\mathbb{Q}$ et de $\mathbb{R} \setminus \mathbb{Q}$ sous sa forme séquentielle (chapitre « Nombres réels et suites numériques ») : tout réel est limite d’une suite de rationnels, et limite d’une suite d’irrationnels.
+
+1. Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = x$ si $x \in \mathbb{Q}$ et $g(x) = 0$ si $x \notin \mathbb{Q}$. Montrer que $g$ est continue en $0$, et en aucun autre point.
+2. Soit $f : \mathbb{R} \to \mathbb{R}$, continue en $0$, telle que $f(2x) = f(x)$ pour tout réel $x$. Montrer que $f$ est constante.
+3. **L’équation de Cauchy.** On cherche les fonctions $f : \mathbb{R} \to \mathbb{R}$ continues telles que $f(x + y) = f(x) + f(y)$ pour tous réels $x$ et $y$. Soit $f$ une telle fonction ; on pose $a = f(1)$.
+   - a) Calculer $f(0)$, puis montrer que $f$ est impaire.
+   - b) Montrer que $f(nx) = n f(x)$ pour tout $n \in \mathbb{Z}$ et tout réel $x$.
+   - c) En déduire que $f(r) = ar$ pour tout rationnel $r$.
+   - d) Conclure : déterminer toutes les solutions du problème.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une fonction continue en un seul point
+
+::: methode
+En $0$, on majore $|g(x)|$ par $|x|$. En un réel $a \ne 0$, on utilise la caractérisation séquentielle « à l’envers » : une suite de rationnels et une suite d’irrationnels qui tendent vers $a$ ont des images de limites différentes.
+:::
+
+::: etape Continuité en $0$
+Pour tout réel $x$, $g(x)$ vaut $x$ ou $0$, donc $|g(x) - g(0)| = |g(x)| \le |x|$. Comme $|x| \longrightarrow 0$ quand $x \to 0$, on a $g(x) \longrightarrow 0 = g(0)$ : $g$ est continue en $0$.
+:::
+
+::: etape Discontinuité en $a \ne 0$
+Soit $a \ne 0$. Il existe une suite $(r_n)$ de rationnels et une suite $(s_n)$ d’irrationnels qui tendent vers $a$. Alors
+$$g(r_n) = r_n \longrightarrow a$$
+$$g(s_n) = 0 \longrightarrow 0$$
+Si $g$ était continue en $a$, ces deux suites tendraient toutes deux vers $g(a)$ : leurs limites, $a$ et $0$, seraient égales, ce qui est impossible puisque $a \ne 0$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$g$ est continue en $0$ et discontinue en tout réel non nul.
+:::
+
+::: retenir
+La continuité est une propriété **locale**, point par point : une fonction peut n’être continue qu’en un seul point. Graphiquement, la courbe de $g$ est faite de deux « droites trouées », $y = x$ et $y = 0$, qui ne se rejoignent qu’à l’origine.
+:::
+
+## Question 2 : Une équation fonctionnelle et la continuité en $0$
+
+::: methode
+On utilise la relation pour **rapprocher** $x$ de $0$ sans changer la valeur de $f$, puis la continuité en $0$, sous forme séquentielle.
+:::
+
+::: etape Itérer la relation
+Soit $x$ un réel fixé. Montrons par récurrence que $f(x) = f\left(\frac{x}{2^n}\right)$ pour tout $n \in \mathbb{N}$. C’est vrai pour $n = 0$. Si c’est vrai au rang $n$, la relation appliquée au réel $\frac{x}{2^{n+1}}$ donne
+$$
+\begin{aligned}
+f\left(\frac{x}{2^n}\right) &= f\left(2 \times \frac{x}{2^{n+1}}\right) \\
+&= f\left(\frac{x}{2^{n+1}}\right)
+\end{aligned}
+$$
+d’où le rang $n + 1$.
+:::
+
+::: etape Passer à la limite
+La suite $\left(\frac{x}{2^n}\right)$ tend vers $0$, et $f$ est continue en $0$ : $f\left(\frac{x}{2^n}\right) \longrightarrow f(0)$. Or cette suite est constante, égale à $f(x)$. Par unicité de la limite, $f(x) = f(0)$.
+:::
+
+::: resultat
+$f(x) = f(0)$ pour tout réel $x$ : $f$ est constante.
+:::
+
+::: attention
+L’hypothèse de continuité en $0$ est indispensable : la fonction « signe », égale à $1$ sur $\left]0\,;+\infty\right[$, à $-1$ sur $\left]-\infty\,;0\right[$ et à $0$ en $0$, vérifie $f(2x) = f(x)$ sans être constante.
+:::
+
+## Question 3 : L’équation de Cauchy
+
+::: methode
+C’est un raisonnement par analyse-synthèse. On détermine $f$ successivement sur $\mathbb{N}$, $\mathbb{Z}$ et $\mathbb{Q}$ par des calculs **algébriques**, puis sur $\mathbb{R}$ grâce à la **densité** de $\mathbb{Q}$ et à la **continuité**.
+:::
+
+::: etape a) Valeur en $0$ et imparité
+Avec $x = y = 0$ : $f(0) = 2f(0)$, donc $f(0) = 0$. Avec $y = -x$ : $0 = f(0) = f(x) + f(-x)$, donc $f(-x) = -f(x)$.
+:::
+
+::: etape b) Multiples entiers
+Pour $n \in \mathbb{N}$, par récurrence : $f(0 \times x) = 0 = 0 \times f(x)$ et, si $f(nx) = nf(x)$, alors
+$$
+\begin{aligned}
+f\big((n + 1)x\big) &= f(nx) + f(x) \\
+&= (n + 1)f(x)
+\end{aligned}
+$$
+Pour $n \lt 0$, on a $-n \gt 0$, et l’imparité donne
+$$
+\begin{aligned}
+f(nx) &= -f(-nx) \\
+&= -(-n)f(x) = nf(x)
+\end{aligned}
+$$
+:::
+
+::: etape c) Valeurs rationnelles
+Soit $r = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$. D’après b), appliqué deux fois :
+$$
+\begin{aligned}
+q\,f\left(\frac{p}{q}\right) &= f\left(q \times \frac{p}{q}\right) = f(p) \\
+&= p\,f(1) = pa
+\end{aligned}
+$$
+donc $f(r) = \frac{p}{q}\,a = ar$.
+:::
+
+::: etape d) Analyse : toutes les valeurs
+Soit $x$ un réel et $(r_n)$ une suite de rationnels qui tend vers $x$. Par continuité de $f$ en $x$, $f(r_n) \longrightarrow f(x)$. Mais $f(r_n) = a\,r_n \longrightarrow ax$. Par unicité de la limite, $f(x) = ax$.
+:::
+
+::: etape d) Synthèse
+Réciproquement, pour tout réel $a$, la fonction $x \mapsto ax$ est continue et vérifie $a(x + y) = ax + ay$.
+:::
+
+::: resultat
+Les solutions sont les fonctions linéaires $x \mapsto ax$, avec $a \in \mathbb{R}$.
+:::
+
+::: retenir
+Deux fonctions continues sur $\mathbb{R}$ qui coïncident sur $\mathbb{Q}$ sont égales : c’est la combinaison « densité + caractérisation séquentielle de la continuité ». Elle sert dans toutes les équations fonctionnelles de ce type.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|g(x)| \le |x|$ : continue en $0$ ; en $a \ne 0$, rationnels $r_n \to a$ et irrationnels $s_n \to a$ donnent $g(r_n) \to a$ et $g(s_n) \to 0$.
+2. $f(x) = f\left(\frac{x}{2^n}\right) \longrightarrow f(0)$, donc $f(x) = f(0)$.
+3. a) $f(0) = 0$, $f$ impaire. b) Récurrence, puis imparité. c) $qf\left(\frac{p}{q}\right) = pa$. d) $f(x) = \lim f(r_n) = ax$ : solutions $x \mapsto ax$.
+
+===
+
+=== Entraînement - Continuité et injectivité : monotonie, bijections et tangentes verticales
+Id: 5639
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Montrer qu’il n’existe aucune fonction continue $f : \mathbb{R} \to \mathbb{R}$ telle que $f\big(f(x)\big) = -x$ pour tout réel $x$.
+2. Soit $f$ une bijection continue de $[0\,;1]$ sur $[0\,;1]$. Montrer que $\{f(0), f(1)\} = \{0, 1\}$.
+3. Soit $\varphi : x \mapsto x + \sin x$, dont la courbe est tracée ci-dessous sur $[0\,;2\pi]$.
+   - a) Montrer que $\varphi$ est strictement croissante sur $\mathbb{R}$.
+   - b) Montrer que $\varphi$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}$, dont la réciproque $\psi$ est continue et strictement croissante.
+   - c) Déterminer l’ensemble des réels $y$ en lesquels $\psi$ est dérivable, et exprimer alors $\psi'(y)$ à l’aide de $\psi(y)$. Calculer $\psi'\left(1 + \frac{\pi}{2}\right)$.
+   - d) Que se passe-t-il au point d’abscisse $\pi$ ? Interpréter sur les courbes de $\varphi$ et de $\psi$.
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Pas de « racine carrée continue » de $-\mathrm{Id}$
+
+::: methode
+L’hypothèse rend $f$ injective. Or une fonction continue et injective sur un intervalle est strictement monotone : on en déduit le sens de variation de $f \circ f$, incompatible avec celui de $x \mapsto -x$.
+:::
+
+::: etape $f$ est injective
+Si $f(x) = f(y)$, alors $f\big(f(x)\big) = f\big(f(y)\big)$, c’est-à-dire $-x = -y$, donc $x = y$.
+:::
+
+::: etape $f$ est strictement monotone
+$f$ est continue et injective sur l’intervalle $\mathbb{R}$ : elle est strictement monotone (théorème du cours).
+:::
+
+::: etape $f \circ f$ est croissante
+- Si $f$ est strictement croissante, $f \circ f$ l’est aussi.
+- Si $f$ est strictement décroissante et $x \lt y$, alors $f(x) \gt f(y)$, puis $f\big(f(x)\big) \lt f\big(f(y)\big)$ : $f \circ f$ est encore strictement croissante.
+:::
+
+::: etape Contradiction
+Or $f \circ f$ est la fonction $x \mapsto -x$, strictement décroissante : par exemple, $0 \lt 1$, mais $f\big(f(0)\big) = 0 \gt -1 = f\big(f(1)\big)$.
+:::
+
+::: resultat
+Aucune fonction continue $f : \mathbb{R} \to \mathbb{R}$ ne vérifie $f \circ f = -\mathrm{Id}_{\mathbb{R}}$.
+:::
+
+::: retenir
+Composer deux fonctions de même sens de variation donne une fonction croissante, quel que soit ce sens : une « racine carrée » continue d’une fonction décroissante ne peut pas exister.
+:::
+
+## Question 2 : Une bijection continue du segment $[0\,;1]$
+
+::: methode
+Une bijection est injective ; continue sur un intervalle, elle est donc strictement monotone, et l’image du segment se lit sur les valeurs aux bornes.
+:::
+
+::: etape Deux cas
+$f$ est strictement monotone.
+- Si elle est croissante, $f([0\,;1]) = [f(0)\,;f(1)]$. Comme $f$ est surjective sur $[0\,;1]$, $[f(0)\,;f(1)] = [0\,;1]$, donc $f(0) = 0$ et $f(1) = 1$.
+- Si elle est décroissante, de même $[f(1)\,;f(0)] = [0\,;1]$, donc $f(1) = 0$ et $f(0) = 1$.
+:::
+
+::: resultat
+Dans les deux cas, $\{f(0), f(1)\} = \{0, 1\}$ : une bijection continue de $[0\,;1]$ échange ou fixe les deux extrémités.
+:::
+
+## Question 3 : La fonction $x \mapsto x + \sin x$ et sa réciproque
+
+::: methode
+La dérivée $\varphi' = 1 + \cos$ est positive, mais s’annule : on utilise la caractérisation de la **stricte** monotonie. Le théorème de la bijection donne ensuite $\psi$, et le théorème de dérivation d’une réciproque dit exactement où $\psi$ est dérivable : là où $\varphi'$ ne s’annule pas.
+:::
+
+::: etape a) Stricte croissance
+$\varphi$ est dérivable sur $\mathbb{R}$ et $\varphi'(x) = 1 + \cos x \ge 0$. De plus, $\varphi'(x) = 0$ si et seulement si $\cos x = -1$, c’est-à-dire $x \in \pi + 2\pi\mathbb{Z}$ : ces points sont espacés de $2\pi$, donc $\varphi'$ ne s’annule qu’en un nombre fini de points de tout segment, et n’est identiquement nulle sur aucun intervalle de longueur non nulle. D’après le cours, $\varphi$ est strictement croissante sur $\mathbb{R}$.
+:::
+
+::: etape b) Bijection
+$\varphi$ est continue et strictement croissante sur $\mathbb{R}$. Comme $x - 1 \le \varphi(x) \le x + 1$, on a $\varphi(x) \longrightarrow +\infty$ en $+\infty$ (minoration) et $\varphi(x) \longrightarrow -\infty$ en $-\infty$ (majoration). Le théorème de la bijection affirme que $\varphi$ est une bijection de $\mathbb{R}$ sur $\left]-\infty\,;+\infty\right[ = \mathbb{R}$, de réciproque $\psi$ continue et strictement croissante.
+:::
+
+::: etape c) Dérivabilité de $\psi$
+Soit $y \in \mathbb{R}$ et $x = \psi(y)$. D’après le théorème de dérivation d’une réciproque, $\psi$ est dérivable en $y$ si $\varphi'(x) \ne 0$, avec $\psi'(y) = \frac{1}{\varphi'(x)}$, et n’est pas dérivable en $y$ si $\varphi'(x) = 0$. Or $\varphi'(x) = 0$ si et seulement si $x = \pi + 2k\pi$ avec $k \in \mathbb{Z}$, c’est-à-dire $y = \varphi(\pi + 2k\pi) = \pi + 2k\pi$, car $\sin(\pi + 2k\pi) = 0$.
+:::
+
+::: etape c) Une valeur
+$\varphi\left(\frac{\pi}{2}\right) = \frac{\pi}{2} + 1$, donc $\psi\left(1 + \frac{\pi}{2}\right) = \frac{\pi}{2}$, et
+$$\psi'\left(1 + \frac{\pi}{2}\right) = \frac{1}{1 + \cos\frac{\pi}{2}} = 1$$
+:::
+
+::: etape d) Au point d’abscisse $\pi$
+$\varphi(\pi) = \pi$, donc $\psi(\pi) = \pi$ : le point $(\pi, \pi)$ est sur les deux courbes, et sur la droite $y = x$. La courbe de $\varphi$ y a une tangente **horizontale**, car $\varphi'(\pi) = 0$. Par symétrie par rapport à la droite $y = x$, la courbe de $\psi$ y a une tangente **verticale** : le taux d’accroissement de $\psi$ en $\pi$ tend vers $+\infty$, et $\psi$ n’est pas dérivable en $\pi$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\psi$ est dérivable exactement sur $\mathbb{R} \setminus \{(2k + 1)\pi,\ k \in \mathbb{Z}\}$, avec
+$$\psi'(y) = \frac{1}{1 + \cos\big(\psi(y)\big)}$$
+$\psi'\left(1 + \frac{\pi}{2}\right) = 1$. En $(2k + 1)\pi$, la courbe de $\psi$ a une tangente verticale.
+:::
+
+::: attention
+On ne connaît pas de formule pour $\psi$ : tout se lit sur $\varphi$. Le piège est d’oublier les points où $\varphi'$ s’annule ; en ces points, $\psi$ est continue (théorème de la bijection), mais pas dérivable.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f$ injective, donc strictement monotone, donc $f \circ f$ croissante : contradiction avec $-\mathrm{Id}$.
+2. $f$ strictement monotone : $[f(0)\,;f(1)]$ ou $[f(1)\,;f(0)]$ vaut $[0\,;1]$.
+3. a) $\varphi' = 1 + \cos \ge 0$, nulle seulement en des points isolés. b) Limites $\pm\infty$ : bijection de $\mathbb{R}$ sur $\mathbb{R}$. c) $\psi$ dérivable sauf en $(2k + 1)\pi$, $\psi'(y) = \frac{1}{1 + \cos\psi(y)}$ ; $\psi'\left(1 + \frac{\pi}{2}\right) = 1$. d) Tangente horizontale de $\varphi$ en $(\pi, \pi)$, verticale pour $\psi$.
+
+===
+
+=== Entraînement - Accroissements finis : limites et comportement à l’infini
+Id: 5640
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. À l’aide de l’égalité des accroissements finis appliquée à $g : t \mapsto t\,\mathrm{e}^{1/t}$ sur $[x\,;x + 1]$, déterminer
+   $$\lim_{x \to +\infty} \left((x + 1)\,\mathrm{e}^{\frac{1}{x + 1}} - x\,\mathrm{e}^{\frac{1}{x}}\right)$$
+2. Déterminer de même $\lim\limits_{x \to +\infty} x^{2/3}\left(\sqrt[3]{x + 1} - \sqrt[3]{x}\right)$.
+3. Soit $f$ dérivable sur $\left[0\,;+\infty\right[$, telle que $f'(x) \longrightarrow \ell$ quand $x \to +\infty$, avec $\ell$ réel.
+   - a) Soit $\varepsilon \gt 0$. Justifier l’existence d’un réel $A \gt 0$ tel que l’inégalité $|f(x) - f(A) - \ell(x - A)| \le \varepsilon(x - A)$ soit vraie pour tout $x \ge A$.
+   - b) En déduire que $\frac{f(x)}{x} \longrightarrow \ell$ quand $x \to +\infty$.
+   - c) Montrer que, si $f'(x) \longrightarrow +\infty$, alors $\frac{f(x)}{x} \longrightarrow +\infty$.
+4. Soit $h : x \mapsto \sin(x^2)$. Montrer que $\frac{h(x)}{x} \longrightarrow 0$ en $+\infty$, mais que $h'$ n’a pas de limite en $+\infty$. Qu’en conclut-on ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Une différence de deux valeurs de $g$
+
+::: methode
+L’expression est exactement $g(x + 1) - g(x)$ : une différence de valeurs de $g$ en deux points distants de $1$. L’égalité des accroissements finis la remplace par une valeur de $g'$ en un point intermédiaire $c_x$, qui tend vers $+\infty$ avec $x$.
+:::
+
+::: etape Accroissements finis
+Soit $x \gt 0$. $g$ est continue sur $[x\,;x + 1]$ et dérivable sur $\left]x\,;x + 1\right[$ : il existe $c_x \in \left]x\,;x + 1\right[$ tel que
+$$g(x + 1) - g(x) = g'(c_x) \times 1$$
+:::
+
+::: etape Dérivée de $g$
+Pour $t \gt 0$ :
+$$
+\begin{aligned}
+g'(t) &= \mathrm{e}^{1/t} + t \times \left(-\frac{1}{t^2}\right)\mathrm{e}^{1/t} \\
+&= \mathrm{e}^{1/t}\left(1 - \frac{1}{t}\right)
+\end{aligned}
+$$
+:::
+
+::: etape Passage à la limite
+Comme $c_x \gt x$, $c_x \longrightarrow +\infty$ quand $x \to +\infty$ (minoration), donc $\frac{1}{c_x} \longrightarrow 0$. Par continuité de $\exp$ en $0$, $g'(c_x) \longrightarrow \mathrm{e}^0 \times (1 - 0) = 1$.
+:::
+
+::: resultat
+$$\lim_{x \to +\infty} \left((x + 1)\,\mathrm{e}^{\frac{1}{x + 1}} - x\,\mathrm{e}^{\frac{1}{x}}\right) = 1$$
+:::
+
+::: attention
+Le point $c_x$ dépend de $x$ et n’est pas connu ; on sait seulement qu’il est coincé entre $x$ et $x + 1$. Cela suffit : on n’a besoin que de sa limite.
+:::
+
+## Question 2 : Une différence de racines cubiques
+
+::: methode
+Même idée avec $t \mapsto \sqrt[3]{t}$ sur $[x\,;x + 1]$. Le facteur $x^{2/3}$ oblige cette fois à **encadrer** $c_x$, et pas seulement à connaître sa limite.
+:::
+
+::: etape Accroissements finis
+La fonction $t \mapsto \sqrt[3]{t} = t^{1/3}$ est dérivable sur $\left]0\,;+\infty\right[$, de dérivée $\frac{1}{3}t^{-2/3}$. Pour $x \gt 0$, il existe $c_x \in \left]x\,;x + 1\right[$ tel que
+$$\sqrt[3]{x + 1} - \sqrt[3]{x} = \frac{1}{3}\,c_x^{-2/3}$$
+donc $x^{2/3}\left(\sqrt[3]{x + 1} - \sqrt[3]{x}\right) = \frac{1}{3}\left(\frac{x}{c_x}\right)^{2/3}$.
+:::
+
+::: etape Encadrement
+De $x \lt c_x \lt x + 1$ on tire $\frac{x}{x + 1} \lt \frac{x}{c_x} \lt 1$. La fonction $t \mapsto t^{2/3}$ est croissante sur $\left[0\,;+\infty\right[$, donc
+$$\frac{1}{3}\left(\frac{x}{x + 1}\right)^{2/3} \lt \frac{1}{3}\left(\frac{x}{c_x}\right)^{2/3} \lt \frac{1}{3}$$
+Le membre de gauche tend vers $\frac{1}{3}$, car $\frac{x}{x + 1} \longrightarrow 1$.
+:::
+
+::: resultat
+Par encadrement, $\lim\limits_{x \to +\infty} x^{2/3}\left(\sqrt[3]{x + 1} - \sqrt[3]{x}\right) = \dfrac{1}{3}$.
+:::
+
+## Question 3 : Si la pente tend vers $\ell$, la pente moyenne aussi
+
+::: methode
+Au-delà d’un certain $A$, $f'$ est presque égale à $\ell$ : $f$ ressemble à une fonction affine de pente $\ell$. Pour le traduire, on applique l’inégalité des accroissements finis à $\varphi(t) = f(t) - \ell t$, dont la dérivée est petite. Puis on découpe l’écart en deux morceaux, chacun plus petit que $\varepsilon$.
+:::
+
+::: etape a) Choix de $A$
+Comme $f'(t) \longrightarrow \ell$ en $+\infty$, il existe $A \gt 0$ tel que $|f'(t) - \ell| \le \varepsilon$ pour tout $t \ge A$. La fonction $\varphi : t \mapsto f(t) - \ell t$ est dérivable sur $\left[A\,;+\infty\right[$, avec $|\varphi'(t)| = |f'(t) - \ell| \le \varepsilon$. L’inégalité des accroissements finis entre $A$ et $x \ge A$ donne $|\varphi(x) - \varphi(A)| \le \varepsilon(x - A)$, c’est-à-dire
+$$
+\begin{aligned}
+&|f(x) - f(A) - \ell(x - A)| \\
+&\le \varepsilon(x - A)
+\end{aligned}
+$$
+:::
+
+::: etape b) Découpage de l’écart
+Posons $C = |f(A) - \ell A|$, qui ne dépend pas de $x$. On écrit
+$$
+\begin{aligned}
+&f(x) - \ell x \\
+&= \big(f(x) - f(A) - \ell(x - A)\big) \\
+&\quad + \big(f(A) - \ell A\big)
+\end{aligned}
+$$
+puis, pour $x \ge A$, avec l’inégalité triangulaire et a) :
+$$
+\begin{aligned}
+\left|\frac{f(x)}{x} - \ell\right| &= \frac{|f(x) - \ell x|}{x} \\
+&\le \frac{\varepsilon(x - A)}{x} + \frac{C}{x} \\
+&\le \varepsilon + \frac{C}{x}
+\end{aligned}
+$$
+Comme $\frac{C}{x} \longrightarrow 0$, il existe $B \ge A$ tel que $\frac{C}{x} \le \varepsilon$ pour $x \ge B$. Alors $\left|\frac{f(x)}{x} - \ell\right| \le 2\varepsilon$ pour tout $x \ge B$.
+:::
+
+::: etape b) Conclusion
+Pour tout $\varepsilon \gt 0$, on a trouvé $B$ tel que $\left|\frac{f(x)}{x} - \ell\right| \le 2\varepsilon$ dès que $x \ge B$. Comme $2\varepsilon$ décrit, lui aussi, tous les réels strictement positifs, c’est la définition de $\frac{f(x)}{x} \longrightarrow \ell$.
+:::
+
+::: etape c) Le cas $\ell = +\infty$
+Soit $M \gt 0$. Il existe $A \gt 0$ tel que $f'(t) \ge M$ pour $t \ge A$. L’inégalité des accroissements finis (forme « $f' \ge m$ ») donne $f(x) - f(A) \ge M(x - A)$ pour $x \ge A$, d’où
+$$\frac{f(x)}{x} \ge M + \frac{f(A) - MA}{x}$$
+Le dernier terme tend vers $0 \gt -1$ : il existe $B \ge A$ tel que $\frac{f(x)}{x} \ge M - 1$ pour $x \ge B$. Comme $M$ est quelconque, $\frac{f(x)}{x} \longrightarrow +\infty$.
+:::
+
+::: resultat
+Si $f'(x) \longrightarrow \ell \in \mathbb{R}$, alors $\frac{f(x)}{x} \longrightarrow \ell$ ; si $f'(x) \longrightarrow +\infty$, alors $\frac{f(x)}{x} \longrightarrow +\infty$.
+:::
+
+::: retenir
+Le schéma « choisir $A$ grâce à $\varepsilon$, puis majorer le reste, qui ne dépend plus que de $A$ » est un grand classique : il permet de transférer une limite (ici, celle de la pente $f'$) à une moyenne (la pente $\frac{f(x)}{x}$).
+:::
+
+## Question 4 : La réciproque est fausse
+
+::: methode
+Pour $\frac{h(x)}{x}$, une majoration suffit. Pour montrer que $h'$ n’a pas de limite, on exhibe deux suites qui tendent vers $+\infty$, dont les images par $h'$ ont des comportements différents.
+:::
+
+::: etape La pente moyenne tend vers $0$
+Pour $x \gt 0$, $\left|\frac{h(x)}{x}\right| \le \frac{1}{x} \longrightarrow 0$ : $\frac{h(x)}{x} \longrightarrow 0$.
+:::
+
+::: etape $h'$ n’a pas de limite
+$h'(x) = 2x\cos(x^2)$. Avec $x_n = \sqrt{2n\pi}$ et $y_n = \sqrt{(2n + 1)\pi}$, qui tendent vers $+\infty$ :
+$$h'(x_n) = 2\sqrt{2n\pi} \longrightarrow +\infty$$
+$$h'(y_n) = -2\sqrt{(2n + 1)\pi} \longrightarrow -\infty$$
+Donc $h'$ n’a pas de limite en $+\infty$, ni finie, ni infinie.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\frac{h(x)}{x} \longrightarrow 0$, mais $h'$ n’a pas de limite : la réciproque du résultat de la question 3 est fausse.
+:::
+
+::: attention
+Une fonction peut se « tasser » autour d’une droite tout en oscillant de plus en plus vite : ses pentes deviennent alors énormes. Connaître le comportement de $f$ ne renseigne pas sur celui de $f'$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $g(x + 1) - g(x) = g'(c_x)$ avec $g'(t) = \mathrm{e}^{1/t}\left(1 - \frac{1}{t}\right)$ et $c_x \to +\infty$ : limite $1$.
+2. $\frac{1}{3}\left(\frac{x}{c_x}\right)^{2/3}$, encadré entre $\frac{1}{3}\left(\frac{x}{x + 1}\right)^{2/3}$ et $\frac{1}{3}$ : limite $\frac{1}{3}$.
+3. a) Inégalité des accroissements finis pour $f(t) - \ell t$. b) $\left|\frac{f(x)}{x} - \ell\right| \le \varepsilon + \frac{|f(A) - \ell A|}{x}$. c) $\frac{f(x)}{x} \ge M + \frac{f(A) - MA}{x}$.
+4. $\left|\frac{h(x)}{x}\right| \le \frac{1}{x}$ ; $h'\left(\sqrt{2n\pi}\right) \to +\infty$ et $h'\left(\sqrt{(2n + 1)\pi}\right) \to -\infty$ : réciproque fausse.
+
+===
+
+=== Entraînement - Inégalités de convexité : tangente et corde, Jensen, Young et Hölder
+Id: 5641
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+1. Montrer que la fonction $\tan$ est convexe sur $\left[0\,;\frac{\pi}{2}\right[$, puis que, pour tout $x \in \left[0\,;\frac{\pi}{4}\right]$ :
+   $$x \le \tan x \le \frac{4x}{\pi}$$
+2. Soient $n \ge 2$ et $x_1, \dots, x_n$ des réels strictement positifs.
+   - a) Montrer que la fonction $\varphi : t \mapsto \ln(1 + \mathrm{e}^t)$ est convexe sur $\mathbb{R}$.
+   - b) On pose $G = \sqrt[n]{x_1 \cdots x_n}$ et $H = \sqrt[n]{(1 + x_1) \cdots (1 + x_n)}$. En appliquant l’inégalité de Jensen à $\varphi$ aux points $t_i = \ln x_i$, montrer que $1 + G \le H$.
+3. **Inégalités de Young et de Hölder.** Soient $p \gt 1$ et $q \gt 1$ tels que $\frac{1}{p} + \frac{1}{q} = 1$.
+   - a) Montrer, par concavité de $\ln$, que $ab \le \dfrac{a^p}{p} + \dfrac{b^q}{q}$ pour tous réels $a \gt 0$ et $b \gt 0$.
+   - b) Soient $a_1, \dots, a_n$ et $b_1, \dots, b_n$ des réels strictement positifs. On pose $A = \left(\sum_{i=1}^{n} a_i^p\right)^{1/p}$ et $B = \left(\sum_{i=1}^{n} b_i^q\right)^{1/q}$. En appliquant a) aux réels $\frac{a_i}{A}$ et $\frac{b_i}{B}$, démontrer l’inégalité de Hölder : $\sum_{i=1}^{n} a_i b_i \le AB$.
+   - c) Quelle inégalité obtient-on pour $p = q = 2$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Encadrer la tangente par une tangente et une corde
+
+::: methode
+On prouve la convexité par le signe de la dérivée seconde. Une fonction convexe est **au-dessus de ses tangentes** (inégalité valable sur tout l’intervalle) et **au-dessous de ses cordes** (entre les deux points) : la tangente en $0$ donne la minoration, la corde entre $0$ et $\frac{\pi}{4}$ la majoration.
+:::
+
+::: etape Convexité
+Sur $\left[0\,;\frac{\pi}{2}\right[$, $\tan' = 1 + \tan^2$, donc
+$$
+\begin{aligned}
+\tan'' &= 2\tan \times \tan' \\
+&= 2\tan\left(1 + \tan^2\right) \ge 0
+\end{aligned}
+$$
+car $\tan x \ge 0$ sur cet intervalle. Donc $\tan$ est convexe sur $\left[0\,;\frac{\pi}{2}\right[$.
+:::
+
+::: etape Minoration par la tangente en $0$
+La tangente en $0$ a pour équation $y = \tan 0 + \tan'(0)\,x = x$. La courbe est au-dessus : $\tan x \ge x$ sur $\left[0\,;\frac{\pi}{2}\right[$.
+:::
+
+::: etape Majoration par une corde
+La corde qui joint $(0, 0)$ à $\left(\frac{\pi}{4}, 1\right)$ est portée par la droite $y = \frac{4x}{\pi}$. Sur $\left[0\,;\frac{\pi}{4}\right]$, la courbe est au-dessous : $\tan x \le \frac{4x}{\pi}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout $x \in \left[0\,;\frac{\pi}{4}\right]$ : $x \le \tan x \le \dfrac{4x}{\pi}$.
+:::
+
+::: attention
+La minoration $\tan x \ge x$ vaut sur tout $\left[0\,;\frac{\pi}{2}\right[$, mais la majoration par la corde ne vaut qu’**entre** les deux points : pour $x \gt \frac{\pi}{4}$, la courbe repasse au-dessus de la droite $y = \frac{4x}{\pi}$.
+:::
+
+## Question 2 : Une inégalité de Jensen multiplicative
+
+::: methode
+L’inégalité à démontrer compare des produits : on la transforme en inégalité entre sommes par le logarithme. Avec $x_i = \mathrm{e}^{t_i}$, les deux membres s’écrivent avec $\varphi(t) = \ln(1 + \mathrm{e}^t)$, et l’on reconnaît l’inégalité de Jensen pour les poids $\frac{1}{n}$.
+:::
+
+::: etape a) Convexité de $\varphi$
+$\varphi$ est deux fois dérivable sur $\mathbb{R}$ :
+$$\varphi'(t) = \frac{\mathrm{e}^t}{1 + \mathrm{e}^t} = 1 - \frac{1}{1 + \mathrm{e}^t}$$
+$$\varphi''(t) = \frac{\mathrm{e}^t}{(1 + \mathrm{e}^t)^2} \gt 0$$
+Donc $\varphi$ est convexe sur $\mathbb{R}$.
+:::
+
+::: etape b) Jensen avec les poids $\frac{1}{n}$
+Posons $t_i = \ln x_i$, de sorte que $\frac{1}{n}\sum_{i=1}^{n} t_i = \ln G$. L’inégalité de Jensen donne
+$$\varphi\left(\frac{1}{n}\sum_{i=1}^{n} t_i\right) \le \frac{1}{n}\sum_{i=1}^{n} \varphi(t_i)$$
+:::
+
+::: etape b) Traduction
+- Le membre de gauche vaut $\varphi(\ln G) = \ln(1 + G)$.
+- Le membre de droite vaut $\frac{1}{n}\sum_{i=1}^{n} \ln(1 + x_i)$, c’est-à-dire $\ln H$.
+
+On a donc $\ln(1 + G) \le \ln H$, et la fonction $\exp$ étant croissante, on peut l’appliquer aux deux membres.
+:::
+
+::: resultat
+$1 + G \le H$, c’est-à-dire
+$$1 + \sqrt[n]{x_1 \cdots x_n} \le \sqrt[n]{\textstyle\prod (1 + x_i)}$$
+:::
+
+::: retenir
+Pour démontrer une inégalité entre produits ou entre moyennes géométriques, on passe au logarithme et l’on cherche une fonction convexe ou concave à laquelle appliquer Jensen.
+:::
+
+## Question 3 : Young, puis Hölder
+
+::: methode
+L’inégalité de Young compare un produit à une moyenne pondérée : le logarithme transforme le produit $ab$ en somme, et la concavité de $\ln$ (avec les poids $\frac{1}{p}$ et $\frac{1}{q}$, de somme $1$) fait le reste. Pour Hölder, on **normalise** les deux familles pour se ramener à des sommes égales à $1$.
+:::
+
+::: etape a) Concavité de $\ln$
+$\ln$ est concave sur $\left]0\,;+\infty\right[$. Avec les poids $\frac{1}{p}$ et $\frac{1}{q}$, positifs et de somme $1$, aux points $a^p$ et $b^q$ :
+$$
+\begin{aligned}
+&\ln\left(\frac{a^p}{p} + \frac{b^q}{q}\right) \\
+&\ge \frac{\ln(a^p)}{p} + \frac{\ln(b^q)}{q} \\
+&= \ln a + \ln b = \ln(ab)
+\end{aligned}
+$$
+On applique la fonction croissante $\exp$ : $ab \le \frac{a^p}{p} + \frac{b^q}{q}$.
+:::
+
+::: etape b) Normalisation
+$A \gt 0$ et $B \gt 0$. Pour chaque $i$, Young appliquée à $\frac{a_i}{A}$ et $\frac{b_i}{B}$ donne
+$$\frac{a_i b_i}{AB} \le \frac{1}{p}\,\frac{a_i^p}{A^p} + \frac{1}{q}\,\frac{b_i^q}{B^q}$$
+:::
+
+::: etape b) Somme
+On somme de $i = 1$ à $n$, avec $\sum a_i^p = A^p$ et $\sum b_i^q = B^q$ :
+$$\frac{1}{AB}\sum_{i=1}^{n} a_i b_i \le \frac{1}{p} + \frac{1}{q} = 1$$
+:::
+
+::: etape c) Le cas $p = q = 2$
+On a bien $\frac{1}{2} + \frac{1}{2} = 1$, et l’inégalité devient
+$$\sum_{i=1}^{n} a_i b_i \le \sqrt{\sum_{i=1}^{n} a_i^2}\,\sqrt{\sum_{i=1}^{n} b_i^2}$$
+:::
+
+::: resultat
+Young : $ab \le \frac{a^p}{p} + \frac{b^q}{q}$. Hölder : $\sum a_i b_i \le \left(\sum a_i^p\right)^{1/p}\left(\sum b_i^q\right)^{1/q}$. Pour $p = q = 2$, c’est l’inégalité de Cauchy-Schwarz.
+:::
+
+::: retenir
+La normalisation (diviser par $A$ et $B$) est le geste clé : elle transforme une inégalité **homogène** en une inégalité où les sommes valent $1$. On retrouvera Cauchy-Schwarz dans le chapitre « Espaces préhilbertiens réels ».
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\tan'' = 2\tan(1 + \tan^2) \ge 0$ ; tangente en $0$ : $y = x$ ; corde : $y = \frac{4x}{\pi}$.
+2. a) $\varphi''(t) = \frac{\mathrm{e}^t}{(1 + \mathrm{e}^t)^2} \gt 0$. b) Jensen : $\ln(1 + G) \le \frac{1}{n}\sum \ln(1 + x_i) = \ln H$, puis $\exp$ : $1 + G \le H$.
+3. a) Concavité de $\ln$ aux points $a^p$, $b^q$, poids $\frac{1}{p}$, $\frac{1}{q}$. b) Somme des inégalités de Young normalisées : $\frac{1}{AB}\sum a_i b_i \le 1$. c) Cauchy-Schwarz.
+
+===
+
+=== Approfondissement - Théorème de Darboux : une dérivée vérifie les valeurs intermédiaires
+Id: 5642
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le théorème des valeurs intermédiaires s’applique aux fonctions **continues**. Une dérivée n’est pas toujours continue (cours : $x \mapsto x^2\sin\frac{1}{x}$) ; on montre pourtant qu’elle vérifie toujours la propriété des valeurs intermédiaires.
+
+1. Soient $a \lt b$ et $f$ une fonction dérivable sur $[a\,;b]$ (à droite en $a$, à gauche en $b$), telle que $f'(a) \lt 0 \lt f'(b)$. La figure montre une telle fonction.
+   - a) Justifier que $f$ atteint sur $[a\,;b]$ un minimum, en un point $c$.
+   - b) Montrer qu’il existe $x \in \left]a\,;b\right]$ tel que $f(x) \lt f(a)$, et en déduire que $c \ne a$. Montrer de même que $c \ne b$.
+   - c) Conclure que $f'(c) = 0$.
+
+[IMAGE_1]
+
+2. **Théorème de Darboux.** Soient $f$ dérivable sur un intervalle $I$, $a \lt b$ deux points de $I$, et $\lambda$ un réel strictement compris entre $f'(a)$ et $f'(b)$. En étudiant $g : x \mapsto f(x) - \lambda x$, montrer qu’il existe $c \in \left]a\,;b\right[$ tel que $f'(c) = \lambda$. En déduire que $f'(I)$ est un intervalle.
+3. **Applications.**
+   - a) Montrer qu’aucune fonction dérivable sur $\mathbb{R}$ n’a pour dérivée la fonction partie entière.
+   - b) Soient $f$ dérivable sur $I$ et $a$ un point de $I$ qui n’est pas une extrémité. On suppose que $f'$ admet en $a$ une limite à gauche $\ell_1$ et une limite à droite $\ell_2$. Montrer que $\ell_1 = \ell_2 = f'(a)$.
+   - c) La fonction $x \mapsto x^2\sin\frac{1}{x}$, prolongée par $0$ en $0$, est dérivable sur $\mathbb{R}$, mais sa dérivée n’est pas continue en $0$. Pourquoi cela ne contredit-il pas b) ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un zéro de la dérivée sans continuité de $f'$
+
+::: methode
+On ne peut pas appliquer le théorème des valeurs intermédiaires à $f'$, qui n’est pas supposée continue. On cherche donc un **extremum intérieur** : la condition nécessaire d’extremum donnera $f'(c) = 0$. Le minimum existe par le théorème des bornes atteintes ; tout le travail consiste à l’empêcher d’être au bord, grâce au signe de $f'(a)$ et de $f'(b)$.
+:::
+
+::: etape a) Existence du minimum
+$f$ est dérivable sur $[a\,;b]$, donc continue sur ce segment (dérivable entraîne continue, à droite en $a$ et à gauche en $b$). Par le théorème des bornes atteintes, $f$ atteint son minimum en un point $c \in [a\,;b]$.
+:::
+
+::: etape b) Le minimum n’est pas en $a$
+Par définition, $f'(a) = \lim\limits_{x \to a^+} \frac{f(x) - f(a)}{x - a}$, et cette limite est strictement négative. Avec $\varepsilon = -\frac{f'(a)}{2} \gt 0$ dans la définition de la limite, il existe $\delta \gt 0$ tel que, pour tout $x \in \left]a\,;b\right]$ vérifiant $x - a \le \delta$,
+$$
+\begin{aligned}
+\frac{f(x) - f(a)}{x - a} &\le f'(a) + \varepsilon \\
+&= \frac{f'(a)}{2} \lt 0
+\end{aligned}
+$$
+Pour un tel $x$, comme $x - a \gt 0$, on obtient $f(x) \lt f(a)$. Ainsi $f(a)$ n’est pas la plus petite valeur de $f$ : $c \ne a$.
+:::
+
+::: etape b) Le minimum n’est pas en $b$
+De même, $f'(b) = \lim\limits_{x \to b^-} \frac{f(x) - f(b)}{x - b} \gt 0$ : pour $x \lt b$ assez proche de $b$, ce quotient est strictement positif, et comme $x - b \lt 0$, on obtient $f(x) - f(b) \lt 0$. Donc $f(x) \lt f(b)$, et $c \ne b$.
+:::
+
+::: etape c) Condition nécessaire d’extremum
+Ainsi $c \in \left]a\,;b\right[$ n’est pas une extrémité de l’intervalle. En $c$, $f$ admet un minimum (donc un minimum local) et elle est dérivable : d’après la condition nécessaire d’extremum, $f'(c) = 0$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Si $f'(a) \lt 0 \lt f'(b)$, il existe $c \in \left]a\,;b\right[$ tel que $f'(c) = 0$ : en ce point, $f$ atteint son minimum sur $[a\,;b]$.
+:::
+
+::: attention
+Le signe d’une dérivée en un point ne dit **rien** du sens de variation au voisinage : ici, on utilise seulement le signe du **taux d’accroissement** près de $a$, qui découle de la définition de la limite.
+:::
+
+## Question 2 : Le théorème de Darboux
+
+::: methode
+On « penche » la fonction : $g = f - \lambda\,\mathrm{id}$ a pour dérivée $f' - \lambda$, qui change de signe entre $a$ et $b$. On est ramené à la question 1.
+:::
+
+::: etape Le cas $f'(a) \lt \lambda \lt f'(b)$
+$g$ est dérivable sur $I$, avec $g' = f' - \lambda$, donc $g'(a) = f'(a) - \lambda \lt 0$ et $g'(b) = f'(b) - \lambda \gt 0$. La question 1, appliquée à $g$ sur $[a\,;b]$, fournit $c \in \left]a\,;b\right[$ tel que $g'(c) = 0$, c’est-à-dire $f'(c) = \lambda$.
+:::
+
+::: etape Le cas $f'(a) \gt \lambda \gt f'(b)$
+On applique le cas précédent à $-f$ et à $-\lambda$ : $(-f)'(a) \lt -\lambda \lt (-f)'(b)$, donc il existe $c \in \left]a\,;b\right[$ tel que $-f'(c) = -\lambda$.
+:::
+
+::: etape $f'(I)$ est un intervalle
+Soient $y_1 \lt y_2$ deux éléments de $f'(I)$ : $y_1 = f'(u)$ et $y_2 = f'(v)$, avec $u \ne v$. Tout réel strictement compris entre $y_1$ et $y_2$ est atteint par $f'$ entre $u$ et $v$, d’après ce qui précède. Donc $[y_1\,;y_2] \subset f'(I)$ : par la caractérisation des intervalles, $f'(I)$ est un intervalle.
+:::
+
+::: resultat
+**Théorème de Darboux** : si $f$ est dérivable sur un intervalle $I$, $f'$ vérifie la propriété des valeurs intermédiaires, et $f'(I)$ est un intervalle, même si $f'$ n’est pas continue.
+:::
+
+## Question 3 : Une dérivée ne fait pas de saut
+
+::: methode
+Pour a), on cherche une fonction dont l’image n’est pas un intervalle. Pour b), on utilise le théorème de la limite de la dérivée, d’un côté puis de l’autre.
+:::
+
+::: etape a) La partie entière n’est pas une dérivée
+L’image de $\mathbb{R}$ par la partie entière est $\mathbb{Z}$, qui contient $0$ et $1$ mais pas $\frac{1}{2}$ : ce n’est pas un intervalle. Si une fonction $F$ dérivable sur $\mathbb{R}$ vérifiait $F' = \lfloor \cdot \rfloor$, alors $F'(\mathbb{R}) = \mathbb{Z}$ serait un intervalle d’après le théorème de Darboux : c’est impossible.
+:::
+
+::: etape b) Les limites latérales de $f'$
+Soit $\eta \gt 0$ tel que $[a\,;a + \eta] \subset I$. Sur ce segment, $f$ est continue et elle est dérivable sur $\left]a\,;a + \eta\right]$, avec $f'(x) \longrightarrow \ell_2$ quand $x \to a^+$. Le théorème de la limite de la dérivée (version à droite) donne : la dérivée à droite de $f$ en $a$ vaut $\ell_2$. Or $f$ est dérivable en $a$, donc sa dérivée à droite est $f'(a)$ : $\ell_2 = f'(a)$. De même à gauche, $\ell_1 = f'(a)$.
+:::
+
+::: etape c) Le cas de $x^2\sin\frac{1}{x}$
+Pour $x \ne 0$, $f'(x) = 2x\sin\frac{1}{x} - \cos\frac{1}{x}$. Les suites $x_n = \frac{1}{2n\pi}$ et $y_n = \frac{1}{(2n + 1)\pi}$, strictement positives et de limite $0$, donnent $f'(x_n) = -1$ et $f'(y_n) = 1$ : $f'$ n’a pas de limite à droite en $0$. L’hypothèse de b) n’est donc pas satisfaite.
+:::
+
+::: resultat
+a) La partie entière n’est la dérivée d’aucune fonction dérivable sur $\mathbb{R}$.
+
+b) Si $f'$ a des limites à gauche et à droite en $a$, elles valent $f'(a)$ : une dérivée n’a jamais de saut.
+
+c) La dérivée de $x^2\sin\frac{1}{x}$ est discontinue en $0$ parce qu’elle **oscille**, sans limite latérale : ce n’est pas un saut.
+:::
+
+::: retenir
+Une dérivée peut être discontinue, mais pas n’importe comment : elle vérifie toujours les valeurs intermédiaires (Darboux) et n’a jamais de discontinuité « de saut ». Pour montrer qu’une fonction n’est pas une dérivée, on cherche donc un saut ou une image qui n’est pas un intervalle.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) Bornes atteintes : minimum en $c$. b) Taux d’accroissement $\lt 0$ près de $a$ : $f(x) \lt f(a)$ ; de même en $b$. c) Minimum intérieur : $f'(c) = 0$.
+2. $g = f - \lambda x$ vérifie $g'(a) \lt 0 \lt g'(b)$ : $g'(c) = 0$, soit $f'(c) = \lambda$ ; $f'(I)$ est un intervalle.
+3. a) $\lfloor \mathbb{R} \rfloor = \mathbb{Z}$ n’est pas un intervalle. b) Limite de la dérivée de chaque côté : $\ell_1 = \ell_2 = f'(a)$. c) $f'$ n’a pas de limite à droite en $0$ (valeurs $-1$ et $1$).
+
+===
+
+=== Approfondissement - Fonctions convexes : pentes, dérivées à gauche et à droite, continuité
+Id: 5643
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $f$ une fonction convexe sur un intervalle **ouvert** $I$. Pour $a \in I$, on note $\tau_a(x) = \dfrac{f(x) - f(a)}{x - a}$ pour $x \in I \setminus \{a\}$ ; d’après le cours, $\tau_a$ est croissante sur $I \setminus \{a\}$.
+
+1. Soit $a \in I$.
+   - a) Montrer que $\tau_a$ admet en $a$ une limite à droite finie, notée $f'_d(a)$, et une limite à gauche finie, notée $f'_g(a)$, et que $f'_g(a) \le f'_d(a)$.
+   - b) En déduire que $f$ est continue en $a$.
+   - c) Exemple : déterminer $f'_g(1)$ et $f'_d(1)$ pour $f : x \mapsto \frac{x^2}{2} + |x - 1|$, convexe sur $\mathbb{R}$.
+2. Soit $f$ définie sur $[0\,;1]$ par $f(x) = 0$ si $x \lt 1$ et $f(1) = 1$. Montrer que $f$ est convexe sur $[0\,;1]$ mais pas continue en $1$. Où la démonstration de 1. échoue-t-elle ?
+3. Soit $f$ convexe sur $\mathbb{R}$ et majorée. Montrer que $f$ est constante. Le résultat subsiste-t-il sur $\left[0\,;+\infty\right[$ ?
+4. Soit $f$ convexe sur $\left]0\,;+\infty\right[$. Montrer que $\dfrac{f(x)}{x}$ admet une limite en $+\infty$, finie ou égale à $+\infty$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Pentes à gauche et à droite
+
+::: methode
+La fonction $\tau_a$ est monotone : le théorème de la limite monotone donne l’existence de ses limites latérales en $a$. Pour qu’elles soient **finies**, il faut un minorant à droite de $a$ et un majorant à gauche : ils sont fournis par les pentes vers des points situés **de l’autre côté** de $a$, ce qui est possible parce que $I$ est ouvert.
+:::
+
+::: etape a) Limite à droite
+Comme $I$ est un intervalle ouvert, il existe $u$ et $v$ dans $I$ tels que $u \lt a \lt v$. Pour $x \in \left]a\,;v\right]$, on a $u \lt x$, donc $\tau_a(u) \le \tau_a(x)$ par croissance de $\tau_a$. Ainsi $\tau_a$ est croissante et minorée par $\tau_a(u)$ sur $\left]a\,;v\right]$ : par la limite monotone, elle admet en $a$ une limite à droite finie, $f'_d(a) = \inf\limits_{\left]a\,;v\right]} \tau_a$.
+:::
+
+::: etape a) Limite à gauche, comparaison
+De même, $\tau_a$ est croissante et majorée par $\tau_a(v)$ sur $\left[u\,;a\right[$ : elle admet une limite à gauche finie $f'_g(a)$. Enfin, pour $x \lt a \lt y$, $\tau_a(x) \le \tau_a(y)$ ; en faisant tendre $x$ vers $a$, puis $y$ vers $a$ (passage à la limite), on obtient $f'_g(a) \le f'_d(a)$.
+:::
+
+[IMAGE_1]
+
+::: etape b) Continuité
+Pour $x \gt a$ : $f(x) - f(a) = (x - a)\,\tau_a(x)$, produit d’un facteur qui tend vers $0$ et d’un facteur qui tend vers $f'_d(a)$ ; donc $f(x) \longrightarrow f(a)$ quand $x \to a^+$. De même quand $x \to a^-$. Ainsi $f$ est continue en $a$.
+:::
+
+::: etape c) Un exemple
+$x \mapsto \frac{x^2}{2}$ est convexe (dérivée seconde $1$) et $x \mapsto |x - 1|$ aussi (inégalité triangulaire) ; une somme de fonctions convexes est convexe (on ajoute les deux inégalités de la définition). Pour $x \ne 1$ :
+- si $x \gt 1$, $|x - 1| = x - 1$ et
+  $$
+  \begin{aligned}
+  \tau_1(x) &= \frac{\frac{x^2 - 1}{2} + (x - 1)}{x - 1} \\
+  &= \frac{x + 1}{2} + 1 \longrightarrow 2
+  \end{aligned}
+  $$
+- si $x \lt 1$, $|x - 1| = 1 - x$ et
+  $$
+  \begin{aligned}
+  \tau_1(x) &= \frac{\frac{x^2 - 1}{2} + (1 - x)}{x - 1} \\
+  &= \frac{x + 1}{2} - 1 \longrightarrow 0
+  \end{aligned}
+  $$
+
+Donc $f'_g(1) = 0$ et $f'_d(1) = 2$ : l’inégalité $f'_g \le f'_d$ peut être stricte, et $f$ est continue en $1$ sans y être dérivable (point anguleux).
+:::
+
+::: resultat
+En tout point $a$ de l’intervalle ouvert $I$ : $f'_g(a)$ et $f'_d(a)$ existent, $f'_g(a) \le f'_d(a)$, et $f$ est continue en $a$. Une fonction convexe sur un intervalle ouvert est continue.
+:::
+
+::: attention Erreur fréquente
+Croire que $f'_g(a) = f'_d(a)$ pour une fonction convexe : l’inégalité peut être stricte, comme en $1$ dans l’exemple c), où la courbe a un point anguleux.
+:::
+
+## Question 2 : Sur un intervalle fermé, une discontinuité au bord
+
+::: methode
+On vérifie la définition de la convexité en distinguant selon que le point $(1 - \lambda)x + \lambda y$ vaut $1$ ou non.
+:::
+
+::: etape Convexité
+Soient $x$, $y$ dans $[0\,;1]$, $\lambda \in [0\,;1]$ et $z = (1 - \lambda)x + \lambda y$. Le membre de droite $(1 - \lambda)f(x) + \lambda f(y)$ est positif, car $f \ge 0$.
+- Si $z \lt 1$, alors $f(z) = 0$ et l’inégalité est vraie.
+- Si $z = 1$, comme $x \le 1$ et $y \le 1$, chaque point affecté d’un poids non nul vaut $1$ ; le membre de droite vaut alors $1 = f(z)$.
+
+Donc $f$ est convexe sur $[0\,;1]$.
+:::
+
+::: etape Discontinuité, et ce qui manque
+$\lim\limits_{x \to 1^-} f(x) = 0 \ne f(1)$ : $f$ n’est pas continue en $1$. La démonstration de 1. utilisait un point $v \gt a$ de $I$ pour majorer $\tau_a$ à gauche de $a$ ; en $a = 1$, il n’y en a pas. D’ailleurs $\tau_1(x) = \frac{1}{1 - x}$ tend vers $+\infty$ quand $x \to 1^-$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$f$ est convexe sur $[0\,;1]$ et discontinue en $1$ : une fonction convexe peut sauter **aux bornes** d’un intervalle fermé, jamais à l’intérieur.
+:::
+
+## Question 3 : Une fonction convexe majorée sur $\mathbb{R}$
+
+::: methode
+Raisonnement par l’absurde : si $f$ prend deux valeurs différentes, la sécante qui passe par les deux points a une pente non nulle, et la courbe est **au-dessus** de cette sécante en dehors du segment ; elle « monte » donc vers $+\infty$ d’un côté.
+:::
+
+::: etape Deux valeurs différentes mènent à une contradiction
+Supposons qu’il existe $x \lt y$ tels que $f(x) \ne f(y)$, et soit $p = \frac{f(y) - f(x)}{y - x} \ne 0$ la pente de la sécante $D$. D’après le cours, pour tout $t$ hors de $[x\,;y]$, $f(t) \ge f(x) + p(t - x)$.
+- Si $p \gt 0$, le membre de droite tend vers $+\infty$ quand $t \to +\infty$.
+- Si $p \lt 0$, il tend vers $+\infty$ quand $t \to -\infty$.
+
+Dans les deux cas, $f$ n’est pas majorée, ce qui est contraire à l’hypothèse.
+:::
+
+::: etape Sur $\left[0\,;+\infty\right[$
+Le résultat tombe : $t \mapsto \mathrm{e}^{-t}$ est convexe et majorée par $1$ sur $\left[0\,;+\infty\right[$, sans être constante. L’argument précédent utilise $t \to -\infty$ lorsque $p \lt 0$, ce qui n’est plus possible.
+:::
+
+::: resultat
+Une fonction convexe et majorée sur $\mathbb{R}$ est constante ; c’est faux sur $\left[0\,;+\infty\right[$.
+:::
+
+::: attention Erreur fréquente
+Oublier l’hypothèse « sur $\mathbb{R}$ » : l’argument utilise les deux côtés ($t \to +\infty$ et $t \to -\infty$) ; sur $\left[0\,;+\infty\right[$, $t \mapsto \mathrm{e}^{-t}$ est un contre-exemple.
+:::
+
+## Question 4 : Le comportement de $\frac{f(x)}{x}$ en $+\infty$
+
+::: methode
+La pente $\tau_1(x)$ de la corde issue du point d’abscisse $1$ est croissante : elle a une limite en $+\infty$ (limite monotone). Et $\frac{f(x)}{x}$ ne diffère de cette pente que par des termes qui tendent vers $0$ ou vers $1$.
+:::
+
+::: etape La limite des pentes
+$\tau_1$ est croissante sur $\left]1\,;+\infty\right[$ : elle admet en $+\infty$ une limite $L$, égale à sa borne supérieure, finie si $\tau_1$ est majorée et égale à $+\infty$ sinon. Elle ne vaut pas $-\infty$, car $\tau_1(x) \ge \tau_1(2)$ pour $x \ge 2$.
+:::
+
+::: etape Retour à $\frac{f(x)}{x}$
+Pour $x \gt 1$, $f(x) = f(1) + (x - 1)\tau_1(x)$, donc
+$$\frac{f(x)}{x} = \frac{x - 1}{x}\,\tau_1(x) + \frac{f(1)}{x}$$
+Comme $\frac{x - 1}{x} \longrightarrow 1$ et $\frac{f(1)}{x} \longrightarrow 0$, on obtient $\frac{f(x)}{x} \longrightarrow L$, aussi bien si $L$ est fini que si $L = +\infty$ (produit d’une limite strictement positive par $+\infty$).
+:::
+
+::: resultat
+$\frac{f(x)}{x}$ admet en $+\infty$ une limite $L \in \left]-\infty\,;+\infty\right]$, égale à la limite des pentes des cordes. Par exemple, $L = +\infty$ pour $x^2$, $L = 0$ pour $-\ln x$, $L = 1$ pour $\sqrt{1 + x^2}$.
+:::
+
+::: attention Erreur fréquente
+Conclure que la limite de $\frac{f(x)}{x}$ est finie : elle peut valoir $+\infty$ (pour $x \mapsto x^2$) ; seule la valeur $-\infty$ est exclue.
+:::
+
+::: retenir
+Pour une fonction convexe, presque tout se lit sur les pentes des cordes : leur monotonie donne, par la limite monotone, les demi-dérivées en chaque point, la continuité sur un intervalle ouvert et le comportement à l’infini.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $\tau_a$ croissante, minorée par $\tau_a(u)$ à droite et majorée par $\tau_a(v)$ à gauche : limites finies, $f'_g(a) \le f'_d(a)$. b) $f(x) - f(a) = (x - a)\tau_a(x) \to 0$. c) $f'_g(1) = 0$, $f'_d(1) = 2$.
+2. Convexe (si $z = 1$, les deux points pondérés valent $1$) ; limite à gauche $0 \ne 1$ ; pas de point à droite de $1$.
+3. Une sécante de pente $p \ne 0$ force $f(t) \to +\infty$ d’un côté ; contre-exemple $\mathrm{e}^{-t}$ sur $\left[0\,;+\infty\right[$.
+4. $\frac{f(x)}{x} = \frac{x - 1}{x}\tau_1(x) + \frac{f(1)}{x}$ et $\tau_1$ croissante : limite $L \in \left]-\infty\,;+\infty\right]$.
+
+===
+
+=== Type concours - Méthode de Newton : convergence monotone et quadratique
+Id: 5644
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $a \lt b$ et $f : [a\,;b] \to \mathbb{R}$ de classe $\mathcal{C}^2$, telle que $f(a) \lt 0 \lt f(b)$, $f' \gt 0$ et $f'' \ge 0$ sur $[a\,;b]$. On pose $m = f'(a)$ et $M = \max\limits_{[a\,;b]} f''$.
+
+1. Montrer que $f$ s’annule en un unique point $\alpha$ de $\left]a\,;b\right[$, que $f'(x) \ge m \gt 0$ pour tout $x \in [a\,;b]$, et justifier l’existence de $M$.
+2. Pour $x \in [a\,;b]$, on pose $N(x) = x - \dfrac{f(x)}{f'(x)}$. Interpréter géométriquement $N(x)$ à l’aide de la figure.
+
+[IMAGE_1]
+
+3. Montrer que, pour tout $x \in [\alpha\,;b]$, $\alpha \le N(x) \le x$. On utilisera la position de la courbe de $f$ par rapport à ses tangentes.
+4. On pose $x_0 = b$ et $x_{n+1} = N(x_n)$. Montrer que la suite $(x_n)$ est bien définie, décroissante, et qu’elle converge vers $\alpha$.
+5. **Vitesse de convergence.** Soit $n \in \mathbb{N}$.
+   - a) Justifier l’existence d’un réel $c_n \in [\alpha\,;x_n]$ tel que $f(x_n) = f'(c_n)(x_n - \alpha)$.
+   - b) En déduire une expression de $x_{n+1} - \alpha$ à l’aide de $f'(x_n)$, $f'(c_n)$ et $x_n - \alpha$, puis que $0 \le x_{n+1} - \alpha \le \dfrac{M}{m}(x_n - \alpha)^2$.
+   - c) On pose $e_n = \frac{M}{m}(x_n - \alpha)$. Montrer que $e_{n+p} \le (e_n)^{2^p}$ pour tous $n$ et $p$ de $\mathbb{N}$.
+6. **Application au calcul de $\sqrt[3]{2}$.** On prend $f(x) = x^3 - 2$ sur $[1\,;2]$.
+   - a) Vérifier les hypothèses, calculer $m$ et $M$, puis $x_1$ et $x_2$ (valeurs exactes).
+   - b) Sachant que $1{,}25^3 \lt 2$, montrer que $e_2 \le \frac{5}{27}$, puis déterminer un rang à partir duquel $\left|x_n - \sqrt[3]{2}\right| \le 10^{-15}$.
+   - c) Le programme ci-dessous affiche les premiers termes. Commenter, et comparer avec le nombre d’étapes de dichotomie sur $[1\,;2]$ nécessaires pour la même précision.
+
+```python
+x = 2.0
+for k in range(6):
+    x = x - (x**3 - 2) / (3 * x**2)
+    print(k + 1, x)
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le cadre
+
+::: methode
+La stricte monotonie et le théorème des valeurs intermédiaires donnent la racine unique ; la convexité ($f'' \ge 0$) dit que $f'$ croît, donc que son minimum est atteint en $a$.
+:::
+
+::: etape La racine $\alpha$
+$f$ est continue et strictement croissante sur $[a\,;b]$, car $f' \gt 0$. Comme $f(a) \lt 0 \lt f(b)$, le théorème des valeurs intermédiaires donne un $\alpha \in \left]a\,;b\right[$ tel que $f(\alpha) = 0$, unique par stricte monotonie.
+:::
+
+::: etape Minoration de $f'$ et existence de $M$
+$f'' \ge 0$ : $f'$ est croissante, donc $f'(x) \ge f'(a) = m$ pour tout $x \in [a\,;b]$, et $m \gt 0$ car $f' \gt 0$. $f''$ est continue sur le segment $[a\,;b]$ : elle atteint son maximum $M$ (bornes atteintes).
+:::
+
+::: resultat
+$f$ a une unique racine $\alpha \in \left]a\,;b\right[$ ; $f' \ge m \gt 0$ sur $[a\,;b]$ ; $M$ existe.
+:::
+
+## Question 2 : Interprétation de $N(x)$
+
+::: methode
+On écrit l’équation de la tangente au point d’abscisse $x$, puis on cherche où elle coupe l’axe des abscisses ($Y = 0$).
+:::
+
+::: etape Intersection de la tangente avec l’axe
+La tangente à la courbe au point d’abscisse $x$ a pour équation $Y = f(x) + f'(x)(X - x)$. Elle coupe l’axe des abscisses lorsque $Y = 0$, c’est-à-dire $X = x - \frac{f(x)}{f'(x)}$, possible car $f'(x) \ne 0$.
+:::
+
+::: resultat
+$N(x)$ est l’abscisse du point où la tangente à la courbe de $f$, au point d’abscisse $x$, coupe l’axe des abscisses : c’est la méthode de Newton.
+:::
+
+## Question 3 : $N$ envoie $[\alpha\,;b]$ dans $[\alpha\,;x]$
+
+::: methode
+L’inégalité $N(x) \le x$ vient du signe de $f(x)$. L’inégalité $N(x) \ge \alpha$ vient de la convexité : la courbe est au-dessus de sa tangente en $x$, en particulier au point d’abscisse $\alpha$.
+:::
+
+::: etape $N(x) \le x$
+Soit $x \in [\alpha\,;b]$. Comme $f$ est croissante, $f(x) \ge f(\alpha) = 0$ ; comme $f'(x) \gt 0$, $\frac{f(x)}{f'(x)} \ge 0$, donc $N(x) \le x$.
+:::
+
+::: etape $N(x) \ge \alpha$
+$f$ est convexe et dérivable : sa courbe est au-dessus de sa tangente au point d’abscisse $x$. Au point $\alpha$ :
+$$0 = f(\alpha) \ge f(x) + f'(x)(\alpha - x)$$
+d’où $f'(x)(x - \alpha) \ge f(x)$, puis, en divisant par $f'(x) \gt 0$, $x - \alpha \ge \frac{f(x)}{f'(x)}$, c’est-à-dire $N(x) \ge \alpha$.
+:::
+
+::: resultat
+Pour tout $x \in [\alpha\,;b]$ : $\alpha \le N(x) \le x$.
+:::
+
+::: attention Erreur fréquente
+Oublier que $N(x) \ge \alpha$ repose sur la convexité : sans $f'' \ge 0$, la tangente peut couper l’axe à gauche de $\alpha$, et la suite sortir de $[\alpha\,;b]$.
+:::
+
+## Question 4 : Convergence monotone
+
+::: methode
+D’après la question 3, l’intervalle $[\alpha\,;b]$ est stable par $N$ et $N$ fait reculer les points : la suite décroît, minorée par $\alpha$. On conclut par la limite monotone et la continuité de $N$.
+:::
+
+::: etape La suite est bien définie et décroissante
+Par récurrence : $x_0 = b \in [\alpha\,;b]$ ; si $x_n \in [\alpha\,;b]$, alors $x_{n+1} = N(x_n) \in [\alpha\,;x_n] \subset [\alpha\,;b]$. Ainsi tous les termes sont dans $[\alpha\,;b]$ et $x_{n+1} \le x_n$.
+:::
+
+::: etape Limite
+$(x_n)$ est décroissante et minorée par $\alpha$ : elle converge vers un réel $\ell \in [\alpha\,;b]$. La fonction $N$ est continue sur $[\alpha\,;b]$ (quotient de fonctions continues, avec $f' \ne 0$) : en passant à la limite dans $x_{n+1} = N(x_n)$, on obtient $\ell = N(\ell)$, c’est-à-dire $\frac{f(\ell)}{f'(\ell)} = 0$, donc $f(\ell) = 0$ et $\ell = \alpha$.
+:::
+
+::: resultat
+$(x_n)$ est décroissante et converge vers $\alpha$.
+:::
+
+::: attention Erreur fréquente
+Écrire $\ell = N(\ell)$ sans justifier la continuité de $N$ : elle vient de celle de $f$ et de $f'$, avec $f' \ne 0$ sur $[a\,;b]$.
+:::
+
+## Question 5 : La convergence est quadratique
+
+::: methode
+On écrit $f(x_n) = f(x_n) - f(\alpha)$ avec l’**égalité** des accroissements finis appliquée à $f$, puis on majore l’écart $f'(x_n) - f'(c_n)$ avec l’**inégalité** des accroissements finis appliquée à $f'$, dont la dérivée $f''$ est majorée par $M$.
+:::
+
+::: etape a) Égalité des accroissements finis
+Si $x_n = \alpha$, $c_n = \alpha$ convient (les deux membres sont nuls). Sinon $x_n \gt \alpha$, et $f$ est dérivable sur $[\alpha\,;x_n]$ : il existe $c_n \in \left]\alpha\,;x_n\right[$ tel que $f(x_n) - f(\alpha) = f'(c_n)(x_n - \alpha)$, avec $f(\alpha) = 0$.
+:::
+
+::: etape b) L’écart au rang suivant
+$$
+\begin{aligned}
+&x_{n+1} - \alpha \\
+&= (x_n - \alpha) - \frac{f(x_n)}{f'(x_n)} \\
+&= (x_n - \alpha)\left(1 - \frac{f'(c_n)}{f'(x_n)}\right) \\
+&= \frac{f'(x_n) - f'(c_n)}{f'(x_n)}\,(x_n - \alpha)
+\end{aligned}
+$$
+:::
+
+::: etape b) Majoration
+- $f'$ est croissante et $c_n \le x_n$ : $f'(x_n) - f'(c_n) \ge 0$, donc $x_{n+1} - \alpha \ge 0$.
+- $0 \le f'' \le M$ : par l’inégalité des accroissements finis appliquée à $f'$, $f'(x_n) - f'(c_n) \le M(x_n - c_n)$, et $M(x_n - c_n) \le M(x_n - \alpha)$, car $c_n \ge \alpha$.
+- $f'(x_n) \ge m$.
+
+D’où $0 \le x_{n+1} - \alpha \le \frac{M}{m}(x_n - \alpha)^2$.
+:::
+
+::: etape c) Les erreurs s’élèvent au carré
+En multipliant par $\frac{M}{m}$ : $e_{n+1} \le \left(\frac{M}{m}\right)^2(x_n - \alpha)^2 = e_n^2$. Par récurrence sur $p$, si $e_{n+p} \le e_n^{2^p}$, alors $e_{n+p+1} \le e_{n+p}^2 \le \left(e_n^{2^p}\right)^2 = e_n^{2^{p+1}}$ (tous ces réels sont positifs).
+:::
+
+::: resultat
+$0 \le x_{n+1} - \alpha \le \frac{M}{m}(x_n - \alpha)^2$ et $e_{n+p} \le e_n^{2^p}$ : dès que $e_n \lt 1$, l’erreur décroît « au carré » à chaque étape.
+:::
+
+## Question 6 : Le calcul de $\sqrt[3]{2}$
+
+::: methode
+On vérifie les hypothèses, on calcule les deux premiers termes exactement, puis on attend que $e_n$ soit petit devant $1$ pour appliquer $e_{n+p} \le e_n^{2^p}$.
+:::
+
+::: etape a) Hypothèses et premiers termes
+$f$ est de classe $\mathcal{C}^2$, $f(1) = -1 \lt 0 \lt 6 = f(2)$, $f'(x) = 3x^2 \gt 0$ et $f''(x) = 6x \ge 0$ sur $[1\,;2]$. Donc $m = f'(1) = 3$, $M = f''(2) = 12$ et $\frac{M}{m} = 4$. Ensuite
+$$x_1 = 2 - \frac{6}{12} = \frac{3}{2}$$
+$$
+\begin{aligned}
+x_2 &= \frac{3}{2} - \frac{\frac{27}{8} - 2}{\frac{27}{4}} = \frac{3}{2} - \frac{11}{54} \\
+&= \frac{35}{27}
+\end{aligned}
+$$
+:::
+
+::: etape b) Majoration de $e_2$
+Comme $1{,}25^3 = 1{,}953\,125 \lt 2$ et que $x \mapsto x^3$ est croissante, $\alpha = \sqrt[3]{2} \gt \frac{5}{4}$. Donc
+$$0 \le x_2 - \alpha \lt \frac{35}{27} - \frac{5}{4} = \frac{5}{108}$$
+et $e_2 = 4(x_2 - \alpha) \lt \frac{20}{108} = \frac{5}{27}$.
+:::
+
+::: etape b) Un rang explicite
+Pour $p \in \mathbb{N}$ : $x_{2+p} - \alpha = \frac{e_{2+p}}{4} \le \frac{1}{4}\left(\frac{5}{27}\right)^{2^p}$.
+- $p = 4$ : $\frac{1}{4}\left(\frac{5}{27}\right)^{16} \approx 4{,}8 \times 10^{-13}$, insuffisant ;
+- $p = 5$ : $\frac{1}{4}\left(\frac{5}{27}\right)^{32} \approx 9{,}1 \times 10^{-25} \le 10^{-15}$.
+
+Comme la suite décroît vers $\alpha$, $0 \le x_n - \alpha \le 10^{-15}$ pour tout $n \ge 7$.
+:::
+
+::: etape c) Ce qu’affiche le programme
+```console
+1 1.5
+2 1.2962962962962963
+3 1.2609322247417485
+4 1.2599218605659261
+5 1.2599210498953948
+6 1.2599210498948732
+```
+
+On retrouve $x_1 = 1{,}5$ et $x_2 = \frac{35}{27} \approx 1{,}296$. Les erreurs valent environ $1{,}0 \times 10^{-3}$, $8{,}1 \times 10^{-7}$ puis $5{,}2 \times 10^{-13}$ : le nombre de décimales exactes double à chaque étape, et $x_6$ coïncide avec $\sqrt[3]{2}$ à la précision de la machine. La dichotomie sur $[1\,;2]$ demande $n$ étapes avec $2^{-n} \le 10^{-15}$, soit $n = 50$, car $2^{49} \approx 5{,}6 \times 10^{14} \lt 10^{15} \le 2^{50}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$m = 3$, $M = 12$, $x_1 = \frac{3}{2}$, $x_2 = \frac{35}{27}$ ; $e_2 \lt \frac{5}{27}$ garantit $|x_n - \sqrt[3]{2}| \le 10^{-15}$ dès $n = 7$ ; en pratique, $6$ itérations de Newton suffisent, contre $50$ étapes de dichotomie.
+:::
+
+::: attention Erreur fréquente
+Appliquer $e_{n+p} \le e_n^{2^p}$ dès le rang $0$ : $e_0 = 4(2 - \alpha) \approx 2{,}96 \gt 1$, et la majoration ne dit rien ; il faut attendre un rang où $e_n$ est nettement inférieur à $1$.
+:::
+
+::: retenir
+La garantie théorique ($n = 7$) est un peu pessimiste, car $\frac{M}{m} = 4$ majore grossièrement le rapport réel $\frac{x_{n+1} - \alpha}{(x_n - \alpha)^2}$, proche de $\frac{f''(\alpha)}{2f'(\alpha)} = \frac{1}{\alpha} \approx 0{,}79$. Mais l’essentiel est là : une convergence **quadratique** double le nombre de décimales à chaque itération, quand la dichotomie gagne un chiffre binaire par étape.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f$ strictement croissante, $f(a) \lt 0 \lt f(b)$ : racine unique ; $f'$ croissante, donc $f' \ge f'(a) = m \gt 0$ ; $M$ par bornes atteintes.
+2. $N(x)$ : abscisse de l’intersection de la tangente en $x$ avec l’axe des abscisses.
+3. $f(x) \ge 0$ donne $N(x) \le x$ ; la tangente en $x$ passe sous le point $(\alpha, 0)$, d’où $N(x) \ge \alpha$.
+4. $[\alpha\,;b]$ stable, suite décroissante minorée, limite $\ell = N(\ell)$, donc $\ell = \alpha$.
+5. a) Égalité des accroissements finis sur $[\alpha\,;x_n]$. b) Inégalité des accroissements finis pour $f'$ : $0 \le x_{n+1} - \alpha \le \frac{M}{m}(x_n - \alpha)^2$. c) $e_{n+1} \le e_n^2$.
+6. a) $m = 3$, $M = 12$, $x_1 = \frac{3}{2}$, $x_2 = \frac{35}{27}$. b) $e_2 \lt \frac{5}{27}$ ; rang $7$. c) $6$ itérations de Newton contre $50$ étapes de dichotomie.
+
+===
+
+=== Type concours - Polynômes de Legendre : théorème de Rolle généralisé et formule de Leibniz
+Id: 5645
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $n \in \mathbb{N}^*$, on pose $P_n(x) = (x^2 - 1)^n$ et l’on note $L_n = P_n^{(n)}$ la dérivée $n$-ième de $P_n$. On admet qu’une fonction polynomiale non nulle de degré $d$ a au plus $d$ racines (chapitre « Polynômes et fractions rationnelles »).
+
+1. **Rolle généralisé.** Soient $k \in \mathbb{N}^*$ et $g$ une fonction $k$ fois dérivable sur un intervalle $I$, qui s’annule en $k + 1$ points $x_0 \lt x_1 \lt \dots \lt x_k$ de $I$. Montrer que $g^{(k)}$ s’annule en au moins un point de $\left]x_0\,;x_k\right[$.
+2. Montrer que $L_n$ est une fonction polynomiale de degré $n$, de coefficient dominant $\dfrac{(2n)!}{n!}$.
+3. On écrit $P_n(x) = (x - 1)^n(x + 1)^n$.
+   - a) À l’aide de la formule de Leibniz, montrer que $P_n^{(k)}(1) = P_n^{(k)}(-1) = 0$ pour $0 \le k \le n - 1$.
+   - b) Montrer que $L_n(1) = 2^n\,n!$ et $L_n(-1) = (-1)^n\,2^n\,n!$.
+4. Montrer par récurrence sur $k \in \{0, \dots, n\}$ que $P_n^{(k)}$ s’annule en au moins $k$ points distincts de $\left]-1\,;1\right[$. En déduire que $L_n$ a exactement $n$ racines réelles, deux à deux distinctes, toutes situées dans $\left]-1\,;1\right[$.
+5. Calculer $L_1$, $L_2$ et $L_3$, et vérifier sur ces exemples les résultats des questions 2 à 4.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le théorème de Rolle itéré
+
+::: methode
+Le théorème de Rolle transforme $j + 1$ zéros de $g$ en $j$ zéros de $g'$, un dans chaque intervalle entre deux zéros consécutifs. On itère : récurrence sur $k$.
+:::
+
+::: etape Le cas $k = 1$
+$g$ est dérivable, donc continue, sur $[x_0\,;x_1]$, avec $g(x_0) = g(x_1) = 0$ : le théorème de Rolle donne un zéro de $g'$ dans $\left]x_0\,;x_1\right[$.
+:::
+
+::: etape Hérédité
+Supposons le résultat vrai au rang $k$, et soit $g$ une fonction $k + 1$ fois dérivable qui s’annule en $x_0 \lt \dots \lt x_{k+1}$. Le théorème de Rolle sur chaque segment $[x_i\,;x_{i+1}]$ donne $y_i \in \left]x_i\,;x_{i+1}\right[$ tel que $g'(y_i) = 0$, pour $0 \le i \le k$. Ces $k + 1$ points vérifient $y_0 \lt y_1 \lt \dots \lt y_k$, car les intervalles sont disjoints et rangés dans l’ordre. La fonction $g'$, $k$ fois dérivable, s’annule en $k + 1$ points : par l’hypothèse de récurrence, $(g')^{(k)} = g^{(k+1)}$ s’annule dans $\left]y_0\,;y_k\right[ \subset \left]x_0\,;x_{k+1}\right[$.
+:::
+
+::: resultat
+Si $g$, $k$ fois dérivable, s’annule en $k + 1$ points $x_0 \lt \dots \lt x_k$, alors $g^{(k)}$ s’annule dans $\left]x_0\,;x_k\right[$.
+:::
+
+## Question 2 : Degré et coefficient dominant
+
+::: methode
+On développe $P_n$ par la formule du binôme : seul le terme $x^{2n}$ contribue au terme de degré $n$ de la dérivée $n$-ième.
+:::
+
+::: etape Développement
+Par la formule du binôme :
+$$P_n(x) = \sum_{j=0}^{n} \binom{n}{j}(-1)^{n-j}\,x^{2j}$$
+La dérivée $n$-ième de $x^{2n}$ est $2n(2n - 1)\cdots(n + 1)\,x^n = \frac{(2n)!}{n!}\,x^n$. Pour $j \le n - 1$, le monôme $x^{2j}$ est de degré $2j \le 2n - 2$ : sa dérivée $n$-ième est nulle ou de degré $2j - n \le n - 2$.
+:::
+
+::: resultat
+$L_n$ est polynomiale de degré $n$, de coefficient dominant $\dfrac{(2n)!}{n!}$ ; en particulier, $L_n$ n’est pas la fonction nulle.
+:::
+
+## Question 3 : Valeurs en $\pm 1$
+
+::: methode
+Dans la formule de Leibniz pour $\big((x - 1)^n(x + 1)^n\big)^{(k)}$, chaque terme contient une dérivée de $(x - 1)^n$ d’ordre $j \le k$ : tant que $j \lt n$, elle contient encore le facteur $x - 1$ et s’annule en $1$.
+:::
+
+::: etape Les dérivées des deux facteurs
+Posons $u(x) = (x - 1)^n$ et $v(x) = (x + 1)^n$. Pour $0 \le j \le n$ :
+$$u^{(j)}(x) = \frac{n!}{(n - j)!}(x - 1)^{n - j}$$
+$$v^{(j)}(x) = \frac{n!}{(n - j)!}(x + 1)^{n - j}$$
+Si $j \lt n$, $u^{(j)}(1) = 0$ et $v^{(j)}(-1) = 0$ ; si $j = n$, $u^{(n)} = v^{(n)} = n!$.
+:::
+
+::: etape a) Pour $k \le n - 1$
+Par la formule de Leibniz, $P_n^{(k)} = \sum_{j=0}^{k} \binom{k}{j} u^{(j)} v^{(k-j)}$. En $x = 1$, chaque terme contient $u^{(j)}(1)$ avec $j \le k \lt n$ : il est nul. En $x = -1$, chaque terme contient $v^{(k-j)}(-1)$ avec $k - j \le k \lt n$ : il est nul.
+:::
+
+::: etape b) Pour $k = n$
+En $x = 1$, seul le terme $j = n$ ne s’annule pas : $L_n(1) = \binom{n}{n}\,n!\,v(1) = n!\,2^n$. En $x = -1$, seul le terme $j = 0$ ne s’annule pas : $L_n(-1) = u(-1)\,v^{(n)}(-1)$, c’est-à-dire $(-2)^n\,n!$.
+:::
+
+::: resultat
+$P_n^{(k)}(\pm 1) = 0$ pour $k \le n - 1$ ; $L_n(1) = 2^n\,n!$ et $L_n(-1) = (-1)^n\,2^n\,n!$.
+:::
+
+## Question 4 : Les racines de $L_n$
+
+::: methode
+On reprend l’idée de la question 1, mais en **comptant** les zéros à chaque étape : les zéros de $P_n^{(k)}$ dans $\left]-1\,;1\right[$, auxquels on ajoute $-1$ et $1$ (question 3a), découpent $[-1\,;1]$ en intervalles où Rolle fournit un zéro de plus pour la dérivée suivante.
+:::
+
+::: etape Initialisation et hérédité
+Pour $k = 0$, la propriété est vraie (aucun point demandé). Supposons-la vraie pour un $k \le n - 1$ : $P_n^{(k)}$ s’annule en $k$ points distincts de $\left]-1\,;1\right[$, et aussi en $-1$ et en $1$ d’après la question 3a. Rangeons ces $k + 2$ points : $-1 = t_0 \lt t_1 \lt \dots \lt t_{k+1} = 1$. Le théorème de Rolle, appliqué à la fonction polynomiale $P_n^{(k)}$ sur chaque $[t_i\,;t_{i+1}]$, donne un zéro de $P_n^{(k+1)}$ dans chacun des $k + 1$ intervalles ouverts disjoints $\left]t_i\,;t_{i+1}\right[$ : $P_n^{(k+1)}$ s’annule en $k + 1$ points distincts de $\left]-1\,;1\right[$.
+:::
+
+[IMAGE_1]
+
+::: etape Conclusion pour $L_n$
+Avec $k = n$, $L_n$ s’annule en au moins $n$ points distincts de $\left]-1\,;1\right[$. Comme $L_n$ est polynomiale non nulle de degré $n$ (question 2), elle a au plus $n$ racines : ce sont exactement ces $n$ points.
+:::
+
+::: resultat
+$L_n$ a exactement $n$ racines réelles, deux à deux distinctes, toutes dans $\left]-1\,;1\right[$.
+:::
+
+::: attention
+La question 3a est indispensable : sans les zéros en $\pm 1$, Rolle ne fournirait à chaque étape qu’un zéro de **moins**, et l’on perdrait le compte.
+:::
+
+## Question 5 : Les trois premiers polynômes
+
+::: methode
+On dérive $P_n$ développé, autant de fois que nécessaire, puis on contrôle chaque résultat avec les questions 2 (degré, coefficient dominant), 3 (valeurs en $\pm 1$) et 4 (racines).
+:::
+
+::: etape Calculs
+- $P_1 = x^2 - 1$ et $L_1 = 2x$.
+- $P_2 = x^4 - 2x^2 + 1$, $P_2' = 4x^3 - 4x$ et $L_2 = 12x^2 - 4 = 4(3x^2 - 1)$.
+- $P_3 = x^6 - 3x^4 + 3x^2 - 1$, $P_3' = 6x^5 - 12x^3 + 6x$ et $P_3'' = 30x^4 - 36x^2 + 6$.
+- $L_3 = 120x^3 - 72x$, c’est-à-dire $L_3 = 24x(5x^2 - 3)$.
+:::
+
+::: etape Vérifications
+- $L_1$ : degré $1$, coefficient dominant $2 = \frac{2!}{1!}$ ; $L_1(1) = 2$ et $L_1(-1) = -2$ ; racine $0$.
+- $L_2$ : degré $2$, coefficient dominant $12 = \frac{4!}{2!}$ ; $L_2(\pm 1) = 8$ ; racines $\pm\frac{1}{\sqrt{3}} \approx \pm 0{,}577$.
+- $L_3$ : degré $3$, coefficient dominant $120 = \frac{6!}{3!}$ ; $L_3(1) = 48$ et $L_3(-1) = -48$ ; racines $0$ et $\pm\sqrt{\frac{3}{5}} \approx \pm 0{,}775$.
+
+On a bien $2^n\,n! = 2$, $8$, $48$, et toutes les racines sont distinctes et dans $\left]-1\,;1\right[$.
+:::
+
+::: resultat
+$L_1 = 2x$, $L_2 = 12x^2 - 4$, $L_3 = 120x^3 - 72x$ : degrés, coefficients dominants, valeurs en $\pm 1$ et racines conformes aux questions 2 à 4.
+:::
+
+::: retenir
+Le polynôme $\frac{L_n}{2^n\,n!}$, qui vaut $1$ en $1$, est le **polynôme de Legendre** de degré $n$. Ses propriétés d’orthogonalité seront vues dans le chapitre « Espaces préhilbertiens réels ». Retenir la méthode : Rolle itéré, en comptant les zéros, et Leibniz pour les dérivées d’un produit.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Récurrence : Rolle entre zéros consécutifs donne $k$ zéros de $g'$, puis hypothèse de récurrence.
+2. Binôme : terme dominant $\frac{(2n)!}{n!}x^n$.
+3. a) Leibniz : chaque terme contient $(x - 1)^{n - j}$ et $(x + 1)^{n - k + j}$ avec des exposants $\ge 1$. b) $L_n(1) = 2^n n!$, $L_n(-1) = (-1)^n 2^n n!$.
+4. Récurrence : $k$ zéros intérieurs plus $\pm 1$, Rolle sur les $k + 1$ intervalles ; degré $n$ : exactement $n$ racines dans $\left]-1\,;1\right[$.
+5. $L_1 = 2x$, $L_2 = 12x^2 - 4$, $L_3 = 120x^3 - 72x$.

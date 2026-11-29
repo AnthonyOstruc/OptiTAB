@@ -60,3 +60,16 @@ Captures téléphone regardées : cours (vues 1, 3, 4, 5), fiche, étapes de 197
 - `verifier_notion.py` : 0 problème de contenu ; seuls signalés : les Id 3756 et 3757, créés en base le 29/10 mais absents de `source_en_ligne/` (export du 29/10 antérieur à leur création) → **ré-export nécessaire avant import** (outil réservé à l’orchestrateur).
 - Contrôle navigateur (`controle_apercu.mjs`, téléphone + ordinateur) : 76 vues, aucun problème détecté. Chrome restant parfois bloqué à la fermeture (défaut connu), seul mon processus a été arrêté et son verrou libéré.
 - Captures téléphone regardées : cours, fiche et exercices à nouvelles figures.
+
+## Reprise des schémas — 17/11 15 h 52
+1 schéma au cours (partie I) : variables = cases nommées (nom, valeur, type). Parties III et V (formules, boucle for) : tableaux et code suffisent
+
+## Passe finale — 18/11 11 h 27
+Tous les programmes simulés à nouveau (affectations, if/elif/else, for, while, Syracuse 1 à 10, intérêts composés) : aucun résultat faux. 2 erreurs fréquentes ajoutées (1968, 3756), 1 résultat manquant (5565 Q2), 15 étapes ajoutées. 15 figures relues, conformes.
+
+## Audit programme de Seconde 2026 — 26/11 18 h 51 → 19 h 06 (10 exercices au plus)
+- Cours (cours_221, 14 204 car., 5 figures) : objectifs mis à jour ; nouvelles parties **VII. Conditions composées and / or / not** (figure n177_venn, intervalle, négation), **VIII. Listes : stocker, parcourir et filtrer** (indices, len, append, compter, construire une liste filtrée, maximum, deux critères vers un tableau croisé), **IX. Méthodes et erreurs fréquentes** (tableau de suivi, messages d’erreur, vrai/faux) ; À retenir avec la phrase de la fiche ; 3 tableaux de 4 colonnes ramenés à 3 (téléphone). Fiche_137 : partie « Conditions composées et listes ».
+- Exercices : 10 (2 Découverte, 5 Entraînement, 2 Problème, 1 DS). Nouveaux : **7207** QCM automatismes (7 questions, 2 figures de corrigé), **7208** DS listes et filtres ET / OU / NON (2 figures de corrigé). 5566 passe de « Type examen » à « Problème » ; figure ajoutée au corrigé de 3756 (s remise à 0). Une erreur fréquente par question, un À retenir par exercice ; 2 tableaux de 4 colonnes ramenés à 3.
+- Retirés de la base (règle des 10 exercices) : 1974 (nombres premiers, hors programme 2026), 1968, 5564, 5565 — sauvegarde sauvegardes/retirer_exercices_177_20261126-190354.json.
+- verif_variables_instructions.py réparé (il cherchait encore « nouveau-3/4/5 » depuis l’import du 18/11) : Id réels, exercices retirés enlevés, liste du DS fournie aux programmes ; 67 blocs Python exécutés.
+- Contrôles : verif_177 1 487 contrôles (dont verif_ajouts_20261126.py, 38 contrôles), controle_pedagogie conforme, MathJax 742 formules 0 erreur, aperçu téléphone propre, controle_base OK. Import 2026-11-26T19:05:07.

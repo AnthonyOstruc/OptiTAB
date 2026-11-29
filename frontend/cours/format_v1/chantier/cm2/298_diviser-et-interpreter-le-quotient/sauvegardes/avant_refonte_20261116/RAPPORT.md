@@ -1,0 +1,29 @@
+# CM2 — 298 Diviser et interpréter le quotient
+
+## Refonte dix exercices — 10 novembre 2026
+
+**État : prêt pour relecture et publication par l'orchestrateur.** Aucun import ni accès à Django ou à la base. Source exportée et sauvegarde initiale conservées intégralement. Reprise du brouillon du 9 novembre, sans nouvelle conversion.
+
+Cours réécrit depuis des situations de jetons, de boîtes et de ruban ; fiche courte avec les deux contrôles, les échanges et les décisions à prendre. La division euclidienne est une consolidation ; la nouveauté CM2 est le partage décimal d'un entier par un entier à un chiffre. Arrêt dès le reste nul, au dixième ou au centième. L'unité et le sens du reste sont explicités avant de poursuivre les partages.
+
+**Dix exercices, vingt-six questions**, de la découverte à la synthèse. Identifiants conservés : 3990,3991,3993,3997,4002,4000,4006,4007,4010,4004. Chaque question possède méthode, étapes détaillées et résultat ; chaque exercice ajoute une erreur fréquente et une solution courte. Onze retraits motivés dans `exercices_retires.txt` : dividendes décimaux attribués à 299 ou variantes remplacées par une tâche plus complète. Aucun nouvel identifiant.
+
+Principales améliorations : sens du partage/groupement ; zéro interne ; estimation ; diagnostic d'égalités et de restes invalides ; reconstitution d'une potence à dividende de cinq chiffres ; quotient exact au dixième dans 4007 pour éviter la répétition des partages par quatre ; choix du contenant supplémentaire ; distinction tickets indivisibles/euros partageables ; synthèse équipes/places/volume.
+
+**Figures : 21**, soit une ancienne figure refaite et vingt ajoutées ; aucune conservée, aucune retirée sans remplacement. Trois figures de cours et neuf paires énoncé/corrigé. Potences françaises alignées, virgules entre les colonnes, pas des chiffres constant jusque dans les calculs intermédiaires. Dessins en vert au corrigé ; aucun résultat ou calcul intermédiaire dans les énoncés. Largeurs 419 à 756 px. Tous les PNG ont été regardés ; trois planches finales et les figures complexes en pleine taille. La synthèse utilise de vrais dessins (équipes, sièges, distributeurs), et non une image de texte.
+
+**Contrôles terminés :**
+
+- `verif_298.py` : 377 contrôles exacts, dont chaque étape de potence, les quantités dessinées, les quatre niveaux des distributeurs, l'alignement, les identifiants, les 26 corrections et l'intégrité de `source_en_ligne`.
+- Compilation via `figures_livre.py --jobs 2`, verrous partagés respectés : 21 figures valides ; finition ciblée 10/10, sans avertissement ni tolérance.
+- `verifier_notion.py --navigateur` : OK, zéro problème.
+- Captures finales : 47 vues téléphone/ordinateur, contrôle automatique « Aucun problème détecté ». Téléphone 390 px : cours intégral, fiche et dix exercices (énoncé/étapes) relus en une passe, sans chevauchement ni coupure. En-tête local `.ap-top` statique. Mesures et unités inséparables dans les textes.
+
+Programme et couverture détaillés dans `COUVERTURE.md`, avec les liens BO 2025 et Éduscol vérifiés le 10 novembre 2026. Aucun point bloquant restant.
+
+
+### Publication vérifiée — 298
+
+Mis en ligne et relu le 2026-11-10 à 09 h 24 (Paris). 1 cours, 1 fiche(s), 10 exercices ; 21 figures distinctes à 21 emplacements. **132 contrôles de relecture en production réussis** : titres, textes, énoncé affiché, dimensions, textes alternatifs et empreintes des images du stockage conformes aux fichiers validés.
+
+Sauvegarde intégrale avant écriture : `298_integrale_avant_publication_20261110-092257.json` dans `sauvegardes/`. Sauvegarde automatique de l'import : voir `etat.json`. Retrait de 11 variantes, avec sauvegarde dans `format_v1/sauvegardes/`. Cascade simulée : {'curriculum.Exercice': 11}. Journaux : `298_simulation.log`, `298_publication.log`, `298_retrait.log`, `298_relecture_publication.log` et JSON de preuve.

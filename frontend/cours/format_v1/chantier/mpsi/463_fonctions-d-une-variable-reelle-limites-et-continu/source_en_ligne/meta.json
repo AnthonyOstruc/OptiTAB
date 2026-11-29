@@ -1,0 +1,627 @@
+{
+ "notion": 463,
+ "titre": "Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+ "theme": 56,
+ "contexte": 42,
+ "cours": [
+  {
+   "id": 464,
+   "titre": "Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+   "images": [
+    {
+     "id": 1469,
+     "position": 1,
+     "nom": "cours_images/v1_n463_co464_1_c_eps_delta.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_1_c_eps_delta.png",
+     "width": 325,
+     "height": 305,
+     "alt": "Courbe d’une fonction près du point (a, ℓ) : bande horizontale verte entre ℓ − ε et ℓ + ε, bande verticale entre a − δ et a + δ ; le morceau de courbe au-dessus de [a − δ ; a + δ], en vert, reste dans la bande"
+    },
+    {
+     "id": 1470,
+     "position": 2,
+     "nom": "cours_images/v1_n463_co464_2_c_infini.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_2_c_infini.png",
+     "width": 317,
+     "height": 324,
+     "alt": "Courbe de y = 1/√x sur ]0 ; 4] : au-dessus de la droite orange y = A dès que 0 < x ≤ δ = 1/A², partie de courbe et intervalle ]0 ; δ] en vert"
+    },
+    {
+     "id": 1471,
+     "position": 3,
+     "nom": "cours_images/v1_n463_co464_3_c_sin_inv.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_3_c_sin_inv.png",
+     "width": 324,
+     "height": 253,
+     "alt": "Courbe de x ↦ sin(1/x) qui oscille de plus en plus vite près de 0 ; en orange les points x_n = 1/(2nπ) où elle vaut 0, en vert les points y_n où elle vaut 1"
+    },
+    {
+     "id": 1472,
+     "position": 4,
+     "nom": "cours_images/v1_n463_co464_4_c_saut.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_4_c_saut.png",
+     "width": 316,
+     "height": 317,
+     "alt": "Fonction croissante qui fait un saut en c : limite à gauche f(c−), valeur f(c) et limite à droite f(c+) marquées sur l’axe des ordonnées ; en orange, les valeurs que f ne prend pas"
+    },
+    {
+     "id": 1473,
+     "position": 5,
+     "nom": "cours_images/v1_n463_co464_5_c_xsin.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_5_c_xsin.png",
+     "width": 313,
+     "height": 356,
+     "alt": "Courbe de x ↦ x sin(1/x) coincée entre les droites orange y = x et y = −x, avec le point vert à l’origine : le prolongement par continuité f(0) = 0"
+    },
+    {
+     "id": 1474,
+     "position": 6,
+     "nom": "cours_images/v1_n463_co464_6_c_tvi.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_6_c_tvi.png",
+     "width": 326,
+     "height": 278,
+     "alt": "Fonction continue sur [a ; b] avec f(a) < k < f(b) : la droite horizontale y = k, en vert, coupe la courbe en trois points d’abscisses c₁, c₂, c₃"
+    },
+    {
+     "id": 1475,
+     "position": 7,
+     "nom": "cours_images/v1_n463_co464_7_c_dichotomie.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_7_c_dichotomie.png",
+     "width": 315,
+     "height": 318,
+     "alt": "Courbe de y = x³ + x − 1 sur [0 ; 1] et sa racine c, avec sous le graphique les intervalles emboîtés de la dichotomie pour n = 0 à 4, chacun moitié du précédent"
+    },
+    {
+     "id": 1476,
+     "position": 8,
+     "nom": "cours_images/v1_n463_co464_8_c_bornes.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_8_c_bornes.png",
+     "width": 322,
+     "height": 284,
+     "alt": "Fonction continue sur le segment [a ; b] : son minimum m est atteint en c et son maximum M en d, marqués en vert"
+    },
+    {
+     "id": 1477,
+     "position": 9,
+     "nom": "cours_images/v1_n463_co464_9_c_contre_bornes.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_9_c_contre_bornes.png",
+     "width": 320,
+     "height": 224,
+     "alt": "Deux contre-exemples : 1/x sur ]0 ; 1] n’est pas majorée (flèche orange vers le haut), x sur [0 ; 1[ n’atteint pas sa borne supérieure 1 (point vide orange)"
+    },
+    {
+     "id": 1478,
+     "position": 10,
+     "nom": "cours_images/v1_n463_co464_10_c_injective.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_10_c_injective.png",
+     "width": 321,
+     "height": 282,
+     "alt": "Fonction continue qui monte puis descend : la droite orange y = k la coupe en deux points x₁ et x₂, donc f n’est pas injective"
+    },
+    {
+     "id": 1479,
+     "position": 11,
+     "nom": "cours_images/v1_n463_co464_11_c_saut.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_11_c_saut.png",
+     "width": 316,
+     "height": 317,
+     "alt": "Fonction croissante qui fait un saut en c : entre f(c−) et f(c+), des valeurs (en orange) ne sont pas atteintes, l’image n’est donc pas un intervalle"
+    },
+    {
+     "id": 1480,
+     "position": 12,
+     "nom": "cours_images/v1_n463_co464_12_c_secantes.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_12_c_secantes.png",
+     "width": 314,
+     "height": 324,
+     "alt": "Courbe avec un point A fixe et plusieurs cordes (AM) grises qui pivotent vers la tangente verte en A quand M se rapproche de A"
+    },
+    {
+     "id": 1481,
+     "position": 13,
+     "nom": "cours_images/v1_n463_co464_13_c_dl1.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_13_c_dl1.png",
+     "width": 312,
+     "height": 286,
+     "alt": "Courbe et sa tangente verte en a ; en a + h, segment orange entre le point f(a + h) de la courbe et le point f(a) + f′(a)h de la tangente : l’écart |h ε(h)|"
+    },
+    {
+     "id": 1482,
+     "position": 14,
+     "nom": "cours_images/v1_n463_co464_14_c_takagi.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_14_c_takagi.png",
+     "width": 324,
+     "height": 314,
+     "alt": "Graphe de la fonction de Takagi sur [0 ; 1], de maximum 2/3 : une courbe continue hérissée de pointes à toutes les échelles, dérivable en aucun point"
+    },
+    {
+     "id": 1483,
+     "position": 15,
+     "nom": "cours_images/v1_n463_co464_15_c_anguleux.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_15_c_anguleux.png",
+     "width": 305,
+     "height": 282,
+     "alt": "Courbe de y = |x² − 1| près de x = 1 avec deux demi-tangentes vertes de pentes −2 et 2 : un point anguleux"
+    },
+    {
+     "id": 1484,
+     "position": 16,
+     "nom": "cours_images/v1_n463_co464_16_c_reciproque.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_16_c_reciproque.png",
+     "width": 327,
+     "height": 396,
+     "alt": "Courbes de f(x) = x³ + x et de sa réciproque, symétriques par rapport à y = x, avec en orange les tangentes de pentes 4 au point (1, 2) et 1/4 au point (2, 1)"
+    },
+    {
+     "id": 1485,
+     "position": 17,
+     "nom": "cours_images/v1_n463_co464_17_c_euler.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_17_c_euler.png",
+     "width": 325,
+     "height": 328,
+     "alt": "Courbe de l’exponentielle sur [0 ; 1] et ligne brisée verte de la méthode d’Euler avec un pas de 1/4, qui arrive à y₄ = 1,25⁴ ≈ 2,44 sous e"
+    },
+    {
+     "id": 1486,
+     "position": 18,
+     "nom": "cours_images/v1_n463_co464_18_c_extremum.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_18_c_extremum.png",
+     "width": 301,
+     "height": 302,
+     "alt": "Courbe sur [a ; b] avec tangentes horizontales vertes à un maximum local et à un minimum local, une tangente horizontale orange en un point critique qui n’est pas un extremum, et le maximum atteint au bord b"
+    },
+    {
+     "id": 1487,
+     "position": 19,
+     "nom": "cours_images/v1_n463_co464_19_c_rolle.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_19_c_rolle.png",
+     "width": 320,
+     "height": 268,
+     "alt": "Fonction telle que f(a) = f(b) : en deux points c₁ et c₂ de ]a ; b[, marqués en vert, la tangente est horizontale"
+    },
+    {
+     "id": 1488,
+     "position": 20,
+     "nom": "cours_images/v1_n463_co464_20_c_taf.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_20_c_taf.png",
+     "width": 318,
+     "height": 272,
+     "alt": "Égalité des accroissements finis : corde orange entre les points d’abscisses a et b, et tangente verte parallèle à la corde au point d’abscisse c"
+    },
+    {
+     "id": 1489,
+     "position": 21,
+     "nom": "cours_images/v1_n463_co464_21_c_lipschitz.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_21_c_lipschitz.png",
+     "width": 318,
+     "height": 268,
+     "alt": "Courbe d’une fonction lipschitzienne et, au point d’abscisse x₀, le cône vert délimité par les droites de pentes K et −K, dans lequel la courbe reste"
+    },
+    {
+     "id": 1490,
+     "position": 22,
+     "nom": "cours_images/v1_n463_co464_22_c_x2sin.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_22_c_x2sin.png",
+     "width": 316,
+     "height": 442,
+     "alt": "En haut, courbe de f(x) = x² sin(1/x) coincée entre −x² et x² ; en bas, courbe de f′ qui oscille entre environ −1 et 1 près de 0, avec f′(0) = 0 en vert"
+    },
+    {
+     "id": 1491,
+     "position": 23,
+     "nom": "cours_images/v1_n463_co464_23_c_omega.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_23_c_omega.png",
+     "width": 325,
+     "height": 387,
+     "alt": "Escargot de la suite u_{n+1} = e^(−u_n), u₀ = 1 : chemin vert qui tourne autour du point fixe Ω ≈ 0,567, dans le carré vert pâle I × I avec I = [1/e ; 1]"
+    },
+    {
+     "id": 1492,
+     "position": 24,
+     "nom": "cours_images/v1_n463_co464_24_c_vitesses.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_24_c_vitesses.png",
+     "width": 291,
+     "height": 306,
+     "alt": "Nombre de décimales exactes en fonction de n pour trois suites : presque constant vers 1 (lente, orange), croissance linéaire (géométrique, bleu), doublement à chaque étape (Newton, vert)"
+    },
+    {
+     "id": 1493,
+     "position": 25,
+     "nom": "cours_images/v1_n463_co464_25_c_newton.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_25_c_newton.png",
+     "width": 313,
+     "height": 290,
+     "alt": "Méthode de Newton pour x³ + x − 1 : tangentes vertes successives partant de x₀ = 1, qui coupent l’axe en x₁ = 0,75 puis x₂ ≈ 0,686, près de la racine α"
+    },
+    {
+     "id": 1494,
+     "position": 26,
+     "nom": "cours_images/v1_n463_co464_26_c_cercle.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_26_c_cercle.png",
+     "width": 294,
+     "height": 292,
+     "alt": "Cercle unité parcouru par f(t) = e^(it), avec en vert des vecteurs vitesse tangents, tous de longueur 1 : la dérivée ne s’annule jamais bien que f(0) = f(2π)"
+    },
+    {
+     "id": 1495,
+     "position": 27,
+     "nom": "cours_images/v1_n463_co464_27_c_convexe.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_27_c_convexe.png",
+     "width": 326,
+     "height": 269,
+     "alt": "Fonction convexe et sa corde orange entre x et y ; au point d’abscisse (1 − λ)x + λy, le point de la corde est au-dessus du point de la courbe, écart en vert"
+    },
+    {
+     "id": 1496,
+     "position": 28,
+     "nom": "cours_images/v1_n463_co464_28_c_jensen.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_28_c_jensen.png",
+     "width": 320,
+     "height": 274,
+     "alt": "Trois points x₁, x₂, x₃ de la courbe d’une fonction convexe, leur triangle orange et le point orange de coordonnées Σλᵢxᵢ et Σλᵢf(xᵢ), au-dessus de la courbe"
+    },
+    {
+     "id": 1497,
+     "position": 29,
+     "nom": "cours_images/v1_n463_co464_29_c_pentes.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_29_c_pentes.png",
+     "width": 320,
+     "height": 248,
+     "alt": "Lemme des trois pentes : sur une courbe convexe, trois points d’abscisses x < y < z et les cordes de pentes p₁ (orange), p₂ (bleu) et p₃ (vert), avec p₁ ≤ p₂ ≤ p₃"
+    },
+    {
+     "id": 1498,
+     "position": 30,
+     "nom": "cours_images/v1_n463_co464_30_c_secante.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_30_c_secante.png",
+     "width": 318,
+     "height": 278,
+     "alt": "Fonction convexe et sécante orange D passant par les points d’abscisses x et y : la courbe est au-dessous de D entre x et y, au-dessus (en vert) en dehors"
+    },
+    {
+     "id": 1499,
+     "position": 31,
+     "nom": "cours_images/v1_n463_co464_31_c_tangentes.png",
+     "url": "https://optitab-media.s3.amazonaws.com/cours_images/v1_n463_co464_31_c_tangentes.png",
+     "width": 323,
+     "height": 278,
+     "alt": "Courbe d’une fonction convexe au-dessus de trois de ses tangentes vertes, dont les pentes augmentent de gauche à droite"
+    }
+   ]
+  }
+ ],
+ "fiches": [
+  {
+   "id": 402,
+   "titre": "Fonctions d'une variable réelle : limites et continuité, dérivabilité, convexité",
+   "images": [
+    {
+     "id": 566,
+     "position": 1,
+     "nom": "synthesis_images/v1_n463_fi402_1_c_tvi.png",
+     "url": "https://optitab-media.s3.amazonaws.com/synthesis_images/v1_n463_fi402_1_c_tvi.png",
+     "width": 326,
+     "height": 278,
+     "alt": "Théorème des valeurs intermédiaires : la droite verte y = k, comprise entre f(a) et f(b), coupe la courbe en trois points c₁, c₂, c₃"
+    },
+    {
+     "id": 567,
+     "position": 2,
+     "nom": "synthesis_images/v1_n463_fi402_2_c_taf.png",
+     "url": "https://optitab-media.s3.amazonaws.com/synthesis_images/v1_n463_fi402_2_c_taf.png",
+     "width": 318,
+     "height": 272,
+     "alt": "Égalité des accroissements finis : tangente verte en c parallèle à la corde orange qui joint les points d’abscisses a et b"
+    },
+    {
+     "id": 568,
+     "position": 3,
+     "nom": "synthesis_images/v1_n463_fi402_3_c_convexe.png",
+     "url": "https://optitab-media.s3.amazonaws.com/synthesis_images/v1_n463_fi402_3_c_convexe.png",
+     "width": 326,
+     "height": 269,
+     "alt": "Fonction convexe : la corde orange entre x et y est au-dessus de l’arc de courbe, écart en vert au point (1 − λ)x + λy"
+    }
+   ]
+  }
+ ],
+ "exercices": [
+  {
+   "id": 5643,
+   "titre": "Approfondissement - Fonctions convexes : pentes, dérivées à gauche et à droite, continuité",
+   "images": [
+    {
+     "id": 5755,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5643_1_n10_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5643_1_n10_c.png",
+     "width": 317,
+     "height": 336,
+     "alt": "Courbe convexe de x²/2 + |x − 1| avec des cordes grises issues du point (1, 1/2) et, en vert, les deux demi-tangentes de pentes 0 à gauche et 2 à droite"
+    },
+    {
+     "id": 5756,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5643_2_n10_contre.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5643_2_n10_contre.png",
+     "width": 303,
+     "height": 262,
+     "alt": "Fonction nulle sur [0 ; 1[ (segment bleu, point vide en (1, 0)) et égale à 1 en 1 (point orange) : convexe, mais discontinue en 1"
+    }
+   ]
+  },
+  {
+   "id": 5642,
+   "titre": "Approfondissement - Théorème de Darboux : une dérivée vérifie les valeurs intermédiaires",
+   "images": [
+    {
+     "id": 5753,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5642_1_n9_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5642_1_n9_e.png",
+     "width": 318,
+     "height": 222,
+     "alt": "Courbe d’une fonction sur [a ; b] avec, en orange, une demi-tangente descendante en a (pente négative) et une demi-tangente montante en b (pente positive)"
+    },
+    {
+     "id": 5754,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5642_2_n9_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5642_2_n9_c.png",
+     "width": 318,
+     "height": 222,
+     "alt": "Même courbe avec son minimum atteint en un point c intérieur à [a ; b], marqué en vert avec une tangente horizontale"
+    }
+   ]
+  },
+  {
+   "id": 5636,
+   "titre": "Découverte - Dérivabilité en un point : demi-tangentes, raccords et vitesse instantanée",
+   "images": [
+    {
+     "id": 5742,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5636_1_n3_p_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5636_1_n3_p_e.png",
+     "width": 314,
+     "height": 276,
+     "alt": "Courbe de la position p(t) = t³ − 6t² + 9t pour t entre 0 et 4 : elle monte jusqu’à 4 en t = 1, redescend à 0 en t = 3 puis remonte à 4 en t = 4"
+    },
+    {
+     "id": 5743,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5636_2_n3_ang.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5636_2_n3_ang.png",
+     "width": 316,
+     "height": 252,
+     "alt": "Courbe de f(x) = |x|√(1 + x²) avec, à l’origine, deux demi-tangentes vertes de pentes −1 et 1 : un point anguleux"
+    },
+    {
+     "id": 5744,
+     "position": 3,
+     "nom": "exercice_images/v1_n463_ex5636_3_n3_raccord.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5636_3_n3_raccord.png",
+     "width": 316,
+     "height": 324,
+     "alt": "Raccord en 0 de la courbe bleue de ln(1 + x) pour x ≥ 0 et de la courbe verte de x − x²/2 pour x < 0, avec leur tangente commune y = x en pointillés"
+    },
+    {
+     "id": 5745,
+     "position": 4,
+     "nom": "exercice_images/v1_n463_ex5636_4_n3_p_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5636_4_n3_p_c.png",
+     "width": 314,
+     "height": 290,
+     "alt": "Courbe de la position p avec la corde orange de (0, 0) à (4, 4), de pente 1, et deux tangentes vertes parallèles à la corde aux instants t₁ ≈ 0,845 et t₂ ≈ 3,155"
+    }
+   ]
+  },
+  {
+   "id": 5637,
+   "titre": "Découverte - Inégalité des accroissements finis : fonctions lipschitziennes, cas complexe et suite contractante",
+   "images": [
+    {
+     "id": 5746,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5637_1_n4_cercle.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5637_1_n4_cercle.png",
+     "width": 270,
+     "height": 320,
+     "alt": "Cercle unité avec deux points A et B d’affixes e^(ia) et e^(ib) : la corde AB en orange est plus courte que l’arc de cercle vert qui les joint, de longueur |b − a|"
+    },
+    {
+     "id": 5747,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5637_2_n4_escalier.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5637_2_n4_escalier.png",
+     "width": 305,
+     "height": 412,
+     "alt": "Zoom près du point fixe α ≈ 1,146 : courbe de y = ln(2 + x), droite y = x et escalier vert de la suite partant de u₀ = 1, avec u₁ et u₂ marqués sur l’axe"
+    }
+   ]
+  },
+  {
+   "id": 5634,
+   "titre": "Découverte - Limites : définition, limites à gauche et à droite, suites",
+   "images": [
+    {
+     "id": 5668,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5634_1_n1_eps_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5634_1_n1_eps_e.png",
+     "width": 318,
+     "height": 305,
+     "alt": "Parabole y = x² près du point (2, 4) et bande horizontale orange 3 ≤ y ≤ 5, qui correspond à ε = 1 ; aucun intervalle autour de 2 n’est encore tracé"
+    },
+    {
+     "id": 5669,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5634_2_n1_eps_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5634_2_n1_eps_c.png",
+     "width": 318,
+     "height": 308,
+     "alt": "Parabole y = x² avec la bande orange 3 ≤ y ≤ 5 et, en vert, l’intervalle [1,8 ; 2,2] (δ = 1/5) sur lequel la courbe reste dans la bande"
+    },
+    {
+     "id": 5670,
+     "position": 3,
+     "nom": "exercice_images/v1_n463_ex5634_3_n1_saw.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5634_3_n1_saw.png",
+     "width": 308,
+     "height": 350,
+     "alt": "Graphe de f(x) = x⌊1/x⌋ fait de segments, coincé entre les droites vertes y = 1 et y = 1 − x, qui tend vers 1 en 0 (point vert) ; en 1/2, point plein orange en (1/2, 1) et point vide en (1/2, 1/2)"
+    },
+    {
+     "id": 5671,
+     "position": 4,
+     "nom": "exercice_images/v1_n463_ex5634_4_n1_g.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5634_4_n1_g.png",
+     "width": 320,
+     "height": 396,
+     "alt": "Graphe de g(x) = ⌊x⌋ + √(x − ⌊x⌋) sur [−1 ; 3] : arcs de racine carrée qui se raccordent aux points verts (n, n), sans saut ; la partie entière en pointillés"
+    }
+   ]
+  },
+  {
+   "id": 5635,
+   "titre": "Découverte - Valeurs intermédiaires et bornes atteintes : hypothèses et premières applications",
+   "images": [
+    {
+     "id": 5739,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5635_1_n2_h_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5635_1_n2_h_e.png",
+     "width": 316,
+     "height": 285,
+     "alt": "Courbe en cloche de h(x) = 1/(1 + x²) de maximum 1 en 0, avec en bleu sur l’axe des abscisses l’intervalle ]−1 ; 2], ouvert en −1 et fermé en 2"
+    },
+    {
+     "id": 5740,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5635_2_n2_pf.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5635_2_n2_pf.png",
+     "width": 324,
+     "height": 252,
+     "alt": "À gauche, une fonction continue de [0 ; 1] dans [0 ; 1] qui coupe la diagonale y = x en un point fixe c, en vert ; à droite, le segment de x ↦ (1 + x)/2 sur [0 ; 1[ qui n’atteint pas le coin (1, 1), point vide orange"
+    },
+    {
+     "id": 5741,
+     "position": 3,
+     "nom": "exercice_images/v1_n463_ex5635_3_n2_h_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5635_3_n2_h_c.png",
+     "width": 316,
+     "height": 289,
+     "alt": "Courbe de h avec en vert la partie au-dessus de ]−1 ; 2] et, sur l’axe des ordonnées, son image : le segment vert de 1/5 à 1 ; le point (−1, 1/2) est vide, les points (2, 1/5) et (0, 1) sont pleins"
+    }
+   ]
+  },
+  {
+   "id": 5640,
+   "titre": "Entraînement - Accroissements finis : limites et comportement à l’infini",
+   "images": [
+    {
+     "id": 5751,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5640_1_n7_sinx2.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5640_1_n7_sinx2.png",
+     "width": 326,
+     "height": 266,
+     "alt": "Courbe de sin(x²) sur [0 ; 5,3], qui oscille de plus en plus vite entre −1 et 1, avec deux tangentes très raides : pente 2√(6π) en vert et −2√(7π) en orange"
+    }
+   ]
+  },
+  {
+   "id": 5638,
+   "titre": "Entraînement - Caractérisation séquentielle, densité et équations fonctionnelles",
+   "images": [
+    {
+     "id": 5748,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5638_1_n5_dirichlet.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5638_1_n5_dirichlet.png",
+     "width": 326,
+     "height": 292,
+     "alt": "Graphe de g : points bleus sur la droite y = x pour x rationnel, points orange sur l’axe y = 0 pour x irrationnel ; seul le point vert à l’origine est un point de continuité ; en a, les deux suites ont des images qui tendent vers a et vers 0"
+    }
+   ]
+  },
+  {
+   "id": 5639,
+   "titre": "Entraînement - Continuité et injectivité : monotonie, bijections et tangentes verticales",
+   "images": [
+    {
+     "id": 5749,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5639_1_n6_phi_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5639_1_n6_phi_e.png",
+     "width": 320,
+     "height": 355,
+     "alt": "Courbe de φ(x) = x + sin x sur [0 ; 2π], croissante, qui passe par (π, π) en s’y aplatissant"
+    },
+    {
+     "id": 5750,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5639_2_n6_phi_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5639_2_n6_phi_c.png",
+     "width": 320,
+     "height": 373,
+     "alt": "Courbes de φ en bleu et de sa réciproque ψ en vert, symétriques par rapport à y = x ; au point (π, π), tangente horizontale pour φ et tangente verticale pour ψ"
+    }
+   ]
+  },
+  {
+   "id": 5641,
+   "titre": "Entraînement - Inégalités de convexité : tangente et corde, Jensen, Young et Hölder",
+   "images": [
+    {
+     "id": 5752,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5641_1_n8_tan.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5641_1_n8_tan.png",
+     "width": 320,
+     "height": 289,
+     "alt": "Courbe de tan sur [0 ; 1,27] avec sa tangente y = x en 0 et sa corde y = 4x/π entre 0 et π/4, en vert : sur [0 ; π/4], la courbe est entre les deux droites"
+    }
+   ]
+  },
+  {
+   "id": 5644,
+   "titre": "Type concours - Méthode de Newton : convergence monotone et quadratique",
+   "images": [
+    {
+     "id": 5757,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5644_1_n11_e.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5644_1_n11_e.png",
+     "width": 312,
+     "height": 284,
+     "alt": "Courbe croissante et convexe de f(x) = x³ − 2 sur [1 ; 2], qui coupe l’axe en α ; au point d’abscisse x, la tangente orange descend jusqu’à l’axe des abscisses"
+    },
+    {
+     "id": 5758,
+     "position": 2,
+     "nom": "exercice_images/v1_n463_ex5644_2_n11_c.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5644_2_n11_c.png",
+     "width": 312,
+     "height": 298,
+     "alt": "Méthode de Newton pour x³ − 2 : tangentes vertes successives depuis x₀ = 2, qui coupent l’axe en x₁ = 1,5 puis x₂ ≈ 1,296, la suite décroissant vers α = ∛2"
+    }
+   ]
+  },
+  {
+   "id": 5645,
+   "titre": "Type concours - Polynômes de Legendre : théorème de Rolle généralisé et formule de Leibniz",
+   "images": [
+    {
+     "id": 5759,
+     "position": 1,
+     "nom": "exercice_images/v1_n463_ex5645_1_n12_cascade.png",
+     "url": "https://optitab-media.s3.amazonaws.com/exercice_images/v1_n463_ex5645_1_n12_cascade.png",
+     "width": 320,
+     "height": 405,
+     "alt": "Quatre courbes superposées : P₃, P₃′, P₃″ et L₃ = P₃‴ entre −1 et 1, avec les zéros en ±1 en orange et les zéros intérieurs en vert : 0, puis 2, puis 3 zéros intérieurs qui s’intercalent"
+    }
+   ]
+  }
+ ]
+}

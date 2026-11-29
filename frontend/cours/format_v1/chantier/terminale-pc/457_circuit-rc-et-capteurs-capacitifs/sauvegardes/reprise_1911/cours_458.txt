@@ -1,0 +1,216 @@
+Titre: Circuit RC et capteurs capacitifs
+
+<!-- optitab:1 -->
+::: objectifs
+Relier l’intensité d’un courant électrique au débit de charges ; identifier des situations variées où il y a accumulation de charges ; citer des ordres de grandeur de capacités ; établir et résoudre l’équation différentielle vérifiée par la tension aux bornes d’un condensateur dans un circuit RC série (charge et décharge) ; déterminer le temps caractéristique ; expliquer le principe de fonctionnement de quelques capteurs capacitifs.
+:::
+
+::: prerequis
+- Loi des mailles, loi d’Ohm $u_R = R\,i$, convention récepteur (classe de première).
+- Équations différentielles $y' = a\,y + b$ et fonction exponentielle (mathématiques).
+:::
+
+Le flash d’un appareil photo, l’écran tactile d’un téléphone, le défibrillateur d’un hôpital : tous utilisent un **condensateur**, un composant qui stocke des charges électriques puis les restitue. Associé à une résistance, il forme un **circuit RC**, dont le comportement est régi par une équation différentielle semblable à celle du refroidissement d’un objet.
+
+## I. Intensité d’un courant variable
+
+::: definition Intensité
+L’intensité $i$ d’un courant électrique est le débit de charges électriques à travers une section du conducteur :
+$$i = \frac{\mathrm{d}q}{\mathrm{d}t}$$
+avec $i$ en ampères (A), $q$ en coulombs (C), $t$ en secondes. Si l’intensité est constante, $q = I\,\Delta t$.
+:::
+
+::: exemple Compter des charges
+Un courant constant de $2{,}0\ \mathrm{mA}$ circule pendant $5{,}0\ \mathrm{s}$ : il transporte $q = 2{,}0 \times 10^{-3} \times 5{,}0 = 1{,}0 \times 10^{-2}\ \mathrm{C}$. Chaque électron porte la charge $e = 1{,}60 \times 10^{-19}\ \mathrm{C}$ : cela représente $\dfrac{1{,}0 \times 10^{-2}}{1{,}60 \times 10^{-19}} \approx 6{,}3 \times 10^{16}$ électrons.
+:::
+
+::: methode Lire une intensité sur une courbe $q(t)$
+1. **Repérer** deux points de la courbe représentant la charge $q$ en fonction du temps.
+2. **Calculer** la pente $\dfrac{\Delta q}{\Delta t}$ : c’est l’intensité moyenne entre ces deux instants.
+3. **Exemple** : si $q$ passe linéairement de $0$ à $2{,}0\ \mathrm{mC}$ en $4{,}0\ \mathrm{s}$, alors $i = \dfrac{2{,}0 \times 10^{-3}}{4{,}0} = 0{,}50\ \mathrm{mA}$.
+4. **Courbe non rectiligne** : l’intensité à un instant est la pente de la tangente en ce point.
+:::
+
+::: remarque Sens du courant et des électrons
+Par convention, le courant circule du pôle $+$ vers le pôle $-$ à l’extérieur du générateur. Dans les métaux, les porteurs de charge sont des électrons, qui se déplacent en sens inverse. Pendant la charge d’un condensateur, des électrons quittent l’armature reliée au pôle $+$ et s’accumulent sur l’autre : aucun ne traverse l’isolant.
+:::
+
+::: remarque Des charges qui s’accumulent
+Des charges de signes opposés s’accumulent souvent sur deux surfaces en regard, séparées par un isolant : la base d’un nuage d’orage et le sol, les deux faces de la membrane d’une cellule nerveuse, le doigt et l’écran d’un téléphone, les deux conducteurs d’un câble coaxial. Chaque fois, l’ensemble se comporte comme un condensateur.
+:::
+
+## II. Le condensateur
+
+::: definition Condensateur
+Un **condensateur** est formé de deux conducteurs, les **armatures**, séparés par un isolant. Quand il est chargé, l’armature $A$ porte la charge $q$ et l’armature $B$ la charge $-q$. La charge est proportionnelle à la tension :
+$$q = C\,u_{AB}$$
+où $C$ est la **capacité** du condensateur, en farads (F).
+:::
+
+[IMAGE_1]
+
+::: remarque Ordres de grandeur
+Ordres de grandeur : du picofarad ($1\ \mathrm{pF} = 10^{-12}\ \mathrm{F}$) pour un capteur tactile au millifarad pour un condensateur d’alimentation ; les supercondensateurs atteignent plusieurs milliers de farads. Pour un condensateur plan d’armatures de surface $S$ séparées d’une épaisseur $e$ d’isolant : $C = \dfrac{\varepsilon\,S}{e}$ (expression fournie), où $\varepsilon$ dépend de l’isolant.
+:::
+
+::: exemple Un condensateur plan
+Deux plaques de $1{,}0\ \mathrm{cm^2}$, séparées par $0{,}10\ \mathrm{mm}$ d’air ($\varepsilon \approx \varepsilon_0 = 8{,}85 \times 10^{-12}\ \mathrm{F\cdot m^{-1}}$) :
+$$C = \frac{8{,}85 \times 10^{-12} \times 1{,}0 \times 10^{-4}}{1{,}0 \times 10^{-4}}$$
+soit $C \approx 8{,}9 \times 10^{-12}\ \mathrm{F}$, environ $9\ \mathrm{pF}$. Le farad est une unité énorme : les capacités usuelles s’expriment en $\mathrm{pF}$, $\mathrm{nF}$ ou $\mathrm{\mu F}$.
+:::
+
+::: remarque Une analogie hydraulique
+On peut comparer un condensateur à un réservoir d’eau à fond plat : la charge correspond au volume d’eau, la tension à la hauteur d’eau et la capacité à la surface du fond. Pour une même hauteur, un réservoir plus large contient plus d’eau ; pour une même tension, un condensateur de plus grande capacité stocke plus de charges.
+:::
+
+::: propriete Intensité et tension
+En convention récepteur, $i = \dfrac{\mathrm{d}q}{\mathrm{d}t}$ et $q = C\,u$ donnent
+$$i = C\,\frac{\mathrm{d}u}{\mathrm{d}t}$$
+La tension aux bornes d’un condensateur ne peut pas varier brutalement (sinon l’intensité serait infinie).
+:::
+
+::: exemple Une tension qui varie régulièrement
+Aux bornes d’un condensateur de $100\ \mathrm{\mu F}$, la tension augmente régulièrement de $2{,}0\ \mathrm{V}$ par seconde : $\dfrac{\mathrm{d}u}{\mathrm{d}t} = 2{,}0\ \mathrm{V\cdot s^{-1}}$ et $i = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t} = 100 \times 10^{-6} \times 2{,}0$ $= 2{,}0 \times 10^{-4}\ \mathrm{A}$, soit $0{,}20\ \mathrm{mA}$. Si la tension reste constante, le courant est nul : en régime permanent, un condensateur bloque le courant continu.
+:::
+
+::: attention
+Erreurs fréquentes : oublier de convertir les préfixes ($1\ \mathrm{\mu F} = 10^{-6}\ \mathrm{F}$, $1\ \mathrm{nF} = 10^{-9}\ \mathrm{F}$, $1\ \mathrm{pF} = 10^{-12}\ \mathrm{F}$) ; utiliser $i = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t}$ sans vérifier que $i$ et $u$ sont orientés en convention récepteur, sinon un signe $-$ apparaît.
+:::
+
+## III. Le circuit RC série
+
+[IMAGE_2]
+
+::: methode Établir l’équation de la charge
+Un condensateur initialement déchargé est relié, à $t = 0$, à une source idéale de tension $E$ à travers une résistance $R$. La loi des mailles donne $E = R\,i + u$, avec $i = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t}$ :
+$$R\,C\,\frac{\mathrm{d}u}{\mathrm{d}t} + u = E$$
+:::
+
+::: methode Résoudre l’équation différentielle
+1. **Forme mathématique** : l’équation s’écrit $\dfrac{\mathrm{d}u}{\mathrm{d}t} = -\dfrac{1}{RC}\,u + \dfrac{E}{RC}$, du type $y' = a\,y + b$ avec $a = -\dfrac{1}{RC}$ et $b = \dfrac{E}{RC}$.
+2. **Solutions générales** : $u(t) = K\,\mathrm{e}^{-t/\tau} + E$, où $\tau = RC$ et $K$ est une constante (la solution constante vaut $-\dfrac{b}{a} = E$).
+3. **Condition initiale** : le condensateur est déchargé, $u(0) = 0$, donc $K + E = 0$ et $K = -E$.
+4. **Solution** : $u(t) = E\left(1 - \mathrm{e}^{-t/\tau}\right)$.
+:::
+
+::: theoreme Charge et décharge
+On pose $\tau = R\,C$, le **temps caractéristique** du circuit (en secondes).
+- **Charge** sous la tension $E$, avec $u(0) = 0$ :
+$$u(t) = E\left(1 - \mathrm{e}^{-t/\tau}\right)$$
+- **Décharge** dans la résistance, avec $u(0) = E$ : l’équation devient $R\,C\,\dfrac{\mathrm{d}u}{\mathrm{d}t} + u = 0$ et
+$$u(t) = E\,\mathrm{e}^{-t/\tau}$$
+:::
+
+[IMAGE_3]
+
+::: propriete Lire le temps caractéristique
+- À $t = \tau$, le condensateur est chargé à $63\ \%$ (et déchargé à $63\ \%$ pour la décharge).
+- La tangente à l’origine coupe l’asymptote à l’instant $t = \tau$.
+- Après $5\,\tau$, on considère que la charge (ou la décharge) est terminée.
+:::
+
+::: exemple Un circuit d’une seconde
+Avec $R = 10\ \mathrm{k\Omega}$ et $C = 100\ \mathrm{\mu F}$ :
+$$\tau = R\,C = 1{,}0 \times 10^{4} \times 1{,}0 \times 10^{-4} = 1{,}0\ \mathrm{s}$$
+Sous $E = 5{,}0\ \mathrm{V}$, la tension atteint $5{,}0 \times 0{,}63 \approx 3{,}2\ \mathrm{V}$ au bout d’une seconde, et le condensateur est chargé au bout de $5\ \mathrm{s}$ environ.
+:::
+
+::: exemple Une décharge chiffrée
+Un condensateur de $220\ \mathrm{\mu F}$, chargé sous $12\ \mathrm{V}$, se décharge dans $R = 47\ \mathrm{k\Omega}$ : $\tau = 47 \times 10^{3} \times 220 \times 10^{-6} \approx 10{,}3\ \mathrm{s}$. Au bout de $20\ \mathrm{s}$, soit environ $1{,}9\,\tau$, il reste $u = 12\,\mathrm{e}^{-20/10{,}3} \approx 1{,}7\ \mathrm{V}$ : un peu moins de $15\ \%$ de la tension initiale.
+:::
+
+::: methode Déterminer τ sur un enregistrement
+1. **Charge** : on repère la tension finale $E$, puis l’instant où $u = 0{,}63\,E$.
+2. **Décharge** : on repère l’instant où $u = 0{,}37\,U_0$.
+3. **Tangente à l’origine** : elle coupe l’asymptote (charge) ou l’axe des temps (décharge) en $t = \tau$.
+4. **Contrôle** : les méthodes doivent donner la même valeur, à la précision de lecture près ; on compare ensuite au calcul $RC$.
+:::
+
+::: methode Exemple résolu : trouver τ à partir d’un seul point de mesure
+Sous $E = 5{,}0\ \mathrm{V}$, un condensateur initialement déchargé atteint $u = 4{,}0\ \mathrm{V}$ à $t = 0{,}80\ \mathrm{s}$.
+1. **Isoler l’exponentielle** : $1 - \mathrm{e}^{-t/\tau} = \dfrac{u}{E} = 0{,}80$, donc $\mathrm{e}^{-t/\tau} = 0{,}20$.
+2. **Prendre le logarithme** : $\dfrac{t}{\tau} = -\ln 0{,}20 = \ln 5 \approx 1{,}61$.
+3. **Conclure** : $\tau = \dfrac{0{,}80}{1{,}61} \approx 0{,}50\ \mathrm{s}$.
+4. **Contrôler** : à $t = \tau$, on aurait $u \approx 3{,}2\ \mathrm{V}$ ; $4{,}0\ \mathrm{V}$ est atteint plus tard, vers $1{,}6\,\tau$ : cohérent.
+:::
+
+::: propriete L’intensité pendant la charge
+En dérivant $u(t)$ : $i = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t} = \dfrac{E}{R}\,\mathrm{e}^{-t/\tau}$.
+- À $t = 0$, le condensateur déchargé se comporte comme un simple fil : $i = \dfrac{E}{R}$, l’intensité est maximale.
+- En fin de charge, $i \to 0$ : le condensateur chargé se comporte comme un interrupteur ouvert.
+- La tangente à l’origine (en pointillés sur la figure) coupe l’axe des temps en $t = \tau$.
+- Contrairement à la tension, l’intensité **saute** brutalement de $0$ à $\dfrac{E}{R}$ à la fermeture de l’interrupteur.
+:::
+
+[IMAGE_4]
+
+::: remarque Influence de R et de C
+Le temps caractéristique $\tau = RC$ fixe la **rapidité** de la charge, pas sa valeur finale : la tension tend toujours vers $E$. Doubler $R$ ou doubler $C$ double $\tau$ : la charge est deux fois plus lente. Pour un flash, on veut une décharge très rapide (petite résistance) ; pour une minuterie, une charge lente (grande résistance, grande capacité).
+:::
+
+::: attention
+Erreurs fréquentes : calculer $\tau = RC$ sans convertir les $\mathrm{k\Omega}$ et les $\mathrm{\mu F}$ ; confondre les $63\ \%$ de la charge et les $37\ \%$ qui restent pendant la décharge ($\mathrm{e}^{-1} \approx 0{,}37$) ; croire que le condensateur est chargé à $100\ \%$ à $t = \tau$.
+:::
+
+::: remarque Une équation que l’on retrouve ailleurs
+L’équation $\tau\,\dfrac{\mathrm{d}u}{\mathrm{d}t} + u = E$ a la même forme que celle du refroidissement d’un objet (loi de Newton) ou de la vitesse d’une bille qui tombe dans un liquide visqueux. Dans tous ces cas, la grandeur tend exponentiellement vers une valeur finale, avec un temps caractéristique qui fixe la rapidité de l’évolution.
+:::
+
+### Simuler la charge avec Python
+
+La méthode d’Euler remplace $\mathrm{d}u$ par $\dfrac{E - u}{RC}\,\Delta t$ à chaque pas.
+
+```python
+E, R, C = 5.0, 1.0e4, 1.0e-4
+u, t, dt = 0.0, 0.0, 0.001
+while t < 1.0:
+    u = u + (E - u) / (R * C) * dt
+    t = t + dt
+print(round(u, 2))
+```
+
+```console
+3.16
+```
+
+On retrouve $u(\tau) = 5{,}0 \times (1 - \mathrm{e}^{-1}) \approx 3{,}16\ \mathrm{V}$.
+
+## IV. Les capteurs capacitifs
+
+::: propriete Principe
+La capacité d’un condensateur dépend de sa géométrie (surface $S$, distance $e$ entre les armatures) et de l’isolant ($\varepsilon$). Un **capteur capacitif** transforme une grandeur physique en variation de capacité, mesurée par exemple grâce au temps caractéristique $\tau = RC$ :
+- **écran tactile** : le doigt modifie la capacité sous la zone touchée ;
+- **accéléromètre** de téléphone : une armature mobile se rapproche ou s’éloigne de l’autre ;
+- **capteur d’humidité** ou **de niveau** : l’isolant entre les armatures change.
+:::
+
+::: methode Exploiter un capteur capacitif
+1. **Identifier** ce qui change dans $C = \dfrac{\varepsilon\,S}{e}$ : la surface, la distance ou l’isolant.
+2. **Mesurer** le temps caractéristique $\tau$ de la charge à travers une résistance $R$ connue.
+3. **Calculer** la capacité $C = \dfrac{\tau}{R}$.
+4. **Remonter** à la grandeur physique grâce à la loi d’étalonnage du capteur (souvent affine).
+:::
+
+::: exemple Un écran tactile
+Sous chaque zone d’un écran tactile, une électrode a une capacité de $2{,}0\ \mathrm{pF}$ ; un doigt la porte à $3{,}0\ \mathrm{pF}$. Avec $R = 1{,}0\ \mathrm{M\Omega}$, le temps caractéristique passe de $2{,}0$ à $3{,}0\ \mathrm{\mu s}$ : l’électronique, qui mesure ces temps des milliers de fois par seconde, repère la zone touchée.
+:::
+
+::: exemple Le microphone à condensateur
+Dans un microphone à condensateur, l’une des armatures est une membrane très fine. Les variations de pression de l’onde sonore la font vibrer : la distance $e$ entre les armatures, donc la capacité, varie au rythme du son. L’électronique transforme ces variations de capacité en une tension électrique, image du son. Ces micros, très sensibles, équipent les studios d’enregistrement.
+:::
+
+::: exemple Un capteur d’humidité
+Dans un capteur d’humidité, l’isolant est un polymère qui absorbe la vapeur d’eau : sa valeur de $\varepsilon$ augmente avec l’humidité. Un capteur dont la capacité passe de $180\ \mathrm{pF}$ (air à $30\ \%$ d’humidité) à $200\ \mathrm{pF}$ (à $70\ \%$) varie de $0{,}5\ \mathrm{pF}$ par point d’humidité : une mesure de $190\ \mathrm{pF}$ correspond à $50\ \%$.
+:::
+
+::: attention
+Un capteur capacitif doit être **étalonné** : on mesure sa capacité pour des valeurs connues de la grandeur, on trace la loi d’étalonnage, puis on l’utilise pour les mesures. Sans étalonnage, une capacité mesurée ne donne aucune information exploitable.
+:::
+
+::: retenir
+- $i = \dfrac{\mathrm{d}q}{\mathrm{d}t}$ ; condensateur : $q = C\,u$, $i = C\,\dfrac{\mathrm{d}u}{\mathrm{d}t}$.
+- Circuit RC : $RC\,\dfrac{\mathrm{d}u}{\mathrm{d}t} + u = E$ ; $\tau = RC$.
+- Charge : $u = E(1 - \mathrm{e}^{-t/\tau})$ ; décharge : $u = E\,\mathrm{e}^{-t/\tau}$ ; $63\ \%$ à $\tau$, terminé vers $5\tau$.
+- Capteurs capacitifs : une grandeur physique fait varier $C$, donc $\tau$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -378,3 +378,97 @@ _s.append(r"\end{tikzpicture}")
 FIGURES["n2_terrain"] = "\n".join(_s)
 
 TOLERE = {"n2_terrain": "longueur 23,4 m posée sur sa flèche de cote, fond blanc (usage normal d une cote)"}
+
+
+# ================================================================ reprise du 26/11 (programme 2026 ; QCM, inéquations, DS)
+# 1927 Q2 : 0,2727... -> on multiplie par 100 (bloc de 2 chiffres)
+_s = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+_lig = [(r"$100x$", r"$27$", r"$2727\ldots$", 0.0), (r"$x$", r"$0$", r"$2727\ldots$", -0.75)]
+for nom, ent, dec, y in _lig:
+    _s.append(r"\node[anchor=east,text=otInk] at (1.2,%s) {%s};" % (y, nom))
+    _s.append(r"\node[anchor=west,text=otInk] at (1.25,%s) {$=$};" % y)
+    _s.append(r"\node[anchor=east,text=otNavy] at (2.55,%s) {%s,};" % (y, ent))
+    _s.append(r"\node[anchor=west,text=otOrange!85!black,fill=otOrange!15,rounded corners=2pt,inner sep=2pt] at (2.55,%s) {%s};" % (y, dec))
+_s.append(r"\draw[otMuted,line width=.6pt] (0.3,-1.15) -- (4.6,-1.15);")
+_s.append(r"\node[anchor=east,text=otGreenDark] at (1.2,-1.55) {$99x$};")
+_s.append(r"\node[anchor=west,text=otGreenDark] at (1.25,-1.55) {$= 27$};")
+_s.append(r"\node[anchor=west,text=otInk,align=left,font=\small] at (4.8,-0.4) {les parties qui se répètent\\sont alignées : elles\\disparaissent dans la différence};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_periodique"] = "\n".join(_s)
+
+# 5563 Q3 : encadrement de l'aire
+_s = [r"\begin{tikzpicture}[x=1.15cm]"]
+_s.append(axe(364.3, 370.6, ticks=range(365, 371), labels={k: num(k) for k in range(365, 371)}))
+_s.append(intervalle(365.4, 369.4, 0, "f", "f"))
+_s.append(r"\fill[otNavy] (367.38,0) circle (2.4pt);")
+_s.append(r"\draw[guide] (367.38,.14) -- (367.38,.7);")
+_s.append(r"\node[anchor=south,text=otNavy,align=center] at (367.38,.72) {calculatrice : $367{,}38$};")
+_s.append(r"\node[anchor=north,text=otGreenDark] at (367.4,-.72) {$365{,}4 \le A \le 369{,}4$ (en m²)};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_aire_encadrement"] = "\n".join(_s)
+
+# QCM Q6 : |x - 4| <= 1
+_s = [r"\begin{tikzpicture}[x=1.1cm]"]
+_s.append(axe(1.5, 6.6, ticks=range(2, 7), labels={k: num(k) for k in range(2, 7)}))
+_s.append(intervalle(3, 5, 0, "f", "f"))
+_s.append(r"\fill[otNavy] (4,0) circle (2.4pt);")
+_s.append(r"\draw[guide] (4,.12) -- (4,.75);")
+_s.append(r"\draw[cote,otNavy] (3,.75) -- (4,.75);")
+_s.append(r"\draw[cote,otNavy] (4,.75) -- (5,.75);")
+_s.append(r"\node[anchor=south,text=otNavy] at (3.5,.8) {$1$};")
+_s.append(r"\node[anchor=south,text=otNavy] at (4.5,.8) {$1$};")
+_s.append(r"\node[anchor=north,text=otGreenDark] at (4,-.72) {centre $4$, rayon $1$ : $[3\,;5]$};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_qcm_centre"] = "\n".join(_s)
+
+# Nouveau 2 Q3 : ]-inf ; 4] et ]-2 ; +inf[, partie commune ]-2 ; 4]
+_s = [r"\begin{tikzpicture}[x=.85cm]"]
+_s.append(axe(-4.6, 6.6, ticks=range(-4, 7), labels={k: num(k) for k in range(-4, 7)}))
+_s.append(intervalle(-4.6, 4, 1.35, None, "f", "otNavy", "otNavy!55"))
+_s.append(r"\node[anchor=west,text=otNavy] at (4.25,1.35) {$x \le 4$};")
+_s.append(intervalle(-2, 6.5, .75, "o", None, "otOrange!85!black", "otOrange!80"))
+_s.append(r"\node[anchor=east,text=otOrange!80!black] at (-2.3,.75) {$x > -2$};")
+_s.append(intervalle(-2, 4, 0, "o", "f"))
+_s.append(r"\node[anchor=north,text=otGreenDark] at (1,-.75) {les deux à la fois : ${]{-2}\,;4]}$};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_inequations"] = "\n".join(_s)
+
+# Nouveau 2 Q6 : entiers de ]-1 ; 3,5]
+_s = [r"\begin{tikzpicture}[x=1.05cm]"]
+_s.append(axe(-2.6, 4.6, ticks=range(-2, 5), labels={k: num(k) for k in range(-2, 5)}))
+_s.append(intervalle(-1, 3.5, 0, "o", "f", "otNavy", "otNavy!30"))
+for _k in range(0, 4):
+    _s.append(r"\fill[otGreenDark] (%d,0) circle (3pt);" % _k)
+_s.append(r"\node[anchor=south,text=otNavy] at (3.5,.25) {$3{,}5$};")
+_s.append(r"\node[anchor=north,text=otGreenDark] at (1.25,-.72) {entiers : $0$ ; $1$ ; $2$ ; $3$};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_entiers"] = "\n".join(_s)
+
+# DS Q3 : [-3 ; 5[ et ]1 ; 7] : intersection et réunion
+_s = [r"\begin{tikzpicture}[x=.78cm]"]
+_s.append(axe(-4.5, 8.6, ticks=range(-4, 9), labels={k: num(k) for k in range(-4, 9)}))
+_s.append(intervalle(-3, 5, 2.1, "f", "o", "otNavy", "otNavy!55"))
+_s.append(r"\node[anchor=east,text=otNavy] at (-3.3,2.1) {$[-3\,;5[$};")
+_s.append(intervalle(1, 7, 1.5, "o", "f", "otOrange!85!black", "otOrange!80"))
+_s.append(r"\node[anchor=west,text=otOrange!80!black] at (7.3,1.5) {$]1\,;7]$};")
+_s.append(intervalle(1, 5, .75, "o", "o"))
+_s.append(r"\node[anchor=west,text=otGreenDark] at (5.3,.75) {intersection : $]1\,;5[$};")
+_s.append(r"\draw[bande,otGreen!40] (-3,0) -- (7,0);")
+_s.append(crochet(-3, 0, +1, "otGreenDark"))
+_s.append(crochet(7, 0, -1, "otGreenDark"))
+_s.append(r"\node[anchor=north,text=otGreenDark] at (2,-.75) {réunion : $[-3\,;7]$};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_ds_inter"] = "\n".join(_s)
+
+# DS Q4 : |x + 1| <= 2,5 et |x - 2| > 1
+_s = [r"\begin{tikzpicture}[x=.85cm]"]
+_s.append(axe(-4.6, 5.6, ticks=range(-4, 6), labels={k: num(k) for k in range(-4, 6)}))
+_s.append(intervalle(-3.5, 1.5, 1.9, "f", "f"))
+_s.append(r"\fill[otNavy] (-1,1.9) circle (2.2pt);")
+_s.append(r"\node[anchor=south,text=otGreenDark] at (-1,2.15) {$\lvert x + 1 \rvert \le 2{,}5$ : $[-3{,}5\,;1{,}5]$};")
+_s.append(intervalle(-4.6, 1, .8, None, "o", "otOrange!85!black", "otOrange!80"))
+_s.append(intervalle(3, 5.5, .8, "o", None, "otOrange!85!black", "otOrange!80"))
+_s.append(r"\fill[otNavy] (2,.8) circle (2.2pt);")
+_s.append(r"\node[anchor=south,text=otOrange!80!black] at (2,1.05) {$\lvert x - 2 \rvert > 1$};")
+_s.append(r"\end{tikzpicture}")
+FIGURES["n165_ds_abs"] = "\n".join(_s)

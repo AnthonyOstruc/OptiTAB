@@ -45,6 +45,8 @@ export const useUserStore = defineStore('user', {
     pendingEmailRequestedAt: null,
     isActive: false,
     isAdmin: false,
+    // Espace professeur : administrateurs et comptes autorisés par un administrateur.
+    isTeacher: false,
     isAuthenticated: false,
     isLoading: false,
     fetchUserRetryCount: 0
@@ -75,6 +77,7 @@ export const useUserStore = defineStore('user', {
       // Forcer l'état admin pour les utilisateurs avec certains emails
       const adminEmails = ['anthonytabet.c@gmail.com', 'admin@optitab.com']
       this.isAdmin = user.is_staff || user.is_superuser || user.isAdmin || adminEmails.includes(user.email) || false
+      this.isTeacher = Boolean(user.is_teacher) || Boolean(user.is_staff || user.is_superuser)
       
       this.isAuthenticated = true
       this.isLoading = false
@@ -103,6 +106,7 @@ export const useUserStore = defineStore('user', {
       this.xp_to_next = 0
       this.loginStreakCount = 0
       this.isAdmin = false
+      this.isTeacher = false
       this.emailVerified = false
       this.pendingEmail = ''
       this.pendingEmailRequestedAt = null

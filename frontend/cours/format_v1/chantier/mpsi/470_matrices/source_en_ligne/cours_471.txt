@@ -1,0 +1,856 @@
+Titre: Matrices
+
+<!-- optitab:1 -->
+::: objectifs
+Écrire la matrice d’un vecteur, d’une famille, d’une application linéaire dans des bases ; traduire la composition, les isomorphismes et le calcul des coordonnées en calcul matriciel ; déterminer le noyau, l’image et le rang d’une matrice, et caractériser son inversibilité ; interpréter un système linéaire (dimension de l’espace des solutions, compatibilité, système de Cramer) ; manier les matrices de passage et les formules de changement de bases ; reconnaître des matrices équivalentes (forme normale $J_r$, rang de la transposée, matrices extraites, opérations élémentaires) ; reconnaître des matrices semblables, utiliser la trace, et chercher une base dans laquelle un endomorphisme a une matrice simple.
+:::
+
+::: prerequis
+Produit matriciel, transposée, matrices inversibles, opérations élémentaires et méthode du pivot (chapitre « Calcul matriciel et systèmes linéaires ») ; bases, dimension, applications linéaires, noyau, image, rang, théorème du rang, projecteurs et symétries (chapitre « Espaces vectoriels et applications linéaires ») ; forme trigonométrique des nombres complexes, pour un exemple.
+:::
+
+Au chapitre « Calcul matriciel », une matrice était un tableau de nombres qui agit sur des colonnes. Au chapitre « Espaces vectoriels », une application linéaire était un objet géométrique, défini sans aucun nombre. Ce chapitre relie les deux points de vue : dès que l’on choisit des **bases**, une application linéaire **devient** une matrice, et tout calcul sur l’une se traduit en un calcul sur l’autre. On gagne sur les deux tableaux : la géométrie guide les calculs, et le calcul matriciel démontre des résultats géométriques. Dans tout le chapitre, $\mathbb{K}$ désigne $\mathbb{R}$ ou $\mathbb{C}$, et les espaces vectoriels sont de dimension finie.
+
+Une question traverse tout le chapitre : la matrice dépend des bases choisies. Comment change-t-elle, et comment choisir les bases pour qu’elle soit simple ? Le fil est le suivant :
+- **I.** Choisir des bases transforme une application linéaire en matrice ; composer devient multiplier, et inverser l’application revient à inverser la matrice.
+- **II.** Inversement, une matrice définit une application linéaire : on parle de son noyau, de son image, de son rang, et c’est le bon langage pour les systèmes linéaires.
+- **III.** Changer de bases change la matrice selon des formules précises : $A' = Q^{-1}AP$, et $A' = P^{-1}AP$ pour un endomorphisme.
+- **IV.** Si l’on change librement la base de départ et celle d’arrivée, il ne reste que le **rang** : toute matrice de rang $r$ se ramène à la forme $J_r$.
+- **V.** Pour un endomorphisme (une seule base), il reste davantage d’information : on étudie les matrices **semblables**, dont la **trace** est un invariant.
+
+[IMAGE_1]
+
+::: exemple Une même application, deux matrices
+Soit $s$ l’endomorphisme de $\mathbb{R}^2$ défini par $s(x, y) = (-x + y,\ y)$. Dans la base canonique, sa matrice a pour colonnes $s(1, 0) = (-1, 0)$ et $s(0, 1) = (1, 1)$ :
+$$A = \begin{pmatrix} -1 & 1 \\ 0 & 1 \end{pmatrix}$$
+À la lecture de $A$, on ne voit pas ce que fait $s$. Prenons plutôt $u_1 = (1, 2)$ et $u_2 = (1, 0)$ : on calcule $s(u_1) = u_1$ et $s(u_2) = -u_2$. Dans la base $(u_1, u_2)$, la matrice de $s$ est donc
+$$A' = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
+et tout devient clair : $s$ garde la composante sur la droite $D_1 = \operatorname{Vect}(u_1)$ et change en son opposée la composante sur $D_2 = \operatorname{Vect}(u_2)$. C’est la **symétrie** par rapport à $D_1$ parallèlement à $D_2$. Le même endomorphisme a deux matrices : l’une illisible, l’autre parlante. Tout ce chapitre explique comment passer de l’une à l’autre.
+:::
+
+[IMAGE_2]
+
+## I. Matrice d’une application linéaire
+
+Dans cette partie, $E$ et $F$ sont deux $\mathbb{K}$-espaces vectoriels de dimensions respectives $p$ et $n$, munis des bases $\mathcal{B} = (e_1, \dots, e_p)$ et $\mathcal{C} = (f_1, \dots, f_n)$.
+
+### 1. Matrice d’un vecteur, d’une famille de vecteurs
+
+Une base est un système de coordonnées : chaque vecteur y est repéré par une liste de nombres, ses coordonnées. On range ces nombres en colonne.
+
+::: definition Matrice d’un vecteur, d’une famille
+- Si $x = x_1e_1 + \cdots + x_pe_p$, la **matrice de $x$ dans la base $\mathcal{B}$** est la colonne de ses coordonnées :
+  $$\operatorname{Mat}_{\mathcal{B}}(x) = \begin{pmatrix} x_1 \\ \vdots \\ x_p \end{pmatrix}$$
+  C’est un élément de $\mathcal{M}_{p,1}(\mathbb{K})$.
+- La **matrice d’une famille** $(v_1, \dots, v_q)$ de vecteurs de $E$ dans la base $\mathcal{B}$ est la matrice $\operatorname{Mat}_{\mathcal{B}}(v_1, \dots, v_q) \in \mathcal{M}_{p,q}(\mathbb{K})$ dont la colonne $k$ est $\operatorname{Mat}_{\mathcal{B}}(v_k)$ : on écrit côte à côte les colonnes de coordonnées.
+:::
+
+::: exemple Un polynôme dans deux bases
+Dans $\mathbb{R}_2[X]$, muni de la base canonique $\mathcal{B} = (1, X, X^2)$, le polynôme $P = 3 - X + 2X^2$ a pour matrice $(3, -1, 2)^\top$. Prenons maintenant la base $\mathcal{B}' = (1,\ 1 + X,\ 1 + X + X^2)$ (ses degrés sont échelonnés). On cherche $a$, $b$, $c$ tels que
+$$P = a + b(1 + X) + c(1 + X + X^2)$$
+En identifiant les coefficients de $X^2$, de $X$, puis le coefficient constant : $c = 2$, $b + c = -1$, $a + b + c = 3$, d’où $a = 4$, $b = -3$, $c = 2$. Ainsi
+$$\operatorname{Mat}_{\mathcal{B}}(P) = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}$$
+$$\operatorname{Mat}_{\mathcal{B}'}(P) = \begin{pmatrix} 4 \\ -3 \\ 2 \end{pmatrix}$$
+Le même vecteur a deux matrices différentes : une colonne de coordonnées n’a de sens qu’avec sa base.
+:::
+
+::: theoreme Les coordonnées, un isomorphisme
+L’application $\varphi_{\mathcal{B}} : x \mapsto \operatorname{Mat}_{\mathcal{B}}(x)$ est un isomorphisme de $E$ sur $\mathcal{M}_{p,1}(\mathbb{K})$. Par conséquent, une famille de vecteurs de $E$ est libre (resp. génératrice de $E$, resp. une base de $E$) si et seulement si les colonnes de sa matrice forment une famille libre (resp. génératrice, resp. une base) de $\mathcal{M}_{p,1}(\mathbb{K})$ ; et ces deux familles ont le même rang.
+:::
+
+::: demonstration
+Idée : un isomorphisme transporte toutes les relations linéaires et conserve les dimensions.
+- Les coordonnées de $\lambda x + y$ sont les $\lambda x_i + y_i$ : $\varphi_{\mathcal{B}}$ est linéaire. Elle est injective, car un vecteur de coordonnées nulles est nul, et surjective, car la colonne de coefficients $x_1, \dots, x_p$ est l’image de $x_1e_1 + \cdots + x_pe_p$.
+- Pour des scalaires $\lambda_k$, on a $\varphi_{\mathcal{B}}\big(\sum_k \lambda_kv_k\big) = \sum_k \lambda_k\varphi_{\mathcal{B}}(v_k)$. Comme $\varphi_{\mathcal{B}}$ est injective, $\sum_k \lambda_kv_k = 0$ équivaut à $\sum_k \lambda_k\varphi_{\mathcal{B}}(v_k) = 0$ : une relation entre les vecteurs est exactement une relation entre leurs colonnes, et les deux familles sont libres en même temps.
+- $\varphi_{\mathcal{B}}$ envoie $\operatorname{Vect}(v_1, \dots, v_q)$ sur le sous-espace engendré par les colonnes ; un isomorphisme conserve la dimension : les rangs sont égaux, et la famille engendre $E$ (dimension $p$) si et seulement si les colonnes engendrent $\mathcal{M}_{p,1}(\mathbb{K})$.
+:::
+
+::: methode Étudier une famille de vecteurs d’un espace abstrait
+Pour savoir si une famille de polynômes, de matrices, de fonctions… est libre, génératrice, ou pour calculer son rang, on écrit sa matrice dans une base : la question devient une question sur des colonnes de $\mathbb{K}^p$, que la méthode du pivot résout.
+:::
+
+### 2. Matrice d’une application linéaire
+
+Une application linéaire $u$ est entièrement déterminée par les images $u(e_1), \dots, u(e_p)$ des vecteurs de la base de départ (chapitre « Espaces vectoriels et applications linéaires »), et chacune de ces images est repérée par ses coordonnées dans la base d’arrivée. Ces $p$ colonnes de coordonnées suffisent donc à connaître $u$ : c’est la matrice de $u$.
+
+::: definition Matrice d’une application linéaire dans un couple de bases
+Soit $u \in \mathcal{L}(E, F)$. La **matrice de $u$ dans les bases $\mathcal{B}$ et $\mathcal{C}$** est la matrice de la famille $\big(u(e_1), \dots, u(e_p)\big)$ dans la base $\mathcal{C}$ :
+$$\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u) = \operatorname{Mat}_{\mathcal{C}}\big(u(e_1), \dots, u(e_p)\big)$$
+C’est la matrice $A = (a_{i,j})$ de $\mathcal{M}_{n,p}(\mathbb{K})$ définie par les égalités, pour $1 \le j \le p$ :
+$$u(e_j) = \sum_{i=1}^{n} a_{i,j}\,f_i$$
+Sa colonne $j$ contient les coordonnées de $u(e_j)$ dans $\mathcal{C}$. Elle a autant de lignes que la dimension de l’espace d’**arrivée**, et autant de colonnes que la dimension de l’espace de **départ**.
+:::
+
+[IMAGE_3]
+
+::: definition Matrice d’un endomorphisme
+Si $u \in \mathcal{L}(E)$, on prend la même base au départ et à l’arrivée : la matrice $\operatorname{Mat}_{\mathcal{B}}(u) = \operatorname{Mat}_{\mathcal{B},\mathcal{B}}(u)$, carrée d’ordre $p$, est la **matrice de l’endomorphisme $u$ dans la base $\mathcal{B}$**.
+:::
+
+::: methode Écrire la matrice d’une application linéaire
+1. Calculer les images $u(e_1), \dots, u(e_p)$ des vecteurs de la base de départ.
+2. Décomposer chacune de ces images dans la base d’arrivée.
+3. Ranger les coordonnées de $u(e_j)$ **en colonne**, dans la colonne $j$.
+
+Contrôle : la matrice a $\dim F$ lignes et $\dim E$ colonnes.
+:::
+
+::: exemple La dérivation
+Soit $D : \mathbb{R}_3[X] \to \mathbb{R}_2[X]$, $P \mapsto P'$, avec les bases canoniques $(1, X, X^2, X^3)$ au départ et $(1, X, X^2)$ à l’arrivée. On a $D(1) = 0$, $D(X) = 1$, $D(X^2) = 2X$ et $D(X^3) = 3X^2$, d’où
+$$\operatorname{Mat}(D) = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}$$
+Trois lignes (dimension de l’arrivée), quatre colonnes (dimension du départ).
+:::
+
+::: exemple $\mathbb{C}$ vu comme plan vectoriel réel
+$\mathbb{C}$ est un $\mathbb{R}$-espace vectoriel de base $(1, \mathrm{i})$. Pour $a$ et $b$ réels, la multiplication $m : z \mapsto (a + \mathrm{i}b)z$ est $\mathbb{R}$-linéaire, et
+$$m(1) = a + \mathrm{i}b$$
+$$m(\mathrm{i}) = -b + \mathrm{i}a$$
+d’où sa matrice dans la base $(1, \mathrm{i})$ :
+$$\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$$
+Si $a + \mathrm{i}b = r\mathrm{e}^{\mathrm{i}\theta}$, avec $r \gt 0$, cette matrice s’écrit
+$$r\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$$
+et $m$ est la **similitude** de centre $0$, de rapport $r$ et d’angle $\theta$ (chapitre « Nombres complexes »). Pour $r = 1$, on obtient la matrice de la rotation d’angle $\theta$. Les matrices de la forme ci-dessus, rencontrées au chapitre « Calcul matriciel », sont donc exactement les matrices des multiplications par un nombre complexe.
+:::
+
+::: exemple Matrices de référence
+- Quelle que soit la base $\mathcal{B}$ de $E$, $\operatorname{Mat}_{\mathcal{B}}(\mathrm{id}_E) = I_p$ ; une homothétie $\lambda\,\mathrm{id}_E$ a pour matrice $\lambda I_p$ ; l’application nulle a pour matrice la matrice nulle.
+- Supposons $E = E_1 \oplus E_2$, avec $\dim E_1 = r$, et soit $\mathcal{B}$ une base **adaptée** à cette somme directe : ses $r$ premiers vecteurs forment une base de $E_1$, les suivants une base de $E_2$. Le projecteur $\pi$ sur $E_1$ parallèlement à $E_2$ vérifie $\pi(e_j) = e_j$ pour $j \le r$ et $\pi(e_j) = 0$ pour $j \gt r$ :
+  $$\operatorname{Mat}_{\mathcal{B}}(\pi) = \operatorname{diag}(1, \dots, 1, 0, \dots, 0)$$
+  avec $r$ coefficients égaux à $1$. De même, la symétrie par rapport à $E_1$ parallèlement à $E_2$ a pour matrice $\operatorname{diag}(1, \dots, 1, -1, \dots, -1)$.
+:::
+
+[IMAGE_4]
+
+::: attention La matrice dépend des bases, et de leur ordre
+Changer de base, ou seulement changer l’ordre des vecteurs d’une base, change la matrice : échanger $e_1$ et $e_2$ dans la base de départ échange les colonnes $1$ et $2$. On précise donc toujours les bases utilisées ; seules les bases canoniques peuvent rester sous-entendues.
+:::
+
+### 3. Coordonnées de l’image d’un vecteur
+
+À quoi sert la matrice ? À calculer : connaissant les coordonnées de $x$, on obtient celles de $u(x)$ par un simple produit.
+
+::: theoreme Coordonnées de l’image
+Soient $u \in \mathcal{L}(E, F)$, $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ et $x \in E$. On note $X = \operatorname{Mat}_{\mathcal{B}}(x)$ et $Y = \operatorname{Mat}_{\mathcal{C}}\big(u(x)\big)$. Alors
+$$Y = AX$$
+Réciproquement, si une matrice $M \in \mathcal{M}_{n,p}(\mathbb{K})$ vérifie $\operatorname{Mat}_{\mathcal{C}}\big(u(x)\big) = M\operatorname{Mat}_{\mathcal{B}}(x)$ pour tout $x \in E$, alors $M = A$.
+:::
+
+::: demonstration
+Idée : développer $u(x)$ par linéarité, puis regrouper les termes selon les vecteurs $f_i$. Si $x = \sum_j x_je_j$, alors
+$$
+\begin{aligned}
+u(x) &= \sum_{j=1}^{p} x_j\,u(e_j) \\
+&= \sum_{j=1}^{p} x_j \sum_{i=1}^{n} a_{i,j}f_i \\
+&= \sum_{i=1}^{n} \Big(\sum_{j=1}^{p} a_{i,j}x_j\Big) f_i
+\end{aligned}
+$$
+La coordonnée d’indice $i$ de $u(x)$ est $\sum_j a_{i,j}x_j$ : c’est le coefficient d’indice $i$ de $AX$. Pour la réciproque, on prend $x = e_j$, dont la matrice est la colonne $E_j$ (coefficient $1$ en position $j$, $0$ ailleurs) : la colonne $j$ de $M$, qui vaut $ME_j$, est la matrice de $u(e_j)$, c’est-à-dire la colonne $j$ de $A$.
+:::
+
+::: exemple
+Avec la dérivation $D$ ci-dessus et $P = 1 + 2X - X^2 + X^3$, de matrice $(1, 2, -1, 1)^\top$ :
+$$
+\begin{aligned}
+&\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \\ -1 \\ 1 \end{pmatrix} \\
+&= \begin{pmatrix} 2 \\ -2 \\ 3 \end{pmatrix}
+\end{aligned}
+$$
+et en effet $P' = 2 - 2X + 3X^2$.
+:::
+
+::: remarque Lire une matrice sur des formules
+La réciproque est très utile : si les coordonnées de $u(x)$ s’écrivent comme des combinaisons linéaires de celles de $x$, les coefficients de ces combinaisons, **ligne par ligne**, forment la matrice de $u$. Ainsi, la matrice de $s(x, y) = (-x + y,\ y)$ de l’introduction se lit sur les deux expressions $-x + y$ et $0x + 1y$.
+:::
+
+### 4. L’isomorphisme entre $\mathcal{L}(E, F)$ et $\mathcal{M}_{n,p}(\mathbb{K})$
+
+::: theoreme Le choix de bases identifie applications linéaires et matrices
+Les bases $\mathcal{B}$ et $\mathcal{C}$ étant fixées, l’application
+$$\Phi : \mathcal{L}(E, F) \to \mathcal{M}_{n,p}(\mathbb{K})$$
+$$u \mapsto \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$$
+est un isomorphisme d’espaces vectoriels. En particulier,
+$$\dim \mathcal{L}(E, F) = np = \dim E \times \dim F$$
+:::
+
+::: demonstration
+Idée : la linéarité se vérifie colonne par colonne ; la bijectivité vient de ce qu’une application linéaire est déterminée par l’image d’une base, que l’on choisit librement.
+- **Linéarité.** La colonne $j$ de $\Phi(\lambda u + v)$ est la matrice de $\lambda u(e_j) + v(e_j)$ ; les coordonnées dépendant linéairement du vecteur, c’est $\lambda$ fois la colonne $j$ de $\Phi(u)$, plus celle de $\Phi(v)$.
+- **Bijectivité.** Soit $M = (m_{i,j}) \in \mathcal{M}_{n,p}(\mathbb{K})$. Les applications $u$ telles que $\Phi(u) = M$ sont celles qui vérifient $u(e_j) = \sum_i m_{i,j}f_i$ pour tout $j$ : il en existe une et une seule.
+:::
+
+::: remarque Le sens de ce théorème
+Une fois les bases choisies, **calculer avec $u$ ou calculer avec sa matrice, c’est la même chose** : à toute matrice correspond une unique application linéaire, et les opérations se correspondent. On retrouve au passage la dimension de $\mathcal{L}(E, F)$. Mais le choix des bases reste libre, et tout l’art du chapitre est de les choisir pour que la matrice soit simple (parties III à V).
+:::
+
+### 5. Matrice d’une composée
+
+Pourquoi le produit de deux matrices est-il défini « ligne par colonne » ? Parce qu’il traduit la composition. Si les coordonnées de $u(x)$ sont $Y = AX$, celles de $v\big(u(x)\big)$ sont $BY = B(AX) = (BA)X$ : la matrice de $v \circ u$ est $BA$.
+
+::: theoreme Matrice d’une composée
+Soient $E$, $F$, $G$ munis des bases $\mathcal{B}$, $\mathcal{C}$, $\mathcal{D}$, et $u \in \mathcal{L}(E, F)$, $v \in \mathcal{L}(F, G)$. Si $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ et $B = \operatorname{Mat}_{\mathcal{C},\mathcal{D}}(v)$, alors
+$$\operatorname{Mat}_{\mathcal{B},\mathcal{D}}(v \circ u) = BA$$
+:::
+
+::: demonstration
+Idée : composer, c’est enchaîner deux calculs de coordonnées. Pour $x \in E$ de matrice $X$, la matrice de $u(x)$ dans $\mathcal{C}$ est $AX$, puis celle de $v\big(u(x)\big)$ dans $\mathcal{D}$ est $B(AX)$, qui vaut $(BA)X$ par associativité. D’après la réciproque du théorème des coordonnées de l’image, la matrice de $v \circ u$ est $BA$.
+:::
+
+[IMAGE_5]
+
+::: attention L’ordre, et la base du milieu
+- $v \circ u$ (« $u$, puis $v$ ») a pour matrice $BA$ : on écrit les matrices dans le **même ordre** que la composée, et on lit de droite à gauche.
+- La base $\mathcal{C}$ de l’espace intermédiaire doit être **la même** pour $u$ (à l’arrivée) et pour $v$ (au départ). Sinon, le produit des deux matrices n’a aucun rapport avec $v \circ u$.
+:::
+
+::: exemple La dérivée seconde
+Avec les bases canoniques, la dérivation de $\mathbb{R}_2[X]$ dans $\mathbb{R}_1[X]$ a pour matrice
+$$\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$$
+Composée avec la dérivation $D : \mathbb{R}_3[X] \to \mathbb{R}_2[X]$, elle donne $P \mapsto P''$, de $\mathbb{R}_3[X]$ dans $\mathbb{R}_1[X]$, dont la matrice est le produit
+$$
+\begin{aligned}
+&\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \end{pmatrix} \\
+&= \begin{pmatrix} 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 6 \end{pmatrix}
+\end{aligned}
+$$
+On y lit $(X^2)'' = 2$ et $(X^3)'' = 6X$.
+:::
+
+Pour un endomorphisme, on utilise une seule base. On note alors $n$ la dimension de $E$.
+
+::: theoreme L’isomorphisme d’anneaux entre $\mathcal{L}(E)$ et $\mathcal{M}_n(\mathbb{K})$
+Soit $E$ de dimension $n$, muni d’une base $\mathcal{B}$. L’application $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$ est un isomorphisme d’espaces vectoriels **et d’anneaux** de $\mathcal{L}(E)$ sur $\mathcal{M}_n(\mathbb{K})$ : pour tous $u$, $v \in \mathcal{L}(E)$,
+$$\operatorname{Mat}_{\mathcal{B}}(v \circ u) = \operatorname{Mat}_{\mathcal{B}}(v)\operatorname{Mat}_{\mathcal{B}}(u)$$
+$$\operatorname{Mat}_{\mathcal{B}}(\mathrm{id}_E) = I_n$$
+:::
+
+::: demonstration
+Idée : c’est le cas $F = G = E$ des deux théorèmes précédents, avec la même base $\mathcal{B}$ partout. L’application est un isomorphisme d’espaces vectoriels ; elle transforme la composition en produit et l’identité en $I_n$ : c’est un morphisme d’anneaux bijectif.
+:::
+
+::: propriete Conséquences
+Si $A = \operatorname{Mat}_{\mathcal{B}}(u)$, alors $\operatorname{Mat}_{\mathcal{B}}(u^k) = A^k$ pour tout $k \in \mathbb{N}$ ; plus généralement, la matrice de $c_0\,\mathrm{id}_E + c_1u + \cdots + c_mu^m$ est $c_0I_n + c_1A + \cdots + c_mA^m$. Comme deux endomorphismes de même matrice sont égaux :
+- $u$ est un projecteur ($u \circ u = u$) si et seulement si $A^2 = A$ ;
+- $u$ est une symétrie ($u \circ u = \mathrm{id}_E$) si et seulement si $A^2 = I_n$ ;
+- $u$ est nilpotent si et seulement si $A$ est nilpotente.
+:::
+
+::: exemple
+La matrice $A$ de la symétrie $s$ de l’introduction vérifie bien
+$$A^2 = \begin{pmatrix} 1 & -1 + 1 \\ 0 & 1 \end{pmatrix} = I_2$$
+:::
+
+### 6. Matrices inversibles et isomorphismes
+
+::: theoreme Isomorphismes et matrices inversibles
+Soient $E$ et $F$ de même dimension $n$, munis des bases $\mathcal{B}$ et $\mathcal{C}$, et $u \in \mathcal{L}(E, F)$, de matrice $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$. Alors $u$ est un isomorphisme si et seulement si $A$ est inversible, et dans ce cas
+$$\operatorname{Mat}_{\mathcal{C},\mathcal{B}}\big(u^{-1}\big) = A^{-1}$$
+En particulier, $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$ induit un isomorphisme de groupes de $\mathrm{GL}(E)$ sur $\mathrm{GL}_n(\mathbb{K})$.
+:::
+
+::: demonstration
+Idée : traduire les égalités $u^{-1} \circ u = \mathrm{id}_E$ et $u \circ u^{-1} = \mathrm{id}_F$ en produits de matrices.
+- Si $u$ est un isomorphisme, notons $M = \operatorname{Mat}_{\mathcal{C},\mathcal{B}}\big(u^{-1}\big)$. La matrice d’une composée donne $MA = \operatorname{Mat}_{\mathcal{B}}(\mathrm{id}_E) = I_n$ et $AM = \operatorname{Mat}_{\mathcal{C}}(\mathrm{id}_F) = I_n$ : $A$ est inversible, et $A^{-1} = M$.
+- Si $A$ est inversible, soit $v \in \mathcal{L}(F, E)$ l’unique application telle que $\operatorname{Mat}_{\mathcal{C},\mathcal{B}}(v) = A^{-1}$. Alors $\operatorname{Mat}_{\mathcal{B}}(v \circ u) = A^{-1}A = I_n$, qui est la matrice de $\mathrm{id}_E$ : donc $v \circ u = \mathrm{id}_E$. De même, $u \circ v = \mathrm{id}_F$. Ainsi $u$ est bijective, d’inverse $v$.
+:::
+
+::: methode Deux usages de ce théorème
+- **Inverser une matrice en inversant une application** : si $A$ est la matrice d’une application dont on connaît la réciproque, $A^{-1}$ est la matrice de cette réciproque, sans aucun calcul de pivot.
+- **Montrer qu’une application linéaire est bijective** : il suffit que sa matrice, dans des bases quelconques, soit inversible.
+:::
+
+::: exemple Inverser $P \mapsto P + P'$
+Soit $u : P \mapsto P + P'$ sur $\mathbb{R}_2[X]$. Dans la base canonique, $u(1) = 1$, $u(X) = 1 + X$ et $u(X^2) = 2X + X^2$, d’où
+$$A = \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$$
+Notons $D$ la dérivation de $\mathbb{R}_2[X]$, de matrice $N$ : alors $u = \mathrm{id} + D$, et $D^3 = 0$, car la dérivée troisième d’un polynôme de degré au plus $2$ est nulle. Comme $\mathrm{id}$ et $D$ commutent,
+$$
+\begin{aligned}
+&(\mathrm{id} + D) \circ (\mathrm{id} - D + D^2) \\
+&= \mathrm{id} + D^3 = \mathrm{id}
+\end{aligned}
+$$
+et de même dans l’autre ordre : $u$ est bijective, d’inverse $\mathrm{id} - D + D^2$. Avec
+$$N = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$$
+$$N^2 = \begin{pmatrix} 0 & 0 & 2 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$$
+on obtient, sans pivot,
+$$A^{-1} = I_3 - N + N^2 = \begin{pmatrix} 1 & -1 & 2 \\ 0 & 1 & -2 \\ 0 & 0 & 1 \end{pmatrix}$$
+Interprétation : pour tout $Q \in \mathbb{R}_2[X]$, l’unique $P \in \mathbb{R}_2[X]$ tel que $P + P' = Q$ est $P = Q - Q' + Q''$. Par exemple, pour $Q = X^2$, on obtient $P = X^2 - 2X + 2$.
+:::
+
+## II. Noyau, image et rang d’une matrice
+
+Le dictionnaire fonctionne aussi dans l’autre sens : toute matrice définit une application linéaire. On peut alors parler du noyau, de l’image et du rang d’une **matrice**, et traiter les systèmes linéaires avec les outils géométriques du chapitre précédent.
+
+### 1. Application linéaire canoniquement associée
+
+On identifie $\mathbb{K}^p$ et $\mathcal{M}_{p,1}(\mathbb{K})$ : le vecteur $(x_1, \dots, x_p)$ est identifié à la colonne de mêmes coefficients.
+
+::: definition Application canoniquement associée, noyau, image, rang
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$. L’**application linéaire canoniquement associée** à $A$ est
+$$u_A : \mathbb{K}^p \to \mathbb{K}^n$$
+$$X \mapsto AX$$
+C’est l’unique application linéaire dont la matrice dans les bases canoniques est $A$ : l’image du $j$-ième vecteur $E_j$ de la base canonique est $AE_j$, la colonne $j$ de $A$. On définit :
+- le **noyau** de $A$, $\operatorname{Ker} A = \operatorname{Ker} u_A$, ensemble des $X \in \mathbb{K}^p$ tels que $AX = 0$ ;
+- l’**image** de $A$, $\operatorname{Im} A = \operatorname{Im} u_A$, ensemble des $AX$ pour $X \in \mathbb{K}^p$ ;
+- le **rang** de $A$ : $\operatorname{rg} A = \operatorname{rg} u_A = \dim \operatorname{Im} A$.
+:::
+
+::: theoreme Lire le noyau et l’image sur la matrice
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$, de colonnes $C_1, \dots, C_p$ et de lignes $L_1, \dots, L_n$.
+- **Les colonnes engendrent l’image** : $\operatorname{Im} A = \operatorname{Vect}(C_1, \dots, C_p)$, et $\operatorname{rg} A$ est le rang de la famille des colonnes.
+- **Les lignes donnent un système d’équations du noyau** : $X \in \operatorname{Ker} A$ si et seulement si $L_iX = 0$ pour tout $i$.
+- **Théorème du rang** : $p = \dim \operatorname{Ker} A + \operatorname{rg} A$.
+:::
+
+::: demonstration
+Idée : relire le produit $AX$ de ses deux façons (chapitre « Calcul matriciel »). D’une part, $AX = x_1C_1 + \cdots + x_pC_p$ : les vecteurs $AX$ sont exactement les combinaisons linéaires des colonnes. D’autre part, le coefficient d’indice $i$ de $AX$ est $L_iX$ : l’égalité $AX = 0$ équivaut aux $n$ équations $L_iX = 0$. Enfin, le théorème du rang appliqué à $u_A$, définie sur $\mathbb{K}^p$, de dimension $p$, donne la dernière égalité.
+:::
+
+::: retenir Une relation entre colonnes, c’est un vecteur du noyau
+L’égalité $AX = 0$ s’écrit $x_1C_1 + \cdots + x_pC_p = 0$ : chaque vecteur non nul du noyau donne une relation de liaison entre les colonnes, et réciproquement.
+:::
+
+::: exemple Une matrice de rang $2$
+Soit
+$$A = \begin{pmatrix} 1 & 1 & 0 & 2 \\ 0 & 1 & 1 & -1 \\ 2 & 1 & -1 & 5 \end{pmatrix}$$
+- **Noyau.** Les deux premières lignes donnent les équations $x + y + 2t = 0$ et $y + z - t = 0$ ; la troisième ligne vaut $2L_1 - L_2$, donc son équation est conséquence des deux autres. On en tire $y = -z + t$, puis $x = z - 3t$ :
+  $$
+  \begin{aligned}
+  &\operatorname{Ker} A \\
+  &= \operatorname{Vect}\big((1, -1, 1, 0), (-3, 1, 0, 1)\big)
+  \end{aligned}
+  $$
+  C’est un sous-espace de dimension $2$.
+- **Image.** Les deux vecteurs du noyau donnent les relations $C_1 - C_2 + C_3 = 0$ et $-3C_1 + C_2 + C_4 = 0$ : $C_3$ et $C_4$ sont combinaisons de $C_1$ et $C_2$, qui ne sont pas colinéaires. Donc $\operatorname{Im} A = \operatorname{Vect}(C_1, C_2)$ et $\operatorname{rg} A = 2$. Contrôle par le théorème du rang : $4 = 2 + 2$.
+- **Une équation de l’image.** La relation $L_3 = 2L_1 - L_2$ se transmet à toute colonne $Y = AX$ : $y_3 = L_3X = 2L_1X - L_2X$, c’est-à-dire $y_3 = 2y_1 - y_2$. Le plan d’équation $y_3 = 2y_1 - y_2$ contient $\operatorname{Im} A$ et a la même dimension, $2$ : c’est $\operatorname{Im} A$.
+:::
+
+### 2. Les différentes notions de rang coïncident
+
+::: theoreme Rang d’une application linéaire et rang de sa matrice
+Soient $u \in \mathcal{L}(E, F)$ et $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$. Alors $\operatorname{rg} u = \operatorname{rg} A$ et, pour $x \in E$ de matrice $X$, $x \in \operatorname{Ker} u$ si et seulement si $X \in \operatorname{Ker} A$. De même, le rang d’une famille de vecteurs est le rang de sa matrice dans n’importe quelle base.
+:::
+
+::: demonstration
+Idée : l’isomorphisme des coordonnées transporte le noyau et l’image. Notons $\varphi_{\mathcal{B}}$ et $\varphi_{\mathcal{C}}$ les isomorphismes de coordonnées. Le théorème des coordonnées de l’image s’écrit $\varphi_{\mathcal{C}}\big(u(x)\big) = A\,\varphi_{\mathcal{B}}(x)$ pour tout $x$, c’est-à-dire
+$$\varphi_{\mathcal{C}} \circ u = u_A \circ \varphi_{\mathcal{B}}$$
+- Comme $\varphi_{\mathcal{C}}$ est injective, $u(x) = 0$ si et seulement si $AX = 0$.
+- Comme $\varphi_{\mathcal{B}}$ est surjective, $\varphi_{\mathcal{C}}$ envoie $\operatorname{Im} u$ sur $\operatorname{Im} A$ ; un isomorphisme conserve la dimension, donc $\operatorname{rg} u = \operatorname{rg} A$.
+- Pour une famille, c’est le théorème « les coordonnées, un isomorphisme » de la partie I.
+:::
+
+::: methode Calculer un noyau ou un rang dans un espace abstrait
+Pour une application linéaire entre espaces de polynômes, de matrices, de fonctions…, on écrit sa matrice dans des bases, on calcule le noyau et le rang de cette matrice, puis on revient aux vecteurs : les colonnes du noyau sont les coordonnées des vecteurs du noyau.
+:::
+
+### 3. Caractérisations des matrices inversibles
+
+::: theoreme Matrices inversibles
+Pour $A \in \mathcal{M}_n(\mathbb{K})$, les propriétés suivantes sont équivalentes :
+1. $A$ est inversible ;
+2. $\operatorname{Ker} A = \{0\}$ ;
+3. les colonnes de $A$ engendrent $\mathbb{K}^n$, c’est-à-dire $\operatorname{Im} A = \mathbb{K}^n$ ;
+4. $\operatorname{rg} A = n$ ;
+5. les colonnes de $A$ forment une base de $\mathbb{K}^n$.
+:::
+
+::: demonstration
+Idée : tout se lit sur $u_A$, endomorphisme de $\mathbb{K}^n$, espace de dimension finie. D’après le théorème des isomorphismes, $A$ est inversible si et seulement si $u_A$ est bijective. Pour un endomorphisme d’un espace de dimension finie, injectif, surjectif et bijectif sont équivalents (chapitre précédent) : cela donne $1 \iff 2 \iff 3$. Ensuite $3 \iff 4$, car le seul sous-espace de dimension $n$ de $\mathbb{K}^n$ est $\mathbb{K}^n$. Enfin, $n$ vecteurs de $\mathbb{K}^n$ forment une base si et seulement s’ils engendrent $\mathbb{K}^n$ : $5 \iff 3$.
+:::
+
+::: theoreme Un inverse d’un seul côté suffit
+Soient $A$ et $B$ dans $\mathcal{M}_n(\mathbb{K})$. Si $BA = I_n$ (inverse à gauche), ou si $AB = I_n$ (inverse à droite), alors $A$ est inversible et $A^{-1} = B$.
+:::
+
+::: demonstration
+Idée : un inverse à gauche rend $u_A$ injective, un inverse à droite la rend surjective ; la dimension finie fait le reste.
+- Si $BA = I_n$ et $AX = 0$, alors $X = BAX = 0$ : $\operatorname{Ker} A = \{0\}$, donc $A$ est inversible, et $B = B(AA^{-1}) = (BA)A^{-1} = A^{-1}$.
+- Si $AB = I_n$, toute colonne $Y$ s’écrit $Y = A(BY)$ : $\operatorname{Im} A = \mathbb{K}^n$, donc $A$ est inversible, et $B = (A^{-1}A)B = A^{-1}(AB) = A^{-1}$.
+:::
+
+::: remarque
+Ce résultat a été obtenu au chapitre « Calcul matriciel » par la méthode du pivot ; la preuve ci-dessus dit pourquoi il est vrai : en dimension finie, injectif équivaut à surjectif. Il est faux pour des matrices rectangulaires : une matrice de $\mathcal{M}_{2,3}(\mathbb{K})$ peut avoir un inverse à droite, mais jamais d’inverse à gauche, car un produit $BA$ avec $B \in \mathcal{M}_{3,2}(\mathbb{K})$ est de rang au plus $2$ (son image est contenue dans celle de $B$), donc différent de $I_3$.
+:::
+
+::: theoreme Retour sur les matrices triangulaires
+Une matrice triangulaire supérieure $T = (t_{i,j})$ de $\mathcal{M}_n(\mathbb{K})$ est inversible si et seulement si ses coefficients diagonaux sont tous non nuls.
+:::
+
+::: demonstration
+Idée : lire l’inversibilité sur les colonnes. Notons $(E_1, \dots, E_n)$ la base canonique de $\mathbb{K}^n$, $V_0 = \{0\}$ et $V_j = \operatorname{Vect}(E_1, \dots, E_j)$. La colonne $C_j$ de $T$ appartient à $V_j$, et sa coordonnée sur $E_j$ est $t_{j,j}$.
+- Supposons tous les $t_{j,j}$ non nuls, et soit $\lambda_1C_1 + \cdots + \lambda_nC_n = 0$. Seule $C_n$ a une coordonnée non nulle sur $E_n$ : la coordonnée sur $E_n$ de cette relation donne $\lambda_nt_{n,n} = 0$, donc $\lambda_n = 0$. On recommence avec $E_{n-1}$, et ainsi de suite : tous les $\lambda_j$ sont nuls. Les $n$ colonnes sont libres : $T$ est inversible.
+- Supposons $t_{k,k} = 0$ pour un indice $k$. Alors $C_k \in V_{k-1}$, et les $k$ colonnes $C_1, \dots, C_k$ appartiennent toutes à $V_{k-1}$, de dimension $k - 1$ : elles sont liées. Une relation de liaison entre colonnes est un vecteur non nul du noyau : $T$ n’est pas inversible.
+:::
+
+Le même raisonnement, avec $V'_j = \operatorname{Vect}(E_j, \dots, E_n)$, donne le même critère pour les matrices triangulaires inférieures.
+
+### 4. Systèmes linéaires
+
+Un système de $n$ équations linéaires à $p$ inconnues s’écrit $AX = B$, avec $A \in \mathcal{M}_{n,p}(\mathbb{K})$, $B \in \mathcal{M}_{n,1}(\mathbb{K})$ et l’inconnue $X \in \mathcal{M}_{p,1}(\mathbb{K})$. Le langage du noyau et de l’image dit, avant toute résolution, combien il y a de solutions.
+
+::: theoreme Structure de l’ensemble des solutions
+Soient $A \in \mathcal{M}_{n,p}(\mathbb{K})$, de rang $r$, et $B \in \mathcal{M}_{n,1}(\mathbb{K})$.
+1. Les solutions du système homogène $AX = 0$ forment le sous-espace $\operatorname{Ker} A$, de dimension $p - r$. L’entier $r$ est le **rang du système**.
+2. Le système $AX = B$ est **compatible** si et seulement si $B \in \operatorname{Im} A$.
+3. S’il est compatible et si $X_0$ en est une solution, ses solutions sont les $X_0 + Y$, avec $Y \in \operatorname{Ker} A$ : elles forment un sous-espace affine de direction $\operatorname{Ker} A$.
+4. Si $A$ est carrée et inversible, le système a une unique solution, $X = A^{-1}B$ ; on dit que c’est un **système de Cramer**.
+:::
+
+::: demonstration
+Idée : c’est la traduction, pour $u_A$, des résultats du chapitre précédent. Le point 1 vient de la définition du noyau et du théorème du rang ; le point 2, de celle de l’image. Pour le point 3, $AX = B$ équivaut à $A(X - X_0) = 0$, c’est-à-dire à $X - X_0 \in \operatorname{Ker} A$. Pour le point 4, en multipliant à gauche par $A^{-1}$ ou par $A$, l’égalité $AX = B$ équivaut à $X = A^{-1}B$.
+:::
+
+::: retenir Ce que dit le rang
+Un système de $n$ équations à $p$ inconnues, de rang $r$ :
+- a, s’il est compatible, des solutions qui dépendent de $p - r$ paramètres ;
+- est compatible pour **tout** second membre si et seulement si $r = n$ ;
+- a **au plus une** solution si et seulement si $r = p$.
+:::
+
+::: exemple
+Reprenons la matrice $A$ de taille $3 \times 4$ et de rang $2$ ci-dessus. Le système $AX = B$ est compatible si et seulement si $B \in \operatorname{Im} A$, c’est-à-dire $b_3 = 2b_1 - b_2$.
+- Pour $B = (2, 1, 3)^\top$ : $2b_1 - b_2 = 3 = b_3$, le système est compatible. Avec $z = t = 0$, les deux premières équations donnent $y = 1$, puis $x = 1$ : $X_0 = (1, 1, 0, 0)^\top$ est une solution, et les solutions sont les $X_0 + Y$, $Y \in \operatorname{Ker} A$, qui dépendent de $4 - 2 = 2$ paramètres.
+- Pour $B = (1, 0, 0)^\top$ : $2b_1 - b_2 = 2 \ne b_3$, le système n’a aucune solution.
+:::
+
+[IMAGE_6]
+
+## III. Changements de bases
+
+Retour à la question de l’introduction : que devient la matrice quand on change de base ? On répond d’abord pour un vecteur, puis pour une application linéaire.
+
+### 1. Matrice de passage
+
+::: definition Matrice de passage
+Soient $\mathcal{B} = (e_1, \dots, e_n)$ et $\mathcal{B}' = (e'_1, \dots, e'_n)$ deux bases de $E$. La **matrice de passage** de $\mathcal{B}$ à $\mathcal{B}'$ est la matrice de la famille $\mathcal{B}'$ dans la base $\mathcal{B}$ :
+$$P_{\mathcal{B} \to \mathcal{B}'} = \operatorname{Mat}_{\mathcal{B}}(e'_1, \dots, e'_n)$$
+Ses colonnes sont les coordonnées des **nouveaux** vecteurs dans l’**ancienne** base.
+:::
+
+::: exemple
+Dans $\mathbb{R}^2$, de la base canonique $\mathcal{B}$ à la base $\mathcal{B}' = (e'_1, e'_2)$, avec $e'_1 = (2, 1)$ et $e'_2 = (1, 2)$ :
+$$P_{\mathcal{B} \to \mathcal{B}'} = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$$
+:::
+
+Le résultat suivant est la clé de toutes les formules de changement de base : une matrice de passage est la matrice d’une application très simple, l’identité, lue dans deux bases différentes.
+
+::: theoreme La matrice de passage est une matrice de l’identité
+$$P_{\mathcal{B} \to \mathcal{B}'} = \operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_E)$$
+(attention à l’ordre : on part de la **nouvelle** base $\mathcal{B}'$, on arrive dans l’**ancienne** $\mathcal{B}$). Par conséquent, $P_{\mathcal{B} \to \mathcal{B}'}$ est inversible, d’inverse $P_{\mathcal{B}' \to \mathcal{B}}$, et pour trois bases $\mathcal{B}$, $\mathcal{B}'$, $\mathcal{B}''$ de $E$ :
+$$P_{\mathcal{B} \to \mathcal{B}''} = P_{\mathcal{B} \to \mathcal{B}'}\,P_{\mathcal{B}' \to \mathcal{B}''}$$
+:::
+
+::: demonstration
+Idée : l’identité envoie chaque nouveau vecteur $e'_j$ sur lui-même ; écrit dans l’ancienne base, cela donne exactement les colonnes de $P$.
+- La colonne $j$ de $\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_E)$ est la matrice de $\mathrm{id}_E(e'_j) = e'_j$ dans $\mathcal{B}$ : c’est la colonne $j$ de $P_{\mathcal{B} \to \mathcal{B}'}$.
+- $\mathrm{id}_E$ est un isomorphisme, d’inverse $\mathrm{id}_E$ : sa matrice est inversible, d’inverse $\operatorname{Mat}_{\mathcal{B},\mathcal{B}'}(\mathrm{id}_E)$, qui est $P_{\mathcal{B}' \to \mathcal{B}}$.
+- L’égalité $\mathrm{id}_E = \mathrm{id}_E \circ \mathrm{id}_E$, lue avec les bases $\mathcal{B}''$, puis $\mathcal{B}'$, puis $\mathcal{B}$, donne la dernière formule par la matrice d’une composée.
+:::
+
+::: propriete Toute matrice inversible est une matrice de passage
+Soient $\mathcal{B}$ une base de $E$ et $P \in \mathrm{GL}_n(\mathbb{K})$. La famille $\mathcal{B}'$ dont la matrice dans $\mathcal{B}$ est $P$ est une base de $E$, et $P = P_{\mathcal{B} \to \mathcal{B}'}$.
+:::
+
+::: demonstration
+Idée : les colonnes d’une matrice inversible forment une base de $\mathbb{K}^n$ (partie II), et l’isomorphisme des coordonnées transporte cette propriété aux vecteurs correspondants de $E$ (partie I).
+:::
+
+### 2. Effet sur les coordonnées d’un vecteur
+
+::: theoreme Changement de base pour un vecteur
+Soient $x \in E$, $X = \operatorname{Mat}_{\mathcal{B}}(x)$ ses anciennes coordonnées, $X' = \operatorname{Mat}_{\mathcal{B}'}(x)$ ses nouvelles coordonnées, et $P = P_{\mathcal{B} \to \mathcal{B}'}$. Alors
+$$X = PX'$$
+$$X' = P^{-1}X$$
+:::
+
+::: demonstration
+Idée : appliquer le théorème des coordonnées de l’image à $\mathrm{id}_E$, de la base $\mathcal{B}'$ vers la base $\mathcal{B}$. Le vecteur $x$ a pour matrice $X'$ dans $\mathcal{B}'$ ; son image $\mathrm{id}_E(x) = x$ a pour matrice $X$ dans $\mathcal{B}$. Donc $X = \operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_E)X' = PX'$. On multiplie à gauche par $P^{-1}$ pour obtenir la seconde égalité.
+:::
+
+::: exemple
+Soit $x = (4, 5)$ dans $\mathbb{R}^2$, et la base $\mathcal{B}'$ ci-dessus. La matrice $P$ a pour inverse
+$$P^{-1} = \frac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$$
+d’où les nouvelles coordonnées
+$$X' = P^{-1}\begin{pmatrix} 4 \\ 5 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$$
+En effet, $1 \times (2, 1) + 2 \times (1, 2) = (4, 5)$.
+:::
+
+[IMAGE_7]
+
+::: attention Le sens de la matrice de passage
+La matrice de passage de $\mathcal{B}$ **vers** $\mathcal{B}'$ transforme les **nouvelles** coordonnées en **anciennes** : $X = PX'$, et non $X' = PX$. Moyen sûr de s’en souvenir : les colonnes $C_1, \dots, C_n$ de $P$ sont écrites dans l’ancienne base, donc $PX' = x'_1C_1 + \cdots + x'_nC_n$ est une colonne de coordonnées dans l’ancienne base. Pour obtenir les nouvelles coordonnées, il faut **inverser** $P$.
+:::
+
+### 3. Effet sur la matrice d’une application linéaire
+
+::: theoreme Changement de bases pour une application linéaire
+Soient $u \in \mathcal{L}(E, F)$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$, $\mathcal{C}$ et $\mathcal{C}'$ deux bases de $F$. On note
+- $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ et $A' = \operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u)$ ;
+- $P = P_{\mathcal{B} \to \mathcal{B}'}$ (au départ) et $Q = P_{\mathcal{C} \to \mathcal{C}'}$ (à l’arrivée).
+
+Alors
+$$A' = Q^{-1}AP$$
+:::
+
+::: demonstration
+Idée : écrire $u = \mathrm{id}_F \circ u \circ \mathrm{id}_E$ et choisir les bases de façon à faire apparaître des matrices de passage. On lit cette composée avec les bases
+$$\mathcal{B}' \xrightarrow{\ \mathrm{id}_E\ } \mathcal{B} \xrightarrow{\ u\ } \mathcal{C} \xrightarrow{\ \mathrm{id}_F\ } \mathcal{C}'$$
+La matrice d’une composée donne
+$$
+\begin{aligned}
+A' &= \operatorname{Mat}_{\mathcal{C},\mathcal{C}'}(\mathrm{id}_F)\,A\,\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\mathrm{id}_E) \\
+&= P_{\mathcal{C}' \to \mathcal{C}}\,A\,P_{\mathcal{B} \to \mathcal{B}'} \\
+&= Q^{-1}AP
+\end{aligned}
+$$
+:::
+
+[IMAGE_8]
+
+::: remarque Une autre lecture, par les coordonnées
+Si $X$, $X'$ sont les coordonnées de $x$ et $Y$, $Y'$ celles de $u(x)$, dans les anciennes et les nouvelles bases, alors $X = PX'$, $Y = AX$ et $Y = QY'$. Donc $QY' = APX'$, soit $Y' = Q^{-1}APX'$ pour tout $x$ : c’est la formule. On retient le chemin : **remonter** dans les anciennes coordonnées ($P$), **appliquer** $u$ ($A$), **redescendre** dans les nouvelles coordonnées ($Q^{-1}$).
+:::
+
+### 4. Le cas d’un endomorphisme
+
+::: theoreme Changement de base pour un endomorphisme
+Soient $u \in \mathcal{L}(E)$, $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$, $A = \operatorname{Mat}_{\mathcal{B}}(u)$, $A' = \operatorname{Mat}_{\mathcal{B}'}(u)$ et $P = P_{\mathcal{B} \to \mathcal{B}'}$. Alors
+$$A' = P^{-1}AP$$
+$$A = PA'P^{-1}$$
+:::
+
+::: demonstration
+Idée : c’est le cas $F = E$, $\mathcal{C} = \mathcal{B}$ et $\mathcal{C}' = \mathcal{B}'$ du théorème précédent, où $Q = P$. La seconde égalité s’obtient en multipliant la première à gauche par $P$ et à droite par $P^{-1}$.
+:::
+
+[IMAGE_9]
+
+::: retenir Le schéma du changement de base
+On lit $A' = P^{-1}AP$ **de droite à gauche**, en suivant les coordonnées d’un vecteur :
+1. $P$ : des nouvelles coordonnées $X'$, on remonte aux anciennes, $X = PX'$ ;
+2. $A$ : on applique $u$ dans l’ancienne base ;
+3. $P^{-1}$ : on redescend aux nouvelles coordonnées.
+
+Pour retrouver $A$ à partir de la matrice simple $A'$, on défait le changement : $A = PA'P^{-1}$.
+:::
+
+::: attention $P^{-1}AP$ ou $PAP^{-1}$ ?
+Les deux formules $A' = P^{-1}AP$ et $A = PA'P^{-1}$ sont justes ; l’erreur classique est d’écrire $A' = PAP^{-1}$, ce qui revient à utiliser la matrice de passage de $\mathcal{B}'$ à $\mathcal{B}$. Contrôle sans inverse : la formule équivaut à $AP = PA'$, qui se vérifie colonne par colonne. La colonne $j$ de $AP$ est $A$ fois les anciennes coordonnées de $e'_j$, c’est-à-dire les anciennes coordonnées de $u(e'_j)$ ; la colonne $j$ de $PA'$ aussi.
+:::
+
+::: exemple Retour à la symétrie de l’introduction
+Avec $u_1 = (1, 2)$ et $u_2 = (1, 0)$ :
+$$P = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}$$
+$$P^{-1} = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ 2 & -1 \end{pmatrix}$$
+On calcule
+$$AP = \begin{pmatrix} 1 & -1 \\ 2 & 0 \end{pmatrix}$$
+dont les colonnes sont $s(u_1) = u_1$ et $s(u_2) = -u_2$, puis
+$$P^{-1}AP = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$$
+On retrouve la matrice $A'$ lue sur la figure de l’introduction.
+:::
+
+### 5. Chercher une base où la matrice est simple
+
+Ce paragraphe est le cœur du chapitre : à partir d’une matrice illisible, trouver une base qui révèle ce que fait l’endomorphisme.
+
+::: methode Rendre simple la matrice d’un endomorphisme
+1. Repérer des vecteurs sur lesquels $u$ agit simplement : vecteurs fixes ($u(x) = x$), vecteurs du noyau ($u(x) = 0$), vecteurs changés en leur opposé, et plus généralement vecteurs non nuls $x$ tels que $u(x) = \lambda x$. On les trouve en résolvant $(A - \lambda I_n)X = 0$ ; ce système n’a de solution non nulle que si $A - \lambda I_n$ n’est pas inversible.
+2. Si l’on obtient ainsi une base $\mathcal{B}'$, la matrice $A' = P^{-1}AP$ est diagonale, et se lit sans calcul : la colonne $j$ contient les coordonnées de $u(e'_j)$.
+3. Sinon, utiliser la structure de $u$ pour construire une base adaptée : par exemple, si $u^2 = 0$ et $u \ne 0$ en dimension $2$, la base $\big(u(x), x\big)$, avec $u(x) \ne 0$.
+:::
+
+::: exemple Un endomorphisme de carré nul
+Soit $u$ l’endomorphisme de $\mathbb{R}^2$ de matrice
+$$A = \begin{pmatrix} 2 & -4 \\ 1 & -2 \end{pmatrix}$$
+On calcule $A^2 = 0$, donc $u \circ u = 0$. Prenons $x = (1, 0)$ : $u(x) = (2, 1) \ne 0$. La famille $\big(u(x), x\big)$ est libre : si $\alpha u(x) + \beta x = 0$, on applique $u$ et on obtient $\beta u(x) = 0$, donc $\beta = 0$, puis $\alpha = 0$. C’est une base de $\mathbb{R}^2$. Comme $u\big(u(x)\big) = 0$ et $u(x) = 1 \cdot u(x) + 0 \cdot x$, la matrice de $u$ dans cette base a pour colonnes $(0, 0)$ et $(1, 0)$. Avec la matrice de passage $P$, dont les colonnes sont $u(x)$ et $x$, on a donc
+$$P = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}$$
+$$P^{-1}AP = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$$
+Le même raisonnement s’applique à tout endomorphisme non nul de carré nul du plan : dans une base bien choisie, tous ont cette même matrice.
+:::
+
+## IV. Matrices équivalentes et rang
+
+Quand on peut changer **indépendamment** la base de départ et la base d’arrivée, jusqu’où peut-on simplifier la matrice d’une application linéaire ? La réponse est spectaculaire : il ne reste que le rang.
+
+### 1. La forme normale $J_r$
+
+::: definition La matrice $J_r$
+Pour $0 \le r \le \min(n, p)$, on note $J_r$ la matrice de $\mathcal{M}_{n,p}(\mathbb{K})$ dont tous les coefficients sont nuls, sauf les $r$ premiers coefficients diagonaux, égaux à $1$. On l’écrit par blocs :
+$$J_r = \begin{pmatrix} I_r & 0 \\ 0 & 0 \end{pmatrix}$$
+($I_r$ en haut à gauche, des zéros ailleurs). Ses colonnes non nulles sont $E_1, \dots, E_r$ : son rang est $r$.
+:::
+
+[IMAGE_10]
+
+::: theoreme Forme normale d’une application linéaire
+Soit $u \in \mathcal{L}(E, F)$ de rang $r$, avec $\dim E = p$ et $\dim F = n$. Il existe une base $\mathcal{B}'$ de $E$ et une base $\mathcal{C}'$ de $F$ telles que
+$$\operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u) = J_r$$
+:::
+
+::: demonstration
+Idée : au départ, séparer ce que $u$ écrase (le noyau) de ce qu’elle transporte fidèlement (un supplémentaire du noyau) ; à l’arrivée, commencer la base par les images de ce supplémentaire.
+- Soit $S$ un supplémentaire de $\operatorname{Ker} u$ dans $E$. D’après le théorème du rang, $\dim S = p - \dim \operatorname{Ker} u = r$, et $u$ induit un isomorphisme de $S$ sur $\operatorname{Im} u$ (forme géométrique du théorème du rang).
+- Soient $(s_1, \dots, s_r)$ une base de $S$ et $(k_1, \dots, k_{p-r})$ une base de $\operatorname{Ker} u$. Comme $E = S \oplus \operatorname{Ker} u$, la famille $\mathcal{B}' = (s_1, \dots, s_r, k_1, \dots, k_{p-r})$ est une base de $E$.
+- Les vecteurs $f'_j = u(s_j)$, pour $1 \le j \le r$, forment une base de $\operatorname{Im} u$, image d’une base par un isomorphisme ; on la complète en une base $\mathcal{C}' = (f'_1, \dots, f'_n)$ de $F$ (théorème de la base incomplète).
+- Alors $u(s_j) = f'_j$ pour $j \le r$, et $u(k_l) = 0$ pour tout $l$ : les $r$ premières colonnes de la matrice sont $E_1, \dots, E_r$, les autres sont nulles. C’est $J_r$.
+:::
+
+### 2. Matrices équivalentes
+
+::: definition Matrices équivalentes
+Deux matrices $A$ et $B$ de $\mathcal{M}_{n,p}(\mathbb{K})$ sont **équivalentes** s’il existe $Q \in \mathrm{GL}_n(\mathbb{K})$ et $P \in \mathrm{GL}_p(\mathbb{K})$ telles que
+$$B = QAP$$
+:::
+
+::: propriete
+1. L’équivalence est une relation d’équivalence sur $\mathcal{M}_{n,p}(\mathbb{K})$.
+2. Deux matrices sont équivalentes si et seulement si elles représentent la même application linéaire dans deux couples de bases.
+:::
+
+::: demonstration
+Idée : tout repose sur la formule $A' = Q^{-1}AP$ et sur le fait que toute matrice inversible est une matrice de passage.
+1. $A = I_nAI_p$ ; si $B = QAP$, alors $A = Q^{-1}BP^{-1}$ ; si de plus $C = Q'BP'$, alors $C = (Q'Q)A(PP')$, avec $Q'Q$ et $PP'$ inversibles.
+2. Si $A = \operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ et $B = \operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u)$, la formule de changement de bases donne $B = Q^{-1}AP$, avec $Q^{-1}$ et $P$ inversibles. Réciproquement, supposons $B = QAP$ et soit $u$ de matrice $A$ dans des bases $\mathcal{B}$ et $\mathcal{C}$. On appelle $\mathcal{B}'$ la base telle que $P_{\mathcal{B} \to \mathcal{B}'} = P$, et $\mathcal{C}'$ celle telle que $P_{\mathcal{C} \to \mathcal{C}'} = Q^{-1}$ : alors $\operatorname{Mat}_{\mathcal{B}',\mathcal{C}'}(u) = QAP = B$.
+:::
+
+::: theoreme Le rang classe les matrices à équivalence près
+Soit $A \in \mathcal{M}_{n,p}(\mathbb{K})$. Alors $\operatorname{rg} A = r$ si et seulement si $A$ est équivalente à $J_r$. Par conséquent, deux matrices de même taille sont équivalentes si et seulement si elles ont le même rang.
+:::
+
+::: demonstration
+Idée : le rang ne change pas quand on multiplie par des matrices inversibles, et le théorème de la forme normale fournit $J_r$.
+- **Le rang est invariant.** Soient $Q$ et $P$ inversibles. On a $u_{QAP} = u_Q \circ u_A \circ u_P$. Comme $u_P$ est surjective, $u_A \circ u_P$ a la même image que $u_A$ ; comme $u_Q$ est un isomorphisme, elle envoie cette image sur un sous-espace de même dimension. Donc $\operatorname{rg}(QAP) = \operatorname{rg} A$.
+- Si $A$ est équivalente à $J_r$, son rang est donc celui de $J_r$, c’est-à-dire $r$.
+- Si $\operatorname{rg} A = r$, le théorème de la forme normale, appliqué à $u_A$, fournit des bases dans lesquelles $u_A$ a pour matrice $J_r$ ; la formule de changement de bases donne $J_r = Q^{-1}AP$ : $A$ est équivalente à $J_r$.
+- Enfin, deux matrices de même rang $r$ sont équivalentes à $J_r$, donc entre elles, par symétrie et transitivité.
+:::
+
+::: remarque
+Il y a donc exactement $\min(n, p) + 1$ classes d’équivalence dans $\mathcal{M}_{n,p}(\mathbb{K})$, une pour chaque valeur possible du rang. Autrement dit, à changement de bases près, une application linéaire n’a qu’une seule caractéristique : son rang.
+:::
+
+### 3. Rang de la transposée
+
+::: theoreme Invariance du rang par transposition
+Pour toute matrice $A \in \mathcal{M}_{n,p}(\mathbb{K})$ :
+$$\operatorname{rg}\big(A^\top\big) = \operatorname{rg} A$$
+Le rang de la famille des lignes de $A$ est donc égal au rang de la famille de ses colonnes.
+:::
+
+::: demonstration
+Idée : transposer l’écriture $A = QJ_rP$ ; la forme $J_r$ ne distingue pas lignes et colonnes. Si $\operatorname{rg} A = r$, il existe $Q$ et $P$ inversibles telles que $A = QJ_rP$. Alors
+$$A^\top = P^\top J_r^\top Q^\top$$
+où $P^\top$ et $Q^\top$ sont inversibles (inverse d’une transposée), et où $J_r^\top$ est la matrice $J_r$ de $\mathcal{M}_{p,n}(\mathbb{K})$, de rang $r$. Donc $A^\top$ est équivalente à une matrice de rang $r$ : $\operatorname{rg}\big(A^\top\big) = r$. Les lignes de $A$ sont les colonnes de $A^\top$, d’où la seconde phrase.
+:::
+
+::: retenir Conséquences pratiques
+- Dans un système linéaire de rang $r$, on peut choisir $r$ équations dont toutes les autres sont des combinaisons linéaires, donc des conséquences.
+- Une matrice carrée est inversible si et seulement si ses lignes forment une famille libre.
+- $A$ est inversible si et seulement si $A^\top$ l’est.
+:::
+
+### 4. Matrices extraites
+
+::: definition Matrice extraite
+Une **matrice extraite** de $A \in \mathcal{M}_{n,p}(\mathbb{K})$ est une matrice obtenue en ne gardant que certaines lignes et certaines colonnes de $A$, dans leur ordre.
+:::
+
+::: theoreme Rang et matrices extraites
+1. Le rang d’une matrice extraite de $A$ est au plus égal à $\operatorname{rg} A$.
+2. $\operatorname{rg} A$ est la plus grande taille d’une matrice **carrée inversible** extraite de $A$.
+:::
+
+::: demonstration
+Idée : garder des colonnes, c’est prendre une sous-famille des colonnes ; garder des lignes, c’est prendre une sous-famille des lignes, dont le rang est aussi le rang de la matrice.
+1. Soit $A_1$ obtenue en gardant certaines colonnes de $A$ : ses colonnes forment une sous-famille de celles de $A$, donc $\operatorname{rg} A_1 \le \operatorname{rg} A$. Soit $A_2$ obtenue en gardant ensuite certaines lignes de $A_1$ : ses lignes forment une sous-famille de celles de $A_1$, donc, par invariance du rang par transposition, $\operatorname{rg} A_2 \le \operatorname{rg} A_1$.
+2. Si une matrice extraite carrée de taille $s$ est inversible, elle est de rang $s$, donc $s \le \operatorname{rg} A$ d’après le point 1. Réciproquement, soit $r = \operatorname{rg} A$. On choisit $r$ colonnes de $A$ formant une famille libre (base extraite de la famille des colonnes) : elles forment une matrice $A_1 \in \mathcal{M}_{n,r}(\mathbb{K})$ de rang $r$. Ses lignes sont donc de rang $r$, et on en choisit $r$ formant une famille libre. On obtient une matrice carrée de taille $r$ dont les lignes sont libres : elle est inversible.
+:::
+
+::: methode Encadrer un rang par des matrices extraites
+- Pour montrer que $\operatorname{rg} A \ge s$ : exhiber une matrice carrée de taille $s$, extraite de $A$, inversible (par exemple triangulaire, à coefficients diagonaux non nuls).
+- Pour montrer que $\operatorname{rg} A \le s$ : trouver des relations entre les lignes, ou entre les colonnes.
+:::
+
+::: exemple
+Pour la matrice $A$ de taille $3 \times 4$ de la partie II, la matrice extraite des lignes $1$, $2$ et des colonnes $1$, $2$ est
+$$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$$
+triangulaire à coefficients diagonaux non nuls, donc inversible : $\operatorname{rg} A \ge 2$. La relation $L_3 = 2L_1 - L_2$ montre que le rang des lignes est au plus $2$. Donc $\operatorname{rg} A = 2$, sans calculer de noyau.
+:::
+
+[IMAGE_11]
+
+### 5. Opérations élémentaires et calcul du rang
+
+Les opérations élémentaires (chapitre « Calcul matriciel ») sont des multiplications par des matrices inversibles : à gauche pour les lignes, à droite pour les colonnes. On sait donc ce qu’elles conservent.
+
+::: theoreme Ce que conservent les opérations élémentaires
+1. Les opérations élémentaires sur les **colonnes** conservent l’**image**.
+2. Les opérations élémentaires sur les **lignes** conservent le **noyau**.
+3. Toutes conservent le **rang**.
+:::
+
+::: demonstration
+Idée : multiplier à droite par une matrice inversible ne change pas l’ensemble des colonnes $AX$ atteintes ; multiplier à gauche ne change pas les solutions de $AX = 0$. Soit $G$ la matrice, inversible, de l’opération.
+1. Une opération sur les colonnes remplace $A$ par $AG$. Tout $AGX$ est de la forme $AY$ ; tout $AY$ s’écrit $AG(G^{-1}Y)$. Donc $\operatorname{Im}(AG) = \operatorname{Im} A$.
+2. Une opération sur les lignes remplace $A$ par $GA$. Si $AX = 0$, alors $GAX = 0$ ; si $GAX = 0$, alors $AX = G^{-1}GAX = 0$. Donc $\operatorname{Ker}(GA) = \operatorname{Ker} A$.
+3. $AG$ et $GA$ sont équivalentes à $A$ : elles ont le même rang.
+:::
+
+::: attention Lignes ou colonnes ?
+Les opérations sur les lignes **changent l’image**, et celles sur les colonnes **changent le noyau**. Par exemple, $L_2 \leftarrow L_2 - L_1$ transforme $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$, d’image $\operatorname{Vect}\big((1, 1)\big)$, en $\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$, d’image $\operatorname{Vect}\big((1, 0)\big)$. Pour lire le noyau sur une matrice transformée, on n’utilise que des opérations sur les lignes (c’est la méthode du pivot) ; pour lire l’image, que des opérations sur les colonnes. Pour le rang seul, tout est permis.
+:::
+
+::: methode Calculer un rang par opérations élémentaires
+Par des opérations sur les lignes, on transforme $A$ en une matrice échelonnée. Le rang est le **nombre de lignes non nulles** de la matrice échelonnée, c’est-à-dire le nombre de pivots : ces lignes, échelonnées, forment une famille libre (même raisonnement que pour les matrices triangulaires), et le rang des lignes est le rang. En poursuivant par des opérations sur les colonnes, on aboutit à $J_r$ ; les produits des matrices d’opérations donnent alors $Q$ et $P$ inversibles telles que $QAP = J_r$.
+:::
+
+::: exemple
+Reprenons la matrice $A$ de taille $3 \times 4$. Les opérations $L_3 \leftarrow L_3 - 2L_1$ puis $L_3 \leftarrow L_3 + L_2$ annulent la troisième ligne ; puis $L_1 \leftarrow L_1 - L_2$ donne
+$$\begin{pmatrix} 1 & 0 & -1 & 3 \\ 0 & 1 & 1 & -1 \\ 0 & 0 & 0 & 0 \end{pmatrix}$$
+Deux pivots : $\operatorname{rg} A = 2$. Le noyau, conservé par ces opérations sur les lignes, se lit directement : $x = z - 3t$ et $y = -z + t$. Enfin, les opérations sur les colonnes $C_3 \leftarrow C_3 + C_1 - C_2$ et $C_4 \leftarrow C_4 - 3C_1 + C_2$ annulent les deux dernières colonnes : on obtient $J_2$.
+:::
+
+## V. Matrices semblables et trace
+
+Pour un endomorphisme, on n’a qu’une base à choisir, la même au départ et à l’arrivée. On ne peut donc plus simplifier autant qu’avec deux bases indépendantes : la matrice garde davantage d’information.
+
+### 1. Matrices semblables
+
+::: definition Matrices semblables
+Deux matrices $A$ et $B$ de $\mathcal{M}_n(\mathbb{K})$ sont **semblables** s’il existe $P \in \mathrm{GL}_n(\mathbb{K})$ telle que
+$$B = P^{-1}AP$$
+:::
+
+::: propriete
+1. La similitude est une relation d’équivalence sur $\mathcal{M}_n(\mathbb{K})$.
+2. **Interprétation géométrique** : $A$ et $B$ sont semblables si et seulement si ce sont les matrices d’un **même endomorphisme** dans deux bases.
+3. Deux matrices semblables sont équivalentes, donc de même rang. La réciproque est fausse.
+:::
+
+::: demonstration
+Idée : c’est la formule $A' = P^{-1}AP$, avec une seule base.
+1. $A = I_n^{-1}AI_n$ ; si $B = P^{-1}AP$, alors $A = PBP^{-1} = (P^{-1})^{-1}BP^{-1}$ ; si de plus $C = R^{-1}BR$, alors $C = (PR)^{-1}A(PR)$.
+2. Si $A = \operatorname{Mat}_{\mathcal{B}}(u)$ et $B = \operatorname{Mat}_{\mathcal{B}'}(u)$, alors $B = P^{-1}AP$ avec $P = P_{\mathcal{B} \to \mathcal{B}'}$. Réciproquement, si $B = P^{-1}AP$, on prend $u = u_A$, $\mathcal{B}$ la base canonique et $\mathcal{B}'$ la base dont la matrice dans $\mathcal{B}$ est $P$ : alors $\operatorname{Mat}_{\mathcal{B}'}(u) = P^{-1}AP = B$.
+3. $B = P^{-1}AP$ est de la forme $QAP$ avec $Q = P^{-1}$. Pour la réciproque : $P^{-1}I_nP = I_n$ pour toute $P$, donc $I_n$ n’est semblable qu’à elle-même ; pourtant, toutes les matrices inversibles de $\mathcal{M}_n(\mathbb{K})$ sont équivalentes à $I_n$, puisqu’elles sont de rang $n$.
+:::
+
+[IMAGE_12]
+
+::: propriete Invariants de similitude
+Si $B = P^{-1}AP$, alors, pour tout $k \in \mathbb{N}$ et tout $\lambda \in \mathbb{K}$ :
+$$B^k = P^{-1}A^kP$$
+$$B - \lambda I_n = P^{-1}(A - \lambda I_n)P$$
+Par conséquent, $A^k$ et $B^k$ sont semblables, $\operatorname{rg}(A - \lambda I_n) = \operatorname{rg}(B - \lambda I_n)$ pour tout $\lambda$, et $A$ est inversible si et seulement si $B$ l’est. La trace (ci-dessous) et le déterminant (chapitre suivant) sont d’autres invariants.
+:::
+
+::: demonstration
+Idée : les produits $PP^{-1}$ intermédiaires se simplifient. Par exemple
+$$B^2 = P^{-1}AP\,P^{-1}AP = P^{-1}A^2P$$
+puis une récurrence donne $B^k$. Et $P^{-1}(\lambda I_n)P = \lambda I_n$, d’où la seconde égalité par linéarité. Les autres conséquences viennent de ce que des matrices semblables sont équivalentes.
+:::
+
+::: methode Semblables ou non ?
+- **Pour montrer que $A$ et $B$ sont semblables** : trouver une base dans laquelle l’endomorphisme $u_A$ a pour matrice $B$ ; sa matrice de passage $P$ vérifie $B = P^{-1}AP$, ce que l’on contrôle sans inverse par $AP = PB$.
+- **Pour montrer qu’elles ne le sont pas** : trouver un invariant qui diffère (rang, trace, rang de $A - \lambda I_n$, rang de $A^2$…).
+:::
+
+::: exemple
+Les matrices $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ et $I_2$ ont le même rang, $2$, et la même trace, $2$, mais elles ne sont pas semblables : la seule matrice semblable à $I_2$ est $I_2$. Les invariants permettent de **séparer** des matrices ; leur égalité ne suffit pas, en général, à prouver que deux matrices sont semblables.
+:::
+
+### 2. La trace d’une matrice carrée
+
+::: definition Trace
+La **trace** d’une matrice $A = (a_{i,j}) \in \mathcal{M}_n(\mathbb{K})$ est la somme de ses coefficients diagonaux :
+$$\operatorname{tr}(A) = \sum_{i=1}^{n} a_{i,i}$$
+:::
+
+::: theoreme Propriétés de la trace
+1. La trace est une forme linéaire sur $\mathcal{M}_n(\mathbb{K})$. De plus, $\operatorname{tr}\big(A^\top\big) = \operatorname{tr}(A)$ et $\operatorname{tr}(I_n) = n$.
+2. Pour $A \in \mathcal{M}_{n,p}(\mathbb{K})$ et $B \in \mathcal{M}_{p,n}(\mathbb{K})$ :
+$$\operatorname{tr}(AB) = \operatorname{tr}(BA)$$
+3. Deux matrices semblables ont la même trace : $\operatorname{tr}\big(P^{-1}AP\big) = \operatorname{tr}(A)$.
+:::
+
+::: demonstration
+Idée : pour le point 2, écrire les deux traces comme une même somme double, sommée dans deux ordres différents.
+1. Le coefficient diagonal d’indice $i$ de $\lambda A + B$ est $\lambda a_{i,i} + b_{i,i}$ ; la transposition ne change pas la diagonale.
+2. $AB$ est carrée d’ordre $n$, et $BA$ d’ordre $p$. On a
+$$
+\begin{aligned}
+\operatorname{tr}(AB) &= \sum_{i=1}^{n}\sum_{k=1}^{p} a_{i,k}b_{k,i} \\
+&= \sum_{k=1}^{p}\sum_{i=1}^{n} b_{k,i}a_{i,k} \\
+&= \operatorname{tr}(BA)
+\end{aligned}
+$$
+3. On applique le point 2 aux matrices $P^{-1}A$ et $P$ :
+$$
+\begin{aligned}
+\operatorname{tr}\big((P^{-1}A)P\big) &= \operatorname{tr}\big(P(P^{-1}A)\big) \\
+&= \operatorname{tr}(A)
+\end{aligned}
+$$
+:::
+
+::: attention Les pièges de la trace
+- La trace n’est **pas multiplicative** : $\operatorname{tr}(I_2I_2) = 2$, alors que $\operatorname{tr}(I_2)\operatorname{tr}(I_2) = 4$.
+- On peut permuter les facteurs **circulairement**, $\operatorname{tr}(ABC) = \operatorname{tr}(CAB) = \operatorname{tr}(BCA)$, mais pas n’importe comment. Avec les matrices élémentaires de $\mathcal{M}_2(\mathbb{K})$ : $E_{1,1}E_{1,2}E_{2,1} = E_{1,1}$, de trace $1$, alors que $E_{1,2}E_{1,1}E_{2,1} = 0$.
+- Même trace et même rang ne suffisent pas pour être semblables (exemple précédent).
+:::
+
+### 3. Trace d’un endomorphisme
+
+::: definition Trace d’un endomorphisme
+Soit $u \in \mathcal{L}(E)$. La **trace** de $u$ est la trace de sa matrice dans une base $\mathcal{B}$ de $E$ :
+$$\operatorname{tr}(u) = \operatorname{tr}\big(\operatorname{Mat}_{\mathcal{B}}(u)\big)$$
+Elle ne dépend pas de la base choisie, puisque les matrices de $u$ dans deux bases sont semblables.
+:::
+
+::: propriete
+La trace est une forme linéaire sur $\mathcal{L}(E)$, $\operatorname{tr}(\mathrm{id}_E) = \dim E$, et pour tous $u$, $v \in \mathcal{L}(E)$ :
+$$\operatorname{tr}(u \circ v) = \operatorname{tr}(v \circ u)$$
+:::
+
+::: demonstration
+Idée : tout se lit sur les matrices dans une base fixée $\mathcal{B}$. L’application $u \mapsto \operatorname{Mat}_{\mathcal{B}}(u)$ est linéaire, et la trace des matrices aussi : leur composée est linéaire. Avec $A = \operatorname{Mat}_{\mathcal{B}}(u)$ et $B = \operatorname{Mat}_{\mathcal{B}}(v)$, les matrices de $u \circ v$ et $v \circ u$ sont $AB$ et $BA$, qui ont la même trace.
+:::
+
+::: exemple
+- La dérivation sur $\mathbb{K}_n[X]$ a, dans la base canonique, une matrice triangulaire supérieure à diagonale nulle : sa trace est nulle.
+- La similitude $z \mapsto (a + \mathrm{i}b)z$, vue comme endomorphisme du plan réel $\mathbb{C}$, a pour trace $2a$.
+:::
+
+### 4. Trace d’un projecteur
+
+::: theoreme La trace d’un projecteur est son rang
+Si $p$ est un projecteur de $E$, alors
+$$\operatorname{tr}(p) = \operatorname{rg}(p)$$
+:::
+
+::: demonstration
+Idée : calculer la trace dans une base adaptée, où la matrice est la plus simple possible. On sait que $E = \operatorname{Im} p \oplus \operatorname{Ker} p$ (chapitre précédent). Prenons une base adaptée à cette somme directe : ses $r = \operatorname{rg}(p)$ premiers vecteurs sont dans $\operatorname{Im} p$, où $p$ agit comme l’identité, et les autres dans $\operatorname{Ker} p$. La matrice de $p$ y est $\operatorname{diag}(1, \dots, 1, 0, \dots, 0)$, avec $r$ coefficients égaux à $1$ : sa trace est $r$.
+:::
+
+[IMAGE_13]
+
+::: methode Utiliser la trace d’un projecteur
+Pour obtenir le rang d’un projecteur, c’est-à-dire la dimension de l’espace sur lequel il projette, il suffit de calculer sa trace : aucun noyau, aucune image à déterminer. En particulier, la trace d’un projecteur est un entier compris entre $0$ et $\dim E$.
+:::
+
+::: exemple
+La matrice
+$$A = \begin{pmatrix} 2 & -1 \\ 2 & -1 \end{pmatrix}$$
+vérifie $A^2 = A$ : c’est la matrice d’un projecteur de $\mathbb{R}^2$. Sa trace vaut $2 - 1 = 1$ : ce projecteur est de rang $1$, il projette sur une droite. On le vérifie : les deux colonnes sont proportionnelles à $(1, 1)$, donc $\operatorname{Im} A = \operatorname{Vect}\big((1, 1)\big)$.
+:::
+
+::: remarque Trace d’une symétrie
+De même, la symétrie $s$ par rapport à $F$ parallèlement à $G$ a pour matrice $\operatorname{diag}(1, \dots, 1, -1, \dots, -1)$ dans une base adaptée à $E = F \oplus G$, d’où $\operatorname{tr}(s) = \dim F - \dim G$. Pour la symétrie de l’introduction, $\operatorname{tr}(A) = -1 + 1 = 0$, et en effet $\dim D_1 - \dim D_2 = 1 - 1$.
+:::
+
+::: retenir À retenir
+- **Dictionnaire** : la colonne $j$ de $\operatorname{Mat}_{\mathcal{B},\mathcal{C}}(u)$ contient les coordonnées de $u(e_j)$ dans $\mathcal{C}$ ; $Y = AX$ ; la composée $v \circ u$ a pour matrice $BA$ ; $u$ est un isomorphisme si et seulement si sa matrice est inversible.
+- **Une matrice** : les colonnes engendrent l’image, les lignes donnent les équations du noyau ; $p = \dim \operatorname{Ker} A + \operatorname{rg} A$ ; $A$ carrée est inversible si et seulement si $\operatorname{Ker} A = \{0\}$, si et seulement si $\operatorname{rg} A = n$ ; un inverse d’un seul côté suffit.
+- **Systèmes** : les solutions de $AX = 0$ forment $\operatorname{Ker} A$, de dimension $p - \operatorname{rg} A$ ; $AX = B$ est compatible si et seulement si $B \in \operatorname{Im} A$.
+- **Changements de bases** : $X = PX'$ ; $A' = Q^{-1}AP$ ; pour un endomorphisme, $A' = P^{-1}AP$.
+- **Équivalence** : $\operatorname{rg} A = r$ si et seulement si $A$ est équivalente à $J_r$ ; $\operatorname{rg} A^\top = \operatorname{rg} A$ ; on calcule un rang par opérations élémentaires ou par matrices extraites.
+- **Similitude** : même endomorphisme dans deux bases ; invariants : rang, trace, $\operatorname{rg}(A - \lambda I_n)$ ; $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ ; la trace d’un projecteur est son rang.
+:::

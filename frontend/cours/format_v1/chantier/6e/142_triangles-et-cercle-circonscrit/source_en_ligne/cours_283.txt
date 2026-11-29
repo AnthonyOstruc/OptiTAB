@@ -2,75 +2,277 @@ Titre: Triangles et cercle circonscrit
 
 <!-- optitab:1 -->
 ::: objectifs
-Construire des triangles, reconnaître leurs propriétés, calculer leurs angles et construire leur cercle circonscrit.
+- Connaître le vocabulaire du triangle et coder une figure à main levée.
+- Reconnaître un triangle isocèle, équilatéral ou rectangle à partir de sa définition et de son codage.
+- Construire un triangle connaissant ses trois longueurs, deux longueurs et l'angle compris entre elles, ou une longueur et les deux angles qui lui sont adjacents.
+- Savoir que trois longueurs ne permettent pas toujours de construire un triangle.
+- Connaître la somme des angles d'un triangle et les angles des triangles particuliers ; calculer des angles.
+- Savoir que les trois médiatrices d'un triangle sont concourantes ; construire le cercle circonscrit.
 :::
 
-## I. Préparer une construction
-
-::: definition
-Un triangle est un polygone à trois côtés. Dans le triangle $ABC$, les côtés sont $[AB]$, $[BC]$ et $[CA]$ ; les sommets sont $A$, $B$, $C$. Faire d’abord un schéma et y inscrire les données.
+::: prerequis
+Distance entre deux points, cercle (centre, rayon), mesurer et construire un angle au rapporteur, médiatrice d'un segment.
 :::
 
-::: methode Trois longueurs
-Pour $AB=6$ cm, $AC=4$ cm et $BC=5$ cm : tracer le segment $[AB]$ de 6 cm. Tracer un arc de centre $A$, rayon 4 cm, puis un arc de centre $B$, rayon 5 cm. Une intersection des arcs donne $C$. Relier les sommets et contrôler les trois longueurs.
+## I. Vocabulaire et triangles particuliers
+
+### 1. Le triangle
+
+::: definition Triangle
+Un **triangle** est une figure formée par trois segments qui relient trois points **non alignés**.
+
+- Les trois points sont les **sommets** : $A$, $B$ et $C$ pour le triangle $ABC$.
+- Les trois segments sont les **côtés** : $[AB]$, $[BC]$ et $[CA]$.
+- Le triangle a trois **angles** : $\widehat{BAC}$, $\widehat{ABC}$ et $\widehat{ACB}$.
+:::
+
+::: definition Côté opposé, angle compris
+- Le côté $[BC]$ ne passe pas par le sommet $A$ : c'est le **côté opposé** au sommet $A$.
+- L'angle $\widehat{BAC}$ est formé par les côtés $[AB]$ et $[AC]$ : c'est l'angle **compris** entre ces deux côtés.
 :::
 
 [IMAGE_1]
 
-::: attention Existence
-Les arcs ne se rencontrent pas toujours. Avec 3 cm, 4 cm et 8 cm, le triangle est impossible : les deux petits côtés totalisent seulement 7 cm. Si la plus grande longueur est égale à la somme des deux autres, les trois points sont alignés : ce n’est pas un triangle non aplati.
+::: methode Faire une figure à main levée codée
+Avant toute construction, on dessine le triangle **à main levée**, on nomme ses sommets et on y reporte toutes les données :
+
+- les longueurs connues, écrites le long des côtés ;
+- les **codages** : le même nombre de petits traits sur des côtés de même longueur, un petit carré pour un angle droit, un arc pour un angle donné.
 :::
 
-::: methode Avec des angles
-Avec deux côtés et l’angle qu’ils forment, tracer d’abord cet angle, puis reporter chaque longueur sur son côté. Avec un côté et les deux angles à ses extrémités, tracer les deux demi-droites dans le même demi-plan ; leur intersection est le troisième sommet.
+::: exemple Le triangle $EFG$
+On veut construire le triangle $EFG$ isocèle en $E$ tel que $EF = 4$ cm et $FG = 3$ cm. Comme $EF = EG$, on code $[EF]$ et $[EG]$ avec le même nombre de traits (figure de droite ci-dessus) : la figure montre aussitôt que $EG = 4$ cm.
 :::
 
-## II. Reconnaître un triangle particulier
+### 2. Les triangles particuliers
 
-| Triangle | Propriété utile |
-|---|---|
-| Rectangle | Un angle droit ; les deux autres angles sont aigus. |
-| Isocèle en $A$ | $AB=AC$ ; les angles en $B$ et $C$ sont égaux. |
-| Équilatéral | Trois côtés égaux ; trois angles de $60^\circ$. |
+::: definition Triangle isocèle
+Un triangle **isocèle** est un triangle qui a **deux côtés de même longueur**.
 
-::: attention
-« Isocèle en $A$ » désigne le sommet commun aux deux côtés égaux. Un dessin penché peut être un triangle rectangle ; son orientation ne change pas ses propriétés.
+Si $AB = AC$, le triangle $ABC$ est isocèle en $A$ :
+
+- $A$ est le **sommet principal** ;
+- le côté $[BC]$, opposé au sommet principal, est la **base** ;
+- les angles $\widehat{ABC}$ et $\widehat{ACB}$ sont les **angles à la base**.
 :::
 
-## III. Somme des angles
-
-::: propriete
-La somme des mesures des trois angles d’un triangle vaut $180^\circ$.
+::: definition Triangle équilatéral
+Un triangle **équilatéral** est un triangle qui a **trois côtés de même longueur**.
 :::
 
-::: exemple
-Deux angles mesurent $48^\circ$ et $67^\circ$.
-$$
-\begin{aligned}
-\text{Troisième angle}&=180^\circ-(48^\circ+67^\circ)\\
-&=180^\circ-115^\circ\\
-&=65^\circ
-\end{aligned}
-$$
-Dans un triangle rectangle, les deux angles aigus ont donc une somme de $90^\circ$.
-:::
+::: definition Triangle rectangle
+Un triangle **rectangle** est un triangle qui a **un angle droit**.
 
-## IV. Cercle circonscrit
+Si l'angle droit est en $R$, le triangle est rectangle en $R$. Le côté opposé à l'angle droit s'appelle l'**hypoténuse**.
 
-::: propriete
-Les trois médiatrices des côtés d’un triangle se rencontrent en un même point $O$. Ce point est le centre du cercle passant par les trois sommets : le cercle **circonscrit**.
+Un triangle à la fois rectangle et isocèle est un triangle **rectangle isocèle**.
 :::
 
 [IMAGE_2]
 
-::: demonstration Pourquoi deux médiatrices suffisent
-Si $O$ est sur la médiatrice de $[AB]$, alors $OA=OB$. S’il est aussi sur celle de $[AC]$, alors $OA=OC$. Ainsi $OA=OB=OC$ : le cercle de centre $O$ et de rayon $OA$ passe par $A$, $B$, $C$. Comme $OB=OC$, $O$ est aussi sur la troisième médiatrice.
+::: attention Le dessin ne prouve rien
+On ne décide pas de la nature d'un triangle « à l'œil » : seuls les données de l'énoncé et le codage comptent. Un triangle qui semble isocèle sur le dessin ne l'est peut-être pas.
 :::
 
-::: methode
-Construire deux médiatrices à l’équerre et à la règle, ou au compas. Nommer leur intersection $O$. Tracer le cercle de centre $O$ passant par un sommet, puis vérifier les deux autres. Le centre peut être à l’extérieur du triangle.
+::: remarque
+Un triangle équilatéral est aussi isocèle (et même isocèle en chacun de ses trois sommets).
+:::
+
+## II. Construire un triangle
+
+### 1. Avec les trois longueurs
+
+::: methode Construire le triangle $PQR$ tel que $PQ = 6$ cm, $PR = 3{,}5$ cm et $QR = 4{,}5$ cm
+1. Faire une figure à main levée codée.
+2. Tracer le segment $[PQ]$ de longueur $6$ cm.
+3. Le point $R$ est à $3{,}5$ cm de $P$ : il est sur le cercle de centre $P$ et de rayon $3{,}5$ cm. Tracer un **arc** de ce cercle.
+4. Le point $R$ est à $4{,}5$ cm de $Q$ : il est sur le cercle de centre $Q$ et de rayon $4{,}5$ cm. Tracer un second arc.
+5. Le point $R$ est le point d'intersection des deux arcs. Tracer $[PR]$ et $[QR]$ en **laissant les arcs visibles** : ce sont les traits de construction.
+:::
+
+[IMAGE_3]
+
+::: remarque
+Les deux arcs se coupent en deux points, de part et d'autre de la droite $(PQ)$. Les deux triangles obtenus ont les mêmes longueurs : ils sont superposables. On choisit l'un des deux.
+:::
+
+### 2. Trois longueurs ne donnent pas toujours un triangle
+
+En essayant la construction au compas, on constate que les arcs ne se coupent pas toujours.
+
+::: propriete Peut-on construire le triangle ?
+On compare la **plus grande** des trois longueurs à la **somme des deux autres** :
+
+- si elle est **plus petite**, les arcs se coupent : le triangle existe ;
+- si elle est **égale**, les arcs se touchent en un point du plus grand côté : les trois sommets sont alignés, on obtient un triangle « aplati » ;
+- si elle est **plus grande**, les arcs ne se coupent pas : aucun triangle n'est possible.
+:::
+
+[IMAGE_4]
+
+::: exemple Avec un côté de $7$ cm
+- $7$ cm, $4$ cm et $5$ cm : $4 + 5 = 9$ et $7 < 9$, le triangle existe.
+- $7$ cm, $3$ cm et $4$ cm : $3 + 4 = 7$, le triangle est aplati.
+- $7$ cm, $2{,}5$ cm et $3$ cm : $2{,}5 + 3 = 5{,}5$ et $7 > 5{,}5$, aucun triangle.
+:::
+
+### 3. Avec deux longueurs et l'angle compris
+
+::: methode Construire le triangle $UVW$ tel que $UV = 5$ cm, $UW = 3{,}5$ cm et $\widehat{VUW} = 45^\circ$
+1. Tracer le segment $[UV]$ de longueur $5$ cm.
+2. Avec le rapporteur, construire en $U$ un angle de $45^\circ$ dont un côté est $[UV)$ : on obtient une demi-droite issue de $U$.
+3. Sur cette demi-droite, placer le point $W$ à $3{,}5$ cm de $U$ (règle graduée ou compas).
+4. Tracer le côté $[VW]$.
+:::
+
+[IMAGE_5]
+
+### 4. Avec une longueur et les deux angles adjacents
+
+::: methode Construire le triangle $JKL$ tel que $KL = 5{,}5$ cm, $\widehat{JKL} = 50^\circ$ et $\widehat{JLK} = 35^\circ$
+1. Tracer le segment $[KL]$ de longueur $5{,}5$ cm.
+2. En $K$, construire un angle de $50^\circ$ dont un côté est $[KL)$.
+3. En $L$, **du même côté** de $[KL]$, construire un angle de $35^\circ$ dont un côté est $[LK)$.
+4. Le point $J$ est le point d'intersection des deux demi-droites.
+:::
+
+[IMAGE_6]
+
+::: attention
+Les deux angles se construisent du même côté du segment. Si leur somme atteint ou dépasse $180^\circ$, les deux demi-droites ne se coupent pas : aucun triangle n'est possible.
+:::
+
+## III. Les angles d'un triangle
+
+### 1. La somme des angles
+
+::: propriete Somme des angles d'un triangle
+Dans un triangle, la somme des mesures des trois angles est égale à $180^\circ$.
+
+$$\widehat{A} + \widehat{B} + \widehat{C} = 180^\circ$$
+:::
+
+[IMAGE_7]
+
+::: remarque D'où vient ce résultat ?
+On découpe les trois coins d'un triangle en papier et on les accole par leurs sommets : ils forment toujours un **angle plat**, c'est-à-dire un angle de $180^\circ$. On admet ce résultat pour tous les triangles.
+:::
+
+::: exemple Calculer le troisième angle
+Dans un triangle, deux angles mesurent $52^\circ$ et $71^\circ$.
+
+$$
+\begin{aligned}
+\text{troisième angle} &= 180^\circ - (52^\circ + 71^\circ)\\
+&= 180^\circ - 123^\circ\\
+&= 57^\circ
+\end{aligned}
+$$
+:::
+
+::: propriete Conséquence pour le triangle rectangle
+Dans un triangle rectangle, l'angle droit mesure $90^\circ$ : les deux autres angles sont aigus et leur somme est égale à $90^\circ$.
+
+Par exemple, si un angle aigu mesure $28^\circ$, l'autre mesure $90^\circ - 28^\circ = 62^\circ$.
+:::
+
+::: attention
+Un triangle ne peut pas avoir deux angles droits, ni deux angles obtus : leur somme atteindrait déjà $180^\circ$ ou plus.
+:::
+
+### 2. Les angles des triangles particuliers
+
+::: propriete Triangle isocèle
+- Si un triangle est isocèle, alors ses deux angles à la base ont la même mesure.
+- Réciproquement, si un triangle a deux angles de même mesure, alors il est isocèle.
+:::
+
+::: propriete Triangle équilatéral
+- Si un triangle est équilatéral, alors ses trois angles mesurent $60^\circ$.
+- Réciproquement, si un triangle a trois angles de même mesure, alors il est équilatéral.
+:::
+
+::: demonstration Pourquoi $60^\circ$ ?
+Soit $ABC$ un triangle équilatéral.
+
+- Il est isocèle en $A$ ($AB = AC$), donc $\widehat{B} = \widehat{C}$.
+- Il est isocèle en $B$ ($BA = BC$), donc $\widehat{A} = \widehat{C}$.
+
+Ses trois angles ont donc la même mesure. Comme leur somme vaut $180^\circ$, chacun mesure $180^\circ \div 3 = 60^\circ$.
+:::
+
+::: methode Angles d'un triangle isocèle à partir d'un seul angle
+- **On connaît l'angle au sommet principal** : on le retire de $180^\circ$, puis on partage le reste en deux.
+- **On connaît un angle à la base** : l'autre angle à la base a la même mesure ; on retire les deux de $180^\circ$.
+:::
+
+::: exemple Deux cas
+- Triangle isocèle dont l'angle au sommet principal mesure $36^\circ$ : $180^\circ - 36^\circ = 144^\circ$ et $144^\circ \div 2 = 72^\circ$. Les angles à la base mesurent $72^\circ$ chacun.
+- Triangle isocèle dont un angle à la base mesure $40^\circ$ : l'autre angle à la base mesure aussi $40^\circ$, et l'angle au sommet principal mesure $180^\circ - 2 \times 40^\circ = 100^\circ$.
+:::
+
+## IV. Médiatrices et cercle circonscrit
+
+### 1. Rappel : la médiatrice d'un segment
+
+::: rappel Médiatrice
+- La **médiatrice** d'un segment est la droite perpendiculaire à ce segment qui passe par son milieu.
+- Un point est sur la médiatrice de $[AB]$ si et seulement s'il est **à la même distance** de $A$ et de $B$.
+:::
+
+::: methode Construire la médiatrice de $[AB]$ au compas
+Avec un même écartement, plus grand que la moitié de $AB$, tracer deux arcs de centre $A$ et de centre $B$ qui se coupent de part et d'autre de $[AB]$. Les deux points d'intersection sont à la même distance de $A$ et de $B$ : ils sont sur la médiatrice. On trace la droite qui les relie.
+:::
+
+[IMAGE_8]
+
+### 2. Les trois médiatrices d'un triangle
+
+::: propriete Médiatrices concourantes
+Les trois médiatrices des côtés d'un triangle se coupent **en un même point**. On dit qu'elles sont **concourantes**.
+:::
+
+::: demonstration Pourquoi elles se coupent en un même point
+Soit $O$ le point d'intersection des médiatrices de $[AB]$ et de $[BC]$.
+
+- $O$ est sur la médiatrice de $[AB]$, donc $OA = OB$.
+- $O$ est sur la médiatrice de $[BC]$, donc $OB = OC$.
+
+On en déduit $OA = OC$ : le point $O$ est à la même distance de $A$ et de $C$, il est donc aussi sur la médiatrice de $[AC]$. Les trois médiatrices passent par $O$.
+:::
+
+### 3. Le cercle circonscrit
+
+::: definition Cercle circonscrit
+Le **cercle circonscrit** à un triangle est le cercle qui **passe par ses trois sommets**.
+
+Son centre est le point de concours $O$ des trois médiatrices ; son rayon est $OA = OB = OC$.
+:::
+
+::: methode Construire le cercle circonscrit au triangle $ABC$
+1. Construire au compas la médiatrice de deux côtés, par exemple $[AB]$ et $[BC]$.
+2. Placer leur point d'intersection $O$.
+3. Tracer le cercle de centre $O$ qui passe par $A$.
+4. Contrôler : le cercle passe aussi par $B$ et par $C$, et la troisième médiatrice passe par $O$.
+:::
+
+[IMAGE_9]
+
+::: remarque Où se trouve le centre ?
+Le centre du cercle circonscrit est à l'intérieur du triangle quand ses trois angles sont aigus, au milieu de l'hypoténuse quand le triangle est rectangle, et à l'extérieur quand le triangle a un angle obtus.
+:::
+
+[IMAGE_10]
+
+::: attention Erreurs fréquentes
+- Le cercle circonscrit passe par les **sommets** du triangle, pas par les milieux des côtés.
+- Deux médiatrices suffisent pour trouver le centre ; la troisième sert de contrôle.
 :::
 
 ::: retenir
-Les côtés et les angles donnés guident la construction ; les propriétés permettent de la justifier. Le cercle circonscrit **passe par** les sommets.
+- Triangle isocèle : deux côtés égaux et deux angles à la base égaux. Triangle équilatéral : trois côtés égaux et trois angles de $60^\circ$. Triangle rectangle : un angle droit, face à l'hypoténuse.
+- Trois longueurs : la plus grande doit être plus petite que la somme des deux autres.
+- On construit un triangle avec trois longueurs (compas), deux longueurs et l'angle compris, ou une longueur et deux angles adjacents (rapporteur).
+- La somme des angles d'un triangle est égale à $180^\circ$.
+- Les trois médiatrices d'un triangle sont concourantes en $O$, centre du cercle circonscrit, qui passe par les trois sommets.
 :::

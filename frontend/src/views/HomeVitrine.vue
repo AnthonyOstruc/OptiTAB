@@ -1,18 +1,18 @@
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   ArrowRightIcon,
   CheckIcon,
-  SparklesIcon,
-  AcademicCapIcon,
-  UserGroupIcon,
   BookOpenIcon,
   DocumentTextIcon,
   PencilSquareIcon,
   ChartBarIcon,
   ChevronDownIcon,
-  EnvelopeIcon
+  EnvelopeIcon,
+  VariableIcon,
+  BeakerIcon,
+  CommandLineIcon
 } from '@heroicons/vue/24/outline'
 import VitrineLayout from '@/components/vitrine/VitrineLayout.vue'
 import HeroMockup from '@/components/vitrine/HeroMockup.vue'
@@ -22,35 +22,36 @@ import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
 import {
   vitrineHero,
   vitrineStats,
-  vitrineParcours,
-  vitrineClasses,
+  vitrineMatieres,
+  vitrineSectionMatieres,
+  chiffresMatiere,
   vitrineMethode,
-  vitrineProf,
   vitrineFaq,
   vitrineContact,
   GOOGLE_REVIEWS_URL
 } from '@/config/vitrineContent'
-import { ressourcesDeLaClasse } from '@/config/ressources'
 
 const { openModal } = useModalManager()
 
-const parcoursIcons = { gratuit: SparklesIcon, plateforme: AcademicCapIcon, prof: UserGroupIcon }
 const methodeIcons = { cours: BookOpenIcon, fiche: DocumentTextIcon, exercices: PencilSquareIcon, progression: ChartBarIcon }
+// Icône de chaque matière (champ `icone` de vitrineMatieres) ; « info » est prête pour l'informatique.
+const matiereIcons = { maths: VariableIcon, physique: BeakerIcon, info: CommandLineIcon }
+
+// Les matières viennent de config/vitrineContent.js : une entrée de plus = une carte de plus.
+const matieres = vitrineMatieres.map((matiere) => ({
+  ...matiere,
+  chiffres: chiffresMatiere(matiere),
+  icon: matiereIcons[matiere.icone] || BookOpenIcon
+}))
 
 const whatsappUrl = `https://wa.me/${vitrineContact.whatsapp}?text=${encodeURIComponent(vitrineContact.messageWhatsapp)}`
 
 const openRegister = () => openModal(MODAL_IDS.REGISTER)
+const openLogin = () => openModal(MODAL_IDS.LOGIN)
 
 const scrollToId = (id) => {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-
-const classeLink = (niveau) => ressourcesDeLaClasse(niveau)
-
-const CYCLE_CLES = { Primaire: 'primaire', Collège: 'college', Lycée: 'lycee' }
-const classes = vitrineClasses.flatMap((cycle) =>
-  cycle.classes.map((classe) => ({ ...classe, cycle: cycle.cycle, cycleCle: CYCLE_CLES[cycle.cycle] }))
-)
 
 // Apparition douce des blocs au défilement. La classe n'est posée qu'une fois
 // le JavaScript chargé : sans lui, tout reste visible.
@@ -81,9 +82,15 @@ const vReveal = {
 // Arrivée par un lien « /#tarifs » depuis une autre page : la page est chargée à la
 // demande, donc on descend nous-mêmes à la section une fois l'affichage posé.
 const route = useRoute()
+const router = useRouter()
 onMounted(() => {
   const id = route.hash ? route.hash.slice(1) : ''
   if (!id) return
+  // Ancien lien « /#cours-particuliers » : la section est devenue une page à part.
+  if (id === 'cours-particuliers') {
+    router.replace('/cours-particuliers')
+    return
+  }
   setTimeout(() => scrollToId(id), 350)
 })
 
@@ -119,6 +126,25 @@ onBeforeUnmount(() => {
           </h1>
           <p class="hero__lead">{{ vitrineHero.sousTitre }}</p>
 
+          <!-- Les matières en un coup d'œil ; chaque pastille descend à sa carte. -->
+          <ul class="hero__subjects" aria-label="Matières proposées">
+            <li v-for="matiere in matieres" :key="matiere.cle">
+              <a
+                :href="`#${matiere.cle}`"
+                :class="['hero__subject', `hero__subject--${matiere.ton}`]"
+                data-cta-name="subject"
+                :data-cta-location="`hero_${matiere.cle}`"
+                @click.prevent="scrollToId(matiere.cle)"
+              >
+                <span class="hero__subject-icon"><component :is="matiere.icon" aria-hidden="true" /></span>
+                <span class="hero__subject-text">
+                  <strong>{{ matiere.nom }}</strong>
+                  <span>{{ matiere.etendue }}</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+
           <div class="hero__ctas">
             <button
               type="button"
@@ -130,14 +156,15 @@ onBeforeUnmount(() => {
               {{ vitrineHero.ctaPrincipal }}
               <ArrowRightIcon aria-hidden="true" />
             </button>
-            <router-link
-              to="/ressources-gratuites"
+            <a
+              href="#tarifs"
               class="vt-btn vt-btn--ghost"
-              data-cta-name="free_resources"
+              data-cta-name="pricing"
               data-cta-location="hero"
+              @click.prevent="scrollToId('tarifs')"
             >
               {{ vitrineHero.ctaSecondaire }}
-            </router-link>
+            </a>
           </div>
 
           <ul class="hero__reassure">
@@ -178,100 +205,89 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 3. Par où commencer -->
-    <section class="vt-section" id="commencer">
+    <!-- 3. Les matières : un seul abonnement pour toutes, un seul appel à créer son compte -->
+    <section class="vt-section vt-section--soft" id="matieres">
       <div class="vt-container">
         <header v-reveal class="vt-heading">
-          <p class="vt-kicker">Par où commencer&nbsp;?</p>
-          <h2 class="vt-title">Trois façons d’avancer avec OptiTAB</h2>
-          <p class="vt-lead">Choisis la porte d’entrée qui te ressemble. Tu peux toujours passer de l’une à l’autre.</p>
+          <p class="vt-kicker">{{ vitrineSectionMatieres.kicker }}</p>
+          <h2 class="vt-title">{{ vitrineSectionMatieres.titre }}</h2>
+          <p class="vt-lead">{{ vitrineSectionMatieres.texte }}</p>
         </header>
 
-        <div class="paths">
+        <div class="subjects">
           <article
-            v-for="(parcours, index) in vitrineParcours"
-            :key="parcours.cle"
+            v-for="(matiere, index) in matieres"
+            :id="matiere.cle"
+            :key="matiere.cle"
             v-reveal="index * 90"
-            :class="['path', `path--${parcours.ton}`, { 'path--featured': parcours.miseEnAvant }]"
+            :class="['subject', `subject--${matiere.ton}`]"
           >
-            <span v-if="parcours.miseEnAvant" class="path__flag">Recommandé</span>
-            <div class="path__head">
-              <span class="path__icon"><component :is="parcoursIcons[parcours.cle]" aria-hidden="true" /></span>
-              <p class="path__tag">{{ parcours.etiquette }}</p>
+            <div class="subject__head">
+              <span class="subject__icon"><component :is="matiere.icon" aria-hidden="true" /></span>
+              <div>
+                <h3 class="subject__title">{{ matiere.nom }}</h3>
+                <p class="subject__range">{{ matiere.chiffres.niveaux }}</p>
+              </div>
             </div>
-            <h3 class="path__title">{{ parcours.titre }}</h3>
-            <p class="path__text">{{ parcours.texte }}</p>
-            <ul class="path__points">
-              <li v-for="point in parcours.points" :key="point">
-                <CheckIcon aria-hidden="true" />
-                {{ point }}
-              </li>
-            </ul>
-            <button
-              v-if="parcours.ancre"
-              type="button"
-              :class="['vt-btn', 'vt-btn--block', parcours.miseEnAvant ? 'vt-btn--primary' : 'vt-btn--ghost']"
-              data-cta-name="pricing"
-              data-cta-location="paths"
-              @click="scrollToId(parcours.ancre)"
-            >
-              {{ parcours.cta }}
-            </button>
-            <router-link
-              v-else
-              :to="parcours.lien"
-              :class="['vt-btn', 'vt-btn--block', parcours.miseEnAvant ? 'vt-btn--primary' : 'vt-btn--ghost']"
-              :data-cta-name="parcours.cle === 'prof' ? 'tutoring' : 'free_resources'"
-              data-cta-location="paths"
-            >
-              {{ parcours.cta }}
-            </router-link>
+
+            <p class="subject__figures">
+              <span><strong>{{ matiere.chiffres.chapitres }}</strong> chapitres</span>
+              <span><strong>{{ matiere.chiffres.exercices }}</strong> exercices corrigés</span>
+            </p>
+
+            <p class="subject__program"><strong>Au programme&nbsp;:</strong> {{ matiere.programme }}</p>
+
+            <dl class="subject__cycles">
+              <div v-for="cycle in matiere.cycles" :key="cycle.cycle" class="subject__cycle">
+                <dt>{{ cycle.cycle }}</dt>
+                <dd>
+                  <ul class="subject__classes">
+                    <li v-for="classe in cycle.classes" :key="classe.libelle" class="subject__class">
+                      {{ classe.libelle }}
+                      <small v-if="classe.note">{{ classe.note }}</small>
+                    </li>
+                  </ul>
+                </dd>
+              </div>
+            </dl>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- 4. Choisis ta classe -->
-    <section class="vt-section vt-section--soft" id="classes">
-      <div class="vt-container">
-        <header v-reveal class="vt-heading">
-          <p class="vt-kicker">Tout le programme de maths</p>
-          <h2 class="vt-title">Choisis ta classe</h2>
-          <p class="vt-lead">Chaque chapitre du programme a son cours, sa fiche de synthèse et ses exercices corrigés. Clique sur ta classe pour voir les cours gratuits.</p>
-        </header>
-
-        <div v-reveal class="levels">
-          <router-link
-            v-for="classe in classes"
-            :key="classe.niveau"
-            :to="classeLink(classe.niveau)"
-            :class="['level', `level--${classe.cycleCle}`]"
-            data-cta-name="level"
-            :data-cta-location="`levels_${classe.libelle}`"
-          >
-            <span class="level__cycle">{{ classe.cycle }}</span>
-            <span class="level__name">{{ classe.libelle }}</span>
-            <span class="level__count">
-              {{ classe.chapitres }} chapitres
-              <span v-if="classe.note" class="level__note">{{ classe.note }}</span>
-            </span>
-            <ArrowRightIcon class="level__arrow" aria-hidden="true" />
-          </router-link>
+        <div v-reveal class="subjects__cta">
+          <div class="subjects__buttons">
+            <button
+              type="button"
+              class="vt-btn vt-btn--primary"
+              data-cta-name="signup"
+              data-cta-location="subjects"
+              @click="openRegister"
+            >
+              {{ vitrineSectionMatieres.cta }}
+              <ArrowRightIcon aria-hidden="true" />
+            </button>
+            <a
+              href="#tarifs"
+              class="vt-btn vt-btn--ghost"
+              data-cta-name="pricing"
+              data-cta-location="subjects"
+              @click.prevent="scrollToId('tarifs')"
+            >
+              {{ vitrineSectionMatieres.ctaSecondaire }}
+            </a>
+          </div>
+          <p class="subjects__reassure">
+            <CheckIcon aria-hidden="true" />
+            {{ vitrineSectionMatieres.rassurance }}
+          </p>
         </div>
-
-        <nav class="levels__links" aria-label="Ressources gratuites">
-          <router-link to="/ressources-gratuites/cours">Cours de maths gratuits</router-link>
-          <router-link to="/ressources-gratuites/exercices">Exercices corrigés gratuits</router-link>
-          <router-link to="/ressources-gratuites/syntheses">Fiches de synthèse</router-link>
-        </nav>
       </div>
     </section>
 
-    <!-- 5. La méthode -->
+    <!-- 4. La méthode -->
     <section class="vt-section" id="methode">
       <div class="vt-container">
         <header v-reveal class="vt-heading">
-          <p class="vt-kicker">La méthode OptiTAB</p>
+          <p class="vt-kicker">La méthode <span class="marque">OptiTAB</span></p>
           <h2 class="vt-title">Chaque chapitre suit le même chemin</h2>
           <p class="vt-lead">Plus besoin de te demander quoi réviser&nbsp;: on te guide du cours jusqu’aux exercices type contrôle.</p>
         </header>
@@ -297,7 +313,7 @@ onBeforeUnmount(() => {
             </div>
             <div>
               <ul class="devices__list">
-                <li><CheckIcon aria-hidden="true" />Formules et figures nettes, même sur petit écran</li>
+                <li><CheckIcon aria-hidden="true" />Formules, figures et schémas nets, même sur petit écran</li>
                 <li><CheckIcon aria-hidden="true" />Tableau de bord, XP et classement pour rester motivé</li>
                 <li><CheckIcon aria-hidden="true" />Outils de calcul et grapheur intégrés</li>
               </ul>
@@ -308,7 +324,7 @@ onBeforeUnmount(() => {
                 data-cta-location="devices"
                 @click="openRegister"
               >
-                Tester un chapitre gratuitement
+                Essayer gratuitement
                 <ArrowRightIcon aria-hidden="true" />
               </button>
             </div>
@@ -321,74 +337,29 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 6. Formules -->
+    <!-- 5. Formules -->
     <section class="vt-section vt-section--soft" id="tarifs">
       <div class="vt-container">
         <header v-reveal class="vt-heading">
           <p class="vt-kicker">Formules</p>
           <h2 class="vt-title">Commence gratuitement, <span class="vt-nowrap">abonne-toi</span> quand tu es prêt</h2>
-          <p class="vt-lead">Aucun engagement&nbsp;: tu choisis la durée qui correspond à tes révisions et tu arrêtes quand tu veux.</p>
+          <p class="vt-lead">Un abonnement ouvre toute ta classe, dans toutes les matières. Aucun engagement&nbsp;: tu choisis la durée et tu arrêtes quand tu veux.</p>
         </header>
 
         <VitrinePricing v-reveal />
+
+        <!-- Les cours particuliers ont leur propre page : un simple lien, sans concurrencer l'inscription. -->
+        <p class="tutoring-hint">
+          Besoin d’un prof en direct&nbsp;?
+          <router-link to="/cours-particuliers" data-cta-name="tutoring" data-cta-location="pricing_hint">
+            Découvre nos cours particuliers
+            <ArrowRightIcon aria-hidden="true" />
+          </router-link>
+        </p>
       </div>
     </section>
 
-    <!-- 7. Le professeur / cours particuliers -->
-    <section class="vt-section prof" id="cours-particuliers">
-      <div class="vt-container prof__inner">
-        <div v-reveal class="prof__portrait">
-          <img
-            :src="vitrineProf.photo"
-            :alt="vitrineProf.photoAlt"
-            class="prof__photo"
-            width="479"
-            height="521"
-            loading="lazy"
-            decoding="async"
-          />
-          <p class="prof__name">
-            <strong>Anthony</strong>
-            <span>Fondateur · Ingénieur ISAE-SUPAERO</span>
-          </p>
-        </div>
-
-        <div v-reveal="100" class="prof__copy">
-          <p class="vt-kicker prof__kicker">{{ vitrineProf.etiquette }}</p>
-          <h2 class="vt-title prof__title">{{ vitrineProf.titre }}</h2>
-          <p class="prof__text">{{ vitrineProf.texte }}</p>
-          <ul class="prof__list">
-            <li v-for="point in vitrineProf.points" :key="point">
-              <CheckIcon aria-hidden="true" />
-              {{ point }}
-            </li>
-          </ul>
-          <div class="prof__ctas">
-            <router-link
-              to="/cours-particuliers"
-              class="vt-btn vt-btn--green"
-              data-cta-name="tutoring"
-              data-cta-location="prof"
-            >
-              {{ vitrineProf.cta }}
-              <ArrowRightIcon aria-hidden="true" />
-            </router-link>
-            <a
-              :href="whatsappUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="vt-btn vt-btn--light"
-              data-cta-name="whatsapp"
-              data-cta-location="prof"
-            >
-              {{ vitrineProf.ctaSecondaire }}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Questions fréquentes -->
+    <!-- 6. Questions fréquentes -->
     <section class="vt-section" id="faq">
       <div class="vt-container faq">
         <header v-reveal class="faq__intro">
@@ -414,19 +385,30 @@ onBeforeUnmount(() => {
               {{ item.question }}
               <ChevronDownIcon class="faq__chevron" aria-hidden="true" />
             </summary>
-            <p class="faq__answer">{{ item.answer }}</p>
+            <p class="faq__answer">
+              {{ item.answer }}
+              <router-link
+                v-if="item.lien"
+                :to="item.lien.href"
+                class="faq__link"
+                data-cta-name="tutoring"
+                data-cta-location="faq"
+              >
+                {{ item.lien.texte }}
+              </router-link>
+            </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 9. Dernier appel -->
+    <!-- 7. Dernier appel -->
     <section class="final">
       <div class="vt-container">
         <div v-reveal class="final__card">
           <div class="final__grid-bg" aria-hidden="true"></div>
-          <h2 class="final__title">Prêt à reprendre les maths en main&nbsp;?</h2>
-          <p class="final__text">Crée ton compte gratuit et débloque un chapitre complet pour tester la méthode. Sans carte bancaire.</p>
+          <h2 class="final__title">Prêt à t’y mettre&nbsp;?</h2>
+          <p class="final__text">Crée ton compte gratuit et ouvre un aperçu de chaque chapitre, dans toutes les matières. Sans carte bancaire.</p>
           <div class="final__ctas">
             <button
               type="button"
@@ -438,15 +420,13 @@ onBeforeUnmount(() => {
               Créer mon compte gratuit
               <ArrowRightIcon aria-hidden="true" />
             </button>
-            <router-link
-              to="/ressources-gratuites"
-              class="vt-btn vt-btn--light"
-              data-cta-name="free_resources"
-              data-cta-location="final"
-            >
-              Voir les ressources gratuites
-            </router-link>
           </div>
+          <!-- Fin de page : pas de retour en arrière. Un seul choix, et la connexion
+               pour ceux qui ont déjà un compte (fenêtre ouverte sur place). -->
+          <p class="final__login">
+            Déjà un compte&nbsp;?
+            <button type="button" data-cta-name="login" data-cta-location="final" @click="openLogin">Se connecter</button>
+          </p>
         </div>
       </div>
     </section>
@@ -553,6 +533,82 @@ onBeforeUnmount(() => {
   margin: 28px 0 0;
   font-size: 19px;
   line-height: 1.65;
+  color: var(--vt-muted);
+}
+
+/* Pastilles des matières sous l'accroche. */
+.hero__subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero__subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border: 1px solid var(--vt-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--vt-ink);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(16, 32, 79, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero__subject:hover {
+  border-color: var(--vt-line-strong);
+  box-shadow: var(--vt-shadow);
+}
+
+.hero__subject-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.hero__subject-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hero__subject--navy .hero__subject-icon {
+  background: var(--vt-navy-50);
+  color: var(--vt-navy);
+}
+
+.hero__subject--green .hero__subject-icon {
+  background: var(--vt-green-50);
+  color: var(--vt-green-700);
+}
+
+.hero__subject--orange .hero__subject-icon {
+  background: var(--vt-orange-50);
+  color: var(--vt-orange-700);
+}
+
+.hero__subject-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hero__subject-text strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hero__subject-text span {
+  font-size: 13px;
+  font-weight: 500;
   color: var(--vt-muted);
 }
 
@@ -664,260 +720,209 @@ onBeforeUnmount(() => {
   color: var(--vt-muted);
 }
 
-/* ---------- 3. Parcours ---------- */
+/* ---------- 3. Matières ---------- */
 
-.paths {
+/* Une carte par matière : 2 côte à côte aujourd'hui, 3 par ligne si une matière s'ajoute. */
+.subjects {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px;
   align-items: stretch;
 }
 
-.path {
+.subject {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 32px 28px 28px;
+  padding: 30px 28px 28px;
   border: 1px solid var(--vt-line);
+  border-top: 4px solid var(--subject-accent);
   border-radius: var(--vt-radius);
   background: #fff;
   box-shadow: var(--vt-shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  scroll-margin-top: 96px;
 }
 
-.path:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--vt-shadow-lg);
+.subject--navy {
+  --subject-accent: var(--vt-navy);
+  --subject-soft: var(--vt-navy-50);
+  --subject-ink: var(--vt-navy);
 }
 
-.path--featured {
-  border: 2px solid var(--vt-navy);
+.subject--green {
+  --subject-accent: var(--vt-green);
+  --subject-soft: var(--vt-green-50);
+  --subject-ink: var(--vt-green-700);
 }
 
-.path__flag {
-  position: absolute;
-  top: -13px;
-  left: 28px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--vt-navy);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+.subject--orange {
+  --subject-accent: var(--vt-orange);
+  --subject-soft: var(--vt-orange-50);
+  --subject-ink: var(--vt-orange-700);
 }
 
-.path__head {
+.subject__head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 16px;
+  gap: 16px;
 }
 
-.path__icon {
+.subject__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   border-radius: 14px;
+  background: var(--subject-soft);
+  color: var(--subject-ink);
 }
 
-.path__icon svg {
-  width: 24px;
-  height: 24px;
+.subject__icon svg {
+  width: 26px;
+  height: 26px;
 }
 
-.path--green .path__icon {
-  background: var(--vt-green-50);
-  color: var(--vt-green-700);
+.subject__title {
+  font-size: 25px;
 }
 
-.path--navy .path__icon {
-  background: var(--vt-navy-50);
-  color: var(--vt-navy);
+.subject__range {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vt-muted);
 }
 
-.path--orange .path__icon {
-  background: var(--vt-orange-50);
-  color: var(--vt-orange-700);
+.subject__figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 20px 0 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--vt-line);
+  border-bottom: 1px solid var(--vt-line);
+  font-size: 15px;
+  color: var(--vt-muted);
 }
 
-.path__tag {
-  margin: 0;
-  font-size: 13px;
+.subject__figures strong {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--subject-ink);
+}
+
+.subject__program {
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vt-muted);
+}
+
+.subject__program strong {
+  color: var(--vt-ink-soft);
+}
+
+.subject__cycles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.subject__cycle {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.subject__cycle dt {
+  padding-top: 7px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--vt-muted);
 }
 
-.path__title {
-  font-size: 23px;
+.subject__cycle dd {
+  margin: 0;
 }
 
-.path__text {
-  margin: 12px 0 0;
-  font-size: 16px;
-  color: var(--vt-muted);
+.subject__classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.path__points {
+/* Classes : simples étiquettes aux couleurs de la matière (rien à cliquer). */
+.subject__class {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--subject-soft);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--subject-ink);
+}
+
+.subject__class small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+/* Un seul appel sous les cartes : créer son compte. */
+.subjects__cta {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 20px 0 28px;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--vt-line);
-  list-style: none;
+  align-items: center;
+  gap: 16px;
+  margin-top: 48px;
+  text-align: center;
+}
+
+.subjects__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.subjects__buttons .vt-btn {
+  padding: 0 26px;
+}
+
+.subjects__reassure {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
   font-size: 15px;
   font-weight: 600;
   color: var(--vt-ink-soft);
 }
 
-.path__points li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.path__points svg {
+.subjects__reassure svg {
   width: 18px;
   height: 18px;
-  margin-top: 3px;
+  margin-top: 2px;
   flex-shrink: 0;
   stroke-width: 2.6;
   color: var(--vt-green-700);
 }
 
-.path .vt-btn {
-  margin-top: auto;
-}
-
-/* ---------- 4. Classes ---------- */
-
-.levels {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.level {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 18px 16px;
-  border: 1px solid var(--vt-line);
-  border-radius: 14px;
-  background: #fff;
-  color: var(--vt-ink);
-  text-decoration: none;
-  box-shadow: 0 1px 2px rgba(16, 32, 79, 0.04);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.level:hover {
-  border-color: var(--vt-navy);
-  box-shadow: var(--vt-shadow);
-  transform: translateY(-2px);
-}
-
-.level__cycle {
-  align-self: flex-start;
-  margin-bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.level--primaire .level__cycle {
-  background: var(--vt-orange-50);
-  color: var(--vt-orange-700);
-}
-
-.level--college .level__cycle {
-  background: var(--vt-green-50);
-  color: var(--vt-green-700);
-}
-
-.level--lycee .level__cycle {
-  background: var(--vt-navy-50);
-  color: var(--vt-navy);
-}
-
-.level__name {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--vt-ink);
-}
-
-.level__count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--vt-muted);
-}
-
-.level__note {
-  padding: 1px 7px;
-  border: 1px solid var(--vt-line-strong);
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--vt-ink-soft);
-}
-
-.level__arrow {
-  position: absolute;
-  top: 18px;
-  right: 16px;
-  width: 16px;
-  height: 16px;
-  color: var(--vt-navy);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.level:hover .level__arrow {
-  opacity: 1;
-  transform: none;
-}
-
-.levels__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 12px;
-  margin-top: 36px;
-}
-
-.levels__links a {
-  padding: 9px 16px;
-  border: 1px solid var(--vt-line-strong);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--vt-navy);
-  text-decoration: none;
-}
-
-.levels__links a:hover {
-  border-color: var(--vt-navy);
-}
-
-/* ---------- 5. Méthode ---------- */
+/* ---------- 4. Méthode ---------- */
 
 .steps {
   position: relative;
@@ -1038,119 +1043,35 @@ onBeforeUnmount(() => {
   color: var(--vt-muted);
 }
 
-/* ---------- 7. Professeur ---------- */
-
-.prof {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(700px 400px at 100% 0%, rgba(95, 172, 96, 0.18), transparent 60%),
-    var(--vt-navy);
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.prof__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: 72px;
-}
-
-.prof__portrait {
-  position: relative;
-  max-width: 420px;
-  margin: 0 auto;
-  padding: 24px 24px 0;
-  border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 30px 60px rgba(5, 14, 40, 0.35);
-  overflow: hidden;
-}
-
-.prof__photo {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.prof__name {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: max-content;
-  max-width: calc(100% - 32px);
-  margin: 0;
-  padding: 10px 18px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: var(--vt-shadow);
-  transform: translateX(-50%);
+/* Lien discret vers les cours particuliers, sous les formules. */
+.tutoring-hint {
+  margin: 40px 0 0;
   text-align: center;
-  line-height: 1.35;
-}
-
-.prof__name strong {
   font-size: 16px;
-  color: var(--vt-ink);
-}
-
-.prof__name span {
-  font-size: 12px;
-  font-weight: 600;
   color: var(--vt-muted);
 }
 
-.prof__kicker {
-  color: var(--vt-green-300);
+.tutoring-hint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  font-weight: 700;
+  color: var(--vt-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.prof .prof__title {
-  color: #fff;
+.tutoring-hint a:hover {
+  text-decoration-thickness: 2px;
 }
 
-.prof__text {
-  margin: 20px 0 0;
-  font-size: 17px;
-  line-height: 1.7;
+.tutoring-hint svg {
+  width: 16px;
+  height: 16px;
 }
 
-.prof__list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 26px 0 36px;
-  padding: 0;
-  list-style: none;
-  font-size: 16px;
-  font-weight: 600;
-  color: #fff;
-}
-
-.prof__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.prof__list svg {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  stroke-width: 2.6;
-  color: var(--vt-green-300);
-}
-
-.prof__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* ---------- 8. FAQ ---------- */
+/* ---------- 6. FAQ ---------- */
 
 .faq {
   display: grid;
@@ -1245,6 +1166,13 @@ onBeforeUnmount(() => {
   color: var(--vt-navy);
 }
 
+.faq__link {
+  font-weight: 700;
+  color: var(--vt-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .faq__answer {
   margin: -6px 0 0;
   padding: 0 40px 24px 4px;
@@ -1253,7 +1181,7 @@ onBeforeUnmount(() => {
   color: var(--vt-muted);
 }
 
-/* ---------- 9. Dernier appel ---------- */
+/* ---------- 7. Dernier appel ---------- */
 
 .final {
   padding: 0 0 104px;
@@ -1298,6 +1226,36 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.8);
 }
 
+.final__login {
+  position: relative;
+  margin: 22px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.final__login button {
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.final__login button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.final__login button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .final__ctas {
   position: relative;
   display: flex;
@@ -1338,29 +1296,6 @@ onBeforeUnmount(() => {
     border-top: 1px solid var(--vt-line);
   }
 
-  .paths {
-    grid-template-columns: 1fr;
-    max-width: 640px;
-    margin: 0 auto;
-    gap: 28px;
-  }
-
-  .levels {
-    gap: 10px;
-  }
-
-  .level {
-    padding: 14px 14px 12px;
-  }
-
-  .level__name {
-    font-size: 19px;
-  }
-
-  .level__arrow {
-    display: none;
-  }
-
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1382,15 +1317,6 @@ onBeforeUnmount(() => {
     margin-top: 40px;
   }
 
-  .prof__inner {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .prof__portrait {
-    max-width: 360px;
-  }
-
   .faq {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1399,17 +1325,60 @@ onBeforeUnmount(() => {
 
 /* ---------- Mobile ---------- */
 
-@media (max-width: 760px) {
-  .levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .level__arrow {
-    display: block;
-  }
-}
-
 @media (max-width: 640px) {
+  .hero__subjects {
+    margin-top: 22px;
+  }
+
+  .hero__subjects li {
+    flex: 1 1 100%;
+  }
+
+  .hero__subject {
+    width: 100%;
+  }
+
+  .subject {
+    padding: 24px 18px 20px;
+  }
+
+  .subject__title {
+    font-size: 22px;
+  }
+
+  .subject__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .subject__cycle {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .subject__cycle dt {
+    padding-top: 0;
+  }
+
+  .subjects__cta {
+    margin-top: 36px;
+  }
+
+  .subjects__buttons {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .subjects__buttons .vt-btn {
+    width: 100%;
+  }
+
+  .subjects__reassure {
+    font-size: 14px;
+    text-align: left;
+  }
+
   .hero {
     padding: 36px 0 56px;
   }
@@ -1469,52 +1438,6 @@ onBeforeUnmount(() => {
     font-size: 13px;
   }
 
-  .path {
-    padding: 26px 20px 20px;
-  }
-
-  .path__icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-  }
-
-  .path__points {
-    margin: 16px 0 22px;
-    padding-top: 16px;
-  }
-
-  .path__title {
-    font-size: 21px;
-  }
-
-  .levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .level {
-    padding: 14px 14px 12px;
-  }
-
-  .level__name {
-    font-size: 20px;
-  }
-
-  .level__arrow {
-    opacity: 1;
-    transform: none;
-  }
-
-  .levels__links {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .levels__links a {
-    text-align: center;
-  }
-
   .steps {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1552,27 +1475,6 @@ onBeforeUnmount(() => {
   .devices__caption {
     margin-top: 16px;
     padding: 0 12px;
-  }
-
-  .prof__portrait {
-    max-width: 300px;
-    padding: 18px 18px 0;
-  }
-
-  .prof__text {
-    font-size: 16px;
-  }
-
-  .prof__list {
-    font-size: 15px;
-  }
-
-  .prof__ctas {
-    flex-direction: column;
-  }
-
-  .prof__ctas .vt-btn {
-    width: 100%;
   }
 
   .faq__question {

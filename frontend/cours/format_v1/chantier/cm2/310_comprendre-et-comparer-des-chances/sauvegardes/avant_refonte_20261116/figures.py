@@ -1,0 +1,119 @@
+# -*- coding: utf-8 -*-
+"""Issues, sacs, roues, arbres et tableaux ; réponses ajoutées en vert."""
+from pathlib import Path
+import json,math
+FIGURES={};BLUE='otNavy';GREEN='otGreenDark'
+def node(x,y,t,c=BLUE):return rf'\node[text={c}] at ({x:.7f},{y:.7f}) {{{t}}};'
+def line(a,b,c=BLUE,opt=''):return rf'\draw[{c},line width=1pt{","+opt if opt else ""}] ({a[0]:.7f},{a[1]:.7f})--({b[0]:.7f},{b[1]:.7f});'
+def rect(x,y,w,h,c=BLUE):return rf'\draw[{c},fill={c}!5,line width=.9pt] ({x:.7f},{y:.7f}) rectangle ({x+w:.7f},{y+h:.7f});'
+def pic(L):return '\\begin{tikzpicture}\n'+'\n'.join(L)+'\n\\end{tikzpicture}'
+def stack(*s):return r'\shortstack{'+r'\\'.join(s)+'}'
+def dice(corr=False):
+ L=[node(1.5,1,'Six faces équiprobables')]
+ for i in range(6):x=(i%3)*1.5;y=-(i//3)*1.3;L += [rect(x-.5,y-.4,1,.8),node(x,y,str(i+1))]
+ if corr:
+  for k,t in enumerate(['Pairs : 2, 4, 6 — 3 sur 6','Multiples de 3 : 3, 6 — 2 sur 6','Diviseurs de 10 : 1, 2, 5 — 3 sur 6']):L.append(node(1.5,-2.5-k*.7,t,GREEN))
+ return pic(L)
+def tokens(values,title,corr=False,footer=()):
+ ncol=4 if len(values)==8 else min(5,len(values));W=(ncol-1)*1.05;rows=math.ceil(len(values)/ncol)
+ L=[node(W/2,1,title)]
+ for i,t in enumerate(values):
+  x=(i%ncol)*1.05;y=-(i//ncol)*1.05;c={'R':'otRed','V':'otGreenDark','B':BLUE,'?':'otMuted'}.get(t,BLUE)
+  L += [rf'\draw[{GREEN if corr else c},fill={c}!7,line width=1pt] ({x:.7f},{y:.7f}) circle (.34);',node(x,y,t,c)]
+ for k,t in enumerate(footer):L.append(node(W/2,-rows*1.05-.05-k*.7,t,GREEN if corr else BLUE))
+ return pic(L)
+def bag(corr=False):return tokens(['R']*2+['V']*3+['B']*5,'Jetons du sac',corr,['R : rouge ; V : vert ; B : bleu']+(['R : 2 sur 10 ; V : 3 sur 10','B : 5 sur 10 ; pas B : 5 sur 10'] if corr else []))
+def wheel_part(angles,labels,cy=0,split=False):
+ L=[];start=90;r=1.25
+ for k,(a,t) in enumerate(zip(angles,labels)):
+  end=start+a;L.append(rf'\path[draw=otNavy,fill=otNavy!{6+5*k},line width=1pt] (0,{cy})--++({start}:{r}) arc ({start}:{end}:{r})--cycle;')
+  if not(split and k==0):
+   m=math.radians((start+end)/2);L.append(node(.74*math.cos(m),cy+.74*math.sin(m),str(t)))
+  start=end
+ if split:
+  L += [line((0,cy),(-r,cy),GREEN,'dashed'),node(-.5,cy+.5,'1',GREEN),node(-.5,cy-.5,'1',GREEN)]
+ return L
+def wheel(corr=False):
+ L=wheel_part([90]*4,[1,2,3,4]);L.insert(0,node(0,2,'Quatre secteurs égaux'))
+ if corr:L += [node(0,-2,'Chaque numéro : 1 sur 4',GREEN),node(0,-2.7,'Pairs 2 ou 4 : 2 sur 4',GREEN)]
+ return pic(L)
+def wheels(corr=False):
+ L=[node(0,2,'Roue A : quatre secteurs égaux')]+wheel_part([90]*4,[1,2,3,4])
+ L += [node(0,-2,'Roue B : une moitié, deux quarts')]+wheel_part([180,90,90],[1,2,3],-4,split=corr)
+ if corr:L += [node(0,-6,'A : chaque numéro, 1 sur 4',GREEN),node(0,-6.7,'B : numéro 1, 2 sur 4',GREEN),node(0,-7.4,'B : numéros 2 et 3, 1 sur 4 chacun',GREEN)]
+ return pic(L)
+def cards(corr=False):
+ L=[node(2.3,1,'Jeu de 52 cartes sans joker')]
+ rows=[('Cœur','rouge'),('Carreau','rouge'),('Pique','noir'),('Trèfle','noir')]
+ for k,(fam,col) in enumerate(rows):
+  y=-k*.85;L += [node(.8,y,fam),node(2.5,y,col,'otRed' if col=='rouge' else BLUE),node(4,y,'13 cartes')]
+ if corr:
+  for k,t in enumerate(['Rois : 4 ; figures : 12','As rouges : 2 ; neuf de trèfle : 1','Piques : 13 ; as : 4']):L.append(node(2.3,-3.9-k*.7,t,GREEN))
+ return pic(L)
+def comparison(corr=False):
+ L=[node(2,1,'Deux sacs, même type de jetons')]
+ for j,(name,total,red) in enumerate([('A',6,3),('B',10,4)]):
+  cy=-j*3.3;L.append(node(-.8,cy-.5,name))
+  for i in range(total):
+   cols=3 if total==6 else 5
+   x=(i%cols)*(1.4 if total==6 else 1.0)+(.6 if total==6 else 0);y=cy-(i//cols)*1.0;t='R' if i<red else 'B';c='otRed' if t=='R' else BLUE
+   L += [rf'\draw[{c},fill={c}!7] ({x},{y}) circle (.3);',node(x,y,t,c)]
+  if corr:L.append(node(2,cy-2.2,('A : 3 sur 6 = 15 sur 30' if name=='A' else 'B : 4 sur 10 = 12 sur 30'),GREEN))
+ L.append(node(2,-6.2,'R : rouge ; B : bleu'))
+ if corr:L.append(node(2,-6.9,stack('A offre davantage','de chances de rouge'),GREEN))
+ return pic(L)
+def memory(corr=False):
+ L=[node(1.8,1,'Trois lancers déjà réalisés')]
+ for k in range(3):L += [rect(k*1.8-.5,-.4,1,.8),node(k*1.8,0,'P'),node(k*1.8,-.95,f'Lancer {k+1}')]
+ L += [node(1.8,-2,'Lancer suivant : indépendant'),rect(1.1,-3.1,1.4,.8),node(1.8,-2.7,'?')]
+ if corr:L += [node(1.8,-4,'P : 1 sur 2 ; F : 1 sur 2',GREEN),node(1.8,-4.7,'Le prochain résultat reste inconnu',GREEN)]
+ return pic(L)
+def tree(corr=False):
+ L=[node(1.2,2.65,'1er lancer'),node(3.2,2.65,'2e lancer'),node(5.0,2.65,'Couple')]
+ L.append(r'\fill[otNavy] (0,0) circle (2pt);')
+ for j,first in enumerate(['P','F']):
+  y=1.2 if j==0 else -1.2;L += [line((0,0),(.9,y)),node(1.2,y,first)]
+  for k,second in enumerate(['P','F']):
+   yy=y+(.6 if k==0 else -.6);L += [line((1.5,y),(2.9,yy)),node(3.2,yy,second if corr else '?',GREEN if corr else BLUE),node(5.0,yy,f'({first} ; {second})' if corr else '(? ; ?)',GREEN if corr else BLUE)]
+ if corr:L.append(node(2.5,-2.8,stack('Exactement un P :','(P ; F) ou (F ; P)'),GREEN))
+ return pic(L)
+def couples(corr=False,highlight=False):
+ w=1.1;h=.78;W=5*w
+ L=[node(W/2,1.35,'Deux tours de roue : couples ordonnés')]
+ for j in range(6):L.append(line((j*w,.4),(j*w,.4-5*h),'otRule','line width=.5pt'))
+ for i in range(6):L.append(line((0,.4-i*h),(W,.4-i*h),'otRule','line width=.5pt'))
+ L.append(node(w/2,.4-h/2,stack('1er','/ 2e')))
+ for k in range(1,5):L += [node((k+.5)*w,.4-h/2,str(k)),node(w/2,.4-(k+.5)*h,str(k))]
+ for a in range(1,5):
+  for b in range(1,5):
+   x=(b+.5)*w;y=.4-(a+.5)*h
+   if corr and highlight and (a+b==5 or (a,b) in [(1,1),(4,4)]):
+    L.append(rect(b*w+.07,.4-(a+1)*h+.08,w-.14,h-.16,GREEN))
+   L.append(node(x,y,f'({a};{b})' if corr else '?',GREEN if corr else BLUE))
+ L += [node(W/2,-4.35,'Ligne : 1er ; colonne : 2e')]
+ if corr:L.append(node(W/2,-5.05,'6 couples gagnants sur 16' if highlight else '16 couples ; chacun : 1 sur 16',GREEN))
+ return pic(L)
+def construct(corr=False):return tokens((['V']*3+['B']*5) if corr else ['?']*8,'Huit jetons à colorier',corr,['V : vert ; B : bleu']+(['3 verts : 3 chances sur 8','Pour une chance sur deux : 4 verts'] if corr else []))
+C={'cours':{'311':{}},'exercices':{}}
+def declare(cat,eid,pos,key,t,alt):
+ FIGURES[key]=t;C[cat].setdefault(str(eid),{})[str(pos)]={'fichier':key+'.png','alt':alt}
+for pos,name,t,alt in [
+ (1,'roue',wheel(True),'Roue à quatre secteurs superposables et numéros un à quatre, chaque numéro une chance sur quatre'),
+ (2,'arbre',tree(True),'Arbre des quatre couples ordonnés de deux lancers, distinction pile face et face pile'),
+ (3,'de',dice(),'Six numéros du dé classique équilibré, tous les résultats possibles'),
+ (4,'sac',bag(True),'Dix jetons et comptes de chances par couleur, deux rouges trois verts cinq bleus'),
+ (5,'memoire',memory(True),'Trois piles passés puis un résultat inconnu, pile et face gardent une chance sur deux'),
+ (6,'tableau',couples(True),'Seize couples ordonnés de deux tours d’une roue à quatre secteurs égaux')]:declare('cours',311,pos,'310_cours_'+name,t,alt)
+for eid,name,en,co,a,b in [
+ (4242,'de',dice(),dice(True),'Six faces numérotées du dé sans liste des évènements demandés','Listes favorables complétées en vert pour pairs multiples de trois et diviseurs de dix'),
+ (4243,'sac',bag(),bag(True),'Dix jetons identifiés par R V B, sans compte de chances réponse','Comptes de chances ajoutés en vert pour les trois couleurs et le contraire de bleu'),
+ (4246,'roues',wheels(),wheels(True),'Deux roues, quatre secteurs égaux sur A et moitié plus deux quarts sur B, sans chance réponse','Grand secteur de B partagé en deux quarts, comptes corrects ajoutés en vert'),
+ (4249,'cartes',cards(),cards(True),'Quatre familles de treize cartes et leurs couleurs, sans liste favorable réponse','Comptes des rois figures as rouges neuf de trèfle piques et as complétés en vert'),
+ (4255,'comparaison',comparison(),comparison(True),'Deux sacs, trois rouges parmi six jetons et quatre rouges parmi dix, sans conclusion','Comptes comparés sur trente en vert, quinze pour A contre douze pour B'),
+ (4251,'independance',memory(),memory(True),'Trois piles déjà obtenus et prochain lancer inconnu, aucune prédiction de résultat','Pile et face gardent une chance sur deux, résultat suivant toujours inconnu'),
+ (4252,'arbre',tree(),tree(True),'Arbre à compléter au second lancer et pour les couples finaux, sans réponse','Quatre couples en vert, pile face et face pile distincts, exactement un pile indiqué'),
+ (4254,'tableau',couples(),couples(True),'Tableau quatre par quatre à compléter avec couples ordonnés des deux tours','Seize couples ordonnés complétés en vert, une chance sur seize par couple'),
+ (4257,'construction',construct(),construct(True),'Huit jetons non coloriés à compléter, sans répartition réponse','Une solution de trois verts et cinq bleus, puis besoin de quatre verts expliqué en vert'),
+ (4262,'synthese',couples(),couples(True,True),'Tableau sans couple gagnant désigné pour comparer les deux jeux et inventer une règle','Six cases gagnantes en vert, quatre couples de somme cinq et deux couples ajoutés')]:
+ declare('exercices',eid,1,f'310_{name}_enonce',en,a);declare('exercices',eid,2,f'310_{name}_corrige',co,b)
+(Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')

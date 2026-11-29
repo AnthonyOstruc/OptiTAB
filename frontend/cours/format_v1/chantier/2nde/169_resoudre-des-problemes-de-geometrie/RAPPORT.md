@@ -113,3 +113,15 @@ démonstrations « le projeté orthogonal est le point le plus proche » et « $
 - `verif_169.py` : 157 contrôles OK.
 - `verifier_notion.py --navigateur` : les 124 vues Chrome (téléphone et ordinateur) n'ont aucun débordement, aucune erreur de formule, aucun `$` brut et aucune image manquante. Chrome est resté bloqué à la fermeture : j'ai arrêté mon seul processus node et retiré mon verrou abandonné. Ensuite, `verifier_notion.py` sans navigateur donne **OK, 0 problème**, et `controle_apercu.mjs` avec captures et délai donne de nouveau 124 vues sans problème.
 - Capture téléphone de 2070 regardée : la double formule sinus/cosinus était réduite, elle est maintenant sur deux lignes.
+
+## Reprise des schémas — 17/11 15 h 28
+2 schémas au cours (partie III) : triangle inscrit dans un demi-cercle (rectangle en C), exemple en coordonnées A(0 ; 0), B(4 ; 2), C(1 ; 3). Partie VI (démarche) : pas de schéma utile
+
+## Passe finale — 18/11 11 h 10
+Tous les calculs refaits (distances, Pythagore et réciproque, trigonométrie, Thalès, aires, volumes, optimisation) : aucun résultat faux. 6 erreurs fréquentes ajoutées, 27 méthodes ajoutées, 1 résultat manquant (2063 Q1), arrondi au cm³ rendu cohérent (2068). Figure 3751 : noms M, N, P, Q qui touchaient les côtés du carré déplacés. 50 figures relues.
+
+## Audit programme de Seconde 2026 — 26/11 19 h 57 → 20 h 03 (hors programme : approfondissement, 10 exercices au plus)
+- Partie supprimée du programme 2026 : chapitre GARDÉ en approfondissement (remarque en tête du cours : projeté orthogonal, cos² + sin² = 1, optimisation = approfondissements ; Pythagore, Thalès, trigonométrie, aires, volumes = chapitre « Automatismes »). Cours 223 : nouvelle partie VII « Méthodes et erreurs fréquentes » (rédiger une démonstration, distance par les aires, reconnaître un carré, agrandissement k, k², k³, vrai/faux, pièges) ; tableau des valeurs remarquables ramené à 3 colonnes ; À retenir avec la phrase de la fiche (14 086 car.). Fiche 139 mise à jour.
+- Exercices : 10 gardés sur 20 (2 Découverte 2055, 2063 ; 5 Entraînement 2057, 2058, 2066, 2067, 2070 ; 2 Problème 2060, 2062 ; DS 3751). 2066 et 2060 gardés car ce sont les exercices de démonstration du niveau Seconde (Niveau 18). Erreur fréquente à chaque question (EF déplacées dans 2058, 2060, 2062, 2063), À retenir partout, étape ajoutée en 2062 Q2.
+- Retirés de la base : 2056, 2059, 2061, 2064, 2065, 2068, 2069, 2071, 2072, 3750 — sauvegarde sauvegardes/retirer_exercices_169_20261126-200140.json.
+- Contrôles : verif_169 1 558 contrôles (verif_geometrie.py + verif_ajouts_20261126.py, 24 contrôles), pédagogie conforme, MathJax 1 242 formules 0 erreur, aperçu propre, base relue (10 exercices, démo du niveau intacte). Import 2026-11-26T20:02:50.

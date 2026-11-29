@@ -42,3 +42,9 @@ Programme de 4e (cycle 4) : théorème de Pythagore pour calculer une longueur (
 ## Remarques pour l'orchestrateur
 
 - Aucune remarque d'outil ou de moteur.
+
+## Reprise des schémas — 17/11 13 h 35
+Vérifié question par question : chaque exercice a sa figure codée, chaque partie du cours aussi ; aucun ajout nécessaire, pas de republication
+
+## Passe finale — 18/11 09 h 11
+21 exercices, 236 contrôles justes, aucun résultat faux. 3 égalités fausses d'erreurs fréquentes réécrites en mots (3189 « BC = 9 + 12 = 21 », 3191 « HK = 8,6 », 3193 « 81 = 85 ») + 1 phrase ambiguë (3202). Méthode et étape ajoutées à 4 questions qui n'avaient que le résultat (3192 Q1, 3193 Q3, 3199 Q2, 3202 Q3). 3203 : erreur fréquente sur l'arrondi déplacée en Q2. Schémas : 52 relus, tous justes.

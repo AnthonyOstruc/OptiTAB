@@ -1,0 +1,1920 @@
+=== Découverte - Modes de génération
+Id: 1354
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque suite, calculer les premiers termes, puis répondre à la question posée.
+
+1. $(u_n)$ est définie par $u_0 = 10$ et $u_{n+1} = u_n - 3$ pour tout entier naturel $n$.
+   - a) Calculer $u_1$, $u_2$ et $u_3$.
+   - b) Donner une expression de $u_n$ en fonction de $n$.
+2. $(v_n)$ est définie par $v_0 = 2$ et $v_{n+1} = 4v_n$ pour tout entier naturel $n$.
+   - a) Calculer $v_1$, $v_2$ et $v_3$.
+   - b) Donner une expression de $v_n$ en fonction de $n$.
+3. $(w_n)$ est définie par $w_n = \dfrac{n + 1}{n + 2}$ pour tout entier naturel $n$.
+   - a) Calculer $w_0$, $w_1$ et $w_2$.
+   - b) Cette suite est-elle arithmétique ? géométrique ?
+4. On exécute le programme Python ci-dessous.
+   - a) Quelles valeurs le programme affiche-t-il ?
+   - b) On note $u_0 = 1$ et $u_n$ la valeur de `u` après $n$ passages dans la boucle. Donner une relation de récurrence vérifiée par $(u_n)$.
+
+```python
+u = 1
+for i in range(1, 6):
+    u = 2 * u + 1
+    print(u)
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $u_0 = 10$ et $u_{n+1} = u_n - 3$
+
+::: methode
+On applique la relation de proche en proche, puis on reconnaît une suite arithmétique.
+:::
+
+::: etape a) Premiers termes
+$$
+\begin{aligned}
+u_1 &= u_0 - 3 = 10 - 3 = 7 \\
+u_2 &= u_1 - 3 = 7 - 3 = 4 \\
+u_3 &= u_2 - 3 = 4 - 3 = 1
+\end{aligned}
+$$
+:::
+
+::: etape b) Expression explicite
+Pour tout $n$, $u_{n+1} - u_n = -3$ : la suite est arithmétique de raison $r = -3$ et de premier terme $u_0 = 10$. Donc $u_n = u_0 + nr = 10 - 3n$.
+
+Vérification : $u_3 = 10 - 3 \times 3 = 1$.
+:::
+
+::: resultat
+$u_1 = 7$, $u_2 = 4$, $u_3 = 1$ et $u_n = 10 - 3n$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_n = 10 - 3(n + 1)$ en décalant les rangs : avec $u_0 = 10$, on retranche $3$ exactement $n$ fois, donc $u_n = 10 - 3n$.
+:::
+
+## Question 2 : $v_0 = 2$ et $v_{n+1} = 4v_n$
+
+::: methode
+On multiplie chaque fois par $4$ : on reconnaît une suite géométrique.
+:::
+
+::: etape a) Premiers termes
+$$
+\begin{aligned}
+v_1 &= 4 \times 2 = 8 \\
+v_2 &= 4 \times 8 = 32 \\
+v_3 &= 4 \times 32 = 128
+\end{aligned}
+$$
+:::
+
+::: etape b) Expression explicite
+La suite est géométrique de raison $q = 4$ et de premier terme $v_0 = 2$, donc $v_n = v_0 \times q^n = 2 \times 4^n$.
+
+Vérification : $v_3 = 2 \times 4^3 = 2 \times 64 = 128$.
+:::
+
+::: resultat
+$v_1 = 8$, $v_2 = 32$, $v_3 = 128$ et $v_n = 2 \times 4^n$.
+:::
+
+::: attention Erreur fréquente
+Écrire $v_n = 2 + 4n$ : on **multiplie** par $4$ à chaque rang (suite géométrique), donc $v_n = 2 \times 4^n$.
+:::
+
+## Question 3 : $w_n = \dfrac{n + 1}{n + 2}$
+
+::: methode
+Forme explicite : on remplace $n$ par sa valeur. Pour tester la nature, on compare les différences puis les quotients de termes consécutifs.
+:::
+
+::: etape a) Premiers termes
+$w_0 = \dfrac{1}{2}$, $w_1 = \dfrac{2}{3}$ et $w_2 = \dfrac{3}{4}$.
+:::
+
+::: etape b) Arithmétique ?
+$$
+\begin{aligned}
+w_1 - w_0 &= \frac{2}{3} - \frac{1}{2} = \frac{1}{6} \\
+w_2 - w_1 &= \frac{3}{4} - \frac{2}{3} = \frac{1}{12}
+\end{aligned}
+$$
+Les deux différences sont distinctes : la suite n’est pas arithmétique.
+:::
+
+::: etape b) Géométrique ?
+$$
+\begin{aligned}
+\frac{w_1}{w_0} &= \frac{2}{3} \times 2 = \frac{4}{3} \\
+\frac{w_2}{w_1} &= \frac{3}{4} \times \frac{3}{2} = \frac{9}{8}
+\end{aligned}
+$$
+Les deux quotients sont distincts : la suite n’est pas géométrique.
+:::
+
+::: resultat
+$w_0 = \frac{1}{2}$, $w_1 = \frac{2}{3}$, $w_2 = \frac{3}{4}$ ; la suite n’est ni arithmétique ni géométrique.
+:::
+
+::: attention Erreur fréquente
+Pour prouver qu’une suite **n’est pas** arithmétique, un contre-exemple suffit (deux différences distinctes). Pour prouver qu’elle **l’est**, il faut un calcul valable pour tout $n$.
+:::
+
+## Question 4 : Suite définie par un programme
+
+::: methode
+On exécute le programme à la main, ligne par ligne, en notant la valeur de `u` à chaque passage.
+:::
+
+::: etape a) Exécution pas à pas
+| Passage $i$ | Calcul | Valeur affichée |
+|---|---|---|
+| $1$ | $2 \times 1 + 1$ | $3$ |
+| $2$ | $2 \times 3 + 1$ | $7$ |
+| $3$ | $2 \times 7 + 1$ | $15$ |
+| $4$ | $2 \times 15 + 1$ | $31$ |
+| $5$ | $2 \times 31 + 1$ | $63$ |
+:::
+
+::: etape b) Relation de récurrence
+L’instruction `u = 2 * u + 1` remplace la valeur de `u` par le double augmenté de $1$ : $u_0 = 1$ et $u_{n+1} = 2u_n + 1$ pour tout $n$.
+:::
+
+::: resultat
+Le programme affiche $3$ ; $7$ ; $15$ ; $31$ ; $63$, et $u_{n+1} = 2u_n + 1$ avec $u_0 = 1$.
+:::
+
+::: attention Erreur fréquente
+Prendre le premier nombre affiché pour $u_0$ : le programme affiche $u_1$, $u_2$… ; on retrouve $u_{n+1} = 2u_n + 1$ en comparant deux affichages consécutifs.
+:::
+
+::: retenir
+- Arithmétique : on ajoute la raison ; géométrique : on multiplie par la raison.
+- Un seul contre-exemple suffit pour montrer qu’une suite n’est ni arithmétique ni géométrique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $u_1 = 7$, $u_2 = 4$, $u_3 = 1$ ; b) $u_n = 10 - 3n$ (arithmétique de raison $-3$).
+2. a) $v_1 = 8$, $v_2 = 32$, $v_3 = 128$ ; b) $v_n = 2 \times 4^n$ (géométrique de raison $4$).
+3. a) $w_0 = \frac{1}{2}$, $w_1 = \frac{2}{3}$, $w_2 = \frac{3}{4}$ ; b) ni arithmétique ni géométrique.
+4. a) $3$ ; $7$ ; $15$ ; $31$ ; $63$ ; b) $u_0 = 1$ et $u_{n+1} = 2u_n + 1$.
+
+===
+
+=== Découverte - Motifs et dénombrement
+Id: 4602
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+**Partie A — Un motif d’allumettes**
+
+On aligne des carrés construits avec des allumettes : le motif numéro $n$ compte $n$ carrés côte à côte. On note $a_n$ le nombre d’allumettes du motif numéro $n$.
+
+[IMAGE_1]
+
+1. Donner $a_1$, $a_2$ et $a_3$.
+
+2. Expliquer pourquoi $a_{n+1} = a_n + 3$ pour tout $n \ge 1$.
+
+3. En déduire la nature de la suite $(a_n)$ et l’expression de $a_n$ en fonction de $n$.
+
+4. Combien faut-il d’allumettes pour le motif numéro $50$ ?
+
+5. On dispose de $2\,026$ allumettes. Quel est le plus grand motif que l’on peut construire ?
+
+**Partie B — Des poignées de main**
+
+Dans un groupe de $n$ personnes, chacune serre une fois la main de toutes les autres. On note $p_n$ le nombre total de poignées de main ($p_1 = 0$).
+
+6. Calculer $p_2$ et $p_3$.
+
+7. Une nouvelle personne rejoint un groupe de $n$ personnes. Expliquer pourquoi $p_{n+1} = p_n + n$.
+
+8. En déduire que $p_n = 1 + 2 + \cdots + (n - 1)$, puis que $p_n = \dfrac{n(n - 1)}{2}$.
+
+9. Combien de poignées de main y a-t-il dans une classe de $30$ élèves ?
+
+Étapes:
+<!-- optitab:1 -->
+**Partie A : Un motif d’allumettes**
+
+## Question 1 : Premiers termes
+
+::: methode
+On compte les allumettes sur la figure, motif par motif.
+:::
+
+::: etape Comptage
+Un carré seul utilise $4$ allumettes ; deux carrés côte à côte en utilisent $7$ (le côté commun n’est compté qu’une fois) ; trois carrés en utilisent $10$.
+:::
+
+::: resultat
+$a_1 = 4$, $a_2 = 7$, $a_3 = 10$.
+:::
+
+::: attention Erreur fréquente
+Compter $4$ allumettes par carré : deux carrés voisins partagent une allumette, donc $a_2 = 7$ et non $8$.
+:::
+
+## Question 2 : Relation de récurrence
+
+::: methode
+On regarde ce qu’il faut ajouter pour passer d’un motif au suivant.
+:::
+
+::: etape Ajout d’un carré
+Pour ajouter un carré à droite du motif, le côté gauche du nouveau carré existe déjà : il suffit d’ajouter $3$ allumettes (le haut, le bas et le côté droit, en vert ci-dessous).
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour tout $n \ge 1$, $a_{n+1} = a_n + 3$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $4$ allumettes par nouveau carré : il réutilise un côté du carré précédent, on ajoute $3$ allumettes.
+:::
+
+## Question 3 : Nature et terme général
+
+::: methode
+On ajoute toujours $3$ : suite arithmétique, de premier terme $a_1$ (le rang $0$ n’existe pas ici).
+:::
+
+::: etape Terme général
+$(a_n)$ est arithmétique de raison $3$ et de premier terme $a_1 = 4$ :
+$$
+\begin{aligned}
+a_n &= a_1 + (n - 1) \times 3 \\
+&= 4 + 3n - 3 \\
+&= 3n + 1
+\end{aligned}
+$$
+Vérification : $a_3 = 3 \times 3 + 1 = 10$.
+:::
+
+::: resultat
+$(a_n)$ est arithmétique de raison $3$ et $a_n = 3n + 1$.
+:::
+
+::: attention Erreur fréquente
+Écrire $a_n = 4 + 3n$ : avec $a_1 = 4$, on a $a_n = a_1 + 3(n - 1) = 3n + 1$.
+:::
+
+## Question 4 : Motif numéro $50$
+
+::: methode
+On remplace $n$ par $50$ dans la forme explicite.
+:::
+
+::: etape Calcul
+$a_{50} = 3 \times 50 + 1 = 151$.
+:::
+
+::: resultat
+Il faut $151$ allumettes.
+:::
+
+::: attention Erreur fréquente
+Oublier le $+1$ : $a_{50} = 3 \times 50 + 1 = 151$.
+:::
+
+## Question 5 : Plus grand motif avec $2\,026$ allumettes
+
+::: methode
+On cherche le plus grand entier $n$ tel que $a_n \le 2\,026$.
+:::
+
+::: etape Inéquation
+$3n + 1 \le 2\,026 \iff 3n \le 2\,025 \iff n \le 675$.
+:::
+
+::: resultat
+Le plus grand motif est le numéro $675$ ; il utilise exactement $3 \times 675 + 1 = 2\,026$ allumettes.
+:::
+
+::: attention Erreur fréquente
+Arrondir à l’entier le plus proche : il faut $3n + 1 \leq 2\,026$, donc $n \leq 675$, et l’on prend la partie entière.
+:::
+
+**Partie B : Des poignées de main**
+
+## Question 6 : Petits groupes
+
+::: methode
+On dénombre les paires de personnes.
+:::
+
+::: etape Comptage
+- Avec $2$ personnes $A$ et $B$ : une poignée de main.
+- Avec $3$ personnes $A$, $B$, $C$ : les paires $AB$, $AC$, $BC$.
+:::
+
+::: resultat
+$p_2 = 1$ et $p_3 = 3$.
+:::
+
+::: attention Erreur fréquente
+Compter deux fois chaque poignée de main : celle de A avec B est la même que celle de B avec A.
+:::
+
+## Question 7 : Arrivée d’une nouvelle personne
+
+::: methode
+On sépare les poignées de main déjà échangées et les nouvelles.
+:::
+
+::: etape Raisonnement
+Les $n$ personnes du groupe ont déjà échangé $p_n$ poignées de main. Le nouvel arrivant serre la main de chacune d’elles : cela fait $n$ poignées de main de plus.
+
+Exemple avec $n = 4$ : chaque segment représente une poignée de main.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$p_{n+1} = p_n + n$.
+:::
+
+::: attention Erreur fréquente
+Écrire $p_{n+1} = p_n + (n + 1)$ : la nouvelle personne serre la main des $n$ personnes déjà présentes.
+:::
+
+## Question 8 : Expression de $p_n$
+
+::: methode
+On applique la relation de proche en proche depuis $p_1 = 0$, puis on utilise la somme des premiers entiers.
+:::
+
+::: etape De proche en proche
+$p_2 = p_1 + 1$, $p_3 = p_2 + 2$, …, $p_n = p_{n-1} + (n - 1)$. En partant de $p_1 = 0$ :
+$$p_n = 1 + 2 + \cdots + (n - 1)$$
+:::
+
+::: etape Somme des premiers entiers
+On applique $1 + 2 + \cdots + m = \frac{m(m + 1)}{2}$ avec $m = n - 1$ :
+$$p_n = \frac{(n - 1)n}{2}$$
+:::
+
+::: resultat
+$$p_n = \frac{n(n - 1)}{2}$$
+:::
+
+::: attention Erreur fréquente
+La somme s’arrête à $n - 1$ et non à $n$ : la formule s’applique avec $m = n - 1$.
+:::
+
+## Question 9 : Classe de $30$ élèves
+
+::: methode
+On remplace $n$ par $30$.
+:::
+
+::: etape Calcul
+$p_{30} = \dfrac{30 \times 29}{2} = 435$.
+:::
+
+::: resultat
+Il y a $435$ poignées de main.
+:::
+
+::: attention Erreur fréquente
+Calculer $\frac{30 \times 31}{2}$ : la formule est $\frac{n(n - 1)}{2}$, soit $\frac{30 \times 29}{2} = 435$.
+:::
+
+::: retenir
+- Pour un motif, on compte ce que l’on ajoute d’une étape à la suivante : c’est la relation de récurrence.
+- $1 + 2 + \cdots + (n - 1) = \frac{n(n - 1)}{2}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_1 = 4$, $a_2 = 7$, $a_3 = 10$.
+
+2. Chaque nouveau carré ajoute $3$ allumettes.
+
+3. Arithmétique de raison $3$ : $a_n = 3n + 1$.
+
+4. $151$ allumettes.
+
+5. Le motif numéro $675$.
+
+6. $p_2 = 1$, $p_3 = 3$.
+
+7. Le nouvel arrivant serre $n$ mains : $p_{n+1} = p_n + n$.
+
+8. $p_n = 1 + 2 + \cdots + (n - 1) = \frac{n(n - 1)}{2}$.
+
+9. $435$ poignées de main.
+
+===
+
+=== Entraînement - Questions flash d’automatismes : suites et évolutions (réponses courtes, sans calculatrice)
+Id: 7231
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Répondre à chaque question par un nombre ou une expression, sans calculatrice, comme dans la première partie de l’épreuve anticipée.
+
+1. $(u_n)$ est arithmétique, de premier terme $u_0 = 7$ et de raison $-2$. Que vaut $u_{10}$ ?
+2. $(v_n)$ est géométrique, de premier terme $v_0 = 3$ et de raison $2$. Que vaut $v_4$ ?
+3. Calculer $1 + 2 + 3 + \cdots + 50$.
+4. Calculer $1 + 3 + 9 + 27 + 81$.
+5. Un prix augmente de $5\,\%$ par an pendant deux ans. Par quel nombre est-il multiplié au total ?
+6. Une population baisse de $20\,\%$, puis augmente de $25\,\%$. Quelle est l’évolution globale ?
+7. Pour $u_n = n^2 - 3n$, exprimer $u_{n+1} - u_n$ en fonction de $n$.
+8. La suite définie par $u_n = (-1)^n$ a-t-elle une limite ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Terme d’une suite arithmétique
+
+::: methode
+$u_n = u_0 + nr$.
+:::
+
+::: etape Calcul
+$u_{10} = 7 + 10 \times (-2) = 7 - 20$.
+:::
+
+::: resultat
+$u_{10} = -13$.
+:::
+
+::: attention Erreur fréquente
+Multiplier par la raison comme pour une suite géométrique : dans une suite arithmétique, on **ajoute** $r$ à chaque rang.
+:::
+
+## Question 2 : Terme d’une suite géométrique
+
+::: methode
+$v_n = v_0 \times q^n$.
+:::
+
+::: etape Calcul
+$v_4 = 3 \times 2^4 = 3 \times 16$.
+:::
+
+::: resultat
+$v_4 = 48$.
+:::
+
+::: attention Erreur fréquente
+Calculer $(3 \times 2)^4 = 1\,296$ : seule la raison est élevée à la puissance $4$.
+:::
+
+## Question 3 : Somme des premiers entiers
+
+::: methode
+$1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$.
+:::
+
+::: etape Calcul
+$\frac{50 \times 51}{2} = 25 \times 51$.
+:::
+
+::: resultat
+$1 + 2 + \cdots + 50 = 1\,275$.
+:::
+
+::: attention Erreur fréquente
+Calculer $\frac{50 \times 49}{2}$ : la formule utilise $n + 1$, pas $n - 1$.
+:::
+
+## Question 4 : Somme de puissances de 3
+
+::: methode
+$1 + q + \cdots + q^n = \frac{q^{n+1} - 1}{q - 1}$, ici avec $q = 3$ et $n = 4$.
+:::
+
+::: etape Calcul
+$\frac{3^5 - 1}{3 - 1} = \frac{243 - 1}{2} = \frac{242}{2}$.
+:::
+
+::: resultat
+$1 + 3 + 9 + 27 + 81 = 121$.
+:::
+
+::: attention Erreur fréquente
+Prendre l’exposant $4$ au lieu de $5$ : la somme compte $5$ termes, de $3^0$ à $3^4$, d’où $3^5$ dans la formule.
+:::
+
+## Question 5 : Deux hausses de 5 %
+
+::: methode
+Chaque hausse de $5\,\%$ multiplie par $1{,}05$ ; on multiplie les coefficients.
+:::
+
+::: etape Calcul
+$1{,}05^2 = 1{,}05 \times 1{,}05 = 1{,}102\,5$.
+:::
+
+::: resultat
+Le prix est multiplié par $1{,}102\,5$, soit une hausse de $10{,}25\,\%$.
+:::
+
+::: attention Erreur fréquente
+Additionner les pourcentages et répondre $1{,}10$ : la seconde hausse s’applique à un prix déjà augmenté.
+:::
+
+## Question 6 : Baisse puis hausse
+
+::: methode
+On multiplie les coefficients : $0{,}8$ pour la baisse de $20\,\%$, $1{,}25$ pour la hausse de $25\,\%$.
+:::
+
+::: etape Calcul
+$0{,}8 \times 1{,}25 = 1$.
+:::
+
+::: resultat
+L’évolution globale est nulle : la population revient à sa valeur de départ.
+:::
+
+::: attention Erreur fréquente
+Répondre « hausse de $5\,\%$ » en faisant $25 - 20$ : les pourcentages ne s’ajoutent pas ; une hausse de $25\,\%$ compense exactement une baisse de $20\,\%$.
+:::
+
+## Question 7 : Différence de deux termes consécutifs
+
+::: methode
+On remplace $n$ par $n + 1$, puis on soustrait $u_n$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+u_{n+1} &= (n + 1)^2 - 3(n + 1) \\
+&= n^2 + 2n + 1 - 3n - 3 \\
+&= n^2 - n - 2
+\end{aligned}
+$$
+
+On retranche $u_n = n^2 - 3n$ : les $n^2$ s’éliminent, $-n + 3n = 2n$, et il reste $-2$.
+:::
+
+::: resultat
+$u_{n+1} - u_n = 2n - 2$.
+:::
+
+::: attention Erreur fréquente
+Calculer $u_n + 1$ au lieu de $u_{n+1}$ : on remplace $n$ par $n + 1$ **partout** dans l’expression.
+:::
+
+## Question 8 : Une suite sans limite
+
+::: methode
+On écrit les premiers termes et on regarde s’ils se rapprochent d’un nombre.
+:::
+
+::: etape Termes
+$u_0 = 1$, $u_1 = -1$, $u_2 = 1$, $u_3 = -1$… Les termes alternent entre $1$ et $-1$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Non : la suite $\big((-1)^n\big)$ n’a pas de limite ; ses termes ne se rapprochent d’aucun nombre.
+:::
+
+::: attention Erreur fréquente
+Penser qu’une suite dont les termes restent entre $-1$ et $1$ a forcément une limite : rester borné ne suffit pas.
+:::
+
+::: retenir
+- $u_n = u_0 + nr$ ; $v_n = v_0 q^n$ ; $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ; $1 + q + \cdots + q^n = \frac{q^{n+1} - 1}{q - 1}$.
+- Évolutions successives : on multiplie les coefficients multiplicateurs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $-13$.
+2. $48$.
+3. $1\,275$.
+4. $121$.
+5. $1{,}102\,5$.
+6. Évolution nulle.
+7. $2n - 2$.
+8. Non.
+
+===
+
+=== Entraînement - Sens de variation
+Id: 1348
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Étudier le sens de variation de chacune des suites suivantes.
+
+1. $u_n = 2n - 5$
+2. $v_n = -3n + 7$
+3. $w_n = n^2 - 4n$
+4. $t_n = \dfrac{1}{n + 1}$
+5. $s_0 = 1$ et $s_{n+1} = 2s_n$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $u_n = 2n - 5$
+
+::: methode
+On étudie le signe de $u_{n+1} - u_n$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+u_{n+1} - u_n &= 2(n + 1) - 5 - (2n - 5) \\
+&= 2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_{n+1} - u_n = 2 \gt 0$ : $(u_n)$ est strictement croissante (arithmétique de raison $2$).
+:::
+
+::: attention Erreur fréquente
+Étudier le signe de $u_n$ au lieu de celui de $u_{n+1} - u_n$ : le sens de variation se lit sur la différence de deux termes consécutifs.
+:::
+
+## Question 2 : $v_n = -3n + 7$
+
+::: methode
+On étudie le signe de $v_{n+1} - v_n$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+v_{n+1} - v_n &= -3(n + 1) + 7 - (-3n + 7) \\
+&= -3
+\end{aligned}
+$$
+:::
+
+::: resultat
+$v_{n+1} - v_n = -3 \lt 0$ : $(v_n)$ est strictement décroissante (arithmétique de raison $-3$).
+:::
+
+::: attention Erreur fréquente
+Conclure « croissante » parce que $7 > 0$ : c’est la raison $-3$, négative, qui donne la décroissance.
+:::
+
+## Question 3 : $w_n = n^2 - 4n$
+
+::: methode
+La différence dépend de $n$ : on étudie son signe selon les valeurs entières de $n$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+w_{n+1} - w_n &= (n + 1)^2 \\
+&\quad - 4(n + 1) - (n^2 - 4n) \\
+&= n^2 + 2n + 1 - 4n - 4 - n^2 + 4n \\
+&= 2n - 3
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+$2n - 3 \gt 0 \iff n \gt 1{,}5 \iff n \ge 2$ ($n$ entier).
+- Pour $n = 0$ et $n = 1$ : $w_{n+1} - w_n \lt 0$, donc $w_0 \gt w_1 \gt w_2$ ($0 \gt -3 \gt -4$).
+- Pour $n \ge 2$ : $w_{n+1} - w_n \gt 0$, donc $w_2 \lt w_3 \lt w_4 \lt \cdots$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$(w_n)$ est strictement décroissante jusqu’au rang $2$, puis strictement croissante à partir du rang $2$.
+:::
+
+::: attention Erreur fréquente
+Oublier le double produit : $(n + 1)^2 - n^2 = 2n + 1$, d’où $w_{n+1} - w_n = 2n + 1 - 4 = 2n - 3$.
+:::
+
+## Question 4 : $t_n = \frac{1}{n + 1}$
+
+::: methode
+On réduit $t_{n+1} - t_n$ au même dénominateur.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+t_{n+1} - t_n &= \frac{1}{n + 2} - \frac{1}{n + 1} \\
+&= \frac{(n + 1) - (n + 2)}{(n + 1)(n + 2)} \\
+&= \frac{-1}{(n + 1)(n + 2)}
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Le dénominateur est strictement positif et le numérateur vaut $-1$ : $t_{n+1} - t_n \lt 0$.
+
+Autre méthode : $t_n = f(n)$ avec $f(x) = \frac{1}{x + 1}$, décroissante sur $[0\,;+\infty[$.
+:::
+
+::: resultat
+$(t_n)$ est strictement décroissante.
+:::
+
+::: attention Erreur fréquente
+Croire que $t_{n+1} - t_n$ est positif parce que le dénominateur augmente : $\frac{1}{n + 2} - \frac{1}{n + 1} = \frac{-1}{(n + 1)(n + 2)}$, négatif.
+:::
+
+## Question 5 : $s_0 = 1$ et $s_{n+1} = 2s_n$
+
+::: methode
+Suite géométrique à termes strictement positifs : on compare $\frac{s_{n+1}}{s_n}$ à $1$.
+:::
+
+::: etape Quotient
+$s_n = 2^n \gt 0$ pour tout $n$, et $\dfrac{s_{n+1}}{s_n} = 2 \gt 1$.
+:::
+
+::: resultat
+$(s_n)$ est strictement croissante.
+:::
+
+::: attention Erreur fréquente
+La comparaison du quotient à $1$ n’est valable que si les termes sont **strictement positifs**.
+:::
+
+::: retenir
+- On étudie le signe de $u_{n+1} - u_n$ ; pour des termes strictement positifs, on peut comparer $\frac{u_{n+1}}{u_n}$ à $1$.
+- Arithmétique : le signe de la raison donne le sens de variation.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Strictement croissante ($u_{n+1} - u_n = 2$).
+2. Strictement décroissante ($v_{n+1} - v_n = -3$).
+3. Strictement décroissante jusqu’au rang $2$, puis strictement croissante ($w_{n+1} - w_n = 2n - 3$).
+4. Strictement décroissante.
+5. Strictement croissante ($\frac{s_{n+1}}{s_n} = 2$).
+
+===
+
+=== Entraînement - Sommes de termes consécutifs
+Id: 1356
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Calculer les sommes suivantes.
+
+1. $S_1 = 1 + 2 + 3 + \cdots + 20$
+2. $(u_n)$ est arithmétique avec $u_0 = 5$ et $r = 3$ : $S_2 = u_0 + u_1 + \cdots + u_{10}$.
+3. $S_3 = 1 + 2 + 4 + 8 + 16 + 32$
+4. $(v_n)$ est géométrique avec $v_0 = 3$ et $q = 2$ : $S_4 = v_0 + v_1 + \cdots + v_5$.
+5. $S_5 = 1 + \dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{8} + \dfrac{1}{16}$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $1 + 2 + \cdots + 20$
+
+::: methode
+Formule $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ avec $n = 20$.
+:::
+
+::: etape Calcul
+$$S_1 = \frac{20 \times 21}{2} = 210$$
+:::
+
+::: resultat
+$S_1 = 210$.
+:::
+
+::: attention Erreur fréquente
+Utiliser $\frac{n(n - 1)}{2}$ : la formule est $\frac{n(n + 1)}{2}$, soit $\frac{20 \times 21}{2} = 210$.
+:::
+
+## Question 2 : Somme de termes d’une suite arithmétique
+
+::: methode
+Nombre de termes $\times$ (premier $+$ dernier) $\div 2$.
+:::
+
+::: etape Dernier terme et nombre de termes
+$u_{10} = 5 + 10 \times 3 = 35$ ; de $u_0$ à $u_{10}$, il y a $11$ termes.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+S_2 &= 11 \times \frac{5 + 35}{2} \\
+&= 11 \times 20 \\
+&= 220
+\end{aligned}
+$$
+:::
+
+::: resultat
+$S_2 = 220$.
+:::
+
+::: attention Erreur fréquente
+Compter $10$ termes : de $u_0$ à $u_{10}$, il y en a $11$, d’où $11 \times \frac{5 + 35}{2} = 220$.
+:::
+
+## Question 3 : $1 + 2 + 4 + \cdots + 32$
+
+::: methode
+On reconnaît $1 + q + \cdots + q^n$ avec $q = 2$ et $32 = 2^5$, donc $n = 5$.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+S_3 &= \frac{1 - 2^6}{1 - 2} \\
+&= \frac{-63}{-1} \\
+&= 63
+\end{aligned}
+$$
+:::
+
+::: resultat
+$S_3 = 63$.
+:::
+
+::: attention Erreur fréquente
+Oublier que $1 = 2^0$ : la somme compte $6$ termes, $1 + 2 + \cdots + 2^5 = 2^6 - 1 = 63$.
+:::
+
+## Question 4 : Somme de termes d’une suite géométrique
+
+::: methode
+$v_0 + \cdots + v_n = v_0 \times \frac{1 - q^{n+1}}{1 - q}$, ici avec $6$ termes.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+S_4 &= 3 \times \frac{1 - 2^6}{1 - 2} \\
+&= 3 \times 63 \\
+&= 189
+\end{aligned}
+$$
+:::
+
+::: resultat
+$S_4 = 189$.
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $3$ : $S_4 = 3 \times \frac{2^6 - 1}{2 - 1} = 3 \times 63 = 189$.
+:::
+
+## Question 5 : Somme de puissances de $\frac{1}{2}$
+
+::: methode
+$1 + q + \cdots + q^4$ avec $q = \frac{1}{2}$ : $5$ termes, donc l’exposant $5$ apparaît dans la formule.
+:::
+
+::: etape Calcul
+$$
+\begin{aligned}
+S_5 &= \frac{1 - \left(\frac{1}{2}\right)^5}{1 - \frac{1}{2}} \\
+&= \frac{31}{32} \times 2 \\
+&= \frac{31}{16}
+\end{aligned}
+$$
+:::
+
+::: etape Vérification sur une figure
+Dans un rectangle d’aire $2$, on colorie successivement $1$, $\frac{1}{2}$, $\frac{1}{4}$, $\frac{1}{8}$, $\frac{1}{16}$ : chaque morceau est la moitié du précédent, et il reste exactement un morceau d’aire $\frac{1}{16}$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$S_5 = \frac{31}{16} = 1{,}937\,5$.
+:::
+
+::: attention Erreur fréquente
+La somme $1 + q + \cdots + q^n$ contient $n + 1$ termes : l’exposant dans la formule est $n + 1$, pas $n$.
+:::
+
+::: retenir
+- $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ; $1 + q + \cdots + q^n = \frac{1 - q^{n+1}}{1 - q}$ pour $q \neq 1$.
+- Somme de termes arithmétiques : nombre de termes $\times$ moyenne du premier et du dernier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S_1 = 210$.
+2. $S_2 = 220$.
+3. $S_3 = 63$.
+4. $S_4 = 189$.
+5. $S_5 = \frac{31}{16}$.
+
+===
+
+=== Entraînement - Comportement quand n devient grand
+Id: 1355
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque suite, calculer quelques termes de rang élevé (calculatrice ou tableur), puis conjecturer son comportement quand $n$ devient grand : les termes se rapprochent-ils d’un nombre ? deviennent-ils aussi grands que l’on veut ? ni l’un ni l’autre ?
+
+1. $u_n = \dfrac{1}{n + 1}$
+2. $v_n = 3n - 5$ ; à partir de quel rang a-t-on $v_n \gt 1\,000$ ?
+3. $w_n = 2 \times \left(\dfrac{1}{3}\right)^n$
+4. $t_n = \dfrac{2n + 1}{n + 3}$ ; vérifier ensuite que $t_n = 2 - \dfrac{5}{n + 3}$.
+5. $a_n = (-1)^n$
+6. $b_n = 3^n$ ; à partir de quel rang a-t-on $b_n \gt 10^6$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $u_n = \frac{1}{n + 1}$
+
+::: methode
+On calcule des termes de rangs de plus en plus grands et on observe.
+:::
+
+::: etape Tableau de valeurs
+| $n$ | $u_n$ |
+|---|---|
+| $9$ | $0{,}1$ |
+| $99$ | $0{,}01$ |
+| $999$ | $0{,}001$ |
+
+Le dénominateur $n + 1$ devient très grand, donc le quotient devient très petit, tout en restant positif.
+:::
+
+::: resultat
+Conjecture : les termes se rapprochent de $0$.
+:::
+
+::: attention Erreur fréquente
+Dire que la suite vaut $0$ pour $n$ grand : $\frac{1}{n + 1}$ n’est jamais nul, il se rapproche seulement de $0$.
+:::
+
+## Question 2 : $v_n = 3n - 5$
+
+::: methode
+Suite arithmétique de raison $3 \gt 0$ : on ajoute $3$ à chaque rang.
+:::
+
+::: etape Seuil
+$3n - 5 \gt 1\,000 \iff 3n \gt 1\,005 \iff n \gt 335$. Vérification : $v_{335} = 1\,000$ et $v_{336} = 1\,003$.
+:::
+
+::: resultat
+Conjecture : les termes deviennent aussi grands que l’on veut ; $v_n \gt 1\,000$ à partir du rang $336$.
+:::
+
+::: attention Erreur fréquente
+Répondre $335$ : $3n - 5 > 1\,000$ donne $n > 335$, donc le premier rang qui convient est $336$.
+:::
+
+## Question 3 : $w_n = 2 \times \left(\frac{1}{3}\right)^n$
+
+::: methode
+Suite géométrique de raison $\frac{1}{3}$, comprise entre $0$ et $1$.
+:::
+
+::: etape Valeurs
+$w_5 = \frac{2}{243} \approx 0{,}008$ et $w_{10} = \frac{2}{59\,049} \approx 0{,}000\,03$ : on divise par $3$ à chaque rang.
+:::
+
+::: resultat
+Conjecture : les termes se rapprochent de $0$.
+:::
+
+::: attention Erreur fréquente
+Penser qu’une suite géométrique de raison positive devient toujours très grande : avec $0 < q < 1$, les termes se rapprochent de $0$.
+:::
+
+## Question 4 : $t_n = \frac{2n + 1}{n + 3}$
+
+::: methode
+Tableau de valeurs, puis écriture de $t_n$ sous une forme qui explique ce que l’on voit.
+:::
+
+::: etape Tableau de valeurs
+| $n$ | $t_n$ (arrondi) |
+|---|---|
+| $10$ | $1{,}615$ |
+| $100$ | $1{,}951$ |
+| $1\,000$ | $1{,}995$ |
+:::
+
+::: etape Autre écriture
+$$
+\begin{aligned}
+2 - \frac{5}{n + 3} &= \frac{2(n + 3) - 5}{n + 3} \\
+&= \frac{2n + 1}{n + 3} \\
+&= t_n
+\end{aligned}
+$$
+Quand $n$ devient grand, $\frac{5}{n + 3}$ devient très petit : $t_n$ est un peu inférieur à $2$.
+:::
+
+::: resultat
+Conjecture : les termes se rapprochent de $2$ (en restant inférieurs à $2$).
+:::
+
+::: attention Erreur fréquente
+Un tableau de valeurs ne prouve rien : il permet seulement de **conjecturer**. Ici, l’écriture $t_n = 2 - \frac{5}{n + 3}$ explique ce que l’on observe.
+:::
+
+## Question 5 : $a_n = (-1)^n$
+
+::: methode
+On regarde la parité de $n$.
+:::
+
+::: etape Valeurs
+$a_n = 1$ si $n$ est pair, $a_n = -1$ si $n$ est impair : la suite prend alternativement ces deux valeurs.
+:::
+
+Les nuages de points de $(t_n)$ (question 4) et de $(a_n)$ montrent bien les deux comportements :
+
+[IMAGE_1]
+
+::: resultat
+Ni l’un ni l’autre : les termes ne se rapprochent d’aucun nombre et restent entre $-1$ et $1$.
+:::
+
+::: attention Erreur fréquente
+Croire que toute suite dont les termes restent entre $-1$ et $1$ a une limite : $(-1)^n$ alterne et n’a pas de limite.
+:::
+
+## Question 6 : $b_n = 3^n$
+
+::: methode
+Suite géométrique de raison $3 \gt 1$ : on multiplie par $3$ à chaque rang.
+:::
+
+::: etape Seuil
+$3^{12} = 531\,441 \lt 10^6$ et $3^{13} = 1\,594\,323 \gt 10^6$.
+:::
+
+::: resultat
+Conjecture : les termes deviennent aussi grands que l’on veut ; $b_n \gt 10^6$ à partir du rang $13$.
+:::
+
+::: attention Erreur fréquente
+Se tromper de rang : $3^{12} = 531\,441 < 10^6$ et $3^{13} = 1\,594\,323 > 10^6$, donc le rang cherché est $13$.
+:::
+
+::: retenir
+- Une limite se conjecture avec des termes de rang élevé ; un tableau de valeurs ne la démontre pas.
+- Une suite peut se rapprocher d’un nombre, devenir aussi grande que l’on veut, ou n’avoir aucune limite, comme $(-1)^n$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les termes se rapprochent de $0$.
+2. Les termes deviennent aussi grands que l’on veut ; $v_n \gt 1\,000$ dès $n = 336$.
+3. Les termes se rapprochent de $0$.
+4. Les termes se rapprochent de $2$ ; $t_n = 2 - \frac{5}{n + 3}$.
+5. Ni l’un ni l’autre : alternance entre $1$ et $-1$.
+6. Les termes deviennent aussi grands que l’on veut ; $b_n \gt 10^6$ dès $n = 13$.
+
+===
+
+=== Entraînement - Construction en escalier : une suite qui se rapproche
+Id: 1424
+Difficulté: medium
+Image: suite_recurrence_toile_araignee_1.png
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = \frac{1}{2}u_n + 1$ pour tout entier naturel $n$. On note $f$ la fonction définie par $f(x) = \frac{1}{2}x + 1$, de sorte que $u_{n+1} = f(u_n)$. La figure montre la courbe de $f$ et la droite $\Delta$ d’équation $y = x$.
+
+[IMAGE_1]
+
+1. Calculer $u_1$, $u_2$ et $u_3$ (valeurs exactes).
+2. Sur la figure, construire les premiers termes de la suite par la méthode de l’escalier et vérifier les valeurs trouvées.
+3. Résoudre l’équation $f(x) = x$. Que représente la solution sur la figure ?
+4. Quelle conjecture peut-on faire sur le sens de variation de la suite et sur son comportement quand $n$ devient grand ?
+5. On pose $v_n = u_n - 2$ pour tout entier naturel $n$.
+   - a) Montrer que $(v_n)$ est géométrique ; en déduire $u_n$ en fonction de $n$.
+   - b) Démontrer les conjectures de la question 4.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Premiers termes
+
+::: methode
+On applique la relation de proche en proche, en gardant des fractions.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+u_1 &= \frac{1}{2} \times 1 + 1 = \frac{3}{2} \\
+u_2 &= \frac{1}{2} \times \frac{3}{2} + 1 = \frac{7}{4} \\
+u_3 &= \frac{1}{2} \times \frac{7}{4} + 1 = \frac{15}{8}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_1 = \frac{3}{2} = 1{,}5$, $u_2 = \frac{7}{4} = 1{,}75$, $u_3 = \frac{15}{8} = 1{,}875$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $1$ avant de multiplier par $\frac{1}{2}$ : $u_2 = \frac{1}{2} \times \frac{3}{2} + 1 = \frac{7}{4}$.
+:::
+
+## Question 2 : Construction en escalier
+
+::: methode
+Verticalement jusqu’à la courbe de $f$ (on lit $u_{n+1} = f(u_n)$), puis horizontalement jusqu’à $\Delta$ (on reporte $u_{n+1}$ en abscisse).
+:::
+
+[IMAGE_2]
+
+::: etape Construction
+- On part de $u_0 = 1$ sur l’axe des abscisses et on monte jusqu’à la courbe : ordonnée $f(1) = 1{,}5 = u_1$.
+- On se déplace horizontalement jusqu’à $\Delta$ : on arrive au point $(1{,}5\,;1{,}5)$, d’abscisse $u_1$.
+- On recommence : on obtient $u_2 = 1{,}75$, puis $u_3 = 1{,}875$.
+:::
+
+::: resultat
+Les abscisses lues sur la figure, $1$ ; $1{,}5$ ; $1{,}75$ ; $1{,}875$, confirment les calculs.
+:::
+
+::: attention Erreur fréquente
+Dans la construction en escalier, oublier de revenir sur la droite $\Delta$ d'équation $y = x$ : c'est elle qui reporte chaque terme sur l'axe des abscisses.
+:::
+
+## Question 3 : Équation $f(x) = x$
+
+::: methode
+Les solutions de $f(x) = x$ sont les abscisses des points communs à la courbe de $f$ et à $\Delta$.
+:::
+
+::: etape Résolution
+$$
+\begin{aligned}
+\frac{1}{2}x + 1 &= x \\
+1 &= \frac{1}{2}x \\
+x &= 2
+\end{aligned}
+$$
+:::
+
+::: resultat
+$x = 2$ : c’est l’abscisse du point d’intersection $(2\,;2)$ de la courbe de $f$ et de $\Delta$, vers lequel l’escalier se dirige.
+:::
+
+::: attention Erreur fréquente
+Résoudre $\frac{1}{2}x + 1 = 0$ : on cherche l’intersection avec la droite $y = x$, donc $\frac{1}{2}x + 1 = x$, soit $x = 2$.
+:::
+
+## Question 4 : Conjectures
+
+::: methode
+On observe les valeurs et la forme de l’escalier.
+:::
+
+::: etape Observation
+Les termes augmentent : $1 \lt 1{,}5 \lt 1{,}75 \lt 1{,}875$, et l’écart avec $2$ est divisé par $2$ à chaque rang : $1$ ; $0{,}5$ ; $0{,}25$ ; $0{,}125$.
+:::
+
+::: resultat
+On conjecture que $(u_n)$ est croissante et que ses termes se rapprochent de $2$ autant qu’on le veut, tout en restant inférieurs à $2$.
+:::
+
+::: attention Erreur fréquente
+Affirmer une limite à partir de la figure seule : la figure permet une conjecture, que l’on démontre ensuite par le calcul.
+:::
+
+## Question 5 : Étude algébrique
+
+::: methode
+On exprime $v_{n+1}$ en fonction de $v_n$, puis on revient à $u_n = v_n + 2$.
+:::
+
+::: etape a) Suite géométrique
+$$
+\begin{aligned}
+v_{n+1} &= u_{n+1} - 2 \\
+&= \frac{1}{2}u_n + 1 - 2 \\
+&= \frac{1}{2}(u_n - 2) \\
+&= \frac{1}{2}v_n
+\end{aligned}
+$$
+$(v_n)$ est géométrique de raison $\frac{1}{2}$ et de premier terme $v_0 = 1 - 2 = -1$.
+:::
+
+::: etape a) Expression de $u_n$
+$v_n = -\left(\frac{1}{2}\right)^n$, donc $u_n = 2 - \left(\frac{1}{2}\right)^n$.
+
+Vérification : $u_3 = 2 - \frac{1}{8} = \frac{15}{8}$.
+:::
+
+::: etape b) Sens de variation
+$$
+\begin{aligned}
+u_{n+1} - u_n &= -\left(\frac{1}{2}\right)^{n+1} + \left(\frac{1}{2}\right)^n \\
+&= \left(\frac{1}{2}\right)^n \left(1 - \frac{1}{2}\right) \\
+&= \left(\frac{1}{2}\right)^{n+1} \gt 0
+\end{aligned}
+$$
+La suite est strictement croissante.
+:::
+
+::: etape b) Écart avec $2$
+$2 - u_n = \left(\frac{1}{2}\right)^n \gt 0$, donc $u_n \lt 2$ pour tout $n$ ; et $\left(\frac{1}{2}\right)^n$ se rapproche de $0$ (raison comprise entre $0$ et $1$) : par exemple $2 - u_{10} = \frac{1}{1\,024} \lt 0{,}001$.
+:::
+
+::: resultat
+$u_n = 2 - \left(\frac{1}{2}\right)^n$ : la suite est strictement croissante, ses termes restent inférieurs à $2$ et s’en rapprochent autant qu’on le veut.
+:::
+
+::: attention Erreur fréquente
+Croire que $\left(\frac{1}{2}\right)^n$ peut devenir négatif : c’est un nombre positif qui se rapproche de $0$, donc $u_n$ reste inférieur à $2$.
+:::
+
+::: retenir
+- Construction en escalier : on monte jusqu’à la courbe, puis on revient sur la droite $y = x$.
+- La solution de $f(x) = x$ donne la valeur dont les termes peuvent se rapprocher.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_1 = \frac{3}{2}$, $u_2 = \frac{7}{4}$, $u_3 = \frac{15}{8}$.
+2. Escalier : abscisses $1$ ; $1{,}5$ ; $1{,}75$ ; $1{,}875$.
+3. $x = 2$ : abscisse du point d’intersection de la courbe de $f$ et de $\Delta$.
+4. Suite croissante, dont les termes se rapprochent de $2$.
+5. a) $v_{n+1} = \frac{1}{2}v_n$, $v_0 = -1$, $u_n = 2 - \left(\frac{1}{2}\right)^n$ ; b) $u_{n+1} - u_n = \left(\frac{1}{2}\right)^{n+1} \gt 0$ et $2 - u_n = \left(\frac{1}{2}\right)^n$.
+
+===
+
+=== Problème - Deux contrats de salaire : croissance linéaire ou exponentielle
+Id: 1362
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une entreprise propose deux contrats à un nouveau salarié, avec un salaire annuel de $24\,000$ € la première année.
+
+- **Contrat A** : le salaire annuel augmente de $1\,000$ € chaque année.
+- **Contrat B** : le salaire annuel augmente de $4\,\%$ chaque année.
+
+On note $a_n$ et $b_n$ les salaires annuels (en euros) de l’année numéro $n + 1$ ; ainsi $a_0 = b_0 = 24\,000$.
+
+**Partie A — Modélisation**
+
+1. Déterminer la nature des suites $(a_n)$ et $(b_n)$, puis exprimer $a_n$ et $b_n$ en fonction de $n$.
+
+2. Calculer $a_n$ et $b_n$ pour $n$ allant de $0$ à $6$ (arrondir à l’euro). À partir de quelle année le contrat B offre-t-il le meilleur salaire annuel ?
+
+3. Calculer, pour chaque contrat, le total des salaires perçus sur les $10$ premières années. Quel contrat est le plus avantageux sur cette durée ?
+
+**Partie B — Algorithme**
+
+4. Écrire une fonction Python `annee(A)` qui renvoie le premier rang $n$ tel que $b_n \ge A$.
+
+5. Que renvoie `annee(40000)` ? Comparer avec le contrat A.
+
+Étapes:
+<!-- optitab:1 -->
+**Partie A : Modélisation**
+
+## Question 1 : Nature des suites
+
+::: methode
+Augmentation fixe : suite arithmétique ; augmentation en pourcentage : suite géométrique de raison $1 + \frac{t}{100}$.
+:::
+
+::: etape Contrat A
+$a_{n+1} = a_n + 1\,000$ : $(a_n)$ est arithmétique de raison $1\,000$, donc $a_n = 24\,000 + 1\,000n$.
+:::
+
+::: etape Contrat B
+$b_{n+1} = 1{,}04\,b_n$ : $(b_n)$ est géométrique de raison $1{,}04$, donc $b_n = 24\,000 \times 1{,}04^n$.
+:::
+
+::: resultat
+$a_n = 24\,000 + 1\,000n$ (croissance linéaire) et $b_n = 24\,000 \times 1{,}04^n$ (croissance exponentielle).
+:::
+
+::: attention Erreur fréquente
+Modéliser le contrat B par $24\,000 + 0{,}04n$ : une hausse de $4\,\%$ multiplie par $1{,}04$, d’où une suite géométrique.
+:::
+
+## Question 2 : Comparaison année par année
+
+::: methode
+On calcule les termes à la calculatrice, puis on compare colonne par colonne.
+:::
+
+::: etape Tableau de valeurs
+| $n$ | $a_n$ | $b_n$ (arrondi) |
+|---|---|---|
+| $0$ | $24\,000$ | $24\,000$ |
+| $1$ | $25\,000$ | $24\,960$ |
+| $2$ | $26\,000$ | $25\,958$ |
+| $3$ | $27\,000$ | $26\,997$ |
+| $4$ | $28\,000$ | $28\,077$ |
+| $5$ | $29\,000$ | $29\,200$ |
+| $6$ | $30\,000$ | $30\,368$ |
+:::
+
+[IMAGE_1]
+
+::: etape Lecture
+$b_3 \lt a_3$ mais $b_4 \gt a_4$ : le rang $n = 4$ correspond à la cinquième année.
+:::
+
+::: resultat
+Le contrat B offre le meilleur salaire annuel à partir de la cinquième année ($n = 4$).
+:::
+
+::: attention Erreur fréquente
+Confondre rang et année : $n = 4$ correspond à la cinquième année, car $a_0$ est le salaire de la première année.
+:::
+
+## Question 3 : Total sur $10$ ans
+
+::: methode
+Les $10$ premières années correspondent aux rangs $0$ à $9$ : on utilise les formules de somme.
+:::
+
+::: etape Contrat A
+$a_9 = 33\,000$, donc
+$$
+\begin{aligned}
+a_0 + \cdots + a_9 &= 10 \times \frac{24\,000 + 33\,000}{2} \\
+&= 285\,000
+\end{aligned}
+$$
+:::
+
+::: etape Contrat B
+$$
+\begin{aligned}
+b_0 + \cdots + b_9 &= 24\,000 \times \frac{1 - 1{,}04^{10}}{1 - 1{,}04} \\
+&\approx 288\,147
+\end{aligned}
+$$
+:::
+
+::: resultat
+Sur $10$ ans : environ $285\,000$ € avec le contrat A et $288\,147$ € avec le contrat B, qui est le plus avantageux.
+:::
+
+::: attention Erreur fréquente
+Il y a $10$ années, donc $10$ termes : on s’arrête à $a_9$ et $b_9$, d’où l’exposant $10$ dans la formule.
+:::
+
+**Partie B : Algorithme**
+
+## Question 4 : Fonction de seuil
+
+::: methode
+Tant que $b \lt A$, on multiplie par $1{,}04$ et on compte les années.
+:::
+
+::: etape Programme
+```python
+def annee(A):
+    n = 0
+    b = 24000
+    while b < A:
+        b = 1.04 * b
+        n = n + 1
+    return n
+```
+:::
+
+::: resultat
+`annee(A)` renvoie le premier rang $n$ tel que $b_n \ge A$.
+:::
+
+::: attention Erreur fréquente
+Croire que la fonction renvoie un salaire : elle renvoie le **rang** $n$ du premier salaire supérieur ou égal à $A$.
+:::
+
+## Question 5 : Seuil de $40\,000$ €
+
+::: methode
+On encadre avec la calculatrice, puis on résout l’inéquation pour le contrat A.
+:::
+
+::: etape Contrat B
+$b_{13} \approx 39\,962 \lt 40\,000$ et $b_{14} \approx 41\,560 \ge 40\,000$ : `annee(40000)` renvoie $14$.
+:::
+
+::: etape Contrat A
+$24\,000 + 1\,000n \ge 40\,000 \iff n \ge 16$.
+:::
+
+::: resultat
+Le contrat B atteint $40\,000$ € au rang $14$ (15e année), le contrat A au rang $16$ (17e année).
+:::
+
+::: attention Erreur fréquente
+Chercher le seuil du contrat A avec un programme : $24\,000 + 1\,000n \geq 40\,000$ donne directement $n \geq 16$.
+:::
+
+::: retenir
+- Augmentation fixe en euros : suite arithmétique ; augmentation en pourcentage : suite géométrique.
+- À long terme, une croissance exponentielle finit par dépasser une croissance linéaire.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $a_n = 24\,000 + 1\,000n$ (arithmétique) ; $b_n = 24\,000 \times 1{,}04^n$ (géométrique).
+
+2. Le contrat B est meilleur à partir de $n = 4$ (cinquième année).
+
+3. $285\,000$ € (A) contre environ $288\,147$ € (B) : B est plus avantageux.
+
+4. Boucle `while b < A:` avec `b = 1.04 * b` et un compteur.
+
+5. `annee(40000)` renvoie $14$ ; le contrat A n’atteint $40\,000$ € qu’au rang $16$.
+
+===
+
+=== Problème - Adhérents d’un club : suite récurrente et programme Python
+Id: 1347
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un club compte $100$ adhérents en 2025. Chaque année, $20\,\%$ des adhérents ne renouvellent pas leur inscription et $40$ nouveaux adhérents s’inscrivent. On note $u_n$ le nombre d’adhérents en $2025 + n$ (modèle : les valeurs ne sont pas forcément entières).
+
+On utilisera la fonction Python suivante :
+
+```python
+def terme(n):
+    u = 100
+    for k in range(n):
+        u = 0.8 * u + 40
+    return u
+```
+
+1. Justifier que $u_{n+1} = 0{,}8u_n + 40$, puis calculer $u_1$, $u_2$ et $u_3$.
+2. Que renvoie `terme(3)` ?
+3. Écrire une fonction `liste(n)` qui renvoie la liste $[u_0, u_1, \ldots, u_n]$. Avec `liste(15)`, conjecturer le comportement de la suite quand $n$ devient grand.
+4. Écrire une fonction `seuil(A)` qui renvoie le premier rang $n$ tel que $u_n \ge A$. En quelle année le club atteindra-t-il $190$ adhérents ?
+5. (Indépendante) La **factorielle** de $n$ est $n! = 1 \times 2 \times \cdots \times n$, avec $0! = 1$ ; ainsi $(n + 1)! = (n + 1) \times n!$. Écrire une fonction `fact(n)` et calculer $10!$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Relation de récurrence
+
+::: methode
+Garder $80\,\%$ des adhérents, c’est multiplier par $0{,}8$ ; on ajoute ensuite les $40$ nouveaux.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+u_1 &= 0{,}8 \times 100 + 40 = 120 \\
+u_2 &= 0{,}8 \times 120 + 40 = 136 \\
+u_3 &= 0{,}8 \times 136 + 40 = 148{,}8
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_{n+1} = 0{,}8u_n + 40$ ; $u_1 = 120$, $u_2 = 136$, $u_3 = 148{,}8$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_{n+1} = 0{,}2u_n + 40$ : $20\,\%$ partent, donc $80\,\%$ restent ; on multiplie par $0{,}8$.
+:::
+
+## Question 2 : Lecture d’une fonction
+
+::: methode
+La boucle `for k in range(n)` s’exécute $n$ fois : elle applique $n$ fois la relation de récurrence à partir de $u_0 = 100$.
+:::
+
+::: etape Exécution pour $n = 3$
+La variable `u` prend successivement les valeurs $100$, $120$, $136$, $148{,}8$.
+:::
+
+::: resultat
+`terme(3)` renvoie $u_3 = 148{,}8$.
+:::
+
+::: attention Erreur fréquente
+Croire que `terme(3)` renvoie trois termes : la fonction renvoie la seule valeur $u_3 = 148{,}8$.
+:::
+
+## Question 3 : Liste des termes
+
+::: methode
+On part d’une liste contenant $u_0$ et on ajoute chaque nouveau terme avec `append`.
+:::
+
+::: etape Programme
+```python
+def liste(n):
+    u = 100
+    L = [u]
+    for k in range(n):
+        u = 0.8 * u + 40
+        L.append(u)
+    return L
+```
+:::
+
+::: etape Valeurs obtenues (arrondies)
+| $n$ | $u_n$ |
+|---|---|
+| $5$ | $167{,}2$ |
+| $10$ | $189{,}3$ |
+| $15$ | $196{,}5$ |
+:::
+
+::: resultat
+Conjecture : la suite est croissante et ses termes se rapprochent de $200$ (solution de $0{,}8x + 40 = x$).
+:::
+
+::: attention Erreur fréquente
+Conjecturer que les termes dépassent $200$ : $200$ est la solution de $0{,}8x + 40 = x$, et les termes s’en rapprochent par valeurs inférieures.
+:::
+
+## Question 4 : Algorithme de seuil
+
+::: methode
+Boucle `while` : tant que $u \lt A$, on calcule le terme suivant et on compte les rangs.
+:::
+
+::: etape Programme
+```python
+def seuil(A):
+    n = 0
+    u = 100
+    while u < A:
+        u = 0.8 * u + 40
+        n = n + 1
+    return n
+```
+:::
+
+::: etape Valeur pour $A = 190$
+$u_{10} \approx 189{,}26 \lt 190$ et $u_{11} \approx 191{,}41 \ge 190$ : `seuil(190)` renvoie $11$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le club atteint $190$ adhérents en $2025 + 11 = 2036$.
+:::
+
+::: attention Erreur fréquente
+Répondre $11$ au lieu de l’année : le rang $n = 11$ correspond à l’année $2025 + 11 = 2036$.
+:::
+
+## Question 5 : Factorielle
+
+::: methode
+On multiplie successivement par $1$, $2$, …, $n$ en partant de $1$.
+:::
+
+::: etape Programme
+```python
+def fact(n):
+    f = 1
+    for k in range(1, n + 1):
+        f = f * k
+    return f
+```
+:::
+
+::: resultat
+`fact(10)` renvoie $10! = 3\,628\,800$.
+:::
+
+::: attention Erreur fréquente
+`range(1, n + 1)` parcourt les entiers de $1$ à $n$ inclus : avec `range(1, n)`, on oublierait le facteur $n$.
+:::
+
+::: retenir
+- « On perd $20\,\%$ » : on multiplie par $0{,}8$ ; « on ajoute $40$ » : on ajoute ensuite.
+- Seuil : boucle `while` qui s’arrête au premier rang qui convient.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_{n+1} = 0{,}8u_n + 40$ ; $u_1 = 120$, $u_2 = 136$, $u_3 = 148{,}8$.
+2. `terme(3)` renvoie $148{,}8$.
+3. Fonction `liste` avec `append` ; les termes semblent croître et se rapprocher de $200$.
+4. `seuil(190)` renvoie $11$ : en 2036.
+5. $10! = 3\,628\,800$.
+
+===
+
+=== DS - Variations, rebonds d'une balle et seuil
+Id: 1351
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Ce devoir porte sur l’ensemble du chapitre : sens de variation, suites géométriques, sommes et algorithme de seuil.
+
+**Partie A — Une suite définie explicitement**
+
+On considère la suite $(u_n)$ définie pour tout entier naturel $n$ par $u_n = n^2 - 6n + 5$.
+
+1. Calculer $u_0$, $u_1$, $u_2$, $u_3$ et $u_4$.
+
+2. Montrer que, pour tout entier naturel $n$, $u_{n+1} - u_n = 2n - 5$.
+
+3. En déduire le sens de variation de la suite $(u_n)$.
+
+**Partie B — Les rebonds d’une balle**
+
+On lâche une balle d’une hauteur de $2$ m. À chaque rebond, elle remonte à $80\,\%$ de la hauteur d’où elle est tombée. On note $h_0 = 2$ et $h_n$ la hauteur, en mètres, atteinte après le $n$-ième rebond.
+
+[IMAGE_1]
+
+4. Calculer $h_1$ et $h_2$.
+
+5. Justifier que la suite $(h_n)$ est géométrique, puis exprimer $h_n$ en fonction de $n$.
+
+6. Déterminer le sens de variation de la suite $(h_n)$.
+
+7. Calculer la distance totale parcourue par la balle entre le lâcher et le moment où elle touche le sol pour la sixième fois. Arrondir au centimètre.
+
+**Partie C — Algorithme de seuil**
+
+On souhaite connaître le premier rebond après lequel la balle remonte à moins de $10$ cm.
+
+8. Compléter la fonction Python suivante pour qu’elle renvoie ce numéro de rebond.
+
+```python
+def seuil():
+    n = 0
+    h = 2
+    while ...:
+        h = ...
+        n = n + 1
+    return n
+```
+
+9. Quelle valeur la fonction renvoie-t-elle ? Justifier par un calcul.
+
+Étapes:
+<!-- optitab:1 -->
+**Partie A : Une suite définie explicitement**
+
+## Question 1 : Premiers termes
+
+::: methode
+Forme explicite : on remplace $n$ par sa valeur dans $n^2 - 6n + 5$.
+:::
+
+::: etape Calculs
+| $n$ | $u_n$ |
+|---|---|
+| $0$ | $5$ |
+| $1$ | $0$ |
+| $2$ | $-3$ |
+| $3$ | $-4$ |
+| $4$ | $-3$ |
+
+Par exemple, $u_3 = 9 - 18 + 5 = -4$.
+:::
+
+::: resultat
+$u_0 = 5$, $u_1 = 0$, $u_2 = -3$, $u_3 = -4$, $u_4 = -3$.
+:::
+
+::: attention Erreur fréquente
+Oublier la priorité du carré : $u_3 = 3^2 - 6 \times 3 + 5 = 9 - 18 + 5 = -4$.
+:::
+
+## Question 2 : Calcul de $u_{n+1} - u_n$
+
+::: methode
+On remplace $n$ par $n + 1$ dans la formule, puis on développe et on réduit.
+:::
+
+::: etape Développement
+$$
+\begin{aligned}
+u_{n+1} &= (n + 1)^2 - 6(n + 1) + 5 \\
+&= n^2 + 2n + 1 - 6n - 6 + 5 \\
+&= n^2 - 4n \\
+u_{n+1} - u_n &= n^2 - 4n - (n^2 - 6n + 5) \\
+&= 2n - 5
+\end{aligned}
+$$
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $u_{n+1} - u_n = 2n - 5$.
+:::
+
+::: attention Erreur fréquente
+Développer $(n + 1)^2$ en $n^2 + 1$ : $(n + 1)^2 = n^2 + 2n + 1$, d’où $u_{n+1} - u_n = 2n + 1 - 6 = 2n - 5$.
+:::
+
+## Question 3 : Sens de variation
+
+::: methode
+On étudie le signe de $2n - 5$ pour $n$ **entier**.
+:::
+
+::: etape Signe de $2n - 5$
+$2n - 5 \gt 0 \iff n \gt 2{,}5 \iff n \ge 3$ (car $n$ est entier).
+- Pour $n \in \{0\,;1\,;2\}$ : $u_{n+1} - u_n \lt 0$, donc $u_0 \gt u_1 \gt u_2 \gt u_3$.
+- Pour $n \ge 3$ : $u_{n+1} - u_n \gt 0$, donc $u_3 \lt u_4 \lt u_5 \lt \cdots$
+:::
+
+[IMAGE_2]
+
+::: resultat
+La suite $(u_n)$ est strictement décroissante jusqu’au rang $3$, puis strictement croissante à partir du rang $3$ : elle n’est pas monotone, et son plus petit terme est $u_3 = -4$.
+:::
+
+::: attention Erreur fréquente
+Conclure « décroissante » au vu des premiers termes : $2n - 5$ change de signe entre $n = 2$ et $n = 3$, la suite n’est pas monotone.
+:::
+
+**Partie B : Les rebonds d’une balle**
+
+## Question 4 : Premières hauteurs
+
+::: methode
+Remonter à $80\,\%$ de la hauteur, c’est multiplier cette hauteur par $0{,}8$.
+:::
+
+::: etape Calculs
+$h_1 = 0{,}8 \times 2 = 1{,}6$ et $h_2 = 0{,}8 \times 1{,}6 = 1{,}28$.
+:::
+
+::: resultat
+$h_1 = 1{,}6$ m et $h_2 = 1{,}28$ m.
+:::
+
+::: attention Erreur fréquente
+Calculer $2 - 0{,}8$ : la balle remonte à $80\,\%$ de la hauteur précédente, donc $h_1 = 2 \times 0{,}8 = 1{,}6$ m.
+:::
+
+## Question 5 : Nature de la suite
+
+::: methode
+Une suite géométrique s’obtient en multipliant toujours par le même nombre.
+:::
+
+::: etape Relation de récurrence
+Pour tout $n$, $h_{n+1} = 0{,}8 \times h_n$ : la suite $(h_n)$ est géométrique de raison $q = 0{,}8$ et de premier terme $h_0 = 2$.
+:::
+
+::: resultat
+$$h_n = 2 \times 0{,}8^n$$
+:::
+
+::: attention Erreur fréquente
+Écrire $h_n = 2 \times 0{,}8^{n-1}$ : le premier terme est $h_0 = 2$, donc l’exposant est $n$.
+:::
+
+## Question 6 : Sens de variation
+
+::: methode
+Suite géométrique de premier terme positif : on compare la raison à $1$.
+:::
+
+::: etape Justification
+$$
+\begin{aligned}
+h_{n+1} - h_n &= 2 \times 0{,}8^n \times (0{,}8 - 1) \\
+&= -0{,}4 \times 0{,}8^n
+\end{aligned}
+$$
+Ce nombre est strictement négatif pour tout $n$.
+:::
+
+::: resultat
+La suite $(h_n)$ est strictement décroissante ($h_0 \gt 0$ et $0 \lt q \lt 1$).
+:::
+
+::: attention Erreur fréquente
+Dire qu’une suite géométrique de premier terme positif est toujours croissante : avec $0 < q < 1$, elle est décroissante.
+:::
+
+## Question 7 : Distance totale parcourue
+
+::: methode
+On décompose le trajet : la chute initiale, puis, pour chaque rebond, une montée et une descente de même hauteur.
+:::
+
+::: etape Décomposition du trajet
+- Chute initiale : $2$ m ; la balle touche le sol pour la 1re fois.
+- Rebond numéro $k$ : montée de $h_k$ puis descente de $h_k$ ; la balle touche le sol pour la $(k + 1)$-ième fois.
+
+La sixième arrivée au sol a lieu à la fin du 5e rebond :
+$$D = 2 + 2(h_1 + h_2 + h_3 + h_4 + h_5)$$
+:::
+
+[IMAGE_3]
+
+::: etape Somme géométrique
+$h_1 + \cdots + h_5$ compte $5$ termes, de premier terme $h_1 = 1{,}6$ et de raison $0{,}8$ :
+$$
+\begin{aligned}
+h_1 + \cdots + h_5 &= 1{,}6 \times \frac{1 - 0{,}8^5}{1 - 0{,}8} \\
+&= 1{,}6 \times \frac{0{,}67232}{0{,}2} \\
+&= 5{,}37856
+\end{aligned}
+$$
+:::
+
+::: etape Distance
+$D = 2 + 2 \times 5{,}37856 = 12{,}75712$.
+:::
+
+::: resultat
+La balle parcourt environ $12{,}76$ m.
+:::
+
+::: attention Erreur fréquente
+La somme commence à $h_1$ et non à $h_0$ : la hauteur de départ $2$ m n’est parcourue qu’une fois (en descente).
+:::
+
+**Partie C : Algorithme de seuil**
+
+## Question 8 : Compléter la fonction
+
+::: methode
+La boucle `while` continue **tant que** la condition d’arrêt n’est pas atteinte, c’est-à-dire tant que $h \ge 0{,}1$.
+:::
+
+::: etape Programme complété
+```python
+def seuil():
+    n = 0
+    h = 2
+    while h >= 0.1:
+        h = 0.8 * h
+        n = n + 1
+    return n
+```
+:::
+
+::: resultat
+Condition `h >= 0.1` et mise à jour `h = 0.8 * h`.
+:::
+
+::: attention Erreur fréquente
+Écrire la condition d’arrêt `h < 0.1` dans le `while` : la boucle continue **tant que** `h >= 0.1`.
+:::
+
+## Question 9 : Valeur renvoyée
+
+::: methode
+On cherche le premier entier $n$ tel que $2 \times 0{,}8^n \lt 0{,}1$, à l’aide de la calculatrice.
+:::
+
+::: etape Encadrement
+$h_{13} = 2 \times 0{,}8^{13} \approx 0{,}110 \ge 0{,}1$ et $h_{14} = 2 \times 0{,}8^{14} \approx 0{,}088 \lt 0{,}1$.
+:::
+
+::: resultat
+La fonction renvoie $14$ : c’est après le 14e rebond que la balle remonte pour la première fois à moins de $10$ cm.
+:::
+
+::: attention Erreur fréquente
+Confondre le nombre de rebonds et la hauteur : la fonction renvoie le compteur, ici $14$, car $2 \times 0{,}8^{13} \approx 0{,}11$ et $2 \times 0{,}8^{14} \approx 0{,}09$.
+:::
+
+::: retenir
+- Sens de variation : signe de $u_{n+1} - u_n$ ; une suite peut ne pas être monotone.
+- Rebonds à $80\,\%$ : suite géométrique de raison $0{,}8$ ; seuil : boucle `while` avec un compteur.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_0 = 5$, $u_1 = 0$, $u_2 = -3$, $u_3 = -4$, $u_4 = -3$.
+
+2. $u_{n+1} - u_n = 2n - 5$.
+
+3. Strictement décroissante jusqu’au rang $3$, strictement croissante à partir du rang $3$.
+
+4. $h_1 = 1{,}6$ m, $h_2 = 1{,}28$ m.
+
+5. Géométrique de raison $0{,}8$ : $h_n = 2 \times 0{,}8^n$.
+
+6. Strictement décroissante.
+
+7. $D = 2 + 2(h_1 + \cdots + h_5) \approx 12{,}76$ m.
+
+8. `while h >= 0.1:` et `h = 0.8 * h`.
+
+9. $14$.

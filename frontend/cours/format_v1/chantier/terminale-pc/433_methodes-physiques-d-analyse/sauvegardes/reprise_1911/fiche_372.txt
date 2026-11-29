@@ -1,0 +1,71 @@
+Titre: Résumé : Méthodes physiques d'analyse
+
+<!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : absorbance et loi de Beer-Lambert, conductance, conductivité et loi de Kohlrausch, équation d’état du gaz parfait, dosage par étalonnage, spectroscopies IR et UV-visible. Programme de Terminale, spécialité physique-chimie.
+:::
+
+## I. Absorbance et loi de Beer-Lambert
+
+::: formule
+$A = \log\left(\dfrac{I_0}{I}\right) = \varepsilon(\lambda) \times \ell \times c$
+:::
+
+1. $A$ sans unité ; $\varepsilon$ en $\mathrm{L\cdot mol^{-1}\cdot cm^{-1}}$ ; $\ell$ en $\mathrm{cm}$ ; $c$ en $\mathrm{mol\cdot L^{-1}}$.
+2. Validité : solution **diluée** ($A \lesssim 1{,}5$), lumière monochromatique, solution limpide. Absorbances **additives** si plusieurs espèces absorbent.
+3. Mesure à $\lambda_{\max}$ (sensibilité maximale), après le **blanc** fait avec le solvant.
+4. Couleur perçue = couleur **complémentaire** de la couleur la plus absorbée.
+
+[IMAGE_1]
+
+## II. Conductance, conductivité, loi de Kohlrausch
+
+::: formule
+$G = \dfrac{I}{U} = \sigma \times \dfrac{S}{L}$ et $\sigma = \displaystyle\sum_i \lambda_i\,[X_i]$
+:::
+
+1. $G$ en $\mathrm{S}$ ; $\sigma$ en $\mathrm{S\cdot m^{-1}}$ ; $\lambda_i$ en $\mathrm{S\cdot m^2\cdot mol^{-1}}$ ; $[X_i]$ en $\mathrm{mol\cdot m^{-3}}$.
+2. $1\ \mathrm{mmol\cdot L^{-1}} = 1\ \mathrm{mol\cdot m^{-3}}$ ; $1\ \mathrm{mS\cdot cm^{-1}} = 0{,}1\ \mathrm{S\cdot m^{-1}}$.
+3. Mesure de $G$ sous tension **alternative** (pas d’électrolyse), à température constante.
+4. Validité : solutions **diluées** ($c \lesssim 10^{-2}\ \mathrm{mol\cdot L^{-1}}$). Un seul soluté : $\sigma = k\,c$.
+
+## III. Dosage par étalonnage
+
+[IMAGE_2]
+
+1. Gamme d’étalons (dilutions d’une solution mère) ; mesure de $A$ ou de $\sigma$ dans les mêmes conditions.
+2. Points alignés avec l’origine : modèle $y = k\,c$ (tableur, Python).
+3. Solution inconnue : $c = \dfrac{y}{k}$, mesure **dans la gamme** (sinon diluer, puis multiplier par $F$).
+
+## IV. Quantité de matière d’un gaz
+
+::: formule
+$p \times V = n \times R \times T$
+:::
+
+1. Unités SI : $p$ en $\mathrm{Pa}$, $V$ en $\mathrm{m^3}$, $T$ en $\mathrm{K}$ ($T = \theta + 273{,}15$), $R = 8{,}314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}}$.
+2. Valable sous faible pression (quelques bars au plus).
+3. Gaz formé en récipient fermé ($V$ et $T$ constants) : $n_\text{gaz} = \dfrac{\Delta p \times V}{R\,T}$.
+
+## V. Spectroscopies
+
+[IMAGE_3]
+
+1. **IR** : transmittance en fonction du nombre d’onde $\sigma = \dfrac{1}{\lambda}$ (en $\mathrm{cm^{-1}}$, axe vers la gauche) ; une bande = un creux.
+2. Bandes clés : $\mathrm{O{-}H}$ alcool lié $3\,200$–$3\,400$ (large) ; $\mathrm{O{-}H}$ acide $2\,500$–$3\,200$ (très large) ; $\mathrm{N{-}H}$ $3\,100$–$3\,500$ ; $\mathrm{C{=}O}$ $1\,650$–$1\,740$ (forte) ; $\mathrm{C{-}H}$ d’aldéhyde $2\,650$–$2\,800$.
+3. Zone d’empreinte ($\lt 1\,500\ \mathrm{cm^{-1}}$) : identification par comparaison avec un spectre de référence.
+4. **UV-visible** : $\lambda_{\max}$ et allure du spectre comparés à des données tabulées → identification d’une espèce.
+
+## VI. Les pièges à éviter
+
+::: attention Les 5 erreurs classiques
+1. Oublier le blanc, ou changer de cuve ou de longueur d’onde entre l’étalonnage et la mesure.
+2. Exploiter une absorbance trop grande ou une solution trop concentrée : hors du domaine de validité, il faut diluer.
+3. Laisser les concentrations en $\mathrm{mol\cdot L^{-1}}$ dans la loi de Kohlrausch au lieu de $\mathrm{mol\cdot m^{-3}}$.
+4. Garder la température en $^\circ\mathrm{C}$, le volume en litres ou la pression en $\mathrm{hPa}$ dans $p\,V = n\,R\,T$.
+5. Confondre couleur absorbée et couleur perçue, ou lire l’axe d’un spectre IR dans le mauvais sens.
+:::
+
+::: remarque Réflexe
+Une grandeur physique mesurée → la loi qui la relie à la concentration → ses conditions de validité → une gamme d’étalons pour l’exploiter.
+:::

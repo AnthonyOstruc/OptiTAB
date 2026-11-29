@@ -49,3 +49,14 @@ Progression : 3 Découverte, 3 Entraînement, 3 Problème, 1 Synthèse. Chaque c
 
 ## Historique : 1er novembre 2026
 Notion 129 — prête le 1er novembre 2026. Cours réécrit, fiche compacte, 21 exercices (sept familles × trois parcours), 1 figure. Sauvegardes dans `sauvegardes/avant_revision_20261030`.
+
+## Reprise des schémas — 17/11 8 h 26
+- 5 schémas ajoutés : 1 dans le cours (partie VI, tableau des masses : 4 kg 60 g = 4,060 kg) et 4 dans des corrigés d'exercices qui n'en avaient pas (3169 Q4, 3172 Q1, 3173 Q3, 3174 Q1).
+- Contrôles : verif_129 196/0 ; verifier_notion OK ; controle_apercu OK (controle_pedagogie : cours 10 288 car., corrigé moyen 2 923 — antérieur, à revoir).
+- MISE EN LIGNE le 17/11 à 8 h 26 (sauvegarde avant_import_20261117-082550.json).
+
+## Reprise des schémas — 17/11 10 h 17
+Relecture question par question : 1 schéma ajouté (3170 Q5, deux carrés de 100 : 0,6 = 60 petits carrés contre 0,06 = 6 petits carrés). Tableaux de numération, règle graduée et grands nombres avaient déjà leurs schémas. Contrôles : notion OK, aperçu OK, verif 196/196 ; pédagogie toujours sous le seuil de longueur du cours (10 288 car.), comme avant : à revoir. Mis en ligne (sauvegarde avant_import_20261117-101726.json).
+
+## Reprise des schémas — 17/11 22 h 24
+rien de faux (79 calculs refaits, données réelles vérifiées) ; 5 erreurs fréquentes placées sous leur question, 3 ajoutées ; « 1 = 10 dixièmes » écrit « 1 unité = 10 dixièmes » (exercice et cours) ; règle à loupe (3177 et cours) : le pointillé traversait le nombre 3, il part maintenant sous les nombres. Format 6e conservé (seuils du contrôle de profondeur créés après la 6e, non visés par cette passe)

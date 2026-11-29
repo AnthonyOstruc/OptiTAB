@@ -280,6 +280,23 @@ ck(max(fig.LOI_N5.values()) < 0.155 and max(fig.LOI_N6.values()) < 0.205, "figur
 ck("(0,-1.5)" not in fig.FIGURES["n2_loi"] and "(-1,0.5) (0,0.3) (4,0.2)" in fig.FIGURES["n2_loi"], "figure n2 : loi du gain")
 print(f"  enrichissement : {controles} contrôles, {len(erreurs) - nb_avant} erreur(s)")
 
+# ---------------------------------------------------------------- reprise 26/11 : cours VII-VIII, 823, erreurs fréquentes
+from fractions import Fraction as _F
+chk(_F(9, 36) == _F(1, 4) and 1 - _F(9, 36) == _F(3, 4), "cours VII encadrement 0,75")
+chk(_F(4, 25) == _F(16, 100), "cours VII P(X <= 5) <= 0,16")
+chk(abs(1 / (4 * 0.1 * 0.04 ** 2) - 1562.5) < 1e-9 and abs(1 / (4 * 0.05 * 0.04 ** 2) - 3125) < 1e-9, "cours VII tailles 1 563 et 3 125")
+chk(_F(1, 4) == _F(1, 2 ** 2), "cours VII VF1")
+chk(abs(0.04 / 0.5 ** 2 - 0.16) < 1e-12, "cours VIII Q1")
+chk(abs(0.04 / (100 * 0.05 ** 2) - 0.16) < 1e-12, "cours VIII Q2")
+chk(abs(0.04 / (0.05 * 0.05 ** 2) - 320) < 1e-9, "cours VIII Q3")
+chk(abs(0.2 / 10 - 0.02) < 1e-12, "cours VIII remarque")
+chk(_F(4, 16) == _F(1, 4), "823 A1")
+chk(abs(25 / 100 - 0.25) < 1e-12 and abs(25 / 400 - 0.0625) < 1e-12, "823 A4 figure")
+chk(abs(1.5 ** 2 / 9 - 0.25) < 1e-12, "EF 822 Q5")
+chk(abs(2.1 / 9 - 0.2333) < 1e-3 and abs(1 - 2.1 / 4 - 0.475) < 1e-12, "EF 5556 Q3-Q4")
+chk(abs(160 ** 0.5 - 12.65) < 0.01, "EF 5560 Q4")
+chk(abs(0.6 * 0.4 + 0.4 * 0.15 - 0.3) < 1e-12 and abs(1 - 4.2 / 16 - 0.7375) < 1e-12, "EF 5561 Q2 et Q7")
+
 print("OK : tout est vérifié" if not erreurs else f"{len(erreurs)} erreur(s)")
 for e in erreurs:
     print("  ✗", e)

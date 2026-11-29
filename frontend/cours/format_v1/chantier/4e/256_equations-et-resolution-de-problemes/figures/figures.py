@@ -487,3 +487,40 @@ def fig2620():
 
 
 FIGURES["ex2620_corrige"] = fig2620()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+# ================================================================== reprise des schémas (17/11)
+FIGURES["ex2606_q6_corrige"] = barres(
+    [(r"$x + 10$", [(1, "$x$", "x"), (2, "$10$", "n")]),
+     (r"$3x$", [(1, "$x$", "x"), (1, "$x$", "x"), (1, "$x$", "x")])],
+    1.3,
+    bas=[r"les deux barres ont la même longueur : les $10$ couvrent deux $x$",
+         vert(r"$2x = 10$, donc $x = 5$")])
+
+
+def moyenne_2617():
+    u, dx, larg = .14, .95, .3
+    notes = [("n° 1", 11), ("n° 2", 14), ("n° 3", 9), ("n° 4", 14)]
+    s = []
+    for k in range(0, 21, 5):
+        s.append(r"\draw[otMuted,line width=.5pt] (-.08,%s) -- (0,%s);" % (f(k * u), f(k * u)))
+        s.append(r"\node[anchor=east,text=otMuted,font=\small] at (-.12,%s) {%d};" % (f(k * u), k))
+    for i, (nom, v) in enumerate(notes):
+        x = (i + .7) * dx
+        fond, bord = ("otGreen!45", "otGreenDark") if i == 3 else ("otSky", "otNavy")
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.7pt] (%s,0) rectangle (%s,%s);" % (fond, bord, f(x - larg), f(x + larg), f(v * u)))
+        s.append(r"\node[anchor=north,text=otInk,font=\small] at (%s,-.08) {%s};" % (f(x), nom))
+        ecart = v - 12
+        if ecart:
+            s.append(r"\node[anchor=south,text=%s,font=\small] at (%s,%s) {$%+d$};" % ("otGreenDark" if ecart > 0 else "otOrange!85!black", f(x), f(max(v, 12) * u + .05), ecart))
+    W = 4.2 * dx
+    s.append(r"\draw[otMuted,line width=.6pt] (0,0) -- (%s,0);" % f(W))
+    s.append(r"\draw[otMuted,line width=.6pt] (0,0) -- (0,%s);" % f(20.5 * u))
+    s.append(r"\draw[otGreenDark,line width=1pt,dash pattern=on 4pt off 2.5pt] (0,%s) -- (%s,%s);" % (f(12 * u), f(W), f(12 * u)))
+    s.append(r"\node[anchor=west,text=otGreenDark] at (%s,%s) {moyenne visée : $12$};" % (f(W + .1), f(12 * u)))
+    s.append(r"\node[anchor=north west,text=otInk,align=left] at (-.4,-.55) {écarts à $12$ : $-1 + 2 - 3 = -2$ ; la dernière note doit rattraper $2$ points :\\\textcolor{otGreenDark}{$12 + 2 = 14$, comme $\dfrac{34 + x}{4} = 12$ donne $x = 48 - 34 = 14$}};")
+    return figure(s)
+
+
+FIGURES["ex2617_q3_corrige"] = moyenne_2617()

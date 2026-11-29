@@ -228,6 +228,10 @@ Le script de Tom dit $10$ pour $2$ (au lieu de $18$) : il ne programme pas le m�
 « demander … et attendre » est l'**entrée** du programme (la valeur tapée va dans **réponse**) ; « dire » est sa **sortie**. L'ordre des blocs traduit l'ordre des étapes du calcul.
 :::
 
+::: attention Erreur fréquente
+Mettre $4$ dans la case A : x doit d'abord recevoir le nombre tapé (**réponse**) ; sinon le script calcule toujours avec $4$, quel que soit le nombre choisi.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. A : réponse ; B : $4$ ; C : $3$
@@ -419,6 +423,10 @@ On remplace la condition par « (x < 10) ou (x = 10) » (en vert). Remplacer $10
 
 ::: retenir
 Pour tester un script qui contient une condition, essayer **toujours** la valeur frontière (ici $10$).
+:::
+
+::: attention Erreur fréquente
+Croire que le lutin dit « petit » pour $10$ : la condition « x < 10 » est **stricte**, $10 < 10$ est faux. La valeur frontière est la première à tester.
 :::
 
 Solution:
@@ -897,6 +905,10 @@ On remplace $3$ par $2$ (en vert) ; le script dit alors $0$ pour $35$ et $1$ pou
 « n est divisible par d » se programme avec la condition « (n modulo d) = 0 ».
 :::
 
+::: attention Erreur fréquente
+Confondre le quotient et le reste : « 18 modulo 3 » vaut $0$ (le reste), et non $6$ (le quotient).
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $1$
@@ -996,6 +1008,10 @@ Le lutin dit $1$ et $13$ : $13$ a exactement deux diviseurs, c'est un nombre pre
 
 ::: retenir
 Une boucle et un test « modulo » permettent d'énumérer les diviseurs d'un entier.
+:::
+
+::: attention Erreur fréquente
+Arrêter la boucle avant $12$ (par exemple à d $= 11$) : on oublierait le diviseur $12$. Un entier est toujours divisible par lui-même.
 :::
 
 Solution:
@@ -1189,6 +1205,10 @@ Le lutin finit en $(120\ ;\ 0)$ (flèche orange).
 Un bloc personnalisé sépare le **motif** (le carré) du **déplacement** entre deux motifs ; il doit ramener le lutin à son point de départ pour que la répétition soit régulière.
 :::
 
+::: attention Erreur fréquente
+Oublier le déplacement « avancer de 40 pas » entre deux carrés : les trois carrés seraient tracés exactement l'un sur l'autre.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Un carré de côté $30$ ; retour au point de départ, vers la droite
@@ -1229,6 +1249,14 @@ Le compteur doit partir de $0$ une seule fois, au début : il est donc placé av
 
 ## Question 2 : Le nombre aléatoire
 
+::: methode
+Un bloc « nombre aléatoire entre a et b » donne un entier au hasard, chaque entier de a à b ayant la même chance.
+:::
+
+::: etape Les valeurs possibles
+Entre $1$ et $6$ : les six faces d'un dé, chacune avec la probabilité $\dfrac{1}{6}$.
+:::
+
 ::: resultat
 Le lancer d'un dé équilibré : chaque entier de $1$ à $6$ a la même chance d'être choisi.
 :::
@@ -1266,6 +1294,10 @@ Non : sur $600$ lancers, la fréquence fluctue autour de la probabilité ; un é
 
 ::: retenir
 Simuler = **initialiser** le compteur avant la boucle, **compter** à chaque tour, **diviser** après la boucle.
+:::
+
+::: attention Erreur fréquente
+Placer « mettre succès à 0 » dans la boucle : le compteur serait remis à zéro à chaque lancer et vaudrait au plus $1$ à la fin.
 :::
 
 Solution:
@@ -1354,6 +1386,14 @@ Sommets : $(-40\ ;\ -25)$, $(40\ ;\ -25)$, $(40\ ;\ 25)$, $(-40\ ;\ 25)$ ; longu
 
 ## Question 5 : La position finale
 
+::: methode
+On regarde la position et l'orientation après le dernier bloc « tourner ».
+:::
+
+::: etape Le dernier passage
+Le dernier « avancer de 50 pas » ramène le lutin en $(-40\ ;\ -25)$, puis le quart de tour le tourne vers la droite.
+:::
+
 ::: resultat
 Le lutin revient en $(-40\ ;\ -25)$ et regarde vers la droite : quatre quarts de tour font un tour complet.
 :::
@@ -1417,6 +1457,14 @@ Guide dit $10$.
 
 ## Question 3 : Le rôle de « et attendre »
 
+::: methode
+« envoyer à tous … et attendre » envoie le message, puis attend que les scripts déclenchés soient finis.
+:::
+
+::: etape Ce qui est attendu
+Le message « départ » déclenche le script de Joueur ; Guide ne passe au bloc suivant qu'à la fin de ce script.
+:::
+
 ::: resultat
 Le script de Guide est suspendu jusqu'à ce que le script de Joueur, déclenché par « départ », soit **terminé** : le bloc « dire score » n'est exécuté qu'ensuite.
 :::
@@ -1443,6 +1491,10 @@ Guide dit $20$.
 
 ::: retenir
 Les messages servent à **synchroniser** les lutins ; « envoyer à tous … et attendre » garantit l'ordre des opérations.
+:::
+
+::: attention Erreur fréquente
+Croire que le script de Joueur démarre au clic sur le drapeau : il ne démarre que lorsqu'il **reçoit** le message « départ » envoyé par Guide.
 :::
 
 Solution:
@@ -1644,6 +1696,10 @@ Droite d'équation $y = x$ ; avec « répéter 8 fois » et « avancer de 15 pas
 Pour suivre un lutin, noter à chaque étape sa **position** et son **orientation**.
 :::
 
+::: attention Erreur fréquente
+Tourner deux fois dans le même sens : le lutin ferait demi-tour au lieu de reprendre la direction de départ, et le tracé ne serait plus un escalier.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $(20\ ;\ 20)$
@@ -1740,6 +1796,10 @@ Un polygone régulier à $36$ côtés, qui ressemble à un cercle ; périmètre 
 Polygone régulier à $n$ côtés : le lutin tourne de $\dfrac{360}{n}$ degrés, l'angle **extérieur**.
 :::
 
+::: attention Erreur fréquente
+Tourner de l'angle **intérieur** du polygone ($120^\circ$ pour l'hexagone) : le lutin tourne de l'angle **extérieur**, $\dfrac{360}{n}$, soit $60^\circ$ pour l'hexagone.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. Un hexagone régulier de côté $30$ ; $60^\circ$
@@ -1769,6 +1829,14 @@ Dans ce jeu, l'ordinateur choisit un nombre secret que le joueur doit deviner.
 Étapes:
 <!-- optitab:1 -->
 ## Question 1 : Le nombre secret
+
+::: methode
+On regarde où est placé le bloc : avant la boucle, il n'est exécuté qu'une seule fois.
+:::
+
+::: etape Son effet
+Il range dans secret un entier tiré au hasard entre $1$ et $100$.
+:::
 
 ::: resultat
 Ce bloc, exécuté une seule fois avant la boucle, choisit au hasard un entier entre $1$ et $100$ : c'est le nombre à deviner.
@@ -1827,6 +1895,10 @@ $7$ essais suffisent toujours. Cela vient de $2^6 = 64 < 100 \leq 2^7 = 128$.
 
 ::: retenir
 Couper en deux à chaque étape (la **dichotomie**) est la stratégie la plus rapide.
+:::
+
+::: attention Erreur fréquente
+Lire le message à l'envers : « Plus petit ! » décrit le nombre **secret** par rapport à la proposition. Pour $50$, le secret est plus petit que $50$.
 :::
 
 Solution:

@@ -37,3 +37,9 @@
 - Trois exercices passent en « Type brevet » (2356, 2357, 2358), conformément à la progression de la consigne.
 - 2357 (dé truqué) est gardé : probabilités non équiprobables dont la somme vaut 1, c'est au programme ; aucune probabilité conditionnelle dans la notion.
 - Les 6 images matplotlib en ligne (cours, fiche, 2342, 2345, 2346, 2347) ne sont plus appelées : elles sont remplacées par les nouvelles figures et seront supprimées à l'import.
+
+## Reprise des schémas — 17/11 14 h 56
+1 schéma au cours (partie I) : faces du dé partagées entre A (pair) et non A (impair), avec l'idée d'événements incompatibles
+
+## Passe finale — 18/11 10 h 02
+4 erreurs fréquentes ajoutées (2341, 2343, 2348, 2354) ; méthode + étape ajoutées à 23 questions ; schémas : les 3 roues refaites (la flèche visait la limite entre deux secteurs, un rayon à moitié recouvert) ; 112 calculs refaits, tous justes

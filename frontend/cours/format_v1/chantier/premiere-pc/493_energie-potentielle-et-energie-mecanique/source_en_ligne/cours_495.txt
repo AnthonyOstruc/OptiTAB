@@ -1,0 +1,221 @@
+Titre: Énergie potentielle et énergie mécanique
+
+<!-- optitab:1 -->
+::: objectifs
+Calculer une énergie potentielle de pesanteur ; définir l’énergie mécanique d’un système ; exploiter la conservation de l’énergie mécanique en l’absence de frottements ; relier la variation de l’énergie mécanique au travail des forces non conservatives ; effectuer un bilan énergétique, à la main ou avec un programme Python.
+:::
+
+::: prerequis
+- Énergie cinétique $E_c = \frac{1}{2} m v^2$ et théorème de l’énergie cinétique (chapitre précédent).
+- Travail d’une force constante ; travail du poids $W_{AB}(\vec P) = m g (z_A - z_B)$.
+- Lecture de graphiques et de tableaux de valeurs.
+:::
+
+Une bille lâchée accélère, un pendule oscille, un wagon de montagnes russes remonte une bosse en ralentissant : dans chaque cas, de l’énergie passe d’une forme à une autre. Le chapitre précédent a montré que le travail du poids ne dépend que des altitudes. On peut donc associer au système une énergie qui ne dépend que de sa position : l’**énergie potentielle de pesanteur**. Ajoutée à l’énergie cinétique, elle forme l’**énergie mécanique**, une grandeur qui se conserve… tant qu’il n’y a pas de frottements.
+
+## I. L’énergie potentielle de pesanteur
+
+::: definition Énergie potentielle de pesanteur
+Au voisinage de la Terre, un système de masse $m$, dont le centre de gravité est à l’altitude $z$ sur un axe vertical orienté vers le haut, possède l’énergie potentielle de pesanteur :
+$$E_{pp} = m g z$$
+avec $E_{pp}$ en joules, $m$ en kg, $g = 9{,}8\ \mathrm{N \cdot kg^{-1}}$ et $z$ en mètres. On choisit l’origine des altitudes, où $E_{pp} = 0$.
+:::
+
+[IMAGE_1]
+
+::: propriete Lien avec le travail du poids
+Entre deux positions $A$ et $B$ :
+$$W_{AB}(\vec P) = m g (z_A - z_B)$$
+$$W_{AB}(\vec P) = -\Delta E_{pp}$$
+Quand le système descend, son énergie potentielle diminue et le poids fournit un travail moteur ; quand il monte, son énergie potentielle augmente.
+:::
+
+::: methode Calculer une énergie potentielle de pesanteur
+1. **Choisir** l’origine des altitudes (souvent le sol) et orienter l’axe $(Oz)$ vers le haut.
+2. **Repérer** l’altitude $z$ du centre de gravité du système, en mètres.
+3. **Calculer** $E_{pp} = m g z$ ; une altitude négative donne une énergie potentielle négative.
+:::
+
+::: exemple Un pot de fleurs sur un balcon
+Un pot de $2{,}0$ kg est posé sur un balcon à $6{,}0$ m du sol. Avec l’origine au sol : $E_{pp} = 2{,}0 \times 9{,}8 \times 6{,}0 \approx 118$ J. Avec l’origine au niveau du balcon, on aurait $E_{pp} = 0$ : la valeur dépend de l’origine choisie.
+:::
+
+::: exemple Un randonneur au sommet
+Un randonneur de $70$ kg atteint un sommet à $2\,000$ m d’altitude. Avec l’origine au niveau de la mer : $E_{pp} = 70 \times 9{,}8 \times 2\,000 \approx 1{,}4 \times 10^{6}$ J. Avec l’origine au refuge, situé à $1\,200$ m, on trouve seulement $70 \times 9{,}8 \times 800 \approx 5{,}5 \times 10^{5}$ J.
+:::
+
+::: remarque Pourquoi « potentielle » ?
+Cette énergie est stockée grâce à la position du système : elle peut être libérée plus tard, quand le système descend. L’eau retenue derrière un barrage possède une grande énergie potentielle ; en descendant dans les conduites, elle acquiert de la vitesse et fait tourner les turbines d’une centrale hydroélectrique.
+:::
+
+::: remarque Seules les variations comptent
+La valeur de $E_{pp}$ dépend de l’origine choisie, mais pas ses variations : si le pot tombe au sol, il perd $118$ J d’énergie potentielle quelle que soit l’origine. C’est pourquoi on peut choisir l’origine la plus pratique, à condition de la garder pendant tout l’exercice.
+:::
+
+::: attention
+Erreur fréquente : mesurer l’altitude vers le bas, ou changer d’origine en cours d’exercice. L’axe est orienté vers le haut : une position plus haute a toujours une énergie potentielle plus grande.
+:::
+
+::: attention
+Erreur fréquente : utiliser la distance parcourue le long d’une pente au lieu de l’altitude. Sur une piste de $100$ m inclinée de $30°$, le skieur ne descend que de $100 \times \sin 30° = 50$ m.
+:::
+
+## II. L’énergie mécanique
+
+::: definition Énergie mécanique
+L’énergie mécanique d’un système est la somme de son énergie cinétique et de son énergie potentielle :
+$$E_m = E_c + E_{pp}$$
+$$E_m = \dfrac{1}{2} m v^2 + m g z$$
+:::
+
+::: propriete Conservation de l’énergie mécanique
+Si le système n’est soumis qu’à son poids, ou à des forces dont le travail est nul (comme la réaction normale d’un support sans frottements), son énergie mécanique se **conserve** :
+$$E_m(A) = E_m(B)$$
+L’énergie cinétique et l’énergie potentielle s’échangent : ce que l’une gagne, l’autre le perd.
+:::
+
+[IMAGE_2]
+
+::: methode Utiliser la conservation de l’énergie mécanique
+1. **Vérifier** qu’il n’y a pas de frottements (ou qu’on peut les négliger) et faire le bilan des forces.
+2. **Écrire** $E_m$ dans les deux positions, avec la même origine des altitudes.
+3. **Écrire** $E_m(A) = E_m(B)$ et isoler la grandeur cherchée : vitesse ou altitude.
+:::
+
+::: exemple Une bille lâchée de $10$ m
+Une bille de $0{,}50$ kg est lâchée sans vitesse à $10$ m du sol. En haut : $E_m = 0 + 0{,}50 \times 9{,}8 \times 10 = 49$ J. À $5{,}0$ m du sol, $E_{pp} = 24{,}5$ J, donc $E_c = 24{,}5$ J. Au sol, $E_c = 49$ J et :
+$$v = \sqrt{\dfrac{2 \times 49}{0{,}50}} = 14\ \mathrm{m \cdot s^{-1}}$$
+:::
+
+::: remarque Lire les graphiques d’énergie
+Pour une chute sans frottements, on trace souvent $E_c$, $E_{pp}$ et $E_m$ en fonction du temps ou de l’altitude : la courbe de $E_m$ est une droite horizontale, et les courbes de $E_c$ et de $E_{pp}$ évoluent en sens contraires, leur somme restant constante. Si la courbe de $E_m$ descend, c’est qu’il y a des frottements.
+:::
+
+::: exemple La hauteur maximale d’une balle lancée
+Une balle est lancée verticalement vers le haut à $8{,}0\ \mathrm{m \cdot s^{-1}}$ depuis une altitude de $1{,}5$ m. Au sommet, sa vitesse est nulle. Sans frottements, $\dfrac{1}{2} m v_0^2 + m g z_0 = m g z_{max}$, donc :
+$$z_{max} = z_0 + \dfrac{v_0^2}{2 g}$$
+$$z_{max} = 1{,}5 + \dfrac{8{,}0^2}{2 \times 9{,}8} \approx 4{,}8\ \mathrm{m}$$
+:::
+
+::: exemple Une pierre lancée d’une falaise
+Une pierre est lancée à $10\ \mathrm{m \cdot s^{-1}}$ du haut d’une falaise de $30$ m. Sans frottements, elle arrive en bas à $v = \sqrt{10^2 + 2 \times 9{,}8 \times 30} \approx 26\ \mathrm{m \cdot s^{-1}}$, qu’elle soit lancée vers le haut, horizontalement ou vers le bas : l’énergie ne dépend que de la valeur de la vitesse, pas de sa direction.
+:::
+
+::: exemple La vitesse minimale pour franchir une bosse
+Pour qu’une bille roulant sans frottements sur le sol franchisse une bosse de $5{,}0$ m de haut, son énergie cinétique au départ doit au moins égaler l’énergie potentielle au sommet : $\dfrac{1}{2} m v^2 \geq m g h$, soit $v \geq \sqrt{2 \times 9{,}8 \times 5{,}0} \approx 9{,}9\ \mathrm{m \cdot s^{-1}}$.
+:::
+
+::: exemple Un wagon de montagnes russes
+Un wagon passe au sommet d’une bosse de $20$ m à $5{,}0\ \mathrm{m \cdot s^{-1}}$ et descend jusqu’à $2{,}0$ m. Sans frottements, $\dfrac{1}{2} v_B^2 = \dfrac{1}{2} v_A^2 + g (z_A - z_B)$, d’où :
+$$v_B = \sqrt{5{,}0^2 + 2 \times 9{,}8 \times 18}$$
+$$v_B \approx 19\ \mathrm{m \cdot s^{-1}}$$
+La masse du wagon n’intervient pas.
+:::
+
+::: exemple Le pendule simple
+Une masse accrochée à un fil de longueur $L = 1{,}0$ m est lâchée sans vitesse, le fil faisant un angle de $30°$ avec la verticale. Elle descend de $h = L (1 - \cos 30°) \approx 0{,}13$ m jusqu’au point le plus bas, où sa vitesse vaut $v = \sqrt{2 g h} \approx 1{,}6\ \mathrm{m \cdot s^{-1}}$. Elle remonte ensuite de l’autre côté jusqu’à la même hauteur.
+:::
+
+[IMAGE_3]
+
+::: remarque Pourquoi un pendule finit-il par s’arrêter ?
+Un pendule réel remonte un peu moins haut à chaque oscillation : les frottements de l’air et ceux du point d’attache dissipent peu à peu son énergie mécanique. Ses oscillations s’amortissent, et il finit par s’immobiliser à la verticale, là où son énergie potentielle est minimale. Une horloge à balancier compense ces pertes grâce à un mécanisme qui fournit un peu d’énergie à chaque oscillation.
+:::
+
+::: attention
+Erreur fréquente : appliquer la conservation de l’énergie mécanique alors qu’il y a des frottements importants. Il faut toujours vérifier les forces avant d’écrire $E_m(A) = E_m(B)$.
+:::
+
+## III. Quand l’énergie mécanique ne se conserve pas
+
+::: propriete Forces non conservatives
+Les forces de frottement, la poussée d’un moteur ou la tension d’un câble qui tire le système ne sont pas conservatives. La variation de l’énergie mécanique est égale au travail de ces forces :
+$$\Delta E_m = E_m(B) - E_m(A)$$
+$$\Delta E_m = W_{AB}(\vec F_{nc})$$
+- Frottements : $W < 0$, l’énergie mécanique **diminue** (elle est dissipée en énergie thermique).
+- Moteur ou traction : $W > 0$, l’énergie mécanique peut **augmenter**.
+:::
+
+::: methode Faire un bilan avec frottements
+1. **Calculer** $E_m$ au départ et à l’arrivée, à partir des vitesses et des altitudes.
+2. **Calculer** $\Delta E_m = E_m(B) - E_m(A)$ : c’est le travail des forces non conservatives.
+3. **En déduire** la force de frottement moyenne, si besoin, avec $W = -f \times L$.
+:::
+
+::: exemple Une descente à ski
+Une skieuse de $60$ kg part sans vitesse d’un point $A$ et arrive en $B$, $40$ m plus bas, à $20\ \mathrm{m \cdot s^{-1}}$, après $300$ m de piste. En prenant l’origine en $B$ : $E_m(A) = 60 \times 9{,}8 \times 40 = 23\,520$ J et $E_m(B) = \dfrac{1}{2} \times 60 \times 20^2 = 12\,000$ J. Donc $\Delta E_m \approx -11\,500$ J, et la force de frottement moyenne vaut $\dfrac{11\,520}{300} \approx 38$ N.
+:::
+
+[IMAGE_4]
+
+::: remarque Où passe l’énergie perdue ?
+L’énergie mécanique « perdue » ne disparaît pas : elle est transférée sous forme d’énergie thermique aux skis, à la neige et à l’air, qui s’échauffent légèrement. L’énergie totale se conserve toujours ; c’est seulement l’énergie mécanique qui diminue.
+:::
+
+::: exemple Une balle qui rebondit
+Une balle de $50$ g lâchée de $1{,}00$ m remonte à $0{,}64$ m après le rebond. Aux deux sommets, sa vitesse est nulle : son énergie mécanique est passée de $0{,}050 \times 9{,}8 \times 1{,}00 = 0{,}49$ J à $0{,}050 \times 9{,}8 \times 0{,}64 \approx 0{,}31$ J. Le choc avec le sol a dissipé environ $36\ \%$ de l’énergie mécanique, en chaleur et en son.
+:::
+
+::: remarque Une centrale hydroélectrique
+Chaque mètre cube d’eau, de masse $1\,000$ kg, qui descend de $100$ m perd $1\,000 \times 9{,}8 \times 100 = 9{,}8 \times 10^{5}$ J d’énergie potentielle. Avec un débit de $50$ mètres cubes par seconde, la puissance disponible est d’environ $49$ MW ; la turbine et l’alternateur en convertissent la plus grande partie en énergie électrique.
+:::
+
+::: exemple Un ascenseur
+Un ascenseur de $800$ kg monte de $30$ m à vitesse constante. Son énergie cinétique ne varie pas, mais son énergie potentielle augmente de $800 \times 9{,}8 \times 30 \approx 2{,}4 \times 10^{5}$ J : le moteur, par l’intermédiaire du câble, a fourni ce travail. L’énergie mécanique augmente.
+:::
+
+::: attention
+Erreur fréquente : compter deux fois le poids. Dans $\Delta E_m = W(\vec F_{nc})$, le travail du poids n’apparaît pas, car il est déjà pris en compte dans la variation de l’énergie potentielle ; seules figurent les forces non conservatives.
+:::
+
+::: attention
+Erreur fréquente : écrire que l’énergie mécanique « se transforme en énergie potentielle ». L’énergie potentielle fait partie de l’énergie mécanique ; avec des frottements, c’est l’énergie mécanique qui se transforme en énergie thermique.
+:::
+
+## IV. Bilan énergétique avec Python
+
+::: methode Lire un programme de bilan énergétique
+1. **Repérer** les données : masse, altitude de départ, pas de temps, et la force de frottement modélisée.
+2. **Repérer** la boucle : à chaque pas, la vitesse puis l’altitude sont mises à jour avec les forces (comme dans le chapitre « Forces et variation de la vitesse »).
+3. **Repérer** le calcul de $E_c$, $E_{pp}$ et $E_m$, puis comparer l’énergie mécanique au départ et à l’arrivée.
+:::
+
+Le programme suivant simule la chute d’une balle de $0{,}10$ kg lâchée de $20$ m, freinée par l’air (force de frottement $f = 0{,}002\,v^2$, opposée à la vitesse), et affiche l’énergie mécanique au départ puis à l’arrivée au sol.
+
+```python
+m, g, k = 0.10, 9.8, 0.002
+z, v, dt = 20.0, 0.0, 0.001
+Em0 = m * g * z
+while z > 0:
+    a = (-m * g + k * v**2) / m
+    v = v + a * dt
+    z = z + v * dt
+Em = 0.5 * m * v**2 + m * g * z
+print(round(Em0, 1), round(Em, 1))
+```
+
+```console
+19.6 13.5
+```
+
+Sur les $19{,}6$ J d’énergie mécanique de départ, il n’en reste que $13{,}5$ J au sol : environ $6{,}1$ J ont été dissipés par les frottements de l’air. Sans frottements ($k = 0$), le programme afficherait la même valeur au départ et à l’arrivée, aux erreurs de calcul près.
+
+::: exemple Vérifier le programme sans frottements
+En remplaçant la première ligne par `m, g, k = 0.10, 9.8, 0`, le programme affiche `19.6 19.6` : sans frottements, l’énergie mécanique à l’arrivée est égale à celle du départ, comme le prévoit la conservation. La vitesse d’arrivée vaut alors $\sqrt{2 \times 9{,}8 \times 20} \approx 19{,}8\ \mathrm{m \cdot s^{-1}}$, contre environ $16{,}4\ \mathrm{m \cdot s^{-1}}$ avec les frottements.
+:::
+
+::: remarque Le choix du pas de temps
+Le pas $dt = 0{,}001$ s est très petit devant la durée de la chute, environ $2$ s : la simulation suit fidèlement le mouvement. Avec un pas cent fois plus grand, l’énergie mécanique calculée sans frottements ne resterait plus constante, à cause des erreurs d’approximation : un bon test pour vérifier un programme consiste justement à mettre $k = 0$ et à contrôler que $E_m$ se conserve.
+:::
+
+::: remarque Le signe de la force de frottement
+La balle descend : sa vitesse $v$ est négative sur l’axe orienté vers le haut. La force de frottement, opposée au mouvement, est donc dirigée vers le haut : elle s’écrit $+k v^2$ dans l’accélération, avec un signe opposé à celui du poids.
+:::
+
+::: retenir
+- Énergie potentielle de pesanteur : $E_{pp} = m g z$, axe vertical vers le haut, origine au choix.
+- Énergie mécanique : $E_m = E_c + E_{pp}$.
+- Sans frottements : $E_m$ se conserve, $E_c$ et $E_{pp}$ s’échangent.
+- Avec des forces non conservatives : $\Delta E_m = W(\vec F_{nc})$ ; les frottements dissipent l’énergie mécanique en énergie thermique.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

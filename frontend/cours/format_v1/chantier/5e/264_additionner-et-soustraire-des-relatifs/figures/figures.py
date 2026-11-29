@@ -525,3 +525,50 @@ def ex_piste(corrige):
 
 FIGURES["ex_piste_enonce"] = ex_piste(False)
 FIGURES["ex_piste_corrige"] = ex_piste(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def jeton(x, y, t, pos):
+    coul, fond = ("otGreenDark", "otGreen!14") if pos else ("otOrange!85!black", "otOrange!14")
+    return r"\node[draw=%s,fill=%s,text=%s,rounded corners=3pt,minimum width=.95cm,minimum height=.6cm] at (%s,%s) {$%s$};" % (coul, fond, coul, f(x), f(y), t)
+
+
+def cours_regrouper():
+    s = [r"\begin{tikzpicture}"]
+    s.append(r"\node[anchor=east,text=otInk] at (-.6,0) {$9 - 4 - 7 + 3$};")
+    for i, (t, p) in enumerate((("9", True), ("-4", False), ("-7", False), ("+3", True))):
+        s.append(jeton(i * 1.15, 0, t, p))
+    y = -1.25
+    s.append(jeton(0, y, "9", True))
+    s.append(jeton(1.15, y, "+3", True))
+    s.append(jeton(3.0, y, "-4", False))
+    s.append(jeton(4.15, y, "-7", False))
+    s.append(r"\draw[accolV,decoration={brace,amplitude=4pt,mirror}] (-.45,%s) -- (1.6,%s) node[midway,below=5pt,text=otGreenDark] {positifs : $12$};" % (f(y - .38), f(y - .38)))
+    s.append(r"\draw[otOrange!85!black,line width=.7pt,decorate,decoration={brace,amplitude=4pt,mirror}] (2.55,%s) -- (4.6,%s) node[midway,below=5pt,text=otOrange!85!black] {négatifs : $-11$};" % (f(y - .38), f(y - .38)))
+    s.append(r"\node[anchor=east,text=otInk,align=right] at (-.6,%s) {on regroupe,\\chaque terme\\avec son signe};" % f(y))
+    s.append(r"\node[anchor=north west,text=otInk] at (-.45,%s) {$12 + (-11) = 1$};" % f(y - 1.25))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def ex2779_q4():
+    s = [r"\begin{tikzpicture}"]
+    c1, X = droite(-9, 3, .5, y=0)
+    s.append(c1)
+    s.append(arc(X(-3), X(2), 0, .55, "deplV", r"$-(-5) = +5$", VERT))
+    s.append(point(X(-3), 0, BLEU))
+    s.append(point(X(2), 0, VERT, 2.8))
+    s.append(r"\node[anchor=north west,text=otGreenDark] at (%s,-.55) {juste : $(-3) - (-5) = -3 + 5 = 2$};" % f(X(-9) - .3))
+    y2 = -2.4
+    c2, _ = droite(-9, 3, .5, y=y2)
+    s.append(c2)
+    s.append(arc(X(-3), X(-8), y2, .55, "deplO", r"$-5$", ORANGE))
+    s.append(point(X(-3), y2, BLEU))
+    s.append(point(X(-8), y2, ORANGE, 2.8))
+    s.append(r"\node[anchor=north west,text=otOrange!85!black] at (%s,%s) {Mila : $-3 - 5 = -8$, elle a oublié de changer le signe de $-5$};" % (f(X(-9) - .3), f(y2 - .55)))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_regrouper"] = cours_regrouper()
+FIGURES["ex2779_q4_corrige"] = ex2779_q4()

@@ -147,6 +147,12 @@ const props = defineProps({
   subscriptionOnly: {
     type: Boolean,
     default: false
+  },
+  // Vitrine : formules rangées par prix croissant (hebdomadaire, mensuel, puis
+  // les formules avec un professeur). Ailleurs, l'ordre historique est gardé.
+  ordrePrix: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -166,8 +172,9 @@ const formatPrice = (value) =>
   `${Number(value || 0).toFixed(2).replace('.', ',')} €`
 
 // Les avantages saisis en base n'ont pas toujours de majuscule initiale.
+// « e-mail » ne doit pas être coupé en fin de ligne (trait d'union insécable).
 const formatFeature = (text) => {
-  const value = String(text || '').trim()
+  const value = String(text || '').trim().replace(/e-mail/g, 'e‑mail')
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
@@ -236,6 +243,7 @@ const cards = computed(() => {
   subs
     .slice()
     .sort((a, b) => {
+      if (props.ordrePrix) return Number(a.price || 0) - Number(b.price || 0)
       // L'hebdomadaire ferme la marche : c'est une option de depannage,
       // pas une etape de la gamme.
       const aWeekly = normalizePeriod(a.billing_period) === 'weekly' ? 1 : 0

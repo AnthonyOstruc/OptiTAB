@@ -1,0 +1,898 @@
+Titre: Arithmétique dans l'ensemble des entiers relatifs
+
+<!-- optitab:1 -->
+::: objectifs
+Utiliser la divisibilité et la division euclidienne dans $\mathbb{Z}$ ; calculer un PGCD par l’algorithme d’Euclide et un couple de Bézout par l’algorithme d’Euclide étendu ; utiliser le théorème de Bézout, le lemme de Gauss et leurs conséquences (forme irréductible, PPCM, équations $ax + by = c$) ; décomposer un entier en produit de nombres premiers et raisonner avec les valuations $p$-adiques ; calculer avec les congruences, résoudre une congruence à l’aide d’un inverse modulo $n$ et appliquer le petit théorème de Fermat.
+:::
+
+::: prerequis
+Récurrence (simple et forte), raisonnement par l’absurde, disjonction de cas ; relations d’équivalence et congruence modulo un entier vue comme relation d’équivalence (chapitre « Raisonnement et vocabulaire ensembliste ») ; partie entière et factorisation de $a^n - b^n$ (chapitre « Compléments de calcul algébrique et de trigonométrie »).
+:::
+
+Ce chapitre étudie les entiers relatifs du point de vue de la divisibilité. Tout repose sur un seul outil, la **division euclidienne**, dont découle une chaîne de résultats :
+- l’**algorithme d’Euclide** calcule le PGCD de deux entiers ;
+- en le « remontant », on obtient la **relation de Bézout**, d’où le **lemme de Gauss** ;
+- le lemme de Gauss donne l’**unicité de la décomposition** en nombres premiers ;
+- les **congruences** permettent enfin de calculer sur les restes ; Bézout y fournit les **inverses modulo $n$**, qui mènent au **petit théorème de Fermat**.
+
+[IMAGE_1]
+
+## I. Divisibilité et division euclidienne
+
+### 1. Diviseurs et multiples
+
+On a $12 = 3 \times 4$ : on dit que $3$ divise $12$. En arithmétique, on ne fait jamais de division « à virgule » : dire que $a$ divise $b$, c’est dire que $b$ est un multiple **entier** de $a$.
+
+::: definition Divisibilité dans $\mathbb{Z}$
+Soient $a$ et $b$ deux entiers relatifs. On dit que $a$ **divise** $b$, et on note $a \mid b$, s’il existe un entier $k \in \mathbb{Z}$ tel que $b = ka$. On dit aussi que $a$ est un **diviseur** de $b$, ou que $b$ est un **multiple** de $a$.
+
+On note $\mathcal{D}(b)$ l’ensemble des diviseurs de $b$, et $a\mathbb{Z} = \{ka \mid k \in \mathbb{Z}\}$ l’ensemble des multiples de $a$.
+:::
+
+::: exemple
+- $\mathcal{D}(18) = \{\pm 1, \pm 2, \pm 3, \pm 6, \pm 9, \pm 18\}$ : un diviseur et son opposé vont toujours ensemble.
+- Tout entier $a$ divise $0$, car $0 = 0 \times a$ ; en revanche, $0$ ne divise que $0$.
+- $1$ et $-1$ divisent tous les entiers.
+:::
+
+::: propriete Règles de calcul
+Pour tous entiers $a$, $b$, $c$, $d$ :
+1. $a \mid a$ ; si $a \mid b$ et $b \mid c$, alors $a \mid c$ ;
+2. si $d \mid a$ et $d \mid b$, alors $d \mid au + bv$ pour tous $u, v \in \mathbb{Z}$ : $d$ divise toute **combinaison** de $a$ et $b$ ;
+3. si $a \mid b$, alors $ac \mid bc$ ;
+4. si $a \mid b$ et $b \ne 0$, alors $|a| \le |b|$.
+:::
+
+::: demonstration
+**Idée.** On écrit les multiples à l’aide de la définition, puis on regroupe.
+1. $a = 1 \times a$. Si $b = ka$ et $c = \ell b$, alors $c = (\ell k)a$.
+2. Si $a = kd$ et $b = \ell d$, alors $au + bv = (ku + \ell v)d$.
+3. Si $b = ka$, alors $bc = k(ac)$.
+4. Si $b = ka$ avec $b \ne 0$, alors $k \ne 0$, donc $|k| \ge 1$ et $|b| = |k|\,|a| \ge |a|$.
+:::
+
+::: methode Faire apparaître une constante
+Pour déterminer les entiers $n$ tels qu’une expression en $n$ en divise une autre, on retranche à la seconde un multiple bien choisi de la première, afin d’obtenir une **constante** (règle 2). Il ne reste alors qu’un nombre fini de diviseurs à examiner.
+:::
+
+::: exemple Les entiers $n$ tels que $n - 2$ divise $n + 5$
+Comme $n - 2$ divise $n - 2$, la règle 2 donne :
+$$n - 2 \mid n + 5 \iff n - 2 \mid 7.$$
+En effet, $7 = (n + 5) - (n - 2)$ et, réciproquement, $n + 5 = (n - 2) + 7$. Les diviseurs de $7$ sont $-7$, $-1$, $1$ et $7$, donc
+$$n \in \{-5,\ 1,\ 3,\ 9\}.$$
+:::
+
+### 2. Entiers associés
+
+Dans $\mathbb{N}^*$, la divisibilité est une relation d’ordre (chapitre « Raisonnement et vocabulaire ensembliste »). Dans $\mathbb{Z}$, elle n’est plus antisymétrique : $2 \mid -2$ et $-2 \mid 2$. Ce défaut est exactement décrit par la notion suivante.
+
+::: definition Entiers associés
+Deux entiers $a$ et $b$ sont **associés** si $a \mid b$ et $b \mid a$.
+:::
+
+::: theoreme Caractérisation des couples d’entiers associés
+Deux entiers $a$ et $b$ sont associés si et seulement si $|a| = |b|$, c’est-à-dire $b = a$ ou $b = -a$.
+:::
+
+::: demonstration
+**Idée.** Deux entiers non nuls qui se divisent mutuellement ont des valeurs absolues qui se majorent mutuellement (règle 4).
+- Si $b = \pm a$, alors $b = (\pm 1)a$ et $a = (\pm 1)b$ : ils sont associés.
+- Réciproquement, supposons $a \mid b$ et $b \mid a$. Si $a = 0$, alors $b$ est un multiple de $0$, donc $b = 0$ ; de même si $b = 0$. Sinon, la règle 4 donne $|a| \le |b|$ et $|b| \le |a|$, d’où $|a| = |b|$.
+:::
+
+::: remarque
+Deux entiers associés ont les mêmes diviseurs et les mêmes multiples. En arithmétique, seul compte donc $|a|$ : c’est pourquoi on se ramène souvent à des entiers naturels.
+:::
+
+### 3. Division euclidienne
+
+Pour partager $a$ objets en paquets de $b$, on forme $q$ paquets et il reste $r$ objets, avec $r \lt b$. Pour un entier $a$ négatif, on raisonne sur la droite graduée par les multiples de $b$ : $a$ tombe entre deux multiples consécutifs $bq \le a \lt b(q + 1)$, et le reste $r = a - bq$ est la distance de $bq$ à $a$.
+
+[IMAGE_2]
+
+::: theoreme Division euclidienne
+Soient $a \in \mathbb{Z}$ et $b \in \mathbb{N}^*$. Il existe un **unique** couple $(q, r) \in \mathbb{Z}^2$ tel que
+$$a = bq + r \quad \text{et} \quad 0 \le r \lt b.$$
+L’entier $q$ est le **quotient** et $r$ le **reste** de la division euclidienne de $a$ par $b$.
+:::
+
+::: demonstration
+**Idée.** Le quotient $q$ est le plus grand entier tel que $bq \le a$ : c’est la partie entière de $\dfrac{a}{b}$.
+
+**Existence.** Posons $q = \left\lfloor \dfrac{a}{b} \right\rfloor$. Par définition de la partie entière, $q \le \dfrac{a}{b} \lt q + 1$. En multipliant par $b \gt 0$, on obtient $bq \le a \lt bq + b$. Le reste $r = a - bq$ vérifie donc $0 \le r \lt b$.
+
+**Unicité.** Supposons $a = bq + r = bq' + r'$, avec $0 \le r \lt b$ et $0 \le r' \lt b$. Alors $b(q - q') = r' - r$ : l’entier $b$ divise $r' - r$, et $|r' - r| \lt b$. D’après la règle 4, un multiple non nul de $b$ est de valeur absolue au moins $b$ : donc $r' - r = 0$. Ainsi $r = r'$, puis $bq = bq'$ et $q = q'$, car $b \ne 0$.
+:::
+
+::: exemple
+- $2026 = 7 \times 289 + 3$ : le quotient est $289$, le reste $3$.
+- $-17 = 5 \times (-4) + 3$ : le quotient est $-4$, le reste $3$ (figure ci-dessus). L’écriture $-17 = 5 \times (-3) - 2$ n’est **pas** la division euclidienne, car $-2 \lt 0$.
+:::
+
+::: attention
+Pour un entier $a$ négatif, le reste n’est pas l’opposé du reste de $|a|$ : $17 = 5 \times 3 + 2$, mais le reste de $-17$ est $3 = 5 - 2$.
+:::
+
+En Python, pour $b \gt 0$, les opérateurs `//` et `%` donnent exactement le quotient et le reste du théorème, même pour $a \lt 0$ :
+
+```python
+print(divmod(2026, 7))
+print(divmod(-17, 5))
+print(-17 // 5, -17 % 5)
+```
+
+Il affiche :
+
+```console
+(289, 3)
+(-4, 3)
+-4 3
+```
+
+La division euclidienne donne un critère de divisibilité : $b$ divise $a$ si et seulement si le reste de la division de $a$ par $b$ est nul. Elle permet surtout de **raisonner sur les restes** : tout entier s’écrit $bq + r$ avec $r \in \{0, 1, \dots, b - 1\}$, ce qui découpe $\mathbb{Z}$ en $b$ cas.
+
+::: exemple Le reste d’un carré dans la division par $3$
+Soit $n \in \mathbb{Z}$. On écrit $n = 3q + r$ avec $r \in \{0, 1, 2\}$.
+- Si $r = 0$ : $n^2 = 3 \times 3q^2$, de reste $0$.
+- Si $r = 1$ : $n^2 = 9q^2 + 6q + 1$, soit $n^2 = 3(3q^2 + 2q) + 1$, de reste $1$.
+- Si $r = 2$ : $n^2 = 9q^2 + 12q + 4$, soit $n^2 = 3(3q^2 + 4q + 1) + 1$, de reste $1$.
+
+Le carré d’un entier n’a donc **jamais** pour reste $2$ dans la division par $3$.
+:::
+
+## II. PGCD et algorithme d’Euclide
+
+### 1. Plus grand commun diviseur
+
+Pour paver un rectangle de $26$ sur $10$ par des carrés identiques de côté entier $c$, il faut que $c$ divise $26$ et $10$. Le plus grand carré possible a pour côté le plus grand diviseur commun de $26$ et $10$ : c’est la notion de PGCD.
+
+::: definition PGCD de deux entiers naturels
+Soient $a$ et $b$ deux entiers naturels non tous deux nuls. L’ensemble des diviseurs positifs communs à $a$ et $b$ est non vide (il contient $1$) et majoré (par $a$ si $a \ne 0$, par $b$ sinon, d’après la règle 4). Son plus grand élément, pour l’ordre usuel de $\mathbb{N}$, est le **plus grand commun diviseur** de $a$ et $b$, noté
+$$a \wedge b.$$
+:::
+
+::: exemple
+- Les diviseurs positifs de $26$ sont $1$, $2$, $13$, $26$ ; ceux de $10$ sont $1$, $2$, $5$, $10$. Les diviseurs communs sont $1$ et $2$ : $26 \wedge 10 = 2$.
+- Pour $b \ge 1$ : $0 \wedge b = b$, car tout diviseur de $b$ divise $0$ ; et $1 \wedge b = 1$.
+- Si $a \ge 1$ divise $b$, alors $a \wedge b = a$.
+:::
+
+Dresser la liste des diviseurs devient impossible pour de grands nombres. L’idée d’Euclide est de remplacer le couple $(a, b)$ par un couple plus petit qui a **les mêmes diviseurs communs**.
+
+::: propriete Lemme clé de l’algorithme d’Euclide
+Soient $a \in \mathbb{Z}$, $b \in \mathbb{N}^*$, et $a = bq + r$ la division euclidienne de $a$ par $b$. Les diviseurs communs à $a$ et $b$ sont exactement les diviseurs communs à $b$ et $r$. En particulier, pour $a \in \mathbb{N}$ :
+$$a \wedge b = b \wedge r.$$
+:::
+
+::: demonstration
+**Idée.** Chacun des entiers $a$ et $r$ est une combinaison de l’autre et de $b$.
+- Si $d \mid a$ et $d \mid b$, alors $d$ divise la combinaison $a - qb = r$.
+- Si $d \mid b$ et $d \mid r$, alors $d$ divise la combinaison $bq + r = a$.
+
+Les deux ensembles de diviseurs communs sont égaux, donc ils ont le même plus grand élément.
+:::
+
+::: theoreme Algorithme d’Euclide
+Soient $a \in \mathbb{N}$ et $b \in \mathbb{N}^*$. On pose $r_0 = a$, $r_1 = b$ et, tant que $r_i \ne 0$, on note $r_{i+1}$ le reste de la division euclidienne de $r_{i-1}$ par $r_i$. Il existe un rang $N \ge 1$ tel que $r_N \ne 0$ et $r_{N+1} = 0$, et :
+- $a \wedge b = r_N$ : le PGCD est le **dernier reste non nul** ;
+- les diviseurs communs à $a$ et $b$ sont **exactement les diviseurs de $a \wedge b$**.
+:::
+
+::: demonstration
+**Idée.** Chaque division conserve l’ensemble des diviseurs communs (lemme clé) ; à la fin, il ne reste que le couple $(r_N, 0)$, dont les diviseurs communs sont simplement les diviseurs de $r_N$.
+
+**Arrêt.** Les restes vérifient $b = r_1 \gt r_2 \gt r_3 \gt \cdots \ge 0$. Une suite d’entiers naturels strictement décroissante ne peut pas avoir plus de $b + 1$ termes : un reste finit par être nul.
+
+**Conclusion.** Notons $\mathrm{Div}(x, y)$ l’ensemble des diviseurs communs à $x$ et $y$. Le lemme clé, appliqué à chaque division, donne
+$$
+\begin{aligned}
+\mathrm{Div}(a, b) &= \mathrm{Div}(r_1, r_2) \\
+&= \cdots \\
+&= \mathrm{Div}(r_N, 0) \\
+&= \mathcal{D}(r_N).
+\end{aligned}
+$$
+Le plus grand élément positif de $\mathcal{D}(r_N)$ est $r_N$ : donc $a \wedge b = r_N$, et les diviseurs communs à $a$ et $b$ sont les diviseurs de $a \wedge b$.
+:::
+
+La figure traduit l’algorithme sur le rectangle $26 \times 10$ : chaque division retire autant de carrés que possible, et le petit côté du rectangle restant devient le nouveau côté des carrés.
+
+[IMAGE_3]
+
+::: exemple Calcul de $1\,037 \wedge 799$
+$$
+\begin{aligned}
+1\,037 &= 1 \times 799 + 238 \\
+799 &= 3 \times 238 + 85 \\
+238 &= 2 \times 85 + 68 \\
+85 &= 1 \times 68 + 17 \\
+68 &= 4 \times 17 + 0
+\end{aligned}
+$$
+Le dernier reste non nul est $17$ : $1\,037 \wedge 799 = 17$. Vérification : $1\,037 = 17 \times 61$ et $799 = 17 \times 47$.
+:::
+
+Le second point du théorème mérite d’être souligné, car il est souvent plus utile que la définition :
+
+::: propriete Le PGCD pour la divisibilité
+$a \wedge b$ est un diviseur commun à $a$ et $b$, et **tout diviseur commun à $a$ et $b$ divise $a \wedge b$**. Autrement dit, $a \wedge b$ est le plus grand élément, au sens de la divisibilité, de l’ensemble des diviseurs positifs communs à $a$ et $b$.
+:::
+
+::: propriete PGCD de $ka$ et $kb$
+Pour tous $a, b \in \mathbb{N}$ non tous deux nuls et tout $k \in \mathbb{N}^*$ :
+$$(ka) \wedge (kb) = k\,(a \wedge b).$$
+:::
+
+::: demonstration
+**Idée.** Multiplier $a$ et $b$ par $k$ multiplie par $k$ toutes les divisions de l’algorithme d’Euclide. Si $b = 0$, les deux membres valent $ka$. Sinon, si $r_{i-1} = q_i r_i + r_{i+1}$ avec $0 \le r_{i+1} \lt r_i$, alors
+$$k r_{i-1} = q_i (k r_i) + k r_{i+1},$$
+avec $0 \le k r_{i+1} \lt k r_i$ : par unicité, c’est la division euclidienne de $k r_{i-1}$ par $k r_i$. Les restes obtenus pour $(ka, kb)$ sont donc les $k r_i$, et le dernier reste non nul est $k r_N = k\,(a \wedge b)$.
+:::
+
+::: definition Extension aux entiers relatifs
+Pour $a, b \in \mathbb{Z}$ non tous deux nuls, on pose $a \wedge b = |a| \wedge |b|$. Comme $a$ et $|a|$ ont les mêmes diviseurs, les diviseurs communs à $a$ et $b$ sont encore exactement les diviseurs de $a \wedge b$. Par exemple, $(-1\,037) \wedge 799 = 17$.
+:::
+
+### 2. Relation de Bézout et algorithme d’Euclide étendu
+
+En « remontant » les divisions de l’exemple précédent, on écrit le PGCD $17$ à l’aide de $1\,037$ et $799$. On part de l’avant-dernière division, puis on remplace chaque reste par son expression tirée de la division précédente :
+$$
+\begin{aligned}
+17 &= 85 - 68 \\
+&= 85 - (238 - 2 \times 85) \\
+&= 3 \times 85 - 238 \\
+&= 3 \times (799 - 3 \times 238) - 238 \\
+&= 3 \times 799 - 10 \times 238 \\
+&= 3 \times 799 - 10 \times (1\,037 - 799) \\
+&= 13 \times 799 - 10 \times 1\,037.
+\end{aligned}
+$$
+Ce calcul est toujours possible :
+
+::: theoreme Relation de Bézout
+Soient $a$ et $b$ deux entiers non tous deux nuls. Il existe $(u, v) \in \mathbb{Z}^2$ tel que
+$$au + bv = a \wedge b.$$
+Un tel couple $(u, v)$ est appelé **couple de Bézout** de $a$ et $b$.
+:::
+
+::: demonstration
+**Idée.** Chaque reste de l’algorithme d’Euclide est une combinaison de $a$ et $b$ ; c’est vrai en particulier du dernier reste non nul.
+
+Supposons d’abord $a \ge 0$ et $b \ge 0$. Si $b = 0$, alors $a \wedge 0 = a = a \times 1 + b \times 0$. Sinon, reprenons les restes $r_0 = a$, $r_1 = b$, $r_2$, …, $r_N = a \wedge b$ de l’algorithme d’Euclide, et notons $q_i$ le quotient de $r_{i-1}$ par $r_i$. Montrons par récurrence double que chaque $r_i$ s’écrit $r_i = a u_i + b v_i$ avec $u_i, v_i \in \mathbb{Z}$.
+- Initialisation : $r_0 = a \times 1 + b \times 0$ et $r_1 = a \times 0 + b \times 1$.
+- Hérédité : si $r_{i-1} = a u_{i-1} + b v_{i-1}$ et $r_i = a u_i + b v_i$, alors
+$$
+\begin{aligned}
+r_{i+1} &= r_{i-1} - q_i r_i \\
+&= a\,(u_{i-1} - q_i u_i) \\
+&\quad + b\,(v_{i-1} - q_i v_i).
+\end{aligned}
+$$
+
+En particulier, $a \wedge b = r_N = a u_N + b v_N$. Enfin, si $a \lt 0$, une relation $|a|\,u + bv = a \wedge b$ s’écrit $a\,(-u) + bv = a \wedge b$ ; de même si $b \lt 0$.
+:::
+
+La démonstration est un algorithme : on calcule les $u_i$ et $v_i$ **en même temps** que les restes, en descendant, sans avoir à remonter les calculs.
+
+::: methode Algorithme d’Euclide étendu
+On range les calculs dans un tableau dont la ligne $i$, notée $L_i$, contient $r_i$, $u_i$, $v_i$, avec toujours $r_i = a u_i + b v_i$.
+1. Lignes $0$ et $1$ : $(a,\ 1,\ 0)$ et $(b,\ 0,\ 1)$.
+2. On calcule le quotient $q_i$ de $r_{i-1}$ par $r_i$, puis on forme la ligne suivante, colonne par colonne :
+   $$L_{i+1} = L_{i-1} - q_i\,L_i.$$
+3. On s’arrête au premier reste nul : la ligne du dernier reste non nul donne $a \wedge b = a u + b v$.
+:::
+
+[IMAGE_4]
+
+On lit sur la ligne $5$ : $1\,037 \times (-10) + 799 \times 13 = 17$. Vérification : $-10\,370 + 10\,387 = 17$.
+
+::: remarque Un couple de Bézout n’est pas unique
+La dernière ligne du tableau donne $1\,037 \times 47 - 799 \times 61 = 0$. En l’ajoutant à la relation trouvée, on obtient d’autres couples : $(-10 + 47k,\ 13 - 61k)$ convient pour tout $k \in \mathbb{Z}$.
+:::
+
+Le programme suivant applique l’algorithme d’Euclide étendu : à chaque tour, les variables `r0, u0, v0` et `r1, u1, v1` contiennent deux lignes consécutives du tableau.
+
+```python
+def euclide_etendu(a, b):
+    # renvoie (d, u, v) avec
+    # d = pgcd(a, b) = a*u + b*v
+    r0, u0, v0 = a, 1, 0
+    r1, u1, v1 = b, 0, 1
+    while r1 != 0:
+        q = r0 // r1
+        r0, r1 = r1, r0 - q * r1
+        u0, u1 = u1, u0 - q * u1
+        v0, v1 = v1, v0 - q * v1
+    return r0, u0, v0
+
+print(euclide_etendu(1037, 799))
+```
+
+Il affiche :
+
+```console
+(17, -10, 13)
+```
+
+### 3. Plus petit commun multiple
+
+Deux phares, qui s’allument l’un toutes les $6$ secondes et l’autre toutes les $10$ secondes, s’allument ensemble toutes les $30$ secondes : $30$ est le plus petit multiple commun strictement positif de $6$ et $10$.
+
+::: definition PPCM
+Soient $a$ et $b$ deux entiers non nuls. L’ensemble des multiples communs à $a$ et $b$ strictement positifs contient $|ab|$, donc il est non vide ; son plus petit élément est le **plus petit commun multiple** de $a$ et $b$, noté
+$$a \vee b.$$
+Si $a = 0$ ou $b = 0$, on convient que $a \vee b = 0$.
+:::
+
+::: theoreme Multiples communs
+Les multiples communs à $a$ et $b$ sont exactement les multiples de $a \vee b$.
+:::
+
+::: demonstration
+**Idée.** On divise un multiple commun par $a \vee b$ : le reste est encore un multiple commun, plus petit que $a \vee b$, donc nul. Si $a$ ou $b$ est nul, le seul multiple commun est $0$, qui est le seul multiple de $0$. Sinon, notons $\mu = a \vee b$.
+- Tout multiple de $\mu$ est un multiple de $a$ et de $b$, par transitivité.
+- Soit $m$ un multiple commun. Écrivons $m = \mu q + r$ avec $0 \le r \lt \mu$. Alors $r = m - \mu q$ est une combinaison de deux multiples communs : c’est un multiple commun. S’il était strictement positif, il contredirait la minimalité de $\mu$, puisque $r \lt \mu$. Donc $r = 0$ et $\mu \mid m$.
+:::
+
+::: exemple
+$6 \vee 10 = 30$, et les multiples communs à $6$ et $10$ sont les multiples de $30$. Le calcul pratique du PPCM utilise la relation $(a \wedge b)(a \vee b) = |ab|$, démontrée dans la partie III.
+:::
+
+## III. Entiers premiers entre eux
+
+### 1. Théorème de Bézout
+
+::: definition Entiers premiers entre eux
+Deux entiers $a$ et $b$ non tous deux nuls sont **premiers entre eux** si $a \wedge b = 1$ : leurs seuls diviseurs communs sont $1$ et $-1$.
+:::
+
+::: exemple
+- Deux entiers consécutifs sont premiers entre eux : un diviseur commun à $n$ et $n + 1$ divise $(n + 1) - n = 1$.
+- $1\,037$ et $799$ ne sont pas premiers entre eux, mais les quotients $61$ et $47$ par leur PGCD le sont.
+:::
+
+::: theoreme Théorème de Bézout
+Deux entiers $a$ et $b$ sont premiers entre eux si et seulement s’il existe $(u, v) \in \mathbb{Z}^2$ tel que
+$$au + bv = 1.$$
+:::
+
+::: demonstration
+**Idée.** Un sens est la relation de Bézout ; l’autre vient de ce qu’un diviseur commun divise toute combinaison.
+- Si $a \wedge b = 1$, la relation de Bézout fournit $(u, v)$.
+- Si $au + bv = 1$, tout diviseur commun à $a$ et $b$ divise $au + bv = 1$ : c’est $1$ ou $-1$. Donc $a \wedge b = 1$.
+:::
+
+::: attention
+Une relation $au + bv = d$ avec $d \ne 1$ ne prouve **pas** que $a \wedge b = d$ : par exemple, $2 \times 3 + 4 \times 1 = 10$, alors que $2 \wedge 4 = 2$. Elle prouve seulement que $a \wedge b$ divise $d$. Le théorème de Bézout est une équivalence **seulement pour la valeur $1$**.
+:::
+
+::: propriete Quotients par le PGCD
+Soient $a$ et $b$ non tous deux nuls et $d = a \wedge b$. Il existe des entiers $a'$ et $b'$ premiers entre eux tels que $a = da'$ et $b = db'$.
+:::
+
+::: demonstration
+Comme $d$ divise $a$ et $b$, on peut écrire $a = da'$ et $b = db'$. Une relation de Bézout $au + bv = d$ devient $d\,(a'u + b'v) = d$, d’où $a'u + b'v = 1$ (car $d \ne 0$) : $a'$ et $b'$ sont premiers entre eux.
+:::
+
+### 2. Lemme de Gauss
+
+Si $7$ divise $3n$, alors $7$ divise $n$ : l’entier $7$ n’a aucun facteur commun avec $3$, donc il « passe » entièrement dans $n$. Sans hypothèse, ce raisonnement est faux : $6$ divise $4 \times 9 = 36$, mais $6$ ne divise ni $4$ ni $9$.
+
+::: theoreme Lemme de Gauss
+Soient $a$, $b$, $c$ trois entiers. Si $a$ divise $bc$ et si $a$ est premier avec $b$, alors $a$ divise $c$.
+:::
+
+::: demonstration
+**Idée.** On multiplie une relation de Bézout par $c$. Comme $a \wedge b = 1$, il existe $u, v \in \mathbb{Z}$ tels que $au + bv = 1$. Alors
+$$c = a\,(cu) + (bc)\,v.$$
+L’entier $a$ divise $a\,(cu)$ et divise $bc$, donc il divise la combinaison $c$.
+:::
+
+::: propriete Conséquences du lemme de Gauss
+Soient $a$, $b$, $n$ des entiers.
+1. Si $a$ et $b$ divisent $n$ et si $a \wedge b = 1$, alors $ab$ divise $n$.
+2. Si $a$ et $b$ sont premiers avec $n$, alors $ab$ est premier avec $n$.
+:::
+
+::: demonstration
+1. **Idée** : on écrit $n$ comme multiple de $a$, puis Gauss fait passer $b$ dans le quotient. On a $n = ak$ avec $k \in \mathbb{Z}$. Alors $b$ divise $ak$ et $b \wedge a = 1$ : par le lemme de Gauss, $b \mid k$. On écrit $k = b\ell$, d’où $n = ab\,\ell$.
+2. **Idée** : on multiplie deux relations de Bézout. Il existe $u, v, u', v'$ tels que $au + nv = 1$ et $bu' + nv' = 1$. En développant le produit :
+$$
+\begin{aligned}
+1 &= (au + nv)(bu' + nv') \\
+&= ab\,(uu') + n\,w,
+\end{aligned}
+$$
+avec $w = auv' + bu'v + nvv' \in \mathbb{Z}$. Par le théorème de Bézout, $ab$ et $n$ sont premiers entre eux.
+:::
+
+::: attention
+L’hypothèse « premiers entre eux » est indispensable dans 1 : $4$ et $6$ divisent $12$, mais $4 \times 6 = 24$ ne divise pas $12$.
+:::
+
+::: exemple
+Un entier divisible par $4$ et par $9$ est divisible par $36$, car $4 \wedge 9 = 1$. Par récurrence, la conséquence 1 s’étend : si $a_1, \dots, a_r$ sont **premiers entre eux deux à deux** et divisent tous $n$, alors leur produit divise $n$. En effet, $a_1 \cdots a_{r-1}$ est premier avec $a_r$ (conséquence 2), et il divise $n$ par hypothèse de récurrence.
+:::
+
+### 3. Trois applications
+
+#### Forme irréductible d’un rationnel
+
+::: theoreme Forme irréductible
+Tout rationnel $r$ s’écrit de manière **unique** sous la forme
+$$r = \frac{p}{q}, \quad p \in \mathbb{Z},\ q \in \mathbb{N}^*,\ p \wedge q = 1.$$
+:::
+
+::: demonstration
+**Existence.** Écrivons $r = \dfrac{a}{b}$ avec $a \in \mathbb{Z}$ et $b \in \mathbb{N}^*$, puis $d = a \wedge b$, $a = dp$ et $b = dq$ avec $p \wedge q = 1$ (quotients par le PGCD). Alors $q \gt 0$ et $r = \dfrac{p}{q}$.
+
+**Unicité.** **Idée** : Gauss montre que chaque dénominateur divise l’autre. Si $\dfrac{p}{q} = \dfrac{p'}{q'}$ sont deux telles écritures, alors $pq' = p'q$. Ainsi $q$ divise $pq'$ et $q \wedge p = 1$ : par le lemme de Gauss, $q \mid q'$. De même, $q' \mid q$. Les entiers $q$ et $q'$ sont associés et strictement positifs, donc égaux ; puis $p = p'$.
+:::
+
+::: exemple
+$\dfrac{1\,037}{799} = \dfrac{17 \times 61}{17 \times 47} = \dfrac{61}{47}$, et cette fraction est irréductible.
+:::
+
+#### Retour sur le PPCM
+
+::: propriete PGCD et PPCM
+Pour tous entiers $a$ et $b$ :
+$$(a \wedge b)(a \vee b) = |ab|.$$
+:::
+
+::: demonstration
+**Idée.** On construit le candidat $\dfrac{ab}{a \wedge b}$, puis Gauss montre que tout multiple commun en est un multiple.
+
+Si $a = 0$ ou $b = 0$, les deux membres sont nuls. Sinon, comme $a$ et $|a|$ ont les mêmes multiples, on peut supposer $a, b \gt 0$. Notons $d = a \wedge b$, puis $a = da'$ et $b = db'$ avec $a' \wedge b' = 1$. L’entier $m = da'b'$ est un multiple commun, car $m = ab' = a'b$. Soit $M \gt 0$ un multiple commun : $M = ak = da'k$ avec $k \ge 1$. Comme $b = db'$ divise $da'k$, l’entier $b'$ divise $a'k$, donc $b' \mid k$ (Gauss, $b' \wedge a' = 1$). Ainsi $k = b'\ell$ avec $\ell \ge 1$, et $M = m\ell \ge m$. Donc $a \vee b = m$, et $d \times m = d^2 a'b' = ab$.
+:::
+
+::: exemple
+$$
+\begin{aligned}
+1\,037 \vee 799 &= \frac{1\,037 \times 799}{17} \\
+&= 61 \times 799 = 48\,739.
+\end{aligned}
+$$
+:::
+
+#### Équations $ax + by = c$
+
+On cherche les couples d’entiers $(x, y)$ tels que $ax + by = c$, où $a$, $b$ sont non nuls et $c$ est un entier donné. Géométriquement, ce sont les points à coordonnées entières de la droite d’équation $ax + by = c$.
+
+::: methode Résoudre $ax + by = c$ dans $\mathbb{Z}^2$
+On note $d = a \wedge b$.
+1. **Existence.** Si $(x, y)$ est solution, $d$ divise $ax + by = c$. Donc, si $d$ ne divise pas $c$, il n’y a **aucune** solution. Si $d \mid c$, on divise par $d$ : on obtient $a'x + b'y = c'$, avec $a' \wedge b' = 1$.
+2. **Une solution particulière** $(x_0, y_0)$ : solution évidente, ou relation de Bézout $a'u + b'v = 1$ multipliée par $c'$.
+3. **Toutes les solutions.** Par différence, $a'(x - x_0) = -b'(y - y_0)$. Comme $b'$ divise $a'(x - x_0)$ et $b' \wedge a' = 1$, Gauss donne $b' \mid x - x_0$ : $x = x_0 + b'k$, puis $y = y_0 - a'k$, avec $k \in \mathbb{Z}$.
+4. **Réciproque.** On vérifie que ces couples sont solutions.
+:::
+
+::: exemple Résoudre $15x + 21y = 9$
+- $15 \wedge 21 = 3$ divise $9$ : l’équation équivaut à $5x + 7y = 3$, avec $5 \wedge 7 = 1$.
+- Solution évidente : $5 \times 2 + 7 \times (-1) = 3$, donc $(x_0, y_0) = (2, -1)$.
+- Si $(x, y)$ est solution, $5x + 7y = 5 \times 2 + 7 \times (-1)$, d’où
+$$5(x - 2) = -7(y + 1).$$
+Ainsi $7$ divise $5(x - 2)$ et $7 \wedge 5 = 1$ : par Gauss, $7 \mid x - 2$. On écrit $x = 2 + 7k$ ; alors $35k = -7(y + 1)$, soit $y = -1 - 5k$.
+- Réciproquement, $5(2 + 7k) + 7(-1 - 5k) = 10 - 7 = 3$.
+
+Les solutions sont les couples $(2 + 7k,\ -1 - 5k)$, $k \in \mathbb{Z}$.
+:::
+
+[IMAGE_5]
+
+Les points solutions sont régulièrement espacés sur la droite : on passe de l’un au suivant en ajoutant le vecteur $(7, -5)$.
+
+### 4. PGCD de plusieurs entiers
+
+::: definition PGCD d’une famille finie
+Soient $a_1, \dots, a_n$ des entiers non tous nuls. Leur **PGCD**, noté $a_1 \wedge \cdots \wedge a_n$, est le plus grand des diviseurs positifs communs à $a_1, \dots, a_n$.
+:::
+
+::: propriete Calcul de proche en proche, relation de Bézout
+Soient $a_1, \dots, a_n$ des entiers non tous nuls ($n \ge 2$).
+1. Les diviseurs communs à $a_1, \dots, a_n$ sont exactement les diviseurs de $a_1 \wedge \cdots \wedge a_n$, et ce PGCD se calcule de proche en proche :
+   $$\begin{aligned} &a_1 \wedge \cdots \wedge a_n \\ &= (a_1 \wedge \cdots \wedge a_{n-1}) \wedge a_n. \end{aligned}$$
+2. Il existe $u_1, \dots, u_n \in \mathbb{Z}$ tels que
+   $$a_1 u_1 + \cdots + a_n u_n = a_1 \wedge \cdots \wedge a_n.$$
+:::
+
+::: demonstration
+**Idée.** Récurrence sur $n$ : on regroupe les $n - 1$ premiers entiers en leur PGCD. Le cas $n = 2$ est connu. Supposons le résultat vrai pour $n - 1$ entiers et, quitte à renuméroter, $a_1 \ne 0$. Posons $\delta = a_1 \wedge \cdots \wedge a_{n-1}$. Un entier $d$ divise $a_1, \dots, a_n$ si et seulement si $d \mid \delta$ et $d \mid a_n$, c’est-à-dire $d \mid \delta \wedge a_n$. Les diviseurs communs sont donc les diviseurs de $\delta \wedge a_n$, dont le plus grand est $\delta \wedge a_n$. Enfin, si $\delta = a_1 u_1 + \cdots + a_{n-1} u_{n-1}$ et $\delta \wedge a_n = \delta u + a_n v$, alors
+$$
+\begin{aligned}
+\delta \wedge a_n &= a_1 (u u_1) + \cdots \\
+&\quad + a_{n-1}(u u_{n-1}) + a_n v.
+\end{aligned}
+$$
+:::
+
+::: definition Premiers entre eux dans leur ensemble, deux à deux
+Soient $a_1, \dots, a_n$ des entiers ($n \ge 2$).
+- Ils sont **premiers entre eux dans leur ensemble** si $a_1 \wedge \cdots \wedge a_n = 1$, c’est-à-dire s’il existe $u_1, \dots, u_n$ tels que $a_1 u_1 + \cdots + a_n u_n = 1$.
+- Ils sont **premiers entre eux deux à deux** si $a_i \wedge a_j = 1$ pour tous $i \ne j$.
+:::
+
+::: exemple Les entiers $10$, $14$ et $35$
+- $10 \wedge 14 = 2$, $10 \wedge 35 = 5$ et $14 \wedge 35 = 7$ : ils ne sont pas premiers entre eux deux à deux.
+- $(10 \wedge 14) \wedge 35 = 2 \wedge 35 = 1$ : ils sont premiers entre eux dans leur ensemble.
+- Relation de Bézout : $2 = 3 \times 10 - 2 \times 14$ et $1 = 18 \times 2 - 35$, d’où
+$$1 = 54 \times 10 - 36 \times 14 - 35.$$
+:::
+
+::: attention
+Des entiers premiers entre eux deux à deux le sont dans leur ensemble, mais la réciproque est **fausse** (exemple ci-dessus).
+:::
+
+## IV. Nombres premiers
+
+### 1. Définition et crible d’Ératosthène
+
+::: definition Nombre premier
+Un entier naturel $p$ est **premier** si $p \ge 2$ et si ses seuls diviseurs positifs sont $1$ et $p$. Un entier $n \ge 2$ qui n’est pas premier est dit **composé** : il s’écrit $n = ab$ avec $2 \le a \le b \lt n$.
+:::
+
+::: remarque
+$1$ n’est pas premier : cette convention garantit l’unicité de la décomposition en facteurs premiers. L’entier $2$ est le seul nombre premier pair.
+:::
+
+::: propriete Le plus petit diviseur
+Soit $n \ge 2$. Le plus petit diviseur $d \ge 2$ de $n$ est un nombre premier. Si $n$ est composé, ce diviseur vérifie $d \le \sqrt{n}$.
+:::
+
+::: demonstration
+**Idée.** Un diviseur de $d$ serait un diviseur de $n$ plus petit que $d$.
+
+L’ensemble des diviseurs $\ge 2$ de $n$ est une partie non vide de $\mathbb{N}$ (elle contient $n$) : elle a un plus petit élément $d$. Si $d$ n’était pas premier, il aurait un diviseur $d_1$ avec $2 \le d_1 \lt d$, qui diviserait $n$ : contradiction avec la minimalité de $d$. Si $n$ est composé, alors $d \lt n$ ; on écrit $n = dm$, avec $m \ge 2$ un diviseur de $n$, donc $m \ge d$ et $d^2 \le dm = n$.
+:::
+
+On retrouve que tout entier $n \ge 2$ possède un diviseur premier (démontré par récurrence forte dans le chapitre « Raisonnement et vocabulaire ensembliste »).
+
+::: methode Tester si un entier $n$ est premier
+On essaie les nombres premiers $p \le \sqrt{n}$ : si aucun ne divise $n$, alors $n$ est premier.
+- $221$ : $\sqrt{221} \lt 15$, on teste $2$, $3$, $5$, $7$, $11$, $13$, et $221 = 13 \times 17$ est composé.
+- $223$ : aucun des nombres $2$, $3$, $5$, $7$, $11$, $13$ ne divise $223$, donc $223$ est premier.
+:::
+
+Pour obtenir **tous** les nombres premiers jusqu’à $N$, on utilise le crible d’Ératosthène.
+
+::: methode Crible d’Ératosthène
+On écrit les entiers de $2$ à $N$. Le premier entier non rayé, $2$, est premier : on raye ses multiples à partir de $2^2 = 4$. Le suivant non rayé, $3$, est premier : on raye ses multiples à partir de $3^2 = 9$. On continue ainsi, et on s’arrête dès que $p^2 \gt N$ : les entiers non rayés sont exactement les nombres premiers inférieurs ou égaux à $N$.
+- On commence à $p^2$, car un multiple $kp$ avec $2 \le k \lt p$ a un facteur premier inférieur à $p$ : il est déjà rayé.
+- On peut s’arrêter quand $p^2 \gt N$, car un entier composé $n \le N$ a un facteur premier au plus $\sqrt{n} \le \sqrt{N}$.
+:::
+
+[IMAGE_6]
+
+Jusqu’à $100$, il suffit de rayer les multiples de $2$, $3$, $5$ et $7$, car $11^2 = 121 \gt 100$ : il reste $25$ nombres premiers. Le programme suivant code le crible : `est_p[k]` vaut `True` tant que $k$ n’a pas été rayé.
+
+```python
+def crible(n):
+    est_p = [True] * (n + 1)
+    est_p[0] = est_p[1] = False
+    p = 2
+    while p * p <= n:
+        if est_p[p]:
+            m = p * p
+            while m <= n:
+                est_p[m] = False
+                m += p
+        p += 1
+    return [k for k in range(n + 1)
+            if est_p[k]]
+
+print(crible(20))
+print(len(crible(100)))
+print(len(crible(1000)))
+```
+
+Il affiche :
+
+```console
+[2, 3, 5, 7, 11, 13, 17, 19]
+25
+168
+```
+
+### 2. L’ensemble des nombres premiers est infini
+
+::: theoreme Euclide
+Il existe une infinité de nombres premiers.
+:::
+
+::: demonstration
+**Idée.** À partir d’une liste finie de nombres premiers, on fabrique un entier qu’aucun d’eux ne divise.
+
+Supposons par l’absurde que les nombres premiers soient en nombre fini : $p_1, \dots, p_r$. L’entier $N = p_1 p_2 \cdots p_r + 1 \ge 2$ possède un diviseur premier $p$, qui est l’un des $p_i$. Alors $p$ divise $N$ et $p_1 \cdots p_r$, donc il divise leur différence, $1$ : c’est absurde.
+:::
+
+::: attention
+L’entier $N$ de la démonstration n’est pas forcément premier : avec les six premiers nombres premiers, $N = 2 \times 3 \times 5 \times 7 \times 11 \times 13 + 1$ vaut $30\,031 = 59 \times 509$. Il possède seulement des facteurs premiers **absents** de la liste.
+:::
+
+### 3. Lemme d’Euclide et décomposition en facteurs premiers
+
+::: propriete Un nombre premier face à un entier
+Soient $p$ un nombre premier et $a$ un entier. Ou bien $p$ divise $a$, ou bien $p$ est premier avec $a$.
+:::
+
+::: demonstration
+$p \wedge a$ est un diviseur positif de $p$ : il vaut $1$ ou $p$. S’il vaut $p$, alors $p \mid a$ ; sinon, $p \wedge a = 1$.
+:::
+
+::: theoreme Lemme d’Euclide
+Soit $p$ un nombre premier. Si $p$ divise un produit $ab$, alors $p$ divise $a$ ou $p$ divise $b$. Plus généralement, si $p$ divise $a_1 a_2 \cdots a_r$, alors $p$ divise l’un des $a_i$.
+:::
+
+::: demonstration
+Si $p$ ne divise pas $a$, alors $p \wedge a = 1$ (propriété précédente) et le lemme de Gauss donne $p \mid b$. Le cas de $r$ facteurs s’obtient par récurrence sur $r$, en écrivant $a_1 \cdots a_r = (a_1 \cdots a_{r-1}) \times a_r$.
+:::
+
+::: theoreme Décomposition en facteurs premiers
+Tout entier $n \ge 1$ s’écrit
+$$n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_r^{\alpha_r},$$
+où $p_1 \lt p_2 \lt \cdots \lt p_r$ sont des nombres premiers et $\alpha_1, \dots, \alpha_r \in \mathbb{N}^*$. Cette écriture est **unique**. Pour $n = 1$, c’est le produit vide ($r = 0$).
+:::
+
+::: demonstration
+**Existence** (récurrence forte sur $n$). Pour $n = 1$, on prend le produit vide. Soit $n \ge 2$ tel que tout entier de $\{1, \dots, n - 1\}$ se décompose. Si $n$ est premier, $n = n^1$ convient. Sinon, $n = ab$ avec $2 \le a, b \lt n$ : en multipliant les décompositions de $a$ et de $b$, puis en regroupant les facteurs égaux, on obtient celle de $n$.
+
+**Unicité.** **Idée** : un nombre premier qui divise un produit de nombres premiers est l’un d’eux (lemme d’Euclide), on peut donc le simplifier. Écrivons $n$ de deux façons comme produit de nombres premiers, répétés autant de fois que nécessaire :
+$$n = p_1 p_2 \cdots p_s = q_1 q_2 \cdots q_t.$$
+On raisonne par récurrence forte sur $n$ ; pour $n = 1$, les deux produits sont vides. Si $n \ge 2$, le premier $p_1$ divise $q_1 \cdots q_t$, donc il divise l’un des $q_j$ ; comme $q_j$ est premier et $p_1 \ge 2$, on a $p_1 = q_j$. En simplifiant par $p_1$, l’entier $\dfrac{n}{p_1} \lt n$ a deux écritures, qui sont les mêmes à l’ordre près par hypothèse de récurrence. Les deux décompositions de $n$ ont donc les mêmes facteurs, avec les mêmes multiplicités.
+:::
+
+En pratique, on obtient la décomposition en cassant l’entier en produits jusqu’à n’obtenir que des nombres premiers. Quel que soit l’arbre choisi, l’unicité garantit que les feuilles sont les mêmes : par exemple, en partant de $3\,960 = 8 \times 495$, on retrouve les mêmes sept facteurs premiers.
+
+[IMAGE_7]
+
+### 4. Valuations $p$-adiques
+
+::: definition Valuation $p$-adique
+Soient $p$ un nombre premier et $n \in \mathbb{N}^*$. La **valuation $p$-adique** de $n$, notée $v_p(n)$, est l’exposant de $p$ dans la décomposition de $n$ (il vaut $0$ si $p$ n’y figure pas). C’est aussi le plus grand entier $k$ tel que $p^k$ divise $n$. Tout entier $n \ge 1$ s’écrit alors
+$$n = \prod_{p \text{ premier}} p^{\,v_p(n)},$$
+produit dans lequel seuls un nombre fini de facteurs diffèrent de $1$.
+:::
+
+::: exemple
+$3\,960 = 2^3 \times 3^2 \times 5 \times 11$ : $v_2(3\,960) = 3$, $v_3(3\,960) = 2$, $v_5(3\,960) = v_{11}(3\,960) = 1$, et $v_7(3\,960) = 0$.
+:::
+
+::: theoreme Valuation d’un produit
+Pour tout nombre premier $p$ et tous $a, b \in \mathbb{N}^*$ :
+$$v_p(ab) = v_p(a) + v_p(b).$$
+:::
+
+::: demonstration
+**Idée.** On multiplie les décompositions et on invoque l’unicité. En multipliant $a = \prod p^{v_p(a)}$ et $b = \prod p^{v_p(b)}$, on obtient
+$$ab = \prod_{p \text{ premier}} p^{\,v_p(a) + v_p(b)}.$$
+C’est une décomposition de $ab$ en facteurs premiers ; par unicité, l’exposant de $p$ y est $v_p(ab)$.
+:::
+
+::: theoreme Divisibilité, PGCD et PPCM par les valuations
+Soient $a, b \in \mathbb{N}^*$.
+1. $a \mid b$ si et seulement si $v_p(a) \le v_p(b)$ pour tout nombre premier $p$.
+2. Le PGCD et le PPCM s’obtiennent avec les exposants minimaux et maximaux :
+$$a \wedge b = \prod_{p} p^{\,\min(v_p(a),\, v_p(b))}$$
+$$a \vee b = \prod_{p} p^{\,\max(v_p(a),\, v_p(b))}$$
+:::
+
+::: demonstration
+1. **Idée** : un quotient entier ne peut qu’ajouter des exposants. Si $b = ac$, alors $v_p(b) = v_p(a) + v_p(c) \ge v_p(a)$ pour tout $p$. Réciproquement, si $v_p(a) \le v_p(b)$ pour tout $p$, l’entier $c = \prod p^{\,v_p(b) - v_p(a)}$ vérifie $ac = b$.
+2. D’après 1, un entier $d \ge 1$ divise $a$ et $b$ si et seulement si $v_p(d) \le \min(v_p(a), v_p(b))$ pour tout $p$, c’est-à-dire si et seulement si $d$ divise $m = \prod p^{\min(v_p(a), v_p(b))}$. Les diviseurs communs sont les diviseurs de $m$ : leur plus grand élément est $m$. On raisonne de même pour les multiples communs avec le maximum.
+:::
+
+Pour $72 = 2^3 \times 3^2$, on range les diviseurs selon leurs deux exposants : $d = 2^i 3^j$ avec $0 \le i \le 3$ et $0 \le j \le 2$. Diviser revient à se déplacer vers la droite ou vers le haut ; le PGCD et le PPCM de deux diviseurs s’y lisent directement.
+
+[IMAGE_8]
+
+::: exemple
+Avec $a = 3\,960 = 2^3 \times 3^2 \times 5 \times 11$ et $b = 1\,050 = 2 \times 3 \times 5^2 \times 7$ :
+- $a \wedge b = 2 \times 3 \times 5 = 30$ ;
+- $a \vee b = 2^3 \times 3^2 \times 5^2 \times 7 \times 11$, soit $138\,600$.
+
+Comme $\min(x, y) + \max(x, y) = x + y$, on retrouve $(a \wedge b)(a \vee b) = ab$ : ici, $30 \times 138\,600$ et $3\,960 \times 1\,050$ valent tous deux $4\,158\,000$.
+:::
+
+::: remarque Nombre de diviseurs
+Les diviseurs positifs de $n = p_1^{\alpha_1} \cdots p_r^{\alpha_r}$ sont les entiers $p_1^{\beta_1} \cdots p_r^{\beta_r}$ avec $0 \le \beta_i \le \alpha_i$ : il y en a $(\alpha_1 + 1) \cdots (\alpha_r + 1)$. Ainsi $72$ a $4 \times 3 = 12$ diviseurs positifs : les douze points de la figure.
+:::
+
+## V. Congruences
+
+### 1. Congruence modulo $n$
+
+Sur une horloge à $12$ heures, $9$ heures après $5$ heures, il est $2$ heures : on compte « modulo $12$ », en ne retenant que le reste dans la division par $12$.
+
+[IMAGE_9]
+
+::: definition Congruence modulo $n$
+Soit $n \in \mathbb{N}^*$. Deux entiers $a$ et $b$ sont **congrus modulo $n$**, et on note
+$$a \equiv b\ [n],$$
+si $n$ divise $a - b$.
+:::
+
+C’est une relation d’équivalence sur $\mathbb{Z}$ (chapitre « Raisonnement et vocabulaire ensembliste ») ; la propriété suivante décrit ses classes.
+
+::: propriete Congruence et reste
+$a \equiv b\ [n]$ si et seulement si $a$ et $b$ ont le même reste dans la division euclidienne par $n$. En particulier, tout entier est congru modulo $n$ à son reste, et à un seul entier de $\{0, 1, \dots, n - 1\}$.
+:::
+
+::: demonstration
+Écrivons $a = nq + r$ et $b = nq' + r'$ avec $0 \le r, r' \lt n$. Alors $a - b = n(q - q') + (r - r')$, avec $|r - r'| \lt n$. Si $n \mid a - b$, alors $n \mid r - r'$, donc $r = r'$ (règle 4). Réciproquement, si $r = r'$, alors $a - b = n(q - q')$.
+:::
+
+::: theoreme Compatibilité avec la somme et le produit
+Soient $a$, $b$, $c$, $d$ des entiers tels que $a \equiv b\ [n]$ et $c \equiv d\ [n]$. Alors
+$$a + c \equiv b + d\ [n] \quad \text{et} \quad ac \equiv bd\ [n].$$
+En particulier, $a^k \equiv b^k\ [n]$ pour tout $k \in \mathbb{N}$.
+:::
+
+::: demonstration
+**Idée.** On écrit chaque différence comme combinaison de $a - b$ et $c - d$.
+- $(a + c) - (b + d) = (a - b) + (c - d)$ est divisible par $n$.
+- $ac - bd = a(c - d) + d(a - b)$ est divisible par $n$.
+- Pour les puissances, on raisonne par récurrence sur $k$, en multipliant $a^k \equiv b^k$ par $a \equiv b$.
+:::
+
+On peut donc remplacer, dans une somme ou un produit, chaque entier par un entier qui lui est congru, par exemple son reste ou un nombre négatif plus petit en valeur absolue.
+
+::: methode Reste d’une grande puissance
+On cherche une petite puissance $a^m$ congrue à $1$ ou à $-1$, puis on effectue la division euclidienne de l’exposant par $m$.
+:::
+
+::: exemple Reste de $2^{2026}$ dans la division par $9$
+On a $2^3 = 8 \equiv -1\ [9]$ et $2026 = 3 \times 675 + 1$. Donc
+$$
+\begin{aligned}
+2^{2026} &= \left(2^3\right)^{675} \times 2 \\
+&\equiv (-1)^{675} \times 2 \\
+&\equiv -2 \equiv 7\ [9].
+\end{aligned}
+$$
+Le reste est $7$.
+:::
+
+::: exemple Critère de divisibilité par $9$
+Comme $10 \equiv 1\ [9]$, on a $10^k \equiv 1\ [9]$ pour tout $k$. Un entier $N = \sum c_k 10^k$, écrit avec les chiffres $c_k$, est donc congru modulo $9$ à la somme de ses chiffres. Par exemple, $2\,026 \equiv 2 + 0 + 2 + 6 = 10 \equiv 1\ [9]$. Le même raisonnement vaut modulo $3$.
+:::
+
+::: remarque
+Avec les congruences, l’étude des carrés modulo $3$ (partie I) tient en une ligne : $0^2 \equiv 0$, $1^2 \equiv 1$ et $2^2 = 4 \equiv 1\ [3]$.
+:::
+
+::: attention On ne divise pas une congruence
+- $12 \equiv 2\ [10]$, mais $6 \not\equiv 1\ [10]$ : on ne simplifie pas par $2$.
+- $4 \times 5 \equiv 0\ [10]$, alors que ni $4$ ni $5$ n’est congru à $0$ modulo $10$.
+
+Au lieu de diviser, on **multiplie par un inverse**, quand il existe.
+:::
+
+### 2. Inverse modulo $n$
+
+::: definition Inverse modulo $n$
+Soient $n \ge 2$ et $a \in \mathbb{Z}$. Un entier $u$ est un **inverse de $a$ modulo $n$** si
+$$au \equiv 1\ [n].$$
+:::
+
+::: theoreme Existence d’un inverse
+L’entier $a$ possède un inverse modulo $n$ si et seulement si $a \wedge n = 1$. Cet inverse est alors unique modulo $n$, et l’algorithme d’Euclide étendu le calcule.
+:::
+
+::: demonstration
+**Idée.** Être inversible modulo $n$, c’est exactement vérifier une relation de Bézout avec $n$.
+
+$au \equiv 1\ [n]$ signifie qu’il existe $v \in \mathbb{Z}$ tel que $au - 1 = nv$, c’est-à-dire $au + n(-v) = 1$. D’après le théorème de Bézout, un tel couple existe si et seulement si $a \wedge n = 1$, et l’algorithme d’Euclide étendu le fournit. Si $u$ et $u'$ sont deux inverses, alors, en multipliant $au' \equiv 1$ par $u$ :
+$$u' \equiv (ua)\,u' = u\,(au') \equiv u\ [n].$$
+:::
+
+::: methode Résoudre $ax \equiv b\ [n]$ lorsque $a \wedge n = 1$
+On calcule un inverse $u$ de $a$ modulo $n$, puis on multiplie par $u$ :
+$$ax \equiv b\ [n] \iff x \equiv ub\ [n].$$
+L’équivalence vient de ce qu’on revient en arrière en multipliant par $a$. Les solutions forment une seule classe modulo $n$.
+:::
+
+::: exemple Résoudre $8x \equiv 5\ [27]$
+- $8 \wedge 27 = 1$. L’algorithme d’Euclide donne $27 = 3 \times 8 + 3$, $8 = 2 \times 3 + 2$, $3 = 1 \times 2 + 1$. En remontant :
+$$
+\begin{aligned}
+1 &= 3 - 2 \\
+&= 3 - (8 - 2 \times 3) \\
+&= 3 \times 3 - 8 \\
+&= 3 \times (27 - 3 \times 8) - 8 \\
+&= 3 \times 27 - 10 \times 8.
+\end{aligned}
+$$
+- Donc $8 \times (-10) \equiv 1\ [27]$ : un inverse de $8$ est $-10 \equiv 17\ [27]$.
+- En multipliant par $17$ : $x \equiv 17 \times 5 = 85 \equiv 4\ [27]$.
+- Vérification : $8 \times 4 = 32 = 27 + 5$. Les solutions sont les entiers $4 + 27k$, $k \in \mathbb{Z}$.
+:::
+
+::: remarque En Python
+`pow(8, -1, 27)` renvoie l’inverse de $8$ modulo $27$ compris entre $0$ et $26$, ici `17`.
+:::
+
+::: remarque Lorsque $a \wedge n = d \gt 1$
+Si $ax \equiv b\ [n]$ a une solution, alors $d$, qui divise $n$ et $a$, divise aussi $b$. Si $d \nmid b$, il n’y a donc aucune solution. Si $d \mid b$, on divise tout par $d$ : $ax \equiv b\ [n]$ équivaut à
+$$\frac{a}{d}\,x \equiv \frac{b}{d}\ \left[\frac{n}{d}\right],$$
+où $\dfrac{a}{d}$ est premier avec $\dfrac{n}{d}$ (quotients par le PGCD).
+:::
+
+### 3. Petit théorème de Fermat
+
+Calculons les restes des puissances de $3$ modulo $7$, en multipliant à chaque fois le reste précédent par $3$ : on obtient $3$, puis $3 \times 3 = 9 \equiv 2$, puis $2 \times 3 = 6$, puis $6 \times 3 = 18 \equiv 4$, puis $4 \times 3 = 12 \equiv 5$, et enfin $5 \times 3 = 15 \equiv 1$. On trouve $3^6 \equiv 1\ [7]$ ; de même, $2^6 = 64 = 9 \times 7 + 1 \equiv 1\ [7]$. Ce n’est pas une coïncidence.
+
+::: theoreme Petit théorème de Fermat
+Soit $p$ un nombre premier.
+- Pour tout entier $a$ non divisible par $p$ :
+$$a^{p-1} \equiv 1\ [p].$$
+- Pour tout entier $a$ :
+$$a^p \equiv a\ [p].$$
+:::
+
+::: demonstration
+**Idée.** Multiplier par $a$ mélange les restes non nuls $1, 2, \dots, p - 1$ sans en perdre ni en répéter aucun (figure ci-dessous) : le produit des $ka$ est donc congru au produit des $k$.
+
+Soit $a$ un entier non divisible par $p$, donc $a \wedge p = 1$. Pour $k \in \{1, \dots, p - 1\}$, notons $r_k$ le reste de $ka$ dans la division par $p$.
+- $r_k \ne 0$ : $p$ ne divise ni $k$ ni $a$, donc pas $ka$ (lemme d’Euclide).
+- Les $r_k$ sont distincts : si $r_k = r_j$, alors $p \mid (k - j)a$, donc $p \mid k - j$ (Gauss), et $|k - j| \lt p$ impose $k = j$.
+
+Les $p - 1$ restes $r_1, \dots, r_{p-1}$ sont donc les entiers $1, \dots, p - 1$ dans un autre ordre. En multipliant les congruences $ka \equiv r_k\ [p]$ :
+$$a^{p-1} \times (p - 1)! \equiv (p - 1)!\ [p].$$
+L’entier $(p - 1)!$ est premier avec $p$, comme produit d’entiers premiers avec $p$ (conséquence 2 du lemme de Gauss) : il a un inverse modulo $p$, et en multipliant par cet inverse, $a^{p-1} \equiv 1\ [p]$.
+
+Pour le second point : si $p \nmid a$, on multiplie par $a$ ; si $p \mid a$, les deux membres sont congrus à $0$.
+:::
+
+[IMAGE_10]
+
+::: methode Réduire l’exposant modulo $p - 1$
+Si $p$ est premier et ne divise pas $a$, on divise l’exposant $k$ par $p - 1$ : si $k = (p - 1)m + s$, alors
+$$a^k = \left(a^{p-1}\right)^m a^s \equiv a^s\ [p].$$
+:::
+
+::: exemple Reste de $2^{2026}$ dans la division par $13$
+L’entier $13$ est premier et ne divise pas $2$ : $2^{12} \equiv 1\ [13]$. Comme $2026 = 12 \times 168 + 10$,
+$$2^{2026} \equiv 2^{10} = 1\,024\ [13].$$
+Or $1\,024 = 13 \times 78 + 10$ : le reste est $10$.
+:::
+
+Pour de grands exposants, on calcule les puissances modulo $n$ par **exponentiation rapide** : on lit l’exposant en base $2$ et on élève au carré à chaque étape, en réduisant modulo $n$ au fur et à mesure. Le nombre de multiplications est de l’ordre de $2\log_2 k$, au lieu de $k$.
+
+```python
+def puissance_mod(a, k, n):
+    # a**k modulo n, par carrés
+    res = 1
+    a = a % n
+    while k > 0:
+        if k % 2 == 1:
+            res = res * a % n
+        a = a * a % n
+        k = k // 2
+    return res
+
+print(puissance_mod(2, 2026, 13))
+print(pow(2, 2026, 13))
+```
+
+Il affiche :
+
+```console
+10
+10
+```
+
+::: attention La réciproque est fausse
+Si $n$ est composé, on peut avoir $a^{n-1} \equiv 1\ [n]$ : par exemple, $341 = 11 \times 31$, et pourtant $2^{340} \equiv 1\ [341]$. Le théorème de Fermat sert donc à prouver qu’un entier est **composé** (si $a^{n-1} \not\equiv 1\ [n]$ pour un $a$ premier avec $n$), jamais qu’il est premier.
+:::
+
+::: retenir
+- $a \mid b$ : $b = ka$. Un diviseur commun divise toute **combinaison** $au + bv$. Associés : $b = \pm a$.
+- Division euclidienne : $a = bq + r$ avec $0 \le r \lt b$, même pour $a \lt 0$.
+- Euclide : $a \wedge b = b \wedge r$ ; le PGCD est le dernier reste non nul ; diviseurs communs = diviseurs du PGCD.
+- Bézout : $au + bv = a \wedge b$ (Euclide étendu) ; $a \wedge b = 1 \iff au + bv = 1$.
+- Gauss : $a \mid bc$ et $a \wedge b = 1 \Rightarrow a \mid c$ ; d’où $ab \mid n$, la forme irréductible, $(a \wedge b)(a \vee b) = |ab|$ et la résolution de $ax + by = c$.
+- Décomposition unique ; $v_p(ab) = v_p(a) + v_p(b)$ ; PGCD : min des exposants, PPCM : max.
+- Congruences : on additionne et on multiplie, on ne divise pas ; $a$ a un inverse modulo $n$ si et seulement si $a \wedge n = 1$.
+- Fermat : $a^{p-1} \equiv 1\ [p]$ si $p \nmid a$ ; on réduit l’exposant modulo $p - 1$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

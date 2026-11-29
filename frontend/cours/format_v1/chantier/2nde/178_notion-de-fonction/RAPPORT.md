@@ -58,3 +58,15 @@ Les données des figures d'exercices sont obtenues dans `figures/figures.py` en 
 ### Remarque pour l'orchestrateur
 - Ré-exporter `meta.json` (Id 3741 et 3742 absents) avant l'import.
 - Le titre du cours devient « Notion de fonction » (intitulé officiel) : penser à `titres_docs.py` à l'import.
+
+## Reprise des schémas — 17/11 15 h 56
+1 schéma au cours (partie II) : machine prix_ttc à deux arguments, l'ordre des arguments compte. Parties III et V : code et formules suffisent
+
+## Passe finale — 18/11 11 h 29
+Toutes les fonctions simulées à nouveau (images, arguments, statistiques à la main, tombola, simulations) : aucun résultat faux. 1 erreur fréquente (3742), 3 étapes ajoutées. 17 figures relues, conformes.
+
+## Audit programme de Seconde 2026 — 26/11 19 h 07 → 19 h 19 (10 exercices au plus)
+- Cours (cours_220, 14 071 car., 5 figures) : objectifs mis à jour ; valeur absolue programmée (plusieurs return), fonction sans argument, choix des noms ; nouvelle partie **III. Fonctions qui en appellent d’autres ; variables locales** (figure n178_appels, fonction booléenne, boucle dans une fonction) ; urne et pile ou face ; méthode « simuler et comparer », fonction freq_succes(p, n) ; nouvelle partie **VI. Tableau de valeurs et balayage** (pas 1 et 0,5, encadrement de racine de 2, figure n178_balayage, seuil) ; moyenne et écart type passés en **VII. Pour aller plus loin** (hors programme 2026, signalé) ; nouvelle partie **VIII. Méthodes et erreurs fréquentes** ; À retenir avec la phrase de la fiche. Fiche_136 mise à jour (partie IV tableau de valeurs et balayage).
+- Exercices : 10 (3 Découverte, 5 Entraînement, 1 Problème, 1 DS). Nouveaux : **7209** QCM automatismes (7 questions, 2 figures de corrigé), **7210** DS jeu de deux dés (simulation, probabilité 1/6, bilan ; grille des 36 issues + courbe des fréquences calculée en exécutant le code du DS). Une erreur fréquente par question, un À retenir par exercice.
+- Retirés de la base (règle des 10 exercices) : 1938, 1941 (moyenne et écart type en Python, hors programme 2026) — sauvegarde sauvegardes/retirer_exercices_178_20261126-191737.json. figures.py lit les codes de 1938 et 1941 dans la sauvegarde ; verif_notion_de_fonction.py ne les contrôle plus.
+- Contrôles : verif_178 1 228 contrôles (verif_notion_de_fonction.py, 67 blocs exécutés, + verif_ajouts_20261126.py, 30 contrôles), controle_pedagogie conforme, MathJax 623 formules 0 erreur, aperçu téléphone propre, controle_base OK. Import 2026-11-26T19:18:45.

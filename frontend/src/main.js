@@ -9,7 +9,6 @@ import { initCtaTracking } from '@/services/analytics'
 import { initAttributionTracking } from '@/services/attribution'
 
 import 'katex/dist/katex.min.css'
-import 'mathlive'
 import '@/styles/global.css'
 import '@/styles/notions-layout.css'
 import '@/styles/scientific-content.css'
@@ -93,12 +92,6 @@ if (hasValidToken) {
 
 // NOTE: L'initialisation du store des matières est maintenant gérée dans App.vue
 // après que l'utilisateur ait configuré son pays/niveau pour éviter les erreurs API
-
-// Rien à ajouter ici pour MathJax : vue-mathjax-next gère tout automatiquement via import dans les composants.
-// Si besoin d'un usage global, on pourrait faire :
-// import MathJax from 'vue-mathjax-next'
-// app.use(MathJax)
-// Mais pour l'instant, l'import local dans ExerciceQCM.vue suffit.
 
 // Charger les outils de test de performance en développement
 if (import.meta.env.DEV) {

@@ -249,7 +249,7 @@ FIGURES.update({
   \addplot[courbe, domain=1.07:3.4] {x+1};
   \draw[guide,otGreenDark] (axis cs:1,0) -- (axis cs:1,2) -- (axis cs:0,2);
   \pntv{1}{2}
-  \node[anchor=south east,text=otGreenDark,font=\otRegular\fontsize{9}{11}\selectfont,inner sep=1.5pt] at (axis cs:0.85,2.35)
+  \node[anchor=north west,text=otGreenDark,font=\otRegular\fontsize{9}{11}\selectfont,inner sep=1.5pt] at (axis cs:1.12,1.6)
     {limite $2$ en $1$};
   \node[anchor=north west,text=otNavy,inner sep=1.5pt] at (axis cs:1.9,2.6) {$y=\dfrac{x^2-1}{x-1}$};
 \end{axis}
@@ -330,3 +330,158 @@ FIGURES.update({
 \end{axis}
 \end{tikzpicture}""",
 })
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def bande_limite():
+    s = [r"\begin{tikzpicture}[x=.75cm,y=.9cm,line cap=round]",
+         r"\fill[otGreen!15] (0,1.6) rectangle (9.5,2.4);",
+         r"\draw[otGreenDark,line width=.5pt,dash pattern=on 2pt off 2pt] (0,1.6) -- (9.5,1.6) (0,2.4) -- (9.5,2.4);",
+         r"\draw[otGreenDark,line width=1pt,dash pattern=on 4pt off 2.5pt] (0,2) -- (9.5,2);",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,0) -- (9.9,0) node[anchor=west,text=otMuted] {$x$};",
+         r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,0) -- (0,4.4) node[anchor=south,text=otMuted] {$y$};",
+         r"\begin{scope}\clip (0,0) rectangle (9.5,4.1);",
+         r"\draw[otNavy,line width=1.4pt,domain=.55:9.4,samples=140] plot (\x,{2 + 1.6*sin(deg(1.6*\x))/\x + 1.2/(\x*\x)});",
+         r"\end{scope}",
+         r"\draw[otOrange!85!black,line width=.8pt] (4.1,-.12) -- (4.1,4.1);",
+         r"\node[anchor=north,text=otOrange!85!black,font=\small] at (4.1,-.12) {$x$ assez grand};",
+         r"\node[anchor=east,text=otGreenDark] at (-.1,2) {$\ell$};",
+         r"\node[anchor=west,text=otGreenDark,align=left,font=\small] at (4.35,3.6) {à droite de ce seuil, toutes les valeurs\\$f(x)$ restent dans la bande autour de $\ell$};",
+         r"\node[anchor=south east,text=otGreenDark,font=\small,fill=white,inner sep=1pt] at (9.5,.95) {asymptote $y = \ell$};",
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def mini_ref():
+    panneaux = [("$x^2$", r"\x*\x", (-1.7, 1.7), "$+\\infty$ des deux côtés"),
+                ("$x^3$", r"\x*\x*\x", (-1.45, 1.45), "$-\\infty$ à gauche, $+\\infty$ à droite"),
+                (r"$\dfrac{1}{x^2}$", None, None, "$+\\infty$ en $0$, $0$ en $\\pm\\infty$"),
+                (r"$\dfrac{1}{x}$", None, None, "$-\\infty$ en $0^-$, $+\\infty$ en $0^+$")]
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for i, (nom, expr, dom, note) in enumerate(panneaux):
+        ox = (i % 2) * 4.7
+        oy = -(i // 2) * 4.3
+        s.append(r"\begin{scope}[shift={(%s,%s)}]" % (ox, oy))
+        s.append(r"\draw[otMuted,line width=.5pt,-{Stealth[length=1.6mm]}] (-1.7,0) -- (1.8,0);")
+        s.append(r"\draw[otMuted,line width=.5pt,-{Stealth[length=1.6mm]}] (0,-1.5) -- (0,1.7);")
+        s.append(r"\begin{scope}\clip (-1.7,-1.5) rectangle (1.7,1.6);")
+        if i == 0:
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=-1.3:1.3,samples=60] plot (\x,{\x*\x});")
+        elif i == 1:
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=-1.16:1.16,samples=60] plot (\x,{\x*\x*\x});")
+        elif i == 2:
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=-1.7:-.4,samples=60] plot (\x,{.25/(\x*\x)});")
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=.4:1.7,samples=60] plot (\x,{.25/(\x*\x)});")
+        else:
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=-1.7:-.17,samples=60] plot (\x,{.25/\x});")
+            s.append(r"\draw[otNavy,line width=1.3pt,domain=.17:1.7,samples=60] plot (\x,{.25/\x});")
+        s.append(r"\end{scope}")
+        if i == 0:
+            s.append(r"\node[anchor=south west,text=otNavy] at (-1.65,-1.45) {%s};" % nom)
+        else:
+            s.append(r"\node[anchor=north west,text=otNavy] at (-1.7,1.75) {%s};" % nom)
+        s.append(r"\node[anchor=north,text=otGreenDark,font=\small] at (0,-1.6) {%s};" % note)
+        s.append(r"\end{scope}")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_bande_limite"] = bande_limite()
+FIGURES["cours_mini_ref"] = mini_ref()
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+# 1192 réécrit (problème : concentration d'un médicament), 1197 réécrit (type bac : f(x) = (2e^x + 1)/(e^x - 1)),
+# cours partie VIII (deux asymptotes horizontales). Énoncés : rien de la réponse n'est dessiné.
+import math as _m
+
+C_MED = lambda t: 10 * t * _m.exp(-0.5 * t)
+F_TB = lambda x: (2 * _m.exp(x) + 1) / (_m.exp(x) - 1)
+X_DROITE = _m.log(1.6)      # f(x) = 7  sur ]0 ; +inf[
+X_GAUCHE = _m.log(4 / 7)    # f(x) = -5 sur ]-inf ; 0[
+
+_AXE_CONC = r"""\begin{axis}[otWeb, width=7.4cm, height=4.6cm, xmin=-0.5, xmax=21, ymin=-0.4, ymax=8.6,
+  xtick={2,4,...,20}, ytick={1,2,...,8}, xlabel={$t$}, ylabel={$C$}]
+  \addplot[courbe, domain=0:20.5, samples=200] {10*x*exp(-0.5*x)};"""
+
+FIGURES["conc_enonce"] = r"""
+\begin{tikzpicture}
+""" + _AXE_CONC + r"""
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:6.6,3.2) {$\mathcal{C}$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["conc_lecture"] = r"""
+\begin{tikzpicture}
+""" + _AXE_CONC + r"""
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (axis cs:0,0) -- (axis cs:20.6,0);
+  \draw[guide] (axis cs:2,0) -- (axis cs:2,""" + f"{C_MED(2):.4f}" + r""") -- (axis cs:0,""" + f"{C_MED(2):.4f}" + r""");
+  \pnt[otGreenDark]{2}{""" + f"{C_MED(2):.4f}" + r"""}
+  \node[anchor=south west,text=otGreenDark,inner sep=1.5pt] at (axis cs:2.4,7.45) {maximum $\approx 7{,}4$ pour $t=2$};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:20.4,0.35) {asymptote $y=0$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["conc_seuil"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.4cm, height=4.6cm, xmin=11.6, xmax=18.6, ymin=0, ymax=0.33,
+  axis x line=bottom, axis y line=left, xtick={12,13,...,18}, ytick={0.1,0.2,0.3},
+  yticklabels={$0{,}1$,$0{,}2$,$0{,}3$}, xlabel={}, ylabel={}]
+  \draw[seuil] (axis cs:11.6,0.1) -- (axis cs:18.4,0.1);
+  \addplot[otNavy!45,line width=0.9pt,domain=11.8:18.3] {10*x*exp(-0.5*x)};
+  \draw[guide] (axis cs:15,0) -- (axis cs:15,""" + f"{C_MED(15):.4f}" + r""");
+  \addplot[only marks,mark=*,mark size=1.9pt,otNavy] coordinates {""" + " ".join(f"({t},{C_MED(t):.4f})" for t in range(12, 19) if t != 15) + r"""};
+  \pnt[otGreenDark]{15}{""" + f"{C_MED(15):.4f}" + r"""}
+  \node[anchor=south east,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:18.4,0.106) {seuil $0{,}1$};
+  \node[anchor=west,text=otMuted,inner sep=1.5pt] at (axis cs:18.6,0) {$t$};
+\end{axis}
+\end{tikzpicture}"""
+
+_AXE_TB = r"""\begin{axis}[otWeb, width=6.6cm, height=6.4cm, xmin=-4.4, xmax=4.4, ymin=-5.6, ymax=7.6,
+  xtick={-4,-3,...,4}, ytick={-5,-4,...,7}, yticklabels={$-5$,,,$-2$,,,,$2$,,$4$,,$6$,},
+  xticklabels={$-4$,,$-2$,,,,$2$,,$4$}]
+  \addplot[courbe, domain=-4.2:""" + f"{X_GAUCHE:.4f}" + r""", samples=200] {(2*exp(x)+1)/(exp(x)-1)};
+  \addplot[courbe, domain=""" + f"{X_DROITE:.4f}" + r""":4.2, samples=200] {(2*exp(x)+1)/(exp(x)-1)};"""
+
+FIGURES["tb_enonce"] = r"""
+\begin{tikzpicture}
+""" + _AXE_TB + r"""
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:1.1,4.0) {$\mathcal{C}_f$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["tb_asymptotes"] = r"""
+\begin{tikzpicture}
+""" + _AXE_TB + r"""
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (axis cs:-4.3,2) -- (axis cs:4.3,2);
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (axis cs:-4.3,-1) -- (axis cs:4.3,-1);
+  \draw[otGreenDark,line width=1.1pt,dash pattern=on 4pt off 2.5pt] (axis cs:0,-5.5) -- (axis cs:0,7.5);
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:4.3,1.85) {$y=2$};
+  \node[anchor=north east,text=otGreenDark,inner sep=1.5pt] at (axis cs:4.3,-1.15) {$y=-1$};
+  \node[anchor=west,text=otGreenDark,inner sep=1.5pt] at (axis cs:0.15,-4.6) {$x=0$};
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:1.1,4.0) {$\mathcal{C}_f$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["vf_exp_inv"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.4cm, height=4.2cm, xmin=-3.4, xmax=0.5, ymin=-0.08, ymax=1.12,
+  xtick={-3,-2,-1}, ytick={0.5,1}, yticklabels={$0{,}5$,$1$}]
+  \addplot[courbe, domain=-3.2:-0.06, samples=200] {exp(1/x)};
+  \node[anchor=south east,text=otNavy,inner sep=1.5pt] at (axis cs:-1.6,0.78) {$y=e^{\frac{1}{x}}$};
+  \pntv[otGreenDark]{0}{0}
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["cours_deux_asymptotes"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.4cm, height=4.4cm, xmin=-5.4, xmax=5.6, ymin=-0.25, ymax=3.7,
+  xtick={-4,-2,2,4}, ytick={1,2,3}]
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (axis cs:-5.3,3) -- (axis cs:5.4,3);
+  \draw[otGreenDark,line width=0.9pt,dash pattern=on 4pt off 2.5pt] (axis cs:-5.3,2) -- (axis cs:5.4,2);
+  \addplot[courbe, domain=-5.2:5.2, samples=200] {(3*exp(x)+2)/(exp(x)+1)};
+  \node[anchor=south east,text=otGreenDark,inner sep=1.5pt] at (axis cs:5.4,3.06) {$y=3$ en $+\infty$};
+  \node[anchor=north west,text=otGreenDark,inner sep=1.5pt] at (axis cs:-5.3,1.92) {$y=2$ en $-\infty$};
+  \node[anchor=north west,text=otNavy,inner sep=1.5pt] at (axis cs:1.6,2.62) {$\mathcal{C}_h$};
+\end{axis}
+\end{tikzpicture}"""

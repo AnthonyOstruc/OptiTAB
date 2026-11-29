@@ -1,0 +1,311 @@
+{
+ "notion": 453,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\453_diffraction-et-interferences",
+ "date": "2026-11-12T08:44:08",
+ "cours": [
+  {
+   "id": 454,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nCaractériser le phénomène de diffraction dans des situations variées et en citer des conséquences concrètes ; exploiter la relation exprimant l’angle caractéristique de diffraction en fonction de la longueur d’onde et de la taille de l’ouverture ; caractériser le phénomène d’interférences de deux ondes ; établir les conditions d’interférences constructives et destructives ; exploiter l’expression de l’interfrange dans le cas des fentes d’Young ; représenter avec Python la somme de deux signaux sinusoïdaux.\n:::\n\n::: prerequis\n- Onde progressive périodique : période, fréquence, longueur d’onde $\\lambda = v\\,T = \\dfrac{v}{f}$ (classe de première).\n- Lumière : longueurs d’onde du visible, de $400$ à $800\\ \\mathrm{nm}$ (classe de première).\n:::\n\nOn entend une personne qui parle derrière une porte ouverte sans la voir ; la houle pénètre dans un port par une passe étroite ; une bulle de savon se pare de couleurs. Ces phénomènes, propres aux ondes, s’appellent **diffraction** et **interférences**. Ils ont prouvé, au début du XIX$^{\\text{e}}$ siècle, que la lumière est une onde.\n\n## I. La diffraction\n\n::: definition Diffraction\nLa **diffraction** est le changement de direction de propagation d’une onde qui rencontre une ouverture ou un obstacle, sans changement de milieu. Elle est d’autant plus marquée que la taille $a$ de l’ouverture est petite devant la longueur d’onde (elle devient nette quand $a$ est inférieure à environ $100\\,\\lambda$).\n:::\n\n::: propriete Angle caractéristique de diffraction\nPour une onde de longueur d’onde $\\lambda$ diffractée par une fente (ou un fil) de largeur $a$, l’**angle caractéristique** $\\theta$ (demi-largeur angulaire de la tache centrale) vérifie\n$$\\theta = \\frac{\\lambda}{a}$$\navec $\\theta$ en radians, $\\lambda$ et $a$ dans la même unité.\n:::\n\n[IMAGE_1]\n\n::: methode Exploiter une figure de diffraction\nSur un écran placé à la distance $D$ de la fente, la tache centrale a une largeur $L$. Pour un petit angle, $\\tan\\theta \\approx \\theta$ et\n$$\\theta = \\frac{L}{2D}$$\nEn égalant les deux expressions de $\\theta$ : $L = \\dfrac{2\\,\\lambda\\,D}{a}$. La tache est plus large quand la fente est plus fine.\n:::\n\n::: exemple Laser rouge\nUn laser de longueur d’onde $\\lambda = 633\\ \\mathrm{nm}$ éclaire une fente de largeur $a = 0{,}10\\ \\mathrm{mm}$ ; l’écran est à $D = 2{,}0\\ \\mathrm{m}$.\n$$\n\\begin{aligned}\n\\theta &= \\frac{633 \\times 10^{-9}}{0{,}10 \\times 10^{-3}} \\\\\n&\\approx 6{,}3 \\times 10^{-3}\\ \\mathrm{rad}\n\\end{aligned}\n$$\net $L = 2\\,D\\,\\theta \\approx 2{,}5\\ \\mathrm{cm}$.\n:::\n\n::: remarque\nUn fil de diamètre $a$ donne la même figure de diffraction qu’une fente de même largeur : on peut ainsi mesurer le diamètre d’un cheveu.\n:::\n\n## II. Les interférences\n\n::: definition Interférences\nDeux ondes de **même fréquence**, dont le déphasage reste constant (sources **cohérentes**), se superposent en un point : c’est le phénomène d’**interférences**. L’amplitude de l’onde résultante dépend du point considéré.\n:::\n\n::: propriete Conditions d’interférences\nDeux sources en phase émettent des ondes de longueur d’onde $\\lambda$. En un point $M$ situé aux distances $d_1$ et $d_2$ des sources, on note $\\delta = d_2 - d_1$ la **différence de marche**.\n- **Interférences constructives** (amplitude maximale) : $\\delta = k\\,\\lambda$, avec $k$ entier ; les ondes arrivent en phase.\n- **Interférences destructives** (amplitude minimale) : $\\delta = \\left(k + \\dfrac{1}{2}\\right)\\lambda$ ; les ondes arrivent en opposition de phase.\n:::\n\n[IMAGE_2]\n\n### Additionner deux signaux avec Python\n\nLe programme calcule l’amplitude de la somme de deux signaux sinusoïdaux de même amplitude ($1$) et de même fréquence, le second étant déphasé de $\\varphi$.\n\n```python\nfrom math import sin, pi\ndef amplitude(phi):\n    m = 0\n    for k in range(1000):\n        x = 2 * pi * k / 1000\n        s = sin(x) + sin(x + phi)\n        m = max(m, abs(s))\n    return round(m, 2)\nfor phi in [0, pi/2, pi]:\n    A = amplitude(phi)\n    print(round(phi, 2), A)\n```\n\n```console\n0 2.0\n1.57 1.41\n3.14 0.0\n```\n\nEn phase ($\\varphi = 0$), les amplitudes s’ajoutent ; en opposition de phase ($\\varphi = \\pi$), les signaux s’annulent. Une différence de marche $\\delta$ correspond au déphasage $\\varphi = \\dfrac{2\\pi\\,\\delta}{\\lambda}$.\n\n## III. Les fentes d’Young\n\n::: propriete Interfrange\nDeux fentes fines, distantes de $b$, éclairées par un même laser, se comportent comme deux sources cohérentes en phase. Sur un écran à la distance $D$, on observe des **franges** alternativement brillantes et sombres. Au point d’abscisse $x$ (mesurée depuis le centre), la différence de marche vaut $\\delta = \\dfrac{b\\,x}{D}$ (expression fournie). Les franges brillantes sont en $x = k\\,\\dfrac{\\lambda D}{b}$ : elles sont équidistantes et séparées par l’**interfrange**\n$$i = \\frac{\\lambda\\,D}{b}$$\n:::\n\n[IMAGE_3]\n\n::: exemple Laser vert\nAvec $\\lambda = 532\\ \\mathrm{nm}$, $b = 0{,}20\\ \\mathrm{mm}$ et $D = 1{,}5\\ \\mathrm{m}$ :\n$$\n\\begin{aligned}\ni &= \\frac{532 \\times 10^{-9} \\times 1{,}5}{0{,}20 \\times 10^{-3}} \\\\\n&\\approx 4{,}0 \\times 10^{-3}\\ \\mathrm{m}\n\\end{aligned}\n$$\nsoit $4{,}0\\ \\mathrm{mm}$. On mesure plutôt la longueur de $10$ interfranges pour gagner en précision.\n:::\n\n::: remarque\nConséquences concrètes : couleurs des bulles de savon et des taches d’huile, reflets colorés d’un CD, casques à réduction de bruit (interférences destructives), zones « mortes » d’un réseau Wi-Fi.\n:::\n\n::: retenir\n- Diffraction : nette quand $a$ est petite ; $\\theta = \\dfrac{\\lambda}{a}$ ; tache centrale $L = \\dfrac{2\\lambda D}{a}$.\n- Interférences : sources cohérentes ; $\\delta = k\\lambda$ constructives, $\\delta = \\left(k + \\frac{1}{2}\\right)\\lambda$ destructives.\n- Fentes d’Young : interfrange $i = \\dfrac{\\lambda D}{b}$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 392,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : diffraction et angle caractéristique, interférences constructives et destructives, différence de marche, fentes d’Young et interfrange. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Diffraction\n\n::: formule\n$$\\theta = \\frac{\\lambda}{a}$$\n:::\n\n[IMAGE_1]\n\n- Nette quand l’ouverture $a$ est petite (moins d’environ $100\\,\\lambda$).\n- Écran à la distance $D$ : $\\theta \\approx \\dfrac{L}{2D}$, donc $L = \\dfrac{2\\lambda D}{a}$.\n- Un fil donne la même figure qu’une fente de même largeur.\n\n## II. Interférences\n\n- Sources cohérentes : même fréquence, déphasage constant.\n- Différence de marche $\\delta = d_2 - d_1$.\n- Constructives : $\\delta = k\\lambda$ ; destructives : $\\delta = \\left(k + \\frac{1}{2}\\right)\\lambda$.\n- Déphasage : $\\varphi = \\dfrac{2\\pi\\delta}{\\lambda}$.\n\n## III. Fentes d’Young\n\n::: formule\n$$i = \\frac{\\lambda\\,D}{b}$$\n:::\n\n- $b$ : distance entre les fentes ; $D$ : distance fentes-écran.\n- Mesurer plusieurs interfranges pour plus de précision.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Exprimer $\\theta$ en degrés : la relation $\\theta = \\dfrac{\\lambda}{a}$ donne des radians.\n2. Confondre la largeur $L$ de la tache centrale et sa demi-largeur.\n3. Mélanger les unités : nanomètres, millimètres et mètres.\n4. Confondre $a$ (largeur d’une fente) et $b$ (distance entre les fentes).\n5. Croire que deux sources quelconques interfèrent : il faut des sources cohérentes.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6067,
+   "question": "<!-- optitab:1 -->\nDeux haut-parleurs $S_1$ et $S_2$, alimentés par le même générateur, émettent en phase un son de fréquence $f = 850\\ \\mathrm{Hz}$. Vitesse du son : $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer la longueur d’onde du son.\n2. Un micro en $M$ est à $d_1 = 3{,}00\\ \\mathrm{m}$ de $S_1$ et $d_2 = 3{,}80\\ \\mathrm{m}$ de $S_2$. Calculer la différence de marche. Les interférences sont-elles constructives ou destructives ?\n3. Même question pour un point $N$ avec $d_1 = 3{,}00\\ \\mathrm{m}$ et $d_2 = 3{,}60\\ \\mathrm{m}$.\n4. Pourquoi faut-il alimenter les deux haut-parleurs par le même générateur ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$\\lambda = \\dfrac{v}{f} = \\dfrac{340}{850} = 0{,}40\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Point M\n\n::: resultat\n$\\delta = 3{,}80 - 3{,}00 = 0{,}80\\ \\mathrm{m} = 2\\,\\lambda$ : nombre entier de longueurs d’onde, interférences **constructives** ; le son est fort.\n:::\n\n## Question 3 : Point N\n\n::: resultat\n$\\delta = 0{,}60\\ \\mathrm{m} = 1{,}5\\,\\lambda = \\left(1 + \\dfrac{1}{2}\\right)\\lambda$ : interférences **destructives** ; le son est très faible.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Même générateur\n\n::: resultat\nPour que les deux sources aient la même fréquence et un déphasage constant : elles sont cohérentes, condition nécessaire pour observer des interférences.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 0{,}40\\ \\mathrm{m}$.\n2. $\\delta = 2\\lambda$ : constructives.\n3. $\\delta = 1{,}5\\lambda$ : destructives.\n4. Pour avoir des sources cohérentes.",
+   "titre": "Découverte - Deux haut-parleurs en phase",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDeux haut-parleurs $S_1$ et $S_2$, alimentés par le même générateur, émettent en phase un son de fréquence $f = 850\\ \\mathrm{Hz}$. Vitesse du son : $v = 340\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer la longueur d’onde du son.\n2. Un micro en $M$ est à $d_1 = 3{,}00\\ \\mathrm{m}$ de $S_1$ et $d_2 = 3{,}80\\ \\mathrm{m}$ de $S_2$. Calculer la différence de marche. Les interférences sont-elles constructives ou destructives ?\n3. Même question pour un point $N$ avec $d_1 = 3{,}00\\ \\mathrm{m}$ et $d_2 = 3{,}60\\ \\mathrm{m}$.\n4. Pourquoi faut-il alimenter les deux haut-parleurs par le même générateur ?"
+  },
+  {
+   "id": 6065,
+   "question": "<!-- optitab:1 -->\nPour chaque situation, dire si la diffraction est nettement observable. On rappelle qu’elle devient nette quand la taille de l’ouverture est inférieure à environ $100$ fois la longueur d’onde.\n\n1. Une houle de longueur d’onde $20\\ \\mathrm{m}$ arrive sur l’entrée d’un port, large de $30\\ \\mathrm{m}$.\n2. Un son de longueur d’onde $0{,}68\\ \\mathrm{m}$ traverse une porte de $0{,}90\\ \\mathrm{m}$ de large.\n3. La lumière ($\\lambda \\approx 600\\ \\mathrm{nm}$) traverse la même porte.\n4. En déduire pourquoi on entend une personne qui parle dans la pièce voisine sans la voir.",
+   "etapes": "<!-- optitab:1 -->\n## Méthode\n\n::: methode\nOn compare la taille $a$ de l’ouverture à la longueur d’onde $\\lambda$ : si $a$ est du même ordre que $\\lambda$ (ou plus petite), la diffraction est très marquée ; si $a$ est énorme devant $\\lambda$, elle est imperceptible.\n:::\n\n## Les quatre situations\n\n::: resultat\n1. $a = 1{,}5\\,\\lambda$ : diffraction très marquée, la houle s’étale derrière l’entrée du port.\n2. $a \\approx 1{,}3\\,\\lambda$ : diffraction très marquée, le son s’étale dans la pièce.\n3. $\\dfrac{a}{\\lambda} = \\dfrac{0{,}90}{600 \\times 10^{-9}} = 1{,}5 \\times 10^{6}$ : aucune diffraction visible.\n4. Le son contourne l’ouverture par diffraction, la lumière non : on entend sans voir.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Oui, très marquée.\n2. Oui, très marquée.\n3. Non.\n4. Le son est diffracté par la porte, pas la lumière.",
+   "titre": "Découverte - Diffraction ou pas ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nPour chaque situation, dire si la diffraction est nettement observable. On rappelle qu’elle devient nette quand la taille de l’ouverture est inférieure à environ $100$ fois la longueur d’onde.\n\n1. Une houle de longueur d’onde $20\\ \\mathrm{m}$ arrive sur l’entrée d’un port, large de $30\\ \\mathrm{m}$.\n2. Un son de longueur d’onde $0{,}68\\ \\mathrm{m}$ traverse une porte de $0{,}90\\ \\mathrm{m}$ de large.\n3. La lumière ($\\lambda \\approx 600\\ \\mathrm{nm}$) traverse la même porte.\n4. En déduire pourquoi on entend une personne qui parle dans la pièce voisine sans la voir."
+  },
+  {
+   "id": 6066,
+   "question": "<!-- optitab:1 -->\nUn laser de longueur d’onde $\\lambda = 650\\ \\mathrm{nm}$ éclaire une fente de largeur $a = 0{,}10\\ \\mathrm{mm}$. Un écran est placé à $D = 2{,}0\\ \\mathrm{m}$ de la fente.\n\n1. Décrire la figure observée sur l’écran.\n2. Calculer l’angle caractéristique de diffraction $\\theta$.\n3. Montrer que la largeur de la tache centrale vaut $L = 2\\,D\\,\\theta$ (pour un petit angle) et la calculer.\n4. Comment évolue $L$ si l’on utilise une fente deux fois plus large ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Figure\n\n::: resultat\nUne tache centrale large et très lumineuse, perpendiculaire à la fente, encadrée de taches plus petites et moins lumineuses.\n:::\n\n## Question 2 : Angle\n\n::: resultat\n$$\n\\begin{aligned}\n\\theta &= \\frac{\\lambda}{a} \\\\\n&= \\frac{650 \\times 10^{-9}}{0{,}10 \\times 10^{-3}} \\\\\n&= 6{,}5 \\times 10^{-3}\\ \\mathrm{rad}\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Largeur de la tache\n\n[IMAGE_1]\n\n::: resultat\n$\\tan\\theta = \\dfrac{L/2}{D}$ et, pour un petit angle, $\\tan\\theta \\approx \\theta$ :\n$$L = 2\\,D\\,\\theta = 2 \\times 2{,}0 \\times 6{,}5 \\times 10^{-3}$$\nsoit $L = 2{,}6 \\times 10^{-2}\\ \\mathrm{m} = 2{,}6\\ \\mathrm{cm}$.\n:::\n\n## Question 4 : Fente plus large\n\n::: resultat\n$\\theta$ et $L$ sont inversement proportionnels à $a$ : la tache est deux fois moins large ($1{,}3\\ \\mathrm{cm}$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Tache centrale large, taches latérales plus petites.\n2. $\\theta = 6{,}5 \\times 10^{-3}\\ \\mathrm{rad}$.\n3. $L = 2{,}6\\ \\mathrm{cm}$.\n4. Deux fois moins large : $1{,}3\\ \\mathrm{cm}$.",
+   "titre": "Découverte - L’angle de diffraction",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn laser de longueur d’onde $\\lambda = 650\\ \\mathrm{nm}$ éclaire une fente de largeur $a = 0{,}10\\ \\mathrm{mm}$. Un écran est placé à $D = 2{,}0\\ \\mathrm{m}$ de la fente.\n\n1. Décrire la figure observée sur l’écran.\n2. Calculer l’angle caractéristique de diffraction $\\theta$.\n3. Montrer que la largeur de la tache centrale vaut $L = 2\\,D\\,\\theta$ (pour un petit angle) et la calculer.\n4. Comment évolue $L$ si l’on utilise une fente deux fois plus large ?"
+  },
+  {
+   "id": 6071,
+   "question": "<!-- optitab:1 -->\nDans une cuve à ondes, deux pointes $S_1$ et $S_2$ frappent la surface de l’eau en phase, à la fréquence $f = 20\\ \\mathrm{Hz}$. Les ondes se propagent à $v = 0{,}30\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde.\n2. Un point $M$ est à $6{,}0\\ \\mathrm{cm}$ de $S_1$ et à $9{,}0\\ \\mathrm{cm}$ de $S_2$. Comment vibre-t-il ?\n3. Un point $N$ est à $5{,}0\\ \\mathrm{cm}$ de $S_1$ et à $7{,}25\\ \\mathrm{cm}$ de $S_2$. Comment vibre-t-il ?\n4. Les points de la médiatrice de $[S_1S_2]$ vibrent-ils fortement ou pas ? Justifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$\\lambda = \\dfrac{v}{f} = \\dfrac{0{,}30}{20} = 1{,}5 \\times 10^{-2}\\ \\mathrm{m} = 1{,}5\\ \\mathrm{cm}$.\n:::\n\n## Question 2 : Point M\n\n::: resultat\n$\\delta = 9{,}0 - 6{,}0 = 3{,}0\\ \\mathrm{cm} = 2\\,\\lambda$ : interférences constructives, $M$ vibre avec une amplitude maximale.\n:::\n\n## Question 3 : Point N\n\n::: resultat\n$\\delta = 7{,}25 - 5{,}0 = 2{,}25\\ \\mathrm{cm} = 1{,}5\\,\\lambda$ : interférences destructives, $N$ reste pratiquement immobile.\n:::\n\n## Question 4 : La médiatrice\n\n::: resultat\nSur la médiatrice, $d_1 = d_2$, donc $\\delta = 0 = 0 \\times \\lambda$ : interférences constructives, amplitude maximale.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 1{,}5\\ \\mathrm{cm}$.\n2. Amplitude maximale ($\\delta = 2\\lambda$).\n3. Immobile ($\\delta = 1{,}5\\lambda$).\n4. Fortement : $\\delta = 0$.",
+   "titre": "Entraînement - La cuve à ondes",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans une cuve à ondes, deux pointes $S_1$ et $S_2$ frappent la surface de l’eau en phase, à la fréquence $f = 20\\ \\mathrm{Hz}$. Les ondes se propagent à $v = 0{,}30\\ \\mathrm{m\\cdot s^{-1}}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde.\n2. Un point $M$ est à $6{,}0\\ \\mathrm{cm}$ de $S_1$ et à $9{,}0\\ \\mathrm{cm}$ de $S_2$. Comment vibre-t-il ?\n3. Un point $N$ est à $5{,}0\\ \\mathrm{cm}$ de $S_1$ et à $7{,}25\\ \\mathrm{cm}$ de $S_2$. Comment vibre-t-il ?\n4. Les points de la médiatrice de $[S_1S_2]$ vibrent-ils fortement ou pas ? Justifier."
+  },
+  {
+   "id": 6069,
+   "question": "<!-- optitab:1 -->\nOn tend un cheveu dans le faisceau d’un laser de longueur d’onde $\\lambda = 650\\ \\mathrm{nm}$. Sur un écran placé à $D = 2{,}00\\ \\mathrm{m}$, la tache centrale de diffraction mesure $L = 2{,}6\\ \\mathrm{cm}$. Un fil donne la même figure qu’une fente de même largeur.\n\n1. Quelle est l’orientation de la figure de diffraction par rapport au cheveu, tendu verticalement ?\n2. Exprimer puis calculer le diamètre $a$ du cheveu.\n3. Un cheveu plus fin donnerait-il une tache plus large ou plus étroite ?\n4. Pourquoi cette méthode est-elle intéressante par rapport à une mesure au pied à coulisse ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Orientation\n\n::: resultat\nLa figure s’étale perpendiculairement au cheveu : horizontalement.\n:::\n\n## Question 2 : Diamètre\n\n::: resultat\n$L = \\dfrac{2\\,\\lambda\\,D}{a}$ donne\n$$\n\\begin{aligned}\na &= \\frac{2\\,\\lambda\\,D}{L} \\\\\n&= \\frac{2 \\times 650 \\times 10^{-9} \\times 2{,}00}{2{,}6 \\times 10^{-2}}\n\\end{aligned}\n$$\nsoit $a = 1{,}0 \\times 10^{-4}\\ \\mathrm{m} = 100\\ \\mathrm{\\mu m}$.\n:::\n\n## Question 3 : Cheveu plus fin\n\n::: resultat\n$L$ est inversement proportionnelle à $a$ : un cheveu plus fin donne une tache plus **large**.\n:::\n\n## Question 4 : Intérêt\n\n::: resultat\nUn pied à coulisse n’est précis qu’au centième de millimètre, de l’ordre du diamètre lui-même. La diffraction transforme une petite longueur en une grande (plusieurs centimètres), facile à mesurer, sans toucher le cheveu.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Perpendiculaire au cheveu.\n2. $a = 100\\ \\mathrm{\\mu m}$.\n3. Plus large.\n4. Mesure plus précise, sans contact.",
+   "titre": "Entraînement - Le diamètre d’un cheveu",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn tend un cheveu dans le faisceau d’un laser de longueur d’onde $\\lambda = 650\\ \\mathrm{nm}$. Sur un écran placé à $D = 2{,}00\\ \\mathrm{m}$, la tache centrale de diffraction mesure $L = 2{,}6\\ \\mathrm{cm}$. Un fil donne la même figure qu’une fente de même largeur.\n\n1. Quelle est l’orientation de la figure de diffraction par rapport au cheveu, tendu verticalement ?\n2. Exprimer puis calculer le diamètre $a$ du cheveu.\n3. Un cheveu plus fin donnerait-il une tache plus large ou plus étroite ?\n4. Pourquoi cette méthode est-elle intéressante par rapport à une mesure au pied à coulisse ?"
+  },
+  {
+   "id": 6070,
+   "question": "<!-- optitab:1 -->\nUn laser rouge ($\\lambda = 633\\ \\mathrm{nm}$) éclaire deux fentes fines distantes de $b = 0{,}25\\ \\mathrm{mm}$. L’écran est à $D = 2{,}0\\ \\mathrm{m}$.\n\n1. Décrire ce que l’on observe sur l’écran.\n2. Calculer l’interfrange $i = \\dfrac{\\lambda D}{b}$.\n3. Pourquoi mesure-t-on la distance entre $11$ franges brillantes ? Quelle longueur doit-on trouver ?\n4. On remplace le laser par un laser vert ($532\\ \\mathrm{nm}$). Calculer le nouvel interfrange.\n5. Que devient l’interfrange si l’on rapproche les fentes ($b$ divisée par $2$) ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Observation\n\n::: resultat\nDes franges rectilignes, parallèles aux fentes, alternativement brillantes et sombres, régulièrement espacées.\n:::\n\n[IMAGE_1]\n\n## Question 2 : Interfrange\n\n::: resultat\n$$\n\\begin{aligned}\ni &= \\frac{633 \\times 10^{-9} \\times 2{,}0}{0{,}25 \\times 10^{-3}} \\\\\n&\\approx 5{,}1 \\times 10^{-3}\\ \\mathrm{m}\n\\end{aligned}\n$$\n:::\n\n## Question 3 : Onze franges\n\n::: resultat\nEntre $11$ franges brillantes, il y a $10$ interfranges : $10\\,i \\approx 50{,}6\\ \\mathrm{mm}$. Mesurer une grande longueur réduit l’incertitude relative.\n:::\n\n## Question 4 : Laser vert\n\n::: resultat\n$$i' = \\frac{532 \\times 10^{-9} \\times 2{,}0}{0{,}25 \\times 10^{-3}} \\approx 4{,}3\\ \\mathrm{mm}$$\nLes franges sont plus serrées.\n:::\n\n## Question 5 : Fentes rapprochées\n\n::: resultat\n$i$ est inversement proportionnel à $b$ : il double ($10{,}1\\ \\mathrm{mm}$ en rouge).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Franges brillantes et sombres équidistantes.\n2. $i \\approx 5{,}1\\ \\mathrm{mm}$.\n3. $10$ interfranges : environ $50{,}6\\ \\mathrm{mm}$.\n4. $i' \\approx 4{,}3\\ \\mathrm{mm}$.\n5. Il double.",
+   "titre": "Entraînement - Les fentes d’Young",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn laser rouge ($\\lambda = 633\\ \\mathrm{nm}$) éclaire deux fentes fines distantes de $b = 0{,}25\\ \\mathrm{mm}$. L’écran est à $D = 2{,}0\\ \\mathrm{m}$.\n\n1. Décrire ce que l’on observe sur l’écran.\n2. Calculer l’interfrange $i = \\dfrac{\\lambda D}{b}$.\n3. Pourquoi mesure-t-on la distance entre $11$ franges brillantes ? Quelle longueur doit-on trouver ?\n4. On remplace le laser par un laser vert ($532\\ \\mathrm{nm}$). Calculer le nouvel interfrange.\n5. Que devient l’interfrange si l’on rapproche les fentes ($b$ divisée par $2$) ?"
+  },
+  {
+   "id": 6068,
+   "question": "<!-- optitab:1 -->\nOn éclaire des fentes de largeurs $a$ différentes avec un laser vert et on mesure la largeur $L$ de la tache centrale sur un écran placé à $D = 1{,}50\\ \\mathrm{m}$ :\n\n| $a$ ($\\mathrm{\\mu m}$) | $40$ | $60$ | $80$ | $100$ | $120$ |\n| --- | --- | --- | --- | --- | --- |\n| $L$ (mm) | $40{,}0$ | $26{,}5$ | $20{,}0$ | $16{,}0$ | $13{,}3$ |\n\n1. Montrer que $L = \\dfrac{2\\,\\lambda\\,D}{a}$.\n2. Quelle grandeur faut-il porter en abscisse pour obtenir une droite ? Calculer ses valeurs.\n3. Le coefficient directeur de la droite obtenue vaut $1{,}6 \\times 10^{-6}\\ \\mathrm{m^2}$. En déduire $\\lambda$.\n4. Comparer à la valeur du fabricant, $532\\ \\mathrm{nm}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$\\theta = \\dfrac{\\lambda}{a}$ et $\\theta \\approx \\dfrac{L}{2D}$, d’où $L = \\dfrac{2\\,\\lambda\\,D}{a}$.\n:::\n\n## Question 2 : Abscisse\n\n::: resultat\n$L$ est proportionnelle à $\\dfrac{1}{a}$. Valeurs de $\\dfrac{1}{a}$ en $\\mathrm{m^{-1}}$ : $2{,}50 \\times 10^{4}$ ; $1{,}67 \\times 10^{4}$ ; $1{,}25 \\times 10^{4}$ ; $1{,}00 \\times 10^{4}$ ; $8{,}33 \\times 10^{3}$.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Longueur d’onde\n\n::: resultat\nLe coefficient directeur vaut $k = 2\\,\\lambda\\,D$, donc\n$$\\lambda = \\frac{k}{2\\,D} = \\frac{1{,}6 \\times 10^{-6}}{2 \\times 1{,}50} \\approx 5{,}3 \\times 10^{-7}\\ \\mathrm{m}$$\nsoit $\\lambda \\approx 530\\ \\mathrm{nm}$.\n:::\n\n## Question 4 : Comparaison\n\n::: resultat\nÉcart relatif : $\\dfrac{|530 - 532|}{532} \\approx 0{,}4\\ \\%$ : très bon accord.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\theta = \\dfrac{\\lambda}{a} = \\dfrac{L}{2D}$.\n2. $\\dfrac{1}{a}$.\n3. $\\lambda \\approx 530\\ \\mathrm{nm}$.\n4. Écart d’environ $0{,}4\\ \\%$.",
+   "titre": "Entraînement - Mesurer une longueur d’onde par diffraction",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn éclaire des fentes de largeurs $a$ différentes avec un laser vert et on mesure la largeur $L$ de la tache centrale sur un écran placé à $D = 1{,}50\\ \\mathrm{m}$ :\n\n| $a$ ($\\mathrm{\\mu m}$) | $40$ | $60$ | $80$ | $100$ | $120$ |\n| --- | --- | --- | --- | --- | --- |\n| $L$ (mm) | $40{,}0$ | $26{,}5$ | $20{,}0$ | $16{,}0$ | $13{,}3$ |\n\n1. Montrer que $L = \\dfrac{2\\,\\lambda\\,D}{a}$.\n2. Quelle grandeur faut-il porter en abscisse pour obtenir une droite ? Calculer ses valeurs.\n3. Le coefficient directeur de la droite obtenue vaut $1{,}6 \\times 10^{-6}\\ \\mathrm{m^2}$. En déduire $\\lambda$.\n4. Comparer à la valeur du fabricant, $532\\ \\mathrm{nm}$."
+  },
+  {
+   "id": 6074,
+   "question": "<!-- optitab:1 -->\nPour identifier un laser, on utilise des fentes d’Young de distance $b = 0{,}200\\ \\mathrm{mm}$ (incertitude-type $u(b) = 0{,}005\\ \\mathrm{mm}$) et un écran à $D = 1{,}80\\ \\mathrm{m}$ ($u(D) = 0{,}01\\ \\mathrm{m}$). On mesure $10\\,i = 47{,}5\\ \\mathrm{mm}$, d’où $u(i) = 0{,}05\\ \\mathrm{mm}$.\n\n**Document.** Lasers courants : rouge $650\\ \\mathrm{nm}$ ; vert $532\\ \\mathrm{nm}$ ; bleu $405\\ \\mathrm{nm}$.\n\nOn admet que\n$$\\frac{u(\\lambda)}{\\lambda} = \\sqrt{\\left(\\frac{u(i)}{i}\\right)^2 + \\left(\\frac{u(b)}{b}\\right)^2 + \\left(\\frac{u(D)}{D}\\right)^2}$$\n\n1. Calculer l’interfrange, puis la longueur d’onde.\n2. Calculer l’incertitude-type sur $\\lambda$.\n3. Identifier le laser.\n4. Quelle source d’incertitude domine ? Comment l’améliorer ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$i = 4{,}75\\ \\mathrm{mm}$ ;\n$$\\lambda = \\frac{i\\,b}{D} = \\frac{4{,}75 \\times 10^{-3} \\times 0{,}200 \\times 10^{-3}}{1{,}80}$$\nsoit $\\lambda \\approx 5{,}28 \\times 10^{-7}\\ \\mathrm{m} = 528\\ \\mathrm{nm}$.\n:::\n\n## Question 2 : Incertitude\n\n::: resultat\n- $\\dfrac{u(i)}{i} = \\dfrac{0{,}05}{4{,}75} \\approx 0{,}011$ ;\n- $\\dfrac{u(b)}{b} = \\dfrac{0{,}005}{0{,}200} = 0{,}025$ ;\n- $\\dfrac{u(D)}{D} = \\dfrac{0{,}01}{1{,}80} \\approx 0{,}006$.\n\nD’où $\\dfrac{u(\\lambda)}{\\lambda} \\approx 0{,}028$ et $u(\\lambda) \\approx 0{,}028 \\times 528 \\approx 15\\ \\mathrm{nm}$.\n:::\n\n## Question 3 : Identification\n\n::: resultat\n$\\lambda = (528 \\pm 15)\\ \\mathrm{nm}$ : l’intervalle contient $532\\ \\mathrm{nm}$, c’est le laser **vert**.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Source dominante\n\n::: resultat\nL’incertitude sur $b$ ($2{,}5\\ \\%$) domine. Il faudrait des fentes dont l’écartement est mieux connu, ou mesurer $b$ au microscope.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $i = 4{,}75\\ \\mathrm{mm}$ ; $\\lambda \\approx 528\\ \\mathrm{nm}$.\n2. $u(\\lambda) \\approx 15\\ \\mathrm{nm}$.\n3. Le laser vert.\n4. L’incertitude sur $b$.",
+   "titre": "Problème - Identifier un laser et son incertitude",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nPour identifier un laser, on utilise des fentes d’Young de distance $b = 0{,}200\\ \\mathrm{mm}$ (incertitude-type $u(b) = 0{,}005\\ \\mathrm{mm}$) et un écran à $D = 1{,}80\\ \\mathrm{m}$ ($u(D) = 0{,}01\\ \\mathrm{m}$). On mesure $10\\,i = 47{,}5\\ \\mathrm{mm}$, d’où $u(i) = 0{,}05\\ \\mathrm{mm}$.\n\n**Document.** Lasers courants : rouge $650\\ \\mathrm{nm}$ ; vert $532\\ \\mathrm{nm}$ ; bleu $405\\ \\mathrm{nm}$.\n\nOn admet que\n$$\\frac{u(\\lambda)}{\\lambda} = \\sqrt{\\left(\\frac{u(i)}{i}\\right)^2 + \\left(\\frac{u(b)}{b}\\right)^2 + \\left(\\frac{u(D)}{D}\\right)^2}$$\n\n1. Calculer l’interfrange, puis la longueur d’onde.\n2. Calculer l’incertitude-type sur $\\lambda$.\n3. Identifier le laser.\n4. Quelle source d’incertitude domine ? Comment l’améliorer ?"
+  },
+  {
+   "id": 6073,
+   "question": "<!-- optitab:1 -->\nOn éclaire des fentes d’Young ($b = 0{,}30\\ \\mathrm{mm}$, écran à $D = 1{,}2\\ \\mathrm{m}$) avec de la lumière blanche, qui contient toutes les longueurs d’onde de $400\\ \\mathrm{nm}$ (violet) à $700\\ \\mathrm{nm}$ (rouge).\n\n1. Calculer l’interfrange pour le rouge, puis pour le violet.\n2. Pourquoi la frange centrale ($x = 0$) est-elle blanche ?\n3. Quelle couleur domine sur le bord extérieur de la première frange brillante ? Justifier.\n4. À quelle abscisse une frange brillante rouge et une frange brillante violette coïncident-elles de nouveau pour la première fois ?\n5. Expliquer pourquoi on ne voit plus que quelques franges colorées, puis un éclairement blanchâtre uniforme.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux interfranges\n\n::: resultat\n$$i_{\\mathrm{R}} = \\frac{700 \\times 10^{-9} \\times 1{,}2}{0{,}30 \\times 10^{-3}} = 2{,}8\\ \\mathrm{mm}$$\net\n$$i_{\\mathrm{V}} = \\frac{400 \\times 10^{-9} \\times 1{,}2}{0{,}30 \\times 10^{-3}} = 1{,}6\\ \\mathrm{mm}$$\n:::\n\n## Question 2 : Frange centrale\n\n::: resultat\nEn $x = 0$, $\\delta = 0$ pour toutes les longueurs d’onde : toutes les couleurs y sont brillantes, leur superposition donne du blanc.\n:::\n\n## Question 3 : Bord de la première frange\n\n[IMAGE_1]\n\n::: resultat\nLa première frange brillante est en $x = i$, plus loin pour le rouge ($2{,}8\\ \\mathrm{mm}$) que pour le violet ($1{,}6\\ \\mathrm{mm}$) : son bord extérieur est rouge.\n:::\n\n## Question 4 : Coïncidence\n\n::: resultat\nIl faut $k_{\\mathrm{R}} \\times 2{,}8 = k_{\\mathrm{V}} \\times 1{,}6$, soit $\\dfrac{k_{\\mathrm{V}}}{k_{\\mathrm{R}}} = \\dfrac{2{,}8}{1{,}6} = \\dfrac{7}{4}$ : $k_{\\mathrm{R}} = 4$ et $k_{\\mathrm{V}} = 7$, en $x = 11{,}2\\ \\mathrm{mm}$.\n:::\n\n## Question 5 : Brouillage\n\n::: resultat\nLoin du centre, les franges brillantes des différentes couleurs tombent à des endroits différents : en chaque point, certaines couleurs sont brillantes et d’autres sombres, et leur mélange paraît blanchâtre. La figure se brouille.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2{,}8\\ \\mathrm{mm}$ (rouge) ; $1{,}6\\ \\mathrm{mm}$ (violet).\n2. $\\delta = 0$ pour toutes les couleurs.\n3. Rouge.\n4. $x = 11{,}2\\ \\mathrm{mm}$.\n5. Les franges des couleurs se décalent et se mélangent.",
+   "titre": "Problème - Les franges en lumière blanche",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn éclaire des fentes d’Young ($b = 0{,}30\\ \\mathrm{mm}$, écran à $D = 1{,}2\\ \\mathrm{m}$) avec de la lumière blanche, qui contient toutes les longueurs d’onde de $400\\ \\mathrm{nm}$ (violet) à $700\\ \\mathrm{nm}$ (rouge).\n\n1. Calculer l’interfrange pour le rouge, puis pour le violet.\n2. Pourquoi la frange centrale ($x = 0$) est-elle blanche ?\n3. Quelle couleur domine sur le bord extérieur de la première frange brillante ? Justifier.\n4. À quelle abscisse une frange brillante rouge et une frange brillante violette coïncident-elles de nouveau pour la première fois ?\n5. Expliquer pourquoi on ne voit plus que quelques franges colorées, puis un éclairement blanchâtre uniforme."
+  },
+  {
+   "id": 6072,
+   "question": "<!-- optitab:1 -->\nOn veut représenter la somme de deux signaux sinusoïdaux de même fréquence et de même amplitude, $s_1 = \\sin x$ et $s_2 = \\sin(x + \\varphi)$, et calculer son amplitude.\n\n```python\nfrom math import sin, pi\ndef amplitude(phi):\n    m = 0\n    for k in range(1000):\n        x = 2 * pi * k / 1000\n        s = ...\n        m = max(m, abs(s))\n    return round(m, 2)\nprint(amplitude(2*pi/3))\n```\n\n1. Que représente la variable `m` à la fin de la boucle ?\n2. Compléter la ligne 6.\n3. Le programme affiche `1.0`. Pour quels déphasages l’amplitude de la somme vaut-elle $2$ ? $0$ ?\n4. Deux ondes lumineuses de longueur d’onde $600\\ \\mathrm{nm}$ arrivent en un point avec une différence de marche $\\delta = 200\\ \\mathrm{nm}$. Calculer le déphasage $\\varphi = \\dfrac{2\\pi\\delta}{\\lambda}$ et prévoir l’amplitude résultante.\n5. On admet que l’amplitude vaut $2\\left|\\cos\\dfrac{\\varphi}{2}\\right|$. Vérifier les trois résultats précédents.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rôle de m\n\n::: resultat\nLa plus grande valeur de $|s|$ rencontrée sur une période : c’est l’amplitude du signal somme.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n        s = sin(x) + sin(x + phi)\n```\n:::\n\n## Question 3 : Valeurs extrêmes\n\n::: resultat\nAmplitude $2$ quand les signaux sont en phase ($\\varphi = 0$, $2\\pi$…) ; amplitude $0$ en opposition de phase ($\\varphi = \\pi$, $3\\pi$…).\n:::\n\n[IMAGE_1]\n\n## Question 4 : Ondes lumineuses\n\n::: resultat\n$\\varphi = \\dfrac{2\\pi \\times 200}{600} = \\dfrac{2\\pi}{3}$ : c’est le cas calculé par le programme, l’amplitude vaut $1{,}0$, la moitié du maximum.\n:::\n\n## Question 5 : Vérification\n\n::: resultat\n$2\\left|\\cos 0\\right| = 2$ ; $2\\left|\\cos\\dfrac{\\pi}{2}\\right| = 0$ ; $2\\left|\\cos\\dfrac{\\pi}{3}\\right| = 2 \\times 0{,}5 = 1$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. L’amplitude du signal somme.\n2. `s = sin(x) + sin(x + phi)`.\n3. $2$ en phase ; $0$ en opposition de phase.\n4. $\\varphi = \\dfrac{2\\pi}{3}$ : amplitude $1{,}0$.\n5. Les trois valeurs sont retrouvées.",
+   "titre": "Problème - Somme de deux signaux en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn veut représenter la somme de deux signaux sinusoïdaux de même fréquence et de même amplitude, $s_1 = \\sin x$ et $s_2 = \\sin(x + \\varphi)$, et calculer son amplitude.\n\n```python\nfrom math import sin, pi\ndef amplitude(phi):\n    m = 0\n    for k in range(1000):\n        x = 2 * pi * k / 1000\n        s = ...\n        m = max(m, abs(s))\n    return round(m, 2)\nprint(amplitude(2*pi/3))\n```\n\n1. Que représente la variable `m` à la fin de la boucle ?\n2. Compléter la ligne 6.\n3. Le programme affiche `1.0`. Pour quels déphasages l’amplitude de la somme vaut-elle $2$ ? $0$ ?\n4. Deux ondes lumineuses de longueur d’onde $600\\ \\mathrm{nm}$ arrivent en un point avec une différence de marche $\\delta = 200\\ \\mathrm{nm}$. Calculer le déphasage $\\varphi = \\dfrac{2\\pi\\delta}{\\lambda}$ et prévoir l’amplitude résultante.\n5. On admet que l’amplitude vaut $2\\left|\\cos\\dfrac{\\varphi}{2}\\right|$. Vérifier les trois résultats précédents."
+  },
+  {
+   "id": 6075,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Au large, une houle de période $T = 8{,}0\\ \\mathrm{s}$ se propage à $v = 12\\ \\mathrm{m\\cdot s^{-1}}$ vers un port protégé par deux digues. La passe entre les digues mesure $a = 120\\ \\mathrm{m}$.\n\n**Document 2.** Derrière la passe, la houle s’étale dans le port. Les bateaux amarrés à l’abri d’une digue sont parfois secoués.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde de la houle.\n2. Nommer le phénomène qui explique le document 2. Les conditions de son observation sont-elles réunies ?\n3. Calculer l’angle caractéristique de diffraction, en radians puis en degrés.\n4. Pour mieux protéger le port, un ingénieur propose de réduire la passe à $60\\ \\mathrm{m}$. Calculer le nouvel angle. Commenter cette proposition.\n5. Citer un autre phénomène où la diffraction a des conséquences concrètes.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$\\lambda = v\\,T = 12 \\times 8{,}0 = 96\\ \\mathrm{m}$.\n:::\n\n## Question 2 : Phénomène\n\n::: resultat\nLa diffraction : la passe a une largeur ($120\\ \\mathrm{m}$) du même ordre que la longueur d’onde ($96\\ \\mathrm{m}$), la diffraction est très marquée.\n:::\n\n## Question 3 : Angle\n\n::: resultat\n$\\theta = \\dfrac{\\lambda}{a} = \\dfrac{96}{120} = 0{,}80\\ \\mathrm{rad}$, soit $0{,}80 \\times \\dfrac{180}{\\pi} \\approx 46^\\circ$.\n:::\n\n## Question 4 : Passe plus étroite\n\n::: resultat\n$\\theta' = \\dfrac{96}{60} = 1{,}6\\ \\mathrm{rad}$ : la houle s’étalerait encore plus, jusque derrière les digues. En revanche, moins d’énergie entrerait dans le port. La proposition n’est pas suffisante : il faut aussi orienter la passe ou ajouter une digue intérieure.\n:::\n\n## Question 5 : Autre exemple\n\n::: resultat\nLe son contourne les obstacles (on entend derrière un mur) ; la diffraction limite la finesse des détails visibles au microscope ou au télescope.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 96\\ \\mathrm{m}$.\n2. Diffraction ; $a$ du même ordre que $\\lambda$.\n3. $0{,}80\\ \\mathrm{rad} \\approx 46^\\circ$.\n4. $1{,}6\\ \\mathrm{rad}$ : étalement plus grand.\n5. Son derrière un mur, limite des instruments d’optique.",
+   "titre": "Type bac - La houle à l’entrée du port",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Au large, une houle de période $T = 8{,}0\\ \\mathrm{s}$ se propage à $v = 12\\ \\mathrm{m\\cdot s^{-1}}$ vers un port protégé par deux digues. La passe entre les digues mesure $a = 120\\ \\mathrm{m}$.\n\n**Document 2.** Derrière la passe, la houle s’étale dans le port. Les bateaux amarrés à l’abri d’une digue sont parfois secoués.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde de la houle.\n2. Nommer le phénomène qui explique le document 2. Les conditions de son observation sont-elles réunies ?\n3. Calculer l’angle caractéristique de diffraction, en radians puis en degrés.\n4. Pour mieux protéger le port, un ingénieur propose de réduire la passe à $60\\ \\mathrm{m}$. Calculer le nouvel angle. Commenter cette proposition.\n5. Citer un autre phénomène où la diffraction a des conséquences concrètes."
+  },
+  {
+   "id": 6076,
+   "question": "<!-- optitab:1 -->\n**Document.** Deux enceintes, distantes de $b = 1{,}5\\ \\mathrm{m}$, émettent en phase un son pur de fréquence $680\\ \\mathrm{Hz}$ ($v = 340\\ \\mathrm{m\\cdot s^{-1}}$). Un auditeur marche le long d’une droite parallèle aux enceintes, à la distance $D = 6{,}0\\ \\mathrm{m}$. À l’abscisse $x$ (mesurée depuis l’axe de symétrie), la différence de marche vaut approximativement $\\delta = \\dfrac{b\\,x}{D}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde.\n2. En $x = 0$, l’auditeur entend-il un son fort ou faible ? Justifier.\n3. Établir les positions $x$ des sons les plus faibles. Calculer les deux premières (pour $x \\gt 0$).\n4. Quelle distance sépare deux positions de son fort consécutives ?\n5. Dans une salle réelle, ces variations sont beaucoup moins marquées. Proposer une explication.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: resultat\n$\\lambda = \\dfrac{340}{680} = 0{,}50\\ \\mathrm{m}$.\n:::\n\n## Question 2 : En x = 0\n\n::: resultat\n$\\delta = 0$ : interférences constructives, son fort.\n:::\n\n## Question 3 : Sons faibles\n\n::: resultat\nInterférences destructives : $\\dfrac{b\\,x}{D} = \\left(k + \\dfrac{1}{2}\\right)\\lambda$, soit\n$$x = \\left(k + \\frac{1}{2}\\right)\\frac{\\lambda\\,D}{b}$$\nAvec $\\dfrac{\\lambda D}{b} = \\dfrac{0{,}50 \\times 6{,}0}{1{,}5} = 2{,}0\\ \\mathrm{m}$ : $x = 1{,}0\\ \\mathrm{m}$ et $x = 3{,}0\\ \\mathrm{m}$.\n:::\n\n## Question 4 : Sons forts\n\n::: resultat\nLes sons forts sont en $x = k\\,\\dfrac{\\lambda D}{b}$ : ils sont séparés de $2{,}0\\ \\mathrm{m}$ (l’« interfrange » sonore).\n:::\n\n[IMAGE_2]\n\n## Question 5 : Salle réelle\n\n::: resultat\nLes murs réfléchissent le son : de nombreuses ondes réfléchies s’ajoutent et brouillent la figure. De plus, la musique contient de nombreuses fréquences, dont les minima ne tombent pas aux mêmes endroits.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 0{,}50\\ \\mathrm{m}$.\n2. Son fort ($\\delta = 0$).\n3. $x = \\left(k + \\frac{1}{2}\\right)\\frac{\\lambda D}{b}$ : $1{,}0\\ \\mathrm{m}$ et $3{,}0\\ \\mathrm{m}$.\n4. $2{,}0\\ \\mathrm{m}$.\n5. Réflexions sur les murs, sons composés de nombreuses fréquences.",
+   "titre": "Type bac - Se promener devant deux enceintes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document.** Deux enceintes, distantes de $b = 1{,}5\\ \\mathrm{m}$, émettent en phase un son pur de fréquence $680\\ \\mathrm{Hz}$ ($v = 340\\ \\mathrm{m\\cdot s^{-1}}$). Un auditeur marche le long d’une droite parallèle aux enceintes, à la distance $D = 6{,}0\\ \\mathrm{m}$. À l’abscisse $x$ (mesurée depuis l’axe de symétrie), la différence de marche vaut approximativement $\\delta = \\dfrac{b\\,x}{D}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde.\n2. En $x = 0$, l’auditeur entend-il un son fort ou faible ? Justifier.\n3. Établir les positions $x$ des sons les plus faibles. Calculer les deux premières (pour $x \\gt 0$).\n4. Quelle distance sépare deux positions de son fort consécutives ?\n5. Dans une salle réelle, ces variations sont beaucoup moins marquées. Proposer une explication."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1862,
+   "proprietaire": 454,
+   "position": 1,
+   "image": "cours_images/v1_n453_co454_1_c_diffraction.png",
+   "legende": null,
+   "alt_text": "Un laser éclaire une fente de largeur a ; derrière la fente, le faisceau s'élargit d'un angle theta de part et d'autre de l'axe ; sur l'écran placé à la distance D, on observe une tache centrale de largeur L encadrée de petites taches",
+   "title_text": "",
+   "width": 362,
+   "height": 228
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1863,
+   "proprietaire": 454,
+   "position": 2,
+   "image": "cours_images/v1_n453_co454_2_c_signaux.png",
+   "legende": null,
+   "alt_text": "En haut, deux signaux sinusoïdaux s1 et s2 en phase : leur somme a une amplitude double ; en bas, deux signaux en opposition de phase : leur somme est nulle",
+   "title_text": "",
+   "width": 352,
+   "height": 237
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1864,
+   "proprietaire": 454,
+   "position": 3,
+   "image": "cours_images/v1_n453_co454_3_c_young.png",
+   "legende": null,
+   "alt_text": "Un laser éclaire deux fentes fines séparées de b ; sur l'écran à la distance D apparaissent des franges brillantes équidistantes, séparées de l'interfrange i",
+   "title_text": "",
+   "width": 340,
+   "height": 210
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 649,
+   "proprietaire": 392,
+   "position": 1,
+   "image": "synthesis_images/v1_n453_fi392_1_c_diffraction.png",
+   "legende": null,
+   "alt_text": "Diffraction d'un laser par une fente de largeur a : angle theta, tache centrale de largeur L sur un écran à la distance D",
+   "title_text": "",
+   "width": 362,
+   "height": 228
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6689,
+   "proprietaire": 6067,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6067_1_c_signaux.png",
+   "legende": null,
+   "alt_text": "Deux signaux en phase s'ajoutent (amplitude double) ; en opposition de phase, ils s'annulent",
+   "title_text": "",
+   "width": 352,
+   "height": 237
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6688,
+   "proprietaire": 6066,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6066_1_c_diffraction.png",
+   "legende": null,
+   "alt_text": "Diffraction par une fente : demi-angle theta, tache centrale de largeur L sur l'écran à la distance D",
+   "title_text": "",
+   "width": 362,
+   "height": 228
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6692,
+   "proprietaire": 6071,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6071_1_ex7_cuve.png",
+   "legende": null,
+   "alt_text": "Cuve à ondes vue de dessus : deux sources S1 et S2 émettent des ondes circulaires dont les crêtes se croisent ; un point M et un point N sont repérés sur la surface",
+   "title_text": "",
+   "width": 378,
+   "height": 184
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6691,
+   "proprietaire": 6070,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6070_1_c_young.png",
+   "legende": null,
+   "alt_text": "Fentes d'Young éclairées par un laser : franges brillantes équidistantes sur l'écran, séparées de l'interfrange i",
+   "title_text": "",
+   "width": 340,
+   "height": 210
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6690,
+   "proprietaire": 6068,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6068_1_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Largeur L de la tache centrale en millimètres en fonction de 1 sur a : les cinq points sont alignés sur une droite passant par l'origine, de pente 1,6 fois 10 puissance moins 6 mètre carré",
+   "title_text": "",
+   "width": 444,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6695,
+   "proprietaire": 6074,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6074_1_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Axe des longueurs d'onde : l'intervalle de mesure 528 plus ou moins 15 nanomètres contient la longueur d'onde du laser vert, 532 nm, mais pas celles des lasers bleu, 405 nm, et rouge, 650 nm",
+   "title_text": "",
+   "width": 348,
+   "height": 122
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6694,
+   "proprietaire": 6073,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6073_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Positions des franges brillantes le long de l'écran, de 0 à 12 mm : franges rouges tous les 2,8 mm, franges violettes tous les 1,6 mm ; elles coïncident en 0 puis de nouveau à 11,2 mm",
+   "title_text": "",
+   "width": 392,
+   "height": 130
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6693,
+   "proprietaire": 6072,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6072_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Amplitude de la somme en fonction du déphasage phi entre 0 et 2 pi : elle vaut 2 en phase, s'annule pour phi égal pi, et vaut 1,0 pour phi égal 2 pi sur 3",
+   "title_text": "",
+   "width": 382,
+   "height": 276
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6696,
+   "proprietaire": 6075,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6075_1_ex11_port.png",
+   "legende": null,
+   "alt_text": "Vue de dessus : la houle arrive en crêtes rectilignes sur deux digues séparées par une passe de largeur a ; dans le port, derrière la passe, les crêtes deviennent circulaires et s'étalent jusque derrière les digues",
+   "title_text": "",
+   "width": 367,
+   "height": 218
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6697,
+   "proprietaire": 6076,
+   "position": 1,
+   "image": "exercice_images/v1_n453_ex6076_1_ex12_enceintes.png",
+   "legende": null,
+   "alt_text": "Deux enceintes séparées de b ; l'auditeur marche sur une droite parallèle, à la distance D égale 6,0 m, repérée par l'abscisse x",
+   "title_text": "",
+   "width": 282,
+   "height": 236
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6698,
+   "proprietaire": 6076,
+   "position": 2,
+   "image": "exercice_images/v1_n453_ex6076_2_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Le long de la droite de marche : son fort en x égal 0, 2, 4 et 6 m, son faible en x égal 1, 3 et 5 m",
+   "title_text": "",
+   "width": 364,
+   "height": 236
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

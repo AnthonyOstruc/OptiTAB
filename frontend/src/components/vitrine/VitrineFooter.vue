@@ -3,7 +3,7 @@
     <div class="vt-footer__inner">
       <div class="vt-footer__top">
         <div class="vt-footer__brand">
-          <img src="@/assets/logos/Logo_bg.png" alt="OptiTAB" class="vt-footer__logo" width="140" height="46" loading="lazy" />
+          <img src="@/assets/logos/logo-optitab.png" alt="OptiTAB" class="vt-footer__logo" width="140" height="46" loading="lazy" />
           <p class="vt-footer__pitch">{{ vitrineFooter.accroche }}</p>
 
           <div class="vt-footer__contacts">
@@ -27,7 +27,13 @@
         </div>
 
         <nav v-for="colonne in vitrineFooter.colonnes" :key="colonne.titre" class="vt-footer__col" :aria-label="colonne.titre">
-          <p class="vt-footer__title">{{ colonne.titre }}</p>
+          <!-- « OptiTAB » garde sa casse malgré les majuscules du titre. -->
+          <p class="vt-footer__title">
+            <template v-for="(morceau, i) in colonne.titre.split(/(OptiTAB)/)" :key="i">
+              <span v-if="morceau === 'OptiTAB'" class="marque">OptiTAB</span>
+              <template v-else>{{ morceau }}</template>
+            </template>
+          </p>
           <router-link v-for="lien in colonne.liens" :key="lien.lien" :to="lien.lien" class="vt-footer__link">
             {{ lien.texte }}
           </router-link>

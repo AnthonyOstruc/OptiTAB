@@ -78,3 +78,34 @@ Après le dernier lot : prévenir l'utilisateur. (Rappel : la 4e est aussi en an
 - 16 h 25 : « finis tout mais ne fais pas la 4e » → 2 agents : finition 242 + enrichissement 1re 164 (9 → 11-12 exercices).
 - 15 h 42 : 250 IMPORTÉ (9 exercices hors sujet remplacés ; déroulé du brevet retiré du cours → 253) → 18 sur 19. Reste 253 partie B.
 - 15 h 22 : 248 IMPORTÉ (tableur retiré : hors chapitre ; module Scratch réutilisable `248_*/figures/scratch.py`) → 17 sur 19.
+
+## Reprise des schémas (consigne du 17/11 : schémas partout où c’est nécessaire, cours et corrigés)
+- 17/11 13 h 54 : **232 Théorème de Thalès et triangles semblables — reprise des schémas en ligne** (3e 1/19). Suivant : 233.
+- 17/11 14 h 13 : **233 Nombres rationnels et fractions — reprise des schémas en ligne** (3e 2/19). Suivant : 234.
+- 17/11 14 h 17 : **234 Puissances, racines et écriture scientifique — reprise des schémas en ligne** (3e 3/19). Suivant : 235.
+- 17/11 14 h 21 : **235 Arithmétique et nombres premiers — reprise des schémas en ligne** (3e 4/19). Suivant : 236.
+- 17/11 14 h 25 : **236 Calcul littéral — reprise des schémas en ligne** (3e 5/19). Suivant : 237.
+- 17/11 14 h 30 : **237 Équations — reprise des schémas en ligne** (3e 6/19). Suivant : 238.
+- 17/11 14 h 35 : **238 Proportionnalité et pourcentages — reprise des schémas en ligne** (3e 7/19). Suivant : 239.
+- 17/11 14 h 39 : **239 Grandeurs et mesures — reprise des schémas en ligne** (3e 8/19). Suivant : 240.
+- 17/11 14 h 44 : **240 Notion de fonction — reprise des schémas en ligne** (3e 9/19). Suivant : 241.
+- 17/11 14 h 48 : **241 Fonctions linéaires et affines — reprise des schémas en ligne** (3e 10/19). Suivant : 242.
+- 17/11 14 h 52 : **242 Statistiques — reprise des schémas en ligne** (3e 11/19). Suivant : 243.
+- 17/11 14 h 56 : **243 Probabilités — reprise des schémas en ligne** (3e 12/19). Suivant : 244.
+- 17/11 15 h 00 : **244 Théorème de Pythagore — reprise des schémas en ligne** (3e 13/19). Suivant : 245.
+- 17/11 15 h 04 : **245 Trigonométrie du triangle rectangle — reprise des schémas en ligne** (3e 14/19). Suivant : 246.
+- 17/11 15 h 08 : **246 Transformations du plan — reprise des schémas en ligne** (3e 15/19). Suivant : 247.
+- 17/11 15 h 13 : **247 Géométrie dans l'espace — reprise des schémas en ligne** (3e 16/19). Suivant : 248.
+- 17/11 15 h 14 : **248 Algorithmique et programmation — reprise des schémas en ligne** (3e 17/19). Suivant : 250.
+- 17/11 15 h 17 : **250 Raisonner et démontrer — reprise des schémas en ligne** (3e 18/19). Suivant : 253.
+- 17/11 15 h 18 : **253 Sujets type brevet — reprise des schémas en ligne** (3e 19/19). Suivant : 2nde.
+
+**REPRISE DES SCHÉMAS DE LA 3e TERMINÉE (17/11 15 h 18)** : 19/19 vérifiés ; ajouts en ligne dans 232 à 247 et 250 ; 248 et 253 déjà complets.
+
+## Transition texte → images et retrait des doublons (29/11)
+Consigne : de la 3e au CE2, un peu plus d'images et un peu moins de texte à chaque classe (seuils GRADUES de controle_pedagogie.py) ; méthode + étapes + résultat + erreur fréquente à chaque question ; exercices en double retirés (exercices_retires.txt, suppression en base avec sauvegarde par retirer_exercices.py --max=21).
+- 29/11 17 h 42 : **233 Nombres rationnels et fractions** — en ligne (17 h 16), doublon 2113 retiré (17 h 26, sauvegarde retirer_exercices_233_20261129-172623.json). 20 exercices. Suivant : 234.
+- 29/11 17 h 57 : **235 Arithmétique et nombres premiers** — transition faite, doublons 2144, 2191, 2154, 2156 retirés. 17 exercices. Suivant : 236.
+- 29/11 18 h 08 : **236 Calcul littéral** — transition faite, doublons 2177 et 2173 retirés. 19 exercices. Suivant : 237.
+- 29/11 18 h 18 : **237 Équations** — transition faite, doublon 2218 retiré. 20 exercices. Suivant : 238.
+- 29/11 18 h 28 : **238 Proportionnalité et pourcentages** — transition faite, doublons 2241, 2246, 2239 retirés. 18 exercices. Suivant : 239.

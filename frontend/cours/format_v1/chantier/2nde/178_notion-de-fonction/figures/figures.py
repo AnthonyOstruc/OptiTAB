@@ -86,12 +86,16 @@ NOTION = Path(__file__).resolve().parent.parent
 
 
 def bloc(nom_def, contient=None, fichier="exercices.txt"):
-    """Premier bloc ```python du fichier qui définit `nom_def` (et contient `contient`)."""
-    texte = (NOTION / fichier).read_text(encoding="utf-8")
-    for b in re.findall(r"```python\n(.*?)```", texte, re.S):
-        code = textwrap.dedent(b)
-        if re.search(rf"^def {nom_def}\(", code, re.M) and (contient is None or contient in code):
-            return code
+    """Premier bloc ```python du fichier qui définit `nom_def` (et contient `contient`).
+    Exercices retirés le 26/11 (1938, 1941) : leurs figures restent calculées depuis la sauvegarde."""
+    for chemin in (NOTION / fichier, NOTION / "sauvegardes" / "avant_reprise_20261126" / fichier):
+        if not chemin.exists():
+            continue
+        texte = chemin.read_text(encoding="utf-8")
+        for b in re.findall(r"```python\n(.*?)```", texte, re.S):
+            code = textwrap.dedent(b)
+            if re.search(rf"^def {nom_def}\(", code, re.M) and (contient is None or contient in code):
+                return code
     raise KeyError(nom_def)
 
 
@@ -309,3 +313,154 @@ FIGURES = {
         GAGNANTS, "0.2", r"$0{,}2$", r"\texttt{nb\_gagnants(n) / n}", "0.62",
         ["0.1", "0.2", "0.3", "0.4", "0.5"]),
 }
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+FIGURES["cours_deux_arguments"] = r"""
+\begin{tikzpicture}[font=\normalsize]
+  \node[draw=otNavy,fill=otSky,line width=0.9pt,rounded corners=3pt,
+        minimum width=1.9cm,minimum height=.8cm,text=otNavy,font=\ttfamily] (a) at (0,.6) {ht = 50};
+  \node[draw=otNavy,fill=otSky,line width=0.9pt,rounded corners=3pt,
+        minimum width=1.9cm,minimum height=.8cm,text=otNavy,font=\ttfamily] (b) at (0,-.6) {t = 20};
+  \node[fill=otNavy,rounded corners=4pt,minimum width=3.3cm,minimum height=1.45cm,
+        text=white,align=center] (f) at (3.7,0)
+        {\texttt{prix\_ttc}\\[2pt]{\small renvoie $ht \times (1 + t/100)$}};
+  \node[draw=otGreenDark,fill=otGreen!15,line width=0.9pt,rounded corners=3pt,
+        minimum width=1.5cm,minimum height=1.05cm,text=otGreenDark,font=\ttfamily] (s) at (7.3,0) {60.0};
+  \draw[otMuted,line width=0.9pt,-{Stealth[length=2.6mm]}] (a.east) -- (f.west |- 0,.35);
+  \draw[otMuted,line width=0.9pt,-{Stealth[length=2.6mm]}] (b.east) -- (f.west |- 0,-.35);
+  \draw[otMuted,line width=0.9pt,-{Stealth[length=2.6mm]}] (f.east) -- (s.west);
+  \node[note,text=otNavy,anchor=south] at ($(a.north)+(0,0.1)$) {1\textsuperscript{er} argument};
+  \node[note,text=otNavy,anchor=north] at ($(b.south)+(0,-0.1)$) {2\textsuperscript{e} argument};
+  \node[note,text=otGreenDark,anchor=south] at ($(s.north)+(0,0.12)$) {valeur renvoyée};
+  \node[anchor=north,text=otInk,align=center] at ($(f.south)+(0.9,-0.9)$) {appel \texttt{prix\_ttc(50, 20)} : les valeurs vont aux arguments dans l'ordre};
+\end{tikzpicture}
+"""
+
+
+# ================================================================ reprise du 26/11 (programme 2026 : fonctions
+# qui en appellent d'autres, balayage ; QCM et DS)
+def _boite(nom, x, y, txt, style):
+    return r"\node[%s] (%s) at (%.2f,%.2f) {%s};" % (style, nom, x, y, txt)
+
+
+# cours III : cadre(3, 5) appelle aire_carre(5) et aire_carre(3)
+FIGURES["n178_appels"] = r"""
+\begin{tikzpicture}[font=\normalsize,
+  appel/.style={draw=otNavy,fill=otSky,line width=0.9pt,rounded corners=3pt,minimum height=0.9cm,inner xsep=6pt,text=otNavy},
+  corps/.style={fill=otNavy,rounded corners=4pt,minimum height=0.9cm,inner xsep=6pt,text=white},
+  res/.style={draw=otGreenDark,fill=otGreen!15,line width=0.9pt,rounded corners=3pt,minimum width=1.2cm,minimum height=0.9cm,text=otGreenDark},
+  fl/.style={otMuted,line width=0.9pt,-{Stealth[length=2.4mm]}}]
+  \node[appel] (a) at (0,0) {\texttt{cadre(3, 5)}};
+  \node[corps] (c5) at (4.1,0.75) {\texttt{aire\_carre(5)}};
+  \node[corps] (c3) at (4.1,-0.75) {\texttt{aire\_carre(3)}};
+  \node[res] (r5) at (6.9,0.75) {$25$};
+  \node[res] (r3) at (6.9,-0.75) {$9$};
+  \node[res,minimum width=1.5cm] (r) at (6.9,-2.35) {$16$};
+  \draw[fl] (a.east) -- (c5.west);
+  \draw[fl] (a.east) -- (c3.west);
+  \draw[fl] (c5.east) -- (r5.west);
+  \draw[fl] (c3.east) -- (r3.west);
+  \node[anchor=east,text=otInk,font=\small] at ($(r.west)+(-0.25,0)$) {\texttt{cadre(3, 5)} renvoie $25 - 9$};
+  \node[note,text=otNavy,anchor=south] at ($(a.north)+(0,0.1)$) {appel};
+  \node[note,text=otNavy,anchor=south] at ($(c5.north)+(0,0.1)$) {deux appels internes};
+  \node[note,text=otGreenDark,anchor=south] at ($(r5.north)+(0,0.1)$) {renvoie};
+\end{tikzpicture}
+"""
+
+
+# cours VI : balayage au pas 0,1 pour g(x) = x² - 2 ; racine de 2 entre 1,4 et 1,5
+def balayage():
+    u = 0.8
+    L = [r"\begin{tikzpicture}[font=\normalsize]"]
+    L.append(r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-0.3,0) -- (%.2f,0);" % (10 * u + 0.5))
+    for k in range(11):
+        x = k * u
+        v = (10 + k) / 10
+        neg = v * v - 2 < 0
+        col = "otRed!85!black" if neg else "otGreenDark"
+        L.append(r"\draw[otMuted,line width=.5pt] (%.2f,-0.09) -- (%.2f,0.09);" % (x, x))
+        if k in (0, 4, 5, 10):
+            L.append(r"\node[anchor=north,font=\otRegular\small,text=otMuted,inner sep=1pt] at (%.2f,-0.16) {$%s$};" % (x, ("%g" % v).replace(".", "{,}")))
+        L.append(r"\fill[%s] (%.2f,0.42) circle (2.6pt);" % (col, x))
+    L.append(r"\fill[otGreen!25] (%.2f,-0.07) rectangle (%.2f,0.07);" % (4 * u, 5 * u))
+    L.append(r"\draw[otGreenDark,line width=1.6pt] (%.2f,0) -- (%.2f,0);" % (4 * u, 5 * u))
+    r2 = (2 ** 0.5 - 1) * 10 * u
+    # repère de racine de 2 : trait au-dessus de l'axe, entre les points 1,4 et 1,5, étiquette en haut
+    L.append(r"\draw[otNavy,line width=1.2pt] (%.2f,-0.13) -- (%.2f,0.13);" % (r2, r2))
+    L.append(r"\draw[otNavy,line width=.8pt,dash pattern=on 2pt off 1.5pt] (%.2f,0.62) -- (%.2f,1.05);" % (r2, r2))
+    L.append(r"\node[anchor=south,text=otNavy,font=\small] at (%.2f,1.08) {$\sqrt{2} \approx 1{,}414$};" % r2)
+    L.append(r"\node[anchor=north west,font=\small,text=otRed!85!black] at (-0.3,-0.62) {$g(x) < 0$ : on avance};")
+    L.append(r"\node[anchor=north east,font=\small,text=otGreenDark] at (%.2f,-0.62) {$g(x) \geq 0$ : on s’arrête};" % (10 * u + 0.3))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n178_balayage"] = balayage()
+
+
+# QCM Q6 : appel h(5)
+FIGURES["n178_qcm_h"] = r"""
+\begin{tikzpicture}[font=\normalsize,
+  fl/.style={otMuted,line width=0.9pt,-{Stealth[length=2.4mm]}}]
+  \node[draw=otNavy,fill=otSky,line width=0.9pt,rounded corners=3pt,minimum height=0.9cm,inner xsep=6pt,text=otNavy] (a) at (0,0) {\texttt{h(5)}};
+  \node[draw=otOrange,fill=otOrange!12,line width=0.9pt,diamond,aspect=2.3,inner sep=2pt,text=otInk] (t) at (3.3,0) {\texttt{5 > 3} ?};
+  \node[draw=otGreenDark,fill=otGreen!15,line width=0.9pt,rounded corners=3pt,minimum height=0.9cm,inner xsep=6pt,text=otGreenDark] (v) at (7.2,0) {\texttt{return 5 * 2} : $10$};
+  \node[draw=otRule,line width=0.9pt,rounded corners=3pt,minimum height=0.9cm,inner xsep=6pt,text=otMuted,dashed] (f) at (3.3,-2.0) {\texttt{return n + 10}};
+  \draw[fl] (a.east) -- (t.west);
+  \draw[fl] (t.east) -- (v.west);
+  \draw[otRule,line width=0.9pt,dashed,-{Stealth[length=2.4mm]}] (t.south) -- (f.north);
+  \node[font=\otMedium\small,text=otGreenDark,anchor=south] at ($(t.east)!0.5!(v.west)+(0,0.08)$) {Vrai};
+  \node[font=\small,text=otMuted,anchor=west] at ($(f.east)+(0.2,0)$) {jamais exécutée ici};
+\end{tikzpicture}
+"""
+
+
+# QCM Q7 : multiples de 3 entre 1 et 10
+def multiples():
+    u = 0.85
+    L = [r"\begin{tikzpicture}[font=\normalsize]"]
+    L.append(r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0.4,0) -- (%.2f,0);" % (10 * u + 0.55))
+    k = 0
+    for i in range(1, 11):
+        x = i * u
+        L.append(r"\draw[otMuted,line width=.5pt] (%.2f,-0.09) -- (%.2f,0.09);" % (x, x))
+        L.append(r"\node[anchor=north,font=\otRegular\small,text=otMuted,inner sep=1pt] at (%.2f,-0.16) {$%d$};" % (x, i))
+        if i % 3 == 0:
+            k += 1
+            L.append(r"\fill[otGreenDark] (%.2f,0) circle (3.4pt);" % x)
+            L.append(r"\node[anchor=south,font=\small,text=otGreenDark,inner sep=1pt] at (%.2f,0.2) {\texttt{k = %d}};" % (x, k))
+    L.append(r"\node[anchor=north,text=otInk,font=\small] at (%.2f,-0.75) {\texttt{i \%% 3 == 0} pour $3$, $6$ et $9$ : \texttt{compte(10)} renvoie $3$};" % (5.5 * u))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n178_qcm_multiples"] = multiples()
+
+
+# DS Q3 : les 36 issues de deux dés, somme >= 10 en vert
+def grille():
+    c = 0.62
+    L = [r"\begin{tikzpicture}[font=\normalsize]"]
+    for i in range(1, 7):
+        L.append(r"\node[font=\small,text=otNavy] at (%.2f,%.2f) {$%d$};" % (i * c, 0.05, i))
+        L.append(r"\node[font=\small,text=otOrange!85!black] at (%.2f,%.2f) {$%d$};" % (0.05, -i * c, i))
+        for j in range(1, 7):
+            s = i + j
+            st = "draw=otGreenDark,fill=otGreen!25,text=otGreenDark" if s >= 10 else "draw=otRule,fill=white,text=otInk"
+            L.append(r"\node[%s,line width=.6pt,minimum size=%.2fcm,inner sep=0pt,font=\small] at (%.2f,%.2f) {$%d$};" % (st, c, i * c, -j * c, s))
+    L.append(r"\node[anchor=south,font=\small,text=otNavy] at (%.2f,0.3) {premier dé};" % (3.5 * c))
+    L.append(r"\node[anchor=south,font=\small,text=otOrange!85!black,rotate=90] at (-0.25,%.2f) {second dé};" % (-3.5 * c))
+    L.append(r"\node[anchor=west,font=\small,text=otGreenDark,align=left] at (%.2f,%.2f) {somme $\geq 10$ :\\$6$ issues sur $36$\\soit $\frac{1}{6}$};" % (7 * c, -3.5 * c))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["n178_ds_grille"] = grille()
+
+# DS Q4 : frequence(n) pour n = 10, 20, ..., 3000 (code du DS exécuté, graine fixée)
+NS_DS = executer(bloc("frequence", "def partie"), graine=2026)
+DS_FREQ = [(n, NS_DS["frequence"](n)) for n in range(10, 3001, 10)]
+FIGURES["n178_ds_frequence"] = courbe_frequence(
+    DS_FREQ, f"{1/6:.5f}", r"$\frac{1}{6}$", r"\texttt{frequence(n)}", "0.45",
+    ["0.1", "0.2", "0.3", "0.4"])

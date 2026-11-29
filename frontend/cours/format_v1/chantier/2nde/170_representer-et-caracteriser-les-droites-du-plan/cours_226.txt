@@ -2,11 +2,11 @@ Titre: Représenter et caractériser les droites du plan
 
 <!-- optitab:1 -->
 ::: objectifs
-- Caractériser une droite par un point et un vecteur directeur.
-- Établir une équation cartésienne d'une droite et passer à son équation réduite.
+- Caractériser une droite par un point et un vecteur directeur ; démontrer, avec le déterminant, qu’une droite admet une équation cartésienne.
+- Établir une équation cartésienne d’une droite et passer à son équation réduite.
 - Calculer une pente, la lire sur un graphique et tracer une droite connaissant son équation.
-- Reconnaître des droites parallèles ou sécantes ; tester l'alignement de trois points.
-- Résoudre un système de deux équations linéaires et trouver le point d'intersection de deux droites.
+- Reconnaître des droites parallèles ou sécantes ; tester l’alignement de trois points.
+- Déterminer le point d’intersection de deux droites sécantes. Pour aller plus loin : résoudre un système de deux équations linéaires.
 :::
 
 Dans tout le chapitre, le plan est muni d'un repère $(O\,;\vec{i},\vec{j})$.
@@ -179,6 +179,8 @@ $$
 - $2x - 3y + 1 = 0$ et $4x - 6y - 5 = 0$ : $2 \times (-6) - 4 \times (-3) = 0$, elles sont parallèles.
 :::
 
+[IMAGE_6]
+
 ::: propriete Points alignés
 Trois points $A$, $B$, $C$ sont **alignés** si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires, c'est-à-dire si $\det(\overrightarrow{AB}, \overrightarrow{AC}) = 0$.
 :::
@@ -202,7 +204,44 @@ def alignes(A, B, C):
 Avec des coordonnées décimales, les arrondis de calcul peuvent fausser le test `== 0` : on teste alors si la valeur absolue du déterminant est très petite, par exemple `abs(d) < 1e-9`.
 :::
 
-## V. Systèmes de deux équations linéaires
+## V. Intersection de deux droites sécantes
+
+::: methode Trouver le point d’intersection de deux droites sécantes
+1. Vérifier que les droites sont sécantes : pentes différentes, ou $ab' - a'b \neq 0$.
+2. Écrire les deux équations réduites $y = mx + p$ et $y = m'x + p'$.
+3. Un point commun a la même ordonnée sur les deux droites : on résout l’équation du premier degré $mx + p = m'x + p'$.
+4. On calcule $y$ avec l’une des équations, puis on vérifie le point dans l’autre.
+:::
+
+::: exemple
+Les droites $d : y = 2x - 1$ et $d' : x + y = 5$, c’est-à-dire $y = -x + 5$, ont des pentes différentes ($2 \neq -1$) : elles sont sécantes.
+
+$$
+\begin{aligned}
+2x - 1 = -x + 5 &\iff 3x = 6 \\
+&\iff x = 2
+\end{aligned}
+$$
+
+Puis $y = 2 \times 2 - 1 = 3$, et le contrôle dans $d'$ donne $2 + 3 = 5$. Les droites se coupent en $I(2\,;3)$.
+:::
+
+[IMAGE_5]
+
+::: exemple Avec une droite parallèle à l’axe des ordonnées
+La droite $x = 3$ coupe la droite $y = -2x + 4$ au point d’abscisse $3$ : $y = -2 \times 3 + 4 = -2$. Le point d’intersection est $(3\,;-2)$.
+:::
+
+::: attention
+- Le point d’intersection est un **couple** $(x\,;y)$ : après avoir trouvé $x$, on calcule $y$.
+- Deux droites de même pente n’ont pas de point d’intersection unique : elles sont parallèles distinctes (aucun point commun) ou confondues.
+:::
+
+## VI. Pour aller plus loin : systèmes de deux équations linéaires
+
+::: remarque Programme de Seconde 2026
+Depuis la rentrée 2026, les systèmes de deux équations linéaires ne figurent plus au programme de Seconde. Cette partie est un approfondissement : elle généralise la recherche d’un point d’intersection et sert à modéliser des problèmes (tarifs, mélanges).
+:::
 
 ::: definition
 Un **système de deux équations linéaires à deux inconnues** $x$ et $y$ s'écrit $\begin{cases} ax + by = c \\ a'x + b'y = c' \end{cases}$. Une **solution** est un couple $(x\,;y)$ qui vérifie les deux équations à la fois.
@@ -231,10 +270,8 @@ x + (2x - 1) = 5 &\iff 3x = 6 \\
 \end{aligned}
 $$
 
-Puis $y = 2 \times 2 - 1 = 3$. Les deux droites se coupent en $I(2\,;3)$ et $S = \{(2\,;3)\}$.
+Puis $y = 2 \times 2 - 1 = 3$. On retrouve le point $I(2\,;3)$ de la partie V, et $S = \{(2\,;3)\}$.
 :::
-
-[IMAGE_5]
 
 ::: methode Résoudre par combinaison
 On multiplie les équations par des nombres bien choisis pour qu'en les additionnant (ou en les soustrayant) une inconnue disparaisse.
@@ -251,10 +288,36 @@ Contrôle dans les **deux** équations : $2 \times 3 + 3 \times 2 = 12$ et $3 - 
 - On peut calculer $ab' - a'b$ avant de résoudre : s'il est nul, le système n'a pas une unique solution.
 :::
 
+## VII. Méthodes et erreurs fréquentes
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « La droite $3x - 2y + 5 = 0$ a pour vecteur directeur $(3\,;-2)$ » : **faux** ; c’est $(-b\,;a) = (2\,;3)$.
+- « La pente de $(AB)$ vaut $\frac{x_B - x_A}{y_B - y_A}$ » : **faux** ; les ordonnées sont au numérateur.
+- « Une droite d’équation $x = 4$ a pour pente $4$ » : **faux** ; elle est parallèle à l’axe des ordonnées et n’a pas de pente.
+- « Deux droites de même pente sont parallèles » : **vrai** ; elles peuvent même être confondues.
+- « $2x - y + 1 = 0$ et $-4x + 2y - 2 = 0$ sont deux droites distinctes » : **faux** ; la seconde équation est la première multipliée par $-2$.
+- « Si $\det(\overrightarrow{AB}, \overrightarrow{AC}) = 0$, alors $A$, $B$, $C$ sont alignés » : **vrai**.
+- « Dans $y = mx + p$, $p$ se lit sur l’axe des abscisses » : **faux** ; $p$ est l’ordonnée du point de la droite d’abscisse $0$.
+:::
+
+::: methode Choisir une méthode
+- Deux points : pente $m = \frac{y_B - y_A}{x_B - x_A}$, puis $p$ avec l’un des points ; si $x_A = x_B$, la droite est $x = x_A$.
+- Un point et un vecteur directeur : $\det(\overrightarrow{AM}, \vec{u}) = 0$ donne directement une équation cartésienne.
+- Un point et une droite parallèle : on garde la pente, ou les coefficients $a$ et $b$, et on ajuste la constante avec le point.
+- Alignement : déterminant de deux vecteurs de même origine ; appartenance : on remplace les coordonnées dans l’équation.
+:::
+
+::: exemple Un exercice complet en trois lignes
+$A(1\,;1)$ et $B(3\,;5)$ : $m = \frac{5 - 1}{3 - 1} = 2$, puis $1 = 2 \times 1 + p$ donne $p = -1$, donc $(AB) : y = 2x - 1$. Le point $C(4\,;7)$ appartient à $(AB)$, car $2 \times 4 - 1 = 7$.
+:::
+
 ::: retenir
 - Droite passant par $A$ et dirigée par $\vec{u}$ : $M \in d \iff \det(\overrightarrow{AM}, \vec{u}) = 0$.
 - Équation cartésienne $ax + by + c = 0$ ; vecteur directeur $(-b\,;a)$.
-- Droite non parallèle à l'axe des ordonnées : $y = mx + p$, avec $m = \frac{y_B - y_A}{x_B - x_A}$ ; sinon $x = k$.
+- Droite non parallèle à l’axe des ordonnées : $y = mx + p$, avec $m = \frac{y_B - y_A}{x_B - x_A}$ ; sinon $x = k$.
 - Parallèles $\iff$ vecteurs directeurs colinéaires $\iff$ même pente.
-- Un système a une unique solution $\iff ab' - a'b \neq 0$ : c'est le point d'intersection des deux droites.
+- Deux droites sécantes : on résout $mx + p = m'x + p'$ pour trouver leur point d’intersection.
+- Pour aller plus loin : un système a une unique solution $\iff ab' - a'b \neq 0$.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

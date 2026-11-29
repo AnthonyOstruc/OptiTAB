@@ -548,3 +548,33 @@ FIGURES["e1274_de"] = r"""
   \node[anchor=north west,text=otGreenDark,inner sep=1pt] at (-0.05,-0.2) {$A\cap B=\varnothing$ : $A$ et $B$ sont incompatibles};
   \node[anchor=north west,text=otInk,inner sep=1pt] at (-0.05,-0.85) {$P(A)\times P(B)=\dfrac{1}{12}\neq0=P(A\cap B)$};
 \end{tikzpicture}"""
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def de_independance():
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    lignes = [(0, "B", 2, r"$P(A \cap B) = \frac{1}{6}$ et $P(A) \times P(B) = \frac{1}{2} \times \frac{1}{3} = \frac{1}{6}$", r"égaux : $A$ et $B$ indépendants", "otGreenDark"),
+              (-3.3, "C", 3, r"$P(A \cap C) = \frac{1}{6}$ et $P(A) \times P(C) = \frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$", r"différents : $A$ et $C$ non indépendants", "otOrange!85!black")]
+    for oy, nom, k, t1, t2, coul in lignes:
+        for f in range(1, 7):
+            x = (f - 1) * .9
+            fond = "otGreen!35" if f % 2 == 0 else "white"
+            s.append(r"\node[draw=otMuted,fill=%s,line width=.6pt,rounded corners=2pt,minimum size=.62cm,text=otInk] at (%.2f,%.2f) {$%d$};" % (fond, x, oy, f))
+        s.append(r"\draw[otNavy,line width=1.1pt,rounded corners=4pt] (-.45,%.2f) rectangle (%.2f,%.2f);" % (oy - .45, (k - 1) * .9 + .45, oy + .45))
+        s.append(r"\node[anchor=south west,text=otNavy] at (-.45,%.2f) {$%s = \{%s\}$};" % (oy + .5, nom, ", ".join(str(f) for f in range(1, k + 1))))
+        s.append(r"\node[anchor=north,text=otInk] at (2.25,%.2f) {%s};" % (oy - .62, t1))
+        s.append(r"\node[anchor=north,text=%s] at (2.25,%.2f) {%s};" % (coul, oy - 1.3, t2))
+    s.append(r"\node[anchor=north,text=otGreenDark] at (2.25,-5.25) {faces en vert : $A$ « nombre pair »};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_de_independance"] = de_independance()
+
+
+# ---------------------------------------------------------------- reprise 26/11 : cours V, suite de probabilités
+FIGURES["cours_suite_proba"] = binaire(
+    "G_n", "p_n", bar("G_n"), "1-p_n",
+    "G_{n+1}", "0{,}7", bar("G_{n+1}"), "0{,}3",
+    "G_{n+1}", "0{,}4", bar("G_{n+1}"), "0{,}6",
+    verts=(0, 2), L=2.4, dy=1.0, ecarts={1: 0.4})

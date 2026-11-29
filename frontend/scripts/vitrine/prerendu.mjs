@@ -74,6 +74,19 @@ const base = fs.readFileSync(fichierBase, 'utf8')
   .replace(/<div id="app"><div data-prerendu>[\s\S]*?<\/div><\/div>/, '<div id="app"></div>')
   .replace(/\s*<script>document\.documentElement\.classList\.add\('js'\)<\/script>/, '')
   .replace(/\s*<style>\.js \[data-prerendu\][^<]*<\/style>/, '')
+// Coquille de l'application, à ne jamais indexer : espace connecté, connexion,
+// adresses inconnues… L'hébergeur la sert pour toute adresse qui n'a pas de page
+// à elle (règle de réécriture « /* → /app.html » dans Render). Sans elle, ces
+// adresses recevaient la page d'accueil, avec la consigne « à indexer ».
+{
+  const [tete, corps] = base.split('</head>')
+  fs.writeFileSync(path.join(DIST, 'app.html'),
+    `${sansBalisesSeo(tete)}
+    <title>OptiTAB</title>
+    <meta name="robots" content="noindex,follow" />
+  </head>${corps}`)
+}
+
 const ecrites = []
 for (const p of PAGES_STATIQUES) {
   const releve = path.join(RELEVES, `${p.nom}.json`)

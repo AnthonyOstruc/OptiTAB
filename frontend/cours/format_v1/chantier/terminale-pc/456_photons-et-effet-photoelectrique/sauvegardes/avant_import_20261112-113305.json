@@ -1,0 +1,260 @@
+{
+ "notion": 456,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\terminale-pc\\456_photons-et-effet-photoelectrique",
+ "date": "2026-11-12T11:33:05",
+ "cours": [
+  {
+   "id": 457,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nDécrire la lumière par un flux de photons : énergie, vitesse et masse du photon ; décrire l’effet photoélectrique, ses caractéristiques et son importance historique ; l’interpréter à l’aide du modèle particulaire de la lumière ; établir par un bilan d’énergie la relation entre l’énergie cinétique des électrons et la fréquence ; expliquer le fonctionnement d’une cellule photoélectrique ; déterminer le rendement d’une cellule photovoltaïque.\n:::\n\n::: prerequis\n- Ondes électromagnétiques : $\\lambda = \\dfrac{c}{\\nu}$, domaines UV, visible, IR (classe de première).\n- Énergie d’un photon, niveaux d’énergie d’un atome (classe de première).\n:::\n\nEn 1887, Heinrich Hertz remarque qu’une plaque de zinc éclairée par de la lumière ultraviolette perd des électrons. Ce phénomène, l’**effet photoélectrique**, est resté inexpliqué jusqu’en 1905, quand Albert Einstein a proposé que la lumière soit formée de « grains » d’énergie, les **photons**. Cette idée lui a valu le prix Nobel et fonde aujourd’hui les panneaux solaires, les capteurs d’appareils photo et les diodes électroluminescentes.\n\n## I. Le photon\n\n::: definition Photon\nLa lumière peut être décrite comme un flux de particules, les **photons**, de masse nulle, qui se déplacent à la vitesse $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ dans le vide. Un photon associé à une radiation de fréquence $\\nu$ et de longueur d’onde $\\lambda$ transporte l’énergie\n$$E = h\\,\\nu = \\frac{h\\,c}{\\lambda}$$\navec $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ (constante de Planck).\nDans les calculs, on utilise souvent $h\\,c \\approx 1{,}99 \\times 10^{-25}\\ \\mathrm{J\\cdot m}$.\n:::\n\n::: remarque\nOn exprime souvent l’énergie d’un photon en électronvolts : $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$. Un photon visible transporte de $1{,}6$ à $3{,}1\\ \\mathrm{eV}$ environ (du rouge au violet) ; un photon UV, davantage.\n:::\n\n::: propriete Flux de photons\nUne source de puissance lumineuse $P$ qui émet des photons d’énergie $E$ en envoie $N = \\dfrac{P}{E}$ par seconde.\n:::\n\n::: exemple Un pointeur laser\nUn laser rouge de $650\\ \\mathrm{nm}$ et de puissance $1{,}0\\ \\mathrm{mW}$ :\n$$\n\\begin{aligned}\nE &= \\frac{1{,}99 \\times 10^{-25}}{650 \\times 10^{-9}} \\\\\n&\\approx 3{,}06 \\times 10^{-19}\\ \\mathrm{J}\n\\end{aligned}\n$$\nsoit $1{,}91\\ \\mathrm{eV}$, et\n$$N = \\frac{1{,}0 \\times 10^{-3}}{3{,}06 \\times 10^{-19}} \\approx 3{,}3 \\times 10^{15}$$\nphotons par seconde.\n:::\n\n## II. L’effet photoélectrique\n\n::: definition Effet photoélectrique\nL’**effet photoélectrique** est l’émission d’électrons par un métal éclairé par une lumière de fréquence suffisante.\n:::\n\n::: propriete Ce que montrent les expériences\n- Il n’y a émission que si la fréquence dépasse une **fréquence seuil** $\\nu_{\\mathrm{s}}$, propre au métal, **quelle que soit l’intensité** de la lumière.\n- L’émission est **instantanée**.\n- L’énergie cinétique maximale des électrons dépend de la fréquence, pas de l’intensité ; le **nombre** d’électrons émis augmente avec l’intensité.\n\nLe modèle ondulatoire ne l’explique pas : une onde intense devrait toujours finir par arracher des électrons.\n:::\n\n[IMAGE_1]\n\n::: theoreme Interprétation d’Einstein\nChaque électron absorbe **un seul** photon. Pour quitter le métal, il doit recevoir au moins le **travail d’extraction** $W_{\\mathrm{ext}}$ du métal. Le bilan d’énergie donne\n$$h\\,\\nu = W_{\\mathrm{ext}} + E_{\\mathrm{c,max}}$$\nsoit $E_{\\mathrm{c,max}} = h\\,\\nu - W_{\\mathrm{ext}}$. Il n’y a émission que si $h\\,\\nu \\ge W_{\\mathrm{ext}}$, c’est-à-dire $\\nu \\ge \\nu_{\\mathrm{s}} = \\dfrac{W_{\\mathrm{ext}}}{h}$.\n:::\n\n[IMAGE_2]\n\n::: exemple La plaque de zinc de Hertz\nPour le zinc, $W_{\\mathrm{ext}} = 4{,}3\\ \\mathrm{eV}$ :\n$$\n\\begin{aligned}\n\\lambda_{\\mathrm{s}} &= \\frac{h\\,c}{W_{\\mathrm{ext}}} \\\\\n&= \\frac{1{,}99 \\times 10^{-25}}{4{,}3 \\times 1{,}60 \\times 10^{-19}}\n\\end{aligned}\n$$\nsoit $\\lambda_{\\mathrm{s}} \\approx 289\\ \\mathrm{nm}$ : seule la lumière ultraviolette ($\\lambda \\lt 289\\ \\mathrm{nm}$) arrache des électrons au zinc. Pour le césium ($W_{\\mathrm{ext}} = 1{,}9\\ \\mathrm{eV}$), $\\lambda_{\\mathrm{s}} \\approx 654\\ \\mathrm{nm}$ : la lumière visible suffit.\n:::\n\n### Calculer l’énergie des électrons avec Python\n\n```python\nh, c, e = 6.63e-34, 3.00e8, 1.60e-19\nW = 1.9   # césium (eV)\nfor lam in [400, 500, 600, 700]:\n    E = h * c / (lam * 1e-9) / e\n    Ec = round(E - W, 2)\n    if Ec > 0:\n        print(lam, Ec)\n    else:\n        print(lam, \"pas d'effet\")\n```\n\n```console\n400 1.21\n500 0.59\n600 0.17\n700 pas d'effet\n```\n\nPlus la longueur d’onde est courte (photons plus énergétiques), plus les électrons sortent rapides ; au-delà de $654\\ \\mathrm{nm}$, plus aucun électron n’est émis.\n\n## III. Interaction photon-matière : des applications\n\n::: propriete Absorption et émission\nUn atome, une molécule ou un solide peut **absorber** un photon dont l’énergie correspond à une transition entre deux de ses niveaux d’énergie, ou **émettre** un photon en passant d’un niveau à un niveau inférieur. Applications : cellules photovoltaïques et capteurs de lumière (absorption), diodes électroluminescentes (émission), spectroscopies UV-visible et infrarouge.\n:::\n\n::: definition Rendement d’une cellule photovoltaïque\nUne cellule photovoltaïque convertit une puissance lumineuse $P_{\\text{lum}}$ en puissance électrique $P_{\\text{él}} = U\\,I$. Son rendement est\n$$\\eta = \\frac{P_{\\text{él}}}{P_{\\text{lum}}}$$\n:::\n\n::: exemple Un panneau solaire\nUn panneau de $1{,}6\\ \\mathrm{m^2}$ reçoit un éclairement de $1\\,000\\ \\mathrm{W\\cdot m^{-2}}$, soit $P_{\\text{lum}} = 1\\,600\\ \\mathrm{W}$, et fournit $320\\ \\mathrm{W}$ : $\\eta = \\dfrac{320}{1\\,600} = 0{,}20$, soit $20\\ \\%$.\n:::\n\n::: retenir\n- Photon : masse nulle, vitesse $c$, énergie $E = h\\nu = \\dfrac{hc}{\\lambda}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n- Effet photoélectrique : seuil en fréquence, indépendant de l’intensité ; $E_{\\mathrm{c,max}} = h\\nu - W_{\\mathrm{ext}}$.\n- Cellule photovoltaïque : $\\eta = \\dfrac{P_{\\text{él}}}{P_{\\text{lum}}}$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 395,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : photon, flux de photons, effet photoélectrique et son interprétation, travail d’extraction, applications et rendement d’une cellule photovoltaïque. Programme de Terminale, spécialité physique-chimie.\n:::\n\n## I. Le photon\n\n::: formule\n$$E = h\\,\\nu = \\frac{h\\,c}{\\lambda}$$\n:::\n\n- Masse nulle, vitesse $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$.\n- $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$ ; visible : de $1{,}6$ à $3{,}1\\ \\mathrm{eV}$.\n- Flux : $N = \\dfrac{P}{E}$ photons par seconde.\n\n## II. Effet photoélectrique\n\n[IMAGE_1]\n\n- Émission d’électrons seulement si $\\nu \\ge \\nu_{\\mathrm{s}}$, quelle que soit l’intensité.\n- Un électron absorbe un photon : $h\\nu = W_{\\mathrm{ext}} + E_{\\mathrm{c,max}}$.\n- Seuil : $\\nu_{\\mathrm{s}} = \\dfrac{W_{\\mathrm{ext}}}{h}$, $\\lambda_{\\mathrm{s}} = \\dfrac{hc}{W_{\\mathrm{ext}}}$.\n- L’intensité change le nombre d’électrons, pas leur énergie.\n\n## III. Applications\n\n- Absorption : cellules photovoltaïques, capteurs ; émission : DEL.\n- Rendement : $\\eta = \\dfrac{P_{\\text{él}}}{P_{\\text{lum}}}$, avec $P_{\\text{él}} = U\\,I$.\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Oublier de convertir les nanomètres en mètres dans $\\dfrac{hc}{\\lambda}$.\n2. Mélanger joules et électronvolts.\n3. Croire qu’une lumière plus intense permet de dépasser le seuil.\n4. Penser qu’un électron peut cumuler l’énergie de plusieurs photons.\n5. Inverser le rendement : la puissance utile (électrique) est au numérateur.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6102,
+   "question": "<!-- optitab:1 -->\nUn laser vert de longueur d’onde $532\\ \\mathrm{nm}$ a une puissance lumineuse $P = 5{,}0\\ \\mathrm{mW}$. $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer l’énergie d’un photon émis.\n2. Calculer le nombre de photons émis par seconde.\n3. Quelle énergie le laser émet-il en une minute ?\n4. Pourquoi ne perçoit-on pas le caractère « granulaire » de la lumière dans la vie courante ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Énergie d’un photon\n\n::: resultat\n$E = \\dfrac{h\\,c}{\\lambda} \\approx 3{,}74 \\times 10^{-19}\\ \\mathrm{J}$.\n:::\n\n## Question 2 : Nombre de photons\n\n::: resultat\n$$\n\\begin{aligned}\nN &= \\frac{P}{E} \\\\\n&= \\frac{5{,}0 \\times 10^{-3}}{3{,}74 \\times 10^{-19}} \\\\\n&\\approx 1{,}3 \\times 10^{16}\n\\end{aligned}\n$$\nphotons par seconde.\n:::\n\n## Question 3 : En une minute\n\n::: resultat\n$P\\,\\Delta t = 5{,}0 \\times 10^{-3} \\times 60 = 0{,}30\\ \\mathrm{J}$.\n:::\n\n## Question 4 : Granularité\n\n::: resultat\nLe nombre de photons est gigantesque (dix millions de milliards par seconde) : leur arrivée paraît continue. Le caractère granulaire n’apparaît qu’avec des flux extrêmement faibles et des détecteurs très sensibles.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $E \\approx 3{,}74 \\times 10^{-19}\\ \\mathrm{J}$.\n2. $N \\approx 1{,}3 \\times 10^{16}$ par seconde.\n3. $0{,}30\\ \\mathrm{J}$.\n4. Les photons sont extrêmement nombreux.",
+   "titre": "Découverte - Combien de photons par seconde ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUn laser vert de longueur d’onde $532\\ \\mathrm{nm}$ a une puissance lumineuse $P = 5{,}0\\ \\mathrm{mW}$. $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n1. Calculer l’énergie d’un photon émis.\n2. Calculer le nombre de photons émis par seconde.\n3. Quelle énergie le laser émet-il en une minute ?\n4. Pourquoi ne perçoit-on pas le caractère « granulaire » de la lumière dans la vie courante ?"
+  },
+  {
+   "id": 6103,
+   "question": "<!-- optitab:1 -->\n$h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. Exprimer la longueur d’onde $\\lambda$ en fonction de l’énergie $E$ du photon.\n2. Un photon a une énergie de $2{,}0\\ \\mathrm{eV}$. Calculer sa longueur d’onde et sa fréquence. Dans quel domaine se trouve-t-il ?\n3. Même question pour un photon de $10\\ \\mathrm{eV}$.\n4. Un photon a-t-il une masse ? À quelle vitesse se déplace-t-il dans le vide ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Expression\n\n::: resultat\n$E = \\dfrac{h\\,c}{\\lambda}$ donne $\\lambda = \\dfrac{h\\,c}{E}$.\n:::\n\n## Question 2 : Photon de 2,0 eV\n\n::: resultat\nOn calcule d’abord $h\\,c \\approx 1{,}99 \\times 10^{-25}\\ \\mathrm{J\\cdot m}$.\n\n$E = 2{,}0 \\times 1{,}60 \\times 10^{-19} = 3{,}2 \\times 10^{-19}\\ \\mathrm{J}$ :\n$$\\lambda = \\frac{1{,}99 \\times 10^{-25}}{3{,}2 \\times 10^{-19}}$$\nsoit $\\lambda \\approx 622\\ \\mathrm{nm}$ (lumière rouge orangé) et $\\nu = \\dfrac{E}{h} \\approx 4{,}8 \\times 10^{14}\\ \\mathrm{Hz}$.\n:::\n\n## Question 3 : Photon de 10 eV\n\n::: resultat\n$\\lambda \\approx 124\\ \\mathrm{nm}$ : domaine ultraviolet ; $\\nu \\approx 2{,}4 \\times 10^{15}\\ \\mathrm{Hz}$.\n:::\n\n## Question 4 : Masse et vitesse\n\n::: resultat\nLe photon a une masse nulle ; il se déplace à la vitesse $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ dans le vide.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = \\dfrac{hc}{E}$.\n2. $622\\ \\mathrm{nm}$ (visible, rouge orangé) ; $4{,}8 \\times 10^{14}\\ \\mathrm{Hz}$.\n3. $124\\ \\mathrm{nm}$ (UV) ; $2{,}4 \\times 10^{15}\\ \\mathrm{Hz}$.\n4. Masse nulle ; vitesse $c$.",
+   "titre": "Découverte - De l’énergie à la couleur",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\n$h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. Exprimer la longueur d’onde $\\lambda$ en fonction de l’énergie $E$ du photon.\n2. Un photon a une énergie de $2{,}0\\ \\mathrm{eV}$. Calculer sa longueur d’onde et sa fréquence. Dans quel domaine se trouve-t-il ?\n3. Même question pour un photon de $10\\ \\mathrm{eV}$.\n4. Un photon a-t-il une masse ? À quelle vitesse se déplace-t-il dans le vide ?"
+  },
+  {
+   "id": 6101,
+   "question": "<!-- optitab:1 -->\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. Calculer l’énergie d’un photon de lumière rouge ($\\lambda = 700\\ \\mathrm{nm}$), en joules puis en électronvolts.\n2. Même question pour un photon violet ($\\lambda = 400\\ \\mathrm{nm}$).\n3. Calculer l’énergie, en eV, d’un photon ultraviolet de $250\\ \\mathrm{nm}$.\n4. Classer ces photons par énergie croissante. Pourquoi les UV sont-ils plus dangereux pour la peau ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Rouge\n\n::: resultat\nOn calcule d’abord $h\\,c \\approx 1{,}99 \\times 10^{-25}\\ \\mathrm{J\\cdot m}$.\n\n$$E = \\frac{h\\,c}{\\lambda} = \\frac{1{,}99 \\times 10^{-25}}{700 \\times 10^{-9}}$$\nsoit $E \\approx 2{,}84 \\times 10^{-19}\\ \\mathrm{J}$, c’est-à-dire $\\dfrac{2{,}84 \\times 10^{-19}}{1{,}60 \\times 10^{-19}} \\approx 1{,}78\\ \\mathrm{eV}$.\n:::\n\n## Question 2 : Violet\n\n::: resultat\n$E \\approx 4{,}97 \\times 10^{-19}\\ \\mathrm{J}$, soit environ $3{,}11\\ \\mathrm{eV}$.\n:::\n\n## Question 3 : Ultraviolet\n\n::: resultat\n$E \\approx 4{,}97\\ \\mathrm{eV}$.\n:::\n\n## Question 4 : Classement\n\n::: resultat\nRouge ($1{,}78\\ \\mathrm{eV}$) $\\lt$ violet ($3{,}11\\ \\mathrm{eV}$) $\\lt$ UV ($4{,}97\\ \\mathrm{eV}$). L’énergie est inversement proportionnelle à $\\lambda$. Chaque photon UV transporte assez d’énergie pour casser des liaisons chimiques dans les molécules de la peau (ADN).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2{,}84 \\times 10^{-19}\\ \\mathrm{J}$, soit $1{,}78\\ \\mathrm{eV}$.\n2. $4{,}97 \\times 10^{-19}\\ \\mathrm{J}$, soit $3{,}11\\ \\mathrm{eV}$.\n3. $4{,}97\\ \\mathrm{eV}$.\n4. Rouge, violet, UV : les UV cassent des liaisons.",
+   "titre": "Découverte - L’énergie d’un photon",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. Calculer l’énergie d’un photon de lumière rouge ($\\lambda = 700\\ \\mathrm{nm}$), en joules puis en électronvolts.\n2. Même question pour un photon violet ($\\lambda = 400\\ \\mathrm{nm}$).\n3. Calculer l’énergie, en eV, d’un photon ultraviolet de $250\\ \\mathrm{nm}$.\n4. Classer ces photons par énergie croissante. Pourquoi les UV sont-ils plus dangereux pour la peau ?"
+  },
+  {
+   "id": 6105,
+   "question": "<!-- optitab:1 -->\nUne cathode en césium ($W_{\\mathrm{ext}} = 1{,}9\\ \\mathrm{eV}$) est éclairée par une lumière de longueur d’onde $400\\ \\mathrm{nm}$. Données : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$ ; masse de l’électron $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Calculer l’énergie d’un photon incident, en eV.\n2. Écrire le bilan d’énergie de l’effet photoélectrique et calculer $E_{\\mathrm{c,max}}$, en eV puis en joules.\n3. En déduire la vitesse maximale des électrons émis.\n4. On double l’intensité lumineuse. Qu’est-ce qui change ? Qu’est-ce qui ne change pas ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Énergie du photon\n\n::: resultat\n$E = \\dfrac{h\\,c}{\\lambda} \\approx 4{,}97 \\times 10^{-19}\\ \\mathrm{J}$, soit environ $3{,}11\\ \\mathrm{eV}$.\n:::\n\n## Question 2 : Bilan\n\n::: resultat\n$h\\,\\nu = W_{\\mathrm{ext}} + E_{\\mathrm{c,max}}$, donc $E_{\\mathrm{c,max}} \\approx 3{,}11 - 1{,}9 = 1{,}21\\ \\mathrm{eV}$, soit $1{,}21 \\times 1{,}60 \\times 10^{-19} \\approx 1{,}94 \\times 10^{-19}\\ \\mathrm{J}$.\n:::\n\n## Question 3 : Vitesse\n\n::: resultat\n$E_{\\mathrm{c}} = \\dfrac{1}{2}\\,m\\,v^2$ donne\n$$\n\\begin{aligned}\nv &= \\sqrt{\\frac{2\\,E_{\\mathrm{c,max}}}{m}} \\\\\n&= \\sqrt{\\frac{2 \\times 1{,}94 \\times 10^{-19}}{9{,}11 \\times 10^{-31}}}\n\\end{aligned}\n$$\nsoit $v \\approx 6{,}5 \\times 10^{5}\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n## Question 4 : Intensité doublée\n\n::: resultat\nDeux fois plus de photons arrivent chaque seconde : deux fois plus d’électrons sont émis. Mais chaque électron reçoit toujours un seul photon de même énergie : $E_{\\mathrm{c,max}}$ et la vitesse maximale ne changent pas.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Environ $3{,}11\\ \\mathrm{eV}$.\n2. $E_{\\mathrm{c,max}} \\approx 1{,}21\\ \\mathrm{eV} \\approx 1{,}94 \\times 10^{-19}\\ \\mathrm{J}$.\n3. $v \\approx 6{,}5 \\times 10^{5}\\ \\mathrm{m\\cdot s^{-1}}$.\n4. Plus d’électrons, même énergie.",
+   "titre": "Entraînement - La vitesse des électrons arrachés",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne cathode en césium ($W_{\\mathrm{ext}} = 1{,}9\\ \\mathrm{eV}$) est éclairée par une lumière de longueur d’onde $400\\ \\mathrm{nm}$. Données : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$ ; masse de l’électron $m = 9{,}11 \\times 10^{-31}\\ \\mathrm{kg}$.\n\n1. Calculer l’énergie d’un photon incident, en eV.\n2. Écrire le bilan d’énergie de l’effet photoélectrique et calculer $E_{\\mathrm{c,max}}$, en eV puis en joules.\n3. En déduire la vitesse maximale des électrons émis.\n4. On double l’intensité lumineuse. Qu’est-ce qui change ? Qu’est-ce qui ne change pas ?"
+  },
+  {
+   "id": 6107,
+   "question": "<!-- optitab:1 -->\nUn panneau photovoltaïque de surface $S = 1{,}65\\ \\mathrm{m^2}$ reçoit en plein soleil un éclairement de $1\\,000\\ \\mathrm{W\\cdot m^{-2}}$. Il débite alors un courant $I = 9{,}5\\ \\mathrm{A}$ sous une tension $U = 36\\ \\mathrm{V}$.\n\n1. Calculer la puissance lumineuse reçue.\n2. Calculer la puissance électrique fournie.\n3. En déduire le rendement du panneau.\n4. On estime que le panneau fonctionne l’équivalent de $5\\ \\mathrm{h}$ par jour en plein soleil. Calculer l’énergie électrique produite par jour, en kilowattheures.\n5. Que devient l’énergie lumineuse qui n’est pas convertie ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Puissance lumineuse\n\n::: resultat\n$P_{\\text{lum}} = 1\\,000 \\times 1{,}65 = 1\\,650\\ \\mathrm{W}$.\n:::\n\n## Question 2 : Puissance électrique\n\n::: resultat\n$P_{\\text{él}} = U\\,I = 36 \\times 9{,}5 = 342\\ \\mathrm{W}$.\n:::\n\n## Question 3 : Rendement\n\n::: resultat\n$\\eta = \\dfrac{342}{1\\,650} \\approx 0{,}21$, soit $21\\ \\%$.\n:::\n\n[IMAGE_1]\n\n## Question 4 : Énergie par jour\n\n::: resultat\n$E = 0{,}342\\ \\mathrm{kW} \\times 5\\ \\mathrm{h} \\approx 1{,}7\\ \\mathrm{kWh}$.\n:::\n\n## Question 5 : Énergie perdue\n\n::: resultat\nElle est réfléchie, ou absorbée et convertie en énergie interne : le panneau chauffe (ce qui diminue d’ailleurs son rendement).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1\\,650\\ \\mathrm{W}$.\n2. $342\\ \\mathrm{W}$.\n3. Environ $21\\ \\%$.\n4. Environ $1{,}7\\ \\mathrm{kWh}$.\n5. Réfléchie ou transformée en chaleur.",
+   "titre": "Entraînement - Le rendement d’un panneau solaire",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn panneau photovoltaïque de surface $S = 1{,}65\\ \\mathrm{m^2}$ reçoit en plein soleil un éclairement de $1\\,000\\ \\mathrm{W\\cdot m^{-2}}$. Il débite alors un courant $I = 9{,}5\\ \\mathrm{A}$ sous une tension $U = 36\\ \\mathrm{V}$.\n\n1. Calculer la puissance lumineuse reçue.\n2. Calculer la puissance électrique fournie.\n3. En déduire le rendement du panneau.\n4. On estime que le panneau fonctionne l’équivalent de $5\\ \\mathrm{h}$ par jour en plein soleil. Calculer l’énergie électrique produite par jour, en kilowattheures.\n5. Que devient l’énergie lumineuse qui n’est pas convertie ?"
+  },
+  {
+   "id": 6104,
+   "question": "<!-- optitab:1 -->\nUne plaque de zinc, chargée négativement, est fixée sur un électroscope dont les feuilles s’écartent. Le travail d’extraction du zinc vaut $W_{\\mathrm{ext}} = 4{,}3\\ \\mathrm{eV}$. $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde seuil du zinc.\n2. On éclaire la plaque avec une lampe à vapeur de mercure, qui émet notamment à $254\\ \\mathrm{nm}$. Que se passe-t-il ? Calculer l’énergie cinétique maximale des électrons émis.\n3. On éclaire avec une lampe très puissante de lumière visible ($400$ à $800\\ \\mathrm{nm}$). Que se passe-t-il ?\n4. On interpose une plaque de verre, qui absorbe les UV, entre la lampe à mercure et le zinc. Que se passe-t-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde seuil\n\n::: resultat\nOn calcule d’abord $h\\,c \\approx 1{,}99 \\times 10^{-25}\\ \\mathrm{J\\cdot m}$.\n\n$$\n\\begin{aligned}\n\\lambda_{\\mathrm{s}} &= \\frac{h\\,c}{W_{\\mathrm{ext}}} \\\\\n&= \\frac{1{,}99 \\times 10^{-25}}{4{,}3 \\times 1{,}60 \\times 10^{-19}}\n\\end{aligned}\n$$\nsoit $\\lambda_{\\mathrm{s}} \\approx 289\\ \\mathrm{nm}$.\n:::\n\n## Question 2 : Lampe à mercure\n\n::: resultat\n$254\\ \\mathrm{nm} \\lt 289\\ \\mathrm{nm}$ : les photons ont une énergie suffisante, des électrons sont arrachés, la plaque se décharge et les feuilles de l’électroscope retombent. $E = \\dfrac{hc}{\\lambda} \\approx 4{,}89\\ \\mathrm{eV}$, donc $E_{\\mathrm{c,max}} \\approx 4{,}89 - 4{,}3 \\approx 0{,}6\\ \\mathrm{eV}$.\n:::\n\n## Question 3 : Lumière visible\n\n::: resultat\nTous les photons visibles ont une énergie inférieure à $4{,}3\\ \\mathrm{eV}$ : aucun électron n’est émis, même avec une lampe très puissante. Les feuilles restent écartées.\n:::\n\n## Question 4 : Plaque de verre\n\n::: resultat\nLes photons UV sont arrêtés : la décharge cesse. C’est la preuve que ce sont bien les UV qui provoquent l’effet.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda_{\\mathrm{s}} \\approx 289\\ \\mathrm{nm}$.\n2. Décharge ; $E_{\\mathrm{c,max}} \\approx 0{,}6\\ \\mathrm{eV}$.\n3. Rien, quelle que soit la puissance.\n4. La décharge cesse.",
+   "titre": "Entraînement - L’expérience de Hertz",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne plaque de zinc, chargée négativement, est fixée sur un électroscope dont les feuilles s’écartent. Le travail d’extraction du zinc vaut $W_{\\mathrm{ext}} = 4{,}3\\ \\mathrm{eV}$. $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n[IMAGE_1]\n\n1. Calculer la longueur d’onde seuil du zinc.\n2. On éclaire la plaque avec une lampe à vapeur de mercure, qui émet notamment à $254\\ \\mathrm{nm}$. Que se passe-t-il ? Calculer l’énergie cinétique maximale des électrons émis.\n3. On éclaire avec une lampe très puissante de lumière visible ($400$ à $800\\ \\mathrm{nm}$). Que se passe-t-il ?\n4. On interpose une plaque de verre, qui absorbe les UV, entre la lampe à mercure et le zinc. Que se passe-t-il ?"
+  },
+  {
+   "id": 6106,
+   "question": "<!-- optitab:1 -->\nOn éclaire une cathode de potassium avec différentes radiations et on mesure l’énergie cinétique maximale des électrons émis :\n\n| $\\nu$ ($10^{14}\\ \\mathrm{Hz}$) | $6{,}0$ | $7{,}0$ | $8{,}0$ | $9{,}0$ | $10{,}0$ |\n| --- | --- | --- | --- | --- | --- |\n| $E_{\\mathrm{c,max}}$ (eV) | $0{,}19$ | $0{,}60$ | $1{,}02$ | $1{,}43$ | $1{,}84$ |\n\nDonnée : $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. D’après la relation d’Einstein, quelle est l’allure de la courbe $E_{\\mathrm{c,max}} = f(\\nu)$ ?\n2. Calculer le coefficient directeur de la droite, en eV par $10^{14}\\ \\mathrm{Hz}$, puis en $\\mathrm{J\\cdot s}$. Que représente-t-il ?\n3. Déterminer la fréquence seuil du potassium, puis son travail d’extraction.\n4. Comment serait la droite obtenue avec un autre métal ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Allure\n\n::: resultat\n$E_{\\mathrm{c,max}} = h\\,\\nu - W_{\\mathrm{ext}}$ : une droite de coefficient directeur $h$, qui coupe l’axe des abscisses en $\\nu_{\\mathrm{s}}$.\n:::\n\n[IMAGE_1]\n\n## Question 2 : Coefficient directeur\n\n::: resultat\n$\\dfrac{1{,}84 - 0{,}19}{10{,}0 - 6{,}0} \\approx 0{,}413\\ \\mathrm{eV}$ par $10^{14}\\ \\mathrm{Hz}$, soit\n$$\n\\begin{aligned}\nh &= \\frac{0{,}413 \\times 1{,}60 \\times 10^{-19}}{10^{14}} \\\\\n&\\approx 6{,}6 \\times 10^{-34}\\ \\mathrm{J\\cdot s}\n\\end{aligned}\n$$\nC’est la constante de Planck.\n:::\n\n## Question 3 : Seuil\n\n::: resultat\nLa droite coupe l’axe des abscisses vers $\\nu_{\\mathrm{s}} \\approx 5{,}5 \\times 10^{14}\\ \\mathrm{Hz}$ (à $6{,}0 \\times 10^{14}\\ \\mathrm{Hz}$, il reste $0{,}19\\ \\mathrm{eV}$, soit $0{,}46 \\times 10^{14}\\ \\mathrm{Hz}$ de plus que le seuil). $W_{\\mathrm{ext}} = h\\,\\nu_{\\mathrm{s}} \\approx 0{,}413 \\times 5{,}54 \\approx 2{,}3\\ \\mathrm{eV}$.\n:::\n\n## Question 4 : Autre métal\n\n::: resultat\nUne droite **parallèle** (même pente $h$, constante universelle), décalée : son seuil dépend du travail d’extraction du métal.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Une droite de pente $h$.\n2. $0{,}413\\ \\mathrm{eV}$ par $10^{14}\\ \\mathrm{Hz}$ ; $h \\approx 6{,}6 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$.\n3. $\\nu_{\\mathrm{s}} \\approx 5{,}5 \\times 10^{14}\\ \\mathrm{Hz}$ ; $W_{\\mathrm{ext}} \\approx 2{,}3\\ \\mathrm{eV}$.\n4. Une droite parallèle.",
+   "titre": "Entraînement - Mesurer la constante de Planck",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn éclaire une cathode de potassium avec différentes radiations et on mesure l’énergie cinétique maximale des électrons émis :\n\n| $\\nu$ ($10^{14}\\ \\mathrm{Hz}$) | $6{,}0$ | $7{,}0$ | $8{,}0$ | $9{,}0$ | $10{,}0$ |\n| --- | --- | --- | --- | --- | --- |\n| $E_{\\mathrm{c,max}}$ (eV) | $0{,}19$ | $0{,}60$ | $1{,}02$ | $1{,}43$ | $1{,}84$ |\n\nDonnée : $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n1. D’après la relation d’Einstein, quelle est l’allure de la courbe $E_{\\mathrm{c,max}} = f(\\nu)$ ?\n2. Calculer le coefficient directeur de la droite, en eV par $10^{14}\\ \\mathrm{Hz}$, puis en $\\mathrm{J\\cdot s}$. Que représente-t-il ?\n3. Déterminer la fréquence seuil du potassium, puis son travail d’extraction.\n4. Comment serait la droite obtenue avec un autre métal ?"
+  },
+  {
+   "id": 6109,
+   "question": "<!-- optitab:1 -->\nAu début du XX$^{\\text{e}}$ siècle, la lumière était décrite comme une onde dont l’énergie est répartie continûment et augmente avec l’intensité. On réalise trois expériences sur une cathode de césium ($\\lambda_{\\mathrm{s}} = 654\\ \\mathrm{nm}$) :\n\n- A : lumière de $600\\ \\mathrm{nm}$, faible intensité ;\n- B : lumière de $600\\ \\mathrm{nm}$, intensité dix fois plus grande ;\n- C : lumière de $700\\ \\mathrm{nm}$, intensité cent fois plus grande que A.\n\n1. D’après le modèle ondulatoire, dans quelle expérience les électrons devraient-ils être les plus rapides ? L’expérience C devrait-elle produire un effet ?\n2. Qu’observe-t-on réellement dans chaque expérience ?\n3. Interpréter ces observations avec le modèle du photon.\n4. Pourquoi l’effet photoélectrique a-t-il été décisif dans l’histoire de la physique ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Prévisions ondulatoires\n\n::: resultat\nAvec une onde, l’énergie reçue augmente avec l’intensité : les électrons seraient les plus rapides en C, puis en B. Une lumière très intense finirait toujours par arracher des électrons, même à $700\\ \\mathrm{nm}$.\n:::\n\n## Question 2 : Observations\n\n::: resultat\n- A et B : des électrons sont émis, avec la **même** énergie cinétique maximale ; il y en a dix fois plus en B.\n- C : **aucun** électron, malgré l’intensité énorme.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Modèle du photon\n\n::: resultat\nChaque électron absorbe un seul photon. À $600\\ \\mathrm{nm}$, chaque photon a assez d’énergie : l’intensité ne change que le nombre de photons, donc d’électrons. À $700\\ \\mathrm{nm}$, aucun photon n’a l’énergie suffisante ($\\lambda \\gt \\lambda_{\\mathrm{s}}$), et un électron ne peut pas cumuler plusieurs photons.\n:::\n\n## Question 4 : Importance historique\n\n::: resultat\nIl a montré que la lumière échange son énergie par « paquets » (les photons), ce qu’aucune onde classique ne permettait d’expliquer. C’est l’un des fondements de la physique quantique, et il a valu le prix Nobel 1921 à Einstein.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Plus rapides en C ; effet attendu en C.\n2. A et B : même énergie, plus d’électrons en B ; C : rien.\n3. Un photon par électron : seule la fréquence compte pour l’énergie.\n4. Naissance du photon et de la physique quantique.",
+   "titre": "Problème - Ce que l’onde ne savait pas expliquer",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nAu début du XX$^{\\text{e}}$ siècle, la lumière était décrite comme une onde dont l’énergie est répartie continûment et augmente avec l’intensité. On réalise trois expériences sur une cathode de césium ($\\lambda_{\\mathrm{s}} = 654\\ \\mathrm{nm}$) :\n\n- A : lumière de $600\\ \\mathrm{nm}$, faible intensité ;\n- B : lumière de $600\\ \\mathrm{nm}$, intensité dix fois plus grande ;\n- C : lumière de $700\\ \\mathrm{nm}$, intensité cent fois plus grande que A.\n\n1. D’après le modèle ondulatoire, dans quelle expérience les électrons devraient-ils être les plus rapides ? L’expérience C devrait-elle produire un effet ?\n2. Qu’observe-t-on réellement dans chaque expérience ?\n3. Interpréter ces observations avec le modèle du photon.\n4. Pourquoi l’effet photoélectrique a-t-il été décisif dans l’histoire de la physique ?"
+  },
+  {
+   "id": 6110,
+   "question": "<!-- optitab:1 -->\nUne cellule photovoltaïque reçoit une puissance lumineuse de $1{,}0\\ \\mathrm{W}$ sous forme de lumière de longueur d’onde $550\\ \\mathrm{nm}$. $80\\ \\%$ des photons reçus libèrent chacun un électron qui participe au courant. Chaque électron traverse le circuit sous une tension de $0{,}50\\ \\mathrm{V}$.\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $e = 1{,}60 \\times 10^{-19}\\ \\mathrm{C}$.\n\n1. Calculer l’énergie d’un photon, en joules et en eV.\n2. Calculer le nombre de photons reçus par seconde, puis le nombre d’électrons libérés par seconde.\n3. En déduire l’intensité du courant ($I = N_{\\mathrm{e}}\\,e$).\n4. Calculer la puissance électrique fournie et le rendement de la cellule.\n5. Expliquer pourquoi le rendement est loin de $100\\ \\%$ même si chaque photon libérait un électron.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Énergie d’un photon\n\n::: resultat\n$E = \\dfrac{hc}{\\lambda} \\approx 3{,}62 \\times 10^{-19}\\ \\mathrm{J}$, soit environ $2{,}26\\ \\mathrm{eV}$.\n:::\n\n## Question 2 : Photons et électrons\n\n::: resultat\n$N = \\dfrac{1{,}0}{3{,}62 \\times 10^{-19}} \\approx 2{,}8 \\times 10^{18}$ photons par seconde, et $N_{\\mathrm{e}} = 0{,}80 \\times N \\approx 2{,}2 \\times 10^{18}$ électrons par seconde.\n:::\n\n## Question 3 : Intensité\n\n::: resultat\n$I = 2{,}2 \\times 10^{18} \\times 1{,}60 \\times 10^{-19} \\approx 0{,}35\\ \\mathrm{A}$.\n:::\n\n## Question 4 : Puissance et rendement\n\n::: resultat\n$P_{\\text{él}} = U\\,I = 0{,}50 \\times 0{,}354 \\approx 0{,}18\\ \\mathrm{W}$, donc $\\eta = \\dfrac{0{,}18}{1{,}0} = 18\\ \\%$.\n:::\n\n## Question 5 : Pertes\n\n::: resultat\nChaque photon apporte $2{,}26\\ \\mathrm{eV}$ mais chaque électron ne restitue que $0{,}50\\ \\mathrm{eV}$ au circuit : le reste est converti en énergie interne (la cellule chauffe). Même avec $100\\ \\%$ d’électrons libérés, le rendement serait limité à $\\dfrac{0{,}50}{2{,}26} \\approx 22\\ \\%$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3{,}62 \\times 10^{-19}\\ \\mathrm{J}$, soit $2{,}26\\ \\mathrm{eV}$.\n2. $2{,}8 \\times 10^{18}$ photons ; $2{,}2 \\times 10^{18}$ électrons par seconde.\n3. $I \\approx 0{,}35\\ \\mathrm{A}$.\n4. $P_{\\text{él}} \\approx 0{,}18\\ \\mathrm{W}$ ; $\\eta \\approx 18\\ \\%$.\n5. Chaque électron ne restitue qu’une partie de l’énergie du photon.",
+   "titre": "Problème - Des photons au courant électrique",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne cellule photovoltaïque reçoit une puissance lumineuse de $1{,}0\\ \\mathrm{W}$ sous forme de lumière de longueur d’onde $550\\ \\mathrm{nm}$. $80\\ \\%$ des photons reçus libèrent chacun un électron qui participe au courant. Chaque électron traverse le circuit sous une tension de $0{,}50\\ \\mathrm{V}$.\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $e = 1{,}60 \\times 10^{-19}\\ \\mathrm{C}$.\n\n1. Calculer l’énergie d’un photon, en joules et en eV.\n2. Calculer le nombre de photons reçus par seconde, puis le nombre d’électrons libérés par seconde.\n3. En déduire l’intensité du courant ($I = N_{\\mathrm{e}}\\,e$).\n4. Calculer la puissance électrique fournie et le rendement de la cellule.\n5. Expliquer pourquoi le rendement est loin de $100\\ \\%$ même si chaque photon libérait un électron."
+  },
+  {
+   "id": 6108,
+   "question": "<!-- optitab:1 -->\nOn veut savoir quelles radiations provoquent l’effet photoélectrique sur le césium ($W_{\\mathrm{ext}} = 1{,}9\\ \\mathrm{eV}$) et avec quelle énergie cinétique maximale.\n\n```python\nh, c, e = 6.63e-34, 3.00e8, 1.60e-19\nW = 1.9   # césium (eV)\nfor lam in [400, 500, 600, 700]:\n    E = h * c / (lam * 1e-9) / e\n    Ec = ...\n    if Ec > 0:\n        print(lam, Ec)\n    else:\n        print(lam, \"pas d'effet\")\n```\n\n1. Dans quelle unité la variable `E` est-elle calculée ? Justifier la division par `e`.\n2. Compléter la ligne 5 pour obtenir $E_{\\mathrm{c,max}}$ en eV, arrondie au centième.\n3. Prévoir l’affichage.\n4. Calculer la longueur d’onde seuil du césium. Le résultat de la question 3 est-il cohérent ?\n5. Modifier le programme pour tester le zinc ($W_{\\mathrm{ext}} = 4{,}3\\ \\mathrm{eV}$). Qu’afficherait-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Unité\n\n::: resultat\n`h * c / (lam * 1e-9)` est en joules ; diviser par `e` $= 1{,}60 \\times 10^{-19}$ convertit en électronvolts.\n:::\n\n## Question 2 : Compléter\n\n::: resultat\n```python\n    Ec = round(E - W, 2)\n```\n:::\n\n## Question 3 : Affichage\n\n::: resultat\n```console\n400 1.21\n500 0.59\n600 0.17\n700 pas d'effet\n```\n:::\n\n## Question 4 : Seuil\n\n::: resultat\n$\\lambda_{\\mathrm{s}} = \\dfrac{hc}{W_{\\mathrm{ext}}} \\approx 654\\ \\mathrm{nm}$ : les radiations de $400$, $500$ et $600\\ \\mathrm{nm}$ sont en dessous du seuil (effet), celle de $700\\ \\mathrm{nm}$ au-dessus (pas d’effet). C’est cohérent.\n:::\n\n[IMAGE_1]\n\n## Question 5 : Le zinc\n\n::: resultat\nRemplacer la ligne 2 par `W = 4.3`. Les quatre radiations ont une énergie inférieure à $4{,}3\\ \\mathrm{eV}$ : le programme affiche « pas d’effet » quatre fois.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. En joules, puis converti en eV.\n2. `Ec = round(E - W, 2)`.\n3. $1{,}21$ ; $0{,}59$ ; $0{,}17$ ; pas d’effet.\n4. $\\lambda_{\\mathrm{s}} \\approx 654\\ \\mathrm{nm}$ : cohérent.\n5. `W = 4.3` : « pas d’effet » quatre fois.",
+   "titre": "Problème - Seuil photoélectrique en Python",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn veut savoir quelles radiations provoquent l’effet photoélectrique sur le césium ($W_{\\mathrm{ext}} = 1{,}9\\ \\mathrm{eV}$) et avec quelle énergie cinétique maximale.\n\n```python\nh, c, e = 6.63e-34, 3.00e8, 1.60e-19\nW = 1.9   # césium (eV)\nfor lam in [400, 500, 600, 700]:\n    E = h * c / (lam * 1e-9) / e\n    Ec = ...\n    if Ec > 0:\n        print(lam, Ec)\n    else:\n        print(lam, \"pas d'effet\")\n```\n\n1. Dans quelle unité la variable `E` est-elle calculée ? Justifier la division par `e`.\n2. Compléter la ligne 5 pour obtenir $E_{\\mathrm{c,max}}$ en eV, arrondie au centième.\n3. Prévoir l’affichage.\n4. Calculer la longueur d’onde seuil du césium. Le résultat de la question 3 est-il cohérent ?\n5. Modifier le programme pour tester le zinc ($W_{\\mathrm{ext}} = 4{,}3\\ \\mathrm{eV}$). Qu’afficherait-il ?"
+  },
+  {
+   "id": 6112,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Les niveaux d’énergie de l’atome d’hydrogène sont $E_n = -\\dfrac{13{,}6}{n^2}$ (en eV), $n$ entier non nul.\n\n**Document 2.** La raie rouge $\\mathrm{H\\alpha}$ correspond à la transition du niveau $n = 3$ au niveau $n = 2$. Une cellule photoélectrique au césium a un travail d’extraction de $1{,}9\\ \\mathrm{eV}$.\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n[IMAGE_1]\n\n1. Calculer $E_1$, $E_2$ et $E_3$.\n2. Lors de la transition de $n = 3$ à $n = 2$, l’atome absorbe-t-il ou émet-il un photon ? Calculer l’énergie du photon et sa longueur d’onde.\n3. La lumière $\\mathrm{H\\alpha}$ peut-elle provoquer l’effet photoélectrique sur le césium ? Justifier.\n4. Calculer la longueur d’onde du photon émis lors de la transition de $n = 2$ à $n = 1$. Peut-il arracher un électron au césium ? Avec quelle énergie cinétique maximale ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Niveaux\n\n::: resultat\n$E_1 = -13{,}6\\ \\mathrm{eV}$ ; $E_2 = -3{,}40\\ \\mathrm{eV}$ ; $E_3 \\approx -1{,}51\\ \\mathrm{eV}$.\n:::\n\n## Question 2 : Raie Hα\n\n::: resultat\nOn calcule d’abord $h\\,c \\approx 1{,}99 \\times 10^{-25}\\ \\mathrm{J\\cdot m}$.\n\nL’atome passe à un niveau plus bas : il **émet** un photon d’énergie $E_3 - E_2 \\approx 1{,}89\\ \\mathrm{eV}$. Sa longueur d’onde vaut\n$$\n\\begin{aligned}\n\\lambda &= \\frac{h\\,c}{E} \\\\\n&= \\frac{1{,}99 \\times 10^{-25}}{1{,}89 \\times 1{,}60 \\times 10^{-19}}\n\\end{aligned}\n$$\nsoit $\\lambda \\approx 658\\ \\mathrm{nm}$ (rouge ; la valeur mesurée est $656\\ \\mathrm{nm}$).\n:::\n\n## Question 3 : Effet sur le césium ?\n\n::: resultat\n$1{,}89\\ \\mathrm{eV} \\lt 1{,}9\\ \\mathrm{eV}$ : l’énergie du photon est (de justesse) inférieure au travail d’extraction, il n’y a pas d’effet photoélectrique.\n:::\n\n## Question 4 : Transition vers n = 1\n\n::: resultat\n$E = E_2 - E_1 = 10{,}2\\ \\mathrm{eV}$, $\\lambda = \\dfrac{hc}{E} \\approx 122\\ \\mathrm{nm}$ (ultraviolet). Ce photon arrache un électron au césium avec $E_{\\mathrm{c,max}} = 10{,}2 - 1{,}9 = 8{,}3\\ \\mathrm{eV}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $-13{,}6$ ; $-3{,}40$ ; $-1{,}51\\ \\mathrm{eV}$.\n2. Émission ; $1{,}89\\ \\mathrm{eV}$ ; $\\lambda \\approx 658\\ \\mathrm{nm}$.\n3. Non : $1{,}89 \\lt 1{,}9\\ \\mathrm{eV}$.\n4. $122\\ \\mathrm{nm}$ ; oui, $E_{\\mathrm{c,max}} = 8{,}3\\ \\mathrm{eV}$.",
+   "titre": "Type bac - La lumière de l’hydrogène et le césium",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Les niveaux d’énergie de l’atome d’hydrogène sont $E_n = -\\dfrac{13{,}6}{n^2}$ (en eV), $n$ entier non nul.\n\n**Document 2.** La raie rouge $\\mathrm{H\\alpha}$ correspond à la transition du niveau $n = 3$ au niveau $n = 2$. Une cellule photoélectrique au césium a un travail d’extraction de $1{,}9\\ \\mathrm{eV}$.\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $1\\ \\mathrm{eV} = 1{,}60 \\times 10^{-19}\\ \\mathrm{J}$.\n\n[IMAGE_1]\n\n1. Calculer $E_1$, $E_2$ et $E_3$.\n2. Lors de la transition de $n = 3$ à $n = 2$, l’atome absorbe-t-il ou émet-il un photon ? Calculer l’énergie du photon et sa longueur d’onde.\n3. La lumière $\\mathrm{H\\alpha}$ peut-elle provoquer l’effet photoélectrique sur le césium ? Justifier.\n4. Calculer la longueur d’onde du photon émis lors de la transition de $n = 2$ à $n = 1$. Peut-il arracher un électron au césium ? Avec quelle énergie cinétique maximale ?"
+  },
+  {
+   "id": 6111,
+   "question": "<!-- optitab:1 -->\n**Document 1.** Dans une diode électroluminescente (DEL), un électron qui traverse la jonction perd une énergie $E_{\\mathrm{g}}$ (énergie de « gap » du semi-conducteur) en émettant un photon de cette énergie. La tension minimale pour allumer la DEL vaut environ $\\dfrac{E_{\\mathrm{g}}}{e}$.\n\n**Document 2.**\n\n| DEL | bleue | rouge | infrarouge (télécommande) |\n| --- | --- | --- | --- |\n| $\\lambda$ (nm) | $470$ | $630$ | $940$ |\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $e = 1{,}60 \\times 10^{-19}\\ \\mathrm{C}$.\n\n1. S’agit-il d’absorption ou d’émission de photons ?\n2. Calculer l’énergie de gap de chaque DEL, en eV. En déduire la tension minimale d’allumage de chacune.\n3. La DEL bleue, alimentée sous $3{,}0\\ \\mathrm{V}$ par un courant de $20\\ \\mathrm{mA}$, émet $2{,}0 \\times 10^{16}$ photons par seconde. Calculer la puissance électrique reçue, la puissance lumineuse émise et le rendement.\n4. Pourquoi une DEL est-elle bien plus efficace qu’une lampe à incandescence, qui émet surtout de l’infrarouge ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Émission\n\n::: resultat\nÉmission : l’électron passe à un niveau d’énergie plus bas en émettant un photon.\n:::\n\n## Question 2 : Énergies de gap\n\n::: resultat\n$E_{\\mathrm{g}} = \\dfrac{hc}{\\lambda}$ : bleue $\\approx 2{,}64\\ \\mathrm{eV}$, rouge $\\approx 1{,}97\\ \\mathrm{eV}$, infrarouge $\\approx 1{,}32\\ \\mathrm{eV}$. Tensions minimales : environ $2{,}6\\ \\mathrm{V}$, $2{,}0\\ \\mathrm{V}$ et $1{,}3\\ \\mathrm{V}$.\n:::\n\n[IMAGE_1]\n\n## Question 3 : Rendement\n\n::: resultat\n- $P_{\\text{él}} = 3{,}0 \\times 0{,}020 = 0{,}060\\ \\mathrm{W}$.\n- Énergie d’un photon bleu : $\\dfrac{hc}{470 \\times 10^{-9}} \\approx 4{,}23 \\times 10^{-19}\\ \\mathrm{J}$.\n- $P_{\\text{lum}} \\approx 2{,}0 \\times 10^{16} \\times 4{,}23 \\times 10^{-19}$, soit $8{,}5 \\times 10^{-3}\\ \\mathrm{W}$.\n- $\\eta = \\dfrac{8{,}5 \\times 10^{-3}}{0{,}060} \\approx 14\\ \\%$.\n:::\n\n## Question 4 : DEL contre incandescence\n\n::: resultat\nLa DEL émet presque uniquement à la longueur d’onde utile (visible), fixée par son gap ; la lampe à incandescence chauffe un filament qui rayonne surtout dans l’infrarouge, invisible : l’essentiel de son énergie est perdu.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Émission.\n2. $2{,}64$ ; $1{,}97$ ; $1{,}32\\ \\mathrm{eV}$ ; environ $2{,}6$ ; $2{,}0$ ; $1{,}3\\ \\mathrm{V}$.\n3. $0{,}060\\ \\mathrm{W}$ ; $8{,}5 \\times 10^{-3}\\ \\mathrm{W}$ ; $\\eta \\approx 14\\ \\%$.\n4. Émission ciblée dans le visible, sans chauffage.",
+   "titre": "Type bac - Les diodes électroluminescentes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Document 1.** Dans une diode électroluminescente (DEL), un électron qui traverse la jonction perd une énergie $E_{\\mathrm{g}}$ (énergie de « gap » du semi-conducteur) en émettant un photon de cette énergie. La tension minimale pour allumer la DEL vaut environ $\\dfrac{E_{\\mathrm{g}}}{e}$.\n\n**Document 2.**\n\n| DEL | bleue | rouge | infrarouge (télécommande) |\n| --- | --- | --- | --- |\n| $\\lambda$ (nm) | $470$ | $630$ | $940$ |\n\nDonnées : $h = 6{,}63 \\times 10^{-34}\\ \\mathrm{J\\cdot s}$ ; $c = 3{,}00 \\times 10^{8}\\ \\mathrm{m\\cdot s^{-1}}$ ; $e = 1{,}60 \\times 10^{-19}\\ \\mathrm{C}$.\n\n1. S’agit-il d’absorption ou d’émission de photons ?\n2. Calculer l’énergie de gap de chaque DEL, en eV. En déduire la tension minimale d’allumage de chacune.\n3. La DEL bleue, alimentée sous $3{,}0\\ \\mathrm{V}$ par un courant de $20\\ \\mathrm{mA}$, émet $2{,}0 \\times 10^{16}$ photons par seconde. Calculer la puissance électrique reçue, la puissance lumineuse émise et le rendement.\n4. Pourquoi une DEL est-elle bien plus efficace qu’une lampe à incandescence, qui émet surtout de l’infrarouge ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 1868,
+   "proprietaire": 457,
+   "position": 1,
+   "image": "cours_images/v1_n456_co457_1_c_photoelec.png",
+   "legende": null,
+   "alt_text": "Une plaque de métal reçoit deux photons : un photon rouge de fréquence inférieure à la fréquence seuil n'arrache aucun électron ; un photon violet de fréquence supérieure au seuil arrache un électron, qui part avec l'énergie cinétique maximale h nu moins ",
+   "title_text": "",
+   "width": 409,
+   "height": 167
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1869,
+   "proprietaire": 457,
+   "position": 2,
+   "image": "cours_images/v1_n456_co457_2_c_ec_nu.png",
+   "legende": null,
+   "alt_text": "Énergie cinétique maximale des électrons en fonction de la fréquence : pour le césium et pour le zinc, deux droites parallèles de pente h qui partent chacune de la fréquence seuil du métal, plus grande pour le zinc",
+   "title_text": "",
+   "width": 449,
+   "height": 286
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 652,
+   "proprietaire": 395,
+   "position": 1,
+   "image": "synthesis_images/v1_n456_fi395_1_c_photoelec.png",
+   "legende": null,
+   "alt_text": "Effet photoélectrique : pas d'électron si nu est inférieur au seuil, électron émis avec E c max égale h nu moins W ext sinon",
+   "title_text": "",
+   "width": 409,
+   "height": 167
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6714,
+   "proprietaire": 6107,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6107_1_ex7_cor.png",
+   "legende": null,
+   "alt_text": "Bilan du panneau : 1650 W de lumière reçue se partagent en 342 W d'électricité, soit un rendement d'environ 21 pour cent, et 1308 W de pertes par chaleur et réflexion",
+   "title_text": "",
+   "width": 348,
+   "height": 169
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6712,
+   "proprietaire": 6104,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6104_1_ex4_hertz.png",
+   "legende": null,
+   "alt_text": "Électroscope dont les feuilles sont écartées, surmonté d'une plaque de zinc chargée négativement ; une lampe éclaire la plaque",
+   "title_text": "",
+   "width": 372,
+   "height": 251
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6713,
+   "proprietaire": 6106,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6106_1_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Énergie cinétique maximale en électronvolts en fonction de la fréquence : les cinq points sont alignés sur une droite de pente 0,413 eV par 10 puissance 14 hertz, qui coupe l'axe des fréquences vers 5,5 fois 10 puissance 14 hertz",
+   "title_text": "",
+   "width": 449,
+   "height": 288
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6716,
+   "proprietaire": 6109,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6109_1_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Trois expériences : A, peu de photons à 600 nm, quelques électrons ; B, beaucoup de photons à 600 nm, plus d'électrons de même vitesse ; C, beaucoup de photons à 700 nm, aucun électron",
+   "title_text": "",
+   "width": 416,
+   "height": 192
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6715,
+   "proprietaire": 6108,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6108_1_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Axe des longueurs d'onde : les radiations de 400, 500 et 600 nm, en dessous du seuil de 654 nm, provoquent l'effet photoélectrique ; celle de 700 nm, au-dessus, ne le provoque pas",
+   "title_text": "",
+   "width": 319,
+   "height": 103
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6718,
+   "proprietaire": 6112,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6112_1_ex12_niveaux.png",
+   "legende": null,
+   "alt_text": "Diagramme des niveaux d'énergie de l'atome d'hydrogène, n égal 1 à 4 et n infini à 0 eV ; une flèche rouge descend du niveau 3 au niveau 2 (raie H alpha) et une flèche violette du niveau 2 au niveau 1 (ultraviolet)",
+   "title_text": "",
+   "width": 275,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 6717,
+   "proprietaire": 6111,
+   "position": 1,
+   "image": "exercice_images/v1_n456_ex6111_1_ex11_cor.png",
+   "legende": null,
+   "alt_text": "Diagramme en barres des énergies de gap : DEL bleue 2,64 eV, rouge 1,97 eV, infrarouge 1,32 eV",
+   "title_text": "",
+   "width": 270,
+   "height": 210
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 1902
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1903
+  }
+ ],
+ "exercices_crees": []
+}

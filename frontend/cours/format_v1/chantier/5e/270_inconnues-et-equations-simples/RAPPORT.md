@@ -91,3 +91,9 @@ Relecture visuelle : cours mobile entier, fiche et quatre nouveaux exercices (3,
 Outil : copie locale du contrôle courant, audits conservés, attente de fermeture Chrome bornée à deux secondes pour contourner le nettoyage temporaire Windows déjà identifié. Aucun outil commun ni moteur frontend modifié.
 
 Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intactes. Aucun import ni accès en base. Programme de 5e rentrée 2026, BO du 5 mars 2026 vérifié par la coordination ; prolongements identifiés.
+
+## Reprise des schémas — 17/11 12 h 23
+6 schémas : au cours, test des deux membres (x = 4 solution, x = 2 non) ; corrigés 2897 Q4 (test des membres), 2908 Q1, Q3, Q4 (barres : Ana, Chloé, Dylan), 2902 Q4 (barres du reste à verser)
+
+## Passe finale — 18/11 08 h 11
+231 calculs refaits, aucun faux ; « 7x = 74 » (2897) et « x = 1,8 − 0,5 = 1,3 » (2903) réécrits en mots ; 8 erreurs fréquentes ajoutées (2896, 2897, 2898, 2901, 2903, 2908), 5 blocs scindés par question, 2 rangés ; verif mis à jour ; schémas vérifiés, aucun à refaire

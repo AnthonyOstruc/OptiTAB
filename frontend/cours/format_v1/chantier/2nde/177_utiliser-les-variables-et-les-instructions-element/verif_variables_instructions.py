@@ -32,6 +32,7 @@ ATTENDU = {
 }
 
 problemes = []
+NOTES_DS = "notes = [12, 7, 15, 9, 18, 11, 6, 14]\n"   # liste du DS (reprise du 26/11)
 
 
 def blocs(fichier):
@@ -84,6 +85,8 @@ for f in FICHIERS:
         if lang != "python":
             continue
         n_blocs += 1
+        if "notes" in code and "notes =" not in code:
+            code = NOTES_DS + code
         sortie, err = executer(code)
         attendu = next((v for c, v in ATTENDU.items()
                         if (code.endswith(c) if v == "TIMEOUT" else c in code)), None)
@@ -111,28 +114,25 @@ EXO = (ICI / "exercices.txt").read_text(encoding="utf-8")
 
 
 def enonce(eid, k, remplace=None):
-    """k-ième bloc python de l'énoncé de l'exercice eid (désindenté)."""
+    """k-ième bloc python de l'énoncé de l'exercice eid (désindenté) ; la liste du DS est ajoutée si besoin."""
     b = re.search(r"^Id: %s\n(.*?)(?=^Étapes:)" % re.escape(str(eid)), EXO, re.S | re.M).group(1)
     code = textwrap.dedent(re.findall(r"```python\n(.*?)```", b, re.S)[k])
     if remplace:
         for a, c in remplace:
             assert a in code, (eid, k, a)
             code = code.replace(a, c)
+    if "notes" in code and "notes =" not in code:
+        code = NOTES_DS + code
     return code
 
 
 ATTENDUS = [
     # (Id, n° du bloc dans l'énoncé, remplacements, instructions ajoutées, sortie attendue)
-    (1974, 0, None, "", "4"),
-    (1974, 1, None, "", "7 est premier"),
-    (1974, 2, [("if ...:", "if c == 2:")], "", "2\n3\n5\n7\n11\n13\n17\n19"),
     (1969, 0, None, "print(x)", "20"),
     (1969, 1, None, "print(a, b)", "6 8"),
     (1969, 2, None, "print(a, b)", "9 9"),
     (1969, 3, None, "print(s)", "14"),
     (1970, 0, None, "", "52"),
-    (1968, 0, None, "print(a, b, c, d, type(a).__name__, type(b).__name__, type(c).__name__, type(d).__name__)",
-     "7 2.0 False maths int float bool str"),
     (1972, 0, None, "", "0\n1\n2\n3\n4"),
     (1972, 1, None, "", "10"),
     (1972, 3, None, "", "12"),
@@ -145,10 +145,12 @@ ATTENDUS = [
     (3756, 1, None, "", "5"),            # « Il affiche 5 »
     (3756, 2, None, "", "45"),           # « Il affiche 45 »
     (3756, 3, None, "", "0"),            # « Il affiche 0 »
-    ("nouveau-3", 0, None, "", "32.5 True"),
-    ("nouveau-4", 0, None, "", "5"),
-    ("nouveau-5", 0, None, "", "8"),
-    ("nouveau-5", 0, [("u = 6", "u = 7")], "", "16"),
+    (5566, 0, None, "", "8"),
+    (5566, 0, [("u = 6", "u = 7")], "", "16"),
+    # reprise du 26/11 : programmes du QCM et du DS (liste notes ajoutée en tête)
+    ("7207", 0, None, "print(n)", "64"),
+    ("7208", 1, None, "", "11.5"),
+    ("7208", 3, None, "", "2"),
 ]
 for eid, k, remp, ajout, attendu in ATTENDUS:
     code = enonce(eid, k, remp) + (ajout + "\n" if ajout else "")
@@ -158,11 +160,11 @@ for eid, k, remp, ajout, attendu in ATTENDUS:
     else:
         print(f"--- énoncé {eid} bloc {k} : {attendu!r} vérifié par exécution")
 # les réponses ci-dessus sont bien celles écrites dans les corrigés
-for eid, morceau in ((1974, "Le programme affiche `4`"), (1974, "Il affiche `7 est premier`"), (1969, "$x = 20$"),
+for eid, morceau in ((1969, "$x = 20$"),
                      (1969, "$a = 6$ et $b = 8$"), (1969, "$s = 14$"), (1970, "2. `52`."), (1972, "affichage `12`"),
                      (1973, "1. `27`."), (1973, "affichage `6`"), (1971, "1. `Bien`."), (1971, "`note = 16` : `Très bien`"),
-                     (1971, "`note = 8` : `Insuffisant`"), (1971, "4. `7`"), ("nouveau-3", "3. `32.5 True`."),
-                     ("nouveau-4", "3. `5`"), ("nouveau-5", "affichage `8`"), ("nouveau-5", "3. `16`.")):
+                     (1971, "`note = 8` : `Insuffisant`"), (1971, "4. `7`"),
+                     (5566, "affichage `8`"), (5566, "3. `16`.")):
     b = re.search(r"^Id: %s\n(.*?)(?=^===|\Z)" % re.escape(str(eid)), EXO, re.S | re.M).group(1)
     if morceau not in b.split("Solution:")[1]:
         problemes.append(f"{eid} : réponse « {morceau} » absente de la solution")

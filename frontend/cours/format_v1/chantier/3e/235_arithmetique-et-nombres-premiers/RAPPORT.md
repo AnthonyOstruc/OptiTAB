@@ -34,3 +34,12 @@
 
 - PGCD / PPCM ne sont pas exigibles en 3e : ils sont écrits en toutes lettres (« plus grand diviseur commun », « plus petit multiple commun ») comme outils de résolution, sans notation exigée.
 - Deux exercices passent du type « Problème » au type « Type brevet » (2158, 2159), conformément à la progression de la consigne de lot.
+
+## Reprise des schémas — 17/11 14 h 21
+2 schémas au cours (partie V) : un carnet de 4 bleues + 3 blanches fabriqué 42 fois (plus grand diviseur commun), frise des deux voyants qui se retrouvent à 462 s (plus petit multiple commun)
+
+## Passe finale — 18/11 09 h 39
+méthode + étape ajoutées (2145 Q2, 2146 Q2, 2196 Q1, 2156 Q4) ; justification 2145 Q5 précisée ; schéma engrenages : flèche qui touchait les dents remplacée par une légende ; calculs tous justes
+
+## Transition texte → images — 29/11 17 h 57
+Dosage 3e atteint : 0,31 image par question (18 schémas ajoutés aux corrigés), 65 % des énoncés illustrés (9 ajoutés), 8 figures au cours (division euclidienne sur une droite, critères de divisibilité, fraction irréductible par facteurs), 2 images à la fiche. Méthode, étapes et erreur fréquente à chaque question ; 7 « À retenir » ; corrigés allégés à 518 caractères par question ; 3 erreurs fréquentes hors sujet remplacées (2141 Q4, 2158 Q5, 2195 Q5). Retirés car en double : 2144 (= 2147), 2191 (= 2195), 2154 (= 2196), 2156 (= 2159). 17 exercices. Programme vérifié : multiples, diviseurs, division euclidienne, critères, nombres premiers, décomposition, fractions irréductibles, partages et rencontres, tableur. Contrôles : 103 + 93.

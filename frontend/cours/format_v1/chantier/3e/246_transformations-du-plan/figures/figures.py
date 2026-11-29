@@ -195,7 +195,8 @@ def ex_centrale(corrige):
     F = Fig(.62)
     F.grille(0, 0, 12, 8)
     O = (6, 4)
-    A, B, C = (2, 5), (5, 5), (2, 7)
+    # B à droite de C (et non de A) : les tracés [AA'], [BB'], [CC'] et les côtés restent bien séparés
+    A, B, C = (2, 5), (4, 7), (2, 7)
     img = [(12 - x, 8 - y) for x, y in (A, B, C)]
     if corrige:
         for p, q in zip((A, B, C), img):
@@ -722,3 +723,32 @@ def fiche_isometries():
 
 
 FIGURES["fiche_isometries"] = fiche_isometries()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def homothetie_rapports():
+    """OA = 4 cm : position de A' sur la droite (OA) pour k = 4 ; 0,5 ; -2 ; -0,25 ; -1 (échelle 0,32)."""
+    u = .32
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\draw[otMuted,line width=.6pt] (%.2f,0) -- (%.2f,0);" % (-9 * u, 17 * u)]
+    s.append(r"\fill[otNavy] (0,0) circle (2.4pt);")
+    s.append(r"\node[anchor=north,text=otNavy] at (0,-.12) {$O$};")
+    s.append(r"\fill[otNavy] (%.2f,0) circle (2.4pt);" % (4 * u))
+    s.append(r"\node[anchor=north,text=otNavy] at (%.2f,-.12) {$A$};" % (4 * u))
+    pts = [(16, "4", 1, "otGreenDark"), (2, "0{,}5", 2, "otGreenDark"), (-8, "-2", 1, "otOrange!85!black"),
+           (-1, "-0{,}25", 2, "otOrange!85!black"), (-4, "-1", 1, "otOrange!85!black")]
+    for v, k, niv, c in pts:
+        x = v * u
+        h = .55 if niv == 1 else 1.15
+        s.append(r"\fill[%s] (%.2f,0) circle (2.2pt);" % (c, x))
+        s.append(r"\draw[%s,line width=.4pt] (%.2f,.08) -- (%.2f,%.2f);" % (c, x, x, h - .05))
+        anc = {"-0{,}25": "south east", "0{,}5": "south west"}.get(k, "south")
+        s.append(r"\node[anchor=%s,text=%s,font=\small] at (%.2f,%.2f) {$k = %s$};" % (anc, c, x, h, k))
+    s.append(r"\node[anchor=north,text=otOrange!85!black,align=center] at (%.2f,-.6) {$k < 0$ : de l'autre côté de $O$};" % (-4.5 * u))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%.2f,-.6) {$k > 0$ : du même côté que $A$};" % (10 * u))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%.2f,-1.15) {$OA' = |k| \times 4$ cm ; $k = -1$ : symétrie centrale de centre $O$};" % (4 * u))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["ex2407_q5_corrige"] = homothetie_rapports()

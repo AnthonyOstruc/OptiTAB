@@ -20,6 +20,7 @@ from django.db.models.functions import Cast, TruncDate, Rank
 from users.models import CustomUser, ParentChild, UserNotification
 # StreakService supprimé
 from ..serializers.user_profile import UserNotificationSerializer
+from users.acces_suivi import peut_suivre
 from suivis.models import SuiviExercice
 from django.utils import timezone
 from datetime import timedelta
@@ -366,6 +367,27 @@ class LeaderboardView(APIView):
             )
 
 
+def acces_local_actif(user) -> bool:
+    """L'élève a-t-il un accès payant ou offert pour sa classe ?
+
+    Lecture de la base uniquement (aucun appel à Stripe) : accès offert,
+    abonnement actif ou pass en cours.
+    """
+    try:
+        from subscriptions.models import AccessPass, UserSubscription
+        from subscriptions.permissions import user_has_manual_access_for_level
+
+        if user_has_manual_access_for_level(user):
+            return True
+        if any(s.is_active for s in UserSubscription.objects.filter(user=user)):
+            return True
+        return AccessPass.objects.filter(user=user, ends_at__gt=timezone.now(), is_revoked=False).exists()
+    except Exception:
+        logger.exception("Lecture de l'accès impossible pour l'utilisateur %s", getattr(user, 'id', '?'))
+        # Dans le doute, ne pas proposer un paiement en double.
+        return True
+
+
 class MyChildrenView(APIView):
     """Liste les enfants rattachés à un compte parent."""
     permission_classes = [IsAuthenticated]
@@ -441,6 +463,10 @@ class MyChildrenView(APIView):
                     'level': (u.xp or 0) // 10,
                     'pays_flag': getattr(u.pays, 'drapeau_emoji', None),
                     'niveau': getattr(u.niveau_pays, 'nom', None),
+                    # Pour « Offrir l'abonnement » : le parent paie, l'élève reçoit l'accès.
+                    'email': u.email,
+                    'niveau_id': u.niveau_pays_id,
+                    'has_access': acces_local_actif(u),
                     'metrics': {
                         'done_total': done_total,
                         'acquired_count': acquired_count,
@@ -491,20 +517,9 @@ class ChildOverviewView(APIView):
 
     def get(self, request, child_id: int):
         try:
-            # Vérifier le lien parent-enfant
-            if getattr(request.user, 'role', 'student') != 'parent':
-                return ResponseService.error(
-                    message="Accès réservé aux parents",
-                    status_code=status.HTTP_403_FORBIDDEN
-                )
-
+            # Parent lié à l'élève, ou professeur
             try:
-                link_exists = ParentChild.objects.filter(
-                    parent=request.user,
-                    child_id=child_id,
-                    status=ParentChild.STATUS_ACCEPTED,
-                ).exists()
-                if not link_exists:
+                if not peut_suivre(request.user, child_id):
                     return ResponseService.error(
                         message="Enfant non lié à ce compte parent",
                         status_code=status.HTTP_404_NOT_FOUND
@@ -627,6 +642,8 @@ class ChildOverviewView(APIView):
                     'level': (child.xp or 0) // 10,
                     'pays_flag': getattr(child.pays, 'drapeau_emoji', None),
                     'niveau': getattr(child.niveau_pays, 'nom', None),
+                    'niveau_id': child.niveau_pays_id,
+                    'has_access': acces_local_actif(child),
                 },
                 'metrics': {
                     'done_total': done_total,

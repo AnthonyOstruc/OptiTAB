@@ -190,6 +190,8 @@ print(d)
 
 La liste `d` des différences $u_{n+1} - u_n$ se parcourt par les indices : avec `range(len(u) - 1)`, l'indice `i + 1` reste dans la liste. Tous ses éléments sont positifs : la suite semble croissante.
 
+[IMAGE_7]
+
 ## V. Listes et suites : termes et seuil
 
 ::: methode Seuil avec une liste
@@ -376,6 +378,54 @@ Le module `itertools` de Python fournit des fonctions qui génèrent directement
 6. Confondre `or` et `and` dans un filtre : `or` donne la réunion, `and` l'intersection.
 :::
 
+## IX. Méthodes du bac
+
+::: methode Lire un programme qui utilise une liste
+Au bac, on demande souvent ce que contient une liste après l’exécution d’un programme. On fait un **tableau d’exécution** : une ligne par tour de boucle, avec la valeur du compteur et le contenu de la liste à la fin du tour. On s’arrête quand la condition de la boucle devient fausse.
+:::
+
+::: exemple
+```python
+u = [2]
+while u[-1] < 20:
+    u.append(2 * u[-1] + 1)
+print(u, len(u) - 1)
+```
+
+Les termes ajoutés sont successivement $5$, $11$ et $23$ : au tour où l’on ajoute $23$, la condition `u[-1] < 20` devient fausse. Le programme affiche `[2, 5, 11, 23]` et `3` : c’est le rang du premier terme supérieur ou égal à $20$.
+:::
+
+::: methode Compléter une liste en compréhension
+Une liste en compréhension se lit « l’expression, **pour** chaque élément, **si** la condition est vraie ». Pour la compléter, on se demande successivement :
+1. quelle valeur on veut stocker (l’expression) ;
+2. sur quels éléments on la calcule (le `for` et son `range`, bornes comprises ou non) ;
+3. quels éléments on garde (le `if`).
+:::
+
+::: exemple
+La liste des carrés des entiers pairs de $0$ à $10$ s’écrit :
+
+```python
+C = [k ** 2 for k in range(11)
+     if k % 2 == 0]
+```
+
+Elle vaut `[0, 4, 16, 36, 64, 100]`.
+:::
+
+::: methode Simuler avec une liste
+1. Mémoriser les résultats des simulations dans une liste, avec `append`.
+2. Compter les résultats d’un type donné avec `count`, ou avec une liste en compréhension et `len`.
+3. Diviser par le nombre de simulations pour obtenir une **fréquence**, que l’on compare à la probabilité théorique.
+:::
+
+::: exemple Vrai ou faux
+1. « Après `L = [4, 7, 1]`, l’instruction `L[3]` affiche `1`. » **Faux** : le dernier élément a l’indice $2$ ; `L[3]` provoque une erreur `IndexError`.
+2. « La liste des `x` de `range(1, 10)` tels que `x % 3 == 0` vaut `[3, 6, 9]`. » **Vrai** : ce sont les multiples de $3$ entre $1$ et $9$.
+3. « Après `L.append(5)`, la longueur de `L` augmente de $1$. » **Vrai** : `append` ajoute un élément à la fin de la liste.
+4. « `L.remove(2)` retire l’élément d’indice $2$. » **Faux** : `remove(2)` retire la première occurrence de la **valeur** $2$ ; pour l’indice, on utilise `pop(2)`.
+:::
+
 ::: retenir
 - Indices de $0$ à `len(L) - 1` ; `L[-1]` est le dernier élément ; pour une suite, l'indice est le rang.
 - Générer : en extension, par ajouts successifs (`append`), en compréhension (avec `if`, `and`, `or`, `not`).
@@ -384,5 +434,5 @@ Le module `itertools` de Python fournit des fonctions qui génèrent directement
 - Simulation : liste des résultats, effectifs avec `count`, fréquences en compréhension.
 - Dénombrement : une liste de listes en compréhension, avec deux `for` et un filtre éventuel, donne les couples ($n^2$), les couples distincts ($n(n-1)$), les parties à $2$ éléments ($\binom{n}{2}$).
 
-Fiche de synthèse dans l'onglet Fiches !
+Fiche de synthèse dans l’onglet Fiches !
 :::

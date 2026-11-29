@@ -34,6 +34,10 @@ $$\lim_{n \to +\infty} u_n = 0$$
 La suite $(u_n)$ converge vers $0$.
 :::
 
+::: attention Erreur fréquente
+Écrire $\frac{1}{n} = 0$ pour $n$ grand : aucun terme n’est nul. L’écriture $\lim\limits_{n \to +\infty} \frac{1}{n} = 0$ signifie que les termes s’approchent de $0$ autant qu’on veut.
+:::
+
 ## Question 2 : Limite de $v_n = \dfrac{1}{n^2}$
 
 ::: methode
@@ -47,6 +51,10 @@ $v_n = \dfrac{1}{n^k}$ avec $k = 2$ : c’est encore une limite de référence.
 ::: resultat
 $$\lim_{n \to +\infty} v_n = 0$$
 La suite $(v_n)$ converge vers $0$.
+:::
+
+::: attention Erreur fréquente
+Croire que $\frac{1}{n^2}$ tend vers $0$ moins vite que $\frac{1}{n}$ : c’est l’inverse, car $\frac{1}{n^2} \le \frac{1}{n}$ pour $n \ge 1$. Les deux limites valent $0$.
 :::
 
 ## Question 3 : Limite de $w_n = n^3$
@@ -64,6 +72,10 @@ $$\lim_{n \to +\infty} w_n = +\infty$$
 La suite $(w_n)$ est divergente (elle tend vers $+\infty$).
 :::
 
+::: attention Erreur fréquente
+Répondre « la limite est un très grand nombre » : $+\infty$ n’est pas un nombre. On écrit $\lim\limits_{n \to +\infty} n^3 = +\infty$, et la suite n’est pas convergente.
+:::
+
 ## Question 4 : Limite de $t_n = \sqrt{n}$
 
 ::: methode
@@ -77,6 +89,10 @@ $\sqrt{n}$ fait partie des limites de référence : pour tout réel $A \gt 0$, d
 ::: resultat
 $$\lim_{n \to +\infty} t_n = +\infty$$
 La suite $(t_n)$ est divergente (elle tend vers $+\infty$).
+:::
+
+::: attention Erreur fréquente
+Penser que $\sqrt{n}$ est bornée parce qu’elle croît lentement : pour tout réel $A \gt 0$, on a $\sqrt{n} \gt A$ dès que $n \gt A^2$ (par exemple $\sqrt{n} \gt 100$ dès que $n \gt 10\,000$).
 :::
 
 ## Question 5 : Limite de $s_n = 5 + \dfrac{2}{n}$
@@ -109,8 +125,8 @@ La suite $(s_n)$ converge vers $5$.
 Les points $(n\,;s_n)$ se rapprochent de la droite d’équation $y = 5$ en restant au-dessus, car $\dfrac{2}{n} \gt 0$.
 :::
 
-::: attention
-Une suite qui tend vers $+\infty$ (questions 3 et 4) ne converge pas : elle est **divergente**.
+::: attention Erreur fréquente
+Dire qu’une suite qui tend vers $+\infty$ (questions 3 et 4) « converge vers $+\infty$ » : elle ne converge pas, elle est **divergente**.
 :::
 
 Solution:
@@ -156,6 +172,10 @@ Une suite qui tend vers $+\infty$ plus une suite qui a une limite finie tend ver
 $$\lim_{n \to +\infty} (n + 7) = +\infty$$
 :::
 
+::: attention Erreur fréquente
+Chercher une forme indéterminée dans $+\infty + 7$ : une somme d’une suite qui tend vers $+\infty$ et d’une constante n’est pas indéterminée, elle tend vers $+\infty$.
+:::
+
 ## Question 2 : Limite de $3n \times \dfrac{1}{n}$
 
 ::: methode
@@ -181,6 +201,10 @@ La suite est constante, égale à $3$.
 
 ::: resultat
 $$\lim_{n \to +\infty} \left(3n \times \frac{1}{n}\right) = 3$$
+:::
+
+::: attention Erreur fréquente
+Conclure avec la règle du produit : « $+\infty$ fois $0$ » est une forme indéterminée ; il faut d’abord simplifier l’expression.
 :::
 
 ::: retenir
@@ -212,6 +236,10 @@ $\lim\limits_{n \to +\infty} \dfrac{1}{n} = 0$, donc $\lim\limits_{n \to +\infty
 $$\lim_{n \to +\infty} \frac{n + 1}{n} = 1$$
 :::
 
+::: attention Erreur fréquente
+Conclure « $\frac{\infty}{\infty} = 1$ » sans transformer l’expression : $\frac{\infty}{\infty}$ est une forme indéterminée ; par exemple $\frac{2n}{n}$ tend vers $2$ et $\frac{n^2}{n}$ tend vers $+\infty$.
+:::
+
 ## Question 4 : Limite de $2 - \dfrac{5}{n^2}$
 
 ::: methode
@@ -235,6 +263,10 @@ $$
 $$\lim_{n \to +\infty} \left(2 - \frac{5}{n^2}\right) = 2$$
 :::
 
+::: attention Erreur fréquente
+Croire que $\frac{5}{n^2}$ tend vers $5$ : $\frac{5}{n^2} = 5 \times \frac{1}{n^2}$ tend vers $5 \times 0 = 0$, donc la différence tend vers $2$.
+:::
+
 [IMAGE_1]
 
 ::: retenir
@@ -247,276 +279,6 @@ Solution:
 2. $\lim\limits_{n \to +\infty} \left(3n \times \dfrac{1}{n}\right) = 3$
 3. $\lim\limits_{n \to +\infty} \dfrac{n + 1}{n} = 1$
 4. $\lim\limits_{n \to +\infty} \left(2 - \dfrac{5}{n^2}\right) = 2$
-
-===
-
-=== DS - Limites, gendarmes et suite récurrente
-Id: 1171
-Difficulté: hard
-
-Énoncé:
-<!-- optitab:1 -->
-## Partie A : Limites usuelles et opérations
-
-**A1.** Déterminer $\lim\limits_{n \to +\infty} \dfrac{2n^2 + 3n - 1}{n^2 + 5}$.
-
-**A2.** Déterminer $\lim\limits_{n \to +\infty} \left(n^3 - 2n^2\right)$.
-
-**A3.** Soit $(u_n)$ la suite géométrique définie par $u_n = 3 \times \left(\dfrac{2}{3}\right)^n$. Déterminer $\lim\limits_{n \to +\infty} u_n$.
-
-## Partie B : Théorème des gendarmes
-
-**B1.** Déterminer $\lim\limits_{n \to +\infty} \dfrac{2n + \sin n}{n + 1}$.
-
-**B2.** Déterminer $\lim\limits_{n \to +\infty} \dfrac{n^2 - 1}{n^2 + \cos n}$.
-
-## Partie C : Suite récurrente et convergence
-
-On considère la suite $(v_n)$ définie par $v_0 = 0$ et, pour tout entier naturel $n$, $v_{n+1} = \dfrac{v_n + 3}{4}$.
-
-**C1.** Montrer par récurrence que, pour tout entier naturel $n$, $0 \le v_n \le 1$.
-
-**C2.** Montrer que la suite $(v_n)$ est croissante.
-
-**C3.** En déduire que la suite $(v_n)$ converge, puis déterminer sa limite.
-
-Étapes:
-<!-- optitab:1 -->
-## Partie A : Limites usuelles et opérations
-
-## Question A1 : Limite de $\dfrac{2n^2 + 3n - 1}{n^2 + 5}$
-
-::: methode
-Forme $\frac{\infty}{\infty}$ : factoriser par le terme de plus haut degré.
-:::
-
-::: etape Factoriser par $n^2$
-Pour $n \ge 1$ :
-
-$$
-\begin{aligned}
-\frac{2n^2 + 3n - 1}{n^2 + 5} &= \frac{n^2\left(2 + \frac{3}{n} - \frac{1}{n^2}\right)}{n^2\left(1 + \frac{5}{n^2}\right)} \\
-&= \frac{2 + \frac{3}{n} - \frac{1}{n^2}}{1 + \frac{5}{n^2}}
-\end{aligned}
-$$
-:::
-
-::: etape Passer à la limite
-$\dfrac{3}{n}$, $\dfrac{1}{n^2}$ et $\dfrac{5}{n^2}$ tendent vers $0$ : le numérateur tend vers $2$ et le dénominateur vers $1$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} \frac{2n^2 + 3n - 1}{n^2 + 5} = 2$$
-:::
-
-## Question A2 : Limite de $n^3 - 2n^2$
-
-::: methode
-Forme $\infty - \infty$ : factoriser par le terme prépondérant.
-:::
-
-::: etape Factoriser par $n^3$
-Pour $n \ge 1$ : $n^3 - 2n^2 = n^3\left(1 - \dfrac{2}{n}\right)$.
-:::
-
-::: etape Limite du produit
-$\lim\limits_{n \to +\infty} n^3 = +\infty$ et $\lim\limits_{n \to +\infty} \left(1 - \dfrac{2}{n}\right) = 1 \gt 0$, donc le produit tend vers $+\infty$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} \left(n^3 - 2n^2\right) = +\infty$$
-:::
-
-## Question A3 : Limite de $u_n = 3 \times \left(\dfrac{2}{3}\right)^n$
-
-::: methode
-Limite de $q^n$ selon la valeur de $q$.
-:::
-
-::: etape Limite de $q^n$
-$q = \dfrac{2}{3}$ et $-1 \lt \dfrac{2}{3} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{2}{3}\right)^n = 0$.
-:::
-
-::: etape Produit par un réel
-$\lim\limits_{n \to +\infty} u_n = 3 \times 0 = 0$.
-:::
-
-::: resultat
-$$\lim_{n \to +\infty} u_n = 0$$
-:::
-
-## Partie B : Théorème des gendarmes
-
-## Question B1 : Limite de $\dfrac{2n + \sin n}{n + 1}$
-
-::: methode
-Encadrer $\sin n$, puis appliquer le théorème des gendarmes.
-:::
-
-::: etape Encadrer la suite
-Pour tout $n$, $-1 \le \sin n \le 1$, donc $2n - 1 \le 2n + \sin n \le 2n + 1$. On divise par $n + 1 \gt 0$ :
-
-$$\frac{2n - 1}{n + 1} \le \frac{2n + \sin n}{n + 1} \le \frac{2n + 1}{n + 1}$$
-:::
-
-::: etape Limites des suites qui encadrent
-Pour $n \ge 1$ :
-
-$$
-\begin{aligned}
-\frac{2n - 1}{n + 1} &= \frac{2 - \frac{1}{n}}{1 + \frac{1}{n}} \\
-\frac{2n + 1}{n + 1} &= \frac{2 + \frac{1}{n}}{1 + \frac{1}{n}}
-\end{aligned}
-$$
-
-Ces deux suites tendent vers $\dfrac{2}{1} = 2$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{2n + \sin n}{n + 1} = 2$$
-:::
-
-[IMAGE_2]
-
-## Question B2 : Limite de $\dfrac{n^2 - 1}{n^2 + \cos n}$
-
-::: methode
-Encadrer le dénominateur, puis passer aux inverses.
-:::
-
-::: etape Encadrer le dénominateur
-Pour tout $n$, $-1 \le \cos n \le 1$, donc $n^2 - 1 \le n^2 + \cos n \le n^2 + 1$.
-:::
-
-::: etape Passer aux inverses
-Pour $n \ge 2$, $n^2 - 1 \gt 0$ : les trois membres sont strictement positifs. La fonction inverse est décroissante sur $]0\,;+\infty[$, donc :
-
-$$\frac{1}{n^2 + 1} \le \frac{1}{n^2 + \cos n} \le \frac{1}{n^2 - 1}$$
-
-On multiplie par $n^2 - 1 \gt 0$ :
-
-$$\frac{n^2 - 1}{n^2 + 1} \le \frac{n^2 - 1}{n^2 + \cos n} \le 1$$
-:::
-
-::: etape Limite de la suite minorante
-$$\frac{n^2 - 1}{n^2 + 1} = \frac{1 - \frac{1}{n^2}}{1 + \frac{1}{n^2}}$$
-
-Elle tend vers $1$, comme la suite constante $1$.
-:::
-
-::: resultat
-D’après le théorème des gendarmes :
-$$\lim_{n \to +\infty} \frac{n^2 - 1}{n^2 + \cos n} = 1$$
-:::
-
-::: attention
-En passant aux inverses de nombres strictement positifs, l’ordre des inégalités **change**.
-:::
-
-## Partie C : Suite récurrente et convergence
-
-## Question C1 : Montrer que $0 \le v_n \le 1$
-
-::: methode
-Raisonnement par récurrence, avec $P(n)$ : « $0 \le v_n \le 1$ ».
-:::
-
-::: etape Initialisation
-$v_0 = 0$ et $0 \le 0 \le 1$ : $P(0)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $0 \le v_k \le 1$ pour un entier $k \ge 0$. On ajoute $3$, puis on divise par $4 \gt 0$ :
-
-$$
-\begin{aligned}
-3 \le v_k + 3 &\le 4 \\
-\frac{3}{4} \le \frac{v_k + 3}{4} &\le 1
-\end{aligned}
-$$
-
-Donc $\dfrac{3}{4} \le v_{k+1} \le 1$, et a fortiori $0 \le v_{k+1} \le 1$ : $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Par récurrence, pour tout entier naturel $n$ : $0 \le v_n \le 1$.
-:::
-
-## Question C2 : Sens de variation de $(v_n)$
-
-::: methode
-Étudier le signe de $v_{n+1} - v_n$.
-:::
-
-::: etape Calculer la différence
-$$
-\begin{aligned}
-v_{n+1} - v_n &= \frac{v_n + 3}{4} - v_n \\
-&= \frac{v_n + 3 - 4v_n}{4} \\
-&= \frac{3(1 - v_n)}{4}
-\end{aligned}
-$$
-:::
-
-::: etape Signe
-D’après C1, $v_n \le 1$, donc $1 - v_n \ge 0$ et $v_{n+1} - v_n \ge 0$.
-:::
-
-::: resultat
-Pour tout $n$, $v_{n+1} \ge v_n$ : la suite $(v_n)$ est croissante.
-:::
-
-## Question C3 : Convergence et limite
-
-::: methode
-Théorème de convergence monotone, puis passage à la limite dans la relation de récurrence.
-:::
-
-::: etape Convergence
-$(v_n)$ est croissante (C2) et majorée par $1$ (C1) : d’après le théorème de convergence monotone, elle converge vers un réel $\ell$.
-:::
-
-::: etape Équation vérifiée par $\ell$
-$\lim\limits_{n \to +\infty} v_{n+1} = \ell$ et, par opérations, $\lim\limits_{n \to +\infty} \dfrac{v_n + 3}{4} = \dfrac{\ell + 3}{4}$. Par unicité de la limite :
-
-$$
-\begin{aligned}
-\ell = \frac{\ell + 3}{4} &\iff 4\ell = \ell + 3 \\
-&\iff 3\ell = 3 \\
-&\iff \ell = 1
-\end{aligned}
-$$
-:::
-
-::: resultat
-La suite $(v_n)$ converge et $\lim\limits_{n \to +\infty} v_n = 1$.
-:::
-
-[IMAGE_1]
-
-::: retenir
-L’escalier (en vert) monte vers le point d’intersection de la droite $y = \frac{x + 3}{4}$ et de la droite $y = x$ : son abscisse est la limite $\ell = 1$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-**Partie A**
-
-- **A1.** $2$
-- **A2.** $+\infty$
-- **A3.** $0$, car $-1 \lt \frac{2}{3} \lt 1$
-
-**Partie B**
-
-- **B1.** $2$ (gendarmes avec $\frac{2n - 1}{n + 1}$ et $\frac{2n + 1}{n + 1}$)
-- **B2.** $1$ (gendarmes avec $\frac{n^2 - 1}{n^2 + 1}$ et $1$)
-
-**Partie C**
-
-- **C1.** Par récurrence, $0 \le v_n \le 1$ pour tout $n$.
-- **C2.** $v_{n+1} - v_n = \frac{3(1 - v_n)}{4} \ge 0$ : $(v_n)$ est croissante.
-- **C3.** Croissante et majorée, donc convergente ; sa limite vérifie $\ell = \frac{\ell + 3}{4}$, d’où $\ell = 1$.
 
 ===
 
@@ -564,6 +326,10 @@ $\lim\limits_{n \to +\infty} n^2 = +\infty$ et $\lim\limits_{n \to +\infty} \lef
 $$\lim_{n \to +\infty} (n^2 - n) = +\infty$$
 :::
 
+::: attention Erreur fréquente
+Écrire « $n^2 - n$ tend vers $\infty - \infty = 0$ » : c’est une forme indéterminée. On factorise : $n^2 - n = n^2\left(1 - \frac{1}{n}\right)$, qui tend vers $+\infty$.
+:::
+
 ## Question 2 : Limite de $\dfrac{3n^2 + 2n + 1}{5n^2 - 4}$
 
 ::: methode
@@ -587,6 +353,10 @@ $\dfrac{2}{n}$, $\dfrac{1}{n^2}$ et $\dfrac{4}{n^2}$ tendent vers $0$ : le numé
 
 ::: resultat
 $$\lim_{n \to +\infty} \frac{3n^2 + 2n + 1}{5n^2 - 4} = \frac{3}{5}$$
+:::
+
+::: attention Erreur fréquente
+Factoriser le numérateur par $n^2$ mais pas le dénominateur : on ne peut simplifier par $n^2$ que si on l’a mis en facteur en haut **et** en bas.
 :::
 
 ## Question 3 : Limite de $\dfrac{2n^3 - n + 1}{n^2 + 3n}$
@@ -614,6 +384,10 @@ La fraction tend vers $\dfrac{2}{1} = 2$ et $\lim\limits_{n \to +\infty} n = +\i
 $$\lim_{n \to +\infty} \frac{2n^3 - n + 1}{n^2 + 3n} = +\infty$$
 :::
 
+::: attention Erreur fréquente
+Répondre $\frac{2}{1} = 2$ en prenant les coefficients des termes de plus haut degré : cela ne vaut que si les degrés sont égaux. Ici le numérateur est de degré $3$ et le dénominateur de degré $2$ : la limite est $+\infty$.
+:::
+
 ## Question 4 : Limite de $n - \sqrt{n}$
 
 ::: methode
@@ -632,6 +406,10 @@ $\lim\limits_{n \to +\infty} \dfrac{1}{\sqrt{n}} = 0$, donc $1 - \dfrac{1}{\sqrt
 
 ::: resultat
 $$\lim_{n \to +\infty} (n - \sqrt{n}) = +\infty$$
+:::
+
+::: attention Erreur fréquente
+Penser que $\sqrt{n}$ « compense » $n$ : $n - \sqrt{n} = n\left(1 - \frac{1}{\sqrt{n}}\right)$, et le second facteur tend vers $1$, donc la limite est $+\infty$.
 :::
 
 ## Question 5 : Limite de $\dfrac{4n + 3}{2n^3 - n^2 + 1}$
@@ -659,6 +437,10 @@ La fraction tend vers $\dfrac{4}{2} = 2$ et $\lim\limits_{n \to +\infty} \dfrac{
 $$\lim_{n \to +\infty} \frac{4n + 3}{2n^3 - n^2 + 1} = 0$$
 :::
 
+::: attention Erreur fréquente
+Répondre $\frac{4}{2} = 2$ : le dénominateur est de degré $3$, plus grand que celui du numérateur, donc la fraction tend vers $0$.
+:::
+
 ## Question 6 : Limite de $\sqrt{n^2 + n} - n$
 
 ::: methode
@@ -666,10 +448,11 @@ Forme $\infty - \infty$ avec une racine carrée : multiplier et diviser par la q
 :::
 
 ::: etape Quantité conjuguée
+On multiplie et on divise par la quantité conjuguée $\sqrt{n^2 + n} + n \gt 0$, en utilisant $(a - b)(a + b) = a^2 - b^2$ :
+
 $$
 \begin{aligned}
-\sqrt{n^2 + n} - n &= \frac{\left(\sqrt{n^2 + n} - n\right)\left(\sqrt{n^2 + n} + n\right)}{\sqrt{n^2 + n} + n} \\
-&= \frac{(n^2 + n) - n^2}{\sqrt{n^2 + n} + n} \\
+\sqrt{n^2 + n} - n &= \frac{(n^2 + n) - n^2}{\sqrt{n^2 + n} + n} \\
 &= \frac{n}{\sqrt{n^2 + n} + n}
 \end{aligned}
 $$
@@ -696,8 +479,8 @@ $$\lim_{n \to +\infty} \left(\sqrt{n^2 + n} - n\right) = \frac{1}{2}$$
 
 [IMAGE_1]
 
-::: attention
-Factoriser directement par $n$ donne $n\left(\sqrt{1 + \frac{1}{n}} - 1\right)$ : encore une forme indéterminée ($\infty \times 0$). La quantité conjuguée est indispensable ici.
+::: attention Erreur fréquente
+Factoriser directement par $n$ : on obtient $n\left(\sqrt{1 + \frac{1}{n}} - 1\right)$, encore une forme indéterminée ($\infty \times 0$). La quantité conjuguée est indispensable ici.
 :::
 
 ## Question 7 : Limite de $\dfrac{n^4 - 3n^2 + 2}{n^4 + 5n^3 - n}$
@@ -725,6 +508,10 @@ Tous les quotients du type $\dfrac{a}{n^k}$ tendent vers $0$ : le numérateur et
 $$\lim_{n \to +\infty} \frac{n^4 - 3n^2 + 2}{n^4 + 5n^3 - n} = 1$$
 :::
 
+::: attention Erreur fréquente
+Oublier un terme en factorisant : $n^4 + 5n^3 - n = n^4\left(1 + \frac{5}{n} - \frac{1}{n^3}\right)$ ; chaque terme, divisé par $n^4$, doit apparaître dans la parenthèse.
+:::
+
 ::: retenir
 Pour un quotient de sommes de puissances de $n$ (coefficients dominants positifs), après factorisation par les termes de plus haut degré :
 - degrés égaux : la limite est le quotient des coefficients dominants (questions 2 et 7) ;
@@ -741,298 +528,6 @@ Solution:
 5. $\lim\limits_{n \to +\infty} \dfrac{4n + 3}{2n^3 - n^2 + 1} = 0$
 6. $\lim\limits_{n \to +\infty} \left(\sqrt{n^2 + n} - n\right) = \dfrac{1}{2}$
 7. $\lim\limits_{n \to +\infty} \dfrac{n^4 - 3n^2 + 2}{n^4 + 5n^3 - n} = 1$
-
-===
-
-=== Entraînement - Récurrence : inégalités et divisibilité
-Id: 1169
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Démontrer par récurrence les propriétés suivantes.
-
-1. Pour tout entier naturel $n$ : $2^n \ge n + 1$.
-2. Pour tout entier naturel $n \ge 1$ : $3^n \ge 2n^2 + 1$.
-3. Pour tout entier naturel $n$ : $4^n - 1$ est divisible par $3$.
-4. Pour tout entier naturel $n \ge 4$ : $2^n \ge n^2$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : $2^n \ge n + 1$ pour tout $n \ge 0$
-
-::: methode
-Récurrence avec $P(n)$ : « $2^n \ge n + 1$ ».
-:::
-
-::: etape Initialisation
-$2^0 = 1$ et $0 + 1 = 1$ : $1 \ge 1$, donc $P(0)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $2^k \ge k + 1$ pour un entier $k \ge 0$. On veut $2^{k+1} \ge k + 2$. On multiplie l’hypothèse par $2 \gt 0$ :
-
-$$
-\begin{aligned}
-2^{k+1} = 2 \times 2^k &\ge 2(k + 1) \\
-&= k + 2 + k \\
-&\ge k + 2 \quad \text{car } k \ge 0
-\end{aligned}
-$$
-
-Donc $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Par récurrence, pour tout entier naturel $n$ : $2^n \ge n + 1$.
-:::
-
-## Question 2 : $3^n \ge 2n^2 + 1$ pour tout $n \ge 1$
-
-::: methode
-Récurrence à partir du rang $n_0 = 1$, avec $P(n)$ : « $3^n \ge 2n^2 + 1$ ».
-:::
-
-::: etape Initialisation
-$3^1 = 3$ et $2 \times 1^2 + 1 = 3$ : $3 \ge 3$, donc $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $3^k \ge 2k^2 + 1$ pour un entier $k \ge 1$. On veut $3^{k+1} \ge 2(k + 1)^2 + 1 = 2k^2 + 4k + 3$. On multiplie l’hypothèse par $3 \gt 0$ : $3^{k+1} \ge 6k^2 + 3$. Or :
-
-$$
-\begin{aligned}
-(6k^2 + 3) - (2k^2 + 4k + 3) &= 4k^2 - 4k \\
-&= 4k(k - 1) \\
-&\ge 0 \quad \text{car } k \ge 1
-\end{aligned}
-$$
-
-Donc $3^{k+1} \ge 6k^2 + 3 \ge 2(k + 1)^2 + 1$ : $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Par récurrence, pour tout entier $n \ge 1$ : $3^n \ge 2n^2 + 1$.
-:::
-
-## Question 3 : $4^n - 1$ est divisible par $3$
-
-::: methode
-Récurrence avec $P(n)$ : « il existe un entier $m$ tel que $4^n - 1 = 3m$ ».
-:::
-
-::: etape Initialisation
-$4^0 - 1 = 0 = 3 \times 0$ : $P(0)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $4^k - 1 = 3m$ avec $m$ entier, c’est-à-dire $4^k = 3m + 1$. Alors :
-
-$$
-\begin{aligned}
-4^{k+1} - 1 &= 4 \times 4^k - 1 \\
-&= 4(3m + 1) - 1 \\
-&= 12m + 3 \\
-&= 3(4m + 1)
-\end{aligned}
-$$
-
-$4m + 1$ est un entier, donc $4^{k+1} - 1$ est divisible par $3$ : $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Par récurrence, pour tout entier naturel $n$, $4^n - 1$ est divisible par $3$.
-:::
-
-## Question 4 : $2^n \ge n^2$ pour tout $n \ge 4$
-
-::: methode
-Récurrence à partir du rang $n_0 = 4$, avec $P(n)$ : « $2^n \ge n^2$ ».
-:::
-
-::: etape Initialisation
-$2^4 = 16$ et $4^2 = 16$ : $16 \ge 16$, donc $P(4)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $2^k \ge k^2$ pour un entier $k \ge 4$. On veut $2^{k+1} \ge (k + 1)^2 = k^2 + 2k + 1$. On multiplie l’hypothèse par $2$ : $2^{k+1} \ge 2k^2$. Or :
-
-$$
-\begin{aligned}
-2k^2 - (k^2 + 2k + 1) &= k^2 - 2k - 1 \\
-&= (k - 1)^2 - 2 \\
-&\ge 3^2 - 2 = 7 \quad \text{car } k \ge 4
-\end{aligned}
-$$
-
-Donc $2^{k+1} \ge 2k^2 \ge (k + 1)^2$ : $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Par récurrence, pour tout entier $n \ge 4$ : $2^n \ge n^2$.
-:::
-
-::: attention
-L’inégalité est fausse pour $n = 3$ ($2^3 = 8 \lt 9$) : le rang d’initialisation $n_0 = 4$ fait partie de l’énoncé et doit être respecté.
-:::
-
-[IMAGE_1]
-
-Solution:
-<!-- optitab:1 -->
-1. Initialisation $2^0 = 1 \ge 1$ ; hérédité : $2^{k+1} \ge 2(k + 1) \ge k + 2$.
-2. Initialisation $3 \ge 3$ ; hérédité : $3^{k+1} \ge 6k^2 + 3 \ge 2(k + 1)^2 + 1$ car $4k(k - 1) \ge 0$.
-3. Initialisation $4^0 - 1 = 0$ ; hérédité : $4^{k+1} - 1 = 3(4m + 1)$.
-4. Initialisation $16 \ge 16$ ; hérédité : $2^{k+1} \ge 2k^2 \ge (k + 1)^2$ car $(k - 1)^2 - 2 \ge 0$.
-
-===
-
-=== Entraînement - Récurrence : formules de sommes
-Id: 1168
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Démontrer par récurrence les formules suivantes.
-
-1. Pour tout entier $n \ge 1$ : $1 + 2 + 3 + \cdots + n = \dfrac{n(n + 1)}{2}$.
-2. Pour tout entier $n \ge 1$ : $1^2 + 2^2 + 3^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
-3. Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
-4. Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \dfrac{1}{2 \times 3} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Somme des entiers de $1$ à $n$
-
-::: methode
-Récurrence avec $P(n)$ : « $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ».
-:::
-
-::: etape Initialisation
-Pour $n = 1$ : le membre de gauche vaut $1$ et $\dfrac{1 \times 2}{2} = 1$. $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $1 + 2 + \cdots + k = \dfrac{k(k + 1)}{2}$ pour un entier $k \ge 1$. On ajoute le terme suivant, $k + 1$ :
-
-$$
-\begin{aligned}
-1 + 2 + \cdots + k + (k + 1) &= \frac{k(k + 1)}{2} + (k + 1) \\
-&= \frac{k(k + 1) + 2(k + 1)}{2} \\
-&= \frac{(k + 1)(k + 2)}{2}
-\end{aligned}
-$$
-
-C’est la formule au rang $k + 1$ : $P(k + 1)$ est vraie.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$ : $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
-:::
-
-[IMAGE_1]
-
-::: retenir
-Interprétation (ici $n = 5$) : deux escaliers de $1 + 2 + \cdots + n$ carreaux forment un rectangle de $n$ sur $n + 1$ carreaux, donc $2(1 + 2 + \cdots + n) = n(n + 1)$.
-:::
-
-## Question 2 : Somme des carrés de $1$ à $n$
-
-::: methode
-Récurrence avec $P(n)$ : « $1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$ ».
-:::
-
-::: etape Initialisation
-Pour $n = 1$ : $1^2 = 1$ et $\dfrac{1 \times 2 \times 3}{6} = 1$. $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons la formule vraie au rang $k \ge 1$. On ajoute $(k + 1)^2$ et on factorise par $k + 1$ :
-
-$$
-\begin{aligned}
-1^2 + \cdots + k^2 + (k + 1)^2 &= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 \\
-&= \frac{(k + 1)\left[k(2k + 1) + 6(k + 1)\right]}{6} \\
-&= \frac{(k + 1)(2k^2 + 7k + 6)}{6} \\
-&= \frac{(k + 1)(k + 2)(2k + 3)}{6}
-\end{aligned}
-$$
-
-En effet $(k + 2)(2k + 3) = 2k^2 + 7k + 6$. C’est la formule au rang $k + 1$, puisque $2(k + 1) + 1 = 2k + 3$.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$ : $1^2 + 2^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
-:::
-
-## Question 3 : Somme des puissances de $2$
-
-::: methode
-Récurrence avec $P(n)$ : « $\sum_{k=0}^{n} 2^k = 2^{n+1} - 1$ ». On note $p$ l’entier de l’hérédité, pour ne pas le confondre avec l’indice $k$ de la somme.
-:::
-
-::: etape Initialisation
-Pour $n = 0$ : $\displaystyle \sum_{k=0}^{0} 2^k = 2^0 = 1$ et $2^{0+1} - 1 = 1$. $P(0)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $\displaystyle \sum_{k=0}^{p} 2^k = 2^{p+1} - 1$ pour un entier $p \ge 0$. Alors :
-
-$$
-\begin{aligned}
-\sum_{k=0}^{p+1} 2^k &= \sum_{k=0}^{p} 2^k + 2^{p+1} \\
-&= \left(2^{p+1} - 1\right) + 2^{p+1} \\
-&= 2 \times 2^{p+1} - 1 \\
-&= 2^{p+2} - 1
-\end{aligned}
-$$
-
-C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
-:::
-
-::: resultat
-Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
-:::
-
-## Question 4 : Somme des $\dfrac{1}{k(k + 1)}$
-
-::: methode
-Récurrence avec $P(n)$ : « $\sum_{k=1}^{n} \frac{1}{k(k + 1)} = \frac{n}{n + 1}$ », en notant $p$ l’entier de l’hérédité.
-:::
-
-::: etape Initialisation
-Pour $n = 1$ : $\dfrac{1}{1 \times 2} = \dfrac{1}{2}$ et $\dfrac{1}{1 + 1} = \dfrac{1}{2}$. $P(1)$ est vraie.
-:::
-
-::: etape Hérédité
-Supposons $\displaystyle \sum_{k=1}^{p} \frac{1}{k(k + 1)} = \frac{p}{p + 1}$ pour un entier $p \ge 1$. Alors :
-
-$$
-\begin{aligned}
-\sum_{k=1}^{p+1} \frac{1}{k(k + 1)} &= \frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} \\
-&= \frac{p(p + 2) + 1}{(p + 1)(p + 2)} \\
-&= \frac{(p + 1)^2}{(p + 1)(p + 2)} \\
-&= \frac{p + 1}{p + 2}
-\end{aligned}
-$$
-
-C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
-:::
-
-::: resultat
-Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
-:::
-
-::: retenir
-Dans l’hérédité d’une formule de somme, on écrit la somme au rang suivant comme « somme au rang $p$ + dernier terme », puis on utilise l’hypothèse de récurrence.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Initialisation $1 = \frac{1 \times 2}{2}$ ; hérédité : $\frac{k(k + 1)}{2} + (k + 1) = \frac{(k + 1)(k + 2)}{2}$.
-2. Initialisation $1 = \frac{1 \times 2 \times 3}{6}$ ; hérédité : $\frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 = \frac{(k + 1)(k + 2)(2k + 3)}{6}$.
-3. Initialisation $1 = 2^1 - 1$ ; hérédité : $\left(2^{p+1} - 1\right) + 2^{p+1} = 2^{p+2} - 1$.
-4. Initialisation $\frac{1}{2} = \frac{1}{2}$ ; hérédité : $\frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} = \frac{p + 1}{p + 2}$.
 
 ===
 
@@ -1079,6 +574,10 @@ $\lim\limits_{n \to +\infty} \left(2 \times 3^n\right) = +\infty$.
 $$\lim_{n \to +\infty} u_n = +\infty$$
 :::
 
+::: attention Erreur fréquente
+Écrire $u_n = 3 \times 2^n$ en inversant premier terme et raison : pour une suite géométrique, $u_n = u_0 \times q^n$, ici $u_n = 2 \times 3^n$.
+:::
+
 ## Question 2 : Limite de $(v_n)$
 
 ::: methode
@@ -1097,6 +596,10 @@ $-1 \lt \dfrac{1}{2} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{1}{2
 $$\lim_{n \to +\infty} v_n = 0$$
 :::
 
+::: attention Erreur fréquente
+Conclure « la suite est décroissante, donc elle tend vers $-\infty$ » : une suite décroissante peut converger ; ici $v_n = 5 \times 0{,}5^n$ reste positive et tend vers $0$.
+:::
+
 ## Question 3 : Limite de $(w_n)$
 
 ::: methode
@@ -1109,6 +612,10 @@ $w_n = 4 \times \left(\dfrac{1}{3}\right)^n$ avec $-1 \lt \dfrac{1}{3} \lt 1$, d
 
 ::: resultat
 $$\lim_{n \to +\infty} w_n = 0$$
+:::
+
+::: attention Erreur fréquente
+Penser que le facteur $4$ change la limite : $4 \times \left(\frac{1}{3}\right)^n$ tend vers $4 \times 0 = 0$ ; seule la raison $\frac{1}{3}$ décide.
 :::
 
 ## Question 4 : La suite $(t_n)$ a-t-elle une limite ?
@@ -1129,6 +636,14 @@ Pour $n$ pair, $t_n = 2^n$ devient arbitrairement grand ; pour $n$ impair, $t_n 
 
 ::: resultat
 La suite $(t_n)$ n’a pas de limite (elle est divergente).
+:::
+
+::: attention Erreur fréquente
+Appliquer la règle « $q^n$ tend vers $0$ » : elle exige $-1 \lt q \lt 1$, alors qu’ici $q = -2$.
+:::
+
+::: retenir
+Pour une suite géométrique $u_n = u_0 \times q^n$ avec $u_0 \neq 0$, c’est la raison $q$ qui décide : limite infinie si $q \gt 1$ (du signe de $u_0$), limite $0$ si $-1 \lt q \lt 1$, pas de limite si $q \le -1$.
 :::
 
 Solution:
@@ -1181,6 +696,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{\sin n}{n} = 0$$
 :::
 
+::: attention Erreur fréquente
+Chercher la limite de $\sin n$ : elle n’existe pas ; c’est pourquoi on encadre $\sin n$ entre $-1$ et $1$.
+:::
+
 ## Question 2 : Limite de $\dfrac{n^2 + \cos n}{n^2 + 1}$
 
 ::: methode
@@ -1206,6 +725,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{n^2 + \cos n}{n^2 + 1} = 1$$
 :::
 
+::: attention Erreur fréquente
+Diviser seulement $\cos n$ par $n^2 + 1$ : on encadre d’abord tout le numérateur $n^2 + \cos n$ entre $n^2 - 1$ et $n^2 + 1$, puis on divise les trois membres par le **même** nombre $n^2 + 1$.
+:::
+
 ## Question 3 : Limite de $\dfrac{(-1)^n}{n}$
 
 ::: methode
@@ -1225,6 +748,10 @@ $-\dfrac{1}{n}$ et $\dfrac{1}{n}$ tendent toutes les deux vers $0$.
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{(-1)^n}{n} = 0$$
+:::
+
+::: attention Erreur fréquente
+Conclure « pas de limite » parce que $(-1)^n$ change de signe : les termes alternent, mais se resserrent vers $0$, comme le prouvent les gendarmes $-\frac{1}{n}$ et $\frac{1}{n}$.
 :::
 
 ## Question 4 : Limite de $\dfrac{3n + 2\sin n}{n + 5}$
@@ -1257,6 +784,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{3n + 2\sin n}{n + 5} = 3$$
 :::
 
+::: attention Erreur fréquente
+Encadrer $2\sin n$ entre $-1$ et $1$ : en multipliant l’encadrement de $\sin n$ par $2$, on obtient $-2 \le 2\sin n \le 2$.
+:::
+
 ## Question 5 : Limite de $\dfrac{n^3 + \cos n}{n^3 - 2}$
 
 ::: methode
@@ -1287,6 +818,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{n^3 + \cos n}{n^3 - 2} = 1$$
 :::
 
+::: attention Erreur fréquente
+Diviser par $n^3 - 2$ sans vérifier son signe : il est strictement positif seulement pour $n \ge 2$, d’où l’expression « à partir d’un certain rang ».
+:::
+
 ## Question 6 : Limite de $\dfrac{(-1)^n + n}{n^2}$
 
 ::: methode
@@ -1306,6 +841,10 @@ $\dfrac{n - 1}{n^2} = \dfrac{1}{n} - \dfrac{1}{n^2}$ et $\dfrac{n + 1}{n^2} = \d
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{(-1)^n + n}{n^2} = 0$$
+:::
+
+::: attention Erreur fréquente
+Croire que la limite vaut $1$ parce que le numérateur contient $n$ : le dénominateur $n^2$ l’emporte, et la limite est $0$.
 :::
 
 ## Question 7 : Limite de $\dfrac{5n^2 - 1 + 3\sin n}{5n^2 + 2}$
@@ -1331,6 +870,10 @@ Elle tend vers $\dfrac{5}{5} = 1$ ; la suite majorante est constante égale à $
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{5n^2 - 1 + 3\sin n}{5n^2 + 2} = 1$$
+:::
+
+::: attention Erreur fréquente
+Oublier le facteur $3$ : $-3 \le 3\sin n \le 3$, donc le numérateur est compris entre $5n^2 - 4$ et $5n^2 + 2$.
 :::
 
 ::: retenir
@@ -1396,6 +939,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{n + (-1)^n \sqrt{n}}{n + 1} = 1$$
 :::
 
+::: attention Erreur fréquente
+Encadrer $(-1)^n\sqrt{n}$ entre $-1$ et $1$ : c’est faux dès que $n \ge 2$. Le bon encadrement est $-\sqrt{n} \le (-1)^n\sqrt{n} \le \sqrt{n}$.
+:::
+
 [IMAGE_1]
 
 ::: retenir
@@ -1436,6 +983,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{2n^2 + n\cos n}{2n^2 - n + 1} = 1$$
 :::
 
+::: attention Erreur fréquente
+Encadrer $n\cos n$ entre $-1$ et $1$ : on multiplie l’encadrement de $\cos n$ par $n \gt 0$, ce qui donne $-n \le n\cos n \le n$.
+:::
+
 ## Question 3 : Limite de $\dfrac{\sin n + \cos n}{n}$
 
 ::: methode
@@ -1457,6 +1008,10 @@ Les deux suites qui encadrent tendent vers $0$.
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{\sin n + \cos n}{n} = 0$$
+:::
+
+::: attention Erreur fréquente
+Encadrer $\sin n + \cos n$ entre $-1$ et $1$ : en additionnant les deux encadrements, on obtient $-2 \le \sin n + \cos n \le 2$, qui suffit ici.
 :::
 
 ## Question 4 : Limite de $\dfrac{n^4 + (-1)^n n^2}{n^4 + 3n}$
@@ -1489,6 +1044,10 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{n^4 + (-1)^n n^2}{n^4 + 3n} = 1$$
 :::
 
+::: attention Erreur fréquente
+Diviser par $n^4$ au lieu de $n^4 + 3n$ : les trois membres de l’encadrement doivent être divisés par le dénominateur exact.
+:::
+
 ## Question 5 : Limite de $\dfrac{4n + 2\sin n - 1}{4n + 3}$
 
 ::: methode
@@ -1517,6 +1076,10 @@ Ces deux suites tendent vers $\dfrac{4}{4} = 1$.
 ::: resultat
 D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{4n + 2\sin n - 1}{4n + 3} = 1$$
+:::
+
+::: attention Erreur fréquente
+Oublier le $-1$ du numérateur en encadrant : on obtient $4n - 3 \le 4n + 2\sin n - 1 \le 4n + 1$.
 :::
 
 ## Question 6 : Limite de $\dfrac{n^2 - n + \cos n}{n^2 + 2}$
@@ -1549,8 +1112,8 @@ D’après le théorème des gendarmes :
 $$\lim_{n \to +\infty} \frac{n^2 - n + \cos n}{n^2 + 2} = 1$$
 :::
 
-::: attention
-Avant de diviser une inégalité, vérifier que le dénominateur est **strictement positif** : sinon le sens des inégalités change.
+::: attention Erreur fréquente
+Diviser une inégalité sans vérifier que le dénominateur est **strictement positif** : s’il était négatif, le sens des inégalités changerait.
 :::
 
 Solution:
@@ -1564,6 +1127,331 @@ Solution:
 
 ===
 
+=== Entraînement - Récurrence : inégalités et divisibilité
+Id: 1169
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Démontrer par récurrence les propriétés suivantes.
+
+1. Pour tout entier naturel $n$ : $2^n \ge n + 1$.
+2. Pour tout entier naturel $n \ge 1$ : $3^n \ge 2n^2 + 1$.
+3. Pour tout entier naturel $n$ : $4^n - 1$ est divisible par $3$.
+4. Pour tout entier naturel $n \ge 4$ : $2^n \ge n^2$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $2^n \ge n + 1$ pour tout $n \ge 0$
+
+::: methode
+Récurrence avec $P(n)$ : « $2^n \ge n + 1$ ».
+:::
+
+::: etape Initialisation
+$2^0 = 1$ et $0 + 1 = 1$ : $1 \ge 1$, donc $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $2^k \ge k + 1$ pour un entier $k \ge 0$. On veut $2^{k+1} \ge k + 2$. On multiplie l’hypothèse par $2 \gt 0$ :
+
+$$
+\begin{aligned}
+2^{k+1} = 2 \times 2^k &\ge 2(k + 1) \\
+&= k + 2 + k \\
+&\ge k + 2 \quad \text{car } k \ge 0
+\end{aligned}
+$$
+
+Donc $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier naturel $n$ : $2^n \ge n + 1$.
+:::
+
+::: attention Erreur fréquente
+Écrire directement $2^{k+1} \ge k + 2$, ce qu’il faut démontrer : on part de $2^k \ge k + 1$, on multiplie par $2$, puis on compare $2k + 2$ à $k + 2$.
+:::
+
+## Question 2 : $3^n \ge 2n^2 + 1$ pour tout $n \ge 1$
+
+::: methode
+Récurrence à partir du rang $n_0 = 1$, avec $P(n)$ : « $3^n \ge 2n^2 + 1$ ».
+:::
+
+::: etape Initialisation
+$3^1 = 3$ et $2 \times 1^2 + 1 = 3$ : $3 \ge 3$, donc $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $3^k \ge 2k^2 + 1$ pour un entier $k \ge 1$. On veut $3^{k+1} \ge 2(k + 1)^2 + 1 = 2k^2 + 4k + 3$. On multiplie l’hypothèse par $3 \gt 0$ : $3^{k+1} \ge 6k^2 + 3$. Or :
+
+$$
+\begin{aligned}
+(6k^2 + 3) - (2k^2 + 4k + 3) &= 4k^2 - 4k \\
+&= 4k(k - 1) \\
+&\ge 0 \quad \text{car } k \ge 1
+\end{aligned}
+$$
+
+Donc $3^{k+1} \ge 6k^2 + 3 \ge 2(k + 1)^2 + 1$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier $n \ge 1$ : $3^n \ge 2n^2 + 1$.
+:::
+
+::: attention Erreur fréquente
+Oublier de justifier la dernière comparaison : $6k^2 + 3 - \left(2(k + 1)^2 + 1\right) = 4k(k - 1)$ n’est positif que parce que $k \ge 1$ ; c’est là que sert le rang de départ.
+:::
+
+## Question 3 : $4^n - 1$ est divisible par $3$
+
+::: methode
+Récurrence avec $P(n)$ : « il existe un entier $m$ tel que $4^n - 1 = 3m$ ».
+:::
+
+::: etape Initialisation
+$4^0 - 1 = 0 = 3 \times 0$ : $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $4^k - 1 = 3m$ avec $m$ entier, c’est-à-dire $4^k = 3m + 1$. Alors :
+
+$$
+\begin{aligned}
+4^{k+1} - 1 &= 4 \times 4^k - 1 \\
+&= 4(3m + 1) - 1 \\
+&= 12m + 3 \\
+&= 3(4m + 1)
+\end{aligned}
+$$
+
+$4m + 1$ est un entier, donc $4^{k+1} - 1$ est divisible par $3$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier naturel $n$, $4^n - 1$ est divisible par $3$.
+:::
+
+::: attention Erreur fréquente
+Écrire $4^{k+1} - 1 = (4^k - 1) + 3$ : c’est faux, car $4^{k+1} = 4 \times 4^k$. Il faut écrire $4^{k+1} - 1 = 4(4^k - 1) + 3$.
+:::
+
+## Question 4 : $2^n \ge n^2$ pour tout $n \ge 4$
+
+::: methode
+Récurrence à partir du rang $n_0 = 4$, avec $P(n)$ : « $2^n \ge n^2$ ».
+:::
+
+::: etape Initialisation
+$2^4 = 16$ et $4^2 = 16$ : $16 \ge 16$, donc $P(4)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $2^k \ge k^2$ pour un entier $k \ge 4$. On veut $2^{k+1} \ge (k + 1)^2 = k^2 + 2k + 1$. On multiplie l’hypothèse par $2$ : $2^{k+1} \ge 2k^2$. Or :
+
+$$
+\begin{aligned}
+2k^2 - (k^2 + 2k + 1) &= k^2 - 2k - 1 \\
+&= (k - 1)^2 - 2 \\
+&\ge 3^2 - 2 = 7 \quad \text{car } k \ge 4
+\end{aligned}
+$$
+
+Donc $2^{k+1} \ge 2k^2 \ge (k + 1)^2$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier $n \ge 4$ : $2^n \ge n^2$.
+:::
+
+::: attention Erreur fréquente
+Initialiser à $n = 0$ parce que $2^0 \ge 0^2$ : l’hérédité utilise $k \ge 4$, et l’inégalité est d’ailleurs fausse pour $n = 3$ ($2^3 = 8 \lt 9$). Le rang de départ $n_0 = 4$ fait partie de l’énoncé et doit être respecté.
+:::
+
+[IMAGE_1]
+
+::: retenir
+Une récurrence peut démarrer à n’importe quel rang $n_0$ : on initialise à $n_0$, puis on démontre l’hérédité pour tout $k \ge n_0$, ce qui permet d’utiliser $k \ge n_0$ dans les calculs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Initialisation $2^0 = 1 \ge 1$ ; hérédité : $2^{k+1} \ge 2(k + 1) \ge k + 2$.
+2. Initialisation $3 \ge 3$ ; hérédité : $3^{k+1} \ge 6k^2 + 3 \ge 2(k + 1)^2 + 1$ car $4k(k - 1) \ge 0$.
+3. Initialisation $4^0 - 1 = 0$ ; hérédité : $4^{k+1} - 1 = 3(4m + 1)$.
+4. Initialisation $16 \ge 16$ ; hérédité : $2^{k+1} \ge 2k^2 \ge (k + 1)^2$ car $(k - 1)^2 - 2 \ge 0$.
+
+===
+
+=== Entraînement - Récurrence : formules de sommes
+Id: 1168
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Démontrer par récurrence les formules suivantes.
+
+1. Pour tout entier $n \ge 1$ : $1 + 2 + 3 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+2. Pour tout entier $n \ge 1$ : $1^2 + 2^2 + 3^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
+3. Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
+4. Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \dfrac{1}{2 \times 3} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Somme des entiers de $1$ à $n$
+
+::: methode
+Récurrence avec $P(n)$ : « $1 + 2 + \cdots + n = \frac{n(n + 1)}{2}$ ».
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : le membre de gauche vaut $1$ et $\dfrac{1 \times 2}{2} = 1$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $1 + 2 + \cdots + k = \dfrac{k(k + 1)}{2}$ pour un entier $k \ge 1$. On ajoute le terme suivant, $k + 1$ :
+
+$$
+\begin{aligned}
+1 + 2 + \cdots + k + (k + 1) &= \frac{k(k + 1)}{2} + (k + 1) \\
+&= \frac{k(k + 1) + 2(k + 1)}{2} \\
+&= \frac{(k + 1)(k + 2)}{2}
+\end{aligned}
+$$
+
+C’est la formule au rang $k + 1$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $1 + 2 + \cdots + n = \dfrac{n(n + 1)}{2}$.
+:::
+
+::: attention Erreur fréquente
+Oublier d’ajouter le terme $k + 1$ dans l’hérédité : la somme au rang $k + 1$ contient un terme de plus que la somme au rang $k$.
+:::
+
+[IMAGE_1]
+
+::: retenir
+Interprétation (ici $n = 5$) : deux escaliers de $1 + 2 + \cdots + n$ carreaux forment un rectangle de $n$ sur $n + 1$ carreaux, donc $2(1 + 2 + \cdots + n) = n(n + 1)$.
+:::
+
+## Question 2 : Somme des carrés de $1$ à $n$
+
+::: methode
+Récurrence avec $P(n)$ : « $1^2 + 2^2 + \cdots + n^2 = \frac{n(n + 1)(2n + 1)}{6}$ ».
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : $1^2 = 1$ et $\dfrac{1 \times 2 \times 3}{6} = 1$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons la formule vraie au rang $k \ge 1$ et notons $S_k = 1^2 + 2^2 + \cdots + k^2$. On ajoute $(k + 1)^2$ et on factorise par $k + 1$ :
+
+$$
+\begin{aligned}
+S_{k+1} &= S_k + (k + 1)^2 \\
+&= \frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2 \\
+&= \frac{(k + 1)\left[k(2k + 1) + 6(k + 1)\right]}{6} \\
+&= \frac{(k + 1)(2k^2 + 7k + 6)}{6} \\
+&= \frac{(k + 1)(k + 2)(2k + 3)}{6}
+\end{aligned}
+$$
+
+En effet $(k + 2)(2k + 3) = 2k^2 + 7k + 6$. C’est la formule au rang $k + 1$, puisque $2(k + 1) + 1 = 2k + 3$.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $1^2 + 2^2 + \cdots + n^2 = \dfrac{n(n + 1)(2n + 1)}{6}$.
+:::
+
+::: attention Erreur fréquente
+Développer tout de suite : on met d’abord $k + 1$ en facteur dans la somme $\frac{k(k + 1)(2k + 1)}{6} + (k + 1)^2$ ; sinon le calcul devient long et les erreurs arrivent.
+:::
+
+## Question 3 : Somme des puissances de $2$
+
+::: methode
+Récurrence avec $P(n)$ : « $\sum_{k=0}^{n} 2^k = 2^{n+1} - 1$ ». On note $p$ l’entier de l’hérédité, pour ne pas le confondre avec l’indice $k$ de la somme.
+:::
+
+::: etape Initialisation
+Pour $n = 0$ : $\displaystyle \sum_{k=0}^{0} 2^k = 2^0 = 1$ et $2^{0+1} - 1 = 1$. $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $\displaystyle \sum_{k=0}^{p} 2^k = 2^{p+1} - 1$ pour un entier $p \ge 0$. Alors :
+
+$$
+\begin{aligned}
+\sum_{k=0}^{p+1} 2^k &= \sum_{k=0}^{p} 2^k + 2^{p+1} \\
+&= \left(2^{p+1} - 1\right) + 2^{p+1} \\
+&= 2 \times 2^{p+1} - 1 \\
+&= 2^{p+2} - 1
+\end{aligned}
+$$
+
+C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier naturel $n$ : $\displaystyle \sum_{k=0}^{n} 2^k = 2^{n+1} - 1$.
+:::
+
+::: attention Erreur fréquente
+Oublier le terme d’indice $k = 0$, qui vaut $2^0 = 1$ : la somme $\sum_{k=0}^{n} 2^k$ compte $n + 1$ termes.
+:::
+
+## Question 4 : Somme des $\dfrac{1}{k(k + 1)}$
+
+::: methode
+Récurrence avec $P(n)$ : « $\sum_{k=1}^{n} \frac{1}{k(k + 1)} = \frac{n}{n + 1}$ », en notant $p$ l’entier de l’hérédité.
+:::
+
+::: etape Initialisation
+Pour $n = 1$ : $\dfrac{1}{1 \times 2} = \dfrac{1}{2}$ et $\dfrac{1}{1 + 1} = \dfrac{1}{2}$. $P(1)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $\displaystyle \sum_{k=1}^{p} \frac{1}{k(k + 1)} = \frac{p}{p + 1}$ pour un entier $p \ge 1$. Alors :
+
+$$
+\begin{aligned}
+\sum_{k=1}^{p+1} \frac{1}{k(k + 1)} &= \frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} \\
+&= \frac{p(p + 2) + 1}{(p + 1)(p + 2)} \\
+&= \frac{(p + 1)^2}{(p + 1)(p + 2)} \\
+&= \frac{p + 1}{p + 2}
+\end{aligned}
+$$
+
+C’est la formule au rang $p + 1$ : $P(p + 1)$ est vraie.
+:::
+
+::: resultat
+Pour tout entier $n \ge 1$ : $\dfrac{1}{1 \times 2} + \cdots + \dfrac{1}{n(n + 1)} = \dfrac{n}{n + 1}$.
+:::
+
+::: attention Erreur fréquente
+Ajouter le mauvais terme dans l’hérédité : pour passer de la somme jusqu’à $p$ à la somme jusqu’à $p + 1$, on ajoute $\frac{1}{(p + 1)(p + 2)}$, et non $\frac{1}{p(p + 1)}$.
+:::
+
+::: retenir
+Dans l’hérédité d’une formule de somme, on écrit la somme au rang suivant comme « somme au rang $p$ + dernier terme », puis on utilise l’hypothèse de récurrence.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Initialisation $1 = \frac{1 \times 2}{2}$ ; hérédité : $\frac{k(k + 1)}{2} + (k + 1) = \frac{(k + 1)(k + 2)}{2}$.
+2. Initialisation $1 = \frac{1 \times 2 \times 3}{6}$ ; hérédité : on ajoute $(k + 1)^2$, on met $k + 1$ en facteur et on obtient $\frac{(k + 1)(k + 2)(2k + 3)}{6}$.
+3. Initialisation $1 = 2^1 - 1$ ; hérédité : $\left(2^{p+1} - 1\right) + 2^{p+1} = 2^{p+2} - 1$.
+4. Initialisation $\frac{1}{2} = \frac{1}{2}$ ; hérédité : $\frac{p}{p + 1} + \frac{1}{(p + 1)(p + 2)} = \frac{p + 1}{p + 2}$.
+
+===
+
 === Problème - Suite récurrente et convergence monotone
 Id: 1170
 Difficulté: hard
@@ -1572,10 +1460,15 @@ Difficulté: hard
 <!-- optitab:1 -->
 On considère la suite $(u_n)$ définie par $u_0 = 1$ et, pour tout entier naturel $n$, $u_{n+1} = \sqrt{u_n + 2}$.
 
-1. Montrer par récurrence que, pour tout entier naturel $n$, $u_n$ est bien défini et $0 \le u_n \le 2$.
-2. Montrer que la suite $(u_n)$ est croissante.
-3. En déduire que la suite $(u_n)$ converge, puis déterminer sa limite $\ell$.
-4. On cherche le plus petit entier $n$ tel que $2 - u_n \lt 10^{-3}$. Compléter la fonction Python ci-dessous (les deux `...`), puis donner la valeur renvoyée par `seuil(0.001)`.
+On note $f$ la fonction définie sur $[-2\,;+\infty[$ par $f(x) = \sqrt{x + 2}$, de sorte que $u_{n+1} = f(u_n)$. La figure ci-dessous montre la courbe $\mathcal{C}_f$ et la droite $\Delta$ d’équation $y = x$.
+
+[IMAGE_1]
+
+1. Construire sur l’axe des abscisses les termes $u_1$ et $u_2$, sans les calculer. Conjecturer le sens de variation de la suite $(u_n)$ et sa limite.
+2. Montrer par récurrence que, pour tout entier naturel $n$, $u_n$ est bien défini et $0 \le u_n \le 2$.
+3. Montrer que la suite $(u_n)$ est croissante.
+4. En déduire que la suite $(u_n)$ converge, puis déterminer sa limite $\ell$.
+5. On cherche le plus petit entier $n$ tel que $2 - u_n \lt 10^{-3}$. Compléter la fonction Python ci-dessous (les deux `...`), puis donner la valeur renvoyée par `seuil(0.001)`.
 
 ```python
 from math import sqrt
@@ -1591,7 +1484,35 @@ def seuil(e):
 
 Étapes:
 <!-- optitab:1 -->
-## Question 1 : Montrer que $0 \le u_n \le 2$ pour tout $n$
+## Question 1 : Construction graphique et conjecture
+
+::: methode
+Méthode de l’escalier : de $u_n$ sur l’axe des abscisses, on monte jusqu’à $\mathcal{C}_f$ (on lit l’ordonnée $u_{n+1} = f(u_n)$), puis on rejoint horizontalement la droite $\Delta$ pour reporter $u_{n+1}$ en abscisse.
+:::
+
+::: etape Construire $u_1$
+Depuis $u_0 = 1$, on monte verticalement jusqu’à $\mathcal{C}_f$ : l’ordonnée du point atteint est $u_1 = f(1)$. On rejoint $\Delta$ horizontalement, puis on descend en pointillés pour placer $u_1$ sur l’axe des abscisses (sur $\Delta$, l’abscisse est égale à l’ordonnée).
+:::
+
+::: etape Construire $u_2$ et lire la figure
+On recommence à partir de $u_1$ pour placer $u_2$. Les marches montent et rétrécissent : elles se rapprochent du point d’intersection de $\mathcal{C}_f$ et de $\Delta$, dont l’abscisse semble être $2$.
+:::
+
+::: resultat
+Conjecture : la suite $(u_n)$ est croissante et converge vers $2$.
+:::
+
+::: attention Erreur fréquente
+Lire les termes sur l’axe des ordonnées sans les reporter : c’est la droite $y = x$ qui transforme l’ordonnée $u_{n+1}$ en abscisse, pour pouvoir construire le terme suivant.
+:::
+
+[IMAGE_2]
+
+::: retenir
+L’escalier (en vert) monte vers le point d’intersection de la courbe $y = \sqrt{x + 2}$ et de la droite $y = x$ : son abscisse est la limite $\ell = 2$. Valeurs approchées : $u_1 = \sqrt{3} \approx 1{,}732$, $u_2 \approx 1{,}932$, $u_3 \approx 1{,}983$.
+:::
+
+## Question 2 : Montrer que $0 \le u_n \le 2$ pour tout $n$
 
 ::: methode
 Récurrence avec $P(n)$ : « $u_n$ est défini et $0 \le u_n \le 2$ ». Si $u_n \ge 0$, alors $u_n + 2 \gt 0$ et $u_{n+1} = \sqrt{u_n + 2}$ est bien défini.
@@ -1618,7 +1539,11 @@ Comme $\sqrt{2} \gt 0$, on a $0 \le u_{k+1} \le 2$ : $P(k + 1)$ est vraie.
 Par récurrence, pour tout entier naturel $n$, $u_n$ est défini et $0 \le u_n \le 2$.
 :::
 
-## Question 2 : Montrer que $(u_n)$ est croissante
+::: attention Erreur fréquente
+Oublier de justifier que $u_{k+1}$ existe : la racine carrée n’est définie que pour un nombre positif, d’où l’argument « $u_k + 2 \gt 0$ » dans l’hérédité.
+:::
+
+## Question 3 : Montrer que $(u_n)$ est croissante
 
 ::: methode
 Comparer $u_{n+1} = \sqrt{u_n + 2}$ et $u_n$, deux nombres positifs, en comparant leurs carrés.
@@ -1643,14 +1568,18 @@ $x^2 - x - 2 = (x + 1)(x - 2)$ a pour racines $-1$ et $2$ ; il est négatif ou n
 Pour tout $n$, $u_{n+1} \ge u_n$ : la suite $(u_n)$ est croissante.
 :::
 
-## Question 3 : Convergence et limite
+::: attention Erreur fréquente
+Comparer les carrés sans dire que les nombres sont positifs : l’équivalence $a \le b \iff a^2 \le b^2$ n’est vraie que pour $a \ge 0$ et $b \ge 0$.
+:::
+
+## Question 4 : Convergence et limite
 
 ::: methode
 Théorème de convergence monotone, puis passage à la limite avec une fonction continue.
 :::
 
 ::: etape Convergence
-$(u_n)$ est croissante (question 2) et majorée par $2$ (question 1) : d’après le théorème de convergence monotone, elle converge vers un réel $\ell$. Comme $1 = u_0 \le u_n \le 2$ pour tout $n$, on a $1 \le \ell \le 2$.
+$(u_n)$ est croissante (question 2) et majorée par $2$ (question 1) : d’après le théorème de convergence monotone, elle converge vers un réel $\ell$, comme on l’avait conjecturé à la question 1. Comme $1 = u_0 \le u_n \le 2$ pour tout $n$, on a $1 \le \ell \le 2$.
 :::
 
 ::: etape Équation vérifiée par $\ell$
@@ -1675,13 +1604,11 @@ Les solutions sont $-1$ et $2$. Comme $1 \le \ell \le 2$, on garde $\ell = 2$.
 La suite $(u_n)$ converge et $\lim\limits_{n \to +\infty} u_n = 2$.
 :::
 
-[IMAGE_1]
-
-::: retenir
-L’escalier (en vert) monte vers le point d’intersection de la courbe $y = \sqrt{x + 2}$ et de la droite $y = x$ : son abscisse est la limite $\ell = 2$. Valeurs approchées : $u_1 = \sqrt{3} \approx 1{,}732$, $u_2 \approx 1{,}932$, $u_3 \approx 1{,}983$.
+::: attention Erreur fréquente
+Garder les deux solutions de l’équation : la limite doit vérifier $1 \le \ell \le 2$, ce qui élimine $-1$.
 :::
 
-## Question 4 : Algorithme de seuil
+## Question 5 : Algorithme de seuil
 
 ::: methode
 Tant que l’écart $2 - u$ est supérieur ou égal à $e$, on passe au terme suivant ; la boucle s’arrête au premier rang où $2 - u_n \lt e$.
@@ -1721,13 +1648,1241 @@ La boucle se termine : $(u_n)$ converge vers $2$ (question 3), donc l’écart $
 `seuil(0.001)` renvoie $6$ : $u_6$ est le premier terme tel que $2 - u_n \lt 10^{-3}$ (pour $n = 5$, l’écart vaut encore environ $0{,}001\,07$).
 :::
 
+::: attention Erreur fréquente
+Mettre la condition d’arrêt dans le `while` (`while 2 - u < e:`) : la boucle tourne **tant que** le seuil n’est pas atteint, donc la condition est `2 - u >= e`.
+:::
+
 ::: retenir
 L’écart à la limite est divisé environ par $4$ d’un rang au suivant : la convergence est rapide.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. Par récurrence : si $0 \le u_k \le 2$, alors $\sqrt{2} \le u_{k+1} \le 2$ ; donc $0 \le u_n \le 2$ pour tout $n$.
-2. $u_{n+1} \ge u_n \iff u_n^2 - u_n - 2 \le 0$, vrai car $u_n \in [-1\,;2]$ : $(u_n)$ est croissante.
-3. Croissante et majorée par $2$, donc convergente ; $\ell = \sqrt{\ell + 2}$ avec $1 \le \ell \le 2$ donne $\ell = 2$.
-4. Condition `2 - u >= e`, affectation `u = sqrt(u + 2)` ; `seuil(0.001)` renvoie $6$.
+1. L’escalier monte vers l’intersection de $\mathcal{C}_f$ et de $\Delta$ : $(u_n)$ semble croissante, de limite $2$.
+2. Par récurrence : si $0 \le u_k \le 2$, alors $\sqrt{2} \le u_{k+1} \le 2$ ; donc $0 \le u_n \le 2$ pour tout $n$.
+3. $u_{n+1} \ge u_n \iff u_n^2 - u_n - 2 \le 0$, vrai car $u_n \in [-1\,;2]$ : $(u_n)$ est croissante.
+4. Croissante et majorée par $2$, donc convergente ; $\ell = \sqrt{\ell + 2}$ avec $1 \le \ell \le 2$ donne $\ell = 2$.
+5. Condition `2 - u >= e`, affectation `u = sqrt(u + 2)` ; `seuil(0.001)` renvoie $6$.
+
+===
+
+=== Problème - Abonnés d’une plateforme : suite auxiliaire et seuil
+Id: 7129
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Une plateforme de cours en ligne compte $20$ milliers d’abonnés au 1er janvier 2026. Chaque année :
+- $15\,\%$ des abonnés résilient leur abonnement ;
+- $6$ milliers de nouveaux abonnés s’inscrivent.
+
+On note $u_n$ le nombre d’abonnés, en milliers, au 1er janvier de l’année $2026 + n$. Ainsi $u_0 = 20$.
+
+1. Calculer $u_1$ et $u_2$. Justifier que, pour tout entier naturel $n$, $u_{n+1} = 0{,}85\,u_n + 6$.
+2. On pose, pour tout entier naturel $n$, $v_n = u_n - 40$. Démontrer que la suite $(v_n)$ est géométrique ; préciser sa raison et son premier terme.
+3. En déduire que, pour tout entier naturel $n$, $u_n = 40 - 20 \times 0{,}85^n$.
+4. Étudier le sens de variation de la suite $(u_n)$.
+5. Déterminer la limite de la suite $(u_n)$ et l’interpréter dans le contexte.
+6. La direction veut dépasser $39$ milliers d’abonnés. Compléter la fonction Python ci-dessous pour qu’elle renvoie le premier rang $n$ tel que $u_n \gt 39$, puis donner l’année correspondante.
+
+```python
+def premier_rang():
+    n = 0
+    u = 20
+    while ...:
+        u = ...
+        n = n + 1
+    return n
+```
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Premiers termes et relation de récurrence
+
+::: methode
+Garder $85\,\%$ des abonnés revient à multiplier par $1 - 0{,}15 = 0{,}85$ ; on ajoute ensuite les $6$ milliers de nouveaux abonnés.
+:::
+
+::: etape Calcul de $u_1$ et de $u_2$
+$$
+\begin{aligned}
+u_1 &= 0{,}85 \times 20 + 6 = 23 \\
+u_2 &= 0{,}85 \times 23 + 6 = 25{,}55
+\end{aligned}
+$$
+:::
+
+::: etape Relation de récurrence
+Au 1er janvier de l’année $2026 + n$, il y a $u_n$ milliers d’abonnés. Pendant l’année, $15\,\%$ d’entre eux résilient : il en reste $(1 - 0{,}15)\,u_n = 0{,}85\,u_n$. On ajoute les $6$ milliers de nouveaux abonnés.
+:::
+
+::: resultat
+$u_1 = 23$, $u_2 = 25{,}55$ (soit $25\,550$ abonnés) et, pour tout entier naturel $n$, $u_{n+1} = 0{,}85\,u_n + 6$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_{n+1} = u_n - 0{,}15 + 6$ : on retire $15\,\%$ **de** $u_n$, c’est-à-dire $0{,}15\,u_n$, et non le nombre $0{,}15$.
+:::
+
+[IMAGE_1]
+
+## Question 2 : La suite auxiliaire $(v_n)$ est géométrique
+
+::: methode
+Exprimer $v_{n+1}$ en fonction de $v_n$ : on remplace $u_{n+1}$ par $0{,}85\,u_n + 6$, puis $u_n$ par $v_n + 40$.
+:::
+
+::: etape Calcul de $v_{n+1}$
+Pour tout entier naturel $n$ :
+
+$$
+\begin{aligned}
+v_{n+1} &= u_{n+1} - 40 \\
+&= 0{,}85\,u_n + 6 - 40 \\
+&= 0{,}85\,(v_n + 40) - 34 \\
+&= 0{,}85\,v_n + 34 - 34 \\
+&= 0{,}85\,v_n
+\end{aligned}
+$$
+:::
+
+::: etape Premier terme
+$v_0 = u_0 - 40 = 20 - 40 = -20$.
+:::
+
+::: resultat
+La suite $(v_n)$ est géométrique de raison $q = 0{,}85$ et de premier terme $v_0 = -20$.
+:::
+
+::: attention Erreur fréquente
+Calculer le quotient $\dfrac{v_{n+1}}{v_n}$ sans savoir si $v_n$ peut être nul : la méthode sûre est d’établir $v_{n+1} = 0{,}85\,v_n$ pour tout $n$, sans division.
+:::
+
+## Question 3 : Expression de $u_n$ en fonction de $n$
+
+::: methode
+Terme général d’une suite géométrique : $v_n = v_0 \times q^n$ ; on revient ensuite à $u_n = v_n + 40$.
+:::
+
+::: etape Terme général de $(v_n)$
+Pour tout entier naturel $n$, $v_n = -20 \times 0{,}85^n$.
+:::
+
+::: etape Retour à $(u_n)$
+$u_n = v_n + 40 = 40 - 20 \times 0{,}85^n$.
+:::
+
+::: etape Contrôle
+Pour $n = 1$ : $40 - 20 \times 0{,}85 = 40 - 17 = 23$, qui est bien $u_1$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $u_n = 40 - 20 \times 0{,}85^n$.
+:::
+
+::: attention Erreur fréquente
+Écrire $u_n = 20 \times 0{,}85^n$ : la suite $(u_n)$ n’est **pas** géométrique, à cause des $6$ milliers ajoutés chaque année ; seule la suite $(v_n)$ l’est.
+:::
+
+## Question 4 : Sens de variation
+
+::: methode
+Étudier le signe de $u_{n+1} - u_n$ à l’aide de la forme explicite.
+:::
+
+::: etape Différence de deux termes consécutifs
+Pour tout entier naturel $n$ :
+
+$$
+\begin{aligned}
+u_{n+1} - u_n &= 20 \times 0{,}85^n - 20 \times 0{,}85^{n+1} \\
+&= 20 \times 0{,}85^n \times (1 - 0{,}85) \\
+&= 3 \times 0{,}85^n
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Pour tout $n$, $0{,}85^n \gt 0$, donc $u_{n+1} - u_n \gt 0$.
+:::
+
+::: resultat
+La suite $(u_n)$ est strictement croissante : le nombre d’abonnés augmente chaque année.
+:::
+
+::: attention Erreur fréquente
+Conclure « $0{,}85 \lt 1$, donc $(u_n)$ est décroissante » : c’est la suite $(0{,}85^n)$ qui décroît ; multipliée par $-20$, elle donne une suite croissante.
+:::
+
+## Question 5 : Limite et interprétation
+
+::: methode
+Limite de $q^n$ avec $-1 \lt q \lt 1$, puis opérations sur les limites.
+:::
+
+::: etape Limite de $0{,}85^n$
+$-1 \lt 0{,}85 \lt 1$, donc $\lim\limits_{n \to +\infty} 0{,}85^n = 0$.
+:::
+
+::: etape Limite de $u_n$
+Par produit puis par somme : $\lim\limits_{n \to +\infty} u_n = 40 - 20 \times 0 = 40$.
+:::
+
+::: resultat
+$\lim\limits_{n \to +\infty} u_n = 40$ : à long terme, le nombre d’abonnés se rapproche de $40$ milliers, sans jamais les atteindre, car $u_n = 40 - 20 \times 0{,}85^n \lt 40$.
+:::
+
+::: attention Erreur fréquente
+Répondre que la limite est $+\infty$ parce que la suite est croissante : une suite croissante **majorée** (ici par $40$) converge.
+:::
+
+[IMAGE_2]
+
+::: retenir
+$40$ est la solution de $\ell = 0{,}85\,\ell + 6$ : c’est l’effectif d’équilibre, pour lequel les départs ($0{,}15 \times 40 = 6$ milliers) compensent exactement les arrivées.
+:::
+
+## Question 6 : Algorithme de seuil
+
+::: methode
+La boucle `while` tourne **tant que** l’objectif n’est pas atteint, c’est-à-dire tant que $u \le 39$ ; à chaque tour, on calcule le terme suivant et on augmente $n$ de $1$.
+:::
+
+::: etape Compléter le programme
+```python
+def premier_rang():
+    n = 0
+    u = 20
+    while u <= 39:
+        u = 0.85 * u + 6
+        n = n + 1
+    return n
+```
+
+La boucle se termine, car $(u_n)$ tend vers $40$, qui est supérieur à $39$.
+:::
+
+::: etape Valeurs autour du seuil
+Avec la forme explicite, $u_n \gt 39$ équivaut à $20 \times 0{,}85^n \lt 1$, soit $0{,}85^n \lt 0{,}05$.
+
+| $n$ | $0{,}85^n$ (valeur approchée) | $u_n$ (valeur approchée) |
+|---|---|---|
+| $17$ | $0{,}063\,1$ | $38{,}738$ |
+| $18$ | $0{,}053\,6$ | $38{,}927$ |
+| $19$ | $0{,}045\,6$ | $39{,}088$ |
+:::
+
+::: resultat
+La fonction renvoie $19$ : l’objectif est atteint au 1er janvier de l’année $2026 + 19 = 2045$.
+:::
+
+::: attention Erreur fréquente
+Écrire `while u > 39:` : comme $u_0 = 20$, la condition est fausse dès le départ, la boucle ne tourne jamais et la fonction renvoie $0$.
+:::
+
+::: retenir
+Au chapitre sur la fonction logarithme, on résoudra $0{,}85^n \lt 0{,}05$ par le calcul : on trouvera $n \gt \dfrac{\ln 0{,}05}{\ln 0{,}85}$, soit $n \gt 18{,}4$ environ.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $u_1 = 23$ et $u_2 = 25{,}55$ ; il reste $0{,}85\,u_n$ abonnés et $6$ milliers s’ajoutent.
+2. $v_{n+1} = 0{,}85\,v_n$ : $(v_n)$ est géométrique de raison $0{,}85$, avec $v_0 = -20$.
+3. $u_n = 40 - 20 \times 0{,}85^n$.
+4. $u_{n+1} - u_n = 3 \times 0{,}85^n \gt 0$ : $(u_n)$ est strictement croissante.
+5. $\lim\limits_{n \to +\infty} u_n = 40$ : le nombre d’abonnés se rapproche de $40$ milliers.
+6. Condition `u <= 39`, affectation `u = 0.85 * u + 6` ; la fonction renvoie $19$, soit l’année $2045$.
+
+===
+
+=== Problème - Limites infinies par comparaison et inégalité de Bernoulli
+Id: 7130
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans ce problème, on obtient des limites infinies **par comparaison** : on minore la suite étudiée par une suite dont on sait qu’elle tend vers $+\infty$.
+
+1. Soit $a$ un réel strictement positif. Démontrer par récurrence que, pour tout entier naturel $n$, $(1 + a)^n \ge 1 + na$ (inégalité de Bernoulli).
+2. En déduire la limite de la suite $\left(1{,}02^n\right)$.
+3. À l’aide de l’inégalité de Bernoulli, trouver un entier $n$ tel que $1{,}02^n \ge 2$. À la calculatrice, déterminer le plus petit entier $n$ qui convient, puis comparer les deux résultats.
+4. Déterminer $\lim\limits_{n \to +\infty} \left(\sqrt{n} + \cos n\right)$.
+5. On considère la suite $(w_n)$ définie par $w_0 = 1$ et, pour tout entier naturel $n$, $w_{n+1} = w_n + \dfrac{1}{w_n}$. Démontrer que, pour tout entier naturel $n$, $w_n$ est bien défini et $w_n \ge 1$, puis que la suite $(w_n)$ est croissante.
+6. Démontrer que, pour tout entier naturel $n$, $w_{n+1}^2 \ge w_n^2 + 2$, puis que $w_n^2 \ge 1 + 2n$. En déduire la limite de la suite $(w_n)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Inégalité de Bernoulli
+
+::: methode
+Récurrence sur $n$ avec $P(n)$ : « $(1 + a)^n \ge 1 + na$ », le réel $a \gt 0$ étant fixé.
+:::
+
+::: etape Initialisation
+Pour $n = 0$ : $(1 + a)^0 = 1$ et $1 + 0 \times a = 1$. On a bien $1 \ge 1$ : $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $(1 + a)^k \ge 1 + ka$ pour un entier naturel $k$. Comme $1 + a \gt 0$, on peut multiplier les deux membres par $1 + a$ sans changer le sens de l’inégalité :
+
+$$
+\begin{aligned}
+(1 + a)^{k+1} &\ge (1 + ka)(1 + a) \\
+&= 1 + a + ka + ka^2 \\
+&= 1 + (k + 1)a + ka^2
+\end{aligned}
+$$
+
+Or $ka^2 \ge 0$, donc $(1 + a)^{k+1} \ge 1 + (k + 1)a$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout réel $a \gt 0$ et tout entier naturel $n$ : $(1 + a)^n \ge 1 + na$.
+:::
+
+::: attention Erreur fréquente
+Multiplier l’inégalité par $1 + a$ sans dire pourquoi c’est permis : on ne garde le sens d’une inégalité qu’en multipliant par un nombre **positif**, ici $1 + a \gt 0$.
+:::
+
+## Question 2 : Limite de la suite $\left(1{,}02^n\right)$
+
+::: methode
+Appliquer l’inégalité de Bernoulli avec $a = 0{,}02$, puis le théorème de comparaison.
+:::
+
+::: etape Minorer
+Avec $a = 0{,}02 \gt 0$ : pour tout entier naturel $n$, $1{,}02^n \ge 1 + 0{,}02\,n$.
+:::
+
+::: etape Limite de la suite qui minore
+$0{,}02 \gt 0$, donc $\lim\limits_{n \to +\infty} (1 + 0{,}02\,n) = +\infty$.
+:::
+
+::: resultat
+Par comparaison, $\lim\limits_{n \to +\infty} 1{,}02^n = +\infty$.
+:::
+
+::: attention Erreur fréquente
+Croire que $1{,}02^n$ reste proche de $1$ parce que $1{,}02$ est proche de $1$ : toute raison $q \gt 1$, même très proche de $1$, donne une limite égale à $+\infty$.
+:::
+
+## Question 3 : Un rang à partir duquel $1{,}02^n \ge 2$
+
+::: methode
+Résoudre $1 + 0{,}02\,n \ge 2$ : tout entier qui vérifie cette inégalité vérifie aussi $1{,}02^n \ge 2$, grâce à l’inégalité de Bernoulli.
+:::
+
+::: etape Avec l’inégalité de Bernoulli
+$$
+\begin{aligned}
+1 + 0{,}02\,n \ge 2 &\iff 0{,}02\,n \ge 1 \\
+&\iff n \ge 50
+\end{aligned}
+$$
+
+Pour $n = 50$ : $1{,}02^{50} \ge 1 + 0{,}02 \times 50 = 2$.
+:::
+
+::: etape À la calculatrice
+| $n$ | $1{,}02^n$ (valeur approchée) |
+|---|---|
+| $35$ | $1{,}999\,9$ |
+| $36$ | $2{,}039\,9$ |
+| $50$ | $2{,}691\,6$ |
+:::
+
+::: resultat
+L’inégalité de Bernoulli garantit $1{,}02^n \ge 2$ pour $n = 50$ ; le plus petit entier qui convient est en réalité $n = 36$. Bernoulli donne un rang **suffisant**, pas le plus petit.
+:::
+
+::: attention Erreur fréquente
+Conclure que $50$ est le plus petit rang : la droite $1 + 0{,}02\,n$ est en dessous des termes $1{,}02^n$, elle atteint $2$ plus tard qu’eux.
+:::
+
+[IMAGE_1]
+
+::: retenir
+La minoration de Bernoulli est **affine** (une droite), alors que $1{,}02^n$ croît de plus en plus vite : l’écart entre les deux grandit avec $n$.
+:::
+
+## Question 4 : Limite de $\sqrt{n} + \cos n$
+
+::: methode
+La suite $(\cos n)$ n’a pas de limite : on la minore par $-1$, puis on utilise le théorème de comparaison.
+:::
+
+::: etape Minorer
+Pour tout entier naturel $n$, $\cos n \ge -1$, donc $\sqrt{n} + \cos n \ge \sqrt{n} - 1$.
+:::
+
+::: etape Limite de la suite qui minore
+$\lim\limits_{n \to +\infty} \sqrt{n} = +\infty$, donc $\lim\limits_{n \to +\infty} \left(\sqrt{n} - 1\right) = +\infty$.
+:::
+
+::: resultat
+Par comparaison, $\lim\limits_{n \to +\infty} \left(\sqrt{n} + \cos n\right) = +\infty$.
+:::
+
+::: attention Erreur fréquente
+Conclure « pas de limite » parce que $(\cos n)$ n’en a pas : un terme borné ajouté à une suite qui tend vers $+\infty$ ne l’empêche pas de tendre vers $+\infty$.
+:::
+
+## Question 5 : $(w_n)$ est bien définie, minorée par $1$ et croissante
+
+::: methode
+Récurrence avec $P(n)$ : « $w_n$ est défini et $w_n \ge 1$ » ; puis signe de $w_{n+1} - w_n$.
+:::
+
+::: etape Initialisation
+$w_0 = 1$, donc $w_0$ est défini et $w_0 \ge 1$ : $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $w_k$ défini et $w_k \ge 1$ pour un entier naturel $k$. Alors $w_k \neq 0$, donc $w_{k+1} = w_k + \dfrac{1}{w_k}$ est défini. De plus $\dfrac{1}{w_k} \gt 0$, donc $w_{k+1} \gt w_k \ge 1$ : $P(k + 1)$ est vraie.
+:::
+
+::: etape Sens de variation
+Pour tout entier naturel $n$, $w_{n+1} - w_n = \dfrac{1}{w_n} \gt 0$, car $w_n \ge 1$.
+:::
+
+::: resultat
+Pour tout entier naturel $n$, $w_n$ est défini et $w_n \ge 1$ ; la suite $(w_n)$ est strictement croissante.
+:::
+
+::: attention Erreur fréquente
+Conclure « croissante, donc de limite $+\infty$ » : une suite croissante peut converger si elle est majorée. Il faut un argument de plus : c’est l’objet de la question 6.
+:::
+
+## Question 6 : Minoration de $w_n^2$ et limite de $(w_n)$
+
+::: methode
+Élever au carré la relation de récurrence, faire une récurrence sur $P(n)$ : « $w_n^2 \ge 1 + 2n$ », puis conclure par comparaison.
+:::
+
+::: etape Carré de $w_{n+1}$
+Pour tout entier naturel $n$ :
+
+$$
+\begin{aligned}
+w_{n+1}^2 &= \left(w_n + \frac{1}{w_n}\right)^2 \\
+&= w_n^2 + 2 + \frac{1}{w_n^2}
+\end{aligned}
+$$
+
+Comme $\dfrac{1}{w_n^2} \gt 0$, on obtient $w_{n+1}^2 \ge w_n^2 + 2$.
+:::
+
+::: etape Récurrence
+Initialisation : $w_0^2 = 1$ et $1 + 2 \times 0 = 1$, donc $w_0^2 \ge 1 + 2 \times 0$.
+
+Hérédité : si $w_k^2 \ge 1 + 2k$, alors $w_{k+1}^2 \ge w_k^2 + 2 \ge 1 + 2k + 2$, c’est-à-dire $w_{k+1}^2 \ge 1 + 2(k + 1)$.
+
+Donc, pour tout entier naturel $n$, $w_n^2 \ge 1 + 2n$.
+:::
+
+::: etape Revenir à $w_n$
+$w_n \ge 1 \gt 0$ et la fonction racine carrée est croissante sur $[0\,;+\infty[$, donc $w_n \ge \sqrt{1 + 2n}$. Or $\lim\limits_{n \to +\infty} \sqrt{1 + 2n} = +\infty$.
+:::
+
+::: resultat
+Par comparaison, $\lim\limits_{n \to +\infty} w_n = +\infty$.
+:::
+
+::: attention Erreur fréquente
+Passer de $w_n^2 \ge 1 + 2n$ à $w_n \ge \sqrt{1 + 2n}$ sans préciser que $w_n \ge 0$ : pour un nombre négatif, ce serait faux ; par exemple $(-3)^2 \ge 4$, mais $-3 \lt 2$.
+:::
+
+[IMAGE_2]
+
+::: retenir
+Autre argument : si $(w_n)$ convergeait vers un réel $\ell$, on aurait $\ell \ge 1$ et $\ell = \ell + \dfrac{1}{\ell}$, soit $\dfrac{1}{\ell} = 0$, ce qui est impossible. Or une suite croissante qui ne converge pas tend vers $+\infty$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Hérédité : $(1 + a)^{k+1} \ge 1 + (k + 1)a + ka^2$, et $ka^2 \ge 0$.
+2. $1{,}02^n \ge 1 + 0{,}02\,n$, qui tend vers $+\infty$ : la limite est $+\infty$.
+3. Bernoulli : $n = 50$ convient ; le plus petit rang est $n = 36$.
+4. $\sqrt{n} + \cos n \ge \sqrt{n} - 1$ : la limite est $+\infty$.
+5. $w_n \ge 1$ par récurrence, et $w_{n+1} - w_n = \frac{1}{w_n} \gt 0$ : $(w_n)$ est croissante.
+6. $w_n \ge \sqrt{1 + 2n}$, donc $\lim\limits_{n \to +\infty} w_n = +\infty$.
+
+===
+
+=== Type bac - Limites, gendarmes et suite récurrente
+Id: 1171
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+## Partie A : Limites usuelles et opérations
+
+1. Déterminer $\lim\limits_{n \to +\infty} \dfrac{2n^2 + 3n - 1}{n^2 + 5}$.
+
+2. Déterminer $\lim\limits_{n \to +\infty} \left(n^3 - 2n^2\right)$.
+
+3. Soit $(u_n)$ la suite géométrique définie par $u_n = 3 \times \left(\dfrac{2}{3}\right)^n$. Déterminer $\lim\limits_{n \to +\infty} u_n$.
+
+## Partie B : Théorème des gendarmes
+
+4. Déterminer $\lim\limits_{n \to +\infty} \dfrac{2n + \sin n}{n + 1}$.
+
+5. Déterminer $\lim\limits_{n \to +\infty} \dfrac{n^2 - 1}{n^2 + \cos n}$.
+
+## Partie C : Suite récurrente et convergence
+
+On considère la suite $(v_n)$ définie par $v_0 = 0$ et, pour tout entier naturel $n$, $v_{n+1} = \dfrac{v_n + 3}{4}$.
+
+6. Montrer par récurrence que, pour tout entier naturel $n$, $0 \le v_n \le 1$.
+
+7. Montrer que la suite $(v_n)$ est croissante.
+
+8. En déduire que la suite $(v_n)$ converge, puis déterminer sa limite.
+
+9. La figure ci-dessous montre la droite $\mathcal{D}$ d’équation $y = \dfrac{x + 3}{4}$ et la droite $\Delta$ d’équation $y = x$. Construire sur l’axe des abscisses les termes $v_1$ et $v_2$, sans les calculer. Le tracé est-il cohérent avec la question 8 ?
+
+[IMAGE_1]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Limite de $\dfrac{2n^2 + 3n - 1}{n^2 + 5}$
+
+::: methode
+Forme $\frac{\infty}{\infty}$ : factoriser par le terme de plus haut degré.
+:::
+
+::: etape Factoriser par $n^2$
+Pour $n \ge 1$ :
+
+$$
+\begin{aligned}
+\frac{2n^2 + 3n - 1}{n^2 + 5} &= \frac{n^2\left(2 + \frac{3}{n} - \frac{1}{n^2}\right)}{n^2\left(1 + \frac{5}{n^2}\right)} \\
+&= \frac{2 + \frac{3}{n} - \frac{1}{n^2}}{1 + \frac{5}{n^2}}
+\end{aligned}
+$$
+:::
+
+::: etape Passer à la limite
+$\dfrac{3}{n}$, $\dfrac{1}{n^2}$ et $\dfrac{5}{n^2}$ tendent vers $0$ : le numérateur tend vers $2$ et le dénominateur vers $1$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} \frac{2n^2 + 3n - 1}{n^2 + 5} = 2$$
+:::
+
+::: attention Erreur fréquente
+Garder seulement les termes de plus haut degré sans justification (« $\frac{2n^2}{n^2} = 2$ ») : il faut factoriser, puis donner la limite de chaque quotient restant ; cette rédaction est exigée au bac.
+:::
+
+## Question 2 : Limite de $n^3 - 2n^2$
+
+::: methode
+Forme $\infty - \infty$ : factoriser par le terme prépondérant.
+:::
+
+::: etape Factoriser par $n^3$
+Pour $n \ge 1$ : $n^3 - 2n^2 = n^3\left(1 - \dfrac{2}{n}\right)$.
+:::
+
+::: etape Limite du produit
+$\lim\limits_{n \to +\infty} n^3 = +\infty$ et $\lim\limits_{n \to +\infty} \left(1 - \dfrac{2}{n}\right) = 1 \gt 0$, donc le produit tend vers $+\infty$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} \left(n^3 - 2n^2\right) = +\infty$$
+:::
+
+::: attention Erreur fréquente
+Écrire « $+\infty - \infty = 0$ » : c’est une forme indéterminée. Ici, la factorisation par $n^3$ montre que la limite est $+\infty$.
+:::
+
+## Question 3 : Limite de $u_n = 3 \times \left(\dfrac{2}{3}\right)^n$
+
+::: methode
+Limite de $q^n$ selon la valeur de $q$.
+:::
+
+::: etape Limite de $q^n$
+$q = \dfrac{2}{3}$ et $-1 \lt \dfrac{2}{3} \lt 1$, donc $\lim\limits_{n \to +\infty} \left(\dfrac{2}{3}\right)^n = 0$.
+:::
+
+::: etape Produit par un réel
+$\lim\limits_{n \to +\infty} u_n = 3 \times 0 = 0$.
+:::
+
+::: resultat
+$$\lim_{n \to +\infty} u_n = 0$$
+:::
+
+::: attention Erreur fréquente
+Conclure $+\infty$ parce que le facteur $3$ est plus grand que $1$ : c’est la raison $q = \frac{2}{3}$ qui décide de la limite, pas le facteur devant.
+:::
+
+## Question 4 : Limite de $\dfrac{2n + \sin n}{n + 1}$
+
+::: methode
+Encadrer $\sin n$, puis appliquer le théorème des gendarmes.
+:::
+
+::: etape Encadrer la suite
+Pour tout $n$, $-1 \le \sin n \le 1$, donc $2n - 1 \le 2n + \sin n \le 2n + 1$. On divise par $n + 1 \gt 0$ :
+
+$$\frac{2n - 1}{n + 1} \le \frac{2n + \sin n}{n + 1} \le \frac{2n + 1}{n + 1}$$
+:::
+
+::: etape Limites des suites qui encadrent
+Pour $n \ge 1$ :
+
+$$
+\begin{aligned}
+\frac{2n - 1}{n + 1} &= \frac{2 - \frac{1}{n}}{1 + \frac{1}{n}} \\
+\frac{2n + 1}{n + 1} &= \frac{2 + \frac{1}{n}}{1 + \frac{1}{n}}
+\end{aligned}
+$$
+
+Ces deux suites tendent vers $\dfrac{2}{1} = 2$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{2n + \sin n}{n + 1} = 2$$
+:::
+
+::: attention Erreur fréquente
+Encadrer le numérateur puis conclure aussitôt : il faut diviser les trois membres par $n + 1 \gt 0$, puis vérifier que les deux suites qui encadrent ont **la même** limite.
+:::
+
+[IMAGE_3]
+
+## Question 5 : Limite de $\dfrac{n^2 - 1}{n^2 + \cos n}$
+
+::: methode
+Encadrer le dénominateur, puis passer aux inverses.
+:::
+
+::: etape Encadrer le dénominateur
+Pour tout $n$, $-1 \le \cos n \le 1$, donc $n^2 - 1 \le n^2 + \cos n \le n^2 + 1$.
+:::
+
+::: etape Passer aux inverses
+Pour $n \ge 2$, $n^2 - 1 \gt 0$ : les trois membres sont strictement positifs. La fonction inverse est décroissante sur $]0\,;+\infty[$, donc :
+
+$$\frac{1}{n^2 + 1} \le \frac{1}{n^2 + \cos n} \le \frac{1}{n^2 - 1}$$
+
+On multiplie par $n^2 - 1 \gt 0$ :
+
+$$\frac{n^2 - 1}{n^2 + 1} \le \frac{n^2 - 1}{n^2 + \cos n} \le 1$$
+:::
+
+::: etape Limite de la suite minorante
+$$\frac{n^2 - 1}{n^2 + 1} = \frac{1 - \frac{1}{n^2}}{1 + \frac{1}{n^2}}$$
+
+Elle tend vers $1$, comme la suite constante $1$.
+:::
+
+::: resultat
+D’après le théorème des gendarmes :
+$$\lim_{n \to +\infty} \frac{n^2 - 1}{n^2 + \cos n} = 1$$
+:::
+
+::: attention Erreur fréquente
+Garder le sens des inégalités en passant aux inverses : pour des nombres strictement positifs, l’ordre **change**.
+:::
+
+## Question 6 : Montrer que $0 \le v_n \le 1$
+
+::: methode
+Raisonnement par récurrence, avec $P(n)$ : « $0 \le v_n \le 1$ ».
+:::
+
+::: etape Initialisation
+$v_0 = 0$ et $0 \le 0 \le 1$ : $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $0 \le v_k \le 1$ pour un entier $k \ge 0$. On ajoute $3$, puis on divise par $4 \gt 0$ :
+
+$$
+\begin{aligned}
+3 \le v_k + 3 &\le 4 \\
+\frac{3}{4} \le \frac{v_k + 3}{4} &\le 1
+\end{aligned}
+$$
+
+Donc $\dfrac{3}{4} \le v_{k+1} \le 1$, et a fortiori $0 \le v_{k+1} \le 1$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier naturel $n$ : $0 \le v_n \le 1$.
+:::
+
+::: attention Erreur fréquente
+Commencer l’hérédité par $v_{k+1}$, ce qu’il faut démontrer : on part de l’hypothèse $0 \le v_k \le 1$ et on lui applique les opérations de la relation de récurrence (ajouter $3$, puis diviser par $4$).
+:::
+
+## Question 7 : Sens de variation de $(v_n)$
+
+::: methode
+Étudier le signe de $v_{n+1} - v_n$.
+:::
+
+::: etape Calculer la différence
+$$
+\begin{aligned}
+v_{n+1} - v_n &= \frac{v_n + 3}{4} - v_n \\
+&= \frac{v_n + 3 - 4v_n}{4} \\
+&= \frac{3(1 - v_n)}{4}
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+D’après la question 6, $v_n \le 1$, donc $1 - v_n \ge 0$ et $v_{n+1} - v_n \ge 0$.
+:::
+
+::: resultat
+Pour tout $n$, $v_{n+1} \ge v_n$ : la suite $(v_n)$ est croissante.
+:::
+
+::: attention Erreur fréquente
+Affirmer que $\frac{3(1 - v_n)}{4}$ est positif sans dire pourquoi : le signe vient de $v_n \le 1$, démontré à la question 6, qu’il faut citer.
+:::
+
+## Question 8 : Convergence et limite
+
+::: methode
+Théorème de convergence monotone, puis passage à la limite dans la relation de récurrence.
+:::
+
+::: etape Convergence
+$(v_n)$ est croissante (question 7) et majorée par $1$ (question 6) : d’après le théorème de convergence monotone, elle converge vers un réel $\ell$.
+:::
+
+::: etape Équation vérifiée par $\ell$
+$\lim\limits_{n \to +\infty} v_{n+1} = \ell$ et, par opérations, $\lim\limits_{n \to +\infty} \dfrac{v_n + 3}{4} = \dfrac{\ell + 3}{4}$. Par unicité de la limite :
+
+$$
+\begin{aligned}
+\ell = \frac{\ell + 3}{4} &\iff 4\ell = \ell + 3 \\
+&\iff 3\ell = 3 \\
+&\iff \ell = 1
+\end{aligned}
+$$
+:::
+
+::: resultat
+La suite $(v_n)$ converge et $\lim\limits_{n \to +\infty} v_n = 1$.
+:::
+
+::: attention Erreur fréquente
+Affirmer que la limite est $1$ parce que $1$ est un majorant : un majorant n’est pas forcément la limite ; c’est l’équation $\ell = \frac{\ell + 3}{4}$ qui donne $\ell = 1$.
+:::
+
+::: retenir
+La limite d’une suite $v_{n+1} = f(v_n)$ qui converge, avec $f$ continue, est solution de l’équation $f(\ell) = \ell$.
+:::
+
+## Question 9 : Construction graphique des premiers termes
+
+::: methode
+Méthode de l’escalier : de $v_n$ sur l’axe des abscisses, on monte jusqu’à $\mathcal{D}$ (on lit l’ordonnée $v_{n+1}$), puis on rejoint horizontalement $\Delta$ pour reporter $v_{n+1}$ sur l’axe des abscisses.
+:::
+
+::: etape Construire $v_1$
+On part de $v_0 = 0$ : le point de $\mathcal{D}$ d’abscisse $0$ a pour ordonnée $v_1 = \dfrac{3}{4}$. On rejoint $\Delta$ horizontalement, puis on descend jusqu’à l’axe des abscisses pour placer $v_1$.
+:::
+
+::: etape Construire $v_2$
+On recommence à partir de $v_1$. La marche suivante est plus petite : $v_2 = \dfrac{0{,}75 + 3}{4} = 0{,}937\,5$.
+:::
+
+::: resultat
+Les termes $v_0 \lt v_1 \lt v_2$ montent vers l’abscisse du point d’intersection de $\mathcal{D}$ et de $\Delta$, qui vaut $1$ (solution de $x = \frac{x + 3}{4}$) : c’est cohérent avec la question 8, la suite est croissante et de limite $1$.
+:::
+
+::: attention Erreur fréquente
+Prolonger l’escalier au-delà du point d’intersection : d’après la question 6, tous les termes restent inférieurs ou égaux à $1$, l’escalier ne dépasse jamais ce point.
+:::
+
+[IMAGE_2]
+
+::: retenir
+L’escalier (en vert) monte vers le point d’intersection de la droite $y = \frac{x + 3}{4}$ et de la droite $y = x$ : son abscisse est la limite $\ell = 1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+**Partie A**
+
+1. $2$
+2. $+\infty$
+3. $0$, car $-1 \lt \frac{2}{3} \lt 1$
+
+**Partie B**
+
+4. $2$ (gendarmes avec $\frac{2n - 1}{n + 1}$ et $\frac{2n + 1}{n + 1}$)
+5. $1$ (gendarmes avec $\frac{n^2 - 1}{n^2 + 1}$ et $1$)
+
+**Partie C**
+
+6. Par récurrence, $0 \le v_n \le 1$ pour tout $n$.
+7. $v_{n+1} - v_n = \frac{3(1 - v_n)}{4} \ge 0$ : $(v_n)$ est croissante.
+8. Croissante et majorée, donc convergente ; $\ell = \frac{\ell + 3}{4}$ donne $\ell = 1$.
+9. L’escalier monte vers l’intersection de $\mathcal{D}$ et de $\Delta$, d’abscisse $1$ : cohérent avec la question 8.
+
+===
+
+=== Type bac - Suite définie par une fonction : conjecture, récurrence et algorithme
+Id: 7131
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la fonction $f$ définie sur $[0\,;+\infty[$ par $f(x) = 5 - \dfrac{4}{x + 1}$, et la suite $(u_n)$ définie par $u_0 = 1$ et, pour tout entier naturel $n$, $u_{n+1} = f(u_n)$.
+
+On a tracé ci-dessous la courbe $\mathcal{C}_f$ de la fonction $f$ et la droite $\Delta$ d’équation $y = x$.
+
+[IMAGE_1]
+
+## Partie A : Conjectures
+
+1. Construire sur l’axe des abscisses les termes $u_1$ et $u_2$, sans les calculer. Quelles conjectures peut-on faire sur le sens de variation et sur la convergence de la suite $(u_n)$ ?
+
+2. Calculer $u_1$ et $u_2$.
+
+## Partie B : Étude de la suite
+
+3. Démontrer que la fonction $f$ est croissante sur $[0\,;+\infty[$.
+
+4. Démontrer par récurrence que, pour tout entier naturel $n$, $1 \le u_n \le u_{n+1} \le 5$.
+
+5. En déduire que la suite $(u_n)$ converge. On note $\ell$ sa limite.
+
+6. Démontrer que $\ell = 2 + \sqrt{5}$.
+
+## Partie C : Algorithme
+
+On admet que, pour tout entier naturel $n$, $u_n \le \ell$ : une suite croissante qui converge est majorée par sa limite.
+
+7. Compléter la fonction Python ci-dessous pour qu’elle renvoie le plus petit entier $n$ tel que $\ell - u_n \lt e$.
+
+```python
+from math import sqrt
+
+def rang(e):
+    n = 0
+    u = 1
+    while ...:
+        u = ...
+        n = n + 1
+    return n
+```
+
+8. Donner les valeurs renvoyées par `rang(0.001)` et par `rang(0.0001)`.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Construction graphique et conjectures
+
+::: methode
+Méthode de l’escalier : de $u_n$ sur l’axe des abscisses, on monte jusqu’à $\mathcal{C}_f$ (on lit l’ordonnée $u_{n+1} = f(u_n)$), puis on rejoint horizontalement la droite $\Delta$ pour reporter $u_{n+1}$ en abscisse.
+:::
+
+::: etape Construire $u_1$
+Depuis $u_0 = 1$, on monte verticalement jusqu’à $\mathcal{C}_f$ : l’ordonnée du point atteint est $f(1) = u_1$. On rejoint $\Delta$ horizontalement, puis on descend en pointillés : on place $u_1$ sur l’axe des abscisses.
+:::
+
+::: etape Construire $u_2$
+On recommence à partir de $u_1$. Les marches de l’escalier rétrécissent et se rapprochent du point d’intersection de $\mathcal{C}_f$ et de $\Delta$, dont l’abscisse vaut environ $4{,}2$.
+:::
+
+::: resultat
+Conjectures : la suite $(u_n)$ est croissante et converge vers l’abscisse du point d’intersection de $\mathcal{C}_f$ et de $\Delta$, environ $4{,}2$.
+:::
+
+::: attention Erreur fréquente
+Placer $u_1$ sur l’axe des ordonnées et s’arrêter là : sans le report par la droite $\Delta$, on ne peut pas construire le terme suivant.
+:::
+
+[IMAGE_2]
+
+::: retenir
+L’escalier monte quand la courbe $\mathcal{C}_f$ est au-dessus de la droite $\Delta$ ; il s’arrête au point d’intersection, dont l’abscisse est la limite.
+:::
+
+## Question 2 : Calcul de $u_1$ et de $u_2$
+
+::: methode
+Appliquer $u_{n+1} = f(u_n)$ avec $n = 0$, puis avec $n = 1$.
+:::
+
+::: etape Calculs
+$$
+\begin{aligned}
+u_1 = f(1) &= 5 - \frac{4}{2} = 3 \\
+u_2 = f(3) &= 5 - \frac{4}{4} = 4
+\end{aligned}
+$$
+:::
+
+::: resultat
+$u_1 = 3$ et $u_2 = 4$, ce qui confirme la lecture graphique.
+:::
+
+::: attention Erreur fréquente
+Calculer $u_2 = f(2)$ : on applique $f$ au terme précédent, $u_2 = f(u_1) = f(3)$, et non à l’indice $2$.
+:::
+
+## Question 3 : Sens de variation de $f$
+
+::: methode
+Dériver $x \mapsto \dfrac{1}{x + 1}$ avec la formule $\left(\dfrac{1}{v}\right)' = -\dfrac{v'}{v^2}$, où $v(x) = x + 1$.
+:::
+
+::: etape Dérivée
+$f$ est dérivable sur $[0\,;+\infty[$, car $x + 1 \neq 0$, et pour tout $x \ge 0$ :
+
+$$f'(x) = -4 \times \left(-\frac{1}{(x + 1)^2}\right) = \frac{4}{(x + 1)^2}$$
+:::
+
+::: etape Signe
+Pour tout $x \ge 0$, $(x + 1)^2 \gt 0$, donc $f'(x) \gt 0$.
+:::
+
+::: resultat
+La fonction $f$ est strictement croissante sur $[0\,;+\infty[$.
+:::
+
+::: attention Erreur fréquente
+Trouver $f'(x) = -\dfrac{4}{(x + 1)^2}$ en oubliant un signe : on dérive $-4 \times \dfrac{1}{x + 1}$, et les deux signes « $-$ » donnent un « $+$ ».
+:::
+
+## Question 4 : Encadrement par récurrence
+
+::: methode
+Récurrence avec $P(n)$ : « $1 \le u_n \le u_{n+1} \le 5$ ». Dans l’hérédité, on applique à l’encadrement la fonction $f$, qui est croissante : elle conserve l’ordre.
+:::
+
+::: etape Initialisation
+$u_0 = 1$ et $u_1 = 3$ : on a bien $1 \le 1 \le 3 \le 5$, donc $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $1 \le u_k \le u_{k+1} \le 5$ pour un entier naturel $k$. Ces nombres sont dans $[0\,;+\infty[$, où $f$ est croissante (question 3), donc :
+
+$$f(1) \le f(u_k) \le f(u_{k+1}) \le f(5)$$
+
+Or $f(1) = 3$ et $f(5) = 5 - \frac{4}{6} = \frac{13}{3}$, donc :
+
+$$3 \le u_{k+1} \le u_{k+2} \le \frac{13}{3}$$
+
+Comme $1 \le 3$ et $\frac{13}{3} \le 5$, on a bien $1 \le u_{k+1} \le u_{k+2} \le 5$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+Par récurrence, pour tout entier naturel $n$ : $1 \le u_n \le u_{n+1} \le 5$.
+:::
+
+::: attention Erreur fréquente
+Appliquer $f$ à l’encadrement sans citer la croissance de $f$ : c’est elle qui garantit que l’ordre est conservé ; une fonction décroissante l’inverserait.
+:::
+
+## Question 5 : Convergence de la suite
+
+::: methode
+Théorème de convergence monotone : toute suite croissante et majorée converge.
+:::
+
+::: etape Monotonie et majoration
+D’après la question 4, pour tout entier naturel $n$ : $u_n \le u_{n+1}$, donc $(u_n)$ est croissante ; et $u_n \le 5$, donc $(u_n)$ est majorée par $5$.
+:::
+
+::: resultat
+La suite $(u_n)$ est croissante et majorée : elle converge vers un réel $\ell$. Par passage à la limite dans $1 \le u_n \le 5$, on a $1 \le \ell \le 5$.
+:::
+
+::: attention Erreur fréquente
+Affirmer que $\ell = 5$ parce que $5$ est un majorant : la suite converge, mais rien ne dit encore vers quelle valeur ; la question 6 montre que $\ell \approx 4{,}24$.
+:::
+
+## Question 6 : Valeur de la limite
+
+::: methode
+La fonction $f$ est continue sur $[0\,;+\infty[$, donc la limite $\ell$ vérifie $f(\ell) = \ell$. On résout cette équation, puis on garde la solution compatible avec $1 \le \ell \le 5$.
+:::
+
+::: etape Équation vérifiée par $\ell$
+Comme $\ell \ge 1$, on a $\ell + 1 \gt 0$ et on peut multiplier par $\ell + 1$ :
+
+$$
+\begin{aligned}
+5 - \frac{4}{\ell + 1} = \ell &\iff 5(\ell + 1) - 4 = \ell(\ell + 1) \\
+&\iff 5\ell + 1 = \ell^2 + \ell \\
+&\iff \ell^2 - 4\ell - 1 = 0
+\end{aligned}
+$$
+:::
+
+::: etape Résolution
+Le discriminant vaut $(-4)^2 - 4 \times 1 \times (-1) = 20$, et $\sqrt{20} = 2\sqrt{5}$. Les solutions sont :
+
+$$
+\begin{aligned}
+\frac{4 - 2\sqrt{5}}{2} &= 2 - \sqrt{5} \\
+\frac{4 + 2\sqrt{5}}{2} &= 2 + \sqrt{5}
+\end{aligned}
+$$
+:::
+
+::: etape Choisir la bonne solution
+$2 - \sqrt{5} \approx -0{,}24$ n’est pas dans $[1\,;5]$, alors que $2 + \sqrt{5} \approx 4{,}24$ l’est.
+:::
+
+::: resultat
+$\ell = 2 + \sqrt{5} \approx 4{,}236$, ce qui confirme la conjecture de la partie A.
+:::
+
+::: attention Erreur fréquente
+Écrire $f(\ell) = \ell$ sans justification : il faut que $(u_n)$ converge (question 5) **et** que $f$ soit continue en $\ell$.
+:::
+
+## Question 7 : Compléter l’algorithme
+
+::: methode
+Comme $u_n \le \ell$, l’écart à la limite est $\ell - u_n$. La boucle tourne **tant que** cet écart est supérieur ou égal à $e$ ; dans la boucle, on calcule le terme suivant.
+:::
+
+::: etape Programme complété
+```python
+from math import sqrt
+
+def rang(e):
+    n = 0
+    u = 1
+    while 2 + sqrt(5) - u >= e:
+        u = 5 - 4 / (u + 1)
+        n = n + 1
+    return n
+```
+:::
+
+::: etape Pourquoi la boucle s’arrête
+$(u_n)$ converge vers $\ell$, donc l’écart $\ell - u_n$ devient inférieur à n’importe quel $e \gt 0$ à partir d’un certain rang.
+:::
+
+::: resultat
+Condition de la boucle : `2 + sqrt(5) - u >= e` ; affectation : `u = 5 - 4 / (u + 1)`.
+:::
+
+::: attention Erreur fréquente
+Écrire `u = 5 - 4 / (n + 1)` : le terme suivant se calcule à partir du terme **précédent** `u`, pas à partir du rang `n`.
+:::
+
+## Question 8 : Valeurs renvoyées
+
+::: methode
+Faire tourner le programme : calculer les termes successifs et l’écart $\ell - u_n$ jusqu’à ce qu’il passe sous le seuil.
+:::
+
+::: etape Tableau de valeurs
+| $n$ | $u_n$ (valeur approchée) | $\ell - u_n$ |
+|---|---|---|
+| $4$ | $4{,}230\,77$ | $0{,}005\,3$ |
+| $5$ | $4{,}235\,29$ | $0{,}000\,77$ |
+| $6$ | $4{,}235\,96$ | $0{,}000\,11$ |
+| $7$ | $4{,}236\,05$ | $0{,}000\,016$ |
+:::
+
+::: resultat
+`rang(0.001)` renvoie $5$ et `rang(0.0001)` renvoie $7$.
+:::
+
+::: attention Erreur fréquente
+Répondre $6$ pour `rang(0.0001)` : au rang $6$, l’écart vaut environ $0{,}000\,11$, ce qui est encore supérieur à $0{,}000\,1$.
+:::
+
+::: retenir
+D’un rang au suivant, l’écart à la limite est divisé environ par $7$ : un rang de plus suffit souvent pour gagner une décimale.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. L’escalier monte vers l’intersection de $\mathcal{C}_f$ et de $\Delta$ : $(u_n)$ semble croissante et convergente.
+2. $u_1 = 3$ et $u_2 = 4$.
+3. $f'(x) = \frac{4}{(x + 1)^2} \gt 0$ : $f$ est croissante sur $[0\,;+\infty[$.
+4. Récurrence, en appliquant $f$ croissante à $1 \le u_k \le u_{k+1} \le 5$.
+5. $(u_n)$ est croissante et majorée par $5$, donc elle converge.
+6. $\ell^2 - 4\ell - 1 = 0$ et $1 \le \ell \le 5$ donnent $\ell = 2 + \sqrt{5}$.
+7. Condition `2 + sqrt(5) - u >= e`, affectation `u = 5 - 4 / (u + 1)`.
+8. `rang(0.001)` renvoie $5$ et `rang(0.0001)` renvoie $7$.
+
+===
+
+=== Type bac - Vrai ou faux sur les suites
+Id: 7132
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chacune des cinq affirmations suivantes, indiquer si elle est vraie ou fausse, puis justifier la réponse. Une réponse non justifiée ne rapporte aucun point.
+
+1. **Affirmation 1.** Si une suite $(u_n)$ est croissante et majorée par $3$, alors elle converge vers $3$.
+
+2. **Affirmation 2.** Si, pour tout entier naturel $n$, $|u_n - 2| \le \dfrac{3}{n + 1}$, alors la suite $(u_n)$ converge vers $2$.
+
+3. **Affirmation 3.** $\lim\limits_{n \to +\infty} \dfrac{1 + 5^n}{2 + 3^n} = \dfrac{5}{3}$.
+
+4. **Affirmation 4.** On considère la fonction affine $g$ représentée ci-dessous par la droite $\mathcal{D}$, et la suite $(t_n)$ définie par $t_0 = 6$ et, pour tout entier naturel $n$, $t_{n+1} = g(t_n)$. La suite $(t_n)$ est croissante.
+
+[IMAGE_1]
+
+5. **Affirmation 5.** Pour tout entier naturel $n$, $3^n \ge 1 + 2n$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Affirmation 1 (croissante et majorée par 3)
+
+::: methode
+Pour montrer qu’une affirmation générale est fausse, il suffit d’un **contre-exemple** : une suite croissante, majorée par $3$, qui ne converge pas vers $3$.
+:::
+
+::: etape Un contre-exemple
+Soit $u_n = 2 - \frac{1}{n + 1}$. Quand $n$ augmente, le dénominateur $n + 1$ augmente, donc $\frac{1}{n + 1}$ diminue et $u_n$ augmente : la suite est croissante. Pour tout $n$, $u_n \lt 2 \lt 3$ : elle est majorée par $3$.
+:::
+
+::: etape Sa limite
+Comme $\frac{1}{n + 1}$ tend vers $0$, on a $\lim\limits_{n \to +\infty} u_n = 2$, et $2 \neq 3$.
+:::
+
+::: resultat
+**Faux.** Le théorème de convergence monotone dit seulement que la suite converge, vers une limite $\ell \le 3$ qui n’est pas forcément égale à $3$.
+:::
+
+::: attention Erreur fréquente
+Confondre « majorée par $3$ » et « de limite $3$ » : $3$ est **un** majorant ; la suite en a une infinité ($4$, $10$…).
+:::
+
+[IMAGE_2]
+
+## Question 2 : Affirmation 2 (écart à 2 de plus en plus petit)
+
+::: methode
+Traduire la valeur absolue par un encadrement, puis appliquer le théorème des gendarmes.
+:::
+
+::: etape Encadrement
+L’inégalité $|u_n - 2| \le \frac{3}{n + 1}$ signifie que la distance entre $u_n$ et $2$ est au plus $\frac{3}{n + 1}$ :
+
+$$-\frac{3}{n + 1} \le u_n - 2 \le \frac{3}{n + 1}$$
+
+En ajoutant $2$ à chaque membre :
+
+$$2 - \frac{3}{n + 1} \le u_n \le 2 + \frac{3}{n + 1}$$
+:::
+
+::: etape Limites des deux suites qui encadrent
+$\lim\limits_{n \to +\infty} \dfrac{3}{n + 1} = 0$, donc les deux suites qui encadrent $u_n$ tendent vers $2$.
+:::
+
+::: resultat
+**Vrai.** D’après le théorème des gendarmes, la suite $(u_n)$ converge vers $2$.
+:::
+
+::: attention Erreur fréquente
+Oublier que la valeur absolue donne **deux** inégalités : $u_n$ peut être au-dessus ou au-dessous de $2$, d’où l’encadrement complet $2 - \frac{3}{n + 1} \le u_n \le 2 + \frac{3}{n + 1}$.
+:::
+
+[IMAGE_3]
+
+## Question 3 : Affirmation 3 (limite d’un quotient de puissances)
+
+::: methode
+Forme $\dfrac{\infty}{\infty}$ : factoriser par la puissance prépondérante, $5^n$ au numérateur et $3^n$ au dénominateur.
+:::
+
+::: etape Factoriser
+Pour tout entier naturel $n$ :
+
+$$
+\begin{aligned}
+\frac{1 + 5^n}{2 + 3^n} &= \frac{5^n\left(1 + \frac{1}{5^n}\right)}{3^n\left(1 + \frac{2}{3^n}\right)} \\
+&= \left(\frac{5}{3}\right)^n \times \frac{1 + \frac{1}{5^n}}{1 + \frac{2}{3^n}}
+\end{aligned}
+$$
+:::
+
+::: etape Limites des deux facteurs
+$\dfrac{5}{3} \gt 1$, donc $\left(\dfrac{5}{3}\right)^n$ tend vers $+\infty$. De plus, $\dfrac{1}{5^n}$ et $\dfrac{2}{3^n}$ tendent vers $0$, donc le second facteur tend vers $1$.
+:::
+
+::: resultat
+**Faux.** Par produit, $\lim\limits_{n \to +\infty} \dfrac{1 + 5^n}{2 + 3^n} = +\infty$.
+:::
+
+::: attention Erreur fréquente
+« Simplifier » $\dfrac{5^n}{3^n}$ en $\dfrac{5}{3}$ : on ne peut pas enlever les exposants ; $\dfrac{5^n}{3^n} = \left(\dfrac{5}{3}\right)^n$, qui tend vers $+\infty$.
+:::
+
+## Question 4 : Affirmation 4 (lecture graphique)
+
+::: methode
+Lire $g(6)$ sur la figure pour obtenir $t_1$, puis comparer $t_1$ et $t_0$. Pour montrer qu’une suite n’est pas croissante, il suffit de trouver deux termes consécutifs qui diminuent.
+:::
+
+::: etape Lecture de $t_1$
+Le point de $\mathcal{D}$ d’abscisse $6$ a pour ordonnée $4$ : $t_1 = g(6) = 4$.
+:::
+
+::: etape Comparaison
+$t_1 = 4$ et $t_0 = 6$, donc $t_1 \lt t_0$ : la suite diminue entre le rang $0$ et le rang $1$.
+:::
+
+::: resultat
+**Faux.** Comme $t_1 \lt t_0$, la suite $(t_n)$ n’est pas croissante. L’escalier montre même qu’elle décroît vers $2$, abscisse du point d’intersection de $\mathcal{D}$ et de la droite d’équation $y = x$.
+:::
+
+::: attention Erreur fréquente
+Penser que la suite est croissante parce que la fonction $g$ est croissante : cela ne suffit pas, il faut comparer $t_0$ et $t_1$. Ici, en $x = 6$, la droite $\mathcal{D}$ est au-dessous de la droite $y = x$, donc $t_1 \lt t_0$.
+:::
+
+[IMAGE_4]
+
+## Question 5 : Affirmation 5 (une inégalité pour tout $n$)
+
+::: methode
+Récurrence avec $P(n)$ : « $3^n \ge 1 + 2n$ ». C’est aussi l’inégalité de Bernoulli avec $a = 2$.
+:::
+
+::: etape Initialisation
+$3^0 = 1$ et $1 + 2 \times 0 = 1$ : $P(0)$ est vraie.
+:::
+
+::: etape Hérédité
+Supposons $3^k \ge 1 + 2k$ pour un entier naturel $k$. Alors $3^{k+1} = 3 \times 3^k \ge 3(1 + 2k) = 3 + 6k$. Or $3 + 6k \ge 3 + 2k = 1 + 2(k + 1)$, car $k \ge 0$. Donc $3^{k+1} \ge 1 + 2(k + 1)$ : $P(k + 1)$ est vraie.
+:::
+
+::: resultat
+**Vrai.** Par récurrence, pour tout entier naturel $n$, $3^n \ge 1 + 2n$.
+:::
+
+::: attention Erreur fréquente
+Tester $n = 0$, $1$, $2$ et $3$, puis conclure « vrai » : des exemples ne prouvent pas une propriété pour **tous** les entiers ; il faut une récurrence, ou citer l’inégalité de Bernoulli.
+:::
+
+::: retenir
+Dans un « vrai ou faux », un contre-exemple ou un calcul qui contredit l’affirmation suffit pour répondre « faux » (affirmations 1, 3 et 4) ; pour répondre « vrai », il faut une démonstration valable dans tous les cas (affirmations 2 et 5).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Faux : $u_n = 2 - \frac{1}{n + 1}$ est croissante, majorée par $3$, de limite $2$.
+2. Vrai : gendarmes avec $2 - \frac{3}{n + 1}$ et $2 + \frac{3}{n + 1}$.
+3. Faux : la limite est $+\infty$.
+4. Faux : $t_1 = 4$ et $t_0 = 6$, donc $t_1 \lt t_0$.
+5. Vrai : par récurrence (c’est l’inégalité de Bernoulli avec $a = 2$).
+
+===

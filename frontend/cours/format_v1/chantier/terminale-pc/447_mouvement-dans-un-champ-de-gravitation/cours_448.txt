@@ -1,0 +1,228 @@
+Titre: Mouvement dans un champ de gravitation
+
+<!-- optitab:1 -->
+::: objectifs
+Déterminer les caractéristiques des vecteurs vitesse et accélération d’un satellite ou d’une planète en mouvement circulaire dans un champ de gravitation ; énoncer les trois lois de Kepler ; établir et exploiter la troisième loi dans le cas circulaire ; caractériser un satellite géostationnaire ; tester les lois de Kepler avec Python.
+:::
+
+::: prerequis
+- Loi de la gravitation universelle, champ de gravitation (classe de première).
+- Deuxième loi de Newton, référentiels géocentrique et héliocentrique (chapitre « Deuxième loi de Newton »).
+- Repère de Frenet, mouvement circulaire uniforme (chapitre « Décrire un mouvement »).
+:::
+
+Pourquoi la Lune ne tombe-t-elle pas sur la Terre ? En fait, elle tombe sans cesse : attirée vers la Terre, elle dévie à chaque instant de la ligne droite qu’elle suivrait sinon, et tourne autour de nous. Newton a montré que la même force explique la chute d’une pomme, l’orbite de la Lune et celles des planètes. Ce chapitre en tire les lois du mouvement des satellites et des planètes.
+
+## I. La force de gravitation
+
+::: propriete Loi de la gravitation universelle
+Deux corps à répartition sphérique de masse, de masses $M$ et $m$, dont les centres sont distants de $r$, s’attirent avec des forces de même valeur
+$$F = G\,\frac{M\,m}{r^2}$$
+avec $G = 6{,}67 \times 10^{-11}\ \mathrm{N\cdot m^2\cdot kg^{-2}}$. Le corps de masse $M$ crée en un point situé à la distance $r$ de son centre un **champ de gravitation** de valeur $g = \dfrac{G\,M}{r^2}$, dirigé vers son centre.
+:::
+
+::: exemple Le champ de gravitation terrestre
+Au sol ($r = R_{\mathrm{T}} = 6{,}37 \times 10^{6}\ \mathrm{m}$, $M_{\mathrm{T}} = 5{,}97 \times 10^{24}\ \mathrm{kg}$) :
+$$g_0 = \frac{G\,M_{\mathrm{T}}}{R_{\mathrm{T}}^2} \approx 9{,}81\ \mathrm{N\cdot kg^{-1}}$$
+On retrouve l’intensité de la pesanteur. À $400\ \mathrm{km}$ d’altitude, là où tourne la Station spatiale internationale (ISS), $r = 6{,}77 \times 10^{6}\ \mathrm{m}$ et $g \approx 8{,}69\ \mathrm{N\cdot kg^{-1}}$ : la gravitation y est encore égale à $89\ \%$ de sa valeur au sol.
+:::
+
+::: attention
+Erreur fréquente : prendre l’altitude $h$ pour la distance $r$. Dans la loi de gravitation, $r$ est mesurée **depuis le centre** de l’astre : $r = R + h$.
+:::
+
+::: remarque Le poids, une force de gravitation
+Le poids d’un objet de masse $m$ posé au sol est, à très peu près, la force de gravitation exercée par la Terre : $m\,g_0 = G\,\dfrac{M_{\mathrm{T}}\,m}{R_{\mathrm{T}}^2}$. C’est pour cela que $g_0 = \dfrac{G\,M_{\mathrm{T}}}{R_{\mathrm{T}}^2}$. Sur la Lune, plus petite et moins massive, le même calcul donne $1{,}6\ \mathrm{N\cdot kg^{-1}}$ : un astronaute y pèse six fois moins, alors que sa masse n’a pas changé.
+:::
+
+::: exemple Le boulet de canon de Newton
+Imaginons un canon au sommet d’une très haute montagne, qui tire horizontalement. Plus la vitesse du boulet est grande, plus il tombe loin. À une vitesse bien précise, la courbure de sa chute suit exactement celle de la Terre : il ne touche plus jamais le sol et fait le tour de la planète. Il est en orbite. Plus vite encore, l’orbite devient une ellipse de plus en plus allongée ; au-delà d’une certaine vitesse, le boulet s’échappe. Un satellite est donc un projectile qui « tombe » sans jamais atteindre le sol.
+:::
+
+[IMAGE_1]
+
+## II. Mouvement circulaire d’un satellite
+
+On étudie un satellite de masse $m$ en orbite circulaire de rayon $r$ autour d’un astre de masse $M$ (la Terre, dans le référentiel géocentrique, ou le Soleil, dans le référentiel héliocentrique). Il n’est soumis qu’à la force de gravitation.
+
+[IMAGE_2]
+
+::: propriete Accélération
+La deuxième loi de Newton donne $m\,\vec{a} = G\,\dfrac{M\,m}{r^2}\,\vec{u}_n$, soit
+$$\vec{a} = \frac{G\,M}{r^2}\,\vec{u}_n$$
+L’accélération est **centripète** et ne dépend pas de la masse du satellite.
+:::
+
+::: propriete Le mouvement est uniforme
+Dans le repère de Frenet, $\vec{a} = \dfrac{\mathrm{d}v}{\mathrm{d}t}\,\vec{u}_t + \dfrac{v^2}{r}\,\vec{u}_n$. La composante tangentielle est nulle : $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$, la vitesse est constante, le mouvement est **circulaire uniforme**.
+:::
+
+::: methode Établir la vitesse et la période
+1. **Composante normale** de l’accélération : on égale les deux expressions,
+$$\frac{v^2}{r} = \frac{G\,M}{r^2}$$
+2. **Vitesse** : on multiplie par $r$ et on prend la racine carrée,
+$$v = \sqrt{\frac{G\,M}{r}}$$
+3. **Période** : durée d’un tour, de longueur $2\pi r$, à la vitesse $v$,
+$$T = \frac{2\pi r}{v} = 2\pi\sqrt{\frac{r^3}{G\,M}}$$
+:::
+
+::: propriete Plus loin, plus lent
+$v$ diminue quand $r$ augmente, et $T$ augmente : un satellite proche de la Terre fait le tour en une heure et demie, la Lune en près d’un mois. La masse du satellite n’intervient pas : sur une même orbite, tous les satellites ont la même vitesse.
+:::
+
+[IMAGE_3]
+
+::: exemple La Lune
+Avec $r = 3{,}84 \times 10^{8}\ \mathrm{m}$ et $M_{\mathrm{T}} = 5{,}97 \times 10^{24}\ \mathrm{kg}$ : $v \approx 1{,}02 \times 10^{3}\ \mathrm{m\cdot s^{-1}}$ et $T \approx 2{,}37 \times 10^{6}\ \mathrm{s}$, soit $27{,}4$ jours, conforme à l’observation.
+:::
+
+::: methode Exemple résolu : la Station spatiale internationale
+L’ISS tourne à l’altitude $h = 400\ \mathrm{km}$ ; $R_{\mathrm{T}} = 6\,370\ \mathrm{km}$.
+1. **Référentiel** géocentrique, galiléen ; seule force : la gravitation de la Terre.
+2. **Rayon de l’orbite** : $r = R_{\mathrm{T}} + h = 6{,}77 \times 10^{6}\ \mathrm{m}$.
+3. **Vitesse** :
+$$v = \sqrt{\frac{G\,M_{\mathrm{T}}}{r}} \approx 7{,}67 \times 10^{3}\ \mathrm{m\cdot s^{-1}}$$
+soit environ $27\,600\ \mathrm{km\cdot h^{-1}}$.
+4. **Période** : $T = \dfrac{2\pi r}{v} \approx 5{,}55 \times 10^{3}\ \mathrm{s}$, environ $92\ \mathrm{min}$ : l’ISS fait près de $16$ tours de la Terre par jour.
+:::
+
+::: exemple Comparer deux satellites par un rapport
+Pour deux satellites d’un même astre, $\dfrac{v_1}{v_2} = \sqrt{\dfrac{r_2}{r_1}}$ : $G$ et $M$ se simplifient. L’orbite géostationnaire ($42\,100\ \mathrm{km}$) est $6{,}2$ fois plus grande que celle de l’ISS ($6\,770\ \mathrm{km}$) ; l’ISS va donc $\sqrt{6{,}2} \approx 2{,}5$ fois plus vite qu’un satellite géostationnaire ($3{,}07\ \mathrm{km\cdot s^{-1}}$), soit environ $7{,}7\ \mathrm{km\cdot s^{-1}}$, ce que confirme le calcul direct.
+:::
+
+::: remarque Impesanteur
+Les astronautes de l’ISS « flottent » alors que la gravitation y vaut encore $89\ \%$ de sa valeur au sol. La station et ses occupants ont la même accélération, $\dfrac{G\,M_{\mathrm{T}}}{r^2}$ : ils tombent ensemble en permanence autour de la Terre, sans que rien ne les retienne l’un par rapport à l’autre.
+:::
+
+::: methode Étudier un satellite en orbite circulaire
+1. **Système** : le satellite ; **référentiel** centré sur l’astre attracteur (géocentrique pour la Terre, héliocentrique pour le Soleil), supposé galiléen.
+2. **Bilan des forces** : la seule force de gravitation, dirigée vers le centre de l’astre.
+3. **Deuxième loi de Newton** dans le repère de Frenet : composante tangentielle nulle (mouvement uniforme), composante normale $\dfrac{v^2}{r} = \dfrac{G\,M}{r^2}$.
+4. **Exploitation** : $v = \sqrt{\dfrac{G\,M}{r}}$, $T = \dfrac{2\pi r}{v}$, ou la troisième loi de Kepler pour relier $T$ et $r$.
+5. **Unités** : $r$ en mètres (depuis le centre de l’astre), $T$ en secondes, $M$ en kilogrammes.
+:::
+
+::: attention
+Erreur fréquente : chercher une force qui « pousse » le satellite le long de son orbite. Il n’y en a pas : la vitesse est tangente, la force est normale. La force ne fait que courber la trajectoire, sans changer la valeur de la vitesse.
+:::
+
+## III. Les lois de Kepler
+
+::: propriete Première loi : loi des orbites
+Dans le référentiel héliocentrique, chaque planète décrit une **ellipse** dont le Soleil occupe un des foyers. Le cercle est un cas particulier d’ellipse.
+:::
+
+::: remarque L’ellipse
+Une ellipse est l’ensemble des points dont la somme des distances à deux points fixes, les **foyers**, est constante, égale à $2a$ ; $a$ est le **demi-grand axe**. La distance au Soleil est minimale au **périhélie** et maximale à l’**aphélie**, et ces deux distances ont pour somme $2a$. Les orbites des planètes sont presque circulaires ; celles des comètes sont très allongées.
+:::
+
+[IMAGE_4]
+
+::: propriete Deuxième loi : loi des aires
+Le segment Soleil-planète balaie des **aires égales pendant des durées égales**. La planète va donc plus vite quand elle est proche du Soleil (au périhélie) que quand elle en est loin (à l’aphélie).
+:::
+
+[IMAGE_5]
+
+::: exemple La Terre au périhélie et à l’aphélie
+L’orbite terrestre est presque circulaire : la Terre est à $0{,}983\ \mathrm{UA}$ du Soleil début janvier (périhélie) et à $1{,}017\ \mathrm{UA}$ début juillet (aphélie). En ces deux points, la vitesse est perpendiculaire au rayon, et la loi des aires donne $v_{\mathrm{P}}\,d_{\mathrm{P}} = v_{\mathrm{A}}\,d_{\mathrm{A}}$. La Terre va donc $\dfrac{1{,}017}{0{,}983} \approx 1{,}035$ fois plus vite en janvier qu’en juillet : environ $30{,}3\ \mathrm{km\cdot s^{-1}}$ contre $29{,}3\ \mathrm{km\cdot s^{-1}}$. C’est pourquoi l’hiver de l’hémisphère Nord dure quelques jours de moins que l’été.
+:::
+
+::: propriete Troisième loi : loi des périodes
+Pour toutes les planètes d’un même astre, le carré de la période est proportionnel au cube du demi-grand axe $a$ :
+$$\frac{T^2}{a^3} = \text{constante}$$
+Pour une orbite circulaire ($a = r$), on l’établit en élevant au carré l’expression de $T$ :
+$$
+\begin{aligned}
+T^2 &= 4\pi^2\,\frac{r^3}{G\,M} \\
+\frac{T^2}{r^3} &= \frac{4\pi^2}{G\,M}
+\end{aligned}
+$$
+La constante ne dépend que de la masse de l’astre central : mesurer $T$ et $r$ pour un satellite permet de « peser » l’astre.
+:::
+
+::: attention
+Erreur fréquente : comparer $\dfrac{T^2}{r^3}$ pour des corps qui ne tournent pas autour du même astre. La Lune (autour de la Terre) et Mars (autour du Soleil) n’ont pas la même constante.
+:::
+
+::: methode Exemple résolu : « peser » le Soleil
+La Terre tourne autour du Soleil en $T = 365{,}25$ jours, sur une orbite quasi circulaire de rayon $r = 1{,}496 \times 10^{11}\ \mathrm{m}$.
+1. **Conversion** : $T = 365{,}25 \times 86\,400 \approx 3{,}156 \times 10^{7}\ \mathrm{s}$.
+2. **Troisième loi** résolue en $M$ :
+$$M_{\mathrm{S}} = \frac{4\pi^2\,r^3}{G\,T^2}$$
+3. **Calcul** : $M_{\mathrm{S}} \approx 1{,}99 \times 10^{30}\ \mathrm{kg}$, plus de $300\,000$ fois la masse de la Terre.
+:::
+
+::: exemple Les unités de la Terre
+En exprimant $T$ en années et $a$ en unités astronomiques ($1\ \mathrm{UA}$, rayon de l’orbite terrestre), le rapport vaut $1$ pour la Terre, donc pour toutes les planètes : $T^2 = a^3$. Pour Mars ($a = 1{,}524\ \mathrm{UA}$) : $T = 1{,}524^{1{,}5} \approx 1{,}88$ an.
+:::
+
+### Tester la troisième loi avec Python
+
+Le programme utilise les demi-grands axes (en unités astronomiques, UA) et les périodes (en années) de Mercure, Vénus, la Terre, Mars et Jupiter.
+
+```python
+a = [0.387, 0.723, 1.000,
+     1.524, 5.203]
+T = [0.241, 0.615, 1.000,
+     1.881, 11.86]
+for ai, Ti in zip(a, T):
+    k = Ti**2 / ai**3
+    print(ai, round(k, 3))
+```
+
+```console
+0.387 1.002
+0.723 1.001
+1.0 1.0
+1.524 1.0
+5.203 0.999
+```
+
+Le rapport $\dfrac{T^2}{a^3}$ vaut $1$ (en $\mathrm{an^2\cdot UA^{-3}}$) pour toutes les planètes, à $0{,}2\ \%$ près : la troisième loi est vérifiée, de Mercure à Jupiter, pourtant $13$ fois plus loin du Soleil.
+
+Sur le graphique de $T$ en fonction de $a$, toutes les planètes, de Mercure à Neptune, se placent sur la même courbe, $T = a^{1{,}5}$ :
+
+[IMAGE_6]
+
+## IV. Le satellite géostationnaire
+
+::: definition Satellite géostationnaire
+Un satellite **géostationnaire** reste à la verticale du même point de l’équateur. Il doit tourner dans le plan de l’équateur, dans le même sens que la Terre, avec la même période qu’elle : $T = 23\ \mathrm{h}\ 56\ \mathrm{min}$ (jour sidéral, $86\,164\ \mathrm{s}$).
+:::
+
+[IMAGE_7]
+
+::: propriete Altitude
+La troisième loi, résolue en $r$, donne
+$$r = \left(\frac{G\,M_{\mathrm{T}}\,T^2}{4\pi^2}\right)^{1/3} \approx 42\,100\ \mathrm{km}$$
+soit une altitude d’environ $35\,800\ \mathrm{km}$. Ces satellites servent aux télécommunications et à la météorologie : une antenne fixe reste pointée vers eux.
+:::
+
+::: methode Calculer le rayon d’une orbite de période donnée
+1. **Convertir** la période en secondes.
+2. **Isoler** $r^3$ dans la troisième loi : $r^3 = \dfrac{G\,M\,T^2}{4\pi^2}$.
+3. **Calculer** $r^3$, puis sa racine cubique (touche $\sqrt[3]{\ }$ ou puissance $\dfrac{1}{3}$ de la calculatrice).
+4. **Altitude** : retrancher le rayon de l’astre, $h = r - R$.
+5. **Contrôler** l’ordre de grandeur : une période plus longue doit donner une orbite plus haute.
+:::
+
+::: exemple Orbite basse ou orbite haute ?
+Les satellites d’observation de la Terre volent bas (quelques centaines de kilomètres) : ils voient le sol de près, mais passent vite et ne survolent un même lieu que brièvement. Les satellites géostationnaires, $90$ fois plus haut que l’ISS, voient en permanence plus de $40\ \%$ de la surface terrestre : idéal pour la météo et la télévision, mais les signaux mettent un quart de seconde pour faire l’aller-retour.
+:::
+
+::: remarque Pourquoi l’équateur ?
+La force de gravitation est toujours dirigée vers le centre de la Terre : le centre de toute orbite est donc le centre de la Terre. Une orbite qui resterait au-dessus de Paris devrait avoir son centre sur l’axe des pôles, au-dessus du centre de la Terre : c’est impossible. Seule l’orbite équatoriale permet de rester au-dessus d’un même point.
+:::
+
+::: attention
+Erreur fréquente : utiliser $T = 24\ \mathrm{h}$. La Terre fait un tour sur elle-même, par rapport aux étoiles, en $23\ \mathrm{h}\ 56\ \mathrm{min}$ ; les $24\ \mathrm{h}$ du jour solaire incluent l’effet du déplacement de la Terre autour du Soleil.
+:::
+
+::: retenir
+- Champ de gravitation $g = \dfrac{GM}{r^2}$, avec $r$ mesurée depuis le centre de l’astre ($r = R + h$).
+- Orbite circulaire : mouvement uniforme, $\vec{a} = \dfrac{GM}{r^2}\,\vec{u}_n$, $v = \sqrt{\dfrac{GM}{r}}$, $T = 2\pi\sqrt{\dfrac{r^3}{GM}}$.
+- Kepler : orbites elliptiques (Soleil à un foyer) ; aires égales en des durées égales ; $\dfrac{T^2}{a^3} = \dfrac{4\pi^2}{GM}$.
+- Géostationnaire : plan équatorial, période $23\ \mathrm{h}\ 56\ \mathrm{min}$, altitude $\approx 35\,800\ \mathrm{km}$.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

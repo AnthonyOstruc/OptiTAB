@@ -1,0 +1,223 @@
+Titre: Diffraction et interférences
+
+<!-- optitab:1 -->
+::: objectifs
+Caractériser le phénomène de diffraction dans des situations variées et en citer des conséquences concrètes ; exploiter la relation exprimant l’angle caractéristique de diffraction en fonction de la longueur d’onde et de la taille de l’ouverture ; caractériser le phénomène d’interférences de deux ondes ; établir les conditions d’interférences constructives et destructives ; exploiter l’expression de l’interfrange dans le cas des fentes d’Young ; représenter avec Python la somme de deux signaux sinusoïdaux.
+:::
+
+::: prerequis
+- Onde progressive périodique : période, fréquence, longueur d’onde $\lambda = v\,T = \dfrac{v}{f}$ (classe de première).
+- Lumière : longueurs d’onde du visible, de $400$ à $800\ \mathrm{nm}$ (classe de première).
+:::
+
+On entend une personne qui parle derrière une porte ouverte sans la voir ; la houle pénètre dans un port par une passe étroite ; une bulle de savon se pare de couleurs. Ces phénomènes, propres aux ondes, s’appellent **diffraction** et **interférences**. Ils ont prouvé, au début du XIX$^{\text{e}}$ siècle, que la lumière est une onde.
+
+## I. La diffraction
+
+::: definition Diffraction
+La **diffraction** est le changement de direction de propagation d’une onde qui rencontre une ouverture ou un obstacle, sans changement de milieu. Elle est d’autant plus marquée que la taille $a$ de l’ouverture est petite devant la longueur d’onde (elle devient nette quand $a$ est inférieure à environ $100\,\lambda$).
+:::
+
+::: exemple Trois ondes, trois ouvertures
+- Une houle de longueur d’onde $50\ \mathrm{m}$ franchit l’entrée d’un port de $80\ \mathrm{m}$ : $a$ et $\lambda$ sont du même ordre, la houle s’étale dans tout le port.
+- Un son de $500\ \mathrm{Hz}$ ($\lambda \approx 0{,}7\ \mathrm{m}$) traverse une porte de $0{,}9\ \mathrm{m}$ : il se répand dans toute la pièce voisine.
+- La lumière ($\lambda \approx 0{,}6\ \mathrm{\mu m}$) traverse la même porte : $a \approx 1{,}5 \times 10^{6}\,\lambda$, aucune diffraction visible. Pour diffracter la lumière, il faut une fente d’un dixième de millimètre.
+:::
+
+::: propriete Angle caractéristique de diffraction
+Pour une onde de longueur d’onde $\lambda$ diffractée par une fente (ou un fil) de largeur $a$, l’**angle caractéristique** $\theta$ (demi-largeur angulaire de la tache centrale) vérifie
+$$\theta = \frac{\lambda}{a}$$
+avec $\theta$ en radians, $\lambda$ et $a$ dans la même unité.
+:::
+
+[IMAGE_1]
+
+::: methode Exploiter une figure de diffraction
+Sur un écran placé à la distance $D$ de la fente, la tache centrale a une largeur $L$.
+1. **Géométrie** : la moitié de la tache, $\dfrac{L}{2}$, est vue sous l’angle $\theta$ depuis la fente : $\tan\theta = \dfrac{L/2}{D}$.
+2. **Petit angle** : $\tan\theta \approx \theta$ (en radians), d’où
+$$\theta = \frac{L}{2D}$$
+3. **Égalité des deux expressions** : $\dfrac{\lambda}{a} = \dfrac{L}{2D}$, soit $L = \dfrac{2\,\lambda\,D}{a}$.
+4. **Interprétation** : la tache est plus large quand la fente est plus fine, quand la longueur d’onde est plus grande et quand l’écran est plus loin.
+:::
+
+::: remarque L’approximation des petits angles
+L’égalité $\tan\theta \approx \theta$ (en radians) est excellente pour les angles de diffraction de la lumière, de quelques milliradians : l’écart est inférieur à $0{,}01\ \%$. Elle reste correcte, à $1\ \%$ près, jusqu’à environ $0{,}17\ \mathrm{rad}$ ($10^\circ$). Pour la houle ou le son, les angles peuvent être grands : la relation $\theta = \dfrac{\lambda}{a}$ ne donne alors qu’un ordre de grandeur.
+:::
+
+::: exemple Laser rouge
+Un laser de longueur d’onde $\lambda = 633\ \mathrm{nm}$ éclaire une fente de largeur $a = 0{,}10\ \mathrm{mm}$ ; l’écran est à $D = 2{,}0\ \mathrm{m}$.
+$$
+\begin{aligned}
+\theta &= \frac{633 \times 10^{-9}}{0{,}10 \times 10^{-3}} \\
+&\approx 6{,}3 \times 10^{-3}\ \mathrm{rad}
+\end{aligned}
+$$
+et $L = 2\,D\,\theta \approx 2{,}5\ \mathrm{cm}$.
+:::
+
+::: attention
+Erreurs fréquentes : utiliser des degrés au lieu des radians dans $\theta = \dfrac{\lambda}{a}$ ; mélanger les unités de $\lambda$ (nanomètres) et de $a$ (millimètres). On convertit tout en mètres : $1\ \mathrm{nm} = 10^{-9}\ \mathrm{m}$, $1\ \mathrm{\mu m} = 10^{-6}\ \mathrm{m}$, $1\ \mathrm{mm} = 10^{-3}\ \mathrm{m}$.
+:::
+
+::: remarque Fente ou fil
+Un fil de diamètre $a$ donne la même figure de diffraction qu’une fente de même largeur : on peut ainsi mesurer le diamètre d’un cheveu ou d’un fil très fin.
+:::
+
+::: methode Exemple résolu : mesurer le diamètre d’un fil
+Un fil est placé dans le faisceau d’un laser ($\lambda = 650\ \mathrm{nm}$). Sur un écran à $D = 2{,}50\ \mathrm{m}$, la tache centrale mesure $L = 3{,}25\ \mathrm{cm}$.
+1. **Relation** : $L = \dfrac{2\,\lambda\,D}{a}$, donc $a = \dfrac{2\,\lambda\,D}{L}$.
+2. **Calcul** :
+$$a = \frac{2 \times 650 \times 10^{-9} \times 2{,}50}{3{,}25 \times 10^{-2}}$$
+3. **Résultat** : $a = 1{,}0 \times 10^{-4}\ \mathrm{m}$, soit $0{,}10\ \mathrm{mm}$ : une petite longueur est transformée en une grande, facile à mesurer.
+:::
+
+::: remarque Une limite pour les instruments
+La lumière qui entre dans un télescope ou un microscope est diffractée par l’ouverture de l’instrument : l’image d’un point est une petite tache. Deux détails trop proches donnent des taches qui se chevauchent et ne peuvent plus être distingués. Plus l’ouverture est grande, plus l’angle de diffraction est petit : c’est l’une des raisons de la construction de télescopes géants.
+:::
+
+## II. Les interférences
+
+::: definition Interférences
+Deux ondes de **même fréquence**, dont le déphasage reste constant (sources **cohérentes**), se superposent en un point : c’est le phénomène d’**interférences**. L’amplitude de l’onde résultante dépend du point considéré.
+:::
+
+::: propriete Conditions d’interférences
+Deux sources en phase émettent des ondes de longueur d’onde $\lambda$. En un point $M$ situé aux distances $d_1$ et $d_2$ des sources, on note $\delta = d_2 - d_1$ la **différence de marche**.
+- **Interférences constructives** (amplitude maximale) : $\delta = k\,\lambda$, avec $k$ entier ; les ondes arrivent en phase.
+- **Interférences destructives** (amplitude minimale) : $\delta = \left(k + \dfrac{1}{2}\right)\lambda$ ; les ondes arrivent en opposition de phase.
+:::
+
+[IMAGE_2]
+
+::: methode Établir les conditions d’interférences
+1. **Retard** : l’onde qui vient de la source la plus lointaine parcourt $\delta$ de plus ; elle arrive avec un retard $\tau = \dfrac{\delta}{v}$.
+2. **Déphasage** : un retard d’une période correspond à un tour complet ($2\pi$) ; le déphasage vaut donc $\varphi = 2\pi\,\dfrac{\tau}{T} = \dfrac{2\pi\,\delta}{\lambda}$.
+3. **En phase** si $\varphi$ est un multiple de $2\pi$, c’est-à-dire $\delta = k\,\lambda$.
+4. **En opposition de phase** si $\varphi = \pi + 2k\pi$, c’est-à-dire $\delta = \left(k + \dfrac{1}{2}\right)\lambda$.
+:::
+
+[IMAGE_3]
+
+::: methode Déterminer la nature des interférences en un point
+1. Calculer la longueur d’onde $\lambda = \dfrac{v}{f}$.
+2. Calculer la différence de marche $\delta = d_2 - d_1$, dans la même unité.
+3. Calculer le rapport $\dfrac{\delta}{\lambda}$ : entier, interférences constructives ; entier plus un demi, destructives ; sinon, intermédiaires.
+
+Exemple : deux haut-parleurs en phase émettent à $1\,700\ \mathrm{Hz}$ ($v = 340\ \mathrm{m\cdot s^{-1}}$, $\lambda = 0{,}20\ \mathrm{m}$) ; en un point où $\delta = 0{,}50\ \mathrm{m}$, $\dfrac{\delta}{\lambda} = 2{,}5$ : interférences destructives, le son y est très faible.
+:::
+
+::: methode Exemple résolu : une zone morte du Wi-Fi
+Une box Wi-Fi émet à $f = 2{,}4\ \mathrm{GHz}$ ; les ondes électromagnétiques se propagent à $c = 3{,}0 \times 10^{8}\ \mathrm{m\cdot s^{-1}}$. Un téléphone reçoit l’onde directe et une onde réfléchie par un mur, qui a parcouru $6{,}25\ \mathrm{cm}$ de plus.
+1. **Longueur d’onde** : $\lambda = \dfrac{c}{f} = \dfrac{3{,}0 \times 10^{8}}{2{,}4 \times 10^{9}} = 0{,}125\ \mathrm{m}$ $= 12{,}5\ \mathrm{cm}$.
+2. **Rapport** : $\dfrac{\delta}{\lambda} = \dfrac{6{,}25}{12{,}5} = 0{,}5$.
+3. **Conclusion** : les deux ondes arrivent en opposition de phase ; si leurs amplitudes sont voisines, le signal est très faible. Déplacer le téléphone de quelques centimètres suffit souvent à retrouver du réseau.
+:::
+
+### Additionner deux signaux avec Python
+
+Le programme calcule l’amplitude de la somme de deux signaux sinusoïdaux de même amplitude ($1$) et de même fréquence, le second étant déphasé de $\varphi$.
+
+```python
+from math import sin, pi
+def amplitude(phi):
+    m = 0
+    for k in range(1000):
+        x = 2 * pi * k / 1000
+        s = sin(x) + sin(x + phi)
+        m = max(m, abs(s))
+    return round(m, 2)
+for phi in [0, pi/2, pi]:
+    A = amplitude(phi)
+    print(round(phi, 2), A)
+```
+
+```console
+0 2.0
+1.57 1.41
+3.14 0.0
+```
+
+En phase ($\varphi = 0$), les amplitudes s’ajoutent ; en opposition de phase ($\varphi = \pi$), les signaux s’annulent. Une différence de marche $\delta$ correspond au déphasage $\varphi = \dfrac{2\pi\,\delta}{\lambda}$.
+
+::: attention
+Erreur fréquente : penser que deux lampes ordinaires produisent des interférences. Leurs ondes changent de phase de façon aléatoire des millions de fois par seconde : elles ne sont pas cohérentes, et les zones claires et sombres se déplacent trop vite pour être vues. On obtient deux sources cohérentes à partir d’une source unique (un laser et deux fentes, un générateur et deux haut-parleurs).
+:::
+
+::: exemple Les couleurs d’une bulle de savon
+La lumière se réfléchit sur les deux faces de la très fine paroi d’une bulle. Les deux ondes réfléchies interfèrent ; la différence de marche dépend de l’épaisseur de la paroi. Pour une épaisseur donnée, certaines couleurs subissent des interférences destructives et disparaissent de la lumière réfléchie : on voit les couleurs restantes. Quand l’épaisseur varie, les couleurs changent.
+:::
+
+## III. Les fentes d’Young
+
+::: propriete Interfrange
+Deux fentes fines, distantes de $b$, éclairées par un même laser, se comportent comme deux sources cohérentes en phase. Sur un écran à la distance $D$, on observe des **franges** alternativement brillantes et sombres. Au point d’abscisse $x$ (mesurée depuis le centre), la différence de marche vaut $\delta = \dfrac{b\,x}{D}$ (expression fournie). Les franges brillantes sont en $x = k\,\dfrac{\lambda D}{b}$ : elles sont équidistantes et séparées par l’**interfrange**
+$$i = \frac{\lambda\,D}{b}$$
+:::
+
+::: methode Établir l’expression de l’interfrange
+1. **Franges brillantes** : interférences constructives, $\delta = k\,\lambda$.
+2. **Position** : $\dfrac{b\,x}{D} = k\,\lambda$, donc $x_k = k\,\dfrac{\lambda\,D}{b}$.
+3. **Écart entre deux franges voisines** : $i = x_{k+1} - x_k = \dfrac{\lambda\,D}{b}$, le même pour toutes les franges.
+4. **Franges sombres** : $\delta = \left(k + \dfrac{1}{2}\right)\lambda$, à mi-chemin entre deux franges brillantes.
+:::
+
+[IMAGE_4]
+
+::: exemple Laser vert
+Avec $\lambda = 532\ \mathrm{nm}$, $b = 0{,}20\ \mathrm{mm}$ et $D = 1{,}5\ \mathrm{m}$ :
+$$
+\begin{aligned}
+i &= \frac{532 \times 10^{-9} \times 1{,}5}{0{,}20 \times 10^{-3}} \\
+&\approx 4{,}0 \times 10^{-3}\ \mathrm{m}
+\end{aligned}
+$$
+soit $4{,}0\ \mathrm{mm}$. On mesure plutôt la longueur de $10$ interfranges pour gagner en précision.
+:::
+
+::: exemple Lire une figure d’interférences
+Sur une photographie de franges, on compte $11$ franges brillantes sur $4{,}4\ \mathrm{cm}$ : il y a $10$ interfranges, donc $i = 4{,}4\ \mathrm{mm}$. Avec $b = 0{,}30\ \mathrm{mm}$ et $D = 2{,}0\ \mathrm{m}$, on en déduit $\lambda = \dfrac{i\,b}{D} = \dfrac{4{,}4 \times 10^{-3} \times 0{,}30 \times 10^{-3}}{2{,}0}$ $= 6{,}6 \times 10^{-7}\ \mathrm{m}$, soit $660\ \mathrm{nm}$ : un laser rouge.
+:::
+
+::: methode Mesurer une longueur d’onde avec des fentes d’Young
+1. Mesurer la distance $D$ entre les fentes et l’écran, et relever l’écartement $b$ indiqué sur les fentes.
+2. Mesurer la distance entre $11$ franges brillantes, soit $10$ interfranges, et diviser par $10$.
+3. Calculer $\lambda = \dfrac{i\,b}{D}$.
+4. Évaluer l’incertitude : l’incertitude relative sur $\lambda$ combine celles sur $i$, $b$ et $D$.
+:::
+
+::: methode Distinguer diffraction et interférences
+1. **Une seule ouverture** (fente, fil, trou) : figure de **diffraction**, avec une tache centrale deux fois plus large que les taches latérales.
+2. **Deux sources cohérentes** (deux fentes, deux haut-parleurs) : figure d’**interférences**, avec des franges équidistantes de même largeur.
+3. **Fentes d’Young réelles** : chaque fente diffracte la lumière ; les franges d’interférences apparaissent à l’intérieur de la tache de diffraction de chaque fente.
+:::
+
+[IMAGE_5]
+
+::: methode Exemple résolu : combien de franges dans la tache de diffraction ?
+Deux fentes de largeur $a = 0{,}10\ \mathrm{mm}$, distantes de $b = 0{,}40\ \mathrm{mm}$, sont éclairées par un laser ($\lambda = 650\ \mathrm{nm}$) ; l’écran est à $D = 2{,}0\ \mathrm{m}$.
+1. **Tache de diffraction** de chaque fente : $L = \dfrac{2\,\lambda\,D}{a}$ $= 2{,}6 \times 10^{-2}\ \mathrm{m}$, soit $26\ \mathrm{mm}$, de $-13$ à $+13\ \mathrm{mm}$.
+2. **Interfrange** : $i = \dfrac{\lambda\,D}{b}$ $= 3{,}25 \times 10^{-3}\ \mathrm{m}$, soit $3{,}25\ \mathrm{mm}$.
+3. **Rapport** : $\dfrac{L}{i} = \dfrac{2\,b}{a} = 8$ ($\lambda$ et $D$ se simplifient) : la tache contient $8$ interfranges, $4$ de chaque côté du centre.
+4. **Conclusion** : les franges brillantes $x = k\,i$ telles que $|x| \lt 13\ \mathrm{mm}$ vont de $k = -3$ à $k = 3$. On voit $7$ franges brillantes dans la tache ; celles d’ordre $\pm 4$ tombent sur le bord sombre de la tache et disparaissent (figure ci-dessus).
+:::
+
+::: attention
+Erreur fréquente : confondre la largeur $a$ d’une fente (qui fixe la diffraction) et la distance $b$ entre deux fentes (qui fixe l’interfrange). La largeur de la tache de diffraction varie en $\dfrac{1}{a}$, l’interfrange en $\dfrac{1}{b}$.
+:::
+
+::: remarque Lumière blanche et applications
+En lumière blanche, chaque couleur donne son propre système de franges, d’interfrange différent : seule la frange centrale est blanche, les suivantes sont irisées, puis la figure se brouille. Conséquences concrètes des interférences : couleurs des bulles de savon et des taches d’huile, reflets colorés d’un CD, casques à réduction de bruit (interférences destructives), zones « mortes » d’un réseau Wi-Fi.
+:::
+
+::: remarque Un peu d’histoire
+En 1801, Thomas Young observe des franges avec deux fentes éclairées par la même source et en déduit que la lumière est une onde. Augustin Fresnel développe ensuite la théorie de la diffraction (1818). Ces expériences ont tranché un long débat : Newton pensait que la lumière était formée de particules. Au XX$^{\text{e}}$ siècle, on découvrira qu’elle a à la fois un aspect ondulatoire et un aspect particulaire (chapitre sur les photons).
+:::
+
+::: retenir
+- Diffraction : nette quand $a$ est petite ; $\theta = \dfrac{\lambda}{a}$ ; tache centrale $L = \dfrac{2\lambda D}{a}$.
+- Interférences : sources cohérentes ; $\delta = k\lambda$ constructives, $\delta = \left(k + \frac{1}{2}\right)\lambda$ destructives.
+- Fentes d’Young : interfrange $i = \dfrac{\lambda D}{b}$.
+- Fentes réelles : les franges sont dans la tache de diffraction, qui contient $\dfrac{2b}{a}$ interfranges.
+- Fiche de synthèse dans l’onglet Fiches !
+:::

@@ -1,0 +1,818 @@
+Titre: Fonctions de deux variables
+
+<!-- optitab:1 -->
+::: objectifs
+Se repérer dans $\mathbb{R}^2$ : boules, ouverts ; représenter une fonction de deux variables par une surface et par ses lignes de niveau ; calculer des dérivées partielles et reconnaître une fonction de classe $\mathcal{C}^1$ ; écrire le développement limité à l’ordre 1, l’équation du plan tangent et le gradient ; calculer une dérivée selon un vecteur et trouver la direction de plus forte pente ; dériver une composée par la règle de la chaîne, en particulier en coordonnées polaires ; chercher les extremums d’une fonction de deux variables à l’aide de ses points critiques.
+:::
+
+::: prerequis
+Limites, continuité, dérivabilité et condition nécessaire d’extremum local pour une fonction d’une variable (chapitre « Fonctions d’une variable réelle : limites et continuité, dérivabilité, convexité ») ; notation $o$ et développements limités (chapitre « Analyse asymptotique ») ; produit scalaire, norme euclidienne, inégalité de Cauchy-Schwarz, orthogonalité (chapitre « Espaces préhilbertiens réels ») ; premiers calculs de dérivées partielles (chapitre « Techniques fondamentales de calcul différentiel et intégral »).
+:::
+
+Sur une carte de randonnée, chaque point du terrain, repéré par deux coordonnées $(x, y)$, a une altitude $f(x, y)$ : c’est une **fonction de deux variables**. On peut la représenter de deux façons : en relief, par la **surface** d’équation $z = f(x, y)$, ou à plat, par la **carte** de ses **lignes de niveau**, les courbes d’altitude constante. Le randonneur se pose trois questions, qui sont celles de ce chapitre :
+- **quelle est la pente** si je pars dans telle direction ? Ce sont les **dérivées partielles**, puis la **dérivée selon un vecteur** ;
+- **dans quelle direction le terrain monte-t-il le plus vite ?** C’est le **gradient**, toujours perpendiculaire aux lignes de niveau ;
+- **où sont les sommets, les fonds de cuvette, les cols ?** Ce sont les **extremums**, à chercher parmi les **points critiques**, où le gradient s’annule.
+
+Le point de vue est **pratique** : on calcule beaucoup, on démontre l’essentiel, et l’on admet le développement limité à l’ordre 1, dont la démonstration est hors programme.
+
+[IMAGE_1]
+
+La figure suivante montre la fonction $W(x, y) = (x^2 - 1)^2 + y^2$, en relief puis en carte : deux cuvettes, au fond desquelles $W$ vaut $0$, séparées par un col en $(0, 0)$. On y reviendra tout au long du chapitre.
+
+[IMAGE_2]
+
+## I. Le plan $\mathbb{R}^2$, fonctions de deux variables
+
+### 1. Norme, distance, boules
+
+On munit $\mathbb{R}^2$ de son produit scalaire canonique et de la norme euclidienne associée (chapitre « Espaces préhilbertiens réels »).
+
+::: definition Norme, distance, boules
+- La **norme** de $u = (x, y)$ est $\|u\| = \sqrt{x^2 + y^2}$, et la **distance** de $a$ à $m$ est $\|m - a\|$.
+- Pour $a \in \mathbb{R}^2$ et $r \gt 0$, la **boule ouverte** de centre $a$ et de rayon $r$ est
+  $$B(a, r) = \big\{m \in \mathbb{R}^2 \mid \|m - a\| \lt r\big\} :$$
+  c’est le disque de centre $a$ et de rayon $r$, **privé** de son bord.
+- La **boule fermée** est $\overline{B}(a, r) = \big\{m \in \mathbb{R}^2 \mid \|m - a\| \le r\big\}$ : le disque, bord compris.
+:::
+
+::: propriete Trois inégalités utiles
+Pour tout $u = (x, y)$ et tout $v$ de $\mathbb{R}^2$ :
+- $|x| \le \|u\|$ et $|y| \le \|u\|$ ;
+- $\|u\| \le |x| + |y|$ ;
+- $\|u + v\| \le \|u\| + \|v\|$ (inégalité triangulaire).
+:::
+
+::: demonstration
+Idée : on compare des carrés de nombres positifs. D’abord $x^2 \le x^2 + y^2$, d’où $|x| \le \|u\|$, et de même pour $y$. Ensuite $\big(|x| + |y|\big)^2 = \|u\|^2 + 2|x|\,|y|$, qui est supérieur ou égal à $\|u\|^2$. L’inégalité triangulaire a été démontrée dans le chapitre « Espaces préhilbertiens réels ».
+:::
+
+Conséquence : si $a = (x_0, y_0)$ et $m = (x, y)$, dire que $\|m - a\|$ tend vers $0$, c’est dire que **les deux** écarts $x - x_0$ et $y - y_0$ tendent vers $0$. Être proche de $a$, c’est avoir ses deux coordonnées proches de celles de $a$.
+
+### 2. Ouverts
+
+Pour dériver une fonction en un point, il faut pouvoir s’écarter un peu de ce point **dans toutes les directions** sans sortir de l’ensemble où elle est définie. C’est ce qu’exprime la notion d’ouvert.
+
+::: definition Partie ouverte
+Une partie $U$ de $\mathbb{R}^2$ est **ouverte** (on dit aussi que $U$ est un **ouvert**) si, pour tout point $a$ de $U$, il existe un rayon $r \gt 0$ tel que $B(a, r) \subset U$.
+:::
+
+Autrement dit, un ouvert ne contient aucun point de son « bord » : autour de chacun de ses points, il reste de la place.
+
+::: propriete Une boule ouverte est un ouvert
+Pour tout $a \in \mathbb{R}^2$ et tout $r \gt 0$, la boule ouverte $B(a, r)$ est une partie ouverte de $\mathbb{R}^2$.
+:::
+
+::: demonstration
+Idée : autour d’un point $m$ de $B(a, r)$, la boule de rayon $\rho = r - \|m - a\|$, qui est la « marge » restante, tient dans $B(a, r)$.
+
+Soit $m \in B(a, r)$ : alors $\rho = r - \|m - a\| \gt 0$. Pour $p \in B(m, \rho)$, l’inégalité triangulaire donne
+$$
+\begin{aligned}
+\|p - a\| &\le \|p - m\| + \|m - a\| \\
+&\lt \rho + \|m - a\| = r.
+\end{aligned}
+$$
+Donc $B(m, \rho) \subset B(a, r)$.
+:::
+
+[IMAGE_3]
+
+::: exemple Ouverts et parties non ouvertes
+- $\mathbb{R}^2$ est un ouvert ; l’ensemble vide aussi (il n’y a aucun point à vérifier).
+- Le **demi-plan** $\Pi = \{(x, y) \mid x \gt 0\}$ est ouvert. Soit $a = (x_0, y_0) \in \Pi$ et $r = x_0 \gt 0$. Si $m = (x, y)$ vérifie $\|m - a\| \lt x_0$, alors $|x - x_0| \lt x_0$, donc $x \gt 0$ : $B(a, x_0) \subset \Pi$.
+- $\mathbb{R}^2$ privé d’un point $p$ est ouvert : pour $m \ne p$, la boule $B\big(m, \|m - p\|\big)$ ne contient pas $p$.
+- La boule fermée $\overline{B}(0, 1)$ n’est **pas** ouverte : elle contient $(1, 0)$, mais toute boule $B\big((1, 0), r\big)$ contient le point $\big(1 + \frac{r}{2}, 0\big)$, qui n’est pas dans $\overline{B}(0, 1)$.
+- De même, le demi-plan fermé $\{x \ge 0\}$, une droite, un point ne sont pas ouverts.
+:::
+
+[IMAGE_4]
+
+::: propriete Intersection de deux ouverts
+Si $U_1$ et $U_2$ sont deux ouverts, $U_1 \cap U_2$ est un ouvert. Il en va de même pour un nombre fini d’ouverts.
+:::
+
+::: demonstration
+Idée : on prend la plus petite des deux boules. Si $a \in U_1 \cap U_2$, il existe $r_1, r_2 \gt 0$ avec $B(a, r_1) \subset U_1$ et $B(a, r_2) \subset U_2$ ; avec $r = \min(r_1, r_2)$, on a $B(a, r) \subset U_1 \cap U_2$. Pour un nombre fini d’ouverts, on raisonne de même avec le plus petit des rayons.
+:::
+
+::: propriete Dans un ouvert, on peut partir dans toutes les directions
+Soient $U$ un ouvert, $a \in U$ et $v \in \mathbb{R}^2$. Il existe $\eta \gt 0$ tel que $a + tv \in U$ pour tout $t \in \left]-\eta\,;\eta\right[$.
+:::
+
+::: demonstration
+Idée : la droite issue de $a$ dirigée par $v$ traverse la boule incluse dans $U$. Si $v = 0$, tout $\eta \gt 0$ convient. Sinon, soit $r \gt 0$ tel que $B(a, r) \subset U$, et $\eta = \dfrac{r}{\|v\|}$. Pour $|t| \lt \eta$ :
+$$\|(a + tv) - a\| = |t|\,\|v\| \lt r,$$
+donc $a + tv \in B(a, r) \subset U$.
+:::
+
+C’est exactement ce qu’il faut pour dériver en $a$ dans la direction de $v$ : le taux d’accroissement $\dfrac{f(a + tv) - f(a)}{t}$ a un sens pour $t$ non nul assez petit.
+
+### 3. Fonctions de deux variables : surface et lignes de niveau
+
+::: definition Surface représentative, lignes de niveau, fonctions partielles
+Soient $U$ une partie de $\mathbb{R}^2$ et $f : U \to \mathbb{R}$.
+- La **surface représentative** de $f$ est la partie de $\mathbb{R}^3$
+  $$S = \big\{\big(x, y, f(x, y)\big) \mid (x, y) \in U\big\} :$$
+  c’est la surface d’équation $z = f(x, y)$.
+- Pour $c \in \mathbb{R}$, la **ligne de niveau** $c$ de $f$ est
+  $$L_c = \big\{(x, y) \in U \mid f(x, y) = c\big\}.$$
+  C’est l’ensemble des points de $U$ « à l’altitude $c$ » ; dessinées dans le plan, les lignes de niveau forment la **carte** de $f$.
+- Pour $(x_0, y_0) \in U$, les **fonctions partielles** sont $x \mapsto f(x, y_0)$ et $y \mapsto f(x_0, y)$. Leurs courbes sont les **coupes** de la surface par les plans verticaux d’équations $y = y_0$ et $x = x_0$.
+:::
+
+::: exemple Le paraboloïde
+Soit $P(x, y) = x^2 + y^2$, définie sur $\mathbb{R}^2$.
+- Lignes de niveau : $L_c$ est vide si $c \lt 0$, réduite à l’origine si $c = 0$, et c’est le cercle de centre $O$ et de rayon $\sqrt{c}$ si $c \gt 0$.
+- Coupes : dans le plan $y = 0$, on trouve la parabole $z = x^2$. Comme $P$ ne dépend que de la distance à l’origine, la surface s’obtient en faisant tourner cette parabole autour de l’axe $(Oz)$ : c’est un **paraboloïde de révolution**, en forme de bol.
+:::
+
+[IMAGE_5]
+
+::: methode Lire une carte de lignes de niveau
+- On trace les lignes $L_c$ pour des valeurs de $c$ **régulièrement espacées**.
+- Là où les lignes sont **serrées**, $f$ varie vite : la pente est forte. Là où elles s’écartent, $f$ varie lentement.
+- Des lignes fermées emboîtées autour d’un point annoncent souvent un sommet ou un fond de cuvette ; deux branches de ligne qui se croisent signalent souvent un col (partie IV).
+:::
+
+Pour le paraboloïde, les cercles de niveau $c = 1, 2, 3, 4$ ont pour rayons $1$, $\sqrt{2}$, $\sqrt{3}$, $2$ : ils se resserrent quand on s’éloigne de l’origine, car le bol est de plus en plus raide.
+
+### 4. Continuité
+
+La continuité n’est pas étudiée pour elle-même dans ce chapitre : elle sert à définir les fonctions de classe $\mathcal{C}^1$ et à justifier quelques résultats. On garde l’idée du chapitre « Fonctions d’une variable réelle » : $f(m)$ est proche de $f(a)$ dès que $m$ est proche de $a$, la proximité étant mesurée par la norme.
+
+::: definition Continuité
+Soient $U \subset \mathbb{R}^2$, $f : U \to \mathbb{R}$ et $a \in U$. La fonction $f$ est **continue en $a$** si, pour tout $\varepsilon \gt 0$, il existe $\delta \gt 0$ tel que, pour tout $m \in U$ :
+$$\|m - a\| \lt \delta \implies |f(m) - f(a)| \lt \varepsilon.$$
+On écrit alors $f(m) \longrightarrow f(a)$ quand $m \to a$. La fonction $f$ est **continue sur $U$** si elle est continue en tout point de $U$.
+:::
+
+::: propriete Fonctions continues usuelles (admis)
+- Les fonctions coordonnées $(x, y) \mapsto x$ et $(x, y) \mapsto y$ sont continues sur $\mathbb{R}^2$.
+- Une somme, un produit, un quotient (à dénominateur non nul) de fonctions continues est continu.
+- Si $f$ est continue sur $U$, à valeurs dans un intervalle $I$, et si $\varphi : I \to \mathbb{R}$ est continue, alors $\varphi \circ f$ est continue sur $U$.
+
+Ainsi les fonctions polynomiales en $x$ et $y$ sont continues sur $\mathbb{R}^2$, les quotients de telles fonctions le sont là où leur dénominateur ne s’annule pas, et des fonctions comme $(x, y) \mapsto \mathrm{e}^{xy}$ ou $(x, y) \mapsto \sin\big(x^2 + y\big)$ sont continues sur $\mathbb{R}^2$.
+:::
+
+Le premier point vient de $|x - x_0| \le \|m - a\|$ ; les autres se démontrent comme pour les fonctions d’une variable.
+
+::: propriete Une inégalité stricte définit un ouvert
+Si $g : \mathbb{R}^2 \to \mathbb{R}$ est continue, l’ensemble $\big\{m \in \mathbb{R}^2 \mid g(m) \gt 0\big\}$ est un ouvert.
+:::
+
+::: demonstration
+Idée : si $g(a) \gt 0$, la continuité empêche $g$ de tomber à $0$ tout près de $a$. On applique la définition avec $\varepsilon = \dfrac{g(a)}{2} \gt 0$ : il existe $\delta \gt 0$ tel que $|g(m) - g(a)| \lt \dfrac{g(a)}{2}$ pour $\|m - a\| \lt \delta$. Pour ces points, $g(m) \gt g(a) - \dfrac{g(a)}{2} = \dfrac{g(a)}{2} \gt 0$ : la boule $B(a, \delta)$ est incluse dans l’ensemble.
+:::
+
+::: exemple Des domaines ouverts
+- La fonction $(x, y) \mapsto \ln(x + y)$ est définie sur $\{x + y \gt 0\}$, ouvert puisque $(x, y) \mapsto x + y$ est continue.
+- La boule ouverte $B(0, 1) = \big\{1 - x^2 - y^2 \gt 0\big\}$ : on retrouve qu’elle est ouverte.
+:::
+
+Dans toute la suite, sauf mention contraire, les fonctions étudiées sont définies sur un **ouvert** $U$ de $\mathbb{R}^2$.
+
+::: methode Étudier la continuité en un point « à problème »
+Pour une fonction définie par une formule sauf en un point $a$, souvent l’origine :
+- **pour prouver qu’elle n’est pas continue en $a$**, on cherche un chemin qui tend vers $a$ le long duquel $f$ ne tend pas vers $f(a)$ (ou deux chemins donnant deux limites différentes) ;
+- **pour prouver qu’elle est continue en $a$**, on majore $|f(x, y) - f(a)|$ par une quantité qui ne dépend que de $\|(x, y) - a\|$ et qui tend vers $0$, à l’aide des inégalités $|x| \le \|(x, y)\|$, $|y| \le \|(x, y)\|$, ou des coordonnées polaires $x = r\cos\theta$, $y = r\sin\theta$.
+:::
+
+::: exemple Une fonction continue à l’origine
+Soit $f(x, y) = \dfrac{xy^2}{x^2 + y^2}$ si $(x, y) \ne (0, 0)$, et $f(0, 0) = 0$. Pour $(x, y) \ne (0, 0)$, on a $\dfrac{y^2}{x^2 + y^2} \le 1$, donc
+$$|f(x, y) - f(0, 0)| \le |x| \le \|(x, y)\|.$$
+Pour $\varepsilon \gt 0$, le choix $\delta = \varepsilon$ convient : $f$ est continue en $(0, 0)$.
+:::
+
+::: attention Approcher par toutes les droites ne suffit pas
+« $f(m) \to f(a)$ quand $m \to a$ » signifie : quelle que soit la façon dont $m$ s’approche de $a$. Vérifier la limite le long de chaque droite passant par $a$ ne suffit pas ; un exercice « Approfondissement » de ce chapitre en donne un exemple.
+:::
+
+## II. Dérivées partielles, développement limité, plan tangent
+
+Dans cette partie, $U$ est un ouvert de $\mathbb{R}^2$, $f : U \to \mathbb{R}$, et $a = (x_0, y_0)$ est un point de $U$.
+
+### 1. Dérivées partielles
+
+Partir de $a$ parallèlement à l’axe des abscisses, c’est faire varier $x$ seul, en gelant $y = y_0$ : on étudie la fonction partielle $x \mapsto f(x, y_0)$. Comme $U$ est ouvert, elle est définie au moins sur un intervalle ouvert contenant $x_0$.
+
+::: definition Dérivées partielles en un point
+La **dérivée partielle** de $f$ par rapport à $x$ en $a$ est, si elle existe, la dérivée en $x_0$ de la fonction partielle $x \mapsto f(x, y_0)$ :
+$$
+\begin{aligned}
+&\frac{\partial f}{\partial x}(a) \\
+&= \lim_{h \to 0} \frac{f(x_0 + h, y_0) - f(x_0, y_0)}{h}.
+\end{aligned}
+$$
+De même, la dérivée partielle par rapport à $y$ est
+$$
+\begin{aligned}
+&\frac{\partial f}{\partial y}(a) \\
+&= \lim_{k \to 0} \frac{f(x_0, y_0 + k) - f(x_0, y_0)}{k}.
+\end{aligned}
+$$
+:::
+
+Géométriquement, $\dfrac{\partial f}{\partial x}(a)$ est la **pente** de la coupe de la surface par le plan vertical $y = y_0$, au point d’abscisse $x_0$ : c’est la pente du terrain quand on marche vers l’est. De même, $\dfrac{\partial f}{\partial y}(a)$ est la pente vers le nord.
+
+[IMAGE_6]
+
+::: methode Calculer une dérivée partielle
+On dérive par rapport à la variable choisie en traitant l’autre comme une **constante** : toutes les règles de dérivation des fonctions d’une variable s’appliquent.
+:::
+
+::: exemple La fonction $(x, y) \mapsto x^y$
+Soit $f(x, y) = x^y = \mathrm{e}^{y\ln x}$ sur l’ouvert $U = \left]0\,;+\infty\right[ \times \mathbb{R}$. À $y$ fixé, $x \mapsto x^y$ est une fonction puissance ; à $x$ fixé, $y \mapsto \mathrm{e}^{y\ln x}$ est une exponentielle. Donc
+$$\frac{\partial f}{\partial x}(x, y) = y\,x^{y - 1}$$
+$$\frac{\partial f}{\partial y}(x, y) = x^y\ln x$$
+En particulier, au point $(1, 3)$ :
+$$\frac{\partial f}{\partial x}(1, 3) = 3$$
+$$\frac{\partial f}{\partial y}(1, 3) = 0$$
+:::
+
+::: attention Quelle variable est gelée ?
+La dérivée de $x^y$ par rapport à $x$ n’est pas $x^y\ln x$ : c’est celle par rapport à $y$. Avant de dériver, se demander chaque fois quelle variable bouge.
+:::
+
+### 2. Les dérivées partielles ne suffisent pas
+
+Les dérivées partielles ne regardent que deux directions : celle de l’axe des abscisses et celle de l’axe des ordonnées. Une fonction peut se comporter très mal dans toutes les autres directions.
+
+::: exemple Des dérivées partielles, mais pas de continuité
+Soit $f(x, y) = \dfrac{xy}{x^2 + y^2}$ si $(x, y) \ne (0, 0)$, et $f(0, 0) = 0$.
+- **Dérivées partielles en $(0, 0)$.** Pour $h \ne 0$, $f(h, 0) = 0$, donc $\dfrac{f(h, 0) - f(0, 0)}{h} = 0 \longrightarrow 0$ : $\dfrac{\partial f}{\partial x}(0, 0) = 0$. De même, $f(0, k) = 0$ donne $\dfrac{\partial f}{\partial y}(0, 0) = 0$.
+- **Pas de continuité en $(0, 0)$.** Pour $t \ne 0$, $f(t, t) = \dfrac{t^2}{2t^2} = \dfrac{1}{2}$ : quand $t \to 0$, $(t, t) \to (0, 0)$ mais $f(t, t)$ ne tend pas vers $f(0, 0) = 0$.
+- **Ce qui se passe.** Sur la droite $y = mx$, privée de l’origine, $f(x, mx) = \dfrac{m}{1 + m^2}$ : $f$ est constante sur chaque droite passant par l’origine, avec une valeur qui dépend de la droite. Les lignes de niveau sont ces droites, et toutes les valeurs de $\left[-\frac{1}{2}\,;\frac{1}{2}\right]$ sont prises dans toute boule centrée en $(0, 0)$.
+:::
+
+[IMAGE_7]
+
+::: retenir
+L’existence des dérivées partielles en un point n’entraîne pas la continuité en ce point. Pour faire du calcul différentiel, il faut une hypothèse plus forte : la classe $\mathcal{C}^1$.
+:::
+
+### 3. Fonctions de classe $\mathcal{C}^1$
+
+::: definition Fonction de classe $\mathcal{C}^1$
+La fonction $f$ est **de classe $\mathcal{C}^1$ sur l’ouvert $U$** si ses deux dérivées partielles $\dfrac{\partial f}{\partial x}$ et $\dfrac{\partial f}{\partial y}$ existent en tout point de $U$ et sont **continues** sur $U$.
+:::
+
+::: propriete Opérations (admis)
+- Une somme, un produit, un quotient (à dénominateur non nul) de fonctions de classe $\mathcal{C}^1$ sur $U$ est de classe $\mathcal{C}^1$ sur $U$.
+- Si $f$ est de classe $\mathcal{C}^1$ sur $U$, à valeurs dans un intervalle $I$, et si $\varphi : I \to \mathbb{R}$ est de classe $\mathcal{C}^1$, alors $\varphi \circ f$ est de classe $\mathcal{C}^1$ sur $U$, et
+  $$\frac{\partial (\varphi \circ f)}{\partial x} = \varphi'(f)\,\frac{\partial f}{\partial x}.$$
+  De même par rapport à $y$.
+
+En particulier, les fonctions polynomiales en $x$ et $y$ sont de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$, et les quotients de telles fonctions le sont là où leur dénominateur ne s’annule pas.
+:::
+
+Les formules de dérivation viennent des règles à une variable, l’autre variable étant gelée ; la continuité des dérivées partielles obtenues vient des règles sur les fonctions continues.
+
+::: exemple Deux fonctions usuelles
+- $(x, y) \mapsto x^y = \mathrm{e}^{y\ln x}$ est de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[ \times \mathbb{R}$ : ses dérivées partielles $y\,x^{y - 1}$ et $x^y\ln x$ sont continues.
+- $N(x, y) = \sqrt{x^2 + y^2}$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2 \setminus \{(0, 0)\}$ : c’est la composée de $(x, y) \mapsto x^2 + y^2$, strictement positive sur cet ouvert, et de la racine carrée, de classe $\mathcal{C}^1$ sur $\left]0\,;+\infty\right[$. En revanche, en $(0, 0)$, le taux d’accroissement
+  $$\frac{N(h, 0) - N(0, 0)}{h} = \frac{|h|}{h}$$
+  vaut $1$ ou $-1$ selon le signe de $h$ : la dérivée partielle de $N$ par rapport à $x$ n’existe pas en $(0, 0)$. La surface $z = N(x, y)$ est un cône, pointu en son sommet.
+:::
+
+### 4. Développement limité à l’ordre 1
+
+Pour une fonction $\varphi$ d’une variable, dérivable en $t_0$, on a $\varphi(t_0 + h) = \varphi(t_0) + \varphi'(t_0)h + o(h)$ : près de $t_0$, $\varphi$ est presque affine. Pour une fonction de classe $\mathcal{C}^1$ de deux variables, il en va de même, avec un terme pour chaque variable.
+
+::: theoreme Développement limité à l’ordre 1 (admis)
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$ et $a = (x_0, y_0) \in U$, alors, quand $(h, k) \to (0, 0)$ :
+$$
+\begin{aligned}
+&f(x_0 + h, y_0 + k) \\
+&= f(a) + \frac{\partial f}{\partial x}(a)\,h + \frac{\partial f}{\partial y}(a)\,k \\
+&\quad + o\big(\|(h, k)\|\big).
+\end{aligned}
+$$
+:::
+
+Le terme $o\big(\|(h, k)\|\big)$ s’écrit $\|(h, k)\|\,\varepsilon(h, k)$, où $\varepsilon(h, k) \to 0$ quand $(h, k) \to (0, 0)$ : l’erreur commise en remplaçant $f$ par sa partie affine est négligeable devant la distance $\|(h, k)\|$ au point $a$. La démonstration de ce théorème est hors programme.
+
+::: remarque D’où vient ce résultat ?
+On va de $a$ au point $(x_0 + h, y_0 + k)$ en deux étapes parallèles aux axes : on fait d’abord varier $x$ seul, puis $y$ seul. Sur chaque étape, l’égalité des accroissements finis fait apparaître une dérivée partielle en un point intermédiaire. C’est la **continuité** des dérivées partielles qui permet de remplacer ce point intermédiaire par $a$, à une erreur négligeable près. Sans elle, le résultat tombe en défaut, comme on va le voir.
+:::
+
+::: propriete Une fonction de classe $\mathcal{C}^1$ est continue
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$, elle est continue sur $U$.
+:::
+
+::: demonstration
+Idée : dans le développement limité, tous les termes autres que $f(a)$ tendent vers $0$. Notons $A = \dfrac{\partial f}{\partial x}(a)$ et $B = \dfrac{\partial f}{\partial y}(a)$. Comme $|h| \le \|(h, k)\|$ et $|k| \le \|(h, k)\|$ :
+$$
+\begin{aligned}
+&|f(x_0 + h, y_0 + k) - f(a)| \\
+&\le \big(|A| + |B| + |\varepsilon(h, k)|\big)\,\|(h, k)\|,
+\end{aligned}
+$$
+qui tend vers $0$ quand $(h, k) \to (0, 0)$.
+:::
+
+Ainsi la fonction $\dfrac{xy}{x^2 + y^2}$, prolongée par $0$, n’est de classe $\mathcal{C}^1$ sur aucun ouvert contenant $(0, 0)$ : ses dérivées partielles existent partout, mais elles ne sont pas continues en $(0, 0)$.
+
+::: methode Calcul approché par l’approximation affine
+Pour $(h, k)$ petit :
+$$
+\begin{aligned}
+&f(x_0 + h, y_0 + k) \\
+&\approx f(a) + \frac{\partial f}{\partial x}(a)\,h + \frac{\partial f}{\partial y}(a)\,k.
+\end{aligned}
+$$
+On choisit un point $a$ proche du point voulu, où $f$ et ses dérivées partielles se calculent de tête.
+:::
+
+::: exemple Une valeur approchée de $1{,}02^{2{,}97}$
+On prend $f(x, y) = x^y$, $a = (1, 3)$, $h = 0{,}02$ et $k = -0{,}03$. On a calculé $f(1, 3) = 1$, $\dfrac{\partial f}{\partial x}(1, 3) = 3$ et $\dfrac{\partial f}{\partial y}(1, 3) = 0$, donc
+$$
+\begin{aligned}
+1{,}02^{2{,}97} &\approx 1 + 3 \times 0{,}02 + 0 \times (-0{,}03) \\
+&= 1{,}06.
+\end{aligned}
+$$
+La calculatrice donne $1{,}0606$ à $10^{-4}$ près : l’erreur, environ $6 \times 10^{-4}$, est petite devant $\|(h, k)\| \approx 0{,}036$.
+:::
+
+::: remarque En physique : la propagation des incertitudes
+Si une grandeur $G = f(x, y)$ est calculée à partir de deux mesures $x$ et $y$ entachées de petites erreurs $\Delta x$ et $\Delta y$, l’erreur sur $G$ vaut environ
+$$\Delta G \approx \frac{\partial f}{\partial x}\,\Delta x + \frac{\partial f}{\partial y}\,\Delta y :$$
+c’est l’approximation affine, utilisée en travaux pratiques.
+:::
+
+### 5. Plan tangent
+
+À une variable, la tangente est la droite qui « colle » à la courbe. Pour une surface, c’est un plan.
+
+::: definition Plan tangent
+Soit $f$ de classe $\mathcal{C}^1$ sur $U$, $a = (x_0, y_0) \in U$ et $z_0 = f(a)$. Le **plan tangent** à la surface d’équation $z = f(x, y)$ au point $(x_0, y_0, z_0)$ est le plan d’équation
+$$
+\begin{aligned}
+z - z_0 &= \frac{\partial f}{\partial x}(a)\,(x - x_0) \\
+&\quad + \frac{\partial f}{\partial y}(a)\,(y - y_0).
+\end{aligned}
+$$
+:::
+
+D’après le développement limité, au-dessus du point $(x_0 + h, y_0 + k)$, l’écart vertical entre la surface et ce plan est $o\big(\|(h, k)\|\big)$ : le plan tangent est la meilleure approximation affine de la surface près du point de contact. Il contient les tangentes aux deux coupes de la surface par les plans $x = x_0$ et $y = y_0$, de pentes $\dfrac{\partial f}{\partial y}(a)$ et $\dfrac{\partial f}{\partial x}(a)$. Un vecteur normal à ce plan est $\left(\dfrac{\partial f}{\partial x}(a), \dfrac{\partial f}{\partial y}(a), -1\right)$.
+
+::: exemple Le plan tangent au paraboloïde
+Pour $P(x, y) = x^2 + y^2$ au point $(1, 1)$ : $P(1, 1) = 2$ et $\dfrac{\partial P}{\partial x}(1, 1) = \dfrac{\partial P}{\partial y}(1, 1) = 2$. Le plan tangent au point $(1, 1, 2)$ a pour équation $z - 2 = 2(x - 1) + 2(y - 1)$, c’est-à-dire
+$$z = 2x + 2y - 2.$$
+**Position.** La différence entre la surface et le plan est une somme de carrés :
+$$
+\begin{aligned}
+&P(x, y) - (2x + 2y - 2) \\
+&= (x - 1)^2 + (y - 1)^2 \ge 0.
+\end{aligned}
+$$
+Le paraboloïde est au-dessus de son plan tangent, qu’il ne touche qu’au point $(1, 1, 2)$.
+:::
+
+[IMAGE_8]
+
+::: exemple Le plan tangent à la surface $z = x^y$
+Au point $(1, 3, 1)$, avec les dérivées partielles $3$ et $0$ calculées plus haut : $z - 1 = 3(x - 1) + 0 \times (y - 3)$, soit $z = 3x - 2$. Comme $1^y = 1$ pour tout $y$, la surface contient la droite horizontale $\{x = 1, z = 1\}$, et le plan tangent la contient aussi.
+:::
+
+::: attention La position par rapport au plan tangent n’est pas donnée par l’ordre 1
+Le développement limité dit que la surface est **proche** de son plan tangent, pas de quel côté elle se trouve : le paraboloïde est au-dessus, une demi-sphère est en dessous, et une surface en forme de selle traverse son plan tangent (partie IV).
+:::
+
+### 6. Gradient
+
+::: definition Gradient
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$, le **gradient** de $f$ en $a$ est le vecteur de $\mathbb{R}^2$
+$$\nabla f(a) = \left(\frac{\partial f}{\partial x}(a), \frac{\partial f}{\partial y}(a)\right).$$
+:::
+
+::: theoreme Le développement limité avec le gradient
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$ et $a \in U$, alors, quand le vecteur $v$ tend vers $0$ :
+$$
+\begin{aligned}
+f(a + v) &= f(a) + \langle \nabla f(a), v \rangle \\
+&\quad + o\big(\|v\|\big).
+\end{aligned}
+$$
+:::
+
+C’est le même développement limité, écrit avec le produit scalaire : pour $v = (h, k)$, le nombre $\langle \nabla f(a), v \rangle$ vaut $\dfrac{\partial f}{\partial x}(a)\,h + \dfrac{\partial f}{\partial y}(a)\,k$. Le gradient résume à lui seul la partie linéaire de $f$ près de $a$. Par exemple, $\nabla P(x, y) = (2x, 2y)$ pour le paraboloïde, et $\nabla f(1, 3) = (3, 0)$ pour $f(x, y) = x^y$.
+
+## III. Dérivée selon un vecteur, règle de la chaîne
+
+### 1. Dérivée selon un vecteur
+
+Les dérivées partielles mesurent la pente vers l’est et vers le nord. Mais le randonneur peut partir dans n’importe quelle direction.
+
+::: definition Dérivée selon un vecteur
+Soient $a \in U$ et $v \in \mathbb{R}^2$. La fonction $\varphi : t \mapsto f(a + tv)$ est définie au voisinage de $0$, puisque $U$ est ouvert. Si elle est dérivable en $0$, on dit que $f$ admet une **dérivée selon le vecteur $v$** en $a$, et l’on note
+$$
+\begin{aligned}
+D_v f(a) &= \lim_{t \to 0} \frac{f(a + tv) - f(a)}{t} \\
+&= \varphi'(0).
+\end{aligned}
+$$
+:::
+
+Avec $e_1 = (1, 0)$ et $e_2 = (0, 1)$, on retrouve $\dfrac{\partial f}{\partial x}(a) = D_{e_1} f(a)$ et $\dfrac{\partial f}{\partial y}(a) = D_{e_2} f(a)$. Si $v$ est un vecteur unitaire, $D_v f(a)$ est la pente du terrain dans la direction de $v$.
+
+::: theoreme Dérivée selon un vecteur et gradient
+Si $f$ est de classe $\mathcal{C}^1$ sur $U$ et $a \in U$, alors $f$ admet en $a$ une dérivée selon tout vecteur $v = (v_1, v_2)$, et
+$$
+\begin{aligned}
+D_v f(a) &= \langle \nabla f(a), v \rangle \\
+&= v_1\,\frac{\partial f}{\partial x}(a) + v_2\,\frac{\partial f}{\partial y}(a).
+\end{aligned}
+$$
+:::
+
+::: demonstration
+Idée : on écrit le développement limité en $a$ avec le petit vecteur $tv$, puis on divise par $t$.
+
+Si $v = 0$, les deux membres sont nuls. Sinon, le développement limité donne, pour $t$ petit non nul,
+$$
+\begin{aligned}
+f(a + tv) &= f(a) + t\,\langle \nabla f(a), v \rangle \\
+&\quad + \|tv\|\,\varepsilon(tv),
+\end{aligned}
+$$
+où $\varepsilon(w) \to 0$ quand $w \to 0$. En divisant par $t$ :
+$$
+\begin{aligned}
+&\frac{f(a + tv) - f(a)}{t} \\
+&= \langle \nabla f(a), v \rangle + \frac{|t|}{t}\,\|v\|\,\varepsilon(tv).
+\end{aligned}
+$$
+Le dernier terme tend vers $0$, car $\left|\dfrac{|t|}{t}\right| = 1$ et $\varepsilon(tv) \to 0$ quand $t \to 0$.
+:::
+
+::: exemple Vérification sur un exemple
+Pour $f(x, y) = x^y$ en $a = (1, 3)$ et $v = (1, 1)$, le théorème donne $D_v f(1, 3) = \langle (3, 0), (1, 1) \rangle = 3$. Directement : $\varphi(t) = (1 + t)^{3 + t} = \mathrm{e}^{(3 + t)\ln(1 + t)}$, donc
+$$\varphi'(t) = \left(\ln(1 + t) + \frac{3 + t}{1 + t}\right)\varphi(t),$$
+et $\varphi'(0) = (0 + 3) \times 1 = 3$.
+:::
+
+### 2. Le gradient indique la direction de plus forte pente
+
+::: theoreme Direction de plus forte croissance
+Soient $f$ de classe $\mathcal{C}^1$ sur $U$ et $a \in U$ tel que $\nabla f(a) \ne 0$. Pour tout vecteur **unitaire** $u$ :
+$$-\|\nabla f(a)\| \le D_u f(a) \le \|\nabla f(a)\|.$$
+- Le maximum n’est atteint que pour $u = \dfrac{\nabla f(a)}{\|\nabla f(a)\|}$, et le minimum que pour le vecteur opposé.
+- $D_u f(a) = 0$ si et seulement si $u$ est orthogonal à $\nabla f(a)$.
+:::
+
+::: demonstration
+Idée : la pente dans la direction $u$ est un produit scalaire ; l’inégalité de Cauchy-Schwarz l’encadre.
+
+D’après le théorème précédent, $D_u f(a) = \langle \nabla f(a), u \rangle$, et Cauchy-Schwarz donne $|\langle \nabla f(a), u \rangle| \le \|\nabla f(a)\|\,\|u\| = \|\nabla f(a)\|$. Il y a égalité si et seulement si $u$ et $\nabla f(a)$ sont colinéaires, c’est-à-dire $u = \pm\dfrac{\nabla f(a)}{\|\nabla f(a)\|}$ puisque $u$ est unitaire ; le signe $+$ donne $\|\nabla f(a)\|$, le signe $-$ donne $-\|\nabla f(a)\|$. Le dernier point est la définition de l’orthogonalité. En notant $\theta$ l’angle entre $\nabla f(a)$ et $u$, on a d’ailleurs
+$$D_u f(a) = \|\nabla f(a)\|\cos\theta.$$
+:::
+
+[IMAGE_9]
+
+::: retenir À quoi sert ce théorème ?
+- Le gradient pointe dans la direction où $f$ **croît le plus vite**, et sa norme est la **plus forte pente**.
+- $-\nabla f(a)$ indique la direction de plus forte descente : celle que suit l’eau qui ruisselle.
+- Perpendiculairement au gradient, la pente est nulle : ce sont les directions des lignes de niveau (paragraphe 4).
+:::
+
+::: exemple Sur le paraboloïde
+Pour $P(x, y) = x^2 + y^2$ en $a = (1, 1)$, $\nabla P(a) = (2, 2)$, de norme $2\sqrt{2}$.
+- La plus forte pente, $2\sqrt{2} \approx 2{,}83$, est obtenue dans la direction $u = \frac{1}{\sqrt{2}}(1, 1)$ : on s’éloigne en ligne droite du fond du bol.
+- Dans la direction $u = \left(\frac{3}{5}, \frac{4}{5}\right)$, la pente n’est que $D_u P(a) = \frac{6}{5} + \frac{8}{5} = 2{,}8$.
+- La pente est nulle dans la direction $\frac{1}{\sqrt{2}}(1, -1)$, tangente au cercle de niveau $x^2 + y^2 = 2$.
+:::
+
+### 3. La règle de la chaîne
+
+Le randonneur ne marche pas en ligne droite : il suit un chemin $\gamma(t) = \big(x(t), y(t)\big)$, et son altitude à l’instant $t$ est $f\big(x(t), y(t)\big)$. À quelle vitesse varie-t-elle ?
+
+::: theoreme Règle de la chaîne
+Soient $f$ de classe $\mathcal{C}^1$ sur $U$, et $x$, $y$ deux fonctions de classe $\mathcal{C}^1$ sur un intervalle $I$, telles que $\gamma(t) = \big(x(t), y(t)\big) \in U$ pour tout $t \in I$. Alors $t \mapsto f\big(x(t), y(t)\big)$ est de classe $\mathcal{C}^1$ sur $I$, et
+$$
+\begin{aligned}
+&\frac{\mathrm{d}}{\mathrm{d}t} f\big(x(t), y(t)\big) \\
+&= \frac{\partial f}{\partial x}\big(\gamma(t)\big)\,x'(t) + \frac{\partial f}{\partial y}\big(\gamma(t)\big)\,y'(t).
+\end{aligned}
+$$
+Avec le vecteur vitesse $\gamma'(t) = \big(x'(t), y'(t)\big)$ :
+$$(f \circ \gamma)'(t) = \big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle.$$
+:::
+
+::: demonstration
+Idée : on écrit le développement limité en $\gamma(t)$ avec le petit vecteur $\gamma(t + s) - \gamma(t)$, puis on divise par $s$.
+
+Fixons $t \in I$ et écrivons le développement limité en $\gamma(t)$ sous la forme
+$$
+\begin{aligned}
+&f\big(\gamma(t) + w\big) \\
+&= f\big(\gamma(t)\big) + \big\langle \nabla f\big(\gamma(t)\big), w \big\rangle \\
+&\quad + \|w\|\,\varepsilon(w),
+\end{aligned}
+$$
+avec $\varepsilon(w) \to 0$ quand $w \to 0$ et $\varepsilon(0) = 0$. Pour $s \ne 0$ tel que $t + s \in I$, posons $w(s) = \gamma(t + s) - \gamma(t)$. Alors
+$$
+\begin{aligned}
+&\frac{f\big(\gamma(t + s)\big) - f\big(\gamma(t)\big)}{s} \\
+&= \left\langle \nabla f\big(\gamma(t)\big), \frac{w(s)}{s} \right\rangle \\
+&\quad + \frac{\|w(s)\|}{s}\,\varepsilon\big(w(s)\big).
+\end{aligned}
+$$
+- $\dfrac{w(s)}{s}$ a pour coordonnées les taux d’accroissement de $x$ et de $y$ : il tend vers $\gamma'(t)$.
+- $\left|\dfrac{\|w(s)\|}{s}\right| = \left\|\dfrac{w(s)}{s}\right\|$ tend vers $\|\gamma'(t)\|$ : ce facteur reste borné.
+- $w(s) \to 0$, car $x$ et $y$ sont continues, donc $\varepsilon\big(w(s)\big) \to 0$.
+
+Le taux d’accroissement tend donc vers $\big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle$. Cette dérivée est continue en $t$, car les dérivées partielles de $f$ sont continues et $\gamma$, $x'$, $y'$ le sont.
+:::
+
+La dérivée selon un vecteur est le cas particulier du chemin rectiligne $\gamma(t) = a + tv$, de vitesse constante $v$.
+
+::: exemple Vérification sur un exemple
+Soient $f(x, y) = x^y$ et $\gamma(t) = (\mathrm{e}^t, t)$ pour $t \in \mathbb{R}$ ; on a bien $\gamma(t) \in U$ car $\mathrm{e}^t \gt 0$. La règle de la chaîne donne, avec $x'(t) = \mathrm{e}^t$ et $y'(t) = 1$ :
+$$
+\begin{aligned}
+(f \circ \gamma)'(t) &= t\,(\mathrm{e}^t)^{t - 1}\,\mathrm{e}^t + (\mathrm{e}^t)^t \ln(\mathrm{e}^t) \\
+&= t\,\mathrm{e}^{t^2} + t\,\mathrm{e}^{t^2} = 2t\,\mathrm{e}^{t^2}.
+\end{aligned}
+$$
+Directement : $f\big(\gamma(t)\big) = (\mathrm{e}^t)^t = \mathrm{e}^{t^2}$, de dérivée $2t\,\mathrm{e}^{t^2}$.
+:::
+
+[IMAGE_10]
+
+::: methode Utiliser la règle de la chaîne
+- Calculer les deux dérivées partielles de $f$, les évaluer **au point** $\big(x(t), y(t)\big)$, les multiplier par $x'(t)$ et $y'(t)$, puis additionner.
+- Usages typiques : l’altitude le long d’un chemin, une fonction $t \mapsto f(tx, ty)$ le long d’une demi-droite, une fonction restreinte à une courbe (un cercle, une ligne de niveau).
+:::
+
+::: attention Où évaluer les dérivées partielles ?
+Les dérivées partielles de $f$ s’évaluent au point $\gamma(t) = \big(x(t), y(t)\big)$. Écrire « $\frac{\partial f}{\partial x}(t)$ » n’a pas de sens : $f$ est une fonction de deux variables.
+:::
+
+### 4. Le gradient est orthogonal aux lignes de niveau
+
+::: theoreme Gradient et lignes de niveau
+Soient $f$ de classe $\mathcal{C}^1$ sur $U$, $c \in \mathbb{R}$, et $\gamma : I \to U$ un arc de classe $\mathcal{C}^1$ tracé sur la ligne de niveau $L_c$, c’est-à-dire tel que $f\big(\gamma(t)\big) = c$ pour tout $t \in I$. Alors, pour tout $t \in I$ :
+$$\big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle = 0.$$
+:::
+
+::: demonstration
+Idée : l’altitude ne change pas le long d’une ligne de niveau. La fonction $f \circ \gamma$ est constante, égale à $c$, sur l’intervalle $I$ : sa dérivée est nulle, et la règle de la chaîne l’écrit $\big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle$.
+:::
+
+Lorsque $\gamma'(t) \ne 0$, ce vecteur dirige la tangente à la ligne de niveau. Le gradient est donc **perpendiculaire aux lignes de niveau**, et il pointe vers les niveaux plus élevés (paragraphe 2). Sur une carte, la plus forte pente se lit en coupant les lignes de niveau à angle droit, et le gradient est d’autant plus long que les lignes sont serrées.
+
+[IMAGE_11]
+
+::: methode Tangente à une ligne de niveau
+Soit $a = (x_0, y_0)$ un point de $L_c$ tel que $\nabla f(a) \ne 0$. Si la ligne de niveau est parcourue près de $a$ par un arc de classe $\mathcal{C}^1$ de vitesse non nulle, sa tangente en $a$ est la droite passant par $a$ et orthogonale à $\nabla f(a)$, d’équation
+$$
+\begin{aligned}
+&\frac{\partial f}{\partial x}(a)\,(x - x_0) \\
+&+ \frac{\partial f}{\partial y}(a)\,(y - y_0) = 0.
+\end{aligned}
+$$
+:::
+
+::: exemple La ligne de niveau $x^y = 2$
+Le point $a = (2, 1)$ vérifie $2^1 = 2$. Avec les dérivées partielles de $f(x, y) = x^y$ :
+$$\nabla f(2, 1) = \big(1 \times 2^0, 2^1\ln 2\big) = (1, 2\ln 2).$$
+La tangente en $a$ à la ligne de niveau $2$ a pour équation
+$$(x - 2) + 2\ln 2\,(y - 1) = 0.$$
+**Contrôle.** Pour $x \gt 1$, la ligne de niveau a pour équation $y\ln x = \ln 2$, soit $y = \dfrac{\ln 2}{\ln x}$. La dérivée de cette fonction en $2$ vaut $-\dfrac{\ln 2}{2(\ln 2)^2} = -\dfrac{1}{2\ln 2}$ : c’est bien la pente de la droite trouvée.
+:::
+
+[IMAGE_12]
+
+::: attention Là où le gradient est nul
+En un point où $\nabla f(a) = 0$, le théorème ne dit rien : la ligne de niveau peut y former un angle ou se croiser elle-même. Par exemple, la ligne de niveau $0$ de $(x, y) \mapsto x^2 - y^2$ est la réunion des deux droites $y = x$ et $y = -x$, qui se croisent à l’origine, où le gradient est nul.
+:::
+
+### 5. Dérivées partielles d’une composée
+
+Changer de variables, par exemple passer en coordonnées polaires, revient à composer $f$ avec deux fonctions de deux variables.
+
+::: theoreme Dérivées partielles de $(u, v) \mapsto f\big(\varphi(u, v), \psi(u, v)\big)$
+Soient $U$ et $V$ deux ouverts de $\mathbb{R}^2$, $f$ de classe $\mathcal{C}^1$ sur $U$, et $\varphi$, $\psi$ de classe $\mathcal{C}^1$ sur $V$, telles que $\big(\varphi(u, v), \psi(u, v)\big) \in U$ pour tout $(u, v) \in V$. Alors la fonction
+$$g : (u, v) \mapsto f\big(\varphi(u, v), \psi(u, v)\big)$$
+est de classe $\mathcal{C}^1$ sur $V$, et
+$$\frac{\partial g}{\partial u} = \frac{\partial f}{\partial x}\,\frac{\partial \varphi}{\partial u} + \frac{\partial f}{\partial y}\,\frac{\partial \psi}{\partial u}$$
+$$\frac{\partial g}{\partial v} = \frac{\partial f}{\partial x}\,\frac{\partial \varphi}{\partial v} + \frac{\partial f}{\partial y}\,\frac{\partial \psi}{\partial v}$$
+où les dérivées partielles de $f$ sont évaluées au point $\big(\varphi(u, v), \psi(u, v)\big)$, et celles de $\varphi$ et $\psi$ au point $(u, v)$.
+:::
+
+::: demonstration
+Idée : à $v$ fixé, $u \mapsto \big(\varphi(u, v), \psi(u, v)\big)$ est un chemin ; on lui applique la règle de la chaîne.
+
+Fixons $(u_0, v_0) \in V$. Comme $V$ est ouvert, il existe $r \gt 0$ tel que $(u, v_0) \in V$ pour $u \in I = \left]u_0 - r\,;u_0 + r\right[$. Le chemin $\gamma(u) = \big(\varphi(u, v_0), \psi(u, v_0)\big)$ est de classe $\mathcal{C}^1$ sur $I$, de vitesse $\left(\dfrac{\partial \varphi}{\partial u}, \dfrac{\partial \psi}{\partial u}\right)$, et $g(u, v_0) = f\big(\gamma(u)\big)$ : la règle de la chaîne donne la formule de $\dfrac{\partial g}{\partial u}$. On fait de même en fixant $u$. Les deux dérivées partielles obtenues sont continues sur $V$, comme sommes, produits et composées de fonctions continues : $g$ est de classe $\mathcal{C}^1$.
+:::
+
+::: methode Dériver une composée
+Chaque variable intermédiaire transmet sa dérivée. Pour $\dfrac{\partial g}{\partial u}$, on fait la somme, sur les deux variables intermédiaires $x = \varphi(u, v)$ et $y = \psi(u, v)$, des produits « dérivée de $f$ par rapport à la variable intermédiaire » × « dérivée de cette variable par rapport à $u$ ».
+:::
+
+::: exemple Les coordonnées polaires
+Soient $f$ de classe $\mathcal{C}^1$ sur $\mathbb{R}^2 \setminus \{(0, 0)\}$ et, pour $r \gt 0$ et $\theta \in \mathbb{R}$, $g(r, \theta) = f(r\cos\theta, r\sin\theta)$. Ici $\varphi(r, \theta) = r\cos\theta$ et $\psi(r, \theta) = r\sin\theta$, d’où
+$$\frac{\partial g}{\partial r} = \cos\theta\,\frac{\partial f}{\partial x} + \sin\theta\,\frac{\partial f}{\partial y}$$
+$$\frac{\partial g}{\partial \theta} = -r\sin\theta\,\frac{\partial f}{\partial x} + r\cos\theta\,\frac{\partial f}{\partial y}$$
+les dérivées partielles de $f$ étant prises au point $(r\cos\theta, r\sin\theta)$.
+
+**Contrôle avec $f(x, y) = xy$.** Ici $g(r, \theta) = r^2\cos\theta\sin\theta = \dfrac{r^2}{2}\sin 2\theta$, que l’on dérive directement :
+$$\frac{\partial g}{\partial r} = r\sin 2\theta$$
+$$\frac{\partial g}{\partial \theta} = r^2\cos 2\theta$$
+Les dérivées partielles de $f$ valent $y = r\sin\theta$ (par rapport à $x$) et $x = r\cos\theta$ (par rapport à $y$) ; les formules donnent bien :
+$$
+\begin{aligned}
+\frac{\partial g}{\partial r} &= 2r\cos\theta\sin\theta = r\sin 2\theta \\
+\frac{\partial g}{\partial \theta} &= r^2\big(\cos^2\theta - \sin^2\theta\big) = r^2\cos 2\theta
+\end{aligned}
+$$
+:::
+
+Avec les vecteurs unitaires $u_r = (\cos\theta, \sin\theta)$ et $u_\theta = (-\sin\theta, \cos\theta)$, ces formules s’écrivent
+$$\frac{\partial g}{\partial r} = \langle \nabla f, u_r \rangle$$
+$$\frac{\partial g}{\partial \theta} = r\,\langle \nabla f, u_\theta \rangle$$
+La première est la pente dans la direction radiale. Dans la seconde, le facteur $r$ vient de ce qu’une petite variation $\mathrm{d}\theta$ de l’angle déplace le point de $r\,\mathrm{d}\theta$ sur le cercle de rayon $r$.
+
+[IMAGE_13]
+
+::: attention Deux fonctions différentes
+On écrit parfois, par abus, « $f(r, \theta)$ » pour $g(r, \theta)$. C’est une source d’erreurs : par exemple, $g\left(1, \frac{\pi}{2}\right) = f(0, 1)$, alors que $f\left(1, \frac{\pi}{2}\right)$ est la valeur de $f$ en un tout autre point. On garde deux noms différents.
+:::
+
+::: methode Résoudre une équation aux dérivées partielles du premier ordre
+- **Cas de base.** Sur $\mathbb{R}^2$, les fonctions $f$ de classe $\mathcal{C}^1$ telles que $\dfrac{\partial f}{\partial x} = 0$ sont les fonctions $(x, y) \mapsto \varphi(y)$, avec $\varphi$ de classe $\mathcal{C}^1$ sur $\mathbb{R}$. En effet, à $y$ fixé, la fonction $x \mapsto f(x, y)$ a une dérivée nulle sur l’**intervalle** $\mathbb{R}$ : elle est constante, donc $f(x, y) = f(0, y) = \varphi(y)$, et $\varphi$ est de classe $\mathcal{C}^1$, de dérivée $y \mapsto \dfrac{\partial f}{\partial y}(0, y)$. La réciproque est immédiate.
+- **Changement de variables.** Quand l’équation fait intervenir une combinaison comme $\dfrac{\partial f}{\partial x} + \dfrac{\partial f}{\partial y}$, on écrit $f(x, y) = g(u, v)$ avec de nouvelles variables bien choisies, pour se ramener au cas de base. Les exercices de ce chapitre traitent le changement $u = x + y$, $v = x - y$, et les coordonnées polaires.
+:::
+
+::: attention L’ouvert compte
+Soit $U$ le plan privé de la demi-droite $\{(0, y) \mid y \ge 0\}$, et $f$ définie sur $U$ par $f(x, y) = y^2$ si $x \gt 0$ et $y \gt 0$, et $f(x, y) = 0$ sinon. Cette fonction est de classe $\mathcal{C}^1$ sur $U$ et $\dfrac{\partial f}{\partial x} = 0$ sur $U$ ; pourtant $f(1, 1) = 1$ et $f(-1, 1) = 0$ : $f$ ne dépend pas que de $y$. La droite horizontale $y = 1$ rencontre $U$ en deux morceaux séparés, et $f$ est constante sur chacun, avec deux valeurs différentes.
+:::
+
+[IMAGE_14]
+
+## IV. Extremums
+
+### 1. Vocabulaire
+
+::: definition Extremums locaux et globaux
+Soient $A$ une partie de $\mathbb{R}^2$, $f : A \to \mathbb{R}$ et $a \in A$.
+- $f$ admet un **maximum global** en $a$ si $f(m) \le f(a)$ pour tout $m \in A$ ; un **minimum global** si $f(m) \ge f(a)$ pour tout $m \in A$.
+- $f$ admet un **maximum local** en $a$ s’il existe $r \gt 0$ tel que $f(m) \le f(a)$ pour tout $m \in A \cap B(a, r)$ ; de même pour un **minimum local**.
+- Un **extremum** est un maximum ou un minimum. Il est **strict** si l’inégalité est stricte pour $m \ne a$.
+:::
+
+Un extremum global est local. Sur le relief $W(x, y) = (x^2 - 1)^2 + y^2$ de l’introduction, les deux fonds de cuvette $(1, 0)$ et $(-1, 0)$ sont des minimums globaux, puisque $W \ge 0 = W(\pm 1, 0)$. Le col $(0, 0)$ n’est ni un minimum ni un maximum : pour $0 \lt |t| \lt 1$, on a $W(t, 0) = (t^2 - 1)^2 \lt 1 = W(0, 0)$, alors que $W(0, t) = 1 + t^2 \gt 1$.
+
+### 2. Condition nécessaire : les points critiques
+
+::: definition Point critique
+Soit $f$ de classe $\mathcal{C}^1$ sur l’ouvert $U$. Un point $a \in U$ est un **point critique** de $f$ si $\nabla f(a) = 0$, c’est-à-dire si
+$$\frac{\partial f}{\partial x}(a) = \frac{\partial f}{\partial y}(a) = 0.$$
+Géométriquement, le plan tangent y est horizontal.
+:::
+
+::: theoreme Condition nécessaire d’extremum local
+Soit $f$ de classe $\mathcal{C}^1$ sur un **ouvert** $U$. Si $f$ admet un extremum local en un point $a$ de $U$, alors $a$ est un point critique de $f$.
+:::
+
+::: demonstration
+Idée : on se ramène à une variable avec les fonctions partielles.
+
+Supposons que $f$ admette un maximum local en $a = (x_0, y_0)$. Comme $U$ est ouvert, on peut choisir $r \gt 0$ tel que $B(a, r) \subset U$ et $f(m) \le f(a)$ pour tout $m \in B(a, r)$. La fonction partielle $\varphi : x \mapsto f(x, y_0)$ est définie sur $\left]x_0 - r\,;x_0 + r\right[$, et elle y admet un maximum en $x_0$, qui n’est pas une extrémité de cet intervalle. Comme elle est dérivable en $x_0$, le résultat à une variable donne $\varphi'(x_0) = 0$, c’est-à-dire $\dfrac{\partial f}{\partial x}(a) = 0$. De même avec $y \mapsto f(x_0, y)$. Le cas d’un minimum est identique.
+:::
+
+::: attention Deux erreurs à éviter
+1. **L’ouvert est indispensable.** Sur le carré $K = [0\,;1] \times [0\,;1]$, bord compris, la fonction $g(x, y) = x + y$ atteint son maximum $2$ en $(1, 1)$, où $\nabla g(1, 1) = (1, 1) \ne 0$ : en un point du bord, on ne peut pas partir dans toutes les directions.
+2. **La réciproque est fausse.** Un point critique n’est pas forcément un extremum : c’est le cas d’un col.
+:::
+
+[IMAGE_15]
+
+::: exemple Le col de $(x, y) \mapsto x^2 - y^2$
+Soit $S(x, y) = x^2 - y^2$. On a $\nabla S(x, y) = (2x, -2y)$ : le seul point critique est $(0, 0)$, où $S$ vaut $0$. Mais, pour $t \ne 0$,
+$$S(t, 0) = t^2 \gt 0$$
+$$S(0, t) = -t^2 \lt 0$$
+Dans toute boule centrée en $(0, 0)$, $S$ prend des valeurs strictement positives et strictement négatives. Ce n’est donc ni un maximum ni un minimum local. La surface a la forme d’une **selle** : elle monte dans la direction de l’axe des $x$, et descend dans celle de l’axe des $y$. On parle de **col** ou de **point-selle**. Les lignes de niveau sont les hyperboles $x^2 - y^2 = c$ et, pour $c = 0$, les deux diagonales, qui se croisent au col.
+:::
+
+[IMAGE_16]
+
+### 3. Étudier un point critique
+
+::: methode Chercher les extremums d’une fonction de classe $\mathcal{C}^1$ sur un ouvert
+1. **Candidats.** Résoudre le système $\nabla f = 0$ : sur un ouvert, seuls les points critiques peuvent être des extremums locaux.
+2. **Nature de chaque point critique $a$.** Étudier le signe de la différence
+   $$\Delta(h, k) = f\big(a + (h, k)\big) - f(a)$$
+   pour $(h, k)$ petit :
+   - si elle garde un signe constant près de $(0, 0)$, c’est un extremum local (outils : carrés, forme canonique, factorisation, terme dominant) ;
+   - si l’on trouve deux directions, ou deux courbes, passant par $a$ le long desquelles $\Delta$ prend les deux signes, ce n’est pas un extremum : c’est un col.
+3. **Caractère global.** Établir une inégalité valable sur tout le domaine, souvent avec les mêmes carrés ; ou montrer que $f$ prend des valeurs plus grandes, ou plus petites, ailleurs.
+:::
+
+::: attention Un point critique n’est qu’un candidat
+Un point critique n’est pas forcément un extremum, et un extremum local n’est pas forcément global. Ne jamais conclure avant l’étape 2.
+:::
+
+::: exemple Une forme canonique
+Soit $Q(x, y) = x^2 - 2xy + 3y^2 + 2x - 10y$.
+- Les dérivées partielles sont
+  $$\frac{\partial Q}{\partial x} = 2x - 2y + 2$$
+  $$\frac{\partial Q}{\partial y} = -2x + 6y - 10$$
+  Le système $\nabla Q = 0$ donne $x = y - 1$, puis $4y - 8 = 0$ : le seul point critique est $(1, 2)$.
+- On complète les carrés, en commençant par $x$ :
+  $$
+  \begin{aligned}
+  &x^2 - 2xy + 2x \\
+  &= (x - y + 1)^2 - (y - 1)^2.
+  \end{aligned}
+  $$
+  D’où
+  $$
+  \begin{aligned}
+  &Q(x, y) \\
+  &= (x - y + 1)^2 + 2y^2 - 8y - 1 \\
+  &= (x - y + 1)^2 + 2(y - 2)^2 - 9.
+  \end{aligned}
+  $$
+- Donc $Q(x, y) \ge -9 = Q(1, 2)$ sur $\mathbb{R}^2$, avec égalité si et seulement si $y = 2$ et $x = y - 1 = 1$ : $Q$ admet en $(1, 2)$ un **minimum global strict**, égal à $-9$.
+:::
+
+::: exemple Une étude complète : $F(x, y) = x^4 + y^4 - 4xy$
+**Candidats.** Les dérivées partielles sont
+$$\frac{\partial F}{\partial x} = 4x^3 - 4y$$
+$$\frac{\partial F}{\partial y} = 4y^3 - 4x$$
+Le système $\nabla F = 0$ s’écrit $y = x^3$ et $x = y^3$ ; il donne $x = x^9$, soit $x\big(x^8 - 1\big) = 0$, donc $x \in \{0, 1, -1\}$. Les points critiques sont $(0, 0)$, $(1, 1)$ et $(-1, -1)$.
+
+**L’origine est un col.** $F(0, 0) = 0$ et, pour $t \ne 0$ :
+$$
+\begin{aligned}
+F(t, t) &= 2t^2\big(t^2 - 2\big) \lt 0 \text{ si } |t| \lt \sqrt{2} \\
+F(t, -t) &= 2t^4 + 4t^2 \gt 0
+\end{aligned}
+$$
+Dans toute boule centrée en $(0, 0)$, $F$ prend les deux signes : pas d’extremum.
+
+**Les deux autres points sont des minimums globaux.** $F(1, 1) = F(-1, -1) = -2$, et l’on vérifie en développant que
+$$
+\begin{aligned}
+&(x^2 - y^2)^2 + 2(xy - 1)^2 \\
+&= x^4 - 2x^2y^2 + y^4 + 2x^2y^2 - 4xy + 2 \\
+&= F(x, y) + 2.
+\end{aligned}
+$$
+Donc $F \ge -2$ sur $\mathbb{R}^2$, avec égalité si et seulement si $x^2 = y^2$ et $xy = 1$, c’est-à-dire $(x, y) = (1, 1)$ ou $(-1, -1)$. Le minimum global de $F$ vaut $-2$ ; il est atteint exactement en ces deux points.
+:::
+
+[IMAGE_17]
+
+### 4. Extremums sur une partie fermée et bornée
+
+Sur un disque, un rectangle ou un triangle **bord compris**, une fonction continue atteint toujours ses bornes. C’est l’analogue du théorème des bornes atteintes sur un segment (chapitre « Fonctions d’une variable réelle ») ; sa démonstration relève de la deuxième année.
+
+::: theoreme Bornes atteintes (admis)
+Soit $K$ un disque fermé, un rectangle ou un triangle, bord compris (plus généralement, une partie fermée et bornée de $\mathbb{R}^2$). Toute fonction continue sur $K$ est bornée et atteint son maximum et son minimum.
+:::
+
+::: methode Trouver le maximum et le minimum sur une telle partie $K$
+1. **Existence** : théorème des bornes atteintes.
+2. **Intérieur** : si un extremum est atteint en un point de l’intérieur de $K$ (le disque ouvert, le rectangle ou le triangle sans son bord, qui est un ouvert), c’est un extremum local sur un ouvert, donc un point critique. On liste les points critiques intérieurs et leurs valeurs.
+3. **Bord** : on paramètre chaque morceau du bord et l’on étudie une fonction d’une variable.
+4. **Comparaison** : la plus grande des valeurs obtenues est le maximum, la plus petite le minimum.
+:::
+
+::: exemple L’aire maximale d’un triangle de périmètre donné
+Soit $h(x, y) = xy(1 - x - y)$ sur le triangle $T = \{x \ge 0,\ y \ge 0,\ x + y \le 1\}$, bord compris.
+- **Existence.** $h$ est continue sur $T$ : elle y atteint son maximum.
+- **Bord et intérieur.** Sur le bord de $T$, l’un des trois facteurs $x$, $y$, $1 - x - y$ est nul, donc $h = 0$. Sur l’intérieur $\{x \gt 0,\ y \gt 0,\ x + y \lt 1\}$, ouvert comme intersection de trois ouverts, $h \gt 0$. Le maximum, strictement positif, est donc atteint en un point intérieur, qui est un point critique.
+- **Point critique.** Les dérivées partielles sont
+  $$\frac{\partial h}{\partial x} = y(1 - 2x - y)$$
+  $$\frac{\partial h}{\partial y} = x(1 - x - 2y)$$
+  À l’intérieur, $x$ et $y$ ne sont pas nuls : $2x + y = 1$ et $x + 2y = 1$, d’où $x = y = \frac{1}{3}$.
+- **Conclusion.** Le maximum de $h$ sur $T$ vaut $h\left(\frac{1}{3}, \frac{1}{3}\right) = \frac{1}{27}$ ; le minimum vaut $0$, atteint sur tout le bord.
+
+**Application.** Un triangle de côtés $a$, $b$, $c$ et de demi-périmètre $p$ a pour aire $\mathcal{A}$, avec $\mathcal{A}^2 = p(p - a)(p - b)(p - c)$ (formule de Héron). Posons
+$$x = \frac{p - a}{p}$$
+$$y = \frac{p - b}{p}$$
+Les trois nombres $p - a$, $p - b$, $p - c$ ont pour somme $3p - 2p = p$ ; on a donc $\dfrac{p - c}{p} = 1 - x - y$, puis $\mathcal{A}^2 = p^4\,h(x, y)$. Les inégalités triangulaires assurent $x \gt 0$, $y \gt 0$ et $x + y \lt 1$. À périmètre fixé, l’aire est maximale pour $x = y = \frac{1}{3}$, c’est-à-dire $a = b = c$ : **le triangle équilatéral**.
+:::
+
+[IMAGE_18]
+
+::: retenir À retenir
+- Un **ouvert** laisse de la place autour de chacun de ses points ; c’est le cadre naturel du calcul différentiel. La continuité sert seulement d’outil.
+- **Dérivées partielles** : on dérive par rapport à une variable, l’autre étant gelée. Leur existence n’entraîne pas la continuité.
+- **Classe $\mathcal{C}^1$** : dérivées partielles continues. Alors on a le développement limité
+  $$
+  \begin{aligned}
+  f(a + v) &= f(a) + \langle \nabla f(a), v \rangle \\
+  &\quad + o\big(\|v\|\big),
+  \end{aligned}
+  $$
+  et le plan tangent en $(x_0, y_0, z_0)$ a pour équation
+  $$z - z_0 = \big\langle \nabla f(a), (x - x_0, y - y_0) \big\rangle.$$
+- $D_v f(a) = \langle \nabla f(a), v \rangle$ ; le **gradient** indique la direction de plus forte croissance, sa norme est la plus forte pente, et il est **orthogonal aux lignes de niveau**.
+- **Règle de la chaîne** : $(f \circ \gamma)'(t) = \big\langle \nabla f\big(\gamma(t)\big), \gamma'(t) \big\rangle$ ; pour une composée, chaque variable intermédiaire transmet sa dérivée.
+- Sur un **ouvert**, un extremum local est un **point critique** ; la réciproque est fausse (col). Pour conclure, on étudie le signe de $f\big(a + (h, k)\big) - f(a)$ ; sur un domaine fermé et borné, on compare les points critiques intérieurs et le bord.
+:::

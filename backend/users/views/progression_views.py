@@ -3,6 +3,7 @@ Progression par chapitre (lecture seule) pour le nouvel espace élève et parent
 
 GET /api/users/me/progression/                    -> élève connecté
 GET /api/users/children/<child_id>/progression/   -> parent d'un enfant lié (lien accepté)
+                                                     ou professeur
 
 Pour chaque chapitre (notion) de la classe de l'élève : nombre d'exercices
 publiés, exercices faits, acquis et à revoir, date de la dernière activité.
@@ -23,7 +24,8 @@ from rest_framework.views import APIView
 from core.services import ResponseService
 from curriculum.models import Exercice, Notion
 from suivis.models import ResultatQuizChapitre, SuiviExercice
-from users.models import CustomUser, ParentChild
+from users.acces_suivi import peut_suivre
+from users.models import CustomUser
 
 A_REVOIR_MAX = 8
 QUIZ_RECENTS_MAX = 6
@@ -170,12 +172,7 @@ class ChildProgressionView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, child_id: int):
-        if getattr(request.user, 'role', 'student') != 'parent':
-            return ResponseService.error(message="Accès réservé aux parents", status_code=status.HTTP_403_FORBIDDEN)
-        linked = ParentChild.objects.filter(
-            parent=request.user, child_id=child_id, status=ParentChild.STATUS_ACCEPTED
-        ).exists()
-        if not linked:
+        if not peut_suivre(request.user, child_id):
             return ResponseService.error(message="Enfant non lié à ce compte parent", status_code=status.HTTP_404_NOT_FOUND)
         try:
             child = CustomUser.objects.select_related('pays', 'niveau_pays').get(id=child_id)

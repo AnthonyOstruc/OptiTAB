@@ -1,6 +1,7 @@
-=== Découverte - Fonctions Composées - Expressions Rationnelles
+=== Découverte - Composer des fonctions et trouver l'ensemble de définition
 Id: 1253
 Difficulté: easy
+Image: v1_n87_ex1253_1_ex1253_chaine.png
 
 Énoncé: <!-- optitab:1 -->
 On considère les fonctions $f$, $g$ et $h$ définies par :
@@ -40,6 +41,10 @@ $$
 $g(x)$ existe pour tout réel $x$, et $f\big(g(x)\big)$ existe si $g(x) \neq -1$ :
 
 $$g(x) = -1 \iff 2x - 3 = -1 \iff x = 1$$
+
+Le schéma résume le raisonnement : la valeur interdite se lit à l'entrée de $f$, sur $g(x)$, puis on remonte à $x$.
+
+[IMAGE_1]
 :::
 
 ::: retenir
@@ -173,9 +178,184 @@ Solution:
 
 ===
 
-=== Entraînement - Dérivation de Fonctions Composées
+=== Entraînement - Composées avec racines et valeurs absolues
+Id: 1254
+Difficulté: medium
+
+Énoncé: <!-- optitab:1 -->
+On considère les fonctions $f$, $g$ et $h$ définies par :
+
+- $f(x) = \sqrt{x + 2}$, sur $[-2\,;+\infty[$ ;
+- $g(x) = |x - 1|$, sur $\mathbb{R}$ ;
+- $h(x) = \dfrac{x}{x - 2}$, sur $\mathbb{R} \setminus \{2\}$.
+
+Pour chacune des fonctions suivantes, déterminer son expression (simplifiée) et préciser son ensemble de définition.
+
+1. $f \circ g$
+2. $g \circ f$
+3. $h \circ g$
+4. $f \circ h$
+5. $g \circ h$
+6. $f \circ g \circ h$
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Expression et ensemble de définition de $f \circ g$
+
+::: methode
+$(f \circ g)(x) = f\big(g(x)\big)$ existe si $g(x)$ existe et si $g(x) \ge -2$ (ensemble de définition de $f$).
+:::
+
+::: etape Expression
+$$(f \circ g)(x) = \sqrt{g(x) + 2} = \sqrt{|x - 1| + 2}$$
+:::
+
+::: etape Ensemble de définition
+Pour tout réel $x$, $|x - 1| \ge 0$, donc $|x - 1| + 2 \ge 2 \gt 0$ : la racine carrée existe toujours.
+:::
+
+::: resultat
+$(f \circ g)(x) = \sqrt{|x - 1| + 2}$, définie sur $\mathbb{R}$.
+:::
+
+## Question 2 : Expression et ensemble de définition de $g \circ f$
+
+::: methode
+$(g \circ f)(x) = g\big(f(x)\big) = |f(x) - 1|$.
+:::
+
+::: etape Expression
+$$(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$$
+:::
+
+::: etape Ensemble de définition
+$f(x)$ existe si $x + 2 \ge 0$, soit $x \ge -2$ ; $g$ est définie sur $\mathbb{R}$ : aucune autre condition.
+:::
+
+::: resultat
+$(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$, définie sur $[-2\,;+\infty[$.
+:::
+
+## Question 3 : Expression et ensemble de définition de $h \circ g$
+
+::: methode
+$(h \circ g)(x) = h\big(g(x)\big)$ existe si $g(x) \neq 2$.
+:::
+
+::: etape Expression
+$$(h \circ g)(x) = \dfrac{g(x)}{g(x) - 2} = \dfrac{|x - 1|}{|x - 1| - 2}$$
+:::
+
+::: etape Ensemble de définition
+$$|x - 1| = 2 \iff x - 1 = 2 \text{ ou } x - 1 = -2 \iff x = 3 \text{ ou } x = -1$$
+:::
+
+::: resultat
+$(h \circ g)(x) = \dfrac{|x - 1|}{|x - 1| - 2}$, définie sur $\mathbb{R} \setminus \{-1\,;3\}$.
+:::
+
+::: attention Erreur fréquente
+Ne trouver que $x = 3$ : l’équation $|x - 1| = 2$ a deux solutions, car $x - 1 = 2$ ou $x - 1 = -2$.
+:::
+
+## Question 4 : Expression et ensemble de définition de $f \circ h$
+
+::: methode
+$(f \circ h)(x) = \sqrt{h(x) + 2}$ existe si $x \neq 2$ et si $h(x) + 2 \ge 0$.
+:::
+
+::: etape Expression
+$$
+\begin{aligned}
+h(x) + 2 &= \dfrac{x + 2(x - 2)}{x - 2} \\
+&= \dfrac{3x - 4}{x - 2}
+\end{aligned}
+$$
+
+donc $(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$.
+:::
+
+::: etape Signe de $\dfrac{3x - 4}{x - 2}$
+::: tableau
+x : -\infty, \frac{4}{3}, 2, +\infty
+3x - 4 : , -, z, +, , +,
+x - 2 : , -, , -, z, +,
+\frac{3x - 4}{x - 2} : , +, z, -, d, +,
+:::
+:::
+
+::: etape Ensemble de définition
+D'après le tableau, $\dfrac{3x - 4}{x - 2} \ge 0$ pour $x \le \dfrac{4}{3}$ ou $x \gt 2$.
+:::
+
+::: resultat
+$(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$, définie sur $\left]-\infty\,;\dfrac{4}{3}\right] \cup ]2\,;+\infty[$.
+:::
+
+## Question 5 : Expression et ensemble de définition de $g \circ h$
+
+::: methode
+$(g \circ h)(x) = |h(x) - 1|$ : on réduit au même dénominateur sous la valeur absolue.
+:::
+
+::: etape Expression
+$$
+\begin{aligned}
+(g \circ h)(x) &= \left|\dfrac{x}{x - 2} - 1\right| \\
+&= \left|\dfrac{x - (x - 2)}{x - 2}\right| \\
+&= \left|\dfrac{2}{x - 2}\right| = \dfrac{2}{|x - 2|}
+\end{aligned}
+$$
+:::
+
+::: etape Ensemble de définition
+Seule condition : $h(x)$ existe, soit $x \neq 2$.
+:::
+
+::: resultat
+$(g \circ h)(x) = \dfrac{2}{|x - 2|}$, définie sur $\mathbb{R} \setminus \{2\}$.
+:::
+
+## Question 6 : Expression et ensemble de définition de $f \circ g \circ h$
+
+::: methode
+$(f \circ g \circ h)(x) = f\big((g \circ h)(x)\big)$ : on utilise la question 5.
+:::
+
+::: etape Expression
+$$
+\begin{aligned}
+(f \circ g \circ h)(x) &= \sqrt{\dfrac{2}{|x - 2|} + 2} \\
+&= \sqrt{\dfrac{2 + 2|x - 2|}{|x - 2|}} \\
+&= \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}
+\end{aligned}
+$$
+:::
+
+::: etape Ensemble de définition
+Il faut $x \neq 2$ (pour $h$), puis $(g \circ h)(x) + 2 \ge 0$ : c'est toujours vrai, car $\dfrac{2}{|x - 2|} \gt 0$.
+:::
+
+::: resultat
+$(f \circ g \circ h)(x) = \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}$, définie sur $\mathbb{R} \setminus \{2\}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(f \circ g)(x) = \sqrt{|x - 1| + 2}$ sur $\mathbb{R}$.
+2. $(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$ sur $[-2\,;+\infty[$.
+3. $(h \circ g)(x) = \dfrac{|x - 1|}{|x - 1| - 2}$ sur $\mathbb{R} \setminus \{-1\,;3\}$.
+4. $(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$ sur $\left]-\infty\,;\dfrac{4}{3}\right] \cup ]2\,;+\infty[$.
+5. $(g \circ h)(x) = \dfrac{2}{|x - 2|}$ sur $\mathbb{R} \setminus \{2\}$.
+6. $(f \circ g \circ h)(x) = \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}$ sur $\mathbb{R} \setminus \{2\}$.
+
+===
+
+=== Entraînement - Dériver des fonctions composées
 Id: 1261
 Difficulté: medium
+Image: v1_n87_ex1261_1_ex1261_h.png
 
 Énoncé: <!-- optitab:1 -->
 On considère les fonctions $f$, $g$, $h$ et $k$ définies par :
@@ -259,11 +439,17 @@ Pour $t \gt 0$, le taux d'accroissement de $h$ entre $\dfrac{1}{2}$ et $\dfrac{1
 
 $$\dfrac{h\left(\frac{1}{2} + t\right) - h\left(\frac{1}{2}\right)}{t} = \dfrac{\sqrt{2t}}{t} = \sqrt{\dfrac{2}{t}}$$
 
-Il tend vers $+\infty$ quand $t$ tend vers $0$ : $h$ n'est pas dérivable en $\dfrac{1}{2}$ (la courbe y a une demi-tangente verticale).
+Il tend vers $+\infty$ quand $t$ tend vers $0$ : $h$ n'est pas dérivable en $\dfrac{1}{2}$ (la courbe y a une demi-tangente verticale, en vert ci-dessous).
+
+[IMAGE_1]
 :::
 
 ::: resultat
 $h'(x) = \dfrac{1}{\sqrt{2x - 1}}$ ; $h$ est définie sur $\left[\dfrac{1}{2}\,;+\infty\right[$ et dérivable sur $\left]\dfrac{1}{2}\,;+\infty\right[$.
+:::
+
+::: attention Erreur fréquente
+Donner $\left[\frac{1}{2}\,;+\infty\right[$ comme ensemble de dérivabilité : en $\frac{1}{2}$, la racine s’annule et $h$ n’y est pas dérivable.
 :::
 
 ## Question 4 : Calculer $k'(x)$ pour $k(x) = \dfrac{1}{x^2 + 3}$
@@ -406,7 +592,199 @@ Solution:
 
 ===
 
-=== Entraînement - Dérivation - Dérivées de Produit et Quotient
+=== Entraînement - Lire la convexité sur la courbe de la dérivée
+Id: 5251
+Difficulté: medium
+Image: v1_n87_ex5251_1_n1_fprime.png,v1_n87_ex5251_2_n1_fprime_corr.png,v1_n87_ex5251_3_n1_f.png
+
+Énoncé: <!-- optitab:1 -->
+Une fonction $f$ est deux fois dérivable sur $\mathbb{R}$. On a tracé ci-dessous la courbe $\mathcal{C}_{f'}$ de sa **dérivée** $f'$ sur l'intervalle $[-2\,;2]$. On admet que $f'$ s'annule exactement en $-\sqrt{3}$, $0$ et $\sqrt{3}$ (avec $\sqrt{3} \approx 1{,}73$), et que ses extremums locaux sont atteints en $-1$ et en $1$.
+
+[IMAGE_1]
+
+Dans les questions 1 à 3, on travaille sur l'intervalle $[-2\,;2]$, par lecture graphique.
+
+1. Donner le signe de $f'(x)$ selon les valeurs de $x$, puis en déduire le sens de variation de $f$.
+2. Déterminer les intervalles sur lesquels $f$ est convexe et ceux sur lesquels elle est concave.
+3. En déduire les abscisses des points d'inflexion de la courbe $\mathcal{C}_f$ de $f$.
+4. On admet désormais que $f(x) = \dfrac{x^4}{4} - \dfrac{3x^2}{2}$ pour tout réel $x$.
+  - a) Calculer $f'(x)$ et $f''(x)$. Étudier le signe de $f''(x)$ sur $\mathbb{R}$ et retrouver les résultats des questions 2 et 3.
+  - b) Déterminer une équation de la tangente $T$ à $\mathcal{C}_f$ au point $I$ d'abscisse $1$.
+  - c) Vérifier que, pour tout réel $x$, $f(x) - \left(-2x + \dfrac{3}{4}\right) = \dfrac{1}{4}(x - 1)^3(x + 3)$. En déduire la position de $\mathcal{C}_f$ par rapport à $T$, et l'interpréter.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Signe de $f'(x)$ et variations de $f$
+
+::: methode
+Le signe de $f'(x)$ se lit sur la position de $\mathcal{C}_{f'}$ par rapport à l'axe des abscisses ; il donne les variations de $f$.
+:::
+
+::: etape Lecture du signe de $f'(x)$
+$\mathcal{C}_{f'}$ coupe l'axe des abscisses en $-\sqrt{3}$, $0$ et $\sqrt{3}$ :
+- elle est **sous** l'axe sur $[-2\,;-\sqrt{3}[$ et sur $]0\,;\sqrt{3}[$ : $f'(x) \lt 0$ ;
+- elle est **au-dessus** de l'axe sur $]-\sqrt{3}\,;0[$ et sur $]\sqrt{3}\,;2]$ : $f'(x) \gt 0$.
+:::
+
+::: attention
+On lit ici la courbe de $f'$, pas celle de $f$ : « la courbe descend » ne veut pas dire « $f$ décroît ». C'est le **signe** de $f'$ (position par rapport à l'axe) qui donne les variations de $f$.
+:::
+
+::: resultat
+$f$ est décroissante sur $[-2\,;-\sqrt{3}]$, croissante sur $[-\sqrt{3}\,;0]$, décroissante sur $[0\,;\sqrt{3}]$ et croissante sur $[\sqrt{3}\,;2]$.
+:::
+
+## Question 2 : Convexité de $f$
+
+::: methode
+$f$ est convexe là où $f'$ est **croissante**, concave là où $f'$ est **décroissante** : on lit cette fois les variations de $\mathcal{C}_{f'}$.
+:::
+
+::: etape Variations de $f'$
+Sur le graphique, $\mathcal{C}_{f'}$ monte de $x = -2$ jusqu'à son maximum local en $x = -1$, descend jusqu'à son minimum local en $x = 1$, puis remonte jusqu'à $x = 2$ :
+- $f'$ est croissante sur $[-2\,;-1]$ et sur $[1\,;2]$ (en vert) ;
+- $f'$ est décroissante sur $[-1\,;1]$ (en orange).
+
+[IMAGE_2]
+:::
+
+::: resultat
+$f$ est convexe sur $[-2\,;-1]$ et sur $[1\,;2]$, concave sur $[-1\,;1]$.
+:::
+
+## Question 3 : Points d'inflexion de $\mathcal{C}_f$
+
+::: methode
+Un point d'inflexion correspond à un changement de convexité, c'est-à-dire à un **extremum** de $f'$.
+:::
+
+::: etape Changements de convexité
+$f$ passe de convexe à concave en $-1$, puis de concave à convexe en $1$ : ce sont les abscisses des extremums locaux de $f'$.
+:::
+
+::: attention
+Les points où $f'$ s'annule ($-\sqrt{3}$, $0$, $\sqrt{3}$) donnent les extremums de $f$, pas ses points d'inflexion.
+:::
+
+::: resultat
+$\mathcal{C}_f$ admet deux points d'inflexion, d'abscisses $-1$ et $1$.
+:::
+
+## Question 4 : Étude algébrique avec $f(x) = \dfrac{x^4}{4} - \dfrac{3x^2}{2}$
+
+::: methode
+Le signe de $f''$ donne la convexité ; la tangente est $y = f'(a)(x - a) + f(a)$ ; la position d'une courbe par rapport à une droite s'obtient par le signe de la différence.
+:::
+
+::: etape a) Dérivées première et seconde
+$$
+\begin{aligned}
+f'(x) &= \dfrac{4x^3}{4} - \dfrac{3 \times 2x}{2} \\
+&= x^3 - 3x \\
+&= x(x^2 - 3)
+\end{aligned}
+$$
+
+puis
+
+$$
+\begin{aligned}
+f''(x) &= 3x^2 - 3 \\
+&= 3(x - 1)(x + 1)
+\end{aligned}
+$$
+
+On retrouve que $f'$ s'annule en $0$ et en $\pm\sqrt{3}$, comme sur le graphique.
+:::
+
+::: etape a) Signe de $f''(x)$ et convexité
+Le trinôme $3(x - 1)(x + 1)$ (coefficient $3 \gt 0$) est positif à l'extérieur de ses racines $-1$ et $1$ :
+
+::: tableau
+x : -\infty, -1, 1, +\infty
+f''(x) : , +, z, -, z, +,
+Convexité de $f$ : , convexe, t, concave, t, convexe,
+:::
+
+$f''$ s'annule en changeant de signe en $-1$ et en $1$, avec :
+
+$$f(1) = f(-1) = \dfrac{1}{4} - \dfrac{3}{2} = -\dfrac{5}{4}$$
+:::
+
+::: resultat
+$f$ est convexe sur $]-\infty\,;-1]$ et sur $[1\,;+\infty[$, concave sur $[-1\,;1]$ : les points d'inflexion sont $J\left(-1\,;-\dfrac{5}{4}\right)$ et $I\left(1\,;-\dfrac{5}{4}\right)$, ce qui confirme les questions 2 et 3.
+:::
+
+::: etape b) Tangente en $I$
+$f'(1) = 1 - 3 = -2$ et $f(1) = -\dfrac{5}{4}$, donc :
+
+$$
+\begin{aligned}
+y &= f'(1)(x - 1) + f(1) \\
+&= -2(x - 1) - \dfrac{5}{4} \\
+&= -2x + \dfrac{3}{4}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$T : y = -2x + \dfrac{3}{4}$
+:::
+
+::: etape c) Vérification de l'égalité
+On note $d(x) = f(x) - \left(-2x + \dfrac{3}{4}\right)$. D'une part :
+
+$$
+\begin{aligned}
+d(x) &= \dfrac{x^4}{4} - \dfrac{3x^2}{2} + 2x - \dfrac{3}{4} \\
+&= \dfrac{1}{4}\left(x^4 - 6x^2 + 8x - 3\right)
+\end{aligned}
+$$
+
+D'autre part, $(x - 1)^3 = x^3 - 3x^2 + 3x - 1$, et on multiplie par $x + 3$ en deux temps :
+
+$$
+\begin{aligned}
+x(x - 1)^3 &= x^4 - 3x^3 + 3x^2 - x \\
+3(x - 1)^3 &= 3x^3 - 9x^2 + 9x - 3
+\end{aligned}
+$$
+
+En additionnant : $(x - 1)^3(x + 3) = x^4 - 6x^2 + 8x - 3$. Les deux expressions sont égales : $d(x) = \dfrac{1}{4}(x - 1)^3(x + 3)$.
+:::
+
+::: etape c) Signe de $d(x)$
+$(x - 1)^3$ a le signe de $x - 1$ :
+
+::: tableau
+x : -\infty, -3, 1, +\infty
+(x - 1)^3 : , -, , -, z, +,
+x + 3 : , -, z, +, , +,
+d(x) : , +, z, -, z, +,
+:::
+:::
+
+[IMAGE_3]
+
+::: resultat
+$\mathcal{C}_f$ est au-dessus de $T$ sur $]-\infty\,;-3[$ et sur $]1\,;+\infty[$, en dessous sur $]-3\,;1[$. Au point $I$, la courbe **traverse** sa tangente : c'est bien un point d'inflexion.
+:::
+
+::: retenir
+Sur la courbe de $f'$ : le **signe** de $f'$ donne les variations de $f$ ; les **variations** de $f'$ donnent la convexité de $f$ ; les **extremums** de $f'$ donnent les points d'inflexion.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) \lt 0$ sur $[-2\,;-\sqrt{3}[$ et $]0\,;\sqrt{3}[$, $f'(x) \gt 0$ sur $]-\sqrt{3}\,;0[$ et $]\sqrt{3}\,;2]$ : $f$ est décroissante, croissante, décroissante puis croissante.
+2. $f$ est convexe sur $[-2\,;-1]$ et sur $[1\,;2]$, concave sur $[-1\,;1]$.
+3. Points d'inflexion d'abscisses $-1$ et $1$.
+4. a) $f''(x) = 3(x - 1)(x + 1)$ ; points d'inflexion $J\left(-1\,;-\dfrac{5}{4}\right)$ et $I\left(1\,;-\dfrac{5}{4}\right)$. b) $T : y = -2x + \dfrac{3}{4}$. c) $\mathcal{C}_f$ est au-dessus de $T$ sur $]-\infty\,;-3[$ et sur $]1\,;+\infty[$, en dessous sur $]-3\,;1[$ : elle traverse $T$ en $I$.
+
+===
+
+=== Entraînement - Produit, quotient et point d'inflexion
 Id: 1257
 Difficulté: medium
 Image: v1_n87_ex1257_1_ex1257_h.png
@@ -472,6 +850,10 @@ $$
 
 ::: resultat
 $k'(x) = \dfrac{x^2 - 6x - 2}{(x - 3)^2}$ pour $x \neq 3$.
+:::
+
+::: attention Erreur fréquente
+Inverser l’ordre au numérateur ($uv' - u'v$) : la formule est $u'v - uv'$, et l’erreur change le signe de $k'(x)$.
 :::
 
 ## Question 3 : Limites de $k$ en $3$
@@ -568,6 +950,8 @@ $$
 $h$ est concave sur $\left]-\infty\,;-\dfrac{5}{6}\right]$ et convexe sur $\left[-\dfrac{5}{6}\,;+\infty\right[$ : le point $I\left(-\dfrac{5}{6}\,;\dfrac{130}{27}\right)$, avec $\dfrac{130}{27} \approx 4{,}81$, est le point d'inflexion.
 :::
 
+Sur la courbe de $h$, la partie concave est en orange et la partie convexe en bleu : elles se raccordent au point d'inflexion $I$, en vert, situé entre le maximum local et le minimum local.
+
 [IMAGE_1]
 
 Solution:
@@ -580,7 +964,7 @@ Solution:
 
 ===
 
-=== Entraînement - Dérivation - Polynômes et Opérations
+=== Entraînement - Rappels : polynômes, produits et quotients
 Id: 1262
 Difficulté: easy
 
@@ -812,177 +1196,7 @@ Solution:
 
 ===
 
-=== Entrainement - Fonctions Composées - Expressions avec Racines et Valeurs Absolues
-Id: 1254
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-On considère les fonctions $f$, $g$ et $h$ définies par :
-
-- $f(x) = \sqrt{x + 2}$, sur $[-2\,;+\infty[$ ;
-- $g(x) = |x - 1|$, sur $\mathbb{R}$ ;
-- $h(x) = \dfrac{x}{x - 2}$, sur $\mathbb{R} \setminus \{2\}$.
-
-Pour chacune des fonctions suivantes, déterminer son expression (simplifiée) et préciser son ensemble de définition.
-
-1. $f \circ g$
-2. $g \circ f$
-3. $h \circ g$
-4. $f \circ h$
-5. $g \circ h$
-6. $f \circ g \circ h$
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Expression et ensemble de définition de $f \circ g$
-
-::: methode
-$(f \circ g)(x) = f\big(g(x)\big)$ existe si $g(x)$ existe et si $g(x) \ge -2$ (ensemble de définition de $f$).
-:::
-
-::: etape Expression
-$$(f \circ g)(x) = \sqrt{g(x) + 2} = \sqrt{|x - 1| + 2}$$
-:::
-
-::: etape Ensemble de définition
-Pour tout réel $x$, $|x - 1| \ge 0$, donc $|x - 1| + 2 \ge 2 \gt 0$ : la racine carrée existe toujours.
-:::
-
-::: resultat
-$(f \circ g)(x) = \sqrt{|x - 1| + 2}$, définie sur $\mathbb{R}$.
-:::
-
-## Question 2 : Expression et ensemble de définition de $g \circ f$
-
-::: methode
-$(g \circ f)(x) = g\big(f(x)\big) = |f(x) - 1|$.
-:::
-
-::: etape Expression
-$$(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$$
-:::
-
-::: etape Ensemble de définition
-$f(x)$ existe si $x + 2 \ge 0$, soit $x \ge -2$ ; $g$ est définie sur $\mathbb{R}$ : aucune autre condition.
-:::
-
-::: resultat
-$(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$, définie sur $[-2\,;+\infty[$.
-:::
-
-## Question 3 : Expression et ensemble de définition de $h \circ g$
-
-::: methode
-$(h \circ g)(x) = h\big(g(x)\big)$ existe si $g(x) \neq 2$.
-:::
-
-::: etape Expression
-$$(h \circ g)(x) = \dfrac{g(x)}{g(x) - 2} = \dfrac{|x - 1|}{|x - 1| - 2}$$
-:::
-
-::: etape Ensemble de définition
-$$|x - 1| = 2 \iff x - 1 = 2 \text{ ou } x - 1 = -2 \iff x = 3 \text{ ou } x = -1$$
-:::
-
-::: resultat
-$(h \circ g)(x) = \dfrac{|x - 1|}{|x - 1| - 2}$, définie sur $\mathbb{R} \setminus \{-1\,;3\}$.
-:::
-
-## Question 4 : Expression et ensemble de définition de $f \circ h$
-
-::: methode
-$(f \circ h)(x) = \sqrt{h(x) + 2}$ existe si $x \neq 2$ et si $h(x) + 2 \ge 0$.
-:::
-
-::: etape Expression
-$$
-\begin{aligned}
-h(x) + 2 &= \dfrac{x + 2(x - 2)}{x - 2} \\
-&= \dfrac{3x - 4}{x - 2}
-\end{aligned}
-$$
-
-donc $(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$.
-:::
-
-::: etape Signe de $\dfrac{3x - 4}{x - 2}$
-::: tableau
-x : -\infty, \frac{4}{3}, 2, +\infty
-3x - 4 : , -, z, +, , +,
-x - 2 : , -, , -, z, +,
-\frac{3x - 4}{x - 2} : , +, z, -, d, +,
-:::
-:::
-
-::: etape Ensemble de définition
-D'après le tableau, $\dfrac{3x - 4}{x - 2} \ge 0$ pour $x \le \dfrac{4}{3}$ ou $x \gt 2$.
-:::
-
-::: resultat
-$(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$, définie sur $\left]-\infty\,;\dfrac{4}{3}\right] \cup ]2\,;+\infty[$.
-:::
-
-## Question 5 : Expression et ensemble de définition de $g \circ h$
-
-::: methode
-$(g \circ h)(x) = |h(x) - 1|$ : on réduit au même dénominateur sous la valeur absolue.
-:::
-
-::: etape Expression
-$$
-\begin{aligned}
-(g \circ h)(x) &= \left|\dfrac{x}{x - 2} - 1\right| \\
-&= \left|\dfrac{x - (x - 2)}{x - 2}\right| \\
-&= \left|\dfrac{2}{x - 2}\right| = \dfrac{2}{|x - 2|}
-\end{aligned}
-$$
-:::
-
-::: etape Ensemble de définition
-Seule condition : $h(x)$ existe, soit $x \neq 2$.
-:::
-
-::: resultat
-$(g \circ h)(x) = \dfrac{2}{|x - 2|}$, définie sur $\mathbb{R} \setminus \{2\}$.
-:::
-
-## Question 6 : Expression et ensemble de définition de $f \circ g \circ h$
-
-::: methode
-$(f \circ g \circ h)(x) = f\big((g \circ h)(x)\big)$ : on utilise la question 5.
-:::
-
-::: etape Expression
-$$
-\begin{aligned}
-(f \circ g \circ h)(x) &= \sqrt{\dfrac{2}{|x - 2|} + 2} \\
-&= \sqrt{\dfrac{2 + 2|x - 2|}{|x - 2|}} \\
-&= \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}
-\end{aligned}
-$$
-:::
-
-::: etape Ensemble de définition
-Il faut $x \neq 2$ (pour $h$), puis $(g \circ h)(x) + 2 \ge 0$ : c'est toujours vrai, car $\dfrac{2}{|x - 2|} \gt 0$.
-:::
-
-::: resultat
-$(f \circ g \circ h)(x) = \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}$, définie sur $\mathbb{R} \setminus \{2\}$.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $(f \circ g)(x) = \sqrt{|x - 1| + 2}$ sur $\mathbb{R}$.
-2. $(g \circ f)(x) = \left|\sqrt{x + 2} - 1\right|$ sur $[-2\,;+\infty[$.
-3. $(h \circ g)(x) = \dfrac{|x - 1|}{|x - 1| - 2}$ sur $\mathbb{R} \setminus \{-1\,;3\}$.
-4. $(f \circ h)(x) = \sqrt{\dfrac{3x - 4}{x - 2}}$ sur $\left]-\infty\,;\dfrac{4}{3}\right] \cup ]2\,;+\infty[$.
-5. $(g \circ h)(x) = \dfrac{2}{|x - 2|}$ sur $\mathbb{R} \setminus \{2\}$.
-6. $(f \circ g \circ h)(x) = \sqrt{\dfrac{2(1 + |x - 2|)}{|x - 2|}}$ sur $\mathbb{R} \setminus \{2\}$.
-
-===
-
-=== Problème - Dérivation - Fonction Composée avec Étude de Convexité
+=== Problème - Courbe en cloche et points d'inflexion
 Id: 1256
 Difficulté: medium
 Image: v1_n87_ex1256_1_ex1256_g.png
@@ -1091,6 +1305,10 @@ $$g(x_1) = g(x_2) = e^{-\frac{1}{2}} \approx 0{,}61$$
 $g$ est convexe sur $]-\infty\,;x_1]$ et sur $[x_2\,;+\infty[$, concave sur $[x_1\,;x_2]$ ; sa courbe a deux points d'inflexion, d'abscisses $x_1 = \dfrac{2 - \sqrt{2}}{2}$ et $x_2 = \dfrac{2 + \sqrt{2}}{2}$, et d'ordonnée $e^{-\frac{1}{2}}$.
 :::
 
+::: attention Erreur fréquente
+Oublier de dériver le facteur $e^{v(x)}$ dans le produit : c’est lui qui donne le terme $(-2x + 2)^2\,e^{v(x)}$.
+:::
+
 [IMAGE_1]
 
 Solution:
@@ -1101,514 +1319,7 @@ Solution:
 
 ===
 
-=== Problème - Dérivation - Fonction Composée Complexe
-Id: 1260
-Difficulté: medium
-Image: v1_n87_ex1260_1_ex1260_f.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $f$ définie par $f(x) = \sqrt{x^2 + 4x + 3}$ sur $D_f = ]-\infty\,;-3] \cup [-1\,;+\infty[$.
-
-1. Calculer $f'(x)$ pour $x$ dans $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
-2. Étudier le signe de $f'(x)$.
-3. Étudier les variations de $f$.
-4. Calculer les limites de $f$ en $-\infty$ et en $+\infty$, ainsi que $f(-3)$ et $f(-1)$.
-5. Étudier la convexité de $f$ : calculer $f''(x)$ et dire si la courbe admet un point d'inflexion.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Calculer $f'(x)$
-
-::: methode
-Dérivée de $\sqrt{u}$, valable là où $u \gt 0$ : $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$.
-:::
-
-::: etape Identifier $u$
-$u(x) = x^2 + 4x + 3 = (x + 1)(x + 3)$ : $u(x) \gt 0$ pour $x \lt -3$ ou $x \gt -1$ (à l'extérieur des racines), et $u'(x) = 2x + 4 = 2(x + 2)$.
-:::
-
-::: etape Appliquer la formule
-$$
-\begin{aligned}
-f'(x) &= \dfrac{2(x + 2)}{2\sqrt{x^2 + 4x + 3}} \\
-&= \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}
-\end{aligned}
-$$
-:::
-
-::: remarque
-En $-3$ et en $-1$, $u$ s'annule : la formule ne s'applique pas, et $f$ n'y est pas dérivable (la courbe y a des demi-tangentes verticales).
-:::
-
-::: resultat
-$f'(x) = \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}$ sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
-:::
-
-## Question 2 : Signe de $f'(x)$
-
-::: methode
-Le dénominateur est une racine carrée strictement positive : $f'(x)$ a le signe de $x + 2$.
-:::
-
-::: etape Signe sur chaque intervalle
-- Sur $]-\infty\,;-3[$ : $x + 2 \lt -1 \lt 0$, donc $f'(x) \lt 0$.
-- Sur $]-1\,;+\infty[$ : $x + 2 \gt 1 \gt 0$, donc $f'(x) \gt 0$.
-:::
-
-::: attention
-$x + 2$ s'annule en $-2$, mais $-2 \notin D_f$ : $f'$ ne change pas de signe à l'intérieur de chaque intervalle.
-:::
-
-::: point Tableau de signes
-::: tableau
-x : -\infty, -3, -1, +\infty
-x + 2 : , -, , h, , +,
-\sqrt{x^2 + 4x + 3} : , +, z, h, z, +,
-f'(x) : , -, d, h, d, +,
-:::
-:::
-
-::: resultat
-$f'(x) \lt 0$ sur $]-\infty\,;-3[$ et $f'(x) \gt 0$ sur $]-1\,;+\infty[$.
-:::
-
-## Question 3 : Variations de $f$
-
-::: methode
-Le signe de $f'$ donne les variations ; on complète avec les valeurs aux bornes $-3$ et $-1$ (les limites en $\pm\infty$ sont calculées à la question 4).
-:::
-
-::: etape Valeurs en $-3$ et en $-1$
-$f(-3) = \sqrt{9 - 12 + 3} = 0$ et $f(-1) = \sqrt{1 - 4 + 3} = 0$.
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -\infty, -3, -1, +\infty
-f'(x) : , -, d, h, d, +,
-f : +/+\infty, -D/0, D-/0, +/+\infty
-:::
-:::
-
-::: resultat
-$f$ est décroissante sur $]-\infty\,;-3]$ et croissante sur $[-1\,;+\infty[$ ; son minimum $0$ est atteint en $-3$ et en $-1$.
-:::
-
-## Question 4 : Limites et valeurs aux bornes
-
-::: methode
-Limite d'une composée : limite de l'expression sous la racine, puis limite de la racine.
-:::
-
-::: etape En $-\infty$ et en $+\infty$
-$x^2 + 4x + 3$ a la limite de son terme de plus haut degré $x^2$ : $\lim\limits_{x \to \pm\infty} (x^2 + 4x + 3) = +\infty$. Comme $\lim\limits_{X \to +\infty} \sqrt{X} = +\infty$, par composition :
-
-$$\lim_{x \to -\infty} f(x) = +\infty \qquad \text{et} \qquad \lim_{x \to +\infty} f(x) = +\infty$$
-:::
-
-::: etape En $-3$ et en $-1$
-$f(-3) = f(-1) = 0$ (question 3). $f$ est continue sur $D_f$ : $\lim\limits_{x \to -3^-} f(x) = 0$ et $\lim\limits_{x \to -1^+} f(x) = 0$.
-:::
-
-::: resultat
-$\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to +\infty} f(x) = +\infty$ ; $f(-3) = f(-1) = 0$.
-:::
-
-## Question 5 : Convexité de $f$
-
-::: methode
-Dérivée du quotient $f'(x) = \dfrac{x + 2}{\sqrt{u(x)}}$, avec $u(x) = x^2 + 4x + 3$ et $\left(\sqrt{u}\right)' = \dfrac{x + 2}{\sqrt{u}}$.
-:::
-
-::: etape Calcul de $f''(x)$
-$$
-\begin{aligned}
-f''(x) &= \dfrac{1 \times \sqrt{u(x)} - (x + 2) \times \dfrac{x + 2}{\sqrt{u(x)}}}{u(x)} \\
-&= \dfrac{u(x) - (x + 2)^2}{u(x)\sqrt{u(x)}}
-\end{aligned}
-$$
-
-(on a multiplié le numérateur et le dénominateur par $\sqrt{u(x)}$).
-:::
-
-::: etape Simplifier le numérateur
-$$u(x) - (x + 2)^2 = x^2 + 4x + 3 - (x^2 + 4x + 4) = -1$$
-
-donc :
-
-$$f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}}$$
-:::
-
-::: etape Signe de $f''(x)$
-Sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$, $x^2 + 4x + 3 \gt 0$ : le dénominateur est strictement positif, donc $f''(x) \lt 0$.
-
-::: tableau
-x : -\infty, -3, -1, +\infty
-f''(x) : , -, d, h, d, -,
-Convexité de $f$ : , concave, d, h, d, concave,
-:::
-:::
-
-::: etape Point d'inflexion ?
-$f''$ ne s'annule jamais et garde un signe constant : la courbe n'a **pas** de point d'inflexion.
-:::
-
-::: resultat
-$f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}} \lt 0$ : $f$ est concave sur $]-\infty\,;-3[$ et sur $]-1\,;+\infty[$ ; pas de point d'inflexion.
-:::
-
-[IMAGE_1]
-
-Solution:
-<!-- optitab:1 -->
-1. $f'(x) = \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}$ sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
-2. $f'(x) \lt 0$ sur $]-\infty\,;-3[$ et $f'(x) \gt 0$ sur $]-1\,;+\infty[$ ($-2 \notin D_f$).
-3. $f$ est décroissante sur $]-\infty\,;-3]$, croissante sur $[-1\,;+\infty[$ ; minimum $0$ en $-3$ et en $-1$.
-4. $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to +\infty} f(x) = +\infty$ ; $f(-3) = f(-1) = 0$.
-5. $f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}} \lt 0$ : $f$ est concave sur chacun des deux intervalles ; pas de point d'inflexion.
-
-===
-
-=== Problème - Dérivation - Fonction Composée Complexe et Étude Complète
-Id: 1259
-Difficulté: hard
-Image: v1_n87_ex1259_1_ex1259_f.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $f$ définie par $f(x) = \ln\left(\dfrac{x^2 + 1}{x^2 - 4}\right)$ sur $D_f = ]-\infty\,;-2[ \cup ]2\,;+\infty[$, et $\mathcal{C}_f$ sa courbe.
-
-1. Calculer $f'(x)$.
-2. Étudier le signe de $f'(x)$.
-3. Étudier les variations de $f$ ; admet-elle des extremums locaux ?
-4. Calculer les limites de $f$ aux bornes de $D_f$.
-5. Étudier la convexité de $f$ : calculer $f''(x)$ et dire si $\mathcal{C}_f$ admet un point d'inflexion.
-6. Déterminer les asymptotes à $\mathcal{C}_f$ et la position de $\mathcal{C}_f$ par rapport à son asymptote horizontale.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Calculer $f'(x)$
-
-::: methode
-$(\ln u)' = \dfrac{u'}{u}$, avec $u(x) = \dfrac{x^2 + 1}{x^2 - 4} \gt 0$ sur $D_f$.
-:::
-
-::: etape Calcul de $u'(x)$ (quotient)
-$$
-\begin{aligned}
-u'(x) &= \dfrac{2x(x^2 - 4) - (x^2 + 1) \times 2x}{(x^2 - 4)^2} \\
-&= \dfrac{2x^3 - 8x - 2x^3 - 2x}{(x^2 - 4)^2} \\
-&= \dfrac{-10x}{(x^2 - 4)^2}
-\end{aligned}
-$$
-:::
-
-::: etape Calcul de $f'(x)$
-$$
-\begin{aligned}
-f'(x) &= \dfrac{u'(x)}{u(x)} = \dfrac{-10x}{(x^2 - 4)^2} \times \dfrac{x^2 - 4}{x^2 + 1} \\
-&= \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}
-\end{aligned}
-$$
-:::
-
-::: resultat
-$f'(x) = \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}$ sur $D_f$.
-:::
-
-## Question 2 : Signe de $f'(x)$
-
-::: methode
-Signe d'un quotient : on étudie chaque facteur sur $D_f$.
-:::
-
-::: etape Le dénominateur
-Sur $D_f$, $x^2 \gt 4$, donc $x^2 - 4 \gt 0$ ; et $x^2 + 1 \gt 0$. Le dénominateur est strictement positif : $f'(x)$ a le signe de $-10x$.
-:::
-
-::: point Tableau de signes
-::: tableau
-x : -\infty, -2, 2, +\infty
--10x : , +, , h, , -,
-(x^2 - 4)(x^2 + 1) : , +, z, h, z, +,
-f'(x) : , +, d, h, d, -,
-:::
-:::
-
-::: resultat
-$f'(x) \gt 0$ sur $]-\infty\,;-2[$ et $f'(x) \lt 0$ sur $]2\,;+\infty[$.
-:::
-
-## Question 3 : Variations et extremums de $f$
-
-::: methode
-Le signe de $f'$ donne les variations sur chaque intervalle de $D_f$ (les limites sont calculées à la question 4).
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -\infty, -2, 2, +\infty
-f'(x) : , +, d, h, d, -,
-f : -/0, +D/+\infty, D+/+\infty, -/0
-:::
-:::
-
-::: resultat
-$f$ est strictement croissante sur $]-\infty\,;-2[$ et strictement décroissante sur $]2\,;+\infty[$. Sur ces intervalles ouverts, $f$ est strictement monotone : elle n'admet aucun extremum local.
-:::
-
-## Question 4 : Limites aux bornes de $D_f$
-
-::: methode
-Limite d'une composée : limite de $u(x)$, puis limite de $\ln$.
-:::
-
-::: etape En $-\infty$ et en $+\infty$
-Pour $x \neq 0$ :
-
-$$\dfrac{x^2 + 1}{x^2 - 4} = \dfrac{1 + \frac{1}{x^2}}{1 - \frac{4}{x^2}}$$
-
-qui tend vers $1$ quand $x \to \pm\infty$. Comme $\lim\limits_{X \to 1} \ln X = \ln 1 = 0$ :
-
-$$\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = 0$$
-:::
-
-::: etape En $-2$ (à gauche) et en $2$ (à droite)
-$x^2 + 1 \to 5$ et $x^2 - 4 \to 0$ par valeurs positives (car $x^2 \gt 4$ sur $D_f$) : $u(x) \to +\infty$. Comme $\lim\limits_{X \to +\infty} \ln X = +\infty$ :
-
-$$\lim_{x \to -2^-} f(x) = +\infty \qquad \text{et} \qquad \lim_{x \to 2^+} f(x) = +\infty$$
-:::
-
-::: resultat
-$\lim\limits_{x \to \pm\infty} f(x) = 0$ ; $\lim\limits_{x \to -2^-} f(x) = \lim\limits_{x \to 2^+} f(x) = +\infty$.
-:::
-
-## Question 5 : Convexité de $f$
-
-::: methode
-Dérivée du quotient $f'(x) = \dfrac{a(x)}{b(x)}$, avec $a(x) = -10x$ et $b(x) = (x^2 - 4)(x^2 + 1) = x^4 - 3x^2 - 4$.
-:::
-
-::: etape Dérivées de $a$ et de $b$
-$a'(x) = -10$ et $b'(x) = 4x^3 - 6x = 2x(2x^2 - 3)$.
-:::
-
-::: etape Numérateur $a'b - ab'$
-$$
-\begin{aligned}
-a'b - ab' &= -10(x^4 - 3x^2 - 4) + 10x \times 2x(2x^2 - 3) \\
-&= -10x^4 + 30x^2 + 40 + 40x^4 - 60x^2 \\
-&= 30x^4 - 30x^2 + 40 \\
-&= 10(3x^4 - 3x^2 + 4)
-\end{aligned}
-$$
-
-d'où :
-
-$$f''(x) = \dfrac{10(3x^4 - 3x^2 + 4)}{(x^2 - 4)^2(x^2 + 1)^2}$$
-:::
-
-::: etape Signe de $f''(x)$
-On pose $X = x^2$ : $3X^2 - 3X + 4$ a pour discriminant $\Delta = 9 - 48 = -39 \lt 0$, donc il a le signe de son coefficient $3 \gt 0$ : $3x^4 - 3x^2 + 4 \gt 0$ pour tout réel $x$. Le dénominateur est un carré non nul sur $D_f$ : $f''(x) \gt 0$.
-
-::: tableau
-x : -\infty, -2, 2, +\infty
-f''(x) : , +, d, h, d, +,
-Convexité de $f$ : , convexe, d, h, d, convexe,
-:::
-:::
-
-::: resultat
-$f$ est convexe sur $]-\infty\,;-2[$ et sur $]2\,;+\infty[$ ; $f''$ ne s'annule pas : pas de point d'inflexion.
-:::
-
-## Question 6 : Asymptotes et position relative
-
-::: methode
-Limite infinie en un réel : asymptote verticale ; limite finie en $\pm\infty$ : asymptote horizontale.
-:::
-
-::: etape Asymptotes verticales
-$\lim\limits_{x \to -2^-} f(x) = +\infty$ et $\lim\limits_{x \to 2^+} f(x) = +\infty$ : les droites d'équations $x = -2$ et $x = 2$ sont asymptotes verticales.
-:::
-
-::: etape Asymptote horizontale
-$\lim\limits_{x \to \pm\infty} f(x) = 0$ : la droite d'équation $y = 0$ (l'axe des abscisses) est asymptote horizontale en $-\infty$ et en $+\infty$.
-:::
-
-::: etape Position par rapport à la droite $y = 0$
-Sur $D_f$, $x^2 - 4 \gt 0$ et $x^2 + 1 \gt x^2 - 4$, donc $\dfrac{x^2 + 1}{x^2 - 4} \gt 1$, et, $\ln$ étant strictement croissante :
-
-$$f(x) \gt \ln 1 = 0$$
-:::
-
-::: resultat
-Asymptotes : $x = -2$, $x = 2$ et $y = 0$ ; $\mathcal{C}_f$ est strictement au-dessus de l'axe des abscisses.
-:::
-
-[IMAGE_1]
-
-Solution:
-<!-- optitab:1 -->
-1. $f'(x) = \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}$
-2. $f'(x) \gt 0$ sur $]-\infty\,;-2[$ et $f'(x) \lt 0$ sur $]2\,;+\infty[$.
-3. $f$ est croissante sur $]-\infty\,;-2[$, décroissante sur $]2\,;+\infty[$ ; aucun extremum local.
-4. $\lim\limits_{x \to \pm\infty} f(x) = 0$ ; $\lim\limits_{x \to -2^-} f(x) = \lim\limits_{x \to 2^+} f(x) = +\infty$.
-5. $f''(x) = \dfrac{10(3x^4 - 3x^2 + 4)}{(x^2 - 4)^2(x^2 + 1)^2} \gt 0$ : $f$ est convexe sur chacun des deux intervalles ; pas de point d'inflexion.
-6. Asymptotes $x = -2$, $x = 2$ et $y = 0$ ; la courbe est au-dessus de l'axe des abscisses.
-
-===
-
-=== Problème - Dérivation - Fonction Polynomiale et Étude Complète
-Id: 1255
-Difficulté: medium
-Image: v1_n87_ex1255_1_ex1255_f.png
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^3 - 6x^2 + 9x + 1$, et $\mathcal{C}_f$ sa courbe.
-
-1. Calculer $f'(x)$ et la factoriser.
-2. Étudier le signe de $f'(x)$.
-3. Étudier les variations de $f$, déterminer ses extremums locaux et calculer leurs valeurs.
-4. Écrire une équation de la tangente à $\mathcal{C}_f$ au point d'abscisse $1$.
-5. Étudier la convexité de $f$ : calculer $f''(x)$ et déterminer le point d'inflexion de $\mathcal{C}_f$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Calculer $f'(x)$ et la factoriser
-
-::: methode
-Dériver terme à terme, puis factoriser.
-:::
-
-::: etape Dérivée terme à terme
-$(x^3)' = 3x^2$, $(-6x^2)' = -12x$, $(9x)' = 9$ et $(1)' = 0$, donc $f'(x) = 3x^2 - 12x + 9$.
-:::
-
-::: etape Factorisation
-$1$ est racine évidente de $x^2 - 4x + 3$, et le produit des racines vaut $3$ : l'autre racine est $3$.
-
-$$
-\begin{aligned}
-f'(x) &= 3(x^2 - 4x + 3) \\
-&= 3(x - 1)(x - 3)
-\end{aligned}
-$$
-:::
-
-::: resultat
-$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$
-:::
-
-## Question 2 : Signe de $f'(x)$
-
-::: methode
-Tableau de signes du produit $3(x - 1)(x - 3)$.
-:::
-
-::: point Tableau de signes
-::: tableau
-x : -\infty, 1, 3, +\infty
-x - 1 : , -, z, +, , +,
-x - 3 : , -, , -, z, +,
-f'(x) : , +, z, -, z, +,
-:::
-:::
-
-::: resultat
-$f'(x) \gt 0$ sur $]-\infty\,;1[$ et sur $]3\,;+\infty[$, $f'(x) \lt 0$ sur $]1\,;3[$, et $f'(1) = f'(3) = 0$.
-:::
-
-## Question 3 : Variations et extremums locaux de $f$
-
-::: methode
-Le signe de $f'$ donne les variations ; un extremum local se trouve là où $f'$ s'annule en changeant de signe.
-:::
-
-::: etape Valeurs des extremums
-$$
-\begin{aligned}
-f(1) &= 1 - 6 + 9 + 1 = 5 \\
-f(3) &= 27 - 54 + 27 + 1 = 1
-\end{aligned}
-$$
-:::
-
-::: etape Limites
-En $\pm\infty$, un polynôme a la limite de son terme de plus haut degré $x^3$ : $\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
-:::
-
-::: point Tableau de variations
-::: tableau
-x : -\infty, 1, 3, +\infty
-f'(x) : , +, z, -, z, +,
-f : -/-\infty, +/5, -/1, +/+\infty
-:::
-:::
-
-::: resultat
-$f$ est croissante sur $]-\infty\,;1]$, décroissante sur $[1\,;3]$, croissante sur $[3\,;+\infty[$ : maximum local $f(1) = 5$, minimum local $f(3) = 1$.
-:::
-
-## Question 4 : Tangente au point d'abscisse $1$
-
-::: methode
-Tangente au point d'abscisse $a$ : $y = f'(a)(x - a) + f(a)$.
-:::
-
-::: etape Valeurs utiles
-$f(1) = 5$ et $f'(1) = 3(1 - 1)(1 - 3) = 0$.
-:::
-
-::: etape Équation
-$y = 0 \times (x - 1) + 5$, soit $y = 5$ : la tangente est horizontale, comme en tout extremum local d'une fonction dérivable.
-:::
-
-::: resultat
-La tangente au point d'abscisse $1$ a pour équation $y = 5$.
-:::
-
-## Question 5 : Convexité de $f$ et point d'inflexion
-
-::: methode
-Signe de la dérivée seconde $f''$.
-:::
-
-::: etape Dérivée seconde
-$$f''(x) = (3x^2 - 12x + 9)' = 6x - 12 = 6(x - 2)$$
-:::
-
-::: etape Signe de $f''(x)$
-::: tableau
-x : -\infty, 2, +\infty
-f''(x) : , -, z, +,
-Convexité de $f$ : , concave, t, convexe,
-:::
-:::
-
-::: etape Point d'inflexion
-$f''$ s'annule en $2$ en changeant de signe, et $f(2) = 8 - 24 + 18 + 1 = 3$.
-:::
-
-::: resultat
-$f$ est concave sur $]-\infty\,;2]$ et convexe sur $[2\,;+\infty[$ : $I(2\,;3)$ est le point d'inflexion de $\mathcal{C}_f$.
-:::
-
-[IMAGE_1]
-
-Solution:
-<!-- optitab:1 -->
-1. $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$
-2. $f'(x) \gt 0$ sur $]-\infty\,;1[ \cup ]3\,;+\infty[$ et $f'(x) \lt 0$ sur $]1\,;3[$.
-3. $f$ est croissante sur $]-\infty\,;1]$, décroissante sur $[1\,;3]$, croissante sur $[3\,;+\infty[$ ; maximum local $f(1) = 5$, minimum local $f(3) = 1$.
-4. $y = 5$
-5. $f''(x) = 6(x - 2)$ : $f$ est concave sur $]-\infty\,;2]$, convexe sur $[2\,;+\infty[$ ; point d'inflexion $I(2\,;3)$.
-
-===
-
-=== Problème - Dérivation - Fonction Rationnelle et Optimisation
+=== Problème - Fonction rationnelle : asymptotes et convexité
 Id: 1258
 Difficulté: medium
 Image: v1_n87_ex1258_1_ex1258_f.png
@@ -1790,5 +1501,858 @@ Solution:
 4. $\lim\limits_{x \to \pm\infty} f(x) = 1$ ; $\lim\limits_{x \to -1} f(x) = -1$ ; $\lim\limits_{x \to 1^-} f(x) = -\infty$ et $\lim\limits_{x \to 1^+} f(x) = +\infty$.
 5. Asymptotes $y = 1$ et $x = 1$ ; « trou » au point $(-1\,;-1)$.
 6. $f''(x) = \dfrac{8}{(x - 1)^3}$ : $f$ est concave sur $]-\infty\,;-1[$ et sur $]-1\,;1[$, convexe sur $]1\,;+\infty[$ ; pas de point d'inflexion.
+
+===
+
+=== Problème - Logarithme d'un quotient : étude complète
+Id: 1259
+Difficulté: hard
+Image: v1_n87_ex1259_1_ex1259_f.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction $f$ définie par $f(x) = \ln\left(\dfrac{x^2 + 1}{x^2 - 4}\right)$ sur $D_f = ]-\infty\,;-2[ \cup ]2\,;+\infty[$, et $\mathcal{C}_f$ sa courbe.
+
+1. Calculer $f'(x)$.
+2. Étudier le signe de $f'(x)$.
+3. Étudier les variations de $f$ ; admet-elle des extremums locaux ?
+4. Calculer les limites de $f$ aux bornes de $D_f$.
+5. Étudier la convexité de $f$ : calculer $f''(x)$ et dire si $\mathcal{C}_f$ admet un point d'inflexion.
+6. Déterminer les asymptotes à $\mathcal{C}_f$ et la position de $\mathcal{C}_f$ par rapport à son asymptote horizontale.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $f'(x)$
+
+::: methode
+$(\ln u)' = \dfrac{u'}{u}$, avec $u(x) = \dfrac{x^2 + 1}{x^2 - 4} \gt 0$ sur $D_f$.
+:::
+
+::: etape Calcul de $u'(x)$ (quotient)
+$$
+\begin{aligned}
+u'(x) &= \dfrac{2x(x^2 - 4) - (x^2 + 1) \times 2x}{(x^2 - 4)^2} \\
+&= \dfrac{2x^3 - 8x - 2x^3 - 2x}{(x^2 - 4)^2} \\
+&= \dfrac{-10x}{(x^2 - 4)^2}
+\end{aligned}
+$$
+:::
+
+::: etape Calcul de $f'(x)$
+$$
+\begin{aligned}
+f'(x) &= \dfrac{u'(x)}{u(x)} = \dfrac{-10x}{(x^2 - 4)^2} \times \dfrac{x^2 - 4}{x^2 + 1} \\
+&= \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$f'(x) = \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}$ sur $D_f$.
+:::
+
+## Question 2 : Signe de $f'(x)$
+
+::: methode
+Signe d'un quotient : on étudie chaque facteur sur $D_f$.
+:::
+
+::: etape Le dénominateur
+Sur $D_f$, $x^2 \gt 4$, donc $x^2 - 4 \gt 0$ ; et $x^2 + 1 \gt 0$. Le dénominateur est strictement positif : $f'(x)$ a le signe de $-10x$.
+:::
+
+::: point Tableau de signes
+::: tableau
+x : -\infty, -2, 2, +\infty
+-10x : , +, , h, , -,
+(x^2 - 4)(x^2 + 1) : , +, z, h, z, +,
+f'(x) : , +, d, h, d, -,
+:::
+:::
+
+::: resultat
+$f'(x) \gt 0$ sur $]-\infty\,;-2[$ et $f'(x) \lt 0$ sur $]2\,;+\infty[$.
+:::
+
+## Question 3 : Variations et extremums de $f$
+
+::: methode
+Le signe de $f'$ donne les variations sur chaque intervalle de $D_f$ (les limites sont calculées à la question 4).
+:::
+
+::: point Tableau de variations
+::: tableau
+x : -\infty, -2, 2, +\infty
+f'(x) : , +, d, h, d, -,
+f : -/0, +D/+\infty, D+/+\infty, -/0
+:::
+:::
+
+::: resultat
+$f$ est strictement croissante sur $]-\infty\,;-2[$ et strictement décroissante sur $]2\,;+\infty[$. Sur ces intervalles ouverts, $f$ est strictement monotone : elle n'admet aucun extremum local.
+:::
+
+::: attention Erreur fréquente
+Annoncer un extremum en $-2$ ou en $2$ : ces réels n’appartiennent pas à $D_f$, et une fonction strictement monotone sur un intervalle ouvert n’y a pas d’extremum.
+:::
+
+## Question 4 : Limites aux bornes de $D_f$
+
+::: methode
+Limite d'une composée : limite de $u(x)$, puis limite de $\ln$.
+:::
+
+::: etape En $-\infty$ et en $+\infty$
+Pour $x \neq 0$ :
+
+$$\dfrac{x^2 + 1}{x^2 - 4} = \dfrac{1 + \frac{1}{x^2}}{1 - \frac{4}{x^2}}$$
+
+qui tend vers $1$ quand $x \to \pm\infty$. Comme $\lim\limits_{X \to 1} \ln X = \ln 1 = 0$ :
+
+$$\lim_{x \to -\infty} f(x) = \lim_{x \to +\infty} f(x) = 0$$
+:::
+
+::: etape En $-2$ (à gauche) et en $2$ (à droite)
+$x^2 + 1 \to 5$ et $x^2 - 4 \to 0$ par valeurs positives (car $x^2 \gt 4$ sur $D_f$) : $u(x) \to +\infty$. Comme $\lim\limits_{X \to +\infty} \ln X = +\infty$ :
+
+$$\lim_{x \to -2^-} f(x) = +\infty \qquad \text{et} \qquad \lim_{x \to 2^+} f(x) = +\infty$$
+:::
+
+::: resultat
+$\lim\limits_{x \to \pm\infty} f(x) = 0$ ; $\lim\limits_{x \to -2^-} f(x) = \lim\limits_{x \to 2^+} f(x) = +\infty$.
+:::
+
+## Question 5 : Convexité de $f$
+
+::: methode
+Dérivée du quotient $f'(x) = \dfrac{a(x)}{b(x)}$, avec $a(x) = -10x$ et $b(x) = (x^2 - 4)(x^2 + 1) = x^4 - 3x^2 - 4$.
+:::
+
+::: etape Dérivées de $a$ et de $b$
+$a'(x) = -10$ et $b'(x) = 4x^3 - 6x = 2x(2x^2 - 3)$.
+:::
+
+::: etape Numérateur $a'b - ab'$
+$$
+\begin{aligned}
+a'b - ab' &= -10(x^4 - 3x^2 - 4) + 10x \times 2x(2x^2 - 3) \\
+&= -10x^4 + 30x^2 + 40 + 40x^4 - 60x^2 \\
+&= 30x^4 - 30x^2 + 40 \\
+&= 10(3x^4 - 3x^2 + 4)
+\end{aligned}
+$$
+
+d'où :
+
+$$f''(x) = \dfrac{10(3x^4 - 3x^2 + 4)}{(x^2 - 4)^2(x^2 + 1)^2}$$
+:::
+
+::: etape Signe de $f''(x)$
+On pose $X = x^2$ : $3X^2 - 3X + 4$ a pour discriminant $\Delta = 9 - 48 = -39 \lt 0$, donc il a le signe de son coefficient $3 \gt 0$ : $3x^4 - 3x^2 + 4 \gt 0$ pour tout réel $x$. Le dénominateur est un carré non nul sur $D_f$ : $f''(x) \gt 0$.
+
+::: tableau
+x : -\infty, -2, 2, +\infty
+f''(x) : , +, d, h, d, +,
+Convexité de $f$ : , convexe, d, h, d, convexe,
+:::
+:::
+
+::: resultat
+$f$ est convexe sur $]-\infty\,;-2[$ et sur $]2\,;+\infty[$ ; $f''$ ne s'annule pas : pas de point d'inflexion.
+:::
+
+## Question 6 : Asymptotes et position relative
+
+::: methode
+Limite infinie en un réel : asymptote verticale ; limite finie en $\pm\infty$ : asymptote horizontale.
+:::
+
+::: etape Asymptotes verticales
+$\lim\limits_{x \to -2^-} f(x) = +\infty$ et $\lim\limits_{x \to 2^+} f(x) = +\infty$ : les droites d'équations $x = -2$ et $x = 2$ sont asymptotes verticales.
+:::
+
+::: etape Asymptote horizontale
+$\lim\limits_{x \to \pm\infty} f(x) = 0$ : la droite d'équation $y = 0$ (l'axe des abscisses) est asymptote horizontale en $-\infty$ et en $+\infty$.
+:::
+
+::: etape Position par rapport à la droite $y = 0$
+Sur $D_f$, $x^2 - 4 \gt 0$ et $x^2 + 1 \gt x^2 - 4$, donc $\dfrac{x^2 + 1}{x^2 - 4} \gt 1$, et, $\ln$ étant strictement croissante :
+
+$$f(x) \gt \ln 1 = 0$$
+:::
+
+::: resultat
+Asymptotes : $x = -2$, $x = 2$ et $y = 0$ ; $\mathcal{C}_f$ est strictement au-dessus de l'axe des abscisses.
+:::
+
+[IMAGE_1]
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) = \dfrac{-10x}{(x^2 - 4)(x^2 + 1)}$
+2. $f'(x) \gt 0$ sur $]-\infty\,;-2[$ et $f'(x) \lt 0$ sur $]2\,;+\infty[$.
+3. $f$ est croissante sur $]-\infty\,;-2[$, décroissante sur $]2\,;+\infty[$ ; aucun extremum local.
+4. $\lim\limits_{x \to \pm\infty} f(x) = 0$ ; $\lim\limits_{x \to -2^-} f(x) = \lim\limits_{x \to 2^+} f(x) = +\infty$.
+5. $f''(x) = \dfrac{10(3x^4 - 3x^2 + 4)}{(x^2 - 4)^2(x^2 + 1)^2} \gt 0$ : $f$ est convexe sur chacun des deux intervalles ; pas de point d'inflexion.
+6. Asymptotes $x = -2$, $x = 2$ et $y = 0$ ; la courbe est au-dessus de l'axe des abscisses.
+
+===
+
+=== Problème - Polynôme de degré 3 : extremums et inflexion
+Id: 1255
+Difficulté: medium
+Image: v1_n87_ex1255_1_ex1255_f.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^3 - 6x^2 + 9x + 1$, et $\mathcal{C}_f$ sa courbe.
+
+1. Calculer $f'(x)$ et la factoriser.
+2. Étudier le signe de $f'(x)$.
+3. Étudier les variations de $f$, déterminer ses extremums locaux et calculer leurs valeurs.
+4. Écrire une équation de la tangente à $\mathcal{C}_f$ au point d'abscisse $1$.
+5. Étudier la convexité de $f$ : calculer $f''(x)$ et déterminer le point d'inflexion de $\mathcal{C}_f$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $f'(x)$ et la factoriser
+
+::: methode
+Dériver terme à terme, puis factoriser.
+:::
+
+::: etape Dérivée terme à terme
+$(x^3)' = 3x^2$, $(-6x^2)' = -12x$, $(9x)' = 9$ et $(1)' = 0$, donc $f'(x) = 3x^2 - 12x + 9$.
+:::
+
+::: etape Factorisation
+$1$ est racine évidente de $x^2 - 4x + 3$, et le produit des racines vaut $3$ : l'autre racine est $3$.
+
+$$
+\begin{aligned}
+f'(x) &= 3(x^2 - 4x + 3) \\
+&= 3(x - 1)(x - 3)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$
+:::
+
+## Question 2 : Signe de $f'(x)$
+
+::: methode
+Tableau de signes du produit $3(x - 1)(x - 3)$.
+:::
+
+::: point Tableau de signes
+::: tableau
+x : -\infty, 1, 3, +\infty
+x - 1 : , -, z, +, , +,
+x - 3 : , -, , -, z, +,
+f'(x) : , +, z, -, z, +,
+:::
+:::
+
+::: resultat
+$f'(x) \gt 0$ sur $]-\infty\,;1[$ et sur $]3\,;+\infty[$, $f'(x) \lt 0$ sur $]1\,;3[$, et $f'(1) = f'(3) = 0$.
+:::
+
+## Question 3 : Variations et extremums locaux de $f$
+
+::: methode
+Le signe de $f'$ donne les variations ; un extremum local se trouve là où $f'$ s'annule en changeant de signe.
+:::
+
+::: etape Valeurs des extremums
+$$
+\begin{aligned}
+f(1) &= 1 - 6 + 9 + 1 = 5 \\
+f(3) &= 27 - 54 + 27 + 1 = 1
+\end{aligned}
+$$
+:::
+
+::: etape Limites
+En $\pm\infty$, un polynôme a la limite de son terme de plus haut degré $x^3$ : $\lim\limits_{x \to -\infty} f(x) = -\infty$ et $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+:::
+
+::: point Tableau de variations
+::: tableau
+x : -\infty, 1, 3, +\infty
+f'(x) : , +, z, -, z, +,
+f : -/-\infty, +/5, -/1, +/+\infty
+:::
+:::
+
+::: resultat
+$f$ est croissante sur $]-\infty\,;1]$, décroissante sur $[1\,;3]$, croissante sur $[3\,;+\infty[$ : maximum local $f(1) = 5$, minimum local $f(3) = 1$.
+:::
+
+## Question 4 : Tangente au point d'abscisse $1$
+
+::: methode
+Tangente au point d'abscisse $a$ : $y = f'(a)(x - a) + f(a)$.
+:::
+
+::: etape Valeurs utiles
+$f(1) = 5$ et $f'(1) = 3(1 - 1)(1 - 3) = 0$.
+:::
+
+::: etape Équation
+$y = 0 \times (x - 1) + 5$, soit $y = 5$ : la tangente est horizontale, comme en tout extremum local d'une fonction dérivable.
+:::
+
+::: resultat
+La tangente au point d'abscisse $1$ a pour équation $y = 5$.
+:::
+
+## Question 5 : Convexité de $f$ et point d'inflexion
+
+::: methode
+Signe de la dérivée seconde $f''$.
+:::
+
+::: etape Dérivée seconde
+$$f''(x) = (3x^2 - 12x + 9)' = 6x - 12 = 6(x - 2)$$
+:::
+
+::: etape Signe de $f''(x)$
+::: tableau
+x : -\infty, 2, +\infty
+f''(x) : , -, z, +,
+Convexité de $f$ : , concave, t, convexe,
+:::
+:::
+
+::: etape Point d'inflexion
+$f''$ s'annule en $2$ en changeant de signe, et $f(2) = 8 - 24 + 18 + 1 = 3$.
+:::
+
+::: resultat
+$f$ est concave sur $]-\infty\,;2]$ et convexe sur $[2\,;+\infty[$ : $I(2\,;3)$ est le point d'inflexion de $\mathcal{C}_f$.
+:::
+
+::: attention Erreur fréquente
+Parler de point d’inflexion dès que $f''(a) = 0$ : il faut aussi que $f''$ change de signe en $a$, ce qui est le cas ici en $2$.
+:::
+
+[IMAGE_1]
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$
+2. $f'(x) \gt 0$ sur $]-\infty\,;1[ \cup ]3\,;+\infty[$ et $f'(x) \lt 0$ sur $]1\,;3[$.
+3. $f$ est croissante sur $]-\infty\,;1]$, décroissante sur $[1\,;3]$, croissante sur $[3\,;+\infty[$ ; maximum local $f(1) = 5$, minimum local $f(3) = 1$.
+4. $y = 5$
+5. $f''(x) = 6(x - 2)$ : $f$ est concave sur $]-\infty\,;2]$, convexe sur $[2\,;+\infty[$ ; point d'inflexion $I(2\,;3)$.
+
+===
+
+=== Problème - Racine d'un trinôme : variations et concavité
+Id: 1260
+Difficulté: medium
+Image: v1_n87_ex1260_1_ex1260_f.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction $f$ définie par $f(x) = \sqrt{x^2 + 4x + 3}$ sur $D_f = ]-\infty\,;-3] \cup [-1\,;+\infty[$.
+
+1. Calculer $f'(x)$ pour $x$ dans $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
+2. Étudier le signe de $f'(x)$.
+3. Étudier les variations de $f$.
+4. Calculer les limites de $f$ en $-\infty$ et en $+\infty$, ainsi que $f(-3)$ et $f(-1)$.
+5. Étudier la convexité de $f$ : calculer $f''(x)$ et dire si la courbe admet un point d'inflexion.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Calculer $f'(x)$
+
+::: methode
+Dérivée de $\sqrt{u}$, valable là où $u \gt 0$ : $(\sqrt{u})' = \dfrac{u'}{2\sqrt{u}}$.
+:::
+
+::: etape Identifier $u$
+$u(x) = x^2 + 4x + 3 = (x + 1)(x + 3)$ : $u(x) \gt 0$ pour $x \lt -3$ ou $x \gt -1$ (à l'extérieur des racines), et $u'(x) = 2x + 4 = 2(x + 2)$.
+:::
+
+::: etape Appliquer la formule
+$$
+\begin{aligned}
+f'(x) &= \dfrac{2(x + 2)}{2\sqrt{x^2 + 4x + 3}} \\
+&= \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}
+\end{aligned}
+$$
+:::
+
+::: remarque
+En $-3$ et en $-1$, $u$ s'annule : la formule ne s'applique pas, et $f$ n'y est pas dérivable (la courbe y a des demi-tangentes verticales).
+:::
+
+::: resultat
+$f'(x) = \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}$ sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
+:::
+
+## Question 2 : Signe de $f'(x)$
+
+::: methode
+Le dénominateur est une racine carrée strictement positive : $f'(x)$ a le signe de $x + 2$.
+:::
+
+::: etape Signe sur chaque intervalle
+- Sur $]-\infty\,;-3[$ : $x + 2 \lt -1 \lt 0$, donc $f'(x) \lt 0$.
+- Sur $]-1\,;+\infty[$ : $x + 2 \gt 1 \gt 0$, donc $f'(x) \gt 0$.
+:::
+
+::: attention
+$x + 2$ s'annule en $-2$, mais $-2 \notin D_f$ : $f'$ ne change pas de signe à l'intérieur de chaque intervalle.
+:::
+
+::: point Tableau de signes
+::: tableau
+x : -\infty, -3, -1, +\infty
+x + 2 : , -, , h, , +,
+\sqrt{x^2 + 4x + 3} : , +, z, h, z, +,
+f'(x) : , -, d, h, d, +,
+:::
+:::
+
+::: resultat
+$f'(x) \lt 0$ sur $]-\infty\,;-3[$ et $f'(x) \gt 0$ sur $]-1\,;+\infty[$.
+:::
+
+## Question 3 : Variations de $f$
+
+::: methode
+Le signe de $f'$ donne les variations ; on complète avec les valeurs aux bornes $-3$ et $-1$ (les limites en $\pm\infty$ sont calculées à la question 4).
+:::
+
+::: etape Valeurs en $-3$ et en $-1$
+$f(-3) = \sqrt{9 - 12 + 3} = 0$ et $f(-1) = \sqrt{1 - 4 + 3} = 0$.
+:::
+
+::: point Tableau de variations
+::: tableau
+x : -\infty, -3, -1, +\infty
+f'(x) : , -, d, h, d, +,
+f : +/+\infty, -D/0, D-/0, +/+\infty
+:::
+:::
+
+::: resultat
+$f$ est décroissante sur $]-\infty\,;-3]$ et croissante sur $[-1\,;+\infty[$ ; son minimum $0$ est atteint en $-3$ et en $-1$.
+:::
+
+## Question 4 : Limites et valeurs aux bornes
+
+::: methode
+Limite d'une composée : limite de l'expression sous la racine, puis limite de la racine.
+:::
+
+::: etape En $-\infty$ et en $+\infty$
+$x^2 + 4x + 3$ a la limite de son terme de plus haut degré $x^2$ : $\lim\limits_{x \to \pm\infty} (x^2 + 4x + 3) = +\infty$. Comme $\lim\limits_{X \to +\infty} \sqrt{X} = +\infty$, par composition :
+
+$$\lim_{x \to -\infty} f(x) = +\infty \qquad \text{et} \qquad \lim_{x \to +\infty} f(x) = +\infty$$
+:::
+
+::: etape En $-3$ et en $-1$
+$f(-3) = f(-1) = 0$ (question 3). $f$ est continue sur $D_f$ : $\lim\limits_{x \to -3^-} f(x) = 0$ et $\lim\limits_{x \to -1^+} f(x) = 0$.
+:::
+
+::: resultat
+$\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to +\infty} f(x) = +\infty$ ; $f(-3) = f(-1) = 0$.
+:::
+
+## Question 5 : Convexité de $f$
+
+::: methode
+Dérivée du quotient $f'(x) = \dfrac{x + 2}{\sqrt{u(x)}}$, avec $u(x) = x^2 + 4x + 3$ et $\left(\sqrt{u}\right)' = \dfrac{x + 2}{\sqrt{u}}$.
+:::
+
+::: etape Calcul de $f''(x)$
+$$
+\begin{aligned}
+f''(x) &= \dfrac{1 \times \sqrt{u(x)} - (x + 2) \times \dfrac{x + 2}{\sqrt{u(x)}}}{u(x)} \\
+&= \dfrac{u(x) - (x + 2)^2}{u(x)\sqrt{u(x)}}
+\end{aligned}
+$$
+
+(on a multiplié le numérateur et le dénominateur par $\sqrt{u(x)}$).
+:::
+
+::: etape Simplifier le numérateur
+$$u(x) - (x + 2)^2 = x^2 + 4x + 3 - (x^2 + 4x + 4) = -1$$
+
+donc :
+
+$$f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}}$$
+:::
+
+::: etape Signe de $f''(x)$
+Sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$, $x^2 + 4x + 3 \gt 0$ : le dénominateur est strictement positif, donc $f''(x) \lt 0$.
+
+::: tableau
+x : -\infty, -3, -1, +\infty
+f''(x) : , -, d, h, d, -,
+Convexité de $f$ : , concave, d, h, d, concave,
+:::
+:::
+
+::: etape Point d'inflexion ?
+$f''$ ne s'annule jamais et garde un signe constant : la courbe n'a **pas** de point d'inflexion.
+:::
+
+::: resultat
+$f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}} \lt 0$ : $f$ est concave sur $]-\infty\,;-3[$ et sur $]-1\,;+\infty[$ ; pas de point d'inflexion.
+:::
+
+[IMAGE_1]
+
+Solution:
+<!-- optitab:1 -->
+1. $f'(x) = \dfrac{x + 2}{\sqrt{x^2 + 4x + 3}}$ sur $]-\infty\,;-3[ \cup ]-1\,;+\infty[$.
+2. $f'(x) \lt 0$ sur $]-\infty\,;-3[$ et $f'(x) \gt 0$ sur $]-1\,;+\infty[$ ($-2 \notin D_f$).
+3. $f$ est décroissante sur $]-\infty\,;-3]$, croissante sur $[-1\,;+\infty[$ ; minimum $0$ en $-3$ et en $-1$.
+4. $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to +\infty} f(x) = +\infty$ ; $f(-3) = f(-1) = 0$.
+5. $f''(x) = -\dfrac{1}{(x^2 + 4x + 3)\sqrt{x^2 + 4x + 3}} \lt 0$ : $f$ est concave sur chacun des deux intervalles ; pas de point d'inflexion.
+
+===
+
+=== Type bac - Inégalité de convexité : comparer deux puissances
+Id: 5252
+Difficulté: hard
+Image: v1_n87_ex5252_1_n2_ln.png
+
+Énoncé: <!-- optitab:1 -->
+On note $\mathcal{C}$ la courbe de la fonction $\ln$ sur $]0\,;+\infty[$. On rappelle que, pour $a \gt 0$ et $b$ réel, $a^b = e^{b\ln a}$.
+
+1. Calculer $\ln''(x)$ et en déduire la convexité de la fonction $\ln$ sur $]0\,;+\infty[$.
+2. Déterminer une équation de la tangente $T$ à $\mathcal{C}$ au point d'abscisse $e$. Vérifier que $T$ passe par l'origine du repère.
+3. En déduire que, pour tout réel $x \gt 0$, $\ln x \le \dfrac{x}{e}$.
+4. On pose $g(x) = \dfrac{x}{e} - \ln x$ pour $x \gt 0$. Étudier les variations de $g$ (limites comprises) et en déduire que l'inégalité de la question 3 est **stricte** pour tout $x \gt 0$ différent de $e$.
+5. Applications.
+  - a) En choisissant $x = \pi$, démontrer que $\pi^e \lt e^\pi$.
+  - b) Démontrer que, pour tout réel $x \gt 0$, $x^e \le e^x$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Convexité de $\ln$
+
+::: methode
+Signe de la dérivée seconde.
+:::
+
+::: etape Dérivées
+Pour $x \gt 0$ : $\ln'(x) = \dfrac{1}{x}$, puis $\ln''(x) = -\dfrac{1}{x^2}$.
+:::
+
+::: resultat
+$\ln''(x) = -\dfrac{1}{x^2} \lt 0$ sur $]0\,;+\infty[$ : la fonction $\ln$ est concave sur $]0\,;+\infty[$.
+:::
+
+## Question 2 : Tangente au point d'abscisse $e$
+
+::: methode
+Tangente au point d'abscisse $a$ : $y = f'(a)(x - a) + f(a)$.
+:::
+
+::: etape Équation
+$\ln e = 1$ et $\ln'(e) = \dfrac{1}{e}$, donc :
+
+$$
+\begin{aligned}
+y &= \dfrac{1}{e}(x - e) + 1 \\
+&= \dfrac{x}{e} - 1 + 1 \\
+&= \dfrac{x}{e}
+\end{aligned}
+$$
+:::
+
+::: etape Passage par l'origine
+Pour $x = 0$, on obtient $y = 0$ : le point $O(0\,;0)$ est sur $T$.
+:::
+
+::: resultat
+$T : y = \dfrac{x}{e}$ ; c'est une droite passant par l'origine.
+:::
+
+## Question 3 : L'inégalité $\ln x \le \dfrac{x}{e}$
+
+::: methode
+Une fonction concave sur un intervalle a sa courbe **en dessous** de chacune de ses tangentes sur cet intervalle.
+:::
+
+::: etape Position de $\mathcal{C}$ par rapport à $T$
+$\ln$ est concave sur $]0\,;+\infty[$ (question 1) : $\mathcal{C}$ est en dessous de sa tangente $T$, c'est-à-dire que, pour tout $x \gt 0$, $\ln x \le \dfrac{x}{e}$.
+
+[IMAGE_1]
+:::
+
+::: resultat
+Pour tout réel $x \gt 0$, $\ln x \le \dfrac{x}{e}$.
+:::
+
+## Question 4 : Étude de $g$ et inégalité stricte
+
+::: methode
+On étudie le signe de $g'$, puis on utilise le minimum de $g$.
+:::
+
+::: etape Dérivée
+Pour $x \gt 0$ :
+
+$$g'(x) = \dfrac{1}{e} - \dfrac{1}{x} = \dfrac{x - e}{ex}$$
+
+Comme $ex \gt 0$, $g'(x)$ a le signe de $x - e$.
+:::
+
+::: etape Limites
+- En $0$ : $\lim\limits_{x \to 0} \dfrac{x}{e} = 0$ et $\lim\limits_{x \to 0} (-\ln x) = +\infty$, donc $\lim\limits_{x \to 0} g(x) = +\infty$.
+- En $+\infty$ : $g(x) = x\left(\dfrac{1}{e} - \dfrac{\ln x}{x}\right)$ ; par croissances comparées $\lim\limits_{x \to +\infty} \dfrac{\ln x}{x} = 0$, donc $\lim\limits_{x \to +\infty} g(x) = +\infty$.
+:::
+
+::: point Tableau de variations
+::: tableau
+x : 0, e, +\infty
+g'(x) : d, -, z, +,
+g : D+/+\infty, -/0, +/+\infty
+:::
+:::
+
+::: etape Conclusion
+$g(e) = \dfrac{e}{e} - \ln e = 0$. $g$ est strictement décroissante sur $]0\,;e]$ et strictement croissante sur $[e\,;+\infty[$ : pour tout $x \gt 0$ différent de $e$, $g(x) \gt g(e) = 0$.
+:::
+
+::: resultat
+Pour tout $x \gt 0$ avec $x \neq e$ : $\ln x \lt \dfrac{x}{e}$. L'égalité n'a lieu qu'en $x = e$, point de contact de $\mathcal{C}$ et de $T$.
+:::
+
+## Question 5 : Applications
+
+::: methode
+On transforme l'inégalité avec des opérations qui conservent l'ordre : multiplication par $e \gt 0$, puis exponentielle (strictement croissante).
+:::
+
+::: etape a) Avec $x = \pi$
+$\pi \neq e$, donc, d'après la question 4 :
+
+$$
+\begin{aligned}
+\ln \pi \lt \dfrac{\pi}{e} &\iff e\ln \pi \lt \pi \\
+&\iff e^{e\ln \pi} \lt e^{\pi} \\
+&\iff \pi^e \lt e^\pi
+\end{aligned}
+$$
+:::
+
+::: point Contrôle à la calculatrice
+$\pi^e \approx 22{,}46$ et $e^\pi \approx 23{,}14$.
+:::
+
+::: etape b) Pour tout $x \gt 0$
+D'après la question 3, $\ln x \le \dfrac{x}{e}$, donc $e\ln x \le x$, puis, l'exponentielle étant croissante :
+
+$$x^e = e^{e\ln x} \le e^x$$
+:::
+
+::: attention
+Multiplier une inégalité par $e$ ne change pas son sens car $e \gt 0$ ; appliquer $\exp$ non plus, car $\exp$ est croissante.
+:::
+
+::: resultat
+$\pi^e \lt e^\pi$ et, pour tout $x \gt 0$, $x^e \le e^x$ (avec égalité seulement pour $x = e$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\ln''(x) = -\dfrac{1}{x^2} \lt 0$ : $\ln$ est concave sur $]0\,;+\infty[$.
+2. $T : y = \dfrac{x}{e}$, qui passe par l'origine.
+3. $\ln$ concave : $\mathcal{C}$ est sous $T$, donc $\ln x \le \dfrac{x}{e}$ pour tout $x \gt 0$.
+4. $g'(x) = \dfrac{x - e}{ex}$ : $g$ décroît sur $]0\,;e]$, croît sur $[e\,;+\infty[$, minimum $g(e) = 0$ ; donc $\ln x \lt \dfrac{x}{e}$ pour $x \neq e$.
+5. a) $e\ln \pi \lt \pi$, donc $\pi^e \lt e^\pi$. b) $e\ln x \le x$, donc $x^e \le e^x$.
+
+===
+
+=== Type bac - Propagation d'une information et point d'inflexion
+Id: 5253
+Difficulté: hard
+Image: v1_n87_ex5253_1_n3_courbe.png,v1_n87_ex5253_2_n3_inflexion.png
+
+Énoncé: <!-- optitab:1 -->
+Une information est publiée sur un réseau social. Le nombre de personnes qui l'ont vue, en milliers, $t$ jours après sa publication, est modélisé par la fonction $N$ définie sur $[0\,;+\infty[$ par :
+
+$$N(t) = \dfrac{10}{1 + 9e^{-0{,}5t}}$$
+
+Sa courbe $\mathcal{C}_N$ est tracée ci-dessous.
+
+[IMAGE_1]
+
+1. Calculer $N(0)$ et la limite de $N$ en $+\infty$. Interpréter ces deux résultats.
+2. Démontrer que, pour tout $t \ge 0$, $N'(t) = \dfrac{45e^{-0{,}5t}}{\left(1 + 9e^{-0{,}5t}\right)^2}$, puis en déduire le sens de variation de $N$.
+3. On admet que, pour tout $t \ge 0$, $N''(t) = \dfrac{22{,}5\,e^{-0{,}5t}\,v(t)}{\left(1 + 9e^{-0{,}5t}\right)^3}$, où $v(t) = 9e^{-0{,}5t} - 1$.
+  - a) Résoudre dans $[0\,;+\infty[$ l'inéquation $v(t) \ge 0$, c'est-à-dire $9e^{-0{,}5t} - 1 \ge 0$.
+  - b) En déduire la convexité de $N$ et les coordonnées du point d'inflexion $I$ de $\mathcal{C}_N$.
+4. Le nombre $N'(t)$ est la vitesse de propagation de l'information à l'instant $t$, en milliers de personnes par jour. Justifier que cette vitesse est maximale à l'instant $t_0 = 4\ln 3$ et calculer sa valeur maximale.
+5. Préciser la position de $\mathcal{C}_N$ par rapport à sa tangente $T$ au point $I$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Valeur initiale et limite
+
+::: methode
+Calcul direct pour $N(0)$ ; limite de $e^{-0{,}5t}$ en $+\infty$ par composition.
+:::
+
+::: etape Valeur en $0$
+$$N(0) = \dfrac{10}{1 + 9e^0} = \dfrac{10}{10} = 1$$
+:::
+
+::: etape Limite en $+\infty$
+$\lim\limits_{t \to +\infty} (-0{,}5t) = -\infty$ et $\lim\limits_{X \to -\infty} e^X = 0$, donc $\lim\limits_{t \to +\infty} e^{-0{,}5t} = 0$. Ainsi $\lim\limits_{t \to +\infty} \left(1 + 9e^{-0{,}5t}\right) = 1$ et :
+
+$$\lim_{t \to +\infty} N(t) = \dfrac{10}{1} = 10$$
+:::
+
+::: resultat
+$N(0) = 1$ : $1\,000$ personnes ont vu l'information au départ. $\lim\limits_{t \to +\infty} N(t) = 10$ : à long terme, le nombre de personnes informées se rapproche de $10\,000$.
+:::
+
+## Question 2 : Dérivée et variations
+
+::: methode
+On écrit $N = 10 \times \dfrac{1}{u}$ et on utilise $\left(\dfrac{1}{u}\right)' = -\dfrac{u'}{u^2}$.
+:::
+
+::: etape La fonction $u$
+$u(t) = 1 + 9e^{-0{,}5t}$, qui ne s'annule pas ($u(t) \gt 1$). Avec $\left(e^{-0{,}5t}\right)' = -0{,}5e^{-0{,}5t}$ :
+
+$$u'(t) = 9 \times \left(-0{,}5e^{-0{,}5t}\right) = -4{,}5e^{-0{,}5t}$$
+:::
+
+::: etape Calcul de $N'(t)$
+$$
+\begin{aligned}
+N'(t) &= 10 \times \left(-\dfrac{u'(t)}{u(t)^2}\right) \\
+&= 10 \times \dfrac{4{,}5e^{-0{,}5t}}{\left(1 + 9e^{-0{,}5t}\right)^2} \\
+&= \dfrac{45e^{-0{,}5t}}{\left(1 + 9e^{-0{,}5t}\right)^2}
+\end{aligned}
+$$
+:::
+
+::: etape Signe
+Une exponentielle est strictement positive et le dénominateur est un carré non nul : $N'(t) \gt 0$ pour tout $t \ge 0$.
+:::
+
+::: resultat
+$N'(t) = \dfrac{45e^{-0{,}5t}}{\left(1 + 9e^{-0{,}5t}\right)^2} \gt 0$ : $N$ est strictement croissante sur $[0\,;+\infty[$.
+:::
+
+## Question 3 : Convexité et point d'inflexion
+
+::: methode
+Le signe de $N''(t)$ est celui de $9e^{-0{,}5t} - 1$ : on résout une inéquation avec le logarithme.
+:::
+
+::: etape a) Résolution de l'inéquation
+$$9e^{-0{,}5t} - 1 \ge 0 \iff e^{-0{,}5t} \ge \dfrac{1}{9}$$
+
+La fonction $\ln$ est strictement croissante et $\ln\left(\dfrac{1}{9}\right) = -\ln 9$ :
+
+$$
+\begin{aligned}
+e^{-0{,}5t} \ge \dfrac{1}{9} &\iff -0{,}5t \ge -\ln 9 \\
+&\iff t \le 2\ln 9
+\end{aligned}
+$$
+
+(on a divisé par $-0{,}5 \lt 0$ : le sens de l'inégalité change). Enfin $2\ln 9 = 2 \times 2\ln 3 = 4\ln 3$.
+:::
+
+::: resultat
+L'ensemble des solutions est $[0\,;4\ln 3]$, avec $4\ln 3 \approx 4{,}39$.
+:::
+
+::: attention Erreur fréquente
+Garder le sens de l’inégalité en divisant par $-0{,}5$ : on obtiendrait l’ensemble contraire ; diviser par un nombre négatif change le sens.
+:::
+
+::: etape b) Signe de $N''(t)$
+$22{,}5\,e^{-0{,}5t} \gt 0$ et $\left(1 + 9e^{-0{,}5t}\right)^3 \gt 0$ : $N''(t)$ a le signe de $9e^{-0{,}5t} - 1$.
+
+::: tableau
+t : 0, 4\ln 3, +\infty
+N''(t) : , +, z, -,
+Convexité de $N$ : , convexe, t, concave,
+:::
+:::
+
+::: etape b) Coordonnées de $I$
+Pour $t_0 = 4\ln 3$ : $e^{-0{,}5t_0} = e^{-2\ln 3} = \dfrac{1}{9}$, donc
+
+$$N(t_0) = \dfrac{10}{1 + 9 \times \frac{1}{9}} = \dfrac{10}{2} = 5$$
+:::
+
+::: resultat
+$N$ est convexe sur $[0\,;4\ln 3]$ et concave sur $[4\ln 3\,;+\infty[$ ; $N''$ s'annule en changeant de signe en $4\ln 3$ : le point d'inflexion est $I(4\ln 3\,;5)$.
+:::
+
+## Question 4 : Vitesse de propagation maximale
+
+::: methode
+$N''$ est la dérivée de $N'$ : le signe de $N''$ donne les variations de la vitesse $N'$.
+:::
+
+::: etape Variations de $N'$
+$N'' \ge 0$ sur $[0\,;t_0]$ et $N'' \le 0$ sur $[t_0\,;+\infty[$ : $N'$ est croissante puis décroissante, donc maximale en $t_0 = 4\ln 3$.
+:::
+
+::: etape Valeur maximale
+$$N'(t_0) = \dfrac{45 \times \frac{1}{9}}{\left(1 + 9 \times \frac{1}{9}\right)^2} = \dfrac{5}{4} = 1{,}25$$
+:::
+
+::: resultat
+La propagation est la plus rapide au bout de $4\ln 3 \approx 4{,}4$ jours : $1{,}25$ millier, soit $1\,250$ personnes par jour. C'est le moment où la moitié du maximum ($5\,000$ personnes) est atteinte.
+:::
+
+## Question 5 : Position de la courbe par rapport à la tangente en $I$
+
+::: methode
+Une courbe est au-dessus de ses tangentes là où la fonction est convexe, en dessous là où elle est concave.
+:::
+
+::: etape Équation de $T$
+$$
+\begin{aligned}
+y &= N'(t_0)(t - t_0) + N(t_0) \\
+&= 1{,}25\,(t - 4\ln 3) + 5
+\end{aligned}
+$$
+:::
+
+::: etape Position
+- Sur $[0\,;t_0]$, $N$ est convexe : $\mathcal{C}_N$ est au-dessus de $T$.
+- Sur $[t_0\,;+\infty[$, $N$ est concave : $\mathcal{C}_N$ est en dessous de $T$.
+
+[IMAGE_2]
+:::
+
+::: resultat
+$\mathcal{C}_N$ traverse sa tangente $T$ au point $I(4\ln 3\,;5)$ : au-dessus avant $t_0$, en dessous après.
+:::
+
+::: retenir
+Pour une courbe en « S » (modèle logistique), le point d'inflexion marque l'instant où la croissance est la plus rapide : avant, elle accélère (convexe) ; après, elle ralentit (concave).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $N(0) = 1$ ($1\,000$ personnes au départ) ; $\lim\limits_{t \to +\infty} N(t) = 10$ (on se rapproche de $10\,000$ personnes).
+2. $N'(t) = \dfrac{45e^{-0{,}5t}}{\left(1 + 9e^{-0{,}5t}\right)^2} \gt 0$ : $N$ est strictement croissante.
+3. a) $t \in [0\,;4\ln 3]$. b) $N$ est convexe sur $[0\,;4\ln 3]$, concave sur $[4\ln 3\,;+\infty[$ ; $I(4\ln 3\,;5)$.
+4. Vitesse maximale en $t_0 = 4\ln 3 \approx 4{,}4$ jours : $N'(t_0) = 1{,}25$, soit $1\,250$ personnes par jour.
+5. $T : y = 1{,}25\,(t - 4\ln 3) + 5$ ; $\mathcal{C}_N$ est au-dessus de $T$ sur $[0\,;4\ln 3]$, en dessous ensuite.
 
 ===

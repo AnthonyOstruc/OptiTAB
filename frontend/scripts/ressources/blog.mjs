@@ -250,7 +250,7 @@ export function pageBlog(articles) {
   return `<header class="rg-chap bl-head bl-head--blog">
   <div class="rg-wrap">
     ${filAriane([['Accueil', '/'], ['Blog', RACINE_BLOG]])}
-    <p class="rg-kicker">Le blog OptiTAB</p>
+    <p class="rg-kicker">Le blog <span class="marque">OptiTAB</span></p>
     <h1 class="rg-h1">Conseils et méthodes pour progresser en maths</h1>
     <p class="rg-lead">Travailler un chapitre, préparer le brevet ou le bac, choisir un cours particulier, accompagner son enfant : des conseils concrets, écrits par des professeurs de maths.</p>
   </div>

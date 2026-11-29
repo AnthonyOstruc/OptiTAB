@@ -1,0 +1,264 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 4942,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-02T10:56:46.077Z",
+  "date_modification": "2026-11-02T10:56:46.077Z",
+  "titre": "Problème - Démontrer les propriétés de l'exponentielle",
+  "contenu": "<!-- optitab:1 -->\nOn admet qu’il existe une unique fonction $\\exp$, dérivable sur $\\mathbb{R}$, telle que $\\exp' = \\exp$ et $\\exp(0) = 1$. On rappelle que, si $u$ est dérivable sur $\\mathbb{R}$, la fonction $x \\mapsto u(ax + b)$ a pour dérivée $x \\mapsto a\\,u'(ax + b)$. Le but est de démontrer les propriétés du cours à partir de cette seule définition.\n\n**Partie A — L’exponentielle ne s’annule pas**\n\nOn pose $g(x) = \\exp(x) \\times \\exp(-x)$ pour tout réel $x$.\n\n**A1.** Montrer que $g'(x) = 0$ pour tout réel $x$.\n\n**A2.** En déduire que $\\exp(x) \\times \\exp(-x) = 1$, puis que $\\exp(x) \\neq 0$ pour tout réel $x$.\n\n**Partie B — La relation fonctionnelle**\n\nSoit $b$ un réel fixé. On pose $k(x) = \\exp(x + b) \\times \\exp(-x)$.\n\n**B1.** Montrer que $k$ est constante et que $k(x) = \\exp(b)$.\n\n**B2.** En déduire que, pour tous réels $a$ et $b$, $\\exp(a + b) = \\exp(a) \\times \\exp(b)$.\n\n**Partie C — Signe et variations**\n\n**C1.** Montrer que, pour tout réel $x$, $\\exp(x) = \\left(\\exp\\left(\\dfrac{x}{2}\\right)\\right)^2$. En déduire que $\\exp(x) > 0$.\n\n**C2.** En déduire le sens de variation de la fonction exponentielle.\n\n**C3.** Montrer que $\\exp(2a) = \\left(\\exp(a)\\right)^2$ et $\\exp(3a) = \\left(\\exp(a)\\right)^3$ pour tout réel $a$.",
+  "difficulty": "hard",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nOn admet qu’il existe une unique fonction $\\exp$, dérivable sur $\\mathbb{R}$, telle que $\\exp' = \\exp$ et $\\exp(0) = 1$. On rappelle que, si $u$ est dérivable sur $\\mathbb{R}$, la fonction $x \\mapsto u(ax + b)$ a pour dérivée $x \\mapsto a\\,u'(ax + b)$. Le but est de démontrer les propriétés du cours à partir de cette seule définition.\n\n**Partie A — L’exponentielle ne s’annule pas**\n\nOn pose $g(x) = \\exp(x) \\times \\exp(-x)$ pour tout réel $x$.\n\n**A1.** Montrer que $g'(x) = 0$ pour tout réel $x$.\n\n**A2.** En déduire que $\\exp(x) \\times \\exp(-x) = 1$, puis que $\\exp(x) \\neq 0$ pour tout réel $x$.\n\n**Partie B — La relation fonctionnelle**\n\nSoit $b$ un réel fixé. On pose $k(x) = \\exp(x + b) \\times \\exp(-x)$.\n\n**B1.** Montrer que $k$ est constante et que $k(x) = \\exp(b)$.\n\n**B2.** En déduire que, pour tous réels $a$ et $b$, $\\exp(a + b) = \\exp(a) \\times \\exp(b)$.\n\n**Partie C — Signe et variations**\n\n**C1.** Montrer que, pour tout réel $x$, $\\exp(x) = \\left(\\exp\\left(\\dfrac{x}{2}\\right)\\right)^2$. En déduire que $\\exp(x) > 0$.\n\n**C2.** En déduire le sens de variation de la fonction exponentielle.\n\n**C3.** Montrer que $\\exp(2a) = \\left(\\exp(a)\\right)^2$ et $\\exp(3a) = \\left(\\exp(a)\\right)^3$ pour tout réel $a$.",
+  "reponse_correcte": "<!-- optitab:1 -->\n- A1. $g'(x) = \\exp(x)\\exp(-x) - \\exp(x)\\exp(-x) = 0$.\n- A2. $g$ est constante égale à $g(0) = 1$, donc $\\exp(x) \\neq 0$.\n- B1. $k'(x) = 0$ et $k(0) = \\exp(b)$.\n- B2. $\\exp(a + b) = \\exp(a)\\exp(b)$.\n- C1. $\\exp(x) = \\left(\\exp\\left(\\frac{x}{2}\\right)\\right)^2 \\geqslant 0$ et $\\exp(x) \\neq 0$, donc $\\exp(x) > 0$.\n- C2. $\\exp' = \\exp > 0$ : strictement croissante.\n- C3. $\\exp(2a) = \\exp(a)^2$, $\\exp(3a) = \\exp(a)^3$.",
+  "etapes": "<!-- optitab:1 -->\n## Partie A : l’exponentielle ne s’annule pas\n\n## Question A1 : Dérivée de $g$\n\n::: methode\nRègle du produit, et dérivée de $x \\mapsto \\exp(-x)$ avec $a = -1$, $b = 0$.\n:::\n\n::: etape Dérivée de $x \\mapsto \\exp(-x)$\n$$\n\\begin{aligned}\n\\left(\\exp(-x)\\right)' &= -1 \\times \\exp'(-x) \\\\\n&= -\\exp(-x)\n\\end{aligned}\n$$\n:::\n\n::: etape Règle du produit\n$$\n\\begin{aligned}\ng'(x) &= \\exp'(x)\\exp(-x) \\\\\n&\\quad + \\exp(x) \\times \\left(-\\exp(-x)\\right) \\\\\n&= \\exp(x)\\exp(-x) \\\\\n&\\quad - \\exp(x)\\exp(-x) \\\\\n&= 0\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$g'(x) = 0$ pour tout réel $x$.\n:::\n\n## Question A2 : Conséquences\n\n::: methode\nUne fonction dont la dérivée est nulle sur $\\mathbb{R}$ est constante.\n:::\n\n::: etape $g$ est constante\nPour tout réel $x$ :\n$$\n\\begin{aligned}\ng(x) &= g(0) \\\\\n&= \\exp(0) \\times \\exp(0) \\\\\n&= 1\n\\end{aligned}\n$$\n:::\n\n::: etape Non-annulation\nSi l’on avait $\\exp(x_0) = 0$ pour un réel $x_0$, on aurait $g(x_0) = 0 \\times \\exp(-x_0) = 0 \\neq 1$ : c’est impossible.\n:::\n\n::: resultat\nPour tout réel $x$ : $\\exp(x)\\exp(-x) = 1$ et $\\exp(x) \\neq 0$ ; ainsi $\\exp(-x) = \\dfrac{1}{\\exp(x)}$.\n:::\n\n::: attention Erreur fréquente\nConclure de $g'(x) = 0$ que $g$ est nulle : une dérivée nulle signifie que $g$ est **constante**, ici égale à $g(0) = 1$.\n:::\n\n## Partie B : la relation fonctionnelle\n\n## Question B1 : $k$ est constante\n\n::: methode\nMême démarche qu’en partie A : dériver $k$ avec la règle du produit, puis calculer $k(0)$.\n:::\n\n::: etape Dérivée de $x \\mapsto \\exp(x + b)$\nAvec $a = 1$ :\n$$\n\\begin{aligned}\n\\left(\\exp(x + b)\\right)' &= \\exp'(x + b) \\\\\n&= \\exp(x + b)\n\\end{aligned}\n$$\n:::\n\n::: etape Règle du produit\n$$\n\\begin{aligned}\nk'(x) &= \\exp(x + b)\\exp(-x) \\\\\n&\\quad + \\exp(x + b) \\times \\left(-\\exp(-x)\\right) \\\\\n&= 0\n\\end{aligned}\n$$\nLes deux termes sont opposés. Donc $k$ est constante, et pour tout réel $x$ :\n$$\n\\begin{aligned}\nk(x) &= k(0) \\\\\n&= \\exp(b) \\times \\exp(0) \\\\\n&= \\exp(b)\n\\end{aligned}\n$$\n:::\n\n::: resultat\nPour tout réel $x$ : $\\exp(x + b)\\exp(-x) = \\exp(b)$.\n:::\n\n## Question B2 : Conclusion\n\n::: methode\nMultiplier l’égalité de B1 par $\\exp(x)$ et utiliser $\\exp(-x) \\times \\exp(x) = 1$ (partie A).\n:::\n\n::: etape Multiplier par $\\exp(x)$\nD’après la partie A, $\\exp(-x) \\times \\exp(x) = 1$, donc :\n$$\\exp(x + b) = \\exp(b) \\times \\exp(x)$$\n:::\n\n::: resultat\nAvec $x = a$ : $\\exp(a + b) = \\exp(a) \\times \\exp(b)$ pour tous réels $a$ et $b$.\n:::\n\n## Partie C : signe et variations\n\n## Question C1 : Signe\n\n::: methode\nÉcrire $x = \\frac{x}{2} + \\frac{x}{2}$ et appliquer la relation fonctionnelle ; un carré est positif ou nul.\n:::\n\n::: etape Relation fonctionnelle avec $a = b = \\dfrac{x}{2}$\n$$\\exp(x) = \\exp\\left(\\frac{x}{2} + \\frac{x}{2}\\right) = \\left(\\exp\\left(\\frac{x}{2}\\right)\\right)^2$$\n:::\n\n::: etape Conclusion\nUn carré est positif ou nul, donc $\\exp(x) \\geqslant 0$. Or $\\exp(x) \\neq 0$ (partie A).\n:::\n\n::: resultat\nPour tout réel $x$, $\\exp(x) > 0$.\n:::\n\n## Question C2 : Variations\n\n::: methode\nLe signe de la dérivée donne le sens de variation, et $\\exp' = \\exp$.\n:::\n\n::: etape Signe de la dérivée\n$\\exp'(x) = \\exp(x) > 0$ pour tout réel $x$.\n:::\n\n::: resultat\nLa fonction exponentielle est strictement croissante sur $\\mathbb{R}$.\n:::\n\n## Question C3 : Puissances\n\n::: methode\nÉcrire $2a = a + a$ et $3a = 2a + a$, puis appliquer la relation fonctionnelle.\n:::\n\n::: etape Avec la relation fonctionnelle\n$$\n\\begin{aligned}\n\\exp(2a) &= \\exp(a + a) = \\left(\\exp(a)\\right)^2 \\\\\n\\exp(3a) &= \\exp(2a + a) \\\\\n&= \\exp(2a) \\times \\exp(a) \\\\\n&= \\left(\\exp(a)\\right)^3\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$\\exp(2a) = \\left(\\exp(a)\\right)^2$ et $\\exp(3a) = \\left(\\exp(a)\\right)^3$ ; en continuant, $\\exp(na) = \\left(\\exp(a)\\right)^n$.\n:::\n\n::: retenir\nToutes les propriétés de l’exponentielle découlent de $\\exp' = \\exp$ et $\\exp(0) = 1$, grâce à une même idée : une fonction de dérivée nulle est constante.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1294,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-12-07T19:46:07.325Z",
+  "date_modification": "2025-12-07T19:46:07.325Z",
+  "titre": "Problème - Étude d'un produit avec l'exponentielle",
+  "contenu": "<!-- optitab:1 -->\nOn considère la fonction $g$ définie sur $\\mathbb{R}$ par $g(x) = xe^x$, et sa courbe $\\mathcal{C}_g$ ci-dessous.\n\n[IMAGE_1]\n\n1. Calculer $g'(x)$.\n2. Étudier le signe de $g'(x)$ et dresser le tableau de variations de $g$.\n3. Déterminer le minimum de $g$ sur $\\mathbb{R}$ (valeur exacte et arrondi au millième).\n4. Résoudre l’équation $g(x) = 0$, puis donner le signe de $g(x)$.\n5. Déterminer une équation de la tangente $T$ à $\\mathcal{C}_g$ au point d’abscisse $0$.\n6. Montrer que $g(x) - x = x\\left(e^x - 1\\right)$, puis étudier la position de $\\mathcal{C}_g$ par rapport à $T$.",
+  "difficulty": "medium",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nOn considère la fonction $g$ définie sur $\\mathbb{R}$ par $g(x) = xe^x$, et sa courbe $\\mathcal{C}_g$ ci-dessous.\n\n[IMAGE_1]\n\n1. Calculer $g'(x)$.\n2. Étudier le signe de $g'(x)$ et dresser le tableau de variations de $g$.\n3. Déterminer le minimum de $g$ sur $\\mathbb{R}$ (valeur exacte et arrondi au millième).\n4. Résoudre l’équation $g(x) = 0$, puis donner le signe de $g(x)$.\n5. Déterminer une équation de la tangente $T$ à $\\mathcal{C}_g$ au point d’abscisse $0$.\n6. Montrer que $g(x) - x = x\\left(e^x - 1\\right)$, puis étudier la position de $\\mathcal{C}_g$ par rapport à $T$.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $g'(x) = (x + 1)e^x$\n2. $g$ décroissante sur $]{-\\infty}\\,;\\,-1]$, croissante sur $[-1\\,;+\\infty[$.\n3. Minimum $g(-1) = -\\dfrac{1}{e} \\approx -0{,}368$.\n4. $g(x) = 0 \\iff x = 0$ ; $g$ a le signe de $x$.\n5. $T : y = x$\n6. $g(x) - x = x\\left(e^x - 1\\right) \\geqslant 0$ : $\\mathcal{C}_g$ est au-dessus de $T$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Dérivée\n\n::: methode\n$g = uv$ avec $u(x) = x$ et $v(x) = e^x$ : $(uv)' = u'v + uv'$.\n:::\n\n::: etape Calcul\n$u'(x) = 1$ et $v'(x) = e^x$.\n$$\n\\begin{aligned}\ng'(x) &= 1 \\times e^x + x \\times e^x \\\\\n&= (x + 1)e^x\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$g'(x) = (x + 1)e^x$$\n:::\n\n## Question 2 : Signe de $g'(x)$ et variations\n\n::: methode\n$e^x > 0$ : $g'(x)$ a le signe de $x + 1$.\n:::\n\n::: etape Signe de $x + 1$\n$x + 1 = 0 \\iff x = -1$ ; $x + 1 > 0 \\iff x > -1$.\n:::\n\n::: point Tableau de variations\n::: tableau\nx : -\\infty, -1, +\\infty\nx + 1 : , -, z, +,\ne^x : , +, , +,\ng'(x) : , -, z, +,\ng(x) : +/, -/-\\frac{1}{e}, +/\n:::\n:::\n\n::: resultat\n$g$ est décroissante sur $]{-\\infty}\\,;\\,-1]$ et croissante sur $[-1\\,;+\\infty[$.\n:::\n\n## Question 3 : Minimum\n\n::: methode\nLe minimum se lit dans le tableau de variations : c’est la valeur de $g$ là où $g'$ s’annule en passant de $-$ à $+$.\n:::\n\n::: etape Calcul de $g(-1)$\n$$g(-1) = (-1) \\times e^{-1} = -\\frac{1}{e}$$\n:::\n\n::: resultat\nLe minimum de $g$ sur $\\mathbb{R}$ est $g(-1) = -\\dfrac{1}{e} \\approx -0{,}368$. Pour tout réel $x$, $xe^x \\geqslant -\\dfrac{1}{e}$.\n:::\n\n::: attention Erreur fréquente\nDonner $-1$ comme minimum : $-1$ est l’abscisse où il est atteint ; le minimum est la valeur $g(-1) = -\\frac{1}{e}$.\n:::\n\n## Question 4 : Zéro et signe de $g$\n\n::: methode\n$e^x > 0$ : $g(x) = xe^x$ a le signe de $x$ et s’annule seulement quand $x = 0$.\n:::\n\n::: etape Équation\n$$xe^x = 0 \\iff x = 0 \\quad (\\text{car } e^x \\neq 0)$$\n:::\n\n::: resultat\n$S = \\{0\\}$ ; $g(x) < 0$ pour $x < 0$ et $g(x) > 0$ pour $x > 0$.\n:::\n\n## Question 5 : Tangente en $0$\n\n::: methode\n$T : y = g'(0)(x - 0) + g(0)$.\n:::\n\n::: etape Valeurs en $0$\n$g(0) = 0 \\times e^0 = 0$ et $g'(0) = (0 + 1)e^0 = 1$.\n:::\n\n::: resultat\n$$T : y = x$$\n:::\n\n## Question 6 : Position de $\\mathcal{C}_g$ par rapport à $T$\n\n::: methode\nOn étudie le signe de la différence $g(x) - x$ : positive, la courbe est au-dessus de la tangente.\n:::\n\n::: etape Factoriser\n$$g(x) - x = xe^x - x = x\\left(e^x - 1\\right)$$\n:::\n\n::: etape Signe de chaque facteur\nD’après le cours, $e^x - 1 > 0 \\iff e^x > e^0 \\iff x > 0$.\n\n::: tableau\nx : -\\infty, 0, +\\infty\nx : , -, z, +,\ne^x - 1 : , -, z, +,\ng(x) - x : , +, z, +,\n:::\n:::\n\n::: etape Illustration\n[IMAGE_2]\n:::\n\n::: resultat\nPour tout réel $x$, $g(x) - x \\geqslant 0$ : la courbe $\\mathcal{C}_g$ est au-dessus de sa tangente $T : y = x$, et ne la touche qu’à l’origine.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1296,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-12-07T19:46:07.342Z",
+  "date_modification": "2025-12-07T19:46:07.342Z",
+  "titre": "Problème - Optimisation : concentration d'un médicament",
+  "contenu": "<!-- optitab:1 -->\nAprès l’injection d’un médicament, sa concentration dans le sang (en mg/L) est modélisée par $C(t) = 4t\\,e^{-0{,}5t}$, où $t \\in [0\\,;\\,10]$ est le temps en heures.\n\n[IMAGE_1]\n\n1. Calculer $C(0)$. Montrer que $C'(t) = (4 - 2t)\\,e^{-0{,}5t}$.\n2. Dresser le tableau de variations de $C$ sur $[0\\,;\\,10]$.\n3. À quel instant la concentration est-elle maximale ? Donner cette concentration maximale (valeur exacte et arrondi au centième).\n4. Déterminer une équation de la tangente à la courbe en $t = 0$. Interpréter son coefficient directeur.\n5. Le médicament est efficace lorsque $C(t) \\geqslant 2$. À l’aide de la calculatrice, encadrer au dixième les instants où la concentration vaut $2$ mg/L. Pendant combien de temps environ le médicament est-il efficace ?",
+  "difficulty": "medium",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nAprès l’injection d’un médicament, sa concentration dans le sang (en mg/L) est modélisée par $C(t) = 4t\\,e^{-0{,}5t}$, où $t \\in [0\\,;\\,10]$ est le temps en heures.\n\n[IMAGE_1]\n\n1. Calculer $C(0)$. Montrer que $C'(t) = (4 - 2t)\\,e^{-0{,}5t}$.\n2. Dresser le tableau de variations de $C$ sur $[0\\,;\\,10]$.\n3. À quel instant la concentration est-elle maximale ? Donner cette concentration maximale (valeur exacte et arrondi au centième).\n4. Déterminer une équation de la tangente à la courbe en $t = 0$. Interpréter son coefficient directeur.\n5. Le médicament est efficace lorsque $C(t) \\geqslant 2$. À l’aide de la calculatrice, encadrer au dixième les instants où la concentration vaut $2$ mg/L. Pendant combien de temps environ le médicament est-il efficace ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $C(0) = 0$ ; $C'(t) = (4 - 2t)\\,e^{-0{,}5t}$.\n2. $C$ croissante sur $[0\\,;\\,2]$, décroissante sur $[2\\,;\\,10]$.\n3. Maximum en $t = 2$ h : $\\dfrac{8}{e} \\approx 2{,}94$ mg/L.\n4. $y = 4t$ : vitesse initiale de $4$ mg/L par heure.\n5. $t_1 \\in \\,]0{,}7\\,;\\,0{,}8[$, $t_2 \\in \\,]4{,}3\\,;\\,4{,}4[$ : efficace pendant environ $3{,}6$ h.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : $C(0)$ et dérivée\n\n::: methode\n$C = uv$ avec $u(t) = 4t$ et $v(t) = e^{-0{,}5t}$ ; $\\left(e^{-0{,}5t}\\right)' = -0{,}5\\,e^{-0{,}5t}$.\n:::\n\n::: etape Calcul\n$C(0) = 0$. Avec $u'(t) = 4$ et $v'(t) = -0{,}5\\,e^{-0{,}5t}$ :\n$$\n\\begin{aligned}\nC'(t) &= 4e^{-0{,}5t} + 4t \\times \\left(-0{,}5\\,e^{-0{,}5t}\\right) \\\\\n&= 4e^{-0{,}5t} - 2t\\,e^{-0{,}5t} \\\\\n&= (4 - 2t)\\,e^{-0{,}5t}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$C(0) = 0$ et $C'(t) = (4 - 2t)\\,e^{-0{,}5t}$.\n:::\n\n## Question 2 : Tableau de variations\n\n::: methode\n$e^{-0{,}5t} > 0$ : $C'(t)$ a le signe de $4 - 2t$, positif pour $t < 2$.\n:::\n\n::: etape Valeurs aux bornes et en $2$\n$$\n\\begin{aligned}\nC(2) &= 8e^{-1} \\approx 2{,}94 \\\\\nC(10) &= 40e^{-5} \\approx 0{,}27\n\\end{aligned}\n$$\n:::\n\n::: point Tableau de variations\n::: tableau\nt : 0, 2, 10\nC'(t) : , +, z, -,\nC(t) : -/0, +/8e^{-1}, -/40e^{-5}\n:::\n:::\n\n::: resultat\n$C$ est croissante sur $[0\\,;\\,2]$ et décroissante sur $[2\\,;\\,10]$.\n:::\n\n## Question 3 : Concentration maximale\n\n::: methode\nLe tableau de variations montre que $C$ croît puis décroît : le maximum est atteint là où $C'$ s’annule.\n:::\n\n::: etape Lecture du tableau\nLe maximum est atteint en $t = 2$ : $C(2) = 4 \\times 2 \\times e^{-0{,}5 \\times 2} = 8e^{-1} = \\dfrac{8}{e}$.\n:::\n\n::: resultat\nLa concentration est maximale $2$ heures après l’injection : $\\dfrac{8}{e} \\approx 2{,}94$ mg/L.\n:::\n\n## Question 4 : Tangente en $0$\n\n::: methode\nTangente en $0$ : $y = C'(0)\\,t + C(0)$ ; son coefficient directeur est la vitesse de variation de la concentration à l’instant $0$.\n:::\n\n::: etape Calcul\n$C(0) = 0$ et $C'(0) = (4 - 0)e^0 = 4$, d’où $y = 4t$.\n:::\n\n::: resultat\nTangente : $y = 4t$. Juste après l’injection, la concentration augmente à la vitesse de $4$ mg/L par heure.\n:::\n\n## Question 5 : Durée d’efficacité\n\n::: methode\nOn calcule $C(t)$ pour des valeurs de $t$ au dixième, de part et d’autre du maximum.\n:::\n\n::: etape Valeurs au dixième\n| $t$ | $0{,}7$ | $0{,}8$ | $4{,}3$ | $4{,}4$ |\n|---|---|---|---|---|\n| $C(t)$ | $1{,}97$ | $2{,}15$ | $2{,}004$ | $1{,}95$ |\n\n$C$ est croissante sur $[0\\,;\\,2]$ : elle franchit la valeur $2$ une seule fois, entre $0{,}7$ et $0{,}8$. Elle est décroissante sur $[2\\,;\\,10]$ : elle repasse sous $2$ une seule fois, entre $4{,}3$ et $4{,}4$.\n\n[IMAGE_2]\n:::\n\n::: resultat\n$C(t) = 2$ pour $t_1 \\in \\,]0{,}7\\,;\\,0{,}8[$ et $t_2 \\in \\,]4{,}3\\,;\\,4{,}4[$. Le médicament est efficace pendant environ $3{,}6$ heures ($t_2 - t_1 \\approx 4{,}31 - 0{,}71$).\n:::\n\n::: attention Erreur fréquente\nNe chercher qu’un seul instant : $C$ croît puis décroît, la valeur $2$ est atteinte une fois à la montée et une fois à la descente.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1297,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-12-07T19:46:07.350Z",
+  "date_modification": "2025-12-07T19:46:07.350Z",
+  "titre": "Problème - Équations et inéquations avancées",
+  "contenu": "<!-- optitab:1 -->\nRésoudre dans $\\mathbb{R}$ les équations et inéquations suivantes.\n\n1. $e^{x^2} = e^{3x-2}$\n2. $e^{x^2-4x+3} \\geqslant 1$\n3. $e^{2x} - (1 + e)e^x + e = 0$ (on pourra poser $X = e^x$)\n4. $e^{2x} + e^x - 2 > 0$\n5. $e^{x+1} > 2e^{x-1}$\n6. $\\left(x^2 - 1\\right)e^{-x} \\leqslant 0$",
+  "difficulty": "hard",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nRésoudre dans $\\mathbb{R}$ les équations et inéquations suivantes.\n\n1. $e^{x^2} = e^{3x-2}$\n2. $e^{x^2-4x+3} \\geqslant 1$\n3. $e^{2x} - (1 + e)e^x + e = 0$ (on pourra poser $X = e^x$)\n4. $e^{2x} + e^x - 2 > 0$\n5. $e^{x+1} > 2e^{x-1}$\n6. $\\left(x^2 - 1\\right)e^{-x} \\leqslant 0$",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $S = \\{1\\,;\\,2\\}$\n2. $S = \\,]{-\\infty}\\,;\\,1] \\cup [3\\,;+\\infty[$\n3. $S = \\{0\\,;\\,1\\}$\n4. $S = \\,]0\\,;+\\infty[$\n5. $S = \\mathbb{R}$\n6. $S = [-1\\,;\\,1]$",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : $e^{x^2} = e^{3x-2}$\n\n::: methode\nOn compare les exposants, puis on résout une équation du second degré.\n:::\n\n::: etape Comparer les exposants\n$$\n\\begin{aligned}\ne^{x^2} = e^{3x-2} &\\iff x^2 = 3x - 2 \\\\\n&\\iff x^2 - 3x + 2 = 0\n\\end{aligned}\n$$\n:::\n\n::: etape Second degré\n$\\Delta = (-3)^2 - 4 \\times 1 \\times 2 = 1 > 0$, donc deux racines :\n$$x_1 = \\frac{3 - 1}{2} = 1 \\qquad x_2 = \\frac{3 + 1}{2} = 2$$\n:::\n\n::: resultat\n$$S = \\{1\\,;\\,2\\}$$\n:::\n\n## Question 2 : $e^{x^2-4x+3} \\geqslant 1$\n\n::: methode\n$1 = e^0$ : l’inéquation équivaut à $x^2 - 4x + 3 \\geqslant 0$.\n:::\n\n::: etape Racines du trinôme\n$\\Delta = 16 - 12 = 4$, racines $\\dfrac{4 - 2}{2} = 1$ et $\\dfrac{4 + 2}{2} = 3$ : $x^2 - 4x + 3 = (x - 1)(x - 3)$.\n:::\n\n::: etape Signe du trinôme\nLe coefficient de $x^2$ est positif : le trinôme est positif à l’extérieur des racines.\n\n[IMAGE_1]\n:::\n\n::: tableau\nx : -\\infty, 1, 3, +\\infty\nx^2 - 4x + 3 : , +, z, -, z, +,\n:::\n\n::: resultat\n$$S = \\,]{-\\infty}\\,;\\,1] \\cup [3\\,;+\\infty[$$\n:::\n\n## Question 3 : $e^{2x} - (1 + e)e^x + e = 0$\n\n::: methode\nComme $e^{2x} = \\left(e^x\\right)^2$, on pose $X = e^x$ (avec $X > 0$) : on obtient une équation du second degré en $X$.\n:::\n\n::: etape Équation en $X$\n$$X^2 - (1 + e)X + e = 0$$\n:::\n\n::: etape Racines\n$$\n\\begin{aligned}\n\\Delta &= (1 + e)^2 - 4e \\\\\n&= 1 + 2e + e^2 - 4e \\\\\n&= (e - 1)^2\n\\end{aligned}\n$$\nComme $e - 1 > 0$, $\\sqrt{\\Delta} = e - 1$, d’où :\n$$\n\\begin{aligned}\nX_1 &= \\frac{(1 + e) - (e - 1)}{2} = 1 \\\\\nX_2 &= \\frac{(1 + e) + (e - 1)}{2} = e\n\\end{aligned}\n$$\nContrôle : $(X - 1)(X - e) = X^2 - (1 + e)X + e$.\n:::\n\n::: etape Retour à $x$\nLes deux valeurs sont strictement positives, donc acceptables :\n- $e^x = 1 = e^0 \\iff x = 0$ ;\n- $e^x = e = e^1 \\iff x = 1$.\n:::\n\n::: resultat\n$$S = \\{0\\,;\\,1\\}$$\n:::\n\n## Question 4 : $e^{2x} + e^x - 2 > 0$\n\n::: methode\nOn pose $X = e^x > 0$ et on factorise $X^2 + X - 2$.\n:::\n\n::: etape Factorisation\n$X = 1$ est racine évidente ($1 + 1 - 2 = 0$) ; le produit des racines vaut $-2$, donc l’autre racine est $-2$ :\n$$X^2 + X - 2 = (X - 1)(X + 2)$$\n:::\n\n::: etape Utiliser $X > 0$\nComme $X = e^x > 0$, on a $X + 2 > 0$ : le produit a le signe de $X - 1$.\n$$\n\\begin{aligned}\n(X - 1)(X + 2) > 0 &\\iff X > 1 \\\\\n&\\iff e^x > e^0 \\\\\n&\\iff x > 0\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$S = \\,]0\\,;+\\infty[$$\n:::\n\n::: attention\nLa racine $X = -2$ ne donne aucune solution : $e^x$ ne peut pas être négatif. Il faut toujours tenir compte de la condition $X > 0$.\n:::\n\n## Question 5 : $e^{x+1} > 2e^{x-1}$\n\n::: methode\nOn divise les deux membres par $e^{x-1}$, qui est strictement positif : le sens ne change pas.\n:::\n\n::: etape Diviser\n$$\\frac{e^{x+1}}{e^{x-1}} = e^{(x+1) - (x-1)} = e^2$$\nL’inéquation équivaut donc à $e^2 > 2$.\n:::\n\n::: etape Conclure\n$e^2 \\approx 7{,}39 > 2$ : cette inégalité est vraie, quel que soit $x$.\n:::\n\n::: resultat\n$$S = \\mathbb{R}$$\n:::\n\n## Question 6 : $\\left(x^2 - 1\\right)e^{-x} \\leqslant 0$\n\n::: methode\n$e^{-x} > 0$ : le produit a le signe de $x^2 - 1$.\n:::\n\n::: etape Signe de $x^2 - 1$\n$x^2 - 1 = (x - 1)(x + 1)$ a pour racines $-1$ et $1$ ; le coefficient de $x^2$ est positif, donc le trinôme est négatif entre les racines.\n:::\n\n::: tableau\nx : -\\infty, -1, 1, +\\infty\nx^2 - 1 : , +, z, -, z, +,\ne^{-x} : , +, , +, , +,\n(x^2-1)e^{-x} : , +, z, -, z, +,\n:::\n\n::: resultat\n$$S = [-1\\,;\\,1]$$\n:::",
+  "access_scope": "both"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1298,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-12-07T19:46:07.364Z",
+  "date_modification": "2025-12-07T19:46:07.364Z",
+  "titre": "Entraînement - Comparer l'exponentielle et sa tangente en 0",
+  "contenu": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = e^x - x$. Voici sa courbe $\\mathcal{C}_f$.\n\n[IMAGE_1]\n\n1. Quel minimum de $f$ peut-on conjecturer à l’aide du graphique ?\n2. Calculer $f'(x)$.\n3. Résoudre l’inéquation $e^x > 1$. En déduire le signe de $f'(x)$.\n4. Dresser le tableau de variations de $f$ et démontrer la conjecture de la question 1.\n5. En déduire que, pour tout réel $x$, $e^x \\geqslant x + 1$. Interpréter graphiquement ce résultat.\n6. Appliquer l’inégalité avec $x = 0{,}1$, puis avec $x = -0{,}1$. En déduire que $1{,}1 \\leqslant e^{0{,}1} \\leqslant \\dfrac{10}{9}$.",
+  "difficulty": "medium",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nOn considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = e^x - x$. Voici sa courbe $\\mathcal{C}_f$.\n\n[IMAGE_1]\n\n1. Quel minimum de $f$ peut-on conjecturer à l’aide du graphique ?\n2. Calculer $f'(x)$.\n3. Résoudre l’inéquation $e^x > 1$. En déduire le signe de $f'(x)$.\n4. Dresser le tableau de variations de $f$ et démontrer la conjecture de la question 1.\n5. En déduire que, pour tout réel $x$, $e^x \\geqslant x + 1$. Interpréter graphiquement ce résultat.\n6. Appliquer l’inégalité avec $x = 0{,}1$, puis avec $x = -0{,}1$. En déduire que $1{,}1 \\leqslant e^{0{,}1} \\leqslant \\dfrac{10}{9}$.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Minimum conjecturé : $1$, atteint en $0$.\n2. $f'(x) = e^x - 1$\n3. $e^x > 1 \\iff x > 0$ : $f'$ est négative sur $]{-\\infty}\\,;\\,0[$ et positive sur $]0\\,;+\\infty[$.\n4. $f$ décroît puis croît ; minimum $f(0) = 1$.\n5. $e^x - x \\geqslant 1$, soit $e^x \\geqslant x + 1$ : la courbe est au-dessus de sa tangente en $0$.\n6. $e^{0{,}1} \\geqslant 1{,}1$ et $\\dfrac{1}{e^{0{,}1}} \\geqslant 0{,}9$, d’où $1{,}1 \\leqslant e^{0{,}1} \\leqslant \\dfrac{10}{9}$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Conjecture\n\n::: methode\nRepérer sur la courbe le point le plus bas et lire ses coordonnées.\n:::\n\n::: etape Lecture graphique\nLe point le plus bas de $\\mathcal{C}_f$ semble être le point de coordonnées $(0\\,;\\,1)$.\n:::\n\n::: resultat\nConjecture : $f$ admet un minimum égal à $1$, atteint en $x = 0$.\n:::\n\n## Question 2 : Dérivée\n\n::: methode\n$\\left(e^x\\right)' = e^x$ et $(x)' = 1$.\n:::\n\n::: etape Dériver terme à terme\nLa dérivée de $e^x$ est $e^x$, celle de $-x$ est $-1$.\n:::\n\n::: resultat\n$$f'(x) = e^x - 1$$\n:::\n\n## Question 3 : Signe de $f'(x)$\n\n::: methode\nOn écrit $1 = e^0$ et on compare les exposants.\n:::\n\n::: etape Résoudre $e^x > 1$\n$$e^x > 1 \\iff e^x > e^0 \\iff x > 0$$\nDe même, $e^x < 1 \\iff x < 0$ et $e^x = 1 \\iff x = 0$.\n:::\n\n::: resultat\n$f'(x) < 0$ pour $x < 0$, $f'(0) = 0$ et $f'(x) > 0$ pour $x > 0$.\n:::\n\n## Question 4 : Variations et minimum\n\n::: methode\nLe signe de $f'(x)$ (question 3) donne les variations ; on calcule la valeur de $f$ là où $f'$ s’annule.\n:::\n\n::: etape Valeur en $0$\n$$f(0) = e^0 - 0 = 1$$\n:::\n\n::: point Tableau de variations\n::: tableau\nx : -\\infty, 0, +\\infty\nf'(x) : , -, z, +,\nf(x) : +/, -/1, +/\n:::\n:::\n\n::: etape Illustration\n[IMAGE_2]\n:::\n\n::: resultat\n$f$ est décroissante sur $]{-\\infty}\\,;\\,0]$ et croissante sur $[0\\,;+\\infty[$ : son minimum sur $\\mathbb{R}$ est $f(0) = 1$. La conjecture est démontrée.\n:::\n\n## Question 5 : L’inégalité $e^x \\geqslant x + 1$\n\n::: methode\nUn minimum égal à $1$ signifie : $f(x) \\geqslant 1$ pour tout réel $x$.\n:::\n\n::: etape Traduire\nPour tout réel $x$ :\n$$e^x - x \\geqslant 1 \\iff e^x \\geqslant x + 1$$\nL’égalité n’a lieu que pour $x = 0$.\n:::\n\n::: etape Interprétation graphique\nLa droite $y = x + 1$ est la tangente à la courbe de l’exponentielle en $0$. L’inégalité signifie que la courbe de l’exponentielle est **au-dessus de cette tangente** ; elles ne se touchent qu’au point $(0\\,;\\,1)$.\n\n[IMAGE_3]\n:::\n\n::: resultat\nPour tout réel $x$, $e^x \\geqslant x + 1$ : la courbe de l’exponentielle est au-dessus de sa tangente en $0$.\n:::\n\n## Question 6 : Encadrement de $e^{0{,}1}$\n\n::: methode\nRemplacer $x$ par $0{,}1$, puis par $-0{,}1$, dans $e^x \\geqslant x + 1$, puis utiliser $e^{-0{,}1} = \\frac{1}{e^{0{,}1}}$.\n:::\n\n::: etape Avec $x = 0{,}1$\n$$e^{0{,}1} \\geqslant 0{,}1 + 1 = 1{,}1$$\n:::\n\n::: etape Avec $x = -0{,}1$\n$e^{-0{,}1} \\geqslant 0{,}9$. Or $e^{-0{,}1} = \\dfrac{1}{e^{0{,}1}}$, donc $\\dfrac{1}{e^{0{,}1}} \\geqslant 0{,}9$.\n\nLes deux membres étant strictement positifs, on passe aux inverses en changeant le sens :\n$$e^{0{,}1} \\leqslant \\frac{1}{0{,}9} = \\frac{10}{9}$$\n:::\n\n::: resultat\n$$1{,}1 \\leqslant e^{0{,}1} \\leqslant \\frac{10}{9} \\approx 1{,}111$$\nLa calculatrice donne bien $e^{0{,}1} \\approx 1{,}105$.\n:::\n\n::: attention\nLa fonction inverse est décroissante sur $]0\\,;+\\infty[$ : le passage aux inverses de deux nombres positifs **inverse** le sens de l’inégalité.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 1300,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2025-12-07T19:46:07.385Z",
+  "date_modification": "2025-12-07T19:46:07.385Z",
+  "titre": "Problème - Modélisation d'une croissance exponentielle",
+  "contenu": "<!-- optitab:1 -->\nLe nombre de bactéries d’une culture est modélisé par $N(t) = 1\\,000\\,e^{0{,}02t}$, où $t \\in [0\\,;\\,120]$ est le temps en heures.\n\n[IMAGE_1]\n\n1. Calculer $N(0)$, puis $N(50)$ (valeur exacte et arrondi à l’unité).\n2. Calculer $N'(t)$ et vérifier que $N'(t) = 0{,}02\\,N(t)$. En déduire le sens de variation de $N$.\n3. On pose $u_n = N(n)$ pour tout entier $n$. Montrer que $(u_n)$ est géométrique. De quel pourcentage la population augmente-t-elle chaque heure ?\n4. Le programme ci-dessous affiche le nombre d’heures entières au bout duquel la population a doublé. Quelle valeur affiche-t-il ? Vérifier par le calcul.\n\n```python\nfrom math import exp\n\nt = 0\nwhile 1000 * exp(0.02*t) < 2000:\n    t = t + 1\nprint(t)\n```\n\n5. Au bout de combien d’heures entières la population dépasse-t-elle $10\\,000$ bactéries ?",
+  "difficulty": "medium",
+  "notion": 182,
+  "question": "<!-- optitab:1 -->\nLe nombre de bactéries d’une culture est modélisé par $N(t) = 1\\,000\\,e^{0{,}02t}$, où $t \\in [0\\,;\\,120]$ est le temps en heures.\n\n[IMAGE_1]\n\n1. Calculer $N(0)$, puis $N(50)$ (valeur exacte et arrondi à l’unité).\n2. Calculer $N'(t)$ et vérifier que $N'(t) = 0{,}02\\,N(t)$. En déduire le sens de variation de $N$.\n3. On pose $u_n = N(n)$ pour tout entier $n$. Montrer que $(u_n)$ est géométrique. De quel pourcentage la population augmente-t-elle chaque heure ?\n4. Le programme ci-dessous affiche le nombre d’heures entières au bout duquel la population a doublé. Quelle valeur affiche-t-il ? Vérifier par le calcul.\n\n```python\nfrom math import exp\n\nt = 0\nwhile 1000 * exp(0.02*t) < 2000:\n    t = t + 1\nprint(t)\n```\n\n5. Au bout de combien d’heures entières la population dépasse-t-elle $10\\,000$ bactéries ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $N(0) = 1\\,000$ ; $N(50) = 1\\,000\\,e \\approx 2\\,718$.\n2. $N'(t) = 20\\,e^{0{,}02t} = 0{,}02\\,N(t) > 0$ : $N$ est croissante.\n3. Raison $e^{0{,}02} \\approx 1{,}0202$ : $+2{,}02\\,\\%$ par heure.\n4. Le programme affiche $35$.\n5. Au bout de $116$ heures.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux valeurs\n\n::: methode\nRemplacer $t$ par $0$, puis par $50$, avec $e^0 = 1$ et $e^1 = e$.\n:::\n\n::: etape Calcul\n- $N(0) = 1\\,000\\,e^0 = 1\\,000$ ;\n- $N(50) = 1\\,000\\,e^{0{,}02 \\times 50} = 1\\,000\\,e \\approx 2\\,718$.\n:::\n\n::: resultat\n$N(0) = 1\\,000$ et $N(50) = 1\\,000\\,e \\approx 2\\,718$ bactéries.\n:::\n\n## Question 2 : Dérivée et variations\n\n::: methode\n$\\left(e^{kt}\\right)' = k\\,e^{kt}$ avec $k = 0{,}02$.\n:::\n\n::: etape Calcul\n$$\n\\begin{aligned}\nN'(t) &= 1\\,000 \\times 0{,}02\\,e^{0{,}02t} \\\\\n&= 20\\,e^{0{,}02t} \\\\\n&= 0{,}02 \\times N(t)\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$N'(t) = 0{,}02\\,N(t) > 0$ : $N$ est strictement croissante. La vitesse de croissance est proportionnelle au nombre de bactéries.\n:::\n\n## Question 3 : Évolution heure par heure\n\n::: methode\nExprimer $u_{n+1}$ en fonction de $u_n$ avec $e^{a+b} = e^a \\times e^b$ ; multiplier par $q$, c’est augmenter de $(q - 1) \\times 100\\,\\%$.\n:::\n\n::: etape Suite géométrique\n$$\n\\begin{aligned}\nu_{n+1} &= 1\\,000\\,e^{0{,}02n + 0{,}02} \\\\\n&= 1\\,000\\,e^{0{,}02n} \\times e^{0{,}02} \\\\\n&= e^{0{,}02} \\times u_n\n\\end{aligned}\n$$\n$(u_n)$ est géométrique de premier terme $1\\,000$ et de raison $e^{0{,}02} \\approx 1{,}0202$.\n:::\n\n::: resultat\nChaque heure, la population est multipliée par $e^{0{,}02} \\approx 1{,}0202$ : elle augmente d’environ $2{,}02\\,\\%$.\n:::\n\n::: attention\nLe taux horaire est $e^{0{,}02} - 1 \\approx 0{,}0202$, et non exactement $0{,}02$.\n:::\n\n## Question 4 : Temps de doublement\n\n::: methode\nLa boucle augmente $t$ de $1$ tant que $N(t) < 2\\,000$ : elle s’arrête au premier entier $t$ tel que $N(t) \\geqslant 2\\,000$.\n:::\n\n::: etape Vérification\n- $N(34) = 1\\,000\\,e^{0{,}68} \\approx 1\\,974 < 2\\,000$ ;\n- $N(35) = 1\\,000\\,e^{0{,}7} \\approx 2\\,014 \\geqslant 2\\,000$.\n\nComme $N$ est croissante, $35$ est bien le premier entier qui convient.\n\n[IMAGE_2]\n:::\n\n::: resultat\nLe programme affiche $35$ : la population a doublé au bout de $35$ heures (entre $34$ h et $35$ h).\n:::\n\n## Question 5 : Seuil de $10\\,000$ bactéries\n\n::: methode\nMême programme en remplaçant $2000$ par $10000$, ou tableau de valeurs.\n:::\n\n::: etape Valeurs encadrantes\n- $N(115) = 1\\,000\\,e^{2{,}3} \\approx 9\\,974 < 10\\,000$ ;\n- $N(116) = 1\\,000\\,e^{2{,}32} \\approx 10\\,176 > 10\\,000$.\n:::\n\n::: resultat\nLa population dépasse $10\\,000$ bactéries au bout de $116$ heures.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3394,
+ "fields": {
+  "exercice": 1298,
+  "image": "exercice_images/v1_n182_ex1298_2_ex1298.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe de f(x) = e^x − x avec son minimum f(0) = 1 marqué en vert au point (0 ; 1)",
+  "title_text": "",
+  "width": 344,
+  "height": 280,
+  "date_creation": "2026-11-02T10:56:50.105Z",
+  "date_modification": "2026-11-19T09:06:42.865Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3395,
+ "fields": {
+  "exercice": 1298,
+  "image": "exercice_images/v1_n182_ex1298_3_ex1298_tangente.png",
+  "position": 3,
+  "legende": null,
+  "alt_text": "Courbe de y = e^x au-dessus de sa tangente verte y = x + 1, l’écart entre les deux étant coloré en vert pâle : e^x ≥ x + 1, égalité seulement en 0",
+  "title_text": "",
+  "width": 344,
+  "height": 280,
+  "date_creation": "2026-11-02T10:56:50.295Z",
+  "date_modification": "2026-11-19T09:06:43.022Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3397,
+ "fields": {
+  "exercice": 1300,
+  "image": "exercice_images/v1_n182_ex1300_1_ex1300_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Courbe croissante de N(t) = 1 000e^{0,02t} pour t de 0 à 120 heures, de 1 000 à environ 11 000 bactéries",
+  "title_text": "",
+  "width": 403,
+  "height": 280,
+  "date_creation": "2026-11-02T10:56:50.631Z",
+  "date_modification": "2026-11-19T09:06:45.075Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 390,
+ "fields": {
+  "exercice": 1294,
+  "image": "exercice_images/v1_n182_ex1294_1_ex1294_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Courbe C_g de g(x) = x e^x sur [−4,6 ; 1,2] : légèrement sous l’axe pour x négatif avec un creux près de x = −1, puis montée rapide après 0",
+  "title_text": "",
+  "width": 372,
+  "height": 270,
+  "date_creation": "2025-12-07T19:46:07.330Z",
+  "date_modification": "2026-11-19T09:06:44.133Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 391,
+ "fields": {
+  "exercice": 1294,
+  "image": "exercice_images/v1_n182_ex1294_2_ex1294.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe de g(x) = x e^x avec le minimum (−1 ; −1/e ≈ −0,368) en vert et la tangente verte T : y = x à l’origine, située sous la courbe",
+  "title_text": "",
+  "width": 418,
+  "height": 270,
+  "date_creation": "2025-12-07T19:46:07.331Z",
+  "date_modification": "2026-11-19T09:06:44.288Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3398,
+ "fields": {
+  "exercice": 1300,
+  "image": "exercice_images/v1_n182_ex1300_2_ex1300.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe de N(t) avec le seuil de doublement 2 000 en pointillés orange, franchi à t = 35 (point vert), et le point vert N(50) ≈ 2 718",
+  "title_text": "",
+  "width": 403,
+  "height": 280,
+  "date_creation": "2026-11-02T10:56:50.801Z",
+  "date_modification": "2026-11-19T09:06:45.240Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 393,
+ "fields": {
+  "exercice": 1296,
+  "image": "exercice_images/v1_n182_ex1296_1_ex1296_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Courbe de la concentration C(t) = 4t e^{−0,5t} sur [0 ; 10] : montée jusqu’à un maximum près de t = 2 puis descente, avec le seuil d’efficacité C = 2 en pointillés orange",
+  "title_text": "",
+  "width": 371,
+  "height": 259,
+  "date_creation": "2025-12-07T19:46:07.347Z",
+  "date_modification": "2026-11-19T09:06:45.401Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 394,
+ "fields": {
+  "exercice": 1297,
+  "image": "exercice_images/v1_n182_ex1297_1_ex1297.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Parabole y = x² − 4x + 3 coupant l’axe des abscisses en 1 et 3 ; en vert sur l’axe, les x où elle est positive ou nulle : x ≤ 1 et x ≥ 3",
+  "title_text": "",
+  "width": 344,
+  "height": 270,
+  "date_creation": "2025-12-07T19:46:07.355Z",
+  "date_modification": "2026-11-19T09:06:43.662Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 3399,
+ "fields": {
+  "exercice": 1296,
+  "image": "exercice_images/v1_n182_ex1296_2_ex1296.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe de C(t) avec le maximum 8/e ≈ 2,94 en t = 2 en vert, et en vert sur l’axe la période d’efficacité de t1 ≈ 0,71 à t2 ≈ 4,31, d’environ 3,6 heures",
+  "title_text": "",
+  "width": 371,
+  "height": 260,
+  "date_creation": "2026-11-02T10:56:50.963Z",
+  "date_modification": "2026-11-19T09:06:45.566Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 399,
+ "fields": {
+  "exercice": 1298,
+  "image": "exercice_images/v1_n182_ex1298_1_ex1298_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Courbe C_f de f(x) = e^x − x sur [−2 ; 2] : elle descend puis remonte, avec un point bas près de (0 ; 1)",
+  "title_text": "",
+  "width": 344,
+  "height": 280,
+  "date_creation": "2025-12-07T19:46:07.371Z",
+  "date_modification": "2026-11-19T09:06:42.708Z"
+ }
+}
+]

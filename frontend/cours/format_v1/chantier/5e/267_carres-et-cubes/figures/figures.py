@@ -357,3 +357,36 @@ def chaine(y, depart, ops, valeurs, titre):
 _s = chaine(0, "5", [r"au carré", r"$\times 3$", r"$- 7$"], ["25", "75", "68"], r"Programme A")
 _s += chaine(-1.9, "5", [r"$\times 3$", r"au carré", r"$- 7$"], ["15", "225", "218"], r"Programme B")
 FIGURES["ex2847_corrige"] = tikz(_s)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def cours_priorite_carre():
+    u = .17
+    L = []
+    for i in range(4):
+        L += carre_quadrille(i * (3 * u + .18), 0, 3, u, fond="otOrange!25")
+    w4 = 4 * 3 * u + 3 * .18
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.14) {$4 \times 3^2 = 4 \times 9$\\$= 36$ carreaux};" % f(w4 / 2))
+    x0 = w4 + 1.6
+    L += carre_quadrille(x0, 0, 12, u, fond="otGreen!25")
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.14) {$(4 \times 3)^2 = 12^2$\\$= 144$ carreaux};" % f(x0 + 6 * u))
+    return tikz(L)
+
+
+def ex2838_q5():
+    u = .42
+    L = []
+    zones = [((0, 0), (2, 2), "otOrange!40"), ((2, 2), (6, 6), "otNavy!25"), ((2, 0), (6, 2), "otGreen!35"), ((0, 2), (2, 6), "otGreen!35")]
+    for (a, b), (c, d), col in zones:
+        L.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (col, f(a * u), f(b * u), f(c * u), f(d * u)))
+    L += carre_quadrille(0, 0, 6, u, fond="white,opacity=0")
+    L.append(r"\draw[otNavy,line width=1pt] (%s,0) -- (%s,%s) (0,%s) -- (%s,%s);" % (f(2 * u), f(2 * u), f(6 * u), f(2 * u), f(6 * u), f(2 * u)))
+    L += cote_h(0, 2 * u, -.18, r"$2$")
+    L += cote_h(2 * u, 6 * u, -.18, r"$4$")
+    x = 6 * u + .4
+    L.append(r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {$(2 + 4)^2 = 6^2 = 36$ carreaux\\[3pt]\textcolor{otOrange!85!black}{$2^2 = 4$} et \textcolor{otNavy}{$4^2 = 16$} : seulement $20$\\[3pt]\textcolor{otGreenDark}{il manque les deux rectangles verts :} \\\textcolor{otGreenDark}{$2 \times (2 \times 4) = 16$}};" % (f(x), f(3 * u)))
+    return tikz(L)
+
+
+FIGURES["cours_priorite_carre"] = cours_priorite_carre()
+FIGURES["ex2838_q5_corrige"] = ex2838_q5()

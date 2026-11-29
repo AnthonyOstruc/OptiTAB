@@ -209,7 +209,8 @@ ret = [int(l.split()[0]) for l in (ICI / "exercices_retires.txt").read_text(enco
        if l.strip() and not l.startswith("#")]
 meta = json.loads((ICI / "source_en_ligne" / "meta.json").read_text(encoding="utf-8"))
 tous = sorted(e["id"] for e in meta["exercices"])
-ok(sorted(ids + ret) == tous and len(ret) == 11 and not set(ids) & set(ret), "10 gardés + 11 retirés = 21 en ligne")
+ok(sorted(ids) == tous and len(ret) == 11 and not set(ids) & set(ret) and not set(ret) & set(tous),
+   "les 10 gardés sont en ligne ; les 11 retirés n'y sont plus")
 txt = ex + (ICI / "cours_133.txt").read_text(encoding="utf-8") + (ICI / "fiche_200.txt").read_text(encoding="utf-8")
 ok("brevet" not in txt.lower(), "aucune mention du brevet")
 corr = json.loads((ICI / "figures" / "correspondance.json").read_text(encoding="utf-8"))

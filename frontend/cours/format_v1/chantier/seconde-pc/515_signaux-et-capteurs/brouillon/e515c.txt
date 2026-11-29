@@ -1,0 +1,615 @@
+=== Problème - Modéliser une caractéristique avec Python
+Id: nouveau-9
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Un élève mesure quatre couples $(I ; U)$ pour un dipôle ; il place les points dans un repère, puis il écrit un programme pour trouver un modèle.
+
+[IMAGE_1]
+
+```python
+I = [0.05, 0.10, 0.15, 0.20]
+U = [3.4, 6.7, 10.3, 13.6]
+R = []
+for k in range(len(I)):
+    R.append(U[k] / I[k])
+Rm = sum(R) / len(R)
+print(round(Rm))
+print(round(Rm * 0.25, 1))
+```
+
+1. Que contient la liste `R` à la fin de la boucle ? Donner ses valeurs arrondies.
+2. Que représente `Rm` ? Qu’affiche la première instruction `print` ?
+3. Les mesures sont-elles compatibles avec la loi d’Ohm ? Écrire le modèle obtenu.
+4. Qu’affiche la dernière ligne ? Interpréter ce résultat.
+5. Avec une lampe, le programme donnerait pour `R` des valeurs proches de $20$, $26$, $31$ et $35$. Que faudrait-il conclure ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La liste `R`
+
+::: methode
+La boucle parcourt les quatre mesures et ajoute à `R` le rapport `U[k] / I[k]` de chacune.
+:::
+
+::: etape Les calculs
+$\dfrac{3{,}4}{0{,}05} = 68$ ; $\dfrac{6{,}7}{0{,}10} = 67$ ; $\dfrac{10{,}3}{0{,}15} \approx 68{,}7$ ; $\dfrac{13{,}6}{0{,}20} = 68$.
+:::
+
+::: etape L’unité
+$U$ est en volts et $I$ en ampères : ces rapports sont en ohms.
+:::
+
+::: resultat
+`R` contient les quatre rapports $\dfrac{U}{I}$ : environ $68$, $67$, $68{,}7$ et $68$ $\Omega$.
+:::
+
+::: attention Erreur fréquente
+Croire que `R.append` remplace la liste : chaque passage dans la boucle ajoute une valeur à la fin de la liste.
+:::
+
+## Question 2 : La moyenne
+
+::: methode
+`sum(R)` additionne les valeurs de la liste et `len(R)` donne leur nombre.
+:::
+
+::: etape Calcul
+$\dfrac{68 + 67 + 68{,}67 + 68}{4} \approx 67{,}9$ $\Omega$.
+:::
+
+::: etape Affichage
+`round` arrondit à l’entier le plus proche : le programme affiche `68`.
+:::
+
+[IMAGE_2]
+
+::: resultat
+`Rm` est la moyenne des rapports $\dfrac{U}{I}$ ; la première ligne affichée est `68`.
+:::
+
+::: attention Erreur fréquente
+Diviser la somme par $5$ ou oublier de diviser : `len(R)` vaut $4$, le nombre de mesures.
+:::
+
+## Question 3 : La loi d’Ohm
+
+::: methode
+Si $\dfrac{U}{I}$ est constant, $U$ est proportionnelle à $I$ et la caractéristique est une droite passant par l’origine.
+:::
+
+::: etape Comparaison
+Les quatre rapports sont compris entre $67$ et $68{,}7$ $\Omega$ : ils sont presque égaux, aux erreurs de mesure près.
+:::
+
+::: etape Le modèle
+On retient $R \approx 68$ $\Omega$ : $U = 68 \times I$, une droite qui passe par l’origine et au plus près des points.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Oui : le dipôle se comporte comme un conducteur ohmique de résistance $68$ $\Omega$ ; modèle $U = 68 \times I$.
+:::
+
+::: attention Erreur fréquente
+Exiger quatre rapports rigoureusement égaux : toute mesure comporte une petite incertitude.
+:::
+
+## Question 4 : La dernière ligne
+
+::: methode
+`Rm * 0.25` applique le modèle $U = R \times I$ pour $I = 0{,}25$ A.
+:::
+
+::: etape Calcul
+$67{,}9 \times 0{,}25 \approx 17{,}0$ V.
+:::
+
+::: etape Affichage
+`round(..., 1)` garde un chiffre après la virgule : le programme affiche `17.0`.
+:::
+
+::: resultat
+Le programme affiche `17.0` : d’après le modèle, la tension vaudrait $17{,}0$ V pour une intensité de $0{,}25$ A.
+:::
+
+::: attention Erreur fréquente
+Penser que $17{,}0$ V est une mesure : c’est une prévision du modèle, pour une intensité qui n’a pas été mesurée.
+:::
+
+## Question 5 : Avec une lampe
+
+::: methode
+On regarde si les rapports $\dfrac{U}{I}$ restent constants.
+:::
+
+::: etape Les rapports
+Ils passent de $20$ à $35$ $\Omega$ : ils augmentent nettement avec l’intensité.
+:::
+
+::: etape Conclusion
+$U$ n’est pas proportionnelle à $I$ : la lampe n’est pas un conducteur ohmique, et une moyenne de ces rapports n’aurait pas de sens physique.
+:::
+
+::: resultat
+La lampe ne suit pas la loi d’Ohm : le modèle $U = R \times I$ ne convient pas.
+:::
+
+::: attention Erreur fréquente
+Calculer quand même une moyenne et l’appeler « résistance de la lampe » : le programme calcule toujours un nombre, c’est à nous de juger s’il a un sens.
+:::
+
+::: retenir
+- Rapports $\dfrac{U}{I}$ presque constants : conducteur ohmique.
+- Le modèle $U = R \times I$ permet de prévoir des valeurs.
+- Un programme ne remplace pas l’analyse physique.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les rapports $\dfrac{U}{I}$ : $68$, $67$, $68{,}7$, $68$ $\Omega$.
+2. La moyenne ; `68`.
+3. Oui : $U = 68 \times I$.
+4. `17.0` : $17{,}0$ V prévus pour $0{,}25$ A.
+5. Pas de proportionnalité : la lampe n’est pas ohmique.
+
+===
+=== Problème - Un éclairage automatique
+Id: nouveau-10
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un éclairage de jardin s’allume tout seul à la tombée de la nuit. Il contient une photorésistance, dont on a mesuré la résistance $R$ pour différents éclairements $E$ (en lux) :
+
+[IMAGE_1]
+
+Un microcontrôleur mesure la résistance $R$ (en k$\Omega$) et exécute le programme suivant :
+
+```python
+R = 31.0
+if R > 25:
+    print("lampe allumée")
+else:
+    print("lampe éteinte")
+```
+
+1. Comment la résistance de la photorésistance varie-t-elle avec l’éclairement ?
+2. Tracer la courbe d’étalonnage et lire la résistance pour un éclairement de $20$ lux.
+3. Qu’affiche le programme lorsque la résistance mesurée vaut $31{,}0$ k$\Omega$ ? Que peut-on dire de l’éclairement ?
+4. En dessous de quel éclairement la lampe s’allume-t-elle ?
+5. Décrire la chaîne de fonctionnement de cet éclairage automatique.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le sens de variation
+
+::: methode
+On lit les points de gauche à droite, dans le sens des éclairements croissants.
+:::
+
+::: etape Lecture
+À $5$ lux, $R = 65$ k$\Omega$ ; à $200$ lux, $R \approx 4{,}9$ k$\Omega$.
+:::
+
+::: etape Conclusion
+La résistance diminue quand l’éclairement augmente, très vite pour les faibles éclairements.
+:::
+
+::: resultat
+La résistance de la photorésistance diminue quand l’éclairement augmente.
+:::
+
+::: attention Erreur fréquente
+Penser qu’un capteur fournit toujours une grandeur qui augmente avec la grandeur mesurée : ici, c’est l’inverse.
+:::
+
+## Question 2 : La courbe et la lecture
+
+::: methode
+On trace une courbe régulière passant par les points, puis on lit l’ordonnée du point d’abscisse $20$ lux.
+:::
+
+::: etape Le tracé
+La courbe descend très vite entre $5$ et $50$ lux, puis s’aplatit.
+:::
+
+::: etape La lecture
+À $20$ lux, on monte jusqu’à la courbe puis on rejoint l’axe vertical : $R \approx 25$ k$\Omega$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour $20$ lux, la résistance vaut environ $25$ k$\Omega$.
+:::
+
+::: attention Erreur fréquente
+Relier les points par des segments : entre $5$ et $50$ lux, la courbe est très arrondie et la lecture serait fausse.
+:::
+
+## Question 3 : Le programme
+
+::: methode
+On teste la condition `R > 25` avec la valeur de `R`.
+:::
+
+::: etape Le test
+$31{,}0 > 25$ : la condition est vraie, le programme exécute la ligne sous `if`.
+:::
+
+::: etape L’éclairement
+Une résistance plus grande que $25$ k$\Omega$ correspond, d’après la courbe, à un éclairement plus faible que $20$ lux (environ $14$ lux) : il fait sombre.
+:::
+
+::: resultat
+Le programme affiche `lampe allumée` : l’éclairement est inférieur à $20$ lux.
+:::
+
+::: attention Erreur fréquente
+Croire qu’une grande résistance signifie beaucoup de lumière : pour une photorésistance, c’est l’inverse.
+:::
+
+## Question 4 : Le seuil
+
+::: methode
+La lampe s’allume quand $R > 25$ k$\Omega$ ; on traduit ce seuil en éclairement avec la courbe.
+:::
+
+::: etape Le seuil en résistance
+$R = 25$ k$\Omega$ correspond à $E \approx 20$ lux.
+:::
+
+::: etape Le sens
+Comme $R$ diminue quand $E$ augmente, $R > 25$ k$\Omega$ équivaut à $E < 20$ lux.
+:::
+
+::: resultat
+La lampe s’allume lorsque l’éclairement descend en dessous d’environ $20$ lux.
+:::
+
+::: attention Erreur fréquente
+Écrire $E > 20$ lux en recopiant le sens de l’inégalité : la courbe est décroissante, le sens s’inverse.
+:::
+
+## Question 5 : La chaîne
+
+::: methode
+On suit l’information depuis la lumière jusqu’à la lampe.
+:::
+
+::: etape Capteur
+L’éclairement est la grandeur physique ; la photorésistance la transforme en résistance électrique.
+:::
+
+::: etape Traitement et action
+Le microcontrôleur mesure $R$, la compare au seuil de $25$ k$\Omega$ grâce au programme, et allume ou éteint la lampe.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Éclairement $\rightarrow$ photorésistance $\rightarrow$ résistance $R$ $\rightarrow$ microcontrôleur (test $R > 25$ k$\Omega$) $\rightarrow$ lampe allumée ou éteinte.
+:::
+
+::: attention Erreur fréquente
+Oublier le microcontrôleur : la photorésistance ne commande pas la lampe toute seule, elle fournit seulement une mesure.
+:::
+
+::: retenir
+- Photorésistance : $R$ diminue quand l’éclairement augmente.
+- Un seuil en résistance correspond à un seuil en éclairement, lu sur la courbe d’étalonnage.
+- Courbe décroissante : le sens des inégalités s’inverse.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Elle diminue.
+2. Environ $25$ k$\Omega$.
+3. `lampe allumée` : moins de $20$ lux.
+4. En dessous d’environ $20$ lux.
+5. Éclairement, photorésistance, résistance, microcontrôleur, lampe.
+
+===
+=== Type examen - Un circuit à deux mailles
+Id: nouveau-11
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Un générateur de tension $U_G = 12{,}0$ V alimente un conducteur ohmique $R_1 = 20$ $\Omega$, suivi d’une lampe L et d’un conducteur ohmique $R_2 = 50$ $\Omega$ branchés en dérivation. L’ampèremètre A indique $I = 0{,}25$ A.
+
+[IMAGE_1]
+
+1. Calculer la tension $U_1$ aux bornes de $R_1$.
+2. Écrire la loi des mailles dans la maille formée par le générateur, $R_1$ et la lampe. En déduire $U_L$.
+3. Que vaut $U_2$ ? Calculer l’intensité $I_2$ qui traverse $R_2$.
+4. En déduire l’intensité $I_L$ qui traverse la lampe.
+5. On retire la lampe. Calculer la nouvelle intensité $I$, puis $U_1$ et $U_2$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La tension $U_1$
+
+::: methode
+$R_1$ est un conducteur ohmique traversé par le courant principal : loi d’Ohm $U_1 = R_1 \times I$.
+:::
+
+::: etape Les valeurs
+$R_1 = 20$ $\Omega$ ; $I = 0{,}25$ A, déjà en ampères.
+:::
+
+::: etape Calcul
+$U_1 = 20 \times 0{,}25 = 5{,}0$ V.
+:::
+
+::: resultat
+$U_1 = 5{,}0$ V.
+:::
+
+::: attention Erreur fréquente
+Utiliser $I_L$ ou $I_2$ : $R_1$ est placé avant le nœud, il est traversé par tout le courant $I$.
+:::
+
+## Question 2 : La loi des mailles
+
+::: methode
+On parcourt la maille dans le sens du courant : $+$ pour une flèche dans le sens du parcours, $-$ sinon.
+:::
+
+::: etape La loi
+$U_G - U_1 - U_L = 0$.
+:::
+
+::: etape Calcul
+$U_L = U_G - U_1 = 12{,}0 - 5{,}0 = 7{,}0$ V.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$U_L = 7{,}0$ V.
+:::
+
+::: attention Erreur fréquente
+Écrire $U_L = U_G = 12{,}0$ V comme si la lampe était seule : une partie de la tension est aux bornes de $R_1$.
+:::
+
+## Question 3 : La branche de $R_2$
+
+::: methode
+$R_2$ est en dérivation avec la lampe : même tension. Puis loi d’Ohm.
+:::
+
+::: etape La tension
+Maille formée par la lampe et $R_2$ : $U_L - U_2 = 0$, donc $U_2 = 7{,}0$ V.
+:::
+
+::: etape L’intensité
+$I_2 = \dfrac{U_2}{R_2} = \dfrac{7{,}0}{50} = 0{,}14$ A.
+:::
+
+::: resultat
+$U_2 = 7{,}0$ V et $I_2 = 0{,}14$ A.
+:::
+
+::: attention Erreur fréquente
+Calculer $\dfrac{12{,}0}{50}$ avec la tension du générateur : $R_2$ ne reçoit que la tension de la branche, $7{,}0$ V.
+:::
+
+## Question 4 : Le courant dans la lampe
+
+::: methode
+Loi des nœuds au nœud N : $I = I_L + I_2$.
+:::
+
+::: etape Isoler
+$I_L = I - I_2$.
+:::
+
+::: etape Calcul
+$I_L = 0{,}25 - 0{,}14 = 0{,}11$ A.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$I_L = 0{,}11$ A.
+:::
+
+::: attention Erreur fréquente
+Appliquer la loi d’Ohm à la lampe avec une résistance inventée : une lampe n’est pas un conducteur ohmique, on passe par la loi des nœuds.
+:::
+
+## Question 5 : Sans la lampe
+
+::: methode
+Sans la lampe, il ne reste qu’une maille : $R_1$ et $R_2$ en série, traversés par le même courant $I$. On combine loi des mailles et loi d’Ohm.
+:::
+
+::: etape L’équation
+$U_G = U_1 + U_2 = R_1 \times I + R_2 \times I = 70 \times I$, donc $I = \dfrac{12{,}0}{70} \approx 0{,}17$ A.
+:::
+
+::: etape Les tensions
+$U_1 = 20 \times 0{,}171 \approx 3{,}4$ V et $U_2 = 50 \times 0{,}171 \approx 8{,}6$ V ; on vérifie $3{,}4 + 8{,}6 = 12{,}0$ V.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$I \approx 0{,}17$ A ; $U_1 \approx 3{,}4$ V ; $U_2 \approx 8{,}6$ V.
+:::
+
+::: attention Erreur fréquente
+Garder $I = 0{,}25$ A : retirer une branche modifie tout le circuit, l’intensité principale diminue.
+:::
+
+::: retenir
+- Loi d’Ohm pour les conducteurs ohmiques seulement.
+- Loi des mailles pour les tensions, loi des nœuds pour les intensités.
+- Modifier une branche change tout le circuit : il faut refaire les calculs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $U_1 = 5{,}0$ V.
+2. $U_G - U_1 - U_L = 0$ ; $U_L = 7{,}0$ V.
+3. $U_2 = 7{,}0$ V ; $I_2 = 0{,}14$ A.
+4. $I_L = 0{,}11$ A.
+5. $I \approx 0{,}17$ A ; $U_1 \approx 3{,}4$ V ; $U_2 \approx 8{,}6$ V.
+
+===
+=== Type examen - Le thermomètre d’une serre
+Id: nouveau-12
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+**Document.** Dans une serre, une thermistance CTN est reliée à un microcontrôleur qui commande le chauffage : il l’allume si la température est inférieure à $15$ °C. Pour tester le système, on mesure l’intensité qui traverse la thermistance et la tension à ses bornes ; on dispose aussi de sa courbe d’étalonnage.
+
+[IMAGE_1]
+
+[IMAGE_2]
+
+1. Quel appareil mesure l’intensité, lequel mesure la tension ? Comment sont-ils branchés ?
+2. Calculer la résistance de la thermistance.
+3. En déduire la température de la serre.
+4. Le chauffage s’allume-t-il ? Décrire le raisonnement du microcontrôleur.
+5. Plus tard, on mesure $U = 1{,}1$ V et $I = 0{,}50$ mA. Que fait alors le chauffage ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les appareils
+
+::: methode
+Ampèremètre en série, voltmètre en dérivation.
+:::
+
+::: etape L’ampèremètre
+L’ampèremètre A, sur le fil du haut, est en série avec la thermistance : il mesure l’intensité qui la traverse, $0{,}60$ mA.
+:::
+
+::: etape Le voltmètre
+Le voltmètre V est branché aux bornes de la thermistance, en dérivation : il mesure la tension à ses bornes, $2{,}4$ V.
+:::
+
+::: resultat
+A, en série, mesure $I = 0{,}60$ mA ; V, en dérivation, mesure $U = 2{,}4$ V.
+:::
+
+::: attention Erreur fréquente
+Inverser les rôles : un ampèremètre en dérivation provoquerait un court-circuit.
+:::
+
+## Question 2 : La résistance
+
+::: methode
+Pour la thermistance, à cet instant, $R = \dfrac{U}{I}$ avec $I$ en ampères.
+:::
+
+::: etape Conversion
+$I = 0{,}60$ mA $= 0{,}000\,60$ A.
+:::
+
+::: etape Calcul
+$R = \dfrac{2{,}4}{0{,}000\,60} = 4\,000$ $\Omega$ $= 4{,}0$ k$\Omega$.
+:::
+
+::: resultat
+$R = 4{,}0$ k$\Omega$.
+:::
+
+::: attention Erreur fréquente
+Calculer $\dfrac{2{,}4}{0{,}60} = 4{,}0$ $\Omega$ : il manque la conversion des milliampères.
+:::
+
+## Question 3 : La température
+
+::: methode
+On lit la courbe d’étalonnage : résistance sur l’axe vertical, température sur l’axe horizontal.
+:::
+
+::: etape Lecture
+On part de $4{,}0$ k$\Omega$, on rejoint la courbe horizontalement, puis on descend sur l’axe des températures.
+:::
+
+::: etape Valeur
+On lit environ $12$ °C, entre les points mesurés à $10$ °C ($4{,}4$ k$\Omega$) et à $15$ °C ($3{,}5$ k$\Omega$).
+:::
+
+[IMAGE_3]
+
+::: resultat
+La serre est à environ $12$ °C.
+:::
+
+::: attention Erreur fréquente
+Lire la courbe dans le mauvais sens et chercher $4{,}0$ sur l’axe des températures.
+:::
+
+## Question 4 : Le chauffage
+
+::: methode
+Le programme compare la température calculée à la consigne de $15$ °C.
+:::
+
+::: etape Comparaison
+$12$ °C $< 15$ °C : la serre est trop froide.
+:::
+
+::: etape Décision
+La condition « température inférieure à $15$ °C » est vraie : le microcontrôleur allume le chauffage.
+:::
+
+[IMAGE_4]
+
+::: resultat
+Oui, le chauffage s’allume : mesure de $R$, conversion en température ($12$ °C), comparaison à $15$ °C, action.
+:::
+
+::: attention Erreur fréquente
+Comparer directement $4{,}0$ k$\Omega$ à $15$ °C : on ne compare que des grandeurs de même nature.
+:::
+
+## Question 5 : Plus tard
+
+::: methode
+Même démarche : calcul de $R$, lecture de la température, comparaison.
+:::
+
+::: etape Résistance
+$R = \dfrac{1{,}1}{0{,}000\,50} = 2\,200$ $\Omega$ $= 2{,}2$ k$\Omega$.
+:::
+
+::: etape Température et décision
+Sur la courbe, $2{,}2$ k$\Omega$ correspond à $25$ °C, au-dessus de $15$ °C : la condition est fausse.
+:::
+
+[IMAGE_5]
+
+::: resultat
+La serre est à $25$ °C : le chauffage est éteint.
+:::
+
+::: attention Erreur fréquente
+Conclure que la température a baissé parce que la résistance a diminué : pour une CTN, une résistance plus faible signifie une température plus élevée.
+:::
+
+::: retenir
+- $R = \dfrac{U}{I}$, intensité en ampères.
+- Courbe d’étalonnage : de la résistance à la température.
+- Le microcontrôleur compare et décide ; CTN : $R$ diminue quand $\theta$ augmente.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. A en série ($0{,}60$ mA) ; V en dérivation ($2{,}4$ V).
+2. $R = 4{,}0$ k$\Omega$.
+3. Environ $12$ °C.
+4. Oui : $12$ °C $< 15$ °C.
+5. $R = 2{,}2$ k$\Omega$, $25$ °C : chauffage éteint.
+
+===

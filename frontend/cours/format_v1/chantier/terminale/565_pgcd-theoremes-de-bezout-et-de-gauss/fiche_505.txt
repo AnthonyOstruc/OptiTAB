@@ -1,0 +1,46 @@
+Titre: Résumé : PGCD, théorèmes de Bézout et de Gauss
+
+<!-- optitab:1 -->
+::: objectifs
+Retenir l’essentiel : algorithme d’Euclide, théorèmes de Bézout et de Gauss, congruences linéaires, équations $ax + by = c$. Programme de Terminale, option Mathématiques expertes.
+:::
+
+## I. PGCD et algorithme d’Euclide
+
+[IMAGE_1]
+
+1. Si $a = bq + r$, alors $\mathrm{PGCD}(a, b) = \mathrm{PGCD}(b, r)$.
+2. Le PGCD est le **dernier reste non nul** des divisions successives.
+3. Les diviseurs communs de $a$ et $b$ sont les diviseurs de $\mathrm{PGCD}(a, b)$.
+4. En Python : `while b != 0: a, b = b, a % b`, puis `return a`.
+
+## II. Bézout et Gauss
+
+::: formule
+Bézout : $\mathrm{PGCD}(a, b) = 1 \iff$ il existe $u$, $v$ entiers tels que $au + bv = 1$
+:::
+
+::: formule
+Gauss : si $a \mid bc$ et $\mathrm{PGCD}(a, b) = 1$, alors $a \mid c$
+:::
+
+1. Identité de Bézout : il existe $u$, $v$ tels que $au + bv = \mathrm{PGCD}(a, b)$ (en remontant Euclide).
+2. Corollaire : $a \mid n$, $b \mid n$ et $\mathrm{PGCD}(a, b) = 1$ entraînent $ab \mid n$.
+3. $a$ a un inverse modulo $n$ si et seulement si $\mathrm{PGCD}(a, n) = 1$.
+
+## III. Équations
+
+1. $ax \equiv b \pmod{n}$ avec $\mathrm{PGCD}(a, n) = 1$ : multiplier par un inverse $a'$ de $a$, $x \equiv a'b \pmod{n}$.
+2. $ax + by = c$ : solutions si et seulement si $\mathrm{PGCD}(a, b) \mid c$.
+3. Méthode : diviser par le PGCD, solution particulière, soustraction, Gauss, réciproque.
+
+[IMAGE_2]
+
+## IV. Les pièges à éviter
+
+::: attention
+- Gauss **exige** $\mathrm{PGCD}(a, b) = 1$.
+- $4 \mid n$ et $6 \mid n$ n’entraînent pas $24 \mid n$.
+- On ne divise pas une congruence : on multiplie par un inverse.
+- Pour $ax + by = c$, simplifier d’abord par le PGCD.
+:::

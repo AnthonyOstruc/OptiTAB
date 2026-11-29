@@ -1,0 +1,102 @@
+Titre: Compléments de calcul algébrique et de trigonométrie
+
+<!-- optitab:1 -->
+::: objectifs
+L’essentiel à savoir par cœur : sommes et produits, binôme, pivot, inégalités, partie entière, trigonométrie. Programme de MPSI / MP2I.
+:::
+
+## I. Sommes et produits
+
+1. Somme vide $= 0$, produit vide $= 1$ ; $\sum_{k=p}^{n} a_k$ compte $n - p + 1$ termes.
+2. **Changement d’indice** : les bornes suivent ($j = k + 1$ : $k = p \to j = p + 1$). **Renversement** : $j = n - k$.
+3. **Télescopage** : $\sum_{k=p}^{n} (a_{k+1} - a_k) = a_{n+1} - a_p$ et $\prod_{k=p}^{n} \frac{a_{k+1}}{a_k} = \frac{a_{n+1}}{a_p}$.
+
+::: formule Sommes de référence
+$$\sum_{k=1}^{n} k = \frac{n(n + 1)}{2}$$
+$$\sum_{k=1}^{n} k^2 = \frac{n(n + 1)(2n + 1)}{6}$$
+$$\sum_{k=0}^{n} x^k = \frac{1 - x^{n+1}}{1 - x} \quad (x \ne 1)$$
+$$a^n - b^n = (a - b)\sum_{k=0}^{n-1} a^{n-1-k} b^k$$
+:::
+
+4. **Sommes doubles** : on somme par lignes ou par colonnes ; $\left(\sum a_i\right)\left(\sum b_j\right) = \sum_{i,j} a_i b_j$.
+5. **Somme triangulaire** : $\displaystyle\sum_{1 \le i \le j \le n} a_{i,j} = \sum_{j=1}^{n} \sum_{i=1}^{j} a_{i,j} = \sum_{i=1}^{n} \sum_{j=i}^{n} a_{i,j}$.
+
+[IMAGE_1]
+
+## II. Binôme
+
+1. $n! = 1 \times 2 \times \dots \times n$, $0! = 1$ ; $\dbinom{n}{k} = \dfrac{n!}{k!\,(n - k)!}$ si $0 \le k \le n$, et $0$ sinon.
+2. **Symétrie** : $\dbinom{n}{k} = \dbinom{n}{n-k}$ ; **Pascal** : $\dbinom{n}{k} = \dbinom{n-1}{k-1} + \dbinom{n-1}{k}$ ; **pion** : $k\dbinom{n}{k} = n\dbinom{n-1}{k-1}$.
+
+::: formule Formule du binôme
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^k b^{n-k}$$
+:::
+
+3. $\displaystyle\sum_{k=0}^{n} \binom{n}{k} = 2^n$ et, pour $n \ge 1$, $\displaystyle\sum_{k=0}^{n} (-1)^k \binom{n}{k} = 0$.
+
+## III. Systèmes linéaires
+
+| Opération | Condition |
+|---|---|
+| $L_i \leftrightarrow L_j$ | aucune |
+| $L_i \leftarrow \lambda L_i$ | $\lambda \ne 0$ |
+| $L_i \leftarrow L_i + \lambda L_j$ | $j \ne i$ |
+
+1. **Pivot** : un pivot non nul en tête, éliminer $x$ dans les autres lignes, puis $y$… jusqu’à un système échelonné ; remonter.
+2. « $0 = c$ » avec $c \ne 0$ : aucune solution ; inconnue sans pivot : paramètre (infinité de solutions).
+3. Géométrie : droites du plan (sécantes, parallèles, confondues) ; plans de l’espace (vide, point, droite, plan).
+
+## IV. Inégalités
+
+1. On **ajoute** des inégalités de même sens ; on **multiplie** membre à membre seulement des inégalités entre réels **positifs** ; multiplier par $c \lt 0$ **renverse** l’inégalité ; si $0 \lt a \le b$, alors $\frac{1}{b} \le \frac{1}{a}$.
+2. $|x - a| \le b \iff a - b \le x \le a + b$ : les réels à distance au plus $b$ de $a$.
+3. **Inégalité triangulaire** : $\big||x| - |y|\big| \le |x + y| \le |x| + |y|$.
+4. $\max A$ : majorant de $A$ qui **appartient** à $A$ ; $A$ bornée $\iff \exists K \ge 0,\ \forall x \in A,\ |x| \le K$.
+5. **Partie entière** : $\lfloor x \rfloor \in \mathbb{Z}$ et $\lfloor x \rfloor \le x \lt \lfloor x \rfloor + 1$ ; $\lfloor x + m \rfloor = \lfloor x \rfloor + m$ pour $m \in \mathbb{Z}$ ; $\lfloor -1{,}2 \rfloor = -2$.
+6. **Inéquation** : tout passer d’un côté, factoriser, tableau de signes.
+
+## V. Trigonométrie
+
+[IMAGE_2]
+
+| $t$ | $\cos t$ | $\sin t$ | $\tan t$ |
+|---|---|---|---|
+| $0$ | $1$ | $0$ | $0$ |
+| $\dfrac{\pi}{6}$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{3}}{3}$ |
+| $\dfrac{\pi}{4}$ | $\dfrac{\sqrt{2}}{2}$ | $\dfrac{\sqrt{2}}{2}$ | $1$ |
+| $\dfrac{\pi}{3}$ | $\dfrac{1}{2}$ | $\dfrac{\sqrt{3}}{2}$ | $\sqrt{3}$ |
+| $\dfrac{\pi}{2}$ | $0$ | $1$ | non défini |
+
+1. $\cos(\pi - x) = -\cos x$, $\sin(\pi - x) = \sin x$ ; $\cos(\pi + x) = -\cos x$, $\sin(\pi + x) = -\sin x$.
+2. $\cos\left(\frac{\pi}{2} - x\right) = \sin x$, $\sin\left(\frac{\pi}{2} - x\right) = \cos x$ ; $\cos\left(\frac{\pi}{2} + x\right) = -\sin x$, $\sin\left(\frac{\pi}{2} + x\right) = \cos x$.
+
+::: formule Addition et duplication
+$$\cos(a \pm b) = \cos a \cos b \mp \sin a \sin b$$
+$$\sin(a \pm b) = \sin a \cos b \pm \cos a \sin b$$
+$$\cos(2a) = 2\cos^2 a - 1 = 1 - 2\sin^2 a$$
+$$\sin(2a) = 2\sin a \cos a$$
+$$\tan(a + b) = \frac{\tan a + \tan b}{1 - \tan a \tan b}$$
+:::
+
+3. **Produits** (à retrouver) : $2\cos a \cos b = \cos(a - b) + \cos(a + b)$ ; $2\sin a \sin b = \cos(a - b) - \cos(a + b)$ ; $2\sin a \cos b = \sin(a + b) + \sin(a - b)$.
+4. **Angle moitié**, $u = \tan\frac{t}{2}$ : $\cos t = \frac{1 - u^2}{1 + u^2}$ et $\sin t = \frac{2u}{1 + u^2}$.
+5. $\sin' = \cos$, $\cos' = -\sin$, $\tan' = 1 + \tan^2 = \frac{1}{\cos^2}$ ; $|\sin x| \le |x|$ ; $\tan$ est $\pi$-périodique, $\tan(\pi \pm x) = \pm\tan x$.
+6. **Équations** : $\cos x = \cos a \iff x \equiv \pm a\ [2\pi]$ ; $\sin x = \sin a \iff x \equiv a$ ou $x \equiv \pi - a\ [2\pi]$ ; $\tan x = \tan a \iff x \equiv a\ [\pi]$.
+7. **Inéquations** : colorier l’arc solution sur le cercle, puis le lire dans le sens direct.
+
+[IMAGE_3]
+
+## VI. Les pièges à éviter
+
+::: attention Les erreurs classiques
+1. Changer d’indice sans changer les **bornes** ; oublier qu’une somme de $k = 0$ à $n$ a $n + 1$ termes.
+2. Écrire $\left(\sum a_k\right)^2 = \sum a_k^2$ ou $(a + b)^n = a^n + b^n$.
+3. Faire deux opérations du pivot « en même temps », ou multiplier une ligne par $0$.
+4. Soustraire ou diviser des inégalités membre à membre ; multiplier par un réel de signe inconnu.
+5. Croire que $\lfloor -1{,}2 \rfloor = -1$ : la partie entière arrondit toujours vers le bas, $\lfloor -1{,}2 \rfloor = -2$.
+6. Oublier les « $+ 2k\pi$ » ou la seconde famille de solutions ; oublier de diviser le module : $3x \equiv b\ [2\pi] \iff x \equiv \frac{b}{3}\ \left[\frac{2\pi}{3}\right]$.
+:::
+
+::: remarque Réflexe
+Avant de calculer une somme, je me demande : sommes de référence ? télescopage ? binôme ? Avant de résoudre une équation trigonométrique, je dessine le cercle.
+:::

@@ -1,0 +1,2207 @@
+=== Approfondissement - En dimension infinie : un hyperplan sans vecteur normal et une distance non atteinte
+Id: 5775
+Difficulté: hard
+Image: v1_n475_ex5775_1_n10_fn.png,v1_n475_ex5775_2_n10_distance.png
+
+Énoncé: <!-- optitab:1 -->
+On munit $E = \mathcal{C}\big([0\,;1], \mathbb{R}\big)$ du produit scalaire $\langle f, g \rangle = \displaystyle\int_0^1 f(t)g(t)\,\mathrm{d}t$, et l’on note $\mathbf{1}$ la fonction constante égale à $1$. On considère les deux parties de $E$
+$$H = \Big\{f \in E \;\Big|\; \int_0^1 f(t)\,\mathrm{d}t = 0\Big\}$$
+$$K = \big\{f \in E \mid f(0) = 0\big\}$$
+
+1. Montrer que $H$ et $K$ sont des hyperplans de $E$.
+2. Montrer que $H = \mathbf{1}^\perp$, puis que $H^\perp = \operatorname{Vect}(\mathbf{1})$ : la fonction $\mathbf{1}$ est un vecteur normal à $H$.
+3. Montrer que $K^\perp = \{0\}$. On pourra, pour $g \in K^\perp$, considérer la fonction $h : t \mapsto t\,g(t)$.
+4. En déduire que $K \oplus K^\perp \ne E$, que $\big(K^\perp\big)^\perp \ne K$, et que l’hyperplan $K$ n’a aucun vecteur normal. Quelle hypothèse des théorèmes du cours n’est pas satisfaite ?
+5. Pour $n \ge 1$, on pose $f_n(t) = \min(nt, 1)$ pour $t \in [0\,;1]$ (voir la figure).
+   - a) Montrer que $f_n \in K$ et calculer $\|\mathbf{1} - f_n\|$.
+   - b) En déduire $d(\mathbf{1}, K)$, et montrer que cette distance n’est atteinte en aucun élément de $K$.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Deux hyperplans
+
+::: methode
+Un hyperplan est le noyau d’une forme linéaire non nulle (chapitre « Espaces vectoriels et applications linéaires ») : on reconnaît deux formes linéaires.
+:::
+
+::: etape Les deux formes linéaires
+- $\varphi : f \mapsto \int_0^1 f$ est linéaire (linéarité de l’intégrale) et non nulle, car $\varphi(\mathbf{1}) = 1$ ; $H = \operatorname{Ker}\varphi$.
+- $\psi : f \mapsto f(0)$ est linéaire et non nulle, car $\psi(\mathbf{1}) = 1$ ; $K = \operatorname{Ker}\psi$.
+:::
+
+::: resultat
+$H$ et $K$ sont des hyperplans de $E$, noyaux des formes linéaires non nulles $f \mapsto \int_0^1 f$ et $f \mapsto f(0)$.
+:::
+
+## Question 2 : Un hyperplan qui a un vecteur normal
+
+::: methode
+L’intégrale est un produit scalaire avec $\mathbf{1}$ : $\int_0^1 f = \langle f, \mathbf{1} \rangle$. Pour l’inclusion difficile $H^\perp \subset \operatorname{Vect}(\mathbf{1})$, on décompose $g \in H^\perp$ en « sa moyenne » plus « un élément de $H$ », et l’on montre que ce second terme est nul.
+:::
+
+::: etape $H = \mathbf{1}^\perp$
+Pour $f \in E$, $\int_0^1 f = \int_0^1 f \times 1 = \langle f, \mathbf{1} \rangle$ ; donc $f \in H \iff f \perp \mathbf{1}$, c’est-à-dire $H = \operatorname{Vect}(\mathbf{1})^\perp$.
+:::
+
+::: etape $\operatorname{Vect}(\mathbf{1}) \subset H^\perp$
+Tout élément de $H$ est orthogonal à $\mathbf{1}$, donc à ses multiples.
+:::
+
+::: etape $H^\perp \subset \operatorname{Vect}(\mathbf{1})$
+Soit $g \in H^\perp$ et $m = \int_0^1 g$. La fonction $k = g - m\mathbf{1}$ vérifie $\int_0^1 k = m - m = 0$ : $k \in H$. Donc $\langle g, k \rangle = 0$, car $g \in H^\perp$, et $\langle \mathbf{1}, k \rangle = 0$, car $k \in H$. Alors
+$$
+\begin{aligned}
+\|k\|^2 &= \langle g - m\mathbf{1}, k \rangle \\
+&= \langle g, k \rangle - m\langle \mathbf{1}, k \rangle = 0,
+\end{aligned}
+$$
+donc $k = 0$ et $g = m\mathbf{1} \in \operatorname{Vect}(\mathbf{1})$.
+:::
+
+::: resultat
+$H = \mathbf{1}^\perp$ et $H^\perp = \operatorname{Vect}(\mathbf{1})$ : $\mathbf{1}$ est un vecteur normal à $H$. Comme $\operatorname{Vect}(\mathbf{1})$ est de dimension finie, le cours donne en plus $E = \operatorname{Vect}(\mathbf{1}) \oplus H$.
+:::
+
+## Question 3 : Un hyperplan dont l’orthogonal est nul
+
+::: methode
+Soit $g \in K^\perp$. On ne peut pas tester $g$ contre lui-même, car $g$ n’est pas forcément dans $K$. On fabrique à partir de $g$ un élément de $K$ dont le produit avec $g$ est positif : $h(t) = t\,g(t)$ s’annule en $0$, et $g h = t\,g^2 \ge 0$.
+:::
+
+::: etape Le test
+$h$ est continue et $h(0) = 0$ : $h \in K$. Comme $g \in K^\perp$,
+$$\langle g, h \rangle = \int_0^1 t\,g(t)^2\,\mathrm{d}t = 0.$$
+:::
+
+::: etape La conclusion
+La fonction $t \mapsto t\,g(t)^2$ est continue, positive, d’intégrale nulle sur $[0\,;1]$ : elle est nulle. Donc $g(t) = 0$ pour tout $t \in \left]0\,;1\right]$, et, par continuité en $0$, $g(0) = \lim_{t \to 0} g(t) = 0$.
+:::
+
+::: resultat
+$K^\perp = \{0\}$.
+:::
+
+::: attention
+Le facteur $t$ est indispensable : il fait entrer $h$ dans $K$, tout en gardant le produit $gh$ positif. Il s’annule seulement en $0$, et c’est la continuité de $g$ qui règle ce point.
+:::
+
+## Question 4 : Ce que la dimension finie garantissait
+
+::: methode
+On compare avec les résultats du cours valables pour un sous-espace de dimension finie, ou dans un espace euclidien : $E = F \oplus F^\perp$, $\big(F^\perp\big)^\perp = F$, existence d’un vecteur normal pour un hyperplan.
+:::
+
+::: etape Les trois défauts
+- $K \oplus K^\perp = K \oplus \{0\} = K$, et $K \ne E$ car $\mathbf{1} \notin K$.
+- $\big(K^\perp\big)^\perp = \{0\}^\perp = E \ne K$.
+- Si $u \ne 0$ était un vecteur normal à $K$, c’est-à-dire $K = u^\perp$, alors $u$ serait orthogonal à tout élément de $K$ : $u \in K^\perp = \{0\}$, ce qui est absurde.
+:::
+
+::: etape L’hypothèse en défaut
+Le théorème du supplémentaire orthogonal demande que $F$ soit **de dimension finie**. Or $K$ est de dimension infinie : il contient la famille libre infinie $(t \mapsto t^k)_{k \ge 1}$. De même, $\big(F^\perp\big)^\perp = F$ et l’existence d’un vecteur normal ont été démontrées dans un espace **euclidien**, et $E$ ne l’est pas.
+:::
+
+::: resultat
+$K \oplus K^\perp = K \ne E$, $\big(K^\perp\big)^\perp = E \ne K$, et $K$ n’a pas de vecteur normal : la dimension finie est indispensable. L’hyperplan $H$, lui, a un vecteur normal : en dimension infinie, certains hyperplans en ont un, d’autres non.
+:::
+
+## Question 5 : Une distance nulle, mais non atteinte
+
+::: methode
+On calcule $\|\mathbf{1} - f_n\|^2$ en découpant l’intégrale en $\frac{1}{n}$, puis on encadre $d(\mathbf{1}, K)$. Pour la non-existence d’un point qui réalise la distance, on raisonne par l’absurde.
+:::
+
+::: etape a) $f_n \in K$ et le calcul
+$f_n$ est continue, comme minimum de deux fonctions continues, et $f_n(0) = \min(0, 1) = 0$ : $f_n \in K$. De plus $1 - f_n(t) = 1 - nt$ pour $t \le \frac{1}{n}$, et $0$ ensuite :
+$$
+\begin{aligned}
+\|\mathbf{1} - f_n\|^2 &= \int_0^{1/n} (1 - nt)^2\,\mathrm{d}t \\
+&= \left[-\frac{(1 - nt)^3}{3n}\right]_0^{1/n} \\
+&= \frac{1}{3n}.
+\end{aligned}
+$$
+Donc $\|\mathbf{1} - f_n\| = \dfrac{1}{\sqrt{3n}}$.
+:::
+
+::: etape b) La distance
+Pour tout $n \ge 1$, $0 \le d(\mathbf{1}, K) \le \|\mathbf{1} - f_n\| = \dfrac{1}{\sqrt{3n}}$. En faisant tendre $n$ vers $+\infty$ : $d(\mathbf{1}, K) = 0$.
+:::
+
+::: etape b) Elle n’est pas atteinte
+S’il existait $f \in K$ tel que $\|\mathbf{1} - f\| = 0$, on aurait $f = \mathbf{1}$, donc $f(0) = 1$ : contradiction avec $f \in K$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\|\mathbf{1} - f_n\| = \dfrac{1}{\sqrt{3n}}$, $d(\mathbf{1}, K) = 0$, et aucun élément de $K$ ne réalise cette distance : $\mathbf{1}$ n’a pas de projeté orthogonal sur $K$.
+:::
+
+::: retenir
+Pour un sous-espace de dimension infinie, la borne inférieure qui définit la distance peut ne pas être atteinte : le théorème « le projeté réalise la distance » repose sur la dimension finie de $F$. Ici, des fonctions de $K$ approchent $\mathbf{1}$ d’aussi près que l’on veut en moyenne quadratique, tout en restant nulles en $0$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $H = \operatorname{Ker}\big(f \mapsto \int_0^1 f\big)$ et $K = \operatorname{Ker}\big(f \mapsto f(0)\big)$, noyaux de formes linéaires non nulles.
+2. $\int_0^1 f = \langle f, \mathbf{1} \rangle$ donne $H = \mathbf{1}^\perp$ ; pour $g \in H^\perp$, $k = g - \big(\int_0^1 g\big)\mathbf{1}$ vérifie $\|k\|^2 = 0$, donc $H^\perp = \operatorname{Vect}(\mathbf{1})$.
+3. Avec $h(t) = t\,g(t) \in K$ : $\int_0^1 t\,g(t)^2\,\mathrm{d}t = 0$, donc $g = 0$.
+4. $K \oplus K^\perp = K \ne E$, $\big(K^\perp\big)^\perp = E$, pas de vecteur normal ; $K$ est de dimension infinie.
+5. a) $\|\mathbf{1} - f_n\| = \dfrac{1}{\sqrt{3n}}$. b) $d(\mathbf{1}, K) = 0$, non atteinte car $\mathbf{1} \notin K$.
+
+===
+
+=== Approfondissement - La droite des moindres carrés : une projection orthogonale dans ℝⁿ
+Id: 5774
+Difficulté: hard
+Image: v1_n475_ex5774_1_n9_nuage.png,v1_n475_ex5774_2_n9_projection.png,v1_n475_ex5774_3_n9_droite.png
+
+Énoncé: <!-- optitab:1 -->
+On dispose de $n \ge 2$ mesures $(x_1, y_1), \dots, (x_n, y_n)$, les $x_i$ n’étant pas tous égaux. On cherche la droite d’équation $y = ax + b$ qui passe « au plus près » des points $M_i(x_i, y_i)$, au sens où la somme des carrés des écarts verticaux
+$$S(a, b) = \sum_{i=1}^{n} \big(y_i - ax_i - b\big)^2$$
+est minimale. Dans $\mathbb{R}^n$ muni du produit scalaire canonique, on note $X = (x_1, \dots, x_n)$, $Y = (y_1, \dots, y_n)$, $U = (1, \dots, 1)$, ainsi que $\bar{x} = \dfrac{1}{n}\sum x_i$ et $\bar{y} = \dfrac{1}{n}\sum y_i$ les moyennes. Pour les questions 4 et 5, on utilisera les mesures suivantes.
+
+| $x_i$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|---|---|---|---|---|---|
+| $y_i$ | $2$ | $3$ | $5$ | $6$ | $9$ |
+
+[IMAGE_1]
+
+1. Écrire $S(a, b)$ comme le carré d’une distance dans $\mathbb{R}^n$. Montrer que la famille $(U, X)$ est libre, et en déduire que $S$ atteint son minimum en un unique couple $(\hat{a}, \hat{b})$.
+2. Montrer que $\big(U, X - \bar{x}U\big)$ est une base orthogonale du plan $F = \operatorname{Vect}(U, X)$. En déduire que
+   $$\hat{a} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}$$
+   et que $\hat{b} = \bar{y} - \hat{a}\bar{x}$. Que peut-on dire du point moyen $G(\bar{x}, \bar{y})$ ?
+3. On note $\hat{Y} = \hat{a}X + \hat{b}U$, de coordonnées $\hat{y}_i = \hat{a}x_i + \hat{b}$, et $R = Y - \hat{Y}$, de coordonnées $r_i$ (les **résidus**).
+   - a) Montrer que $\sum_{i=1}^{n} r_i = 0$.
+   - b) Montrer que
+   $$\sum_{i=1}^{n} (y_i - \bar{y})^2 = \sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2 + \sum_{i=1}^{n} r_i^2.$$
+   - c) On suppose les $y_i$ non tous égaux, et l’on pose $\rho = \dfrac{\sum (\hat{y}_i - \bar{y})^2}{\sum (y_i - \bar{y})^2}$. Montrer que $0 \le \rho \le 1$, et que $\rho = 1$ si et seulement si les points $M_i$ sont alignés.
+4. Application aux mesures du tableau : calculer $\hat{a}$, $\hat{b}$, le minimum de $S$ et le rapport $\rho$.
+5. Écrire une fonction Python `moindres_carres(xs, ys)` qui renvoie $\hat{a}$, $\hat{b}$, le minimum de $S$ et $\rho$, et la tester sur les mesures de la question 4.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Un problème de projection
+
+::: methode
+Une somme de $n$ carrés est le carré d’une norme dans $\mathbb{R}^n$ ; ici le vecteur dont on prend la norme est $Y - (aX + bU)$, et $aX + bU$ parcourt le plan $F = \operatorname{Vect}(U, X)$. Minimiser $S$, c’est donc chercher le point de $F$ le plus proche de $Y$.
+:::
+
+::: etape $S$ est le carré d’une distance
+La $i$-ième coordonnée de $Y - aX - bU$ est $y_i - ax_i - b$. Donc
+$$
+\begin{aligned}
+S(a, b) &= \|Y - (aX + bU)\|^2 \\
+&= d\big(Y, aX + bU\big)^2.
+\end{aligned}
+$$
+:::
+
+::: etape La famille $(U, X)$ est libre
+Si $\lambda U + \mu X = 0$, alors $\lambda + \mu x_i = 0$ pour tout $i$. Si $\mu \ne 0$, tous les $x_i$ seraient égaux à $-\dfrac{\lambda}{\mu}$ : c’est exclu. Donc $\mu = 0$, puis $\lambda = 0$.
+:::
+
+::: etape Existence et unicité du minimum
+$F = \operatorname{Vect}(U, X)$ est de dimension $2$. D’après le cours, $\|Y - Z\|$, pour $Z \in F$, est minimal pour $Z = p_F(Y)$ et seulement pour lui. Comme $(X, U)$ est une base de $F$, il existe un unique couple $(\hat{a}, \hat{b})$ tel que $p_F(Y) = \hat{a}X + \hat{b}U$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$S(a, b) = \|Y - aX - bU\|^2$ ; son minimum est $d(Y, F)^2$, atteint pour l’unique couple $(\hat{a}, \hat{b})$ tel que $\hat{a}X + \hat{b}U = p_F(Y)$.
+:::
+
+## Question 2 : Une base orthogonale, puis les formules
+
+::: methode
+On orthogonalise $(U, X)$ par Gram-Schmidt : $X - \dfrac{\langle X, U \rangle}{\|U\|^2}U = X - \bar{x}U$, c’est-à-dire qu’on **centre** les $x_i$. Dans une base orthogonale, le projeté se calcule directement par la formule du cours.
+:::
+
+::: etape La base orthogonale
+$\|U\|^2 = n$ et $\langle X, U \rangle = \sum x_i = n\bar{x}$, donc
+$$\langle U, X - \bar{x}U \rangle = n\bar{x} - \bar{x}n = 0.$$
+$X - \bar{x}U$ n’est pas nul, car les $x_i$ ne sont pas tous égaux. Les familles $(U, X - \bar{x}U)$ et $(U, X)$ engendrent le même plan $F$ : on a seulement ajouté à $X$ un multiple de $U$. Deux vecteurs orthogonaux non nuls de $F$, de dimension $2$, forment une base orthogonale.
+:::
+
+::: etape Le projeté
+Notons $X' = X - \bar{x}U$, de coordonnées $x_i - \bar{x}$. La formule du projeté dans une base orthogonale donne
+$$
+\begin{aligned}
+p_F(Y) &= \frac{\langle Y, U \rangle}{\|U\|^2}\,U + \frac{\langle Y, X' \rangle}{\|X'\|^2}\,X' \\
+&= \bar{y}\,U + \hat{a}\,X'
+\end{aligned}
+$$
+avec $\hat{a} = \dfrac{\sum y_i(x_i - \bar{x})}{\sum (x_i - \bar{x})^2}$. Comme $\sum \bar{y}(x_i - \bar{x}) = \bar{y}\big(n\bar{x} - n\bar{x}\big) = 0$, on peut remplacer $y_i$ par $y_i - \bar{y}$ au numérateur.
+:::
+
+::: etape Identification de $\hat{a}$ et $\hat{b}$
+$p_F(Y) = \hat{a}X + (\bar{y} - \hat{a}\bar{x})U$. Par unicité des coordonnées dans la base $(X, U)$ de $F$, le coefficient de $X$ est $\hat{a}$ et celui de $U$ est $\hat{b} = \bar{y} - \hat{a}\bar{x}$.
+:::
+
+::: resultat
+$\hat{a} = \dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}$ et $\hat{b} = \bar{y} - \hat{a}\bar{x}$. Cette dernière égalité s’écrit $\bar{y} = \hat{a}\bar{x} + \hat{b}$ : la droite des moindres carrés passe par le point moyen $G(\bar{x}, \bar{y})$.
+:::
+
+::: retenir
+En statistique, le numérateur divisé par $n$ est la **covariance** des $x_i$ et des $y_i$, et le dénominateur divisé par $n$ est la **variance** des $x_i$ : $\hat{a}$ est leur quotient. Centrer les données, c’est faire un pas de Gram-Schmidt.
+:::
+
+## Question 3 : Résidus et décomposition des carrés
+
+::: methode
+Le résidu $R = Y - p_F(Y)$ est orthogonal à $F$, donc à $U$ : c’est la question a). Pour b), on écrit $Y - \bar{y}U$ comme la somme d’un vecteur de $F$ et du résidu, et l’on applique Pythagore.
+:::
+
+::: etape a) La somme des résidus
+$R \in F^\perp$ et $U \in F$, donc $\sum r_i = \langle R, U \rangle = 0$.
+:::
+
+::: etape b) Pythagore
+$Y - \bar{y}U = \big(\hat{Y} - \bar{y}U\big) + R$, où $\hat{Y} - \bar{y}U$ appartient à $F$ (combinaison de $X$ et $U$) et $R$ appartient à $F^\perp$. Ces deux vecteurs sont orthogonaux, donc
+$$\|Y - \bar{y}U\|^2 = \|\hat{Y} - \bar{y}U\|^2 + \|R\|^2,$$
+ce qui est l’égalité demandée, écrite coordonnée par coordonnée.
+:::
+
+::: etape c) Le rapport $\rho$
+Le dénominateur $\sum (y_i - \bar{y})^2$ est strictement positif, car les $y_i$ ne sont pas tous égaux. D’après b), $0 \le \sum (\hat{y}_i - \bar{y})^2 \le \sum (y_i - \bar{y})^2$, donc $0 \le \rho \le 1$, et
+$$
+\begin{aligned}
+\rho = 1 &\iff \|R\|^2 = 0 \iff Y = \hat{Y} \\
+&\iff \forall i,\ y_i = \hat{a}x_i + \hat{b}.
+\end{aligned}
+$$
+- Si $\rho = 1$, tous les points sont sur la droite $y = \hat{a}x + \hat{b}$.
+- Réciproquement, si les points sont alignés, ils sont sur une droite non verticale, car les $x_i$ ne sont pas tous égaux : $y_i = \alpha x_i + \beta$ pour tout $i$. Alors $S(\alpha, \beta) = 0$, donc le minimum de $S$ est nul : $\|R\|^2 = 0$ et $\rho = 1$.
+:::
+
+::: resultat
+$\sum r_i = 0$ ; $\sum (y_i - \bar{y})^2 = \sum (\hat{y}_i - \bar{y})^2 + \sum r_i^2$ ; $0 \le \rho \le 1$, et $\rho = 1$ si et seulement si les points sont alignés.
+:::
+
+::: retenir
+Pythagore dans $\mathbb{R}^n$ : « variation totale = variation expliquée par la droite + variation résiduelle ». Le rapport $\rho$, appelé **coefficient de détermination**, mesure la part expliquée : plus il est proche de $1$, plus les points sont proches d’être alignés.
+:::
+
+## Question 4 : Application numérique
+
+::: methode
+On centre les données, on calcule les deux sommes de la question 2, puis on utilise la décomposition de la question 3 pour contrôler le minimum.
+:::
+
+::: etape Les moyennes et les sommes
+$\bar{x} = \dfrac{15}{5} = 3$ et $\bar{y} = \dfrac{25}{5} = 5$.
+
+| $x_i - \bar{x}$ | $y_i - \bar{y}$ | produit |
+|---|---|---|
+| $-2$ | $-3$ | $6$ |
+| $-1$ | $-2$ | $2$ |
+| $0$ | $0$ | $0$ |
+| $1$ | $1$ | $1$ |
+| $2$ | $4$ | $8$ |
+
+La somme des produits vaut $17$, et la somme des carrés des $x_i - \bar{x}$ vaut $4 + 1 + 0 + 1 + 4 = 10$.
+:::
+
+::: etape La droite
+$\hat{a} = \dfrac{17}{10} = 1{,}7$ et $\hat{b} = 5 - 1{,}7 \times 3 = -0{,}1$ : la droite des moindres carrés a pour équation $y = 1{,}7x - 0{,}1$.
+:::
+
+::: etape Le minimum et le rapport $\rho$
+Les valeurs ajustées $\hat{y}_i = 1{,}7x_i - 0{,}1$ et les résidus $r_i = y_i - \hat{y}_i$ sont :
+
+| $x_i$ | $y_i$ | $\hat{y}_i$ | $r_i$ |
+|---|---|---|---|
+| $1$ | $2$ | $1{,}6$ | $0{,}4$ |
+| $2$ | $3$ | $3{,}3$ | $-0{,}3$ |
+| $3$ | $5$ | $5$ | $0$ |
+| $4$ | $6$ | $6{,}7$ | $-0{,}7$ |
+| $5$ | $9$ | $8{,}4$ | $0{,}6$ |
+
+La somme des résidus est nulle, comme prévu, et
+$$
+\begin{aligned}
+S(\hat{a}, \hat{b}) &= 0{,}16 + 0{,}09 + 0 \\
+&\quad + 0{,}49 + 0{,}36 = 1{,}1.
+\end{aligned}
+$$
+D’autre part, la somme des $(y_i - \bar{y})^2$ vaut $9 + 4 + 0 + 1 + 16 = 30$ et, comme $\hat{y}_i - \bar{y} = \hat{a}(x_i - \bar{x})$ :
+$$
+\begin{aligned}
+\sum (\hat{y}_i - \bar{y})^2 &= \hat{a}^2\sum (x_i - \bar{x})^2 \\
+&= 2{,}89 \times 10 = 28{,}9.
+\end{aligned}
+$$
+Contrôle : $28{,}9 + 1{,}1 = 30$. Enfin $\rho = \dfrac{28{,}9}{30} = \dfrac{289}{300} \approx 0{,}963$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$\hat{a} = 1{,}7$, $\hat{b} = -0{,}1$, $\min S = 1{,}1$ et $\rho = \dfrac{289}{300} \approx 0{,}963$.
+:::
+
+## Question 5 : Le programme
+
+::: methode
+On traduit directement les formules des questions 2 et 3 ; $\rho = 1 - \dfrac{\sum r_i^2}{\sum (y_i - \bar{y})^2}$ d’après la décomposition de la question 3.
+:::
+
+::: etape La fonction
+Elle calcule les moyennes, les deux sommes de la question 2, puis le minimum de $S$ et $\rho$ ; on la teste ensuite sur les mesures.
+:::
+
+```python
+def moindres_carres(xs, ys):
+    n = len(xs)
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    sxy = sum((x - mx) * (y - my)
+              for x, y
+              in zip(xs, ys))
+    sxx = sum((x - mx) ** 2
+              for x in xs)
+    a = sxy / sxx
+    b = my - a * mx
+    S = sum((y - a * x - b) ** 2
+            for x, y
+            in zip(xs, ys))
+    syy = sum((y - my) ** 2
+              for y in ys)
+    return a, b, S, 1 - S / syy
+
+xs = [1, 2, 3, 4, 5]
+ys = [2, 3, 5, 6, 9]
+res = moindres_carres(xs, ys)
+a, b, S, rho = res
+print(round(a, 4), round(b, 4))
+print(round(S, 4), round(rho, 4))
+```
+
+::: etape L’affichage
+Le programme affiche les valeurs arrondies à $10^{-4}$ :
+:::
+
+```console
+1.7 -0.1
+1.1 0.9633
+```
+
+::: resultat
+Le programme retrouve $\hat{a} = 1{,}7$, $\hat{b} = -0{,}1$, $\min S = 1{,}1$ et $\rho \approx 0{,}9633$.
+:::
+
+::: attention
+Les calculs en nombres flottants sont arrondis : $\hat{b}$ est calculé comme $-0{,}099\,999\,999\,999\,999\,6$ environ, d’où l’usage de `round` pour l’affichage. On n’utilise jamais un test d’égalité exacte sur de tels résultats.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $S(a, b) = \|Y - aX - bU\|^2$ ; $(U, X)$ libre car les $x_i$ ne sont pas tous égaux ; minimum $d(Y, F)^2$, atteint seulement pour $\hat{a}X + \hat{b}U = p_F(Y)$.
+2. $\langle U, X - \bar{x}U \rangle = 0$ ; $\hat{a} = \dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}$, $\hat{b} = \bar{y} - \hat{a}\bar{x}$ : la droite passe par $G$.
+3. a) $\sum r_i = \langle R, U \rangle = 0$. b) Pythagore pour $Y - \bar{y}U = \big(\hat{Y} - \bar{y}U\big) + R$. c) $0 \le \rho \le 1$, et $\rho = 1$ si et seulement si les points sont alignés.
+4. $\hat{a} = 1{,}7$, $\hat{b} = -0{,}1$, $\min S = 1{,}1$, $\rho = \dfrac{289}{300} \approx 0{,}963$.
+5. Le programme affiche `1.7 -0.1` puis `1.1 0.9633`.
+
+===
+
+=== Découverte - Calculer avec la norme : parallélogramme, normes non euclidiennes, barycentre et segment
+Id: 5768
+Difficulté: easy
+Image: v1_n475_ex5768_1_n3_para_enonce.png,v1_n475_ex5768_2_n3_para_corrige.png,v1_n475_ex5768_3_n3_boules.png,v1_n475_ex5768_4_n3_barycentre.png,v1_n475_ex5768_5_n3_segment.png
+
+Énoncé: <!-- optitab:1 -->
+Dans les questions 1, 3 et 4, $E$ est un espace préhilbertien réel, de produit scalaire $\langle \cdot, \cdot \rangle$ et de norme $\|\cdot\|$.
+
+1. Soient $x$ et $y$ deux vecteurs de $E$ tels que $\|x\| = 3$, $\|y\| = 2$ et $\|x + y\| = 4$. Calculer $\|x - y\|$, puis $\langle x, y \rangle$, puis le cosinus de l’écart angulaire de $x$ et $y$.
+
+[IMAGE_1]
+
+2. Sur $\mathbb{R}^2$, on pose $N_1(x) = |x_1| + |x_2|$ et $N_\infty(x) = \max\big(|x_1|, |x_2|\big)$. On admet que ce sont des normes, c’est-à-dire qu’elles vérifient la séparation, l’homogénéité et l’inégalité triangulaire. Montrer qu’aucun produit scalaire sur $\mathbb{R}^2$ n’a pour norme associée $N_1$, puis qu’aucun n’a pour norme associée $N_\infty$.
+3. Soient $a_1, \dots, a_m$ des vecteurs de $E$ ($m \ge 1$) et $g = \dfrac{1}{m}(a_1 + \cdots + a_m)$ leur isobarycentre.
+   - a) Montrer que, pour tout $x \in E$ :
+   $$
+   \begin{aligned}
+   \sum_{k=1}^{m} \|x - a_k\|^2 &= m\|x - g\|^2 \\
+   &\quad + \sum_{k=1}^{m} \|g - a_k\|^2.
+   \end{aligned}
+   $$
+   - b) En déduire que la fonction $x \mapsto \sum_{k=1}^{m} \|x - a_k\|^2$ atteint un minimum en un unique point, que l’on précisera.
+   - c) Application : dans $\mathcal{C}\big([0\,;1], \mathbb{R}\big)$ muni de $\langle f, h \rangle = \int_0^1 fh$, déterminer la fonction $f$ qui minimise $\|f - u_0\|^2 + \|f - u_1\|^2 + \|f - u_2\|^2$, où $u_0(t) = 1$, $u_1(t) = t$ et $u_2(t) = t^2$, ainsi que la valeur de ce minimum.
+4. Soient $a$ et $b$ deux vecteurs distincts de $E$. Montrer que
+   $$\|x - a\| + \|x - b\| = \|a - b\|$$
+   si et seulement si $x$ appartient au segment $[a, b] = \{(1 - t)a + tb \mid t \in [0\,;1]\}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Trois longueurs donnent la quatrième et l’angle
+
+::: methode
+L’identité du parallélogramme relie les deux diagonales $\|x + y\|$, $\|x - y\|$ aux côtés $\|x\|$, $\|y\|$ : trois longueurs connues donnent la quatrième. La polarisation donne ensuite le produit scalaire.
+:::
+
+::: etape La seconde diagonale
+$$
+\begin{aligned}
+\|x - y\|^2 &= 2\|x\|^2 + 2\|y\|^2 \\
+&\quad - \|x + y\|^2 \\
+&= 18 + 8 - 16 = 10.
+\end{aligned}
+$$
+:::
+
+::: etape Le produit scalaire
+$$
+\begin{aligned}
+\langle x, y \rangle &= \frac{1}{4}\Big(\|x + y\|^2 - \|x - y\|^2\Big) \\
+&= \frac{16 - 10}{4} = \frac{3}{2}.
+\end{aligned}
+$$
+Contrôle avec l’autre formule : $\dfrac{1}{2}(16 - 9 - 4) = \dfrac{3}{2}$.
+:::
+
+::: etape L’angle
+$$\cos\theta = \frac{\langle x, y \rangle}{\|x\|\,\|y\|} = \frac{3/2}{6} = \frac{1}{4}.$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\|x - y\| = \sqrt{10}$, $\langle x, y \rangle = \dfrac{3}{2}$ et $\cos\theta = \dfrac{1}{4}$, soit $\theta = \arccos\dfrac{1}{4} \approx 1{,}32$ rad.
+:::
+
+::: retenir
+Dans un espace préhilbertien, la connaissance des longueurs détermine les produits scalaires, donc les angles : c’est la polarisation, version abstraite de la formule d’Al-Kashi.
+:::
+
+## Question 2 : Deux normes qui ne viennent pas d’un produit scalaire
+
+::: methode
+Une norme associée à un produit scalaire vérifie l’identité du parallélogramme pour **tous** les vecteurs $x$, $y$. Il suffit donc d’un seul couple de vecteurs pour lequel cette identité est fausse ; on essaie les vecteurs les plus simples, $e_1 = (1, 0)$ et $e_2 = (0, 1)$.
+:::
+
+::: etape Pour $N_1$
+$N_1(e_1) = N_1(e_2) = 1$ et $N_1(e_1 + e_2) = N_1(e_1 - e_2) = 2$. Donc
+$$N_1(e_1 + e_2)^2 + N_1(e_1 - e_2)^2 = 8,$$
+alors que $2N_1(e_1)^2 + 2N_1(e_2)^2 = 4$.
+:::
+
+::: etape Pour $N_\infty$
+$N_\infty(e_1) = N_\infty(e_2) = 1$ et $N_\infty(e_1 + e_2) = N_\infty(e_1 - e_2) = 1$. Donc
+$$N_\infty(e_1 + e_2)^2 + N_\infty(e_1 - e_2)^2 = 2,$$
+alors que $2N_\infty(e_1)^2 + 2N_\infty(e_2)^2 = 4$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+L’identité du parallélogramme est fausse pour $N_1$ et pour $N_\infty$ avec $x = e_1$ et $y = e_2$ : aucune de ces deux normes n’est associée à un produit scalaire.
+:::
+
+::: attention
+Toute norme associée à un produit scalaire est une norme, mais la réciproque est fausse. Sur la figure, les « cercles unité » de $N_1$ et de $N_\infty$ sont des carrés, alors que le cercle unité de la norme associée au produit scalaire canonique est un vrai cercle.
+:::
+
+## Question 3 : Le point le plus proche de plusieurs points
+
+::: methode
+On fait apparaître $g$ dans chaque vecteur : $x - a_k = (x - g) + (g - a_k)$. On développe chaque carré par l’identité remarquable ; les doubles produits se compensent, car la somme des $g - a_k$ est nulle par définition de $g$.
+:::
+
+::: etape a) Le développement
+Pour chaque $k$ :
+$$
+\begin{aligned}
+\|x - a_k\|^2 &= \|x - g\|^2 + \|g - a_k\|^2 \\
+&\quad + 2\langle x - g, g - a_k \rangle.
+\end{aligned}
+$$
+On somme sur $k$ ; par linéarité à droite,
+$$
+\begin{aligned}
+&\sum_{k=1}^{m} \langle x - g, g - a_k \rangle \\
+&= \Big\langle x - g, mg - \sum_{k=1}^{m} a_k \Big\rangle \\
+&= \langle x - g, 0_E \rangle = 0,
+\end{aligned}
+$$
+car $mg = a_1 + \cdots + a_m$. Il reste l’égalité annoncée.
+:::
+
+::: etape b) Le minimum
+Le terme $\sum \|g - a_k\|^2$ ne dépend pas de $x$, et $m\|x - g\|^2 \ge 0$, avec égalité si et seulement si $x = g$. Donc la fonction atteint son minimum, $\sum \|g - a_k\|^2$, en $x = g$ et seulement en ce point.
+:::
+
+::: etape c) L’application
+On applique b) avec $m = 3$ et les « points » $u_0$, $u_1$, $u_2$ : la fonction cherchée est leur isobarycentre $g = \dfrac{1}{3}(u_0 + u_1 + u_2)$, c’est-à-dire $f = g$, avec $g(t) = \dfrac{1 + t + t^2}{3}$. Pour calculer le minimum, on applique a) avec $x$ égal à la fonction nulle :
+$$\sum_{k=0}^{2} \|g - u_k\|^2 = \sum_{k=0}^{2} \|u_k\|^2 - 3\|g\|^2.$$
+Or
+$$
+\begin{aligned}
+\sum_{k=0}^{2} \|u_k\|^2 &= 1 + \frac{1}{3} + \frac{1}{5} = \frac{23}{15}
+\end{aligned}
+$$
+et, en développant $(1 + t + t^2)^2$ :
+$$
+\begin{aligned}
+\|g\|^2 &= \frac{1}{9}\int_0^1 \big(1 + 2t + 3t^2 \\
+&\quad + 2t^3 + t^4\big)\,\mathrm{d}t \\
+&= \frac{1}{9}\left(1 + 1 + 1 + \frac{1}{2} + \frac{1}{5}\right) \\
+&= \frac{37}{90}.
+\end{aligned}
+$$
+Le minimum vaut $\dfrac{23}{15} - \dfrac{37}{30} = \dfrac{9}{30} = \dfrac{3}{10}$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+- a) L’identité est démontrée : les doubles produits s’annulent.
+- b) Le minimum est atteint en $x = g$ seulement.
+- c) Le minimum est atteint pour $f : t \mapsto \dfrac{1 + t + t^2}{3}$ seulement, et il vaut $\dfrac{3}{10}$.
+:::
+
+::: retenir
+Insérer un point bien choisi, $x - a = (x - g) + (g - a)$, puis développer, est une technique générale : les doubles produits disparaissent dès que le point inséré est « centré ». Le même calcul vaut pour des vecteurs du plan et pour des fonctions.
+:::
+
+## Question 4 : Égalité dans l’inégalité triangulaire
+
+::: methode
+On applique l’inégalité triangulaire aux vecteurs $u = x - a$ et $v = b - x$, dont la somme est $b - a$ ; le cas d’égalité du cours dit quand $\|u\| + \|v\| = \|u + v\|$.
+:::
+
+::: etape Si $x \in [a, b]$
+Si $x = (1 - t)a + tb$ avec $t \in [0\,;1]$, alors $x - a = t(b - a)$ et $b - x = (1 - t)(b - a)$, avec $t \ge 0$ et $1 - t \ge 0$ :
+$$
+\begin{aligned}
+&\|x - a\| + \|x - b\| \\
+&= t\|b - a\| + (1 - t)\|b - a\| \\
+&= \|a - b\|.
+\end{aligned}
+$$
+:::
+
+::: etape Réciproquement
+Supposons $\|x - a\| + \|b - x\| = \|b - a\|$, c’est-à-dire $\|u\| + \|v\| = \|u + v\|$. D’après le cas d’égalité de l’inégalité triangulaire, $u = 0_E$, ou bien $v = \lambda u$ avec $\lambda \ge 0$.
+- Si $u = 0_E$, alors $x = a$, qui est dans le segment ($t = 0$).
+- Sinon, $b - x = \lambda(x - a)$, d’où $(1 + \lambda)x = b + \lambda a$ et
+$$
+\begin{aligned}
+x &= \frac{\lambda}{1 + \lambda}\,a + \frac{1}{1 + \lambda}\,b \\
+&= (1 - t)a + tb,
+\end{aligned}
+$$
+avec $t = \dfrac{1}{1 + \lambda}$, qui appartient à $\left]0\,;1\right]$ car $\lambda \ge 0$.
+:::
+
+[IMAGE_5]
+
+::: resultat
+$\|x - a\| + \|x - b\| = \|a - b\|$ si et seulement si $x \in [a, b]$.
+:::
+
+::: retenir
+Le cas d’égalité de l’inégalité triangulaire caractérise l’alignement « dans le bon ordre ». Si $x$ est hors du segment, le chemin de $a$ à $b$ qui passe par $x$ est strictement plus long que le chemin direct.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\|x - y\| = \sqrt{10}$, $\langle x, y \rangle = \dfrac{3}{2}$, $\cos\theta = \dfrac{1}{4}$.
+2. Avec $e_1$ et $e_2$, l’identité du parallélogramme donne $8 \ne 4$ pour $N_1$ et $2 \ne 4$ pour $N_\infty$.
+3. a) On écrit $x - a_k = (x - g) + (g - a_k)$ et les doubles produits s’annulent. b) Minimum en $x = g$ seulement. c) $f(t) = \dfrac{1 + t + t^2}{3}$, minimum $\dfrac{3}{10}$.
+4. Inégalité triangulaire pour $x - a$ et $b - x$, et son cas d’égalité : $x \in [a, b]$.
+
+===
+
+=== Découverte - Dans l’espace : vecteur normal, projections sur une droite et sur un plan, distances
+Id: 5767
+Difficulté: easy
+Image: v1_n475_ex5767_1_n2_enonce.png,v1_n475_ex5767_2_n2_corrige.png,v1_n475_ex5767_3_n2_cone.png
+
+Énoncé: <!-- optitab:1 -->
+Dans $\mathbb{R}^3$ muni du produit scalaire canonique, on considère le vecteur $n = (2, 3, 6)$, la droite $D = \operatorname{Vect}(n)$, le plan $P$ d’équation $2x + 3y + 6z = 0$ et le vecteur $a = (8, 5, 3)$.
+
+[IMAGE_1]
+
+1. Montrer que $P = D^\perp$ et que $D = P^\perp$. Vérifier que $b = (6, 2, -3)$ appartient à $P$, puis déterminer un vecteur $c$ tel que $(b, c)$ soit une base orthogonale de $P$.
+2. Calculer $\|a\|$, $\|n\|$ et l’écart angulaire des vecteurs $a$ et $n$.
+3. Calculer les projetés orthogonaux $p_D(a)$ et $p_P(a)$, puis les distances $d(a, D)$ et $d(a, P)$. Vérifier le théorème de Pythagore sur cet exemple.
+4. Déterminer l’ensemble $\mathcal{C}$ des vecteurs $x$ de $\mathbb{R}^3$ tels que $d(x, P) = d(x, D)$ : en donner une équation et une description géométrique. Le vecteur $a$ appartient-il à $\mathcal{C}$ ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Le plan $P$ et la droite $D$ sont orthogonaux l’un de l’autre
+
+::: methode
+L’équation de $P$ s’écrit $\langle x, n \rangle = 0$ : c’est la définition de $D^\perp$. Pour l’autre égalité, on utilise $\big(F^\perp\big)^\perp = F$, valable en dimension finie. Pour compléter $b$, on cherche $c$ orthogonal à la fois à $n$ (pour être dans $P$) et à $b$.
+:::
+
+::: etape $P = D^\perp$, puis $D = P^\perp$
+Un vecteur $x = (x_1, x_2, x_3)$ appartient à $D^\perp = \operatorname{Vect}(n)^\perp$ si et seulement si $\langle x, n \rangle = 0$, c’est-à-dire $2x_1 + 3x_2 + 6x_3 = 0$ : donc $D^\perp = P$. Comme $\mathbb{R}^3$ est de dimension finie, $P^\perp = \big(D^\perp\big)^\perp = D$.
+:::
+
+::: etape Une base orthogonale de $P$
+$\langle b, n \rangle = 12 + 6 - 18 = 0$, donc $b \in P$. On cherche $c = (c_1, c_2, c_3)$ tel que $\langle c, n \rangle = 0$ et $\langle c, b \rangle = 0$ :
+$$
+\begin{cases}
+2c_1 + 3c_2 + 6c_3 = 0 \\
+6c_1 + 2c_2 - 3c_3 = 0
+\end{cases}
+$$
+En retranchant la seconde équation de la première multipliée par $3$, on obtient $7c_2 + 21c_3 = 0$, soit $c_2 = -3c_3$ ; puis $2c_1 - 9c_3 + 6c_3 = 0$ donne $c_1 = \dfrac{3}{2}c_3$. Avec $c_3 = 2$ : $c = (3, -6, 2)$. Contrôle : $6 - 18 + 12 = 0$ et $18 - 12 - 6 = 0$.
+:::
+
+::: resultat
+$P = D^\perp$ et $D = P^\perp$. Les vecteurs $b = (6, 2, -3)$ et $c = (3, -6, 2)$ sont non nuls et orthogonaux, donc libres ; ils sont dans le plan $P$, de dimension $2$ : $(b, c)$ est une base orthogonale de $P$.
+:::
+
+::: retenir
+Ici $\|n\| = \|b\| = \|c\| = 7$ : la famille $\left(\dfrac{n}{7}, \dfrac{b}{7}, \dfrac{c}{7}\right)$ est une base orthonormée de $\mathbb{R}^3$ adaptée à la décomposition $\mathbb{R}^3 = D \oplus P$.
+:::
+
+## Question 2 : Normes et angle
+
+::: methode
+L’écart angulaire $\theta \in [0\,;\pi]$ est défini par $\cos\theta = \dfrac{\langle a, n \rangle}{\|a\|\,\|n\|}$.
+:::
+
+::: etape Les calculs
+$$
+\begin{aligned}
+\|a\|^2 &= 64 + 25 + 9 = 98 \\
+\|n\|^2 &= 4 + 9 + 36 = 49 \\
+\langle a, n \rangle &= 16 + 15 + 18 = 49
+\end{aligned}
+$$
+Donc $\|a\| = 7\sqrt{2}$, $\|n\| = 7$, et
+$$\cos\theta = \frac{49}{7\sqrt{2} \times 7} = \frac{1}{\sqrt{2}}.$$
+:::
+
+::: resultat
+$\|a\| = 7\sqrt{2}$, $\|n\| = 7$, et l’écart angulaire de $a$ et $n$ est $\theta = \dfrac{\pi}{4}$.
+:::
+
+## Question 3 : Projetés et distances
+
+::: methode
+Sur la droite $D = \operatorname{Vect}(n)$, on applique la formule $p_D(a) = \dfrac{\langle a, n \rangle}{\|n\|^2}n$. Le plan $P = n^\perp$ est le supplémentaire orthogonal de $D$, donc $p_P(a) = a - p_D(a)$. Enfin, la distance de $a$ à un sous-espace est la norme de la composante de $a$ sur le supplémentaire orthogonal.
+:::
+
+::: etape Les projetés
+$$p_D(a) = \frac{49}{49}\,n = (2, 3, 6)$$
+$$p_P(a) = a - p_D(a) = (6, 2, -3)$$
+On reconnaît $p_P(a) = b$, qui est bien dans $P$.
+:::
+
+::: etape Les distances
+$$
+\begin{aligned}
+d(a, P) &= \|a - p_P(a)\| = \|p_D(a)\| \\
+&= \|n\| = 7
+\end{aligned}
+$$
+C’est aussi $\dfrac{|\langle a, n \rangle|}{\|n\|} = \dfrac{49}{7}$. De même :
+$$
+\begin{aligned}
+d(a, D) &= \|a - p_D(a)\| = \|p_P(a)\| \\
+&= \|b\| = 7
+\end{aligned}
+$$
+:::
+
+::: etape Pythagore
+$p_D(a)$ et $p_P(a)$ sont orthogonaux, et leur somme est $a$ :
+$$
+\begin{aligned}
+\|a\|^2 &= \|p_D(a)\|^2 + \|p_P(a)\|^2 \\
+&= 49 + 49 = 98.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$p_D(a) = (2, 3, 6)$, $p_P(a) = (6, 2, -3)$, et $d(a, D) = d(a, P) = 7$.
+:::
+
+::: retenir
+$a = p_D(a) + p_P(a)$ est la décomposition de $a$ sur $\mathbb{R}^3 = D \oplus P$. La distance de $a$ à l’un des deux sous-espaces est la norme de sa composante sur l’autre.
+:::
+
+## Question 4 : Les vecteurs à égale distance de $P$ et de $D$
+
+::: methode
+On exprime les deux distances à l’aide du seul nombre $\langle x, n \rangle$ et de $\|x\|$, grâce à la question 3 : $d(x, P)^2 = \dfrac{\langle x, n \rangle^2}{\|n\|^2}$ et $d(x, D)^2 = \|x\|^2 - \dfrac{\langle x, n \rangle^2}{\|n\|^2}$.
+:::
+
+::: etape L’équation
+Deux distances, positives, sont égales si et seulement si leurs carrés le sont :
+$$
+\begin{aligned}
+&d(x, P) = d(x, D) \\
+&\iff \frac{\langle x, n \rangle^2}{49} = \|x\|^2 - \frac{\langle x, n \rangle^2}{49} \\
+&\iff 2\langle x, n \rangle^2 = 49\|x\|^2.
+\end{aligned}
+$$
+Avec $x = (x_1, x_2, x_3)$, l’équation de $\mathcal{C}$ est donc
+$$
+\begin{aligned}
+&2(2x_1 + 3x_2 + 6x_3)^2 \\
+&= 49\big(x_1^2 + x_2^2 + x_3^2\big).
+\end{aligned}
+$$
+:::
+
+::: etape Description géométrique
+Le vecteur nul convient. Pour $x \ne 0$, notons $\theta$ l’écart angulaire de $x$ et $n$ ; l’équation s’écrit
+$$\cos^2\theta = \frac{\langle x, n \rangle^2}{\|x\|^2\|n\|^2} = \frac{1}{2},$$
+c’est-à-dire $\theta = \dfrac{\pi}{4}$ ou $\theta = \dfrac{3\pi}{4}$ : la droite engendrée par $x$ fait un angle de $\dfrac{\pi}{4}$ avec la droite $D$. L’ensemble $\mathcal{C}$ est le **cône de révolution** d’axe $D$ et de demi-angle au sommet $\dfrac{\pi}{4}$.
+:::
+
+::: etape Le cas de $a$
+D’après la question 2, l’écart angulaire de $a$ et $n$ vaut $\dfrac{\pi}{4}$ : $a \in \mathcal{C}$, ce que confirme la question 3, où $d(a, P) = d(a, D) = 7$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$\mathcal{C}$ a pour équation $2\langle x, n \rangle^2 = 49\|x\|^2$, c’est-à-dire
+$$
+\begin{aligned}
+&2(2x_1 + 3x_2 + 6x_3)^2 \\
+&= 49\big(x_1^2 + x_2^2 + x_3^2\big) :
+\end{aligned}
+$$
+c’est le cône de révolution d’axe $D$ et de demi-angle $\dfrac{\pi}{4}$. Le vecteur $a$ lui appartient.
+:::
+
+::: attention
+$\mathcal{C}$ n’est pas un sous-espace vectoriel. Le vecteur $a' = n - b = (-4, 1, 9)$ lui appartient aussi ($\langle a', n \rangle = 49$ et $\|a'\|^2 = 98$), mais $a + a' = 2n$ est sur l’axe : $d(2n, D) = 0$ alors que $d(2n, P) = 14$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $P = D^\perp$ car l’équation de $P$ est $\langle x, n \rangle = 0$, et $D = \big(D^\perp\big)^\perp = P^\perp$ ; $c = (3, -6, 2)$.
+2. $\|a\| = 7\sqrt{2}$, $\|n\| = 7$, $\langle a, n \rangle = 49$ : écart angulaire $\dfrac{\pi}{4}$.
+3. $p_D(a) = (2, 3, 6)$, $p_P(a) = (6, 2, -3)$, $d(a, D) = d(a, P) = 7$ ; $98 = 49 + 49$.
+4. $\mathcal{C} : 2\langle x, n \rangle^2 = 49\|x\|^2$, cône d’axe $D$ et de demi-angle $\dfrac{\pi}{4}$ ; $a \in \mathcal{C}$.
+
+===
+
+=== Découverte - Gram-Schmidt dans ℝ₂[X] : base orthonormée, coordonnées et meilleure approximation de t²
+Id: 5769
+Difficulté: easy
+Image: v1_n475_ex5769_1_n4_enonce.png,v1_n475_ex5769_2_n4_bon.png,v1_n475_ex5769_3_n4_approx.png
+
+Énoncé: <!-- optitab:1 -->
+On munit $\mathbb{R}_2[X]$ du produit scalaire $\langle P, Q \rangle = \displaystyle\int_0^1 P(t)Q(t)\,\mathrm{d}t$.
+
+1. Calculer $\langle X^i, X^j \rangle$ pour $i, j \in \{0, 1, 2\}$. La base canonique $(1, X, X^2)$ est-elle orthogonale ?
+2. Appliquer l’algorithme de Gram-Schmidt à la famille $(1, X, X^2)$ : donner les vecteurs $w_0$, $w_1$, $w_2$ obtenus avant normalisation, puis la base orthonormée $(e_0, e_1, e_2)$.
+3. Calculer les coordonnées de $X^2$ dans la base $(e_0, e_1, e_2)$, et vérifier sur cet exemple l’expression de la norme dans une base orthonormée.
+4. En déduire le couple $(a, b)$ de réels qui minimise
+   $$\int_0^1 \big(t^2 - a - bt\big)^2\,\mathrm{d}t,$$
+   ainsi que la valeur de ce minimum.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Les produits scalaires des monômes
+
+::: methode
+Tous les produits scalaires de l’exercice se ramènent à $\int_0^1 t^k\,\mathrm{d}t = \dfrac{1}{k + 1}$ : on les calcule une fois pour toutes.
+:::
+
+::: etape Le tableau
+$\langle X^i, X^j \rangle = \displaystyle\int_0^1 t^{i+j}\,\mathrm{d}t = \frac{1}{i + j + 1}$, d’où :
+
+| $\langle \cdot, \cdot \rangle$ | $1$ | $X$ | $X^2$ |
+|---|---|---|---|
+| $1$ | $1$ | $\frac{1}{2}$ | $\frac{1}{3}$ |
+| $X$ | $\frac{1}{2}$ | $\frac{1}{3}$ | $\frac{1}{4}$ |
+| $X^2$ | $\frac{1}{3}$ | $\frac{1}{4}$ | $\frac{1}{5}$ |
+:::
+
+::: resultat
+$\langle X^i, X^j \rangle = \dfrac{1}{i + j + 1}$ ; aucun de ces produits scalaires n’est nul : la base canonique n’est pas orthogonale.
+:::
+
+::: retenir
+Deux fonctions positives sur $[0\,;1]$ et non nulles ne sont jamais orthogonales pour ce produit scalaire : l’intégrale de leur produit est strictement positive. Pour obtenir une base orthogonale, il faut des polynômes qui changent de signe : c’est ce que fabrique Gram-Schmidt.
+:::
+
+## Question 2 : L’algorithme de Gram-Schmidt
+
+::: methode
+On travaille avec les vecteurs non normalisés : $w_k = v_k - \sum_{i \lt k} \dfrac{\langle v_k, w_i \rangle}{\|w_i\|^2}\,w_i$, avec $v_0 = 1$, $v_1 = X$, $v_2 = X^2$, et l’on lit les intégrales dans le tableau de la question 1. On ne normalise qu’à la fin.
+:::
+
+::: etape $w_0$ et $w_1$
+$w_0 = 1$ et $\|w_0\|^2 = 1$. Puis
+$$w_1 = X - \frac{\langle X, 1 \rangle}{1}\,1 = X - \frac{1}{2},$$
+$$
+\begin{aligned}
+\|w_1\|^2 &= \langle X, X \rangle - \langle X, 1 \rangle + \tfrac{1}{4}\langle 1, 1 \rangle \\
+&= \tfrac{1}{3} - \tfrac{1}{2} + \tfrac{1}{4} = \tfrac{1}{12}.
+\end{aligned}
+$$
+:::
+
+::: etape $w_2$
+$\langle X^2, w_0 \rangle = \dfrac{1}{3}$ et $\langle X^2, w_1 \rangle = \dfrac{1}{4} - \dfrac{1}{2} \times \dfrac{1}{3} = \dfrac{1}{12}$, donc
+$$
+\begin{aligned}
+w_2 &= X^2 - \frac{1}{3} \times 1 \\
+&\quad - \frac{1/12}{1/12}\Big(X - \frac{1}{2}\Big) \\
+&= X^2 - X + \frac{1}{6}.
+\end{aligned}
+$$
+Contrôles : $\langle w_2, 1 \rangle = \frac{1}{3} - \frac{1}{2} + \frac{1}{6} = 0$ et $\langle w_2, X \rangle = \frac{1}{4} - \frac{1}{3} + \frac{1}{12} = 0$.
+:::
+
+::: etape La norme de $w_2$
+$w_2$ est orthogonal à $1$ et à $X$, et $w_2 - X^2$ est combinaison de $1$ et de $X$ ; donc $\|w_2\|^2 = \langle w_2, X^2 \rangle$ :
+$$
+\begin{aligned}
+\|w_2\|^2 &= \frac{1}{5} - \frac{1}{4} + \frac{1}{18} \\
+&= \frac{36 - 45 + 10}{180} = \frac{1}{180}.
+\end{aligned}
+$$
+:::
+
+::: etape La normalisation
+$\|w_1\| = \dfrac{1}{\sqrt{12}} = \dfrac{1}{2\sqrt{3}}$ et $\|w_2\| = \dfrac{1}{\sqrt{180}} = \dfrac{1}{6\sqrt{5}}$, donc $e_0 = 1$,
+$$
+\begin{aligned}
+e_1 &= 2\sqrt{3}\Big(X - \frac{1}{2}\Big) \\
+&= \sqrt{3}\,(2X - 1)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+e_2 &= 6\sqrt{5}\Big(X^2 - X + \frac{1}{6}\Big) \\
+&= \sqrt{5}\,(6X^2 - 6X + 1)
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$w_0 = 1$, $w_1 = X - \dfrac{1}{2}$, $w_2 = X^2 - X + \dfrac{1}{6}$, et la base orthonormée $(e_0, e_1, e_2)$ est formée de
+$$e_0 = 1$$
+$$e_1 = \sqrt{3}\,(2X - 1)$$
+$$e_2 = \sqrt{5}\,(6X^2 - 6X + 1)$$
+:::
+
+::: retenir
+Astuce de calcul : si $w$ s’obtient en retirant à $v$ une combinaison des vecteurs précédents, et si $w$ est orthogonal à ces vecteurs, alors $\|w\|^2 = \langle w, v \rangle$ ; cela évite de développer un carré.
+:::
+
+## Question 3 : Coordonnées de $X^2$ et norme
+
+::: methode
+Dans une base orthonormée, la coordonnée sur $e_k$ est $\langle X^2, e_k \rangle$, et la norme au carré est la somme des carrés des coordonnées.
+:::
+
+::: etape Les trois coordonnées
+$$\langle X^2, e_0 \rangle = \frac{1}{3}$$
+$$\langle X^2, e_1 \rangle = \sqrt{3}\left(\frac{2}{4} - \frac{1}{3}\right) = \frac{\sqrt{3}}{6}$$
+$$
+\begin{aligned}
+\langle X^2, e_2 \rangle &= \sqrt{5}\left(\frac{6}{5} - \frac{6}{4} + \frac{1}{3}\right) \\
+&= \frac{\sqrt{5}}{30}
+\end{aligned}
+$$
+:::
+
+::: etape Contrôle de la décomposition
+$$
+\begin{aligned}
+&\tfrac{1}{3}e_0 + \tfrac{\sqrt{3}}{6}e_1 + \tfrac{\sqrt{5}}{30}e_2 \\
+&= \tfrac{1}{3} + \tfrac{2X - 1}{2} + \tfrac{6X^2 - 6X + 1}{6} = X^2.
+\end{aligned}
+$$
+:::
+
+::: etape La norme
+La somme des carrés des coordonnées vaut
+$$
+\begin{aligned}
+&\Big(\frac{1}{3}\Big)^2 + \Big(\frac{\sqrt{3}}{6}\Big)^2 + \Big(\frac{\sqrt{5}}{30}\Big)^2 \\
+&= \frac{1}{9} + \frac{1}{12} + \frac{1}{180} \\
+&= \frac{20 + 15 + 1}{180} = \frac{1}{5},
+\end{aligned}
+$$
+qui est bien $\|X^2\|^2 = \langle X^2, X^2 \rangle = \dfrac{1}{5}$.
+:::
+
+::: resultat
+Les coordonnées de $X^2$ dans $(e_0, e_1, e_2)$ sont $\left(\dfrac{1}{3}, \dfrac{\sqrt{3}}{6}, \dfrac{\sqrt{5}}{30}\right)$, et la somme de leurs carrés vaut $\dfrac{1}{5} = \|X^2\|^2$.
+:::
+
+## Question 4 : La meilleure approximation affine de $t^2$
+
+::: methode
+L’intégrale à minimiser est $\|X^2 - (a + bX)\|^2$, où $a + bX$ parcourt le sous-espace $\mathbb{R}_1[X] = \operatorname{Vect}(e_0, e_1)$, de dimension finie. Son minimum est $d\big(X^2, \mathbb{R}_1[X]\big)^2$, atteint seulement au projeté orthogonal, que la base orthonormée $(e_0, e_1)$ donne directement.
+:::
+
+::: etape Le projeté
+$$
+\begin{aligned}
+p(X^2) &= \langle X^2, e_0 \rangle e_0 + \langle X^2, e_1 \rangle e_1 \\
+&= \frac{1}{3} + \frac{\sqrt{3}}{6} \times \sqrt{3}\,(2X - 1) \\
+&= \frac{1}{3} + X - \frac{1}{2} = X - \frac{1}{6}.
+\end{aligned}
+$$
+:::
+
+::: etape Le minimum
+$X^2 - p(X^2) = \langle X^2, e_2 \rangle e_2$, donc
+$$d\big(X^2, \mathbb{R}_1[X]\big)^2 = \Big(\frac{\sqrt{5}}{30}\Big)^2 = \frac{1}{180}.$$
+Contrôle par Pythagore :
+$$
+\begin{aligned}
+&\|X^2\|^2 - \|p(X^2)\|^2 \\
+&= \frac{1}{5} - \frac{1}{9} - \frac{1}{12} = \frac{1}{180}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+Le minimum est atteint pour $(a, b) = \left(-\dfrac{1}{6}, 1\right)$, c’est-à-dire pour la fonction affine $t \mapsto t - \dfrac{1}{6}$, et il vaut $\dfrac{1}{180}$.
+:::
+
+::: retenir
+L’erreur $t^2 - \big(t - \frac{1}{6}\big)$ est le polynôme $w_2$ : elle est **orthogonale** à toutes les fonctions affines, c’est-à-dire $\int_0^1 \big(t^2 - t + \frac{1}{6}\big)\,\mathrm{d}t = 0$ et $\int_0^1 t\big(t^2 - t + \frac{1}{6}\big)\,\mathrm{d}t = 0$. Avec une base orthonormée, projeter revient à garder les premières coordonnées.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\langle X^i, X^j \rangle = \dfrac{1}{i + j + 1}$ ; la base canonique n’est pas orthogonale.
+2. $w_0 = 1$, $w_1 = X - \dfrac{1}{2}$, $w_2 = X^2 - X + \dfrac{1}{6}$ ; $e_0 = 1$, $e_1 = \sqrt{3}\,(2X - 1)$, $e_2 = \sqrt{5}\,(6X^2 - 6X + 1)$.
+3. Coordonnées $\left(\dfrac{1}{3}, \dfrac{\sqrt{3}}{6}, \dfrac{\sqrt{5}}{30}\right)$ ; $\dfrac{1}{9} + \dfrac{1}{12} + \dfrac{1}{180} = \dfrac{1}{5}$.
+4. $(a, b) = \left(-\dfrac{1}{6}, 1\right)$ ; minimum $\dfrac{1}{180}$.
+
+===
+
+=== Découverte - Reconnaître un produit scalaire : matrices symétriques, valeurs en des points, dérivées
+Id: 5766
+Difficulté: easy
+Image: v1_n475_ex5766_1_n1_niveaux.png,v1_n475_ex5766_2_n1_base.png,v1_n475_ex5766_3_n1_lagrange.png
+
+Énoncé: <!-- optitab:1 -->
+Dans cet exercice, on identifie une matrice $1 \times 1$ à un réel.
+
+1. Sur $\mathbb{R}^2$, pour $x = (x_1, x_2)$ et $y = (y_1, y_2)$, on pose
+   $$
+   \begin{aligned}
+   \varphi(x, y) &= 2x_1y_1 + x_1y_2 \\
+   &\quad + x_2y_1 + x_2y_2
+   \end{aligned}
+   $$
+   $$
+   \begin{aligned}
+   \psi(x, y) &= x_1y_1 + 2x_1y_2 \\
+   &\quad + 2x_2y_1 + x_2y_2
+   \end{aligned}
+   $$
+   - a) Trouver deux matrices symétriques $S$ et $T$ de $\mathcal{M}_2(\mathbb{R})$ telles que $\varphi(x, y) = X^\top SY$ et $\psi(x, y) = X^\top TY$, où $X$ et $Y$ sont les colonnes des coordonnées de $x$ et de $y$.
+   - b) Montrer que $\varphi$ est un produit scalaire sur $\mathbb{R}^2$, mais que $\psi$ n’en est pas un.
+2. On munit $\mathbb{R}^2$ du produit scalaire $\varphi$, dont on note $N$ la norme associée, et l’on note $e_1 = (1, 0)$, $e_2 = (0, 1)$.
+   - a) Calculer $N(e_1)$, $N(e_2)$ et $\varphi(e_1, e_2)$. La base $(e_1, e_2)$ est-elle orthonormée pour $\varphi$ ?
+   - b) Montrer que $f_1 = (1, -1)$ et $f_2 = (0, 1)$ forment une base orthonormée pour $\varphi$, et donner les coordonnées d’un vecteur $x = (x_1, x_2)$ dans cette base.
+3. Pour deux polynômes $P$ et $Q$, on pose
+   $$
+   \begin{aligned}
+   \langle P, Q \rangle &= P(0)Q(0) + P(1)Q(1) \\
+   &\quad + P(2)Q(2).
+   \end{aligned}
+   $$
+   - a) Montrer que c’est un produit scalaire sur $\mathbb{R}_2[X]$, mais pas sur $\mathbb{R}_3[X]$.
+   - b) On note $L_0$, $L_1$, $L_2$ les polynômes d’interpolation de Lagrange associés aux points $0$, $1$, $2$ : ils sont de degré $2$ et vérifient $L_i(j) = 1$ si $i = j$, $L_i(j) = 0$ sinon. Montrer que $(L_0, L_1, L_2)$ est une base orthonormée de $\mathbb{R}_2[X]$ pour ce produit scalaire. En déduire, sans résoudre de système, les coordonnées de $X^2$ dans cette base et la norme de $X^2$.
+4. Sur $E = \mathcal{C}^1\big([0\,;1], \mathbb{R}\big)$, on pose
+   $$\langle f, g \rangle = f(0)g(0) + \int_0^1 f'(t)g'(t)\,\mathrm{d}t.$$
+   Montrer que c’est un produit scalaire sur $E$. L’application $(f, g) \mapsto \int_0^1 f'(t)g'(t)\,\mathrm{d}t$ en est-elle un ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Deux formes bilinéaires sur $\mathbb{R}^2$
+
+::: methode
+Le coefficient de $x_iy_j$ est le coefficient d’indice $(i, j)$ de la matrice cherchée. L’écriture matricielle donne gratuitement la bilinéarité et la symétrie ; tout se joue alors sur le signe de $\varphi(x, x)$, que l’on étudie en faisant apparaître une somme de carrés (forme canonique).
+:::
+
+::: etape a) Les matrices
+On pose
+$$S = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$$
+$$T = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$$
+Alors $SY = \begin{pmatrix} 2y_1 + y_2 \\ y_1 + y_2 \end{pmatrix}$ et
+$$
+\begin{aligned}
+X^\top SY &= x_1(2y_1 + y_2) \\
+&\quad + x_2(y_1 + y_2) \\
+&= \varphi(x, y).
+\end{aligned}
+$$
+De même :
+$$
+\begin{aligned}
+X^\top TY &= x_1(y_1 + 2y_2) \\
+&\quad + x_2(2y_1 + y_2) \\
+&= \psi(x, y).
+\end{aligned}
+$$
+:::
+
+::: etape Bilinéarité et symétrie
+Pour $Y$ fixé, $X \mapsto X^\top SY$ est linéaire, et pour $X$ fixé, $Y \mapsto X^\top SY$ aussi : le produit matriciel est distributif. Le réel $X^\top SY$ est égal à sa transposée :
+$$
+\begin{aligned}
+X^\top SY &= \big(X^\top SY\big)^\top \\
+&= Y^\top S^\top X = Y^\top SX,
+\end{aligned}
+$$
+car $S$ est symétrique : $\varphi(x, y) = \varphi(y, x)$. Le même raisonnement vaut pour $\psi$ et $T$.
+:::
+
+::: etape b) Positivité de $\varphi$
+On complète le carré :
+$$
+\begin{aligned}
+\varphi(x, x) &= 2x_1^2 + 2x_1x_2 + x_2^2 \\
+&= x_1^2 + (x_1 + x_2)^2 \ge 0.
+\end{aligned}
+$$
+Si $\varphi(x, x) = 0$, cette somme de deux carrés est nulle, donc $x_1 = 0$ et $x_1 + x_2 = 0$ : $x = (0, 0)$. La forme $\varphi$ est définie positive.
+:::
+
+::: etape b) $\psi$ prend une valeur négative
+$\psi(x, x) = x_1^2 + 4x_1x_2 + x_2^2$. Pour $x = (1, -1)$ :
+$$\psi(x, x) = 1 - 4 + 1 = -2 \lt 0.$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\varphi(x, y) = X^\top SY$ et $\psi(x, y) = X^\top TY$. La forme $\varphi$ est un produit scalaire sur $\mathbb{R}^2$ ; la forme $\psi$ est bilinéaire et symétrique, mais elle n’est pas positive : ce n’est pas un produit scalaire.
+:::
+
+::: attention
+Des coefficients diagonaux positifs ne suffisent pas : $T$ a pour coefficients diagonaux $1$ et $1$, et pourtant $\psi(x, x)$ prend des valeurs négatives. La figure le montre : l’ensemble des $x$ tels que $\varphi(x, x) = 1$ est une ellipse, courbe fermée autour de l’origine, tandis que l’ensemble des $x$ tels que $\psi(x, x) = 1$ est une hyperbole, qui laisse des directions où $\psi(x, x)$ est négatif.
+:::
+
+## Question 2 : Une base orthonormée pour $\varphi$
+
+::: methode
+« Orthonormée » dépend du produit scalaire : on calcule les $\varphi(e_i, e_j)$, puis les $\varphi(f_i, f_j)$. Dans une base orthonormée, les coordonnées s’obtiennent par des produits scalaires.
+:::
+
+::: etape a) La base canonique
+$N(e_1)^2 = \varphi(e_1, e_1) = 2$, $N(e_2)^2 = \varphi(e_2, e_2) = 1$ et $\varphi(e_1, e_2) = 1$ : ce sont les coefficients de $S$. Donc $N(e_1) = \sqrt{2}$, $N(e_2) = 1$, et $e_1$, $e_2$ ne sont même pas orthogonaux pour $\varphi$.
+:::
+
+::: etape b) La famille $(f_1, f_2)$
+$$
+\begin{aligned}
+\varphi(f_1, f_1) &= 2 - 1 - 1 + 1 = 1 \\
+\varphi(f_2, f_2) &= 0 + 0 + 0 + 1 = 1 \\
+\varphi(f_1, f_2) &= 0 + 1 + 0 - 1 = 0
+\end{aligned}
+$$
+La famille $(f_1, f_2)$ est orthonormée, donc libre ; elle a deux vecteurs dans $\mathbb{R}^2$, de dimension $2$ : c’est une base orthonormée pour $\varphi$.
+:::
+
+::: etape b) Les coordonnées
+Les coordonnées de $x$ sont $\varphi(x, f_1)$ et $\varphi(x, f_2)$ :
+$$
+\begin{aligned}
+\varphi(x, f_1) &= 2x_1 - x_1 + x_2 - x_2 \\
+&= x_1
+\end{aligned}
+$$
+$$\varphi(x, f_2) = x_1 + x_2$$
+Contrôle :
+$$x_1(1, -1) + (x_1 + x_2)(0, 1) = x.$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$N(e_1) = \sqrt{2}$, $N(e_2) = 1$, $\varphi(e_1, e_2) = 1$ : la base canonique n’est pas orthonormée pour $\varphi$. La base $(f_1, f_2)$ l’est, et $x = x_1f_1 + (x_1 + x_2)f_2$.
+:::
+
+::: retenir
+Dans la base orthonormée $(f_1, f_2)$, la norme est la somme des carrés des coordonnées : $N(x)^2 = x_1^2 + (x_1 + x_2)^2$. C’est exactement la forme canonique trouvée à la question 1 : compléter les carrés, c’est fabriquer une base orthonormée.
+:::
+
+## Question 3 : Un produit scalaire défini par des valeurs
+
+::: methode
+La bilinéarité, la symétrie et la positivité sont immédiates. Pour le caractère défini, $\langle P, P \rangle = 0$ donne trois racines : c’est assez pour annuler un polynôme de degré au plus $2$, pas un polynôme de degré $3$.
+:::
+
+::: etape a) Bilinéarité, symétrie, positivité
+Pour $k$ fixé, $P \mapsto P(k)$ est linéaire, donc $P \mapsto P(k)Q(k)$ aussi ; la somme de trois telles applications est linéaire en $P$. La formule est symétrique en $P$ et $Q$, et $\langle P, P \rangle$ est positif, comme somme des trois carrés $P(0)^2$, $P(1)^2$ et $P(2)^2$.
+:::
+
+::: etape a) Défini sur $\mathbb{R}_2[X]$, pas sur $\mathbb{R}_3[X]$
+- Si $P \in \mathbb{R}_2[X]$ et $\langle P, P \rangle = 0$, la somme de trois carrés est nulle : $P(0) = P(1) = P(2) = 0$. Un polynôme de degré au plus $2$ qui a trois racines distinctes est nul.
+- Dans $\mathbb{R}_3[X]$, le polynôme $P = X(X - 1)(X - 2)$ n’est pas nul, mais $\langle P, P \rangle = 0$.
+:::
+
+::: etape b) Une base orthonormée
+Pour $i$, $j$ dans $\{0, 1, 2\}$ :
+$$\langle L_i, L_j \rangle = \sum_{k=0}^{2} L_i(k)L_j(k).$$
+Le terme d’indice $k$ vaut $1$ si $k = i = j$, et $0$ sinon : $\langle L_i, L_j \rangle = \delta_{i,j}$. Trois vecteurs orthonormés dans $\mathbb{R}_2[X]$, de dimension $3$, forment une base orthonormée.
+:::
+
+::: etape b) Coordonnées et norme de $X^2$
+En base orthonormée, la coordonnée d’indice $i$ est $\langle X^2, L_i \rangle = \sum_k k^2L_i(k) = i^2$. Donc
+$$X^2 = 0 \times L_0 + 1 \times L_1 + 4 \times L_2,$$
+et la norme se lit sur les coordonnées : $\|X^2\|^2 = 0^2 + 1^2 + 4^2 = 17$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+- C’est un produit scalaire sur $\mathbb{R}_2[X]$, pas sur $\mathbb{R}_3[X]$.
+- $(L_0, L_1, L_2)$ est une base orthonormée ; $X^2 = L_1 + 4L_2$ et $\|X^2\| = \sqrt{17}$.
+:::
+
+::: retenir
+Pour ce produit scalaire, les coordonnées d’un polynôme dans la base de Lagrange sont ses **valeurs** $P(0)$, $P(1)$, $P(2)$ : on retrouve la formule d’interpolation $P = P(0)L_0 + P(1)L_1 + P(2)L_2$. Sur $\mathbb{R}_n[X]$, une somme $\sum P(a_k)Q(a_k)$ est un produit scalaire dès qu’elle porte sur **au moins $n + 1$ points distincts**.
+:::
+
+## Question 4 : Un produit scalaire avec des dérivées
+
+::: methode
+Le seul point délicat est le caractère défini. Si $\langle f, f \rangle = 0$, une somme de deux termes positifs est nulle : chacun est nul, ce qui donne $f(0) = 0$ et $f' = 0$.
+:::
+
+::: etape Bilinéarité, symétrie, positivité
+Les applications $f \mapsto f(0)$ et $f \mapsto f'$ sont linéaires, et l’intégrale aussi : $\langle \cdot, \cdot \rangle$ est linéaire par rapport à $f$. La formule est symétrique, et
+$$\langle f, f \rangle = f(0)^2 + \int_0^1 f'(t)^2\,\mathrm{d}t \ge 0.$$
+:::
+
+::: etape Caractère défini
+Si $\langle f, f \rangle = 0$, les deux termes, positifs, sont nuls : $f(0) = 0$ et $\int_0^1 f'^2 = 0$. Comme $f$ est de classe $\mathcal{C}^1$, la fonction $f'^2$ est continue, positive, d’intégrale nulle : $f' = 0$ sur $[0\,;1]$. Donc $f$ est constante, égale à $f(0) = 0$.
+:::
+
+::: etape Sans le terme $f(0)g(0)$
+La fonction constante $f = 1$ n’est pas nulle, mais $\int_0^1 f'^2 = 0$ : l’application $(f, g) \mapsto \int_0^1 f'g'$ n’est pas définie.
+:::
+
+::: resultat
+$\langle f, g \rangle = f(0)g(0) + \int_0^1 f'g'$ est un produit scalaire sur $\mathcal{C}^1\big([0\,;1], \mathbb{R}\big)$ ; sans le terme $f(0)g(0)$, ce n’en est plus un, car les fonctions constantes non nulles sont de « norme » nulle.
+:::
+
+::: retenir
+Pour prouver le caractère défini d’une somme de termes positifs, on écrit que **chaque** terme est nul. Ajouter le terme $f(0)g(0)$ élimine exactement les fonctions gênantes, les constantes.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. a) $S = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, $T = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$. b) $\varphi(x, x) = x_1^2 + (x_1 + x_2)^2$ : produit scalaire ; $\psi(x, x) = -2$ pour $x = (1, -1)$ : pas un produit scalaire.
+2. a) $N(e_1) = \sqrt{2}$, $N(e_2) = 1$, $\varphi(e_1, e_2) = 1$ : pas orthonormée. b) $\varphi(f_i, f_j) = \delta_{i,j}$ ; coordonnées de $x$ : $(x_1, x_1 + x_2)$.
+3. a) Produit scalaire sur $\mathbb{R}_2[X]$ (trois racines) ; pas sur $\mathbb{R}_3[X]$ ($X(X - 1)(X - 2)$). b) $\langle L_i, L_j \rangle = \delta_{i,j}$ ; $X^2 = L_1 + 4L_2$, $\|X^2\| = \sqrt{17}$.
+4. Produit scalaire ($f(0) = 0$ et $f' = 0$ donnent $f = 0$) ; $\int_0^1 f'g'$ seul n’en est pas un ($f = 1$).
+
+===
+
+=== Entraînement - Dans ℝ⁴ : orthogonal d’un plan, Gram-Schmidt et base orthonormée incomplète
+Id: 5772
+Difficulté: medium
+Image: v1_n475_ex5772_1_n7_schema.png
+
+Énoncé: <!-- optitab:1 -->
+Dans $\mathbb{R}^4$ muni du produit scalaire canonique, on considère les vecteurs $v_1 = (1, 1, 1, 1)$ et $v_2 = (3, 1, 1, -1)$, et le plan $F = \operatorname{Vect}(v_1, v_2)$.
+
+1. Déterminer $F^\perp$ en résolvant un système linéaire ; en donner une base et la dimension, et vérifier que $\dim F^\perp = 4 - \dim F$.
+2. Appliquer l’algorithme de Gram-Schmidt à $(v_1, v_2)$ pour obtenir une base orthonormée $(e_1, e_2)$ de $F$.
+3. Compléter $(e_1, e_2)$ en une base orthonormée $(e_1, e_2, e_3, e_4)$ de $\mathbb{R}^4$.
+4. Soit $x = (1, 2, 3, 4)$. Calculer les coordonnées de $x$ dans la base $(e_1, e_2, e_3, e_4)$ et vérifier sur cet exemple l’expression de $\|x\|^2$. En déduire $p_F(x)$, $p_{F^\perp}(x)$ et $d(x, F)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L’orthogonal de $F$
+
+::: methode
+$F$ est engendré par $v_1$ et $v_2$ : un vecteur est orthogonal à $F$ si et seulement s’il est orthogonal à $v_1$ et à $v_2$. On écrit ces deux équations et l’on résout le système.
+:::
+
+::: etape Le système
+$w = (w_1, w_2, w_3, w_4)$ appartient à $F^\perp$ si et seulement si
+$$
+\begin{cases}
+w_1 + w_2 + w_3 + w_4 = 0 \\
+3w_1 + w_2 + w_3 - w_4 = 0
+\end{cases}
+$$
+En soustrayant la première équation de la seconde, $2w_1 - 2w_4 = 0$, donc $w_4 = w_1$ ; la première donne alors $w_2 = -2w_1 - w_3$.
+:::
+
+::: etape Une base
+Les solutions sont les vecteurs
+$$
+\begin{aligned}
+&(w_1, -2w_1 - w_3, w_3, w_1) \\
+&= w_1\,u_1 + w_3\,u_2,
+\end{aligned}
+$$
+avec
+$$u_1 = (1, -2, 0, 1)$$
+$$u_2 = (0, -1, 1, 0)$$
+La famille $(u_1, u_2)$ engendre $F^\perp$ et elle est libre : une relation $\alpha u_1 + \beta u_2 = 0$ donne $\alpha = 0$ (première coordonnée) et $\beta = 0$ (troisième coordonnée).
+:::
+
+::: resultat
+$F^\perp = \operatorname{Vect}(u_1, u_2)$ est l’ensemble des $w$ tels que $w_4 = w_1$ et $w_2 = -2w_1 - w_3$ ; il est de dimension $2$. Comme $v_1$ et $v_2$ ne sont pas colinéaires, $\dim F = 2$, et l’on a bien $\dim F^\perp = 4 - 2$.
+:::
+
+## Question 2 : Une base orthonormée de $F$
+
+::: methode
+Deux vecteurs : une seule étape de Gram-Schmidt, sans racine carrée tant que l’on n’a pas normalisé.
+:::
+
+::: etape Le calcul
+$w_1 = v_1$, avec $\|w_1\|^2 = 4$. Puis $\langle v_2, w_1 \rangle = 3 + 1 + 1 - 1 = 4$, donc
+$$w_2 = v_2 - \frac{4}{4}\,w_1 = (2, 0, 0, -2),$$
+avec $\|w_2\|^2 = 8$. Contrôle : $\langle w_2, w_1 \rangle = 2 - 2 = 0$.
+:::
+
+::: resultat
+$$e_1 = \tfrac{1}{2}(1, 1, 1, 1)$$
+$$e_2 = \tfrac{1}{\sqrt{2}}(1, 0, 0, -1)$$
+:::
+
+## Question 3 : Compléter en une base orthonormée de $\mathbb{R}^4$
+
+::: methode
+Comme $\mathbb{R}^4 = F \oplus F^\perp$ et que $F$ et $F^\perp$ sont orthogonaux, il suffit d’accoler à $(e_1, e_2)$ une base orthonormée de $F^\perp$. On l’obtient par Gram-Schmidt à partir de la base $(u_2, u_1)$ trouvée à la question 1, en commençant par le vecteur le plus simple.
+:::
+
+::: etape Gram-Schmidt dans $F^\perp$
+$w_3 = u_2 = (0, -1, 1, 0)$, avec $\|w_3\|^2 = 2$. Puis $\langle u_1, w_3 \rangle = 0 + 2 + 0 + 0 = 2$, donc
+$$w_4 = u_1 - \frac{2}{2}\,w_3 = (1, -1, -1, 1),$$
+avec $\|w_4\|^2 = 4$. Contrôles : $\langle w_4, w_3 \rangle = 1 - 1 = 0$, $\langle w_4, v_1 \rangle = 0$ et $\langle w_4, v_2 \rangle = 3 - 1 - 1 - 1 = 0$.
+:::
+
+::: etape La base complétée
+$e_3 = \dfrac{1}{\sqrt{2}}(0, -1, 1, 0)$ et $e_4 = \dfrac{1}{2}(1, -1, -1, 1)$ sont unitaires, orthogonaux entre eux, et orthogonaux à $e_1$ et $e_2$ car ils sont dans $F^\perp$. Les quatre vecteurs forment une famille orthonormée, donc libre, de $4$ vecteurs dans $\mathbb{R}^4$ : c’est une base orthonormée.
+:::
+
+::: resultat
+$(e_1, e_2, e_3, e_4)$ est une base orthonormée de $\mathbb{R}^4$, avec
+$$e_3 = \tfrac{1}{\sqrt{2}}(0, -1, 1, 0)$$
+$$e_4 = \tfrac{1}{2}(1, -1, -1, 1)$$
+:::
+
+::: retenir
+Pour compléter une famille orthonormée $(e_1, \dots, e_p)$, la méthode la plus sûre est : calculer $F^\perp$ pour $F = \operatorname{Vect}(e_1, \dots, e_p)$, en trouver une base orthonormée par Gram-Schmidt, et l’accoler. C’est le théorème de la base orthonormée incomplète, rendu effectif.
+:::
+
+## Question 4 : Coordonnées, projetés et distance
+
+::: methode
+En base orthonormée, chaque coordonnée est un produit scalaire. La base est adaptée à $\mathbb{R}^4 = F \oplus F^\perp$ : le projeté sur $F$ garde les deux premières composantes, le projeté sur $F^\perp$ les deux dernières.
+:::
+
+::: etape Les coordonnées
+$$\langle x, e_1 \rangle = \frac{1 + 2 + 3 + 4}{2} = 5$$
+$$\langle x, e_2 \rangle = \frac{1 - 4}{\sqrt{2}} = -\frac{3}{\sqrt{2}}$$
+$$\langle x, e_3 \rangle = \frac{-2 + 3}{\sqrt{2}} = \frac{1}{\sqrt{2}}$$
+$$\langle x, e_4 \rangle = \frac{1 - 2 - 3 + 4}{2} = 0$$
+:::
+
+::: etape La norme
+La somme des carrés des coordonnées vaut
+$$25 + \frac{9}{2} + \frac{1}{2} + 0 = 30,$$
+et l’on retrouve bien $\|x\|^2 = 1 + 4 + 9 + 16 = 30$.
+:::
+
+::: etape Les projetés et la distance
+$$
+\begin{aligned}
+p_F(x) &= 5e_1 - \tfrac{3}{\sqrt{2}}e_2 \\
+&= \tfrac{5}{2}(1, 1, 1, 1) \\
+&\quad - \tfrac{3}{2}(1, 0, 0, -1) \\
+&= \left(1, \tfrac{5}{2}, \tfrac{5}{2}, 4\right)
+\end{aligned}
+$$
+$$
+\begin{aligned}
+p_{F^\perp}(x) &= \tfrac{1}{\sqrt{2}}e_3 \\
+&= \left(0, -\tfrac{1}{2}, \tfrac{1}{2}, 0\right)
+\end{aligned}
+$$
+Contrôle : la somme des deux projetés est bien $(1, 2, 3, 4)$. Enfin :
+$$
+\begin{aligned}
+d(x, F) &= \|x - p_F(x)\| = \|p_{F^\perp}(x)\| \\
+&= \sqrt{\tfrac{1}{4} + \tfrac{1}{4}} = \tfrac{\sqrt{2}}{2}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les coordonnées de $x$ sont $\left(5, -\dfrac{3}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}, 0\right)$, et $25 + \dfrac{9}{2} + \dfrac{1}{2} = 30 = \|x\|^2$. On en déduit $p_F(x) = \left(1, \dfrac{5}{2}, \dfrac{5}{2}, 4\right)$, $p_{F^\perp}(x) = \left(0, -\dfrac{1}{2}, \dfrac{1}{2}, 0\right)$ et $d(x, F) = \dfrac{\sqrt{2}}{2}$.
+:::
+
+::: attention
+Les formules « coordonnée = produit scalaire » et « projeté = somme des premières composantes » supposent une base **orthonormée**. Dans la base $(v_1, v_2, u_1, u_2)$, adaptée à $F \oplus F^\perp$ mais non orthonormée, les coordonnées de $x$ ne sont pas les produits scalaires $\langle x, v_1 \rangle$, $\langle x, v_2 \rangle$, … : il faudrait résoudre un système de quatre équations.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $F^\perp$ : $w_4 = w_1$ et $w_2 = -2w_1 - w_3$ ; base $u_1 = (1, -2, 0, 1)$, $u_2 = (0, -1, 1, 0)$ ; dimension $2 = 4 - 2$.
+2. $e_1 = \dfrac{1}{2}(1, 1, 1, 1)$, $e_2 = \dfrac{1}{\sqrt{2}}(1, 0, 0, -1)$.
+3. $e_3 = \dfrac{1}{\sqrt{2}}(0, -1, 1, 0)$, $e_4 = \dfrac{1}{2}(1, -1, -1, 1)$.
+4. Coordonnées $\left(5, -\dfrac{3}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}, 0\right)$ ; $p_F(x) = \left(1, \dfrac{5}{2}, \dfrac{5}{2}, 4\right)$, $p_{F^\perp}(x) = \left(0, -\dfrac{1}{2}, \dfrac{1}{2}, 0\right)$, $d(x, F) = \dfrac{\sqrt{2}}{2}$.
+
+===
+
+=== Entraînement - Inégalité de Cauchy-Schwarz : choisir les bons vecteurs, puis le cas d’égalité
+Id: 5770
+Difficulté: medium
+Image: v1_n475_ex5770_1_n5_plan.png
+
+Énoncé: <!-- optitab:1 -->
+1. Soient $n \ge 1$ et $a_1, \dots, a_n$ des réels. Montrer que
+   $$\Big(\sum_{k=1}^{n} a_k\Big)^2 \le \Big(\sum_{k=1}^{n} k\,a_k^2\Big)\Big(\sum_{k=1}^{n} \frac{1}{k}\Big),$$
+   et déterminer les cas d’égalité.
+2. Déterminer le minimum de $x^2 + y^2 + z^2$ lorsque les réels $x$, $y$, $z$ vérifient $2x - y + 2z = 6$, et le point où il est atteint. Interpréter géométriquement le résultat.
+3. Soit $f$ une fonction continue et positive sur $[0\,;1]$. Montrer que
+   $$
+   \begin{aligned}
+   &\Big(\int_0^1 t f(t)\,\mathrm{d}t\Big)^2 \\
+   &\le \int_0^1 f(t)\,\mathrm{d}t \times \int_0^1 t^2 f(t)\,\mathrm{d}t,
+   \end{aligned}
+   $$
+   et étudier le cas d’égalité.
+4. On munit $\mathbb{R}_2[X]$ du produit scalaire défini, pour $P = p_0 + p_1X + p_2X^2$ et $Q = q_0 + q_1X + q_2X^2$, par $\langle P, Q \rangle = p_0q_0 + p_1q_1 + p_2q_2$. Déterminer la plus grande valeur de $P(2)$ lorsque $P$ parcourt les polynômes de $\mathbb{R}_2[X]$ de norme $1$, et les polynômes qui la réalisent.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Une somme pondérée
+
+::: methode
+On veut majorer le carré d’une somme : c’est le carré d’un produit scalaire dans $\mathbb{R}^n$. Le choix naïf $(a_k)$ et $(1, \dots, 1)$ donnerait $n\sum a_k^2$, qui n’est pas la majoration demandée. On coupe donc chaque terme en deux facteurs qui font apparaître les poids $k$ et $\dfrac{1}{k}$ : $a_k = \sqrt{k}\,a_k \times \dfrac{1}{\sqrt{k}}$.
+:::
+
+::: etape Le choix des vecteurs
+Dans $\mathbb{R}^n$ canonique, posons $u = \big(\sqrt{k}\,a_k\big)_{1 \le k \le n}$ et $v = \Big(\dfrac{1}{\sqrt{k}}\Big)_{1 \le k \le n}$. Alors
+$$\langle u, v \rangle = \sum_{k=1}^{n} a_k$$
+$$\|u\|^2 = \sum_{k=1}^{n} k\,a_k^2$$
+$$\|v\|^2 = \sum_{k=1}^{n} \frac{1}{k}$$
+:::
+
+::: etape L’inégalité
+Cauchy-Schwarz donne $\langle u, v \rangle^2 \le \|u\|^2\|v\|^2$, c’est l’inégalité demandée.
+:::
+
+::: etape Le cas d’égalité
+Il y a égalité si et seulement si $(u, v)$ est liée. Comme $v \ne 0$, cela signifie qu’il existe un réel $\lambda$ tel que $u = \lambda v$, c’est-à-dire $\sqrt{k}\,a_k = \dfrac{\lambda}{\sqrt{k}}$, soit $a_k = \dfrac{\lambda}{k}$ pour tout $k$.
+:::
+
+::: resultat
+L’inégalité est démontrée, avec égalité si et seulement s’il existe un réel $\lambda$ tel que $a_k = \dfrac{\lambda}{k}$ pour tout $k$.
+:::
+
+::: attention
+Le cas d’égalité se lit sur les **vecteurs choisis**, pas sur les $a_k$ directement : ici, l’égalité n’a pas lieu quand les $a_k$ sont égaux (sauf s’ils sont nuls, ou si $n = 1$), mais quand ils sont proportionnels à $\dfrac{1}{k}$.
+:::
+
+## Question 2 : Un minimum sous contrainte
+
+::: methode
+La contrainte est un produit scalaire : $2x - y + 2z = \langle w, u \rangle$, avec $w = (x, y, z)$ et $u = (2, -1, 2)$. Cauchy-Schwarz minore alors $\|w\|$, et le cas d’égalité donne le point où le minimum est atteint.
+:::
+
+::: etape La minoration
+Si $2x - y + 2z = 6$, alors $6 = \langle w, u \rangle \le \|w\|\,\|u\| = 3\|w\|$, donc $\|w\| \ge 2$ et
+$$x^2 + y^2 + z^2 = \|w\|^2 \ge 4.$$
+:::
+
+::: etape Le minimum est atteint, et où
+Il y a égalité dans Cauchy-Schwarz si et seulement si $w = \lambda u$ ; la contrainte s’écrit alors $9\lambda = 6$, soit $\lambda = \dfrac{2}{3}$, et
+$$w = \tfrac{2}{3}(2, -1, 2) = \left(\tfrac{4}{3}, -\tfrac{2}{3}, \tfrac{4}{3}\right).$$
+Contrôle : $\frac{8}{3} + \frac{2}{3} + \frac{8}{3} = 6$ et $\frac{16}{9} + \frac{4}{9} + \frac{16}{9} = 4$. Pour tout autre point vérifiant la contrainte, $w$ n’est pas colinéaire à $u$ et l’inégalité $\|w\|^2 \gt 4$ est stricte.
+:::
+
+::: etape Interprétation
+Les points $(x, y, z)$ qui vérifient la contrainte forment un plan $\Pi$ de l’espace, qui ne passe pas par l’origine et dont $u$ est un vecteur normal. $\sqrt{x^2 + y^2 + z^2}$ est la distance de l’origine $O$ au point $M(x, y, z)$ : on cherche le point de $\Pi$ le plus proche de $O$. C’est le pied $H$ de la perpendiculaire à $\Pi$ issue de $O$, dirigée par $u$, et $OH = 2$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le minimum de $x^2 + y^2 + z^2$ sous la contrainte $2x - y + 2z = 6$ vaut $4$ ; il est atteint uniquement en $\left(\dfrac{4}{3}, -\dfrac{2}{3}, \dfrac{4}{3}\right)$. La distance de l’origine au plan $\Pi$ est $2 = \dfrac{6}{\|u\|}$.
+:::
+
+::: retenir
+Une contrainte linéaire $\langle w, u \rangle = c$ et une quantité $\|w\|^2$ à minimiser : Cauchy-Schwarz donne le minimum $\dfrac{c^2}{\|u\|^2}$, atteint pour $w$ colinéaire à $u$.
+:::
+
+## Question 3 : Une inégalité intégrale
+
+::: methode
+Le produit scalaire est $\langle g, h \rangle = \int_0^1 gh$ sur $\mathcal{C}\big([0\,;1], \mathbb{R}\big)$. Comme $f \ge 0$, on peut écrire $t f(t) = \sqrt{f(t)} \times t\sqrt{f(t)}$ : les deux facteurs ont pour carrés $f$ et $t^2 f$, qui sont dans le membre de droite.
+:::
+
+::: etape L’inégalité
+Les fonctions $g = \sqrt{f}$ et $h : t \mapsto t\sqrt{f(t)}$ sont continues sur $[0\,;1]$, car $f$ est continue et positive. Alors
+$$\langle g, h \rangle = \int_0^1 t f(t)\,\mathrm{d}t$$
+$$\|g\|^2 = \int_0^1 f(t)\,\mathrm{d}t$$
+$$\|h\|^2 = \int_0^1 t^2 f(t)\,\mathrm{d}t$$
+et Cauchy-Schwarz, $\langle g, h \rangle^2 \le \|g\|^2\|h\|^2$, donne l’inégalité.
+:::
+
+::: etape Le cas d’égalité
+Il y a égalité si et seulement si $(g, h)$ est liée.
+- Si $g = 0$, alors $f = 0$.
+- Sinon, il existe un réel $\lambda$ tel que $h = \lambda g$ : $(t - \lambda)\sqrt{f(t)} = 0$ pour tout $t \in [0\,;1]$. Donc $f(t) = 0$ pour tout $t \ne \lambda$, puis, par continuité, $f = 0$ sur $[0\,;1]$, ce qui contredit $g \ne 0$.
+
+Réciproquement, si $f = 0$, les deux membres sont nuls.
+:::
+
+::: resultat
+L’inégalité est vraie pour toute fonction $f$ continue et positive sur $[0\,;1]$, avec égalité si et seulement si $f$ est la fonction nulle.
+:::
+
+::: remarque
+Si $\int_0^1 f = 1$, posons $m = \int_0^1 t f(t)\,\mathrm{d}t$ ; l’inégalité s’écrit $\int_0^1 t^2 f(t)\,\mathrm{d}t - m^2 \ge 0$, et un calcul direct montre que ce nombre est $\int_0^1 (t - m)^2 f(t)\,\mathrm{d}t$ : c’est l’analogue d’une **variance**, qui ne peut être nulle que pour une « masse » concentrée en un point, impossible pour une fonction continue.
+:::
+
+## Question 4 : Évaluer, c’est faire un produit scalaire
+
+::: methode
+$P(2) = p_0 + 2p_1 + 4p_2$ est le produit scalaire de $P$ avec le polynôme $V = 1 + 2X + 4X^2$, qui ne dépend pas de $P$. Cauchy-Schwarz majore donc $P(2)$ par $\|P\|\,\|V\|$, et le cas d’égalité donne les polynômes qui réalisent le maximum.
+:::
+
+::: etape La majoration
+Pour $\|P\| = 1$ :
+$$
+\begin{aligned}
+P(2) &= \langle P, V \rangle \\
+&\le |\langle P, V \rangle| \le \|P\|\,\|V\| \\
+&= \sqrt{1 + 4 + 16} = \sqrt{21}.
+\end{aligned}
+$$
+:::
+
+::: etape Le cas d’égalité
+$P(2) = \sqrt{21}$ impose l’égalité dans Cauchy-Schwarz, donc $P = \lambda V$, et $\langle \lambda V, V \rangle = 21\lambda \gt 0$ impose $\lambda \gt 0$ ; enfin $\|P\| = 1$ donne $\lambda\sqrt{21} = 1$. Réciproquement, $P_0 = \dfrac{V}{\sqrt{21}}$ est de norme $1$ et vérifie $P_0(2) = \dfrac{21}{\sqrt{21}} = \sqrt{21}$.
+:::
+
+::: resultat
+La plus grande valeur de $P(2)$ pour $\|P\| = 1$ est $\sqrt{21}$, atteinte seulement pour $P = \dfrac{1 + 2X + 4X^2}{\sqrt{21}}$.
+:::
+
+::: retenir
+Une forme linéaire s’écrit souvent comme un produit scalaire avec un vecteur fixe : $\varphi(P) = \langle P, V \rangle$. Le maximum de $\varphi$ sur les vecteurs unitaires est alors $\|V\|$, atteint en $\dfrac{V}{\|V\|}$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Cauchy-Schwarz avec $u = \big(\sqrt{k}\,a_k\big)$ et $v = \Big(\dfrac{1}{\sqrt{k}}\Big)$ ; égalité si et seulement si $a_k = \dfrac{\lambda}{k}$.
+2. Minimum $4$, atteint seulement en $\left(\dfrac{4}{3}, -\dfrac{2}{3}, \dfrac{4}{3}\right)$ : la distance de l’origine au plan $2x - y + 2z = 6$ vaut $2$.
+3. Cauchy-Schwarz avec $\sqrt{f}$ et $t\sqrt{f}$ ; égalité si et seulement si $f = 0$.
+4. Maximum $\sqrt{21}$, atteint pour $P = \dfrac{1 + 2X + 4X^2}{\sqrt{21}}$.
+
+===
+
+=== Entraînement - La meilleure approximation affine de √t : équations normales et comparaison avec la corde
+Id: 5773
+Difficulté: medium
+Image: v1_n475_ex5773_1_n8_enonce.png,v1_n475_ex5773_2_n8_droite.png,v1_n475_ex5773_3_n8_ecarts.png
+
+Énoncé: <!-- optitab:1 -->
+On munit $E = \mathcal{C}\big([0\,;1], \mathbb{R}\big)$ du produit scalaire $\langle f, g \rangle = \displaystyle\int_0^1 f(t)g(t)\,\mathrm{d}t$. On note $r$ la fonction $t \mapsto \sqrt{t}$, et $F$ le sous-espace des fonctions affines $t \mapsto a + bt$. On cherche
+$$m = \inf_{(a, b) \in \mathbb{R}^2} \int_0^1 \big(\sqrt{t} - a - bt\big)^2\,\mathrm{d}t.$$
+
+[IMAGE_1]
+
+1. Expliquer pourquoi cette borne inférieure est atteinte pour un unique couple $(a, b)$, et caractériser ce couple par deux conditions d’orthogonalité.
+2. Résoudre ces conditions : déterminer $a$ et $b$.
+3. Calculer $m$.
+4. On compare avec la corde, c’est-à-dire la fonction affine $c : t \mapsto t$, qui coïncide avec $\sqrt{t}$ en $0$ et en $1$.
+   - a) Calculer $\int_0^1 \big(\sqrt{t} - t\big)^2\,\mathrm{d}t$.
+   - b) Calculer l’écart maximal $\max_{t \in [0\,;1]} \big|\sqrt{t} - g(t)\big|$, d’une part pour $g = c$, d’autre part pour la fonction affine $g$ trouvée à la question 2. Commenter.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Un problème de distance
+
+::: methode
+L’intégrale est $\|r - g\|^2$ pour $g : t \mapsto a + bt$ : on cherche la distance de $r$ au sous-espace $F$, qui est de dimension finie. Le théorème de projection donne l’existence et l’unicité, et caractérise la solution par l’orthogonalité de l’erreur à $F$.
+:::
+
+::: etape Reformulation
+Notons $\mathbf{1}$ la fonction constante égale à $1$ et $\iota : t \mapsto t$. Pour $g = a\mathbf{1} + b\iota$, on a $\int_0^1 \big(\sqrt{t} - a - bt\big)^2\,\mathrm{d}t = \|r - g\|^2$. Lorsque $(a, b)$ parcourt $\mathbb{R}^2$, $g$ parcourt $F = \operatorname{Vect}(\mathbf{1}, \iota)$, et chaque fonction de $F$ est obtenue pour un seul couple, car $(\mathbf{1}, \iota)$ est libre. Donc $m = d(r, F)^2$.
+:::
+
+::: etape Existence, unicité, caractérisation
+$F$ est de dimension $2$ : la distance $d(r, F)$ est atteinte en un seul point, le projeté orthogonal $p_F(r)$. C’est l’unique $g \in F$ tel que $r - g$ soit orthogonal à $F$, c’est-à-dire à $\mathbf{1}$ et à $\iota$ :
+$$\langle r - g, \mathbf{1} \rangle = 0$$
+$$\langle r - g, \iota \rangle = 0$$
+:::
+
+::: resultat
+$m = d(r, F)^2$ est atteint pour un unique couple $(a, b)$, caractérisé par $\int_0^1 \big(\sqrt{t} - a - bt\big)\,\mathrm{d}t = 0$ et $\int_0^1 t\big(\sqrt{t} - a - bt\big)\,\mathrm{d}t = 0$.
+:::
+
+## Question 2 : Les équations normales
+
+::: methode
+On développe les deux conditions par linéarité : on obtient un système linéaire de deux équations à deux inconnues, dont les coefficients sont des produits scalaires simples.
+:::
+
+::: etape Les produits scalaires utiles
+$$\langle r, \mathbf{1} \rangle = \int_0^1 t^{1/2}\,\mathrm{d}t = \frac{2}{3}$$
+$$\langle r, \iota \rangle = \int_0^1 t^{3/2}\,\mathrm{d}t = \frac{2}{5}$$
+et $\langle \mathbf{1}, \mathbf{1} \rangle = 1$, $\langle \mathbf{1}, \iota \rangle = \dfrac{1}{2}$, $\langle \iota, \iota \rangle = \dfrac{1}{3}$.
+:::
+
+::: etape Le système
+En développant $\langle r - a\mathbf{1} - b\iota, \mathbf{1} \rangle = 0$ et $\langle r - a\mathbf{1} - b\iota, \iota \rangle = 0$ :
+$$
+\begin{cases}
+a + \dfrac{b}{2} = \dfrac{2}{3} \\
+\dfrac{a}{2} + \dfrac{b}{3} = \dfrac{2}{5}
+\end{cases}
+$$
+En multipliant la seconde équation par $2$ : $a + \dfrac{2b}{3} = \dfrac{4}{5}$. En retranchant la première : $\dfrac{b}{6} = \dfrac{4}{5} - \dfrac{2}{3} = \dfrac{2}{15}$, donc $b = \dfrac{4}{5}$, puis $a = \dfrac{2}{3} - \dfrac{2}{5} = \dfrac{4}{15}$.
+:::
+
+::: resultat
+$a = \dfrac{4}{15}$ et $b = \dfrac{4}{5}$ : la meilleure approximation affine de $\sqrt{t}$ est $p_F(r) : t \mapsto \dfrac{4}{15} + \dfrac{4}{5}t$.
+:::
+
+## Question 3 : La valeur du minimum
+
+::: methode
+L’erreur $r - p_F(r)$ est orthogonale à $p_F(r)$, qui est dans $F$. Donc $m = \|r - p_F(r)\|^2$ est égal à $\langle r - p_F(r), r \rangle$, c’est-à-dire à $\|r\|^2 - \langle p_F(r), r \rangle$ : seuls des produits scalaires déjà calculés interviennent.
+:::
+
+::: etape Le calcul
+$\|r\|^2 = \int_0^1 t\,\mathrm{d}t = \dfrac{1}{2}$, et
+$$
+\begin{aligned}
+\langle p_F(r), r \rangle &= a\langle \mathbf{1}, r \rangle + b\langle \iota, r \rangle \\
+&= \frac{4}{15} \times \frac{2}{3} + \frac{4}{5} \times \frac{2}{5} \\
+&= \frac{112}{225}.
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+m &= \frac{1}{2} - \frac{112}{225} \\
+&= \frac{225 - 224}{450} = \frac{1}{450}.
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$m = \dfrac{1}{450} \approx 0{,}0022$.
+:::
+
+::: attention
+Le résultat, très petit, résulte d’une différence de deux nombres proches : $\dfrac{1}{2} = \dfrac{225}{450}$ et $\dfrac{112}{225} = \dfrac{224}{450}$. Une erreur d’arrondi sur les intégrales le rendrait faux, voire négatif : on garde des fractions exactes.
+:::
+
+## Question 4 : La projection contre la corde
+
+::: methode
+On calcule l’écart quadratique de la corde, puis on étudie les variations de $\sqrt{t} - g(t)$ pour trouver l’écart maximal : ces deux mesures de l’erreur ne classent pas forcément les approximations de la même façon.
+:::
+
+::: etape a) L’écart quadratique de la corde
+$$
+\begin{aligned}
+&\int_0^1 \big(\sqrt{t} - t\big)^2\,\mathrm{d}t \\
+&= \int_0^1 \big(t - 2t^{3/2} + t^2\big)\,\mathrm{d}t \\
+&= \frac{1}{2} - \frac{4}{5} + \frac{1}{3} = \frac{1}{30},
+\end{aligned}
+$$
+soit $15$ fois $m$ : c’est cohérent, la corde est dans $F$ mais ce n’est pas le projeté.
+:::
+
+::: etape b) L’écart maximal de la corde
+$h(t) = \sqrt{t} - t$ est positive sur $[0\,;1]$, nulle en $0$ et en $1$, et $h'(t) = \dfrac{1}{2\sqrt{t}} - 1$ s’annule en $t = \dfrac{1}{4}$ : l’écart maximal est $h\left(\dfrac{1}{4}\right) = \dfrac{1}{2} - \dfrac{1}{4} = \dfrac{1}{4}$.
+:::
+
+::: etape b) L’écart maximal du projeté
+$k(t) = \sqrt{t} - \dfrac{4}{5}t - \dfrac{4}{15}$ est concave, et $k'(t) = \dfrac{1}{2\sqrt{t}} - \dfrac{4}{5}$ s’annule en $\sqrt{t} = \dfrac{5}{8}$, soit $t = \dfrac{25}{64}$ :
+$$
+\begin{aligned}
+k\left(\tfrac{25}{64}\right) &= \tfrac{5}{8} - \tfrac{5}{16} - \tfrac{4}{15} \\
+&= \tfrac{11}{240} \approx 0{,}046.
+\end{aligned}
+$$
+Aux bornes, $k(0) = -\dfrac{4}{15}$ et $k(1) = -\dfrac{1}{15}$. Comme $k$ croît sur $\left[0\,;\frac{25}{64}\right]$ puis décroît, ses valeurs restent entre $-\dfrac{4}{15}$ et $\dfrac{11}{240}$ : l’écart maximal est le plus grand des nombres $\dfrac{11}{240}$, $\dfrac{4}{15}$ et $\dfrac{1}{15}$, c’est-à-dire $|k(0)| = \dfrac{4}{15} \approx 0{,}267$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+- a) L’écart quadratique de la corde vaut $\dfrac{1}{30} = 15m$.
+- b) L’écart maximal vaut $\dfrac{1}{4}$ pour la corde et $\dfrac{4}{15}$ pour le projeté : la projection est bien meilleure « en moyenne quadratique », mais un peu moins bonne en écart maximal, à cause de l’écart en $t = 0$.
+:::
+
+::: retenir
+La « meilleure » approximation dépend de la distance choisie. La projection orthogonale minimise l’écart **quadratique moyen** ; elle accepte un écart plus grand près de $0$, où $\sqrt{t}$ varie très vite, pour mieux suivre la courbe partout ailleurs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $m = d(r, F)^2$ avec $F$ de dimension $2$ : atteint seulement en $p_F(r)$, caractérisé par $\langle r - g, \mathbf{1} \rangle = \langle r - g, \iota \rangle = 0$.
+2. $a = \dfrac{4}{15}$, $b = \dfrac{4}{5}$.
+3. $m = \dfrac{1}{450}$.
+4. a) $\dfrac{1}{30} = 15m$. b) Écart maximal $\dfrac{1}{4}$ pour la corde, $\dfrac{4}{15}$ pour le projeté.
+
+===
+
+=== Entraînement - Le produit scalaire tr(AᵀB) : matrices symétriques, antisymétriques et distances
+Id: 5771
+Difficulté: medium
+Image: v1_n475_ex5771_1_n6_symetriques.png,v1_n475_ex5771_2_n6_trace.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $n \ge 2$. On munit $\mathcal{M}_n(\mathbb{R})$ de son produit scalaire canonique $\langle A, B \rangle = \operatorname{tr}\big(A^\top B\big)$, de norme $\|\cdot\|$. On note $\mathcal{S}_n(\mathbb{R})$ et $\mathcal{A}_n(\mathbb{R})$ les sous-espaces des matrices symétriques et antisymétriques, et l’on pose
+$$M = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \\ 1 & 0 & 1 \end{pmatrix}.$$
+
+1. Montrer que $\langle A^\top, B^\top \rangle = \langle A, B \rangle$ et que $\langle A, A^\top \rangle = \operatorname{tr}\big(A^2\big)$ pour toutes matrices $A$, $B$. Calculer $\|M\|$, $\operatorname{tr}\big(M^2\big)$, puis le cosinus de l’écart angulaire de $M$ et $M^\top$.
+2. Montrer que $\mathcal{S}_n(\mathbb{R})$ et $\mathcal{A}_n(\mathbb{R})$ sont orthogonaux, puis que $\mathcal{A}_n(\mathbb{R}) = \mathcal{S}_n(\mathbb{R})^\perp$.
+3. Déterminer le projeté orthogonal d’une matrice $A$ sur $\mathcal{S}_n(\mathbb{R})$, et montrer que
+   $$d\big(A, \mathcal{S}_n(\mathbb{R})\big)^2 = \frac{1}{2}\Big(\|A\|^2 - \operatorname{tr}\big(A^2\big)\Big).$$
+   En déduire que $\operatorname{tr}\big(A^2\big) \le \operatorname{tr}\big(A^\top A\big)$, avec égalité si et seulement si $A$ est symétrique. Calculer $d\big(M, \mathcal{S}_3(\mathbb{R})\big)$.
+4. Soit $H$ l’ensemble des matrices de $\mathcal{M}_n(\mathbb{R})$ de trace nulle. Montrer que $H$ est un hyperplan de vecteur normal $I_n$, puis calculer le projeté orthogonal de $A$ sur $H$ et la distance $d(A, H)$. En déduire que $|\operatorname{tr}(A)| \le \sqrt{n}\,\|A\|$, avec égalité si et seulement si $A$ est un multiple de $I_n$. Calculer $d(M, H)$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Transposée et produit scalaire
+
+::: methode
+On utilise l’expression du produit scalaire par les coefficients, $\langle A, B \rangle = \sum_{i,j} a_{i,j}b_{i,j}$, et la propriété $\operatorname{tr}\big(C^\top\big) = \operatorname{tr}(C)$ de la trace (chapitre « Matrices »).
+:::
+
+::: etape Les deux formules
+- Le coefficient d’indice $(i, j)$ de $A^\top$ est $a_{j,i}$ ; donc $\langle A^\top, B^\top \rangle = \sum_{i,j} a_{j,i}b_{j,i}$, qui est la même somme que $\sum_{i,j} a_{i,j}b_{i,j}$, écrite dans un autre ordre.
+- Comme $(AA)^\top = A^\top A^\top$ :
+$$
+\begin{aligned}
+\langle A, A^\top \rangle &= \operatorname{tr}\big(A^\top A^\top\big) \\
+&= \operatorname{tr}\big((AA)^\top\big) = \operatorname{tr}\big(A^2\big).
+\end{aligned}
+$$
+:::
+
+::: etape Les calculs pour $M$
+$\|M\|^2$ est la somme des carrés des neuf coefficients de $M$ : $\|M\|^2 = 21$. Le coefficient diagonal d’indice $(i, i)$ de $M^2$ est $\sum_j m_{i,j}m_{j,i}$, donc $\operatorname{tr}\big(M^2\big) = \sum_{i,j} m_{i,j}m_{j,i}$ : les termes $i = j$ donnent $1 + 1 + 1 = 3$, et chaque paire $(i, j)$, $(j, i)$ avec $i \ne j$ donne $2m_{i,j}m_{j,i}$. Ici $m_{1,2}m_{2,1} = 2 \times 0$, $m_{1,3}m_{3,1} = 3 \times 1$ et $m_{2,3}m_{3,2} = 2 \times 0$, donc
+$$\operatorname{tr}\big(M^2\big) = 3 + 2(0 + 3 + 0) = 9.$$
+Comme $\|M^\top\| = \|M\|$, le cosinus de l’écart angulaire de $M$ et $M^\top$ est
+$$\frac{\langle M, M^\top \rangle}{\|M\|\,\|M^\top\|} = \frac{9}{21} = \frac{3}{7}.$$
+:::
+
+::: resultat
+$\langle A^\top, B^\top \rangle = \langle A, B \rangle$, $\langle A, A^\top \rangle = \operatorname{tr}\big(A^2\big)$ ; $\|M\| = \sqrt{21}$, $\operatorname{tr}\big(M^2\big) = 9$, et le cosinus vaut $\dfrac{3}{7}$.
+:::
+
+## Question 2 : Symétriques et antisymétriques sont orthogonales
+
+::: methode
+Pour $S$ symétrique et $K$ antisymétrique, la question 1 donne $\langle S, K \rangle = \langle S^\top, K^\top \rangle = \langle S, -K \rangle$. Pour l’égalité des sous-espaces, on combine une inclusion et un argument de dimension.
+:::
+
+::: etape L’orthogonalité
+Pour $S \in \mathcal{S}_n(\mathbb{R})$ et $K \in \mathcal{A}_n(\mathbb{R})$ :
+$$
+\begin{aligned}
+\langle S, K \rangle &= \langle S^\top, K^\top \rangle = \langle S, -K \rangle \\
+&= -\langle S, K \rangle,
+\end{aligned}
+$$
+donc $\langle S, K \rangle = 0$.
+:::
+
+::: etape L’égalité $\mathcal{A}_n(\mathbb{R}) = \mathcal{S}_n(\mathbb{R})^\perp$
+D’après l’étape précédente, $\mathcal{A}_n(\mathbb{R}) \subset \mathcal{S}_n(\mathbb{R})^\perp$. Les dimensions sont égales :
+$$
+\begin{aligned}
+\dim \mathcal{S}_n(\mathbb{R})^\perp &= n^2 - \frac{n(n + 1)}{2} \\
+&= \frac{n(n - 1)}{2} \\
+&= \dim \mathcal{A}_n(\mathbb{R}),
+\end{aligned}
+$$
+d’après les dimensions de $\mathcal{S}_n(\mathbb{R})$ et de $\mathcal{A}_n(\mathbb{R})$ (chapitre « Espaces vectoriels et applications linéaires »).
+:::
+
+::: resultat
+$\mathcal{S}_n(\mathbb{R}) \perp \mathcal{A}_n(\mathbb{R})$ et $\mathcal{A}_n(\mathbb{R}) = \mathcal{S}_n(\mathbb{R})^\perp$ : la décomposition $\mathcal{M}_n(\mathbb{R}) = \mathcal{S}_n(\mathbb{R}) \oplus \mathcal{A}_n(\mathbb{R})$ est une somme directe **orthogonale**.
+:::
+
+## Question 3 : Distance aux matrices symétriques
+
+::: methode
+Le projeté de $A$ sur $\mathcal{S}_n(\mathbb{R})$ est l’unique matrice symétrique $S$ telle que $A - S$ soit dans $\mathcal{S}_n(\mathbb{R})^\perp = \mathcal{A}_n(\mathbb{R})$ : c’est la partie symétrique de $A$. La distance est la norme de la partie antisymétrique, que l’on développe avec la question 1.
+:::
+
+::: etape Le projeté
+$S = \dfrac{1}{2}\big(A + A^\top\big)$ est symétrique, et $A - S = \dfrac{1}{2}\big(A - A^\top\big)$ est antisymétrique : c’est le projeté orthogonal de $A$ sur $\mathcal{S}_n(\mathbb{R})$.
+:::
+
+::: etape La distance
+Comme $\|A^\top\| = \|A\|$ et $\langle A, A^\top \rangle = \operatorname{tr}\big(A^2\big)$ :
+$$
+\begin{aligned}
+&d\big(A, \mathcal{S}_n(\mathbb{R})\big)^2 = \tfrac{1}{4}\big\|A - A^\top\big\|^2 \\
+&= \tfrac{1}{4}\Big(2\|A\|^2 - 2\langle A, A^\top \rangle\Big) \\
+&= \tfrac{1}{2}\Big(\|A\|^2 - \operatorname{tr}\big(A^2\big)\Big).
+\end{aligned}
+$$
+:::
+
+::: etape L’inégalité et son cas d’égalité
+Une distance est positive : $\operatorname{tr}\big(A^2\big) \le \|A\|^2 = \operatorname{tr}\big(A^\top A\big)$. Il y a égalité si et seulement si $d\big(A, \mathcal{S}_n(\mathbb{R})\big) = 0$, c’est-à-dire $A = S$, puisque la distance est atteinte en un seul point : si et seulement si $A$ est symétrique.
+:::
+
+::: etape Le cas de $M$
+$$d\big(M, \mathcal{S}_3(\mathbb{R})\big)^2 = \frac{1}{2}(21 - 9) = 6.$$
+Contrôle : $\dfrac{1}{2}\big(M - M^\top\big) = \begin{pmatrix} 0 & 1 & 1 \\ -1 & 0 & 1 \\ -1 & -1 & 0 \end{pmatrix}$, dont la norme au carré est $6$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le projeté de $A$ sur $\mathcal{S}_n(\mathbb{R})$ est $\dfrac{1}{2}\big(A + A^\top\big)$, et $d\big(A, \mathcal{S}_n(\mathbb{R})\big)^2 = \dfrac{1}{2}\big(\|A\|^2 - \operatorname{tr}(A^2)\big)$ ; donc $\operatorname{tr}\big(A^2\big) \le \operatorname{tr}\big(A^\top A\big)$, avec égalité si et seulement si $A$ est symétrique. $d\big(M, \mathcal{S}_3(\mathbb{R})\big) = \sqrt{6}$.
+:::
+
+::: retenir
+Une inégalité peut s’obtenir **par projection** : une distance est positive, et elle n’est nulle que si le vecteur appartient au sous-espace.
+:::
+
+## Question 4 : Distance à l’hyperplan des matrices de trace nulle
+
+::: methode
+La trace est un produit scalaire avec $I_n$ : $\operatorname{tr}(A) = \operatorname{tr}\big(I_n^\top A\big) = \langle I_n, A \rangle$. Donc $H = I_n^\perp$, et les formules de projection sur un hyperplan s’appliquent avec le vecteur normal $I_n$, de norme $\sqrt{n}$.
+:::
+
+::: etape $H$ est l’hyperplan $I_n^\perp$
+$A \in H \iff \langle A, I_n \rangle = 0$ : $H = \operatorname{Vect}(I_n)^\perp$. Comme $I_n \ne 0$, c’est un hyperplan de $\mathcal{M}_n(\mathbb{R})$, de vecteur normal $I_n$, avec $\|I_n\|^2 = n$.
+:::
+
+::: etape Projeté et distance
+$$p_H(A) = A - \frac{\operatorname{tr}(A)}{n}\,I_n$$
+$$d(A, H) = \frac{|\operatorname{tr}(A)|}{\sqrt{n}}$$
+:::
+
+::: etape L’inégalité
+La matrice nulle appartient à $H$, donc $d(A, H) \le \|A - 0\| = \|A\|$, soit $|\operatorname{tr}(A)| \le \sqrt{n}\,\|A\|$. Il y a égalité si et seulement si la matrice nulle réalise la distance de $A$ à $H$, c’est-à-dire $p_H(A) = 0$, soit $A = \dfrac{\operatorname{tr}(A)}{n}I_n$ : $A$ est un multiple de $I_n$. Réciproquement, pour $A = \lambda I_n$, on a $\|A\| = |\lambda|\sqrt{n}$, donc
+$$|\operatorname{tr}(A)| = n|\lambda| = \sqrt{n}\,\|A\|.$$
+:::
+
+::: etape Le cas de $M$
+$\operatorname{tr}(M) = 3$, donc $d(M, H) = \dfrac{3}{\sqrt{3}} = \sqrt{3}$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$H = I_n^\perp$, $p_H(A) = A - \dfrac{\operatorname{tr}(A)}{n}I_n$ et $d(A, H) = \dfrac{|\operatorname{tr}(A)|}{\sqrt{n}}$ ; donc $|\operatorname{tr}(A)| \le \sqrt{n}\,\|A\|$, avec égalité si et seulement si $A \in \operatorname{Vect}(I_n)$. $d(M, H) = \sqrt{3}$.
+:::
+
+::: retenir
+Cette inégalité est aussi l’inégalité de Cauchy-Schwarz $|\langle I_n, A \rangle| \le \|I_n\|\,\|A\|$. Les deux lectures se rejoignent : la distance à l’hyperplan $u^\perp$ est la longueur de la « composante » $\dfrac{|\langle x, u \rangle|}{\|u\|}$ de $x$ le long de $u$, qui est au plus $\|x\|$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Formules par les coefficients et $\operatorname{tr}\big(C^\top\big) = \operatorname{tr}(C)$ ; $\|M\| = \sqrt{21}$, $\operatorname{tr}\big(M^2\big) = 9$, cosinus $\dfrac{3}{7}$.
+2. $\langle S, K \rangle = -\langle S, K \rangle$ pour $S$ symétrique et $K$ antisymétrique ; inclusion et dimensions $\dfrac{n(n - 1)}{2}$.
+3. $p(A) = \dfrac{1}{2}\big(A + A^\top\big)$, $d^2 = \dfrac{1}{2}\big(\|A\|^2 - \operatorname{tr}(A^2)\big)$ ; $\operatorname{tr}\big(A^2\big) \le \operatorname{tr}\big(A^\top A\big)$ ; $d\big(M, \mathcal{S}_3(\mathbb{R})\big) = \sqrt{6}$.
+4. $H = I_n^\perp$, $p_H(A) = A - \dfrac{\operatorname{tr}(A)}{n}I_n$, $d(A, H) = \dfrac{|\operatorname{tr}(A)|}{\sqrt{n}}$ ; $|\operatorname{tr}(A)| \le \sqrt{n}\,\|A\|$ ; $d(M, H) = \sqrt{3}$.
+
+===
+
+=== Type concours - Polynômes de Legendre : orthogonalité par intégrations par parties et polynôme unitaire de norme minimale
+Id: 5776
+Difficulté: hard
+Image: v1_n475_ex5776_1_n11_unitaires.png
+
+Énoncé: <!-- optitab:1 -->
+On munit $\mathbb{R}[X]$ du produit scalaire $\langle P, Q \rangle = \displaystyle\int_{-1}^{1} P(t)Q(t)\,\mathrm{d}t$. Pour $n \in \mathbb{N}$, on pose $U_n = (X^2 - 1)^n$, $L_n = U_n^{(n)}$ (dérivée $n$-ième ; $L_0 = 1$) et $c_n = \dfrac{(2n)!}{n!}$.
+
+On rappelle deux propriétés, déjà rencontrées :
+- $L_n$ est de degré $n$, de coefficient dominant $c_n$ : on dérive $n$ fois le terme dominant $X^{2n}$ de $U_n$ ;
+- pour $n \ge 1$, les réels $1$ et $-1$ sont racines de multiplicité $n$ de $U_n = (X - 1)^n(X + 1)^n$, donc $U_n^{(k)}(1) = U_n^{(k)}(-1) = 0$ pour $0 \le k \le n - 1$ (chapitre « Polynômes et fractions rationnelles »).
+
+1. Soient $n \ge 1$ et $Q \in \mathbb{R}[X]$. Montrer que
+   $$\langle L_n, Q \rangle = (-1)^n \int_{-1}^{1} U_n(t)\,Q^{(n)}(t)\,\mathrm{d}t.$$
+   En déduire que $L_n$ est orthogonal à $\mathbb{R}_{n-1}[X]$, puis que $(L_0, L_1, \dots, L_n)$ est une base orthogonale de $\mathbb{R}_n[X]$.
+2. Pour $n \in \mathbb{N}$, on pose $W_n = \displaystyle\int_{-1}^{1} (1 - t^2)^n\,\mathrm{d}t$.
+   - a) Montrer que $(2n + 1)W_n = 2n\,W_{n-1}$ pour $n \ge 1$, puis que $W_n = \dfrac{2^{2n+1}(n!)^2}{(2n + 1)!}$.
+   - b) En déduire que $\|L_n\|^2 = \dfrac{2^{2n+1}(n!)^2}{2n + 1}$.
+3. Pour $n \ge 1$, on note $\delta_n$ la plus petite valeur de $\|P\|$ lorsque $P$ parcourt l’ensemble des polynômes **unitaires** de degré $n$.
+   - a) Montrer que $\delta_n = d\big(X^n, \mathbb{R}_{n-1}[X]\big)$, et que cette valeur est atteinte pour un unique polynôme unitaire, à savoir $\dfrac{L_n}{c_n}$.
+   - b) En déduire que $\delta_n = \dfrac{2^n(n!)^2}{(2n)!}\sqrt{\dfrac{2}{2n + 1}}$.
+   - c) Expliciter ce polynôme et $\delta_n$ pour $n = 1$, $2$, $3$.
+4. À l’aide de la formule de Stirling, $n! \sim \sqrt{2\pi n}\left(\dfrac{n}{\mathrm{e}}\right)^n$ (chapitre « Analyse asymptotique »), montrer que $\delta_n \sim \dfrac{\sqrt{\pi}}{2^n}$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : L’orthogonalité, par $n$ intégrations par parties
+
+::: methode
+On fait passer, une par une, les $n$ dérivées de $U_n$ sur $Q$ par intégration par parties. Les termes « tout intégrés » font intervenir $U_n^{(k)}(\pm 1)$ avec $k \le n - 1$ : ils sont tous nuls. Quand $\deg Q \le n - 1$, la dérivée $Q^{(n)}$ est nulle, et l’orthogonalité suit.
+:::
+
+::: etape La formule, par récurrence
+Montrons, pour $k \in \{0, \dots, n\}$, que
+$$\langle L_n, Q \rangle = (-1)^k \int_{-1}^{1} U_n^{(n-k)}Q^{(k)}.$$
+Pour $k = 0$, c’est la définition. Supposons-la vraie pour un $k \le n - 1$. Une intégration par parties, avec les fonctions polynomiales $U_n^{(n-k-1)}$ et $Q^{(k)}$, donne
+$$
+\begin{aligned}
+&\int_{-1}^{1} U_n^{(n-k)}Q^{(k)} \\
+&= \Big[U_n^{(n-k-1)}Q^{(k)}\Big]_{-1}^{1} \\
+&\quad - \int_{-1}^{1} U_n^{(n-k-1)}Q^{(k+1)}.
+\end{aligned}
+$$
+Comme $n - k - 1 \le n - 1$, le crochet est nul, et la formule est vraie au rang $k + 1$. Pour $k = n$, on obtient la formule demandée.
+:::
+
+::: etape L’orthogonalité
+Si $Q \in \mathbb{R}_{n-1}[X]$, alors $Q^{(n)} = 0$, donc $\langle L_n, Q \rangle = 0$ : $L_n$ est orthogonal à $\mathbb{R}_{n-1}[X]$.
+:::
+
+::: etape La base orthogonale
+Pour $0 \le i \lt j \le n$, $L_i$ est de degré $i \le j - 1$, donc $L_i \in \mathbb{R}_{j-1}[X]$ et $\langle L_j, L_i \rangle = 0$. La famille $(L_0, \dots, L_n)$ est orthogonale et formée de polynômes non nuls : elle est libre. Elle a $n + 1$ éléments dans $\mathbb{R}_n[X]$, de dimension $n + 1$ : c’est une base.
+:::
+
+::: resultat
+$\langle L_n, Q \rangle = (-1)^n \int_{-1}^{1} U_n\,Q^{(n)}$ ; $L_n \perp \mathbb{R}_{n-1}[X]$, et $(L_0, \dots, L_n)$ est une base orthogonale de $\mathbb{R}_n[X]$.
+:::
+
+::: retenir
+Pour un polynôme défini comme une dérivée $n$-ième (« formule de Rodrigues »), l’orthogonalité aux petits degrés s’obtient par $n$ intégrations par parties ; les termes de bord s’annulent grâce aux racines multiples.
+:::
+
+## Question 2 : Une intégrale de Wallis, et la norme de $L_n$
+
+::: methode
+Pour $W_n$, on intègre par parties en dérivant $(1 - t^2)^n$, puis on écrit $t^2 = 1 - (1 - t^2)$ pour faire réapparaître $W_n$ et $W_{n-1}$. Pour $\|L_n\|^2$, on applique la question 1 avec $Q = L_n$ : sa dérivée $n$-ième est une constante.
+:::
+
+::: etape a) La relation de récurrence
+Pour $n \ge 1$, on intègre par parties avec $t \mapsto t$ et $t \mapsto (1 - t^2)^n$, dont la dérivée est $t \mapsto -2nt(1 - t^2)^{n-1}$ :
+$$
+\begin{aligned}
+W_n &= \Big[t(1 - t^2)^n\Big]_{-1}^{1} \\
+&\quad + 2n\int_{-1}^{1} t^2(1 - t^2)^{n-1}\,\mathrm{d}t.
+\end{aligned}
+$$
+Le crochet est nul, car $1 - t^2$ s’annule en $\pm 1$. On écrit ensuite $t^2 = 1 - (1 - t^2)$ :
+$$
+\begin{aligned}
+W_n &= 2n\int_{-1}^{1} (1 - t^2)^{n-1}\,\mathrm{d}t \\
+&\quad - 2n\int_{-1}^{1} (1 - t^2)^{n}\,\mathrm{d}t \\
+&= 2n\big(W_{n-1} - W_n\big).
+\end{aligned}
+$$
+Donc $(2n + 1)W_n = 2n\,W_{n-1}$.
+:::
+
+::: etape a) La valeur de $W_n$
+$W_0 = 2$, et la relation donne $W_n = 2\displaystyle\prod_{k=1}^{n} \frac{2k}{2k + 1}$. Le produit des numérateurs vaut $2^n\,n!$ ; celui des dénominateurs vaut
+$$
+\begin{aligned}
+&3 \times 5 \times \cdots \times (2n + 1) \\
+&= \frac{(2n + 1)!}{2 \times 4 \times \cdots \times 2n} \\
+&= \frac{(2n + 1)!}{2^n\,n!}.
+\end{aligned}
+$$
+Donc
+$$
+\begin{aligned}
+W_n &= \frac{2 \times 2^n\,n! \times 2^n\,n!}{(2n + 1)!} \\
+&= \frac{2^{2n+1}(n!)^2}{(2n + 1)!}.
+\end{aligned}
+$$
+:::
+
+::: etape b) La norme de $L_n$
+$L_n$ est de degré $n$ et de coefficient dominant $c_n$ : $L_n^{(n)} = n!\,c_n = (2n)!$. La question 1 avec $Q = L_n$ donne, pour $n \ge 1$, puisque $(-1)^n U_n(t) = (1 - t^2)^n$ :
+$$
+\begin{aligned}
+\|L_n\|^2 &= (-1)^n \int_{-1}^{1} U_n\,L_n^{(n)} \\
+&= (2n)!\int_{-1}^{1} (1 - t^2)^n\,\mathrm{d}t \\
+&= (2n)!\,W_n = \frac{2^{2n+1}(n!)^2}{2n + 1}.
+\end{aligned}
+$$
+La formule est encore vraie pour $n = 0$ : $\|L_0\|^2 = 2$.
+:::
+
+::: resultat
+$(2n + 1)W_n = 2n\,W_{n-1}$, $W_n = \dfrac{2^{2n+1}(n!)^2}{(2n + 1)!}$ et $\|L_n\|^2 = \dfrac{2^{2n+1}(n!)^2}{2n + 1}$. Par exemple, $L_1 = 2X$ et $\|L_1\|^2 = \dfrac{8}{3}$.
+:::
+
+## Question 3 : Le polynôme unitaire de plus petite norme
+
+::: methode
+Un polynôme unitaire de degré $n$ s’écrit $X^n - Q$ avec $Q \in \mathbb{R}_{n-1}[X]$ : minimiser $\|X^n - Q\|$ revient à calculer la distance de $X^n$ au sous-espace $\mathbb{R}_{n-1}[X]$, de dimension finie. Le minimum est atteint en un seul $Q$, caractérisé par l’orthogonalité de $X^n - Q$ à $\mathbb{R}_{n-1}[X]$ ; la question 1 fournit justement un tel polynôme.
+:::
+
+::: etape a) Reformulation
+$P$ est unitaire de degré $n$ si et seulement si $Q = X^n - P$ appartient à $\mathbb{R}_{n-1}[X]$. Donc l’ensemble des $\|P\|$ est l’ensemble des $\|X^n - Q\|$ pour $Q \in \mathbb{R}_{n-1}[X]$, et $\delta_n = d\big(X^n, \mathbb{R}_{n-1}[X]\big)$. Comme $\mathbb{R}_{n-1}[X]$ est de dimension finie, cette distance est atteinte pour un unique $Q_0$, le projeté orthogonal de $X^n$, c’est-à-dire pour un unique polynôme unitaire $P_0 = X^n - Q_0$.
+:::
+
+::: etape a) Identification
+$\dfrac{L_n}{c_n}$ est unitaire de degré $n$ : il s’écrit $X^n - Q_1$ avec $Q_1 \in \mathbb{R}_{n-1}[X]$. D’après la question 1, $X^n - Q_1$ est orthogonal à $\mathbb{R}_{n-1}[X]$ : par la caractérisation du projeté orthogonal, $Q_1$ est le projeté de $X^n$ sur $\mathbb{R}_{n-1}[X]$. Donc $Q_1 = Q_0$ et $P_0 = \dfrac{L_n}{c_n}$.
+:::
+
+::: etape b) La valeur de $\delta_n$
+$$
+\begin{aligned}
+\delta_n &= \frac{\|L_n\|}{c_n} \\
+&= 2^n\,n!\sqrt{\frac{2}{2n + 1}} \times \frac{n!}{(2n)!} \\
+&= \frac{2^n(n!)^2}{(2n)!}\sqrt{\frac{2}{2n + 1}}.
+\end{aligned}
+$$
+:::
+
+::: etape c) Les premiers cas
+- $n = 1$ : $L_1 = 2X$, $c_1 = 2$, le polynôme est $X$ et $\delta_1 = \sqrt{\dfrac{2}{3}} = \dfrac{\sqrt{6}}{3} \approx 0{,}816$.
+- $n = 2$ : $U_2 = X^4 - 2X^2 + 1$, $L_2 = 12X^2 - 4$, $c_2 = 12$ ; le polynôme est $X^2 - \dfrac{1}{3}$ et $\delta_2 = \dfrac{2}{3}\sqrt{\dfrac{2}{5}} = \dfrac{2\sqrt{10}}{15} \approx 0{,}422$.
+- $n = 3$ : $U_3 = X^6 - 3X^4 + 3X^2 - 1$, $L_3 = 120X^3 - 72X$, $c_3 = 120$ ; le polynôme est $X^3 - \dfrac{3}{5}X$ et $\delta_3 = \dfrac{2}{5}\sqrt{\dfrac{2}{7}} = \dfrac{2\sqrt{14}}{35} \approx 0{,}214$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+$\delta_n$ est la distance de $X^n$ à $\mathbb{R}_{n-1}[X]$ ; elle est atteinte seulement pour $\dfrac{L_n}{c_n}$, et
+$$\delta_n = \frac{2^n(n!)^2}{(2n)!}\sqrt{\frac{2}{2n + 1}}.$$
+Pour $n = 1, 2, 3$, le polynôme est $X$, $X^2 - \dfrac{1}{3}$, $X^3 - \dfrac{3}{5}X$.
+:::
+
+::: retenir
+Le polynôme unitaire de degré $n$ de plus petite norme est le seul qui soit **orthogonal à tous les polynômes de degré inférieur** : trouver une famille de polynômes orthogonaux, c’est résoudre d’un coup tous ces problèmes de minimisation.
+:::
+
+## Question 4 : Un équivalent par la formule de Stirling
+
+::: methode
+On remplace chaque factorielle par son équivalent : les puissances $\left(\dfrac{n}{\mathrm{e}}\right)^{2n}$ se simplifient, et il reste une puissance de $2$ et des racines carrées.
+:::
+
+::: etape Le quotient des factorielles
+$$
+\begin{aligned}
+\frac{(n!)^2}{(2n)!} &\sim \frac{2\pi n\left(\frac{n}{\mathrm{e}}\right)^{2n}}{\sqrt{4\pi n}\left(\frac{2n}{\mathrm{e}}\right)^{2n}} \\
+&= \frac{2\pi n}{2\sqrt{\pi n}\;4^n} = \frac{\sqrt{\pi n}}{4^n}.
+\end{aligned}
+$$
+:::
+
+::: etape L’équivalent de $\delta_n$
+Comme $\sqrt{\dfrac{2}{2n + 1}} \sim \dfrac{1}{\sqrt{n}}$, et que les équivalents se multiplient :
+$$\delta_n \sim 2^n \times \frac{\sqrt{\pi n}}{4^n} \times \frac{1}{\sqrt{n}} = \frac{\sqrt{\pi}}{2^n}.$$
+:::
+
+::: etape Un contrôle numérique
+
+| $n$ | $\delta_n$ | $\frac{\sqrt{\pi}}{2^n}$ |
+|---|---|---|
+| $1$ | $0{,}8165$ | $0{,}8862$ |
+| $2$ | $0{,}4216$ | $0{,}4431$ |
+| $3$ | $0{,}2138$ | $0{,}2216$ |
+| $4$ | $0{,}1077$ | $0{,}1108$ |
+| $5$ | $0{,}0541$ | $0{,}0554$ |
+:::
+
+::: resultat
+$\delta_n \sim \dfrac{\sqrt{\pi}}{2^n}$.
+:::
+
+::: retenir
+$\|X^n\| = \sqrt{\dfrac{2}{2n + 1}}$ ne décroît que comme $\dfrac{1}{\sqrt{n}}$, alors que la distance de $X^n$ aux polynômes de degré inférieur décroît comme $\dfrac{1}{2^n}$ : sur $[-1\,;1]$, en moyenne quadratique, $X^n$ est très proche d’un polynôme de degré $n - 1$ dès que $n$ est grand.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $n$ intégrations par parties, termes de bord nuls ; $L_n \perp \mathbb{R}_{n-1}[X]$ ; $(L_0, \dots, L_n)$ base orthogonale de $\mathbb{R}_n[X]$.
+2. a) $(2n + 1)W_n = 2nW_{n-1}$, $W_n = \dfrac{2^{2n+1}(n!)^2}{(2n + 1)!}$. b) $\|L_n\|^2 = (2n)!\,W_n = \dfrac{2^{2n+1}(n!)^2}{2n + 1}$.
+3. a) $\delta_n = d\big(X^n, \mathbb{R}_{n-1}[X]\big)$, atteint seulement en $\dfrac{L_n}{c_n}$. b) $\delta_n = \dfrac{2^n(n!)^2}{(2n)!}\sqrt{\dfrac{2}{2n + 1}}$. c) $X$, $\delta_1 = \dfrac{\sqrt{6}}{3}$ ; $X^2 - \dfrac{1}{3}$, $\delta_2 = \dfrac{2\sqrt{10}}{15}$ ; $X^3 - \dfrac{3}{5}X$, $\delta_3 = \dfrac{2\sqrt{14}}{35}$.
+4. $\delta_n \sim \dfrac{\sqrt{\pi}}{2^n}$.
+
+===
+
+=== Type concours - Projecteurs orthogonaux : trois caractérisations
+Id: 5777
+Difficulté: hard
+Image: v1_n475_ex5777_1_n12_enonce.png,v1_n475_ex5777_2_n12_preuve.png,v1_n475_ex5777_3_n12_oblique.png
+
+Énoncé: <!-- optitab:1 -->
+Soit $E$ un espace euclidien de dimension $n \ge 1$, et $p$ un **projecteur** de $E$, c’est-à-dire un endomorphisme tel que $p \circ p = p$. On rappelle que $E = \operatorname{Im} p \oplus \operatorname{Ker} p$ et que $p$ est le projecteur sur $\operatorname{Im} p$ parallèlement à $\operatorname{Ker} p$ (chapitre « Espaces vectoriels et applications linéaires »). On dit que $p$ est un **projecteur orthogonal** si les sous-espaces $\operatorname{Ker} p$ et $\operatorname{Im} p$ sont orthogonaux.
+
+1. Montrer que $p$ est un projecteur orthogonal si et seulement si $\operatorname{Ker} p = (\operatorname{Im} p)^\perp$, c’est-à-dire si et seulement si $p$ est la projection orthogonale sur $\operatorname{Im} p$.
+2. Montrer que $p$ est un projecteur orthogonal si et seulement si, pour tous $x, y \in E$, $\langle p(x), y \rangle = \langle x, p(y) \rangle$.
+3. Montrer que $p$ est un projecteur orthogonal si et seulement si $\|p(x)\| \le \|x\|$ pour tout $x \in E$. Pour la réciproque, on pourra fixer $x \in \operatorname{Im} p$ et $y \in \operatorname{Ker} p$, et comparer $\|p(x + ty)\|$ et $\|x + ty\|$ pour $t$ réel.
+4. Dans $\mathbb{R}^2$ muni du produit scalaire canonique, soit $q$ le projecteur sur $\operatorname{Vect}\big((1, 0)\big)$ parallèlement à $\operatorname{Vect}\big((1, 1)\big)$, donné par $q(x_1, x_2) = (x_1 - x_2, 0)$. Trouver un vecteur $x$ tel que $\|q(x)\| \gt \|x\|$, puis deux vecteurs $x$, $y$ tels que $\langle q(x), y \rangle \ne \langle x, q(y) \rangle$. Interpréter géométriquement.
+
+[IMAGE_1]
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Projecteur orthogonal et projection orthogonale
+
+::: methode
+L’hypothèse donne une inclusion, $\operatorname{Ker} p \subset (\operatorname{Im} p)^\perp$ ; le théorème du rang donne l’égalité des dimensions.
+:::
+
+::: etape Le sens direct
+Si $\operatorname{Ker} p$ et $\operatorname{Im} p$ sont orthogonaux, alors $\operatorname{Ker} p \subset (\operatorname{Im} p)^\perp$. Par le théorème du rang, puis par la formule de la dimension de l’orthogonal en dimension finie :
+$$
+\begin{aligned}
+\dim \operatorname{Ker} p &= n - \dim \operatorname{Im} p \\
+&= \dim (\operatorname{Im} p)^\perp.
+\end{aligned}
+$$
+L’inclusion et l’égalité des dimensions donnent $\operatorname{Ker} p = (\operatorname{Im} p)^\perp$.
+:::
+
+::: etape La réciproque, et la projection orthogonale
+Si $\operatorname{Ker} p = (\operatorname{Im} p)^\perp$, les deux sous-espaces sont orthogonaux par définition de l’orthogonal. Dans ce cas, $p$ est le projecteur sur $F = \operatorname{Im} p$ parallèlement à $F^\perp$ : c’est exactement la définition de la projection orthogonale $p_F$. Inversement, $p_F$ a pour image $F$ et pour noyau $F^\perp$, qui sont orthogonaux.
+:::
+
+::: resultat
+$p$ est un projecteur orthogonal $\iff$ $\operatorname{Ker} p = (\operatorname{Im} p)^\perp$ $\iff$ $p$ est la projection orthogonale sur $\operatorname{Im} p$.
+:::
+
+## Question 2 : Une caractérisation par le produit scalaire
+
+::: methode
+On décompose $x$ et $y$ sur $E = \operatorname{Im} p \oplus \operatorname{Ker} p$ : $x = x_1 + x_2$ et $y = y_1 + y_2$, avec $p(x) = x_1$ et $p(y) = y_1$. Pour la réciproque, on choisit des vecteurs dans $\operatorname{Im} p$ et $\operatorname{Ker} p$.
+:::
+
+::: etape Le sens direct
+Si $\operatorname{Im} p \perp \operatorname{Ker} p$, alors $\langle x_1, y_2 \rangle = \langle x_2, y_1 \rangle = 0$, donc
+$$\langle p(x), y \rangle = \langle x_1, y_1 + y_2 \rangle = \langle x_1, y_1 \rangle$$
+$$\langle x, p(y) \rangle = \langle x_1 + x_2, y_1 \rangle = \langle x_1, y_1 \rangle$$
+:::
+
+::: etape La réciproque
+Soient $x \in \operatorname{Im} p$ et $y \in \operatorname{Ker} p$ : $p(x) = x$, car les vecteurs de l’image d’un projecteur sont fixes, et $p(y) = 0$. L’hypothèse donne
+$$
+\begin{aligned}
+\langle x, y \rangle &= \langle p(x), y \rangle = \langle x, p(y) \rangle \\
+&= \langle x, 0 \rangle = 0.
+\end{aligned}
+$$
+:::
+
+::: resultat
+$p$ est un projecteur orthogonal si et seulement si $\langle p(x), y \rangle = \langle x, p(y) \rangle$ pour tous $x, y \in E$.
+:::
+
+::: remarque
+Un endomorphisme $u$ tel que $\langle u(x), y \rangle = \langle x, u(y) \rangle$ pour tous $x$, $y$ est dit **symétrique** ; ces endomorphismes seront étudiés en deuxième année. Les projecteurs orthogonaux sont exactement les projecteurs symétriques.
+:::
+
+## Question 3 : Un projecteur orthogonal n’allonge jamais
+
+::: methode
+Sens direct : Pythagore, car $p(x)$ et $x - p(x)$ sont orthogonaux. Réciproque : pour $x \in \operatorname{Im} p$ et $y \in \operatorname{Ker} p$, $p(x + ty) = x$ pour tout réel $t$ ; l’hypothèse impose alors à une fonction polynomiale de $t$ d’être positive, ce qui force $\langle x, y \rangle = 0$.
+:::
+
+::: etape Le sens direct
+Pour $x \in E$, $p(x) \in \operatorname{Im} p$ et $x - p(x) \in \operatorname{Ker} p$, car $p\big(x - p(x)\big) = p(x) - p^2(x) = 0$. Ces deux vecteurs sont orthogonaux, et Pythagore donne
+$$
+\begin{aligned}
+\|x\|^2 &= \|p(x)\|^2 + \|x - p(x)\|^2 \\
+&\ge \|p(x)\|^2.
+\end{aligned}
+$$
+:::
+
+::: etape La réciproque : une inégalité pour tout $t$
+Soient $x \in \operatorname{Im} p$, $y \in \operatorname{Ker} p$ et $t$ réel. Alors $p(x + ty) = p(x) + t\,p(y) = x$, et l’hypothèse donne $\|x\|^2 \le \|x + ty\|^2$. En développant le second membre, on obtient, pour tout réel $t$ :
+$$0 \le 2t\langle x, y \rangle + t^2\|y\|^2.$$
+:::
+
+::: etape La réciproque : la conclusion
+- Pour $t \gt 0$, on divise par $t$ : $0 \le 2\langle x, y \rangle + t\|y\|^2$ ; quand $t$ tend vers $0$, $\langle x, y \rangle \ge 0$.
+- Pour $t \lt 0$, la division par $t$ change le sens : $0 \ge 2\langle x, y \rangle + t\|y\|^2$ ; quand $t$ tend vers $0$, $\langle x, y \rangle \le 0$.
+
+Donc $\langle x, y \rangle = 0$ : $\operatorname{Im} p$ et $\operatorname{Ker} p$ sont orthogonaux.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$p$ est un projecteur orthogonal si et seulement si $\|p(x)\| \le \|x\|$ pour tout $x \in E$.
+:::
+
+::: retenir
+Géométriquement : si $\operatorname{Ker} p$ n’était pas orthogonal à $\operatorname{Im} p$, la droite $x + \operatorname{Vect}(y)$ contiendrait un vecteur plus court que $x$ (le pied de la perpendiculaire), dont l’image par $p$ serait $x$ : $p$ l’allongerait. Conséquence utile : pour une famille orthonormée $(e_1, \dots, e_r)$, le projeté sur $\operatorname{Vect}(e_1, \dots, e_r)$ donne l’**inégalité de Bessel** $\sum_{i=1}^{r} \langle x, e_i \rangle^2 \le \|x\|^2$.
+:::
+
+## Question 4 : Un projecteur oblique
+
+::: methode
+$\operatorname{Ker} q = \operatorname{Vect}\big((1, 1)\big)$ n’est pas orthogonal à $\operatorname{Im} q = \operatorname{Vect}\big((1, 0)\big)$ : d’après les questions 2 et 3, il existe des vecteurs qui mettent les deux propriétés en défaut. Comme $\|q(x)\| = |x_1 - x_2|$, on cherche $x$ dans la direction où $|x_1 - x_2|$ est le plus grand par rapport à $\|x\|$ : la direction $(1, -1)$, orthogonale au noyau.
+:::
+
+::: etape Un vecteur allongé
+Pour $x = (1, -1)$ : $q(x) = (2, 0)$, donc $\|q(x)\| = 2 \gt \sqrt{2} = \|x\|$.
+:::
+
+::: etape Le produit scalaire
+Pour $x = (0, 1)$ et $y = (1, 0)$ : $q(x) = (-1, 0)$ et $q(y) = (1, 0)$, donc
+$$\langle q(x), y \rangle = -1$$
+$$\langle x, q(y) \rangle = 0$$
+:::
+
+::: etape Interprétation
+$q$ projette « en biais », le long de la direction $(1, 1)$, qui fait un angle de $\dfrac{\pi}{4}$ avec l’axe des abscisses : comme l’ombre allongée d’un objet au soleil couchant, l’image peut être plus longue que le vecteur. La projection orthogonale sur le même axe, $(x_1, x_2) \mapsto (x_1, 0)$, envoie $(1, -1)$ sur $(1, 0)$, plus court.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$x = (1, -1)$ vérifie $\|q(x)\| = 2 \gt \sqrt{2} = \|x\|$ ; pour $x = (0, 1)$ et $y = (1, 0)$, $\langle q(x), y \rangle = -1 \ne 0 = \langle x, q(y) \rangle$ : $q$ est un projecteur, mais pas un projecteur orthogonal.
+:::
+
+::: attention
+« Projeter » ne veut pas dire « projeter orthogonalement » : un projecteur quelconque peut allonger des vecteurs. Seule la projection orthogonale donne le point le plus proche et ne fait jamais grandir la norme.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\operatorname{Ker} p \subset (\operatorname{Im} p)^\perp$ et ces sous-espaces ont la même dimension $n - \operatorname{rg} p$.
+2. Décomposition sur $\operatorname{Im} p \oplus \operatorname{Ker} p$ ; réciproque avec $x \in \operatorname{Im} p$, $y \in \operatorname{Ker} p$.
+3. Pythagore ; réciproque : $2t\langle x, y \rangle + t^2\|y\|^2 \ge 0$ pour tout $t$ impose $\langle x, y \rangle = 0$.
+4. $x = (1, -1)$ : $\|q(x)\| = 2 \gt \sqrt{2}$ ; $x = (0, 1)$, $y = (1, 0)$ : $-1 \ne 0$.
+
+===

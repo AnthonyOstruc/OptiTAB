@@ -1,293 +1,4 @@
-=== Algorithmique - Lire et écrire une fonction de simulation (fréquence)
-Id: 2009
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-On considère la fonction Python suivante.
-
-```python
-from random import random
-
-def freq(n, p):
-    k = 0
-    for i in range(n):
-        if random() < p:
-            k = k + 1
-    return k / n
-```
-
-L’instruction `random()` renvoie un nombre décimal au hasard dans $[0\,;1[$.
-
-1. Que représentent `n`, `p` et `k` ? Pourquoi le test `random() < p` est-il vrai avec la probabilité $p$ ?
-2. On appelle `freq(10, 0.3)`. Les nombres renvoyés successivement par `random()` sont : $0{,}12$ ; $0{,}77$ ; $0{,}05$ ; $0{,}31$ ; $0{,}29$ ; $0{,}90$ ; $0{,}18$ ; $0{,}33$ ; $0{,}02$ ; $0{,}60$. Donner la valeur finale de `k` et la valeur renvoyée.
-3. Un appel `freq(50, p)` renvoie $0{,}62$. Combien de succès ont été obtenus ?
-4. Expliquer pourquoi la valeur renvoyée est toujours comprise entre $0$ et $1$.
-5. Écrire une fonction `nb_six(n)` qui simule $n$ lancers d’un dé équilibré à $6$ faces et renvoie le **nombre** de $6$ obtenus. On utilisera `randint(1, 6)` du module `random`, qui renvoie un entier au hasard entre $1$ et $6$.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Rôle des variables et du test
-
-::: methode
-Lire la boucle et repérer ce qui change à chaque passage.
-:::
-
-::: etape Les variables
-- `n` est le nombre de répétitions de l’expérience : la taille de l’échantillon.
-- `p` est la probabilité du succès.
-- `k` part de $0$ et augmente de $1$ à chaque succès : c’est le **nombre de succès**.
-:::
-
-::: etape Le test `random() < p`
-Le nombre `random()` est pris au hasard dans $[0\,;1[$, intervalle de longueur $1$. Il tombe dans $[0\,;p[$, de longueur $p$, avec la probabilité $p$.
-:::
-
-::: resultat
-`n` : taille de l’échantillon ; `p` : probabilité du succès ; `k` : nombre de succès. Le test `random() < p` simule un succès de probabilité $p$.
-:::
-
-## Question 2 : Exécution « à la main » de `freq(10, 0.3)`
-
-::: methode
-Pour chaque tirage, tester s’il est strictement inférieur à $0{,}3$ et mettre `k` à jour.
-:::
-
-::: etape Tableau de suivi
-| Passage | `random()` | Inférieur à $0{,}3$ ? | `k` |
-|---|---|---|---|
-| $1$ | $0{,}12$ | oui | $1$ |
-| $2$ | $0{,}77$ | non | $1$ |
-| $3$ | $0{,}05$ | oui | $2$ |
-| $4$ | $0{,}31$ | non | $2$ |
-| $5$ | $0{,}29$ | oui | $3$ |
-| $6$ | $0{,}90$ | non | $3$ |
-| $7$ | $0{,}18$ | oui | $4$ |
-| $8$ | $0{,}33$ | non | $4$ |
-| $9$ | $0{,}02$ | oui | $5$ |
-| $10$ | $0{,}60$ | non | $5$ |
-:::
-
-::: etape Valeur renvoyée
-$$f = \frac{k}{n} = \frac{5}{10} = 0{,}5$$
-:::
-
-::: resultat
-À la fin, `k` vaut $5$ et la fonction renvoie $0{,}5$.
-:::
-
-::: attention
-$0{,}31$ et $0{,}33$ ne sont **pas** des succès : le test est strict, et $0{,}31 \gt 0{,}3$. Bien comparer les décimales.
-:::
-
-## Question 3 : Retrouver le nombre de succès
-
-::: methode
-$f = \frac{k}{n}$ donc $k = f \times n$.
-:::
-
-::: etape Calcul
-$$k = 0{,}62 \times 50 = 31$$
-:::
-
-::: resultat
-$31$ succès ont été obtenus.
-:::
-
-## Question 4 : Valeur entre $0$ et $1$
-
-::: methode
-Encadrer le nombre de succès.
-:::
-
-::: etape Encadrement
-Le nombre de succès `k` est compris entre $0$ (aucun succès) et $n$ (que des succès) : $0 \le k \le n$. En divisant par $n \gt 0$ :
-$$0 \le \frac{k}{n} \le 1$$
-:::
-
-::: resultat
-La valeur renvoyée est une fréquence : elle est toujours comprise entre $0$ et $1$.
-:::
-
-## Question 5 : Écrire la fonction `nb_six`
-
-::: methode
-Reprendre la structure de `freq` : un compteur, une boucle, un test ; renvoyer le compteur (et non la fréquence).
-:::
-
-::: etape Le test
-Un lancer de dé est simulé par `randint(1, 6)`. Le succès est « obtenir $6$ » : le test est `randint(1, 6) == 6`.
-:::
-
-::: etape La fonction
-```python
-from random import randint
-
-def nb_six(n):
-    k = 0
-    for i in range(n):
-        if randint(1, 6) == 6:
-            k = k + 1
-    return k
-```
-:::
-
-::: resultat
-La fonction `nb_six` ci-dessus renvoie le nombre de $6$ obtenus en $n$ lancers.
-:::
-
-::: attention
-- On demande le **nombre** de $6$ : on renvoie `k`, pas `k / n`.
-- Le `return` doit être **en dehors** de la boucle (même retrait que `for`) ; sinon la fonction s’arrête après le premier lancer.
-- Le test d’égalité s’écrit `==` (et non `=`).
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. `n` : taille de l’échantillon ; `p` : probabilité du succès ; `k` : nombre de succès. `random()` tombe dans $[0\,;p[$ avec la probabilité $p$.
-2. `k` vaut $5$ ; la fonction renvoie $0{,}5$.
-3. $k = 0{,}62 \times 50 = 31$ succès.
-4. $0 \le k \le n$ donc $0 \le \frac{k}{n} \le 1$.
-5. Boucle de $n$ lancers, test `randint(1, 6) == 6`, compteur `k` renvoyé après la boucle.
-
-===
-
-=== Algorithmique - Simuler N échantillons et mesurer la proportion de cas « proches »
-Id: 2010
-Difficulté: medium
-
-Énoncé: <!-- optitab:1 -->
-On considère le programme suivant.
-
-```python
-from random import random
-from math import sqrt
-
-def freq(n, p):
-    k = 0
-    for i in range(n):
-        if random() < p:
-            k = k + 1
-    return k / n
-
-def proche(N, n, p):
-    e = 1 / sqrt(n)
-    c = 0
-    for j in range(N):
-        f = freq(n, p)
-        if abs(f - p) <= e:
-            c = c + 1
-    return c / N
-```
-
-1. Lors de l’appel `proche(500, 100, 0.5)`, combien d’échantillons sont simulés ? Combien de tirages au total ?
-2. Que compte la variable `c` ? Que renvoie la fonction `proche` ?
-3. Pour $n = 100$ et $p = 0{,}5$, calculer `e`, puis traduire la condition $|f - 0{,}5| \le e$ par un encadrement de $f$.
-4. L’appel `proche(500, 100, 0.5)` renvoie $0{,}964$. Combien d’échantillons vérifient la condition ?
-5. On exécute plusieurs fois `proche(1000, 400, 0.3)` et on obtient : $0{,}971$ ; $0{,}963$ ; $0{,}979$. Pourquoi les résultats sont-ils différents ? Interpréter ces résultats.
-
-Étapes:
-
-<!-- optitab:1 -->
-## Question 1 : Nombre d’échantillons et de tirages
-
-::: methode
-Compter les passages dans chaque boucle.
-:::
-
-::: etape Boucle de `proche`
-La boucle `for j in range(N)` est exécutée $N = 500$ fois : à chaque passage, `freq(n, p)` simule **un** échantillon.
-:::
-
-::: etape Boucle de `freq`
-Chaque échantillon demande $n = 100$ tirages, d’où au total
-$$500 \times 100 = 50\,000 \text{ tirages.}$$
-:::
-
-::: resultat
-$500$ échantillons de taille $100$, soit $50\,000$ tirages.
-:::
-
-## Question 2 : Rôle de `c` et valeur renvoyée
-
-::: methode
-Regarder quand `c` augmente, puis lire le `return`.
-:::
-
-::: etape Le compteur
-`c` augmente de $1$ chaque fois que $|f - p| \le e$ : `c` est le nombre d’échantillons dont la fréquence est « proche » de $p$.
-:::
-
-::: resultat
-`c` compte les échantillons qui vérifient $|f - p| \le \frac{1}{\sqrt{n}}$ ; la fonction renvoie leur **proportion** $\frac{c}{N}$ parmi les $N$ échantillons.
-:::
-
-## Question 3 : Valeur de `e` et encadrement
-
-::: methode
-$|f - a| \le e$ équivaut à $a - e \le f \le a + e$.
-:::
-
-::: etape Calcul de `e`
-$$e = \frac{1}{\sqrt{100}} = \frac{1}{10} = 0{,}1$$
-:::
-
-::: etape Encadrement
-$$
-\begin{aligned}
-|f - 0{,}5| \le 0{,}1 &\iff 0{,}5 - 0{,}1 \le f \le 0{,}5 + 0{,}1 \\
-&\iff 0{,}4 \le f \le 0{,}6
-\end{aligned}
-$$
-:::
-
-::: resultat
-$e = 0{,}1$ et la condition signifie $f \in [0{,}4\,;0{,}6]$.
-:::
-
-## Question 4 : Nombre d’échantillons « proches »
-
-::: methode
-La fonction renvoie $\frac{c}{N}$, donc $c = \frac{c}{N} \times N$.
-:::
-
-::: etape Calcul
-$$c = 0{,}964 \times 500 = 482$$
-:::
-
-::: resultat
-$482$ échantillons sur $500$ vérifient la condition.
-:::
-
-## Question 5 : Interpréter plusieurs exécutions
-
-::: methode
-Une simulation utilise le hasard ; comparer les résultats à $95\,\%$.
-:::
-
-::: etape Pourquoi des résultats différents ?
-Chaque exécution simule de nouveaux tirages au hasard : les $1\,000$ échantillons ne sont pas les mêmes, donc la proportion change (fluctuation).
-:::
-
-::: etape Interprétation
-Ici $\frac{1}{\sqrt{400}} = 0{,}05$. Les résultats valent environ $97\,\%$ : dans environ $97\,\%$ des échantillons de taille $400$, la fréquence est comprise entre $0{,}25$ et $0{,}35$. C’est conforme au cours : au moins $95\,\%$ environ.
-:::
-
-::: resultat
-Les résultats diffèrent car chaque simulation est aléatoire, mais tous sont proches de $97\,\%$, au-dessus de $95\,\%$ : $|f - p| \le \frac{1}{\sqrt{n}}$ dans la grande majorité des échantillons.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $500$ échantillons, $50\,000$ tirages.
-2. `c` compte les échantillons tels que $|f - p| \le \frac{1}{\sqrt{n}}$ ; la fonction renvoie leur proportion $\frac{c}{N}$.
-3. $e = 0{,}1$ ; $0{,}4 \le f \le 0{,}6$.
-4. $0{,}964 \times 500 = 482$ échantillons.
-5. Chaque simulation est différente (hasard) ; environ $97\,\%$ des échantillons ont une fréquence dans $[0{,}25\,;0{,}35]$, ce qui est conforme au constat « au moins $95\,\%$ ».
-
-===
-
-=== Découverte - Échantillon et fréquence - Calculs de base
+=== Découverte - Calculer une fréquence dans un échantillon
 Id: 2004
 Difficulté: easy
 
@@ -395,6 +106,10 @@ $f = \frac{3}{20} = 0{,}15$
 Une fréquence est toujours comprise entre $0$ et $1$ ; si l’on trouve plus de $1$, on a sans doute divisé $n$ par $k$ au lieu de $k$ par $n$.
 :::
 
+::: attention Erreur fréquente
+Diviser $n$ par $k$ au lieu de $k$ par $n$ : on obtiendrait un nombre supérieur à $1$, ce qui est impossible pour une fréquence.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $f = \frac{11}{20} = 0{,}55$
@@ -408,6 +123,7 @@ Solution:
 === Découverte - Observer la stabilisation des fréquences
 Id: 3752
 Difficulté: easy
+Image: v1_n176_ex3752_1_e3752_stabilisation.png
 
 Énoncé: <!-- optitab:1 -->
 On lance une punaise : le succès est « la punaise retombe pointe en haut ». Sa probabilité $p$ est inconnue. On a effectué $10\,000$ lancers et noté, au fur et à mesure, le nombre total $k$ de succès.
@@ -454,6 +170,8 @@ Comparer les fréquences au début et à la fin du tableau.
 - Pour de grandes valeurs de $n$, elle ne bouge presque plus : elle reste voisine de $0{,}62$.
 :::
 
+[IMAGE_1]
+
 ::: resultat
 La fréquence se stabilise autour de $0{,}62$ quand $n$ augmente : c’est la **loi des grands nombres**.
 :::
@@ -462,6 +180,10 @@ La fréquence se stabilise autour de $0{,}62$ quand $n$ augmente : c’est la **
 
 ::: methode
 La fréquence observée sur un grand nombre de lancers est une estimation de $p$.
+:::
+
+::: etape Choisir la meilleure fréquence
+On prend la fréquence du plus grand échantillon : $\dfrac{6\,196}{10\,000} = 0{,}6196 \approx 0{,}62$.
 :::
 
 ::: resultat
@@ -500,6 +222,10 @@ Avec $n = 10$, la fréquence fluctue beaucoup : le tableau montre qu’elle est 
 Léa a conclu trop vite : $10$ lancers ne suffisent pas pour estimer $p$. Avec $10\,000$ lancers, on estime $p \approx 0{,}62$, et non $0{,}9$.
 :::
 
+::: attention Erreur fréquente
+Estimer $p$ avec les tout premiers lancers : $\dfrac{9}{10} = 0{,}9$ n’est pas fiable. C’est la fréquence obtenue sur le plus grand nombre de lancers ($0{,}62$) qui estime $p$.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $0{,}9$ ; $0{,}74$ ; $0{,}66$ ; $0{,}642$ ; $0{,}642$ ; $0{,}620$ ; $0{,}620$
@@ -510,9 +236,10 @@ Solution:
 
 ===
 
-=== Entraînement - Estimation d'une proportion par une fréquence
+=== Entraînement - Estimer une proportion par un intervalle
 Id: 2007
 Difficulté: medium
+Image: v1_n176_ex2007_1_e2007_intervalles.png
 
 Énoncé: <!-- optitab:1 -->
 On observe $k$ succès dans un échantillon de taille $n$ prélevé au hasard dans une grande population, et on calcule la fréquence $f = \frac{k}{n}$. D’après le cours, dans au moins $95\,\%$ des cas environ, la proportion inconnue $p$ appartient à l’**intervalle d’estimation**
@@ -637,6 +364,10 @@ Regarder si $0{,}20$ appartient à l’intervalle d’estimation de la question 
 $0{,}20 \gt 0{,}185$ : la valeur $0{,}20$ est en dehors de l’intervalle $[0{,}135\,;0{,}185]$.
 :::
 
+Les quatre intervalles d’estimation de l’exercice : plus $n$ est grand, plus l’intervalle est étroit. La droite orange $p = 0{,}20$ ne coupe pas celui de $n = 1\,600$.
+
+[IMAGE_1]
+
 ::: resultat
 $p = 0{,}20$ n’est pas une valeur plausible au vu de cet échantillon : on peut douter de l’affirmation du fabricant (avec un risque d’erreur d’environ $5\,\%$ au plus).
 :::
@@ -651,9 +382,151 @@ Solution:
 
 ===
 
-=== Entraînement - Intervalle autour de $p$
+=== Entraînement - Juger si une fréquence est compatible avec un modèle
+Id: 2005
+Difficulté: medium
+Image: v1_n176_ex2005_1_e2005_ecarts.png
+
+Énoncé: <!-- optitab:1 -->
+Dans chaque situation, on connaît la probabilité $p$ annoncée par un modèle et on observe un échantillon. Dire si le résultat est compatible avec le modèle, en comparant $|f - p|$ à $\frac{1}{\sqrt{n}}$.
+
+1. Un fabricant annonce $10\,\%$ de pièces défectueuses. Sur $400$ pièces contrôlées au hasard, $52$ sont défectueuses.
+2. On lance $900$ fois un dé censé être équilibré : le $6$ sort $185$ fois.
+3. Dans une ville, $52\,\%$ des adultes sont des femmes. Un jury de $100$ personnes, censé être tiré au sort parmi les adultes, compte $30$ femmes.
+4. On lance $2\,500$ fois une pièce : on obtient $1\,290$ « pile ».
+5. Au vu de la question 4, peut-on affirmer que la pièce est équilibrée ?
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Pièces défectueuses
+
+::: methode
+Calculer $f$, puis $\frac{1}{\sqrt{n}}$, puis comparer l’écart $|f - p|$ à $\frac{1}{\sqrt{n}}$.
+:::
+
+::: etape Données
+$p = 0{,}1$ ; $n = 400$ ; $k = 52$, donc
+$$f = \frac{52}{400} = 0{,}13$$
+:::
+
+::: etape Écart et comparaison
+$$\frac{1}{\sqrt{400}} = 0{,}05 \qquad |0{,}13 - 0{,}1| = 0{,}03$$
+et $0{,}03 \le 0{,}05$.
+:::
+
+::: resultat
+Le résultat est compatible avec l’annonce du fabricant.
+:::
+
+## Question 2 : Le dé
+
+::: methode
+Ici $p = \frac{1}{6}$ n’est pas décimal : calculer avec des fractions pour comparer exactement.
+:::
+
+::: etape Données
+$p = \frac{1}{6}$ ; $n = 900$ ; $k = 185$, donc $f = \frac{185}{900}$.
+:::
+
+::: etape Écart exact
+$$
+\begin{aligned}
+|f - p| &= \frac{185}{900} - \frac{150}{900} = \frac{35}{900} \\
+\frac{1}{\sqrt{900}} &= \frac{1}{30} = \frac{30}{900}
+\end{aligned}
+$$
+:::
+
+::: etape Comparaison
+$\frac{35}{900} \gt \frac{30}{900}$ : l’écart dépasse $\frac{1}{\sqrt{n}}$.
+:::
+
+::: resultat
+Le résultat n’est pas compatible avec un dé équilibré : on peut douter que le dé soit équilibré.
+:::
+
+::: attention
+Ne pas arrondir trop tôt. Avec $f \approx 0{,}2$ et $p \approx 0{,}17$, on trouverait $|0{,}2 - 0{,}17| = 0{,}03 \le 0{,}033$ : conclusion **fausse** ! Les fractions évitent ce piège.
+:::
+
+## Question 3 : Le jury
+
+::: methode
+Même démarche, puis conclure dans le contexte.
+:::
+
+::: etape Calculs
+$p = 0{,}52$ ; $n = 100$ ; $f = \frac{30}{100} = 0{,}3$.
+$$\frac{1}{\sqrt{100}} = 0{,}1 \qquad |0{,}3 - 0{,}52| = 0{,}22$$
+:::
+
+::: etape Comparaison
+$0{,}22 \gt 0{,}1$, et l’écart est plus de deux fois plus grand que $0{,}1$.
+:::
+
+::: resultat
+Le résultat n’est pas compatible avec un tirage au sort : on peut douter que le jury ait été tiré au hasard.
+:::
+
+## Question 4 : La pièce
+
+::: methode
+Même démarche avec $p = 0{,}5$.
+:::
+
+::: etape Calculs
+$n = 2\,500$ ; $f = \frac{1\,290}{2\,500} = 0{,}516$.
+$$\frac{1}{\sqrt{2\,500}} = \frac{1}{50} = 0{,}02 \qquad |0{,}516 - 0{,}5| = 0{,}016$$
+:::
+
+::: etape Comparaison
+$0{,}016 \le 0{,}02$.
+:::
+
+::: resultat
+Le résultat est compatible avec une pièce équilibrée.
+:::
+
+::: point Bilan des quatre situations
+Pour chaque situation, l’écart observé $|f - p|$ (barre du haut) est comparé à $\frac{1}{\sqrt{n}}$ (barre verte) : il le dépasse pour le dé et pour le jury.
+
+[IMAGE_1]
+:::
+
+## Question 5 : Peut-on affirmer que la pièce est équilibrée ?
+
+::: methode
+Distinguer « compatible avec le modèle » et « prouve le modèle ».
+:::
+
+::: etape Ce que dit le test
+Le test dit seulement que $1\,290$ « pile » sur $2\,500$ n’est pas un résultat surprenant pour une pièce équilibrée. Une pièce légèrement déséquilibrée (par exemple avec $p = 0{,}51$) donnerait facilement le même résultat.
+:::
+
+::: resultat
+Non : le résultat est compatible avec une pièce équilibrée, mais ne le **prouve** pas.
+:::
+
+::: retenir
+- $|f - p| \gt \frac{1}{\sqrt{n}}$ : on peut douter du modèle (risque d’erreur de l’ordre de $5\,\%$ au plus).
+- $|f - p| \le \frac{1}{\sqrt{n}}$ : on n’a pas de raison de douter, mais ce n’est pas une preuve.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $|0{,}13 - 0{,}1| = 0{,}03 \le 0{,}05$ : compatible.
+2. $|f - p| = \frac{35}{900} \gt \frac{30}{900} = \frac{1}{30}$ : non compatible, on peut douter que le dé soit équilibré.
+3. $|0{,}3 - 0{,}52| = 0{,}22 \gt 0{,}1$ : non compatible, on peut douter du tirage au sort.
+4. $|0{,}516 - 0{,}5| = 0{,}016 \le 0{,}02$ : compatible.
+5. Non : compatible ne veut pas dire prouvé.
+
+===
+
+=== Entraînement - La fréquence est-elle dans l’intervalle autour de p ?
 Id: 2006
 Difficulté: medium
+Image: v1_n176_ex2006_1_e2006_bilan.png
 
 Énoncé: <!-- optitab:1 -->
 On connaît la probabilité $p$ du succès. Pour un échantillon de taille $n$, on considère l’intervalle
@@ -775,8 +648,18 @@ $0{,}55 \lt 0{,}6$.
 Intervalle $[0{,}6\,;1]$ : $f = 0{,}55$ n’y appartient pas.
 :::
 
+::: point Bilan des cinq cas
+Chaque intervalle est dessiné à la même longueur, avec $p$ au milieu : la fréquence $f$ est en vert quand elle appartient à l’intervalle, en orange sinon.
+
+[IMAGE_1]
+:::
+
 ::: retenir
 Quand $f$ sort de l’intervalle $\left[p - \frac{1}{\sqrt{n}}\,;\, p + \frac{1}{\sqrt{n}}\right]$, le résultat est rare si la probabilité est bien $p$ : on peut douter de la valeur $p$, avec un risque d’erreur.
+:::
+
+::: attention Erreur fréquente
+Se tromper d’écart : on utilise $\dfrac{1}{\sqrt{n}}$, et non $\dfrac{1}{n}$. Pour $n = 400$, l’écart vaut $0{,}05$ ; avec $\dfrac{1}{n}$, on trouverait $0{,}002\,5$, un intervalle beaucoup trop étroit.
 :::
 
 Solution:
@@ -786,6 +669,169 @@ Solution:
 3. $[0{,}10\,;0{,}14]$ : $f = 0{,}15$ n’y appartient pas.
 4. $\left[0{,}65 - \frac{1}{15}\,;\, 0{,}65 + \frac{1}{15}\right] \approx [0{,}583\,;0{,}717]$ : $f = 0{,}60$ y appartient.
 5. $[0{,}6\,;1]$ : $f = 0{,}55$ n’y appartient pas.
+
+===
+
+=== Entraînement - Lire et écrire une fonction de simulation
+Id: 2009
+Difficulté: medium
+Image: v1_n176_ex2009_1_e2009_seuil.png
+
+Énoncé: <!-- optitab:1 -->
+On considère la fonction Python suivante.
+
+```python
+from random import random
+
+def freq(n, p):
+    k = 0
+    for i in range(n):
+        if random() < p:
+            k = k + 1
+    return k / n
+```
+
+L’instruction `random()` renvoie un nombre décimal au hasard dans $[0\,;1[$.
+
+1. Que représentent `n`, `p` et `k` ? Pourquoi le test `random() < p` est-il vrai avec la probabilité $p$ ?
+2. On appelle `freq(10, 0.3)`. Les nombres renvoyés successivement par `random()` sont : $0{,}12$ ; $0{,}77$ ; $0{,}05$ ; $0{,}31$ ; $0{,}29$ ; $0{,}90$ ; $0{,}18$ ; $0{,}33$ ; $0{,}02$ ; $0{,}60$. Donner la valeur finale de `k` et la valeur renvoyée.
+3. Un appel `freq(50, p)` renvoie $0{,}62$. Combien de succès ont été obtenus ?
+4. Expliquer pourquoi la valeur renvoyée est toujours comprise entre $0$ et $1$.
+5. Écrire une fonction `nb_six(n)` qui simule $n$ lancers d’un dé équilibré à $6$ faces et renvoie le **nombre** de $6$ obtenus. On utilisera `randint(1, 6)` du module `random`, qui renvoie un entier au hasard entre $1$ et $6$.
+
+Étapes:
+
+<!-- optitab:1 -->
+## Question 1 : Rôle des variables et du test
+
+::: methode
+Lire la boucle et repérer ce qui change à chaque passage.
+:::
+
+::: etape Les variables
+- `n` est le nombre de répétitions de l’expérience : la taille de l’échantillon.
+- `p` est la probabilité du succès.
+- `k` part de $0$ et augmente de $1$ à chaque succès : c’est le **nombre de succès**.
+:::
+
+::: etape Le test `random() < p`
+Le nombre `random()` est pris au hasard dans $[0\,;1[$, intervalle de longueur $1$. Il tombe dans $[0\,;p[$, de longueur $p$, avec la probabilité $p$.
+:::
+
+::: resultat
+`n` : taille de l’échantillon ; `p` : probabilité du succès ; `k` : nombre de succès. Le test `random() < p` simule un succès de probabilité $p$.
+:::
+
+## Question 2 : Exécution « à la main » de `freq(10, 0.3)`
+
+::: methode
+Pour chaque tirage, tester s’il est strictement inférieur à $0{,}3$ et mettre `k` à jour.
+:::
+
+::: etape Tableau de suivi
+| Passage | `random()` | Inférieur à $0{,}3$ ? | `k` |
+|---|---|---|---|
+| $1$ | $0{,}12$ | oui | $1$ |
+| $2$ | $0{,}77$ | non | $1$ |
+| $3$ | $0{,}05$ | oui | $2$ |
+| $4$ | $0{,}31$ | non | $2$ |
+| $5$ | $0{,}29$ | oui | $3$ |
+| $6$ | $0{,}90$ | non | $3$ |
+| $7$ | $0{,}18$ | oui | $4$ |
+| $8$ | $0{,}33$ | non | $4$ |
+| $9$ | $0{,}02$ | oui | $5$ |
+| $10$ | $0{,}60$ | non | $5$ |
+:::
+
+Sur l’axe, les nombres inférieurs à $0{,}3$ (en vert) sont les succès :
+
+[IMAGE_1]
+
+::: etape Valeur renvoyée
+$$f = \frac{k}{n} = \frac{5}{10} = 0{,}5$$
+:::
+
+::: resultat
+À la fin, `k` vaut $5$ et la fonction renvoie $0{,}5$.
+:::
+
+::: attention
+$0{,}31$ et $0{,}33$ ne sont **pas** des succès : le test est strict, et $0{,}31 \gt 0{,}3$. Bien comparer les décimales.
+:::
+
+## Question 3 : Retrouver le nombre de succès
+
+::: methode
+$f = \frac{k}{n}$ donc $k = f \times n$.
+:::
+
+::: etape Calcul
+$$k = 0{,}62 \times 50 = 31$$
+:::
+
+::: resultat
+$31$ succès ont été obtenus.
+:::
+
+## Question 4 : Valeur entre $0$ et $1$
+
+::: methode
+Encadrer le nombre de succès.
+:::
+
+::: etape Encadrement
+Le nombre de succès `k` est compris entre $0$ (aucun succès) et $n$ (que des succès) : $0 \le k \le n$. En divisant par $n \gt 0$ :
+$$0 \le \frac{k}{n} \le 1$$
+:::
+
+::: resultat
+La valeur renvoyée est une fréquence : elle est toujours comprise entre $0$ et $1$.
+:::
+
+## Question 5 : Écrire la fonction `nb_six`
+
+::: methode
+Reprendre la structure de `freq` : un compteur, une boucle, un test ; renvoyer le compteur (et non la fréquence).
+:::
+
+::: etape Le test
+Un lancer de dé est simulé par `randint(1, 6)`. Le succès est « obtenir $6$ » : le test est `randint(1, 6) == 6`.
+:::
+
+::: etape La fonction
+```python
+from random import randint
+
+def nb_six(n):
+    k = 0
+    for i in range(n):
+        if randint(1, 6) == 6:
+            k = k + 1
+    return k
+```
+:::
+
+::: resultat
+La fonction `nb_six` ci-dessus renvoie le nombre de $6$ obtenus en $n$ lancers.
+:::
+
+::: remarque Un essai
+Un appel `nb_six(600)` a renvoyé `106`. C’est proche de $600 \times \dfrac{1}{6} = 100$, le nombre de $6$ attendu en moyenne, sans lui être égal : c’est la fluctuation d’échantillonnage.
+:::
+
+::: attention
+- On demande le **nombre** de $6$ : on renvoie `k`, pas `k / n`.
+- Le `return` doit être **en dehors** de la boucle (même retrait que `for`) ; sinon la fonction s’arrête après le premier lancer.
+- Le test d’égalité s’écrit `==` (et non `=`).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. `n` : taille de l’échantillon ; `p` : probabilité du succès ; `k` : nombre de succès. `random()` tombe dans $[0\,;p[$ avec la probabilité $p$.
+2. `k` vaut $5$ ; la fonction renvoie $0{,}5$.
+3. $k = 0{,}62 \times 50 = 31$ succès.
+4. $0 \le k \le n$ donc $0 \le \frac{k}{n} \le 1$.
+5. Boucle de $n$ lancers, test `randint(1, 6) == 6`, compteur `k` renvoyé après la boucle.
 
 ===
 
@@ -892,6 +938,10 @@ $0{,}15 \gt 0{,}1$ : ce résultat serait un point hors de la bande verte, ce qui
 On peut douter que l’urne contienne vraiment $2$ boules rouges sur $5$ (avec un risque d’erreur de l’ordre de $5\,\%$ au plus).
 :::
 
+::: attention Erreur fréquente
+Compter comme « hors de la bande » un point situé exactement sur une droite verte : la condition $|f - p| \le 0{,}1$ est une inégalité large, ces points sont dans la bande.
+:::
+
 Solution:
 <!-- optitab:1 -->
 1. $p = \frac{2}{5} = 0{,}4$ ; $\frac{1}{\sqrt{100}} = 0{,}1$ ; bande $[0{,}4 - 0{,}1\,;0{,}4 + 0{,}1] = [0{,}3\,;0{,}5]$.
@@ -902,143 +952,149 @@ Solution:
 
 ===
 
-=== Entraînement - Une fréquence observée est-elle compatible avec le modèle ?
-Id: 2005
+=== Entraînement - Simuler N échantillons et compter les fréquences proches de p
+Id: 2010
 Difficulté: medium
 
 Énoncé: <!-- optitab:1 -->
-Dans chaque situation, on connaît la probabilité $p$ annoncée par un modèle et on observe un échantillon. Dire si le résultat est compatible avec le modèle, en comparant $|f - p|$ à $\frac{1}{\sqrt{n}}$.
+On considère le programme suivant.
 
-1. Un fabricant annonce $10\,\%$ de pièces défectueuses. Sur $400$ pièces contrôlées au hasard, $52$ sont défectueuses.
-2. On lance $900$ fois un dé censé être équilibré : le $6$ sort $185$ fois.
-3. Dans une ville, $52\,\%$ des adultes sont des femmes. Un jury de $100$ personnes, censé être tiré au sort parmi les adultes, compte $30$ femmes.
-4. On lance $2\,500$ fois une pièce : on obtient $1\,290$ « pile ».
-5. Au vu de la question 4, peut-on affirmer que la pièce est équilibrée ?
+```python
+from random import random
+from math import sqrt
+
+def freq(n, p):
+    k = 0
+    for i in range(n):
+        if random() < p:
+            k = k + 1
+    return k / n
+
+def proche(N, n, p):
+    e = 1 / sqrt(n)
+    c = 0
+    for j in range(N):
+        f = freq(n, p)
+        if abs(f - p) <= e:
+            c = c + 1
+    return c / N
+```
+
+1. Lors de l’appel `proche(500, 100, 0.5)`, combien d’échantillons sont simulés ? Combien de tirages au total ?
+2. Que compte la variable `c` ? Que renvoie la fonction `proche` ?
+3. Pour $n = 100$ et $p = 0{,}5$, calculer `e`, puis traduire la condition $|f - 0{,}5| \le e$ par un encadrement de $f$.
+4. Un appel `proche(500, 100, 0.5)` a renvoyé `0.966`. Combien d’échantillons vérifient la condition ?
+5. Trois appels successifs de `proche(1000, 400, 0.3)` ont renvoyé `0.97`, `0.975` et `0.971`. Pourquoi les résultats sont-ils différents ? Interpréter ces résultats.
 
 Étapes:
 
 <!-- optitab:1 -->
-## Question 1 : Pièces défectueuses
+## Question 1 : Nombre d’échantillons et de tirages
 
 ::: methode
-Calculer $f$, puis $\frac{1}{\sqrt{n}}$, puis comparer l’écart $|f - p|$ à $\frac{1}{\sqrt{n}}$.
+Compter les passages dans chaque boucle.
 :::
 
-::: etape Données
-$p = 0{,}1$ ; $n = 400$ ; $k = 52$, donc
-$$f = \frac{52}{400} = 0{,}13$$
+::: etape Boucle de `proche`
+La boucle `for j in range(N)` est exécutée $N = 500$ fois : à chaque passage, `freq(n, p)` simule **un** échantillon.
 :::
 
-::: etape Écart et comparaison
-$$\frac{1}{\sqrt{400}} = 0{,}05 \qquad |0{,}13 - 0{,}1| = 0{,}03$$
-et $0{,}03 \le 0{,}05$.
+::: etape Boucle de `freq`
+Chaque échantillon demande $n = 100$ tirages, d’où au total
+$$500 \times 100 = 50\,000 \text{ tirages.}$$
 :::
 
 ::: resultat
-Le résultat est compatible avec l’annonce du fabricant.
+$500$ échantillons de taille $100$, soit $50\,000$ tirages.
 :::
 
-## Question 2 : Le dé
+## Question 2 : Rôle de `c` et valeur renvoyée
 
 ::: methode
-Ici $p = \frac{1}{6}$ n’est pas décimal : calculer avec des fractions pour comparer exactement.
+Regarder quand `c` augmente, puis lire le `return`.
 :::
 
-::: etape Données
-$p = \frac{1}{6}$ ; $n = 900$ ; $k = 185$, donc $f = \frac{185}{900}$.
+::: etape Le compteur
+`c` augmente de $1$ chaque fois que $|f - p| \le e$ : `c` est le nombre d’échantillons dont la fréquence est « proche » de $p$.
 :::
 
-::: etape Écart exact
+::: resultat
+`c` compte les échantillons qui vérifient $|f - p| \le \frac{1}{\sqrt{n}}$ ; la fonction renvoie leur **proportion** $\frac{c}{N}$ parmi les $N$ échantillons.
+:::
+
+## Question 3 : Valeur de `e` et encadrement
+
+::: methode
+$|f - a| \le e$ équivaut à $a - e \le f \le a + e$.
+:::
+
+::: etape Calcul de `e`
+$$e = \frac{1}{\sqrt{100}} = \frac{1}{10} = 0{,}1$$
+:::
+
+::: etape Encadrement
 $$
 \begin{aligned}
-|f - p| &= \frac{185}{900} - \frac{150}{900} = \frac{35}{900} \\
-\frac{1}{\sqrt{900}} &= \frac{1}{30} = \frac{30}{900}
+|f - 0{,}5| \le 0{,}1 &\iff 0{,}5 - 0{,}1 \le f \le 0{,}5 + 0{,}1 \\
+&\iff 0{,}4 \le f \le 0{,}6
 \end{aligned}
 $$
 :::
 
-::: etape Comparaison
-$\frac{35}{900} \gt \frac{30}{900}$ : l’écart dépasse $\frac{1}{\sqrt{n}}$.
-:::
-
 ::: resultat
-Le résultat n’est pas compatible avec un dé équilibré : on peut douter que le dé soit équilibré.
+$e = 0{,}1$ et la condition signifie $f \in [0{,}4\,;0{,}6]$.
 :::
 
-::: attention
-Ne pas arrondir trop tôt. Avec $f \approx 0{,}2$ et $p \approx 0{,}17$, on trouverait $|0{,}2 - 0{,}17| = 0{,}03 \le 0{,}033$ : conclusion **fausse** ! Les fractions évitent ce piège.
-:::
-
-## Question 3 : Le jury
+## Question 4 : Nombre d’échantillons « proches »
 
 ::: methode
-Même démarche, puis conclure dans le contexte.
+La fonction renvoie $\frac{c}{N}$, donc $c = \frac{c}{N} \times N$.
 :::
 
-::: etape Calculs
-$p = 0{,}52$ ; $n = 100$ ; $f = \frac{30}{100} = 0{,}3$.
-$$\frac{1}{\sqrt{100}} = 0{,}1 \qquad |0{,}3 - 0{,}52| = 0{,}22$$
-:::
-
-::: etape Comparaison
-$0{,}22 \gt 0{,}1$, et l’écart est plus de deux fois plus grand que $0{,}1$.
+::: etape Calcul
+$$c = 0{,}966 \times 500 = 483$$
 :::
 
 ::: resultat
-Le résultat n’est pas compatible avec un tirage au sort : on peut douter que le jury ait été tiré au hasard.
+$483$ échantillons sur $500$ vérifient la condition.
 :::
 
-## Question 4 : La pièce
+## Question 5 : Interpréter plusieurs exécutions
 
 ::: methode
-Même démarche avec $p = 0{,}5$.
+Une simulation utilise le hasard ; comparer les résultats à $95\,\%$.
 :::
 
-::: etape Calculs
-$n = 2\,500$ ; $f = \frac{1\,290}{2\,500} = 0{,}516$.
-$$\frac{1}{\sqrt{2\,500}} = \frac{1}{50} = 0{,}02 \qquad |0{,}516 - 0{,}5| = 0{,}016$$
+::: etape Pourquoi des résultats différents ?
+Chaque exécution simule de nouveaux tirages au hasard : les $1\,000$ échantillons ne sont pas les mêmes, donc la proportion change (fluctuation).
 :::
 
-::: etape Comparaison
-$0{,}016 \le 0{,}02$.
-:::
-
-::: resultat
-Le résultat est compatible avec une pièce équilibrée.
-:::
-
-## Question 5 : Peut-on affirmer que la pièce est équilibrée ?
-
-::: methode
-Distinguer « compatible avec le modèle » et « prouve le modèle ».
-:::
-
-::: etape Ce que dit le test
-Le test dit seulement que $1\,290$ « pile » sur $2\,500$ n’est pas un résultat surprenant pour une pièce équilibrée. Une pièce légèrement déséquilibrée (par exemple avec $p = 0{,}51$) donnerait facilement le même résultat.
+::: etape Interprétation
+Ici $\frac{1}{\sqrt{400}} = 0{,}05$. Les résultats ($97\,\%$ ; $97{,}5\,\%$ ; $97{,}1\,\%$) valent environ $97\,\%$ : dans environ $97\,\%$ des échantillons de taille $400$, la fréquence est comprise entre $0{,}25$ et $0{,}35$. C’est conforme au cours : au moins $95\,\%$ environ.
 :::
 
 ::: resultat
-Non : le résultat est compatible avec une pièce équilibrée, mais ne le **prouve** pas.
+Les résultats diffèrent car chaque simulation est aléatoire, mais tous sont proches de $97\,\%$, au-dessus de $95\,\%$ : $|f - p| \le \frac{1}{\sqrt{n}}$ dans la grande majorité des échantillons.
 :::
 
-::: retenir
-- $|f - p| \gt \frac{1}{\sqrt{n}}$ : on peut douter du modèle (risque d’erreur de l’ordre de $5\,\%$ au plus).
-- $|f - p| \le \frac{1}{\sqrt{n}}$ : on n’a pas de raison de douter, mais ce n’est pas une preuve.
+::: attention Erreur fréquente
+Confondre le nombre d’échantillons $N$ et la taille $n$ d’un échantillon : `proche(500, 100, 0.5)` simule $500$ échantillons de $100$ tirages chacun, et non $100$ échantillons de $500$.
 :::
 
 Solution:
 <!-- optitab:1 -->
-1. $|0{,}13 - 0{,}1| = 0{,}03 \le 0{,}05$ : compatible.
-2. $|f - p| = \frac{35}{900} \gt \frac{30}{900} = \frac{1}{30}$ : non compatible, on peut douter que le dé soit équilibré.
-3. $|0{,}3 - 0{,}52| = 0{,}22 \gt 0{,}1$ : non compatible, on peut douter du tirage au sort.
-4. $|0{,}516 - 0{,}5| = 0{,}016 \le 0{,}02$ : compatible.
-5. Non : compatible ne veut pas dire prouvé.
+1. $500$ échantillons, $50\,000$ tirages.
+2. `c` compte les échantillons tels que $|f - p| \le \frac{1}{\sqrt{n}}$ ; la fonction renvoie leur proportion $\frac{c}{N}$.
+3. $e = 0{,}1$ ; $0{,}4 \le f \le 0{,}6$.
+4. $0{,}966 \times 500 = 483$ échantillons.
+5. Chaque simulation est différente (hasard) ; environ $97\,\%$ des échantillons ont une fréquence dans $[0{,}25\,;0{,}35]$, ce qui est conforme au constat « au moins $95\,\%$ ».
 
 ===
 
-=== Maîtrise - Choisir une taille d'échantillon
+=== Problème - Choisir la taille d’un échantillon
 Id: 2008
 Difficulté: hard
+Image: v1_n176_ex2008_1_e2008_courbe.png
 
 Énoncé: <!-- optitab:1 -->
 Un institut de sondage veut que l’écart $\frac{1}{\sqrt{n}}$ soit inférieur ou égal à une précision $e$ donnée. Il faut donc résoudre l’inéquation $\frac{1}{\sqrt{n}} \le e$, où $n$ est un entier naturel non nul.
@@ -1102,6 +1158,8 @@ $n$ est entier et doit dépasser $1\,111{,}1$ : le plus petit est $1\,112$.
 
 Vérification : $\frac{1}{\sqrt{1\,111}} \approx 0{,}030\,001 \gt 0{,}03$ ne convient pas, alors que $\frac{1}{\sqrt{1\,112}} \approx 0{,}029\,988 \le 0{,}03$ convient.
 :::
+
+[IMAGE_1]
 
 ::: resultat
 $n = 1\,112$
@@ -1169,7 +1227,7 @@ Solution:
 
 ===
 
-=== Problème - Pièce équilibrée ? Influence de la taille de l'échantillon
+=== Problème - Pièce équilibrée ? L’influence de la taille de l’échantillon
 Id: 2011
 Difficulté: hard
 Image: v1_n176_ex2011_1_e2011_intervalles.png

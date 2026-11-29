@@ -36,6 +36,8 @@ Concrètement : pour une suite de choix successifs, on **multiplie** les nombres
 - Dans une classe, $12$ élèves font du sport et $8$ font de la musique, aucun ne faisant les deux : $12 + 8 = 20$ élèves font du sport ou de la musique.
 :::
 
+[IMAGE_8]
+
 ::: attention
 Le principe additif ne s’applique qu’à des ensembles **disjoints** : sinon, les éléments communs seraient comptés deux fois.
 :::
@@ -89,7 +91,8 @@ En multipliant et en divisant ce produit par $(n - k)! = (n - k) \times \cdots \
 
 $$
 \begin{aligned}
-n(n - 1)\cdots(n - k + 1) &= \frac{n(n - 1)\cdots(n - k + 1) \times (n - k)!}{(n - k)!} \\
+&n(n - 1)\cdots(n - k + 1) \\
+&= \frac{n(n - 1)\cdots(n - k + 1) \times (n - k)!}{(n - k)!} \\
 &= \frac{n!}{(n - k)!}
 \end{aligned}
 $$
@@ -223,9 +226,51 @@ $$\frac{\binom{5}{2} \times \binom{3}{2}}{\binom{8}{4}} = \frac{10 \times 3}{70}
 - $\binom{n}{k}$ n’a de sens que pour $0 \le k \le n$ ; et $0! = 1$.
 :::
 
+## VI. Méthodes du bac
+
+::: methode Dénombrer pour calculer une probabilité
+Dans une situation d’**équiprobabilité**, la probabilité d’un événement $A$ est le nombre d’issues favorables à $A$ divisé par le nombre total d’issues. Il faut compter **avec le même modèle** au numérateur et au dénominateur :
+- tirage **simultané** de $k$ objets parmi $n$ : combinaisons, $\binom{n}{k}$ ;
+- tirages **successifs avec remise** : $k$-uplets, $n^k$ ;
+- tirages **successifs sans remise** : arrangements, $A_n^k$.
+:::
+
+::: exemple
+Une urne contient $10$ boules : $4$ rouges et $6$ noires. On tire simultanément $3$ boules ; tous les tirages sont équiprobables.
+- Nombre de tirages : $\binom{10}{3} = 120$.
+- Exactement $2$ rouges : on choisit $2$ rouges parmi $4$ **et** $1$ noire parmi $6$, soit $\binom{4}{2} \times \binom{6}{1} = 6 \times 6 = 36$ tirages ; la probabilité vaut $\frac{36}{120} = 0{,}3$.
+- Au moins une rouge : on passe à l’événement contraire « aucune rouge », qui compte $\binom{6}{3} = 20$ tirages. La probabilité vaut $1 - \frac{20}{120} = \frac{5}{6}$.
+:::
+
+::: methode Traduire « au moins », « au plus », « exactement »
+- « Exactement $k$ » : on choisit les $k$ éléments du type voulu **et** les autres, puis on multiplie.
+- « Au moins un » : on calcule le nombre total, moins le nombre de cas « aucun ».
+- « Au moins $k$ » ou « au plus $k$ » : on découpe en cas disjoints (exactement $k$, exactement $k + 1$…) et l’on additionne, ou l’on passe au complémentaire si c’est plus court.
+:::
+
+::: methode Rédiger un dénombrement
+1. Préciser ce que l’on compte : un objet du dénombrement est-il ordonné ? les répétitions sont-elles permises ?
+2. Nommer le modèle : $k$-uplet, arrangement, permutation ou combinaison.
+3. Donner la formule, puis le calcul, puis une phrase de conclusion avec l’unité (« codes », « comités »…).
+:::
+
+::: exemple Vrai ou faux
+1. « Le mot ABBA a $4! = 24$ anagrammes. » **Faux** : les deux A et les deux B sont identiques ; il y a $\frac{4!}{2! \times 2!} = 6$ anagrammes.
+2. « Dans un ensemble à $10$ éléments, il y a autant de parties à $3$ éléments que de parties à $7$ éléments. » **Vrai** : $\binom{10}{3} = \binom{10}{7} = 120$, par symétrie.
+3. « Il y a $10^4$ codes de $4$ chiffres tous distincts. » **Faux** : il y en a $A_{10}^4 = 10 \times 9 \times 8 \times 7 = 5\,040$ ; $10^4$ compte les codes avec répétitions.
+4. « Pour tout entier $n \ge 1$, $\binom{n}{1} = n$. » **Vrai** : choisir une partie à un élément, c’est choisir cet élément parmi $n$.
+5. « Un ensemble à $5$ éléments possède $32$ parties, en comptant la partie vide. » **Vrai** : pour chaque élément, on décide s’il appartient ou non à la partie, d’où $2^5 = 32$ choix (principe multiplicatif).
+:::
+
+::: attention
+Le piège le plus fréquent est de mélanger les modèles : compter le numérateur sans ordre et le dénominateur avec ordre (ou l’inverse) donne une probabilité fausse.
+:::
+
 ::: retenir
 - $k$-uplets : $n^k$ ; $k$-uplets d’éléments distincts : $\frac{n!}{(n - k)!}$ ; permutations : $n!$.
 - Combinaisons : $\binom{n}{k} = \frac{n!}{k!\,(n - k)!}$ ; symétrie : $\binom{n}{k} = \binom{n}{n - k}$ ; Pascal : $\binom{n}{k} = \binom{n - 1}{k - 1} + \binom{n - 1}{k}$.
 - Un ensemble à $n$ éléments a $2^n$ parties : $\sum_{k=0}^{n} \binom{n}{k} = 2^n$.
-- Réflexe : l’ordre compte-t-il ? les répétitions sont-elles possibles ? Fiche de synthèse dans l’onglet Fiches.
+- Réflexe : l’ordre compte-t-il ? les répétitions sont-elles possibles ?
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

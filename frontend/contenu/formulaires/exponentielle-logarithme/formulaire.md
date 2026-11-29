@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "exp_ln", "alt": "Courbes de la fonction exponentielle et de la fonction logarithme népérien, symétriques par rapport à la droite d’équation y = x, passant par (0 ; 1), (1 ; e), (1 ; 0) et (e ; 1)." }
   ],
+  "liees": ["bac/sujet-bac-maths-corrige"],
   "chapitresLies": [
     "premiere/fonction-exponentielle",
     "terminale/fonction-exponentielle",

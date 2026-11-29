@@ -1,0 +1,2052 @@
+=== Découverte - Permutations : composer, inverser, décomposer en cycles et calculer une signature
+Id: 5802
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Dans $S_8$, on considère la permutation
+$$\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 5 & 3 & 8 & 1 & 7 & 6 & 4 & 2 \end{pmatrix}$$
+représentée ci-dessous par des flèches $i \to \sigma(i)$, et la permutation $\tau$ donnée comme un produit de cycles qui **ne sont pas** à supports disjoints :
+$$\tau = (1\ 4\ 2)(2\ 6)(3\ 8\ 5)$$
+
+[IMAGE_1]
+
+1. Écrire $\tau$ sous la forme à deux lignes, puis décomposer $\sigma$ et $\tau$ en produits de cycles à supports disjoints.
+2. Calculer $\sigma\tau$ et $\tau\sigma$, et les décomposer en cycles. Les permutations $\sigma$ et $\tau$ commutent-elles ?
+3. Déterminer $\sigma^{-1}$, sous forme de produit de cycles, puis sous forme à deux lignes.
+4. Écrire $\sigma$ comme un produit de transpositions et en déduire $\varepsilon(\sigma)$. Calculer ensuite $\varepsilon(\tau)$, $\varepsilon(\sigma\tau)$ et $\varepsilon(\tau\sigma)$ à l’aide des cycles, et vérifier la cohérence avec le fait que $\varepsilon$ est un morphisme.
+5. Soit $\pi \in S_n$.
+   - a) Montrer que, pour tout cycle $(a_1\ a_2\ \cdots\ a_p)$ de $S_n$, $\pi(a_1\ a_2\ \cdots\ a_p)\pi^{-1}$ est le cycle $\big(\pi(a_1)\ \pi(a_2)\ \cdots\ \pi(a_p)\big)$.
+   - b) En déduire, sans calculer aucune composée point par point, la décomposition en cycles de $\sigma\tau\sigma^{-1}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’écriture à deux lignes de $\tau$, puis les cycles de $\sigma$ et de $\tau$
+
+::: methode
+Pour calculer l’image d’un entier par un produit de cycles, on le fait passer dans les cycles **de droite à gauche**. Pour décomposer une permutation en cycles à supports disjoints, on suit les images successives de chaque entier jusqu’à revenir au point de départ.
+:::
+
+::: etape Les images par $\tau$
+On applique d’abord $(3\ 8\ 5)$, puis $(2\ 6)$, puis $(1\ 4\ 2)$ :
+- $1 \mapsto 1 \mapsto 1 \mapsto 4$, donc $\tau(1) = 4$ ;
+- $2 \mapsto 2 \mapsto 6 \mapsto 6$, donc $\tau(2) = 6$ ;
+- $3 \mapsto 8 \mapsto 8 \mapsto 8$, donc $\tau(3) = 8$ ;
+- $4 \mapsto 4 \mapsto 4 \mapsto 2$, donc $\tau(4) = 2$ ;
+- $5 \mapsto 3 \mapsto 3 \mapsto 3$, donc $\tau(5) = 3$ ;
+- $6 \mapsto 6 \mapsto 2 \mapsto 1$, donc $\tau(6) = 1$ ;
+- $7$ est fixé par les trois cycles ;
+- $8 \mapsto 5 \mapsto 5 \mapsto 5$, donc $\tau(8) = 5$.
+
+$$\tau = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 4 & 6 & 8 & 2 & 3 & 1 & 7 & 5 \end{pmatrix}$$
+:::
+
+::: etape Les cycles de $\sigma$ et de $\tau$
+- Pour $\sigma$ : $1 \to 5 \to 7 \to 4 \to 1$, puis $2 \to 3 \to 8 \to 2$ ; enfin $6$ est fixe.
+- Pour $\tau$ : $1 \to 4 \to 2 \to 6 \to 1$, puis $3 \to 8 \to 5 \to 3$ ; enfin $7$ est fixe.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$$\sigma = (1\ 5\ 7\ 4)(2\ 3\ 8)$$
+$$\tau = (1\ 4\ 2\ 6)(3\ 8\ 5)$$
+:::
+
+::: attention
+Dans l’écriture de l’énoncé, les cycles $(1\ 4\ 2)$ et $(2\ 6)$ ont l’élément $2$ en commun : ils ne commutent pas, et les cycles de $\tau$ ne se lisent pas directement sur cette écriture. Il faut d’abord calculer $\tau$ point par point.
+:::
+
+## Question 2 : Les produits $\sigma\tau$ et $\tau\sigma$
+
+::: methode
+$\sigma\tau(i) = \sigma\big(\tau(i)\big)$ : on lit l’image de $i$ sur la ligne du bas de $\tau$, puis l’image de ce nombre par $\sigma$.
+:::
+
+::: etape Le produit $\sigma\tau$
+$\sigma\tau(1) = \sigma(4) = 1$, $\sigma\tau(2) = \sigma(6) = 6$, $\sigma\tau(3) = \sigma(8) = 2$, $\sigma\tau(4) = \sigma(2) = 3$, $\sigma\tau(5) = \sigma(3) = 8$, $\sigma\tau(6) = \sigma(1) = 5$, $\sigma\tau(7) = \sigma(7) = 4$ et $\sigma\tau(8) = \sigma(5) = 7$ :
+$$\sigma\tau = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 1 & 6 & 2 & 3 & 8 & 5 & 4 & 7 \end{pmatrix}$$
+En suivant $2 \to 6 \to 5 \to 8 \to 7 \to 4 \to 3 \to 2$, et comme $1$ est fixe : $\sigma\tau = (2\ 6\ 5\ 8\ 7\ 4\ 3)$.
+:::
+
+::: etape Le produit $\tau\sigma$
+$\tau\sigma(1) = \tau(5) = 3$, $\tau\sigma(2) = \tau(3) = 8$, $\tau\sigma(3) = \tau(8) = 5$, $\tau\sigma(4) = \tau(1) = 4$, $\tau\sigma(5) = \tau(7) = 7$, $\tau\sigma(6) = \tau(6) = 1$, $\tau\sigma(7) = \tau(4) = 2$ et $\tau\sigma(8) = \tau(2) = 6$ :
+$$\tau\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 8 & 5 & 4 & 7 & 1 & 2 & 6 \end{pmatrix}$$
+En suivant $1 \to 3 \to 5 \to 7 \to 2 \to 8 \to 6 \to 1$, et comme $4$ est fixe : $\tau\sigma = (1\ 3\ 5\ 7\ 2\ 8\ 6)$.
+:::
+
+::: resultat
+$\sigma\tau = (2\ 6\ 5\ 8\ 7\ 4\ 3)$ et $\tau\sigma = (1\ 3\ 5\ 7\ 2\ 8\ 6)$. Comme $\sigma\tau(1) = 1$ et $\tau\sigma(1) = 3$, on a $\sigma\tau \ne \tau\sigma$ : $\sigma$ et $\tau$ ne commutent pas.
+:::
+
+::: remarque
+Les deux produits sont des cycles de même longueur $7$ : ce n’est pas un hasard. En effet $\tau\sigma = \sigma^{-1}(\sigma\tau)\sigma$, et la question 5 montre qu’une telle conjugaison conserve les longueurs des cycles.
+:::
+
+## Question 3 : L’inverse de $\sigma$
+
+::: methode
+L’inverse d’un produit de cycles à supports disjoints est le produit des cycles inverses (l’ordre importe peu, puisqu’ils commutent), et l’inverse d’un cycle est le même cycle parcouru à l’envers.
+:::
+
+::: etape Les cycles de $\sigma^{-1}$
+Comme $(1\ 5\ 7\ 4)$ et $(2\ 3\ 8)$ commutent, $\sigma^{-1} = (1\ 5\ 7\ 4)^{-1}(2\ 3\ 8)^{-1}$, c’est-à-dire
+$$\sigma^{-1} = (4\ 7\ 5\ 1)(8\ 3\ 2)$$
+En commençant chaque cycle par son plus petit élément : $\sigma^{-1} = (1\ 4\ 7\ 5)(2\ 8\ 3)$.
+:::
+
+::: etape L’écriture à deux lignes
+On lit les cycles : $1 \mapsto 4$, $4 \mapsto 7$, $7 \mapsto 5$, $5 \mapsto 1$, $2 \mapsto 8$, $8 \mapsto 3$, $3 \mapsto 2$, et $6 \mapsto 6$. Contrôle : c’est bien la ligne du bas de $\sigma$ lue de bas en haut (par exemple $\sigma(4) = 1$, donc $\sigma^{-1}(1) = 4$).
+:::
+
+::: resultat
+$$\sigma^{-1} = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 4 & 8 & 2 & 7 & 1 & 6 & 5 & 3 \end{pmatrix}$$
+soit $\sigma^{-1} = (1\ 4\ 7\ 5)(2\ 8\ 3)$.
+:::
+
+## Question 4 : Transpositions et signatures
+
+::: methode
+Un cycle de longueur $p$ s’écrit $(a_1\ a_2)(a_2\ a_3) \cdots (a_{p-1}\ a_p)$ ; un produit de $k$ transpositions a pour signature $(-1)^k$, et un cycle de longueur $p$ a pour signature $(-1)^{p-1}$.
+:::
+
+::: etape $\sigma$ comme produit de transpositions
+En décomposant chacun des deux cycles :
+$$\sigma = (1\ 5)(5\ 7)(7\ 4)(2\ 3)(3\ 8)$$
+C’est un produit de $5$ transpositions, donc $\varepsilon(\sigma) = (-1)^5 = -1$. Par les cycles, on retrouve $(-1)^{4-1} \times (-1)^{3-1} = -1$.
+:::
+
+::: etape Les autres signatures
+- $\tau$ a un cycle de longueur $4$ et un cycle de longueur $3$ : $\varepsilon(\tau) = (-1)^3 \times (-1)^2 = -1$.
+- $\sigma\tau$ et $\tau\sigma$ sont des cycles de longueur $7$ : $\varepsilon(\sigma\tau) = \varepsilon(\tau\sigma) = (-1)^6 = 1$.
+:::
+
+::: resultat
+$\varepsilon(\sigma) = \varepsilon(\tau) = -1$ et $\varepsilon(\sigma\tau) = \varepsilon(\tau\sigma) = 1$. On a bien
+$$\varepsilon(\sigma\tau) = \varepsilon(\sigma)\varepsilon(\tau) = (-1) \times (-1)$$
+:::
+
+::: attention
+$\sigma\tau$ est un cycle de longueur $7$, impaire : c’est pourtant une permutation **paire**. Pour un cycle, la parité de la permutation est l’opposée de celle de sa longueur.
+:::
+
+## Question 5 : Conjuguer un cycle
+
+::: methode
+Pour montrer que deux permutations sont égales, on compare leurs images en tout point ; on distingue ici les points de la forme $\pi(a_k)$ et les autres.
+:::
+
+::: etape a) Les points $\pi(a_k)$
+Notons $c = (a_1\ \cdots\ a_p)$, et convenons que $a_{p+1} = a_1$. Pour $1 \le k \le p$ :
+$$
+\begin{aligned}
+\pi c\pi^{-1}\big(\pi(a_k)\big) &= \pi\big(c(a_k)\big) \\
+&= \pi(a_{k+1})
+\end{aligned}
+$$
+:::
+
+::: etape a) Les autres points
+Si $x$ n’est égal à aucun des $\pi(a_k)$, alors $\pi^{-1}(x)$ n’est égal à aucun des $a_k$ : $c$ le fixe, et $\pi c\pi^{-1}(x) = \pi\big(\pi^{-1}(x)\big) = x$. Ainsi $\pi c\pi^{-1}$ envoie $\pi(a_1)$ sur $\pi(a_2)$, …, $\pi(a_p)$ sur $\pi(a_1)$, et fixe tout le reste ; les $\pi(a_k)$ sont distincts, car $\pi$ est injective : c’est le cycle $\big(\pi(a_1)\ \cdots\ \pi(a_p)\big)$.
+:::
+
+::: etape b) Application à $\sigma\tau\sigma^{-1}$
+Notons $c_1 = (1\ 4\ 2\ 6)$ et $c_2 = (3\ 8\ 5)$, de sorte que $\tau = c_1c_2$. En insérant $\sigma^{-1}\sigma = \mathrm{id}$ entre les deux cycles :
+$$\sigma\tau\sigma^{-1} = \big(\sigma c_1\sigma^{-1}\big)\big(\sigma c_2\sigma^{-1}\big)$$
+On remplace alors chaque élément par son image : $\sigma(1) = 5$, $\sigma(4) = 1$, $\sigma(2) = 3$, $\sigma(6) = 6$, puis $\sigma(3) = 8$, $\sigma(8) = 2$, $\sigma(5) = 7$ :
+$$\sigma\tau\sigma^{-1} = (5\ 1\ 3\ 6)(8\ 2\ 7)$$
+:::
+
+::: resultat
+$$\sigma\tau\sigma^{-1} = (1\ 3\ 6\ 5)(2\ 7\ 8)$$
+Ce sont, comme pour $\tau$, un cycle de longueur $4$ et un cycle de longueur $3$, à supports disjoints.
+:::
+
+::: retenir
+$\pi(a_1\ \cdots\ a_p)\pi^{-1} = \big(\pi(a_1)\ \cdots\ \pi(a_p)\big)$ : conjuguer par $\pi$ revient à renommer chaque élément $a$ en $\pi(a)$. Deux permutations conjuguées ont donc des cycles de mêmes longueurs, et la même signature.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\sigma = (1\ 5\ 7\ 4)(2\ 3\ 8)$ et $\tau = (1\ 4\ 2\ 6)(3\ 8\ 5)$.
+2. $\sigma\tau = (2\ 6\ 5\ 8\ 7\ 4\ 3)$ et $\tau\sigma = (1\ 3\ 5\ 7\ 2\ 8\ 6)$ : ils ne commutent pas.
+3. $\sigma^{-1} = (1\ 4\ 7\ 5)(2\ 8\ 3)$.
+4. $\sigma = (1\ 5)(5\ 7)(7\ 4)(2\ 3)(3\ 8)$ ; $\varepsilon(\sigma) = \varepsilon(\tau) = -1$ et $\varepsilon(\sigma\tau) = \varepsilon(\tau\sigma) = 1$.
+5. $\pi(a_1\ \cdots\ a_p)\pi^{-1} = \big(\pi(a_1)\ \cdots\ \pi(a_p)\big)$ ; $\sigma\tau\sigma^{-1} = (1\ 3\ 6\ 5)(2\ 7\ 8)$.
+
+===
+
+=== Découverte - Aires et volumes orientés : parallélogramme, droites parallèles et tétraèdre
+Id: 5803
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Le plan est rapporté à un repère orthonormé direct, et l’on identifie chaque vecteur au couple de ses coordonnées ; l’aire orientée du parallélogramme construit sur deux vecteurs est leur déterminant dans la base canonique. On considère les points $A(1, 0)$, $B(5, 1)$ et $D(2, 3)$.
+
+[IMAGE_1]
+
+L’espace est rapporté à un repère orthonormé direct ; le volume orienté du parallélépipède construit sur trois vecteurs est leur déterminant dans la base canonique. On considère les points $P(1, 0, 1)$, $Q(3, 1, 1)$, $R(1, 2, 0)$ et $S(2, 1, 3)$.
+
+[IMAGE_2]
+
+1. Montrer qu’il existe un unique point $C$ tel que $ABCD$ soit un parallélogramme. Calculer l’aire de $ABCD$ et celle du triangle $ABD$. La base $(\overrightarrow{AB}, \overrightarrow{AD})$ est-elle directe ?
+2. Déterminer l’ensemble des points $M(x, y)$ tels que $A$, $B$, $M$ soient alignés, puis l’ensemble des points $M$ tels que le triangle $ABM$ ait la même aire que le triangle $ABD$. Interpréter.
+3. Calculer le volume du parallélépipède construit sur $\overrightarrow{PQ}$, $\overrightarrow{PR}$ et $\overrightarrow{PS}$, puis celui du tétraèdre $PQRS$.
+4. Montrer qu’un point $M(x, y, z)$ appartient au plan $(PQR)$ si et seulement si $\det(\overrightarrow{PQ}, \overrightarrow{PR}, \overrightarrow{PM}) = 0$, et en déduire une équation cartésienne de ce plan. Pour quelle valeur du réel $a$ le point $T(a, 3, 1)$ appartient-il à ce plan ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le parallélogramme $ABCD$ et son aire
+
+::: methode
+$ABCD$ est un parallélogramme si et seulement si $\overrightarrow{DC} = \overrightarrow{AB}$. L’aire du parallélogramme construit sur deux vecteurs est la valeur absolue de leur déterminant, dont le signe donne l’orientation.
+:::
+
+::: etape Le point $C$
+La condition $\overrightarrow{DC} = \overrightarrow{AB} = (4, 1)$ détermine un unique point : les coordonnées de $C$ sont celles de $D$ augmentées de $(4, 1)$, soit $C(6, 4)$.
+:::
+
+::: etape L’aire
+Avec $\overrightarrow{AB} = (4, 1)$ et $\overrightarrow{AD} = (1, 3)$ :
+$$
+\begin{aligned}
+\det(\overrightarrow{AB}, \overrightarrow{AD}) &= \begin{vmatrix} 4 & 1 \\ 1 & 3 \end{vmatrix} \\
+&= 4 \times 3 - 1 \times 1 \\
+&= 11
+\end{aligned}
+$$
+Le parallélogramme $ABCD$ est construit sur $\overrightarrow{AB}$ et $\overrightarrow{AD}$ : son aire est $11$. La diagonale $[BD]$ le partage en deux triangles de même aire, dont $ABD$.
+:::
+
+::: resultat
+$C(6, 4)$ ; l’aire de $ABCD$ vaut $11$ et celle du triangle $ABD$ vaut $\dfrac{11}{2}$. Le déterminant est strictement positif : la base $(\overrightarrow{AB}, \overrightarrow{AD})$ est directe.
+:::
+
+::: attention
+Le déterminant est une aire **orientée** : $\det(\overrightarrow{AD}, \overrightarrow{AB}) = -11$. L’aire géométrique en est la valeur absolue.
+:::
+
+## Question 2 : Alignement et triangles de même aire
+
+::: methode
+Pour $M(x, y)$, le déterminant $\det(\overrightarrow{AB}, \overrightarrow{AM})$ est une expression affine en $x$ et $y$ : lui imposer une valeur donne l’équation d’une droite.
+:::
+
+::: etape Le déterminant
+Avec $\overrightarrow{AM} = (x - 1, y)$ :
+$$
+\begin{aligned}
+\det(\overrightarrow{AB}, \overrightarrow{AM}) &= \begin{vmatrix} 4 & x - 1 \\ 1 & y \end{vmatrix} \\
+&= 4y - x + 1
+\end{aligned}
+$$
+:::
+
+::: etape L’alignement
+$A$, $B$, $M$ sont alignés si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AM}$ sont colinéaires, c’est-à-dire si et seulement si leur déterminant est nul : $x - 4y - 1 = 0$. C’est une équation de la droite $(AB)$.
+:::
+
+::: etape Les triangles de même aire que $ABD$
+Le triangle $ABM$ a pour aire $\dfrac{1}{2}\big|\det(\overrightarrow{AB}, \overrightarrow{AM})\big|$. Il a la même aire que $ABD$ si et seulement si $|4y - x + 1| = 11$, c’est-à-dire si $4y - x + 1 = 11$ ou $4y - x + 1 = -11$.
+:::
+
+::: resultat
+- $A$, $B$, $M$ sont alignés si et seulement si $x - 4y - 1 = 0$ : c’est la droite $(AB)$.
+- Le triangle $ABM$ a la même aire que $ABD$ si et seulement si $M$ est sur l’une des deux droites $x - 4y + 10 = 0$ et $x - 4y - 12 = 0$, parallèles à $(AB)$ et situées de part et d’autre de $(AB)$, à la même distance. La première contient $D$ et $C$.
+:::
+
+[IMAGE_3]
+
+::: retenir
+À base $[AB]$ fixée, l’aire du triangle $ABM$ ne dépend que de la hauteur, c’est-à-dire de la distance de $M$ à la droite $(AB)$ ; le signe du déterminant indique de quel côté de $(AB)$ se trouve $M$.
+:::
+
+## Question 3 : Le volume du parallélépipède et du tétraèdre
+
+::: methode
+Le volume du parallélépipède construit sur trois vecteurs est la valeur absolue de leur déterminant ; on le calcule par la règle de Sarrus, en rangeant les coordonnées en colonnes.
+:::
+
+::: etape Le déterminant
+Avec $\overrightarrow{PQ} = (2, 1, 0)$, $\overrightarrow{PR} = (0, 2, -1)$ et $\overrightarrow{PS} = (1, 1, 2)$ :
+$$\Delta = \begin{vmatrix} 2 & 0 & 1 \\ 1 & 2 & 1 \\ 0 & -1 & 2 \end{vmatrix}$$
+Les trois produits affectés du signe $+$ valent $2 \times 2 \times 2 = 8$, $0 \times 1 \times 0 = 0$ et $1 \times 1 \times (-1) = -1$ ; les trois produits affectés du signe $-$ valent $1 \times 2 \times 0 = 0$, $0 \times 1 \times 2 = 0$ et $2 \times 1 \times (-1) = -2$. Donc
+$$
+\begin{aligned}
+\Delta &= 8 + 0 - 1 - 0 - 0 + 2 \\
+&= 9
+\end{aligned}
+$$
+:::
+
+::: etape Le tétraèdre
+Le tétraèdre $PQRS$ est une pyramide de sommet $S$, dont la base, le triangle $PQR$, est la moitié du parallélogramme construit sur $\overrightarrow{PQ}$ et $\overrightarrow{PR}$ ; sa hauteur est celle du parallélépipède. Son volume, $\dfrac{1}{3} \times$ base $\times$ hauteur, vaut donc $\dfrac{1}{3} \times \dfrac{1}{2} = \dfrac{1}{6}$ du volume du parallélépipède.
+:::
+
+::: resultat
+Le parallélépipède a pour volume $9$, et le tétraèdre $PQRS$ a pour volume $\dfrac{9}{6} = \dfrac{3}{2}$.
+:::
+
+[IMAGE_4]
+
+## Question 4 : Une équation du plan $(PQR)$
+
+::: methode
+$M$ appartient au plan $(PQR)$ si et seulement si $\overrightarrow{PM}$ est combinaison linéaire de $\overrightarrow{PQ}$ et $\overrightarrow{PR}$, c’est-à-dire si la famille des trois vecteurs est liée : le critère du déterminant transforme cette condition en une équation.
+:::
+
+::: etape L’équivalence
+Les vecteurs $\overrightarrow{PQ} = (2, 1, 0)$ et $\overrightarrow{PR} = (0, 2, -1)$ ne sont pas colinéaires (la première coordonnée de l’un est nulle, pas celle de l’autre, et aucun n’est nul) : ils dirigent le plan $(PQR)$.
+- Si $M \in (PQR)$, alors $\overrightarrow{PM} \in \operatorname{Vect}(\overrightarrow{PQ}, \overrightarrow{PR})$ : la famille est liée, et son déterminant est nul.
+- Réciproquement, si le déterminant est nul, la famille est liée : il existe des réels $\lambda$, $\mu$, $\nu$ non tous nuls tels que $\lambda\overrightarrow{PQ} + \mu\overrightarrow{PR} + \nu\overrightarrow{PM} = \vec{0}$. Si $\nu$ était nul, $\overrightarrow{PQ}$ et $\overrightarrow{PR}$ seraient colinéaires ; donc $\nu \ne 0$, et $\overrightarrow{PM} \in \operatorname{Vect}(\overrightarrow{PQ}, \overrightarrow{PR})$.
+:::
+
+::: etape Le calcul
+Avec $\overrightarrow{PM} = (x - 1, y, z - 1)$, la règle de Sarrus donne
+$$
+\begin{aligned}
+&\begin{vmatrix} 2 & 0 & x - 1 \\ 1 & 2 & y \\ 0 & -1 & z - 1 \end{vmatrix} \\
+&= 4(z - 1) - (x - 1) + 2y \\
+&= -x + 2y + 4z - 3
+\end{aligned}
+$$
+:::
+
+::: etape Le point $T$
+$T(a, 3, 1)$ appartient au plan si et seulement si $-a + 6 + 4 - 3 = 0$, c’est-à-dire $a = 7$.
+:::
+
+::: resultat
+Le plan $(PQR)$ a pour équation $x - 2y - 4z + 3 = 0$, et $T \in (PQR)$ si et seulement si $a = 7$.
+:::
+
+::: retenir
+Contrôle : $P$, $Q$ et $R$ vérifient l’équation, mais pas $S$, pour lequel $-x + 2y + 4z - 3 = 9$, le déterminant de la question 3. Quatre points sont coplanaires si et seulement si le volume du parallélépipède qu’ils engendrent est nul.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $C(6, 4)$ ; aire de $ABCD$ : $11$ ; aire de $ABD$ : $\dfrac{11}{2}$ ; la base est directe.
+2. Alignement : $x - 4y - 1 = 0$ ; même aire : $x - 4y + 10 = 0$ ou $x - 4y - 12 = 0$.
+3. Volume du parallélépipède : $9$ ; volume du tétraèdre : $\dfrac{3}{2}$.
+4. $(PQR)$ : $x - 2y - 4z + 3 = 0$ ; $a = 7$.
+
+===
+
+=== Découverte - Calculer un déterminant d’ordre 4, puis exploiter les propriétés du déterminant
+Id: 5804
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On considère la matrice
+$$M = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 4 \\ -1 & -1 & 3 & 2 \\ 3 & 7 & 1 & 8 \end{pmatrix}$$
+
+1. Calculer $\det M$ par la méthode du pivot.
+2. En déduire, sans calculer d’autre déterminant d’ordre $4$, les déterminants de $M^\top$, $-M$, $3M$, $M^{-1}$, $M^5$ et $MM^\top$.
+3. Vrai ou faux ? Justifier par une démonstration ou par un contre-exemple. Ici $A$ et $B$ désignent des matrices.
+   - a) Pour $A$, $B \in \mathcal{M}_n(\mathbb{K})$ : $\det(A + B) = \det A + \det B$.
+   - b) Pour $A$, $B \in \mathcal{M}_n(\mathbb{K})$ : $\det(AB) = \det(BA)$.
+   - c) Pour $A \in \mathcal{M}_{2,3}(\mathbb{K})$ et $B \in \mathcal{M}_{3,2}(\mathbb{K})$ : $\det(AB) = \det(BA)$.
+   - d) Si $A \in \mathcal{M}_n(\mathbb{K})$ vérifie $\det A = 0$, alors $A$ a une ligne nulle ou deux lignes proportionnelles.
+4. Soit $A \in \mathcal{M}_n(\mathbb{R})$.
+   - a) Montrer que s’il existe $k \ge 1$ tel que $A^k = 0$, alors $\det A = 0$.
+   - b) Montrer que si $A^2 = -I_n$, alors $n$ est pair, et donner un exemple pour $n = 2$.
+   - c) La conclusion de b) subsiste-t-elle pour une matrice $A \in \mathcal{M}_n(\mathbb{C})$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le déterminant de $M$ par le pivot
+
+::: methode
+On crée des zéros sous le premier coefficient par des opérations $L_i \leftarrow L_i - \lambda L_1$, qui ne changent pas le déterminant, puis on développe selon la première colonne, et l’on recommence avec le déterminant d’ordre $3$.
+:::
+
+::: etape La première colonne
+Les opérations $L_2 \leftarrow L_2 - 2L_1$, $L_3 \leftarrow L_3 + L_1$ et $L_4 \leftarrow L_4 - 3L_1$ donnent
+$$\det M = \begin{vmatrix} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & -2 \\ 0 & 1 & 2 & 5 \\ 0 & 1 & 4 & -1 \end{vmatrix}$$
+:::
+
+::: etape Un déterminant d’ordre 3
+On développe selon la première colonne : seul le coefficient $1$, de signe $+$, subsiste. Puis $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - L_1$ :
+$$
+\begin{aligned}
+\det M &= \begin{vmatrix} 1 & 3 & -2 \\ 1 & 2 & 5 \\ 1 & 4 & -1 \end{vmatrix} \\
+&= \begin{vmatrix} 1 & 3 & -2 \\ 0 & -1 & 7 \\ 0 & 1 & 1 \end{vmatrix}
+\end{aligned}
+$$
+:::
+
+::: etape La fin du calcul
+On développe encore selon la première colonne :
+$$
+\begin{aligned}
+\det M &= \begin{vmatrix} -1 & 7 \\ 1 & 1 \end{vmatrix} \\
+&= -1 - 7 \\
+&= -8
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\det M = -8$$
+En particulier, $M$ est inversible.
+:::
+
+::: attention
+Les opérations $L_i \leftarrow L_i - \lambda L_1$ sont gratuites. En revanche, un échange de deux lignes multiplie le déterminant par $-1$, et la multiplication d’une ligne par $\lambda$ le multiplie par $\lambda$ : il faut alors compenser.
+:::
+
+## Question 2 : Les déterminants qui s’en déduisent
+
+::: methode
+On utilise $\det(A^\top) = \det A$, $\det(\lambda A) = \lambda^n \det A$ (ici $n = 4$), $\det(AB) = \det A \det B$ et $\det(A^{-1}) = \dfrac{1}{\det A}$.
+:::
+
+::: etape Les calculs
+- $\det(M^\top) = \det M = -8$ ;
+- $\det(-M) = (-1)^4 \det M = -8$ ;
+- $\det(3M) = 3^4 \det M$, soit $81 \times (-8) = -648$ ;
+- $\det(M^{-1}) = \dfrac{1}{\det M} = -\dfrac{1}{8}$ ;
+- $\det(M^5) = (\det M)^5$, soit $(-8)^5 = -32\,768$ ;
+- $\det(MM^\top) = \det M \det(M^\top)$, soit $64$.
+:::
+
+::: resultat
+$\det(M^\top) = \det(-M) = -8$, $\det(3M) = -648$, $\det(M^{-1}) = -\dfrac{1}{8}$, $\det(M^5) = -32\,768$ et $\det(MM^\top) = 64$.
+:::
+
+::: attention
+$\det(3M) = 3^4 \det M$, et non $3\det M$ : chacune des quatre colonnes est multipliée par $3$. De même, $\det(-M) = \det M$ ici, car l’ordre $4$ est pair.
+:::
+
+## Question 3 : Vrai ou faux
+
+::: methode
+Pour une affirmation fausse, un seul contre-exemple suffit, de préférence le plus simple possible ; pour une affirmation vraie, on la déduit des propriétés du cours.
+:::
+
+::: etape a) $\det(A + B) = \det A + \det B$
+Faux dès que $n \ge 2$ : avec $A = B = I_2$, $\det(A + B) = \det(2I_2) = 4$, alors que $\det A + \det B = 2$. (Pour $n = 1$, le déterminant de la matrice $(a)$ est $a$, et l’égalité est vraie.)
+:::
+
+::: etape b) $\det(AB) = \det(BA)$ pour des matrices carrées
+Vrai : $\det(AB) = \det A \det B$, qui est égal à $\det B \det A = \det(BA)$. Les **nombres** $\det A$ et $\det B$ commutent, même si les matrices $A$ et $B$ ne commutent pas.
+:::
+
+::: etape c) Le cas de matrices rectangulaires
+Faux. Avec
+$$A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$$
+et $B = A^\top$, on trouve $AB = I_2$, de déterminant $1$, et $BA = \operatorname{diag}(1, 1, 0)$, de déterminant $0$. La règle $\det(AB) = \det A \det B$ ne s’applique pas : $A$ et $B$ ne sont pas carrées, elles n’ont pas de déterminant.
+:::
+
+::: etape d) Déterminant nul et lignes proportionnelles
+Faux. Soit
+$$N = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{pmatrix}$$
+Ses lignes vérifient $L_1 - 2L_2 + L_3 = 0$ : elles forment une famille liée, donc $\det N = 0$. Pourtant, aucune ligne n’est nulle, et deux lignes ne sont jamais proportionnelles : les rapports $\dfrac{1}{4}$ et $\dfrac{2}{5}$, $\dfrac{1}{7}$ et $\dfrac{2}{8}$, $\dfrac{4}{7}$ et $\dfrac{5}{8}$ diffèrent.
+:::
+
+::: resultat
+a) Faux ; b) vrai ; c) faux ; d) faux : un déterminant nul signifie que les lignes, ou les colonnes, forment une famille **liée**, ce qui ne se voit pas toujours sur deux d’entre elles.
+:::
+
+## Question 4 : Une matrice nilpotente, puis l’équation $A^2 = -I_n$
+
+::: methode
+On applique le déterminant aux deux membres d’une égalité matricielle : il transforme les produits de matrices en produits de nombres, sur lesquels on raisonne.
+:::
+
+::: etape a) Si $A^k = 0$
+$(\det A)^k = \det(A^k) = \det(0) = 0$, donc $\det A = 0$.
+:::
+
+::: etape b) Si $A^2 = -I_n$, avec $A$ réelle
+$(\det A)^2 = \det(A^2)$, et $\det(A^2) = \det(-I_n) = (-1)^n$. Le membre de gauche est le carré d’un réel, donc il est positif : $(-1)^n = 1$, et $n$ est pair. Pour $n = 2$, la matrice de la rotation d’angle $\dfrac{\pi}{2}$ convient :
+$$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$$
+$$A^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I_2$$
+:::
+
+::: etape c) Le cas complexe
+La conclusion tombe : pour tout $n$, la matrice $A = \mathrm{i}I_n$ vérifie $A^2 = -I_n$. L’argument de b) utilisait que le carré d’un **réel** est positif ; ici $\det A = \mathrm{i}^n$, dont le carré $(-1)^n$ peut être négatif.
+:::
+
+::: resultat
+a) $\det A = 0$. b) $n$ est pair ; la matrice $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ convient pour $n = 2$. c) Non : $\mathrm{i}I_n$ convient pour tout $n$.
+:::
+
+::: retenir
+Appliquer le déterminant à une égalité matricielle fournit une **condition nécessaire** simple : une matrice nilpotente n’est jamais inversible, et une matrice réelle de carré $-I_n$ n’existe qu’en dimension paire.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\det M = -8$.
+2. $\det(M^\top) = -8$, $\det(-M) = -8$, $\det(3M) = -648$, $\det(M^{-1}) = -\dfrac{1}{8}$, $\det(M^5) = -32\,768$, $\det(MM^\top) = 64$.
+3. a) Faux ; b) vrai ; c) faux ; d) faux.
+4. a) $\det A = 0$ ; b) $n$ est pair ; c) non : $A = \mathrm{i}I_n$.
+
+===
+
+=== Découverte - Déterminant d’un endomorphisme : changements de variable et dérivation
+Id: 5805
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 1$. Pour des réels $a$ et $b$, on note $\varphi_{a,b}$ l’application qui à $P \in \mathbb{R}_n[X]$ associe le polynôme $P(aX + b)$.
+
+On note par ailleurs, pour $k \in \{0, 1, 2\}$, $f_k$ la fonction $x \mapsto x^k\mathrm{e}^x$ définie sur $\mathbb{R}$, et $F = \operatorname{Vect}(f_0, f_1, f_2)$ : c’est l’ensemble des fonctions $x \mapsto (\alpha + \beta x + \gamma x^2)\mathrm{e}^x$, avec $\alpha$, $\beta$, $\gamma$ réels.
+
+1. Montrer que $\varphi_{a,b}$ est un endomorphisme de $\mathbb{R}_n[X]$. Écrire sa matrice dans la base canonique lorsque $n = 2$, puis calculer $\det \varphi_{a,b}$ pour tout $n$. Pour quels couples $(a, b)$ est-ce un automorphisme ?
+2. Montrer que $\varphi_{a,b} \circ \varphi_{c,d} = \varphi_{ac,\,bc + d}$, et vérifier sur cet exemple la formule du déterminant d’une composée. Pour $a \ne 0$, en déduire la réciproque de $\varphi_{a,b}$ et son déterminant.
+3. Montrer que $(f_0, f_1, f_2)$ est une base de $F$, et que la dérivation $D : f \mapsto f'$ induit un endomorphisme de $F$. Écrire sa matrice dans cette base et calculer $\det D$. En déduire, sans intégration par parties, une primitive de $x \mapsto x^2\mathrm{e}^x$.
+4. Pour $\lambda \in \mathbb{R}$, calculer $\det(D - \lambda\,\mathrm{id}_F)$. Pour quelles valeurs de $\lambda$ l’équation $g' - \lambda g = f_2$ a-t-elle une unique solution $g$ dans $F$ ? La résoudre pour $\lambda = 2$, puis étudier le cas $\lambda = 1$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Matrice et déterminant de $\varphi_{a,b}$
+
+::: methode
+On calcule les images des vecteurs de la base canonique. Comme $\varphi_{a,b}$ ne fait pas monter le degré, sa matrice est triangulaire supérieure : son déterminant est le produit des coefficients diagonaux.
+:::
+
+::: etape Un endomorphisme
+Pour $P$, $Q \in \mathbb{R}_n[X]$ et $\lambda \in \mathbb{R}$, on a
+$$
+\begin{aligned}
+&(\lambda P + Q)(aX + b) \\
+&= \lambda P(aX + b) + Q(aX + b)
+\end{aligned}
+$$
+donc $\varphi_{a,b}$ est linéaire. Si $\deg P \le n$, alors $\deg P(aX + b) \le n$ : $\varphi_{a,b}$ envoie $\mathbb{R}_n[X]$ dans lui-même.
+:::
+
+::: etape Le cas $n = 2$
+$\varphi_{a,b}(1) = 1$, $\varphi_{a,b}(X) = b + aX$ et $\varphi_{a,b}(X^2) = (aX + b)^2$, c’est-à-dire $b^2 + 2abX + a^2X^2$. On range ces coordonnées en colonnes :
+$$\begin{pmatrix} 1 & b & b^2 \\ 0 & a & 2ab \\ 0 & 0 & a^2 \end{pmatrix}$$
+Cette matrice est triangulaire supérieure, de déterminant $1 \times a \times a^2 = a^3$.
+:::
+
+::: etape Le cas général
+D’après la formule du binôme, $(aX + b)^k$ s’écrit $a^kX^k$ plus des termes de degré strictement inférieur à $k$. La colonne de la matrice associée à $X^k$ a donc pour coefficient diagonal $a^k$ et des zéros en dessous : la matrice est triangulaire supérieure, de diagonale $1, a, a^2, \dots, a^n$. Ainsi
+$$
+\begin{aligned}
+\det \varphi_{a,b} &= a^{0 + 1 + \cdots + n} \\
+&= a^{n(n+1)/2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$\det \varphi_{a,b} = a^{n(n+1)/2}$ : $\varphi_{a,b}$ est un automorphisme de $\mathbb{R}_n[X]$ si et seulement si $a \ne 0$, quelle que soit la valeur de $b$.
+:::
+
+::: retenir
+Le déterminant d’un endomorphisme se calcule dans **n’importe quelle** base : on choisit celle où la matrice est la plus simple, ici triangulaire.
+:::
+
+## Question 2 : Composée et réciproque
+
+::: methode
+On calcule la composée directement sur un polynôme $P$, en appliquant d’abord $\varphi_{c,d}$ ; la réciproque s’obtient en cherchant $(c, d)$ tel que la composée soit l’identité, qui est $\varphi_{1,0}$.
+:::
+
+::: etape La composée
+Posons $Q = \varphi_{c,d}(P) = P(cX + d)$. Alors $\varphi_{a,b}(Q) = Q(aX + b)$ : c’est $P$ évalué en $c(aX + b) + d$. Ainsi
+$$
+\begin{aligned}
+\varphi_{a,b} \circ \varphi_{c,d}(P) &= P\big(c(aX + b) + d\big) \\
+&= P(acX + bc + d)
+\end{aligned}
+$$
+d’où $\varphi_{a,b} \circ \varphi_{c,d} = \varphi_{ac,\,bc + d}$.
+:::
+
+::: etape Le contrôle du déterminant
+Notons $N = \dfrac{n(n+1)}{2}$. D’après la question 1, $\det \varphi_{ac,\,bc+d} = (ac)^N = a^Nc^N$ : c’est bien $\det \varphi_{a,b} \times \det \varphi_{c,d}$.
+:::
+
+::: etape La réciproque
+Pour $a \ne 0$, prenons $c = \dfrac{1}{a}$ et $d = -\dfrac{b}{a}$ : alors $ac = 1$ et $bc + d = 0$, donc $\varphi_{a,b} \circ \varphi_{c,d} = \varphi_{1,0} = \mathrm{id}$. Dans l’autre ordre, $\varphi_{c,d} \circ \varphi_{a,b} = \varphi_{ca,\,da + b} = \varphi_{1,0}$ également.
+:::
+
+::: resultat
+$\varphi_{a,b} \circ \varphi_{c,d} = \varphi_{ac,\,bc+d}$. Pour $a \ne 0$, la réciproque de $\varphi_{a,b}$ est $\varphi_{1/a,\,-b/a}$, c’est-à-dire $P \mapsto P\Big(\dfrac{X - b}{a}\Big)$, et
+$$\det\big(\varphi_{a,b}^{-1}\big) = a^{-n(n+1)/2}$$
+:::
+
+::: attention
+L’ordre compte : $\varphi_{a,b} \circ \varphi_{c,d}$ remplace d’abord $X$ par $cX + d$, puis $X$ par $aX + b$ **dans le résultat**, ce qui donne $c(aX + b) + d$, et non $a(cX + d) + b$.
+:::
+
+## Question 3 : La dérivation sur $F$
+
+::: methode
+On écrit la matrice de $D$ dans la base $(f_0, f_1, f_2)$ : elle est triangulaire. Si son déterminant est non nul, $D$ est une bijection de $F$ sur $F$, et l’antécédent de $f_2$ est une primitive de $f_2$.
+:::
+
+::: etape Une base de $F$
+Par définition, $(f_0, f_1, f_2)$ engendre $F$. Si $\alpha f_0 + \beta f_1 + \gamma f_2 = 0$, alors $(\alpha + \beta x + \gamma x^2)\mathrm{e}^x = 0$ pour tout réel $x$ ; comme $\mathrm{e}^x \ne 0$, le polynôme $\alpha + \beta X + \gamma X^2$ a une infinité de racines : il est nul, et $\alpha = \beta = \gamma = 0$. La famille est libre : c’est une base de $F$.
+:::
+
+::: etape La matrice de $D$
+$f_0' = f_0$, $f_1' = f_0 + f_1$ (car $(x\mathrm{e}^x)' = \mathrm{e}^x + x\mathrm{e}^x$) et $f_2' = 2f_1 + f_2$. Ces dérivées sont dans $F$, donc $D(F) \subset F$ par linéarité, et la matrice de $D$ dans la base $(f_0, f_1, f_2)$ est
+$$\begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 1 \end{pmatrix}$$
+Elle est triangulaire, de diagonale $1, 1, 1$ : $\det D = 1 \ne 0$, et $D$ est un automorphisme de $F$.
+:::
+
+::: etape L’antécédent de $f_2$
+Cherchons $g = \alpha f_0 + \beta f_1 + \gamma f_2$ tel que $D(g) = f_2$. Par linéarité,
+$$
+\begin{aligned}
+D(g) &= (\alpha + \beta)f_0 \\
+&\quad + (\beta + 2\gamma)f_1 + \gamma f_2
+\end{aligned}
+$$
+L’identification des coordonnées donne $\gamma = 1$, puis $\beta = -2\gamma = -2$ et $\alpha = -\beta = 2$.
+:::
+
+::: resultat
+$\det D = 1$, et une primitive de $x \mapsto x^2\mathrm{e}^x$ est
+$$g : x \mapsto (x^2 - 2x + 2)\mathrm{e}^x$$
+Contrôle :
+$$
+\begin{aligned}
+g'(x) &= (2x - 2)\mathrm{e}^x + (x^2 - 2x + 2)\mathrm{e}^x \\
+&= x^2\mathrm{e}^x
+\end{aligned}
+$$
+:::
+
+## Question 4 : L’endomorphisme $D - \lambda\,\mathrm{id}_F$
+
+::: methode
+L’équation $g' - \lambda g = f_2$ s’écrit $(D - \lambda\,\mathrm{id}_F)(g) = f_2$. Elle a une unique solution dans $F$ dès que $D - \lambda\,\mathrm{id}_F$ est bijectif, c’est-à-dire dès que son déterminant est non nul.
+:::
+
+::: etape Le déterminant
+La matrice de $D - \lambda\,\mathrm{id}_F$ s’obtient en retranchant $\lambda$ aux coefficients diagonaux :
+$$\begin{pmatrix} 1 - \lambda & 1 & 0 \\ 0 & 1 - \lambda & 2 \\ 0 & 0 & 1 - \lambda \end{pmatrix}$$
+Elle est triangulaire : $\det(D - \lambda\,\mathrm{id}_F) = (1 - \lambda)^3$, non nul si et seulement si $\lambda \ne 1$.
+:::
+
+::: etape Le cas $\lambda = 2$
+Pour $g = \alpha f_0 + \beta f_1 + \gamma f_2$, le produit de la matrice par la colonne des coordonnées donne
+$$
+\begin{aligned}
+&(D - 2\,\mathrm{id}_F)(g) \\
+&= (\beta - \alpha)f_0 + (2\gamma - \beta)f_1 - \gamma f_2
+\end{aligned}
+$$
+L’égalité avec $f_2$ impose $\gamma = -1$, puis $\beta = 2\gamma = -2$ et $\alpha = \beta = -2$.
+:::
+
+::: etape Le cas $\lambda = 1$
+D’après la matrice, avec $\lambda = 1$ :
+$$
+\begin{aligned}
+&(D - \mathrm{id}_F)(\alpha f_0 + \beta f_1 + \gamma f_2) \\
+&= \beta f_0 + 2\gamma f_1
+\end{aligned}
+$$
+Ainsi l’image de $D - \mathrm{id}_F$ est $\operatorname{Vect}(f_0, f_1)$, qui ne contient pas $f_2$. L’équation $g' - g = f_2$ n’a donc **aucune** solution dans $F$ ; et le noyau, $\operatorname{Vect}(f_0)$, n’est pas réduit à $\{0\}$.
+:::
+
+::: resultat
+$\det(D - \lambda\,\mathrm{id}_F) = (1 - \lambda)^3$ : l’équation a une unique solution dans $F$ si et seulement si $\lambda \ne 1$. Pour $\lambda = 2$, c’est $g(x) = -(x^2 + 2x + 2)\mathrm{e}^x$ ; pour $\lambda = 1$, il n’y a aucune solution dans $F$.
+:::
+
+::: remarque
+Pour $\lambda = 1$, les solutions de $g' - g = x^2\mathrm{e}^x$ sur $\mathbb{R}$ sont les fonctions $x \mapsto \Big(\dfrac{x^3}{3} + C\Big)\mathrm{e}^x$ : elles existent, mais sortent de l’espace $F$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\det \varphi_{a,b} = a^{n(n+1)/2}$ ; automorphisme si et seulement si $a \ne 0$.
+2. $\varphi_{a,b} \circ \varphi_{c,d} = \varphi_{ac,\,bc+d}$ ; $\varphi_{a,b}^{-1} = \varphi_{1/a,\,-b/a}$, de déterminant $a^{-n(n+1)/2}$.
+3. $\det D = 1$ ; une primitive de $x^2\mathrm{e}^x$ est $(x^2 - 2x + 2)\mathrm{e}^x$.
+4. $\det(D - \lambda\,\mathrm{id}_F) = (1 - \lambda)^3$ ; unique solution si et seulement si $\lambda \ne 1$ ; pour $\lambda = 2$ : $-(x^2 + 2x + 2)\mathrm{e}^x$ ; pour $\lambda = 1$ : aucune solution dans $F$.
+
+===
+
+=== Entraînement - Le mélange parfait d’un jeu de cartes : cycles et ordre d’une permutation
+Id: 5806
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $\sigma \in S_n$, on appelle **ordre** de $\sigma$ le plus petit entier $k \ge 1$ tel que $\sigma^k = \mathrm{id}$.
+
+Un **mélange parfait** d’un paquet de $2m$ cartes consiste à le couper en deux moitiés, les cartes $1$ à $m$ (celles du dessus) et les cartes $m + 1$ à $2m$, puis à intercaler exactement les deux moitiés en gardant la carte du dessus : le nouvel ordre est $1, m + 1, 2, m + 2, \dots, m, 2m$. On note $s \in S_{2m}$ la permutation qui à la position $k$ d’une carte avant le mélange associe sa position après le mélange. Voici le cas $2m = 10$ :
+
+[IMAGE_1]
+
+1. Justifier l’existence de l’ordre de toute permutation $\sigma \in S_n$.
+2. Soit $\sigma \ne \mathrm{id}$, de décomposition $\sigma = c_1 \cdots c_r$ en cycles à supports disjoints, de longueurs $p_1, \dots, p_r$. Montrer que, pour $k \in \mathbb{N}$, $\sigma^k = \mathrm{id}$ si et seulement si $k$ est un multiple commun de $p_1, \dots, p_r$. En déduire que l’ordre de $\sigma$ est le PPCM de $p_1, \dots, p_r$, et que $\sigma^k = \mathrm{id}$ si et seulement si l’ordre de $\sigma$ divise $k$.
+3. Montrer que $s(k) = 2k - 1$ si $k \le m$, et $s(k) = 2(k - m)$ si $k \gt m$. Pour $2m = 10$, décomposer $s$ en cycles, et calculer sa signature et son ordre. Combien de mélanges parfaits ramènent ce paquet dans son ordre initial ?
+4. On prend $2m = 52$, un jeu complet. Montrer que $s(52) = 52$ et que, pour $1 \le k \le 51$, $s(k) - 1$ est le reste de la division euclidienne de $2(k - 1)$ par $51$. En déduire que $s^j(k) - 1 \equiv 2^j(k - 1)\ [51]$ pour tout $j \in \mathbb{N}$ et tout $k \le 51$, puis que l’ordre de $s$ est $8$.
+5. Expliquer le fonctionnement de la fonction `ordre` du programme ci-dessous, et prévoir ce qu’il affiche.
+
+```python
+def faro(m):
+    s = []
+    for k in range(1, 2*m + 1):
+        if k <= m:
+            s.append(2*k - 1)
+        else:
+            s.append(2*(k - m))
+    return s
+
+def ordre(s):
+    ident = sorted(s)
+    p, k = s, 1
+    while p != ident:
+        p = [s[x - 1] for x in p]
+        k += 1
+    return k
+
+print(ordre(faro(5)))
+print(ordre(faro(26)))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : L’existence de l’ordre
+
+::: methode
+Le groupe $S_n$ est fini : les puissances de $\sigma$ ne peuvent pas être toutes distinctes, et une coïncidence entre deux puissances fournit une puissance égale à l’identité.
+:::
+
+::: etape Deux puissances égales
+Les $n! + 1$ permutations $\sigma^0, \sigma^1, \dots, \sigma^{n!}$ appartiennent à $S_n$, qui n’a que $n!$ éléments : deux d’entre elles coïncident, $\sigma^i = \sigma^j$ avec $0 \le i \lt j$. En composant par $\sigma^{-i}$, on obtient $\sigma^{j-i} = \mathrm{id}$, avec $j - i \ge 1$.
+:::
+
+::: resultat
+L’ensemble des entiers $k \ge 1$ tels que $\sigma^k = \mathrm{id}$ est une partie non vide de $\mathbb{N}$ : il possède un plus petit élément, l’ordre de $\sigma$.
+:::
+
+## Question 2 : L’ordre est le PPCM des longueurs des cycles
+
+::: methode
+Les cycles à supports disjoints commutent, donc $\sigma^k = c_1^k \cdots c_r^k$ ; et chaque $c_i^k$ n’agit que sur le support de $c_i$. On peut ainsi étudier chaque cycle séparément.
+:::
+
+::: etape Les puissances de $\sigma$
+Comme les $c_i$ commutent deux à deux, $\sigma^k = c_1^k c_2^k \cdots c_r^k$. De plus, $c_i^k$ fixe tout élément hors du support $S_i$ de $c_i$, et envoie $S_i$ dans $S_i$.
+:::
+
+::: etape Le sens « si »
+Si chaque $p_i$ divise $k$, alors $c_i^k = \mathrm{id}$ pour tout $i$ (cours), donc $\sigma^k = \mathrm{id}$.
+:::
+
+::: etape Le sens « seulement si »
+Supposons $\sigma^k = \mathrm{id}$, et soit $x \in S_i$. Les $c_j^k$ pour $j \ne i$ fixent $x$ et fixent aussi $c_i^k(x)$, qui reste dans $S_i$, disjoint de $S_j$. Donc $\sigma^k(x) = c_i^k(x)$, d’où $c_i^k(x) = x$. Ainsi $c_i^k$ fixe tous les points de $S_i$, et aussi tous les autres : $c_i^k = \mathrm{id}$, donc $p_i$ divise $k$.
+:::
+
+::: etape L’ordre
+Les entiers $k \ge 1$ tels que $\sigma^k = \mathrm{id}$ sont donc les multiples communs strictement positifs de $p_1, \dots, p_r$ ; le plus petit est leur PPCM. Comme les multiples communs de plusieurs entiers sont exactement les multiples de leur PPCM (chapitre « Arithmétique »), $\sigma^k = \mathrm{id}$ si et seulement si l’ordre divise $k$.
+:::
+
+::: resultat
+L’ordre de $\sigma$ est le PPCM des longueurs $p_1, \dots, p_r$ de ses cycles, et $\sigma^k = \mathrm{id}$ si et seulement si cet ordre divise $k$.
+:::
+
+::: attention
+L’ordre n’est ni la somme ni le produit des longueurs : $(1\ 2)(3\ 4)$ est d’ordre $2$, et non $4$ ; $(1\ 2)(3\ 4\ 5\ 6)$ est d’ordre $4$, et non $8$. Et ce résultat suppose une décomposition en cycles à supports **disjoints**.
+:::
+
+## Question 3 : Le mélange parfait de 10 cartes
+
+::: methode
+On lit le paquet après le mélange : la position impaire $2i - 1$ reçoit la carte $i$ de la première moitié, et la position paire $2i$ reçoit la carte $m + i$ de la seconde moitié.
+:::
+
+::: etape La formule
+Après le mélange, l’ordre est $1, m + 1, 2, m + 2, \dots$ : la carte $i$, pour $1 \le i \le m$, occupe la position $2i - 1$, et la carte $m + i$ occupe la position $2i$. Ainsi, pour $k \le m$, $s(k) = 2k - 1$ ; pour $k = m + i \gt m$, $s(k) = 2i = 2(k - m)$.
+:::
+
+::: etape La permutation pour $2m = 10$
+$s(1) = 1$, $s(2) = 3$, $s(3) = 5$, $s(4) = 7$, $s(5) = 9$, puis $s(6) = 2$, $s(7) = 4$, $s(8) = 6$, $s(9) = 8$ et $s(10) = 10$. En suivant les images : $2 \to 3 \to 5 \to 9 \to 8 \to 6 \to 2$, puis $4 \to 7 \to 4$ ; les cartes $1$ et $10$ restent en place.
+:::
+
+[IMAGE_2]
+
+::: etape Signature et ordre
+- $\varepsilon(s) = (-1)^{6-1} \times (-1)^{2-1}$, soit $(-1) \times (-1) = 1$.
+- D’après la question 2, l’ordre de $s$ est le PPCM de $6$ et $2$, soit $6$.
+:::
+
+::: resultat
+$s = (2\ 3\ 5\ 9\ 8\ 6)(4\ 7)$ ; $s$ est paire et d’ordre $6$ : il faut exactement $6$ mélanges parfaits pour retrouver l’ordre initial, et tout nombre de mélanges multiple de $6$ le redonne.
+:::
+
+## Question 4 : Le jeu de 52 cartes
+
+::: methode
+On décale les positions d’une unité : la position $k$ devient le nombre $k - 1 \in \{0, \dots, 51\}$. Le mélange agit alors, sur les $51$ premières positions, comme la multiplication par $2$ modulo $51$, et ses puissances comme les puissances de $2$.
+:::
+
+::: etape La formule modulo 51
+$s(52) = 2(52 - 26) = 52$. Pour $k \le 26$, $s(k) - 1 = 2k - 2 = 2(k - 1)$, entier compris entre $0$ et $50$. Pour $27 \le k \le 51$, $s(k) - 1 = 2(k - 26) - 1$, c’est-à-dire $2(k - 1) - 51$, entier compris entre $1$ et $49$. Dans les deux cas, $s(k) - 1$ est congru à $2(k - 1)$ modulo $51$ et compris entre $0$ et $50$ : c’est le reste de la division de $2(k - 1)$ par $51$.
+:::
+
+::: etape Les puissances de $s$
+Comme $s$ fixe $52$ et est bijective, elle envoie $\{1, \dots, 51\}$ sur lui-même. On montre par récurrence sur $j$ que $s^j(k) - 1 \equiv 2^j(k - 1)\ [51]$ pour $k \le 51$ : c’est clair pour $j = 0$ ; si c’est vrai au rang $j$, alors, comme $s^j(k) \le 51$,
+$$
+\begin{aligned}
+s^{j+1}(k) - 1 &\equiv 2\big(s^j(k) - 1\big) \\
+&\equiv 2^{j+1}(k - 1)\ [51]
+\end{aligned}
+$$
+:::
+
+::: etape L’ordre
+$2^8 = 256 = 5 \times 51 + 1$, donc $2^8 \equiv 1\ [51]$ et $s^8(k) - 1 \equiv k - 1\ [51]$. Les deux nombres sont entre $0$ et $50$ : ils sont égaux, donc $s^8(k) = k$ pour $k \le 51$, et aussi pour $k = 52$. Ainsi $s^8 = \mathrm{id}$, et l’ordre de $s$ divise $8$ : il vaut $1$, $2$, $4$ ou $8$. Or $s^4(2) - 1 \equiv 2^4 = 16\ [51]$, donc $s^4(2) = 17 \ne 2$ : $s^4 \ne \mathrm{id}$, ce qui exclut $1$, $2$ et $4$.
+:::
+
+::: resultat
+L’ordre du mélange parfait de $52$ cartes est $8$ : huit mélanges parfaits remettent un jeu complet dans son ordre initial.
+:::
+
+::: retenir
+L’ordre d’une permutation se calcule par ses cycles ; pour une permutation « arithmétique » comme celle-ci, il se ramène à un calcul de congruences : c’est le plus petit $j \ge 1$ tel que $2^j \equiv 1\ [51]$.
+:::
+
+## Question 5 : Le programme
+
+::: methode
+On suit l’évolution de la liste `p` : elle représente à chaque étape une puissance de $s$, et la boucle s’arrête à la première puissance égale à l’identité.
+:::
+
+::: etape La fonction `faro`
+Elle renvoie la liste des positions $s(1), \dots, s(2m)$ d’après la formule de la question 3 : l’élément d’indice $k - 1$ de la liste est $s(k)$.
+:::
+
+::: etape La fonction `ordre`
+- `ident = sorted(s)` est la liste $[1, 2, \dots, n]$ : ranger les valeurs d’une permutation par ordre croissant redonne $1, \dots, n$. C’est l’identité.
+- Au départ, `p` représente $s^1$, et `k` vaut $1$.
+- L’instruction `p = [s[x - 1] for x in p]` remplace chaque valeur $p(i)$ par $s\big(p(i)\big)$ : si `p` représente $s^k$, elle représente ensuite $s \circ s^k = s^{k+1}$, et `k` augmente de $1$.
+- La boucle s’arrête dès que `p` représente l’identité : `k` est alors le plus petit entier $k \ge 1$ tel que $s^k = \mathrm{id}$.
+:::
+
+::: etape L’affichage
+D’après les questions 3 et 4, le programme affiche :
+
+```console
+6
+8
+```
+:::
+
+::: resultat
+La fonction `ordre` calcule les puissances successives de $s$ jusqu’à l’identité ; le programme affiche $6$ (dix cartes) puis $8$ (cinquante-deux cartes).
+:::
+
+::: remarque
+Le programme effectue autant de compositions que l’ordre l’exige ; la méthode des cycles et du PPCM est bien plus rapide quand l’ordre est grand.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Les puissances $\sigma^0, \dots, \sigma^{n!}$ ne sont pas toutes distinctes, d’où $\sigma^{j-i} = \mathrm{id}$ avec $j - i \ge 1$.
+2. L’ordre de $\sigma$ est le PPCM des longueurs de ses cycles.
+3. $s = (2\ 3\ 5\ 9\ 8\ 6)(4\ 7)$, paire, d’ordre $6$ : six mélanges.
+4. $s^j(k) - 1 \equiv 2^j(k - 1)\ [51]$ et $2^8 \equiv 1\ [51]$ : l’ordre est $8$.
+5. `ordre` calcule $s, s^2, s^3, \dots$ jusqu’à l’identité ; affichage : $6$ puis $8$.
+
+===
+
+=== Entraînement - Déterminants tridiagonaux : une récurrence linéaire d’ordre 2
+Id: 5807
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $x$ et $y$ deux nombres complexes. Pour $n \ge 1$, on note $T_n \in \mathcal{M}_n(\mathbb{C})$ la matrice qui porte des $x$ sur la diagonale, des $1$ juste au-dessus, des $y$ juste en dessous, et des zéros partout ailleurs, et l’on note $D_n = \det T_n$. On pose aussi $D_0 = 1$. Par exemple :
+$$T_4 = \begin{pmatrix} x & 1 & 0 & 0 \\ y & x & 1 & 0 \\ 0 & y & x & 1 \\ 0 & 0 & y & x \end{pmatrix}$$
+
+1. Calculer $D_1$, $D_2$ et $D_3$.
+2. Montrer que, pour tout $n \ge 2$, $D_n = xD_{n-1} - yD_{n-2}$.
+3. Soient $a$ et $b$ les deux racines complexes, éventuellement égales, du trinôme $r^2 - xr + y$, de sorte que $x = a + b$ et $y = ab$. Montrer que $D_n - aD_{n-1} = b^n$ pour tout $n \ge 1$. En déduire que
+   $$D_n = \sum_{k=0}^{n} a^{n-k}b^k$$
+   puis que $D_n = \dfrac{a^{n+1} - b^{n+1}}{a - b}$ si $a \ne b$, et $D_n = (n + 1)a^n$ si $a = b$.
+4. Calculer $D_n$ lorsque $x = 3$ et $y = 2$, puis lorsque $x = 2$ et $y = 1$.
+5. Soit $\theta \in \left]0\,;\pi\right[$. On prend $x = 2\cos\theta$ et $y = 1$. Montrer que $D_n = \dfrac{\sin\big((n + 1)\theta\big)}{\sin\theta}$. Pour quelles valeurs de $\theta \in \left]0\,;\pi\right[$ la matrice $T_n$ n’est-elle pas inversible ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les premières valeurs
+
+::: methode
+Pour $n \le 3$, on calcule directement : formule $ad - bc$ en ordre $2$, règle de Sarrus en ordre $3$.
+:::
+
+::: etape Les calculs
+$D_1 = x$, et
+$$D_2 = \begin{vmatrix} x & 1 \\ y & x \end{vmatrix} = x^2 - y$$
+Pour $D_3$, la règle de Sarrus appliquée à
+$$\begin{vmatrix} x & 1 & 0 \\ y & x & 1 \\ 0 & y & x \end{vmatrix}$$
+donne les produits $x^3$, $0$ et $0$ avec le signe $+$, puis $0$, $xy$ et $xy$ avec le signe $-$.
+:::
+
+::: resultat
+$D_1 = x$, $D_2 = x^2 - y$ et $D_3 = x^3 - 2xy$.
+:::
+
+## Question 2 : La relation de récurrence
+
+::: methode
+On développe selon la première ligne, qui n’a que deux coefficients non nuls ; le second mineur obtenu n’est plus tridiagonal, mais sa première colonne ne contient qu’un coefficient non nul : on le développe selon cette colonne.
+:::
+
+::: etape Le développement selon la première ligne
+La première ligne est $(x, 1, 0, \dots, 0)$ ; les signes des places $(1, 1)$ et $(1, 2)$ sont $+$ et $-$ :
+$$D_n = x\Delta_{1,1} - \Delta_{1,2}$$
+En supprimant la ligne $1$ et la colonne $1$, il reste exactement $T_{n-1}$ : $\Delta_{1,1} = D_{n-1}$.
+:::
+
+::: etape Le mineur $\Delta_{1,2}$
+En supprimant la ligne $1$ et la colonne $2$, on obtient une matrice dont la première colonne est $(y, 0, \dots, 0)^\top$ : c’est la première colonne de $T_n$, privée de son premier coefficient. On développe selon cette colonne : $\Delta_{1,2} = y \times \Delta'$, où $\Delta'$ est le déterminant obtenu en supprimant de plus la ligne $2$ et la colonne $1$ de $T_n$. Il reste les lignes et les colonnes $3$ à $n$ de $T_n$, c’est-à-dire $T_{n-2}$ : $\Delta' = D_{n-2}$. Pour $n = 2$, on trouve directement $\Delta_{1,2} = y = yD_0$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Pour tout $n \ge 2$ :
+$$D_n = xD_{n-1} - yD_{n-2}$$
+:::
+
+::: attention
+Le second terme porte le signe $(-1)^{1+2} = -1$ ; l’oublier donnerait $D_n = xD_{n-1} + yD_{n-2}$, que dément déjà $D_2 = x^2 - y$.
+:::
+
+## Question 3 : La résolution de la récurrence
+
+::: methode
+Plutôt que d’utiliser l’équation caractéristique, qui obligerait à distinguer les cas $a \ne b$ et $a = b$, on factorise la relation : avec $x = a + b$ et $y = ab$, la suite $D_n - aD_{n-1}$ est géométrique.
+:::
+
+::: etape La suite $D_n - aD_{n-1}$
+Pour $n \ge 2$, en remplaçant $x$ par $a + b$ et $y$ par $ab$ :
+$$
+\begin{aligned}
+D_n - aD_{n-1} &= bD_{n-1} - abD_{n-2} \\
+&= b(D_{n-1} - aD_{n-2})
+\end{aligned}
+$$
+La suite $(D_n - aD_{n-1})_{n \ge 1}$ est donc géométrique de raison $b$, de premier terme $D_1 - aD_0 = x - a = b$. Ainsi $D_n - aD_{n-1} = b^n$.
+:::
+
+::: etape La formule générale
+On montre par récurrence que $D_n = \sum_{k=0}^{n} a^{n-k}b^k$. C’est vrai pour $n = 0$. Si c’est vrai au rang $n - 1$, alors
+$$
+\begin{aligned}
+D_n &= aD_{n-1} + b^n \\
+&= \sum_{k=0}^{n-1} a^{n-k}b^k + b^n \\
+&= \sum_{k=0}^{n} a^{n-k}b^k
+\end{aligned}
+$$
+:::
+
+::: etape Les deux cas
+Si $a \ne b$, la factorisation $a^{n+1} - b^{n+1} = (a - b)\sum_{k=0}^{n} a^{n-k}b^k$ (chapitre « Compléments de calcul algébrique ») donne $D_n = \dfrac{a^{n+1} - b^{n+1}}{a - b}$. Si $a = b$, les $n + 1$ termes de la somme valent $a^n$.
+:::
+
+::: resultat
+$$D_n = \sum_{k=0}^{n} a^{n-k}b^k$$
+soit $\dfrac{a^{n+1} - b^{n+1}}{a - b}$ si $a \ne b$, et $(n + 1)a^n$ si $a = b$.
+:::
+
+::: retenir
+Une récurrence $D_n = (a + b)D_{n-1} - abD_{n-2}$ se résout en remarquant que $D_n - aD_{n-1}$ est géométrique de raison $b$ : on obtient d’un coup une formule valable que $a$ et $b$ soient distincts ou non.
+:::
+
+## Question 4 : Deux cas réels
+
+::: methode
+On calcule $a$ et $b$, racines de $r^2 - xr + y$, puis on applique la question 3.
+:::
+
+::: etape Le cas $x = 3$, $y = 2$
+$r^2 - 3r + 2 = (r - 1)(r - 2)$ : on prend $a = 2$ et $b = 1$, distincts, d’où $D_n = \dfrac{2^{n+1} - 1}{2 - 1} = 2^{n+1} - 1$. Contrôle : $D_1 = 3 = 2^2 - 1$ et $D_2 = 9 - 2 = 7 = 2^3 - 1$.
+:::
+
+::: etape Le cas $x = 2$, $y = 1$
+$r^2 - 2r + 1 = (r - 1)^2$ : $a = b = 1$, d’où $D_n = (n + 1) \times 1^n = n + 1$. Contrôle : $D_2 = 4 - 1 = 3$.
+:::
+
+::: resultat
+Pour $x = 3$ et $y = 2$, $D_n = 2^{n+1} - 1$ ; pour $x = 2$ et $y = 1$, $D_n = n + 1$. Dans les deux cas $D_n \ne 0$ : la matrice $T_n$ est inversible pour tout $n$.
+:::
+
+## Question 5 : Le cas $x = 2\cos\theta$, $y = 1$
+
+::: methode
+Les racines de $r^2 - 2\cos\theta\, r + 1$ sont les nombres complexes conjugués $\mathrm{e}^{\pm\mathrm{i}\theta}$ ; les formules d’Euler transforment le quotient de la question 3 en un quotient de sinus.
+:::
+
+::: etape Les racines
+Le discriminant vaut $4\cos^2\theta - 4 = -4\sin^2\theta$ ; les racines sont $\cos\theta \pm \mathrm{i}\sin\theta$, soit $a = \mathrm{e}^{\mathrm{i}\theta}$ et $b = \mathrm{e}^{-\mathrm{i}\theta}$. Elles sont distinctes, car $\sin\theta \ne 0$ pour $\theta \in \left]0\,;\pi\right[$.
+:::
+
+::: etape Le déterminant
+D’après la question 3 et les formules d’Euler :
+$$
+\begin{aligned}
+D_n &= \frac{\mathrm{e}^{\mathrm{i}(n+1)\theta} - \mathrm{e}^{-\mathrm{i}(n+1)\theta}}{\mathrm{e}^{\mathrm{i}\theta} - \mathrm{e}^{-\mathrm{i}\theta}} \\
+&= \frac{2\mathrm{i}\sin\big((n + 1)\theta\big)}{2\mathrm{i}\sin\theta}
+\end{aligned}
+$$
+:::
+
+::: etape Les valeurs qui annulent $D_n$
+$T_n$ n’est pas inversible si et seulement si $D_n = 0$, c’est-à-dire $\sin\big((n + 1)\theta\big) = 0$, soit $(n + 1)\theta = k\pi$ avec $k \in \mathbb{Z}$. Pour $\theta \in \left]0\,;\pi\right[$, on a $0 \lt k \lt n + 1$.
+:::
+
+::: resultat
+$$D_n = \frac{\sin\big((n + 1)\theta\big)}{\sin\theta}$$
+et $T_n$ n’est pas inversible si et seulement si $\theta = \dfrac{k\pi}{n + 1}$ avec $1 \le k \le n$ : il y a exactement $n$ telles valeurs.
+:::
+
+::: remarque
+Quand $\theta$ tend vers $0$, $\dfrac{\sin\big((n + 1)\theta\big)}{\sin\theta}$ tend vers $n + 1$ : on retrouve, par continuité du déterminant en les coefficients, le cas $x = 2$, $y = 1$ de la question 4.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $D_1 = x$, $D_2 = x^2 - y$, $D_3 = x^3 - 2xy$.
+2. Développement selon la première ligne : $D_n = xD_{n-1} - yD_{n-2}$.
+3. $D_n - aD_{n-1} = b^n$ ; $D_n = \sum_{k=0}^{n} a^{n-k}b^k$.
+4. $D_n = 2^{n+1} - 1$, puis $D_n = n + 1$.
+5. $D_n = \dfrac{\sin\big((n + 1)\theta\big)}{\sin\theta}$ ; $T_n$ non inversible si et seulement si $\theta = \dfrac{k\pi}{n + 1}$, $1 \le k \le n$.
+
+===
+
+=== Entraînement - Le déterminant circulant d’ordre 3 : factorisations et inégalité arithmético-géométrique
+Id: 5808
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Pour $a$, $b$, $c \in \mathbb{C}$, on considère la matrice **circulante**
+$$C = \begin{pmatrix} a & b & c \\ c & a & b \\ b & c & a \end{pmatrix}$$
+dont chaque ligne s’obtient en décalant la précédente d’un cran vers la droite, le dernier coefficient revenant en tête. On note $j = \mathrm{e}^{2\mathrm{i}\pi/3}$.
+
+[IMAGE_1]
+
+1. Calculer $\det C$ par la règle de Sarrus. Retrouver ce résultat en commençant par ajouter à la première colonne les deux autres, et en déduire que
+   $$
+   \begin{aligned}
+   \det C &= (a + b + c) \\
+   &\quad \times (a^2 + b^2 + c^2 - ab - bc - ca)
+   \end{aligned}
+   $$
+2. On suppose $a$, $b$, $c$ réels positifs. Montrer que $2(a^2 + b^2 + c^2 - ab - bc - ca)$ est égal à la somme $(a - b)^2 + (b - c)^2 + (c - a)^2$, puis que $a^3 + b^3 + c^3 \ge 3abc$, avec égalité si et seulement si $a = b = c$. En déduire l’inégalité arithmético-géométrique pour trois réels positifs : $\dfrac{x + y + z}{3} \ge \sqrt[3]{xyz}$.
+3. Pour $\omega \in \{1, j, j^2\}$, on note $X_\omega = (1, \omega, \omega^2)^\top$ et $\lambda_\omega = a + b\omega + c\omega^2$. Montrer que $CX_\omega = \lambda_\omega X_\omega$.
+4. Soit $V$ la matrice de colonnes $X_1$, $X_j$, $X_{j^2}$. Montrer que $V$ est inversible et que $CV = V\operatorname{diag}(\lambda_1, \lambda_j, \lambda_{j^2})$. En déduire que
+   $$
+   \begin{aligned}
+   \det C &= (a + b + c) \\
+   &\quad \times (a + bj + cj^2)(a + bj^2 + cj)
+   \end{aligned}
+   $$
+5. On suppose $a$, $b$, $c$ réels. À quelle condition la matrice $C$ est-elle inversible ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Deux calculs du déterminant
+
+::: methode
+La règle de Sarrus donne directement un polynôme développé. Pour le factoriser, on remarque que chaque ligne contient $a$, $b$ et $c$ : toutes les lignes ont la même somme, et l’opération $C_1 \leftarrow C_1 + C_2 + C_3$, qui ne change pas le déterminant, fait apparaître ce facteur commun.
+:::
+
+::: etape La règle de Sarrus
+Les trois produits affectés du signe $+$ sont $a \times a \times a$, $b \times b \times b$ et $c \times c \times c$ ; les trois produits affectés du signe $-$ sont $c \times a \times b$, $b \times c \times a$ et $a \times b \times c$. Donc $\det C = a^3 + b^3 + c^3 - 3abc$.
+:::
+
+::: etape La somme des colonnes
+Après $C_1 \leftarrow C_1 + C_2 + C_3$, la première colonne vaut $(a + b + c)$ fois $(1, 1, 1)^\top$, et l’on factorise : $\det C = (a + b + c)\,\Delta$, où, après $L_2 \leftarrow L_2 - L_1$ et $L_3 \leftarrow L_3 - L_1$,
+$$
+\begin{aligned}
+\Delta &= \begin{vmatrix} 1 & b & c \\ 1 & a & b \\ 1 & c & a \end{vmatrix} \\
+&= \begin{vmatrix} 1 & b & c \\ 0 & a - b & b - c \\ 0 & c - b & a - c \end{vmatrix}
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: etape Le second facteur
+On développe $\Delta$ selon la première colonne :
+$$
+\begin{aligned}
+&(a - b)(a - c) - (b - c)(c - b) \\
+&= a^2 - ab - ac + bc + (b - c)^2 \\
+&= a^2 + b^2 + c^2 - ab - bc - ca
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\det C = a^3 + b^3 + c^3 - 3abc$$
+et
+$$
+\begin{aligned}
+\det C &= (a + b + c) \\
+&\quad \times (a^2 + b^2 + c^2 - ab - bc - ca)
+\end{aligned}
+$$
+:::
+
+::: retenir
+Quand toutes les lignes d’un déterminant ont la même somme, ajouter toutes les colonnes à la première permet de factoriser cette somme.
+:::
+
+## Question 2 : L’inégalité $a^3 + b^3 + c^3 \ge 3abc$
+
+::: methode
+Le premier facteur est positif ; on écrit le second comme une somme de carrés pour voir qu’il l’est aussi, et pour étudier le cas d’égalité.
+:::
+
+::: etape La somme de carrés
+En développant :
+$$
+\begin{aligned}
+&(a - b)^2 + (b - c)^2 + (c - a)^2 \\
+&= 2a^2 + 2b^2 + 2c^2 \\
+&\quad - 2ab - 2bc - 2ca
+\end{aligned}
+$$
+ce qui est l’égalité demandée.
+:::
+
+::: etape L’inégalité et le cas d’égalité
+Pour $a$, $b$, $c \ge 0$, les deux facteurs de la question 1 sont positifs, donc $a^3 + b^3 + c^3 - 3abc \ge 0$. Il y a égalité si et seulement si l’un des facteurs est nul :
+- si $a + b + c = 0$, alors $a = b = c = 0$, car ces trois nombres sont positifs ;
+- si la somme des trois carrés est nulle, chaque carré est nul, et $a = b = c$.
+
+Réciproquement, si $a = b = c$, les deux membres valent $3a^3$.
+:::
+
+::: etape L’inégalité arithmético-géométrique
+Pour $x$, $y$, $z \ge 0$, on applique ce qui précède à $a = \sqrt[3]{x}$, $b = \sqrt[3]{y}$ et $c = \sqrt[3]{z}$, qui sont positifs : $x + y + z \ge 3\sqrt[3]{xyz}$.
+:::
+
+::: resultat
+Pour $a$, $b$, $c \ge 0$, $a^3 + b^3 + c^3 \ge 3abc$, avec égalité si et seulement si $a = b = c$ ; et pour $x$, $y$, $z \ge 0$ :
+$$\frac{x + y + z}{3} \ge \sqrt[3]{xyz}$$
+:::
+
+::: attention
+L’hypothèse de positivité est indispensable : pour $a = -3$ et $b = c = 1$, on a $a^3 + b^3 + c^3 = -25$, alors que $3abc = -9$. Le premier facteur, $a + b + c = -1$, est alors négatif.
+:::
+
+## Question 3 : Les colonnes $X_\omega$
+
+::: methode
+On calcule $CX_\omega$ coordonnée par coordonnée, en utilisant $\omega^3 = 1$, valable pour $\omega \in \{1, j, j^2\}$.
+:::
+
+::: etape Les trois coordonnées
+- Première coordonnée : $a + b\omega + c\omega^2 = \lambda_\omega$.
+- Deuxième coordonnée : $c + a\omega + b\omega^2$. Or $\omega\lambda_\omega = a\omega + b\omega^2 + c\omega^3$, soit $a\omega + b\omega^2 + c$ : la deuxième coordonnée est $\omega\lambda_\omega$.
+- Troisième coordonnée : $b + c\omega + a\omega^2$. Or $\omega^2\lambda_\omega = a\omega^2 + b\omega^3 + c\omega^4$, soit $a\omega^2 + b + c\omega$ : la troisième coordonnée est $\omega^2\lambda_\omega$.
+:::
+
+::: resultat
+$CX_\omega = \lambda_\omega X_\omega$ pour $\omega \in \{1, j, j^2\}$.
+:::
+
+## Question 4 : La factorisation complète
+
+::: methode
+On regroupe les trois égalités de la question 3 en une seule égalité matricielle, puis on prend les déterminants ; la matrice $V$ est une matrice de Vandermonde.
+:::
+
+::: etape La matrice $V$
+Comme $j^4 = j$,
+$$V = \begin{pmatrix} 1 & 1 & 1 \\ 1 & j & j^2 \\ 1 & j^2 & j \end{pmatrix}$$
+Sa ligne $k$ contient les puissances $(k - 1)$-ièmes de $1$, $j$ et $j^2$ : $\det V = V(1, j, j^2)$, déterminant de Vandermonde de trois nombres distincts. Il est non nul : $V$ est inversible.
+:::
+
+::: etape L’égalité $CV = V\Delta$
+Notons $\Delta = \operatorname{diag}(\lambda_1, \lambda_j, \lambda_{j^2})$. La colonne $k$ de $CV$ est $C$ fois la colonne $k$ de $V$, c’est-à-dire $\lambda_\omega X_\omega$ ; la colonne $k$ de $V\Delta$ est la colonne $k$ de $V$ multipliée par le $k$-ième coefficient diagonal de $\Delta$, c’est-à-dire aussi $\lambda_\omega X_\omega$. Donc $CV = V\Delta$.
+:::
+
+::: etape Les déterminants
+$\det C \det V = \det V \det \Delta$, et l’on simplifie par $\det V \ne 0$ : $\det C = \lambda_1\lambda_j\lambda_{j^2}$, avec $\lambda_1 = a + b + c$, $\lambda_j = a + bj + cj^2$ et $\lambda_{j^2} = a + bj^2 + cj^4 = a + bj^2 + cj$.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+\det C &= (a + b + c) \\
+&\quad \times (a + bj + cj^2)(a + bj^2 + cj)
+\end{aligned}
+$$
+On en déduit, avec la question 1, la factorisation de $a^3 + b^3 + c^3 - 3abc$ en trois facteurs du premier degré.
+:::
+
+## Question 5 : L’inversibilité pour $a$, $b$, $c$ réels
+
+::: methode
+$C$ est inversible si et seulement si $\det C \ne 0$ ; la factorisation réelle des questions 1 et 2 dit exactement quand ce déterminant s’annule.
+:::
+
+::: etape Les cas d’annulation
+D’après les questions 1 et 2,
+$$
+\begin{aligned}
+\det C &= \frac{a + b + c}{2}\big((a - b)^2 \\
+&\quad + (b - c)^2 + (c - a)^2\big)
+\end{aligned}
+$$
+Ce produit est nul si et seulement si $a + b + c = 0$, ou si les trois carrés sont nuls, c’est-à-dire $a = b = c$.
+:::
+
+::: etape Le lien avec la question 4
+Pour $a$, $b$, $c$ réels, $\overline{j} = j^2$, donc $\lambda_{j^2} = \overline{\lambda_j}$ et $\lambda_j\lambda_{j^2} = |\lambda_j|^2$ : on retrouve un second facteur positif. En développant, avec $j^3 = 1$ et $1 + j + j^2 = 0$, on vérifie que $\lambda_j\lambda_{j^2} = a^2 + b^2 + c^2 - ab - bc - ca$.
+:::
+
+::: resultat
+Pour $a$, $b$, $c$ réels, $C$ est inversible si et seulement si $a + b + c \ne 0$ et $a$, $b$, $c$ ne sont pas tous égaux.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\det C = a^3 + b^3 + c^3 - 3abc$, produit de $a + b + c$ par $a^2 + b^2 + c^2 - ab - bc - ca$.
+2. Somme de carrés ; $a^3 + b^3 + c^3 \ge 3abc$, égalité si et seulement si $a = b = c$ ; $\dfrac{x + y + z}{3} \ge \sqrt[3]{xyz}$.
+3. $CX_\omega = \lambda_\omega X_\omega$, grâce à $\omega^3 = 1$.
+4. $V$ est de Vandermonde, $CV = V\Delta$, et $\det C$ est le produit de $a + b + c$, $a + bj + cj^2$ et $a + bj^2 + cj$.
+5. $C$ inversible si et seulement si $a + b + c \ne 0$ et $a$, $b$, $c$ non tous égaux.
+
+===
+
+=== Entraînement - Formules de Cramer : rapports d’aires et coordonnées barycentriques
+Id: 5809
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Soient $n \ge 2$, $S \in \mathrm{GL}_n(\mathbb{K})$, de colonnes $V_1, \dots, V_n$, et $Y \in \mathcal{M}_{n,1}(\mathbb{K})$. On note $X = (x_1, \dots, x_n)^\top$ l’unique solution du système $SX = Y$ et, pour $1 \le i \le n$, $S_i$ la matrice obtenue en remplaçant la colonne $V_i$ de $S$ par $Y$. Dans les questions 2 à 4, le plan est rapporté à un repère orthonormé direct.
+
+1. En écrivant $Y = x_1V_1 + \cdots + x_nV_n$, montrer que $\det S_i = x_i \det S$. En déduire les **formules de Cramer** : $x_i = \dfrac{\det S_i}{\det S}$.
+2. On considère $u = (2, 1)$, $v = (1, 3)$ et $w = (5, 5)$, représentés ci-dessous. Calculer par les formules de Cramer les coordonnées $(x, y)$ de $w$ dans la base $(u, v)$, puis interpréter $x$ comme un rapport d’aires.
+
+[IMAGE_1]
+
+3. Pour trois points $P$, $Q$, $R$, on note $[PQR] = \dfrac{1}{2}\det(\overrightarrow{PQ}, \overrightarrow{PR})$ l’aire orientée du triangle $PQR$. Montrer que
+   $$\begin{vmatrix} x_P & x_Q & x_R \\ y_P & y_Q & y_R \\ 1 & 1 & 1 \end{vmatrix} = 2[PQR]$$
+   Soient $A$, $B$, $C$ trois points non alignés et $M$ un point du plan. En déduire qu’il existe un unique triplet de réels $(\alpha, \beta, \gamma)$ tel que $\alpha + \beta + \gamma = 1$ et que les coordonnées de $M$ soient $\alpha$ fois celles de $A$, plus $\beta$ fois celles de $B$, plus $\gamma$ fois celles de $C$ ; montrer que $\alpha = \dfrac{[MBC]}{[ABC]}$, $\beta = \dfrac{[AMC]}{[ABC]}$ et $\gamma = \dfrac{[ABM]}{[ABC]}$. Ce triplet est celui des **coordonnées barycentriques** de $M$.
+4. Application : $A(0, 0)$, $B(6, 0)$, $C(1, 4)$, $M(2, 2)$ et $N(5, 2)$. Calculer les coordonnées barycentriques de $M$ et de $N$. Comment leurs signes indiquent-ils que $M$ est intérieur au triangle $ABC$, et $N$ extérieur ?
+
+[IMAGE_2]
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les formules de Cramer
+
+::: methode
+On remplace la colonne $V_i$ par $Y = \sum_j x_jV_j$ et l’on utilise la linéarité du déterminant par rapport à la colonne $i$ : on obtient $n$ déterminants, dont tous sauf un ont deux colonnes égales.
+:::
+
+::: etape Le développement par linéarité
+Par linéarité par rapport à la colonne $i$, $\det S_i$ est la somme, pour $j$ allant de $1$ à $n$, des termes $x_j\det(V_1, \dots, V_j, \dots, V_n)$, où $V_j$ est placé à la place $i$. Pour $j \ne i$, la colonne $V_j$ figure deux fois (aux places $i$ et $j$) : le déterminant est nul, car il est alterné. Il ne reste que le terme $j = i$, qui vaut $x_i\det S$.
+:::
+
+::: etape La division
+$S$ est inversible, donc $\det S \ne 0$, et l’on peut diviser.
+:::
+
+::: resultat
+$\det S_i = x_i\det S$, d’où, pour tout $i$ :
+$$x_i = \frac{\det S_i}{\det S}$$
+:::
+
+::: attention
+Les formules de Cramer ne s’appliquent qu’à un système carré **inversible**. Elles demandent $n + 1$ déterminants d’ordre $n$ : au-delà de $n = 3$, la méthode du pivot est bien plus rapide. Leur intérêt est surtout théorique et géométrique.
+:::
+
+## Question 2 : Coordonnées dans une base, rapport d’aires
+
+::: methode
+Les coordonnées $(x, y)$ de $w$ dans la base $(u, v)$ sont la solution du système $xu + yv = w$, dont la matrice a pour colonnes $u$ et $v$ : on applique les formules de Cramer.
+:::
+
+::: etape Les déterminants
+$$\det(u, v) = \begin{vmatrix} 2 & 1 \\ 1 & 3 \end{vmatrix} = 5$$
+Il est non nul : $(u, v)$ est une base de $\mathbb{R}^2$. Puis
+$$x = \frac{\det(w, v)}{\det(u, v)} = \frac{15 - 5}{5} = 2$$
+$$y = \frac{\det(u, w)}{\det(u, v)} = \frac{10 - 5}{5} = 1$$
+Contrôle : $2u + v = (4 + 1, 2 + 3) = (5, 5) = w$.
+:::
+
+::: etape L’interprétation
+Par linéarité, $\det(w, v) = x\det(u, v) + y\det(v, v)$, c’est-à-dire $x\det(u, v)$, car $\det(v, v) = 0$. Les parallélogrammes construits sur $(u, v)$ et sur $(w, v)$ ont la même base $v$ ; la composante $yv$ de $w$, parallèle à cette base, ne change pas la hauteur, et la hauteur est multipliée par $x$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$w = 2u + v$, et
+$$x = \frac{\det(w, v)}{\det(u, v)} = \frac{10}{5}$$
+est le rapport des aires des parallélogrammes construits sur $(w, v)$ et sur $(u, v)$.
+:::
+
+## Question 3 : Les coordonnées barycentriques
+
+::: methode
+La condition s’écrit comme un système de trois équations à trois inconnues, dont la matrice a pour colonnes $(x_A, y_A, 1)$, $(x_B, y_B, 1)$ et $(x_C, y_C, 1)$. Son déterminant est le double de l’aire orientée de $ABC$ ; les formules de Cramer donnent alors des quotients d’aires.
+:::
+
+::: etape Le déterminant à trois colonnes
+Les opérations $C_2 \leftarrow C_2 - C_1$ et $C_3 \leftarrow C_3 - C_1$ ne changent pas le déterminant :
+$$\begin{vmatrix} x_P & x_Q - x_P & x_R - x_P \\ y_P & y_Q - y_P & y_R - y_P \\ 1 & 0 & 0 \end{vmatrix}$$
+On développe selon la troisième ligne, dont le seul coefficient non nul, $1$, occupe la place $(3, 1)$, de signe $(-1)^{3+1} = +1$ : il reste $\det(\overrightarrow{PQ}, \overrightarrow{PR}) = 2[PQR]$.
+:::
+
+::: etape Le système
+Les conditions s’écrivent
+$$
+\begin{cases}
+\alpha x_A + \beta x_B + \gamma x_C = x_M \\
+\alpha y_A + \beta y_B + \gamma y_C = y_M \\
+\alpha + \beta + \gamma = 1
+\end{cases}
+$$
+Le déterminant de ce système vaut $2[ABC]$, d’après l’étape précédente. Il est non nul, car $A$, $B$, $C$ ne sont pas alignés : le système a une unique solution.
+:::
+
+::: etape Les formules de Cramer
+Pour obtenir $\alpha$, on remplace la première colonne par $(x_M, y_M, 1)$ : le déterminant obtenu est celui de l’étape 1 pour les points $M$, $B$, $C$, c’est-à-dire $2[MBC]$. De même pour $\beta$ et $\gamma$, en remplaçant la deuxième, puis la troisième colonne.
+:::
+
+::: resultat
+$$\alpha = \frac{[MBC]}{[ABC]}$$
+$$\beta = \frac{[AMC]}{[ABC]}$$
+$$\gamma = \frac{[ABM]}{[ABC]}$$
+:::
+
+## Question 4 : Application
+
+::: methode
+On calcule chaque aire orientée par un déterminant d’ordre $2$, puis on interprète le signe : celui de $[MBC]$ dit de quel côté de la droite $(BC)$ se trouve $M$.
+:::
+
+::: etape L’aire de $ABC$
+$\overrightarrow{AB} = (6, 0)$ et $\overrightarrow{AC} = (1, 4)$, donc $[ABC] = \dfrac{1}{2}(6 \times 4 - 1 \times 0) = 12$.
+:::
+
+::: etape Le point $M(2, 2)$
+$$[MBC] = \frac{1}{2}\begin{vmatrix} 4 & -1 \\ -2 & 2 \end{vmatrix} = 3$$
+$$[AMC] = \frac{1}{2}\begin{vmatrix} 2 & 1 \\ 2 & 4 \end{vmatrix} = 3$$
+$$[ABM] = \frac{1}{2}\begin{vmatrix} 6 & 2 \\ 0 & 2 \end{vmatrix} = 6$$
+d’où $\alpha = \dfrac{1}{4}$, $\beta = \dfrac{1}{4}$ et $\gamma = \dfrac{1}{2}$. Contrôle : $\dfrac{1}{4}(0, 0) + \dfrac{1}{4}(6, 0) + \dfrac{1}{2}(1, 4) = (2, 2)$.
+:::
+
+::: etape Le point $N(5, 2)$
+$$[NBC] = \frac{1}{2}\begin{vmatrix} 1 & -4 \\ -2 & 2 \end{vmatrix} = -3$$
+$$[ANC] = \frac{1}{2}\begin{vmatrix} 5 & 1 \\ 2 & 4 \end{vmatrix} = 9$$
+$$[ABN] = \frac{1}{2}\begin{vmatrix} 6 & 5 \\ 0 & 2 \end{vmatrix} = 6$$
+d’où $\alpha = -\dfrac{1}{4}$, $\beta = \dfrac{3}{4}$ et $\gamma = \dfrac{1}{2}$. Contrôle : $\dfrac{3}{4}(6, 0) + \dfrac{1}{2}(1, 4) = (5, 2)$.
+:::
+
+::: etape L’interprétation des signes
+Une permutation circulaire des trois points ne change pas le déterminant à trois colonnes (c’est une permutation paire des colonnes), donc $[MBC] = [BCM]$, qui vaut $\dfrac{1}{2}\det(\overrightarrow{BC}, \overrightarrow{BM})$, et dont le signe indique de quel côté de la droite $(BC)$ se trouve $M$. Ainsi $\alpha \gt 0$ si et seulement si $M$ et $A$ sont du même côté de $(BC)$ ; de même pour $\beta$ avec $(CA)$ et $\gamma$ avec $(AB)$. Un point est intérieur au triangle si et seulement s’il est, pour chaque côté, du même côté que le sommet opposé.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$M$ a pour coordonnées barycentriques $\Big(\dfrac{1}{4}, \dfrac{1}{4}, \dfrac{1}{2}\Big)$, toutes strictement positives : $M$ est intérieur au triangle. $N$ a pour coordonnées $\Big(-\dfrac{1}{4}, \dfrac{3}{4}, \dfrac{1}{2}\Big)$ : $\alpha \lt 0$, donc $N$ est de l’autre côté de $(BC)$ par rapport à $A$, à l’extérieur du triangle.
+:::
+
+::: retenir
+Les formules de Cramer expriment chaque inconnue comme un quotient de deux déterminants, c’est-à-dire, géométriquement, comme un quotient d’aires orientées (ou de volumes orientés).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Par linéarité et alternance, $\det S_i = x_i\det S$, d’où $x_i = \dfrac{\det S_i}{\det S}$.
+2. $(x, y) = (2, 1)$ ; $x = \dfrac{\det(w, v)}{\det(u, v)}$ est un rapport d’aires.
+3. Le déterminant à trois colonnes vaut $2[PQR]$ ; $\alpha = \dfrac{[MBC]}{[ABC]}$, $\beta = \dfrac{[AMC]}{[ABC]}$, $\gamma = \dfrac{[ABM]}{[ABC]}$.
+4. $M$ : $\Big(\dfrac{1}{4}, \dfrac{1}{4}, \dfrac{1}{2}\Big)$, intérieur ; $N$ : $\Big(-\dfrac{1}{4}, \dfrac{3}{4}, \dfrac{1}{2}\Big)$, extérieur.
+
+===
+
+=== Approfondissement - Construire la signature par le nombre d’inversions
+Id: 5810
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. Pour $\pi \in S_n$, on appelle **inversion** de $\pi$ tout couple $(i, j)$ tel que $i \lt j$ et $\pi(i) \gt \pi(j)$, et l’on note $N(\pi)$ le nombre d’inversions de $\pi$. Dans le **diagramme de croisements** de $\pi$, on relie, pour chaque $i$, le point $i$ d’une rangée supérieure au point $\pi(i)$ d’une rangée inférieure : les segments issus de $i \lt j$ se croisent exactement lorsque $(i, j)$ est une inversion. Voici le diagramme de
+$$\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 4 & 5 & 1 & 6 & 2 & 3 \end{pmatrix}$$
+
+[IMAGE_1]
+
+Le but de l’exercice est de **démontrer l’existence** de la signature, admise dans le cours : on ne l’utilise donc pas avant la question 5. Pour $1 \le k \le n - 1$, on note $s_k = (k\ \ k{+}1)$ la transposition qui échange deux entiers voisins.
+
+1. Lister les inversions de $\sigma$ et calculer $N(\sigma)$. Pour $1 \le i \lt j \le n$, montrer que la transposition $(i\ j)$ possède exactement $2(j - i) - 1$ inversions.
+2. Soient $\pi \in S_n$ et $1 \le k \le n - 1$. Montrer que $N(\pi s_k) = N(\pi) + 1$ si $\pi(k) \lt \pi(k + 1)$, et $N(\pi s_k) = N(\pi) - 1$ sinon.
+3. Montrer, par récurrence sur $m \in \mathbb{N}$, que toute permutation $\pi$ telle que $N(\pi) = m$ est un produit de $m$ transpositions de la forme $s_k$ (le produit de $0$ transposition étant, par convention, l’identité).
+4. On pose $\varepsilon'(\pi) = (-1)^{N(\pi)}$. Montrer que $\varepsilon'(\pi s_k) = -\varepsilon'(\pi)$, puis que $\varepsilon'(\pi\rho) = \varepsilon'(\pi)\varepsilon'(\rho)$ pour tous $\pi$, $\rho \in S_n$.
+5. Conclure que $\varepsilon'$ est la signature. Calculer la signature de $\sigma$ de deux façons.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Compter des inversions
+
+::: methode
+Pour chaque $i$, on compte les $j \gt i$ tels que $\pi(j) \lt \pi(i)$ : sur la ligne du bas, ce sont les valeurs plus petites placées plus à droite. Pour une transposition, on classe les couples selon qu’ils contiennent $i$, $j$, ou aucun des deux.
+:::
+
+::: etape Les inversions de $\sigma$
+- $\sigma(1) = 4$ : plus loin, les valeurs $1$, $2$ et $3$ sont plus petites, d’où $(1, 3)$, $(1, 5)$ et $(1, 6)$.
+- $\sigma(2) = 5$ : pour la même raison, $(2, 3)$, $(2, 5)$ et $(2, 6)$.
+- $\sigma(3) = 1$ : aucune.
+- $\sigma(4) = 6$ : les valeurs $2$ et $3$ qui suivent, d’où $(4, 5)$ et $(4, 6)$.
+- $\sigma(5) = 2$ : la valeur suivante, $3$, est plus grande ; aucune.
+:::
+
+[IMAGE_2]
+
+::: etape Les inversions d’une transposition
+Soit $\tau = (i\ j)$, avec $i \lt j$ : $\tau(i) = j$, $\tau(j) = i$, et $\tau(k) = k$ pour les autres $k$.
+- Le couple $(i, j)$ est une inversion, car $j \gt i$.
+- Pour $i \lt k \lt j$, le couple $(i, k)$ est une inversion ($j \gt k$), et le couple $(k, j)$ aussi ($k \gt i$) : cela fait $2(j - i - 1)$ inversions.
+- Tous les autres couples sont dans l’ordre : un couple qui ne contient ni $i$ ni $j$ garde ses valeurs ; un couple $(k, i)$ ou $(k, j)$ avec $k \lt i$ compare $k$ à $j$ ou à $i$, plus grands ; un couple $(i, k)$ ou $(j, k)$ avec $k \gt j$ compare $j$ ou $i$ à $k$, plus grand.
+:::
+
+::: resultat
+Les inversions de $\sigma$ sont $(1, 3)$, $(1, 5)$, $(1, 6)$, $(2, 3)$, $(2, 5)$, $(2, 6)$, $(4, 5)$ et $(4, 6)$ : $N(\sigma) = 8$. Une transposition $(i\ j)$ possède
+$$1 + 2(j - i - 1) = 2(j - i) - 1$$
+inversions : c’est un nombre **impair**.
+:::
+
+## Question 2 : L’effet d’une transposition de voisins
+
+::: methode
+$\pi s_k$ prend les mêmes valeurs que $\pi$, sauf aux places $k$ et $k + 1$, où ces deux valeurs sont échangées. On compare les couples un à un.
+:::
+
+::: etape Les valeurs de $\pi s_k$
+$(\pi s_k)(k) = \pi(k + 1)$, $(\pi s_k)(k + 1) = \pi(k)$, et $(\pi s_k)(l) = \pi(l)$ pour $l \notin \{k, k + 1\}$.
+:::
+
+::: etape Les couples qui ne changent pas de statut
+- Un couple qui ne contient ni $k$ ni $k + 1$ garde les mêmes valeurs.
+- Pour $i \lt k$, les deux couples $(i, k)$ et $(i, k + 1)$ comparent $\pi(i)$ aux deux valeurs $\pi(k)$ et $\pi(k + 1)$, pour $\pi$ comme pour $\pi s_k$, dans un ordre différent : ensemble, ils comptent autant d’inversions.
+- De même, pour $j \gt k + 1$, les deux couples $(k, j)$ et $(k + 1, j)$ comptent autant d’inversions pour $\pi$ et pour $\pi s_k$.
+:::
+
+::: etape Le couple $(k, k + 1)$
+Pour $\pi$, c’est une inversion si et seulement si $\pi(k) \gt \pi(k + 1)$ ; pour $\pi s_k$, si et seulement si $\pi(k + 1) \gt \pi(k)$. Son statut change toujours.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$N(\pi s_k) = N(\pi) + 1$ si $\pi(k) \lt \pi(k + 1)$, et $N(\pi s_k) = N(\pi) - 1$ si $\pi(k) \gt \pi(k + 1)$.
+:::
+
+::: retenir
+Sur le diagramme de croisements, composer à droite par $s_k$ échange les extrémités inférieures de deux segments voisins : cela crée ou supprime **exactement un** croisement.
+:::
+
+## Question 3 : Décomposer en transpositions de voisins
+
+::: methode
+On trie la permutation comme un « tri à bulles » : tant qu’il reste une inversion, il en reste une entre deux places voisines, et l’échange correspondant la supprime.
+:::
+
+::: etape Le cas $m = 0$
+Si $N(\pi) = 0$, alors $\pi(1) \lt \pi(2) \lt \cdots \lt \pi(n)$ ; $n$ valeurs strictement croissantes dans $\{1, \dots, n\}$ sont forcément $1, 2, \dots, n$ : $\pi = \mathrm{id}$, produit de $0$ transposition.
+:::
+
+::: etape Le passage de $m - 1$ à $m$
+Soit $m \ge 1$, et supposons le résultat vrai pour les permutations ayant $m - 1$ inversions. Si $N(\pi) = m$, alors $\pi \ne \mathrm{id}$ ; d’après l’étape précédente, $\pi$ n’est pas croissante : il existe $k$ tel que $\pi(k) \gt \pi(k + 1)$. D’après la question 2, $N(\pi s_k) = m - 1$ ; par hypothèse de récurrence, $\pi s_k = t_1 \cdots t_{m-1}$, où les $t_i$ sont de la forme $s_l$. Comme $s_k^2 = \mathrm{id}$ :
+$$\pi = (\pi s_k)s_k = t_1 \cdots t_{m-1}s_k$$
+:::
+
+::: resultat
+Toute permutation $\pi$ est un produit de $N(\pi)$ transpositions de la forme $s_k$.
+:::
+
+::: remarque
+C’est le principe du tri à bulles : on échange deux voisins rangés dans le mauvais ordre tant qu’il en existe ; chaque échange supprime une inversion, et le nombre d’échanges est exactement $N(\pi)$.
+:::
+
+## Question 4 : $\varepsilon'$ est un morphisme
+
+::: methode
+Une transposition de voisins change $N$ de $\pm 1$, donc change sa parité ; on décompose ensuite $\rho$ en transpositions de voisins grâce à la question 3.
+:::
+
+::: etape Une transposition de voisins
+D’après la question 2, $N(\pi s_k) = N(\pi) \pm 1$, donc $\varepsilon'(\pi s_k) = (-1)^{N(\pi) \pm 1} = -\varepsilon'(\pi)$.
+:::
+
+::: etape Le cas général
+Soit $\rho \in S_n$, et $m = N(\rho)$. D’après la question 3, $\rho = t_1 \cdots t_m$, où chaque $t_i$ est de la forme $s_k$. En appliquant $m$ fois l’étape précédente, chaque facteur change le signe :
+$$
+\begin{aligned}
+\varepsilon'(\pi\rho) &= \varepsilon'(\pi t_1 \cdots t_m) \\
+&= (-1)^m\varepsilon'(\pi)
+\end{aligned}
+$$
+Or $(-1)^m = (-1)^{N(\rho)} = \varepsilon'(\rho)$.
+:::
+
+::: resultat
+Pour tous $\pi$, $\rho \in S_n$ :
+$$\varepsilon'(\pi\rho) = \varepsilon'(\pi)\varepsilon'(\rho)$$
+$\varepsilon'$ est un morphisme de groupes de $S_n$ dans $\{-1, 1\}$.
+:::
+
+## Question 5 : La signature
+
+::: methode
+On vérifie que $\varepsilon'$ possède les deux propriétés qui caractérisent la signature : c’est un morphisme de $S_n$ dans $\{-1, 1\}$, et il vaut $-1$ sur toute transposition.
+:::
+
+::: etape L’existence de la signature
+D’après la question 4, $\varepsilon'$ est un morphisme de $S_n$ dans $\{-1, 1\}$. D’après la question 1, pour toute transposition $(i\ j)$ avec $i \lt j$, $\varepsilon'\big((i\ j)\big) = (-1)^{2(j - i) - 1} = -1$. Il existe donc bien un morphisme qui envoie toute transposition sur $-1$ : c’est l’existence admise dans le cours. Comme un tel morphisme est unique, $\varepsilon' = \varepsilon$.
+:::
+
+::: etape La signature de $\sigma$
+Par les inversions : $\varepsilon(\sigma) = (-1)^{N(\sigma)} = (-1)^8 = 1$. Par les cycles : $1 \to 4 \to 6 \to 3 \to 1$ et $2 \to 5 \to 2$, donc $\sigma = (1\ 4\ 6\ 3)(2\ 5)$ et $\varepsilon(\sigma) = (-1)^3 \times (-1)^1 = 1$.
+:::
+
+::: resultat
+Pour toute permutation $\pi$, $\varepsilon(\pi) = (-1)^{N(\pi)}$ ; pour la permutation $\sigma$ de l’énoncé, $\varepsilon(\sigma) = 1$ par les deux méthodes.
+:::
+
+::: retenir
+La signature est la parité du nombre d’inversions, c’est-à-dire du nombre de croisements du diagramme : une troisième méthode de calcul, utile quand la permutation est donnée par une liste de valeurs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Inversions $(1, 3)$, $(1, 5)$, $(1, 6)$, $(2, 3)$, $(2, 5)$, $(2, 6)$, $(4, 5)$, $(4, 6)$ : $N(\sigma) = 8$ ; $N\big((i\ j)\big) = 2(j - i) - 1$.
+2. Seul le couple $(k, k + 1)$ change de statut : $N(\pi s_k) = N(\pi) \pm 1$.
+3. Tri à bulles : $\pi$ est un produit de $N(\pi)$ transpositions $s_k$.
+4. $\varepsilon'(\pi s_k) = -\varepsilon'(\pi)$, puis $\varepsilon'(\pi\rho) = \varepsilon'(\pi)\varepsilon'(\rho)$.
+5. $\varepsilon' = \varepsilon$, donc $\varepsilon(\pi) = (-1)^{N(\pi)}$ ; $\varepsilon(\sigma) = 1$.
+
+===
+
+=== Approfondissement - Vandermonde au travail : un déterminant lacunaire, des exponentielles et des sommes de puissances
+Id: 5811
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans la question 1, pour $a$, $b$, $c \in \mathbb{C}$, on note
+$$W(a, b, c) = \begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^3 & b^3 & c^3 \end{vmatrix}$$
+C’est un déterminant de Vandermonde « lacunaire » : la ligne des carrés y est remplacée par celle des cubes.
+
+1. On fixe $a \ne b$ et l’on pose $f(x) = W(a, b, x)$ pour $x \in \mathbb{C}$. En développant selon la troisième colonne, montrer que $f$ est une fonction polynomiale de degré $3$, et préciser ses coefficients de $x^3$ et de $x^2$. En déduire que, pour tous $a$, $b$, $c \in \mathbb{C}$ :
+   $$
+   \begin{aligned}
+   W(a, b, c) &= (a + b + c) \\
+   &\quad \times (b - a)(c - a)(c - b)
+   \end{aligned}
+   $$
+2. Soient $\lambda_1, \dots, \lambda_n$ des réels deux à deux distincts. Montrer que les fonctions $f_k : x \mapsto \mathrm{e}^{\lambda_kx}$, pour $1 \le k \le n$, forment une famille libre de l’espace des fonctions de $\mathbb{R}$ dans $\mathbb{R}$. On pourra évaluer une relation de dépendance linéaire en $x = 0, 1, \dots, n - 1$.
+3. Soient $z_1, \dots, z_n \in \mathbb{C}$ tels que $z_1^p + z_2^p + \cdots + z_n^p = 0$ pour tout $p \in \{1, \dots, n\}$. Montrer que $z_1 = z_2 = \cdots = z_n = 0$. On pourra regrouper les $z_k$ égaux.
+4. Montrer, à l’aide de $j = \mathrm{e}^{2\mathrm{i}\pi/3}$, que la conclusion de la question 3 tombe si l’on ne suppose ces égalités que pour $p \in \{1, \dots, n - 1\}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un déterminant de Vandermonde lacunaire
+
+::: methode
+On regarde le déterminant comme un polynôme en sa dernière variable : on connaît son degré et son coefficient dominant par le développement, et deux racines évidentes, car un déterminant à deux colonnes égales est nul. Le coefficient de $x^2$ donne la dernière racine.
+:::
+
+::: etape Le développement selon la troisième colonne
+La troisième colonne est $(1, x, x^3)^\top$, avec les signes $+$, $-$, $+$. Les mineurs correspondants sont
+$$\Delta_{1,3} = \begin{vmatrix} a & b \\ a^3 & b^3 \end{vmatrix} = ab^3 - a^3b$$
+$$\Delta_{2,3} = \begin{vmatrix} 1 & 1 \\ a^3 & b^3 \end{vmatrix} = b^3 - a^3$$
+$$\Delta_{3,3} = \begin{vmatrix} 1 & 1 \\ a & b \end{vmatrix} = b - a$$
+d’où
+$$
+\begin{aligned}
+f(x) &= (b - a)x^3 - (b^3 - a^3)x \\
+&\quad + ab^3 - a^3b
+\end{aligned}
+$$
+Comme $b - a \ne 0$, $f$ est polynomiale de degré $3$ ; son coefficient de $x^2$ est nul.
+:::
+
+::: etape Les racines
+$f(a) = 0$ et $f(b) = 0$, car le déterminant a alors deux colonnes égales. Comme $a \ne b$, le polynôme $f$ est divisible par $(x - a)(x - b)$ ; le quotient est de degré $1$, de coefficient dominant $b - a$ : il existe $r \in \mathbb{C}$ tel que
+$$
+\begin{aligned}
+f(x) &= (b - a)(x - a) \\
+&\quad \times (x - b)(x - r)
+\end{aligned}
+$$
+:::
+
+::: etape Le coefficient de $x^2$
+En développant, le coefficient de $x^2$ vaut $-(b - a)(a + b + r)$. Il est nul et $b - a \ne 0$, donc $r = -(a + b)$, et
+$$
+\begin{aligned}
+f(x) &= (b - a)(x - a) \\
+&\quad \times (x - b)(x + a + b)
+\end{aligned}
+$$
+On prend $x = c$. Enfin, si $a = b$, $W(a, b, c)$ a deux colonnes égales, et la formule donne aussi $0$.
+:::
+
+::: resultat
+$$
+\begin{aligned}
+W(a, b, c) &= (a + b + c) \\
+&\quad \times (b - a)(c - a)(c - b)
+\end{aligned}
+$$
+C’est le déterminant de Vandermonde $V(a, b, c)$ multiplié par $a + b + c$.
+:::
+
+::: attention
+La division par $(x - a)(x - b)$ utilise deux racines **distinctes** : c’est pourquoi on fixe d’abord $a \ne b$, puis on traite le cas $a = b$ à part.
+:::
+
+## Question 2 : Une famille libre d’exponentielles
+
+::: methode
+Une relation linéaire vraie pour tout $x$ l’est en particulier en $n$ points bien choisis : on obtient un système carré dont la matrice est une matrice de Vandermonde, en les nombres $\mathrm{e}^{\lambda_k}$.
+:::
+
+::: etape Le système
+Soient des réels $c_1, \dots, c_n$ tels que $c_1f_1 + \cdots + c_nf_n = 0$. En $x = p$, pour $p \in \{0, \dots, n - 1\}$, et en posant $q_k = \mathrm{e}^{\lambda_k}$ :
+$$c_1q_1^p + c_2q_2^p + \cdots + c_nq_n^p = 0$$
+Ces $n$ égalités disent que la colonne $(c_1, \dots, c_n)^\top$ est dans le noyau de la matrice dont la ligne $p + 1$ est $(q_1^p, \dots, q_n^p)$ : c’est la matrice de Vandermonde de $q_1, \dots, q_n$.
+:::
+
+::: etape Les nombres $q_k$ sont distincts
+La fonction exponentielle est strictement croissante, donc injective : les $q_k = \mathrm{e}^{\lambda_k}$ sont deux à deux distincts. Le déterminant $V(q_1, \dots, q_n)$ est non nul, la matrice est inversible, et son noyau est réduit à $\{0\}$ : $c_1 = \cdots = c_n = 0$.
+:::
+
+::: resultat
+La famille $(x \mapsto \mathrm{e}^{\lambda_1x}, \dots, x \mapsto \mathrm{e}^{\lambda_nx})$ est libre.
+:::
+
+::: remarque
+Le même argument montre que des suites géométriques $(q_1^m)_{m \in \mathbb{N}}, \dots, (q_n^m)_{m \in \mathbb{N}}$ de raisons deux à deux distinctes forment une famille libre.
+:::
+
+## Question 3 : Des sommes de puissances toutes nulles
+
+::: methode
+Les $z_k$ ne sont pas forcément distincts, ce qui empêche d’utiliser directement Vandermonde. On regroupe les valeurs égales : les inconnues deviennent des multiplicités fois des valeurs distinctes, et les équations forment un système de Vandermonde.
+:::
+
+::: etape Le regroupement
+Soient $b_1, \dots, b_r$ les valeurs distinctes prises par $z_1, \dots, z_n$ ($1 \le r \le n$), et $m_i \ge 1$ le nombre d’indices $k$ tels que $z_k = b_i$. L’hypothèse s’écrit, pour $1 \le p \le n$ :
+$$m_1b_1^p + m_2b_2^p + \cdots + m_rb_r^p = 0$$
+:::
+
+::: etape Un système de Vandermonde
+On ne garde que les $r$ équations $p = 1, \dots, r$ (possible car $r \le n$), et l’on écrit $m_ib_i^p = b_i^{p-1}(m_ib_i)$. La colonne $(m_1b_1, \dots, m_rb_r)^\top$ est alors dans le noyau de la matrice dont la ligne $p$ est $(b_1^{p-1}, \dots, b_r^{p-1})$ : c’est la matrice de Vandermonde des nombres distincts $b_1, \dots, b_r$, qui est inversible. Donc $m_ib_i = 0$, puis $b_i = 0$ pour tout $i$, puisque $m_i \ge 1$.
+:::
+
+::: resultat
+Toutes les valeurs prises par les $z_k$ sont nulles : $z_1 = z_2 = \cdots = z_n = 0$.
+:::
+
+## Question 4 : Les $n - 1$ premières équations ne suffisent pas
+
+::: methode
+On cherche un contre-exemple avec $n = 3$ : il suffit de trois nombres non tous nuls dont la somme et la somme des carrés sont nulles.
+:::
+
+::: etape Le contre-exemple
+Prenons $n = 3$ et $(z_1, z_2, z_3) = (1, j, j^2)$. Comme $j^3 = 1$ et $1 + j + j^2 = 0$ :
+- pour $p = 1$ : $1 + j + j^2 = 0$ ;
+- pour $p = 2$ : $1 + j^2 + j^4 = 1 + j^2 + j = 0$ ;
+- en revanche, pour $p = 3$ : $1 + j^3 + j^6 = 3 \ne 0$.
+:::
+
+::: resultat
+Les nombres $1$, $j$, $j^2$, non nuls, vérifient les égalités pour $p \in \{1, 2\}$ : les $n$ égalités de la question 3 sont toutes nécessaires.
+:::
+
+::: retenir
+Un déterminant de Vandermonde de nombres distincts est non nul : évaluer en des points distincts, ou prendre les puissances successives de nombres distincts, ne perd aucune information. C’est l’outil naturel pour montrer qu’une famille d’exponentielles, de puissances ou de suites géométriques est libre.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $f$ est de degré $3$, de coefficient de $x^2$ nul ; $W(a, b, c)$ est le produit de $a + b + c$ par $(b - a)(c - a)(c - b)$.
+2. En $x = 0, \dots, n - 1$, on obtient un système de Vandermonde en les $\mathrm{e}^{\lambda_k}$, distincts : la famille est libre.
+3. En regroupant les valeurs égales, un système de Vandermonde donne $m_ib_i = 0$, d’où $z_k = 0$ pour tout $k$.
+4. $(1, j, j^2)$ convient pour $p = 1$ et $p = 2$, mais pas pour $p = 3$.
+
+===
+
+=== Type concours - Le jeu de taquin : un invariant de parité
+Id: 5812
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Le **taquin** est formé d’un cadre carré de $4 \times 4$ cases qui contient $15$ jetons numérotés de $1$ à $15$ et une case vide. Un **coup** consiste à faire glisser dans la case vide un jeton d’une case voisine (même ligne ou même colonne, côte à côte). Au départ, les jetons sont rangés dans l’ordre, ligne par ligne, et la case vide est en bas à droite. Vers 1880, un défi célèbre proposait d’atteindre la position où seuls les jetons $14$ et $15$ sont échangés, la case vide étant revenue en bas à droite.
+
+[IMAGE_1]
+
+On numérote les cases de $1$ à $16$, ligne par ligne, de haut en bas : la case de la ligne $\ell$ et de la colonne $c$ porte le numéro $4(\ell - 1) + c$. On assimile la case vide à un jeton numéroté $16$. Une position du jeu est alors décrite par la permutation $\pi \in S_{16}$ telle que $\pi(p)$ est le numéro du jeton placé dans la case $p$ ; la position de départ est l’identité. On colorie les cases en damier en attribuant à la case de la ligne $\ell$ et de la colonne $c$ le signe $(-1)^{\ell + c}$, et l’on pose
+$$I(\pi) = \varepsilon(\pi) \times (-1)^{\ell + c}$$
+où $(\ell, c)$ repère la case vide de la position $\pi$.
+
+1. La case vide étant dans la case $p$, on fait glisser le jeton de la case voisine $q$. Montrer que la nouvelle position est $\pi \circ (p\ q)$. Comment évolue $\varepsilon(\pi)$ au cours d’un coup ?
+2. Montrer que $I$ ne change pas au cours d’un coup, et en déduire que toute position atteignable vérifie $I(\pi) = 1$.
+3. Montrer que le défi des jetons $14$ et $15$ est impossible. Même question pour la position où la case vide est en haut à gauche, les jetons $1$ à $15$ occupant, dans l’ordre, les cases $2$ à $16$.
+4. On considère le taquin $2 \times 2$, à trois jetons, dont la case vide est au départ en bas à droite ; on le modélise de la même façon dans $S_4$. Montrer qu’au plus trois positions ayant la case vide en bas à droite sont atteignables. En faisant faire à la case vide un tour complet du carré, montrer qu’elles le sont toutes les trois.
+5. Pour le taquin $3 \times 3$, à huit jetons, modélisé de même dans $S_9$, le programme ci-dessous parcourt toutes les positions atteignables à partir de la position de départ et affiche leur nombre : $181\,440$. Montrer que c’est exactement le nombre de positions $\pi \in S_9$ telles que $I(\pi) = 1$, et conclure.
+
+```python
+from collections import deque
+
+PAS = [(1, 0), (-1, 0),
+       (0, 1), (0, -1)]
+R = range(3)
+
+def voisins(e):
+    k = e.index(9)
+    i, j = divmod(k, 3)
+    for di, dj in PAS:
+        a, b = i + di, j + dj
+        if a in R and b in R:
+            m = 3 * a + b
+            f = list(e)
+            f[k], f[m] = f[m], f[k]
+            yield tuple(f)
+
+depart = tuple(range(1, 10))
+vus = {depart}
+file = deque([depart])
+while file:
+    e = file.popleft()
+    for f in voisins(e):
+        if f not in vus:
+            vus.add(f)
+            file.append(f)
+print(len(vus))
+```
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un coup est une transposition
+
+::: methode
+On compare les contenus des cases avant et après le coup : seules les cases $p$ et $q$ changent, et leurs contenus sont échangés. C’est exactement l’effet de la composition à droite par la transposition $(p\ q)$.
+:::
+
+::: etape Avant et après le coup
+Avant le coup, la case $p$ contient le jeton $16$ (la case vide) et la case $q$ le jeton $\pi(q)$. Après le coup, la case $p$ contient $\pi(q)$, la case $q$ contient $16 = \pi(p)$, et les autres cases n’ont pas changé. La nouvelle position $\pi'$ vérifie donc $\pi'(p) = \pi(q)$, $\pi'(q) = \pi(p)$, et $\pi'(r) = \pi(r)$ pour $r \notin \{p, q\}$.
+:::
+
+::: etape La composition par $(p\ q)$
+$\big(\pi \circ (p\ q)\big)(p) = \pi(q)$, $\big(\pi \circ (p\ q)\big)(q) = \pi(p)$, et $\big(\pi \circ (p\ q)\big)(r) = \pi(r)$ pour les autres cases $r$ : c’est $\pi'$.
+:::
+
+::: resultat
+Un coup remplace $\pi$ par $\pi \circ (p\ q)$, donc $\varepsilon(\pi)$ par $\varepsilon(\pi)\varepsilon\big((p\ q)\big) = -\varepsilon(\pi)$ : la signature change de signe à chaque coup.
+:::
+
+## Question 2 : Un invariant
+
+::: methode
+On cherche une quantité qui ne change pas au cours d’un coup : la signature change de signe, mais la couleur de la case vide aussi. Leur produit est donc conservé.
+:::
+
+::: etape La couleur de la case vide
+Au cours d’un coup, la case vide passe d’une case $(\ell, c)$ à une case voisine, $(\ell \pm 1, c)$ ou $(\ell, c \pm 1)$ : la somme $\ell + c$ change de $\pm 1$, et le signe $(-1)^{\ell + c}$ change.
+:::
+
+::: etape Le produit
+Les deux facteurs de $I(\pi)$ changent de signe au cours d’un coup : leur produit ne change pas. Au départ, $\varepsilon(\mathrm{id}) = 1$ et la case vide est en $(4, 4)$, de signe $(-1)^8 = 1$ : $I(\mathrm{id}) = 1$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$I$ est invariant au cours d’un coup ; une position atteignable s’obtient par une suite de coups à partir de la position de départ, donc elle vérifie $I(\pi) = 1$.
+:::
+
+::: retenir
+Pour démontrer qu’une position est inaccessible, on cherche un **invariant** : une quantité que chaque coup conserve, et qui prend des valeurs différentes en la position de départ et en la position visée.
+:::
+
+## Question 3 : Deux positions inaccessibles
+
+::: methode
+On calcule l’invariant $I$ de chaque position visée : s’il vaut $-1$, la position est inaccessible.
+:::
+
+::: etape Le défi des jetons 14 et 15
+Les cases $14$ et $15$ contiennent les jetons $15$ et $14$, les autres cases leur propre jeton : $\pi = (14\ 15)$, de signature $-1$. La case vide est en $(4, 4)$, de signe $1$. Donc $I(\pi) = -1$.
+:::
+
+::: etape La position décalée
+La case $1$ contient la case vide, $\pi(1) = 16$, et la case $p \ge 2$ contient le jeton $p - 1$. En suivant les images : $1 \to 16 \to 15 \to 14 \to \cdots \to 2 \to 1$. C’est un cycle de longueur $16$, de signature $(-1)^{15} = -1$. La case vide est en $(1, 1)$, de signe $(-1)^2 = 1$. Donc $I(\pi) = -1$.
+:::
+
+::: resultat
+Dans les deux cas $I(\pi) = -1 \ne 1$ : d’après la question 2, aucune de ces deux positions n’est atteignable.
+:::
+
+## Question 4 : Le taquin $2 \times 2$
+
+::: methode
+L’invariant donne une majoration : seules les positions paires sont possibles. Pour l’égalité, on exhibe une suite de coups qui réalise un cycle de longueur $3$ des jetons.
+:::
+
+::: etape Au plus trois positions
+Les questions 1 et 2 s’appliquent mot pour mot : les cases sont numérotées $1$, $2$ (en haut), $3$, $4$ (en bas), et la case vide est le jeton $4$. Si la case vide est en bas à droite, en $(2, 2)$, de signe $1$, une position atteignable vérifie $\varepsilon(\pi) = I(\pi) = 1$. Or $\pi$ fixe $4$ et permute $\{1, 2, 3\}$ : il y a $3! = 6$ telles positions, dont $3$ paires (l’identité et les deux cycles de longueur $3$).
+:::
+
+::: etape Un tour du carré
+La case vide part de la case $4$ et va successivement en $2$, $1$, $3$, puis $4$. D’après la question 1, chaque coup compose la position à droite par une transposition ; en partant de l’identité, la position obtenue est
+$$\pi = (4\ 2)(2\ 1)(1\ 3)(3\ 4)$$
+On suit chaque case de droite à gauche : $1 \mapsto 3$, $2 \mapsto 1$, $3 \mapsto 2$ et $4 \mapsto 4$. Donc $\pi = (1\ 3\ 2)$ : la case $1$ contient le jeton $3$, la case $2$ le jeton $1$ et la case $3$ le jeton $2$.
+:::
+
+[IMAGE_3]
+
+::: etape Les trois positions
+En faisant deux tours, on obtient $\pi^2 = (1\ 2\ 3)$, et en trois tours l’identité.
+:::
+
+::: resultat
+Pour le taquin $2 \times 2$, les positions atteignables ayant la case vide en bas à droite sont exactement les trois positions paires : $\mathrm{id}$, $(1\ 3\ 2)$ et $(1\ 2\ 3)$. Les trois positions impaires, comme l’échange de deux jetons, sont inaccessibles.
+:::
+
+## Question 5 : Le taquin $3 \times 3$
+
+::: methode
+On compte les positions de $S_9$ qui vérifient $I(\pi) = 1$, case vide par case vide. Comme les positions atteignables sont parmi elles et qu’elles sont aussi nombreuses, les deux ensembles sont égaux.
+:::
+
+::: etape Le programme
+La fonction `voisins` renvoie les positions obtenues en un coup : elle repère la case vide (le jeton $9$, à l’indice `k`), et l’échange avec chaque case voisine qui reste dans la grille. La boucle principale est un parcours en largeur : l’ensemble `vus` contient les positions déjà atteintes, et la file `file` celles dont les voisines restent à explorer. À la fin, `vus` contient toutes les positions atteignables, et le programme affiche :
+
+```console
+181440
+```
+:::
+
+::: etape Les positions telles que $I(\pi) = 1$
+Fixons la case $v$ où se trouve la case vide : il y a $8!$ positions $\pi$ telles que $\pi(v) = 9$. Choisissons deux autres cases $a$ et $b$ ; l’application $\pi \mapsto \pi \circ (a\ b)$ échange deux jetons sans bouger la case vide et change la signature : c’est une bijection (elle est sa propre réciproque) entre les positions paires et les impaires de case vide $v$. Il y en a donc $\dfrac{8!}{2}$ de chaque sorte. Comme la couleur de $v$ est fixée, exactement $\dfrac{8!}{2}$ de ces positions vérifient $I(\pi) = 1$. Pour les $9$ cases possibles :
+$$9 \times \frac{8!}{2} = \frac{9!}{2} = 181\,440$$
+:::
+
+::: etape La conclusion
+Les questions 1 et 2 s’appliquent au taquin $3 \times 3$ : toute position atteignable vérifie $I(\pi) = 1$. L’ensemble des positions atteignables est donc contenu dans celui des positions telles que $I(\pi) = 1$, et ces deux ensembles finis ont le même cardinal, $181\,440$ : ils sont égaux.
+:::
+
+::: resultat
+Une position du taquin $3 \times 3$ est atteignable si et seulement si $I(\pi) = 1$ : exactement la moitié des $9! = 362\,880$ positions le sont.
+:::
+
+::: remarque
+Le même résultat vaut pour le taquin $4 \times 4$ : une position est atteignable si et seulement si $I(\pi) = 1$. La condition nécessaire a été démontrée ici ; la réciproque, admise, se démontre en combinant des tours de carrés comme celui de la question 4.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. La nouvelle position est $\pi \circ (p\ q)$ : $\varepsilon(\pi)$ change de signe à chaque coup.
+2. La couleur de la case vide change aussi : $I$ est invariant, et $I(\mathrm{id}) = 1$.
+3. $I = -1$ pour les deux positions : elles sont inaccessibles.
+4. Au plus les $3$ positions paires ; un tour du carré réalise $(1\ 3\ 2)$, deux tours $(1\ 2\ 3)$.
+5. $9 \times \dfrac{8!}{2} = 181\,440$ positions vérifient $I = 1$ : ce sont exactement les positions atteignables.
+
+===
+
+=== Type concours - La comatrice : rang, déterminant et matrices inversibles à coefficients entiers
+Id: 5813
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Soit $n \ge 2$. On rappelle que, pour toute matrice $A \in \mathcal{M}_n(\mathbb{K})$, $A\operatorname{Com}(A)^\top = \operatorname{Com}(A)^\top A = \det(A)\,I_n$, et que le rang d’une matrice est la plus grande taille d’une matrice carrée inversible extraite de cette matrice (chapitre « Matrices »).
+
+1. On suppose $A$ inversible. Montrer que $\operatorname{Com}(A)$ est inversible et que $\det \operatorname{Com}(A) = (\det A)^{n-1}$, puis exprimer $\operatorname{Com}(A)$ à l’aide de $A^{-1}$.
+2. On suppose $\operatorname{rg} A = n - 1$. Montrer que $\operatorname{Com}(A) \ne 0$, puis que les colonnes de $\operatorname{Com}(A)^\top$ appartiennent à $\operatorname{Ker} A$. En déduire que $\operatorname{rg} \operatorname{Com}(A) = 1$.
+3. On suppose $\operatorname{rg} A \le n - 2$. Montrer que $\operatorname{Com}(A) = 0$. En déduire que $\det \operatorname{Com}(A) = (\det A)^{n-1}$ pour toute matrice $A \in \mathcal{M}_n(\mathbb{K})$.
+4. On considère
+   $$A = \begin{pmatrix} 1 & 2 & 1 \\ 0 & 1 & 1 \\ 1 & 3 & 2 \end{pmatrix}$$
+   Déterminer le rang de $A$ et calculer $\operatorname{Com}(A)$. Trouver une colonne $X$ qui engendre $\operatorname{Ker} A$ et une colonne $Y$ qui engendre $\operatorname{Ker}(A^\top)$ telles que $\operatorname{Com}(A) = YX^\top$.
+5. Soit $A \in \mathcal{M}_n(\mathbb{Z})$ une matrice à coefficients entiers. Montrer que $A$ est inversible et que $A^{-1}$ est à coefficients entiers si et seulement si $\det A \in \{-1, 1\}$. Application : inverser
+   $$B = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 1 & 0 \\ 1 & 1 & 1 \end{pmatrix}$$
+   puis donner une matrice à coefficients entiers, inversible, dont l’inverse n’est pas à coefficients entiers.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le cas inversible
+
+::: methode
+On prend le déterminant des deux membres de l’égalité $A\operatorname{Com}(A)^\top = \det(A)\,I_n$, en n’oubliant pas que $\det(\lambda I_n) = \lambda^n$.
+:::
+
+::: etape Le déterminant de la comatrice
+$$
+\begin{aligned}
+&\det A \times \det\big(\operatorname{Com}(A)^\top\big) \\
+&= \det\big(\det(A)\,I_n\big) \\
+&= (\det A)^n
+\end{aligned}
+$$
+Comme $\det A \ne 0$, on divise par $\det A$ : $\det\big(\operatorname{Com}(A)^\top\big) = (\det A)^{n-1}$. Une matrice et sa transposée ont le même déterminant, d’où $\det \operatorname{Com}(A) = (\det A)^{n-1} \ne 0$ : $\operatorname{Com}(A)$ est inversible.
+:::
+
+::: etape L’expression à l’aide de $A^{-1}$
+D’après le cours, $\operatorname{Com}(A)^\top = \det(A)\,A^{-1}$ ; on transpose.
+:::
+
+::: resultat
+$\det \operatorname{Com}(A) = (\det A)^{n-1}$, et
+$$\operatorname{Com}(A) = \det(A)\,(A^{-1})^\top$$
+:::
+
+::: attention
+$\det\big(\det(A)\,I_n\big)$ vaut $(\det A)^n$, et non $\det A$ : la matrice $\det(A)\,I_n$ a $n$ coefficients diagonaux égaux à $\det A$.
+:::
+
+## Question 2 : Le cas $\operatorname{rg} A = n - 1$
+
+::: methode
+La caractérisation du rang par les matrices extraites fournit un mineur non nul. Ensuite, l’égalité $A\operatorname{Com}(A)^\top = 0$ enferme les colonnes de $\operatorname{Com}(A)^\top$ dans le noyau de $A$, qui est une droite.
+:::
+
+::: etape La comatrice n’est pas nulle
+Comme $\operatorname{rg} A = n - 1$, il existe une matrice carrée inversible d’ordre $n - 1$ extraite de $A$. Elle s’obtient en supprimant une ligne $i$ et une colonne $j$ de $A$ : $\Delta_{i,j} \ne 0$, donc le cofacteur d’indice $(i, j)$ est non nul, et $\operatorname{Com}(A) \ne 0$.
+:::
+
+::: etape Les colonnes de $\operatorname{Com}(A)^\top$
+$A$ n’est pas inversible, donc $\det A = 0$ et $A\operatorname{Com}(A)^\top = 0$ : chaque colonne de $\operatorname{Com}(A)^\top$ appartient à $\operatorname{Ker} A$. D’après le théorème du rang, $\dim \operatorname{Ker} A = n - (n - 1) = 1$.
+:::
+
+::: etape Le rang
+Les colonnes de $\operatorname{Com}(A)^\top$ sont dans une droite : $\operatorname{rg} \operatorname{Com}(A)^\top \le 1$. Cette matrice n’est pas nulle, donc son rang vaut $1$ ; et une matrice a le même rang que sa transposée.
+:::
+
+::: resultat
+Si $\operatorname{rg} A = n - 1$, alors $\operatorname{Com}(A) \ne 0$ et $\operatorname{rg} \operatorname{Com}(A) = 1$.
+:::
+
+## Question 3 : Le cas $\operatorname{rg} A \le n - 2$, et le déterminant
+
+::: methode
+Une matrice extraite a un rang au plus égal à celui de la matrice : si $\operatorname{rg} A \le n - 2$, aucune matrice extraite d’ordre $n - 1$ n’est inversible, et tous les mineurs sont nuls.
+:::
+
+::: etape La comatrice est nulle
+Chaque mineur $\Delta_{i,j}$ est le déterminant d’une matrice d’ordre $n - 1$ extraite de $A$, de rang au plus $\operatorname{rg} A \le n - 2$ : cette matrice n’est pas inversible, et $\Delta_{i,j} = 0$. Donc $\operatorname{Com}(A) = 0$.
+:::
+
+::: etape La formule du déterminant dans tous les cas
+- Si $A$ est inversible, c’est la question 1.
+- Si $\operatorname{rg} A = n - 1$, $\operatorname{Com}(A)$ est de rang $1 \lt n$ : elle n’est pas inversible, et $\det \operatorname{Com}(A) = 0 = (\det A)^{n-1}$, puisque $\det A = 0$ et $n - 1 \ge 1$.
+- Si $\operatorname{rg} A \le n - 2$, $\operatorname{Com}(A) = 0$, de déterminant nul : même conclusion.
+:::
+
+::: resultat
+| $\operatorname{rg} A$ | $\operatorname{rg} \operatorname{Com}(A)$ |
+|---|---|
+| $n$ | $n$ |
+| $n - 1$ | $1$ |
+| $\le n - 2$ | $0$ |
+
+et, pour toute matrice $A \in \mathcal{M}_n(\mathbb{K})$, $\det \operatorname{Com}(A) = (\det A)^{n-1}$.
+:::
+
+::: retenir
+Le rang de la comatrice ne prend que trois valeurs : $n$, $1$ ou $0$. On le lit sur deux informations : l’inversibilité de $A$, et l’existence d’un mineur d’ordre $n - 1$ non nul.
+:::
+
+## Question 4 : Un exemple de rang 2
+
+::: methode
+On repère une relation entre les lignes pour obtenir le rang, puis on calcule les neuf cofacteurs, en appliquant le damier des signes aux mineurs d’ordre $2$.
+:::
+
+::: etape Le rang
+$L_3 = L_1 + L_2$, et $L_1$, $L_2$ ne sont pas colinéaires : $\operatorname{rg} A = 2 = n - 1$.
+:::
+
+::: etape Les cofacteurs
+- Ligne $1$ : $\Delta_{1,1} = 1 \times 2 - 1 \times 3 = -1$, $\Delta_{1,2} = 0 \times 2 - 1 \times 1 = -1$, $\Delta_{1,3} = 0 \times 3 - 1 \times 1 = -1$ ; cofacteurs $-1$, $1$, $-1$.
+- Ligne $2$ : $\Delta_{2,1} = 2 \times 2 - 1 \times 3 = 1$, $\Delta_{2,2} = 1 \times 2 - 1 \times 1 = 1$, $\Delta_{2,3} = 1 \times 3 - 2 \times 1 = 1$ ; cofacteurs $-1$, $1$, $-1$.
+- Ligne $3$ : $\Delta_{3,1} = 2 \times 1 - 1 \times 1 = 1$, $\Delta_{3,2} = 1 \times 1 - 1 \times 0 = 1$, $\Delta_{3,3} = 1 \times 1 - 2 \times 0 = 1$ ; cofacteurs $1$, $-1$, $1$.
+:::
+
+::: etape Les noyaux
+$X = (1, -1, 1)^\top$ vérifie $AX = 0$ (les trois lignes donnent $1 - 2 + 1$, $0 - 1 + 1$ et $1 - 3 + 2$), et $\operatorname{Ker} A$ est une droite : $X$ l’engendre. La relation $L_1 + L_2 - L_3 = 0$ s’écrit $(1, 1, -1)A = 0$ : la colonne $(1, 1, -1)^\top$, ou son opposée $Y = (-1, -1, 1)^\top$, engendre $\operatorname{Ker}(A^\top)$.
+:::
+
+::: resultat
+$$\operatorname{Com}(A) = \begin{pmatrix} -1 & 1 & -1 \\ -1 & 1 & -1 \\ 1 & -1 & 1 \end{pmatrix}$$
+Elle est de rang $1$, et $\operatorname{Com}(A) = YX^\top$ avec $X = (1, -1, 1)^\top$ et $Y = (-1, -1, 1)^\top$.
+:::
+
+::: remarque
+C’est un fait général : si $\operatorname{rg} A = n - 1$, les colonnes de $\operatorname{Com}(A)^\top$ sont dans $\operatorname{Ker} A$ (question 2), et, de $\operatorname{Com}(A)^\top A = 0$, on tire $A^\top\operatorname{Com}(A) = 0$ : les colonnes de $\operatorname{Com}(A)$ sont dans $\operatorname{Ker}(A^\top)$.
+:::
+
+## Question 5 : Les matrices inversibles à coefficients entiers
+
+::: methode
+Le déterminant d’une matrice à coefficients entiers est un entier, car la formule du déterminant n’utilise que des sommes et des produits de coefficients ; il en va de même des mineurs. La formule de la comatrice donne alors un inverse entier dès que $\det A = \pm 1$.
+:::
+
+::: etape Le sens direct
+Si $A^{-1}$ existe et est à coefficients entiers, alors $\det A \times \det(A^{-1}) = \det(I_n) = 1$ : c’est un produit de deux entiers égal à $1$, donc $\det A \in \{-1, 1\}$.
+:::
+
+::: etape La réciproque
+Si $\det A = \pm 1$, alors $A$ est inversible, et
+$$
+\begin{aligned}
+A^{-1} &= \frac{1}{\det A}\operatorname{Com}(A)^\top \\
+&= \pm\operatorname{Com}(A)^\top
+\end{aligned}
+$$
+Les coefficients de $\operatorname{Com}(A)$ sont, au signe près, des mineurs de $A$ : ce sont des entiers.
+:::
+
+::: etape L’application
+Par la règle de Sarrus, $\det B = 2 + 0 + 1 - 1 - 1 - 0 = 1$. Les cofacteurs, ligne par ligne, valent $1$, $-1$, $0$, puis $0$, $1$, $-1$, puis $-1$, $1$, $1$. On transpose :
+$$
+\begin{aligned}
+B^{-1} &= \operatorname{Com}(B)^\top \\
+&= \begin{pmatrix} 1 & 0 & -1 \\ -1 & 1 & 1 \\ 0 & -1 & 1 \end{pmatrix}
+\end{aligned}
+$$
+Contrôle : la première ligne de $B$ fois les trois colonnes de $B^{-1}$ donne $2 - 1 + 0 = 1$, $0 + 1 - 1 = 0$ et $-2 + 1 + 1 = 0$.
+:::
+
+::: etape Un contre-exemple
+La matrice $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, à coefficients entiers, a pour déterminant $3$ : elle est inversible, mais son inverse, $\dfrac{1}{3}\begin{pmatrix} 2 & -1 \\ -1 & 2 \end{pmatrix}$, n’est pas à coefficients entiers.
+:::
+
+::: resultat
+Une matrice $A \in \mathcal{M}_n(\mathbb{Z})$ a un inverse à coefficients entiers si et seulement si $\det A = \pm 1$. Ici, $\det B = 1$ et $B^{-1}$ est la matrice entière ci-dessus.
+:::
+
+::: retenir
+Les matrices à coefficients entiers dont l’inverse est à coefficients entiers forment un groupe pour le produit, et le déterminant y est un morphisme à valeurs dans $\{-1, 1\}$. En taille $1$, on retrouve que les seuls entiers inversibles dans $\mathbb{Z}$ sont $1$ et $-1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\det \operatorname{Com}(A) = (\det A)^{n-1}$ ; $\operatorname{Com}(A) = \det(A)\,(A^{-1})^\top$.
+2. Un mineur d’ordre $n - 1$ est non nul ; les colonnes de $\operatorname{Com}(A)^\top$ sont dans la droite $\operatorname{Ker} A$ : $\operatorname{rg} \operatorname{Com}(A) = 1$.
+3. Tous les mineurs sont nuls : $\operatorname{Com}(A) = 0$ ; $\det \operatorname{Com}(A) = (\det A)^{n-1}$ dans tous les cas.
+4. $\operatorname{rg} A = 2$ ; $\operatorname{Com}(A) = YX^\top$ avec $X = (1, -1, 1)^\top$ et $Y = (-1, -1, 1)^\top$.
+5. Inverse entier si et seulement si $\det A = \pm 1$ ; $B^{-1} = \operatorname{Com}(B)^\top$ ; contre-exemple : $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.

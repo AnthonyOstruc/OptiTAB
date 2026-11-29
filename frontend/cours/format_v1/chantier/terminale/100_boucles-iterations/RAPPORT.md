@@ -96,3 +96,13 @@ Les boucles et les conditions ne sont plus que des outils, avec un rappel bref. 
   - une formule en ligne trop large (chaîne de ⟺) est coupée sur téléphone sans alerte ;
   - un tableau dont les cellules contiennent du code non sécable (`white-space: nowrap`) est tronqué sans alerte dans le cours.
 - Fichiers ajoutés dans le dossier : `moteur_verif.py`, partagé par copie avec la notion 99, et `verif_algorithmes.py`, qui remplace `verif_boucles.py`, obsolète et supprimé.
+
+## Reprise des schémas — 17/11 17 h 53
+1 schéma au cours (partie V) : capital 1 000 × 1,03^n, seuil 2 000 franchi en n = 24, calcul n ≈ 23,45
+
+## Audit des types du bac — 26/11
+
+- 5546 « Type examen » → **« Type bac »** (intertitres « Partie » des étapes mis en gras). Ordre : 2 Découverte, 7 Entraînement, 2 Problème, 1 Type bac.
+- 45 erreurs fréquentes ajoutées (une par question), attentions renommées, 12 « À retenir » ajoutés (il n’y en avait aucun).
+- Cours déjà complet (18 000 caractères) ; tableaux de dichotomie ramenés à 3 colonnes (cours et 833), renvoi à la fiche corrigé.
+- verif_algorithmes.py : 46 programmes exécutés, tout vérifié ; verif_100.py : 2 017 contrôles.

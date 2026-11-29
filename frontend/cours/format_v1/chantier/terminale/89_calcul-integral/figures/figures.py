@@ -238,7 +238,7 @@ FIGURES = {
     + etiq(6.2832, 1.09, r"$y=\cos x$", "south", "otGreenDark"), trig=True),
 
 "e1239_q4": fig(
-    r"width=5.6cm, height=4.4cm, xmin=-1.2, xmax=1.6, ymin=-0.3, ymax=3.4, xtick={-1,1}, ytick={1,2.7183}, yticklabels={$1$,$e$}",
+    r"width=5.6cm, height=4.4cm, xmin=-1.2, xmax=1.6, ymin=-0.3, ymax=3.4, xtick={-1,1}, ytick={2.7183}, yticklabels={$e$}",
     entre("exp(x)", "exp(-x)", 0, 1)
     + courbe("exp(-x)", -1.2, 1.5, "courbe2") + courbe("exp(x)", -1.2, 1.2)
     + r"  \draw[guide] (axis cs:0,2.7183) -- (axis cs:1,2.7183); \guidev{1}{0.3679} \pnt{0}{1}" + "\n"
@@ -394,7 +394,7 @@ FIGURES = {
     sous(X2, 0, 1) + sous(X2, 1, 2, B)
     + borne(1, 1) + borne(2, 4, couleur="otNavy!60")
     + courbe(X2, -0.3, 2.18)
-    + region(0.84, 0.3, r"$\frac{1}{3}$")
+    + region(0.89, 0.27, r"$\frac{1}{3}$")
     + region(1.62, 1.1, r"$\dfrac{7}{3}$", "otNavy")
     + etiq(1.75, 3.35, r"$y=x^2$", "east")),
 
@@ -449,7 +449,7 @@ XLAB = {
     "cours_sin_signe": [(3.1416, "g", PI), (6.2832, "d", r"2\pi")],
     "e1234_q2": [(-1, "g", "-1"), (-0.5, "d", "-0{,}5"), (1, "c", "1"), (2, "c", "2")],
     "e1234_q4": [(1.5708, "c", P2), (3.1416, "g", PI)],
-    "e1235_q3": [(0.7854, "c", P4), (1.5708, "c", P2)],
+    "e1235_q3": [(0.7854, "c", P4), (1.5708, "g", P2)],
     "e1239_q1": [(-1, "g", "-1"), (1, "c", "1"), (2, "c", "2")],
     "e1239_q3": [(0.7854, "c", P4), (3.927, "h", r"\frac{5\pi}{4}"), (6.2832, "d", r"2\pi")],
     "e1236_q2": [(1.5708, "c", P2), (3.1416, "g", PI)],
@@ -464,3 +464,47 @@ XLAB = {
     "en2_rect": [(0.25, "c", r"\frac{1}{4}"), (0.5, "c", r"\frac{1}{2}"), (0.75, "c", r"\frac{3}{4}"), (1, "c", "1")],
     "e1240_q2": [(0.4226, "g", "t_1"), (1.5774, "d", "t_2"), (3, "c", "3")],
 }
+
+
+# ------------------------------------------------------------------ audit des types du bac (25/11)
+# 1233 réécrit : F(x) = intégrale de 0 à x de e^(-t²) dt
+FIGURES["ex1233_aire_F"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=7.2cm, height=4.2cm, xmin=-2.7, xmax=2.9, ymin=-0.15, ymax=1.35,
+  xtick={-2,-1,1,2}, ytick={0.5,1}, yticklabels={$0{,}5$,$1$}, xlabel={$t$}, ylabel={}]
+  \addplot[fill=otGreen!25, draw=none, domain=0:1.5, samples=100] {exp(-x^2)} \closedcycle;
+  \addplot[courbe, domain=-2.6:2.6, samples=200] {exp(-x^2)};
+  \draw[otGreenDark,line width=0.8pt] (axis cs:1.5,0) -- (axis cs:1.5,0.1054);
+  \node[text=otGreenDark,inner sep=1pt] at (axis cs:0.5,0.35) {$F(x)$};
+  \node[anchor=north,text=otGreenDark,inner sep=1.5pt] at (axis cs:1.5,-0.02) {$x$};
+  \node[anchor=south west,text=otNavy,inner sep=1.5pt] at (axis cs:1.0,0.62) {$y=e^{-t^2}$};
+\end{axis}
+\end{tikzpicture}"""
+
+FIGURES["ex1233_encadrement"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.4cm, xmin=-0.1, xmax=1.45, ymin=-0.08, ymax=1.3,
+  xtick={0.5,1}, xticklabels={$0{,}5$,$1$}, ytick={0.5,1}, yticklabels={$0{,}5$,$1$}, xlabel={$t$}, ylabel={}]
+  \addplot[otGreen, line width=1.1pt, domain=0:1] {1};
+  \addplot[courbe, domain=0:1, samples=100] {exp(-x^2)};
+  \addplot[otOrange, line width=1.2pt, domain=0:1, samples=100] {exp(-x)};
+  \draw[guide] (axis cs:1,0) -- (axis cs:1,1);
+  \node[anchor=west,text=otGreenDark,inner sep=1.5pt] at (axis cs:1.02,1) {$y=1$};
+  \node[anchor=west,text=otNavy,inner sep=1.5pt] at (axis cs:1.02,0.42) {$e^{-t^2}$};
+  \node[anchor=west,text=otOrange!85!black,inner sep=1.5pt] at (axis cs:1.02,0.24) {$e^{-t}$};
+\end{axis}
+\end{tikzpicture}"""
+
+# cours IX : encadrement de l'intégrale de ln sur [1 ; 2] par deux constantes
+FIGURES["cours_encadre_constantes"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.8cm, height=4.4cm, xmin=-0.1, xmax=2.75, ymin=-0.3, ymax=1.1,
+  xtick={1,2}, ytick={0.6931}, yticklabels={$\ln 2$}, xlabel={$x$}, ylabel={}]
+  \addplot[fill=otOrange!14, draw=otOrange, dashed, line width=0.9pt] coordinates {(1,0) (1,0.6931) (2,0.6931) (2,0) (1,0)};
+  \addplot[fill=otGreen!30, draw=none, domain=1:2, samples=80] {ln(x)} \closedcycle;
+  \addplot[courbe, domain=0.76:2.6, samples=150] {ln(x)};
+  \draw[guide] (axis cs:0,0.6931) -- (axis cs:1,0.6931);
+  \node[text=otGreenDark,inner sep=1pt] at (axis cs:1.68,0.2) {$I$};
+  \node[anchor=north east,text=otNavy,inner sep=1.5pt] at (axis cs:2.7,0.7) {$y=\ln x$};
+\end{axis}
+\end{tikzpicture}"""

@@ -671,18 +671,20 @@ def ex3680(corrige):
         arc_autour(F, E2, 4, 0, 11)
         arc_autour(F, G, rEE, math.degrees(math.atan2(V80[1], V80[0])), 7)
         arc_autour(F, E2, 3, 90, 13)
+        triangle(F, [E2, F2, G2], ["E'", "F'", "G'"], "image", V, angs=[270, 0, 45])
+        # tracés de construction après le triangle image, pour ne pas être masqués par son remplissage
         F.seg(Fp, F2, "constr")
         F.seg(G, G2, "constr")
-        triangle(F, [E2, F2, G2], ["E'", "F'", "G'"], "image", V, angs=[270, 0, 45])
         angle_droit(F, E2, F2, G2, .32, V)
     else:
         F.point(E2, "E'", ang=270)
     F.fleche(E, E2, "vect")
     triangle(F, [E, Fp, G], "EFG", angs=[200, 300, 135])
     angle_droit(F, E, Fp, G, .32, N)
-    etiq_cote(F, E, Fp, "4 cm", .35, "otInk", True, .6)
+    # « 4 cm » collé à [EF] ; « 5 cm » à l'extérieur de [FG] (avant, les deux étaient dans le triangle, ambigus)
+    etiq_cote(F, E, Fp, "4 cm", .2, "otInk", True, .45)
     etiq_cote(F, G, E, "3 cm", .4, "otInk", False)
-    etiq_cote(F, Fp, G, "5 cm", .3, "otInk", True, .55)
+    etiq_cote(F, Fp, G, "5 cm", .45, "otInk", False, .3)
     return F.code()
 
 
@@ -997,3 +999,45 @@ def ex3691(corrige):
 
 FIGURES["ex3691_enonce"] = ex3691(False)
 FIGURES["ex3691_corrige"] = ex3691(True)
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def _h(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def cours_echelle_plan():
+    """8 cm sur le plan (1/50) ↔ 8 × 50 cm = 4 m en réalité ; dessin non à l'échelle, chaque case se correspond."""
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    up, ur = .32, .95
+    for i in range(8):
+        s.append(r"\draw[otNavy,line width=.7pt,fill=otSky] (%s,1.6) rectangle (%s,1.95);" % (_h(i * up), _h((i + 1) * up)))
+        s.append(r"\draw[otGreenDark,line width=.7pt,fill=otGreen!18] (%s,0) rectangle (%s,.35);" % (_h(i * ur), _h((i + 1) * ur)))
+        s.append(r"\draw[otMuted!70,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (%s,1.58) -- (%s,.37);" % (_h(i * up), _h(i * ur)))
+        s.append(r"\node[text=otGreenDark,font=\scriptsize] at (%s,.175) {$50$ cm};" % _h((i + .5) * ur))
+    s.append(r"\draw[otMuted!70,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (%s,1.58) -- (%s,.37);" % (_h(8 * up), _h(8 * ur)))
+    s.append(r"\node[anchor=west,text=otNavy] at (%s,1.775) {sur le plan : $8$ cm (chaque case : $1$ cm)};" % _h(8 * up + .25))
+    s.append(r"\node[anchor=north,text=otGreenDark] at (%s,-.1) {en réalité : $8 \times 50 = 400$ cm $= 4$ m};" % _h(4 * ur))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def ex3677_q6():
+    u = .3
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (0,0) rectangle (%s,%s);" % (_h(3 * u), _h(3 * u)))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.1) {côté $3$ cm\\aire $9$ cm²};" % _h(1.5 * u))
+    x0 = 3 * u + 1.2
+    for i in range(2):
+        for j in range(2):
+            fond = "otSky" if (i, j) == (0, 0) else "otGreen!25"
+            s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,%s) rectangle (%s,%s);" % (fond, _h(x0 + i * 3 * u), _h(j * 3 * u), _h(x0 + (i + 1) * 3 * u), _h((j + 1) * 3 * u)))
+    s.append(r"\draw[otNavy,line width=1pt] (%s,0) rectangle (%s,%s);" % (_h(x0), _h(x0 + 6 * u), _h(6 * u)))
+    s.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.1) {côté $6$ cm\\aire $36$ cm²};" % _h(x0 + 3 * u))
+    s.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {on range $2 \times 2 = 4$\\carrés de départ :\\$36 = 4 \times 9$, pas $2 \times 9$};" % (_h(x0 + 6 * u + .35), _h(3 * u)))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["cours_echelle_plan"] = cours_echelle_plan()
+FIGURES["ex3677_q6_corrige"] = ex3677_q6()

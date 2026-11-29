@@ -7,19 +7,20 @@
   "description": "Épreuve anticipée de maths en Première : qui la passe, comment elle se déroule, les automatismes à maîtriser sans calculatrice et un plan de révision.",
   "rubrique": "Bac",
   "publie": "2026-11-03",
+  "modifie": "2026-11-29",
   "ordre": 4,
   "image": "/blog/images/epreuve-anticipee-de-maths-premiere.png",
   "imageAlt": "Épreuve anticipée de maths en Première : format et méthode de révision",
   "motsCles": ["épreuve anticipée maths", "bac de maths première", "automatismes maths première", "épreuve anticipée mathématiques 1re", "réviser maths première"],
   "enBref": [
     "Depuis juin 2026, tous les élèves de Première passent une épreuve anticipée de mathématiques, qui compte pour le bac.",
-    "Elle dure 2 heures, sans calculatrice, et est notée sur 20 : une partie d’automatismes en QCM, puis des exercices.",
+    "Elle dure 2 heures, sans calculatrice : une partie d’automatismes à réponses courtes, puis des exercices.",
     "Les sujets sont adaptés au parcours de l’élève : spécialité maths, autres élèves de la voie générale, voie technologique.",
     "Les automatismes se préparent toute l’année, par petites séries d’exercices courts, sans calculatrice."
   ],
   "faq": [
     ["Qui passe l’épreuve anticipée de maths ?", "Tous les élèves de Première, en voie générale comme en voie technologique. Les sujets sont différents selon le parcours : un sujet pour les élèves de spécialité mathématiques, un pour les autres élèves de la voie générale et un pour la voie technologique."],
-    ["Comment se déroule l’épreuve anticipée de maths ?", "L’épreuve dure 2 heures, sans calculatrice, et est notée sur 20. Une première partie d’automatismes, sous forme de QCM sans justification, vaut 6 points. Une seconde partie de deux ou trois exercices indépendants vaut 14 points."],
+    ["Comment se déroule l’épreuve anticipée de maths ?", "Pour l’épreuve passée en Première à partir de l’année scolaire 2026-2027, l’écrit dure 2 heures sans calculatrice. La première partie, composée de questions à réponses courtes, vaut 6 points ; la seconde, de deux ou trois exercices, vaut 14 points."],
     ["Quel est le coefficient de l’épreuve anticipée de maths ?", "L’épreuve a un coefficient 2 dans le calcul de la note du baccalauréat."],
     ["La calculatrice est-elle autorisée ?", "Non. Toute l’épreuve se fait sans calculatrice : c’est pourquoi le calcul mental et le calcul à la main doivent être travaillés régulièrement."],
     ["Comment réviser les automatismes de Première ?", "Par petites séries de 10 à 15 minutes, plusieurs fois par semaine, sans calculatrice : calcul de fractions et de pourcentages, puissances, équations, lecture graphique, probabilités simples. En notant les erreurs pour les refaire quelques jours plus tard."]
@@ -49,7 +50,7 @@ Le format et la durée restent les mêmes pour tous.
 
 ## Comment se déroule l’épreuve ?
 
-L’épreuve dure **2 heures**, se fait **sans calculatrice** et est notée **sur 20**, avec un **coefficient 2** pour le bac.
+Pour l’épreuve passée en Première à partir de l’année scolaire 2026-2027, au titre de la session 2028 du baccalauréat, l’écrit dure **2 heures**, se fait **sans calculatrice** et est noté **sur 20**, avec un **coefficient 2** pour le bac. Le [Bulletin officiel](https://www.education.gouv.fr/bo/2026/Special4/MENE2622640N) précise les modalités.
 
 <div class="bl-table" role="region" aria-label="Déroulé de l’épreuve anticipée de maths" tabindex="0">
 <table>
@@ -57,17 +58,17 @@ L’épreuve dure **2 heures**, se fait **sans calculatrice** et est notée **su
 <tr><th scope="col">Partie</th><th scope="col">Format</th><th scope="col">Points</th><th scope="col">Ce qu’on attend</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Automatismes</th><td>QCM, une seule bonne réponse par question</td><td>6 points</td><td>Des réflexes de calcul et de raisonnement, sans justification</td></tr>
+<tr><th scope="row">Automatismes</th><td>Questions à réponses courtes</td><td>6 points</td><td>Des connaissances et méthodes fondamentales à mobiliser</td></tr>
 <tr><th scope="row">Exercices</th><td>Deux ou trois exercices indépendants</td><td>14 points</td><td>Une démarche rédigée, des calculs justifiés</td></tr>
 </tbody>
 </table>
 </div>
 
-Le QCM d’automatismes vérifie des savoir-faire de base qu’il faut maîtriser **vite et sans calculatrice**. Les exercices, eux, demandent de raisonner et de rédiger.
+Les questions d’automatismes vérifient des savoir-faire de base à mobiliser **sans calculatrice**. Les exercices demandent de raisonner et de rédiger. La maîtrise de la langue est prise en compte à hauteur de deux points sur vingt, intégrés à la note.
 
 ## Les automatismes à maîtriser
 
-Les automatismes reprennent des notions vues depuis le collège. Les plus fréquents :
+Les automatismes reprennent notamment des notions vues depuis le collège. Voici des exemples à travailler, à compléter avec le programme de votre parcours :
 
 - **Calcul numérique :** fractions, puissances, racines carrées simples, ordres de grandeur.
 - **Proportions et pourcentages :** appliquer une évolution, calculer un taux, enchaîner deux évolutions.
@@ -110,7 +111,7 @@ Après chaque sujet d’entraînement, classez vos erreurs : calcul, notion mal 
 
 ## Le jour de l’épreuve
 
-- **Pour le QCM**, ne restez pas bloqué : passez à la question suivante et revenez-y à la fin.
+- **Pour les questions courtes**, ne restez pas bloqué : passez à la question suivante et revenez-y à la fin.
 - **Pour les exercices**, lisez tout le sujet et commencez par celui que vous maîtrisez le mieux.
 - **Rédigez** : une démarche juste mais mal expliquée perd des points.
 - **Gardez du temps** pour relire vos calculs et vérifier les ordres de grandeur.

@@ -16,7 +16,8 @@
   ],
   "ordre": 13,
   "publie": "2026-11-10",
-  "modifie": "2026-11-10",
+  "modifie": "2026-11-29",
+  "liees": ["tables/tables-de-verite"],
   "motsCles": [
     "symboles mathématiques",
     "liste des symboles mathématiques",
@@ -45,7 +46,7 @@
     ],
     [
       "Quelle est la différence entre ⇒ et ⇔ ?",
-      "A ⇒ B se lit « A implique B » : si A est vraie, B l’est aussi. A ⇔ B se lit « A équivaut à B » : A et B sont vraies en même temps, l’implication marche dans les deux sens."
+      "A ⇒ B se lit « A implique B » : si A est vraie, B l’est aussi. A ⇔ B se lit « A équivaut à B » : A et B ont la même valeur de vérité, qu’elles soient toutes les deux vraies ou toutes les deux fausses."
     ],
     [
       "Que veulent dire ∀ et ∃ ?",

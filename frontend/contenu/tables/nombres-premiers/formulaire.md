@@ -16,7 +16,10 @@
   ],
   "ordre": 5,
   "publie": "2026-11-09",
-  "modifie": "2026-11-16",
+  "modifie": "2026-11-29",
+  "liees": [
+    "tables/tableau-nombres-1-a-100"
+  ],
   "outil": "diviseurs",
   "motsCles": [
     "nombres premiers",

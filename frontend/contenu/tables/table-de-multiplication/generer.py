@@ -21,7 +21,8 @@ INFO = {
     "niveaux": ["Primaire", "Collège"],
     "ordre": 1,
     "publie": "2026-11-09",
-    "modifie": "2026-11-09",
+    "modifie": "2026-11-29",
+    "liees": ["tables/tableau-nombres-1-a-100"],
     "motsCles": ["table de multiplication", "tables de multiplication", "table de multiplication à imprimer", "table de Pythagore", "table de 7", "table de 8", "table de 9", "apprendre les tables de multiplication"],
     "figures": [
         {"nom": "table_pythagore", "alt": "Table de Pythagore de 1 à 10 à imprimer : en-têtes bleus, produits dans les cases, carrés 1, 4, 9 … 100 en vert sur la diagonale."},

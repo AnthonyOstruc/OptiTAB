@@ -37,3 +37,12 @@
 ## Remarques pour l'orchestrateur
 
 - Les figures de solides du cours sont larges (trois solides côte à côte) : lisibles sur téléphone mais petites ; à scinder si le propriétaire le souhaite.
+
+## Reprise des schémas — 17/11 14 h 39
+1 schéma au cours (partie III) : cube d'arête doublée formé de 8 petits cubes (longueurs × 2, aires × 4, volumes × 8). Partie V (méthode de contrôle) : pas de schéma utile
+
+## Passe finale — 18/11 09 h 53
+3 erreurs fréquentes réécrites (2254, 2257, 2258) + fiche (« 1 h 30 min = 1,30 h ») ; étape vide complétée (2259 Q3) ; méthode + étape ajoutées à 19 questions ; schéma ajouté : le mur et sa fenêtre (2270) ; calculs tous justes
+
+## Transition texte → images — 29/11 18 h 39
+Dosage 3e atteint : 0,30 image par question (26 schémas ajoutés aux corrigés : barres de durée et de débit, triangle distance-vitesse-durée, chaînes de conversion, solides, barres comparées, frises), 65 % des énoncés illustrés (7 ajoutés), 8 figures au cours, 2 à la fiche ; cours complété (masses, exemples de conversion, cube agrandi, vitesse, méthode des grandeurs composées) : 6 169 caractères. Méthode, étapes et erreur fréquente à chaque question (388 caractères par question) ; 7 « À retenir ». Retiré car en double : 2265 (= 2258). 20 exercices. Programme vérifié : conversions (longueurs, aires, volumes, contenances, masses, durées), volumes des solides, agrandissement-réduction, vitesse, débit, masse volumique, énergie.

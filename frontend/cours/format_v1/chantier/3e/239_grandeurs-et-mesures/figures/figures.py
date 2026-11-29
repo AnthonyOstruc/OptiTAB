@@ -244,3 +244,239 @@ FIGURES["trajet_corrige"] = r"\begin{tikzpicture}" + "\n" + r"\begin{axis}[otWeb
   \node[note,text=otGreenDark,anchor=west] at (axis cs:2.3,140) {$100$ km/h};
 \end{axis}
 \end{tikzpicture}"""
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def _cube_unite(L, x, y, z, a, ox, fond="otSky"):
+    """Petit cube d'arête a (perspective cavalière : profondeur 0,5 à 45°), coin avant-bas-gauche en (x, y, z)."""
+    px, py = .5 * a * .7071, .5 * a * .7071
+
+    def P(u, v, w):
+        return "(%s,%s)" % (f(ox + u + w * .5 * .7071), f(v + w * .5 * .7071))
+    X, Y, Z = x * a, y * a, z * a
+    fond_h, fond_c = {"otSky": ("otSky!55", "otNavy!22"), "otGreen!35": ("otGreen!20", "otGreen!55")}[fond]
+    # face avant, dessus, côté droit
+    L.append(r"\filldraw[fill=%s,draw=otNavy,line width=.5pt] %s -- %s -- %s -- %s -- cycle;" % (fond, P(X, Y, Z), P(X + a, Y, Z), P(X + a, Y + a, Z), P(X, Y + a, Z)))
+    L.append(r"\filldraw[fill=%s,draw=otNavy,line width=.5pt] %s -- %s -- %s -- %s -- cycle;" % (fond_h, P(X, Y + a, Z), P(X + a, Y + a, Z), P(X + a, Y + a, Z + a), P(X, Y + a, Z + a)))
+    L.append(r"\filldraw[fill=%s,draw=otNavy,line width=.5pt] %s -- %s -- %s -- %s -- cycle;" % (fond_c, P(X + a, Y, Z), P(X + a, Y, Z + a), P(X + a, Y + a, Z + a), P(X + a, Y + a, Z)))
+
+
+def doubler_cube():
+    a = .9
+    L = [r"\begin{tikzpicture}"]
+    _cube_unite(L, 0, 0, 0, a, 0)
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.15) {arête $1$\\volume $1$};" % f(a / 2 + .15))
+    ox = 2.4
+    for z in (1, 0):
+        for y in (0, 1):
+            for x in (0, 1):
+                _cube_unite(L, x, y, z, a, ox, "otGreen!35" if (x, y, z) != (0, 0, 0) else "otSky")
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.15) {arête $2$ (rapport $k = 2$)\\volume $2^3 = 8$};" % f(ox + a + .3))
+    L.append(r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {longueurs $\times 2$\\aires $\times 2^2 = 4$\\volumes $\times 2^3 = 8$};" % (f(ox + 2 * a + .9), f(a)))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+FIGURES["cours_doubler_cube"] = doubler_cube()
+
+
+# ------------------------------------------------------------------ reprise des schémas (17/11)
+def mur_2270():
+    L = [r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (0,0) rectangle (5,2.6);",
+         r"\filldraw[fill=white,draw=otNavy,line width=.8pt] (1.7,0.75) rectangle (3.3,2);",
+         r"\node[align=center,text=otInk] at (2.5,1.375) {fenêtre\\$2$ m²};",
+         r"\draw[cote] (0.04,-0.3) -- (4.96,-0.3);",
+         r"\node[anchor=north,text=otInk] at (2.5,-0.36) {$5$ m};",
+         r"\draw[cote] (-0.3,0.04) -- (-0.3,2.56);",
+         r"\node[anchor=east,text=otInk] at (-0.38,1.3) {$2{,}6$ m};"]
+    return tikz(L)
+
+
+FIGURES["mur_2270"] = mur_2270()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _f(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+PETIT = r"\otRegular\fontsize{9}{10}\selectfont"
+ORANGE = "otOrange!85!black"
+
+
+def _pile(etapes, ops, coul_fin="otGreenDark", dy=1.2):
+    s = []
+    for i, e in enumerate(etapes):
+        c = coul_fin if i == len(etapes) - 1 else "otNavy"
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};" % (c, c, i, _f(-dy * i), e))
+    for i, o in enumerate(ops):
+        s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if o:
+            s.append(r"\node[anchor=west,text=%s,font=%s] at (.25,%s) {%s};" % (ORANGE, PETIT, _f(-dy * i - dy / 2), o))
+    return _tz(*s)
+
+
+def _barres_h(items, u, bas=None):
+    s = []
+    for k, (lab, v, t, coul) in enumerate(items):
+        y = -k * .75
+        s += [r"\node[anchor=east,text=otInk] at (-.15,%s) {%s};" % (_f(y + .2), lab),
+              r"\fill[%s] (0,%s) rectangle (%s,%s);" % (coul, _f(y), _f(v * u), _f(y + .42)),
+              r"\node[anchor=west,text=otInk,font=%s] at (%s,%s) {%s};" % (PETIT, _f(v * u + .1), _f(y + .2), t)]
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,%s) {%s};" % (_f(max(v for _, v, _, _ in items) * u / 2), _f(-len(items) * .75 + .2), bas))
+    return _tz(*s)
+
+
+def _cases(n, w, etiquettes, couleurs, haut=None, bas=None, h=.6):
+    """n cases de largeur w ; etiquettes[i] dans la case i ; accolades en haut/bas (texte)."""
+    s = []
+    for i in range(n):
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % (couleurs[i], _f(i * w), _f((i + 1) * w), _f(h)))
+        if etiquettes[i]:
+            s.append(r"\node[text=otInk,font=%s] at (%s,%s) {%s};" % (PETIT, _f(i * w + w / 2), _f(h / 2), etiquettes[i]))
+    if haut:
+        a, b, t, c = haut
+        s += [r"\draw[decorate,decoration={brace,amplitude=4pt},%s,line width=.7pt] (%s,%s) -- (%s,%s);" % (c, _f(a * w), _f(h + .12), _f(b * w), _f(h + .12)),
+              r"\node[anchor=south,text=%s] at (%s,%s) {%s};" % (c, _f((a + b) * w / 2), _f(h + .35), t)]
+    for a, b, t, c in (bas or []):
+        s += [r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},%s,line width=.7pt] (%s,-.12) -- (%s,-.12);" % (c, _f(a * w), _f(b * w)),
+              r"\node[anchor=north,text=%s,align=center] at (%s,-.42) {%s};" % (c, _f((a + b) * w / 2), t)]
+    return s
+
+
+def _triangle(d, v, t, note=None):
+    """Triangle d / (v × t) : la distance en haut, la vitesse et la durée en bas."""
+    s = [r"\draw[otNavy,line width=1pt,fill=otSky!60] (0,0) -- (3.2,0) -- (1.6,2.4) -- cycle;",
+         r"\draw[otNavy,line width=.7pt] (.55,.85) -- (2.65,.85);", r"\draw[otNavy,line width=.7pt] (1.6,0) -- (1.6,.85);",
+         r"\node[text=otInk] at (1.6,1.35) {%s};" % d, r"\node[text=otInk] at (.95,.4) {%s};" % v,
+         r"\node[text=otInk] at (2.25,.4) {%s};" % t, r"\node[text=otMuted,font=%s] at (1.6,.95) {};" % PETIT]
+    if note:
+        s.append(r"\node[anchor=west,text=otGreenDark,align=left] at (3.6,1.1) {%s};" % note)
+    return _tz(*s)
+
+
+def _route(L, haut, bas, gauche=None, droite=None):
+    s = [r"\draw[otMuted,line width=3pt] (0,0) -- (%s,0);" % _f(L), r"\draw[white,line width=.8pt,dash pattern=on 6pt off 5pt] (0,0) -- (%s,0);" % _f(L),
+         r"\fill[otNavy] (0,0) circle (3pt);", r"\fill[otNavy] (%s,0) circle (3pt);" % _f(L)]
+    if haut:
+        s.append(r"\node[anchor=south,text=otNavy] at (%s,.2) {%s};" % (_f(L / 2), haut))
+    if bas:
+        s += [r"\draw[cote] (0,-.4) -- (%s,-.4);" % _f(L), r"\node[coteTexte] at (%s,-.4) {%s};" % (_f(L / 2), bas)]
+    if gauche:
+        s.append(r"\node[anchor=east,text=otInk] at (-.15,0) {%s};" % gauche)
+    if droite:
+        s.append(r"\node[anchor=west,text=otInk] at (%s,0) {%s};" % (_f(L + .15), droite))
+    return s
+
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_heures"] = _tz(*_cases(10, .7, [""] * 10, ["otGreen!40"] * 4 + ["white"] * 6,
+                                         haut=(0, 10, r"$1$ h $= 60$ min : $10$ parts de $6$ min", "otNavy"),
+                                         bas=[(0, 4, r"$0{,}4$ h $= 4 \times 6 = 24$ min", "otGreenDark")]))
+FIGURES["tr_cours_vdt"] = _triangle(r"$d$", r"$v$", r"$t$", note=r"on cache la grandeur cherchée :\\$d = v \times t$\\$v = \dfrac{d}{t}$ \quad $t = \dfrac{d}{v}$")
+FIGURES["tr_cours_debit"] = _tz(*(_cases(8, .9, [r"$75$ L"] * 8, ["otSky"] * 8, haut=(0, 8, r"$600$ L", "otNavy"),
+                                         bas=[(0, 1, r"$5$ min", ORANGE)]) + [
+    r"\node[anchor=north,text=otGreenDark] at (3.6,-1.15) {à $15$ L/min : $5$ min pour $75$ L, donc $8 \times 5 = 40$ min};"]))
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2255"] = _tz(r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (0,0) rectangle (2,2);",
+                           r"\filldraw[fill=otSky!60,draw=otNavy,line width=.9pt] (0,2) -- (.8,2.6) -- (2.8,2.6) -- (2,2) -- cycle;",
+                           r"\filldraw[fill=otSky!80!otNavy!20,draw=otNavy,line width=.9pt] (2,0) -- (2.8,.6) -- (2.8,2.6) -- (2,2) -- cycle;",
+                           r"\draw[cote] (0,-.3) -- (2,-.3);", r"\node[coteTexte] at (1,-.3) {$1$ dm};",
+                           r"\node[anchor=west,text=otNavy,align=left] at (3.3,1.3) {$1$ dm³ $= 1$ L\\$1$ cm³ $= 1$ mL};")
+FIGURES["tr_en2257"] = _tz(*_route(7.0, r"durée : $2$ h $30$ min", r"$150$ km", "départ", "arrivée"))
+FIGURES["tr_en2258"] = _tz(r"\draw[otInk!70,line width=2.5pt] (.3,2.6) -- (.3,2.0) -- (1.0,2.0);",
+                           r"\draw[otSky!80!otNavy,line width=1.5pt,dash pattern=on 3pt off 2pt] (1.0,1.9) -- (1.0,1.2);",
+                           r"\draw[otNavy,line width=1pt] (.3,1.2) -- (.45,0) -- (1.55,0) -- (1.7,1.2);",
+                           r"\fill[otSky] (.46,.03) -- (.37,.8) -- (1.63,.8) -- (1.54,.03) -- cycle;",
+                           r"\node[anchor=west,text=otNavy,align=left] at (2.2,1.1) {$84$ L en $7$ minutes\\débit constant};")
+FIGURES["tr_en2262"] = _tz(*(_route(6.5, r"$54$ km/h", None) + [
+    r"\filldraw[fill=%s,draw=%s] (6.6,-.35) rectangle (6.9,.35);" % ("otOrange!40", ORANGE),
+    r"\node[anchor=west,text=%s,font=%s] at (7.0,0) {obstacle};" % (ORANGE, PETIT),
+    r"\draw[cote] (0,-.4) -- (3.0,-.4);", r"\node[anchor=north,text=otInk,font=%s] at (1.5,-.5) {réaction : $0{,}8$ s, distance ?};" % PETIT]))
+FIGURES["tr_en2267"] = tikz(pave(0, 3.0, 2.0, 1.5, "$60$ cm", "$30$ cm", "$40$ cm"))
+FIGURES["tr_en2268"] = _tz(r"\fill[otNavy] (0,0) circle (3pt);", r"\fill[otNavy] (6,0) circle (3pt);",
+                           r"\node[anchor=east,text=otInk] at (-.15,0) {A};", r"\node[anchor=west,text=otInk] at (6.15,0) {B};",
+                           r"\draw[otNavy,line width=.9pt,-{Stealth[length=2.2mm]}] (.1,.25) to[bend left=18] node[above,text=otNavy] {aller : $18$ km/h} (5.9,.25);",
+                           r"\draw[%s,line width=.9pt,-{Stealth[length=2.2mm]}] (5.9,-.25) to[bend left=18] node[below,text=%s] {retour : $12$ km/h} (.1,-.25);" % (ORANGE, ORANGE),
+                           r"\node[text=otMuted,font=%s] at (3,0) {$12$ km};" % PETIT)
+FIGURES["tr_en2272"] = tikz(pave(0, 5.0, .35, 2.2, "$12$ m", "$1{,}5$ m", "$6$ cm"))
+
+# ---------------------------------------------------------------- corrigés
+FIGURES["tr2254_q5"] = _tz(r"\fill[otSky] (0,0) rectangle (3,3);", r"\draw[otNavy!35,line width=.25pt] (0,0) grid[step=.3] (3,3);",
+                           r"\draw[otNavy,line width=.9pt] (0,0) rectangle (3,3);", r"\fill[otGreen!60] (0,0) rectangle (.3,.3);",
+                           r"\draw[cote] (0,-.3) -- (3,-.3);", r"\node[coteTexte] at (1.5,-.3) {$1$ m $= 100$ cm};",
+                           r"\node[anchor=west,text=otGreenDark,align=left] at (3.4,1.5) {$100 \times 100 = 10\,000$\\petits carrés de $1$ cm²\\(dessin réduit : $10 \times 10$)};")
+FIGURES["tr2255_q1"] = _pile([r"$2{,}7$ m³", r"$2\,700$ dm³", r"$2\,700$ L"], [r"$\times 1\,000$", r"$1$ dm³ $= 1$ L"])
+FIGURES["tr2255_q5"] = _barres_h([(r"bouteille", 1500, r"$1{,}5$ L $= 1\,500$ cm³", "otNavy!55"), (r"jus", 1600, r"$1\,600$ cm³", "otOrange!60")], .0031,
+                                 bas=r"$1\,600 > 1\,500$ : la bouteille déborde")
+FIGURES["tr2256_q1"] = _tz(*_cases(4, 1.6, [r"$15$ min"] * 4, ["otGreen!40"] * 3 + ["white"], haut=(0, 4, r"$1$ h $= 60$ min", "otNavy"),
+                                   bas=[(0, 3, r"$0{,}75$ h $= 45$ min", "otGreenDark")]))
+_U = 6.0
+_s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (-.2,0) -- (%s,0);" % _f(_U + .4)]
+for _k in range(7):
+    _s.append(r"\draw[otMuted,line width=.5pt] (%s,-.07) -- (%s,.07);" % (_f(_k * _U / 6), _f(_k * _U / 6)))
+_s += [r"\node[anchor=north,text=otMuted,font=%s] at (0,-.12) {$1$ h};" % PETIT, r"\node[anchor=north,text=otMuted,font=%s] at (%s,-.12) {$2$ h};" % (PETIT, _f(_U)),
+       r"\fill[%s] (%s,0) circle (2.6pt);" % (ORANGE, _f(_U * .3)), r"\node[anchor=north,text=%s,align=center] at (%s,-.15) {$1{,}30$ h\\$= 1$ h $18$ min};" % (ORANGE, _f(_U * .3)),
+       r"\fill[otGreenDark] (%s,0) circle (2.6pt);" % _f(_U * .5), r"\node[anchor=south,text=otGreenDark,align=center] at (%s,.15) {$1$ h $30$ min\\$= 1{,}5$ h};" % _f(_U * .5),
+       r"\node[anchor=north,text=otMuted,font=%s] at (%s,-1.2) {graduations de $10$ min};" % (PETIT, _f(_U * .75))]
+FIGURES["tr2256_q5"] = _tz(*_s)
+FIGURES["tr2257_q2"] = _triangle(r"$150$ km", r"$v$", r"$2{,}5$ h", note=r"$v = \dfrac{d}{t} = \dfrac{150}{2{,}5}$\\$v = 60$ km/h")
+FIGURES["tr2257_q4"] = _tz(*_cases(3, 2.0, [r"$30$ min", r"$30$ min", r"$30$ min"], ["otGreen!40"] * 3,
+                                   haut=(0, 3, r"$90$ km à $60$ km/h : $30$ km toutes les $30$ min", "otNavy"),
+                                   bas=[(0, 3, r"$1{,}5$ h $= 1$ h $30$ min", "otGreenDark")]))
+FIGURES["tr2258_q1"] = _tz(*_cases(7, .9, [r"$12$ L"] * 7, ["otSky"] * 7, haut=(0, 7, r"$84$ L en $7$ min", "otNavy"),
+                                   bas=[(0, 1, r"$1$ min :\\$12$ L", "otGreenDark")]))
+FIGURES["tr2258_q3"] = _tz(*_cases(3, 1.8, [r"$12$ L", r"$12$ L", r"$6$ L"], ["otSky", "otSky", "otGreen!40"],
+                                   haut=(0, 3, r"$30$ L $= 12 + 12 + 6$", "otNavy"),
+                                   bas=[(0, 2, r"$2$ min", "otNavy"), (2, 3, r"$0{,}5$ min", "otGreenDark")]))
+FIGURES["tr2259_q4"] = _barres_h([(r"eau du cylindre", 282.7, r"$\approx 283$ mL", "otNavy!55"), (r"contenance du pavé", 60, r"$60$ mL", "otGreen!70")], .015,
+                                 bas=r"$283 > 60$ : l’eau déborde")
+FIGURES["tr2260_q3"] = _barres_h([(r"pavé", 360, r"$360$ cm³", "otNavy!55"), (r"pyramide", 120, r"$120$ cm³ $= \dfrac{360}{3}$", "otGreen!70")], .017,
+                                 bas=r"même base, même hauteur : la pyramide vaut le tiers du pavé")
+FIGURES["tr2261_q1"] = _pile([r"$1$ m en $1$ s", r"$3\,600$ m en $1$ h", r"$3{,}6$ km en $1$ h"], [r"$1$ h $= 3\,600$ s : $\times 3\,600$", r"$3\,600$ m $= 3{,}6$ km"])
+FIGURES["tr2261_q5"] = _barres_h([(r"guépard", 108, r"$30 \times 3{,}6 = 108$ km/h", "otGreen!70"), (r"voiture", 100, r"$100$ km/h", "otNavy!55")], .045,
+                                 bas=r"le guépard va plus vite")
+FIGURES["tr2262_q2"] = _tz(*(_route(4.8, r"$15$ m/s", r"$15 \times 0{,}8 = 12$ m") + [
+    r"\node[anchor=west,text=otGreenDark,font=%s] at (5.0,0) {pendant $0{,}8$ s};" % PETIT]))
+FIGURES["tr2262_q4"] = _tz(r"\node[anchor=east,text=otNavy] at (-.15,0) {$15$ m/s};", r"\fill[otNavy!55] (0,-.2) rectangle (3.6,.2);",
+                           r"\node[anchor=west,text=otInk,font=%s] at (3.7,0) {$12$ m};" % PETIT,
+                           r"\node[anchor=east,text=otGreenDark] at (-.15,-.8) {$25$ m/s};", r"\fill[otGreen!70] (0,-1.0) rectangle (6.0,-.6);",
+                           r"\node[anchor=west,text=otInk,font=%s] at (6.1,-.8) {$20$ m};" % PETIT,
+                           r"\node[anchor=north,text=otGreenDark] at (3,-1.25) {$\dfrac{12}{15} = \dfrac{20}{25} = 0{,}8$ : distance proportionnelle à la vitesse};")
+FIGURES["tr2263_q1"] = _pile([r"$1$ cm³ : $2{,}5$ g", r"$360$ cm³ : $360 \times 2{,}5 = 900$ g"], [r"$\times 360$"])
+FIGURES["tr2263_q4"] = _barres_h([(r"marbre", 2.5, r"$2{,}5$ g/cm³", "otNavy!55"), (r"bloc", 2.7, r"$540 \div 200 = 2{,}7$ g/cm³", "otOrange!60")], 1.8,
+                                 bas=r"$2{,}7 \neq 2{,}5$ : pas du marbre")
+FIGURES["tr2264_q2"] = _tz(r"\filldraw[fill=otGreen!30,draw=otNavy,line width=.9pt] (0,0) rectangle (4.5,2.4);",
+                           r"\node[text=otGreenDark] at (2.25,1.2) {$E = 0{,}9$ kWh};",
+                           r"\draw[cote] (0,-.3) -- (4.5,-.3);", r"\node[coteTexte] at (2.25,-.3) {$t = 0{,}75$ h};",
+                           r"\draw[cote] (-.3,0) -- (-.3,2.4);", r"\node[anchor=east,text=otInk] at (-.4,1.2) {$P = 1{,}2$ kW};",
+                           r"\node[anchor=west,text=otGreenDark] at (4.8,1.2) {$E = P \times t$};")
+FIGURES["tr2267_q5"] = _tz(*[r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center,text=otInk,minimum width=2.6cm] at (%s,0) {\textcolor{%s}{%s}\\[2pt]%s};"
+                             % (c, _f(k * 3.0), c, t, v) for k, (t, v, c) in enumerate(((r"longueurs", r"$\times 1{,}5$", "otNavy"),
+                                                                                         (r"aires", r"$\times 1{,}5^2 = 2{,}25$", ORANGE),
+                                                                                         (r"volumes", r"$\times 1{,}5^3 = 3{,}375$", "otGreenDark")))])
+FIGURES["tr2268_q4"] = _tz(*(_cases(5, 1.3, [r"$20$ min"] * 5, ["otNavy!25", "otNavy!25", "otOrange!30", "otOrange!30", "otOrange!30"],
+                                    bas=[(0, 2, r"aller : $40$ min", "otNavy"), (2, 5, r"retour : $60$ min", ORANGE)]) + [
+    r"\node[anchor=north,text=otGreenDark] at (3.25,-1.2) {$24$ km en $100$ min $= \dfrac{5}{3}$ h : $v = 24 \div \dfrac{5}{3} = 14{,}4$ km/h};"]))
+FIGURES["tr2269_q3"] = _tz(*(_cases(18, .45, [""] * 18, ["otGreen!50"] + ["white"] * 17, haut=(0, 18, r"la cuve", "otNavy"),
+                                    bas=[(0, 1, "", "otGreenDark")]) + [
+    r"\node[anchor=north west,text=otGreenDark,align=left] at (0,-.45) {en $1$ min, à deux : $\dfrac{1}{30} + \dfrac{1}{45} = \dfrac{3}{90} + \dfrac{2}{90} = \dfrac{1}{18}$ de la cuve\\[8pt]donc $18$ minutes pour la remplir};"]))
+FIGURES["tr2270_q1"] = mur_2270().replace(r"\end{tikzpicture}", r"\node[anchor=north,text=otGreenDark,align=center] at (2.5,-.85) {mur : $5 \times 2{,}6 = 13$ m² ; à peindre : $13 - 2 = 11$ m²};" + "\n" + r"\end{tikzpicture}")
+FIGURES["tr2270_q4"] = _barres_h([(r"il faut", 2.75, r"$2{,}75$ L", "otNavy!55"), (r"$1$ pot", 2.5, r"$2{,}5$ L : pas assez", "otOrange!60"),
+                                  (r"$2$ pots", 5, r"$5$ L : assez", "otGreen!70")], 1.0, bas=r"on achète $2$ pots")
+FIGURES["tr2271_q3"] = _pile([r"$0{,}1$ mL par seconde", r"$0{,}1 \times 86\,400 = 8\,640$ mL", r"$8{,}64$ L par jour"], [r"$1$ jour $= 86\,400$ s", r"$1\,000$ mL $= 1$ L"])
+FIGURES["tr2272_q2"] = tikz(pave(0, 5.0, .35, 2.2, "$12$ m", "$1{,}5$ m", "$0{,}06$ m") + [
+    r"\node[anchor=north,text=otGreenDark] at (2.6,-.9) {$V = 12 \times 1{,}5 \times 0{,}06 = 1{,}08$ m³};"])
+_s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (-.2,0) -- (8.6,0);"]
+for _k, (_t, _x) in enumerate(((r"lundi $8$ h", 0), (r"mardi $8$ h", 4.8), (r"mercredi $0$ h", 8.0))):
+    _s += [r"\draw[otMuted,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(_x), _f(_x)), r"\node[anchor=north,text=otInk,font=%s] at (%s,-.15) {%s};" % (PETIT, _f(_x), _t)]
+_s += [r"\draw[decorate,decoration={brace,amplitude=4pt},otNavy,line width=.7pt] (0,.25) -- (4.8,.25);", r"\node[anchor=south,text=otNavy] at (2.4,.45) {$24$ h};",
+       r"\draw[decorate,decoration={brace,amplitude=4pt},otGreenDark,line width=.7pt] (4.8,.25) -- (8.0,.25);", r"\node[anchor=south,text=otGreenDark] at (6.4,.45) {$16$ h};",
+       r"\node[anchor=north,text=otGreenDark] at (4.0,-.7) {$40$ h $= 24$ h $+ 16$ h : fin dans la nuit de mardi à mercredi, à minuit};"]
+FIGURES["tr2273_q3"] = _tz(*_s)

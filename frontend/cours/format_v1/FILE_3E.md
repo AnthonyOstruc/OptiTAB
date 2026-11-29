@@ -109,3 +109,4 @@ Consigne : de la 3e au CE2, un peu plus d'images et un peu moins de texte à cha
 - 29/11 18 h 08 : **236 Calcul littéral** — transition faite, doublons 2177 et 2173 retirés. 19 exercices. Suivant : 237.
 - 29/11 18 h 18 : **237 Équations** — transition faite, doublon 2218 retiré. 20 exercices. Suivant : 238.
 - 29/11 18 h 28 : **238 Proportionnalité et pourcentages** — transition faite, doublons 2241, 2246, 2239 retirés. 18 exercices. Suivant : 239.
+- 29/11 18 h 39 : **239 Grandeurs et mesures** — transition faite, doublon 2265 retiré. 20 exercices. Suivant : 240.

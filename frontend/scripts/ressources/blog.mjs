@@ -135,7 +135,7 @@ function encartMilieu() {
   return `<aside class="bl-pause" aria-label="Essayer OptiTAB">
   <div>
     <p class="bl-pause__titre">Essayez la méthode sur un vrai chapitre</p>
-    <p>Cours, fiche de révision et exercices corrigés pas à pas : tout est gratuit, sans inscription, du CP à la Terminale.</p>
+    <p>Découvrez les cours, les fiches de révision et une sélection d’exercices corrigés gratuits, du CP à la Terminale.</p>
   </div>
   <a class="rg-btn rg-btn--primary" href="/ressources-gratuites/" data-cta-name="free_resources" data-cta-location="blog_article_milieu">Voir les cours gratuits ${icone('fleche')}</a>
 </aside>`

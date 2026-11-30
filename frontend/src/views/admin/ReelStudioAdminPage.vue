@@ -673,6 +673,8 @@
 import { computed, onMounted, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+// Chiffres des carrousels : source unique (faits relevés dans la base).
+import { chiffresSite } from '@/config/vitrineContent'
 import {
   createReelProject,
   deleteReelProject,
@@ -1296,7 +1298,7 @@ Architecture obligatoire (7 slides):
 - SLIDE 2 | katex: PROBLÈME / FRUSTRATION. TITLE + 1-2 TEXT.
 - SLIDE 3 | katex: SOLUTION OPTITAB. TITLE + 1-2 TEXT.
 - SLIDE 4 | katex: MÉTHODE / FONCTIONNALITÉ PHARE (cours, fiches, corrections pas à pas). TITLE + 2-3 TEXT.
-- SLIDE 5 | katex: PREUVES CHIFFRÉES. TITLE + 3-4 TEXT (ex: "+150 chapitres").
+- SLIDE 5 | katex: PREUVES CHIFFRÉES. TITLE + 3-4 TEXT (ex: "${chiffresSite.chapitres} chapitres").
 - SLIDE 6 | katex: RÉSULTAT / BÉNÉFICE FINAL. TITLE + 2-3 TEXT (verbes d'action).
 - SLIDE 7 | cta: CTA FINAL. TITLE = grande promesse style "Prêt à débloquer ton potentiel ?". TEXT = 2-3 bénéfices courts. ❌ Pas de "Abonne-toi", pas de "Va sur optitab.net", pas de "Visite optitab.net" (auto).
 
@@ -1358,10 +1360,10 @@ TEXT: Avance à ton rythme.
 SLIDE 5 | katex
 TITLE: Une vraie base de travail
 VISUEL: Composition isométrique avec piles de cartes représentant chapitres / fiches / cours / exercices (formes abstraites floutées, aucun texte), style dashboard premium, ambiance studieuse.
-TEXT: +150 chapitres complets
-TEXT: +150 fiches de synthèse
-TEXT: +150 cours détaillés
-TEXT: +1000 exercices corrigés
+TEXT: ${chiffresSite.chapitres} chapitres complets
+TEXT: ${chiffresSite.chapitres} fiches de synthèse
+TEXT: ${chiffresSite.chapitres} cours détaillés
+TEXT: ${chiffresSite.exercices} exercices corrigés
 ---
 SLIDE 6 | katex
 TITLE: Progresse avec méthode
@@ -1662,14 +1664,14 @@ TEXT: Le taux de variation quand h tend vers 0.
 SLIDE 7 | cta
 TITLE: Maîtrise toutes les notions du lycée
 VISUEL: Interface OptiTAB floutée avec liste de chapitres, ambiance studieuse premium.
-TEXT: +150 chapitres complets disponibles.
+TEXT: ${chiffresSite.chapitres} chapitres complets disponibles.
 TEXT: Cours, fiches et exercices corrigés.
 TEXT: Accès immédiat, sans engagement.
 ---
 CAROUSEL_DESCRIPTION:
 Tu veux vraiment comprendre les maths, pas juste mémoriser ?
 
-OptiTAB propose +150 chapitres complets : cours clairs, fiches de synthèse, exercices corrigés pas à pas.
+OptiTAB propose ${chiffresSite.chapitres} chapitres complets : cours clairs, fiches de synthèse, exercices corrigés pas à pas.
 
 Rejoins la plateforme et progresse à ton rythme.
 
@@ -1770,10 +1772,10 @@ TEXT: Avance à ton rythme.
 SLIDE 5 | katex
 TITLE: Une vraie base de travail
 VISUEL: Composition isométrique avec piles de cartes (formes abstraites floutées, aucun texte), style dashboard premium, ambiance studieuse.
-TEXT: +150 chapitres complets
-TEXT: +150 fiches de synthèse
-TEXT: +150 cours détaillés
-TEXT: +1000 exercices corrigés
+TEXT: ${chiffresSite.chapitres} chapitres complets
+TEXT: ${chiffresSite.chapitres} fiches de synthèse
+TEXT: ${chiffresSite.chapitres} cours détaillés
+TEXT: ${chiffresSite.exercices} exercices corrigés
 ---
 SLIDE 6 | katex
 TITLE: Progresse avec méthode

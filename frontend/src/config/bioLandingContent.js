@@ -5,6 +5,10 @@
  */
 export const BIO_LANDING_PATH = '/avis'
 
+// Chiffres, prix et classes : source unique (faits relevés dans la base).
+import { chiffresSite, vitrineMatieres, vitrinePrix } from './vitrineContent.js'
+import { coursMatieresEnTexte, coursPortee } from './vitrineCoursParticuliers.js'
+
 /**
  * OptiTAB — Contenu de la page "lien en bio"
  *
@@ -75,7 +79,7 @@ export const HERO = {
   // Ligne de réassurance sous le bouton. Affichée en texte léger, séparée
   // par des points médians. Garder 3 items courts : au-delà, ça se casse
   // sur deux lignes en mobile et l'effet « épuré » disparaît.
-  trustLine: ['Dès 4,99 €/mois', 'Sans engagement', 'Réponse 7j/7']
+  trustLine: [`Dès ${vitrinePrix.abonnement.prix}/${vitrinePrix.abonnement.periode}`, 'Sans engagement', 'Réponse 7j/7']
 }
 
 /**
@@ -91,8 +95,8 @@ const ELEVES_ACCOMPAGNES = '+70'
 
 export const STATS = [
   { value: ELEVES_ACCOMPAGNES, label: 'élèves accompagnés' },
-  { value: '+150', label: 'chapitres' },
-  { value: '+1000', label: 'exercices corrigés' },
+  { value: chiffresSite.chapitres, label: 'chapitres' },
+  { value: chiffresSite.exercices, label: 'exercices corrigés' },
   // Libellé vide : « Collège → prépa » se suffit et tient sur une ligne,
   // là où « 6e → prépa tous les niveaux » débordait sur deux.
   { value: 'Collège → prépa', label: '' }
@@ -220,14 +224,14 @@ export const STEPS = [
 export const GUARANTEES = [
   'Sans engagement, annulable à tout moment',
   'Programme aligné sur l\'Éducation nationale',
-  'Du collège à la prépa (Brevet, Bac, MPSI, PCSI, BTS)',
+  'Du collège à la prépa : brevet, bac, MPSI',
   'Ressources gratuites accessibles sans carte bancaire'
 ]
 
 export const PRICING_TEASER = {
   title: 'Un accompagnement accessible',
-  price: '4,99 €',
-  priceSuffix: '/ mois',
+  price: vitrinePrix.abonnement.prix,
+  priceSuffix: `/ ${vitrinePrix.abonnement.periode}`,
   note: 'Sans engagement · Annulable à tout moment · Accès immédiat',
   cta: 'Voir les tarifs en détail'
 }
@@ -246,7 +250,7 @@ export const FAQ = [
   {
     question: 'En cas de grosses lacunes, est-ce que ça peut vraiment marcher ?',
     answer:
-      "Oui, et c'est le cas le plus fréquent. Le parcours Bases & Méthode reprend les fondamentaux à un rythme progressif, sans sauter d'étapes. On commence toujours par identifier d'où vient le blocage avant de proposer quoi que ce soit."
+      "Oui, et c'est le cas le plus fréquent. Chaque chapitre reprend les fondamentaux à un rythme progressif, sans sauter d'étapes : cours, fiche, puis exercices du plus simple au plus complet. On commence toujours par identifier d'où vient le blocage avant de proposer quoi que ce soit."
   },
   {
     question: 'Faut-il être aidé par un adulte pour suivre ?',
@@ -256,12 +260,12 @@ export const FAQ = [
   {
     question: 'Combien ça coûte, et y a-t-il un engagement ?',
     answer:
-      "L'abonnement démarre à 4,99 € par mois, sans engagement et annulable à tout moment depuis l'espace personnel. Une partie des cours et exercices est aussi accessible gratuitement, sans carte bancaire."
+      `L'abonnement démarre à ${vitrinePrix.abonnement.prix} par ${vitrinePrix.abonnement.periode} (${vitrinePrix.mensuel} par mois), sans engagement et annulable à tout moment depuis l'espace personnel. Les cours, les fiches et des exercices corrigés sont aussi accessibles gratuitement, sans carte bancaire.`
   },
   {
     question: 'Quels niveaux sont couverts ?',
     answer:
-      'Du collège (6e à 3e, Brevet) au lycée (Seconde, Première, Terminale, Bac), jusqu\'au supérieur (BTS, prépa MPSI, MP2I, PCSI). Le parcours Bases & Méthode est disponible à tous les niveaux.'
+      `Sur la plateforme : ${vitrineMatieres.map((m) => `${m.nomAvecArticle} ${m.portee}`).join(', ')}. En cours particuliers : ${coursMatieresEnTexte}, ${coursPortee}.`
   },
   {
     question: 'Comment vous contacter avant de se décider ?',

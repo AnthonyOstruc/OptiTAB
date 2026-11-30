@@ -141,7 +141,7 @@ import VitrineFinalCta from '@/components/vitrine/VitrineFinalCta.vue'
 import { vReveal } from '@/components/vitrine/reveal'
 import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
 import { ajouterOffresJsonLd } from '@/services/seo'
-import { vitrineFaqTarifs, vitrineInclus, vitrineMatieres } from '@/config/vitrineContent'
+import { chiffresSite, vitrineFaqTarifs, vitrineInclus, vitrineMatieres } from '@/config/vitrineContent'
 
 const { openModal } = useModalManager()
 const openRegister = () => openModal(MODAL_IDS.REGISTER)
@@ -161,17 +161,18 @@ const ICONES = {
 }
 
 // Valeurs : true = inclus, false = non inclus, texte = accès partiel.
-// Vérifié le 2026-11-27 sur le serveur (subscriptions/acces_contenu.py) et la base :
+// Vérifié le 2026-11-30 sur le serveur (subscriptions/acces_contenu.py) et la base :
 // - sans compte : pages /ressources-gratuites/ = cours et fiches de maths du CP à la
-//   Terminale, 2 à 3 exercices corrigés par chapitre de maths, rien en physique-chimie ;
-// - compte gratuit : en plus, l'aperçu de chaque chapitre de toutes les matières
-//   (début du cours, 1 exercice corrigé ; fiches verrouillées) et le suivi (XP) ;
+//   Terminale et de physique-chimie de la 5e à la Terminale, 3 exercices corrigés par
+//   chapitre (access_scope « both ») ; rien en prépa MPSI ;
+// - compte gratuit : en plus, l'aperçu de chaque chapitre de toutes les matières, prépa
+//   comprise (début du cours, 1 exercice corrigé ; fiches verrouillées) et le suivi (XP) ;
 // - abonnement : toute la classe, dans toutes les matières.
 const COMPARATIF = [
   { label: 'Cours et fiches de maths (CP à Terminale)', valeurs: [true, true, true] },
-  { label: 'Cours de physique-chimie', valeurs: [false, 'Le début de chaque cours', true] },
-  { label: 'Fiches de physique-chimie', valeurs: [false, false, true] },
-  { label: 'Exercices corrigés pas à pas', valeurs: ['2 à 3 par chapitre de maths', '+ 1 par chapitre, toutes matières', true] },
+  { label: 'Cours et fiches de physique-chimie (5e à Terminale)', valeurs: [true, true, true] },
+  { label: 'Maths en prépa MPSI', valeurs: [false, 'Aperçu de chaque chapitre', true] },
+  { label: 'Exercices corrigés pas à pas', valeurs: ['3 par chapitre', '3 par chapitre', `Tous (${chiffresSite.exercices})`] },
   { label: 'Suivi de progression et XP', valeurs: [false, true, true] },
   { label: 'Ordinateur, tablette et téléphone', valeurs: [true, true, true] }
 ]

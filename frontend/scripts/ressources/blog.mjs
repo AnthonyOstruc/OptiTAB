@@ -12,6 +12,8 @@ import { CLASSES } from './classes.mjs'
 import { SITE, absolu, appelsAction, blocRecherche, e, filAriane } from './pages.mjs'
 import { ORGANISATION, ariane } from './seo.mjs'
 import { slugifier } from './catalogue.mjs'
+import { chiffresSite, vitrinePrix } from '../../src/config/vitrineContent.js'
+import { coursPrixDepart } from '../../src/config/vitrineCoursParticuliers.js'
 
 export const RACINE_BLOG = '/blog/'
 export const urlArticle = (a) => `${RACINE_BLOG}${a.slug}/`
@@ -86,10 +88,35 @@ const sansBalises = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+
 const typo = (texte) => String(texte).replace(/ ([?!:;])/g, ' $1')
 const typoHtml = (html) => String(html).split(/(<[^>]+>)/).map((morceau) => (morceau.startsWith('<') ? morceau : typo(morceau))).join('')
 
+// ---------- Faits du site dans les articles ----------
+// Prix et chiffres jamais tapés dans un article : on écrit un repère, remplacé à
+// la construction par la source unique (src/config/faits.js via vitrineContent.js).
+//   {{prix.depart}} 3,99 € · {{prix.pass}} 3,99 € · {{prix.passNom}} pass 1 jour
+//   {{prix.abonnement}} 4,99 € · {{prix.periode}} semaine · {{prix.mensuel}} 7,99 €
+//   {{prix.coursParticuliers}} 25 € · {{chiffres.chapitres}} · {{chiffres.exercices}}
+//   {{chiffres.exercicesEnTexte}} « plus de 4 600 » · {{chiffres.classes}}
+const FAITS_BLOG = {
+  'prix.depart': vitrinePrix.depart,
+  'prix.pass': vitrinePrix.pass.prix,
+  'prix.passNom': vitrinePrix.pass.nom.toLowerCase(),
+  'prix.abonnement': vitrinePrix.abonnement.prix,
+  'prix.periode': vitrinePrix.abonnement.periode,
+  'prix.mensuel': vitrinePrix.mensuel,
+  'prix.coursParticuliers': `${coursPrixDepart} €`,
+  'chiffres.chapitres': chiffresSite.chapitres,
+  'chiffres.exercices': chiffresSite.exercices,
+  'chiffres.exercicesEnTexte': chiffresSite.exercicesEnTexte,
+  'chiffres.classes': chiffresSite.classes
+}
+export const remplirFaits = (texte, fichier) => texte.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (tout, cle) => {
+  if (!(cle in FAITS_BLOG)) throw new Error(`${path.basename(fichier)} : repère inconnu ${tout}`)
+  return FAITS_BLOG[cle]
+})
+
 // ---------- Lecture des articles ----------
 
 function lireArticle(fichier) {
-  const source = fs.readFileSync(fichier, 'utf8').replace(/\r\n/g, '\n')
+  const source = remplirFaits(fs.readFileSync(fichier, 'utf8').replace(/\r\n/g, '\n'), fichier)
   const m = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!m) throw new Error(`${path.basename(fichier)} : bloc d'informations (--- … ---) introuvable`)
   const info = JSON.parse(m[1])

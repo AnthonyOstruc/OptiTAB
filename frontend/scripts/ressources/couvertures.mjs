@@ -15,6 +15,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
+import { remplirFaits } from './blog.mjs'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const FRONT = path.resolve(ICI, '..', '..')
@@ -106,7 +107,7 @@ const onglet = await navigateur.newPage({ viewport: { width: 1200, height: 630 }
 const temporaire = path.join(SORTIE, '.couverture.html')
 fs.mkdirSync(SORTIE, { recursive: true })
 for (const f of fichiers) {
-  const source = fs.readFileSync(path.join(ARTICLES, f), 'utf8').replace(/\r\n/g, '\n')
+  const source = remplirFaits(fs.readFileSync(path.join(ARTICLES, f), 'utf8').replace(/\r\n/g, '\n'), f)
   const info = JSON.parse(source.match(/^---\n([\s\S]*?)\n---\n/)[1])
   if (!info.couverture || (seul && info.slug !== seul)) continue
   fs.writeFileSync(temporaire, page(info))

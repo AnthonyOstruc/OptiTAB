@@ -7,12 +7,23 @@
 // Ajouter une matière (par exemple l'informatique) = ajouter une entrée avec
 // ses classes et ses chiffres, puis relancer `node scripts/vitrine/instantanes.mjs`
 // (site local lancé) pour que la version lue par Google suive.
-// Chiffres de la base au 2026-11-27 (chapitres et exercices actifs).
+// CHIFFRES ET PRIX : jamais tapés ici. Ils viennent de faits.js, relevé dans la base
+// par scripts/faits/actualiser_faits.py (chapitres et exercices actifs, formules en
+// vente). Toutes les pages les lisent ; scripts/coherence/verifier.mjs refuse la
+// construction si une page affiche une autre valeur.
 
 import { coursMatieresEnTexte, coursPortee } from './vitrineCoursParticuliers.js'
+import { FAITS } from './faits.js'
 
 // `niveau` = niveau_nom en base ; `note` = examen de fin d'année, affiché en petit.
-const classe = (niveau, libelle, chapitres, exercices, extra = {}) => ({ niveau, libelle, chapitres, exercices, ...extra })
+// Chapitres et exercices de la classe : relevés dans la base (faits.js).
+const classeDe = (matiere) => (niveau, libelle, extra = {}) => {
+  const releve = FAITS.classes[matiere]?.[niveau]
+  if (!releve) throw new Error(`faits.js : aucun relevé pour « ${matiere} ${niveau} » (relancer scripts/faits/actualiser_faits.py)`)
+  return { niveau, libelle, chapitres: releve.chapitres, exercices: releve.exercices, ...extra }
+}
+const classeMaths = classeDe('maths')
+const classePhysique = classeDe('physique-chimie')
 
 export const vitrineMatieres = [
   {
@@ -30,34 +41,34 @@ export const vitrineMatieres = [
       {
         cycle: 'Primaire',
         classes: [
-          classe('CP', 'CP', 30, 270),
-          classe('CE1', 'CE1', 32, 320),
-          classe('CE2', 'CE2', 36, 324),
-          classe('CM1', 'CM1', 21, 210),
-          classe('CM2', 'CM2', 21, 210)
+          classeMaths('CP', 'CP'),
+          classeMaths('CE1', 'CE1'),
+          classeMaths('CE2', 'CE2'),
+          classeMaths('CM1', 'CM1'),
+          classeMaths('CM2', 'CM2')
         ]
       },
       {
         cycle: 'Collège',
         classes: [
-          classe('6ème', '6e', 26, 260),
-          classe('5ème', '5e', 20, 200),
-          classe('4ème', '4e', 18, 378),
-          classe('3ème', '3e', 19, 389, { note: 'brevet' })
+          classeMaths('6ème', '6e'),
+          classeMaths('5ème', '5e'),
+          classeMaths('4ème', '4e'),
+          classeMaths('3ème', '3e', { note: 'brevet' })
         ]
       },
       {
         cycle: 'Lycée',
         classes: [
-          classe('2nde', 'Seconde', 16, 209),
-          classe('1ère', 'Première', 14, 133),
-          // Spécialité (21 chapitres) + maths expertes (8 chapitres).
-          classe('Terminale', 'Terminale', 29, 320, { note: 'bac' })
+          classeMaths('2nde', 'Seconde'),
+          classeMaths('1ère', 'Première'),
+          // Spécialité + maths expertes (comptées ensemble par actualiser_faits.py).
+          classeMaths('Terminale', 'Terminale', { note: 'bac' })
         ]
       },
       {
         cycle: 'Prépa',
-        classes: [classe('MPSI / MP2I', 'MPSI', 20, 240)]
+        classes: [classeMaths('MPSI / MP2I', 'MPSI')]
       }
     ],
     programme: 'nombres et calcul, géométrie, grandeurs et mesures, fonctions, probabilités et statistiques, algorithmique.',
@@ -75,17 +86,17 @@ export const vitrineMatieres = [
       {
         cycle: 'Collège',
         classes: [
-          classe('5ème', '5e', 15, 150),
-          classe('4ème', '4e', 15, 150),
-          classe('3ème', '3e', 17, 204, { note: 'brevet' })
+          classePhysique('5ème', '5e'),
+          classePhysique('4ème', '4e'),
+          classePhysique('3ème', '3e', { note: 'brevet' })
         ]
       },
       {
         cycle: 'Lycée',
         classes: [
-          classe('2nde', 'Seconde', 18, 216),
-          classe('1ère', 'Première', 21, 252),
-          classe('Terminale', 'Terminale', 27, 324, { note: 'bac' })
+          classePhysique('2nde', 'Seconde'),
+          classePhysique('1ère', 'Première'),
+          classePhysique('Terminale', 'Terminale', { note: 'bac' })
         ]
       }
     ],
@@ -125,6 +136,32 @@ const TOTAL_CHAPITRES = somme(toutesLesClasses, 'chapitres')
 const TOTAL_EXERCICES = somme(toutesLesClasses, 'exercices')
 const NOMBRE_CLASSES = new Set(toutesLesClasses.map((c) => c.libelle)).size
 
+// Chiffres repris par les autres pages (pages publicitaires, ressources, llms.txt).
+export const chiffresSite = {
+  chapitres: nombre(TOTAL_CHAPITRES),
+  exercices: `${centaines(TOTAL_EXERCICES)}+`,
+  exercicesEnTexte: `plus de ${centaines(TOTAL_EXERCICES)}`,
+  classes: String(NOMBRE_CLASSES)
+}
+
+// ---------- Prix (formules en vente, relevées dans la base : faits.js) ----------
+// « 3,99 € », « 39 € » : virgule décimale, espace insécable avant l'euro.
+export const prixFr = (prix) => `${Number.isInteger(prix) ? prix : prix.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0€`
+const PERIODES = { daily: 'jour', weekly: 'semaine', monthly: 'mois', yearly: 'an' }
+const moinsCher = (liste) => [...liste].sort((a, b) => a.prix - b.prix)[0]
+const PASS = moinsCher(FAITS.formules.filter((f) => f.mode === 'one_time'))
+const ABONNEMENT = moinsCher(FAITS.formules.filter((f) => f.mode === 'subscription'))
+export const vitrinePrix = {
+  // Formule la moins chère, tous types confondus (« dès 3,99 € »).
+  depart: prixFr(moinsCher(FAITS.formules).prix),
+  pass: { nom: PASS.nom, prix: prixFr(PASS.prix) },
+  abonnement: { nom: ABONNEMENT.nom, prix: prixFr(ABONNEMENT.prix), periode: PERIODES[ABONNEMENT.periode] },
+  // Abonnement mensuel le moins cher (« 7,99 € »).
+  mensuel: prixFr(moinsCher(FAITS.formules.filter((f) => f.mode === 'subscription' && f.periode === 'monthly')).prix),
+  // « pass 1 jour à 3,99 €, abonnement dès 4,99 € par semaine »
+  enBref: `${PASS.nom.toLowerCase()} à ${prixFr(PASS.prix)}, abonnement dès ${prixFr(ABONNEMENT.prix)} par ${PERIODES[ABONNEMENT.periode]}`
+}
+
 // ---------- Accueil ----------
 
 export const vitrineStats = [
@@ -160,15 +197,14 @@ export const vitrineSectionMatieres = {
 // Description : 160 caractères au plus (contrôlé par scripts/vitrine/controle-accueil.mjs).
 export const vitrineSeoAccueil = {
   titre: `Cours de ${matieresEnTexte} en ligne | OptiTAB`,
-  description: `Cours, fiches et plus de ${centaines(TOTAL_EXERCICES)} exercices corrigés pas à pas en ${matieresEnTexte}, du CP à la Terminale. Essai gratuit, sans carte bancaire.`,
+  description: `Cours, fiches et plus de ${centaines(TOTAL_EXERCICES)} exercices corrigés pas à pas en ${matieresEnTexte}, ${vitrineMatieres[0].etendue}. Aperçu gratuit, sans carte bancaire.`,
   organisation: `Cours en ligne de ${matieresAvecPortee} : cours, fiches de synthèse et exercices corrigés pas à pas, et cours particuliers.`
 }
 
-// Titre et description de la page Tarifs. « 3,99 € » = la formule la moins chère du
-// catalogue (pass 1 jour au 2026-11-30) : à corriger ici si ce prix change.
+// Titre et description de la page Tarifs : prix relevés dans la base (vitrinePrix).
 export const vitrineSeoTarifs = {
-  titre: `Tarifs : cours de ${matieresEnTexte} dès 3,99 € | OptiTAB`,
-  description: `Un seul abonnement pour toute ta classe, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))} : cours, fiches et exercices corrigés pas à pas. Dès 3,99 €, sans engagement.`
+  titre: `Tarifs : cours de ${matieresEnTexte} dès ${vitrinePrix.depart} | OptiTAB`,
+  description: `Toute ta classe en ${matieresEnTexte} : cours, fiches et exercices corrigés. ${majuscule(vitrinePrix.enBref)}, sans engagement.`
 }
 
 // Titre et description de la page À propos.
@@ -210,7 +246,7 @@ export const vitrineFormules = [
   {
     titre: 'Sans inscription',
     prix: 'Gratuit',
-    texte: 'Cours et fiches de maths, exercices corrigés et formulaires en libre accès.'
+    texte: `Cours et fiches de ${matieresEnTexte}, exercices corrigés et formulaires en libre accès.`
   },
   {
     titre: 'Compte gratuit',
@@ -219,8 +255,8 @@ export const vitrineFormules = [
   },
   {
     titre: 'Abonnement',
-    prix: 'Dès 3,99 €',
-    texte: 'Toute ta classe, dans toutes les matières : cours, fiches et tous les exercices corrigés.',
+    prix: `Dès ${vitrinePrix.abonnement.prix}`,
+    texte: `Toute ta classe, dans toutes les matières : cours, fiches et tous les exercices corrigés. Ou un ${vitrinePrix.pass.nom.toLowerCase()} à ${vitrinePrix.pass.prix}.`,
     miseEnAvant: true
   }
 ]
@@ -231,8 +267,8 @@ export const vitrineFormules = [
 // Ici, seulement le texte de chaque carte, retrouvé par la clé « mode:période:type »
 // de la formule. Une formule absente de cette liste s'affiche quand même, avec les
 // avantages saisis dans l'administration.
-// Textes repris des avantages du catalogue le 2026-11-30 (hebdomadaire 4,99 €,
-// mensuel 7,99 €, Accompagné 39 €, Suivi VIP 85 €, pass 1 jour 3,99 €, pass annuel 79,99 €).
+// Textes repris des avantages du catalogue le 2026-11-30 (les prix, eux, ne sont
+// jamais écrits ici : serveur pour les cartes, faits.js pour les textes).
 const POINTS_CLASSE = [
   'Toute ta classe, dans toutes les matières',
   'Cours, fiches et exercices corrigés pas à pas',
@@ -324,7 +360,7 @@ export const vitrineFaq = [
   {
     question: 'Est-ce que je peux essayer gratuitement ?',
     answer:
-      'Oui. Crée ton compte gratuit : tu ouvres un aperçu de chaque chapitre, dans toutes les matières (le début du cours et un exercice corrigé), sans carte bancaire. Les cours et fiches de maths et les formulaires restent aussi en libre accès dans les ressources gratuites.'
+      'Oui. Crée ton compte gratuit : tu ouvres un aperçu de chaque chapitre, dans toutes les matières (le début du cours et un exercice corrigé), sans carte bancaire. Les cours et fiches de maths et de physique-chimie, des exercices corrigés et les formulaires restent aussi en libre accès dans les ressources gratuites.'
   },
   {
     question: 'Quelle formule choisir ?',

@@ -40,6 +40,24 @@ descriptions, données structurées, images, indexation), rédaction, téléphon
 contrôles obligatoires, mise en ligne sans embarquer le travail des autres
 sessions, pièges connus et liste de ce qui reste à faire.
 
+## Chiffres, prix et offres : une seule source (consigne du 30/11/2026)
+Le propriétaire ne veut AUCUNE contradiction entre les pages (Google et les IA
+les comparent). Donc :
+- Ne jamais écrire en dur un nombre de chapitres, d'exercices ou de classes, un
+  prix, une liste de classes ou de matières, ni ce que donne une offre. Les lire
+  dans `frontend/src/config/vitrineContent.js` (`chiffresSite`, `vitrinePrix`,
+  `vitrineMatieres`, `matieresEnTexte`) et `vitrineCoursParticuliers.js`
+  (`coursPrixDepart`). Dans un article du blog : repères `{{prix.abonnement}}`,
+  `{{chiffres.exercices}}`… (liste en tête de `scripts/ressources/blog.mjs`).
+- Ces valeurs viennent de `frontend/src/config/faits.js`, relevé dans la base par
+  `backend\venv\Scripts\python.exe frontend\scripts\faits\actualiser_faits.py`
+  (lecture seule). À relancer après un import de chapitres, un retrait
+  d'exercices ou un changement de prix, puis `node scripts/vitrine/instantanes.mjs`
+  (site local lancé) et `npm run build`.
+- `npm run build` se termine par `scripts/coherence/verifier.mjs` : la
+  construction échoue si une page contredit la source (Render garde alors
+  l'ancienne version). Corriger la page, jamais le contrôle.
+
 ## Blog (articles et conseils de maths)
 Avant de créer ou modifier un article du blog, lire
 `frontend/contenu/GUIDE-BLOG.md` : modèle commun, articles existants, recherche

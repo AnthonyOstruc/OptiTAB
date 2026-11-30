@@ -13,6 +13,8 @@ import { useToast } from '@/composables/useToast'
 import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
 import { setPageSeo, getRobotsForRoute } from '@/services/seo'
 import * as analytics from '@/services/analytics'
+// Chiffres, prix, matières et classes : source unique (faits relevés dans la base).
+import { chiffresSite, matieresEnTexte, vitrineMatieres, vitrinePrix } from '@/config/vitrineContent'
 
 const route = useRoute()
 const userStore = useUserStore()
@@ -54,7 +56,7 @@ const heroTitle = computed(() =>
     ? 'La plateforme pour comprendre les exercices pas à pas'
     : isBasesMethodeRoute.value
       ? 'Le parcours maths Bases & Méthode pour reprendre confiance'
-      : 'La plateforme de maths pour mieux comprendre et progresser'
+      : `La plateforme de ${matieresEnTexte} pour mieux comprendre et progresser`
 )
 
 const heroSubtitle = computed(() =>
@@ -69,7 +71,7 @@ const heroResult = computed(() =>
   isExercicesCorrigesRoute.value
     ? 'Comprends la méthode, avance plus sereinement et progresse exercice après exercice.'
     : isBasesMethodeRoute.value
-      ? 'Déjà adopté par de nombreux élèves du lycée au supérieur.'
+      ? 'Cours, fiche et exercices corrigés pas à pas, à ton rythme.'
       : 'Travaille plus efficacement, comprends mieux, progresse à ton rythme.'
 )
 
@@ -102,25 +104,24 @@ const finalCtaTitle = computed(() =>
     ? 'Exercices corrigés pas à pas pour progresser durablement'
     : isBasesMethodeRoute.value
       ? 'Bases & Méthode : reprends les fondamentaux et progresse durablement'
-      : 'La plateforme de maths pour mieux comprendre et progresser'
+      : `La plateforme de ${matieresEnTexte} pour mieux comprendre et progresser`
 )
 
 const finalCtaSubtitle = computed(() =>
   isExercicesCorrigesRoute.value
     ? 'Comprends la méthode, gagne en autonomie et avance étape par étape.'
     : isBasesMethodeRoute.value
-      ? 'Déjà adopté par de nombreux élèves du lycée au supérieur.'
+      ? 'Cours, fiche et exercices corrigés pas à pas, à ton rythme.'
       : 'Cours clairs, fiches de synthèse, exercices corrigés pas à pas.'
 )
 
-const heroStats = ['+150 chapitres', '+150 résumés', '+150 cours', '+1000 exercices']
+const heroStats = [`${chiffresSite.chapitres} chapitres`, `${chiffresSite.chapitres} fiches de synthèse`, `${chiffresSite.exercices} exercices`, `${chiffresSite.classes} classes`]
 const levels = computed(() =>
   isBasesMethodeRoute.value
     ? [
         {
           title: 'Bases & Méthode',
           description: 'Pour combler ses lacunes, retrouver une méthode et progresser durablement.',
-          badge: 'Le plus choisi pour reprendre les bases',
           chips: ['Progressif', 'Pas à pas', 'Accès immédiat'],
           isHighlight: true
         }
@@ -240,7 +241,7 @@ const faqItems = computed(() =>
     : [
         {
           question: "À qui s'adresse OptiTAB ?",
-          answer: 'Aux élèves de Seconde, Première, Terminale et Bases & Méthode.'
+          answer: `Aux élèves ${vitrineMatieres.map((m) => `en ${m.nomCourt} ${m.portee}`).join(', et ')}.`
         },
         {
           question: "À qui s'adresse Bases & Méthode ?",
@@ -275,16 +276,16 @@ const pendingPriceId = ref('')
 const pendingPlanName = ref('')
 const heroOfferTitle = computed(() =>
   isExercicesCorrigesRoute.value
-    ? 'Abonnement dès 4.99€'
+    ? `Abonnement dès ${vitrinePrix.abonnement.prix}`
     : isStartRoute.value
-    ? 'Déjà adoptée par de nombreux élèves\ndu lycée au supérieur'
+    ? `Cours de ${matieresEnTexte}\n${vitrineMatieres[0].etendue}`
     : isBasesMethodeRoute.value
-      ? 'Le parcours Bases & Méthode\ndéjà adopté par de nombreux élèves'
-      : 'Abonnements dès 4,99 €'
+      ? 'Reprendre les bases\nchapitre par chapitre'
+      : `Abonnement dès ${vitrinePrix.abonnement.prix}`
 )
 const heroOfferSub = computed(() =>
   isBasesMethodeRoute.value
-    ? 'Parcours recommandé en Bac, BTS et prépa'
+    ? 'Du collège à la prépa, à ton rythme'
     : 'Accès immédiat à la plateforme'
 )
 const showHeroOfferCard = computed(() => !isStartRoute.value && !isBasesMethodeRoute.value)

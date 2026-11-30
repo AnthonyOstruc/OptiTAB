@@ -164,7 +164,7 @@ import VitrineLayout from '@/components/vitrine/VitrineLayout.vue'
 import VitrineFinalCta from '@/components/vitrine/VitrineFinalCta.vue'
 import { vReveal } from '@/components/vitrine/reveal'
 import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
-import { vitrineStats, vitrineMatieres, vitrineContact, enListe } from '@/config/vitrineContent'
+import { vitrineStats, vitrineMatieres, vitrineContact, vitrinePrix, enListe } from '@/config/vitrineContent'
 import { coursMatieresEnTexte, coursPortee, coursPrixDepart } from '@/config/vitrineCoursParticuliers'
 
 const { openModal } = useModalManager()
@@ -208,7 +208,7 @@ const OFFRES = [
     icone: ComputerDesktopIcon,
     titre: 'La plateforme en ligne',
     texte: `Cours, fiches de synthèse et exercices corrigés pas à pas, ${matieresPlateforme}, avec un tableau de bord pour suivre les progrès.`,
-    points: ['Un seul abonnement pour toutes les matières de la classe', 'Un suivi pour l’élève et pour ses parents', 'Dès 3,99\u00a0€, sans engagement'],
+    points: ['Un seul abonnement pour toutes les matières de la classe', 'Un suivi pour l’élève et pour ses parents', `Abonnement dès ${vitrinePrix.abonnement.prix} par ${vitrinePrix.abonnement.periode}, sans engagement`],
     bouton: 'Voir les tarifs',
     lien: '/tarifs',
     cta: 'pricing'

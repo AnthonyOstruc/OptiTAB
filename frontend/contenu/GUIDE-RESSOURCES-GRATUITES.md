@@ -39,6 +39,19 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
   `methodes`, `operations`, `fiches`, `maternelle`, `physique-chimie`.
 - L'adresse d'une page est `/ressources-gratuites/<racine>/<slug>/`, toujours avec
   « / » final. **Ne jamais changer l'adresse d'une page déjà en ligne.**
+- **Cours, fiches et exercices des chapitres** (maths CP → Terminale, et depuis
+  le 30/11/2026 physique-chimie 5e → Terminale) : ils ne viennent pas de
+  `contenu/<rubrique>/` mais de la base, via l'instantané versionné
+  `contenu/ressources/catalogue.json.gz` (`npm run ressources:actualiser` le
+  relit sur l'API publique, puis le commit le met en ligne). `catalogue.mjs`
+  range chaque chapitre selon sa **matière** : `catalogue.classes` = maths,
+  `catalogue.pc.classes` = physique-chimie (`CLASSES_PC` dans `classes.mjs`).
+  Adresses : `/ressources-gratuites/maths/<classe>/<chapitre>/` et
+  `/ressources-gratuites/physique-chimie/<classe>/<chapitre>/` (+ `fiche/`,
+  `exercices/`). Est gratuit ce qui a `access_scope` « both » en base (maths :
+  décision du 03/11 ; physique-chimie : 30/11, outil
+  `C:\Users\SWEELCO-AT\optitab-sauvegardes\ouvrir_gratuit_pc.py`). La prépa
+  MPSI n'est PAS ouverte (pas de décision du propriétaire).
 - Les outils interactifs (calculateurs, horloge, tableau périodique) sont dans
   `scripts/ressources/outils.mjs` et `scripts/ressources/outils/<nom>.js`. Un
   outil sur mesure a un champ `html` (exemples : `tableau-periodique.mjs`,

@@ -1,7 +1,7 @@
 // Catalogue des ressources gratuites, lu sur l'API publique (aucun jeton) :
 // cours, fiches de synthèse et exercices gratuits, rangés par classe, thème
 // et chapitre dans l'ordre du programme.
-import { CLASSES, CLASSE_PAR_NOM } from './classes.mjs'
+import { CLASSES, CLASSES_PC, CLASSE_PAR_NOM, CLASSE_PC_PAR_NOM } from './classes.mjs'
 
 const TAILLE_PAGE = 20
 const TAILLE_PAGE_LEGERE = 100
@@ -124,7 +124,10 @@ export function construireCatalogue({ cours, fiches, exercices, tousExercices })
 
   const chapitres = new Map()
   for (const c of cours.filter(estLibre)) {
-    const classe = CLASSE_PAR_NOM.get(c.niveau_nom)
+    // La matière décide de la liste de classes : la physique-chimie a ses propres
+    // pages (/ressources-gratuites/physique-chimie/<classe>/), jamais mêlées aux maths.
+    const physique = /physique/i.test(String(c.matiere_nom || ''))
+    const classe = (physique ? CLASSE_PC_PAR_NOM : CLASSE_PAR_NOM).get(c.niveau_nom)
     if (!classe || !c.notion) continue
     chapitres.set(String(c.notion), {
       notionId: String(c.notion),
@@ -150,8 +153,9 @@ export function construireCatalogue({ cours, fiches, exercices, tousExercices })
   }
 
   const ordreDifficulte = { easy: 0, medium: 1, hard: 2 }
+  const rangerClasses = (listeClasses) => {
   const classes = []
-  for (const classe of CLASSES) {
+  for (const classe of listeClasses) {
     const liste = [...chapitres.values()]
       .filter((ch) => ch.classe === classe)
       .sort((a, b) => a.ordre - b.ordre || Number(a.notionId) - Number(b.notionId))
@@ -177,15 +181,28 @@ export function construireCatalogue({ cours, fiches, exercices, tousExercices })
     liste.forEach((ch, i) => { ch.precedent = liste[i - 1] || null; ch.suivant = liste[i + 1] || null })
     classes.push({ ...classe, chapitres: liste, themes })
   }
+  return classes
+  }
+  const totaux = (classes, exercices) => ({
+    cours: classes.reduce((n, c) => n + c.chapitres.filter((ch) => ch.cours).length, 0),
+    fiches: classes.reduce((n, c) => n + c.chapitres.filter((ch) => ch.fiche).length, 0),
+    exercicesGratuits: classes.reduce((n, c) => n + c.chapitres.reduce((m, ch) => m + ch.exercices.length, 0), 0),
+    exercices
+  })
 
+  // Maths : `classes`, `chapitres`, `totaux` (inchangés). Physique-chimie : `pc`.
+  const classes = rangerClasses(CLASSES)
+  const classesPc = rangerClasses(CLASSES_PC)
+  const notionsPc = new Set(classesPc.flatMap((c) => c.chapitres.map((ch) => ch.notionId)))
+  const exercicesPc = tousExercices.filter((e) => notionsPc.has(String(e.notion))).length
   return {
     classes,
     chapitres: classes.flatMap((c) => c.chapitres),
-    totaux: {
-      cours: classes.reduce((n, c) => n + c.chapitres.filter((ch) => ch.cours).length, 0),
-      fiches: classes.reduce((n, c) => n + c.chapitres.filter((ch) => ch.fiche).length, 0),
-      exercicesGratuits: classes.reduce((n, c) => n + c.chapitres.reduce((m, ch) => m + ch.exercices.length, 0), 0),
-      exercices: tousExercices.length
+    totaux: totaux(classes, tousExercices.length - exercicesPc),
+    pc: {
+      classes: classesPc,
+      chapitres: classesPc.flatMap((c) => c.chapitres),
+      totaux: totaux(classesPc, exercicesPc)
     }
   }
 }

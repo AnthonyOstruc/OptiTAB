@@ -13,11 +13,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { slugifier } from './catalogue.mjs'
 import { lireInstantane } from './instantane.mjs'
+import { MAX_TITRE } from './titres.mjs'
 import {
   composerFormules, contenuEnHtml, feuilleMathJax, latexEnTexte, objectifs, preparerRendu, texteBrut
 } from './rendu.mjs'
 import {
-  RACINE, absolu, gabarit, pageAccueil, pageClasse, pageCours, pageExercices, pageFiche, pageRedirection,
+  RACINE, absolu, blocClassesPc, gabarit, pageAccueil, pageClasse, pageCours, pageExercices, pageFiche, pageRedirection,
   titreExercice, urlClasse, urlCours, urlExercices, urlFiche, urlMarkdown
 } from './pages.mjs'
 import {
@@ -115,6 +116,10 @@ const premiereImage = (...listes) => {
 }
 const imagesDe = (...listes) => listes.flatMap((l) => (l || []).map((x) => x && x.image).filter(Boolean))
 
+// Titre pour Google : le premier qui tient en entier (65 caractères), sinon le
+// dernier, que titreDePage raccourcit en gardant la classe.
+const premierTitre = (...candidats) => candidats.find((t) => t.length <= MAX_TITRE) || candidats[candidats.length - 1]
+
 let totalFormules = 0
 const latexRestant = []
 function finaliser(url, page) {
@@ -141,17 +146,21 @@ async function main() {
     }
   }
   if (FILTRE_CLASSES || LIMITE) {
-    catalogue.classes = catalogue.classes
+    const filtrer = (classes) => classes
       .filter((c) => !FILTRE_CLASSES || FILTRE_CLASSES.includes(c.slug))
       .map((c) => {
         if (!LIMITE) return c
         const garder = new Set(c.chapitres.slice(0, LIMITE))
         return { ...c, chapitres: c.chapitres.filter((ch) => garder.has(ch)), themes: c.themes.map((t) => ({ ...t, chapitres: t.chapitres.filter((ch) => garder.has(ch)) })).filter((t) => t.chapitres.length) }
       })
+    catalogue.classes = filtrer(catalogue.classes)
     catalogue.chapitres = catalogue.classes.flatMap((c) => c.chapitres)
+    catalogue.pc.classes = filtrer(catalogue.pc.classes)
+    catalogue.pc.chapitres = catalogue.pc.classes.flatMap((c) => c.chapitres)
   }
   if (!catalogue.chapitres.length) throw new Error('Aucun chapitre gratuit lu : construction arrêtée.')
   journal(`${catalogue.classes.length} classes, ${catalogue.chapitres.length} chapitres, ${catalogue.totaux.exercicesGratuits} exercices gratuits`)
+  journal(`physique-chimie : ${catalogue.pc.classes.length} classes, ${catalogue.pc.chapitres.length} chapitres, ${catalogue.pc.totaux.exercicesGratuits} exercices gratuits`)
 
   await preparerRendu()
   const ctx = { css: feuilleDeStyle(), ...suiviDuSite() }
@@ -166,13 +175,16 @@ async function main() {
     return
   }
 
-  for (const ch of catalogue.chapitres) {
+  for (const ch of [...catalogue.chapitres, ...catalogue.pc.chapitres]) {
     const { classe } = ch
+    const matiere = classe.matiere.texte
+    // Physique-chimie : la matière dans le titre quand elle tient (les maths gardent leurs titres).
+    const pc = classe.matiere.slug === 'physique-chimie'
     // Cours
     const brutCours = contenuEnHtml(ch.cours.contenu, ch.cours.images, 'cours')
     const { html: htmlCours, titres } = titresEtAncres(brutCours)
     const obj = objectifs(ch.cours.contenu) || latexEnTexte(texteBrut(ch.cours.excerpt || brutCours, 400))
-    const descCours = descriptionCourte(`Cours de maths ${classe.court} : ${ch.titre}. ${obj}`)
+    const descCours = descriptionCourte(`Cours de ${matiere} ${classe.court} : ${ch.titre}. ${obj}`)
     const imageCours = premiereImage(ch.cours.images)
     const nbFigures = (htmlCours.match(/<img\b/g) || []).length
     const infos = [
@@ -182,7 +194,9 @@ async function main() {
       'Conforme au programme'
     ].filter(Boolean)
     finaliser(urlCours(ch), {
-      titre: `${ch.titre} – Cours de maths ${classe.court}`,
+      titre: pc
+        ? premierTitre(`${ch.titre} – Cours de physique-chimie ${classe.court}`, `${ch.titre} – Physique-chimie ${classe.court}`)
+        : `${ch.titre} – Cours de maths ${classe.court}`,
       description: descCours,
       contenu: pageCours(ch, { html: htmlCours, titres, infos }),
       catalogue, ctx, type: 'article', image: imageCours, markdown: urlMarkdown(ch),
@@ -193,10 +207,12 @@ async function main() {
     // Fiche de révision
     if (ch.fiche) {
       const htmlFiche = contenuEnHtml(ch.fiche.contenu, ch.fiche.images, 'fiche')
-      const descFiche = descriptionCourte(`Fiche de révision de maths ${classe.court} : ${ch.titre}. L’essentiel à retenir : définitions, propriétés et méthodes, sur une page à relire ou imprimer.`)
+      const descFiche = descriptionCourte(`Fiche de révision de ${matiere} ${classe.court} : ${ch.titre}. L’essentiel à retenir : définitions, propriétés et méthodes, sur une page à relire ou imprimer.`)
       const imageFiche = premiereImage(ch.fiche.images, ch.cours.images)
       finaliser(urlFiche(ch), {
-        titre: `${ch.titre} – Fiche de révision ${classe.court}`,
+        titre: pc
+          ? premierTitre(`${ch.titre} – Fiche de révision de physique-chimie ${classe.court}`, `${ch.titre} – Fiche de révision ${classe.court}`)
+          : `${ch.titre} – Fiche de révision ${classe.court}`,
         description: descFiche,
         contenu: pageFiche(ch, { html: htmlFiche }),
         catalogue, ctx, type: 'article', image: imageFiche, markdown: urlMarkdown(ch),
@@ -213,10 +229,12 @@ async function main() {
         etapes: contenuEnHtml(ex.etapes, ex.images, 'exercice'),
         solution: contenuEnHtml(ex.solution, ex.images, 'exercice')
       }))
-      const descExos = descriptionCourte(`${ch.exercices.length} exercices corrigés de maths ${classe.court} sur ${ch.titre.charAt(0).toLowerCase() + ch.titre.slice(1)}, avec correction détaillée pas à pas : ${ch.exercices.map(titreExercice).join(' ; ')}.`)
+      const descExos = descriptionCourte(`${ch.exercices.length} exercices corrigés de ${matiere} ${classe.court} sur ${ch.titre.charAt(0).toLowerCase() + ch.titre.slice(1)}, avec correction détaillée pas à pas : ${ch.exercices.map(titreExercice).join(' ; ')}.`)
       const imageExos = premiereImage(...ch.exercices.map((x) => x.images), ch.cours.images)
       finaliser(urlExercices(ch), {
-        titre: `${ch.titre} – Exercices corrigés ${classe.court}`,
+        titre: pc
+          ? premierTitre(`${ch.titre} – Exercices corrigés de physique-chimie ${classe.court}`, `${ch.titre} – Exercices corrigés ${classe.court}`)
+          : `${ch.titre} – Exercices corrigés ${classe.court}`,
         description: descExos,
         contenu: pageExercices(ch, rendus),
         catalogue, ctx, type: 'article', image: imageExos, markdown: urlMarkdown(ch),
@@ -230,15 +248,16 @@ async function main() {
 
   // Pages des classes (avec les conseils du blog adaptés à chacune)
   const articlesBlog = lireArticles(path.join(FRONT, 'contenu', 'blog'))
-  for (const classe of catalogue.classes) {
-    const description = descriptionCourte(`Maths ${classe.court} : cours complets, fiches de révision et exercices corrigés gratuits, chapitre par chapitre. ${classe.accroche}`)
+  for (const classe of [...catalogue.classes, ...catalogue.pc.classes]) {
+    const { titre: Matiere, texte: matiere } = classe.matiere
+    const description = descriptionCourte(`${Matiere} ${classe.court} : cours complets, fiches de révision et exercices corrigés gratuits, chapitre par chapitre. ${classe.accroche}`)
     finaliser(urlClasse(classe), {
-      titre: `Maths ${classe.court} : cours, fiches et exercices corrigés gratuits`,
+      titre: `${Matiere} ${classe.court} : cours, fiches et exercices corrigés gratuits`,
       description,
       contenu: pageClasse(classe, catalogue, articlesBlog),
       catalogue, ctx,
       jsonld: jsonldClasse(classe),
-      motsCles: `cours maths ${classe.court}, exercices corrigés ${classe.court}, fiche révision maths ${classe.court}`
+      motsCles: `cours ${matiere} ${classe.court}, exercices corrigés ${matiere} ${classe.court}, fiche révision ${matiere} ${classe.court}`
     })
     ecrire(`${urlClasse(classe)}index.md`, markdownClasse(classe))
     const dernier = classe.chapitres.map((ch) => ch.modifie).filter(Boolean).sort().pop()
@@ -261,6 +280,8 @@ async function main() {
   const index = [
     ...catalogue.classes.map((c) => [`Maths ${c.court}`, 'Tous les chapitres de la classe', urlClasse(c), c.nom || '']),
     ...catalogue.classes.flatMap((c) => c.chapitres.map((ch) => [ch.titre, `Maths ${c.court} · cours, fiche et exercices`, urlCours(ch), ch.theme || ''])),
+    ...catalogue.pc.classes.map((c) => [`Physique-chimie ${c.court}`, 'Tous les chapitres de la classe', urlClasse(c), `physique chimie PC ${c.nom || ''}`]),
+    ...catalogue.pc.classes.flatMap((c) => c.chapitres.map((ch) => [ch.titre, `Physique-chimie ${c.court} · cours, fiche et exercices`, urlCours(ch), `${ch.theme || ''} physique chimie`])),
     ...formulaires.map((f) => [f.titre, RUBRIQUES[f.categorie || 'formulaire']?.court || 'Formulaire', urlFormulaire(f), [f.resume, ...f.motsCles].join(' ')])
   ]
   ecrire(`${RACINE}recherche.json`, JSON.stringify(index))
@@ -353,7 +374,7 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
     finaliser(r.racine, {
       titre: r.titreSeo,
       description: r.description,
-      contenu: pageFormulaires(liste, categorie),
+      contenu: pageFormulaires(liste, categorie, categorie === 'physique' ? blocClassesPc(catalogue) : ''),
       catalogue, ctx,
       jsonld: jsonldFormulaires(liste, categorie)
     })

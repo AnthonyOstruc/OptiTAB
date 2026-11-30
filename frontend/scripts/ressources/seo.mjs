@@ -58,7 +58,7 @@ function alignement(classe) {
   return {
     '@type': 'AlignmentObject',
     alignmentType: 'educationalLevel',
-    educationalFramework: 'Programme de mathématiques de l’Éducation nationale (France)',
+    educationalFramework: `Programme de ${classe.matiere?.programme || 'mathématiques'} de l’Éducation nationale (France)`,
     targetName: classe.court
   }
 }
@@ -70,7 +70,7 @@ export function jsonldChapitre(ch, page, { description, image, nbFormules }) {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
     '@id': `${url}#ressource`,
-    name: `${ch.titre} : ${type.toLowerCase()} de maths ${ch.classe.court}`,
+    name: `${ch.titre} : ${type.toLowerCase()} de ${ch.classe.matiere.texte} ${ch.classe.court}`,
     description,
     url,
     inLanguage: 'fr-FR',
@@ -79,10 +79,10 @@ export function jsonldChapitre(ch, page, { description, image, nbFormules }) {
     educationalAlignment: alignement(ch.classe),
     about: { '@type': 'Thing', name: ch.titre },
     teaches: ch.titre,
-    keywords: [ch.titre, ch.theme, `maths ${ch.classe.court}`, type.toLowerCase()].join(', '),
+    keywords: [ch.titre, ch.theme, `${ch.classe.matiere.texte} ${ch.classe.court}`, type.toLowerCase()].join(', '),
     isAccessibleForFree: true,
     audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
-    isPartOf: { '@type': 'CollectionPage', '@id': `${absolu(urlClasse(ch.classe))}#collection`, name: `Maths ${ch.classe.court}` },
+    isPartOf: { '@type': 'CollectionPage', '@id': `${absolu(urlClasse(ch.classe))}#collection`, name: `${ch.classe.matiere.titre} ${ch.classe.court}` },
     provider: EDITEUR,
     publisher: EDITEUR,
     ...(ch.modifie ? { dateModified: ch.modifie } : {}),
@@ -105,7 +105,7 @@ export function jsonldClasse(classe) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     '@id': `${url}#collection`,
-    name: `Maths ${classe.court} : cours, fiches et exercices corrigés`,
+    name: `${classe.matiere.titre} ${classe.court} : cours, fiches et exercices corrigés`,
     description: classe.intro,
     url,
     inLanguage: 'fr-FR',
@@ -141,6 +141,7 @@ export function jsonldAccueil(catalogue, blocs, description) {
       hasPart: [
         { '@type': 'CollectionPage', name: t(blocs.maternelle.titre), url: absolu(blocs.maternelle.url) },
         ...catalogue.classes.map((c) => ({ '@type': 'CollectionPage', name: `Maths ${c.court}`, url: absolu(urlClasse(c)) })),
+        ...catalogue.pc.classes.map((c) => ({ '@type': 'CollectionPage', name: `Physique-chimie ${c.court}`, url: absolu(urlClasse(c)) })),
         ...blocs.rubriques.map((r) => ({ '@type': 'CollectionPage', name: t(r.titre), url: absolu(r.url) }))
       ]
     },
@@ -176,9 +177,13 @@ export function llmsTxt(catalogue) {
     const liste = catalogue.classes.filter((c) => c.cycle === cy.cle)
     return liste.length ? `\n## ${cy.titre}\n\n${liste.map((c) => `- [Maths ${c.court}](${absolu(urlClasse(c))}) : ${c.accroche} Version texte : ${absolu(urlClasse(c))}index.md`).join('\n')}` : ''
   }).join('\n')
-  return `# OptiTAB : cours de maths gratuits, du CP à la Terminale
+  const pc = catalogue.pc
+  const classesPc = pc.classes.length
+    ? `\n## Physique-chimie (de la 5e à la Terminale)\n\n${pc.classes.map((c) => `- [Physique-chimie ${c.court}](${absolu(urlClasse(c))}) : ${c.accroche} Version texte : ${absolu(urlClasse(c))}index.md`).join('\n')}`
+    : ''
+  return `# OptiTAB : cours de maths et de physique-chimie gratuits, du CP à la Terminale
 
-> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, en maths (du CP à la Terminale et en prépa MPSI) et en physique-chimie (de la 5e à la Terminale) : plus de 4 700 exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
+> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, ainsi que ${pc.totaux.cours} cours de physique-chimie, ${pc.totaux.fiches} fiches et ${pc.totaux.exercicesGratuits} exercices corrigés, de la 5e à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, en maths (du CP à la Terminale et en prépa MPSI) et en physique-chimie (de la 5e à la Terminale) : plus de 4 700 exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
 
 - Accueil des ressources gratuites : ${absolu(RACINE)}
 - Cours particuliers de maths en ligne : ${SITE}/cours-particuliers
@@ -193,14 +198,15 @@ export function llmsTxt(catalogue) {
 - Politique de confidentialité (RGPD) : ${SITE}/confidentialite
 - Politique de cookies (outils de mesure chargés seulement avec l’accord du visiteur) : ${SITE}/cookies
 ${classes}
+${classesPc}
 `
 }
 
 export function markdownChapitre(ch) {
   const lignes = [
-    `# ${ch.titre} : maths ${ch.classe.court}`,
+    `# ${ch.titre} : ${ch.classe.matiere.texte} ${ch.classe.court}`,
     '',
-    `Chapitre ${ch.numero} du programme de mathématiques de ${ch.classe.court} (thème : ${ch.theme}). Ressource gratuite OptiTAB.`,
+    `Chapitre ${ch.numero} du programme de ${ch.classe.matiere.programme} de ${ch.classe.court} (thème : ${ch.theme}). Ressource gratuite OptiTAB.`,
     '',
     `- Cours : ${absolu(urlCours(ch))}`,
     ...(ch.fiche ? [`- Fiche de révision : ${absolu(urlFiche(ch))}`] : []),
@@ -224,7 +230,7 @@ export function markdownChapitre(ch) {
 
 export function markdownClasse(classe) {
   return [
-    `# Maths ${classe.court} : cours, fiches et exercices corrigés (OptiTAB)`,
+    `# ${classe.matiere.titre} ${classe.court} : cours, fiches et exercices corrigés (OptiTAB)`,
     '',
     classe.intro,
     '',
@@ -235,7 +241,7 @@ export function markdownClasse(classe) {
 // ---------- Anciennes adresses → nouvelles pages ----------
 export function correspondances(catalogue) {
   const table = { cours: {}, fiche: {}, notion: {}, exercice: {} }
-  for (const ch of catalogue.chapitres) {
+  for (const ch of [...catalogue.chapitres, ...(catalogue.pc?.chapitres || [])]) {
     table.cours[ch.cours.id] = urlCours(ch)
     if (ch.fiche) table.fiche[ch.fiche.id] = urlFiche(ch)
     table.notion[ch.notionId] = ch.exercices.length ? urlExercices(ch) : urlCours(ch)

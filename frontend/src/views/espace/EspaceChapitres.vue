@@ -45,7 +45,8 @@
         :class="['ec-subject', { 'is-active': matiereCourante === m.id }]"
         @click="matiereActive = m.id"
       >
-        {{ m.nom }}
+        <span class="ec-subject__long">{{ m.nom }}</span>
+        <span class="ec-subject__court">{{ m.court }}</span>
       </button>
     </div>
 
@@ -255,10 +256,22 @@ const tousChapitres = computed(() => {
   })
 })
 
+// Nom court des matières sur téléphone, pour que chaque onglet tienne sur une ligne.
+// « PC » seulement quand trois matières se partagent la largeur (Terminale avec
+// l'option maths expertes) ; avec deux matières, « Physique-chimie » tient.
+const nomCourtMatiere = (nom, nombre) => {
+  const n = nom || ''
+  if (/expert/i.test(n)) return 'Maths expertes'
+  if (/^math/i.test(n)) return 'Maths'
+  if (/physique/i.test(n)) return nombre > 2 ? 'PC' : 'Physique-chimie'
+  return n
+}
+
 const matieres = computed(() => {
   const vues = new Map()
   tousChapitres.value.forEach((c) => { if (!vues.has(c.matiere_id)) vues.set(c.matiere_id, { id: c.matiere_id, nom: c.matiere }) })
-  return [...vues.values()]
+  const liste = [...vues.values()]
+  return liste.map((m) => ({ ...m, court: nomCourtMatiere(m.nom, liste.length) }))
 })
 
 // Par défaut : Mathématiques (sinon la première matière de la liste).
@@ -482,6 +495,33 @@ button.ec-row__main:focus-visible {
   background: #fff;
   color: var(--es-navy);
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
+}
+
+/* Nom complet sur grand écran, nom court sur téléphone (voir nomCourtMatiere). */
+.ec-subject__court {
+  display: none;
+}
+
+/* Téléphone : barre pleine largeur, chaque onglet sur une seule ligne. */
+@media (max-width: 640px) {
+  .ec-subjects {
+    display: flex;
+    width: 100%;
+  }
+
+  .ec-subject {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .ec-subject__long {
+    display: none;
+  }
+
+  .ec-subject__court {
+    display: inline;
+  }
 }
 
 .ec-tools {

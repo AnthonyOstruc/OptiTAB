@@ -12,7 +12,7 @@ const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;
 export const e = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ESC[c])
 
 // ---------- Adresses ----------
-export const urlClasse = (classe) => `${RACINE}maths/${classe.slug}/`
+export const urlClasse = (classe) => `${RACINE}${classe.matiere?.slug || 'maths'}/${classe.slug}/`
 export const urlCours = (ch) => `${urlClasse(ch.classe)}${ch.slug}/`
 export const urlFiche = (ch) => `${urlCours(ch)}fiche/`
 export const urlExercices = (ch) => `${urlCours(ch)}exercices/`
@@ -68,12 +68,14 @@ function pied(catalogue) {
   const colonnes = CYCLES.map((cy) => {
     const classes = catalogue.classes.filter((c) => c.cycle === cy.cle)
     return `<div class="rg-footer__col"><p class="rg-footer__title">${e(cy.titre)}</p><ul>${classes.map((c) => `<li><a href="${urlClasse(c)}">Maths ${e(c.court)}</a></li>`).join('')}</ul></div>`
-  }).join('')
+  }).join('') + (catalogue.pc?.classes.length
+    ? `<div class="rg-footer__col"><p class="rg-footer__title">Physique-chimie</p><ul>${catalogue.pc.classes.map((c) => `<li><a href="${urlClasse(c)}" title="Physique-chimie ${e(c.court)}">PC ${e(c.court)}</a></li>`).join('')}</ul></div>`
+    : '')
   return `<footer class="rg-footer">
   <div class="rg-wrap rg-footer__grid">
     <div class="rg-footer__brand">
       <img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43" loading="lazy">
-      <p>Cours de maths clairs, fiches de révision et exercices corrigés pas à pas, du CP à la Terminale. Et des profs disponibles en cours particuliers.</p>
+      <p>Cours de maths et de physique-chimie clairs, fiches de révision et exercices corrigés pas à pas, du CP à la Terminale. Et des profs disponibles en cours particuliers.</p>
       <p class="rg-footer__contact"><a href="mailto:contact@optitab.net">contact@optitab.net</a> · <a href="https://wa.me/33764040251" rel="noopener">WhatsApp 07 64 04 02 51</a></p>
     </div>
     ${colonnes}
@@ -237,7 +239,7 @@ export function filAriane(etapes) {
 // Étapes du fil d'Ariane (la dernière est la page affichée).
 export function etapesAriane(classe, ch, page) {
   const etapes = [['Accueil', '/'], ['Ressources gratuites', RACINE]]
-  if (classe) etapes.push([`Maths ${classe.court}`, urlClasse(classe)])
+  if (classe) etapes.push([`${classe.matiere?.titre || 'Maths'} ${classe.court}`, urlClasse(classe)])
   if (ch) etapes.push([ch.titre, urlCours(ch)])
   if (page === 'fiche') etapes.push(['Fiche de révision', urlFiche(ch)])
   if (page === 'exercices') etapes.push(['Exercices corrigés', urlExercices(ch)])
@@ -263,7 +265,7 @@ function enTeteChapitre(ch, page, chapeau, infos) {
   return `<header class="rg-chap">
   <div class="rg-wrap">
     ${filAriane(etapesAriane(ch.classe, ch, page))}
-    <p class="rg-kicker">Maths ${e(ch.classe.court)} · Chapitre ${ch.numero} · ${e(ch.theme)}</p>
+    <p class="rg-kicker">${e(ch.classe.matiere?.titre || 'Maths')} ${e(ch.classe.court)} · Chapitre ${ch.numero} · ${e(ch.theme)}</p>
     <h1 class="rg-h1">${h1}</h1>
     ${chapeau ? `<p class="rg-lead">${chapeau}</p>` : ''}
     ${infos && infos.length ? `<ul class="rg-infos">${infos.map((i) => `<li>${e(i)}</li>`).join('')}</ul>` : ''}
@@ -322,7 +324,7 @@ export function appelsAction(classe, ch, lieu) {
   </div>
   ${prof ? `<div class="rg-cta rg-cta--prof">
     <p class="rg-cta__kicker">${icone('prof')} Cours particuliers</p>
-    <h2 class="rg-cta__title">Un prof de maths${classe ? ` en ${e(classe.court)}` : ''}, en ligne</h2>
+    <h2 class="rg-cta__title">${e(classe?.matiere?.prof || 'Un prof de maths')}${classe ? ` en ${e(classe.court)}` : ''}, en ligne</h2>
     <p>${classe ? 'Des séances individuelles avec un professeur, à distance, pour comprendre, combler ses lacunes et préparer les contrôles' + examen(classe) + '.' : `Des séances individuelles en ligne en ${coursMatieresEnTexte}, ${coursPortee}, avec un professeur expérimenté.`}</p>
     <a class="rg-btn rg-btn--green" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours particulier ${icone('fleche')}</a>
   </div>` : ''}
@@ -404,7 +406,7 @@ export function pageExercices(ch, exercicesRendus) {
       <a class="rg-btn rg-btn--primary rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="ressources_exercices">Voir les formules</a>
     </div>` : ''
   const aide = avecProf(ch.classe) ? `<div class="rg-more__ligne">
-      <p><strong>Tu bloques sur un exercice\u00a0?</strong> Un prof de maths le reprend avec toi, pas à pas, en cours particulier en ligne.</p>
+      <p><strong>Tu bloques sur un exercice\u00a0?</strong> ${e(ch.classe.matiere?.prof || 'Un prof de maths')} le reprend avec toi, pas à pas, en cours particulier en ligne.</p>
       <a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="ressources_exercices_aide">Réserver un cours</a>
     </div>` : ''
   const reste = autres || aide ? `<aside class="rg-more" aria-label="Aller plus loin">
@@ -462,7 +464,12 @@ const OUTIL = {
   mecanique: ['physique-chimie/formules-de-mecanique/', 'physique', 'Formules de mécanique', 'Vitesse, forces, lois de Newton, chute libre'],
   periodique: ['physique-chimie/tableau-periodique/', 'physique', 'Tableau périodique', 'Interactif et à imprimer'],
   bacMaths: ['bac/sujet-bac-maths-corrige/', 'prof', 'Sujet de bac corrigé', 'Un sujet complet de maths, barème et corrigé détaillé'],
-  tables: ['tables/', 'table', 'Tables de maths', 'Carrés, puissances de 10, fractions, trigonométrie']
+  tables: ['tables/', 'table', 'Tables de maths', 'Carrés, puissances de 10, fractions, trigonométrie'],
+  masseVolumique: ['physique-chimie/masse-volumique-des-materiaux/', 'physique', 'Masse volumique des matériaux', 'Eau, métaux, bois, gaz : les valeurs à connaître'],
+  electricite: ['physique-chimie/lois-de-l-electricite/', 'physique', 'Lois de l’électricité', 'Série, dérivation, loi d’Ohm, puissance'],
+  ions: ['physique-chimie/ions-courants/', 'physique', 'Les ions courants', 'Formules, charges et tests d’identification'],
+  quantite: ['physique-chimie/quantite-de-matiere-concentration/', 'physique', 'Quantité de matière et concentration', 'Mole, masse molaire, dilution, titrage'],
+  unites: ['physique-chimie/unites-si-constantes-physiques/', 'physique', 'Unités SI et constantes', 'Unités de base, constantes c, h, e, NA, G']
 }
 const OUTILS_PAR_CLASSE = {
   cp: ['maternelle', 'heure', 'operations'],
@@ -471,16 +478,31 @@ const OUTILS_PAR_CLASSE = {
   cm1: ['operations', 'multiplication', 'methodes', 'fiches'],
   cm2: ['operations', 'multiplication', 'conversion', 'methodes'],
   '6e': ['formulaires', 'methodes', 'conversion', 'operations'],
-  '5e': ['formulaires', 'methodes', 'tables', 'convertisseur'],
-  '4e': ['formulaires', 'methodes', 'tables', 'physiqueBrevet'],
-  '3e': ['brevet', 'formulaires', 'physiqueBrevet', 'methodes'],
-  seconde: ['formulaires', 'mecanique', 'periodique', 'convertisseur'],
-  premiere: ['formulaires', 'mecanique', 'periodique', 'tables'],
-  terminale: ['bacMaths', 'formulaires', 'mecanique', 'physique']
+  '5e': ['autreMatiere', 'formulaires', 'methodes', 'tables'],
+  '4e': ['autreMatiere', 'formulaires', 'methodes', 'tables'],
+  '3e': ['brevet', 'autreMatiere', 'formulaires', 'methodes'],
+  seconde: ['autreMatiere', 'formulaires', 'mecanique', 'convertisseur'],
+  premiere: ['autreMatiere', 'formulaires', 'mecanique', 'tables'],
+  terminale: ['bacMaths', 'autreMatiere', 'formulaires', 'mecanique']
+}
+// Pages de physique-chimie : fiches d'outils de la matière et lien vers les maths de la classe.
+const OUTILS_PC_PAR_CLASSE = {
+  '5e': ['autreMatiere', 'masseVolumique', 'electricite', 'convertisseur'],
+  '4e': ['autreMatiere', 'masseVolumique', 'electricite', 'periodique'],
+  '3e': ['physiqueBrevet', 'autreMatiere', 'ions', 'electricite'],
+  seconde: ['autreMatiere', 'quantite', 'periodique', 'mecanique'],
+  premiere: ['autreMatiere', 'quantite', 'mecanique', 'electricite'],
+  terminale: ['autreMatiere', 'mecanique', 'quantite', 'unites']
 }
 
-function outilsClasse(classe) {
-  const liste = (OUTILS_PAR_CLASSE[classe.slug] || []).map((k) => OUTIL[k])
+// « autreMatiere » : la même classe dans l'autre matière (Maths 3e ↔ Physique-chimie 3e).
+function outilsClasse(classe, catalogue) {
+  const pc = classe.matiere?.slug === 'physique-chimie'
+  const autre = (pc ? catalogue.classes : catalogue.pc?.classes || []).find((c) => c.slug === classe.slug)
+  const carteAutre = autre ? [urlClasse(autre).slice(RACINE.length), pc ? 'cours' : 'physique', `${autre.matiere.titre} ${autre.court}`, `${autre.chapitres.length} chapitres : cours, fiches et exercices corrigés`] : null
+  const liste = ((pc ? OUTILS_PC_PAR_CLASSE : OUTILS_PAR_CLASSE)[classe.slug] || [])
+    .map((k) => (k === 'autreMatiere' ? carteAutre : OUTIL[k]))
+    .filter(Boolean)
   if (!liste.length) return ''
   return `<section class="rg-next rg-outils" aria-labelledby="outils-${classe.slug}">
     <p class="rg-next__title" id="outils-${classe.slug}">${icone('check')} Outils et fiches gratuits utiles en ${e(classe.court)}</p>
@@ -489,6 +511,7 @@ function outilsClasse(classe) {
 }
 
 function conseilsBlog(classe, articles) {
+  if (classe.matiere && classe.matiere.slug !== 'maths') return ''
   const liste = (BLOG_PAR_CLASSE[classe.slug] || []).map((s) => articles.find((a) => a.slug === s)).filter(Boolean)
   if (!liste.length) return ''
   return `<section class="rg-next rg-conseils" aria-labelledby="conseils-${classe.slug}">
@@ -511,12 +534,12 @@ export function pageClasse(classe, catalogue, articles = []) {
       </span>
     </li>`).join('')}</ul>
   </section>`).join('\n')
-  const memeCycle = catalogue.classes.filter((c) => c.cycle === classe.cycle)
+  const memeCycle = (classe.matiere?.slug === 'physique-chimie' ? catalogue.pc.classes : catalogue.classes).filter((c) => c.cycle === classe.cycle)
   return `<header class="rg-chap rg-chap--classe">
   <div class="rg-wrap">
     ${filAriane(etapesAriane(classe))}
     <p class="rg-kicker">Ressources gratuites · ${e(CYCLES.find((c) => c.cle === classe.cycle).titre)}</p>
-    <h1 class="rg-h1">Maths ${e(classe.court)} : cours, fiches et exercices corrigés</h1>
+    <h1 class="rg-h1">${e(classe.matiere?.titre || 'Maths')} ${e(classe.court)} : cours, fiches et exercices corrigés</h1>
     <p class="rg-lead">${e(classe.intro)}</p>
     <ul class="rg-stats">
       <li><strong>${nb}</strong> chapitres</li>
@@ -529,7 +552,7 @@ export function pageClasse(classe, catalogue, articles = []) {
 </header>
 <div class="rg-wrap rg-classe">
   ${themes}
-  ${outilsClasse(classe)}
+  ${outilsClasse(classe, catalogue)}
   ${conseilsBlog(classe, articles)}
   ${appelsAction(classe, null, 'ressources_classe')}
 </div>`
@@ -553,13 +576,19 @@ export function pageAccueil(catalogue, faq, blocs) {
       return classes.length ? ligne(cy.cle, cy.titre, classes.map((c) => ({
         titre: `Maths ${c.court}`, meta: pluriel(c.chapitres.length, 'chapitre', 'chapitres'), url: urlClasse(c)
       }))) : ''
+    }),
+    ...['college', 'lycee'].map((cycle) => {
+      const classes = (catalogue.pc?.classes || []).filter((c) => c.cycle === cycle)
+      return classes.length ? ligne(`pc-${cycle}`, `Physique-chimie (${cycle === 'college' ? 'collège' : 'lycée'})`, classes.map((c) => ({
+        titre: `Physique-chimie ${c.court}`, meta: pluriel(c.chapitres.length, 'chapitre', 'chapitres'), url: urlClasse(c)
+      }))) : ''
     })
   ].filter(Boolean).join('\n    ')
   return `<header class="rg-hero">
   <div class="rg-wrap rg-hero__inner">
     ${filAriane([['Accueil', '/'], ['Ressources gratuites', RACINE]])}
     <h1 class="rg-h1 rg-h1--hero">Cours de maths gratuits, du CP à la Terminale</h1>
-    <p class="rg-lead">Des cours complets et illustrés, des fiches de révision et des exercices corrigés pas à pas, conformes au programme de l’Éducation nationale. Choisis ta classe ou cherche une notion.</p>
+    <p class="rg-lead">Des cours complets et illustrés, des fiches de révision et des exercices corrigés pas à pas, conformes au programme de l’Éducation nationale. Et en physique-chimie, de la 5e à la Terminale. Choisis ta classe ou cherche une notion.</p>
     ${RECHERCHE}
     <ul class="rg-garanties">
       <li>${icone('check')}<span><strong>${t.cours}</strong> cours et <strong>${t.fiches}</strong> fiches</span></li>
@@ -605,6 +634,24 @@ export function pageRedirection(cible, nom = 'Ressources gratuites') {
 <meta http-equiv="refresh" content="0; url=${cible}"><script>location.replace(${JSON.stringify(cible)})</script></head>
 <body><p><a href="${cible}">${nom} OptiTAB</a></p></body></html>
 `
+}
+
+// Cours de physique-chimie par classe, en tête de la rubrique Physique-chimie.
+export function blocClassesPc(catalogue) {
+  const classes = catalogue.pc?.classes || []
+  if (!classes.length) return ''
+  return `<section class="rg-bloc" aria-labelledby="pc-classes-titre">
+    <h2 class="rg-bloc__titre" id="pc-classes-titre">Cours de physique-chimie par classe</h2>
+    <div class="rg-choix">
+    ${['college', 'lycee'].map((cycle) => {
+      const liste = classes.filter((c) => c.cycle === cycle)
+      return liste.length ? `<div class="rg-choix__ligne">
+      <h3 class="rg-choix__cycle" id="pc-choix-${cycle}">${cycle === 'college' ? 'Collège' : 'Lycée'}</h3>
+      <ul class="rg-choix__classes" aria-labelledby="pc-choix-${cycle}">${liste.map((c) => `<li><a href="${urlClasse(c)}"><strong>Physique-chimie ${e(c.court)}</strong><span>${pluriel(c.chapitres.length, 'chapitre', 'chapitres')}</span></a></li>`).join('')}</ul>
+    </div>` : ''
+    }).join('\n    ')}
+    </div>
+  </section>`
 }
 
 export { CLASSES }

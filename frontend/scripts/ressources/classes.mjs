@@ -70,4 +70,50 @@ export const CLASSES = [
   }
 ]
 
+// Matière de chaque page : adresse (/ressources-gratuites/<slug>/<classe>/),
+// mots du texte (« Cours de maths 3e », « Cours de physique-chimie 3e »).
+export const MATIERES = {
+  maths: { slug: 'maths', titre: 'Maths', texte: 'maths', programme: 'mathématiques', prof: 'Un prof de maths' },
+  'physique-chimie': { slug: 'physique-chimie', titre: 'Physique-chimie', texte: 'physique-chimie', programme: 'physique-chimie', prof: 'Un prof de physique-chimie' }
+}
+for (const c of CLASSES) c.matiere = MATIERES.maths
+
 export const CLASSE_PAR_NOM = new Map(CLASSES.map((c) => [c.nom, c]))
+
+// Physique-chimie, de la 5e à la Terminale (programme de l'Éducation nationale).
+// Mêmes adresses de classe que les maths, sous /ressources-gratuites/physique-chimie/.
+export const CLASSES_PC = [
+  {
+    nom: '5ème', slug: '5e', court: '5e', long: 'cinquième', cycle: 'college',
+    accroche: 'États de la matière, mélanges, circuits électriques, lumière et système solaire.',
+    intro: 'En 5e, la physique-chimie commence par la matière : masse et volume, états et changements d’état, mélanges et dissolution. On découvre aussi les circuits électriques, la propagation de la lumière, les ombres et les phases de la Lune. Chaque chapitre propose un cours illustré, une fiche de révision et des exercices corrigés.'
+  },
+  {
+    nom: '4ème', slug: '4e', court: '4e', long: 'quatrième', cycle: 'college',
+    accroche: 'Molécules, combustions, vitesse, loi d’Ohm, son et lumière.',
+    intro: 'En 4e, on passe aux atomes et aux molécules : composition de l’air, masse volumique, combustions et équations de réaction. On calcule une vitesse, on mesure intensité et tension, on découvre la loi d’Ohm, puis la propagation du son et de la lumière. Cours, fiches et exercices corrigés pour chaque chapitre.'
+  },
+  {
+    nom: '3ème', slug: '3e', court: '3e', long: 'troisième', cycle: 'college',
+    accroche: 'Atome, ions et pH, gravitation, énergie électrique : tout le programme du brevet.',
+    intro: 'En 3e, on prépare l’épreuve de sciences du brevet : constituants de l’atome, ions et pH, acides et métaux, gravitation et poids, énergie cinétique et sécurité routière, puissance et énergie électriques, signaux sonores et lumineux. Un cours complet, une fiche et des exercices corrigés par chapitre.'
+  },
+  {
+    nom: '2nde', slug: 'seconde', court: 'Seconde', long: 'Seconde', cycle: 'lycee',
+    accroche: 'La mole, les solutions, le principe d’inertie, les sons, la lumière et les lentilles.',
+    intro: 'En Seconde, la physique-chimie devient plus quantitative : modèle de l’atome, solutions aqueuses, quantité de matière (la mole), transformations physiques, chimiques et nucléaires. Côté physique : forces et principe d’inertie, sons, spectres lumineux, réfraction et lentilles minces, avec une première approche des incertitudes de mesure.'
+  },
+  {
+    nom: '1ère', slug: 'premiere', court: 'Première', long: 'Première', cycle: 'lycee',
+    accroche: 'Oxydoréduction, titrages, chimie organique, énergie mécanique, ondes et photons (spécialité).',
+    intro: 'En Première (spécialité physique-chimie), on étudie l’avancement d’une réaction, les dosages et titrages, l’oxydoréduction, les schémas de Lewis et la chimie organique. En physique : champs et interactions, fluides au repos, travail et énergie mécanique, ondes mécaniques, lentilles, couleurs et photons. Chaque chapitre : un cours rigoureux, une fiche et des exercices corrigés.'
+  },
+  {
+    nom: 'Terminale', slug: 'terminale', court: 'Terminale', long: 'Terminale', cycle: 'lycee',
+    accroche: 'Acide-base, cinétique, lois de Newton, thermodynamique, ondes : tout le bac.',
+    intro: 'En Terminale (spécialité physique-chimie), on prépare le bac : acides et bases, titrages, cinétique chimique, équilibres et piles, synthèse organique. En physique : deuxième loi de Newton et mouvements dans un champ, gaz parfait et thermodynamique, diffraction, interférences, effet Doppler, lunette astronomique et circuit RC. Un cours complet, une fiche et des exercices corrigés par chapitre.'
+  }
+]
+for (const c of CLASSES_PC) c.matiere = MATIERES['physique-chimie']
+
+export const CLASSE_PC_PAR_NOM = new Map(CLASSES_PC.map((c) => [c.nom, c]))

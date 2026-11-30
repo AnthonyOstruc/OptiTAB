@@ -66,7 +66,16 @@ const CHAPITRES = {
   'Orthogonalité et distances dans l’espace': 'Orthogonalité et distances',
   'Concentration, loi des grands nombres': 'Loi des grands nombres',
   'Algorithmes du programme de Terminale': 'Algorithmes du programme',
-  'Schéma de Bernoulli et loi binomiale': 'Bernoulli et loi binomiale'
+  'Schéma de Bernoulli et loi binomiale': 'Bernoulli et loi binomiale',
+  // Physique-chimie (titres de la base, apostrophes droites comprises)
+  'Atomes, molécules et transformations chimiques': 'Atomes, molécules et réactions chimiques',
+  'Schémas de Lewis, géométrie et polarité': 'Schémas de Lewis et polarité',
+  'Molécules organiques et spectroscopie infrarouge': 'Molécules organiques et spectres IR',
+  'Énergie potentielle et énergie mécanique': 'Énergie potentielle et mécanique',
+  'Titrages pH-métriques et conductimétriques': 'Titrages pH et conductimétrie',
+  "Équilibre chimique et sens d'évolution": 'Équilibre chimique et évolution',
+  'Mouvement dans un champ de gravitation': 'Champ de gravitation et satellites',
+  'Premier principe de la thermodynamique': '1er principe de la thermodynamique'
 }
 
 // Titres complets fabriqués ailleurs (accueil des ressources).
@@ -74,7 +83,7 @@ const PAGES = {
   'Cours de maths gratuits du CP à la Terminale : cours, fiches, exercices corrigés': 'Cours de maths gratuits du CP à la Terminale'
 }
 
-const SUFFIXE = / – ((?:Cours de maths|Fiche de révision|Exercices corrigés) .+)$/
+const SUFFIXE = / – ((?:Cours de maths|Cours de physique-chimie|Physique-chimie|Fiche de révision|Exercices corrigés) .+)$/
 
 // Règle de secours : sous-titre retiré, puis découpe aux virgules.
 function raccourcir(tete, fin) {

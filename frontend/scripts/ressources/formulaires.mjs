@@ -181,12 +181,12 @@ RUBRIQUES.physique = {
   racine: `${RACINE}physique-chimie/`,
   court: 'Physique-chimie',
   titre: 'Physique-chimie',
-  titreH1: 'Physique-chimie : formules et fiches gratuites',
+  titreH1: 'Physique-chimie : cours, formules et fiches gratuits',
   kicker: 'Physique-chimie',
-  lead: 'Les formules de physique-chimie à connaître, expliquées une à une : le sens de chaque lettre et son unité, un exemple corrigé et le piège à éviter. À consulter ou à imprimer.',
+  lead: 'Les cours de physique-chimie de la 5e à la Terminale, avec leur fiche de révision et des exercices corrigés pas à pas. Et les formules à connaître, expliquées une à une : le sens de chaque lettre et son unité, un exemple corrigé et le piège à éviter.',
   accroche: 'Les formules à connaître, expliquées une à une avec leurs unités, un exemple corrigé et le piège à éviter.',
-  titreSeo: 'Physique-chimie : formules et fiches de révision gratuites',
-  description: 'Tableau périodique interactif et formules de physique-chimie expliquées, du collège à la prépa : brevet, mécanique, électricité, mole, concentration.',
+  titreSeo: 'Physique-chimie : cours, exercices corrigés et formules gratuits',
+  description: 'Cours de physique-chimie gratuits de la 5e à la Terminale, fiches et exercices corrigés, tableau périodique interactif et formules expliquées jusqu’à la prépa.',
   typeRessource: ['Formulaire', 'Fiche de révision'],
   autres: 'Les autres fiches de physique-chimie',
   imprimer: 'Imprimer le formulaire',
@@ -647,7 +647,8 @@ export function pageFormulaire(f, rendu, formulaires) {
 }
 
 // Page d'une rubrique (liste de ses pages).
-export function pageFormulaires(liste, categorie = 'formulaire') {
+// avant : HTML placé en tête de la page (cours par classe de la rubrique Physique-chimie).
+export function pageFormulaires(liste, categorie = 'formulaire', avant = '') {
   const r = RUBRIQUES[categorie]
   // Rubrique découpée en sections (maternelle : grande, moyenne, petite
   // section) : un titre par section qui a des pages, puis une ligne « bientôt ».
@@ -674,6 +675,7 @@ export function pageFormulaires(liste, categorie = 'formulaire') {
   </div>
 </header>
 <div class="rg-wrap fm-hub fm-hub--${categorie}">
+  ${avant}
   ${grille}
   ${r.bientot ? `<p class="fm-bientot">${e(r.bientot)}</p>` : ''}
   ${appelFinal(r, `ressources_${r.dossier}`)}

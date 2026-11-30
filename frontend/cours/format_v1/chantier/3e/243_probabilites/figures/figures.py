@@ -354,3 +354,155 @@ def de_contraire():
 
 
 FIGURES["cours_de_contraire"] = de_contraire()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _f(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+PETIT = r"\otRegular\fontsize{9}{10}\selectfont"
+ORANGE = "otOrange!85!black"
+
+
+def _cases(vals, verts=(), oranges=(), w=.7, bas=None, haut=None, gap=.12):
+    """Rangée de cartes/faces numérotées ; vertes = favorables."""
+    s = []
+    for i, v in enumerate(vals):
+        x = i * (w + gap)
+        if v in verts:
+            fond, bord, tx = "otGreen!35", "otGreenDark", "otGreenDark"
+        elif v in oranges:
+            fond, bord, tx = "otOrange!20", ORANGE, ORANGE
+        else:
+            fond, bord, tx = "white", "otNavy", "otInk"
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt,rounded corners=3pt] (%s,0) rectangle (%s,%s);" % (fond, bord, _f(x), _f(x + w), _f(w * 1.15)))
+        s.append(r"\node[text=%s] at (%s,%s) {$%s$};" % (tx, _f(x + w / 2), _f(w * .575), v))
+    L = len(vals) * (w + gap) - gap
+    if haut:
+        s.append(r"\node[anchor=south,text=otNavy,font=%s] at (%s,%s) {%s};" % (PETIT, _f(L / 2), _f(w * 1.15 + .08), haut))
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.12) {%s};" % (_f(L / 2), bas))
+    return _tz(*s)
+
+
+def _jeu32(verts, oranges=(), bas=None):
+    """Le jeu de 32 cartes : 4 couleurs (lignes) × 8 hauteurs (colonnes)."""
+    haut = ["7", "8", "9", "10", "V", "D", "R", "A"]
+    coul = [(r"$\heartsuit$", "otRed!80!black"), (r"$\diamondsuit$", "otRed!80!black"), (r"$\spadesuit$", "otInk"), (r"$\clubsuit$", "otInk")]
+    s, w, h = [], .58, .5
+    for j, hv in enumerate(haut):
+        s.append(r"\node[text=otMuted,font=%s] at (%s,.25) {%s};" % (PETIT, _f(.7 + j * w + w / 2), hv))
+    for i, (sym, c) in enumerate(coul):
+        y = -i * h - h
+        s.append(r"\node[text=%s] at (.35,%s) {%s};" % (c, _f(y + h / 2), sym))
+        for j, hv in enumerate(haut):
+            x = .7 + j * w
+            k = (i, j)
+            fond = "otGreen!40" if k in verts else ("otOrange!30" if k in oranges else "white")
+            s.append(r"\filldraw[fill=%s,draw=otNavy!50,line width=.4pt] (%s,%s) rectangle (%s,%s);" % (fond, _f(x), _f(y), _f(x + w), _f(y + h)))
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,%s) {%s};" % (_f(.7 + 4 * w), _f(-4 * h - .12), bas))
+    return _tz(*s)
+
+
+def _barre(parts, W=8.0, h=.6, haut=None, bas=None):
+    """parts = [(nombre, couleur, texte)], largeur proportionnelle (minimum lisible)."""
+    tot = sum(p for p, _, _ in parts)
+    s, x = [], 0.0
+    for p, c, t in parts:
+        w = W * p / tot
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % (c, _f(x), _f(x + w), _f(h)))
+        if t:
+            s.append(r"\node[anchor=north,text=otInk,font=%s,align=center] at (%s,-.08) {%s};" % (PETIT, _f(x + w / 2), t))
+        x += w
+    if haut:
+        s.append(r"\node[anchor=south,text=otNavy,font=%s] at (%s,%s) {%s};" % (PETIT, _f(W / 2), _f(h + .08), haut))
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.65) {%s};" % (_f(W / 2), bas))
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- cours
+_s = [r"\draw[otMuted,line width=.8pt] (0,0) -- (8,0);"]
+for _x, _t, _p in ((0, r"impossible", "0"), (4, r"une chance sur deux", r"\dfrac{1}{2}"), (8, r"certain", "1")):
+    _s += [r"\draw[otNavy,line width=.8pt] (%s,-.12) -- (%s,.12);" % (_f(_x), _f(_x)),
+           r"\node[anchor=north,text=otNavy] at (%s,-.15) {$%s$};" % (_f(_x), _p),
+           r"\node[anchor=south,text=otMuted,font=%s] at (%s,.18) {%s};" % (PETIT, _f(_x), _t)]
+_s.append(r"\shade[left color=otSky,right color=otGreen!50] (0,-.05) rectangle (8,.05);")
+FIGURES["tr_cours_echelle"] = _tz(*_s)
+FIGURES["tr_cours_incompatibles"] = _tz(
+    r"\draw[otNavy,line width=.9pt,fill=otSky,fill opacity=.6] (0,0) ellipse (1.0 and .7);", r"\node[text=otNavy] at (0,0) {$A$};",
+    r"\draw[%s,line width=.9pt,fill=otOrange!25,fill opacity=.6] (2.4,0) ellipse (1.0 and .7);" % ORANGE, r"\node[text=%s] at (2.4,0) {$B$};" % ORANGE,
+    r"\node[anchor=north,text=otGreenDark,font=%s,align=center] at (1.2,-.85) {incompatibles :\\aucune issue commune};" % PETIT,
+    r"\draw[otNavy,line width=.9pt,fill=otSky,fill opacity=.6] (5.4,0) ellipse (1.0 and .7);",
+    r"\draw[%s,line width=.9pt,fill=otOrange!25,fill opacity=.6] (6.6,0) ellipse (1.0 and .7);" % ORANGE,
+    r"\node[text=otNavy] at (5.0,0) {$A$};", r"\node[text=%s] at (7.0,0) {$B$};" % ORANGE,
+    r"\node[anchor=north,text=%s,font=%s,align=center] at (6.0,-.85) {pas incompatibles :\\une partie commune};" % (ORANGE, PETIT))
+FIGURES["tr_cours_sans_remise"] = urne([("otRed", 2, "$2$ boules rouges"), ("otNavy", 2, "$2$ boules bleues")]).replace(
+    r"\end{tikzpicture}", r"\node[anchor=west,text=otGreenDark,font=\otRegular\fontsize{9}{10}\selectfont,align=left] at (2.2,1.1) {après une rouge\\non remise :\\il reste $4$ boules};" + "\n" + r"\end{tikzpicture}")
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2338"] = _cases([1, 2, 3, 4, 5, 6], haut=r"les six faces du dé, équiprobables")
+FIGURES["tr_en2340"] = _cases(list(range(1, 13)), w=.58, gap=.1, haut=r"douze cartes numérotées de $1$ à $12$")
+FIGURES["tr_en2349"] = urne([("otRed", 6, "$6$ boules rouges"), ("otMuted!50", 4, "$b$ boules bleues (nombre inconnu)")])
+FIGURES["tr_en2355"] = _barre([(1, "otGreen!60", ""), (4, "otGreen!45", ""), (15, "otGreen!30", ""), (180, "white", "")],
+                              haut=r"$200$ billets : $1$ vélo, $4$ livres, $15$ stylos, les autres perdants")
+FIGURES["tr_en2357"] = _tz(r"\filldraw[fill=otOrange!20,draw=%s,line width=.9pt,rounded corners=3pt] (0,0) rectangle (1.0,1.0);" % ORANGE,
+                           r"\node[text=%s] at (.5,.5) {$6$};" % ORANGE, r"\node[anchor=north,text=%s] at (.5,-.08) {$\dfrac{1}{4}$};" % ORANGE,
+                           *[r"\filldraw[fill=white,draw=otNavy,line width=.8pt,rounded corners=3pt] (%s,0) rectangle (%s,1.0);" % (_f(1.4 + k * 1.15), _f(2.4 + k * 1.15)) for k in range(5)],
+                           *[r"\node[text=otNavy] at (%s,.5) {$%d$};" % (_f(1.9 + k * 1.15), k + 1) for k in range(5)],
+                           r"\node[anchor=north,text=otNavy,font=\otRegular\fontsize{9}{10}\selectfont] at (4.275,-.12) {même probabilité chacune};")
+
+# ---------------------------------------------------------------- corrigés
+FIGURES["tr2338_q2"] = _cases([1, 2, 3, 4, 5, 6], verts=(2, 4, 6), bas=r"$3$ faces paires sur $6$ : $\dfrac{3}{6} = \dfrac{1}{2}$")
+FIGURES["tr2338_q4"] = _cases([1, 2, 3, 4, 5, 6], verts=(2, 3, 5), bas=r"premiers : $2$, $3$, $5$ ($1$ n’est pas premier) : $\dfrac{3}{6}$")
+_balls = [("otRed", "R")] * 5 + [("otNavy", "B")] * 3 + [("otGreen", "V")] * 2
+FIGURES["tr2339_q2"] = _tz(*[r"\fill[%s] (%s,0) circle (.25);" % (c, _f(i * .62)) for i, (c, _) in enumerate(_balls)],
+                           r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otGreenDark,line width=.8pt] (-.25,-.35) -- (2.73,-.35);",
+                           r"\node[anchor=north,text=otGreenDark] at (2.8,-.65) {$5$ rouges sur $10$ boules : $\dfrac{5}{10} = \dfrac{1}{2}$};")
+# 30/11 : \strut (mots alignés) et 5 pt entre le mot et la fraction, qui se touchaient
+FIGURES["tr2339_q5"] = _barre([(5, "otRed!45", r"\strut rouge\\[5pt]$\dfrac{5}{10}$"), (3, "otNavy!35", r"\strut bleue\\[5pt]$\dfrac{3}{10}$"),
+                               (2, "otGreen!45", r"\strut verte\\[5pt]$\dfrac{2}{10}$")],
+                              haut=r"ce sont les $10$ boules qui sont équiprobables", bas=r"\\[26pt]trois couleurs, mais pas trois parts égales")
+FIGURES["tr2340_q1"] = _cases(list(range(1, 13)), verts=(2, 4, 6, 8, 10, 12), w=.58, gap=.1, bas=r"$A$ : les $6$ nombres pairs (en vert)")
+FIGURES["tr2340_q4"] = _cases(list(range(1, 13)), verts=(5, 10), oranges=(3, 6, 9, 12), w=.58, gap=.1,
+                              bas=r"$B$ (vert) et $C$ (orange) n’ont aucune carte commune : incompatibles")
+FIGURES["tr2342_q5"] = arbre(pieces({"PF", "FP", "FF"}), "corrige", L=2.0, dy=0.85, ecarts={1: 0.25}, titres=TL)
+FIGURES["tr2343_q1"] = _barre([(46, "otGreen!40", r"face : $46$"), (54, "otSky", r"pile : $54$")], haut=r"$100$ lancers",
+                              bas=r"\\[14pt]fréquence $0{,}46$, proche de la probabilité $0{,}5$")
+FIGURES["tr2348_q5"] = grille(D6, D6, som, {(a, b) for a in D6 for b in D6 if (a == 6) != (b == 6)}, "premier dé", "second dé")
+FIGURES["tr2349_q3"] = _tz(r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk] (p0) at (0,0) {$\dfrac{6}{6 + b} = \dfrac{2}{5}$};",
+                           r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk] (p1) at (0,-1.6) {$6 \times 5 = 2(6 + b)$, soit $30 = 12 + 2b$};",
+                           r"\node[draw=otGreenDark,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otGreenDark] (p2) at (0,-3.0) {$2b = 18$, donc $b = 9$};",
+                           r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p0.south) -- (p1.north);",
+                           r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p1.south) -- (p2.north);",
+                           r"\node[anchor=west,text=%s,font=%s] at (.25,-.82) {produits en croix};" % (ORANGE, PETIT))
+FIGURES["tr2350_q2"] = grille(C4, C4, lambda a, b: f"{a}{b}", {(a, b) for a in C4 for b in C4 if a != b}, "premier chiffre", "second chiffre")
+FIGURES["tr2351_q2"] = _jeu32({(i, j) for i in range(4) for j in (6, 7)}, bas=r"$4$ rois $+$ $4$ as $= 8$ cartes : $\dfrac{8}{32} = \dfrac{1}{4}$")
+FIGURES["tr2351_q4"] = _jeu32({(2, j) for j in range(8)} | {(i, 7) for i in range(4)},
+                              bas=r"$8$ piques $+$ $4$ as $-$ l’as de pique compté deux fois : $\dfrac{11}{32}$")
+FIGURES["tr2352_q5"] = grille(D6, D6, som, {(a, b) for a in D6 for b in D6 if (a + b) % 2 == 0}, "dé de Léa", "dé de Tom")
+FIGURES["tr2355_q3"] = _barre([(20, "otGreen!45", r"gagnants : $20$"), (180, "white", r"perdants : $180$")], haut=r"$200$ billets",
+                              bas=r"\\[14pt]$1 + 4 + 15 = 20$ gagnants : $\dfrac{20}{200} = \dfrac{1}{10}$")
+FIGURES["tr2357_q2"] = _barre([(5, "otOrange!40", r"$6$\\$\dfrac{1}{4}$")] + [(3, "otSky", r"$%d$\\$\dfrac{3}{20}$" % k) for k in range(1, 6)],
+                              haut=r"total $= 1$ : $\dfrac{1}{4} + 5 \times \dfrac{3}{20} = \dfrac{5}{20} + \dfrac{15}{20}$")
+FIGURES["tr2357_q5"] = _tz(r"\node[anchor=east,text=otInk] at (-.15,.2) {attendu};", r"\fill[otNavy!55] (0,0) rectangle (6.0,.42);",
+                           r"\node[anchor=west,text=otInk,font=%s] at (6.1,.2) {$100$};" % PETIT,
+                           r"\node[anchor=east,text=otInk] at (-.15,-.55) {obtenu};", r"\fill[otGreen!70] (0,-.75) rectangle (5.88,-.33);",
+                           r"\node[anchor=west,text=otInk,font=%s] at (6.0,-.55) {$98$};" % PETIT,
+                           r"\node[anchor=north,text=otGreenDark] at (3.0,-.95) {$\dfrac{98}{400} = 0{,}245$, très proche de $0{,}25$ : cohérent};")
+
+_s = [r"\filldraw[fill=otOrange!30,draw=otNavy,line width=.6pt] (0,0) rectangle (2.0,.7);", r"\node[text=%s] at (1.0,.35) {face $6$};" % ORANGE,
+      r"\node[anchor=north,text=%s] at (1.0,-.08) {$\dfrac{1}{4} = \dfrac{5}{20}$};" % ORANGE]
+for _k in range(5):
+    _x = 2.0 + _k * 1.2
+    _s += [r"\filldraw[fill=otSky,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,.7);" % (_f(_x), _f(_x + 1.2)),
+           r"\node[text=otNavy] at (%s,.35) {$%d$};" % (_f(_x + .6), _k + 1),
+           r"\node[anchor=north,text=otNavy] at (%s,-.08) {$\dfrac{3}{20}$};" % _f(_x + .6)]
+_s.append(r"\node[anchor=north,text=otGreenDark] at (4.0,-1.0) {$\dfrac{5}{20} + 5 \times \dfrac{3}{20} = \dfrac{20}{20} = 1$ : le total fait bien $1$};")
+FIGURES["tr2357_q2"] = _tz(*_s)

@@ -1,5 +1,6 @@
 import { normalizePathname } from '../composables/useDynamicSeo.js'
 import { vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout } from './vitrineContent.js'
+import { coursSeoDescription, coursSeoTitre } from './vitrineCoursParticuliers.js'
 
 export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
   // Accueil : titre et description suivent la liste des matières (config/vitrineContent.js).
@@ -14,9 +15,8 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     searchIntent: 'apprendre'
   },
   '/cours-particuliers': {
-    title: 'Cours particuliers en ligne : maths, physique-chimie, informatique | OptiTAB',
-    description:
-      'Cours particuliers en visio avec Anthony, ingénieur ISAE-SUPAERO, du collège à la prépa. Premier échange gratuit, sans engagement, dès 30 € de l’heure.',
+    title: coursSeoTitre,
+    description: coursSeoDescription,
     type: 'service',
     level: 'college a prepa',
     subject: 'mathematiques',

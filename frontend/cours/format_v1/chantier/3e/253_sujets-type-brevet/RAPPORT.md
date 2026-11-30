@@ -145,3 +145,11 @@ Vérifié : les sujets ont leurs figures ; parties V à VII du cours (temps, pi�
 
 ## Passe finale — 18/11 10 h 26
 10 sujets relus en entier, 939 contrôles : tous justes ; 5 « erreurs » écrites comme de fausses égalités réécrites (sujets 01, 02, 07, 09 ×2) ; méthode + étape (sujet 05 Ex1 Q2, sujet 09 Ex2 Q2) ; roue du sujet 02 refaite (flèche sur une limite) ; 80 schémas conformes
+
+## Transition texte → images — 29/11 08 h 14
+Aucun doublon : les 10 sujets sont distincts et couvrent tout le programme (automatismes, géométrie, fonctions, statistiques et probabilités, grandeurs, algorithmique). Méthode, étape et erreur fréquente ajoutées partout où elles manquaient (233 questions) ; 60 schémas de corrigés (barres de fractions et de pourcentages, horloges, droites graduées, tableaux, calculs pas à pas), soit 0,33 image par question ; cours allégé (9 303 car.) avec 4 schémas de plus (8) ; fiche « l'essentiel du jour J » allégée (6 445 car.) avec 2 images de plus (4) : exception au plafond des fiches (résumé de tout le programme), inscrite dans controle_pedagogie.py. En-têtes « Partie 1 : Automatismes » des corrigés renommés « Automatismes : partie 1 » (ce n'est pas une question).
+
+## Revue des schémas du 30/11
+
+- brevet_3e_s07_roue (énoncé et corrigé) : figure agrandie (0,062 → 0,084 cm par m) : « 60° » touchait l'équerre de H et la lettre P touchait le cercle. REVUE 3D : maison du sujet 9 en perspective 55° / 0,5 (à 40°, [AD] et [AS] se confondaient), D replacé, triangle SOM écarté du « 8 m ».
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

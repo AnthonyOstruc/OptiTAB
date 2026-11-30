@@ -9,6 +9,8 @@
 // (site local lancé) pour que la version lue par Google suive.
 // Chiffres de la base au 2026-11-27 (chapitres et exercices actifs).
 
+import { coursMatieresEnTexte, coursPortee } from './vitrineCoursParticuliers.js'
+
 // `niveau` = niveau_nom en base ; `note` = examen de fin d'année, affiché en petit.
 const classe = (niveau, libelle, chapitres, exercices, extra = {}) => ({ niveau, libelle, chapitres, exercices, ...extra })
 
@@ -162,9 +164,10 @@ export const vitrineSeoAccueil = {
   organisation: `Cours en ligne de ${matieresAvecPortee} : cours, fiches de synthèse et exercices corrigés pas à pas, et cours particuliers.`
 }
 
-// Titre et description de la page Tarifs.
+// Titre et description de la page Tarifs. « 3,99 € » = la formule la moins chère du
+// catalogue (pass 1 jour au 2026-11-30) : à corriger ici si ce prix change.
 export const vitrineSeoTarifs = {
-  titre: `Tarifs : ${matieresEnTexte} dès 3,99 € | OptiTAB`,
+  titre: `Tarifs : cours de ${matieresEnTexte} dès 3,99 € | OptiTAB`,
   description: `Un seul abonnement pour toute ta classe, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))} : cours, fiches et exercices corrigés pas à pas. Dès 3,99 €, sans engagement.`
 }
 
@@ -222,6 +225,90 @@ export const vitrineFormules = [
   }
 ]
 
+// ---------- Formules payantes (page Tarifs et accueil) ----------
+// Les prix, les noms et le paiement viennent du serveur (/api/subscriptions/plans/,
+// réglés dans l'administration) : un prix changé là-bas change partout.
+// Ici, seulement le texte de chaque carte, retrouvé par la clé « mode:période:type »
+// de la formule. Une formule absente de cette liste s'affiche quand même, avec les
+// avantages saisis dans l'administration.
+// Textes repris des avantages du catalogue le 2026-11-30 (hebdomadaire 4,99 €,
+// mensuel 7,99 €, Accompagné 39 €, Suivi VIP 85 €, pass 1 jour 3,99 €, pass annuel 79,99 €).
+const POINTS_CLASSE = [
+  'Toute ta classe, dans toutes les matières',
+  'Cours, fiches et exercices corrigés pas à pas',
+  'Suivi de ta progression'
+]
+
+export const vitrineOffres = {
+  // Formule mise en avant (« Recommandé »). Une seule ligne à changer pour en choisir une autre.
+  // Pas de « Le plus populaire » : au 2026-11-30, c'était faux pour l'Accompagné (aucun abonné).
+  recommandee: 'subscription:monthly:basic',
+  textes: {
+    'subscription:weekly:basic': {
+      pourQui: 'Pour réviser un contrôle',
+      points: POINTS_CLASSE
+    },
+    'subscription:monthly:basic': {
+      pourQui: 'Pour progresser toute l’année',
+      points: POINTS_CLASSE,
+      // « soit environ 0,26 € par jour » (prix × 12 / 365)
+      parJour: true
+    },
+    'subscription:monthly:accompagne': {
+      pourQui: 'Avec un professeur qui répond à tes questions',
+      inclut: 'Tout le contenu de ta classe, plus :',
+      points: ['Questions illimitées à un professeur, par WhatsApp ou e‑mail', 'Aide à la correction de tes exercices']
+    },
+    'subscription:monthly:particuliers': {
+      pourQui: 'Avec des cours particuliers chaque mois',
+      inclut: 'Toute la formule Accompagné, plus :',
+      points: ['2 séances de cours particulier par mois', 'Horaires choisis avec toi']
+    },
+    'one_time:daily:premium': {
+      pourQui: 'Toute ta classe pendant 24 h, pour un contrôle demain'
+    },
+    'one_time:yearly:basic': {
+      pourQui: 'Toute ta classe pendant 12 mois',
+      // « soit 6,67 € par mois » (prix / 12)
+      parMois: true
+    }
+  }
+}
+
+// « Inclus dans chaque formule » (page Tarifs).
+export const vitrineInclus = [
+  {
+    icone: 'classe',
+    titre: 'Toute ta classe, toutes les matières',
+    texte: `Tous les chapitres du programme officiel, en ${matieresEnTexte} selon ta classe.`
+  },
+  {
+    icone: 'cours',
+    titre: 'Des cours complets',
+    texte: 'L’essentiel de chaque chapitre, expliqué simplement, avec des exemples et des schémas.'
+  },
+  {
+    icone: 'fiche',
+    titre: 'Une fiche par chapitre',
+    texte: 'Les définitions, propriétés et méthodes à retenir, pour réviser vite avant un contrôle.'
+  },
+  {
+    icone: 'exercices',
+    titre: `${centaines(TOTAL_EXERCICES)}+ exercices corrigés`,
+    texte: 'Chaque correction est détaillée étape par étape, de l’application au sujet type contrôle.'
+  },
+  {
+    icone: 'progression',
+    titre: 'Ta progression',
+    texte: 'Ce qui est acquis, ce qui reste à revoir, et de l’XP à chaque exercice réussi.'
+  },
+  {
+    icone: 'ecrans',
+    titre: 'Sur tous tes écrans',
+    texte: 'Ordinateur, tablette et téléphone, directement dans le navigateur. Rien à installer.'
+  }
+]
+
 // Les questions « Quelle formule choisir ? », « Est-ce que je peux essayer
 // gratuitement ? », « Puis-je annuler à tout moment ? » et « Le paiement est-il
 // sécurisé ? » sont reprises par la page Tarifs : garder leur intitulé.
@@ -242,7 +329,7 @@ export const vitrineFaq = [
   {
     question: 'Quelle formule choisir ?',
     answer:
-      'Le pass 24 h dépanne avant un contrôle. L’abonnement hebdomadaire convient pour réviser quelques jours. Le mensuel est le plus avantageux dès que tu travailles plus de deux semaines. La formule Accompagné ajoute des questions illimitées à un professeur par WhatsApp ou e‑mail.'
+      'Le mensuel convient à la plupart des élèves : toute la classe, sans engagement. L’hebdomadaire et le pass 24 h dépannent avant un contrôle. Le pass annuel revient le moins cher sur toute l’année. La formule Accompagné ajoute des questions illimitées à un professeur, par WhatsApp ou e‑mail ; le Suivi VIP y ajoute deux séances de cours particulier par mois.'
   },
   {
     question: 'Puis-je annuler à tout moment ?',
@@ -267,7 +354,7 @@ export const vitrineFaq = [
   {
     question: 'Proposez-vous des cours particuliers ?',
     answer:
-      'Oui : des cours particuliers en ligne en maths, physique-chimie et informatique, du collège aux classes préparatoires, avec un professeur expérimenté.',
+      `Oui : des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}, avec un professeur expérimenté.`,
     lien: { texte: 'Voir les cours particuliers et leurs tarifs', href: '/cours-particuliers' }
   },
   {
@@ -277,6 +364,31 @@ export const vitrineFaq = [
   }
 ]
 
+// Questions de la page Tarifs (affichées et reprises dans ses données structurées) :
+// quatre questions de l'accueil, au mot près, et trois propres aux tarifs.
+const questionAccueil = (debut) => vitrineFaq.find((item) => item.question.startsWith(debut))
+
+export const vitrineFaqTarifs = [
+  questionAccueil('Quelle formule choisir'),
+  {
+    question: 'Quelle différence entre un abonnement et un pass ?',
+    answer:
+      'L’abonnement se renouvelle chaque semaine ou chaque mois, jusqu’à ce que tu l’arrêtes depuis ton compte. Le pass est un paiement unique, pour 24 heures ou pour 12 mois, sans renouvellement. Les deux ouvrent toute ta classe, dans toutes les matières.'
+  },
+  questionAccueil('Est-ce que je peux essayer'),
+  {
+    question: 'Un abonnement donne accès à quelle classe ?',
+    answer: `À une classe, que tu choisis au moment du paiement : tous ses chapitres sont débloqués, dans toutes les matières (${matieresEnTexte} selon la classe), avec leurs cours, fiches et exercices corrigés. Pour une autre classe, il faut une autre souscription.`
+  },
+  questionAccueil('Puis-je annuler'),
+  questionAccueil('Le paiement est-il sécurisé'),
+  {
+    question: 'Faut-il créer un compte avant de payer ?',
+    answer:
+      'Non. Si tu n’as pas encore de compte, il est créé automatiquement avec l’adresse e‑mail saisie sur la page de paiement.'
+  }
+].filter(Boolean)
+
 export const vitrineContact = {
   email: 'contact@optitab.net',
   whatsapp: '33764040251',
@@ -285,11 +397,10 @@ export const vitrineContact = {
 }
 
 // Liens de l'en-tête (ordinateur) : uniquement de vraies pages, jamais des ancres
-// de l'accueil (elles font sauter le visiteur dans la page et Google les ignore).
-// « Cours particuliers » reste : page à part, utile aux visiteurs et aux sous-liens Google.
-export const vitrineAncres = [
-  { texte: 'Cours particuliers', navName: 'tutoring', page: '/cours-particuliers' }
-]
+// de l'accueil. VIDE depuis le 30/11 (choix du propriétaire) : l'en-tête ne garde que
+// « Se connecter » et « S'abonner », pour que l'action mise en avant soit l'abonnement.
+// Les cours particuliers restent reliés par le pied de page, les tarifs et la FAQ.
+export const vitrineAncres = []
 
 export const vitrineFooter = {
   accroche: `La plateforme de cours en ligne en ${matieresEnTexte}, du CP à la Terminale : cours, fiches de synthèse et exercices corrigés pas à pas.`,
@@ -309,7 +420,6 @@ export const vitrineFooter = {
       liens: [
         { texte: 'Tarifs', lien: '/tarifs' },
         { texte: 'Cours particuliers', lien: '/cours-particuliers' },
-        { texte: 'Diagnostic gratuit', lien: '/diagnostic-maths-gratuit' },
         { texte: 'Blog', lien: '/blog' },
         { texte: 'À propos', lien: '/about' },
         { texte: 'Contact', lien: '/contact' }

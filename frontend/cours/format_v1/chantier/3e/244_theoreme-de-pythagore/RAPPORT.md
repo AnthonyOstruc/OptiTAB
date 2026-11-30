@@ -43,3 +43,11 @@ Programme du cycle 4 : théorème de Pythagore, réciproque, triangle non rectan
 
 ## Passe finale — 18/11 10 h 04
 cours + fiche (« √(a²+b²) = a + b » réécrit) ; 3 erreurs fréquentes réécrites (2360, 2366, 2379) ; erreur fréquente ajoutée (2365) ; méthode + étape ajoutées à 19 questions ; 50 schémas vérifiés, conformes ; calculs tous justes
+
+## Transition texte → images — 29/11 19 h 23
+Chapitre déjà très illustré (100 % des énoncés) : dosage 3e atteint avec 0,32 image par question (2 schémas ajoutés aux corrigés), 8 figures au cours (choisir additionner ou soustraire, méthode de la réciproque) ; cours complété (modèle de rédaction, triplets pythagoriciens) : 6 020 caractères. Méthode, étapes et erreur fréquente à chaque question (457 caractères par question) ; 7 « À retenir ». Retirés car en double : 2372 (= 2363, 2364), 2371 et 2374 (= 2367, 2378). 18 exercices. Programme vérifié : hypoténuse, calcul d'un côté, valeur exacte et arrondie, réciproque et contraposée, repère, espace, situations concrètes.
+
+## Revue des schémas du 30/11
+
+- ex2379 (énoncé et corrigé) : « P » à gauche et « port » sous le point (collés l'un sur l'autre). REVUE 3D : pavé 2376 à l'échelle (4 × 3 × 12) ; diagonale intérieure [EC] en pointillés dans le corrigé.
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

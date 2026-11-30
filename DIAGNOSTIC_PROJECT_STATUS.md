@@ -1,5 +1,7 @@
 # Projet Landing Diagnostic Maths Gratuit — État d'avancement
 
+> **Abandonné le 2026-11-30** : le propriétaire a jugé la page « Diagnostic gratuit » inutile. Page, page de remerciement, lien du pied de page et entrée du plan du site supprimés ; `/diagnostic-maths-gratuit` et `/diagnostic-merci` redirigent vers l'accueil. Le point d'entrée du serveur (`/api/newsletter/diagnostic-lead/`) est resté en place. Document gardé pour l'historique.
+
 > **Objectif :** capturer des leads (élèves + parents) en échange d'un diagnostic
 > personnalisé gratuit, puis convertir via une séquence email de 5 messages.
 

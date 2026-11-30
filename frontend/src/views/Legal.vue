@@ -2,11 +2,14 @@
   <LegalPage
     title="Mentions légales"
     intro="Qui édite le site OptiTAB, qui l’héberge et comment nous joindre."
-    updated="2 novembre 2026"
+    :updated="legalInfo.miseAJour"
   >
     <section id="editeur">
       <h2>Éditeur du site</h2>
-      <p>Le site <strong>{{ legalInfo.site }}</strong> est édité sous la marque <strong>{{ legalInfo.marque }}</strong>.</p>
+      <p>
+        Le site <strong>{{ legalInfo.site }}</strong> est édité sous la marque <strong>{{ legalInfo.marque }}</strong>,
+        plateforme française de cours en ligne en {{ matieresEnTexte }}.
+      </p>
       <div class="lg-card">
         <dl class="lg-facts">
           <template v-for="fact in editeurFacts" :key="fact.label">
@@ -45,8 +48,16 @@
         <dl class="lg-facts">
           <dt>Hébergeur</dt>
           <dd>{{ hebergeur.nom }}</dd>
+          <template v-if="hebergeur.immatriculation">
+            <dt>Immatriculation</dt>
+            <dd>{{ hebergeur.immatriculation }}</dd>
+          </template>
           <dt>Adresse</dt>
           <dd>{{ hebergeur.adresse }}</dd>
+          <template v-if="hebergeur.telephone">
+            <dt>Téléphone</dt>
+            <dd>{{ hebergeur.telephone }}</dd>
+          </template>
           <dt>Site web</dt>
           <dd><a :href="hebergeur.site" target="_blank" rel="noopener noreferrer">{{ hebergeur.site.replace('https://', '') }}</a></dd>
         </dl>
@@ -57,20 +68,24 @@
       <h2>Propriété intellectuelle</h2>
       <p>
         L’ensemble du site relève de la législation française et internationale sur le droit d’auteur et la propriété
-        intellectuelle : cours, fiches de synthèse, exercices et leurs corrigés, figures, vidéos, textes, logos et marque
+        intellectuelle : cours, fiches de synthèse, exercices et leurs corrigés, figures, schémas, textes, logos et marque
         {{ legalInfo.marque }}.
       </p>
       <p>
         Toute reproduction, représentation ou diffusion, totale ou partielle, sur quelque support que ce soit, est
         interdite sans l’autorisation écrite préalable du directeur de la publication.
       </p>
+      <p>
+        La police de caractères Montserrat est utilisée sous licence libre SIL Open Font License&nbsp;1.1.
+      </p>
     </section>
 
     <section id="responsabilite">
       <h2>Responsabilité</h2>
       <p>
-        Nous apportons le plus grand soin à l’exactitude des contenus et les mettons à jour régulièrement. Le site peut
-        toutefois contenir des inexactitudes ou des omissions.
+        Nous apportons le plus grand soin à l’exactitude des contenus, conformes aux programmes officiels de l’Éducation
+        nationale, et les mettons à jour régulièrement. Le site peut toutefois contenir des inexactitudes ou des
+        omissions.
       </p>
       <p>
         Si vous constatez une erreur ou un dysfonctionnement, merci de nous l’indiquer à
@@ -99,6 +114,10 @@
         <router-link to="/cookies">politique de cookies</router-link>. Vous pouvez modifier vos choix de cookies à tout
         moment avec le lien « Gérer mes cookies » en bas de chaque page.
       </p>
+      <p>
+        Les conditions d’utilisation et de vente figurent dans les <router-link to="/cgu">CGU</router-link> et les
+        <router-link to="/cgv">CGV</router-link>.
+      </p>
     </section>
 
     <section id="droit">
@@ -106,7 +125,7 @@
       <p>
         Les présentes mentions légales sont régies par le droit français. Tout litige relatif à l’utilisation du site
         relève des tribunaux compétents d’{{ legalInfo.juridiction }}, sous réserve des règles protectrices des
-        consommateurs.
+        consommateurs, qui peuvent saisir la juridiction de leur domicile.
       </p>
     </section>
   </LegalPage>
@@ -116,19 +135,19 @@
 import { computed } from 'vue'
 import LegalPage from '@/components/vitrine/LegalPage.vue'
 import { legalInfo } from '@/config/legalInfo'
+import { matieresEnTexte } from '@/config/vitrineContent'
 
 // Seules les informations renseignées dans config/legalInfo.js sont affichées.
 const editeurFacts = computed(() => {
   const e = legalInfo.editeur
   return [
-    { label: 'Raison sociale', value: e.raisonSociale },
-    { label: 'Forme juridique', value: e.formeJuridique },
-    { label: 'Siège social', value: e.adresse },
-    { label: 'SIREN / RCS', value: e.siren },
-    { label: 'N° de TVA', value: e.tva },
-    { label: 'Téléphone', value: e.telephone },
-    { label: 'E-mail', value: legalInfo.email, href: `mailto:${legalInfo.email}` },
-    { label: 'WhatsApp', value: legalInfo.whatsappAffiche, href: `https://wa.me/${legalInfo.whatsapp}` }
+    { label: 'Éditeur', value: e.raisonSociale },
+    { label: 'Statut', value: e.formeJuridique },
+    { label: 'Adresse', value: e.adresse },
+    { label: 'SIREN', value: e.siren },
+    { label: 'TVA', value: e.tva },
+    { label: 'Téléphone et WhatsApp', value: legalInfo.whatsappAffiche, href: `tel:+${legalInfo.whatsapp}` },
+    { label: 'E-mail', value: legalInfo.email, href: `mailto:${legalInfo.email}` }
   ].filter((fact) => fact.value)
 })
 </script>

@@ -44,3 +44,6 @@
 
 ## Passe finale — 18/11 08 h 40 (début 4e : 08 h 34)
 21 exercices, 301 calculs refaits (sympy) + 194 contrôles, aucun résultat faux ; inégalité fausse « −7 > −4 » (2464) et égalités fausses « (−12) : 0 = 0 » (2466) réécrites en mots ; 1 erreur fréquente ajoutée (2475 Q7), 3 rangées sous leur question ; schéma 2483 : « −150 m » décollé du segment B–C ; autres schémas vérifiés (thermomètre, droites, graphiques, pyramides, carré magique)
+
+## Transition texte → images — 30/11 10 h 40
+Doublon retiré : 2475 (relevé de compte, même démarche que 2483). 108 erreurs fréquentes et 62 méthodes ajoutées, 1 étape (2467 Q4) ; 47 figures nouvelles : 38 dans les corrigés (droites graduées des déplacements, cases de signes, calculs étape par étape, thermomètre, axes d'altitude, barres des dénivelés, heures), 6 énoncés illustrés (2466, 2467, 2470, 2473, 2477, 2479), 3 dans le cours (soustraire = ajouter l'opposé, regrouper les facteurs, contrôler une division) ; fiche resserrée. Bilan : 20 exos, 124 questions, 0,43 image/question, 465 car./question, 70 % d'énoncés illustrés, cours 8 138 car. et 9 figures, fiche 2 483 car.

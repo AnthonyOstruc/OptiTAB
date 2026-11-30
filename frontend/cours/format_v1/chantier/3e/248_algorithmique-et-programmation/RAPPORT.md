@@ -50,3 +50,6 @@ Vérifié question par question : scripts Scratch et tracés présents dans chaq
 
 ## Passe finale — 18/11 10 h 20
 10 erreurs fréquentes ajoutées (2444, 2446, 2451, 2452, 2454, 2455, 2457, 2459, 2460, 2461) ; méthode + étape (2455 Q2, 2456 Q5, 2457 Q3, 2461 Q1) ; 44 scripts exécutés : résultats justes ; 55 schémas (scripts, tracés) conformes
+
+## Transition texte → images — 29/11 20 h 06
+Doublons retirés : 2443 (redit le programme de calcul 2444), 2455 (simulation d'un dé reprise par le 2463) et 2454 (même construction que la frise 2462) ; 18 exercices. Programme couvert : scripts, variables, entrées-sorties, conditions (dont modulo), boucles bornées et conditionnelles, repère de la scène et tracés, blocs personnalisés, événements et messages, hasard et fréquences. 14 schémas de corrigés ajoutés (tableaux d'exécution, droite des nombres, tableau des 36 issues…), 0,33 image par question ; méthode et erreur fréquente à chaque question ; cours (9 469 car.) et fiche (2 541 car.) allégés sous le plafond de la 3e.

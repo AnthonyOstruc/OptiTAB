@@ -26,6 +26,7 @@ Pour chaque notion, dans une transaction :
   - relecture de la base après écriture ; etat.json → « importe ».
 """
 import datetime
+import hashlib
 import json
 import re
 import struct
@@ -58,6 +59,15 @@ def taille_affichage(png):
     with open(png, "rb") as fh:
         w, h = struct.unpack(">II", fh.read(24)[16:24])
     return round(w / 2), round(h / 2)
+
+
+def nom_s3(prefixe, png):
+    """Nom du fichier S3 : préfixe + nom de la figure + empreinte courte du contenu (30/11).
+    Une figure corrigée change d'adresse : les navigateurs ne peuvent plus montrer l'ancienne version
+    gardée en cache (le propriétaire voyait encore l'ancien silo du 247 après sa correction)."""
+    png = Path(png)
+    empreinte = hashlib.md5(png.read_bytes()).hexdigest()[:8]
+    return f"{prefixe}_{png.stem}_{empreinte}{png.suffix}"
 
 
 def corps_doc(path):
@@ -255,7 +265,7 @@ def appliquer(prep):
                 im = ExerciceImage(exercice=ex, position=pos)
                 w, h = taille_affichage(png)
                 with open(png, "rb") as fh:
-                    im.image.save(f"v1_n{meta['notion']}_ex{ex.id}_{pos}_{png.name}", File(fh), save=False)
+                    im.image.save(nom_s3(f"v1_n{meta['notion']}_ex{ex.id}_{pos}", png), File(fh), save=False)
                 im.width, im.height, im.alt_text = w, h, alt[:255]
                 im.save()
         for genre, oid, pos, im in plan["supprimer"]:
@@ -267,7 +277,7 @@ def appliquer(prep):
                     im = modele(**{champ: oid, "position": pos})
                 w, h = taille_affichage(png)
                 with open(png, "rb") as fh:
-                    im.image.save(f"v1_n{meta['notion']}_{genre[:2]}{oid}_{pos}_{png.name}", File(fh), save=False)
+                    im.image.save(nom_s3(f"v1_n{meta['notion']}_{genre[:2]}{oid}_{pos}", png), File(fh), save=False)
                 im.width, im.height = w, h
                 im.alt_text = alt[:255]
                 im.title_text = ""

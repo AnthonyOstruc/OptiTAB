@@ -41,3 +41,11 @@
 
 ## Passe finale — 18/11 09 h 55
 4 erreurs fréquentes reformulées (2276, 2277, 2278 : « −3² = −9 » est juste, 2293) ; erreur fréquente ajoutée (2287) ; méthode + étape (2284 Q5, 2286 Q2, 2290 Q3, 2291 Q2) ; schémas conformes ; calculs tous justes
+
+## Transition texte → images — 29/11 18 h 52
+Dosage 3e atteint : 0,32 image par question (23 schémas ajoutés aux corrigés : diagrammes en flèches, courbes avec points sur ou hors de la courbe, résolutions en colonne, branches du produit nul, fonction carré et nombre d'antécédents, tableur, barres), 63 % des énoncés illustrés (7 ajoutés), 8 figures au cours (5 ajoutées), 2 à la fiche ; cours complété (une seule image, droite verticale et courbe, contenance de la cuve) : 6 106 caractères. Méthode, étapes et erreur fréquente à chaque question (445 caractères par question) ; 7 « À retenir ». Retirés car en double : 2281 (= 2277), 2283 (= 2280). 19 exercices. Programme vérifié : fonction, image, antécédent, notations, tableau de valeurs et tableur, courbe, lectures graphiques, modélisation.
+
+## Revue des schémas du 30/11
+
+- tr_en2289 (cuve) à l'échelle (rayon 0,50 m pour 1,5 m) avec la moitié arrière du fond en pointillés ; tableau_courbe_corrige : graduations −2 et 2 placées hors de la courbe ; lecture_2280 (énoncé et corrigé) : −1 et 3 du côté libre, « −1 » vertical retiré (collé au « −1 » horizontal, inutile aux questions).
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

@@ -21,8 +21,8 @@ import {
   titreExercice, urlClasse, urlCours, urlExercices, urlFiche, urlMarkdown
 } from './pages.mjs'
 import {
-  ANCIENNES_ADRESSES, RACINE_BLOG, jsonldArticle, jsonldBlog, lireArticles, llmsBlog,
-  markdownArticle, metaArticle, pageArticle, pageBlog, urlArticle
+  ANCIENNES_ADRESSES, RACINE_BLOG, indexRechercheBlog, jsonldArticle, jsonldBlog, lireArticles, llmsBlog,
+  markdownArticle, metaArticle, pageArticle, pageBlog, pagesListes, urlArticle
 } from './blog.mjs'
 import {
   RUBRIQUES, donneesAccueil, figuresAPublier, jsonldFormulaire, jsonldFormulaires,
@@ -299,8 +299,17 @@ async function main() {
     jsonld: jsonldBlog(articles)
   }))
   plan.push({ chemin: RACINE_BLOG, modifie: articles[0]?.modifie })
+  // Listes découpées en pages : « Tous les articles » et une par rubrique. Seule
+  // la première page de chaque liste va dans le plan du site (les suivantes sont
+  // reliées par la pagination).
+  const listes = pagesListes(articles)
+  for (const l of listes) {
+    ecrirePage(l.chemin, gabarit({ titre: l.titre, description: l.description, chemin: l.chemin, contenu: l.contenu, catalogue, ctx, jsonld: l.jsonld }))
+    if (l.page === 1) plan.push({ chemin: l.chemin, modifie: articles[0]?.modifie })
+  }
+  ecrire(`${RACINE_BLOG}recherche.json`, JSON.stringify(indexRechercheBlog(articles)))
   for (const ancien of ANCIENNES_ADRESSES) ecrirePage(`${RACINE_BLOG}${ancien}`, pageRedirection(RACINE_BLOG, 'Blog'))
-  journal(`blog : ${articles.length} article(s)`)
+  journal(`blog : ${articles.length} article(s), ${listes.length} page(s) de liste`)
 
   // Formulaires de maths
   genererFormulaires(formulaires, catalogue, ctx, plan)

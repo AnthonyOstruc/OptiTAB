@@ -50,3 +50,6 @@ Programme de 4e (cycle 4) : grandeurs quotients (vitesse en km/h et m/s, débit,
 
 ## Passe finale — 18/11 08 h 57
 21 exercices, 217 contrôles justes. 2661 Q6 : 10 000 ÷ 0,102 4 donnait 97 656 et non 97 600 → calcul exact (97 619, réponse 98 000 inchangée) ; 2661 Q4 : méthode et étape ajoutées. 2 égalités fausses d'erreurs fréquentes réécrites en mots (2644, 2660) + 1 dans la fiche (1 m³ = 100 L). Schémas : 33 relus, tous justes.
+
+## Transition texte → images — 30/11 12 h 39
+Doublon retiré : 2652 (même démarche que 2660 : volume d'un pavé, volume d'eau, durée de remplissage avec un débit). Schémas 3D revus : les trois cubes de la 2648 ont maintenant leurs arêtes cachées en pointillés ; aquarium et piscine conformes. 102 erreurs fréquentes et 80 méthodes ajoutées ; 42 figures nouvelles : 37 dans les corrigés (frises des durées, trajets distance-durée-vitesse, conversions fléchées, droites des vitesses et des masses volumiques, énergie comme aire d'un rectangle, barres empilées, réservoir à bonde, frise des jours), 2 dans les énoncés (cadran de 60 minutes, parcours du marathon) et 3 dans le cours (aller-retour, flotter ou couler, convertir une unité composée). Bilan : 20 exercices, 123 questions, 0,43 image/question, 266 car./question, 75 % d'énoncés illustrés, cours 8 160 car. et 9 figures. verif_258 : 217 contrôles justes.

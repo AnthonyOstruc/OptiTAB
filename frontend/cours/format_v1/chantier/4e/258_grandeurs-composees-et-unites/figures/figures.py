@@ -226,6 +226,7 @@ def cube(x0, a, fond, haut, cote_, masse, nom, rho=None, cote=False):
         rf"\draw[solide] {P(x0, 0)} rectangle {P(x0 + a, a)};",
         rf"\draw[solide] {P(x0, a)} -- {P(x0 + dx, a + dy)} -- {P(x0 + a + dx, a + dy)} -- {P(x0 + a + dx, dy)} -- {P(x0 + a, 0)};",
         rf"\draw[solide] {P(x0 + a, a)} -- {P(x0 + a + dx, a + dy)};",
+        rf"\draw[cache] {P(x0, 0)} -- {P(x0 + dx, dy)} -- {P(x0 + a + dx, dy)} {P(x0 + dx, dy)} -- {P(x0 + dx, a + dy)};",
         rf"\node[anchor=north,text=otNavy] at {P(x0 + (a + dx) / 2, -0.15)} {{{nom}}};",
         rf"\node[anchor=north,text=otInk] at {P(x0 + (a + dx) / 2, -0.7)} {{{masse}}};",
     ]
@@ -488,3 +489,249 @@ def energie():
 FIGURES["cours_energie"] = energie()
 FIGURES["ex2643_q2_corrige"] = trajet(r"$1$ h $30$ min $= 1{,}5$ h", r"$36$ km", vert(r"$v = \dfrac{36}{1{,}5} = 24$ km/h"),
                                       reponse=r"$30$ min, c'est une demi-heure : $0{,}5$ h, et non $0{,}30$ h")
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+PREAMBULE_EXTRA += r"""
+\tikzset{pt/.style={font=\otRegular\fontsize{8.5}{10}\selectfont}, flg/.style={otMuted,line width=.8pt,-{Stealth[length=2.2mm]}}}
+"""
+VERT = "otGreenDark"
+ORANGE = "otOrange!85!black"
+
+
+def _boite(nom, x, y, t, c="otNavy", fond="otSky"):
+    return r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (%s) at (%s,%s) {%s};" % (
+        c, fond, VERT if c == VERT else "otInk", nom, f(x), f(y), t)
+
+
+def _chaine(vals, ops, note=None, dx=2.7):
+    """Boîtes reliées par des flèches légendées ; la dernière en vert."""
+    s = []
+    for i, v in enumerate(vals):
+        der = i == len(vals) - 1
+        s.append(_boite("c%d" % i, i * dx, 0, v, VERT if der else "otNavy", "white" if der else "otSky"))
+    for i, op in enumerate(ops):
+        s.append(r"\draw[flg] (c%d.east) -- node[above,pt,text=%s,inner sep=3pt] {%s} (c%d.west);" % (i, ORANGE, op, i + 1))
+    if note:
+        s.append(r"\node[anchor=north west,text=%s,pt] at ([yshift=-8pt]c0.south west) {%s};" % (VERT, note))
+    return tikz(s)
+
+
+def _pile(etapes, notes=(), dy=1.1):
+    s = []
+    for i, (e, c) in enumerate(etapes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};"
+                 % (c, VERT if c == VERT else "otInk", i, f(-dy * i), e))
+    for i in range(len(etapes) - 1):
+        s.append(r"\draw[flg] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if i < len(notes) and notes[i]:
+            s.append(r"\node[anchor=west,text=%s,pt] at (.25,%s) {%s};" % (ORANGE, f(-dy * i - dy / 2), notes[i]))
+    return tikz(s)
+
+
+def _droite(a, b, u, grads, lab, points, legende=None):
+    """Droite graduée ; points : (valeur, texte, couleur, hauteur, ancre)."""
+    X = lambda v: (v - a) * u
+    s = [r"\draw[axe] (-.2,0) -- (%s,0);" % f(X(b) + .45)]
+    for v in grads:
+        s += [r"\draw[otMuted,line width=.5pt] (%s,-.08) -- (%s,.08);" % (f(X(v)), f(X(v))),
+              r"\node[anchor=north,text=otMuted,pt] at (%s,-.12) {%s};" % (f(X(v)), lab(v))]
+    for v, t, c, h, anc in points:
+        s.append(r"\fill[%s] (%s,0) circle (2.5pt);" % (c, f(X(v))))
+        if h > .3:
+            s.append(r"\draw[%s,line width=.4pt] (%s,.1) -- (%s,%s);" % (c, f(X(v)), f(X(v)), f(h - .04)))
+        s.append(r"\node[anchor=%s,text=%s,pt] at (%s,%s) {%s};" % (anc, c, f(X(v)), f(h), t))
+    if legende:
+        s.append(r"\node[anchor=north west,text=%s] at (-.2,-.6) {%s};" % (VERT, legende))
+    return tikz(s)
+
+
+def _barres_h(items, u, total=None):
+    """Barre empilée : items = [(valeur, texte, fond)]."""
+    s, x = [], 0.0
+    for v, t, fond in items:
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.8pt] (%s,0) rectangle (%s,.6);" % (fond, f(x), f(x + v * u)))
+        s.append(r"\node[text=otInk,pt] at (%s,.3) {%s};" % (f(x + v * u / 2), t))
+        x += v * u
+    if total:
+        s += [r"\draw[accol] (0,.7) -- (%s,.7);" % f(x), r"\node[anchor=south,text=%s] at (%s,1.0) {%s};" % (VERT, f(x / 2), total)]
+    return s
+
+
+def _energie_rect(P, t, Pt, tt, E):
+    """Énergie = puissance x durée : l'aire d'un rectangle."""
+    k1, k2 = 2.3, 1.0
+    s = [r"\filldraw[fill=otOrange!22,draw=otNavy,line width=.9pt] (0,0) rectangle (%s,%s);" % (f(t * k1), f(P * k2)),
+         r"\node[text=%s] at (%s,%s) {%s};" % (VERT, f(t * k1 / 2), f(P * k2 / 2), E),
+         r"\draw[cote] (0,-.3) -- (%s,-.3);" % f(t * k1), r"\node[anchor=north,text=otInk] at (%s,-.38) {durée : %s};" % (f(t * k1 / 2), tt),
+         r"\draw[cote] (-.3,0) -- (-.3,%s);" % f(P * k2), r"\node[anchor=east,text=otInk] at (-.38,%s) {%s};" % (f(P * k2 / 2), Pt)]
+    return s
+
+
+# ---------------------------------------------------------------- 2642 : durées
+FIGURES["tr2642_q1"] = frise(1, 6.0, 6, [0, .1, .25, .5, .8, 1],
+                             [r"$0$", r"$0{,}1$", r"$0{,}25$", r"$0{,}5$", r"$0{,}8$", r"$1$ h"],
+                             [r"$0$", r"$6$", r"$15$", r"$30$", r"$48$", r"$60$ min"])
+FIGURES["tr2642_q3"] = frise(3, 2.0, 15, [0, 1, 2, 3], [r"$0$ h", r"$1$ h", r"$2$ h", r"$3$ h"], [r"$0$ min", r"$60$ min", r"$120$ min", r"$180$ min"],
+                             marque=(2.4, r"$2{,}4$ h $= 2$ h $24$ min", (2, r"$0{,}4 \times 60 = 24$ min")))
+FIGURES["tr2642_q4"] = frise(1, 6.0, 5, [0, .25, .5, .75, 1], [r"$0$ h", r"$0{,}25$ h", r"$0{,}5$ h", r"", r"$1$ h"],
+                             [r"$0$", r"$15$ min", r"$30$ min", r"$45$ min", r"$60$ min"],
+                             marque=(.75, r"$45$ min $= \dfrac{45}{60}$ h $= 0{,}75$ h", None))
+FIGURES["tr2642_q5"] = _pile([(r"$3$ h $20$ min", "otNavy"), (r"$3 + \dfrac{1}{3}$ h", "otNavy"), (r"$\dfrac{10}{3}$ h $\approx 3{,}33$ h", VERT)],
+                             [r"$20$ min $= \dfrac{20}{60}$ h $= \dfrac{1}{3}$ h", r"en fraction, puis arrondi"], dy=1.35)
+FIGURES["tr2642_q6"] = _pile([(r"$2$ h $45$ min + $1$ h $35$ min", "otNavy"), (r"$3$ h $80$ min", "otNavy"), (r"$4$ h $20$ min", VERT)],
+                             [r"heures ensemble, minutes ensemble", r"$80$ min $= 1$ h $20$ min"])
+
+# ---------------------------------------------------------------- 2643 à 2645 : vitesses
+FIGURES["tr2643_q1"] = trajet(r"$2$ h", r"$150$ km", vert(r"$\dfrac{150}{2} = 75$ km/h"))
+FIGURES["tr2643_q3"] = trajet(r"$50$ min $= \tfrac{5}{6}$ h", r"$10$ km", vert(r"$10 \times \dfrac{6}{5} = 12$ km/h"))
+FIGURES["tr2643_q4"] = _chaine([r"$5$ m en $10$ min", r"$0{,}5$ m/min", r"$30$ m/h"], [r"$: 10$", r"$\times 60$"], dx=3.0)
+FIGURES["tr2643_q6"] = trajet(r"$2$ h $15$ min $= 2{,}25$ h", r"$360$ km", vert(r"$\dfrac{360}{2{,}25} = 160$ km/h"))
+FIGURES["tr2644_q3"] = trajet(vert(r"$300 : 120 = 2{,}5$ h $= 2$ h $30$ min"), r"$300$ km", r"$120$ km/h")
+FIGURES["tr2644_q5"] = trajet(r"$1$ h $12$ min $= 1{,}2$ h", vert(r"$300 \times 1{,}2 = 360$ km"), r"$300$ km/h")
+FIGURES["tr2645_q2"] = _chaine([r"$90$ km/h", r"$25$ m/s"], [r"$\div 3{,}6$"], note=r"$90\,000$ m en $3\,600$ s : $25$ m chaque seconde", dx=3.2)
+FIGURES["tr2645_q6"] = _droite(18, 27, .7, [18, 20, 22, 24, 26], lambda v: "$%d$" % v,
+                               [(20, r"$1{,}2$ km/min", VERT, .15, "south"), (22.2, r"$80$ km/h", VERT, .7, "south"), (25, r"$25$ m/s", VERT, .15, "south")],
+                               legende=r"en m/s : $20 < 22{,}2 < 25$")
+
+# ---------------------------------------------------------------- 2646 à 2648 : volumes, débits, masse volumique
+FIGURES["tr2646_q4"] = _chaine([r"$72\,000$ cm³", r"$72$ dm³", r"$72$ L"], [r"$: 1\,000$", r"$1$ dm³ $= 1$ L"], dx=3.0,
+                               note=r"$60 \times 30 \times 40 = 72\,000$ cm³")
+FIGURES["tr2646_q6"] = _chaine([r"$3$ m³", r"$3\,000$ L", r"$2\,000$ bouteilles"], [r"$\times 1\,000$", r"$: 1{,}5$"], dx=3.1)
+FIGURES["tr2647_q3"] = _chaine([r"$12$ L/min", r"$720$ L/h", r"$0{,}72$ m³/h"], [r"$\times 60$", r"$: 1\,000$"], dx=3.0)
+FIGURES["tr2647_q4"] = _chaine([r"$86\,400$ gouttes", r"$4\,320$ mL", r"$4{,}32$ L"], [r"$: 20$", r"$: 1\,000$"], dx=3.2,
+                               note=r"un jour $= 24 \times 3\,600 = 86\,400$ s, une goutte par seconde")
+FIGURES["tr2648_q5"] = _droite(0, 8, .8, [0, 1, 2, 4, 6, 8], lambda v: "$%d$" % v,
+                               [(.6, r"bois $0{,}6$", VERT, .15, "south"), (2.7, r"aluminium $2{,}7$", ORANGE, .7, "south"),
+                                (7.8, r"fer $7{,}8$", ORANGE, .15, "south")],
+                               legende=r"moins de $1$ g/cm³ (l'eau) : flotte ; plus de $1$ : coule")
+FIGURES["tr2648_q7"] = _chaine([r"$7{,}8$ g/cm³", r"$7\,800\,000$ g/m³", r"$7\,800$ kg/m³"], [r"$\times 1\,000\,000$", r"$: 1\,000$"], dx=3.4,
+                               note=r"$1$ m³ $= 1\,000\,000$ cm³ ; $1$ kg $= 1\,000$ g")
+
+# ---------------------------------------------------------------- 2649 à 2651 : trajets
+FIGURES["tr2649_q6"] = frise(3, 2.0, 30, [0, 1, 1.5, 3], [r"$0$", r"$1$ h", r"$1{,}5$ h", r"$3$ h"], [r"", r"$60$ km", r"$60$ km", r"$165$ km"],
+                             marque=(1.25, r"pause : $0{,}5$ h", None)).replace(
+    r"\end{tikzpicture}", r"\node[anchor=north,text=otGreenDark] at (3,-.85) {conduite : $3 - 0{,}5 = 2{,}5$ h, d'où $\dfrac{165}{2{,}5} = 66$ km/h};" + "\n" + r"\end{tikzpicture}")
+
+
+def _aller_retour_durees():
+    u = 2.4
+    s = [r"\filldraw[fill=otOrange!22,draw=otNavy,line width=.8pt] (0,0) rectangle (%s,.6);" % f(1.5 * u),
+         r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (%s,0) rectangle (%s,.6);" % (f(1.5 * u), f(2.5 * u)),
+         r"\node[text=otInk,pt] at (%s,.3) {aller : $1{,}5$ h à $20$ km/h};" % f(.75 * u),
+         r"\node[text=otInk,pt] at (%s,.3) {retour : $1$ h};" % f(2 * u),
+         r"\draw[accol] (0,.7) -- (%s,.7);" % f(2.5 * u),
+         r"\node[anchor=south,text=otInk] at (%s,1.0) {$60$ km en $2{,}5$ h : $24$ km/h};" % f(1.25 * u),
+         r"\node[anchor=north west,text=%s,pt] at (0,-.12) {il roule plus longtemps à $20$ km/h qu'à $30$ km/h :};" % ORANGE,
+         r"\node[anchor=north west,text=%s,pt] at (0,-.55) {la moyenne $25$ km/h ne tient pas compte des durées};" % ORANGE]
+    return tikz(s)
+
+
+FIGURES["tr2650_q5"] = _aller_retour_durees()
+FIGURES["tr2651_q1"] = _pile([(r"$2$ h $01$ min $09$ s", "otNavy"), (r"$2 \times 3\,600 + 1 \times 60 + 9$", "otNavy"), (r"$7\,269$ s", VERT)],
+                             [r"$1$ h $= 3\,600$ s ; $1$ min $= 60$ s", r"on additionne"])
+FIGURES["tr2651_q4"] = _pile([(r"$t = \dfrac{42{,}195}{10} = 4{,}219\,5$ h", "otNavy"), (r"$0{,}219\,5 \times 60 \approx 13{,}17$ min", "otNavy"),
+                              (r"$0{,}17 \times 60 \approx 10$ s", "otNavy"), (r"$4$ h $13$ min $10$ s", VERT)],
+                             [r"les heures, puis le reste en minutes", r"le reste en secondes", ""], dy=1.35)
+
+# ---------------------------------------------------------------- 2653 à 2656 : énergie, débits, densités
+FIGURES["tr2653_q1"] = tikz(_energie_rect(2, 1.5, r"$2$ kW", r"$1{,}5$ h", r"$2 \times 1{,}5 = 3$ kWh")
+                            + [r"\node[anchor=north,text=otMuted,pt] at (1.725,-.85) {énergie $=$ puissance $\times$ durée : l'aire du rectangle};"])
+FIGURES["tr2653_q4"] = tikz(_barres_h([(24, r"four $24$", "otOrange!22"), (1.8, "", "otGreen!25"), (14.4, r"télé $14{,}4$", "otSky")], .16,
+                                      total=r"$24 + 1{,}8 + 14{,}4 = 40{,}2$ kWh")
+                            + [r"\draw[otMuted,line width=.4pt] (%s,0) -- (%s,-.35);" % (f(24.9 * .16), f(24.9 * .16)),
+                               r"\node[anchor=north,text=otInk,pt] at (%s,-.35) {lampe $1{,}8$};" % f(24.9 * .16)])
+FIGURES["tr2654_q1"] = _chaine([r"$9$ L/min", r"$540$ L/h", r"$0{,}54$ m³/h"], [r"$\times 60$", r"$: 1\,000$"], dx=3.0)
+FIGURES["tr2654_q2"] = _chaine([r"$6$ m³/h", r"$6\,000$ L/h", r"$100$ L/min"], [r"$\times 1\,000$", r"$: 60$"], dx=3.0)
+
+
+def _densites():
+    lignes = [("Paris", r"$\dfrac{2\,100\,000}{105} = 20\,000$"), ("France", r"$\dfrac{66\,000\,000}{550\,000} = 120$"),
+              ("Lozère", r"$\dfrac{77\,000}{5\,170} \approx 14{,}9$")]
+    s = []
+    for i, (n, t) in enumerate(lignes):
+        y = -1.0 * i
+        s += [r"\node[anchor=east,text=otNavy] at (-.15,%s) {%s};" % (f(y), n), r"\node[anchor=west,text=%s] at (.1,%s) {%s};" % (VERT, f(y), t)]
+    s.append(r"\node[anchor=north west,text=otMuted,pt] at (-1.5,-2.5) {en habitants par km²};")
+    return tikz(s)
+
+
+FIGURES["tr2655_q3"] = _densites()
+FIGURES["tr2655_q4"] = _chaine([r"$20\,000$ hab./km²", r"$120$ hab./km²"], [r"$: 166{,}7$"], dx=4.4,
+                               note=r"Paris est environ $167$ fois plus dense que la France")
+FIGURES["tr2656_q1"] = _pile([(r"$t = \dfrac{60 \text{ kWh}}{7 \text{ kW}} \approx 8{,}571$ h", "otNavy"), (r"$0{,}571 \times 60 \approx 34$ min", "otNavy"),
+                              (r"$8$ h $34$ min", VERT)], [r"le reste en minutes", ""], dy=1.4)
+FIGURES["tr2656_q5"] = tikz(_barres_h([(3.75, "", "otGreen!35")], .36)
+                            + [r"\node[anchor=east,text=otInk,pt] at (-.1,.3) {électrique};",
+                               r"\node[anchor=west,text=%s,pt] at (%s,.3) {$3{,}75$ €};" % (VERT, f(3.75 * .36 + .1)),
+                               r"\filldraw[fill=otOrange!22,draw=otNavy,line width=.8pt] (0,-.9) rectangle (%s,-.3);" % f(12.025 * .36),
+                               r"\node[anchor=east,text=otInk,pt] at (-.1,-.6) {essence};",
+                               r"\node[anchor=west,text=%s,pt] at (%s,-.6) {$12{,}03$ € environ};" % (ORANGE, f(12.025 * .36 + .1)),
+                               r"\node[anchor=north west,text=otMuted,pt] at (0,-1.05) {prix pour $100$ km};"]).replace(
+                                   r"(3.75,0) rectangle", r"(3.75,0) rectangle")
+
+# ---------------------------------------------------------------- 2657 à 2662
+FIGURES["tr2657_q4"] = _droite(0, 2400, .0025, [0, 1020, 2040], lambda v: r"$%s$ m" % ("{:,}".format(v).replace(",", r"\,")),
+                               [(0, "Lucas", "otNavy", .15, "south"), (2040, r"1re mesure", ORANGE, .15, "south"),
+                                (1020, r"5 min plus tard", VERT, .15, "south")],
+                               legende=r"l'orage s'est rapproché de $2\,040 - 1\,020 = 1\,020$ m")
+FIGURES["tr2658_q7"] = trajet(r"$50$ min $= \tfrac{5}{6}$ h", r"$25$ km", vert(r"$25 \times \dfrac{6}{5} = 30$ km/h"), noms=("A", "D"))
+FIGURES["tr2659_q3"] = reservoir(3.8, 1.6, .4, r"$15$ L/min", r"$9 \times 8 = 72$ L", bonde=r"$6$ L/min",
+                                 lignes=[r"débit réel : $15 - 6 = 9$ L/min, pendant $8$ min"])
+FIGURES["tr2660_q3"] = frise(2, 3.0, 60, [0, 1, 1 + 17.666 / 24],
+                             [r"sam. $9$ h", r"dim. $9$ h", r"lun. $2$ h $40$"], [r"$0$ h", r"$24$ h", r"$41$ h $40$ min"])
+FIGURES["tr2661_q3"] = _chaine([r"$1$ L d'eau", r"$1$ kg", r"$\approx 1{,}087$ L de glace"], [r"$\rho = 1$", r"$: 0{,}92$"], dx=3.1,
+                               note=r"le volume augmente d'environ $8{,}7\ \%$")
+FIGURES["tr2662_q2"] = frise(4.5, 1.5, 30, [0, .1667, 1.1667, 4.1667, 4.5], [r"$7$ h $50$", r"", r"", r"", r"$12$ h $20$"],
+                             [r"", r"$8$ h", r"$9$ h", r"$12$ h", r""]).replace(
+    r"\end{tikzpicture}", r"\draw[accol,otGreenDark] (6.75,-.95) -- (0,-.95);" + "\n"
+    + r"\node[anchor=north,text=otGreenDark] at (3.375,-1.12) {durée totale : $10$ min + $4$ h + $20$ min $= 4$ h $30$ min};" + "\n"
+    + r"\node[anchor=north,text=otInk] at (3.375,-1.65) {dont $30$ min de pause : conduite $4$ h};" + "\n" + r"\end{tikzpicture}")
+
+
+# ---------------------------------------------------------------- énoncés
+def _horloge():
+    s = [r"\draw[otNavy,line width=1pt,fill=otSky!50] (0,0) circle (1.2);"]
+    from math import cos, sin, pi
+    for k in range(60):
+        a = pi / 2 - k * pi / 30
+        r0 = 1.02 if k % 5 else .9
+        s.append(r"\draw[otNavy,line width=%s] (%s,%s) -- (%s,%s);" % (".9pt" if k % 5 == 0 else ".4pt", f(r0 * cos(a)), f(r0 * sin(a)), f(1.2 * cos(a)), f(1.2 * sin(a))))
+    for m in (0, 15, 30, 45):
+        a = pi / 2 - m * pi / 30
+        s.append(r"\node[text=otNavy,pt] at (%s,%s) {%d};" % (f(.68 * cos(a)), f(.68 * sin(a)), m))
+    s += [r"\fill[otNavy] (0,0) circle (2pt);",
+          r"\node[anchor=west,text=otInk] at (1.5,.35) {$1$ h $= 60$ min};",
+          r"\node[anchor=west,text=otMuted,pt] at (1.5,-.25) {on compte en base $60$};"]
+    return tikz(s)
+
+
+def _marathon():
+    s = [r"\draw[route] (0,0) -- (5.6,0);",
+         r"\draw[otNavy,line width=1pt] (0,-.25) -- (0,.25) (5.6,-.25) -- (5.6,.25);",
+         r"\node[anchor=north,text=otInk,pt] at (0,-.3) {départ};", r"\node[anchor=north,text=otInk,pt] at (5.6,-.3) {arrivée};",
+         r"\draw[cote] (0,.5) -- (5.6,.5);", r"\node[anchor=south,text=otInk] at (2.8,.6) {$42{,}195$ km};",
+         r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=4pt,text=otInk] at (2.8,-.9) {chrono : $2$ h $01$ min $09$ s};"]
+    return tikz(s)
+
+
+FIGURES["tr_en2642"] = _horloge()
+FIGURES["tr_en2651"] = _marathon()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_aller_retour"] = _aller_retour_durees()
+FIGURES["tr_cours_flotte"] = _droite(0, 1.5, 4.0, [0, .5, 1, 1.5], lambda v: ("$%g$" % v).replace(".", "{,}"),
+                                     [(.6, r"bois $0{,}6$", VERT, .15, "south"), (.92, r"glace $0{,}92$", VERT, .75, "south"),
+                                      (1, r"eau $1$", "otNavy", .15, "south west")],
+                                     legende=r"en g/cm³ : moins dense que l'eau, l'objet flotte")
+
+
+def _conversion_fraction():
+    s = [r"\node[text=otInk,font=\large] (a) at (0,0) {$\dfrac{9 \text{ L}}{1 \text{ min}}$};",
+         r"\node[text=%s,font=\large] (b) at (4.2,0) {$\dfrac{540 \text{ L}}{60 \text{ min}} = 540$ L/h};" % VERT,
+         r"\draw[flg] ([yshift=8pt]a.east) to[bend left=25] node[above,pt,text=%s] {volume $\times 60$} ([yshift=8pt]b.west);" % ORANGE,
+         r"\draw[flg] ([yshift=-8pt]a.east) to[bend right=25] node[below,pt,text=%s] {durée $\times 60$ : $1$ h} ([yshift=-8pt]b.west);" % ORANGE]
+    return tikz(s)
+
+
+FIGURES["tr_cours_convertir"] = _conversion_fraction()

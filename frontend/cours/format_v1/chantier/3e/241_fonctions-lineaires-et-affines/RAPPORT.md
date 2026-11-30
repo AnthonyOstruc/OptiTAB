@@ -41,3 +41,11 @@
 
 ## Passe finale — 18/11 09 h 57
 cours + 3 erreurs fréquentes reformulées (2304, 2307, 2311) ; résultat manquant (2299 Q3) ; 2311 Q5 complété (25,7 min) ; méthode + étape ajoutées à 13 questions (figures 2301, 2308 replacées avant le résultat) ; schémas conformes ; calculs tous justes
+
+## Transition texte → images — 29/11 19 h 02
+Dosage 3e atteint : 0,31 image par question (17 schémas ajoutés aux corrigés : droites et triangles de pente, tableaux d'accroissements, résolutions en colonne, coefficients multiplicateurs, barres), 65 % des énoncés illustrés (9 ajoutés), 8 figures au cours (5 ajoutées), 2 à la fiche ; cours complété (antécédent par une linéaire, méthode de tracé) : 6 125 caractères. Méthode, étapes et erreur fréquente à chaque question (420 caractères par question) ; 6 « À retenir ». Retirés car en double : 2308 (= 2315), 2313 (= 2303, 2304), 2310 et 2314 (= 2316). 17 exercices. Programme vérifié : fonctions linéaires et proportionnalité, pourcentages, fonctions affines, coefficient directeur et ordonnée à l'origine, représentation graphique, déterminer une fonction affine, comparer deux tarifs.
+
+## Revue des schémas du 30/11
+
+- tr2309_q1 : écarts des x (+2, +3) ajoutés au-dessus du tableau, lignes du texte aérées.
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

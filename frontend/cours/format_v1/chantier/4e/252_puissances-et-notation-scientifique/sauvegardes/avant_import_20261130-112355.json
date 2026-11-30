@@ -1,0 +1,581 @@
+{
+ "notion": 252,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\4e\\252_puissances-et-notation-scientifique",
+ "date": "2026-11-30T11:23:54",
+ "cours": [
+  {
+   "id": 247,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Calculer une puissance d'un nombre relatif, avec un exposant positif ou négatif.\n- Connaître les puissances de $10$ et calculer avec elles : produit, quotient, puissance.\n- Utiliser les préfixes des unités, de nano à giga.\n- Écrire un nombre en notation scientifique, comparer et calculer avec cette écriture.\n- Utiliser des ordres de grandeur pour comparer des tailles et contrôler un calcul.\n:::\n\n## I. Puissances d'un nombre relatif\n\n### Exposant positif\n\n::: definition Puissance d'un nombre\nSoit $a$ un nombre relatif et $n$ un entier supérieur ou égal à $1$ :\n\n$$a^n = \\underbrace{a \\times a \\times \\cdots \\times a}_{n \\text{ facteurs}}$$\n\nOn lit « $a$ puissance $n$ » ou « $a$ exposant $n$ » ; $n$ est l'**exposant**. $a^2$ se lit « $a$ au carré » et $a^3$ « $a$ au cube ».\n\nPar convention, $a^1 = a$ et, pour $a \\neq 0$, $a^0 = 1$.\n:::\n\n::: exemple\n- $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$.\n- $(-3)^2 = (-3) \\times (-3) = 9$.\n- $(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$.\n- $0{,}1^3 = 0{,}1 \\times 0{,}1 \\times 0{,}1 = 0{,}001$.\n:::\n\n::: propriete Signe d'une puissance d'un nombre négatif\nOn compte les facteurs négatifs, comme pour un produit de relatifs :\n- si l'exposant est **pair**, la puissance est **positive** : $(-2)^4 = 16$ ;\n- si l'exposant est **impair**, la puissance est **négative** : $(-2)^5 = -32$.\n:::\n\n::: attention Parenthèses et priorités\n- L'exposant ne porte que sur ce qui est écrit juste avant lui : $-3^2 = -(3 \\times 3) = -9$, alors que $(-3)^2 = 9$.\n- L'exposant n'est pas un facteur : $2^3 = 8$, et non $2 \\times 3 = 6$.\n- Les puissances se calculent **avant** les multiplications, divisions, additions et soustractions (après les parenthèses).\n:::\n\n::: exemple Calculer $A = 5 - 2 \\times 3^2$\n$$\n\\begin{aligned}\nA &= 5 - 2 \\times 9 \\\\\n&= 5 - 18 \\\\\n&= -13\n\\end{aligned}\n$$\n:::\n\n### Exposant négatif\n\n::: definition Puissance d'exposant négatif\nSoit $a$ un nombre relatif non nul et $n$ un entier supérieur ou égal à $1$. Le nombre $a^{-n}$ est l'**inverse** de $a^n$ :\n\n$$a^{-n} = \\frac{1}{a^n}$$\n:::\n\n[IMAGE_4]\n\n::: exemple\n- $2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8} = 0{,}125$.\n- $5^{-1} = \\dfrac{1}{5} = 0{,}2$.\n- $(-4)^{-2} = \\dfrac{1}{(-4)^2} = \\dfrac{1}{16}$.\n:::\n\n::: attention\nUn exposant négatif ne rend pas le nombre négatif : $2^{-3} = 0{,}125$ est positif. Il indique un **inverse**.\n:::\n\n::: remarque Pour découvrir les règles\nAvec une même base, on peut compter les facteurs :\n$$\n\\begin{aligned}\n2^3 \\times 2^4 &= (2 \\times 2 \\times 2) \\times (2 \\times 2 \\times 2 \\times 2) \\\\\n&= 2^7\n\\end{aligned}\n$$\nLes règles générales de calcul seront étudiées en 3e ; cette année, on les utilise avec les **puissances de $10$**.\n:::\n\n## II. Les puissances de 10\n\n::: propriete Écriture décimale d'une puissance de 10\nPour un entier $n \\geq 1$ :\n- $10^n = 1\\underbrace{0 \\ldots 0}_{n \\text{ zéros}}$ : un $1$ suivi de $n$ zéros ;\n- $10^{-n} = \\dfrac{1}{10^n} = 0{,}\\underbrace{0 \\ldots 0}_{n - 1 \\text{ zéros}}1$ : le chiffre $1$ est au $n$-ième rang après la virgule.\n:::\n\n| Puissance | Écriture décimale | En lettres |\n|---|---|---|\n| $10^{9}$ | $1\\,000\\,000\\,000$ | un milliard |\n| $10^{6}$ | $1\\,000\\,000$ | un million |\n| $10^{3}$ | $1\\,000$ | mille |\n| $10^{0}$ | $1$ | un |\n| $10^{-3}$ | $0{,}001$ | un millième |\n| $10^{-6}$ | $0{,}000\\,001$ | un millionième |\n| $10^{-9}$ | $0{,}000\\,000\\,001$ | un milliardième |\n\n::: propriete Multiplier par une puissance de 10\n- Multiplier par $10^n$ décale la virgule de $n$ rangs **vers la droite**.\n- Multiplier par $10^{-n}$ (c'est-à-dire diviser par $10^n$) décale la virgule de $n$ rangs **vers la gauche**.\n\nOn complète par des zéros si nécessaire.\n:::\n\n[IMAGE_1]\n\n::: propriete Règles de calcul\nPour tous entiers relatifs $n$ et $p$ :\n- **produit** : $10^n \\times 10^p = 10^{n + p}$ ; par exemple, $10^5 \\times 10^{-8} = 10^{-3}$ ;\n- **quotient** : $\\dfrac{10^n}{10^p} = 10^{n - p}$ ; par exemple, $\\dfrac{10^2}{10^{-4}} = 10^{6}$ ;\n- **puissance d'une puissance** : $\\left(10^n\\right)^p = 10^{n \\times p}$ ; par exemple, $\\left(10^{3}\\right)^2 = 10^{6}$ ;\n- **inverse** : $\\dfrac{1}{10^n} = 10^{-n}$ ; par exemple, $\\dfrac{1}{10^{4}} = 10^{-4}$.\n:::\n\n::: demonstration Pourquoi additionne-t-on les exposants ?\n$10^2 \\times 10^3 = (10 \\times 10) \\times (10 \\times 10 \\times 10)$ : on obtient $2 + 3 = 5$ facteurs égaux à $10$, donc $10^5$.\n\nDe même, on simplifie $2$ facteurs $10$ :\n$$\n\\begin{aligned}\n\\frac{10^5}{10^2} &= \\frac{10 \\times 10 \\times 10 \\times 10 \\times 10}{10 \\times 10} \\\\\n&= 10 \\times 10 \\times 10 \\\\\n&= 10^3\n\\end{aligned}\n$$\net $5 - 2 = 3$.\n:::\n\n::: exemple Calculer $B = \\dfrac{10^{4} \\times 10^{-7}}{10^{-5}}$\n$$\n\\begin{aligned}\nB &= \\frac{10^{4 + (-7)}}{10^{-5}} \\\\\n&= \\frac{10^{-3}}{10^{-5}} \\\\\n&= 10^{-3 - (-5)} \\\\\n&= 10^{2}\n\\end{aligned}\n$$\n:::\n\n::: attention Erreurs fréquentes\n- Pour un produit, on **additionne** les exposants : $10^3 \\times 10^4 = 10^7$, et non $10^{12}$.\n- Soustraire un exposant négatif revient à ajouter : $\\dfrac{10^5}{10^{-2}} = 10^{5 + 2} = 10^7$.\n- Les règles concernent les produits et les quotients, jamais les sommes : $10^3 + 10^2 = 1\\,000 + 100 = 1\\,100$, ce n'est pas $10^5$.\n:::\n\n## III. Les préfixes de nano à giga\n\nLes préfixes placés devant une unité (mètre, gramme, watt, octet, hertz…) indiquent une puissance de $10$. D'un préfixe au suivant, on multiplie ou on divise par $1\\,000 = 10^3$.\n\n::: propriete Préfixes à connaître\n| Préfixe | Valeur | Exemple |\n|---|---|---|\n| giga (G) | $10^{9}$ | $1$ Go $= 10^{9}$ octets |\n| méga (M) | $10^{6}$ | $1$ MW $= 10^{6}$ W |\n| kilo (k) | $10^{3}$ | $1$ km $= 10^{3}$ m |\n| milli (m) | $10^{-3}$ | $1$ mm $= 10^{-3}$ m |\n| micro (µ) | $10^{-6}$ | $1$ µm $= 10^{-6}$ m |\n| nano (n) | $10^{-9}$ | $1$ nm $= 10^{-9}$ m |\n:::\n\n[IMAGE_2]\n\n::: methode Convertir avec un préfixe\nOn remplace le préfixe par la puissance de $10$ qui lui correspond, puis on calcule :\n- $45$ µm $= 45 \\times 10^{-6}$ m ;\n- $3{,}2$ GHz $= 3{,}2 \\times 10^{9}$ Hz ;\n- $250$ MW $= 250 \\times 10^{6}$ W.\n:::\n\n## IV. La notation scientifique\n\n::: definition Notation scientifique\nTout nombre décimal positif non nul peut s'écrire de façon unique sous la forme\n\n$$a \\times 10^n$$\n\noù $a$ est un nombre décimal tel que $1 \\leq a \\lt 10$ (un seul chiffre non nul avant la virgule) et $n$ est un entier relatif. C'est sa **notation scientifique**.\n:::\n\n::: methode Écrire un nombre en notation scientifique\n1. Placer la virgule juste après le premier chiffre non nul : on obtient $a$.\n2. Compter de combien de rangs la virgule s'est déplacée : c'est la valeur de $n$, au signe près.\n3. Si le nombre est supérieur ou égal à $10$, $n$ est positif ; s'il est inférieur à $1$, $n$ est négatif.\n:::\n\n::: exemple\n- $45\\,000 = 4{,}5 \\times 10^4$ : la virgule passe de $45\\,000$ à $4{,}5$ en reculant de $4$ rangs.\n- $0{,}000\\,72 = 7{,}2 \\times 10^{-4}$ : la virgule avance de $4$ rangs pour arriver après le $7$.\n- $6{,}1 = 6{,}1 \\times 10^0$.\n:::\n\n[IMAGE_5]\n\n::: methode Corriger un premier facteur qui ne convient pas\nOn écrit le premier facteur lui-même en notation scientifique, puis on regroupe les puissances de $10$ :\n$$\n\\begin{aligned}\n32 \\times 10^{4} &= 3{,}2 \\times 10^{1} \\times 10^{4} \\\\\n&= 3{,}2 \\times 10^{5}\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n0{,}8 \\times 10^{3} &= 8 \\times 10^{-1} \\times 10^{3} \\\\\n&= 8 \\times 10^{2}\n\\end{aligned}\n$$\n:::\n\n::: methode Comparer deux nombres en notation scientifique\n1. On compare d'abord les **exposants** : le nombre qui a le plus grand exposant est le plus grand.\n2. À exposant égal, on compare les **premiers facteurs**.\n\nExemples : $9{,}8 \\times 10^{4} \\lt 3{,}1 \\times 10^{5}$ car $4 \\lt 5$ ; $2{,}7 \\times 10^{-3} \\lt 6{,}5 \\times 10^{-3}$ car $2{,}7 \\lt 6{,}5$.\n:::\n\n::: methode Multiplier ou diviser en notation scientifique\nOn regroupe les premiers facteurs d'un côté et les puissances de $10$ de l'autre, puis on corrige si nécessaire le premier facteur.\n\nProduit : $P = (4 \\times 10^{3}) \\times (5 \\times 10^{-7})$.\n$$\n\\begin{aligned}\nP &= (4 \\times 5) \\times 10^{3 + (-7)} \\\\\n&= 20 \\times 10^{-4} \\\\\n&= 2 \\times 10^{-3}\n\\end{aligned}\n$$\nQuotient : $Q = \\dfrac{1{,}2 \\times 10^{8}}{4 \\times 10^{-2}}$.\n$$\n\\begin{aligned}\nQ &= \\frac{1{,}2}{4} \\times 10^{8 - (-2)} \\\\\n&= 0{,}3 \\times 10^{10} \\\\\n&= 3 \\times 10^{9}\n\\end{aligned}\n$$\n:::\n\n::: attention\n- $20 \\times 10^{-4}$ est juste mais n'est **pas** une notation scientifique, car $20 \\geq 10$.\n- Pour une **somme**, on n'additionne pas les exposants : on revient à l'écriture décimale (ou à la même puissance de $10$). Par exemple :\n$$\n\\begin{aligned}\n2 \\times 10^{3} + 5 \\times 10^{2} &= 2\\,000 + 500 \\\\\n&= 2\\,500 \\\\\n&= 2{,}5 \\times 10^{3}\n\\end{aligned}\n$$\n:::\n\n## V. Ordres de grandeur\n\n::: definition Ordre de grandeur\nL'**ordre de grandeur** d'un nombre est une puissance de $10$ proche de ce nombre. Pour un nombre écrit $a \\times 10^n$ en notation scientifique, on choisit :\n- $10^n$ si $a \\lt 5$ ;\n- $10^{n + 1}$ si $a \\geq 5$.\n:::\n\n::: exemple\n- La tour Eiffel mesure environ $300$ m $= 3 \\times 10^{2}$ m : ordre de grandeur $10^{2}$ m.\n- Un globule rouge mesure $7$ µm $= 7 \\times 10^{-6}$ m : ordre de grandeur $10^{-5}$ m.\n- Le diamètre de la Terre vaut environ $1{,}3 \\times 10^{7}$ m : ordre de grandeur $10^{7}$ m.\n:::\n\nUne échelle graduée en puissances de $10$ permet de représenter sur un même axe des objets de tailles très différentes : à chaque graduation, on multiplie la taille par $10$.\n\n[IMAGE_3]\n\n::: methode Comparer deux tailles grâce aux ordres de grandeur\nOn divise les ordres de grandeur, en soustrayant les exposants : une cellule ($10^{-5}$ m) est environ $\\dfrac{10^{0}}{10^{-5}} = 10^{5}$ fois plus petite qu'un être humain ($10^{0}$ m).\n:::\n\n::: methode Contrôler un calcul\nAvant de calculer précisément, on estime le résultat avec des valeurs arrondies :\n$$\n\\begin{aligned}\n4{,}1 \\times 10^{3} \\times 2{,}9 \\times 10^{-5} &\\approx 4 \\times 3 \\times 10^{-2} \\\\\n&\\approx 0{,}12\n\\end{aligned}\n$$\nLe calcul exact donne $0{,}118\\,9$ : le résultat est cohérent avec l'estimation.\n:::\n\n::: retenir\n- $a^n$ est le produit de $n$ facteurs égaux à $a$ ; $a^{-n} = \\dfrac{1}{a^n}$ ; $a^0 = 1$ ; $(-a)^n$ est positif si $n$ est pair.\n- $10^n \\times 10^p = 10^{n + p}$ ; $\\dfrac{10^n}{10^p} = 10^{n - p}$ ; $\\left(10^n\\right)^p = 10^{n \\times p}$.\n- Préfixes : giga $10^9$, méga $10^6$, kilo $10^3$, milli $10^{-3}$, micro $10^{-6}$, nano $10^{-9}$.\n- Notation scientifique : $a \\times 10^n$ avec $1 \\leq a \\lt 10$ ; on compare d'abord les exposants.\n- Ordre de grandeur de $a \\times 10^n$ : $10^n$ si $a \\lt 5$, $10^{n+1}$ si $a \\geq 5$ ; il sert à comparer et à contrôler.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 167,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l'essentiel : puissances d'un nombre relatif, puissances de $10$, préfixes de nano à giga, notation scientifique et ordres de grandeur.\n:::\n\n## I. Puissances d'un nombre relatif\n\n- $a^n = a \\times a \\times \\cdots \\times a$ ($n$ facteurs) ; $a^1 = a$ ; $a^0 = 1$ pour $a \\neq 0$.\n- $a^{-n} = \\dfrac{1}{a^n}$ : c'est un inverse, pas un nombre négatif. Exemple : $2^{-3} = \\dfrac{1}{8} = 0{,}125$.\n- Signe : $(-2)^4 = 16$ (exposant **pair**, positif) ; $(-2)^3 = -8$ (exposant **impair**, négatif).\n- Priorités : parenthèses, puis **puissances**, puis $\\times$ et $:$, puis $+$ et $-$. Ainsi $-3^2 = -9$ mais $(-3)^2 = 9$.\n\n## II. Puissances de 10\n\n- $10^n = 1$ suivi de $n$ zéros ; $10^{-n} = 0{,}0 \\ldots 01$ avec le $1$ au $n$-ième rang après la virgule.\n- Multiplier par $10^n$ : la virgule avance de $n$ rangs vers la droite ; par $10^{-n}$ : elle recule de $n$ rangs vers la gauche.\n\n[IMAGE_1]\n\n| Règle | Exemple |\n|---|---|\n| $10^n \\times 10^p = 10^{n + p}$ | $10^5 \\times 10^{-8} = 10^{-3}$ |\n| $\\dfrac{10^n}{10^p} = 10^{n - p}$ | $\\dfrac{10^2}{10^{-4}} = 10^{6}$ |\n| $\\left(10^n\\right)^p = 10^{n \\times p}$ | $\\left(10^{3}\\right)^2 = 10^{6}$ |\n\n## III. Préfixes\n\n[IMAGE_2]\n\nExemples : $45$ µm $= 45 \\times 10^{-6}$ m $= 4{,}5 \\times 10^{-5}$ m ; $3{,}2$ GHz $= 3{,}2 \\times 10^{9}$ Hz.\n\n## IV. Notation scientifique\n\n- Forme $a \\times 10^n$ avec **$1 \\leq a \\lt 10$** et $n$ entier relatif : $45\\,000 = 4{,}5 \\times 10^4$ ; $0{,}000\\,72 = 7{,}2 \\times 10^{-4}$.\n- Corriger le premier facteur : $32 \\times 10^4 = 3{,}2 \\times 10^5$ ; $0{,}8 \\times 10^3 = 8 \\times 10^2$.\n- Comparer : d'abord les exposants, puis les premiers facteurs : $9{,}8 \\times 10^{4} \\lt 3{,}1 \\times 10^{5}$.\n- Calculer : premiers facteurs ensemble, puissances de $10$ ensemble, puis on corrige :\n\n$$\n\\begin{aligned}\n(4 \\times 10^{3}) \\times (5 \\times 10^{-7}) &= 20 \\times 10^{-4} \\\\\n&= 2 \\times 10^{-3}\n\\end{aligned}\n$$\n\n## V. Ordres de grandeur\n\n- Ordre de grandeur de $a \\times 10^n$ : $10^n$ si $a \\lt 5$ ; $10^{n + 1}$ si $a \\geq 5$. Exemple : $7 \\times 10^{-6}$ m a pour ordre de grandeur $10^{-5}$ m.\n- Comparer : une cellule ($10^{-5}$ m) est environ $10^{5}$ fois plus petite qu'un humain ($10^{0}$ m).\n- Contrôler : $4{,}1 \\times 10^{3} \\times 2{,}9 \\times 10^{-5}$ est proche de $4 \\times 3 \\times 10^{-2} = 0{,}12$ (valeur exacte : $0{,}118\\,9$).\n\n## VI. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Prendre l'exposant pour un facteur : $2^3$ ne vaut pas $2 \\times 3$, mais $2 \\times 2 \\times 2 = 8$.\n2. Multiplier les exposants dans un produit : on les **additionne**, $10^3 \\times 10^4 = 10^{3 + 4} = 10^7$.\n3. Croire que $10^{-2}$ est négatif : $10^{-2} = 0{,}01 \\gt 0$.\n4. Laisser $32 \\times 10^4$ : ce n'est pas une notation scientifique, on écrit $3{,}2 \\times 10^5$.\n5. Oublier le signe d'un exposant négatif : $\\dfrac{10^5}{10^{-2}} = 10^{5 - (-2)} = 10^7$.\n:::\n\n::: conseil Réflexe\nPour un très grand ou un très petit nombre : je passe en notation scientifique, je calcule séparément les premiers facteurs et les puissances de $10$, je vérifie que $1 \\leq a \\lt 10$, puis je contrôle avec un ordre de grandeur.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 2533,
+   "question": "<!-- optitab:1 -->\nPour multiplier ou diviser des nombres en notation scientifique, on regroupe les premiers facteurs d'un côté et les puissances de $10$ de l'autre.\n\n1. Calculer $(3 \\times 10^4) \\times (2 \\times 10^5)$.\n2. Calculer $(4 \\times 10^3) \\times (5 \\times 10^{-7})$ et donner le résultat en notation scientifique.\n3. Calculer $\\dfrac{9 \\times 10^8}{3 \\times 10^2}$.\n4. Calculer $\\dfrac{1{,}2 \\times 10^{-3}}{4 \\times 10^5}$ et donner le résultat en notation scientifique.\n5. Comparer $3{,}1 \\times 10^5$ et $9{,}8 \\times 10^4$.\n6. Ranger dans l'ordre croissant : $2 \\times 10^{-3}$ ; $5 \\times 10^{-4}$ ; $1{,}5 \\times 10^{-3}$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Un premier produit\n\n::: methode\nDans un produit, on peut changer l'ordre des facteurs : on multiplie les premiers facteurs entre eux et les puissances de $10$ entre elles.\n:::\n\n::: etape Regrouper\n$$\n\\begin{aligned}\n(3 \\times 10^4) \\times (2 \\times 10^5) &= (3 \\times 2) \\times (10^4 \\times 10^5) \\\\\n&= 6 \\times 10^{9}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$(3 \\times 10^4) \\times (2 \\times 10^5) = 6 \\times 10^9$\n:::\n\n## Question 2 : Un produit à corriger\n\n::: etape Regrouper\n$$\n\\begin{aligned}\n(4 \\times 10^3) \\times (5 \\times 10^{-7}) &= (4 \\times 5) \\times 10^{3 + (-7)} \\\\\n&= 20 \\times 10^{-4}\n\\end{aligned}\n$$\n:::\n\n::: etape Corriger le premier facteur\n$20 = 2 \\times 10^1$, donc $20 \\times 10^{-4} = 2 \\times 10^{1 + (-4)} = 2 \\times 10^{-3}$.\n:::\n\n::: resultat\n$(4 \\times 10^3) \\times (5 \\times 10^{-7}) = 2 \\times 10^{-3}$\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $20 \\times 10^{-4}$ : le calcul est juste, mais ce n'est pas une notation scientifique, car $20 \\geq 10$.\n:::\n\n## Question 3 : Un quotient\n\n::: methode\nOn divise les premiers facteurs entre eux et les puissances de $10$ entre elles.\n:::\n\n::: etape Séparer\n$$\n\\begin{aligned}\n\\frac{9 \\times 10^8}{3 \\times 10^2} &= \\frac{9}{3} \\times \\frac{10^8}{10^2} \\\\\n&= 3 \\times 10^{8 - 2} \\\\\n&= 3 \\times 10^6\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$\\dfrac{9 \\times 10^8}{3 \\times 10^2} = 3 \\times 10^6$\n:::\n\n## Question 4 : Un quotient à corriger\n\n::: etape Séparer\n$$\n\\begin{aligned}\n\\frac{1{,}2 \\times 10^{-3}}{4 \\times 10^5} &= \\frac{1{,}2}{4} \\times 10^{-3 - 5} \\\\\n&= 0{,}3 \\times 10^{-8}\n\\end{aligned}\n$$\n:::\n\n::: etape Corriger le premier facteur\n$0{,}3 = 3 \\times 10^{-1}$, donc $0{,}3 \\times 10^{-8} = 3 \\times 10^{-1 + (-8)} = 3 \\times 10^{-9}$.\n:::\n\n::: resultat\n$\\dfrac{1{,}2 \\times 10^{-3}}{4 \\times 10^5} = 3 \\times 10^{-9}$\n:::\n\n## Question 5 : Comparer deux nombres\n\n::: methode\nOn compare d'abord les exposants : le plus grand exposant donne le plus grand nombre.\n:::\n\n::: etape Comparer les exposants\n$5 \\gt 4$, donc $3{,}1 \\times 10^5 \\gt 9{,}8 \\times 10^4$.\n:::\n\n::: point Vérification\n$3{,}1 \\times 10^5 = 310\\,000$ et $9{,}8 \\times 10^4 = 98\\,000$.\n:::\n\n::: resultat\n$3{,}1 \\times 10^5 \\gt 9{,}8 \\times 10^4$\n:::\n\n::: attention Erreur fréquente\nComparer seulement les premiers facteurs ($3{,}1 \\lt 9{,}8$) sans regarder les exposants : on conclurait à tort que le premier nombre est le plus petit.\n:::\n\n## Question 6 : Ranger trois nombres\n\n::: etape Le plus petit exposant\n$5 \\times 10^{-4}$ a l'exposant le plus petit ($-4 \\lt -3$) : c'est le plus petit des trois.\n:::\n\n::: etape À exposant égal\n$2 \\times 10^{-3}$ et $1{,}5 \\times 10^{-3}$ ont le même exposant : on compare $1{,}5 \\lt 2$.\n:::\n\n::: resultat\n$5 \\times 10^{-4} \\lt 1{,}5 \\times 10^{-3} \\lt 2 \\times 10^{-3}$\n:::\n\n::: retenir\nEn notation scientifique, l'exposant indique la « taille » du nombre : on le regarde en premier, puis on compare les premiers facteurs.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6 \\times 10^9$\n2. $2 \\times 10^{-3}$\n3. $3 \\times 10^6$\n4. $3 \\times 10^{-9}$\n5. $3{,}1 \\times 10^5 \\gt 9{,}8 \\times 10^4$\n6. $5 \\times 10^{-4} \\lt 1{,}5 \\times 10^{-3} \\lt 2 \\times 10^{-3}$",
+   "titre": "Découverte - Calculer et comparer en notation scientifique",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nPour multiplier ou diviser des nombres en notation scientifique, on regroupe les premiers facteurs d'un côté et les puissances de $10$ de l'autre.\n\n1. Calculer $(3 \\times 10^4) \\times (2 \\times 10^5)$.\n2. Calculer $(4 \\times 10^3) \\times (5 \\times 10^{-7})$ et donner le résultat en notation scientifique.\n3. Calculer $\\dfrac{9 \\times 10^8}{3 \\times 10^2}$.\n4. Calculer $\\dfrac{1{,}2 \\times 10^{-3}}{4 \\times 10^5}$ et donner le résultat en notation scientifique.\n5. Comparer $3{,}1 \\times 10^5$ et $9{,}8 \\times 10^4$.\n6. Ranger dans l'ordre croissant : $2 \\times 10^{-3}$ ; $5 \\times 10^{-4}$ ; $1{,}5 \\times 10^{-3}$."
+  },
+  {
+   "id": 2530,
+   "question": "<!-- optitab:1 -->\nMultiplier par $10^n$ décale la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$ la décale de $n$ rangs vers la gauche.\n\n1. Calculer $3{,}45 \\times 10^2$.\n2. Calculer $3{,}45 \\times 10^{-2}$.\n3. Calculer $72 \\times 10^{-3}$.\n4. Calculer $0{,}6 \\times 10^4$.\n5. Trouver l'entier $n$ tel que $4{,}7 \\times 10^n = 47\\,000$.\n6. Trouver l'entier $n$ tel que $2{,}5 \\times 10^n = 0{,}000\\,25$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Vers la droite\n\n::: methode\nL'exposant $2$ est positif : la virgule avance de $2$ rangs vers la droite.\n:::\n\n::: etape Déplacer la virgule\n$3{,}45 \\to 34{,}5 \\to 345$.\n:::\n\n::: resultat\n$3{,}45 \\times 10^2 = 345$\n:::\n\n## Question 2 : Vers la gauche\n\n::: methode\nL'exposant $-2$ est négatif : la virgule recule de $2$ rangs vers la gauche, et on complète par des zéros.\n:::\n\n::: etape Déplacer la virgule\n$3{,}45 \\to 0{,}345 \\to 0{,}034\\,5$.\n:::\n\n[IMAGE_1]\n\n::: resultat\n$3{,}45 \\times 10^{-2} = 0{,}034\\,5$\n:::\n\n## Question 3 : Un entier multiplié par une puissance négative\n\n::: methode\nUn entier a une virgule cachée à sa droite : $72 = 72{,}0$.\n:::\n\n::: etape Déplacer la virgule\nLa virgule recule de $3$ rangs : $72{,}0 \\to 7{,}2 \\to 0{,}72 \\to 0{,}072$.\n:::\n\n::: point Vérification\n$72 \\times 10^{-3} = \\dfrac{72}{1\\,000} = 0{,}072$.\n:::\n\n::: resultat\n$72 \\times 10^{-3} = 0{,}072$\n:::\n\n## Question 4 : Un décimal multiplié par $10^4$\n\n::: etape Déplacer la virgule\nLa virgule avance de $4$ rangs, en complétant par des zéros : $0{,}6 \\to 6 \\to 60 \\to 600 \\to 6\\,000$.\n:::\n\n::: resultat\n$0{,}6 \\times 10^4 = 6\\,000$\n:::\n\n## Question 5 : Retrouver un exposant positif\n\n::: methode\nOn compte de combien de rangs la virgule s'est déplacée, et dans quel sens.\n:::\n\n::: etape Compter les rangs\nDe $4{,}7$ à $47\\,000$, la virgule avance de $4$ rangs vers la droite : $4{,}7 \\to 47 \\to 470 \\to 4\\,700 \\to 47\\,000$.\n:::\n\n::: resultat\n$n = 4$ : $4{,}7 \\times 10^4 = 47\\,000$.\n:::\n\n## Question 6 : Retrouver un exposant négatif\n\n::: etape Compter les rangs\nDe $2{,}5$ à $0{,}000\\,25$, la virgule recule de $4$ rangs vers la gauche : $2{,}5 \\to 0{,}25 \\to 0{,}025 \\to 0{,}002\\,5 \\to 0{,}000\\,25$.\n:::\n\n::: resultat\n$n = -4$ : $2{,}5 \\times 10^{-4} = 0{,}000\\,25$.\n:::\n\n::: attention Erreur fréquente\nCompter seulement les zéros après la virgule : $0{,}000\\,25$ en a $3$, mais l'exposant est $-4$. On compte les rangs parcourus par la virgule pour aller se placer juste après le premier chiffre non nul.\n:::\n\n::: retenir\nUn résultat plus grand que le nombre de départ correspond à un exposant positif ; un résultat plus petit, à un exposant négatif.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $345$\n2. $0{,}034\\,5$\n3. $0{,}072$\n4. $6\\,000$\n5. $n = 4$\n6. $n = -4$",
+   "titre": "Découverte - Déplacer la virgule avec une puissance de 10",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nMultiplier par $10^n$ décale la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$ la décale de $n$ rangs vers la gauche.\n\n1. Calculer $3{,}45 \\times 10^2$.\n2. Calculer $3{,}45 \\times 10^{-2}$.\n3. Calculer $72 \\times 10^{-3}$.\n4. Calculer $0{,}6 \\times 10^4$.\n5. Trouver l'entier $n$ tel que $4{,}7 \\times 10^n = 47\\,000$.\n6. Trouver l'entier $n$ tel que $2{,}5 \\times 10^n = 0{,}000\\,25$."
+  },
+  {
+   "id": 2527,
+   "question": "<!-- optitab:1 -->\nUne puissance est une écriture courte d'un produit de facteurs tous égaux : $a^n = a \\times a \\times \\cdots \\times a$, avec $n$ facteurs.\n\n1. Écrire $2 \\times 2 \\times 2 \\times 2 \\times 2$ sous la forme d'une puissance, puis calculer ce nombre.\n2. Calculer $3^4$ et $5^3$. Comparer ensuite $2^3$ et $3^2$.\n3. Calculer $(-2)^3$ et $(-2)^4$.\n4. Calculer $-3^2$ et $(-3)^2$. Expliquer la différence.\n5. Calculer $7^1$, $7^0$, $1^{100}$ et $0^7$.\n6. Pour $a \\neq 0$, on pose $a^{-n} = \\dfrac{1}{a^n}$. Écrire $2^{-1}$, $2^{-3}$ et $10^{-2}$ sous forme de fraction, puis en écriture décimale.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Une écriture courte\n\n::: methode\nOn compte le nombre de facteurs égaux : c'est l'exposant.\n:::\n\n::: etape Compter les facteurs\nIl y a $5$ facteurs égaux à $2$ : $2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^5$.\n:::\n\n::: etape Calculer de proche en proche\n$$\n\\begin{aligned}\n2 \\times 2 &= 4 \\\\\n4 \\times 2 &= 8 \\\\\n8 \\times 2 &= 16 \\\\\n16 \\times 2 &= 32\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^5 = 32$\n:::\n\n## Question 2 : Deux puissances, puis une comparaison\n\n::: methode\nOn écrit le produit en entier avant de calculer.\n:::\n\n::: etape Calculer $3^4$ et $5^3$\n- $3^4 = 3 \\times 3 \\times 3 \\times 3 = 9 \\times 9 = 81$ ;\n- $5^3 = 5 \\times 5 \\times 5 = 25 \\times 5 = 125$.\n:::\n\n::: etape Comparer $2^3$ et $3^2$\n$2^3 = 2 \\times 2 \\times 2 = 8$ et $3^2 = 3 \\times 3 = 9$.\n:::\n\n::: resultat\n$3^4 = 81$ ; $5^3 = 125$ ; $2^3 = 8 \\lt 9 = 3^2$.\n:::\n\n::: attention Erreur fréquente\nConfondre $5^3$ avec $5 \\times 3 = 15$ : l'exposant n'est pas un facteur, il indique **combien de fois** on multiplie $5$ par lui-même. On ne peut pas non plus échanger la base et l'exposant : $2^3 \\neq 3^2$.\n:::\n\n## Question 3 : Puissances d'un nombre négatif\n\n::: methode\nOn compte les facteurs négatifs : un nombre pair de facteurs négatifs donne un résultat positif, un nombre impair un résultat négatif.\n:::\n\n::: etape $(-2)^3$\n$(-2)^3 = (-2) \\times (-2) \\times (-2)$ : $3$ facteurs négatifs, nombre impair, donc le résultat est négatif. Et $2^3 = 8$.\n:::\n\n::: etape $(-2)^4$\n$(-2)^4 = (-2) \\times (-2) \\times (-2) \\times (-2)$ : $4$ facteurs négatifs, nombre pair, donc le résultat est positif. Et $2^4 = 16$.\n:::\n\n::: resultat\n$(-2)^3 = -8$ et $(-2)^4 = 16$\n:::\n\n## Question 4 : Avec ou sans parenthèses\n\n::: methode\nL'exposant ne porte que sur ce qui est écrit juste avant lui.\n:::\n\n::: etape Sans parenthèses\nDans $-3^2$, seul $3$ est élevé au carré, puis on prend l'opposé : $-3^2 = -(3 \\times 3) = -9$.\n:::\n\n::: etape Avec parenthèses\nDans $(-3)^2$, c'est le nombre $-3$ tout entier qui est élevé au carré : $(-3)^2 = (-3) \\times (-3) = 9$.\n:::\n\n::: resultat\n$-3^2 = -9$ et $(-3)^2 = 9$ : les parenthèses changent le résultat.\n:::\n\n::: retenir\nLa puissance est prioritaire sur le signe « $-$ » placé devant le nombre : pour élever un nombre négatif à une puissance, on l'écrit **entre parenthèses**.\n:::\n\n## Question 5 : Des cas particuliers\n\n::: methode\nOn applique la définition et les conventions $a^1 = a$ et $a^0 = 1$ (pour $a \\neq 0$).\n:::\n\n::: etape Exposants $1$ et $0$\n$7^1 = 7$ (un seul facteur) et $7^0 = 1$ (convention).\n:::\n\n::: etape Bases $1$ et $0$\n- $1^{100} = 1 \\times 1 \\times \\cdots \\times 1 = 1$ ;\n- $0^7 = 0 \\times 0 \\times \\cdots \\times 0 = 0$.\n:::\n\n::: resultat\n$7^1 = 7$ ; $7^0 = 1$ ; $1^{100} = 1$ ; $0^7 = 0$\n:::\n\n::: attention Erreur fréquente\nPenser que $7^0$ vaut $0$ : par convention, tout nombre non nul élevé à la puissance $0$ vaut $1$.\n:::\n\n## Question 6 : Des exposants négatifs\n\n::: methode\n$a^{-n}$ est l'inverse de $a^n$ : on calcule $a^n$, puis on écrit $\\dfrac{1}{a^n}$.\n:::\n\n::: etape $2^{-1}$ et $2^{-3}$\n- $2^{-1} = \\dfrac{1}{2^1} = \\dfrac{1}{2} = 0{,}5$ ;\n- $2^{-3} = \\dfrac{1}{2^3} = \\dfrac{1}{8} = 0{,}125$.\n:::\n\n::: etape $10^{-2}$\n$10^{-2} = \\dfrac{1}{10^2} = \\dfrac{1}{100} = 0{,}01$.\n:::\n\n::: resultat\n$2^{-1} = \\dfrac{1}{2} = 0{,}5$ ; $2^{-3} = \\dfrac{1}{8} = 0{,}125$ ; $10^{-2} = \\dfrac{1}{100} = 0{,}01$\n:::\n\n::: attention Erreur fréquente\nCroire que $2^{-3}$ est négatif ($-8$) : un exposant négatif indique un **inverse**, et $2^{-3} = 0{,}125$ est positif.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2^5 = 32$\n2. $3^4 = 81$ ; $5^3 = 125$ ; $2^3 = 8 \\lt 9 = 3^2$\n3. $(-2)^3 = -8$ ; $(-2)^4 = 16$\n4. $-3^2 = -9$ ; $(-3)^2 = 9$\n5. $7$ ; $1$ ; $1$ ; $0$\n6. $\\dfrac{1}{2} = 0{,}5$ ; $\\dfrac{1}{8} = 0{,}125$ ; $\\dfrac{1}{100} = 0{,}01$",
+   "titre": "Découverte - Écrire et calculer une puissance",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne puissance est une écriture courte d'un produit de facteurs tous égaux : $a^n = a \\times a \\times \\cdots \\times a$, avec $n$ facteurs.\n\n1. Écrire $2 \\times 2 \\times 2 \\times 2 \\times 2$ sous la forme d'une puissance, puis calculer ce nombre.\n2. Calculer $3^4$ et $5^3$. Comparer ensuite $2^3$ et $3^2$.\n3. Calculer $(-2)^3$ et $(-2)^4$.\n4. Calculer $-3^2$ et $(-3)^2$. Expliquer la différence.\n5. Calculer $7^1$, $7^0$, $1^{100}$ et $0^7$.\n6. Pour $a \\neq 0$, on pose $a^{-n} = \\dfrac{1}{a^n}$. Écrire $2^{-1}$, $2^{-3}$ et $10^{-2}$ sous forme de fraction, puis en écriture décimale."
+  },
+  {
+   "id": 2531,
+   "question": "<!-- optitab:1 -->\nLa notation scientifique d'un nombre positif est son écriture sous la forme $a \\times 10^n$, où $1 \\leq a \\lt 10$ et $n$ est un entier relatif.\n\n1. Parmi les écritures suivantes, lesquelles sont des notations scientifiques ?\n   - $3{,}2 \\times 10^5$\n   - $32 \\times 10^4$\n   - $0{,}8 \\times 10^3$\n   - $1 \\times 10^{-6}$\n   - $10 \\times 10^2$\n2. Écrire $45\\,000$ en notation scientifique.\n3. Écrire $0{,}000\\,72$ en notation scientifique.\n4. Écrire $32 \\times 10^4$ en notation scientifique.\n5. Écrire $0{,}8 \\times 10^3$ en notation scientifique.\n6. Écrire $0{,}056 \\times 10^{-3}$ en notation scientifique.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Reconnaître une notation scientifique\n\n::: methode\nOn vérifie que le premier facteur $a$ vérifie $1 \\leq a \\lt 10$.\n:::\n\n::: etape Tester chaque premier facteur\n- $3{,}2$ : $1 \\leq 3{,}2 \\lt 10$, convient.\n- $32$ : trop grand ($32 \\geq 10$).\n- $0{,}8$ : trop petit ($0{,}8 \\lt 1$).\n- $1$ : $1 \\leq 1 \\lt 10$, convient.\n- $10$ : trop grand, car $a$ doit être **strictement** inférieur à $10$.\n:::\n\n::: resultat\nSeules $3{,}2 \\times 10^5$ et $1 \\times 10^{-6}$ sont des notations scientifiques.\n:::\n\n::: attention Erreur fréquente\nAccepter $10 \\times 10^2$ : on doit avoir $a \\lt 10$. La notation scientifique de ce nombre est $1 \\times 10^3$.\n:::\n\n## Question 2 : Un grand nombre\n\n::: methode\nOn place la virgule juste après le premier chiffre non nul, puis on compte les rangs.\n:::\n\n::: etape Trouver $a$\nOn place la virgule après le $4$ : $a = 4{,}5$.\n:::\n\n::: etape Trouver $n$\nDe $4{,}5$ à $45\\,000$, la virgule avance de $4$ rangs vers la droite : $n = 4$.\n:::\n\n::: resultat\n$45\\,000 = 4{,}5 \\times 10^4$\n:::\n\n## Question 3 : Un petit nombre\n\n::: etape Trouver $a$\nLe premier chiffre non nul est $7$ : $a = 7{,}2$.\n:::\n\n::: etape Trouver $n$\nDe $7{,}2$ à $0{,}000\\,72$, la virgule recule de $4$ rangs vers la gauche : $n = -4$.\n:::\n\n::: resultat\n$0{,}000\\,72 = 7{,}2 \\times 10^{-4}$\n:::\n\n## Question 4 : Un premier facteur trop grand\n\n::: methode\nOn écrit le premier facteur lui-même en notation scientifique, puis on regroupe les puissances de $10$.\n:::\n\n::: etape Corriger\n$$\n\\begin{aligned}\n32 \\times 10^4 &= 3{,}2 \\times 10^1 \\times 10^4 \\\\\n&= 3{,}2 \\times 10^{1 + 4} \\\\\n&= 3{,}2 \\times 10^5\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$32 \\times 10^4 = 3{,}2 \\times 10^5$\n:::\n\n::: retenir\nQuand on divise $a$ par $10$, on doit multiplier la puissance de $10$ par $10$ : l'exposant augmente de $1$. Et inversement.\n:::\n\n## Question 5 : Un premier facteur trop petit\n\n::: etape Corriger\n$$\n\\begin{aligned}\n0{,}8 \\times 10^3 &= 8 \\times 10^{-1} \\times 10^3 \\\\\n&= 8 \\times 10^{-1 + 3} \\\\\n&= 8 \\times 10^2\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$0{,}8 \\times 10^3 = 8 \\times 10^2$\n:::\n\n## Question 6 : Un dernier cas\n\n::: etape Écrire $0{,}056$ en notation scientifique\n$0{,}056 = 5{,}6 \\times 10^{-2}$ (la virgule avance de $2$ rangs).\n:::\n\n::: etape Regrouper les puissances de $10$\n$$\n\\begin{aligned}\n0{,}056 \\times 10^{-3} &= 5{,}6 \\times 10^{-2} \\times 10^{-3} \\\\\n&= 5{,}6 \\times 10^{-5}\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\n$0{,}056 \\times 10^{-3} = 0{,}000\\,056$ et $5{,}6 \\times 10^{-5} = 0{,}000\\,056$.\n:::\n\n::: resultat\n$0{,}056 \\times 10^{-3} = 5{,}6 \\times 10^{-5}$\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3{,}2 \\times 10^5$ et $1 \\times 10^{-6}$\n2. $4{,}5 \\times 10^4$\n3. $7{,}2 \\times 10^{-4}$\n4. $3{,}2 \\times 10^5$\n5. $8 \\times 10^2$\n6. $5{,}6 \\times 10^{-5}$",
+   "titre": "Découverte - Écrire un nombre en notation scientifique",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLa notation scientifique d'un nombre positif est son écriture sous la forme $a \\times 10^n$, où $1 \\leq a \\lt 10$ et $n$ est un entier relatif.\n\n1. Parmi les écritures suivantes, lesquelles sont des notations scientifiques ?\n   - $3{,}2 \\times 10^5$\n   - $32 \\times 10^4$\n   - $0{,}8 \\times 10^3$\n   - $1 \\times 10^{-6}$\n   - $10 \\times 10^2$\n2. Écrire $45\\,000$ en notation scientifique.\n3. Écrire $0{,}000\\,72$ en notation scientifique.\n4. Écrire $32 \\times 10^4$ en notation scientifique.\n5. Écrire $0{,}8 \\times 10^3$ en notation scientifique.\n6. Écrire $0{,}056 \\times 10^{-3}$ en notation scientifique."
+  },
+  {
+   "id": 2529,
+   "question": "<!-- optitab:1 -->\nPour un entier $n \\geq 1$, $10^n$ s'écrit avec un $1$ suivi de $n$ zéros, et $10^{-n} = \\dfrac{1}{10^n}$.\n\n1. Donner l'écriture décimale de $10^3$, $10^6$, $10^1$ et $10^0$.\n2. Donner l'écriture décimale de $10^{-1}$, $10^{-2}$ et $10^{-3}$.\n3. Écrire $100\\,000$ et $0{,}000\\,01$ sous la forme d'une puissance de $10$.\n4. Calculer $10^4 \\times 10^3$ en écriture décimale, puis l'écrire comme une puissance de $10$. Quelle règle observe-t-on ?\n5. Calculer de même $\\dfrac{10^5}{10^2}$ et $\\dfrac{10^2}{10^5}$.\n6. Calculer $\\left(10^2\\right)^3$ et $10^{-3} \\times 10^5$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Exposants positifs\n\n::: methode\n$10^n$ s'écrit avec un $1$ suivi de $n$ zéros.\n:::\n\n::: etape Compter les zéros\n- $10^3 = 1\\,000$ (mille) ;\n- $10^6 = 1\\,000\\,000$ (un million) ;\n- $10^1 = 10$ et $10^0 = 1$ ($0$ zéro).\n:::\n\n::: resultat\n$10^3 = 1\\,000$ ; $10^6 = 1\\,000\\,000$ ; $10^1 = 10$ ; $10^0 = 1$\n:::\n\n## Question 2 : Exposants négatifs\n\n::: methode\n$10^{-n} = \\dfrac{1}{10^n}$ : le chiffre $1$ se place au $n$-ième rang après la virgule.\n:::\n\n::: etape Écrire les inverses\n$$\n\\begin{aligned}\n10^{-1} &= \\frac{1}{10} = 0{,}1 \\\\\n10^{-2} &= \\frac{1}{100} = 0{,}01 \\\\\n10^{-3} &= \\frac{1}{1\\,000} = 0{,}001\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$10^{-1} = 0{,}1$ ; $10^{-2} = 0{,}01$ ; $10^{-3} = 0{,}001$\n:::\n\n::: attention Erreur fréquente\nCroire que $10^{-2}$ est un nombre négatif : c'est un nombre **positif**, plus petit que $1$.\n:::\n\n## Question 3 : Retrouver l'exposant\n\n::: etape $100\\,000$\nC'est un $1$ suivi de $5$ zéros : $100\\,000 = 10^5$.\n:::\n\n::: etape $0{,}000\\,01$\nLe chiffre $1$ est au $5^{e}$ rang après la virgule : $0{,}000\\,01 = 10^{-5}$.\n:::\n\n::: resultat\n$100\\,000 = 10^5$ et $0{,}000\\,01 = 10^{-5}$\n:::\n\n::: attention Erreur fréquente\nCompter seulement les zéros après la virgule : $0{,}000\\,01$ en a $4$, mais l'exposant est $-5$, car le $1$ est au $5^{e}$ rang.\n:::\n\n## Question 4 : Un produit\n\n::: methode\nOn calcule en écriture décimale, puis on compte les zéros du résultat.\n:::\n\n::: etape Calculer\n$10^4 \\times 10^3 = 10\\,000 \\times 1\\,000 = 10\\,000\\,000$ : un $1$ suivi de $4 + 3 = 7$ zéros.\n:::\n\n::: resultat\n$10^4 \\times 10^3 = 10^7$. Règle : $10^n \\times 10^p = 10^{n + p}$, on **additionne** les exposants.\n:::\n\n## Question 5 : Deux quotients\n\n::: etape $\\dfrac{10^5}{10^2}$\n$\\dfrac{100\\,000}{100} = 1\\,000 = 10^3$, et $5 - 2 = 3$.\n:::\n\n::: etape $\\dfrac{10^2}{10^5}$\n$\\dfrac{100}{100\\,000} = \\dfrac{1}{1\\,000} = 0{,}001 = 10^{-3}$, et $2 - 5 = -3$.\n:::\n\n::: resultat\n$\\dfrac{10^5}{10^2} = 10^3$ et $\\dfrac{10^2}{10^5} = 10^{-3}$. Règle : $\\dfrac{10^n}{10^p} = 10^{n - p}$, on **soustrait** les exposants.\n:::\n\n## Question 6 : Puissance d'une puissance, exposant négatif\n\n::: etape $\\left(10^2\\right)^3$\n$\\left(10^2\\right)^3 = 10^2 \\times 10^2 \\times 10^2 = 10^{2 + 2 + 2} = 10^6$, et $2 \\times 3 = 6$.\n:::\n\n::: etape $10^{-3} \\times 10^5$\n$10^{-3} \\times 10^5 = 10^{-3 + 5} = 10^2$.\n:::\n\n::: point Vérification\n$10^{-3} \\times 10^5 = 0{,}001 \\times 100\\,000 = 100 = 10^2$.\n:::\n\n::: resultat\n$\\left(10^2\\right)^3 = 10^6$ et $10^{-3} \\times 10^5 = 10^2$\n:::\n\n::: retenir\nLes règles marchent aussi avec les exposants négatifs : $10^n \\times 10^p = 10^{n + p}$ ; $\\dfrac{10^n}{10^p} = 10^{n - p}$ ; $\\left(10^n\\right)^p = 10^{n \\times p}$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1\\,000$ ; $1\\,000\\,000$ ; $10$ ; $1$\n2. $0{,}1$ ; $0{,}01$ ; $0{,}001$\n3. $10^5$ ; $10^{-5}$\n4. $10^7$ : on additionne les exposants.\n5. $10^3$ ; $10^{-3}$\n6. $10^6$ ; $10^2$",
+   "titre": "Découverte - Les puissances de 10",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nPour un entier $n \\geq 1$, $10^n$ s'écrit avec un $1$ suivi de $n$ zéros, et $10^{-n} = \\dfrac{1}{10^n}$.\n\n1. Donner l'écriture décimale de $10^3$, $10^6$, $10^1$ et $10^0$.\n2. Donner l'écriture décimale de $10^{-1}$, $10^{-2}$ et $10^{-3}$.\n3. Écrire $100\\,000$ et $0{,}000\\,01$ sous la forme d'une puissance de $10$.\n4. Calculer $10^4 \\times 10^3$ en écriture décimale, puis l'écrire comme une puissance de $10$. Quelle règle observe-t-on ?\n5. Calculer de même $\\dfrac{10^5}{10^2}$ et $\\dfrac{10^2}{10^5}$.\n6. Calculer $\\left(10^2\\right)^3$ et $10^{-3} \\times 10^5$."
+  },
+  {
+   "id": 2528,
+   "question": "<!-- optitab:1 -->\nUne feuille de papier a une épaisseur de $0{,}1$ mm. À chaque fois qu'on la plie en deux, le nombre de couches double.\n\n[IMAGE_1]\n\n1. Combien de couches obtient-on après $3$ pliages ? Écrire ce nombre comme une puissance de $2$, puis donner l'épaisseur obtenue.\n2. Même question après $7$ pliages.\n3. Même question après $10$ pliages.\n4. Exprimer le nombre de couches, puis l'épaisseur en millimètres, après $n$ pliages.\n5. Combien de pliages faudrait-il, en théorie, pour que l'épaisseur dépasse $1$ m ?\n6. Après $42$ pliages, on obtiendrait environ $4{,}4 \\times 10^{12}$ couches. Calculer l'épaisseur en kilomètres et la comparer à la distance Terre – Lune, environ $384\\,000$ km.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Trois pliages\n\n::: methode\nChaque pliage multiplie le nombre de couches par $2$.\n:::\n\n::: etape Compter les couches\n$1 \\to 2 \\to 4 \\to 8$ couches, et $8 = 2 \\times 2 \\times 2 = 2^3$.\n:::\n\n[IMAGE_2]\n\n::: etape Calculer l'épaisseur\nÉpaisseur $=$ nombre de couches $\\times$ épaisseur d'une couche : $8 \\times 0{,}1 = 0{,}8$ mm.\n:::\n\n::: resultat\nAprès $3$ pliages : $2^3 = 8$ couches, soit une épaisseur de $0{,}8$ mm.\n:::\n\n::: attention Erreur fréquente\nAjouter $2$ couches à chaque pliage au lieu de **doubler** : après $3$ pliages, on n'a pas $6$ couches, mais $2 \\times 2 \\times 2 = 8$.\n:::\n\n## Question 2 : Sept pliages\n\n::: etape Nombre de couches\nOn multiplie $7$ fois par $2$ : $2^7 = 128$ couches.\n:::\n\n::: etape Épaisseur\n$128 \\times 0{,}1 = 12{,}8$ mm.\n:::\n\n::: resultat\nAprès $7$ pliages : $2^7 = 128$ couches, soit $12{,}8$ mm.\n:::\n\n## Question 3 : Dix pliages\n\n::: etape Nombre de couches\n$2^{10} = 2^7 \\times 2 \\times 2 \\times 2 = 128 \\times 8 = 1\\,024$ couches.\n:::\n\n::: etape Épaisseur\n$1\\,024 \\times 0{,}1 = 102{,}4$ mm, soit environ $10$ cm.\n:::\n\n::: resultat\nAprès $10$ pliages : $2^{10} = 1\\,024$ couches, soit $102{,}4$ mm.\n:::\n\n## Question 4 : Le cas général\n\n::: methode\nAprès $n$ pliages, on a multiplié $n$ fois le nombre de couches par $2$.\n:::\n\n::: etape Nombre de couches\n$\\underbrace{2 \\times 2 \\times \\cdots \\times 2}_{n \\text{ facteurs}} = 2^n$.\n:::\n\n::: resultat\nAprès $n$ pliages : $2^n$ couches et une épaisseur de $0{,}1 \\times 2^n$ mm.\n:::\n\n## Question 5 : Dépasser un mètre\n\n::: methode\nOn convertit $1$ m en millimètres, puis on cherche $n$ par essais successifs.\n:::\n\n::: etape Traduire la condition\n$1$ m $= 1\\,000$ mm. Il faut $0{,}1 \\times 2^n \\gt 1\\,000$, c'est-à-dire $2^n \\gt 10\\,000$.\n:::\n\n::: etape Essais en doublant\n$2^{10} = 1\\,024$ ; $2^{11} = 2\\,048$ ; $2^{12} = 4\\,096$ ; $2^{13} = 8\\,192$ ; $2^{14} = 16\\,384$.\n\n$2^{13} = 8\\,192 \\lt 10\\,000$ ne suffit pas, mais $2^{14} = 16\\,384 \\gt 10\\,000$ convient.\n:::\n\n::: point Vérification\nAvec $14$ pliages, l'épaisseur vaut $0{,}1 \\times 16\\,384 = 1\\,638{,}4$ mm, soit environ $1{,}64$ m.\n:::\n\n::: resultat\nIl faudrait $14$ pliages.\n:::\n\n## Question 6 : Jusqu'à la Lune ?\n\n::: methode\nOn exprime l'épaisseur d'une couche en mètres avec une puissance de $10$, puis on multiplie.\n:::\n\n::: etape Épaisseur d'une couche en mètres\n$0{,}1$ mm $= 0{,}000\\,1$ m $= 10^{-4}$ m.\n:::\n\n::: etape Épaisseur totale\n$$\n\\begin{aligned}\n4{,}4 \\times 10^{12} \\times 10^{-4} &= 4{,}4 \\times 10^{12 + (-4)} \\\\\n&= 4{,}4 \\times 10^{8} \\text{ m}\n\\end{aligned}\n$$\n:::\n\n::: etape Conversion en kilomètres\n$1$ km $= 10^3$ m, donc on divise par $10^3$ : $4{,}4 \\times 10^{8 - 3} = 4{,}4 \\times 10^{5}$ km $= 440\\,000$ km.\n:::\n\n::: resultat\nL'épaisseur serait d'environ $440\\,000$ km : plus que la distance Terre – Lune ($384\\,000$ km) !\n:::\n\n::: retenir\nDoubler, c'est multiplier par $2$ : les puissances de $2$ grandissent extrêmement vite. En pratique, on ne réussit pas à plier une feuille plus de $7$ ou $8$ fois.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2^3 = 8$ couches ; $0{,}8$ mm\n2. $2^7 = 128$ couches ; $12{,}8$ mm\n3. $2^{10} = 1\\,024$ couches ; $102{,}4$ mm\n4. $2^n$ couches ; $0{,}1 \\times 2^n$ mm\n5. $14$ pliages\n6. $4{,}4 \\times 10^{5}$ km, plus que $384\\,000$ km",
+   "titre": "Découverte - Plier une feuille de papier",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nUne feuille de papier a une épaisseur de $0{,}1$ mm. À chaque fois qu'on la plie en deux, le nombre de couches double.\n\n[IMAGE_1]\n\n1. Combien de couches obtient-on après $3$ pliages ? Écrire ce nombre comme une puissance de $2$, puis donner l'épaisseur obtenue.\n2. Même question après $7$ pliages.\n3. Même question après $10$ pliages.\n4. Exprimer le nombre de couches, puis l'épaisseur en millimètres, après $n$ pliages.\n5. Combien de pliages faudrait-il, en théorie, pour que l'épaisseur dépasse $1$ m ?\n6. Après $42$ pliages, on obtiendrait environ $4{,}4 \\times 10^{12}$ couches. Calculer l'épaisseur en kilomètres et la comparer à la distance Terre – Lune, environ $384\\,000$ km."
+  },
+  {
+   "id": 2532,
+   "question": "<!-- optitab:1 -->\nLes préfixes placés devant une unité indiquent une puissance de $10$. D'un préfixe au suivant, on multiplie par $1\\,000$.\n\n| Préfixe | Symbole | Puissance de $10$ |\n|---|---|---|\n| giga | G | … |\n| méga | M | $10^{6}$ |\n| kilo | k | … |\n| milli | m | … |\n| micro | µ | … |\n| nano | n | $10^{-9}$ |\n\n1. Recopier et compléter le tableau.\n2. Exprimer $1$ km et $1$ mm en mètres à l'aide de puissances de $10$. Combien y a-t-il de millimètres dans un kilomètre ?\n3. Une box Wi-Fi émet à la fréquence de $5$ GHz. Exprimer cette fréquence en hertz (Hz), en notation scientifique.\n4. Une éolienne en mer a une puissance de $12$ MW. Exprimer cette puissance en watts (W), en notation scientifique.\n5. Un virus mesure $80$ nm. Exprimer cette longueur en mètres, en notation scientifique.\n6. Combien de ces virus faudrait-il aligner pour couvrir une longueur de $1$ mm ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le tableau des préfixes\n\n::: methode\nOn part de méga ($10^6$) et on divise par $1\\,000 = 10^3$ en descendant : l'exposant diminue de $3$ à chaque ligne.\n:::\n\n::: etape Compléter\n- giga : $10^{6 + 3} = 10^9$ (un milliard) ;\n- kilo : $10^{6 - 3} = 10^3$ (mille) ;\n- milli : $10^{0 - 3} = 10^{-3}$ (un millième) ;\n- micro : $10^{-3 - 3} = 10^{-6}$ (un millionième).\n:::\n\n[IMAGE_1]\n\n::: resultat\ngiga $10^9$ ; kilo $10^3$ ; milli $10^{-3}$ ; micro $10^{-6}$.\n:::\n\n## Question 2 : Kilomètre et millimètre\n\n::: methode\n« kilo » signifie « mille » ; « milli » signifie « millième ».\n:::\n\n::: etape Convertir\n$1$ km $= 10^3$ m et $1$ mm $= 10^{-3}$ m.\n:::\n\n::: etape Comparer\n$$\\frac{10^3}{10^{-3}} = 10^{3 - (-3)} = 10^6$$\n:::\n\n::: resultat\n$1$ km $= 10^3$ m ; $1$ mm $= 10^{-3}$ m ; un kilomètre contient $10^6$ mm, soit un million de millimètres.\n:::\n\n## Question 3 : La fréquence du Wi-Fi\n\n::: etape Remplacer le préfixe\n$1$ GHz $= 10^9$ Hz, donc $5$ GHz $= 5 \\times 10^9$ Hz.\n:::\n\n::: resultat\n$5$ GHz $= 5 \\times 10^9$ Hz, soit cinq milliards de hertz.\n:::\n\n## Question 4 : La puissance de l'éolienne\n\n::: etape Remplacer le préfixe\n$1$ MW $= 10^6$ W, donc $12$ MW $= 12 \\times 10^6$ W.\n:::\n\n::: etape Corriger le premier facteur\n$12 = 1{,}2 \\times 10^1$, donc $12 \\times 10^6 = 1{,}2 \\times 10^{1 + 6} = 1{,}2 \\times 10^7$ W.\n:::\n\n::: resultat\n$12$ MW $= 1{,}2 \\times 10^7$ W\n:::\n\n::: attention Erreur fréquente\nLaisser $12 \\times 10^6$ : l'égalité est juste, mais ce n'est pas une notation scientifique, car $12 \\geq 10$.\n:::\n\n## Question 5 : La taille du virus\n\n::: etape Remplacer le préfixe\n$1$ nm $= 10^{-9}$ m, donc $80$ nm $= 80 \\times 10^{-9}$ m.\n:::\n\n::: etape Corriger le premier facteur\n$80 = 8 \\times 10^1$, donc $80 \\times 10^{-9} = 8 \\times 10^{1 + (-9)} = 8 \\times 10^{-8}$ m.\n:::\n\n::: resultat\n$80$ nm $= 8 \\times 10^{-8}$ m\n:::\n\n## Question 6 : Des virus alignés\n\n::: methode\nOn divise la longueur à couvrir par la taille d'un virus, les deux dans la même unité.\n:::\n\n::: etape Même unité\n$1$ mm $= 10^{-3}$ m et un virus mesure $8 \\times 10^{-8}$ m.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{10^{-3}}{8 \\times 10^{-8}} &= \\frac{1}{8} \\times 10^{-3 - (-8)} \\\\\n&= 0{,}125 \\times 10^{5} \\\\\n&= 12\\,500\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl faudrait aligner $12\\,500$ virus pour couvrir $1$ mm.\n:::\n\n::: attention Erreur fréquente\nMal soustraire les exposants : $-3 - (-8) = -3 + 8 = 5$, et non $-11$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. giga $10^9$ ; kilo $10^3$ ; milli $10^{-3}$ ; micro $10^{-6}$\n2. $1$ km $= 10^3$ m ; $1$ mm $= 10^{-3}$ m ; $10^6$ mm dans un kilomètre\n3. $5 \\times 10^9$ Hz\n4. $1{,}2 \\times 10^7$ W\n5. $8 \\times 10^{-8}$ m\n6. $12\\,500$ virus",
+   "titre": "Découverte - Utiliser les préfixes de nano à giga",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLes préfixes placés devant une unité indiquent une puissance de $10$. D'un préfixe au suivant, on multiplie par $1\\,000$.\n\n| Préfixe | Symbole | Puissance de $10$ |\n|---|---|---|\n| giga | G | … |\n| méga | M | $10^{6}$ |\n| kilo | k | … |\n| milli | m | … |\n| micro | µ | … |\n| nano | n | $10^{-9}$ |\n\n1. Recopier et compléter le tableau.\n2. Exprimer $1$ km et $1$ mm en mètres à l'aide de puissances de $10$. Combien y a-t-il de millimètres dans un kilomètre ?\n3. Une box Wi-Fi émet à la fréquence de $5$ GHz. Exprimer cette fréquence en hertz (Hz), en notation scientifique.\n4. Une éolienne en mer a une puissance de $12$ MW. Exprimer cette puissance en watts (W), en notation scientifique.\n5. Un virus mesure $80$ nm. Exprimer cette longueur en mètres, en notation scientifique.\n6. Combien de ces virus faudrait-il aligner pour couvrir une longueur de $1$ mm ?"
+  },
+  {
+   "id": 2534,
+   "question": "<!-- optitab:1 -->\nOn considère les expressions suivantes.\n\n$$A = 10^5 \\times 10^{-8} \\qquad B = \\frac{10^{4}}{10^{-3}}$$\n\n$$C = \\frac{10^{6} \\times 10^{-2}}{10^{-5}}$$\n\n$$D = \\left(10^{-2}\\right)^3 \\times 10^{4}$$\n\n$$E = \\frac{3 \\times 10^{5} \\times 8 \\times 10^{-2}}{6 \\times 10^{-4}}$$\n\n$$F = \\frac{1{,}5 \\times 10^{-3} \\times 4 \\times 10^{8}}{2{,}5 \\times 10^{2}}$$\n\n1. Écrire $A$ sous la forme d'une puissance de $10$.\n2. Écrire $B$ sous la forme d'une puissance de $10$.\n3. Écrire $C$ sous la forme d'une puissance de $10$.\n4. Écrire $D$ sous la forme d'une puissance de $10$, puis en écriture décimale.\n5. Donner la notation scientifique de $E$, puis son écriture décimale.\n6. Donner la notation scientifique de $F$, puis son écriture décimale.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Un produit\n\n::: methode\nPour un produit de puissances de $10$, on additionne les exposants : $10^n \\times 10^p = 10^{n + p}$.\n:::\n\n::: etape Additionner les exposants\n$$A = 10^{5 + (-8)} = 10^{-3}$$\n:::\n\n::: resultat\n$A = 10^{-3}$\n:::\n\n## Question 2 : Un quotient\n\n::: methode\nPour un quotient, on soustrait les exposants : $\\dfrac{10^n}{10^p} = 10^{n - p}$.\n:::\n\n::: etape Soustraire les exposants\n$$B = 10^{4 - (-3)} = 10^{4 + 3} = 10^{7}$$\n:::\n\n::: resultat\n$B = 10^7$\n:::\n\n::: attention Erreur fréquente\nÉcrire $4 - 3 = 1$ : l'exposant du dénominateur est $-3$, et soustraire $-3$ revient à ajouter $3$. Diviser par $10^{-3} = 0{,}001$, c'est multiplier par $1\\,000$.\n:::\n\n## Question 3 : Un produit, puis un quotient\n\n::: methode\nOn calcule d'abord le numérateur, puis on divise.\n:::\n\n::: etape Numérateur\n$10^{6} \\times 10^{-2} = 10^{6 + (-2)} = 10^{4}$.\n:::\n\n::: etape Quotient\n$$C = \\frac{10^{4}}{10^{-5}} = 10^{4 - (-5)} = 10^{9}$$\n:::\n\n::: resultat\n$C = 10^9$\n:::\n\n## Question 4 : Une puissance de puissance\n\n::: methode\n$\\left(10^n\\right)^p = 10^{n \\times p}$ : on multiplie les exposants.\n:::\n\n::: etape Puissance de puissance\n$\\left(10^{-2}\\right)^3 = 10^{-2 \\times 3} = 10^{-6}$.\n:::\n\n::: etape Produit\n$D = 10^{-6} \\times 10^{4} = 10^{-6 + 4} = 10^{-2}$.\n:::\n\n::: resultat\n$D = 10^{-2} = 0{,}01$\n:::\n\n## Question 5 : La notation scientifique de $E$\n\n::: methode\nOn regroupe les premiers facteurs d'un côté et les puissances de $10$ de l'autre.\n:::\n\n::: etape Premiers facteurs\n$\\dfrac{3 \\times 8}{6} = \\dfrac{24}{6} = 4$.\n:::\n\n::: etape Puissances de $10$\n$$\n\\begin{aligned}\n\\frac{10^{5} \\times 10^{-2}}{10^{-4}} &= \\frac{10^{3}}{10^{-4}} \\\\\n&= 10^{3 - (-4)} \\\\\n&= 10^{7}\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$E = 4 \\times 10^7 = 40\\,000\\,000$\n:::\n\n## Question 6 : La notation scientifique de $F$\n\n::: etape Premiers facteurs\n$\\dfrac{1{,}5 \\times 4}{2{,}5} = \\dfrac{6}{2{,}5} = 2{,}4$.\n:::\n\n::: etape Puissances de $10$\n$$\n\\begin{aligned}\n\\frac{10^{-3} \\times 10^{8}}{10^{2}} &= \\frac{10^{5}}{10^{2}} \\\\\n&= 10^{3}\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\n$1{,}5 \\times 10^{-3} \\times 4 \\times 10^{8} = 600\\,000$ et $600\\,000 : 250 = 2\\,400$.\n:::\n\n::: resultat\n$F = 2{,}4 \\times 10^3 = 2\\,400$\n:::\n\n::: retenir\nAvec des puissances de $10$ : produit, on **additionne** les exposants ; quotient, on les **soustrait** ; puissance de puissance, on les **multiplie**. Attention aux signes des exposants négatifs.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $A = 10^{-3}$\n2. $B = 10^{7}$\n3. $C = 10^{9}$\n4. $D = 10^{-2} = 0{,}01$\n5. $E = 4 \\times 10^{7} = 40\\,000\\,000$\n6. $F = 2{,}4 \\times 10^{3} = 2\\,400$",
+   "titre": "Entraînement - Calculer avec des puissances de 10",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn considère les expressions suivantes.\n\n$$A = 10^5 \\times 10^{-8} \\qquad B = \\frac{10^{4}}{10^{-3}}$$\n\n$$C = \\frac{10^{6} \\times 10^{-2}}{10^{-5}}$$\n\n$$D = \\left(10^{-2}\\right)^3 \\times 10^{4}$$\n\n$$E = \\frac{3 \\times 10^{5} \\times 8 \\times 10^{-2}}{6 \\times 10^{-4}}$$\n\n$$F = \\frac{1{,}5 \\times 10^{-3} \\times 4 \\times 10^{8}}{2{,}5 \\times 10^{2}}$$\n\n1. Écrire $A$ sous la forme d'une puissance de $10$.\n2. Écrire $B$ sous la forme d'une puissance de $10$.\n3. Écrire $C$ sous la forme d'une puissance de $10$.\n4. Écrire $D$ sous la forme d'une puissance de $10$, puis en écriture décimale.\n5. Donner la notation scientifique de $E$, puis son écriture décimale.\n6. Donner la notation scientifique de $F$, puis son écriture décimale."
+  },
+  {
+   "id": 2537,
+   "question": "<!-- optitab:1 -->\nCalculer chaque expression en détaillant les étapes.\n\n1. $A = (-3)^4$ et $B = -3^4$. Expliquer pourquoi $A \\neq B$.\n2. $C = (-1)^{15} + (-1)^{20}$.\n3. $D = 3 \\times 2^3 - 4^2$.\n4. $E = (5 - 7)^3 \\times 10^2$.\n5. $F = 2^{-2} + 4^{-1}$ (donner le résultat sous forme décimale).\n6. $G = (-2)^{-3}$ (donner le résultat sous forme de fraction, puis sous forme décimale).",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Avec ou sans parenthèses\n\n::: methode\nL'exposant ne porte que sur ce qui est écrit juste avant lui.\n:::\n\n::: etape Calculer $A$\n$A = (-3) \\times (-3) \\times (-3) \\times (-3)$ : $4$ facteurs négatifs, nombre pair, donc $A$ est positif ; $3^4 = 81$.\n:::\n\n::: etape Calculer $B$\nSans parenthèses, l'exposant ne porte que sur $3$ : $B = -(3^4) = -81$.\n:::\n\n::: resultat\n$A = 81$ et $B = -81$ : dans $A$, c'est $-3$ qui est élevé à la puissance $4$ ; dans $B$, c'est seulement $3$.\n:::\n\n## Question 2 : Des puissances de $-1$\n\n::: methode\nUne puissance de $-1$ vaut $1$ si l'exposant est pair et $-1$ s'il est impair.\n:::\n\n::: etape Chaque puissance\n$15$ est impair, donc $(-1)^{15} = -1$ ; $20$ est pair, donc $(-1)^{20} = 1$.\n:::\n\n::: resultat\n$C = -1 + 1 = 0$\n:::\n\n## Question 3 : Puissances et produit\n\n::: methode\nPriorités : on calcule les puissances, puis les produits, puis la soustraction.\n:::\n\n::: etape Les puissances\n$2^3 = 8$ et $4^2 = 16$.\n:::\n\n::: etape Le produit puis la soustraction\n$$\n\\begin{aligned}\nD &= 3 \\times 8 - 16 \\\\\n&= 24 - 16 \\\\\n&= 8\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$D = 8$\n:::\n\n::: attention Erreur fréquente\nCalculer $(3 \\times 2)^3 = 216$ : l'exposant $3$ ne porte que sur le $2$, pas sur le produit $3 \\times 2$.\n:::\n\n## Question 4 : Une parenthèse élevée au cube\n\n::: etape La parenthèse d'abord\n$5 - 7 = -2$.\n:::\n\n::: etape Les puissances\n$(-2)^3 = -8$ (exposant impair) et $10^2 = 100$.\n:::\n\n::: resultat\n$E = -8 \\times 100 = -800$\n:::\n\n## Question 5 : Des exposants négatifs\n\n::: methode\n$a^{-n} = \\dfrac{1}{a^n}$ : on écrit chaque puissance comme un inverse.\n:::\n\n::: etape Chaque puissance\n$2^{-2} = \\dfrac{1}{2^2} = \\dfrac{1}{4} = 0{,}25$ et $4^{-1} = \\dfrac{1}{4} = 0{,}25$.\n:::\n\n::: resultat\n$F = 0{,}25 + 0{,}25 = 0{,}5$\n:::\n\n## Question 6 : Base négative et exposant négatif\n\n::: methode\nOn calcule d'abord $(-2)^3$, puis on prend son inverse.\n:::\n\n::: etape Le cube\n$(-2)^3 = (-2) \\times (-2) \\times (-2) = -8$.\n:::\n\n::: etape L'inverse\n$$G = \\frac{1}{(-2)^3} = \\frac{1}{-8} = -\\frac{1}{8} = -0{,}125$$\n:::\n\n::: resultat\n$G = -\\dfrac{1}{8} = -0{,}125$\n:::\n\n::: attention Erreur fréquente\nLe signe de $G$ vient de la base $-2$ et de l'exposant impair, pas de l'exposant négatif : par exemple, $2^{-3} = 0{,}125$ est positif.\n:::\n\n::: retenir\nOrdre des priorités : parenthèses, puis puissances, puis multiplications et divisions, puis additions et soustractions.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $A = 81$ ; $B = -81$\n2. $C = 0$\n3. $D = 8$\n4. $E = -800$\n5. $F = 0{,}5$\n6. $G = -\\dfrac{1}{8} = -0{,}125$",
+   "titre": "Entraînement - Calculer des puissances avec les priorités",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nCalculer chaque expression en détaillant les étapes.\n\n1. $A = (-3)^4$ et $B = -3^4$. Expliquer pourquoi $A \\neq B$.\n2. $C = (-1)^{15} + (-1)^{20}$.\n3. $D = 3 \\times 2^3 - 4^2$.\n4. $E = (5 - 7)^3 \\times 10^2$.\n5. $F = 2^{-2} + 4^{-1}$ (donner le résultat sous forme décimale).\n6. $G = (-2)^{-3}$ (donner le résultat sous forme de fraction, puis sous forme décimale)."
+  },
+  {
+   "id": 2539,
+   "question": "<!-- optitab:1 -->\nLa densité de population d'un territoire est le nombre moyen d'habitants par km². On donne les valeurs suivantes (arrondies).\n\n| Territoire | Population | Superficie (km²) |\n|---|---|---|\n| France | $6{,}8 \\times 10^{7}$ | $5{,}5 \\times 10^{5}$ |\n| Inde | $1{,}44 \\times 10^{9}$ | $3{,}29 \\times 10^{6}$ |\n| Monde (terres émergées) | $8{,}1 \\times 10^{9}$ | $1{,}49 \\times 10^{8}$ |\n\n1. Combien de fois la population mondiale est-elle plus grande que celle de la France ? Arrondir à l'unité.\n2. Calculer la densité de population de la France, arrondie à l'unité.\n3. Calculer la densité de population moyenne du monde, arrondie à l'unité.\n4. Calculer la densité de population de l'Inde, arrondie à l'unité.\n5. Ranger les trois densités dans l'ordre croissant.\n6. Si toutes les terres émergées avaient la densité de la France, quelle serait la population mondiale ? Donner le résultat en notation scientifique, avec deux chiffres.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le monde et la France\n\n::: methode\n« Combien de fois plus » : on divise la plus grande population par la plus petite.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{8{,}1 \\times 10^{9}}{6{,}8 \\times 10^{7}} &= \\frac{8{,}1}{6{,}8} \\times 10^{9 - 7} \\\\\n&\\approx 1{,}191 \\times 10^{2}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa population mondiale est environ $119$ fois plus grande que celle de la France.\n:::\n\n## Question 2 : La densité de la France\n\n::: methode\nDensité $=$ population $:$ superficie.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{6{,}8 \\times 10^{7}}{5{,}5 \\times 10^{5}} &= \\frac{6{,}8}{5{,}5} \\times 10^{7 - 5} \\\\\n&\\approx 1{,}236 \\times 10^{2}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa France compte environ $124$ habitants par km².\n:::\n\n## Question 3 : La densité mondiale\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{8{,}1 \\times 10^{9}}{1{,}49 \\times 10^{8}} &= \\frac{8{,}1}{1{,}49} \\times 10^{9 - 8} \\\\\n&\\approx 5{,}436 \\times 10^{1}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe monde compte en moyenne environ $54$ habitants par km².\n:::\n\n## Question 4 : La densité de l'Inde\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{1{,}44 \\times 10^{9}}{3{,}29 \\times 10^{6}} &= \\frac{1{,}44}{3{,}29} \\times 10^{9 - 6} \\\\\n&\\approx 0{,}437\\,7 \\times 10^{3}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nL'Inde compte environ $438$ habitants par km².\n:::\n\n## Question 5 : Ranger les densités\n\n::: etape Comparer\n$54 \\lt 124 \\lt 438$.\n:::\n\n::: resultat\nMonde ($54$ hab./km²) $\\lt$ France ($124$ hab./km²) $\\lt$ Inde ($438$ hab./km²).\n:::\n\n::: retenir\nUne densité permet de comparer des territoires de tailles très différentes : l'Inde est moins étendue que le monde, mais elle est beaucoup plus densément peuplée.\n:::\n\n## Question 6 : Une Terre peuplée comme la France\n\n::: methode\nPopulation $=$ densité $\\times$ superficie. On garde la valeur non arrondie de la densité.\n:::\n\n::: etape Écrire le calcul\n$$\\text{Population} = \\frac{6{,}8 \\times 10^{7}}{5{,}5 \\times 10^{5}} \\times 1{,}49 \\times 10^{8}$$\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\n\\frac{6{,}8 \\times 1{,}49}{5{,}5} \\times 10^{7 - 5 + 8} &\\approx 1{,}842 \\times 10^{10} \\\\\n&\\approx 1{,}8 \\times 10^{10}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa population mondiale serait d'environ $1{,}8 \\times 10^{10}$ habitants, plus du double de la population actuelle.\n:::\n\n::: attention Erreur fréquente\nArrondir trop tôt la densité (par exemple à $100$) : on trouverait $1{,}49 \\times 10^{10}$, un résultat faussé de près de $20$ %.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Environ $119$ fois\n2. Environ $124$ hab./km²\n3. Environ $54$ hab./km²\n4. Environ $438$ hab./km²\n5. Monde $\\lt$ France $\\lt$ Inde\n6. Environ $1{,}8 \\times 10^{10}$ habitants",
+   "titre": "Entraînement - Comparer des densités de population",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLa densité de population d'un territoire est le nombre moyen d'habitants par km². On donne les valeurs suivantes (arrondies).\n\n| Territoire | Population | Superficie (km²) |\n|---|---|---|\n| France | $6{,}8 \\times 10^{7}$ | $5{,}5 \\times 10^{5}$ |\n| Inde | $1{,}44 \\times 10^{9}$ | $3{,}29 \\times 10^{6}$ |\n| Monde (terres émergées) | $8{,}1 \\times 10^{9}$ | $1{,}49 \\times 10^{8}$ |\n\n1. Combien de fois la population mondiale est-elle plus grande que celle de la France ? Arrondir à l'unité.\n2. Calculer la densité de population de la France, arrondie à l'unité.\n3. Calculer la densité de population moyenne du monde, arrondie à l'unité.\n4. Calculer la densité de population de l'Inde, arrondie à l'unité.\n5. Ranger les trois densités dans l'ordre croissant.\n6. Si toutes les terres émergées avaient la densité de la France, quelle serait la population mondiale ? Donner le résultat en notation scientifique, avec deux chiffres."
+  },
+  {
+   "id": 2540,
+   "question": "<!-- optitab:1 -->\nUn élève a écrit les affirmations suivantes. Chacune est fausse : expliquer l'erreur, puis corriger.\n\n1. $10^3 \\times 10^4 = 10^{12}$\n2. $2^3 = 6$\n3. $3{,}5 \\times 10^{-2} = 350$\n4. $45 \\times 10^3$ est la notation scientifique de $45\\,000$.\n5. $(-3)^2 = -9$\n6. $10^{-2}$ est un nombre négatif.\n7. $\\dfrac{10^5}{10^{-2}} = 10^3$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Un produit de puissances de $10$\n\n::: methode\nPour un produit de puissances de $10$, on additionne les exposants.\n:::\n\n::: etape Repérer l'erreur\nL'élève a **multiplié** les exposants ($3 \\times 4 = 12$) au lieu de les additionner.\n:::\n\n::: resultat\n$10^3 \\times 10^4 = 10^{3 + 4} = 10^7$\n:::\n\n## Question 2 : Une puissance de $2$\n\n::: etape Repérer l'erreur\nL'élève a calculé $2 \\times 3$ : il a pris l'exposant pour un facteur.\n:::\n\n::: resultat\n$2^3 = 2 \\times 2 \\times 2 = 8$\n:::\n\n## Question 3 : Un exposant négatif\n\n::: etape Repérer l'erreur\nL'élève a déplacé la virgule vers la droite. Or un exposant **négatif** décale la virgule vers la **gauche**.\n:::\n\n::: etape Corriger\nLa virgule recule de $2$ rangs : $3{,}5 \\to 0{,}35 \\to 0{,}035$.\n\n[IMAGE_1]\n:::\n\n::: resultat\n$3{,}5 \\times 10^{-2} = 0{,}035$\n:::\n\n## Question 4 : Une fausse notation scientifique\n\n::: etape Repérer l'erreur\n$45 \\times 10^3$ est bien égal à $45\\,000$, mais le premier facteur $45$ ne vérifie pas $1 \\leq a \\lt 10$.\n:::\n\n::: resultat\nLa notation scientifique de $45\\,000$ est $4{,}5 \\times 10^4$.\n:::\n\n## Question 5 : Le carré d'un nombre négatif\n\n::: etape Repérer l'erreur\n$(-3)^2 = (-3) \\times (-3)$ : deux facteurs négatifs donnent un produit **positif**.\n:::\n\n::: resultat\n$(-3)^2 = 9$ (c'est $-3^2$ qui vaut $-9$).\n:::\n\n## Question 6 : Le signe de $10^{-2}$\n\n::: etape Repérer l'erreur\nUn exposant négatif indique un inverse ; il ne rend pas le nombre négatif.\n:::\n\n::: resultat\n$10^{-2} = \\dfrac{1}{100} = 0{,}01$, qui est un nombre **positif**.\n:::\n\n## Question 7 : Un quotient délicat\n\n::: methode\n$\\dfrac{10^n}{10^p} = 10^{n - p}$, en faisant attention au signe de $p$.\n:::\n\n::: etape Soustraire un nombre négatif\n$5 - (-2) = 5 + 2 = 7$.\n:::\n\n::: point Vérification\nDiviser par $10^{-2} = 0{,}01$ revient à multiplier par $100$ : $100\\,000 \\times 100 = 10\\,000\\,000 = 10^7$.\n:::\n\n::: resultat\n$\\dfrac{10^5}{10^{-2}} = 10^7$\n:::\n\n::: attention Erreur fréquente\nÉcrire $5 - 2 = 3$ en oubliant que l'exposant du dénominateur est négatif.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $10^3 \\times 10^4 = 10^7$ (on additionne les exposants)\n2. $2^3 = 8$\n3. $3{,}5 \\times 10^{-2} = 0{,}035$\n4. $4{,}5 \\times 10^4$\n5. $(-3)^2 = 9$\n6. $10^{-2} = 0{,}01 \\gt 0$\n7. $\\dfrac{10^5}{10^{-2}} = 10^7$",
+   "titre": "Entraînement - Corriger des erreurs classiques",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn élève a écrit les affirmations suivantes. Chacune est fausse : expliquer l'erreur, puis corriger.\n\n1. $10^3 \\times 10^4 = 10^{12}$\n2. $2^3 = 6$\n3. $3{,}5 \\times 10^{-2} = 350$\n4. $45 \\times 10^3$ est la notation scientifique de $45\\,000$.\n5. $(-3)^2 = -9$\n6. $10^{-2}$ est un nombre négatif.\n7. $\\dfrac{10^5}{10^{-2}} = 10^3$"
+  },
+  {
+   "id": 2542,
+   "question": "<!-- optitab:1 -->\nLe tableau donne des tailles d'objets très différents.\n\n| Objet | Taille |\n|---|---|\n| Bactérie | $2$ µm |\n| Grain de riz | $7$ mm |\n| Girafe | $5{,}8$ m |\n| Mont Everest (altitude) | $8\\,849$ m |\n| Diamètre de Jupiter | $139\\,820$ km |\n| Distance Soleil – Jupiter | $7{,}8 \\times 10^{8}$ km |\n| Diamètre de la galaxie d'Andromède | $2 \\times 10^{18}$ km |\n\nOn rappelle que l'ordre de grandeur d'un nombre $a \\times 10^n$ écrit en notation scientifique est $10^n$ si $a \\lt 5$, et $10^{n+1}$ si $a \\geq 5$.\n\n[IMAGE_1]\n\n1. Écrire chaque taille en mètres, en notation scientifique.\n2. Donner l'ordre de grandeur, en mètres, de chaque taille.\n3. Placer chaque objet sur l'échelle ci-dessus, à la graduation de son ordre de grandeur.\n4. Avec les ordres de grandeur, estimer combien de fois le mont Everest est plus haut qu'une girafe. Vérifier par un calcul.\n5. Avec les ordres de grandeur, estimer combien de planètes Jupiter on pourrait aligner entre le Soleil et Jupiter. Vérifier par un calcul.\n6. Combien de fois la galaxie d'Andromède est-elle plus grande qu'une bactérie ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les tailles en mètres\n\n::: methode\nOn remplace chaque préfixe par sa puissance de $10$ ($1$ µm $= 10^{-6}$ m, $1$ mm $= 10^{-3}$ m, $1$ km $= 10^{3}$ m), puis on écrit le résultat en notation scientifique.\n:::\n\n::: etape Les petites tailles\n- Bactérie : $2$ µm $= 2 \\times 10^{-6}$ m.\n- Grain de riz : $7$ mm $= 7 \\times 10^{-3}$ m.\n- Girafe : $5{,}8$ m $= 5{,}8 \\times 10^{0}$ m.\n- Everest : $8\\,849$ m $= 8{,}849 \\times 10^{3}$ m.\n:::\n\n::: etape Les grandes tailles\n- Jupiter : $139\\,820$ km $= 1{,}398\\,2 \\times 10^{5} \\times 10^{3}$ m $= 1{,}398\\,2 \\times 10^{8}$ m.\n- Soleil – Jupiter : $7{,}8 \\times 10^{8} \\times 10^{3}$ m $= 7{,}8 \\times 10^{11}$ m.\n- Andromède : $2 \\times 10^{18} \\times 10^{3}$ m $= 2 \\times 10^{21}$ m.\n:::\n\n::: resultat\n$2 \\times 10^{-6}$ m ; $7 \\times 10^{-3}$ m ; $5{,}8 \\times 10^{0}$ m ; $8{,}849 \\times 10^{3}$ m ; $1{,}398\\,2 \\times 10^{8}$ m ; $7{,}8 \\times 10^{11}$ m ; $2 \\times 10^{21}$ m.\n:::\n\n::: attention Erreur fréquente\nConvertir des kilomètres en mètres en divisant : $1$ km $= 1\\,000$ m, on **multiplie** par $10^3$, donc l'exposant augmente de $3$.\n:::\n\n## Question 2 : Les ordres de grandeur\n\n::: methode\nOn regarde le premier facteur $a$ : s'il est inférieur à $5$, on garde $10^n$ ; sinon, on prend $10^{n + 1}$.\n:::\n\n::: etape Premier facteur inférieur à $5$\nBactérie ($a = 2$) : $10^{-6}$ m ; Jupiter ($a \\approx 1{,}4$) : $10^{8}$ m ; Andromède ($a = 2$) : $10^{21}$ m.\n:::\n\n::: etape Premier facteur supérieur ou égal à $5$\nGrain de riz ($a = 7$) : $10^{-3 + 1} = 10^{-2}$ m ; girafe ($a = 5{,}8$) : $10^{1}$ m ; Everest ($a \\approx 8{,}8$) : $10^{4}$ m ; Soleil – Jupiter ($a = 7{,}8$) : $10^{12}$ m.\n:::\n\n::: resultat\n| Objet | Ordre de grandeur |\n|---|---|\n| Bactérie | $10^{-6}$ m |\n| Grain de riz | $10^{-2}$ m |\n| Girafe | $10^{1}$ m |\n| Mont Everest | $10^{4}$ m |\n| Diamètre de Jupiter | $10^{8}$ m |\n| Soleil – Jupiter | $10^{12}$ m |\n| Andromède | $10^{21}$ m |\n:::\n\n::: attention Erreur fréquente\nGarder $10^{-3}$ pour le grain de riz : $7 \\times 10^{-3}$ m $= 0{,}007$ m est plus proche de $0{,}01$ m $= 10^{-2}$ m que de $0{,}001$ m $= 10^{-3}$ m.\n:::\n\n## Question 3 : L'échelle des tailles\n\n::: methode\nChaque objet se place à la graduation de son ordre de grandeur : d'une graduation à la suivante, la taille est multipliée par $10$.\n:::\n\n::: etape Placer\nOn place les sept objets aux graduations $10^{-6}$, $10^{-2}$, $10^{1}$, $10^{4}$, $10^{8}$, $10^{12}$ et $10^{21}$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nDu plus petit au plus grand : bactérie, grain de riz, girafe, mont Everest, Jupiter, distance Soleil – Jupiter, galaxie d'Andromède.\n:::\n\n## Question 4 : L'Everest et la girafe\n\n::: methode\nOn divise les ordres de grandeur en soustrayant les exposants, puis on fait le calcul exact pour vérifier.\n:::\n\n::: etape Estimer\n$$\\frac{10^{4}}{10^{1}} = 10^{4 - 1} = 10^{3}$$\n:::\n\n::: etape Vérifier\n$8\\,849 : 5{,}8 \\approx 1\\,526$, dont l'ordre de grandeur est bien $10^{3}$.\n:::\n\n::: resultat\nL'Everest est environ $1\\,500$ fois plus haut qu'une girafe ; l'estimation $10^3$ donnait le bon ordre de grandeur.\n:::\n\n## Question 5 : Des Jupiter alignées\n\n::: etape Estimer\n$$\\frac{10^{12}}{10^{8}} = 10^{12 - 8} = 10^{4}$$\n:::\n\n::: etape Vérifier\n$$\n\\begin{aligned}\n\\frac{7{,}8 \\times 10^{11}}{1{,}398\\,2 \\times 10^{8}} &= \\frac{7{,}8}{1{,}398\\,2} \\times 10^{3} \\\\\n&\\approx 5{,}58 \\times 10^{3}\n\\end{aligned}\n$$\nLe premier facteur $5{,}58$ est supérieur à $5$ : l'ordre de grandeur est $10^{4}$.\n:::\n\n::: resultat\nOn pourrait aligner environ $5\\,580$ planètes Jupiter entre le Soleil et Jupiter ; c'est bien de l'ordre de $10^4$.\n:::\n\n## Question 6 : Andromède et la bactérie\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{2 \\times 10^{21}}{2 \\times 10^{-6}} &= 1 \\times 10^{21 - (-6)} \\\\\n&= 10^{27}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa galaxie d'Andromède est $10^{27}$ fois plus grande qu'une bactérie, c'est-à-dire un milliard de milliards de milliards de fois.\n:::\n\n::: retenir\nLes ordres de grandeur permettent de comparer en un coup d'œil des tailles très différentes et de contrôler un calcul : on divise des puissances de $10$ en soustrayant leurs exposants.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2 \\times 10^{-6}$ m ; $7 \\times 10^{-3}$ m ; $5{,}8 \\times 10^{0}$ m ; $8{,}849 \\times 10^{3}$ m ; $1{,}398\\,2 \\times 10^{8}$ m ; $7{,}8 \\times 10^{11}$ m ; $2 \\times 10^{21}$ m\n2. $10^{-6}$ ; $10^{-2}$ ; $10^{1}$ ; $10^{4}$ ; $10^{8}$ ; $10^{12}$ ; $10^{21}$ (en mètres)\n3. Bactérie, riz, girafe, Everest, Jupiter, Soleil – Jupiter, Andromède (de bas en haut)\n4. Environ $10^3$ fois (calcul : environ $1\\,526$)\n5. Environ $10^4$ (calcul : environ $5\\,580$)\n6. $10^{27}$ fois",
+   "titre": "Problème - De la bactérie à la galaxie : ordres de grandeur",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLe tableau donne des tailles d'objets très différents.\n\n| Objet | Taille |\n|---|---|\n| Bactérie | $2$ µm |\n| Grain de riz | $7$ mm |\n| Girafe | $5{,}8$ m |\n| Mont Everest (altitude) | $8\\,849$ m |\n| Diamètre de Jupiter | $139\\,820$ km |\n| Distance Soleil – Jupiter | $7{,}8 \\times 10^{8}$ km |\n| Diamètre de la galaxie d'Andromède | $2 \\times 10^{18}$ km |\n\nOn rappelle que l'ordre de grandeur d'un nombre $a \\times 10^n$ écrit en notation scientifique est $10^n$ si $a \\lt 5$, et $10^{n+1}$ si $a \\geq 5$.\n\n[IMAGE_1]\n\n1. Écrire chaque taille en mètres, en notation scientifique.\n2. Donner l'ordre de grandeur, en mètres, de chaque taille.\n3. Placer chaque objet sur l'échelle ci-dessus, à la graduation de son ordre de grandeur.\n4. Avec les ordres de grandeur, estimer combien de fois le mont Everest est plus haut qu'une girafe. Vérifier par un calcul.\n5. Avec les ordres de grandeur, estimer combien de planètes Jupiter on pourrait aligner entre le Soleil et Jupiter. Vérifier par un calcul.\n6. Combien de fois la galaxie d'Andromède est-elle plus grande qu'une bactérie ?"
+  },
+  {
+   "id": 2544,
+   "question": "<!-- optitab:1 -->\nUne image « 4K » compte $3\\,840$ pixels en largeur et $2\\,160$ pixels en hauteur. Chaque pixel est codé sur $3$ octets. Un film est affiché à raison de $60$ images par seconde. On rappelle que $1$ Go $= 10^{9}$ octets et $1$ To $= 10^{12}$ octets.\n\n1. Combien de pixels une image contient-elle ? Donner une valeur approchée en notation scientifique.\n2. Quelle est la taille d'une image, en octets ?\n3. Combien d'octets faut-il pour une seconde de film ?\n4. En utilisant la valeur arrondie $1{,}5 \\times 10^{9}$ octets par seconde, calculer la taille d'une heure de film non compressé, en téraoctets.\n5. Grâce à la compression, la taille est divisée par $1\\,000$. Quelle est alors la taille d'une heure de film, en gigaoctets ?\n6. Une connexion Internet télécharge $6{,}25 \\times 10^{6}$ octets par seconde. Combien de temps faut-il pour télécharger une heure de film compressé ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le nombre de pixels\n\n::: methode\nLes pixels forment un rectangle : nombre de pixels $=$ largeur $\\times$ hauteur.\n:::\n\n::: etape Multiplier\n$3\\,840 \\times 2\\,160 = 8\\,294\\,400$.\n:::\n\n::: resultat\nUne image contient $8\\,294\\,400 \\approx 8{,}3 \\times 10^6$ pixels.\n:::\n\n## Question 2 : La taille d'une image\n\n::: etape Multiplier par $3$ octets\n$8\\,294\\,400 \\times 3 = 24\\,883\\,200$ octets.\n:::\n\n::: resultat\nUne image occupe $24\\,883\\,200 \\approx 2{,}5 \\times 10^7$ octets, soit environ $25$ Mo.\n:::\n\n## Question 3 : Une seconde de film\n\n::: etape Multiplier par $60$ images\n$24\\,883\\,200 \\times 60 = 1\\,492\\,992\\,000$ octets.\n:::\n\n::: resultat\nUne seconde de film occupe environ $1{,}5 \\times 10^{9}$ octets.\n:::\n\n## Question 4 : Une heure non compressée\n\n::: methode\nOn convertit une heure en secondes, puis on multiplie.\n:::\n\n::: etape Durée en secondes\n$1$ h $= 60 \\times 60$ s $= 3\\,600$ s $= 3{,}6 \\times 10^3$ s.\n:::\n\n::: etape Multiplier\n$$\n\\begin{aligned}\n1{,}5 \\times 10^{9} \\times 3{,}6 \\times 10^{3} &= (1{,}5 \\times 3{,}6) \\times 10^{9 + 3} \\\\\n&= 5{,}4 \\times 10^{12}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nUne heure de film non compressé occupe environ $5{,}4 \\times 10^{12}$ octets, soit $5{,}4$ To.\n:::\n\n::: attention Erreur fréquente\nCompter $60$ secondes dans une heure : une heure compte $60 \\times 60 = 3\\,600$ secondes.\n:::\n\n## Question 5 : Avec compression\n\n::: etape Diviser par $10^3$\n$$\\frac{5{,}4 \\times 10^{12}}{10^{3}} = 5{,}4 \\times 10^{9} \\text{ octets}$$\n:::\n\n::: resultat\nUne heure de film compressé occupe environ $5{,}4$ Go.\n:::\n\n## Question 6 : Le téléchargement\n\n::: methode\nDurée $=$ taille $:$ débit.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{5{,}4 \\times 10^{9}}{6{,}25 \\times 10^{6}} &= \\frac{5{,}4}{6{,}25} \\times 10^{9 - 6} \\\\\n&= 0{,}864 \\times 10^{3} \\\\\n&= 864 \\text{ s}\n\\end{aligned}\n$$\n:::\n\n::: etape Convertir en minutes et secondes\n$864 = 14 \\times 60 + 24$, car $14 \\times 60 = 840$.\n:::\n\n::: resultat\nLe téléchargement dure $864$ s, soit $14$ min $24$ s.\n:::\n\n::: retenir\nOn garde les puissances de $10$ jusqu'à la fin du calcul, puis on exprime le résultat dans une unité parlante (minutes, Go…).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $8\\,294\\,400 \\approx 8{,}3 \\times 10^6$ pixels\n2. $24\\,883\\,200 \\approx 2{,}5 \\times 10^7$ octets\n3. Environ $1{,}5 \\times 10^9$ octets\n4. $5{,}4 \\times 10^{12}$ octets $= 5{,}4$ To\n5. $5{,}4$ Go\n6. $864$ s $= 14$ min $24$ s",
+   "titre": "Problème - Les données d'un film en 4K",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne image « 4K » compte $3\\,840$ pixels en largeur et $2\\,160$ pixels en hauteur. Chaque pixel est codé sur $3$ octets. Un film est affiché à raison de $60$ images par seconde. On rappelle que $1$ Go $= 10^{9}$ octets et $1$ To $= 10^{12}$ octets.\n\n1. Combien de pixels une image contient-elle ? Donner une valeur approchée en notation scientifique.\n2. Quelle est la taille d'une image, en octets ?\n3. Combien d'octets faut-il pour une seconde de film ?\n4. En utilisant la valeur arrondie $1{,}5 \\times 10^{9}$ octets par seconde, calculer la taille d'une heure de film non compressé, en téraoctets.\n5. Grâce à la compression, la taille est divisée par $1\\,000$. Quelle est alors la taille d'une heure de film, en gigaoctets ?\n6. Une connexion Internet télécharge $6{,}25 \\times 10^{6}$ octets par seconde. Combien de temps faut-il pour télécharger une heure de film compressé ?"
+  },
+  {
+   "id": 2541,
+   "question": "<!-- optitab:1 -->\nL'étoile Proxima du Centaure, la plus proche du Soleil, est à environ $4 \\times 10^{13}$ km de la Terre. La sonde Voyager 1, l'un des engins les plus rapides jamais lancés, se déplace à environ $6 \\times 10^{4}$ km/h.\n\nOn prend $1$ an $= 365$ jours $= 8\\,760$ h, et la vitesse de la lumière égale à $3 \\times 10^{5}$ km/s.\n\n1. Quelle distance la sonde parcourt-elle en un jour ? Donner le résultat en notation scientifique.\n2. Quelle distance parcourt-elle en un an ?\n3. Combien d'heures faudrait-il à la sonde pour atteindre Proxima du Centaure ? Donner le résultat en notation scientifique, avec deux chiffres.\n4. Convertir cette durée en années, arrondie au millier d'années.\n5. Exprimer la vitesse de la lumière en km/h. Combien de fois est-elle plus grande que celle de la sonde ?\n6. Quelle vitesse, en km/h, faudrait-il à un vaisseau pour atteindre Proxima du Centaure en $50$ ans ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La distance en un jour\n\n::: methode\nDistance $=$ vitesse $\\times$ durée, avec la durée en heures car la vitesse est en km/h.\n:::\n\n::: etape Multiplier\n$$\n\\begin{aligned}\n6 \\times 10^{4} \\times 24 &= 144 \\times 10^{4} \\\\\n&= 1{,}44 \\times 10^{2} \\times 10^{4} \\\\\n&= 1{,}44 \\times 10^{6}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa sonde parcourt $1{,}44 \\times 10^6$ km par jour.\n:::\n\n## Question 2 : La distance en un an\n\n::: etape Multiplier par $365$\n$$\n\\begin{aligned}\n1{,}44 \\times 10^{6} \\times 365 &= 525{,}6 \\times 10^{6} \\\\\n&= 5{,}256 \\times 10^{8}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa sonde parcourt $5{,}256 \\times 10^8$ km par an.\n:::\n\n## Question 3 : La durée du voyage en heures\n\n::: methode\nDurée $=$ distance $:$ vitesse.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{4 \\times 10^{13}}{6 \\times 10^{4}} &= \\frac{4}{6} \\times 10^{13 - 4} \\\\\n&\\approx 0{,}667 \\times 10^{9} \\\\\n&\\approx 6{,}7 \\times 10^{8}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl faudrait environ $6{,}7 \\times 10^8$ heures.\n:::\n\n## Question 4 : La durée du voyage en années\n\n::: methode\nOn divise la distance par la distance parcourue en un an (question 2) : on évite ainsi d'utiliser une valeur déjà arrondie.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{4 \\times 10^{13}}{5{,}256 \\times 10^{8}} &= \\frac{4}{5{,}256} \\times 10^{5} \\\\\n&\\approx 0{,}761 \\times 10^{5} \\\\\n&\\approx 76\\,100\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\nAvec la question 3 : $\\dfrac{4 \\times 10^{13}}{6 \\times 10^{4}} : 8\\,760 \\approx 76\\,100$ ans.\n:::\n\n::: resultat\nLe voyage durerait environ $76\\,000$ ans.\n:::\n\n## Question 5 : La vitesse de la lumière en km/h\n\n::: methode\nEn une heure, il y a $3\\,600$ s : on multiplie la distance parcourue en une seconde par $3\\,600$.\n:::\n\n::: etape Convertir\n$$\n\\begin{aligned}\n3 \\times 10^{5} \\times 3\\,600 &= 3 \\times 10^{5} \\times 3{,}6 \\times 10^{3} \\\\\n&= 10{,}8 \\times 10^{8} \\\\\n&= 1{,}08 \\times 10^{9}\n\\end{aligned}\n$$\n:::\n\n::: etape Comparer\n$$\n\\begin{aligned}\n\\frac{1{,}08 \\times 10^{9}}{6 \\times 10^{4}} &= 0{,}18 \\times 10^{5} \\\\\n&= 1{,}8 \\times 10^{4}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa lumière va à $1{,}08 \\times 10^9$ km/h : $18\\,000$ fois plus vite que la sonde.\n:::\n\n::: attention Erreur fréquente\nComparer $3 \\times 10^5$ et $6 \\times 10^4$ directement : ces vitesses ne sont pas dans la même unité (km/s et km/h). On convertit avant de comparer.\n:::\n\n## Question 6 : Arriver en $50$ ans\n\n::: methode\nVitesse $=$ distance $:$ durée, avec la durée en heures pour obtenir des km/h.\n:::\n\n::: etape Durée en heures\n$50 \\times 8\\,760 = 438\\,000$ h $= 4{,}38 \\times 10^{5}$ h.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{4 \\times 10^{13}}{4{,}38 \\times 10^{5}} &= \\frac{4}{4{,}38} \\times 10^{8} \\\\\n&\\approx 0{,}913 \\times 10^{8} \\\\\n&\\approx 9{,}1 \\times 10^{7}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl faudrait une vitesse d'environ $9{,}1 \\times 10^7$ km/h, soit environ $1\\,500$ fois celle de Voyager 1.\n:::\n\n::: attention Erreur fréquente\nDiviser la distance par $50$ : on obtiendrait une vitesse en kilomètres par **an**, pas en km/h.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1{,}44 \\times 10^6$ km\n2. $5{,}256 \\times 10^8$ km\n3. Environ $6{,}7 \\times 10^8$ h\n4. Environ $76\\,000$ ans\n5. $1{,}08 \\times 10^9$ km/h ; $18\\,000$ fois plus\n6. Environ $9{,}1 \\times 10^7$ km/h",
+   "titre": "Problème - Voyager jusqu'à Proxima du Centaure",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nL'étoile Proxima du Centaure, la plus proche du Soleil, est à environ $4 \\times 10^{13}$ km de la Terre. La sonde Voyager 1, l'un des engins les plus rapides jamais lancés, se déplace à environ $6 \\times 10^{4}$ km/h.\n\nOn prend $1$ an $= 365$ jours $= 8\\,760$ h, et la vitesse de la lumière égale à $3 \\times 10^{5}$ km/s.\n\n1. Quelle distance la sonde parcourt-elle en un jour ? Donner le résultat en notation scientifique.\n2. Quelle distance parcourt-elle en un an ?\n3. Combien d'heures faudrait-il à la sonde pour atteindre Proxima du Centaure ? Donner le résultat en notation scientifique, avec deux chiffres.\n4. Convertir cette durée en années, arrondie au millier d'années.\n5. Exprimer la vitesse de la lumière en km/h. Combien de fois est-elle plus grande que celle de la sonde ?\n6. Quelle vitesse, en km/h, faudrait-il à un vaisseau pour atteindre Proxima du Centaure en $50$ ans ?"
+  },
+  {
+   "id": 2547,
+   "question": "<!-- optitab:1 -->\nUn réacteur nucléaire a une puissance de $1{,}3$ GW. On rappelle que $1$ GW $= 10^{9}$ W et $1$ kW $= 10^{3}$ W.\n\nL'énergie produite, en kilowattheures (kWh), est égale à la puissance en kilowatts multipliée par la durée en heures. Une année compte $8\\,760$ heures.\n\n1. Exprimer la puissance du réacteur en watts, puis en kilowatts, en notation scientifique.\n2. Calculer l'énergie produite en un an par ce réacteur, en kWh. Donner le résultat en notation scientifique, avec trois chiffres.\n3. Un foyer consomme en moyenne $4{,}5 \\times 10^{3}$ kWh par an. Combien de foyers ce réacteur peut-il alimenter ?\n4. La France consomme environ $4{,}5 \\times 10^{11}$ kWh par an. Combien de réacteurs comme celui-ci faudrait-il, s'ils fonctionnaient toute l'année à pleine puissance ?\n5. Une ampoule LED de $8$ W est allumée $5$ heures par jour pendant $365$ jours. Calculer l'énergie consommée en kWh.\n6. Le kWh coûte $0{,}25$ €. Combien coûte l'éclairage de cette ampoule pendant un an ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La puissance du réacteur\n\n::: methode\nOn remplace le préfixe giga par $10^9$, puis on divise par $10^3$ pour passer en kilowatts.\n:::\n\n::: etape En watts\n$1{,}3$ GW $= 1{,}3 \\times 10^{9}$ W.\n:::\n\n::: etape En kilowatts\n$$\n\\begin{aligned}\n\\frac{1{,}3 \\times 10^{9}}{10^{3}} &= 1{,}3 \\times 10^{9 - 3} \\\\\n&= 1{,}3 \\times 10^{6}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa puissance vaut $1{,}3 \\times 10^{9}$ W, soit $1{,}3 \\times 10^{6}$ kW.\n:::\n\n## Question 2 : L'énergie produite en un an\n\n::: methode\nÉnergie $=$ puissance (en kW) $\\times$ durée (en h).\n:::\n\n::: etape Multiplier\n$$\n\\begin{aligned}\n1{,}3 \\times 10^{6} \\times 8\\,760 &= 1{,}3 \\times 10^{6} \\times 8{,}76 \\times 10^{3} \\\\\n&= (1{,}3 \\times 8{,}76) \\times 10^{9} \\\\\n&= 11{,}388 \\times 10^{9} \\\\\n&= 1{,}138\\,8 \\times 10^{10}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe réacteur produit environ $1{,}14 \\times 10^{10}$ kWh par an.\n:::\n\n## Question 3 : Le nombre de foyers\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{1{,}138\\,8 \\times 10^{10}}{4{,}5 \\times 10^{3}} &\\approx 0{,}253 \\times 10^{7} \\\\\n&\\approx 2{,}5 \\times 10^{6}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe réacteur peut alimenter environ $2{,}5 \\times 10^{6}$ foyers, soit deux millions et demi.\n:::\n\n## Question 4 : Le nombre de réacteurs\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{4{,}5 \\times 10^{11}}{1{,}138\\,8 \\times 10^{10}} &\\approx 0{,}395 \\times 10^{1} \\\\\n&\\approx 39{,}5\n\\end{aligned}\n$$\n:::\n\n::: etape Interpréter\n$39$ réacteurs ne suffiraient pas, car $39{,}5 \\gt 39$ : il en faut $40$.\n:::\n\n::: resultat\nIl faudrait environ $40$ réacteurs. En réalité, il en faut davantage, car un réacteur ne fonctionne pas toute l'année à pleine puissance.\n:::\n\n## Question 5 : L'ampoule LED\n\n::: methode\nOn convertit la puissance en kilowatts : $8$ W $= 8 \\times 10^{-3}$ kW.\n:::\n\n::: etape Durée d'allumage\n$5 \\times 365 = 1\\,825$ h.\n:::\n\n::: etape Énergie\n$$8 \\times 10^{-3} \\times 1\\,825 = 14\\,600 \\times 10^{-3} = 14{,}6$$\n:::\n\n::: resultat\nL'ampoule consomme $14{,}6$ kWh par an.\n:::\n\n::: attention Erreur fréquente\nMultiplier $8$ W par la durée sans convertir : on obtient $14\\,600$ Wh (wattheures), et non des kWh.\n:::\n\n## Question 6 : Le coût de l'éclairage\n\n::: etape Multiplier par le prix du kWh\n$14{,}6 \\times 0{,}25 = 3{,}65$.\n:::\n\n::: resultat\nL'éclairage de cette ampoule coûte $3{,}65$ € par an.\n:::\n\n::: retenir\nLes préfixes (k, M, G) sont des puissances de $10$ : on convertit dans la bonne unité avant tout calcul.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $1{,}3 \\times 10^{9}$ W $= 1{,}3 \\times 10^{6}$ kW\n2. Environ $1{,}14 \\times 10^{10}$ kWh\n3. Environ $2{,}5 \\times 10^{6}$ foyers\n4. Environ $40$ réacteurs\n5. $14{,}6$ kWh\n6. $3{,}65$ €",
+   "titre": "Type brevet - L'énergie d'un réacteur nucléaire",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn réacteur nucléaire a une puissance de $1{,}3$ GW. On rappelle que $1$ GW $= 10^{9}$ W et $1$ kW $= 10^{3}$ W.\n\nL'énergie produite, en kilowattheures (kWh), est égale à la puissance en kilowatts multipliée par la durée en heures. Une année compte $8\\,760$ heures.\n\n1. Exprimer la puissance du réacteur en watts, puis en kilowatts, en notation scientifique.\n2. Calculer l'énergie produite en un an par ce réacteur, en kWh. Donner le résultat en notation scientifique, avec trois chiffres.\n3. Un foyer consomme en moyenne $4{,}5 \\times 10^{3}$ kWh par an. Combien de foyers ce réacteur peut-il alimenter ?\n4. La France consomme environ $4{,}5 \\times 10^{11}$ kWh par an. Combien de réacteurs comme celui-ci faudrait-il, s'ils fonctionnaient toute l'année à pleine puissance ?\n5. Une ampoule LED de $8$ W est allumée $5$ heures par jour pendant $365$ jours. Calculer l'énergie consommée en kWh.\n6. Le kWh coûte $0{,}25$ €. Combien coûte l'éclairage de cette ampoule pendant un an ?"
+  },
+  {
+   "id": 2546,
+   "question": "<!-- optitab:1 -->\nUn satellite géostationnaire tourne autour de la Terre en restant toujours au-dessus du même point de l'équateur : il fait un tour complet en $24$ h, sur un cercle dont le centre est le centre $O$ de la Terre. Son altitude est de $3{,}6 \\times 10^{4}$ km et le rayon de la Terre est de $6{,}4 \\times 10^{3}$ km. Les ondes radio se déplacent à $3 \\times 10^{5}$ km/s.\n\n[IMAGE_1]\n\nOn rappelle que la longueur d'un cercle de rayon $r$ est $2 \\pi r$.\n\n1. Calculer la distance $OS$ entre le centre de la Terre et le satellite. Donner le résultat en notation scientifique.\n2. Calculer la longueur de l'orbite du satellite, arrondie au millier de kilomètres.\n3. En déduire la vitesse du satellite en km/h, en notation scientifique avec trois chiffres.\n4. Convertir cette vitesse en m/s, arrondie à la centaine.\n5. Une antenne au sol envoie un signal au satellite, qui le renvoie vers une autre antenne au sol. On assimile chaque trajet à l'altitude du satellite. Combien de temps dure ce trajet aller-retour du signal ?\n6. Lors d'un appel téléphonique par satellite, la question puis la réponse font chacune ce trajet. Quel délai minimal s'écoule entre le moment où l'on pose la question et celui où l'on entend la réponse ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : La distance au centre de la Terre\n\n::: methode\n$OS$ est la somme du rayon de la Terre et de l'altitude. Pour additionner, on écrit les deux nombres avec la même puissance de $10$.\n:::\n\n::: etape Même puissance de $10$\n$3{,}6 \\times 10^{4} = 36 \\times 10^{3}$.\n:::\n\n::: etape Additionner\n$$\n\\begin{aligned}\nOS &= 6{,}4 \\times 10^{3} + 36 \\times 10^{3} \\\\\n&= (6{,}4 + 36) \\times 10^{3} \\\\\n&= 42{,}4 \\times 10^{3} \\\\\n&= 4{,}24 \\times 10^{4}\n\\end{aligned}\n$$\n:::\n\n[IMAGE_2]\n\n::: resultat\n$OS = 4{,}24 \\times 10^{4}$ km, soit $42\\,400$ km.\n:::\n\n::: attention Erreur fréquente\nAdditionner les premiers facteurs sans regarder les exposants : $6{,}4 + 3{,}6 = 10$ donnerait $10 \\times 10^{4}$ km, ce qui est faux. Pour une somme, on ne peut pas traiter séparément premiers facteurs et exposants.\n:::\n\n## Question 2 : La longueur de l'orbite\n\n::: methode\nL'orbite est un cercle de centre $O$ et de rayon $OS$.\n:::\n\n::: etape Calculer\n$2 \\times \\pi \\times 42\\,400 \\approx 266\\,407$ km.\n:::\n\n::: resultat\nL'orbite mesure environ $266\\,000$ km, soit $2{,}66 \\times 10^{5}$ km.\n:::\n\n## Question 3 : La vitesse en km/h\n\n::: methode\nVitesse $=$ distance $:$ durée : le satellite parcourt l'orbite en $24$ h.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{2{,}66 \\times 10^{5}}{24} &\\approx 0{,}110\\,8 \\times 10^{5} \\\\\n&\\approx 1{,}11 \\times 10^{4}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe satellite se déplace à environ $1{,}11 \\times 10^{4}$ km/h, soit environ $11\\,100$ km/h.\n:::\n\n## Question 4 : La vitesse en m/s\n\n::: methode\nOn convertit la distance en mètres et la durée en secondes.\n:::\n\n::: etape Convertir\nEn une heure, le satellite parcourt environ $11\\,083$ km $= 11\\,083\\,000$ m $\\approx 1{,}108 \\times 10^{7}$ m, en $3\\,600$ s.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{1{,}108 \\times 10^{7}}{3{,}6 \\times 10^{3}} &\\approx 0{,}308 \\times 10^{4} \\\\\n&\\approx 3\\,080\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLe satellite va à environ $3\\,100$ m/s, soit plus de $3$ km chaque seconde.\n:::\n\n## Question 5 : L'aller-retour du signal\n\n::: methode\nDurée $=$ distance $:$ vitesse ; le signal monte puis redescend.\n:::\n\n::: etape Distance parcourue\n$2 \\times 3{,}6 \\times 10^{4} = 7{,}2 \\times 10^{4}$ km.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{7{,}2 \\times 10^{4}}{3 \\times 10^{5}} &= 2{,}4 \\times 10^{4 - 5} \\\\\n&= 2{,}4 \\times 10^{-1}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nL'aller-retour du signal dure $0{,}24$ s.\n:::\n\n## Question 6 : Le délai d'une conversation\n\n::: etape Additionner les deux trajets\nLa question fait un aller-retour ($0{,}24$ s), puis la réponse aussi ($0{,}24$ s) : $0{,}24 + 0{,}24 = 0{,}48$ s.\n:::\n\n::: resultat\nIl s'écoule au moins $0{,}48$ s : c'est le petit « blanc » que l'on entend lors des appels par satellite.\n:::\n\n::: retenir\nPour multiplier ou diviser en notation scientifique, on traite séparément premiers facteurs et puissances de $10$ ; pour additionner, on écrit d'abord les nombres avec la même puissance de $10$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $OS = 4{,}24 \\times 10^{4}$ km\n2. Environ $266\\,000$ km $= 2{,}66 \\times 10^{5}$ km\n3. Environ $1{,}11 \\times 10^{4}$ km/h\n4. Environ $3\\,100$ m/s\n5. $0{,}24$ s\n6. $0{,}48$ s",
+   "titre": "Type brevet - Le satellite géostationnaire",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn satellite géostationnaire tourne autour de la Terre en restant toujours au-dessus du même point de l'équateur : il fait un tour complet en $24$ h, sur un cercle dont le centre est le centre $O$ de la Terre. Son altitude est de $3{,}6 \\times 10^{4}$ km et le rayon de la Terre est de $6{,}4 \\times 10^{3}$ km. Les ondes radio se déplacent à $3 \\times 10^{5}$ km/s.\n\n[IMAGE_1]\n\nOn rappelle que la longueur d'un cercle de rayon $r$ est $2 \\pi r$.\n\n1. Calculer la distance $OS$ entre le centre de la Terre et le satellite. Donner le résultat en notation scientifique.\n2. Calculer la longueur de l'orbite du satellite, arrondie au millier de kilomètres.\n3. En déduire la vitesse du satellite en km/h, en notation scientifique avec trois chiffres.\n4. Convertir cette vitesse en m/s, arrondie à la centaine.\n5. Une antenne au sol envoie un signal au satellite, qui le renvoie vers une autre antenne au sol. On assimile chaque trajet à l'altitude du satellite. Combien de temps dure ce trajet aller-retour du signal ?\n6. Lors d'un appel téléphonique par satellite, la question puis la réponse font chacune ce trajet. Quel délai minimal s'écoule entre le moment où l'on pose la question et celui où l'on entend la réponse ?"
+  },
+  {
+   "id": 2545,
+   "question": "<!-- optitab:1 -->\nUne plage a la forme d'un pavé droit de $3$ km de long et $50$ m de large ; la couche de sable a une épaisseur moyenne de $2$ m. On assimile un grain de sable à un petit cube de $1$ mm de côté.\n\n[IMAGE_1]\n\nOn rappelle que le volume d'un pavé droit est égal à longueur $\\times$ largeur $\\times$ hauteur.\n\n1. Calculer le volume de sable de la plage, en m³. Donner le résultat en notation scientifique.\n2. Exprimer le volume d'un grain de sable en m³, à l'aide d'une puissance de $10$.\n3. En déduire le nombre de grains de sable de la plage.\n4. En réalité, les grains n'occupent que $60$ % du volume, car il y a de l'air entre eux. Corriger le nombre de grains.\n5. Notre galaxie, la Voie lactée, contient environ $2 \\times 10^{11}$ étoiles. Combien de fois y a-t-il plus de grains de sable sur cette plage que d'étoiles dans la Voie lactée ?\n6. En comptant $10$ grains par seconde sans jamais s'arrêter, combien d'années faudrait-il pour compter les grains de cette plage ? On prendra $1$ an $\\approx 3{,}15 \\times 10^{7}$ s et on donnera un ordre de grandeur.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le volume de sable\n\n::: methode\nOn exprime les trois dimensions dans la même unité, le mètre, puis on les multiplie.\n:::\n\n::: etape Convertir\n$3$ km $= 3\\,000$ m.\n:::\n\n::: etape Multiplier\n$$\n\\begin{aligned}\nV &= 3\\,000 \\times 50 \\times 2 \\\\\n&= 300\\,000 \\\\\n&= 3 \\times 10^{5}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa plage contient $3 \\times 10^{5}$ m³ de sable.\n:::\n\n## Question 2 : Le volume d'un grain\n\n::: methode\nOn convertit le côté en mètres, puis on calcule le volume du cube : côté $\\times$ côté $\\times$ côté.\n:::\n\n::: etape Côté en mètres\n$1$ mm $= 10^{-3}$ m.\n:::\n\n::: etape Volume du cube\n$$\n\\begin{aligned}\n10^{-3} \\times 10^{-3} \\times 10^{-3} &= 10^{-3 + (-3) + (-3)} \\\\\n&= 10^{-9}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nUn grain a un volume de $10^{-9}$ m³.\n:::\n\n::: attention Erreur fréquente\nConvertir $1$ mm³ en « $10^{-3}$ m³ » : pour un volume, on multiplie **trois fois** par $10^{-3}$. Ainsi $1$ mm³ $= 10^{-9}$ m³.\n:::\n\n## Question 3 : Le nombre de grains\n\n::: methode\nNombre de grains $=$ volume de sable $:$ volume d'un grain.\n:::\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{3 \\times 10^{5}}{10^{-9}} &= 3 \\times 10^{5 - (-9)} \\\\\n&= 3 \\times 10^{14}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nLa plage contiendrait $3 \\times 10^{14}$ grains de sable.\n:::\n\n## Question 4 : Tenir compte de l'air\n\n::: methode\nPrendre $60$ %, c'est multiplier par $0{,}6$.\n:::\n\n::: etape Multiplier\n$$0{,}6 \\times 3 \\times 10^{14} = 1{,}8 \\times 10^{14}$$\n:::\n\n::: resultat\nLa plage contient environ $1{,}8 \\times 10^{14}$ grains de sable.\n:::\n\n## Question 5 : Des grains et des étoiles\n\n::: etape Diviser\n$$\n\\begin{aligned}\n\\frac{1{,}8 \\times 10^{14}}{2 \\times 10^{11}} &= 0{,}9 \\times 10^{3} \\\\\n&= 900\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl y a environ $900$ fois plus de grains de sable sur cette plage que d'étoiles dans la Voie lactée.\n:::\n\n## Question 6 : Le temps de comptage\n\n::: etape Durée en secondes\nÀ $10$ grains par seconde : $\\dfrac{1{,}8 \\times 10^{14}}{10} = 1{,}8 \\times 10^{13}$ s.\n:::\n\n::: etape Durée en années\n$$\n\\begin{aligned}\n\\frac{1{,}8 \\times 10^{13}}{3{,}15 \\times 10^{7}} &\\approx 0{,}571 \\times 10^{6} \\\\\n&\\approx 5{,}7 \\times 10^{5}\n\\end{aligned}\n$$\n:::\n\n::: resultat\nIl faudrait environ $570\\,000$ ans : l'ordre de grandeur est $10^{6}$ ans, soit environ un million d'années.\n:::\n\n::: retenir\nPour estimer une très grande quantité, on simplifie la situation (un grain $=$ un cube), on calcule avec des puissances de $10$, puis on corrige (l'air entre les grains).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3 \\times 10^{5}$ m³\n2. $10^{-9}$ m³\n3. $3 \\times 10^{14}$ grains\n4. $1{,}8 \\times 10^{14}$ grains\n5. Environ $900$ fois\n6. Environ $5{,}7 \\times 10^{5}$ ans (ordre de grandeur : $10^{6}$ ans)",
+   "titre": "Type brevet - Les grains de sable d'une plage",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUne plage a la forme d'un pavé droit de $3$ km de long et $50$ m de large ; la couche de sable a une épaisseur moyenne de $2$ m. On assimile un grain de sable à un petit cube de $1$ mm de côté.\n\n[IMAGE_1]\n\nOn rappelle que le volume d'un pavé droit est égal à longueur $\\times$ largeur $\\times$ hauteur.\n\n1. Calculer le volume de sable de la plage, en m³. Donner le résultat en notation scientifique.\n2. Exprimer le volume d'un grain de sable en m³, à l'aide d'une puissance de $10$.\n3. En déduire le nombre de grains de sable de la plage.\n4. En réalité, les grains n'occupent que $60$ % du volume, car il y a de l'air entre eux. Corriger le nombre de grains.\n5. Notre galaxie, la Voie lactée, contient environ $2 \\times 10^{11}$ étoiles. Combien de fois y a-t-il plus de grains de sable sur cette plage que d'étoiles dans la Voie lactée ?\n6. En comptant $10$ grains par seconde sans jamais s'arrêter, combien d'années faudrait-il pour compter les grains de cette plage ? On prendra $1$ an $\\approx 3{,}15 \\times 10^{7}$ s et on donnera un ordre de grandeur."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 539,
+   "proprietaire": 247,
+   "position": 1,
+   "image": "cours_images/v1_n252_co247_1_virgule_cours.png",
+   "legende": null,
+   "alt_text": "Déplacement de la virgule : 5,8 × 10³ = 5 800, la virgule avance de 3 rangs vers la droite en ajoutant des zéros ; 5,8 × 10⁻² = 0,058, la virgule recule de 2 rangs vers la gauche.",
+   "title_text": "",
+   "width": 280,
+   "height": 163
+  },
+  {
+   "modele": "CoursImage",
+   "id": 540,
+   "proprietaire": 247,
+   "position": 2,
+   "image": "cours_images/v1_n252_co247_2_prefixes.png",
+   "legende": null,
+   "alt_text": "Échelle des préfixes, de haut en bas : giga 10⁹, méga 10⁶, kilo 10³, sans préfixe 10⁰, milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹ ; on multiplie par 1 000 pour monter d'un préfixe.",
+   "title_text": "",
+   "width": 288,
+   "height": 283
+  },
+  {
+   "modele": "CoursImage",
+   "id": 541,
+   "proprietaire": 247,
+   "position": 3,
+   "image": "cours_images/v1_n252_co247_3_echelle_cours.png",
+   "legende": null,
+   "alt_text": "Échelle verticale des longueurs graduée en puissances de 10, de 10⁻¹⁰ à 10²¹ mètres : atome, virus, cellule, fourmi, être humain, tour Eiffel, diamètre de la Terre, distance Terre – Soleil, année-lumière, diamètre de la Voie lactée.",
+   "title_text": "",
+   "width": 312,
+   "height": 522
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2283,
+   "proprietaire": 247,
+   "position": 4,
+   "image": "cours_images/v1_n252_co247_4_cours_exposant_negatif.png",
+   "legende": null,
+   "alt_text": "De 2 puissance 3 = 8 à 2 puissance −3 = un huitième : à chaque étape on divise par 2 et l’exposant diminue de 1",
+   "title_text": "",
+   "width": 482,
+   "height": 168
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2284,
+   "proprietaire": 247,
+   "position": 5,
+   "image": "cours_images/v1_n252_co247_5_cours_sauts.png",
+   "legende": null,
+   "alt_text": "La virgule recule de 4 rangs : 45 000 = 4,5 × 10 puissance 4 ; elle avance de 4 rangs : 0,000 72 = 7,2 × 10 puissance −4",
+   "title_text": "",
+   "width": 432,
+   "height": 172
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 209,
+   "proprietaire": 167,
+   "position": 1,
+   "image": "synthesis_images/v1_n252_fi167_1_virgule_cours.png",
+   "legende": null,
+   "alt_text": "Déplacement de la virgule : 5,8 × 10³ = 5 800, la virgule avance de 3 rangs vers la droite en ajoutant des zéros ; 5,8 × 10⁻² = 0,058, la virgule recule de 2 rangs vers la gauche.",
+   "title_text": "",
+   "width": 280,
+   "height": 163
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 210,
+   "proprietaire": 167,
+   "position": 2,
+   "image": "synthesis_images/v1_n252_fi167_2_prefixes.png",
+   "legende": null,
+   "alt_text": "Échelle des préfixes, de haut en bas : giga 10⁹, méga 10⁶, kilo 10³, sans préfixe 10⁰, milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹ ; on multiplie par 1 000 pour monter d'un préfixe.",
+   "title_text": "",
+   "width": 288,
+   "height": 283
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 907,
+   "proprietaire": 2530,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2530_1_ex_virgule_corrige.png",
+   "legende": null,
+   "alt_text": "Déplacement de la virgule en vert : 3,45 × 10² = 345 (2 rangs vers la droite) et 3,45 × 10⁻² = 0,034 5 (2 rangs vers la gauche, en ajoutant deux zéros).",
+   "title_text": "",
+   "width": 326,
+   "height": 163
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 906,
+   "proprietaire": 2528,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2528_1_ex_pliage_enonce.png",
+   "legende": null,
+   "alt_text": "Feuille pliée vue de profil : 1 couche sans pli, 2 couches après 1 pli, 4 couches après 2 plis, et un point d'interrogation pour le nombre de couches après 3 plis.",
+   "title_text": "",
+   "width": 402,
+   "height": 112
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4719,
+   "proprietaire": 2528,
+   "position": 2,
+   "image": "exercice_images/v1_n252_ex2528_2_ex_pliage_corrige.png",
+   "legende": null,
+   "alt_text": "Feuille pliée vue de profil : 1, 2 et 4 couches après 0, 1 et 2 plis, puis en vert 2³ = 8 couches après 3 plis.",
+   "title_text": "",
+   "width": 417,
+   "height": 115
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 908,
+   "proprietaire": 2532,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2532_1_ex_prefixes_corrige.png",
+   "legende": null,
+   "alt_text": "Échelle des préfixes complétée : giga 10⁹, kilo 10³, milli 10⁻³ et micro 10⁻⁶ écrits en vert, à côté de méga 10⁶, sans préfixe 10⁰ et nano 10⁻⁹ ; on multiplie par 1 000 pour monter d'un préfixe.",
+   "title_text": "",
+   "width": 288,
+   "height": 283
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8155,
+   "proprietaire": 2540,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2540_1_ex2540_q3_corrige.png",
+   "legende": null,
+   "alt_text": "La virgule de 3,5 recule de 2 rangs vers la gauche : 3,5 × 10 puissance −2 = 0,035",
+   "title_text": "",
+   "width": 316,
+   "height": 152
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4721,
+   "proprietaire": 2542,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2542_1_ex_echelle_enonce.png",
+   "legende": null,
+   "alt_text": "Échelle verticale des longueurs en mètres graduée en puissances de 10, de 10⁻⁶ à 10²¹, graduations écrites de trois en trois, sans aucun objet placé.",
+   "title_text": "",
+   "width": 179,
+   "height": 466
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4722,
+   "proprietaire": 2542,
+   "position": 2,
+   "image": "exercice_images/v1_n252_ex2542_2_ex_echelle_corrige.png",
+   "legende": null,
+   "alt_text": "Échelle des longueurs complétée en vert : bactérie 10⁻⁶ m, grain de riz 10⁻² m, girafe 10¹ m, mont Everest 10⁴ m, diamètre de Jupiter 10⁸ m, distance Soleil – Jupiter 10¹² m, galaxie d'Andromède 10²¹ m.",
+   "title_text": "",
+   "width": 286,
+   "height": 466
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 913,
+   "proprietaire": 2546,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2546_1_ex_satellite_enonce.png",
+   "legende": null,
+   "alt_text": "La Terre de centre O et de rayon 6,4 × 10³ km, entourée de l'orbite circulaire du satellite S ; le segment orange entre la surface de la Terre et S représente l'altitude 3,6 × 10⁴ km.",
+   "title_text": "",
+   "width": 380,
+   "height": 380
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4724,
+   "proprietaire": 2546,
+   "position": 2,
+   "image": "exercice_images/v1_n252_ex2546_2_ex_satellite_corrige.png",
+   "legende": null,
+   "alt_text": "Même figure avec, en vert, la cote parallèle au rayon [OS] : OS = 4,24 × 10⁴ km, somme du rayon de la Terre et de l'altitude.",
+   "title_text": "",
+   "width": 380,
+   "height": 380
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4723,
+   "proprietaire": 2545,
+   "position": 1,
+   "image": "exercice_images/v1_n252_ex2545_1_ex_plage_enonce.png",
+   "legende": null,
+   "alt_text": "La couche de sable dessinée comme un pavé droit de 3 km de long, 50 m de large et 2 m d'épaisseur (pas à l'échelle), et à côté un grain de sable représenté par un cube de 1 mm de côté.",
+   "title_text": "",
+   "width": 445,
+   "height": 151
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 3507
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3508
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3509
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3510
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13757
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13758
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13759
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13760
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13761
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13762
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13763
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13764
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13765
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13766
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13767
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13768
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13769
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13770
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13771
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13772
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13773
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13774
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13775
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13776
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13777
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13778
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13779
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13780
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13781
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13782
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13783
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13784
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13785
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13786
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13787
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13788
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13789
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13790
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13791
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13792
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13793
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13794
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13795
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13796
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13797
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13798
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13799
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13800
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13801
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13802
+  }
+ ],
+ "exercices_crees": []
+}

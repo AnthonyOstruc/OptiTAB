@@ -743,3 +743,134 @@ def match_3130():
 
 
 FIGURES["ex3130_q5_corrige"] = match_3130()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+def _ajoute(figure, *lignes):
+    return figure.replace(r"\end{tikzpicture}", "\n".join(lignes) + "\n" + r"\end{tikzpicture}")
+
+
+def _bande(parts, L=6.4, H=.55, total=None, bas=None):
+    """parts : [(valeur, texte, fond)] ; bande de longueur L proportionnelle aux valeurs."""
+    s = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    tot = sum(v for v, _, _ in parts)
+    x = 0.0
+    for v, t, fond in parts:
+        w = v / tot * L
+        s.append(r"\draw[fill=%s,draw=otNavy,line width=.8pt] (%.3f,0) rectangle (%.3f,%.3f);" % (fond, x, x + w, H))
+        if t:
+            s.append(r"\node[legende,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%.3f,%.3f) {%s};" % (x + w / 2, H / 2, t))
+        x += w
+    if total:
+        s += [r"\draw[otMuted,line width=.7pt,decorate,decoration={brace,amplitude=4pt}] (0,%.2f) -- (%.3f,%.2f);" % (H + .1, L, H + .1),
+              r"\node[legende,anchor=south] at (%.3f,%.2f) {%s};" % (L / 2, H + .38, total)]
+    if bas:
+        s.append(r"\node[legendeV,font=\normalsize,anchor=north west] at (0,-.15) {%s};" % bas)
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def _cases(n, cols, couleurs, bas=None, s=.42):
+    """n cases ; couleurs : liste de fonds (dans l'ordre)."""
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    for k in range(n):
+        i, j = divmod(k, cols)
+        L.append(r"\draw[fill=%s,draw=otNavy!70,line width=.5pt] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (couleurs[k], j * s, -i * s, j * s + s * .9, -i * s - s * .9))
+    if bas:
+        L.append(r"\node[legendeV,font=\normalsize,anchor=north west] at (0,%.2f) {%s};" % (-(n + cols - 1) // cols * s - .1, bas))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def _tableau_eleves(cases_vertes=(), case_cadre=None, bas=None):
+    lignes = [["", r"demi-pens.", "externes", "total"], ["filles", "40", "24", "64"], ["garçons", "35", "21", "56"], ["total", "75", "45", "120"]]
+    calcules = {(1, 2), (2, 1), (2, 3), (3, 2)}
+    w0, w, h = 1.7, 2.05, .58
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]"]
+    for i, ligne in enumerate(lignes):
+        for j, v in enumerate(ligne):
+            x = 0 if j == 0 else w0 + (j - 1) * w
+            ww = w0 if j == 0 else w
+            fond = "otSky" if (i == 0 or j == 0) else ("otGreen!25" if (i, j) in cases_vertes else "white")
+            L.append(r"\draw[fill=%s,draw=otNavy!70,line width=.5pt] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (fond, x, -i * h, x + ww, -(i + 1) * h))
+            if v:
+                c = "otGreenDark" if (i, j) in calcules and (i, j) in cases_vertes else "otInk"
+                L.append(r"\node[text=%s,font=\otRegular\fontsize{9}{10}\selectfont] at (%.3f,%.3f) {%s};" % (c, x + ww / 2, -(i + .5) * h, v if not v.isdigit() else "$%s$" % v))
+    if case_cadre:
+        i, j = case_cadre
+        x = w0 + (j - 1) * w
+        L.append(r"\draw[otGreenDark,line width=1.6pt] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (x, -i * h, x + w, -(i + 1) * h))
+    if bas:
+        L.append(r"\node[legendeV,font=\normalsize,anchor=north west] at (0,%.2f) {%s};" % (-4 * h - .15, bas))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def _barres_paires():
+    eff = DONNEES["de_3142"]
+    L = [r"\begin{tikzpicture}[x=1cm,y=1cm]", r"\draw[otMuted,line width=.6pt] (0,0) -- (6.3,0);"]
+    for k, e in enumerate(eff, start=1):
+        x = (k - .5) * 1.0
+        v = k % 2 == 0
+        L += [r"\draw[fill=%s,draw=%s,line width=.7pt] (%.2f,0) rectangle (%.2f,%.3f);" % ("otGreen!45" if v else "otNavy!20", "otGreenDark" if v else "otNavy!60", x - .3, x + .3, e * .016),
+              r"\node[grad,anchor=north] at (%.2f,-.08) {%d};" % (x, k),
+              r"\node[grad,anchor=south,text=%s] at (%.2f,%.3f) {$%d$};" % ("otGreenDark" if v else "otMuted", x, e * .016 + .05, e)]
+    L += [r"\node[legendeV,font=\normalsize,anchor=north west] at (0,-.5) {faces paires : $65 + 75 + 150 = 290$ sur $500$, soit $0{,}58$};",
+          r"\end{tikzpicture}"]
+    return "\n".join(L)
+
+
+def _cible_exterieur():
+    L = [r"\begin{tikzpicture}[x=1.2cm,y=1.2cm]",
+         r"\fill[otGreen!40,even odd rule] (0,0) rectangle (4,4) (2,2) circle (2);",
+         r"\draw[otNavy,line width=1pt] (0,0) rectangle (4,4);",
+         r"\filldraw[fill=otSky,draw=otNavy,line width=0.9pt] (2,2) circle (2);",
+         r"\draw[otNavy,line width=0.9pt] (2,2) circle (1);",
+         r"\node[legende,text=otGreenDark,anchor=north] at (2,-0.2) {zone favorable : hors du grand disque};",
+         r"\node[legendeV,font=\normalsize,anchor=north] at (2,-0.75) {$P = 1 - \dfrac{\pi}{4} \approx 0{,}215$};",
+         r"\end{tikzpicture}"]
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------- figures des corrigés
+FIGURES["tr3125_q3"] = fig(urne(DONNEES["urne_3125"], favorables=("bleue",)))
+FIGURES["tr3125_q5"] = fig(urne(DONNEES["urne_3125"], favorables=("bleue", "jaune")))
+FIGURES["tr3125_q6"] = fig(urne([("rouge", 6), ("bleue", 4), ("jaune", 5)], cols=5, favorables=("jaune",)))
+FIGURES["tr3126_q4"] = _ajoute(faces(verts=(2, 3, 5)), r"\node[legendeV,font=\normalsize,anchor=north west] at (0,-.6) {premiers : $2$, $3$, $5$ : $\dfrac{3}{6} = \dfrac{1}{2}$};")
+FIGURES["tr3126_q5"] = _ajoute(faces(verts=(1, 2, 3, 4)), r"\node[legendeV,font=\normalsize,anchor=north west] at (0,-.6) {au plus $4$ : $\dfrac{4}{6} = \dfrac{2}{3}$};")
+FIGURES["tr3127_q2"] = roue_couleurs(verts=(1, 3, 6))
+FIGURES["tr3127_q5"] = roue_couleurs(verts=(2, 4, 6, 8))
+FIGURES["tr3128_q2"] = jeu32(lambda v, s: s == "cœur")
+FIGURES["tr3128_q4"] = jeu32(lambda v, s: s in ("cœur", "carreau"))
+FIGURES["tr3129_q2"] = echelle(pas=0.1, mots=True, points={"B": Fr(1, 6), "A": Fr(1, 2), "F": Fr(3, 4)})
+FIGURES["tr3130_q3"] = _bande([(45, r"gagner $45\ \%$", "otSky"), (25, r"nul $25\ \%$", "otGreen!40"), (30, r"perdre $30\ \%$", "otSky")],
+                              total=r"$100\ \%$", bas=r"match nul : $100 - 45 - 30 = 25\ \%$")
+FIGURES["tr3130_q6"] = _bande([(4, r"$A$ : $0{,}4$", "otSky"), (5, r"non $A$ : $0{,}5$", "otSky"), (1, r"?", "otOrange!30")],
+                              total=r"$1$", bas=r"$0{,}4 + 0{,}5 = 0{,}9 \neq 1$ : impossible")
+FIGURES["tr3131_q2"] = arbre(pieces({"PP"}), "corrige", ecarts={1: 0.25}, titres=TP)
+FIGURES["tr3131_q4"] = arbre(pieces({"PP", "PF", "FP"}), "corrige", ecarts={1: 0.25}, titres=TP)
+FIGURES["tr3132_q4"] = _bande([(1, r"$100$", "otGreen!40")] + [(1, r"$100$", "otSky")] * 5, total=r"$600$ lancers",
+                              bas=r"$\dfrac{1}{6}$ des lancers : environ $100$ fois le $6$")
+FIGURES["tr3135_q2"] = roue_angles(verts=(1,))
+FIGURES["tr3136_q1"] = cartes20(verts=(5, 10, 15, 20))
+FIGURES["tr3136_q3"] = cartes20(verts=(1, 2, 4, 5, 10, 20))
+FIGURES["tr3136_q4"] = cartes20(verts=(1, 4, 9, 16))
+FIGURES["tr3137_q4"] = _bande([(612, r"pointe en haut $\approx 0{,}612$", "otGreen!40"), (388, r"côté $\approx 0{,}388$", "otOrange!25")],
+                              total=r"$1$", bas=r"$1 - 0{,}612 = 0{,}388$")
+FIGURES["tr3138_q1"] = _ajoute(faces(verts=(1, 2)), r"\node[legendeV,font=\normalsize,anchor=north west] at (0,-.6) {Ana : $\dfrac{2}{6} = \dfrac{1}{3}$ ; Ben : $\dfrac{4}{6} = \dfrac{2}{3}$ : pas équitable};")
+FIGURES["tr3139_q3"] = _bande([(1, r"$50$", "otGreen!40")] + [(1, r"$50$", "otYellow!40")] * 3 + [(1, "", "otSky")] * 8,
+                              total=r"$600$ parties : $12$ parts de $50$",
+                              bas=r"$5$ € : $1$ part, $50$ fois ; $2$ € : $3$ parts, $150$ fois")
+FIGURES["tr3140_q1"] = fig(urne([("rouge", 3), ("noire", 2)], cols=5, favorables=("rouge",)))
+FIGURES["tr3142_q4"] = _barres_paires()
+FIGURES["tr3143_q1"] = _tableau_eleves(cases_vertes={(1, 2), (2, 1), (2, 3), (3, 2)}, bas=r"en vert : les cases calculées")
+FIGURES["tr3143_q4"] = _tableau_eleves(case_cadre=(1, 1), bas=r"filles demi-pensionnaires : $\dfrac{40}{120} = \dfrac{1}{3}$")
+FIGURES["tr3144_q3"] = _bande([(12, r"$12$ rouges", "otRed!30"), (9, r"$9$ jaunes", "otGreen!40"), (6, r"$6$ bleues", "otGreen!40"), (3, r"$3$", "otGreen!40")],
+                              total=r"$30$ boules", bas=r"jaunes : $9$ ; bleues ou blanches : $6 + 3 = 9$ : autant de chances", L=7.6)
+FIGURES["tr3144_q4"] = _bande([(11, r"$11$ rouges", "otGreen!40"), (18, r"$18$ autres", "otSky")], total=r"$29$ boules après Lucie",
+                              bas=r"$\dfrac{11}{29} \approx 0{,}38 < \dfrac{12}{30} = 0{,}4$")
+FIGURES["tr3145_q5"] = _cible_exterieur()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_somme"] = _bande([(5, r"$5$ rouges", "otRed!30"), (3, r"$3$ bleues", "otBlue!25"), (2, r"$2$ jaunes", "otYellow!55")],
+                                   L=7.6, total=r"$10$ boules", bas=r"$\dfrac{5}{10} + \dfrac{3}{10} + \dfrac{2}{10} = 1$")

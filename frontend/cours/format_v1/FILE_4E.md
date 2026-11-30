@@ -112,3 +112,17 @@ Modèles : les notions de 3e finies (`chantier/3e/`), en particulier 244 Pythago
 - 17/11 13 h 48 : **290 Algorithmique et programmation — reprise des schémas en ligne** (4e 18/18). Suivant : 3e.
 
 **REPRISE DES SCHÉMAS DE LA 4e TERMINÉE (17/11 13 h 48)** : 18/18 vérifiés question par question ; ajouts en ligne dans 249, 251, 252, 254 à 260, 281, 286, 287, 288 ; 282, 283, 289, 290 déjà complets.
+
+## Transition texte → images et retrait des doublons (29/11)
+Consigne : de la 3e au CE2, un peu plus d'images et un peu moins de texte à chaque classe (seuils GRADUES de controle_pedagogie.py) ; méthode + étapes + résultat + erreur fréquente à chaque question ; exercices en double retirés (exercices_retires.txt, suppression en base avec sauvegarde par retirer_exercices.py --max=21).
+- 30/11 10 h 40 : 249 Calculer avec les nombres relatifs : transition faite (2475 retiré ; 0,43 image/question ; 70 % d'énoncés illustrés ; 47 figures)
+- 30/11 11 h 04 : 251 Fractions et nombres premiers : transition faite (aucun doublon ; 0,42 image/question ; 71 % d'énoncés illustrés ; 49 figures ; cours 8 990 car.)
+- 30/11 11 h 43 : 254 Carrés et racines carrées : transition faite (2565, 2569, 2571, 2573 retirés ; 0,50 image/question ; 76 % d'énoncés illustrés ; 45 figures)
+- 30/11 11 h 58 : 255 Calcul littéral et distributivité : transition faite (2585, 2587 retirés ; 0,44 image/question ; 79 % d'énoncés illustrés ; 43 figures)
+- 30/11 12 h 14 : 256 Équations et résolution de problèmes : transition faite (2608 retiré ; 0,41 image/question ; 75 % d'énoncés illustrés ; 50 figures)
+- 30/11 12 h 27 : 257 Proportionnalité et pourcentages : transition faite (2628, 2630 retirés ; 0,41 image/question ; 79 % d'énoncés illustrés ; 44 figures)
+- 30/11 12 h 39 : 258 Grandeurs composées et unités : transition faite (2652 retiré ; cubes 3D avec arêtes cachées ; 0,43 image/question ; 75 % d'énoncés illustrés ; 42 figures)
+- 30/11 12 h 52 : 259 Relier des grandeurs et lire des graphiques : transition faite (2667, 2675, 2679 retirés ; 0,42 image/question ; 35 figures)
+- 30/11 13 h 03 : 281 Probabilités : transition faite (3134 retiré ; 0,41 image/question ; 30 figures)
+- 30/11 13 h 16 : 282 Construire et comparer des triangles : transition faite (3161, 3163 retirés ; cours 8 970 car. ; 0,41 image/question ; 25 figures)
+- 30/11 13 h 36 : 283 Théorème de Pythagore : transition faite (3203 retiré ; 3D tente et boîte corrigées ; 0,46 image/question ; 23 figures)

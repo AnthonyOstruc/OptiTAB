@@ -328,9 +328,9 @@ _s = [r"\begin{tikzpicture}"]
 w = 1.3
 _s.append(barre(0, 0, 6 * w, .7, 6, [BLEU, BLEU, ORANGE]))
 _s.append(accolade_dessus(0, 6 * w, .7, r"le bassin"))
-_s.append(accolade_dessous(0, 2 * w, 0, r"A en 1 h\\$\dfrac{1}{3} = \dfrac{2}{6}$", "otNavy"))
-_s.append(accolade_dessous(2 * w, 3 * w, 0, r"B en 1 h\\$\dfrac{1}{6}$", "otOrange!85!black"))
-_s.append(r"\node[anchor=north,text=otGreenDark] at (%s,-1.65) {ensemble en 1 h : $\dfrac{3}{6} = \dfrac{1}{2}$ du bassin};" % f(3 * w))
+_s.append(accolade_dessous(0, 2 * w, 0, r"A en 1 h\\[5pt]$\dfrac{1}{3} = \dfrac{2}{6}$", "otNavy"))
+_s.append(accolade_dessous(2 * w, 3 * w, 0, r"B en 1 h\\[5pt]$\dfrac{1}{6}$", "otOrange!85!black"))
+_s.append(r"\node[anchor=north,text=otGreenDark] at (%s,-1.9) {ensemble en 1 h : $\dfrac{3}{6} = \dfrac{1}{2}$ du bassin};" % f(3 * w))
 _s.append(r"\end{tikzpicture}")
 FIGURES["ex_robinets"] = "\n".join(_s)
 

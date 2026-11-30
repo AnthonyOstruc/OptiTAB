@@ -383,3 +383,201 @@ def cumul_cours():
 
 
 FIGURES["cours_cumul"] = cumul_cours()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _f(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+PETIT = r"\otRegular\fontsize{9}{10}\selectfont"
+ORANGE = "otOrange!85!black"
+
+
+def _nb(v):
+    return _f(v).replace(".", "{,}")
+
+
+def _barres_moy(vals, m, V=.18, w=.7, g=.35, bas=None, y0=0):
+    """Barres verticales des valeurs (y0 = valeur de l'axe) et ligne de la moyenne m."""
+    s, n = [], len(vals)
+    L = n * (w + g) - g
+    s.append(r"\draw[otMuted,line width=.6pt] (-.2,0) -- (%s,0);" % _f(L + .2))
+    for i, v in enumerate(vals):
+        x = i * (w + g)
+        h = (v - y0) * V
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % (_f(x), _f(x + w), _f(h)))
+        s.append(r"\node[anchor=north,text=otInk,font=%s] at (%s,%s) {$%s$};" % (PETIT, _f(x + w / 2), _f(min(h, 0) - .05), _nb(v)))
+    hm = (m - y0) * V
+    s.append(r"\draw[otGreenDark,line width=1.2pt,dash pattern=on 5pt off 3pt] (-.3,%s) -- (%s,%s);" % (_f(hm), _f(L + .3), _f(hm)))
+    s.append(r"\node[anchor=west,text=otGreenDark,font=%s] at (%s,%s) {moyenne $%s$};" % (PETIT, _f(L + .35), _f(hm), _nb(m)))
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,%s) {%s};" % (_f(L / 2), _f(min(0, min((v - y0) * V for v in vals)) - .5), bas))
+    return _tz(*s)
+
+
+def _rangee(vals, centre, bas, w=.75):
+    """Série rangée dans des cases ; les indices « centre » (0-based) en vert ; texte dessous."""
+    s = []
+    for i, v in enumerate(vals):
+        x = i * (w + .1)
+        c = i in centre
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.7pt,rounded corners=2pt] (%s,0) rectangle (%s,.6);" % ("otGreen!35" if c else "otSky", "otGreenDark" if c else "otNavy", _f(x), _f(x + w)))
+        s.append(r"\node[text=otInk] at (%s,.3) {$%s$};" % (_f(x + w / 2), _nb(v)))
+    L = len(vals) * (w + .1) - .1
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.15) {%s};" % (_f(L / 2), bas))
+    return _tz(*s)
+
+
+def _etendue(a, b, pts, u, bas, pas=1):
+    """Droite graduée de a à b, points (valeurs) et accolade min → max."""
+    X = lambda v: (v - a) * u
+    s = [r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.2,0) -- (%s,0);" % _f(X(b) + .4)]
+    v = a
+    while v <= b + 1e-9:
+        s += [r"\draw[otMuted,line width=.5pt] (%s,-.06) -- (%s,.06);" % (_f(X(v)), _f(X(v))),
+              r"\node[anchor=north,text=otMuted,font=%s] at (%s,-.08) {$%s$};" % (PETIT, _f(X(v)), _nb(v))]
+        v += pas
+    for p in pts:
+        s.append(r"\fill[otNavy] (%s,.18) circle (2.4pt);" % _f(X(p)))
+    mi, ma = min(pts), max(pts)
+    s += [r"\draw[decorate,decoration={brace,amplitude=4pt},otGreenDark,line width=.8pt] (%s,.4) -- (%s,.4);" % (_f(X(mi)), _f(X(ma))),
+          r"\node[anchor=south,text=otGreenDark] at (%s,.62) {%s};" % (_f((X(mi) + X(ma)) / 2), bas)]
+    return _tz(*s)
+
+
+def _nuages(series, a, b, u, bas=None, pas=5):
+    """Plusieurs séries en nuages de points sur une même graduation ; series = [(nom, valeurs, couleur)]."""
+    X = lambda v: (v - a) * u
+    s = []
+    for k, (nom, vals, coul) in enumerate(series):
+        y = -k * .9
+        s += [r"\draw[otMuted,line width=.5pt] (0,%s) -- (%s,%s);" % (_f(y), _f(X(b)), _f(y)),
+              r"\node[anchor=east,text=%s] at (-.15,%s) {%s};" % (coul, _f(y), nom)]
+        vus = {}
+        for v in vals:
+            n = vus.get(v, 0)
+            vus[v] = n + 1
+            s.append(r"\fill[%s] (%s,%s) circle (2.6pt);" % (coul, _f(X(v)), _f(y + .15 + .2 * n)))
+        mi, ma = min(vals), max(vals)
+        s.append(r"\draw[%s,line width=1pt,{|[width=6pt]}-{|[width=6pt]}] (%s,%s) -- (%s,%s);" % (coul, _f(X(mi)), _f(y - .18), _f(X(ma)), _f(y - .18)))
+    yb = -(len(series) - 1) * .9 - .45
+    v = a
+    while v <= b + 1e-9:
+        s.append(r"\node[anchor=north,text=otMuted,font=%s] at (%s,%s) {$%s$};" % (PETIT, _f(X(v)), _f(yb), _nb(v)))
+        v += pas
+    if bas:
+        s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,%s) {%s};" % (_f(X((a + b) / 2)), _f(yb - .45), bas))
+    return _tz(*s)
+
+
+def _empile(parts, W=8.0, h=.7, bas=None, groupes=()):
+    """Barre de 100 % en segments ; parts = [(pourcentage, couleur, texte)] ; groupes = [(i0, i1, texte)] accolades dessous."""
+    s, x, pos = [], 0.0, []
+    for p, coul, t in parts:
+        w = W * p / 100
+        pos.append((x, x + w))
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % (coul, _f(x), _f(x + w), _f(h)))
+        s.append(r"\node[text=otInk,font=%s,align=center] at (%s,%s) {%s};" % (PETIT, _f(x + w / 2), _f(h / 2), t))
+        x += w
+    for i0, i1, t in groupes:
+        a, b = pos[i0][0], pos[i1][1]
+        s += [r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otGreenDark,line width=.8pt] (%s,-.12) -- (%s,-.12);" % (_f(a), _f(b)),
+              r"\node[anchor=north,text=otGreenDark] at (%s,-.42) {%s};" % (_f((a + b) / 2), t)]
+    if bas:
+        s.append(r"\node[anchor=south,text=otNavy,font=%s] at (%s,%s) {%s};" % (PETIT, _f(W / 2), _f(h + .1), bas))
+    return _tz(*s)
+
+
+def _pile(etapes, ops, coul_fin="otGreenDark", dy=1.2):
+    s = []
+    for i, e in enumerate(etapes):
+        c = coul_fin if i == len(etapes) - 1 else "otNavy"
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};" % (c, c, i, _f(-dy * i), e))
+    for i, o in enumerate(ops):
+        s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if o:
+            s.append(r"\node[anchor=west,text=%s,font=%s] at (.25,%s) {%s};" % (ORANGE, PETIT, _f(-dy * i - dy / 2), o))
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_moyenne"] = _barres_moy([7, 9, 10, 14], 10, bas=r"la moyenne « égalise » les valeurs : $\dfrac{7 + 9 + 10 + 14}{4} = 10$")
+FIGURES["tr_cours_etendue"] = _etendue(-4, 9, [-3, 2, 5, -1, 8, 0, 3], .55, r"étendue $= 8 - (-3) = 11$")
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2318"] = _tz(*[r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=6pt,align=center,text=otInk,minimum width=2.2cm] at (%s,0) {\textcolor{%s}{%s}\\[2pt]%s};" % (c, _f(k * 2.6), c, t, v)
+                             for k, (t, v, c) in enumerate(((r"vélo", r"$12$ élèves", "otNavy"), (r"bus", r"$9$ élèves", ORANGE), (r"à pied", r"?", "otGreenDark")))] + [
+    r"\node[anchor=north,text=otMuted,font=%s] at (2.6,-.65) {groupe de $30$ élèves};" % PETIT])
+FIGURES["tr_en2327"] = _tz(r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=6pt,align=center,text=otInk] at (0,0) {\textcolor{otNavy}{groupe 1}\\$12$ élèves\\moyenne $13$};",
+                           r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=6pt,align=center,text=otInk] at (3.2,0) {\textcolor{%s}{groupe 2}\\$18$ élèves\\moyenne $11$};" % (ORANGE, ORANGE))
+_s = []
+for _i, _v in enumerate((1800, 1900, 2000, 2100, 2200)):
+    _x = _i * .9
+    _s += [r"\filldraw[fill=otSky,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % (_f(_x), _f(_x + .65), _f(_v * .001)),
+           r"\node[anchor=south,text=otInk,font=%s] at (%s,%s) {$%s$};" % (PETIT, _f(_x + .33), _f(_v * .001 + .03), "%d\\,%03d" % divmod(_v, 1000))]
+_s += [r"\draw[otMuted,line width=.6pt] (-.2,0) -- (4.5,0);", r"\node[anchor=north,text=otMuted,font=%s] at (2.2,-.08) {salaires mensuels (€)};" % PETIT]
+FIGURES["tr_en2330"] = _tz(*_s)
+_s = []
+for _k in range(6):
+    _c = "otSky" if _k < 4 else "white"
+    _s += [r"\filldraw[fill=%s,draw=otNavy,line width=.7pt,rounded corners=2pt] (%s,0) rectangle (%s,.7);" % (_c, _f(_k * 1.0), _f(_k * 1.0 + .85)),
+           r"\node[text=otInk,font=%s] at (%s,.35) {%s};" % (PETIT, _f(_k * 1.0 + .425), ("$%d$" % (_k + 1)) if _k < 4 else "?")]
+_s += [r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otNavy,line width=.7pt] (0,-.12) -- (3.85,-.12);",
+       r"\node[anchor=north,text=otNavy,font=%s] at (1.92,-.42) {$4$ contrôles : moyenne $11$};" % PETIT,
+       r"\node[anchor=north,text=otMuted,font=%s] at (4.92,-.42) {$2$ à venir};" % PETIT]
+FIGURES["tr_en2335"] = _tz(*_s)
+
+# ---------------------------------------------------------------- corrigés
+FIGURES["tr2318_q2"] = _empile([(40, "otSky", r"vélo\\$40\ \%$"), (30, "otOrange!25", r"bus\\$30\ \%$"), (30, "otGreen!30", r"à pied\\$30\ \%$")],
+                               bas=r"$\dfrac{12}{30} = 0{,}4$ ; $\dfrac{9}{30} = 0{,}3$ ; $\dfrac{9}{30} = 0{,}3$")
+FIGURES["tr2319_q1"] = _barres_moy([7, 9, 10, 14], 10)
+FIGURES["tr2319_q3"] = _barres_moy([-3, 5, 0, 2], 1, V=.3, bas=r"moyenne $1$ : ce n’est aucune des valeurs")
+FIGURES["tr2319_q5"] = _barres_moy([9, 11, 12, 16], 12, bas=r"$+2$ à chaque valeur : la moyenne passe de $10$ à $12$")
+FIGURES["tr2320_q2"] = _rangee([4, 7, 9, 11, 13], [2], r"$5$ valeurs : la $3^{\text{e}}$ est au milieu, médiane $9$")
+FIGURES["tr2320_q3"] = _rangee([1, 3, 6, 8, 10, 20], [2, 3], r"$6$ valeurs : médiane $= \dfrac{6 + 8}{2} = 7$")
+FIGURES["tr2321_q2"] = _etendue(-4, 9, [-3, 2, 5, -1, 8, 0, 3], .55, r"étendue $= 8 - (-3) = 11$ °C")
+FIGURES["tr2321_q4"] = _rangee([-3, -1, 0, 2, 3, 5, 8], [3], r"rangées : la $4^{\text{e}}$ valeur sur $7$, médiane $2$ °C")
+FIGURES["tr2322_q5"] = _empile([(55, "otSky", r"moins de $12$ : $11$"), (45, "otGreen!35", r"au moins $12$ : $9$")],
+                               bas=r"$20$ élèves", groupes=[(1, 1, r"$\dfrac{9}{20} = 45\ \%$")])
+_s = [r"\draw[otMuted,line width=.6pt] (-.2,0) -- (8.4,0);"]
+for _k, (_c, _n, _cum) in enumerate(((r"[0\ ;\ 10[", 4, 4), (r"[10\ ;\ 20[", 8, 12), (r"[20\ ;\ 30[", 6, 18), (r"[30\ ;\ 40[", 2, 20))):
+    _x = _k * 2.0
+    _s += [r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,0) rectangle (%s,%s);" % ("otGreen!35" if _k == 1 else "otSky", _f(_x), _f(_x + 2.0), _f(_n * .2)),
+           r"\node[anchor=north,text=otMuted,font=%s] at (%s,-.08) {$%s$};" % (PETIT, _f(_x + 1.0), _c),
+           r"\node[anchor=south,text=otInk,font=%s] at (%s,%s) {cumul $%d$};" % (PETIT, _f(_x + 1.0), _f(_n * .2 + .03), _cum)]
+_s.append(r"\node[anchor=north,text=otGreenDark] at (4,-.6) {$20$ trajets : les $10^{\text{e}}$ et $11^{\text{e}}$ sont dans $[10\ ;\ 20[$ (cumul $4 < 10 \le 12$)};")
+FIGURES["tr2325_q3"] = _tz(*_s)
+_rows = [("", "A", "B"), ("1", "valeur", "effectif"), ("2", "4", "3"), ("3", "7", "5"), ("4", "12", "2")]
+_s = []
+for _i, _r in enumerate(_rows):
+    for _j, _v in enumerate(_r):
+        _w = (.6, 1.3, 1.3)[_j]
+        _x0 = (0, .6, 1.9)[_j]
+        _s.append(r"\filldraw[fill=%s,draw=otMuted,line width=.5pt] (%s,%s) rectangle (%s,%s);" % ("otMuted!18" if (_i == 0 or _j == 0) else "white", _f(_x0), _f(-_i * .5), _f(_x0 + _w), _f(-_i * .5 + .5)))
+        _s.append(r"\node[text=otInk,font=%s] at (%s,%s) {%s};" % (PETIT, _f(_x0 + _w / 2), _f(-_i * .5 + .25), _v))
+_s.append(r"\node[anchor=west,text=otGreenDark,font=%s,align=left] at (3.5,-1.0) {\texttt{=SOMMEPROD(A2:A4;B2:B4)}\\$4 \times 3 + 7 \times 5 + 12 \times 2 = 71$};" % PETIT)
+FIGURES["tr2326_q1"] = _tz(*_s)
+_s = [r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (0,0) rectangle (3.2,.7);", r"\node[text=otInk,font=%s] at (1.6,.35) {$12 \times 13 = 156$};" % PETIT,
+      r"\filldraw[fill=otOrange!25,draw=otNavy,line width=.7pt] (3.2,0) rectangle (8.0,.7);", r"\node[text=otInk,font=%s] at (5.6,.35) {$18 \times 11 = 198$};" % PETIT,
+      r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otGreenDark,line width=.8pt] (0,-.12) -- (8.0,-.12);",
+      r"\node[anchor=north,text=otGreenDark] at (4.0,-.42) {$30$ élèves : $\dfrac{156 + 198}{30} = \dfrac{354}{30} = 11{,}8$};",
+      r"\node[anchor=south,text=otMuted,font=%s] at (4.0,.8) {le groupe de $18$ pèse plus lourd que celui de $12$};" % PETIT]
+FIGURES["tr2327_q3"] = _tz(*_s)
+FIGURES["tr2329_q4"] = _nuages([(r"A", [9, 10, 10, 11], "otNavy"), (r"B", [2, 10, 10, 18], ORANGE)], 0, 20, .4,
+                               bas=r"même moyenne $10$ ; étendues $2$ et $16$ : B est bien plus dispersée")
+FIGURES["tr2330_q4"] = _nuages([(r"salaires", [1800, 1900, 2000, 2100, 2200, 9000], "otNavy")], 1000, 9000, .00085, pas=2000,
+                               bas=r"médiane $2\,050$ : presque inchangée\\moyenne $\approx 3\,167$ : tirée par $9\,000$")
+FIGURES["tr2334_q3"] = _rangee([22, 30, 38, 48, 51, 54, 55, 62, 66, 70, 72, 78], [5, 6], r"$12$ mois : médiane $= \dfrac{54 + 55}{2} = 54{,}5$ mm", w=.62)
+FIGURES["tr2335_q3"] = _tz(r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (0,0) rectangle (4.89,.7);", r"\node[text=otInk,font=%s] at (2.44,.35) {déjà : $4 \times 11 = 44$};" % PETIT,
+                           r"\filldraw[fill=otGreen!35,draw=otGreenDark,line width=.7pt] (4.89,0) rectangle (8.0,.7);", r"\node[text=otGreenDark,font=%s] at (6.44,.35) {à faire : $28$};" % PETIT,
+                           r"\draw[decorate,decoration={brace,amplitude=4pt},otNavy,line width=.8pt] (0,.82) -- (8.0,.82);",
+                           r"\node[anchor=south,text=otNavy] at (4.0,1.05) {objectif : $6 \times 12 = 72$ points};")
+FIGURES["tr2336_q4"] = _empile([(15, "otSky", r"$15\ \%$"), (35, "otSky", r"$35\ \%$"), (30, "otGreen!35", r"$30\ \%$"), (20, "otGreen!35", r"$20\ \%$")],
+                               bas=r"moins de $1$ h \quad $1$ à $2$ h \quad $2$ à $3$ h \quad $3$ h ou plus", groupes=[(2, 3, r"au moins $2$ h : $30 + 20 = 50\ \%$")])
+FIGURES["tr2337_q4"] = _nuages([(r"A", [12, 14, 15, 13, 16, 14], "otNavy"), (r"B", [5, 25, 8, 22, 6, 24], ORANGE)], 0, 25, .3,
+                               bas=r"A : étendue $4$, très régulier ; B : étendue $20$")

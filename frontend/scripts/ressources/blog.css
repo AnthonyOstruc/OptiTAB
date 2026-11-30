@@ -945,3 +945,362 @@
     height: 100%;
   }
 }
+
+/* ==========================================================================
+   Blog v2 (30/11) : rubriques, pages découpées, cartes entièrement cliquables.
+   Placé en fin de fichier : ces règles complètent ou remplacent celles du dessus.
+   ========================================================================== */
+
+/* ---------- En-tête des pages de liste : recherche et rubriques ---------- */
+
+.bl-head--blog .rg-search {
+  margin-top: 24px;
+}
+
+.bl-rubs {
+  margin-top: 20px;
+}
+
+.bl-rubs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-rubs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--rg-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rg-ink-soft) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bl-rubs a:hover {
+  border-color: var(--rg-navy);
+}
+
+.bl-rubs a span {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--rg-bg-soft);
+  color: var(--rg-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.bl-rubs a[aria-current="page"] {
+  border-color: var(--rg-navy);
+  background: var(--rg-navy);
+  color: #fff !important;
+}
+
+.bl-rubs a[aria-current="page"] span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* ---------- Cartes d'articles ---------- */
+
+.bl-card {
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bl-card:hover {
+  border-color: var(--rg-navy-100);
+  box-shadow: 0 2px 6px rgba(16, 32, 79, 0.06), 0 24px 60px rgba(16, 32, 79, 0.12);
+  transform: translateY(-3px);
+}
+
+/* Le lien du titre couvre toute la carte. */
+.bl-card__lien::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.bl-card:focus-within {
+  outline: 3px solid rgba(27, 60, 142, 0.35);
+  outline-offset: 2px;
+}
+
+.bl-card__lien:focus-visible {
+  outline: none;
+}
+
+.bl-card__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 14px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  color: var(--rg-muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.bl-card--une .bl-card__desc {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  color: var(--rg-ink-soft);
+  font-size: 16px;
+}
+
+.bl-card__meta {
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.bl-card__cta {
+  align-self: flex-start;
+}
+
+/* ---------- Sections de l'accueil du blog ---------- */
+
+.bl-sec {
+  margin-bottom: 56px;
+}
+
+.bl-sec__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.bl-sec__tete h2 {
+  margin: 0;
+  color: var(--rg-navy-900);
+  font-size: 24px;
+}
+
+.bl-sec__tete a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rg-navy) !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bl-sec__tete a:hover {
+  text-decoration: underline;
+}
+
+.bl-sec__tete .rg-ico {
+  width: 16px;
+  height: 16px;
+}
+
+.bl-sec .bl-grille {
+  margin-bottom: 0;
+}
+
+/* Une carte par rubrique : titre, description, trois derniers articles. */
+.bl-rubcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+.bl-rubcard {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--rg-line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.bl-rubcard h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.bl-rubcard h3 a {
+  color: var(--rg-navy-900) !important;
+  text-decoration: none;
+}
+
+.bl-rubcard h3 a:hover {
+  color: var(--rg-navy) !important;
+}
+
+.bl-rubcard p {
+  margin: 8px 0 0;
+  color: var(--rg-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.bl-rubcard ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--rg-line);
+  list-style: none;
+}
+
+.bl-rubcard li a {
+  color: var(--rg-ink-soft) !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.bl-rubcard li a:hover {
+  color: var(--rg-navy) !important;
+  text-decoration: underline;
+}
+
+.bl-rubcard__tout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--rg-navy) !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bl-rubcard__tout:hover {
+  text-decoration: underline;
+}
+
+.bl-rubcard__tout .rg-ico {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Pages de liste ---------- */
+
+.bl-compte {
+  margin: 0 0 18px;
+  color: var(--rg-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bl-pages {
+  margin: 8px 0 48px;
+}
+
+.bl-pages ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bl-pages a,
+.bl-pages span[aria-current] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--rg-line-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--rg-navy) !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bl-pages a:hover {
+  border-color: var(--rg-navy);
+}
+
+.bl-pages span[aria-current] {
+  border-color: var(--rg-navy);
+  background: var(--rg-navy);
+  color: #fff !important;
+}
+
+.bl-pages__trou {
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0 4px 8px;
+  color: var(--rg-muted);
+}
+
+/* Lien de la rubrique au-dessus du titre d'un article. */
+.bl-kicker-lien {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+.bl-kicker-lien:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .bl-head--blog .rg-search {
+    margin-top: 18px;
+  }
+
+  .bl-rubs {
+    margin-top: 14px;
+  }
+
+  .bl-rubs ul {
+    gap: 6px;
+  }
+
+  .bl-rubs a {
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .bl-rubs a span {
+    min-width: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+  }
+
+  .bl-sec {
+    margin-bottom: 40px;
+  }
+
+  .bl-sec__tete h2 {
+    font-size: 21px;
+  }
+
+  .bl-card:hover {
+    transform: none;
+  }
+
+  .bl-pages__sens a {
+    padding: 0 10px;
+  }
+}

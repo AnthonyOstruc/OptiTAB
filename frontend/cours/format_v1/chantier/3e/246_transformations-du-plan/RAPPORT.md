@@ -44,3 +44,11 @@ Programme du cycle 4, attendus de fin de 3e : symétrie axiale, symétrie centra
 
 ## Passe finale — 18/11 10 h 11
 schéma 2402 refait (le tracé de [CC'] se confondait avec le côté [CB] : B déplacé, texte ajusté) ; 2 erreurs fréquentes réécrites (2409, 2411) ; méthode + étape ajoutées à 12 questions ; 43 schémas vérifiés au carreau près ; calculs tous justes
+
+## Transition texte → images — 29/11 19 h 41
+Doublon retiré : 2411 (redit les calculs k, k², k³ des exercices 2405, 2410 et 2412) ; 20 exercices. Programme couvert : symétries axiale et centrale, translation, rotation, homothétie (rapport positif et négatif), effet d'un agrandissement-réduction sur longueurs, aires et volumes, frises, pavages, rosaces. 19 schémas de corrigés ajoutés (0,31 image par question), méthode et erreur fréquente à chaque question, 8 encadrés « À retenir ».
+
+## Revue des schémas du 30/11
+
+- REVUE 3D STRICTE : pyramide 2421 à l'échelle (hauteur 18 pour une base de 15) ; D dégagé de l'arête cachée [DA].
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

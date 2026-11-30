@@ -526,7 +526,7 @@ FIGURES["ex2420_corrige"] = parallelogramme(True)
 def pyramide(section_verte=False, U=.62, cotes=True):
     A, B, C, D = (0, 0), (6, 0), (8.4, 2.2), (2.4, 2.2)
     H = (4.2, 1.1)
-    S = (4.2, 8.4)
+    S = (4.2, 1.1 + 7.2)  # 30/11 : hauteur 18 cm pour une base de 15 cm (6 unités) : 7,2 unités
     sec = [((S[0] + (p[0] - S[0]) / 3), (S[1] + (p[1] - S[1]) / 3)) for p in (A, B, C, D)]
     Hs = ((S[0] + (H[0] - S[0]) / 3), (S[1] + (H[1] - S[1]) / 3))
     s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round,line join=round]" % (U, U)]
@@ -543,7 +543,7 @@ def pyramide(section_verte=False, U=.62, cotes=True):
     s.append(r"\node[lab,anchor=north east] at %s {$A$};" % P((A[0] - .1, A[1] - .1)))
     s.append(r"\node[lab,anchor=north west] at %s {$B$};" % P((B[0] + .1, B[1] - .1)))
     s.append(r"\node[lab,anchor=west] at %s {$C$};" % P((C[0] + .18, C[1])))
-    s.append(r"\node[lab,anchor=east] at %s {$D$};" % P((D[0] - .2, D[1] + .05)))
+    s.append(r"\node[lab,anchor=south east] at %s {$D$};" % P((D[0] - .12, D[1] + .12)))  # 30/11 : il touchait [DA]
     s.append(r"\node[lab,anchor=north] at %s {$H$};" % P((H[0] + .25, H[1] - .12)))
     if cotes:
         s.append(r"\node[txt,text=%s,anchor=west] at %s {section};" % (cs, P((sec[2][0] + .5, sec[2][1]))))
@@ -752,3 +752,310 @@ def homothetie_rapports():
 
 
 FIGURES["ex2407_q5_corrige"] = homothetie_rapports()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+ORANGE = "otOrange!85!black"
+_DEC = {"south": (0, .22), "north": (0, -.22), "west": (.22, 0), "east": (-.22, 0)}
+
+
+def _pas(F, p, q, txt, cote, coul=V):
+    """Flèche de déplacement p → q (en carreaux) et son nombre, posé du côté « cote » (ancre)."""
+    F.fleche(p, q, "vectv" if coul == V else "vect")
+    m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    d = _DEC[cote]
+    F.texte((m[0] + d[0], m[1] + d[1]), txt, cote, coul, "txt")
+
+
+def _chaine(lignes, fleches=True, dy=1.45, larg=6.6):
+    """Cadres empilés (étapes d'un calcul) reliés ou non par des flèches."""
+    s = []
+    for k, (txt, c) in enumerate(lignes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center,minimum width=%scm] (b%d) at (0,%s) {%s};"
+                 % (c, f(larg), k, f(-k * dy), txt))
+        if fleches and k:
+            s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (b%d.south) -- (b%d.north);" % (k - 1, k))
+    return _tz(*s)
+
+
+# --- 2401 Q1 : C' à 4 carreaux de (d), de l'autre côté
+def _tr2401():
+    F = Fig(.62)
+    F.grille(0, 0, 12, 6)
+    F.seg((6, -.4), (6, 6.4), "axe")
+    F.texte((6.2, 6.25), r"$(d)$", "west", "otNavy")
+    C, H, Cp = (2, 4), (6, 4), (10, 4)
+    F.seg(C, Cp, "constr")
+    angle_droit(F, H, Cp, (6, 6))
+    F.texte((4, 4.3), "4 carreaux", "south", V, "txt")
+    F.texte((8, 4.3), "4 carreaux", "south", V, "txt")
+    triangle(F, [(1, 1), (4, 1), C], "ABC")
+    F.point(Cp, "C'", V)
+    return F.code()
+
+
+FIGURES["tr2401_q1"] = _tr2401()
+
+
+# --- 2402 Q2 : même déplacement de A à O, puis de O à A'
+def _tr2402():
+    F = Fig(.62)
+    F.grille(0, 0, 12, 8)
+    A, O, Ap = (2, 5), (6, 4), (10, 3)
+    triangle(F, [A, (4, 7), (2, 7)], "ABC")
+    _pas(F, A, (6, 5), "$4$", "north")
+    _pas(F, (6, 5), O, "$1$", "west")
+    _pas(F, O, (10, 4), "$4$", "north")
+    _pas(F, (10, 4), Ap, "$1$", "west")
+    F.point(O, "O")
+    F.point(Ap, "A'", V)
+    F.texte((6, -.35), r"de $A$ à $O$, puis de $O$ à $A'$ : le même déplacement", "north", "otInk", "txt")
+    return F.code()
+
+
+FIGURES["tr2402_q2"] = _tr2402()
+
+
+# --- 2403 Q1 : le déplacement de P à Q en carreaux
+def _tr2403():
+    F = Fig(.62)
+    F.grille(0, 0, 10, 8)
+    Pp, Q = (1, 5), (5, 7)
+    F.fleche(Pp, Q, "vect")
+    _pas(F, Pp, (5, 5), "4 vers la droite", "north")
+    _pas(F, (5, 5), Q, "2 vers le haut", "west")
+    F.point(Pp, "P")
+    F.point(Q, "Q")
+    triangle(F, [(1, 1), (4, 1), (2, 3)], "ABC")
+    return F.code()
+
+
+FIGURES["tr2403_q1"] = _tr2403()
+
+
+# --- 2405 Q1 : ce que conserve chaque transformation
+FIGURES["tr2405_q1"] = _chaine([
+    (r"\textbf{symétries, translation, rotation}\\[2pt]longueurs, angles et aires : \textcolor{otGreenDark}{conservés}", "otGreenDark"),
+    (r"\textbf{homothétie de rapport $k$}\\[2pt]longueurs $\times\,|k|$ ; aires $\times\,k^2$ ; angles \textcolor{otGreenDark}{conservés}", ORANGE)],
+    fleches=False, dy=1.45, larg=7.6)
+
+
+# --- 2405 Q5 : côtés × 3, aire × 9
+def _tr2405_q5():
+    u = .6
+    s = [r"\draw[depart] (0,0) rectangle (%s,%s);" % (f(u), f(u)),
+         r"\node[txt,text=otNavy,anchor=north] at (%s,-.15) {aire $1$};" % f(u / 2),
+         r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (.95,.3) -- (2.35,.3);",
+         r"\node[txt,text=otInk,anchor=south] at (1.65,.45) {côtés $\times 3$};"]
+    x0 = 2.7
+    s.append(r"\draw[image] (%s,0) rectangle (%s,%s);" % (f(x0), f(x0 + 3 * u), f(3 * u)))
+    for k in (1, 2):
+        s.append(r"\draw[otGreenDark!70,line width=.5pt] (%s,0) -- (%s,%s) (%s,%s) -- (%s,%s);"
+                 % (f(x0 + k * u), f(x0 + k * u), f(3 * u), f(x0), f(k * u), f(x0 + 3 * u), f(k * u)))
+    s.append(r"\node[txt,text=otGreenDark,anchor=north] at (%s,-.15) {aire $9 = 3^2$};" % f(x0 + 1.5 * u))
+    return _tz(*s)
+
+
+FIGURES["tr2405_q5"] = _tr2405_q5()
+
+
+# --- 2408 Q2 : on double le déplacement de O à A
+def _tr2408():
+    F = Fig(.6)
+    F.grille(0, 0, 9, 5)
+    O, A, Ap = (1, 1), (4, 2), (7, 3)
+    F.seg(O, Ap, "constr")
+    _pas(F, O, (1, 2), "$1$", "east", N)
+    _pas(F, (1, 2), A, "$3$", "south", N)
+    _pas(F, O, (7, 1), r"$6 = 2 \times 3$", "north")
+    _pas(F, (7, 1), Ap, r"$2 = 2 \times 1$", "west")
+    triangle(F, [A, (6, 2), (5, 4)], "ABC")
+    F.point(O, "O")
+    F.point(Ap, "A'", V)
+    return F.code()
+
+
+FIGURES["tr2408_q2"] = _tr2408()
+
+
+# --- 2409 Q2 : moitié du déplacement, dans le sens opposé
+def _tr2409():
+    F = Fig(.6)
+    F.grille(0, 1, 11, 7)
+    O, A, Ap = (7, 4), (1, 2), (10, 5)
+    F.seg(A, Ap, "constr")
+    _pas(F, O, (10, 4), "$3$", "north")
+    _pas(F, (10, 4), Ap, "$1$", "west")
+    triangle(F, [A, (5, 2), (3, 6)], "ABC")
+    F.point(O, "O")
+    F.point(Ap, "A'", V)
+    F.texte((5.5, .7), r"de $O$ à $A$ : $6$ à gauche et $2$ en bas\\de $O$ à $A'$ : la moitié, dans le sens opposé",
+            "north", "otInk", "txt,align=center")
+    return F.code()
+
+
+FIGURES["tr2409_q2"] = _tr2409()
+
+
+# --- 2412 Q2 : coefficients des longueurs, aires et volumes
+FIGURES["tr2412_q2"] = _chaine([
+    (r"longueurs : $\times\, k = \times\, \dfrac{1}{100}$", "otNavy"),
+    (r"aires : $\times\, k^2 = \times\, \dfrac{1}{10\,000}$", "otGreenDark"),
+    (r"volumes : $\times\, k^3 = \times\, \dfrac{1}{1\,000\,000}$", ORANGE)], fleches=False, dy=1.3, larg=6.2)
+
+
+# --- 2413 Q4 : 25 motifs de 4 cm dans 1 m
+def _tr2413_q4():
+    u = .32
+    s = []
+    for i in range(25):
+        s.append(r"\draw[%s,line width=.6pt] (%s,0) rectangle (%s,.5);" % ("repere" if i == 0 else "depart", f(i * u), f((i + 1) * u)))
+    s.append(r"\draw[cote] (0,.9) -- (%s,.9) node[midway,coteTexte]{1 m $=$ 100 cm};" % f(25 * u))
+    s.append(r"\draw[otMuted!70,line width=.4pt] (0,.6) -- (0,1.05) (%s,.6) -- (%s,1.05);" % (f(25 * u), f(25 * u)))
+    s.append(r"\node[txt,text=%s,anchor=north west] at (0,-.12) {4 cm};" % ORANGE)
+    s.append(r"\node[txt,text=otInk,anchor=north] at (%s,-.12) {$100 \div 4 = 25$ motifs};" % f(12.5 * u))
+    return _tz(*s)
+
+
+FIGURES["tr2413_q4"] = _tr2413_q4()
+
+
+# --- 2414 Q2 et Q3 : rotation du pétale 1 vers le pétale 4, puis 5
+def _tr2414(cible, legende, U=.72):
+    a = 45 * (cible - 1)
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round]" % (f(U), f(U))]
+    for i in range(8):
+        t = 45 * i
+        st = "repere" if i == 0 else ("image" if i == cible - 1 else "depart")
+        s.append(r"\draw[%s] %s;" % (st, petale(t)))
+        c = "otOrange!80!black" if i == 0 else (V if i == cible - 1 else N)
+        s.append(r"\node[num,text=%s] at (%s:3.55) {%d};" % (c, f(t), i + 1))
+    s.append(r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=2.2mm]}] (0:2.45) arc (0:%s:2.45);" % f(a - 3))
+    s.append(r"\fill[otNavy] (0,0) circle (2.2pt);")
+    s.append(r"\node[txt,text=otInk,anchor=north] at (0,-4.05) {%s};" % legende)
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["tr2414_q2"] = _tr2414(4, r"du pétale 1 au pétale 4 : $3 \times 45^\circ = 135^\circ$")
+FIGURES["tr2414_q3"] = _tr2414(5, r"du pétale 1 au pétale 5 : $4 \times 45^\circ = 180^\circ$, un demi-tour")
+
+
+# --- 2416 Q3 : de l'aire au rapport
+FIGURES["tr2416_q3"] = _chaine([
+    (r"aires : $k^2 = \dfrac{75}{12} = 6{,}25$", "otNavy"),
+    (r"longueurs : $|k| = \sqrt{6{,}25} = 2{,}5$", "otGreenDark"),
+    (r"signe inconnu : $k = 2{,}5$ ou $k = -2{,}5$", ORANGE)], dy=1.4, larg=6.4)
+
+
+# --- 2418 Q4 : le logo agrandi
+def _tr2418():
+    U = .9
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round,line join=round]" % (U, U),
+         r"\draw[image] (0,0) -- (4,0) -- (0,3) -- cycle;",
+         r"\draw[otGreenDark,line width=.7pt] (.35,0) -- (.35,.35) -- (0,.35);",
+         r"\draw[cote] (0,-.45) -- (4,-.45) node[midway,coteTexte]{32 cm};",
+         r"\draw[cote] (-1.05,0) -- (-1.05,3) node[midway,coteTexte]{24 cm};",
+         r"\draw[otMuted!70,line width=.4pt] (0,-.1) -- (0,-.6) (4,-.1) -- (4,-.6) (-.1,0) -- (-1.2,0) (-.1,3) -- (-1.2,3);",
+         r"\draw[cote] ($(4,0)!.45cm!-90:(0,3)$) -- ($(0,3)!.45cm!90:(4,0)$) node[midway,coteTexte]{40 cm};",
+         r"\node[txt,text=otGreenDark,anchor=west] at (.5,.75) {côtés $\times 8$};",
+         r"\node[txt,text=otInk,anchor=north] at (2,-1.05) {aire $= \dfrac{24 \times 32}{2} = 384$ cm² $= 6 \times 8^2$};",
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr2418_q4"] = _tr2418()
+
+
+# --- 2419 Q2 : mêmes unités avant de diviser
+def _tr2419():
+    U = .92
+    Pd, Qd = (-1.4, .5), (-1.4, -.5)
+    k = -5.6 / 1.4
+    Pe, Qe = (Pd[0] * k, Pd[1] * k), (Qd[0] * k, Qd[1] * k)
+    s = [r"\begin{tikzpicture}[x=%scm,y=%scm,line cap=round,line join=round]" % (U, U)]
+    s.append(r"\draw[otOrange!90!black,line width=.7pt,dash pattern=on 3.5pt off 2pt] %s -- %s %s -- %s;" % (P(Pd), P(Pe), P(Qd), P(Qe)))
+    s.append(r"\draw[otNavy,line width=2pt] %s -- %s;" % (P(Pd), P(Qd)))
+    s.append(r"\draw[otGreenDark,line width=2pt] %s -- %s;" % (P(Pe), P(Qe)))
+    s.append(r"\fill[otNavy] (0,0) circle (2.2pt);")
+    s.append(r"\node[lab,anchor=north] at (0,-.32) {$O$};")
+    s.append(r"\draw[cote] (-1.4,-2.2) -- (0,-2.2) node[midway,coteTexte]{5 cm};")
+    s.append(r"\draw[cote] (0,-3.1) -- (5.6,-3.1) node[midway,coteTexte]{4 m $=$ 400 cm};")
+    s.append(r"\draw[otMuted!70,line width=.4pt] (-1.4,-.65) -- (-1.4,-2.35) (0,-.75) -- (0,-3.25) (5.6,-2.45) -- (5.6,-3.25);")
+    s.append(r"\node[txt,text=otInk,anchor=north] at (2.1,-3.55) {$|k| = \dfrac{400}{5} = 80$ ; image de l'autre côté de $O$ : $k = -80$};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["tr2419_q2"] = _tr2419()
+
+
+# --- 2419 Q5 : la position de l'écran
+FIGURES["tr2419_q5"] = _chaine([
+    (r"largeur voulue : $2{,}16$ m $= 216$ cm", "otNavy"),
+    (r"$|k| = \dfrac{216}{3{,}6} = 60$", "otGreenDark"),
+    (r"distance $= 60 \times 5$ cm $= 300$ cm $= 3$ m", ORANGE)], dy=1.4, larg=6.4)
+
+
+# --- 2420 Q1 : le déplacement de la translation t
+def _tr2420_q1():
+    F = Fig(.8)
+    F.grille(0, 0, 7, 6)
+    A, B, C = (1, 1), (5, 2), (6, 5)
+    F.fleche(B, A, "vect")
+    _pas(F, B, (1, 2), "$4$", "south")
+    _pas(F, (1, 2), A, "$1$", "east")
+    F.seg(B, C, "geoTrait")
+    F.point(A, "A")
+    F.point(B, "B")
+    F.point(C, "C")
+    F.texte((3.5, -.3), r"$t$ : $4$ carreaux vers la gauche, $1$ vers le bas", "north", "otInk", "txt")
+    return F.code()
+
+
+FIGURES["tr2420_q1"] = _tr2420_q1()
+
+
+# --- 2420 Q6 : AB par le théorème de Pythagore
+def _tr2420_q6():
+    F = Fig(.8)
+    F.grille(0, 0, 7, 3)
+    A, B, E = (1, 1), (5, 2), (5, 1)
+    F.seg(A, E, "constr")
+    F.seg(E, B, "constr")
+    angle_droit(F, E, A, B, .3)
+    F.seg(A, B, "geoTrait")
+    F.texte((3, .78), "$4$ cm", "north", V, "txt")
+    F.texte((5.22, 1.5), "$1$ cm", "west", V, "txt")
+    F.point(A, "A")
+    F.point(B, "B")
+    F.texte((3.5, -.3), r"$AB = \sqrt{4^2 + 1^2} = \sqrt{17} \approx 4{,}1$ cm", "north", "otInk", "txt")
+    return F.code()
+
+
+FIGURES["tr2420_q6"] = _tr2420_q6()
+
+
+# --- 2421 Q3 : base et section
+def _tr2421_q3():
+    s = [r"\draw[depart] (0,0) rectangle (2.25,2.25);",
+         r"\node[txt,text=otNavy,anchor=north,align=center] at (1.125,-.15) {base : côté $15$ cm\\aire $225$ cm²};",
+         r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (2.55,1.125) -- (4.75,1.125);",
+         r"\node[txt,text=otInk,anchor=south] at (3.65,1.28) {côtés $\times \dfrac{1}{3}$};",
+         r"\node[txt,text=otInk,anchor=north] at (3.65,.97) {aires $\times \dfrac{1}{9}$};",
+         r"\draw[image] (5.05,.75) rectangle (5.8,1.5);",
+         r"\node[txt,text=otGreenDark,anchor=north,align=center] at (5.425,-.15) {section : côté $5$ cm\\aire $25$ cm²};"]
+    return _tz(*s)
+
+
+FIGURES["tr2421_q3"] = _tr2421_q3()
+
+
+# --- 2421 Q4 : le volume de la petite pyramide, de deux façons
+FIGURES["tr2421_q4"] = _chaine([
+    (r"1\textsuperscript{re} façon : $1\,350 \times \left(\dfrac{1}{3}\right)^3 = \dfrac{1\,350}{27} = 50$ cm$^3$", "otNavy"),
+    (r"2\textsuperscript{e} façon : $\dfrac{25 \times 6}{3} = 50$ cm$^3$", "otGreenDark")], fleches=False, dy=1.45, larg=7.4)

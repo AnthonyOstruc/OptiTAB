@@ -670,7 +670,7 @@ FIGURES["ex3203_corrige"] = terrain(True)
 def tente():
     U = 1.6
     A, B, S = (0, 0), (1.8 * U, 0), (.9 * U, 1.2 * U)
-    k = (1.9, 1.3)   # fuite (longueur 2,2 m, raccourcie)
+    k = (1.55, 0.7)   # fuite (longueur 2,2 m, raccourcie) ; 30/11 : le sommet caché ne tombe plus sur l'arête [SB]
     A2, B2, S2 = [(p[0] + k[0], p[1] + k[1]) for p in (A, B, S)]
     s = [r"\fill[otSky!70] %s -- %s -- %s -- %s -- cycle;" % (P(B), P(B2), P(S2), P(S)),
          r"\fill[otSky] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(S))]
@@ -678,7 +678,7 @@ def tente():
     s += [r"\draw[geoTrait] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(S)),
           r"\draw[geoTrait] %s -- %s -- %s -- %s;" % (P(B), P(B2), P(S2), P(S))]
     s += [r"\coordinate (eA) at %s; \coordinate (eS) at %s; \coordinate (eB) at %s;" % (P(A), P(S), P(B)),
-          r"\codage[2]{eA}{eS}", r"\codage[2]{eS}{eB}"]
+          r"\codage[2]{eA}{eS}", r"\coordinate (eM) at ($(eS)!.36!(eB)$); \codage[2]{eS}{eM}"]
     s += lseg(A, S, "1,5 m", 1, t=.3, d=.14)
     s += [r"\node[lab,anchor=north] at %s {1,8 m};" % P((.9 * U, -.15))]
     s += lseg(B, B2, "2,2 m", -1, d=.16)
@@ -720,7 +720,7 @@ def boite(corrige):
     if corrige:
         s += [r"\fill[otGreen!22] %s -- %s -- %s -- cycle;" % (P(A), P(C), P(G)),
               r"\draw[otGreenDark,line width=1.2pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (P(A), P(C)),
-              r"\draw[geoReponse,line width=1.6pt] %s -- %s;" % (P(A), P(G))]
+              r"\draw[geoReponse,line width=1.6pt,dash pattern=on 4pt off 2.5pt] %s -- %s;" % (P(A), P(G))]  # 30/11 : diagonale intérieure, cachée
         s += angle_droit(A, C, G, "otGreenDark", r=.18)
     s += [r"\draw[geoTrait] %s -- %s -- %s -- %s -- cycle %s -- %s -- %s -- %s %s -- %s -- %s;"
           % (P(A), P(B), P(F), P(E), P(B), P(C), P(G), P(F), P(E), P(H), P(G))]
@@ -835,3 +835,389 @@ def ecran(corrige):
 
 FIGURES["ex3208_enonce"] = ecran(False)
 FIGURES["ex3208_corrige"] = ecran(True)
+
+
+# ---------------------------------------------------------------- transition texte -> images (30/11)
+def _arc(Vx, A, B, r=.4, coul="otOrange!80!black", txt=None, d=.72):
+    """Arc de l'angle AVB (le plus petit), mesure écrite sur la bissectrice, à la distance d du sommet."""
+    a1 = math.degrees(math.atan2(A[1] - Vx[1], A[0] - Vx[0]))
+    a2 = math.degrees(math.atan2(B[1] - Vx[1], B[0] - Vx[0]))
+    if (a2 - a1) % 360 > 180:
+        a1, a2 = a2, a1
+    if a2 < a1:
+        a2 += 360
+    s = [r"\draw[%s,line width=.8pt] %s ++(%s:%s) arc (%s:%s:%s);" % (coul, P(Vx), f(a1), f(r), f(a1), f(a2), f(r))]
+    if txt:
+        m = math.radians((a1 + a2) / 2)
+        s.append(r"\node[lab,text=%s] at %s {%s};" % (coul, P((Vx[0] + d * math.cos(m), Vx[1] + d * math.sin(m))), txt))
+    return s
+
+
+def _noeuds(pts, ns):
+    """Corde fermée tendue sur les sommets pts ; ns[i] intervalles sur le côté i."""
+    s = [r"\draw[otOrange!85!black,line width=1.6pt] %s -- cycle;" % " -- ".join(P(p) for p in pts)]
+    for i in range(len(pts)):
+        p, q = pts[i], pts[(i + 1) % len(pts)]
+        for k in range(ns[i]):
+            t = k / ns[i]
+            s.append(r"\fill[otNavy] %s circle (2.2pt);" % P((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))))
+    return s
+
+
+def _t3188_q2():
+    s = rect_tri(2.4, 1.8, 1.0, "ABC", traits_verts=[(1, 2)], noms_ang=[225, 315, 90])
+    s += rect_tri(2.2, 1.8, 1.0, "FDE", rot=180, origine=(5.2, 1.8), traits_verts=[(1, 2)], noms_ang=[45, 135, 270])
+    s += rect_tri(5, 12, .19, "HGK", {(0, 1): "5 cm", (0, 2): "12 cm"}, rot=24, origine=(7.3, 0),
+                  traits_verts=[(1, 2)], noms_ang=[270, 0, 90])
+    for x, e in ((1.2, r"$BC^2 = AB^2 + AC^2$"), (4.1, r"$DE^2 = FD^2 + FE^2$"), (7.45, r"$GK^2 = HG^2 + HK^2$")):
+        s += legende(x, -.58, e, "otGreenDark")
+    return figure(s)
+
+
+def _t3189_q3():
+    U = .3
+    A, C, B, R4 = (0, 0), (12 * U, 0), (0, 9 * U), (12 * U, 9 * U)
+    s = [r"\fill[otGreen!16] %s -- %s -- %s -- cycle;" % (P(A), P(C), P(B)),
+         r"\draw[aide] %s -- %s -- %s;" % (P(C), P(R4), P(B)),
+         r"\draw[geoTrait] %s -- %s -- %s -- cycle;" % (P(A), P(C), P(B))]
+    s += angle_droit(C, A, B)
+    s += [r"\node[lab,anchor=north] at %s {12 cm};" % P((6 * U, -.15)),
+          r"\node[lab,anchor=east] at %s {9 cm};" % P((-.15, 4.5 * U))]
+    s += [r"\node[lab,text=otGreenDark] at %s {$54$ cm²};" % P((1.12, .78)),
+          r"\node[lab,text=otMuted] at %s {$54$ cm²};" % P((2.48, 1.9))]
+    s += pt(A, "A", 225) + pt(C, "C", 315) + pt(B, "B", 135)
+    s += legende(6 * U, -.62, r"la moitié du rectangle : $9 \times 12 \div 2 = 54$ cm²", "otGreenDark")
+    return figure(s)
+
+
+def _t3190_q3():
+    U = .22
+    s = [r"\draw[otMuted,line width=.5pt,dash pattern=on 2pt off 2pt] %s -- %s;" % (P((17 * U, -.22)), P((17 * U, .82)))]
+    rangs = [(1.2, r"$EF$ (côté)", 15, "otGreenDark", V % "15 cm"),
+             (.6, r"$DF$ (hypoténuse)", 17, "otNavy", "17 cm"),
+             (0, r"si on additionne", 18.79, "otOrange!80!black", r"\textcolor{otOrange!80!black}{$\approx 18{,}8$ cm}")]
+    for y, nom, L, c, val in rangs:
+        s += [r"\node[txt,text=otInk,anchor=east] at %s {%s};" % (P((-.15, y)), nom),
+              r"\draw[%s,line width=3pt] %s -- %s;" % (c, P((0, y)), P((L * U, y))),
+              r"\node[lab,anchor=west] at %s {%s};" % (P((L * U + .15, y)), val)]
+    s += legende(17 * U / 2, -.42, r"plus long que l'hypoténuse : impossible", ORANGE)
+    return figure(s)
+
+
+def _t3191_q2():
+    x0, L = .4, 5.6
+
+    def X(v, a, b):
+        return x0 + L * (v - a) / (b - a)
+    yh, yb = 1.5, 0
+    s = [r"\draw[otNavy,line width=.8pt] %s -- %s;" % (P((0, yh)), P((6.4, yh))),
+         r"\draw[otNavy,line width=.8pt] %s -- %s;" % (P((0, yb)), P((6.4, yb))),
+         r"\draw[geoReponse,line width=3pt] %s -- %s;" % (P((X(8, 8, 9), yb)), P((X(9, 8, 9), yb)))]
+    for v, txt, c in ((64, "$64$", "otInk"), (74, "$74$", "otGreenDark"), (81, "$81$", "otInk")):
+        x = X(v, 64, 81)
+        s += [r"\draw[otNavy,line width=.8pt] %s -- %s;" % (P((x, yh - .1)), P((x, yh + .1))),
+              r"\node[lab,text=%s,anchor=south] at %s {%s};" % (c, P((x, yh + .18)), txt)]
+    for v, txt, c in ((8, "$8$", "otInk"), (74 ** .5, r"$\sqrt{74}$", "otGreenDark"), (9, "$9$", "otInk")):
+        x = X(v, 8, 9)
+        s += [r"\draw[otNavy,line width=.8pt] %s -- %s;" % (P((x, yb - .1)), P((x, yb + .1))),
+              r"\node[lab,text=%s,anchor=north] at %s {%s};" % (c, P((x, yb - .18)), txt)]
+    for a, b in ((8, 64), (74 ** .5, 74), (9, 81)):
+        s += [r"\draw[otOrange!85!black,line width=.8pt,-{Stealth[length=2mm]}] %s -- %s;"
+              % (P((X(a, 8, 9), yb + .2)), P((X(b, 64, 81), yh - .2)))]
+    s += [r"\node[txt,text=%s] at %s {au carré};" % (ORANGE, P((2.05, .75)))]
+    s += [r"\node[txt,text=otMuted,anchor=west] at %s {carrés};" % P((6.55, yh)),
+          r"\node[txt,text=otMuted,anchor=west] at %s {longueurs};" % P((6.55, yb))]
+    s += legende(3.2, -.78, r"$64 < 74 < 81$, donc $8 < HK < 9$", "otGreenDark")
+    return figure(s)
+
+
+def _t3193_q4():
+    J, I, K = tri_cotes(4, 5, 6, .62)
+    s = triangle([J, I, K], "JIK", cotes={(0, 1): "4 cm", (0, 2): "5 cm", (1, 2): "6 cm"})
+    s += _arc(J, I, K, r=.38, txt=r"$\approx 83°$", d=.72)
+    s += legende((I[0] + K[0]) / 2, -.62, r"$36 \neq 41$ : l'angle en $J$ n'est pas droit", ORANGE)
+    return figure(s)
+
+
+def _t3193_q5():
+    s = rect_tri(6, 2.5, .55, "MNL", {(0, 1): "6 cm", (0, 2): "2,5 cm", (1, 2): "6,5 cm"},
+                 droit_vert=True, noms_ang=[225, 315, 90])
+    s += legende(1.65, -.62, r"$42{,}25 = 42{,}25$ : rectangle en $M$", "otGreenDark")
+    return figure(s)
+
+
+def _mur(haut):
+    return [r"\fill[otMuted!25] (-.35,0) rectangle (0,%s);" % f(haut),
+            r"\draw[otMuted,line width=.8pt] (0,0) -- (0,%s);" % f(haut),
+            r"\draw[otMuted,line width=.8pt] (-.35,0) -- (2.4,0);"]
+
+
+def _t3195_q3():
+    U = .8
+    A, B, C = (0, 0), (1.2 * U, 0), (0, 4.337 * U)
+    s = _mur(4.65 * U)
+    s += [r"\fill[otGreen!14] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C)),
+          r"\draw[otOrange!90!black,line width=2.2pt] %s -- %s;" % (P(B), P(C)),
+          r"\draw[geoReponse,line width=1.8pt] %s -- %s;" % (P(A), P(C)),
+          r"\draw[otNavy,line width=1pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (P((0, 4 * U)), P((1.15, 4 * U)))]
+    s += angle_droit(B, A, C)
+    s += [r"\node[txt,text=otNavy,anchor=west] at %s {rebord : $4$ m};" % P((1.25, 4 * U))]
+    s += [r"\node[lab,anchor=north] at %s {1,2 m};" % P((.48, -.2))] + lseg(B, C, "4,5 m", -1, d=.14)
+    s += [r"\node[lab,anchor=east] at (-.45,1.7) {%s};" % (V % r"$\approx 4{,}34$ m")]
+    s += pt(A, "A", 215, d=.16) + pt(B, "B", 330) + pt(C, "C", 30, d=.16)
+    s += legende(1.0, -.66, r"$4{,}34 > 4$ : l'échelle atteint le rebord", "otGreenDark")
+    return figure(s)
+
+
+def _t3195_q4():
+    U = .8
+    A, B1, C1 = (0, 0), (1.2 * U, 0), (0, 4.337 * U)
+    B, C = (2 * U, 0), (0, 16.25 ** .5 * U)
+    s = _mur(4.65 * U)
+    s += [r"\fill[otGreen!14] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C)),
+          r"\draw[otMuted,line width=1.3pt,dash pattern=on 4pt off 3pt] %s -- %s;" % (P(B1), P(C1)),
+          r"\draw[otOrange!90!black,line width=2.2pt] %s -- %s;" % (P(B), P(C)),
+          r"\draw[geoReponse,line width=1.8pt] %s -- %s;" % (P(A), P(C))]
+    s += angle_droit(B, A, C)
+    s += [r"\node[lab,anchor=north] at %s {2 m};" % P((U, -.2))] + lseg(B, C, "4,5 m", -1, d=.14)
+    s += [r"\node[lab,anchor=east] at (-.45,1.6) {%s};" % (V % r"$\approx 4{,}03$ m")]
+    s += legende(.9, -.66, r"en pointillés : pied à $1{,}2$ m, haut à $4{,}34$ m", "otMuted")
+    return figure(s)
+
+
+def _t3196_q1():
+    s = []
+    U = .34
+    Q = r"\textcolor{otOrange!80!black}{?}"
+    s += rect_tri(6, 4, U, "RTS", {(0, 1): "6", (0, 2): "4", (1, 2): Q}, traits_verts=[(1, 2)], noms_ang=[225, 315, 90])
+    s += legende(1.02, -.55, r"(a) on additionne", "otGreenDark")
+    o = (2.95, 0)
+    s += rect_tri(51 ** .5, 7, U, "LMK", {(0, 2): "7", (1, 2): "10", (0, 1): Q}, traits_verts=[(1, 2)],
+                  noms_ang=[225, 315, 90], origine=o)
+    s += legende(o[0] + 1.21, -.55, r"(b) on soustrait", "otGreenDark")
+    o = (6.3, 0)
+    s += rect_tri(6, 2.5, U, "VUW", {(0, 2): "2,5", (1, 2): "6,5", (0, 1): Q}, traits_verts=[(1, 2)],
+                  noms_ang=[225, 315, 90], origine=o)
+    s += legende(o[0] + 1.02, -.55, r"(c) on soustrait", "otGreenDark")
+    s += [r"\node[txt,text=otMuted,anchor=north west] at (-.4,-1.0) {en vert : l'hypoténuse ; ? : la longueur cherchée};"]
+    return figure(s)
+
+
+def _t3197_q5():
+    U = .25
+    s = []
+    for o, b, h in ((0, 12, 8), (3.8, 16, 6)):
+        B, C, A, H = (o, 0), (o + b * U, 0), (o + b / 2 * U, h * U), (o + b / 2 * U, 0)
+        s += triangle([B, C, A], ["", "", ""], cotes={(0, 2): "10", (1, 2): "10", (0, 1): str(b)})
+        s += [r"\draw[geoReponse,line width=1.4pt] %s -- %s;" % (P(A), P(H))]
+        s += angle_droit(C, H, A, "otGreenDark", r=.16)
+        s += [r"\node[lab,text=otGreenDark,anchor=west] at %s {$%d$};" % (P((H[0] + .08, h * U * .42)), h)]
+        s += legende(H[0], -.62, r"aire : $\dfrac{%d \times %d}{2} = 48$ cm²" % (b, h), "otGreenDark")
+    s += [r"\node[txt,text=otMuted,anchor=north west] at (-.3,-1.45) {longueurs en cm};"]
+    return figure(s)
+
+
+def _t3199_q4():
+    U = .22
+    a, b = 8 * U, 6 * U
+    A, B, C, D = (-a, 0), (0, -b), (a, 0), (0, b)
+    s = [r"\fill[otGreen!16] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(D)),
+         r"\draw[aide] %s rectangle %s;" % (P((-a, -b)), P((a, b))),
+         r"\draw[geoTrait] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(D)),
+         r"\draw[otNavy,line width=.6pt] %s -- %s %s -- %s;" % (P(A), P(C), P(B), P(D))]
+    s += [r"\node[lab,anchor=north] at %s {16 cm};" % P((0, -b - .12)),
+          r"\node[lab,anchor=west] at %s {12 cm};" % P((a + .12, 0))]
+    s += legende(0, -b - .58, r"losange : moitié du rectangle, $\dfrac{16 \times 12}{2} = 96$ cm²", "otGreenDark")
+    return figure(s)
+
+
+def _t3199_q5():
+    U = .22
+    A, B, C, D, O = (-12 * U, 0), (0, -5 * U), (12 * U, 0), (0, 5 * U), (0, 0)
+    s = [r"\fill[otSky] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(D)),
+         r"\fill[otGreen!16] %s -- %s -- %s -- cycle;" % (P(A), P(O), P(D)),
+         r"\draw[geoTrait] %s -- %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C), P(D)),
+         r"\draw[otNavy,line width=.6pt] %s -- %s %s -- %s;" % (P(A), P(C), P(B), P(D)),
+         r"\draw[geoReponse,line width=1.6pt] %s -- %s;" % (P(A), P(O))]
+    s += angle_droit(A, O, D, "otGreenDark", r=.18)
+    s += lseg(A, D, "13 cm", 1, d=.14)
+    s += [r"\node[lab,text=otGreenDark,anchor=south] at %s {12 cm};" % P((-1.0, .08)),
+          r"\node[lab,anchor=west] at %s {5 cm};" % P((.1, .55))]
+    s += legende(0, -5 * U - .45, r"autre diagonale : $2 \times 12 = 24$ cm", "otGreenDark")
+    return figure(s)
+
+
+def _t3200_q5():
+    U = .55
+    s = []
+    T1 = [(0, 0), (4 * U, 0), (2 * U, 4 * U * math.sqrt(3) / 2)]
+    s += [r"\fill[otSky] %s -- %s -- %s -- cycle;" % tuple(P(p) for p in T1)] + _noeuds(T1, [4, 4, 4])
+    o = 4.2
+    T2 = [(o, 0), (o + 2 * U, 0), (o + U, 24 ** .5 * U)]
+    s += [r"\fill[otSky] %s -- %s -- %s -- cycle;" % tuple(P(p) for p in T2)] + _noeuds(T2, [2, 5, 5])
+    s += legende(2 * U, -.35, r"$4$, $4$, $4$ : $16 \neq 32$", ORANGE)
+    s += legende(o + U, -.35, r"$2$, $5$, $5$ : $25 \neq 29$", ORANGE)
+    s += legende((2 * U + o + U) / 2, -.85, r"aucun angle droit", ORANGE)
+    return figure(s)
+
+
+def _t3201_q1():
+    U = .55
+    A, B, C = (0, 0), (3 * U, 0), (0, 4 * U)
+    s = [r"\fill[otSky] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C)),
+         r"\draw[otOrange!85!black,line width=2pt,dash pattern=on 5pt off 3pt] %s -- %s -- %s;" % (P(B), P(A), P(C)),
+         r"\draw[geoReponse,line width=2pt] %s -- %s;" % (P(B), P(C))]
+    s += angle_droit(B, A, C)
+    s += [r"\node[lab,text=%s,anchor=north] at %s {$3$};" % (ORANGE, P((1.5 * U, -.14))),
+          r"\node[lab,text=%s,anchor=east] at %s {$4$};" % (ORANGE, P((-.14, 2 * U)))]
+    s += lseg(B, C, V % "$5$", ext(B, C, A), d=.14)
+    s += pt(A, "A", 225) + pt(B, "B", 315) + pt(C, "C", 90)
+    s += [r"\node[txt,text=%s,anchor=west] at %s {chemin par $A$ : $3 + 4 = 7$};" % (ORANGE, P((2.3, 1.6))),
+          r"\node[txt,text=otGreenDark,anchor=west] at %s {tout droit : $BC = 5$};" % P((2.3, 1.1))]
+    return figure(s)
+
+
+def _t3201_q2():
+    U = .2
+    s = [r"\fill[otSky] (0,0) rectangle %s;" % P((6 * U, 6 * U)),
+         r"\draw[geoTrait] (0,0) rectangle %s;" % P((6 * U, 6 * U)),
+         r"\fill[otSky] %s rectangle %s;" % (P((6 * U + .2, 0)), P((14 * U + .2, 8 * U))),
+         r"\draw[geoTrait] %s rectangle %s;" % (P((6 * U + .2, 0)), P((14 * U + .2, 8 * U)))]
+    s += [r"\node[lab] at %s {$36$};" % P((3 * U, 3 * U)), r"\node[lab] at %s {$64$};" % P((10 * U + .2, 4 * U))]
+    o = 14 * U + 1.3
+    s += [r"\fill[otOrange!12] %s rectangle %s;" % (P((o, 0)), P((o + 14 * U, 14 * U))),
+          r"\fill[otGreen!18] %s rectangle %s;" % (P((o, 0)), P((o + 10 * U, 10 * U))),
+          r"\draw[%s,line width=1pt] %s rectangle %s;" % (ORANGE, P((o, 0)), P((o + 14 * U, 14 * U))),
+          r"\draw[otGreenDark,line width=1pt] %s rectangle %s;" % (P((o, 0)), P((o + 10 * U, 10 * U)))]
+    s += [r"\node[lab,text=otGreenDark] at %s {$100$};" % P((o + 5 * U, 5 * U)),
+          r"\node[lab,text=%s] at %s {$196$};" % (ORANGE, P((o + 7 * U, 12 * U)))]
+    s += [r"\node[lab,anchor=north] at %s {$6$};" % P((3 * U, -.12)),
+          r"\node[lab,anchor=north] at %s {$8$};" % P((10 * U + .2, -.12)),
+          r"\node[lab,text=%s,anchor=north] at %s {$14$};" % (ORANGE, P((o + 7 * U, -.12))),
+          r"\node[lab,text=otGreenDark,anchor=west] at %s {$10$};" % P((o + 10 * U + .1, 5 * U))]
+    s += legende(7 * U + .1, -.6, r"$6^2 + 8^2 = 100$", "otGreenDark")
+    s += legende(o + 7 * U, -.6, r"$14^2 = 196$", ORANGE)
+    s += legende((o + 14 * U) / 2, -1.08, r"la somme des carrés n'est pas le carré de la somme", "otInk")
+    return figure(s)
+
+
+def _t3201_q6():
+    U = .3
+    A, B, C = (0, 0), (6 * U, 0), (0, 8 * U)
+    s = triangle([A, B, C], "ABC", droit=0, droit_vert=True, cotes={(0, 1): "6", (0, 2): "8", (1, 2): "10"},
+                 vert=[(1, 2)], traits_verts=[(1, 2)], noms_ang=[225, 315, 90])
+    o = 3.6
+    A2, B2, C2 = (o, 0), (o + 6 * U, 0), (o + 8 * U * .5, 8 * U * math.sqrt(3) / 2)
+    s += triangle([A2, B2, C2], "ABC", cotes={(0, 1): "6", (0, 2): "8", (1, 2): r"$\approx 7{,}2$"},
+                  noms_ang=[225, 315, 90])
+    s += _arc(A2, B2, C2, r=.4, txt=r"$60°$", d=.75)
+    s += legende(.9, -.62, r"angle droit : $BC = 10$", "otGreenDark")
+    s += legende(o + 1.2, -.62, r"angle de $60°$ : $BC \approx 7{,}2$", ORANGE)
+    return figure(s)
+
+
+def _t3202_q4():
+    k, hh = .5, .9   # 0,5 cm par mètre en largeur ; hauteur exagérée
+    s = []
+    for y0, L, coul, txt_l, pente, cp in ((2.1, 6, "otNavy", r"$\approx 6{,}02$ m", r"pente $\approx 8{,}3$ \% : trop raide", ORANGE),
+                                         (0, 10, "otGreenDark", V % r"$\approx 10{,}01$ m", r"pente $5$ \% : conforme", "otGreenDark")):
+        D, H, S_ = (10 * k - L * k, y0), (10 * k, y0), (10 * k, y0 + hh)
+        s += [r"\fill[otSky] %s -- %s -- %s -- cycle;" % (P(D), P(H), P(S_)),
+              r"\draw[geoTrait] %s -- %s -- %s;" % (P(D), P(H), P(S_)),
+              r"\draw[%s,line width=1.8pt] %s -- %s;" % (coul, P(D), P(S_))]
+        s += angle_droit(D, H, S_, r=.16)
+        s += [r"\node[lab,anchor=north] at %s {%d m};" % (P(((D[0] + H[0]) / 2, y0 - .1)), L),
+              r"\node[lab,anchor=west] at %s {0,5 m};" % P((H[0] + .12, y0 + hh / 2))]
+        m = ((D[0] + S_[0]) / 2 - .05, (D[1] + S_[1]) / 2 + .12)   # au-dessus du trait, vers la gauche (le trait descend)
+        s += [r"\node[lab,anchor=south east] at %s {%s};" % (P(m), txt_l)]
+        s += [r"\node[txt,text=%s,anchor=north east] at %s {%s};" % (cp, P((H[0], y0 - .5)), pente)]
+    s += [r"\node[txt,text=otMuted,anchor=north west] at (0,-1.05) {schéma : la hauteur est exagérée};"]
+    return figure(s)
+
+
+def _t3204_q4():
+    U = 1.1
+    w1, w2, L, h = 1.5 * U, 1.8 * U, 2.2 * U, 1.2 * U
+    xs = [0, w1, w1 + w2, 2 * w1 + w2]
+    s = []
+    for i, c in enumerate(["otSky", "otGreen!16", "otSky"]):
+        s.append(r"\fill[%s] %s rectangle %s;" % (c, P((xs[i], 0)), P((xs[i + 1], L))))
+    for T in ([(w1, L), (w1 + w2, L), (w1 + w2 / 2, L + h)], [(w1, 0), (w1 + w2, 0), (w1 + w2 / 2, -h)]):
+        s.append(r"\fill[otOrange!14] %s -- %s -- %s -- cycle;" % tuple(P(p) for p in T))
+        s.append(r"\draw[geoTrait] %s -- %s -- %s -- cycle;" % tuple(P(p) for p in T))
+    s.append(r"\draw[geoTrait] %s rectangle %s;" % (P((0, 0)), P((xs[3], L))))
+    s.append(r"\draw[geoTrait] %s -- %s %s -- %s;" % (P((w1, 0)), P((w1, L)), P((w1 + w2, 0)), P((w1 + w2, L))))
+    n9 = r"\node[lab,font=\otRegular\fontsize{8.5}{10}\selectfont,align=center] at %s {%s};"
+    s += [n9 % (P((w1 / 2, L / 2)), r"pan\\$3{,}3$ m²"), n9 % (P((w1 + w2 + w1 / 2, L / 2)), r"pan\\$3{,}3$ m²"),
+          n9 % (P((w1 + w2 / 2, L / 2)), r"tapis\\$3{,}96$ m²"),
+          n9 % (P((w1 + w2 / 2, L + .36)), r"$1{,}08$ m²"), n9 % (P((w1 + w2 / 2, -.36)), r"$1{,}08$ m²")]
+    s += [r"\node[lab,anchor=east] at %s {2,2 m};" % P((-.12, L / 2)),
+          r"\node[lab,anchor=south] at %s {1,5 m};" % P((w1 / 2, L + .1)),
+          r"\node[lab,anchor=south] at %s {1,5 m};" % P((w1 + w2 + w1 / 2, L + .1))]
+    s += legende(xs[3] / 2, -h - .3, r"total : $6{,}6 + 2{,}16 + 3{,}96 = 12{,}72$ m²", "otGreenDark")
+    return figure(s)
+
+
+def _t3205_q1():
+    U = .15
+    A, B, C, D = (0, 0), (24 * U, 0), (24 * U, 18 * U), (0, 18 * U)
+    s = [r"\fill[otSky] %s rectangle %s;" % (P(A), P(C)),
+         r"\fill[otGreen!16] %s -- %s -- %s -- cycle;" % (P(A), P(B), P(C)),
+         r"\draw[geoTrait] %s rectangle %s;" % (P(A), P(C)),
+         r"\draw[geoReponse,line width=1.6pt] %s -- %s;" % (P(A), P(C))]
+    s += angle_droit(A, B, C, "otGreenDark")
+    s += lab((12 * U, 0), "24 cm", 270, d=.16) + lab((24 * U, 9 * U), "18 cm", 0, d=.16)
+    s += lseg(A, C, V % "30 cm", 1, t=.42, d=.12)
+    s += pt(A, "A", 225) + pt(B, "B", 315) + pt(C, "C", 45) + pt(D, "D", 135)
+    s += legende(12 * U, -.62, r"le fond, vu de dessus", "otMuted")
+    return figure(s)
+
+
+def _t3207_q2():
+    U = .17
+    Pp, N, E = (0, 0), (0, 15 * U), (8 * U, 15 * U)
+    s = [r"\fill[otGreen!16] %s -- %s -- %s -- cycle;" % (P(Pp), P(N), P(E)),
+         r"\draw[geoTrait] %s -- %s -- %s;" % (P(Pp), P(N), P(E)),
+         r"\draw[geoReponse,line width=1.6pt] %s -- %s;" % (P(Pp), P(E))]
+    s += angle_droit(Pp, N, E, "otGreenDark")
+    s += lab((0, 7.5 * U), "15 km", 180, d=.16) + lab((4 * U, 15 * U), "8 km", 90, d=.16)
+    s += lseg(Pp, E, V % "17 km", -1, t=.5, d=.12)
+    s += pt(Pp, "P", 270) + pt(N, "N", 135) + pt(E, "E", 45)
+    s += [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (2.3,.2) -- (2.3,1.0);",
+          r"\node[txt,text=otMuted,anchor=south] at (2.3,1.05) {N};"]
+    return figure(s)
+
+
+def _t3208_q5():
+    U = .035
+    s = []
+    for o, w, h, txt, aire in ((0, 110.7, 62.3, r"$16/9$ : $110{,}7 \times 62{,}3$ cm", r"$\approx 0{,}69$ m²"),
+                                (4.5, 101.6, 76.2, r"$4/3$ : $101{,}6 \times 76{,}2$ cm", r"$\approx 0{,}77$ m²")):
+        W, H = w * U, h * U
+        s += [r"\fill[otSky] %s rectangle %s;" % (P((o, 0)), P((o + W, H))),
+              r"\draw[geoTrait] %s rectangle %s;" % (P((o, 0)), P((o + W, H))),
+              r"\draw[otNavy,line width=.8pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (P((o, 0)), P((o + W, H)))]
+        s += lseg((o, 0), (o + W, H), "127 cm", 1, t=.36, d=.2)
+        s += [r"\node[lab,text=otGreenDark] at %s {%s};" % (P((o + W * .7, H * .2)), aire)]
+        s += legende(o + W / 2, -.15, txt)
+    s += legende(4.0, -.62, r"même diagonale, mais pas la même surface", "otGreenDark")
+    return figure(s)
+
+
+def _cours_non_rect():
+    J, I, K = tri_cotes(5, 6, 8, .45)
+    s = triangle([J, I, K], "JIK", cotes={(0, 1): "5 cm", (0, 2): "6 cm", (1, 2): "8 cm"})
+    s += _arc(J, I, K, r=.36, txt=r"$\approx 93°$", d=.7)
+    s += legende((I[0] + K[0]) / 2, -.62, r"$64 \neq 61$ : $IJK$ n'est pas rectangle", ORANGE)
+    s += legende((I[0] + K[0]) / 2, -1.0, r"l'angle en $J$ semble droit, mais il ne l'est pas", "otMuted")
+    return figure(s)
+
+
+for _e, _q in ((3188, 2), (3189, 3), (3190, 3), (3191, 2), (3193, 4), (3193, 5), (3195, 3), (3195, 4), (3196, 1),
+               (3197, 5), (3199, 4), (3199, 5), (3200, 5), (3201, 1), (3201, 2), (3201, 6), (3202, 4), (3204, 4),
+               (3205, 1), (3207, 2), (3208, 5)):
+    FIGURES["tr%d_q%d" % (_e, _q)] = globals()["_t%d_q%d" % (_e, _q)]()
+FIGURES["cours_ex_arrondi"] = figure(rect_tri(5, 3, .5, "RTS", {(0, 1): "5 cm", (0, 2): "3 cm",
+                                                               (1, 2): r"$\sqrt{34} \approx 5{,}8$ cm"},
+                                              vert=[(1, 2)], traits_verts=[(1, 2)], noms_ang=[225, 315, 90]))
+FIGURES["cours_non_rectangle"] = _cours_non_rect()

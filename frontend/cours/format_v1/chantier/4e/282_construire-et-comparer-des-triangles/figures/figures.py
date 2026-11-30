@@ -1475,3 +1475,353 @@ def ex3166(corr):
 
 FIGURES["ex3166_enonce"] = ex3166(False)
 FIGURES["ex3166_corrige"] = ex3166(True)
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+import math as _m
+VE2 = "otGreenDark"
+OR2 = "otOrange!85!black"
+
+
+def _f2(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def _P(p):
+    return "(%s,%s)" % (_f2(p[0]), _f2(p[1]))
+
+
+def _ang(u):
+    return _m.degrees(_m.atan2(u[1], u[0]))
+
+
+def _bis(V, U, W):
+    a = (U[0] - V[0], U[1] - V[1]); b = (W[0] - V[0], W[1] - V[1])
+    la, lb = _m.hypot(*a), _m.hypot(*b)
+    s = (a[0] / la + b[0] / lb, a[1] / la + b[1] / lb)
+    n = _m.hypot(*s) or 1
+    return (s[0] / n, s[1] / n)
+
+
+def _arc(V, U, W, r=.42, c="otNavy", lw=".8pt"):
+    a1, a2 = _ang((U[0] - V[0], U[1] - V[1])), _ang((W[0] - V[0], W[1] - V[1]))
+    d = (a2 - a1) % 360
+    if d > 180:
+        a1, a2 = a2, a1
+        d = 360 - d
+    return r"\draw[%s,line width=%s] ($%s+(%s:%s)$) arc[start angle=%s,end angle=%s,radius=%s];" % (c, lw, _P(V), _f2(a1), _f2(r), _f2(a1), _f2(a1 + d), _f2(r))
+
+
+def _droit(V, U, W, t=.22, c="otNavy"):
+    a = (U[0] - V[0], U[1] - V[1]); b = (W[0] - V[0], W[1] - V[1])
+    la, lb = _m.hypot(*a), _m.hypot(*b)
+    p1 = (V[0] + a[0] / la * t, V[1] + a[1] / la * t)
+    p3 = (V[0] + b[0] / lb * t, V[1] + b[1] / lb * t)
+    p2 = (p1[0] + b[0] / lb * t, p1[1] + b[1] / lb * t)
+    return r"\draw[%s,line width=.7pt] %s -- %s -- %s;" % (c, _P(p1), _P(p2), _P(p3))
+
+
+def _triangle(pts, noms, angles=None, droits=(), fond="otSky!45", extra=(), bas=None, dl=.85):
+    """pts : 3 sommets ; angles : {indice: (texte, couleur)} ; droits : indices des angles droits."""
+    angles = angles or {}
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\filldraw[fill=%s,draw=otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (fond, _P(pts[0]), _P(pts[1]), _P(pts[2]))]
+    for i in range(3):
+        V, U, W = pts[i], pts[(i + 1) % 3], pts[(i + 2) % 3]
+        b = _bis(V, U, W)
+        s.append(r"\node[text=otNavy] at %s {$%s$};" % (_P((V[0] - .32 * b[0], V[1] - .32 * b[1])), noms[i]))
+        if i in droits:
+            s.append(_droit(V, U, W))
+        if i in angles:
+            t, c = angles[i][:2]
+            d = angles[i][2] if len(angles[i]) > 2 else dl
+            if i not in droits:
+                s.append(_arc(V, U, W, c=c))
+            s.append(r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {%s};" % (c, _P((V[0] + d * b[0], V[1] + d * b[1])), t))
+    s += list(extra)
+    if bas:
+        ymin = min(p[1] for p in pts)
+        xmin = min(p[0] for p in pts)
+        s.append(r"\node[anchor=north west,text=%s] at (%s,%s) {%s};" % (VE2, _f2(xmin - .2), _f2(ymin - .45), bas))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def _par_angles(L, a, b, k=1.0, x0=0.0):
+    """Triangle de base L, angles a (à gauche) et b (à droite), en degrés."""
+    c = _m.radians(180 - a - b)
+    PC = L * _m.sin(_m.radians(b)) / _m.sin(c)
+    P = (x0, 0.0)
+    Q = (x0 + L * k, 0.0)
+    R = (x0 + PC * k * _m.cos(_m.radians(a)), PC * k * _m.sin(_m.radians(a)))
+    return P, Q, R
+
+
+def _ineg(grand, a, b, verdict, coul, u=.42):
+    s = [r"\begin{tikzpicture}[line cap=butt]"]
+    s += [r"\draw[otNavy,line width=5pt] (0,0) -- (%s,0);" % _f2(grand * u),
+          r"\node[anchor=west,text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%s,0) {plus grand : $%s$};" % (_f2(grand * u + .15), str(grand).replace(".", "{,}")),
+          r"\draw[otOrange!70,line width=5pt] (0,-.55) -- (%s,-.55);" % _f2(a * u),
+          r"\draw[otGreen!60,line width=5pt] (%s,-.55) -- (%s,-.55);" % (_f2(a * u), _f2((a + b) * u)),
+          r"\node[anchor=west,text=otInk,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%s,-.55) {$%s + %s$};" % (_f2((a + b) * u + .15), str(a).replace(".", "{,}"), str(b).replace(".", "{,}")),
+          r"\draw[otMuted,line width=.4pt,dash pattern=on 2pt off 1.5pt] (%s,.25) -- (%s,-.8);" % (_f2(grand * u), _f2(grand * u)),
+          r"\node[anchor=north west,text=%s] at (0,-.95) {%s};" % (coul, verdict),
+          r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+# ---------------------------------------------------------------- inégalité triangulaire
+FIGURES["tr3146_q1"] = _ineg(8, 3, 4, r"$3 + 4 = 7 < 8$ : aucun triangle", OR2)
+FIGURES["tr3146_q2"] = _ineg(6, 4, 5, r"$4 + 5 = 9 > 6$ : le triangle existe", VE2)
+FIGURES["tr3146_q3"] = _ineg(12, 5, 7, r"$5 + 7 = 12$ : triangle aplati", OR2)
+FIGURES["tr3146_q4"] = _ineg(5, 2.5, 3.5, r"$2{,}5 + 3{,}5 = 6 > 5$ : le triangle existe", VE2)
+FIGURES["tr3147_q1"] = _ineg(6, 5, 4, r"$5 + 4 = 9 > 6$ : le triangle existe", VE2)
+FIGURES["tr3155_q1"] = _ineg(7, 6, 5, r"$6 + 5 = 11 > 7$ : le triangle existe", VE2)
+_F47, (_A47, _B47, _C47) = construction_ccc(6, 5, 4, 0.72, txt=("6 cm", "5 cm", "4 cm"))
+_C2 = (_C47[0], -_C47[1])
+_F47.compas_vers(_A47, _C2, 9)
+_F47.compas_vers(_B47, _C2, 9)
+_F47.seg(_A47, _C2, "repTir")
+_F47.seg(_B47, _C2, "repTir")
+_F47.pt(_C2, "C'", 270, coul=VE, d=0.5)
+FIGURES["tr3147_q5"] = _F47.code()
+
+# ---------------------------------------------------------------- angles
+P, Q, R = _par_angles(4.4, 52, 71)
+FIGURES["tr3148_q1"] = _triangle([P, Q, R], "ABC", {0: (r"$52°$", "otNavy"), 1: (r"$71°$", "otNavy"), 2: (r"$57°$", VE2)},
+                                 bas=r"$\widehat{C} = 180° - 52° - 71° = 57°$")
+P, Q, R = _par_angles(4.4, 90, 35)
+FIGURES["tr3148_q4"] = _triangle([P, Q, R], "RST", {1: (r"$35°$", "otNavy"), 2: (r"$55°$", VE2)}, droits=(0,),
+                                 bas=r"$\widehat{T} = 180° - 90° - 35° = 55°$")
+P, Q, R = _par_angles(5.6, 30, 60)
+FIGURES["tr3148_q5"] = _triangle([P, Q, R], "ABC", {0: (r"$x = 30°$", VE2, 1.55), 1: (r"$2x$", VE2, .85), 2: (r"$3x$", VE2, .62)}, droits=(2,),
+                                 bas=r"$6x = 180$, $x = 30$ : $30°$, $60°$ et $90°$, triangle rectangle")
+P, Q, R = _par_angles(4.4, 83, 41)
+FIGURES["tr3150_q4"] = _triangle([P, Q, R], "ABC", {0: (r"$83°$", "otNavy"), 1: (r"$41°$", "otNavy"), 2: (r"$56°$", VE2)},
+                                 bas=r"$\widehat{C} \approx 180° - 83° - 41° = 56°$")
+P, Q, R = _par_angles(5.0, 40, 60)
+FIGURES["tr3152_q1"] = _triangle([P, Q, R], "BCA", {0: (r"$40°$", "otNavy"), 1: (r"$60°$", "otNavy"), 2: (r"$80°$", VE2)}, dl=1.0,
+                                 bas=r"$\widehat{BAC} = 180° - 40° - 60° = 80°$")
+
+
+def _isocele():
+    L = 4.0
+    B, C = (0.0, 0.0), (L, 0.0)
+    A = (L / 2, L / 2 * _m.tan(_m.radians(70)))
+    H = (L / 2, 0.0)
+    ex = [r"\draw[otNavy,line width=.7pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (_P(A), _P(H)), _droit(H, C, A),
+          r"\node[anchor=north,text=otNavy] at %s {$H$};" % _P((H[0], -.08)),
+          _arc(A, B, H, r=.75, c=VE2), r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$20°$};" % (VE2, _P((A[0] - .22, A[1] - 1.2)))]
+    return _triangle([B, C, A], "BCA", {0: (r"$70°$", VE2), 1: (r"$70°$", VE2), 2: (r"", "otNavy")}, extra=ex, dl=.8,
+                     bas=r"$\widehat{ABC} = \dfrac{180° - 40°}{2} = 70°$ ; $\widehat{BAH} = 20°$")
+
+
+FIGURES["tr3154_q6"] = _isocele()
+
+# ---------------------------------------------------------------- parallélogramme, segments de même milieu
+def _parallelogramme():
+    k = .5
+    A = (0.0, 0.0); B = (7 * k, 0.0)
+    C = (B[0] + 4 * k * _m.cos(_m.radians(110)), 4 * k * _m.sin(_m.radians(110)))
+    D = (A[0] + C[0] - B[0], C[1])
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\filldraw[fill=otSky!45,draw=otNavy,line width=.9pt] %s -- %s -- %s -- %s -- cycle;" % (_P(A), _P(B), _P(C), _P(D)),
+         r"\draw[otNavy,line width=.7pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (_P(A), _P(C)),
+         _arc(B, A, C, c=VE2), _arc(D, C, A, c=VE2),
+         r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$70°$};" % (VE2, _P((B[0] - .45, B[1] + .35))),
+         r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$70°$};" % (VE2, _P((D[0] + .45, D[1] - .35))),
+         r"\node[anchor=north east,text=otNavy] at %s {$A$};" % _P(A), r"\node[anchor=north west,text=otNavy] at %s {$B$};" % _P(B),
+         r"\node[anchor=south west,text=otNavy] at %s {$C$};" % _P(C), r"\node[anchor=south east,text=otNavy] at %s {$D$};" % _P(D),
+         r"\node[anchor=north west,text=%s] at (-.3,-.45) {triangles égaux : $\widehat{CDA} = \widehat{ABC} = 70°$};" % VE2,
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def _meme_milieu():
+    A, B = (-2.0, 0.0), (2.0, 0.0)
+    t = 1.8
+    C = (A[0] + t * _m.cos(_m.radians(-47)), t * _m.sin(_m.radians(-47)))
+    D = (-C[0], -C[1])
+    O = (0.0, 0.0)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\draw[otNavy,line width=.9pt] %s -- %s %s -- %s;" % (_P(A), _P(B), _P(C), _P(D)),
+         r"\draw[%s,line width=1pt] %s -- %s %s -- %s;" % (VE2, _P(A), _P(C), _P(B), _P(D)),
+         _arc(A, O, C, r=.5, c=OR2), _arc(B, O, D, r=.5, c=OR2),
+         r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$47°$};" % (OR2, _P((A[0] + .82, A[1] - .32))),
+         r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$47°$};" % (OR2, _P((B[0] - .82, B[1] + .32))),
+         r"\fill[otNavy] (0,0) circle (1.6pt);", r"\node[anchor=north,text=otNavy] at (0,-.12) {$O$};",
+         r"\node[anchor=east,text=otNavy] at %s {$A$};" % _P((A[0] - .08, 0)), r"\node[anchor=west,text=otNavy] at %s {$B$};" % _P((B[0] + .08, 0)),
+         r"\node[anchor=north,text=otNavy] at %s {$C$};" % _P((C[0], C[1] - .08)), r"\node[anchor=south,text=otNavy] at %s {$D$};" % _P((D[0], D[1] + .08)),
+         r"\node[anchor=north west,text=%s] at (-2.3,-1.85) {angles alternes-internes égaux : $(AC) \parallel (BD)$};" % VE2,
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr3153_q4"] = _parallelogramme()
+FIGURES["tr3156_q5"] = _meme_milieu()
+
+
+# ---------------------------------------------------------------- données suffisantes ?
+def _deux_ouvertures():
+    k = .55
+    A, B = (0.0, 0.0), (4 * k, 0.0)
+    C1 = (6 * k * _m.cos(_m.radians(35)), 6 * k * _m.sin(_m.radians(35)))
+    C2 = (6 * k * _m.cos(_m.radians(75)), 6 * k * _m.sin(_m.radians(75)))
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\draw[otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (_P(A), _P(B), _P(C1)),
+         r"\draw[%s,line width=.9pt,dash pattern=on 3pt off 2pt] %s -- %s -- %s;" % (OR2, _P(A), _P(C2), _P(B)),
+         r"\node[anchor=north east,text=otNavy] at %s {$A$};" % _P(A), r"\node[anchor=north west,text=otNavy] at %s {$B$};" % _P(B),
+         r"\node[anchor=west,text=otNavy] at %s {$C_1$};" % _P(C1), r"\node[anchor=south,text=%s] at %s {$C_2$};" % (OR2, _P(C2)),
+         r"\node[anchor=north west,text=%s] at (-.3,-.45) {même $AB$ et même $AC$, mais $BC$ change : pas unique};" % OR2,
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def _deux_tailles():
+    P1, Q1, R1 = _par_angles(2.4, 50, 60)
+    P2, Q2, R2 = _par_angles(4.0, 50, 60, x0=3.2)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]"]
+    for (P, Q, R) in ((P1, Q1, R1), (P2, Q2, R2)):
+        s.append(r"\filldraw[fill=otSky!45,draw=otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (_P(P), _P(Q), _P(R)))
+        for V, U, W, t in ((P, Q, R, "50°"), (Q, R, P, "60°"), (R, P, Q, "70°")):
+            b = _bis(V, U, W)
+            s.append(_arc(V, U, W, r=.32))
+            s.append(r"\node[text=otNavy,font=\otRegular\fontsize{8}{9}\selectfont] at %s {$%s$};" % (_P((V[0] + .7 * b[0], V[1] + .7 * b[1])), t))
+    s += [r"\node[anchor=north west,text=%s] at (-.2,-.4) {mêmes angles, tailles différentes : pas unique};" % OR2,
+          r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def _rayons():
+    A, B = (0.0, 0.0), (2.8, 0.0)
+    RA = (2.6 * _m.cos(_m.radians(120)), 2.6 * _m.sin(_m.radians(120)))
+    RB = (B[0] + 2.6 * _m.cos(_m.radians(110)), 2.6 * _m.sin(_m.radians(110)))
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\draw[otNavy,line width=1pt] %s -- %s;" % (_P(A), _P(B)),
+         r"\draw[%s,line width=.9pt,-{Stealth[length=2mm]}] %s -- %s;" % (OR2, _P(A), _P(RA)),
+         r"\draw[%s,line width=.9pt,-{Stealth[length=2mm]}] %s -- %s;" % (OR2, _P(B), _P(RB)),
+         _arc(A, B, RA, r=.45), _arc(B, RB, A, r=.45),
+         r"\node[text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$120°$};" % _P((.25, .72)),
+         r"\node[text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$70°$};" % _P((B[0] - .62, .42)),
+         r"\node[anchor=north,text=otNavy] at %s {$A$};" % _P((0, -.1)), r"\node[anchor=north,text=otNavy] at %s {$B$};" % _P((B[0], -.1)),
+         r"\node[anchor=north west,text=%s] at (-1.5,-.55) {$120° + 70° = 190° > 180°$ : les demi-droites ne se coupent pas};" % OR2,
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr3157_q2"] = _deux_ouvertures()
+FIGURES["tr3157_q3"] = _deux_tailles()
+FIGURES["tr3157_q6"] = _rayons()
+
+
+# ---------------------------------------------------------------- hauteurs et aire
+def _hauteurs(q):
+    k = .55
+    B, C, A = (0.0, 0.0), (8 * k, 0.0), (2 * k, 4.5 * k)
+    H = (2 * k, 0.0)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\filldraw[fill=otSky!45,draw=otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (_P(B), _P(C), _P(A)),
+         r"\node[anchor=north east,text=otNavy] at %s {$B$};" % _P(B), r"\node[anchor=north west,text=otNavy] at %s {$C$};" % _P(C),
+         r"\node[anchor=south,text=otNavy] at %s {$A$};" % _P((A[0], A[1] + .05))]
+    if q == 2:
+        s += [r"\draw[%s,line width=.9pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (VE2, _P(A), _P(H)), _droit(H, C, A, c=VE2),
+              r"\node[anchor=north,text=otNavy] at %s {$H$};" % _P((H[0], -.08)),
+              r"\node[anchor=west,text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$4{,}5$};" % (VE2, _P((H[0] + .06, A[1] / 2))),
+              r"\node[anchor=north,text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$8$ cm};" % _P((C[0] * .65, -.4)),
+              r"\node[anchor=north west,text=%s] at (-.2,-.85) {$\mathcal{A} = \dfrac{8 \times 4{,}5}{2} = 18$ cm²};" % VE2]
+    else:
+        ux, uy = C[0] - A[0], C[1] - A[1]
+        t = ((B[0] - A[0]) * ux + (B[1] - A[1]) * uy) / (ux * ux + uy * uy)
+        K = (A[0] + t * ux, A[1] + t * uy)
+        s += [r"\draw[%s,line width=.9pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (VE2, _P(B), _P(K)), _droit(K, C, B, c=VE2),
+              r"\node[anchor=south west,text=otNavy] at %s {$K$};" % _P((K[0] + .05, K[1] + .02)),
+              r"\node[anchor=south west,text=otNavy,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$7{,}5$ cm};" % _P(((A[0] + C[0]) / 2 + .35, (A[1] + C[1]) / 2 + .35)),
+              r"\node[anchor=north west,text=%s] at (-.2,-.45) {$18 = \dfrac{7{,}5 \times BK}{2}$, donc $BK = 4{,}8$ cm};" % VE2]
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["tr3158_q2"] = _hauteurs(2)
+FIGURES["tr3158_q3"] = _hauteurs(3)
+
+
+# ---------------------------------------------------------------- semblables, équilatéral, rectangle
+def _semblables():
+    P1, Q1, R1 = _par_angles(2.6, 50, 60)
+    P2, Q2, R2 = _par_angles(3.6, 70, 50, x0=3.9)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]"]
+    for (P, Q, R), noms, ts in (((P1, Q1, R1), "ABC", (("50°", "otNavy"), ("60°", "otNavy"), ("70°", VE2))),
+                                ((P2, Q2, R2), "DEF", (("70°", "otNavy"), ("50°", "otNavy"), ("60°", VE2)))):
+        pts = (P, Q, R)
+        s.append(r"\filldraw[fill=otSky!45,draw=otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (_P(P), _P(Q), _P(R)))
+        for i in range(3):
+            V, U, W = pts[i], pts[(i + 1) % 3], pts[(i + 2) % 3]
+            b = _bis(V, U, W)
+            s.append(_arc(V, U, W, r=.3, c=ts[i][1]))
+            s.append(r"\node[text=%s,font=\otRegular\fontsize{8}{9}\selectfont] at %s {$%s$};" % (ts[i][1], _P((V[0] + .68 * b[0], V[1] + .68 * b[1])), ts[i][0]))
+            s.append(r"\node[text=otNavy] at %s {$%s$};" % (_P((V[0] - .3 * b[0], V[1] - .3 * b[1])), noms[i]))
+    s += [r"\node[anchor=north west,text=%s] at (-.2,-.45) {mêmes angles : les triangles sont semblables};" % VE2, r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def _equilateral():
+    k = .62
+    A, B = (0.0, 0.0), (6 * k, 0.0)
+    C = (3 * k, 6 * k * _m.sqrt(3) / 2)
+    D = (2 * k, 0.0)
+    E = (B[0] + (C[0] - B[0]) / 3, (C[1]) / 3)
+    F = (C[0] + (A[0] - C[0]) / 3, C[1] + (A[1] - C[1]) / 3)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\filldraw[fill=otSky!45,draw=otNavy,line width=.9pt] %s -- %s -- %s -- cycle;" % (_P(A), _P(B), _P(C)),
+         r"\draw[%s,line width=.8pt,dash pattern=on 3pt off 2pt] %s -- %s -- %s -- cycle;" % (VE2, _P(D), _P(E), _P(F))]
+    for P, n, anc in ((A, "A", "north east"), (B, "B", "north west"), (C, "C", "south"), (D, "D", "north"), (E, "E", "west"), (F, "F", "east")):
+        s.append(r"\node[anchor=%s,text=otNavy] at %s {$%s$};" % (anc, _P(P), n))
+    for P, Q, t, c in ((A, D, "2", "otNavy"), (D, B, "4", VE2), (B, E, "2", "otNavy"), (E, C, "4", VE2), (C, F, "2", "otNavy"), (F, A, "4", VE2)):
+        mx, my = (P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2
+        gx, gy = mx - C[0], my - C[1] / 3
+        n = _m.hypot(gx, gy)
+        s.append(r"\node[text=%s,font=\otRegular\fontsize{8.5}{10}\selectfont] at %s {$%s$};" % (c, _P((mx + .3 * gx / n, my + .3 * gy / n)), t))
+    s += [r"\node[anchor=north west,text=%s] at (-.2,-.5) {$BD = CE = AF = 6 - 2 = 4$ cm};" % VE2, r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+def _rectangle_m():
+    k = .55
+    A, B, C, D = (0.0, 0.0), (8 * k, 0.0), (8 * k, 3 * k), (0.0, 3 * k)
+    M = (4 * k, 0.0)
+    s = [r"\begin{tikzpicture}[line cap=round,line join=round]",
+         r"\filldraw[fill=otSky!35,draw=otNavy,line width=.9pt] %s -- %s -- %s -- %s -- cycle;" % (_P(A), _P(B), _P(C), _P(D)),
+         r"\draw[otNavy,line width=.9pt] %s -- %s -- %s;" % (_P(D), _P(M), _P(C)),
+         _arc(M, A, D, r=.55, c="otNavy"), _arc(M, C, B, r=.55, c="otNavy"), _arc(M, D, C, r=.4, c=VE2),
+         r"\node[text=otNavy,font=\otRegular\fontsize{8}{9}\selectfont] at %s {$37°$};" % _P((M[0] - .78, .22)),
+         r"\node[text=otNavy,font=\otRegular\fontsize{8}{9}\selectfont] at %s {$37°$};" % _P((M[0] + .78, .22)),
+         r"\node[text=%s,font=\otRegular\fontsize{8}{9}\selectfont] at %s {$106°$};" % (VE2, _P((M[0], .72))),
+         r"\node[anchor=north east,text=otNavy] at %s {$A$};" % _P(A), r"\node[anchor=north west,text=otNavy] at %s {$B$};" % _P(B),
+         r"\node[anchor=south west,text=otNavy] at %s {$C$};" % _P(C), r"\node[anchor=south east,text=otNavy] at %s {$D$};" % _P(D),
+         r"\node[anchor=north,text=otNavy] at %s {$M$};" % _P((M[0], -.08)),
+         r"\node[anchor=north west,text=%s] at (-.2,-.5) {$\widehat{DMC} = 180° - 37° - 37° = 106°$};" % VE2,
+         r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr3159_q1"] = _semblables()
+FIGURES["tr3162_q2"] = _equilateral()
+FIGURES["tr3166_q4"] = _rectangle_m()
+
+
+# ---------------------------------------------------------------- compléments (30/11)
+def _plus_long():
+    P, Q, R = _par_angles(5.0, 40, 60)
+    ex = [r"\draw[%s,line width=2.4pt] %s -- %s;" % (VE2, _P(P), _P(Q))]
+    return _triangle([P, Q, R], "BCA", {2: (r"$80°$", VE2), 0: (r"$40°$", "otNavy"), 1: (r"$60°$", "otNavy")}, extra=ex, dl=1.0,
+                     bas=r"le plus long côté, $[BC]$, est face au plus grand angle, $80°$")
+
+
+def _mdc():
+    P, Q, R = _par_angles(4.4, 37, 37)
+    return _triangle([P, Q, R], "DCM", {0: (r"$37°$", VE2), 1: (r"$37°$", VE2), 2: (r"$106°$", "otNavy")}, dl=.95,
+                     bas=r"$MD = MC$ : $\dfrac{180° - 106°}{2} = 37°$")
+
+
+FIGURES["tr3152_q5"] = _plus_long()
+FIGURES["tr3166_q5"] = _mdc()

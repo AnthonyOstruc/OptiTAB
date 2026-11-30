@@ -148,7 +148,8 @@ def papillon(r=.6, L=None, vert=(), noms="AMBNC", petit=False, B=(-2.1, -2.7), C
         s += lseg(N, M, coul_txt(L["MN"], "MN" in vert), cote=-1, d=.12)
     if "BC" in L:
         s += lseg(B, C, coul_txt(L["BC"], "BC" in vert), cote=-1, d=.12)
-    s += pt(A, a, 180, d=.2) + pt(B, b, 200) + pt(C, c_, 340) + pt(M, m, 20) + pt(N, n, 160)
+    # A au-dessus du point, dans le petit triangle : à gauche, la lettre était coincée entre les pointes des cotes
+    s += pt(A, a, 94, d=.24) + pt(B, b, 200) + pt(C, c_, 340) + pt(M, m, 20) + pt(N, n, 160)
     return figure(s)
 
 
@@ -456,7 +457,8 @@ FIGURES["ex2095_corrige"] = emboitee(2 / 3, {"AM": "4 cm", "MB": "$x = 2$ cm", "
                                              "BC": "7,5 cm", "MN": "5 cm"}, vert=("MB", "MN"), petit=True)
 
 # 2096 : corriger l'erreur
-FIGURES["ex2096_enonce"] = emboitee(3 / 8, {"AM": "3 cm", "AB": "8 cm", "AC": "16 cm", "BC": "12 cm"})
+FIGURES["ex2096_enonce"] = emboitee(3 / 8, {"AM": "3 cm", "AB": "8 cm", "AC": "16 cm", "BC": "12 cm"},
+                                   pnoms={"N": 247})  # N sous [MN] : à droite, il touchait la cote « 16 cm »
 FIGURES["ex2096_corrige"] = emboitee(3 / 8, {"AM": "3 cm", "AB": "8 cm", "AN": "6 cm", "NC": "10 cm", "AC": "16 cm",
                                              "BC": "12 cm", "MN": "4,5 cm"}, vert=("AN", "NC", "MN"), petit=True)
 

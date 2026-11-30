@@ -463,7 +463,7 @@ FIGURES["ex2375_corrige"] = isocele(True)
 
 # 2376 : pavé 3 x 4 x 12 (perspective cavalière)
 def pave(corrige):
-    lx, ly, lz = 4 * .5, 3 * .5, 12 * .32
+    lx, ly, lz = 4 * .4, 3 * .4, 12 * .4  # 30/11 : même échelle sur les trois arêtes (la hauteur était à 0,32, la base à 0,5)
     k = .5
     dx, dy = ly * k * math.cos(math.radians(35)), ly * k * math.sin(math.radians(35))
     E, F, G, H = (0, 0), (lx, 0), (lx + dx, dy), (dx, dy)
@@ -474,7 +474,8 @@ def pave(corrige):
     if corrige:
         s += [r"\fill[otGreen!22] %s -- %s -- %s -- cycle;" % (P(E), P(G), P(C)),
               r"\draw[otGreenDark,line width=1pt,dash pattern=on 3pt off 2pt] %s -- %s;" % (P(E), P(G)),
-              r"\draw[geoReponse,line width=1.4pt] %s -- %s;" % (P(E), P(C))]
+              # [EC] traverse le pavé : segment caché, en pointillés (30/11)
+              r"\draw[otGreenDark,line width=1.4pt,dash pattern=on 4pt off 2.5pt] %s -- %s;" % (P(E), P(C))]
         s += angle_droit(E, G, C, "otGreenDark", r=.18)
     s += [r"\draw[geoTrait] %s -- %s -- %s -- %s -- cycle %s -- %s -- %s -- %s -- %s %s -- %s;"
           % (P(E), P(F), P(B), P(A), P(F), P(G), P(C), P(B), P(A), P(A), P(D))]
@@ -548,8 +549,9 @@ def bateau(corrige):
     s += lab((6 * U, 0), "12 km", 270, d=.16) + lab((12 * U, 2.5 * U), "5 km", 0, d=.16)
     if corrige:
         s += lseg(Pt, N, V % "13 km", 1, t=.45, d=.14)
-    s += pt(Pt, "P", 180, d=.16) + pt(E, "E", 315) + pt(N, "B", 45)
-    s += [r"\node[txt,text=otMuted,anchor=north east] at (-.1,-.15) {port};",
+    # 30/11 : « P » à gauche, « port » sous le point (ils étaient collés l'un sur l'autre)
+    s += pt(Pt, "P", 165, d=.2) + pt(E, "E", 315) + pt(N, "B", 45)
+    s += [r"\node[txt,text=otMuted,anchor=north] at (0,-.2) {port};",
           r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (6.6,.8) -- (6.6,1.6);",
           r"\node[txt,text=otMuted,anchor=south] at (6.6,1.65) {N};"]
     return figure(s)
@@ -582,3 +584,49 @@ FIGURES["cours_reciproque_deux"] = figure(
     + triangle(_tri_cotes(5, 7, 9, .42, 5.0), "ACB", None, False, {(0, 1): "7 cm", (0, 2): "5 cm", (1, 2): "9 cm"})
     + [r"\node[anchor=north,text=otGreenDark,align=center] at (1.8,-.65) {$15^2 = 225$ et $9^2 + 12^2 = 225$\\rectangle en $A$};",
        r"\node[anchor=north,text=otOrange!85!black,align=center] at (6.4,-.65) {$9^2 = 81$ et $5^2 + 7^2 = 74$\\$81 \neq 74$ : pas rectangle};"])
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+PETIT = r"\otRegular\fontsize{9}{10}\selectfont"
+ORANGE = "otOrange!85!black"
+
+
+def _tri_q(x0, cherche_hyp, titre, coul):
+    """Petit triangle rectangle en bas à gauche ; « ? » sur l'hypoténuse ou sur un côté de l'angle droit."""
+    A, B, C = (x0, 0), (x0 + 2.4, 0), (x0, 1.8)
+    s = [r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (%s,%s) -- (%s,%s) -- (%s,%s) -- cycle;" % (f(A[0]), f(A[1]), f(B[0]), f(B[1]), f(C[0]), f(C[1])),
+         r"\draw[otNavy,line width=.6pt] (%s,.25) -- (%s,.25) -- (%s,0);" % (f(x0), f(x0 + .25), f(x0 + .25))]
+    if cherche_hyp:
+        s += [r"\node[anchor=north,text=otInk] at (%s,-.05) {$a$};" % f(x0 + 1.2), r"\node[anchor=east,text=otInk] at (%s,.9) {$b$};" % f(x0 - .05),
+              r"\node[anchor=south west,text=%s] at (%s,%s) {?};" % (coul, f(x0 + 1.25), f(.95))]
+    else:
+        s += [r"\node[anchor=north,text=otInk] at (%s,-.05) {$a$};" % f(x0 + 1.2), r"\node[anchor=east,text=%s] at (%s,.9) {?};" % (coul, f(x0 - .05)),
+              r"\node[anchor=south west,text=otInk] at (%s,%s) {$c$};" % (f(x0 + 1.25), f(.95))]
+    s.append(r"\node[anchor=north,text=%s,align=center] at (%s,-.5) {%s};" % (coul, f(x0 + 1.2), titre))
+    return s
+
+
+FIGURES["tr_cours_choix"] = _tz(*(_tri_q(0, True, r"hypoténuse cherchée :\\$? ^2 = a^2 + b^2$\\on additionne", "otGreenDark")
+                                 + _tri_q(4.4, False, r"côté de l’angle droit cherché :\\$? ^2 = c^2 - a^2$\\on soustrait", ORANGE)))
+FIGURES["tr_cours_reciproque_methode"] = _tz(
+    r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center] (h) at (0,0) {carré du plus grand côté\\et somme des carrés des deux autres};",
+    r"\node[draw=otGreenDark,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otGreenDark,align=center] (g) at (-2.4,-1.8) {égaux :\\rectangle (réciproque)};",
+    r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s,align=center] (d) at (2.4,-1.8) {différents :\\pas rectangle};" % (ORANGE, ORANGE),
+    r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (h.south) -- (g.north);",
+    r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (h.south) -- (d.north);")
+FIGURES["tr2366_q4"] = _tz(
+    r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk] (p0) at (0,0) {$AB^2 = BC^2 - AC^2 = 5^2 - 4{,}9^2$};",
+    r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk] (p1) at (0,-1.3) {$AB^2 = 25 - 24{,}01 = 0{,}99$};",
+    r"\node[draw=otGreenDark,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otGreenDark] (p2) at (0,-2.6) {$AB = \sqrt{0{,}99} \approx 0{,}99$ m};",
+    r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p0.south) -- (p1.north);",
+    r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (p1.south) -- (p2.north);")
+FIGURES["tr2379_q4"] = _tz(
+    r"\node[anchor=east,text=otInk] at (-.15,.2) {aller};", r"\fill[otNavy!55] (0,0) rectangle (5.1,.42);",
+    r"\node[anchor=west,text=otInk,font=%s] at (5.2,.2) {$12 + 5 = 17$ km};" % PETIT,
+    r"\node[anchor=east,text=otInk] at (-.15,-.55) {trajet direct};", r"\fill[otGreen!70] (0,-.75) rectangle (3.9,-.33);",
+    r"\node[anchor=west,text=otInk,font=%s] at (4.0,-.55) {$13$ km};" % PETIT,
+    r"\node[anchor=north,text=otGreenDark] at (2.5,-.95) {économie : $17 - 13 = 4$ km ; total parcouru : $17 + 13 = 30$ km};")

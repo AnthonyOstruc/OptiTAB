@@ -492,9 +492,9 @@ _s += sauts(list("3450"), 4, 1, r"$3$ rangs vers la gauche", r"$3\,450 = 3{,}45 
 _s.append(r"\end{tikzpicture}")
 FIGURES["tr2121_q3"] = "\n".join(_s)
 FIGURES["tr2122_q2"] = _grille(10, 9, 3.0, r"$0{,}9$", r"$81$ cases sur $100$ :\\$0{,}9^2 = 0{,}81$\\donc $\sqrt{0{,}81} = 0{,}9$")
-FIGURES["tr2122_q3"] = _grille(8, 7, 3.0, r"$\dfrac{7}{8}$", r"$49$ cases sur $64$ :\\$\left(\dfrac{7}{8}\right)^2 = \dfrac{49}{64}$\\donc $\sqrt{\dfrac{49}{64}} = \dfrac{7}{8}$")
+FIGURES["tr2122_q3"] = _grille(8, 7, 3.0, r"$\dfrac{7}{8}$", r"$49$ cases sur $64$ :\\[7pt]$\left(\dfrac{7}{8}\right)^2 = \dfrac{49}{64}$\\[7pt]donc $\sqrt{\dfrac{49}{64}} = \dfrac{7}{8}$")
 FIGURES["tr2124_q1"] = _tz(carre(2.6, r"aire $5$", r"$\sqrt{5}$", "otGreenDark"),
-                           r"\node[anchor=west,text=otGreenDark,align=left] at (3.1,1.3) {côté $\sqrt{5}$, aire $5$ :\\$\left(\sqrt{5}\right)^2 = 5$};")
+                           r"\node[anchor=west,text=otGreenDark,align=left] at (3.1,1.3) {côté $\sqrt{5}$, aire $5$ :\\[6pt]$\left(\sqrt{5}\right)^2 = 5$};")
 FIGURES["tr2124_q4"] = _somme_carres(4, 3)
 
 

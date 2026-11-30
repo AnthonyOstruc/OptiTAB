@@ -1,0 +1,133 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 2443,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T13:37:57.783Z",
+  "date_modification": "2026-10-27T14:22:59.839Z",
+  "titre": "Découverte - Suivre un script pas à pas",
+  "contenu": "<!-- optitab:1 -->\nOn considère le script suivant.\n\n[IMAGE_1]\n\n1. Donner la valeur de x après chacun des trois blocs de la famille « Variables » (en orange).\n2. Quelle valeur le lutin dit-il ?\n3. On échange les blocs « ajouter 5 à x » et « mettre x à x × 2 ». Quelle valeur le lutin dit-il alors ?\n4. Dans le script de départ, on remplace $3$ par un nombre $a$. Exprimer la valeur dite en fonction de $a$, puis développer.\n5. Par quel nombre faut-il remplacer $3$ pour que le lutin dise $30$ ?",
+  "difficulty": "easy",
+  "notion": 248,
+  "question": "<!-- optitab:1 -->\nOn considère le script suivant.\n\n[IMAGE_1]\n\n1. Donner la valeur de x après chacun des trois blocs de la famille « Variables » (en orange).\n2. Quelle valeur le lutin dit-il ?\n3. On échange les blocs « ajouter 5 à x » et « mettre x à x × 2 ». Quelle valeur le lutin dit-il alors ?\n4. Dans le script de départ, on remplace $3$ par un nombre $a$. Exprimer la valeur dite en fonction de $a$, puis développer.\n5. Par quel nombre faut-il remplacer $3$ pour que le lutin dise $30$ ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $3$ ; $8$ ; $16$\n2. $16$\n3. $11$\n4. $(a + 5) \\times 2 = 2a + 10$\n5. $10$",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La valeur de x après chaque bloc\n\n::: methode\nOn exécute les blocs de haut en bas, en partant toujours de la **dernière** valeur de x, et on note tout dans un tableau d'exécution.\n:::\n\n::: etape Tableau d'exécution\n| Bloc exécuté | Calcul | x |\n|---|---|---|\n| mettre x à 3 | — | $3$ |\n| ajouter 5 à x | $3 + 5$ | $8$ |\n| mettre x à x × 2 | $8 \\times 2$ | $16$ |\n:::\n\n::: resultat\nx vaut successivement $3$, $8$, puis $16$.\n:::\n\n## Question 2 : La valeur dite\n\n::: etape Le bloc « dire x »\nC'est le dernier bloc : il affiche la valeur de x à ce moment-là, donc après les trois blocs de la question 1.\n:::\n\n::: resultat\nLe lutin dit $16$.\n:::\n\n## Question 3 : Les blocs échangés\n\n::: methode\nOn refait le tableau d'exécution avec le nouvel ordre des blocs (en vert).\n:::\n\n[IMAGE_2]\n\n::: etape Tableau d'exécution\n| Bloc exécuté | Calcul | x |\n|---|---|---|\n| mettre x à 3 | — | $3$ |\n| mettre x à x × 2 | $3 \\times 2$ | $6$ |\n| ajouter 5 à x | $6 + 5$ | $11$ |\n:::\n\n::: resultat\nLe lutin dit $11$ : l'ordre des instructions change le résultat.\n:::\n\n## Question 4 : La valeur dite en fonction de $a$\n\n::: methode\nOn suit les blocs avec $a$ à la place de $3$. Le bloc « mettre x à x × 2 » multiplie **tout** le résultat précédent par $2$ : il faut des parenthèses.\n:::\n\n::: etape Suivre les blocs avec $a$\n- Après « ajouter 5 à x » : x vaut $a + 5$.\n- Après « mettre x à x × 2 » : x vaut $(a + 5) \\times 2$.\n:::\n\n::: etape Développer\n$$(a + 5) \\times 2 = a \\times 2 + 5 \\times 2 = 2a + 10$$\n:::\n\n::: resultat\nLe lutin dit $(a + 5) \\times 2 = 2a + 10$.\n:::\n\n## Question 5 : Obtenir 30\n\n::: etape Résoudre l'équation $2a + 10 = 30$\n$$\n\\begin{aligned}\n2a + 10 &= 30 \\\\\n2a &= 20 \\\\\na &= 10\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\n$(10 + 5) \\times 2 = 15 \\times 2 = 30$.\n:::\n\n::: resultat\nIl faut remplacer $3$ par $10$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $a + 5 \\times 2$ : le script ajoute $5$ **avant** de multiplier, donc on écrit $(a + 5) \\times 2$, avec des parenthèses.\n:::",
+  "access_scope": "both"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 2454,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T13:38:03.322Z",
+  "date_modification": "2026-10-27T14:23:02.078Z",
+  "titre": "Entraînement - Un bloc personnalisé « carré »",
+  "contenu": "<!-- optitab:1 -->\nLe lutin utilise le bloc personnalisé « carré », défini ci-dessous, puis le script principal.\n\n[IMAGE_1]\n\n1. Que trace « carré (30) » ? Où se trouve le lutin ensuite, et vers où regarde-t-il ?\n2. Quelles sont les abscisses des points de départ des trois carrés ?\n3. Quel espace sépare deux carrés voisins ? Pourquoi relève-t-on le stylo ?\n4. Quelle est la longueur totale tracée ?\n5. Où se trouve le lutin à la fin du script ?",
+  "difficulty": "medium",
+  "notion": 248,
+  "question": "<!-- optitab:1 -->\nLe lutin utilise le bloc personnalisé « carré », défini ci-dessous, puis le script principal.\n\n[IMAGE_1]\n\n1. Que trace « carré (30) » ? Où se trouve le lutin ensuite, et vers où regarde-t-il ?\n2. Quelles sont les abscisses des points de départ des trois carrés ?\n3. Quel espace sépare deux carrés voisins ? Pourquoi relève-t-on le stylo ?\n4. Quelle est la longueur totale tracée ?\n5. Où se trouve le lutin à la fin du script ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Un carré de côté $30$ ; retour au point de départ, vers la droite\n2. $0$ ; $40$ ; $80$\n3. $10$ ; pour ne pas tracer le déplacement\n4. $360$\n5. $(120\\ ;\\ 0)$",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Le bloc « carré (30) »\n\n::: methode\nL'appel « carré (30) » exécute la définition avec côté $= 30$ : on répète $4$ fois « avancer de 30 pas ; tourner ↺ de 90 degrés ».\n:::\n\n::: etape\nQuatre côtés égaux et quatre quarts de tour : $4 \\times 90^\\circ = 360^\\circ$, un tour complet.\n:::\n\n::: resultat\nUn carré de côté $30$ ; le lutin revient à son point de départ, en regardant toujours vers la droite.\n:::\n\n## Question 2 : Les points de départ\n\n::: etape Tour par tour\nChaque carré ramène le lutin à son point de départ ; seul « avancer de 40 pas » le déplace.\n\n- Tour 1 : carré tracé depuis $(0\\ ;\\ 0)$, puis le lutin va en $(40\\ ;\\ 0)$.\n- Tour 2 : carré tracé depuis $(40\\ ;\\ 0)$, puis le lutin va en $(80\\ ;\\ 0)$.\n- Tour 3 : carré tracé depuis $(80\\ ;\\ 0)$, puis le lutin va en $(120\\ ;\\ 0)$.\n:::\n\n::: resultat\nLes carrés commencent en $x = 0$, $x = 40$ et $x = 80$.\n:::\n\n## Question 3 : L'espace entre les carrés\n\n::: etape\nUn carré occupe $30$ en largeur et le suivant commence $40$ plus loin : $40 - 30 = 10$.\n:::\n\n::: resultat\nUn espace de $10$ ; le stylo est relevé pour que ce déplacement ne soit pas tracé.\n:::\n\n## Question 4 : La longueur tracée\n\n::: etape\nSeuls les trois carrés sont tracés, chacun de périmètre $4 \\times 30 = 120$ :\n$$3 \\times 120 = 360$$\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa longueur tracée est $360$.\n:::\n\n## Question 5 : La position finale\n\n::: etape\nAprès le troisième carré, le lutin avance encore de $40$ : $80 + 40 = 120$.\n:::\n\n::: resultat\nLe lutin finit en $(120\\ ;\\ 0)$ (flèche orange).\n:::\n\n::: retenir\nUn bloc personnalisé sépare le **motif** (le carré) du **déplacement** entre deux motifs ; il doit ramener le lutin à son point de départ pour que la répétition soit régulière.\n:::\n\n::: attention Erreur fréquente\nOublier le déplacement « avancer de 40 pas » entre deux carrés : les trois carrés seraient tracés exactement l'un sur l'autre.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 2455,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T13:38:04.218Z",
+  "date_modification": "2026-10-27T14:23:02.304Z",
+  "titre": "Entraînement - Simuler un dé",
+  "contenu": "<!-- optitab:1 -->\nLe script suivant simule $600$ lancers d'un dé équilibré à six faces.\n\n[IMAGE_1]\n\n1. Pourquoi le bloc « mettre succès à 0 » est-il placé **avant** la boucle ?\n2. Que modélise le bloc « nombre aléatoire entre 1 et 6 » ?\n3. Que compte la variable succès ? Que représente la valeur dite par le lutin ?\n4. Quelle est la probabilité d'obtenir $6$ ? Combien de succès peut-on attendre environ ?\n5. Le lutin dit $0{,}18$. Le dé est-il truqué ?",
+  "difficulty": "medium",
+  "notion": 248,
+  "question": "<!-- optitab:1 -->\nLe script suivant simule $600$ lancers d'un dé équilibré à six faces.\n\n[IMAGE_1]\n\n1. Pourquoi le bloc « mettre succès à 0 » est-il placé **avant** la boucle ?\n2. Que modélise le bloc « nombre aléatoire entre 1 et 6 » ?\n3. Que compte la variable succès ? Que représente la valeur dite par le lutin ?\n4. Quelle est la probabilité d'obtenir $6$ ? Combien de succès peut-on attendre environ ?\n5. Le lutin dit $0{,}18$. Le dé est-il truqué ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Pour ne pas le remettre à $0$ à chaque lancer.\n2. Le lancer d'un dé équilibré\n3. Le nombre de $6$ ; la fréquence du $6$\n4. $\\dfrac{1}{6}$ ; environ $100$\n5. Non, c'est une fluctuation normale.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : L'initialisation\n\n::: etape\nUn bloc placé **dans** la boucle est exécuté à chaque tour : « mettre succès à 0 » remettrait le compteur à zéro à chaque lancer.\n:::\n\n::: resultat\nLe compteur doit partir de $0$ une seule fois, au début : il est donc placé avant la boucle.\n:::\n\n## Question 2 : Le nombre aléatoire\n\n::: methode\nUn bloc « nombre aléatoire entre a et b » donne un entier au hasard, chaque entier de a à b ayant la même chance.\n:::\n\n::: etape Les valeurs possibles\nEntre $1$ et $6$ : les six faces d'un dé, chacune avec la probabilité $\\dfrac{1}{6}$.\n:::\n\n::: resultat\nLe lancer d'un dé équilibré : chaque entier de $1$ à $6$ a la même chance d'être choisi.\n:::\n\n## Question 3 : La variable succès et la valeur dite\n\n::: etape\nsuccès augmente de $1$ chaque fois que dé vaut $6$ ; à la fin, on divise par le nombre de lancers, $600$.\n:::\n\n::: resultat\nsuccès compte les $6$ obtenus ; la valeur dite est la **fréquence** d'apparition du $6$.\n:::\n\n## Question 4 : Probabilité et nombre attendu\n\n::: etape\nLe dé est équilibré : $6$ issues équiprobables, dont une favorable. Sur $600$ lancers, on attend environ $600 \\times \\dfrac{1}{6}$ succès.\n$$600 \\times \\frac{1}{6} = 100$$\n:::\n\n::: resultat\nLa probabilité est $\\dfrac{1}{6}$ ; on attend environ $100$ succès.\n:::\n\n## Question 5 : Une fréquence de 0,18\n\n::: etape Comparer\n$\\dfrac{1}{6} \\approx 0{,}167$ ; l'écart avec $0{,}18$ est d'environ $0{,}013$, très faible.\n:::\n\n::: resultat\nNon : sur $600$ lancers, la fréquence fluctue autour de la probabilité ; un écart de $0{,}013$ est normal.\n:::\n\n::: retenir\nSimuler = **initialiser** le compteur avant la boucle, **compter** à chaque tour, **diviser** après la boucle.\n:::\n\n::: attention Erreur fréquente\nPlacer « mettre succès à 0 » dans la boucle : le compteur serait remis à zéro à chaque lancer et vaudrait au plus $1$ à la fin.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 4610,
+ "fields": {
+  "exercice": 2443,
+  "image": "exercice_images/v1_n248_ex2443_2_ex2443_echange.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Script avec les deux blocs échangés, en vert : mettre x à x * 2 puis ajouter 5 à x.",
+  "title_text": "",
+  "width": 266,
+  "height": 257,
+  "date_creation": "2026-11-03T14:22:37.203Z",
+  "date_modification": "2026-11-18T09:19:53.580Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 838,
+ "fields": {
+  "exercice": 2443,
+  "image": "exercice_images/v1_n248_ex2443_1_ex2443_script.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Script Scratch : mettre x à 3, ajouter 5 à x, mettre x à x * 2, dire x.",
+  "title_text": "",
+  "width": 264,
+  "height": 257,
+  "date_creation": "2026-10-27T13:37:58.167Z",
+  "date_modification": "2026-11-18T09:19:53.414Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 850,
+ "fields": {
+  "exercice": 2454,
+  "image": "exercice_images/v1_n248_ex2454_1_ex2454_scripts.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Bloc personnalisé « définir carré (côté) » et script principal : répéter 3 fois carré (30), relever le stylo, avancer de 40, stylo en position d'écriture.",
+  "title_text": "",
+  "width": 280,
+  "height": 745,
+  "date_creation": "2026-10-27T13:38:03.804Z",
+  "date_modification": "2026-11-18T09:19:57.671Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 851,
+ "fields": {
+  "exercice": 2454,
+  "image": "exercice_images/v1_n248_ex2454_2_ex2454_trace.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Tracé en vert : trois carrés de côté 30 commençant en x = 0, 40 et 80 ; arrivée en (120 ; 0).",
+  "title_text": "",
+  "width": 438,
+  "height": 226,
+  "date_creation": "2026-10-27T13:38:04.149Z",
+  "date_modification": "2026-11-18T09:19:57.822Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 852,
+ "fields": {
+  "exercice": 2455,
+  "image": "exercice_images/v1_n248_ex2455_1_ex2455_script.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Script Scratch qui simule 600 lancers de dé et compte les 6 dans la variable succès, puis dit succès / 600.",
+  "title_text": "",
+  "width": 499,
+  "height": 394,
+  "date_creation": "2026-10-27T13:38:04.888Z",
+  "date_modification": "2026-11-18T09:19:57.416Z"
+ }
+}
+]

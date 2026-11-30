@@ -8,13 +8,16 @@
       <p class="pricing-desc">Accès complet aux cours, fiches de synthèse et exercices corrigés pas à pas — sans engagement, annulable à tout moment.</p>
     </div>
 
-    <!-- Pricing Cards Component -->
-    <PricingCards
-      :submitting="submitting"
-      :ordre-prix="ordrePrix"
-      cta-location="pricing"
-      @select="handleSubscribe"
-    />
+    <!-- Cartes des formules. La vitrine fournit les siennes par l'emplacement « cartes » ;
+         le paiement (choix de la classe puis Stripe) reste ici, identique pour tous. -->
+    <slot name="cartes" :submitting="submitting" :choisir="handleSubscribe">
+      <PricingCards
+        :submitting="submitting"
+        :ordre-prix="ordrePrix"
+        cta-location="pricing"
+        @select="handleSubscribe"
+      />
+    </slot>
 
     <!-- Modal de sélection du niveau -->
     <div

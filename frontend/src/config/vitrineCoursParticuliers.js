@@ -1,99 +1,124 @@
 // Contenu de la page Cours particuliers (/cours-particuliers).
-// Tarifs repris à l'identique de l'ancienne page (avant le 2 novembre 2026).
+// La page n'affiche que ces listes : ajouter une matière ou un professeur = ajouter
+// une entrée ici (puis relancer `node scripts/vitrine/instantanes.mjs`, site local lancé).
 
-export const coursStats = [
-  { valeur: '15+', libelle: 'ans d’enseignement' },
-  { valeur: '300+', libelle: 'élèves accompagnés' },
-  { valeur: '95 %', libelle: 'de réussite aux examens' },
-  { valeur: '5/5', libelle: 'sur Google' }
-]
+// Prix de départ affiché (« à partir de … € de l'heure »). Pas de grille de prix : le
+// tarif est fixé selon l'élève et donné lors du premier échange (consigne du 30/11).
+export const coursPrixDepart = 25
 
-export const coursPourQui = [
+// Matières proposées en cours particuliers.
+// `titre` : titre de la carte (attention à l'élision : « d’informatique ») ;
+// `icone` : maths | physique | info | ingenierie ; `ton` : navy | green | orange | slate.
+// N'ajouter une matière que lorsqu'elle est vraiment proposée.
+export const coursMatieres = [
   {
-    icone: 'notion',
-    titre: 'Une notion qui bloque',
-    texte: 'On reprend le chapitre à la base, avec des exemples simples, jusqu’à ce que tout soit clair avant le prochain contrôle.'
+    cle: 'maths',
+    nom: 'Mathématiques',
+    nomCourt: 'maths',
+    titre: 'Cours particuliers de maths',
+    icone: 'maths',
+    ton: 'navy',
+    texte: 'Comprendre le cours, acquérir les bons réflexes et réussir les contrôles, du collège à la prépa.',
+    exemples: ['Remise à niveau', 'Brevet et bac', 'Maths expertes', 'Prépa et concours']
   },
   {
-    icone: 'examen',
-    titre: 'Un examen qui approche',
-    texte: 'Brevet, bac, épreuves de spécialité : on révise les points clés et on s’entraîne sur des sujets types.'
+    cle: 'physique-chimie',
+    nom: 'Physique-chimie',
+    nomCourt: 'physique-chimie',
+    titre: 'Cours particuliers de physique-chimie',
+    icone: 'physique',
+    ton: 'green',
+    texte: 'Relier le cours aux exercices, maîtriser les méthodes et rédiger avec rigueur.',
+    exemples: ['Méthode et exercices', 'Brevet et bac', 'Épreuve de spécialité', 'Prépa et concours']
   },
   {
-    icone: 'prepa',
-    titre: 'Prépa et études supérieures',
-    texte: 'Un appui solide pour suivre le rythme, préparer les khôlles et les concours, en maths comme en physique.'
+    cle: 'informatique',
+    nom: 'Informatique',
+    nomCourt: 'informatique',
+    titre: 'Cours particuliers d’informatique',
+    icone: 'info',
+    ton: 'orange',
+    texte: 'Apprendre à programmer pas à pas et réussir les épreuves d’informatique.',
+    exemples: ['Python', 'Java et JavaScript', 'VBA et Excel', 'Algorithmique', 'Programmation au lycée', 'Informatique de prépa']
   },
   {
-    icone: 'confiance',
-    titre: 'Reprendre confiance',
-    texte: 'Une méthode de travail claire, des objectifs atteignables et des progrès visibles pour retrouver la motivation.'
+    cle: 'ingenierie',
+    nom: 'Ingénierie',
+    nomCourt: 'ingénierie',
+    titre: 'Cours particuliers d’ingénierie',
+    icone: 'ingenierie',
+    ton: 'slate',
+    texte: 'Résistance des matériaux, Eurocodes, génie civil et mécanique : comprendre les méthodes de calcul et réussir ses études d’ingénieur.',
+    exemples: ['Résistance des matériaux (RDM)', 'Eurocodes', 'Génie civil', 'Mécanique']
   }
 ]
 
-// Le parcours, dans l'ordre où il se déroule.
+// Le déroulement, dans l'ordre.
 export const coursEtapes = [
   {
-    titre: 'Un premier échange',
-    badge: 'Gratuit',
-    texte: 'Vous me présentez la situation : niveau, difficultés, objectifs et échéances. Je vous explique comment je peux aider, sans aucun engagement.'
+    titre: 'Vous nous contactez',
+    texte: 'Par téléphone, sur WhatsApp ou avec le formulaire : la classe, la matière et ce qui bloque.'
   },
   {
-    titre: 'Un programme sur mesure',
-    texte: 'Je prépare un plan de travail adapté au programme de la classe et aux prochaines échéances : contrôles, brevet, bac ou concours.'
+    titre: 'Nous vous rappelons sous 24 h',
+    texte: 'Un premier échange gratuit pour comprendre la situation et vous proposer un rythme et un tarif adaptés.'
   },
   {
-    titre: 'Les séances en visio',
-    texte: 'On reprend le cours là où ça bloque, puis on s’entraîne sur des exercices choisis pour l’élève. Chaque séance se termine par un travail précis à faire.'
-  },
-  {
-    titre: 'Un suivi entre les séances',
-    badge: '7 j/7',
-    texte: 'Une question sur un exercice ? L’élève m’écrit sur WhatsApp et je réponds en général dans les 3 heures. Il peut aussi s’entraîner avec les ressources OptiTAB.'
-  },
-  {
-    titre: 'Des progrès mesurés',
-    texte: 'Nous faisons régulièrement le point sur les notes et les objectifs, pour ajuster le programme au fil de l’année.'
+    titre: 'Les cours commencent',
+    texte: 'En visio, avec un professeur qui suit l’élève dans la durée, et des réponses à ses questions entre les séances.'
   }
 ]
 
-export const coursMethode = [
-  { icone: 'adapte', titre: 'Partir de l’élève', texte: 'Chaque séance s’adapte à son niveau, à son rythme et à sa façon de comprendre.' },
-  { icone: 'clair', titre: 'Rendre simple le compliqué', texte: 'Les notions difficiles sont découpées en étapes claires, avec des exemples concrets.' },
-  { icone: 'actif', titre: 'Faire participer', texte: 'L’élève cherche, propose et se trompe en sécurité : c’est ainsi qu’on retient.' },
-  { icone: 'objectif', titre: 'Des objectifs clairs', texte: 'Un objectif par séance et un retour précis sur les points forts et ceux à travailler.' }
+// Professeurs : une carte par entrée. `liens` (profils vérifiables) est facultatif.
+export const coursProfesseurs = [
+  {
+    id: 'anthony',
+    nom: 'Anthony Tabet',
+    role: 'Fondateur d’OptiTAB',
+    photo: '/images/professeurs/anthony.jpg',
+    matieres: ['Mathématiques', 'Physique-chimie', 'Informatique', 'Ingénierie'],
+    niveaux: 'Du collège aux études d’ingénieur',
+    bio: 'Titulaire d’un double diplôme d’ingénieur, ISAE-SUPAERO (aéronautique) et ESIB (génie civil), Anthony est ingénieur calcul de structures en bureau d’études. Il enseigne depuis plus de 15 ans et a accompagné plus de 300 élèves, de la remise à niveau aux études d’ingénieur.',
+    reperes: ['15 ans d’enseignement', '300+ élèves accompagnés', 'Double diplôme d’ingénieur ISAE-SUPAERO et ESIB', 'Ingénieur calcul de structures en bureau d’études'],
+    liens: [
+      { texte: 'LinkedIn', url: 'https://www.linkedin.com/in/anthony-tabet-a34aa6192/' },
+      { texte: 'Groupe Réussite', url: 'https://groupe-reussite.fr/cours-particuliers-cours-particuliers-niveaux-ligne-domicile-3452/' }
+    ]
+  }
 ]
 
-// Prix à l'heure et prix de l'heure dans un pack, par niveau.
-export const coursTarifs = [
-  { id: 'college', label: 'Collège', heure: 35, packs: { 5: 34, 10: 32, 20: 30 } },
-  { id: 'lycee', label: 'Lycée', heure: 40, packs: { 5: 39, 10: 37, 20: 35 } },
-  { id: 'prepa', label: 'Prépa et supérieur', heure: 45, packs: { 5: 44, 10: 42, 20: 40 } }
-]
+// « maths, physique-chimie et informatique » : suit la liste des matières.
+const enListe = (mots) => (mots.length < 2 ? mots[0] || '' : `${mots.slice(0, -1).join(', ')} et ${mots[mots.length - 1]}`)
+export const coursMatieresEnTexte = enListe(coursMatieres.map((m) => m.nomCourt))
+// Niveaux couverts, repris partout où l'on présente les cours particuliers.
+export const coursPortee = 'du collège aux études supérieures'
+
+// Titre de la page : court (Google en affiche environ 60 caractères) et indépendant de
+// la liste des matières, qui figure dans la description et le grand titre de la page.
+export const coursSeoTitre = 'Cours particuliers en ligne, du collège à l’ingénieur | OptiTAB'
+
+// Description de la page pour Google et les partages.
+export const coursSeoDescription = `Cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}. Dès ${coursPrixDepart} €/h, premier échange gratuit.`
 
 export const coursFaq = [
   {
-    question: 'Quelles matières et quels niveaux ?',
-    answer: 'Les mathématiques, la physique-chimie et l’informatique, du collège jusqu’à la prépa et l’université.'
+    question: 'Combien coûte un cours particulier ?',
+    answer: `À partir de ${coursPrixDepart} € de l’heure. Le tarif est fixé selon l’élève : sa classe, ses besoins et le rythme des séances. Il vous est donné lors du premier échange, gratuit et sans engagement ; un pack d’heures rend l’heure plus avantageuse.`
   },
   {
-    question: 'Comment se passe le premier échange ?',
-    answer: 'Vous remplissez le formulaire en bas de page ou vous m’écrivez sur WhatsApp. Je vous recontacte sous 24 heures pour faire le point sur la situation et les objectifs. Cet échange est gratuit et sans engagement.'
+    question: 'Quelles matières et quels niveaux ?',
+    answer: `${enListe(coursMatieres.map((m, i) => (i === 0 ? m.nom : m.nom.toLowerCase())))}, ${coursPortee} : prépa, université et écoles d’ingénieurs.`
   },
   {
-    question: 'Comment se déroulent les cours ?',
-    answer: 'En visio, en direct : on reprend le cours, on fait des exercices ensemble et l’élève repart avec un travail précis. Les horaires sont fixés ensemble, selon son emploi du temps.'
+    question: 'Comment se passe le premier échange ?',
+    answer: 'Appelez-nous, écrivez-nous sur WhatsApp ou laissez votre numéro dans le formulaire : nous vous rappelons sous 24 heures pour faire le point sur la situation, les objectifs et le rythme. Cet échange est gratuit et sans engagement.'
   },
   {
-    question: 'Comment fonctionnent les packs d’heures ?',
-    answer: 'Vous choisissez 5, 10 ou 20 heures. Plus le pack est grand, plus l’heure est avantageuse. Les heures sont à utiliser dans les 6 mois.'
+    question: 'Comment se déroulent les cours ?',
+    answer: 'En visio, en direct : le professeur reprend le cours là où ça bloque, fait travailler l’élève sur des exercices choisis pour lui et lui laisse un travail précis. Les horaires sont fixés ensemble, selon son emploi du temps.'
   },
   {
-    question: 'Comment se fait le paiement ?',
-    answer: 'En ligne, par carte bancaire, avec un paiement sécurisé par Stripe. Une facture vous est fournie. Aucune carte n’est demandée pour le premier échange.'
-  },
-  {
-    question: 'Y a-t-il un engagement ?',
-    answer: 'Non. Les cours à l’heure se règlent séance par séance, et vous pouvez arrêter quand vous le souhaitez. Une remise est possible pour les frères et sœurs.'
+    question: 'Y a-t-il un engagement ?',
+    answer: 'Non. Vous arrêtez quand vous le souhaitez. Le paiement est sécurisé, une facture vous est fournie, et une remise est possible pour les frères et sœurs.'
   }
 ]

@@ -219,6 +219,9 @@ def plage():
              % (f(x0), f(c), f(x0 + .25), f(c + .2), f(x0 + c + .25), f(c + .2), f(x0 + c), f(c)))
     s.append(r"\fill[otOrange!45] (%s,0) -- (%s,%s) -- (%s,%s) -- (%s,%s) -- cycle;"
              % (f(x0 + c), f(x0 + c + .25), f(.2), f(x0 + c + .25), f(c + .2), f(x0 + c), f(c)))
+    # 30/11 : arêtes cachées du grain en pointillés, comme celles de la couche de sable (même convention dans la figure)
+    s.append(r"\draw[otMuted,line width=.45pt,dash pattern=on 1.6pt off 1.2pt] (%s,0) -- (%s,.2) -- (%s,.2) (%s,.2) -- (%s,%s);"
+             % (f(x0), f(x0 + .25), f(x0 + c + .25), f(x0 + .25), f(x0 + .25), f(c + .2)))
     s.append(r"\draw[otOrange!70!black,line width=.7pt,line join=round] (%s,0) rectangle (%s,%s) (%s,%s) -- (%s,%s) -- (%s,%s) -- (%s,%s) (%s,0) -- (%s,%s) -- (%s,%s);"
              % (f(x0), f(x0 + c), f(c), f(x0), f(c), f(x0 + .25), f(c + .2), f(x0 + c + .25), f(c + .2), f(x0 + c), f(c),
                 f(x0 + c), f(x0 + c + .25), f(.2), f(x0 + c + .25), f(c + .2)))
@@ -356,3 +359,333 @@ def ex2540_q3():
 FIGURES["cours_exposant_negatif"] = echelle_puissances()
 FIGURES["cours_sauts"] = cours_sauts()
 FIGURES["ex2540_q3_corrige"] = ex2540_q3()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (30/11)
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _pile(etapes, notes=(), dy=1.15):
+    s = []
+    for i, (e, c) in enumerate(etapes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};"
+                 % (c, VERT if c == VERT else "otInk", i, f(-dy * i), e))
+    for i in range(len(etapes) - 1):
+        s.append(r"\draw[fleche] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if i < len(notes) and notes[i]:
+            s.append(r"\node[anchor=west,text=%s,petit] at (.25,%s) {%s};" % (ORANGE, f(-dy * i - dy / 2), notes[i]))
+    return _tz(*s)
+
+
+def _cases(vals, y=0.0, w=1.08, neg=False, op=r"\times"):
+    s = []
+    for i, v in enumerate(vals):
+        c, fond = (ORANGE, "otOrange!14") if neg else ("otNavy", "otSky")
+        s.append(r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=2pt,minimum width=.72cm,minimum height=.56cm,inner sep=2pt,text=otInk] at (%s,%s) {$%s$};"
+                 % (c, fond, f(i * w), f(y), v))
+        if i:
+            s.append(r"\node[text=otInk,font=\small] at (%s,%s) {$%s$};" % (f((i - .5) * w), f(y), op))
+    return s
+
+
+def _accol(x0, x1, y, t, c=VERT):
+    return [r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},%s,line width=.7pt] (%s,%s) -- (%s,%s);" % (c, f(x0), f(y), f(x1), f(y)),
+            r"\node[anchor=north,text=%s] at (%s,%s) {%s};" % (c, f((x0 + x1) / 2), f(y - .18), t)]
+
+
+def _signe_puissance(base, n, res, regle, y=0.0):
+    s = _cases([base] * n, y=y, neg=True)
+    s.append(r"\node[anchor=west,text=%s] at (%s,%s) {$= %s$};" % (VERT, f((n - 1) * 1.08 + .5), f(y), res))
+    s.append(r"\node[anchor=north west,text=otInk,petit] at (-.4,%s) {%s};" % (f(y - .38), regle))
+    return s
+
+
+def _groupe(nombres, puissances, brut, final):
+    """Notation scientifique : les nombres ensemble, les puissances de 10 ensemble, puis on corrige."""
+    return _tz(r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center] (n) at (0,0) {{\small nombres}\\[2pt]%s};" % nombres,
+               r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center] (p) at (3.6,0) {{\small puissances de $10$}\\[2pt]%s};" % puissances,
+               r"\node[draw=otNavy,line width=.8pt,rounded corners=3pt,inner sep=5pt] (b) at (1.8,-1.55) {%s};" % brut,
+               r"\draw[fleche] (n.south) -- (b.north west);", r"\draw[fleche] (p.south) -- (b.north east);",
+               r"\node[draw=%s,line width=.9pt,rounded corners=3pt,inner sep=5pt,text=%s] (r) at (1.8,-2.75) {%s};" % (VERT, VERT, final),
+               r"\draw[fleche] (b.south) -- (r.north);")
+
+
+def _zeros(lignes):
+    """lignes : [(gauche, chiffres, nb_zeros_colores, droite)] ; les zéros comptés sont en vert."""
+    s = []
+    for k, (g, ch, nz, d) in enumerate(lignes):
+        y = -k * .75
+        s.append(r"\node[anchor=east,text=otInk] at (-.15,%s) {%s};" % (f(y), g))
+        for i, c in enumerate(ch):
+            col = VERT if (c == "0" and i >= len(ch) - nz) else "otInk"
+            s.append(r"\node[text=%s,font=\large] at (%s,%s) {%s};" % (col, f(.3 + i * .32), f(y), c))
+        s.append(r"\node[anchor=west,text=%s] at (%s,%s) {%s};" % (VERT, f(.3 + len(ch) * .32), f(y), d))
+    return s
+
+
+def _barres_h(items, u, legende):
+    s = []
+    for k, (lab, v, t) in enumerate(items):
+        y = -k * .7
+        s += [r"\node[anchor=east,text=otInk] at (-.15,%s) {%s};" % (f(y + .2), lab),
+              r"\fill[otNavy!35] (0,%s) rectangle (%s,%s);" % (f(y), f(v * u), f(y + .4)),
+              r"\node[anchor=west,text=otInk,petit] at (%s,%s) {%s};" % (f(v * u + .1), f(y + .2), t)]
+    s.append(r"\node[anchor=north,text=%s] at (%s,%s) {%s};" % (VERT, f(max(v for _, v, _ in items) * u / 2), f(-len(items) * .7 + .25), legende))
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- 2527
+def _doubles():
+    s = _cases(["2"] * 5)
+    s += _accol(-.36, 4 * 1.08 + .36, -.38, r"$5$ facteurs : $2^5$", "otNavy")
+    vals = ["2", "4", "8", "16", "32"]
+    for i, v in enumerate(vals):
+        s.append(r"\node[text=%s] (d%d) at (%s,-1.75) {$%s$};" % (VERT if i == 4 else "otInk", i, f(i * 1.05), v))
+        if i:
+            s.append(r"\draw[otOrange!85!black,line width=.7pt,-{Stealth[length=1.6mm]}] (d%d.north east) to[bend left=40] node[above,petit,text=%s] {$\times 2$} (d%d.north west);" % (i - 1, ORANGE, i))
+    return _tz(*s)
+
+
+FIGURES["tr2527_q1"] = _doubles()
+FIGURES["tr2527_q3"] = _tz(*_signe_puissance("-2", 3, "-8", r"$(-2)^3$ : $3$ facteurs négatifs, impair : négatif"),
+                           *_signe_puissance("-2", 4, "16", r"$(-2)^4$ : $4$ facteurs négatifs, pair : positif", y=-1.5))
+FIGURES["tr2527_q4"] = _tz(r"\node[anchor=west,text=otInk] at (0,0) {$-3^2 = -\underbrace{(3 \times 3)}_{\text{le carré de } 3} = -9$};",
+                           r"\node[anchor=west,text=otInk] at (0,-1.5) {$(-3)^2 = \underbrace{(-3) \times (-3)}_{\text{le carré de } -3} = 9$};",
+                           r"\node[anchor=west,text=%s,petit] at (0,-2.45) {sans parenthèses, le carré ne porte que sur $3$};" % VERT)
+
+# ---------------------------------------------------------------- 2528 : pliages
+def _table(lignes, w0=2.2, w=.82, h=.56, verts=()):
+    nc = len(lignes[0]) - 1
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(w0), f(-len(lignes) * h))]
+    for i, ligne in enumerate(lignes):
+        y = -(i + .5) * h
+        s.append(r"\node[text=otInk,petit] at (%s,%s) {%s};" % (f(w0 / 2), f(y), ligne[0]))
+        for j, v in enumerate(ligne[1:]):
+            c = VERT if (i, j) in verts else "otInk"
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (c, f(w0 + (j + .5) * w), f(y), v))
+    s.append(r"\draw[otNavy,line width=.7pt] (0,0) rectangle (%s,%s);" % (f(w0 + nc * w), f(-len(lignes) * h)))
+    for i in range(1, len(lignes)):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (0,%s) -- (%s,%s);" % (f(-i * h), f(w0 + nc * w), f(-i * h)))
+    for j in range(nc):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (%s,0) -- (%s,%s);" % (f(w0 + j * w), f(w0 + j * w), f(-len(lignes) * h)))
+    return s
+
+
+FIGURES["tr2528_q2"] = _tz(*_table([["pliages"] + ["$%d$" % k for k in range(8)], ["couches"] + ["$%d$" % 2 ** k for k in range(8)]],
+                                   verts={(1, 7)}),
+                           r"\node[anchor=north west,text=%s] at (0,-1.25) {$7$ pliages : $2^7 = 128$ couches, soit $12{,}8$ mm};" % VERT)
+FIGURES["tr2528_q5"] = _tz(*_table([["$n$"] + ["$%d$" % k for k in range(10, 15)],
+                                    [r"$2^n$"] + [r"$%s$" % ("{:,}".format(2 ** k).replace(",", r"\,")) for k in range(10, 15)]],
+                                   w=1.25, verts={(1, 4)}),
+                           r"\node[anchor=north west,text=%s] at (0,-1.25) {il faut $2^n > 10\,000$ : $14$ pliages};" % VERT)
+
+# ---------------------------------------------------------------- 2529
+FIGURES["tr2529_q1"] = _tz(*_table([[r"puissance", r"$10^0$", r"$10^1$", r"$10^3$", r"$10^6$"],
+                                    [r"écriture", r"$1$", r"$10$", r"$1\,000$", r"$1\,000\,000$"],
+                                    [r"zéros", r"$0$", r"$1$", r"$3$", r"$6$"]], w=1.6))
+FIGURES["tr2529_q4"] = _tz(*_zeros([(r"$10^4 \times 10^3 =$", "10000000", 7, r"$= 10^{4 + 3} = 10^7$")]),
+                           r"\node[anchor=north west,text=otInk,petit] at (-2.4,-.45) {un $1$ suivi de $4 + 3 = 7$ zéros (en vert)};")
+FIGURES["tr2529_q5"] = _pile([(r"$\dfrac{10^5}{10^2} = \dfrac{100\,000}{100}$", "otNavy"), (r"$1\,000 = 10^3$", VERT)],
+                             [r"on enlève $2$ zéros : $5 - 2 = 3$"], dy=1.55)
+
+# ---------------------------------------------------------------- 2530 : la virgule
+FIGURES["tr2530_q3"] = virgule([(r"$72 \times 10^{-3}$", ["0", "0", "7", "2"], 3, 0, r"$= 0{,}072$", VERT, r"$3$ rangs vers la gauche", {0, 1})])
+FIGURES["tr2530_q4"] = virgule([(r"$0{,}6 \times 10^{4}$", ["0", "6", "0", "0", "0"], 0, 4, r"$= 6\,000$", VERT, r"$4$ rangs vers la droite", {2, 3, 4})])
+FIGURES["tr2530_q5"] = virgule([(r"$4{,}7 \to 47\,000$", ["4", "7", "0", "0", "0"], 0, 4, r"$n = 4$", VERT, r"$4$ rangs vers la droite", {2, 3, 4})])
+FIGURES["tr2530_q6"] = virgule([(r"$2{,}5 \to 0{,}000\,25$", ["0", "0", "0", "0", "2", "5"], 4, 0, r"$n = -4$", VERT, r"$4$ rangs vers la gauche", {0, 1, 2, 3})])
+
+# ---------------------------------------------------------------- 2531 : corriger le premier facteur
+FIGURES["tr2531_q4"] = _pile([(r"$32 \times 10^4$", "otNavy"), (r"$3{,}2 \times 10^1 \times 10^4$", "otNavy"), (r"$3{,}2 \times 10^5$", VERT)],
+                             [r"$32 = 3{,}2 \times 10$", r"on ajoute les exposants"])
+FIGURES["tr2531_q5"] = _pile([(r"$0{,}8 \times 10^3$", "otNavy"), (r"$8 \times 10^{-1} \times 10^3$", "otNavy"), (r"$8 \times 10^2$", VERT)],
+                             [r"$0{,}8 = 8 \times 10^{-1}$", r"$-1 + 3 = 2$"])
+FIGURES["tr2531_q6"] = _pile([(r"$0{,}056 \times 10^{-3}$", "otNavy"), (r"$5{,}6 \times 10^{-2} \times 10^{-3}$", "otNavy"), (r"$5{,}6 \times 10^{-5}$", VERT)],
+                             [r"$0{,}056 = 5{,}6 \times 10^{-2}$", r"$-2 + (-3) = -5$"])
+
+# ---------------------------------------------------------------- 2532 : préfixes
+FIGURES["tr2532_q3"] = _pile([(r"$5$ GHz", "otNavy"), (r"$5 \times 10^9$ Hz", VERT)], [r"giga $= 10^9$"])
+FIGURES["tr2532_q5"] = _pile([(r"$80$ nm", "otNavy"), (r"$80 \times 10^{-9}$ m", "otNavy"), (r"$8 \times 10^{-8}$ m", VERT)],
+                             [r"nano $= 10^{-9}$", r"$80 = 8 \times 10^1$ : $1 + (-9) = -8$"])
+
+# ---------------------------------------------------------------- 2533
+FIGURES["tr2533_q1"] = _groupe(r"$3 \times 2 = 6$", r"$10^4 \times 10^5 = 10^9$", r"$6 \times 10^9$", r"$6 \times 10^9$ : déjà scientifique")
+FIGURES["tr2533_q3"] = _groupe(r"$9 : 3 = 3$", r"$10^8 : 10^2 = 10^6$", r"$3 \times 10^6$", r"$3 \times 10^6$ : déjà scientifique")
+
+
+def _ranger():
+    U = 2.4 / 1e-3
+    X = lambda v: U * v
+    s = [r"\draw[axe] (-.2,0) -- (%s,0);" % f(X(2.5e-3) + .3)]
+    for k in range(6):
+        v = k * 0.5e-3
+        s.append(r"\draw[grad] (%s,-.08) -- (%s,.08);" % (f(X(v)), f(X(v))))
+    s.append(r"\node[anchor=north,text=otMuted,petit] at (0,-.12) {$0$};")
+    s.append(r"\node[anchor=north,text=otMuted,petit] at (%s,-.12) {$10^{-3}$};" % f(X(1e-3)))
+    s.append(r"\node[anchor=north,text=otMuted,petit] at (%s,-.12) {$2 \times 10^{-3}$};" % f(X(2e-3)))
+    for v, t, h in ((5e-4, r"$5 \times 10^{-4}$", .25), (1.5e-3, r"$1{,}5 \times 10^{-3}$", .25), (2e-3, r"$2 \times 10^{-3}$", .95)):
+        s.append(r"\fill[%s] (%s,0) circle (2.3pt);" % (VERT, f(X(v))))
+        if h > .5:
+            s.append(r"\draw[%s,line width=.4pt] (%s,.1) -- (%s,%s);" % (VERT, f(X(v)), f(X(v)), f(h - .05)))
+        s.append(r"\node[anchor=south,text=%s] at (%s,%s) {%s};" % (VERT, f(X(v)), f(h), t))
+    return _tz(*s)
+
+
+FIGURES["tr2533_q6"] = _ranger()
+
+# ---------------------------------------------------------------- 2534
+FIGURES["tr2534_q3"] = _pile([(r"$C = \dfrac{10^{6} \times 10^{-2}}{10^{-5}}$", "otNavy"), (r"$C = \dfrac{10^{4}}{10^{-5}}$", "otNavy"),
+                              (r"$C = 10^{4 - (-5)} = 10^{9}$", VERT)], [r"$6 + (-2) = 4$", r"soustraire $-5$, c'est ajouter $5$"], dy=1.55)
+FIGURES["tr2534_q5"] = _groupe(r"$\dfrac{3 \times 8}{6} = 4$", r"$\dfrac{10^{5} \times 10^{-2}}{10^{-4}} = 10^{7}$", r"$4 \times 10^7$",
+                               r"$E = 4 \times 10^7 = 40\,000\,000$")
+
+# ---------------------------------------------------------------- 2537
+FIGURES["tr2537_q1"] = _tz(*_signe_puissance("-3", 4, "81", r"$A = (-3)^4$ : $4$ facteurs négatifs, pair : positif"),
+                           r"\node[anchor=west,text=otInk] at (-.4,-1.6) {$B = -3^4 = -(3 \times 3 \times 3 \times 3) = -81$};",
+                           r"\node[anchor=west,text=otInk,petit] at (-.4,-2.2) {sans parenthèses, la puissance ne porte que sur $3$};")
+FIGURES["tr2537_q4"] = _pile([(r"$E = (5 - 7)^3 \times 10^2$", "otNavy"), (r"$E = (-2)^3 \times 100$", "otNavy"), (r"$E = -8 \times 100 = -800$", VERT)],
+                             [r"la parenthèse d'abord", r"exposant impair : négatif"])
+
+# ---------------------------------------------------------------- 2539 : densités
+FIGURES["tr2539_q2"] = _pile([(r"$\dfrac{6{,}8 \times 10^{7}}{5{,}5 \times 10^{5}}$", "otNavy"), (r"$\approx 1{,}236 \times 10^{2}$", "otNavy"),
+                              (r"$\approx 124$ hab./km²", VERT)], [r"habitants $:$ km²", r"$10^2 = 100$"], dy=1.8)
+FIGURES["tr2539_q5"] = _barres_h([("Monde", 54, r"$54$"), ("France", 124, r"$124$"), ("Inde", 438, r"$438$ hab./km²")], .0105,
+                                 r"$54 < 124 < 438$")
+
+# ---------------------------------------------------------------- 2540
+FIGURES["tr2540_q1"] = _tz(*_zeros([(r"$10^3 \times 10^4 =$", "10000000", 7, r"$= 10^{7}$, pas $10^{12}$")]),
+                           r"\node[anchor=north west,text=otInk,petit] at (-2.4,-.45) {$3 + 4 = 7$ zéros : on additionne les exposants};")
+FIGURES["tr2540_q5"] = _tz(*_signe_puissance("-3", 2, "9", r"deux facteurs négatifs : produit positif"))
+
+# ---------------------------------------------------------------- 2541 : Proxima
+FIGURES["tr2541_q1"] = _pile([(r"$6 \times 10^{4}$ km/h $\times 24$ h", "otNavy"), (r"$144 \times 10^{4}$ km", "otNavy"), (r"$1{,}44 \times 10^{6}$ km", VERT)],
+                             [r"$6 \times 24 = 144$", r"$144 = 1{,}44 \times 10^2$"])
+FIGURES["tr2541_q4"] = _pile([(r"$\dfrac{4 \times 10^{13}}{5{,}256 \times 10^{8}}$", "otNavy"), (r"$\approx 0{,}761 \times 10^{5}$", "otNavy"),
+                              (r"$\approx 76\,000$ ans", VERT)], [r"distance $:$ distance parcourue en un an", r"au millier d'années près"], dy=1.8)
+
+# ---------------------------------------------------------------- 2542 : rapport des ordres de grandeur
+def _girafe():
+    s = [r"\draw[axe] (-.2,0) -- (6.4,0);"]
+    for k in range(6):
+        s += [r"\draw[grad] (%s,-.08) -- (%s,.08);" % (f(k * 1.2), f(k * 1.2)), r"\node[anchor=north,text=otMuted,petit] at (%s,-.12) {$10^{%d}$};" % (f(k * 1.2), k)]
+    s += [r"\fill[otNavy] (1.2,0) circle (2.4pt);", r"\node[anchor=south,text=otNavy] at (1.2,.15) {girafe};",
+          r"\fill[otNavy] (4.8,0) circle (2.4pt);", r"\node[anchor=south,text=otNavy] at (4.8,.15) {Everest};",
+          r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=2mm]}] (1.2,.65) to[bend left=25] node[above,text=otGreenDark] {$\times 10^{4 - 1} = \times 10^3$} (4.8,.65);"]
+    return _tz(*s)
+
+
+FIGURES["tr2542_q4"] = _girafe()
+
+# ---------------------------------------------------------------- 2544 : film 4K
+FIGURES["tr2544_q1"] = _tz(r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (0,0) rectangle (3.84,2.16);",
+                           r"\draw[otNavy!25,line width=.3pt,step=.24] (0,0) grid (3.84,2.16);",
+                           r"\node[anchor=north,text=otInk] at (1.92,-.08) {$3\,840$ pixels};",
+                           r"\node[anchor=west,text=otInk] at (3.92,1.08) {$2\,160$ pixels};",
+                           r"\node[anchor=north,text=%s] at (1.92,-.6) {$3\,840 \times 2\,160 = 8\,294\,400 \approx 8{,}3 \times 10^{6}$ pixels};" % VERT)
+FIGURES["tr2544_q3"] = _pile([(r"une image : $24\,883\,200$ octets", "otNavy"), (r"$\times 60$ images par seconde", "otNavy"),
+                              (r"$1\,492\,992\,000 \approx 1{,}5 \times 10^{9}$ octets", VERT)], ["", ""])
+
+# ---------------------------------------------------------------- 2545 : la plage
+FIGURES["tr2545_q1"] = _pile([(r"$V = 3\,000 \times 50 \times 2$", "otNavy"), (r"$V = 300\,000$ m³", "otNavy"), (r"$V = 3 \times 10^{5}$ m³", VERT)],
+                             [r"$3$ km $= 3\,000$ m", r"notation scientifique"])
+FIGURES["tr2545_q3"] = _pile([(r"$\dfrac{3 \times 10^{5}}{10^{-9}}$", "otNavy"), (r"$3 \times 10^{5 - (-9)}$", "otNavy"), (r"$3 \times 10^{14}$ grains", VERT)],
+                             [r"volume de la plage $:$ volume d'un grain", r"soustraire $-9$, c'est ajouter $9$"], dy=1.8)
+
+# ---------------------------------------------------------------- 2546 : le signal
+def _signal():
+    s = [r"\fill[otSky] (-3,-.4) arc[start angle=180,end angle=0,x radius=3,y radius=.8] -- cycle;",
+         r"\draw[otNavy,line width=.9pt] (-3,-.4) arc[start angle=180,end angle=0,x radius=3,y radius=.8];",
+         r"\node[text=otNavy,petit] at (0,-.05) {Terre (rayon non à l'échelle)};",
+         r"\fill[otOrange!85!black] (0,3.0) circle (3pt);", r"\node[anchor=south,text=otInk] at (0,3.1) {satellite};",
+         r"\draw[otNavy,line width=.8pt] (-1.6,.28) -- (-1.6,.55);", r"\draw[otNavy,line width=.8pt] (1.6,.28) -- (1.6,.55);",
+         r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=2mm]}] (-1.6,.6) -- (-.1,2.92);",
+         r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=2mm]}] (.1,2.92) -- (1.6,.6);",
+         r"\node[anchor=east,text=otGreenDark] at (-.95,1.85) {$3{,}6 \times 10^4$ km};",
+         r"\node[anchor=west,text=otGreenDark] at (.95,1.85) {$3{,}6 \times 10^4$ km};",
+         r"\node[anchor=north,text=otGreenDark] at (0,-.55) {$\dfrac{7{,}2 \times 10^{4}}{3 \times 10^{5}} = 0{,}24$ s};"]
+    return _tz(*s)
+
+
+FIGURES["tr2546_q5"] = _signal()
+
+# ---------------------------------------------------------------- 2547 : réacteur
+FIGURES["tr2547_q2"] = _pile([(r"$1{,}3 \times 10^{6}$ kW $\times 8\,760$ h", "otNavy"), (r"$(1{,}3 \times 8{,}76) \times 10^{9}$", "otNavy"),
+                              (r"$\approx 1{,}14 \times 10^{10}$ kWh", VERT)], [r"$8\,760 = 8{,}76 \times 10^3$", ""])
+
+
+def _reacteurs():
+    s = [r"\draw[axe] (-.2,0) -- (5.2,0);"]
+    for k, v in enumerate((38, 39, 40, 41)):
+        s += [r"\draw[grad] (%s,-.08) -- (%s,.08);" % (f(k * 1.5), f(k * 1.5)), r"\node[anchor=north,text=otMuted,petit] at (%s,-.12) {$%d$};" % (f(k * 1.5), v)]
+    s += [r"\fill[otOrange!85!black] (2.25,0) circle (2.4pt);", r"\node[anchor=south,text=%s] at (2.25,.15) {besoin : $39{,}5$};" % ORANGE,
+          r"\fill[otGreenDark] (3.0,0) circle (2.6pt);", r"\node[anchor=north,text=%s] at (3.0,-.55) {$39$ ne suffisent pas : il en faut $40$};" % VERT]
+    return _tz(*s)
+
+
+FIGURES["tr2547_q4"] = _reacteurs()
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2527"] = _tz(*_cases(["a", "a", "a", r"\cdots", "a"]),
+                           *_accol(-.36, 4 * 1.08 + .36, -.38, r"$n$ facteurs : on écrit $a^n$", "otNavy"))
+FIGURES["tr_en2530"] = _tz(*[r"\draw[otNavy!55,line width=.6pt,fill=otSky] (%s,-.56) rectangle (%s,0);" % (f(k * 1.6), f((k + 1) * 1.6)) for k in range(6)],
+                           *[r"\node[text=otInk,petit] at (%s,-.28) {%s};" % (f((k + .5) * 1.6), n) for k, n in enumerate(
+                               ["milliers", "centaines", "dizaines", "unités", "dixièmes", "centièmes"])],
+                           r"\fill[otOrange!85!black] (6.4,-.62) circle (2.6pt);",
+                           r"\draw[otGreenDark,line width=.9pt,-{Stealth[length=2mm]}] (6.4,.25) -- (8.6,.25);",
+                           r"\node[anchor=south,text=otGreenDark,petit] at (7.5,.45) {$\times 10^{n}$ : la virgule va à droite};",
+                           r"\draw[otOrange!85!black,line width=.9pt,-{Stealth[length=2mm]}] (6.4,-.95) -- (4.2,-.95);",
+                           r"\node[anchor=north,text=otOrange!85!black,petit] at (5.3,-1.15) {$\times 10^{-n}$ : la virgule va à gauche};")
+FIGURES["tr_en2531"] = _tz(r"\node[draw=otNavy,fill=otSky,line width=.9pt,rounded corners=3pt,inner sep=7pt,font=\Large] (a) at (0,0) {$a$};",
+                           r"\node[font=\Large] at (.95,0) {$\times\, 10$};",
+                           r"\node[draw=otOrange!85!black,fill=otOrange!14,line width=.9pt,rounded corners=3pt,inner sep=4pt] (n) at (1.75,.32) {$n$};",
+                           r"\node[anchor=north,text=otNavy,align=center,petit] at (0,-.45) {$1 \leq a < 10$\\un seul chiffre\\non nul avant la virgule};",
+                           r"\node[anchor=west,text=%s,align=left,petit] at (2.2,.32) {$n$ : entier relatif\\(positif, nul ou négatif)};" % ORANGE)
+
+
+def _km2():
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) rectangle (2,2);", r"\node[anchor=north,text=otInk] at (1,-.05) {$1$ km²};"]
+    import random
+    rnd = random.Random(7)
+    for _ in range(26):
+        s.append(r"\fill[otNavy!70] (%s,%s) circle (1.3pt);" % (f(.15 + rnd.random() * 1.7), f(.15 + rnd.random() * 1.7)))
+    s.append(r"\node[anchor=west,text=otInk,align=left] at (2.3,1) {densité de population :\\nombre d'habitants par km²};")
+    return _tz(*s)
+
+
+FIGURES["tr_en2539"] = _km2()
+FIGURES["tr_en2540"] = _tz(r"\filldraw[fill=otSky!40,draw=otNavy!60,line width=.6pt,rounded corners=3pt] (-.3,.45) rectangle (8.3,-4.4);",
+                           r"\node[anchor=west,text=otNavy,petit] at (-.1,.15) {copie d'un élève};",
+                           *[r"\node[anchor=west,text=otInk] at (.2,%s) {%s};" % (f(-.42 - .6 * k), t) for k, t in enumerate([
+                               r"1. $10^3 \times 10^4 = 10^{12}$", r"2. $2^3 = 6$", r"3. $3{,}5 \times 10^{-2} = 350$",
+                               r"4. $45 \times 10^3$ est la notation scientifique de $45\,000$", r"5. $(-3)^2 = -9$",
+                               r"6. $10^{-2}$ est un nombre négatif", r"7. $\dfrac{10^5}{10^{-2}} = 10^3$"])],
+                           *[r"\node[text=%s,font=\bfseries] at (7.95,%s) {$\times$};" % (ORANGE, f(-.42 - .6 * k)) for k in range(7)])
+FIGURES["tr_en2541"] = _tz(r"\fill[otNavy] (0,0) circle (4pt);", r"\node[anchor=north,text=otNavy] at (0,-.15) {Terre};",
+                           r"\fill[otOrange!85!black] (6.4,0) circle (5pt);", r"\node[anchor=north,text=%s] at (6.4,-.15) {Proxima du Centaure};" % ORANGE,
+                           r"\draw[otMuted,line width=.6pt,dash pattern=on 3pt off 2pt] (.2,0) -- (6.2,0);",
+                           r"\draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},otMuted,line width=.7pt] (0,.55) -- (6.4,.55);",
+                           r"\node[anchor=south,text=otInk] at (3.2,.6) {$4 \times 10^{13}$ km};",
+                           r"\draw[otNavy,line width=.9pt,-{Stealth[length=2mm]}] (1.0,-.75) -- (2.4,-.75);",
+                           r"\node[anchor=west,text=otNavy] at (2.5,-.75) {sonde : $6 \times 10^{4}$ km/h};")
+FIGURES["tr_en2544"] = _tz(r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (0,0) rectangle (3.84,2.16);",
+                           r"\draw[otNavy,line width=1.4pt] (1.6,0) -- (1.4,-.35) (2.24,0) -- (2.44,-.35) (1.2,-.35) -- (2.64,-.35);",
+                           r"\node[anchor=south,text=otInk] at (1.92,2.2) {$3\,840$ pixels};",
+                           r"\node[anchor=west,text=otInk] at (3.92,1.08) {$2\,160$ pixels};",
+                           r"\node[anchor=north west,text=otInk,align=left,petit] at (4.0,.55) {$3$ octets par pixel\\$60$ images par seconde};")
+FIGURES["tr_en2547"] = _tz(r"\node[draw=otNavy,fill=otSky,line width=.9pt,rounded corners=3pt,inner sep=6pt,align=center] at (0,0) {réacteur\\[2pt]$1{,}3$ GW};",
+                           r"\node[anchor=west,text=otInk,align=left,petit] at (1.5,0) {$1$ GW $= 10^{9}$ W\\$1$ kW $= 10^{3}$ W\\$1$ an $= 8\,760$ h};")
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_produit10"] = _tz(*_cases(["10", "10"]), r"\node[text=otInk] at (1.62,0) {$\times$};",
+                                    r"\begin{scope}[xshift=2.16cm]", *_cases(["10", "10", "10"]), r"\end{scope}",
+                                    *_accol(-.36, 1.08 + .36, -.38, r"$10^2$", "otNavy"),
+                                    *_accol(2.16 - .36, 2.16 + 2 * 1.08 + .36, -.38, r"$10^3$", "otNavy"),
+                                    r"\node[anchor=west,text=%s] at (4.85,0) {$= 10^{2 + 3} = 10^5$};" % VERT,
+                                    r"\node[anchor=north,text=%s,petit] at (2.3,-1.05) {$2 + 3 = 5$ facteurs égaux à $10$};" % VERT)
+FIGURES["tr_cours_puissances10"] = _tz(*_table([[r"$10^{9}$", r"un milliard"], [r"$10^{6}$", r"un million"], [r"$10^{3}$", r"mille"],
+                                                [r"$10^{0}$", r"un"], [r"$10^{-3}$", r"un millième"], [r"$10^{-6}$", r"un millionième"],
+                                                [r"$10^{-9}$", r"un milliardième"]], w=3.0, w0=1.3))
+FIGURES["tr_cours_ns_calcul"] = _groupe(r"$4 \times 5 = 20$", r"$10^{3} \times 10^{-7} = 10^{-4}$", r"$20 \times 10^{-4}$",
+                                        r"$2 \times 10^{-3}$ (on corrige $20$)")
+FIGURES["tr_cours_parentheses"] = _tz(r"\node[anchor=west,text=otInk] at (0,0) {$-3^2 = -\underbrace{(3 \times 3)}_{9} = -9$};",
+                                      r"\node[anchor=west,text=otInk] at (4.6,0) {$(-3)^2 = \underbrace{(-3) \times (-3)}_{\text{pair : positif}} = 9$};")

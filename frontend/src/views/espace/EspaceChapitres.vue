@@ -773,23 +773,24 @@ button.ec-row__main:focus-visible {
     align-items: stretch;
   }
 
+  /* Tous les filtres visibles d'un coup, sur deux lignes si besoin. Plus de rangée
+     qui défile : son fondu à droite cachait la fin de « À commencer » et « Maîtrisés ». */
   .ec-filters {
-    flex-wrap: nowrap;
-    margin: 0 -16px;
-    padding: 0 40px 2px 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    /* Fondu à droite : indique que la rangée défile (le dernier filtre reste net en fin de course) */
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-  }
-
-  .ec-filters::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .ec-filter {
-    flex-shrink: 0;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 10px 0 12px;
+    font-size: 13px;
+  }
+
+  .ec-filter__count {
+    min-width: 20px;
+    padding: 1px 6px;
+    font-size: 11px;
   }
 
   .ec-search {

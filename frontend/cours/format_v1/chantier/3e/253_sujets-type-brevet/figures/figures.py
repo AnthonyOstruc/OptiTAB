@@ -1208,8 +1208,9 @@ def rotation_q10(corrige):
 FIGURES["brevet_3e_s07_rotation"] = rotation_q10(False)
 FIGURES["brevet_3e_s07_rotation_corrige"] = rotation_q10(True)
 
-# ---- Exercice 1 : la grande roue (rayon 25 m, centre à 27 m du sol) ; 1 m = 0,062 cm
-U7 = .062
+# ---- Exercice 1 : la grande roue (rayon 25 m, centre à 27 m du sol) ; 1 m = 0,084 cm
+# 30/11 : 0,062 -> 0,084 : à la petite échelle, « 60° » touchait l'équerre de H et P touchait le cercle
+U7 = .084
 RO = (0.0, 27 * U7)
 RP = (0.0, 2 * U7)
 RM = (RO[0] + 25 * U7 * math.cos(math.radians(-30)), RO[1] + 25 * U7 * math.sin(math.radians(-30)))
@@ -1220,15 +1221,15 @@ def grande_roue(corrige):
     R = 25 * U7
     s = [r"\fill[otSky!70] (%s,%s) circle (%s);" % (f(RO[0]), f(RO[1]), f(R)),
          r"\draw[otNavy,line width=1.1pt] (%s,%s) circle (%s);" % (f(RO[0]), f(RO[1]), f(R)),
-         r"\draw[otMuted,line width=.8pt] (-2.3,0) -- (2.3,0);",
+         r"\draw[otMuted,line width=.8pt] (%s,0) -- (%s,0);" % (f(-R - .75), f(R + .75)),
          r"\draw[geoTrait] %s -- %s;" % (P(RO), P(RP)),
          r"\draw[geoTrait] %s -- %s;" % (P(RO), P(RM))]
-    s += arc(RO, RP, RM, r"$60^\circ$", r=.32, dl=.7)
+    s += arc(RO, RP, RM, r"$60^\circ$", r=.32, dl=.62)
     s += lseg(RO, RM, "$25$ m", 1, t=.42, d=.1)
     # hauteur du centre
-    s += [r"\draw[otMuted!70,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (-.1,%s) -- (-2.08,%s);" % (f(RO[1]), f(RO[1])),
-          r"\draw[cote] (-1.98,0) -- (-1.98,%s);" % f(RO[1]),
-          r"\node[lab,anchor=east] at (-2.06,%s) {$27$ m};" % f(RO[1] / 2)]
+    s += [r"\draw[otMuted!70,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (-.1,%s) -- (%s,%s);" % (f(RO[1]), f(-R - .53), f(RO[1])),
+          r"\draw[cote] (%s,0) -- (%s,%s);" % (f(-R - .43), f(-R - .43), f(RO[1])),
+          r"\node[lab,anchor=east] at (%s,%s) {$27$ m};" % (f(-R - .51), f(RO[1] / 2))]
     if corrige:
         s += [r"\draw[repc] %s -- %s;" % (P(RM), P(RH)),
               r"\draw[geoReponse,line width=1.6pt] %s -- %s;" % (P(RO), P(RH))]
@@ -1239,7 +1240,7 @@ def grande_roue(corrige):
               r"\draw[cote,otGreenDark] (%s,0) -- (%s,%s);" % (f(xc), f(xc), f(RM[1])),
               r"\node[lab,text=otGreenDark,anchor=west] at (%s,%s) {$14{,}5$ m};" % (f(xc + .08), f(RM[1] / 2))]
         s += pt(RH, "H", 180, coul="otGreenDark", txt_coul="otGreenDark")
-    s += pt(RO, "O", 135) + pt(RP, "P", 150, d=.17) + pt(RM, "M", 30)
+    s += pt(RO, "O", 135) + pt(RP, "P", 140, d=.2) + pt(RM, "M", 30)
     return figure(s)
 
 
@@ -1365,9 +1366,19 @@ FIGURES["brevet_3e_s09_offres_corrige"] = offres(True)
 S9 = .42
 
 
+# 30/11 : perspective propre à la maison (angle 55°, coefficient 0,5). À 40° (0,6), la face gauche du toit était vue
+# presque par la tranche : [AD] et [AS] se confondaient (trait doublé). À 55°, elle est nettement visible
+# (normale (-3 ; 0 ; 4) : 3 cx - 4 cy = -0,78) et les deux arêtes font un angle de 13°.
+CXm, CYm = 0.5 * math.cos(math.radians(55)), 0.5 * math.sin(math.radians(55))
+
+
+def P3m(x, y, z, s=1.0):
+    return (s * (x + CXm * y), s * (z + CYm * y))
+
+
 def maison(corrige):
     c, hm, hp = 8, 2.5, 3
-    q = lambda x, y, z: P(P3(x, y, z, S9))  # noqa: E731
+    q = lambda x, y, z: P(P3m(x, y, z, S9))  # noqa: E731
     A0, B0, C0, D0 = (0, 0, 0), (c, 0, 0), (c, c, 0), (0, c, 0)
     A, B, C, D = (0, 0, hm), (c, 0, hm), (c, c, hm), (0, c, hm)
     O, S, M = (c / 2, c / 2, hm), (c / 2, c / 2, hm + hp), (c / 2, 0, hm)
@@ -1387,26 +1398,26 @@ def maison(corrige):
           r"\fill[otOrange!85!black] %s circle (1.5pt);" % q(*O),
           r"\fill[otNavy] %s circle (1.4pt);" % q(*M)]
     if corrige:
-        po, pm = P3(*O, S9), P3(*M, S9)
+        po, pm = P3m(*O, S9), P3m(*M, S9)
         u = (pm[0] - po[0], pm[1] - po[1])
         n = math.hypot(*u)
         u = (u[0] / n * .2, u[1] / n * .2)
         s.append(r"\draw[otGreenDark,line width=.6pt] (%s,%s) -- (%s,%s) -- (%s,%s);"
                  % (f(po[0]), f(po[1] + .2), f(po[0] + u[0]), f(po[1] + .2 + u[1]), f(po[0] + u[0]), f(po[1] + u[1])))
     lb = lambda pnt, txt, anc, col="otInk": r"\node[lab,text=%s,anchor=%s] at %s {%s};" % (col, anc, P(pnt), txt)  # noqa: E731
-    pa, pb, pc, pd, ps, po, pm = (P3(*v, S9) for v in (A, B, C, D, S, O, M))
+    pa, pb, pc, pd, ps, po, pm = (P3m(*v, S9) for v in (A, B, C, D, S, O, M))
     s += [lb((pa[0] - .08, pa[1] + .02), "$A$", "south east"), lb((pb[0] + .1, pb[1] - .02), "$B$", "north west"),
-          lb((pc[0] + .08, pc[1]), "$C$", "west"), lb((pd[0] - .08, pd[1]), "$D$", "east"),
+          lb((pc[0] + .08, pc[1]), "$C$", "west"), lb((pd[0] - .06, pd[1] + .04), "$D$", "south east"),
           lb((ps[0], ps[1] + .08), "$S$", "south"), lb((po[0] + .05, po[1] - .06), "$O$", "north west"),
           lb((pm[0], pm[1] - .1), "$M$", "north")]
-    a0, b0 = P3(*A0, S9), P3(*B0, S9)
+    a0, b0 = P3m(*A0, S9), P3m(*B0, S9)
     s += [lb(((a0[0] + b0[0]) / 2, a0[1] - .08), "$8$ m", "north"),
-          lb(P3(c + .25, c / 2, 0, S9), "$8$ m", "north west"),
-          lb((a0[0] - .1, P3(0, 0, hm / 2, S9)[1]), "$2{,}5$ m", "east"),
+          lb(P3m(c + .25, c / 2, 0, S9), "$8$ m", "north west"),
+          lb((a0[0] - .1, P3m(0, 0, hm / 2, S9)[1]), "$2{,}5$ m", "east"),
           r"\node[lab,text=otOrange!75!black,anchor=south east] at %s {$SO = 3$ m};" % P((ps[0] - .22, ps[1] - .02))]
     if corrige:
         # triangle SOM en vraie grandeur (rectangle en O), à droite du dessin
-        x0, y0, k = P3(c, c, 0, S9)[0] + .75, .25, .36
+        x0, y0, k = P3m(c, c, 0, S9)[0] + 1.25, .25, .36  # 30/11 : plus à droite, loin du « 8 m » de la profondeur
         o_, m_, s_ = (x0, y0), (x0 + 4 * k, y0), (x0, y0 + 3 * k)
         s += [r"\fill[otGreen!18] %s -- %s -- %s -- cycle;" % (P(o_), P(m_), P(s_)),
               r"\draw[otGreenDark,line width=.9pt] %s -- %s -- %s -- cycle;" % (P(o_), P(m_), P(s_))]
@@ -1563,3 +1574,253 @@ def marees(corrige):
 
 FIGURES["brevet_3e_s10_marees"] = marees(False)
 FIGURES["brevet_3e_s10_marees_corrige"] = marees(True)
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (30/11)
+ORANGE = "otOrange!85!black"
+_N, _G = "otNavy", "otGreenDark"
+
+
+def _f(v):
+    s = ("%.3f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _chaine(lignes, fleches=True, dy=1.0, larg=6.6):
+    """Cadres empilés : les étapes d'un calcul (flèches entre les cadres si fleches)."""
+    s = []
+    for k, (txt, c) in enumerate(lignes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center,minimum width=%scm] (b%d) at (0,%s) {%s};"
+                 % (c, _f(larg), k, _f(-k * dy), txt))
+        if fleches and k:
+            s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (b%d.south) -- (b%d.north);" % (k - 1, k))
+    return _tz(*s)
+
+
+def _table(rows, w0=2.6, w=1.0, h=.62, fonds=None, coul=None):
+    fonds, coul = fonds or {}, coul or {}
+    nr, nc = len(rows), len(rows[0])
+    X = [0] + [w0 + k * w for k in range(nc)]
+    W = X[-1]
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (_f(W), _f(-h))]
+    for (i, j), c in fonds.items():
+        s.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (c, _f(X[j]), _f(-i * h), _f(X[j + 1]), _f(-(i + 1) * h)))
+    s.append(r"\draw[otNavy!55,line width=.6pt] (0,0) rectangle (%s,%s);" % (_f(W), _f(-nr * h)))
+    for i in range(1, nr):
+        s.append(r"\draw[otNavy!55,line width=.6pt] (0,%s) -- (%s,%s);" % (_f(-i * h), _f(W), _f(-i * h)))
+    for x in X[1:-1]:
+        s.append(r"\draw[otNavy!55,line width=.6pt] (%s,0) -- (%s,%s);" % (_f(x), _f(x), _f(-nr * h)))
+    for i, row in enumerate(rows):
+        for j, t in enumerate(row):
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (coul.get((i, j), "otInk"), _f((X[j] + X[j + 1]) / 2), _f(-(i + .5) * h), t))
+    return s, W, nr * h
+
+
+def _tableau(rows, legende=None, **kw):
+    s, W, H = _table(rows, **kw)
+    if legende:
+        s.append(r"\node[anchor=north,text=otInk] at (%s,%s) {%s};" % (_f(W / 2), _f(-H - .15), legende))
+    return _tz(*s)
+
+
+def _accolade(x1, x2, y, txt, c):
+    return [r"\draw[%s,line width=.6pt] (%s,%s) -- (%s,%s) -- (%s,%s) -- (%s,%s);" % (c, _f(x1), _f(y), _f(x1), _f(y + .12), _f(x2), _f(y + .12), _f(x2), _f(y)),
+            r"\node[anchor=south,text=%s,font=\otRegular\fontsize{9}{11}\selectfont] at (%s,%s) {%s};" % (c, _f((x1 + x2) / 2), _f(y + .17), txt)]
+
+
+def _fracbar(n, groupes, legende, w=6.0, h=.6, cell_txt=None):
+    """Barre partagée en n cases égales ; groupes = (nombre de cases, remplissage, étiquette, couleur)."""
+    c = w / n
+    s, k = [], 0
+    for cnt, fill, lab, col in groupes:
+        if fill:
+            s.append(r"\fill[%s] (%s,0) rectangle (%s,%s);" % (fill, _f(k * c), _f((k + cnt) * c), _f(h)))
+        if lab:
+            s += _accolade(k * c + .03, (k + cnt) * c - .03, h + .1, lab, col)
+        k += cnt
+    s.append(r"\draw[otNavy,line width=.8pt] (0,0) rectangle (%s,%s);" % (_f(w), _f(h)))
+    for i in range(1, n):
+        s.append(r"\draw[otNavy,line width=.5pt] (%s,0) -- (%s,%s);" % (_f(i * c), _f(i * c), _f(h)))
+    if cell_txt:
+        for i in range(n):
+            s.append(r"\node[text=otInk,font=\otRegular\fontsize{9}{10}\selectfont] at (%s,%s) {%s};" % (_f((i + .5) * c), _f(h / 2), cell_txt))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-.15) {%s};" % (_f(w / 2), legende))
+    return _tz(*s)
+
+
+def _barre_val(total, segs, marques, legende, w=8.0, h=.55):
+    """Barre de 0 à total ; segs = (début, fin, remplissage, étiquette au-dessus, couleur) ; marques sous la barre."""
+    u = w / total
+    s = []
+    for a, b, fill, lab, col in segs:
+        s.append(r"\fill[%s] (%s,0) rectangle (%s,%s);" % (fill, _f(a * u), _f(b * u), _f(h)))
+        s.append(r"\draw[otNavy,line width=.5pt] (%s,0) -- (%s,%s) (%s,0) -- (%s,%s);" % (_f(a * u), _f(a * u), _f(h), _f(b * u), _f(b * u), _f(h)))
+        if lab:
+            s += _accolade(a * u + .03, b * u - .03, h + .1, lab, col)
+    s.append(r"\draw[otNavy,line width=.8pt] (0,0) rectangle (%s,%s);" % (_f(w), _f(h)))
+    for v, t in marques:
+        s.append(r"\draw[otInk,line width=.6pt] (%s,0) -- (%s,-.1);" % (_f(v * u), _f(v * u)))
+        s.append(r"\node[anchor=north,text=otInk,font=\otRegular\fontsize{9}{10}\selectfont] at (%s,-.13) {%s};" % (_f(v * u), t))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-.65) {%s};" % (_f(w / 2), legende))
+    return _tz(*s)
+
+
+def _horloges(minutes, legende, R=.72, gap=.55):
+    s = []
+    for k, m in enumerate(minutes):
+        cx = k * (2 * R + gap)
+        if m >= 60:
+            s.append(r"\fill[otGreen!35] (%s,0) circle (%s);" % (_f(cx), _f(R)))
+        elif m > 0:
+            s.append(r"\fill[otGreen!35] (%s,0) -- ++(90:%s) arc (90:%s:%s) -- cycle;" % (_f(cx), _f(R), _f(90 - 6 * m), _f(R)))
+        s.append(r"\draw[otNavy,line width=.9pt] (%s,0) circle (%s);" % (_f(cx), _f(R)))
+        for i in range(12):
+            a = 90 - 30 * i
+            s.append(r"\draw[otNavy,line width=.6pt] ($(%s,0)+(%s:%s)$) -- ($(%s,0)+(%s:%s)$);" % (_f(cx), a, _f(R * .82), _f(cx), a, _f(R)))
+        s.append(r"\fill[otNavy] (%s,0) circle (1.6pt);" % _f(cx))
+        s.append(r"\node[anchor=north,text=otGreenDark] at (%s,%s) {$%d$ min};" % (_f(cx), _f(-R - .1), m))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,%s) {%s};" % (_f((len(minutes) - 1) * (2 * R + gap) / 2), _f(-R - .65), legende))
+    return _tz(*s)
+
+
+def _droite(a, b, u, pas, points, legende, ligne=None):
+    """Droite graduée de a à b ; points = (valeur, couleur, étiquette au-dessus ou None) ; ligne = (valeur, texte)."""
+    X = lambda v: (v - a) * u
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (%s,0) -- (%s,0);" % (_f(-.2), _f(X(b) + .3))]
+    v = a
+    while v <= b + 1e-9:
+        s.append(r"\draw[otInk,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(X(v)), _f(X(v))))
+        s.append(r"\node[anchor=north,text=otInk,font=\otRegular\fontsize{9}{10}\selectfont] at (%s,-.14) {$%s$};" % (_f(X(v)), _f(v)))
+        v += pas
+    if ligne:
+        lv, lt = ligne
+        s.append(r"\draw[%s,line width=1pt,dash pattern=on 3pt off 2pt] (%s,-.05) -- (%s,.75);" % (ORANGE, _f(X(lv)), _f(X(lv))))
+        s.append(r"\node[anchor=south,text=%s] at (%s,.8) {%s};" % (ORANGE, _f(X(lv)), lt))
+    for pv, c, lab in points:
+        s.append(r"\fill[%s] (%s,.25) circle (2.6pt);" % (c, _f(X(pv))))
+        if lab:
+            s.append(r"\node[anchor=south,text=%s] at (%s,.38) {%s};" % (c, _f(X(pv)), lab))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-.7) {%s};" % (_f(X((a + b) / 2)), legende))
+    return _tz(*s)
+
+
+# ------------------------------------------------------------------ cours et fiche
+FIGURES["tr_cours_fractions"] = _fracbar(6, [(4, "otSky", r"$\dfrac{2}{3} = \dfrac{4}{6}$", _N), (1, "otGreen!35", r"$\dfrac{1}{6}$", _G), (1, None, "", "")],
+                                          r"$\dfrac{4}{6} + \dfrac{1}{6} = \dfrac{5}{6}$")
+FIGURES["tr_cours_pourcentages"] = _barre_val(80, [(0, 8, "otGreen!45", r"$10\,\%$", _G), (8, 12, "otGreen!25", r"$5\,\%$", _G)],
+                                               [(0, "$0$"), (8, "$8$"), (12, "$12$"), (80, "$80$")], r"$15\,\%$ de $80$ : $10\,\% + 5\,\% = 8 + 4 = 12$", w=8.4)
+FIGURES["tr_cours_durees"] = _horloges([60, 45], r"1 h 45 min $= 1 + \dfrac{45}{60} = 1{,}75$ h")
+FIGURES["tr_cours_mediane"] = _droite(0, 12, .55, 1, [(2, _N, None), (4, _N, None), (5, _G, r"médiane $5$"), (8, _N, None), (11, _N, None)],
+                                      r"rangées : $2$ ; $4$ ; $5$ ; $8$ ; $11$ : la valeur du milieu est $5$")
+FIGURES["tr_fiche_evolutions"] = _chaine([
+    (r"hausse de $t\,\%$ : $\times \left(1 + \dfrac{t}{100}\right)$\\$50$ € augmentés de $12\,\%$ : $50 \times 1{,}12 = 56$ €", _G),
+    (r"baisse de $t\,\%$ : $\times \left(1 - \dfrac{t}{100}\right)$\\$40$ € baissés de $25\,\%$ : $40 \times 0{,}75 = 30$ €", ORANGE)], fleches=False, dy=1.5, larg=6.8)
+FIGURES["tr_fiche_durees"] = FIGURES["tr_cours_durees"]
+
+# ------------------------------------------------------------------ sujet 01
+FIGURES["brevet_3e_s01_tr_q1"] = _chaine([(r"$3 \times 5 = 15$ : la multiplication d’abord", _N), (r"$-7 + 15 = 8$", _G)], larg=5.8)
+FIGURES["brevet_3e_s01_tr_q2"] = FIGURES["tr_cours_fractions"]
+FIGURES["brevet_3e_s01_tr_q6"] = FIGURES["tr_cours_pourcentages"]
+FIGURES["brevet_3e_s01_tr_q8"] = _horloges([15], r"$0{,}25$ h $= \dfrac{1}{4}$ h $= 15$ min")
+FIGURES["brevet_3e_s01_tr_q12"] = _chaine([(r"$168 = 2^3 \times 3 \times 7$ ; $126 = 2 \times 3^2 \times 7$", _N),
+                                 (r"plus grand diviseur commun : $2 \times 3 \times 7 = 42$", _N),
+                                 (r"$42$ carnets : $168 \div 42 = 4$ bleues, $126 \div 42 = 3$ blanches", _G)], larg=7.4)
+FIGURES["brevet_3e_s01_tr_q27"] = _chaine([(r"$P(RB) = \dfrac{3}{4} \times \dfrac{1}{4} = \dfrac{3}{16}$", _N), (r"$P(BR) = \dfrac{1}{4} \times \dfrac{3}{4} = \dfrac{3}{16}$", _N),
+                                 (r"$P = \dfrac{3}{16} + \dfrac{3}{16} = \dfrac{6}{16} = \dfrac{3}{8}$", _G)], dy=1.35, larg=5.8)
+# ------------------------------------------------------------------ sujet 02
+FIGURES["brevet_3e_s02_tr_q2"] = _chaine([(r"diviser par $\dfrac{9}{10}$, c’est multiplier par $\dfrac{10}{9}$", _N),
+                                (r"$\dfrac{3}{5} \times \dfrac{10}{9} = \dfrac{30}{45} = \dfrac{2}{3}$", _G)], dy=1.35, larg=6.4)
+FIGURES["brevet_3e_s02_tr_q7"] = _barre_val(56, [(0, 50, "otSky", r"$50$ €", _N), (50, 56, "otGreen!45", r"$+\,6$", _G)],
+                                  [(0, "$0$"), (50, "$50$"), (56, "$56$")], r"$12\,\%$ de $50$ € : $6$ € ; nouveau prix : $56$ €")
+FIGURES["brevet_3e_s02_tr_q9"] = _chaine([(r"$1$ m³ $= 1\,000$ L", _N), (r"$2{,}4 \times 1\,000 = 2\,400$ L", _G)], larg=5.0)
+FIGURES["brevet_3e_s02_tr_q16"] = _chaine([(r"$90\,\%$ de $320\pi$ : $288\pi \approx 904{,}8$ mL", _N),
+                                 (r"à $50$ mL par seconde : $904{,}8 \div 50 \approx 18{,}1$ s", _G)], larg=6.6)
+FIGURES["brevet_3e_s02_tr_q20"] = _tableau([["côté $c$", "$10$", "$15$", "$20$", "$25$"], ["périmètre $4c$", "$40$", "$60$", "$80$", "$100$"]],
+                                 r"somme : $40 + 60 + 80 + 100 = 280$", w0=2.8, w=.9)
+FIGURES["brevet_3e_s02_tr_q28"] = _chaine([(r"dépense : $100 \times 2 = 200$ points", ORANGE), (r"gains : $50 \times 6 = 300$ points", _N),
+                                 (r"bilan : $300 - 200 = 100$ points", _G)], larg=5.6)
+# ------------------------------------------------------------------ sujet 03
+FIGURES["brevet_3e_s03_tr_q1"] = _chaine([(r"$(-3) \times (-4) = 12$ : même signe, positif", _N), (r"$12 + 2 = 14$", _G)], larg=5.8)
+FIGURES["brevet_3e_s03_tr_q2"] = _fracbar(12, [(5, "otGreen!35", r"$\dfrac{5}{12}$", _G), (4, "otOrange!30", r"$-\dfrac{4}{12}$", ORANGE), (3, None, "", "")],
+                                r"$\dfrac{3}{4} - \dfrac{1}{3} = \dfrac{9}{12} - \dfrac{4}{12} = \dfrac{5}{12}$", w=6.6)
+FIGURES["brevet_3e_s03_tr_q7"] = _barre_val(40, [(0, 30, "otGreen!35", r"$30$ €", _G), (30, 40, "otOrange!30", r"$-\,10$", ORANGE)],
+                                  [(0, "$0$"), (30, "$30$"), (40, "$40$")], r"$25\,\% = \dfrac{1}{4}$ : $40 \div 4 = 10$ ; nouveau prix : $30$ €")
+FIGURES["brevet_3e_s03_tr_q12"] = _chaine([(r"aide : $0{,}15 \times 12\,600 = 1\,890$ €", _N), (r"reste : $12\,600 - 1\,890 = 10\,710$ €", _N),
+                                 (r"par élève : $10\,710 \div 45 = 238$ €", _G)], larg=5.8)
+FIGURES["brevet_3e_s03_tr_q14"] = _chaine([(r"$10\,710 \div 40 = 267{,}75$ € par élève", _N),
+                                 (r"$\dfrac{267{,}75 - 238}{238} = 0{,}125$ : hausse de $12{,}5\,\%$", _G)], dy=1.25, larg=6.2)
+FIGURES["brevet_3e_s03_tr_q26"] = _barre_val(48, [(0, 18, "otGreen!35", r"Musée : $18$", _G)], [(0, "$0$"), (18, "$18$"), (48, "$48$ élèves")],
+                                   r"$\dfrac{18}{48} = 0{,}375 = 37{,}5\,\%$")
+# ------------------------------------------------------------------ sujet 04
+FIGURES["brevet_3e_s04_tr_q2"] = _chaine([(r"$\dfrac{2 \times 15}{5 \times 4} = \dfrac{30}{20}$", _N), (r"on simplifie par $10$ : $\dfrac{30}{20} = \dfrac{3}{2}$", _G)], dy=1.3, larg=5.4)
+FIGURES["brevet_3e_s04_tr_q10"] = _droite(6, 16, .6, 2, [(8, _N, None), (10, _N, None), (12, _N, None), (14, _N, None), (11, _G, r"moyenne $11$")],
+                                r"$\dfrac{8 + 12 + 10 + 14}{4} = \dfrac{44}{4} = 11$")
+FIGURES["brevet_3e_s04_tr_q13"] = _chaine([(r"jardin : $12 \times 9 = 108$ m²", _N), (r"pelouse : $108 - 27 = 81$ m²", _G)], larg=5.0)
+FIGURES["brevet_3e_s04_tr_q15"] = _chaine([(r"périmètre : $2 \times (12 + 9) = 42$ m", _N), (r"$42 \div 10 = 4{,}2$ : il faut $5$ rouleaux", _G)], larg=5.6)
+FIGURES["brevet_3e_s04_tr_q17"] = _chaine([(r"$12$ mm de pluie : $12$ L par m²", _N), (r"toit de $60$ m² : $60 \times 12 = 720$ L", _G)], larg=5.6)
+FIGURES["brevet_3e_s04_tr_q28"] = _chaine([(r"$(x - 3)(x + 3) = 0$", _N), (r"$x - 3 = 0$ ou $x + 3 = 0$", _N), (r"$x = 3$ ou $x = -3$", _G)], larg=5.0)
+# ------------------------------------------------------------------ sujet 05
+FIGURES["brevet_3e_s05_tr_q2"] = _fracbar(8, [(7, "otGreen!35", r"$7 \times 8 = 56$", _G), (1, None, "", "")], r"$64 \div 8 = 8$, puis $7 \times 8 = 56$", cell_txt="$8$")
+FIGURES["brevet_3e_s05_tr_q7"] = _fracbar(10, [(3, "otGreen!35", r"$30\,\% = 75$", _G), (7, None, "", "")], r"chaque case : $10\,\%$ de $250$, soit $25$",
+                                w=7.0, cell_txt="$25$")
+FIGURES["brevet_3e_s05_tr_q9"] = FIGURES["tr_cours_durees"]
+FIGURES["brevet_3e_s05_tr_q11"] = _tableau([["formule", "A", "B", "C"], ["prix de $3$ concerts", "$45$ €", "$50$ €", "$60$ €"]],
+                                 r"pour $3$ concerts, la formule A est la moins chère", w0=3.2, w=1.3, fonds={(1, 1): "otGreen!30"})
+FIGURES["brevet_3e_s05_tr_q22"] = _chaine([(r"$4\,200 + 6\,800 + 5\,400$", _N), (r"total : $16\,400$ spectateurs", _G)], larg=5.0)
+FIGURES["brevet_3e_s05_tr_q30"] = _chaine([(r"recette : $500 \times 2 = 1\,000$ €", _N), (r"lots : $300 + 9 \times 40 + 40 \times 5 = 860$ €", ORANGE),
+                                 (r"bénéfice : $1\,000 - 860 = 140$ €", _G)], larg=6.2)
+# ------------------------------------------------------------------ sujet 06
+FIGURES["brevet_3e_s06_tr_q2"] = _fracbar(7, [(4, "otGreen!35", r"$\dfrac{4}{7}$", _G), (3, "otOrange!30", r"$-\dfrac{3}{7}$", ORANGE)],
+                                r"$1 = \dfrac{7}{7}$, donc $1 - \dfrac{3}{7} = \dfrac{4}{7}$")
+FIGURES["brevet_3e_s06_tr_q10"] = _barre_val(1, [(0, .35, "otOrange!30", r"$0{,}35$", ORANGE), (.35, 1, "otGreen!35", r"contraire : $0{,}65$", _G)],
+                                   [(0, "$0$"), (.35, "$0{,}35$"), (1, "$1$")], r"$P(\text{contraire}) = 1 - 0{,}35 = 0{,}65$")
+FIGURES["brevet_3e_s06_tr_q12"] = _barre_val(112, [(0, 100.8, "otGreen!35", r"$90\,\%$ : $100{,}8$ L", _G)], [(0, "$0$"), (112, "$112$ L")],
+                                   r"$0{,}9 \times 112 = 100{,}8$ L")
+FIGURES["brevet_3e_s06_tr_q16"] = _tableau([["durée (min)", "$0$", "$20$", "$40$", "$60$"], ["bactéries", r"$5\,000$", r"$10\,000$", r"$20\,000$", r"$40\,000$"]],
+                                 r"le nombre double toutes les $20$ minutes", w0=2.5, w=1.35)
+FIGURES["brevet_3e_s06_tr_q20"] = _chaine([(r"longueur réelle : $0{,}015$ mm, grossie $400$ fois", _N), (r"sur l’image : $0{,}015 \times 400 = 6$ mm", _G)], larg=6.2)
+FIGURES["brevet_3e_s06_tr_q27"] = _tableau([["passages", "$7$", "$8$"], ["$n$", r"$640\,000$", r"$1\,280\,000$"], [r"$n > 1\,000\,000$ ?", "non", "oui"]],
+                                 r"arrêt après $8$ passages : $t = 8 \times 20 = 160$ min", w0=3.2, w=1.9, fonds={(2, 2): "otGreen!30"})
+# ------------------------------------------------------------------ sujet 07
+FIGURES["brevet_3e_s07_tr_q7"] = _barre_val(63, [(0, 60, "otSky", r"$60$ €", _N), (60, 63, "otGreen!45", r"$+\,3$", _G)], [(0, "$0$"), (63, "$63$")],
+                                  r"$5\,\%$ de $60$ € : $3$ € ; nouveau prix : $63$ €")
+FIGURES["brevet_3e_s07_tr_q9"] = _horloges([60, 60, 20], r"2 h 20 min $= 60 + 60 + 20 = 140$ min")
+FIGURES["brevet_3e_s07_tr_q11"] = _chaine([(r"centre à $27$ m du sol, rayon $25$ m", _N), (r"plus bas : $27 - 25 = 2$ m ; plus haut : $27 + 25 = 52$ m", _G)], larg=6.6)
+FIGURES["brevet_3e_s07_tr_q14"] = _chaine([(r"$60^\circ = \dfrac{60}{360} = \dfrac{1}{6}$ de tour", _N), (r"$\dfrac{1}{6} \times 10$ min $= \dfrac{10}{6}$ min $=$ 1 min 40 s", _G)],
+                                dy=1.35, larg=6.0)
+FIGURES["brevet_3e_s07_tr_q24"] = _chaine([(r"cône : $36\pi$ cm³ ; demi-boule : $18\pi$ cm³", _N), (r"total : $36\pi + 18\pi = 54\pi \approx 169{,}6$ cm³", _G)], larg=6.2)
+FIGURES["brevet_3e_s07_tr_q28"] = _fracbar(20, [(2, "otGreen!60", "gros lot", _G), (6, "otGreen!25", "petit lot", _G), (12, None, "rien", "otMuted")],
+                                 r"$2 + 6 = 8$ canards gagnants sur $20$ : $P = \dfrac{8}{20} = \dfrac{2}{5}$", w=7.0)
+# ------------------------------------------------------------------ sujet 08
+FIGURES["brevet_3e_s08_tr_q2"] = _fracbar(8, [(3, "otGreen!45", r"$\dfrac{3}{8}$", _G), (3, "otGreen!22", r"$\dfrac{3}{8}$", _G), (2, None, "", "")],
+                                r"$\dfrac{3}{4} = \dfrac{6}{8}$ contient $2$ fois $\dfrac{3}{8}$ : $\dfrac{3}{4} \div \dfrac{3}{8} = 2$")
+FIGURES["brevet_3e_s08_tr_q7"] = _fracbar(4, [(3, "otGreen!35", r"$18$ élèves", _G), (1, None, "", "")], r"$\dfrac{18}{24} = \dfrac{3}{4} = 75\,\%$", cell_txt="$6$")
+FIGURES["brevet_3e_s08_tr_q8"] = _tableau([["masse (kg)", "$3$", "$1$", "$5$"], ["prix (€)", "$7{,}20$", "$2{,}40$", "$12$"]],
+                                r"on divise par $3$, puis on multiplie par $5$", w0=2.4, w=1.2, fonds={(1, 3): "otGreen!30"})
+FIGURES["brevet_3e_s08_tr_q14"] = _chaine([(r"10 h 15 $+$ 54 min $=$ 10 h 69", _N), (r"$69$ min $=$ 1 h 09 : arrivée à 11 h 09", _G)], larg=5.6)
+FIGURES["brevet_3e_s08_tr_q22"] = _chaine([(r"somme des $11$ temps : $283 + 292 = 575$ min", _N), (r"moyenne : $575 \div 11 \approx 52{,}3$ min", _G)], larg=6.0)
+FIGURES["brevet_3e_s08_tr_q24"] = _droite(40, 68, .25, 5, [(t, _G if t < 52.3 else _N, None) for t in (42, 45, 47, 48, 50, 51, 53, 55, 58, 60, 66)],
+                                r"$6$ temps sur $11$ sous la moyenne : plus de la moitié", ligne=(52.27, r"moyenne $\approx 52{,}3$"))
+# ------------------------------------------------------------------ sujet 09
+FIGURES["brevet_3e_s09_tr_q3"] = _chaine([(r"$10^{-3} = \dfrac{1}{1\,000}$", _N), (r"$4{,}5 \div 1\,000 = 0{,}004\,5$", _G)], dy=1.2, larg=5.0)
+FIGURES["brevet_3e_s09_tr_q7"] = _chaine([(r"$0{,}25 = \dfrac{1}{4}$", _N), (r"$120 \times 0{,}25 = 120 \div 4 = 30$ €", _G)], dy=1.2, larg=5.4)
+FIGURES["brevet_3e_s09_tr_q14"] = _chaine([(r"production : $27 \times 150 = 4\,050$ kWh", _N), (r"économie : $4\,050 \times 0{,}25 = 1\,012{,}50$ €", _G)], larg=6.2)
+FIGURES["brevet_3e_s09_tr_q16"] = _tableau([["offre", "A", "B"], ["abonnement", "$12$ €", "$18$ €"], ["prix du kWh", "$0{,}22$ €", "$0{,}19$ €"],
+                                  ["pour $300$ kWh", "$78$ €", "$75$ €"]], r"pour $300$ kWh, l’offre B est la moins chère", w0=3.0, w=1.5,
+                                 fonds={(3, 2): "otGreen!30"})
+FIGURES["brevet_3e_s09_tr_q25"] = _chaine([(r"une face : $\dfrac{8 \times 5}{2} = 20$ m²", _N), (r"quatre faces : $4 \times 20 = 80$ m²", _N),
+                                 (r"$80 \div 12 \approx 6{,}67$ : il faut $7$ rouleaux", _G)], dy=1.15, larg=5.8)
+FIGURES["brevet_3e_s09_tr_q30"] = _barre_val(3320, [(0, 1210, "otGreen!35", r"hiver : $1\,210$", _G)], [(0, "$0$"), (3320, r"$3\,320$ kWh")],
+                                   r"$\dfrac{1\,210}{3\,320} \times 100 \approx 36{,}45\,\%$")
+# ------------------------------------------------------------------ sujet 10
+FIGURES["brevet_3e_s10_tr_q1"] = _chaine([(r"$5 \times (-2) = -10$ : la multiplication d’abord", _N), (r"$-8 + (-10) = -18$", _G)], larg=6.0)
+FIGURES["brevet_3e_s10_tr_q2"] = _fracbar(12, [(2, "otGreen!35", r"$\dfrac{2}{12}$", _G), (3, "otOrange!30", r"$-\dfrac{3}{12}$", ORANGE), (7, None, "", "")],
+                                r"$\dfrac{5}{12} - \dfrac{3}{12} = \dfrac{2}{12} = \dfrac{1}{6}$", w=6.6)
+FIGURES["brevet_3e_s10_tr_q7"] = _chaine([(r"$4$ cm sur la carte : $4 \times 25\,000 = 100\,000$ cm", _N), (r"$100\,000$ cm $= 1\,000$ m $= 1$ km", _G)], larg=6.4)
+FIGURES["brevet_3e_s10_tr_q14"] = _chaine([(r"$152{,}25$ m en $2$ min", _N), (r"$1$ h $= 30 \times 2$ min : $152{,}25 \times 30 \approx 4\,567{,}5$ m", _G)], larg=6.4)
+FIGURES["brevet_3e_s10_tr_q19"] = _chaine([(r"$t = \dfrac{3\,335{,}8}{14{,}816} \approx 225$ h", _N), (r"$225 = 9 \times 24 + 9$ : $9$ jours et $9$ heures", _G)], dy=1.25, larg=5.8)
+FIGURES["brevet_3e_s10_tr_q28"] = _chaine([(r"pleine mer : $6$ m ; basse mer : $1$ m", _N), (r"marnage : $6 - 1 = 5$ m", _G)], larg=5.4)

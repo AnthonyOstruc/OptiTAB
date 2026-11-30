@@ -55,8 +55,10 @@
           }"
         >
           <div class="card-badge-area">
+            <!-- « Recommandé » et non « Le plus populaire » : au 2026-11-30, aucun
+                 abonnement Accompagné en base, la mention aurait été fausse. -->
             <span v-if="card.recommended" class="badge badge-popular">
-              Le plus populaire
+              Recommandé
             </span>
             <span v-if="card.savings" class="badge badge-savings">
               Économise {{ card.savings }}%

@@ -54,3 +54,6 @@ Programme de 4e (cycle 4) : vocabulaire (expérience aléatoire, issue, événem
 
 ## Passe finale — 18/11 09 h 05
 21 exercices, 187 contrôles justes, aucune faute dans le texte. Schéma 3139 (roue de la kermesse, énoncé et corrigé) : l'énoncé parle de « huit secteurs blancs » mais la moitié étaient bleu pâle → tous blancs. 45 schémas relus (comptes des boules, angles, cartes).
+
+## Transition texte → images — 30/11 13 h 03
+Doublon retiré : 3134 (même démarche que 3125 : tirage dans un sac, probabilités, somme égale à 1, contraire, contenu modifié). 100 erreurs fréquentes, 93 méthodes et 3 étapes ajoutées ; 30 figures nouvelles : 29 dans les corrigés (issues favorables en vert dans les urnes, dés, roues, jeux de cartes et arbres, échelle des probabilités, bandes de 100 % et de 1, bandes d'effectifs, diagramme des faces paires, tableau à double entrée complété, cible hors du grand disque) et 1 dans le cours (somme des probabilités). Bilan : 20 exercices, 120 questions, 0,41 image/question, 302 car./question, 75 % d'énoncés illustrés, cours 8 328 car. et 9 figures. verif_281 : 187 contrôles justes.

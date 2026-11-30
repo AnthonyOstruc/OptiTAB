@@ -1,8 +1,9 @@
-import { vitrineFaq, vitrineMatieres, vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout, chiffresMatiere } from '@/config/vitrineContent.js'
+import { vitrineFaq, vitrineFaqTarifs, vitrineMatieres, vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout, chiffresMatiere } from '@/config/vitrineContent.js'
 import { FREE_RESOURCES_FAQ_BY_ROUTE } from '@/config/freeResourcesAuthority'
 import { getManualSeoOverrideByPath } from '@/config/manualSeoOverrides'
 import { FAQ as BIO_LANDING_FAQ } from '@/config/bioLandingContent'
 import { cheminCanonique, urlCanonique } from '@/config/pagesStatiques'
+import { coursFaq, coursMatieres, coursPrixDepart, coursSeoDescription, coursSeoTitre } from '@/config/vitrineCoursParticuliers'
 
 const DEFAULT_SITE_NAME = 'OptiTAB'
 const DEFAULT_TITLE = 'Plateforme de maths & cours particuliers en ligne'
@@ -580,6 +581,99 @@ export function setPageSeo({
   }
 }
 
+// Page Tarifs : une fiche « Product » (l'abonnement OptiTAB) avec une offre par formule,
+// ajoutée au graphe de la page quand les prix arrivent du serveur. Ce sont donc toujours
+// les prix affichés, y compris dans la version relevée pour Google (instantanes.mjs).
+// Le graphe est réécrit à chaque changement de page : rien à retirer en partant.
+const UNITES_PERIODE = { daily: 'DAY', weekly: 'WEE', monthly: 'MON', yearly: 'ANN' }
+
+export function ajouterOffresJsonLd(offres) {
+  if (typeof document === 'undefined' || !Array.isArray(offres) || offres.length === 0) return
+  const script = document.getElementById('seo-jsonld')
+  if (!script) return
+  try {
+    const donnees = JSON.parse(script.textContent || '{}')
+    const graphe = Array.isArray(donnees['@graph']) ? donnees['@graph'] : []
+    const page = urlCanonique(toAbsoluteUrl('/tarifs'))
+    const id = `${page}#formules`
+    const montant = (valeur) => Number(valeur || 0).toFixed(2)
+    const prix = offres.map((offre) => Number(offre.prix || 0))
+    const fiche = {
+      '@type': 'Product',
+      '@id': id,
+      name: `Abonnement ${DEFAULT_SITE_NAME}`,
+      description: vitrineSeoTarifs.description,
+      url: page,
+      image: toAbsoluteUrl(DEFAULT_IMAGE_PATH),
+      brand: { '@type': 'Brand', name: DEFAULT_SITE_NAME },
+      category: 'Cours en ligne',
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'EUR',
+        lowPrice: montant(Math.min(...prix)),
+        highPrice: montant(Math.max(...prix)),
+        offerCount: offres.length,
+        offers: offres.map((offre) => {
+          const unite = offre.type === 'abonnement' ? UNITES_PERIODE[offre.periode] : ''
+          return {
+            '@type': 'Offer',
+            name: offre.titre,
+            ...(offre.pourQui ? { description: offre.pourQui } : {}),
+            price: montant(offre.prix),
+            priceCurrency: 'EUR',
+            availability: 'https://schema.org/InStock',
+            url: id,
+            seller: { '@id': `${getSiteBaseUrl()}/#organization` },
+            ...(unite
+              ? {
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    price: montant(offre.prix),
+                    priceCurrency: 'EUR',
+                    referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: unite }
+                  }
+                }
+              : {})
+          }
+        })
+      }
+    }
+    donnees['@graph'] = [...graphe.filter((noeud) => noeud?.['@id'] !== id), fiche]
+    script.textContent = JSON.stringify(donnees)
+  } catch (_) {
+    // Jamais bloquant.
+  }
+}
+
+// Fiche « service » des cours particuliers : matières, public, prix de départ à l'heure.
+function buildCoursParticuliersJsonLd() {
+  const siteUrl = getSiteBaseUrl()
+  return {
+    '@type': 'Service',
+    '@id': `${siteUrl}/cours-particuliers/#service`,
+    name: 'Cours particuliers en ligne',
+    serviceType: 'Cours particuliers',
+    description: coursSeoDescription,
+    url: `${siteUrl}/cours-particuliers/`,
+    provider: { '@id': `${siteUrl}/#organization` },
+    areaServed: { '@type': 'Country', name: 'France' },
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${siteUrl}/cours-particuliers/`, name: 'En ligne, en visio' },
+    audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+    knowsAbout: coursMatieres.map((m) => m.nom),
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'EUR',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        minPrice: coursPrixDepart,
+        priceCurrency: 'EUR',
+        unitCode: 'HUR',
+        unitText: 'heure'
+      }
+    }
+  }
+}
+
 // Une fiche Course par matière de l'accueil (liste « tout sur une page » de Google).
 function buildMatieresJsonLd() {
   const siteUrl = getSiteBaseUrl()
@@ -632,10 +726,11 @@ const ROUTE_SEO = {
     })()
   },
   CoursParticuliers: {
-    title: 'Cours particuliers en ligne : maths, physique-chimie, informatique | OptiTAB',
-    description:
-      'Cours particuliers en visio avec Anthony, ingénieur ISAE-SUPAERO, du collège à la prépa. Premier échange gratuit, sans engagement, dès 30 € de l’heure.',
-    canonicalPath: '/cours-particuliers'
+    title: coursSeoTitre,
+    description: coursSeoDescription,
+    canonicalPath: '/cours-particuliers',
+    // Les questions affichées sur la page, et la fiche du service avec son prix de départ.
+    jsonLdGraph: [buildFaqJsonLd(coursFaq), buildCoursParticuliersJsonLd()].filter(Boolean)
   },
   FreeCourses: {
     title: 'Cours de maths gratuits du college a la prepa | OptiTAB',
@@ -707,7 +802,11 @@ const ROUTE_SEO = {
   TarifsPage: {
     title: vitrineSeoTarifs.titre,
     description: vitrineSeoTarifs.description,
-    canonicalPath: '/tarifs'
+    canonicalPath: '/tarifs',
+    breadcrumbLabel: 'Tarifs',
+    // Les questions affichées sur la page. La fiche des formules et de leurs prix
+    // est ajoutée au chargement des prix (ajouterOffresJsonLd).
+    faq: vitrineFaqTarifs
   },
   GoogleAdsLanding: {
     title: 'Plateforme de maths en ligne — Cours, fiches et exercices corriges | OptiTAB',
@@ -770,11 +869,38 @@ const ROUTE_SEO = {
       }
     ]
   },
-  CGV: { title: 'Conditions générales de vente | OptiTAB', canonicalPath: '/cgv', noindex: true },
-  CGU: { title: 'Conditions générales d’utilisation | OptiTAB', canonicalPath: '/cgu', noindex: true },
-  Confidentialite: { title: 'Politique de confidentialité | OptiTAB', canonicalPath: '/confidentialite', noindex: true },
-  Legal: { title: 'Mentions légales | OptiTAB', canonicalPath: '/legal', noindex: true },
-  Cookies: { title: 'Politique de cookies | OptiTAB', canonicalPath: '/cookies', noindex: true },
+  // Documents légaux : indexables et livrés en HTML complet (config/pagesStatiques.js),
+  // pour que moteurs de recherche et assistants d'IA puissent vérifier qui édite le site.
+  CGV: {
+    title: 'Conditions générales de vente | OptiTAB',
+    description: 'Conditions générales de vente d’OptiTAB : abonnements sans engagement, pass, formules avec professeur, cours particuliers, paiement Stripe, rétractation et garantie légale.',
+    canonicalPath: '/cgv',
+    breadcrumbLabel: 'Conditions générales de vente'
+  },
+  CGU: {
+    title: 'Conditions générales d’utilisation | OptiTAB',
+    description: 'Conditions générales d’utilisation d’OptiTAB : compte personnel, usage des contenus, élèves mineurs, données personnelles et fermeture du compte.',
+    canonicalPath: '/cgu',
+    breadcrumbLabel: 'Conditions générales d’utilisation'
+  },
+  Confidentialite: {
+    title: 'Politique de confidentialité | OptiTAB',
+    description: 'Politique de confidentialité d’OptiTAB : données collectées, utilisations, prestataires, durées de conservation et vos droits (RGPD).',
+    canonicalPath: '/confidentialite',
+    breadcrumbLabel: 'Politique de confidentialité'
+  },
+  Legal: {
+    title: 'Mentions légales | OptiTAB',
+    description: 'Mentions légales d’OptiTAB : éditeur du site, directeur de la publication, hébergeurs et coordonnées pour nous joindre.',
+    canonicalPath: '/legal',
+    breadcrumbLabel: 'Mentions légales'
+  },
+  Cookies: {
+    title: 'Politique de cookies | OptiTAB',
+    description: 'Politique de cookies d’OptiTAB : cookies utilisés, outils de mesure chargés seulement avec votre accord, et comment modifier vos choix à tout moment.',
+    canonicalPath: '/cookies',
+    breadcrumbLabel: 'Politique de cookies'
+  },
   Conditions: { title: 'Conditions et informations légales | OptiTAB', canonicalPath: '/conditions', noindex: true },
   NotFound: { title: 'Page introuvable | OptiTAB', noindex: true },
   Dashboard: { title: 'Mon espace | OptiTAB', noindex: true },
@@ -800,10 +926,9 @@ const NOINDEX_ROUTE_NAMES = new Set([
   'GoogleAdsLanding',
   'BasesMethodeLanding',
   'ExercicesCorrigesLanding',
-  // « Lien en bio » des réseaux sociaux, aide de l'outil de calcul, remerciement.
+  // « Lien en bio » des réseaux sociaux, aide de l'outil de calcul.
   'BioLanding',
-  'HelpGraphe',
-  'DiagnosticMerci'
+  'HelpGraphe'
 ])
 
 export function applyRouteSeo(route) {

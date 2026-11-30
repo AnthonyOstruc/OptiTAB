@@ -631,3 +631,350 @@ def ecart_scores():
 
 
 FIGURES["ex2470_q5_corrige"] = ecart_scores()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (30/11)
+ORANGE = "otOrange!85!black"
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _depl(lo, hi, U, a, b, texte, y=0.0, labels=None, pas=1, h=.5):
+    """Droite graduée (à l'ordonnée y) et un déplacement de a vers b, flèche au-dessus de la droite."""
+    c, X = droite(lo, hi, U, y=y, labels=labels, pas_label=pas)
+    st, col = ("deplV", VERT) if b >= a else ("deplO", ORANGE)
+    return [c, arc_dessus(X(a), X(b), y, h, st, texte, col), point(X(a), y, "otNavy", 2.6), point(X(b), y, VERT, 2.8)], X
+
+
+def _fig_depl(lignes, legendes, U, lo, hi, labels=None, pas=1, dy=2.25):
+    """lignes : [(a, b, texte)] (une droite par déplacement) ; legendes : une ligne de calcul sous chaque droite."""
+    s = []
+    X = None
+    for k, (a, b, t) in enumerate(lignes):
+        y = -k * dy
+        c, X = _depl(lo, hi, U, a, b, t, y=y, labels=labels, pas=pas)
+        s += c
+        s.append(r"\node[anchor=north,text=%s] at (%s,%s) {%s};" % (VERT, f((X(lo) + X(hi)) / 2), f(y - .55), legendes[k]))
+    return _tz(*s)
+
+
+def _boite(x, v, neg, nom):
+    c, fond = (ORANGE, "otOrange!14") if neg else ("otNavy", "otSky")
+    return (r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=2pt,minimum height=.62cm,minimum width=.9cm,"
+            r"inner sep=3pt,text=otInk] (%s) at (%s,0) {$%s$};" % (c, fond, nom, f(x), v))
+
+
+def _ligne_signes(facteurs, resultat, note, y, op=r"\times", couleurs=True, w=1.25):
+    """Une ligne : facteurs en cases (négatifs en orange si couleurs), « = résultat », note dessous."""
+    s = [r"\begin{scope}[yshift=%scm]" % f(y)]
+    for i, v in enumerate(facteurs):
+        neg = couleurs and v.lstrip("(").startswith("-")
+        s.append(_boite(i * w, v, neg, "f%d" % i))
+        if i:
+            s.append(r"\node[text=otInk] at (%s,0) {$%s$};" % (f((i - .5) * w), op))
+    xe = (len(facteurs) - .5) * w
+    if resultat:
+        s.append(r"\node[anchor=west,text=%s] at (%s,0) {$= %s$};" % (VERT, f(xe - .05), resultat))
+    if note:
+        s.append(r"\node[anchor=north west,text=otInk,font=\small,inner sep=1pt] at (-.45,-.45) {%s};" % note)
+    s.append(r"\end{scope}")
+    return s
+
+
+def _signes(lignes, dy=1.45, op=r"\times", couleurs=True, w=1.25):
+    s = []
+    for k, (fac, res, note) in enumerate(lignes):
+        s += _ligne_signes(fac, res, note, -k * dy, op=op, couleurs=couleurs, w=w)
+    return _tz(*s)
+
+
+def _pile(etapes, notes=(), dy=1.1, larg=None):
+    """Calcul étape par étape : une case par ligne, flèches, note orange à droite de chaque flèche."""
+    s = []
+    for i, (e, c) in enumerate(etapes):
+        mw = (r",minimum width=%scm" % f(larg)) if larg else ""
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s%s] (p%d) at (0,%s) {%s};"
+                 % (c, "otInk" if c != VERT else VERT, mw, i, f(-dy * i), e))
+    for i in range(len(etapes) - 1):
+        s.append(r"\draw[fleche] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if i < len(notes) and notes[i]:
+            s.append(r"\node[anchor=west,text=%s,font=\small] at (.25,%s) {%s};" % (ORANGE, f(-dy * i - dy / 2), notes[i]))
+    return _tz(*s)
+
+
+def _vertical(lo, hi, pas, U, depart, arrivee, texte, noms, legende, icones=None):
+    """Axe vertical des altitudes (mer sous 0), déplacement de depart vers arrivee."""
+    Y = lambda a: U * (a - lo)
+    s = [r"\fill[otSky] (.12,%s) rectangle (2.4,%s);" % (f(Y(lo)), f(Y(0))),
+         r"\draw[otNavy!55,line width=.9pt] (.12,%s) -- (2.4,%s);" % (f(Y(0)), f(Y(0))),
+         r"\node[anchor=west,petit,text=otNavy!70] at (2.5,%s) {niveau de la mer};" % f(Y(0)),
+         r"\draw[axeV] (0,%s) -- (0,%s);" % (f(Y(lo) - .1), f(Y(hi) + .45)),
+         r"\node[anchor=south,petit,text=otMuted] at (0,%s) {altitude (m)};" % f(Y(hi) + .5)]
+    a = lo
+    while a <= hi:
+        s += [r"\draw[grad] (-.08,%s) -- (.08,%s);" % (f(Y(a)), f(Y(a))),
+              r"\node[gradTexteG] at (-.14,%s) {$%s$};" % (f(Y(a)), nb(a))]
+        a += pas
+    xd = 1.0
+    st = "deplV" if arrivee >= depart else "deplO"
+    col = VERT if arrivee >= depart else ORANGE
+    s += [r"\draw[%s] (%s,%s) -- (%s,%s);" % (st, f(xd), f(Y(depart)), f(xd), f(Y(arrivee))),
+          point(xd, Y(depart), "otNavy", 2.8), point(xd, Y(arrivee), VERT, 3.0),
+          r"\node[anchor=west,text=otNavy,inner sep=1.5pt] at (%s,%s) {%s};" % (f(xd + .15), f(Y(depart)), noms[0]),
+          r"\node[anchor=west,text=%s,inner sep=1.5pt] at (%s,%s) {%s};" % (VERT, f(xd + .15), f(Y(arrivee)), noms[1]),
+          r"\node[anchor=east,text=%s,inner sep=1.5pt] at (%s,%s) {%s};" % (col, f(xd - .12), f((Y(depart) + Y(arrivee)) / 2), texte),
+          r"\node[anchor=north,text=%s] at (1.2,%s) {%s};" % (VERT, f(Y(lo) - .3), legende)]
+    return _tz(*s)
+
+
+def _barres(segs, coul, fond, total, u=.0062, h=.55):
+    """Barre faite de segments (longueur proportionnelle), accolade et total dessous."""
+    s, x = [], 0.0
+    for v, t in segs:
+        w = abs(v) * u
+        s.append(r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,0) rectangle (%s,%s);" % (fond, coul, f(x), f(x + w), f(h)))
+        s.append(r"\node[text=otInk] at (%s,%s) {%s};" % (f(x + w / 2), f(h / 2), t))
+        x += w
+    s.append(r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},%s,line width=.7pt] (0,-.12) -- (%s,-.12);" % (VERT, f(x)))
+    s.append(r"\node[anchor=north,text=%s] at (%s,-.3) {%s};" % (VERT, f(x / 2), total))
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- 2464 : thermomètre et déplacements
+FIGURES["tr2464_q4"] = _fig_depl([(-4, 5, r"$+9$")], [r"Lille à midi : $-4 + 9 = 5$ °C"], .62, -5, 6)
+FIGURES["tr2464_q5"] = _fig_depl([(-7, -9, r"$-2$"), (-9, -3, r"$+6$")],
+                                 [r"$-7 + (-2) = -9$", r"$-9 + 6 = -3$ °C"], .62, -10, 0)
+FIGURES["tr2464_q6"] = _fig_depl([(3, -4, r"$-7$")], [r"variation : $-4 - 3 = -7$ °C"], .62, -5, 4)
+
+# ---------------------------------------------------------------- 2465 : règle des signes
+def _table_signes():
+    w, h = 2.1, .62
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(3 * w), f(-h)),
+         r"\fill[otSky] (0,%s) rectangle (%s,%s);" % (f(-h), f(w), f(-3 * h))]
+    vals = [["$\\times$", "positif", "négatif"], ["positif", "positif", "négatif"], ["négatif", "négatif", "positif"]]
+    for i, ligne in enumerate(vals):
+        for j, t in enumerate(ligne):
+            c = "otInk" if i == 0 or j == 0 else (VERT if t == "positif" else ORANGE)
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (c, f((j + .5) * w), f(-(i + .5) * h), t))
+    s.append(r"\draw[case] (0,0) rectangle (%s,%s);" % (f(3 * w), f(-3 * h)))
+    for i in (1, 2):
+        s.append(r"\draw[case] (0,%s) -- (%s,%s);" % (f(-i * h), f(3 * w), f(-i * h)))
+        s.append(r"\draw[case] (%s,0) -- (%s,%s);" % (f(i * w), f(i * w), f(-3 * h)))
+    s.append(r"\node[anchor=north,text=%s] at (%s,%s) {même signe : produit positif ; signes contraires : négatif};" % (VERT, f(1.5 * w), f(-3 * h - .15)))
+    return _tz(*s)
+
+
+FIGURES["tr2465_q4"] = _table_signes()
+FIGURES["tr2465_q5"] = _signes([(["-7", "-6"], "42", r"même signe : produit positif"),
+                                (["2{,}4", "-5"], "-12", r"signes contraires : produit négatif")])
+
+# ---------------------------------------------------------------- 2466 : quotients
+FIGURES["tr2466_q1"] = _pile([(r"$? \times (-4) = 28$", "otNavy"), (r"$(-7) \times (-4) = 28$", "otNavy"),
+                              (r"donc $28 : (-4) = -7$", VERT)],
+                             [r"il faut un facteur négatif : $? = -7$", r"diviser, c'est chercher ce facteur"])
+FIGURES["tr2466_q4"] = _signes([([r"-35", r"7"], "-5", r"signes contraires : quotient négatif"),
+                                ([r"35", r"-7"], "-5", r"signes contraires : quotient négatif")], op=":")
+
+# ---------------------------------------------------------------- 2467 : signe d'un produit
+FIGURES["tr2467_q1"] = _signes([(["-2", "5", "-3", "-7"], None,
+                                 r"$3$ facteurs négatifs (en orange) : $3$ est impair, $P$ est négatif")])
+
+
+def _moins_un():
+    # 30/11 : sans « × » entre les cases (ils touchaient les bords) ; la phrase du dessus dit que c'est un produit
+    w = .92
+    s = [r"\node[anchor=south,text=otInk] at (%s,.45) {$Q = (-1) \times (-1) \times \cdots \times (-1)$ : dix facteurs};" % f(4.5 * w)]
+    for i in range(10):
+        s.append(_boite(i * w, "-1", True, "m%d" % i).replace("minimum width=.9cm", "minimum width=.72cm"))
+    for k in range(5):
+        x1, x2 = 2 * k * w - .33, (2 * k + 1) * w + .33
+        s.append(r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},%s,line width=.7pt] (%s,-.45) -- (%s,-.45);" % (VERT, f(x1), f(x2)))
+        s.append(r"\node[anchor=north,text=%s] at (%s,-.62) {$1$};" % (VERT, f((x1 + x2) / 2)))
+    s.append(r"\node[anchor=north,text=%s] at (%s,-1.15) {$10$ facteurs négatifs : $5$ paires qui valent $1$, donc $Q = 1$};" % (VERT, f(4.5 * w)))
+    return _tz(*s)
+
+
+FIGURES["tr2467_q5"] = _moins_un()
+
+# ---------------------------------------------------------------- 2468 : produit et quotient de deux négatifs
+FIGURES["tr2468_q2"] = _signes([(["-8", "-3"], "24", r"même signe : produit positif ; $8 \times 3 = 24$")])
+FIGURES["tr2468_q5"] = _signes([(["-8", "-4"], "2", r"même signe : quotient positif ; $8 : 4 = 2$")], op=":")
+
+# ---------------------------------------------------------------- 2469 : priorités
+FIGURES["tr2469_q1"] = _pile([(r"$A = 14 - 3 \times (-2)$", "otNavy"), (r"$A = 14 - (-6)$", "otNavy"),
+                              (r"$A = 14 + 6$", "otNavy"), (r"$A = 20$", VERT)],
+                             [r"la multiplication d'abord", r"soustraire $-6$, c'est ajouter $6$", ""])
+FIGURES["tr2469_q2"] = _pile([(r"$B = (14 - 3) \times (-2)$", "otNavy"), (r"$B = 11 \times (-2)$", "otNavy"),
+                              (r"$B = -22$", VERT)],
+                             [r"la parenthèse d'abord", r"signes contraires : négatif"])
+FIGURES["tr2469_q5"] = _pile([(r"$E = 24 : (-6) \times 2$", "otNavy"), (r"$E = -4 \times 2$", "otNavy"),
+                              (r"$E = -8$", VERT)],
+                             [r"même priorité : de gauche à droite", ""])
+
+# ---------------------------------------------------------------- 2470 : scores
+FIGURES["tr2470_q3"] = _pile([(r"bonnes : $8 \times 4 = 32$", "otNavy"), (r"mauvaises : $5 \times (-3) = -15$", "otNavy"),
+                              (r"sans réponse : $2 \times 0 = 0$", "otNavy"), (r"score : $32 + (-15) + 0 = 17$ points", VERT)],
+                             ["", "", r"on additionne les trois"])
+FIGURES["tr2470_q4"] = _fig_depl([(24, -3, r"$-27$")], [r"Tom : $24 + (-27) = -3$ points"], .26, -5, 25,
+                                 labels=[-5, -3, 0, 5, 10, 15, 20, 24])
+
+# ---------------------------------------------------------------- 2471 : enchaînements
+FIGURES["tr2471_q4"] = _pile([(r"$A = -3 \times (-5) + 12 : (-4)$", "otNavy"), (r"$A = 15 + (-3)$", "otNavy"),
+                              (r"$A = 12$", VERT)],
+                             [r"produit et quotient avant l'addition", ""])
+FIGURES["tr2471_q6"] = _pile([(r"$C = -3 \times \left[4 - 9 + 12 : (-4)\right]$", "otNavy"),
+                              (r"$C = -3 \times \left[4 - 9 + (-3)\right]$", "otNavy"),
+                              (r"$C = -3 \times (-8)$", "otNavy"), (r"$C = 24$", VERT)],
+                             [r"dans les crochets : la division d'abord", r"puis de gauche à droite", r"même signe : positif"])
+
+# ---------------------------------------------------------------- 2472 : regrouper les facteurs
+def _regroupe(fac, liens, texte, signe):
+    w = 1.35
+    s = []
+    for i, v in enumerate(fac):
+        s.append(_boite(i * w, v, v.startswith("-"), "g%d" % i))
+        if i:
+            s.append(r"\node[text=otInk] at (%s,0) {$\times$};" % f((i - .5) * w))
+    for (i, j, t) in liens:
+        s.append(r"\draw[deplV] (g%d.north) to[out=60,in=120] node[above,text=%s] {%s} (g%d.north);" % (i, VERT, t, j))
+    s.append(r"\node[anchor=north,text=otInk,font=\small] at (%s,-.45) {%s};" % (f((len(fac) - 1) * w / 2), signe))
+    s.append(r"\node[anchor=north,text=%s] at (%s,-.95) {%s};" % (VERT, f((len(fac) - 1) * w / 2), texte))
+    return _tz(*s)
+
+
+FIGURES["tr2472_q1"] = _regroupe(["-25", "17", "-4"], [(0, 2, r"$100$")], r"$100 \times 17 = 1\,700$",
+                                 r"$2$ facteurs négatifs : produit positif")
+FIGURES["tr2472_q2"] = _regroupe(["-0{,}5", "-37", "-2"], [(0, 2, r"$1$")], r"$1 \times 37 = 37$, donc le produit vaut $-37$",
+                                 r"$3$ facteurs négatifs : produit négatif")
+
+# ---------------------------------------------------------------- 2473 : les erreurs de Nora
+FIGURES["tr2473_q1"] = _fig_depl([(-6, -10, r"$-4$")], [r"$-6 - 4 = -6 + (-4) = -10$"], .55, -11, 1)
+FIGURES["tr2473_q3"] = _pile([(r"$40 : (-5) \times 2$", "otNavy"), (r"$-8 \times 2$", "otNavy"), (r"$-16$", VERT)],
+                             [r"de gauche à droite : la division d'abord", ""])
+FIGURES["tr2473_q4"] = _pile([(r"$5 - 3 \times (-2)$", "otNavy"), (r"$5 - (-6)$", "otNavy"), (r"$5 + 6 = 11$", VERT)],
+                             [r"la multiplication d'abord", r"soustraire $-6$, c'est ajouter $6$"])
+FIGURES["tr2473_q5"] = _signes([(["-2", "-2", "-2"], "-8", r"$3$ facteurs négatifs : impair, produit négatif")])
+
+# ---------------------------------------------------------------- 2474 : température au sommet
+def _thermo_sommet():
+    xd = 1.75
+
+    def fleche(Y):
+        return (r"\draw[deplO] (%s,%s) -- (%s,%s);" % (f(xd), f(Y(12)), f(xd), f(Y(-4.8)))
+                + "\n" + r"\node[anchor=west,text=%s,align=left] at (%s,%s) {$28 \times (-0{,}6)$\\$= -16{,}8$ °C};"
+                % (ORANGE, f(xd + .15), f((Y(12) + Y(-4.8)) / 2)))
+    return _tz(thermometre(-6, 14, .2, [(12, r"village : $12$ °C", "otNavy"), (-4.8, r"sommet : $-4{,}8$ °C", VERT)],
+                           extra=fleche))
+
+
+FIGURES["tr2474_q4"] = _thermo_sommet()
+
+# ---------------------------------------------------------------- 2476 : sommes et moyenne
+FIGURES["tr2476_q4"] = _fig_depl([(-18, -14, r"$+4$")], [r"$-18 + 4 = -14$ °C"], .36, -20, 2, labels=[-20, -18, -14, -10, -5, 0])
+FIGURES["tr2476_q6"] = _fig_depl([(-14, -8, r"$+6$")], [r"somme voulue $8 \times (-1) = -8$ : il manque $-8 - (-14) = 6$ °C"], .4, -16, 2,
+                                 labels=[-16, -14, -10, -8, -5, 0, 2])
+
+# ---------------------------------------------------------------- 2477 : remplacer x par -3
+FIGURES["tr2477_q3"] = _pile([(r"$C = x \times (x + 4)$", "otNavy"), (r"$C = (-3) \times (-3 + 4)$", "otNavy"),
+                              (r"$C = (-3) \times 1 = -3$", VERT)],
+                             [r"$x$ devient $(-3)$", r"la parenthèse d'abord"])
+FIGURES["tr2477_q5"] = _pile([(r"$E = x \times x - 2x$", "otNavy"), (r"$E = (-3) \times (-3) - 2 \times (-3)$", "otNavy"),
+                              (r"$E = 9 - (-6)$", "otNavy"), (r"$E = 9 + 6 = 15$", VERT)],
+                             [r"$x$ devient $(-3)$", r"les produits d'abord", r"soustraire $-6$, c'est ajouter $6$"])
+
+# ---------------------------------------------------------------- 2478 : altitudes
+FIGURES["tr2478_q1"] = _vertical(-250, 100, 50, .011, -240, -144, r"$+96$", [r"départ : $-240$ m", r"$-144$ m"],
+                                 r"$-240 + 8 \times 12 = -144$ m")
+FIGURES["tr2478_q2"] = _vertical(-50, 100, 25, .022, 85, 45, r"$-40$", [r"départ : $85$ m", r"$45$ m"],
+                                 r"$85 + 8 \times (-5) = 45$ m")
+
+# ---------------------------------------------------------------- 2479 : conversion du record de froid
+FIGURES["tr2479_q3"] = _pile([(r"$F = 1{,}8 \times (-89{,}2) + 32$", "otNavy"), (r"$F = -160{,}56 + 32$", "otNavy"),
+                              (r"$F = -128{,}56$ °F", VERT)],
+                             [r"le produit d'abord (signes contraires : négatif)", r"signes contraires : $160{,}56 - 32$"])
+
+# ---------------------------------------------------------------- 2480 : la colonne de droite
+def _colonne_b():
+    c = 1.05
+    M = [["a", "-4", "b"], ["-2", "0", "2"], ["c", "4", "-3"]]
+    s = []
+    s.append(r"\fill[otOrange!14] (%s,0) rectangle (%s,%s);" % (f(2 * c), f(3 * c), f(3 * c)))
+    for i in range(4):
+        s.append(r"\draw[case] (%s,0) -- (%s,%s);" % (f(i * c), f(i * c), f(3 * c)))
+        s.append(r"\draw[case] (0,%s) -- (%s,%s);" % (f(i * c), f(3 * c), f(i * c)))
+    s.append(r"\draw[%s,line width=1.6pt] (%s,0) rectangle (%s,%s);" % (ORANGE, f(2 * c), f(3 * c), f(3 * c)))
+    for i, ligne in enumerate(M):
+        for j, v in enumerate(ligne):
+            col = ORANGE if v in "abc" else "otInk"
+            s.append(r"\node[text=%s] at (%s,%s) {$%s$};" % (col, f((j + .5) * c), f((2.5 - i) * c), v))
+    s.append(r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {colonne de droite :\\$b + 2 + (-3) = 0$\\$b + (-1) = 0$};" % (f(3 * c + .3), f(1.9 * c)))
+    s.append(r"\node[anchor=west,text=%s] at (%s,%s) {$b = 1$};" % (VERT, f(3 * c + .3), f(.6 * c)))
+    return _tz(*s)
+
+
+FIGURES["tr2480_q3"] = _colonne_b()
+
+# ---------------------------------------------------------------- 2482 : programme avec -3
+FIGURES["tr2482_q2"] = _pile([(r"$-3$", "otNavy"), (r"$(-3) \times (-4) = 12$", "otNavy"), (r"$12 + 6 = 18$", "otNavy"),
+                              (r"$18 : (-2) = -9$", VERT)],
+                             [r"multiplier par $-4$ : même signe, positif", r"ajouter $6$", r"diviser par $-2$ : signes contraires, négatif"])
+
+# ---------------------------------------------------------------- 2483 : dénivelés
+FIGURES["tr2483_q4"] = _barres([(320, r"$+320$"), (410, r"$+410$")], VERT, "otGreen!22", r"montées : $320 + 410 = 730$ m")
+FIGURES["tr2483_q5"] = _barres([(150, r"$-150$"), (275, r"$-275$"), (305, r"$-305$")], ORANGE, "otOrange!14",
+                               r"descentes : $-150 + (-275) + (-305) = -730$ m")
+
+# ---------------------------------------------------------------- 2484 : heures
+_H = [0, 4, 8, 12, 14, 16, 20, 22, 24]
+FIGURES["tr2484_q2"] = _fig_depl([(14, 8, r"$-6$ h")], [r"New York : $14 + (-6) = 8$ h"], .3, 0, 24, labels=[0, 4, 8, 12, 14, 16, 20, 24])
+FIGURES["tr2484_q3"] = _fig_depl([(14, 22, r"$+8$ h")], [r"Tokyo : $14 + 8 = 22$ h"], .3, 0, 24, labels=[0, 4, 8, 12, 14, 16, 20, 22, 24])
+
+# ---------------------------------------------------------------- énoncés
+FIGURES["tr_en2466"] = _tz(
+    r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=6pt] (a) at (0,0) {$? \times (-4) = 28$};",
+    r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=6pt] (b) at (4.6,0) {$28 : (-4) = \;?$};",
+    r"\draw[otMuted,line width=.8pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (a.east) -- node[above,text=otMuted,font=\small] {même nombre} (b.west);")
+FIGURES["tr_en2467"] = _signes([(["-2", "5", "-3", "-7"], None, None)], couleurs=False)
+FIGURES["tr_en2470"] = _tz(
+    r"\node[draw=%s,fill=otGreen!16,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center] at (0,0) {bonne réponse\\$+4$ points};" % VERT,
+    r"\node[draw=%s,fill=otOrange!14,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center] at (3.3,0) {mauvaise réponse\\$-3$ points};" % ORANGE,
+    r"\node[draw=otMuted,fill=white,line width=.8pt,rounded corners=3pt,inner sep=5pt,align=center] at (6.6,0) {sans réponse\\$0$ point};",
+    r"\node[anchor=north,text=otNavy] at (3.3,-.75) {Léa : $8$ bonnes, $5$ mauvaises, $2$ sans réponse};")
+FIGURES["tr_en2473"] = _tz(
+    r"\filldraw[fill=otSky!40,draw=otNavy!60,line width=.6pt,rounded corners=3pt] (-.3,.45) rectangle (7.2,-3.85);",
+    r"\node[anchor=west,text=otNavy,font=\small] at (-.1,.15) {copie de Nora};",
+    *[r"\node[anchor=west,text=otInk] at (.2,%s) {%s};" % (f(-.45 - .58 * k), t) for k, t in enumerate([
+        r"1. $-6 - 4 = 10$", r"2. $(-3) \times (-5) = -15$", r"3. $40 : (-5) \times 2 = 40 : (-10) = -4$",
+        r"4. $5 - 3 \times (-2) = 2 \times (-2) = -4$", r"5. $(-2) \times (-2) \times (-2) = 8$", r"6. $(-12) : 0 = 0$"])],
+    *[r"\node[text=%s,font=\bfseries] at (6.8,%s) {$\times$};" % (ORANGE, f(-.45 - .58 * k)) for k in range(6)])
+FIGURES["tr_en2477"] = _tz(
+    r"\node[draw=%s,fill=otOrange!14,line width=.8pt,rounded corners=3pt,inner sep=6pt] (x) at (0,0) {$x = -3$};" % ORANGE,
+    *[r"\node[draw=otNavy,fill=otSky,line width=.7pt,rounded corners=3pt,inner sep=4pt,anchor=west] (e%d) at (2.4,%s) {%s};"
+      % (k, f(1.3 - .65 * k), t) for k, t in enumerate([r"$A = 5x - 7$", r"$B = -2x + 4$", r"$C = x \times (x + 4)$",
+                                                         r"$D = (2 - x) \times (x - 1)$", r"$E = x \times x - 2x$"])],
+    *[r"\draw[fleche] (x.east) -- (e%d.west);" % k for k in range(5)],
+    r"\node[anchor=north,text=otMuted,font=\small] at (-.2,-.85) {on remplace $x$ par $(-3)$};")
+
+
+def _records():
+    Y = lambda t: .028 * (t + 100)
+    s = [r"\draw[axeV] (0,0) -- (0,%s);" % f(Y(70) + .2)]
+    for t in range(-100, 61, 20):
+        s += [r"\draw[grad] (-.08,%s) -- (.08,%s);" % (f(Y(t)), f(Y(t))), r"\node[gradTexteG] at (-.14,%s) {$%s$};" % (f(Y(t)), nb(t))]
+    s.append(r"\node[anchor=south,petit,text=otMuted] at (0,%s) {°C};" % f(Y(70) + .25))
+    for t, txt, c in ((56.7, r"$56{,}7$ °C : Vallée de la Mort", ORANGE), (-89.2, r"$-89{,}2$ °C : Vostok", "otNavy")):
+        s += [point(0, Y(t), c, 2.8), r"\node[anchor=west,text=%s] at (.25,%s) {%s};" % (c, f(Y(t)), txt)]
+    s.append(r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,inner sep=5pt,anchor=west] at (.3,%s) {$F = 1{,}8 \times C + 32$};" % f(Y(-20)))
+    return _tz(*s)
+
+
+FIGURES["tr_en2479"] = _records()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_soustraire"] = _fig_depl([(-4, 5, r"$+9$")], [r"$-4 - (-9) = -4 + 9 = 5$ : soustraire $-9$, c'est ajouter $9$"], .55, -5, 6)
+FIGURES["tr_cours_regrouper"] = _regroupe(["-50", "13", "-2"], [(0, 2, r"$100$")], r"$100 \times 13 = 1\,300$",
+                                          r"$2$ facteurs négatifs : produit positif")
+FIGURES["tr_cours_controle"] = _pile([(r"$18 : (-4) = -4{,}5$", "otNavy"), (r"$(-4{,}5) \times (-4) = 18$", VERT)],
+                                     [r"contrôle : on multiplie par le diviseur"])

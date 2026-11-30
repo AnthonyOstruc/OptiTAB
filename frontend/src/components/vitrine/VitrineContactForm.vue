@@ -5,7 +5,7 @@
       <p class="cf__done-title">{{ mode === 'cours' ? 'Demande bien reçue !' : 'Message envoyé !' }}</p>
       <p class="cf__done-text">
         Un e-mail de confirmation vient de vous être envoyé.
-        {{ mode === 'cours' ? 'Je vous recontacte sous 24 h pour fixer notre premier échange.' : 'Nous vous répondons sous 24 h.' }}
+        {{ mode === 'cours' ? 'Nous vous rappelons sous 24 h pour faire le point et vous donner le tarif adapté.' : 'Nous vous répondons sous 24 h.' }}
       </p>
       <button type="button" class="vt-btn vt-btn--ghost vt-btn--sm" @click="reset">Envoyer une autre demande</button>
     </div>
@@ -31,8 +31,9 @@
           <span v-if="errors.email" class="cf__error">{{ errors.email }}</span>
         </label>
         <label v-if="mode === 'cours'" class="cf__field">
-          <span class="cf__label">Téléphone <em>facultatif</em></span>
-          <input v-model.trim="form.phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Pour être rappelé" />
+          <span class="cf__label">Téléphone</span>
+          <input v-model.trim="form.phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Pour vous rappeler" :aria-invalid="!!errors.phone" />
+          <span v-if="errors.phone" class="cf__error">{{ errors.phone }}</span>
         </label>
         <label v-else class="cf__field">
           <span class="cf__label">Sujet</span>
@@ -87,7 +88,7 @@
 
       <div class="cf__footer">
         <button type="submit" class="vt-btn vt-btn--primary" :disabled="status === 'sending'">
-          {{ status === 'sending' ? 'Envoi…' : (mode === 'cours' ? 'Demander mon premier échange' : 'Envoyer le message') }}
+          {{ status === 'sending' ? 'Envoi…' : (mode === 'cours' ? 'Être rappelé gratuitement' : 'Envoyer le message') }}
           <ArrowRightIcon v-if="status !== 'sending'" aria-hidden="true" />
         </button>
         <p class="cf__privacy">
@@ -103,6 +104,7 @@
 import { reactive, ref, watch } from 'vue'
 import { ArrowRightIcon, CheckIcon } from '@heroicons/vue/24/outline'
 import { sendContactMessage } from '@/api/contact'
+import { coursMatieres } from '@/config/vitrineCoursParticuliers'
 
 const props = defineProps({
   // 'contact' : formulaire général ; 'cours' : demande de cours particuliers.
@@ -121,7 +123,8 @@ const SUJETS = [
   'Autre'
 ]
 const NIVEAUX = ['Collège', 'Lycée', 'Prépa ou supérieur']
-const MATIERES = ['Mathématiques', 'Physique-chimie', 'Informatique']
+// Matières des cours particuliers : suivent la page (config/vitrineCoursParticuliers.js).
+const MATIERES = coursMatieres.map((m) => m.nom)
 
 const blank = () => ({
   firstName: '',
@@ -131,7 +134,7 @@ const blank = () => ({
   subject: SUJETS.includes(props.sujetInitial) ? props.sujetInitial : '',
   profil: 'Parent',
   niveau: NIVEAUX.includes(props.niveauInitial) ? props.niveauInitial : 'Lycée',
-  matiere: 'Mathématiques',
+  matiere: MATIERES[0],
   message: ''
 })
 
@@ -154,6 +157,8 @@ const validate = () => {
   if (!form.firstName) errors.firstName = 'Indiquez votre prénom.'
   if (!form.lastName) errors.lastName = 'Indiquez votre nom.'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errors.email = 'Vérifiez votre adresse e-mail.'
+  // Demande de cours : on rappelle la personne, son numéro est donc indispensable.
+  if (props.mode === 'cours' && form.phone.replace(/\D/g, '').length < 9) errors.phone = 'Indiquez un numéro pour être rappelé.'
   if (props.mode !== 'cours') {
     if (!form.subject) errors.subject = 'Choisissez un sujet.'
     if (form.message.trim().length < 5) errors.message = 'Votre message est un peu court.'
@@ -165,7 +170,7 @@ const validate = () => {
 const buildMessage = () => {
   if (props.mode !== 'cours') return form.message.trim()
   const lignes = [
-    'Demande de cours particuliers',
+    'Demande de cours particuliers : à rappeler',
     `Profil : ${form.profil}`,
     `Niveau : ${form.niveau}`,
     `Matière : ${form.matiere}`

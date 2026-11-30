@@ -414,3 +414,219 @@ def figure_dessins(dessins, u=.03):
 FIGURES["ex2462_dessins"] = figure_dessins([("Dessin A", trace("2462_A").segments),
                                             ("Dessin B", trace("2462").segments),
                                             ("Dessin C", trace("2462_C").segments)])
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+ORANGE = "otOrange!85!black"
+
+
+def _f(v):
+    s = ("%.3f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _chaine(lignes, fleches=True, dy=1.45, larg=6.6):
+    s = []
+    for k, (txt, c) in enumerate(lignes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center,minimum width=%scm] (b%d) at (0,%s) {%s};"
+                 % (c, _f(larg), k, _f(-k * dy), txt))
+        if fleches and k:
+            s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (b%d.south) -- (b%d.north);" % (k - 1, k))
+    return _tz(*s)
+
+
+def _table(rows, w0=2.6, w=1.0, h=.6, fonds=None, coul=None):
+    """Tableau : première ligne d'en-tête (fond bleu clair), première colonne = intitulés."""
+    fonds, coul = fonds or {}, coul or {}
+    nr, nc = len(rows), len(rows[0])
+    X = [0] + [w0 + k * w for k in range(nc)]
+    W = X[-1]
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (_f(W), _f(-h))]
+    for (i, j), c in fonds.items():
+        s.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (c, _f(X[j]), _f(-i * h), _f(X[j + 1]), _f(-(i + 1) * h)))
+    s.append(r"\draw[otNavy!55,line width=.6pt] (0,0) rectangle (%s,%s);" % (_f(W), _f(-nr * h)))
+    for i in range(1, nr):
+        s.append(r"\draw[otNavy!55,line width=.6pt] (0,%s) -- (%s,%s);" % (_f(-i * h), _f(W), _f(-i * h)))
+    for x in X[1:-1]:
+        s.append(r"\draw[otNavy!55,line width=.6pt] (%s,0) -- (%s,%s);" % (_f(x), _f(x), _f(-nr * h)))
+    for i, row in enumerate(rows):
+        for j, t in enumerate(row):
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (coul.get((i, j), "otInk"), _f((X[j] + X[j + 1]) / 2), _f(-(i + .5) * h), t))
+    return s, W, nr * h
+
+
+# --- 2444 Q4 : remonter le programme
+def _tr2444_q4():
+    s = []
+    for k, (x, t, c) in enumerate(((0, r"$6$", "otGreenDark"), (2.8, r"$10$", "otNavy"), (5.6, r"$30$", "otNavy"))):
+        s.append(r"\node[draw=%s,line width=.9pt,rounded corners=3pt,minimum width=1.2cm,minimum height=.75cm,text=%s] (n%d) at (%s,0) {%s};" % (c, c, k, _f(x), t))
+    for a, b, t in ((0, 1, r"$+\,4$"), (1, 2, r"$\times\,3$")):
+        s.append(r"\draw[otNavy,line width=.8pt,-{Stealth[length=2mm]}] (n%d.north) to[bend left=35] node[above,text=otNavy] {%s} (n%d.north);" % (a, t, b))
+    for a, b, t in ((2, 1, r"$\div\,3$"), (1, 0, r"$-\,4$")):
+        s.append(r"\draw[otGreenDark,line width=.8pt,-{Stealth[length=2mm]}] (n%d.south) to[bend left=35] node[below,text=otGreenDark] {%s} (n%d.south);" % (a, t, b))
+    s.append(r"\node[anchor=north,text=otInk] at (2.8,-1.45) {on remonte le programme : $30 \div 3 = 10$, puis $10 - 4 = 6$};")
+    return _tz(*s)
+
+
+FIGURES["tr2444_q4"] = _tr2444_q4()
+
+
+# --- 2445 Q2 : tableau d'exécution
+_s, _W, _H = _table([["tour", "$1$", "$2$", "$3$", "$4$"], ["x à la fin du tour", "$3$", "$6$", "$9$", "$12$"]], w0=3.3, w=.9,
+                    fonds={(1, 4): "otGreen!25"})
+FIGURES["tr2445_q2"] = _tz(*_s, r"\node[anchor=north,text=otInk] at (%s,%s) {« dire x », après la boucle : le lutin dit $12$};" % (_f(_W / 2), _f(-_H - .15)))
+
+
+# --- 2446 Q2 : la valeur frontière 10
+def _tr2446_q2():
+    X = lambda v: (v - 7.6) * 1.0
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (0,0) -- (%s,0);" % _f(X(12.6)),
+         r"\draw[otGreenDark,line width=3pt] (0,0) -- (%s,0);" % _f(X(10)),
+         r"\draw[%s,line width=3pt] (%s,0) -- (%s,0);" % (ORANGE, _f(X(10)), _f(X(12.3)))]
+    for v in range(8, 13):
+        s.append(r"\draw[otInk,line width=.6pt] (%s,-.12) -- (%s,.12);" % (_f(X(v)), _f(X(v))))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.18) {$%d$};" % (_f(X(v)), v))
+    s += [r"\fill[%s] (%s,0) circle (3pt);" % (ORANGE, _f(X(10))),
+          r"\node[anchor=south,text=otGreenDark] at (%s,.25) {« petit » : x < 10};" % _f(X(8.8)),
+          r"\node[anchor=south,text=%s] at (%s,.25) {« grand »};" % (ORANGE, _f(X(11.2))),
+          r"\node[anchor=north,text=otInk] at (%s,-.75) {$10 < 10$ est faux : pour $10$, le lutin dit « grand »};" % _f(X(10))]
+    return _tz(*s)
+
+
+FIGURES["tr2446_q2"] = _tr2446_q2()
+
+
+# --- 2448 Q2 : un quart de tour vers la gauche
+FIGURES["tr2448_q2"] = _tz(
+    r"\draw[otNavy,line width=1.2pt,-{Stealth[length=2.6mm]}] (0,0) -- (1.6,0);",
+    r"\node[anchor=west,text=otNavy] at (1.7,0) {orientation $90$ (avant)};",
+    r"\draw[otGreenDark,line width=1.2pt,-{Stealth[length=2.6mm]}] (0,0) -- (0,1.6);",
+    r"\node[anchor=south,text=otGreenDark] at (0,1.7) {orientation $0$ (après)};",
+    r"\draw[%s,line width=.9pt,-{Stealth[length=2mm]}] (8:.95) arc (8:82:.95);" % ORANGE,
+    r"\node[anchor=south west,text=%s] at (45:1.05) {$90^\circ$};" % ORANGE,
+    r"\fill[otNavy] (0,0) circle (2.4pt);",
+    r"\node[anchor=north,text=otInk] at (1.5,-.35) {quart de tour dans le sens inverse des aiguilles d’une montre};")
+
+
+# --- 2449 Q1 : tableau d'exécution de s et n
+_s, _W, _H = _table([["fin du tour", "$1$", "$2$", "$3$", "$4$", "$5$"], ["s", "$1$", "$3$", "$6$", "$10$", "$15$"], ["n", "$2$", "$3$", "$4$", "$5$", "$6$"]],
+                    w0=2.4, w=.85, fonds={(1, 5): "otGreen!25"})
+FIGURES["tr2449_q1"] = _tz(*_s, r"\node[anchor=north,text=otInk] at (%s,%s) {s $= 1 + 2 + 3 + 4 + 5 = 15$};" % (_f(_W / 2), _f(-_H - .15)))
+
+
+# --- 2450 Q1 : la condition testée avant chaque tour
+_s, _W, _H = _table([["x au moment du test", "$0$", "$6$", "$12$", "$18$", "$24$"], ["x > 20 ?", "non", "non", "non", "non", "oui"]],
+                    w0=3.3, w=.85, fonds={(1, 5): "otGreen!25"}, coul={(1, 5): "otGreenDark"})
+FIGURES["tr2450_q1"] = _tz(*_s, r"\node[anchor=north,text=otInk] at (%s,%s) {$4$ tours ; arrêt dès que x > 20 est vrai : le lutin dit $24$};" % (_f(_W / 2), _f(-_H - .15)))
+
+
+# --- 2451 Q3 : le reste de la division par 3
+_g = "otGreen!25"
+_s, _W, _H = _table([["n", "$18$", "$19$", "$0$", "$21$", "$22$"], ["n modulo 3", "$0$", "$1$", "$0$", "$0$", "$1$"], ["le lutin dit", "$1$", "$0$", "$1$", "$1$", "$0$"]],
+                    w0=2.6, w=.9, fonds={(1, 1): _g, (1, 3): _g, (1, 4): _g, (2, 1): _g, (2, 3): _g, (2, 4): _g})
+FIGURES["tr2451_q3"] = _tz(*_s, r"\node[anchor=north,text=otInk] at (%s,%s) {reste $0$ : n est un multiple de $3$, le lutin dit $1$};" % (_f(_W / 2), _f(-_H - .15)))
+
+
+# --- 2452 Q2 : les diviseurs de 12
+_div = [d for d in range(1, 13) if 12 % d == 0]
+_s, _W, _H = _table([["d"] + ["$%d$" % d for d in range(1, 13)], [r"reste de $12 \div d$"] + ["$%d$" % (12 % d) for d in range(1, 13)]],
+                    w0=2.5, w=.52, fonds={(1, d): "otGreen!30" for d in _div})
+FIGURES["tr2452_q2"] = _tz(*_s, r"\node[anchor=north,text=otInk] at (%s,%s) {reste $0$ : d divise $12$ ; le lutin dit $1$, $2$, $3$, $4$, $6$, $12$};" % (_f(_W / 2), _f(-_H - .15)))
+
+
+# --- 2457 Q2 : l'ordre d'exécution
+def _tr2457_q2():
+    st = r"draw=%s,line width=.8pt,rounded corners=3pt,text width=3.7cm,align=center,inner sep=4pt,font=\otRegular\fontsize{9}{11}\selectfont,text=otInk"
+    s = [r"\node[text=otNavy] at (0,.75) {lutin Guide};",
+         r"\node[text=otGreenDark] at (4.5,.75) {lutin Joueur};",
+         r"\node[%s] (g1) at (0,0) {1. mettre score à $0$};" % (st % "otNavy"),
+         r"\node[%s] (g2) at (0,-1.2) {2. envoyer à tous «~départ~»\\et attendre};" % (st % "otNavy"),
+         r"\node[%s] (j) at (4.5,-2.3) {3. quand je reçois «~départ~» :\\$10$ fois «~ajouter $1$ à score~»};" % (st % "otGreenDark"),
+         r"\node[%s] (g3) at (0,-3.6) {4. dire score : $10$};" % (st % "otNavy"),
+         r"\draw[otNavy,line width=.8pt,-{Stealth[length=2mm]}] (g1.south) -- (g2.north);",
+         r"\draw[otGreenDark,line width=.8pt,-{Stealth[length=2mm]}] (g2.east) -| (j.north);",
+         r"\draw[otGreenDark,line width=.8pt,-{Stealth[length=2mm]}] (j.south) |- (g3.east);",
+         r"\draw[otMuted,line width=.7pt,dash pattern=on 3pt off 2pt,-{Stealth[length=2mm]}] (g2.south) -- (g3.north);",
+         r"\node[anchor=east,text=otMuted,font=\otRegular\fontsize{8.5}{10}\selectfont] at (-.1,-2.4) {Guide attend};"]
+    return _tz(*s)
+
+
+FIGURES["tr2457_q2"] = _tr2457_q2()
+
+
+# --- 2458 Q4 : la démonstration avec n
+FIGURES["tr2458_q4"] = _chaine([
+    (r"choisir $n$", "otNavy"),
+    (r"mettre r à n $\times$ 4 : $4n$", "otNavy"),
+    (r"ajouter 8 à r : $4n + 8$", "otNavy"),
+    (r"mettre r à r / 4 : $\dfrac{4n + 8}{4} = n + 2$", "otNavy"),
+    (r"mettre r à r $-$ n : $n + 2 - n = 2$", "otGreenDark")], dy=1.2, larg=6.2)
+
+
+# --- 2459 Q1 : le premier tour de l'escalier
+FIGURES["tr2459_q1"] = _tz(
+    r"\draw[otGreenDark,line width=1.3pt,-{Stealth[length=2.4mm]}] (0,0) -- (2.4,0);",
+    r"\draw[otGreenDark,line width=1.3pt,-{Stealth[length=2.4mm]}] (2.4,0) -- (2.4,2.4);",
+    r"\draw[%s,line width=1.1pt,-{Stealth[length=2.4mm]}] (2.4,2.4) -- (3.15,2.4);" % ORANGE,
+    r"\fill[otNavy] (0,0) circle (2.2pt);",
+    r"\fill[otNavy] (2.4,2.4) circle (2.2pt);",
+    r"\node[anchor=east,text=otNavy] at (-.12,0) {$(0\ ;\ 0)$};",
+    r"\node[anchor=south east,text=otNavy] at (2.32,2.45) {$(20\ ;\ 20)$};",
+    r"\node[anchor=south,text=otGreenDark] at (1.2,.1) {avancer de $20$};",
+    r"\node[anchor=west,text=otGreenDark,align=left] at (2.6,1.1) {quart de tour à gauche,\\puis avancer de $20$};",
+    r"\node[anchor=west,text=%s,align=left] at (3.3,2.4) {quart de tour à droite :\\regarde à droite};" % ORANGE)
+
+
+# --- 2461 Q2 : les nombres encore possibles
+def _tr2461_q2():
+    u = .05
+    s = []
+    for k, (a, b, v, t, c) in enumerate(((1, 100, 50, r"essai 1 : $50$ $\to$ « Plus petit ! »", ORANGE),
+                                          (1, 49, 25, r"essai 2 : $25$ $\to$ « Plus grand ! »", ORANGE),
+                                          (26, 49, 37, r"essai 3 : $37$ $\to$ trouvé", "otGreenDark"))):
+        y = -k * 1.25
+        s.append(r"\draw[otMuted,line width=.6pt] (%s,%s) -- (%s,%s);" % (_f(u), _f(y), _f(100 * u), _f(y)))
+        s.append(r"\draw[otGreen!70!black,line width=3.2pt] (%s,%s) -- (%s,%s);" % (_f(a * u), _f(y), _f(b * u), _f(y)))
+        s.append(r"\fill[%s] (%s,%s) circle (2.6pt);" % (c, _f(v * u), _f(y)))
+        s.append(r"\node[anchor=north,text=%s] at (%s,%s) {$%d$};" % (c, _f(v * u), _f(y - .12), v))
+        s.append(r"\node[anchor=south west,text=otInk] at (0,%s) {%s};" % (_f(y + .15), t))
+        for x, n in ((u, 1), (100 * u, 100)):
+            s.append(r"\node[anchor=north,text=otMuted,font=\otRegular\fontsize{8}{9}\selectfont] at (%s,%s) {%d};" % (_f(x), _f(y - .12), n))
+    s.append(r"\node[anchor=north,text=otMuted] at (2.5,-3.0) {en vert : les nombres encore possibles avant l’essai};")
+    return _tz(*s)
+
+
+FIGURES["tr2461_q2"] = _tr2461_q2()
+
+
+# --- 2463 Q3 et Q5 : les 36 issues de deux dés
+def _tr2463(garde, coul, legende):
+    c = .58
+    s = []
+    for r in range(7):
+        for k in range(7):
+            x, y = k * c, -r * c
+            if r == 0 or k == 0:
+                if r or k:
+                    s.append(r"\fill[otSky] (%s,%s) rectangle (%s,%s);" % (_f(x), _f(y), _f(x + c), _f(y - c)))
+            elif garde(r, k):
+                s.append(r"\fill[%s!30] (%s,%s) rectangle (%s,%s);" % (coul, _f(x), _f(y), _f(x + c), _f(y - c)))
+    s.append(r"\draw[otNavy!55,line width=.5pt] (0,0) grid[step=%s] (%s,%s);" % (_f(c), _f(7 * c), _f(-7 * c)))
+    s.append(r"\node at (%s,%s) {$+$};" % (_f(c / 2), _f(-c / 2)))
+    for r in range(1, 7):
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%d$};" % (_f(c / 2), _f(-(r + .5) * c), r))
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%d$};" % (_f((r + .5) * c), _f(-c / 2), r))
+        for k in range(1, 7):
+            s.append(r"\node[text=%s] at (%s,%s) {$%d$};" % (coul if garde(r, k) else "otInk", _f((k + .5) * c), _f(-(r + .5) * c), r + k))
+    s.append(r"\node[anchor=south,text=otMuted] at (%s,.05) {d2};" % _f(4 * c))
+    s.append(r"\node[anchor=east,text=otMuted] at (-.08,%s) {d1};" % _f(-4 * c))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,%s) {%s};" % (_f(3.5 * c), _f(-7 * c - .15), legende))
+    return _tz(*s)
+
+
+FIGURES["tr2463_q3"] = _tr2463(lambda r, k: r + k == 7, "otGreenDark", r"somme $7$ : $6$ issues sur $36$, $P = \dfrac{6}{36} = \dfrac{1}{6}$")
+FIGURES["tr2463_q5"] = _tr2463(lambda r, k: r == k, ORANGE, r"doubles : $6$ issues sur $36$, $P = \dfrac{1}{6} \approx 0{,}167$")

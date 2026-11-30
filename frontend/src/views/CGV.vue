@@ -2,12 +2,12 @@
   <LegalPage
     title="Conditions générales de vente"
     intro="Les conditions applicables aux abonnements, aux pass et aux cours particuliers vendus sur OptiTAB."
-    updated="2 novembre 2026"
+    :updated="legalInfo.miseAJour"
   >
     <template #essentiel>
       <ul>
-        <li>Chaque abonnement ou pass donne accès aux contenus d’un niveau, choisi lors de la commande.</li>
-        <li>Les abonnements sont sans engagement et se résilient à tout moment depuis votre espace.</li>
+        <li>Chaque abonnement ou pass ouvre toute une classe, dans toutes ses matières, choisie lors de la commande.</li>
+        <li>Les abonnements sont sans engagement et se résilient en quelques clics depuis votre espace.</li>
         <li>Les pass sont des paiements uniques, sans renouvellement.</li>
         <li>Le paiement est sécurisé par Stripe, et une facture vous est envoyée par e-mail.</li>
       </ul>
@@ -17,39 +17,50 @@
       <h2>Objet</h2>
       <p>
         Les présentes conditions générales de vente (CGV) régissent les ventes conclues sur le site
-        {{ legalInfo.site }} entre l’éditeur d’{{ legalInfo.marque }}, présenté dans les
-        <router-link to="/legal">mentions légales</router-link>, et ses clients :
+        {{ legalInfo.site }} entre l’éditeur d’{{ legalInfo.marque }}<template v-if="vendeur">, {{ vendeur }}</template>,
+        présenté dans les <router-link to="/legal">mentions légales</router-link>, et ses clients :
       </p>
       <ul>
         <li>les abonnements et pass d’accès à la plateforme ;</li>
-        <li>les formules avec accompagnement par un professeur ;</li>
+        <li>les formules avec accompagnement par un professeur (Accompagné, Suivi VIP) ;</li>
         <li>les cours particuliers en ligne.</li>
       </ul>
-      <p>Toute commande vaut acceptation pleine et entière des présentes CGV.</p>
+      <p>
+        Pour un abonnement ou un pass, les CGV sont acceptées sur la page de paiement, en cochant la case prévue à cet
+        effet. Pour un cours particulier, le règlement de la séance vaut acceptation. Elles restent consultables à tout
+        moment sur cette page.
+      </p>
     </section>
 
     <section id="services">
-      <h2>Ce que comprend l’accès</h2>
+      <h2>Ce que comprend chaque offre</h2>
+      <h3>Abonnements et pass</h3>
       <ul>
-        <li>Les cours, fiches de synthèse, exercices corrigés pas à pas et quiz du niveau choisi.</li>
+        <li>L’accès à tous les chapitres de la classe choisie, dans toutes les matières proposées pour cette classe ({{ matieresAvecPortee }}).</li>
+        <li>Pour chaque chapitre : le cours, la fiche de synthèse et les exercices corrigés pas à pas.</li>
         <li>Le suivi de progression et les outils de calcul.</li>
-        <li>Pour les formules avec accompagnement, les services décrits sur la <router-link to="/tarifs">page Tarifs</router-link> (questions à un professeur, séances particulières…).</li>
+      </ul>
+      <h3>Formules avec un professeur</h3>
+      <ul>
+        <li><strong>Accompagné :</strong> tout l’accès ci-dessus, plus des questions illimitées à un professeur, par WhatsApp ou par e-mail, et une aide à la correction de vos exercices. Nous répondons dans les meilleurs délais, en général sous 24&nbsp;heures.</li>
+        <li><strong>Suivi VIP :</strong> toute la formule Accompagné, plus deux séances de cours particulier par mois, à des horaires convenus avec l’élève.</li>
       </ul>
       <p class="lg-note">
-        Chaque abonnement ou pass débloque <strong>un seul niveau</strong>, choisi au moment de la commande. Pour
-        accéder à un autre niveau, une souscription distincte est nécessaire.
+        Chaque abonnement ou pass débloque <strong>une seule classe</strong>, choisie au moment de la commande. Pour
+        accéder à une autre classe, une souscription distincte est nécessaire.
       </p>
       <p>
-        Le service est accessible 24&nbsp;h/24, sous réserve des opérations de maintenance et des cas de force majeure,
-        sans garantie de disponibilité continue.
+        Le détail de chaque formule est rappelé sur la <router-link to="/tarifs">page Tarifs</router-link> au moment de
+        la commande. Le service est accessible 24&nbsp;h/24, sous réserve des opérations de maintenance et des cas de
+        force majeure, sans garantie de disponibilité continue.
       </p>
     </section>
 
     <section id="tarifs">
       <h2>Offres et tarifs</h2>
       <p>
-        Les offres en vigueur sont présentées sur la <router-link to="/tarifs">page Tarifs</router-link>. Le prix
-        applicable est celui affiché au moment de la commande ; il est indiqué en euros, toutes taxes comprises.
+        Le prix applicable est celui affiché au moment de la commande. Il est indiqué en euros, {{ mentionTaxes }} :
+        aucun frais n’est ajouté au moment du paiement. Les offres en vigueur sont les suivantes :
       </p>
 
       <div aria-live="polite">
@@ -88,9 +99,11 @@
     <section id="commande">
       <h2>Commande et paiement</h2>
       <ul>
+        <li>Vous choisissez une formule, puis la classe concernée, avant d’être dirigé vers la page de paiement.</li>
         <li>Le paiement s’effectue en ligne par carte bancaire, de manière sécurisée, via notre prestataire Stripe. Nous n’avons jamais accès à vos données de carte.</li>
         <li>Si vous commandez sans être connecté, votre compte est créé automatiquement avec l’adresse e-mail saisie lors du paiement.</li>
-        <li>L’accès est ouvert dès la confirmation du paiement, et une facture vous est envoyée par e-mail.</li>
+        <li>Un parent peut souscrire pour le compte d’un élève qu’il suit : l’accès est ouvert sur le compte de l’élève, et la facture est établie au nom du payeur.</li>
+        <li>L’accès est ouvert dès la confirmation du paiement. Une facture vous est envoyée par e-mail et reste consultable dans votre espace, rubrique Abonnement.</li>
         <li>Pour un abonnement, le montant est prélevé à chaque échéance jusqu’à la résiliation.</li>
       </ul>
     </section>
@@ -99,39 +112,76 @@
       <h2>Durée, renouvellement et résiliation</h2>
       <h3>Abonnements</h3>
       <ul>
-        <li>L’abonnement est souscrit pour la période choisie (par exemple la semaine ou le mois) et se renouvelle automatiquement à chaque échéance.</li>
-        <li>Il est sans engagement : vous pouvez le résilier à tout moment depuis votre espace, rubrique Abonnement.</li>
+        <li>L’abonnement est souscrit pour la période choisie (la semaine ou le mois) et se renouvelle automatiquement à chaque échéance.</li>
+        <li>Il est sans engagement : vous pouvez le résilier à tout moment, sans frais, depuis votre espace, rubrique Abonnement, ou en nous écrivant à <a :href="`mailto:${legalInfo.email}`">{{ legalInfo.email }}</a>.</li>
         <li>La résiliation arrête le renouvellement ; l’accès reste ouvert jusqu’à la fin de la période déjà payée.</li>
         <li>Pour ne pas être facturé de la période suivante, la résiliation doit intervenir avant la date de renouvellement indiquée dans votre espace.</li>
       </ul>
       <h3>Pass</h3>
       <ul>
-        <li>Le pass est un paiement unique qui ouvre l’accès pour la durée indiquée lors de l’achat (24&nbsp;heures, un an…).</li>
+        <li>Le pass est un paiement unique qui ouvre l’accès pour la durée indiquée lors de l’achat (24&nbsp;heures ou un an).</li>
         <li>Il prend fin automatiquement, sans renouvellement ni prélèvement ultérieur.</li>
       </ul>
     </section>
 
     <section id="retractation">
-      <h2>Droit de rétractation et remboursement</h2>
+      <h2>Droit de rétractation</h2>
       <p>
-        Conformément à l’article L.221-28 du Code de la consommation, le droit de rétractation ne s’applique pas à la
-        fourniture d’un contenu numérique dont l’exécution a commencé, avec votre accord préalable exprès, avant la fin
-        du délai de rétractation, et pour lequel vous avez renoncé expressément à ce droit.
+        Vous disposez en principe d’un délai de 14&nbsp;jours à compter de la commande pour vous rétracter, sans avoir à
+        vous justifier (article L.221-18 du Code de la consommation).
       </p>
+      <h3>Accès aux contenus</h3>
       <p>
-        À défaut, vous disposez d’un délai de 14&nbsp;jours à compter de la souscription pour vous rétracter, en nous
-        écrivant à <a :href="`mailto:${legalInfo.email}`">{{ legalInfo.email }}</a>.
+        L’accès aux cours, fiches et exercices est ouvert immédiatement après le paiement. Sur la page de paiement, vous
+        demandez expressément cet accès immédiat et reconnaissez renoncer ainsi à votre droit de rétractation, en cochant
+        la case prévue à cet effet (article L.221-28, 13°, du Code de la consommation).
       </p>
+      <h3>Accompagnement et cours particuliers</h3>
       <p>
-        En dehors de ce cas et sauf disposition légale contraire, une période commencée n’est pas remboursée, ni en
+        Pour les services fournis par un professeur (réponses aux questions, séances de cours particulier), vous pouvez
+        vous rétracter dans les 14&nbsp;jours. Si vous avez demandé que le service commence pendant ce délai, seule la
+        part déjà fournie reste due (article L.221-25). Un service entièrement exécuté avant la fin du délai, à votre
+        demande, ne peut plus faire l’objet d’une rétractation (article L.221-28, 1°).
+      </p>
+      <h3>Comment faire</h3>
+      <p>
+        Écrivez-nous à <a :href="`mailto:${legalInfo.email}`">{{ legalInfo.email }}</a>, en utilisant le modèle
+        ci-dessous ou toute autre déclaration claire. Le remboursement intervient dans les 14&nbsp;jours, par le même
+        moyen de paiement.
+      </p>
+      <div class="lg-card">
+        <p class="lg-card__title">Modèle de formulaire de rétractation</p>
+        <p>
+          À l’attention {{ destinataireRetractation }}, {{ legalInfo.email }} :<br />
+          Je vous notifie par la présente ma rétractation du contrat portant sur la prestation de services ou la
+          fourniture de contenu numérique ci-dessous :<br />
+          Commandé le : … · Nom du consommateur : … · Adresse e-mail du compte : … · Date : …
+        </p>
+      </div>
+      <p>
+        En dehors de ces cas et sauf disposition légale contraire, une période commencée n’est pas remboursée, ni en
         totalité ni au prorata. Les sommes restées impayées (échéance rejetée, contestation bancaire) restent dues.
+      </p>
+    </section>
+
+    <section id="garantie">
+      <h2>Garantie légale de conformité</h2>
+      <p>
+        Les contenus et services numériques d’{{ legalInfo.marque }} bénéficient de la garantie légale de conformité
+        prévue par les articles L.224-25-12 et suivants du Code de la consommation. Pour un abonnement ou un pass, elle
+        couvre tout défaut de conformité qui apparaît pendant toute la durée de l’accès.
+      </p>
+      <p>
+        En cas de défaut, écrivez-nous à <a :href="`mailto:${legalInfo.email}`">{{ legalInfo.email }}</a> : nous
+        remettons le contenu ou le service en conformité sans frais, dans un délai raisonnable. À défaut, vous pouvez
+        obtenir une réduction du prix ou la résolution du contrat, avec remboursement.
       </p>
     </section>
 
     <section id="cours-particuliers">
       <h2>Cours particuliers</h2>
       <ul>
-        <li>Le tarif et les modalités d’une séance (date, durée, niveau) sont convenus avec le professeur avant la séance.</li>
+        <li>Le tarif d’une séance, à partir de {{ coursPrixDepart }}&nbsp;€ de l’heure selon l’élève, ainsi que ses modalités (date, durée, niveau) sont convenus avec le professeur avant la séance.</li>
         <li>Le règlement s’effectue en ligne par carte bancaire, via un lien de paiement sécurisé Stripe ; un reçu est envoyé par e-mail.</li>
         <li>Les conditions de report ou d’annulation d’une séance sont précisées lors de sa réservation.</li>
       </ul>
@@ -177,8 +227,8 @@
       <h2>Évolution des offres et des CGV</h2>
       <p>
         {{ legalInfo.marque }} peut faire évoluer ses offres, ses tarifs et les présentes CGV. Les conditions applicables
-        sont celles en vigueur à la date de la commande. Toute modification substantielle est communiquée aux abonnés
-        dans un délai raisonnable, et chacun reste libre de résilier.
+        sont celles en vigueur à la date de la commande. Toute modification du prix d’un abonnement en cours est annoncée
+        aux abonnés par e-mail avant son application, et chacun reste libre de résilier.
       </p>
       <p>
         Les enregistrements conservés dans nos systèmes et ceux de Stripe font foi des commandes, paiements et échanges
@@ -197,13 +247,16 @@
         la consommation <strong>{{ legalInfo.mediateur.nom }}</strong>
         <template v-if="legalInfo.mediateur.site">
           (<a :href="legalInfo.mediateur.site" target="_blank" rel="noopener noreferrer">{{ legalInfo.mediateur.site.replace('https://', '') }}</a>)
-        </template>.
+        </template>, après avoir tenté de régler le litige directement avec nous.
       </p>
       <p v-else>
         Conformément à l’article L.612-1 du Code de la consommation, vous pouvez recourir gratuitement à un médiateur de
         la consommation en vue d’une résolution amiable ; ses coordonnées vous sont communiquées sur simple demande.
       </p>
-      <p>À défaut d’accord, le litige est porté devant les juridictions compétentes.</p>
+      <p>
+        À défaut d’accord, le litige est porté devant les juridictions compétentes ; en tant que consommateur, vous
+        pouvez saisir celle de votre domicile.
+      </p>
     </section>
   </LegalPage>
 </template>
@@ -212,7 +265,35 @@
 import { ref, computed, onMounted } from 'vue'
 import LegalPage from '@/components/vitrine/LegalPage.vue'
 import { legalInfo } from '@/config/legalInfo'
+import { vitrineMatieres } from '@/config/vitrineContent'
+import { coursPrixDepart } from '@/config/vitrineCoursParticuliers'
 import { getPlans } from '@/api/subscriptions'
+
+// « mathématiques du CP à la Terminale et en prépa MPSI, physique-chimie de la 5e à la Terminale »
+const matieresAvecPortee = vitrineMatieres.map((m) => `${m.nomCourt} ${m.portee}`).join(', ')
+
+// Identité du vendeur dans l'objet des CGV : « Anthony Tabet EI (SIREN …), adresse ».
+const vendeur = (() => {
+  const e = legalInfo.editeur
+  if (!e.raisonSociale) return ''
+  const siren = e.siren ? ` (SIREN ${e.siren.replace(/\s*\(.*\)$/, '')})` : ''
+  return [`${e.raisonSociale}${siren}`, e.adresse].filter(Boolean).join(', ')
+})()
+
+// Mention fiscale des prix : en franchise de TVA, pas de « toutes taxes comprises »
+// (ce serait contradictoire avec « TVA non applicable »).
+const mentionTaxes = /^TVA non applicable/i.test(legalInfo.editeur.tva || '')
+  ? legalInfo.editeur.tva.replace(/^TVA non applicable,?\s*(.*)$/i, 'TVA non applicable ($1)')
+  : 'toutes taxes comprises'
+
+// Destinataire du formulaire de rétractation : l'éditeur dès qu'il est renseigné,
+// précédé de « de » ou « d’ » (« À l’attention d’Anthony Tabet EI »).
+const destinataireRetractation = computed(() => {
+  const e = legalInfo.editeur
+  if (!e.raisonSociale) return `de l’éditeur d’${legalInfo.marque}`
+  const destinataire = [e.raisonSociale, e.adresse].filter(Boolean).join(', ')
+  return /^[aeiouyàâéèêëîïôûù]/i.test(destinataire) ? `d’${destinataire}` : `de ${destinataire}`
+})
 
 // Tarifs lus en direct : le tableau suit les offres configurées dans l'admin.
 const plans = ref([])

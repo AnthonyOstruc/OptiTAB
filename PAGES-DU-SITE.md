@@ -88,8 +88,8 @@ Refaites de zéro le 3 novembre 2026 en **pages statiques** (générées à chaq
 | 🟡 | `/plateforme-maths` | Page d'arrivée « plateforme de maths » |
 | 🟡 | `/bases-methode` | Page d'arrivée « bases et méthode » |
 | 🟡 | `/exercices-corriges` (aussi `/exercices-corriges-pas-a-pas`) | Page d'arrivée « exercices corrigés » |
-| 🟡 | `/diagnostic-maths-gratuit` | Diagnostic gratuit |
-| 🟡 | `/diagnostic-merci` | Remerciement après le diagnostic |
+| ❌ | ~~`/diagnostic-maths-gratuit`~~ | Diagnostic gratuit — SUPPRIMÉE le 2026-11-30 (redirige vers l'accueil) |
+| ❌ | ~~`/diagnostic-merci`~~ | Remerciement après le diagnostic — SUPPRIMÉE le 2026-11-30 (redirige vers l'accueil) |
 | 🟡 | `/avis` (aussi `/optitab`, `/instagram`, `/facebook`, `/tiktok`, `/youtube`, `/snapchat`) | Page « lien en bio » (témoignages) |
 
 ### Paiement et compte

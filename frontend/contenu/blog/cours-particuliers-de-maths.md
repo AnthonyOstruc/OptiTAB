@@ -7,6 +7,7 @@
   "description": "Cours particuliers de maths en ligne : quand en prendre, combien ça coûte, comment choisir son professeur et comment se passe une séance en visio.",
   "rubrique": "Parents",
   "publie": "2026-11-03",
+  "modifie": "2026-11-30",
   "ordre": 2,
   "image": "/blog/images/cours-particuliers-de-maths.png",
   "imageAlt": "Cours particuliers de maths en ligne avec un professeur OptiTAB",
@@ -14,15 +15,15 @@
   "enBref": [
     "Un cours particulier de maths est utile quand une difficulté dure, quand un chapitre bloque les suivants ou quand un examen approche.",
     "En ligne, l’élève choisit son professeur sans contrainte de distance et gagne le temps des trajets.",
-    "Chez OptiTAB, l’heure coûte 35 € au collège et 40 € au lycée, moins avec un pack d’heures, sans engagement.",
+    "Chez OptiTAB, les cours commencent à partir de 25 € de l’heure : le tarif est fixé selon l’élève, sans engagement.",
     "Le premier échange est gratuit : il sert à faire le point et à fixer des objectifs précis."
   ],
   "faq": [
-    ["Combien coûte un cours particulier de maths en ligne ?", "Les tarifs varient selon le niveau, l’expérience du professeur et le format. Chez OptiTAB, l’heure coûte 35 € au collège, 40 € au lycée et 45 € en prépa ou dans le supérieur. Avec un pack de 20 heures, elle descend à 30 €, 35 € et 40 €."],
+    ["Combien coûte un cours particulier de maths en ligne ?", "Les tarifs varient selon le niveau, les besoins de l’élève et le rythme des séances. Chez OptiTAB, les cours commencent à partir de 25 € de l’heure : le tarif exact est fixé avec vous lors du premier échange, gratuit et sans engagement. Un pack d’heures rend l’heure plus avantageuse."],
     ["Un cours de maths en visio est-il aussi efficace qu’à domicile ?", "Oui, quand il est bien mené : le professeur et l’élève travaillent sur les mêmes exercices, en direct, et le professeur corrige le raisonnement de l’élève au fil de l’eau. La visio supprime aussi les trajets et permet de choisir le bon professeur, où qu’il soit."],
     ["Combien d’heures de cours faut-il prévoir ?", "Une heure par semaine, de façon régulière, suffit dans la plupart des cas. Avant un examen ou pour rattraper un retard important, on peut passer à deux séances par semaine pendant quelques semaines."],
-    ["Y a-t-il un engagement ?", "Non. Les cours à l’heure se règlent séance par séance et vous pouvez arrêter quand vous le souhaitez. Les packs de 5, 10 ou 20 heures sont à utiliser dans les 6 mois."],
-    ["Pour quelles matières et quels niveaux ?", "Les mathématiques, la physique-chimie et l’informatique, du collège jusqu’à la prépa et l’université."]
+    ["Y a-t-il un engagement ?", "Non. Vous pouvez arrêter quand vous le souhaitez. Les séances se règlent à l’unité ou par pack d’heures, selon ce qui est convenu lors du premier échange."],
+    ["Pour quelles matières et quels niveaux ?", "Les mathématiques, la physique-chimie, l’informatique et l’ingénierie (résistance des matériaux, Eurocodes, mécanique), du collège aux études supérieures."]
   ],
   "liensClasses": ["6e", "3e", "seconde", "premiere", "terminale"],
   "lireAussi": ["cours-de-maths-en-ligne", "comment-progresser-en-maths", "epreuve-anticipee-de-maths-premiere"],
@@ -30,7 +31,7 @@
     "titre": "Cours particuliers",
     "accent": "de maths",
     "sous": "Prix, bénéfices et conseils pour bien choisir son professeur.",
-    "visuel": {"icone": "visio", "chiffre": "35 €/h", "legende": "au collège, en visio"}
+    "visuel": {"icone": "visio", "chiffre": "dès 25 €", "legende": "de l’heure, en visio"}
   }
 }
 ---
@@ -76,22 +77,9 @@ En pratique, le cours en visio convient très bien à partir du collège. L’es
 
 Le prix d’un cours particulier dépend surtout du **niveau**, de l’**expérience du professeur** et du **format** : à l’heure ou par pack d’heures. Plus le niveau monte, plus l’heure coûte cher, car la préparation demande davantage de travail.
 
-Chez OptiTAB, les tarifs sont fixes et affichés à l’avance :
+Chez OptiTAB, les cours commencent **à partir de 25 € de l’heure**. Le tarif est fixé **selon l’élève** : sa classe, ses besoins et le rythme des séances. Il vous est donné lors du premier échange, gratuit et sans engagement ; un pack d’heures rend l’heure plus avantageuse.
 
-<div class="bl-table" role="region" aria-label="Tarifs des cours particuliers OptiTAB" tabindex="0">
-<table>
-<thead>
-<tr><th scope="col">Niveau</th><th scope="col">À l’heure</th><th scope="col">Pack de 10 h</th><th scope="col">Pack de 20 h</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row">Collège</th><td><strong>35 €</strong> / h</td><td>32 € / h</td><td><strong>30 € / h</strong></td></tr>
-<tr><th scope="row">Lycée</th><td><strong>40 €</strong> / h</td><td>37 € / h</td><td><strong>35 € / h</strong></td></tr>
-<tr><th scope="row">Prépa et supérieur</th><td><strong>45 €</strong> / h</td><td>42 € / h</td><td><strong>40 € / h</strong></td></tr>
-</tbody>
-</table>
-</div>
-
-Il n’y a pas d’engagement : les cours à l’heure se règlent séance par séance, et les packs sont à utiliser dans les 6 mois. Le premier échange est gratuit. Tous les détails sont sur la page [cours particuliers](/cours-particuliers).
+Il n’y a pas d’engagement : vous arrêtez quand vous le souhaitez. Tous les détails sont sur la page [cours particuliers](/cours-particuliers/).
 
 ## Comment choisir son professeur de maths ?
 

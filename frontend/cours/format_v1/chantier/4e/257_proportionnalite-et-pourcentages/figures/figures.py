@@ -433,7 +433,7 @@ def photos(corr):
         s.append(r"\node[text=otInk,anchor=east] at (%.3f,%.3f) {?};" % (x - .12, 18.75 * k))
     if corr:
         # impression sur un papier 13 x 18 : photo de 13 x 19,5 qui dépasse
-        x2 = x + 25 * k + 1.6
+        x2 = x + 25 * k + 1.0
         s += [r"\fill[otGreen!12] (%.3f,0) rectangle (%.3f,%.3f);" % (x2, x2 + 13 * k, 18 * k),
               r"\fill[otOrange!35] (%.3f,%.3f) rectangle (%.3f,%.3f);" % (x2, 18 * k, x2 + 13 * k, 19.5 * k),
               r"\draw[otNavy,line width=.9pt] (%.3f,0) rectangle (%.3f,%.3f);" % (x2, x2 + 13 * k, 18 * k),
@@ -519,3 +519,389 @@ def augmentation_2632():
 
 
 FIGURES["ex2632_q4_corrige"] = augmentation_2632()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+PREAMBULE_EXTRA += r"""
+\tikzset{pt/.style={font=\otRegular\fontsize{8.5}{10}\selectfont}}
+"""
+VERT = "otGreenDark"
+ORANGE = "otOrange!85!black"
+
+
+def _f(v):
+    return ("%.3f" % v).rstrip("0").rstrip(".")
+
+
+def _ajoute(fig, *lignes):
+    return fig.replace(r"\end{tikzpicture}", "\n".join(lignes) + "\n" + r"\end{tikzpicture}")
+
+
+def _colonnes(entetes, cols, fleches=(), vertes=(), w0=2.4, w=1.3, h=.66, bas=None):
+    """Tableau à plusieurs lignes ; flèches orange entre colonnes (au-dessus et au-dessous)."""
+    nl, nc = len(entetes), len(cols)
+    W = w0 + nc * w
+    s = []
+    for r, ent in enumerate(entetes):
+        y = -r * h
+        s.append(r"\fill[otSky] (0,%s) rectangle (%s,%s);" % (_f(y), _f(w0), _f(y - h)))
+        s.append(r"\node[txt,text=otNavy] at (%s,%s) {%s};" % (_f(w0 / 2), _f(y - h / 2), ent))
+        for k, col in enumerate(cols):
+            c = VERT if (r, k) in vertes else "otInk"
+            s.append(r"\node[text=%s] at (%s,%s) {$%s$};" % (c, _f(w0 + (k + .5) * w), _f(y - h / 2), col[r]))
+    s.append(r"\draw[otNavy,line width=.7pt] (0,0) rectangle (%s,%s);" % (_f(W), _f(-nl * h)))
+    for r in range(1, nl):
+        s.append(r"\draw[otNavy,line width=.7pt] (0,%s) -- (%s,%s);" % (_f(-r * h), _f(W), _f(-r * h)))
+    for k in range(nc):
+        s.append(r"\draw[otNavy,line width=.7pt] (%s,0) -- (%s,%s);" % (_f(w0 + k * w), _f(w0 + k * w), _f(-nl * h)))
+    for i, j, lab in fleches:
+        xi, xj = w0 + (i + .5) * w, w0 + (j + .5) * w
+        s.append(r"\draw[flO] (%s,.08) to[bend left=40] node[midway,above=1pt,text=%s] {$%s$} (%s,.08);" % (_f(xi), ORANGE, lab, _f(xj)))
+        s.append(r"\draw[flO] (%s,%s) to[bend right=40] node[midway,below=1pt,text=%s] {$%s$} (%s,%s);"
+                 % (_f(xi), _f(-nl * h - .08), ORANGE, lab, _f(xj), _f(-nl * h - .08)))
+    if bas:
+        s.append(r"\node[anchor=north west,text=%s] at (0,%s) {%s};" % (VERT, _f(-nl * h - (.95 if fleches else .25)), bas))
+    return figure(s)
+
+
+def _aller_retour(a, b, aller, retour):
+    s = chaine((a, b), (aller,), dx=4.2)
+    s += [r"\draw[flV] (v1a.south) to[bend left=38] node[midway,below=2pt,text=%s] {%s} (v0a.south);" % (VERT, retour)]
+    return figure(s)
+
+
+def _barre(x0, L, H, y, fond, bord="otNavy"):
+    return r"\filldraw[fill=%s,draw=%s,line width=.8pt] (%s,%s) rectangle (%s,%s);" % (fond, bord, _f(x0), _f(y), _f(x0 + L), _f(y + H))
+
+
+# ---------------------------------------------------------------- 2621 à 2627
+FIGURES["tr2621_q2"] = _ajoute(tableau(("côté (cm)", "périmètre (cm)"), ("1{,}5", "4", "7"), ("6", "16", "28"), "4", vert=True, w0=2.6),
+                               r"\node[anchor=north west,text=%s,pt] at (0,-1.75) {tableau C : proportionnel, coefficient $4$};" % VERT,
+                               r"\node[anchor=north west,text=%s,pt] at (0,-2.2) {B et D : quotients différents, pas proportionnels};" % ORANGE)
+FIGURES["tr2621_q3"] = _colonnes(("masse (kg)", "prix (€)"), [("2", "7"), ("1", r"3{,}5")], [(0, 1, ": 2")], vertes={(1, 1)},
+                                 bas=r"$3{,}5$ € pour $1$ kg : c'est le coefficient")
+FIGURES["tr2622_q1"] = _colonnes(("cahiers", "prix (€)"), [("6", r"9{,}60"), ("1", r"1{,}60"), ("15", "24")], [(0, 1, ": 6"), (1, 2, r"\times 15")],
+                                 vertes={(1, 1), (1, 2)}, w0=1.8)
+FIGURES["tr2622_q3"] = _colonnes(("cahiers", "prix (€)"), [("6", r"9{,}60"), ("3", r"4{,}80")], [(0, 1, ": 2")], vertes={(1, 1)}, w0=1.8,
+                                 bas=r"$3$ cahiers, c'est la moitié de $6$ cahiers")
+FIGURES["tr2622_q5"] = _colonnes(("cahiers", "prix (€)"), [("6", r"9{,}60"), ("9", r"14{,}40"), ("15", "24")], vertes={(1, 2)}, w0=1.8,
+                                 bas=r"$6 + 9 = 15$, donc $9{,}60 + 14{,}40 = 24$")
+
+
+def _parts():
+    s = []
+    for i, (n, gauche, droite) in enumerate(((2, r"$50\ \%$ : la moitié", r"$86 \div 2 = 43$"), (4, r"$25\ \%$ : le quart", r"$60 \div 4 = 15$"),
+                                             (10, r"$10\ \%$ : le dixième", r"$37 \div 10 = 3{,}7$"))):
+        y = -1.05 * i
+        L, H = 4.0, .42
+        for k in range(n):
+            s.append(_barre(k * L / n, L / n, H, y, "otGreen!35" if k == 0 else "otSky"))
+        s.append(r"\node[anchor=south west,text=otInk,pt] at (0,%s) {%s};" % (_f(y + H + .04), gauche))
+        s.append(r"\node[anchor=west,text=%s] at (%s,%s) {%s};" % (VERT, _f(L + .2), _f(y + H / 2), droite))
+    return figure(s)
+
+
+def _cent_vingt():
+    u, H = .5, .55
+    s = [_barre(k * u, u, H, 0, "otSky") for k in range(10)] + [_barre(5 + k * u, u, H, 0, "otGreen!35", VERT) for k in range(2)]
+    s += [r"\draw[accol] (0,%s) -- (6,%s);" % (_f(H + .1), _f(H + .1)),
+          r"\node[anchor=south,text=%s] at (3,%s) {$120\ \%%$ de $50$ $= 60$};" % (VERT, _f(H + .4)),
+          r"\draw[accol] (5,-.1) -- (0,-.1);", r"\node[anchor=north,text=otInk,pt] at (2.5,-.4) {$100\ \%$ : $50$};",
+          r"\draw[accolV] (6,-.1) -- (5,-.1);", r"\node[anchor=north,text=%s,pt] at (5.5,-.4) {$20\ \%%$ : $10$};" % VERT,
+          r"\node[anchor=north west,text=otInk,pt] at (0,-.95) {plus de $100\ \%$ : on obtient plus que la quantité de départ};"]
+    return figure(s)
+
+
+FIGURES["tr2623_q4"] = _parts()
+FIGURES["tr2623_q6"] = _cent_vingt()
+FIGURES["tr2624_q6"] = figure(chaine(("$18$ €", r"$7{,}5$ kg"), (r"!$: 2{,}4$",), vert_fin=True, dx=4.0))
+FIGURES["tr2625_q4"] = figure(chaine(("$100$", "$125$"), (r"!$+25\ \%$ : $\times 1{,}25$",), vert_fin=True, dx=4.4)
+                              + chaine(("$100$", "$60$"), (r"!$-40\ \%$ : $\times 0{,}6$",), vert_fin=True, dx=4.4, y=-2.7, t="b"))
+FIGURES["tr2626_q1"] = _ajoute(figure(chaine(("$3$ cm", "$600$ cm"), (r"!$\times 200$",), vert_fin=True, dx=4.0)),
+                               r"\node[anchor=north,text=%s] at (2,-.7) {sur le plan $\longrightarrow$ en vrai : $600$ cm $= 6$ m};" % VERT)
+FIGURES["tr2626_q4"] = _ajoute(figure(chaine((r"$350\,000$ cm", "$14$ cm"), (r"!$: 25\,000$",), vert_fin=True, dx=4.2)),
+                               r"\node[anchor=north,text=otInk,pt] at (2.1,-.7) {en vrai : $3{,}5$ km $= 350\,000$ cm $\longrightarrow$ sur la carte};")
+
+
+def _temps():
+    H = .55
+    s = [_barre(0, 1.8, H, 0, "otSky"), _barre(1.8, 1.8, H, 0, "otSky"), _barre(3.6, .6, H, 0, "otGreen!35", VERT),
+         r"\draw[otMuted,line width=.6pt,dash pattern=on 2pt off 2pt] (4.2,0) rectangle (5.4,%s);" % _f(H),
+         r"\draw[otMuted,line width=.5pt] (4.8,0) -- (4.8,%s);" % _f(H),
+         r"\node[text=otInk,pt] at (.9,%s) {$1$ h};" % _f(H / 2), r"\node[text=otInk,pt] at (2.7,%s) {$1$ h};" % _f(H / 2),
+         r"\node[anchor=south,text=%s,pt] at (3.9,%s) {$20$ min};" % (VERT, _f(H + .08)),
+         r"\node[anchor=south,text=otMuted,pt] at (4.8,%s) {$1$ h $= 3 \times 20$ min};" % _f(H + .45),
+         r"\draw[accol] (4.2,-.1) -- (0,-.1);",
+         r"\node[anchor=north,text=otInk] at (2.1,-.4) {$2$ h $20$ min $= 2 + \dfrac{1}{3} = \dfrac{7}{3}$ h};",
+         r"\node[anchor=north,text=%s] at (2.1,-1.25) {$90 \times \dfrac{7}{3} = 210$ km};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr2627_q2"] = _temps()
+FIGURES["tr2627_q4"] = figure(chaine(("$270$ km", "$3$ h"), (r"!$: 90$",), vert_fin=True, dx=4.0))
+
+# ---------------------------------------------------------------- 2629 à 2641
+FIGURES["tr2629_q6"] = _ajoute(figure(chaine(("$620$ cm", r"$12{,}4$ cm"), (r"!$: 50$",), vert_fin=True, dx=4.0)),
+                               r"\node[anchor=north,text=otInk,pt] at (2,-.7) {longueur réelle du séjour $\longrightarrow$ plan au $\dfrac{1}{50}$};")
+FIGURES["tr2631_q3"] = _colonnes(("céréales (g)", "glucides (g)", "sucres (g)"), [("100", "72", "24"), ("40", r"28{,}8", r"9{,}6")],
+                                 [(0, 1, r"\times 0{,}4")], vertes={(1, 1), (2, 1)})
+FIGURES["tr2631_q6"] = _colonnes(("céréales (g)", "sucres (g)"), [("100", "24"), ("50", "12")], [(0, 1, ": 2")], vertes={(0, 1)})
+FIGURES["tr2632_q1"] = _colonnes(("externes", "élèves"), [("9", "25"), ("36", "100")], [(0, 1, r"\times 4")], vertes={(0, 1)}, w0=1.8,
+                                 bas=r"$36$ sur $100$ : $36\ \%$ d'externes")
+
+
+def _hbarres(items, u=.05):
+    s = []
+    for i, (lab, v, t) in enumerate(items):
+        y = -.85 * i
+        s += [r"\node[anchor=east,text=otInk,pt] at (-.15,%s) {%s};" % (_f(y + .22), lab),
+              r"\draw[otMuted,line width=.5pt] (0,%s) rectangle (%s,%s);" % (_f(y), _f(100 * u), _f(y + .44)),
+              r"\fill[%s] (0,%s) rectangle (%s,%s);" % ("otGreen!45" if i == 0 else "otSky", _f(y + .02), _f(v * u), _f(y + .42)),
+              r"\node[anchor=west,text=%s] at (%s,%s) {%s};" % (VERT if i == 0 else "otInk", _f(100 * u + .15), _f(y + .22), t)]
+    return figure(s)
+
+
+FIGURES["tr2632_q6"] = _hbarres([(r"$18$ sur $24$", 75, r"$75\ \%$"), (r"$21$ sur $30$", 70, r"$70\ \%$")])
+FIGURES["tr2633_q6"] = _aller_retour(r"$30$ € HT", r"$31{,}65$ € TTC", r"$\times 1{,}055$", r"$: 1{,}055$")
+
+
+def _disques():
+    k = .42
+    s, x = [], 0.0
+    for r, a in ((1, r"\pi"), (2, r"4\pi"), (3, r"9\pi")):
+        R = r * k
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (%s,%s) circle (%s);" % (_f(x + R), _f(R), _f(R)))
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%s$};" % (_f(x + R), _f(R), a))
+        s.append(r"\node[anchor=north,text=otInk,pt] at (%s,-.08) {$r = %d$};" % (_f(x + R), r))
+        x += 2 * R + .45
+    s.append(r"\node[anchor=north west,text=%s] at (0,-.6) {rayon $\times 2$ : aire $\times 4$, pas $\times 2$ : pas proportionnelle};" % ORANGE)
+    return figure(s)
+
+
+FIGURES["tr2634_q3"] = _disques()
+FIGURES["tr2635_q1"] = _colonnes(("distance (km)", "carburant (L)"), [("100", r"6{,}5"), ("780", r"50{,}7")], [(0, 1, r"\times 7{,}8")],
+                                 vertes={(1, 1)}, w0=2.6)
+
+
+def _cout_total():
+    u, H = .035, .6
+    s = [_barre(0, 93.8 * u, H, 0, "otOrange!22"), _barre(93.8 * u, 54 * u, H, 0, "otSky"),
+         r"\node[text=otInk,pt] at (%s,%s) {carburant $93{,}80$ €};" % (_f(93.8 * u / 2), _f(H / 2)),
+         r"\node[text=otInk,pt] at (%s,%s) {péage $54$ €};" % (_f(93.8 * u + 27 * u), _f(H / 2)),
+         r"\draw[accol] (0,%s) -- (%s,%s);" % (_f(H + .1), _f(147.8 * u), _f(H + .1)),
+         r"\node[anchor=south,text=otInk] at (%s,%s) {$147{,}80$ € pour $4$ personnes};" % (_f(147.8 * u / 2), _f(H + .4)),
+         r"\node[anchor=north west,text=%s] at (0,-.2) {$147{,}80 \div 4 = 36{,}95$ € par personne};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr2635_q5"] = _cout_total()
+
+
+def _quart_136():
+    L, H = 4.8, .55
+    s = [_barre(k * L / 4, L / 4, H, 0, "otGreen!35" if k == 0 else "otSky") for k in range(4)]
+    s += [r"\node[text=%s] at (%s,%s) {$34$};" % (VERT, _f(L / 8), _f(H / 2)),
+          r"\draw[accol] (0,%s) -- (%s,%s);" % (_f(H + .1), _f(L), _f(H + .1)),
+          r"\node[anchor=south,text=otInk] at (%s,%s) {$136$ reçus};" % (_f(L / 2), _f(H + .4)),
+          r"\node[anchor=north west,text=otInk,pt] at (0,-.12) {$25\ \%$, c'est le quart : $136 \div 4 = 34$};",
+          r"\node[anchor=north west,text=%s] at (0,-.6) {$\dfrac{34}{160} \times 100 = 21{,}25\ \%%$ des candidats};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr2636_q4"] = _quart_136()
+FIGURES["tr2637_q3"] = _ajoute(tableau(("distance (km)", "durée (h)"), ("4", r"4{,}5"), ("1", r"1{,}125"), r"0{,}25", vert=True, w0=2.6, vertes={(1, 1)}),
+                               r"\node[anchor=north west,text=%s] at (0,-1.75) {$1{,}125$ h $= 1$ h $7$ min $30$ s};" % VERT)
+FIGURES["tr2638_q3"] = tableau(("durée (h)", "distance (km)"), ("1", r"2{,}5"), ("18", "45"), "18", vert=True, w0=2.6, vertes={(1, 1)})
+
+
+def _melange_droite():
+    u = .1
+    X = lambda v: (v - 30) * u
+    s = [r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (-.2,0) -- (%s,0);" % _f(X(80) + .4)]
+    for v in (30, 40, 50, 60, 70, 80):
+        s += [r"\draw[otMuted,line width=.5pt] (%s,-.08) -- (%s,.08);" % (_f(X(v)), _f(X(v))),
+              r"\node[anchor=north,text=otMuted,pt] at (%s,-.12) {$%d\ \%%$};" % (_f(X(v)), v)]
+    s += [r"\fill[%s] (%s,0) circle (2.6pt);" % (VERT, _f(X(46.7))),
+          r"\node[anchor=south east,text=%s,pt] at (%s,.15) {mélange $46{,}7\ \%%$};" % (VERT, _f(X(46.7) + .12)),
+          r"\fill[%s] (%s,0) circle (2.6pt);" % (ORANGE, _f(X(55))),
+          r"\draw[%s,line width=.4pt] (%s,.1) -- (%s,.7);" % (ORANGE, _f(X(55)), _f(X(55))),
+          r"\node[anchor=south,text=%s,pt] at (%s,.75) {moyenne $55\ \%%$};" % (ORANGE, _f(X(55))),
+          r"\node[anchor=north west,text=otInk,pt] at (-.2,-.6) {$1$ L de A pour $0{,}5$ L de B : le mélange est plus près de $30\ \%$};"]
+    return figure(s)
+
+
+FIGURES["tr2639_q4"] = _melange_droite()
+
+
+def _photos_diag():
+    k = .2
+    s = [r"\draw[otNavy,line width=.8pt,fill=otSky] (0,0) rectangle (%s,%s);" % (_f(10 * k), _f(15 * k)),
+         r"\draw[%s,line width=.8pt] (0,0) rectangle (%s,%s);" % (ORANGE, _f(13 * k), _f(18 * k)),
+         r"\draw[otNavy,line width=.8pt] (0,0) -- (%s,%s);" % (_f(10 * k), _f(15 * k)),
+         r"\draw[otNavy,line width=.6pt,dash pattern=on 3pt off 2pt] (%s,%s) -- (%s,%s);" % (_f(10 * k), _f(15 * k), _f(12 * k), _f(18 * k)),
+         r"\draw[%s,line width=.8pt] (0,0) -- (%s,%s);" % (ORANGE, _f(13 * k), _f(18 * k)),
+         r"\node[anchor=north west,text=otNavy,pt] at (.08,%s) {$10 \times 15$};" % _f(15 * k - .08),
+         r"\node[anchor=west,text=%s,pt] at (%s,%s) {$13 \times 18$};" % (ORANGE, _f(13 * k + .1), _f(18 * k - .2)),
+         r"\node[anchor=north west,text=otInk,pt] at (0,-.12) {$\dfrac{13}{10} = 1{,}3$ et $\dfrac{18}{15} = 1{,}2$ : les diagonales ne se superposent pas};",
+         r"\node[anchor=north west,text=%s] at (0,-.85) {ce n'est pas un agrandissement};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr2640_q4"] = _photos_diag()
+
+
+def _economie():
+    u, H = .02, .6
+    s = [_barre(0, 210 * u, H, 0, "otSky"), _barre(210 * u, 60 * u, H, 0, "otGreen!35", VERT),
+         r"\node[text=otInk,pt] at (%s,%s) {forfait $6$ jours : $210$ €};" % (_f(105 * u), _f(H / 2)),
+         r"\node[text=%s,pt] at (%s,%s) {$60$ €};" % (VERT, _f(240 * u), _f(H / 2)),
+         r"\draw[accol] (0,%s) -- (%s,%s);" % (_f(H + .1), _f(270 * u), _f(H + .1)),
+         r"\node[anchor=south,text=otInk] at (%s,%s) {$6$ forfaits d'un jour : $270$ €};" % (_f(135 * u), _f(H + .4)),
+         r"\node[anchor=north west,text=%s] at (0,-.15) {économie : $\dfrac{60}{270} \times 100 \approx 22{,}2\ \%%$};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr2641_q3"] = _economie()
+FIGURES["tr2641_q5"] = figure(chaine(("$840$ €", "$756$ €"), (r"!$-10\ \%$ : $\times 0{,}9$",), vert_fin=True, dx=4.4))
+
+
+# ---------------------------------------------------------------- énoncés
+def _cahiers():
+    s = []
+    for k in range(6):
+        x = k * .62
+        s += [r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt,rounded corners=1pt] (%s,0) rectangle (%s,.8);" % (_f(x), _f(x + .5)),
+              r"\draw[otNavy,line width=.5pt] (%s,.6) -- (%s,.6);" % (_f(x + .08), _f(x + .42))]
+    s.append(r"\node[anchor=west,text=otInk,font=\large] at (3.9,.4) {$= 9{,}60$ €};")
+    s.append(r"\node[anchor=north west,text=otMuted,pt] at (0,-.1) {$6$ cahiers identiques};")
+    return figure(s)
+
+
+def _barre100():
+    L, H = 6.0, .5
+    s = [_barre(k * L / 10, L / 10, H, 0, "otSky") for k in range(10)]
+    for v, x in ((0, 0), (50, 3), (100, 6)):
+        s.append(r"\node[anchor=north,text=otMuted,pt] at (%s,-.08) {$%d\ \%%$};" % (_f(x), v))
+    s.append(r"\node[anchor=south,text=otInk,pt] at (3,%s) {la quantité entière : $100\ \%%$, en $10$ parts de $10\ \%%$};" % _f(H + .08))
+    return figure(s)
+
+
+def _etiquette(prix, badge, legende):
+    s = [r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (0,0) -- (2.4,0) -- (2.4,1.2) -- (0,1.2) -- (-.5,.6) -- cycle;",
+         r"\draw[otNavy,line width=.8pt] (-.18,.6) circle (.07);",
+         r"\node[text=otNavy,font=\large] at (1.2,.6) {%s};" % prix,
+         r"\node[circle,draw=%s,fill=otOrange!22,line width=.8pt,inner sep=2pt,align=center,text=%s] at (3.3,1.1) {%s};" % (ORANGE, ORANGE, badge),
+         r"\node[anchor=north,text=otMuted,pt] at (1,-.12) {%s};" % legende]
+    return figure(s)
+
+
+def _route():
+    s = [r"\fill[otMuted!30] (0,0) rectangle (6.2,.5);",
+         r"\draw[white,line width=1.2pt,dash pattern=on 6pt off 5pt] (0,.25) -- (6.2,.25);",
+         r"\filldraw[fill=otOrange!35,draw=otNavy,line width=.8pt,rounded corners=3pt] (.4,.55) rectangle (1.6,.95);",
+         r"\filldraw[fill=otOrange!35,draw=otNavy,line width=.8pt,rounded corners=3pt] (.65,.95) rectangle (1.3,1.25);",
+         r"\filldraw[fill=otNavy] (.7,.55) circle (.12) (1.3,.55) circle (.12);",
+         r"\draw[otMuted,line width=1.2pt] (5.4,.5) -- (5.4,1.3);",
+         r"\node[circle,draw=otRed,line width=2pt,fill=white,inner sep=2pt,minimum size=.75cm,text=otInk,font=\bfseries] at (5.4,1.55) {90};",
+         r"\draw[otNavy,line width=.8pt,-{Stealth[length=2.2mm]}] (1.8,.75) -- (3.2,.75);",
+         r"\node[anchor=north,text=otMuted,pt] at (3.1,-.1) {vitesse constante : $90$ km/h};"]
+    return figure(s)
+
+
+def _grille25():
+    s = []
+    for k in range(25):
+        i, j = k % 5, k // 5
+        fond = "otOrange!35" if k < 9 else "otSky"
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,%s) circle (.16);" % (fond, _f(i * .45), _f(-j * .45)))
+    s += [r"\fill[otOrange!35] (2.5,-.4) circle (.12);", r"\node[anchor=west,text=otInk,pt] at (2.7,-.4) {élève externe};",
+          r"\fill[otSky] (2.5,-.95) circle (.12);", r"\draw[otNavy,line width=.5pt] (2.5,-.95) circle (.12);",
+          r"\node[anchor=west,text=otInk,pt] at (2.7,-.95) {autre élève};",
+          r"\node[anchor=north west,text=otMuted,pt] at (-.2,-2.1) {une classe de $25$ élèves};"]
+    return figure(s)
+
+
+def _cercles():
+    k = .25
+    s = []
+    for d, c in ((1, .4), (2, 1.4), (5, 2.9), (10, 5.2)):
+        D = d * k
+        x = c - D / 2
+        s += [r"\draw[otNavy,line width=.8pt,fill=otSky] (%s,%s) circle (%s);" % (_f(c), _f(D / 2), _f(D / 2)),
+              r"\draw[%s,line width=.7pt] (%s,%s) -- (%s,%s);" % (ORANGE, _f(x), _f(D / 2), _f(x + D), _f(D / 2)),
+              r"\node[anchor=north,text=otInk,pt] at (%s,-.08) {$%d$ cm};" % (_f(c), d)]
+    s.append(r"\node[anchor=north west,text=otMuted,pt] at (0,-.55) {en orange : le diamètre $d$ ; dessin réduit};")
+    return figure(s)
+
+
+def _trajet():
+    u, H = .0075, .55
+    s = [_barre(0, 600 * u, H, 0, "otSky"), _barre(600 * u, 180 * u, H, 0, "otOrange!22"),
+         r"\node[text=otInk,pt] at (%s,%s) {autoroute : $600$ km};" % (_f(300 * u), _f(H / 2)),
+         r"\node[text=otInk,pt] at (%s,%s) {$180$ km};" % (_f(690 * u), _f(H / 2)),
+         r"\draw[accol] (0,%s) -- (%s,%s);" % (_f(H + .1), _f(780 * u), _f(H + .1)),
+         r"\node[anchor=south,text=otInk] at (%s,%s) {$780$ km};" % (_f(390 * u), _f(H + .4)),
+         r"\node[anchor=north west,text=otMuted,pt] at (0,-.12) {$6{,}5$ L aux $100$ km ; $1{,}85$ € le litre ; réservoir $45$ L};"]
+    return figure(s)
+
+
+def _colleges():
+    u = .02
+    s = []
+    for i, (nom, c, r) in enumerate((("A", 160, 136), ("B", 250, 205))):
+        y = -1.1 * i
+        s += [r"\node[anchor=east,text=otNavy] at (-.15,%s) {collège %s};" % (_f(y - .05), nom),
+              _barre(0, c * u, .36, y, "otSky"), _barre(0, r * u, .36, y - .42, "otGreen!35", VERT),
+              r"\node[anchor=west,text=otInk,pt] at (%s,%s) {$%d$ candidats};" % (_f(c * u + .1), _f(y + .18), c),
+              r"\node[anchor=west,text=%s,pt] at (%s,%s) {$%d$ reçus};" % (VERT, _f(r * u + .1), _f(y - .24), r)]
+    return figure(s)
+
+
+def _bouteilles():
+    s = []
+    for x, h, p, nom, vol, pc in ((0, 2.0, .3, "A", r"$1$ L", r"$30\ \%$"), (2.4, 1.0, .8, "B", r"$0{,}5$ L", r"$80\ \%$")):
+        s += [r"\fill[otOrange!35] (%s,0) rectangle (%s,%s);" % (_f(x), _f(x + .9), _f(p * h)),
+              r"\draw[otNavy,line width=.9pt] (%s,%s) -- (%s,0) -- (%s,0) -- (%s,%s);" % (_f(x), _f(h), _f(x), _f(x + .9), _f(x + .9), _f(h)),
+              r"\draw[otNavy,line width=.9pt] (%s,%s) -- (%s,%s) -- (%s,%s) (%s,%s) -- (%s,%s) -- (%s,%s);" % (
+                  _f(x), _f(h), _f(x + .3), _f(h + .25), _f(x + .3), _f(h + .45), _f(x + .9), _f(h), _f(x + .6), _f(h + .25), _f(x + .6), _f(h + .45)),
+              r"\node[anchor=north,text=otNavy,pt,align=center] at (%s,-.1) {%s : %s\\%s de jus};" % (_f(x + .45), nom, vol, pc)]
+    s.append(r"\node[anchor=west,text=otMuted,pt] at (3.6,.5) {en orange : le jus};")
+    return figure(s)
+
+
+FIGURES["tr_en2622"] = _cahiers()
+FIGURES["tr_en2623"] = _barre100()
+FIGURES["tr_en2625"] = _etiquette(r"$60$ €", r"$-30\ \%$", "une veste soldée")
+FIGURES["tr_en2627"] = _route()
+FIGURES["tr_en2632"] = _grille25()
+FIGURES["tr_en2633"] = _etiquette(r"$150$ € HT", r"TVA\\$20\ \%$", "un casque")
+FIGURES["tr_en2634"] = _cercles()
+FIGURES["tr_en2635"] = _trajet()
+FIGURES["tr_en2636"] = _colleges()
+FIGURES["tr_en2639"] = _bouteilles()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_unite"] = _colonnes(("cahiers", "prix (€)"), [("6", r"9{,}60"), ("1", r"1{,}60"), ("9", r"14{,}40")],
+                                      [(0, 1, ": 6"), (1, 2, r"\times 9")], vertes={(1, 2)}, w0=1.8)
+FIGURES["tr_cours_linearite"] = _colonnes(("cahiers", "prix (€)"), [("6", r"9{,}60"), ("3", r"4{,}80"), ("9", r"14{,}40")],
+                                          [(0, 1, ": 2")], vertes={(1, 2)}, w0=1.8, bas=r"colonne $9$ $=$ colonne $6$ $+$ colonne $3$")
+
+
+def _taux_classe():
+    s = []
+    for k in range(28):
+        i, j = k % 7, k // 7
+        fond = "otGreen!40" if k < 21 else "otSky"
+        s.append(r"\filldraw[fill=%s,draw=otNavy,line width=.6pt] (%s,%s) circle (.16);" % (fond, _f(i * .45), _f(-j * .45)))
+    s += [r"\node[anchor=west,text=otInk] at (3.4,-.25) {$21$ sur $28$ :};",
+          r"\node[anchor=west,text=%s] at (3.4,-.95) {$\dfrac{21}{28} = 0{,}75 = 75\ \%%$};" % VERT]
+    return figure(s)
+
+
+FIGURES["tr_cours_taux"] = _taux_classe()
+
+
+# ---------------------------------------------------------------- compléments (30/11)
+FIGURES["tr2633_q5"] = figure(chaine((r"$20$ € HT", r"$21{,}10$ € TTC"), (r"!$+5{,}5\ \%$ : $\times 1{,}055$",), vert_fin=True, dx=4.4))
+FIGURES["tr2637_q2"] = _ajoute(figure(chaine(("$18$ cm", r"$450\,000$ cm"), (r"!$\times 25\,000$",), vert_fin=True, dx=4.4)),
+                               r"\node[anchor=north,text=%s] at (2.2,-.7) {$450\,000$ cm $= 4\,500$ m $= 4{,}5$ km};" % VERT)

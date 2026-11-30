@@ -2,12 +2,12 @@
   <LegalPage
     title="Politique de cookies"
     intro="Les cookies et traceurs utilisés sur OptiTAB, à quoi ils servent et comment gérer vos choix."
-    updated="2 novembre 2026"
+    :updated="legalInfo.miseAJour"
   >
     <template #essentiel>
       <ul>
         <li>Sans votre accord, seuls les éléments indispensables au fonctionnement du site sont utilisés.</li>
-        <li>Les statistiques (Google Analytics, Microsoft Clarity) et la publicité (Meta Pixel) restent désactivées tant que vous ne les acceptez pas.</li>
+        <li>Les outils de statistiques (Google Analytics, Microsoft Clarity) et de publicité (Google Ads, Meta, TikTok) ne sont pas chargés tant que vous ne les acceptez pas.</li>
         <li>Refuser est aussi simple qu’accepter, et vous pouvez changer d’avis à tout moment.</li>
       </ul>
     </template>
@@ -31,7 +31,8 @@
       </ul>
       <p>
         Les catégories facultatives sont désactivées par défaut. Vous pouvez modifier votre choix à tout moment avec le
-        lien « Gérer mes cookies » en bas de chaque page, ou directement ici :
+        lien « Gérer mes cookies » en bas de chaque page, ou directement ici. Si vous retirez votre accord, les cookies
+        concernés sont effacés de votre navigateur :
       </p>
       <div class="lg-button">
         <button type="button" class="vt-btn vt-btn--primary vt-btn--sm" @click="openPreferences">
@@ -70,26 +71,38 @@
               <th scope="row">Google Analytics 4 (_ga, _ga_*)</th>
               <td data-label="Rôle">Mesurer l’audience : pages vues, durée des visites, provenance</td>
               <td data-label="Catégorie"><span class="lg-tag lg-tag--vert">Statistiques</span></td>
-              <td data-label="Durée">13 mois max.</td>
+              <td data-label="Durée">13 mois</td>
             </tr>
             <tr>
-              <th scope="row">Microsoft Clarity (_clck, _clsk)</th>
+              <th scope="row">Microsoft Clarity (_clck, _clsk ; MUID sur clarity.ms et bing.com)</th>
               <td data-label="Rôle">Comprendre la navigation (parcours, zones cliquées)</td>
               <td data-label="Catégorie"><span class="lg-tag lg-tag--vert">Statistiques</span></td>
-              <td data-label="Durée">De la session à 12 mois</td>
+              <td data-label="Durée">De la session à 13 mois</td>
+            </tr>
+            <tr>
+              <th scope="row">Google Ads (_gcl_au)</th>
+              <td data-label="Rôle">Mesurer les inscriptions et achats qui suivent un clic sur nos annonces Google</td>
+              <td data-label="Catégorie"><span class="lg-tag lg-tag--orange">Publicité</span></td>
+              <td data-label="Durée">90 jours</td>
             </tr>
             <tr>
               <th scope="row">Meta Pixel (_fbp, _fbc)</th>
-              <td data-label="Rôle">Mesurer et optimiser nos campagnes publicitaires</td>
+              <td data-label="Rôle">Mesurer et optimiser nos campagnes sur Facebook et Instagram</td>
               <td data-label="Catégorie"><span class="lg-tag lg-tag--orange">Publicité</span></td>
-              <td data-label="Durée">Jusqu’à 90 jours</td>
+              <td data-label="Durée">90 jours</td>
+            </tr>
+            <tr>
+              <th scope="row">TikTok Pixel (_ttp)</th>
+              <td data-label="Rôle">Mesurer et optimiser nos campagnes sur TikTok</td>
+              <td data-label="Catégorie"><span class="lg-tag lg-tag--orange">Publicité</span></td>
+              <td data-label="Durée">13 mois</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="lg-note">
-        Google Tag Manager sert uniquement à charger ces outils : il ne dépose pas de cookie lui-même et applique vos
-        choix (mode « consentement » de Google, refusé par défaut).
+        Google Tag Manager sert uniquement à charger ces outils. Il n’est lui-même chargé qu’après votre accord, et
+        ne dépose pas de cookie.
       </p>
     </section>
 
@@ -99,8 +112,15 @@
       <ul>
         <li><strong>Google Analytics :</strong> <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">politique de Google</a> · <a href="https://tools.google.com/dlpage/gaoptout?hl=fr" target="_blank" rel="noopener noreferrer">module de désactivation</a></li>
         <li><strong>Microsoft Clarity :</strong> <a href="https://privacy.microsoft.com/fr-fr/privacystatement" target="_blank" rel="noopener noreferrer">déclaration de confidentialité de Microsoft</a></li>
+        <li><strong>Google Ads :</strong> <a href="https://policies.google.com/technologies/ads?hl=fr" target="_blank" rel="noopener noreferrer">publicité chez Google</a></li>
         <li><strong>Meta Pixel :</strong> <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">politique de confidentialité de Meta</a></li>
+        <li><strong>TikTok Pixel :</strong> <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/fr" target="_blank" rel="noopener noreferrer">politique de confidentialité de TikTok</a></li>
       </ul>
+      <p>
+        Indépendamment de vos choix, deux services techniques sont chargés pour faire fonctionner le site : le module
+        de connexion de Google (bouton « Continuer avec Google ») et la bibliothèque MathJax, diffusée par jsDelivr,
+        qui affiche les formules mathématiques. Ils ne servent ni à la mesure d’audience ni à la publicité.
+      </p>
       <p>
         Les liens vers nos réseaux sociaux (Instagram, TikTok, Facebook) sont de simples liens : aucun cookie de ces
         réseaux n’est déposé tant que vous ne cliquez pas dessus.

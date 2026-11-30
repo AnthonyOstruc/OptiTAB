@@ -64,6 +64,27 @@ brevet et un sujet de bac corrigé. Avant d'ajouter une page, chercher dans
 Si la question reçoit déjà une bonne réponse, enrichir la page existante ou
 créer un guide complémentaire qui y renvoie, plutôt qu'un doublon.
 
+### Organisation du blog (depuis le 30/11/2026 : prévue pour des milliers d'articles)
+
+- **Accueil** `/blog/` : recherche, pastilles de rubriques, article « à la une »
+  (champ `une: true`, sinon le plus récent), les 6 derniers articles et un bloc
+  « Explorer par rubrique ». Son poids ne dépend pas du nombre d'articles.
+- **Rubriques** : une page par rubrique, `/blog/rubrique/<slug>/`, et la liste
+  complète `/blog/articles/`, découpées en pages de 12 (`…/page/2/`, etc.). Les
+  rubriques (nom, adresse, titre, description pour Google) sont dans
+  `RUBRIQUES_BLOG` de `scripts/ressources/blog.mjs`. Le champ `rubrique` d'un
+  article doit reprendre un de ces noms ; une rubrique nouvelle reçoit sa page
+  automatiquement, mais lui ajouter titre et description dans `RUBRIQUES_BLOG`.
+- **Article** : fil d'Ariane Accueil › Blog › Rubrique › Article ; la rubrique
+  au-dessus du titre mène à sa page ; « D'autres articles » propose d'abord ceux
+  choisis (`lireAussi`), puis ceux de la même rubrique.
+- **Recherche** : `/blog/recherche.json` (titre, rubrique, 5 premiers `motsCles`),
+  chargé au premier usage de la case. Choisir des `motsCles` utiles.
+- **Adresses réservées** (refusées comme `slug`) : `rubrique`, `articles`, `page`,
+  `categorie`, `tag`.
+- Plan du site : chaque article et la première page de chaque liste ; `llms.txt` :
+  les rubriques et les 200 articles les plus récents.
+
 ### Le modèle commun déjà généré
 
 - Même en-tête que les ressources : navigation, fil d'Ariane, rubrique, H1,

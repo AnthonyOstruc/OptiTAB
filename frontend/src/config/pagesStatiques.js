@@ -16,7 +16,13 @@ export const PAGES_STATIQUES = [
   { chemin: '/cours-particuliers', nom: 'cours-particuliers' },
   { chemin: '/about', nom: 'a-propos' },
   { chemin: '/contact', nom: 'contact' },
-  { chemin: '/diagnostic-maths-gratuit', nom: 'diagnostic' }
+  // Documents légaux : lisibles sans JavaScript, pour que moteurs et assistants d'IA
+  // puissent vérifier l'éditeur, les conditions de vente et la confidentialité.
+  { chemin: '/legal', nom: 'mentions-legales' },
+  { chemin: '/cgv', nom: 'cgv' },
+  { chemin: '/cgu', nom: 'cgu' },
+  { chemin: '/confidentialite', nom: 'confidentialite' },
+  { chemin: '/cookies', nom: 'cookies' }
 ]
 
 const AVEC_BARRE = new Set(PAGES_STATIQUES.map((p) => p.chemin).filter((c) => c !== '/'))

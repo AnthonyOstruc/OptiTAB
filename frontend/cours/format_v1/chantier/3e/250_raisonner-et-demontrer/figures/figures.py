@@ -430,7 +430,7 @@ def tri_cotes(ab, ac, bc, U):
     return (x * U, y * U), (0, 0), (bc * U, 0)
 
 
-def thales(A, B, C, rM, rN, L, vert=(), mn_style="geoTrait", extra=None, petit=False):
+def thales(A, B, C, rM, rN, L, vert=(), mn_style="geoTrait", extra=None, petit=False, angN=345, dN=.16):
     M, N = lerp(A, B, rM), lerp(A, C, rN)
     s = coord(A=A, B=B, C=C, M=M, N=N)
     s += [r"\fill[otSky] (A) -- (B) -- (C) -- cycle;"]
@@ -456,7 +456,7 @@ def thales(A, B, C, rM, rN, L, vert=(), mn_style="geoTrait", extra=None, petit=F
     if extra:
         s += extra(A, B, C, M, N)
     s += pt(A, "A", 90) + pt(B, "B", 200) + pt(C, "C", 340)
-    s += pt(M, "M", 195, d=.16) + pt(N, "N", 345, d=.16)
+    s += pt(M, "M", 195, d=.16) + pt(N, "N", angN, d=dN)
     return figure(s)
 
 
@@ -558,7 +558,7 @@ FIGURES["ex2501_corrige"] = r"""
 \guides{7}{91}
 \pnt{7}{91}
 \pnt[otGreenDark]{10}{100}
-\node[lab,text=otGreenDark,anchor=south west] at (axis cs:10.4,101) {maximum : $100$};
+\node[lab,text=otGreenDark,anchor=south west] at (axis cs:10.9,104) {maximum : $100$};  % 30/11 : au-dessus de la courbe, qu'il touchait
 \end{axis}
 \end{tikzpicture}
 """
@@ -602,7 +602,8 @@ FIGURES["ex2502_corrige"] = triangle_or(True)
 # 2504 : M sur [AB], N sur [AC] : AM = 2, AB = 5, AN = 3, AC = 6 (non parallèles)
 A04, B04, C04 = tri_cotes(5, 6, 6.2, .62)
 FIGURES["ex2504_enonce"] = thales(A04, B04, C04, 2 / 5, 3 / 6,
-                                  {"AM": "2 cm", "AB": "5 cm", "AN": "3 cm", "AC": "6 cm"})
+                                  {"AM": "2 cm", "AB": "5 cm", "AN": "3 cm", "AC": "6 cm"},
+                                  angN=2, dN=.2)  # 30/11 : à 345°, N frôlait [AC]
 
 
 def ex2504_corrige():
@@ -613,10 +614,11 @@ def ex2504_corrige():
     s += [r"\fill[otSky] (A) -- (B) -- (C) -- cycle;", r"\draw[geoTrait] (A) -- (B) -- (C) -- cycle;",
           r"\draw[otOrange!90!black,line width=1.1pt] (M) -- (N);", r"\draw[aide] (M) -- (Q);"]
     s += cote("M", "A", "2 cm", .42) + cote("B", "A", "5 cm", 1.05)
-    s += cote("A", "Q", "2,4 cm", .42, vert=True) + cote("A", "C", "6 cm", 1.05)
+    s += cote("A", "Q", "2,4 cm", .58, vert=True) + cote("A", "C", "6 cm", 1.05)  # 30/11 : .42 -> .58, le cadre blanc mordait sur [AC]
     s += pt(A, "A", 90) + pt(B, "B", 200) + pt(C, "C", 340) + pt(M, "M", 195, d=.16)
     s += pt(Pp, "P", 20, coul="otGreenDark", d=.16)
-    s += pt(N, "N", 330, coul=ORANGE, d=.16, texte="otOrange!80!black")
+    # 30/11 : N dans le triangle, sous [MN] (à 330°, la lettre touchait [AC] ; dehors, elle se collait à P)
+    s += pt(N, "N", 235, coul=ORANGE, d=.2, texte="otOrange!80!black")
     return figure(s)
 
 
@@ -688,3 +690,261 @@ def carre_x_plus_3():
 
 FIGURES["ex2493_q3_corrige"] = trois_consecutifs_barres()
 FIGURES["ex2494_q1_corrige"] = carre_x_plus_3()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+import math as _m
+ORANGE = "otOrange!85!black"
+
+
+def _f(v):
+    s = ("%.3f" % v).rstrip("0").rstrip(".")
+    return "0" if s == "-0" else s
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _chaine(lignes, fleches=True, dy=1.45, larg=6.6):
+    s = []
+    for k, (txt, c) in enumerate(lignes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center,minimum width=%scm] (b%d) at (0,%s) {%s};"
+                 % (c, _f(larg), k, _f(-k * dy), txt))
+        if fleches and k:
+            s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (b%d.south) -- (b%d.north);" % (k - 1, k))
+    return _tz(*s)
+
+
+def _table(rows, w0=2.6, w=1.0, h=.62, fonds=None, coul=None):
+    fonds, coul = fonds or {}, coul or {}
+    nr, nc = len(rows), len(rows[0])
+    X = [0] + [w0 + k * w for k in range(nc)]
+    W = X[-1]
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (_f(W), _f(-h))]
+    for (i, j), c in fonds.items():
+        s.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (c, _f(X[j]), _f(-i * h), _f(X[j + 1]), _f(-(i + 1) * h)))
+    s.append(r"\draw[otNavy!55,line width=.6pt] (0,0) rectangle (%s,%s);" % (_f(W), _f(-nr * h)))
+    for i in range(1, nr):
+        s.append(r"\draw[otNavy!55,line width=.6pt] (0,%s) -- (%s,%s);" % (_f(-i * h), _f(W), _f(-i * h)))
+    for x in X[1:-1]:
+        s.append(r"\draw[otNavy!55,line width=.6pt] (%s,0) -- (%s,%s);" % (_f(x), _f(x), _f(-nr * h)))
+    for i, row in enumerate(rows):
+        for j, t in enumerate(row):
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (coul.get((i, j), "otInk"), _f((X[j] + X[j + 1]) / 2), _f(-(i + .5) * h), t))
+    return s, W, nr * h
+
+
+def _avec_legende(s, W, H, txt):
+    return _tz(*s, r"\node[anchor=north,text=otInk] at (%s,%s) {%s};" % (_f(W / 2), _f(-H - .15), txt))
+
+
+def _flux(x0, nom, boites, ops, dy=1.15, w=2.2, coul="otNavy"):
+    s = []
+    for k, t in enumerate(boites):
+        c = coul if 0 < k < len(boites) - 1 else ("otNavy" if k == 0 else "otGreenDark")
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,minimum width=%scm,minimum height=.62cm,text=otInk] (%s%d) at (%s,%s) {%s};"
+                 % (c, _f(w), nom, k, _f(x0), _f(-k * dy), t))
+    for k, op in enumerate(ops):
+        s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (%s%d.south) -- (%s%d.north);" % (nom, k, nom, k + 1))
+        s.append(r"\node[anchor=west,text=%s] at (%s,%s) {%s};" % (ORANGE, _f(x0 + .14), _f(-(k + .5) * dy), op))
+    return s
+
+
+# --- droites graduées (contre-exemples numériques)
+def _carre_05():
+    u = 6.0
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (-.2,0) -- (%s,0);" % _f(1.15 * u)]
+    for v, t in ((0, "$0$"), (.25, "$0{,}25$"), (.5, "$0{,}5$"), (1, "$1$")):
+        s.append(r"\draw[otInk,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(v * u), _f(v * u)))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.16) {%s};" % (_f(v * u), t))
+    s += [r"\fill[otGreenDark] (%s,0) circle (2.6pt);" % _f(.25 * u),
+          r"\node[anchor=south,text=otGreenDark] at (%s,.18) {$x^2$};" % _f(.25 * u),
+          r"\fill[otNavy] (%s,0) circle (2.6pt);" % _f(.5 * u),
+          r"\node[anchor=south,text=otNavy] at (%s,.18) {$x$};" % _f(.5 * u),
+          r"\node[anchor=north,text=otInk] at (%s,-.75) {pour $x = 0{,}5$ : $x^2 = 0{,}25 < 0{,}5$, le carré est plus petit};" % _f(.55 * u)]
+    return _tz(*s)
+
+
+FIGURES["tr_cours_carre_05"] = _carre_05()
+FIGURES["tr2485_q1"] = _carre_05()
+
+
+def _tr2485_q3():
+    u = .75
+    X = lambda v: (v + 7) * u
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (%s,0) -- (%s,0);" % (_f(X(-7.4)), _f(X(1.5)))]
+    for v in range(-7, 2):
+        s.append(r"\draw[otInk,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(X(v)), _f(X(v))))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.16) {$%d$};" % (_f(X(v)), v))
+    s += [r"\fill[%s] (%s,0) circle (2.6pt);" % (ORANGE, _f(X(-6))),
+          r"\node[anchor=south,text=%s] at (%s,.18) {double : $-6$};" % (ORANGE, _f(X(-6))),
+          r"\fill[otNavy] (%s,0) circle (2.6pt);" % _f(X(-3)),
+          r"\node[anchor=south,text=otNavy] at (%s,.18) {nombre : $-3$};" % _f(X(-3)),
+          r"\node[anchor=north,text=otInk] at (%s,-.75) {$-6 < -3$ : le double est plus petit que le nombre};" % _f(X(-3))]
+    return _tz(*s)
+
+
+FIGURES["tr2485_q3"] = _tr2485_q3()
+
+
+# --- réciproque et contraposée (cours)
+FIGURES["tr_cours_reciproque"] = _chaine([
+    (r"\textbf{propriété} : si $P$, alors $Q$", "otNavy"),
+    (r"\textbf{réciproque} : si $Q$, alors $P$\\pas toujours vraie : à démontrer à part", ORANGE),
+    (r"\textbf{contraposée} : si non $Q$, alors non $P$\\vraie dès que la propriété est vraie", "otGreenDark")], fleches=False, dy=1.3, larg=7.0)
+
+
+# --- 2486 Q4 : (2a + 1)(2b + 1) en aires
+def _tr2486_q4():
+    s = [r"\fill[otGreen!22] (0,.6) rectangle (2.4,2.4);", r"\fill[otGreen!22] (2.4,.6) rectangle (3.0,2.4);",
+         r"\fill[otGreen!22] (0,0) rectangle (2.4,.6);", r"\fill[otOrange!30] (2.4,0) rectangle (3.0,.6);",
+         r"\draw[otNavy,line width=.9pt] (0,0) rectangle (3.0,2.4);",
+         r"\draw[otNavy,line width=.6pt] (2.4,0) -- (2.4,2.4) (0,.6) -- (3.0,.6);",
+         r"\node[text=otGreenDark] at (1.2,1.5) {$4ab$};", r"\node[text=otGreenDark] at (2.7,1.5) {$2b$};",
+         r"\node[text=otGreenDark] at (1.2,.3) {$2a$};", r"\node[text=%s] at (2.7,.3) {$1$};" % ORANGE,
+         r"\node[anchor=south,text=otInk] at (1.2,2.48) {$2a$};", r"\node[anchor=south,text=otInk] at (2.7,2.48) {$1$};",
+         r"\node[anchor=east,text=otInk] at (-.08,1.5) {$2b$};", r"\node[anchor=east,text=otInk] at (-.08,.3) {$1$};",
+         r"\node[anchor=north,text=otInk,align=center] at (1.5,-.15) {$(2a + 1)(2b + 1) = 4ab + 2a + 2b + 1$\\$= 2(2ab + a + b) + 1$ : impair};"]
+    return _tz(*s)
+
+
+FIGURES["tr2486_q4"] = _tr2486_q4()
+
+
+# --- 2487 : le programme (énoncé) et la démonstration (Q5)
+FIGURES["tr_en2487"] = _tz(*_flux(0, "p", ["nombre de départ", r"$\ldots$", r"$\ldots$", "résultat"],
+                                  [r"$+\,5$", r"$\times\,2$", r"$-$ le double du nombre de départ"]))
+FIGURES["tr2487_q5"] = _chaine([
+    (r"nombre de départ : $x$", "otNavy"),
+    (r"$+\,5$ : $x + 5$", "otNavy"),
+    (r"$\times\,2$ : $2(x + 5) = 2x + 10$", "otNavy"),
+    (r"$-\,2x$ : $2x + 10 - 2x = 10$ pour tout $x$", "otGreenDark")], dy=1.05, larg=6.2)
+
+
+# --- 2488 : tableau des essais (énoncé, puis corrigé Q1)
+_s, _W, _H = _table([["$n$", "$0$", "$1$", "$2$", "$3$", "$4$"], ["$n^2 + n + 41$", r"$\ldots$", r"$\ldots$", r"$\ldots$", r"$\ldots$", r"$\ldots$"]],
+                    w0=2.5, w=.9, coul={(1, j): "otMuted" for j in range(1, 6)})
+FIGURES["tr_en2488"] = _tz(*_s)
+_s, _W, _H = _table([["$n$", "$0$", "$1$", "$2$", "$3$", "$4$"], ["$n^2 + n + 41$", "$41$", "$43$", "$47$", "$53$", "$61$"]],
+                    w0=2.5, w=.9, fonds={(1, j): "otGreen!25" for j in range(1, 6)})
+FIGURES["tr2488_q1"] = _avec_legende(_s, _W, _H, "cinq nombres premiers : une conjecture, pas une preuve")
+
+
+# --- 2490 Q2 : la réciproque de (P1) est fausse
+FIGURES["tr2490_q2"] = _tz(
+    r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) ellipse (4.0 and 2.0);",
+    r"\draw[otGreenDark,line width=.9pt,fill=otGreen!20] (-1.3,0) ellipse (1.9 and 1.15);",
+    r"\node[text=otNavy] at (1.25,1.3) {multiples de $3$};",
+    r"\node[text=otGreenDark] at (-1.3,.5) {multiples de $6$};",
+    r"\node[text=otGreenDark] at (-2.2,-.3) {$6$};", r"\node[text=otGreenDark] at (-1.3,-.3) {$12$};", r"\node[text=otGreenDark] at (-.4,-.3) {$18$};",
+    r"\node[text=%s] at (2.05,.15) {$9$};" % ORANGE,
+    r"\node[anchor=north,text=%s] at (2.05,-.18) {contre-exemple};" % ORANGE,
+    r"\node[anchor=north,text=otInk] at (0,-2.15) {$9$ est un multiple de $3$ mais pas de $6$ : la réciproque est fausse};")
+
+
+# --- 2491 Q3 : la contraposée du théorème de Pythagore
+FIGURES["tr2491_q3"] = _chaine([
+    (r"plus grand côté : $BC^2 = 6^2 = 36$", "otNavy"),
+    (r"$AB^2 + AC^2 = 3^2 + 4^2 = 25$", "otNavy"),
+    (r"$36 \neq 25$ : $ABC$ n’est pas rectangle (contraposée)", ORANGE)], dy=1.0, larg=6.4)
+
+
+# --- 2492 Q1 : les premiers produits
+_s, _W, _H = _table([["$n$", "$1$", "$2$", "$3$", "$4$", "$5$"], ["$n(n + 1)$", "$2$", "$6$", "$12$", "$20$", "$30$"]],
+                    w0=2.0, w=.9, fonds={(1, j): "otGreen!25" for j in range(1, 6)})
+FIGURES["tr2492_q1"] = _avec_legende(_s, _W, _H, "tous pairs : on conjecture, puis on démontre par cas")
+
+
+# --- 2493 Q5 : 2 025 oui, 100 non
+FIGURES["tr2493_q5"] = _chaine([
+    (r"$2\,025 = 3 \times 675$ : $674 + 675 + 676 = 2\,025$", "otGreenDark"),
+    (r"$100 = 3 \times 33 + 1$ : pas un multiple de $3$, impossible", ORANGE)], fleches=False, dy=1.0, larg=6.6)
+
+
+# --- 2494 Q4 : 2x² et (2x)²
+FIGURES["tr2494_q4"] = _tz(
+    r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) rectangle (1.2,1.2);",
+    r"\draw[otNavy,line width=.9pt,fill=otSky] (1.2,0) rectangle (2.4,1.2);",
+    r"\node[text=otNavy] at (.6,.6) {$x^2$};", r"\node[text=otNavy] at (1.8,.6) {$x^2$};",
+    r"\node[anchor=south,text=otInk] at (.6,1.25) {$x$};", r"\node[anchor=south,text=otInk] at (1.8,1.25) {$x$};",
+    r"\node[anchor=north,text=otNavy] at (1.2,-.12) {$2x^2$};",
+    r"\draw[otGreenDark,line width=.9pt,fill=otGreen!18] (3.4,0) rectangle (5.8,2.4);",
+    r"\draw[otGreenDark,line width=.6pt] (4.6,0) -- (4.6,2.4) (3.4,1.2) -- (5.8,1.2);",
+    r"\node[text=otGreenDark] at (4.0,.6) {$x^2$};", r"\node[text=otGreenDark] at (5.2,.6) {$x^2$};",
+    r"\node[text=otGreenDark] at (4.0,1.8) {$x^2$};", r"\node[text=otGreenDark] at (5.2,1.8) {$x^2$};",
+    r"\node[anchor=south,text=otInk] at (4.6,2.45) {$2x$};",
+    r"\node[anchor=north,text=otGreenDark] at (4.6,-.12) {$(2x)^2 = 4x^2$};",
+    r"\node[anchor=north,text=otInk] at (2.9,-.75) {$2x^2 \neq (2x)^2$ dès que $x \neq 0$ (par exemple $x = 1$)};")
+
+
+# --- 2495 : la situation (énoncé) et le contre-exemple (Q1)
+def _notes(points, enonce):
+    u = .35
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (-.1,0) -- (%s,0);" % _f(20.8 * u)]
+    for v in (0, 5, 10, 15, 20):
+        s.append(r"\draw[otInk,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(v * u), _f(v * u)))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.16) {$%d$};" % (_f(v * u), v))
+    s.append(r"\draw[%s,line width=1pt,dash pattern=on 3pt off 2pt] (%s,-.05) -- (%s,1.25);" % (ORANGE, _f(12 * u), _f(12 * u)))
+    s.append(r"\node[anchor=south,text=%s] at (%s,1.3) {moyenne $12$};" % (ORANGE, _f(12 * u)))
+    for v, k in points:
+        s.append(r"\fill[otNavy] (%s,%s) circle (3pt);" % (_f(v * u), _f(.25 + .3 * k)))
+    if enonce:
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.75) {notes sur $20$ : au moins la moitié atteint-elle $12$ ?};" % _f(10 * u))
+    else:
+        s.append(r"\node[anchor=east,text=otGreenDark] at (%s,.85) {médiane $10$};" % _f(10 * u - .2))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.75) {notes $10$ ; $10$ ; $10$ ; $18$ : une seule atteint $12$};" % _f(10 * u))
+    return _tz(*s)
+
+
+FIGURES["tr_en2495"] = _notes([], True)
+FIGURES["tr2495_q1"] = _notes([(10, 0), (10, 1), (10, 2), (18, 0)], False)
+
+
+# --- 2498 Q3 : les diagonales du rectangle
+def _tr2498_q3():
+    A, B, C, D, O = (0, 0), (2.4, 0), (2.4, 3.2), (0, 3.2), (1.2, 1.6)
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) -- (2.4,0) -- (2.4,3.2) -- (0,3.2) -- cycle;",
+         r"\draw[otGreenDark,line width=.9pt] (0,0) -- (2.4,3.2) (2.4,0) -- (0,3.2);",
+         r"\draw[otNavy,line width=.6pt] (2.15,0) -- (2.15,.25) -- (2.4,.25);"]
+    for P_ in (A, B, C, D):
+        m = ((P_[0] + O[0]) / 2, (P_[1] + O[1]) / 2)
+        L = _m.hypot(P_[0] - O[0], P_[1] - O[1])
+        ux, uy = (P_[0] - O[0]) / L, (P_[1] - O[1]) / L
+        s.append(r"\draw[otGreenDark,line width=.8pt] (%s,%s) -- (%s,%s);" % (_f(m[0] - .12 * uy), _f(m[1] + .12 * ux), _f(m[0] + .12 * uy), _f(m[1] - .12 * ux)))
+    s += [r"\fill[otGreenDark] (1.2,1.6) circle (2pt);",
+          r"\node[anchor=north east,text=otInk] at (-.05,-.05) {$A$};", r"\node[anchor=north west,text=otInk] at (2.45,-.05) {$B$};",
+          r"\node[anchor=south west,text=otInk] at (2.45,3.25) {$C$};", r"\node[anchor=south east,text=otInk] at (-.05,3.25) {$D$};",
+          r"\node[anchor=west,text=otGreenDark] at (1.38,1.6) {$O$};",
+          r"\node[anchor=north,text=otInk] at (1.2,-.12) {$6$ cm};", r"\node[anchor=west,text=otInk] at (2.52,1.6) {$8$ cm};",
+          r"\node[anchor=north,text=otInk,align=center] at (1.2,-.7) {$AC = BD = 10$ cm\\$OA = OB = OC = OD = 5$ cm};"]
+    return _tz(*s)
+
+
+FIGURES["tr2498_q3"] = _tr2498_q3()
+
+
+# --- 2500 : les deux programmes (énoncé) et la démonstration (Q3)
+FIGURES["tr_en2500"] = _tz(
+    r"\node[text=otNavy] at (0,.75) {Programme A};", r"\node[text=otNavy] at (4.4,.75) {Programme B};",
+    *_flux(0, "a", ["nombre", r"$\ldots$", r"$\ldots$", "résultat A"], [r"$+\,3$", "au carré", r"$-\,9$"], w=2.0),
+    *_flux(4.4, "b", ["nombre", r"$\ldots$", "résultat B"], [r"$+\,6$", r"$\times$ nombre de départ"], w=2.0))
+FIGURES["tr2500_q3"] = _chaine([
+    (r"A : $(x + 3)^2 - 9 = x^2 + 6x + 9 - 9 = x^2 + 6x$", "otNavy"),
+    (r"B : $(x + 6) \times x = x^2 + 6x$", "otGreenDark")], fleches=False, dy=1.0, larg=7.0)
+
+
+# --- 2503 : tableau des essais (énoncé, puis corrigé Q1)
+_s, _W, _H = _table([["$k$", "$3$", "$5$", "$7$", "$9$"], ["$k^2 - 1$", r"$\ldots$", r"$\ldots$", r"$\ldots$", r"$\ldots$"]],
+                    w0=2.0, w=1.0, coul={(1, j): "otMuted" for j in range(1, 5)})
+FIGURES["tr_en2503"] = _tz(*_s)
+_s, _W, _H = _table([["$k$", "$3$", "$5$", "$7$", "$9$"], ["$k^2 - 1$", "$8$", "$24$", "$48$", "$80$"], ["$= 8 \\times$", "$1$", "$3$", "$6$", "$10$"]],
+                    w0=2.0, w=1.0, fonds={(2, j): "otGreen!25" for j in range(1, 5)})
+FIGURES["tr2503_q1"] = _avec_legende(_s, _W, _H, "quatre multiples de $8$ : une conjecture")
+
+
+# --- 2504 Q2 : hausse puis baisse de 10 %
+FIGURES["tr2504_q2"] = _chaine([
+    (r"prix de départ : $100$ euros", "otNavy"),
+    (r"hausse de $10\,\%$ : $100 \times 1{,}1 = 110$ euros", "otNavy"),
+    (r"baisse de $10\,\%$ : $110 \times 0{,}9 = 99$ euros $\neq 100$ euros", ORANGE)], dy=1.05, larg=6.6)

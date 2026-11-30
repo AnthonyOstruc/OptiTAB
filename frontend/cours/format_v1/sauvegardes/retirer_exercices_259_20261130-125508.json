@@ -1,0 +1,149 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 2675,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T14:42:40.948Z",
+  "date_modification": "2026-10-27T14:42:40.948Z",
+  "titre": "Entraînement - Formule, tableur et courbe d'un lancer",
+  "contenu": "<!-- optitab:1 -->\nUn ballon est lancé verticalement vers le haut depuis le sol. Sa hauteur $h$ (en m) au bout de $t$ secondes est donnée par la formule :\n$$h = -5t^2 + 20t$$\n\n1. Calculer la hauteur du ballon au bout de $1$ s, puis au bout de $2{,}5$ s.\n2. On veut calculer les hauteurs avec un tableur : les durées sont dans la colonne A à partir de la cellule A2. Quelle formule faut-il saisir dans la cellule B2 avant de l'étirer vers le bas ?\n3. Voici la courbe obtenue. Lire la hauteur maximale du ballon et l'instant où elle est atteinte. Vérifier par le calcul.\n\n[IMAGE_1]\n\n4. À quels instants le ballon est-il à $15$ m de hauteur ?\n5. Au bout de combien de temps le ballon retombe-t-il au sol ? Vérifier par le calcul.\n6. La hauteur est-elle proportionnelle à la durée ? Justifier.",
+  "difficulty": "medium",
+  "notion": 259,
+  "question": "<!-- optitab:1 -->\nUn ballon est lancé verticalement vers le haut depuis le sol. Sa hauteur $h$ (en m) au bout de $t$ secondes est donnée par la formule :\n$$h = -5t^2 + 20t$$\n\n1. Calculer la hauteur du ballon au bout de $1$ s, puis au bout de $2{,}5$ s.\n2. On veut calculer les hauteurs avec un tableur : les durées sont dans la colonne A à partir de la cellule A2. Quelle formule faut-il saisir dans la cellule B2 avant de l'étirer vers le bas ?\n3. Voici la courbe obtenue. Lire la hauteur maximale du ballon et l'instant où elle est atteinte. Vérifier par le calcul.\n\n[IMAGE_1]\n\n4. À quels instants le ballon est-il à $15$ m de hauteur ?\n5. Au bout de combien de temps le ballon retombe-t-il au sol ? Vérifier par le calcul.\n6. La hauteur est-elle proportionnelle à la durée ? Justifier.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $15$ m ; $18{,}75$ m.\n2. `=-5*A2^2+20*A2`.\n3. $20$ m, au bout de $2$ s.\n4. À $1$ s et à $3$ s.\n5. Au bout de $4$ s.\n6. Non : la courbe n'est pas une droite.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux hauteurs\n\n::: methode\nOn remplace $t$ par sa valeur dans la formule, en calculant d'abord le carré, puis les produits.\n:::\n\n::: etape Pour $t = 1$\n$$h = -5 \\times 1^2 + 20 \\times 1 = -5 + 20 = 15$$\n:::\n\n::: etape Pour $t = 2{,}5$\n$$\n\\begin{aligned}\nh &= -5 \\times 2{,}5^2 + 20 \\times 2{,}5 \\\\\n&= -5 \\times 6{,}25 + 50 \\\\\n&= -31{,}25 + 50 \\\\\n&= 18{,}75\n\\end{aligned}\n$$\n:::\n\n::: resultat\nAu bout de $1$ s, le ballon est à $15$ m ; au bout de $2{,}5$ s, il est à $18{,}75$ m.\n:::\n\n::: attention Erreur fréquente\nCalculer $-5 \\times 2{,}5$ avant le carré : le carré est prioritaire, $-5t^2$ signifie $-5 \\times (t \\times t)$.\n:::\n\n## Question 2 : La formule du tableur\n\n::: etape Traduction\nOn remplace $t$ par `A2`, la multiplication par `*` et le carré par `^2`.\n:::\n\n::: resultat\nDans la cellule B2 : `=-5*A2^2+20*A2`.\n:::\n\n## Question 3 : La hauteur maximale\n\n::: etape Lecture\nLe sommet de la courbe est le point $(2\\ ;\\ 20)$.\n:::\n\n[IMAGE_2]\n\n::: etape Vérification pour $t = 2$\n$$h = -5 \\times 2^2 + 20 \\times 2 = -20 + 40 = 20$$\n:::\n\n::: resultat\nLa hauteur maximale est de $20$ m, atteinte au bout de $2$ s.\n:::\n\n## Question 4 : À $15$ m de hauteur\n\n::: methode\nOn trace la droite horizontale de hauteur $15$ et on cherche tous ses points communs avec la courbe.\n:::\n\n::: etape Lecture\nLa droite coupe la courbe en $t = 1$ (le ballon monte) et en $t = 3$ (il redescend).\n:::\n\n::: etape Vérification pour $t = 3$\n$$h = -5 \\times 3^2 + 20 \\times 3 = -45 + 60 = 15$$\n($t = 1$ a été calculé à la question 1.)\n:::\n\n::: resultat\nLe ballon est à $15$ m de hauteur à $1$ s (en montant) et à $3$ s (en descendant).\n:::\n\n## Question 5 : Le retour au sol\n\n::: etape Lecture\nLa courbe revient sur l'axe horizontal (hauteur $0$) en $t = 4$.\n:::\n\n::: etape Vérification\n$$h = -5 \\times 4^2 + 20 \\times 4 = -80 + 80 = 0$$\n:::\n\n::: resultat\nLe ballon retombe au sol au bout de $4$ s.\n:::\n\n## Question 6 : Proportionnel ?\n\n::: etape Avec le graphique\nLe graphique est une courbe, pas une droite.\n:::\n\n::: etape Avec les valeurs\n$\\dfrac{15}{1} = 15$ mais $\\dfrac{20}{2} = 10$ : les quotients ne sont pas égaux.\n:::\n\n::: resultat\nNon, la hauteur n'est pas proportionnelle à la durée.\n:::\n\n::: retenir\nLa formule donne des valeurs exactes ; la courbe donne une vue d'ensemble : maximum, montée, descente, retour au sol.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 2667,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T14:42:36.017Z",
+  "date_modification": "2026-10-27T14:42:36.017Z",
+  "titre": "Découverte - Représenter le prix d'une course de taxi",
+  "contenu": "<!-- optitab:1 -->\nDans une ville, une course de taxi coûte $2{,}50$ € de prise en charge, plus $1{,}20$ € par kilomètre parcouru. On note $d$ la distance parcourue, en km.\n\n1. Exprimer le prix de la course, en €, en fonction de $d$.\n2. Recopier et compléter le tableau.\n\n| $d$ (km) | $0$ | $5$ | $10$ | $15$ | $20$ |\n|---|---|---|---|---|---|\n| Prix (€) | | | | | |\n\n3. Placer les points du tableau dans le repère ci-dessous, puis les relier.\n\n[IMAGE_1]\n\n4. Le prix est-il proportionnel à la distance ? Justifier de deux façons.\n5. Lire sur le graphique le prix d'une course de $7$ km, puis le calculer.\n6. Une course a coûté $20{,}50$ €. Quelle distance a-t-elle mesuré ?",
+  "difficulty": "easy",
+  "notion": 259,
+  "question": "<!-- optitab:1 -->\nDans une ville, une course de taxi coûte $2{,}50$ € de prise en charge, plus $1{,}20$ € par kilomètre parcouru. On note $d$ la distance parcourue, en km.\n\n1. Exprimer le prix de la course, en €, en fonction de $d$.\n2. Recopier et compléter le tableau.\n\n| $d$ (km) | $0$ | $5$ | $10$ | $15$ | $20$ |\n|---|---|---|---|---|---|\n| Prix (€) | | | | | |\n\n3. Placer les points du tableau dans le repère ci-dessous, puis les relier.\n\n[IMAGE_1]\n\n4. Le prix est-il proportionnel à la distance ? Justifier de deux façons.\n5. Lire sur le graphique le prix d'une course de $7$ km, puis le calculer.\n6. Une course a coûté $20{,}50$ €. Quelle distance a-t-elle mesuré ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. Prix $= 2{,}50 + 1{,}20 \\times d$.\n2. $2{,}50$ ; $8{,}50$ ; $14{,}50$ ; $20{,}50$ ; $26{,}50$ €.\n3. Points alignés sur une droite qui ne passe pas par l'origine.\n4. Non : les quotients sont différents et la droite ne passe pas par l'origine.\n5. Environ $11$ € par lecture ; exactement $10{,}90$ €.\n6. $15$ km.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La formule\n\n::: methode\nOn paie une seule fois la prise en charge, plus $1{,}20$ € pour chacun des $d$ kilomètres.\n:::\n\n::: resultat\n$$\\text{Prix} = 2{,}50 + 1{,}20 \\times d$$\n:::\n\n## Question 2 : Le tableau\n\n::: etape Exemple de calcul pour $d = 5$\n$$2{,}50 + 1{,}20 \\times 5 = 2{,}50 + 6 = 8{,}50$$\n:::\n\n::: resultat\n| $d$ (km) | $0$ | $5$ | $10$ | $15$ | $20$ |\n|---|---|---|---|---|---|\n| Prix (€) | $2{,}50$ | $8{,}50$ | $14{,}50$ | $20{,}50$ | $26{,}50$ |\n:::\n\n::: attention Erreur fréquente\nCalculer $(2{,}50 + 1{,}20) \\times 5$ : la multiplication est prioritaire, on calcule d'abord $1{,}20 \\times 5$.\n:::\n\n## Question 3 : Le graphique\n\n::: etape Placement des points\nOn place $(0\\ ;\\ 2{,}5)$, $(5\\ ;\\ 8{,}5)$, $(10\\ ;\\ 14{,}5)$, $(15\\ ;\\ 20{,}5)$ et $(20\\ ;\\ 26{,}5)$. La distance peut prendre toutes les valeurs : on relie les points.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLes points sont alignés : le graphique est une droite qui coupe l'axe vertical à la hauteur $2{,}5$.\n:::\n\n## Question 4 : Proportionnel ?\n\n::: etape Avec le tableau\n$\\dfrac{8{,}50}{5} = 1{,}70$ et $\\dfrac{14{,}50}{10} = 1{,}45$ : les quotients ne sont pas égaux.\n:::\n\n::: etape Avec le graphique\nLes points sont alignés, mais la droite ne passe pas par l'origine : pour $0$ km, on paie déjà $2{,}50$ €.\n:::\n\n::: resultat\nLe prix n'est pas proportionnel à la distance.\n:::\n\n::: attention Erreur fréquente\nCroire que des points alignés suffisent : pour la proportionnalité, la droite doit **aussi** passer par l'origine.\n:::\n\n## Question 5 : Une course de $7$ km\n\n::: etape Lecture graphique\nOn part de $7$ sur l'axe horizontal, on monte jusqu'à la droite et on lit environ $11$ sur l'axe vertical.\n:::\n\n::: etape Calcul\n$$2{,}50 + 1{,}20 \\times 7 = 2{,}50 + 8{,}40 = 10{,}90$$\n:::\n\n::: resultat\nLa course de $7$ km coûte $10{,}90$ € : la lecture graphique donne une valeur approchée, le calcul la valeur exacte.\n:::\n\n## Question 6 : Une course à $20{,}50$ €\n\n::: etape Lecture\nDans le tableau (ou sur la droite), le prix $20{,}50$ € correspond à $15$ km.\n:::\n\n::: etape Vérification\n$$2{,}50 + 1{,}20 \\times 15 = 2{,}50 + 18 = 20{,}50$$\n:::\n\n::: resultat\nLa course mesurait $15$ km.\n:::\n\n::: retenir\nUne lecture graphique se vérifie par un calcul quand on connaît la formule.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 2679,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-10-27T14:42:43.805Z",
+  "date_modification": "2026-10-27T14:42:43.805Z",
+  "titre": "Problème - La chauffe et le refroidissement d'un four",
+  "contenu": "<!-- optitab:1 -->\nOn allume un four pour cuire un gâteau, puis on l'éteint à $40$ min. Le graphique donne la température dans le four en fonction du temps.\n\n[IMAGE_1]\n\n1. Quelle est la température dans le four au moment où on l'allume ?\n2. Au bout de combien de temps le four atteint-il $200$ °C ?\n3. Pendant la chauffe, de combien de degrés la température augmente-t-elle chaque minute ?\n4. Combien de temps la température reste-t-elle à $200$ °C ?\n5. Lire la température à $55$ min et à $70$ min.\n6. Vers quel instant la température passe-t-elle sous $100$ °C ?\n7. Le four refroidit-il régulièrement ? Justifier à l'aide des lectures précédentes.",
+  "difficulty": "hard",
+  "notion": 259,
+  "question": "<!-- optitab:1 -->\nOn allume un four pour cuire un gâteau, puis on l'éteint à $40$ min. Le graphique donne la température dans le four en fonction du temps.\n\n[IMAGE_1]\n\n1. Quelle est la température dans le four au moment où on l'allume ?\n2. Au bout de combien de temps le four atteint-il $200$ °C ?\n3. Pendant la chauffe, de combien de degrés la température augmente-t-elle chaque minute ?\n4. Combien de temps la température reste-t-elle à $200$ °C ?\n5. Lire la température à $55$ min et à $70$ min.\n6. Vers quel instant la température passe-t-elle sous $100$ °C ?\n7. Le four refroidit-il régulièrement ? Justifier à l'aide des lectures précédentes.",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $20$ °C.\n2. $10$ min.\n3. $18$ °C par minute.\n4. $30$ min.\n5. Environ $110$ °C à $55$ min ; environ $65$ °C à $70$ min.\n6. Vers $57$ ou $58$ min.\n7. Non : $-90$ °C puis $-45$ °C en $15$ min ; le refroidissement ralentit.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La température initiale\n\n::: etape Lecture\nLe graphique part de l'axe vertical à la hauteur $20$.\n:::\n\n::: resultat\nAu moment où on l'allume, la température du four est de $20$ °C (la température de la cuisine).\n:::\n\n## Question 2 : Atteindre $200$ °C\n\n::: etape Lecture\nLe graphique atteint la hauteur $200$ au point d'abscisse $10$, puis devient horizontal.\n:::\n\n::: resultat\nLe four atteint $200$ °C au bout de $10$ min.\n:::\n\n## Question 3 : La vitesse de chauffe\n\n::: etape Calcul\nLa chauffe est un segment : la température augmente régulièrement de $200 - 20 = 180$ °C en $10$ min.\n$$180 \\div 10 = 18$$\n:::\n\n::: resultat\nPendant la chauffe, la température augmente de $18$ °C par minute.\n:::\n\n::: attention Erreur fréquente\nCalculer $200 \\div 10 = 20$ en oubliant que la température de départ n'est pas $0$ °C, mais $20$ °C.\n:::\n\n## Question 4 : Le palier\n\n::: etape Lecture\nLe graphique est horizontal de $10$ min à $40$ min.\n:::\n\n::: resultat\nLa température reste à $200$ °C pendant $40 - 10 = 30$ min.\n:::\n\n## Question 5 : Deux lectures\n\n::: etape Lectures\nOn part de $55$, puis de $70$, sur l'axe horizontal, on monte jusqu'à la courbe et on lit sur l'axe vertical.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa température est d'environ $110$ °C à $55$ min et d'environ $65$ °C à $70$ min.\n:::\n\n## Question 6 : Passer sous $100$ °C\n\n::: etape Lecture\nLa droite horizontale de hauteur $100$ coupe la partie descendante entre $55$ et $60$ min, plus près de $60$.\n:::\n\n::: resultat\nLa température passe sous $100$ °C vers $57$ ou $58$ min (lecture approchée).\n:::\n\n## Question 7 : Un refroidissement régulier ?\n\n::: etape Baisses sur deux périodes de $15$ min\n- De $40$ à $55$ min : $200 - 110 = 90$ °C.\n- De $55$ à $70$ min : $110 - 65 = 45$ °C.\n:::\n\n::: resultat\nNon : en des durées égales, la température baisse de moins en moins. Le four refroidit vite au début, puis de plus en plus lentement : la courbe s'aplatit.\n:::\n\n::: retenir\nUne partie rectiligne traduit une évolution régulière ; une partie courbe, une évolution qui accélère ou ralentit.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 4802,
+ "fields": {
+  "exercice": 2679,
+  "image": "exercice_images/v1_n259_ex2679_2_four_corrige.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Le graphique du four avec, en vert, le palier de 30 min, 110 °C à 55 min, 65 °C à 70 min et le passage sous 100 °C vers 57 min.",
+  "title_text": "",
+  "width": 449,
+  "height": 303,
+  "date_creation": "2026-11-03T21:18:27.993Z",
+  "date_modification": "2026-11-18T08:00:20.137Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 1027,
+ "fields": {
+  "exercice": 2679,
+  "image": "exercice_images/v1_n259_ex2679_1_four_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Température d'un four : montée de 20 °C à 200 °C en 10 min, palier jusqu'à 40 min, puis refroidissement de plus en plus lent.",
+  "title_text": "",
+  "width": 449,
+  "height": 303,
+  "date_creation": "2026-10-27T14:42:44.265Z",
+  "date_modification": "2026-11-18T08:00:19.975Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 1012,
+ "fields": {
+  "exercice": 2667,
+  "image": "exercice_images/v1_n259_ex2667_1_taxi_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Repère vide gradué : distance de 0 à 22 km en abscisse, prix de 0 à 28 € en ordonnée.",
+  "title_text": "",
+  "width": 448,
+  "height": 322,
+  "date_creation": "2026-10-27T14:42:36.497Z",
+  "date_modification": "2026-11-18T08:00:17.143Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 4792,
+ "fields": {
+  "exercice": 2667,
+  "image": "exercice_images/v1_n259_ex2667_2_taxi_corrige.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Points du tableau du taxi alignés sur une droite partant de 2,50 € ; en vert, la lecture d'environ 11 € pour 7 km.",
+  "title_text": "",
+  "width": 448,
+  "height": 322,
+  "date_creation": "2026-11-03T21:18:25.776Z",
+  "date_modification": "2026-11-18T08:00:17.302Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 1022,
+ "fields": {
+  "exercice": 2675,
+  "image": "exercice_images/v1_n259_ex2675_1_ballon_enonce.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Hauteur du ballon h = −5t² + 20t en fonction du temps, de 0 à 4 s : courbe en arche de sommet (2 ; 20).",
+  "title_text": "",
+  "width": 410,
+  "height": 296,
+  "date_creation": "2026-10-27T14:42:41.416Z",
+  "date_modification": "2026-11-18T08:00:18.475Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 4799,
+ "fields": {
+  "exercice": 2675,
+  "image": "exercice_images/v1_n259_ex2675_2_ballon_corrige.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "La courbe du ballon avec, en vert, le maximum 20 m à 2 s, la hauteur 15 m atteinte à 1 s et à 3 s, et le retour au sol à 4 s.",
+  "title_text": "",
+  "width": 410,
+  "height": 296,
+  "date_creation": "2026-11-03T21:18:27.479Z",
+  "date_modification": "2026-11-18T08:00:18.643Z"
+ }
+}
+]

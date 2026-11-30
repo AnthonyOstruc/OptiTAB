@@ -33,3 +33,8 @@
 
 ## Transition texte → images — 29/11 17 h 42
 Dosage 3e atteint : 0,32 image par question (25 schémas ajoutés aux corrigés), 61 % des énoncés illustrés (9 ajoutés), 8 figures au cours (signes des puissances, échelle des préfixes, racine d'une somme). Méthode, étapes et erreur fréquente à chaque question ; 7 « À retenir ». Retirés car en double : 2189 (même test que 2124), 2135 (même calcul que 2131 et 2138), 2137 (même doublement que 2132). 18 exercices. Programme vérifié : puissances, puissances de 10, préfixes, notation scientifique, racine carrée, ordres de grandeur. Contrôles : 58 + 113.
+
+## Revue des schémas du 30/11
+
+- tr2122_q3 et tr2124_q1 : lignes du texte de droite aérées (les fractions touchaient la ligne voisine).
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

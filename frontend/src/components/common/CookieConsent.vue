@@ -54,7 +54,7 @@
         <label class="cookie-category">
           <div>
             <p class="cookie-category__title">Marketing / Publicité</p>
-            <p>Active les traceurs publicitaires pour la mesure et l’optimisation de campagnes (Meta Pixel).</p>
+            <p>Mesure l’efficacité de nos campagnes publicitaires (Google Ads, Meta, TikTok).</p>
           </div>
           <span class="cookie-switch">
             <input v-model="marketingEnabled" type="checkbox" aria-label="Autoriser les cookies marketing et publicitaires" />
@@ -146,6 +146,35 @@ const updateConsent = (analyticsGranted, marketingGranted, { emitMarketingGrantE
   })
 
   pushConsentUpdateEvents(analyticsGranted, marketingGranted, emitMarketingGrantEvent)
+
+  // Google Tag Manager (et donc tous les outils de mesure) n'est chargé qu'après
+  // un accord : voir index.html (window.optitabChargerGtm).
+  if ((analyticsGranted || marketingGranted) && typeof window.optitabChargerGtm === 'function') {
+    window.optitabChargerGtm()
+  }
+}
+
+// Retrait d'un accord : on efface les cookies des outils concernés, puis on recharge
+// la page pour arrêter les scripts déjà chargés (recommandation de la CNIL).
+const COOKIES_STATISTIQUES = /^(_ga|_gid|_gat|_clck|_clsk)/
+const COOKIES_PUBLICITE = /^(_gcl|_fbp|_fbc|_ttp|_tt_|ttcsid)/
+
+const effacerCookies = (motif) => {
+  if (typeof document === 'undefined') return
+  const hote = window.location.hostname
+  const domaines = ['', hote, `.${hote}`, `.${hote.split('.').slice(-2).join('.')}`]
+  for (const morceau of document.cookie ? document.cookie.split('; ') : []) {
+    const nom = morceau.split('=')[0]
+    if (!motif.test(nom)) continue
+    for (const domaine of domaines) {
+      document.cookie = `${nom}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domaine ? `; domain=${domaine}` : ''}`
+    }
+  }
+  try {
+    for (const cle of Object.keys(window.localStorage || {})) {
+      if (motif.test(cle)) window.localStorage.removeItem(cle)
+    }
+  } catch (_) {}
 }
 
 const safeJsonParse = (value) => {
@@ -253,6 +282,9 @@ const applyStoredConsent = () => {
 }
 
 const saveConsent = ({ analyticsGranted, marketingGranted }) => {
+  const avant = readStoredConsent()
+  const retraitStatistiques = avant?.analytics === 'granted' && !analyticsGranted
+  const retraitPublicite = avant?.marketing === 'granted' && !marketingGranted
   analyticsEnabled.value = analyticsGranted
   marketingEnabled.value = marketingGranted
   hasChoice.value = true
@@ -260,15 +292,22 @@ const saveConsent = ({ analyticsGranted, marketingGranted }) => {
   updateConsent(analyticsGranted, marketingGranted, { emitMarketingGrantEvent: true })
   isBannerVisible.value = false
   isPanelOpen.value = false
+
+  if (retraitStatistiques) effacerCookies(COOKIES_STATISTIQUES)
+  if (retraitPublicite) effacerCookies(COOKIES_PUBLICITE)
+  if ((retraitStatistiques || retraitPublicite) && window.optitabGtmCharge) {
+    window.setTimeout(() => window.location.reload(), 150)
+  }
 }
 
 const acceptAll = () => saveConsent({ analyticsGranted: true, marketingGranted: true })
 const denyAll = () => saveConsent({ analyticsGranted: false, marketingGranted: false })
 
 const openPanel = () => {
+  // Cases décochées tant que le visiteur n'a rien accepté (CNIL : pas de case pré-cochée).
   if (!hasChoice.value) {
-    analyticsEnabled.value = true
-    marketingEnabled.value = true
+    analyticsEnabled.value = false
+    marketingEnabled.value = false
   }
   isPanelOpen.value = true
   isBannerVisible.value = false

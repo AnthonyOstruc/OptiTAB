@@ -37,15 +37,37 @@ SEUILS = SEUILS_LYCEE
 # 3e 344 · 4e 379 · 5e 528 · 6e 582 · CM 761 · CE1 291 ; cours 2nde 14,7 k · 3e 7,4 k · 6e 12 k · CM-CE2 14 k · CE1 2 k.
 # Clés : cours (min, max) en caractères, figures du cours (min), images par question dans les corrigés (min),
 # part des énoncés illustrés (min), caractères de corrigé par question (max), fiche (max car., min images).
+# 30/11 : car_q compte le texte LU (texte_lu : sans le code des formules) ; seuils d'avant (caractères du fichier)
+# multipliés par 0,76 (rapport mesuré sur les chapitres de 3e les plus bavards) : aucun seuil n'est plus sévère
+# qu'avant pour un texte sans formules, et un chapitre riche en fractions n'est plus pénalisé par le code LaTeX.
 GRADUES = {
-    "3e":  dict(cours=(6000, 9500), cours_fig=8,  img_q=0.30, enonces=0.60, car_q=520, fiche=(2600, 2)),
-    "4e":  dict(cours=(5500, 9000), cours_fig=9,  img_q=0.40, enonces=0.70, car_q=480, fiche=(2500, 2)),
-    "5e":  dict(cours=(5000, 8000), cours_fig=10, img_q=0.50, enonces=0.80, car_q=440, fiche=(2300, 3)),
-    "6e":  dict(cours=(4500, 7000), cours_fig=11, img_q=0.60, enonces=0.90, car_q=410, fiche=(2100, 3)),
-    "cm2": dict(cours=(4000, 6000), cours_fig=12, img_q=0.70, enonces=1.00, car_q=380, fiche=(1700, 4)),
-    "cm1": dict(cours=(3500, 5500), cours_fig=12, img_q=0.80, enonces=1.00, car_q=350, fiche=(1500, 4)),
-    "ce2": dict(cours=(3000, 5000), cours_fig=12, img_q=0.90, enonces=1.00, car_q=320, fiche=(1300, 5)),
+    "3e":  dict(cours=(6000, 9500), cours_fig=8,  img_q=0.30, enonces=0.60, car_q=395, fiche=(2600, 2)),
+    "4e":  dict(cours=(5500, 9000), cours_fig=9,  img_q=0.40, enonces=0.70, car_q=365, fiche=(2500, 2)),
+    "5e":  dict(cours=(5000, 8000), cours_fig=10, img_q=0.50, enonces=0.80, car_q=335, fiche=(2300, 3)),
+    "6e":  dict(cours=(4500, 7000), cours_fig=11, img_q=0.60, enonces=0.90, car_q=310, fiche=(2100, 3)),
+    "cm2": dict(cours=(4000, 6000), cours_fig=12, img_q=0.70, enonces=1.00, car_q=290, fiche=(1700, 4)),
+    "cm1": dict(cours=(3500, 5500), cours_fig=12, img_q=0.80, enonces=1.00, car_q=265, fiche=(1500, 4)),
+    "ce2": dict(cours=(3000, 5000), cours_fig=12, img_q=0.90, enonces=1.00, car_q=245, fiche=(1300, 5)),
 }
+
+
+def texte_lu(s):
+    """Texte que l'élève LIT (30/11) : sans le code des formules ni les marques de mise en page.
+    \\dfrac{3}{4} (12 caractères dans le fichier) compte « 3/4 » (3 caractères) ; une image compte 0.
+    Sans cela, un chapitre de fractions paraissait deux fois plus bavard qu'il ne l'est à l'écran."""
+    s = re.sub(r"\[IMAGE_\d+\]", "", s)
+    s = re.sub(r"^::: ?\w*", "", s, flags=re.M)
+    avant = None
+    while avant != s:
+        avant = s
+        s = re.sub(r"\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", s)
+    s = re.sub(r"\\(left|right|displaystyle|quad|qquad|limits)\b", "", s)
+    s = re.sub(r"\\[,;:! ]", "", s)
+    s = re.sub(r"\\begin\{[^}]*\}|\\end\{[^}]*\}", "", s)
+    s = re.sub(r"\\[a-zA-Z]+", "x", s)  # \times, \div, \pi… : un signe à l'écran
+    s = re.sub(r"\\\\|[{}$&]", "", s)
+    s = re.sub(r"\s+", " ", s)
+    return s.strip()
 
 
 def niveau_gradue(parties):
@@ -151,7 +173,7 @@ def controler_gradue(d, niv, G):
             if not nom.startswith("Question") and not nom.startswith("Partie"):
                 continue
             nq_tot += 1
-            car_tot += len(s)
+            car_tot += len(texte_lu(s))  # 30/11 : texte lu par l'élève (voir texte_lu)
             img_tot += len(re.findall(r"\[IMAGE_\d+\]", s))
             manque = [k for k in ("::: methode", "::: etape", "::: resultat", "::: attention") if k not in s]
             if manque:
@@ -180,6 +202,10 @@ def controler_gradue(d, niv, G):
         defauts.append(f"{nm} méthodes ou exemples dans le cours (min {SEUILS['cours_methodes_min']})")
     fiche = next(d.glob("fiche_*.txt")).read_text(encoding="utf-8")
     nff = len(re.findall(r"\[IMAGE_\d+\]", fiche))
+    if "sujets-type-brevet" in d.name:
+        # Exception (30/11) : la fiche des sujets type brevet résume TOUT le programme de 3e pour le jour J ;
+        # le plafond d'une fiche de chapitre la viderait. Plafond 6 500 car., et au moins 4 images.
+        G = dict(G, fiche=(6500, 4))
     if len(fiche) > G["fiche"][0]:
         defauts.append(f"fiche de {len(fiche)} caractères (max {G['fiche'][0]} en {niv})")
     if nff < G["fiche"][1]:

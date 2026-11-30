@@ -5,9 +5,9 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" href="/favicon-192.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" />
+    <!-- Police servie par le site (pas par Google Fonts) : aucune adresse IP transmise à Google. -->
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts/montserrat.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
     <!-- Désactive l'assombrissement automatique des navigateurs en mode sombre -->
     <meta name="color-scheme" content="light" />
@@ -67,14 +67,23 @@
           ad_user_data: marketing,
           ad_personalization: marketing
         });
+
+        // Accord déjà donné lors d'une visite précédente : les outils de mesure peuvent se charger.
+        window.optitabConsentementDonne = analytics === 'granted' || marketing === 'granted';
       })();
     </script>
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager : chargé SEULEMENT après l'accord du visiteur (bandeau des cookies).
+         Avant tout choix, ou après un refus, aucun outil de mesure n'est chargé (règles de la CNIL).
+         Le bandeau appelle window.optitabChargerGtm() dès qu'une catégorie est acceptée. -->
     <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      (function(w,d,s,l,i){
+        w.optitabChargerGtm=function(){
+          if(w.optitabGtmCharge)return;w.optitabGtmCharge=true;
+          w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+          var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+          j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        };
+        if(w.optitabConsentementDonne)w.optitabChargerGtm();
       })(window,document,'script','dataLayer','%VITE_GTM_ID%');
     </script>
     <!-- End Google Tag Manager -->
@@ -156,10 +165,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%VITE_GTM_ID%"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <!-- Pas de version « noscript » de Google Tag Manager : sans JavaScript, le visiteur
+         ne peut pas donner son accord, donc aucun outil de mesure n'est chargé. -->
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -43,3 +43,6 @@
 
 ## Passe finale — 18/11 08 h 42
 21 exercices, 553 calculs refaits (sympy) + 213 contrôles, aucun résultat faux ; inégalité fausse « −5/6 > −7/9 » (2518) et égalité fausse « 1/3 + 1/4 = 2/7 » (2519) réécrites en mots ; 4 erreurs fréquentes ajoutées (2507 Q6, 2511 ×2, 2526 ×2), 18 rangées sous leur question ; schémas vérifiés (arbre, crible, réservoir, gâteau, jardin, phares), aucun à refaire
+
+## Transition texte → images — 30/11 11 h 04
+Aucun vrai doublon (exercices proches mais de niveaux différents). 112 erreurs fréquentes et 63 méthodes ajoutées, 1 « à retenir » ; 49 figures nouvelles : 39 dans les corrigés (arbres de décomposition, facteurs communs en vert, barres de fractions, droites graduées, tests de primalité, partages du gâteau, du réservoir, du jardin, des chameaux, carrelage), 8 énoncés illustrés (2511, 2513, 2514, 2519, 2522, 2523, 2524, 2525), 2 dans le cours (rendre 84/60 irréductible, inverse) ; cours resserré de 10 555 à 8 990 caractères (exemple de 97 en double avec l'exercice 2506, calculs en une ligne), fiche 2 491 caractères ; jardin du corrigé 2521 aéré. Mesure du texte : caractères LUS (code des fractions non compté), seuils ×0,76. Bilan : 21 exos, 128 questions, 0,42 image/question, 352 car. lus/question, 71 % d'énoncés illustrés.

@@ -79,8 +79,8 @@ def pyramide(x0, c, h, lc, lh, titre=None, dehors=False):
          rf"\draw[solide] {P(A)} -- {P(B)} -- {P(C)} -- {P(S)} -- cycle {P(B)} -- {P(S)};",
          rf"\draw[cote] ({f(x0)},-0.3) -- ({f(x0+c)},-0.3);",
          rf"\node[anchor=north,text=otInk] at ({f(x0+c/2)},-0.36) {{{lc}}};",
-         (rf"\node[anchor=west,text=otOrange!75!black] at ({f(x0+c+dx+0.15)},{f(O[1]+h*0.55)}) {{hauteur {lh}}};" if dehors else
-          rf"\node[anchor=west,text=otOrange!75!black] at ({f(O[0]+0.08)},{f(O[1]+h*0.62)}) {{{lh}}};")]
+         (rf"\node[anchor=east,text=otOrange!75!black] at ({f(x0+(S[0]-x0)*(O[1]+h*0.55)/S[1]-0.12)},{f(O[1]+h*0.55)}) {{hauteur {lh}}};" if dehors else
+          rf"\node[anchor=east,text=otOrange!75!black] at ({f(O[0]-0.08)},{f(O[1]+h*0.3)}) {{{lh}}};")]  # 30/11 : à gauche de la hauteur (à droite, trop près de [SB] et de l'arête du fond)
     if titre:
         L.append(rf"\node[anchor=south,text=otNavy,font=\bfseries] at {P((S[0], S[1]+0.2))} {{{titre}}};")
     return L
@@ -135,13 +135,13 @@ FIGURES["solides_pointus"] = tikz(
 
 # 2259 : pavé 6 cm × 4 cm × 2,5 cm et cylindre r = 3 cm, h = 10 cm
 FIGURES["pave_cylindre_2259"] = tikz(
-    pave(0, 2.7, 1.12, 1.8, "$6$ cm", "$4$ cm", "$2{,}5$ cm")
-    + cylindre(5.7, 0.9, 3.0, "$3$ cm", "$10$ cm"))
+    pave(0, 6 * .38, 2.5 * .38, 4 * .38, "$6$ cm", "$4$ cm", "$2{,}5$ cm")       # 30/11 : même échelle pour les deux solides
+    + cylindre(5.6, 3 * .38, 10 * .38, "$3$ cm", "$10$ cm"))
 
 # 2260 : pyramide base carrée 6 cm, hauteur 10 cm ; cône r = 3 cm, h = 8 cm
 FIGURES["pyramide_cone_2260"] = tikz(
-    pyramide(0, 2.4, 3.2, "$6$ cm", "$10$ cm", dehors=True)
-    + cone(6.8, 1.15, 2.9, "$3$ cm", "$8$ cm", dehors=True))
+    pyramide(1.9, 6 * .36, 10 * .36, "$6$ cm", "$10$ cm", dehors=True)      # 30/11 : même échelle, hauteur 10 à l'échelle
+    + cone(6.9, 3 * .36, 8 * .36, "$3$ cm", "$8$ cm", dehors=True))
 
 # 2273 : piscine 8 m × 4 m × 1,5 m
 FIGURES["piscine_2273"] = tikz(pave(0, 4.8, 0.9, 2.4, "$8$ m", "$4$ m", "$1{,}5$ m"))
@@ -149,7 +149,7 @@ FIGURES["piscine_2273"] = tikz(pave(0, 4.8, 0.9, 2.4, "$8$ m", "$4$ m", "$1{,}5$
 
 # ------------------------------------------------------------ verre conique (2274)
 def verre(corrige):
-    R, H, k = 1.6, 4.0, 0.5           # rayon 4 cm, hauteur 12 cm, niveau 6 cm (échelle 0,4)
+    R, H, k = 1.6, 4.8, 0.5           # rayon 4 cm, hauteur 12 cm, niveau 6 cm (échelle 0,4 ; 30/11 : H était 4,0, pas à l'échelle)
     ry = 0.3 * R
     P = lambda a, b: f"({f(a)},{f(b)})"
     r2, h2 = R * k, H * k
@@ -405,7 +405,8 @@ FIGURES["tr_en2268"] = _tz(r"\fill[otNavy] (0,0) circle (3pt);", r"\fill[otNavy]
                            r"\draw[otNavy,line width=.9pt,-{Stealth[length=2.2mm]}] (.1,.25) to[bend left=18] node[above,text=otNavy] {aller : $18$ km/h} (5.9,.25);",
                            r"\draw[%s,line width=.9pt,-{Stealth[length=2.2mm]}] (5.9,-.25) to[bend left=18] node[below,text=%s] {retour : $12$ km/h} (.1,-.25);" % (ORANGE, ORANGE),
                            r"\node[text=otMuted,font=%s] at (3,0) {$12$ km};" % PETIT)
-FIGURES["tr_en2272"] = tikz(pave(0, 5.0, .35, 2.2, "$12$ m", "$1{,}5$ m", "$6$ cm"))
+FIGURES["tr_en2272"] = tikz(pave(0, 5.0, .3, 5.0 * 1.5 / 12, "$12$ m", "$1{,}5$ m", "$6$ cm")
+                            + [r"\node[anchor=north,text=otMuted,font=\small] at (2.5,-.95) {(épaisseur agrandie pour être visible)};"])
 
 # ---------------------------------------------------------------- corrigés
 FIGURES["tr2254_q5"] = _tz(r"\fill[otSky] (0,0) rectangle (3,3);", r"\draw[otNavy!35,line width=.25pt] (0,0) grid[step=.3] (3,3);",
@@ -471,8 +472,9 @@ FIGURES["tr2270_q1"] = mur_2270().replace(r"\end{tikzpicture}", r"\node[anchor=n
 FIGURES["tr2270_q4"] = _barres_h([(r"il faut", 2.75, r"$2{,}75$ L", "otNavy!55"), (r"$1$ pot", 2.5, r"$2{,}5$ L : pas assez", "otOrange!60"),
                                   (r"$2$ pots", 5, r"$5$ L : assez", "otGreen!70")], 1.0, bas=r"on achète $2$ pots")
 FIGURES["tr2271_q3"] = _pile([r"$0{,}1$ mL par seconde", r"$0{,}1 \times 86\,400 = 8\,640$ mL", r"$8{,}64$ L par jour"], [r"$1$ jour $= 86\,400$ s", r"$1\,000$ mL $= 1$ L"])
-FIGURES["tr2272_q2"] = tikz(pave(0, 5.0, .35, 2.2, "$12$ m", "$1{,}5$ m", "$0{,}06$ m") + [
-    r"\node[anchor=north,text=otGreenDark] at (2.6,-.9) {$V = 12 \times 1{,}5 \times 0{,}06 = 1{,}08$ m³};"])
+FIGURES["tr2272_q2"] = tikz(pave(0, 5.0, .3, 5.0 * 1.5 / 12, "$12$ m", "$1{,}5$ m", "$0{,}06$ m") + [
+    r"\node[anchor=north,text=otGreenDark] at (2.5,-.9) {$V = 12 \times 1{,}5 \times 0{,}06 = 1{,}08$ m³};",
+    r"\node[anchor=north,text=otMuted,font=\small] at (2.5,-1.45) {(épaisseur agrandie pour être visible)};"])
 _s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (-.2,0) -- (8.6,0);"]
 for _k, (_t, _x) in enumerate(((r"lundi $8$ h", 0), (r"mardi $8$ h", 4.8), (r"mercredi $0$ h", 8.0))):
     _s += [r"\draw[otMuted,line width=.6pt] (%s,-.1) -- (%s,.1);" % (_f(_x), _f(_x)), r"\node[anchor=north,text=otInk,font=%s] at (%s,-.15) {%s};" % (PETIT, _f(_x), _t)]

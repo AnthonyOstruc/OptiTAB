@@ -2,7 +2,7 @@
 """Figures de la notion 247 (3e : géométrie dans l'espace), style des livres.
 
 Compilation : python outils/figures_livre.py <dossier_notion>
-Perspective cavalière (angle 40°, coefficient 0,6), arêtes cachées en pointillés,
+Perspective cavalière (angle 30°, coefficient 0,6), arêtes cachées en pointillés,
 hauteurs en orange, éléments de réponse (sections, longueurs cherchées) en vert.
 """
 import math
@@ -20,7 +20,8 @@ PREAMBULE_EXTRA = r"""
 }
 """
 
-K, ALPHA = 0.6, math.radians(40)
+# 30/11 : 40° -> 30° (à 40°, l'arête du fond tombait sur la section du 2429 et la diagonale [AG] du cube frôlait C)
+K, ALPHA = 0.6, math.radians(30)
 CX, CY = K * math.cos(ALPHA), K * math.sin(ALPHA)
 
 
@@ -206,8 +207,10 @@ def pyramide_nommee(c, h, s, cotes=True, corrige=False, louvre=False):
         L.append(rf"\draw[{'rep' if corrige else 'solide'}] {p['S']} -- {p['I']};")
         L.append(rf"\fill[otNavy] {p['I']} circle (1.4pt);")
     L += [lab(p["A"], "$A$", "north east"), lab(p["B"], "$B$", "north west"),
-          lab(p["C"], "$C$", "west"), lab(p["D"], "$D$", "east"),
-          lab(p["S"], "$S$", "south"), lab(p["O"], "$O$", "north", "otInk")]
+          # 30/11 : D au-dessus à gauche (à gauche, il touchait l'arête cachée [DA]) ; O à droite du point
+          # (dessous, il touchait [AB] depuis la perspective à 30°)
+          lab(p["C"], "$C$", "west"), lab(p["D"], "$D$", "south east"),
+          lab(p["S"], "$S$", "south"), rf"\node[anchor=west,text=otInk,inner sep=2pt] at {p['O']} [xshift=2pt] {{$O$}};"]
     if louvre:
         L.append(lab(p["I"], "$I$", "north"))
     sx, sy = s * (c / 2 + CX * c / 2), s * (h + CY * c / 2)
@@ -246,11 +249,12 @@ def pyramide_coupee(corrige):
           rf"\fill[otOrange!85!black] {p['O']} circle (1.5pt);",
           rf"\fill[otOrange!85!black] {q['O']} circle (1.3pt);",
           rf"\draw[solide] {p['A']} -- {p['B']} -- {p['C']} -- {p['S']} -- cycle {p['B']} -- {p['S']};",
-          rf"\draw[{st}] {q['D']} -- {q['A']} -- {q['B']} -- {q['C']};", rf"\draw[{stc}] {q['C']} -- {q['D']};",
+          rf"\draw[{st}] {q['A']} -- {q['B']} -- {q['C']};", rf"\draw[{stc}] {q['C']} -- {q['D']} -- {q['A']};",  # [C'D'] et [D'A'] cachés (30/11)
           lab(p["A"], "$A$", "north east"), lab(p["B"], "$B$", "north west"),
           lab(p["C"], "$C$", "west"), lab(p["D"], "$D$", "south east"),
           lab(p["S"], "$S$", "south"), lab(p["O"], "$O$", "north"),
-          lab(q["A"], "$A'$", "east"), lab(q["B"], "$B'$", "west"),
+          lab(q["A"], "$A'$", "east"),
+          rf"\node[anchor=west,text=otInk,inner sep=2pt] at {q['B']} [xshift=2pt,yshift=-5pt] {{$B'$}};",
           rf"\node[anchor=north,text=otInk] at {P(c*0.5,0,0,s)} [yshift=-1pt] {{$9$ cm}};"]
     sx, sy = s * (c / 2 + CX * c / 2), s * (h + CY * c / 2)
     L.append(rf"\node[anchor=south west,text=otOrange!75!black,align=left] at ({f(sx+0.45)},{f(sy-0.55)}) {{$SO = 12$ cm\\$SO' = 4$ cm}};")
@@ -322,13 +326,14 @@ def section_pave(corrige):
     st, stc = ("rep", "repc") if corrige else ("donnee", "donneec")
     if corrige:
         out.insert(1, rf"\fill[otGreen!30] {I} -- {J} -- {K_} -- {Lp} -- cycle;")
-    out += [rf"\draw[{st}] {Lp} -- {I} -- {J} -- {K_};", rf"\draw[{stc}] {K_} -- {Lp};",
-            lab(I, "$I$", "east"), lab(J, "$J$", "north west"), lab(K_, "$K$", "west"), lab(Lp, "$L$", "south east"),
+    # [KL] (face du fond) et [LI] (face de gauche) sont sur des faces cachées : pointillés (30/11)
+    out += [rf"\draw[{st}] {I} -- {J} -- {K_};", rf"\draw[{stc}] {K_} -- {Lp} -- {I};",
+            lab(I, "$I$", "east"), lab(J, "$J$", "south east"), lab(K_, "$K$", "west"), lab(Lp, "$L$", "south east"),
             rf"\draw[cote] {P(-1.4,0,0,s)} -- {P(-1.4,0,z,s)};",
             rf"\draw[otMuted!70,line width=.4pt] {P(-0.8,0,0,s)} -- {P(-1.6,0,0,s)} {P(-0.8,0,z,s)} -- {P(-1.6,0,z,s)};",
             rf"\node[anchor=east,text=otInk] at {P(-1.5,0,z/2,s)} {{$2$ cm}};"]
     if corrige:
-        out.append(rf"\node[text=otGreenDark,font=\small] at {P(L_*0.62,W/2,z,s)} {{$40$ cm²}};")
+        out.append(rf"\node[text=otGreenDark,font=\small] at {P(L_*0.42,W/2,z,s)} {{$40$ cm²}};")  # loin de « J » (30/11)
     return tikz(out)
 
 
@@ -571,7 +576,8 @@ def section_sphere(R, d, labels, corrige, s=0.42):
           lab("(0,0)", labels["O"], "north"),
           lab(f"(0,{f(ds)})", labels["H"], "south east"),
           lab(f"({f(r)},{f(ds)})", labels["M"], "west"),
-          rf"\node[anchor=east,text=otOrange!75!black] at (0,{f(ds*0.5)}) [xshift=-1pt] {{{labels['d']}}};",
+          # 30/11 : plus bas (à mi-hauteur, « 3 cm » touchait le bas de l'ellipse)
+          rf"\node[anchor=east,text=otOrange!75!black] at (0,{f(ds*0.34)}) [xshift=-1pt] {{{labels['d']}}};",
           rf"\node[anchor=north west,text=otInk] at ({f(r*0.55)},{f(ds*0.55)}) [xshift=1pt] {{{labels['R']}}};"]
     if corrige and labels.get("r"):
         L.append(rf"\node[anchor=north,text=otGreenDark] at ({f(r*0.42)},{f(ds)}) [yshift=-1pt] {{{labels['r']}}};")
@@ -593,8 +599,9 @@ def sections_cours_1():
           rf"\fill[otGreen!30] {pts[0]} -- {pts[1]} -- {pts[2]} -- {pts[3]} -- cycle;",
           rf"\draw[cache] {P(0,0,0,s)} -- {P(0,b,0,s)} -- {P(a,b,0,s)} {P(0,b,0,s)} -- {P(0,b,c,s)};",
           rf"\draw[solide] {P(0,0,0,s)} -- {P(a,0,0,s)} -- {P(a,0,c,s)} -- {P(0,0,c,s)} -- cycle {P(a,0,0,s)} -- {P(a,b,0,s)} -- {P(a,b,c,s)} -- {P(0,b,c,s)} -- {P(0,0,c,s)} {P(a,0,c,s)} -- {P(a,b,c,s)};",
-          rf"\draw[rep] {pts[3]} -- {pts[0]} -- {pts[1]} -- {pts[2]};",
-          rf"\draw[repc] {pts[2]} -- {pts[3]};",
+          # face de gauche cachée : le côté de la section posé dessus est en pointillés (30/11)
+          rf"\draw[rep] {pts[0]} -- {pts[1]} -- {pts[2]};",
+          rf"\draw[repc] {pts[2]} -- {pts[3]} -- {pts[0]};",
           rf"\node[anchor=north,text=otNavy,font=\small,align=center] at {P(a/2,0,0,s)} [yshift=-2pt] {{rectangle identique\\à la base}};"]
     # cylindre coupé parallèlement à la base
     xc, r, h, z = 5.3, 0.95, 2.2, 1.2
@@ -620,7 +627,7 @@ def sections_cours_2():
           rf"\fill[otGreen!30] {qA} -- {qB} -- {qC} -- {qD} -- cycle;",
           rf"\draw[cache] {pA} -- {pD} -- {pC} {pD} -- {pS};",
           rf"\draw[solide] {pA} -- {pB} -- {pC} -- {pS} -- cycle {pB} -- {pS};",
-          rf"\draw[rep] {qD} -- {qA} -- {qB} -- {qC};", rf"\draw[repc] {qC} -- {qD};",
+          rf"\draw[rep] {qA} -- {qB} -- {qC};", rf"\draw[repc] {qC} -- {qD} -- {qA};",  # faces SCD et SDA cachées (30/11)
           rf"\node[anchor=north,text=otNavy,font=\small,align=center] at {P(c/2,0,0,s)} [yshift=-2pt] {{réduction\\de la base}};"]
     # cône coupé parallèlement à la base
     xc, r, h2 = 5.6, 1.15, 2.9
@@ -713,15 +720,26 @@ FIGURES["cone_coupe_corrige"] = cone_coupe(True)
 def silo():
     r, hc, hk = 1.2, 3.2, 0.8
     ry = 0.32 * r
-    L = [rf"\fill[face] (0,0) -- ({f(-r)},{f(hk)}) -- ({f(-r)},{f(hk+hc)}) arc[start angle=180,end angle=360,x radius={f(r)},y radius={f(ry)}] -- ({f(r)},{f(hk)}) -- cycle;",
-         rf"\fill[otSky!60!white] (0,{f(hk+hc)}) ellipse[x radius={f(r)},y radius={f(ry)}];",
-         rf"\draw[solide] (0,{f(hk+hc)}) ellipse[x radius={f(r)},y radius={f(ry)}];",
-         rf"\draw[cache] ({f(r)},{f(hk)}) arc[start angle=0,end angle=180,x radius={f(r)},y radius={f(ry)}];",
-         rf"\draw[solide,line width=.6pt] ({f(-r)},{f(hk)}) arc[start angle=180,end angle=360,x radius={f(r)},y radius={f(ry)}];",
-         rf"\draw[solide] ({f(-r)},{f(hk+hc)}) -- ({f(-r)},{f(hk)}) -- (0,0) -- ({f(r)},{f(hk)}) -- ({f(r)},{f(hk+hc)});",
-         rf"\draw[hauteur] (0,{f(hk+hc)}) -- ({f(r)},{f(hk+hc)});", rf"\fill[otNavy] (0,{f(hk+hc)}) circle (1.4pt);",
-         rf"\node[anchor=south,text=otInk] at ({f(r/2)},{f(hk+hc+ry)}) {{$3$ m}};",
-         rf"\draw[cote] ({f(r+0.32)},{f(hk)}) -- ({f(r+0.32)},{f(hk+hc)});",
+    top = hk + hc
+    # 30/11 : les génératrices du cône (pointe en bas, vue d'au-dessus) sont TANGENTES à l'ellipse du bas ;
+    # tracées depuis ses extrémités, elles laissaient l'ellipse déborder du cône des deux côtés.
+    # Contact en (± r cos t ; hk + ry sin t) avec sin t = -ry / hk.
+    st = -ry / hk
+    tR = math.degrees(math.asin(st))          # point de contact à droite (≈ -29°)
+    tL = 180 - tR                             # à gauche (≈ 209°)
+    xt, yt = r * math.cos(math.radians(tR)), hk + ry * st
+    E = lambda: f"x radius={f(r)},y radius={f(ry)}"
+    L = [rf"\fill[face] (0,0) -- ({f(-xt)},{f(yt)}) arc[start angle={f(tL)},end angle=180,{E()}] -- ({f(-r)},{f(top)}) "
+         rf"arc[start angle=180,end angle=360,{E()}] -- ({f(r)},{f(hk)}) arc[start angle=0,end angle={f(tR)},{E()}] -- cycle;",
+         rf"\fill[otSky!60!white] (0,{f(top)}) ellipse[{E()}];",
+         rf"\draw[solide] (0,{f(top)}) ellipse[{E()}];",
+         rf"\draw[cache] ({f(r)},{f(hk)}) arc[start angle=0,end angle=180,{E()}];",
+         rf"\draw[solide,line width=.6pt] ({f(-r)},{f(hk)}) arc[start angle=180,end angle=360,{E()}];",
+         rf"\draw[solide] ({f(-r)},{f(top)}) -- ({f(-r)},{f(hk)}) arc[start angle=180,end angle={f(tL)},{E()}] -- (0,0) -- "
+         rf"({f(xt)},{f(yt)}) arc[start angle={f(tR)},end angle=0,{E()}] -- ({f(r)},{f(top)});",
+         rf"\draw[hauteur] (0,{f(top)}) -- ({f(r)},{f(top)});", rf"\fill[otNavy] (0,{f(top)}) circle (1.4pt);",
+         rf"\node[anchor=south,text=otInk] at ({f(r/2)},{f(top+ry)}) {{$3$ m}};",
+         rf"\draw[cote] ({f(r+0.32)},{f(hk)}) -- ({f(r+0.32)},{f(top)});",
          rf"\node[anchor=west,text=otInk] at ({f(r+0.4)},{f(hk+hc/2)}) {{$8$ m}};",
          rf"\draw[cote] ({f(r+0.32)},0) -- ({f(r+0.32)},{f(hk)});",
          rf"\draw[otMuted,line width=.4pt,dash pattern=on 1.5pt off 1.5pt] (0.1,0) -- ({f(r+0.42)},0);",
@@ -742,7 +760,7 @@ def cube(corrige):
         out.insert(1, rf"\fill[otGreen!25] {A} -- {F} -- {G} -- cycle;")
         out += [rf"\draw[repc] {A} -- {F};", rf"\draw[repc] {A} -- {G};", rf"\draw[rep] {F} -- {G};",
                 rf"\draw[otGreenDark,line width=.6pt] {P(a,a,0.55,s)} -- {P(a-0.55*0.7071,a-0.55*0.7071,0.55,s)} -- {P(a-0.55*0.7071,a-0.55*0.7071,0,s)};",
-                rf"\node[anchor=north,text=otGreenDark] at {P(a*0.62,a*0.62,0,s)} [yshift=-1pt] {{$6\sqrt{{2}}$}};"]
+                rf"\node[text=otGreenDark,inner sep=.5pt] at ({f(0.82*s*a)},{f(0.08*s*a)}) {{$6\sqrt{{2}}$}};"]
     else:
         out += [rf"\draw[donneec] {A} -- {F};", rf"\draw[donneec] {A} -- {G};"]
     return tikz(out)
@@ -823,7 +841,9 @@ def cone_mi_hauteur():
     L = cone(0, r, h, None, None)
     rs, ys = r / 2, h / 2
     L += [r"\fill[otGreen!35] (%s,%s) arc[start angle=180,end angle=360,x radius=%s,y radius=%s] -- (0,%s) -- cycle;" % (f(-rs), f(ys), f(rs), f(.32 * rs), f(h)),
-          r"\draw[otGreenDark,line width=1pt] (%s,%s) ellipse[x radius=%s,y radius=%s];" % (f(0), f(ys), f(rs), f(.32 * rs)),
+          # moitié avant en trait plein, moitié arrière (cachée par le petit cône) en pointillés (30/11)
+          r"\draw[otGreenDark,line width=1pt] (%s,%s) arc[start angle=180,end angle=360,x radius=%s,y radius=%s];" % (f(-rs), f(ys), f(rs), f(.32 * rs)),
+          r"\draw[repc] (%s,%s) arc[start angle=0,end angle=180,x radius=%s,y radius=%s];" % (f(rs), f(ys), f(rs), f(.32 * rs)),
           r"\draw[otGreenDark,line width=1.1pt] (%s,%s) -- (0,%s) -- (%s,%s);" % (f(-rs), f(ys), f(h), f(rs), f(ys)),
           r"\node[anchor=west,text=otGreenDark,align=left] at (%s,%s) {petit cône : rapport $k = \dfrac{1}{2}$};" % (f(rs + .2), f(ys + .55)),
           r"\node[anchor=west,text=otInk,align=left] at (%s,%s) {rayon $\div 2$, aire de base $\div 4$,\\volume $\div 8$};" % (f(r + .25), f(.35)),
@@ -833,3 +853,356 @@ def cone_mi_hauteur():
 
 
 FIGURES["cours_cone_mi_hauteur"] = cone_mi_hauteur()
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+ORANGE = "otOrange!85!black"
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _chaine(lignes, fleches=True, dy=1.45, larg=6.6):
+    """Cadres empilés (étapes d'un calcul) reliés ou non par des flèches."""
+    s = []
+    for k, (txt, c) in enumerate(lignes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=otInk,align=center,minimum width=%scm] (b%d) at (0,%s) {%s};"
+                 % (c, f(larg), k, f(-k * dy), txt))
+        if fleches and k:
+            s.append(r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (b%d.south) -- (b%d.north);" % (k - 1, k))
+    return _tz(*s)
+
+
+def _barres(n, reste, txt_plein, txt_reste, legende, w=.9, h=.55, gap=.12, coul="otGreenDark"):
+    """n cases ; la dernière remplie à « reste » (fraction)."""
+    s = []
+    for i in range(n):
+        x = i * (w + gap)
+        fr = 1 if i < n - 1 else reste
+        s.append(r"\fill[%s!25] (%s,0) rectangle (%s,%s);" % (coul, f(x), f(x + w * fr), f(h)))
+        s.append(r"\draw[%s,line width=.7pt] (%s,0) rectangle (%s,%s);" % (coul, f(x), f(x + w), f(h)))
+        t = txt_plein if i < n - 1 else txt_reste
+        if t:
+            s.append(r"\node[text=otInk,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%s,%s) {%s};" % (f(x + w / 2), f(h / 2), t))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-.15) {%s};" % (f((n * (w + gap) - gap) / 2), legende))
+    return _tz(*s)
+
+
+# --- 2422 Q2 : trois couches de 40 cm³
+def _tr2422_q2():
+    s, L_, W, H = .55, 8, 5, 3
+    out = pave_nomme(L_, W, H, s=s, noms=False, cotes={"AB": "$8$ cm", "BF": "$5$ cm", "FG": "$3$ cm"})
+    for z in (1, 2):
+        out.append(r"\draw[otNavy!45,line width=.5pt] %s -- %s -- %s;" % (P(0, 0, z, s), P(L_, 0, z, s), P(L_, W, z, s)))
+    out.append(r"\node[anchor=north,text=otInk,align=center] at %s [yshift=-20pt] {$3$ couches de $8 \times 5 = 40$ cm$^3$\\$V = 3 \times 40 = 120$ cm$^3$};"
+               % P(L_ / 2, 0, 0, s))
+    return tikz(out)
+
+
+FIGURES["tr2422_q2"] = _tr2422_q2()
+
+
+# --- 2422 Q4 : les trois faces différentes, chacune en double
+def _tr2422_q4():
+    u = .32
+    faces = [("$ABCD$", 8, 3, 24, "otNavy"), ("$ABFE$", 8, 5, 40, "otGreenDark"), ("$BFGC$", 5, 3, 15, ORANGE)]
+    s, x = [], 0
+    for nom, a, b, aire, c in faces:
+        s.append(r"\draw[%s,line width=.9pt,fill=%s!12] (%s,0) rectangle (%s,%s);" % (c, c, f(x), f(x + a * u), f(b * u)))
+        s.append(r"\node[text=%s] at (%s,%s) {$%d$ cm²};" % (c, f(x + a * u / 2), f(b * u / 2), aire))
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.1) {%s : $%d \times %d$};" % (f(x + a * u / 2), nom, a, b))
+        x += a * u + .5
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-.7) {chaque face a sa face opposée : $2 \times (24 + 40 + 15) = 158$ cm²};" % f((x - .5) / 2))
+    return _tz(*s)
+
+
+FIGURES["tr2422_q4"] = _tr2422_q4()
+
+
+# --- 2423 Q2 : aire de la base × hauteur
+FIGURES["tr2423_q2"] = tikz(cylindre(0, 1.2, 4.0, "$3$ cm", "$10$ cm") + [
+    r"\node[anchor=north,text=otInk] at (0,-.6) {$V = \mathcal{B} \times h = 9\pi \times 10 = 90\pi$ cm$^3$};"])
+
+
+# --- 2423 Q5 : doubler la hauteur, doubler le rayon
+FIGURES["tr2423_q5"] = tikz(cylindre(0, .55, 1.1, None, None) + cylindre(2.2, .55, 2.2, None, None) + cylindre(4.8, 1.1, 1.1, None, None) + [
+    r"\node[anchor=north,text=otInk,align=center] at (0,-.55) {départ\\$V$};",
+    r"\node[anchor=north,text=otInk,align=center] at (2.2,-.55) {hauteur $\times 2$\\$V \times 2$};",
+    r"\node[anchor=north,text=otInk,align=center] at (4.8,-.55) {rayon $\times 2$\\$V \times 2^2 = V \times 4$};"])
+
+
+# --- 2424 Q4 : la pyramide, tiers du pavé
+def _tr2424_q4():
+    w, h, d = 2.4, 3.6, 2.4  # 30/11 : 9 / 6 = 1,5 (la hauteur valait 3,0 : pas à l'échelle)
+    L = pave(0, w, h, d, "$6$ cm", "$6$ cm", "$9$ cm")
+    dx, dy = .55 * d, .4 * d
+    S = ((w + dx) / 2, h + dy / 2)
+    L.insert(1, r"\fill[otGreen!22] %s -- %s -- %s -- %s -- cycle;" % (Q((0, 0)), Q((w, 0)), Q((w + dx, dy)), Q(S)))
+    L.append(r"\draw[rep] %s -- %s -- %s %s -- %s;" % (Q((0, 0)), Q(S), Q((w, 0)), Q(S), Q((w + dx, dy))))
+    L.append(r"\draw[repc] %s -- %s;" % (Q((dx, dy)), Q(S)))
+    L.append(r"\node[anchor=north,text=otInk,align=center] at (%s,-.6) {pavé : $36 \times 9 = 324$ cm$^3$\\pyramide : $324 \div 3 = 108$ cm$^3$, le tiers};" % f((w + dx) / 2))
+    return tikz(L)
+
+
+FIGURES["tr2424_q4"] = _tr2424_q4()
+
+
+# --- 2425 Q5 : le cône dans le cylindre de même base et de même hauteur
+FIGURES["tr2425_q5"] = tikz(cylindre(0, 1.4, 3.2, "$4$ cm", "$9$ cm") + [
+    r"\draw[rep] (-1.4,0) -- (0,3.2) -- (1.4,0);",
+    r"\node[anchor=north,text=otInk,align=center] at (0,-.65) {cylindre : $\pi \times 4^2 \times 9 = 144\pi$ cm$^3$\\cône : $144\pi \div 3 = 48\pi$ cm$^3$};"])
+
+
+# --- 2426 Q4 : rayon × 2
+FIGURES["tr2426_q4"] = tikz(boule(0, 1.0, "$3$ cm") + boule(3.6, 2.0, "$6$ cm") + [
+    r"\node[anchor=north,text=otInk,align=center] at (0,-.15) {volume $V$\\aire $\mathcal{A}$};",
+    r"\node[anchor=north,text=otGreenDark,align=center] at (3.6,-.15) {volume $V \times 2^3 = V \times 8$\\aire $\mathcal{A} \times 2^2 = \mathcal{A} \times 4$};"])
+
+
+# --- 2427 Q4 : six faces de 4 cm²
+def _tr2427_q4():
+    L = pave(0, 2.0, 2.0, 2.0, "$2$ cm", "$2$ cm", "$2$ cm")
+    L.insert(1, r"\fill[otGreen!28] (0,0) rectangle (2.0,2.0);")
+    L.append(r"\node[text=otGreenDark,font=\otRegular\fontsize{9}{10}\selectfont] at (.53,1.45) {$4$ cm²};")
+    L.append(r"\node[anchor=north,text=otInk] at (1.3,-.55) {$6$ faces de $2 \times 2 = 4$ cm² : $6 \times 4 = 24$ cm²};")
+    return tikz(L)
+
+
+FIGURES["tr2427_q4"] = _tr2427_q4()
+
+
+# --- 2428 Q4 : le patron et ses aires
+def _tr2428_q4():
+    u = .4
+    Lr, hr, r = 4 * math.pi * u, 5 * u, 2 * u
+    xm = Lr / 2
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) rectangle (%s,%s);" % (f(Lr), f(hr)),
+         r"\node[text=otNavy] at (%s,%s) {$4\pi \times 5 = 20\pi$ cm²};" % (f(xm), f(hr / 2))]
+    for yc in (hr + r, -r):
+        s.append(r"\draw[otGreenDark,line width=.9pt,fill=otGreen!16] (%s,%s) circle (%s);" % (f(xm), f(yc), f(r)))
+        s.append(r"\node[text=otGreenDark] at (%s,%s) {$4\pi$};" % (f(xm), f(yc)))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,%s) {aire totale $= 20\pi + 2 \times 4\pi = 28\pi \approx 88{,}0$ cm²};" % (f(xm), f(-2 * r - .15)))
+    return _tz(*s)
+
+
+FIGURES["tr2428_q4"] = _tr2428_q4()
+
+
+# --- 2429 Q4 : les deux morceaux
+def _tr2429_q4():
+    w, d = 3.2, 2.0
+    dx = .55 * d
+    L = pave(0, w, .8, d, "$8$ cm", "$5$ cm", "$2$ cm")
+    L += [r"\begin{scope}[yshift=1.95cm]"] + pave(0, w, 1.6, d, "", "", "$4$ cm") + [r"\end{scope}"]
+    L.append(r"\node[anchor=west,text=otGreenDark] at (%s,.95) {$8 \times 5 \times 2 = 80$ cm$^3$};" % f(w + dx + .35))
+    L.append(r"\node[anchor=west,text=otGreenDark] at (%s,3.1) {$8 \times 5 \times 4 = 160$ cm$^3$};" % f(w + dx + .35))
+    return tikz(L)
+
+
+FIGURES["tr2429_q4"] = _tr2429_q4()
+
+
+# --- 2431 Q2 : écart de longitude, de part et d'autre de Greenwich
+def _tr2431_q2():
+    u = .06
+    xB, x0, xA = -50 * u, 0, 20 * u
+    s = [r"\draw[otMuted,line width=.7pt] (%s,0) -- (%s,0);" % (f(xB - .6), f(xA + .6)),
+         r"\draw[otNavy,line width=1.1pt] (0,-.18) -- (0,.18);"]
+    for x, t in ((xB, r"$50^\circ$ O"), (x0, r"$0^\circ$"), (xA, r"$20^\circ$ E")):
+        s.append(r"\node[anchor=north,text=otInk] at (%s,-.22) {%s};" % (f(x), t))
+    s.append(r"\node[anchor=north,text=otMuted,font=\otRegular\fontsize{8.5}{10}\selectfont] at (0,-.72) {Greenwich};")
+    for x, n in ((xB, "B"), (xA, "A")):
+        s.append(r"\fill[otGreenDark] (%s,0) circle (2.2pt);" % f(x))
+        s.append(r"\node[anchor=south,text=otGreenDark] at (%s,.12) {$%s$};" % (f(x), n))
+    s.append(r"\draw[cote] (%s,.95) -- (0,.95) node[midway,coteTexte]{$50^\circ$};" % f(xB))
+    s.append(r"\draw[cote] (0,.95) -- (%s,.95) node[midway,coteTexte]{$20^\circ$};" % f(xA))
+    s.append(r"\draw[otMuted!70,line width=.4pt] (%s,.5) -- (%s,1.1) (0,.25) -- (0,1.1) (%s,.5) -- (%s,1.1);" % (f(xB), f(xB), f(xA), f(xA)))
+    s.append(r"\node[anchor=north,text=otInk] at (%s,-1.2) {écart de longitude : $50 + 20 = 70^\circ$};" % f((xB + xA) / 2))
+    return _tz(*s)
+
+
+FIGURES["tr2431_q2"] = _tr2431_q2()
+
+
+# --- 2431 Q4 : écart de latitude, de part et d'autre de l'équateur
+def _tr2431_q4():
+    R = 1.6
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) circle (%s);" % f(R),
+         r"\draw[otNavy,line width=.7pt,dash pattern=on 3pt off 2pt] (%s,0) -- (%s,0);" % (f(-R), f(R)),
+         r"\node[anchor=west,text=otNavy] at (%s,0) {équateur};" % f(R + .55),
+         r"\draw[otGreenDark,line width=1.8pt] (0:%s) arc (0:35:%s);" % (f(R), f(R)),
+         r"\draw[otGreenDark,line width=1.8pt] (-35:%s) arc (-35:0:%s);" % (f(R), f(R)),
+         r"\draw[otNavy,line width=.6pt] (0,0) -- (35:%s) (0,0) -- (-35:%s);" % (f(R), f(R)),
+         r"\fill[otNavy] (0,0) circle (1.6pt);",
+         r"\node[anchor=west,text=otGreenDark] at (17.5:%s) {$35^\circ$};" % f(R + .12),
+         r"\node[anchor=west,text=otGreenDark] at (-17.5:%s) {$35^\circ$};" % f(R + .12),
+         r"\fill[otGreenDark] (35:%s) circle (2.2pt);" % f(R),
+         r"\fill[otGreenDark] (-35:%s) circle (2.2pt);" % f(R),
+         r"\node[anchor=south west,text=otGreenDark] at (35:%s) {$A$ ($35^\circ$ N)};" % f(R + .05),
+         r"\node[anchor=north west,text=otGreenDark] at (-35:%s) {$C$ ($35^\circ$ S)};" % f(R + .05),
+         r"\node[anchor=south,text=otMuted] at (0,%s) {pôle Nord};" % f(R + .08),
+         r"\node[anchor=north,text=otMuted] at (0,%s) {pôle Sud};" % f(-R - .08),
+         r"\node[anchor=north,text=otInk] at (.6,%s) {écart de latitude : $35 + 35 = 70^\circ$};" % f(-R - .6)]
+    return _tz(*s)
+
+
+FIGURES["tr2431_q4"] = _tr2431_q4()
+
+
+# --- 2432 Q5 : couper à 4 cm du centre
+def _tr2432_q5():
+    s = .6
+    Rs, r, ds = 5 * s, 3 * s, 4 * s * math.sqrt(1 - .3 ** 2)
+    ry = .3 * r
+    u = (r / math.hypot(r, ds), ds / math.hypot(r, ds))
+    L = [r"\fill[face] (0,0) circle (%s);" % f(Rs),
+         r"\fill[otGreen!30] (0,%s) ellipse[x radius=%s,y radius=%s];" % (f(ds), f(r), f(ry)),
+         r"\draw[otGreenDark,line width=.8pt,dash pattern=on 2.5pt off 2pt] (%s,%s) arc[start angle=0,end angle=180,x radius=%s,y radius=%s];" % (f(r), f(ds), f(r), f(ry)),
+         r"\draw[otGreenDark,line width=1.1pt] (%s,%s) arc[start angle=180,end angle=360,x radius=%s,y radius=%s];" % (f(-r), f(ds), f(r), f(ry)),
+         r"\draw[solide] (0,0) circle (%s);" % f(Rs),
+         r"\draw[hauteur] (0,0) -- (0,%s);" % f(ds),
+         r"\draw[otNavy,line width=.75pt] (0,0) -- (%s,%s);" % (f(r), f(ds)),
+         r"\draw[rep] (0,%s) -- (%s,%s);" % (f(ds), f(r), f(ds)),
+         r"\draw[otNavy,line width=.5pt] (0.17,%s) -- (0.17,%s) -- (0,%s);" % (f(ds), f(ds - .17), f(ds - .17)),
+         r"\fill[otNavy] (0,0) circle (1.4pt);", r"\fill[otNavy] (0,%s) circle (1.4pt);" % f(ds),
+         r"\fill[otNavy] (%s,%s) circle (1.4pt);" % (f(r), f(ds)),
+         lab("(0,0)", "$O$", "north"),
+         lab("(-.06,%s)" % f(ds), "$H$", "south east"),
+         lab("(%s,%s)" % (f(r + .12 * u[0]), f(ds + .12 * u[1])), "$M$", "south west"),
+         r"\node[anchor=east,text=otOrange!75!black] at (-.05,%s) {$4$ cm};" % f(ds * .45),
+         r"\node[anchor=north west,text=otInk] at (%s,%s) {$5$ cm};" % (f(r * .62), f(ds * .5)),
+         r"\node[anchor=north,text=otGreenDark] at (%s,%s) {$3$ cm};" % (f(r * .42), f(ds - .04))]
+    return tikz(L)
+
+
+FIGURES["tr2432_q5"] = _tr2432_q5()
+
+
+# --- 2434 Q3 : métal = boule pleine - cavité
+FIGURES["tr2434_q3"] = _tz(
+    r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) circle (1.6);",
+    r"\draw[otNavy,line width=.8pt,fill=white,dash pattern=on 3pt off 2pt] (0,.25) circle (.64);",
+    r"\node[text=otMuted] at (0,.25) {vide};",
+    r"\node[text=otNavy] at (0,-1.0) {métal};",
+    r"\node[anchor=north,text=otInk] at (0,-1.75) {$\dfrac{500\pi}{3} - \dfrac{32\pi}{3} = \dfrac{468\pi}{3} = 156\pi$ cm$^3$};")
+
+
+# --- 2436 Q3 : volume du silo
+FIGURES["tr2436_q3"] = _chaine([
+    (r"cylindre : $\pi \times 3^2 \times 8 = 72\pi$ m$^3$", "otNavy"),
+    (r"cône : $\dfrac{1}{3} \times \pi \times 3^2 \times 2 = 6\pi$ m$^3$", ORANGE),
+    (r"silo : $72\pi + 6\pi = 78\pi \approx 245$ m$^3$", "otGreenDark")], dy=1.45, larg=6.4)
+
+
+# --- 2436 Q5 : six camions
+FIGURES["tr2436_q5"] = _barres(6, 22 / 25, r"$25$ t", r"$22$ t", r"$147 \div 25 = 5{,}88$ : il faut $6$ camions", w=1.0)
+
+
+# --- 2437 Q4 : comparer les crayons à la grande diagonale
+def _tr2437_q4():
+    u = 3.0
+    X = lambda v: (v - 9.6) * u
+    s = [r"\draw[otMuted,line width=.7pt,-{Stealth[length=2mm]}] (0,0) -- (%s,0);" % f(X(11.5)),
+         r"\draw[otGreenDark,line width=2.4pt] (0,0) -- (%s,0);" % f(X(6 * math.sqrt(3)))]
+    for v, t, c, anc in ((10, r"$10$ : il tient", "otGreenDark", "north"), (11, r"$11$ : trop long", ORANGE, "north")):
+        s.append(r"\draw[%s,line width=1pt] (%s,-.15) -- (%s,.15);" % (c, f(X(v)), f(X(v))))
+        s.append(r"\node[anchor=%s,text=%s] at (%s,-.22) {%s};" % (anc, c, f(X(v)), t))
+    s.append(r"\fill[otNavy] (%s,0) circle (2.2pt);" % f(X(6 * math.sqrt(3))))
+    s.append(r"\node[anchor=south,text=otNavy] at (%s,.15) {$AG = 6\sqrt{3} \approx 10{,}39$};" % f(X(6 * math.sqrt(3))))
+    s.append(r"\node[anchor=north,text=otMuted] at (%s,-.85) {(longueurs en cm)};" % f(X(10.55)))
+    return _tz(*s)
+
+
+FIGURES["tr2437_q4"] = _tr2437_q4()
+
+
+# --- 2438 Q4 : treize cornets complets
+FIGURES["tr2438_q4"] = _barres(14, .26, "", "", r"$2\,000 \div 150{,}8 \approx 13{,}3$ : $13$ cornets complets", w=.5, h=.7, gap=.08)
+
+
+# --- 2439 Q4 : l'aire du triangle SAB
+def _tr2439_q4():
+    a, hS = 4.0, 27.8 / 35 * 4
+    A, B, S, I = (0, 0), (a, 0), (a / 2, hS), (a / 2, 0)
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] %s -- %s -- %s -- cycle;" % (Q(A), Q(B), Q(S)),
+         r"\draw[otGreenDark,line width=1pt] %s -- %s;" % (Q(S), Q(I)),
+         r"\draw[otGreenDark,line width=.6pt] (%s,0) -- (%s,.25) -- (%s,.25);" % (f(a / 2 + .25), f(a / 2 + .25), f(a / 2)),
+         r"\node[anchor=north east,text=otInk] at (-.05,-.05) {$A$};",
+         r"\node[anchor=north west,text=otInk] at (%s,-.05) {$B$};" % f(a + .05),
+         r"\node[anchor=south,text=otInk] at (%s,%s) {$S$};" % (f(a / 2), f(hS + .08)),
+         r"\node[anchor=north east,text=otInk] at (%s,-.05) {$I$};" % f(a / 2 - .03),
+         r"\node[anchor=west,text=otGreenDark] at (%s,.6) {$27{,}8$ m};" % f(a / 2 + .1),
+         r"\draw[cote] (0,-.75) -- (%s,-.75) node[midway,coteTexte]{$35$ m};" % f(a),
+         r"\draw[otMuted!70,line width=.4pt] (0,-.45) -- (0,-.9) (%s,-.1) -- (%s,-.9);" % (f(a), f(a)),
+         r"\node[anchor=north,text=otInk] at (%s,-1.15) {$\mathcal{A}_{SAB} = \dfrac{35 \times 27{,}8}{2} \approx 486{,}5$ m²};" % f(a / 2)]
+    return _tz(*s)
+
+
+FIGURES["tr2439_q4"] = _tr2439_q4()
+
+
+# --- 2440 Q2 : proportionnalité entre angle et longueur d'arc
+def _tr2440_q2():
+    w0, w, h = 1.9, 2.1, .62
+    s = []
+    for j, (t1, t2) in enumerate((("angle", "arc d'équateur"),)):
+        pass
+    s.append(r"\draw[otNavy!60,line width=.6pt] (0,%s) rectangle (%s,%s);" % (f(-h), f(w0 + 3 * w), f(h)))
+    s.append(r"\draw[otNavy!60,line width=.6pt] (0,0) -- (%s,0);" % f(w0 + 3 * w))
+    for k in range(4):
+        x = w0 + k * w
+        s.append(r"\draw[otNavy!60,line width=.6pt] (%s,%s) -- (%s,%s);" % (f(x), f(-h), f(x), f(h)))
+    s.append(r"\node[text=otInk] at (%s,%s) {angle};" % (f(w0 / 2), f(h / 2)))
+    s.append(r"\node[text=otInk] at (%s,%s) {longueur};" % (f(w0 / 2), f(-h / 2)))
+    cols = [(r"$360^\circ$", r"$40\,030$ km", "otNavy"), (r"$1^\circ$", r"$111{,}2$ km", "otGreenDark"), (r"$30^\circ$", r"$3\,336$ km", ORANGE)]
+    for k, (a_, l_, c) in enumerate(cols):
+        x = w0 + (k + .5) * w
+        s.append(r"\node[text=%s] at (%s,%s) {%s};" % (c, f(x), f(h / 2), a_))
+        s.append(r"\node[text=%s] at (%s,%s) {%s};" % (c, f(x), f(-h / 2), l_))
+    for k, t in ((0, r"$\div 360$"), (1, r"$\times 30$")):
+        x1, x2 = w0 + (k + .5) * w, w0 + (k + 1.5) * w
+        s.append(r"\draw[otGreenDark,line width=.8pt,-{Stealth[length=2mm]}] (%s,%s) to[bend left=40] (%s,%s);" % (f(x1 + .15), f(h + .08), f(x2 - .15), f(h + .08)))
+        s.append(r"\node[anchor=south,text=otGreenDark] at (%s,%s) {%s};" % (f((x1 + x2) / 2), f(h + .48), t))
+    return _tz(*s)
+
+
+FIGURES["tr2440_q2"] = _tr2440_q2()
+
+
+# --- 2441 Q5 : volume × k³
+FIGURES["tr2441_q5"] = _chaine([
+    (r"$k = \dfrac{10}{12} = \dfrac{5}{6}$", "otNavy"),
+    (r"volume $\times\, k^3 = \left(\dfrac{5}{6}\right)^3 = \dfrac{125}{216} \approx 0{,}579$", "otGreenDark"),
+    (r"rempli à environ $58$ \% : plus de la moitié", ORANGE)], dy=1.5, larg=6.6)
+
+
+# --- 2442 Q1 : de cm³ en litres
+FIGURES["tr2442_q1"] = _chaine([
+    (r"$80 \times 40 \times 50 = 160\,000$ cm$^3$", "otNavy"),
+    (r"$1$ L $= 1$ dm$^3 = 1\,000$ cm$^3$ : $160\,000 \div 1\,000 = 160$ L", "otGreenDark")], dy=1.2, larg=6.8)
+
+
+# --- 2442 Q5 : la boule fait monter l'eau
+def _tr2442_q5():
+    u = .06
+    W, H, e = 80 * u, 50 * u, 45 * u
+    s = [r"\fill[otSky!40!otGreen!30] (0,0) rectangle (%s,%s);" % (f(W), f(e + .14)),
+         r"\draw[otGreenDark,line width=1pt] (0,%s) -- (%s,%s);" % (f(e + .14), f(W), f(e + .14)),
+         r"\draw[otNavy,line width=.6pt,dash pattern=on 3pt off 2pt] (0,%s) -- (%s,%s);" % (f(e), f(W), f(e)),
+         r"\draw[otNavy,line width=1pt] (0,%s) -- (0,0) -- (%s,0) -- (%s,%s);" % (f(H), f(W), f(W), f(H)),
+         r"\draw[otOrange!85!black,line width=.8pt,fill=otOrange!30] (%s,%s) circle (%s);" % (f(W / 2), f(6 * u + .02), f(6 * u)),
+         r"\node[anchor=west,text=otGreenDark] at (%s,%s) {nouveau niveau : $45{,}28$ cm};" % (f(W + .15), f(e + .24)),
+         r"\node[anchor=west,text=otNavy] at (%s,%s) {ancien niveau : $45$ cm};" % (f(W + .15), f(e - .2)),
+         r"\node[anchor=west,text=otMuted,font=\small] at (%s,%s) {(écart agrandi pour être visible)};" % (f(W + .15), f(e - .7)),
+         r"\node[anchor=north,text=otInk,align=center] at (%s,-.15) {l’eau monte de $\dfrac{905}{80 \times 40} \approx 0{,}28$ cm $\approx 2{,}8$ mm\\$45{,}28$ cm $< 50$ cm : pas de débordement};" % f(W / 2 + .6)]
+    return _tz(*s)
+
+
+FIGURES["tr2442_q5"] = _tr2442_q5()
+
+
+# --- 5567 Q4 : volume de la petite pyramide, de deux façons
+FIGURES["tr5567_q4"] = _chaine([
+    (r"1\textsuperscript{re} façon : $324 \times \left(\dfrac{1}{3}\right)^3 = \dfrac{324}{27} = 12$ cm$^3$", "otNavy"),
+    (r"2\textsuperscript{e} façon : $\dfrac{3^2 \times 4}{3} = \dfrac{9 \times 4}{3} = 12$ cm$^3$", "otGreenDark")], fleches=False, dy=1.45, larg=7.4)

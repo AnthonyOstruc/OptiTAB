@@ -46,3 +46,8 @@
 
 ## Transition texte → images — 29/11 18 h 39
 Dosage 3e atteint : 0,30 image par question (26 schémas ajoutés aux corrigés : barres de durée et de débit, triangle distance-vitesse-durée, chaînes de conversion, solides, barres comparées, frises), 65 % des énoncés illustrés (7 ajoutés), 8 figures au cours, 2 à la fiche ; cours complété (masses, exemples de conversion, cube agrandi, vitesse, méthode des grandeurs composées) : 6 169 caractères. Méthode, étapes et erreur fréquente à chaque question (388 caractères par question) ; 7 « À retenir ». Retiré car en double : 2265 (= 2258). 20 exercices. Programme vérifié : conversions (longueurs, aires, volumes, contenances, masses, durées), volumes des solides, agrandissement-réduction, vitesse, débit, masse volumique, énergie.
+
+## Revue des schémas du 30/11
+
+- REVUE 3D STRICTE : 2259 pavé et cylindre à la même échelle ; 2260 pyramide et cône à la même échelle, hauteur 10 cm à l'échelle, « hauteur 10 cm » à gauche de la pyramide (on ne savait pas à quel solide elle était) ; verre 2274 à l'échelle (12 = 3 × 4) ; allée 2272 : largeur à l'échelle, épaisseur agrandie signalée ; « h » de la pyramide du cours dégagé des arêtes.
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

@@ -46,3 +46,8 @@ Programme du cycle 4, attendus de fin de 3e : théorème de Thalès (configurati
 
 ## Transition texte → images — 29/11 17 h 42
 Dosage 3e atteint : 0,30 image par question, 95 % des énoncés illustrés, 8 figures au cours. Méthode, étapes et erreur fréquente à chaque question ; 4 « À retenir ». Retirés car en double : 2090 (même calcul que 2088, 2222, 2096) et 2231 (même idée que 2226). 19 exercices. Contrôles : 90 + 162.
+
+## Revue des schémas du 30/11
+
+- papillons (cours_papillon, cours_calcul_papillon, ex2089_corrige, ex2093, ex2228, tr2228_q1) : lettre A placée au-dessus du point, elle était coincée entre les pointes des cotes ; ex2096_enonce : N sous [MN], il touchait la cote « 16 cm ».
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

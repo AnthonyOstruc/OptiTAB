@@ -43,3 +43,11 @@
 
 ## Passe finale — 18/11 10 h 02
 4 erreurs fréquentes ajoutées (2341, 2343, 2348, 2354) ; méthode + étape ajoutées à 23 questions ; schémas : les 3 roues refaites (la flèche visait la limite entre deux secteurs, un rayon à moitié recouvert) ; 112 calculs refaits, tous justes
+
+## Transition texte → images — 29/11 19 h 18
+Dosage 3e atteint : 0,33 image par question (17 schémas ajoutés aux corrigés : faces et cartes favorables en couleur, jeu de 32 cartes en grille, tableaux à double entrée, arbre, barres de probabilités), 65 % des énoncés illustrés (5 ajoutés), 8 figures au cours (échelle des probabilités, incompatibles, sac après un tirage sans remise), 2 à la fiche. Méthode, étapes et erreur fréquente à chaque question (437 caractères par question) ; 6 « À retenir ». Retirés car en double : 2341 (= 2338), 2344 (= 2351), 2353 (= 2346), 2354 (= 2343). 17 exercices. Programme vérifié : vocabulaire, équiprobabilité, contraire, incompatibles, tableau à double entrée, arbre, avec et sans remise, fréquence et probabilité.
+
+## Revue des schémas du 30/11
+
+- tr2339_q5 : mots alignés et séparés de leur fraction (rouge/bleue/verte touchaient les fractions).
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

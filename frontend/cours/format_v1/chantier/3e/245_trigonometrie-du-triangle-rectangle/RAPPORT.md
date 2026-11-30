@@ -41,3 +41,6 @@ Programme du cycle 4 : hypoténuse, côté adjacent et côté opposé à un angl
 
 ## Passe finale — 18/11 10 h 07
 cours + 5 erreurs fréquentes réécrites (2381, 2384, 2386, 2387, 2400) ; erreur fréquente ajoutée (2390) ; 2398 Q3 complété (212 m) ; méthode + étape (2380 Q4, 2387 Q1, 2393 Q3, 2394 Q1) ; tous les cosinus, sinus, tangentes recalculés à la machine : justes ; 50 schémas conformes
+
+## Transition texte → images — 29/11 19 h 26
+Chapitre déjà très illustré (100 % des énoncés, 0,30 image par question) : 8 figures au cours (CAH SOH TOA, choix du rapport selon les côtés en jeu), 2 à la fiche. Méthode, étapes et erreur fréquente à chaque question (511 caractères par question) ; 7 « À retenir ». Retirés car en double : 2391 (= 2399), 2392 (= 2394). 19 exercices. Programme vérifié : vocabulaire, cosinus, sinus, tangente, calcul d'une longueur (numérateur ou dénominateur), calcul d'un angle, angle d'élévation, pente.

@@ -42,3 +42,11 @@
 
 ## Passe finale — 18/11 10 h 18
 corrigé 2427 séparé en 3 questions (il regroupait Q1 à Q3) ; 3 erreurs fréquentes réécrites (2427, 2428, 2432) ; méthode + étape à 6 questions ; schémas : 6 étiquettes qui touchaient un trait (cône 2425, boule 2426 ×2, cavité 2434, cube 2437, pyramide du cours) ; cote 12 cm du cône coupé 2435 redessinée (elle semblait mesurer la moitié basse) ; calculs tous justes
+
+## Transition texte → images — 29/11 19 h 54
+Doublons retirés : 2435 (même déroulé que la pyramide coupée 5567 et le verre conique 2441) et 2433 (redit le silo 2436, le cornet 2438 et le débit de l'aquarium 2442) ; 20 exercices. Programme couvert : solides usuels (pavé, cylindre, pyramide, cône, boule), volumes et aires, patrons, sections planes (pavé, cylindre, pyramide, cône, sphère), agrandissement-réduction (k, k², k³), repérage dans le pavé et sur la sphère terrestre. 24 schémas de corrigés ajoutés (0,33 image par question), méthode et erreur fréquente à chaque question, 8 « À retenir », fiche allégée (2 568 car.).
+
+## Revue des schémas du 30/11
+
+- section_sphere (cours, énoncé, corrigé) : mesure de [OH] descendue, elle touchait le bas de l'ellipse. REVUE 3D STRICTE (signalement du propriétaire, silo « cassé ») : silo_2436 refait (génératrices du cône tangentes à l'ellipse, qui débordait) ; côtés des sections posés sur une face cachée en pointillés (sections du cours, 2429, 5567) ; perspective 40° -> 30° (l'arête du fond tombait sur la section du 2429 et sur la 2e couche du 2422 Q2, la diagonale [AG] du cube frôlait C) ; moitié arrière de la section du petit cône en pointillés ; 2424 Q4 à l'échelle (9/6) ; 2442 Q5 : ancien / nouveau niveau nommés, écart signalé agrandi ; lettres D, O, J, B' et 6√2 replacées.
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

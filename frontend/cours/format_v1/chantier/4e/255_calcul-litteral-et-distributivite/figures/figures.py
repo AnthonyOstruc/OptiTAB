@@ -358,7 +358,7 @@ FIGURES["ex2597_corrige"] = boite(True)
 def factoriser_cours():
     L = aires([(3.4, "$2x$"), (1.9, "$7$")], [(1.5, "$3$")], [["$6x$", "$21$"]], DEUX,
               col_txt=[VERT, VERT], row_txt=[VERT])
-    L.append(r"\node[anchor=north west,text=otInk,align=left] at (-.6,-.2) {on connaît les aires $6x$ et $21$, on cherche la hauteur commune $3$\\et les largeurs : \textcolor{otGreenDark}{$6x + 21 = 3(2x + 7)$}};")
+    L.append(r"\node[anchor=north west,text=otInk,align=left] at (-.6,-.2) {on connaît les aires $6x$ et $21$ ;\\on cherche la hauteur commune $3$ et les largeurs :\\\textcolor{otGreenDark}{$6x + 21 = 3(2x + 7)$}};")
     return tikz(L)
 
 
@@ -395,7 +395,7 @@ def carre_n1():
     L = aires([(2.8, "$n$"), (.9, "$1$")], [(2.8, "$n$"), (.9, "$1$")],
               [["$n^2$", "$n$"], ["$n$", "$1$"]],
               [[FILL["bleu"], FILL["bleu"]], [FILL["orange"], FILL["orange"]]], cell_col="otInk")
-    L.append(r"\node[anchor=west,text=otInk,align=left] at (4.1,1.85) {\textcolor{otNavy}{en bleu : $n$ lignes de $n + 1$, soit $n(n + 1)$}\\[3pt]\textcolor{otOrange!85!black}{en orange : une ligne de $n + 1$}\\[3pt]\textcolor{otGreenDark}{ensemble : le carré de côté $n + 1$}\\\textcolor{otGreenDark}{$n(n + 1) + (n + 1) = (n + 1)^2$}};")
+    L.append(r"\node[anchor=north west,text=otInk,align=left] at (-.7,-.25) {\textcolor{otNavy}{en bleu : $n$ lignes de $n + 1$, soit $n(n + 1)$}\\[3pt]\textcolor{otOrange!85!black}{en orange : une ligne de $n + 1$}\\[3pt]\textcolor{otGreenDark}{ensemble : le carré de côté $n + 1$}\\\textcolor{otGreenDark}{$n(n + 1) + (n + 1) = (n + 1)^2$}};")
     return tikz(L)
 
 
@@ -403,3 +403,332 @@ FIGURES["cours_factoriser"] = factoriser_cours()
 FIGURES["ex2585_q1_corrige"] = carre_somme_x()
 FIGURES["ex2592_q2_corrige"] = consecutifs()
 FIGURES["ex2592_q6_corrige"] = carre_n1()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+PREAMBULE_EXTRA += r"""
+\tikzset{pt/.style={font=\otRegular\fontsize{8.5}{10}\selectfont}}
+"""
+ORANGE = "otOrange!85!black"
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _pile(etapes, notes=(), dy=1.15):
+    s = []
+    for i, (e, c) in enumerate(etapes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};"
+                 % (c, VERT if c == VERT else "otInk", i, f(-dy * i), e))
+    for i in range(len(etapes) - 1):
+        s.append(r"\draw[fleche] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if i < len(notes) and notes[i]:
+            s.append(r"\node[anchor=west,text=%s,pt] at (.25,%s) {%s};" % (ORANGE, f(-dy * i - dy / 2), notes[i]))
+    return _tz(*s)
+
+
+def _boite(nom, x, y, t, c="otNavy", fond="otSky"):
+    return r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (%s) at (%s,%s) {%s};" % (
+        c, fond, VERT if c == VERT else "otInk", nom, f(x), f(y), t)
+
+
+def _chaine(lignes, dx=2.55):
+    """lignes : [(valeurs, libellés des flèches, note)] ; la dernière valeur de chaque ligne en vert."""
+    s = []
+    for k, (vals, lib, note) in enumerate(lignes):
+        y = -1.25 * k
+        for i, v in enumerate(vals):
+            der = i == len(vals) - 1
+            s.append(_boite("c%d%d" % (k, i), i * dx, y, "$%s$" % v, VERT if der else "otNavy", "white" if der else "otSky"))
+        for i in range(len(vals) - 1):
+            s.append(r"\draw[fleche] (c%d%d.east) -- node[above,pt,text=otMuted,inner sep=3pt] {%s} (c%d%d.west);" % (k, i, lib[i], k, i + 1))
+        if note:
+            s.append(r"\node[anchor=west,text=%s] at ([xshift=8pt]c%d%d.east) {%s};" % (VERT, k, len(vals) - 1, note))
+    return _tz(*s)
+
+
+def _arcs(fac, termes, resultat, note=None):
+    """Distributivité : des flèches du facteur vers chaque terme de la parenthèse."""
+    s = [r"\node[inner sep=1pt,font=\large] (F) at (0,0) {$%s$};" % fac,
+         r"\node[inner sep=1pt,font=\large,right=1pt of F] (o) {$($};"]
+    prev = "o"
+    for i, t in enumerate(termes):
+        s.append(r"\node[inner sep=1pt,font=\large,right=%s of %s] (t%d) {$%s$};" % ("1pt" if i == 0 else "3pt", prev, i, t))
+        prev = "t%d" % i
+    s.append(r"\node[inner sep=1pt,font=\large,right=1pt of %s] (c) {$)$};" % prev)
+    for i in range(len(termes)):
+        s.append(r"\draw[%s,line width=.8pt,-{Stealth[length=1.8mm]}] ([yshift=3pt]F.north) to[bend left=%d] ([yshift=3pt]t%d.north);"
+                 % (ORANGE, 50 + 8 * i, i))
+    s.append(r"\node[anchor=west,text=%s,font=\large,inner sep=1pt] at ([xshift=8pt]c.east) {$= %s$};" % (VERT, resultat))
+    if note:
+        s.append(r"\node[anchor=north west,text=%s,pt] at ([yshift=-8pt]F.south west) {%s};" % (ORANGE, note))
+    return _tz(*s)
+
+
+def _facteur(termes, resultat, note=None):
+    """Factorisation : chaque terme écrit comme un produit, le facteur commun encadré en vert."""
+    s, prev = [], None
+    for i, (sg, k, r) in enumerate(termes):
+        if sg:
+            s.append(r"\node[inner sep=1pt,font=\large,right=5pt of %s] (s%d) {$%s$};" % (prev, i, sg))
+            prev = "s%d" % i
+        if prev is None:
+            s.append(r"\node[draw=%s,line width=.8pt,rounded corners=2pt,inner sep=2.5pt,font=\large,text=%s,anchor=west] (k%d) at (0,0) {$%s$};"
+                     % (VERT, VERT, i, k))
+        else:
+            s.append(r"\node[draw=%s,line width=.8pt,rounded corners=2pt,inner sep=2.5pt,font=\large,text=%s,right=5pt of %s] (k%d) {$%s$};"
+                     % (VERT, VERT, prev, i, k))
+        s.append(r"\node[inner sep=1pt,font=\large,right=1pt of k%d] (r%d) {${}\times %s$};" % (i, i, r))
+        prev = "r%d" % i
+    s.append(r"\node[anchor=west,text=%s,font=\large,inner sep=1pt] at ([xshift=8pt]%s.east) {$= %s$};" % (VERT, prev, resultat))
+    if note:
+        s.append(r"\node[anchor=north west,text=%s,pt] at (0,-.55) {%s};" % (ORANGE, note))
+    return _tz(*s)
+
+
+def _grille(lignes, colonnes, cellules, resultat, note=None, w=1.45, w0=1.0, h=.62):
+    """Tableau des produits (double distributivité) : chaque terme de gauche multiplie chaque terme du haut."""
+    nl, nc = len(lignes), len(colonnes)
+    W, H = w0 + nc * w, (nl + 1) * h
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(W), f(-h)),
+         r"\fill[otSky] (0,%s) rectangle (%s,%s);" % (f(-h), f(w0), f(-H)),
+         r"\node[text=otMuted] at (%s,%s) {$\times$};" % (f(w0 / 2), f(-h / 2))]
+    for j, c in enumerate(colonnes):
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%s$};" % (f(w0 + (j + .5) * w), f(-h / 2), c))
+    for i, l in enumerate(lignes):
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%s$};" % (f(w0 / 2), f(-(i + 1.5) * h), l))
+        for j in range(nc):
+            s.append(r"\node[text=%s] at (%s,%s) {$%s$};" % (VERT, f(w0 + (j + .5) * w), f(-(i + 1.5) * h), cellules[i][j]))
+    for i in range(1, nl + 1):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (0,%s) -- (%s,%s);" % (f(-i * h), f(W), f(-i * h)))
+    for j in range(nc):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (%s,0) -- (%s,%s);" % (f(w0 + j * w), f(w0 + j * w), f(-H)))
+    s.append(r"\draw[otNavy,line width=.7pt] (0,0) rectangle (%s,%s);" % (f(W), f(-H)))
+    s.append(r"\node[anchor=north west,text=%s] at (0,%s) {%s};" % (VERT, f(-H - .2), resultat))
+    if note:
+        s.append(r"\node[anchor=north west,text=%s,pt] at (0,%s) {%s};" % (ORANGE, f(-H - .75), note))
+    return _tz(*s)
+
+
+def _tri(familles, resultat):
+    """Réduire : on range les termes par nature, puis on additionne chaque colonne."""
+    s = []
+    nmax = max(len(t) for _, t, _, _ in familles)
+    y = -.6 - .62 * nmax - .02
+    for j, (titre, termes, somme, fond) in enumerate(familles):
+        x = j * 2.4
+        s.append(r"\node[text=otMuted,pt] at (%s,0) {%s};" % (f(x), titre))
+        for i, t in enumerate(termes):
+            s.append(r"\node[draw=otNavy,fill=%s,line width=.7pt,rounded corners=2pt,minimum width=1.3cm,inner sep=3pt] at (%s,%s) {$%s$};"
+                     % (fond, f(x), f(-.6 - .62 * i), t))
+        s.append(r"\draw[otMuted,line width=.6pt] (%s,%s) -- (%s,%s);" % (f(x - .75), f(y), f(x + .75), f(y)))
+        s.append(r"\node[anchor=north,text=%s] at (%s,%s) {$%s$};" % (VERT, f(x), f(y - .08), somme))
+    s.append(r"\node[anchor=north west,text=%s] at (-.75,%s) {%s};" % (VERT, f(y - .75), resultat))
+    return _tz(*s)
+
+
+def _barres_x(groupes, labels):
+    """Barres de longueur x : 3 barres + 5 barres = 8 barres."""
+    bw, bh, gap = .24, 1.0, .08
+    x, s = 0.0, []
+    for g, (n, lab) in enumerate(zip(groupes, labels)):
+        der = g == len(groupes) - 1
+        x0 = x
+        for k in range(n):
+            s.append(r"\filldraw[fill=%s,draw=%s,line width=.6pt] (%s,0) rectangle (%s,%s);"
+                     % ("otGreen!25" if der else "otSky", VERT if der else "otNavy", f(x), f(x + bw), f(bh)))
+            x += bw + gap
+        x -= gap
+        s.append(r"\node[anchor=north,text=%s] at (%s,-.1) {%s};" % (VERT if der else "otInk", f((x0 + x) / 2), lab))
+        if not der:
+            s.append(r"\node[text=otInk,font=\large] at (%s,%s) {$%s$};" % (f(x + .35), f(bh / 2), "=" if g == len(groupes) - 2 else "+"))
+            x += .7
+    s.append(r"\node[anchor=north west,text=otMuted,pt] at (0,-.62) {une barre représente $x$};")
+    return _tz(*s)
+
+
+def _deux_valeurs(g, d, xval, vg, vd, egal, conclusion):
+    s = [_boite("g", 0, 0, "$%s$" % g), _boite("d", 3.9, 0, "$%s$" % d),
+         _boite("vg", 0, -1.4, "$%s$" % vg, "otNavy", "white"), _boite("vd", 3.9, -1.4, "$%s$" % vd, "otNavy", "white"),
+         r"\draw[fleche] (g.south) -- (vg.north);", r"\draw[fleche] (d.south) -- (vd.north);",
+         r"\node[text=otMuted,pt] at ($(vg.east)!.5!(vd.west)+(0,.72)$) {pour $%s$};" % xval,
+         r"\node[text=%s,font=\Large] at ($(vg.east)!.5!(vd.west)$) {$%s$};" % ((VERT, "=") if egal else (ORANGE, r"\neq")),
+         r"\node[anchor=north,text=%s] at ($(vg.south)!.5!(vd.south)+(0,-.22)$) {%s};" % (VERT, conclusion)]
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- 2579
+FIGURES["tr2579_q3"] = _chaine([(["x", "2x", "2x + 3"], [r"$\times 2$", "$+3$"], "dernière : $+3$")])
+FIGURES["tr2579_q4"] = _barres_x([1, 3, 4], ["$x$", "$3x$", "$4x$"])
+FIGURES["tr2579_q6"] = _tz(_chaine([(["x", "x - 2", "4(x - 2)"], ["$-2$", r"$\times 4$"], "un produit"),
+                                    (["x", "4x", "4x - 2"], [r"$\times 4$", "$-2$"], "une différence")]).replace(
+                               r"\begin{tikzpicture}[line cap=round,line join=round]", "").replace(r"\end{tikzpicture}", ""),
+                           r"\node[anchor=north west,text=%s] at (-.4,-1.95) {pour $x = 0$ : $-8 \neq -2$, elles ne sont pas égales};" % ORANGE)
+
+# ---------------------------------------------------------------- 2580
+FIGURES["tr2580_q2"] = _pile([(r"$A = 3 \times (-1)^2 - 2 \times (-1) + 5$", "otNavy"), (r"$A = 3 \times 1 + 2 + 5$", "otNavy"), (r"$A = 10$", VERT)],
+                             [r"$(-1)^2 = 1$ et $-2 \times (-1) = +2$", r"on additionne"])
+FIGURES["tr2580_q5"] = _tz(_boite("a", 0, 0, r"$2x - 1 = -7$"), r"\node[font=\large] at (1.55,0) {$\times$};",
+                           _boite("b", 3.0, 0, r"$x + 3 = 0$", VERT, "white"),
+                           r"\node[anchor=west,text=%s,font=\large] at ([xshift=8pt]b.east) {$= 0$};" % VERT,
+                           r"\node[anchor=north west,text=%s,pt] at (-.95,-.55) {pour $x = -3$, un facteur est nul : le produit est nul};" % ORANGE)
+FIGURES["tr2580_q6"] = _pile([(r"Léo : $3 \times 4 - 4 + 5 = 13$", ORANGE), (r"$3 \times 4 - 2 \times (-2) + 5 = 21$", VERT)],
+                             [r"$-2 \times (-2) = +4$, et non $-4$"])
+
+# ---------------------------------------------------------------- 2581
+FIGURES["tr2581_q1"] = _barres_x([3, 5, 8], ["$3x$", "$5x$", "$8x$"])
+FIGURES["tr2581_q2"] = _tri([("termes en $a$", ["7a", "+3a"], "10a", "otSky"), ("nombres", ["-2", "+9"], "+7", "otOrange!16")],
+                            r"$7a - 2 + 3a + 9 = 10a + 7$")
+FIGURES["tr2581_q3"] = _tri([("termes en $x^2$", ["4x^2", "-x^2"], "3x^2", "otGreen!16"), ("termes en $x$", ["+3x", "+x"], "+4x", "otSky")],
+                            r"$4x^2 + 3x - x^2 + x = 3x^2 + 4x$")
+
+
+def _somme_produit():
+    s = [r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (0,0) rectangle (1.6,.32);",
+         r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (1.6,0) rectangle (3.2,.32);",
+         r"\node[anchor=south,text=otInk] at (.8,.38) {$x$};", r"\node[anchor=south,text=otInk] at (2.4,.38) {$x$};",
+         r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otMuted,line width=.6pt] (0,-.12) -- (3.2,-.12);",
+         r"\node[anchor=north,text=otInk] at (1.6,-.3) {$x + x = 2x$};",
+         r"\filldraw[fill=otGreen!25,draw=%s,line width=.8pt] (4.2,-.7) rectangle (5.8,.9);" % VERT,
+         r"\node[anchor=south,text=otInk] at (5.0,.95) {$x$};", r"\node[anchor=east,text=otInk] at (4.12,.1) {$x$};",
+         r"\node[anchor=north,text=%s] at (5.0,-.78) {$x \times x = x^2$};" % VERT,
+         r"\node[anchor=north west,text=%s,pt] at (0,-1.35) {pour $x = 5$ : $5 + 5 = 10$, mais $5 \times 5 = 25$};" % ORANGE]
+    return _tz(*s)
+
+
+FIGURES["tr2581_q6"] = _somme_produit()
+
+# ---------------------------------------------------------------- 2582 à 2584
+FIGURES["tr2582_q5"] = _pile([(r"$3n + 1 = 61$", "otNavy"), (r"$3n = 60$", "otNavy"), (r"$n = 20$ carrés", VERT)],
+                             [r"on retire $1$", r"on divise par $3$"])
+FIGURES["tr2583_q3"] = _arcs("-2", ["x", r"-6"], "-2x + 12", r"$(-2) \times (-6) = +12$")
+FIGURES["tr2583_q5"] = _arcs("-", ["3x", r"-7"], "-3x + 7", r"le « $-$ » change le signe de chaque terme")
+FIGURES["tr2584_q2"] = _facteur([("", "6", "2a"), ("-", "6", "3")], "6(2a - 3)", r"$6$ : le plus grand facteur commun de $12$ et $18$")
+FIGURES["tr2584_q4"] = _facteur([("", "3x", "x"), ("-", "3x", "2")], "3x(x - 2)", r"facteur commun : $3x$ (un nombre et une lettre)")
+
+# ---------------------------------------------------------------- 2586, 2588
+FIGURES["tr2586_q3"] = _grille(["x", "-3"], ["x", "+5"], [["x^2", "5x"], ["-3x", "-15"]],
+                               r"$(x - 3)(x + 5) = x^2 + 2x - 15$", r"$-3 \times 5 = -15$ : un seul signe moins")
+FIGURES["tr2586_q6"] = _deux_valeurs("(x + 3)(x + 2)", "x^2 + 5x + 6", "x = 10", r"13 \times 12 = 156", "100 + 50 + 6 = 156", True,
+                                     r"même valeur : le développement est cohérent")
+FIGURES["tr2588_q6"] = tikz(programme(["Choisir un nombre", r"Multiplier par la somme\\de ce nombre et de $2$",
+                                       r"Soustraire le carré\\du nombre de départ"],
+                                      ["$x$", "$x(x + 2)$", "$x^2 + 2x - x^2 = 2x$"], largeur=4.2))
+
+# ---------------------------------------------------------------- 2589, 2590, 2591
+FIGURES["tr2589_q2"] = _arcs("4", ["x", r"+6"], "4x + 24", r"le $4$ multiplie aussi $6$")
+FIGURES["tr2589_q3"] = _arcs("-", ["2x", r"-9"], "-2x + 9", r"le « $-$ » change aussi le signe de $-9$")
+FIGURES["tr2589_q6"] = _facteur([("", "5", "2x"), ("-", "5", "3")], "5(2x - 3)", r"$5(2x + 3)$ donnerait $10x + 15$")
+FIGURES["tr2590_q4"] = _arcs("-3", ["2", r"-x"], "-6 + 3x", r"$(-3) \times (-x) = +3x$")
+FIGURES["tr2590_q6"] = _grille(["x", "+1"], ["x", "-1"], [["x^2", "-x"], ["x", "-1"]],
+                               r"$(x + 1)(x - 1) = x^2 - 1$, donc $F = x^2 - 1 - x^2 = -1$")
+FIGURES["tr2591_q4"] = _grille(["2x", "-1"], ["x", "+4"], [["2x^2", "8x"], ["-x", "-4"]], r"$E = 2x^2 + 7x - 4$")
+
+
+def _associe():
+    gauche = [r"$A = 2(3x + 4)$", r"$B = (x + 2)(x + 5)$", r"$C = 3x(x + 2)$", r"$D = 5 - 2(x - 1)$", r"$E = (2x - 1)(x + 4)$"]
+    droite = [r"$6x + 8$", r"$3x^2 + 6x$", r"$7 - 2x$", r"$2x^2 + 7x - 4$", r"$x^2 + 7x + 10$", r"$6x + 4$"]
+    liens = {0: 0, 1: 4, 2: 1, 3: 2, 4: 3}
+    s = []
+    for i, t in enumerate(gauche):
+        s.append(r"\node[draw=otNavy,fill=otSky,line width=.7pt,rounded corners=2pt,inner sep=3pt,anchor=east] (g%d) at (3.0,%s) {%s};" % (i, f(-.7 * i), t))
+    for j, t in enumerate(droite):
+        reste = j == 5
+        s.append(r"\node[draw=%s,line width=.7pt,rounded corners=2pt,inner sep=3pt,anchor=west,text=%s] (d%d) at (4.7,%s) {%s};"
+                 % (ORANGE if reste else VERT, ORANGE if reste else VERT, j, f(-.7 * j), t))
+    for i, j in liens.items():
+        s.append(r"\draw[%s,line width=.8pt] (g%d.east) -- (d%d.west);" % (VERT, i, j))
+    s.append(r"\node[anchor=west,text=%s,pt] at ([xshift=6pt]d5.east) {en trop};" % ORANGE)
+    return _tz(*s)
+
+
+FIGURES["tr2591_q5"] = _associe()
+
+# ---------------------------------------------------------------- 2593, 2595, 2596, 2597, 2598, 2599
+FIGURES["tr2593_q2"] = _grille(["2x", "+2"], ["x", "+2"], [["2x^2", "4x"], ["2x", "4"]], r"$(2x + 2)(x + 2) = 2x^2 + 6x + 4$")
+FIGURES["tr2595_q2"] = _grille(["n", "-1"], ["n", "-1"], [["n^2", "-n"], ["-n", "+1"]], r"$(n - 1)^2 = n^2 - 2n + 1$",
+                               r"$(-1) \times (-1) = +1$")
+FIGURES["tr2595_q4"] = _chaine([(["25", "26", "13"], ["$+1$", "$: 2$"], "nombre choisi : $13$")])
+FIGURES["tr2596_q1"] = tikz(aires([(3.6, "$100$"), (.9, "$1$")], [(1.3, "$37$")], [[r"$3\,700$", "$37$"]], DEUX, cell_col=VERT)
+                            + [r"\node[anchor=west,text=%s] at (4.9,.65) {$3\,700 + 37 = 3\,737$};" % VERT])
+FIGURES["tr2596_q3"] = tikz(aires([(1.5, "$23$"), (3.8, "$77$")], [(1.2, "$17$")], [[r"$17 \times 23$", r"$17 \times 77$"]], DEUX)
+                            + [r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otMuted,line width=.6pt] (0,-.12) -- (5.3,-.12);",
+                               r"\node[anchor=north,text=%s] at (2.65,-.3) {$17 \times (23 + 77) = 17 \times 100 = 1\,700$};" % VERT])
+FIGURES["tr2597_q5"] = _grille(["30", "-2x"], ["20", "-2x"], [["600", "-60x"], ["-40x", "4x^2"]], r"$F = 4x^2 - 100x + 600$",
+                               r"$(-2x) \times (-2x) = +4x^2$", w=1.5)
+FIGURES["tr2598_q6"] = _pile([(r"$(x^2 + 6x + 9) - (x^2 + 6x + 5)$", "otNavy"), (r"$x^2 + 6x + 9 - x^2 - 6x - 5$", "otNavy"),
+                              (r"$= 4$ cm² de plus pour $B$", VERT)],
+                             [r"le « $-$ » change chaque signe", r"on réduit"])
+FIGURES["tr2599_q1"] = _pile([(r"$2 \times (-3)^2 - 5 \times (-3)$", "otNavy"), (r"$2 \times 9 + 15$", "otNavy"), (r"$33 \neq 3$ : affirmation fausse", VERT)],
+                             [r"$(-3)^2 = 9$", r"$-5 \times (-3) = +15$"])
+
+
+def _neuf():
+    s = [r"\node[anchor=west,text=otInk] at (-.2,.75) {$2 + 3 + 4 = 9$};"]
+    for k in range(9):
+        c = "otNavy" if k < 6 else ORANGE
+        s.append(r"\fill[%s] (%s,0) circle (.11);" % (c, f(k * .36)))
+    s += [r"\draw[%s,line width=.8pt,rounded corners=4pt] (-.22,-.24) rectangle (%s,.24);" % (VERT, f(5 * .36 + .22)),
+          r"\node[anchor=north,text=%s,pt] at (%s,-.3) {un groupe de $6$};" % (VERT, f(2.5 * .36)),
+          r"\node[anchor=west,text=%s,pt] at (%s,0) {reste $3$};" % (ORANGE, f(8 * .36 + .25)),
+          r"\node[anchor=north west,text=%s] at (-.2,-.95) {$9$ n'est pas un multiple de $6$ : affirmation fausse};" % VERT]
+    return _tz(*s)
+
+
+FIGURES["tr2599_q6"] = _neuf()
+
+
+# ---------------------------------------------------------------- énoncés
+def _machine():
+    return _tz(_boite("a", 0, 0, "$x$"), _boite("b", 3.85, 0, r"$A = 3x^2 - 2x + 5$"), _boite("c", 6.75, 0, "?", "otNavy", "white"),
+               r"\draw[fleche] (a.east) -- node[above,pt,text=otMuted,inner sep=3pt] {on remplace} (b.west);",
+               r"\draw[fleche] (b.east) -- (c.west);",
+               r"\node[anchor=north,text=otMuted,pt] at (0,-.45) {$2$ ; $-1$ ; $0$ ; $0{,}5$};")
+
+
+def _tuiles():
+    s = [r"\filldraw[fill=otGreen!25,draw=otNavy,line width=.7pt] (0,0) rectangle (1,1);",
+         r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (1.8,0) rectangle (2.06,1);",
+         r"\filldraw[fill=otOrange!22,draw=otNavy,line width=.7pt] (2.86,0) rectangle (3.12,.26);",
+         r"\node[anchor=north,text=otInk] at (.5,-.1) {$x^2$};", r"\node[anchor=north,text=otInk] at (1.93,-.1) {$x$};",
+         r"\node[anchor=north,text=otInk] at (2.99,-.1) {$1$};",
+         r"\node[anchor=north west,text=otMuted,pt] at (-.1,-.6) {on ne regroupe que des termes de même nature};"]
+    return _tz(*s)
+
+
+def _copie():
+    eqs = [r"5x + 3 = 8x", r"4(x + 6) = 4x + 6", r"-(2x - 9) = -2x - 9", r"2x \times 4x = 8x", r"(x + 4)(x + 1) = x^2 + 4", r"10x - 15 = 5(2x + 3)"]
+    s = [r"\filldraw[fill=otSky!40,draw=otNavy!60,line width=.6pt,rounded corners=3pt] (-.3,.45) rectangle (5.4,-3.95);",
+         r"\node[anchor=west,text=otNavy,pt] at (-.1,.15) {copie de Tom};"]
+    for k, e in enumerate(eqs):
+        y = -.42 - .6 * k
+        s.append(r"\node[anchor=west,text=otInk] at (0,%s) {%d. $%s$};" % (f(y), k + 1, e))
+        s.append(r"\node[text=%s,font=\bfseries] at (5.0,%s) {$\times$};" % (ORANGE, f(y)))
+    return _tz(*s)
+
+
+def _points_consecutifs():
+    s = []
+    for i, n in enumerate((7, 8, 9)):
+        y = -.45 * i
+        s.append(r"\node[anchor=east,text=otNavy] at (-.25,%s) {$%d$};" % (f(y), n))
+        for k in range(n):
+            s.append(r"\fill[otNavy] (%s,%s) circle (.09);" % (f(k * .3), f(y)))
+    s.append(r"\node[anchor=north west,text=otMuted,pt] at (-.5,-1.2) {trois entiers consécutifs : $7$, $8$ et $9$};")
+    return _tz(*s)
+
+
+FIGURES["tr_en2580"] = _machine()
+FIGURES["tr_en2581"] = _tuiles()
+FIGURES["tr_en2589"] = _copie()
+FIGURES["tr_en2592"] = _points_consecutifs()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_traduire"] = _chaine([(["x", "3x", "3x - 5"], [r"$\times 3$", "$-5$"], "une différence"),
+                                        (["x", "x - 5", "3(x - 5)"], ["$-5$", r"$\times 3$"], "un produit")])
+FIGURES["tr_cours_reduire"] = _tri([("termes en $x^2$", ["2x^2"], "2x^2", "otGreen!16"), ("termes en $x$", ["6x", "-9x"], "-3x", "otSky"),
+                                    ("nombres", ["-4", "+7"], "+3", "otOrange!16")], r"$A = 2x^2 - 3x + 3$")
+FIGURES["tr_cours_arcs"] = _arcs("-3", ["2x", r"-5"], "-6x + 15", r"$(-3) \times (-5) = +15$")
+FIGURES["tr_cours_quatre"] = _grille(["3x", "+2"], ["x", "-4"], [["3x^2", "-12x"], ["2x", "-8"]], r"$C = 3x^2 - 12x + 2x - 8 = 3x^2 - 10x - 8$")
+FIGURES["tr_cours_contre"] = _deux_valeurs("(x + 2)^2", "x^2 + 4", "x = 1", "9", "5", False, r"un contre-exemple : l'égalité est fausse")

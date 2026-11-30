@@ -1,121 +1,3 @@
-=== Découverte - Suivre un script pas à pas
-Id: 2443
-Difficulté: easy
-
-Énoncé:
-<!-- optitab:1 -->
-On considère le script suivant.
-
-[IMAGE_1]
-
-1. Donner la valeur de x après chacun des trois blocs de la famille « Variables » (en orange).
-2. Quelle valeur le lutin dit-il ?
-3. On échange les blocs « ajouter 5 à x » et « mettre x à x × 2 ». Quelle valeur le lutin dit-il alors ?
-4. Dans le script de départ, on remplace $3$ par un nombre $a$. Exprimer la valeur dite en fonction de $a$, puis développer.
-5. Par quel nombre faut-il remplacer $3$ pour que le lutin dise $30$ ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : La valeur de x après chaque bloc
-
-::: methode
-On exécute les blocs de haut en bas, en partant toujours de la **dernière** valeur de x, et on note tout dans un tableau d'exécution.
-:::
-
-::: etape Tableau d'exécution
-| Bloc exécuté | Calcul | x |
-|---|---|---|
-| mettre x à 3 | — | $3$ |
-| ajouter 5 à x | $3 + 5$ | $8$ |
-| mettre x à x × 2 | $8 \times 2$ | $16$ |
-:::
-
-::: resultat
-x vaut successivement $3$, $8$, puis $16$.
-:::
-
-## Question 2 : La valeur dite
-
-::: etape Le bloc « dire x »
-C'est le dernier bloc : il affiche la valeur de x à ce moment-là, donc après les trois blocs de la question 1.
-:::
-
-::: resultat
-Le lutin dit $16$.
-:::
-
-## Question 3 : Les blocs échangés
-
-::: methode
-On refait le tableau d'exécution avec le nouvel ordre des blocs (en vert).
-:::
-
-[IMAGE_2]
-
-::: etape Tableau d'exécution
-| Bloc exécuté | Calcul | x |
-|---|---|---|
-| mettre x à 3 | — | $3$ |
-| mettre x à x × 2 | $3 \times 2$ | $6$ |
-| ajouter 5 à x | $6 + 5$ | $11$ |
-:::
-
-::: resultat
-Le lutin dit $11$ : l'ordre des instructions change le résultat.
-:::
-
-## Question 4 : La valeur dite en fonction de $a$
-
-::: methode
-On suit les blocs avec $a$ à la place de $3$. Le bloc « mettre x à x × 2 » multiplie **tout** le résultat précédent par $2$ : il faut des parenthèses.
-:::
-
-::: etape Suivre les blocs avec $a$
-- Après « ajouter 5 à x » : x vaut $a + 5$.
-- Après « mettre x à x × 2 » : x vaut $(a + 5) \times 2$.
-:::
-
-::: etape Développer
-$$(a + 5) \times 2 = a \times 2 + 5 \times 2 = 2a + 10$$
-:::
-
-::: resultat
-Le lutin dit $(a + 5) \times 2 = 2a + 10$.
-:::
-
-## Question 5 : Obtenir 30
-
-::: etape Résoudre l'équation $2a + 10 = 30$
-$$
-\begin{aligned}
-2a + 10 &= 30 \\
-2a &= 20 \\
-a &= 10
-\end{aligned}
-$$
-:::
-
-::: point Vérification
-$(10 + 5) \times 2 = 15 \times 2 = 30$.
-:::
-
-::: resultat
-Il faut remplacer $3$ par $10$.
-:::
-
-::: attention Erreur fréquente
-Écrire $a + 5 \times 2$ : le script ajoute $5$ **avant** de multiplier, donc on écrit $(a + 5) \times 2$, avec des parenthèses.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. $3$ ; $8$ ; $16$
-2. $16$
-3. $11$
-4. $(a + 5) \times 2 = 2a + 10$
-5. $10$
-
-===
 
 === Découverte - Compléter un programme de calcul
 Id: 2444
@@ -160,6 +42,10 @@ On traduit chaque étape du programme par un bloc. Le nombre tapé par l'utilisa
 A : réponse ; B : $4$ ; C : $3$.
 :::
 
+::: attention Erreur fréquente
+Placer « x » dans la case A : la valeur tapée est rangée dans réponse.
+:::
+
 ## Question 2 : Trois essais
 
 ::: methode
@@ -176,6 +62,10 @@ On suit le script avec chaque réponse : d'abord « ajouter 4 », puis « × 3 �
 Le lutin dit $18$, puis $0$, puis $13{,}5$.
 :::
 
+::: attention Erreur fréquente
+Calculer $2 + 4 \times 3 = 14$ : on multiplie le résultat de l’addition, $(2 + 4) \times 3$.
+:::
+
 ## Question 3 : Le résultat en fonction de $x$
 
 ::: methode
@@ -190,7 +80,15 @@ $$3(x + 4) = 3 \times x + 3 \times 4 = 3x + 12$$
 Le résultat est $3(x + 4) = 3x + 12$.
 :::
 
+::: attention Erreur fréquente
+Écrire $x + 4 \times 3$ : il faut des parenthèses, $3(x + 4)$.
+:::
+
 ## Question 4 : Obtenir 30
+
+::: methode
+On résout $3(x + 4) = 30$, ou on remonte le programme : $30 \div 3$, puis $- 4$.
+:::
 
 ::: etape Résoudre l'équation $3x + 12 = 30$
 $$
@@ -206,11 +104,21 @@ $$
 $(6 + 4) \times 3 = 10 \times 3 = 30$.
 :::
 
+[IMAGE_3]
+
 ::: resultat
 Il faut choisir $6$.
 :::
 
+::: attention Erreur fréquente
+Remonter dans le mauvais ordre : on défait d’abord la dernière opération.
+:::
+
 ## Question 5 : Le script de Tom
+
+::: methode
+On suit le script de Tom avec $2$ : $2 \times 3 = 6$, puis $6 + 4 = 10$.
+:::
 
 ::: etape Avec $2$
 Tom multiplie d'abord : $2 \times 3 = 6$, puis il ajoute : $6 + 4 = 10$.
@@ -266,8 +174,16 @@ On considère le script suivant.
 On regarde où est placé le bloc : il est **dans** la mâchoire du bloc « répéter 4 fois ».
 :::
 
+::: etape Lire la boucle
+Le bloc est dans « répéter 4 fois » : il est exécuté à chaque tour.
+:::
+
 ::: resultat
 Le bloc « ajouter 3 à x » est exécuté $4$ fois, une fois par tour.
+:::
+
+::: attention Erreur fréquente
+Répondre $3$ en confondant avec le nombre ajouté.
 :::
 
 ## Question 2 : Les valeurs de x
@@ -282,11 +198,21 @@ x part de $0$ ; à chaque tour, on ajoute $3$ à la dernière valeur.
 | x à la fin du tour | $3$ | $6$ | $9$ | $12$ |
 :::
 
+[IMAGE_2]
+
 ::: resultat
 x vaut $3$, $6$, $9$, puis $12$.
 :::
 
+::: attention Erreur fréquente
+Partir de $3$ : x vaut $0$ avant le premier tour.
+:::
+
 ## Question 3 : La valeur dite
+
+::: methode
+« dire x » est après la boucle : il donne la valeur à la fin du dernier tour.
+:::
 
 ::: etape Après la boucle
 Le bloc « dire x » est exécuté quand la boucle est terminée, avec la dernière valeur de x.
@@ -296,7 +222,15 @@ Le bloc « dire x » est exécuté quand la boucle est terminée, avec la derni�
 Le lutin dit $12$.
 :::
 
+::: attention Erreur fréquente
+Répondre $3$ : c’est la valeur après le premier tour seulement.
+:::
+
 ## Question 4 : Le bloc « dire x »
+
+::: methode
+On regarde si le bloc est dans le C de la boucle ou en dessous.
+:::
 
 ::: etape Sa place dans le script
 Il est emboîté **sous** le bloc « répéter », et non dans sa mâchoire : il n'est pas répété.
@@ -304,6 +238,10 @@ Il est emboîté **sous** le bloc « répéter », et non dans sa mâchoire : il
 
 ::: resultat
 Une seule fois, car il est placé après la boucle.
+:::
+
+::: attention Erreur fréquente
+Croire que tous les blocs du script sont répétés.
 :::
 
 ## Question 5 : Obtenir 30
@@ -316,7 +254,7 @@ Chaque tour ajoute $3$ : la valeur dite est $3 \times (\text{nombre de tours})$.
 $$3 \times n = 30 \quad \text{donc} \quad n = \frac{30}{3} = 10$$
 :::
 
-[IMAGE_2]
+[IMAGE_3]
 
 ::: resultat
 Il faut remplacer « répéter 4 fois » par « répéter 10 fois » (bloc vert).
@@ -369,17 +307,35 @@ $9 < 10$ est **vraie**.
 Le lutin dit « petit ».
 :::
 
+::: attention Erreur fréquente
+Lire la condition à l’envers : $9 < 10$ est vraie, donc « petit ».
+:::
+
 ## Question 2 : Réponse 10
+
+::: methode
+On teste $10 < 10$ : c’est faux, on exécute la branche « sinon ».
+:::
 
 ::: etape Condition
 $10 < 10$ est **fausse** : $10$ n'est pas strictement inférieur à $10$. On passe dans la branche « sinon ».
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Le lutin dit « grand ».
 :::
 
+::: attention Erreur fréquente
+Répondre « petit » : $10$ n’est pas strictement inférieur à $10$.
+:::
+
 ## Question 3 : Réponse 14
+
+::: methode
+$14 < 10$ est faux : branche « sinon ».
+:::
 
 ::: etape Condition
 $14 < 10$ est fausse.
@@ -389,7 +345,15 @@ $14 < 10$ est fausse.
 Le lutin dit « grand ».
 :::
 
+::: attention Erreur fréquente
+Exécuter les deux branches : une seule est exécutée.
+:::
+
 ## Question 4 : Le plus grand entier « petit »
+
+::: methode
+On cherche le plus grand entier strictement inférieur à $10$.
+:::
 
 ::: etape
 Le lutin dit « petit » exactement quand $x < 10$. Le plus grand entier strictement inférieur à $10$ est $9$.
@@ -399,7 +363,15 @@ Le lutin dit « petit » exactement quand $x < 10$. Le plus grand entier stricte
 $9$.
 :::
 
+::: attention Erreur fréquente
+Répondre $10$ : pour $10$, le lutin dit « grand ».
+:::
+
 ## Question 5 : Réponses $9{,}99$ et $-20$
+
+::: methode
+$9{,}99 < 10$ et $-20 < 10$ sont vraies : branche « alors ».
+:::
 
 ::: etape Conditions
 $9{,}99 < 10$ est vraie ; $-20 < 10$ est vraie.
@@ -409,13 +381,21 @@ $9{,}99 < 10$ est vraie ; $-20 < 10$ est vraie.
 Le lutin dit « petit » dans les deux cas.
 :::
 
+::: attention Erreur fréquente
+Croire que le script ne fonctionne qu’avec des entiers positifs.
+:::
+
 ## Question 6 : Inclure 10
 
 ::: methode
 « petit » doit être dit quand $x < 10$ **ou** $x = 10$ : on combine deux conditions avec le bloc « ou ».
 :::
 
-[IMAGE_2]
+[IMAGE_3]
+
+::: etape Inclure la frontière
+Le test « inférieur ou égal » n’existe pas : on combine « (x < 10) ou (x = 10) ».
+:::
 
 ::: resultat
 On remplace la condition par « (x < 10) ou (x = 10) » (en vert). Remplacer $10$ par $11$ ne convient pas : $10{,}5$ serait alors « petit ».
@@ -460,12 +440,20 @@ Sur la scène, l'abscisse x va de $-240$ à $240$ et l'ordonnée y de $-180$ à 
 <!-- optitab:1 -->
 ## Question 1 : Le point A
 
+::: methode
+« aller à » place le lutin directement au point donné.
+:::
+
 ::: etape « aller à x : −100 y : 50 »
 Le lutin est placé au point d'abscisse $-100$ et d'ordonnée $50$. Le stylo n'est mis en position d'écriture qu'**après** ce bloc : le déplacement n'est pas tracé.
 :::
 
 ::: resultat
 $A(-100\ ;\ 50)$ ; ce déplacement n'est pas tracé.
+:::
+
+::: attention Erreur fréquente
+Croire que ce déplacement est tracé : le stylo n’est posé qu’après.
 :::
 
 ## Question 2 : Le point B
@@ -482,7 +470,15 @@ $x = -100 + 80 = -20$ et $y = 50$.
 Le lutin regarde vers la droite ; $B(-20\ ;\ 50)$.
 :::
 
+::: attention Erreur fréquente
+Ajouter $80$ à y : orienté à $90$, le lutin avance vers la droite.
+:::
+
 ## Question 3 : Le point C
+
+::: methode
+« ajouter −90 à y » change seulement l’ordonnée.
+:::
 
 ::: etape « ajouter −90 à y »
 Seule l'ordonnée change : $y = 50 + (-90) = -40$ ; l'abscisse reste $-20$. Le stylo est baissé : ce segment vertical est tracé.
@@ -492,7 +488,15 @@ Seule l'ordonnée change : $y = 50 + (-90) = -40$ ; l'abscisse reste $-20$. Le s
 $C(-20\ ;\ -40)$ ; le déplacement est vertical, vers le bas.
 :::
 
+::: attention Erreur fréquente
+Changer l’abscisse : « y » est l’ordonnée.
+:::
+
 ## Question 4 : Le point D
+
+::: methode
+Orienté à $-90$, le lutin avance vers la gauche : seule l’abscisse change.
+:::
 
 ::: etape « s'orienter à −90 », puis « avancer de 60 pas »
 Le lutin regarde vers la gauche : l'abscisse diminue de $60$, soit $x = -20 - 60 = -80$ ; $y$ reste $-40$.
@@ -502,7 +506,15 @@ Le lutin regarde vers la gauche : l'abscisse diminue de $60$, soit $x = -20 - 60
 $D(-80\ ;\ -40)$, le lutin regardant vers la gauche.
 :::
 
+::: attention Erreur fréquente
+Ajouter $60$ à l’abscisse : vers la gauche, elle diminue.
+:::
+
 ## Question 5 : Le tracé
+
+::: methode
+On additionne les longueurs des segments tracés : $AB + BC + CD$.
+:::
 
 ::: etape Les positions successives
 - « aller à x : −100 y : 50 » : $A(-100\ ;\ 50)$, déplacement non tracé.
@@ -559,21 +571,43 @@ Difficulté: easy
 Le lutin part de $(0\ ;\ 0)$ orienté vers la droite (orientation $90$) : avancer de $40$ augmente l'abscisse de $40$.
 :::
 
+::: etape Le premier déplacement
+Le lutin part de $(0\ ;\ 0)$ en regardant vers la droite : « avancer de 40 » ajoute $40$ à l’abscisse.
+:::
+
 ::: resultat
 $(40\ ;\ 0)$.
 :::
 
+::: attention Erreur fréquente
+Ajouter $40$ à l’ordonnée : le lutin regarde vers la droite.
+:::
+
 ## Question 2 : Après le premier quart de tour
+
+::: methode
+Un quart de tour dans le sens inverse des aiguilles d’une montre fait passer de la droite au haut.
+:::
 
 ::: etape « tourner ↺ de 90 degrés »
 Un quart de tour dans le sens inverse des aiguilles d'une montre : le lutin qui regardait vers la droite regarde maintenant vers le haut.
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Vers le haut (orientation $0$).
 :::
 
+::: attention Erreur fréquente
+Tourner dans le sens des aiguilles d’une montre : le lutin regarderait vers le bas.
+:::
+
 ## Question 3 : La figure tracée
+
+::: methode
+On suit les $4$ tours : $4$ côtés de $40$ et $4$ quarts de tour.
+:::
 
 ::: etape Tour par tour : position après « avancer », orientation après « tourner »
 - Tour 1 : $(40\ ;\ 0)$, puis orientation $0$ (haut).
@@ -586,13 +620,21 @@ Vers le haut (orientation $0$).
 Quatre côtés de longueur $40$ et quatre angles droits : c'est un carré.
 :::
 
-[IMAGE_2]
+[IMAGE_3]
 
 ::: resultat
 Un carré de côté $40$, de sommets $(0\ ;\ 0)$, $(40\ ;\ 0)$, $(40\ ;\ 40)$ et $(0\ ;\ 40)$.
 :::
 
+::: attention Erreur fréquente
+Oublier le retour au point de départ.
+:::
+
 ## Question 4 : La longueur tracée
+
+::: methode
+$4$ côtés de $40$ : $4 \times 40$.
+:::
 
 ::: etape Calcul
 Le stylo trace $4$ segments de longueur $40$ : $4 \times 40 = 160$.
@@ -602,19 +644,23 @@ Le stylo trace $4$ segments de longueur $40$ : $4 \times 40 = 160$.
 La longueur tracée est $160$.
 :::
 
+::: attention Erreur fréquente
+Compter seulement $3$ côtés.
+:::
+
 ## Question 5 : Un triangle équilatéral
 
 ::: methode
 Pour revenir au point de départ, les rotations doivent faire un tour complet : $360^\circ$. Avec $3$ côtés, le lutin tourne de $\dfrac{360}{3} = 120^\circ$ à chaque sommet.
 :::
 
-[IMAGE_3]
+[IMAGE_4]
 
 ::: etape Le tracé obtenu
 Trois côtés de $40$ et trois rotations de $120^\circ$ : le lutin revient en $(0\ ;\ 0)$, orienté vers la droite.
 :::
 
-[IMAGE_4]
+[IMAGE_5]
 
 ::: resultat
 « répéter 3 fois » et « tourner ↺ de 120 degrés » (en vert).
@@ -669,11 +715,21 @@ Au départ, s vaut $0$ et n vaut $1$. À chaque tour, on ajoute n à s, **puis**
 | 5 | $10 + 5 = 15$ | $6$ |
 :::
 
+[IMAGE_2]
+
 ::: resultat
 s vaut $1$, $3$, $6$, $10$, $15$ et n vaut $2$, $3$, $4$, $5$, $6$.
 :::
 
+::: attention Erreur fréquente
+Augmenter n avant d’ajouter n à s : l’ordre des blocs compte.
+:::
+
 ## Question 2 : La valeur dite
+
+::: methode
+« dire s » est après la boucle : valeur de s à la fin du dernier tour.
+:::
 
 ::: etape
 Le bloc « dire s » est après la boucle : on lit la dernière valeur de s dans le tableau.
@@ -683,7 +739,15 @@ Le bloc « dire s » est après la boucle : on lit la dernière valeur de s dans
 Le lutin dit $15$.
 :::
 
+::: attention Erreur fréquente
+Répondre $5$ : c’est le nombre de tours.
+:::
+
 ## Question 3 : La valeur finale de n
+
+::: methode
+n part de $1$ et augmente de $1$ à chacun des $5$ tours.
+:::
 
 ::: etape
 n part de $1$ et augmente de $1$ à chacun des $5$ tours : $1 + 5 = 6$.
@@ -693,7 +757,15 @@ n part de $1$ et augmente de $1$ à chacun des $5$ tours : $1 + 5 = 6$.
 n vaut $6$.
 :::
 
+::: attention Erreur fréquente
+Répondre $5$ : n augmente encore à la fin du $5^{\text{e}}$ tour.
+:::
+
 ## Question 4 : Le calcul effectué
+
+::: methode
+On relit le tableau : s reçoit successivement $1$, $2$, $3$, $4$ et $5$.
+:::
 
 ::: etape
 À chaque tour, on ajoute à s la valeur de n : $1$, puis $2$, $3$, $4$ et $5$.
@@ -701,6 +773,10 @@ n vaut $6$.
 
 ::: resultat
 Le script calcule la somme $1 + 2 + 3 + 4 + 5 = 15$.
+:::
+
+::: attention Erreur fréquente
+Dire « $5 \times 5$ » : on additionne des nombres différents.
 :::
 
 ## Question 5 : Avec 10 tours
@@ -765,11 +841,21 @@ La condition « x > 20 » est testée **avant** chaque tour : si elle est fausse
 | — | $24$ | oui : arrêt | — |
 :::
 
+[IMAGE_2]
+
 ::: resultat
 x vaut $0$, puis $6$, $12$, $18$ et $24$.
 :::
 
+::: attention Erreur fréquente
+S’arrêter à $18$ : la condition x > 20 est encore fausse.
+:::
+
 ## Question 2 : Le nombre de tours
+
+::: methode
+On compte les ajouts de $6$ pour passer de $0$ à $24$.
+:::
 
 ::: etape
 On compte les lignes « non » du tableau : $18 > 20$ est faux, mais $24 > 20$ est vrai.
@@ -779,7 +865,15 @@ On compte les lignes « non » du tableau : $18 > 20$ est faux, mais $24 > 20$ e
 La boucle fait $4$ tours.
 :::
 
+::: attention Erreur fréquente
+Compter $5$ tours en comptant la valeur de départ.
+:::
+
 ## Question 3 : La valeur dite
+
+::: methode
+La boucle s’arrête dès que x > 20 est vrai : x vaut alors $24$.
+:::
 
 ::: etape
 Le bloc « dire x » est exécuté à la sortie de la boucle, avec la première valeur qui a rendu la condition vraie.
@@ -789,7 +883,15 @@ Le bloc « dire x » est exécuté à la sortie de la boucle, avec la première 
 Le lutin dit $24$.
 :::
 
+::: attention Erreur fréquente
+Répondre $20$ : la boucle ne s’arrête pas « à 20 ».
+:::
+
 ## Question 4 : Avec « ajouter 5 à x »
+
+::: methode
+Valeurs : $0$, $5$, $10$, $15$, $20$, $25$ ; $20 > 20$ est faux.
+:::
 
 ::: etape Valeurs successives
 $0$, $5$, $10$, $15$, $20$, $25$. Attention : $20 > 20$ est **faux**, il faut donc encore un tour.
@@ -799,7 +901,15 @@ $0$, $5$, $10$, $15$, $20$, $25$. Attention : $20 > 20$ est **faux**, il faut do
 $5$ tours ; le lutin dit $25$.
 :::
 
+::: attention Erreur fréquente
+S’arrêter à $20$ : $20 > 20$ est faux.
+:::
+
 ## Question 5 : Avec « ajouter 0 à x »
+
+::: methode
+x reste à $0$ : la condition x > 20 n’est jamais vraie.
+:::
 
 ::: etape
 x reste égal à $0$ : la condition $0 > 20$ est toujours fausse.
@@ -855,7 +965,15 @@ $18 = 3 \times 6 + 0$ : le reste est $0$, la condition « (x modulo 3) = 0 » es
 Le lutin dit $1$.
 :::
 
+::: attention Erreur fréquente
+Confondre reste et quotient : $18 \div 3 = 6$, reste $0$.
+:::
+
 ## Question 2 : Réponse 19
+
+::: methode
+$19 = 3 \times 6 + 1$ : le reste vaut $1$.
+:::
 
 ::: etape Division euclidienne
 $19 = 3 \times 6 + 1$ : le reste est $1$, la condition est fausse, y reste égal à $0$.
@@ -865,17 +983,35 @@ $19 = 3 \times 6 + 1$ : le reste est $1$, la condition est fausse, y reste égal
 Le lutin dit $0$.
 :::
 
+::: attention Erreur fréquente
+Dire $1$ parce que le reste n’est pas nul.
+:::
+
 ## Question 3 : Les entiers reconnus
+
+::: methode
+Le lutin dit $1$ quand le reste de la division par $3$ est nul.
+:::
 
 ::: etape
 Le lutin dit $1$ exactement quand le reste de la division par $3$ est nul, c'est-à-dire quand x est divisible par $3$.
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Les multiples de $3$ : $0$, $3$, $6$, $9$, $12$…
 :::
 
+::: attention Erreur fréquente
+Oublier $0$ : c’est aussi un multiple de $3$.
+:::
+
 ## Question 4 : Réponse 0
+
+::: methode
+$0 = 3 \times 0$ : le reste est nul.
+:::
 
 ::: etape
 $0 = 3 \times 0 + 0$ : le reste est $0$.
@@ -885,13 +1021,17 @@ $0 = 3 \times 0 + 0$ : le reste est $0$.
 Il dit $1$ : c'est cohérent, car $0 = 3 \times 0$ est un multiple de $3$.
 :::
 
+::: attention Erreur fréquente
+Croire qu’on ne peut pas diviser $0$ : c’est diviser par $0$ qui est impossible.
+:::
+
 ## Question 5 : Les nombres pairs
 
 ::: methode
 Un nombre est pair quand le reste de sa division par $2$ est nul : on remplace « x modulo 3 » par « x modulo 2 ».
 :::
 
-[IMAGE_2]
+[IMAGE_3]
 
 ::: etape Avec 35 et 36
 $35 = 2 \times 17 + 1$ (reste $1$) et $36 = 2 \times 18 + 0$ (reste $0$).
@@ -939,12 +1079,20 @@ On considère le script suivant.
 <!-- optitab:1 -->
 ## Question 1 : Les valeurs testées
 
+::: methode
+d part de $1$ et augmente de $1$ à chacun des $12$ tours.
+:::
+
 ::: etape
 d part de $1$ et augmente de $1$ à la fin de chacun des $12$ tours.
 :::
 
 ::: resultat
 d prend les valeurs $1$, $2$, $3$, …, $12$.
+:::
+
+::: attention Erreur fréquente
+Oublier la dernière valeur : au $12^{\text{e}}$ tour, d vaut $12$.
 :::
 
 ## Question 2 : Les valeurs dites
@@ -972,11 +1120,21 @@ d prend les valeurs $1$, $2$, $3$, …, $12$.
 Par exemple : $12 = 5 \times 2 + 2$ (reste $2$) et $12 = 6 \times 2 + 0$ (reste $0$).
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Le lutin dit $1$, $2$, $3$, $4$, $6$, $12$.
 :::
 
+::: attention Erreur fréquente
+Dire tous les nombres de $1$ à $12$ : le lutin ne parle que si le reste est nul.
+:::
+
 ## Question 3 : Pourquoi pas 0
+
+::: methode
+Le reste d’une division par $0$ n’existe pas.
+:::
 
 ::: etape
 « 12 modulo 0 » demanderait de diviser $12$ par $0$, ce qui est impossible.
@@ -986,7 +1144,15 @@ Le lutin dit $1$, $2$, $3$, $4$, $6$, $12$.
 On ne peut pas diviser par $0$ : on commence donc à $1$.
 :::
 
+::: attention Erreur fréquente
+Croire que commencer à $0$ ajoute seulement un tour : la division par $0$ est impossible.
+:::
+
 ## Question 4 : Les nombres dits
+
+::: methode
+Un nombre d qui donne un reste nul divise $12$.
+:::
 
 ::: etape
 Les nombres dits sont exactement ceux qui divisent $12$ (reste nul).
@@ -996,7 +1162,15 @@ Les nombres dits sont exactement ceux qui divisent $12$ (reste nul).
 Ce sont les diviseurs de $12$ ; il y en a $6$.
 :::
 
+::: attention Erreur fréquente
+Compter aussi les nombres non dits.
+:::
+
 ## Question 5 : Avec 13
+
+::: methode
+$13$ n’est divisible que par $1$ et par lui-même.
+:::
 
 ::: etape
 Pour d allant de $1$ à $13$, seuls $1$ et $13$ donnent un reste nul dans la division de $13$.
@@ -1048,11 +1222,23 @@ Un lutin possède les quatre scripts suivants. Il ne trace rien : seul son dépl
 Le bloc chapeau (jaune) de chaque script indique l'événement qui le déclenche.
 :::
 
+::: etape Les chapeaux
+Chaque script commence par un bloc chapeau : il indique l’événement qui le déclenche.
+:::
+
 ::: resultat
 Script 1 : le clic sur le drapeau vert ; script 2 : la touche flèche droite ; script 3 : la touche flèche haut ; script 4 : la touche espace.
 :::
 
+::: attention Erreur fréquente
+Croire que tous les scripts démarrent avec le drapeau.
+:::
+
 ## Question 2 : Trois fois la flèche droite
+
+::: methode
+Départ en $(-60\ ;\ -40)$, puis $3 \times 30$ ajouté à x.
+:::
 
 ::: etape Le drapeau
 Le lutin est placé en $(-60\ ;\ -40)$.
@@ -1066,7 +1252,15 @@ Chaque appui exécute le script 2 : « ajouter 30 à x ». L'abscisse devient $-
 $(30\ ;\ -40)$.
 :::
 
+::: attention Erreur fréquente
+Changer y : la flèche droite ajoute $30$ à x.
+:::
+
 ## Question 3 : Puis quatre fois la flèche haut
+
+::: methode
+Chaque appui sur la flèche haut ajoute $20$ à y : $-40 + 4 \times 20$.
+:::
 
 ::: etape
 Chaque appui ajoute $20$ à y : $-40 + 4 \times 20 = 40$ ; x reste $30$.
@@ -1078,7 +1272,15 @@ Chaque appui ajoute $20$ à y : $-40 + 4 \times 20 = 40$ ; x reste $30$.
 $(30\ ;\ 40)$.
 :::
 
+::: attention Erreur fréquente
+Repartir de $(-60\ ;\ -40)$ : on continue depuis $(30\ ;\ -40)$.
+:::
+
 ## Question 4 : Atteindre (90 ; 0)
+
+::: methode
+De $-60$ à $90$ : $150 = 5 \times 30$ ; de $-40$ à $0$ : $40 = 2 \times 20$.
+:::
 
 ::: etape Abscisse
 Il faut passer de $-60$ à $90$ : $90 - (-60) = 150 = 5 \times 30$, soit $5$ appuis sur la flèche droite.
@@ -1092,7 +1294,15 @@ Il faut passer de $-40$ à $0$ : $0 - (-40) = 40 = 2 \times 20$, soit $2$ appuis
 $5$ appuis sur la flèche droite et $2$ sur la flèche haut, dans n'importe quel ordre.
 :::
 
+::: attention Erreur fréquente
+Diviser $90$ par $30$ en oubliant que le lutin part de $-60$.
+:::
+
 ## Question 5 : La touche espace et la flèche gauche
+
+::: methode
+Nouveau chapeau « quand la touche flèche gauche est pressée », puis « ajouter −30 à x ».
+:::
 
 ::: etape La touche espace
 Elle exécute « aller à x : 0 y : 0 » : le lutin revient au centre de la scène.
@@ -1119,194 +1329,6 @@ Solution:
 3. $(30\ ;\ 40)$
 4. $5$ fois flèche droite et $2$ fois flèche haut
 5. Retour en $(0\ ;\ 0)$ ; « quand la touche flèche gauche est pressée », « ajouter −30 à x »
-
-===
-
-=== Entraînement - Un bloc personnalisé « carré »
-Id: 2454
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Le lutin utilise le bloc personnalisé « carré », défini ci-dessous, puis le script principal.
-
-[IMAGE_1]
-
-1. Que trace « carré (30) » ? Où se trouve le lutin ensuite, et vers où regarde-t-il ?
-2. Quelles sont les abscisses des points de départ des trois carrés ?
-3. Quel espace sépare deux carrés voisins ? Pourquoi relève-t-on le stylo ?
-4. Quelle est la longueur totale tracée ?
-5. Où se trouve le lutin à la fin du script ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : Le bloc « carré (30) »
-
-::: methode
-L'appel « carré (30) » exécute la définition avec côté $= 30$ : on répète $4$ fois « avancer de 30 pas ; tourner ↺ de 90 degrés ».
-:::
-
-::: etape
-Quatre côtés égaux et quatre quarts de tour : $4 \times 90^\circ = 360^\circ$, un tour complet.
-:::
-
-::: resultat
-Un carré de côté $30$ ; le lutin revient à son point de départ, en regardant toujours vers la droite.
-:::
-
-## Question 2 : Les points de départ
-
-::: etape Tour par tour
-Chaque carré ramène le lutin à son point de départ ; seul « avancer de 40 pas » le déplace.
-
-- Tour 1 : carré tracé depuis $(0\ ;\ 0)$, puis le lutin va en $(40\ ;\ 0)$.
-- Tour 2 : carré tracé depuis $(40\ ;\ 0)$, puis le lutin va en $(80\ ;\ 0)$.
-- Tour 3 : carré tracé depuis $(80\ ;\ 0)$, puis le lutin va en $(120\ ;\ 0)$.
-:::
-
-::: resultat
-Les carrés commencent en $x = 0$, $x = 40$ et $x = 80$.
-:::
-
-## Question 3 : L'espace entre les carrés
-
-::: etape
-Un carré occupe $30$ en largeur et le suivant commence $40$ plus loin : $40 - 30 = 10$.
-:::
-
-::: resultat
-Un espace de $10$ ; le stylo est relevé pour que ce déplacement ne soit pas tracé.
-:::
-
-## Question 4 : La longueur tracée
-
-::: etape
-Seuls les trois carrés sont tracés, chacun de périmètre $4 \times 30 = 120$ :
-$$3 \times 120 = 360$$
-:::
-
-[IMAGE_2]
-
-::: resultat
-La longueur tracée est $360$.
-:::
-
-## Question 5 : La position finale
-
-::: etape
-Après le troisième carré, le lutin avance encore de $40$ : $80 + 40 = 120$.
-:::
-
-::: resultat
-Le lutin finit en $(120\ ;\ 0)$ (flèche orange).
-:::
-
-::: retenir
-Un bloc personnalisé sépare le **motif** (le carré) du **déplacement** entre deux motifs ; il doit ramener le lutin à son point de départ pour que la répétition soit régulière.
-:::
-
-::: attention Erreur fréquente
-Oublier le déplacement « avancer de 40 pas » entre deux carrés : les trois carrés seraient tracés exactement l'un sur l'autre.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Un carré de côté $30$ ; retour au point de départ, vers la droite
-2. $0$ ; $40$ ; $80$
-3. $10$ ; pour ne pas tracer le déplacement
-4. $360$
-5. $(120\ ;\ 0)$
-
-===
-
-=== Entraînement - Simuler un dé
-Id: 2455
-Difficulté: medium
-
-Énoncé:
-<!-- optitab:1 -->
-Le script suivant simule $600$ lancers d'un dé équilibré à six faces.
-
-[IMAGE_1]
-
-1. Pourquoi le bloc « mettre succès à 0 » est-il placé **avant** la boucle ?
-2. Que modélise le bloc « nombre aléatoire entre 1 et 6 » ?
-3. Que compte la variable succès ? Que représente la valeur dite par le lutin ?
-4. Quelle est la probabilité d'obtenir $6$ ? Combien de succès peut-on attendre environ ?
-5. Le lutin dit $0{,}18$. Le dé est-il truqué ?
-
-Étapes:
-<!-- optitab:1 -->
-## Question 1 : L'initialisation
-
-::: etape
-Un bloc placé **dans** la boucle est exécuté à chaque tour : « mettre succès à 0 » remettrait le compteur à zéro à chaque lancer.
-:::
-
-::: resultat
-Le compteur doit partir de $0$ une seule fois, au début : il est donc placé avant la boucle.
-:::
-
-## Question 2 : Le nombre aléatoire
-
-::: methode
-Un bloc « nombre aléatoire entre a et b » donne un entier au hasard, chaque entier de a à b ayant la même chance.
-:::
-
-::: etape Les valeurs possibles
-Entre $1$ et $6$ : les six faces d'un dé, chacune avec la probabilité $\dfrac{1}{6}$.
-:::
-
-::: resultat
-Le lancer d'un dé équilibré : chaque entier de $1$ à $6$ a la même chance d'être choisi.
-:::
-
-## Question 3 : La variable succès et la valeur dite
-
-::: etape
-succès augmente de $1$ chaque fois que dé vaut $6$ ; à la fin, on divise par le nombre de lancers, $600$.
-:::
-
-::: resultat
-succès compte les $6$ obtenus ; la valeur dite est la **fréquence** d'apparition du $6$.
-:::
-
-## Question 4 : Probabilité et nombre attendu
-
-::: etape
-Le dé est équilibré : $6$ issues équiprobables, dont une favorable. Sur $600$ lancers, on attend environ $600 \times \dfrac{1}{6}$ succès.
-$$600 \times \frac{1}{6} = 100$$
-:::
-
-::: resultat
-La probabilité est $\dfrac{1}{6}$ ; on attend environ $100$ succès.
-:::
-
-## Question 5 : Une fréquence de 0,18
-
-::: etape Comparer
-$\dfrac{1}{6} \approx 0{,}167$ ; l'écart avec $0{,}18$ est d'environ $0{,}013$, très faible.
-:::
-
-::: resultat
-Non : sur $600$ lancers, la fréquence fluctue autour de la probabilité ; un écart de $0{,}013$ est normal.
-:::
-
-::: retenir
-Simuler = **initialiser** le compteur avant la boucle, **compter** à chaque tour, **diviser** après la boucle.
-:::
-
-::: attention Erreur fréquente
-Placer « mettre succès à 0 » dans la boucle : le compteur serait remis à zéro à chaque lancer et vaudrait au plus $1$ à la fin.
-:::
-
-Solution:
-<!-- optitab:1 -->
-1. Pour ne pas le remettre à $0$ à chaque lancer.
-2. Le lancer d'un dé équilibré
-3. Le nombre de $6$ ; la fréquence du $6$
-4. $\dfrac{1}{6}$ ; environ $100$
-5. Non, c'est une fluctuation normale.
 
 ===
 
@@ -1338,11 +1360,23 @@ Voici le script, avec cinq cases à compléter.
 Le centre du rectangle est $(0\ ;\ 0)$ : les sommets sont à $\dfrac{80}{2} = 40$ à gauche et à droite du centre, et à $\dfrac{50}{2} = 25$ en dessous et au-dessus.
 :::
 
+::: etape Le sommet de départ
+Le centre est l’origine : la moitié de $80$ à gauche, la moitié de $50$ en bas.
+:::
+
 ::: resultat
 Le sommet en bas à gauche est $(-40\ ;\ -25)$ : A $= -40$ et B $= -25$.
 :::
 
+::: attention Erreur fréquente
+Prendre $(-80\ ;\ -50)$ : le centre du rectangle est l’origine.
+:::
+
 ## Question 2 : Le nombre de répétitions
+
+::: methode
+Chaque passage trace une longueur et une largeur : $2$ passages pour $4$ côtés.
+:::
 
 ::: etape
 Un passage dans la boucle trace une longueur ($80$) et une largeur ($50$), avec deux quarts de tour : c'est la moitié du rectangle.
@@ -1352,7 +1386,15 @@ Un passage dans la boucle trace une longueur ($80$) et une largeur ($50$), avec 
 Il faut $2$ passages : C $= 2$.
 :::
 
+::: attention Erreur fréquente
+Mettre $4$ : chaque passage trace déjà deux côtés.
+:::
+
 ## Question 3 : Les cases D et E
+
+::: methode
+Après la longueur $80$, le lutin trace la largeur $50$ et tourne d’un quart de tour.
+:::
 
 ::: etape
 Après la longueur, le lutin tourne d'un quart de tour, puis trace la **largeur** : D $= 50$. Il tourne encore d'un quart de tour pour repartir dans le sens de la longueur : E $= 90$.
@@ -1364,7 +1406,15 @@ Après la longueur, le lutin tourne d'un quart de tour, puis trace la **largeur*
 D $= 50$ et E $= 90$ (cases complétées en vert).
 :::
 
+::: attention Erreur fréquente
+Tourner de $180$ : chaque angle du rectangle est droit.
+:::
+
 ## Question 4 : Les sommets et la longueur
+
+::: methode
+On suit le tracé depuis $(-40\ ;\ -25)$ ; longueur $= 2 \times (80 + 50)$.
+:::
 
 ::: etape Les positions successives
 - Départ : $(-40\ ;\ -25)$, vers la droite.
@@ -1382,6 +1432,10 @@ C'est le périmètre du rectangle : $2 \times (80 + 50) = 260$.
 
 ::: resultat
 Sommets : $(-40\ ;\ -25)$, $(40\ ;\ -25)$, $(40\ ;\ 25)$, $(-40\ ;\ 25)$ ; longueur tracée : $260$.
+:::
+
+::: attention Erreur fréquente
+Compter seulement une longueur et une largeur.
 :::
 
 ## Question 5 : La position finale
@@ -1436,11 +1490,23 @@ Un projet comporte deux lutins, Guide et Joueur, dont voici les scripts. La vari
 Chaque script commence par un bloc chapeau qui indique son événement déclencheur.
 :::
 
+::: etape Les chapeaux
+Le chapeau de chaque script indique ce qui le démarre : le drapeau, ou la réception d’un message.
+:::
+
 ::: resultat
 Guide démarre au clic sur le drapeau vert ; Joueur démarre quand il reçoit le message « départ ».
 :::
 
+::: attention Erreur fréquente
+Croire que Joueur démarre avec le drapeau.
+:::
+
 ## Question 2 : L'ordre d'exécution
+
+::: methode
+Guide met score à $0$, envoie « départ » et attend ; Joueur ajoute $1$ dix fois ; Guide dit score.
+:::
 
 ::: etape Tableau d'exécution
 | Étape | Lutin | Bloc | score |
@@ -1451,8 +1517,14 @@ Guide démarre au clic sur le drapeau vert ; Joueur démarre quand il reçoit le
 | 4 | Guide | dire score | $10$ |
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Guide dit $10$.
+:::
+
+::: attention Erreur fréquente
+Répondre $0$ : Guide attend la fin du script de Joueur.
 :::
 
 ## Question 3 : Le rôle de « et attendre »
@@ -1469,7 +1541,15 @@ Le message « départ » déclenche le script de Joueur ; Guide ne passe au bloc
 Le script de Guide est suspendu jusqu'à ce que le script de Joueur, déclenché par « départ », soit **terminé** : le bloc « dire score » n'est exécuté qu'ensuite.
 :::
 
+::: attention Erreur fréquente
+Croire que « et attendre » fait patienter Joueur : c’est Guide qui attend.
+:::
+
 ## Question 4 : Sans attente
+
+::: methode
+Sans attente, Guide continue tout de suite pendant que Joueur compte.
+:::
 
 ::: etape
 Sans attente, Guide continue tout de suite après l'envoi : son bloc « dire score » s'exécute en même temps que le comptage de Joueur.
@@ -1479,7 +1559,15 @@ Sans attente, Guide continue tout de suite après l'envoi : son bloc « dire sco
 Guide pourrait dire le score avant la fin du comptage : $0$ ou une valeur incomplète.
 :::
 
+::: attention Erreur fréquente
+Croire que le résultat serait toujours $10$.
+:::
+
 ## Question 5 : Avec un troisième lutin
+
+::: methode
+Chaque lutin qui reçoit « départ » ajoute $10$ : $2 \times 10$.
+:::
 
 ::: etape
 Le message « départ » déclenche les **deux** scripts identiques, et « et attendre » attend la fin des deux. Chacun ajoute $1$ dix fois au même score : $10 + 10 = 20$.
@@ -1544,7 +1632,15 @@ On suit les blocs dans l'ordre : r reçoit n × 4, puis on ajoute $8$, on divise
 Le lutin dit $2$.
 :::
 
+::: attention Erreur fréquente
+Diviser seulement $8$ par $4$ : on divise tout le résultat, $28 \div 4$.
+:::
+
 ## Question 2 : Avec −3
+
+::: methode
+On suit les blocs avec $-3$ : $-12$, $-4$, $-1$, puis $-1 - (-3)$.
+:::
 
 ::: etape Calculs
 $-3 \times 4 = -12$ ; $-12 + 8 = -4$ ; $-4 \div 4 = -1$ ; $-1 - (-3) = -1 + 3 = 2$.
@@ -1554,7 +1650,15 @@ $-3 \times 4 = -12$ ; $-12 + 8 = -4$ ; $-4 \div 4 = -1$ ; $-1 - (-3) = -1 + 3 = 
 Le lutin dit $2$.
 :::
 
+::: attention Erreur fréquente
+Oublier que retrancher $-3$ revient à ajouter $3$.
+:::
+
 ## Question 3 : Avec 2,5
+
+::: methode
+Même calcul avec $2{,}5$ : $10$, $18$, $4{,}5$, puis $4{,}5 - 2{,}5$.
+:::
 
 ::: etape Calculs
 $2{,}5 \times 4 = 10$ ; $10 + 8 = 18$ ; $18 \div 4 = 4{,}5$ ; $4{,}5 - 2{,}5 = 2$.
@@ -1562,6 +1666,10 @@ $2{,}5 \times 4 = 10$ ; $10 + 8 = 18$ ; $18 \div 4 = 4{,}5$ ; $4{,}5 - 2{,}5 = 2
 
 ::: resultat
 On obtient encore $2$. Conjecture : le résultat est toujours égal à $2$.
+:::
+
+::: attention Erreur fréquente
+Conclure après un seul essai : une conjecture s’appuie sur plusieurs essais.
 :::
 
 ## Question 4 : La démonstration
@@ -1581,11 +1689,21 @@ r &= \frac{4n + 8}{4} - n \\
 $$
 :::
 
+[IMAGE_2]
+
 ::: resultat
 Pour tout nombre $n$, le résultat vaut $2$ : la conjecture est démontrée.
 :::
 
+::: attention Erreur fréquente
+Vérifier encore sur des exemples : une démonstration utilise une lettre.
+:::
+
 ## Question 5 : Obtenir toujours 5
+
+::: methode
+Avec $a$ à la place de $8$, le résultat vaut $\dfrac{a}{4}$ : on résout $\dfrac{a}{4} = 5$.
+:::
 
 ::: etape Avec un nombre $a$ à la place de 8
 $$\frac{4n + a}{4} - n = n + \frac{a}{4} - n = \frac{a}{4}$$
@@ -1633,6 +1751,10 @@ Difficulté: hard
 <!-- optitab:1 -->
 ## Question 1 : Le premier tour
 
+::: methode
+Avancer de $20$ vers la droite, quart de tour à gauche, avancer de $20$ vers le haut.
+:::
+
 ::: etape Le premier tour, bloc par bloc
 - Départ : $(0\ ;\ 0)$, vers la droite (orientation $90$).
 - « avancer de 20 pas » : $(20\ ;\ 0)$.
@@ -1641,11 +1763,21 @@ Difficulté: hard
 - « tourner ↻ de 90 degrés » : de nouveau vers la droite (orientation $90$).
 :::
 
+[IMAGE_2]
+
 ::: resultat
 $(20\ ;\ 20)$.
 :::
 
+::: attention Erreur fréquente
+Oublier le deuxième « avancer » du tour.
+:::
+
 ## Question 2 : L'orientation
+
+::: methode
+Un quart de tour à gauche puis un à droite : l’orientation revient à $90$.
+:::
 
 ::: etape
 Dans chaque tour, le lutin tourne de $90^\circ$ dans un sens, puis de $90^\circ$ dans l'autre : les deux rotations se compensent.
@@ -1655,19 +1787,35 @@ Dans chaque tour, le lutin tourne de $90^\circ$ dans un sens, puis de $90^\circ$
 À la fin de chaque tour, il regarde vers la droite (orientation $90$).
 :::
 
+::: attention Erreur fréquente
+Additionner les deux rotations au lieu de les compenser.
+:::
+
 ## Question 3 : La position finale
+
+::: methode
+Chaque tour ajoute $20$ à x et $20$ à y : $5 \times 20$.
+:::
 
 ::: etape
 Chaque tour ajoute $20$ à x et $20$ à y ; il y a $5$ tours : $5 \times 20 = 100$.
 :::
 
-[IMAGE_2]
+[IMAGE_3]
 
 ::: resultat
 $(100\ ;\ 100)$.
 :::
 
+::: attention Erreur fréquente
+Compter $4$ tours au lieu de $5$.
+:::
+
 ## Question 4 : La longueur tracée
+
+::: methode
+$5$ tours de $2$ segments de $20$ : $5 \times 2 \times 20$.
+:::
 
 ::: etape
 Chaque tour trace deux segments de $20$ :
@@ -1678,7 +1826,15 @@ $$5 \times (20 + 20) = 200$$
 La longueur tracée est $200$.
 :::
 
+::: attention Erreur fréquente
+Compter un seul segment par tour.
+:::
+
 ## Question 5 : La droite et la modification
+
+::: methode
+Les « nez de marche » ont une abscisse égale à leur ordonnée.
+:::
 
 ::: etape Les nez de marche
 Les points $(20\ ;\ 20)$, $(40\ ;\ 40)$, …, $(100\ ;\ 100)$ ont une ordonnée égale à leur abscisse : ils sont sur la droite d'équation $y = x$.
@@ -1744,7 +1900,15 @@ Six côtés de $30$ ; à chaque sommet, le lutin tourne de $\dfrac{360}{6} = 60^
 Un hexagone régulier de côté $30$ ; le lutin tourne de $60^\circ$ à chaque sommet.
 :::
 
+::: attention Erreur fréquente
+Tourner de l’angle intérieur ($120^\circ$) : le lutin tourne de l’angle extérieur.
+:::
+
 ## Question 2 : Le périmètre
+
+::: methode
+Périmètre $= n \times$ côté $= 6 \times 30$.
+:::
 
 ::: etape
 Périmètre d'un polygone régulier $=$ nombre de côtés $\times$ longueur d'un côté :
@@ -1755,7 +1919,15 @@ $$6 \times 30 = 180$$
 Le périmètre est $180$.
 :::
 
+::: attention Erreur fréquente
+Multiplier $30$ par l’angle au lieu du nombre de côtés.
+:::
+
 ## Question 3 : Le triangle équilatéral
+
+::: methode
+Triangle : $n = 3$, angle $= 360 \div 3$.
+:::
 
 ::: etape
 Un triangle équilatéral a $3$ côtés égaux : n $= 3$ et côté $= 50$ ; l'angle de rotation est $\dfrac{360}{3} = 120^\circ$.
@@ -1765,7 +1937,15 @@ Un triangle équilatéral a $3$ côtés égaux : n $= 3$ et côté $= 50$ ; l'an
 « polygone (3) (50) » : le lutin tourne de $120^\circ$ à chaque sommet.
 :::
 
+::: attention Erreur fréquente
+Tourner de $60^\circ$ : la figure ne se referme pas.
+:::
+
 ## Question 4 : Le pentagone
+
+::: methode
+Angle extérieur $= 360 \div 5 = 72^\circ$ ; $108^\circ$ est l’angle intérieur.
+:::
 
 ::: etape L'erreur
 $108^\circ$ est l'angle **intérieur** du pentagone régulier. Après $5$ rotations, le lutin a tourné de $5 \times 108^\circ = 540^\circ$, et non de $360^\circ$ : la figure ne se referme pas (tracé orange en pointillés).
@@ -1782,7 +1962,15 @@ $$\frac{360}{5} = 72^\circ = 180^\circ - 108^\circ$$
 La figure ne se referme pas ; il faut tourner de $72^\circ$ (pentagone vert).
 :::
 
+::: attention Erreur fréquente
+Croire que $108^\circ$ convient parce que c’est l’angle du pentagone.
+:::
+
 ## Question 5 : « polygone (36) (5) »
+
+::: methode
+$36$ côtés très courts : la figure ressemble à un cercle ; périmètre $= 36 \times 5$.
+:::
 
 ::: etape
 Avec n $= 36$, le lutin tourne de $\dfrac{360}{36} = 10^\circ$ à chaque sommet : beaucoup de petits côtés, qui tournent peu.
@@ -1842,6 +2030,10 @@ Il range dans secret un entier tiré au hasard entre $1$ et $100$.
 Ce bloc, exécuté une seule fois avant la boucle, choisit au hasard un entier entre $1$ et $100$ : c'est le nombre à deviner.
 :::
 
+::: attention Erreur fréquente
+Croire que le secret change à chaque essai : le bloc est avant la boucle.
+:::
+
 ## Question 2 : Les messages
 
 ::: methode
@@ -1854,11 +2046,21 @@ Ce bloc, exécuté une seule fois avant la boucle, choisit au hasard un entier e
 - Proposition $37$ : essais vaut $3$ ; les deux conditions sont fausses : aucun message. Avant le tour suivant, réponse $=$ secret est vrai : la boucle s'arrête.
 :::
 
+[IMAGE_2]
+
 ::: resultat
 « Plus petit ! », puis « Plus grand ! » ; pour $37$, aucun message, et la boucle s'arrête car réponse $=$ secret.
 :::
 
+::: attention Erreur fréquente
+Oublier qu’aucun message n’est dit pour la bonne réponse.
+:::
+
 ## Question 3 : La valeur finale
+
+::: methode
+essais augmente de $1$ à chaque proposition : $3$ propositions.
+:::
 
 ::: etape
 Après la boucle, le lutin dit essais, qui a augmenté de $1$ à chaque proposition.
@@ -1868,7 +2070,15 @@ Après la boucle, le lutin dit essais, qui a augmenté de $1$ à chaque proposit
 Le lutin dit $3$ : c'est le nombre d'essais du joueur.
 :::
 
+::: attention Erreur fréquente
+Confondre le nombre d’essais avec le nombre secret.
+:::
+
 ## Question 4 : Du premier coup
+
+::: methode
+$100$ issues équiprobables, une seule favorable.
+:::
 
 ::: etape
 Les $100$ nombres de $1$ à $100$ ont la même chance d'être proposés, et un seul est le secret.
@@ -1876,6 +2086,10 @@ Les $100$ nombres de $1$ à $100$ ont la même chance d'être proposés, et un s
 
 ::: resultat
 $\dfrac{1}{100}$.
+:::
+
+::: attention Erreur fréquente
+Répondre $\dfrac{1}{2}$ : trouver ou non ne sont pas deux cas équiprobables.
 :::
 
 ## Question 5 : La stratégie du milieu
@@ -1935,6 +2149,10 @@ On a écrit le bloc personnalisé « triangle » et le script principal ci-desso
 <!-- optitab:1 -->
 ## Question 1 : Le bloc « triangle »
 
+::: methode
+Le bloc répète $3$ fois « avancer ; tourner de $120^\circ$ ».
+:::
+
 ::: etape Le tracé de « triangle (20) »
 Le bloc répète $3$ fois « avancer de 20 pas ; tourner ↺ de 120 degrés » : trois côtés de longueur $20$, et le lutin revient à son point de départ après $3 \times 120^\circ = 360^\circ$.
 :::
@@ -1947,7 +2165,15 @@ Les angles d'un triangle équilatéral mesurent $60^\circ$ ; le lutin tourne de 
 Un triangle équilatéral de côté $20$ ; le lutin tourne de $120^\circ = \dfrac{360}{3}$, l'angle extérieur.
 :::
 
+::: attention Erreur fréquente
+Tourner de $60^\circ$ : c’est l’angle intérieur.
+:::
+
 ## Question 2 : Le premier passage dans la boucle
+
+::: methode
+Le triangle ramène le lutin en $(-150\ ;\ 0)$ ; il avance de $20 + 10$, puis longueur augmente de $20$.
+:::
 
 ::: etape Bloc par bloc
 - « aller à x : −150 y : 0 » : le lutin est en $(-150\ ;\ 0)$.
@@ -1959,6 +2185,10 @@ Un triangle équilatéral de côté $20$ ; le lutin tourne de $120^\circ = \dfra
 
 ::: resultat
 longueur vaut $40$ et le lutin est en $(-120\ ;\ 0)$.
+:::
+
+::: attention Erreur fréquente
+Augmenter longueur avant d’avancer : l’ordre des blocs compte.
 :::
 
 ## Question 3 : Le bon dessin
@@ -1978,7 +2208,15 @@ On compare la taille des triangles et l'espace entre eux avec ce que fait le scr
 C'est le dessin B.
 :::
 
+::: attention Erreur fréquente
+Choisir des triangles égaux : longueur augmente de $20$ à chaque passage.
+:::
+
 ## Question 4 : La longueur tracée
+
+::: methode
+$3 \times (20 + 40 + 60 + 80)$.
+:::
 
 ::: etape
 Les quatre triangles ont pour côtés $20$, $40$, $60$ et $80$ ; chacun a trois côtés :
@@ -1989,7 +2227,15 @@ $$3 \times (20 + 40 + 60 + 80) = 3 \times 200 = 600$$
 La longueur tracée est $600$.
 :::
 
+::: attention Erreur fréquente
+Compter un seul côté par triangle.
+:::
+
 ## Question 5 : La fin du script
+
+::: methode
+x augmente de $30$, $50$, $70$ et $90$ : $-150 + 240$.
+:::
 
 ::: etape Les déplacements stylo relevé
 Le lutin avance de $20 + 10$, $40 + 10$, $60 + 10$ et $80 + 10$ :
@@ -2000,7 +2246,15 @@ $$-150 + 30 + 50 + 70 + 90 = 90$$
 Le lutin finit en $(90\ ;\ 0)$ ; longueur vaut $20 + 4 \times 20 = 100$.
 :::
 
+::: attention Erreur fréquente
+Oublier le dernier « avancer » après le quatrième triangle.
+:::
+
 ## Question 6 : Obtenir le dessin C
+
+::: methode
+Sans « ajouter 20 à longueur », les quatre triangles ont le même côté.
+:::
 
 ::: etape
 Dans le dessin C, les triangles ont tous le côté $20$ et sont espacés de $10$ : longueur ne doit plus changer.
@@ -2046,6 +2300,10 @@ Le script suivant simule $1\,000$ lancers de deux dés équilibrés à six faces
 <!-- optitab:1 -->
 ## Question 1 : Les variables d1 et d2
 
+::: methode
+Chaque variable reçoit un nombre aléatoire entre $1$ et $6$ : une face de dé.
+:::
+
 ::: etape
 d1 et d2 reçoivent chacune un entier au hasard entre $1$ et $6$ : ce sont les résultats des deux dés. La plus petite somme est $1 + 1 = 2$, la plus grande $6 + 6 = 12$.
 :::
@@ -2054,7 +2312,15 @@ d1 et d2 reçoivent chacune un entier au hasard entre $1$ et $6$ : ce sont les r
 Les faces des deux dés ; la somme peut valoir $2$, $3$, …, $12$ (onze valeurs).
 :::
 
+::: attention Erreur fréquente
+Compter $12$ sommes possibles : la plus petite est $2$, pas $1$.
+:::
+
 ## Question 2 : Le compteur et la valeur dite
+
+::: methode
+Le compteur augmente seulement quand d1 + d2 $= 7$ ; on divise par $1\,000$.
+:::
 
 ::: etape
 compteur augmente de $1$ chaque fois que d1 + d2 $= 7$ ; à la fin, le lutin dit compteur / 1000.
@@ -2064,7 +2330,15 @@ compteur augmente de $1$ chaque fois que d1 + d2 $= 7$ ; à la fin, le lutin dit
 compteur compte les lancers dont la somme vaut $7$ ; le lutin dit la **fréquence** de la somme $7$ sur $1\,000$ lancers.
 :::
 
+::: attention Erreur fréquente
+Confondre la fréquence et le nombre de succès.
+:::
+
 ## Question 3 : La probabilité de la somme 7
+
+::: methode
+Tableau $6 \times 6$ des issues, puis on compte les cases de somme $7$.
+:::
 
 ::: etape Les issues
 Chaque dé a $6$ faces : $6 \times 6 = 36$ couples (d1 ; d2), tous équiprobables.
@@ -2078,11 +2352,21 @@ $(1\ ;\ 6)$, $(2\ ;\ 5)$, $(3\ ;\ 4)$, $(4\ ;\ 3)$, $(5\ ;\ 2)$, $(6\ ;\ 1)$ : $
 $$P(\text{somme } 7) = \frac{6}{36} = \frac{1}{6}$$
 :::
 
+[IMAGE_2]
+
 ::: resultat
 $36$ issues ; $6$ donnent $7$ ; la probabilité est $\dfrac{1}{6}$.
 :::
 
+::: attention Erreur fréquente
+Compter $11$ issues (les sommes) : elles ne sont pas équiprobables.
+:::
+
 ## Question 4 : Une fréquence de 0,171
+
+::: methode
+On compare $0{,}171$ à $\dfrac{1}{6} \approx 0{,}167$.
+:::
 
 ::: etape Comparer
 $\dfrac{1}{6} \approx 0{,}167$ : l'écart avec $0{,}171$ est d'environ $0{,}004$.
@@ -2092,23 +2376,41 @@ $\dfrac{1}{6} \approx 0{,}167$ : l'écart avec $0{,}171$ est d'environ $0{,}004$
 Non : sur $1\,000$ lancers, la fréquence est proche de la probabilité $\dfrac{1}{6}$, sans lui être égale.
 :::
 
+::: attention Erreur fréquente
+Exiger une fréquence égale à la probabilité : elle fluctue d’une simulation à l’autre.
+:::
+
 ## Question 5 : Estimer la probabilité d'un double
+
+::: methode
+Un double : les deux dés ont la même face, condition « d1 = d2 ».
+:::
 
 ::: etape La condition
 Un double, c'est d1 $=$ d2 : on remplace la condition par « d1 = d2 ».
 :::
 
-[IMAGE_2]
+[IMAGE_3]
 
 ::: etape La probabilité
 Il y a $6$ doubles parmi les $36$ issues : $\dfrac{6}{36} = \dfrac{1}{6} \approx 0{,}167$.
 :::
 
+[IMAGE_4]
+
 ::: resultat
 Condition « d1 = d2 » (en vert) ; le lutin devrait dire environ $0{,}167$.
 :::
 
+::: attention Erreur fréquente
+Écrire « d1 + d2 = 2 » : ce n’est que le double $1$.
+:::
+
 ## Question 6 : La somme 12
+
+::: methode
+Une seule issue sur $36$ donne $12$ : $1\,000 \times \dfrac{1}{36}$.
+:::
 
 ::: etape
 Une seule issue donne $12$ : $(6\ ;\ 6)$. Probabilité $\dfrac{1}{36}$, donc environ $\dfrac{1\,000}{36} \approx 28$ succès.

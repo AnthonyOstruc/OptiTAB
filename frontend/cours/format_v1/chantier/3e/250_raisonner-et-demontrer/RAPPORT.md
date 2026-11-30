@@ -50,3 +50,11 @@ Chaque corrigé : méthode, étapes détaillées (rédaction « On sait que… O
 
 ## Passe finale — 18/11 10 h 22
 erreur fréquente ajoutée (2488) ; méthode + étape (2491 Q5, 2492 Q2, 2495 Q2 et Q4, 2501 Q2, 2503 Q2) ; 169 calculs refaits, tous justes ; 35 schémas conformes
+
+## Transition texte → images — 29/11 20 h 18
+Doublons retirés : 2496 (réciproque de Pythagore déjà travaillée dans 2498, 2505, 2504, 2491) et 2497 (réciproque et contraposée de Thalès reprises par 2505 et 2504) ; 19 exercices. Programme couvert : exemple, conjecture, contre-exemple, démonstration ; hypothèse, conclusion, réciproque, contraposée ; démonstrations en géométrie (Pythagore, Thalès, quadrilatères, angles) et avec le calcul littéral (pairs, impairs, multiples, consécutifs, programmes de calcul). 15 schémas de corrigés, 5 énoncés illustrés (63 %), 2 schémas de cours (8 au total) ; méthode et erreur fréquente à chaque question ; cours allégé à 9 462 car. et corrigés à 516 car. par question.
+
+## Revue des schémas du 30/11
+
+- ex2501_corrige : « maximum : 100 » au-dessus de la courbe ; ex2504 : N écarté de [AC] (énoncé et corrigé), cote « 2,4 cm » écartée de [AC].
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

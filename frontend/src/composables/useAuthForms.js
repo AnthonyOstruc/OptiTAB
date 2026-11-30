@@ -77,7 +77,8 @@ export const AUTH_FORM_CONFIGS = {
       },
       acceptTerms: {
         type: 'checkbox',
-        label: 'J\'accepte les conditions d\'utilisation',
+        // Liens vers les documents (nouvel onglet : le formulaire reste rempli).
+        label: 'J’accepte les <a href="/cgu" target="_blank" rel="noopener">conditions d’utilisation</a> et j’ai lu la <a href="/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>',
         required: true,
         validation: [(value) => value === true || 'Vous devez accepter les conditions d\'utilisation']
       },

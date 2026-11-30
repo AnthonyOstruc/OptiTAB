@@ -1,28 +1,25 @@
 <template>
   <VitrineLayout>
-    <!-- 1. Qui nous sommes, en une phrase et quatre chiffres -->
-    <section class="vt-page-hero">
-      <div class="vt-container ab-hero">
-        <div>
-          <h1 class="ab-hero__h1">
-            <span class="vt-kicker ab-hero__kicker">À propos d’<span class="marque">OptiTAB</span></span>
-            <span class="vt-sr-only"> – </span>
-            <span class="vt-page-hero__title">Des cours clairs, <em>pour que chaque élève progresse.</em></span>
-          </h1>
-          <p class="vt-page-hero__lead">{{ presentation }}</p>
-        </div>
+    <!-- 1. Qui nous sommes : une phrase, une mission, quatre chiffres -->
+    <section class="vt-page-hero ab-hero">
+      <div class="vt-container">
+        <h1 class="ab-hero__h1">
+          <span class="vt-kicker ab-hero__kicker">À propos d’<span class="marque">OptiTAB</span></span>
+          <span class="vt-sr-only"> – </span>
+          <span class="vt-page-hero__title">Des cours clairs, <em>pour que chaque élève progresse.</em></span>
+        </h1>
+        <p class="vt-page-hero__lead ab-hero__lead">{{ presentation }}</p>
 
-        <ul class="vt-card ab-figures" aria-label="OptiTAB aujourd’hui">
+        <ul class="ab-stats" aria-label="OptiTAB en chiffres">
           <li v-for="stat in vitrineStats" :key="stat.libelle">
-            <span class="ab-figures__value">{{ stat.valeur }}</span>
-            <span class="ab-figures__label">{{ stat.libelle }}</span>
-            <span class="ab-figures__detail">{{ stat.detail }}</span>
+            <span class="ab-stats__value">{{ stat.valeur }}</span>
+            <span class="ab-stats__label">{{ stat.libelle }}</span>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- 2. Comment nous travaillons -->
+    <!-- 2. Nos engagements -->
     <section class="vt-section">
       <div class="vt-container">
         <header v-reveal class="vt-heading">
@@ -30,11 +27,12 @@
           <h2 class="vt-title">Quatre engagements, pour chaque chapitre</h2>
         </header>
         <div class="ab-values">
-          <article v-for="(valeur, i) in ENGAGEMENTS" :key="valeur.titre" v-reveal="i * 80" class="vt-card ab-values__card">
-            <span class="ab-values__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="ab-values__icon"><component :is="valeur.icone" aria-hidden="true" /></span>
-            <h3 class="ab-values__title">{{ valeur.titre }}</h3>
-            <p class="ab-values__text">{{ valeur.texte }}</p>
+          <article v-for="(valeur, i) in ENGAGEMENTS" :key="valeur.titre" v-reveal="i * 70" class="ab-value">
+            <span class="ab-value__icon"><component :is="valeur.icone" aria-hidden="true" /></span>
+            <div>
+              <h3 class="ab-value__title">{{ valeur.titre }}</h3>
+              <p class="ab-value__text">{{ valeur.texte }}</p>
+            </div>
           </article>
         </div>
       </div>
@@ -65,62 +63,76 @@
           </blockquote>
 
           <p class="ab-story__para">
-            OptiTAB a été fondé par Anthony Tabet, ingénieur diplômé de l’<span class="vt-nowrap">ISAE-SUPAERO</span>, qui enseigne
-            les maths et la physique-chimie du collège à la prépa.
+            OptiTAB a été fondé par Anthony Tabet, titulaire d’un double diplôme d’ingénieur
+            (<span class="vt-nowrap">ISAE-SUPAERO</span> et ESIB) et ingénieur calcul de structures. Il enseigne les maths, la
+            physique-chimie et l’ingénierie, du collège aux études supérieures.
           </p>
           <p class="ab-story__para">{{ aujourdhui }}</p>
 
           <ul class="ab-proofs" aria-label="Le fondateur en quelques repères">
             <li><strong>15&nbsp;ans</strong><span>d’enseignement</span></li>
             <li><strong>300+</strong><span>élèves accompagnés</span></li>
-            <li><strong><span class="vt-nowrap">ISAE-SUPAERO</span></strong><span>diplôme d’ingénieur</span></li>
+            <li><strong>2&nbsp;diplômes</strong><span>d’ingénieur, <span class="vt-nowrap">ISAE-SUPAERO</span> et ESIB</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 4. Pour les parents, et comment nous joindre -->
-    <section class="vt-section">
-      <div class="vt-container ab-parents">
-        <div v-reveal class="ab-parents__copy">
-          <p class="vt-kicker">Pour les parents</p>
-          <h2 class="vt-title">Un accompagnement sérieux, sans engagement</h2>
-          <ul class="vt-checks ab-parents__list">
-            <li>Des contenus conformes au programme officiel, classe par classe</li>
-            <li>Un tableau de bord pour voir où en est votre enfant</li>
-            <li>Un seul abonnement pour toutes les matières de sa classe</li>
-            <li>Sans engagement&nbsp;: vous arrêtez quand vous voulez</li>
-          </ul>
+    <!-- 4. Ce que nous proposons : la plateforme et les cours particuliers -->
+    <section class="vt-section vt-section--soft" aria-labelledby="ab-offres-titre">
+      <div class="vt-container">
+        <header v-reveal class="vt-heading">
+          <p class="vt-kicker">Ce que nous proposons</p>
+          <h2 id="ab-offres-titre" class="vt-title">Deux façons d’avancer avec <span class="marque">OptiTAB</span></h2>
+        </header>
+        <div class="ab-offers">
+          <article v-for="(offre, i) in OFFRES" :key="offre.titre" v-reveal="i * 90" class="vt-card ab-offer">
+            <span class="ab-offer__icon"><component :is="offre.icone" aria-hidden="true" /></span>
+            <h3 class="ab-offer__title">{{ offre.titre }}</h3>
+            <p class="ab-offer__text">{{ offre.texte }}</p>
+            <ul class="vt-checks ab-offer__list">
+              <li v-for="point in offre.points" :key="point">{{ point }}</li>
+            </ul>
+            <router-link :to="offre.lien" class="vt-btn vt-btn--ghost ab-offer__btn" :data-cta-name="offre.cta" data-cta-location="about_offres">
+              {{ offre.bouton }}
+              <ArrowRightIcon aria-hidden="true" />
+            </router-link>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <aside v-reveal="100" class="vt-card ab-contact" aria-labelledby="ab-contact-titre">
-          <p id="ab-contact-titre" class="ab-contact__title">Nous joindre</p>
-          <p class="ab-contact__text">Une question&nbsp;? Réponse sous 24&nbsp;h, 7&nbsp;jours sur&nbsp;7.</p>
-          <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="ab-contact__line" data-cta-name="whatsapp" data-cta-location="about">
-            <img src="/icons/whatsapp.svg" alt="" width="20" height="20" />
-            WhatsApp · {{ vitrineContact.whatsappAffiche }}
-          </a>
-          <a :href="`mailto:${vitrineContact.email}`" class="ab-contact__line">
-            <EnvelopeIcon aria-hidden="true" />
-            {{ vitrineContact.email }}
-          </a>
-          <div class="ab-contact__social">
-            <a href="https://instagram.com/opti.tab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur Instagram">
-              <img src="/icons/instagram.svg" alt="" width="18" height="18" />
+    <!-- 5. Nous joindre : un bandeau, sans détour -->
+    <section class="ab-contact" aria-label="Nous joindre">
+      <div class="vt-container">
+        <div v-reveal class="ab-contact__inner">
+          <p class="ab-contact__text"><strong>Une question&nbsp;?</strong> Nous répondons sous 24&nbsp;h, 7&nbsp;jours sur&nbsp;7.</p>
+          <div class="ab-contact__links">
+            <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" data-cta-name="whatsapp" data-cta-location="about">
+              <img src="/icons/whatsapp.svg" alt="" width="18" height="18" />
+              {{ vitrineContact.whatsappAffiche }}
             </a>
-            <a href="https://tiktok.com/@optitab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur TikTok">
-              <img src="/icons/tiktok.svg" alt="" width="18" height="18" />
+            <a :href="`mailto:${vitrineContact.email}`">
+              <EnvelopeIcon aria-hidden="true" />
+              {{ vitrineContact.email }}
             </a>
-            <a href="https://facebook.com/optitab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur Facebook">
-              <img src="/icons/facebook.svg" alt="" width="18" height="18" />
-            </a>
-            <span>@opti.tab</span>
+            <span class="ab-contact__social">
+              <a href="https://instagram.com/opti.tab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur Instagram">
+                <img src="/icons/instagram.svg" alt="" width="18" height="18" />
+              </a>
+              <a href="https://tiktok.com/@optitab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur TikTok">
+                <img src="/icons/tiktok.svg" alt="" width="18" height="18" />
+              </a>
+              <a href="https://facebook.com/optitab" target="_blank" rel="noopener noreferrer" aria-label="OptiTAB sur Facebook">
+                <img src="/icons/facebook.svg" alt="" width="18" height="18" />
+              </a>
+            </span>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
-    <!-- 5. Un seul choix, et la connexion sur place -->
+    <!-- 6. Un seul choix, et la connexion sur place -->
     <VitrineFinalCta
       titre="Envie d’essayer&nbsp;?"
       texte="Crée ton compte gratuit et ouvre un aperçu de chaque chapitre, dans toutes les matières. Sans carte bancaire."
@@ -144,13 +156,16 @@ import {
   CheckBadgeIcon,
   PencilSquareIcon,
   ChatBubbleLeftRightIcon,
-  EnvelopeIcon
+  EnvelopeIcon,
+  ComputerDesktopIcon,
+  UserGroupIcon
 } from '@heroicons/vue/24/outline'
 import VitrineLayout from '@/components/vitrine/VitrineLayout.vue'
 import VitrineFinalCta from '@/components/vitrine/VitrineFinalCta.vue'
 import { vReveal } from '@/components/vitrine/reveal'
 import { useModalManager, MODAL_IDS } from '@/composables/useModalManager'
 import { vitrineStats, vitrineMatieres, vitrineContact, enListe } from '@/config/vitrineContent'
+import { coursMatieresEnTexte, coursPortee, coursPrixDepart } from '@/config/vitrineCoursParticuliers'
 
 const { openModal } = useModalManager()
 const openRegister = () => openModal(MODAL_IDS.REGISTER)
@@ -158,10 +173,12 @@ const openLogin = () => openModal(MODAL_IDS.LOGIN)
 
 const whatsappUrl = `https://wa.me/${vitrineContact.whatsapp}?text=${encodeURIComponent(vitrineContact.messageWhatsapp)}`
 
-// Les phrases qui citent les matières suivent config/vitrineContent.js.
+// Les phrases qui citent les matières suivent config/vitrineContent.js
+// (plateforme) et config/vitrineCoursParticuliers.js (cours particuliers).
 const matieresAvecArticle = enListe(vitrineMatieres.map((m) => `${m.nomAvecArticle || m.nomCourt} ${m.portee}`))
-const presentation = `OptiTAB est une plateforme française de cours en ligne, ${enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))}, du CP à la prépa. Pour chaque chapitre du programme : un cours clair, une fiche de synthèse et des exercices corrigés pas à pas.`
-const aujourdhui = `De ce constat est née la plateforme : à chaque chapitre, un cours clair, une fiche de synthèse et des exercices corrigés pas à pas. Aujourd’hui, l’équipe pédagogique couvre ${matieresAvecArticle}.`
+const matieresPlateforme = enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))
+const presentation = `OptiTAB est une plateforme française de cours en ligne, ${matieresPlateforme}, du CP à la prépa. Pour chaque chapitre du programme\u00a0: un cours clair, une fiche de synthèse et des exercices corrigés pas à pas.`
+const aujourdhui = `De ce constat est née la plateforme\u00a0: à chaque chapitre, un cours clair, une fiche de synthèse et des exercices corrigés pas à pas. Aujourd’hui, l’équipe pédagogique couvre ${matieresAvecArticle}.`
 
 const ENGAGEMENTS = [
   {
@@ -185,102 +202,128 @@ const ENGAGEMENTS = [
     texte: 'Une question sur un exercice ou sur ton compte : on répond sous 24 h, 7 jours sur 7.'
   }
 ]
+
+const OFFRES = [
+  {
+    icone: ComputerDesktopIcon,
+    titre: 'La plateforme en ligne',
+    texte: `Cours, fiches de synthèse et exercices corrigés pas à pas, ${matieresPlateforme}, avec un tableau de bord pour suivre les progrès.`,
+    points: ['Un seul abonnement pour toutes les matières de la classe', 'Un suivi pour l’élève et pour ses parents', 'Dès 3,99\u00a0€, sans engagement'],
+    bouton: 'Voir les tarifs',
+    lien: '/tarifs',
+    cta: 'pricing'
+  },
+  {
+    icone: UserGroupIcon,
+    titre: 'Les cours particuliers',
+    texte: `Des cours en visio avec un professeur expérimenté, en ${coursMatieresEnTexte}.`,
+    points: [`${coursPortee.charAt(0).toUpperCase()}${coursPortee.slice(1)}`, `À partir de ${coursPrixDepart}\u00a0€ de l’heure, tarif fixé selon l’élève`, 'Premier échange gratuit, sans engagement'],
+    bouton: 'Découvrir les cours particuliers',
+    lien: '/cours-particuliers',
+    cta: 'tutoring'
+  }
+]
 </script>
 
 <style scoped>
-/* ---------- Accroche ---------- */
+/* ---------- 1. Accroche : centrée, chiffres en bandeau ---------- */
 
 .ab-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 56px;
-  align-items: center;
+  text-align: center;
 }
 
 .ab-hero__h1 {
-  margin: 0;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .ab-hero__kicker {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
-.ab-figures {
+/* Deuxième ligne du titre toujours après la virgule. */
+.ab-hero .vt-page-hero__title {
+  font-size: clamp(32px, 4.1vw, 54px);
+}
+
+.ab-hero .vt-page-hero__title em {
+  display: block;
+}
+
+.ab-hero__lead {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ab-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 960px;
+  margin: 48px auto 0;
   padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: #fff;
+  box-shadow: var(--vt-shadow);
   list-style: none;
-  box-shadow: var(--vt-shadow-lg);
 }
 
-.ab-figures li {
+.ab-stats li {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 24px 22px;
+  gap: 4px;
+  padding: 24px 16px;
 }
 
-.ab-figures li:nth-child(even) {
+.ab-stats li + li {
   border-left: 1px solid var(--vt-line);
 }
 
-.ab-figures li:nth-child(n + 3) {
-  border-top: 1px solid var(--vt-line);
-}
-
-.ab-figures__value {
-  font-size: 32px;
+.ab-stats__value {
+  font-size: 34px;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--vt-navy);
 }
 
-.ab-figures__label {
-  margin-top: 4px;
+.ab-stats__label {
   font-size: 14px;
-  font-weight: 700;
-  color: var(--vt-ink);
-}
-
-.ab-figures__detail {
-  font-size: 13px;
+  font-weight: 600;
   color: var(--vt-muted);
 }
 
-/* ---------- Engagements ---------- */
+/* ---------- 2. Engagements : 2 × 2, aérés ---------- */
 
 .ab-values {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.ab-values__card {
-  position: relative;
-  padding: 28px 24px 26px;
+.ab-value {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 26px 28px;
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: #fff;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.ab-values__card:hover {
+.ab-value:hover {
   border-color: var(--vt-navy-100);
   box-shadow: var(--vt-shadow);
 }
 
-/* Numéro discret en haut à droite de chaque engagement. */
-.ab-values__num {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--vt-line-strong);
-}
-
-.ab-values__icon {
+.ab-value__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -291,20 +334,20 @@ const ENGAGEMENTS = [
   color: var(--vt-navy);
 }
 
-.ab-values__icon svg {
+.ab-value__icon svg {
   width: 26px;
   height: 26px;
 }
 
-.ab-values__title {
-  margin-top: 18px;
-  font-size: 18px;
+.ab-value__title {
+  margin-top: 4px;
+  font-size: 19px;
 }
 
-.ab-values__text {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.6;
+.ab-value__text {
+  margin: 8px 0 0;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: var(--vt-muted);
 }
 
@@ -451,78 +494,129 @@ const ENGAGEMENTS = [
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ---------- Parents et contact ---------- */
+/* ---------- 4. Ce que nous proposons ---------- */
 
-.ab-parents {
+.ab-offers {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.ab-parents__list {
-  margin-top: 26px;
+.ab-offer {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 32px 30px;
+}
+
+.ab-offer__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--vt-green-50);
+  color: var(--vt-green-700);
+}
+
+.ab-offer__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ab-offer__title {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+.ab-offer__text {
+  margin: 10px 0 0;
   font-size: 16px;
+  line-height: 1.65;
+  color: var(--vt-muted);
+}
+
+.ab-offer__list {
+  margin: 20px 0 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--vt-line);
+  font-size: 15px;
   font-weight: 600;
   color: var(--vt-ink-soft);
 }
 
-.ab-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 28px 28px 24px;
-  box-shadow: var(--vt-shadow);
+.ab-offer__btn {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
-.ab-contact__title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--vt-ink);
+/* ---------- 5. Nous joindre ---------- */
+
+.ab-contact {
+  padding: 56px 0;
+}
+
+.ab-contact__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 22px 28px;
+  border: 1px solid var(--vt-line);
+  border-radius: var(--vt-radius);
+  background: #fff;
 }
 
 .ab-contact__text {
-  margin: 0 0 6px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 16px;
   color: var(--vt-muted);
 }
 
-.ab-contact__line {
+.ab-contact__text strong {
+  color: var(--vt-ink);
+}
+
+.ab-contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.ab-contact__links > a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  width: fit-content;
-  font-size: 16px;
+  gap: 8px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--vt-navy);
   text-decoration: none;
 }
 
-.ab-contact__line:hover {
+.ab-contact__links > a:hover {
   text-decoration: underline;
 }
 
-.ab-contact__line svg {
-  width: 20px;
-  height: 20px;
+.ab-contact__links svg {
+  width: 18px;
+  height: 18px;
 }
 
 .ab-contact__social {
-  display: flex;
-  align-items: center;
+  display: inline-flex;
   gap: 8px;
-  margin-top: 10px;
-  padding-top: 18px;
-  border-top: 1px solid var(--vt-line);
 }
 
 .ab-contact__social a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--vt-line);
   border-radius: 10px;
   transition: border-color 0.15s ease;
@@ -532,32 +626,11 @@ const ENGAGEMENTS = [
   border-color: var(--vt-navy);
 }
 
-.ab-contact__social span {
-  margin-left: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--vt-muted);
-}
-
 /* ---------- Tablette et téléphone ---------- */
 
 @media (max-width: 1080px) {
-  .ab-hero,
-  .ab-story,
-  .ab-parents {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
-
-  .ab-figures {
-    max-width: 560px;
-  }
-
-  .ab-values {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .ab-story {
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
   }
 
@@ -566,43 +639,61 @@ const ENGAGEMENTS = [
   }
 }
 
-@media (max-width: 640px) {
-  .ab-figures li {
-    padding: 18px 14px;
+@media (max-width: 860px) {
+  .ab-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ab-figures__value {
+  .ab-stats li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .ab-stats li:nth-child(n + 3) {
+    border-top: 1px solid var(--vt-line);
+  }
+
+  .ab-values,
+  .ab-offers {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-stats {
+    margin-top: 32px;
+  }
+
+  .ab-stats li {
+    padding: 18px 12px;
+  }
+
+  .ab-stats__value {
     font-size: 26px;
   }
 
-  .ab-values {
-    grid-template-columns: minmax(0, 1fr);
+  .ab-stats__label {
+    font-size: 13px;
   }
 
-  .ab-values__card {
-    display: grid;
+  .ab-value {
     grid-template-columns: 44px minmax(0, 1fr);
-    column-gap: 14px;
-    align-items: center;
-    padding: 18px 16px;
+    gap: 14px;
+    padding: 20px 18px;
   }
 
-  .ab-values__icon {
+  .ab-value__icon {
     width: 44px;
     height: 44px;
   }
 
-  .ab-values__num {
-    top: 18px;
-    right: 16px;
+  .ab-value__title {
+    margin-top: 2px;
+    font-size: 17px;
   }
 
-  .ab-values__title {
-    margin-top: 0;
-  }
-
-  .ab-values__text {
-    grid-column: 1 / -1;
+  .ab-value__text {
+    font-size: 15px;
   }
 
   .ab-founder {
@@ -650,8 +741,28 @@ const ENGAGEMENTS = [
     font-size: 20px;
   }
 
+  .ab-offer {
+    padding: 24px 20px 22px;
+  }
+
+  .ab-offer__btn {
+    align-self: stretch;
+  }
+
   .ab-contact {
-    padding: 22px 20px 20px;
+    padding: 40px 0;
+  }
+
+  .ab-contact__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .ab-contact__links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
 </style>

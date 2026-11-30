@@ -2,6 +2,8 @@
 // formules et figures sont dans le HTML (lisibles par Google et les IA).
 import { CYCLES, CLASSES } from './classes.mjs'
 import { titreDePage } from './titres.mjs'
+// Matières et niveaux des cours particuliers : même liste que la page /cours-particuliers.
+import { coursMatieresEnTexte, coursPortee } from '../../src/config/vitrineCoursParticuliers.js'
 
 export const SITE = 'https://www.optitab.net'
 export const RACINE = '/ressources-gratuites/'
@@ -52,9 +54,8 @@ function entete() {
   return `<header class="rg-header">
   <div class="rg-wrap rg-header__inner">
     <a href="/" class="rg-brand" aria-label="OptiTAB, cours en ligne — accueil" data-track="nav" data-nav-name="home" data-nav-location="header_ressources"><img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43"></a>
-    <nav class="rg-nav" aria-label="Navigation principale">
-      <a href="/cours-particuliers" data-track="nav" data-nav-name="tutoring" data-nav-location="header_ressources">Cours particuliers</a>
-    </nav>
+    <!-- En-tête réduit à « Se connecter » et « S'abonner » (choix du propriétaire, 30/11) :
+         l'action mise en avant est l'abonnement ; les cours particuliers sont dans le pied de page. -->
     <div class="rg-header__actions">
       <a href="/?compte=connexion" class="rg-login" aria-label="Se connecter" data-cta-name="login" data-cta-location="header_ressources">${icone('compte', 'rg-login__ico')}<span class="rg-login__texte">Se connecter</span></a>
       <a href="/tarifs" class="rg-btn rg-btn--primary rg-btn--sm rg-header__cta" data-cta-name="pricing" data-cta-location="header_ressources">S’abonner</a>
@@ -130,9 +131,8 @@ ${motsCles ? `<meta name="keywords" content="${e(motsCles)}">\n` : ''}<meta name
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/favicon-192.png">
-${markdown ? `<link rel="alternate" type="text/markdown" href="${markdown}" title="Version texte (Markdown)">\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;display=swap">
+${markdown ? `<link rel="alternate" type="text/markdown" href="${markdown}" title="Version texte (Markdown)">\n` : ''}<link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/montserrat.css">
 <link rel="stylesheet" href="${ctx.css}">
 ${meta}${ctx.suivi || ''}
 ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}
@@ -160,7 +160,7 @@ const BANDEAU_COOKIES = `<section class="rg-cookies" id="rg-cookies" role="dialo
     <p>OptiTAB utilise des cookies essentiels pour le fonctionnement du site et des cookies de statistiques et marketing/publicité pour mesurer l’audience et personnaliser nos campagnes. Vous pouvez accepter, refuser ou personnaliser votre choix. <a href="/cookies">En savoir plus</a>.</p>
     <div class="rg-cookies__choix" hidden>
       <label><input type="checkbox" data-consent="analytics"> Statistiques (Google Analytics, Microsoft Clarity)</label>
-      <label><input type="checkbox" data-consent="marketing"> Marketing / Publicité (Meta Pixel)</label>
+      <label><input type="checkbox" data-consent="marketing"> Publicité (Google Ads, Meta, TikTok)</label>
     </div>
   </div>
   <div class="rg-cookies__actions">
@@ -177,7 +177,7 @@ function enregistrer(a,m){var d=new Date(),f=new Date(d);f.setMonth(f.getMonth()
 document.cookie=K+'='+encodeURIComponent(t)+'; expires='+f.toUTCString()+'; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');
 window.dataLayer=window.dataLayer||[];var g=window.gtag||function(){dataLayer.push(arguments)};window.gtag=g;
 g('consent','update',{analytics_storage:p.analytics,ad_storage:p.marketing,ad_user_data:p.marketing,ad_personalization:p.marketing});
-dataLayer.push({event:'optitab_consent_updated',analytics_consent:p.analytics,marketing_consent:p.marketing});if(m)dataLayer.push({event:'optitab_marketing_consent_granted',marketing_consent:p.marketing});b.hidden=true}
+dataLayer.push({event:'optitab_consent_updated',analytics_consent:p.analytics,marketing_consent:p.marketing});if(m)dataLayer.push({event:'optitab_marketing_consent_granted',marketing_consent:p.marketing});if((a||m)&&window.optitabChargerGtm)window.optitabChargerGtm();b.hidden=true}
 var choix=b.querySelector('.rg-cookies__choix'),perso=b.querySelector('[data-cookies="choix"]');
 b.querySelector('[data-cookies="tout"]').addEventListener('click',function(){enregistrer(true,true)});
 b.querySelector('[data-cookies="rien"]').addEventListener('click',function(){enregistrer(false,false)});
@@ -192,14 +192,29 @@ const SCRIPT = `(function(){var p=document.querySelector('[data-imprimer]');if(p
 const SCRIPT_RECHERCHE = `(function(){var z=document.querySelector('[data-recherche]');if(!z)return;z.hidden=false;
 var i=z.querySelector('input'),r=z.querySelector('.rg-search__res'),et=document.getElementById('rg-search-etat'),idx=null,att=null;
 function n(t){return ' '+String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '}
-function charger(){if(!att){att=fetch('/ressources-gratuites/recherche.json').then(function(x){return x.json()}).then(function(d){idx=d.map(function(e){return {t:e[0],s:e[1],u:e[2],k:n(e[0]+' '+e[1]+' '+(e[3]||''))}});return idx}).catch(function(){att=null;return []})}return att}
+function charger(){if(!att){att=fetch(z.getAttribute('data-recherche')||'/ressources-gratuites/recherche.json').then(function(x){return x.json()}).then(function(d){idx=d.map(function(e){return {t:e[0],s:e[1],u:e[2],k:n(e[0]+' '+e[1]+' '+(e[3]||''))}});return idx}).catch(function(){att=null;return []})}return att}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function montrer(){var q=n(i.value).trim();if(q.length<2){r.hidden=true;r.innerHTML='';et.textContent='';return}
 charger().then(function(d){var m=q.split(' ').filter(function(w){return w.length>1}).map(function(w){return w.length>5?w.slice(0,5):w});if(!m.length)m=[q];var s=function(e){var t=n(e.t);return (t.indexOf(' '+q)>-1?6:0)+(e.k.indexOf(' '+q)>-1?3:0)+m.filter(function(w){return t.indexOf(' '+w)>-1}).length},res=d.filter(function(e){return m.every(function(w){return e.k.indexOf(' '+w)>-1})});res.sort(function(a,b){return s(b)-s(a)});res=res.slice(0,8);
-r.innerHTML=res.length?res.map(function(e){return '<li><a href="'+e.u+'"><strong>'+esc(e.t)+'</strong><span>'+esc(e.s)+'</span></a></li>'}).join(''):'<li class="rg-search__vide">Aucun résultat. Essaie un autre mot, ou choisis ta classe ci-dessous.</li>';
+r.innerHTML=res.length?res.map(function(e){return '<li><a href="'+e.u+'"><strong>'+esc(e.t)+'</strong><span>'+esc(e.s)+'</span></a></li>'}).join(''):'<li class="rg-search__vide">'+esc(z.getAttribute('data-vide')||'Aucun résultat. Essaie un autre mot, ou choisis ta classe ci-dessous.')+'</li>';
 r.hidden=false;et.textContent=res.length?res.length+' résultat'+(res.length>1?'s':''):'Aucun résultat'})}
 var tm;i.addEventListener('focus',charger);i.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(montrer,120)});
 i.addEventListener('keydown',function(ev){if(ev.key==='Escape'){i.value='';montrer()}if(ev.key==='Enter'){var a=r.querySelector('a');if(a){ev.preventDefault();location.href=a.href}}})})();`
+
+// Case de recherche réutilisable (accueil des ressources, blog) : `index` = fichier
+// JSON chargé au premier usage, `vide` = message quand rien ne correspond.
+export function blocRecherche({ index = '', libelle = 'Rechercher une leçon, un chapitre ou une formule', placeholder = 'Fractions, Pythagore, dérivée…', vide = '' } = {}) {
+  return `<div class="rg-search" data-recherche${index ? `="${index}"` : ''}${vide ? ` data-vide="${e(vide)}"` : ''} hidden>
+        <label class="rg-search__box">
+          <span class="rg-visually-hidden">${e(libelle)}</span>
+          <svg class="rg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input type="search" placeholder="${e(placeholder)}" autocomplete="off" enterkeyhint="search" aria-controls="rg-search-res" aria-describedby="rg-search-etat">
+        </label>
+        <p class="rg-visually-hidden" id="rg-search-etat" aria-live="polite"></p>
+        <ul class="rg-search__res" id="rg-search-res" hidden></ul>
+      </div>
+      <script>${SCRIPT_RECHERCHE}</script>`
+}
 
 const RECHERCHE = `<div class="rg-search" data-recherche hidden>
         <label class="rg-search__box">
@@ -308,7 +323,7 @@ export function appelsAction(classe, ch, lieu) {
   ${prof ? `<div class="rg-cta rg-cta--prof">
     <p class="rg-cta__kicker">${icone('prof')} Cours particuliers</p>
     <h2 class="rg-cta__title">Un prof de maths${classe ? ` en ${e(classe.court)}` : ''}, en ligne</h2>
-    <p>${classe ? 'Des séances individuelles avec un professeur, à distance, pour comprendre, combler ses lacunes et préparer les contrôles' + examen(classe) + '.' : 'Des séances individuelles en ligne en maths, physique-chimie et informatique, du collège à la prépa, avec un professeur expérimenté.'}</p>
+    <p>${classe ? 'Des séances individuelles avec un professeur, à distance, pour comprendre, combler ses lacunes et préparer les contrôles' + examen(classe) + '.' : `Des séances individuelles en ligne en ${coursMatieresEnTexte}, ${coursPortee}, avec un professeur expérimenté.`}</p>
     <a class="rg-btn rg-btn--green" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours particulier ${icone('fleche')}</a>
   </div>` : ''}
 </section>`

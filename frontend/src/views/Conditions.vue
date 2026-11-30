@@ -4,7 +4,7 @@
   <LegalPage
     title="Conditions et informations légales"
     intro="Tous les documents qui encadrent l’utilisation d’OptiTAB, résumés en quelques lignes."
-    updated="2 novembre 2026"
+    :updated="legalInfo.miseAJour"
   >
     <template #essentiel>
       <ul>
@@ -33,6 +33,7 @@
 <script setup>
 import { ArrowRightIcon } from '@heroicons/vue/24/outline'
 import LegalPage from '@/components/vitrine/LegalPage.vue'
+import { legalInfo } from '@/config/legalInfo'
 
 const DOCUMENTS = [
   {
@@ -56,7 +57,7 @@ const DOCUMENTS = [
     lien: '/cgv',
     resume: 'Les conditions des abonnements, des pass et des cours particuliers.',
     points: [
-      'Chaque abonnement ou pass donne accès à une classe.',
+      'Chaque abonnement ou pass ouvre toute une classe, dans toutes ses matières.',
       'Les abonnements sont sans engagement et se résilient à tout moment.',
       'Le paiement est sécurisé par Stripe.'
     ]
@@ -81,7 +82,7 @@ const DOCUMENTS = [
     lien: '/cookies',
     resume: 'Les cookies utilisés sur le site et la façon de gérer vos choix.',
     points: [
-      'Les statistiques et la publicité ne sont activées qu’avec votre accord.',
+      'Les outils de statistiques et de publicité ne sont chargés qu’après votre accord.',
       'Vous pouvez changer d’avis à tout moment avec « Gérer mes cookies ».'
     ]
   },

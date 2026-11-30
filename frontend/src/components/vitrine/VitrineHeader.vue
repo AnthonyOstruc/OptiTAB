@@ -15,7 +15,7 @@
 
       <!-- En-tête réduit : seulement les liens vers de vraies pages (Cours
            particuliers). Les autres pages sont dans le pied de page. -->
-      <nav v-if="!landing" class="vt-header__nav" aria-label="Navigation principale">
+      <nav v-if="!landing && navItems.length" class="vt-header__nav" aria-label="Navigation principale">
         <a
           v-for="item in navItems"
           :key="item.page"

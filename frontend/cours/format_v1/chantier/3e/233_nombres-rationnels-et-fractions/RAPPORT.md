@@ -31,3 +31,8 @@
 
 ## Transition texte → images — 29/11 17 h 42
 Dosage 3e atteint : 0,31 image par question, 60 % des énoncés illustrés, 8 figures au cours. Méthode, étapes et erreur fréquente à chaque question ; 4 « À retenir ». Retiré car en double : 2113 (même méthode que 2112). 20 exercices. Contrôles : 58 + 111.
+
+## Revue des schémas du 30/11
+
+- ex_robinets : 5 pt entre « A en 1 h » / « B en 1 h » et leurs fractions (collées).
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

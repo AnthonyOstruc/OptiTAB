@@ -603,3 +603,24 @@ FIGURES["cours_cosinus_50"] = figure(tri("BAC", 7, 7 * math.tan(math.radians(50)
                                          vert=("hyp",), traits=("hyp",)))
 FIGURES["cours_angle_53"] = figure(tri("BAC", 6, 8, .45, ang=r"$\approx 53{,}1^\circ$", ang_vert=True, miroir=True,
                                        roles=True, cotes={"adj": "6 cm", "hyp": "10 cm"}))
+
+
+# ================================================================== TRANSITION TEXTE → IMAGES (29/11)
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}", *corps, r"\end{tikzpicture}"])
+
+
+ORANGE = "otOrange!85!black"
+FIGURES["tr_cours_cahsohtoa"] = _tz(*[r"\node[draw=%s,line width=.9pt,rounded corners=4pt,inner sep=6pt,align=center,text=otInk,minimum width=2.8cm] at (%s,0) {\textcolor{%s}{\textbf{%s}}\\[3pt]%s};"
+                                       % (c, f(k * 3.2), c, t, r) for k, (t, r, c) in enumerate((
+                                           ("CAH", r"$\cos = \dfrac{\text{adjacent}}{\text{hypoténuse}}$", "otNavy"),
+                                           ("SOH", r"$\sin = \dfrac{\text{opposé}}{\text{hypoténuse}}$", "otGreenDark"),
+                                           ("TOA", r"$\tan = \dfrac{\text{opposé}}{\text{adjacent}}$", ORANGE)))])
+_l = [("adjacent et hypoténuse", "cosinus", "otNavy"), ("opposé et hypoténuse", "sinus", "otGreenDark"), ("opposé et adjacent", "tangente", ORANGE)]
+_s = [r"\node[anchor=west,text=otMuted,font=\otRegular\fontsize{9}{10}\selectfont] at (0,.55) {les deux côtés en jeu (connu et cherché)};"]
+for _k, (_a, _b, _c) in enumerate(_l):
+    _y = -_k * .7
+    _s += [r"\node[draw=otNavy!60,line width=.6pt,rounded corners=3pt,inner sep=4pt,anchor=west,minimum width=4.2cm,text=otInk] at (0,%s) {%s};" % (f(_y), _a),
+           r"\draw[otMuted,line width=.8pt,-{Stealth[length=2mm]}] (4.45,%s) -- (5.3,%s);" % (f(_y), f(_y)),
+           r"\node[anchor=west,text=%s] at (5.45,%s) {\textbf{%s}};" % (_c, f(_y), _b)]
+FIGURES["tr_cours_choix_rapport"] = _tz(*_s)

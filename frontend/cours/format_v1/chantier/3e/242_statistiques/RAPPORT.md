@@ -66,3 +66,6 @@ Sauvegarde avant travaux : `sauvegardes/242F_exercices_avant_finition.txt`. Aucu
 
 ## Passe finale — 18/11 09 h 59
 3 erreurs fréquentes reformulées (2321, 2323, 2326 : calculs justes présentés comme « faux ») ; 163 calculs refaits, tous justes ; schémas conformes
+
+## Transition texte → images — 29/11 19 h 10
+Dosage 3e atteint : 0,30 image par question (18 schémas ajoutés aux corrigés : barres et ligne de la moyenne, séries rangées avec la médiane, étendue sur une droite, nuages de points comparés, barres empilées en pourcentages, effectifs cumulés, tableur), 62 % des énoncés illustrés (4 ajoutés), 8 figures au cours. Erreur fréquente à chaque question, formulations très courtes (corrigés déjà longs : 511 caractères par question). Retirés car en double : 2317 (= 2318), 2324 (= 2336), 2328 et 2331 (= 2335, 2327), 2333 (= 2337). 16 exercices. Programme vérifié : effectifs, fréquences, moyenne simple et pondérée, médiane, étendue, diagrammes (bâtons, circulaire, histogramme), tableur, comparaison de séries, lecture critique.

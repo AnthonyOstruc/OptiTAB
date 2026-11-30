@@ -598,3 +598,442 @@ def carre_somme():
 FIGURES["cours_deux_solutions"] = deux_solutions()
 FIGURES["ex2562_q3_corrige"] = chemin_345()
 FIGURES["ex2564_q1_corrige"] = carre_somme()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+PREAMBULE_EXTRA += r"""
+\tikzset{
+  petit/.style={font=\otRegular\fontsize{8.5}{10}\selectfont},
+  fleche/.style={otMuted,line width=.8pt,-{Stealth[length=2.2mm]}},
+}
+"""
+VERT = "otGreenDark"
+ORANGE = "otOrange!85!black"
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _pile(etapes, notes=(), dy=1.15):
+    s = []
+    for i, (e, c) in enumerate(etapes):
+        s.append(r"\node[draw=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (p%d) at (0,%s) {%s};"
+                 % (c, VERT if c == VERT else "otInk", i, f(-dy * i), e))
+    for i in range(len(etapes) - 1):
+        s.append(r"\draw[fleche] (p%d.south) -- (p%d.north);" % (i, i + 1))
+        if i < len(notes) and notes[i]:
+            s.append(r"\node[anchor=west,text=%s,petit] at (.25,%s) {%s};" % (ORANGE, f(-dy * i - dy / 2), notes[i]))
+    return _tz(*s)
+
+
+def _table(lignes, w0=2.2, w=.82, h=.56, couleurs=None):
+    couleurs = couleurs or {}
+    nc = len(lignes[0]) - 1
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(w0), f(-len(lignes) * h))]
+    for i, ligne in enumerate(lignes):
+        y = -(i + .5) * h
+        s.append(r"\node[text=otInk,petit] at (%s,%s) {%s};" % (f(w0 / 2), f(y), ligne[0]))
+        for j, v in enumerate(ligne[1:]):
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (couleurs.get((i, j), "otInk"), f(w0 + (j + .5) * w), f(y), v))
+    s.append(r"\draw[otNavy,line width=.7pt] (0,0) rectangle (%s,%s);" % (f(w0 + nc * w), f(-len(lignes) * h)))
+    for i in range(1, len(lignes)):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (0,%s) -- (%s,%s);" % (f(-i * h), f(w0 + nc * w), f(-i * h)))
+    for j in range(nc):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (%s,0) -- (%s,%s);" % (f(w0 + j * w), f(w0 + j * w), f(-len(lignes) * h)))
+    return s
+
+
+def _rangs(haut, bas, cle=1, w=1.6, titres=("carrés", "racines"), conclu=None):
+    """En haut des carrés rangés, en bas leurs racines (même ordre) ; la case cle est la réponse."""
+    n = len(haut)
+    s = [r"\node[anchor=east,text=otMuted,petit] at (%s,0) {%s};" % (f(-.62 * w), titres[0]),
+         r"\node[anchor=east,text=otMuted,petit] at (%s,-1.3) {%s};" % (f(-.62 * w), titres[1])]
+    for i, (a, b) in enumerate(zip(haut, bas)):
+        x = f(i * w)
+        s.append(r"\node[draw=otNavy,fill=otSky,line width=.7pt,rounded corners=2pt,inner sep=4pt,text=otInk] (h%d) at (%s,0) {$%s$};" % (i, x, a))
+        if i == cle:
+            s.append(r"\node[draw=%s,line width=1pt,rounded corners=2pt,inner sep=4pt,text=%s] (b%d) at (%s,-1.3) {$%s$};" % (VERT, VERT, i, x, b))
+        else:
+            s.append(r"\node[draw=otNavy,line width=.7pt,rounded corners=2pt,inner sep=4pt,text=otInk] (b%d) at (%s,-1.3) {$%s$};" % (i, x, b))
+        s.append(r"\draw[fleche] (h%d.south) -- (b%d.north);" % (i, i))
+    for i in range(n - 1):
+        s.append(r"\node[text=otInk] at (%s,0) {$<$};" % f((i + .5) * w))
+        s.append(r"\node[text=otInk] at (%s,-1.3) {$<$};" % f((i + .5) * w))
+    if conclu:
+        s.append(r"\node[anchor=north,text=%s] at (%s,-1.82) {%s};" % (VERT, f((n - 1) * w / 2), conclu))
+    return _tz(*s)
+
+
+def _arrondi(garde, chiffre, suite, resultat, regle, rang="millièmes"):
+    return _tz(r"\node[anchor=east,font=\large,text=otInk,inner sep=1pt] (a) at (0,0) {$%s$};" % garde,
+               r"\node[anchor=west,font=\large,draw=%s,line width=.8pt,rounded corners=2pt,inner sep=2pt,text=%s] (b) at ([xshift=1pt]a.east) {$%s$};" % (ORANGE, ORANGE, chiffre),
+               r"\node[anchor=west,font=\large,text=otMuted,inner sep=1pt] (c) at ([xshift=1pt]b.east) {$%s$};" % suite,
+               r"\node[anchor=north,text=%s,petit] at ([yshift=-3pt]b.south) {chiffre des %s};" % (ORANGE, rang),
+               r"\draw[fleche] ([xshift=6pt]c.east) -- ++(1.1,0) coordinate (z);",
+               r"\node[anchor=west,text=%s,font=\large,inner sep=1pt] (r) at ([xshift=4pt]z) {%s};" % (VERT, resultat),
+               r"\node[anchor=north west,text=%s,petit] at ([yshift=-5pt]r.south west) {%s};" % (VERT, regle))
+
+
+def _droite(a, b, u, graduations, points, lab=lambda v: "%d" % v, y=0.0):
+    """Droite graduée de a à b (u cm par unité) ; points : (valeur, texte, couleur, hauteur du texte)."""
+    X = lambda v: (v - a) * u
+    s = [r"\draw[axe] (%s,%s) -- (%s,%s);" % (f(-.3), f(y), f(X(b) + .5), f(y))]
+    for v in graduations:
+        s.append(r"\draw[grad] (%s,%s) -- (%s,%s);" % (f(X(v)), f(y - .08), f(X(v)), f(y + .08)))
+        s.append(r"\node[gradTexte] at (%s,%s) {$%s$};" % (f(X(v)), f(y - .2), lab(v)))
+    for v, t, c, h in points:
+        s.append(r"\fill[%s] (%s,%s) circle (2.4pt);" % (c, f(X(v)), f(y)))
+        if t:
+            if h > .3:
+                s.append(r"\draw[%s,line width=.4pt] (%s,%s) -- (%s,%s);" % (c, f(X(v)), f(y + .1), f(X(v)), f(y + h - .05)))
+            s.append(r"\node[anchor=south,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (c, f(X(v)), f(y + h), t))
+    return s
+
+
+def _boite(nom, x, y, t, c="otNavy", fond="otSky"):
+    return r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (%s) at (%s,%s) {%s};" % (
+        c, fond, VERT if c == VERT else "otInk", nom, f(x), f(y), t)
+
+
+def _cote_h(x0, x1, y, t, c="otInk", dessous=True):
+    s = [r"\draw[cote] (%s,%s) -- (%s,%s);" % (f(x0), f(y), f(x1), f(y)),
+         r"\draw[otMuted!70,line width=.4pt] (%s,%s) -- (%s,%s) (%s,%s) -- (%s,%s);" % (
+             f(x0), f(y + .25 if dessous else y - .25), f(x0), f(y - .1 if dessous else y + .1),
+             f(x1), f(y + .25 if dessous else y - .25), f(x1), f(y - .1 if dessous else y + .1))]
+    if dessous:
+        s.append(r"\node[anchor=north,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (c, f((x0 + x1) / 2), f(y - .12), t))
+    else:
+        s.append(r"\node[anchor=south,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (c, f((x0 + x1) / 2), f(y + .12), t))
+    return s
+
+
+def _cote_v(x, y0, y1, t, c="otInk"):
+    return [r"\draw[cote] (%s,%s) -- (%s,%s);" % (f(x), f(y0), f(x), f(y1)),
+            r"\draw[otMuted!70,line width=.4pt] (%s,%s) -- (%s,%s) (%s,%s) -- (%s,%s);" % (
+                f(x + .25), f(y0), f(x - .1), f(y0), f(x + .25), f(y1), f(x - .1), f(y1)),
+            r"\node[anchor=east,text=%s,inner sep=1pt] at (%s,%s) {%s};" % (c, f(x - .12), f((y0 + y1) / 2), t)]
+
+
+def _carre_unite(n, k, cote_k, droite):
+    """Carré unité découpé en n x n cases ; le carré k x k colorié (aire (k/n)^2)."""
+    L = 3.0
+    c = L / n
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(L), f(L)),
+         r"\fill[otGreen!25] (0,0) rectangle (%s,%s);" % (f(k * c), f(k * c))]
+    for i in range(1, n):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (%s,0) -- (%s,%s) (0,%s) -- (%s,%s);" % (f(i * c), f(i * c), f(L), f(i * c), f(L), f(i * c)))
+    s.append(r"\draw[%s,line width=1.1pt] (0,0) rectangle (%s,%s);" % (VERT, f(k * c), f(k * c)))
+    s.append(r"\draw[otNavy,line width=.9pt] (0,0) rectangle (%s,%s);" % (f(L), f(L)))
+    s += _cote_h(0, k * c, -.3, cote_k, VERT)
+    s += _cote_v(-.3, 0, L, r"$1$")
+    s.append(r"\node[anchor=south,text=otNavy,petit] at (%s,%s) {carré d'aire $1$};" % (f(L / 2), f(L + .1)))
+    for j, (t, col) in enumerate(droite):
+        s.append(r"\node[anchor=west,text=%s] at (3.45,%s) {%s};" % (col, f(2.0 - .8 * j), t))
+    return _tz(*s)
+
+
+def _chaine(lignes, dx=2.55):
+    """lignes : [(valeurs, libellés des flèches, note)] ; la dernière valeur de chaque ligne en vert."""
+    s = []
+    for k, (vals, lib, note) in enumerate(lignes):
+        y = -1.25 * k
+        for i, v in enumerate(vals):
+            der = i == len(vals) - 1
+            s.append(_boite("c%d%d" % (k, i), i * dx, y, "$%s$" % v, VERT if der else "otNavy", "white" if der else "otSky"))
+        for i in range(len(vals) - 1):
+            s.append(r"\draw[fleche] (c%d%d.east) -- node[above,petit,text=otMuted,inner sep=3pt] {%s} (c%d%d.west);" % (k, i, lib[i], k, i + 1))
+        if note:
+            s.append(r"\node[anchor=west,text=%s] at (%s,%s) {%s};" % (VERT, f((len(vals) - 1) * dx + .55), f(y), note))
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- 2558
+FIGURES["tr2558_q3"] = _tz(*_table([[r"$n$"] + ["$%d$" % k for k in range(7, 14)],
+                                    [r"$n^2$"] + ["$%d$" % (k * k) for k in range(7, 14)]], w0=1.0, w=.82,
+                                   couleurs={(1, 0): ORANGE, (1, 6): ORANGE, (1, 1): VERT, (1, 2): VERT, (1, 3): VERT, (1, 4): VERT, (1, 5): VERT}),
+                           r"\node[anchor=north west,text=%s,petit] at (0,-1.3) {en vert : les carrés parfaits entre $50$ et $150$};" % VERT,
+                           r"\node[anchor=north west,text=%s,petit] at (0,-1.75) {$49 < 50$ et $169 > 150$ : on ne les garde pas};" % ORANGE)
+FIGURES["tr2558_q5"] = _tz(*_table([[r"unités de $n$"] + ["$%d$" % k for k in range(10)],
+                                    [r"unités de $n^2$"] + ["$%d$" % (k * k % 10) for k in range(10)]], w0=2.3, w=.55,
+                                   couleurs={(1, j): VERT for j in range(10)}),
+                           r"\node[anchor=north west,text=%s] at (0,-1.3) {jamais $2$, $3$, $7$ ni $8$ au chiffre des unités};" % VERT)
+
+# ---------------------------------------------------------------- 2559
+FIGURES["tr2559_q3"] = _carre_unite(2, 1, r"$0{,}5$", [(r"$0{,}5 \times 0{,}5 = 0{,}25$", "otInk"), (r"donc $\sqrt{0{,}25} = 0{,}5$", VERT)])
+FIGURES["tr2559_q5"] = _chaine([(["7", "49", "7"], ["au carré", "racine"], r"$\sqrt{7^2} = 7$"),
+                                (["-7", "49", "7"], ["au carré", "racine"], r"$\sqrt{(-7)^2} = 7$, pas $-7$"),
+                                ([r"\sqrt{7}", "7"], ["au carré"], r"$\left(\sqrt{7}\right)^2 = 7$")])
+FIGURES["tr2559_q6"] = _tz(_boite("a", 0, .8, "$5$"), _boite("b", 0, -.8, "$-5$"), _boite("c", 2.6, 0, "$25$"),
+                           _boite("d", 5.2, 0, r"$\sqrt{25} = 5$", VERT, "white"),
+                           r"\draw[fleche] (a.east) -- (c.west);", r"\node[text=otMuted,petit] at (.95,0) {au carré};",
+                           r"\draw[fleche] (b.east) -- (c.west);",
+                           r"\draw[fleche] (c.east) -- node[above,petit,text=otMuted,inner sep=2pt] {racine} (d.west);",
+                           r"\node[anchor=north,text=%s,petit] at ([yshift=-4pt]d.south) {la racine est positive};" % VERT,
+                           r"\node[anchor=north,text=%s,petit] at ([yshift=-4pt]b.south) {$-5$ : négatif};" % ORANGE)
+
+# ---------------------------------------------------------------- 2560
+FIGURES["tr2560_q3"] = _rangs(["25", "30", "36"], ["5", r"\sqrt{30}", "6"], conclu=r"le côté est entre $5$ et $6$ cm")
+FIGURES["tr2560_q4"] = _arrondi(r"5{,}47", "7", r"2\ldots", r"$\sqrt{30} \approx 5{,}48$", r"$7 \geq 5$ : on arrondit à $5{,}48$")
+
+
+def _trois_ranges():
+    k = .33
+    s, x = [], 0.0
+    for nom, c, aire, per in (("B", 1.5, r"$2{,}25$", r"$P = 6$ cm"), ("C", sqrt(30), r"$30$", r"$P \approx 21{,}9$ cm"),
+                              ("A", 8, r"$64$", r"$P = 32$ cm")):
+        a = c * k
+        s.append(r"\draw[otNavy,line width=.9pt,fill=otSky] (%s,0) rectangle (%s,%s);" % (f(x), f(x + a), f(a)))
+        s.append(r"\node[text=otNavy] at (%s,%s) {$%s$};" % (f(x + a / 2), f(a / 2), nom))
+        s.append(r"\node[anchor=north,align=center,text=otInk,petit] at (%s,-.12) {aire %s\\%s};" % (f(x + a / 2), aire, per))
+        x += a + 1.0
+    s.append(r"\node[anchor=north,text=%s] at (%s,-1.05) {même ordre : $B$, puis $C$, puis $A$};" % (VERT, f((x - 1.0) / 2)))
+    return _tz(*s)
+
+
+FIGURES["tr2560_q6"] = _trois_ranges()
+
+# ---------------------------------------------------------------- 2561
+FIGURES["tr2561_q2"] = _rangs(["49", "50", "64"], ["7", r"\sqrt{50}", "8"], conclu=r"$7 < \sqrt{50} < 8$")
+FIGURES["tr2561_q4"] = _rangs(["19{,}36", "20", "20{,}25"], ["4{,}4", r"\sqrt{20}", "4{,}5"], w=1.95, conclu=r"$4{,}4 < \sqrt{20} < 4{,}5$")
+
+
+# ---------------------------------------------------------------- 2562
+def _seg(x0, x1, y, c):
+    return [r"\draw[%s,line width=2.4pt,line cap=butt] (%s,%s) -- (%s,%s);" % (c, f(x0), f(y), f(x1), f(y)),
+            r"\draw[%s,line width=.7pt] (%s,%s) -- (%s,%s) (%s,%s) -- (%s,%s);" % (c, f(x0), f(y - .13), f(x0), f(y + .13), f(x1), f(y - .13), f(x1), f(y + .13))]
+
+
+def _somme_racines():
+    u = .6
+    s = _seg(0, 3 * u, 0, "otNavy") + _seg(3 * u, 7 * u, 0, ORANGE)
+    s += [r"\node[anchor=south,text=otNavy] at (%s,.18) {$\sqrt{9} = 3$};" % f(1.5 * u),
+          r"\node[anchor=south,text=%s] at (%s,.18) {$\sqrt{16} = 4$};" % (ORANGE, f(5 * u)),
+          r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otMuted,line width=.6pt] (0,-.22) -- (%s,-.22);" % f(7 * u),
+          r"\node[anchor=north,text=otInk] at (%s,-.42) {$\sqrt{9} + \sqrt{16} = 7$};" % f(3.5 * u)]
+    s += _seg(0, 5 * u, -2.1, VERT)
+    s += [r"\node[anchor=south,text=%s] at (%s,-1.92) {$\sqrt{9 + 16} = \sqrt{25} = 5$};" % (VERT, f(2.5 * u)),
+          r"\node[anchor=west,text=%s] at (%s,-2.1) {$5 \neq 7$};" % (ORANGE, f(5 * u + .3))]
+    return _tz(*s)
+
+
+def _difference_racines():
+    u = .45
+    s = _seg(0, 8 * u, 0, "otNavy") + _seg(8 * u, 10 * u, 0, ORANGE)
+    s += [r"\node[anchor=south,text=otNavy] at (%s,.18) {$\sqrt{100} = 10$};" % f(5 * u),
+          r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otMuted,line width=.6pt] (0,-.22) -- (%s,-.22);" % f(8 * u),
+          r"\node[anchor=north,text=otInk] at (%s,-.42) {$\sqrt{64} = 8$};" % f(4 * u),
+          r"\node[anchor=north,text=%s] at (%s,-.25) {$2$};" % (ORANGE, f(9 * u))]
+    s += _seg(0, 6 * u, -2.1, VERT)
+    s += [r"\node[anchor=south,text=%s] at (%s,-1.92) {$\sqrt{100 - 64} = \sqrt{36} = 6$};" % (VERT, f(3 * u + .4)),
+          r"\node[anchor=west,text=%s] at (%s,-2.1) {$6 \neq 2$};" % (ORANGE, f(6 * u + .3))]
+    return _tz(*s)
+
+
+FIGURES["tr2562_q1"] = _somme_racines()
+FIGURES["tr2562_q2"] = _difference_racines()
+
+# ---------------------------------------------------------------- 2563
+FIGURES["tr2563_q2"] = _tz(*_droite(-1, 1, 2.6, [-1, 0, 1], [(-.6, r"$-0{,}6$", VERT, .15), (.6, r"$0{,}6$", VERT, .15)]),
+                           r"\node[anchor=north,text=%s] at (2.6,-.72) {$(-0{,}6)^2 = 0{,}36$ et $0{,}6^2 = 0{,}36$};" % VERT)
+FIGURES["tr2563_q4"] = _tz(*_droite(-10, 10, .3, [-10, -5, 0, 5, 10], []),
+                           r"\draw[line width=3.2pt,line cap=butt,otGreen!60] (3,0) -- (6.3,0);",
+                           r"\draw[grad] (4.5,-.08) -- (4.5,.08) (6,-.08) -- (6,.08);",
+                           r"\node[anchor=south,text=%s,petit] at (4.65,.2) {ici les carrés : $x^2 \geq 0$};" % VERT,
+                           r"\fill[%s] (.3,0) circle (2.4pt);" % ORANGE,
+                           r"\node[anchor=south,text=%s,inner sep=1pt] at (.3,.15) {$-9$};" % ORANGE,
+                           r"\node[anchor=north,text=%s] at (3,-.72) {$-9 < 0$ : aucune solution};" % VERT)
+FIGURES["tr2563_q6"] = _tz(*_droite(-2, 2, 1.5, [-2, -1, 0, 1, 2],
+                                    [(-sqrt(2), r"$-\sqrt{2}$", VERT, .15), (sqrt(2), r"$\sqrt{2}$", VERT, .15)]),
+                           r"\node[anchor=south,text=%s,petit] at (%s,.75) {$\approx -1{,}414$};" % (VERT, f((2 - sqrt(2)) * 1.5)),
+                           r"\node[anchor=south,text=%s,petit] at (%s,.75) {$\approx 1{,}414$};" % (VERT, f((2 + sqrt(2)) * 1.5)))
+
+# ---------------------------------------------------------------- 2564
+FIGURES["tr2564_q2"] = _tz(*quadrillage([3, 3], u=.3, gap=.25),
+                           r"\node[anchor=north,text=otInk] at (1.025,-.15) {$C = 2 \times 3^2 = 18$};",
+                           r"\begin{scope}[xshift=3.5cm]", *quadrillage([6], u=.3, fond="otGreen!25"),
+                           r"\node[anchor=north,text=%s] at (.9,-.15) {$D = (2 \times 3)^2 = 36$};" % VERT, r"\end{scope}")
+FIGURES["tr2564_q3"] = _tz(r"\node[anchor=west,text=otInk] at (0,0) {$E = (-5)^2 = \underbrace{(-5) \times (-5)}_{\makebox[0pt]{le carré de $-5$}} = 25$};",
+                           r"\node[anchor=west,text=otInk] at (0,-1.5) {$F = -5^2 = -\underbrace{(5 \times 5)}_{\makebox[0pt]{le carré de $5$}} = -25$};",
+                           r"\node[anchor=west,text=%s,petit] at (0,-2.45) {sans parenthèses, le carré ne porte que sur $5$};" % VERT)
+FIGURES["tr2564_q5"] = _carre_unite(3, 2, r"$\dfrac{2}{3}$", [(r"$\left(\dfrac{2}{3}\right)^2 = \dfrac{4}{9}$", "otInk"), (r"$4$ cases sur $9$", VERT)])
+FIGURES["tr2564_q6"] = _pile([(r"$M = 10^2 - 2 \times 6^2$", "otNavy"), (r"$M = 100 - 2 \times 36$", "otNavy"), (r"$M = 100 - 72 = 28$", VERT)],
+                             [r"d'abord les carrés", r"puis le produit, enfin la différence"])
+
+
+# ---------------------------------------------------------------- 2566
+def _rect_carre():
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) rectangle (4,1);",
+         r"\node[text=otNavy] at (2,.5) {$100$ cm²};"]
+    s += _cote_h(0, 4, -.3, r"$20$ cm")
+    s += _cote_v(-.3, 0, 1, r"$5$ cm")
+    s.append(r"\node[anchor=north,text=otInk] at (2,-.95) {$P = 2 \times (5 + 20) = 50$ cm};")
+    s.append(r"\draw[%s,line width=.9pt,fill=otGreen!25] (5,0) rectangle (7,2);" % VERT)
+    s.append(r"\node[text=otNavy] at (6,1) {$100$ cm²};")
+    s += _cote_h(5, 7, -.3, r"$10$ cm")
+    s.append(r"\node[anchor=north,text=%s] at (6,-.95) {$P = 4 \times 10 = 40$ cm};" % VERT)
+    return _tz(*s)
+
+
+def _barres_perimetres():
+    u = .075
+    s = [r"\fill[otNavy!30] (0,.75) rectangle (.3,1.0);", r"\node[anchor=west,text=otInk,petit] at (.4,.875) {rectangle};",
+         r"\fill[otGreen!45] (2.2,.75) rectangle (2.5,1.0);", r"\node[anchor=west,text=otInk,petit] at (2.6,.875) {carré de même aire};"]
+    for k, (lab, pr, pc, tr, tc) in enumerate(((r"$18 \times 8$", 52, 48, "52", "48"), (r"$5 \times 20$", 50, 40, "50", "40"),
+                                               (r"$6 \times 15$", 42, 4 * sqrt(90), "42", r"37{,}95"))):
+        y = -1.0 * k
+        s += [r"\node[anchor=east,text=otInk] at (-.15,%s) {%s};" % (f(y - .03), lab),
+              r"\fill[otNavy!30] (0,%s) rectangle (%s,%s);" % (f(y + .03), f(pr * u), f(y + .33)),
+              r"\node[anchor=west,text=otInk,petit] at (%s,%s) {$%s$};" % (f(pr * u + .08), f(y + .18), tr),
+              r"\fill[otGreen!45] (0,%s) rectangle (%s,%s);" % (f(y - .37), f(pc * u), f(y - .07)),
+              r"\node[anchor=west,text=%s,petit] at (%s,%s) {$%s$};" % (VERT, f(pc * u + .08), f(y - .22), tc)]
+    s.append(r"\node[anchor=north west,text=%s] at (-1.3,-2.55) {le carré a toujours le plus petit périmètre};" % VERT)
+    return _tz(*s)
+
+
+FIGURES["tr2566_q4"] = _rect_carre()
+FIGURES["tr2566_q6"] = _barres_perimetres()
+
+# ---------------------------------------------------------------- 2567
+FIGURES["tr2567_q1"] = _tz(*_table([[r"$t$ (s)", "$1$", "$2$", "$3$"], [r"$d$ (m)", r"$4{,}9$", r"$19{,}6$", r"$44{,}1$"]], w0=1.4, w=1.15,
+                                   couleurs={(1, 0): VERT, (1, 1): VERT, (1, 2): VERT}),
+                           r"\node[anchor=north west,text=%s,petit] at (0,-1.3) {$t$ double : $d$ est multipliée par $4$};" % ORANGE)
+FIGURES["tr2567_q2"] = _pile([(r"$4{,}9 \times t^2 = 44{,}1$", "otNavy"), (r"$t^2 = 44{,}1 \div 4{,}9 = 9$", "otNavy"), (r"$t = \sqrt{9} = 3$ s", VERT)],
+                             [r"on divise par $4{,}9$", r"une durée est positive"])
+FIGURES["tr2567_q4"] = _pile([(r"$4{,}9 \times t^2 = 100$", "otNavy"), (r"$t^2 = 100 \div 4{,}9$", "otNavy"),
+                              (r"$t = \sqrt{100 \div 4{,}9} \approx 4{,}52$ s", VERT)],
+                             [r"on isole $t^2$", r"on arrondit à la fin"])
+
+# ---------------------------------------------------------------- 2568
+FIGURES["tr2568_q1"] = _rangs(["44{,}89", "45"], ["6{,}7", r"\sqrt{45}"], w=1.9, titres=("carrés", "nombres"),
+                              conclu=r"$6{,}7 < \sqrt{45}$")
+FIGURES["tr2568_q3"] = _tz(*_table([["nombre", r"$\sqrt{8}$", "$3$", r"$\sqrt{10}$", r"$3{,}2$", r"$\sqrt{12}$"],
+                                    ["carré", "$8$", "$9$", "$10$", r"$10{,}24$", "$12$"]], w0=1.5, w=1.0, h=.62,
+                                   couleurs={(0, j): VERT for j in range(5)}),
+                           r"\node[anchor=north west,text=%s,petit] at (0,-1.42) {les carrés sont rangés, donc les nombres aussi};" % VERT)
+FIGURES["tr2568_q5"] = _tz(*_droite(4, 9, 1.05, [4, 5, 6, 7, 8, 9],
+                                    [(sqrt(20), r"$\sqrt{20}$", ORANGE, .15), (sqrt(70), r"$\sqrt{70}$", ORANGE, .15)] +
+                                    [(k, "", VERT, 0) for k in (5, 6, 7, 8)]),
+                           r"\node[anchor=north,text=%s] at (2.6,-.72) {$4$ entiers : $5$ ; $6$ ; $7$ ; $8$};" % VERT)
+FIGURES["tr2568_q6"] = _tz(*_droite(0, 1, 6, [0, 1], [(.36, r"$0{,}36$", "otNavy", .15), (.6, r"$\sqrt{0{,}36} = 0{,}6$", VERT, .7)]),
+                           r"\node[anchor=north,text=%s,petit] at (3,-.72) {entre $0$ et $1$, la racine est plus grande que le nombre};" % VERT)
+
+
+# ---------------------------------------------------------------- 2570
+def _double_cote():
+    s = [r"\fill[otSky] (0,0) rectangle (2.4,2.4);", r"\fill[otGreen!25] (0,0) rectangle (1.2,1.2);",
+         r"\draw[otNavy!45,line width=.5pt] (1.2,0) -- (1.2,2.4) (0,1.2) -- (2.4,1.2);",
+         r"\draw[%s,line width=1.1pt] (0,0) rectangle (1.2,1.2);" % VERT,
+         r"\draw[otNavy,line width=.9pt] (0,0) rectangle (2.4,2.4);"]
+    for x, y in ((.6, .6), (1.8, .6), (.6, 1.8), (1.8, 1.8)):
+        s.append(r"\node[text=otNavy] at (%s,%s) {$16$};" % (f(x), f(y)))
+    s += _cote_h(0, 2.4, -.3, r"$8$ cm")
+    s += _cote_v(-.3, 0, 1.2, r"$4$ cm")
+    s += [r"\node[anchor=west,text=otInk] at (2.9,1.6) {$8^2 = 64 = 4 \times 16$};",
+          r"\node[anchor=west,text=%s] at (2.9,.8) {côté $\times 2$ : aire $\times 4$};" % ORANGE]
+    return _tz(*s)
+
+
+FIGURES["tr2570_q2"] = _double_cote()
+FIGURES["tr2570_q4"] = _rangs(["25", "32", "36"], ["5", r"\sqrt{32}", "6"], conclu=r"$\sqrt{32} \approx 5{,}66$ cm")
+
+
+# ---------------------------------------------------------------- 2572 : l'allée en quatre rectangles
+def _moulin():
+    L, t = 3.0, .36
+    rects = [((0, 0), (L - t, t), "otSky"), ((L - t, 0), (L, L - t), "otGreen!25"),
+             ((t, L - t), (L, L), "otSky"), ((0, t), (t, L), "otGreen!25")]
+    s = []
+    for (x0, y0), (x1, y1), c in rects:
+        s.append(r"\draw[otNavy,line width=.7pt,fill=%s] (%s,%s) rectangle (%s,%s);" % (c, f(x0), f(y0), f(x1), f(y1)))
+    s.append(r"\node[text=otMuted,petit] at (%s,%s) {pelouse};" % (f(L / 2), f(L / 2)))
+    s += _cote_h(0, L - t, -.3, r"$44$ m")
+    s += _cote_h(0, t, L + .3, r"$1$ m", dessous=False)
+    s += [r"\node[anchor=west,text=otInk,petit] at (%s,1.9) {$4$ rectangles de $44$ m sur $1$ m};" % f(L + .45),
+          r"\node[anchor=west,text=%s] at (%s,1.2) {$4 \times 44 \times 1 = 176$ m²};" % (VERT, f(L + .45))]
+    return _tz(*s)
+
+
+FIGURES["tr2572_q7"] = _moulin()
+
+# ---------------------------------------------------------------- 2574, 2575
+FIGURES["tr2574_q3"] = _rangs(["484", "500", "529"], ["22", r"\sqrt{500}", "23"], w=1.7, titres=("carreaux", "côté"),
+                              conclu=r"côté $22$ ; il reste $500 - 484 = 16$ carreaux")
+FIGURES["tr2575_q6"] = _rangs(["4", "5", "9"], ["2", r"\sqrt{5}", "3"], conclu=r"$\sqrt{5} \approx 2{,}24$ cm")
+
+# ---------------------------------------------------------------- 2576
+FIGURES["tr2576_q1"] = _tz(carre(0, 2.2, r"aire\\$0{,}09$ m²", r"$0{,}3$ m $= 30$ cm", VERT, dessous=True),
+                           r"\node[anchor=west,text=otInk] at (2.6,1.1) {$0{,}3 \times 0{,}3 = 0{,}09$};")
+FIGURES["tr2576_q6"] = _tz(*_droite(230, 260, .2, [230, 260],
+                                    [(240, "", ORANGE, 0), (248, "", "otNavy", 0), (252, "", VERT, 0)]),
+                           r"\node[anchor=south east,text=%s,inner sep=1pt] at (2.15,.15) {$20$ boîtes : $240$};" % ORANGE,
+                           r"\node[anchor=south west,text=%s,inner sep=1pt] at (4.25,.15) {$21$ boîtes : $252$};" % VERT,
+                           r"\node[anchor=north,text=otNavy,inner sep=1pt] at (3.6,-.18) {il faut $248$};",
+                           r"\node[anchor=north,text=%s] at (3,-.85) {$21 \times 18{,}90 = 396{,}90$ €};" % VERT)
+
+# ---------------------------------------------------------------- 2577, 2578
+FIGURES["tr2577_q4"] = _pile([(r"$\sqrt{9{,}8 \times h} = 49$", "otNavy"), (r"$9{,}8 \times h = 49^2 = 2\,401$", "otNavy"),
+                              (r"$h = 2\,401 \div 9{,}8 = 245$ m", VERT)],
+                             [r"on élève au carré", r"on divise par $9{,}8$"])
+FIGURES["tr2578_q5"] = _pile([(r"$\pi \times r^2 = 200\pi$", "otNavy"), (r"$r^2 = 200$", "otNavy"), (r"$r = \sqrt{200} \approx 14{,}14$ cm", "otNavy"),
+                              (r"$d = 2 \times r \approx 28{,}3$ cm", VERT)],
+                             [r"on divise par $\pi$", r"une longueur est positive", r"le diamètre"])
+
+
+# ---------------------------------------------------------------- énoncés
+def _chute():
+    s = [r"\draw[otMuted,line width=.6pt,dash pattern=on 3pt off 2pt] (0,0) -- (0,-3.31);"]
+    for t, cote in ((0, "east"), (1, "west"), (2, "east"), (3, "east")):
+        y = -.075 * 4.9 * t * t
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (0,%s) circle (.12);" % f(y))
+        x = -.3 if cote == "east" else .3
+        s.append(r"\node[anchor=%s,text=otInk] at (%s,%s) {$t = %d$ s};" % (cote, f(x), f(y), t))
+    s += [r"\draw[otNavy,line width=.8pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (1.75,0) -- (1.75,-3.31);",
+          r"\draw[otMuted!70,line width=.4pt] (.2,0) -- (1.85,0) (.2,-3.31) -- (1.85,-3.31);",
+          r"\node[anchor=west,text=otNavy] at (1.88,-1.65) {$d$};",
+          r"\node[anchor=north,text=otMuted,petit] at (.4,-3.65) {positions de l'objet chaque seconde};"]
+    return _tz(*s)
+
+
+def _piece():
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky] (0,0) rectangle (3,3);"]
+    for i in range(4):
+        for j in range(3):
+            s.append(r"\draw[otNavy!60,line width=.4pt,fill=otGreen!25] (%s,%s) rectangle (%s,%s);" % (f(.2 * i), f(.2 * j), f(.2 * i + .2), f(.2 * j + .2)))
+    s.append(r"\draw[otNavy,line width=.9pt] (0,0) rectangle (3,3);")
+    s.append(r"\node[align=center,text=otNavy] at (1.7,1.8) {pièce carrée\\$20{,}25$ m²};")
+    s += _cote_h(0, 3, -.3, r"côté ?")
+    s += [r"\draw[otNavy,line width=.8pt,fill=otGreen!25] (4.2,1.9) rectangle (4.9,2.6);",
+          r"\node[anchor=north,align=center,text=otInk,petit] at (4.55,1.8) {un carreau\\$0{,}09$ m²};",
+          r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,align=center,text=otInk,petit,inner sep=4pt] at (5.05,.45) {boîte de $12$ carreaux\\$18{,}90$ €};"]
+    return _tz(*s)
+
+
+def _ocean():
+    s = [r"\fill[otOrange!22] (0,-2.2) -- (3.6,-2.2) -- (6.2,0) -- (7,.35) -- (7,-2.5) -- (0,-2.5) -- cycle;",
+         r"\fill[otSky] (0,0) -- (6.2,0) -- (3.6,-2.2) -- (0,-2.2) -- cycle;",
+         r"\draw[otMuted,line width=1.1pt] (0,-2.2) -- (3.6,-2.2) -- (6.2,0) -- (7,.35);",
+         r"\draw[otNavy,line width=.8pt] (0,0) -- (1.1,0) .. controls (1.4,.25) and (1.8,.25) .. (2.1,0) -- (4.8,0) .. controls (5.0,.6) and (5.3,.6) .. (5.55,0) -- (6.2,0);",
+         r"\node[anchor=south,text=otNavy,petit] at (1.6,.28) {vague au large};",
+         r"\node[anchor=south,text=otNavy,petit] at (5.15,.62) {près de la côte : $h = 10$ m};"]
+    s += [r"\draw[cote] (.6,0) -- (.6,-2.2);",
+          r"\node[anchor=west,text=otNavy] at (.75,-1.1) {$h = 4\,000$ m};",
+          r"\node[anchor=north,text=otMuted,petit] at (3.5,-2.6) {schéma pas à l'échelle};"]
+    return _tz(*s)
+
+
+FIGURES["tr_en2567"] = _chute()
+FIGURES["tr_en2576"] = _piece()
+FIGURES["tr_en2577"] = _ocean()
+
+# ---------------------------------------------------------------- cours
+FIGURES["tr_cours_signe"] = _tz(r"\node[anchor=west,text=otInk] at (0,0) {$(-6)^2 = \underbrace{(-6) \times (-6)}_{\makebox[0pt]{le carré de $-6$}} = 36$};",
+                                r"\node[anchor=west,text=otInk] at (0,-1.5) {$-6^2 = -\underbrace{(6 \times 6)}_{\makebox[0pt]{le carré de $6$}} = -36$};",
+                                r"\node[anchor=west,text=%s,petit] at (0,-2.45) {sans parenthèses, le carré ne porte que sur $6$};" % VERT)
+FIGURES["tr_cours_cycle"] = _chaine([(["13", "169", "13"], ["au carré", "racine"], r"$\sqrt{13^2} = 13$"),
+                                     ([r"\sqrt{5}", "5"], ["au carré"], r"$\left(\sqrt{5}\right)^2 = 5$")])
+FIGURES["tr_cours_comparer"] = _rangs(["30", "30{,}25"], [r"\sqrt{30}", "5{,}5"], cle=0, w=1.9, titres=("carrés", "nombres"),
+                                      conclu=r"$30 < 30{,}25$ donc $\sqrt{30} < 5{,}5$")
+FIGURES["tr_cours_arrondi"] = _arrondi(r"4{,}47", "2", r"1\ldots", r"$\sqrt{20} \approx 4{,}47$", r"$2 < 5$ : on garde $4{,}47$")
+FIGURES["tr_cours_isoler"] = _pile([(r"$3x^2 = 75$", "otNavy"), (r"$x^2 = 25$", "otNavy"), (r"$x = 5$ ou $x = -5$", VERT)],
+                                   [r"on divise par $3$", r"$25 > 0$ : deux solutions"])

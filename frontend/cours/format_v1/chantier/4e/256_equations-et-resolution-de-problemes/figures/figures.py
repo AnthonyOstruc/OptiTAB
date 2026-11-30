@@ -495,7 +495,7 @@ FIGURES["ex2606_q6_corrige"] = barres(
     [(r"$x + 10$", [(1, "$x$", "x"), (2, "$10$", "n")]),
      (r"$3x$", [(1, "$x$", "x"), (1, "$x$", "x"), (1, "$x$", "x")])],
     1.3,
-    bas=[r"les deux barres ont la même longueur : les $10$ couvrent deux $x$",
+    bas=[r"les deux barres ont la même longueur :", r"les $10$ couvrent deux $x$",
          vert(r"$2x = 10$, donc $x = 5$")])
 
 
@@ -519,8 +519,382 @@ def moyenne_2617():
     s.append(r"\draw[otMuted,line width=.6pt] (0,0) -- (0,%s);" % f(20.5 * u))
     s.append(r"\draw[otGreenDark,line width=1pt,dash pattern=on 4pt off 2.5pt] (0,%s) -- (%s,%s);" % (f(12 * u), f(W), f(12 * u)))
     s.append(r"\node[anchor=west,text=otGreenDark] at (%s,%s) {moyenne visée : $12$};" % (f(W + .1), f(12 * u)))
-    s.append(r"\node[anchor=north west,text=otInk,align=left] at (-.4,-.55) {écarts à $12$ : $-1 + 2 - 3 = -2$ ; la dernière note doit rattraper $2$ points :\\\textcolor{otGreenDark}{$12 + 2 = 14$, comme $\dfrac{34 + x}{4} = 12$ donne $x = 48 - 34 = 14$}};")
+    s.append(r"\node[anchor=north west,text=otInk,align=left] at (-.4,-.55) {écarts à $12$ : $-1 + 2 - 3 = -2$ ;\\la dernière note doit rattraper $2$ points :\\\textcolor{otGreenDark}{$12 + 2 = 14$, comme $\dfrac{34 + x}{4} = 12$ donne $x = 14$}};")
     return figure(s)
 
 
 FIGURES["ex2617_q3_corrige"] = moyenne_2617()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+PREAMBULE_EXTRA += r"""
+\tikzset{
+  pt/.style={font=\otRegular\fontsize{8.5}{10}\selectfont},
+  flg/.style={otMuted,line width=.8pt,-{Stealth[length=2.2mm]}},
+  flo/.style={otOrange!85!black,line width=.8pt,-{Stealth[length=1.8mm]}},
+}
+"""
+VERT = "otGreenDark"
+ORANGE = "otOrange!85!black"
+
+
+def _tz(*corps):
+    return "\n".join([r"\begin{tikzpicture}[line cap=round,line join=round]", *corps, r"\end{tikzpicture}"])
+
+
+def _resol_corps(lignes, ops, fin=None, dy=.9, der=None, fin_col=None, nom=""):
+    """Résolution alignée sur le signe = ; entre deux lignes, la même opération sur les deux membres
+    (flèches orange de chaque côté). Une opération qui commence par ! (développer, réduire) n'est
+    écrite qu'à droite, en gris."""
+    der = der or VERT
+    n = len(lignes)
+    s = [r"\begin{scope}[local bounding box=LG%s]" % nom]
+    for k, (g, d) in enumerate(lignes):
+        s.append(r"\node[anchor=east,text=%s,inner sep=2pt] (G%s%d) at (-.2,%s) {$%s$};" % (der if k == n - 1 else "otInk", nom, k, f(-dy * k), g))
+    s.append(r"\end{scope}")
+    s.append(r"\begin{scope}[local bounding box=LD%s]" % nom)
+    for k, (g, d) in enumerate(lignes):
+        s.append(r"\node[anchor=west,text=%s,inner sep=2pt] (D%s%d) at (.2,%s) {$%s$};" % (der if k == n - 1 else "otInk", nom, k, f(-dy * k), d))
+    s.append(r"\end{scope}")
+    for k in range(n):
+        s.append(r"\node[text=%s] at (0,%s) {$=$};" % (der if k == n - 1 else "otInk", f(-dy * k)))
+    for k, op in enumerate(ops):
+        un = op.startswith("!")
+        lab = op[1:] if un else op
+        s.append(r"\draw[flo] ($(LD%s.east |- D%s%d)+(.2,-.17)$) to[bend left=50] ($(LD%s.east |- D%s%d)+(.2,.17)$);" % (nom, nom, k, nom, nom, k + 1))
+        s.append(r"\node[anchor=west,text=%s,pt] at ($(LD%s.east |- D%s%d)!.5!(LD%s.east |- D%s%d)+(.44,0)$) {%s};"
+                 % ("otMuted" if un else ORANGE, nom, nom, k, nom, nom, k + 1, lab))
+        if not un:
+            s.append(r"\draw[flo] ($(LG%s.west |- G%s%d)+(-.2,-.17)$) to[bend right=50] ($(LG%s.west |- G%s%d)+(-.2,.17)$);" % (nom, nom, k, nom, nom, k + 1))
+            s.append(r"\node[anchor=east,text=%s,pt] at ($(LG%s.west |- G%s%d)!.5!(LG%s.west |- G%s%d)+(-.44,0)$) {%s};"
+                     % (ORANGE, nom, nom, k, nom, nom, k + 1, lab))
+    if fin:
+        s.append(r"\node[anchor=north,text=%s] at (0,%s) {%s};" % (fin_col or VERT, f(-dy * (n - 1) - .45), fin))
+    return s
+
+
+def _resol(lignes, ops, fin=None, dy=.9, der=None, fin_col=None):
+    return _tz(*_resol_corps(lignes, ops, fin, dy, der, fin_col))
+
+
+def _table(lignes, w0=1.0, w=1.3, h=.58, couleurs=None):
+    couleurs = couleurs or {}
+    nc = len(lignes[0]) - 1
+    s = [r"\fill[otSky] (0,0) rectangle (%s,%s);" % (f(w0), f(-len(lignes) * h))]
+    for i, ligne in enumerate(lignes):
+        y = -(i + .5) * h
+        s.append(r"\node[text=otInk,pt] at (%s,%s) {%s};" % (f(w0 / 2), f(y), ligne[0]))
+        for j, v in enumerate(ligne[1:]):
+            s.append(r"\node[text=%s] at (%s,%s) {%s};" % (couleurs.get((i, j), "otInk"), f(w0 + (j + .5) * w), f(y), v))
+    s.append(r"\draw[otNavy,line width=.7pt] (0,0) rectangle (%s,%s);" % (f(w0 + nc * w), f(-len(lignes) * h)))
+    for i in range(1, len(lignes)):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (0,%s) -- (%s,%s);" % (f(-i * h), f(w0 + nc * w), f(-i * h)))
+    for j in range(nc):
+        s.append(r"\draw[otNavy!45,line width=.5pt] (%s,0) -- (%s,%s);" % (f(w0 + j * w), f(w0 + j * w), f(-len(lignes) * h)))
+    return s
+
+
+def _test(eg, ed, lignes, w=1.7):
+    """Tester des valeurs : membre de gauche et membre de droite calculés séparément."""
+    t = [[r"$x$", "$%s$" % eg, "$%s$" % ed, "solution ?"]]
+    coul = {(0, 0): "otNavy", (0, 1): "otNavy", (0, 2): "otNavy"}
+    for i, (x, a, b, ok) in enumerate(lignes):
+        t.append(["$%s$" % x, "$%s$" % a, "$%s$" % b, "oui" if ok else "non"])
+        coul[(i + 1, 2)] = VERT if ok else ORANGE
+        if ok:
+            coul[(i + 1, 0)] = coul[(i + 1, 1)] = VERT
+    return _tz(*_table(t, w0=.8, w=w, couleurs=coul))
+
+
+def _boite(nom, x, y, t, c="otNavy", fond="otSky"):
+    return r"\node[draw=%s,fill=%s,line width=.8pt,rounded corners=3pt,inner sep=5pt,text=%s] (%s) at (%s,%s) {%s};" % (
+        c, fond, VERT if c == VERT else "otInk", nom, f(x), f(y), t)
+
+
+def _chaine(lignes, dx=2.3):
+    s = []
+    for k, (vals, lib, note) in enumerate(lignes):
+        y = -1.2 * k
+        for i, v in enumerate(vals):
+            der = i == len(vals) - 1
+            s.append(_boite("c%d%d" % (k, i), i * dx, y, "$%s$" % v, VERT if der else "otNavy", "white" if der else "otSky"))
+        for i in range(len(vals) - 1):
+            s.append(r"\draw[flg] (c%d%d.east) -- node[above,pt,text=otMuted,inner sep=3pt] {%s} (c%d%d.west);" % (k, i, lib[i], k, i + 1))
+        if note:
+            s.append(r"\node[anchor=west,text=%s] at ([xshift=8pt]c%d%d.east) {%s};" % (VERT, k, len(vals) - 1, note))
+    return _tz(*s)
+
+
+def _arcs(fac, termes, resultat, note=None):
+    s = [r"\node[inner sep=1pt,font=\large] (F) at (0,0) {$%s$};" % fac,
+         r"\node[inner sep=1pt,font=\large,right=1pt of F] (o) {$($};"]
+    prev = "o"
+    for i, t in enumerate(termes):
+        s.append(r"\node[inner sep=1pt,font=\large,right=%s of %s] (t%d) {$%s$};" % ("1pt" if i == 0 else "3pt", prev, i, t))
+        prev = "t%d" % i
+    s.append(r"\node[inner sep=1pt,font=\large,right=1pt of %s] (c) {$)$};" % prev)
+    for i in range(len(termes)):
+        s.append(r"\draw[flo] ([yshift=3pt]F.north) to[bend left=%d] ([yshift=3pt]t%d.north);" % (50 + 8 * i, i))
+    s.append(r"\node[anchor=west,text=%s,font=\large,inner sep=1pt] at ([xshift=8pt]c.east) {$= %s$};" % (VERT, resultat))
+    if note:
+        s.append(r"\node[anchor=north west,text=%s,pt] at ([yshift=-8pt]F.south west) {%s};" % (ORANGE, note))
+    return _tz(*s)
+
+
+def _membres(g, d, note=None):
+    s = [r"\node[anchor=east,font=\large,inner sep=2pt] (G) at (-.26,0) {$%s$};" % g,
+         r"\node[font=\large] at (0,0) {$=$};",
+         r"\node[anchor=west,font=\large,inner sep=2pt] (D) at (.26,0) {$%s$};" % d,
+         r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otNavy,line width=.7pt] ([yshift=-3pt]G.south west) -- ([yshift=-3pt]G.south east);",
+         r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},%s,line width=.7pt] ([yshift=-3pt]D.south west) -- ([yshift=-3pt]D.south east);" % ORANGE,
+         r"\node[anchor=north east,text=otNavy,pt] at ([yshift=-.42cm]G.south east) {membre de gauche};",
+         r"\node[anchor=north west,text=%s,pt] at ([yshift=-.42cm]D.south west) {membre de droite};" % ORANGE]
+    if note:
+        s.append(r"\node[anchor=north,text=otMuted,pt] at (0,-1.15) {%s};" % note)
+    return _tz(*s)
+
+
+# ---------------------------------------------------------------- 2600 à 2605
+FIGURES["tr2600_q1"] = _test("3x + 5", "20", [("4", "17", "20", False), ("5", "20", "20", True)])
+FIGURES["tr2600_q2"] = _test("2x - 1", "x + 3", [("4", "7", "7", True), ("2", "3", "5", False)])
+FIGURES["tr2602_q4"] = _resol([(r"\dfrac{x}{3}", "6"), ("x", "18")], [r"$\times 3$"], dy=1.1)
+FIGURES["tr2602_q5"] = _resol([("-2x", "9"), ("x", r"-4{,}5")], [r"$: (-2)$"], fin=r"diviser par $-2$, signe compris")
+FIGURES["tr2602_q6"] = etapes(
+    [((4, "3"), (0, "23"), "4x + 3", "23"),
+     ((4, None), (0, "20"), "4x", "20"),
+     ((1, None), (0, "5"), "x", "5")],
+    ["on enlève $3$ g sur chaque plateau", "on garde le quart de chaque plateau"])
+FIGURES["tr2603_q1"] = _resol([("5x - 3", "2x + 9"), ("3x - 3", "9"), ("3x", "12"), ("x", "4")], ["$-2x$", "$+3$", "$: 3$"])
+FIGURES["tr2603_q5"] = _resol([("4x + 1", "4x + 3"), ("1", "3")], ["$-4x$"], der=ORANGE,
+                              fin=r"$1 = 3$ est fausse : aucune solution")
+FIGURES["tr2603_q6"] = _resol([("2(x + 1)", "2x + 2"), ("2x + 2", "2x + 2"), ("2", "2")], ["!on développe", "$-2x$"],
+                              fin=r"$2 = 2$ toujours vraie : tous les nombres")
+FIGURES["tr2604_q2"] = _resol([("2(x - 4)", "x + 1"), ("2x - 8", "x + 1"), ("x - 8", "1"), ("x", "9")], ["!on développe", "$-x$", "$+8$"])
+FIGURES["tr2604_q3"] = _resol([("5(2x - 1)", "3(x + 4)"), ("10x - 5", "3x + 12"), ("7x - 5", "12"), ("7x", "17"), ("x", r"\dfrac{17}{7}")],
+                              ["!on développe", "$-3x$", "$+5$", "$: 7$"], dy=.95)
+FIGURES["tr2604_q5"] = _resol([("4(x + 1) - 2(x - 3)", "20"), ("4x + 4 - 2x + 6", "20"), ("2x + 10", "20"), ("2x", "10"), ("x", "5")],
+                              ["!on développe", "!on réduit", "$-10$", "$: 2$"])
+
+
+def _tiers():
+    s = [r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (0,0) rectangle (1.5,.6);",
+         r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (1.5,0) rectangle (3,.6);",
+         r"\filldraw[fill=white,draw=otNavy,line width=.8pt] (3,0) rectangle (4.5,.6);"]
+    for x in (.75, 2.25, 3.75):
+        s.append(r"\node[text=%s] at (%s,.3) {$5$};" % (VERT, f(x)))
+    s += [r"\draw[decorate,decoration={brace,amplitude=4pt},otNavy,line width=.7pt] (0,.7) -- (3,.7);",
+          r"\node[anchor=south,text=otInk] at (1.5,.85) {$\dfrac{2}{3}$ de $x$ $= 10$};",
+          r"\draw[decorate,decoration={brace,amplitude=4pt,mirror},otMuted,line width=.7pt] (0,-.1) -- (4.5,-.1);",
+          r"\node[anchor=north,text=%s] at (2.25,-.3) {$x = 3 \times 5 = 15$};" % VERT]
+    return _tz(*s)
+
+
+FIGURES["tr2605_q3"] = _tiers()
+FIGURES["tr2605_q4"] = _resol([(r"\dfrac{x}{4}", r"\dfrac{x}{6} + 1"), ("3x", "2x + 12"), ("x", "12")], [r"$\times 12$", "$-2x$"], dy=1.1)
+
+# ---------------------------------------------------------------- 2606, 2607, 2609, 2610
+FIGURES["tr2606_q1"] = barres([(r"$4x + 7$", [(1, "$x$", "x")] * 4 + [(.875, "$7$", "n")]), (r"$39$", [(4.875, "$39$", "n")])], .85,
+                              bas=[r"les deux barres ont la même longueur", vert(r"$4x = 39 - 7 = 32$, donc $x = 8$")])
+FIGURES["tr2606_q3"] = barres([(r"$n$", [(1, "$n$", "x")]), (r"$n + 1$", [(1, "$n$", "x"), (.25, "$1$", "n")]),
+                               (r"$n + 2$", [(1, "$n$", "x"), (.5, "$2$", "n")])], 1.4, total=r"$87$",
+                              bas=vert(r"$3n + 3 = 87$, donc $n = 28$ : $28$ ; $29$ ; $30$"))
+FIGURES["tr2607_q6"] = _resol([("40 + x", "5(12 + x)"), ("40 + x", "60 + 5x"), ("-20", "4x"), ("x", "-5")],
+                              ["!on développe", "$-x - 60$", "$: 4$"], fin=r"il y a $5$ ans : Léa $7$ ans, son père $35$ ans")
+FIGURES["tr2609_q1"] = _chaine([(["2", "5", "20"], ["$+3$", r"$\times 4$"], "programme A"),
+                                (["2", "12", "10"], [r"$\times 6$", "$-2$"], "programme B")])
+FIGURES["tr2609_q4"] = _resol([("4x + 12", "6x - 2"), ("12", "2x - 2"), ("14", "2x"), ("x", "7")], ["$-4x$", "$+2$", "$: 2$"])
+FIGURES["tr2610_q3"] = _resol([("6x + 20", "380"), ("6x", "360"), ("x", "60")], ["$-20$", "$: 6$"], fin=r"Alice reçoit $60$ €")
+
+
+# ---------------------------------------------------------------- 2611 à 2620
+def _triangle_def():
+    from math import tan, radians, cos, sin
+    L = 4.2
+    h = L / 2 * tan(radians(36))
+    s = [r"\filldraw[fill=otSky!50,draw=otNavy,line width=.9pt] (0,0) -- (%s,0) -- (%s,%s) -- cycle;" % (f(L), f(L / 2), f(h)),
+         r"\draw[%s,line width=.8pt] (.6,0) arc (0:36:.6);" % VERT,
+         r"\draw[%s,line width=.8pt] (%s,0) arc (180:144:.6);" % (VERT, f(L - .6)),
+         r"\draw[%s,line width=.8pt] ($(%s,%s)+(216:.42)$) arc (216:324:.42);" % (ORANGE, f(L / 2), f(h)),
+         r"\node[text=%s,pt] at (%s,%s) {$36°$};" % (VERT, f(1.05 * cos(radians(15))), f(1.05 * sin(radians(15)))),
+         r"\node[text=%s,pt] at (%s,%s) {$36°$};" % (VERT, f(L - 1.05 * cos(radians(15))), f(1.05 * sin(radians(15)))),
+         r"\node[text=%s,pt] at (%s,%s) {$108°$};" % (ORANGE, f(L / 2), f(h - .72)),
+         r"\node[anchor=north east,text=otNavy] at (-.05,-.05) {$D$};",
+         r"\node[anchor=north west,text=otNavy] at (%s,-.05) {$E$};" % f(L + .05),
+         r"\node[anchor=south,text=otNavy] at (%s,%s) {$F$};" % (f(L / 2), f(h + .06)),
+         r"\node[anchor=north,text=%s] at (%s,-.55) {$x + x + 3x = 180$, donc $x = 36$};" % (VERT, f(L / 2)),
+         r"\node[anchor=north,text=otInk,pt] at (%s,-1.1) {isocèle en $F$, avec un angle obtus de $108°$};" % f(L / 2)]
+    return _tz(*s)
+
+
+FIGURES["tr2611_q3"] = _resol([("2x + x + (x + 20)", "180"), ("4x + 20", "180"), ("4x", "160"), ("x", "40")], ["!on réduit", "$-20$", "$: 4$"])
+FIGURES["tr2611_q6"] = _triangle_def()
+FIGURES["tr2612_q3"] = _resol([("4x", "4x + 4"), ("0", "4")], ["$-4x$"], der=ORANGE, fin=r"$0 = 4$ est fausse : jamais le même périmètre")
+FIGURES["tr2612_q5"] = _resol([("x^2", "x^2 + 2x - 8"), ("0", "2x - 8"), ("8", "2x"), ("x", "4")], ["$-x^2$", "$+8$", "$: 2$"])
+FIGURES["tr2613_q2"] = _arcs("4", ["x", "-2"], "4x - 8", r"et non $4x - 2$ : le $4$ multiplie aussi $2$")
+FIGURES["tr2613_q3"] = _resol([("-3x", "12"), ("x", "-4")], [r"$: (-3)$"], fin=r"et non $4$ : $-3 \times 4 = -12$")
+FIGURES["tr2613_q6"] = _resol([("7 - x", "10"), ("-x", "3"), ("x", "-3")], ["$-7$", r"$\times (-1)$"])
+FIGURES["tr2614_q1"] = _tz(*_table([["forfait", "A", "B", "C"], [r"$100$ min", r"$25$ €", r"$17$ €", r"$30$ €"]], w0=1.3, w=1.3,
+                                   couleurs={(1, 1): VERT}),
+                           r"\node[anchor=north west,text=%s,pt] at (0,-1.3) {pour $100$ minutes, B est le moins cher};" % VERT)
+FIGURES["tr2614_q4"] = _resol([(r"0{,}25x", r"12 + 0{,}05x"), (r"0{,}2x", "12"), ("x", "60")], [r"$-0{,}05x$", r"$: 0{,}2$"],
+                              fin=r"$60$ minutes : $15$ € avec A comme avec B")
+FIGURES["tr2615_q4"] = _resol([("15t", r"25(t - 0{,}5)"), ("15t", r"25t - 12{,}5"), ("0", r"10t - 12{,}5"), (r"12{,}5", "10t"), ("t", r"1{,}25")],
+                              ["!on développe", "$-15t$", r"$+12{,}5$", "$: 10$"], fin=r"$1{,}25$ h $= 1$ h $15$ min : à $15$ h $15$")
+FIGURES["tr2616_q3"] = _resol([("80x", r"2 \times 80(120 - x)"), ("80x", r"19\,200 - 160x"), ("240x", r"19\,200"), ("x", "80")],
+                              ["!on développe", "$+160x$", "$: 240$"], fin=r"la clôture à $80$ m du bord gauche")
+
+
+def _notes3():
+    u, dx, larg = .12, .95, .3
+    s = []
+    for k in range(0, 21, 5):
+        s.append(r"\draw[otMuted,line width=.5pt] (-.08,%s) -- (0,%s);" % (f(k * u), f(k * u)))
+        s.append(r"\node[anchor=east,text=otMuted,pt] at (-.12,%s) {%d};" % (f(k * u), k))
+    for i, v in enumerate((11, 14, 9)):
+        x = (i + .7) * dx
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (%s,0) rectangle (%s,%s);" % (f(x - larg), f(x + larg), f(v * u)))
+        s.append(r"\node[anchor=north,text=otInk,pt] at (%s,-.08) {n° %d};" % (f(x), i + 1))
+        s.append(r"\node[anchor=south,text=otInk,pt] at (%s,%s) {$%d$};" % (f(x), f(max(v, 34 / 3) * u + .06), v))
+    W = 3.1 * dx
+    m = 34 / 3 * u
+    s += [r"\draw[otMuted,line width=.6pt] (0,0) -- (%s,0);" % f(W), r"\draw[otMuted,line width=.6pt] (0,0) -- (0,%s);" % f(20.5 * u),
+          r"\draw[%s,line width=1pt,dash pattern=on 4pt off 2.5pt] (0,%s) -- (%s,%s);" % (VERT, f(m), f(W), f(m)),
+          r"\node[anchor=west,text=%s] at (%s,%s) {moyenne $\dfrac{34}{3} \approx 11{,}3$};" % (VERT, f(W + .1), f(m))]
+    return _tz(*s)
+
+
+FIGURES["tr2617_q1"] = _notes3()
+FIGURES["tr2617_q4"] = _resol([(r"\dfrac{34 + 2x}{5}", "12"), ("34 + 2x", "60"), ("2x", "26"), ("x", "13")], [r"$\times 5$", "$-34$", "$: 2$"], dy=1.0)
+FIGURES["tr2618_q4"] = _resol([(r"2x + 0{,}5(40 - x)", "50"), (r"1{,}5x + 20", "50"), (r"1{,}5x", "30"), ("x", "20")],
+                              ["!on développe, on réduit", "$-20$", r"$: 1{,}5$"], fin=r"$20$ pièces de $2$ € et $20$ de $0{,}50$ €")
+FIGURES["tr2619_q3"] = _resol([("4x", "36 - 3x"), ("7x", "36"), ("x", r"\dfrac{36}{7}")], ["$+3x$", "$: 7$"], dy=1.0,
+                              fin=r"$x \approx 5{,}14$ cm")
+FIGURES["tr2620_q4"] = _resol([("75x + 756", "84x"), ("756", "9x"), ("x", "84")], ["$-75x$", "$: 9$"], fin=r"Diophante a vécu $84$ ans")
+
+
+# ---------------------------------------------------------------- énoncés
+def _inverses():
+    s = [r"\node[anchor=west,text=otMuted,pt] at (-.6,.65) {chaque opération se défait par son inverse};"]
+    for k, (a, b) in enumerate(((r"+7", r"-7"), (r"-4", r"+4"), (r"\times 5", r": 5"), (r": 3", r"\times 3"))):
+        y = -.72 * k
+        s += [_boite("a%d" % k, 0, y, "$%s$" % a), _boite("b%d" % k, 2.4, y, "$%s$" % b, ORANGE, "otOrange!14"),
+              r"\draw[otMuted,line width=.8pt,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (a%d.east) -- (b%d.west);" % (k, k)]
+    return _tz(*s)
+
+
+def _programmes():
+    s = []
+    for j, (titre, et) in enumerate((("Programme A", ["Choisir un nombre", r"Lui ajouter $3$", r"Multiplier par $4$"]),
+                                     ("Programme B", ["Choisir un nombre", r"Le multiplier par $6$", r"Soustraire $2$"]))):
+        x = j * 3.6
+        s.append(r"\node[anchor=south,text=otNavy,font=\bfseries] at (%s,.42) {%s};" % (f(x), titre))
+        for k, e in enumerate(et):
+            s.append(r"\node[draw=otNavy,fill=otSky,line width=.8pt,rounded corners=3pt,minimum width=3.1cm,inner sep=4pt] (p%d%d) at (%s,%s) {%s};"
+                     % (j, k, f(x), f(-.95 * k), e))
+            if k:
+                s.append(r"\draw[flg] (p%d%d.south) -- (p%d%d.north);" % (j, k - 1, j, k))
+    return _tz(*s)
+
+
+def _partage380():
+    parts = [("Alice", 60), ("Bastien", 90), ("Chloé", 120), ("David", 110)]
+    k = 6.4 / 380
+    s, x = [], 0.0
+    for nom, v in parts:
+        w = v * k
+        s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (%s,0) rectangle (%s,.6);" % (f(x), f(x + w)))
+        s.append(r"\node[text=otNavy] at (%s,.3) {?};" % f(x + w / 2))
+        s.append(r"\node[anchor=north,text=otInk,pt] at (%s,-.08) {%s};" % (f(x + w / 2), nom))
+        x += w
+    s += [r"\draw[decorate,decoration={brace,amplitude=4pt},otMuted,line width=.7pt] (0,.7) -- (%s,.7);" % f(x),
+          r"\node[anchor=south,text=otInk] at (%s,.85) {$380$ € en tout};" % f(x / 2)]
+    return _tz(*s)
+
+
+def _forfaits():
+    s = []
+    for k, (n, t) in enumerate((("A", r"$0{,}25$ € par minute, sans abonnement"), ("B", r"$12$ € par mois, plus $0{,}05$ € par minute"),
+                                ("C", r"$30$ € par mois, appels illimités"))):
+        y = -.8 * k
+        s += [r"\node[circle,draw=otNavy,fill=otSky,line width=.8pt,inner sep=2pt,minimum size=.55cm,text=otNavy] (f%d) at (0,%s) {%s};" % (k, f(y), n),
+              r"\node[anchor=west,text=otInk] at ([xshift=6pt]f%d.east) {%s};" % (k, t)]
+    return _tz(*s)
+
+
+def _notes_enonce():
+    u, dx, larg = .12, .95, .3
+    s = []
+    for k in range(0, 21, 5):
+        s.append(r"\draw[otMuted,line width=.5pt] (-.08,%s) -- (0,%s);" % (f(k * u), f(k * u)))
+        s.append(r"\node[anchor=east,text=otMuted,pt] at (-.12,%s) {%d};" % (f(k * u), k))
+    for i, v in enumerate((11, 14, 9, None)):
+        x = (i + .7) * dx
+        if v is None:
+            s.append(r"\draw[otOrange!85!black,line width=.8pt,dash pattern=on 3pt off 2pt] (%s,0) rectangle (%s,%s);" % (f(x - larg), f(x + larg), f(20 * u)))
+            s.append(r"\node[text=%s] at (%s,%s) {?};" % (ORANGE, f(x), f(10 * u)))
+        else:
+            s.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.7pt] (%s,0) rectangle (%s,%s);" % (f(x - larg), f(x + larg), f(v * u)))
+            s.append(r"\node[anchor=south,text=otInk,pt] at (%s,%s) {$%d$};" % (f(x), f(v * u + .06), v))
+        s.append(r"\node[anchor=north,text=otInk,pt] at (%s,-.08) {n° %d};" % (f(x), i + 1))
+    W = 4.1 * dx
+    s += [r"\draw[otMuted,line width=.6pt] (0,0) -- (%s,0);" % f(W), r"\draw[otMuted,line width=.6pt] (0,0) -- (0,%s);" % f(20.5 * u)]
+    return _tz(*s)
+
+
+def _tirelire():
+    s = [r"\draw[otNavy,line width=.9pt,fill=otSky!40,rounded corners=10pt] (0,0) rectangle (4.2,1.9);",
+         r"\draw[otNavy,line width=.9pt] (1.7,1.9) -- (2.5,1.9);",
+         r"\fill[otNavy] (1.8,1.84) rectangle (2.4,1.96);"]
+    for k, (x, y, t) in enumerate(((.65, .55, r"$2$ €"), (1.45, 1.25, r"$0{,}50$"), (2.2, .55, r"$2$ €"), (3.0, 1.2, r"$0{,}50$"), (3.55, .5, r"$0{,}50$"))):
+        fond = "otOrange!22" if "2$ " in t else "white"
+        s.append(r"\node[circle,draw=otNavy,fill=%s,line width=.7pt,minimum size=.75cm,inner sep=0pt,text=otInk,pt] at (%s,%s) {%s};" % (fond, f(x), f(y), t))
+    s.append(r"\node[anchor=north,text=otInk] at (2.1,-.12) {$40$ pièces, $50$ € en tout};")
+    return _tz(*s)
+
+
+def _frise_enonce():
+    k = .085
+    X = lambda a: a * k
+    H = .62
+    s = []
+    for (a, b, e, c) in ((0, 14, r"\frac{x}{6}", "otSky"), (14, 21, r"\frac{x}{12}", "otGreen!18"), (21, 33, r"\frac{x}{7}", "otSky"),
+                         (33, 38, "5", "otOrange!20"), (38, 80, r"\frac{x}{2}", "otGreen!18"), (80, 84, "4", "otOrange!20")):
+        s += [r"\fill[%s] (%s,0) rectangle (%s,%s);" % (c, f(X(a)), f(X(b)), f(H)),
+              r"\node[text=otInk,anchor=south] at (%s,%s) {$%s$};" % (f(X((a + b) / 2)), f(H + .12), e)]
+    s.append(r"\draw[barre] (0,0) rectangle (%s,%s);" % (f(X(84)), f(H)))
+    for a in (14, 21, 33, 38, 80):
+        s.append(r"\draw[barre] (%s,0) -- (%s,%s);" % (f(X(a)), f(X(a)), f(H)))
+    s += [r"\draw[accol] (%s,-.12) -- (0,-.12);" % f(X(84)),
+          r"\node[anchor=north,text=otInk] at (%s,-.42) {toute la vie : $x$ ans};" % f(X(42)),
+          r"\node[anchor=north,text=otMuted,pt] at (%s,-.95) {enfance, jeunesse, avant le mariage, $5$ ans, vie du fils, $4$ ans};" % f(X(42))]
+    return _tz(*s)
+
+
+FIGURES["tr_en2600"] = _membres("3x + 5", "20", r"on remplace $x$ dans chaque membre, séparément")
+FIGURES["tr_en2602"] = _inverses()
+FIGURES["tr_en2609"] = _programmes()
+FIGURES["tr_en2610"] = _partage380()
+FIGURES["tr_en2614"] = _forfaits()
+FIGURES["tr_en2617"] = _notes_enonce()
+FIGURES["tr_en2618"] = _tirelire()
+FIGURES["tr_en2620"] = _frise_enonce()
+
+
+# ---------------------------------------------------------------- cours
+def _cas():
+    s = _resol_corps([("3x + 5", "3x - 1"), ("5", "-1")], ["$-3x$"], fin=r"fausse : aucune solution", der=ORANGE, nom="a")
+    s.append(r"\begin{scope}[yshift=-2.5cm]")
+    s += _resol_corps([("3(x - 2)", "3x - 6"), ("3x - 6", "3x - 6"), ("-6", "-6")], ["!on développe", "$-3x$"],
+                      fin=r"toujours vraie : tous les nombres", nom="b")
+    s.append(r"\end{scope}")
+    return _tz(*s)
+
+
+FIGURES["tr_cours_membres"] = _membres("4x - 1", "2x + 5")
+FIGURES["tr_cours_tester"] = _test("4x - 1", "2x + 5", [("3", "11", "11", True), ("4", "15", "13", False)])
+FIGURES["tr_cours_resol"] = _resol([("7x - 5", "3x + 11"), ("4x - 5", "11"), ("4x", "16"), ("x", "4")], ["$-3x$", "$+5$", "$: 4$"])
+FIGURES["tr_cours_parentheses"] = _resol([("4(x - 3)", "2(x + 1) + 6"), ("4x - 12", "2x + 8"), ("2x - 12", "8"), ("2x", "20"), ("x", "10")],
+                                         ["!on développe, on réduit", "$-2x$", "$+12$", "$: 2$"])
+FIGURES["tr_cours_negatif"] = _resol([("8 - 3x", "x - 4"), ("8", "4x - 4"), ("12", "4x"), ("3", "x")], ["$+3x$", "$+4$", "$: 4$"])
+FIGURES["tr_cours_cas"] = _cas()
+FIGURES["tr_cours_virgules"] = _resol([(r"0{,}5x + 1{,}2", r"3{,}7"), ("5x + 12", "37"), ("5x", "25"), ("x", "5")], [r"$\times 10$", "$-12$", "$: 5$"])

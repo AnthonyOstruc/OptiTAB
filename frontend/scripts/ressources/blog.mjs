@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { marked } from 'marked'
 import { CLASSES } from './classes.mjs'
-import { SITE, absolu, appelsAction, e, filAriane } from './pages.mjs'
+import { SITE, absolu, appelsAction, blocRecherche, e, filAriane } from './pages.mjs'
 import { ORGANISATION, ariane } from './seo.mjs'
 import { slugifier } from './catalogue.mjs'
 
@@ -28,6 +28,47 @@ export const ANCIENNES_ADRESSES = [
 
 const SIGNATURE = 'l’équipe pédagogique OptiTAB'
 
+// ---------- Rubriques et pages de liste ----------
+// Chaque rubrique a sa page (/blog/rubrique/<slug>/), découpée en pages de
+// PAR_PAGE articles, comme la liste complète (/blog/articles/). Le blog peut
+// ainsi compter des milliers d'articles sans qu'aucune page ne s'alourdisse.
+// Une rubrique absente de cette liste reçoit quand même sa page (titre = son nom) :
+// lui ajouter ici un titre et une description pour le référencement.
+export const RUBRIQUES_BLOG = [
+  { nom: 'Méthode', slug: 'methode', titre: 'Méthodes pour progresser en maths', description: 'Organiser son travail, réviser un contrôle, calculer vite et juste : des méthodes concrètes pour progresser en maths, du primaire au lycée.' },
+  { nom: 'Brevet', slug: 'brevet', titre: 'Réussir le brevet de maths', description: 'Déroulé de l’épreuve, automatismes, planning de révision et exercices corrigés : tout pour préparer sereinement le brevet de maths.' },
+  { nom: 'Bac', slug: 'bac', titre: 'Réussir le bac de maths', description: 'Spécialité maths, épreuve anticipée de Première, automatismes : des méthodes et des plannings pour préparer le bac de maths.' },
+  { nom: 'Parents', slug: 'parents', titre: 'Accompagner son enfant en maths', description: 'Aider son enfant sans faire à sa place, choisir un soutien adapté, l’encourager au quotidien : des conseils concrets pour les parents.' },
+  { nom: 'Orientation', slug: 'orientation', titre: 'Orientation et choix en maths', description: 'Spécialité maths, maths expertes, maths complémentaires : comprendre les options pour bien choisir au lycée.' },
+  { nom: 'Primaire', slug: 'primaire', titre: 'Les maths à l’école primaire', description: 'Tables de multiplication, calcul mental, problèmes : des méthodes simples pour accompagner les élèves du CP au CM2.' },
+  { nom: 'Conseils', slug: 'conseils', titre: 'Conseils pratiques en maths', description: 'Matériel, outils et bonnes habitudes : des conseils pratiques pour travailler les maths dans de bonnes conditions.' }
+]
+const PAR_PAGE = 12
+// Adresses réservées aux pages du blog : aucun article ne peut les prendre.
+const SLUGS_RESERVES = new Set(['rubrique', 'articles', 'page', 'categorie', 'tag', 'recherche.json'])
+
+export const urlRubrique = (r, page = 1) => `${RACINE_BLOG}rubrique/${r.slug}/${page > 1 ? `page/${page}/` : ''}`
+export const urlArchive = (page = 1) => `${RACINE_BLOG}articles/${page > 1 ? `page/${page}/` : ''}`
+
+// Rubriques présentes (ordre de RUBRIQUES_BLOG), chacune avec ses articles du plus récent au plus ancien.
+export function rubriquesBlog(articles) {
+  const connues = new Map(RUBRIQUES_BLOG.map((r) => [r.nom, r]))
+  const groupes = new Map()
+  for (const a of articles) {
+    const nom = a.rubrique || 'Conseils'
+    if (!groupes.has(nom)) {
+      const r = connues.get(nom) || { nom, slug: slugifier(nom, 40), titre: nom, description: `Les articles du blog OptiTAB consacrés à : ${nom}.` }
+      groupes.set(nom, { ...r, articles: [] })
+    }
+    groupes.get(nom).articles.push(a)
+  }
+  const rang = (r) => {
+    const i = RUBRIQUES_BLOG.findIndex((x) => x.nom === r.nom)
+    return i === -1 ? 99 : i
+  }
+  return [...groupes.values()].sort((x, y) => rang(x) - rang(y))
+}
+
 const ICONES = {
   fleche: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   horloge: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -38,6 +79,7 @@ const ICONES = {
 const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[nom]}</svg>`
 
 const dateLongue = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const dateCourte = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 const sansBalises = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 // Typographie française : espace insécable avant ? ! : ; (jamais de signe seul
 // en début de ligne). Appliquée au texte seulement, pas aux balises.
@@ -105,6 +147,7 @@ export function lireArticles(dossier) {
     .filter((a) => !a.brouillon)
   const slugs = new Set(articles.map((a) => a.slug))
   if (slugs.size !== articles.length) throw new Error('Deux articles ont la même adresse')
+  for (const a of articles) if (SLUGS_RESERVES.has(a.slug)) throw new Error(`${a.slug} : adresse réservée aux pages du blog`)
   for (const a of articles) {
     for (const s of a.lireAussi) if (!slugs.has(s)) throw new Error(`${a.slug} : « lireAussi » vers un article inconnu (${s})`)
     for (const [, lien] of a.html.matchAll(/href="\/blog\/([^"/#]+)\/?/g)) {
@@ -112,7 +155,13 @@ export function lireArticles(dossier) {
     }
   }
   // Ordre : date de publication (plus récent d'abord), puis « ordre » si indiqué.
-  return articles.sort((a, b) => String(b.publie).localeCompare(String(a.publie)) || (a.ordre ?? 99) - (b.ordre ?? 99))
+  articles.sort((a, b) => String(b.publie).localeCompare(String(a.publie)) || (a.ordre ?? 99) - (b.ordre ?? 99))
+  // Chaque article connaît sa rubrique (nom, adresse, titre) pour ses liens.
+  for (const r of rubriquesBlog(articles)) {
+    const info = { nom: r.nom, slug: r.slug, titre: r.titre }
+    for (const a of r.articles) a.rub = info
+  }
+  return articles
 }
 
 // ---------- Morceaux de page ----------
@@ -174,17 +223,54 @@ function blocFaq(a) {
   </section>`
 }
 
+// Carte d'article : toute la carte mène à l'article (lien du titre étendu en CSS).
 function carte(a, { une = false, niveauTitre = 3 } = {}) {
   return `<article class="bl-card${une ? ' bl-card--une' : ''}">
-    ${a.image ? `<a href="${urlArticle(a)}" class="bl-card__img" tabindex="-1" aria-hidden="true"><img src="${a.image}" alt="" width="1200" height="630"${une ? '' : ' loading="lazy"'}></a>` : ''}
+    ${a.image ? `<div class="bl-card__img"><img src="${a.image}" alt="" width="1200" height="630"${une ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></div>` : ''}
     <div class="bl-card__body">
-      <p class="bl-card__rubrique">${e(a.rubrique || 'Conseils')}</p>
-      <h${niveauTitre} class="bl-card__titre"><a href="${urlArticle(a)}">${e(a.titre)}</a></h${niveauTitre}>
-      ${une ? `<p class="bl-card__desc">${e(a.description)}</p>` : ''}
-      <p class="bl-card__meta">${icone('horloge')}<span>${a.lecture} min de lecture</span></p>
-      ${une ? `<a class="rg-btn rg-btn--primary bl-card__cta" href="${urlArticle(a)}">Lire l’article ${icone('fleche')}</a>` : `<a class="bl-card__lire" href="${urlArticle(a)}" tabindex="-1" aria-hidden="true">Lire l’article ${icone('fleche')}</a>`}
+      <p class="bl-card__rubrique">${e(a.rub?.nom || a.rubrique || 'Conseils')}</p>
+      <h${niveauTitre} class="bl-card__titre"><a class="bl-card__lien" href="${urlArticle(a)}">${e(a.titre)}</a></h${niveauTitre}>
+      <p class="bl-card__desc">${e(a.description)}</p>
+      <p class="bl-card__meta">${icone('calendrier')}<time datetime="${a.modifie}">${dateCourte(a.modifie)}</time>${icone('horloge')}<span>${a.lecture} min de lecture</span></p>
+      ${une ? `<span class="rg-btn rg-btn--primary bl-card__cta" aria-hidden="true">Lire l’article ${icone('fleche')}</span>` : ''}
     </div>
   </article>`
+}
+
+// Rubriques : une rangée de pastilles, qui passe à la ligne (jamais de défilement caché).
+function navRubriques(rubs, total, actif) {
+  const lien = (href, texte, cle, n) => `<li><a href="${href}"${actif === cle ? ' aria-current="page"' : ''}>${e(texte)}${n !== undefined ? ` <span>${n}</span>` : ''}</a></li>`
+  return `<nav class="bl-rubs" aria-label="Rubriques du blog"><ul>
+      ${lien(RACINE_BLOG, 'À la une', 'accueil')}
+      ${lien(urlArchive(), 'Tous les articles', 'tous', total)}
+      ${rubs.map((r) => lien(urlRubrique(r), r.nom, r.slug, r.articles.length)).join('\n      ')}
+    </ul></nav>`
+}
+
+// Recherche dans les articles (titres, descriptions, mots-clés), chargée au premier usage.
+const rechercheBlog = () => blocRecherche({
+  index: `${RACINE_BLOG}recherche.json`,
+  libelle: 'Rechercher un article du blog',
+  placeholder: 'Brevet, fractions, calcul mental…',
+  vide: 'Aucun article ne correspond. Essayez un autre mot ou une rubrique.'
+})
+
+// Pagination : Précédent, 1 … 4 5 6 … 20, Suivant (des liens simples, lisibles par Google).
+function pagination(page, total, url) {
+  if (total <= 1) return ''
+  const numeros = [...new Set([1, total, page - 1, page, page + 1])].filter((n) => n >= 1 && n <= total).sort((x, y) => x - y)
+  const items = []
+  let avant = 0
+  for (const n of numeros) {
+    if (n - avant > 1) items.push('<li class="bl-pages__trou" aria-hidden="true">…</li>')
+    items.push(n === page ? `<li><span aria-current="page">${n}</span></li>` : `<li><a href="${url(n)}">${n}</a></li>`)
+    avant = n
+  }
+  return `<nav class="bl-pages" aria-label="Pages de la liste"><ul>
+    ${page > 1 ? `<li class="bl-pages__sens"><a href="${url(page - 1)}" rel="prev">← Précédent</a></li>` : ''}
+    ${items.join('')}
+    ${page < total ? `<li class="bl-pages__sens"><a href="${url(page + 1)}" rel="next">Suivant →</a></li>` : ''}
+  </ul></nav>`
 }
 
 // « D'autres articles pourraient vous intéresser » : ceux choisis dans
@@ -194,9 +280,9 @@ function carte(a, { une = false, niveauTitre = 3 } = {}) {
 function suggestions(a, articles) {
   const choisis = a.lireAussi.map((s) => articles.find((x) => x.slug === s)).filter(Boolean)
   const i = articles.indexOf(a)
-  const autres = articles
-    .map((_, k) => articles[(i + 1 + k) % articles.length])
-    .filter((x) => x.slug !== a.slug && !choisis.includes(x))
+  const suivants = articles.map((_, k) => articles[(i + 1 + k) % articles.length]).filter((x) => x.slug !== a.slug && !choisis.includes(x))
+  // D'abord ceux choisis, puis ceux de la même rubrique, puis les autres.
+  const autres = [...suivants.filter((x) => x.rub?.slug === a.rub?.slug), ...suivants.filter((x) => x.rub?.slug !== a.rub?.slug)]
   const liste = [...choisis, ...autres].slice(0, 3)
   if (!liste.length) return ''
   return `<section class="bl-suggestions" aria-labelledby="bl-suggestions-titre">
@@ -212,8 +298,8 @@ function suggestions(a, articles) {
 export function pageArticle(a, articles) {
   return `<header class="rg-chap bl-head">
   <div class="rg-wrap">
-    ${filAriane([['Accueil', '/'], ['Blog', RACINE_BLOG], [a.titreCourt || a.titre, urlArticle(a)]])}
-    <p class="rg-kicker">${e(a.rubrique || 'Conseils')}</p>
+    ${filAriane(arianeArticle(a))}
+    <p class="rg-kicker"><a class="bl-kicker-lien" href="${urlRubrique(a.rub)}">${e(a.rub.nom)}</a></p>
     <h1 class="rg-h1 bl-h1">${e(a.titre)}</h1>
     ${a.chapo ? `<p class="rg-lead bl-chapo">${e(a.chapo)}</p>` : ''}
     ${ligneAuteur(a)}
@@ -244,23 +330,97 @@ ${suggestions(a, articles)}
 <div class="rg-wrap">${appelsAction(null, null, 'blog_article')}</div>`
 }
 
-export function pageBlog(articles) {
-  const une = articles.find((a) => a.une) || articles[0]
-  const autres = articles.filter((a) => a !== une)
+const arianeArticle = (a) => [['Accueil', '/'], ['Blog', RACINE_BLOG], [a.rub.nom, urlRubrique(a.rub)], [a.titreCourt || a.titre, urlArticle(a)]]
+
+function enteteBlog({ ariane, kicker, titre, lead, rubs, total, actif }) {
   return `<header class="rg-chap bl-head bl-head--blog">
   <div class="rg-wrap">
-    ${filAriane([['Accueil', '/'], ['Blog', RACINE_BLOG]])}
-    <p class="rg-kicker">Le blog <span class="marque">OptiTAB</span></p>
-    <h1 class="rg-h1">Conseils et méthodes pour progresser en maths</h1>
-    <p class="rg-lead">Travailler un chapitre, préparer le brevet ou le bac, choisir un cours particulier, accompagner son enfant : des conseils concrets, écrits par des professeurs de maths.</p>
+    ${filAriane(ariane)}
+    <p class="rg-kicker">${kicker}</p>
+    <h1 class="rg-h1">${e(titre)}</h1>
+    ${lead ? `<p class="rg-lead">${e(lead)}</p>` : ''}
+    ${rechercheBlog()}
+    ${navRubriques(rubs, total, actif)}
   </div>
-</header>
+</header>`
+}
+
+export function pageBlog(articles) {
+  const rubs = rubriquesBlog(articles)
+  const une = articles.find((a) => a.une) || articles[0]
+  const derniers = articles.filter((a) => a !== une).slice(0, 6)
+  return `${enteteBlog({
+    ariane: [['Accueil', '/'], ['Blog', RACINE_BLOG]],
+    kicker: 'Le blog <span class="marque">OptiTAB</span>',
+    titre: 'Conseils et méthodes pour progresser en maths',
+    lead: 'Travailler un chapitre, préparer le brevet ou le bac, choisir un cours particulier, accompagner son enfant : des conseils concrets, écrits par des professeurs de maths.',
+    rubs, total: articles.length, actif: 'accueil'
+  })}
 <div class="rg-wrap bl-liste">
-  ${une ? carte(une, { une: true, niveauTitre: 2 }) : '<p class="bl-vide">Les premiers articles arrivent bientôt.</p>'}
-  ${autres.length ? `<section aria-labelledby="bl-autres"><h2 id="bl-autres" class="bl-liste__titre">Tous les articles</h2><div class="bl-grille">${autres.map((a) => carte(a)).join('')}</div></section>` : ''}
+  ${une ? `<section aria-label="À la une">${carte(une, { une: true, niveauTitre: 2 })}</section>` : '<p class="bl-vide">Les premiers articles arrivent bientôt.</p>'}
+  ${derniers.length ? `<section class="bl-sec" aria-labelledby="bl-derniers">
+    <div class="bl-sec__tete"><h2 id="bl-derniers">Derniers articles</h2><a href="${urlArchive()}">Tous les articles ${icone('fleche')}</a></div>
+    <div class="bl-grille">${derniers.map((a) => carte(a)).join('')}</div>
+  </section>` : ''}
+  ${rubs.length > 1 ? `<section class="bl-sec" aria-labelledby="bl-rubriques">
+    <div class="bl-sec__tete"><h2 id="bl-rubriques">Explorer par rubrique</h2></div>
+    <div class="bl-rubcards">${rubs.map((r) => `<article class="bl-rubcard">
+      <h3><a href="${urlRubrique(r)}">${e(r.titre)}</a></h3>
+      <p>${e(r.description)}</p>
+      <ul>${r.articles.slice(0, 3).map((a) => `<li><a href="${urlArticle(a)}">${e(a.titre)}</a></li>`).join('')}</ul>
+      <a class="bl-rubcard__tout" href="${urlRubrique(r)}">${r.articles.length > 1 ? `Les ${r.articles.length} articles` : 'Voir l’article'} ${icone('fleche')}</a>
+    </article>`).join('')}</div>
+  </section>` : ''}
   ${blocClasses({ classes: [] })}
 </div>
 <div class="rg-wrap">${appelsAction(null, null, 'blog_accueil')}</div>`
+}
+
+// Pages de liste : toutes les pages de « Tous les articles » et de chaque rubrique.
+// Renvoie { chemin, titre, description, contenu, jsonld, page } pour chacune.
+export function pagesListes(articles) {
+  const rubs = rubriquesBlog(articles)
+  const pages = []
+  const listes = [
+    { cle: 'tous', titre: 'Tous les articles du blog', description: 'Tous les articles du blog OptiTAB : méthodes de travail, brevet, bac, orientation et conseils aux parents pour progresser en maths.', lead: 'Du plus récent au plus ancien.', articles, url: urlArchive, ariane: [['Accueil', '/'], ['Blog', RACINE_BLOG], ['Tous les articles', urlArchive()]] },
+    ...rubs.map((r) => ({ cle: r.slug, titre: r.titre, description: r.description, lead: r.description, articles: r.articles, url: (n) => urlRubrique(r, n), ariane: [['Accueil', '/'], ['Blog', RACINE_BLOG], [r.nom, urlRubrique(r)]], kicker: e(r.nom) }))
+  ]
+  for (const liste of listes) {
+    const total = Math.max(1, Math.ceil(liste.articles.length / PAR_PAGE))
+    for (let page = 1; page <= total; page++) {
+      const morceau = liste.articles.slice((page - 1) * PAR_PAGE, page * PAR_PAGE)
+      const suffixe = page > 1 ? ` (page ${page})` : ''
+      const chemin = liste.url(page)
+      pages.push({
+        chemin,
+        page,
+        titre: `${liste.titre}${suffixe}`,
+        description: page > 1 ? `${liste.description} Page ${page} sur ${total}.` : liste.description,
+        contenu: `${enteteBlog({
+          ariane: page > 1 ? [...liste.ariane, [`Page ${page}`, chemin]] : liste.ariane,
+          kicker: liste.kicker || 'Le blog <span class="marque">OptiTAB</span>',
+          titre: `${liste.titre}${suffixe}`,
+          lead: page === 1 ? liste.lead : '',
+          rubs, total: articles.length, actif: liste.cle
+        })}
+<div class="rg-wrap bl-liste">
+  <p class="bl-compte">${liste.articles.length} article${liste.articles.length > 1 ? 's' : ''}${total > 1 ? ` · page ${page} sur ${total}` : ''}</p>
+  <div class="bl-grille">${morceau.map((a) => carte(a, { niveauTitre: 2 })).join('')}</div>
+  ${pagination(page, total, liste.url)}
+</div>
+<div class="rg-wrap">${appelsAction(null, null, `blog_${liste.cle}`)}</div>`,
+        jsonld: jsonldListe({ titre: `${liste.titre}${suffixe}`, description: liste.description, chemin, articles: morceau, ariane: page > 1 ? [...liste.ariane, [`Page ${page}`, chemin]] : liste.ariane })
+      })
+    }
+  }
+  return pages
+}
+
+// Index de la recherche du blog : [titre, rubrique, adresse, mots en plus]. Volontairement
+// court (titre + 5 mots-clés, sans la description) : il reste léger même avec des
+// milliers d'articles, et n'est chargé qu'au premier usage de la case.
+export function indexRechercheBlog(articles) {
+  return articles.map((a) => [a.titre, a.rub?.nom || 'Blog', urlArticle(a), (a.motsCles || []).slice(0, 5).join(' ')])
 }
 
 // ---------- Référencement ----------
@@ -284,7 +444,7 @@ export function jsonldArticle(a) {
       publisher: ORGA,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       isPartOf: { '@type': 'Blog', '@id': `${absolu(RACINE_BLOG)}#blog`, name: 'Le blog OptiTAB' },
-      articleSection: a.rubrique || 'Conseils',
+      articleSection: a.rub?.nom || a.rubrique || 'Conseils',
       keywords: (a.motsCles || []).join(', '),
       wordCount: a.mots,
       timeRequired: `PT${a.lecture}M`,
@@ -296,8 +456,32 @@ export function jsonldArticle(a) {
       '@type': 'FAQPage',
       mainEntity: a.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } }))
     } : null,
-    ariane([['Accueil', '/'], ['Blog', RACINE_BLOG], [a.titreCourt || a.titre, urlArticle(a)]])
+    ariane(arianeArticle(a))
   ].filter(Boolean)
+}
+
+// Pages de liste : une collection, avec seulement les articles de la page.
+function jsonldListe({ titre, description, chemin, articles, ariane: chemins }) {
+  const url = absolu(chemin)
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${url}#page`,
+      name: titre,
+      description,
+      url,
+      inLanguage: 'fr-FR',
+      isPartOf: { '@type': 'Blog', '@id': `${absolu(RACINE_BLOG)}#blog`, name: 'Le blog OptiTAB' },
+      publisher: ORGA,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: articles.length,
+        itemListElement: articles.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: absolu(urlArticle(a)), name: a.titre }))
+      }
+    },
+    ariane(chemins)
+  ]
 }
 
 export function jsonldBlog(articles) {
@@ -312,7 +496,9 @@ export function jsonldBlog(articles) {
       url: absolu(RACINE_BLOG),
       inLanguage: 'fr-FR',
       publisher: ORGA,
-      blogPost: articles.map((a) => ({
+      // Seulement les articles affichés sur l'accueil (à la une + derniers) : la
+      // page reste légère même avec des milliers d'articles.
+      blogPost: [articles.find((a) => a.une) || articles[0], ...articles.filter((a) => a !== (articles.find((x) => x.une) || articles[0])).slice(0, 6)].filter(Boolean).map((a) => ({
         '@type': 'BlogPosting',
         headline: a.titre,
         url: absolu(urlArticle(a)),
@@ -331,7 +517,7 @@ export function metaArticle(a) {
   return [
     `<meta property="article:published_time" content="${a.publie}T08:00:00+01:00">`,
     `<meta property="article:modified_time" content="${a.modifie}T08:00:00+01:00">`,
-    `<meta property="article:section" content="${e(a.rubrique || 'Conseils')}">`,
+    `<meta property="article:section" content="${e(a.rub?.nom || a.rubrique || 'Conseils')}">`,
     a.image ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${e(a.imageAlt || a.titre)}">` : ''
   ].filter(Boolean).join('\n') + '\n'
 }
@@ -375,5 +561,7 @@ ${a.faq.length ? `\n## Questions fréquentes\n\n${a.faq.map(([q, r]) => `### ${q
 
 export function llmsBlog(articles) {
   if (!articles.length) return ''
-  return `\n## Blog (conseils et méthodes)\n\n- [Le blog OptiTAB](${absolu(RACINE_BLOG)})\n${articles.map((a) => `- [${a.titre}](${absolu(urlArticle(a))}) : ${a.description} Version texte : ${absolu(urlArticle(a))}index.md`).join('\n')}\n`
+  const rubs = rubriquesBlog(articles)
+  const recents = articles.slice(0, 200)
+  return `\n## Blog (conseils et méthodes)\n\n- [Le blog OptiTAB](${absolu(RACINE_BLOG)})\n- [Tous les articles](${absolu(urlArchive())})\n${rubs.map((r) => `- [${r.titre}](${absolu(urlRubrique(r))}) : ${r.description}`).join('\n')}\n\n### Articles${articles.length > recents.length ? ` (les ${recents.length} plus récents)` : ''}\n\n${recents.map((a) => `- [${a.titre}](${absolu(urlArticle(a))}) : ${a.description} Version texte : ${absolu(urlArticle(a))}index.md`).join('\n')}\n`
 }

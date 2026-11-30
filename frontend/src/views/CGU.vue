@@ -2,7 +2,7 @@
   <LegalPage
     title="Conditions générales d’utilisation"
     intro="Les règles d’utilisation de la plateforme OptiTAB, que vous ayez un compte gratuit ou un abonnement."
-    updated="2 novembre 2026"
+    :updated="legalInfo.miseAJour"
   >
     <template #essentiel>
       <ul>
@@ -19,8 +19,8 @@
         <li><strong>{{ legalInfo.marque }}, la plateforme ou le service :</strong> le site {{ legalInfo.site }} et l’ensemble de ses fonctionnalités.</li>
         <li><strong>Utilisateur :</strong> toute personne qui navigue sur le site ou utilise le service.</li>
         <li><strong>Compte :</strong> espace personnel créé à l’inscription, qui donne accès au service.</li>
-        <li><strong>Abonnement ou pass :</strong> accès payant aux contenus d’un niveau, dans les conditions des <router-link to="/cgv">CGV</router-link>.</li>
-        <li><strong>Contenus :</strong> cours, fiches de synthèse, exercices et corrigés, quiz, figures, vidéos, textes et outils mis à disposition.</li>
+        <li><strong>Abonnement ou pass :</strong> accès payant à tous les contenus d’une classe, dans toutes ses matières, dans les conditions des <router-link to="/cgv">CGV</router-link>.</li>
+        <li><strong>Contenus :</strong> cours, fiches de synthèse, exercices et corrigés, figures, schémas, textes et outils mis à disposition.</li>
       </ul>
     </section>
 
@@ -37,8 +37,8 @@
     <section id="services">
       <h2>Services proposés</h2>
       <ul>
-        <li>Des cours, fiches de synthèse, exercices corrigés pas à pas et quiz, classés par niveau et par chapitre.</li>
-        <li>Un tableau de bord pour suivre sa progression.</li>
+        <li>Des cours, fiches de synthèse et exercices corrigés pas à pas en {{ matieresEnTexte }}, conformes aux programmes officiels et classés par classe et par chapitre.</li>
+        <li>Un tableau de bord pour suivre sa progression, et un espace parent pour suivre celle de son enfant.</li>
         <li>Des outils de calcul et un grapheur.</li>
         <li>Des cours particuliers en ligne, organisés sur demande avec un professeur.</li>
       </ul>
@@ -75,8 +75,7 @@
     <section id="contenu">
       <h2>Contenus que vous déposez</h2>
       <p>
-        Les contenus que vous déposez sur la plateforme, par exemple vos réponses ou vos copies de quiz, restent les
-        vôtres. Vous nous autorisez à les utiliser dans la seule mesure nécessaire au fonctionnement du service (correction,
+        Les contenus que vous déposez sur la plateforme, par exemple vos réponses aux exercices, restent les vôtres. Vous nous autorisez à les utiliser dans la seule mesure nécessaire au fonctionnement du service (correction,
         suivi de progression). Tout contenu illicite ou injurieux est interdit et peut être supprimé.
       </p>
     </section>
@@ -140,4 +139,5 @@
 <script setup>
 import LegalPage from '@/components/vitrine/LegalPage.vue'
 import { legalInfo } from '@/config/legalInfo'
+import { matieresEnTexte } from '@/config/vitrineContent'
 </script>

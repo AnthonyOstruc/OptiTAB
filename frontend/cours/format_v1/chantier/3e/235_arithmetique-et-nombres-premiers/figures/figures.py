@@ -252,11 +252,11 @@ def _q(v):
 
 
 def rencontres_voyants():
-    k = 8.0 / 462
+    k = 6.4 / 462  # 30/11 : 8 cm donnait 1 071 px, petits nombres illisibles sur téléphone
     s = [r"\begin{tikzpicture}"]
-    for y, pas, coul, nom in ((1.1, 42, "otNavy", "voyant 1 : $42$ s"), (0, 66, "otOrange!85!black", "voyant 2 : $66$ s")):
+    for y, pas, coul, nom in ((1.1, 42, "otNavy", r"voyant 1\\$42$ s"), (0, 66, "otOrange!85!black", r"voyant 2\\$66$ s")):
         s.append(r"\draw[otMuted,line width=.6pt,-{Stealth[length=2mm]}] (0,%s) -- (%s,%s);" % (_q(y), _q(462 * k + .5), _q(y)))
-        s.append(r"\node[anchor=east,text=%s,font=\small] at (-.15,%s) {%s};" % (coul, _q(y), nom))
+        s.append(r"\node[anchor=east,text=%s,font=\small,align=right] at (-.15,%s) {%s};" % (coul, _q(y), nom))
         t = 0
         while t <= 462:
             fin = t in (0, 462)
@@ -267,7 +267,7 @@ def rencontres_voyants():
     s.append(r"\draw[otGreenDark,line width=.9pt,dash pattern=on 3pt off 2pt] (%s,-.35) -- (%s,1.45);" % (_q(462 * k), _q(462 * k)))
     s.append(r"\node[anchor=south,text=otGreenDark] at (%s,1.5) {$462$ s};" % _q(462 * k))
     s.append(r"\node[anchor=south,text=otGreenDark] at (0,1.5) {$0$};")
-    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.5) {première rencontre : le plus petit multiple commun de $42$ et $66$,\\$462 = 11 \times 42 = 7 \times 66$};" % _q(231 * k))
+    s.append(r"\node[anchor=north,text=otGreenDark,align=center] at (%s,-.5) {première rencontre : le plus petit\\multiple commun de $42$ et $66$,\\[2pt]$462 = 11 \times 42 = 7 \times 66$};" % _q(231 * k))
     s.append(r"\end{tikzpicture}")
     return "\n".join(s)
 

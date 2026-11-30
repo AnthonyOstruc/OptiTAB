@@ -110,3 +110,13 @@ Consigne : de la 3e au CE2, un peu plus d'images et un peu moins de texte à cha
 - 29/11 18 h 18 : **237 Équations** — transition faite, doublon 2218 retiré. 20 exercices. Suivant : 238.
 - 29/11 18 h 28 : **238 Proportionnalité et pourcentages** — transition faite, doublons 2241, 2246, 2239 retirés. 18 exercices. Suivant : 239.
 - 29/11 18 h 39 : **239 Grandeurs et mesures** — transition faite, doublon 2265 retiré. 20 exercices. Suivant : 240.
+- 29/11 18 h 52 : **240 Notion de fonction** — transition faite, doublons 2281 et 2283 retirés. 19 exercices. Suivant : 241.
+- 29/11 19 h 02 : **241 Fonctions linéaires et affines** — transition faite, doublons 2308, 2313, 2310, 2314 retirés. 17 exercices. Suivant : 242.
+- 29/11 19 h 10 : **242 Statistiques** — transition faite, doublons 2317, 2324, 2328, 2331, 2333 retirés. 16 exercices. Suivant : 243.
+- 29/11 19 h 18 : **243 Probabilités** — transition faite, doublons 2341, 2344, 2353, 2354 retirés. 17 exercices. Suivant : 244.
+- 29/11 19 h 23 : **244 Théorème de Pythagore** — transition faite, doublons 2372, 2371, 2374 retirés. 18 exercices. Suivant : 245.
+- 29/11 19 h 41 : 246 Transformations du plan : doublon 2411 retiré (20 exercices), 19 schémas de corrigés, méthode + erreur fréquente partout, 8 « À retenir ».
+- 29/11 19 h 54 : 247 Géométrie dans l'espace : doublons 2435 et 2433 retirés (20 exercices), 24 schémas de corrigés, méthode + erreur fréquente partout, 8 « À retenir ».
+- 29/11 20 h 06 : 248 Algorithmique et programmation : doublons 2443, 2455, 2454 retirés (18 exercices), 14 schémas de corrigés, méthode + erreur fréquente partout, cours et fiche allégés.
+- 29/11 20 h 18 : 250 Raisonner et démontrer : doublons 2496 et 2497 retirés (19 exercices), 15 schémas de corrigés, 5 énoncés illustrés, 2 schémas de cours, cours et corrigés allégés.
+- 29/11 08 h 14 : 253 Sujets type brevet : 233 questions complétées, 60 schémas de corrigés, cours (8 schémas) et fiche (4 images) allégés ; aucun doublon (10 sujets distincts).

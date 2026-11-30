@@ -472,13 +472,13 @@ FIGURES["boite_corrige"] = G(P80, B80 + r"""
 """, "$x$ (cm)", "volume (cm³)")
 
 # =============================================================== 2681 rentabilité
-P81 = (r"width=6.6cm, height=5.2cm, xmin=0, xmax=106, ymin=0, ymax=960, xtick=" + lst(10, 100, 10)
+P81 = (r"width=5.8cm, height=5.2cm, xmin=0, xmax=106, ymin=0, ymax=960, xtick=" + lst(10, 100, 10)
        + r", xticklabels={,20,,40,,60,,80,,100}, ytick=" + lst(100, 900, 100) + r", minor y tick num=1")
 B81 = r"""
   \addplot[courbe, domain=0:100] {200+5*x};
   \addplot[courbeB, domain=0:100] {9*x};
   \node[bleu,anchor=south east] at (axis cs:28,345) {coût};
-  \node[orange,anchor=north west] at (axis cs:30,240) {recette};
+  \node[orange,anchor=north west] at (axis cs:24,170) {recette};
 """
 FIGURES["rentabilite_enonce"] = G(P81, B81, "nombre de bols", "montant (€)")
 FIGURES["rentabilite_corrige"] = G(P81, B81 + r"""
@@ -548,3 +548,148 @@ def allure():
 
 
 FIGURES["cours_allure"] = allure()
+
+
+# ================================================================== TRANSITION TEXTE -> IMAGES (30/11)
+VERTD = "otGreenDark"
+
+
+def _chemin(pts, c="otGreenDark"):
+    return r"\draw[%s,line width=2.6pt,line join=round] " % c + " -- ".join("(axis cs:%g,%g)" % p for p in pts) + ";"
+
+
+def _segment(x0, y0, x1, y1, c="otGreenDark"):
+    return r"\draw[%s,line width=2.6pt] (axis cs:%g,%g) -- (axis cs:%g,%g);" % (c, x0, y0, x1, y1)
+
+
+# 2663 température
+FIGURES["tr2663_q1"] = G(P63, B63 + r"\lirev{9}{6} \pv{9}{6} \node[vert,anchor=north west] at (axis cs:9.4,5.6) {$9$ h : $6$ °C};", "heure (h)", "température (°C)")
+FIGURES["tr2663_q2"] = G(P63, B63 + r"""\pv{15}{14} \pv{6}{1}
+  \node[vert,anchor=south] at (axis cs:15,14.35) {max : $14$ °C à $15$ h};
+  \node[orange,anchor=west] at (axis cs:6.7,1.2) {min : $1$ °C à $6$ h};""", "heure (h)", "température (°C)")
+FIGURES["tr2663_q4"] = G(P63, B63 + _chemin([(0, 4), (3, 2), (6, 1)], "otOrange!85!black") + _chemin([(6, 1), (9, 6), (12, 12), (15, 14)]) + _chemin([(15, 14), (18, 10), (21, 7), (24, 5)], "otOrange!85!black") + r"""
+  \node[vert,anchor=south east] at (axis cs:10.3,8.6) {monte};
+  \node[orange,anchor=south] at (axis cs:2.8,4.4) {descend};
+  \node[orange,anchor=south west] at (axis cs:20,9.3) {descend};""", "heure (h)", "température (°C)")
+FIGURES["tr2663_q6"] = G(P63, B63 + r"""\draw[niveau] (axis cs:0,10) -- (axis cs:24,10);
+  \lirex{11}{10} \lirex{18}{10} \pv{11}{10} \pv{18}{10}
+  \draw[otGreenDark,line width=2.6pt] (axis cs:11,0) -- (axis cs:18,0);
+  \node[vert,anchor=south] at (axis cs:14.5,15.2) {au-dessus de $10$ °C : de $11$ h à $18$ h, soit $7$ h};""", "heure (h)", "température (°C)")
+
+# 2664 carré : la droite par l'origine et la courbe
+FIGURES["tr2664_q4"] = G(P64, r"""
+  \addplot[courbe, domain=0:5.4] {4*x};
+  \addplot[courbeB, domain=0:5.2] {x^2};
+  \node[bleu,anchor=south east,align=right] at (axis cs:2.5,11) {$P$ : droite par\\l'origine};
+  \node[orange,anchor=north west,align=left] at (axis cs:2.9,6) {$A$ : pas une\\droite};""", "côté $c$ (cm)", "")
+
+# 2665 plante
+FIGURES["tr2665_q3"] = G(P65, B65 + r"\draw[niveau] (axis cs:0,15) -- (axis cs:5,15); \lirex{5}{15} \pv{5}{15} \node[vert,anchor=north west] at (axis cs:5.2,14.6) {$15$ cm : $5$ semaines};", "semaines", "hauteur (cm)")
+
+
+def _croissance():
+    vals = [1, 2, 3, 4, 3, 2, 1, .5]
+    s = [r"\begin{tikzpicture}[line cap=round]"]
+    for k, v in enumerate(vals):
+        x = k * .62
+        s += [r"\filldraw[fill=otGreen!35,draw=otGreenDark,line width=.7pt] (%g,0) rectangle (%g,%g);" % (x, x + .46, v * .55),
+              r"\node[anchor=south,text=otInk,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%g,%g) {$%s$};" % (x + .23, v * .55 + .03, ("%g" % v).replace(".", "{,}")),
+              r"\node[anchor=north,text=otMuted,font=\otRegular\fontsize{8}{9}\selectfont] at (%g,-.06) {%d};" % (x + .23, k + 1)]
+    s += [r"\draw[otMuted,line width=.6pt] (-.1,0) -- (%g,0);" % (8 * .62),
+          r"\node[anchor=north,text=otMuted,font=\otRegular\fontsize{8.5}{10}\selectfont] at (2.4,-.45) {semaine ; croissance en cm};",
+          r"\node[anchor=west,text=otGreenDark] at (5.2,1.6) {la plus forte : semaine $4$};",
+          r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr2665_q4"] = _croissance()
+
+# 2666 baignoire
+FIGURES["tr2666_q1"] = G(P66, B66 + r"\lirev{10}{30} \pv{10}{30} \node[vert,anchor=north west] at (axis cs:10.8,28) {$10$ min : $30$ cm};", "temps (min)", "hauteur d'eau (cm)")
+FIGURES["tr2666_q4"] = G(P66, B66 + _segment(12, 38, 24, 38) + r"\node[vert,anchor=south] at (axis cs:18,38.6) {bain : $24 - 12 = 12$ min};", "temps (min)", "hauteur d'eau (cm)")
+FIGURES["tr2666_q6"] = G(P66, B66 + r"""\draw[niveau] (axis cs:0,15) -- (axis cs:36,15);
+  \lirex{5}{15} \lirex{34}{15} \pv{5}{15} \pv{34}{15}
+  \node[vert,anchor=north,align=center] at (axis cs:20,13.4) {$15$ cm : à $5$ min\\et à $34$ min};""", "temps (min)", "hauteur d'eau (cm)")
+
+# 2669 vitesse
+FIGURES["tr2669_q1"] = G(P69, B69 + _segment(10, 50, 40, 50) + r"\node[vert,anchor=north] at (axis cs:25,47.5) {maximum : $50$ km/h};", "temps (s)", "vitesse (km/h)")
+FIGURES["tr2669_q4"] = G(P69, B69 + _segment(40, 50, 50, 0, "otOrange!85!black") + r"\node[orange,anchor=west] at (axis cs:46,33) {freinage};", "temps (s)", "vitesse (km/h)")
+FIGURES["tr2669_q5"] = G(P69, B69 + r"\draw[niveau] (axis cs:0,25) -- (axis cs:5,25); \lirex{5}{25} \pv{5}{25} \node[vert,anchor=north west] at (axis cs:6,22) {$25$ km/h à $5$ s};", "temps (s)", "vitesse (km/h)")
+
+# 2670 récipients
+FIGURES["tr2670_q4"] = G(P70, B70 + r"\liry{1200}{15} \lirex{1200}{15} \pv{1200}{15} \node[vert,anchor=south west] at (axis cs:1230,.6) {$1\,200$ cm³};", "volume (cm³)", "hauteur (cm)")
+FIGURES["tr2670_q5"] = G(P70, B70 + r"\liry{200}{10} \lirex{200}{10} \pv{200}{10} \node[vert,anchor=north west] at (axis cs:230,9) {$200$ cm³};", "volume (cm³)", "hauteur (cm)")
+
+# 2671 course
+FIGURES["tr2671_q1"] = G(P71, B71 + r"\lirev{50}{200} \pv{50}{200} \node[vert,anchor=west] at (axis cs:62,35) {$200$ m en $50$ s : $4$ m/s};", "temps (s)", "distance (m)")
+FIGURES["tr2671_q2"] = G(P71, B71 + r"\pv{20}{0} \draw[otOrange!85!black,line width=.5pt] (axis cs:21,3) -- (axis cs:44,36); \node[orange,anchor=west] at (axis cs:45,40) {Ben part à $20$ s};", "temps (s)", "distance (m)")
+
+# 2672 population
+FIGURES["tr2672_q2"] = G(P72, B72 + r"\lirev{50}{16} \pv{50}{16} \node[vert,anchor=south west,align=left] at (axis cs:51,1.5) {$2000$ :\\$16$ milliers};", "années après 1950", "habitants (milliers)")
+FIGURES["tr2672_q4"] = G(P72, B72 + _segment(40, 17, 50, 16, "otOrange!85!black") + r"\node[orange,anchor=south] at (axis cs:45,18) {baisse};", "années après 1950", "habitants (milliers)")
+
+# 2673, 2674, 2676 à 2683
+FIGURES["tr2673_q6"] = G(P73, B73 + r"""\draw[niveau] (axis cs:0,16) -- (axis cs:9.6,16);
+  \lirex{2}{16} \lirex{8}{16} \pv{2}{16} \pv{8}{16}
+  \node[vert,anchor=north] at (axis cs:5,14.6) {$x = 2$ ou $x = 8$};""", "largeur $x$ (cm)", "aire (cm²)")
+FIGURES["tr2674_q5"] = G(P74, r"""
+  \fill[otGreen!15] (axis cs:0,0) rectangle (axis cs:5,30);
+  \fill[otOrange!12] (axis cs:5,0) rectangle (axis cs:11.6,30);""" + B74 + r"""
+  \lirev{5}{15} \pv{5}{15}
+  \node[vert,anchor=north] at (axis cs:2.5,29.5) {A moins cher};
+  \node[orange,anchor=south] at (axis cs:9,3) {B moins cher};""", "durée (h)", "prix (€)")
+FIGURES["tr2676_q5"] = G(P76, r"\addplot[courbe, domain=0:122, samples=100] {x^2/200};" + r"""
+  \liry{89.44}{40} \lirex{89.44}{40} \pv{89.44}{40}
+  \node[vert,anchor=north west] at (axis cs:91,37) {environ $90$ km/h};""", "vitesse (km/h)", "distance de freinage (m)")
+FIGURES["tr2677_q2"] = G(P77, B77 + _segment(15, 4, 25, 4) + _segment(45, 9, 60, 9) + r"""
+  \node[vert,anchor=south] at (axis cs:20,4.3) {arrêt};
+  \node[vert,anchor=north] at (axis cs:52.5,8.7) {arrêt};""", "temps (min)", "distance à la maison (km)")
+FIGURES["tr2677_q5"] = G(P77, B77 + _segment(60, 9, 90, 0, "otOrange!85!black") + r"\node[orange,anchor=west,align=left] at (axis cs:76,6.5) {retour :\\$9$ km en $30$ min};", "temps (min)", "distance à la maison (km)")
+FIGURES["tr2678_q6"] = G(P78, B78 + r"\liry{12}{2.2} \lirex{12}{2.2} \pv{12}{2.2} \node[vert,anchor=north west] at (axis cs:12.6,2.1) {environ $12$ m};", "profondeur (m)", "pression (bar)")
+FIGURES["tr2680_q6"] = G(P80, B80 + r"""\draw[niveau] (axis cs:0,500) -- (axis cs:6.2,500);
+  \lirex{1.9}{500} \lirex{5}{500} \pv{1.9}{500} \pv{5}{500}
+  \node[vert,anchor=south] at (axis cs:3.4,620) {$x \approx 1{,}9$ ou $x = 5$};""", "$x$ (cm)", "volume (cm³)")
+FIGURES["tr2682_q2"] = G(P82, B82 + r"\pv{35}{180} \node[vert,anchor=south] at (axis cs:35,183) {maximum : $180$ à $35$ min};", "temps (min)", "battements par minute")
+FIGURES["tr2682_q6"] = G(P82, B82 + _chemin([(35, 180), (40, 120), (45, 90)], "otOrange!85!black") + r"\node[orange,anchor=west,align=left] at (axis cs:41,172) {$-90$ en $10$ min :\\$9$ par minute};", "temps (min)", "battements par minute")
+FIGURES["tr2683_q4"] = G(P83, B83 + r"""\draw[otOrange!85!black,line width=1.6pt] (axis cs:1,0) -- (axis cs:1,3);
+  \pv{1}{3.4}
+  \node[orange,anchor=west] at (axis cs:1.15,1.3) {mains : $3$ m};
+  \node[vert,anchor=north west] at (axis cs:1.25,3.15) {ballon : $3{,}4$ m};""", "distance (m)", "hauteur (m)")
+FIGURES["tr2683_q6"] = G(P83, B83 + r"\pv{9}{0.2} \node[vert,anchor=south west,align=left] at (axis cs:5.2,.25) {vers $9$ m :\\$h \approx 0{,}2$ m};", "distance (m)", "hauteur (m)")
+
+# cours
+FIGURES["tr_cours_carre"] = (r"\begin{tikzpicture}[line cap=round]" + "\n"
+    + "\n".join(r"\filldraw[fill=otSky,draw=otNavy,line width=.8pt] (%g,0) rectangle (%g,%g); \node[anchor=north,text=otInk,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%g,-.08) {$c = %d$}; \node[text=otGreenDark,font=\otRegular\fontsize{8.5}{10}\selectfont] at (%g,%g) {$%d$};"
+                % (x, x + c * .4, c * .4, x + c * .2, c, x + c * .2, c * .2, c * c)
+                for x, c in ((0, 1), (.9, 2), (2.2, 3), (3.9, 4)))
+    + "\n" + r"\node[anchor=west,text=otGreenDark] at (5.7,.9) {aire $A = c^2$};" + "\n" + r"\end{tikzpicture}")
+
+
+def _tableur():
+    s = [r"\begin{tikzpicture}[line cap=round]",
+         r"\node[draw=otNavy,fill=white,line width=.7pt,anchor=west,minimum width=5.2cm,inner sep=3pt,font=\ttfamily\small] at (0,.55) {B2 \quad =5+2*A2};"]
+    rows = [("", "A", "B"), ("1", "t", "V"), ("2", "0", "5"), ("3", "1", "7"), ("4", "2", "9"), ("5", "3", "11")]
+    for i, (n, a, b) in enumerate(rows):
+        y = -.45 * i
+        for j, (txt, w, x) in enumerate(((n, .5, 0), (a, 1.2, .5), (b, 1.2, 1.7))):
+            hdr = i == 0 or j == 0
+            fond = "otSky" if hdr else ("otGreen!25" if (i, j) == (2, 2) else "white")
+            s.append(r"\filldraw[fill=%s,draw=otNavy!50,line width=.5pt] (%g,%g) rectangle (%g,%g);" % (fond, x, y, x + w, y - .45))
+            s.append(r"\node[text=otInk,font=\small] at (%g,%g) {%s};" % (x + w / 2, y - .225, txt))
+    s += [r"\node[anchor=west,text=otMuted,font=\otRegular\fontsize{8.5}{10}\selectfont,align=left] at (3.2,-1.2) {on écrit la formule en B2,\\puis on l'étire vers le bas};",
+          r"\end{tikzpicture}"]
+    return "\n".join(s)
+
+
+FIGURES["tr_cours_tableur"] = _tableur()
+P_V = (r"width=6.2cm, height=4.8cm, xmin=0, xmax=10.8, ymin=0, ymax=27, xtick=" + lst(1, 10, 1)
+       + r", ytick=" + lst(5, 25, 5) + r", minor y tick num=4")
+B_V = r"\addplot[courbe, domain=0:10] {5+2*x};"
+FIGURES["tr_cours_lire"] = G(P_V, B_V + r"\lirev{4}{13} \pv{4}{13} \node[vert,anchor=north west] at (axis cs:4.3,12) {pour $t = 4$ : $V = 13$};", "$t$ (min)", "$V$ (m³)")
+FIGURES["tr_cours_antecedent"] = G(P_V, B_V + r"\liry{6}{17} \lirex{6}{17} \pv{6}{17} \node[vert,anchor=north west] at (axis cs:6.3,16) {$V = 17$ pour $t = 6$};", "$t$ (min)", "$V$ (m³)")
+FIGURES["tr_cours_variations"] = G(P63, B63 + _chemin([(0, 4), (3, 2), (6, 1)], "otOrange!85!black") + _chemin([(6, 1), (9, 6), (12, 12), (15, 14)]) + _chemin([(15, 14), (18, 10), (21, 7), (24, 5)], "otOrange!85!black") + r"""
+  \pv{15}{14} \pv{6}{1}
+  \node[vert,anchor=south] at (axis cs:15,14.35) {maximum};
+  \node[orange,anchor=west] at (axis cs:6.7,1.2) {minimum};
+  \node[vert,anchor=south east] at (axis cs:10.3,8.6) {croissante};
+  \node[orange,anchor=south west] at (axis cs:20,9.3) {décroissante};""", "heure (h)", "température (°C)")

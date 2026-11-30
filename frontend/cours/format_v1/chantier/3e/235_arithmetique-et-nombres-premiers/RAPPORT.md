@@ -43,3 +43,8 @@ méthode + étape ajoutées (2145 Q2, 2146 Q2, 2196 Q1, 2156 Q4) ; justification
 
 ## Transition texte → images — 29/11 17 h 57
 Dosage 3e atteint : 0,31 image par question (18 schémas ajoutés aux corrigés), 65 % des énoncés illustrés (9 ajoutés), 8 figures au cours (division euclidienne sur une droite, critères de divisibilité, fraction irréductible par facteurs), 2 images à la fiche. Méthode, étapes et erreur fréquente à chaque question ; 7 « À retenir » ; corrigés allégés à 518 caractères par question ; 3 erreurs fréquentes hors sujet remplacées (2141 Q4, 2158 Q5, 2195 Q5). Retirés car en double : 2144 (= 2147), 2191 (= 2195), 2154 (= 2196), 2156 (= 2159). 17 exercices. Programme vérifié : multiples, diviseurs, division euclidienne, critères, nombres premiers, décomposition, fractions irréductibles, partages et rencontres, tableur. Contrôles : 103 + 93.
+
+## Revue des schémas du 30/11
+
+- cours_rencontres : figure resserrée (1 071 px → 836 px), petits nombres lisibles sur téléphone.
+- Recompilé, contrôlé (détecteur + vue), republié le 30/11.

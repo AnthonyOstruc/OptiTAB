@@ -89,17 +89,10 @@ const routes = [
     name: 'ExercicesCorrigesLanding',
     component: () => import('@/views/GoogleAdsLanding.vue')
   },
-  {
-    path: '/diagnostic-maths-gratuit',
-    name: 'DiagnosticLanding',
-    component: () => import('@/views/DiagnosticLanding.vue')
-  },
-  {
-    path: '/diagnostic-merci',
-    name: 'DiagnosticMerci',
-    component: () => import('@/views/DiagnosticMerci.vue'),
-    meta: { robots: 'noindex,nofollow' }
-  },
+  // Page « Diagnostic gratuit » supprimée le 2026-11-30 (jugée inutile par le
+  // propriétaire) : ses anciennes adresses mènent à l'accueil.
+  { path: '/diagnostic-maths-gratuit', redirect: '/' },
+  { path: '/diagnostic-merci', redirect: '/' },
   // Ressources gratuites : pages statiques (scripts/ressources). Toutes les
   // rubriques (maths, physique-chimie, formulaires, tables, bac…) passent par
   // cette route ; les anciennes adresses ci-dessous, plus précises, gardent leur

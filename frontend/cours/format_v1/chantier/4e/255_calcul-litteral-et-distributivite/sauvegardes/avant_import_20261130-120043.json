@@ -1,0 +1,775 @@
+{
+ "notion": 255,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\4e\\255_calcul-litteral-et-distributivite",
+ "date": "2026-11-30T12:00:42",
+ "cours": [
+  {
+   "id": 250,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Écrire une expression littérale et calculer sa valeur en remplaçant la lettre par un nombre.\n- Réduire une expression (somme ou produit).\n- Développer avec la simple distributivité et supprimer des parenthèses.\n- Factoriser une expression à l'aide d'un facteur commun.\n- Développer et réduire un produit $(a + b)(c + d)$ avec la double distributivité.\n- Traduire un programme de calcul et prouver qu'une égalité est vraie ou fausse.\n:::\n\n## I. Expressions littérales\n\n::: definition\nUne **expression littérale** est une expression qui contient une ou plusieurs lettres. Chaque lettre désigne un nombre, qui peut varier.\n:::\n\n::: notation Conventions d'écriture\n- On peut supprimer le signe $\\times$ devant une lettre ou une parenthèse : $3 \\times x = 3x$ ; $2 \\times (x + 1) = 2(x + 1)$ ; $a \\times b = ab$.\n- $x \\times x$ s'écrit $x^2$ (« $x$ au carré ») et $x \\times x \\times x$ s'écrit $x^3$.\n- $1 \\times x = x$ et $0 \\times x = 0$.\n- Dans un produit, on écrit le nombre en premier : $x \\times 4 = 4x$.\n:::\n\n::: methode Traduire une phrase par une expression\nOn repère la **dernière opération** effectuée : elle donne la nature de l'expression (une somme, une différence, un produit, un carré).\n:::\n\n::: exemple\n- « Le triple de $x$, diminué de $5$ » : la dernière opération est une soustraction, donc $3x - 5$.\n- « Le triple de la différence de $x$ et de $5$ » : la dernière opération est un produit, donc $3(x - 5)$.\n:::\n\n::: methode Calculer la valeur d'une expression\n1. On remplace la lettre par sa valeur, **entre parenthèses** si elle est négative.\n2. On rétablit les signes $\\times$ sous-entendus.\n3. On respecte les priorités : puissances, puis produits, puis sommes et différences.\n:::\n\n::: exemple Calculer $E = 5x^2 - 3x + 1$ pour $x = -2$\n$$\n\\begin{aligned}\nE &= 5 \\times (-2)^2 - 3 \\times (-2) + 1 \\\\\n&= 5 \\times 4 + 6 + 1 \\\\\n&= 27\n\\end{aligned}\n$$\n:::\n\n::: attention\n- $(-2)^2 = (-2) \\times (-2) = 4$, mais $-2^2 = -(2 \\times 2) = -4$ : sans parenthèses, le carré ne porte que sur $2$.\n- $3x$ pour $x = 5$ vaut $3 \\times 5 = 15$, et non $35$ : le signe $\\times$ est sous-entendu.\n:::\n\n## II. Réduire une expression\n\n::: definition\n- Les **termes** d'une somme sont les nombres que l'on additionne ou soustrait : $4x^2 - 3x + 7$ a trois termes, $4x^2$, $-3x$ et $7$.\n- **Réduire** une expression, c'est l'écrire avec le moins de termes possible, en regroupant les termes de même nature : les termes en $x^2$, les termes en $x$, les nombres.\n:::\n\n::: exemple Réduire $A = 6x - 4 + 2x^2 - 9x + 7$\nOn regroupe les termes de même nature :\n$$\n\\begin{aligned}\nA &= 2x^2 + (6x - 9x) + (-4 + 7) \\\\\n&= 2x^2 - 3x + 3\n\\end{aligned}\n$$\n:::\n\n::: exemple Réduire un produit\nOn multiplie les nombres entre eux, puis les lettres entre elles :\n$$4x \\times 5x = 4 \\times 5 \\times x \\times x = 20x^2$$\n:::\n\n::: attention\n- $x + x = 2x$, alors que $x \\times x = x^2$.\n- $3x + 2$ ne se réduit pas : un terme en $x$ et un nombre ne s'ajoutent pas.\n- $2x^2 + 3x$ ne se réduit pas non plus : les termes en $x^2$ et en $x$ ne sont pas de même nature.\n:::\n\n## III. Développer avec la simple distributivité\n\n::: definition\n**Développer** une expression, c'est transformer un produit en une somme (ou une différence).\n:::\n\n::: propriete Simple distributivité\nPour tous nombres $k$, $a$ et $b$ :\n$$k(a + b) = ka + kb$$\n$$k(a - b) = ka - kb$$\n:::\n\nL'aire du grand rectangle, $k(a + b)$, est égale à la somme des aires des deux petits rectangles, $ka + kb$.\n\n[IMAGE_1]\n\n::: exemple\n$$\n\\begin{aligned}\n4(3x - 2) &= 4 \\times 3x - 4 \\times 2 \\\\\n&= 12x - 8\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\nx(2x + 7) &= x \\times 2x + x \\times 7 \\\\\n&= 2x^2 + 7x\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n-3(2x - 5) &= -3 \\times 2x - 3 \\times (-5) \\\\\n&= -6x + 15\n\\end{aligned}\n$$\n:::\n\n::: propriete Supprimer des parenthèses\n- Des parenthèses précédées du signe « $+$ » se suppriment sans rien changer : $+(a - b) = a - b$.\n- Des parenthèses précédées du signe « $-$ » se suppriment en changeant le signe de **chaque** terme : $-(a - b) = -a + b$.\n:::\n\n::: exemple Développer et réduire $B = 9 - (4x - 1) + 2(x + 3)$\n$$\n\\begin{aligned}\nB &= 9 - 4x + 1 + 2x + 6 \\\\\n&= -2x + 16\n\\end{aligned}\n$$\n:::\n\n::: attention\n- $3(x + 5) = 3x + 15$, et non $3x + 5$ : le facteur $3$ multiplie **chaque** terme de la parenthèse.\n- $-2(x - 4) = -2x + 8$ : le produit $(-2) \\times (-4)$ est positif.\n:::\n\n## IV. Factoriser avec un facteur commun\n\n::: definition\n**Factoriser** une expression, c'est transformer une somme (ou une différence) en un produit. C'est l'opération inverse du développement :\n$$ka + kb = k(a + b)$$\n$$ka - kb = k(a - b)$$\n:::\n\n::: methode Factoriser\n1. Écrire chaque terme comme un produit, pour faire apparaître un **facteur commun** (un nombre, une lettre ou les deux).\n2. Écrire ce facteur commun devant une parenthèse qui contient ce qui reste de chaque terme.\n3. Contrôler en redéveloppant : on doit retrouver l'expression de départ.\n:::\n\n::: exemple\n$$\n\\begin{aligned}\n6x + 21 &= 3 \\times 2x + 3 \\times 7 \\\\\n&= 3(2x + 7)\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n5x^2 - 4x &= x \\times 5x - x \\times 4 \\\\\n&= x(5x - 4)\n\\end{aligned}\n$$\n$$\n\\begin{aligned}\n8x + 8 &= 8 \\times x + 8 \\times 1 \\\\\n&= 8(x + 1)\n\\end{aligned}\n$$\n:::\n\n[IMAGE_4]\n\n::: attention\n$8x + 8 = 8(x + 1)$, et non $8x$ ni $8(x + 0)$ : quand un terme est égal au facteur commun, il reste $1$ dans la parenthèse.\n:::\n\n::: remarque\nOn choisit en général le **plus grand** facteur commun : $18x - 24 = 2(9x - 12)$ est juste, mais on peut encore factoriser par $3$ ; la forme la plus simple est $6(3x - 4)$.\n:::\n\n## V. Développer avec la double distributivité\n\n::: propriete Double distributivité\nPour tous nombres $a$, $b$, $c$ et $d$ :\n$$(a + b)(c + d) = ac + ad + bc + bd$$\nChaque terme de la première parenthèse multiplie chaque terme de la seconde : on obtient **quatre produits**.\n:::\n\nL'aire du grand rectangle, $(a + b)(c + d)$, est la somme des aires des quatre rectangles qui le composent.\n\n[IMAGE_2]\n\n::: demonstration\nOn note $k = c + d$ et on applique deux fois la simple distributivité :\n$$\n\\begin{aligned}\n(a + b)(c + d) &= (a + b) \\times k = ak + bk \\\\\n&= a(c + d) + b(c + d) \\\\\n&= ac + ad + bc + bd\n\\end{aligned}\n$$\n:::\n\n::: methode Développer et réduire un produit de deux sommes\n1. Écrire les quatre produits, avec leurs signes.\n2. Calculer chaque produit.\n3. Réduire en regroupant les termes de même nature.\n:::\n\n::: exemple Développer et réduire $C = (3x + 2)(x - 4)$\nLes quatre produits : $3x \\times x = 3x^2$ ; $3x \\times (-4) = -12x$ ; $2 \\times x = 2x$ ; $2 \\times (-4) = -8$.\n$$\n\\begin{aligned}\nC &= 3x^2 - 12x + 2x - 8 \\\\\n&= 3x^2 - 10x - 8\n\\end{aligned}\n$$\n:::\n\n::: retenir Contrôler un développement\nOn remplace $x$ par une valeur simple dans l'expression de départ et dans le résultat : on doit trouver le même nombre. Pour $x = 1$ : $(3 + 2)(1 - 4) = -15$ et $3 - 10 - 8 = -15$.\n:::\n\n::: attention\n- Oublier un des quatre produits : $(x + 3)(x + 2) \\neq x^2 + 6$.\n- Se tromper de signe : dans $(x - 5)(x - 1)$, le produit $(-5) \\times (-1)$ vaut $+5$.\n:::\n\n## VI. Programmes de calcul et preuves\n\n::: methode Traduire un programme de calcul\nOn appelle $x$ le nombre de départ, puis on écrit l'expression obtenue après chaque étape, en ajoutant des parenthèses quand une opération porte sur tout le résultat précédent.\n:::\n\n::: exemple\n« Choisir un nombre. Ajouter $7$. Multiplier par $2$. Soustraire le double du nombre de départ. »\n\n[IMAGE_3]\n\nAvec le nombre $x$, on obtient :\n$$2(x + 7) - 2x = 2x + 14 - 2x = 14$$\nLe résultat vaut toujours $14$, quel que soit le nombre choisi.\n:::\n\n::: methode Prouver qu'une égalité est vraie ou fausse\n- Pour prouver qu'une égalité est **fausse**, il suffit de trouver **une valeur** pour laquelle les deux membres sont différents : c'est un **contre-exemple**.\n- Pour prouver qu'une égalité est **toujours vraie**, des exemples ne suffisent pas : on transforme l'un des membres (développer, réduire, factoriser) jusqu'à obtenir l'autre.\n:::\n\n::: exemple Une égalité fausse\nL'égalité $(x + 2)^2 = x^2 + 4$ est-elle vraie pour tout nombre $x$ ? Pour $x = 1$ : $(1 + 2)^2 = 9$ et $1^2 + 4 = 5$. Comme $9 \\neq 5$, l'égalité est fausse.\n:::\n\n::: propriete Écrire des nombres entiers\nSoit $n$ un nombre entier.\n- Un nombre pair s'écrit $2n$ ; un nombre impair s'écrit $2n + 1$.\n- Un multiple de $5$ s'écrit $5n$.\n- Deux entiers consécutifs s'écrivent $n$ et $n + 1$.\n:::\n\n::: exemple La somme de deux entiers consécutifs est impaire\n$$n + (n + 1) = 2n + 1$$\n$2n + 1$ est de la forme « double d'un entier, plus $1$ » : la somme est toujours un nombre impair.\n:::\n\n::: attention\nVérifier une égalité sur quelques valeurs ne la démontre pas : $x^2 + 2 = 3x$ est vraie pour $x = 1$ et pour $x = 2$, mais fausse pour $x = 0$ ($2 \\neq 0$).\n:::\n\n::: retenir\n- Remplacer une lettre par un nombre : parenthèses, puis priorités.\n- Réduire : regrouper les termes de même nature.\n- Développer : $k(a + b) = ka + kb$ et $(a + b)(c + d) = ac + ad + bc + bd$.\n- Factoriser : $ka + kb = k(a + b)$, puis contrôler en redéveloppant.\n- Faux : un contre-exemple suffit. Toujours vrai : une preuve avec la lettre.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 170,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l'essentiel : écrire et calculer une expression, réduire, développer (simple et double distributivité), factoriser, prouver.\n:::\n\n## I. Écrire et calculer\n\n- Conventions : $3 \\times x = 3x$ ; $x \\times x = x^2$ ; $2 \\times (x + 1) = 2(x + 1)$ ; $1 \\times x = x$.\n- Traduire une phrase : la **dernière opération** donne la nature de l'expression. « Le triple de $x$, diminué de $5$ » : $3x - 5$ ; « le triple de $x - 5$ » : $3(x - 5)$.\n- Calculer une valeur : remplacer la lettre **entre parenthèses**, puis respecter les priorités. Pour $x = -2$ : $5x^2 - 3x + 1 = 5 \\times 4 + 6 + 1 = 27$.\n\n## II. Réduire\n\n| Expression | Forme réduite |\n|---|---|\n| $x + x$ | $2x$ |\n| $x \\times x$ | $x^2$ |\n| $6x - 4 + 2x^2 - 9x + 7$ | $2x^2 - 3x + 3$ |\n| $4x \\times 5x$ | $20x^2$ |\n\n$3x + 2$ et $2x^2 + 3x$ ne se réduisent pas : termes de natures différentes.\n\n## III. Développer\n\n::: formule\n$$k(a + b) = ka + kb$$\n:::\n\n[IMAGE_1]\n\n- Exemple : $-3(2x - 5) = -6x + 15$.\n- Un « $-$ » devant une parenthèse change le signe de **chaque** terme : $9 - (4x - 1) = 10 - 4x$.\n\n::: formule\n$$(a + b)(c + d) = ac + ad + bc + bd$$\n:::\n\n[IMAGE_2]\n\nExemple : quatre produits, puis on réduit.\n$$\n\\begin{aligned}\n(3x + 2)(x - 4) &= 3x^2 - 12x + 2x - 8 \\\\\n&= 3x^2 - 10x - 8\n\\end{aligned}\n$$\n\n## IV. Factoriser\n\n::: formule\n$$ka + kb = k(a + b)$$\n:::\n\n- $6x + 21 = 3(2x + 7)$ ; $5x^2 - 4x = x(5x - 4)$ ; $8x + 8 = 8(x + 1)$.\n- Prendre le plus grand facteur commun, puis **contrôler en redéveloppant**.\n\n## V. Prouver\n\n- Nombres entiers : pair $2n$ ; impair $2n + 1$ ; consécutifs $n$ et $n + 1$.\n- Programme de calcul : écrire l'expression obtenue avec $x$, puis développer et réduire. Exemple : $2(x + 7) - 2x = 14$.\n- Égalité **fausse** : un contre-exemple suffit. Égalité **toujours vraie** : un calcul avec la lettre, jamais des exemples.\n\n::: attention Les erreurs classiques\n1. Confondre somme et produit : $x + x = 2x$ (et non $x^2$), $3x + 2x = 5x$ (et non $5x^2$).\n2. Oublier de multiplier le second terme : $3(x + 5) = 3x + 15$.\n3. Oublier un changement de signe : $-(4x - 1) = -4x + 1$.\n4. Oublier deux des quatre produits : $(x + 3)(x + 2) = x^2 + 2x + 3x + 6 = x^2 + 5x + 6$.\n5. Oublier le $1$ en factorisant : $8x + 8 = 8(x + 1)$.\n6. Croire qu'un exemple qui marche prouve une égalité.\n:::\n\n::: conseil Réflexe\nAprès un développement ou une factorisation, je teste avec une valeur simple ($x = 1$ ou $x = 10$) : les deux expressions doivent donner le même nombre.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 2580,
+   "question": "<!-- optitab:1 -->\nOn considère les expressions $A = 3x^2 - 2x + 5$ et $B = (2x - 1)(x + 3)$.\n\n1. Calculer $A$ pour $x = 2$.\n2. Calculer $A$ pour $x = -1$.\n3. Calculer $A$ pour $x = 0$, puis pour $x = 0{,}5$.\n4. Calculer $B$ pour $x = 2$.\n5. Calculer $B$ pour $x = -3$. Pourquoi ce résultat était-il prévisible ?\n6. Léo a calculé $A$ pour $x = -2$ et a trouvé $13$. Trouver son erreur et donner le bon résultat.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $A$ pour $x = 2$\n\n::: methode\nOn remplace $x$ par sa valeur, on rétablit les signes $\\times$ sous-entendus, puis on respecte les priorités : puissances, produits, puis sommes et différences.\n:::\n\n::: etape Remplacer et calculer\n$$\n\\begin{aligned}\nA &= 3 \\times 2^2 - 2 \\times 2 + 5 \\\\\n&= 3 \\times 4 - 4 + 5 \\\\\n&= 12 - 4 + 5 \\\\\n&= 13\n\\end{aligned}\n$$\n:::\n\n::: resultat\nPour $x = 2$, $A = 13$.\n:::\n\n## Question 2 : $A$ pour $x = -1$\n\n::: etape Remplacer, entre parenthèses\n$$\n\\begin{aligned}\nA &= 3 \\times (-1)^2 - 2 \\times (-1) + 5 \\\\\n&= 3 \\times 1 + 2 + 5 \\\\\n&= 10\n\\end{aligned}\n$$\nOn a utilisé $(-1)^2 = (-1) \\times (-1) = 1$ et $-2 \\times (-1) = +2$.\n:::\n\n::: resultat\nPour $x = -1$, $A = 10$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $3 \\times -1^2$ sans parenthèses : on calculerait $-1^2 = -1$ et on trouverait un faux résultat.\n:::\n\n## Question 3 : $A$ pour $x = 0$ et pour $x = 0{,}5$\n\n::: etape Pour $x = 0$\n$A = 3 \\times 0^2 - 2 \\times 0 + 5 = 0 - 0 + 5 = 5$.\n:::\n\n::: etape Pour $x = 0{,}5$\n$$\n\\begin{aligned}\nA &= 3 \\times 0{,}5^2 - 2 \\times 0{,}5 + 5 \\\\\n&= 3 \\times 0{,}25 - 1 + 5 \\\\\n&= 0{,}75 - 1 + 5 \\\\\n&= 4{,}75\n\\end{aligned}\n$$\n:::\n\n::: resultat\nPour $x = 0$, $A = 5$ ; pour $x = 0{,}5$, $A = 4{,}75$.\n:::\n\n## Question 4 : $B$ pour $x = 2$\n\n::: methode\n$B$ est un produit : on calcule chaque parenthèse, puis on multiplie.\n:::\n\n::: etape Les deux facteurs\n$2 \\times 2 - 1 = 3$ et $2 + 3 = 5$.\n:::\n\n::: resultat\nPour $x = 2$, $B = 3 \\times 5 = 15$.\n:::\n\n## Question 5 : $B$ pour $x = -3$\n\n::: etape Les deux facteurs\n$2 \\times (-3) - 1 = -6 - 1 = -7$ et $-3 + 3 = 0$.\n:::\n\n::: etape Le produit\n$B = (-7) \\times 0 = 0$.\n:::\n\n::: resultat\nPour $x = -3$, $B = 0$. C'était prévisible : le facteur $x + 3$ est nul pour $x = -3$, et un produit dont un facteur est nul est nul.\n:::\n\n## Question 6 : L'erreur de Léo\n\n::: etape Le bon calcul\n$$\n\\begin{aligned}\nA &= 3 \\times (-2)^2 - 2 \\times (-2) + 5 \\\\\n&= 3 \\times 4 + 4 + 5 \\\\\n&= 21\n\\end{aligned}\n$$\n:::\n\n::: etape Retrouver l'erreur\nLéo a calculé $3 \\times 4 - 4 + 5 = 13$ : il a pris $-4$ pour le produit $-2 \\times (-2)$. Or deux nombres de même signe ont un produit positif : $-2 \\times (-2) = +4$.\n:::\n\n::: resultat\nLéo s'est trompé de signe sur $-2 \\times (-2)$ ; le bon résultat est $A = 21$.\n:::\n\n::: retenir\nPour remplacer une lettre par un nombre négatif, on l'écrit **entre parenthèses**, puis on applique la règle des signes à chaque produit.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $A = 13$\n2. $A = 10$\n3. $5$ ; $4{,}75$\n4. $B = 15$\n5. $B = 0$ (le facteur $x + 3$ est nul)\n6. Erreur de signe sur $-2 \\times (-2)$ ; $A = 21$",
+   "titre": "Découverte - Calculer la valeur d'une expression",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn considère les expressions $A = 3x^2 - 2x + 5$ et $B = (2x - 1)(x + 3)$.\n\n1. Calculer $A$ pour $x = 2$.\n2. Calculer $A$ pour $x = -1$.\n3. Calculer $A$ pour $x = 0$, puis pour $x = 0{,}5$.\n4. Calculer $B$ pour $x = 2$.\n5. Calculer $B$ pour $x = -3$. Pourquoi ce résultat était-il prévisible ?\n6. Léo a calculé $A$ pour $x = -2$ et a trouvé $13$. Trouver son erreur et donner le bon résultat."
+  },
+  {
+   "id": 2582,
+   "question": "<!-- optitab:1 -->\nOn aligne des carrés construits avec des allumettes, comme sur la figure.\n\n[IMAGE_1]\n\n1. Combien faut-il d'allumettes pour $1$, $2$ et $3$ carrés ? Pour $4$ et $5$ carrés ?\n2. Montrer que, pour $n$ carrés, il faut $3n + 1$ allumettes.\n3. Un camarade propose l'expression $4 + 3(n - 1)$. A-t-il raison ? Justifier par un calcul.\n4. Combien d'allumettes faut-il pour $100$ carrés ?\n5. Avec $61$ allumettes, combien de carrés peut-on construire ?\n6. Peut-on utiliser exactement $100$ allumettes ? Si oui, pour combien de carrés ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Compter les allumettes\n\n::: etape Lire la figure\n$1$ carré : $4$ allumettes ; $2$ carrés : $7$ ; $3$ carrés : $10$.\n:::\n\n::: etape Continuer la régularité\nChaque carré ajouté réutilise un côté du carré précédent : il demande $3$ allumettes de plus. $4$ carrés : $10 + 3 = 13$ ; $5$ carrés : $13 + 3 = 16$.\n:::\n\n::: resultat\n$4$ ; $7$ ; $10$ ; $13$ ; $16$ allumettes.\n:::\n\n## Question 2 : L'expression $3n + 1$\n\n::: methode\nOn compte d'une façon qui fonctionne pour n'importe quel nombre $n$ de carrés.\n:::\n\n::: etape Découper la rangée\nOn place d'abord une allumette verticale (en orange) ; chaque carré ajoute ensuite $3$ allumettes : en haut, en bas et à droite (en vert).\n:::\n\n[IMAGE_2]\n\n::: etape Traduire\nPour $n$ carrés : $1 + 3 \\times n = 3n + 1$ allumettes.\n:::\n\n::: point Vérification\nPour $n = 3$ : $3 \\times 3 + 1 = 10$, comme sur la figure.\n:::\n\n::: resultat\nPour $n$ carrés, il faut $3n + 1$ allumettes.\n:::\n\n## Question 3 : Une autre expression\n\n::: methode\nDeux expressions sont égales si l'une se transforme en l'autre : on développe et on réduit.\n:::\n\n::: etape Développer et réduire\n$$\n\\begin{aligned}\n4 + 3(n - 1) &= 4 + 3n - 3 \\\\\n&= 3n + 1\n\\end{aligned}\n$$\n:::\n\n::: resultat\nOui, il a raison : $4 + 3(n - 1) = 3n + 1$. Il compte $4$ allumettes pour le premier carré, puis $3$ pour chacun des $n - 1$ carrés suivants.\n:::\n\n::: retenir\nDeux façons de compter peuvent donner deux expressions différentes mais égales : on le prouve en développant et en réduisant.\n:::\n\n## Question 4 : Pour $100$ carrés\n\n::: etape Remplacer $n$ par $100$\n$3 \\times 100 + 1 = 300 + 1 = 301$.\n:::\n\n::: resultat\nIl faut $301$ allumettes.\n:::\n\n## Question 5 : Avec $61$ allumettes\n\n::: methode\nOn cherche $n$ tel que $3n + 1 = 61$ : on « remonte » les calculs.\n:::\n\n::: etape Remonter les calculs\n$3n + 1 = 61$, donc $3n = 61 - 1 = 60$, puis $n = 60 : 3 = 20$.\n:::\n\n::: point Vérification\n$3 \\times 20 + 1 = 61$.\n:::\n\n::: resultat\nAvec $61$ allumettes, on construit $20$ carrés.\n:::\n\n## Question 6 : Exactement $100$ allumettes ?\n\n::: etape Remonter les calculs\n$3n + 1 = 100$, donc $3n = 99$, puis $n = 99 : 3 = 33$, qui est bien un nombre entier.\n:::\n\n::: resultat\nOui : avec $33$ carrés, on utilise $3 \\times 33 + 1 = 100$ allumettes.\n:::\n\n::: attention Erreur fréquente\nCroire que $100$ est impossible parce que $100$ n'est pas un multiple de $3$ : c'est $100 - 1 = 99$ qui doit être un multiple de $3$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $4$ ; $7$ ; $10$ ; $13$ ; $16$\n2. $1 + 3n = 3n + 1$\n3. Oui : $4 + 3(n - 1) = 3n + 1$\n4. $301$ allumettes\n5. $20$ carrés\n6. Oui, $33$ carrés",
+   "titre": "Découverte - Compter des allumettes",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn aligne des carrés construits avec des allumettes, comme sur la figure.\n\n[IMAGE_1]\n\n1. Combien faut-il d'allumettes pour $1$, $2$ et $3$ carrés ? Pour $4$ et $5$ carrés ?\n2. Montrer que, pour $n$ carrés, il faut $3n + 1$ allumettes.\n3. Un camarade propose l'expression $4 + 3(n - 1)$. A-t-il raison ? Justifier par un calcul.\n4. Combien d'allumettes faut-il pour $100$ carrés ?\n5. Avec $61$ allumettes, combien de carrés peut-on construire ?\n6. Peut-on utiliser exactement $100$ allumettes ? Si oui, pour combien de carrés ?"
+  },
+  {
+   "id": 2583,
+   "question": "<!-- optitab:1 -->\nLe grand rectangle ci-dessous a pour largeur $3$ et pour longueur $x + 4$. Son aire peut s'écrire $3(x + 4)$, ou comme la somme des aires des deux petits rectangles.\n\n[IMAGE_1]\n\n1. Écrire l'aire de chaque petit rectangle, puis développer $3(x + 4)$.\n2. Développer $5(2a - 3)$.\n3. Développer $-2(x - 6)$.\n4. Développer $x(x + 5)$.\n5. Développer $-(3x - 7)$.\n6. Développer, puis réduire $4(2x + 1) - 3(x - 2)$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le modèle des aires\n\n::: etape Les deux petits rectangles\nLe rectangle de gauche mesure $3$ sur $x$ : son aire est $3 \\times x = 3x$. Celui de droite mesure $3$ sur $4$ : son aire est $3 \\times 4 = 12$.\n:::\n\n[IMAGE_2]\n\n::: etape Comparer les deux écritures de l'aire\nL'aire du grand rectangle vaut $3(x + 4)$, et aussi $3x + 12$.\n:::\n\n::: resultat\n$$3(x + 4) = 3x + 12$$\n:::\n\n## Question 2 : Avec une soustraction\n\n::: methode\n$k(a - b) = ka - kb$ : on multiplie $5$ par chaque terme de la parenthèse.\n:::\n\n::: etape Distribuer\n$$5(2a - 3) = 5 \\times 2a - 5 \\times 3 = 10a - 15$$\n:::\n\n::: resultat\n$$5(2a - 3) = 10a - 15$$\n:::\n\n## Question 3 : Un facteur négatif\n\n::: methode\nOn multiplie $-2$ par chaque terme, en appliquant la règle des signes.\n:::\n\n::: etape Distribuer\n$-2 \\times x = -2x$ et $-2 \\times (-6) = +12$.\n:::\n\n::: resultat\n$$-2(x - 6) = -2x + 12$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $-2x - 12$ : le produit $(-2) \\times (-6)$ est **positif**, il vaut $+12$.\n:::\n\n## Question 4 : Un facteur littéral\n\n::: etape Distribuer\n$$x(x + 5) = x \\times x + x \\times 5 = x^2 + 5x$$\n:::\n\n::: resultat\n$$x(x + 5) = x^2 + 5x$$\n:::\n\n## Question 5 : Le signe moins devant une parenthèse\n\n::: methode\n$-(3x - 7)$ signifie $-1 \\times (3x - 7)$ : le signe « $-$ » change le signe de chaque terme.\n:::\n\n::: etape Distribuer $-1$\n$-1 \\times 3x = -3x$ et $-1 \\times (-7) = +7$.\n:::\n\n::: resultat\n$$-(3x - 7) = -3x + 7$$\n:::\n\n## Question 6 : Deux développements, puis réduire\n\n::: etape Développer chaque produit\n$4(2x + 1) = 8x + 4$ et $-3(x - 2) = -3x + 6$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n4(2x + 1) - 3(x - 2) &= 8x + 4 - 3x + 6 \\\\\n&= 5x + 10\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\nPour $x = 1$ : $4 \\times 3 - 3 \\times (-1) = 12 + 3 = 15$ et $5 \\times 1 + 10 = 15$.\n:::\n\n::: resultat\n$$4(2x + 1) - 3(x - 2) = 5x + 10$$\n:::\n\n::: attention Erreur fréquente\nDévelopper $-3(x - 2)$ en $-3x - 6$ : on oublie que $(-3) \\times (-2) = +6$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3x$ et $12$ ; $3(x + 4) = 3x + 12$\n2. $10a - 15$\n3. $-2x + 12$\n4. $x^2 + 5x$\n5. $-3x + 7$\n6. $5x + 10$",
+   "titre": "Découverte - Développer avec la simple distributivité",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLe grand rectangle ci-dessous a pour largeur $3$ et pour longueur $x + 4$. Son aire peut s'écrire $3(x + 4)$, ou comme la somme des aires des deux petits rectangles.\n\n[IMAGE_1]\n\n1. Écrire l'aire de chaque petit rectangle, puis développer $3(x + 4)$.\n2. Développer $5(2a - 3)$.\n3. Développer $-2(x - 6)$.\n4. Développer $x(x + 5)$.\n5. Développer $-(3x - 7)$.\n6. Développer, puis réduire $4(2x + 1) - 3(x - 2)$."
+  },
+  {
+   "id": 2584,
+   "question": "<!-- optitab:1 -->\nFactoriser une somme, c'est l'écrire comme un produit, en repérant un facteur commun : $ka + kb = k(a + b)$.\n\nLe rectangle ci-dessous a pour largeur $5$. Il est formé de deux rectangles d'aires $5x$ et $15$.\n\n[IMAGE_1]\n\n1. Quelles sont les longueurs des deux petits rectangles ? En déduire la longueur du grand rectangle, puis une factorisation de $5x + 15$.\n2. Factoriser $12a - 18$ avec le plus grand facteur commun possible.\n3. Factoriser $x^2 + 7x$.\n4. Factoriser $3x^2 - 6x$.\n5. Factoriser $7y + 7$.\n6. Vérifier les réponses des questions 2 et 4 en développant.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Retrouver les dimensions\n\n::: methode\nAire d'un rectangle $=$ largeur $\\times$ longueur : on cherche le nombre qui, multiplié par $5$, donne chaque aire.\n:::\n\n::: etape Les deux longueurs\n$5 \\times x = 5x$ : la longueur du rectangle de gauche est $x$. $5 \\times 3 = 15$ : celle du rectangle de droite est $3$.\n:::\n\n[IMAGE_2]\n\n::: etape Le grand rectangle\nSa longueur est $x + 3$ et sa largeur $5$ : son aire vaut $5(x + 3)$. C'est aussi $5x + 15$.\n:::\n\n::: resultat\n$$5x + 15 = 5(x + 3)$$\n:::\n\n## Question 2 : Le plus grand facteur commun\n\n::: methode\nOn cherche le plus grand nombre qui divise à la fois $12$ et $18$ : c'est $6$.\n:::\n\n::: etape Faire apparaître le facteur commun\n$$12a - 18 = 6 \\times 2a - 6 \\times 3 = 6(2a - 3)$$\n:::\n\n::: resultat\n$$12a - 18 = 6(2a - 3)$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $2(6a - 9)$ : c'est juste, mais incomplet, car $6a - 9$ se factorise encore par $3$.\n:::\n\n## Question 3 : Une lettre en facteur\n\n::: etape Faire apparaître le facteur commun\n$$x^2 + 7x = x \\times x + x \\times 7 = x(x + 7)$$\n:::\n\n::: resultat\n$$x^2 + 7x = x(x + 7)$$\n:::\n\n## Question 4 : Un nombre et une lettre en facteur\n\n::: etape Écrire chaque terme comme un produit\n$3x^2 = 3x \\times x$ et $6x = 3x \\times 2$ : le facteur commun est $3x$.\n:::\n\n::: etape Factoriser\n$$3x^2 - 6x = 3x \\times x - 3x \\times 2 = 3x(x - 2)$$\n:::\n\n::: resultat\n$$3x^2 - 6x = 3x(x - 2)$$\n:::\n\n## Question 5 : Un facteur caché\n\n::: etape Écrire $7$ comme un produit\n$7 = 7 \\times 1$, donc $7y + 7 = 7 \\times y + 7 \\times 1$.\n:::\n\n::: resultat\n$$7y + 7 = 7(y + 1)$$\n:::\n\n::: attention Erreur fréquente\nFactoriser $7y + 7$ en $7y$ ou en $7(y + 0)$ : quand un terme est égal au facteur commun, il reste $1$ dans la parenthèse.\n:::\n\n## Question 6 : Vérifier en développant\n\n::: etape Question 2\n$6(2a - 3) = 6 \\times 2a - 6 \\times 3 = 12a - 18$.\n:::\n\n::: etape Question 4\n$3x(x - 2) = 3x \\times x - 3x \\times 2 = 3x^2 - 6x$.\n:::\n\n::: resultat\nOn retrouve les expressions de départ : les deux factorisations sont justes.\n:::\n\n::: retenir\nFactoriser est l'opération inverse de développer : on contrôle toujours une factorisation en redéveloppant.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $x$ et $3$ ; longueur $x + 3$ ; $5x + 15 = 5(x + 3)$\n2. $6(2a - 3)$\n3. $x(x + 7)$\n4. $3x(x - 2)$\n5. $7(y + 1)$\n6. Les développements redonnent $12a - 18$ et $3x^2 - 6x$",
+   "titre": "Découverte - Factoriser avec un facteur commun",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nFactoriser une somme, c'est l'écrire comme un produit, en repérant un facteur commun : $ka + kb = k(a + b)$.\n\nLe rectangle ci-dessous a pour largeur $5$. Il est formé de deux rectangles d'aires $5x$ et $15$.\n\n[IMAGE_1]\n\n1. Quelles sont les longueurs des deux petits rectangles ? En déduire la longueur du grand rectangle, puis une factorisation de $5x + 15$.\n2. Factoriser $12a - 18$ avec le plus grand facteur commun possible.\n3. Factoriser $x^2 + 7x$.\n4. Factoriser $3x^2 - 6x$.\n5. Factoriser $7y + 7$.\n6. Vérifier les réponses des questions 2 et 4 en développant."
+  },
+  {
+   "id": 2581,
+   "question": "<!-- optitab:1 -->\nRéduire une expression, c'est l'écrire avec le moins de termes possible, en regroupant les termes de même nature.\n\n1. Réduire $3x + 5x$.\n2. Réduire $7a - 2 + 3a + 9$.\n3. Réduire $4x^2 + 3x - x^2 + x$.\n4. Réduire $5y - 8y + 2$.\n5. Réduire les produits $2x \\times 3x$ et $5 \\times (-4x)$.\n6. Expliquer la différence entre $x + x$ et $x \\times x$, en testant avec $x = 5$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Une somme de termes en $x$\n\n::: etape Compter les $x$\n$3$ fois $x$ plus $5$ fois $x$, c'est $3 + 5 = 8$ fois $x$.\n:::\n\n::: resultat\n$$3x + 5x = 8x$$\n:::\n\n## Question 2 : Des lettres et des nombres\n\n::: methode\nOn regroupe les termes en $a$ entre eux et les nombres entre eux.\n:::\n\n::: etape Regrouper\n$$\n\\begin{aligned}\n7a - 2 + 3a + 9 &= (7a + 3a) + (-2 + 9) \\\\\n&= 10a + 7\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$7a - 2 + 3a + 9 = 10a + 7$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $17a$ : $10a$ et $7$ ne sont pas de même nature, ils ne s'additionnent pas.\n:::\n\n## Question 3 : Des termes en $x^2$ et en $x$\n\n::: etape Regrouper\n$$\n\\begin{aligned}\n4x^2 + 3x - x^2 + x &= (4x^2 - x^2) + (3x + x) \\\\\n&= 3x^2 + 4x\n\\end{aligned}\n$$\nOn utilise $-x^2 = -1x^2$ et $x = 1x$.\n:::\n\n::: resultat\n$$4x^2 + 3x - x^2 + x = 3x^2 + 4x$$\n:::\n\n## Question 4 : Un coefficient négatif\n\n::: etape Regrouper les termes en $y$\n$5y - 8y = (5 - 8)y = -3y$ ; le nombre $2$ reste seul.\n:::\n\n::: resultat\n$$5y - 8y + 2 = -3y + 2$$\n:::\n\n## Question 5 : Des produits\n\n::: methode\nDans un produit, on multiplie les nombres entre eux, puis les lettres entre elles.\n:::\n\n::: etape Premier produit\n$$2x \\times 3x = 2 \\times 3 \\times x \\times x = 6x^2$$\n:::\n\n::: etape Second produit\n$$5 \\times (-4x) = 5 \\times (-4) \\times x = -20x$$\n:::\n\n::: resultat\n$2x \\times 3x = 6x^2$ et $5 \\times (-4x) = -20x$.\n:::\n\n## Question 6 : Somme ou produit ?\n\n::: etape $x + x$\nOn ajoute deux fois $x$ : $x + x = 2x$. Pour $x = 5$ : $5 + 5 = 10$.\n:::\n\n::: etape $x \\times x$\nOn multiplie $x$ par lui-même : $x \\times x = x^2$. Pour $x = 5$ : $5 \\times 5 = 25$.\n:::\n\n::: resultat\n$x + x = 2x$ alors que $x \\times x = x^2$ : pour $x = 5$, on obtient $10$ d'un côté et $25$ de l'autre.\n:::\n\n::: retenir\nUn test avec une valeur simple permet de détecter une erreur de réduction : si les deux expressions donnent des nombres différents, elles ne sont pas égales.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $8x$\n2. $10a + 7$\n3. $3x^2 + 4x$\n4. $-3y + 2$\n5. $6x^2$ ; $-20x$\n6. $x + x = 2x$ ; $x \\times x = x^2$ (pour $x = 5$ : $10$ et $25$)",
+   "titre": "Découverte - Réduire une expression",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nRéduire une expression, c'est l'écrire avec le moins de termes possible, en regroupant les termes de même nature.\n\n1. Réduire $3x + 5x$.\n2. Réduire $7a - 2 + 3a + 9$.\n3. Réduire $4x^2 + 3x - x^2 + x$.\n4. Réduire $5y - 8y + 2$.\n5. Réduire les produits $2x \\times 3x$ et $5 \\times (-4x)$.\n6. Expliquer la différence entre $x + x$ et $x \\times x$, en testant avec $x = 5$."
+  },
+  {
+   "id": 2579,
+   "question": "<!-- optitab:1 -->\nEn calcul littéral, on peut supprimer le signe $\\times$ devant une lettre ou une parenthèse, et $x \\times x$ s'écrit $x^2$.\n\n1. Écrire plus simplement $3 \\times x$, $x \\times x$, $1 \\times y$ et $x \\times 7$.\n2. Écrire plus simplement $2 \\times a \\times 5$ et $x \\times 4 \\times x$.\n3. Traduire par une expression : « le double de $x$, augmenté de $3$ ».\n4. Traduire : « la somme de $x$ et de son triple ». Réduire l'expression obtenue.\n5. Traduire : « le carré de la somme de $x$ et de $1$ ».\n6. Traduire par une phrase l'expression $4(x - 2)$, puis l'expression $4x - 2$. Sont-elles égales ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Appliquer les conventions\n\n::: methode\nOn supprime le signe $\\times$ devant une lettre et on écrit le nombre en premier.\n:::\n\n::: etape Les quatre écritures\n- $3 \\times x = 3x$ ;\n- $x \\times x = x^2$ (« $x$ au carré ») ;\n- $1 \\times y = y$ (multiplier par $1$ ne change rien) ;\n- $x \\times 7 = 7x$ (le nombre s'écrit devant la lettre).\n:::\n\n::: resultat\n$3x$ ; $x^2$ ; $y$ ; $7x$\n:::\n\n## Question 2 : Simplifier des produits\n\n::: methode\nDans un produit, on peut changer l'ordre des facteurs : on regroupe les nombres d'un côté, les lettres de l'autre.\n:::\n\n::: etape Premier produit\n$$2 \\times a \\times 5 = 2 \\times 5 \\times a = 10a$$\n:::\n\n::: etape Second produit\n$$x \\times 4 \\times x = 4 \\times x \\times x = 4x^2$$\n:::\n\n::: resultat\n$2 \\times a \\times 5 = 10a$ et $x \\times 4 \\times x = 4x^2$.\n:::\n\n## Question 3 : Le double augmenté de $3$\n\n::: methode\nOn repère la dernière opération : « augmenté de » est une addition, effectuée en dernier.\n:::\n\n::: etape Traduire morceau par morceau\nLe double de $x$ s'écrit $2x$ ; augmenté de $3$, on obtient $2x + 3$.\n:::\n\n::: resultat\n$$2x + 3$$\n:::\n\n## Question 4 : Un nombre et son triple\n\n::: etape Traduire\nLe triple de $x$ est $3x$ ; la somme de $x$ et de son triple est $x + 3x$.\n:::\n\n::: etape Réduire\n$x = 1x$, donc $x + 3x = 1x + 3x = 4x$.\n:::\n\n::: resultat\n$$x + 3x = 4x$$\n:::\n\n## Question 5 : Le carré d'une somme\n\n::: methode\nLa dernière opération est le carré : il porte sur **toute** la somme, qu'il faut donc mettre entre parenthèses.\n:::\n\n::: etape Traduire\nLa somme de $x$ et de $1$ s'écrit $x + 1$ ; son carré est $(x + 1)^2$.\n:::\n\n::: resultat\n$$(x + 1)^2$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $x + 1^2$ : le carré ne porterait que sur $1$, et l'expression vaudrait simplement $x + 1$.\n:::\n\n## Question 6 : De l'expression à la phrase\n\n::: etape L'expression $4(x - 2)$\nLa dernière opération est la multiplication par $4$ : c'est « le produit de $4$ par la différence de $x$ et de $2$ », ou « le quadruple de la différence de $x$ et de $2$ ».\n:::\n\n::: etape L'expression $4x - 2$\nLa dernière opération est la soustraction : c'est « le quadruple de $x$, diminué de $2$ ».\n:::\n\n::: etape Comparer avec une valeur\nPour $x = 5$ : $4(5 - 2) = 4 \\times 3 = 12$, alors que $4 \\times 5 - 2 = 20 - 2 = 18$.\n:::\n\n::: resultat\n$4(x - 2)$ : le quadruple de la différence de $x$ et de $2$ ; $4x - 2$ : le quadruple de $x$, diminué de $2$. Elles ne sont pas égales ($12 \\neq 18$ pour $x = 5$).\n:::\n\n::: retenir\nPour lire une expression, on cherche la **dernière** opération effectuée : elle donne son nom (somme, différence, produit, carré).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3x$ ; $x^2$ ; $y$ ; $7x$\n2. $10a$ ; $4x^2$\n3. $2x + 3$\n4. $x + 3x = 4x$\n5. $(x + 1)^2$\n6. Le quadruple de $x - 2$ ; le quadruple de $x$ diminué de $2$ ; non égales",
+   "titre": "Découverte - Traduire une phrase par une expression",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nEn calcul littéral, on peut supprimer le signe $\\times$ devant une lettre ou une parenthèse, et $x \\times x$ s'écrit $x^2$.\n\n1. Écrire plus simplement $3 \\times x$, $x \\times x$, $1 \\times y$ et $x \\times 7$.\n2. Écrire plus simplement $2 \\times a \\times 5$ et $x \\times 4 \\times x$.\n3. Traduire par une expression : « le double de $x$, augmenté de $3$ ».\n4. Traduire : « la somme de $x$ et de son triple ». Réduire l'expression obtenue.\n5. Traduire : « le carré de la somme de $x$ et de $1$ ».\n6. Traduire par une phrase l'expression $4(x - 2)$, puis l'expression $4x - 2$. Sont-elles égales ?"
+  },
+  {
+   "id": 2591,
+   "question": "<!-- optitab:1 -->\nOn considère les cinq expressions suivantes.\n\n- $A = 2(3x + 4)$\n- $B = (x + 2)(x + 5)$\n- $C = 3x(x + 2)$\n- $D = 5 - 2(x - 1)$\n- $E = (2x - 1)(x + 4)$\n\nVoici six expressions réduites : $6x + 8$ ; $3x^2 + 6x$ ; $7 - 2x$ ; $2x^2 + 7x - 4$ ; $x^2 + 7x + 10$ ; $6x + 4$.\n\n1. Développer et réduire $A$ et $C$.\n2. Développer et réduire $B$.\n3. Développer et réduire $D$.\n4. Développer et réduire $E$.\n5. Associer chaque expression $A$, $B$, $C$, $D$ et $E$ à l'expression réduite qui lui est égale.\n6. Une expression réduite est en trop. Montrer avec un contre-exemple qu'elle n'est pas égale à $A$, puis la factoriser.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les expressions $A$ et $C$\n\n::: methode\nSimple distributivité : le facteur devant la parenthèse multiplie chaque terme.\n:::\n\n::: etape Développer $A$\n$A = 2 \\times 3x + 2 \\times 4 = 6x + 8$.\n:::\n\n::: etape Développer $C$\n$C = 3x \\times x + 3x \\times 2 = 3x^2 + 6x$.\n:::\n\n::: resultat\n$A = 6x + 8$ et $C = 3x^2 + 6x$.\n:::\n\n## Question 2 : L'expression $B$\n\n::: etape Les quatre produits\n$x \\times x = x^2$ ; $x \\times 5 = 5x$ ; $2 \\times x = 2x$ ; $2 \\times 5 = 10$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nB &= x^2 + 5x + 2x + 10 \\\\\n&= x^2 + 7x + 10\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$B = x^2 + 7x + 10$$\n:::\n\n## Question 3 : L'expression $D$\n\n::: etape Développer\n$-2(x - 1) = -2x + 2$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nD &= 5 - 2x + 2 \\\\\n&= 7 - 2x\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\nPour $x = -1$ : $5 - 2 \\times (-2) = 9$ et $7 - 2 \\times (-1) = 9$.\n:::\n\n::: resultat\n$$D = 7 - 2x$$\n:::\n\n## Question 4 : L'expression $E$\n\n::: etape Les quatre produits\n$2x \\times x = 2x^2$ ; $2x \\times 4 = 8x$ ; $-1 \\times x = -x$ ; $-1 \\times 4 = -4$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nE &= 2x^2 + 8x - x - 4 \\\\\n&= 2x^2 + 7x - 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$E = 2x^2 + 7x - 4$$\n:::\n\n::: attention Erreur fréquente\nOublier le signe « $-$ » de $-1$ : le troisième produit vaut $-x$, et le dernier $-4$.\n:::\n\n## Question 5 : Associer\n\n::: methode\nOn compare chaque forme développée et réduite, trouvée aux questions 1 à 4, avec la liste des expressions réduites.\n:::\n\n| Expression | Forme réduite |\n|---|---|\n| $A = 2(3x + 4)$ | $6x + 8$ |\n| $B = (x + 2)(x + 5)$ | $x^2 + 7x + 10$ |\n| $C = 3x(x + 2)$ | $3x^2 + 6x$ |\n| $D = 5 - 2(x - 1)$ | $7 - 2x$ |\n| $E = (2x - 1)(x + 4)$ | $2x^2 + 7x - 4$ |\n\n::: resultat\n$A = 6x + 8$ ; $B = x^2 + 7x + 10$ ; $C = 3x^2 + 6x$ ; $D = 7 - 2x$ ; $E = 2x^2 + 7x - 4$.\n:::\n\n## Question 6 : L'expression en trop\n\n::: etape Repérer l'intrus\nIl reste $6x + 4$, qui ressemble à $A = 6x + 8$.\n:::\n\n::: etape Contre-exemple\nPour $x = 0$ : $A = 2 \\times 4 = 8$ et $6 \\times 0 + 4 = 4$ ; $8 \\neq 4$. Donc $6x + 4 \\neq A$.\n:::\n\n::: etape Factoriser\nLe plus grand facteur commun de $6x$ et $4$ est $2$ :\n$$\n\\begin{aligned}\n6x + 4 &= 2 \\times 3x + 2 \\times 2 \\\\\n&= 2(3x + 2)\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$6x + 4$ est en trop ; elle n'est pas égale à $A$ ($8 \\neq 4$ pour $x = 0$) et $6x + 4 = 2(3x + 2)$.\n:::\n\n::: attention Erreur fréquente\nCroire que $2(3x + 4)$ vaut $6x + 4$ : le facteur $2$ multiplie aussi le $4$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $A = 6x + 8$ ; $C = 3x^2 + 6x$\n2. $B = x^2 + 7x + 10$\n3. $D = 7 - 2x$\n4. $E = 2x^2 + 7x - 4$\n5. $A$, $B$, $C$, $D$, $E$ associées comme ci-dessus\n6. $6x + 4$ ($x = 0$ : $8 \\neq 4$) ; $6x + 4 = 2(3x + 2)$",
+   "titre": "Entraînement - Associer des expressions égales",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn considère les cinq expressions suivantes.\n\n- $A = 2(3x + 4)$\n- $B = (x + 2)(x + 5)$\n- $C = 3x(x + 2)$\n- $D = 5 - 2(x - 1)$\n- $E = (2x - 1)(x + 4)$\n\nVoici six expressions réduites : $6x + 8$ ; $3x^2 + 6x$ ; $7 - 2x$ ; $2x^2 + 7x - 4$ ; $x^2 + 7x + 10$ ; $6x + 4$.\n\n1. Développer et réduire $A$ et $C$.\n2. Développer et réduire $B$.\n3. Développer et réduire $D$.\n4. Développer et réduire $E$.\n5. Associer chaque expression $A$, $B$, $C$, $D$ et $E$ à l'expression réduite qui lui est égale.\n6. Une expression réduite est en trop. Montrer avec un contre-exemple qu'elle n'est pas égale à $A$, puis la factoriser."
+  },
+  {
+   "id": 2588,
+   "question": "<!-- optitab:1 -->\nOn considère les deux programmes de calcul suivants.\n\n[IMAGE_1]\n\n1. Appliquer les deux programmes au nombre $5$.\n2. Appliquer les deux programmes au nombre $-2$.\n3. On note $x$ le nombre de départ. Écrire l'expression obtenue avec le programme A, puis la réduire.\n4. Écrire l'expression obtenue avec le programme B, puis la réduire.\n5. Que peut-on conclure ?\n6. Programme C : « Choisir un nombre. Le multiplier par la somme de ce nombre et de $2$. Soustraire le carré du nombre de départ. » Montrer qu'il donne toujours le même résultat que A et B.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Avec $5$\n\n::: methode\nOn applique les étapes dans l'ordre, une ligne par étape.\n:::\n\n::: etape Programme A\n$5 + 3 = 8$ ; $8 \\times 2 = 16$ ; $16 - 6 = 10$.\n:::\n\n::: etape Programme B\n$5 \\times 4 = 20$ ; $20 - 5 = 15$ ; $15 - 5 = 10$.\n:::\n\n::: resultat\nAvec $5$, les deux programmes donnent $10$.\n:::\n\n## Question 2 : Avec $-2$\n\n::: etape Programme A\n$-2 + 3 = 1$ ; $1 \\times 2 = 2$ ; $2 - 6 = -4$.\n:::\n\n::: etape Programme B\n$(-2) \\times 4 = -8$ ; $-8 - (-2) = -8 + 2 = -6$ ; $-6 - (-2) = -6 + 2 = -4$.\n:::\n\n::: resultat\nAvec $-2$, les deux programmes donnent $-4$.\n:::\n\n## Question 3 : Le programme A avec $x$\n\n::: methode\nOn écrit l'expression obtenue après chaque étape ; on met des parenthèses quand une opération porte sur tout le résultat précédent.\n:::\n\n::: etape Traduire\n- Choisir un nombre : $x$ ;\n- ajouter $3$ : $x + 3$ ;\n- multiplier par $2$ : $2(x + 3)$ ;\n- soustraire $6$ : $2(x + 3) - 6$.\n:::\n\n::: etape Développer et réduire\n$$\n\\begin{aligned}\n2(x + 3) - 6 &= 2x + 6 - 6 \\\\\n&= 2x\n\\end{aligned}\n$$\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe programme A donne $2(x + 3) - 6 = 2x$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $x + 3 \\times 2 - 6$ : sans parenthèses, seul $3$ serait multiplié par $2$.\n:::\n\n## Question 4 : Le programme B avec $x$\n\n::: etape Traduire\n- Choisir un nombre : $x$ ;\n- multiplier par $4$ : $4x$ ;\n- soustraire le nombre de départ : $4x - x$ ;\n- le soustraire encore : $4x - x - x$.\n:::\n\n::: etape Réduire\n$4x - x - x = (4 - 1 - 1)x = 2x$.\n:::\n\n[IMAGE_3]\n\n::: resultat\nLe programme B donne $4x - x - x = 2x$.\n:::\n\n## Question 5 : Conclure\n\n::: etape Comparer les deux expressions\nLes deux programmes donnent $2x$, quel que soit le nombre $x$ choisi.\n:::\n\n::: resultat\nLes programmes A et B donnent toujours le même résultat : le double du nombre de départ.\n:::\n\n::: retenir\nDes exemples permettent de faire une **conjecture** ; le calcul littéral la **démontre** pour tous les nombres.\n:::\n\n## Question 6 : Le programme C\n\n::: etape Traduire\nLa somme du nombre et de $2$ est $x + 2$ ; on obtient $x(x + 2)$, puis on soustrait $x^2$ : $x(x + 2) - x^2$.\n:::\n\n::: etape Développer et réduire\n$$\n\\begin{aligned}\nx(x + 2) - x^2 &= x^2 + 2x - x^2 \\\\\n&= 2x\n\\end{aligned}\n$$\n:::\n\n::: point Vérification\nAvec $5$ : $5 \\times 7 - 25 = 35 - 25 = 10$, comme A et B.\n:::\n\n::: resultat\nLe programme C donne aussi $2x$ : il donne toujours le même résultat que A et B.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $10$ et $10$\n2. $-4$ et $-4$\n3. $2(x + 3) - 6 = 2x$\n4. $4x - x - x = 2x$\n5. Ils donnent toujours le double du nombre de départ\n6. $x(x + 2) - x^2 = 2x$",
+   "titre": "Entraînement - Comparer deux programmes de calcul",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn considère les deux programmes de calcul suivants.\n\n[IMAGE_1]\n\n1. Appliquer les deux programmes au nombre $5$.\n2. Appliquer les deux programmes au nombre $-2$.\n3. On note $x$ le nombre de départ. Écrire l'expression obtenue avec le programme A, puis la réduire.\n4. Écrire l'expression obtenue avec le programme B, puis la réduire.\n5. Que peut-on conclure ?\n6. Programme C : « Choisir un nombre. Le multiplier par la somme de ce nombre et de $2$. Soustraire le carré du nombre de départ. » Montrer qu'il donne toujours le même résultat que A et B."
+  },
+  {
+   "id": 2589,
+   "question": "<!-- optitab:1 -->\nDans son contrôle, Tom a écrit les six égalités suivantes. Elles sont **toutes fausses**.\n\n1. $5x + 3 = 8x$\n2. $4(x + 6) = 4x + 6$\n3. $-(2x - 9) = -2x - 9$\n4. $2x \\times 4x = 8x$\n5. $(x + 4)(x + 1) = x^2 + 4$\n6. $10x - 15 = 5(2x + 3)$\n\nPour chaque égalité, prouver qu'elle est fausse avec un contre-exemple, puis écrire le calcul correct.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $5x + 3 = 8x$\n\n::: methode\nUn contre-exemple est une valeur de $x$ pour laquelle les deux membres sont différents ; $x = 0$ ou $x = 1$ sont souvent les plus simples.\n:::\n\n::: etape Contre-exemple\nPour $x = 0$ : $5 \\times 0 + 3 = 3$ et $8 \\times 0 = 0$ ; $3 \\neq 0$.\n:::\n\n::: etape Corriger\n$5x$ et $3$ ne sont pas de même nature : $5x + 3$ ne se réduit pas.\n:::\n\n::: resultat\n$5x + 3$ est déjà réduite : elle n'est pas égale à $8x$.\n:::\n\n## Question 2 : $4(x + 6) = 4x + 6$\n\n::: etape Contre-exemple\nPour $x = 0$ : $4 \\times 6 = 24$ et $4 \\times 0 + 6 = 6$ ; $24 \\neq 6$.\n:::\n\n::: etape Corriger\nLe facteur $4$ multiplie **chaque** terme : $4(x + 6) = 4 \\times x + 4 \\times 6$.\n:::\n\n::: resultat\n$$4(x + 6) = 4x + 24$$\n:::\n\n## Question 3 : $-(2x - 9) = -2x - 9$\n\n::: etape Contre-exemple\nPour $x = 0$ : $-(0 - 9) = 9$ et $-2 \\times 0 - 9 = -9$ ; $9 \\neq -9$.\n:::\n\n::: etape Corriger\nLe signe « $-$ » devant la parenthèse change le signe de **chaque** terme, donc aussi celui de $-9$.\n:::\n\n::: resultat\n$$-(2x - 9) = -2x + 9$$\n:::\n\n## Question 4 : $2x \\times 4x = 8x$\n\n::: etape Un test qui ne suffit pas\nPour $x = 1$ : $2 \\times 4 = 8$ et $8 \\times 1 = 8$. Les deux membres sont égaux : $x = 1$ n'est **pas** un contre-exemple.\n:::\n\n::: etape Contre-exemple\nPour $x = 2$ : $4 \\times 8 = 32$ et $8 \\times 2 = 16$ ; $32 \\neq 16$.\n:::\n\n::: etape Corriger\n$2x \\times 4x = 2 \\times 4 \\times x \\times x = 8x^2$.\n:::\n\n::: resultat\n$$2x \\times 4x = 8x^2$$\n:::\n\n::: retenir\nSi une valeur donne deux résultats égaux, elle ne prouve rien : on essaie une autre valeur.\n:::\n\n## Question 5 : $(x + 4)(x + 1) = x^2 + 4$\n\n::: etape Contre-exemple\nPour $x = 1$ : $(1 + 4)(1 + 1) = 5 \\times 2 = 10$ et $1^2 + 4 = 5$ ; $10 \\neq 5$.\n:::\n\n::: etape Corriger avec les quatre produits\n$x \\times x = x^2$ ; $x \\times 1 = x$ ; $4 \\times x = 4x$ ; $4 \\times 1 = 4$. Tom a oublié les deux rectangles d'aires $x$ et $4x$.\n:::\n\n[IMAGE_1]\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(x + 4)(x + 1) &= x^2 + x + 4x + 4 \\\\\n&= x^2 + 5x + 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(x + 4)(x + 1) = x^2 + 5x + 4$$\n:::\n\n## Question 6 : $10x - 15 = 5(2x + 3)$\n\n::: etape Contre-exemple\nPour $x = 0$ : $10 \\times 0 - 15 = -15$ et $5 \\times (0 + 3) = 15$ ; $-15 \\neq 15$.\n:::\n\n::: etape Corriger\n$10x - 15 = 5 \\times 2x - 5 \\times 3$ : le signe « $-$ » se retrouve dans la parenthèse.\n:::\n\n::: point Vérification\n$5(2x - 3) = 10x - 15$.\n:::\n\n::: resultat\n$$10x - 15 = 5(2x - 3)$$\n:::\n\n::: attention Erreur fréquente\nChanger un signe en factorisant : on contrôle toujours une factorisation en redéveloppant.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $x = 0$ : $3 \\neq 0$ ; $5x + 3$ ne se réduit pas\n2. $x = 0$ : $24 \\neq 6$ ; $4x + 24$\n3. $x = 0$ : $9 \\neq -9$ ; $-2x + 9$\n4. $x = 2$ : $32 \\neq 16$ ; $8x^2$\n5. $x = 1$ : $10 \\neq 5$ ; $x^2 + 5x + 4$\n6. $x = 0$ : $-15 \\neq 15$ ; $5(2x - 3)$",
+   "titre": "Entraînement - Corriger des erreurs de calcul littéral",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDans son contrôle, Tom a écrit les six égalités suivantes. Elles sont **toutes fausses**.\n\n1. $5x + 3 = 8x$\n2. $4(x + 6) = 4x + 6$\n3. $-(2x - 9) = -2x - 9$\n4. $2x \\times 4x = 8x$\n5. $(x + 4)(x + 1) = x^2 + 4$\n6. $10x - 15 = 5(2x + 3)$\n\nPour chaque égalité, prouver qu'elle est fausse avec un contre-exemple, puis écrire le calcul correct."
+  },
+  {
+   "id": 2592,
+   "question": "<!-- optitab:1 -->\nOn utilise des lettres pour démontrer des propriétés vraies pour tous les nombres entiers. On note $n$ un nombre entier.\n\n1. Calculer la somme $7 + 8 + 9$. Est-elle un multiple de $3$ ?\n2. Démontrer que la somme de trois entiers consécutifs $n$, $n + 1$ et $n + 2$ est toujours un multiple de $3$.\n3. Calculer $11 + 13$. Est-ce un multiple de $4$ ?\n4. Deux nombres impairs consécutifs s'écrivent $2n + 1$ et $2n + 3$. Démontrer que leur somme est toujours un multiple de $4$.\n5. Calculer $4 \\times 5 + 5$. Comparer avec $5^2$.\n6. Démontrer que $n(n + 1) + (n + 1) = (n + 1)^2$ pour tout entier $n$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Un premier essai\n\n::: etape Calculer\n$7 + 8 + 9 = 24$ et $24 = 3 \\times 8$.\n:::\n\n::: resultat\nOui, $24$ est un multiple de $3$.\n:::\n\n## Question 2 : La démonstration\n\n::: methode\nPour montrer qu'un nombre est un multiple de $3$, on l'écrit sous la forme $3 \\times (\\text{un entier})$.\n:::\n\n::: etape Additionner et réduire\n$$\n\\begin{aligned}\nn + (n + 1) + (n + 2) &= n + n + n + 1 + 2 \\\\\n&= 3n + 3\n\\end{aligned}\n$$\n:::\n\n::: etape Factoriser par $3$\n$3n + 3 = 3 \\times n + 3 \\times 1 = 3(n + 1)$, et $n + 1$ est un entier.\n\n[IMAGE_1]\n:::\n\n::: resultat\nLa somme de trois entiers consécutifs s'écrit $3(n + 1)$ : c'est toujours un multiple de $3$.\n:::\n\n## Question 3 : Deux nombres impairs\n\n::: etape Calculer\n$11 + 13 = 24$ et $24 = 4 \\times 6$.\n:::\n\n::: resultat\nOui, $24$ est un multiple de $4$.\n:::\n\n## Question 4 : La démonstration pour les impairs\n\n::: etape Additionner et réduire\n$$\n\\begin{aligned}\n(2n + 1) + (2n + 3) &= 2n + 2n + 1 + 3 \\\\\n&= 4n + 4\n\\end{aligned}\n$$\n:::\n\n::: etape Factoriser par $4$\n$4n + 4 = 4(n + 1)$, et $n + 1$ est un entier.\n:::\n\n::: resultat\nLa somme de deux nombres impairs consécutifs s'écrit $4(n + 1)$ : c'est toujours un multiple de $4$.\n:::\n\n## Question 5 : Un produit plus un nombre\n\n::: etape Calculer\n$4 \\times 5 + 5 = 20 + 5 = 25$, et $5^2 = 25$.\n:::\n\n::: resultat\nOn obtient $25 = 5^2$ : le carré du plus grand des deux nombres.\n:::\n\n## Question 6 : La démonstration\n\n::: methode\nOn développe les deux membres séparément, puis on compare les formes réduites.\n:::\n\n::: etape Membre de gauche\n$$\n\\begin{aligned}\nn(n + 1) + (n + 1) &= n^2 + n + n + 1 \\\\\n&= n^2 + 2n + 1\n\\end{aligned}\n$$\n:::\n\n::: etape Membre de droite (double distributivité)\n$$\n\\begin{aligned}\n(n + 1)^2 &= (n + 1)(n + 1) \\\\\n&= n^2 + n + n + 1 \\\\\n&= n^2 + 2n + 1\n\\end{aligned}\n$$\n\n[IMAGE_2]\n:::\n\n::: resultat\nLes deux membres sont égaux à $n^2 + 2n + 1$ : l'égalité est vraie pour tout entier $n$.\n:::\n\n::: attention Erreur fréquente\nPenser que les essais des questions 1, 3 et 5 suffisent : chacun ne vérifie qu'un seul cas. Seul le calcul avec $n$ prouve la propriété pour tous les entiers.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $24 = 3 \\times 8$ : oui\n2. $3n + 3 = 3(n + 1)$\n3. $24 = 4 \\times 6$ : oui\n4. $4n + 4 = 4(n + 1)$\n5. $25 = 5^2$\n6. Les deux membres valent $n^2 + 2n + 1$",
+   "titre": "Entraînement - Démontrer des propriétés des nombres entiers",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nOn utilise des lettres pour démontrer des propriétés vraies pour tous les nombres entiers. On note $n$ un nombre entier.\n\n1. Calculer la somme $7 + 8 + 9$. Est-elle un multiple de $3$ ?\n2. Démontrer que la somme de trois entiers consécutifs $n$, $n + 1$ et $n + 2$ est toujours un multiple de $3$.\n3. Calculer $11 + 13$. Est-ce un multiple de $4$ ?\n4. Deux nombres impairs consécutifs s'écrivent $2n + 1$ et $2n + 3$. Démontrer que leur somme est toujours un multiple de $4$.\n5. Calculer $4 \\times 5 + 5$. Comparer avec $5^2$.\n6. Démontrer que $n(n + 1) + (n + 1) = (n + 1)^2$ pour tout entier $n$."
+  },
+  {
+   "id": 2586,
+   "question": "<!-- optitab:1 -->\nLe grand rectangle ci-dessous a pour dimensions $x + 3$ et $x + 2$. Il est découpé en quatre rectangles.\n\n[IMAGE_1]\n\n1. Exprimer l'aire de chacun des quatre rectangles, puis développer et réduire $(x + 3)(x + 2)$.\n2. Développer et réduire $(2x + 1)(x + 4)$.\n3. Développer et réduire $(x - 3)(x + 5)$.\n4. Développer et réduire $(2a - 1)(3a - 2)$.\n5. Développer et réduire $(x + 4)^2$.\n6. Vérifier le résultat de la question 1 en remplaçant $x$ par $10$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le modèle des aires\n\n::: methode\nL'aire du grand rectangle est égale à la somme des aires des quatre rectangles qui le composent.\n:::\n\n::: etape Les quatre aires\n$x \\times x = x^2$ ; $3 \\times x = 3x$ ; $x \\times 2 = 2x$ ; $3 \\times 2 = 6$.\n:::\n\n[IMAGE_2]\n\n::: etape Additionner, puis réduire\n$$\n\\begin{aligned}\n(x + 3)(x + 2) &= x^2 + 3x + 2x + 6 \\\\\n&= x^2 + 5x + 6\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(x + 3)(x + 2) = x^2 + 5x + 6$$\n:::\n\n## Question 2 : Avec un coefficient\n\n::: methode\nChaque terme de la première parenthèse multiplie chaque terme de la seconde : on écrit les quatre produits, puis on réduit.\n:::\n\n::: etape Les quatre produits\n$2x \\times x = 2x^2$ ; $2x \\times 4 = 8x$ ; $1 \\times x = x$ ; $1 \\times 4 = 4$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(2x + 1)(x + 4) &= 2x^2 + 8x + x + 4 \\\\\n&= 2x^2 + 9x + 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(2x + 1)(x + 4) = 2x^2 + 9x + 4$$\n:::\n\n## Question 3 : Avec un signe moins\n\n::: etape Les quatre produits\n$x \\times x = x^2$ ; $x \\times 5 = 5x$ ; $-3 \\times x = -3x$ ; $-3 \\times 5 = -15$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(x - 3)(x + 5) &= x^2 + 5x - 3x - 15 \\\\\n&= x^2 + 2x - 15\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(x - 3)(x + 5) = x^2 + 2x - 15$$\n:::\n\n## Question 4 : Deux signes moins\n\n::: etape Les quatre produits\n$2a \\times 3a = 6a^2$ ; $2a \\times (-2) = -4a$ ; $-1 \\times 3a = -3a$ ; $(-1) \\times (-2) = +2$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(2a - 1)(3a - 2) &= 6a^2 - 4a - 3a + 2 \\\\\n&= 6a^2 - 7a + 2\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(2a - 1)(3a - 2) = 6a^2 - 7a + 2$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $-2$ pour le dernier produit : deux nombres négatifs ont un produit positif, $(-1) \\times (-2) = +2$.\n:::\n\n## Question 5 : Un carré\n\n::: methode\n$(x + 4)^2 = (x + 4)(x + 4)$ : c'est un produit de deux sommes, on applique la double distributivité.\n:::\n\n::: etape Les quatre produits\n$x \\times x = x^2$ ; $x \\times 4 = 4x$ ; $4 \\times x = 4x$ ; $4 \\times 4 = 16$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(x + 4)^2 &= x^2 + 4x + 4x + 16 \\\\\n&= x^2 + 8x + 16\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(x + 4)^2 = x^2 + 8x + 16$$\n:::\n\n::: attention Erreur fréquente\nRemplacer $(x + 4)^2$ par $x^2 + 16$ : on oublie les deux produits $4x$. Pour $x = 1$, on aurait $25 \\neq 17$.\n:::\n\n## Question 6 : Vérifier avec $x = 10$\n\n::: etape Avant le développement\n$(10 + 3)(10 + 2) = 13 \\times 12 = 156$.\n:::\n\n::: etape Après le développement\n$$\n\\begin{aligned}\n10^2 + 5 \\times 10 + 6 &= 100 + 50 + 6 \\\\\n&= 156\n\\end{aligned}\n$$\n:::\n\n::: resultat\nOn trouve $156$ dans les deux cas : le développement de la question 1 est confirmé.\n:::\n\n::: retenir\nTester avec $x = 10$ est très efficace : les termes en $x^2$, en $x$ et les nombres se lisent comme des centaines, des dizaines et des unités.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $x^2 + 5x + 6$\n2. $2x^2 + 9x + 4$\n3. $x^2 + 2x - 15$\n4. $6a^2 - 7a + 2$\n5. $x^2 + 8x + 16$\n6. $156$ dans les deux cas",
+   "titre": "Entraînement - Développer avec la double distributivité",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe grand rectangle ci-dessous a pour dimensions $x + 3$ et $x + 2$. Il est découpé en quatre rectangles.\n\n[IMAGE_1]\n\n1. Exprimer l'aire de chacun des quatre rectangles, puis développer et réduire $(x + 3)(x + 2)$.\n2. Développer et réduire $(2x + 1)(x + 4)$.\n3. Développer et réduire $(x - 3)(x + 5)$.\n4. Développer et réduire $(2a - 1)(3a - 2)$.\n5. Développer et réduire $(x + 4)^2$.\n6. Vérifier le résultat de la question 1 en remplaçant $x$ par $10$."
+  },
+  {
+   "id": 2590,
+   "question": "<!-- optitab:1 -->\nDévelopper, puis réduire chaque expression.\n\n1. $A = 5 - (2x - 3)$\n2. $B = 3x - (-x + 4)$\n3. $C = 2(x - 1) - (x + 5)$\n4. $D = -3(2 - x) + 4x$\n5. $E = x(x - 2) - 2(x - 2)$\n6. $F = (x + 1)(x - 1) - x^2$",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : L'expression $A$\n\n::: methode\nDes parenthèses précédées d'un signe « $-$ » se suppriment en changeant le signe de chaque terme.\n:::\n\n::: etape Supprimer les parenthèses, puis réduire\n$$\n\\begin{aligned}\nA &= 5 - 2x + 3 \\\\\n&= 8 - 2x\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$A = 8 - 2x$$\n:::\n\n## Question 2 : L'expression $B$\n\n::: etape Supprimer les parenthèses\n$-(-x + 4) = x - 4$ : les deux signes changent.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nB &= 3x + x - 4 \\\\\n&= 4x - 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$B = 4x - 4$$\n:::\n\n## Question 3 : L'expression $C$\n\n::: etape Développer chaque morceau\n$2(x - 1) = 2x - 2$ et $-(x + 5) = -x - 5$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nC &= 2x - 2 - x - 5 \\\\\n&= x - 7\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$C = x - 7$$\n:::\n\n::: attention Erreur fréquente\nÉcrire $-x + 5$ en supprimant la seconde parenthèse : le signe « $-$ » s'applique **aussi** au $5$.\n:::\n\n## Question 4 : L'expression $D$\n\n::: etape Développer\n$-3 \\times 2 = -6$ et $-3 \\times (-x) = +3x$, donc $-3(2 - x) = -6 + 3x$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nD &= -6 + 3x + 4x \\\\\n&= 7x - 6\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$D = 7x - 6$$\n:::\n\n## Question 5 : L'expression $E$\n\n::: etape Développer chaque morceau\n$x(x - 2) = x^2 - 2x$ et $-2(x - 2) = -2x + 4$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\nE &= x^2 - 2x - 2x + 4 \\\\\n&= x^2 - 4x + 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$E = x^2 - 4x + 4$$\n:::\n\n## Question 6 : L'expression $F$\n\n::: etape Double distributivité\n$$\n\\begin{aligned}\n(x + 1)(x - 1) &= x^2 - x + x - 1 \\\\\n&= x^2 - 1\n\\end{aligned}\n$$\n:::\n\n::: etape Réduire\n$F = x^2 - 1 - x^2 = -1$.\n:::\n\n::: point Vérification\nPour $x = 5$ : $6 \\times 4 - 25 = 24 - 25 = -1$.\n:::\n\n::: resultat\n$F = -1$ : l'expression vaut toujours $-1$, quel que soit $x$.\n:::\n\n::: retenir\nAprès développement et réduction, une expression peut devenir un simple nombre : elle ne dépend plus de $x$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $A = 8 - 2x$\n2. $B = 4x - 4$\n3. $C = x - 7$\n4. $D = 7x - 6$\n5. $E = x^2 - 4x + 4$\n6. $F = -1$",
+   "titre": "Entraînement - Supprimer des parenthèses et réduire",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nDévelopper, puis réduire chaque expression.\n\n1. $A = 5 - (2x - 3)$\n2. $B = 3x - (-x + 4)$\n3. $C = 2(x - 1) - (x + 5)$\n4. $D = -3(2 - x) + 4x$\n5. $E = x(x - 2) - 2(x - 2)$\n6. $F = (x + 1)(x - 1) - x^2$"
+  },
+  {
+   "id": 2596,
+   "question": "<!-- optitab:1 -->\nLa distributivité permet de calculer de tête des produits qui semblent difficiles.\n\n1. En écrivant $101 = 100 + 1$, calculer $37 \\times 101$.\n2. En écrivant $99 = 100 - 1$, calculer $56 \\times 99$.\n3. Calculer $17 \\times 23 + 17 \\times 77$ en factorisant.\n4. Calculer $4{,}7 \\times 13 - 4{,}7 \\times 3$ en factorisant.\n5. En écrivant $21 = 20 + 1$ et $32 = 30 + 2$, calculer $21 \\times 32$ avec la double distributivité.\n6. Pour élever au carré un nombre qui se termine par $5$, on multiplie son nombre de dizaines par le nombre suivant, puis on écrit $25$ à droite. Par exemple, pour $35^2$ : $3 \\times 4 = 12$, donc $35^2 = 1\\,225$. Vérifier cette règle pour $15^2$ et $45^2$.\n7. Un nombre qui se termine par $5$ s'écrit $10n + 5$, où $n$ est son nombre de dizaines. Démontrer que $(10n + 5)^2 = 100n(n + 1) + 25$, puis calculer $85^2$ de tête.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : $37 \\times 101$\n\n::: methode\nOn décompose $101$ en $100 + 1$, puis on applique $k(a + b) = ka + kb$.\n:::\n\n::: etape Développer\n$$\n\\begin{aligned}\n37 \\times 101 &= 37 \\times (100 + 1) \\\\\n&= 3\\,700 + 37 \\\\\n&= 3\\,737\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$37 \\times 101 = 3\\,737$$\n:::\n\n## Question 2 : $56 \\times 99$\n\n::: etape Développer\n$$\n\\begin{aligned}\n56 \\times 99 &= 56 \\times (100 - 1) \\\\\n&= 5\\,600 - 56 \\\\\n&= 5\\,544\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$56 \\times 99 = 5\\,544$$\n:::\n\n## Question 3 : $17 \\times 23 + 17 \\times 77$\n\n::: methode\nLes deux produits ont le facteur commun $17$ : on applique $ka + kb = k(a + b)$.\n:::\n\n::: etape Factoriser\n$$\n\\begin{aligned}\n17 \\times 23 + 17 \\times 77 &= 17 \\times (23 + 77) \\\\\n&= 17 \\times 100 \\\\\n&= 1\\,700\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$17 \\times 23 + 17 \\times 77 = 1\\,700$$\n:::\n\n## Question 4 : $4{,}7 \\times 13 - 4{,}7 \\times 3$\n\n::: etape Factoriser par $4{,}7$\n$$\n\\begin{aligned}\n4{,}7 \\times 13 - 4{,}7 \\times 3 &= 4{,}7 \\times (13 - 3) \\\\\n&= 4{,}7 \\times 10 \\\\\n&= 47\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$4{,}7 \\times 13 - 4{,}7 \\times 3 = 47$$\n:::\n\n## Question 5 : $21 \\times 32$\n\n::: methode\n$(a + b)(c + d) = ac + ad + bc + bd$ : le rectangle de $21$ sur $32$ se découpe en quatre rectangles faciles à calculer.\n:::\n\n::: etape Les quatre produits\n$20 \\times 30 = 600$ ; $20 \\times 2 = 40$ ; $1 \\times 30 = 30$ ; $1 \\times 2 = 2$.\n:::\n\n[IMAGE_1]\n\n::: etape Additionner\n$21 \\times 32 = 600 + 40 + 30 + 2 = 672$.\n:::\n\n::: resultat\n$$21 \\times 32 = 672$$\n:::\n\n## Question 6 : Vérifier la règle\n\n::: etape Pour $15^2$\n$1$ dizaine : $1 \\times 2 = 2$, la règle donne $225$. Et $15 \\times 15 = 225$.\n:::\n\n::: etape Pour $45^2$\n$4$ dizaines : $4 \\times 5 = 20$, la règle donne $2\\,025$. Et $45 \\times 45 = 2\\,025$.\n:::\n\n::: resultat\nLa règle fonctionne pour $15^2 = 225$ et pour $45^2 = 2\\,025$.\n:::\n\n## Question 7 : Démontrer la règle\n\n::: methode\nOn développe $(10n + 5)^2 = (10n + 5)(10n + 5)$ avec la double distributivité, puis on factorise une partie de l'expression.\n:::\n\n::: etape Les quatre produits\n$10n \\times 10n = 100n^2$ ; $10n \\times 5 = 50n$ ; $5 \\times 10n = 50n$ ; $5 \\times 5 = 25$.\n:::\n\n::: etape Réduire, puis factoriser par $100n$\n$$\n\\begin{aligned}\n(10n + 5)^2 &= 100n^2 + 50n + 50n + 25 \\\\\n&= 100n^2 + 100n + 25 \\\\\n&= 100n(n + 1) + 25\n\\end{aligned}\n$$\n:::\n\n::: etape Interpréter\n$n(n + 1)$ est le produit du nombre de dizaines par le nombre suivant ; le multiplier par $100$ revient à écrire deux zéros à sa droite, que l'on remplace par $25$ en ajoutant $25$.\n:::\n\n::: etape Calculer $85^2$\n$n = 8$ : $8 \\times 9 = 72$, donc $85^2 = 7\\,200 + 25 = 7\\,225$.\n:::\n\n::: resultat\n$(10n + 5)^2 = 100n(n + 1) + 25$ : la règle est démontrée, et $85^2 = 7\\,225$.\n:::\n\n::: attention Erreur fréquente\nRemplacer $(10n + 5)^2$ par $100n^2 + 25$ : on oublie les deux produits $50n$, et la règle ne s'explique plus.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3\\,737$\n2. $5\\,544$\n3. $17 \\times 100 = 1\\,700$\n4. $4{,}7 \\times 10 = 47$\n5. $600 + 40 + 30 + 2 = 672$\n6. $15^2 = 225$ ; $45^2 = 2\\,025$\n7. $(10n + 5)^2 = 100n(n + 1) + 25$ ; $85^2 = 7\\,225$",
+   "titre": "Problème - Calculer mentalement grâce à la distributivité",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLa distributivité permet de calculer de tête des produits qui semblent difficiles.\n\n1. En écrivant $101 = 100 + 1$, calculer $37 \\times 101$.\n2. En écrivant $99 = 100 - 1$, calculer $56 \\times 99$.\n3. Calculer $17 \\times 23 + 17 \\times 77$ en factorisant.\n4. Calculer $4{,}7 \\times 13 - 4{,}7 \\times 3$ en factorisant.\n5. En écrivant $21 = 20 + 1$ et $32 = 30 + 2$, calculer $21 \\times 32$ avec la double distributivité.\n6. Pour élever au carré un nombre qui se termine par $5$, on multiplie son nombre de dizaines par le nombre suivant, puis on écrit $25$ à droite. Par exemple, pour $35^2$ : $3 \\times 4 = 12$, donc $35^2 = 1\\,225$. Vérifier cette règle pour $15^2$ et $45^2$.\n7. Un nombre qui se termine par $5$ s'écrit $10n + 5$, où $n$ est son nombre de dizaines. Démontrer que $(10n + 5)^2 = 100n(n + 1) + 25$, puis calculer $85^2$ de tête."
+  },
+  {
+   "id": 2593,
+   "question": "<!-- optitab:1 -->\nUn bassin rectangulaire mesure $2x$ mètres sur $x$ mètres. Il est entouré d'une margelle (un rebord dallé) de $1$ m de large.\n\n[IMAGE_1]\n\n1. Exprimer, en fonction de $x$, les dimensions du grand rectangle formé par le bassin et la margelle.\n2. Exprimer l'aire de ce grand rectangle sous forme développée et réduite.\n3. En déduire que l'aire de la margelle vaut $6x + 4$.\n4. Calculer l'aire de la margelle pour $x = 4$, et vérifier avec les dimensions.\n5. Le dallage coûte $45$ € le m². Quel est le prix de la margelle pour $x = 4$ ?\n6. Pour quelle valeur de $x$ la margelle a-t-elle une aire de $40$ m² ? Donner alors les dimensions du bassin.\n7. Retrouver l'expression $6x + 4$ en découpant la margelle en bandes et en coins.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les dimensions extérieures\n\n::: methode\nLa margelle ajoute $1$ m de chaque côté du bassin, donc $2$ m à chaque dimension.\n:::\n\n::: etape Ajouter la margelle\nLongueur : $2x + 1 + 1 = 2x + 2$ ; largeur : $x + 1 + 1 = x + 2$.\n:::\n\n::: resultat\nLe grand rectangle mesure $2x + 2$ mètres sur $x + 2$ mètres.\n:::\n\n::: attention Erreur fréquente\nN'ajouter que $1$ m à chaque dimension : la margelle est présente des **deux** côtés du bassin.\n:::\n\n## Question 2 : L'aire du grand rectangle\n\n::: etape Les quatre produits\n$2x \\times x = 2x^2$ ; $2x \\times 2 = 4x$ ; $2 \\times x = 2x$ ; $2 \\times 2 = 4$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(2x + 2)(x + 2) &= 2x^2 + 4x + 2x + 4 \\\\\n&= 2x^2 + 6x + 4\n\\end{aligned}\n$$\n:::\n\n::: resultat\nL'aire du grand rectangle vaut $2x^2 + 6x + 4$ m².\n:::\n\n## Question 3 : L'aire de la margelle\n\n::: methode\nAire de la margelle $=$ aire du grand rectangle $-$ aire du bassin.\n:::\n\n::: etape Aire du bassin\n$2x \\times x = 2x^2$.\n:::\n\n::: etape Soustraire\n$$2x^2 + 6x + 4 - 2x^2 = 6x + 4$$\n:::\n\n::: resultat\nL'aire de la margelle vaut $6x + 4$ m².\n:::\n\n## Question 4 : Pour $x = 4$\n\n::: etape Avec la formule\n$6 \\times 4 + 4 = 24 + 4 = 28$.\n:::\n\n::: point Vérification\nLe bassin mesure $8$ m sur $4$ m et le grand rectangle $10$ m sur $6$ m : $10 \\times 6 - 8 \\times 4 = 60 - 32 = 28$.\n:::\n\n::: resultat\nPour $x = 4$, l'aire de la margelle vaut $28$ m².\n:::\n\n## Question 5 : Le prix\n\n::: etape Calculer\n$28 \\times 45 = 1\\,260$.\n:::\n\n::: resultat\nLa margelle coûte $1\\,260$ €.\n:::\n\n## Question 6 : Une margelle de $40$ m²\n\n::: etape Remonter les calculs\n$6x + 4 = 40$, donc $6x = 36$, puis $x = 36 : 6 = 6$.\n:::\n\n::: point Vérification\nLe bassin mesure $12$ m sur $6$ m, le grand rectangle $14$ m sur $8$ m : $14 \\times 8 - 12 \\times 6 = 112 - 72 = 40$.\n:::\n\n::: resultat\n$x = 6$ : le bassin mesure $12$ m sur $6$ m.\n:::\n\n## Question 7 : Découper la margelle\n\n::: etape Les bandes le long des côtés\nDeux bandes de $2x$ sur $1$ (aire $2x$ chacune) et deux bandes de $x$ sur $1$ (aire $x$ chacune) : $2x + 2x + x + x = 6x$.\n:::\n\n::: etape Les quatre coins\nQuatre carrés de $1$ m sur $1$ m : $4 \\times 1 = 4$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nAire de la margelle $= 6x + 4$ : les bandes donnent $6x$ (le périmètre du bassin) et les quatre coins donnent $4$.\n:::\n\n::: retenir\nInterpréter chaque terme d'une expression sur la figure permet de vérifier qu'elle est juste.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $2x + 2$ m sur $x + 2$ m\n2. $2x^2 + 6x + 4$\n3. $2x^2 + 6x + 4 - 2x^2 = 6x + 4$\n4. $28$ m²\n5. $1\\,260$ €\n6. $x = 6$ ; bassin de $12$ m sur $6$ m\n7. $6x$ (bandes) $+ 4$ (coins)",
+   "titre": "Problème - La piscine et sa margelle",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn bassin rectangulaire mesure $2x$ mètres sur $x$ mètres. Il est entouré d'une margelle (un rebord dallé) de $1$ m de large.\n\n[IMAGE_1]\n\n1. Exprimer, en fonction de $x$, les dimensions du grand rectangle formé par le bassin et la margelle.\n2. Exprimer l'aire de ce grand rectangle sous forme développée et réduite.\n3. En déduire que l'aire de la margelle vaut $6x + 4$.\n4. Calculer l'aire de la margelle pour $x = 4$, et vérifier avec les dimensions.\n5. Le dallage coûte $45$ € le m². Quel est le prix de la margelle pour $x = 4$ ?\n6. Pour quelle valeur de $x$ la margelle a-t-elle une aire de $40$ m² ? Donner alors les dimensions du bassin.\n7. Retrouver l'expression $6x + 4$ en découpant la margelle en bandes et en coins."
+  },
+  {
+   "id": 2594,
+   "question": "<!-- optitab:1 -->\nOn considère le tableau suivant, où $x$ est un nombre quelconque.\n\n[IMAGE_1]\n\n1. Calculer et réduire la somme de chaque ligne.\n2. Calculer et réduire la somme de chaque colonne.\n3. Calculer et réduire la somme de chaque diagonale. Le carré est-il magique ?\n4. Compléter le carré pour $x = 5$. Que remarque-t-on ?\n5. Quelle valeur faut-il donner à $x$ pour que la somme magique vaille $30$ ? Donner alors les neuf nombres.\n6. Compléter le carré pour $x = -2$ et vérifier la somme d'une ligne.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les lignes\n\n::: methode\nOn regroupe d'un côté les termes en $x$, de l'autre les nombres.\n:::\n\n::: etape Ligne 1\n$(x - 3) + (x + 2) + (x + 1) = 3x + (-3 + 2 + 1) = 3x + 0 = 3x$.\n:::\n\n::: etape Lignes 2 et 3\n$(x + 4) + x + (x - 4) = 3x + 0 = 3x$ et $(x - 1) + (x - 2) + (x + 3) = 3x + 0 = 3x$.\n:::\n\n::: resultat\nChaque ligne a pour somme $3x$.\n:::\n\n## Question 2 : Les colonnes\n\n::: etape Colonne 1\n$(x - 3) + (x + 4) + (x - 1) = 3x + (-3 + 4 - 1) = 3x$.\n:::\n\n::: etape Colonnes 2 et 3\n$(x + 2) + x + (x - 2) = 3x$ et $(x + 1) + (x - 4) + (x + 3) = 3x$.\n:::\n\n::: resultat\nChaque colonne a pour somme $3x$.\n:::\n\n## Question 3 : Les diagonales\n\n::: etape Les deux diagonales\n$(x - 3) + x + (x + 3) = 3x$ et $(x + 1) + x + (x - 1) = 3x$.\n:::\n\n::: resultat\nLes lignes, les colonnes et les diagonales ont toutes pour somme $3x$ : le carré est magique, quel que soit $x$.\n:::\n\n::: retenir\nDans chaque somme, les nombres se compensent et il reste $3x$ : c'est le calcul littéral qui prouve que le carré est magique pour **tous** les nombres $x$.\n:::\n\n## Question 4 : Pour $x = 5$\n\n::: etape Remplacer $x$ par $5$\nLigne 1 : $5 - 3 = 2$ ; $5 + 2 = 7$ ; $5 + 1 = 6$. Ligne 2 : $5 + 4 = 9$ ; $5$ ; $5 - 4 = 1$. Ligne 3 : $5 - 1 = 4$ ; $5 - 2 = 3$ ; $5 + 3 = 8$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nOn obtient les nombres entiers de $1$ à $9$, chacun une fois, avec une somme magique de $3 \\times 5 = 15$.\n:::\n\n## Question 5 : Une somme magique de $30$\n\n::: etape Trouver $x$\nLa somme magique vaut $3x$ : $3x = 30$, donc $x = 10$.\n:::\n\n::: etape Les neuf nombres\nLigne 1 : $7$ ; $12$ ; $11$. Ligne 2 : $14$ ; $10$ ; $6$. Ligne 3 : $9$ ; $8$ ; $13$.\n:::\n\n::: point Vérification\n$7 + 12 + 11 = 30$ et $7 + 10 + 13 = 30$.\n:::\n\n::: resultat\n$x = 10$ : on obtient les nombres entiers de $6$ à $14$.\n:::\n\n## Question 6 : Pour $x = -2$\n\n::: etape Remplacer $x$ par $-2$\nLigne 1 : $-5$ ; $0$ ; $-1$. Ligne 2 : $2$ ; $-2$ ; $-6$. Ligne 3 : $-3$ ; $-4$ ; $1$.\n:::\n\n::: etape Vérifier une ligne\n$-5 + 0 + (-1) = -6$, et $3 \\times (-2) = -6$.\n:::\n\n::: resultat\nLe carré reste magique, avec une somme magique de $-6$.\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe en remplaçant : pour $x = -2$, $x - 3 = -2 - 3 = -5$ (et non $-1$).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $3x$ pour chaque ligne\n2. $3x$ pour chaque colonne\n3. Oui, somme magique $3x$\n4. $2, 7, 6$ / $9, 5, 1$ / $4, 3, 8$ : les entiers de $1$ à $9$, somme $15$\n5. $x = 10$ : $7, 12, 11$ / $14, 10, 6$ / $9, 8, 13$\n6. $-5, 0, -1$ / $2, -2, -6$ / $-3, -4, 1$ ; somme $-6$",
+   "titre": "Problème - Le carré magique littéral",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn considère le tableau suivant, où $x$ est un nombre quelconque.\n\n[IMAGE_1]\n\n1. Calculer et réduire la somme de chaque ligne.\n2. Calculer et réduire la somme de chaque colonne.\n3. Calculer et réduire la somme de chaque diagonale. Le carré est-il magique ?\n4. Compléter le carré pour $x = 5$. Que remarque-t-on ?\n5. Quelle valeur faut-il donner à $x$ pour que la somme magique vaille $30$ ? Donner alors les neuf nombres.\n6. Compléter le carré pour $x = -2$ et vérifier la somme d'une ligne."
+  },
+  {
+   "id": 2595,
+   "question": "<!-- optitab:1 -->\nUn magicien propose le tour suivant : « Choisis un nombre entier. Calcule son carré. Retire le carré du nombre entier qui le précède. Donne-moi le résultat : je devine ton nombre ! »\n\n[IMAGE_1]\n\n1. Faire le tour avec $7$, puis avec $10$.\n2. On note $n$ le nombre choisi. Développer $(n - 1)^2$ à l'aide de la double distributivité.\n3. Démontrer que le résultat du tour est toujours $2n - 1$.\n4. Un spectateur annonce $25$. Quel nombre avait-il choisi ?\n5. Expliquer la méthode du magicien pour deviner le nombre.\n6. Utiliser ce résultat pour calculer mentalement $51^2 - 50^2$ et $1\\,001^2 - 1\\,000^2$.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Deux essais\n\n::: etape Avec $7$\nLe nombre qui précède $7$ est $6$ : $7^2 - 6^2 = 49 - 36 = 13$.\n:::\n\n::: etape Avec $10$\nLe nombre qui précède $10$ est $9$ : $10^2 - 9^2 = 100 - 81 = 19$.\n:::\n\n::: resultat\nOn obtient $13$ avec $7$, et $19$ avec $10$.\n:::\n\n## Question 2 : Développer $(n - 1)^2$\n\n::: methode\n$(n - 1)^2 = (n - 1)(n - 1)$ : on écrit les quatre produits, puis on réduit.\n:::\n\n::: etape Les quatre produits\n$n \\times n = n^2$ ; $n \\times (-1) = -n$ ; $(-1) \\times n = -n$ ; $(-1) \\times (-1) = +1$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(n - 1)^2 &= n^2 - n - n + 1 \\\\\n&= n^2 - 2n + 1\n\\end{aligned}\n$$\n:::\n\n::: resultat\n$$(n - 1)^2 = n^2 - 2n + 1$$\n:::\n\n::: attention Erreur fréquente\nRemplacer $(n - 1)^2$ par $n^2 - 1$ : on oublie les deux produits $-n$ et le signe de $(-1) \\times (-1) = +1$. Pour $n = 7$, on aurait $48$ au lieu de $36$.\n:::\n\n## Question 3 : La démonstration\n\n::: methode\nLe tour calcule $n^2 - (n - 1)^2$ : on remplace $(n - 1)^2$ par sa forme développée, **entre parenthèses**.\n:::\n\n::: etape Remplacer et supprimer les parenthèses\n$$\n\\begin{aligned}\nn^2 - (n - 1)^2 &= n^2 - (n^2 - 2n + 1) \\\\\n&= n^2 - n^2 + 2n - 1 \\\\\n&= 2n - 1\n\\end{aligned}\n$$\n:::\n\n[IMAGE_2]\n\n::: point Vérification\nPour $n = 7$ : $2 \\times 7 - 1 = 13$ ; pour $n = 10$ : $2 \\times 10 - 1 = 19$.\n:::\n\n::: resultat\nQuel que soit l'entier $n$ choisi, le résultat du tour est $2n - 1$.\n:::\n\n## Question 4 : Retrouver le nombre\n\n::: etape Remonter les calculs\n$2n - 1 = 25$, donc $2n = 26$, puis $n = 26 : 2 = 13$.\n:::\n\n::: point Vérification\n$13^2 - 12^2 = 169 - 144 = 25$.\n:::\n\n::: resultat\nLe spectateur avait choisi $13$.\n:::\n\n## Question 5 : La méthode du magicien\n\n::: etape Défaire les calculs\nLe résultat est « le double du nombre, moins $1$ ». Pour retrouver le nombre, on fait les opérations inverses dans l'ordre inverse : on ajoute $1$, puis on divise par $2$.\n:::\n\n::: resultat\nLe magicien ajoute $1$ au résultat annoncé, puis divise par $2$.\n:::\n\n::: retenir\nPour « défaire » un programme de calcul, on applique les opérations inverses dans l'ordre inverse.\n:::\n\n## Question 6 : Calcul mental\n\n::: etape $51^2 - 50^2$\nC'est le tour avec $n = 51$ : $2 \\times 51 - 1 = 101$.\n:::\n\n::: etape $1\\,001^2 - 1\\,000^2$\nC'est le tour avec $n = 1\\,001$ : $2 \\times 1\\,001 - 1 = 2\\,001$.\n:::\n\n::: resultat\n$51^2 - 50^2 = 101$ et $1\\,001^2 - 1\\,000^2 = 2\\,001$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $13$ ; $19$\n2. $(n - 1)^2 = n^2 - 2n + 1$\n3. $n^2 - (n^2 - 2n + 1) = 2n - 1$\n4. $13$\n5. Ajouter $1$, puis diviser par $2$\n6. $101$ ; $2\\,001$",
+   "titre": "Problème - Le tour de magie",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn magicien propose le tour suivant : « Choisis un nombre entier. Calcule son carré. Retire le carré du nombre entier qui le précède. Donne-moi le résultat : je devine ton nombre ! »\n\n[IMAGE_1]\n\n1. Faire le tour avec $7$, puis avec $10$.\n2. On note $n$ le nombre choisi. Développer $(n - 1)^2$ à l'aide de la double distributivité.\n3. Démontrer que le résultat du tour est toujours $2n - 1$.\n4. Un spectateur annonce $25$. Quel nombre avait-il choisi ?\n5. Expliquer la méthode du magicien pour deviner le nombre.\n6. Utiliser ce résultat pour calculer mentalement $51^2 - 50^2$ et $1\\,001^2 - 1\\,000^2$."
+  },
+  {
+   "id": 2598,
+   "question": "<!-- optitab:1 -->\nOn compare le rectangle $A$, de dimensions $x + 5$ et $x + 1$, et le carré $B$, de côté $x + 3$ (en cm, avec $x > 0$).\n\n[IMAGE_1]\n\n1. Calculer le périmètre de $A$ et celui de $B$ pour $x = 2$.\n2. Exprimer les deux périmètres en fonction de $x$. Que remarque-t-on ?\n3. Calculer les deux aires pour $x = 2$.\n4. Exprimer l'aire de $A$ en fonction de $x$, sous forme développée et réduite.\n5. Exprimer l'aire de $B$ en fonction de $x$, sous forme développée et réduite.\n6. Démontrer que le carré $B$ a toujours une aire plus grande que le rectangle $A$, et préciser de combien.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les périmètres pour $x = 2$\n\n::: etape Le rectangle $A$\nIl mesure $7$ cm sur $3$ cm : $2 \\times (7 + 3) = 20$.\n:::\n\n::: etape Le carré $B$\nSon côté mesure $5$ cm : $4 \\times 5 = 20$.\n:::\n\n::: resultat\nPour $x = 2$, les deux périmètres valent $20$ cm.\n:::\n\n## Question 2 : Les périmètres en fonction de $x$\n\n::: etape Le rectangle $A$\n$$\n\\begin{aligned}\n2(x + 5 + x + 1) &= 2(2x + 6) \\\\\n&= 4x + 12\n\\end{aligned}\n$$\n:::\n\n::: etape Le carré $B$\n$4(x + 3) = 4x + 12$.\n:::\n\n::: resultat\nLes deux périmètres valent $4x + 12$ : ils sont toujours égaux.\n:::\n\n## Question 3 : Les aires pour $x = 2$\n\n::: etape Calculer\n$A$ : $7 \\times 3 = 21$ ; $B$ : $5 \\times 5 = 25$.\n:::\n\n::: resultat\nPour $x = 2$, les aires valent $21$ cm² et $25$ cm².\n:::\n\n## Question 4 : L'aire de $A$\n\n::: etape Les quatre produits\n$x \\times x = x^2$ ; $x \\times 1 = x$ ; $5 \\times x = 5x$ ; $5 \\times 1 = 5$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(x + 5)(x + 1) &= x^2 + x + 5x + 5 \\\\\n&= x^2 + 6x + 5\n\\end{aligned}\n$$\n:::\n\n[IMAGE_2]\n\n::: resultat\nL'aire de $A$ vaut $x^2 + 6x + 5$ cm².\n:::\n\n## Question 5 : L'aire de $B$\n\n::: etape Les quatre produits\n$(x + 3)^2 = (x + 3)(x + 3)$ : $x \\times x = x^2$ ; $x \\times 3 = 3x$ ; $3 \\times x = 3x$ ; $3 \\times 3 = 9$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(x + 3)^2 &= x^2 + 3x + 3x + 9 \\\\\n&= x^2 + 6x + 9\n\\end{aligned}\n$$\n:::\n\n[IMAGE_3]\n\n::: resultat\nL'aire de $B$ vaut $x^2 + 6x + 9$ cm².\n:::\n\n::: attention Erreur fréquente\nRemplacer $(x + 3)^2$ par $x^2 + 9$ : on oublie les deux rectangles d'aire $3x$.\n:::\n\n## Question 6 : Comparer les aires\n\n::: methode\nPour comparer deux expressions, on calcule leur différence et on la réduit.\n:::\n\n::: etape Calculer la différence\nAire de $B$ moins aire de $A$ :\n$$(x^2 + 6x + 9) - (x^2 + 6x + 5)$$\n$$= x^2 + 6x + 9 - x^2 - 6x - 5$$\n$$= 4$$\n:::\n\n::: point Vérification\nPour $x = 2$ : $25 - 21 = 4$.\n:::\n\n::: resultat\nPour tout $x > 0$, l'aire du carré $B$ dépasse celle du rectangle $A$ de $4$ cm².\n:::\n\n::: retenir\nDeux figures de même périmètre n'ont pas forcément la même aire.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $20$ cm et $20$ cm\n2. $4x + 12$ pour les deux : toujours égaux\n3. $21$ cm² et $25$ cm²\n4. $x^2 + 6x + 5$\n5. $x^2 + 6x + 9$\n6. $B - A = 4$ cm² pour tout $x$",
+   "titre": "Type brevet - Comparer les aires d'un rectangle et d'un carré",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nOn compare le rectangle $A$, de dimensions $x + 5$ et $x + 1$, et le carré $B$, de côté $x + 3$ (en cm, avec $x > 0$).\n\n[IMAGE_1]\n\n1. Calculer le périmètre de $A$ et celui de $B$ pour $x = 2$.\n2. Exprimer les deux périmètres en fonction de $x$. Que remarque-t-on ?\n3. Calculer les deux aires pour $x = 2$.\n4. Exprimer l'aire de $A$ en fonction de $x$, sous forme développée et réduite.\n5. Exprimer l'aire de $B$ en fonction de $x$, sous forme développée et réduite.\n6. Démontrer que le carré $B$ a toujours une aire plus grande que le rectangle $A$, et préciser de combien."
+  },
+  {
+   "id": 2597,
+   "question": "<!-- optitab:1 -->\nDans une plaque de carton de $30$ cm sur $20$ cm, on découpe un carré de côté $x$ cm à chaque coin, puis on relève les bords pour former une boîte sans couvercle.\n\n[IMAGE_1]\n\n1. Pour $x = 3$, donner les dimensions de la boîte (longueur, largeur et hauteur).\n2. Calculer le volume de la boîte pour $x = 3$.\n3. Exprimer, en fonction de $x$, la longueur et la largeur du fond de la boîte.\n4. Quelles sont les valeurs possibles de $x$ ? Justifier.\n5. Développer et réduire l'aire du fond $(30 - 2x)(20 - 2x)$. Vérifier avec $x = 4$.\n6. Le volume de la boîte vaut $V = x(30 - 2x)(20 - 2x)$. Recopier et compléter le tableau, puis donner la valeur entière de $x$ qui donne le plus grand volume.\n\n| $x$ (cm) | $V$ (cm³) |\n|---|---|\n| $1$ | |\n| $2$ | |\n| $3$ | $1\\,008$ |\n| $4$ | |\n| $5$ | |\n| $6$ | |\n| $7$ | |\n| $8$ | |\n| $9$ | |",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les dimensions pour $x = 3$\n\n::: methode\nOn retire un carré de côté $x$ à chaque bout de chaque côté de la plaque : chaque dimension diminue de $2x$. La hauteur de la boîte est le côté $x$ du carré découpé.\n:::\n\n::: etape Calculer\nLongueur : $30 - 2 \\times 3 = 24$ ; largeur : $20 - 2 \\times 3 = 14$ ; hauteur : $3$.\n:::\n\n::: resultat\nPour $x = 3$, la boîte mesure $24$ cm sur $14$ cm, et $3$ cm de haut.\n:::\n\n## Question 2 : Le volume pour $x = 3$\n\n::: etape Volume d'un pavé droit\n$V = 24 \\times 14 \\times 3 = 336 \\times 3 = 1\\,008$.\n:::\n\n::: resultat\nPour $x = 3$, le volume vaut $1\\,008$ cm³.\n:::\n\n## Question 3 : Le fond en fonction de $x$\n\n::: etape Généraliser la question 1\nOn remplace $3$ par $x$ : longueur $30 - 2x$ et largeur $20 - 2x$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe fond mesure $30 - 2x$ cm sur $20 - 2x$ cm.\n:::\n\n## Question 4 : Les valeurs possibles de $x$\n\n::: etape Deux conditions\nIl faut $x > 0$ pour découper vraiment un carré, et une largeur positive : $20 - 2x > 0$, c'est-à-dire $2x < 20$, soit $x < 10$.\n:::\n\n::: resultat\n$x$ doit être strictement compris entre $0$ et $10$.\n:::\n\n::: attention Erreur fréquente\nNe regarder que la longueur ($30 - 2x > 0$, soit $x < 15$) : c'est la largeur, plus petite, qui limite $x$.\n:::\n\n## Question 5 : L'aire du fond\n\n::: etape Les quatre produits\n$30 \\times 20 = 600$ ; $30 \\times (-2x) = -60x$ ; $-2x \\times 20 = -40x$ ; $(-2x) \\times (-2x) = 4x^2$.\n:::\n\n::: etape Réduire\nOn note $F = (30 - 2x)(20 - 2x)$ l'aire du fond.\n$$\n\\begin{aligned}\nF &= 600 - 60x - 40x + 4x^2 \\\\\n&= 4x^2 - 100x + 600\n\\end{aligned}\n$$\n:::\n\n::: point Vérification pour $x = 4$\nAvec la forme développée :\n$$\n\\begin{aligned}\nF &= 4 \\times 16 - 100 \\times 4 + 600 \\\\\n&= 64 - 400 + 600 \\\\\n&= 264\n\\end{aligned}\n$$\nAvec les dimensions : $22 \\times 12 = 264$.\n:::\n\n::: resultat\nL'aire du fond vaut $4x^2 - 100x + 600$ cm².\n:::\n\n::: attention Erreur fréquente\nÉcrire $-4x^2$ pour le dernier produit : $(-2x) \\times (-2x)$ est un produit de deux facteurs négatifs, il est positif.\n:::\n\n## Question 6 : Le plus grand volume\n\n::: methode\nPour chaque valeur, on calcule la longueur, la largeur, puis le produit par la hauteur $x$.\n:::\n\n::: etape Quelques calculs\n- $x = 1$ : $1 \\times 28 \\times 18 = 504$ ;\n- $x = 4$ : $4 \\times 22 \\times 12 = 1\\,056$ ;\n- $x = 5$ : $5 \\times 20 \\times 10 = 1\\,000$ ;\n- $x = 9$ : $9 \\times 12 \\times 2 = 216$.\n:::\n\n| $x$ (cm) | $V$ (cm³) |\n|---|---|\n| $1$ | $504$ |\n| $2$ | $832$ |\n| $3$ | $1\\,008$ |\n| $4$ | $1\\,056$ |\n| $5$ | $1\\,000$ |\n| $6$ | $864$ |\n| $7$ | $672$ |\n| $8$ | $448$ |\n| $9$ | $216$ |\n\n::: resultat\nParmi les valeurs entières, $x = 4$ donne le plus grand volume : $1\\,056$ cm³.\n:::\n\n::: retenir\nUn tableau de valeurs permet de repérer la valeur qui rend une grandeur la plus grande possible.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $24$ cm ; $14$ cm ; $3$ cm\n2. $1\\,008$ cm³\n3. $30 - 2x$ et $20 - 2x$\n4. $0 < x < 10$\n5. $4x^2 - 100x + 600$ ; pour $x = 4$ : $264$\n6. $x = 4$ : $1\\,056$ cm³",
+   "titre": "Type brevet - La boîte sans couvercle",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDans une plaque de carton de $30$ cm sur $20$ cm, on découpe un carré de côté $x$ cm à chaque coin, puis on relève les bords pour former une boîte sans couvercle.\n\n[IMAGE_1]\n\n1. Pour $x = 3$, donner les dimensions de la boîte (longueur, largeur et hauteur).\n2. Calculer le volume de la boîte pour $x = 3$.\n3. Exprimer, en fonction de $x$, la longueur et la largeur du fond de la boîte.\n4. Quelles sont les valeurs possibles de $x$ ? Justifier.\n5. Développer et réduire l'aire du fond $(30 - 2x)(20 - 2x)$. Vérifier avec $x = 4$.\n6. Le volume de la boîte vaut $V = x(30 - 2x)(20 - 2x)$. Recopier et compléter le tableau, puis donner la valeur entière de $x$ qui donne le plus grand volume.\n\n| $x$ (cm) | $V$ (cm³) |\n|---|---|\n| $1$ | |\n| $2$ | |\n| $3$ | $1\\,008$ |\n| $4$ | |\n| $5$ | |\n| $6$ | |\n| $7$ | |\n| $8$ | |\n| $9$ | |"
+  },
+  {
+   "id": 2599,
+   "question": "<!-- optitab:1 -->\nPour chacune des six affirmations, dire si elle est vraie ou fausse. On rappelle que toutes les réponses doivent être justifiées.\n\n1. Affirmation 1 : « Pour $x = -3$, l'expression $2x^2 - 5x$ vaut $3$. »\n2. Affirmation 2 : « Pour tout nombre $x$, $(3x - 2)(x + 4) = 3x^2 + 10x - 8$. »\n3. Affirmation 3 : « Une forme factorisée de $12x^2 - 8x$ est $4x(3x - 2)$. »\n4. Affirmation 4 : « Pour tout nombre $x$, $5 - 2(x - 3) = 3x - 3$. »\n5. Affirmation 5 : « Avec le programme de calcul ci-dessous, le résultat est toujours égal au nombre de départ augmenté de $5$. »\n6. Affirmation 6 : « La somme de trois nombres entiers consécutifs est toujours un multiple de $6$. »\n\n[IMAGE_1]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Affirmation 1\n\n::: methode\nOn remplace $x$ par $-3$ entre parenthèses, puis on respecte les priorités.\n:::\n\n::: etape Calculer\n$$\n\\begin{aligned}\n2 \\times (-3)^2 - 5 \\times (-3) &= 2 \\times 9 + 15 \\\\\n&= 33\n\\end{aligned}\n$$\n:::\n\n::: resultat\nFaux : pour $x = -3$, l'expression vaut $33$, et non $3$.\n:::\n\n## Question 2 : Affirmation 2\n\n::: etape Les quatre produits\n$3x \\times x = 3x^2$ ; $3x \\times 4 = 12x$ ; $-2 \\times x = -2x$ ; $-2 \\times 4 = -8$.\n:::\n\n::: etape Réduire\n$$\n\\begin{aligned}\n(3x - 2)(x + 4) &= 3x^2 + 12x - 2x - 8 \\\\\n&= 3x^2 + 10x - 8\n\\end{aligned}\n$$\n:::\n\n::: resultat\nVrai : le développement donne exactement $3x^2 + 10x - 8$.\n:::\n\n## Question 3 : Affirmation 3\n\n::: methode\nOn contrôle une factorisation en redéveloppant.\n:::\n\n::: etape Redévelopper\n$$\n\\begin{aligned}\n4x(3x - 2) &= 4x \\times 3x - 4x \\times 2 \\\\\n&= 12x^2 - 8x\n\\end{aligned}\n$$\n:::\n\n::: resultat\nVrai : $12x^2 - 8x = 4x(3x - 2)$.\n:::\n\n## Question 4 : Affirmation 4\n\n::: etape Développer et réduire le membre de gauche\n$$\n\\begin{aligned}\n5 - 2(x - 3) &= 5 - 2x + 6 \\\\\n&= 11 - 2x\n\\end{aligned}\n$$\n:::\n\n::: etape Contre-exemple\nPour $x = 0$ : $11 - 2 \\times 0 = 11$, alors que $3 \\times 0 - 3 = -3$ ; $11 \\neq -3$.\n:::\n\n::: resultat\nFaux : $5 - 2(x - 3) = 11 - 2x$, et $x = 0$ est un contre-exemple.\n:::\n\n## Question 5 : Affirmation 5\n\n::: methode\nOn applique le programme à un nombre quelconque $x$ et on écrit l'expression obtenue après chaque étape.\n:::\n\n::: etape Traduire le programme\n- Choisir un nombre : $x$ ;\n- multiplier par $4$ : $4x$ ;\n- ajouter $10$ : $4x + 10$ ;\n- diviser par $2$ : $\\dfrac{4x + 10}{2}$ ;\n- soustraire le nombre de départ : $\\dfrac{4x + 10}{2} - x$.\n:::\n\n::: etape Simplifier\nOn divise chaque terme par $2$ :\n$$\n\\begin{aligned}\n\\dfrac{4x + 10}{2} - x &= 2x + 5 - x \\\\\n&= x + 5\n\\end{aligned}\n$$\n:::\n\n[IMAGE_2]\n\n::: resultat\nVrai : pour tout nombre $x$, le programme donne $x + 5$, le nombre de départ augmenté de $5$.\n:::\n\n::: attention Erreur fréquente\nNe diviser que $10$ par $2$ et écrire $4x + 5$ : la division porte sur **tout** le résultat $4x + 10$.\n:::\n\n## Question 6 : Affirmation 6\n\n::: etape Un premier essai qui fonctionne\n$1 + 2 + 3 = 6$ : c'est un multiple de $6$.\n:::\n\n::: etape Un contre-exemple\n$2 + 3 + 4 = 9$, et $9$ n'est pas un multiple de $6$.\n:::\n\n::: resultat\nFaux : $2 + 3 + 4 = 9$ est un contre-exemple. La somme $3n + 3 = 3(n + 1)$ est toujours un multiple de $3$, mais pas toujours de $6$.\n:::\n\n::: retenir\nUn exemple qui fonctionne ne prouve pas une affirmation ; un seul contre-exemple suffit à prouver qu'elle est fausse.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Faux : l'expression vaut $33$\n2. Vrai : $3x^2 + 12x - 2x - 8 = 3x^2 + 10x - 8$\n3. Vrai : $4x(3x - 2) = 12x^2 - 8x$\n4. Faux : $5 - 2(x - 3) = 11 - 2x$ ($x = 0$ : $11 \\neq -3$)\n5. Vrai : le programme donne $x + 5$\n6. Faux : $2 + 3 + 4 = 9$",
+   "titre": "Type brevet - Vrai ou faux en calcul littéral",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nPour chacune des six affirmations, dire si elle est vraie ou fausse. On rappelle que toutes les réponses doivent être justifiées.\n\n1. Affirmation 1 : « Pour $x = -3$, l'expression $2x^2 - 5x$ vaut $3$. »\n2. Affirmation 2 : « Pour tout nombre $x$, $(3x - 2)(x + 4) = 3x^2 + 10x - 8$. »\n3. Affirmation 3 : « Une forme factorisée de $12x^2 - 8x$ est $4x(3x - 2)$. »\n4. Affirmation 4 : « Pour tout nombre $x$, $5 - 2(x - 3) = 3x - 3$. »\n5. Affirmation 5 : « Avec le programme de calcul ci-dessous, le résultat est toujours égal au nombre de départ augmenté de $5$. »\n6. Affirmation 6 : « La somme de trois nombres entiers consécutifs est toujours un multiple de $6$. »\n\n[IMAGE_1]"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 546,
+   "proprietaire": 250,
+   "position": 1,
+   "image": "cours_images/v1_n255_co250_1_c_simple.png",
+   "legende": null,
+   "alt_text": "Rectangle de hauteur k partagé en deux rectangles de largeurs a et b : son aire k(a + b) est la somme des aires ka et kb.",
+   "title_text": "",
+   "width": 314,
+   "height": 136
+  },
+  {
+   "modele": "CoursImage",
+   "id": 547,
+   "proprietaire": 250,
+   "position": 2,
+   "image": "cours_images/v1_n255_co250_2_c_double.png",
+   "legende": null,
+   "alt_text": "Rectangle de côtés a + b et c + d partagé en quatre rectangles d'aires ac, ad, bc et bd.",
+   "title_text": "",
+   "width": 298,
+   "height": 226
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1165,
+   "proprietaire": 250,
+   "position": 3,
+   "image": "cours_images/v1_n255_co250_3_c_programme.png",
+   "legende": null,
+   "alt_text": "Programme de calcul en quatre étapes avec, en vert, les expressions x, x + 7, 2(x + 7) et 2(x + 7) − 2x = 14.",
+   "title_text": "",
+   "width": 306,
+   "height": 226
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2286,
+   "proprietaire": 250,
+   "position": 4,
+   "image": "cours_images/v1_n255_co250_4_cours_factoriser.png",
+   "legende": null,
+   "alt_text": "Rectangle de hauteur 3 découpé en deux morceaux d’aires 6x et 21 : leurs largeurs sont 2x et 7, donc 6x + 21 = 3(2x + 7)",
+   "title_text": "",
+   "width": 467,
+   "height": 186
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 213,
+   "proprietaire": 170,
+   "position": 1,
+   "image": "synthesis_images/v1_n255_fi170_1_c_simple.png",
+   "legende": null,
+   "alt_text": "Rectangle de hauteur k partagé en deux rectangles de largeurs a et b : son aire k(a + b) est la somme des aires ka et kb.",
+   "title_text": "",
+   "width": 314,
+   "height": 136
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 214,
+   "proprietaire": 170,
+   "position": 2,
+   "image": "synthesis_images/v1_n255_fi170_2_c_double.png",
+   "legende": null,
+   "alt_text": "Rectangle de côtés a + b et c + d partagé en quatre rectangles d'aires ac, ad, bc et bd.",
+   "title_text": "",
+   "width": 298,
+   "height": 226
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 957,
+   "proprietaire": 2582,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2582_1_ex2582_enonce.png",
+   "legende": null,
+   "alt_text": "Rangées de carrés construits avec des allumettes : 1 carré, 2 carrés et 3 carrés alignés.",
+   "title_text": "",
+   "width": 380,
+   "height": 100
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4736,
+   "proprietaire": 2582,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2582_2_ex2582_corrige.png",
+   "legende": null,
+   "alt_text": "Trois carrés d'allumettes : une allumette verticale de départ en orange, puis 3 allumettes en vert pour chaque carré ; 1 + 3 × 3 = 10 allumettes.",
+   "title_text": "",
+   "width": 230,
+   "height": 151
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 958,
+   "proprietaire": 2583,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2583_1_ex2583_enonce.png",
+   "legende": null,
+   "alt_text": "Rectangle de largeur 3 et de longueur x + 4, partagé en deux rectangles de longueurs x et 4.",
+   "title_text": "",
+   "width": 313,
+   "height": 135
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4737,
+   "proprietaire": 2583,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2583_2_ex2583_corrige.png",
+   "legende": null,
+   "alt_text": "Le rectangle de largeur 3 et de longueur x + 4 partagé en deux rectangles d'aires 3x et 12.",
+   "title_text": "",
+   "width": 313,
+   "height": 135
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4738,
+   "proprietaire": 2584,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2584_1_ex2584_enonce.png",
+   "legende": null,
+   "alt_text": "Rectangle de largeur 5 formé de deux rectangles d'aires 5x et 15, dont les longueurs sont inconnues.",
+   "title_text": "",
+   "width": 299,
+   "height": 136
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4739,
+   "proprietaire": 2584,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2584_2_ex2584_corrige.png",
+   "legende": null,
+   "alt_text": "Le rectangle de largeur 5 : les deux rectangles d'aires 5x et 15 ont pour longueurs x et 3, donc 5x + 15 = 5(x + 3).",
+   "title_text": "",
+   "width": 299,
+   "height": 135
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4741,
+   "proprietaire": 2588,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2588_1_ex2588_enonce.png",
+   "legende": null,
+   "alt_text": "Programme A : choisir un nombre, ajouter 3, multiplier par 2, soustraire 6. Programme B : choisir un nombre, multiplier par 4, soustraire le nombre de départ, soustraire encore le nombre de départ.",
+   "title_text": "",
+   "width": 386,
+   "height": 272
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4742,
+   "proprietaire": 2588,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2588_2_ex2588_A.png",
+   "legende": null,
+   "alt_text": "Programme A avec, en vert, les expressions x, x + 3, 2(x + 3) et 2(x + 3) − 6 = 2x.",
+   "title_text": "",
+   "width": 288,
+   "height": 242
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4743,
+   "proprietaire": 2588,
+   "position": 3,
+   "image": "exercice_images/v1_n255_ex2588_3_ex2588_B.png",
+   "legende": null,
+   "alt_text": "Programme B avec, en vert, les expressions x, 4x, 4x − x et 4x − x − x = 2x.",
+   "title_text": "",
+   "width": 278,
+   "height": 272
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 962,
+   "proprietaire": 2589,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2589_1_ex2589_corrige.png",
+   "legende": null,
+   "alt_text": "Rectangle de côtés x + 4 et x + 1 découpé en quatre rectangles d'aires x², 4x, x et 4.",
+   "title_text": "",
+   "width": 290,
+   "height": 239
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8159,
+   "proprietaire": 2592,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2592_1_ex2592_q2_corrige.png",
+   "legende": null,
+   "alt_text": "Trois barres n, n + 1 et n + 2 : en déplaçant une unité de la dernière vers la première, chacune vaut n + 1 ; la somme est 3(n + 1)",
+   "title_text": "",
+   "width": 382,
+   "height": 179
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8160,
+   "proprietaire": 2592,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2592_2_ex2592_q6_corrige.png",
+   "legende": null,
+   "alt_text": "Carré de côté n + 1 : n lignes de n + 1 en bleu, soit n(n + 1), plus une ligne de n + 1 en orange",
+   "title_text": "",
+   "width": 525,
+   "height": 234
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 959,
+   "proprietaire": 2586,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2586_1_ex2586_enonce.png",
+   "legende": null,
+   "alt_text": "Rectangle de côtés x + 3 et x + 2 découpé en quatre rectangles.",
+   "title_text": "",
+   "width": 276,
+   "height": 253
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 960,
+   "proprietaire": 2586,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2586_2_ex2586_corrige.png",
+   "legende": null,
+   "alt_text": "Le rectangle de côtés x + 3 et x + 2 découpé en quatre rectangles d'aires x², 3x, 2x et 6.",
+   "title_text": "",
+   "width": 276,
+   "height": 253
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4748,
+   "proprietaire": 2596,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2596_1_ex2596_corrige.png",
+   "legende": null,
+   "alt_text": "Rectangle de 21 sur 32 découpé selon 20 + 1 et 30 + 2 en quatre rectangles d'aires 600, 40, 30 et 2.",
+   "title_text": "",
+   "width": 288,
+   "height": 206
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 965,
+   "proprietaire": 2593,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2593_1_ex2593_enonce.png",
+   "legende": null,
+   "alt_text": "Bassin rectangulaire de 2x mètres sur x mètres entouré d'une margelle de 1 m de large.",
+   "title_text": "",
+   "width": 363,
+   "height": 218
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4744,
+   "proprietaire": 2593,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2593_2_ex2593_corrige.png",
+   "legende": null,
+   "alt_text": "La margelle découpée en deux bandes d'aire 2x, deux bandes d'aire x et quatre coins d'aire 1 : 6x + 4.",
+   "title_text": "",
+   "width": 363,
+   "height": 218
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 966,
+   "proprietaire": 2594,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2594_1_ex2594_enonce.png",
+   "legende": null,
+   "alt_text": "Carré de trois cases sur trois contenant x − 3, x + 2, x + 1 ; x + 4, x, x − 4 ; x − 1, x − 2, x + 3.",
+   "title_text": "",
+   "width": 256,
+   "height": 157
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4745,
+   "proprietaire": 2594,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2594_2_ex2594_corrige.png",
+   "legende": null,
+   "alt_text": "Le carré magique pour x = 5 : 2, 7, 6 ; 9, 5, 1 ; 4, 3, 8, de somme magique 15.",
+   "title_text": "",
+   "width": 256,
+   "height": 157
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4746,
+   "proprietaire": 2595,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2595_1_ex2595_enonce.png",
+   "legende": null,
+   "alt_text": "Tour du magicien : choisir un nombre entier, calculer son carré, retirer le carré du nombre qui le précède, annoncer le résultat.",
+   "title_text": "",
+   "width": 230,
+   "height": 226
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4747,
+   "proprietaire": 2595,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2595_2_ex2595_corrige.png",
+   "legende": null,
+   "alt_text": "Le tour du magicien avec, en vert, les expressions n, n², n² − (n − 1)² et 2n − 1.",
+   "title_text": "",
+   "width": 330,
+   "height": 226
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 968,
+   "proprietaire": 2598,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2598_1_ex2598_enonce.png",
+   "legende": null,
+   "alt_text": "Rectangle A de dimensions x + 5 et x + 1, et carré B de côté x + 3.",
+   "title_text": "",
+   "width": 414,
+   "height": 170
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4750,
+   "proprietaire": 2598,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2598_2_ex2598_A.png",
+   "legende": null,
+   "alt_text": "Rectangle A de côtés x + 5 et x + 1 découpé en quatre rectangles d'aires x², 5x, x et 5.",
+   "title_text": "",
+   "width": 296,
+   "height": 217
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4751,
+   "proprietaire": 2598,
+   "position": 3,
+   "image": "exercice_images/v1_n255_ex2598_3_ex2598_B.png",
+   "legende": null,
+   "alt_text": "Carré B de côté x + 3 découpé en quatre rectangles d'aires x², 3x, 3x et 9.",
+   "title_text": "",
+   "width": 238,
+   "height": 270
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 967,
+   "proprietaire": 2597,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2597_1_ex2597_enonce.png",
+   "legende": null,
+   "alt_text": "Plaque de carton de 30 cm sur 20 cm dont on découpe un carré de côté x à chaque coin ; le fond de la boîte est en pointillés.",
+   "title_text": "",
+   "width": 374,
+   "height": 284
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4749,
+   "proprietaire": 2597,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2597_2_ex2597_corrige.png",
+   "legende": null,
+   "alt_text": "La plaque de carton : le fond de la boîte mesure 30 − 2x sur 20 − 2x.",
+   "title_text": "",
+   "width": 385,
+   "height": 284
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4752,
+   "proprietaire": 2599,
+   "position": 1,
+   "image": "exercice_images/v1_n255_ex2599_1_ex2599_enonce.png",
+   "legende": null,
+   "alt_text": "Programme de calcul : choisir un nombre, multiplier par 4, ajouter 10, diviser par 2, soustraire le nombre de départ.",
+   "title_text": "",
+   "width": 210,
+   "height": 278
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 4753,
+   "proprietaire": 2599,
+   "position": 2,
+   "image": "exercice_images/v1_n255_ex2599_2_ex2599_corrige.png",
+   "legende": null,
+   "alt_text": "Le programme de calcul avec, en vert, les expressions x, 4x, 4x + 10, 2x + 5 et 2x + 5 − x = x + 5.",
+   "title_text": "",
+   "width": 268,
+   "height": 278
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "CoursImage",
+   "id": 3516
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3517
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3518
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3519
+  },
+  {
+   "modele": "CoursImage",
+   "id": 3520
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13843
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13844
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13845
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13846
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13847
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13848
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13849
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13850
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13851
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13852
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13853
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13854
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13855
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13856
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13857
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13858
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13859
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13860
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13861
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13862
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13863
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13864
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13865
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13866
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13867
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13868
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13869
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13870
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13871
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13872
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13873
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13874
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13875
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13876
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13877
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13878
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13879
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 13880
+  }
+ ],
+ "exercices_crees": []
+}

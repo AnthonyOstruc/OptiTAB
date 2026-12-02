@@ -3,7 +3,7 @@ import test from 'node:test'
 import { chargerCatalogue, construireCatalogue, SLUGS_FIGES } from './catalogue.mjs'
 
 const cours = Array.from({ length: 21 }, (_, i) => ({
-  id: i + 1, notion: i + 1, titre: `Chapitre ${i + 1}`, niveau_nom: 'CP',
+  id: i + 1, notion: i + 1, titre: `Chapitre ${i + 1}`, niveau_nom: 'CE1',
   theme_id: 1, theme_nom: 'Nombres', ordre: i + 1, is_locked: false
 }))
 const fiches = cours.map(c => ({ ...c, id: c.id + 100 }))

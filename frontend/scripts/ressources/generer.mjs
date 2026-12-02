@@ -266,9 +266,9 @@ async function main() {
 
   // Accueil des ressources
   const accueil = donneesAccueil(formulaires)
-  const descriptionAccueil = `${catalogue.totaux.cours} cours de maths, ${catalogue.totaux.fiches} fiches de révision et ${catalogue.totaux.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, conformes au programme. Gratuit, sans inscription.`
+  const descriptionAccueil = `${catalogue.totaux.cours} cours de maths, ${catalogue.totaux.fiches} fiches de révision et ${catalogue.totaux.exercicesGratuits} exercices corrigés pas à pas, du ${catalogue.classes[0].court} à la Terminale, conformes au programme. Gratuit, sans inscription.`
   finaliser(RACINE, {
-    titre: 'Cours de maths gratuits du CP à la Terminale : cours, fiches, exercices corrigés',
+    titre: `Cours de maths gratuits du ${catalogue.classes[0].court} à la Terminale : cours, fiches, exercices corrigés`,
     description: descriptionAccueil,
     contenu: pageAccueil(catalogue, FAQ, accueil),
     catalogue, ctx,
@@ -288,6 +288,15 @@ async function main() {
 
   // Anciennes pages d'accueil des ressources → nouvel accueil.
   for (const ancien of ['cours/', 'exercices/', 'syntheses/', 'maths/']) ecrirePage(`${RACINE}${ancien}`, pageRedirection(RACINE))
+  // Classes retirées (le CP depuis le 01/12/2026) : chaque ancienne page (classe, cours,
+  // fiche, exercices) renvoie vers la page de la classe qui la remplace.
+  for (const retiree of catalogue.retirees) {
+    const cible = catalogue.classes.find((c) => c.slug === retiree.redirection)
+    if (!cible) throw new Error(`Classe retirée ${retiree.nom} : classe de remplacement « ${retiree.redirection} » introuvable`)
+    const page = pageRedirection(urlClasse(cible), `Maths ${cible.court}`)
+    ecrirePage(urlClasse(retiree), page)
+    for (const ch of retiree.chapitres) for (const url of [urlCours(ch), urlFiche(ch), urlExercices(ch)]) ecrirePage(url, page)
+  }
   // Anciennes adresses de cours, fiches et exercices (lues par l'application).
   ecrire(`${RACINE}redirections.json`, JSON.stringify(correspondances(catalogue)))
 

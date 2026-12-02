@@ -33,6 +33,7 @@ import { contenuEnHtml, contenuEnMarkdown, latexEnTexte, texteBrut } from './ren
 import { ORGANISATION, ariane } from './seo.mjs'
 import { OUTILS, outilHtml, outilScript } from './outils.mjs'
 import { MAX_TITRE } from './titres.mjs'
+import { CLASSES, CLASSES_RETIREES } from './classes.mjs'
 
 // ---------- Rubriques ----------
 
@@ -154,12 +155,12 @@ export const RUBRIQUES = {
     typeRessource: ['Activité', 'Fiche à imprimer'],
     autres: 'Les autres activités de maternelle',
     imprimer: 'Imprimer les activités',
-    lies: 'Et ensuite, au CP',
+    lies: 'Et ensuite, à l’école primaire',
     article: 'En maternelle',
     lieu: 'maternelle',
     // Particularités de la rubrique : pas de légende des niveaux (toute la page
     // est d'une seule section), « illustrations » plutôt que « schémas », pages
-    // de la liste groupées par section, appel vers les maths du CP (pas d'offre
+    // de la liste groupées par section, appel vers les maths du primaire (pas d'offre
     // d'abonnement ni de cours particuliers en maternelle).
     legende: false,
     libelleTexte: 'Fiche de maths de maternelle gratuite',
@@ -170,7 +171,7 @@ export const RUBRIQUES = {
       ['grande-section', 'Grande section', 'à partir de 5 ans']
     ],
     bientot: '',
-    appel: 'cp'
+    appel: 'primaire'
   }
 }
 // Physique-chimie : les formules à connaître, expliquées une à une (première
@@ -297,7 +298,10 @@ function lireFormulaire(dossier, catalogue, categorie) {
   if (!info.outil && /\[OUTIL\]/.test(contenu)) throw new Error(`${categorie} ${nom} : [OUTIL] sans champ « outil »`)
 
   // Chapitres liés « classe/chapitre » : ils doivent exister dans les ressources.
-  const chapitres = (info.chapitresLies || []).map((cle) => {
+  const chapitres = (info.chapitresLies || [])
+    // Lien vers une classe retirée du site (le CP depuis le 01/12/2026) : ignoré.
+    .filter((cle) => !CLASSES_RETIREES.some((c) => c.slug === cle.split('/')[0]))
+    .map((cle) => {
     const [classe, slug] = cle.split('/')
     const ch = catalogue.chapitres.find((c) => c.classe.slug === classe && c.slug === slug)
     if (!ch) throw new Error(`${categorie} ${nom} : chapitre lié inconnu (${cle})`)
@@ -565,13 +569,13 @@ function appelFinal(r, lieu) {
   </div>
 </section>${ligneContact(lieu)}`
   }
-  if (r.appel !== 'cp') return appelsAction(null, null, lieu) + ligneContact(lieu)
+  if (r.appel !== 'primaire') return appelsAction(null, null, lieu) + ligneContact(lieu)
   return `<section class="rg-ctas rg-ctas--seul" aria-label="Aller plus loin">
   <div class="rg-cta rg-cta--plateforme">
     <p class="rg-cta__kicker">Après la maternelle</p>
-    <h2 class="rg-cta__title">Les maths du CP, gratuites et en ligne</h2>
-    <p>Des cours illustrés, des fiches et des exercices corrigés pour accompagner votre enfant dès le CP, conformes au programme.</p>
-    <a class="rg-btn rg-btn--primary" href="${RACINE}maths/cp/" data-cta-name="maths_cp" data-cta-location="${lieu}">Voir les maths du CP ${icone('fleche')}</a>
+    <h2 class="rg-cta__title">Les maths de l’école primaire, gratuites et en ligne</h2>
+    <p>Des cours illustrés, des fiches et des exercices corrigés pour accompagner votre enfant du ${CLASSES[0].court} au CM2, conformes au programme.</p>
+    <a class="rg-btn rg-btn--primary" href="${RACINE}maths/${CLASSES[0].slug}/" data-cta-name="maths_primaire" data-cta-location="${lieu}">Voir les maths du ${CLASSES[0].court} ${icone('fleche')}</a>
   </div>
 </section>${ligneContact(lieu, true)}`
 }

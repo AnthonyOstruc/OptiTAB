@@ -39,7 +39,7 @@ h1 span{display:block;color:#1b3c8e}
 <div class="g"><img class="logo" src="${LOGO}" alt="">
 <p class="k">${MATIERES}</p>
 <h1>${vitrineHero.titre}<span>${vitrineHero.titreAccent}</span></h1>
-<p class="s">Cours, fiches et exercices corrigés pas à pas, du CP à la Terminale.</p>
+<p class="s">Cours, fiches et exercices corrigés pas à pas, ${vitrineMatieres[0].etendue}.</p>
 <p class="pied"><b>optitab.net</b> · Cours, fiches, exercices, professeurs</p></div>
 <div class="p"><div class="v">
 <p class="l"><b>1</b>Un cours limpide</p>

@@ -79,9 +79,9 @@ const CHAPITRES = {
 }
 
 // Titres complets fabriqués ailleurs (accueil des ressources).
-const PAGES = {
-  'Cours de maths gratuits du CP à la Terminale : cours, fiches, exercices corrigés': 'Cours de maths gratuits du CP à la Terminale'
-}
+const PAGES = [
+  [/^(Cours de maths gratuits du \S+ à la Terminale) : .+$/, '$1']
+]
 
 const SUFFIXE = / – ((?:Cours de maths|Cours de physique-chimie|Physique-chimie|Fiche de révision|Exercices corrigés) .+)$/
 
@@ -102,7 +102,7 @@ function raccourcir(tete, fin) {
 
 // Titre de la page : avec « | OptiTAB » s'il tient, sinon sans, sinon raccourci.
 export function titreDePage(titre) {
-  let t = PAGES[titre] || titre
+  let t = PAGES.reduce((x, [motif, court]) => x.replace(motif, court), titre)
   const m = t.match(SUFFIXE)
   if (m) {
     const tete = t.slice(0, m.index)

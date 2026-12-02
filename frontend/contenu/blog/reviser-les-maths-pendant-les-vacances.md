@@ -4,7 +4,7 @@
   "titre": "Réviser les maths pendant les vacances : le bon programme pour chaque classe",
   "titreCourt": "Réviser les maths en vacances",
   "titreSeo": "Réviser les maths pendant les vacances : programme par classe",
-  "description": "Combien de temps réviser, quoi revoir du CP à la Terminale, une semaine type et des fiches gratuites à imprimer pour garder le niveau en maths.",
+  "description": "Combien de temps réviser, quoi revoir de l’école primaire à la Terminale, une semaine type et des fiches gratuites à imprimer pour garder le niveau en maths.",
   "rubrique": "Méthode",
   "publie": "2026-11-16",
   "ordre": 2,
@@ -130,4 +130,4 @@ Les derniers jours, on peut **découvrir le premier chapitre de la classe suivan
 <p>Imposer de longues séances, réviser seulement la veille de la rentrée, ou ne travailler que ce qui est déjà acquis. Mieux vaut peu, souvent, et sur les vraies difficultés.</p>
 </aside>
 
-Pour aller plus loin, chaque classe dispose de ses **cours, fiches de révision et exercices corrigés gratuits**, du CP à la Terminale : <a href="/ressources-gratuites/">toutes les ressources gratuites</a>.
+Pour aller plus loin, chaque classe dispose de ses **cours, fiches de révision et exercices corrigés gratuits**, du {{classes.premiere}} à la Terminale : <a href="/ressources-gratuites/">toutes les ressources gratuites</a>.

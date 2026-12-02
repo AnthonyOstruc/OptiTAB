@@ -21,7 +21,7 @@
     ["Peut-on vraiment progresser en maths quand on se trouve nul ?", "Oui. Les difficultés en maths viennent presque toujours de notions de base mal comprises, pas d’un manque de capacité. En reprenant ces bases une par une et en s’entraînant régulièrement, les progrès sont visibles en quelques semaines."],
     ["Combien de temps faut-il pour progresser en maths ?", "Avec deux ou trois séances de 20 à 30 minutes par semaine, la plupart des élèves voient une différence en un mois ou deux, d’abord sur les exercices d’application, puis sur les contrôles."],
     ["Faut-il apprendre le cours de maths par cœur ?", "Les définitions, les propriétés et les formules, oui : on ne peut pas raisonner sans elles. Mais il faut surtout savoir les utiliser, ce qui ne s’apprend qu’en faisant des exercices."],
-    ["Comment combler ses lacunes en maths ?", "En identifiant les notions qui manquent, souvent dans les classes précédentes, puis en reprenant chacune avec son cours, sa fiche et quelques exercices corrigés. Les ressources gratuites d’OptiTAB couvrent tous les chapitres du CP à la Terminale."]
+    ["Comment combler ses lacunes en maths ?", "En identifiant les notions qui manquent, souvent dans les classes précédentes, puis en reprenant chacune avec son cours, sa fiche et quelques exercices corrigés. Les ressources gratuites d’OptiTAB couvrent tous les chapitres de maths du {{classes.premiere}} à la Terminale."]
   ],
   "liensClasses": ["6e", "4e", "3e", "seconde", "premiere"],
   "lireAussi": ["cours-de-maths-en-ligne", "reviser-le-brevet-de-maths", "epreuve-anticipee-de-maths-premiere"],

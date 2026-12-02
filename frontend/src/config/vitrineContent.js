@@ -31,17 +31,18 @@ export const vitrineMatieres = [
     nom: 'Mathématiques',
     nomCourt: 'maths',
     nomAvecArticle: 'les maths',
-    // Portée écrite pour suivre le nom : « maths du CP à la Terminale… ».
-    portee: 'du CP à la Terminale et en prépa MPSI',
+    // Portée écrite pour suivre le nom : « maths du CE1 à la Terminale… ».
+    // {premiere} = première classe de la liste ci-dessous (le CP est désactivé
+    // depuis le 01/12/2026 : le site commence au CE1).
+    portee: 'du {premiere} à la Terminale et en prépa MPSI',
     // Version courte (bandeau du haut de l'accueil).
-    etendue: 'du CP à la prépa',
+    etendue: 'du {premiere} à la prépa',
     icone: 'maths',
     ton: 'navy',
     cycles: [
       {
         cycle: 'Primaire',
         classes: [
-          classeMaths('CP', 'CP'),
           classeMaths('CE1', 'CE1'),
           classeMaths('CE2', 'CE2'),
           classeMaths('CM1', 'CM1'),
@@ -103,6 +104,14 @@ export const vitrineMatieres = [
     programme: 'matière et transformations chimiques, mouvements et forces, énergie, électricité, lumière, son et ondes.',
   }
 ]
+
+// Première classe de chaque matière (« CE1 », « 5e ») reportée dans sa portée.
+for (const m of vitrineMatieres) {
+  const premiere = m.cycles[0].classes[0].libelle
+  m.premiereClasse = premiere
+  m.portee = m.portee.replace('{premiere}', premiere)
+  m.etendue = m.etendue.replace('{premiere}', premiere)
+}
 
 // ---------- Valeurs calculées à partir des matières ----------
 
@@ -167,7 +176,7 @@ export const vitrinePrix = {
 export const vitrineStats = [
   { valeur: nombre(TOTAL_CHAPITRES), libelle: 'chapitres complets', detail: 'cours + fiche de synthèse' },
   { valeur: `${centaines(TOTAL_EXERCICES)}+`, libelle: 'exercices corrigés', detail: 'expliqués étape par étape' },
-  { valeur: String(NOMBRE_CLASSES), libelle: 'classes couvertes', detail: 'du CP à la prépa' },
+  { valeur: String(NOMBRE_CLASSES), libelle: 'classes couvertes', detail: vitrineMatieres[0].etendue },
   { valeur: '5/5', libelle: 'sur Google', detail: 'avis d’élèves et de parents' }
 ]
 
@@ -439,7 +448,7 @@ export const vitrineContact = {
 export const vitrineAncres = []
 
 export const vitrineFooter = {
-  accroche: `La plateforme de cours en ligne en ${matieresEnTexte}, du CP à la Terminale : cours, fiches de synthèse et exercices corrigés pas à pas.`,
+  accroche: `La plateforme de cours en ligne en ${matieresEnTexte}, ${vitrineMatieres[0].etendue} : cours, fiches de synthèse et exercices corrigés pas à pas.`,
   colonnes: [
     {
       titre: 'Apprendre',

@@ -79,7 +79,7 @@ Quand un enfant bloque sur un chapitre, le problème vient souvent d’une notio
 - **au collège** : les fractions, les nombres relatifs, la [proportionnalité et le produit en croix](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/), le calcul littéral ;
 - **au lycée** : le calcul algébrique, les fonctions de référence, les équations.
 
-Toutes les classes, du CP à la Terminale, ont leurs [cours et exercices corrigés gratuits](/ressources-gratuites/) : on peut revenir sur un chapitre d’une classe précédente sans attendre que le professeur le reprenne.
+Toutes les classes, du {{classes.premiere}} à la Terminale, ont leurs [cours et exercices corrigés gratuits](/ressources-gratuites/) : on peut revenir sur un chapitre d’une classe précédente sans attendre que le professeur le reprenne.
 
 ## 6. Réagir à une mauvaise note sans dramatiser
 

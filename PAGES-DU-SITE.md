@@ -51,7 +51,8 @@ Refaites de zéro le 3 novembre 2026 en **pages statiques** (générées à chaq
 | État | Adresse | Page | Remarque |
 |:---:|---|---|---|
 | 🟢 | `/ressources-gratuites/` | **Accueil des ressources gratuites** | Les 12 classes par cycle, mode d'emploi, abonnement et cours particuliers, FAQ |
-| 🟢 | `/ressources-gratuites/maths/<classe>/` | **Une classe** (12 pages : `cp` … `terminale`) | Chapitres par thème avec liens Cours · Fiche · Exercices |
+| 🟢 | `/ressources-gratuites/maths/<classe>/` | **Une classe** (11 pages : `ce1` … `terminale`) | Chapitres par thème avec liens Cours · Fiche · Exercices. Le CP est désactivé depuis le 2026-12-01 : ses anciennes pages renvoient vers le CE1 |
+| 🟢 | `/ressources-gratuites/physique-chimie/<classe>/` | **Physique-chimie** (6 pages : `5e` … `terminale`) | Mêmes pages que les maths (cours, fiche, exercices), depuis le 2026-11-30 |
 | 🟢 | `/ressources-gratuites/maths/<classe>/<chapitre>/` | **Cours d'un chapitre** (272 pages) | Sommaire, schémas décrits, chapitres voisins, version texte `index.md` |
 | 🟢 | `…/<chapitre>/fiche/` | **Fiche de révision** (272 pages) | Bouton « Imprimer la fiche » |
 | 🟢 | `…/<chapitre>/exercices/` | **Exercices corrigés** (272 pages) | Énoncés, corrections détaillées dépliables, réponses |
@@ -84,10 +85,7 @@ Refaites de zéro le 3 novembre 2026 en **pages statiques** (générées à chaq
 
 | État | Adresse | Page |
 |:---:|---|---|
-| 🟡 | `/start` (aussi `/commencer`) | Page d'arrivée publicité |
-| 🟡 | `/plateforme-maths` | Page d'arrivée « plateforme de maths » |
-| 🟡 | `/bases-methode` | Page d'arrivée « bases et méthode » |
-| 🟡 | `/exercices-corriges` (aussi `/exercices-corriges-pas-a-pas`) | Page d'arrivée « exercices corrigés » |
+| ❌ | ~~`/start`, `/commencer`, `/plateforme-maths`, `/bases-methode`, `/exercices-corriges`, `/exercices-corriges-pas-a-pas`~~ | Anciennes pages publicitaires — SUPPRIMÉES le 2026-12-01 (ancienne offre « lycée » et « Bases & Méthode ») : elles mènent à l'accueil en gardant les paramètres de suivi (gclid, utm). De nouvelles pages publicitaires seront créées plus tard |
 | ❌ | ~~`/diagnostic-maths-gratuit`~~ | Diagnostic gratuit — SUPPRIMÉE le 2026-11-30 (redirige vers l'accueil) |
 | ❌ | ~~`/diagnostic-merci`~~ | Remerciement après le diagnostic — SUPPRIMÉE le 2026-11-30 (redirige vers l'accueil) |
 | 🟡 | `/avis` (aussi `/optitab`, `/instagram`, `/facebook`, `/tiktok`, `/youtube`, `/snapchat`) | Page « lien en bio » (témoignages) |
@@ -204,7 +202,7 @@ Depuis le 3 novembre 2026, toutes ces pages s'affichent dans le **nouvel espace*
 
 Tout le site a désormais le nouveau cadre et les couleurs OptiTAB. Pour aller plus loin, page par page :
 
-1. Contenu des pages publicitaires (`/start`, `/plateforme-maths`, `/bases-methode`, `/exercices-corriges`, diagnostic) au style de l'accueil
+1. ~~Contenu des pages publicitaires~~ : anciennes pages supprimées le 2026-12-01 ; nouvelles pages publicitaires à créer
 2. Contenu des listes de ressources gratuites et du blog
 3. Mise en page de Mon compte, Abonnement et Historique (couleurs déjà harmonisées)
 4. Page `/password-reset` (nouveau mot de passe)

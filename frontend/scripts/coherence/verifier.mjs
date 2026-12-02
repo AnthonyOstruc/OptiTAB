@@ -44,7 +44,16 @@ const INTERDITS = [
   [new RegExp(`abonnement[^.<"]{0,60}(dès|à partir de|démarre à|commence dès)${ESP}*${vitrinePrix.pass.prix.replace(/[^\d,]/g, '').replace(',', '[,.]')}`, 'i'), 'abonnement annoncé au prix du pass'],
   [new RegExp(`${vitrinePrix.abonnement.prix.replace(/[^\d,]/g, '').replace(',', '[,.]')}${ESP}?€?${ESP}?(/|par)${ESP}?mois`, 'i'), 'prix à la semaine présenté comme mensuel'],
   [/un seul chapitre complet|(débloque|ouvre|donne) un chapitre complet|chapitre (de )?découverte/i, 'ancienne règle du compte gratuit (aperçu de chaque chapitre depuis le 24/11)'],
-  [/du CE2 à la Terminale/i, 'ancienne étendue des classes']
+  [/du CE2 à la Terminale/i, 'ancienne étendue des classes'],
+  // Le CP est désactivé depuis le 01/12/2026 : le site commence au CE1 (« du CP au
+  // CM2 » reste permis dans les conseils du blog, qui parlent de l'école).
+  [/\bdu CP (à|au) (la )?(Terminale|prépa)\b/i, 'le site commence au CE1 (CP désactivé le 01/12/2026)'],
+  [/\bMaths CP\b/, 'classe de CP présentée alors qu’elle est désactivée']
+]
+
+// Liens interdits, cherchés dans le HTML brut (anciennes pages devenues des redirections).
+const LIENS_INTERDITS = [
+  [/href="(https:\/\/www\.optitab\.net)?\/ressources-gratuites\/maths\/cp\//, 'lien vers une page de CP (redirigée vers le CE1)']
 ]
 
 // Chiffres et prix comparés au relevé.
@@ -89,6 +98,12 @@ for (const f of fichiers(DIST)) {
   const texte = f.endsWith('.js') ? brut : texteDe(brut)
   const rel = path.relative(DIST, f).replace(/\\/g, '/')
   lus++
+  if (f.endsWith('.html')) {
+    for (const [re, pourquoi] of LIENS_INTERDITS) {
+      const m = brut.match(re)
+      if (m) erreurs.push(`${rel} : ${pourquoi} → « ${brut.slice(m.index, m.index + 90)} »`)
+    }
+  }
   for (const [re, pourquoi] of INTERDITS) {
     const m = texte.match(re)
     if (m) erreurs.push(`${rel} : ${pourquoi} → « ${texte.slice(Math.max(0, m.index - 50), m.index + m[0].length + 30).replace(/\s+/g, ' ').trim()} »`)

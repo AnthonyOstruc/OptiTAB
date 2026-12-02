@@ -123,19 +123,11 @@ const router = useRouter()
 const { openModal } = useModalManager()
 const userStore = useUserStore()
 
-// Pages d'offre : l'action principale mène aux formules de la page (#offre).
-const PAGES_OFFRE = ['/plateforme-maths', '/bases-methode', '/exercices-corriges', '/exercices-corriges-pas-a-pas']
-const landingCta = computed(() => (PAGES_OFFRE.includes(route.path)
-  ? { name: 'pricing', label: 'Choisir un abonnement', court: 'S’abonner' }
-  : { name: 'signup', label: 'Créer un compte', court: 'Créer un compte' }))
+// En-tête allégé (paiement d'un cours, page « lien en bio ») : l'action principale
+// ouvre l'inscription. (Les anciennes pages d'offre ont été supprimées le 2026-12-01.)
+const landingCta = { name: 'signup', label: 'Créer un compte', court: 'Créer un compte' }
 
-const onLandingCta = async () => {
-  if (landingCta.value.name === 'pricing') {
-    const offre = document.getElementById('offre')
-    if (offre) offre.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    else await router.push({ path: route.path, hash: '#offre' })
-    return
-  }
+const onLandingCta = () => {
   openModal(MODAL_IDS.REGISTER)
 }
 

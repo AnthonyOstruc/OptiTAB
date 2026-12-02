@@ -12,7 +12,7 @@ import { CLASSES } from './classes.mjs'
 import { SITE, absolu, appelsAction, blocRecherche, e, filAriane } from './pages.mjs'
 import { ORGANISATION, ariane } from './seo.mjs'
 import { slugifier } from './catalogue.mjs'
-import { chiffresSite, vitrinePrix } from '../../src/config/vitrineContent.js'
+import { chiffresSite, vitrineMatieres, vitrinePrix } from '../../src/config/vitrineContent.js'
 import { coursPrixDepart } from '../../src/config/vitrineCoursParticuliers.js'
 
 export const RACINE_BLOG = '/blog/'
@@ -94,7 +94,8 @@ const typoHtml = (html) => String(html).split(/(<[^>]+>)/).map((morceau) => (mor
 //   {{prix.depart}} 3,99 € · {{prix.pass}} 3,99 € · {{prix.passNom}} pass 1 jour
 //   {{prix.abonnement}} 4,99 € · {{prix.periode}} semaine · {{prix.mensuel}} 7,99 €
 //   {{prix.coursParticuliers}} 25 € · {{chiffres.chapitres}} · {{chiffres.exercices}}
-//   {{chiffres.exercicesEnTexte}} « plus de 4 600 » · {{chiffres.classes}}
+//   {{chiffres.exercicesEnTexte}} « plus de 4 300 » · {{chiffres.classes}}
+//   {{classes.premiere}} CE1 (première classe proposée en maths)
 const FAITS_BLOG = {
   'prix.depart': vitrinePrix.depart,
   'prix.pass': vitrinePrix.pass.prix,
@@ -106,7 +107,9 @@ const FAITS_BLOG = {
   'chiffres.chapitres': chiffresSite.chapitres,
   'chiffres.exercices': chiffresSite.exercices,
   'chiffres.exercicesEnTexte': chiffresSite.exercicesEnTexte,
-  'chiffres.classes': chiffresSite.classes
+  'chiffres.classes': chiffresSite.classes,
+  // Première classe proposée en maths (« CE1 »), pour écrire « du CE1 à la Terminale ».
+  'classes.premiere': vitrineMatieres[0].premiereClasse
 }
 export const remplirFaits = (texte, fichier) => texte.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (tout, cle) => {
   if (!(cle in FAITS_BLOG)) throw new Error(`${path.basename(fichier)} : repère inconnu ${tout}`)
@@ -211,7 +214,7 @@ function encartMilieu() {
   return `<aside class="bl-pause" aria-label="Essayer OptiTAB">
   <div>
     <p class="bl-pause__titre">Essayez la méthode sur un vrai chapitre</p>
-    <p>Découvrez les cours, les fiches de révision et une sélection d’exercices corrigés gratuits, du CP à la Terminale.</p>
+    <p>Découvrez les cours, les fiches de révision et une sélection d’exercices corrigés gratuits, du ${CLASSES[0].court} à la Terminale.</p>
   </div>
   <a class="rg-btn rg-btn--primary" href="/ressources-gratuites/" data-cta-name="free_resources" data-cta-location="blog_article_milieu">Voir les cours gratuits ${icone('fleche')}</a>
 </aside>`

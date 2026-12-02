@@ -177,7 +177,7 @@ const whatsappUrl = `https://wa.me/${vitrineContact.whatsapp}?text=${encodeURICo
 // (plateforme) et config/vitrineCoursParticuliers.js (cours particuliers).
 const matieresAvecArticle = enListe(vitrineMatieres.map((m) => `${m.nomAvecArticle || m.nomCourt} ${m.portee}`))
 const matieresPlateforme = enListe(vitrineMatieres.map((m) => `en ${m.nomCourt}`))
-const presentation = `OptiTAB est une plateforme française de cours en ligne, ${matieresPlateforme}, du CP à la prépa. Pour chaque chapitre du programme\u00a0: un cours clair, une fiche de synthèse et des exercices corrigés pas à pas.`
+const presentation = `OptiTAB est une plateforme française de cours en ligne, ${matieresPlateforme}, ${vitrineMatieres[0].etendue}. Pour chaque chapitre du programme\u00a0: un cours clair, une fiche de synthèse et des exercices corrigés pas à pas.`
 const aujourdhui = `De ce constat est née la plateforme\u00a0: à chaque chapitre, un cours clair, une fiche de synthèse et des exercices corrigés pas à pas. Aujourd’hui, l’équipe pédagogique couvre ${matieresAvecArticle}.`
 
 const ENGAGEMENTS = [

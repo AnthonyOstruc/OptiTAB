@@ -1,7 +1,7 @@
 // Référencement des ressources gratuites : données structurées (schema.org),
 // plan du site avec images, llms.txt et versions Markdown pour les IA,
 // correspondance des anciennes adresses.
-import { CYCLES } from './classes.mjs'
+import { CLASSES, CYCLES } from './classes.mjs'
 import {
   RACINE, SITE, absolu, etapesAriane, titreExercice,
   urlClasse, urlCours, urlExercices, urlFiche, urlMarkdown
@@ -10,7 +10,7 @@ import { contenuEnMarkdown, latexEnTexte } from './rendu.mjs'
 // Matières et niveaux des cours particuliers : même liste que la page /cours-particuliers.
 import { coursMatieresEnTexte, coursPortee } from '../../src/config/vitrineCoursParticuliers.js'
 // Chiffres du site : source unique (faits relevés dans la base).
-import { chiffresSite } from '../../src/config/vitrineContent.js'
+import { chiffresSite, vitrineMatieres } from '../../src/config/vitrineContent.js'
 
 // Même entité que l'application (src/services/seo.js) : même identifiant
 // « #organization », même type, même logo carré, mêmes réseaux. Google relie
@@ -31,7 +31,7 @@ export const FAQ = [
   ['Les ressources OptiTAB sont-elles vraiment gratuites ?',
     'Oui. Tous les cours, toutes les fiches de révision, plusieurs exercices corrigés par chapitre, les formulaires, les tables, les calculateurs et les fiches à imprimer sont en accès libre, sans inscription ni carte bancaire.'],
   ['Les cours suivent-ils le programme officiel ?',
-    'Oui. Chaque classe, du CP à la Terminale, suit le programme de mathématiques de l’Éducation nationale, chapitre par chapitre.'],
+    `Oui. Chaque classe, du ${CLASSES[0].court} à la Terminale, suit le programme de mathématiques de l’Éducation nationale, chapitre par chapitre.`],
   ['Comment bien utiliser ces ressources ?',
     'Lis d’abord le cours, illustré de schémas et d’exemples. Relis la fiche de révision avant un contrôle. Puis entraîne-toi : les exercices vont du plus simple au plus complet, cherche sur ton brouillon avant d’ouvrir la correction détaillée, étape par étape.'],
   ['Peut-on imprimer les cours et les fiches ?',
@@ -132,7 +132,7 @@ export function jsonldAccueil(catalogue, blocs, description) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       '@id': `${url}#collection`,
-      name: 'Cours de maths gratuits du CP à la Terminale',
+      name: `Cours de maths gratuits du ${catalogue.classes[0].court} à la Terminale`,
       description,
       url,
       inLanguage: 'fr-FR',
@@ -183,9 +183,9 @@ export function llmsTxt(catalogue) {
   const classesPc = pc.classes.length
     ? `\n## Physique-chimie (de la 5e à la Terminale)\n\n${pc.classes.map((c) => `- [Physique-chimie ${c.court}](${absolu(urlClasse(c))}) : ${c.accroche} Version texte : ${absolu(urlClasse(c))}index.md`).join('\n')}`
     : ''
-  return `# OptiTAB : cours de maths et de physique-chimie gratuits, du CP à la Terminale
+  return `# OptiTAB : cours de maths et de physique-chimie gratuits, du ${catalogue.classes[0].court} à la Terminale
 
-> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du CP à la Terminale, ainsi que ${pc.totaux.cours} cours de physique-chimie, ${pc.totaux.fiches} fiches et ${pc.totaux.exercicesGratuits} exercices corrigés, de la 5e à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, en maths (du CP à la Terminale et en prépa MPSI) et en physique-chimie (de la 5e à la Terminale) : ${chiffresSite.exercicesEnTexte} exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
+> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du ${catalogue.classes[0].court} à la Terminale, ainsi que ${pc.totaux.cours} cours de physique-chimie, ${pc.totaux.fiches} fiches et ${pc.totaux.exercicesGratuits} exercices corrigés, de la 5e à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, ${vitrineMatieres.map((m) => `en ${m.nomCourt} (${m.portee})`).join(' et ')} : ${chiffresSite.exercicesEnTexte} exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
 
 - Accueil des ressources gratuites : ${absolu(RACINE)}
 - Cours particuliers de maths en ligne : ${SITE}/cours-particuliers

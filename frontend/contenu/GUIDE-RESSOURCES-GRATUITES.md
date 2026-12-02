@@ -52,6 +52,12 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
   décision du 03/11 ; physique-chimie : 30/11, outil
   `C:\Users\SWEELCO-AT\optitab-sauvegardes\ouvrir_gratuit_pc.py`). La prépa
   MPSI n'est PAS ouverte (pas de décision du propriétaire).
+- **Classe retirée** (le CP, désactivé le 01/12/2026 : le site commence au CE1) :
+  elle est dans `CLASSES_RETIREES` (`classes.mjs`) avec une classe de
+  `redirection` ; ses chapitres ne sont plus publiés, chaque ancienne adresse
+  (classe, cours, fiche, exercices) devient une page de redirection, et les
+  `chapitresLies` vers elle sont ignorés. Les textes « du CE1 à la Terminale »
+  sont calculés à partir de la première classe de `CLASSES`.
 - Les outils interactifs (calculateurs, horloge, tableau périodique) sont dans
   `scripts/ressources/outils.mjs` et `scripts/ressources/outils/<nom>.js`. Un
   outil sur mesure a un champ `html` (exemples : `tableau-periodique.mjs`,

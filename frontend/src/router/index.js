@@ -44,8 +44,13 @@ const routes = [
   { path: '/apercu/espace', redirect: (to) => ({ path: '/dashboard', query: to.query }) },
   { path: '/apercu/espace/chapitres', redirect: (to) => ({ path: '/chapitres', query: to.query }) },
   { path: '/apercu/espace/chapitre/:notionId', redirect: (to) => ({ path: `/chapitre/${to.params.notionId}`, query: to.query }) },
-  { path: '/start', name: 'StartLanding', component: () => import('@/views/GoogleAdsLanding.vue') },
-  { path: '/commencer', redirect: '/start' },
+  // Anciennes pages publicitaires (supprimées le 2026-12-01, à la demande du
+  // propriétaire : ancienne offre « lycée » et « Bases & Méthode ») : vers l'accueil,
+  // en gardant les paramètres de suivi (gclid, utm…) d'une annonce ou d'un lien partagé.
+  ...['/start', '/commencer', '/plateforme-maths', '/bases-methode', '/exercices-corriges', '/exercices-corriges-pas-a-pas'].map((path) => ({
+    path,
+    redirect: (to) => ({ path: '/', query: to.query, hash: to.hash })
+  })),
   // Page "lien en bio" partagee sur tous les reseaux sociaux.
   // Sa mise en ligne se pilote depuis le studio (/admin/temoignages) : la vue
   // interroge l'API au chargement et renvoie les visiteurs a l'accueil tant
@@ -80,14 +85,6 @@ const routes = [
     path: '/paiement/merci',
     name: 'LessonPaymentThanks',
     component: () => import('@/views/LessonPaymentThanks.vue')
-  },
-  { path: '/plateforme-maths', name: 'GoogleAdsLanding', component: () => import('@/views/GoogleAdsLanding.vue') },
-  { path: '/bases-methode', name: 'BasesMethodeLanding', component: () => import('@/views/GoogleAdsLanding.vue') },
-  {
-    path: '/exercices-corriges',
-    alias: ['/exercices-corriges-pas-a-pas'],
-    name: 'ExercicesCorrigesLanding',
-    component: () => import('@/views/GoogleAdsLanding.vue')
   },
   // Page « Diagnostic gratuit » supprimée le 2026-11-30 (jugée inutile par le
   // propriétaire) : ses anciennes adresses mènent à l'accueil.

@@ -62,6 +62,9 @@ def relever_classes():
             continue
         niveau = ctx.niveau.nom
         niveaux_actifs[niveau] = bool(ctx.niveau.est_actif)
+        # Classe désactivée (le CP depuis le 01/12/2026) : ni achetable ni annoncée.
+        if not ctx.niveau.est_actif:
+            continue
         classes[cle][niveau]['chapitres'] += 1
         matiere_de[n.id] = (cle, niveau)
     for notion_id in Exercice.objects.filter(est_actif=True, notion_id__in=list(matiere_de)).values_list('notion_id', flat=True):

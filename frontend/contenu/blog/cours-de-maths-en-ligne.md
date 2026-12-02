@@ -21,7 +21,7 @@
   ],
   "faq": [
     ["Les cours de maths en ligne sont-ils aussi efficaces qu’un cours en présentiel ?", "Oui, à condition de ne pas se contenter de lire ou de regarder. Ce qui fait progresser, c’est de chercher des exercices puis de comparer avec une correction détaillée. Un cours en ligne bien construit permet de le faire à son rythme, aussi souvent que nécessaire."],
-    ["Peut-on apprendre les maths gratuitement en ligne ?", "Oui. Sur OptiTAB, tous les cours, toutes les fiches de révision et plusieurs exercices corrigés par chapitre sont en accès libre, du CP à la Terminale, sans inscription. L’abonnement ajoute tous les exercices corrigés et le suivi des progrès."],
+    ["Peut-on apprendre les maths gratuitement en ligne ?", "Oui. Sur OptiTAB, tous les cours, toutes les fiches de révision et plusieurs exercices corrigés par chapitre sont en accès libre, du {{classes.premiere}} à la Terminale, sans inscription. L’abonnement ajoute tous les exercices corrigés et le suivi des progrès."],
     ["Combien coûtent des cours de maths en ligne ?", "Les ressources gratuites ne coûtent rien. La plateforme OptiTAB est accessible dès {{prix.depart}} avec le {{prix.passNom}}, et l’abonnement dès {{prix.abonnement}} par {{prix.periode}}, sans engagement. Les cours particuliers en visio commencent à partir de {{prix.coursParticuliers}} de l’heure, avec un tarif fixé selon l’élève."],
     ["Combien de temps faut-il travailler les maths chaque semaine ?", "Pour un élève de collège ou de lycée, deux à trois séances de 20 à 30 minutes par semaine, en plus des devoirs, suffisent à voir une vraie différence en quelques semaines. La régularité compte plus que la durée."],
     ["À partir de quand faut-il prendre un professeur particulier ?", "Quand les mêmes erreurs reviennent malgré l’entraînement, quand un chapitre bloque tous les suivants ou quand un examen approche (brevet, épreuve anticipée de Première, bac). Un professeur repère vite l’origine du blocage et donne un plan de travail précis."]
@@ -68,7 +68,7 @@ Les cours en ligne ne suffisent plus quand l’élève **ne sait pas par où com
 
 ### Les ressources gratuites : pour commencer tout de suite
 
-C’est le bon réflexe avant un contrôle ou quand un chapitre n’est pas clair. Sur OptiTAB, chaque chapitre du programme, du CP à la Terminale, a **un cours complet, une fiche de révision et des exercices corrigés**, en accès libre. Pas de compte à créer, pas de carte bancaire : [voir les cours de maths gratuits](/ressources-gratuites/).
+C’est le bon réflexe avant un contrôle ou quand un chapitre n’est pas clair. Sur OptiTAB, chaque chapitre du programme, du {{classes.premiere}} à la Terminale, a **un cours complet, une fiche de révision et des exercices corrigés**, en accès libre. Pas de compte à créer, pas de carte bancaire : [voir les cours de maths gratuits](/ressources-gratuites/).
 
 ### La plateforme : pour s’entraîner toute l’année
 

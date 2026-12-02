@@ -75,7 +75,7 @@ function pied(catalogue) {
   <div class="rg-wrap rg-footer__grid">
     <div class="rg-footer__brand">
       <img src="/logo-optitab.png" alt="OptiTAB" width="132" height="43" loading="lazy">
-      <p>Cours de maths et de physique-chimie clairs, fiches de révision et exercices corrigés pas à pas, du CP à la Terminale. Et des profs disponibles en cours particuliers.</p>
+      <p>Cours de maths et de physique-chimie clairs, fiches de révision et exercices corrigés pas à pas, du ${e(catalogue.classes[0].court)} à la Terminale. Et des profs disponibles en cours particuliers.</p>
       <p class="rg-footer__contact"><a href="mailto:contact@optitab.net">contact@optitab.net</a> · <a href="https://wa.me/33764040251" rel="noopener">WhatsApp 07 64 04 02 51</a></p>
     </div>
     ${colonnes}
@@ -449,7 +449,7 @@ const BLOG_PAR_CLASSE = {
 // Outils et rubriques gratuites utiles à chaque classe : liens depuis les pages
 // de classe, parmi les plus fortes du site, vers les pages d'outils (maillage interne).
 const OUTIL = {
-  maternelle: ['maternelle/', 'cours', 'Avant le CP : la maternelle', 'Compter, les formes, se repérer : pour revoir les bases'],
+  maternelle: ['maternelle/', 'cours', 'Les maths en maternelle', 'Compter, les formes, se repérer : pour revoir les bases'],
   operations: ['operations/', 'operation', 'Poser les opérations', 'Addition, soustraction, multiplication et division posées'],
   fiches: ['fiches-a-imprimer/', 'imprimer', 'Fiches à imprimer', 'Des opérations à poser, avec leurs corrigés'],
   heure: ['methodes/lire-l-heure/', 'calcul', 'Lire l’heure', 'Une horloge interactive pour s’entraîner'],
@@ -587,7 +587,7 @@ export function pageAccueil(catalogue, faq, blocs) {
   return `<header class="rg-hero">
   <div class="rg-wrap rg-hero__inner">
     ${filAriane([['Accueil', '/'], ['Ressources gratuites', RACINE]])}
-    <h1 class="rg-h1 rg-h1--hero">Cours de maths gratuits, du CP à la Terminale</h1>
+    <h1 class="rg-h1 rg-h1--hero">Cours de maths gratuits, du ${e(catalogue.classes[0].court)} à la Terminale</h1>
     <p class="rg-lead">Des cours complets et illustrés, des fiches de révision et des exercices corrigés pas à pas, conformes au programme de l’Éducation nationale. Et en physique-chimie, de la 5e à la Terminale. Choisis ta classe ou cherche une notion.</p>
     ${RECHERCHE}
     <ul class="rg-garanties">

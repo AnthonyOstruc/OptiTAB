@@ -8,7 +8,7 @@ import { construireCatalogue } from './catalogue.mjs'
 import { ecrireInstantane, lireInstantane } from './instantane.mjs'
 
 const sources = () => ({
-  cours: [{ id: 1, notion: 1, titre: 'Nombres', niveau_nom: 'CP', theme_id: 1, theme_nom: 'Nombres', contenu: 'Cours public', is_locked: false }],
+  cours: [{ id: 1, notion: 1, titre: 'Nombres', niveau_nom: 'CE1', theme_id: 1, theme_nom: 'Nombres', contenu: 'Cours public', is_locked: false }],
   fiches: [{ id: 2, notion: 1, contenu: 'Fiche publique', is_locked: false }],
   exercices: [{ id: 3, notion: 1, question: 'Exercice public', is_locked: false }],
   tousExercices: [{ id: 3, notion: 1 }, { id: 4, notion: 1 }]

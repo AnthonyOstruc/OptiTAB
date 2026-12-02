@@ -1,5 +1,5 @@
 import { normalizePathname } from '../composables/useDynamicSeo.js'
-import { vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout } from './vitrineContent.js'
+import { vitrineMatieres, vitrineSeoAccueil, vitrineSeoTarifs, vitrineSeoAbout } from './vitrineContent.js'
 import { coursSeoDescription, coursSeoTitre } from './vitrineCoursParticuliers.js'
 
 export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
@@ -8,7 +8,7 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     title: vitrineSeoAccueil.titre,
     description: vitrineSeoAccueil.description,
     type: 'service',
-    level: 'CP a Terminale',
+    level: vitrineMatieres[0].etendue,
     subject: 'mathematiques et physique-chimie',
     notion: 'plateforme de cours en ligne',
     primaryKeyword: 'cours de maths et physique-chimie en ligne',
@@ -28,7 +28,7 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     title: vitrineSeoTarifs.titre,
     description: vitrineSeoTarifs.description,
     type: 'service',
-    level: 'CP a prepa',
+    level: vitrineMatieres[0].etendue,
     subject: 'mathematiques et physique-chimie',
     notion: 'tarifs',
     primaryKeyword: 'tarifs cours de maths et physique-chimie en ligne',
@@ -82,7 +82,7 @@ export const MANUAL_SEO_OVERRIDES_BY_PATH = Object.freeze({
     title: vitrineSeoAbout.titre,
     description: vitrineSeoAbout.description,
     type: 'service',
-    level: 'CP a prepa',
+    level: vitrineMatieres[0].etendue,
     subject: 'mathematiques et physique-chimie',
     notion: 'methode pedagogique',
     primaryKeyword: 'a propos optitab',

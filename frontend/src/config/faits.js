@@ -2,7 +2,7 @@
 // Source unique des chiffres et des prix affichés sur tout le site (relevé de la base).
 // Mise à jour : backend\venv\Scripts\python.exe frontend\scripts\faits\actualiser_faits.py
 export const FAITS = {
-  "releve": "2026-11-30 18:38",
+  "releve": "2026-12-02 09:12",
   "classes": {
     "maths": {
       "1ère": {
@@ -44,10 +44,6 @@ export const FAITS = {
       "CM2": {
         "chapitres": 21,
         "exercices": 210
-      },
-      "CP": {
-        "chapitres": 30,
-        "exercices": 270
       },
       "MPSI / MP2I": {
         "chapitres": 20,

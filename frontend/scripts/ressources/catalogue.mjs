@@ -1,7 +1,7 @@
 // Catalogue des ressources gratuites, lu sur l'API publique (aucun jeton) :
 // cours, fiches de synthèse et exercices gratuits, rangés par classe, thème
 // et chapitre dans l'ordre du programme.
-import { CLASSES, CLASSES_PC, CLASSE_PAR_NOM, CLASSE_PC_PAR_NOM } from './classes.mjs'
+import { CLASSES, CLASSES_PC, CLASSES_RETIREES, CLASSE_PAR_NOM, CLASSE_PC_PAR_NOM, CLASSE_RETIREE_PAR_NOM } from './classes.mjs'
 
 const TAILLE_PAGE = 20
 const TAILLE_PAGE_LEGERE = 100
@@ -127,7 +127,8 @@ export function construireCatalogue({ cours, fiches, exercices, tousExercices })
     // La matière décide de la liste de classes : la physique-chimie a ses propres
     // pages (/ressources-gratuites/physique-chimie/<classe>/), jamais mêlées aux maths.
     const physique = /physique/i.test(String(c.matiere_nom || ''))
-    const classe = (physique ? CLASSE_PC_PAR_NOM : CLASSE_PAR_NOM).get(c.niveau_nom)
+    // Classe retirée (le CP) : chapitres rangés à part, seulement pour rediriger leurs anciennes adresses.
+    const classe = (physique ? CLASSE_PC_PAR_NOM : CLASSE_PAR_NOM).get(c.niveau_nom) || (!physique && CLASSE_RETIREE_PAR_NOM.get(c.niveau_nom))
     if (!classe || !c.notion) continue
     chapitres.set(String(c.notion), {
       notionId: String(c.notion),
@@ -199,6 +200,8 @@ export function construireCatalogue({ cours, fiches, exercices, tousExercices })
     classes,
     chapitres: classes.flatMap((c) => c.chapitres),
     totaux: totaux(classes, tousExercices.length - exercicesPc),
+    // Classes retirées : seulement leurs adresses (cours, fiche, exercices) à rediriger.
+    retirees: rangerClasses(CLASSES_RETIREES),
     pc: {
       classes: classesPc,
       chapitres: classesPc.flatMap((c) => c.chapitres),

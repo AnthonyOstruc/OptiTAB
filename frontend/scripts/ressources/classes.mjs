@@ -2,17 +2,12 @@
 // propres à chaque classe (chaque page de classe a un texte unique).
 
 export const CYCLES = [
-  { cle: 'primaire', titre: 'École primaire', court: 'Primaire', resume: 'Compter, calculer, mesurer et se repérer : les bases solides, du CP au CM2.' },
+  { cle: 'primaire', titre: 'École primaire', court: 'Primaire', resume: 'Compter, calculer, mesurer et se repérer : les bases solides, du CE1 au CM2.' },
   { cle: 'college', titre: 'Collège', court: 'Collège', resume: 'De la 6e au brevet : calcul, géométrie, fonctions et raisonnement.' },
   { cle: 'lycee', titre: 'Lycée', court: 'Lycée', resume: 'De la Seconde au bac : analyse, probabilités, géométrie et algorithmique.' }
 ]
 
 export const CLASSES = [
-  {
-    nom: 'CP', slug: 'cp', court: 'CP', long: 'CP', cycle: 'primaire',
-    accroche: 'Nombres jusqu’à 100, premières additions et soustractions, formes et mesures.',
-    intro: 'Au CP, votre enfant apprend à lire, écrire et comparer les nombres jusqu’à 100, à additionner et soustraire, à reconnaître les formes et à mesurer. Chaque chapitre propose une leçon illustrée, une fiche à relire et des exercices corrigés à faire ensemble.'
-  },
   {
     nom: 'CE1', slug: 'ce1', court: 'CE1', long: 'CE1', cycle: 'primaire',
     accroche: 'Nombres jusqu’à 1 000, calcul posé, tables et premiers problèmes.',
@@ -79,6 +74,21 @@ export const MATIERES = {
 for (const c of CLASSES) c.matiere = MATIERES.maths
 
 export const CLASSE_PAR_NOM = new Map(CLASSES.map((c) => [c.nom, c]))
+
+// Classes retirées du site (le CP, désactivé le 01/12/2026 : le site commence au
+// CE1). Leurs chapitres ne sont plus publiés ; chaque ancienne adresse renvoie vers
+// la page de la classe `redirection`, pour ne casser aucun lien déjà indexé.
+export const CLASSES_RETIREES = [
+  {
+    nom: 'CP', slug: 'cp', court: 'CP', long: 'CP', cycle: 'primaire',
+    accroche: 'Nombres jusqu’à 100, premières additions et soustractions, formes et mesures.',
+    // Page de classe qui remplace ses anciennes adresses.
+    redirection: 'ce1',
+    intro: 'Au CP, votre enfant apprend à lire, écrire et comparer les nombres jusqu’à 100, à additionner et soustraire, à reconnaître les formes et à mesurer. Chaque chapitre propose une leçon illustrée, une fiche à relire et des exercices corrigés à faire ensemble.'
+  }
+]
+for (const c of CLASSES_RETIREES) c.matiere = MATIERES.maths
+export const CLASSE_RETIREE_PAR_NOM = new Map(CLASSES_RETIREES.map((c) => [c.nom, c]))
 
 // Physique-chimie, de la 5e à la Terminale (programme de l'Éducation nationale).
 // Mêmes adresses de classe que les maths, sous /ressources-gratuites/physique-chimie/.

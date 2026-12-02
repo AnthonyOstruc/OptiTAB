@@ -808,11 +808,6 @@ const ROUTE_SEO = {
     // est ajoutée au chargement des prix (ajouterOffresJsonLd).
     faq: vitrineFaqTarifs
   },
-  GoogleAdsLanding: {
-    title: 'Plateforme de maths en ligne — Cours, fiches et exercices corriges | OptiTAB',
-    description: 'Abonne-toi a OptiTAB : cours de maths structures, fiches de synthese et exercices corriges pas a pas du lycee. Sans engagement, acces immediat.',
-    canonicalPath: '/plateforme-maths'
-  },
   BioLanding: {
     title: 'Aide en maths du college a la prepa : parlons de votre enfant | OptiTAB',
     description:
@@ -820,11 +815,6 @@ const ROUTE_SEO = {
     canonicalPath: '/avis',
     breadcrumbLabel: 'Aide en maths',
     faq: BIO_LANDING_FAQ
-  },
-  ExercicesCorrigesLanding: {
-    title: 'Exercices corriges pas a pas : comprendre chaque etape | OptiTAB',
-    description: 'Des exercices corriges etape par etape pour comprendre la methode, debloquer les exercices et progresser plus vite.',
-    canonicalPath: '/exercices-corriges'
   },
   FreeResourcesHome: {
     title: 'Ressources gratuites de maths: cours, exercices corriges et fiches | OptiTAB',
@@ -920,12 +910,6 @@ const NOINDEX_ROUTE_NAMES = new Set([
   // Pages de versement : lien envoye au cas par cas, aucun interet a l'indexer.
   'LessonPayment',
   'LessonPaymentThanks',
-  // Pages des publicités Google Ads : quasi-doublons de l'accueil, gardées en
-  // ligne pour les annonces mais hors de l'index (décision du 2026-11-10).
-  'StartLanding',
-  'GoogleAdsLanding',
-  'BasesMethodeLanding',
-  'ExercicesCorrigesLanding',
   // « Lien en bio » des réseaux sociaux, aide de l'outil de calcul.
   'BioLanding',
   'HelpGraphe'

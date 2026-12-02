@@ -25,3 +25,12 @@ Reprise des schémas : 3 schémas de cours ajoutés (proportion des filles, deux
 
 ## Reprise des schémas — 17/11 23 h 26
 106 calculs refaits, aucun résultat faux ; 3 égalités fausses d'erreurs fréquentes réécrites en mots (« 2/5 = 2,5 % », « 0,6 = 6 % », « 33/60 = 33 % ») ; paragraphe hors sujet (paniers/tirs dans un exercice de natation) réécrit (3322) ; « année scolaire de douze mois » corrigé ; 13 raccourcis « 30 % = 24 € » réécrits « 30 % de 80 € = 24 € » (exercices, cours, 12 figures) ; 6e TERMINÉE
+
+## 01/12 — Transition texte → images (6e 26/26), en ligne à 16 h 53
+
+- Corrigés des 10 exercices réécrits en entier (transition_285.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 33 figures nouvelles : cours (ligne de 10 % et case de 1 %, remise, décomposer 35 %, piège de la moyenne des pourcentages, bande de 10 cm), énoncés (grille de 100 cases, collège, classe, enquête, clubs, étiquettes, situations, budget, classes, déchets) et corrigés (grilles coloriées, bandes de pourcentage, comparaisons de clubs, prix soldés, surfaces, budget, tri des déchets).
+- Tous les pourcentages et quantités dessinés calculés en fractions exactes.
+- Cours réécrit (14 157 → 4 882 car., 11 figures, exemples de la vie courante) ; fiche : une troisième image (1 188 car.).
+- Mesures : 0,64 image/question, 144 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_285.py = verif_285_origine.py (34) + verif_transition_285.py (262) ; MathJax 622 formules, 0 erreur ; aucun exercice retiré.

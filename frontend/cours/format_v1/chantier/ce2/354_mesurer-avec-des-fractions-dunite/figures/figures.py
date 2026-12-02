@@ -155,3 +155,11 @@ FIGURES['ex4802_q4_corrige'] = measure(8,1,.25,True,'Un quart en huitièmes','$'
 FIGURES['ex4803_q4_corrige'] = bound(.36,3,True,'Une autre bande à encadrer')
 FIGURES['ex4804_q4_corrige'] = rebuild_half(True)
 FIGURES['ex4805_q4_corrige'] = measure(4,1,.5,True,'Une demi-unité depuis zéro','$'+f(2,4)+'u='+f(1,2)+'u$',True)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

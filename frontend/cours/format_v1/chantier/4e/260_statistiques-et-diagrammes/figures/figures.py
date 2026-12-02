@@ -79,7 +79,9 @@ def axe_vertical(s, ymax, pas, unite, W, y0=0, lab_pas=None):
 
 
 def barres(etiq, hauteurs, ymax, pas, unite=.36, dx=1.1, larg=.22, titre_x="", titre_y="",
-           valeurs=False, vert=(), style="barre", lab_pas=None, couleur_val="otGreenDark", fs_etiq="txt"):
+           valeurs=False, vert=(), style="barre", lab_pas=None, couleur_val="otGreenDark", fs_etiq="txt",
+           vide=False, orange=()):
+    # 30/11 : vide=True -> axes et étiquettes seulement (énoncé « construire ») ; orange -> barres en orange
     """Diagramme vertical : etiq = étiquettes sous l'axe, hauteurs = effectifs.
     larg = demi-largeur (petite pour des bâtons, grande pour des barres)."""
     s = []
@@ -89,8 +91,9 @@ def barres(etiq, hauteurs, ymax, pas, unite=.36, dx=1.1, larg=.22, titre_x="", t
     axe_vertical(s, ymax, pas, unite, W, lab_pas=lab_pas)
     for i, (e, h) in enumerate(zip(etiq, hauteurs)):
         x = (i + .7) * dx
-        st = "barreV" if i in vert else style
-        s.append(r"\draw[%s] (%.3f,0) rectangle (%.3f,%.3f);" % (st, x - larg, x + larg, h * unite))
+        st = "barreV" if i in vert else ("barreO" if i in orange else style)
+        if not vide:
+            s.append(r"\draw[%s] (%.3f,0) rectangle (%.3f,%.3f);" % (st, x - larg, x + larg, h * unite))
         s.append(r"\node[%s,anchor=north] at (%.3f,-.12) {%s};" % (fs_etiq, x, e))
         if valeurs and (valeurs != "vert" or i in vert):
             c = couleur_val if (valeurs == "tous" or i in vert) else "otInk"
@@ -605,3 +608,11 @@ def deux_classes():
 
 FIGURES["cours_moyenne_ecarts"] = moyenne_ecarts()
 FIGURES["ex2694_q4_corrige"] = deux_classes()
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données (DONNEES) : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

@@ -94,3 +94,11 @@ FIGURES['ex4748_q4_corrige'] = flow(96, 41, 30, -1, -1, True, 'Nouvelle livraiso
 FIGURES['ex4749_q4_corrige'] = flow(90, 25, 55, -1, -1, True, 'Sachets C, D et B', ('Sachet C', 'Sachet D', 'D plus lourd que B de'), ('g de moins', 'g, masse de B'), 'g')
 FIGURES['ex4750_q4_corrige'] = compare_total(925, 1100, True, 'Argent de Sami et Zoé', ('Sami', 'Zoé'), True)
 FIGURES['ex4751_q4_corrige'] = compare_total(128, 74, True, 'Cartes de Noé et Lou', ('Noé', 'Lou'))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

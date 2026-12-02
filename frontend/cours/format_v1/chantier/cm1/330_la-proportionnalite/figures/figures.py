@@ -113,3 +113,11 @@ if __name__=='__main__':
  for k,a in {4557:'Trois vélos six roues, six vélos douze roues : fois deux des deux côtés',4558:'Deux kilogrammes trois euros soixante, un kilogramme un euro quatre-vingts : divisé par deux',4559:'Quatre personnes cent cinquante grammes de farine, huit personnes trois cents grammes',4562:'Six cents grammes neuf euros, mille deux cents grammes dix-huit euros',4564:'Trois minutes dix-huit mètres, quinze minutes quatre-vingt-dix mètres : fois cinq',4566:'Inscription de six euros puis deux euros par entrée : trois entrées douze euros, neuf entrées vingt-quatre euros',4567:'Vingt-quatre litres six minutes, quarante-huit litres douze minutes',4569:'Six pains neuf euros, dix-huit pains vingt-sept euros',4571:'Carrés de côté trois et six : contours douze et vingt-quatre, surfaces neuf et trente-six',4570:'Quatre-vingts centimètres vingt éléments, quatre cents centimètres cent éléments'}.items():C['exercices'][str(k)]['3']={'fichier':f'330_q4_{k}.png','alt':a}
  C['fiches'][list(C['fiches'])[0]]['2']={'fichier':'330_cours_lien.png','alt':'Le même lien fois trois entre le nombre de livres et la masse'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

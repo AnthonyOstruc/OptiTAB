@@ -196,3 +196,11 @@ FIGURES['ex4838_q4_corrige'] = weighing(True,[500,200,100],'Une autre pesée',20
 FIGURES['ex4839_q4_corrige'] = retirer(1350,350,'Retirer encore du riz')
 FIGURES['ex4840_q4_corrige'] = total_n(750,4,'Quatre cartons de 750 g','soit 3 kg')
 FIGURES['ex4841_q4_corrige'] = pic(balance_body('Comparer en grammes',tilt=-.45,left_mass=val(2050,'g'),right_mass=val(2500,'g'),left_new=True,result=calc(q(2050,'g')+'<'+q(2500,'g'))))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

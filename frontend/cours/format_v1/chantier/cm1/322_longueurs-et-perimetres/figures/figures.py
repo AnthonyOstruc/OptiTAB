@@ -150,3 +150,11 @@ if __name__=='__main__':
  for k,a in {4437:'Chaîne des unités du kilomètre au mètre : un kilomètre égale dix hectomètres, cent décamètres, mille mètres',4438:'Règle graduée : segment vert de zéro virgule sept à quatre virgule trois centimètres, longueur trois virgule six centimètres',4439:'Bande d’un mètre cinquante : un mètre et cinquante centimètres, soit cent cinquante centimètres',4442:'Trois étiquettes converties en centimètres : cent vingt, cent quinze et cent trente ; ordre F, E, G',4443:'Carré de trois virgule cinq centimètres de côté, contour vert de quatorze centimètres',4440:'Reports bout à bout : triangle douze centimètres, carré dix centimètres',4451:'Jardin carré de neuf mètres de côté avec un portail de un virgule deux mètre ; grillage trente-quatre virgule huit mètres',4444:'Photo carrée de treize centimètres de côté, contour vert de cinquante-deux centimètres',4450:'Carré de quatre centimètres et rectangle de six centimètres sur deux : même périmètre de seize centimètres',4449:'Rectangle de périmètre trente centimètres : deux côtés de neuf centimètres et deux côtés verts de six centimètres'}.items():C['exercices'][str(k)]['3']={'fichier':f'322_q4_{k}.png','alt':a}
  C['fiches']['261']['2']={'fichier':'cours_unites.png','alt':'Frise des unités de longueur, du kilomètre au millimètre, avec les échanges par dix'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

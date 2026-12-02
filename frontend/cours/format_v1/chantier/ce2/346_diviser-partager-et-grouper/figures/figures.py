@@ -158,3 +158,11 @@ FIGURES['ex4731_q3_corrige'] = groups(54, 6, '54 perles, bracelets de 6', bracel
 FIGURES['ex4731_q4_corrige'] = groups(53, 9, '53 perles, colliers de 9')
 FIGURES['ex4732_q4_corrige'] = parts_bar(840, 4, '8,40 € pour 4 enfants : 840 centimes', 'c')
 FIGURES['ex4733_q4_corrige'] = groups(44, 6, 'Groupement de Tom : 44 objets')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

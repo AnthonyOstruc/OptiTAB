@@ -25,3 +25,12 @@ Sauvegarde intégrale avant écriture : `349_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 12 h 43
 Cours 3 263 → 14 000+ car. (prérequis, deux branches, kits, monnaie, mettre de côté puis partager, « dans chaque » / « en tout », parties VI quatre opérations et VII réflexes) ; 7 schémas de cours (2 ajoutés : boîtes d'œufs, cahiers et monnaie). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 à 2 ou 3 étapes avec schéma dans les 9 ; point + erreur fréquente par question ; « À retenir » ; « Un gomme » corrigé en « Une gomme » ; figures.py réécrivait correspondance.json à chaque import (corrigé ici et dans 350–366) ; verif adapté (4 questions, source). Corrigé moyen 1 016 → 3 007. 13 schémas ajoutés (37). verif_349 : 551 contrôles ; pédagogie conforme.
+
+## Transition texte → images (02/12)
+
+- 20 figures ajoutées : 5 pour le cours (deux groupes, réunir puis partager, prix puis monnaie, kit, ordre des étapes), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 678 à 3 515 caractères, 12 images ; les exemples qui donnaient des réponses d'exercices (cartes, pommes, pochettes, kits, carnets) sont remplacés par d'autres nombres.
+- Fiche 1 197 caractères, 5 images ; l'image des feutres (réponse de l'exercice 4754) est remplacée par un exemple de colliers.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 203 caractères par question.
+- Vérification d'origine 621 contrôles (108 égalités des textes, 54 des figures) + transition 251 : TOUT EST JUSTE ; MathJax 0 erreur.
+- Importé en production le 02/12 à 00 h 30.

@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `308_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 08
 4 erreurs écrites comme de fausses égalités réécrites en mots (4200 « 2 jours 3 heures = 23 h », « 1 h 25 min = 125 min » ; 4206 « 2,5 h = 2 h 50 min » ; 4209 « 60−36 = 24 min ») ; « une heure et demie ≈ 90 min » corrigé en « = 90 min » (4200) ; « l'arrivée recule » ambigu corrigé (4217) ; 9 erreurs générales en double retirées ; 14 redites retirées, 16 vraies vérifications ou erreurs ajoutées ; aiguilles des horloges contrôlées à l'angle près, aucun schéma à changer
+
+## 01/12 — Transition texte → images (CM2 18/21), en ligne à 19 h 37
+
+- Corrigés des 10 exercices réécrits en entier (transition_308.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 66 égalités vérifiées par le contrôle.
+- 14 figures nouvelles : 4 dans le cours (tours d'aiguilles, affichage numérique, regrouper 90 min, quart/demie/trois quarts), 10 dans les corrigés (matin et soir, jours en heures, heures en secondes, zoom sur la grande aiguille, écart B − D, tableau h/min/s, reculer depuis la fin, frise de minuit, regrouper 75 s, frise de fin d'atelier).
+- Heures et durées recalculées en secondes (TRX).
+- Cours réécrit (14 106 → 4 137 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 191 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_308.py = verif_308_origine.py (533) + verif_transition_308.py (255) ; aucun exercice retiré.

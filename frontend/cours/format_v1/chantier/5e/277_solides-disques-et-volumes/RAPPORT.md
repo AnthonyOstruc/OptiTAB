@@ -80,3 +80,11 @@ Vérifié question par question : 9 figures au cours (chaque partie), solides, p
 
 ## Passe finale — 18/11 08 h 29
 188 contrôles refaits (volumes, conversions, π, patrons vérifiés par pliage, vues de l'empilement), aucun faux ; 5 erreurs fréquentes ajoutées (3047, 3045, 3051, 3059, 3041), 10 rangées sous leur question ; schémas vérifiés (proportions contrôlées), aucun à refaire ; verif mis à jour
+
+## 01/12 — Transition texte → images (5e 17/20), en ligne à 09 h 39
+
+- Corrigés des 10 exercices réécrits en entier (transition_277.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 17 figures nouvelles (figures/figures_transition.py) : 15 dans les corrigés (arêtes latérales égales, cube ajouté et vue de face, faces opposées du patron, unités de volume, rangement en mL, hauteur retrouvée, rayon et base du cylindre, comparaison des cylindres, boîte de 0,6 L et son carton, étiquette déroulée, contenance sur droite graduée, montée de l'eau, patrons des deux emballages), 2 dans le cours (unités de volume et contenances, les deux hauteurs d'un prisme). Solides dessinés à l'échelle à partir de leurs vraies dimensions.
+- Cours réécrit (10 472 → 5 641 car. lus, 11 figures) ; fiche 1 304 car., 3 images.
+- Mesures : 0,58 image/question, 257 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_277.py = verif_277_origine.py (207) + verif_transition_277.py ; aucun exercice retiré.

@@ -21,3 +21,11 @@ Sauvegarde intégrale avant écriture : `333_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 18 h 57
 Cours 4 627 → 14 068 car. (nouvelle partie VI « Les grands nombres dans la vie de tous les jours ») ; 9 questions 4 ajoutées (36 questions) ; corrigé moyen 1 194 → 3 030 car. ; 9 « À retenir » ; 13 schémas ajoutés (3 cours, 1 fiche, 9 questions 4) ; verif_333 1 020/0 ; controle_pedagogie conforme
+
+## 01/12 — Transition texte → images (CE2 1/36), en ligne à 22 h 56
+
+- Corrigés des 9 exercices réécrits en entier (transition_333.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 19 figures nouvelles : 4 dans le cours (tableau de numération, échange de dix centaines, nombres de 70 à 99, sauts de cent), 15 dans les corrigés (tableaux de numération, nombres lus en deux morceaux, valeur des chiffres, zéros des rangs vides, trois échanges de 3 999 à 4 000, cartes, collection de 8 409).
+- Cours réécrit (14 068 → 3 537 car., 12 figures) ; fiche : cinq images (1 115 car.).
+- Mesures : 0,92 image/question, 190 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_333.py = verif_333_origine.py (1 086, 24 calculs extraits, écritures en lettres) + verif_transition_333.py (249) ; MathJax 41 formules, 0 erreur ; aucun exercice retiré.

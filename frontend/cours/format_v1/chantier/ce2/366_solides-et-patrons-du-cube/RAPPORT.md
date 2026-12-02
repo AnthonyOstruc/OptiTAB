@@ -25,3 +25,11 @@ Sauvegarde intégrale avant écriture : `366_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 19/11 07 h 58
 Refonte niveau 6e : cours 14 089 car. (11 figures, partie VI bons réflexes), fiche 4 figures, 9 questions 4 avec solide ou patron corrigé (pliages vérifiés), corrigé moyen 3 027 car., À retenir partout ; verif 3 197 contrôles.
+
+## Transition texte → images (02/12)
+- 24 figures nouvelles : 9 dans le cours (deux familles de solides, face-arête-sommet sur un cube, lire les pointillés, compter par groupes, cube ou pavé, pyramide, patron, patron en escalier, conditions d'un patron) et 15 dans les corrigés (Q1 et Q2).
+- Images du cours et de la fiche qui reprenaient un exercice avec sa réponse retirées : cours_solides (4905), cours_cube et fiche_cube (4906), cours_faces (4907), cours_pyramides, cours_tetra et fiche_pyramide (4908), cours_patrons, cours_patron_zig et fiche_patron (4910), cours_squelette (4911).
+- Patron en escalier (deux rangées de trois) replié indépendamment dans verif_transition_366 : six faces différentes.
+- Cours 3 258 caractères, 12 images ; fiche 727 caractères, 5 images ; 0,92 image par question ; 244 caractères par question.
+- Contrôles : verif_366_origine 3238 justes, verif_transition_366 255 justes ; TOUT EST JUSTE.
+- Publié le 02/12 à 08:42 (formules testées dans MathJax).

@@ -19,3 +19,12 @@ Sauvegarde intégrale avant écriture : `353_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 13 h 42
 Refonte niveau 6e : cours 14 161 car. (10 schémas, partie V « comparer à la moitié ou à l'unité » et VI bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma + 2 schémas de plus (4789 Q3, 4796 Q1), corrigé moyen 3 055 car., À retenir partout ; verif 2 277 contrôles.
+
+## Transition texte → images (02/12)
+
+- 18 figures ajoutées : 4 pour le cours (trois signes, trois cas, recouper des quarts, graduation en tiers), 14 dans les corrigés (résultat en vert).
+- Cours ramené de 14 840 à 3 059 caractères, 12 images ; l'image « cinq huitièmes et trois quarts » (réponse de l'exercice 4788) n'est plus dans le cours.
+- Fiche 1 133 caractères, 5 images : les exemples des exercices 4788 et 4794 sont remplacés.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 206 caractères par question.
+- Vérification d'origine 2 321 contrôles (122 relations des textes, 81 des figures) + transition 248 : TOUT EST JUSTE ; MathJax 144 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 05.

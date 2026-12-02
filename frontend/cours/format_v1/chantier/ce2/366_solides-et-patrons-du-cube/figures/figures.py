@@ -210,3 +210,11 @@ add('ex4910_q4_corrige',lambda:mynet([(0, 1), (1, 1), (2, 1), (3, 1), (0, 2), (3
 add('ex4911_q4_corrige',lambda:solidcap('cube','Un cube en tiges et boules',['12 tiges ; 8 boules'],big=True))
 add('ex4912_q4_corrige',lambda:mynet([(0, 1), (1, 1), (2, 1), (3, 1), (1, 2), (2, 0)],'Compléter un autre assemblage',['Le carré 6 ajouté en bas','Le cube peut se fermer'],added=(2,0)))
 add('ex4913_q4_corrige',lambda:mynet([(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (1, 1)],'Cinq carrés en ligne et un au-dessus',['Le 1er et le 5e carré se recouvrent','Ce n’est pas un patron'],s=.95))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

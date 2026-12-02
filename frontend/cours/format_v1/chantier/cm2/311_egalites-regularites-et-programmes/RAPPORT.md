@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `311_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 19
 affirmation fausse corrigée (4283 : « la droite de la page et la droite du robot coïncident au départ » — la droite du robot est vers le bas) ; égalité fausse du cours « 3 × 8 = 24 − 4 = 20 » réécrite en mots ; suites « 8,32,29 », « 64,128,256 », « 25,50,49 » réécrites (lisibles comme des nombres à virgule) ; « étape 12,25 » écrit en décimal ; 10 erreurs générales en double retirées ou replacées (4275) ; 23 redites retirées, 28 vraies vérifications ou erreurs ajoutées ; schémas tous contrôlés (trajets du robot refaits case par case), aucun à changer
+
+## 01/12 — Transition texte → images (CM2 21/21), en ligne à 19 h 59
+
+- Corrigés des 10 exercices réécrits en entier (transition_311.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 158 égalités vérifiées par le contrôle.
+- 14 figures nouvelles : 4 dans le cours (ordre des instructions, programme inverse, suite multipliée par 3, quarts de tour), 10 dans les corrigés (bande 347, suite +3, deux ordres, croix de l'étape 10, écarts entrée-sortie, six parts et 11, alternance +9/−3, retour du robot, remonter 45 €, budget de 50 €).
+- Programmes exécutés et suites recalculées (TRX) ; écriture de correspondance.json réservée au lancement direct de figures.py.
+- Cours réécrit (14 142 → 4 218 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,78 image/question, 202 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_311.py = verif_311_origine.py (652) + verif_transition_311.py (257) ; aucun exercice retiré.

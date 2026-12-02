@@ -27,3 +27,11 @@ Sauvegarde intégrale avant écriture : `335_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 12
 Cours 4 783 → 14 171 car. (partie VI « Bilan : comparer de trois façons ») ; 9 questions 4 (36) ; corrigé moyen 1 167 → 3 043 car. ; 9 « À retenir » ; 12 schémas ajoutés (2 cours, 1 fiche, 9 questions 4) ; verif_335 889/0 ; erreurs volontaires écrites en mots
+
+## 01/12 — Transition texte → images (CE2 3/36), en ligne
+
+- Corrigés des 9 exercices réécrits en entier (transition_335.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 20 figures nouvelles : 5 dans le cours (premier rang différent, nombre de chiffres, croissant et décroissant, six traits et cinq intervalles, placer un nombre), 15 dans les corrigés (graduations lues et complétées, rangs décisifs, intercalations, encadrements, passages du millier, bornes exclues, distances depuis l'origine).
+- Cours réécrit (→ 3 171 car., 12 figures) ; fiche : cinq images (1 267 car.).
+- Mesures : 0,92 image/question, 194 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_335.py = verif_335_origine.py (881, 53 calculs extraits) + verif_transition_335.py (250) ; aucun exercice retiré.

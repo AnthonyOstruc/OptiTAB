@@ -36,3 +36,12 @@ Sauvegarde intégrale avant écriture : `322_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 40
 95 calculs refaits justes ; 30 figures relues ; figure 4450 refaite (côte à côte, contour sous chaque forme) et Q4 alignée ; « 115 cm = 115 cm » retiré ; contour détaillé sur 2 figures ; 2 erreurs fréquentes en double corrigées, 1 ajoutée (4450 Q4) ; 446 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 11/21), en ligne à 21 h 31
+
+- Corrigés des 10 exercices réécrits en entier (transition_322.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 84 calculs extraits et vérifiés par le contrôle.
+- 18 figures nouvelles : 4 dans le cours (choisir une unité, tableau de conversion de 2,35 m, comparer après conversion, rectangle de 16 cm), 14 dans les corrigés (unités des objets, estimations, règle décalée 13 → 68 mm, tableau de conversion 12,3 hm / 41 cm, conversions entre unités voisines, rouleaux réunis et leur écart, rectangle de 14 cm, écart de deux contours, jardin de 41 m, quatre rouleaux et reste, ruban B, rectangle de 5 cm sur 1 cm, ruban des dix cadres).
+- Relecture : titres de deux figures corrigés (estimations, conversions) ; traits de colonnes retirés des tableaux de conversion.
+- Cours réécrit (14 106 → 3 546 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,85 image/question, 201 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_322.py = verif_322_origine.py (474) + verif_transition_322.py (263) ; aucun exercice retiré.

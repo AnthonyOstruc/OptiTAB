@@ -61,3 +61,12 @@ Cours : 10 schémas. Corrigés : rapporteur, constructions, bissectrices, angles
 
 ## Reprise des schémas — 17/11 22 h 56
 60 calculs refaits, aucun faux ; FIGURE FAUSSE corrigée (3489 : côtés [BC) et [BC') inversés dans l'erreur de Chloé) ; « O » dégagé du pointillé (3502) ; « les points x, O, y alignés » réécrit (x et y sont des demi-droites) ; « d'une heure à la suivante » précisé (3500) ; 3 erreurs fréquentes rangées ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 13/26), en ligne à 13 h 48
+
+- Corrigés des 10 exercices réécrits en entier (transition_141.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 46 questions ; arcs, rapporteurs et mesures nommées recalculés par le verif d'origine (110 arcs, 80 mesures nommées).
+- 13 figures nouvelles : 1 dans le cours (repères 45°, 90°, 135°, 180° pour estimer), 12 dans les corrigés (sommet et côtés, quart de tour / demi-tour / tour complet, calque de A sur B, rangement A = C < B < D, angle obtus qui ne peut pas mesurer 70°, rangement des quatre angles, bissectrice par pliage, BOE de deux façons, quatre angles droits, rotations de la grande aiguille, horloges à 3 h, 6 h et midi, angles opposés par le sommet).
+- Toutes les figures recompilées avec la règle de lisibilité.
+- Cours réécrit (9 880 → 4 590 car. lus, 11 figures) ; fiche raccourcie (2 532 → 1 404 car., 4 images).
+- Mesures : 0,70 image/question, 260 car./question, 90 % d'énoncés illustrés (la synthèse est un programme de construction : figure à faire).
+- Contrôles : verif_141.py = verif_141_origine.py (972) + verif_transition_141.py (256) ; aucun exercice retiré.

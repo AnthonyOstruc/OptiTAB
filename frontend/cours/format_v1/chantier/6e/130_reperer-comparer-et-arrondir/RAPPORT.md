@@ -60,3 +60,11 @@ Relecture question par question : 1 schéma ajouté (3213 Q4, 6,48 sur la droite
 
 ## Reprise des schémas — 17/11 22 h 26
 rien de faux (23 calculs refaits, arrondis et encadrements vérifiés) ; égalité fausse « 47 ÷ 3 = 15,67 » d'une erreur fréquente réécrite en mots (3215) ; 7 erreurs fréquentes placées sous leur question ; schémas tous contrôlés (positions sur les droites graduées), aucun à changer
+
+## 01/12 — Transition texte → images (6e 2/26), en ligne à 10 h 31
+
+- Corrigés des 10 exercices réécrits en entier (transition_130.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; plus de « ## Partie » dans les corrigés.
+- 28 figures nouvelles (figures/figures_transition.py) : 5 dans les énoncés (demi-droites vierges, addition à partager, fournitures), 18 dans les corrigés (intervalles, zooms, comparaison rang par rang, arrondis et milieux, qualifiés sous la limite, zéros ajoutés, nombres intercalés, centime en trop, ordre de grandeur, nombre mystère), 5 dans le cours (symboles, rangement, intercaler, arrondi à l'unité, 1/3).
+- Cours réécrit (9 315 → 4 720 car. lus, 11 figures ; complété par completer_cours_130.py pour atteindre le minimum de 6e) ; fiche 1 078 car., 3 images.
+- Mesures : 0,64 image/question, 248 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_130.py = verif_130_origine.py (143) + verif_transition_130.py ; aucun exercice retiré.

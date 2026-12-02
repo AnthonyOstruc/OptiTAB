@@ -39,3 +39,12 @@ Sauvegarde intégrale avant écriture : `302_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 48
 erreur écrite comme fausse égalité réécrite en mots (4077 « 3+2=5 m² ») ; erreur mal formulée corrigée (4075 « carré de même périmètre qu'un autre ») ; 4 erreurs placées sous leur question (4076, 4083, 4077, 4085) ; ovale (4083) redessiné : un demi-carreau compté intérieur touchait la courbe, comptages 5 / 16 / 21 inchangés ; figure des périmètres (4085) : étiquettes 1 et 2 qui se lisaient « 12 » ou posées dans la figure, replacées ; 20 remarques en double retirées, 25 vraies erreurs ou vérifications ajoutées
+
+## 01/12 — Transition texte → images (CM2 12/21), en ligne à 18 h 37
+
+- Corrigés des 10 exercices réécrits en entier (transition_302.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 17 figures nouvelles : 7 dans le cours (superposer, découper un parallélogramme, demi-carreaux, pièce en L, conversion dm² → cm², carreau de 4 cm², mètre carré), 1 dans les énoncés (timbre, dalle, sol d'une salle), 9 dans les corrigés (surface tournée puis découpée, unité de 4 cm², conversion, encadrement, coin retiré, dalles et boîtes).
+- Aires recalculées en fractions exactes (TRX) ; nombres et unités d'aire inséparables.
+- Cours réécrit (14 812 → 4 503 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,72 image/question, 217 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_302.py = verif_302_origine.py (328) + verif_transition_302.py (238) ; aucun exercice retiré.

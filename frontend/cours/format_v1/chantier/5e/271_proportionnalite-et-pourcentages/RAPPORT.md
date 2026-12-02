@@ -88,3 +88,11 @@ Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Aucun accès ou im
 
 ## Passe finale — 18/11 08 h 13
 297 calculs refaits, aucun faux ; 3 erreurs fréquentes ajoutées (2921 Q5, 2917 Q4, 2931 Q5), 4 rangées sous leur question ; schémas vérifiés (proportions des plans et cartes contrôlées), aucun à refaire
+
+## 01/12 — Transition texte → images (5e 11/20), en ligne à 8 h 28
+
+- Corrigés des 10 exercices réécrits en entier (transition_271.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; calculs gardés en égalités vraies (le contrôle d'origine en exige au moins 120 : 136 lues).
+- 24 figures nouvelles (figures/figures_transition.py) : 17 dans les corrigés (tableaux de proportionnalité, barres de pourcentage, lots, frise horaire), 3 dans les énoncés (2917, 2915, 2927), 4 dans le cours (grille de 100, comparaison, remise, échelle).
+- Cours raccourci (9 058 → 7 597 car. lus, 10 figures ; exemple du cycliste et deux tableaux redessinés retirés) et fiche (2 269 car., 3 images) : cours_fiche_271.py.
+- Mesures : 0,63 image/question, 232 car./question, 80 % d'énoncés illustrés.
+- Contrôles : verif_271.py = verif_271_origine.py (264) + verif_transition_271.py (240) ; MathJax 694 formules ; aucun exercice retiré.

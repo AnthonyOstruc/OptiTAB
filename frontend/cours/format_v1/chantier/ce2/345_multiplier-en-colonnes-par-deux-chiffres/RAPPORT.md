@@ -23,3 +23,11 @@ Sauvegarde intégrale avant écriture : `345_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 11 h 57
 Cours 3 807 → 14 000+ car. (prérequis, sens des deux lignes, retenues à recommencer, zéro de la ligne des dizaines, encadrement, parties VI problèmes et VII réflexes) ; 8 schémas de cours (3 ajoutés). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 posée partout, 6 schémas ajoutés dans d'autres questions (bandes de groupes, encadrements, barres besoin/réserve, 217 × 3) ; 4724 : calcul juste présenté comme « incorrect » réécrit ; nombres ≥ 1 000 des bandes écrits avec espace (verif adapté) ; corrigé moyen 1 129 → 3 000+. 20 schémas ajoutés (47). verif_345 : 1 570 contrôles ; pédagogie conforme.
+
+## 02/12 — Transition texte → images (CE2 13/36), en ligne à 00 h 07
+
+- Corrigés des 9 exercices réécrits en entier (transition_345.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 10 figures nouvelles : 4 dans le cours (36 × 14 et 213 × 12 posés, multiplier par 30, encadrement de 36 × 14), 6 dans les corrigés (les deux lignes, ligne des dizaines, deux produits de 308, colonne du zéro, ligne de zéros, valeur du 1 de 12).
+- Cours réécrit (→ 3 143 car., 12 figures) ; fiche raccourcie à 1 212 car., cinq images.
+- Mesures : 0,92 image/question, 170 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_345.py = verif_345_origine.py (1 500, 140 égalités extraites) + verif_transition_345.py (236) ; aucun exercice retiré.

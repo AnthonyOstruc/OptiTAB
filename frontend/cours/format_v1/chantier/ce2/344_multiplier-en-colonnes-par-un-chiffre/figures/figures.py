@@ -137,3 +137,11 @@ FIGURES['ex4713_q4_corrige'] = calculation(375, 4, 'complet')
 FIGURES['ex4714_q3_corrige'] = reserve_bar(900, 875, 'feuilles')
 FIGURES['ex4714_q4_corrige'] = calculation(125, 8, 'complet')
 FIGURES['ex4715_q4_corrige'] = calculation(46, 3, 'complet')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

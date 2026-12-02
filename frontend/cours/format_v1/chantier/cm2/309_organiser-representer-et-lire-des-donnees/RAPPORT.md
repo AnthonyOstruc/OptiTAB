@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `309_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 12
 erreur inexacte corrigée (4241 : « 10 et 20 graduations » alors que la graduation va de 5 en 5) ; 10 erreurs générales en double retirées ou replacées (4226, 4230, 4236) ; 19 redites retirées, 25 vraies vérifications ou erreurs ajoutées ; tableau de contrôle 4240 : en-têtes serrés élargis, « Rayon » remplacé par « Catégorie » comme dans l'énoncé, légende recentrée
+
+## 01/12 — Transition texte → images (CM2 19/21), en ligne à 19 h 44
+
+- Corrigés des 10 exercices réécrits en entier (transition_309.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 90 égalités vérifiées par le contrôle.
+- 16 figures nouvelles : 6 dans le cours (bâtons, lire entre deux graduations, comparer à la moitié, axe tronqué, choisir un graphique, écart), 10 dans les corrigés (moitié de 12, colonne Musée, lecture des barres, moitié de 20, croissance de B, deux huitièmes, bande des ventes, partie cachée sous 50, demande de livres, seuil de pluie).
+- figures.py : l'écriture de correspondance.json est désormais réservée au lancement direct (if __name__ == '__main__'), pour qu'un contrôle n'efface plus les images ajoutées.
+- Cours réécrit (14 063 → 4 260 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,78 image/question, 214 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_309.py = verif_309_origine.py (547) + verif_transition_309.py (257) ; aucun exercice retiré.

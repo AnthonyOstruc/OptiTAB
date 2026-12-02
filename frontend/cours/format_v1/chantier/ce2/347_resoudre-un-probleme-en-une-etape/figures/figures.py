@@ -79,3 +79,11 @@ FIGURES['ex4739_q4_corrige'] = compare(1680, 1920, 'ecart', True, 'Livres dans d
 FIGURES['ex4740_q4_corrige'] = compare(1250, 1710, 'grande', True, 'Collections d’images', ('Sami', 'Zoé'))
 FIGURES['ex4741_q4_corrige'] = compare(730, 965, 'petite', True, 'Prix de deux gourdes', ('C', 'B'), True)
 FIGURES['ex4742_q4_corrige'] = compare(95, 113, 'grande', True, 'Deux collections de cartes', ('Noé', 'Lina'))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

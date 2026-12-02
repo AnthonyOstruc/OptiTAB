@@ -201,3 +201,11 @@ if __name__=='__main__':
  for k,a in {4497:'Droite GH, segment KL et demi-droite MN nommés en vert',4498:'Segment CD de sept centimètres, milieu N vert à trois virgule cinq centimètres de chaque extrémité',4501:'Cercle de diamètre BC de six centimètres et rayon vert de trois centimètres',4499:'Deux droites qui ne se coupent jamais : parallèles',4502:'Deux perpendiculaires vertes à d, par B sur d et par A hors de d : elles sont parallèles',4503:'Deux droites vertes parallèles à d passant par P et par Q',4506:'Disque vert de rayon trois centimètres : S à l’intérieur, T à l’extérieur',4508:'Deux cercles de rayon deux centimètres dont les centres sont à cinq centimètres : aucun point commun',4500:'Deux droites m et p perpendiculaires à la même droite n, en vert : parallèles',4507:'Carré EFGH de quatre centimètres, milieu I de EF et cercle vert de centre I passant par E et F'}.items():C['exercices'][str(k)]['3']={'fichier':f'326_q4_{k}.png','alt':a}
  C['fiches']['265']['2']={'fichier':'326_cours_disque.png','alt':'Le cercle est le bord ; le disque comprend le bord et l’intérieur'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

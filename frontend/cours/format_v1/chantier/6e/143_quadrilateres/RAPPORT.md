@@ -35,3 +35,12 @@ Les propriétés des **diagonales** (même longueur, perpendiculaires, même mil
 
 ## Reprise des schémas — 17/11 23 h 02
 21 calculs refaits, aucun faux (SU ≈ 5,3 ; BC ≈ 3,6 ; 56° ; PH ≈ 2,9 cm recalculés) ; figure 3774 : « 8 m » et « 6 m » semblaient désigner des demi-côtés → flèches de cote sur les côtés entiers ; « se fera au collège, plus tard » → « en 4e » ; « exactement deux angles droits » corrigé ; 169 espaces insécables
+
+## 01/12 — Transition texte → images (6e 15/26), en ligne à 14 h 16
+
+- Corrigés des 10 exercices réécrits en entier (transition_143.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 25 figures nouvelles : 4 dans le cours (nommer en suivant le contour, parallélisme dans le rectangle, périmètre 2 × (7 + 4), losange sur quadrillage), 2 dans les énoncés (fiches de données des 3769 et 3770), 19 dans les corrigés (côtés et parcours du contour, carré par le codage, familles rectangles / losanges, contre-exemple 5 × 3, axes du rectangle et du carré, parallèles, périmètres, U et S sur deux cercles, axes du losange, trapèze rectangle, angle de 56°, programme de Tom bloqué, programme numéroté, échelle du terrain, distance du joueur, symétries du jardin).
+- Toutes les figures recompilées avec la règle de lisibilité ; noms des points écartés des axes de symétrie à la relecture.
+- Cours réécrit (14 301 → 4 538 car. lus, 11 figures) ; fiche raccourcie (1 966 → 1 279 car., 3 images).
+- Mesures : 0,64 image/question, 260 car./question, 90 % d'énoncés illustrés (3778 : vrai ou faux sans figure, pour ne pas donner la réponse).
+- Contrôles : verif_143.py = verif_143_origine.py (66) + verif_transition_143.py (260) ; aucun exercice retiré.

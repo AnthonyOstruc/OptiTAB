@@ -180,3 +180,11 @@ FIGURES['ex4830_q4_corrige'] = rectangle(12,8,True,'Une ouverture plus large',un
 FIGURES['ex4831_q4_corrige'] = rectangle(6,2,True,'Un autre rectangle de 16 cm')
 FIGURES['ex4832_q4_corrige'] = rectangle(6,4,True,'Quatre côtés, pas trois')
 M=_M_corresp
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

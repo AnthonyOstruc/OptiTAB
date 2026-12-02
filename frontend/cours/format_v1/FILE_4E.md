@@ -126,3 +126,9 @@ Consigne : de la 3e au CE2, un peu plus d'images et un peu moins de texte à cha
 - 30/11 13 h 03 : 281 Probabilités : transition faite (3134 retiré ; 0,41 image/question ; 30 figures)
 - 30/11 13 h 16 : 282 Construire et comparer des triangles : transition faite (3161, 3163 retirés ; cours 8 970 car. ; 0,41 image/question ; 25 figures)
 - 30/11 13 h 36 : 283 Théorème de Pythagore : transition faite (3203 retiré ; 3D tente et boîte corrigées ; 0,46 image/question ; 23 figures)
+- 30/11 16 h 01 : 260 Statistiques et diagrammes : transition faite (2690, 2691, 2700 retirés ; 0,44 image/question ; 78 % d'énoncés illustrés ; 40 figures ; cours 7 522 car.). Consigne reçue vers 16 h : 10 exercices max par chapitre de la 4e au CE2 (les 10 qui couvrent tout). Suivant : 286.
+- 30/11 16 h 15 : 286 Théorème de Thalès (triangles emboîtés) : transition faite, 10 exercices (11 retirés en base) ; question 7 ajoutée à 3631 (agrandissement) ; 0,47 image/question ; 22 figures. Suivant : 287.
+- 30/11 16 h 25 : 287 Cosinus dans le triangle rectangle : transition faite, 10 exercices (11 retirés en base) ; question 7 ajoutée à 3654 (variation du cosinus) ; 0,46 image/question ; 12 figures. Suivant : 288.
+- 30/11 16 h 39 : 288 Translations, agrandissements et réductions : transition faite, 10 exercices (11 retirés en base) ; 0,46 image/question ; 18 figures. Suivant : 289.
+- 30/11 16 h 49 : 289 Pyramides, cônes et volumes : transition faite, 10 exercices (11 retirés en base) ; question 7 ajoutée à 3692 (patron) ; 0,45 image/question ; 18 figures ; cours 8 947 car. Suivant : 290.
+- 30/11 17 h 04 : 290 Algorithmique et programmation : transition faite, 10 exercices (11 retirés en base) ; 0,51 image/question ; 12 figures ; cours 8 719 car. **FIN DE LA TRANSITION DE LA 4e (19/19 chapitres, 10 exercices max chacun sauf 260).** Suivant : 5e.

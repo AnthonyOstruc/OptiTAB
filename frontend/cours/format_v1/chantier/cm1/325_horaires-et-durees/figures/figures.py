@@ -142,3 +142,11 @@ if __name__=='__main__':
  for k,a in {4482:'Horloge verte indiquant trois heures cinquante le matin ou quinze heures cinquante',4487:'Cadran avec la grande aiguille sur 3 et la petite un peu après 8 : huit heures quinze',4483:'Bande de deux cent cinquante minutes : quatre heures de soixante minutes et dix minutes',4488:'Barres de cent vingt-cinq et cent vingt minutes : écart de cinq minutes',4484:'Paliers de dix heures quarante-huit à douze heures quinze : douze minutes, une heure, quinze minutes',4489:'Paliers de quinze heures trente-cinq à dix-huit heures quinze : deux heures, vingt-cinq minutes, quinze minutes',4494:'Paliers sans échelle : départ treize heures trente-cinq, arrivée quatorze heures, rendez-vous quatorze heures cinq',4495:'Paliers : film de vingt heures trente à vingt-deux heures vingt, marche jusqu’à vingt-deux heures vingt-huit, bus de vingt-deux heures trente pris',4491:'Frise de neuf heures à dix heures : cinq départs espacés de quinze minutes, quatre intervalles',4496:'Frise passant par minuit : de vingt-deux heures cinquante à zéro heure vingt-cinq le lendemain'}.items():C['exercices'][str(k)]['3']={'fichier':f'325_q4_{k}.png','alt':a}
  C['fiches']['264']['2']={'fichier':'325_cours_quarts.png','alt':'Cadran partagé en quarts d’heure : quinze, trente, quarante-cinq et soixante minutes'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

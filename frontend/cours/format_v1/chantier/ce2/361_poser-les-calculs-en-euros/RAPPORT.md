@@ -23,3 +23,12 @@ Sauvegarde intégrale avant écriture : `361_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 16 h 11
 Refonte niveau 6e : cours 14 068 car. (11 schémas, parties VI problèmes et VII bons réflexes), fiche 4 schémas, 9 questions 4 avec opération posée corrigée, corrigé moyen 3 025 car., À retenir partout ; verif 786 contrôles.
+
+## Transition texte → images (02/12)
+
+- 17 figures ajoutées : 2 pour le cours (préparer les montants, poser le calcul), 15 dans les corrigés (contrôles en centimes, résultat en vert).
+- Cours ramené de 15 079 à 3 122 caractères, 12 images ; l'image « 143 € ; 3,67 € ; 54 c » (mise en place de l'exercice 4863) n'est plus dans le cours.
+- Fiche 1 045 caractères, 5 images ; l'exemple « 68 c → 0,68 € » (réponse de 4862 et 4868) est remplacé.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 186 caractères par question.
+- Vérification d'origine 755 contrôles (chiffres, retenues, échanges) + transition 251 : TOUT EST JUSTE.
+- Importé en production le 02/12 à 07 h 53.

@@ -25,3 +25,11 @@ Sauvegarde intégrale avant écriture : `341_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 11 h 15
 Cours 4 059 → 14 111 car. : prérequis, nouvelles parties V (problèmes) et VI (réflexes de calcul mental), une méthode/exemple/attention par partie ; 9 schémas de cours (4 ajoutés : × 10 contre + 10, chaîne table → dizaines → unités, paquets, zéro intérieur). Fiche : 3 schémas (2 ajoutés). Exercices : question 4 dans les 9 (avec schéma), 7 schémas ajoutés dans d'autres questions (Q1/Q3), point + erreur fréquente par question, « À retenir » partout ; corrigé moyen 1 168 → 3 058 car. 22 schémas ajoutés au total (47). verif_341 : 1 274 contrôles, 105 calculs extraits ; controle_pedagogie conforme ; aperçu sans problème.
+
+## 01/12 — Transition texte → images (CE2 9/36), en ligne à 23 h 45
+
+- Corrigés des 9 exercices réécrits en entier (transition_341.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 10 figures nouvelles : 3 dans le cours (63 × 10 au tableau, boîtes de cent, 6 fois 4 dizaines), 7 dans les corrigés (chiffres de 427, zéro intérieur de 406, dizaines de 30-70-40, 47 × 100, 8 fois 7 dizaines, une boîte de moins, valeur du 5).
+- Cours réécrit (→ 3 190 car., 12 figures) ; fiche raccourcie à 1 157 car., cinq images.
+- Mesures : 0,92 image/question, 176 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_341.py = verif_341_origine.py (1 317, 106 calculs extraits, tous dans le champ CE2) + verif_transition_341.py (238) ; aucun exercice retiré.

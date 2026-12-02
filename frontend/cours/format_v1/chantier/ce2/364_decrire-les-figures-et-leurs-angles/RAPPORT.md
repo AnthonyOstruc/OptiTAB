@@ -21,3 +21,11 @@ Sauvegarde intégrale avant écriture : `364_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 17 h 15
 Refonte niveau 6e : cours 14 101 car. (11 figures, partie VII bons réflexes), fiche 4 figures, 9 questions 4 avec figure codée, corrigé moyen 3 041 car., À retenir partout ; verif 1 109 contrôles (43 polygones). Arrêt du jour demandé après 364.
+
+## Transition texte → images (02/12)
+- 23 figures nouvelles : 8 dans le cours (fermé ou ouvert, noms des polygones, trois angles, comparaison à l'équerre, triangle RST, diagonales du losange KLMN, cercle et disque, centre-rayon-diamètre) et 15 dans les corrigés.
+- Images du cours et de la fiche qui reprenaient un exercice avec sa réponse retirées : cours_polygones (4888), cours_angles (4889), cours_quadrilateres (4887), cours_triangle (4890), cours_diagonales et cours_diag_carre (4892), cours_cercle_disque (4894), fiche_figures, fiche_angles, fiche_cercle. Exemples du cours retirés : côtés 6, 4, 6, 4 cm (4893), rectangle 6 cm sur 3 cm (4891).
+- 4893 retypé « Entraînement » (il précédait un Entraînement).
+- Cours 3 896 caractères, 12 images ; fiche 1 040 caractères, 5 images ; 0,92 image par question ; 235 caractères par question.
+- Contrôles : verif_364_origine 1142 justes, verif_transition_364 264 justes ; TOUT EST JUSTE.
+- Publié le 02/12 à 08 h 23 (formules testées dans MathJax).

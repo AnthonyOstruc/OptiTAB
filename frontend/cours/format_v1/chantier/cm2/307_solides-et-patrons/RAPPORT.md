@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `307_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 04
 erreur hors sujet remplacée (4179 : parlait d'un pavé absent de la question) ; affirmation trompeuse corrigée (4190 : « une croix n'est pas toujours un patron ») ; 9 erreurs générales replacées sous leur question ou réécrites ; 1 redite retirée ; schémas tous contrôlés (vues et piles recomptées), aucun à changer
+
+## 01/12 — Transition texte → images (CM2 17/21), en ligne à 19 h 22
+
+- Corrigés des 10 exercices réécrits en entier (transition_307.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 14 figures nouvelles : 4 dans le cours (faces opposées sur le patron et le cube, trois patrons du cube, deux étages, plan des hauteurs), 10 dans les corrigés (solides à surface courbe, arêtes visibles et cachées, sommets numérotés, bande et rectangle qui ne se plient pas, languettes, bords qui se rejoignent, pièces X/Y/Z, cube vu dans trois vues, dessus et face).
+- Patrons contrôlés par un pliage simulé (roulement du cube) ; inventaires et assemblages recomptés (TRX).
+- Cours réécrit (14 112 → 4 276 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 242 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_307.py = verif_307_origine.py (538) + verif_transition_307.py (252) ; aucun exercice retiré.

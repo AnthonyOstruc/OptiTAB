@@ -63,3 +63,12 @@ Relecture question par question : 1 schéma ajouté (3426 Q4, une heure en 10 pa
 
 ## Reprise des schémas — 17/11 22 h 48
 63 calculs refaits, aucun faux ; 1 erreur fréquente rangée sous sa question (3432) ; 13 schémas vérifiés (horloges, frises), aucun à refaire ; outil de mise en forme des solutions corrigé (ne coupe plus « 7. b) »)
+
+## 01/12 — Transition texte → images (6e 11/26), en ligne à 13 h 15
+
+- Corrigés des 10 exercices réécrits en entier (transition_139.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 45 questions ; 134 relations relues par le verif d'origine.
+- 30 figures nouvelles : 8 dans les énoncés (horloge et calendrier 2028, frise du film, temps des nageurs, unités de durée, écran « 1,3 h », ligne TER, horloges d'arrivée et de sortie, ligne de bus), 16 dans les corrigés (affichage 16:05:30, chaîne des unités, février 2028, frises des durées, barres des conversions, droite graduée en minutes…), 6 dans le cours (horaire et durée, reculer, addition posée, paquets de 60 min, de 24 h, de secondes).
+- Toutes les figures recompilées avec la règle de lisibilité (traits trop pâles renforcés).
+- Cours réécrit (9 235 → 5 004 car. lus, 11 figures) ; fiche : une troisième image (2 004 car.).
+- Mesures : 0,69 image/question, 285 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_139.py = verif_139_origine.py (450) + verif_transition_139.py (251) ; verif_139_origine lit les espaces insécables comme des espaces ; aucun exercice retiré.

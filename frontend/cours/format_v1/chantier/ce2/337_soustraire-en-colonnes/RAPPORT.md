@@ -21,3 +21,11 @@ Sauvegarde intégrale avant écriture : `337_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 28
 Cours → 14 000+ car. (partie VI « Les soustractions dans les problèmes », méthode par bonds) ; 9 questions 4 posées avec schéma ; corrigé moyen → 3 056 car. ; 9 « À retenir » ; 11 schémas ajoutés ; verif_337 1 189/0 (seule égalité fausse : celle de Lina, voulue)
+
+## 01/12 — Transition texte → images (CE2 5/36), en ligne à 23 h 20
+
+- Corrigés des 9 exercices réécrits en entier (transition_337.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice. La proposition fausse de Lina n'est pas recopiée (contrôle « une seule égalité fausse » respecté).
+- 15 figures nouvelles : 6 dans le cours (termes et différence, partie retirée et partie restante, contrôle par addition, estimation, milliers entiers, terme plus court), 9 dans les corrigés (additions de contrôle, estimation, encadrement, alignement, distance restante).
+- Cours réécrit (→ 3 204 car., 12 figures) ; fiche : cinq images (1 240 car.).
+- Mesures : 0,92 image/question, 187 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_337.py = verif_337_origine.py (1 139, 115 calculs extraits) + verif_transition_337.py (240) ; aucun exercice retiré.

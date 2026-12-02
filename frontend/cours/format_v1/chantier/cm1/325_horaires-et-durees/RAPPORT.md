@@ -34,3 +34,12 @@ Sauvegarde intégrale avant écriture : `325_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 48
 86 calculs refaits justes ; 30 figures relues (toutes les horloges vérifiées à l'angle près) ; fausse égalité « 21 h 80 » réécrite en mots (4495) ; légende 4487 corrigée ; 3 erreurs fréquentes en double retirées ; textes de lecture de frise alignés sur les figures ; 523 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 14/21), en ligne à 21 h 52
+
+- Corrigés des 10 exercices réécrits en entier (transition_325.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 63 calculs extraits et vérifiés par le contrôle.
+- 16 figures nouvelles : 3 dans le cours (journée de 24 h, avancer d'une durée par paliers, comparer 70 et 75 min), 13 dans les corrigés (lecture de 9 h 25, affichages digitaux et durée, aiguille de Noé, 52 heures, comparaisons de durées, deux activités, départ et arrivée, 170 contre 165 min, paliers vers la première gare, départ à 8 h 35, marche jusqu'au bus, attente de 8 min, 75 minutes = 1 h 15 min).
+- Relecture : une étiquette trop serrée déplacée sous la bande.
+- Cours réécrit (14 026 → 3 579 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 195 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_325.py = verif_325_origine.py (565) + verif_transition_325.py (258) ; aucun exercice retiré.

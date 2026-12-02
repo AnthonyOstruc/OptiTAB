@@ -1,0 +1,718 @@
+{
+ "notion": 280,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\5e\\280_penser-et-programmer-par-blocs",
+ "date": "2026-12-01T10:09:09",
+ "cours": [
+  {
+   "id": 275,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\n- Lire un script en blocs (Scratch) et l'exécuter à la main, bloc après bloc.\n- Utiliser une variable, une entrée (« demander ») et une sortie (« dire ») ; traduire un programme de calcul.\n- Déplacer un lutin et tracer une figure avec le stylo.\n- Utiliser une boucle « répéter n fois » et une instruction « si … alors ».\n- Déclencher un script par un événement : drapeau vert, touche du clavier.\n:::\n\n::: prerequis\n- Calculer en respectant les priorités et les parenthèses.\n- Se repérer dans le plan avec une abscisse et une ordonnée.\n- Connaître les angles droits et la somme des angles d'un triangle.\n:::\n\n## I. Programme, script et blocs\n\n::: definition Algorithme, programme, script\n- Un **algorithme** est une suite d'instructions précises qui, exécutées dans l'ordre, permettent de résoudre un problème.\n- Un **programme** écrit cet algorithme dans un langage compris par l'ordinateur. Au collège, on programme avec **Scratch** : les instructions sont des **blocs** que l'on emboîte.\n- Un **script** est une pile de blocs. Il commence par un **événement** (bloc « chapeau ») et ses blocs sont exécutés **de haut en bas**, un par un.\n- Le personnage qui exécute les scripts s'appelle un **lutin** ; il se déplace sur la **scène**.\n:::\n\nChaque famille de blocs a sa couleur :\n\n[IMAGE_1]\n\n::: methode Exécuter un script à la main\n1. Repérer l'événement qui démarre le script.\n2. Lire les blocs **dans l'ordre**, de haut en bas, sans en sauter.\n3. Noter après chaque bloc ce qui change (valeur d'une variable, position du lutin) dans un **tableau d'exécution**.\n:::\n\n## II. Variables et programmes de calcul\n\n::: definition Variable\nUne **variable** est une case de la mémoire qui porte un nom et contient une valeur. Cette valeur peut changer pendant l'exécution du script.\n\n- « mettre résultat à 7 » **remplace** la valeur de résultat par $7$ ;\n- « ajouter 3 à résultat » **augmente** la valeur de résultat de $3$.\n:::\n\n::: definition Entrée et sortie\n- **Entrée** : « demander … et attendre » pose une question ; le nombre tapé au clavier est rangé dans le bloc **réponse**.\n- **Sortie** : « dire … » fait afficher par le lutin un nombre, un texte ou la valeur d'une variable.\n:::\n\n::: exemple Un programme de calcul\n[IMAGE_2]\n\nOn clique sur le drapeau et on répond $7$. Tableau d'exécution :\n\n| Bloc exécuté | nombre | résultat |\n|---|---|---|\n| mettre nombre à réponse | $7$ | — |\n| mettre résultat à nombre + 5 | $7$ | $7 + 5 = 12$ |\n| mettre résultat à résultat ∗ 2 | $7$ | $12 \\times 2 = 24$ |\n\nLe lutin dit $24$. Pour un nombre $x$ quelconque, il dit $(x + 5) \\times 2$.\n:::\n\n::: attention Lire « mettre résultat à résultat ∗ 2 »\nOn calcule d'abord avec l'**ancienne** valeur : nouvelle valeur de résultat $=$ ancienne valeur $\\times\\, 2$. Dans Scratch, la multiplication se note $\\ast$ et la division se note /.\n:::\n\n### Blocs opérateurs emboîtés\n\nUn bloc opérateur (vert) peut contenir un autre bloc opérateur. Le bloc **le plus à l'intérieur** est calculé **en premier** : il joue le rôle des parenthèses.\n\n[IMAGE_3]\n\n| Bloc | Calcul effectué | Pour $n = 6$ |\n|---|---|---|\n| Bloc 1 | $(n \\times 2) + 1$ | $12 + 1 = 13$ |\n| Bloc 2 | $(n + 1) \\times 2$ | $7 \\times 2 = 14$ |\n\n::: attention Erreur fréquente\nLes deux blocs utilisent les mêmes nombres et les mêmes opérations, mais pas dans le même ordre : ils ne donnent pas le même résultat. On lit toujours le bloc intérieur d'abord.\n:::\n\n## III. Déplacer le lutin et tracer\n\n::: definition La scène et l'orientation\n- La scène est un **repère** : l'abscisse $x$ va de $-240$ à $240$, l'ordonnée $y$ de $-180$ à $180$ ; le centre a pour coordonnées $(0\\ ;\\ 0)$.\n- L'**orientation** du lutin est un angle en degrés : $0$ vers le haut, $90$ vers la droite, $180$ vers le bas, $-90$ vers la gauche.\n:::\n\n[IMAGE_4]\n\n::: propriete Blocs de mouvement et de stylo\n- « aller à x : … y : … » place le lutin en un point de la scène.\n- « s'orienter à 90 » tourne le lutin vers la droite, quelle que soit son orientation avant.\n- « avancer de 50 pas » déplace le lutin de $50$ pas **dans la direction où il regarde**.\n- « tourner ↻ de 90 degrés » : quart de tour dans le sens des aiguilles d'une montre ; « tourner ↺ de 90 degrés » : quart de tour dans l'autre sens. Une rotation ne trace rien.\n- « stylo en position d'écriture » : le lutin trace ses déplacements ; « relever le stylo » : il ne trace plus ; « effacer tout » efface les dessins.\n:::\n\n::: exemple Tracer la lettre L\n[IMAGE_5]\n\n| Bloc exécuté | Position | Orientation |\n|---|---|---|\n| aller à x : 0 y : 80 | $(0\\ ;\\ 80)$ | — |\n| s'orienter à 180 | $(0\\ ;\\ 80)$ | $180$ (bas) |\n| avancer de 80 pas | $(0\\ ;\\ 0)$ | $180$ (bas) |\n| tourner ↺ de 90 degrés | $(0\\ ;\\ 0)$ | $90$ (droite) |\n| avancer de 40 pas | $(40\\ ;\\ 0)$ | $90$ (droite) |\n\n[IMAGE_6]\n\nLe lutin a tracé deux segments, de $80$ et $40$ pas. La flèche orange indique son orientation à la fin.\n:::\n\n## IV. Répéter des instructions : la boucle\n\n::: definition Boucle « répéter n fois »\nLe bloc « répéter 4 fois » exécute **4 fois de suite** tous les blocs qu'il contient, dans l'ordre. Un bloc placé **après** la boucle n'est exécuté qu'une fois.\n:::\n\n::: exemple Tracer un carré de côté 60\n[IMAGE_7]\n\n| Tour | Position après « avancer » | Orientation après « tourner ↺ » |\n|---|---|---|\n| 1 | $(60\\ ;\\ 0)$ | $0$ (haut) |\n| 2 | $(60\\ ;\\ 60)$ | $-90$ (gauche) |\n| 3 | $(0\\ ;\\ 60)$ | $180$ (bas) |\n| 4 | $(0\\ ;\\ 0)$ | $90$ (droite) |\n\n[IMAGE_8]\n\nSans boucle, il aurait fallu écrire $8$ blocs de mouvement au lieu de $2$.\n:::\n\n::: propriete Polygone régulier\nPour tracer un polygone régulier à $n$ côtés, on répète $n$ fois « avancer ; tourner de $360 \\div n$ degrés ». En tout, le lutin fait un tour complet ($360^\\circ$). Carré : $360 \\div 4 = 90^\\circ$ ; triangle équilatéral : $360 \\div 3 = 120^\\circ$.\n:::\n\n::: attention Angle du polygone ou angle de rotation ?\nLe lutin tourne de l'angle qui **prolonge** sa direction, pas de l'angle intérieur de la figure. Pour un triangle équilatéral (angles de $60^\\circ$), il tourne de $180^\\circ - 60^\\circ = 120^\\circ$.\n:::\n\n## V. L'instruction conditionnelle « si … alors »\n\n::: definition Condition\nUne **condition** (bloc hexagonal vert) est **vraie** ou **fausse** : « score > 50 », « réponse < 12 », « x = 5 »…\n\nDans « si condition alors », les blocs intérieurs ne sont exécutés **que si la condition est vraie** ; sinon, le script passe directement au bloc suivant.\n:::\n\n[IMAGE_9]\n\n::: exemple\n| Réponse | score > 50 ? | Ce que dit le lutin |\n|---|---|---|\n| $72$ | vrai | « Niveau réussi ! » puis « Fin de la partie » |\n| $50$ | faux | « Fin de la partie » seulement |\n:::\n\n::: attention Tester la valeur frontière\nLa condition « 50 > 50 » est **fausse** : avec exactement $50$ points, le niveau n'est pas réussi. Pour l'accepter, on écrit « score > 49 » (les scores sont entiers).\n:::\n\n## VI. Les événements\n\n::: definition Événement\nUn script démarre quand son **événement** se produit : « quand le drapeau est cliqué », « quand la touche … est pressée »… Un même lutin peut avoir plusieurs scripts : chacun attend son propre événement.\n:::\n\n[IMAGE_10]\n\n::: exemple\nOn clique sur le drapeau : le lutin va en $(0\\ ;\\ 0)$. Puis on appuie sur « flèche droite », « flèche droite », « flèche gauche », « flèche droite » : l'abscisse du lutin vaut successivement $10$, $20$, $10$ et $20$. Il termine en $(20\\ ;\\ 0)$.\n:::\n\n::: retenir\n- Un script commence par un événement et s'exécute de haut en bas ; on le suit avec un **tableau d'exécution**.\n- « mettre » remplace la valeur d'une variable ; « ajouter » l'augmente.\n- Dans des blocs emboîtés, le bloc intérieur est calculé en premier.\n- Orientation : $0$ haut, $90$ droite, $180$ bas, $-90$ gauche ; « avancer » suit la direction du lutin.\n- « répéter n fois » exécute $n$ fois tout son contenu ; polygone régulier à $n$ côtés : tourner de $360 \\div n$ degrés.\n- « si … alors » : les blocs intérieurs ne s'exécutent que si la condition est vraie ; tester la valeur frontière.\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 195,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nLire, exécuter, compléter et corriger un script en blocs : variables, tracés, boucles, conditions, événements.\n:::\n\n## I. Script et variables\n\n- Un script commence par un **événement** (drapeau, touche) et s'exécute **de haut en bas**.\n- « demander … » : le nombre tapé va dans **réponse** ; « dire … » : le lutin affiche.\n- « mettre x à 5 » **remplace** la valeur de x ; « ajouter 5 à x » l'**augmente** de $5$.\n\n::: methode Tableau d'exécution\nUne ligne par bloc (ou par tour de boucle), une colonne par variable ; on utilise toujours la **dernière** valeur.\n:::\n\n| Bloc exécuté (réponse $3$) | n | r |\n|---|---|---|\n| mettre n à réponse | $3$ | — |\n| mettre r à n ∗ 4 | $3$ | $12$ |\n| ajouter 1 à r | $3$ | $13$ |\n\nProgramme de calcul : le lutin dit $4n + 1$. Blocs emboîtés : le bloc **intérieur** est calculé en premier, comme une parenthèse.\n\n## II. Lutin et stylo\n\n[IMAGE_1]\n\n| Bloc | Effet |\n|---|---|\n| aller à x : … y : … | place le lutin en un point |\n| s'orienter à 90 | regarde vers la droite ($0$ haut, $180$ bas, $-90$ gauche) |\n| avancer de 50 pas | se déplace dans la direction où il regarde |\n| tourner ↻ / ↺ de 90 degrés | quart de tour (sens des aiguilles / sens inverse) |\n| stylo en position d'écriture | trace ses déplacements |\n\n## III. Boucles et conditions\n\n- « répéter n fois » : tout le contenu est exécuté $n$ fois, dans l'ordre.\n- Polygone régulier à $n$ côtés : répéter $n$ fois « avancer ; tourner de $360 \\div n$ ». Carré $90^\\circ$, triangle équilatéral $120^\\circ$, hexagone $60^\\circ$.\n- « si condition alors » : les blocs intérieurs ne s'exécutent que si la condition est **vraie**.\n\n::: attention Erreurs classiques\n- Confondre « mettre » et « ajouter ».\n- Oublier le stylo : le lutin bouge sans rien tracer.\n- Tourner de l'angle intérieur ($60^\\circ$) au lieu de $120^\\circ$ pour un triangle équilatéral.\n- Oublier la valeur frontière : la condition « 50 > 50 » est fausse.\n- Placer dans la boucle un bloc qui ne doit être exécuté qu'une fois.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 3110,
+   "question": "<!-- optitab:1 -->\nLe lutin doit tracer un rectangle de $80$ pas sur $40$ pas. Il part de $(0\\ ;\\ 0)$, tourné vers la droite, et tourne toujours dans le sens inverse des aiguilles d'une montre (« tourner ↺ »).\n\n[IMAGE_1]\n\n1. Où se trouve le lutin après le bloc « avancer de 80 pas » ? Vers où regarde-t-il après le bloc « tourner ↺ de 90 degrés » qui suit ?\n2. Compléter les cases A, B, C et D pour que le lutin trace le rectangle et revienne en $(0\\ ;\\ 0)$.\n3. Donner les quatre sommets du rectangle dans l'ordre du tracé.\n4. Quelle longueur le stylo a-t-il tracée ? Vers où le lutin regarde-t-il à la fin ?\n5. Le script contient deux fois la même suite de quatre blocs. Écrire un script plus court avec une boucle.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le premier déplacement\n\n::: methode\n« avancer » déplace le lutin dans la direction où il regarde ; « tourner ↺ de 90 » lui fait faire un quart de tour vers la gauche.\n:::\n\n::: etape\nLe lutin regarde vers la droite : il avance de $80$ pas horizontalement et arrive en $(80\\ ;\\ 0)$. Un quart de tour vers la gauche le fait ensuite regarder vers le **haut** (orientation $0$).\n:::\n\n::: resultat\nLe lutin est en $(80\\ ;\\ 0)$, puis il regarde vers le haut.\n:::\n\n## Question 2 : Compléter les cases\n\n::: methode\nDans un rectangle, les côtés opposés ont la même longueur et tous les angles sont droits : chaque rotation est un quart de tour.\n:::\n\n::: etape\n- A : le 2e côté est une largeur : $40$ pas.\n- B : on tourne encore d'un quart de tour : $90$ degrés.\n- C : le 3e côté est opposé au 1er : $80$ pas.\n- D : le 4e côté est opposé au 2e : $40$ pas.\n:::\n\n[IMAGE_2]\n\n::: resultat\nA $= 40$, B $= 90$, C $= 80$, D $= 40$ (cases complétées en vert).\n:::\n\n::: attention Erreur fréquente\nMettre $80$ dans la case A : on tracerait un carré de côté $80$ incomplet. Les côtés **consécutifs** d'un rectangle sont une longueur et une largeur.\n:::\n\n## Question 3 : Les sommets\n\n::: etape Tableau d'exécution des déplacements\n| Bloc exécuté | Position | Orientation |\n|---|---|---|\n| avancer de 80 pas | $(80\\ ;\\ 0)$ | $90$ (droite) |\n| tourner ↺ de 90 degrés | $(80\\ ;\\ 0)$ | $0$ (haut) |\n| avancer de 40 pas | $(80\\ ;\\ 40)$ | $0$ (haut) |\n| tourner ↺ de 90 degrés | $(80\\ ;\\ 40)$ | $-90$ (gauche) |\n| avancer de 80 pas | $(0\\ ;\\ 40)$ | $-90$ (gauche) |\n| tourner ↺ de 90 degrés | $(0\\ ;\\ 40)$ | $180$ (bas) |\n| avancer de 40 pas | $(0\\ ;\\ 0)$ | $180$ (bas) |\n:::\n\n[IMAGE_3]\n\n::: resultat\nLes sommets sont $(0\\ ;\\ 0)$, $(80\\ ;\\ 0)$, $(80\\ ;\\ 40)$ et $(0\\ ;\\ 40)$.\n:::\n\n## Question 4 : Longueur et orientation finale\n\n::: etape Calcul\n$80 + 40 + 80 + 40 = 240$.\n:::\n\n::: resultat\nLe stylo a tracé $240$ pas (le périmètre du rectangle). Le lutin regarde vers le **bas** (orientation $180$).\n:::\n\n## Question 5 : Avec une boucle\n\n::: methode\nOn repère la suite de blocs qui se répète : « avancer de 80 ; tourner ↺ de 90 ; avancer de 40 ; tourner ↺ de 90 ».\n:::\n\n::: etape\nOn la place dans un bloc « répéter 2 fois ». Ce script exécute une rotation de plus que le script de départ : à la fin, le lutin regarde de nouveau vers la droite.\n:::\n\n[IMAGE_4]\n\n::: resultat\n« répéter 2 fois : avancer de 80 pas, tourner ↺ de 90 degrés, avancer de 40 pas, tourner ↺ de 90 degrés » trace le même rectangle.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. En $(80\\ ;\\ 0)$ ; il regarde vers le haut\n2. A $= 40$, B $= 90$, C $= 80$, D $= 40$\n3. $(0\\ ;\\ 0)$, $(80\\ ;\\ 0)$, $(80\\ ;\\ 40)$, $(0\\ ;\\ 40)$\n4. $240$ pas ; vers le bas\n5. Répéter 2 fois : avancer de 80, tourner ↺ de 90, avancer de 40, tourner ↺ de 90",
+   "titre": "Découverte - Compléter une suite de déplacements",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nLe lutin doit tracer un rectangle de $80$ pas sur $40$ pas. Il part de $(0\\ ;\\ 0)$, tourné vers la droite, et tourne toujours dans le sens inverse des aiguilles d'une montre (« tourner ↺ »).\n\n[IMAGE_1]\n\n1. Où se trouve le lutin après le bloc « avancer de 80 pas » ? Vers où regarde-t-il après le bloc « tourner ↺ de 90 degrés » qui suit ?\n2. Compléter les cases A, B, C et D pour que le lutin trace le rectangle et revienne en $(0\\ ;\\ 0)$.\n3. Donner les quatre sommets du rectangle dans l'ordre du tracé.\n4. Quelle longueur le stylo a-t-il tracée ? Vers où le lutin regarde-t-il à la fin ?\n5. Le script contient deux fois la même suite de quatre blocs. Écrire un script plus court avec une boucle."
+  },
+  {
+   "id": 3104,
+   "question": "<!-- optitab:1 -->\nVoici un programme de calcul écrit avec Scratch. Le symbole « $\\ast$ » est celui de la multiplication.\n\n[IMAGE_1]\n\n1. Quel bloc démarre le script ? Quel bloc permet de saisir un nombre ? Quelles sont les deux variables utilisées ?\n2. On choisit $5$. Présenter un tableau d'exécution et donner le nombre dit par le lutin.\n3. Quel nombre le lutin dit-il si l'on choisit $2{,}5$ ? Et si l'on choisit $0$ ?\n4. On choisit un nombre $x$. Exprimer en fonction de $x$ le nombre dit par le lutin.\n5. Quel nombre faut-il choisir pour que le lutin dise $50$ ?\n6. Remplacer le bloc « ajouter 6 à résultat » par un bloc « mettre résultat à … » qui fait exactement la même chose.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les blocs du script\n\n::: methode\nOn regarde la couleur et le rôle de chaque bloc : jaune pour les événements, bleu clair pour les capteurs, orange pour les variables.\n:::\n\n::: etape Lecture du script\n- « quand le drapeau est cliqué » (jaune) démarre le script.\n- « demander Choisis un nombre et attendre » permet de saisir un nombre ; il est rangé dans **réponse**.\n- Les blocs orange utilisent deux variables : **nombre** et **résultat**.\n:::\n\n::: resultat\nLe script démarre avec le drapeau vert ; on saisit le nombre avec « demander » ; les variables sont nombre et résultat.\n:::\n\n## Question 2 : Avec le nombre 5\n\n::: methode\nOn suit les blocs dans l'ordre et on note, après chaque bloc, la valeur des variables.\n:::\n\n::: etape Tableau d'exécution\n| Bloc exécuté | nombre | résultat |\n|---|---|---|\n| demander … (on tape $5$) | — | — |\n| mettre nombre à réponse | $5$ | — |\n| mettre résultat à nombre ∗ 4 | $5$ | $5 \\times 4 = 20$ |\n| ajouter 6 à résultat | $5$ | $20 + 6 = 26$ |\n| dire résultat | $5$ | $26$ |\n:::\n\n::: resultat\nLe lutin dit $26$.\n:::\n\n## Question 3 : Avec 2,5 puis avec 0\n\n::: etape Avec $2{,}5$\nrésultat vaut $2{,}5 \\times 4 = 10$, puis $10 + 6 = 16$.\n:::\n\n::: etape Avec $0$\nrésultat vaut $0 \\times 4 = 0$, puis $0 + 6 = 6$.\n:::\n\n::: resultat\nLe lutin dit $16$, puis $6$.\n:::\n\n## Question 4 : L'expression en fonction de x\n\n::: methode\nOn exécute le script avec la lettre $x$ à la place d'un nombre.\n:::\n\n::: etape\nrésultat vaut d'abord $x \\times 4 = 4x$, puis on lui ajoute $6$.\n:::\n\n::: resultat\nLe lutin dit $4x + 6$.\n:::\n\n## Question 5 : Pour obtenir 50\n\n::: methode\nOn remonte le programme en faisant les opérations inverses, en partant de la fin.\n:::\n\n::: etape On remonte le calcul\n- Avant « ajouter 6 », résultat valait $50 - 6 = 44$.\n- Avant « ∗ 4 », le nombre valait $44 \\div 4 = 11$.\n:::\n\n::: etape Vérification\n$11 \\times 4 + 6 = 44 + 6 = 50$.\n:::\n\n::: resultat\nIl faut choisir $11$.\n:::\n\n## Question 6 : « mettre » à la place de « ajouter »\n\n::: etape\n« ajouter 6 à résultat » donne à résultat sa valeur **augmentée de 6**. Avec « mettre », il faut écrire ce calcul : nouvelle valeur $=$ ancienne valeur $+ 6$.\n:::\n\n[IMAGE_2]\n\n::: resultat\nOn écrit « mettre résultat à résultat + 6 » (bloc entouré de vert).\n:::\n\n::: attention Erreur fréquente\nÉcrire « mettre résultat à 6 » : la valeur $20$ serait **remplacée** par $6$, et le lutin dirait $6$ quel que soit le nombre choisi.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Le drapeau vert ; « demander » ; les variables nombre et résultat\n2. $26$\n3. $16$ ; $6$\n4. $4x + 6$\n5. $11$\n6. « mettre résultat à résultat + 6 »",
+   "titre": "Découverte - Exécuter un programme de calcul",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nVoici un programme de calcul écrit avec Scratch. Le symbole « $\\ast$ » est celui de la multiplication.\n\n[IMAGE_1]\n\n1. Quel bloc démarre le script ? Quel bloc permet de saisir un nombre ? Quelles sont les deux variables utilisées ?\n2. On choisit $5$. Présenter un tableau d'exécution et donner le nombre dit par le lutin.\n3. Quel nombre le lutin dit-il si l'on choisit $2{,}5$ ? Et si l'on choisit $0$ ?\n4. On choisit un nombre $x$. Exprimer en fonction de $x$ le nombre dit par le lutin.\n5. Quel nombre faut-il choisir pour que le lutin dise $50$ ?\n6. Remplacer le bloc « ajouter 6 à résultat » par un bloc « mettre résultat à … » qui fait exactement la même chose."
+  },
+  {
+   "id": 3105,
+   "question": "<!-- optitab:1 -->\nL'orientation $90$ est vers la droite. « tourner ↻ » fait tourner le lutin dans le sens des aiguilles d'une montre.\n\n[IMAGE_1]\n\n1. Que font les cinq premiers blocs, avant la boucle ?\n2. Combien de fois le bloc « avancer de 50 pas » est-il exécuté ? Combien de segments sont tracés ?\n3. Donner, à la fin de chaque tour de boucle, la position et l'orientation du lutin. Quelle figure est tracée ?\n4. Quelle longueur le stylo a-t-il tracée ?\n5. Sans boucle, combien de blocs de mouvement faudrait-il écrire pour le même tracé ?\n6. On supprime le bloc « stylo en position d'écriture ». Que voit-on sur la scène ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Avant la boucle\n\n::: methode\nUn script s'exécute de haut en bas : on lit les blocs un par un.\n:::\n\n::: etape Les cinq premiers blocs\n- « quand le drapeau est cliqué » : le script démarre ;\n- « effacer tout » : les anciens dessins sont effacés ;\n- « aller à x : 0 y : 0 » : le lutin est placé au centre de la scène ;\n- « s'orienter à 90 » : il regarde vers la droite ;\n- « stylo en position d'écriture » : ses déplacements seront tracés.\n:::\n\n::: resultat\nLe lutin est prêt à dessiner : en $(0\\ ;\\ 0)$, tourné vers la droite, stylo baissé.\n:::\n\n## Question 2 : Le nombre d'exécutions\n\n::: etape\nLes blocs « avancer » et « tourner » sont **à l'intérieur** de « répéter 4 fois » : ils sont exécutés à chaque tour. Chaque « avancer » trace un segment.\n:::\n\n::: resultat\n« avancer de 50 pas » est exécuté $4$ fois : $4$ segments sont tracés.\n:::\n\n::: attention Erreur fréquente\nCroire que « tourner ↻ » trace un trait : une rotation change seulement la direction du lutin. Seul un déplacement, stylo baissé, trace un segment.\n:::\n\n## Question 3 : La figure tracée\n\n::: methode\nÀ chaque tour : « avancer » déplace le lutin dans la direction où il regarde, puis « tourner ↻ de 90 » lui fait faire un quart de tour vers la droite.\n:::\n\n::: etape Tableau d'exécution, tour par tour\n| Tour | Position après « avancer » | Orientation après « tourner ↻ » |\n|---|---|---|\n| 1 | $(50\\ ;\\ 0)$ | $180$ (bas) |\n| 2 | $(50\\ ;\\ {-50})$ | $-90$ (gauche) |\n| 3 | $(0\\ ;\\ {-50})$ | $0$ (haut) |\n| 4 | $(0\\ ;\\ 0)$ | $90$ (droite) |\n:::\n\n[IMAGE_2]\n\n::: resultat\nUn carré de côté $50$, de sommets $(0\\ ;\\ 0)$, $(50\\ ;\\ 0)$, $(50\\ ;\\ {-50})$ et $(0\\ ;\\ {-50})$, situé **sous** l'axe des abscisses. Le lutin revient au départ, tourné vers la droite.\n:::\n\n## Question 4 : La longueur tracée\n\n::: etape Calcul\n$4$ segments de $50$ pas : $4 \\times 50 = 200$.\n:::\n\n::: resultat\nLe stylo a tracé $200$ pas : c'est le périmètre du carré.\n:::\n\n## Question 5 : Sans boucle\n\n::: etape\nIl faudrait écrire les deux blocs « avancer de 50 pas » et « tourner ↻ de 90 degrés » quatre fois de suite : $4 \\times 2 = 8$ blocs.\n:::\n\n::: resultat\n$8$ blocs de mouvement au lieu de $2$ : la boucle rend le script plus court et plus facile à modifier.\n:::\n\n## Question 6 : Sans le stylo\n\n::: etape\nLe lutin fait exactement les mêmes déplacements, mais son stylo n'est jamais baissé : aucun segment n'est dessiné.\n:::\n\n::: resultat\nLa scène reste vide ; le lutin termine en $(0\\ ;\\ 0)$, tourné vers la droite.\n:::\n\n::: attention Erreur fréquente\nCroire que le lutin reste immobile sans stylo : il fait exactement les mêmes déplacements, mais sans laisser de trace.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Efface la scène, place le lutin en $(0\\ ;\\ 0)$, l'oriente vers la droite, baisse le stylo\n2. $4$ fois ; $4$ segments\n3. $(50\\ ;\\ 0)$, $(50\\ ;\\ {-50})$, $(0\\ ;\\ {-50})$, $(0\\ ;\\ 0)$ : un carré de côté $50$\n4. $200$ pas\n5. $8$ blocs\n6. Rien n'est tracé",
+   "titre": "Découverte - Tracer un carré avec une boucle",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nL'orientation $90$ est vers la droite. « tourner ↻ » fait tourner le lutin dans le sens des aiguilles d'une montre.\n\n[IMAGE_1]\n\n1. Que font les cinq premiers blocs, avant la boucle ?\n2. Combien de fois le bloc « avancer de 50 pas » est-il exécuté ? Combien de segments sont tracés ?\n3. Donner, à la fin de chaque tour de boucle, la position et l'orientation du lutin. Quelle figure est tracée ?\n4. Quelle longueur le stylo a-t-il tracée ?\n5. Sans boucle, combien de blocs de mouvement faudrait-il écrire pour le même tracé ?\n6. On supprime le bloc « stylo en position d'écriture ». Que voit-on sur la scène ?"
+  },
+  {
+   "id": 3108,
+   "question": "<!-- optitab:1 -->\nLe professeur demande un script qui « multiplie le nombre choisi par $4$, puis ajoute $3$ au résultat ». Léa et Tom proposent :\n\n[IMAGE_1]\n\n1. On choisit $2$. Quel nombre dit le lutin avec le script de Léa ? Avec celui de Tom ?\n2. Écrire, avec des parenthèses, le calcul effectué par chaque script pour un nombre $n$.\n3. Quel script répond à la consigne ? Corriger l'autre.\n4. Montrer que, pour n'importe quel nombre $n$, le script de Tom dit toujours $9$ de plus que celui de Léa.\n5. Voici un script à trous. Quel bloc faut-il glisser dans la case A pour qu'il « ajoute $5$ au nombre choisi, puis multiplie par $2$ » ? Que dit le lutin si l'on choisit $4$ ?\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Avec le nombre 2\n\n::: methode\nDans des blocs emboîtés, on calcule d'abord le bloc **le plus à l'intérieur**.\n:::\n\n::: etape Script de Léa\n| Bloc exécuté | Valeur obtenue |\n|---|---|\n| mettre nombre à réponse | nombre $= 2$ |\n| bloc intérieur : nombre ∗ 4 | $2 \\times 4 = 8$ |\n| mettre résultat à … + 3 | résultat $= 8 + 3 = 11$ |\n:::\n\n::: etape Script de Tom\n| Bloc exécuté | Valeur obtenue |\n|---|---|\n| mettre nombre à réponse | nombre $= 2$ |\n| bloc intérieur : nombre + 3 | $2 + 3 = 5$ |\n| mettre résultat à 4 ∗ … | résultat $= 4 \\times 5 = 20$ |\n:::\n\n::: resultat\nLe lutin de Léa dit $11$ ; celui de Tom dit $20$.\n:::\n\n## Question 2 : Les calculs avec des parenthèses\n\n::: etape\n- Léa : le bloc intérieur est « nombre ∗ 4 » ; on lui ajoute $3$ : $(n \\times 4) + 3$.\n- Tom : le bloc intérieur est « nombre + 3 » ; on multiplie $4$ par ce résultat : $4 \\times (n + 3)$.\n:::\n\n::: resultat\nLéa : $(n \\times 4) + 3$ ; Tom : $4 \\times (n + 3)$.\n:::\n\n## Question 3 : Le bon script\n\n::: etape\nLa consigne demande de **multiplier d'abord**, puis d'ajouter $3$ : c'est le calcul de Léa. Tom ajoute $3$ avant de multiplier.\n:::\n\n[IMAGE_3]\n\n::: resultat\nLe script de Léa est correct. Tom doit emboîter « 4 ∗ nombre » **dans** un bloc « … + 3 » (en vert).\n:::\n\n## Question 4 : Toujours 9 de plus\n\n::: methode\nOn développe l'expression de Tom avec la distributivité.\n:::\n\n::: etape\n$$\n\\begin{aligned}\n4 \\times (n + 3) &= 4 \\times n + 4 \\times 3 \\\\\n&= 4n + 12\n\\end{aligned}\n$$\nLéa obtient $4n + 3$. Or $12 = 3 + 9$ : le résultat de Tom est celui de Léa augmenté de $9$.\n:::\n\n::: etape Vérification avec $n = 2$\n$20 - 11 = 9$.\n:::\n\n::: resultat\nPour tout nombre $n$, le script de Tom dit $9$ de plus que celui de Léa.\n:::\n\n## Question 5 : Le script à trous\n\n::: etape\nIl faut d'abord calculer « nombre + 5 », puis multiplier par $2$ : le bloc « nombre + 5 » doit être **à l'intérieur** du bloc « … ∗ 2 ».\n:::\n\n[IMAGE_4]\n\n::: etape Avec le nombre 4\n$(4 + 5) \\times 2 = 9 \\times 2 = 18$.\n:::\n\n::: resultat\nOn glisse le bloc « nombre + 5 » dans la case A ; pour $4$, le lutin dit $18$.\n:::\n\n::: attention Erreur fréquente\nLire les blocs de gauche à droite comme une phrase. C'est l'**emboîtement** qui décide de l'ordre des calculs : le bloc intérieur est calculé en premier.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Léa : $11$ ; Tom : $20$\n2. Léa : $(n \\times 4) + 3$ ; Tom : $4 \\times (n + 3)$\n3. Le script de Léa ; Tom doit calculer $(4 \\times n) + 3$\n4. $4(n + 3) = 4n + 12 = (4n + 3) + 9$\n5. Le bloc « nombre + 5 » ; $18$",
+   "titre": "Entraînement - Des blocs opérateurs emboîtés",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe professeur demande un script qui « multiplie le nombre choisi par $4$, puis ajoute $3$ au résultat ». Léa et Tom proposent :\n\n[IMAGE_1]\n\n1. On choisit $2$. Quel nombre dit le lutin avec le script de Léa ? Avec celui de Tom ?\n2. Écrire, avec des parenthèses, le calcul effectué par chaque script pour un nombre $n$.\n3. Quel script répond à la consigne ? Corriger l'autre.\n4. Montrer que, pour n'importe quel nombre $n$, le script de Tom dit toujours $9$ de plus que celui de Léa.\n5. Voici un script à trous. Quel bloc faut-il glisser dans la case A pour qu'il « ajoute $5$ au nombre choisi, puis multiplie par $2$ » ? Que dit le lutin si l'on choisit $4$ ?\n\n[IMAGE_2]"
+  },
+  {
+   "id": 3117,
+   "question": "<!-- optitab:1 -->\nPour tracer un triangle équilatéral de côté $80$ pas, Inès écrit le script ci-dessous. Elle pense : « un triangle équilatéral a des angles de $60^\\circ$ ».\n\n[IMAGE_1]\n\n1. Exécuter le script : de combien de degrés le lutin a-t-il tourné en tout après chaque tour ? Le tracé est-il fermé ?\n2. De combien de degrés le lutin doit-il tourner en tout pour revenir à son point de départ dans la même direction ? En déduire l'angle à écrire dans le bloc « tourner ».\n3. Corriger le script et décrire le tracé obtenu.\n4. On veut tracer un hexagone régulier (six côtés égaux) de côté $50$ pas. Compléter les cases A et B du script ci-dessous.\n5. Quelle longueur le stylo trace-t-il pour l'hexagone ?\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le script d'Inès\n\n::: methode\nOn suit la boucle tour par tour en additionnant les rotations.\n:::\n\n::: etape Tableau d'exécution\nÀ chaque tour, le lutin trace un côté de $80$ pas, puis tourne de $60^\\circ$.\n\n| Tour | Rotation totale depuis le départ |\n|---|---|\n| 1 | $60^\\circ$ |\n| 2 | $60^\\circ + 60^\\circ = 120^\\circ$ |\n| 3 | $120^\\circ + 60^\\circ = 180^\\circ$ |\n:::\n\n[IMAGE_3]\n\n::: resultat\nAprès $3$ tours, le lutin n'a tourné que de $180^\\circ$ : il regarde vers la gauche, loin de son départ. Le tracé (en vert) est une ligne de trois segments qui **ne se referme pas**.\n:::\n\n## Question 2 : L'angle de rotation\n\n::: methode\nPour revenir à son point de départ dans la même direction, le lutin doit faire **un tour complet** : $360^\\circ$, répartis sur les $3$ sommets.\n:::\n\n::: etape Calcul\n$$360 \\div 3 = 120$$\n:::\n\n::: etape Lien avec l'angle du triangle\nEn un sommet, l'angle du triangle et l'angle de rotation forment un angle plat : $60^\\circ + 120^\\circ = 180^\\circ$. Le lutin tourne de l'angle qui **prolonge** sa direction, pas de l'angle intérieur.\n:::\n\n::: resultat\nIl faut écrire $120$ dans le bloc « tourner ↺ ».\n:::\n\n## Question 3 : Le script corrigé\n\n[IMAGE_4]\n\n::: etape Tableau d'exécution\n| Tour | Rotation totale | Direction du lutin à la fin du tour |\n|---|---|---|\n| 1 | $120^\\circ$ | vers le haut à gauche |\n| 2 | $240^\\circ$ | vers le bas à gauche |\n| 3 | $360^\\circ$ | vers la droite, comme au départ |\n:::\n\n[IMAGE_5]\n\n::: resultat\nLe lutin trace un triangle équilatéral de côté $80$ (en vert) et revient en $(0\\ ;\\ 0)$, tourné vers la droite.\n:::\n\n## Question 4 : L'hexagone régulier\n\n::: methode\nPolygone régulier à $n$ côtés : on répète $n$ fois « avancer ; tourner de $360 \\div n$ degrés ».\n:::\n\n::: etape\n- A : l'hexagone a $6$ côtés, donc $6$ répétitions.\n- B : $360 \\div 6 = 60$ degrés.\n:::\n\n[IMAGE_6]\n\n[IMAGE_7]\n\n::: resultat\nA $= 6$ et B $= 60$ : le lutin trace l'hexagone régulier (en vert).\n:::\n\n## Question 5 : La longueur tracée\n\n::: etape Calcul\n$6 \\times 50 = 300$.\n:::\n\n::: resultat\nLe stylo trace $300$ pas.\n:::\n\n::: attention Erreur fréquente\nÉcrire l'angle intérieur du polygone dans le bloc « tourner ». Pour le triangle équilatéral, c'est $120^\\circ$ et non $60^\\circ$ ; pour l'hexagone régulier, c'est $60^\\circ$ (et non $120^\\circ$, son angle intérieur).\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $60^\\circ$, $120^\\circ$, $180^\\circ$ : le tracé n'est pas fermé\n2. $360^\\circ$ en tout ; $360 \\div 3 = 120^\\circ$\n3. Tourner de $120$ degrés : triangle équilatéral de côté $80$\n4. A $= 6$, B $= 60$\n5. $300$ pas",
+   "titre": "Entraînement - Polygones réguliers : choisir l'angle",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nPour tracer un triangle équilatéral de côté $80$ pas, Inès écrit le script ci-dessous. Elle pense : « un triangle équilatéral a des angles de $60^\\circ$ ».\n\n[IMAGE_1]\n\n1. Exécuter le script : de combien de degrés le lutin a-t-il tourné en tout après chaque tour ? Le tracé est-il fermé ?\n2. De combien de degrés le lutin doit-il tourner en tout pour revenir à son point de départ dans la même direction ? En déduire l'angle à écrire dans le bloc « tourner ».\n3. Corriger le script et décrire le tracé obtenu.\n4. On veut tracer un hexagone régulier (six côtés égaux) de côté $50$ pas. Compléter les cases A et B du script ci-dessous.\n5. Quelle longueur le stylo trace-t-il pour l'hexagone ?\n\n[IMAGE_2]"
+  },
+  {
+   "id": 3106,
+   "question": "<!-- optitab:1 -->\nUn cinéma affiche ses prix avec ce script : le lutin dit le prix de la place, en euros.\n\n[IMAGE_1]\n\n1. Une enfant de $10$ ans répond à la question. Présenter un tableau d'exécution et donner le prix dit par le lutin.\n2. Quel prix le lutin dit-il pour une personne de $15$ ans ?\n3. Quel prix dit-il pour un enfant de $12$ ans ? Expliquer.\n4. Le cinéma décide que le tarif réduit concerne les enfants de $12$ ans **ou moins**. Changer un seul nombre du script.\n5. On ajoute un tarif à $7$ € pour les personnes de plus de $64$ ans. Quel bloc faut-il ajouter, et où ?\n6. Avec le script complet, une famille a quatre membres âgés de $8$, $12$, $40$ et $70$ ans. Combien paie-t-elle ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Avec l'âge 10\n\n::: methode\nOn suit les blocs dans l'ordre ; arrivé au « si », on teste la condition : les blocs intérieurs ne sont exécutés que si elle est vraie.\n:::\n\n::: etape Tableau d'exécution\n| Bloc exécuté | réponse | prix |\n|---|---|---|\n| demander … (on tape $10$) | $10$ | — |\n| mettre prix à 9 | $10$ | $9$ |\n| si réponse < 12 : $10 < 12$ est **vrai** | $10$ | $9$ |\n| mettre prix à 6 (dans le « si ») | $10$ | $6$ |\n| dire prix | $10$ | $6$ |\n:::\n\n::: resultat\nLe lutin dit $6$ : la place coûte $6$ €.\n:::\n\n## Question 2 : Avec l'âge 15\n\n::: etape\nprix vaut $9$ ; la condition « 15 < 12 » est **fausse** : le bloc « mettre prix à 6 » n'est pas exécuté.\n:::\n\n::: resultat\nLe lutin dit $9$ : la place coûte $9$ €.\n:::\n\n## Question 3 : Avec l'âge 12\n\n::: etape\nLa condition « 12 < 12 » est **fausse** ($12$ n'est pas strictement inférieur à $12$) : prix reste à $9$.\n:::\n\n::: resultat\nLe lutin dit $9$ : avec ce script, un enfant de $12$ ans paie le plein tarif.\n:::\n\n## Question 4 : Inclure les enfants de 12 ans\n\n::: methode\nLes âges sont des nombres entiers : « $12$ ans ou moins » signifie « moins de $13$ ans ».\n:::\n\n[IMAGE_2]\n\n::: etape Vérification\n- La condition « 12 < 13 » est vraie : tarif réduit à $6$ €.\n- La condition « 13 < 13 » est fausse : plein tarif à $9$ €.\n:::\n\n::: resultat\nOn remplace $12$ par $13$ : la condition devient « réponse < 13 » (case en vert).\n:::\n\n## Question 5 : Le tarif à 7 €\n\n::: etape\n« plus de $64$ ans » se traduit par la condition « réponse > 64 ». On ajoute, **avant** le bloc « dire prix », un second bloc « si réponse > 64 alors mettre prix à 7 ». S'il était placé après « dire prix », le prix serait changé trop tard.\n:::\n\n[IMAGE_3]\n\n::: resultat\nOn ajoute « si réponse > 64 alors mettre prix à 7 » juste avant « dire prix » (en vert).\n:::\n\n## Question 6 : La famille\n\n::: etape Tableau d'exécution pour chaque âge\n| Âge | réponse < 13 ? | réponse > 64 ? | Prix dit |\n|---|---|---|---|\n| $8$ | vrai | faux | $6$ |\n| $12$ | vrai | faux | $6$ |\n| $40$ | faux | faux | $9$ |\n| $70$ | faux | vrai | $7$ |\n:::\n\n::: etape Total\n$6 + 6 + 9 + 7 = 28$.\n:::\n\n::: resultat\nLa famille paie $28$ €.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur frontière : « réponse < 12 » est **faux** pour $12$. Il faut toujours tester le script avec la valeur limite.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $6$ €\n2. $9$ €\n3. $9$ €, car la condition « 12 < 12 » est fausse\n4. Condition « réponse < 13 »\n5. « si réponse > 64 alors mettre prix à 7 », avant « dire prix »\n6. $28$ €",
+   "titre": "Entraînement - Une condition : le tarif du cinéma",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn cinéma affiche ses prix avec ce script : le lutin dit le prix de la place, en euros.\n\n[IMAGE_1]\n\n1. Une enfant de $10$ ans répond à la question. Présenter un tableau d'exécution et donner le prix dit par le lutin.\n2. Quel prix le lutin dit-il pour une personne de $15$ ans ?\n3. Quel prix dit-il pour un enfant de $12$ ans ? Expliquer.\n4. Le cinéma décide que le tarif réduit concerne les enfants de $12$ ans **ou moins**. Changer un seul nombre du script.\n5. On ajoute un tarif à $7$ € pour les personnes de plus de $64$ ans. Quel bloc faut-il ajouter, et où ?\n6. Avec le script complet, une famille a quatre membres âgés de $8$, $12$, $40$ et $70$ ans. Combien paie-t-elle ?"
+  },
+  {
+   "id": 3114,
+   "question": "<!-- optitab:1 -->\nDans un jeu, le joueur déplace un lutin avec les flèches du clavier. Le lutin a les cinq scripts ci-dessous.\n\n[IMAGE_1]\n\n1. Quel script s'exécute quand on clique sur le drapeau ? Quand on appuie sur la flèche haut ?\n2. On clique sur le drapeau, puis on appuie dans l'ordre sur : droite, droite, haut, haut, haut, gauche. Présenter un tableau d'exécution, puis représenter le tracé.\n3. Quelle longueur le stylo a-t-il tracée ?\n4. Le joueur veut ramener le lutin en $(0\\ ;\\ 0)$ avec le moins d'appuis possible. Sur quelles touches doit-il appuyer ?\n5. On veut que la touche « espace » relève le stylo. Écrire ce sixième script.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les événements\n\n::: methode\nChaque script commence par un événement : il ne s'exécute que lorsque cet événement se produit.\n:::\n\n::: etape\n- Le drapeau déclenche le script 1 : effacer tout, aller en $(0\\ ;\\ 0)$, baisser le stylo.\n- La flèche haut déclenche le script 3 : s'orienter vers le haut ($0$), puis avancer de $20$ pas.\n:::\n\n::: resultat\nScript 1 pour le drapeau ; script 3 pour la flèche haut.\n:::\n\n::: attention Erreur fréquente\nCroire que les scripts s'exécutent tous les uns après les autres, de haut en bas. Un script qui commence par « quand la touche … est pressée » ne s'exécute **que** lorsqu'on appuie sur cette touche, et autant de fois qu'on appuie.\n:::\n\n## Question 2 : Le trajet\n\n::: methode\nÀ chaque appui, le lutin s'oriente dans la direction de la flèche puis avance de $20$ pas : il se déplace d'une case de $20$.\n:::\n\n::: etape Tableau d'exécution\n| Touche | Orientation | Position |\n|---|---|---|\n| (drapeau) | — | $(0\\ ;\\ 0)$ |\n| flèche droite | $90$ | $(20\\ ;\\ 0)$ |\n| flèche droite | $90$ | $(40\\ ;\\ 0)$ |\n| flèche haut | $0$ | $(40\\ ;\\ 20)$ |\n| flèche haut | $0$ | $(40\\ ;\\ 40)$ |\n| flèche haut | $0$ | $(40\\ ;\\ 60)$ |\n| flèche gauche | $-90$ | $(20\\ ;\\ 60)$ |\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe lutin termine en $(20\\ ;\\ 60)$, tourné vers la gauche. Le stylo étant baissé, il a tracé la ligne brisée en vert.\n:::\n\n## Question 3 : La longueur tracée\n\n::: etape\n$6$ appuis, chacun trace un segment de $20$ pas : $6 \\times 20 = 120$.\n:::\n\n::: resultat\nLe stylo a tracé $120$ pas.\n:::\n\n## Question 4 : Revenir au départ\n\n::: methode\nChaque appui déplace le lutin de $20$ pas, horizontalement ou verticalement : on compte les déplacements nécessaires dans chaque direction.\n:::\n\n::: etape\nLe lutin est en $(20\\ ;\\ 60)$.\n- Horizontalement : il faut aller de $20$ à $0$, soit $20 \\div 20 = 1$ appui sur la flèche gauche.\n- Verticalement : il faut aller de $60$ à $0$, soit $60 \\div 20 = 3$ appuis sur la flèche bas.\n:::\n\n::: resultat\n$4$ appuis : flèche gauche une fois, puis flèche bas trois fois (dans n'importe quel ordre). Le lutin arrive en $(0\\ ;\\ 0)$, tourné vers le bas.\n:::\n\n## Question 5 : La touche espace\n\n::: etape\nLe script commence par l'événement « quand la touche espace est pressée » et contient le bloc du stylo « relever le stylo ».\n:::\n\n[IMAGE_3]\n\n::: resultat\n« quand la touche espace est pressée ; relever le stylo » (en vert). Après un appui sur espace, le lutin se déplace sans tracer.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Script 1 ; script 3\n2. $(20\\ ;\\ 0)$, $(40\\ ;\\ 0)$, $(40\\ ;\\ 20)$, $(40\\ ;\\ 40)$, $(40\\ ;\\ 60)$, $(20\\ ;\\ 60)$\n3. $120$ pas\n4. Flèche gauche une fois et flèche bas trois fois\n5. « quand la touche espace est pressée ; relever le stylo »",
+   "titre": "Problème - Piloter le lutin au clavier",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nDans un jeu, le joueur déplace un lutin avec les flèches du clavier. Le lutin a les cinq scripts ci-dessous.\n\n[IMAGE_1]\n\n1. Quel script s'exécute quand on clique sur le drapeau ? Quand on appuie sur la flèche haut ?\n2. On clique sur le drapeau, puis on appuie dans l'ordre sur : droite, droite, haut, haut, haut, gauche. Présenter un tableau d'exécution, puis représenter le tracé.\n3. Quelle longueur le stylo a-t-il tracée ?\n4. Le joueur veut ramener le lutin en $(0\\ ;\\ 0)$ avec le moins d'appuis possible. Sur quelles touches doit-il appuyer ?\n5. On veut que la touche « espace » relève le stylo. Écrire ce sixième script."
+  },
+  {
+   "id": 3122,
+   "question": "<!-- optitab:1 -->\nLe lutin trace un escalier. La scène va de $-240$ à $240$ en abscisse et de $-180$ à $180$ en ordonnée.\n\n[IMAGE_1]\n\n1. Exécuter pas à pas le premier tour de boucle : donner la position et l'orientation du lutin après chacun des quatre blocs.\n2. Donner la position du lutin à la fin de chaque tour, puis représenter le tracé.\n3. Quelle longueur le stylo a-t-il tracée ?\n4. On veut un escalier qui monte jusqu'à la hauteur $140$. Quel nombre faut-il écrire dans « répéter » ? Combien de marches peut-on tracer au plus sans sortir de la scène ?\n5. Un élève remplace le bloc « tourner ↻ de 90 degrés » par « tourner ↺ de 90 degrés ». Quel tracé obtient-il ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le premier tour, pas à pas\n\n::: methode\nLe lutin part de $(0\\ ;\\ 0)$, tourné vers la droite (orientation $90$). On suit les quatre blocs de la boucle.\n:::\n\n::: etape Tableau d'exécution\n| Bloc exécuté | Position | Orientation |\n|---|---|---|\n| avancer de 30 pas | $(30\\ ;\\ 0)$ | $90$ (droite) |\n| tourner ↺ de 90 degrés | $(30\\ ;\\ 0)$ | $0$ (haut) |\n| avancer de 20 pas | $(30\\ ;\\ 20)$ | $0$ (haut) |\n| tourner ↻ de 90 degrés | $(30\\ ;\\ 20)$ | $90$ (droite) |\n:::\n\n::: resultat\nAprès un tour, le lutin est en $(30\\ ;\\ 20)$ et regarde de nouveau vers la droite : il a tracé une marche.\n:::\n\n## Question 2 : Les quatre marches\n\n::: etape\nChaque tour recommence dans la même direction : il ajoute $30$ à l'abscisse et $20$ à l'ordonnée.\n\n| Fin du tour | Position |\n|---|---|\n| 1 | $(30\\ ;\\ 20)$ |\n| 2 | $(60\\ ;\\ 40)$ |\n| 3 | $(90\\ ;\\ 60)$ |\n| 4 | $(120\\ ;\\ 80)$ |\n:::\n\n[IMAGE_2]\n\n::: resultat\nUn escalier de $4$ marches (en vert), de $(0\\ ;\\ 0)$ à $(120\\ ;\\ 80)$.\n:::\n\n## Question 3 : La longueur tracée\n\n::: etape Calcul\nChaque marche mesure $30 + 20 = 50$ pas ; $4 \\times 50 = 200$.\n:::\n\n::: resultat\nLe stylo a tracé $200$ pas.\n:::\n\n## Question 4 : Un escalier plus haut\n\n::: etape Hauteur 140\nChaque marche monte de $20$ : $140 \\div 20 = 7$ marches.\n:::\n\n[IMAGE_3]\n\n::: etape Sans sortir de la scène\nAprès $n$ marches, le lutin est en $(30n\\ ;\\ 20n)$.\n- Abscisse : $30n \\leqslant 240$ donne $n \\leqslant 8$.\n- Ordonnée : $20n \\leqslant 180$ donne $n \\leqslant 9$.\n\nAvec $8$ marches, le lutin arrive en $(240\\ ;\\ 160)$, encore sur la scène ; avec $9$, il arriverait en $(270\\ ;\\ 180)$, hors de la scène.\n:::\n\n::: resultat\nIl faut écrire $7$ (case en vert). On peut tracer au plus $8$ marches.\n:::\n\n## Question 5 : Toujours tourner à gauche\n\n::: etape Tableau d'exécution (deux premiers tours)\n| Bloc exécuté | Position | Orientation |\n|---|---|---|\n| avancer de 30 pas | $(30\\ ;\\ 0)$ | $90$ (droite) |\n| tourner ↺ de 90 degrés | $(30\\ ;\\ 0)$ | $0$ (haut) |\n| avancer de 20 pas | $(30\\ ;\\ 20)$ | $0$ (haut) |\n| tourner ↺ de 90 degrés | $(30\\ ;\\ 20)$ | $-90$ (gauche) |\n| avancer de 30 pas | $(0\\ ;\\ 20)$ | $-90$ (gauche) |\n| tourner ↺ de 90 degrés | $(0\\ ;\\ 20)$ | $180$ (bas) |\n| avancer de 20 pas | $(0\\ ;\\ 0)$ | $180$ (bas) |\n| tourner ↺ de 90 degrés | $(0\\ ;\\ 0)$ | $90$ (droite) |\n:::\n\n[IMAGE_4]\n\n[IMAGE_5]\n\n::: resultat\nAprès deux tours, le lutin est revenu au départ : il trace un rectangle de $30$ sur $20$ (en vert). Les tours 3 et 4 repassent sur ce même rectangle.\n:::\n\n::: attention Erreur fréquente\nPenser que les deux rotations d'un tour s'annulent toujours. Ici, « ↺ puis ↻ » laisse le lutin dans sa direction de départ (escalier), mais « ↺ puis ↺ » le fait tourner d'un demi-tour à chaque tour.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $(30\\ ;\\ 0)$ droite ; $(30\\ ;\\ 0)$ haut ; $(30\\ ;\\ 20)$ haut ; $(30\\ ;\\ 20)$ droite\n2. $(30\\ ;\\ 20)$, $(60\\ ;\\ 40)$, $(90\\ ;\\ 60)$, $(120\\ ;\\ 80)$\n3. $200$ pas\n4. $7$ ; au plus $8$ marches\n5. Un rectangle de $30$ sur $20$, parcouru deux fois",
+   "titre": "Problème - Un escalier",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLe lutin trace un escalier. La scène va de $-240$ à $240$ en abscisse et de $-180$ à $180$ en ordonnée.\n\n[IMAGE_1]\n\n1. Exécuter pas à pas le premier tour de boucle : donner la position et l'orientation du lutin après chacun des quatre blocs.\n2. Donner la position du lutin à la fin de chaque tour, puis représenter le tracé.\n3. Quelle longueur le stylo a-t-il tracée ?\n4. On veut un escalier qui monte jusqu'à la hauteur $140$. Quel nombre faut-il écrire dans « répéter » ? Combien de marches peut-on tracer au plus sans sortir de la scène ?\n5. Un élève remplace le bloc « tourner ↻ de 90 degrés » par « tourner ↺ de 90 degrés ». Quel tracé obtient-il ?"
+  },
+  {
+   "id": 3124,
+   "question": "<!-- optitab:1 -->\nUn jardinier utilise ce script pour son potager rectangulaire : le lutin calcule la longueur de clôture, puis dessine le potager à l'échelle (1 m est représenté par $10$ pas).\n\n[IMAGE_1]\n\n1. Le jardinier répond $12$ puis $8$. Présenter un tableau d'exécution des variables et donner le nombre dit par le lutin.\n2. Pourquoi « avancer de (longueur ∗ 10) pas » ? Donner les sommets du rectangle tracé.\n3. Le grillage coûte $4$ € le mètre et le jardinier dispose de $150$ €. Il ajoute les blocs ci-dessous après « dire clôture ». Compléter les cases A et B, puis dire ce qu'affiche le lutin pour ce potager.\n4. Que dit le lutin pour un potager de $15$ m sur $3$ m ?\n\n[IMAGE_2]",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Les variables\n\n::: methode\nOn suit les blocs dans l'ordre en notant, après chaque bloc, la valeur des variables.\n:::\n\n::: etape Tableau d'exécution\n| Bloc exécuté | Variable modifiée |\n|---|---|\n| mettre longueur à réponse | longueur $= 12$ |\n| mettre largeur à réponse | largeur $= 8$ |\n| mettre clôture à longueur + largeur | clôture $= 12 + 8 = 20$ |\n| mettre clôture à clôture ∗ 2 | clôture $= 20 \\times 2 = 40$ |\n:::\n\n::: resultat\nLe lutin dit $40$ : il faut $40$ m de clôture (le périmètre du potager).\n:::\n\n::: attention Erreur fréquente\nConfondre périmètre et aire : la clôture fait le **tour** du potager, $(12 + 8) \\times 2 = 40$ m, et non $12 \\times 8 = 96$.\n:::\n\n## Question 2 : Le dessin à l'échelle\n\n::: etape\n$1$ m est représenté par $10$ pas : on multiplie chaque dimension par $10$. La longueur $12$ m donne $120$ pas et la largeur $8$ m donne $80$ pas.\n:::\n\n::: etape Tableau d'exécution de la boucle\n| Bloc exécuté | Position | Orientation |\n|---|---|---|\n| avancer de (longueur ∗ 10) pas | $(120\\ ;\\ 0)$ | $90$ (droite) |\n| tourner ↺ de 90 degrés | $(120\\ ;\\ 0)$ | $0$ (haut) |\n| avancer de (largeur ∗ 10) pas | $(120\\ ;\\ 80)$ | $0$ (haut) |\n| tourner ↺ de 90 degrés | $(120\\ ;\\ 80)$ | $-90$ (gauche) |\n| 2e tour : avancer, tourner | $(0\\ ;\\ 80)$ | $180$ (bas) |\n| 2e tour : avancer, tourner | $(0\\ ;\\ 0)$ | $90$ (droite) |\n:::\n\n[IMAGE_3]\n\n::: resultat\nLe rectangle (en vert) a pour sommets $(0\\ ;\\ 0)$, $(120\\ ;\\ 0)$, $(120\\ ;\\ 80)$ et $(0\\ ;\\ 80)$.\n:::\n\n## Question 3 : Le budget\n\n::: etape\n- A : le prix est la longueur de clôture multipliée par le prix d'un mètre : $4$.\n- B : le budget est dépassé quand le prix est supérieur à $150$.\n:::\n\n[IMAGE_4]\n\n::: etape Exécution pour ce potager\n| Bloc exécuté | clôture | prix |\n|---|---|---|\n| mettre prix à clôture ∗ 4 | $40$ | $40 \\times 4 = 160$ |\n| si prix > 150 : $160 > 150$ est **vrai** | $40$ | $160$ |\n:::\n\n::: resultat\nA $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ € de grillage pour $150$ € de budget.\n:::\n\n## Question 4 : Un potager de 15 m sur 3 m\n\n::: etape\n- clôture $= (15 + 3) \\times 2 = 36$ ;\n- prix $= 36 \\times 4 = 144$.\n\nLa condition « 144 > 150 » est **fausse** : le message n'est pas affiché.\n:::\n\n::: resultat\nLe lutin dit $36$, sans message : le budget suffit. Il dessine ensuite un rectangle de $150$ pas sur $30$ pas.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. clôture $= 40$ ; le lutin dit $40$\n2. Échelle : 1 m pour $10$ pas ; sommets $(0\\ ;\\ 0)$, $(120\\ ;\\ 0)$, $(120\\ ;\\ 80)$, $(0\\ ;\\ 80)$\n3. A $= 4$, B $= 150$ ; « Budget dépassé ! » ($160$ €)\n4. $36$, sans message ($144$ €)",
+   "titre": "Synthèse - La clôture du potager",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nUn jardinier utilise ce script pour son potager rectangulaire : le lutin calcule la longueur de clôture, puis dessine le potager à l'échelle (1 m est représenté par $10$ pas).\n\n[IMAGE_1]\n\n1. Le jardinier répond $12$ puis $8$. Présenter un tableau d'exécution des variables et donner le nombre dit par le lutin.\n2. Pourquoi « avancer de (longueur ∗ 10) pas » ? Donner les sommets du rectangle tracé.\n3. Le grillage coûte $4$ € le mètre et le jardinier dispose de $150$ €. Il ajoute les blocs ci-dessous après « dire clôture ». Compléter les cases A et B, puis dire ce qu'affiche le lutin pour ce potager.\n4. Que dit le lutin pour un potager de $15$ m sur $3$ m ?\n\n[IMAGE_2]"
+  },
+  {
+   "id": 3115,
+   "question": "<!-- optitab:1 -->\nLina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle simule ses économies avec ce script.\n\n[IMAGE_1]\n\n1. Présenter un tableau d'exécution de la boucle (valeurs de semaine et de tirelire à la fin de chaque tour).\n2. Que dit le lutin ? Lina a pourtant atteint son objectif de $150$ € : expliquer le problème et corriger la condition.\n3. Exprimer la somme contenue dans la tirelire après $n$ semaines.\n4. Lina veut acheter un vélo à $200$ €. Combien de semaines doit-elle économiser ? Modifier le script pour que le lutin annonce l'objectif atteint au bon moment.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Tableau d'exécution\n\n::: methode\nAvant la boucle : semaine $= 0$ et tirelire $= 30$. À chaque tour, semaine augmente de $1$ et tirelire de $15$.\n:::\n\n::: etape\n| Tour | semaine | tirelire |\n|---|---|---|\n| avant la boucle | $0$ | $30$ |\n| 1 | $1$ | $45$ |\n| 2 | $2$ | $60$ |\n| 3 | $3$ | $75$ |\n| 4 | $4$ | $90$ |\n| 5 | $5$ | $105$ |\n| 6 | $6$ | $120$ |\n| 7 | $7$ | $135$ |\n| 8 | $8$ | $150$ |\n:::\n\n::: resultat\nAprès la boucle, semaine vaut $8$ et tirelire vaut $150$.\n:::\n\n## Question 2 : Ce que dit le lutin\n\n::: etape\nLe lutin dit $150$. Puis il teste la condition « tirelire > 150 » : elle devient « 150 > 150 », qui est **fausse** ($150$ n'est pas strictement plus grand que $150$), donc il ne dit pas « Objectif atteint ! ».\n:::\n\n::: etape Correction\nL'objectif est atteint dès que tirelire vaut $150$ **ou plus**. Les sommes sont des nombres entiers d'euros : « tirelire > 149 » convient.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe lutin dit seulement $150$. Avec la condition « tirelire > 149 » (en vert), il dit $150$ puis « Objectif atteint ! ».\n:::\n\n## Question 3 : L'expression\n\n::: etape\nAu départ, $30$ € ; chaque semaine, $15$ € de plus. Après $n$ semaines, on a ajouté $n$ fois $15$ €.\n:::\n\n::: etape Vérification avec $n = 8$\n$30 + 15 \\times 8 = 30 + 120 = 150$.\n:::\n\n::: resultat\nAprès $n$ semaines, la tirelire contient $30 + 15 \\times n$ euros.\n:::\n\n## Question 4 : Le vélo à 200 €\n\n::: methode\nOn cherche le premier nombre de semaines pour lequel $30 + 15 \\times n$ atteint $200$.\n:::\n\n::: etape Essais\n- $n = 11$ : $30 + 15 \\times 11 = 30 + 165 = 195$, pas assez.\n- $n = 12$ : $30 + 15 \\times 12 = 30 + 180 = 210$, c'est suffisant.\n:::\n\n::: etape Modification du script\nOn répète $12$ fois et on teste « tirelire > 199 » (au moins $200$ €).\n:::\n\n[IMAGE_3]\n\n::: resultat\nIl faut $12$ semaines. Le lutin dit alors $210$, puis « Objectif atteint ! » (modifications en vert).\n:::\n\n::: attention Erreur fréquente\nDiviser $200$ par $15$ sans tenir compte des $30$ € de départ. Il faut d'abord calculer ce qui manque : $200 - 30 = 170$ €, puis $170 \\div 15 \\approx 11{,}3$, donc $12$ semaines entières.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. tirelire : $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$\n2. Il dit $150$ seulement, car la condition « 150 > 150 » est fausse ; condition « tirelire > 149 »\n3. $30 + 15 \\times n$\n4. $12$ semaines ; répéter 12 fois et condition « tirelire > 199 »",
+   "titre": "Synthèse - La tirelire de Lina",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\nLina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle simule ses économies avec ce script.\n\n[IMAGE_1]\n\n1. Présenter un tableau d'exécution de la boucle (valeurs de semaine et de tirelire à la fin de chaque tour).\n2. Que dit le lutin ? Lina a pourtant atteint son objectif de $150$ € : expliquer le problème et corriger la condition.\n3. Exprimer la somme contenue dans la tirelire après $n$ semaines.\n4. Lina veut acheter un vélo à $200$ €. Combien de semaines doit-elle économiser ? Modifier le script pour que le lutin annonce l'objectif atteint au bon moment."
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 589,
+   "proprietaire": 275,
+   "position": 1,
+   "image": "cours_images/v1_n280_co275_1_cours_familles.png",
+   "legende": null,
+   "alt_text": "Les familles de blocs Scratch et leurs couleurs : Événements, Contrôle, Variables, Opérateurs, Capteurs, Apparence, Mouvement, Stylo.",
+   "title_text": "",
+   "width": 400,
+   "height": 493
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1300,
+   "proprietaire": 275,
+   "position": 2,
+   "image": "cours_images/v1_n280_co275_2_cours_calcul.png",
+   "legende": null,
+   "alt_text": "Script Scratch : demander un nombre, mettre nombre à réponse, mettre résultat à nombre + 5, mettre résultat à résultat * 2, dire résultat.",
+   "title_text": "",
+   "width": 390,
+   "height": 304
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1301,
+   "proprietaire": 275,
+   "position": 3,
+   "image": "cours_images/v1_n280_co275_3_cours_emboites.png",
+   "legende": null,
+   "alt_text": "Deux blocs opérateurs emboîtés : bloc 1 « (n * 2) + 1 » et bloc 2 « (n + 1) * 2 ».",
+   "title_text": "",
+   "width": 184,
+   "height": 170
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1302,
+   "proprietaire": 275,
+   "position": 4,
+   "image": "cours_images/v1_n280_co275_4_cours_scene.png",
+   "legende": null,
+   "alt_text": "La scène de Scratch : repère de −240 à 240 en abscisse et de −180 à 180 en ordonnée, centre (0 ; 0), et les orientations 0 (haut), 90 (droite), 180 (bas), −90 (gauche).",
+   "title_text": "",
+   "width": 403,
+   "height": 471
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1303,
+   "proprietaire": 275,
+   "position": 5,
+   "image": "cours_images/v1_n280_co275_5_cours_L.png",
+   "legende": null,
+   "alt_text": "Script Scratch : effacer tout, aller à (0 ; 80), s'orienter à 180, stylo en position d'écriture, avancer de 80 pas, tourner ↺ de 90 degrés, avancer de 40 pas.",
+   "title_text": "",
+   "width": 258,
+   "height": 370
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1304,
+   "proprietaire": 275,
+   "position": 6,
+   "image": "cours_images/v1_n280_co275_6_cours_L_trace.png",
+   "legende": null,
+   "alt_text": "Tracé obtenu en vert : la lettre L, de (0 ; 80) à (0 ; 0) puis à (40 ; 0) ; flèche orange vers la droite à l'arrivée.",
+   "title_text": "",
+   "width": 288,
+   "height": 338
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1305,
+   "proprietaire": 275,
+   "position": 7,
+   "image": "cours_images/v1_n280_co275_7_cours_carre.png",
+   "legende": null,
+   "alt_text": "Script Scratch qui trace un carré : aller à (0 ; 0), s'orienter à 90, stylo en position d'écriture, répéter 4 fois avancer de 60 pas et tourner ↺ de 90 degrés.",
+   "title_text": "",
+   "width": 280,
+   "height": 392
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1306,
+   "proprietaire": 275,
+   "position": 8,
+   "image": "cours_images/v1_n280_co275_8_cours_carre_trace.png",
+   "legende": null,
+   "alt_text": "Tracé obtenu en vert : carré de côté 60 de sommets (0 ; 0), (60 ; 0), (60 ; 60), (0 ; 60) ; flèche orange vers la droite au départ.",
+   "title_text": "",
+   "width": 442,
+   "height": 333
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1307,
+   "proprietaire": 275,
+   "position": 9,
+   "image": "cours_images/v1_n280_co275_9_cours_si.png",
+   "legende": null,
+   "alt_text": "Script Scratch : demander le nombre de points, mettre score à réponse ; si score > 50 alors dire « Niveau réussi ! » ; puis dire « Fin de la partie ».",
+   "title_text": "",
+   "width": 426,
+   "height": 318
+  },
+  {
+   "modele": "CoursImage",
+   "id": 1308,
+   "proprietaire": 275,
+   "position": 10,
+   "image": "cours_images/v1_n280_co275_10_cours_touches.png",
+   "legende": null,
+   "alt_text": "Trois scripts : quand le drapeau est cliqué, aller à (0 ; 0) ; quand la touche flèche droite est pressée, ajouter 10 à x ; quand la touche flèche gauche est pressée, ajouter −10 à x.",
+   "title_text": "",
+   "width": 416,
+   "height": 434
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 517,
+   "proprietaire": 195,
+   "position": 1,
+   "image": "synthesis_images/v1_n280_fi195_1_cours_scene.png",
+   "legende": null,
+   "alt_text": "La scène de Scratch : repère de −240 à 240 en abscisse et de −180 à 180 en ordonnée, centre (0 ; 0), et les orientations 0 (haut), 90 (droite), 180 (bas), −90 (gauche).",
+   "title_text": "",
+   "width": 403,
+   "height": 471
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1806,
+   "proprietaire": 3110,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3110_1_ex3110_script.png",
+   "legende": null,
+   "alt_text": "Script à trous : aller à (0 ; 0), s'orienter à 90, stylo baissé, avancer de 80, tourner ↺ de 90, avancer de A, tourner ↺ de B, avancer de C, tourner ↺ de 90, avancer de D.",
+   "title_text": "",
+   "width": 261,
+   "height": 530
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1807,
+   "proprietaire": 3110,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3110_2_ex3110_corrige.png",
+   "legende": null,
+   "alt_text": "Script complété en vert : A = 40, B = 90, C = 80, D = 40.",
+   "title_text": "",
+   "width": 265,
+   "height": 530
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5227,
+   "proprietaire": 3110,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3110_3_ex3110_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : rectangle de sommets (0 ; 0), (80 ; 0), (80 ; 40), (0 ; 40) ; flèche orange vers le bas à l'arrivée.",
+   "title_text": "",
+   "width": 446,
+   "height": 274
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5228,
+   "proprietaire": 3110,
+   "position": 4,
+   "image": "exercice_images/v1_n280_ex3110_4_ex3110_boucle.png",
+   "legende": null,
+   "alt_text": "Script plus court : répéter 2 fois avancer de 80, tourner ↺ de 90, avancer de 40, tourner ↺ de 90 ; boucle entourée de vert.",
+   "title_text": "",
+   "width": 280,
+   "height": 472
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5222,
+   "proprietaire": 3104,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3104_1_ex3104_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : demander un nombre, mettre nombre à réponse, mettre résultat à nombre * 4, ajouter 6 à résultat, dire résultat.",
+   "title_text": "",
+   "width": 390,
+   "height": 297
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5223,
+   "proprietaire": 3104,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3104_2_ex3104_mettre.png",
+   "legende": null,
+   "alt_text": "Script modifié : le bloc « ajouter 6 à résultat » est remplacé par « mettre résultat à résultat + 6 », entouré de vert.",
+   "title_text": "",
+   "width": 392,
+   "height": 304
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5224,
+   "proprietaire": 3105,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3105_1_ex3105_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : effacer tout, aller à (0 ; 0), s'orienter à 90, stylo en position d'écriture, répéter 4 fois avancer de 50 pas et tourner ↻ de 90 degrés.",
+   "title_text": "",
+   "width": 280,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1797,
+   "proprietaire": 3105,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3105_2_ex3105_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : carré de côté 50 sous l'axe des abscisses, de sommets (0 ; 0), (50 ; 0), (50 ; −50), (0 ; −50) ; flèche orange vers la droite.",
+   "title_text": "",
+   "width": 438,
+   "height": 331
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5229,
+   "proprietaire": 3108,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3108_1_ex3108_scripts.png",
+   "legende": null,
+   "alt_text": "Script de Léa : mettre résultat à (nombre * 4) + 3 ; script de Tom : mettre résultat à 4 * (nombre + 3) ; chacun demande un nombre puis dit résultat.",
+   "title_text": "",
+   "width": 434,
+   "height": 564
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5230,
+   "proprietaire": 3108,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3108_2_ex3108_trou.png",
+   "legende": null,
+   "alt_text": "Script à trous : mettre résultat à (case A) * 2, puis dire résultat.",
+   "title_text": "",
+   "width": 390,
+   "height": 257
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5231,
+   "proprietaire": 3108,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3108_3_ex3108_tom_corrige.png",
+   "legende": null,
+   "alt_text": "Script de Tom corrigé : mettre résultat à (4 * nombre) + 3, bloc entouré de vert.",
+   "title_text": "",
+   "width": 436,
+   "height": 282
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5232,
+   "proprietaire": 3108,
+   "position": 4,
+   "image": "exercice_images/v1_n280_ex3108_4_ex3108_trou_corrige.png",
+   "legende": null,
+   "alt_text": "Script complété : le bloc « nombre + 5 », en vert, est placé dans la case A du bloc « … * 2 ».",
+   "title_text": "",
+   "width": 434,
+   "height": 264
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1820,
+   "proprietaire": 3117,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3117_1_ex3117_script.png",
+   "legende": null,
+   "alt_text": "Script d'Inès : aller à (0 ; 0), s'orienter à 90, stylo baissé, répéter 3 fois avancer de 80 pas et tourner ↺ de 60 degrés.",
+   "title_text": "",
+   "width": 280,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5233,
+   "proprietaire": 3117,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3117_2_ex3117_hexagone.png",
+   "legende": null,
+   "alt_text": "Script à trous pour l'hexagone : répéter A fois avancer de 50 pas et tourner ↺ de B degrés.",
+   "title_text": "",
+   "width": 282,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5234,
+   "proprietaire": 3117,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3117_3_ex3117_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert du script d'Inès : trois segments de 80 qui ne se referment pas ; flèche orange vers la gauche à l'arrivée.",
+   "title_text": "",
+   "width": 444,
+   "height": 394
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5235,
+   "proprietaire": 3117,
+   "position": 4,
+   "image": "exercice_images/v1_n280_ex3117_4_ex3117_triangle.png",
+   "legende": null,
+   "alt_text": "Script corrigé : tourner ↺ de 120 degrés, la valeur 120 écrite en vert.",
+   "title_text": "",
+   "width": 292,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5236,
+   "proprietaire": 3117,
+   "position": 5,
+   "image": "exercice_images/v1_n280_ex3117_5_ex3117_triangle_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : triangle équilatéral de côté 80 à partir de (0 ; 0) et (80 ; 0) ; flèche orange vers la droite.",
+   "title_text": "",
+   "width": 390,
+   "height": 356
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5237,
+   "proprietaire": 3117,
+   "position": 6,
+   "image": "exercice_images/v1_n280_ex3117_6_ex3117_hexagone_corrige.png",
+   "legende": null,
+   "alt_text": "Script complété en vert : répéter 6 fois avancer de 50 pas et tourner ↺ de 60 degrés.",
+   "title_text": "",
+   "width": 286,
+   "height": 392
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5238,
+   "proprietaire": 3117,
+   "position": 7,
+   "image": "exercice_images/v1_n280_ex3117_7_ex3117_hexagone_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : hexagone régulier de côté 50 à partir de (0 ; 0) et (50 ; 0).",
+   "title_text": "",
+   "width": 435,
+   "height": 374
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5225,
+   "proprietaire": 3106,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3106_1_ex3106_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : demander l'âge, mettre prix à 9 ; si réponse < 12 alors mettre prix à 6 ; dire prix.",
+   "title_text": "",
+   "width": 385,
+   "height": 318
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1799,
+   "proprietaire": 3106,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3106_2_ex3106_13.png",
+   "legende": null,
+   "alt_text": "Script corrigé : la condition devient réponse < 13, le nombre 13 écrit en vert.",
+   "title_text": "",
+   "width": 385,
+   "height": 318
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5226,
+   "proprietaire": 3106,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3106_3_ex3106_senior.png",
+   "legende": null,
+   "alt_text": "Script complet : un second bloc « si réponse > 64 alors mettre prix à 7 », entouré de vert, est placé avant « dire prix ».",
+   "title_text": "",
+   "width": 386,
+   "height": 426
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5219,
+   "proprietaire": 3114,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3114_1_ex3114_scripts.png",
+   "legende": null,
+   "alt_text": "Cinq scripts : au drapeau, effacer tout, aller à (0 ; 0), stylo baissé ; pour chaque flèche (droite, haut, gauche, bas), s'orienter à 90, 0, −90 ou 180 puis avancer de 20 pas.",
+   "title_text": "",
+   "width": 416,
+   "height": 960
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5220,
+   "proprietaire": 3114,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3114_2_ex3114_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : de (0 ; 0) à (40 ; 0), puis (40 ; 60), puis (20 ; 60) ; flèche orange vers la gauche à l'arrivée.",
+   "title_text": "",
+   "width": 345,
+   "height": 409
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5221,
+   "proprietaire": 3114,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3114_3_ex3114_espace.png",
+   "legende": null,
+   "alt_text": "Script 6 en vert : quand la touche espace est pressée, relever le stylo.",
+   "title_text": "",
+   "width": 361,
+   "height": 150
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1830,
+   "proprietaire": 3122,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3122_1_ex3122_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : aller à (0 ; 0), s'orienter à 90, stylo baissé, répéter 4 fois avancer de 30, tourner ↺ de 90, avancer de 20, tourner ↻ de 90.",
+   "title_text": "",
+   "width": 280,
+   "height": 472
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1831,
+   "proprietaire": 3122,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3122_2_ex3122_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : escalier de 4 marches, de (0 ; 0) à (120 ; 80), en passant par (30 ; 20), (60 ; 40), (90 ; 60).",
+   "title_text": "",
+   "width": 435,
+   "height": 325
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5243,
+   "proprietaire": 3122,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3122_3_ex3122_7.png",
+   "legende": null,
+   "alt_text": "Script modifié : répéter 7 fois, le nombre 7 écrit en vert.",
+   "title_text": "",
+   "width": 280,
+   "height": 472
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5244,
+   "proprietaire": 3122,
+   "position": 4,
+   "image": "exercice_images/v1_n280_ex3122_4_ex3122_gauche.png",
+   "legende": null,
+   "alt_text": "Script de l'élève : le dernier bloc de la boucle devient tourner ↺ de 90 degrés, entouré de vert.",
+   "title_text": "",
+   "width": 280,
+   "height": 472
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5245,
+   "proprietaire": 3122,
+   "position": 5,
+   "image": "exercice_images/v1_n280_ex3122_5_ex3122_gauche_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : rectangle de 30 sur 20 de sommets (0 ; 0), (30 ; 0), (30 ; 20), (0 ; 20).",
+   "title_text": "",
+   "width": 426,
+   "height": 314
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1834,
+   "proprietaire": 3124,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3124_1_ex3124_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : demander la longueur et la largeur, calculer clôture = (longueur + largeur) * 2, dire clôture, puis tracer le rectangle en répétant 2 fois avancer de longueur * 10, tourner ↺ de 90, avancer de largeur * 10, tourner ↺ de 90.",
+   "title_text": "",
+   "width": 423,
+   "height": 777
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5240,
+   "proprietaire": 3124,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3124_2_ex3124_budget.png",
+   "legende": null,
+   "alt_text": "Blocs à ajouter après « dire clôture », à compléter : mettre prix à clôture * A ; si prix > B alors dire « Budget dépassé ! ».",
+   "title_text": "",
+   "width": 338,
+   "height": 206
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5241,
+   "proprietaire": 3124,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3124_3_ex3124_trace.png",
+   "legende": null,
+   "alt_text": "Tracé en vert : rectangle de 120 pas sur 80 pas, de sommets (0 ; 0), (120 ; 0), (120 ; 80), (0 ; 80).",
+   "title_text": "",
+   "width": 444,
+   "height": 310
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5242,
+   "proprietaire": 3124,
+   "position": 4,
+   "image": "exercice_images/v1_n280_ex3124_4_ex3124_budget_corrige.png",
+   "legende": null,
+   "alt_text": "Blocs complétés en vert : mettre prix à clôture * 4 ; si prix > 150 alors dire « Budget dépassé ! ».",
+   "title_text": "",
+   "width": 338,
+   "height": 206
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1816,
+   "proprietaire": 3115,
+   "position": 1,
+   "image": "exercice_images/v1_n280_ex3115_1_ex3115_script.png",
+   "legende": null,
+   "alt_text": "Script Scratch : mettre semaine à 0, mettre tirelire à 30, répéter 8 fois ajouter 1 à semaine et ajouter 15 à tirelire ; dire tirelire ; si tirelire > 150 alors dire « Objectif atteint ! ».",
+   "title_text": "",
+   "width": 440,
+   "height": 460
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 1817,
+   "proprietaire": 3115,
+   "position": 2,
+   "image": "exercice_images/v1_n280_ex3115_2_ex3115_149.png",
+   "legende": null,
+   "alt_text": "Script corrigé : la condition devient tirelire > 149, le nombre 149 écrit en vert.",
+   "title_text": "",
+   "width": 440,
+   "height": 460
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 5239,
+   "proprietaire": 3115,
+   "position": 3,
+   "image": "exercice_images/v1_n280_ex3115_3_ex3115_velo.png",
+   "legende": null,
+   "alt_text": "Script pour le vélo : répéter 12 fois et condition tirelire > 199, nombres écrits en vert.",
+   "title_text": "",
+   "width": 440,
+   "height": 460
+  }
+ ],
+ "images_creees": [
+  {
+   "modele": "SynthesisImage",
+   "id": 1141
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 1142
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 14616
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 14617
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 14618
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 14619
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 14620
+  }
+ ],
+ "exercices_crees": []
+}

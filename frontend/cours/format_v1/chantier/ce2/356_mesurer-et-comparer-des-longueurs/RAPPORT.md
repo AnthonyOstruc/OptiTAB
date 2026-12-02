@@ -21,3 +21,12 @@ Sauvegarde intégrale avant écriture : `356_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 14 h 27
 Refonte niveau 6e : cours 14 091 car. (12 schémas, parties VII calculer et VIII bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma (règles, échanges, bandes, porte), corrigé moyen 3 122 car., À retenir partout ; verif 2 502 contrôles ; calculs avec milliers passés en formules.
+
+## Transition texte → images (02/12)
+
+- 15 figures ajoutées dans les corrigés (calculs et comparaisons de longueurs avec leurs unités, résultat en vert) ; le cours garde ses 12 images.
+- Cours ramené de 14 931 à 3 116 caractères ; fiche 1 077 caractères, 5 images (l'image du ruban de 100 cm, réponse de l'exercice 4821, est remplacée par la corde de 3 m du cours).
+- Progression des types : l'exercice 4817 (conversion de km en m) passe de « Problème » à « Entraînement », car il arrivait avant trois exercices d'entraînement.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 176 caractères par question.
+- Vérification d'origine 2 515 contrôles (47 relations des textes, 37 des figures, 32 calculs) + transition 247 : TOUT EST JUSTE ; MathJax 44 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 29.

@@ -42,3 +42,12 @@ Sauvegarde intégrale avant écriture : `313_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 14
 Calculs : 254 refaits, 0 faux (seule égalité fausse : la proposition de Sami, voulue). 1 schéma corrigé (4313 Q4 affichait « Ensemble : 844 », hors sujet → comparaison Noé/Lou) ; unité km et valeur calculée en vert (4315 Q4) ; 9 erreurs fréquentes replacées ; 2 doublons retirés (4315).
+
+## 01/12 — Transition texte → images (CM1 2/21), en ligne à 20 h 13
+
+- Corrigés des 10 exercices réécrits en entier (transition_313.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 131 formules vérifiées par le contrôle.
+- 14 figures nouvelles : 3 dans le cours (vérifier par l'addition, compléter par sauts, échanges à travers les zéros), 11 dans les corrigés (estimation et contrôle, addition de vérification, même écart, regroupement, plausibilité, ≈ ou =, bornes, places restantes, cartes, stock remonté, étapes du parcours).
+- figures.py : écriture de correspondance.json réservée au lancement direct ; une figure d'origine recompilée seule après une erreur du cache des polices.
+- Cours réécrit (14 046 → 3 652 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 199 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_313.py = verif_313_origine.py (626) + verif_transition_313.py (261) ; aucun exercice retiré.

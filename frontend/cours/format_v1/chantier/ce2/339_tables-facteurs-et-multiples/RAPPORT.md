@@ -23,3 +23,11 @@ Sauvegarde intégrale avant écriture : `339_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 43
 Cours → 14 000+ car. (parties VI « Utiliser un résultat connu » et VII « Problèmes ») ; 9 questions 4 avec schéma ; corrigé moyen → 3 025 car. ; 9 « À retenir » ; 11 schémas ajoutés ; verif_339 17 944/0
+
+## 01/12 — Transition texte → images (CE2 7/36), en ligne à 23 h 33
+
+- Corrigés des 9 exercices réécrits en entier (transition_339.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice ; défi de 12 égalités conservé.
+- 21 figures nouvelles : 7 dans le cours (ordre des facteurs, addition répétée, facteur manquant, dix moins un groupe, multiples de 5, zéro-un-dix, chiffre des unités), 14 dans les corrigés (rectangles, rôles des nombres, produits, facteurs manquants, multiples de 6 et de 4, zéro et un, parité).
+- Cours réécrit (→ 3 169 car., 12 figures), les deux moitiés de la table de multiplication conservées ; fiche : cinq images (1 218 car.).
+- Mesures : 0,92 image/question, 177 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_339.py = verif_339_origine.py (17 966, 112 calculs extraits) + verif_transition_339.py (250) ; MathJax 25 formules, 0 erreur ; aucun exercice retiré.

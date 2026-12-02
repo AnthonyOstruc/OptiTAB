@@ -83,3 +83,11 @@ Vérifié question par question : 10 figures au cours, scripts et tracés du lut
 
 ## Passe finale — 18/11 08 h 34
 132 contrôles refaits (exécutions des scripts, tracés et coordonnées recalculés), aucun faux ; 8 conditions fausses écrites en formules (3106, 3115, 3124, cours, fiche) réécrites en conditions « … » ; 1 erreur fréquente ajoutée (3105), 4 rangées ; schémas vérifiés, aucun à refaire
+
+## 01/12 — Transition texte → images (5e 20/20), en ligne à 10 h 09
+
+- Corrigés des 10 exercices réécrits en entier (transition_280.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; un tableau d'exécution court gardé dans chaque corrigé (exigence du verif d'origine), les autres exécutions montrées par les figures Scratch.
+- 5 figures nouvelles (figures/figures_transition.py) : chaînes d'opérations (x → 4x + 6 et le chemin inverse), droite des âges pour « réponse < 12 », trajet de retour du lutin, économies 30 + 15n jusqu'au vélo.
+- Cours : bloc « prérequis » retiré (8 026 → 7 819 car. lus, 10 figures) ; fiche 2 090 car., 3 images (tracé du carré, script « si … alors »).
+- Mesures : 0,57 image/question, 260 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_280.py = verif_280_origine.py (132, scripts exécutés) + verif_transition_280.py (scripts réexécutés) ; aucun exercice retiré.

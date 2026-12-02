@@ -23,3 +23,11 @@ Sauvegarde intégrale avant écriture : `336_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 20
 Cours 4 245 → 14 000+ car. (partie VI « Les additions dans les problèmes ») ; 9 questions 4 posées avec schéma (36 questions) ; corrigé moyen 1 213 → 3 045 car. ; 9 « À retenir » ; 12 schémas ajoutés ; verif_336 1 172/0
+
+## 01/12 — Transition texte → images (CE2 4/36), en ligne à 23 h 14
+
+- Corrigés des 9 exercices réécrits en entier (transition_336.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 18 figures nouvelles : 5 dans le cours (termes et somme, sens du calcul, zéros gardés, estimation, calcul de tête), 13 dans les corrigés (additions posées, estimations en barres, alignement, encadrement, trois rangs vides, sauts de tête, objectif de la collecte).
+- Cours réécrit (→ 3 171 car., 12 figures) ; fiche : cinq images (1 151 car.).
+- Mesures : 0,92 image/question, 197 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_336.py = verif_336_origine.py (1 134, 106 calculs extraits des phrases) + verif_transition_336.py (248) ; MathJax 18 formules, 0 erreur ; aucun exercice retiré.

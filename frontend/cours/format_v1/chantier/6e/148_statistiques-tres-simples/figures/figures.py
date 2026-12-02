@@ -678,3 +678,11 @@ FIGURES["ex3807_q1_corrige"] = ex3807_q1()
 FIGURES["ex3811_q2_corrige"] = ex3811_q2()
 FIGURES["ex3818_q3_corrige"] = ex3818_q3()
 FIGURES["ex3820_q5_corrige"] = ex3820_q5()
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

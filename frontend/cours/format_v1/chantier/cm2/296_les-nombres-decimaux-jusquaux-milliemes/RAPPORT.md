@@ -38,3 +38,12 @@ Sauvegarde intégrale avant écriture : `296_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 20
 31 calculs refaits justes ; 30 figures relues ; égalité fausse « 9,501 = 10 » mise en mots ; « dix centièmes ajoutés » corrigé (un seul centième) ; « colonnes » remplacé par « lignes » comme sur la figure ; 1 point répété et 1 doublon retirés ; 8 replacées ; 444 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 6/21), en ligne à 17 h 46
+
+- Corrigés des 10 exercices réécrits en entier (transition_296.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 15 figures nouvelles : 6 dans le cours (1/2, 1/4, 3/4 en centièmes ; valeur du chiffre 5 selon son rang ; 2,37 en grilles ; zooms d'encadrement de 4,736 ; groupes de 3,047 ; intercaler entre 4,305 et 4,309), 3 dans les énoncés (étiquettes à ranger, suites à continuer, performances et record), 6 dans les corrigés (2,37 dans le tableau, groupes de 12,305, passages à 3 et à 1,000, comparaison au record, zooms de 1,996) ; 4 images du cours reprises dans les corrigés où elles répondent exactement (parts de l'unité, zéros, comparaison 4,35 / 4,305, arrondi de 3,8).
+- Toutes les valeurs dessinées en millièmes entiers, recalculées (TRX) ; verif_296_origine ne compte plus que les figures « 296_ ».
+- Cours réécrit (14 685 → 4 000 car. environ, 12 figures) ; fiche : quatre images.
+- Mesures : 0,78 image/question, 222 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_296.py = verif_296_origine.py (381) + verif_transition_296.py (245) ; MathJax 522 formules, 0 erreur ; aucun exercice retiré.

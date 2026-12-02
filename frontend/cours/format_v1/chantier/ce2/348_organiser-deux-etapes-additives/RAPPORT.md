@@ -19,3 +19,12 @@ Sauvegarde intégrale avant écriture : `348_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 12 h 29
 Cours 3 741 → 14 000+ car. (prérequis, plan en deux lignes, résultat intermédiaire nommé, ordre des actions, écart ≠ collection, parties VI vie courante et VII réflexes) ; 8 schémas de cours (3 ajoutés : ruban, argent, bus). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 en deux étapes avec schéma dans les 9 (4750 : données changées pour une figure lisible) ; point + erreur fréquente par question, calculs dits, « À retenir » ; unités liées par insécables (ce2_unites.py) ; corrigé moyen 1 099 → 3 017. 14 schémas ajoutés (38). verif_348 : 809 contrôles ; pédagogie conforme.
+
+## Transition texte → images (02/12)
+
+- 19 figures ajoutées : 4 pour le cours (jardin, billes, plan, milieu du problème), 15 dans les corrigés (résultat en vert).
+- Cours 3 121 caractères, 12 images ; fiche 1 172 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice.
+- 176 caractères par question en moyenne ; chaque signe « = » contrôlé (sommes d'argent en centimes).
+- Vérification d'origine 785 contrôles + transition 247 : TOUT EST JUSTE ; MathJax 0 erreur.
+- Importé en production le 02/12 à 00 h 25.

@@ -131,3 +131,11 @@ FIGURES['ex4676_q4_corrige'] = bars60([4, 2], 'Des groupes de 15, puis de 30')
 FIGURES['ex4677_q4_corrige'] = bar3([75, 75, 50], 'Trois classes', '75 + 75 + 50 = 200 piles')
 FIGURES['ex4678_q4_corrige'] = share(1000, True)
 FIGURES['ex4679_q4_corrige'] = tree(900, 800, 100)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

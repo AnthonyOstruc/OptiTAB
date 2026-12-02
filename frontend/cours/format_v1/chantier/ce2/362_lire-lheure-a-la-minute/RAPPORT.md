@@ -23,3 +23,13 @@ Sauvegarde intégrale avant écriture : `362_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 16 h 44
 Refonte niveau 6e : cours 14 047 car. (11 cadrans, partie VII bons réflexes), fiche 4 cadrans, 9 questions 4 avec cadran corrigé, corrigé moyen 3 046 car., À retenir partout ; verif 4 726 contrôles (57 cadrans).
+
+## Transition texte → images (02/12)
+
+- 21 figures ajoutées : 6 pour le cours (horloges 9 h 25, 3 h 10 et 3 h 50, 10 h 30, compter 38 minutes, affichage 17:26, ajouter 12), 15 dans les corrigés (résultat en vert). Les nouvelles horloges ne changent pas les 57 cadrans contrôlés.
+- Cours ramené de 14 740 à 3 062 caractères, 12 images ; cinq images reprenaient les réponses des exercices (8 h 20, 18 graduations, 15 h 42, 6 h 18, quart et demie de 4876) : remplacées.
+- Fiche 869 caractères, 5 images ; 6 h 18, 11 h 45 et 15:42 (réponses d'exercices) ne figurent plus dans la fiche.
+- Progression des types : l'exercice 4875 (lire l'horloge avant midi) passe de « Problème » à « Entraînement ».
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 215 caractères par question.
+- Vérification d'origine 4 758 contrôles (57 cadrans, graduations, aiguilles) + transition 254 : TOUT EST JUSTE.
+- Importé en production le 02/12 à 08 h 03.

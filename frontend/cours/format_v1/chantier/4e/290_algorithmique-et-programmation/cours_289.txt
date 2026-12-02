@@ -2,11 +2,11 @@ Titre: Algorithmique et programmation
 
 <!-- optitab:1 -->
 ::: objectifs
-- Lire, exécuter à la main, compléter, corriger et écrire un script en blocs (Scratch).
-- Utiliser des variables, des entrées (« demander ») et des sorties (« dire ») ; traduire un programme de calcul par une expression.
-- Écrire des instructions conditionnelles et des boucles, bornées ou conditionnelles.
-- Déplacer un lutin dans le repère de la scène, gérer son orientation et tracer des figures avec le stylo.
-- Créer un bloc personnalisé simple ; déclencher des scripts par des événements et des messages.
+- Lire, exécuter, corriger et écrire un script Scratch.
+- Utiliser des variables, des entrées et des sorties ; traduire un programme de calcul par une expression.
+- Écrire des conditions et des boucles.
+- Déplacer le lutin sur la scène et tracer des figures.
+- Créer un bloc personnalisé ; utiliser événements et messages.
 :::
 
 ::: prerequis
@@ -18,10 +18,9 @@ Titre: Algorithmique et programmation
 ## I. Algorithme, programme et script
 
 ::: definition Algorithme, programme, script
-- Un **algorithme** est une suite finie d'instructions précises qui, exécutées dans l'ordre, résolvent un problème.
-- Un **programme** traduit un algorithme dans un langage compris par l'ordinateur. Au collège, on programme avec **Scratch** : les instructions sont des **blocs** que l'on emboîte.
-- Un **script** est une pile de blocs. Il commence par un bloc « chapeau », l'**événement** qui le déclenche, et ses blocs sont exécutés **de haut en bas**.
-- Les scripts sont exécutés par des **lutins**, qui se déplacent sur la **scène**.
+- Un **algorithme** est une suite finie d'instructions qui résout un problème.
+- Un **programme** le traduit pour l'ordinateur ; avec **Scratch**, on emboîte des **blocs**.
+- Un **script** est une pile de blocs, déclenchée par un **événement** (bloc « chapeau ») et exécutée **de haut en bas** par un **lutin**.
 :::
 
 Chaque famille de blocs a sa couleur :
@@ -29,16 +28,15 @@ Chaque famille de blocs a sa couleur :
 [IMAGE_1]
 
 ::: remarque La forme d'un bloc indique son rôle
-- Le bloc **chapeau**, arrondi en haut, démarre un script.
-- Le bloc à **encoche** est une instruction : il s'emboîte sous la précédente.
-- Le bloc en forme de **C** contient d'autres blocs : c'est une boucle ou un test.
-- Le bloc **arrondi** est une valeur (nombre, variable, calcul) ; le bloc **hexagonal** est une condition, vraie ou fausse.
+- **Chapeau** : démarre un script. **Encoche** : une instruction.
+- En **C** : une boucle ou un test.
+- **Arrondi** : une valeur ; **hexagonal** : une condition, vraie ou fausse.
 :::
 
 ## II. Variables et programmes de calcul
 
 ::: definition Variable
-Une **variable** est une case mémoire qui porte un nom et contient une valeur ; cette valeur peut changer pendant l'exécution.
+Une **variable** est une case mémoire nommée dont la valeur peut changer.
 
 - « mettre x à 3 » **remplace** la valeur de x par $3$ ;
 - « ajouter 3 à x » **augmente** la valeur de x de $3$ : x devient $x + 3$. Avec « ajouter −3 à x », x diminue de $3$.
@@ -70,7 +68,7 @@ Le lutin dit $25$. Pour un nombre $n$ quelconque, il dit $(n - 2) \times 5 = 5n 
 :::
 
 ::: methode Traduire un programme de calcul par une expression
-On exécute le script avec une lettre ($x$, $n$…) au lieu d'un nombre, puis on réduit l'expression obtenue. Elle permet de prévoir le résultat pour **tous** les nombres, ou de trouver le nombre de départ en résolvant une équation.
+On exécute le script avec une lettre au lieu d'un nombre, puis on réduit l'expression : elle vaut pour **tous** les nombres, et une équation donne le nombre de départ.
 :::
 
 ::: attention Lire une affectation
@@ -111,15 +109,7 @@ $10 < 10$ est faux. Scratch n'a pas de bloc « inférieur ou égal » : pour « 
 
 [IMAGE_4]
 
-| Tour | x à la fin du tour |
-|---|---|
-| 1 | $0 + 3 = 3$ |
-| 2 | $3 + 3 = 6$ |
-| 3 | $9$ |
-| 4 | $12$ |
-| 5 | $15$ |
-
-Le bloc « dire x », placé **après** la boucle, est exécuté une seule fois : le lutin dit $15$.
+x vaut $3$, $6$, $9$, $12$ puis $15$ ; « dire x », placé **après** la boucle, est exécuté une seule fois : le lutin dit $15$.
 
 ::: definition Boucle conditionnelle
 « répéter jusqu'à condition » : la condition est testée **avant chaque tour** ; la boucle s'arrête dès qu'elle est **vraie**. Le nombre de tours n'est pas connu à l'avance.
@@ -127,14 +117,7 @@ Le bloc « dire x », placé **après** la boucle, est exécuté une seule fois 
 
 [IMAGE_5]
 
-| Tour | x avant le tour | x < 0 ? | x à la fin du tour |
-|---|---|---|---|
-| 1 | $100$ | faux | $70$ |
-| 2 | $70$ | faux | $40$ |
-| 3 | $40$ | faux | $10$ |
-| 4 | $10$ | faux | $-20$ |
-
-Avant un 5e tour, $-20 < 0$ est vrai : la boucle s'arrête après $4$ tours et le lutin dit $-20$.
+x vaut $100$, puis $70$, $40$, $10$ et $-20$. Avant un 5e tour, $-20 < 0$ est vrai : la boucle s'arrête et le lutin dit $-20$.
 
 ::: remarque
 « répéter indéfiniment » ne s'arrête jamais : on l'utilise pour une animation ou un jeu.
@@ -156,18 +139,16 @@ Avant un 5e tour, $-20 < 0$ est vrai : la boucle s'arrête après $4$ tours et l
 [IMAGE_6]
 
 ::: propriete Blocs de mouvement et de stylo
-- « aller à x : … y : … » place le lutin en un point.
-- « s'orienter à 90 » donne au lutin l'orientation $90$, quelle que soit son orientation avant : l'orientation est **imposée**.
-- « tourner ↻ de 90 degrés » : quart de tour dans le sens des aiguilles d'une montre ; « tourner ↺ » : dans le sens **inverse**. La rotation **s'ajoute** à l'orientation actuelle.
-- « avancer de 50 pas » déplace le lutin de $50$ dans la direction où il regarde.
-- « ajouter 30 à x » : déplacement horizontal de $30$ ; « ajouter 30 à y » : déplacement vertical.
-- « stylo en position d'écriture » : le lutin trace ses déplacements ; « relever le stylo » : il ne trace plus ; « effacer tout » efface la scène.
+- « aller à x : … y : … » place le lutin en un point ; « s'orienter à 90 » **impose** l'orientation.
+- « tourner ↻ » (sens des aiguilles d'une montre) ou « tourner ↺ » **ajoute** un angle à l'orientation.
+- « avancer de 50 pas » : $50$ dans la direction du regard ; « ajouter 30 à x » : $30$ à l'horizontale.
+- « stylo en position d'écriture » : le lutin trace ; « relever le stylo » : il ne trace plus.
 :::
 
 ::: exemple Tracer un carré de côté 60
 [IMAGE_7]
 
-Le lutin part de $(0\ ;\ 0)$ vers la droite. Il passe par $(60\ ;\ 0)$, $(60\ ;\ 60)$, $(0\ ;\ 60)$ et revient en $(0\ ;\ 0)$ : quatre quarts de tour, soit $4 \times 90^\circ = 360^\circ$. La flèche orange indique l'orientation finale.
+Le lutin passe par $(60\ ;\ 0)$, $(60\ ;\ 60)$, $(0\ ;\ 60)$ et revient en $(0\ ;\ 0)$ : $4 \times 90^\circ = 360^\circ$.
 
 [IMAGE_8]
 :::
@@ -189,7 +170,7 @@ Un **bloc personnalisé** (famille « Mes blocs », en rose) donne un nom à une
 [IMAGE_9]
 
 ::: exemple
-Le bloc « triangle » trace un triangle équilatéral et ramène le lutin à son point de départ, avec la même orientation. Les trois appels tracent donc trois triangles équilatéraux de côtés $30$, $60$ et $90$ qui ont le sommet $(0\ ;\ 0)$ en commun.
+Le bloc « triangle » ramène le lutin à son départ : les trois appels tracent des triangles équilatéraux de côtés $30$, $60$ et $90$, de sommet commun $(0\ ;\ 0)$.
 
 [IMAGE_10]
 :::
@@ -207,7 +188,7 @@ Un script démarre par un événement : « quand le drapeau est cliqué », « q
 [IMAGE_11]
 
 ::: exemple
-À chaque appui sur la flèche droite, le lutin se déplace de $10$ vers la droite ; à chaque appui sur la flèche gauche, de $10$ vers la gauche. Partant de $x = 0$, après « droite, droite, droite, gauche », il est en $x = 20$.
+Flèche droite : $+10$ en x ; flèche gauche : $-10$. Après « droite, droite, droite, gauche », le lutin passe de $x = 0$ à $x = 20$.
 :::
 
 ::: definition Messages
@@ -221,9 +202,8 @@ Le Chat met total à $0$, puis envoie « compter » et attend : le Chien ajoute 
 :::
 
 ::: retenir
-- Un script s'exécute de haut en bas ; on le suit avec un tableau d'exécution.
-- « mettre » remplace la valeur d'une variable ; « ajouter » la modifie.
-- Un programme de calcul se traduit par une expression littérale.
+- On suit un script avec un tableau d'exécution.
+- « mettre » remplace, « ajouter » modifie ; un programme de calcul donne une expression.
 - « si … alors … sinon » : une seule branche est exécutée ; tester la valeur frontière.
 - « répéter n fois » : $n$ tours ; « répéter jusqu'à » : arrêt dès que la condition est vraie.
 - Orientation : $0$ haut, $90$ droite, $180$ bas, $-90$ gauche ; polygone régulier à $n$ côtés : tourner de $\dfrac{360}{n}$ degrés.

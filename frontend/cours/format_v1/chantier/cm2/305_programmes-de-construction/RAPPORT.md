@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `305_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 59
 rien de faux ; 10 erreurs générales restées sous la question 4 replacées sous leur question et réécrites en vraies erreurs ; 3 remarques en double retirées ; figure 4153 : le mot « écart » touchait l'arc, placé sous le segment
+
+## 01/12 — Transition texte → images (CM2 15/21), en ligne à 19 h 06
+
+- Corrigés des 10 exercices réécrits en entier (transition_305.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 14 figures nouvelles : 4 dans le cours (instruments, segment/droite/demi-droite, même côté ou de part et d'autre, triangle équilatéral au compas), 10 dans les corrigés (milieu à la règle, cartes dans l'ordre, rectangle sur papier uni, contrôle et déplacements du carré pointé, cercle passant par A, diamètre, rayon ou diamètre, arc des points à 4 cm, programme du badge).
+- Longueurs et positions recalculées à partir des points dessinés (TRX).
+- Cours réécrit (14 071 → 4 434 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 246 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_305.py = verif_305_origine.py (325) + verif_transition_305.py (254) ; aucun exercice retiré.

@@ -36,3 +36,11 @@ Sauvegarde intégrale avant écriture : `332_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 07
 25 calculs refaits justes ; 30 figures relues (positions sur les segments de probabilité vérifiées) ; question 3 du 4595 qui doublonnait la 4 réécrite ; « 2,4,6 » ambigu corrigé ; 1 doublon retiré, 1 erreur fréquente ajoutée ; 8 replacées ; 528 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 21/21), en ligne à 22 h 51
+
+- Corrigés des 10 exercices réécrits en entier (transition_332.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 18 figures nouvelles : 5 dans le cours (expérience aléatoire, issues de couleur, impossible-possible-certain, comparer deux groupes, le hasard n'a pas de mémoire), 13 dans les corrigés (lancer ou poser, liste de Tom, pièce, cœur ou rouge, rouge peu probable, secteurs de la roue, tombola sur le segment, faces par évènement, après l'échange, tailles des zones, pièce truquée, sac de 10 jetons, noir contre pas noir).
+- Cours réécrit (14 123 → 3 580 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 231 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_332.py = verif_332_origine.py (591, 17 calculs extraits) + verif_transition_332.py (258, positions sur le segment relues dans les figures) ; MathJax 17 formules, 0 erreur ; aucun exercice retiré.

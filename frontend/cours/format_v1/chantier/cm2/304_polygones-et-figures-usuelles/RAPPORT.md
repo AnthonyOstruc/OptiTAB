@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `304_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 57
 phrase confuse sur le contrôle des parallèles réécrite (4123) ; inégalité triangulaire (programme de 5e) remplacée par une explication avec les arcs (4135) ; solution collée sur une ligne remise une réponse par ligne (4129) ; 7 erreurs replacées sous leur question ou remplacées par de vraies erreurs ; 14 remarques en double retirées ; octogone : légende écartée des numéros (4116) ; deux cercles : lettres A et B écartées des côtés (4135)
+
+## 01/12 — Transition texte → images (CM2 14/21), en ligne à 18 h 57
+
+- Corrigés des 10 exercices réécrits en entier (transition_304.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 13 figures nouvelles : 4 dans le cours (codes, familles de quadrilatères, cercle au compas, perpendiculaire à l'équerre), 9 dans les corrigés (pentagone tourné, équerre au point commun, équilatéral isocèle, carré rectangle et losange, trapèze non rectangle, demi-droite graduée, corde et arc, angles du contre-exemple, compas ouvert à 5 cm).
+- Longueurs, angles et positions recalculés à partir des points dessinés (TRX).
+- Cours réécrit (14 038 → 4 381 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 254 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_304.py = verif_304_origine.py (380) + verif_transition_304.py (251) ; aucun exercice retiré.

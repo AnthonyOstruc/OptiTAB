@@ -62,3 +62,11 @@ Relecture question par question : 1 schéma ajouté (3241 Q3, division posée de
 
 ## Reprise des schémas — 17/11 22 h 28
 rien de faux (115 calculs refaits, prix et aires vérifiés) ; égalité fausse « 0,4 × 0,2 = 0,8 » d'une erreur fréquente réécrite en mots (3239) ; 6 erreurs fréquentes placées sous leur question, 2 ajoutées (3232, 3240) ; schémas tous contrôlés (opérations posées, échelles), aucun à changer
+
+## 01/12 — Transition texte → images (6e 3/26), en ligne à 10 h 40
+
+- Corrigés des 10 exercices réécrits en entier (transition_131.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question ; chaque calcul de la liste REP du verif d'origine écrit en égalité (261 égalités recalculées, 180 réponses retrouvées dans les textes).
+- 23 figures nouvelles (figures/figures_transition.py) : 6 dans les énoncés (addition de Lina, objets à convertir, rectangle 4,7 × 3,2, carré de périmètre 9,8 cm, étals du marché et du stand de crêpes), 15 dans les corrigés (tableaux de numération, rectangle en mm², virgule du produit, ×5, ×11 et ×9, carré de côté 2,45 cm, étiquette fausse, grillage, compost, recette et bénéfice, partage, lait), 2 dans le cours.
+- Cours réécrit (10 792 → 4 559 car. lus, 11 figures) ; fiche 1 175 car., 3 images.
+- Mesures : 0,63 image/question, 240 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_131.py = verif_131_origine.py (803) + verif_transition_131.py ; aucun exercice retiré.

@@ -28,3 +28,13 @@ Reprise des schémas question par question : le schéma des axes de l'exercice 3
 
 ## Reprise des schémas — 17/11 23 h 07
 13 calculs refaits, aucun faux (axe en diagonale et billard vérifiés case par case) ; figure 3525 : « M′ » décollé de l'arc ; 1 erreur fréquente rangée (3538) ; 61 espaces insécables ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 17/26), en ligne à 14 h 48
+
+- Corrigés des 10 exercices réécrits en entier (transition_145.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 25 figures nouvelles : 4 dans le cours (équerre et compas, axe en diagonale, triangle conservé, cœur complété), 21 dans les corrigés (compter les carreaux, médiatrice de [AA'], symétriques ou non, axes de la croix et du H, sapin, pas en diagonale, cercle symétrique, retrouver l'axe, billard).
+- Relecture des planches : une erreur corrigée avant publication (3533 : le symétrique de B est à 1 pas de l'axe, pas 2).
+- Toutes les figures recompilées avec la règle de lisibilité.
+- Cours réécrit (14 272 → 4 665 car. lus, 11 figures) ; fiche inchangée (2 057 car., 3 images).
+- Mesures : 0,62 image/question, 241 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_145.py = verif_145_origine.py (103) + verif_transition_145.py (257) ; verif_insecables.py traite aussi les espaces insécables écrites dans le code des verif ; aucun exercice retiré.

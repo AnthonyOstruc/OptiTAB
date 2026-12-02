@@ -80,3 +80,11 @@ Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intac
 
 ## Passe finale — 18/11 08 h 07
 251 calculs refaits, aucun faux ; formules fausses « P = 4 + c » (2856), « C = 3n » (2872) et « 4 × 3 = 12 est faux » (2867) réécrites en mots ; 1 erreur fréquente ajoutée (2854 Q4) ; 7 rangées sous leur question ; schémas 2854 et 2861 : valeur de x précisée
+
+## 30/11 — Transition texte → images (5e 8/20), en ligne à 19 h 36
+
+- Corrigés des 10 exercices réécrits en entier (transition_268.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice. Aucune égalité fausse dans les erreurs fréquentes (le contrôle d'origine les recalcule toutes).
+- 30 figures nouvelles (figures/figures_transition.py) : 25 dans les corrigés (bandes, balances, chaînes de calcul, tableaux, tableur), 1 dans l'énoncé 2872 (les deux tarifs), 4 dans le cours.
+- Cours raccourci (7 749 car. lus, 11 figures) et fiche (1 899 car., 4 images) : cours_fiche_268.py, relançable depuis la sauvegarde.
+- Mesures : 0,70 image/question, 245 car./question, 80 % d'énoncés illustrés.
+- Contrôles : verif_268.py = verif_268_origine.py (239 contrôles, 117 égalités recalculées) + verif_transition_268.py (282) ; MathJax 1 003 formules ; aucun exercice retiré.

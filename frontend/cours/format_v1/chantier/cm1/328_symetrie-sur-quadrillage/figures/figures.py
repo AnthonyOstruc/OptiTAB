@@ -130,7 +130,7 @@ def tri_image(P,names,axis='v',x0=-5,x1=5,y0=-4,y1=4,caption=''):
  return pic(L)
 def slide_vs_mirror():
  P=[(-4,0),(-1,0),(-1,3)];L=network(-5,10,-1,4)+[path(P,closed=True),path([refl(p) for p in P],G,True),path([(x+10,y) for x,y in P],'gray!70',True,'dashed')]
- L += [node(-2.5,-1.0,'Figure'),node(2.5,-1.0,'Symétrique',G),node(7.5,-1.0,'Glissé : faux','gray!80!black'),node(2.5,-2.2,'Le symétrique est retourné ; une copie glissée ne l’est pas',G)]
+ L += [node(-2.5,-1.6,'Figure'),node(2.5,-1.6,'Symétrique',G),node(7.5,-1.6,'Glissé : faux','gray!80!black'),node(2.5,-2.7,'Le symétrique est retourné ; une copie glissée ne l’est pas',G)]
  return pic(L)
 def flag2():
  F=[(1,1),(1,3),(2,3),(2,2),(3,2)];L=network(-4,4,-4,4,'vh')+[path(F,closed=True,opt='fill='+B+'!8')]
@@ -200,3 +200,11 @@ if __name__=='__main__':
  for k,a in {4527:'Rectangle avec un pli au milieu et deux points placés à même distance de part et d’autre : axe de symétrie',4528:'Losange non carré avec ses deux diagonales vertes en pointillés : deux axes',4530:'Point D à deux carreaux à droite de l’axe et son image D prime à deux carreaux à gauche, sur la même ligne',4532:'Segment CD sous un axe horizontal et son image verte au-dessus, dans les mêmes colonnes',4531:'Demi-sapin à gauche d’un axe vertical complété en vert à droite',4533:'Point R à trois intervalles à gauche de l’axe sur papier pointé et son image R prime à trois intervalles à droite',4535:'Triangle GHI à gauche d’un axe vertical et son symétrique vert à droite',4537:'Trois cases contre le pli à gauche et leurs trois cases symétriques vertes à droite',4538:'Point M et ses trois images vertes par rapport à deux axes perpendiculaires',4541:'Triangle GHI au-dessus d’un axe horizontal et son image verte au-dessous'}.items():C['exercices'][str(k)]['3']={'fichier':f'328_q4_{k}.png','alt':a}
  C['fiches']['267']['2']={'fichier':'328_cours_triangle.png','alt':'Triangle et son symétrique par rapport à un axe vertical'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

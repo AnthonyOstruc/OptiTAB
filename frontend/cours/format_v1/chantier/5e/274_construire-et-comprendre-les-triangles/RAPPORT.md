@@ -59,3 +59,11 @@ Vérifié question par question : 13 figures au cours (chaque partie) et une fig
 
 ## Passe finale — 18/11 08 h 22
 281 contrôles refaits (longueurs et angles des constructions recalculés), aucun faux ; équation fausse « 12 × BN = 18 » (2994) réécrite en mots ; tournure corrigée (2984) ; 2 erreurs fréquentes ajoutées (2978, 2998), 4 rangées ; schémas : médiatrice de [RT] prolongée jusqu'au centre O (2987), nom H décollé du pointillé (2982) ; verif mis à jour
+
+## 01/12 — Transition texte → images (5e 14/20), en ligne à 9 h 04
+
+- Corrigés des 10 exercices réécrits en entier (transition_274.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 11 figures nouvelles dans les corrigés (figures/figures_transition.py : tableau des triplets, droite du troisième côté, équilatéral, cas impossibles, erreur de Lina, angles de 100° et 85° qui s'écartent, hauteurs AH et BK, médiatrice de l'isocèle, angle extérieur, médiane du triangle rectangle) ; grandeurs mesurées sur les coordonnées dessinées.
+- Cours réécrit en entier (13 303 → 6 097 car. lus, ses 13 figures gardées, tous ses calculs gardés) ; fiche 2 019 car., 3 images (le tableau des triangles particuliers devient la figure du cours).
+- Mesures : 0,53 image/question, 235 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_274.py = verif_274_origine.py (292) + verif_transition_274.py ; MathJax 926 formules ; aucun exercice retiré.

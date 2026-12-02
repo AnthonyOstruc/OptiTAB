@@ -34,3 +34,12 @@ Sauvegarde intégrale avant écriture : `324_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 46
 48 calculs refaits justes ; 30 figures relues (disque : 12 et 32 carreaux recomptés) ; angle droit de P marqué d'un carré dans le corrigé (4481) ; 4 points « Lire le schéma » en double corrigés ; 2 erreurs fréquentes en double retirées, 1 scindée (4481) ; 357 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 13/21), en ligne à 21 h 45
+
+- Corrigés des 10 exercices réécrits en entier (transition_324.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 34 calculs extraits et vérifiés ; aucune mesure en degrés.
+- 16 figures nouvelles : 3 dans le cours (carreau coupé en deux moitiés, coin de l'équerre sur un angle obtus, côté doublé et aire × 4), 13 dans les corrigés (recoller sans trou ni chevauchement, aire et longueur, demi-carreaux, sommet et côtés, côté prolongé, pointe complétée, encadrement du disque, superposition de deux angles, angles x / z / y et angles B / C contre l'équerre, petit carré, tableau côté et aire, pièce Q).
+- Relecture : trois figures reprises (étiquette sur un trait, étiquette d'angle posée sur un côté, largeur).
+- Cours réécrit (14 112 → 3 612 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 206 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_324.py = verif_324_origine.py (403) + verif_transition_324.py (258) ; MathJax 166 formules, 0 erreur ; aucun exercice retiré.

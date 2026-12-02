@@ -25,16 +25,11 @@ Léo construit des carrés avec des carreaux de $1$ cm de côté, puis des cube
 ## Question 1 : Compter les carreaux des quatre carrés
 
 ::: methode
-Un carré de $n$ carreaux de côté contient $n$ rangées de $n$ carreaux : $n \times n = n^2$ carreaux.
+Un carré de $n$ carreaux de côté contient $n \times n = n^2$ carreaux.
 :::
 
-::: etape Rangées et colonnes
-| Côté | Produit | Notation | Carreaux |
-|---|---|---|---|
-| $1$ | $1 \times 1$ | $1^2$ | $1$ |
-| $2$ | $2 \times 2$ | $2^2$ | $4$ |
-| $3$ | $3 \times 3$ | $3^2$ | $9$ |
-| $4$ | $4 \times 4$ | $4^2$ | $16$ |
+::: etape
+Côtés $1$, $2$, $3$ et $4$ : on multiplie le côté par lui-même.
 :::
 
 [IMAGE_3]
@@ -43,84 +38,88 @@ Un carré de $n$ carreaux de côté contient $n$ rangées de $n$ carreaux : $n \
 $1 = 1^2$ ; $4 = 2 \times 2 = 2^2$ ; $9 = 3 \times 3 = 3^2$ ; $16 = 4 \times 4 = 4^2$.
 :::
 
+::: attention Erreur fréquente
+Compter seulement le tour du carré : on compte tous les carreaux.
+:::
+
 ## Question 2 : Sans dessiner
 
 ::: methode
-On applique la même règle : nombre de rangées $\times$ nombre de carreaux par rangée.
+On élève le côté au carré.
 :::
 
-::: etape Les deux calculs
-- Côté $7$ : $7^2 = 7 \times 7 = 49$ carreaux.
-- Côté $10$ : $10^2 = 10 \times 10 = 100$ carreaux.
-:::
-
-::: resultat
-Il faut $49$ carreaux pour le carré de côté $7$ et $100$ carreaux pour le carré de côté $10$.
-:::
-
-## Question 3 : Le cube d'arête 3
-
-::: methode
-On compte les petits cubes d'**une couche** (c'est un carré), puis on multiplie par le **nombre de couches**.
-:::
-
-::: etape Une couche
-La couche du haut (en vert ci-dessous) est un carré de $3$ petits cubes de côté :
-$$3 \times 3 = 9 \text{ petits cubes}$$
-:::
-
-::: etape Le nombre de couches
-Le cube a une hauteur de $3$ petits cubes : il est formé de $3$ couches identiques.
-:::
-
-::: etape Le nombre total
-$$
-\begin{aligned}
-3 \times 3 \times 3 &= 9 \times 3 \\
-&= 27
-\end{aligned}
-$$
+::: etape
+$7 \times 7 = 49$ et $10 \times 10 = 100$.
 :::
 
 [IMAGE_4]
 
 ::: resultat
-a) $9$ petits cubes ; b) $3$ couches ; c) $3 \times 3 \times 3 = 3^3 = 27$ petits cubes.
+$7^2 = 49$ carreaux ; $10^2 = 100$ carreaux.
 :::
 
 ::: attention Erreur fréquente
-Compter seulement les petits cubes **visibles** sur le dessin. Pour le cube d'arête $3$, on n'en voit que $19$ : les autres sont cachés à l'intérieur et derrière. On compte donc **couche par couche** : $3 \times 3 \times 3 = 27$.
+Calculer $7 \times 2 = 14$ : le carré n'est pas le double.
+:::
+
+## Question 3 : Le cube d'arête 3
+
+::: methode
+Nombre de petits cubes : une couche ($3 \times 3$), fois le nombre de couches.
+:::
+
+::: etape
+Couche du haut : $9$ ; $3$ couches : $9 \times 3 = 27$.
+:::
+
+[IMAGE_5]
+
+::: resultat
+a) $9$ ; b) $3$ ; c) $3 \times 3 \times 3 = 3^3 = 27$ petits cubes.
+:::
+
+::: attention Erreur fréquente
+Compter seulement les faces visibles : il y a aussi des cubes cachés.
 :::
 
 ## Question 4 : Les autres cubes
 
-::: etape Arête 1 et arête 2
-- Arête $1$ : $1 \times 1 \times 1 = 1^3 = 1$ petit cube.
-- Arête $2$ : $2$ couches de $2 \times 2 = 4$ petits cubes, soit $2 \times 2 \times 2 = 2^3 = 8$ petits cubes.
+::: methode
+Un cube d'arête $n$ contient $n \times n \times n = n^3$ petits cubes.
 :::
 
-::: etape Arête 10
-$10$ couches de $10 \times 10 = 100$ petits cubes :
-$$10 \times 10 \times 10 = 10^3 = 1\,000$$
+::: etape
+$1 \times 1 \times 1$ ; $2 \times 2 \times 2$ ; $10 \times 10 \times 10$.
 :::
 
 ::: resultat
-$1^3 = 1$ ; $2^3 = 8$ ; il faut $10^3 = 1\,000$ petits cubes pour le cube d'arête $10$.
+$1^3 = 1$ ; $2^3 = 8$ ; $10^3 = 1\,000$ petits cubes.
+:::
+
+::: attention Erreur fréquente
+Calculer $10 \times 3 = 30$ : le cube n'est pas le triple.
 :::
 
 ## Question 5 : Aire et volume
 
 ::: methode
-Un carreau de $1$ cm de côté a une aire de $1$ cm² ; un petit cube de $1$ cm d'arête a un volume de $1$ cm³.
+Aire d'un carré : côté$^2$ ; volume d'un cube : arête$^3$.
 :::
 
-::: etape Compter les unités
-- Le carré de côté $4$ est formé de $16$ carreaux de $1$ cm² : son aire est $4^2 = 16$ cm².
-- Le cube d'arête $3$ est formé de $27$ petits cubes de $1$ cm³ : son volume est $3^3 = 27$ cm³.
+::: etape
+$4^2 = 16$ et $3^3 = 27$.
 :::
 
 ::: resultat
-Aire : $16$ cm². Volume : $27$ cm³.
+$16$ cm² ; $27$ cm³.
+:::
+
+::: attention Erreur fréquente
+Écrire cm² pour un volume : un volume est en cm³.
+:::
+
+::: retenir
+$n^2 = n \times n$ (aire d'un carré) et $n^3 = n \times n \times n$ (volume d'un cube).
 :::
 
 Solution:
@@ -156,6 +155,9 @@ Difficulté: easy
    - c) Le cube de $3$.
    - d) Le triple de $3$.
 4. Tom a écrit : $3^2 = 6$ et $4^3 = 12$. Expliquer son erreur et corriger ses calculs.
+
+[IMAGE_1]
+
 5. Un cadenas a $3$ molettes. Chaque molette porte les chiffres de $0$ à $9$. Combien de codes différents peut-on former ? Écrire ce nombre comme un cube.
 
 Étapes:
@@ -163,105 +165,101 @@ Difficulté: easy
 ## Question 1 : Écrire avec un exposant
 
 ::: methode
-On compte les facteurs égaux : **deux** facteurs égaux donnent un carré (exposant $2$), **trois** facteurs égaux donnent un cube (exposant $3$).
+L'exposant compte le nombre de facteurs égaux.
 :::
 
-::: etape Compter les facteurs
-- a) Deux facteurs égaux à $11$ : $11 \times 11 = 11^2$.
-- b) Trois facteurs égaux à $2$ : $2 \times 2 \times 2 = 2^3$.
-- c) Deux facteurs égaux à $2{,}3$ : $2{,}3 \times 2{,}3 = 2{,}3^2$.
-- d) Trois facteurs égaux à $0{,}4$ : $0{,}4 \times 0{,}4 \times 0{,}4 = 0{,}4^3$.
+::: etape
+$2$ facteurs égaux : au carré ; $3$ facteurs : au cube.
 :::
 
 ::: resultat
 a) $11^2$ ; b) $2^3$ ; c) $2{,}3^2$ ; d) $0{,}4^3$.
 :::
 
+::: attention Erreur fréquente
+Écrire $2 \times 3$ pour $2^3$ : l'exposant n'est pas un facteur.
+:::
+
 ## Question 2 : Écrire le produit, puis calculer
 
 ::: methode
-$a^2 = a \times a$ et $a^3 = a \times a \times a$. Pour un cube, on calcule d'abord le produit des deux premiers facteurs.
+On écrit le produit des facteurs égaux, puis on le calcule.
 :::
 
-::: etape Les entiers
-- a) $9^2 = 9 \times 9 = 81$.
-- b) $5^3 = 5 \times 5 \times 5 = 25 \times 5 = 125$.
-- e) $10^3 = 10 \times 10 \times 10 = 1\,000$.
+::: etape
+$9 \times 9$ ; $5 \times 5 \times 5$ ; $0{,}3 \times 0{,}3$ ; $1{,}2 \times 1{,}2$ ; $10 \times 10 \times 10$.
 :::
 
-::: etape Les décimaux
-- c) $0{,}3^2 = 0{,}3 \times 0{,}3$. On calcule $3 \times 3 = 9$ ; le produit a $1 + 1 = 2$ chiffres après la virgule : $0{,}3^2 = 0{,}09$.
-- d) $1{,}2^2 = 1{,}2 \times 1{,}2$. On calcule $12 \times 12 = 144$ ; le produit a $2$ chiffres après la virgule : $1{,}2^2 = 1{,}44$.
-:::
+[IMAGE_2]
 
 ::: resultat
 a) $81$ ; b) $125$ ; c) $0{,}09$ ; d) $1{,}44$ ; e) $1\,000$.
 :::
 
 ::: attention Erreur fréquente
-Répondre $0{,}9$ pour $0{,}3^2$ : $0{,}3 \times 0{,}3$ a **deux** chiffres après la virgule, donc $0{,}3^2 = 0{,}09$. Contrôle : multiplier $0{,}3$ par un nombre plus petit que $1$ donne un résultat plus petit que $0{,}3$ ; or $0{,}9$ est plus grand.
+Écrire $0{,}3^2 = 0{,}9$ : on compte $2$ chiffres après la virgule.
 :::
 
 ## Question 3 : Carré ou double, cube ou triple
 
 ::: methode
-« Le carré de » donne une puissance $2$, « le double de » une multiplication par $2$ ; « le cube de » donne une puissance $3$, « le triple de » une multiplication par $3$.
+Le carré : $n \times n$ ; le double : $2 \times n$. Le cube : $n \times n \times n$ ; le triple : $3 \times n$.
 :::
 
-::: etape Les quatre calculs
-- a) Le carré de $7$ : $7^2 = 7 \times 7 = 49$.
-- b) Le double de $7$ : $2 \times 7 = 14$.
-- c) Le cube de $3$ : $3^3 = 3 \times 3 \times 3 = 27$.
-- d) Le triple de $3$ : $3 \times 3 = 9$.
+::: etape
+$7 \times 7$ et $2 \times 7$ ; $3 \times 3 \times 3$ et $3 \times 3$.
 :::
+
+[IMAGE_3]
 
 ::: resultat
-a) $49$ ; b) $14$ ; c) $27$ ; d) $9$. Le carré n'est pas le double, le cube n'est pas le triple.
+a) $7^2 = 49$ ; b) $2 \times 7 = 14$ ; c) $3^3 = 27$ ; d) $3 \times 3 = 9$.
+:::
+
+::: attention Erreur fréquente
+Confondre le carré et le double.
 :::
 
 ## Question 4 : L'erreur de Tom
 
 ::: methode
-On revient à la définition : l'exposant compte les facteurs égaux, ce n'est pas un nombre par lequel on multiplie.
+On revient à la définition : $3^2 = 3 \times 3$.
 :::
 
-::: etape Ce que Tom a calculé
-Tom a multiplié la base par l'exposant : $3 \times 2 = 6$ et $4 \times 3 = 12$.
+::: etape
+Tom a multiplié le nombre par l'exposant.
 :::
 
-::: etape Les bons calculs
-$$3^2 = 3 \times 3 = 9$$
-$$
-\begin{aligned}
-4^3 &= 4 \times 4 \times 4 \\
-&= 16 \times 4 \\
-&= 64
-\end{aligned}
-$$
-:::
+[IMAGE_4]
 
 ::: resultat
-Tom a confondu exposant et facteur : $3^2 = 9$ et $4^3 = 64$.
+Tom a multiplié par l'exposant : $3^2 = 9$ et $4^3 = 64$.
+:::
+
+::: attention Erreur fréquente
+Calculer $3^2$ comme $3 \times 2$.
 :::
 
 ## Question 5 : Les codes du cadenas
 
 ::: methode
-On compte les choix possibles molette par molette, comme on compte les petits cubes couche par couche.
+Pour chaque molette, $10$ choix ; on multiplie les choix.
 :::
 
-::: etape Deux molettes
-Pour la $1^{\text{re}}$ molette, il y a $10$ chiffres possibles ; pour chacun, la $2^{\text{e}}$ molette offre $10$ chiffres : $10 \times 10 = 100$ débuts de code (de $00$ à $99$).
-:::
-
-::: etape Trois molettes
-Chacun de ces $100$ débuts se complète par $10$ chiffres sur la $3^{\text{e}}$ molette :
-$$10 \times 10 \times 10 = 10^3 = 1\,000$$
-On retrouve les codes de $000$ à $999$.
+::: etape
+$10$ choix, puis $10$, puis $10$.
 :::
 
 ::: resultat
-On peut former $1\,000 = 10^3$ codes différents.
+$10 \times 10 \times 10 = 10^3 = 1\,000$ codes.
+:::
+
+::: attention Erreur fréquente
+Additionner les choix : $10 + 10 + 10 = 30$.
+:::
+
+::: retenir
+$n^2$ n'est pas $2n$, et $n^3$ n'est pas $3n$.
 :::
 
 Solution:
@@ -300,51 +298,49 @@ On construit un motif de points qui grandit : à chaque étape, les points forme
 ## Question 1 : Les étapes 1 à 4
 
 ::: methode
-À l'étape $n$, le carré a $n$ rangées de $n$ points : il y a $n \times n = n^2$ points.
+À l'étape $n$, les points forment un carré de $n$ points de côté.
 :::
 
-::: etape Compter
-- Étape $1$ : $1 = 1^2$ point.
-- Étape $2$ : $2 \times 2 = 4 = 2^2$ points.
-- Étape $3$ : $3 \times 3 = 9 = 3^2$ points.
-- Étape $4$ : $4 \times 4 = 16 = 4^2$ points.
+::: etape
+Côtés $1$, $2$, $3$, $4$.
 :::
 
 ::: resultat
 $1 = 1^2$ ; $4 = 2^2$ ; $9 = 3^2$ ; $16 = 4^2$.
 :::
 
+::: attention Erreur fréquente
+Ajouter toujours le même nombre de points : l'ajout grandit.
+:::
+
 ## Question 2 : L'étape 5
 
 ::: methode
-On calcule $5^2$, puis on compare avec l'étape $4$ ; la figure montre les points ajoutés.
+On calcule $5^2$, puis la différence avec l'étape $4$.
 :::
 
-::: etape Nombre de points
-$$5^2 = 5 \times 5 = 25$$
-:::
-
-::: etape Points ajoutés
-$$25 - 16 = 9$$
-Sur la figure, les points ajoutés (en vert) forment une colonne de $4$ points, une rangée de $4$ points et le point du coin : $4 + 4 + 1 = 9$.
+::: etape
+$5^2 = 25$ et $25 - 16 = 9$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-L'étape $5$ compte $25$ points ; il faut ajouter $9$ points.
+$5^2 = 25$ points ; $25 - 16 = 9$ points ajoutés.
+:::
+
+::: attention Erreur fréquente
+Répondre $20$ points en ajoutant $4$ comme avant.
 :::
 
 ## Question 3 : Le tableau
 
 ::: methode
-Le nombre de points de l'étape $n$ est le carré $n^2$ : ce sont les carrés des entiers à connaître.
+Étape $n$ : $n^2$ points.
 :::
 
-::: etape Calculer les carrés
-| Étape | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
-|---|---|---|---|---|---|---|---|
-| Nombre de points | $36$ | $49$ | $64$ | $81$ | $100$ | $121$ | $144$ |
+::: etape
+$6^2$, $7^2$, … jusqu'à $12^2$.
 :::
 
 ::: resultat
@@ -352,41 +348,49 @@ $36$ ; $49$ ; $64$ ; $81$ ; $100$ ; $121$ ; $144$.
 :::
 
 ::: attention Erreur fréquente
-Croire que l'étape $10$ a deux fois plus de points que l'étape $5$, soit $2 \times 25 = 50$ points. En réalité, l'étape $10$ compte $10^2 = 100$ points : quand le côté double, le nombre de points est multiplié par $4$.
+Écrire $2 \times n$ au lieu de $n^2$.
 :::
 
 ## Question 4 : Retrouver l'étape
 
 ::: methode
-On cherche le nombre qui, multiplié par lui-même, donne le nombre de points.
+On cherche le nombre dont le carré vaut $81$, puis $121$.
 :::
 
-::: etape Lire la table des carrés à l'envers
-- $9 \times 9 = 81$, donc $81 = 9^2$ : c'est l'étape $9$.
-- $11 \times 11 = 121$, donc $121 = 11^2$ : c'est l'étape $11$.
+::: etape
+$9 \times 9 = 81$ et $11 \times 11 = 121$.
 :::
 
 ::: resultat
-$81$ points : étape $9$. $121$ points : étape $11$.
+Étape $9$ ($9^2 = 81$) ; étape $11$ ($11^2 = 121$).
+:::
+
+::: attention Erreur fréquente
+Diviser $81$ par $2$.
 :::
 
 ## Question 5 : Exactement 50 points ?
 
 ::: methode
-On encadre $50$ entre deux carrés d'entiers qui se suivent.
+On encadre $50$ entre deux carrés consécutifs.
 :::
 
-::: etape Encadrer
-$$7^2 = 49 < 50 < 64 = 8^2$$
-L'étape $7$ compte $49$ points et l'étape suivante, l'étape $8$, en compte $64$.
+::: etape
+$7^2 = 49$ et $8^2 = 64$.
 :::
 
-::: etape Conclure
-Il n'y a pas d'étape entre l'étape $7$ et l'étape $8$ : aucune étape ne compte $50$ points. $50$ n'est pas un carré parfait.
-:::
+[IMAGE_3]
 
 ::: resultat
-Non : $49 < 50 < 64$, donc $50$ n'est le carré d'aucun entier.
+Non : $7^2 = 49 < 50 < 64 = 8^2$.
+:::
+
+::: attention Erreur fréquente
+Croire que tout nombre est un carré parfait.
+:::
+
+::: retenir
+Les carrés parfaits : $1$, $4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$, $100$…
 :::
 
 Solution:
@@ -423,101 +427,101 @@ Difficulté: medium
 ## Question 1 : Les carrés parfaits
 
 ::: methode
-On cherche chaque nombre dans la table des carrés ; s'il n'y est pas, on l'encadre entre deux carrés qui se suivent.
+Un carré parfait est le carré d'un entier ; sinon, il tombe entre deux carrés.
 :::
 
-::: etape Les carrés parfaits
-$25 = 5 \times 5 = 5^2$ ; $49 = 7 \times 7 = 7^2$ ; $100 = 10 \times 10 = 10^2$ ; $144 = 12 \times 12 = 12^2$.
+::: etape
+$5^2 = 25$, $7^2 = 49$, $10^2 = 100$, $12^2 = 144$ ; $30$ et $80$ tombent entre deux carrés.
 :::
 
-::: etape Les autres
-- $5^2 = 25 < 30 < 36 = 6^2$ : $30$ n'est pas un carré parfait.
-- $8^2 = 64 < 80 < 81 = 9^2$ : $80$ n'est pas un carré parfait.
-:::
+[IMAGE_1]
 
 ::: resultat
-$25 = 5^2$, $49 = 7^2$, $100 = 10^2$ et $144 = 12^2$ sont des carrés parfaits ; $30$ et $80$ n'en sont pas.
+$25 = 5^2$ ; $49 = 7^2$ ; $100 = 10^2$ ; $144 = 12^2$. $30$ et $80$ ne sont pas des carrés parfaits ($25 < 30 < 36$ et $64 < 80 < 81$).
+:::
+
+::: attention Erreur fréquente
+Croire $80$ carré parfait parce qu'il finit par $0$ comme $100$.
 :::
 
 ## Question 2 : Compléter
 
 ::: methode
-On cherche le nombre qui, utilisé deux fois (carré) ou trois fois (cube) comme facteur, donne le résultat. On vérifie en refaisant le produit.
+On cherche le nombre qui, multiplié par lui-même ($2$ ou $3$ fois), donne le résultat.
 :::
 
-::: etape Les carrés
-- a) $9 \times 9 = 81$, donc $9^2 = 81$.
-- d) $0{,}5 \times 0{,}5 = 0{,}25$, donc $0{,}5^2 = 0{,}25$.
-:::
-
-::: etape Les cubes
-- b) $3 \times 3 \times 3 = 9 \times 3 = 27$, donc $3^3 = 27$.
-- c) $10 \times 10 \times 10 = 1\,000$, donc $10^3 = 1\,000$.
-- e) $5 \times 5 \times 5 = 25 \times 5 = 125$, donc $5^3 = 125$.
+::: etape
+$9 \times 9 = 81$ ; $3 \times 3 \times 3 = 27$ ; $0{,}5 \times 0{,}5 = 0{,}25$.
 :::
 
 ::: resultat
 a) $9$ ; b) $3$ ; c) $10$ ; d) $0{,}5$ ; e) $5$.
 :::
 
+::: attention Erreur fréquente
+Diviser par l'exposant : $81 \div 2$ ou $27 \div 3$.
+:::
+
 ## Question 3 : À la fois carré et cube
 
 ::: methode
-Il y a peu de cubes entre $2$ et $100$ : on les liste, puis on teste chacun.
+On liste les cubes ($8$, $27$, $64$) et on cherche un carré parmi eux.
 :::
 
-::: etape Les cubes entre 2 et 100
-$2^3 = 8$ ; $3^3 = 27$ ; $4^3 = 64$ ; puis $5^3 = 125$ dépasse $100$.
+::: etape
+$8$ et $27$ ne sont pas des carrés ; $64 = 8 \times 8$.
 :::
 
-::: etape Tester chaque cube
-- $2^2 = 4 < 8 < 9 = 3^2$ : $8$ n'est pas un carré parfait.
-- $5^2 = 25 < 27 < 36 = 6^2$ : $27$ n'est pas un carré parfait.
-- $8 \times 8 = 64$ : $64$ est un carré parfait.
-:::
+[IMAGE_2]
 
 ::: resultat
-$64$ convient : $64 = 8^2 = 4^3$.
+$64 = 8^2 = 4^3$.
+:::
+
+::: attention Erreur fréquente
+Proposer $1$ : il n'est pas entre $2$ et $100$.
 :::
 
 ## Question 4 : L'affirmation de Lina
 
 ::: methode
-Un seul exemple ne prouve pas qu'une affirmation est toujours vraie ; un seul **contre-exemple** suffit à prouver qu'elle est fausse.
+Un seul contre-exemple suffit.
 :::
 
-::: etape L'exemple de Lina
-$9 = 3^2$ et $16 = 4^2$ sont des carrés parfaits, et $9 + 16 = 25 = 5^2$ : son exemple est juste.
-:::
-
-::: etape Un autre essai
-$4 = 2^2$ et $9 = 3^2$ sont des carrés parfaits, et $4 + 9 = 13$. Or $3^2 = 9 < 13 < 16 = 4^2$ : $13$ n'est pas un carré parfait.
+::: etape
+$9 + 16 = 25 = 5^2$, mais $4 + 9 = 13$, qui n'est pas un carré.
 :::
 
 ::: resultat
-Lina a tort : $4 + 9 = 13$ n'est pas un carré parfait. C'est un contre-exemple.
+a) $9 + 16 = 25 = 5^2$. b) $4 + 9 = 13$, qui n'est pas un carré parfait : Lina a tort.
+:::
+
+::: attention Erreur fréquente
+Croire qu'un exemple qui marche prouve la règle.
 :::
 
 ## Question 5 : Ranger des puissances
 
 ::: methode
-On calcule chaque puissance, puis on range les résultats.
+On calcule chaque puissance, puis on range.
 :::
 
-::: etape Calculer
-$3^2 = 9$ ; $2^3 = 8$ ; $10^2 = 100$ ; $5^3 = 125$ ; $1^3 = 1$.
+::: etape
+$1$ ; $8$ ; $9$ ; $100$ ; $125$.
 :::
 
-::: etape Ranger
-$1 < 8 < 9 < 100 < 125$.
-:::
+[IMAGE_3]
 
 ::: resultat
 $1^3 < 2^3 < 3^2 < 10^2 < 5^3$.
 :::
 
 ::: attention Erreur fréquente
-Comparer seulement les nombres écrits en bas : $10 > 5$ ne permet pas de conclure que $10^2$ est plus grand que $5^3$. Ici $10^2 = 100$ et $5^3 = 125$ : il faut toujours **calculer** avant de comparer.
+Ranger selon l'exposant ou selon le nombre du bas.
+:::
+
+::: retenir
+Pour comparer des puissances, on les calcule d'abord.
 :::
 
 Solution:
@@ -549,138 +553,101 @@ Calculer chaque expression en détaillant les étapes.
 ## Question 1 : A et B
 
 ::: methode
-On effectue d'abord les parenthèses, puis les carrés et les cubes, puis les multiplications, enfin les additions et les soustractions.
+La puissance passe avant la multiplication ; les parenthèses d'abord.
 :::
 
-::: etape Calculer A
-Pas de parenthèse : le carré porte seulement sur $6$.
-$$
-\begin{aligned}
-A &= 2 \times 6^2 - 9 \\
-&= 2 \times 36 - 9 \\
-&= 72 - 9 \\
-&= 63
-\end{aligned}
-$$
+::: etape
+$A = 2 \times 36 - 9$ ; $B = 12^2 - 9 = 144 - 9$.
 :::
 
-::: etape Calculer B
-La parenthèse se calcule d'abord, puis on l'élève au carré.
-$$
-\begin{aligned}
-B &= (2 \times 6)^2 - 9 \\
-&= 12^2 - 9 \\
-&= 144 - 9 \\
-&= 135
-\end{aligned}
-$$
-:::
+[IMAGE_1]
 
 ::: resultat
-$A = 63$ et $B = 135$.
+$A = 63$ ; $B = 135$.
 :::
 
 ::: attention Erreur fréquente
-Dans $A = 2 \times 6^2 - 9$, calculer $2 \times 6 = 12$ puis $12^2$ : c'est le calcul de $B$. Sans parenthèse, le carré porte **seulement** sur le nombre écrit juste avant l'exposant.
+Calculer $2 \times 6 = 12$ avant le carré dans $A$.
 :::
 
 ## Question 2 : C, D et E
 
-::: etape Calculer C
-$$
-\begin{aligned}
-C &= 2 + 4^2 \\
-&= 2 + 16 \\
-&= 18
-\end{aligned}
-$$
+::: methode
+Sans parenthèses, le carré ne porte que sur le nombre juste avant.
 :::
 
-::: etape Calculer D
-$$
-\begin{aligned}
-D &= (2 + 4)^2 \\
-&= 6^2 \\
-&= 36
-\end{aligned}
-$$
-:::
-
-::: etape Calculer E
-$$
-\begin{aligned}
-E &= 2^2 + 4^2 \\
-&= 4 + 16 \\
-&= 20
-\end{aligned}
-$$
+::: etape
+$C = 2 + 16$ ; $D = 6^2$ ; $E = 4 + 16$.
 :::
 
 ::: resultat
 $C = 18$ ; $D = 36$ ; $E = 20$.
 :::
 
+::: attention Erreur fréquente
+Croire que $C$ vaut $6^2$.
+:::
+
 ## Question 3 : F et G
 
-::: etape Calculer F
-On calcule les deux cubes, puis le produit, puis la différence.
-$$
-\begin{aligned}
-F &= 10^3 - 4 \times 3^3 \\
-&= 1\,000 - 4 \times 27 \\
-&= 1\,000 - 108 \\
-&= 892
-\end{aligned}
-$$
+::: methode
+Les puissances d'abord, puis les multiplications, puis l'addition ou la soustraction.
 :::
 
-::: etape Calculer G
-$$
-\begin{aligned}
-G &= 2 \times 3^2 + 5 \times 2^3 \\
-&= 2 \times 9 + 5 \times 8 \\
-&= 18 + 40 \\
-&= 58
-\end{aligned}
-$$
+::: etape
+$F = 1\,000 - 4 \times 27$ ; $G = 2 \times 9 + 5 \times 8$.
 :::
+
+[IMAGE_2]
 
 ::: resultat
-$F = 892$ et $G = 58$.
+$F = 892$ ; $G = 58$.
+:::
+
+::: attention Erreur fréquente
+Calculer $4 \times 3 = 12$ avant le cube.
 :::
 
 ## Question 4 : H
 
-::: etape Calculer H
-La parenthèse d'abord, puis les puissances, puis la soustraction.
-$$
-\begin{aligned}
-H &= (7 - 2)^3 - 5^2 \\
-&= 5^3 - 5^2 \\
-&= 125 - 25 \\
-&= 100
-\end{aligned}
-$$
+::: methode
+La parenthèse, puis les puissances.
+:::
+
+::: etape
+$H = 5^3 - 5^2 = 125 - 25$.
 :::
 
 ::: resultat
 $H = 100$.
 :::
 
+::: attention Erreur fréquente
+Calculer $7^3 - 2^3$ : on calcule d'abord la parenthèse.
+:::
+
 ## Question 5 : L'affirmation de Sacha
 
 ::: methode
-On compare les valeurs trouvées à la question 2.
+On compare les valeurs de $D$ et de $E$.
 :::
 
-::: etape Comparer
-$D = (2 + 4)^2 = 36$ alors que $E = 2^2 + 4^2 = 20$ : $36 \neq 20$.
-
-[IMAGE_1]
+::: etape
+$D = 36$ et $E = 20$ : il manque les deux rectangles du carré.
 :::
+
+[IMAGE_3]
 
 ::: resultat
-Sacha a tort : le carré d'une somme n'est pas la somme des carrés, $(2 + 4)^2 \neq 2^2 + 4^2$.
+Non : $D = 36$ et $E = 20$.
+:::
+
+::: attention Erreur fréquente
+Mettre au carré chaque nombre d'une somme.
+:::
+
+::: retenir
+Priorités : parenthèses, puis puissances, puis $\times$ et $\div$, puis $+$ et $-$.
 :::
 
 Solution:
@@ -704,6 +671,9 @@ Difficulté: medium
 3. On considère l'égalité $x^2 = 2x$.
    - a) Est-elle vraie pour $x = 3$ ? Pour $x = 2$ ? Pour $x = 0$ ?
    - b) Cette égalité est-elle vraie pour tous les nombres ? Justifier.
+
+[IMAGE_1]
+
 4. L'aire d'un disque de rayon $r$ est donnée par la formule $\pi \times r^2$. Calculer l'aire d'un disque de rayon $5$ cm, en prenant $3{,}14$ pour $\pi$.
 
 Étapes:
@@ -711,112 +681,83 @@ Difficulté: medium
 ## Question 1 : A et B pour x = 2
 
 ::: methode
-On remplace $x$ par $2$ en rétablissant les signes $\times$, puis on applique les priorités. Dans $5x^2$, seul $x$ est au carré ; dans $(5x)^2$, c'est tout le produit $5x$.
+On remplace $x$ par $2$ et on respecte les priorités.
 :::
 
-::: etape Calculer A
-$$
-\begin{aligned}
-A &= 5 \times 2^2 - 4 \\
-&= 5 \times 4 - 4 \\
-&= 20 - 4 \\
-&= 16
-\end{aligned}
-$$
+::: etape
+$A = 5 \times 4 - 4$ ; $B = 10^2 - 4$.
 :::
 
-::: etape Calculer B
-$$
-\begin{aligned}
-B &= (5 \times 2)^2 - 4 \\
-&= 10^2 - 4 \\
-&= 100 - 4 \\
-&= 96
-\end{aligned}
-$$
-:::
+[IMAGE_2]
 
 ::: resultat
-Pour $x = 2$ : $A = 16$ et $B = 96$.
+$A = 16$ ; $B = 96$.
+:::
+
+::: attention Erreur fréquente
+Calculer $5x^2$ comme $(5x)^2$.
 :::
 
 ## Question 2 : Pour x = 1,5
 
-::: etape Le carré
-$x^2 = 1{,}5 \times 1{,}5$. On calcule $15 \times 15 = 225$, avec $2$ chiffres après la virgule : $x^2 = 2{,}25$.
+::: methode
+On calcule $x^2$, puis $x^3 = x^2 \times x$.
 :::
 
-::: etape Le cube
-$$
-\begin{aligned}
-x^3 &= 1{,}5 \times 1{,}5 \times 1{,}5 \\
-&= 2{,}25 \times 1{,}5 \\
-&= 3{,}375
-\end{aligned}
-$$
-:::
-
-::: etape L'expression
-$$
-\begin{aligned}
-2x^2 + 3 &= 2 \times 1{,}5^2 + 3 \\
-&= 2 \times 2{,}25 + 3 \\
-&= 4{,}5 + 3 \\
-&= 7{,}5
-\end{aligned}
-$$
+::: etape
+$1{,}5 \times 1{,}5 = 2{,}25$ ; $2{,}25 \times 1{,}5 = 3{,}375$ ; $2 \times 2{,}25 + 3 = 7{,}5$.
 :::
 
 ::: resultat
 $x^2 = 2{,}25$ ; $x^3 = 3{,}375$ ; $2x^2 + 3 = 7{,}5$.
 :::
 
+::: attention Erreur fréquente
+Calculer $1{,}5^2 = 3$ : c'est $1{,}5 \times 1{,}5$.
+:::
+
 ## Question 3 : Tester l'égalité x² = 2x
 
 ::: methode
-Pour chaque valeur, on calcule **séparément** $x^2$ et $2x$, puis on compare.
+On calcule les deux membres pour chaque valeur.
 :::
 
-::: etape Les trois tests
-- Pour $x = 3$ : $x^2 = 3 \times 3 = 9$ et $2x = 2 \times 3 = 6$. Égalité **fausse**.
-- Pour $x = 2$ : $x^2 = 2 \times 2 = 4$ et $2x = 2 \times 2 = 4$. Égalité **vraie**.
-- Pour $x = 0$ : $x^2 = 0 \times 0 = 0$ et $2x = 2 \times 0 = 0$. Égalité **vraie**.
+::: etape
+$x = 3$ : $9$ et $6$ ; $x = 2$ : $4$ et $4$ ; $x = 0$ : $0$ et $0$.
 :::
 
-::: etape Conclure
-Pour $x = 3$, on obtient $9 \neq 6$ : l'égalité est fausse pour ce nombre. Un seul contre-exemple suffit.
-:::
+[IMAGE_3]
 
 ::: resultat
-a) Fausse pour $x = 3$ ; vraie pour $x = 2$ et pour $x = 0$. b) Non : $x = 3$ est un contre-exemple.
+a) Fausse pour $3$ ($9 \neq 6$) ; vraie pour $2$ et pour $0$. b) Non, $x = 3$ est un contre-exemple.
 :::
 
 ::: attention Erreur fréquente
-Confondre $x^2$ et $2x$ : pour $x = 3$, $x^2 = 9$ mais $2x = 6$. Les deux ne sont égaux que pour quelques nombres particuliers, comme $0$ et $2$.
+Conclure « toujours vraie » après deux essais réussis.
 :::
 
 ## Question 4 : L'aire du disque
 
 ::: methode
-On remplace $r$ par $5$ et $\pi$ par $3{,}14$ ; le carré porte seulement sur $r$.
+On remplace $r$ par $5$, puis on calcule le carré d'abord.
 :::
 
-::: etape Calculer
-$$
-\begin{aligned}
-\pi \times r^2 &\approx 3{,}14 \times 5^2 \\
-&\approx 3{,}14 \times 25 \\
-&\approx 78{,}5
-\end{aligned}
-$$
+::: etape
+$5^2 = 25$ ; $3{,}14 \times 25 = 78{,}5$.
 :::
+
+[IMAGE_4]
 
 ::: resultat
-L'aire du disque est d'environ $78{,}5$ cm².
+Environ $78{,}5$ cm².
 :::
 
 ::: attention Erreur fréquente
-Calculer $3{,}14 \times 5 \times 2$ pour l'aire du disque : c'est confondre $r^2$ et $2r$. L'aire utilise $r^2 = 5 \times 5 = 25$.
+Calculer $3{,}14 \times 5 \times 2$ : c'est $r^2$, pas $2r$.
+:::
+
+::: retenir
+$5x^2 = 5 \times x \times x$, mais $(5x)^2 = 5x \times 5x$.
 :::
 
 Solution:
@@ -852,93 +793,101 @@ Une terrasse carrée mesure $4{,}5$ m de côté. On la recouvre de dalles carr�
 ## Question 1 : Les dalles le long d'un côté
 
 ::: methode
-On cherche combien de fois la longueur d'une dalle tient dans la longueur du côté.
+On divise le côté de la terrasse par le côté d'une dalle.
 :::
 
-::: etape Diviser
-$$4{,}5 \div 0{,}5 = 45 \div 5 = 9$$
-Contrôle : $9 \times 0{,}5 = 4{,}5$ m.
+::: etape
+$4{,}5 \div 0{,}5 = 9$.
 :::
 
 ::: resultat
-Il faut $9$ dalles le long d'un côté.
+$9$ dalles.
+:::
+
+::: attention Erreur fréquente
+Calculer $4{,}5 \times 0{,}5$.
 :::
 
 ## Question 2 : Le nombre total de dalles
 
 ::: methode
-La terrasse est formée de $9$ rangées de $9$ dalles.
+$9$ rangées de $9$ dalles : $9^2$.
 :::
 
-::: etape Un carré
-$$9 \times 9 = 9^2 = 81$$
+::: etape
+$9 \times 9 = 81$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-Il faut $9^2 = 81$ dalles.
+$9^2 = 81$ dalles.
+:::
+
+::: attention Erreur fréquente
+Compter seulement $2 \times 9 = 18$ dalles.
 :::
 
 ## Question 3 : Les aires
 
 ::: methode
-L'aire d'un carré de côté $c$ est $c^2$ ; avec des longueurs en m, l'aire est en m².
+Aire d'un carré : côté$^2$ ; on vérifie avec le nombre de dalles.
 :::
 
-::: etape Calculer les deux aires
-- Terrasse : $4{,}5^2 = 4{,}5 \times 4{,}5 = 20{,}25$ m².
-- Une dalle : $0{,}5^2 = 0{,}5 \times 0{,}5 = 0{,}25$ m².
-:::
-
-::: etape Vérifier
-$81$ dalles couvrent $81 \times 0{,}25 = 20{,}25$ m² : c'est exactement l'aire de la terrasse.
+::: etape
+$4{,}5^2 = 20{,}25$ ; $0{,}5^2 = 0{,}25$ ; $81 \times 0{,}25 = 20{,}25$.
 :::
 
 ::: resultat
-Terrasse : $20{,}25$ m² ; dalle : $0{,}25$ m². Les $81$ dalles couvrent bien toute la terrasse.
+$4{,}5^2 = 20{,}25$ m² ; $0{,}5^2 = 0{,}25$ m² ; $81 \times 0{,}25 = 20{,}25$ m².
 :::
 
 ::: attention Erreur fréquente
-Diviser l'aire de la terrasse par le côté d'une dalle : $20{,}25 \div 0{,}5 = 40{,}5$ n'a pas de sens, car on mélange une aire et une longueur. On divise une aire par une aire ($20{,}25 \div 0{,}25 = 81$) ou on compte rangées $\times$ colonnes ($9^2 = 81$).
+Écrire $0{,}5^2 = 1$ ou $0{,}5^2 = 2{,}5$.
 :::
 
 ## Question 4 : Les boîtes
 
 ::: methode
-On ne peut acheter qu'un nombre entier de boîtes : il en faut assez pour avoir au moins $81$ dalles.
+On cherche le nombre de boîtes de $20$ qui suffit pour $81$ dalles.
 :::
 
-::: etape Combien de boîtes ?
-$4 \times 20 = 80$ : c'est une dalle de trop peu. $5 \times 20 = 100 \geqslant 81$ : cinq boîtes suffisent.
+::: etape
+$4 \times 20 = 80 < 81$ : il faut $5$ boîtes, soit $100$ dalles.
 :::
 
-::: etape Les dalles restantes
-$$100 - 81 = 19$$
-:::
+[IMAGE_3]
 
 ::: resultat
-Il faut acheter $5$ boîtes ; il restera $19$ dalles.
+$5$ boîtes ; il reste $19$ dalles.
+:::
+
+::: attention Erreur fréquente
+Acheter $4$ boîtes : il manquerait une dalle.
 :::
 
 ## Question 5 : L'agrandissement
 
-::: etape a) Nouveau nombre de dalles
-$5 \div 0{,}5 = 10$ dalles par côté, donc :
-$$10 \times 10 = 10^2 = 100 \text{ dalles}$$
+::: methode
+Nouveau côté : $5 \div 0{,}5 = 10$ dalles.
 :::
 
-::: etape b) Augmentation de l'aire
-Nouvelle aire : $5^2 = 25$ m².
-$$25 - 20{,}25 = 4{,}75 \text{ m}^2$$
+::: etape
+$10^2 = 100$ ; $100 - 81 = 19$ ; $5^2 - 4{,}5^2 = 25 - 20{,}25$.
 :::
 
-::: etape c) Les dalles restantes
-Il faut ajouter $100 - 81 = 19$ dalles. Il en reste exactement $19$ : elles suffisent. Contrôle : $19 \times 0{,}25 = 4{,}75$ m², c'est bien l'augmentation de l'aire.
-:::
+[IMAGE_4]
 
 ::: resultat
-a) $100$ dalles ; b) l'aire augmente de $4{,}75$ m² ; c) oui, les $19$ dalles restantes suffisent tout juste.
+a) $10^2 = 100$ dalles ; b) $25 - 20{,}25 = 4{,}75$ m² ; c) oui, il faut $19$ dalles de plus et il en reste $19$.
+:::
+
+::: attention Erreur fréquente
+Croire que $0{,}5$ m de plus ajoute une seule rangée de $9$ dalles.
+:::
+
+::: retenir
+Un carré de $n$ dalles de côté en contient $n^2$.
 :::
 
 Solution:
@@ -972,104 +921,99 @@ Une boîte cubique a une arête intérieure de $30$ cm. On la remplit entièrem
 ## Question 1 : Le long d'une arête
 
 ::: methode
-On cherche combien de fois $5$ cm tient dans $30$ cm.
+On divise l'arête de la boîte par l'arête d'un petit cube.
 :::
 
-::: etape Diviser
-$$30 \div 5 = 6$$
+::: etape
+$30 \div 5 = 6$.
 :::
 
 ::: resultat
-On aligne $6$ petits cubes le long d'une arête.
+$6$ petits cubes.
+:::
+
+::: attention Erreur fréquente
+Calculer $30 - 5 = 25$.
 :::
 
 ## Question 2 : Une couche, puis toute la boîte
 
 ::: methode
-Une couche est un carré de $6$ petits cubes de côté ; la boîte contient $6$ couches.
+Une couche : $6^2$ ; la boîte : $6$ couches, soit $6^3$.
 :::
 
-::: etape Une couche
-$$6 \times 6 = 6^2 = 36 \text{ petits cubes}$$
-:::
-
-::: etape Toute la boîte
-$$
-\begin{aligned}
-6 \times 6 \times 6 &= 36 \times 6 \\
-&= 216
-\end{aligned}
-$$
+::: etape
+$6 \times 6 = 36$ ; $36 \times 6 = 216$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-Une couche contient $6^2 = 36$ petits cubes ; la boîte en contient $6^3 = 216$.
+Une couche : $6^2 = 36$ ; la boîte : $6^3 = 216$ petits cubes.
 :::
 
 ::: attention Erreur fréquente
-Après avoir trouvé $6$ cubes par arête, calculer $6 \times 3 = 18$ (trois arêtes) ou s'arrêter à $6^2 = 36$ (une seule couche). Un cube a trois dimensions : il faut $6 \times 6 \times 6 = 6^3 = 216$ petits cubes.
+Oublier les couches : $36$ n'est qu'une couche.
 :::
 
 ## Question 3 : Le volume de la boîte
 
 ::: methode
-Le volume d'un cube d'arête $c$ est $c^3$.
+Volume d'un cube : arête$^3$ ; $1$ L $= 1\,000$ cm³.
 :::
 
-::: etape En cm³
-$$
-\begin{aligned}
-30^3 &= 30 \times 30 \times 30 \\
-&= 900 \times 30 \\
-&= 27\,000 \text{ cm}^3
-\end{aligned}
-$$
-:::
-
-::: etape En litres
-$1$ L $= 1\,000$ cm³, donc $27\,000 \div 1\,000 = 27$ L.
-
-Autre méthode : $30$ cm $= 3$ dm, donc le volume est $3^3 = 27$ dm³, soit $27$ L.
+::: etape
+$30 \times 30 \times 30 = 27\,000$ ; $27\,000 \div 1\,000 = 27$.
 :::
 
 ::: resultat
-Le volume de la boîte est $27\,000$ cm³, soit $27$ L.
+$30^3 = 27\,000$ cm³, soit $27$ L.
+:::
+
+::: attention Erreur fréquente
+Calculer $30 \times 3 = 90$.
 :::
 
 ## Question 4 : Vérifier avec les petits cubes
 
-::: etape Un petit cube
-$$5^3 = 5 \times 5 \times 5 = 125 \text{ cm}^3$$
+::: methode
+Volume d'un petit cube, fois le nombre de petits cubes.
 :::
 
-::: etape Tous les petits cubes
-$$216 \times 125 = 27\,000 \text{ cm}^3$$
-On retrouve le volume de la boîte : elle est bien remplie sans vide.
+::: etape
+$5^3 = 125$ ; $216 \times 125 = 27\,000$.
 :::
 
 ::: resultat
-Un petit cube a un volume de $125$ cm³ ; les $216$ petits cubes occupent $27\,000$ cm³, comme la boîte.
+$5^3 = 125$ cm³ ; $216 \times 125 = 27\,000$ cm³.
+:::
+
+::: attention Erreur fréquente
+Prendre $5^2 = 25$ : c'est l'aire d'une face.
 :::
 
 ## Question 5 : Sans la couche du haut
 
 ::: methode
-On retire une couche complète de $36$ petits cubes ; il reste $5$ couches.
+Il reste $5$ couches de $36$ petits cubes.
 :::
 
-::: etape Les petits cubes restants
-$$216 - 36 = 180 \qquad \text{ou} \qquad 5 \times 36 = 180$$
+::: etape
+$5 \times 36 = 180$ ; $180 \times 125 = 22\,500$ cm³.
 :::
 
-::: etape Le volume restant
-$$180 \times 125 = 22\,500 \text{ cm}^3$$
-$22\,500 \div 1\,000 = 22{,}5$ L.
-:::
+[IMAGE_3]
 
 ::: resultat
-Il reste $180$ petits cubes, qui occupent $22{,}5$ L.
+$180$ petits cubes ; $22\,500$ cm³ $= 22{,}5$ L.
+:::
+
+::: attention Erreur fréquente
+Retirer seulement $6$ petits cubes : une couche en compte $36$.
+:::
+
+::: retenir
+Un cube de $n$ petits cubes d'arête en contient $n^3$, rangés en $n$ couches de $n^2$.
 :::
 
 Solution:
@@ -1105,99 +1049,102 @@ Nina dessine un carré de $3$ cm de côté. Elle construit aussi un cube de $2$
 <!-- optitab:1 -->
 ## Question 1 : Aire et volume de départ
 
-::: etape Calculer
-- Aire du carré : $3^2 = 3 \times 3 = 9$ cm².
-- Volume du cube : $2^3 = 2 \times 2 \times 2 = 8$ cm³.
+::: methode
+Aire : côté$^2$ ; volume : arête$^3$.
+:::
+
+::: etape
+$3^2 = 9$ et $2^3 = 8$.
 :::
 
 ::: resultat
-Aire : $9$ cm². Volume : $8$ cm³.
+$9$ cm² ; $8$ cm³.
+:::
+
+::: attention Erreur fréquente
+Calculer $3 \times 2 = 6$ pour l'aire.
 :::
 
 ## Question 2 : Doubler le côté du carré
 
 ::: methode
-On calcule la nouvelle aire, puis on la compare à l'ancienne par une division.
+On calcule la nouvelle aire, puis on la compare à l'ancienne.
 :::
 
-::: etape a) Nouvelle aire
-$$6^2 = 6 \times 6 = 36 \text{ cm}^2$$
-:::
-
-::: etape b) Comparer
-$$36 \div 9 = 4$$
-:::
-
-::: etape c) L'erreur du frère
-Le grand carré contient **quatre** carrés de $3$ cm de côté (en vert) : deux dans la longueur **et** deux dans la largeur, soit $2 \times 2 = 4$. Doubler le côté multiplie l'aire par $2^2 = 4$, pas par $2$.
+::: etape
+$6^2 = 36$ et $36 \div 9 = 4$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-a) $36$ cm² ; b) l'aire est multipliée par $4$ ; c) l'aire n'a pas doublé : on peut placer $4$ carrés de départ dans le nouveau carré.
+a) $36$ cm² ; b) multipliée par $4$ ; c) le nouveau carré contient $4$ carrés de départ, pas $2$.
 :::
 
 ::: attention Erreur fréquente
-Penser que si une longueur est multipliée par $2$, l'aire et le volume le sont aussi. Une aire a **deux** dimensions (multipliée par $2 \times 2 = 4$), un volume en a **trois** (multiplié par $2 \times 2 \times 2 = 8$).
+Croire que l'aire double quand le côté double.
 :::
 
 ## Question 3 : Doubler l'arête du cube
 
-::: etape Nouveau volume
-$$
-\begin{aligned}
-4^3 &= 4 \times 4 \times 4 \\
-&= 16 \times 4 \\
-&= 64 \text{ cm}^3
-\end{aligned}
-$$
+::: methode
+On calcule le nouveau volume, puis on le compare.
 :::
 
-::: etape Comparer
-$64 \div 8 = 8$. Le grand cube contient $8$ cubes de $2$ cm d'arête (en vert) : $2$ dans la longueur, $2$ dans la largeur et $2$ dans la hauteur, soit $2 \times 2 \times 2 = 2^3 = 8$.
+::: etape
+$4^3 = 64$ et $64 \div 8 = 8$.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Le nouveau volume est $64$ cm³ : il est multiplié par $8$.
+$4^3 = 64$ cm³ : le volume est multiplié par $8$.
+:::
+
+::: attention Erreur fréquente
+Croire que le volume double, ou qu'il est multiplié par $4$.
 :::
 
 ## Question 4 : Tripler
 
 ::: methode
-On calcule les nouvelles mesures et on compare par une division.
+Côté $\times 3$ : aire $\times 3^2$ ; arête $\times 3$ : volume $\times 3^3$.
 :::
 
-::: etape Le carré
-Le côté devient $3 \times 3 = 9$ cm ; l'aire devient $9^2 = 81$ cm². $81 \div 9 = 9 = 3^2$.
+::: etape
+$3^2 = 9$ et $3^3 = 27$.
 :::
 
-::: etape Le cube
-L'arête devient $3 \times 2 = 6$ cm ; le volume devient $6^3 = 216$ cm³. $216 \div 8 = 27 = 3^3$.
-:::
+[IMAGE_4]
 
 ::: resultat
-En triplant les longueurs, l'aire est multipliée par $3^2 = 9$ et le volume par $3^3 = 27$.
+Aire multipliée par $3^2 = 9$ ; volume multiplié par $3^3 = 27$.
+:::
+
+::: attention Erreur fréquente
+Multiplier l'aire par $3$.
 :::
 
 ## Question 5 : Retrouver le côté et l'arête
 
 ::: methode
-On cherche le nombre dont le carré est $144$, puis le nombre dont le cube est $1\,000$.
+On cherche le nombre dont le carré vaut $144$, puis celui dont le cube vaut $1\,000$.
 :::
 
-::: etape Le carré
-$12 \times 12 = 144$, donc $144 = 12^2$ : le côté mesure $12$ cm.
-:::
-
-::: etape Le cube
-$10 \times 10 \times 10 = 1\,000$, donc $1\,000 = 10^3$ : l'arête mesure $10$ cm (ce cube contient exactement $1$ L).
+::: etape
+$12 \times 12 = 144$ et $10 \times 10 \times 10 = 1\,000$.
 :::
 
 ::: resultat
-Côté : $12$ cm. Arête : $10$ cm.
+$12$ cm ($12^2 = 144$) ; $10$ cm ($10^3 = 1\,000$).
+:::
+
+::: attention Erreur fréquente
+Diviser $144$ par $2$ ou $1\,000$ par $3$.
+:::
+
+::: retenir
+Longueurs $\times k$ : aires $\times k^2$, volumes $\times k^3$.
 :::
 
 Solution:
@@ -1230,6 +1177,8 @@ On considère deux programmes de calcul.
 - Élever le résultat au carré.
 - Soustraire $7$.
 
+[IMAGE_1]
+
 1. Appliquer les deux programmes au nombre $5$.
 2. Appliquer les deux programmes au nombre $2{,}5$.
 3. On appelle $x$ le nombre choisi. Écrire le résultat de chaque programme en fonction de $x$, puis vérifier avec la question 1.
@@ -1242,104 +1191,99 @@ On considère deux programmes de calcul.
 ## Question 1 : Avec le nombre 5
 
 ::: methode
-On effectue les étapes dans l'ordre du programme, en notant chaque résultat intermédiaire.
+On suit les étapes dans l'ordre.
 :::
 
-::: etape Programme A
-$5^2 = 25$ ; $25 \times 3 = 75$ ; $75 - 7 = 68$.
+::: etape
+A : $25$, $75$, $68$ ; B : $15$, $225$, $218$.
 :::
 
-::: etape Programme B
-$5 \times 3 = 15$ ; $15^2 = 225$ ; $225 - 7 = 218$.
-:::
-
-[IMAGE_1]
+[IMAGE_2]
 
 ::: resultat
-Avec $5$ : le programme A donne $68$ et le programme B donne $218$.
+A : $68$ ; B : $218$.
+:::
+
+::: attention Erreur fréquente
+Mélanger l'ordre des étapes : il change le résultat.
 :::
 
 ## Question 2 : Avec le nombre 2,5
 
-::: etape Programme A
-$2{,}5^2 = 2{,}5 \times 2{,}5 = 6{,}25$ ; $6{,}25 \times 3 = 18{,}75$ ; $18{,}75 - 7 = 11{,}75$.
+::: methode
+Mêmes étapes avec $2{,}5$.
 :::
 
-::: etape Programme B
-$2{,}5 \times 3 = 7{,}5$ ; $7{,}5^2 = 7{,}5 \times 7{,}5 = 56{,}25$ ; $56{,}25 - 7 = 49{,}25$.
+::: etape
+A : $6{,}25$, $18{,}75$, $11{,}75$ ; B : $7{,}5$, $56{,}25$, $49{,}25$.
 :::
 
 ::: resultat
-Avec $2{,}5$ : le programme A donne $11{,}75$ et le programme B donne $49{,}25$.
+A : $11{,}75$ ; B : $49{,}25$.
+:::
+
+::: attention Erreur fréquente
+Calculer $2{,}5^2 = 5$.
 :::
 
 ## Question 3 : Avec la lettre x
 
 ::: methode
-On écrit chaque étape avec $x$ ; l'ordre des étapes décide de la place de la parenthèse.
+On écrit chaque étape avec $x$.
 :::
 
-::: etape Programme A
-$x$ → $x^2$ → $3 \times x^2$ → $3x^2 - 7$.
-:::
-
-::: etape Programme B
-$x$ → $3x$ → $(3x)^2$ → $(3x)^2 - 7$.
-:::
-
-::: etape Vérifier avec 5
-$$3 \times 5^2 - 7 = 3 \times 25 - 7 = 75 - 7 = 68$$
-$$(3 \times 5)^2 - 7 = 15^2 - 7 = 225 - 7 = 218$$
-On retrouve les résultats de la question 1.
+::: etape
+A : $x^2$, puis $3x^2$, puis $3x^2 - 7$ ; B : $3x$, puis $(3x)^2$, puis $(3x)^2 - 7$.
 :::
 
 ::: resultat
-Programme A : $3x^2 - 7$. Programme B : $(3x)^2 - 7$.
+A : $3x^2 - 7$ ; B : $(3x)^2 - 7$.
+:::
+
+::: attention Erreur fréquente
+Oublier les parenthèses de $(3x)^2$.
 :::
 
 ## Question 4 : L'affirmation de Léa
 
 ::: methode
-Pour prouver qu'une affirmation est fausse, il suffit d'un contre-exemple.
+On applique les deux programmes à $0$.
 :::
 
-::: etape Avec le nombre 0
-- Programme A : $0^2 = 0$ ; $0 \times 3 = 0$ ; $0 - 7 = -7$.
-- Programme B : $0 \times 3 = 0$ ; $0^2 = 0$ ; $0 - 7 = -7$.
+::: etape
+A : $3 \times 0 - 7$ ; B : $0^2 - 7$.
 :::
 
 ::: resultat
-Avec $0$, les deux programmes donnent $-7$ : Léa a tort, $0$ est un contre-exemple.
+Avec $0$, les deux programmes donnent $-7$ : Léa a tort.
+:::
+
+::: attention Erreur fréquente
+Croire qu'une phrase avec « jamais » se prouve par des exemples.
 :::
 
 ## Question 5 : Remonter les programmes
 
 ::: methode
-On part du résultat et on remonte le programme en faisant les opérations inverses, dans l'ordre inverse. Pour « défaire » un carré, on cherche le nombre positif dont le carré est connu.
+On remonte le programme en faisant les opérations inverses.
 :::
 
-::: etape a) Programme A pour obtenir 293
-- Avant « soustraire $7$ » : $293 + 7 = 300$.
-- Avant « multiplier par $3$ » : $300 \div 3 = 100$.
-- Avant « élever au carré » : $100 = 10^2$, donc le nombre de départ est $10$.
-
-Contrôle : $3 \times 10^2 - 7 = 300 - 7 = 293$.
+::: etape
+A : $293 + 7 = 300$ ; $300 \div 3 = 100 = 10^2$. B : $893 + 7 = 900 = 30^2$ ; $30 \div 3 = 10$.
 :::
 
-::: etape b) Programme B pour obtenir 893
-- Avant « soustraire $7$ » : $893 + 7 = 900$.
-- Avant « élever au carré » : $30 \times 30 = 900$, donc $900 = 30^2$ : on avait $30$.
-- Avant « multiplier par $3$ » : $30 \div 3 = 10$.
-
-Contrôle : $(3 \times 10)^2 - 7 = 900 - 7 = 893$.
-:::
+[IMAGE_3]
 
 ::: resultat
-a) Il faut choisir $10$. b) Il faut aussi choisir $10$.
+a) $10$ ; b) $10$.
 :::
 
 ::: attention Erreur fréquente
-Pour remonter « élever au carré », diviser par $2$ : $100 \div 2 = 50$. Mais $50^2 = 2\,500$, et non $100$. On cherche le nombre qui, multiplié **par lui-même**, donne $100$ : c'est $10$.
+Remonter dans le même ordre au lieu de l'ordre inverse.
+:::
+
+::: retenir
+$3x^2$ et $(3x)^2$ sont deux calculs différents.
 :::
 
 Solution:

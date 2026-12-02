@@ -33,7 +33,7 @@ def sub(a,b,corr=False,blank_second=False):
    if v!=' ':L += [n(j,-2.25,v,G,18)]
  else:
   for j in range(w):L += [n(j,-2.25,'?',B,18)]
- for j in range(w-1):L += [line(j+.5,2.05,j+.5,-2.65,B+'!20','line width=.35pt')]
+ for j in range(w-1):L += [line(j+.5,2.15,j+.5,1.45,B+'!20','line width=.35pt'),line(j+.5,.45,j+.5,-2.65,B+'!20','line width=.35pt')]  # le titre de la ligne .9 ne croise aucun trait
  L += [n(mid,-3.2,'M : milliers ; C : centaines',B,10),n(mid,-3.8,'D : dizaines ; U : unités',B,10)]
  return pic(L)
 def addition(nums,corr=False):
@@ -142,3 +142,11 @@ FIGURES['ex4649_q4_corrige'] = sub(6204, 3579, True)
 FIGURES['ex4650_q4_corrige'] = sub(1500, 638, True)
 FIGURES['ex4651_q4_corrige'] = sub(3000, 1245, True)
 FIGURES['ex4652_q4_corrige'] = sub(7003, 2456, True)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

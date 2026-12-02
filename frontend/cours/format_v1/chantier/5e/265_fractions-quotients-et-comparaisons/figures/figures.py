@@ -362,3 +362,11 @@ FIGURES["cours_comparer"] = bandes_cmp([(3, 5, fr(3, 5), BLEU), (12, 20, r"$=$ "
                                        r"en vingtièmes : $12 < 13$, donc $\dfrac{3}{5} < \dfrac{13}{20}$")
 FIGURES["ex2794_q5_corrige"] = bandes_cmp([(1, 2, fr(1, 2), BLEU), (3, 4, fr(3, 4), ORANGE)],
                                           r"ajouter $2$ en haut et en bas change la longueur : $\dfrac{1}{2} \neq \dfrac{3}{4}$", W=6.0)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

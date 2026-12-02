@@ -160,3 +160,11 @@ FIGURES['suite_q4_corrige'] = suite_centaines()
 FIGURES['livres_q4_corrige'] = material([1, 0, 1, 8], True, '1 218 − 200 = 1 018 livres')
 FIGURES['cartes_q4_corrige'] = cartes_proche()
 FIGURES['corriger_q4_corrige'] = abacus([6, 0, 0, 4], '6 004 : six-mille-quatre', 'Deux rangs vides')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

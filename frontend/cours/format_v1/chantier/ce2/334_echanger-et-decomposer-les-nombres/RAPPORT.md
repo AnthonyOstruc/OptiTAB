@@ -23,3 +23,11 @@ Sauvegarde intégrale avant écriture : `334_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 04
 Cours → 14 067 car. (nouvelle partie VI « Bilan ») ; 9 questions 4 (36 questions) ; corrigé moyen → 3 030 car. ; 9 « À retenir » ; 13 schémas ajoutés (3 cours, 1 fiche, 9 questions 4) ; verif_334 1 921/0 ; controle_pedagogie conforme
+
+## 01/12 — Transition texte → images (CE2 2/36), en ligne à 23 h 02
+
+- Corrigés des 9 exercices réécrits en entier (transition_334.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 19 figures nouvelles : 4 dans le cours (contenu de chaque groupe, quantité conservée après ouverture, 2 506 groupé de deux façons, boîtes de dix), 15 dans les corrigés (tableaux d'échanges, groupes entiers et restes, préparations de perles, retrait d'une dizaine, besoin rond de feuilles).
+- Cours réécrit (→ 3 328 car., 12 figures) ; fiche : cinq images (1 206 car.).
+- Mesures : 0,92 image/question, 193 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_334.py = verif_334_origine.py (1 975, 50 calculs extraits) + verif_transition_334.py (251) ; aucun exercice retiré.

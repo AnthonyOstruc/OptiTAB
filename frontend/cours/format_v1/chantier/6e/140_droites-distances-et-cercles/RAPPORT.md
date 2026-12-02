@@ -56,3 +56,12 @@ Cours : 12 schémas, un par notion. Corrigés : chaque question qui gagne à êt
 
 ## Reprise des schémas — 17/11 22 h 52
 calculs refaits (trésor : CT1 ≈ 2,3 cm et CT2 ≈ 6,7 cm recalculés), aucun faux ; 7 erreurs fréquentes rangées sous leur question ; 4 figures corrigées (étiquettes E, P, E, N, N', « 3 cm », « diamètre » qui touchaient un trait) ; 219 espaces insécables nombre-unité ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 12/26), en ligne à 13 h 34
+
+- Corrigés des 10 exercices réécrits en entier (transition_140.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 51 questions ; géométrie recalculée (sympy) par le verif d'origine.
+- 22 figures nouvelles : 1 dans l'énoncé du 3452 (segment de 7,4 cm, sans le milieu), 21 dans les corrigés (demi-droites [BE) et [EB), droite sans longueur, sécantes non perpendiculaires, droites qui se coupent hors du dessin, distances au centre, deux arcs, équerre qui glisse, parallèle par deux perpendiculaires, trois propriétés, milieu, D sur [AB] et E dehors, cercle qui ne touche pas la droite, échelle de la carte, chèvre et corde de 5 m puis 6 m, deux diamètres, droite qui touche le cercle).
+- Toutes les figures recompilées avec la règle de lisibilité ; les nouvelles cotes ont leur texte à côté de la flèche, jamais dessus.
+- Cours réécrit (10 897 → 5 409 car. lus, 12 figures) ; fiche raccourcie (2 721 → 1 612 car., 3 images).
+- Mesures : 0,67 image/question, 278 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_140.py = verif_140_origine.py (221) + verif_transition_140.py (276) ; nouvel outil outils/chaine/verif_insecables.py (le verif d'origine lit les espaces insécables comme des espaces) ; aucun exercice retiré.

@@ -62,3 +62,11 @@ Notion 133 prête le 1er novembre 2026 (autre session) : cours réécrit, fiche 
 
 ## Reprise des schémas — 17/11 22 h 32
 rien de faux (211 calculs refaits) ; égalité fausse « 10 ÷ 3 = 3,33 » d'une erreur fréquente réécrite en mots (3261) ; 5 erreurs fréquentes placées sous leur question, 2 ajoutées (3253, 3271) ; contrôle périmé du chapitre mis à jour ; schémas tous contrôlés, aucun à changer
+
+## 01/12 — Transition texte → images (6e 5/26), en ligne à 11 h 02
+
+- Corrigés des 10 exercices réécrits en entier (transition_133.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question ; toutes les égalités recalculées par le verif d'origine (aucune égalité fausse écrite) ; exemples du cours jamais repris dans les exercices.
+- 23 figures nouvelles : 9 dans les énoncés (100 % illustrés), 11 dans les corrigés (sachets, erreur de Tom, encadrement à la calculatrice, durée, équipes, partage de 23 €, guides, graines, radis, bouteilles, relais), 3 dans le cours (encadrement de 29, critères de divisibilité, arrondi de 25/6 au centième).
+- Cours réécrit (10 822 → 6 919 car. lus, 11 figures) ; fiche 1 518 car., 4 images.
+- Mesures : 0,63 image/question, 286 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_133.py = verif_133_origine.py (905) + verif_transition_133.py (250) ; aucun exercice retiré.

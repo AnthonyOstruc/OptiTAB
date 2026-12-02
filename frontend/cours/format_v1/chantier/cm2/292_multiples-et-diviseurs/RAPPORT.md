@@ -38,3 +38,12 @@ Sauvegarde intégrale avant écriture : `292_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 12
 230 calculs refaits justes ; 25 figures relues ; 1 point répété et 2 erreurs fréquentes en double retirés, 1 ajoutée ; 8 replacées ; 378 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 2/21), en ligne à 17 h 16
+
+- Corrigés des 10 exercices réécrits en entier (transition_292.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 23 figures nouvelles : 5 dans le cours (bonds de 7 jusqu'à 84 et reste de 86, tableau des critères pour 2 350, 1 275, 408, paires de diviseurs de 36, 8 trousses de 2 bleus et 3 rouges, bus et tramway), 5 dans les énoncés (tableau à compléter, objets à ranger, liste de Noé, trois commandes, rubans, lampes et billet), 13 dans les corrigés (reste de 25, critères, rectangles de 19, 96 = 8 × 12, 93 = 7 × 13 + 2, arcs des paires de 24 et 40, critères des commandes, chiffres des unités de 1 37…, trois sachets, baguettes de 6 et 9, diviseurs communs de 12 et 20, quatre lots de rubans).
+- Toutes les listes, restes et « oui / non » dessinés recalculés (TRX) et recontrôlés avec sympy.
+- Cours réécrit (14 534 → 4 363 car., 12 figures) ; fiche : quatre images (1 265 car.).
+- Mesures : 0,75 image/question, 220 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_292.py = verif_292_origine.py (269) + verif_transition_292.py (249) ; MathJax 808 formules, 0 erreur ; aucun exercice retiré.

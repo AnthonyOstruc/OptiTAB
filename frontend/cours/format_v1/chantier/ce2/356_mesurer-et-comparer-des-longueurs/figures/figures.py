@@ -170,3 +170,11 @@ FIGURES['ex4820_q4_corrige'] = rulers([('C',0,49)],True,'Un troisième tracé',8
 FIGURES['ex4821_q4_corrige'] = strip([(75,B),(60,B),(65,G)],200,'cm','Un ruban de 2 m','Ruban entier : 200 cm',math('200-75-60=65')+' cm')
 FIGURES['ex4822_q4_corrige'] = door()
 FIGURES['ex4823_q4_corrige'] = rulers([('A',0,37)],True,'La bonne longueur',50,True,False)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

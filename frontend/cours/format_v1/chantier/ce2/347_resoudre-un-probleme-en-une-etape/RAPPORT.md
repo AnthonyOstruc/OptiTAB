@@ -23,3 +23,12 @@ Sauvegarde intégrale avant écriture : `347_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 12 h 16
 Cours 4 058 → 14 000+ car. (prérequis, schéma en barres, tout/partie, départ, comparaison, prix, parties VI autres opérations et VII réflexes) ; 8 schémas de cours (3 ajoutés : prix, pommes, timbres). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 avec schéma en barres dans les 9 ; point + erreur fréquente par question, « À retenir », calculs dits à voix haute ; corrigé moyen 1 094 → 3 031. 14 schémas ajoutés (38). verif_347 : 753 contrôles ; pédagogie conforme.
+
+## Transition texte → images (02/12)
+
+- 19 figures ajoutées : 4 pour le cours (partie, tout, écart, petite quantité), 15 dans les corrigés (résultat en vert).
+- Cours 3 219 caractères, 12 images ; fiche 1 178 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice.
+- 186 caractères par question en moyenne ; chaque signe « = » contrôlé.
+- Vérification d'origine 727 contrôles + transition 245 : TOUT EST JUSTE ; MathJax 0 erreur.
+- Importé en production le 02/12 à 00 h 19.

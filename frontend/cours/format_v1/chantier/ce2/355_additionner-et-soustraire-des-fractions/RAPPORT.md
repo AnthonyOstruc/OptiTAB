@@ -21,3 +21,12 @@ Sauvegarde intégrale avant écriture : `355_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 14 h 10
 Refonte niveau 6e : cours 14 001 car. (11 schémas, parties V problèmes et VI bons réflexes), fiche 4 schémas, 9 questions 4 avec bandes corrigées, corrigé moyen 3 044 car., À retenir partout ; verif 2 458 contrôles ; reste du ruban 4813 Q4 placé en fin de bande.
+
+## Transition texte → images (02/12)
+
+- 21 figures ajoutées : 6 pour le cours (réunir après recoupage, quart et huitième, reste de l'unité, méthode, dénominateur gardé, vérification), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 751 à 3 044 caractères, 12 images ; les images qui donnaient les réponses des exercices 4808, 4812, 4813 et 4814 (moitié plus quart, quart et trois huitièmes, tiers et sixième de gâteau, complément des huitièmes) ne sont plus dans le cours.
+- Fiche 1 008 caractères, 5 images ; l'exemple « cinq huitièmes, il manque trois huitièmes » (réponse de 4812) est remplacé.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 182 caractères par question.
+- Vérification d'origine 2 516 contrôles (98 relations des textes, 77 des figures, 2 équations à trou) + transition 249 : TOUT EST JUSTE ; MathJax 151 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 23.

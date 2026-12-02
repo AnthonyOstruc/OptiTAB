@@ -55,3 +55,12 @@ Reprise des schémas question par question : 1 schéma ajouté dans les étapes 
 
 ## Reprise des schémas — 17/11 22 h 43
 112 calculs refaits, aucun faux ; 6 erreurs fréquentes rangées sous leur question, 7 ajoutées ; 9 schémas vérifiés, aucun à refaire ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 9/26), en ligne à 12 h 32
+
+- Corrigés des 10 exercices réécrits en entier (transition_137.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions ; 157 relations et 40 conversions d'aires recalculées par le verif d'origine.
+- 24 figures nouvelles dans les corrigés et le cours (comparaison A/B, rangement des aires, unités u/v/w/t, dominos, choix d'unité, conversions × 100, 1 dm² = 100 cm², rangement en m², tapis, largeur, côté du carré, longueurs manquantes du L, aires et périmètres, carreau de 25 dm², boîtes, porte et fenêtre, pots, sachets, salades ; repères d'aires, chaîne de conversion, étagère, largeur).
+- Toutes les figures recompilées avec la nouvelle règle de lisibilité (quadrillages plus visibles) ; étiquettes du jardin (ex3400) regroupées sur fond blanc.
+- Cours réécrit (8 804 → 4 849 car. lus, 11 figures) ; fiche 1 534 car., 3 images.
+- Mesures : 0,64 image/question, 243 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_137.py = verif_137_origine.py (660) + verif_transition_137.py (258) ; aucun exercice retiré.

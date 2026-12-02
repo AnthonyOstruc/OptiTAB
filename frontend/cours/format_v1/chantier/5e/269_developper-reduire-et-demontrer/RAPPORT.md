@@ -86,3 +86,11 @@ Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intac
 
 ## Passe finale — 18/11 08 h 09
 200 calculs refaits, aucun faux ; 3 erreurs fréquentes ajoutées (2873, 2893 Q6, 2887 Q6), 3 rangées sous leur question ; titres « À retenir » redondants retirés ; verif mis à jour ; schémas vérifiés, aucun à refaire
+
+## 30/11 — Transition texte → images (5e 9/20), en ligne à 19 h 50
+
+- Corrigés des 10 exercices réécrits en entier (transition_269.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; aucune double distributivité ni produit par un relatif (interdits par le contrôle d'origine).
+- 35 figures nouvelles (figures/figures_transition.py) : 27 dans les corrigés (modèles d'aire, barres, balances, flèches de développement, tableaux, droites graduées, triangle à l'échelle), 2 dans les énoncés (2881 étiquettes, 2887 entiers consécutifs), 6 dans le cours.
+- Cours raccourci (7 647 car. lus, 11 figures ; 3 exemples redondants retirés) et fiche (1 724 car., 4 images) : cours_fiche_269.py, relançable depuis la sauvegarde.
+- Mesures : 0,72 image/question, 239 car./question, 80 % d'énoncés illustrés.
+- Contrôles : verif_269.py = verif_269_origine.py (238) + verif_transition_269.py (281, dont développements revérifiés avec sympy) ; MathJax 749 formules ; aucun exercice retiré.

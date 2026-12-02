@@ -44,3 +44,12 @@ Sauvegarde intégrale avant écriture : `298_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 25
 247 calculs refaits justes (l'égalité fausse de 4002 est volontaire : on demande de la vérifier) ; 33 figures relues (potences refaites à la main) ; « proche du double » corrigé en « exactement le double » (3997) ; vérification inutile retirée (4006) ; 2 doublons retirés, 1 erreur fréquente ajoutée ; 7 replacées ; 540 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 8/21), en ligne à 18 h 03
+
+- Corrigés des 10 exercices réécrits en entier (transition_298.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 18 figures nouvelles : 7 dans le cours (paquets de 5, mots de la division, ordre de grandeur, potence 75 ÷ 4 = 18,75, zéro au quotient 816 ÷ 4, contrôle 6 × 209 + 4, trois réponses pour 83 ÷ 6), 1 dans l'énoncé 4002 (les trois propositions), 10 dans les corrigés (partage de 23, quotient de Léa, ruban de 27 m, ordre de grandeur, tableau des propositions, encadrement de 12 345, dernier pack, rubans de 10 m, cagnotte, tables du stage).
+- Quotients, restes et produits recalculés (TRX) ; verif_298_origine lit désormais la correspondance publiée (figures/correspondance.json) et ne compte que les figures « 298_ ».
+- Cours réécrit (14 568 → environ 4 000 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 186 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_298.py = verif_298_origine.py (395) + verif_transition_298.py (245) ; MathJax 409 formules, 0 erreur ; aucun exercice retiré.

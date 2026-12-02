@@ -27,3 +27,12 @@ Sauvegarde intégrale avant écriture : `328_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 55
 29 calculs refaits justes ; 30 figures relues (chaque image recomptée au carreau près) ; note pour l'enseignant retirée des erreurs fréquentes (4528) ; 3 doublons retirés ; 5 erreurs fréquentes propres à la question ajoutées ; 6 replacées ; 561 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 17/21), en ligne à 22 h 18
+
+- Corrigés des 10 exercices réécrits en entier (transition_328.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 23 calculs extraits et vérifiés.
+- 18 figures nouvelles : 5 dans le cours (pliage d'une maison, même distance au pli, axe horizontal, point du pli fixe, cases jumelles), 13 dans les corrigés (diagonale du rectangle qui n'est pas un axe, axes du carré et du rectangle, distances AA' et BB', point une ligne trop haut, même colonne, sommets et largeurs de la maison, intervalles sur papier pointé, contrôle de X, cases correspondantes, premier reflet du motif, copie glissée fausse pour F).
+- Lisibilité : les deux figures signalées « LISIBILITÉ À REPRENDRE » (328_cours_glisser, tr4530_q2) corrigées, étiquettes sorties des traits du quadrillage ; republication du chapitre après correction.
+- Cours réécrit (14 060 → 3 748 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 244 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_328.py = verif_328_origine.py (626) + verif_transition_328.py (260) ; MathJax 119 formules, 0 erreur ; aucun exercice retiré.

@@ -93,3 +93,11 @@ Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées
 
 ## Passe finale — 18/11 08 h 31
 312 calculs refaits (dépouillements recomptés, fréquences, angles, moyennes), aucun faux ; 4 erreurs fréquentes ajoutées (3066, 3073, 3072, 3082), 6 rangées sous leur question ; schéma 3075 : nombre « 1 000 » décollé de la courbe ; autres schémas vérifiés
+
+## 01/12 — Transition texte → images (5e 18/20), en ligne à 09 h 52
+
+- Corrigés des 10 exercices réécrits en entier (transition_278.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; écritures exigées par le verif d'origine gardées (`=SOMME(B2:F2)/5`, `=B3/B8`).
+- 22 figures nouvelles (figures/figures_transition.py) : 5 dans les énoncés (cartes des réponses 3062 et 3064, points de 40 élèves 3071 et 3073, notes de Yanis), 16 dans les corrigés (barres et bâtons surlignés, bandes de cases pour un tiers, une moitié, une majorité, bandes de 100 %, droite des notes et écarts, hausses mensuelles, moyenne en pointillés, part du vendredi), 1 dans le cours (axe qui ne part pas de 0). Toutes calculées sur DONNEES.
+- Cours réécrit (11 244 → 6 580 car. lus, 10 figures) ; fiche 1 327 car., 3 images.
+- Mesures : 0,54 image/question, 255 car./question, 90 % d'énoncés illustrés (3063 : on y construit le diagramme).
+- Contrôles : verif_278.py = verif_278_origine.py (303, dont 129 égalités recalculées) + verif_transition_278.py ; aucun exercice retiré.

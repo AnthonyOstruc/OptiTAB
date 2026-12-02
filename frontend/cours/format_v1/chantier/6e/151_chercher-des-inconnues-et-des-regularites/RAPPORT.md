@@ -28,3 +28,12 @@ Relecture question par question : 4 schémas ajoutés dans les étapes « expliq
 
 ## Reprise des schémas — 17/11 23 h 17
 122 calculs refaits, aucun résultat faux ; égalité fausse « 41 ÷ 4 = 10,2 » réécrite en mots (3341) ; égalités de la balance réécrites d'un seul tenant (3338) ; 12 schémas vérifiés, aucun à refaire
+
+## 01/12 — Transition texte → images (6e 23/26), en ligne à 16 h 25
+
+- Corrigés des 10 exercices réécrits en entier (transition_151.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 31 figures nouvelles : 5 dans le cours (« fois plus » en parts, « de plus » face à « fois plus », balance résolue étape par étape, frise de triangles en allumettes, règle de la croix), 5 dans les énoncés (boîtes fermées et billes, paquets de cartes, deux équipes, trois enveloppes, paquets et crayons), 21 dans les corrigés (billes réparties dans les boîtes, cartes en paquets de 12, partage équitable, barres à l'échelle des Aigles et des Loups, balance et plateaux de 11 kg, rangée de 10 carrés, 12 tables, remontées des règles, parts des trois frères, paquets enlevés des deux côtés, paires de carreaux, groupes de perles).
+- Plusieurs schémas en double évités : les corrigés montrent des objets concrets (billes, cartes) là où l'image d'origine montrait déjà le schéma en barres.
+- Cours réécrit (14 927 → 4 571 car. lus, 11 figures) ; fiche : une troisième image (1 363 car.).
+- Mesures : 0,62 image/question, 190 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_151.py = verif_151_origine.py (30) + verif_transition_151.py (260) ; aucun exercice retiré.

@@ -60,3 +60,11 @@ Vérifié question par question : 6 figures au cours (chaque partie), urnes, rou
 
 ## Passe finale — 18/11 08 h 32
 247 contrôles refaits (issues, probabilités, fréquences, urnes, roues et sacs recomptés sur les figures), aucun faux ; erreurs fréquentes déjà rangées sous leur question ; schémas vérifiés, aucun à refaire ; rien à republier (contenu inchangé) ; verif mis à jour
+
+## 01/12 — Transition texte → images (5e 19/20), en ligne à 10 h 04
+
+- Corrigés des 10 exercices réécrits en entier (transition_279.py, ETAPES) : exactement une méthode et un résultat par question (exigence du verif d'origine), une erreur fréquente par question, un « à retenir » par exercice ; les 15 écritures exigées mot pour mot gardées (blocs aligned).
+- 24 figures nouvelles (figures/figures_transition.py) : 20 dans les corrigés (faces de dé favorables, urnes cerclées, cartes, échelle avec F et G, bandes en huitièmes et en seizièmes, sacs modifiés, fréquences du 6, pièce sans mémoire, règles de jeu), 4 dans le cours (nombre pair sur un dé, quadrillage 25/100, jetons rouges 5/8, hasard sans mémoire). Probabilités recalculées en fractions exactes.
+- Cours réécrit (9 828 → 5 825 car. lus, 10 figures) ; fiche 1 570 car., 3 images.
+- Mesures : 0,56 image/question, 258 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_279.py = verif_279_origine.py (267) + verif_transition_279.py ; aucun exercice retiré.

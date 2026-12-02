@@ -127,3 +127,35 @@ avec ces adaptations :
 - 17/11 10 h 36 : **150 Programmes de calcul — relu question par question, aucun schéma à ajouter** (relecture 6e 16/16 ; 10 schémas dans les corrigés ; rien republié).
 
 **REPRISE DES SCHÉMAS DE LA 6e TERMINÉE (17/11 10 h 36)** : 26/26 chapitres passés, puis relecture question par question des 16 chapitres faits avant la consigne de 9 h 25. Ajouts de la relecture : 148 (5), 151 (4), 152 (2), 149, 146, 129, 130, 131, 139, 144 (1 chacun) ; 133, 134, 135, 143, 147, 150 complets. Suite : 5e.
+
+## Transition texte → images (01/12)
+
+Barème 6e : cours 4,5–7 k et 11 figures ; 0,60 image/question ; 90 % d'énoncés illustrés ; 310 car./question ; fiche 2,1 k et 3 images.
+
+- 01/12 10 h 21 : 129 Entiers et décimaux : transition faite (6e 1/26), corrigés réécrits ; 0,69 image/question ; 256 car./question ; 31 figures ; cours 5 084 car. (10 296 avant). Suivant : 130.
+- 01/12 10 h 31 : 130 Repérer, comparer et arrondir : transition faite (6e 2/26), corrigés réécrits ; 0,64 image/question ; 248 car./question ; 28 figures ; cours 4 720 car. (9 315 avant). Suivant : 131.
+- 01/12 10 h 40 : 131 Calculer avec les décimaux : transition faite (6e 3/26), corrigés réécrits ; 0,63 image/question ; 240 car./question ; 23 figures ; cours 4 559 car. (10 792 avant). Suivant : 132.
+- 01/12 10 h 48 : 132 Les fractions comme nombres : transition faite (6e 4/26), corrigés réécrits ; 0,62 image/question ; 222 car./question ; 20 figures ; cours 5 016 car. (11 419 avant). Suivant : 133.
+- 01/12 11 h 02 : 133 Diviser et interpréter un partage : transition faite (6e 5/26), corrigés réécrits ; 0,63 image/question ; 286 car./question ; 23 figures ; cours 6 919 car. (10 822 avant). Suivant : 134.
+- 01/12 11 h 17 : 134 Proportionnalité et échelles : transition faite (6e 6/26), corrigés réécrits ; 0,67 image/question ; 260 car./question ; 30 figures ; cours 5 495 car. (8 965 avant). Suivant : 135.
+- 01/12 11 h 31 : 135 Longueurs et périmètres : transition faite (6e 7/26), corrigés réécrits ; 0,66 image/question ; 270 car./question ; 30 figures ; cours 5 648 car. (8 840 avant). Suivant : 136.
+- 01/12 11 h 41 : 136 Périmètres : transition faite (6e 8/26), corrigés réécrits ; 0,68 image/question ; 257 car./question ; 24 figures ; cours 5 243 car. (9 003 avant). Suivant : 137.
+- 01/12 12 h 32 : 137 Comparer et mesurer des aires : transition faite (6e 9/26), corrigés réécrits ; 0,64 image/question ; 243 car./question ; 24 figures ; cours 4 849 car. (8 804 avant). Suivant : 138.
+- 01/12 12 h 52 : 138 Solides, assemblages et volumes : transition faite (6e 10/26), corrigés réécrits ; 0,64 image/question ; 238 car./question ; 20 figures ; cours 5 156 car. (9 749 avant). Suivant : 139.
+- 01/12 13 h 15 : 139 Horaires et durées : transition faite (6e 11/26), corrigés réécrits ; 0,69 image/question ; 285 car./question ; 30 figures ; cours 5 004 car. (9 235 avant). Suivant : 140 Droites, distances et cercles.
+- 01/12 13 h 34 : 140 Droites, distances et cercles : transition faite (6e 12/26), corrigés réécrits ; 0,67 image/question ; 278 car./question ; 22 figures ; cours 5 409 car. (10 897 avant). Suivant : 141 Angles et bissectrices.
+- 01/12 13 h 48 : 141 Angles et bissectrices : transition faite (6e 13/26), corrigés réécrits ; 0,70 image/question ; 260 car./question ; 13 figures ; cours 4 590 car. (9 880 avant). Suivant : 142 Triangles et cercle circonscrit.
+- 01/12 14 h 02 : 142 Triangles et cercle circonscrit : transition faite (6e 14/26), corrigés réécrits ; 0,65 image/question ; 262 car./question ; 14 figures ; cours 5 092 car. (12 015 avant). Suivant : 143 Quadrilatères.
+- 01/12 14 h 16 : 143 Quadrilatères : transition faite (6e 15/26), corrigés réécrits ; 0,64 image/question ; 260 car./question ; 25 figures ; cours 4 538 car. (14 301 avant). Suivant : 144 Médiatrice et équidistance.
+- 01/12 14 h 32 : 144 Médiatrice et équidistance : transition faite (6e 16/26), corrigés réécrits ; 0,63 image/question ; 237 car./question ; 32 figures ; cours 4 560 car. (16 969 avant). Suivant : 145 Symétrie axiale.
+- 01/12 14 h 48 : 145 Symétrie axiale : transition faite (6e 17/26), corrigés réécrits ; 0,62 image/question ; 241 car./question ; 25 figures ; cours 4 665 car. (14 272 avant). Suivant : 146 Solides et patrons.
+- 01/12 15 h 02 : 146 Solides et patrons : transition faite (6e 18/26), corrigés réécrits ; 0,62 image/question ; 221 car./question ; 26 figures ; cours 4 563 car. (14 074 avant). Suivant : 147 Données et enquêtes.
+- 01/12 15 h 28 : 147 Données et enquêtes : transition faite (6e 19/26), corrigés réécrits ; 0,62 image/question ; 291 car./question ; 34 figures ; cours 5 490 car. (14 200 avant). Suivant : 148 Statistiques très simples.
+- 01/12 16 h 01 : 148 Statistiques très simples : transition faite (6e 20/26), corrigés réécrits ; 0,62 image/question ; 232 car./question ; 28 figures ; cours 4 657 car. (14 771 avant). Suivant : 149 Comprendre le hasard.
+- 01/12 16 h 08 : 149 Comprendre le hasard : transition faite (6e 21/26), corrigés réécrits ; 0,62 image/question ; 208 car./question ; 32 figures ; cours 4 504 car. (14 814 avant). Suivant : 150 Programmes de calcul.
+- 01/12 16 h 16 : 150 Programmes de calcul : transition faite (6e 22/26), corrigés réécrits ; 0,62 image/question ; 221 car./question ; 33 figures ; cours 4 939 car. (14 830 avant). Suivant : 151 Chercher des inconnues et des régularités.
+- 01/12 16 h 25 : 151 Chercher des inconnues et des régularités : transition faite (6e 23/26), corrigés réécrits ; 0,62 image/question ; 190 car./question ; 31 figures ; cours 4 571 car. (14 927 avant). Suivant : 152 Instructions, répétitions et chemins.
+- 01/12 16 h 35 : 152 Instructions, répétitions et chemins : transition faite (6e 24/26), corrigés réécrits ; 0,64 image/question ; 201 car./question ; 24 figures ; cours 4 627 car. (14 832 avant). Suivant : 284 Comparer et calculer des fractions.
+- 01/12 16 h 43 : 284 Comparer et calculer des fractions : transition faite (6e 25/26), corrigés réécrits ; 0,64 image/question ; 169 car./question ; 25 figures ; cours 4 557 car. (14 551 avant). Suivant : 285 Proportions et pourcentages.
+- 01/12 16 h 53 : 285 Proportions et pourcentages : transition faite (6e 26/26 — 6e TERMINÉE), corrigés réécrits ; 0,64 image/question ; 144 car./question ; 33 figures ; cours 4 882 car. (14 157 avant). Suivant : CM2 291 Les grands nombres entiers.
+- 02/12 09 h 05 : 136 Périmètres republié (figure réparée : « \fill » corrompu), TOUT EST JUSTE.

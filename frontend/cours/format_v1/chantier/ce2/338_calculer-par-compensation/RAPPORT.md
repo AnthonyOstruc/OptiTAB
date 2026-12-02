@@ -27,3 +27,11 @@ Sauvegarde intégrale avant écriture : `338_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 36
 Cours → 14 000+ car. (parties V « Compenser pour compléter » et VI « Problèmes ») ; 9 questions 4 avec schéma en trois cases ; corrigé moyen → 3 021 car. ; 9 « À retenir » ; 11 schémas ajoutés ; verif_338 1 167/0
+
+## 01/12 — Transition texte → images (CE2 6/36), en ligne à 23 h 27
+
+- Corrigés des 9 exercices réécrits en entier (transition_338.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 18 figures nouvelles : 7 dans le cours (argent, passer une centaine, passer un millier, retirer 18, retirer 39, vérifier par addition, deux familles d'ajouts), 11 dans les corrigés (détours et corrections, correction dans le mauvais sens, vérifications, nombre manquant, comparaison des stocks, calcul de Noé).
+- Cours réécrit (→ 3 176 car., 12 figures) ; fiche : cinq images (1 031 car.).
+- Mesures : 0,92 image/question, 180 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_338.py = verif_338_origine.py (1 153, 104 calculs extraits) + verif_transition_338.py (246) ; aucun exercice retiré.

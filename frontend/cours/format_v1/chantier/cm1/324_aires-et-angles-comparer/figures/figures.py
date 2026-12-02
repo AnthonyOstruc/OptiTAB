@@ -205,3 +205,11 @@ if __name__=='__main__':
  for k,a in {4467:'Carré de quatre carreaux coupé en deux bandes remises bout à bout : bande de quatre carreaux, même aire',4468:'Surface de trois rangées de quatre, quatre et deux carreaux : dix centimètres carrés',4470:'Angle de sommet O passant par M et N, nommé MON, NOM ou O',4472:'Quatre carreaux entiers et quatre pointes vertes d’un demi-carreau : six centimètres carrés',4473:'Disque sur un quadrillage de cinq sur cinq : cinq carreaux verts entièrement dedans, vingt et un carreaux pour le recouvrir',4475:'Angle w droit marqué en vert, placé entre z et y',4480:'Rectangle EFGH avec ses quatre angles droits marqués en vert',4476:'Carré de trois sur trois et bande de neuf carreaux : même aire de neuf centimètres carrés, contours de douze et vingt centimètres',4479:'Carré d’un carreau et carré vert de trois carreaux de côté : neuf carreaux',4481:'Pièce U triangulaire : un carreau entier et deux moitiés vertes, deux centimètres carrés, angle marqué aigu'}.items():C['exercices'][str(k)]['3']={'fichier':f'324_q4_{k}.png','alt':a}
  C['fiches']['263']['2']={'fichier':'324_cours_aire_perimetre.png','alt':'Même contour de douze centimètres, aires de huit et neuf centimètres carrés'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

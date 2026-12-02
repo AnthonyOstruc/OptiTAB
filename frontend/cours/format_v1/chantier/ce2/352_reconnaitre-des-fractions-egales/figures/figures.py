@@ -107,3 +107,11 @@ FIGURES['ex4784_q4_corrige'] = bands([(9,12,'given'),(3,4,'seek')],True,'Regroup
 FIGURES['ex4785_q4_corrige'] = bands([(1,2,'read'),(2,4,'read')],True,'Deux bandes identiques',[fr(1,2)+' = '+fr(2,4),'Même longueur coloriée'])
 FIGURES['ex4786_q4_corrige'] = bands([(10,10,'read'),(5,10,'seek')],True,'Une bande en dixièmes',[fr(10,10)+' = 1',fr(5,10)+' = '+fr(1,2)])
 FIGURES['ex4787_q4_corrige'] = graduation(2,4,4,8,True,'Deux quarts et quatre huitièmes')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

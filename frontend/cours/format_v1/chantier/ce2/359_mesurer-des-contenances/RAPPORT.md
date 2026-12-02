@@ -21,3 +21,12 @@ Sauvegarde intégrale avant écriture : `359_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 15 h 10
 Refonte niveau 6e : cours 14 072 car. (11 schémas, parties VII calculer et VIII bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma (verres étalons, récipients gradués, transvasement), corrigé moyen 3 042 car., À retenir partout ; verif 542 contrôles (signe égal isolé accepté dans les paires).
+
+## Transition texte → images (02/12)
+
+- 18 figures ajoutées : 3 pour le cours (regrouper les centilitres, verres de 50 cL, quantité ou contenance), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 812 à 3 004 caractères, 12 images ; les images « quatre verres de 25 cL » (réponse de l'exercice 4847) et « repère 60 cL » (réponse de 4843) ne sont plus dans le cours.
+- Fiche 775 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 184 caractères par question.
+- Vérification d'origine 585 contrôles (contenances, graduations, étalons, transvasements) + transition 251 : TOUT EST JUSTE.
+- Importé en production le 02/12 à 02 h 01.

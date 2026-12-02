@@ -93,3 +93,11 @@ FIGURES['ex4794_q4_corrige'] = bars([(1,3,'given'),(2,6,'rewrite'),(3,6,'given')
 FIGURES['ex4795_q4_corrige'] = bars([(1,2,'given'),(5,10,'rewrite'),(6,10,'given'),(7,10,'given')],True,'Trois coloriages à ranger',[chain([(5,10),(6,10),(7,10)],['<','<']),chain([(1,2),(3,5),(7,10)],['<','<'])])
 FIGURES['ex4796_q1_corrige'] = bars([(1,12,'given'),(1,6,'given')],True,'Une seule part de chaque',[chain([(1,12),(1,6)],['<'])])
 FIGURES['ex4796_q4_corrige'] = bars([(3,12,'given'),(1,3,'given'),(4,12,'rewrite')],True,'Un tiers en douzièmes',[chain([(3,12),(4,12),(1,3)],['<','='])])
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

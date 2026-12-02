@@ -47,3 +47,12 @@ Sauvegarde intégrale avant écriture : `300_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 34
 phrase fausse corrigée (4035 : 13 m ne se compose que d'une façon avec 3 m et 5 m) ; erreur mal écrite « 17+ € » réécrite (4039) ; case « 4 euros » élargie, texte qui touchait le cadre (4048) ; 4 erreurs d'origine en double retirées, 3 remarques de méthode remplacées par de vraies erreurs, 4 points qui répétaient l'étape retirés (« Vérifier » en double en 4045)
+
+## 01/12 — Transition texte → images (CM2 10/21), en ligne à 18 h 19
+
+- Corrigés des 10 exercices réécrits en entier (transition_300.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 22 figures nouvelles : 7 dans le cours (frais fixes non proportionnels, âge et taille, réunir deux lots au même prix, barres de prix des places, débit, moitié, fois dix), 2 dans les énoncés (quatre situations, trois lots de cahiers), 13 dans les corrigés (chaînes de transformations et contre-exemples) ; deux schémas du cours repris aux corrigés 4033 Q1 et 4036 Q1.
+- Aucun tableau ni vocabulaire de 6e (verif_300 le contrôle) ; valeurs recalculées en fractions exactes (TRX) ; verif_300_origine lit la correspondance publiée et ne compte que les figures « 300_ ».
+- Cours réécrit (14 624 → 4 158 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 189 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_300.py = verif_300_origine.py (298) + verif_transition_300.py (250) ; aucun exercice retiré.

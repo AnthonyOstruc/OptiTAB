@@ -19,3 +19,12 @@ Sauvegarde intégrale avant écriture : `354_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 13 h 56
 Refonte niveau 6e : cours 14 029 car. (11 schémas, parties V autres partages et VI bons réflexes), fiche 4 schémas, 9 questions 4 avec règle graduée corrigée, corrigé moyen 3 054 car., À retenir partout ; verif 1 185 contrôles (encadrements des nouvelles figures recalculés).
+
+## Transition texte → images (02/12)
+
+- 18 figures ajoutées : 3 pour le cours (compter les intervalles, partir du zéro, deux unités et trois quarts), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 776 à 3 113 caractères, 12 images ; les images des trois quarts et de la demi-unité en dixièmes (réponses des exercices 4800 et 4805) ne sont plus dans le cours.
+- Fiche 912 caractères, 5 images : ses quatre anciennes images reprenaient les réponses des exercices 4797, 4799, 4800 et 4803 ; elles sont remplacées.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 212 caractères par question.
+- Vérification d'origine 1 205 contrôles (règles, tracés, pliages, encadrements) + transition 249 : TOUT EST JUSTE ; MathJax 75 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 15.

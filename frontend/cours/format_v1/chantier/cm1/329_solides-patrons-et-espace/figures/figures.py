@@ -232,3 +232,11 @@ if __name__=='__main__':
  for k,a in {4542:'Canette cylindre, ballon boule, cornet cône et dé cube, nommés en vert',4543:'Cube vert : douze arêtes de cinq centimètres, squelette de soixante centimètres',4544:'Pièces d’une boîte de six sur deux sur deux centimètres : quatre rectangles et deux carrés',4547:'Six carrés en bande numérotés : les faces cinq et six recouvrent un et deux, pas un patron',4549:'Patron en bande A B C D avec E au-dessus de B et F vert sous D : patron valable',4548:'Patron de dé : A porte quatre points, la face opposée C en porte trois',4550:'Plan de hauteurs : deux et deux devant, un et un derrière, six cubes',4554:'Quadrillage : départ D3 regard ouest, quart de tour à gauche puis deux cases vers le sud jusqu’en D1',4555:'Quadrillage : départ E2 regard nord, trajet vert vers G2 puis G3'}.items():C['exercices'][str(k)]['%d'%(len(C['exercices'][str(k)])+1)]={'fichier':f'329_q4_{k}.png','alt':a}
  C['fiches']['267' if False else list(C['fiches'])[0]]['2']={'fichier':'329_cours_pas_patron.png','alt':'Six carrés avec un bloc de quatre : pas un patron du cube'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

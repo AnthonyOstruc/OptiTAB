@@ -58,3 +58,13 @@ Cours : 10 schémas. Corrigés : constructions au compas et au rapporteur, inég
 
 ## Reprise des schémas — 17/11 22 h 59
 60 calculs refaits, aucun faux (rayons 3 cm, 4 cm, 3,3 cm ; EF ≈ 4,6 ; ST ≈ 5,8 ; RS ≈ 5,9 recalculés) ; 2 figures : « O » décollé des médiatrices (3521, 3520) ; 1 erreur fréquente rangée (3520) ; solution « 6 = 6 » réécrite ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 14/26), en ligne à 14 h 02
+
+- Corrigés des 10 exercices réécrits en entier (transition_142.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 51 questions ; 86 relations relues par le verif d'origine.
+- 14 figures nouvelles : 1 dans le cours (isocèle 36°, 72°, 72°), 13 dans les corrigés (hypoténuse et côté opposé, équilatéral aussi isocèle, M sur deux cercles, deux triangles superposables, isocèle RST au compas, il manque 1 cm, troisième côté entre 4 et 10, triangle aplati, trois angles accolés, deux angles de 100°, rayon de l'assiette à l'échelle, E, F, I alignés, angles de RST).
+- Relecture des planches : une figure corrigée avant publication (3517 : angles 60° et 120° inversés sur le dessin).
+- Toutes les figures recompilées avec la règle de lisibilité.
+- Cours réécrit (12 015 → 5 092 car. lus, 11 figures) ; fiche raccourcie (2 609 → 1 454 car., 3 images).
+- Mesures : 0,65 image/question, 262 car./question, 90 % d'énoncés illustrés (synthèse 3520 : figure à faire par l'élève).
+- Contrôles : verif_142.py = verif_142_origine.py (347) + verif_transition_142.py (258) ; aucun exercice retiré.

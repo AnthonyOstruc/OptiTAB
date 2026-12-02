@@ -56,3 +56,11 @@ Reprise des schémas question par question : 5 schémas ajoutés dans les étape
 
 ## Reprise des schémas — 17/11 22 h 30
 rien de faux (207 calculs refaits ; les égalités fausses repérées sont des « vrai ou faux » de l'énoncé) ; égalité fausse « 2/3 = 0,67 » d'une erreur fréquente réécrite en mots et placée sous sa question (3278) ; 1 erreur fréquente ajoutée (3274) ; contrôle périmé du chapitre mis à jour (exercices retirés) ; schémas tous contrôlés, aucun à changer
+
+## 01/12 — Transition texte → images (6e 4/26), en ligne à 10 h 48
+
+- Corrigés des 10 exercices réécrits en entier (transition_132.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question ; 249 relations recalculées par le verif d'origine ; exemples du cours jamais repris dans les exercices.
+- 20 figures nouvelles : 17 dans les corrigés (comparaison à 1, parts inégales, bandes bout à bout, fractions égales, traits et intervalles, groupes de parts, nombre mixte, classement entier/décimal/non décimal, guide-âne, fraction d'une quantité, gourdes, sentier), 3 dans le cours.
+- Cours réécrit (11 419 → 5 016 car. lus, 11 figures) ; fiche 1 154 car., 3 images.
+- Mesures : 0,62 image/question, 222 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_132.py = verif_132_origine.py (733) + verif_transition_132.py ; aucun exercice retiré.

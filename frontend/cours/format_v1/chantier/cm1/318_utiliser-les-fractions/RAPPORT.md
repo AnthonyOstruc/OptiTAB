@@ -41,3 +41,12 @@ Exemple de soustraction du cours remplacé par sept huitièmes moins un seizièm
 
 ## Reprise des schémas — 17/11 20 h 27
 Calculs : 209 refaits, 0 faux. 40 schémas relus ; 1 schéma corrigé (4391 Q4 : les parts du nouveau ruban étaient étiquetées Nadia/Sam/Chloé → moitié/quart/reste). 1 doublon retiré ; 7 erreurs fréquentes replacées.
+
+## 01/12 — Transition texte → images (CM1 7/21), en ligne à 20 h 54
+
+- Corrigés des 10 exercices réécrits en entier (transition_318.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 144 calculs (fractions comprises) extraits et vérifiés par le contrôle.
+- 16 figures nouvelles : 3 dans le cours (dixièmes de 2 à 3, rangement de tiers, retrait de sixièmes), 13 dans les corrigés (deux écritures de B et de D en zoom, sept moitiés en huitièmes, douzièmes sur deux unités, rangement de cinquièmes, trois sommes, six quarts plus sept quarts, complément à 1, farine en dix portions, moitié de la moitié, demi-unité ajoutée, tartes servies, ruban après le don).
+- Relecture : deux figures refaites (zoom sur l'intervalle de 2 à 3 pour que les sauts soient lisibles) ; une erreur fréquente reformulée pour ne jamais écrire d'égalité fausse.
+- Cours réécrit (14 008 → 3 718 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 204 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_318.py = verif_318_origine.py (578) + verif_transition_318.py (261) ; MathJax 366 formules, 0 erreur ; aucun exercice retiré.

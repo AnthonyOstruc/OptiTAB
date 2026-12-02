@@ -88,3 +88,12 @@ Reprise des schémas : 1 schéma de cours (partie III, 4 × 3² = 36 carreaux co
 
 ## Passe finale — 18/11 08 h 04
 403 calculs refaits, aucun faux ; « 0,3² = 0,9 » (2833) réécrit en mots ; « 10² > 5³ » (2842) reformulé ; 2840 scindée ; 7 erreurs fréquentes rangées ; verif mis à jour ; schémas vérifiés, aucun à refaire
+
+## 30/11 — Transition texte → images (5e 7/20), en ligne à 19 h 20
+
+- Corrigés des 10 exercices réécrits en entier (transition_267.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 26 figures nouvelles (figures/figures_transition.py) : 18 dans les corrigés, 3 dans les énoncés (cadenas, disque, programmes), 5 dans le cours.
+- Cours raccourci (7 451 car. lus, 10 figures) et fiche (2 109 car., 5 images) : cours_fiche_267.py, relançable depuis la sauvegarde.
+- Mesures : 0,55 image/question, 234 car./question, 80 % d'énoncés illustrés.
+- Contrôles : verif_267.py = verif_267_origine.py (220) + verif_transition_267.py (253) ; MathJax 904 formules ; aucun exercice retiré.
+- Sauvegarde : sauvegardes/avant_transition_20261130/.

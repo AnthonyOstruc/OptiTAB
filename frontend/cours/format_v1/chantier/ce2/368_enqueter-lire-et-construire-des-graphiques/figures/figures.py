@@ -193,3 +193,11 @@ add('ex4930_corrige', lambda: chart('Une échelle de 10 en 10', ['A', 'B', 'C'],
 add('ex4930_q4', lambda: chart('Avec le groupe D', ['A', 'B', 'C', 'D'], [20, 40, 60, 35], 10, 6, 'Personnes', green=(3,), labels_top=True))
 add('ex4931_corrige', lambda: tally('Un exemple de comptage', FRUITS, V9, wlab=2.2))
 add('ex4931_q4', lambda: chart('Le fruit préféré', FRUITS, V9, 1, 8, 'Personnes', green=(0, 1, 2)))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

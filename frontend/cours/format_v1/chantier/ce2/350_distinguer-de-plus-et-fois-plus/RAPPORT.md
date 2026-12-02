@@ -25,3 +25,11 @@ Sauvegarde intégrale avant écriture : `350_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 12 h 56
 Cours 2 724 → 14 000+ car. (prérequis, écart / nombre de fois, grande et petite quantité, phrase dans les deux sens, double/triple, parties VI problèmes et VII réflexes) ; 9 schémas de cours (4 ajoutés). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 avec schéma en barres dans les 9 ; point + erreur fréquente par question ; « À retenir » ; verif adapté (4 questions, source) ; corrigé moyen 1 039 → 3 014. 15 schémas ajoutés (39). verif_350 : 540 contrôles ; pédagogie conforme.
+
+## Transition texte → images (02/12)
+
+- 18 figures ajoutées : 3 pour le cours (quelle opération, ruban plus court, vérifier dans l'autre sens), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 777 à 3 163 caractères, 12 images ; fiche 1 148 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 194 caractères par question.
+- Vérification d'origine 592 contrôles (78 égalités des textes, 50 des figures) + transition 250 : TOUT EST JUSTE ; MathJax 0 erreur.
+- Importé en production le 02/12 à 00 h 36.

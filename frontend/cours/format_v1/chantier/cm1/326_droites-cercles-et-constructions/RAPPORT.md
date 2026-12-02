@@ -28,3 +28,12 @@ Sauvegarde intégrale avant écriture : `326_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 51
 15 calculs et toutes les constructions vérifiés (distances mesurées sur les figures) ; T replacé à 3,5 cm (4506) ; points A et B renommés comme dans la question (4502) ; 2 erreurs fréquentes en double retirées ; 7 replacées ; 372 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 15/21), en ligne à 22 h 00
+
+- Corrigés des 10 exercices réécrits en entier (transition_326.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 21 calculs extraits et vérifiés.
+- 15 figures nouvelles : 2 dans le cours (sécantes, perpendiculaires, parallèles ; distance au centre d'un cercle), 13 dans les corrigés (instruments, P à égale distance mais hors de [AB], milieu dans un logiciel, rayon 3,8 cm, ouverture du compas, paires sécantes, contrôle à l'équerre, placement de l'équerre, cercle de rayon 3 cm, point E sur un seul cercle, dessin tourné, rectangle codé, bon et mauvais rayon).
+- Relecture : quatre figures reprises (étiquettes posées sur des cercles, libellés des instruments qui se touchaient).
+- Cours réécrit (14 154 → 3 663 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 228 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_326.py = verif_326_origine.py (434) + verif_transition_326.py (256) ; aucun exercice retiré.

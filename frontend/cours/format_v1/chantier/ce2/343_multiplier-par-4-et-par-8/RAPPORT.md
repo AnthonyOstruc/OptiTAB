@@ -23,3 +23,11 @@ Sauvegarde intégrale avant écriture : `343_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 11 h 35
 Cours 3 342 → 14 000+ car. (prérequis, exemples et méthodes par partie, parties V problèmes, VI réflexes, VII comparer les méthodes) ; 7 schémas de cours (4 ajoutés : chaînes 19 × 4, 40 × 8, 15 × 8, paquets de cartes). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 avec schéma partout, 5 schémas ajoutés dans d'autres questions (chaînes 45 × 8 et 1 200 × 4, moitié de 112, barre graines + récipient, groupes de Lina) ; point + erreur fréquente par question ; « À retenir » ; corrigé moyen 1 005 → 3 000+. 20 schémas ajoutés (47). verif_343 : 2 731 contrôles ; pédagogie conforme.
+
+## 01/12 — Transition texte → images (CE2 11/36), en ligne à 23 h 57
+
+- Corrigés des 9 exercices réécrits en entier (transition_343.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 10 figures nouvelles : 5 dans le cours (16 × 4, 14 × 8, groupes de 5, 30 × 8, ordre des facteurs), 5 dans les corrigés (deux sachets, deux doubles, premiers doubles, chemin le plus court, ordre des facteurs). Une figure de cours (12 × 8) remplacée par 14 × 8 pour ne pas donner la réponse d'un exercice.
+- Cours réécrit (→ 3 132 car., 12 figures) ; fiche : cinq images (1 220 car.).
+- Mesures : 0,92 image/question, 165 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_343.py = verif_343_origine.py (2 737, 146 égalités extraites) + verif_transition_343.py (234) ; aucun exercice retiré.

@@ -204,3 +204,11 @@ if __name__=='__main__':
  for k,a in {4377:'Demi-droite en quarts : G à cinq quarts et H à onze quarts en vert',4378:'Portion de quatre à cinq en dixièmes : K trois pas après quatre',4390:'Bande en tiers et bande en sixièmes : deux tiers et quatre sixièmes couvrent la même longueur',4386:'Trois cinquièmes et trois dixièmes de la même unité : les cinquièmes sont plus grands',4382:'Bande en quarts : une moitié bleue et un quart vert, trois quarts',4383:'Bande en huitièmes : trois barrés, cinq verts restants',4381:'Vingt bonbons en cinq groupes de quatre, un groupe vert',4387:'Bande unité en quarts et segment de sept petits pas en vert',4389:'Tarte en six parts, deux parts vertes restantes : un tiers',4391:'Ruban de vingt mètres : moitié dix mètres, quart cinq mètres, reste cinq mètres'}.items():C['exercices'][str(k)]['3']={'fichier':f'318_q4_{k}.png','alt':a}
  C['fiches']['257']['2']={'fichier':'cours_complement.png','alt':'Compléter une fraction jusqu’à un'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

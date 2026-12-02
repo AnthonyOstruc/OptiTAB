@@ -214,3 +214,11 @@ if __name__=='__main__':
  for k,a in {4424:'Boulier de trois virgule cinquante-deux avec quatre centièmes verts ajoutés : trois virgule cinquante-six',4422:'Addition posée de six virgule cinquante-huit et deux virgule soixante-dix avec une retenue : neuf virgule vingt-huit',4423:'Soustraction posée de sept virgule zéro zéro moins deux virgule soixante-quatre avec les échanges : quatre virgule trente-six',4425:'Les chiffres de cinq virgule deux passent au rang dix fois plus petit : zéro virgule cinquante-deux',4428:'Produit posé de deux virgule trente-cinq par quatre avec retenues : neuf virgule quarante',4427:'Bande unité : zéro virgule soixante-douze en bleu et le complément zéro virgule vingt-huit en vert',4431:'Paliers de treize virgule quatre-vingts à quatorze puis vingt euros : monnaie six virgule vingt euros',4435:'Ruban de trois virgule cinq mètres, trois morceaux de un virgule zéro cinq mètre et un reste vert de zéro virgule trente-cinq mètre',4433:'Barres du jour trois, deux virgule huit kilomètres, et du jour quatre, un virgule vingt-cinq kilomètre de plus : quatre virgule zéro cinq kilomètres',4436:'Addition posée de onze virgule vingt et deux virgule quatorze : treize virgule trente-quatre'}.items():C['exercices'][str(k)]['3']={'fichier':f'321_q4_{k}.png','alt':a}
  C['fiches']['260']['2']={'fichier':'cours_fois_dix.png','alt':'Multiplier par dix : chaque chiffre de quatre virgule vingt-six passe au rang dix fois plus grand'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

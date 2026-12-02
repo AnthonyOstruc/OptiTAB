@@ -91,3 +91,11 @@ add('ex4874_q4_corrige',[dict(h=20,m=35,corr=True,top='D : le soir',answer=hourt
 add('ex4875_q4_corrige',[dict(h=23,m=50,corr=True,top='Peu avant minuit',answer=hourtext(23,50),words='Minuit moins dix')])
 add('ex4876_q4_corrige',[dict(h=6,m=45,corr=True,top='D : 6 h 45',words='Sept heures moins le quart')])
 add('ex4877_q4_corrige',[dict(h=7,m=30,corr=True,top='Sept heures et demie',answer=hourtext(7,30))])
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

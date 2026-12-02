@@ -27,3 +27,11 @@ Sauvegarde intégrale avant écriture : `351_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 13 h 08
 Cours 2 991 → 14 000+ car. (prérequis, vocabulaire, fixer puis parcourir, tableau et arbre, ajouter/retirer une option, notation unique, parties V problèmes et VI réflexes) ; 7 schémas de cours (3 ajoutés : trois pains, glaces, codes à trois signes). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 avec tableau ou arbre dans les 9 ; point + erreur fréquente par question, calculs dits ; « À retenir » ; verif adapté. Corrigé moyen 1 172 → 3 000+. 14 schémas ajoutés (37). verif_351 : 495 contrôles ; pédagogie conforme.
+
+## Transition texte → images (02/12)
+
+- 23 figures ajoutées : 5 pour le cours (fixer puis parcourir, options ou couples, une option de plus, doublon, codage), 18 dans les corrigés (résultat en vert) : une image à chaque question.
+- Cours ramené de 14 528 à 3 126 caractères, 12 images ; fiche 1 117 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 196 caractères par question ; codes avec trait d'union insécable.
+- Vérification d'origine 585 contrôles (couples et chemins sans oubli ni doublon) + transition 260 : TOUT EST JUSTE ; MathJax 0 erreur.
+- Importé en production le 02/12 à 00 h 45.

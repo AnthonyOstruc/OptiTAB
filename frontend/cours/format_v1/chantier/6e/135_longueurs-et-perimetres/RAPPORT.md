@@ -69,3 +69,11 @@ Version précédente (autre session) : 21 exercices (deux énoncés recopiés «
 
 ## Reprise des schémas — 17/11 22 h 38
 rien de faux (27 calculs refaits, règles et plans vérifiés) ; 7 erreurs fréquentes placées sous leur question, 2 ajoutées (3378, 3396) ; plan de randonnée (3391) : étiquette « raccourci » qui touchait le pointillé et « F (ferme) » collé au point, décollés ; contrôle périmé mis à jour
+
+## 01/12 — Transition texte → images (6e 7/26), en ligne à 11 h 31
+
+- Corrigés des 10 exercices réécrits en entier (transition_135.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions ; 238 relations recalculées AVEC leurs unités par le verif d'origine (aucune égalité fausse hors erreurs citées de Léa, d'Hugo et de la fiche).
+- 30 figures nouvelles : 3 dans les énoncés (100 % illustrés : unités et préfixes, phrases de Léa et d'Hugo, piste de saut), 22 dans les corrigés (règle de Lina, triangle à l'échelle, choix et correction d'unités, porte, diagonale de Tom, carré, 2 m 35 cm, conversions, sauts, 3,08 m, record, côté manquant, triangle aux côtés égaux, compas, arc de comparaison, portail, mètres entiers, étapes et côtés rangés, pas, tours de cross), 5 dans le cours (repères, sens de conversion, 3 m 6 cm, comparer, triangle aux côtés égaux).
+- Cours réécrit (8 840 → 5 648 car. lus, 11 figures) ; fiche 1 671 car., 3 images.
+- Mesures : 0,66 image/question, 270 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_135.py = verif_135_origine.py (615) + verif_transition_135.py (264) ; aucun exercice retiré.

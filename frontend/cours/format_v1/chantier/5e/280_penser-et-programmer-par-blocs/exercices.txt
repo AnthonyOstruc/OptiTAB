@@ -20,100 +20,123 @@ Voici un programme de calcul écrit avec Scratch. Le symbole « $\ast$ » est ce
 ## Question 1 : Les blocs du script
 
 ::: methode
-On regarde la couleur et le rôle de chaque bloc : jaune pour les événements, bleu clair pour les capteurs, orange pour les variables.
+Le script démarre par un bloc « chapeau » ; « demander » sert à saisir.
 :::
 
-::: etape Lecture du script
-- « quand le drapeau est cliqué » (jaune) démarre le script.
-- « demander Choisis un nombre et attendre » permet de saisir un nombre ; il est rangé dans **réponse**.
-- Les blocs orange utilisent deux variables : **nombre** et **résultat**.
+::: etape
+On lit les blocs de haut en bas.
 :::
 
 ::: resultat
-Le script démarre avec le drapeau vert ; on saisit le nombre avec « demander » ; les variables sont nombre et résultat.
+Le drapeau vert ; « demander » ; les variables nombre et résultat.
+:::
+
+::: attention Erreur fréquente
+Prendre « réponse » pour une variable créée : c'est le bloc qui reçoit le nombre tapé.
 :::
 
 ## Question 2 : Avec le nombre 5
 
 ::: methode
-On suit les blocs dans l'ordre et on note, après chaque bloc, la valeur des variables.
+Tableau d'exécution : une ligne par bloc, la dernière valeur compte.
 :::
 
-::: etape Tableau d'exécution
+::: etape
 | Bloc exécuté | nombre | résultat |
 |---|---|---|
-| demander … (on tape $5$) | — | — |
 | mettre nombre à réponse | $5$ | — |
-| mettre résultat à nombre ∗ 4 | $5$ | $5 \times 4 = 20$ |
-| ajouter 6 à résultat | $5$ | $20 + 6 = 26$ |
-| dire résultat | $5$ | $26$ |
+| mettre résultat à nombre ∗ 4 | $5$ | $20$ |
+| ajouter 6 à résultat | $5$ | $26$ |
 :::
 
 ::: resultat
 Le lutin dit $26$.
 :::
 
-## Question 3 : Avec 2,5 puis avec 0
-
-::: etape Avec $2{,}5$
-résultat vaut $2{,}5 \times 4 = 10$, puis $10 + 6 = 16$.
+::: attention Erreur fréquente
+Ajouter $6$ avant de multiplier : l'ordre des blocs compte.
 :::
 
-::: etape Avec $0$
-résultat vaut $0 \times 4 = 0$, puis $0 + 6 = 6$.
+## Question 3 : Avec 2,5 puis avec 0
+
+::: methode
+Mêmes blocs, autre nombre de départ.
+:::
+
+::: etape
+$2{,}5 \times 4 + 6 = 16$ ; $0 \times 4 + 6 = 6$.
 :::
 
 ::: resultat
-Le lutin dit $16$, puis $6$.
+$16$ ; $6$.
+:::
+
+::: attention Erreur fréquente
+Répondre $0$ : le $6$ est ajouté même quand on part de $0$.
 :::
 
 ## Question 4 : L'expression en fonction de x
 
 ::: methode
-On exécute le script avec la lettre $x$ à la place d'un nombre.
+On applique les blocs à $x$, dans l'ordre.
 :::
 
 ::: etape
-résultat vaut d'abord $x \times 4 = 4x$, puis on lui ajoute $6$.
-:::
-
-::: resultat
-Le lutin dit $4x + 6$.
-:::
-
-## Question 5 : Pour obtenir 50
-
-::: methode
-On remonte le programme en faisant les opérations inverses, en partant de la fin.
-:::
-
-::: etape On remonte le calcul
-- Avant « ajouter 6 », résultat valait $50 - 6 = 44$.
-- Avant « ∗ 4 », le nombre valait $44 \div 4 = 11$.
-:::
-
-::: etape Vérification
-$11 \times 4 + 6 = 44 + 6 = 50$.
-:::
-
-::: resultat
-Il faut choisir $11$.
-:::
-
-## Question 6 : « mettre » à la place de « ajouter »
-
-::: etape
-« ajouter 6 à résultat » donne à résultat sa valeur **augmentée de 6**. Avec « mettre », il faut écrire ce calcul : nouvelle valeur $=$ ancienne valeur $+ 6$.
+$x$, puis $4x$, puis $4x + 6$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-On écrit « mettre résultat à résultat + 6 » (bloc entouré de vert).
+$4x + 6$.
 :::
 
 ::: attention Erreur fréquente
-Écrire « mettre résultat à 6 » : la valeur $20$ serait **remplacée** par $6$, et le lutin dirait $6$ quel que soit le nombre choisi.
+Écrire $4(x + 6)$ : on multiplie avant d'ajouter.
+:::
+
+## Question 5 : Pour obtenir 50
+
+::: methode
+On remonte le programme avec les opérations inverses.
+:::
+
+::: etape
+$50 - 6 = 44$ ; $44 \div 4 = 11$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$11$.
+:::
+
+::: attention Erreur fréquente
+Remonter dans le mauvais ordre : diviser d'abord par $4$.
+:::
+
+## Question 6 : « mettre » à la place de « ajouter »
+
+::: methode
+« ajouter 6 à résultat » revient à remplacer résultat par résultat $+ 6$.
+:::
+
+::: etape
+Le bloc opérateur « résultat + 6 » utilise l'ancienne valeur.
+:::
+
+[IMAGE_4]
+
+::: resultat
+« mettre résultat à résultat + 6 ».
+:::
+
+::: attention Erreur fréquente
+Écrire « mettre résultat à 6 » : l'ancienne valeur serait perdue.
+:::
+
+::: retenir
+« mettre » remplace la valeur ; « ajouter » l'augmente.
 :::
 
 Solution:
@@ -149,88 +172,120 @@ L'orientation $90$ est vers la droite. « tourner ↻ » fait tourner le lutin d
 ## Question 1 : Avant la boucle
 
 ::: methode
-Un script s'exécute de haut en bas : on lit les blocs un par un.
+On lit les blocs un par un, avant le « répéter ».
 :::
 
-::: etape Les cinq premiers blocs
-- « quand le drapeau est cliqué » : le script démarre ;
-- « effacer tout » : les anciens dessins sont effacés ;
-- « aller à x : 0 y : 0 » : le lutin est placé au centre de la scène ;
-- « s'orienter à 90 » : il regarde vers la droite ;
-- « stylo en position d'écriture » : ses déplacements seront tracés.
+::: etape
+Effacer, aller en $(0\ ;\ 0)$, s'orienter à $90$, stylo en position d'écriture.
 :::
 
 ::: resultat
-Le lutin est prêt à dessiner : en $(0\ ;\ 0)$, tourné vers la droite, stylo baissé.
+Efface la scène, place le lutin en $(0\ ;\ 0)$, l'oriente vers la droite, baisse le stylo.
+:::
+
+::: attention Erreur fréquente
+Oublier le stylo : sans lui, rien n'est tracé.
 :::
 
 ## Question 2 : Le nombre d'exécutions
 
+::: methode
+« répéter 4 fois » exécute $4$ fois tout son contenu.
+:::
+
 ::: etape
-Les blocs « avancer » et « tourner » sont **à l'intérieur** de « répéter 4 fois » : ils sont exécutés à chaque tour. Chaque « avancer » trace un segment.
+Un segment par « avancer ».
 :::
 
 ::: resultat
-« avancer de 50 pas » est exécuté $4$ fois : $4$ segments sont tracés.
+$4$ fois ; $4$ segments.
 :::
 
 ::: attention Erreur fréquente
-Croire que « tourner ↻ » trace un trait : une rotation change seulement la direction du lutin. Seul un déplacement, stylo baissé, trace un segment.
+Compter le bloc une seule fois parce qu'il est écrit une seule fois.
 :::
 
 ## Question 3 : La figure tracée
 
 ::: methode
-À chaque tour : « avancer » déplace le lutin dans la direction où il regarde, puis « tourner ↻ de 90 » lui fait faire un quart de tour vers la droite.
+À chaque tour : avancer de $50$, puis tourner d'un quart de tour vers la droite.
 :::
 
-::: etape Tableau d'exécution, tour par tour
-| Tour | Position après « avancer » | Orientation après « tourner ↻ » |
+::: etape
+| Tour | Position | Orientation |
 |---|---|---|
-| 1 | $(50\ ;\ 0)$ | $180$ (bas) |
-| 2 | $(50\ ;\ {-50})$ | $-90$ (gauche) |
-| 3 | $(0\ ;\ {-50})$ | $0$ (haut) |
-| 4 | $(0\ ;\ 0)$ | $90$ (droite) |
+| 1 | $(50\ ;\ 0)$ | $180$ |
+| 2 | $(50\ ;\ {-50})$ | $-90$ |
+| 3 | $(0\ ;\ {-50})$ | $0$ |
+| 4 | $(0\ ;\ 0)$ | $90$ |
 :::
 
 [IMAGE_2]
 
 ::: resultat
-Un carré de côté $50$, de sommets $(0\ ;\ 0)$, $(50\ ;\ 0)$, $(50\ ;\ {-50})$ et $(0\ ;\ {-50})$, situé **sous** l'axe des abscisses. Le lutin revient au départ, tourné vers la droite.
+$(50\ ;\ 0)$, $(50\ ;\ {-50})$, $(0\ ;\ {-50})$, $(0\ ;\ 0)$ : un carré de côté $50$.
+:::
+
+::: attention Erreur fréquente
+Faire monter le lutin : ↻ tourne dans le sens des aiguilles d'une montre.
 :::
 
 ## Question 4 : La longueur tracée
 
-::: etape Calcul
-$4$ segments de $50$ pas : $4 \times 50 = 200$.
+::: methode
+Nombre de segments $\times$ longueur d'un segment.
+:::
+
+::: etape
+$4 \times 50 = 200$.
 :::
 
 ::: resultat
-Le stylo a tracé $200$ pas : c'est le périmètre du carré.
+$200$ pas.
+:::
+
+::: attention Erreur fréquente
+Compter les rotations comme des longueurs.
 :::
 
 ## Question 5 : Sans boucle
 
+::: methode
+On recopie le contenu de la boucle autant de fois qu'elle tourne.
+:::
+
 ::: etape
-Il faudrait écrire les deux blocs « avancer de 50 pas » et « tourner ↻ de 90 degrés » quatre fois de suite : $4 \times 2 = 8$ blocs.
+$2$ blocs par tour, $4$ tours : $2 \times 4 = 8$.
 :::
 
 ::: resultat
-$8$ blocs de mouvement au lieu de $2$ : la boucle rend le script plus court et plus facile à modifier.
+$8$ blocs.
+:::
+
+::: attention Erreur fréquente
+Répondre $4$ en oubliant les blocs « tourner ».
 :::
 
 ## Question 6 : Sans le stylo
 
+::: methode
+Sans stylo, le lutin bouge sans laisser de trace.
+:::
+
 ::: etape
-Le lutin fait exactement les mêmes déplacements, mais son stylo n'est jamais baissé : aucun segment n'est dessiné.
+Le lutin fait le même trajet, stylo relevé.
 :::
 
 ::: resultat
-La scène reste vide ; le lutin termine en $(0\ ;\ 0)$, tourné vers la droite.
+Rien n'est tracé.
 :::
 
 ::: attention Erreur fréquente
-Croire que le lutin reste immobile sans stylo : il fait exactement les mêmes déplacements, mais sans laisser de trace.
+Croire que le lutin ne bouge plus.
+:::
+
+::: retenir
+Une boucle évite de recopier des blocs ; le stylo doit être baissé pour tracer.
 :::
 
 Solution:
@@ -265,84 +320,106 @@ Le lutin doit tracer un rectangle de $80$ pas sur $40$ pas. Il part de $(0\ ;\ 0
 ## Question 1 : Le premier déplacement
 
 ::: methode
-« avancer » déplace le lutin dans la direction où il regarde ; « tourner ↺ de 90 » lui fait faire un quart de tour vers la gauche.
+« avancer » suit l'orientation ; ↺ tourne d'un quart de tour vers la gauche.
 :::
 
 ::: etape
-Le lutin regarde vers la droite : il avance de $80$ pas horizontalement et arrive en $(80\ ;\ 0)$. Un quart de tour vers la gauche le fait ensuite regarder vers le **haut** (orientation $0$).
+Vers la droite : $0 + 80 = 80$ ; après ↺, il regarde vers le haut.
 :::
 
 ::: resultat
-Le lutin est en $(80\ ;\ 0)$, puis il regarde vers le haut.
+En $(80\ ;\ 0)$ ; il regarde vers le haut.
+:::
+
+::: attention Erreur fréquente
+Confondre ↺ et ↻ : le lutin regarderait vers le bas.
 :::
 
 ## Question 2 : Compléter les cases
 
 ::: methode
-Dans un rectangle, les côtés opposés ont la même longueur et tous les angles sont droits : chaque rotation est un quart de tour.
+Côtés opposés de même longueur ; un quart de tour à chaque coin.
 :::
 
 ::: etape
-- A : le 2e côté est une largeur : $40$ pas.
-- B : on tourne encore d'un quart de tour : $90$ degrés.
-- C : le 3e côté est opposé au 1er : $80$ pas.
-- D : le 4e côté est opposé au 2e : $40$ pas.
+Après $80$ vient la largeur $40$ ; puis $80$ et $40$ ; chaque rotation vaut $90$.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-A $= 40$, B $= 90$, C $= 80$, D $= 40$ (cases complétées en vert).
+A $= 40$, B $= 90$, C $= 80$, D $= 40$.
 :::
 
 ::: attention Erreur fréquente
-Mettre $80$ dans la case A : on tracerait un carré de côté $80$ incomplet. Les côtés **consécutifs** d'un rectangle sont une longueur et une largeur.
+Écrire $80$ deux fois de suite.
 :::
 
 ## Question 3 : Les sommets
 
-::: etape Tableau d'exécution des déplacements
-| Bloc exécuté | Position | Orientation |
+::: methode
+On note la position après chaque « avancer ».
+:::
+
+::: etape
+| Côté | Arrivée | Orientation |
 |---|---|---|
-| avancer de 80 pas | $(80\ ;\ 0)$ | $90$ (droite) |
-| tourner ↺ de 90 degrés | $(80\ ;\ 0)$ | $0$ (haut) |
-| avancer de 40 pas | $(80\ ;\ 40)$ | $0$ (haut) |
-| tourner ↺ de 90 degrés | $(80\ ;\ 40)$ | $-90$ (gauche) |
-| avancer de 80 pas | $(0\ ;\ 40)$ | $-90$ (gauche) |
-| tourner ↺ de 90 degrés | $(0\ ;\ 40)$ | $180$ (bas) |
-| avancer de 40 pas | $(0\ ;\ 0)$ | $180$ (bas) |
+| 1 | $(80\ ;\ 0)$ | $90$ |
+| 2 | $(80\ ;\ 40)$ | $0$ |
+| 3 | $(0\ ;\ 40)$ | $-90$ |
+| 4 | $(0\ ;\ 0)$ | $180$ |
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Les sommets sont $(0\ ;\ 0)$, $(80\ ;\ 0)$, $(80\ ;\ 40)$ et $(0\ ;\ 40)$.
+$(0\ ;\ 0)$, $(80\ ;\ 0)$, $(80\ ;\ 40)$, $(0\ ;\ 40)$.
+:::
+
+::: attention Erreur fréquente
+Oublier le point de départ.
 :::
 
 ## Question 4 : Longueur et orientation finale
 
-::: etape Calcul
-$80 + 40 + 80 + 40 = 240$.
+::: methode
+On additionne les côtés ; on lit l'orientation du dernier tour.
+:::
+
+::: etape
+$80 + 40 + 80 + 40 = 240$ ; dernier « avancer » vers le bas.
 :::
 
 ::: resultat
-Le stylo a tracé $240$ pas (le périmètre du rectangle). Le lutin regarde vers le **bas** (orientation $180$).
+$240$ pas ; vers le bas.
+:::
+
+::: attention Erreur fréquente
+Compter seulement deux côtés.
 :::
 
 ## Question 5 : Avec une boucle
 
 ::: methode
-On repère la suite de blocs qui se répète : « avancer de 80 ; tourner ↺ de 90 ; avancer de 40 ; tourner ↺ de 90 ».
+On répète la suite de blocs qui revient deux fois.
 :::
 
 ::: etape
-On la place dans un bloc « répéter 2 fois ». Ce script exécute une rotation de plus que le script de départ : à la fin, le lutin regarde de nouveau vers la droite.
+Les quatre blocs « 80, tourner, 40, tourner » reviennent $2$ fois.
 :::
 
 [IMAGE_4]
 
 ::: resultat
-« répéter 2 fois : avancer de 80 pas, tourner ↺ de 90 degrés, avancer de 40 pas, tourner ↺ de 90 degrés » trace le même rectangle.
+Répéter 2 fois : avancer de 80, tourner ↺ de 90, avancer de 40, tourner ↺ de 90.
+:::
+
+::: attention Erreur fréquente
+Répéter $4$ fois : le rectangle serait parcouru deux fois.
+:::
+
+::: retenir
+Pour un tracé, on suit position et orientation après chaque bloc.
 :::
 
 Solution:
@@ -378,94 +455,102 @@ Le professeur demande un script qui « multiplie le nombre choisi par $4$, puis 
 ## Question 1 : Avec le nombre 2
 
 ::: methode
-Dans des blocs emboîtés, on calcule d'abord le bloc **le plus à l'intérieur**.
+On calcule d'abord le bloc le plus intérieur.
 :::
 
-::: etape Script de Léa
-| Bloc exécuté | Valeur obtenue |
-|---|---|
-| mettre nombre à réponse | nombre $= 2$ |
-| bloc intérieur : nombre ∗ 4 | $2 \times 4 = 8$ |
-| mettre résultat à … + 3 | résultat $= 8 + 3 = 11$ |
-:::
-
-::: etape Script de Tom
-| Bloc exécuté | Valeur obtenue |
-|---|---|
-| mettre nombre à réponse | nombre $= 2$ |
-| bloc intérieur : nombre + 3 | $2 + 3 = 5$ |
-| mettre résultat à 4 ∗ … | résultat $= 4 \times 5 = 20$ |
+::: etape
+| | bloc intérieur | résultat |
+|---|---|---|
+| Léa | $2 \times 4 = 8$ | $8 + 3 = 11$ |
+| Tom | $2 + 3 = 5$ | $4 \times 5 = 20$ |
 :::
 
 ::: resultat
-Le lutin de Léa dit $11$ ; celui de Tom dit $20$.
+Léa : $11$ ; Tom : $20$.
+:::
+
+::: attention Erreur fréquente
+Lire les blocs de gauche à droite sans regarder l'emboîtement.
 :::
 
 ## Question 2 : Les calculs avec des parenthèses
 
+::: methode
+Le bloc intérieur devient une parenthèse.
+:::
+
 ::: etape
-- Léa : le bloc intérieur est « nombre ∗ 4 » ; on lui ajoute $3$ : $(n \times 4) + 3$.
-- Tom : le bloc intérieur est « nombre + 3 » ; on multiplie $4$ par ce résultat : $4 \times (n + 3)$.
+Léa : $n \times 4$ d'abord ; Tom : $n + 3$ d'abord.
 :::
 
 ::: resultat
 Léa : $(n \times 4) + 3$ ; Tom : $4 \times (n + 3)$.
 :::
 
+::: attention Erreur fréquente
+Oublier les parenthèses de Tom.
+:::
+
 ## Question 3 : Le bon script
 
+::: methode
+On compare chaque calcul à la consigne : $\times 4$, puis $+ 3$.
+:::
+
 ::: etape
-La consigne demande de **multiplier d'abord**, puis d'ajouter $3$ : c'est le calcul de Léa. Tom ajoute $3$ avant de multiplier.
+Léa multiplie puis ajoute ; Tom ajoute avant de multiplier.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Le script de Léa est correct. Tom doit emboîter « 4 ∗ nombre » **dans** un bloc « … + 3 » (en vert).
+Le script de Léa ; Tom doit calculer $(4 \times n) + 3$.
+:::
+
+::: attention Erreur fréquente
+Croire que l'ordre des blocs n'a pas d'importance.
 :::
 
 ## Question 4 : Toujours 9 de plus
 
 ::: methode
-On développe l'expression de Tom avec la distributivité.
+On développe le calcul de Tom et on le compare à celui de Léa.
 :::
 
 ::: etape
-$$
-\begin{aligned}
-4 \times (n + 3) &= 4 \times n + 4 \times 3 \\
-&= 4n + 12
-\end{aligned}
-$$
-Léa obtient $4n + 3$. Or $12 = 3 + 9$ : le résultat de Tom est celui de Léa augmenté de $9$.
-:::
-
-::: etape Vérification avec $n = 2$
-$20 - 11 = 9$.
+$4(n + 3) = 4n + 12$, et $4n + 12 = (4n + 3) + 9$.
 :::
 
 ::: resultat
-Pour tout nombre $n$, le script de Tom dit $9$ de plus que celui de Léa.
+$4(n + 3) = 4n + 12 = (4n + 3) + 9$.
+:::
+
+::: attention Erreur fréquente
+Vérifier sur un seul nombre : un exemple ne prouve rien.
 :::
 
 ## Question 5 : Le script à trous
 
+::: methode
+« ajouter $5$, puis multiplier par $2$ » : le $+ 5$ est à l'intérieur.
+:::
+
 ::: etape
-Il faut d'abord calculer « nombre + 5 », puis multiplier par $2$ : le bloc « nombre + 5 » doit être **à l'intérieur** du bloc « … ∗ 2 ».
+$(4 + 5) \times 2 = 18$.
 :::
 
 [IMAGE_4]
 
-::: etape Avec le nombre 4
-$(4 + 5) \times 2 = 9 \times 2 = 18$.
-:::
-
 ::: resultat
-On glisse le bloc « nombre + 5 » dans la case A ; pour $4$, le lutin dit $18$.
+Le bloc « nombre + 5 » ; $18$.
 :::
 
 ::: attention Erreur fréquente
-Lire les blocs de gauche à droite comme une phrase. C'est l'**emboîtement** qui décide de l'ordre des calculs : le bloc intérieur est calculé en premier.
+Mettre « nombre ∗ 2 » à l'intérieur : on obtiendrait $13$.
+:::
+
+::: retenir
+Un bloc emboîté joue le rôle d'une parenthèse : il est calculé en premier.
 :::
 
 Solution:
@@ -501,92 +586,109 @@ Pour tracer un triangle équilatéral de côté $80$ pas, Inès écrit le script
 ## Question 1 : Le script d'Inès
 
 ::: methode
-On suit la boucle tour par tour en additionnant les rotations.
+On additionne les rotations, tour après tour.
 :::
 
-::: etape Tableau d'exécution
-À chaque tour, le lutin trace un côté de $80$ pas, puis tourne de $60^\circ$.
-
-| Tour | Rotation totale depuis le départ |
+::: etape
+| Tour | Rotation totale |
 |---|---|
 | 1 | $60^\circ$ |
-| 2 | $60^\circ + 60^\circ = 120^\circ$ |
-| 3 | $120^\circ + 60^\circ = 180^\circ$ |
+| 2 | $120^\circ$ |
+| 3 | $180^\circ$ |
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Après $3$ tours, le lutin n'a tourné que de $180^\circ$ : il regarde vers la gauche, loin de son départ. Le tracé (en vert) est une ligne de trois segments qui **ne se referme pas**.
+$60^\circ$, $120^\circ$, $180^\circ$ : le tracé n'est pas fermé.
+:::
+
+::: attention Erreur fréquente
+Croire que l'angle intérieur suffit : le lutin tourne de l'angle extérieur.
 :::
 
 ## Question 2 : L'angle de rotation
 
 ::: methode
-Pour revenir à son point de départ dans la même direction, le lutin doit faire **un tour complet** : $360^\circ$, répartis sur les $3$ sommets.
+Pour revenir dans la même direction, le lutin fait un tour complet.
 :::
 
-::: etape Calcul
-$$360 \div 3 = 120$$
-:::
-
-::: etape Lien avec l'angle du triangle
-En un sommet, l'angle du triangle et l'angle de rotation forment un angle plat : $60^\circ + 120^\circ = 180^\circ$. Le lutin tourne de l'angle qui **prolonge** sa direction, pas de l'angle intérieur.
+::: etape
+$360 \div 3 = 120$.
 :::
 
 ::: resultat
-Il faut écrire $120$ dans le bloc « tourner ↺ ».
+$360^\circ$ en tout ; $120^\circ$ à chaque coin.
+:::
+
+::: attention Erreur fréquente
+Diviser $180$ par $3$.
 :::
 
 ## Question 3 : Le script corrigé
 
-[IMAGE_4]
-
-::: etape Tableau d'exécution
-| Tour | Rotation totale | Direction du lutin à la fin du tour |
-|---|---|---|
-| 1 | $120^\circ$ | vers le haut à gauche |
-| 2 | $240^\circ$ | vers le bas à gauche |
-| 3 | $360^\circ$ | vers la droite, comme au départ |
+::: methode
+On remplace $60$ par $120$ dans « tourner ».
 :::
+
+::: etape
+Trois côtés de $80$, trois rotations de $120^\circ$ : retour au départ.
+:::
+
+[IMAGE_4]
 
 [IMAGE_5]
 
 ::: resultat
-Le lutin trace un triangle équilatéral de côté $80$ (en vert) et revient en $(0\ ;\ 0)$, tourné vers la droite.
+Tourner de $120$ degrés : triangle équilatéral de côté $80$.
+:::
+
+::: attention Erreur fréquente
+Changer la longueur au lieu de l'angle.
 :::
 
 ## Question 4 : L'hexagone régulier
 
 ::: methode
-Polygone régulier à $n$ côtés : on répète $n$ fois « avancer ; tourner de $360 \div n$ degrés ».
+Six côtés : répéter $6$ fois, tourner de $360 \div 6$.
 :::
 
 ::: etape
-- A : l'hexagone a $6$ côtés, donc $6$ répétitions.
-- B : $360 \div 6 = 60$ degrés.
+$360 \div 6 = 60$.
 :::
 
 [IMAGE_6]
 
-[IMAGE_7]
-
 ::: resultat
-A $= 6$ et B $= 60$ : le lutin trace l'hexagone régulier (en vert).
+A $= 6$, B $= 60$.
+:::
+
+::: attention Erreur fréquente
+Écrire $120$, l'angle intérieur de l'hexagone.
 :::
 
 ## Question 5 : La longueur tracée
 
-::: etape Calcul
+::: methode
+Nombre de côtés $\times$ longueur d'un côté.
+:::
+
+::: etape
 $6 \times 50 = 300$.
 :::
 
+[IMAGE_7]
+
 ::: resultat
-Le stylo trace $300$ pas.
+$300$ pas.
 :::
 
 ::: attention Erreur fréquente
-Écrire l'angle intérieur du polygone dans le bloc « tourner ». Pour le triangle équilatéral, c'est $120^\circ$ et non $60^\circ$ ; pour l'hexagone régulier, c'est $60^\circ$ (et non $120^\circ$, son angle intérieur).
+Multiplier par $5$ en oubliant le dernier côté.
+:::
+
+::: retenir
+Polygone régulier à $n$ côtés : répéter $n$ fois, tourner de $360 \div n$.
 :::
 
 Solution:
@@ -621,93 +723,124 @@ Un cinéma affiche ses prix avec ce script : le lutin dit le prix de la place, e
 ## Question 1 : Avec l'âge 10
 
 ::: methode
-On suit les blocs dans l'ordre ; arrivé au « si », on teste la condition : les blocs intérieurs ne sont exécutés que si elle est vraie.
+On exécute les blocs dans l'ordre ; le « si » ne s'exécute que si la condition est vraie.
 :::
 
-::: etape Tableau d'exécution
-| Bloc exécuté | réponse | prix |
-|---|---|---|
-| demander … (on tape $10$) | $10$ | — |
-| mettre prix à 9 | $10$ | $9$ |
-| si réponse < 12 : $10 < 12$ est **vrai** | $10$ | $9$ |
-| mettre prix à 6 (dans le « si ») | $10$ | $6$ |
-| dire prix | $10$ | $6$ |
+::: etape
+prix $= 9$, puis $10 < 12$ est vrai, donc prix $= 6$.
 :::
 
 ::: resultat
-Le lutin dit $6$ : la place coûte $6$ €.
+$6$ €.
+:::
+
+::: attention Erreur fréquente
+Garder le premier prix sans regarder la condition.
 :::
 
 ## Question 2 : Avec l'âge 15
 
+::: methode
+On teste la condition « réponse < 12 ».
+:::
+
 ::: etape
-prix vaut $9$ ; la condition « 15 < 12 » est **fausse** : le bloc « mettre prix à 6 » n'est pas exécuté.
+$15 < 12$ est faux : le prix reste $9$.
 :::
 
 ::: resultat
-Le lutin dit $9$ : la place coûte $9$ €.
+$9$ €.
+:::
+
+::: attention Erreur fréquente
+Exécuter le bloc du « si » même quand la condition est fausse.
 :::
 
 ## Question 3 : Avec l'âge 12
 
-::: etape
-La condition « 12 < 12 » est **fausse** ($12$ n'est pas strictement inférieur à $12$) : prix reste à $9$.
-:::
-
-::: resultat
-Le lutin dit $9$ : avec ce script, un enfant de $12$ ans paie le plein tarif.
-:::
-
-## Question 4 : Inclure les enfants de 12 ans
-
 ::: methode
-Les âges sont des nombres entiers : « $12$ ans ou moins » signifie « moins de $13$ ans ».
+« < » est strict : $12$ n'est pas plus petit que $12$.
+:::
+
+::: etape
+« 12 < 12 » est faux : le prix reste $9$.
 :::
 
 [IMAGE_2]
 
-::: etape Vérification
-- La condition « 12 < 13 » est vraie : tarif réduit à $6$ €.
-- La condition « 13 < 13 » est fausse : plein tarif à $9$ €.
-:::
-
 ::: resultat
-On remplace $12$ par $13$ : la condition devient « réponse < 13 » (case en vert).
+$9$ €, car la condition « 12 < 12 » est fausse.
 :::
 
-## Question 5 : Le tarif à 7 €
+::: attention Erreur fréquente
+Lire « < » comme « inférieur ou égal ».
+:::
+
+## Question 4 : Inclure les enfants de 12 ans
+
+::: methode
+Pour des âges entiers, « 12 ans ou moins » s'écrit « réponse < 13 ».
+:::
 
 ::: etape
-« plus de $64$ ans » se traduit par la condition « réponse > 64 ». On ajoute, **avant** le bloc « dire prix », un second bloc « si réponse > 64 alors mettre prix à 7 ». S'il était placé après « dire prix », le prix serait changé trop tard.
+On change seulement $12$ en $13$.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-On ajoute « si réponse > 64 alors mettre prix à 7 » juste avant « dire prix » (en vert).
+Condition « réponse < 13 ».
+:::
+
+::: attention Erreur fréquente
+Écrire « réponse < 11 » : on exclurait encore plus d'enfants.
+:::
+
+## Question 5 : Le tarif à 7 €
+
+::: methode
+Un nouveau « si », placé avant « dire prix ».
+:::
+
+::: etape
+Plus de $64$ ans : « réponse > 64 ».
+:::
+
+[IMAGE_4]
+
+::: resultat
+« si réponse > 64 alors mettre prix à 7 », avant « dire prix ».
+:::
+
+::: attention Erreur fréquente
+Le placer après « dire prix » : le lutin aurait déjà parlé.
 :::
 
 ## Question 6 : La famille
 
-::: etape Tableau d'exécution pour chaque âge
-| Âge | réponse < 13 ? | réponse > 64 ? | Prix dit |
-|---|---|---|---|
-| $8$ | vrai | faux | $6$ |
-| $12$ | vrai | faux | $6$ |
-| $40$ | faux | faux | $9$ |
-| $70$ | faux | vrai | $7$ |
+::: methode
+On exécute le script pour chaque âge, puis on additionne.
 :::
 
-::: etape Total
-$6 + 6 + 9 + 7 = 28$.
+::: etape
+| Âge | Prix |
+|---|---|
+| $8$ | $6$ |
+| $12$ | $6$ |
+| $40$ | $9$ |
+| $70$ | $7$ |
 :::
 
 ::: resultat
-La famille paie $28$ €.
+$6 + 6 + 9 + 7 = 28$ €.
 :::
 
 ::: attention Erreur fréquente
-Oublier la valeur frontière : « réponse < 12 » est **faux** pour $12$. Il faut toujours tester le script avec la valeur limite.
+Oublier le tarif à $7$ € pour la personne de $70$ ans.
+:::
+
+::: retenir
+Les blocs d'un « si » ne s'exécutent que si la condition est vraie.
 :::
 
 Solution:
@@ -742,82 +875,108 @@ Dans un jeu, le joueur déplace un lutin avec les flèches du clavier. Le lutin 
 ## Question 1 : Les événements
 
 ::: methode
-Chaque script commence par un événement : il ne s'exécute que lorsque cet événement se produit.
+Chaque script commence par son événement.
 :::
 
 ::: etape
-- Le drapeau déclenche le script 1 : effacer tout, aller en $(0\ ;\ 0)$, baisser le stylo.
-- La flèche haut déclenche le script 3 : s'orienter vers le haut ($0$), puis avancer de $20$ pas.
+« quand le drapeau est cliqué » ; « quand la touche flèche haut est pressée ».
 :::
 
 ::: resultat
-Script 1 pour le drapeau ; script 3 pour la flèche haut.
+Script 1 ; script 3.
 :::
 
 ::: attention Erreur fréquente
-Croire que les scripts s'exécutent tous les uns après les autres, de haut en bas. Un script qui commence par « quand la touche … est pressée » ne s'exécute **que** lorsqu'on appuie sur cette touche, et autant de fois qu'on appuie.
+Croire que tous les scripts démarrent avec le drapeau.
 :::
 
 ## Question 2 : Le trajet
 
 ::: methode
-À chaque appui, le lutin s'oriente dans la direction de la flèche puis avance de $20$ pas : il se déplace d'une case de $20$.
+Chaque flèche oriente le lutin, puis le fait avancer de $20$.
 :::
 
-::: etape Tableau d'exécution
-| Touche | Orientation | Position |
-|---|---|---|
-| (drapeau) | — | $(0\ ;\ 0)$ |
-| flèche droite | $90$ | $(20\ ;\ 0)$ |
-| flèche droite | $90$ | $(40\ ;\ 0)$ |
-| flèche haut | $0$ | $(40\ ;\ 20)$ |
-| flèche haut | $0$ | $(40\ ;\ 40)$ |
-| flèche haut | $0$ | $(40\ ;\ 60)$ |
-| flèche gauche | $-90$ | $(20\ ;\ 60)$ |
+::: etape
+| Touche | Position |
+|---|---|
+| droite | $(20\ ;\ 0)$ |
+| droite | $(40\ ;\ 0)$ |
+| haut | $(40\ ;\ 20)$ |
+| haut | $(40\ ;\ 40)$ |
+| haut | $(40\ ;\ 60)$ |
+| gauche | $(20\ ;\ 60)$ |
 :::
 
 [IMAGE_2]
 
 ::: resultat
-Le lutin termine en $(20\ ;\ 60)$, tourné vers la gauche. Le stylo étant baissé, il a tracé la ligne brisée en vert.
+$(20\ ;\ 0)$, $(40\ ;\ 0)$, $(40\ ;\ 20)$, $(40\ ;\ 40)$, $(40\ ;\ 60)$, $(20\ ;\ 60)$.
+:::
+
+::: attention Erreur fréquente
+Tourner de $90$ au lieu de s'orienter : la flèche fixe la direction.
 :::
 
 ## Question 3 : La longueur tracée
 
+::: methode
+Six déplacements de $20$ pas.
+:::
+
 ::: etape
-$6$ appuis, chacun trace un segment de $20$ pas : $6 \times 20 = 120$.
+$6 \times 20 = 120$.
 :::
 
 ::: resultat
-Le stylo a tracé $120$ pas.
+$120$ pas.
+:::
+
+::: attention Erreur fréquente
+Compter le clic sur le drapeau comme un déplacement.
 :::
 
 ## Question 4 : Revenir au départ
 
 ::: methode
-Chaque appui déplace le lutin de $20$ pas, horizontalement ou verticalement : on compte les déplacements nécessaires dans chaque direction.
+De $(20\ ;\ 60)$ : $20$ pas à gauche, $60$ pas vers le bas.
 :::
 
 ::: etape
-Le lutin est en $(20\ ;\ 60)$.
-- Horizontalement : il faut aller de $20$ à $0$, soit $20 \div 20 = 1$ appui sur la flèche gauche.
-- Verticalement : il faut aller de $60$ à $0$, soit $60 \div 20 = 3$ appuis sur la flèche bas.
-:::
-
-::: resultat
-$4$ appuis : flèche gauche une fois, puis flèche bas trois fois (dans n'importe quel ordre). Le lutin arrive en $(0\ ;\ 0)$, tourné vers le bas.
-:::
-
-## Question 5 : La touche espace
-
-::: etape
-Le script commence par l'événement « quand la touche espace est pressée » et contient le bloc du stylo « relever le stylo ».
+$20 \div 20 = 1$ appui à gauche ; $60 \div 20 = 3$ appuis en bas.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-« quand la touche espace est pressée ; relever le stylo » (en vert). Après un appui sur espace, le lutin se déplace sans tracer.
+Flèche gauche une fois et flèche bas trois fois.
+:::
+
+::: attention Erreur fréquente
+Refaire tout le trajet à l'envers.
+:::
+
+## Question 5 : La touche espace
+
+::: methode
+Un nouvel événement « touche espace », puis le bloc de stylo.
+:::
+
+::: etape
+Le bloc « relever le stylo » arrête le tracé.
+:::
+
+[IMAGE_4]
+
+::: resultat
+« quand la touche espace est pressée ; relever le stylo ».
+:::
+
+::: attention Erreur fréquente
+Choisir « effacer tout » : il efface le dessin sans relever le stylo.
+:::
+
+::: retenir
+Un événement (drapeau, touche) déclenche le script qui le suit.
 :::
 
 Solution:
@@ -851,27 +1010,28 @@ Le lutin trace un escalier. La scène va de $-240$ à $240$ en abscisse et de $-
 ## Question 1 : Le premier tour, pas à pas
 
 ::: methode
-Le lutin part de $(0\ ;\ 0)$, tourné vers la droite (orientation $90$). On suit les quatre blocs de la boucle.
+Après chaque bloc : position et orientation.
 :::
 
-::: etape Tableau d'exécution
-| Bloc exécuté | Position | Orientation |
-|---|---|---|
-| avancer de 30 pas | $(30\ ;\ 0)$ | $90$ (droite) |
-| tourner ↺ de 90 degrés | $(30\ ;\ 0)$ | $0$ (haut) |
-| avancer de 20 pas | $(30\ ;\ 20)$ | $0$ (haut) |
-| tourner ↻ de 90 degrés | $(30\ ;\ 20)$ | $90$ (droite) |
+::: etape
+Avancer de $30$, tourner ↺ (haut), avancer de $20$, tourner ↻ (droite).
 :::
 
 ::: resultat
-Après un tour, le lutin est en $(30\ ;\ 20)$ et regarde de nouveau vers la droite : il a tracé une marche.
+$(30\ ;\ 0)$ droite ; $(30\ ;\ 0)$ haut ; $(30\ ;\ 20)$ haut ; $(30\ ;\ 20)$ droite.
+:::
+
+::: attention Erreur fréquente
+Déplacer le lutin pendant une rotation.
 :::
 
 ## Question 2 : Les quatre marches
 
-::: etape
-Chaque tour recommence dans la même direction : il ajoute $30$ à l'abscisse et $20$ à l'ordonnée.
+::: methode
+Chaque tour ajoute $30$ à l'abscisse et $20$ à l'ordonnée.
+:::
 
+::: etape
 | Fin du tour | Position |
 |---|---|
 | 1 | $(30\ ;\ 20)$ |
@@ -883,52 +1043,59 @@ Chaque tour recommence dans la même direction : il ajoute $30$ à l'abscisse et
 [IMAGE_2]
 
 ::: resultat
-Un escalier de $4$ marches (en vert), de $(0\ ;\ 0)$ à $(120\ ;\ 80)$.
+$(30\ ;\ 20)$, $(60\ ;\ 40)$, $(90\ ;\ 60)$, $(120\ ;\ 80)$.
+:::
+
+::: attention Erreur fréquente
+Oublier que chaque tour repart de la fin du précédent.
 :::
 
 ## Question 3 : La longueur tracée
 
-::: etape Calcul
-Chaque marche mesure $30 + 20 = 50$ pas ; $4 \times 50 = 200$.
+::: methode
+$4$ tours de $30 + 20$ pas.
+:::
+
+::: etape
+$4 \times (30 + 20) = 200$.
 :::
 
 ::: resultat
-Le stylo a tracé $200$ pas.
+$200$ pas.
+:::
+
+::: attention Erreur fréquente
+Compter seulement les marches horizontales.
 :::
 
 ## Question 4 : Un escalier plus haut
 
-::: etape Hauteur 140
-Chaque marche monte de $20$ : $140 \div 20 = 7$ marches.
+::: methode
+Chaque marche monte de $20$ ; la scène s'arrête à $x = 240$ et $y = 180$.
+:::
+
+::: etape
+$140 \div 20 = 7$ ; $240 \div 30 = 8$ et $180 \div 20 = 9$, donc au plus $8$.
 :::
 
 [IMAGE_3]
 
-::: etape Sans sortir de la scène
-Après $n$ marches, le lutin est en $(30n\ ;\ 20n)$.
-- Abscisse : $30n \leqslant 240$ donne $n \leqslant 8$.
-- Ordonnée : $20n \leqslant 180$ donne $n \leqslant 9$.
-
-Avec $8$ marches, le lutin arrive en $(240\ ;\ 160)$, encore sur la scène ; avec $9$, il arriverait en $(270\ ;\ 180)$, hors de la scène.
+::: resultat
+$7$ ; au plus $8$ marches.
 :::
 
-::: resultat
-Il faut écrire $7$ (case en vert). On peut tracer au plus $8$ marches.
+::: attention Erreur fréquente
+Oublier de vérifier l'abscisse, qui limite avant l'ordonnée.
 :::
 
 ## Question 5 : Toujours tourner à gauche
 
-::: etape Tableau d'exécution (deux premiers tours)
-| Bloc exécuté | Position | Orientation |
-|---|---|---|
-| avancer de 30 pas | $(30\ ;\ 0)$ | $90$ (droite) |
-| tourner ↺ de 90 degrés | $(30\ ;\ 0)$ | $0$ (haut) |
-| avancer de 20 pas | $(30\ ;\ 20)$ | $0$ (haut) |
-| tourner ↺ de 90 degrés | $(30\ ;\ 20)$ | $-90$ (gauche) |
-| avancer de 30 pas | $(0\ ;\ 20)$ | $-90$ (gauche) |
-| tourner ↺ de 90 degrés | $(0\ ;\ 20)$ | $180$ (bas) |
-| avancer de 20 pas | $(0\ ;\ 0)$ | $180$ (bas) |
-| tourner ↺ de 90 degrés | $(0\ ;\ 0)$ | $90$ (droite) |
+::: methode
+Quatre quarts de tour vers la gauche ramènent au départ.
+:::
+
+::: etape
+Un tour trace $30$, $20$, $30$, $20$ : un rectangle ; $4$ tours le parcourent deux fois.
 :::
 
 [IMAGE_4]
@@ -936,11 +1103,15 @@ Il faut écrire $7$ (case en vert). On peut tracer au plus $8$ marches.
 [IMAGE_5]
 
 ::: resultat
-Après deux tours, le lutin est revenu au départ : il trace un rectangle de $30$ sur $20$ (en vert). Les tours 3 et 4 repassent sur ce même rectangle.
+Un rectangle de $30$ sur $20$, parcouru deux fois.
 :::
 
 ::: attention Erreur fréquente
-Penser que les deux rotations d'un tour s'annulent toujours. Ici, « ↺ puis ↻ » laisse le lutin dans sa direction de départ (escalier), mais « ↺ puis ↺ » le fait tourner d'un demi-tour à chaque tour.
+Croire qu'on obtient un escalier vers le haut à gauche.
+:::
+
+::: retenir
+Le sens de rotation (↻ ou ↺) change complètement le tracé.
 :::
 
 Solution:
@@ -973,80 +1144,85 @@ Lina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle sim
 ## Question 1 : Tableau d'exécution
 
 ::: methode
-Avant la boucle : semaine $= 0$ et tirelire $= 30$. À chaque tour, semaine augmente de $1$ et tirelire de $15$.
+Une colonne par tour : semaine augmente de $1$, tirelire de $15$.
 :::
 
 ::: etape
-| Tour | semaine | tirelire |
-|---|---|---|
-| avant la boucle | $0$ | $30$ |
-| 1 | $1$ | $45$ |
-| 2 | $2$ | $60$ |
-| 3 | $3$ | $75$ |
-| 4 | $4$ | $90$ |
-| 5 | $5$ | $105$ |
-| 6 | $6$ | $120$ |
-| 7 | $7$ | $135$ |
-| 8 | $8$ | $150$ |
+| semaine | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
+|---|---|---|---|---|---|---|---|---|---|
+| tirelire | $30$ | $45$ | $60$ | $75$ | $90$ | $105$ | $120$ | $135$ | $150$ |
 :::
 
 ::: resultat
-Après la boucle, semaine vaut $8$ et tirelire vaut $150$.
+tirelire : $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$.
+:::
+
+::: attention Erreur fréquente
+Commencer à $0$ € : la tirelire contient déjà $30$ €.
 :::
 
 ## Question 2 : Ce que dit le lutin
 
-::: etape
-Le lutin dit $150$. Puis il teste la condition « tirelire > 150 » : elle devient « 150 > 150 », qui est **fausse** ($150$ n'est pas strictement plus grand que $150$), donc il ne dit pas « Objectif atteint ! ».
+::: methode
+On teste la condition avec la valeur finale, $150$.
 :::
 
-::: etape Correction
-L'objectif est atteint dès que tirelire vaut $150$ **ou plus**. Les sommes sont des nombres entiers d'euros : « tirelire > 149 » convient.
+::: etape
+« 150 > 150 » est faux : le message n'est pas dit.
 :::
 
 [IMAGE_2]
 
 ::: resultat
-Le lutin dit seulement $150$. Avec la condition « tirelire > 149 » (en vert), il dit $150$ puis « Objectif atteint ! ».
+Il dit $150$ seulement, car la condition « 150 > 150 » est fausse ; condition « tirelire > 149 ».
+:::
+
+::: attention Erreur fréquente
+Oublier le cas d'égalité.
 :::
 
 ## Question 3 : L'expression
 
-::: etape
-Au départ, $30$ € ; chaque semaine, $15$ € de plus. Après $n$ semaines, on a ajouté $n$ fois $15$ €.
-:::
-
-::: etape Vérification avec $n = 8$
-$30 + 15 \times 8 = 30 + 120 = 150$.
-:::
-
-::: resultat
-Après $n$ semaines, la tirelire contient $30 + 15 \times n$ euros.
-:::
-
-## Question 4 : Le vélo à 200 €
-
 ::: methode
-On cherche le premier nombre de semaines pour lequel $30 + 15 \times n$ atteint $200$.
+$30$ au départ, $15$ de plus par semaine.
 :::
 
-::: etape Essais
-- $n = 11$ : $30 + 15 \times 11 = 30 + 165 = 195$, pas assez.
-- $n = 12$ : $30 + 15 \times 12 = 30 + 180 = 210$, c'est suffisant.
-:::
-
-::: etape Modification du script
-On répète $12$ fois et on teste « tirelire > 199 » (au moins $200$ €).
+::: etape
+Après $n$ semaines : $n$ fois $15$ ajoutés à $30$.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Il faut $12$ semaines. Le lutin dit alors $210$, puis « Objectif atteint ! » (modifications en vert).
+$30 + 15 \times n$.
 :::
 
 ::: attention Erreur fréquente
-Diviser $200$ par $15$ sans tenir compte des $30$ € de départ. Il faut d'abord calculer ce qui manque : $200 - 30 = 170$ €, puis $170 \div 15 \approx 11{,}3$, donc $12$ semaines entières.
+Écrire $45 \times n$ en additionnant $30$ et $15$.
+:::
+
+## Question 4 : Le vélo à 200 €
+
+::: methode
+On cherche la plus petite semaine où la tirelire atteint $200$.
+:::
+
+::: etape
+$30 + 15 \times 11 = 195$ ; $30 + 15 \times 12 = 210$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$12$ semaines ; répéter 12 fois et condition « tirelire > 199 ».
+:::
+
+::: attention Erreur fréquente
+Calculer $200 \div 15$ sans tenir compte des $30$ € du départ.
+:::
+
+::: retenir
+Une condition « > » est stricte : on vérifie toujours la valeur frontière.
 :::
 
 Solution:
@@ -1080,80 +1256,84 @@ Un jardinier utilise ce script pour son potager rectangulaire : le lutin calcule
 ## Question 1 : Les variables
 
 ::: methode
-On suit les blocs dans l'ordre en notant, après chaque bloc, la valeur des variables.
+Une ligne par bloc ; on utilise la dernière valeur.
 :::
 
-::: etape Tableau d'exécution
-| Bloc exécuté | Variable modifiée |
+::: etape
+| Bloc | clôture |
 |---|---|
-| mettre longueur à réponse | longueur $= 12$ |
-| mettre largeur à réponse | largeur $= 8$ |
-| mettre clôture à longueur + largeur | clôture $= 12 + 8 = 20$ |
-| mettre clôture à clôture ∗ 2 | clôture $= 20 \times 2 = 40$ |
+| longueur + largeur | $12 + 8 = 20$ |
+| clôture ∗ 2 | $20 \times 2 = 40$ |
 :::
 
 ::: resultat
-Le lutin dit $40$ : il faut $40$ m de clôture (le périmètre du potager).
+clôture $= 40$ ; le lutin dit $40$.
 :::
 
 ::: attention Erreur fréquente
-Confondre périmètre et aire : la clôture fait le **tour** du potager, $(12 + 8) \times 2 = 40$ m, et non $12 \times 8 = 96$.
+Calculer l'aire $12 \times 8 = 96$ au lieu du périmètre.
 :::
 
 ## Question 2 : Le dessin à l'échelle
 
-::: etape
-$1$ m est représenté par $10$ pas : on multiplie chaque dimension par $10$. La longueur $12$ m donne $120$ pas et la largeur $8$ m donne $80$ pas.
+::: methode
+$1$ m est représenté par $10$ pas : on multiplie par $10$.
 :::
 
-::: etape Tableau d'exécution de la boucle
-| Bloc exécuté | Position | Orientation |
-|---|---|---|
-| avancer de (longueur ∗ 10) pas | $(120\ ;\ 0)$ | $90$ (droite) |
-| tourner ↺ de 90 degrés | $(120\ ;\ 0)$ | $0$ (haut) |
-| avancer de (largeur ∗ 10) pas | $(120\ ;\ 80)$ | $0$ (haut) |
-| tourner ↺ de 90 degrés | $(120\ ;\ 80)$ | $-90$ (gauche) |
-| 2e tour : avancer, tourner | $(0\ ;\ 80)$ | $180$ (bas) |
-| 2e tour : avancer, tourner | $(0\ ;\ 0)$ | $90$ (droite) |
+::: etape
+$12 \times 10 = 120$ pas ; $8 \times 10 = 80$ pas.
 :::
 
 [IMAGE_3]
 
 ::: resultat
-Le rectangle (en vert) a pour sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$ et $(0\ ;\ 80)$.
+Échelle : 1 m pour $10$ pas ; sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$, $(0\ ;\ 80)$.
+:::
+
+::: attention Erreur fréquente
+Avancer de $12$ pas : le dessin serait minuscule.
 :::
 
 ## Question 3 : Le budget
 
+::: methode
+prix $=$ clôture $\times 4$ ; message si le prix dépasse $150$.
+:::
+
 ::: etape
-- A : le prix est la longueur de clôture multipliée par le prix d'un mètre : $4$.
-- B : le budget est dépassé quand le prix est supérieur à $150$.
+$40 \times 4 = 160$ et $160 > 150$.
 :::
 
 [IMAGE_4]
 
-::: etape Exécution pour ce potager
-| Bloc exécuté | clôture | prix |
-|---|---|---|
-| mettre prix à clôture ∗ 4 | $40$ | $40 \times 4 = 160$ |
-| si prix > 150 : $160 > 150$ est **vrai** | $40$ | $160$ |
-:::
-
 ::: resultat
-A $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ € de grillage pour $150$ € de budget.
+A $= 4$, B $= 150$ ; « Budget dépassé ! » ($160$ €).
 :::
 
-## Question 4 : Un potager de 15 m sur 3 m
+::: attention Erreur fréquente
+Comparer la clôture ($40$) au budget au lieu du prix.
+:::
+
+## Question 4 : Un potager de 15 m sur 3 m
+
+::: methode
+On refait le calcul avec $15$ et $3$.
+:::
 
 ::: etape
-- clôture $= (15 + 3) \times 2 = 36$ ;
-- prix $= 36 \times 4 = 144$.
-
-La condition « 144 > 150 » est **fausse** : le message n'est pas affiché.
+$(15 + 3) \times 2 = 36$ ; $36 \times 4 = 144$, moins que $150$.
 :::
 
 ::: resultat
-Le lutin dit $36$, sans message : le budget suffit. Il dessine ensuite un rectangle de $150$ pas sur $30$ pas.
+$36$, sans message ($144$ €).
+:::
+
+::: attention Erreur fréquente
+Croire qu'un potager plus long coûte forcément plus cher.
+:::
+
+::: retenir
+Un même script donne des résultats différents selon les réponses tapées.
 :::
 
 Solution:

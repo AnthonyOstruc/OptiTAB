@@ -33,3 +33,12 @@ Relecture question par question : 2 schémas ajoutés (3609 Q5, programme remont
 
 ## Reprise des schémas — 17/11 23 h 18
 32 calculs refaits, aucun faux ; chemins exécutés case par case sur les grilles, scripts et tracés concordants ; phrase hésitante affirmée après vérification sur la grille (3623) ; 20 schémas vérifiés, aucun à refaire
+
+## 01/12 — Transition texte → images (6e 24/26), en ligne à 16 h 35
+
+- Corrigés des 10 exercices réécrits en entier (transition_152.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 24 figures nouvelles : 4 dans le cours (orientations du lutin, repère de la scène, valeurs successives d'une variable, instructions exécutées par une répétition), 1 dans l'énoncé du 3608 (les cinq cartes de Lina), 19 dans les corrigés (séquences possibles et impossibles, flèches comptées, valeurs de r, tracés du lutin issus de l'exécution réelle des scripts, côté ajouté en orange, script sans répétition, script modifié, escaliers à 6 marches et à marches hautes, chemin sans obstacle, frise de cinq carrés).
+- Chaque tracé vient de l'exécution du script par scratch.executer : aucune position placée à la main.
+- Cours réécrit (14 832 → 4 627 car. lus, 11 figures) ; fiche : une troisième image (1 341 car.).
+- Mesures : 0,64 image/question, 201 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_152.py = verif_152_origine.py (22) + verif_transition_152.py (262) ; aucun exercice retiré.

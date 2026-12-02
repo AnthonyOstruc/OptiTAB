@@ -39,3 +39,12 @@ Sauvegarde intégrale avant écriture : `303_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 52
 affirmation douteuse retirée (4096 « 90° seule mesure à connaître avec 45° ») ; explication inexacte du recouvrement corrigée (4106) ; solution collée sur une ligne remise une réponse par ligne (4096) ; 6 erreurs générales remplacées par de vraies erreurs de leur question ; 15 remarques en double retirées ; schémas tous contrôlés (angles mesurés), aucun à changer
+
+## 01/12 — Transition texte → images (CM2 13/21), en ligne à 18 h 48
+
+- Corrigés des 10 exercices réécrits en entier (transition_303.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 17 figures nouvelles : 7 dans le cours (sommet et côtés, porte qui s'ouvre, équerre posée sur les trois types, horloges, calque, éventail, triangles), 10 dans les corrigés (nom à trois lettres, rangement des ouvertures, calque tourné, gabarits différents, reproduction à côtés courts, somme obtuse, moitié aiguë, sommets différents, gabarit retourné, 135° comparé au droit).
+- Ouvertures recalculées à partir des points dessinés (TRX) ; aucune mesure non donnée à l'élève n'apparaît dans les énoncés.
+- Cours réécrit (14 609 → 4 569 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 260 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_303.py = verif_303_origine.py (357) + verif_transition_303.py (257) ; aucun exercice retiré.

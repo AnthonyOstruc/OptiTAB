@@ -25,3 +25,11 @@ Sauvegarde intégrale avant écriture : `346_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 12 h 06
 Cours 4 011 → 14 000+ car. (prérequis, méthodes partager/grouper, signe ÷, reste, problèmes, réflexes) ; 8 schémas de cours (4 ajoutés : rangement en boîtes de 8, partage de 12 €, 45 billes, 50 œufs). Fiche : 3 schémas (2 ajoutés). Exercices : Q4 avec schéma partout, 5 schémas ajoutés dans d'autres questions (0 ÷ 5, parts inégales/équitables, boîtes de 7, pages, bracelets) ; € liés par insécable ; corrigé moyen 1 104 → 3 000+. 20 schémas ajoutés (45). verif_346 : 34 178 contrôles ; pédagogie conforme.
+
+## 02/12 — Transition texte → images (CE2 14/36), en ligne à 00 h 13
+
+- Corrigés des 9 exercices réécrits en entier (transition_346.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice. Les restes sont écrits « total = (groupes × taille) + reste », jamais comme une fausse division.
+- 12 figures nouvelles : 4 dans le cours (36 jetons en 4 parts, groupes de 5 sans reste, 23 jetons avec reste, 800 centimes en 4 parts), 8 dans les corrigés (deux divisions d'un produit, facteurs manquants, reste et nombre d'enfants, emplacements vides, perle manquante, 9,60 euros en centimes, partage de 960 centimes, groupement de Lina).
+- Cours réécrit (→ 3 222 car., 12 figures) ; fiche raccourcie à 1 076 car., cinq images. Trois exemples du cours qui donnaient des réponses d'exercices ont été remplacés.
+- Mesures : 0,92 image/question, 175 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_346.py = verif_346_origine.py (35 304, 120 égalités extraites) + verif_transition_346.py (239) ; aucun exercice retiré.

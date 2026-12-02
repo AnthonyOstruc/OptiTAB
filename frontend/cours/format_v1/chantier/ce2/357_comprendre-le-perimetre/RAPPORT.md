@@ -19,3 +19,12 @@ Sauvegarde intégrale avant écriture : `357_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 14 h 42
 Refonte niveau 6e : cours 14 056 car. (10 schémas, parties VI même périmètre et VII bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma (rectangles, triangle équilatéral, comparaisons), corrigé moyen 3 068 car., À retenir partout ; verif 540 contrôles.
+
+## Transition texte → images (02/12)
+
+- 22 figures ajoutées : 7 pour le cours (carré de 8 cm, triangle 8-7-6, même périmètre, reports au compas, côtés oubliés, départ, terrain de 15 m sur 10 m), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 981 à 3 096 caractères, 12 images ; les images qui reprenaient les exercices 4825 (triangle 4-5-6), 4827 (reports au compas, carré de 3 cm), 4829 (carré de 5 cm) et 4831 (carré de 4 cm, rectangle 7 × 1) ne sont plus dans le cours.
+- Fiche 763 caractères, 5 images.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 189 caractères par question.
+- Vérification d'origine 527 contrôles (contours, cotes, reports) + transition 250 : TOUT EST JUSTE ; MathJax 3 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 44.

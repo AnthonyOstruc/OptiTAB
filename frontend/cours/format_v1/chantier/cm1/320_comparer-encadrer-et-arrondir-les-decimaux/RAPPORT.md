@@ -41,3 +41,13 @@ Exemples du cours renouvelés : 4,6/4,56, 83 dixièmes/803 centièmes, rangement
 
 ## Reprise des schémas — 17/11 20 h 33
 43 calculs refaits justes ; 30 figures relues ; figure des sauts corrigée (points L, M, I au lieu de P) ; texte faux corrigé en 4409 (ordre des grilles) ; erreur fréquente confuse réécrite en 4417 ; 10 erreurs fréquentes replacées ; 1212 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 9/21), en ligne à 21 h 15
+
+- Corrigés des 10 exercices réécrits en entier (transition_320.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 186 comparaisons et calculs extraits et vérifiés par le contrôle.
+- 17 figures nouvelles : 4 dans le cours (parties entières d'abord, rangement de nombres plus petits que 1, arrondi pile au milieu, partie entière ou arrondi), 13 dans les corrigés (zoom 3,45 / 3,5, tableau des rangs, 8,20 = 8,2, deux chiffres après la virgule, rangement sur la demi-droite, parties entières et encadrements, 607 centièmes et 67 dixièmes, point le plus proche de 6, arrondis 12,5 / 9,8 et 4,05 / 4,5, deux centièmes consécutifs, arrondis des sauts, grilles de 12,34 et 12,5).
+- Relecture : quatre figures reprises (étiquette du milieu sous le pointillé, lettres L et M qui se touchaient, axes trop proches) ; trois erreurs fréquentes reformulées (aucune inégalité fausse, aucun millième).
+- Publication : le premier import s'est arrêté sans rien écrire ; relancé seul, il est passé (21 h 15).
+- Cours réécrit (14 204 → 3 603 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 216 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_320.py = verif_320_origine.py (1 234) + verif_transition_320.py (259) ; MathJax 449 formules, 0 erreur ; aucun exercice retiré.

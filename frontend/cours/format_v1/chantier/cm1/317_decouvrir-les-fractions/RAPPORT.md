@@ -39,3 +39,12 @@ Exemple de recomposition du cours remplacé par quatre unités et un sixième, s
 
 ## Reprise des schémas — 17/11 20 h 24
 Calculs : 204 refaits, 0 faux (3 égalités fausses voulues : Inès, « Ne pas écrire »). 3 schémas refaits : disque corrigé (secteurs restés bleus, légende « bleus » cohérente) ; disque Q4 avec les mêmes secteurs que l'énoncé + 1 huitième vert ; plaque C (moitié ET quart montrés, titre juste). 1 doublon retiré ; 10 erreurs fréquentes replacées.
+
+## 01/12 — Transition texte → images (CM1 6/21), en ligne à 20 h 46
+
+- Corrigés des 10 exercices réécrits en entier (transition_317.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 157 calculs (fractions comprises) extraits et vérifiés par le contrôle.
+- 15 figures nouvelles : 2 dans le cours (onze quarts sur une demi-droite graduée, huit quarts = deux unités), 13 dans les corrigés (trois quarts et huit sixièmes, partie blanche du disque, cases restantes, morceaux inégaux contre tiers, bleu = deux blancs, comparaison à 1, vingt-trois sixièmes, quinze et zéro cinquièmes, encadrements sur la demi-droite, sept galettes distribuées, quinze vingtièmes, moitié et quart de la même plaque, ruban et erreur de Noé).
+- Une figure reprise à la relecture (titres de colonnes du tableau 4366 qui se chevauchaient).
+- Cours réécrit (14 009 → 3 674 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 211 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_317.py = verif_317_origine.py (624) + verif_transition_317.py (261) ; MathJax 333 formules, 0 erreur ; aucun exercice retiré.

@@ -36,3 +36,13 @@ Relecture question par question : 1 schéma ajouté (3781 Q1, les trois polyèdr
 
 ## Reprise des schémas — 17/11 23 h 09
 87 calculs refaits, aucun faux ; 17 schémas vérifiés (patrons, dé, cube peint), aucun à refaire ; 114 espaces insécables
+
+## 01/12 — Transition texte → images (6e 18/26), en ligne à 15 h 02
+
+- Corrigés des 10 exercices réécrits en entier (transition_146.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 26 figures nouvelles : 4 dans le cours (compter les arêtes par étages, prisme hexagonal, aire d'un patron, boîte sans couvercle), 1 dans l'énoncé du 3788 (pavé 4 × 3 × 2), 21 dans les corrigés (polyèdres et solides ronds, faces d'un prisme, pyramide, prisme pentagonal, patrons refusés, dé, faces et aire des pavés, côté trop court, coins qui se rejoignent, boîte en carton, cube peint par catégories, papier d'emballage).
+- Relecture en physicien : prismes tournés pour qu'aucune arête avant ne se superpose à une arête arrière (pas de coïncidence de perspective).
+- Toutes les figures recompilées avec la règle de lisibilité.
+- Cours réécrit (14 074 → 4 563 car. lus, 11 figures) ; fiche : une troisième image (1 659 car.).
+- Mesures : 0,62 image/question, 221 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_146.py = verif_146_origine.py (75) + verif_transition_146.py (259) ; aucun exercice retiré.

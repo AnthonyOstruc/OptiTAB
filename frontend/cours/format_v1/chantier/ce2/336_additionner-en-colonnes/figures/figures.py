@@ -92,3 +92,11 @@ FIGURES['ex4640_q4_corrige'] = column([2678, 1395], True, 'Poser quand c’est u
 FIGURES['ex4641_q4_corrige'] = column([5000, 1250], True, 'Une troisième école')
 FIGURES['ex4642_q4_corrige'] = column([5600, 386], True, 'Ajouter la collecte de jeudi')
 FIGURES['ex4643_q4_corrige'] = column([2709, 85], True, 'Pose correcte')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

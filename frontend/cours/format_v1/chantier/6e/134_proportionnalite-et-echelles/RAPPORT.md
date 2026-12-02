@@ -62,3 +62,11 @@ Notion 134 prête le 31 octobre (autre session) : cours et fiche courts, 21 exer
 
 ## Reprise des schémas — 17/11 22 h 34
 rien de faux (77 calculs refaits ; carte, plan du jardin et plan de la cour mesurés à l'échelle) ; égalité fausse « 1 h 30 min = 1,30 h » d'une erreur fréquente réécrite en mots (3369) ; 7 erreurs fréquentes placées sous leur question, 1 ajoutée (3359) ; contrôle périmé du chapitre mis à jour ; aucun schéma à changer
+
+## 01/12 — Transition texte → images (6e 6/26), en ligne à 11 h 17
+
+- Corrigés des 10 exercices réécrits en entier (transition_134.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 49 questions (seules 2 en avaient une avant) ; 172 relations recalculées par le verif d'origine, aucune égalité fausse ; réponses exigées mot pour mot conservées.
+- 30 figures nouvelles : 5 dans les énoncés (100 % illustrés), 22 dans les corrigés (tableaux à coefficient, taxi et somme fixe, âge et taille, barres de prix, croissants, classeurs, clémentines, beurre, échelle graphique, conversion 500 m → 50 000 cm, plan 1/200, périmètre du jardin, prix au kilo du riz, double droite du vélo, frises horaires, pause, citronnade, bénéfices), 3 dans le cours (places de cinéma, marcheur, tableau plan/réalité) ; aucun vert dans les figures du cours et des énoncés (règle du verif).
+- Cours réécrit (8 965 → 5 495 car. lus, 11 figures) ; fiche 1 682 car., 3 images.
+- Mesures : 0,67 image/question, 260 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_134.py = verif_134_origine.py (670) + verif_transition_134.py (263) ; aucun exercice retiré.

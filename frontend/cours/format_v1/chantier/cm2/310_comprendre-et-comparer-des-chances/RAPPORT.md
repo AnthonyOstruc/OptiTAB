@@ -37,3 +37,12 @@ Sauvegarde intégrale avant écriture : `310_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 15
 listes ambiguës corrigées dans les solutions (« 2,4,6 », « 1,2,3,4 » lisibles comme des nombres à virgule ; « V,V,V,B… ») ; erreur incohérente réécrite (4242 « 6 issues : pair ou impair ») ; erreur sur l'as replacée sous la question des figures (4249) ; 10 erreurs générales en double retirées ; 26 redites retirées, 26 vraies vérifications ou erreurs ajoutées ; schémas tous contrôlés, aucun à changer
+
+## 01/12 — Transition texte → images (CM2 20/21), en ligne à 19 h 51
+
+- Corrigés des 10 exercices réécrits en entier (transition_310.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 15 figures nouvelles : 5 dans le cours (compter les favorables, pair et impair, même total, avec ou sans remise, comparer à la moitié), 10 dans les corrigés (certain et impossible, bleu et pas bleu, roue inégale, piques et as, deux sacs et la moitié, dix lancers, exactement et au moins, tableau des sommes, un jeton recolorié, deux jeux sur 16).
+- Issues listées et comptées, chances comparées en fractions exactes (TRX) ; écriture de correspondance.json réservée au lancement direct de figures.py.
+- Cours réécrit (14 137 → 4 131 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 207 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_310.py = verif_310_origine.py (376) + verif_transition_310.py (254) ; aucun exercice retiré.

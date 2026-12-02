@@ -174,4 +174,13 @@ for eid,name,fig,alt in [
  (4359,'4359_q4',rang_fig('Combien de carrés avec 46 allumettes ?','1 carré : 4','? carrés : 46',r'$46-4=42$ ; $42\div3=14$ ajouts','15 carrés accolés'),'Flèche de quatre allumettes pour un carré à quarante-six allumettes : quatorze ajouts de trois, quinze carrés'),
  (4360,'4360_q4',flow_h('Étapes 6, 7 et 8',['21','28','36'],['+ 7','+ 8'],'36 points à l’étape 8',[B,G,G]),'Vingt et un points à l’étape six, plus sept, vingt-huit, plus huit, trente-six')]:put('exercices',eid,3,'316_'+name,fig,alt)
 C['fiches']={'255':{'1':{'fichier':'316_cours_balance_penche.png','alt':'Balance qui penche quand les deux côtés ne sont pas égaux'},'2':{'fichier':'316_cours_programme.png','alt':'Programme ajouter trois puis multiplier par cinq'}}}
-(Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+if __name__ == '__main__':
+    (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

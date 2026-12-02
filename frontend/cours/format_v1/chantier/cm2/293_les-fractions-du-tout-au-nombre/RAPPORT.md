@@ -41,3 +41,12 @@ Sauvegarde intégrale avant écriture : `293_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 14
 170 calculs refaits justes ; 33 figures relues (bandes, graduations, mosaïques) ; titre qui touchait la bande remonté (3891) ; « Association juste » corrigé en « Égalité juste » ; 2 points répétés et 4 erreurs fréquentes en double retirés ; 6 replacées ; 395 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 3/21), en ligne à 17 h 23
+
+- Corrigés des 10 exercices réécrits en entier (transition_293.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 10 figures nouvelles : 2 dans le cours (comparer à même dénominateur et à même numérateur ; pizza en huitièmes et tablette en douzièmes), 2 dans les énoncés (bandes-unités vides en sixièmes, douzièmes, huitièmes, quinzièmes ; demi-droite de 0 à 5 et les trois fractions à encadrer), 6 dans les corrigés (5/4 en bandes, 29/6 = 4 + 5/6, 18/6 = 3, 23/8 entre 2 et 3, 36/12 sur 3, un huitième de kilomètre).
+- Fractions dessinées recalculées en fractions exactes (TRX) ; les erreurs fréquentes n'écrivent plus d'égalité fausse.
+- Cours réécrit (14 728 → 4 206 car., 12 figures) ; fiche : quatre images (1 190 car.).
+- Mesures : 0,75 image/question, 221 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_293.py = verif_293_origine.py (286) + verif_transition_293.py (239) ; MathJax 401 formules, 0 erreur ; aucun exercice retiré.

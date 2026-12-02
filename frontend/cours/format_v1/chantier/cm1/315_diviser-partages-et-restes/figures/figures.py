@@ -196,4 +196,13 @@ for eid,pos,name,fig,alt in [
  (4343,3,'315_4343_q4',comp4(520),'Grande boîte de cinq cent vingt images en quatre parts de cent trente, petite boîte cent trente'),
  (4345,3,'315_4345_q4',filters2([('Multiples de 5 entre 195 et 225','200, 205, 210, 215, 220'),('Ne garder que les pairs','200, 210 et 220'),('Reste 4 dans la division par 7','200 : quotient 28, reste 4')]),'Trois filtres successifs entre cent quatre-vingt-quinze et deux cent vingt-cinq, seul deux cents convient')]:put('exercices',eid,pos,name,fig,alt)
 C['fiches']={'254':{'1':{'fichier':'315_cours_jetons_partage.png','alt':'Quatorze jetons partagés en trois parts de quatre avec un reste de deux'},'2':{'fichier':'315_cours_definition.png','alt':'Division posée de soixante-dix-sept par trois, quotient vingt-cinq, reste deux'}}}
-(Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+if __name__ == '__main__':
+    (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

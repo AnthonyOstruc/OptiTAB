@@ -50,6 +50,10 @@ Dans un rectangle, les côtés opposés ont la même longueur et tous les angles
 A $= 40$, B $= 90$, C $= 80$, D $= 40$ (cases complétées en vert).
 :::
 
+::: attention Erreur fréquente
+Mettre $80$ dans la case A : on tracerait un carré de côté $80$ incomplet. Les côtés **consécutifs** d'un rectangle sont une longueur et une largeur.
+:::
+
 ## Question 3 : Les sommets
 
 ::: etape Tableau d'exécution des déplacements
@@ -94,10 +98,6 @@ On la place dans un bloc « répéter 2 fois ». Ce script exécute une rotation
 
 ::: resultat
 « répéter 2 fois : avancer de 80 pas, tourner ↺ de 90 degrés, avancer de 40 pas, tourner ↺ de 90 degrés » trace le même rectangle.
-:::
-
-::: attention Erreur fréquente
-Mettre $80$ dans la case A : on tracerait un carré de côté $80$ incomplet. Les côtés **consécutifs** d'un rectangle sont une longueur et une largeur.
 :::
 
 Solution:
@@ -288,6 +288,10 @@ Les blocs « avancer » et « tourner » sont **à l'intérieur** de « répéte
 « avancer de 50 pas » est exécuté $4$ fois : $4$ segments sont tracés.
 :::
 
+::: attention Erreur fréquente
+Croire que « tourner ↻ » trace un trait : une rotation change seulement la direction du lutin. Seul un déplacement, stylo baissé, trace un segment.
+:::
+
 ## Question 3 : La figure tracée
 
 ::: methode
@@ -340,7 +344,7 @@ La scène reste vide ; le lutin termine en $(0\ ;\ 0)$, tourné vers la droite.
 :::
 
 ::: attention Erreur fréquente
-Croire que « tourner ↻ » trace un trait : une rotation change seulement la direction du lutin. Seul un déplacement, stylo baissé, trace un segment.
+Croire que le lutin reste immobile sans stylo : il fait exactement les mêmes déplacements, mais sans laisser de trace.
 :::
 
 Solution:
@@ -614,7 +618,7 @@ Un cinéma affiche ses prix avec ce script : le lutin dit le prix de la place, e
 2. Quel prix le lutin dit-il pour une personne de $15$ ans ?
 3. Quel prix dit-il pour un enfant de $12$ ans ? Expliquer.
 4. Le cinéma décide que le tarif réduit concerne les enfants de $12$ ans **ou moins**. Changer un seul nombre du script.
-5. On ajoute un tarif à $7$ € pour les personnes de plus de $64$ ans. Quel bloc faut-il ajouter, et où ?
+5. On ajoute un tarif à $7$ € pour les personnes de plus de $64$ ans. Quel bloc faut-il ajouter, et où ?
 6. Avec le script complet, une famille a quatre membres âgés de $8$, $12$, $40$ et $70$ ans. Combien paie-t-elle ?
 
 Étapes:
@@ -637,23 +641,23 @@ On suit les blocs dans l'ordre ; arrivé au « si », on teste la condition : le
 :::
 
 ::: resultat
-Le lutin dit $6$ : la place coûte $6$ €.
+Le lutin dit $6$ : la place coûte $6$ €.
 :::
 
 ## Question 2 : Avec l'âge 15
 
 ::: etape
-prix vaut $9$ ; la condition $15 < 12$ est **fausse** : le bloc « mettre prix à 6 » n'est pas exécuté.
+prix vaut $9$ ; la condition « 15 < 12 » est **fausse** : le bloc « mettre prix à 6 » n'est pas exécuté.
 :::
 
 ::: resultat
-Le lutin dit $9$ : la place coûte $9$ €.
+Le lutin dit $9$ : la place coûte $9$ €.
 :::
 
 ## Question 3 : Avec l'âge 12
 
 ::: etape
-La condition $12 < 12$ est **fausse** ($12$ n'est pas strictement inférieur à $12$) : prix reste à $9$.
+La condition « 12 < 12 » est **fausse** ($12$ n'est pas strictement inférieur à $12$) : prix reste à $9$.
 :::
 
 ::: resultat
@@ -669,8 +673,8 @@ Les âges sont des nombres entiers : « $12$ ans ou moins » signifie « moins d
 [IMAGE_2]
 
 ::: etape Vérification
-- $12 < 13$ est vrai : tarif réduit à $6$ €.
-- $13 < 13$ est faux : plein tarif à $9$ €.
+- La condition « 12 < 13 » est vraie : tarif réduit à $6$ €.
+- La condition « 13 < 13 » est fausse : plein tarif à $9$ €.
 :::
 
 ::: resultat
@@ -705,7 +709,7 @@ $6 + 6 + 9 + 7 = 28$.
 :::
 
 ::: resultat
-La famille paie $28$ €.
+La famille paie $28$ €.
 :::
 
 ::: attention Erreur fréquente
@@ -714,12 +718,12 @@ Oublier la valeur frontière : « réponse < 12 » est **faux** pour $12$. Il fa
 
 Solution:
 <!-- optitab:1 -->
-1. $6$ €
-2. $9$ €
-3. $9$ €, car $12 < 12$ est faux
+1. $6$ €
+2. $9$ €
+3. $9$ €, car la condition « 12 < 12 » est fausse
 4. Condition « réponse < 13 »
 5. « si réponse > 64 alors mettre prix à 7 », avant « dire prix »
-6. $28$ €
+6. $28$ €
 
 ===
 
@@ -755,6 +759,10 @@ Chaque script commence par un événement : il ne s'exécute que lorsque cet év
 
 ::: resultat
 Script 1 pour le drapeau ; script 3 pour la flèche haut.
+:::
+
+::: attention Erreur fréquente
+Croire que les scripts s'exécutent tous les uns après les autres, de haut en bas. Un script qui commence par « quand la touche … est pressée » ne s'exécute **que** lorsqu'on appuie sur cette touche, et autant de fois qu'on appuie.
 :::
 
 ## Question 2 : Le trajet
@@ -817,10 +825,6 @@ Le script commence par l'événement « quand la touche espace est pressée » e
 
 ::: resultat
 « quand la touche espace est pressée ; relever le stylo » (en vert). Après un appui sur espace, le lutin se déplace sans tracer.
-:::
-
-::: attention Erreur fréquente
-Croire que les scripts s'exécutent tous les uns après les autres, de haut en bas. Un script qui commence par « quand la touche … est pressée » ne s'exécute **que** lorsqu'on appuie sur cette touche, et autant de fois qu'on appuie.
 :::
 
 Solution:
@@ -969,8 +973,8 @@ Un jardinier utilise ce script pour son potager rectangulaire : le lutin calcule
 
 1. Le jardinier répond $12$ puis $8$. Présenter un tableau d'exécution des variables et donner le nombre dit par le lutin.
 2. Pourquoi « avancer de (longueur ∗ 10) pas » ? Donner les sommets du rectangle tracé.
-3. Le grillage coûte $4$ € le mètre et le jardinier dispose de $150$ €. Il ajoute les blocs ci-dessous après « dire clôture ». Compléter les cases A et B, puis dire ce qu'affiche le lutin pour ce potager.
-4. Que dit le lutin pour un potager de $15$ m sur $3$ m ?
+3. Le grillage coûte $4$ € le mètre et le jardinier dispose de $150$ €. Il ajoute les blocs ci-dessous après « dire clôture ». Compléter les cases A et B, puis dire ce qu'affiche le lutin pour ce potager.
+4. Que dit le lutin pour un potager de $15$ m sur $3$ m ?
 
 [IMAGE_2]
 
@@ -993,13 +997,17 @@ On suit les blocs dans l'ordre en notant, après chaque bloc, la valeur des vari
 :::
 
 ::: resultat
-Le lutin dit $40$ : il faut $40$ m de clôture (le périmètre du potager).
+Le lutin dit $40$ : il faut $40$ m de clôture (le périmètre du potager).
+:::
+
+::: attention Erreur fréquente
+Confondre périmètre et aire : la clôture fait le **tour** du potager, $(12 + 8) \times 2 = 40$ m, et non $12 \times 8 = 96$.
 :::
 
 ## Question 2 : Le dessin à l'échelle
 
 ::: etape
-$1$ m est représenté par $10$ pas : on multiplie chaque dimension par $10$. La longueur $12$ m donne $120$ pas et la largeur $8$ m donne $80$ pas.
+$1$ m est représenté par $10$ pas : on multiplie chaque dimension par $10$. La longueur $12$ m donne $120$ pas et la largeur $8$ m donne $80$ pas.
 :::
 
 ::: etape Tableau d'exécution de la boucle
@@ -1036,7 +1044,7 @@ Le rectangle (en vert) a pour sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$
 :::
 
 ::: resultat
-A $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ € de grillage pour $150$ € de budget.
+A $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ € de grillage pour $150$ € de budget.
 :::
 
 ## Question 4 : Un potager de 15 m sur 3 m
@@ -1045,23 +1053,19 @@ A $= 4$, B $= 150$. Le lutin dit $40$, puis « Budget dépassé ! » : $160$ €
 - clôture $= (15 + 3) \times 2 = 36$ ;
 - prix $= 36 \times 4 = 144$.
 
-La condition $144 > 150$ est **fausse** : le message n'est pas affiché.
+La condition « 144 > 150 » est **fausse** : le message n'est pas affiché.
 :::
 
 ::: resultat
 Le lutin dit $36$, sans message : le budget suffit. Il dessine ensuite un rectangle de $150$ pas sur $30$ pas.
 :::
 
-::: attention Erreur fréquente
-Confondre périmètre et aire : la clôture fait le **tour** du potager, $(12 + 8) \times 2 = 40$ m, et non $12 \times 8 = 96$.
-:::
-
 Solution:
 <!-- optitab:1 -->
 1. clôture $= 40$ ; le lutin dit $40$
 2. Échelle : 1 m pour $10$ pas ; sommets $(0\ ;\ 0)$, $(120\ ;\ 0)$, $(120\ ;\ 80)$, $(0\ ;\ 80)$
-3. A $= 4$, B $= 150$ ; « Budget dépassé ! » ($160$ €)
-4. $36$, sans message ($144$ €)
+3. A $= 4$, B $= 150$ ; « Budget dépassé ! » ($160$ €)
+4. $36$, sans message ($144$ €)
 
 ===
 
@@ -1071,14 +1075,14 @@ Difficulté: hard
 Image: v1_n280_ex3115_1_ex3115_script.png,v1_n280_ex3115_2_ex3115_149.png,v1_n280_ex3115_3_ex3115_velo.png
 
 Énoncé: <!-- optitab:1 -->
-Lina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle simule ses économies avec ce script.
+Lina a $30$ € dans sa tirelire et y ajoute $15$ € chaque semaine. Elle simule ses économies avec ce script.
 
 [IMAGE_1]
 
 1. Présenter un tableau d'exécution de la boucle (valeurs de semaine et de tirelire à la fin de chaque tour).
-2. Que dit le lutin ? Lina a pourtant atteint son objectif de $150$ € : expliquer le problème et corriger la condition.
+2. Que dit le lutin ? Lina a pourtant atteint son objectif de $150$ € : expliquer le problème et corriger la condition.
 3. Exprimer la somme contenue dans la tirelire après $n$ semaines.
-4. Lina veut acheter un vélo à $200$ €. Combien de semaines doit-elle économiser ? Modifier le script pour que le lutin annonce l'objectif atteint au bon moment.
+4. Lina veut acheter un vélo à $200$ €. Combien de semaines doit-elle économiser ? Modifier le script pour que le lutin annonce l'objectif atteint au bon moment.
 
 Étapes:
 
@@ -1110,7 +1114,7 @@ Après la boucle, semaine vaut $8$ et tirelire vaut $150$.
 ## Question 2 : Ce que dit le lutin
 
 ::: etape
-Le lutin dit $150$. Puis il teste la condition « tirelire > 150 » : $150 > 150$ est **faux**, donc il ne dit pas « Objectif atteint ! ».
+Le lutin dit $150$. Puis il teste la condition « tirelire > 150 » : elle devient « 150 > 150 », qui est **fausse** ($150$ n'est pas strictement plus grand que $150$), donc il ne dit pas « Objectif atteint ! ».
 :::
 
 ::: etape Correction
@@ -1126,7 +1130,7 @@ Le lutin dit seulement $150$. Avec la condition « tirelire > 149 » (en vert), 
 ## Question 3 : L'expression
 
 ::: etape
-Au départ, $30$ € ; chaque semaine, $15$ € de plus. Après $n$ semaines, on a ajouté $n$ fois $15$ €.
+Au départ, $30$ € ; chaque semaine, $15$ € de plus. Après $n$ semaines, on a ajouté $n$ fois $15$ €.
 :::
 
 ::: etape Vérification avec $n = 8$
@@ -1149,7 +1153,7 @@ On cherche le premier nombre de semaines pour lequel $30 + 15 \times n$ atteint 
 :::
 
 ::: etape Modification du script
-On répète $12$ fois et on teste « tirelire > 199 » (au moins $200$ €).
+On répète $12$ fois et on teste « tirelire > 199 » (au moins $200$ €).
 :::
 
 [IMAGE_3]
@@ -1159,13 +1163,13 @@ Il faut $12$ semaines. Le lutin dit alors $210$, puis « Objectif atteint ! » (
 :::
 
 ::: attention Erreur fréquente
-Diviser $200$ par $15$ sans tenir compte des $30$ € de départ. Il faut d'abord calculer ce qui manque : $200 - 30 = 170$ €, puis $170 \div 15 \approx 11{,}3$, donc $12$ semaines entières.
+Diviser $200$ par $15$ sans tenir compte des $30$ € de départ. Il faut d'abord calculer ce qui manque : $200 - 30 = 170$ €, puis $170 \div 15 \approx 11{,}3$, donc $12$ semaines entières.
 :::
 
 Solution:
 <!-- optitab:1 -->
 1. tirelire : $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$
-2. Il dit $150$ seulement, car $150 > 150$ est faux ; condition « tirelire > 149 »
+2. Il dit $150$ seulement, car la condition « 150 > 150 » est fausse ; condition « tirelire > 149 »
 3. $30 + 15 \times n$
 4. $12$ semaines ; répéter 12 fois et condition « tirelire > 199 »
 

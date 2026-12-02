@@ -27,3 +27,11 @@ Sauvegarde intégrale avant écriture : `340_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 19 h 50
 Cours → 14 000+ car. (partie VI « Doubles et moitiés dans les problèmes ») ; 9 questions 4 avec schéma ; corrigé moyen → 3 043 car. ; 9 « À retenir » ; 11 schémas ajoutés ; verif_340 5 334/0
+
+## 01/12 — Transition texte → images (CE2 8/36), en ligne à 23 h 40
+
+- Corrigés des 9 exercices réécrits en entier (transition_340.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice ; défi de 12 égalités conservé.
+- 19 figures nouvelles : 6 dans le cours (double de 16, moitié de 130, double de 450, groupes de 25, paire de 60 dans les deux ordres, vérifier une moitié), 13 dans les corrigés (doubles, moitiés, oubli de Noé, groupes de 25, repères de 60, objectif de piles, parts comparées).
+- Cours réécrit (→ 3 138 car., 12 figures), les deux tableaux de doubles conservés ; fiche : cinq images (1 163 car.).
+- Mesures : 0,92 image/question, 186 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_340.py = verif_340_origine.py (5 414, 155 calculs extraits) + verif_transition_340.py (246) ; MathJax 19 formules, 0 erreur ; aucun exercice retiré.

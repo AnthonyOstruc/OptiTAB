@@ -27,3 +27,12 @@ Sauvegarde intégrale avant écriture : `352_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 13 h 28
 Refonte niveau 6e : cours 14 220 car. (9 schémas, parties VI et VII ajoutées), fiche 4 schémas, 9 questions 4 avec schéma + 2 schémas de plus (4782 Q2, 4783 Q3), corrigé moyen 3 063 car., À retenir partout ; verif 1 798 contrôles ; 4787 Q4 passé à deux quarts/quatre huitièmes (étiquettes dégagées).
+
+## Transition texte → images (02/12)
+
+- 18 figures ajoutées : 4 pour le cours (recouper des cinquièmes, regrouper des douzièmes, méthode, même numérateur), 14 dans les corrigés (résultat en vert).
+- Cours ramené de 14 957 à 3 085 caractères, 12 images ; l'image des moitiés (réponse de l'exercice 4782) n'est plus dans le cours.
+- Fiche 945 caractères, 5 images : les exemples qui reprenaient les exercices 4779, 4784 et 4787 sont remplacés.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 220 caractères par question.
+- Vérification d'origine 1 812 contrôles (89 égalités des textes, 53 des figures, partages et coloriages) + transition 251 : TOUT EST JUSTE ; MathJax 94 formules, 0 erreur.
+- Importé en production le 02/12 à 00 h 55.

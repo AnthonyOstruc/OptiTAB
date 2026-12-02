@@ -215,3 +215,11 @@ if __name__=='__main__':
  for k,a in {4512:'Triangle KLM rectangle en K avec KL et KM codés égaux : rectangle isocèle',4515:'Figure 4 : quatre angles droits et quatre côtés égaux, c’est un carré',4513:'Triangle ABC isocèle en A, côtés de quatre centimètres et base de trois : périmètre onze centimètres',4514:'Triangle équilatéral de côté quatre centimètres : périmètre douze centimètres',4517:'Triangle UVW rectangle en U avec UV et UW égaux à quatre centimètres',4519:'Carré EFGH de cinq centimètres avec ses diagonales EG et FH en pointillés',4520:'Segment KL de six centimètres : cercle vert de diamètre KL et cercle pointillé de centre K passant par L',4521:'Losange ABCD de côté cinq centimètres : périmètre vingt centimètres',4524:'Carré de quatre intervalles sur quatre sur quadrillage avec sa diagonale',4522:'Rectangle de six sur quatre et triangle équilatéral sur AB : contour de vingt-six centimètres'}.items():C['exercices'][str(k)]['3']={'fichier':f'327_q4_{k}.png','alt':a}
  C['fiches']['266']['2']={'fichier':'cours_triangles.png','alt':'Trois triangles : rectangle, isocèle et équilatéral, avec leurs codes'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

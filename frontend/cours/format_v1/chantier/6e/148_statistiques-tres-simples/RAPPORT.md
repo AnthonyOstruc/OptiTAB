@@ -30,3 +30,12 @@ Relecture question par question : 5 schémas de lecture ajoutés dans les étape
 
 ## Reprise des schémas — 17/11 23 h 12
 105 calculs refaits, aucun faux ; « environ six fois la France » → « près de sept fois » (3,7 ÷ 0,55 ≈ 6,7) ; 1 erreur fréquente rangée (3806) ; 18 schémas vérifiés, aucun à refaire
+
+## 01/12 — Transition texte → images (6e 20/26), en ligne à 16 h 01
+
+- Corrigés des 10 exercices réécrits en entier (transition_148.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 28 figures nouvelles : 4 dans le cours (lire le pas d'une graduation, « de plus » et « fois plus », repères du disque, lire une courbe dans les deux sens), 3 dans les énoncés (inscrits à l'AS par classe, disque et légende des animaux, comptage des papillons), 21 dans les corrigés (comparaisons de barres, tiers en bandes, huitième de disque, écart de températures, hausses et baisses mois par mois, livres lus par groupe, banquise et sa moitié, groupes égaux pour simplifier, ligne des deux tiers, 15° par élève, axe coupé à 94, saisons, comptages 2024-2025).
+- Valeurs des diagrammes sur fond blanc ; étiquettes trop serrées séparées.
+- Cours réécrit (14 771 → 4 657 car. lus, 11 figures) ; fiche : une troisième image (1 384 car.).
+- Mesures : 0,62 image/question, 232 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_148.py = verif_148_origine.py (26) + verif_transition_148.py (259) ; aucun exercice retiré.

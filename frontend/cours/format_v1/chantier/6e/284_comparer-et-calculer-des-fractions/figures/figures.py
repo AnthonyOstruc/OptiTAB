@@ -374,3 +374,11 @@ FIGURES["ex3312_q3_corrige"] = tikz([barre(0, 0, W, H, 6, [BLEU] * 3 + [VERT] + 
                                      accolade_dessus(3 * W / 6, 4 * W / 6, H, r"$3$ km", coul=VERTF, style="accolV"),
                                      accolade_dessus(4 * W / 6, W, H, r"reste $6$ km", coul=ORF),
                                      accolade_dessous(0, W, 0, r"$18$ km en $6$ parts de $3$ km", coul=VERTF, style="accolV")])
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

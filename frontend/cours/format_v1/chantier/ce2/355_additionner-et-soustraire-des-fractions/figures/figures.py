@@ -81,3 +81,11 @@ FIGURES['ex4811_q4_corrige'] = bars([row('Partie bleue',2,3)],[row('Partie verte
 FIGURES['ex4812_q4_corrige'] = bars([row('Reste du gâteau',3,8),row('Part de Noé',1,8)],[row('Nouveau reste',2,8,'new')],True,'Le lendemain',[calc((3,8),'-',(1,8),'=',(2,8)),calc((2,8),'=',(1,4))])
 FIGURES['ex4813_q4_corrige'] = bars([row('Ruban entier',1,1),row('Première coupe',1,4),row('Seconde coupe',1,2)],[row('La moitié en quarts',2,4,'new'),row('Reste, en vert',1,4,'new',3,True)],True,'Un autre ruban',[calc((4,4),'-',(1,4),'-',(2,4),'=',(1,4))])
 FIGURES['ex4814_q4_corrige'] = bars([row('Un tiers',1,3),row('Un sixième',1,6)],[row('Le tiers en sixièmes',2,6,'new'),row('Total réuni',3,6,'new')],True,'Corriger une autre réunion',[calc((1,3),'+',(1,6),'=',(3,6)),calc((3,6),'=',(1,2))])
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

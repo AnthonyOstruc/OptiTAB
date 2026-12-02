@@ -714,3 +714,11 @@ def enclos():
 FIGURES["cours_conversions"] = chaine_unites(note=r"$1$~m $= 10$~dm $= 100$~cm $= 1\,000$~mm")
 FIGURES["cours_enclos"] = enclos()
 FIGURES["ex3381_q3_corrige"] = chaine_unites("cm", r"$6$~cm $= 60$~mm ; $47$~mm $= 4{,}7$~cm ; $3{,}2$~dm $= 32$~cm", VERT)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

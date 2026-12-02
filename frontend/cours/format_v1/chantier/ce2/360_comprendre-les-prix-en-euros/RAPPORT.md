@@ -21,3 +21,13 @@ Sauvegarde intégrale avant écriture : `360_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 15 h 28
 Refonte niveau 6e : cours 14 065 car. (10 schémas, parties VI problèmes et VII bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma (conversions, pièces, monnaie par compléments, lecture des zéros), corrigé moyen 3 092 car., À retenir partout ; verif 559 contrôles ; centimes liés par espace insécable.
+
+## Transition texte → images (02/12)
+
+- 19 figures ajoutées : 4 pour le cours (écrire un prix, euros en centimes, composer 2,65 €, comparer 4,07 € et 4,70 €), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 15 048 à 3 077 caractères, 12 images ; les images « 3 € et 8 c = 308 c » (4851) et « cinq pièces pour 3,75 € » (4855) ne sont plus dans le cours.
+- Fiche 898 caractères, 5 images ; l'image « 4,25 € et 10 € en centimes » (réponses de 4852) est remplacée.
+- Progression des types : l'exercice 4858 (respecter un budget) passe de « Entraînement » à « Problème », car il arrivait après les deux problèmes de monnaie.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 176 caractères par question.
+- Vérification d'origine 596 contrôles + transition 251 : TOUT EST JUSTE ; MathJax 16 formules, 0 erreur.
+- Importé en production le 02/12 à 07 h 48 (la première publication avait été coupée à la fin de la session de nuit).

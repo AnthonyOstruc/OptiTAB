@@ -41,3 +41,12 @@ Listes des 36 doubles à mémoriser, quatre premiers multiples de 25 et six déc
 
 ## Reprise des schémas — 17/11 20 h 16
 Calculs : 299 refaits, 0 faux. 43 schémas relus : justes. 9 erreurs fréquentes replacées sous leur question ; 1 formulation clarifiée (4321, double de 35).
+
+## 01/12 — Transition texte → images (CM1 3/21), en ligne à 20 h 20
+
+- Corrigés des 10 exercices réécrits en entier (transition_314.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 148 calculs extraits et vérifiés par le contrôle.
+- 14 figures nouvelles : 2 dans le cours (ordre des facteurs, estimation de 548 × 6), 12 dans les corrigés (tables, valeurs de position, par 5, recomposition, estimation et erreur de Lina, distributivité, parenthèses, fois autant / de plus, couples et formules, multiples de 2, 5 et 10).
+- figures.py : écriture de correspondance.json réservée au lancement direct.
+- Cours réécrit (14 092 → 3 700 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 180 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_314.py = verif_314_origine.py (637) + verif_transition_314.py (261) ; MathJax 381 formules, 0 erreur ; aucun exercice retiré.

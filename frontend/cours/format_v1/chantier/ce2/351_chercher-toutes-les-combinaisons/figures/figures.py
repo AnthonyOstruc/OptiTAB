@@ -112,3 +112,11 @@ FIGURES['ex4775_q4_corrige'] = pic(tree(['R', 'B', 'J'], ['C'], ['G', 'N'], True
 FIGURES['ex4776_q4_corrige'] = pic(grid(['R', 'L', 'C', 'E'], ['F', 'O', 'T', 'J'], True, 'Avec le pain aux céréales'))
 FIGURES['ex4777_q4_corrige'] = pic(grid(['A', 'B', 'C'], ['1', '2', '3', '4'], True, 'Avec le nombre 4', join=''))
 FIGURES['ex4778_q4_corrige'] = pic(grid(['R', 'B', 'V', 'J'], ['C', 'T', 'E'], True, 'Quatre couleurs et trois formes'))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

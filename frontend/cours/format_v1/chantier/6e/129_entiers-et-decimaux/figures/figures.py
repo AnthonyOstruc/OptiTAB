@@ -140,7 +140,7 @@ def bande(x0, y0, parts_col, L=3.2, h=.55, coul="otNavy!40"):
     if parts_col:
         s.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (coul, f(x0), f(y0), f(x0 + parts_col * p), f(y0 + h)))
     for k in range(1, 10):
-        s.append(r"\draw[otNavy!45,line width=.4pt] (%s,%s) -- (%s,%s);" % (f(x0 + k * p), f(y0), f(x0 + k * p), f(y0 + h)))
+        s.append(r"\draw[otNavy!60,line width=.5pt] (%s,%s) -- (%s,%s);" % (f(x0 + k * p), f(y0), f(x0 + k * p), f(y0 + h)))
     s.append(r"\draw[otNavy,line width=.9pt] (%s,%s) rectangle (%s,%s);" % (f(x0), f(y0), f(x0 + L), f(y0 + h)))
     return "\n".join(s)
 
@@ -156,8 +156,8 @@ def carre(x0, y0, colonnes=0, cases=0, c=.22, coul="otNavy!40", coul_cases=None,
         xx = x0 + (colonnes if cases_col is None else cases_col) * c
         s.append(r"\fill[%s] (%s,%s) rectangle (%s,%s);" % (coul_cases, f(xx), f(y0 + k * c), f(xx + c), f(y0 + (k + 1) * c)))
     for k in range(1, 10):
-        s.append(r"\draw[otNavy!30,line width=.3pt] (%s,%s) -- (%s,%s);" % (f(x0 + k * c), f(y0), f(x0 + k * c), f(y0 + 10 * c)))
-        s.append(r"\draw[otNavy!30,line width=.3pt] (%s,%s) -- (%s,%s);" % (f(x0), f(y0 + k * c), f(x0 + 10 * c), f(y0 + k * c)))
+        s.append(r"\draw[otNavy!60,line width=.5pt] (%s,%s) -- (%s,%s);" % (f(x0 + k * c), f(y0), f(x0 + k * c), f(y0 + 10 * c)))
+        s.append(r"\draw[otNavy!60,line width=.5pt] (%s,%s) -- (%s,%s);" % (f(x0), f(y0 + k * c), f(x0 + 10 * c), f(y0 + k * c)))
     s.append(r"\draw[otNavy,line width=.9pt] (%s,%s) rectangle (%s,%s);" % (f(x0), f(y0), f(x0 + 10 * c), f(y0 + 10 * c)))
     return "\n".join(s)
 
@@ -259,14 +259,14 @@ def cours_unites():
     s.append(r"\node[anchor=south west,text=otInk,inner sep=1pt] at (0,2.3) {l'unité partagée en $10$};")
     s.append(r"\node[anchor=north west,text=otNavy,inner sep=1pt] at (0,1.5) {une part : un dixième, $\frac{1}{10} = 0{,}1$};")
     # carré : une colonne = un dixième, une case = un centième
-    c = .22
-    yb = -1.9
+    c = .4
+    yb = -4.2
     s.append(carre(0, yb, colonnes=1, cases=1, c=c, coul="otNavy!40", coul_cases="otOrange!80", cases_col=4))
     s.append(r"\node[anchor=south west,text=otInk,inner sep=1pt] at (0,%s) {l'unité partagée en $100$};" % f(yb + 10 * c + .08))
-    s.append(r"\fill[otNavy!40] (0,%s) rectangle (.22,%s);" % (f(yb - .5), f(yb - .28)))
-    s.append(r"\node[anchor=west,text=otNavy,inner sep=1pt] at (.34,%s) {une colonne : $\frac{1}{10} = \frac{10}{100}$};" % f(yb - .39))
-    s.append(r"\fill[otOrange!80] (0,%s) rectangle (.22,%s);" % (f(yb - 1.15), f(yb - .93)))
-    s.append(r"\node[anchor=west,text=otOrange!70!black,inner sep=1pt] at (.34,%s) {une case : un centième, $\frac{1}{100} = 0{,}01$};" % f(yb - 1.04))
+    s.append(r"\fill[otNavy!40] (0,%s) rectangle (.3,%s);" % (f(yb - .54), f(yb - .24)))
+    s.append(r"\node[anchor=west,text=otNavy,inner sep=1pt] at (.42,%s) {une colonne : $\frac{1}{10} = \frac{10}{100}$};" % f(yb - .39))
+    s.append(r"\fill[otOrange!80] (0,%s) rectangle (.3,%s);" % (f(yb - 1.19), f(yb - .89)))
+    s.append(r"\node[anchor=west,text=otOrange!70!black,inner sep=1pt] at (.42,%s) {une case : un centième, $\frac{1}{100} = 0{,}01$};" % f(yb - 1.04))
     s.append(r"\end{tikzpicture}")
     return "\n".join(s)
 
@@ -432,3 +432,11 @@ def ex3170_q5():
 
 
 FIGURES["ex3170_q5_corrige"] = ex3170_q5()
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

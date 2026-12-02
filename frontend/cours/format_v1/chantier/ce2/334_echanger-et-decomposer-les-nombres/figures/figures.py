@@ -98,3 +98,11 @@ FIGURES['retirer_q4_corrige'] = ledger([('Ouvrir jusqu’aux unités', [7, 9, 9,
 FIGURES['lots_q4_corrige'] = strips([('24 lots : 2 400 feuilles', 'Il manque 50 feuilles'), ('25 lots : 2 500 feuilles', 'Il restera 50 feuilles')], 'Besoin : 2 450 feuilles', True)
 FIGURES['reserve_q4_corrige'] = ledger([('Réserve', [2, 8, 4, 8]), ('Après la vente', [2, 3, 4, 8])], 'Vendre 5 boîtes de cent', True)
 FIGURES['noe_q4_corrige'] = strips([('Chiffre des centaines', '0'), ('Centaines entières', '50 C + 60 U'), ('Vérification', '5 000 + 60 = 5 060')], 'Examiner 5 060', True)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

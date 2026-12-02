@@ -21,3 +21,13 @@ Sauvegarde intégrale avant écriture : `358_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 14 h 56
 Refonte niveau 6e : cours 14 070 car. (10 schémas, parties VI calculer et VII bons réflexes), fiche 4 schémas, 9 questions 4 avec schéma (balances, paquets, rangement, masse retirée), corrigé moyen 3 032 car., À retenir partout ; verif 486 contrôles.
+
+## Transition texte → images (02/12)
+
+- 17 figures ajoutées : 2 pour le cours (regrouper les grammes par milliers, place des zéros), 15 dans les corrigés (résultat en vert).
+- Cours ramené de 14 832 à 3 015 caractères, 12 images ; fiche 944 caractères, 5 images.
+- Progression des types : l'exercice 4837 (choisir une unité, estimer) passe de « Problème » à « Entraînement », car il arrivait avant un exercice d'entraînement.
+- Corrigés réécrits : méthode, étape, résultat, erreur fréquente à chaque question ; un « À retenir » par exercice ; 177 caractères par question.
+- Un remplacement d'espaces insécables avait abîmé le cours et la fiche (chiffres effacés) avant publication : textes réécrits, contrôle ajouté (aucun caractère de contrôle).
+- Vérification d'origine 533 contrôles (balances, masses, classements) + transition 251 : TOUT EST JUSTE ; MathJax 46 formules, 0 erreur.
+- Importé en production le 02/12 à 01 h 49.

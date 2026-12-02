@@ -42,3 +42,12 @@ Preuves : `291_publication.log`, `291_retrait.log`, `291_relecture_publication.l
 
 ## Reprise des schémas — 17/11 21 h 10
 111 calculs refaits justes ; 30 figures relues ; inégalité fausse de l'énoncé (Lina) écrite en mots ; 3 points remontés avant « À retenir » ; 9 « à vérifier » replacés sous leur question ; 242 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 1/21), en ligne à 17 h 05
+
+- Corrigés des 10 exercices réécrits en entier (transition_291.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 40 questions ; un « À vérifier » et un « À retenir » par exercice.
+- 14 figures nouvelles : 4 dans le cours (403 | 020 | 007 en lettres, cacher les trois derniers chiffres, valeurs des 5 de 555 555 555, 9 000 052 juste / 9 052 faux), 2 dans les énoncés (tableau de numération des nombres A à E à la place du tableau écrit, nombre N à encadrer), 8 dans les corrigés (classes en lettres, milliers entiers, classes de 12 345 006, 7 chiffres contre 8, encadrement au million, 650 brochures, 500 visites, rangement C A B D E).
+- Tous les nombres dessinés recalculés (TRX) ; pas de zéro en tête dans la classe de gauche.
+- Cours réécrit (14 793 → 4 854 car., 12 figures) ; fiche : quatre images (1 507 car.).
+- Mesures : 0,72 image/question, 255 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_291.py = verif_291_origine.py (215) + verif_transition_291.py (243) ; MathJax 424 formules, 0 erreur ; aucun exercice retiré.

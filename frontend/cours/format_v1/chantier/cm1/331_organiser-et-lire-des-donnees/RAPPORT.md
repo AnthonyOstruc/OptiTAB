@@ -29,3 +29,12 @@ Sauvegarde intégrale avant écriture : `331_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 04
 98 calculs refaits justes ; 29 graphiques relus (chaque barre et chaque point vérifiés sur l'échelle) ; points agrandis sur les graphiques à points et courbes ; 2 doublons et 1 conseil hors sujet retirés ; 8 erreurs fréquentes replacées ; 709 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 20/21), en ligne à 22 h 45
+
+- Corrigés des 10 exercices réécrits en entier (transition_331.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- Énoncé de 4573 illustré (tableau des menus, sans réponse) : 100 % d'énoncés illustrés.
+- 20 figures nouvelles : 5 dans le cours (tableau des effectifs, bâtons de comptage, totaux des lignes et colonnes, plus grand effectif et moitié, placer un point), 1 dans un énoncé, 14 dans les corrigés (effectifs, feuille d'enquête, case et colonne, totaux dans les deux sens, menu A en tête, échelle de deux en deux, moitié des fruits, semaine 5 non mesurée, barre fausse, écarts de la plante, températures, saisons, car de 60 places, cartons de dix).
+- Cours réécrit (14 098 → 3 627 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 210 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_331.py = verif_331_origine.py (749, 59 calculs extraits) + verif_transition_331.py (263) ; MathJax 59 formules, 0 erreur ; aucun exercice retiré.

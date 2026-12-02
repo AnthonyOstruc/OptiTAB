@@ -29,3 +29,12 @@ formalisées (cycle 4). Priorités opératoires (5e) non enseignées : parenthè
 
 ## Reprise des schémas — 17/11 23 h 15
 186 calculs refaits, aucun faux ; 12 schémas vérifiés, aucun à refaire ; 45 espaces insécables
+
+## 01/12 — Transition texte → images (6e 22/26), en ligne à 16 h 16
+
+- Corrigés des 10 exercices réécrits en entier (transition_150.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 33 figures nouvelles : 4 dans le cours (opérations inverses, parenthèses avec ce que l'on calcule d'abord, recherche par essais, comparaison de deux offres), 8 dans les énoncés (schémas fléchés vides des programmes, cartes à associer, taxi et ses deux tarifs, bulle « je pense à un nombre »), 21 dans les corrigés (programmes appliqués et remontés, écritures avec et sans parenthèses, schémas en barres, associations reliées, prix des taxis comparés, erreur de Léa face à la bonne remontée, courbes des deux programmes).
+- Toutes les valeurs des cases calculées en fractions exactes par le programme lui-même (appliquer, remonter).
+- Cours réécrit (14 830 → 4 939 car. lus, 11 figures) ; fiche : une troisième image (1 436 car.).
+- Mesures : 0,62 image/question, 221 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_150.py = verif_150_origine.py (38) + verif_transition_150.py (261) ; aucun exercice retiré.

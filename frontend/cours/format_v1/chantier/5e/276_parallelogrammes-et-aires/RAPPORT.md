@@ -86,3 +86,11 @@ Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées
 
 ## Passe finale — 18/11 08 h 27
 252 calculs refaits (aires, conversions, π, arrondis), aucun faux ; 5 erreurs fréquentes ajoutées (3031, 3021, 3033, 3038 ×2, 3022), 2 blocs scindés par question, 6 rangées ; schémas vérifiés (proportions contrôlées), aucun à refaire
+
+## 01/12 — Transition texte → images (5e 16/20), en ligne à 09 h 23
+
+- Corrigés des 10 exercices réécrits en entier (transition_276.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 14 figures nouvelles (figures/figures_transition.py) : 13 dans les corrigés (côtés et angles opposés, compas, diagonales de même milieu, côté oblique et hauteur, conversions d'aires, dalles, marge de 10 %, pelouse, parcelles, massif percé), 1 dans le cours (unités d'aire). Longueurs mesurées sur les coordonnées dessinées, angles mesurés sur les arcs tracés.
+- Cours réécrit (≈ 11 200 → 5 939 car. lus, 10 figures) ; fiche 1 811 car., 3 images.
+- Mesures : 0,53 image/question, 231 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_276.py = verif_276_origine.py (244, dont 85 égalités recalculées) + verif_transition_276.py ; aucun exercice retiré.

@@ -63,3 +63,12 @@ Reprise des schémas question par question : 1 schéma ajouté dans les étapes 
 
 ## Reprise des schémas — 17/11 22 h 46
 115 calculs refaits, aucun faux ; 1 erreur fréquente ajoutée (3562) ; « 1 cube de bois = 8 cm³ » réécrit en mots ; figure 3545 : étiquettes « cylindre » et « prisme droit » écartées ; verif mis à jour
+
+## 01/12 — Transition texte → images (6e 10/26), en ligne à 12 h 52
+
+- Corrigés des 10 exercices réécrits en entier (transition_138.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions ; 108 relations relues par le verif d'origine ; aucune figure d'énoncé modifiée.
+- 20 figures nouvelles : 18 dans les corrigés (sommets du pavé, arêtes cachées, étages des assemblages, volumes comparés, cube de 2 cm, vues de dessus codées, vue de face qui cache des cubes, deux boîtes à la même échelle, cubes de bois, 8 = 3 + 3 + 2, étages de l'escalier, escalier de 6 marches, tunnels du cube percé, étages du cube percé, vue de dessus et eau de l'aquarium, seaux), 2 dans le cours (face, arête, sommet ; étages).
+- Toutes les figures recompilées avec la règle de lisibilité (traits trop pâles renforcés).
+- Cours réécrit (9 749 → 5 156 car. lus, 11 figures) ; fiche inchangée (1 947 car., 3 images).
+- Mesures : 0,64 image/question, 238 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_138.py = verif_138_origine.py (405) + verif_transition_138.py (261) ; aucun exercice retiré.

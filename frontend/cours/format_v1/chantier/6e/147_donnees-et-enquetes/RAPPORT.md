@@ -34,3 +34,13 @@ au programme de 5e (absente ici).
 
 ## Reprise des schémas — 17/11 23 h 11
 43 calculs refaits (comptages recomptés), aucun faux ; 10 schémas vérifiés, aucun à refaire ; 89 espaces insécables
+
+## 01/12 — Transition texte → images (6e 19/26), en ligne à 15 h 28
+
+- Corrigés des 10 exercices réécrits en entier (transition_147.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 34 figures nouvelles : 4 dans le cours (qualitatif ou quantitatif, « au plus » et « moins de », lire un tableau à double entrée, axe qui part de 0), 9 dans les énoncés (questions d'Inès, réponses en cases de couleur, deux niveaux, critères du vélo, haricot, durées sur un axe, chaussure, collège et club, balance de la cantine), 21 dans les corrigés.
+- Schémas en double évités : trois figures prévues répétaient une image déjà en place (3566, 3582, 3583) ; remplacées par la soustraction en bandes (3582) et les corrections de saisie (3583).
+- Valeurs des diagrammes sur fond blanc (plus de chiffre coupé par une ligne de grille) ; figures trop larges resserrées pour le téléphone.
+- Cours réécrit (14 200 → 5 490 car. lus, 11 figures) ; fiche : une troisième image (1 624 car.).
+- Mesures : 0,62 image/question, 291 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_147.py = verif_147_origine.py (30) + verif_transition_147.py (260) ; aucun exercice retiré.

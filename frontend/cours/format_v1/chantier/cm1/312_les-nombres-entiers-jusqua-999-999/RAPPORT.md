@@ -45,3 +45,13 @@ Sauvegarde intégrale avant écriture : `312_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 11
 Calculs : 101 refaits, 0 faux. Lecture intégrale des 10 exercices et des 31 schémas : justes. 8 « erreurs fréquentes » générales replacées sous la bonne question (elles étaient restées sous la question 4 après la refonte) ; 2 formulations clarifiées (4287, 4301).
+
+## 01/12 — Transition texte → images (CM1 1/21), en ligne à 20 h 07
+
+- Barème CM1 : cours 3 500 à 5 500 car. et 12 figures, 0,80 image/question, 265 car./question au plus, fiche 1 500 car. au plus avec 4 images.
+- Corrigés des 10 exercices réécrits en entier (transition_312.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 89 formules vérifiées par le contrôle.
+- 17 figures nouvelles : 5 dans le cours (zéros, chiffre ou nombre de centaines, lecture par classes, nombre suivant, ranger sur une droite), 12 dans les corrigés (rangs vides, zéros oubliés, regroupement, cartes de valeur, comparaisons alignées, droites graduées).
+- figures.py : écriture de correspondance.json réservée au lancement direct.
+- Cours réécrit (14 023 → 3 781 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,85 image/question, 203 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_312.py = verif_312_origine.py (759) + verif_transition_312.py (264) ; aucun exercice retiré.

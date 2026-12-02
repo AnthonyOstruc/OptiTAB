@@ -39,3 +39,13 @@ Sauvegarde intégrale avant écriture : `294_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 16
 90 calculs refaits justes ; 32 figures relues ; formulation fautive corrigée (3919) ; « erreur » qui décrivait une méthode remplacée par une vraie erreur ; 2 doublons retirés ; 7 replacées ; 653 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 4/21), en ligne à 17 h 31
+
+- Corrigés des 10 exercices réécrits en entier (transition_294.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 19 figures nouvelles : 6 dans le cours (10/15 = 2/3, repère un demi, même dénominateur, 2/10 + 3/10, 9/10 − 2/5, quarts d'heure de lecture), 1 dans l'énoncé 3910 (les tables qui donnent le partage commun), 12 dans les corrigés (6/4 double de 3/4, écart 2/8, 7/6 et 7/12 autour de 1, dix-huitièmes, sommes et restes en huitièmes et douzièmes, ruban, gourde, livre d'Ana, promenade en vingt-quatrièmes).
+- Toutes les quantités dessinées recalculées en fractions exactes (TRX) ; les erreurs fréquentes n'écrivent plus d'égalité fausse.
+- verif_294_origine : le compte des figures d'origine ne porte plus que sur les figures « 294_ » (les nouvelles sont contrôlées à part).
+- Cours réécrit (14 649 → 4 136 car., 12 figures) ; fiche : quatre images (1 199 car.).
+- Mesures : 0,78 image/question, 194 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_294.py = verif_294_origine.py (549) + verif_transition_294.py (267) ; MathJax 360 formules, 0 erreur ; aucun exercice retiré.

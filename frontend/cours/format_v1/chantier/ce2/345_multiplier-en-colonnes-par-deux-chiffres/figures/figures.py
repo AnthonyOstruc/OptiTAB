@@ -119,3 +119,11 @@ FIGURES['ex4723_q3_corrige'] = barre2(4410, 90, 'Feuilles des cartons et de la r
 FIGURES['ex4723_q4_corrige'] = full(245, 12, True)
 FIGURES['ex4724_q3_corrige'] = encadre_lin(34, 12, 34, 10, 34, 20, '12 est entre 10 et 20')
 FIGURES['ex4724_q4_corrige'] = full(27, 14, True)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

@@ -204,3 +204,11 @@ add('ex4892_q4_corrige',lambda:with_diagonals('Le carré EFGH',SQ2,'square',list
 add('ex4893_q4_corrige',lambda:coded('Quatre côtés de 5 cm',RHOMBUS,'rhombus',['Quatre côtés égaux, aucun angle droit','Losange, pas un rectangle']))
 add('ex4894_q4_corrige',circle2)
 add('ex4895_q4_corrige',lambda:coded('Le losange tourné',RH2,'rhombus',['Toujours quatre côtés égaux','Toujours un losange']))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

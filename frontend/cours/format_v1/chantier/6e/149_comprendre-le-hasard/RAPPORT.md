@@ -29,3 +29,12 @@ Relecture question par question : 1 schéma ajouté (3591 Q4, roue : le secteur 
 
 ## Reprise des schémas — 17/11 23 h 14
 71 calculs refaits, aucun faux ; erreur fréquente « 5 chances sur 3 » reformulée (3589) ; « 21,5/100 » remplacé par 43 ÷ 200 (3600) ; 12 schémas vérifiés (roue, sacs, urne recomptés), aucun à refaire
+
+## 01/12 — Transition texte → images (6e 21/26), en ligne à 16 h 08
+
+- Corrigés des 10 exercices réécrits en entier (transition_149.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 32 figures nouvelles : 4 dans le cours (billes favorables entourées, un quart = 25 cases sur 100, évènement contraire, le hasard sans mémoire), 6 dans les énoncés (faces du dé, dé en perspective avec ses points, trois sacs, vingt cartes, pièce pile et face, règle du jeu de Lina et Tom), 22 dans les corrigés (faces favorables, bandes de 100 %, « au moins » et « au plus », secteurs comptés un par un, roue équitable à 120°, droites graduées des probabilités, cartes marquées, lancers de pièce, groupes de billes, prévu et observé).
+- Dé dessiné en perspective : faces 1, 2 et 3 autour d'un même sommet, points aplatis selon la face.
+- Cours réécrit (14 814 → 4 504 car. lus, 11 figures) ; fiche : une troisième image (1 418 car.).
+- Mesures : 0,62 image/question, 208 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_149.py = verif_149_origine.py (29) + verif_transition_149.py (260) ; aucun exercice retiré.

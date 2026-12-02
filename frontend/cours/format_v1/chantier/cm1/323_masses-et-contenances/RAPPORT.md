@@ -32,3 +32,12 @@ Sauvegarde intégrale avant écriture : `323_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 42
 115 calculs refaits justes ; 30 figures relues ; reste de 10 cL redessiné à la bonne hauteur (4465) ; phrase passe-partout retirée de 5 corrigés ; 3 formulations fausses ou confuses corrigées (4457, 4465, 4466) ; 10 erreurs fréquentes replacées ; 492 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 12/21), en ligne à 21 h 37
+
+- Corrigés des 10 exercices réécrits en entier (transition_323.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 84 calculs extraits et vérifiés par le contrôle.
+- 15 figures nouvelles : 2 dans le cours (tableaux de conversion de 2,4 kg et de 1,5 L), 13 dans les corrigés (unités de masse, estimations, 720 g en kg, balance avec 50 g de chaque côté, contenance de A, grammes et centigrammes, masses rangées en kg, carafe de 100 cL, lecture à 250 mL, quatre caisses et un colis, bol et préparation, sixième bouteille, reste de la citerne).
+- Relecture : deux figures reprises (étiquettes qui se chevauchaient sur la bouteille, masses trop serrées sur la balance).
+- Cours réécrit (14 030 → 3 623 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 197 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_323.py = verif_323_origine.py (519) + verif_transition_323.py (259) ; MathJax 374 formules, 0 erreur ; aucun exercice retiré.

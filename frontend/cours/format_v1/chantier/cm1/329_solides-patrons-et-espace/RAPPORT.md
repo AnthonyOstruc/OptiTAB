@@ -28,3 +28,11 @@ Sauvegarde intégrale avant écriture : `329_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 57
 37 calculs refaits justes ; 47 figures relues (patrons pliés, trajets rejoués) ; pièces du prisme remises à la même échelle (4545) ; 2 erreurs fréquentes en double retirées ; 1 répétition retirée ; 7 replacées ; 492 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 18/21), en ligne à 22 h 23
+
+- Corrigés des 10 exercices réécrits en entier (transition_329.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 12 figures nouvelles : 3 dans le cours (deux familles de solides, adresse d'une case, codes de déplacement), 9 dans les corrigés (squelettes du cube, faces arêtes sommets, pyramide, prisme, faces opposées du dé, cubes à compléter, retour codé, trajet du musée, demi-tour et recul).
+- Cours réécrit (14 112 → 3 556 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 232 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_329.py = verif_329_origine.py (539) + verif_transition_329.py (260) ; trajets codés recalculés pas à pas ; MathJax 167 formules, 0 erreur ; aucun exercice retiré.

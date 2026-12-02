@@ -97,3 +97,11 @@ Sauvegarde préalable : sauvegardes/revision_2026-10-30/. Sources en ligne intac
 
 ## Passe finale — 18/11 08 h 11
 231 calculs refaits, aucun faux ; « 7x = 74 » (2897) et « x = 1,8 − 0,5 = 1,3 » (2903) réécrits en mots ; 8 erreurs fréquentes ajoutées (2896, 2897, 2898, 2901, 2903, 2908), 5 blocs scindés par question, 2 rangés ; verif mis à jour ; schémas vérifiés, aucun à refaire
+
+## 30/11 — Transition texte → images (5e 10/20), en ligne à 19 h 59
+
+- Corrigés des 10 exercices réécrits en entier (transition_270.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 27 figures nouvelles (figures/figures_transition.py) : 21 dans les corrigés (barres, tests des deux membres, droites graduées avec saut, programmes remontés, paquets de barres), 2 dans les énoncés (2897 balance, 2902 cartes), 4 dans le cours.
+- Cours (7 741 car. lus, 10 figures) et fiche (1 981 car., 3 images) : cours_fiche_270.py, relançable depuis la sauvegarde.
+- Mesures : 0,70 image/question, 218 car./question, 80 % d'énoncés illustrés.
+- Contrôles : verif_270.py = verif_270_origine.py (259) + verif_transition_270.py (264) ; MathJax 815 formules ; aucun exercice retiré.

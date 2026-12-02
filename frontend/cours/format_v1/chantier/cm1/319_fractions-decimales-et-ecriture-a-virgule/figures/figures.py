@@ -199,3 +199,11 @@ if __name__=='__main__':
  for k,a in {4392:'Trois bandes en dixièmes : deux entières et trois dixièmes verts, deux virgule trois',4394:'Grille de cent cases, six colonnes vertes : six dixièmes égalent soixante centièmes',4395:'Boulier : deux unités, cinq dixièmes et trois centièmes, deux virgule cinquante-trois',4398:'Boulier : quatre dizaines, sept unités, zéro dixième, cinq centièmes',4397:'Grille de cent cases, vingt-cinq vertes : zéro virgule vingt-cinq',4401:'Bande de sept dixièmes et grille de soixante-dix centièmes : même quantité',4400:'Deux pièces d’un euro et huit petites cases : deux euros huit centimes',4402:'Une grille pleine et vingt-cinq cases : un virgule vingt-cinq',4403:'Compteur de neuf virgule huit à dix virgule un, un dixième par pas',4393:'Portion de deux à trois en dixièmes : F à deux virgule un, G à deux virgule neuf'}.items():C['exercices'][str(k)]['3']={'fichier':f'319_q4_{k}.png','alt':a}
  C['fiches']['258']['2']={'fichier':'319_cours_zoom.png','alt':'Un dixième agrandi contient dix centièmes'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

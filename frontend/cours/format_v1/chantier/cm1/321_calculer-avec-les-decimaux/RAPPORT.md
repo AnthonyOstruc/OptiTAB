@@ -32,3 +32,13 @@ Sauvegarde intégrale avant écriture : `321_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 36
 88 calculs refaits justes ; 30 figures relues ; échanges ajoutés en vert dans le corrigé de 4423 (10,00 − 3,48) ; 2 erreurs fréquentes en double retirées, 1 scindée (4436) ; 9 replacées ; 633 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 10/21), en ligne à 21 h 23
+
+- Corrigés des 10 exercices réécrits en entier (transition_321.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 150 calculs extraits et vérifiés par le contrôle.
+- 15 figures nouvelles : 2 dans le cours (estimation 20,7 / 21, complément jusqu'à 10 par paliers), 13 dans les corrigés (dizaines et centaines, boulier + 0,2, addition posée de trois nombres, soustraction 8 − 2,35 avec échanges, ÷ 10 et × 10, 17,3 × 8 posé, regroupement, complément de 4,76, somme payée reconstituée, ruban et reste de 0,05 m, objectif de 10 km, trois carnets).
+- Relecture : une figure reprise (texte trop serré dans la barre des 10 km) ; trois erreurs fréquentes reformulées (aucune égalité fausse, aucun millième) ; contrôle de toutes les formules en une passe ajouté à la chaîne (toutes_formules.py).
+- Publication avec relance automatique de l'import s'il ne se fait pas (publier_chapitre.sh).
+- Cours réécrit (14 174 → 3 594 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 201 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_321.py = verif_321_origine.py (601) + verif_transition_321.py (259) ; MathJax 399 formules, 0 erreur ; aucun exercice retiré.

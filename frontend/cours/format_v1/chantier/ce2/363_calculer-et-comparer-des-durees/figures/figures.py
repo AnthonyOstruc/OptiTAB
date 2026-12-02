@@ -109,3 +109,11 @@ FIGURES['ex4883_q4_corrige']=pic(timeline('ex4883_q4_corrige',[865, 985, 1000],T
 FIGURES['ex4884_q4_corrige']=pic(timeline('ex4884_q4_corrige',[825, 875, 950],True,title='Un bus en deux trajets',known=[0],given={0: '50 min', 1: '1 h 15 min'},footer='Arrivée : 15 h 50'))
 FIGURES['ex4885_q4_corrige']=pic(timeline('ex4885_q4_corrige',[930, 965, 1005],True,title='Une lecture puis un jeu',known=[0],given={0: '35 min', 1: '40 min'},footer='75 min ; fin à 16 h 45'))
 FIGURES['ex4886_q4_corrige']=pic(timeline('ex4886_q4_corrige',[655, 660, 665],True,title='De 10 h 55 à 11 h 05',footer='Durée : 10 min'))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

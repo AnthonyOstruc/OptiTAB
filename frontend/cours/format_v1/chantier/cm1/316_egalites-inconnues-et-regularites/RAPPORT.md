@@ -38,3 +38,13 @@ Sauvegarde intégrale avant écriture : `316_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 20
 Calculs : 255 refaits, 0 faux (seule égalité fausse : la chaîne de Lou, voulue). 41 schémas relus : justes. Texte aligné sur le dessin (4355 : « le nombre 4 », pas un carré) ; 7 doublons retirés (4347, 4355, 4357, 4358) ; 8 erreurs fréquentes replacées.
+
+## 01/12 — Transition texte → images (CM1 5/21), en ligne à 20 h 38
+
+- Corrigés des 10 exercices réécrits en entier (transition_316.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 148 calculs extraits et vérifiés par le contrôle.
+- 15 figures nouvelles : 2 dans le cours (suite alternée + 6 / − 2 en chaîne de cases, deux règles possibles après 3 ; 6), 13 dans les corrigés (balance 32/33, deux égalités séparées, nombres cachés en barres, remonter un programme, ordre des étapes, suite A, deux règles après 4 ; 8, deux places = + 4, triangle en barre, nombre de boîtes, pesées alignées, dix carrés d'allumettes).
+- Une figure refaite à la relecture : la suite alternée n'est plus placée sur une droite graduée (valeurs non rangées).
+- figures.py : écriture de correspondance.json réservée au lancement direct.
+- Cours réécrit (14 007 → 3 824 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 216 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_316.py = verif_316_origine.py (558) + verif_transition_316.py (262) ; MathJax 433 formules, 0 erreur ; aucun exercice retiré.

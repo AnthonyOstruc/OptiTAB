@@ -47,3 +47,12 @@ Sauvegarde intégrale avant écriture : `297_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 23
 313 calculs refaits justes ; 34 figures relues (retenues vérifiées colonne par colonne) ; explication fausse corrigée (3989 : 72 élèves, pas 72 €) ; figure et texte accordés (3979) ; 3 doublons retirés, 3 erreurs fréquentes ajoutées ; 7 replacées ; 505 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 7/21), en ligne à 17 h 54
+
+- Corrigés des 10 exercices réécrits en entier (transition_297.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 41 questions ; un « À retenir » par exercice.
+- 16 figures nouvelles : 4 dans le cours (soustraction à travers les zéros 5 000 − 1 236, parenthèses qui changent le résultat, multiplier par 10, 100, 1 000, multiplier par 5), 2 dans les énoncés (graduation autour de 457, lots de cahiers), 10 dans les corrigés (estimation, addition de contrôle, 407 × 26 par 400 + 7, regroupements, produit facile, groupe d'abord, trois fois autant, recherche des commandes, coûts, places du car) ; l'image « compenser » du cours reprise au corrigé 3979 Q2.
+- Nombres dessinés recalculés (TRX) ; les dictionnaires d'opérations du chapitre restent intacts (clé provisoire retirée aussitôt).
+- Cours réécrit (14 739 → environ 4 050 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,76 image/question, 210 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_297.py = verif_297_origine.py (356) + verif_transition_297.py (250) ; MathJax 436 formules, 0 erreur ; aucun exercice retiré.

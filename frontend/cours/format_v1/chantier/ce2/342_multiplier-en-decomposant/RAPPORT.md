@@ -21,3 +21,11 @@ Sauvegarde intégrale avant écriture : `342_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 11 h 27
 Cours 3 798 → 14 000+ car. : prérequis, exemples par partie, nouvelles parties VI (problèmes) et VII (bons réflexes) ; 8 schémas de cours (4 ajoutés). Fiche : 3 schémas (2 ajoutés : oubli des unités 21 × 4, encadrement 24 × 6). Exercices : Q4 avec schéma dans les 9, 7 schémas ajoutés dans d'autres questions (coupure 40 + 49, 20 + 12, besoin de places, erreur de Noé…), point + erreur fréquente par question, « À retenir » ; corrigé moyen 1 080 → 3 000+. 22 schémas ajoutés (46). verif_342 : 1 812 contrôles ; pédagogie conforme ; aperçu OK.
+
+## 01/12 — Transition texte → images (CE2 10/36), en ligne à 23 h 52
+
+- Corrigés des 9 exercices réécrits en entier (transition_342.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 36 questions ; un « À retenir » par exercice.
+- 11 figures nouvelles : 4 dans le cours (35 × 4, 3 × 62, oubli d'une partie, encadrement de 37 × 4), 7 dans les corrigés (deux parties du rectangle, dizaines et unités, une colonne de moins, produits intermédiaires, méthodes courtes, zéro et un).
+- Cours réécrit (→ 3 126 car., 12 figures) ; fiche : cinq images (1 093 car.).
+- Mesures : 0,92 image/question, 177 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_342.py = verif_342_origine.py (1 768, 145 égalités extraites) + verif_transition_342.py (236) ; une erreur fréquente écrite comme égalité fausse a été reformulée en mots ; aucun exercice retiré.

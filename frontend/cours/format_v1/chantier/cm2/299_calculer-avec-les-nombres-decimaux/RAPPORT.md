@@ -40,3 +40,12 @@ Sauvegarde intégrale avant écriture : `299_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 21 h 28
 131 calculs refaits justes ; 37 figures relues (retenues, échanges, potences) ; « erreur » qui disait « ce n'est pas faux » remplacée par une vraie erreur (4022) ; 6 doublons retirés, 8 erreurs fréquentes utiles ajoutées ; 4 replacées ; 555 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 9/21), en ligne à 18 h 10
+
+- Corrigés des 10 exercices réécrits en entier (transition_299.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 14 figures nouvelles : 4 dans le cours (estimer avant de calculer, division par 10, 100, 1 000, multiplier par 5, multiplier en millimètres), 2 dans les énoncés (tableau de numération des nombres à calculer, moitiés successives à trouver), 8 dans les corrigés (estimation des rubans, dixièmes sur une graduation, échange de millièmes, double et moitié, bobines, attaches, achats, addition des graines) ; l'image « division par 10, 100, 1 000 » reprise au corrigé 4020 Q2.
+- Valeurs recalculées en fractions exactes (TRX).
+- Cours réécrit (14 747 → environ 4 030 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,80 image/question, 202 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_299.py = verif_299_origine.py (394) + verif_transition_299.py (245) ; MathJax 480 formules, 0 erreur ; aucun exercice retiré.

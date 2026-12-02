@@ -310,3 +310,11 @@ add('ex4921_enonce', lambda: pic([n(U*3, U*6 + 1.3, 'Trois points à relier', B,
 add('ex4921_corrige', lambda: pic(shape_axes('Le pli vertical par C', TRI, [((3, .4), (3, 5.6))], notes=['C’est un axe de symétrie'])))
 add('ex4921_h', lambda: pic(shape_axes('Essai d’un pli horizontal', TRI, [], nonaxes=[((.2, 3), (5.8, 3))], show_axes=False, notes=['Ce n’est pas un axe'])))
 add('ex4921_q4', lambda: pic(shape_axes('Une maison avec un seul axe', HOUSE, [((3, -.6), (3, 5.6))], notes=['Un seul axe : le pli vertical'])))
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

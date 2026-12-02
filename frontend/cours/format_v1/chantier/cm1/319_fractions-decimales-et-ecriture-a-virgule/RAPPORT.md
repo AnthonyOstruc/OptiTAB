@@ -41,3 +41,12 @@ Exemples du cours renouvelés : 146 centièmes, boulier 5,28, distinction 0,6/0,
 
 ## Reprise des schémas — 17/11 20 h 30
 57 calculs refaits justes, 13 figures relues (toutes justes), 10 erreurs fréquentes replacées sous leur question, 8 répétitions retirées ; 984 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 8/21), en ligne à 21 h 04
+
+- Corrigés des 10 exercices réécrits en entier (transition_319.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 123 calculs (fractions et nombres à virgule) extraits et vérifiés par le contrôle.
+- 18 figures nouvelles : 5 dans le cours (bande de sept dixièmes, tableau des rangs de 23,47, unité = 10 dixièmes = 100 centièmes, compteur qui passe à 1, 2,75 euros), 13 dans les corrigés (dixièmes et centièmes, 210 centièmes, tableaux des rangs de 6,09 / 14,3 / 58,36 / 2,30, 583 dixièmes, douze dixièmes, trois écritures de 4,17, parties après la virgule de Sara et Milo, centimes de Léo, 143 centièmes, compteur qui recule, lecture de A et B).
+- Relecture : trois figures reprises (boîte trop étroite, pointillé de la virgule qui touchait la légende, légende trop proche).
+- Cours réécrit (14 008 → 3 757 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 208 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_319.py = verif_319_origine.py (1 035) + verif_transition_319.py (260) ; MathJax 435 formules, 0 erreur ; aucun exercice retiré.

@@ -28,3 +28,12 @@ Sauvegarde intégrale avant écriture : `327_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 20 h 53
 21 calculs refaits justes ; 30 figures relues (proportions et codes vérifiés) ; point « diagonales » remis sous la bonne question (4519) ; 3 erreurs fréquentes réécrites ou retirées (4514, 4521, 4524) ; 8 replacées ; 419 contrôles OK
+
+## 01/12 — Transition texte → images (CM1 16/21), en ligne à 22 h 09
+
+- Corrigés des 10 exercices réécrits en entier (transition_327.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 18 calculs extraits et vérifiés.
+- 16 figures nouvelles : 3 dans le cours (triangle isocèle, losange, le carré à la fois rectangle et losange), 13 dans les corrigés (vérifier un triangle sans code, côtés opposés et angles, rectangle et ses diagonales, croquis et angles du triangle isocèle, ordre des actions, compas ouvert à 4 cm, angle droit en R, croquis et côtés parallèles du rectangle, carré incliné, sommet C du losange, figures sur papier uni).
+- Relecture : quatre figures reprises (texte débordant des cases, arcs qui touchaient le titre, arc peu lisible, étiquette collée).
+- Cours réécrit (14 056 → 3 712 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 251 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_327.py = verif_327_origine.py (481) + verif_transition_327.py (257) ; MathJax 144 formules, 0 erreur ; aucun exercice retiré.

@@ -24,3 +24,12 @@ Le sens quotient et la demi-droite graduée sont l'objet de la notion 132.
 
 ## Reprise des schémas — 17/11 23 h 21
 263 calculs refaits, aucun résultat faux ; 2 égalités fausses d'erreurs fréquentes réécrites en mots (3301 : « 1 + 1/2 = 2/3 », « 11/4 = 11 + 1/4 ») ; phrase ambiguë « 2/2 = 1, ce qui est faux » reformulée (3294) ; figure 3294 Q5 refaite sur l'exemple de Tom (3/5 et 5/7) ; 92 espaces insécables
+
+## 01/12 — Transition texte → images (6e 25/26), en ligne à 16 h 43
+
+- Corrigés des 10 exercices réécrits en entier (transition_284.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 50 questions.
+- 25 figures nouvelles : 5 dans le cours (simplifier 6/9, même numérateur, 7/4 = 1 + 3/4, 1 − 3/8, 3/4 h = 45 min), 10 dans les énoncés (aucun énoncé n'avait d'image : bandes vierges, mur des fractions, réservoirs, demi-droites, bouteilles, serres, chemin de randonnée), 10 dans les corrigés (simplification en étapes, comparaisons en douzièmes, litres de lundi et mardi, erreur de Léo, quarts sur plusieurs unités, 18 quarts de jus, eau restante, partage impossible, deux tiers du trajet).
+- Toutes les fractions dessinées calculées en fractions exactes.
+- Cours réécrit (14 551 → 4 557 car. lus, 11 figures) ; fiche : une troisième image (1 371 car.).
+- Mesures : 0,64 image/question, 169 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_284.py = verif_284_origine.py (31) + verif_transition_284.py (259) ; aucun exercice retiré.

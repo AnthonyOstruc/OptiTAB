@@ -176,3 +176,11 @@ FIGURES['ex4856_q4_corrige'] = change(340,400,500,True,'Un achat de 3,40 € pay
 FIGURES['ex4857_q4_corrige'] = change(630,700,1000,True,'Compléter de 6,30 € jusqu’à 10 €')
 FIGURES['ex4858_q4_corrige'] = rank_prices([('D',805,False),('A',809,False),('E',810,True),('C',850,False),('B',890,False)],'Placer l’article E','Du moins cher au plus cher','E coûte exactement le budget.')
 FIGURES['ex4859_q4_corrige'] = zeros2(508,580)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

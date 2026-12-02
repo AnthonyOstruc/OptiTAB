@@ -118,3 +118,25 @@ Modèles : les notions de 4e finies (`chantier/4e/`), même structure, au niveau
 - 17/11 12 h 43 : **280 Penser et programmer par blocs — reprise des schémas en ligne** (5e 20/20). Suivant : 4e.
 
 **REPRISE DES SCHÉMAS DE LA 5e TERMINÉE (17/11 12 h 43)** : 20/20 chapitres vérifiés question par question ; schémas ajoutés et mis en ligne dans 261 à 272, 276 et 278 ; 273, 274, 275, 277, 279 et 280 étaient déjà complets.
+
+## Transition texte → images (consigne du 29-30/11 : plus d'images, moins de texte ; 10 exercices max)
+- 30/11 17 h 24 : 261 Opérations et priorités : transition faite (5e 1/20), corrigés réécrits ; 0,63 image/question ; 294 car./question ; 32 figures ; cours 6 907 car. Suivant : 262.
+- 30/11 17 h 41 : 262 Multiples, diviseurs et partages : transition faite (5e 2/20), corrigés réécrits ; 0,73 image/question ; 311 car./question ; 33 figures ; cours 6 125 car. Suivant : 263.
+- 30/11 18 h 36 : 263 Découvrir les nombres relatifs : transition faite (5e 3/20), corrigés réécrits ; 0,64 image/question ; 261 car./question ; 26 figures ; cours 5 732 car. Suivant : 264.
+- 30/11 18 h 49 : 264 Additionner et soustraire des relatifs : transition faite (5e 4/20), corrigés réécrits ; 0,61 image/question ; 256 car./question ; 28 figures ; cours 5 249 car. Suivant : 265.
+- 30/11 18 h 59 : 265 Fractions, quotients et comparaisons : transition faite (5e 5/20), corrigés réécrits ; 0,60 image/question ; 250 car./question ; 23 figures ; cours 5 141 car. Suivant : 266.
+- 30/11 19 h 08 : 266 Additionner et soustraire des fractions : transition faite (5e 6/20), corrigés réécrits ; 0,55 image/question ; 233 car./question ; 22 figures ; cours 7 478 car. Suivant : 267.
+- 30/11 19 h 20 : 267 Carrés et cubes : transition faite (5e 7/20), corrigés réécrits ; 0,55 image/question ; 234 car./question ; 26 figures ; cours 7 451 car. Suivant : 268.
+- 30/11 19 h 36 : 268 Lettres, formules et motifs : transition faite (5e 8/20), corrigés réécrits ; 0,70 image/question ; 245 car./question ; 30 figures ; cours 7 749 car. Suivant : 269.
+- 30/11 19 h 50 : 269 Développer, réduire et démontrer : transition faite (5e 9/20), corrigés réécrits ; 0,72 image/question ; 239 car./question ; 35 figures ; cours 7 647 car. Suivant : 270.
+- 30/11 19 h 59 : 270 Inconnues et équations simples : transition faite (5e 10/20), corrigés réécrits ; 0,70 image/question ; 218 car./question ; 27 figures ; cours 7 741 car. Arrêt du soir (consigne du propriétaire). Suivant : 271.
+- 01/12 8 h 28 : 271 Proportionnalité et pourcentages : transition faite (5e 11/20), corrigés réécrits ; 0,63 image/question ; 232 car./question ; 24 figures ; cours 7 597 car. Suivant : 272.
+- 01/12 8 h 41 : 272 Repérage et grandeurs en fonction d'une autre : transition faite (5e 12/20), corrigés réécrits ; 0,63 image/question ; 247 car./question ; 31 figures ; cours 7 867 car. Suivant : 273.
+- 01/12 8 h 54 : 273 Angles et droites parallèles : transition faite (5e 13/20), corrigés réécrits ; 0,64 image/question ; 256 car./question ; 22 figures ; cours 7 857 car. Suivant : 274.
+- 01/12 9 h 04 : 274 Construire et comprendre les triangles : transition faite (5e 14/20), corrigés réécrits ; 0,53 image/question ; 235 car./question ; 11 figures ; cours 6 097 car. (13 303 avant). Suivant : 275.
+- 01/12 09 h 14 : 275 Symétries et demi-tour : transition faite (5e 15/20), corrigés réécrits ; 0,53 image/question ; 268 car./question ; 16 figures ; cours 5 880 car. (9 870 avant). Suivant : 276.
+- 01/12 09 h 23 : 276 Parallélogrammes et aires : transition faite (5e 16/20), corrigés réécrits ; 0,53 image/question ; 231 car./question ; 14 figures ; cours 5 939 car. (≈ 11 200 avant). Suivant : 277.
+- 01/12 09 h 39 : 277 Solides, disques et volumes : transition faite (5e 17/20), corrigés réécrits ; 0,58 image/question ; 257 car./question ; 17 figures ; cours 5 641 car. (10 472 avant). Suivant : 278.
+- 01/12 09 h 52 : 278 Organiser et interpréter des données : transition faite (5e 18/20), corrigés réécrits ; 0,54 image/question ; 255 car./question ; 22 figures ; cours 6 580 car. (11 244 avant). Suivant : 279.
+- 01/12 10 h 04 : 279 Hasard et probabilités : transition faite (5e 19/20), corrigés réécrits ; 0,56 image/question ; 258 car./question ; 24 figures ; cours 5 825 car. (9 828 avant). Suivant : 280.
+- 01/12 10 h 09 : 280 Penser et programmer par blocs : transition faite (5e 20/20), corrigés réécrits ; 0,57 image/question ; 260 car./question ; 5 figures ; cours 7 819 car. (8 026 avant). **5e TERMINÉE (20/20).** Suivant : 6e, 129.

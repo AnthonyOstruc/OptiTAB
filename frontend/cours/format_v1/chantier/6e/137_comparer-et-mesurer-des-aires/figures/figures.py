@@ -799,20 +799,17 @@ def ex3400(corrige):
     F.poly(MASSIF, "draw=otRed!80!black,line width=1pt")
     F.add(r"\draw[otNavy,line width=1.6pt] (0,0) rectangle (12,8);")
     if corrige:
-        F.texte((3.5, 6.1), "potager", "petit")
-        F.texte((3.5, 5.0), "$15$ m²", "txtV")
-        F.texte((5, 1.95), "pelouse", "petit")
-        F.texte((5, 1.0), "$73$ m²", "txtV")
-        F.texte((10.5, 5.6), "massif", "petit")
-        F.texte((10.5, 4.75), "$8$ m²", "txtV")
+        # étiquette + aire dans UN seul nœud (un seul fond blanc : aucun trait de quadrillage entre les deux lignes)
+        F.texte((3.5, 5.55), r"potager\\[2pt]{\rmfamily\normalsize\textcolor{otGreenDark}{$15$ m²}}", "petit,align=center")
+        F.texte((5, 1.5), r"pelouse\\[2pt]{\rmfamily\normalsize\textcolor{otGreenDark}{$73$ m²}}", "petit,align=center")
+        F.texte((10.5, 5.2), r"massif\\[2pt]{\rmfamily\normalsize\textcolor{otGreenDark}{$8$ m²}}", "petit,align=center")
         F.add(r"\draw[otGreenDark!70,line width=.6pt,-{Stealth[length=1.8mm]}] (10.5,4.25) -- (10.5,1.75);")
         F.cote((12, 0), (0, 0), "$12$ m", 0.45, vert=True)
         F.cote((0, 0), (0, 8), "$8$ m", 0.45, vert=True)
     else:
         F.texte((3.5, 5.5), "potager", "mot")
         F.texte((5, 1.5), "pelouse", "mot")
-        F.texte((10.5, 5.6), "massif", "mot")
-        F.texte((10.5, 4.95), "de fleurs", "mot")
+        F.texte((10.5, 5.3), r"massif\\de fleurs", "mot,align=center")
         F.add(r"\draw[otMuted,line width=.6pt,-{Stealth[length=1.8mm]}] (10.5,4.4) -- (10.5,1.75);")
         # échelle : un carreau = 1 m
         F.add(r"\draw[cote] (0,8.55) -- (1,8.55);")
@@ -852,3 +849,11 @@ def ex3400_q7():
 
 
 ex3400_q7()
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

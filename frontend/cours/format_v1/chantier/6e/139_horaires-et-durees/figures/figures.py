@@ -408,3 +408,11 @@ FIGURES["ex3432_q3_corrige"] = paquets_60(250, "250 min : des paquets de 60 min"
 FIGURES["ex3426_q4_corrige"] = bande(3).replace(
     r"\end{tikzpicture}",
     r"\node[labV,anchor=north west,align=left] at (0,-1.75) {$1{,}3$ h $= 1$ h $+$ $0{,}3$ h $= 1$ h $18$ min\\(et non $1$ h $30$ min, qui vaut $1{,}5$ h)};" + "\n" + r"\end{tikzpicture}")
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

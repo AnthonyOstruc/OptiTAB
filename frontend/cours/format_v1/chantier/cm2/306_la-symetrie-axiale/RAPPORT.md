@@ -39,3 +39,13 @@ Sauvegarde intégrale avant écriture : `306_integrale_avant_publication_2026111
 
 ## Reprise des schémas — 17/11 22 h 02
 rien de faux ; 10 erreurs générales en double retirées ou replacées sous leur question (4158, 4175, 4174) ; 4 vraies erreurs ajoutées ; schémas tous recomptés case par case, aucun à changer
+
+## 01/12 — Transition texte → images (CM2 16/21), en ligne à 19 h 15
+
+- Corrigés des 10 exercices réécrits en entier (transition_306.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 14 figures nouvelles : 4 dans le cours (pliage, longueurs et angles conservés, axes des lettres, retourner ou glisser), 10 dans les corrigés (point sur l'axe, distances du drapeau, déplacements sur la diagonale descendante, calque retourné, diagonale du rectangle, P et R, retrouver A et B, aller-retour, logo numéroté, deux pliages).
+- Toutes les images calculées par reflect() et recontrôlées (TRX).
+- Cours réécrit (14 184 → 4 500 car., 12 figures) ; fiche : quatre images.
+- Mesures : 0,75 image/question, 246 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_306.py = verif_306_origine.py (574) + verif_transition_306.py (253) ; aucun exercice retiré.
+- Signalé par le contrôle des figures (figures d'origine, non modifiées) : 306_cours_horizontal et 306_drapeau_horizontal_corrige, « lisibilité à reprendre ».

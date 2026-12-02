@@ -45,3 +45,12 @@ Liste des 36 moitiés à mémoriser ajoutée, avec contrôle par le double. Exer
 
 ## Reprise des schémas — 17/11 20 h 18
 Calculs : 261 refaits, 0 faux. 45 schémas relus : justes. Explication fausse corrigée (4344 Q4 : « 12 en divisant 70 par 6 », alors que 70 = 6 × 11 + 4) ; explication du quotient à trois chiffres clarifiée (4338) ; 1 doublon retiré (4343) ; 5 erreurs fréquentes replacées.
+
+## 01/12 — Transition texte → images (CM1 4/21), en ligne à 20 h 30
+
+- Corrigés des 10 exercices réécrits en entier (transition_315.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice ; 171 calculs extraits et vérifiés par le contrôle.
+- 14 figures nouvelles : 2 dans le cours (reste plus petit que le diviseur, vérification 50 = 6 × 8 + 2), 12 dans les corrigés (32 jetons pour 5, encadrement de 65, 36 dans trois tables, 96 par 6 et par 7, critères 2/5/10, encadrement de 95, égalité d'Alex, estimation du quart, dernière boîte d'œufs, 480 en six parts, multiples de 5 pairs, restes des perles).
+- figures.py : écriture de correspondance.json réservée au lancement direct.
+- Cours réécrit (≈ 14 000 → 3 947 car., 13 figures) ; fiche : quatre images.
+- Mesures : 0,82 image/question, 241 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_315.py = verif_315_origine.py (732) + verif_transition_315.py (264) ; MathJax 481 formules, 0 erreur ; aucun exercice retiré.

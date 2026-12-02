@@ -1149,3 +1149,11 @@ def e3041(corrige):
 
 FIGURES["e3041_enonce"] = e3041(False)
 FIGURES["e3041_corrige"] = e3041(True)
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

@@ -59,3 +59,16 @@ Reprise des schémas question par question : 2 schémas ajoutés dans les étape
 
 ## Reprise des schémas — 17/11 22 h 39
 rien de faux (54 calculs refaits ; π, demi-cercles, piste homologuée recalculés) ; 1 erreur fréquente placée sous sa question (3760), 1 ajoutée (3762) ; schémas tous contrôlés à l'échelle, aucun à changer
+
+## 01/12 — Transition texte → images (6e 8/26), en ligne à 11 h 41
+
+- Corrigés des 10 exercices réécrits en entier (transition_136.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chacune des 44 questions ; 157 relations relues par le verif d'origine (« = » exact, « ≈ » à 0,1 % près avec π, troncatures « … » contrôlées).
+- 24 figures nouvelles : 2 dans les énoncés (100 % illustrés : mesurer D et P ; rectangle de périmètre 20 cm), 16 dans les corrigés (aire et périmètre, comparaison, quotients P ÷ D, diamètre doublé, rayon et diamètre, erreur de Mia, demi-périmètres, figure creusée, rouleaux, demi-disque de Tom, trajet de Sarah, roue du tricycle, homologation de la piste), 6 dans le cours (demi-périmètre, retrouver une dimension, proportionnalité au diamètre, valeur de π, π × R = moitié du tour, dalles du bassin).
+- Cours réécrit (9 003 → 5 243 car. lus, 11 figures) ; fiche 1 825 car., 3 images.
+- Mesures : 0,68 image/question, 257 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_136.py = verif_136_origine.py (543) + verif_transition_136.py (245) ; aucun exercice retiré.
+
+## Republication du 02/12
+- figures_transition.py : « \fill » corrompu en caractère de contrôle (saut de page) par un heredoc, réparé ; figures recompilées.
+- verif_136 : 543 contrôles réussis, 245 contrôles de la transition ; TOUT EST JUSTE ; 548 formules testées dans MathJax.
+- Republié le 02/12 à 09:05.

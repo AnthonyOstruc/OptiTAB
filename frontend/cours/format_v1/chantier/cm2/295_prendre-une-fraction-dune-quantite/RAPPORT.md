@@ -45,3 +45,12 @@ Sauvegarde intégrale avant écriture : `295_integrale_avant_publication_2026110
 
 ## Reprise des schémas — 17/11 21 h 18
 179 calculs refaits justes ; 34 figures relues ; 3 erreurs fréquentes en double et 1 point recopié retirés ; 4 vraies erreurs fréquentes ajoutées ; 6 replacées ; 396 contrôles OK
+
+## 01/12 — Transition texte → images (CM2 5/21), en ligne à 17 h 38
+
+- Corrigés des 10 exercices réécrits en entier (transition_295.py, ETAPES) : une méthode, une étape, un résultat et une erreur fréquente à chacune des 40 questions ; un « À retenir » par exercice.
+- 12 figures nouvelles : 6 dans le cours (deux tiers d'une classe, 3/8 de kilogramme, même fraction de touts différents, cinq quarts de 20 m, moitié et quart de 80, reste de pommes), 6 dans les corrigés (un tiers de 24 jetons, quatre morceaux de 2/3 m, 3/4 de deux lots, farine 600 g, cuve et arrosoirs, feuilles réservées) ; l'image du cours « 3/4 d'heure » reprise au corrigé 3928 Q2.
+- Toutes les parts, restes et touts dessinés recalculés (TRX) ; mesures mixtes toujours entre parenthèses.
+- Cours réécrit (14 673 → 4 050 car., 12 figures) ; fiche : quatre images (1 234 car.).
+- Mesures : 0,75 image/question, 197 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_295.py = verif_295_origine.py (304) + verif_transition_295.py (240) ; MathJax 434 formules, 0 erreur ; aucun exercice retiré.

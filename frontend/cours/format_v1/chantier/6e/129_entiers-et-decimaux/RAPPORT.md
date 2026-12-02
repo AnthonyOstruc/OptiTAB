@@ -60,3 +60,11 @@ Relecture question par question : 1 schéma ajouté (3170 Q5, deux carrés de 10
 
 ## Reprise des schémas — 17/11 22 h 24
 rien de faux (79 calculs refaits, données réelles vérifiées) ; 5 erreurs fréquentes placées sous leur question, 3 ajoutées ; « 1 = 10 dixièmes » écrit « 1 unité = 10 dixièmes » (exercice et cours) ; règle à loupe (3177 et cours) : le pointillé traversait le nombre 3, il part maintenant sous les nombres. Format 6e conservé (seuils du contrôle de profondeur créés après la 6e, non visés par cette passe)
+
+## 01/12 — Transition texte → images (6e 1/26), en ligne à 10 h 21
+
+- Corrigés des 10 exercices réécrits en entier (transition_129.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; nombres en lettres exigés gardés ; espace insécable posée entre « $ » et les unités.
+- 31 figures nouvelles (figures/figures_transition.py) : 5 dans les énoncés (tableau vierge, grand nombre dans le tableau, 3,4 en carrés, quantités du goûter, distances au Soleil à l'échelle), 21 dans les corrigés (classes lues en lettres, zéros des classes, parts de l'unité, carrés de centièmes, accolades « nombre de… », zéros inutiles, loupe, barres de conversion, chaîne ÷ 1 000…), 5 dans le cours.
+- Cours réécrit (10 296 → 5 084 car. lus, 11 figures) ; fiche 1 106 car., 3 images.
+- Mesures : 0,69 image/question, 256 car./question, 90 % d'énoncés illustrés.
+- Contrôles : verif_129.py = verif_129_origine.py (196) + verif_transition_129.py ; aucun exercice retiré.

@@ -85,3 +85,12 @@ Sauvegarde antérieure dans sauvegardes/revision_2026-10-30/. Sources exportées
 
 ## Passe finale — 18/11 08 h 15
 268 calculs et lectures graphiques refaits, aucun faux ; 7 erreurs fréquentes ajoutées (2940, 2938, 2949, 2944, 2945, 2952 ×2), 4 rangées sous leur question ; 218 espaces insécables posés ; verif mis à jour ; schémas vérifiés (zooms), aucun à refaire
+
+## 01/12 — Transition texte → images (5e 12/20), en ligne à 8 h 41
+
+- Corrigés des 10 exercices réécrits en entier (transition_272.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; les 30 passages exigés par verif_272_origine (fonction dans()) repris mot pour mot.
+- 31 figures nouvelles (figures/figures_transition.py) : 26 lectures ciblées dans les corrigés (une par question : lectures en pointillés, variations colorées, barres, tableur), 5 dans le cours (lire, chercher, variations, relier ou non, tableur).
+- Cours (7 867 car. lus, 10 figures) et fiche (2 281 car., 3 images) : cours_fiche_272.py. Espaces ordinaires gardés devant « m », « s », « cm » (le contrôle d'origine cherche « $15$ m » mot pour mot) : pas de finir_textes pour ce chapitre.
+- verif_272_origine.py : le contrôle « images du cours = {1…5}, fiche = {1, 2} » est recalé sur correspondance.json (seule modification).
+- Mesures : 0,63 image/question, 247 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_272.py = origine (268) + verif_transition_272.py (300) ; MathJax 787 formules ; aucun exercice retiré.

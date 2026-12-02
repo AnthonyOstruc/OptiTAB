@@ -160,4 +160,13 @@ for eid,pos,name,fig,alt in [
  (4327,3,'314_4327_q4',groups(12,50,True),'Douze boîtes de cinquante gommes, total six cents en vert'),
  (4331,3,'314_4331_q4',tri(True),'Tableau de quatre nombres et de leur chiffre des unités, multiples de deux, de cinq et de dix indiqués en vert')]:put('exercices',eid,pos,name,fig,alt)
 C['fiches']={'253':{'1':{'fichier':'314_cours_double.png','alt':'Multiplication posée trois cent vingt-six fois vingt-quatre avec deux produits partiels'},'2':{'fichier':'314_cours_aire.png','alt':'Rectangle partagé pour calculer douze fois trente-cinq'}}}
-(Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+if __name__ == '__main__':
+    (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

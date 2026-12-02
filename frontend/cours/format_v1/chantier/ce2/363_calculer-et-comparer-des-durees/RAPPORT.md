@@ -21,3 +21,10 @@ Sauvegarde intégrale avant écriture : `363_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 17 h 00
 Refonte niveau 6e : cours 14 048 car. (11 schémas, parties VI problèmes et VII bons réflexes), fiche 4 frises, 9 questions 4 avec frise ou échange corrigé, corrigé moyen 3 042 car., À retenir partout ; verif 1 039 contrôles (39 frises).
+
+## Transition texte → images (02/12)
+- 18 figures nouvelles : 3 dans le cours (soixante minutes, reculer, enchaîner deux activités) et 15 dans les corrigés (Q1 et Q3).
+- Images du cours et de la fiche qui donnaient une réponse retirées : cours_depart (4883), cours_reunir (4885), fiche_frise (4880).
+- Cours 3 113 caractères, 12 images ; fiche 1 002 caractères, 5 images ; 192 caractères par question en moyenne.
+- Contrôles : verif_363_origine 1047 justes, verif_transition_363 252 justes ; TOUT EST JUSTE.
+- Publié le 02/12 à 08 h 09 (formules testées dans MathJax).

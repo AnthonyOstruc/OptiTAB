@@ -129,3 +129,11 @@ FIGURES['portion_q4_corrige'] = axis(6000, 100, 10, [0, 9, 10], points=[(9.5, 'C
 FIGURES['numeros_q4_corrige'] = axis(2398, 1, 5, [0, 5], missing=[1, 2, 3, 4], corr=True, title='Strictement entre 2 398 et 2 403')
 FIGURES['origine_q4_corrige'] = axis(0, 1000, 8, [0, 5, 6], points=[(5.5, 'C', True)], corr=True, title='C à 5 500 unités de l’origine')
 FIGURES['erreurs_q4_corrige'] = cartes_rangees([4078, 4087, 4700, 4807], 'Ordre croissant')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

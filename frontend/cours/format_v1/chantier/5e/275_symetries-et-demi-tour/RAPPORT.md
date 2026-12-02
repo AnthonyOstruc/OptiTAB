@@ -57,3 +57,11 @@ Vérifié question par question : 9 figures au cours (chaque partie), figures d'
 
 ## Passe finale — 18/11 08 h 25
 401 contrôles refaits (chaque point image recompté sur les quadrillages, aires recalculées), aucun faux ; « B'C' = 7,2 cm » (3005) réécrit en mots ; 4 méthodes ajoutées (3015 Q2, 3012 Q5-Q6, 3019 Q6) ; 3 erreurs fréquentes ajoutées (2999, 3003, 3019), 7 rangées ; schémas vérifiés, aucun à refaire ; verif mis à jour
+
+## 01/12 — Transition texte → images (5e 15/20), en ligne à 09 h 14
+
+- Corrigés des 10 exercices réécrits en entier (transition_275.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice.
+- 16 figures nouvelles (figures/figures_transition.py) : 15 dans les corrigés (chemins par le centre sur quadrillage, constructions à l'équerre et au compas, image d'un cercle, miroir contre demi-tour, glissement, aires et longueurs conservées), 1 dans le cours (lettre R au miroir et après un demi-tour). Images calculées par symétrie, pas placées à la main.
+- Cours réécrit (9 870 → 5 880 car. lus, 10 figures ; tableau de comparaison remplacé par la figure du chapitre et la lettre R) ; fiche 1 814 car., 3 images.
+- Mesures : 0,53 image/question, 268 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_275.py = verif_275_origine.py (416) + verif_transition_275.py ; aucun exercice retiré.

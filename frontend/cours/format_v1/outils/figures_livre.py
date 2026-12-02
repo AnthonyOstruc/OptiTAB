@@ -37,6 +37,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lisibilite import renforcer  # noqa: E402  (règle du 01/12 : aucun trait trop pâle)
+
 PREAMBULE = r"""
 \documentclass[border=6pt]{standalone}
 \usepackage{amsmath}
@@ -131,6 +134,8 @@ PREAMBULE = r"""
 \newcommand{\geoEnonce}[1]{\ifotGeoCorrige\else #1\fi}
 \newcommand{\stevin}[1]{\tikz[baseline=(s.base)]\node[circle,draw=otNavy,line width=.4pt,inner sep=.7pt,font=\scriptsize](s){#1};}
 """
+
+PREAMBULE = renforcer(PREAMBULE)[0]   # grilles des repères et des diagrammes comprises
 
 ANCRES = {"g": "north east", "d": "north west", "c": "north", "h": "south"}
 DECALAGES = {"g": "xshift=-1.5pt,yshift=-2pt", "d": "xshift=1.5pt,yshift=-2pt", "c": "yshift=-2.5pt", "h": "yshift=2.5pt"}
@@ -274,11 +279,31 @@ def charger(dossier_notion):
     return mod
 
 
+# Étiquettes sur fond blanc : seulement pour une figure dont des traits trop pâles ont été renforcés (règle du
+# 01/12) et dont une étiquette se retrouve alors posée sur un trait de quadrillage devenu visible.
+HALO = "\n" + r"\tikzset{every node/.append style={fill=white}}" + "\n"
+
+
 def compiler_un(nom, code, build, sortie, xlab=None, extra="", tolere=None):
+    corps, n1 = renforcer(graduations_x(code, nom, xlab))
+    extra2, n2 = renforcer(extra)
+    res = _compiler_un(nom, corps, build, sortie, extra2, tolere)
+    if not res[1] and (n1 + n2) and any("texte écrit sur un trait" in m for m in res[2]):
+        res2 = _compiler_un(nom, corps, build, sortie, extra2 + HALO, tolere)
+        if res2[1]:
+            return nom, True, res2[2] + ["traits pâles renforcés : étiquettes mises sur fond blanc"]
+        # dernier recours : la figure telle qu'avant la règle (aucune régression), signalée pour reprise à la main
+        res3 = _compiler_un(nom, graduations_x(code, nom, xlab), build, sortie, extra, tolere)
+        if res3[1]:
+            return nom, True, res3[2] + ["LISIBILITÉ À REPRENDRE : étiquettes posées sur des traits renforcés, figure gardée comme avant"]
+        return res2
+    return res
+
+
+def _compiler_un(nom, corps, build, sortie, extra="", tolere=None):
     build.mkdir(parents=True, exist_ok=True)
     sortie.mkdir(parents=True, exist_ok=True)
     tex = build / f"{nom}.tex"
-    corps = graduations_x(code, nom, xlab)
     tex.write_text(PREAMBULE + extra + "\n\\begin{document}\n" + corps + "\n\\end{document}\n", encoding="utf-8")
     r = lualatex(build, tex.name)
     pdf = build / f"{nom}.pdf"

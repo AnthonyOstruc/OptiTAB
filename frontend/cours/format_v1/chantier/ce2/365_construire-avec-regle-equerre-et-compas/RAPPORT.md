@@ -23,3 +23,10 @@ Sauvegarde intégrale avant écriture : `365_integrale_avant_publication_2026111
 
 ## Refonte niveau 6e et schémas partout — 18/11 17 h 33
 Refonte niveau 6e : cours 14 146 car. (11 figures, partie VII bons réflexes), fiche 4 figures, 9 questions 4 avec construction corrigée et codée, corrigé moyen 3 070 car., À retenir partout ; verif 1 241 contrôles. Arrêt du jour après 365 (demande du propriétaire).
+
+## Transition texte → images (02/12)
+- 23 figures nouvelles : 8 dans le cours (trois instruments, mesurer avec la règle, segment ou droite, placer un milieu, tracer un cercle, rayon et diamètre, construire un angle droit, compter les carreaux) et 15 dans les corrigés (Q1 et Q2).
+- Images du cours et de la fiche qui reprenaient un exercice avec sa réponse retirées : cours_milieu et fiche_milieu (4896), fiche_cercle (4897), cours_compas (4898), cours_rectangle (4899), cours_triangle (4901), cours_assemblage (4902), cours_quadrillage et cours_quadrillage2 (4903).
+- Cours 3 669 caractères, 12 images ; fiche 957 caractères, 5 images ; 0,92 image par question ; 232 caractères par question.
+- Contrôles : verif_365_origine 1276 justes, verif_transition_365 255 justes ; TOUT EST JUSTE.
+- Publié le 02/12 à 08:31 (formules testées dans MathJax).

@@ -178,3 +178,11 @@ if __name__=='__main__':
  for k,a in {4407:'Grilles de deux virgule sept et deux virgule soixante-cinq après deux unités : deux virgule sept est plus grand',4408:'Grilles de trente-quatre dixièmes et trois cent quarante-cinq centièmes : la seconde quantité est plus grande',4409:'Trois grilles : un virgule cinq, un virgule zéro cinq, un virgule quarante-cinq, rangées',4410:'Demi-droite de huit à neuf, S à huit virgule sept',4412:'Demi-droite de cinq à six, D au milieu entre cinq virgule six et cinq virgule sept',4414:'Demi-droite de neuf à dix, neuf virgule six arrondi à dix',4413:'Demi-droite de trois virgule sept à trois virgule huit, T à trois virgule soixante-quinze',4420:'Grilles de quarante et quatre centimes après quatre euros : quatre virgule quatre plus cher',4417:'Quatre points sur une demi-droite de trois à trois virgule six : trois virgule zéro neuf, trois virgule vingt-cinq, trois virgule quarante-cinq, trois virgule cinq',4421:'Demi-droite de douze à treize, E à douze virgule quarante-cinq arrondi à douze et F à douze virgule sept arrondi à treize'}.items():C['exercices'][str(k)]['3']={'fichier':f'320_q4_{k}.png','alt':a}
  C['fiches']['259']['2']={'fichier':'320_cours_rangs.png','alt':'Comparer deux nombres en alignant les rangs'}
  (Path(__file__).parent/'correspondance.json').write_text(json.dumps(C,ensure_ascii=False,indent=2),encoding='utf8')
+
+
+# ================================================================== transition texte → images (30/11)
+# Les figures ajoutées le 30/11 sont dans figures_transition.py (même dossier), exécuté ici avec les mêmes
+# fonctions et les mêmes données : rien n'est placé à vue.
+from pathlib import Path as _Chemin
+exec(compile(_Chemin(__file__).with_name("figures_transition.py").read_text(encoding="utf-8"),
+             "figures_transition.py", "exec"))

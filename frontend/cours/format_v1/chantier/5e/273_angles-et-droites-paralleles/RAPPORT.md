@@ -89,3 +89,11 @@ Vérifié question par question : chaque partie du cours et chaque exercice a d�
 
 ## Passe finale — 18/11 08 h 18
 477 contrôles refaits (mesures d'angles recalculées sur les figures), aucun faux ; 4 erreurs fréquentes ajoutées (2957, 2960, 2965, 2972), 8 rangées sous leur question ; schéma 2962 : noms A et B rapprochés de leur point ; verif mis à jour
+
+## 01/12 — Transition texte → images (5e 13/20), en ligne à 8 h 54
+
+- Corrigés des 10 exercices réécrits en entier (transition_273.py, ETAPES) : méthode, étape, résultat et erreur fréquente à chaque question, un « à retenir » par exercice ; chaque mesure nommée écrite (\widehat{…} = …°) est comparée à la figure par verif_273_origine (75 mesures contrôlées).
+- 22 figures nouvelles (figures/figures_transition.py) : 18 dans les corrigés, même géométrie que les figures des exercices mais seuls les angles de la question (arcs enregistrés dans DONNEES et recalculés à partir des points dessinés : 114 arcs), 4 dans le cours (types d'angles, complément / supplément, rédaction, contre-exemple 75° / 78°).
+- Cours raccourci (9 968 → 7 857 car. lus, 10 figures ; tableau des angles et méthode de rédaction remplacés par des figures) et fiche (2 157 car., 3 images) : cours_fiche_273.py.
+- Mesures : 0,64 image/question, 256 car./question, 100 % d'énoncés illustrés.
+- Contrôles : verif_273.py = verif_273_origine.py (584) + verif_transition_273.py (261) ; MathJax 767 formules ; aucun exercice retiré.
